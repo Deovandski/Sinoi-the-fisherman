@@ -188,3 +188,7 @@ html[lang="ja"] body { font-family: system-ui, "Hiragino Sans", "Hiragino Kaku G
 html[lang="ko"] body { font-family: system-ui, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; }
 html[lang="ar"] body { font-family: system-ui, "Segoe UI", "Geeza Pro", "Noto Sans Arabic", "Tahoma", sans-serif; }
 html[lang^="zh"] body, html[lang="ja"] body, html[lang="ko"] body { line-height: 1.75; }
+
+/* Loading screen (pixel-loader.css, #32): the site's night sea behind the sprite, the bubble in sand. */
+.pixel-loader { --loader-bg: var(--sea-deep); --loader-bubble: var(--sand); --loader-ink: #10202b; }
+.page-terminal .pixel-loader { --loader-bg: #000; }

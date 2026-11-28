@@ -1,0 +1,36 @@
+<!-- Loading screen (#32): covers the page until its scripts have laid it out. pixel-loader.css; sprite and words in tools/site_parts/loader.json. -->
+<div class="pixel-loader" role="status" aria-label="{label}" data-pixel-loader>
+  <div class="pixel-loader__stage">
+    <p class="pixel-loader__bubble">{text}<span class="pixel-loader__dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></p>
+    {sprite}
+    <span class="pixel-loader__shadow" aria-hidden="true"></span>
+  </div>
+</div>
+<script>
+  /* PixelLoader: lifts the cover once the page has laid out and its fonts are in (at most 1.5 s for fonts, 8 s in all),
+     and at once on a Back-button return. From Deovandski/Deovandski src/components/reusable/PixelLoader.astro. */
+  (function () {
+    var el = document.querySelector('[data-pixel-loader]');
+    if (!el) return;
+    var done = false;
+    function lift() {
+      if (done) return;
+      done = true;
+      el.classList.add('is-done');
+      el.removeAttribute('role');
+      setTimeout(function () { el.remove(); }, 400);
+    }
+    function ready() {
+      var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+      Promise.race([fonts, new Promise(function (r) { setTimeout(r, 1500); })]).then(function () {
+        // Two frames: the page's own scripts have laid it out and it has painted once.
+        requestAnimationFrame(function () { requestAnimationFrame(lift); });
+      });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready);
+    else ready();
+    setTimeout(lift, 8000);
+    addEventListener('pageshow', function (e) { if (e.persisted) lift(); });
+  })();
+</script>
+<noscript><style>[data-pixel-loader]{display:none!important}</style></noscript>
