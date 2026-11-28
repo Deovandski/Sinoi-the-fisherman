@@ -7,7 +7,7 @@ never goes stale:
 
 Reads the pages listed in PAGES, keeps headings, paragraphs, list items and
 links (made absolute), and drops navigation, scripts, styles, the photo
-viewer, the game canvas and anything marked aria-hidden. The Play page is the Godot export, which has no
+viewer, the loading screen, the game canvas and anything marked aria-hidden. The Play page is the Godot export, which has no
 readable text, so it contributes its title, description and <noscript> line.
 """
 import html.parser
@@ -73,7 +73,7 @@ class PageText(html.parser.HTMLParser):
             if tag == self._skip_tag:
                 self._skip += 1  # same tag nested inside the skipped one
             return
-        if tag in SKIP_TAGS or a.get("aria-hidden") == "true" or "hidden" in a:
+        if tag in SKIP_TAGS or a.get("aria-hidden") == "true" or "hidden" in a or "data-pixel-loader" in a:
             self._skip, self._skip_tag = 1, tag
             return
         if tag in BLOCK_TAGS:

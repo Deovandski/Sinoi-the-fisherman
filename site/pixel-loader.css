@@ -1,0 +1,61 @@
+/* PixelLoader: a full-screen "one moment" cover while a page finishes loading (#32), so visitors never see the
+   half-laid-out page. A pixel-art sprite stands under a speech bubble and bobs; the dots blink.
+   Ported from Deovandski/Deovandski src/components/reusable/PixelLoader.astro (#337 there).
+   Markup: tools/site_parts/loader.html, written first thing in <body> by tools/sync_site.py, which also draws the sprite
+   as an SVG of pixel runs from tools/site_parts/loader.json. Load this stylesheet in <head> so the cover is there
+   from the first paint. Without JavaScript it never shows.
+   Theming: --loader-bg (the cover), --loader-bubble, --loader-ink, --loader-px (one pixel's size, default 5px).
+   Accessible: role="status" with a label while it shows; the bob and the blinking dots only without
+   prefers-reduced-motion; it never flashes. */
+.pixel-loader {
+  --_px: var(--loader-px, 5px);
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  background: var(--loader-bg, #0b1230);
+  transition: opacity 0.35s ease;
+}
+.pixel-loader.is-done { opacity: 0; pointer-events: none; }
+.pixel-loader__stage { display: flex; flex-direction: column; align-items: center; }
+.pixel-loader__bubble {
+  position: relative;
+  margin: 0 0 calc(var(--_px) * 4);
+  padding: 10px 16px;
+  max-width: min(80vw, 22rem);
+  background: var(--loader-bubble, #f4f4f4);
+  color: var(--loader-ink, #111);
+  font: 700 16px/1.3 ui-monospace, "Courier New", monospace;
+  text-align: center;
+  /* Square, stepped corners, like a pixel-art speech bubble. */
+  box-shadow:
+    0 calc(var(--_px) * -1) 0 0 var(--loader-bubble, #f4f4f4),
+    0 var(--_px) 0 0 var(--loader-bubble, #f4f4f4),
+    calc(var(--_px) * -1) 0 0 0 var(--loader-bubble, #f4f4f4),
+    var(--_px) 0 0 0 var(--loader-bubble, #f4f4f4);
+}
+/* The tail, two steps down towards the sprite. */
+.pixel-loader__bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--_px) * -3);
+  width: calc(var(--_px) * 2);
+  height: calc(var(--_px) * 2);
+  margin-left: calc(var(--_px) * -1);
+  background: var(--loader-bubble, #f4f4f4);
+  box-shadow: calc(var(--_px) * -1) var(--_px) 0 0 var(--loader-bubble, #f4f4f4);
+}
+.pixel-loader__dots i { font-style: normal; }
+.pixel-loader__sprite { display: block; width: calc(var(--_px) * 26); height: auto; image-rendering: pixelated; }
+.pixel-loader__shadow { display: block; width: calc(var(--_px) * 16); height: var(--_px); margin-top: var(--_px); background: rgba(0, 0, 0, 0.35); }
+@media (prefers-reduced-motion: no-preference) {
+  .pixel-loader__sprite { animation: pixel-loader-bob 0.9s steps(2, jump-none) infinite alternate; }
+  .pixel-loader__dots i { animation: pixel-loader-dot 1.2s steps(1, end) infinite; }
+  .pixel-loader__dots i:nth-child(2) { animation-delay: 0.2s; }
+  .pixel-loader__dots i:nth-child(3) { animation-delay: 0.4s; }
+}
+@keyframes pixel-loader-bob { from { transform: translateY(0); } to { transform: translateY(calc(var(--_px) * -2)); } }
+@keyframes pixel-loader-dot { 0%, 100% { opacity: 0; } 30% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .pixel-loader { transition: none; } }

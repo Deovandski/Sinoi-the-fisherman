@@ -1,0 +1,229 @@
+{
+ "_about": "The loading screen (#32): the sprite and what its speech bubble says, written into every page by tools/sync_site.py (the 'loader' piece) and drawn as pixels there, so there's no image file. Same component as deovandski.com (Deovandski/Deovandski src/components/reusable/PixelLoader.astro, #337 there). Shapes on a 32x32 grid, later ones paint over earlier ones: ellipse {cx, cy, rx, ry}, rect {x, y, w, h}, poly {pts}, px {pts}, each with a colour c. The bubble text and label are page text, so the site's translations reach them.",
+ "sprite": "Peeta, Deovandski's cat, as drawn for deovandski.com (Deovandski/Deovandski src/lib/pixelPets.ts)",
+ "text": "Please wait a sec",
+ "label": "Loading",
+ "outline": "#111111",
+ "shapes": [
+  {
+   "t": "rect",
+   "x": 23,
+   "y": 16,
+   "w": 2,
+   "h": 10,
+   "c": "#2b2b30",
+   "_": "tail"
+  },
+  {
+   "t": "rect",
+   "x": 24,
+   "y": 14,
+   "w": 2,
+   "h": 3,
+   "c": "#2b2b30"
+  },
+  {
+   "t": "ellipse",
+   "cx": 16,
+   "cy": 23,
+   "rx": 7,
+   "ry": 6,
+   "c": "#2b2b30",
+   "_": "body"
+  },
+  {
+   "t": "ellipse",
+   "cx": 16,
+   "cy": 23,
+   "rx": 3,
+   "ry": 4,
+   "c": "#f4f4f4",
+   "_": "white chest"
+  },
+  {
+   "t": "rect",
+   "x": 11,
+   "y": 28,
+   "w": 3,
+   "h": 2,
+   "c": "#f4f4f4",
+   "_": "white paws"
+  },
+  {
+   "t": "rect",
+   "x": 18,
+   "y": 28,
+   "w": 3,
+   "h": 2,
+   "c": "#f4f4f4"
+  },
+  {
+   "t": "poly",
+   "pts": [
+    [
+     8,
+     11
+    ],
+    [
+     10,
+     4
+    ],
+    [
+     14,
+     9
+    ]
+   ],
+   "c": "#2b2b30",
+   "_": "ears"
+  },
+  {
+   "t": "poly",
+   "pts": [
+    [
+     18,
+     9
+    ],
+    [
+     22,
+     4
+    ],
+    [
+     24,
+     11
+    ]
+   ],
+   "c": "#2b2b30"
+  },
+  {
+   "t": "px",
+   "pts": [
+    [
+     10,
+     7
+    ],
+    [
+     10,
+     8
+    ],
+    [
+     22,
+     7
+    ],
+    [
+     22,
+     8
+    ]
+   ],
+   "c": "#e88aa8",
+   "_": "inner ears"
+  },
+  {
+   "t": "ellipse",
+   "cx": 16,
+   "cy": 14,
+   "rx": 7,
+   "ry": 6,
+   "c": "#2b2b30",
+   "_": "head"
+  },
+  {
+   "t": "ellipse",
+   "cx": 16,
+   "cy": 17,
+   "rx": 3,
+   "ry": 2,
+   "c": "#f4f4f4",
+   "_": "white muzzle"
+  },
+  {
+   "t": "px",
+   "pts": [
+    [
+     16,
+     16
+    ]
+   ],
+   "c": "#e88aa8",
+   "_": "nose"
+  },
+  {
+   "t": "rect",
+   "x": 12,
+   "y": 13,
+   "w": 2,
+   "h": 2,
+   "c": "#b6e04a",
+   "_": "green eyes"
+  },
+  {
+   "t": "rect",
+   "x": 18,
+   "y": 13,
+   "w": 2,
+   "h": 2,
+   "c": "#b6e04a"
+  },
+  {
+   "t": "px",
+   "pts": [
+    [
+     13,
+     13
+    ],
+    [
+     13,
+     14
+    ],
+    [
+     19,
+     13
+    ],
+    [
+     19,
+     14
+    ]
+   ],
+   "c": "#111111",
+   "_": "slit pupils"
+  },
+  {
+   "t": "px",
+   "pts": [
+    [
+     7,
+     17
+    ],
+    [
+     8,
+     17
+    ],
+    [
+     9,
+     17
+    ],
+    [
+     23,
+     17
+    ],
+    [
+     24,
+     17
+    ],
+    [
+     25,
+     17
+    ],
+    [
+     8,
+     19
+    ],
+    [
+     24,
+     19
+    ]
+   ],
+   "c": "#bdbdbd",
+   "_": "whiskers"
+  }
+ ]
+}

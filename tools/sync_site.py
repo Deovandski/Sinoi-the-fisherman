@@ -7,6 +7,9 @@
 Each piece sits between markers in the page:
     <!-- one-source:NAME -->  ...  <!-- /one-source:NAME -->
 and is rebuilt from:
+    loader       tools/site_parts/loader.html (every page, first in <body>): the
+                 loading screen, its sprite drawn by tools/pixel_sprite.py from
+                 tools/site_parts/loader.json, which also holds its words
     header       tools/site_parts/header.html (every page): the top bar, the
                  gear and the Settings dialog (Language, App, Stats for nerds);
                  the language list comes from i18n/<lang>/meta.json
@@ -83,6 +86,17 @@ def piece_header() -> str:
         if line.strip() == "{install_app}":
             text = text.replace(line, indent(part("install-app.html"), line[: len(line) - len(line.lstrip())]))
     return text
+
+
+def piece_loader() -> str:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import pixel_sprite
+    data = json.loads((PARTS / "loader.json").read_text(encoding="utf-8"))
+    text = part("loader.html")
+    for line in text.split("\n"):
+        if line.strip() == "{sprite}":
+            text = text.replace(line, line[: len(line) - len(line.lstrip())] + pixel_sprite.svg(data["shapes"], data.get("outline", "#111111")))
+    return text.replace("{label}", html.escape(data["label"])).replace("{text}", html.escape(data["text"], quote=False))
 
 
 def piece_footer() -> str:
@@ -186,7 +200,7 @@ def piece_privacy() -> str:
     return markdown_html((ROOT / "PRIVACY.md").read_text(encoding="utf-8"))
 
 
-PIECES = {"header": piece_header, "footer": piece_footer, "install-app": piece_install_app, "support": piece_support,
+PIECES = {"loader": piece_loader, "header": piece_header, "footer": piece_footer, "install-app": piece_install_app, "support": piece_support,
           "privacy": piece_privacy, "description": piece_description, "hero": piece_hero, "languages": None}
 # The languages piece counts translated text on the pages as written, so it goes in a second pass.
 PASSES = [[n for n in PIECES if n != "languages"], ["languages"]]

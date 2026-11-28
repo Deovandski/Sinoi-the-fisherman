@@ -62,6 +62,11 @@ cd site && python3 -m http.server 8000                             # open http:/
 - Every page's head carries `<link rel="canonical">`, `<link rel="alternate" type="text/markdown" href="llms.txt">` and the sitemap link; the Play page gets them from the Web preset's `html/head_include`, and `tools/web_postexport.py` adds its meta description and replaces Godot's bare `<noscript>` line with a description and a link home.
 - A project site's own `robots.txt` is ignored (crawlers only read the domain root), so the sitemap has to be submitted by hand: Bing Webmaster Tools and Google Search Console.
 
+### Loading screen
+
+- Every page starts behind a full-screen cover (Peeta under a "Please wait a sec" bubble) that lifts once the page has laid out and its fonts are in, at most 8 s in all, so visitors never see a half-drawn page. Without JavaScript it never shows; the game at `/play/` keeps Godot's loading screen.
+- It's a shared piece (`tools/site_parts/loader.html`, sprite and words in `loader.json`, drawn by `tools/pixel_sprite.py`) with its styles in `site/pixel-loader.css`. See "Loading screen" in CLAUDE.md.
+
 ### Settings and Stats for nerds
 
 - The gear (top right) opens Settings (`site/settings.js`): Language (with a "Want a language added?" link to #2), an App row (Install app) and Stats for nerds, whose **DEBUG** button opens `site/debug/`. The × or Esc closes it, and so does a tap on the backdrop.
