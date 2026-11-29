@@ -17,12 +17,14 @@
   <link rel="manifest" href="../manifest.webmanifest">
   <meta name="theme-color" content="#000000">
   <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../nav-menu.css">
   <link rel="stylesheet" href="../pixel-loader.css">
   <link rel="stylesheet" href="../install-app.css">
   <link rel="stylesheet" href="../terminal-screen.css">
   <!-- Not deferred: it keeps the browser's install offer even if it comes early (install-app.js). -->
   <script src="../install-app.js"></script>
   <script src="../settings.js" defer></script>
+  <script src="../nav-menu.js" defer></script>
   <script src="../terminal-screen.js" defer></script>
   <script src="debug.js" defer></script>
 </head>
@@ -68,15 +70,30 @@
   <div class="wrap">
     <!-- one-source:header (tools/sync_site.py; edit tools/site_parts/header.html) -->
     <header class="top">
-      <a class="brand" href="../"><img src="../icon.png" alt="">Sinoi the Fisherman</a>
-      <nav>
-        <a href="../play/">Play</a>
-        <a href="../#about">About</a>
-        <a href="../#install">Install</a>
-        <a href="../#saves">Saves</a>
-        <a href="../#docs">Docs</a>
-        <a href="../privacy.html">Privacy</a>
-        <a href="https://github.com/Deovandski/Sinoi-the-fisherman">GitHub</a>
+      <a class="brand" href="../"><img src="../icon.png" alt=""><span class="brand__name" translate="no">Sinoi the Fisherman</span></a>
+      <!-- Main menu: a row of links, a drop-down on phones (nav-menu.css/.js; the list is tools/site_parts/nav.json). -->
+      <nav class="navmenu navmenu--end" aria-label="Main" data-navmenu>
+        <ul class="navmenu__row">
+          <li><a href="../play/">Play</a></li>
+          <li><a href="../#about">About</a></li>
+          <li><a href="../#install">Install</a></li>
+          <li><a href="../#saves">Saves</a></li>
+          <li><a href="../#docs">Docs</a></li>
+          <li><a href="../privacy.html">Privacy</a></li>
+          <li><a href="https://github.com/Deovandski/Sinoi-the-fisherman">GitHub</a></li>
+        </ul>
+        <details class="navmenu__drop">
+          <summary><span class="navmenu__here">Menu</span><span class="navmenu__caret" aria-hidden="true">▾</span></summary>
+          <ul class="navmenu__list">
+            <li><a href="../play/">Play</a></li>
+            <li><a href="../#about">About</a></li>
+            <li><a href="../#install">Install</a></li>
+            <li><a href="../#saves">Saves</a></li>
+            <li><a href="../#docs">Docs</a></li>
+            <li><a href="../privacy.html">Privacy</a></li>
+            <li><a href="https://github.com/Deovandski/Sinoi-the-fisherman">GitHub</a></li>
+          </ul>
+        </details>
       </nav>
       <!-- The gear opens Settings (settings.js). Gear.astro in Deovandski/Deovandski-repo-template. -->
       <button class="gear" id="gear" type="button" aria-haspopup="dialog" aria-controls="site-settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6a.5.5 0 0 0 .1-.6l-2-3.5a.5.5 0 0 0-.6-.2l-2.5 1a7.5 7.5 0 0 0-1.7-1l-.4-2.6a.5.5 0 0 0-.5-.5h-4a.5.5 0 0 0-.5.4l-.4 2.7c-.6.2-1.2.6-1.7 1l-2.5-1a.5.5 0 0 0-.6.2l-2 3.5a.5.5 0 0 0 .1.6L4.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6a.5.5 0 0 0-.1.6l2 3.5c.1.2.4.3.6.2l2.5-1c.5.4 1.1.8 1.7 1l.4 2.6c0 .3.2.5.5.5h4c.3 0 .5-.2.5-.4l.4-2.7c.6-.2 1.2-.6 1.7-1l2.5 1c.2.1.5 0 .6-.2l2-3.5a.5.5 0 0 0-.1-.6L19.4 13ZM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"/></svg></button>

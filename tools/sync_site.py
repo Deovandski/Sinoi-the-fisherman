@@ -10,7 +10,8 @@ and is rebuilt from:
     loader       tools/site_parts/loader.html (every page, first in <body>): the
                  loading screen, its sprite drawn by tools/pixel_sprite.py from
                  tools/site_parts/loader.json, which also holds its words
-    header       tools/site_parts/header.html (every page): the top bar, the
+    header       tools/site_parts/header.html (every page): the top bar (with the
+                 main menu built from tools/site_parts/nav.json), the
                  gear and the Settings dialog (Language, App, Stats for nerds);
                  the language list comes from i18n/<lang>/meta.json
     languages    in each page's <head>: which translations are ready (for
@@ -77,8 +78,35 @@ def language_options() -> str:
     return "\n".join(options)
 
 
-def piece_header() -> str:
+def navmenu(page: str) -> str:
+    """The main menu (NavMenu, site/nav-menu.css): the same links as a row and as the phone drop-down."""
+    nav = json.loads((PARTS / "nav.json").read_text(encoding="utf-8"))
+    here = next((i for i in nav["items"] if i.get("page") == page), None)
+
+    def links() -> list:
+        out = []
+        for i in nav["items"]:
+            current = ' aria-current="page"' if i is here else ""
+            out.append(f'    <li><a href="{html.escape(i["href"])}"{current}>{html.escape(i["label"], quote=False)}</a></li>')
+        return out
+
+    return "\n".join([
+        f'<nav class="navmenu{" navmenu--end" if nav.get("align") == "end" else ""}" aria-label="{html.escape(nav["label"])}" data-navmenu>',
+        '  <ul class="navmenu__row">', *links(), "  </ul>",
+        '  <details class="navmenu__drop">',
+        f'    <summary><span class="navmenu__here">{html.escape(here["label"] if here else nav["menu"], quote=False)}</span>'
+        '<span class="navmenu__caret" aria-hidden="true">▾</span></summary>',
+        '    <ul class="navmenu__list">', *["  " + line for line in links()], "    </ul>",
+        "  </details>",
+        "</nav>",
+    ])
+
+
+def piece_header(page: str = "") -> str:
     text = part("header.html")
+    for line in text.split("\n"):
+        if line.strip() == "{navmenu}":
+            text = text.replace(line, indent(navmenu(page), line[: len(line) - len(line.lstrip())]))
     for line in text.split("\n"):
         if line.strip() == "{language_options}":
             text = text.replace(line, indent(language_options(), line[: len(line) - len(line.lstrip())]))
@@ -215,7 +243,8 @@ def sync(text: str, page: str, names: list) -> tuple[str, list[str]]:
         match = pattern.search(text)
         if not match:
             continue
-        built = i18n().alternates(page) if name == "languages" else PIECES[name]()
+        built = (i18n().alternates(page) if name == "languages" else
+                 PIECES[name](page) if name == "header" else PIECES[name]())
         wanted = indent(built.replace("{root}", root).replace("{home}", home), match.group(1))
         if match.group(3) != wanted:
             text = text[:match.start(3)] + wanted + text[match.end(3):]
