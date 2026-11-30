@@ -42,10 +42,24 @@ a { color: inherit; text-underline-offset: 3px; }
 .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; text-decoration: none; }
 .brand img { width: 32px; height: 32px; image-rendering: pixelated; border-radius: 6px; }
-.top nav { display: flex; gap: 18px; font-size: 15px; flex-wrap: wrap; margin-inline-start: auto; }
+/* The main menu (nav-menu.css): pushed to the end of the bar, next to the gear; on phones a "Menu ▾" button. */
+.top .navmenu { margin-inline-start: auto; font-size: 15px;
+  --nav-accent: var(--sea); --nav-on-accent: var(--foam); --nav-text: var(--ink); --nav-muted: var(--ink-soft);
+  --nav-hover: var(--paper-2); --nav-surface: var(--paper); --nav-line: var(--rule); }
+@media (prefers-color-scheme: dark) { .top .navmenu { --nav-accent: var(--sand); --nav-on-accent: #10202b; } }
+.page-terminal .top .navmenu { --nav-accent: #39ff14; --nav-on-accent: #000; }
+/* Tablets (641-1000px): logo and gear on top, the row of links underneath, so the gear never drops below the logo. */
+@media (min-width: 641px) and (max-width: 1000px) {
+  .top { row-gap: 6px; }
+  .top .navmenu { order: 3; flex-basis: 100%; margin-inline-start: -0.6rem; }
+  .top .navmenu__row a { padding-inline: 0.6rem; }
+}
 @media (max-width: 640px) {
-  .top nav { order: 3; flex-basis: 100%; margin-inline-start: 0; gap: 8px 16px; }
-  .top .gear { margin-inline-start: auto; }
+  .top { flex-wrap: nowrap; gap: 8px; }
+  .brand { min-width: 0; font-size: 15px; gap: 8px; }
+  .top .navmenu summary { padding-inline: 0.75rem; }
+  .brand__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .brand img { flex: none; }
 }
 
 .hero {

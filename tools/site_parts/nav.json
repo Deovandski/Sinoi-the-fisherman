@@ -1,0 +1,37 @@
+{
+ "_about": "The header menu (#34): one list, written by tools/sync_site.py into both the row of links (wide screens) and the phone drop-down, on every page. 'page' marks the item for the page you're on (aria-current, and the phone button's text); pages not in the list show 'menu'. {root} and {home} work as in the other pieces. 'label' is the menu's name for screen readers. 'align': 'end' lines the phone drop-down up with the button's end edge instead of its start, for a button at the end of the bar (here, next to the gear), so the list opens towards the middle of the screen in both reading directions.",
+ "label": "Main",
+ "menu": "Menu",
+ "align": "end",
+ "items": [
+  {
+   "href": "{root}play/",
+   "label": "Play"
+  },
+  {
+   "href": "{home}#about",
+   "label": "About"
+  },
+  {
+   "href": "{home}#install",
+   "label": "Install"
+  },
+  {
+   "href": "{home}#saves",
+   "label": "Saves"
+  },
+  {
+   "href": "{home}#docs",
+   "label": "Docs"
+  },
+  {
+   "href": "{root}privacy.html",
+   "label": "Privacy",
+   "page": "privacy.html"
+  },
+  {
+   "href": "https://github.com/Deovandski/Sinoi-the-fisherman",
+   "label": "GitHub"
+  }
+ ]
+}

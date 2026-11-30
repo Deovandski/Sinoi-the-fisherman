@@ -62,6 +62,10 @@ cd site && python3 -m http.server 8000                             # open http:/
 - Every page's head carries `<link rel="canonical">`, `<link rel="alternate" type="text/markdown" href="llms.txt">` and the sitemap link; the Play page gets them from the Web preset's `html/head_include`, and `tools/web_postexport.py` adds its meta description and replaces Godot's bare `<noscript>` line with a description and a link home.
 - A project site's own `robots.txt` is ignored (crawlers only read the domain root), so the sitemap has to be submitted by hand: Bing Webmaster Tools and Google Search Console.
 
+### Header menu
+
+- Over 640px the main menu is a row of links; on phones it's one "Menu ▾" button (or the current page's name) that drops down every link. Between 641 and 1000px the links get their own row under the logo and gear. The links live in `tools/site_parts/nav.json`; the component is `site/nav-menu.css` + `site/nav-menu.js`. See "Header menu" in CLAUDE.md.
+
 ### Loading screen
 
 - Every page starts behind a full-screen cover (Peeta under a "Please wait a sec" bubble) that lifts once the page has laid out and its fonts are in, at most 8 s in all, so visitors never see a half-drawn page. Without JavaScript it never shows; the game at `/play/` keeps Godot's loading screen.
