@@ -48,10 +48,14 @@ func _ready() -> void:
 	_picker = UiParts.picker(names, _select)
 	_picker.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	_picker.offset_left = 2
-	_picker.offset_right = -2
+	_picker.offset_right = -UiParts.LAYOUT_WIDTH - 4
 	_picker.offset_top = 2
 	_picker.offset_bottom = 16
 	add_child(_picker)
+	# Two boxes or one box (experiment): switching restarts the fight.
+	UiParts.layout_picker(self, func(_i: int) -> void:
+		_stage.set_layout(FightLayouts.current())
+		_select(_index))
 
 	_slider = DifficultySlider.new()
 	_slider.set_anchors_preset(Control.PRESET_TOP_WIDE)
@@ -80,7 +84,7 @@ func _select(index: int) -> void:
 	_slider.set_level(level)
 	var fingers := tr_n("%d finger", "%d fingers", int(e.fingers)) % int(e.fingers)
 	_stage.play(FightCatalog.create(e.id, _stage.pad_side(), {}, level / float(DifficultySlider.MAX)),
-		{"title": tr(e.name), "body": tr(e.hint), "footer": tr("Difficulty %d/10 - %s") % [level, fingers]})
+		{"title": tr(e.name), "body": tr(FightCatalog.hint(e, _stage.one_box())), "footer": tr("Difficulty %d/10 - %s") % [level, fingers]})
 	_refresh_meter()
 
 

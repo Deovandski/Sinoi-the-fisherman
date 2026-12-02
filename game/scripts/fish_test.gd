@@ -55,10 +55,14 @@ func _ready() -> void:
 	_picker = UiParts.picker(names, _select)
 	_picker.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	_picker.offset_left = 2
-	_picker.offset_right = -2
+	_picker.offset_right = -UiParts.LAYOUT_WIDTH - 4
 	_picker.offset_top = 2
 	_picker.offset_bottom = 16
 	add_child(_picker)
+	# Two boxes or one box (experiment): switching restarts the fight.
+	UiParts.layout_picker(self, func(_i: int) -> void:
+		_stage.set_layout(FightLayouts.current())
+		_select(_index))
 
 	_stats = UiParts.status_row(self, 19, _copy_results)
 	_select.call_deferred(0)

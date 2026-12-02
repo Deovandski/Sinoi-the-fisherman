@@ -6,9 +6,11 @@ extends RefCounted
 
 static func header(screen: String, motion_sensor: bool) -> String:
 	var screen_size := DisplayServer.screen_get_size()
-	return "Sinoi the Fisherman %s, build %s, %s, screen %dx%d, motion sensor %s" % [screen,
+	var layout := FightLayouts.current()
+	return "Sinoi the Fisherman %s, build %s, %s, screen %dx%d, motion sensor %s, layout %s (gap %d, speed %d%%)" % [screen,
 		ProjectSettings.get_setting("application/config/version"), OS.get_name(),
-		screen_size.x, screen_size.y, "yes" if motion_sensor else "no"]
+		screen_size.x, screen_size.y, "yes" if motion_sensor else "no",
+		layout.get("id", "?"), int(layout.get("gap", 0)), roundi(float(layout.get("speed", 1.0)) * 100.0)]
 
 
 ## "caught | lost | avg catch s | accuracy %" for one session.

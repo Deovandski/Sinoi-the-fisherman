@@ -66,11 +66,19 @@ msgid_plural "%d pearls"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/fight/fight_stage.gd:320
+#: scripts/fight/fight_stage.gd:451
+msgid "Touch under the box to start"
+msgstr ""
+
+#: scripts/fight/fight_stage.gd:451
+msgid "Touch the box to start"
+msgstr ""
+
+#: scripts/fight/fight_stage.gd:451
 msgid "Touch the bottom box to start"
 msgstr ""
 
-#: scripts/fight/fight_stage.gd:320
+#: scripts/fight/fight_stage.gd:452
 #, c-format
 msgid "Starting in %d..."
 msgstr ""
@@ -194,11 +202,27 @@ msgstr ""
 msgid "Lift OK"
 msgstr ""
 
-#: scripts/fight/modes/lost_ref.gd:51
+#: scripts/fight/modes/lost_ref.gd:54
+msgid "The gap is going away!"
+msgstr ""
+
+#: scripts/fight/modes/lost_ref.gd:54
 msgid "Bottom box going out!"
 msgstr ""
 
-#: scripts/fight/modes/lost_ref.gd:55
+#: scripts/fight/modes/lost_ref.gd:56
+msgid "Play right under your finger"
+msgstr ""
+
+#: scripts/fight/modes/lost_ref.gd:56
+msgid "Play in the TOP box"
+msgstr ""
+
+#: scripts/fight/modes/lost_ref.gd:59
+msgid "The gap is back!"
+msgstr ""
+
+#: scripts/fight/modes/lost_ref.gd:59
 msgid "Back to the bottom box!"
 msgstr ""
 
@@ -301,50 +325,50 @@ msgid "Find the squares"
 msgstr ""
 
 #: scripts/fish_test.gd:54
-#: scripts/fish_test.gd:79
+#: scripts/fish_test.gd:83
 #, c-format
 msgid "%d section"
 msgid_plural "%d sections"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/fish_test.gd:79
+#: scripts/fish_test.gd:83
 #, c-format
 msgid "%d-%d pearls"
 msgstr ""
 
-#: scripts/fish_test.gd:102
+#: scripts/fish_test.gd:106
 #, c-format
 msgid "Section %d/%d: %s"
 msgstr ""
 
-#: scripts/fish_test.gd:104
+#: scripts/fish_test.gd:108
 #, c-format
 msgid "\nStrong finish! Head start +%d%%"
 msgstr ""
 
-#: scripts/fish_test.gd:113
+#: scripts/fish_test.gd:117
 #, c-format
 msgid "Caught %s!\n%s, %.1f cm, +%d pearls%s\nStreak %d (best %d)"
 msgstr ""
 
-#: scripts/fish_test.gd:119
+#: scripts/fish_test.gd:123
 #, c-format
 msgid "\nStreak of %d lost"
 msgstr ""
 
-#: scripts/fish_test.gd:121
+#: scripts/fish_test.gd:125
 #, c-format
 msgid "%s got away%s"
 msgstr ""
 
-#: scripts/fish_test.gd:166
+#: scripts/fish_test.gd:170
 #, c-format
 msgid "Won %d Lost %d Streak %d Lv %.1f"
 msgstr ""
 
-#: scripts/fish_test.gd:215
-#: scripts/touch_test.gd:188
+#: scripts/fish_test.gd:219
+#: scripts/touch_test.gd:192
 msgid "Results copied"
 msgstr ""
 
@@ -455,28 +479,28 @@ msgstr ""
 msgid "Save reset."
 msgstr ""
 
-#: scripts/touch_test.gd:81
+#: scripts/touch_test.gd:85
 #, c-format
 msgid "%d finger"
 msgid_plural "%d fingers"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/touch_test.gd:83
+#: scripts/touch_test.gd:87
 #, c-format
 msgid "Difficulty %d/10 - %s"
 msgstr ""
 
-#: scripts/touch_test.gd:112
+#: scripts/touch_test.gd:116
 #, c-format
 msgid "Caught! %.1f s"
 msgstr ""
 
-#: scripts/touch_test.gd:116
+#: scripts/touch_test.gd:120
 msgid "It got away"
 msgstr ""
 
-#: scripts/touch_test.gd:131
+#: scripts/touch_test.gd:135
 #, c-format
 msgid "Caught %d  Lost %d"
 msgstr ""
@@ -491,11 +515,11 @@ msgstr ""
 msgid "Hard"
 msgstr ""
 
-#: scripts/ui/ui_parts.gd:44
+#: scripts/ui/ui_parts.gd:73
 msgid "< Back"
 msgstr ""
 
-#: scripts/ui/ui_parts.gd:49
+#: scripts/ui/ui_parts.gd:78
 msgid "Copy"
 msgstr ""
 
@@ -587,6 +611,10 @@ msgstr ""
 msgid "Keep your finger on the moving ring. Watch the top box, play in the bottom one."
 msgstr ""
 
+#. data/fight_modes.json: slide_guide.hint_one_box
+msgid "Keep your finger on the moving ring. Rest your finger under the box: the touch counts at the cursor just above it."
+msgstr ""
+
 #. data/fight_modes.json: shake_rub.name
 msgid "Shake"
 msgstr ""
@@ -595,12 +623,20 @@ msgstr ""
 msgid "Shake the phone on SHAKE, hold still on STILL. No motion sensor? Rub the bottom box back and forth instead."
 msgstr ""
 
+#. data/fight_modes.json: shake_rub.hint_one_box
+msgid "Shake the phone on SHAKE, hold still on STILL. No motion sensor? Rub back and forth under the box instead."
+msgstr ""
+
 #. data/fight_modes.json: tap_tempo.name
 msgid "Tap Tempo"
 msgstr ""
 
 #. data/fight_modes.json: tap_tempo.hint
 msgid "Tap anywhere in the bottom box. Follow the cue: steady beat, faster, slower, or the rhythm shown."
+msgstr ""
+
+#. data/fight_modes.json: tap_tempo.hint_one_box
+msgid "Tap under the box. Follow the cue: steady beat, faster, slower, or the rhythm shown."
 msgstr ""
 
 #. data/fight_modes.json: reel_spin.name
@@ -635,6 +671,10 @@ msgstr ""
 msgid "Slide Guide, but the bottom box sometimes goes out. When it turns red, play in the top box. When the arrow points down, go back."
 msgstr ""
 
+#. data/fight_modes.json: lost_ref.hint_one_box
+msgid "Slide Guide, but the gap above your finger sometimes goes away. When the box turns red, play right under your finger. When it flashes yellow, the gap is back."
+msgstr ""
+
 #. data/fight_modes.json: beat_notes.name
 msgid "Beat Notes"
 msgstr ""
@@ -649,6 +689,58 @@ msgstr ""
 
 #. data/fight_modes.json: twin_drift.hint
 msgid "Index and middle finger: keep one on each square. They drift at different speeds."
+msgstr ""
+
+#. data/fight_layouts.json: two_boxes.name
+msgid "2 boxes (shadow on top)"
+msgstr ""
+
+#. data/fight_layouts.json: two_boxes.short
+msgid "2 boxes"
+msgstr ""
+
+#. data/fight_layouts.json: one_box_gap24_85.name
+#, c-format
+msgid "1 box, finger 24 px below, 85% speed"
+msgstr ""
+
+#. data/fight_layouts.json: one_box_gap24_85.short
+msgid "1 box 24 85%"
+msgstr ""
+
+#. data/fight_layouts.json: one_box_gap32_85.name
+#, c-format
+msgid "1 box, finger 32 px below, 85% speed"
+msgstr ""
+
+#. data/fight_layouts.json: one_box_gap32_85.short
+msgid "1 box 32 85%"
+msgstr ""
+
+#. data/fight_layouts.json: one_box_gap32_80.name
+#, c-format
+msgid "1 box, finger 32 px below, 80% speed"
+msgstr ""
+
+#. data/fight_layouts.json: one_box_gap32_80.short
+msgid "1 box 32 80%"
+msgstr ""
+
+#. data/fight_layouts.json: one_box_gap40_80.name
+#, c-format
+msgid "1 box, finger 40 px below, 80% speed"
+msgstr ""
+
+#. data/fight_layouts.json: one_box_gap40_80.short
+msgid "1 box 40 80%"
+msgstr ""
+
+#. data/fight_layouts.json: one_box_direct.name
+msgid "1 box, finger on top (no gap)"
+msgstr ""
+
+#. data/fight_layouts.json: one_box_direct.short
+msgid "1 box no gap"
 msgstr ""
 
 #. data/balls.json: sapphire (count)

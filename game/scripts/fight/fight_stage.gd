@@ -1,16 +1,26 @@
 class_name FightStage
 extends Control
 ## The fight box itself, shared by the fight-box test and the fish test:
-## the two pads, the meter, the live cue, the intro card and banners, touch
+## the pads, the meter, the live cue, the intro card and banners, touch
 ## routing, the motion sensor and placeholder sounds.
 ##
-## Layout (decided in docs/white-paper/02-design-direction.md):
+## Two layouts to compare (data/fight_layouts.json, picked on the test screens):
+##
+## Two boxes (decided in docs/white-paper/02-design-direction.md):
 ## - the shadow pad (top) shows the full picture and ghost fingers;
 ## - the real pad (bottom) is where fingers go, with light outlines only;
 ## - the meter and the mode's live cue sit between them. The meter has one
 ##   segment per section (a fish can have several; the fight-box test uses one).
 ## The Lost Ref mode takes the top (reference) box away for a while: the
 ## bottom box goes out and the player plays in the top box instead.
+##
+## One box (experiment, 2026-12-02): an offset cursor. A touch counts `gap`
+## pixels above the finger, so the finger rests under what it plays and
+## never covers it; a faint band under the box shows where fingers go, and a
+## thin line joins each finger to its cursor. The mode's clock runs at the
+## layout's `speed` (0.8-0.85) to give some leeway. Meter and cue sit above
+## the box. In Lost Ref the gap goes away instead of a box: the box turns red
+## and the touch counts right under the finger until the gap comes back.
 ##
 ## The stage doesn't know about catches: it reports meter changes and the
 ## screen that owns it decides what they mean.
@@ -47,6 +57,7 @@ var _side := 120.0
 var _top_view: Control
 var _bottom_view: Control
 var _overlay: Control
+var _layout_data := {}    # the current entry of data/fight_layouts.json
 
 
 func _ready() -> void:
@@ -64,6 +75,7 @@ func _ready() -> void:
 	_overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_overlay.draw.connect(_draw_overlay)
 	add_child(_overlay)
+	_layout_data = FightLayouts.current()
 	resized.connect(_layout)
 	_layout()
 
@@ -76,6 +88,7 @@ func play(new_mode: FightMode, intro := {}) -> void:
 		_release_pad_touches(false)
 	mode = new_mode
 	mode.side = _side
+	mode.one_box = one_box()
 	_intro = intro
 	_intro_left = INTRO_TIME if not intro.is_empty() else 0.0
 	if not intro.is_empty():
@@ -104,6 +117,34 @@ func sensor_available() -> bool:
 	return _sensor.available()
 
 
+## Switches layout (an entry of data/fight_layouts.json). The screen restarts
+## the fight afterwards; fingers already down stop counting.
+func set_layout(layout: Dictionary) -> void:
+	if mode != null:
+		_release_pad_touches(false)
+	_layout_data = layout
+	_layout()
+	if mode != null:
+		mode.one_box = one_box()
+
+
+func one_box() -> bool:
+	return int(_layout_data.get("boxes", 2)) == 1
+
+
+## How far above the finger a touch counts, in pixels (0 with two boxes, and
+## while Lost Ref has taken the gap away).
+func gap() -> float:
+	if not one_box() or _pads() == FightMode.Pads.TOP_ONLY:
+		return 0.0
+	return float(_layout_data.get("gap", 0))
+
+
+## How fast the fight runs (1.0 normal).
+func speed() -> float:
+	return clampf(float(_layout_data.get("speed", 1.0)), 0.25, 1.0)
+
+
 # --- Layout ---------------------------------------------------------------------
 
 func _make_view(top: bool) -> Control:
@@ -116,6 +157,7 @@ func _make_view(top: bool) -> Control:
 
 
 func _layout() -> void:
+	# The same box size in both layouts, so tuning in pixels feels the same.
 	_side = floorf(minf(size.x - 16.0, (size.y - MIDDLE - 2.0) / 2.0))
 	if mode != null:
 		mode.side = _side
@@ -123,18 +165,38 @@ func _layout() -> void:
 	_top_view.size = top_rect().size
 	_bottom_view.position = bottom_rect().position
 	_bottom_view.size = bottom_rect().size
+	_bottom_view.visible = not one_box()
 
 
 func top_rect() -> Rect2:
+	if one_box():
+		# Low on the screen (closer to the thumb), with room for the finger
+		# band under it and the meter above it.
+		var band := float(_layout_data.get("gap", 0))
+		var y := maxf(MIDDLE, size.y - _side - band - 6.0)
+		return Rect2(Vector2(floorf((size.x - _side) / 2.0), floorf(y)), Vector2(_side, _side))
 	return Rect2(Vector2(floorf((size.x - _side) / 2.0), 0.0), Vector2(_side, _side))
 
 
 func bottom_rect() -> Rect2:
+	if one_box():
+		return top_rect()
 	return Rect2(Vector2(floorf((size.x - _side) / 2.0), _side + MIDDLE), Vector2(_side, _side))
 
 
 func _active_rect() -> Rect2:
+	if one_box():
+		return top_rect()
 	return top_rect() if _pads() == FightMode.Pads.TOP_ONLY else bottom_rect()
+
+
+## Where a finger has to be to play: the box being played, or with one box
+## the box moved down by the gap (the finger sits under what it plays).
+func _touch_zone() -> Rect2:
+	var box := _active_rect()
+	if one_box():
+		return Rect2(box.position, box.size + Vector2(0.0, gap()))
+	return box
 
 
 func _pads() -> FightMode.Pads:
@@ -157,7 +219,9 @@ func _process(delta: float) -> void:
 			if _touches.has(i):
 				fingers[i] = _to_pad(_touches[i])
 		var playing := mode
-		var amount := playing.step(delta, fingers)
+		# The fight's own clock runs at the layout's speed; the session's
+		# times (ticked) stay in real seconds.
+		var amount := playing.step(delta * speed(), fingers)
 		ticked.emit(delta, playing.take_judgement())
 		_report(amount)
 		for sound in playing.sounds:
@@ -184,7 +248,7 @@ func _input(event: InputEvent) -> void:
 		var at: Vector2 = (make_input_local(event) as InputEventScreenTouch).position
 		if event.pressed:
 			_touches[event.index] = at
-			if _active_rect().grow(4.0).has_point(at) and _pad_touches.size() < mode.max_fingers():
+			if _touch_zone().grow(4.0).has_point(at) and _pad_touches.size() < mode.max_fingers():
 				_pad_touches[event.index] = true
 				_intro_left = 0.0
 				_report(mode.touch(event.index, _to_pad(at), true))
@@ -200,15 +264,16 @@ func _input(event: InputEvent) -> void:
 		# A finger slid into the box being played (Lost Ref moves play between
 		# boxes, and a fish's next section starts a new mode) counts without
 		# having to lift first.
-		if not _pad_touches.has(event.index) and _intro_left <= 0.0 and _active_rect().has_point(to) \
+		if not _pad_touches.has(event.index) and _intro_left <= 0.0 and _touch_zone().has_point(to) \
 				and _pad_touches.size() < mode.max_fingers():
 			_pad_touches[event.index] = true
 			_report(mode.touch(event.index, _to_pad(to), true))
 
 
-## Stage position -> pad space of the box being played.
+## Stage position -> pad space of the box being played (with one box, the
+## point `gap` pixels above the finger).
 func _to_pad(at: Vector2) -> Vector2:
-	return at - _active_rect().position
+	return at - _active_rect().position - Vector2(0.0, gap())
 
 
 ## When play moves to the other box or a new mode starts, fingers stop
@@ -229,7 +294,9 @@ func _release_pad_touches(report := true) -> void:
 
 func _draw() -> void:
 	var top := top_rect()
-	var bar := Rect2(Vector2(top.position.x, top.end.y + 4.0), Vector2(_side, 5.0))
+	# Two boxes: between them. One box: above it (fingers are below).
+	var bar_y := top.position.y - MIDDLE + 3.0 if one_box() else top.end.y + 4.0
+	var bar := Rect2(Vector2(top.position.x, bar_y), Vector2(_side, 5.0))
 	var count := maxi(meter.size(), 1)
 	var gap := 2.0 if count > 1 else 0.0
 	var width := (bar.size.x - gap * (count - 1)) / count
@@ -246,6 +313,10 @@ func _draw() -> void:
 
 
 func _draw_view(view: Control, top: bool) -> void:
+	if one_box():
+		if top:
+			_draw_one_box(view)
+		return
 	var rect := Rect2(Vector2.ZERO, view.size)
 	var pads := _pads()
 	var blink := int(Time.get_ticks_msec() / 150) % 2 == 0
@@ -276,6 +347,64 @@ func _draw_view(view: Control, top: bool) -> void:
 	elif flashing:
 		border = Color("ffd166")
 	view.draw_rect(rect.grow(-(line - 1.0) / 2.0), border, false, line)
+
+
+## One box: the full picture, a cursor where each finger plays, and the
+## Lost Ref states shown on the box itself (pulse, red while the gap is
+## gone, a yellow flash as it comes back).
+func _draw_one_box(view: Control) -> void:
+	var rect := Rect2(Vector2.ZERO, view.size)
+	var pads := _pads()
+	var blink := int(Time.get_ticks_msec() / 150) % 2 == 0
+	view.draw_rect(rect, Color("16324a"))
+	if mode != null:
+		mode.draw_pad(view, true)
+	var i := 0
+	for index in _pad_touches:
+		if not _touches.has(index):
+			continue
+		var color: Color = FINGER_COLORS[mini(i, FINGER_COLORS.size() - 1)]
+		var at := _to_pad(_touches[index])
+		FightMode.ring(view, at, 5.0, color, 2.0)
+		view.draw_circle(at, 1.5, color)
+		i += 1
+	var border := Color("6fa3c0")
+	var line := 1.0
+	match pads:
+		FightMode.Pads.WARN_UP:
+			var pulse := 0.5 + 0.5 * sin(Time.get_ticks_msec() / 1000.0 * TAU * 3.0)
+			border = Color("3d6680").lerp(Color("ef476f"), pulse)
+			line = 1.0 + roundf(pulse * 2.0)
+			view.draw_rect(rect, Color(1, 1, 1, 0.08 * pulse))
+		FightMode.Pads.TOP_ONLY:
+			border = Color("ef476f")
+			line = 2.0
+		FightMode.Pads.BACK_DOWN:
+			border = Color("ffd166")
+			view.draw_rect(rect, Color(1, 0.82, 0.4, 0.3 if blink else 0.1))
+	view.draw_rect(rect.grow(-(line - 1.0) / 2.0), border, false, line)
+
+
+## One box: the band under the box where fingers rest, and a thin line from
+## each finger up to the point it plays.
+func _draw_finger_band() -> void:
+	var box := top_rect()
+	var band := float(_layout_data.get("gap", 0))
+	if band > 0.0:
+		var strip := Rect2(Vector2(box.position.x, box.end.y), Vector2(box.size.x, band))
+		_overlay.draw_rect(strip, Color(1, 1, 1, 0.04))
+		_overlay.draw_rect(strip, Color("3d6680"), false, 1.0)
+	if gap() <= 0.0:
+		return
+	var i := 0
+	for index in _pad_touches:
+		if not _touches.has(index):
+			continue
+		var color: Color = FINGER_COLORS[mini(i, FINGER_COLORS.size() - 1)]
+		var finger: Vector2 = _touches[index]
+		var cursor := finger - Vector2(0.0, gap())
+		_overlay.draw_line(cursor + Vector2(0, 5), finger, Color(color, 0.45), 1.0)
+		i += 1
 
 
 ## Ghost fingers on the reference box, real dots on the box being played.
@@ -309,6 +438,8 @@ func _draw_arrow(view: Control, at: Vector2, dir: float) -> void:
 func _draw_overlay() -> void:
 	if mode == null:
 		return
+	if one_box():
+		_draw_finger_band()
 	var card := top_rect().grow(-6.0)
 	if _intro_left > 0.0:
 		_overlay.draw_rect(card, Color(0.04, 0.09, 0.14, 0.92))
@@ -317,7 +448,8 @@ func _draw_overlay() -> void:
 		FightMode.text(_overlay, Vector2(card.get_center().x, card.position.y + 10.0), str(_intro.get("title", "")), Color("ffd166"), 10)
 		_overlay.draw_multiline_string(font, card.position + Vector2(6, 26), str(_intro.get("body", "")), HORIZONTAL_ALIGNMENT_CENTER, card.size.x - 12.0, 7, -1, Color("eef6fa"))
 		FightMode.text(_overlay, Vector2(card.get_center().x, card.end.y - 22.0), str(_intro.get("footer", "")), Color("9fc3d6"))
-		var start := tr("Touch the bottom box to start") if not mode.uses_motion() else tr("Starting in %d...") % ceili(_intro_left)
+		var touch_to_start := tr("Touch under the box to start") if one_box() and gap() > 0.0 else (tr("Touch the box to start") if one_box() else tr("Touch the bottom box to start"))
+		var start := touch_to_start if not mode.uses_motion() else tr("Starting in %d...") % ceili(_intro_left)
 		FightMode.text(_overlay, Vector2(card.get_center().x, card.end.y - 10.0), start, Color("f3e3b3"))
 	elif _banner_left > 0.0:
 		# First line large, any further lines (after "\n") smaller.

@@ -28,6 +28,12 @@ static func entry(id: String) -> Dictionary:
 	return {}
 
 
+## The mode's hint for the intro card. A mode that talks about the two boxes
+## has a "hint_one_box" for the one-box layout (data/fight_layouts.json).
+static func hint(e: Dictionary, one_box: bool) -> String:
+	return str(e.get("hint_one_box", e.get("hint", ""))) if one_box else str(e.get("hint", ""))
+
+
 ## Builds and sets up the mode `id` for a pad of `side` pixels at
 ## `difficulty` (0 easiest .. 1 hardest). `overrides` replace tuning values
 ## (tests use it to fix the random seed).

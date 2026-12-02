@@ -16,6 +16,7 @@ What it collects
   after: tr("Caught %d") % n).
 - From game/data/*.json, the fields the game shows through tr(): fish names,
   regions, descriptions and lore; quality names; fight mode names and hints;
+  fight-box layout names;
   ball names (as "%d sapphire" / "%d sapphires", see balls.gd); the support text.
 The file has no creation date, so it only changes when the strings do.
 """
@@ -69,9 +70,13 @@ def collect() -> dict:
     for q in fish.get("rewards", {}).get("quality_names", []):
         add(po_escape(q), None, "#. data/fish.json: rewards.quality_names")
     for m in data("fight_modes.json").get("modes", []):
-        for key in ("name", "hint"):
+        for key in ("name", "hint", "hint_one_box"):
             if m.get(key):
                 add(po_escape(m[key]), None, f"#. data/fight_modes.json: {m['id']}.{key}")
+    for layout in data("fight_layouts.json").get("layouts", []):
+        for key in ("name", "short"):
+            if layout.get(key):
+                add(po_escape(layout[key]), None, f"#. data/fight_layouts.json: {layout['id']}.{key}")
     for b in data("balls.json").get("balls", []):
         if b.get("pearls", 1) > 1:
             add(po_escape(f"%d {b['name']}"), po_escape(f"%d {b['name']}s"), f"#. data/balls.json: {b['name']} (count)")
@@ -97,7 +102,7 @@ def render(found: dict) -> str:
     for (msgid, plural), refs in found.items():
         out += [r for r in refs if r.startswith("#.")]
         out += [r for r in refs if r.startswith("#:")]
-        if "%" in msgid:
+        if re.search(r"%[-+ #0]*\d*(?:\.\d+)?[dsfiuxX]", msgid):
             out.append("#, c-format")
         out.append(f'msgid "{msgid}"')
         if plural is None:

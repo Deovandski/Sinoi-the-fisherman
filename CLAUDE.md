@@ -99,6 +99,7 @@ godot --headless --path game --import                                   # first 
 godot --headless --path game -s res://tests/test_save_manager.gd        # tests (must pass)
 godot --headless --path game -s res://tests/test_fight_modes.gd
 godot --headless --path game -s res://tests/test_fish_fights.gd
+godot --headless --path game -s res://tests/test_fight_layouts.gd
 mkdir -p site/play && godot --headless --path game --export-release "Web" ../site/play/index.html && python3 tools/web_postexport.py site/play
 python3 tools/build_llms_full.py site                                   # after the export
 python3 tools/build_stats.py site                                       # after the export: stats.json for the debug page

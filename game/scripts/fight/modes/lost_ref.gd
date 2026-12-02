@@ -10,6 +10,9 @@ extends FightMode
 ## 4. The top box returns as the reference and play is normal again.
 ## The host moves input between the boxes and draws the red-out, arrows and
 ## flashes; this only keeps the clock.
+## In the one-box layout (experiment) the gap is what goes away: the box
+## pulses, turns red while the touch counts right under the finger, then
+## flashes yellow as the gap comes back.
 
 var inner: FightMode
 var state := Pads.NORMAL
@@ -48,11 +51,12 @@ func _step(delta: float, fingers: Dictionary) -> float:
 	inner.sounds.clear()
 	match state:
 		Pads.WARN_UP:
-			cue = tr("Bottom box going out!")
+			cue = tr("The gap is going away!") if one_box else tr("Bottom box going out!")
 		Pads.TOP_ONLY:
-			cue = "Play in the TOP box" if inner.cue == "" else inner.cue
+			var fallback := tr("Play right under your finger") if one_box else tr("Play in the TOP box")
+			cue = fallback if inner.cue == "" else inner.cue
 		Pads.BACK_DOWN:
-			cue = tr("Back to the bottom box!")
+			cue = tr("The gap is back!") if one_box else tr("Back to the bottom box!")
 		_:
 			cue = inner.cue
 	return change

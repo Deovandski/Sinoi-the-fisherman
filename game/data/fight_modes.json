@@ -1,5 +1,5 @@
 {
-	"_about": "Fight-box modes for the touch test. Every mode can be played easy or hard: a tuning value written as [easy, hard] is blended by the difficulty (0 = easiest, 1 = hardest; the touch test's slider shows it as 0-10, default 5). A plain number stays the same at every difficulty. Later each fish will set its own difficulty per mode. Meter changes are fractions of the catch meter (start 0.25, catch at 1.0, escape at 0). See docs/white-paper/04-fight-box-modes.md.",
+	"_about": "Fight-box modes for the touch test. Every mode can be played easy or hard: a tuning value written as [easy, hard] is blended by the difficulty (0 = easiest, 1 = hardest; the touch test's slider shows it as 0-10, default 5). A plain number stays the same at every difficulty. Later each fish will set its own difficulty per mode. Meter changes are fractions of the catch meter (start 0.25, catch at 1.0, escape at 0). A mode whose hint talks about the two boxes also has 'hint_one_box', shown in the one-box layout (data/fight_layouts.json). See docs/white-paper/04-fight-box-modes.md.",
 	"modes": [
 		{
 			"id": "slide_guide",
@@ -7,6 +7,7 @@
 			"script": "res://scripts/fight/modes/slide_guide.gd",
 			"fingers": 1,
 			"hint": "Keep your finger on the moving ring. Watch the top box, play in the bottom one.",
+			"hint_one_box": "Keep your finger on the moving ring. Rest your finger under the box: the touch counts at the cursor just above it.",
 			"tuning": {"radius": [16, 9], "speed": [0.7, 1.4], "speed_wobble": [0.25, 0.45], "fill": [0.15, 0.1], "drain": [0.06, 0.14]}
 		},
 		{
@@ -15,6 +16,7 @@
 			"script": "res://scripts/fight/modes/shake_rub.gd",
 			"fingers": 1,
 			"hint": "Shake the phone on SHAKE, hold still on STILL. No motion sensor? Rub the bottom box back and forth instead.",
+			"hint_one_box": "Shake the phone on SHAKE, hold still on STILL. No motion sensor? Rub back and forth under the box instead.",
 			"tuning": {"shake_threshold": [5.0, 9.0], "rub_speed": [150, 260], "fill": [0.16, 0.11], "still_fill": 0.05, "drain": [0.03, 0.07], "too_much": [0.15, 0.35], "shake_min": 2.0, "shake_max": 3.5, "still_min": [1.0, 1.4], "still_max": [1.8, 2.6]}
 		},
 		{
@@ -23,6 +25,7 @@
 			"script": "res://scripts/fight/modes/tap_tempo.gd",
 			"fingers": 2,
 			"hint": "Tap anywhere in the bottom box. Follow the cue: steady beat, faster, slower, or the rhythm shown.",
+			"hint_one_box": "Tap under the box. Follow the cue: steady beat, faster, slower, or the rhythm shown.",
 			"tuning": {"bpm": [96, 136], "phase_time": 6.0, "fast_rate": [4.5, 7.5], "slow_low": [1.2, 1.6], "slow_high": [3.0, 2.3], "perfect": [0.09, 0.05], "good": [0.18, 0.11], "hit": 0.035, "miss": [0.02, 0.04], "rate_fill": 0.1, "rate_drain": [0.04, 0.08]}
 		},
 		{
@@ -55,6 +58,7 @@
 			"script": "res://scripts/fight/modes/lost_ref.gd",
 			"fingers": 1,
 			"hint": "Slide Guide, but the bottom box sometimes goes out. When it turns red, play in the top box. When the arrow points down, go back.",
+			"hint_one_box": "Slide Guide, but the gap above your finger sometimes goes away. When the box turns red, play right under your finger. When it flashes yellow, the gap is back.",
 			"tuning": {"inner": "slide_guide", "every_min": [8.0, 4.0], "every_max": [12.0, 7.0], "warn": [1.6, 0.9], "top_min": [3.0, 6.0], "top_max": [4.0, 8.0], "back": [1.4, 0.7]}
 		},
 		{
