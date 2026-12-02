@@ -19,7 +19,11 @@
     </label>
     <p class="setting-link"><a href="https://github.com/Deovandski/Sinoi-the-fisherman/issues/2">Want a language added?</a></p>
     <div class="setting setting-app"><span>App</span>
-      {install_app}
+      <div class="settings-app">
+        {install_app}
+        <!-- Share this page: only inside the installed app (share-page.js, #36). -->
+        {share_page}
+      </div>
     </div>
     <div class="setting setting-debug"><span>Stats for nerds</span><a class="debug-btn" href="{root}debug/" translate="no">DEBUG</a></div>
   </form>

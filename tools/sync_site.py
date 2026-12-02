@@ -12,7 +12,8 @@ and is rebuilt from:
                  tools/site_parts/loader.json, which also holds its words
     header       tools/site_parts/header.html (every page): the top bar (with the
                  main menu built from tools/site_parts/nav.json), the
-                 gear and the Settings dialog (Language, App, Stats for nerds);
+                 gear and the Settings dialog (Language, App with Install app and
+                 Share this page from tools/site_parts/share-page.html, Stats for nerds);
                  the language list comes from i18n/<lang>/meta.json
     languages    in each page's <head>: which translations are ready (for
                  lang.js) and, on indexed pages, hreflang links for search
@@ -110,6 +111,9 @@ def piece_header(page: str = "") -> str:
     for line in text.split("\n"):
         if line.strip() == "{language_options}":
             text = text.replace(line, indent(language_options(), line[: len(line) - len(line.lstrip())]))
+    for line in text.split("\n"):
+        if line.strip() == "{share_page}":
+            text = text.replace(line, indent(part("share-page.html"), line[: len(line) - len(line.lstrip())]))
     for line in text.split("\n"):
         if line.strip() == "{install_app}":
             text = text.replace(line, indent(part("install-app.html"), line[: len(line) - len(line.lstrip())]))
