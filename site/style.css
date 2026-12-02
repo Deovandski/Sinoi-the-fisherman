@@ -178,7 +178,10 @@ footer p { margin: 4px 0; }
 .site-settings .setting { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
 .site-settings .setting > span { font-weight: 700; }
 .site-settings .setting-app { align-items: flex-start; }
-.site-settings .setting-app .install-app { justify-items: end; text-align: end; max-width: 72%; font-size: 15px; --install-accent: var(--sand); --install-ink: #10202b; --install-muted: var(--ink-soft); }
+.site-settings .settings-app { display: grid; gap: 10px; justify-items: end; max-width: 72%; }
+/* Share this page (share-page.css, #36): under Install app, in the installed app only. */
+.site-settings .share-page { justify-items: end; text-align: end; font-size: 15px; --share-accent: var(--ink); --share-muted: var(--ink-soft); }
+.site-settings .setting-app .install-app { justify-items: end; text-align: end; font-size: 15px; --install-accent: var(--sand); --install-ink: #10202b; --install-muted: var(--ink-soft); }
 .site-settings .setting-debug { border-bottom: 0; }
 /* The DEBUG button looks like the terminal it opens (debug/): black, green, monospace, a soft glow. */
 .site-settings .debug-btn { font: 700 14px/1 ui-monospace, "Cascadia Mono", Consolas, monospace; letter-spacing: .12em; padding: 11px 16px; border-radius: 8px; background: #000; color: #39ff14; text-decoration: none; text-shadow: 0 0 6px rgba(57, 255, 20, .6); border: 1px solid #1f6f12; }

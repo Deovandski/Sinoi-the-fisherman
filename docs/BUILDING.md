@@ -62,6 +62,10 @@ cd site && python3 -m http.server 8000                             # open http:/
 - Every page's head carries `<link rel="canonical">`, `<link rel="alternate" type="text/markdown" href="llms.txt">` and the sitemap link; the Play page gets them from the Web preset's `html/head_include`, and `tools/web_postexport.py` adds its meta description and replaces Godot's bare `<noscript>` line with a description and a link home.
 - A project site's own `robots.txt` is ignored (crawlers only read the domain root), so the sitemap has to be submitted by hand: Bing Webmaster Tools and Google Search Console.
 
+### Share this page
+
+- Inside the installed app there's no address bar, so Settings › App has a **Share this page** button (`site/share-page.js` + `.css`, ported from Deovandski/Deovandski's `SharePage.astro`). It opens the device's share sheet with the page's title and full address (query and hash too); with no share sheet it copies the address and says "Link copied. Paste it anywhere.", and if the clipboard is refused it shows the address. Closing the share sheet says nothing. It saves and sends nothing, and shows only in the installed app (`display-mode: standalone`, or iOS's home-screen app). Its words are in `tools/site_parts/share-page.html`, so the translations reach them.
+
 ### Header menu
 
 - Over 640px the main menu is a row of links; on phones it's one "Menu ▾" button (or the current page's name) that drops down every link. Between 641 and 1000px the links get their own row under the logo and gear. The links live in `tools/site_parts/nav.json`; the component is `site/nav-menu.css` + `site/nav-menu.js`. See "Header menu" in CLAUDE.md.
@@ -73,7 +77,7 @@ cd site && python3 -m http.server 8000                             # open http:/
 
 ### Settings and Stats for nerds
 
-- The gear (top right) opens Settings (`site/settings.js`): Language (with a "Want a language added?" link to #2), an App row (Install app) and Stats for nerds, whose **DEBUG** button opens `site/debug/`. The × or Esc closes it, and so does a tap on the backdrop.
+- The gear (top right) opens Settings (`site/settings.js`): Language (with a "Want a language added?" link to #2), an App row (Install app, and inside the installed app a **Share this page** button, `site/share-page.js`, from `tools/site_parts/share-page.html`) and Stats for nerds, whose **DEBUG** button opens `site/debug/`. The × or Esc closes it, and so does a tap on the backdrop.
 - The debug page reads `site/stats.json`, written by `python3 tools/build_stats.py site` after the web export (CI does it; locally run it yourself, or the page says stats.json is missing). See "Stats for nerds" in CLAUDE.md for how to add a line.
 
 ### Translations

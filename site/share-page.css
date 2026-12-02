@@ -1,0 +1,23 @@
+/* SharePage (share-page.js): a "Share this page" button, styles.
+   Ported from Deovandski/Deovandski src/components/reusable/SharePage.astro (#452/#453 there, #36 here).
+   Theming: --share-accent (the outline and text, default #39c5bb), --share-muted (the line under it, default #9aa6b8). */
+.share-page { display: grid; gap: 0.35rem; justify-items: start; }
+.share-page[hidden] { display: none; }
+.share-page__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font: inherit;
+  font-weight: 700;
+  min-height: 44px; /* touch first */
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  border: 2px solid var(--share-accent, #39c5bb);
+  background: transparent;
+  color: var(--share-accent, #39c5bb);
+  cursor: pointer;
+}
+.share-page__btn:hover { background: color-mix(in srgb, var(--share-accent, #39c5bb) 15%, transparent); }
+.share-page__btn:focus-visible { outline: 2px solid var(--share-accent, #39c5bb); outline-offset: 3px; }
+.share-page__note { margin: 0; font-size: 0.9em; color: var(--share-muted, #9aa6b8); overflow-wrap: anywhere; }
+.share-page__note:empty { display: none; }
