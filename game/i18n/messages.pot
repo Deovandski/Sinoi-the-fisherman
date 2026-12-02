@@ -66,19 +66,23 @@ msgid_plural "%d pearls"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/fight/fight_stage.gd:454
+#: scripts/fight/fight_stage.gd:112
+msgid "Finger right on the box"
+msgstr ""
+
+#: scripts/fight/fight_stage.gd:112
+msgid "Finger under the box"
+msgstr ""
+
+#: scripts/fight/fight_stage.gd:358
 msgid "Touch under the box to start"
 msgstr ""
 
-#: scripts/fight/fight_stage.gd:454
+#: scripts/fight/fight_stage.gd:358
 msgid "Touch the box to start"
 msgstr ""
 
-#: scripts/fight/fight_stage.gd:454
-msgid "Touch the bottom box to start"
-msgstr ""
-
-#: scripts/fight/fight_stage.gd:455
+#: scripts/fight/fight_stage.gd:359
 #, c-format
 msgid "Starting in %d..."
 msgstr ""
@@ -99,179 +103,106 @@ msgstr ""
 #: scripts/fight/modes/beat_notes.gd:100
 #: scripts/fight/modes/beat_notes.gd:116
 #: scripts/fight/modes/beat_notes.gd:133
-#: scripts/fight/modes/hold_hop.gd:91
 msgid "OK"
 msgstr ""
 
 #: scripts/fight/modes/beat_notes.gd:128
-#: scripts/fight/modes/flick_hookset.gd:71
 msgid "Early"
 msgstr ""
 
 #: scripts/fight/modes/beat_notes.gd:130
-#: scripts/fight/modes/hold_hop.gd:91
 #: scripts/fight/modes/tap_tempo.gd:158
 msgid "Perfect"
 msgstr ""
 
 #: scripts/fight/modes/beat_notes.gd:136
-#: scripts/fight/modes/flick_hookset.gd:71
-#: scripts/fight/modes/hold_hop.gd:91
 #: scripts/fight/modes/tap_tempo.gd:158
 msgid "Good"
 msgstr ""
 
-#: scripts/fight/modes/flick_hookset.gd:27
-msgid "Good wait"
-msgstr ""
-
-#: scripts/fight/modes/flick_hookset.gd:30
-msgid "Too slow"
-msgstr ""
-
-#: scripts/fight/modes/flick_hookset.gd:34
-msgid "X: don't flick!"
-msgstr ""
-
-#: scripts/fight/modes/flick_hookset.gd:38
-msgid "Flick on the ring"
-msgstr ""
-
-#: scripts/fight/modes/flick_hookset.gd:62
-msgid "It was an X!"
-msgstr ""
-
-#: scripts/fight/modes/flick_hookset.gd:65
-#: scripts/fight/modes/hold_hop.gd:85
-msgid "Too early"
-msgstr ""
-
-#: scripts/fight/modes/flick_hookset.gd:68
-msgid "Wrong way"
-msgstr ""
-
-#: scripts/fight/modes/flick_hookset.gd:71
-msgid "Hooked!"
-msgstr ""
-
-#: scripts/fight/modes/flick_hookset.gd:71
-msgid "Late"
-msgstr ""
-
-#: scripts/fight/modes/hold_hop.gd:39
-msgid "Press when the ring closes"
-msgstr ""
-
-#: scripts/fight/modes/hold_hop.gd:41
-msgid "Missed"
-msgstr ""
-
-#: scripts/fight/modes/hold_hop.gd:45
-msgid "LIFT!"
-msgstr ""
-
-#: scripts/fight/modes/hold_hop.gd:45
-msgid "Hold..."
-msgstr ""
-
-#: scripts/fight/modes/hold_hop.gd:57
-msgid "Back in the spot!"
-msgstr ""
-
-#: scripts/fight/modes/hold_hop.gd:59
-msgid "Slipped"
-msgstr ""
-
-#: scripts/fight/modes/hold_hop.gd:63
-msgid "Too late"
-msgstr ""
-
-#: scripts/fight/modes/hold_hop.gd:80
-msgid "Off spot"
-msgstr ""
-
-#: scripts/fight/modes/hold_hop.gd:106
-msgid "Too soon"
-msgstr ""
-
-#: scripts/fight/modes/hold_hop.gd:111
-msgid "Clean lift"
-msgstr ""
-
-#: scripts/fight/modes/hold_hop.gd:111
-msgid "Lift OK"
-msgstr ""
-
-#: scripts/fight/modes/lost_ref.gd:54
-msgid "The gap is going away!"
-msgstr ""
-
-#: scripts/fight/modes/lost_ref.gd:54
-msgid "Bottom box going out!"
-msgstr ""
-
-#: scripts/fight/modes/lost_ref.gd:56
-msgid "Play right under your finger"
-msgstr ""
-
-#: scripts/fight/modes/lost_ref.gd:56
-msgid "Play in the TOP box"
-msgstr ""
-
-#: scripts/fight/modes/lost_ref.gd:59
-msgid "The gap is back!"
-msgstr ""
-
-#: scripts/fight/modes/lost_ref.gd:59
-msgid "Back to the bottom box!"
-msgstr ""
-
-#: scripts/fight/modes/reel_spin.gd:28
+#: scripts/fight/modes/reel_spin.gd:32
 msgid "RUN!"
 msgstr ""
 
-#: scripts/fight/modes/reel_spin.gd:45
+#: scripts/fight/modes/reel_spin.gd:49
 msgid "SNAP!"
 msgstr ""
 
-#: scripts/fight/modes/reel_spin.gd:49
+#: scripts/fight/modes/reel_spin.gd:53
 msgid "Ease off!"
 msgstr ""
 
-#: scripts/fight/modes/reel_spin.gd:49
+#: scripts/fight/modes/reel_spin.gd:53
 msgid "Let it run..."
 msgstr ""
 
-#: scripts/fight/modes/reel_spin.gd:54
+#: scripts/fight/modes/reel_spin.gd:58
 msgid "Reeling"
 msgstr ""
 
-#: scripts/fight/modes/reel_spin.gd:58
+#: scripts/fight/modes/reel_spin.gd:63
+msgid "Onto the disc!"
+msgstr ""
+
+#: scripts/fight/modes/reel_spin.gd:65
 msgid "Spin clockwise"
 msgstr ""
 
-#: scripts/fight/modes/reel_spin.gd:58
+#: scripts/fight/modes/reel_spin.gd:65
 msgid "Other way!"
 msgstr ""
 
-#: scripts/fight/modes/reel_spin.gd:62
+#: scripts/fight/modes/reel_spin.gd:69
+#: scripts/fight/modes/shake_rub.gd:91
 msgid "Too fast!"
 msgstr ""
 
-#: scripts/fight/modes/shake_rub.gd:50
-msgid "SHAKE!"
+#: scripts/fight/modes/shake_rub.gd:78
+msgid "Shake FAST!"
 msgstr ""
 
-#: scripts/fight/modes/shake_rub.gd:50
-msgid "RUB!"
+#: scripts/fight/modes/shake_rub.gd:78
+msgid "Rub FAST!"
 msgstr ""
 
-#: scripts/fight/modes/shake_rub.gd:58
-msgid "STILL..."
+#: scripts/fight/modes/shake_rub.gd:84
+msgid "Faster!"
 msgstr ""
 
-#: scripts/fight/modes/shake_rub.gd:61
-msgid "Too much!"
+#: scripts/fight/modes/shake_rub.gd:88
+msgid "Shake slow..."
+msgstr ""
+
+#: scripts/fight/modes/shake_rub.gd:88
+msgid "Rub slow..."
+msgstr ""
+
+#: scripts/fight/modes/shake_rub.gd:95
+msgid "Slower..."
+msgstr ""
+
+#: scripts/fight/modes/shake_rub.gd:99
+msgid "Keep shaking!"
+msgstr ""
+
+#: scripts/fight/modes/shake_rub.gd:99
+msgid "Keep rubbing!"
+msgstr ""
+
+#: scripts/fight/modes/shake_rub.gd:151
+msgid "FAST"
+msgstr ""
+
+#: scripts/fight/modes/shake_rub.gd:151
+msgid "SLOW"
+msgstr ""
+
+#: scripts/fight/modes/shake_rub.gd:164
+msgid "Shake the phone"
+msgstr ""
+
+#: scripts/fight/modes/shake_rub.gd:164
+msgid "Rub back and forth"
 msgstr ""
 
 #: scripts/fight/modes/slide_guide.gd:24
@@ -312,63 +243,79 @@ msgstr ""
 msgid "%.1f taps/s"
 msgstr ""
 
-#: scripts/fight/modes/twin_drift.gd:37
+#: scripts/fight/modes/twin_drift.gd:40
 msgid "Both squares!"
 msgstr ""
 
-#: scripts/fight/modes/twin_drift.gd:40
+#: scripts/fight/modes/twin_drift.gd:43
 msgid "Index + middle finger"
 msgstr ""
 
-#: scripts/fight/modes/twin_drift.gd:40
+#: scripts/fight/modes/twin_drift.gd:43
 msgid "Find the squares"
 msgstr ""
 
-#: scripts/fish_test.gd:55
-#: scripts/fish_test.gd:89
+#: scripts/fight/modes/wake_trail.gd:71
+msgid "Follow the wake"
+msgstr ""
+
+#: scripts/fight/modes/wake_trail.gd:71
+msgid "Back in the wake!"
+msgstr ""
+
+#: scripts/fight/modes/wake_trail.gd:75
+msgid "Wrong way!"
+msgstr ""
+
+#: scripts/fight/modes/wake_trail.gd:78
+msgid "Keep up!"
+msgstr ""
+
+#: scripts/fish_test.gd:54
+#: scripts/fish_test.gd:79
 #, c-format
 msgid "%d section"
 msgid_plural "%d sections"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/fish_test.gd:89
+#: scripts/fish_test.gd:79
 #, c-format
 msgid "%d-%d pearls"
 msgstr ""
 
-#: scripts/fish_test.gd:112
+#: scripts/fish_test.gd:102
 #, c-format
 msgid "Section %d/%d: %s"
 msgstr ""
 
-#: scripts/fish_test.gd:114
+#: scripts/fish_test.gd:104
 #, c-format
 msgid "\nStrong finish! Head start +%d%%"
 msgstr ""
 
-#: scripts/fish_test.gd:123
+#: scripts/fish_test.gd:113
 #, c-format
 msgid "Caught %s!\n%s, %.1f cm, +%d pearls%s\nStreak %d (best %d)"
 msgstr ""
 
-#: scripts/fish_test.gd:129
+#: scripts/fish_test.gd:119
 #, c-format
 msgid "\nStreak of %d lost"
 msgstr ""
 
-#: scripts/fish_test.gd:131
+#: scripts/fish_test.gd:121
 #, c-format
 msgid "%s got away%s"
 msgstr ""
 
-#: scripts/fish_test.gd:176
+#: scripts/fish_test.gd:166
 #, c-format
 msgid "Won %d Lost %d Streak %d Lv %.1f"
 msgstr ""
 
-#: scripts/fish_test.gd:231
-#: scripts/touch_test.gd:205
+#: scripts/fish_test.gd:218
+#: scripts/touch_test.gd:190
 msgid "Results copied"
 msgstr ""
 
@@ -479,28 +426,28 @@ msgstr ""
 msgid "Save reset."
 msgstr ""
 
-#: scripts/touch_test.gd:92
+#: scripts/touch_test.gd:82
 #, c-format
 msgid "%d finger"
 msgid_plural "%d fingers"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/touch_test.gd:94
+#: scripts/touch_test.gd:84
 #, c-format
 msgid "Difficulty %d/10 - %s"
 msgstr ""
 
-#: scripts/touch_test.gd:123
+#: scripts/touch_test.gd:113
 #, c-format
 msgid "Caught! %.1f s"
 msgstr ""
 
-#: scripts/touch_test.gd:127
+#: scripts/touch_test.gd:117
 msgid "It got away"
 msgstr ""
 
-#: scripts/touch_test.gd:142
+#: scripts/touch_test.gd:132
 #, c-format
 msgid "Caught %d  Lost %d"
 msgstr ""
@@ -515,11 +462,11 @@ msgstr ""
 msgid "Hard"
 msgstr ""
 
-#: scripts/ui/ui_parts.gd:73
+#: scripts/ui/ui_parts.gd:43
 msgid "< Back"
 msgstr ""
 
-#: scripts/ui/ui_parts.gd:78
+#: scripts/ui/ui_parts.gd:48
 msgid "Copy"
 msgstr ""
 
@@ -564,7 +511,7 @@ msgid "Fostwater"
 msgstr ""
 
 #. data/fish.json: magatum.description
-msgid "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Set the hook, survive its runs, then match its tail beat."
+msgid "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Follow its wake, survive its runs, then match its tail beat."
 msgstr ""
 
 #. data/fish.json: magatum.lore
@@ -580,7 +527,7 @@ msgid "Sanbi Dockyard"
 msgstr ""
 
 #. data/fish.json: sanbi.description
-msgid "Placeholder fight for the canon fish. Ignore its decoys, hold steady, and keep going when you lose sight of it."
+msgid "Placeholder fight for the canon fish. Chase its wake, keep its beat, then hold it with two fingers."
 msgstr ""
 
 #. data/fish.json: sanbi.lore
@@ -608,11 +555,15 @@ msgid "Slide Guide"
 msgstr ""
 
 #. data/fight_modes.json: slide_guide.hint
-msgid "Keep your finger on the moving ring. Watch the top box, play in the bottom one."
+msgid "Keep your finger on the moving ring. Rest your finger under the box: the touch counts at the cursor just above it."
 msgstr ""
 
-#. data/fight_modes.json: slide_guide.hint_one_box
-msgid "Keep your finger on the moving ring. Rest your finger under the box: the touch counts at the cursor just above it."
+#. data/fight_modes.json: wake_trail.name
+msgid "Wake Trail"
+msgstr ""
+
+#. data/fight_modes.json: wake_trail.hint
+msgid "The fish swims ahead and leaves a wake. Keep your finger inside the wake and follow it the way the fish went, before its tail fades under you."
 msgstr ""
 
 #. data/fight_modes.json: shake_rub.name
@@ -620,11 +571,7 @@ msgid "Shake"
 msgstr ""
 
 #. data/fight_modes.json: shake_rub.hint
-msgid "Shake the phone on SHAKE, hold still on STILL. No motion sensor? Rub the bottom box back and forth instead."
-msgstr ""
-
-#. data/fight_modes.json: shake_rub.hint_one_box
-msgid "Shake the phone on SHAKE, hold still on STILL. No motion sensor? Rub back and forth under the box instead."
+msgid "Shake the phone slowly on SLOW and fast on FAST. No motion sensor? Rub back and forth under the box instead, slow or fast."
 msgstr ""
 
 #. data/fight_modes.json: tap_tempo.name
@@ -632,10 +579,6 @@ msgid "Tap Tempo"
 msgstr ""
 
 #. data/fight_modes.json: tap_tempo.hint
-msgid "Tap anywhere in the bottom box. Follow the cue: steady beat, faster, slower, or the rhythm shown."
-msgstr ""
-
-#. data/fight_modes.json: tap_tempo.hint_one_box
 msgid "Tap under the box. Follow the cue: steady beat, faster, slower, or the rhythm shown."
 msgstr ""
 
@@ -644,35 +587,7 @@ msgid "Reel Spin"
 msgstr ""
 
 #. data/fight_modes.json: reel_spin.hint
-msgid "Circle your finger clockwise to reel. When the fish runs, ease off or the line snaps."
-msgstr ""
-
-#. data/fight_modes.json: flick_hookset.name
-msgid "Hookset"
-msgstr ""
-
-#. data/fight_modes.json: flick_hookset.hint
-msgid "When the ring closes, flick the way the arrow points. On an X, don't flick."
-msgstr ""
-
-#. data/fight_modes.json: hold_hop.name
-msgid "Hold Hop"
-msgstr ""
-
-#. data/fight_modes.json: hold_hop.hint
-msgid "Press the small spot when the ring closes, hold until it fills, lift on LIFT. Timing costs more than aim."
-msgstr ""
-
-#. data/fight_modes.json: lost_ref.name
-msgid "Lost Ref"
-msgstr ""
-
-#. data/fight_modes.json: lost_ref.hint
-msgid "Slide Guide, but the bottom box sometimes goes out. When it turns red, play in the top box. When the arrow points down, go back."
-msgstr ""
-
-#. data/fight_modes.json: lost_ref.hint_one_box
-msgid "Slide Guide, but the gap above your finger sometimes goes away. When the box turns red, play right under your finger. When it flashes yellow, the gap is back."
+msgid "Slide your finger clockwise around the disc to reel. When the fish runs, ease off or the line snaps."
 msgstr ""
 
 #. data/fight_modes.json: beat_notes.name
@@ -689,67 +604,6 @@ msgstr ""
 
 #. data/fight_modes.json: twin_drift.hint
 msgid "Index and middle finger: keep one on each square. They drift at different speeds."
-msgstr ""
-
-#. data/fight_layouts.json: two_boxes.name
-msgid "2 boxes (shadow on top)"
-msgstr ""
-
-#. data/fight_layouts.json: two_boxes.short
-msgid "2 boxes"
-msgstr ""
-
-#. data/fight_layouts.json: one_box_gap24_85.name
-#, c-format
-msgid "1 box, 24 px gap, 85% speed"
-msgstr ""
-
-#. data/fight_layouts.json: one_box_gap24_85.short
-msgid "1 box 24 85%"
-msgstr ""
-
-#. data/fight_layouts.json: one_box_gap32_85.name
-#, c-format
-msgid "1 box, 32 px gap, 85% speed"
-msgstr ""
-
-#. data/fight_layouts.json: one_box_gap32_85.short
-msgid "1 box 32 85%"
-msgstr ""
-
-#. data/fight_layouts.json: one_box_gap32_85_big.name
-#, c-format
-msgid "1 big box, 32 px gap, 85% speed"
-msgstr ""
-
-#. data/fight_layouts.json: one_box_gap32_85_big.short
-msgid "1 big 32 85%"
-msgstr ""
-
-#. data/fight_layouts.json: one_box_gap32_80.name
-#, c-format
-msgid "1 box, 32 px gap, 80% speed"
-msgstr ""
-
-#. data/fight_layouts.json: one_box_gap32_80.short
-msgid "1 box 32 80%"
-msgstr ""
-
-#. data/fight_layouts.json: one_box_gap40_80.name
-#, c-format
-msgid "1 box, 40 px gap, 80% speed"
-msgstr ""
-
-#. data/fight_layouts.json: one_box_gap40_80.short
-msgid "1 box 40 80%"
-msgstr ""
-
-#. data/fight_layouts.json: one_box_direct.name
-msgid "1 box, no gap (finger on top)"
-msgstr ""
-
-#. data/fight_layouts.json: one_box_direct.short
-msgid "1 box no gap"
 msgstr ""
 
 #. data/balls.json: sapphire (count)

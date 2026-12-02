@@ -14,14 +14,12 @@ func _init() -> void:
 	_test_catalog()
 	_test_every_mode_runs()
 	_test_slide_guide()
-	_test_hold_hop()
+	_test_wake_trail()
 	_test_twin_drift()
 	_test_beat_notes()
 	_test_tap_tempo()
-	_test_lost_ref()
 	_test_shake_rub()
 	_test_reel_spin()
-	_test_flick_hookset()
 	_test_session()
 	_test_difficulty()
 	if _failures == 0:
@@ -31,7 +29,7 @@ func _init() -> void:
 
 func _test_catalog() -> void:
 	var entries := FightCatalog.entries()
-	_check(entries.size() >= 9, "catalog lists at least 9 modes")
+	_check(entries.size() == 7, "catalog lists 7 modes")
 	var ids := {}
 	for e in entries:
 		for key in ["id", "name", "script", "fingers", "hint", "tuning"]:
@@ -46,8 +44,14 @@ func _test_catalog() -> void:
 				pairs += 1
 				_check(v.size() == 2 and typeof(v[0]) in [TYPE_INT, TYPE_FLOAT] and typeof(v[1]) in [TYPE_INT, TYPE_FLOAT], "%s %s is an [easy, hard] pair of numbers" % [e.id, key])
 		_check(pairs >= 3, "%s has at least 3 values that change with difficulty" % e.id)
-	for id in ["slide_guide", "hold_hop", "twin_drift", "beat_notes", "tap_tempo", "lost_ref", "shake_rub"]:
+	for id in ["slide_guide", "wake_trail", "shake_rub", "tap_tempo", "reel_spin", "beat_notes", "twin_drift"]:
 		_check(ids.has(id), "catalog has %s" % id)
+	for id in ["hold_hop", "flick_hookset", "lost_ref"]:
+		_check(not ids.has(id), "%s was removed (2026-12-02)" % id)
+	# The box: 40 px gap and 80% speed; Reel Spin and Beat Notes play with no gap.
+	_check(is_equal_approx(FightCatalog.box_gap(), 40.0) and is_equal_approx(FightCatalog.speed(), 0.8), "the box has a 40 px gap and runs at 80%")
+	_check(FightCatalog.gap("reel_spin") == 0.0 and FightCatalog.gap("beat_notes") == 0.0, "Reel Spin and Beat Notes have no gap")
+	_check(FightCatalog.gap("slide_guide") == 40.0 and FightCatalog.gap("wake_trail") == 40.0, "the other modes use the box's gap")
 
 
 ## Every mode survives a minute of random poking without errors, keeps its
@@ -89,45 +93,6 @@ func _test_slide_guide() -> void:
 	_check(lost < -0.3, "slide guide: missing the ring drains it")
 
 
-func _test_hold_hop() -> void:
-	# Perfect play: press on the spot on time, hold, lift on time.
-	var mode := FightCatalog.create("hold_hop", SIDE, {"seed": 2})
-	var total := 0.0
-	for spot_n in 3:
-		while mode.time < mode.press_at:
-			total += mode.step(DT, {})
-		var spot: Vector2 = mode.spot
-		total += mode.touch(0, spot, true)
-		_check(mode.state == mode.State.HOLD, "hold hop: an on-time press starts the hold")
-		while mode.hold_progress() < 1.0:
-			total += mode.step(DT, {0: spot})
-		total += mode.touch(0, spot, false)
-	_check(total > 0.3, "hold hop: clean presses and lifts fill the meter")
-	# Lifting too soon costs a timing miss.
-	var early := FightCatalog.create("hold_hop", SIDE, {"seed": 2})
-	while early.time < early.press_at:
-		early.step(DT, {})
-	var press := early.touch(0, early.spot, true)
-	early.step(DT, {0: early.spot})
-	var lift := early.touch(0, early.spot, false)
-	_check(lift <= -0.1, "hold hop: lifting too soon is punished")
-	# Aim matters less than timing: an off-centre on-time press still pays.
-	var off_centre := FightCatalog.create("hold_hop", SIDE, {"seed": 2})
-	while off_centre.time < off_centre.press_at:
-		off_centre.step(DT, {})
-	var aimed := off_centre.touch(0, off_centre.spot + Vector2(6, 0), true)
-	_check(aimed > 0.0 and aimed < press, "hold hop: an off-centre press pays less but still pays")
-	# Wandering out of the spot breaks the hold.
-	var slip := FightCatalog.create("hold_hop", SIDE, {"seed": 2})
-	while slip.time < slip.press_at:
-		slip.step(DT, {})
-	slip.touch(0, slip.spot, true)
-	var drift := 0.0
-	for f in 40:
-		drift += slip.step(DT, {0: slip.spot + Vector2(30, 0)})
-	_check(drift <= -0.1, "hold hop: leaving the spot too long breaks the hold")
-
-
 func _test_twin_drift() -> void:
 	var both := FightCatalog.create("twin_drift", SIDE, {"seed": 4})
 	var none := FightCatalog.create("twin_drift", SIDE, {"seed": 4})
@@ -143,7 +108,7 @@ func _test_twin_drift() -> void:
 	_check(gained > 0.5, "twin drift: two fingers on two squares fill the meter")
 	_check(lost < -0.5, "twin drift: no fingers drains it")
 	_check(max_dy <= 30.5, "twin drift: squares stay within one hand's vertical reach")
-	_check(min_gap >= 20.0, "twin drift: squares stay a finger-width apart")
+	_check(min_gap >= 45.5, "twin drift: squares stay two fingers apart, even in the middle")
 
 
 func _test_beat_notes() -> void:
@@ -192,51 +157,130 @@ func _test_tap_tempo() -> void:
 	_check(silent_total < -0.1, "tap tempo: missing beats drains it")
 
 
-func _test_lost_ref() -> void:
-	var mode := FightCatalog.create("lost_ref", SIDE, {"seed": 8, "every_min": 2.0, "every_max": 2.0, "warn": 1.0, "top_min": 3.0, "top_max": 3.0, "back": 1.0})
-	var P := FightMode.Pads
-	_check(mode.pads() == P.NORMAL, "lost ref: starts with both boxes working")
-	var seen: Array = [mode.pads()]
-	var gained_top := 0.0
-	var cued := true
-	while mode.time < 7.5:
-		var fingers := {0: mode.inner.target()}
-		var change := mode.step(DT, fingers)
-		if mode.pads() == P.TOP_ONLY:
-			gained_top += change
-		if mode.pads() != P.NORMAL and mode.cue == "":
-			cued = false
-		if mode.pads() != seen[-1]:
-			seen.append(mode.pads())
-	_check(seen.slice(0, 5) == [P.NORMAL, P.WARN_UP, P.TOP_ONLY, P.BACK_DOWN, P.NORMAL], "lost ref: warn, top box only, back down, normal, in that order")
-	_check(gained_top > 0.0, "lost ref: playing in the top box still fills the meter")
-	_check(cued, "lost ref: every box change comes with a cue")
+## Shaking at `changes` direction changes a second (in the fight's time):
+## acceleration swinging back and forth, as a phone being shaken reports it.
+func _shake(mode: FightMode, changes: float, frames: int, strength := 14.0) -> float:
+	var total := 0.0
+	for f in frames:
+		var t := mode.time
+		mode.motion(Vector3(strength * sin(PI * changes * t), 9.8, 0), true)
+		total += mode.step(DT, {})
+	return total
+
+
+## Rubbing back and forth at `changes` reversals a second (no sensor).
+func _rub(mode: FightMode, changes: float, frames: int) -> float:
+	var total := 0.0
+	for f in frames:
+		mode.motion(Vector3.ZERO, false)
+		var x := 60.0 + 30.0 * cos(PI * changes * mode.time)
+		total += mode.step(DT, {0: Vector2(x, 60)})
+	return total
+
+
+func _shake_mode(fast: bool) -> FightMode:
+	var mode := FightCatalog.create("shake_rub", SIDE, {"seed": 9, "phase_min": 100.0, "phase_max": 100.0})
+	mode.fast = fast
+	return mode
 
 
 func _test_shake_rub() -> void:
-	# With a sensor: shaking during SHAKE fills.
-	var mode := FightCatalog.create("shake_rub", SIDE, {"seed": 9, "shake_min": 100.0, "shake_max": 100.0})
-	var total := 0.0
-	for f in 120:
-		mode.motion(Vector3(20.0 if f % 2 == 0 else -20.0, 9.8, 0), true)
-		total += mode.step(DT, {})
-	_check(mode.has_sensor, "shake: sees the sensor")
-	_check(total > 0.05, "shake: shaking on SHAKE fills the meter")
-	# Without a sensor: rubbing back and forth fills, a still finger doesn't.
-	var rub := FightCatalog.create("shake_rub", SIDE, {"seed": 9, "shake_min": 100.0, "shake_max": 100.0})
-	var rubbed := 0.0
-	for f in 180:
-		rub.motion(Vector3.ZERO, false)
-		var x := 60.0 + 30.0 * sin(f * 0.6)
-		rubbed += rub.step(DT, {0: Vector2(x, 60)})
-	_check(not rub.has_sensor, "shake: falls back to rubbing without a sensor")
-	_check(rubbed > 0.05, "shake: rubbing back and forth fills the meter")
-	var still := FightCatalog.create("shake_rub", SIDE, {"seed": 9, "shake_min": 100.0, "shake_max": 100.0})
+	# With a sensor: only the tempo counts, slow or fast.
+	var fast_on_fast := _shake(_shake_mode(true), 8.0, 180, 25.0)
+	var slow_on_fast := _shake(_shake_mode(true), 2.0, 180)
+	var slow_on_slow := _shake(_shake_mode(false), 2.0, 180)
+	var fast_on_slow := _shake(_shake_mode(false), 8.0, 180, 25.0)
+	_check(fast_on_fast > 0.05, "shake: shaking fast on FAST fills the meter")
+	_check(slow_on_fast < 0.0, "shake: shaking slowly on FAST drains it")
+	_check(slow_on_slow > 0.05, "shake: shaking slowly on SLOW fills the meter")
+	_check(fast_on_slow < 0.0, "shake: shaking fast on SLOW drains it")
+	var check := _shake_mode(false)
+	_shake(check, 2.0, 180)
+	_check(check.has_sensor and check.rate > 1.0 and check.rate < 3.0, "shake: two changes a second read as about 2 (%.1f)" % check.rate)
+	# Not shaking at all on SLOW drains too.
+	var calm := _shake_mode(false)
 	var held := 0.0
 	for f in 180:
+		calm.motion(Vector3(0, 9.8, 0), true)
+		held += calm.step(DT, {})
+	_check(held < 0.0, "shake: holding still on SLOW drains it")
+	# Without a sensor: rubbing, judged the same way.
+	var rub_slow := _shake_mode(false)
+	var rubbed_slow := _rub(rub_slow, 2.0, 180)
+	_check(not rub_slow.has_sensor, "shake: falls back to rubbing without a sensor")
+	_check(rubbed_slow > 0.05, "shake: rubbing slowly on SLOW fills the meter")
+	_check(_rub(_shake_mode(true), 8.0, 180) > 0.05, "shake: rubbing fast on FAST fills the meter")
+	_check(_rub(_shake_mode(false), 8.0, 180) < 0.0, "shake: rubbing fast on SLOW drains it")
+	var still := _shake_mode(false)
+	var still_total := 0.0
+	for f in 180:
 		still.motion(Vector3.ZERO, false)
-		held += still.step(DT, {0: Vector2(60, 60)})
-	_check(held < 0.0, "shake: a still finger doesn't count as rubbing")
+		still_total += still.step(DT, {0: Vector2(60, 60)})
+	_check(still_total < 0.0, "shake: a still finger doesn't count as rubbing")
+	var swipe := _shake_mode(false)
+	var swiped := 0.0
+	for f in 120:
+		swipe.motion(Vector3.ZERO, false)
+		swiped += swipe.step(DT, {0: Vector2(10 + f * 0.8, 60)})
+	_check(swiped < 0.0, "shake: one long swipe isn't rubbing")
+
+
+## The point of the wake laid at time `z` (clamped to the wake's ends).
+func _wake_point(mode: FightMode, z: float) -> Vector2:
+	var trail: Array = mode.trail
+	if z <= trail[0].z:
+		return Vector2(trail[0].x, trail[0].y)
+	for i in range(1, trail.size()):
+		if trail[i].z >= z:
+			var u: float = (z - trail[i - 1].z) / maxf(trail[i].z - trail[i - 1].z, 0.0001)
+			return Vector2(trail[i - 1].x, trail[i - 1].y).lerp(Vector2(trail[i].x, trail[i].y), u)
+	return Vector2(trail[-1].x, trail[-1].y)
+
+
+func _test_wake_trail() -> void:
+	# Following half a second behind the fish, inside the wake: fills.
+	var follow := FightCatalog.create("wake_trail", SIDE, {"seed": 12})
+	var gained := 0.0
+	var in_all := true
+	for f in 300:
+		gained += follow.step(DT, {0: _wake_point(follow, follow.time - 0.5)})
+		in_all = in_all and (f < 2 or follow.inside)
+	_check(gained > 0.3 and in_all, "wake trail: following inside the wake fills the meter")
+	# Off the wake: drains.
+	var off := FightCatalog.create("wake_trail", SIDE, {"seed": 12})
+	var lost := 0.0
+	for f in 300:
+		lost += off.step(DT, {0: Vector2(-40, -40)})
+	_check(lost < -0.3, "wake trail: off the wake drains it")
+	# Going back down the wake (towards its tail): wrong way, drains.
+	var back := FightCatalog.create("wake_trail", SIDE, {"seed": 12})
+	var backwards := 0.0
+	var start := back.time - 0.2
+	var wrong_way := false
+	for f in 60:
+		backwards += back.step(DT, {0: _wake_point(back, start - f * DT * 0.8)})
+		wrong_way = wrong_way or back.cue == back.tr("Wrong way!")
+	_check(backwards < 0.0 and wrong_way, "wake trail: going the wrong way drains it")
+	# Standing still in the wake: fine at first, then the wake fades out
+	# from under the finger.
+	var stay := FightCatalog.create("wake_trail", SIDE, {"seed": 12})
+	var spot := _wake_point(stay, stay.time - 0.3)
+	stay.step(DT, {0: spot})
+	var was_in: bool = stay.inside
+	for f in roundi(stay.num("length", 2.0) / DT) + 30:
+		stay.step(DT, {0: spot})
+	_check(was_in and not stay.inside, "wake trail: standing still, the wake fades out from under you")
+	# The fish stays inside the box for a long fight, at both difficulties.
+	for d in [0.0, 1.0]:
+		var long := FightCatalog.create("wake_trail", SIDE, {"seed": 5}, d)
+		var kept := true
+		for f in 3600:
+			long.step(DT, {})
+			kept = kept and long.head.x >= 0.0 and long.head.y >= 0.0 and long.head.x <= SIDE and long.head.y <= SIDE
+		var spread := 0.0
+		for p in long.trail:
+			spread = maxf(spread, Vector2(p.x, p.y).distance_to(long.head))
+		_check(kept and spread > 20.0, "wake trail: the fish swims around inside the box (difficulty %d)" % int(d * 10))
 
 
 func _test_reel_spin() -> void:
@@ -273,30 +317,23 @@ func _test_reel_spin() -> void:
 		if fast.step(DT, {0: fast.center() + Vector2.from_angle(a) * 35.0}) <= -0.2:
 			snapped = true
 	_check(snapped, "reel spin: spinning far too fast snaps the line")
-
-
-func _test_flick_hookset() -> void:
-	var mode := FightCatalog.create("flick_hookset", SIDE, {"seed": 11, "decoy_chance": 0.0})
-	while mode.time < mode.go_at:
-		mode.step(DT, {})
-	var start := Vector2(60, 60)
-	mode.touch(0, start, true)
-	mode.step(DT, {0: start})
-	var good := mode.touch(0, start + mode.cue_dir * 30.0, false)
-	_check(good > 0.0, "hookset: an on-time flick the right way hooks")
-	var wrong := FightCatalog.create("flick_hookset", SIDE, {"seed": 11, "decoy_chance": 0.0})
-	while wrong.time < wrong.go_at:
-		wrong.step(DT, {})
-	wrong.touch(0, start, true)
-	wrong.step(DT, {0: start})
-	_check(wrong.touch(0, start - wrong.cue_dir * 30.0, false) < 0.0, "hookset: flicking the wrong way is a miss")
-	var slow := FightCatalog.create("flick_hookset", SIDE, {"seed": 11, "decoy_chance": 0.0})
-	while slow.time < slow.go_at:
-		slow.step(DT, {})
-	slow.touch(0, start, true)
-	for f in 60:
-		slow.step(DT, {0: start})
-	_check(slow.touch(0, start + slow.cue_dir * 30.0, false) == 0.0, "hookset: a slow drag is not a flick")
+	# The disc is a wide track: near the label and near the rim both reel;
+	# outside the rim doesn't count.
+	for r in [mode.inner_radius() + 3.0, mode.outer_radius() - 2.0]:
+		var ring := FightCatalog.create("reel_spin", SIDE, {"seed": 10, "reel_min": 100.0, "reel_max": 100.0})
+		var reeled := 0.0
+		a = 0.0
+		for f in 240:
+			a += TAU * 1.5 * DT
+			reeled += ring.step(DT, {0: ring.center() + Vector2.from_angle(a) * r})
+		_check(reeled > 0.1, "reel spin: spinning %d px from the middle reels in" % roundi(r))
+	var outside := FightCatalog.create("reel_spin", SIDE, {"seed": 10, "reel_min": 100.0, "reel_max": 100.0})
+	var off_disc := 0.0
+	a = 0.0
+	for f in 240:
+		a += TAU * 1.5 * DT
+		off_disc += outside.step(DT, {0: outside.center() + Vector2.from_angle(a) * (outside.outer_radius() + 10.0)})
+	_check(off_disc < 0.0 and not outside.on_disc, "reel spin: spinning off the disc doesn't reel")
 
 
 func _test_difficulty() -> void:
@@ -313,8 +350,6 @@ func _test_difficulty() -> void:
 		easy_total += easy.step(DT, {0: easy.target() + Vector2(12, 0)})
 		hard_total += hard.step(DT, {0: hard.target() + Vector2(12, 0)})
 	_check(easy_total > 0.0 and hard_total < 0.0, "difficulty: the same play passes on easy and fails on hard")
-	var lost_ref := FightCatalog.create("lost_ref", SIDE, {"seed": 2}, 0.9)
-	_check(is_equal_approx(lost_ref.inner.difficulty, 0.9), "difficulty: Lost Ref passes its difficulty to the inner mode")
 	# Every mode runs at both ends without errors.
 	for e in FightCatalog.entries():
 		for d in [0.0, 1.0]:

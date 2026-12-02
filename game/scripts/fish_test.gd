@@ -6,7 +6,7 @@ extends Control
 ## fish's range as the segment fills (scripts/fight/fish_fight.gd). There's
 ## no difficulty slider: difficulty is set per fish, in the data.
 ## A catch adds the fish and its pearls to the save, like the old Cast
-## placeholder did; results per fish are kept in the save, per layout (playtest.layouts.<id>.fish).
+## placeholder did; results per fish are kept in the save (playtest.fish).
 ## A strong section hands the next one a head start, and consecutive catches
 ## build a streak (kept across fish, so it can be carried to harder ones).
 ## The streak earns higher quality, bigger fish and bonus pearls
@@ -21,7 +21,6 @@ var _sessions := {}       # fish id -> FightSession (totals only)
 var _streak := 0          # catches in a row, across fish
 var _best_streak := 0
 var _records := {}        # fish id -> {"best_size_cm", "best_quality"}
-var _layout_id := ""      # the layout these results belong to
 var _rng := RandomNumberGenerator.new()
 
 var _picker: OptionButton
@@ -56,19 +55,10 @@ func _ready() -> void:
 	_picker = UiParts.picker(names, _select)
 	_picker.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	_picker.offset_left = 2
-	_picker.offset_right = -UiParts.LAYOUT_WIDTH - 4
+	_picker.offset_right = -2
 	_picker.offset_top = 2
 	_picker.offset_bottom = 16
 	add_child(_picker)
-	# Two boxes or one box (experiment): switching restarts the fight.
-	UiParts.layout_picker(self, func(_i: int) -> void:
-		# Each layout keeps its own results: save these, load the new layout's.
-		_store_results()
-		_sessions.clear()
-		_records.clear()
-		_load_results()
-		_stage.set_layout(FightLayouts.current())
-		_select(_index))
 
 	_stats = UiParts.status_row(self, 19, _copy_results)
 	_select.call_deferred(0)
@@ -107,13 +97,13 @@ func _on_ticked(delta: float, judgement: Vector2) -> void:
 func _on_changed(amount: float) -> void:
 	match _fight.add(amount):
 		FishFight.Result.SECTION_DONE:
+			# The box pulses while the next mode is named, then play goes on.
 			var name: String = tr(FightCatalog.entry(_fight.section_mode_id()).get("name", ""))
-			_stage.play(_fight.make_mode(_stage.pad_side()))
 			var title := tr("Section %d/%d: %s") % [_fight.section + 1, _fight.section_count(), name]
 			if _fight.last_carry > 0.005:
 				title += tr("\nStrong finish! Head start +%d%%") % roundi(_fight.last_carry * 100.0)
-			_stage.show_banner(title)
-			_stage.play_sound("tock")
+			_stage.switch_to(_fight.make_mode(_stage.pad_side()), title)
+			_stage.play_sound("tick")
 		FishFight.Result.CAUGHT:
 			_session().record_catch()
 			var reward := _award()
@@ -179,15 +169,14 @@ func _process(_delta: float) -> void:
 
 # --- Results ------------------------------------------------------------------------
 
-## Results per fish live in the save, per layout (playtest.layouts.<id>.fish); "Reset save" on the
+## Results per fish live in the save (playtest.fish); "Reset save" on the
 ## title screen clears them.
 func _load_results() -> void:
 	var streak: Variant = SaveManager.data.get("playtest", {}).get("streak", {})
 	if typeof(streak) == TYPE_DICTIONARY:
 		_streak = maxi(int(streak.get("current", 0)), 0)
 		_best_streak = maxi(int(streak.get("best", 0)), _streak)
-	_layout_id = str(FightLayouts.current().id)
-	var saved := Playtest.results("fish", _layout_id)
+	var saved := Playtest.results("fish")
 	for id in saved:
 		if typeof(saved[id]) == TYPE_DICTIONARY:
 			_sessions[id] = FightSession.from_dict(saved[id])
@@ -195,7 +184,7 @@ func _load_results() -> void:
 
 
 func _store_results() -> void:
-	if _layout_id == "" or not SaveManager.data.has("playtest"):
+	if not SaveManager.data.has("playtest"):
 		return
 	var out := {}
 	for id in _sessions:
@@ -203,28 +192,26 @@ func _store_results() -> void:
 			out[id] = _sessions[id].to_dict()
 			out[id].merge(_records.get(id, {"best_size_cm": 0.0, "best_quality": 0}), true)
 	SaveManager.data.playtest["streak"] = {"current": _streak, "best": _best_streak}
-	Playtest.store("fish", _layout_id, out)
+	Playtest.store("fish", out)
 
 
-## Every layout's results, so two boxes and one box compare line by line.
 func _copy_results() -> void:
 	_store_results()
 	var lines: Array[String] = [ResultsText.header("fish test", _stage.sensor_available()),
 		"streak: %d now, best %d" % [_streak, _best_streak],
-		"layout | fish | sections | caught | lost | avg catch s | accuracy % | best"]
+		"fish | sections | caught | lost | avg catch s | accuracy % | best"]
 	var names: Array = FishCatalog.rewards().get("quality_names", ["Normal"])
-	for pair in Playtest.by_layout("fish"):
-		var saved: Dictionary = pair[1]
-		for e in _entries:
-			if typeof(saved.get(e.id)) != TYPE_DICTIONARY:
-				continue
-			var s := FightSession.from_dict(saved[e.id])
-			if not s.played():
-				continue
-			var best := "-"
-			if float(saved[e.id].get("best_size_cm", 0.0)) > 0.0:
-				best = "%s, %.1f cm" % [names[clampi(int(saved[e.id].get("best_quality", 0)), 0, names.size() - 1)], float(saved[e.id].best_size_cm)]
-			lines.append("%s | %s | %s (%s) | %s | %s" % [pair[0].id, e.name, FishFight.new(e, 120.0).sections_summary(), e.get("curve", "climb"), ResultsText.totals(s), best])
+	var saved := Playtest.results("fish")
+	for e in _entries:
+		if typeof(saved.get(e.id)) != TYPE_DICTIONARY:
+			continue
+		var s := FightSession.from_dict(saved[e.id])
+		if not s.played():
+			continue
+		var best := "-"
+		if float(saved[e.id].get("best_size_cm", 0.0)) > 0.0:
+			best = "%s, %.1f cm" % [names[clampi(int(saved[e.id].get("best_quality", 0)), 0, names.size() - 1)], float(saved[e.id].best_size_cm)]
+		lines.append("%s | %s (%s) | %s | %s" % [e.name, FishFight.new(e, 120.0).sections_summary(), e.get("curve", "climb"), ResultsText.totals(s), best])
 	if lines.size() == 3:
 		lines.append("(no fish fought yet)")
 	ResultsText.copy(lines)

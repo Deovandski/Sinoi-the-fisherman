@@ -24,24 +24,32 @@ Recorded November 8, 2026 from Deovandski. Items marked **decided** are settled;
 - **Progression goes up to at most 2 fingers**, sized so the **index and middle finger of one hand** can move independently. The box stays small enough for that.
 - Two hands are allowed, especially on **tablets, which are supported**, but never required.
 
-### Two-pad layout (decided)
+### One box with an offset cursor (decided, 2026-12-02)
+
+Decided by Deovandski on 2026-12-02 after playing the experiment below ([issue #39](https://github.com/Deovandski/Sinoi-the-fisherman/issues/39)): "Make it official. 1 box. 40px gap. 80%". It replaces the two-pad layout.
+
+- **One box**, low on the screen (in thumb reach), with the meter and the live cue above it.
+- **The touch counts 40 px above the finger** (about 13 mm on a typical phone), so the finger rests under what it plays and never covers it. A band under the box, as tall as the gap, shows where fingers rest; a ring marks where each finger plays, with a thin line down to the finger.
+- **Some modes play with no gap**, right under the finger: Reel Spin (its disc is a wide track to slide in) and Beat Notes. A mode sets this with `"gap": 0` in `game/data/fight_modes.json`. The box stays in the same place for every mode, so it doesn't jump when a fish changes mode; the band under it dims while it isn't used.
+- **Every fight runs at 80% speed** for leeway: the fight's own clock, so everything moves and judges slower, including beats and timing windows. Session times stay in real seconds.
+- **Changing mode** (a fish's next section) pulses the box red while the next mode is named, then flashes it yellow as play starts: the warning Lost Ref used, kept when that mode was cut ([chapter 06](06-fish-fights.md)).
+- Fish, line tension and progress also sit in the upper area.
+- The settings live in `"box"` in `game/data/fight_modes.json` (`gap`, `speed`); the box keeps the size it had in the two-box layout, so the modes' tuning in pixels still feels the same.
+
+### Two-pad layout (decided 2026-11; replaced 2026-12-02)
 
 - **Interactive pad** at the bottom of the screen, where the fingers go.
 - **Shadow pad** above it that mirrors the targets, paths and finger positions, so the player watches the shadow while their fingers cover the real pad.
-- Fish, line tension and progress also sit in the upper area.
-- Open: how much the real pad shows (the pre-production touch test uses minimal visuals on the real pad, full visuals plus ghost finger dots on the shadow).
+- Replaced by the one box above: the gap between the finger and the point it plays solves the same visibility problem with one box, and frees the room the shadow pad took.
 
-### Experiment: one box with an offset cursor (2026-12-02, open)
+### Experiment: one box with an offset cursor (2026-12-02, decided the same day)
 
-Deovandski asked to try one box instead of two: the finger rests just **below** what it plays, so the gap keeps the finger out of the way and the second (shadow) box may not be needed. He saw it in Idle Obelisk Miner's Christmas event. Everything slows down 15-20% for leeway. It's built as a switch so both layouts can be played side by side; the two-pad layout above stays the decision until he picks.
+Deovandski asked to try one box instead of two: the finger rests just **below** what it plays, so the gap keeps the finger out of the way and the second (shadow) box may not be needed. He saw it in Idle Obelisk Miner's Christmas event. Everything slows down 15-20% for leeway. It was built as a switch so both layouts could be played side by side (PR #38); after playing it he picked one box with a 40 px gap at 80% speed (above), and the switch was removed.
 
 - **What it is:** the *offset cursor*, an established touch technique: a pointer drawn a fixed distance above the finger's contact point, so the finger never hides it ([Vogel & Baudisch, *Shift*, CHI 2007](https://projects.csail.mit.edu/hci-reading/papers/chi2007-vogel.pdf)). Mobile shoot 'em ups face the same problem (drag the ship and your finger covers it), and offset or relative-touch controls are what players ask for there ([TouchArcade on *Magenta Arcade*](https://toucharcade.com/2015/03/13/magenta-arcade-trailer/), [*Thumb Space* feedback](https://toucharcade.com/community/threads/thumb-space-pixel-art-shmup-launching-05-05-16.285876/)).
-- **Known costs**, from the same research: the cursor can't reach the bottom edge unless the touch area extends below the box (here a band under the box, as tall as the gap), and offset pointing is slower than direct touch for big targets (*Shift*'s study). The slowdown is meant to pay for that.
-- **Absolute, not relative:** the touch counts exactly `gap` pixels above where the finger is. Relative touch (the cursor moves by how far the finger moves, from wherever it started) suits steering a ship, but several modes are "tap this spot" (Beat Notes, Hold Hop, Flick Hookset), and those need an absolute point.
-- **How it's built:** `game/data/fight_layouts.json` lists the layouts to compare: 2 boxes; 1 box with the finger 24, 32 or 40 px below at 85% or 80% speed; and 1 box with no gap (finger on top) as the baseline. On a typical phone 1 game pixel is about 0.33 mm, so 24/32/40 px is about 8/10.5/13 mm (a fingertip is about 10 mm wide). The box is the same size in both layouts, so tuning in pixels feels the same; it sits low on the screen, with the meter and cue above it and the finger band under it. A ring marks where each finger plays, with a thin line down to the finger. The fight's clock runs at the layout's speed; the session times stay in real seconds. In Lost Ref the gap goes away instead of a box (the box turns red and the touch counts under the finger), then comes back.
-- **Big box (Deo, 2026-12-02):** one more layout, *1 big box, 32 px gap, 85% speed*, uses the room the shadow box frees: the box grows to the screen's width (2 px margin each side) or as tall as fits above the finger band, whichever is smaller. It stays square, because the modes are tuned for a square box. On a tall phone the normal box is already 164 of the 180 game pixels wide, so the big box is only about 7% bigger there; it gains more on wider screens and tablets, where the normal box is held back by the height. A taller, non-square box would need every mode reworked, so it's left as a follow-up for Deo to decide.
-- **How to test:** the drop-down at the top right of the fight-box test and the fish test switches layout and restarts the fight. The choice lasts while the game is open (not saved). **Results are kept per layout** (Deo, 2026-12-02): each layout has its own difficulty choice and results per mode, level and fish, so switching shows that layout's numbers, and *Copy results* lists every layout played. The fish-test streak is shared.
-- **Open:** which gap and speed feel right; whether the big box is worth it; whether the shadow box goes away for good.
+- **Known costs**, from the same research: the cursor can't reach the bottom edge unless the touch area extends below the box (hence the band under the box, as tall as the gap), and offset pointing is slower than direct touch for big targets (*Shift*'s study). The slowdown is meant to pay for that.
+- **Absolute, not relative:** the touch counts exactly `gap` pixels above where the finger is. Relative touch (the cursor moves by how far the finger moves, from wherever it started) suits steering a ship, but several modes are "tap this spot" (Beat Notes, then also Hold Hop and Hookset), and those need an absolute point.
+- **What was compared:** 2 boxes; 1 box with the finger 24, 32 or 40 px below at 85% or 80% speed; a big box (32 px, 85%) using the room the shadow box freed; and 1 box with no gap as the baseline. Results were kept per layout so they could be compared. In Lost Ref the gap went away instead of a box. After playing it (his screenshot: Reel Spin with the 40 px gap), Deovandski took the gap off Reel Spin and Beat Notes, and asked for Twin Drift's squares to stay further apart in the middle, where two fingers couldn't track them. That circling around a point you can't touch was awkward with the gap is Claude's reading *(inferred)*.
 
 ### Forgiveness and accessibility (decided)
 

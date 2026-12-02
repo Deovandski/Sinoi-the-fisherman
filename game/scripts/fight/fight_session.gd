@@ -28,7 +28,7 @@ static func from_dict(d: Dictionary) -> FightSession:
 	return s
 
 
-## What goes into the save (see docs/SAVE_FORMAT.md, playtest.layouts.<id>.fight_modes).
+## What goes into the save (see docs/SAVE_FORMAT.md, playtest.fight_modes).
 func to_dict() -> Dictionary:
 	return {"catches": catches, "escapes": escapes,
 		"catch_seconds": snappedf(catch_seconds, 0.01), "good": snappedf(good, 0.001), "judged": snappedf(judged, 0.001)}

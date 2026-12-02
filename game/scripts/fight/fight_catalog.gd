@@ -1,10 +1,12 @@
 class_name FightCatalog
 extends RefCounted
-## Reads data/fight_modes.json and builds mode objects by id.
+## Reads data/fight_modes.json: the fight box's settings and the modes,
+## and builds mode objects by id.
 
 const PATH := "res://data/fight_modes.json"
 
 static var _entries: Array = []
+static var _box := {}
 
 
 static func entries() -> Array:
@@ -16,9 +18,29 @@ static func entries() -> Array:
 		var parsed: Variant = JSON.parse_string(file.get_as_text())
 		if typeof(parsed) == TYPE_DICTIONARY and parsed.has("modes"):
 			_entries = parsed.modes
+			_box = parsed.get("box", {})
 		else:
 			push_error("FightCatalog: %s has no 'modes' list" % PATH)
 	return _entries
+
+
+## The fight box's gap (pixels between the finger and the point it plays),
+## the most any mode uses: the finger band under the box is this tall.
+static func box_gap() -> float:
+	entries()
+	return maxf(float(_box.get("gap", 0)), 0.0)
+
+
+## How fast every fight runs (1.0 = normal; 0.8 gives 20% leeway).
+static func speed() -> float:
+	entries()
+	return clampf(float(_box.get("speed", 1.0)), 0.25, 1.0)
+
+
+## The gap for one mode: its own "gap" if it has one, else the box's.
+static func gap(id: String) -> float:
+	var e := entry(id)
+	return clampf(float(e.get("gap", box_gap())), 0.0, box_gap()) if not e.is_empty() else box_gap()
 
 
 static func entry(id: String) -> Dictionary:
@@ -26,12 +48,6 @@ static func entry(id: String) -> Dictionary:
 		if e.id == id:
 			return e
 	return {}
-
-
-## The mode's hint for the intro card. A mode that talks about the two boxes
-## has a "hint_one_box" for the one-box layout (data/fight_layouts.json).
-static func hint(e: Dictionary, one_box: bool) -> String:
-	return str(e.get("hint_one_box", e.get("hint", ""))) if one_box else str(e.get("hint", ""))
 
 
 ## Builds and sets up the mode `id` for a pad of `side` pixels at

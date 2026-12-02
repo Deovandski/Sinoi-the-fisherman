@@ -63,7 +63,7 @@ func _test_sections() -> void:
 	var fight := FishFight.new(FishCatalog.entry("magatum"), SIDE, {"seed": 1})
 	_check(fight.section_count() == 3, "magatum has three sections")
 	_check(fight.fills == [0.25, 0.0, 0.0], "the first section starts a quarter full, the rest empty")
-	_check(fight.section_mode_id() == "flick_hookset", "the first section uses its own mode")
+	_check(fight.section_mode_id() == "wake_trail", "the first section uses its own mode")
 	_check(fight.add(0.8) == FishFight.Result.SECTION_DONE, "filling a section moves to the next")
 	_check(fight.section == 1 and fight.fills[0] == 1.0 and is_equal_approx(fight.fills[1], 0.25), "the next section starts a quarter full")
 	_check(fight.section_mode_id() == "reel_spin", "the next section switches mode")
@@ -81,12 +81,11 @@ func _test_difficulty_climbs() -> void:
 	_check(is_equal_approx(fight.difficulty(), (r.x + r.y) / 2.0), "difficulty is halfway when the segment is halfway")
 	var mode := fight.make_mode()
 	_check(is_equal_approx(mode.difficulty, fight.difficulty()), "a new mode starts at the current difficulty")
-	var lost := FishFight.new(FishCatalog.entry("sanbi"), SIDE)
-	lost.add(0.8)
-	lost.add(0.8)
-	var lost_ref := lost.make_mode()
-	lost_ref.difficulty = 0.77
-	_check(is_equal_approx(lost_ref.inner.difficulty, 0.77), "Lost Ref passes live difficulty changes to its inner mode")
+	var sanbi := FishFight.new(FishCatalog.entry("sanbi"), SIDE)
+	sanbi.add(0.8)
+	sanbi.add(0.8)
+	var last := sanbi.make_mode()
+	_check(last.id == "twin_drift" and is_equal_approx(last.difficulty, 0.6), "the last section starts at its own range")
 
 
 func _test_bell_curve() -> void:

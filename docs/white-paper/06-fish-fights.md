@@ -12,7 +12,7 @@ Recorded November 22, 2026 from Deovandski's brief in [issue #16](https://github
 ## How a fish fight works
 
 - The meter has one segment per section. The first segment starts a quarter full (`rules.start`); the others start empty.
-- Each section plays one fight-box mode ([chapter 04](04-fight-box-modes.md)). Filling the current segment moves on to the next section, which switches mode with a banner ("Section 2/3: Reel Spin").
+- Each section plays one fight-box mode ([chapter 04](04-fight-box-modes.md)). Filling the current segment moves on to the next section, which switches mode with a **warning** (Deovandski, 2026-12-02: the animation Lost Ref used, kept when that mode was cut): for about 1.4 s the box pulses red and nothing is judged, while a banner names the next mode ("Section 2/3: Reel Spin") and, if the gap changes, where the finger goes ("Finger right on the box" or "Finger under the box"); then the box flashes yellow as play starts. Fingers already down count again as soon as they move.
 - Filling the last segment **catches** the fish. If the current segment empties, the fish **gets away**, and the fight starts again from the first section.
 - **Difficulty follows the fish's curve** (decided by Deovandski, 2026-11-22). Each fish sets `curve`:
   - `climb`: difficulty rises from the low end of the section's range to the high end as the segment fills, so the fish fights harder as it tires. Deovandski: it makes sense from a UX perspective.
@@ -58,7 +58,7 @@ Every fish is in [`game/data/fish.json`](../../game/data/fish.json), easiest fir
   "curve": "bell",
   "description": "Fast and strong, but it burns out: ...",
   "sections": [
-    {"mode": "flick_hookset", "difficulty": [0.3, 0.5]},
+    {"mode": "wake_trail", "difficulty": [0.3, 0.5]},
     {"mode": "reel_spin", "difficulty": [0.4, 0.6]},
     {"mode": "tap_tempo", "difficulty": [0.4, 0.6]}
   ]
@@ -78,31 +78,31 @@ All four existed before as the Cast button's placeholder catches. Their sections
 | --- | --- | --- | --- | --- | --- | --- |
 | Karkoi | carp (Karpfen + koi) | Deltacross | Slide Guide 1–3 | climb | 2–5 | 25–80 |
 | Bagnazu | catfish (bagre + namazu) | Sanbi swamps | Reel Spin 2–4, Slide Guide 3–5 | climb | 2–6 | 30–120 |
-| Magatum | tuna (maguro + atum) | Fostwater | Hookset 3–5, Reel Spin 4–6, Tap Tempo 4–6 | bell | 3–8 | 60–200 |
-| Sanbi (canon) | #HusbandOutWorld | Sanbi Dockyard | Hookset 5–7 (decoys), Hold Hop 5–7, Lost Ref 6–8 | climb | 10–25 | 40–90 (placeholder) |
+| Magatum | tuna (maguro + atum) | Fostwater | Wake Trail 3–5, Reel Spin 4–6, Tap Tempo 4–6 | bell | 3–8 | 60–200 |
+| Sanbi (canon) | #HusbandOutWorld | Sanbi Dockyard | Wake Trail 5–7, Beat Notes 5–7, Twin Drift 6–8 | climb | 10–25 | 40–90 (placeholder) |
 
-The "based on" pairs for Karkoi and Bagnazu are Claude's reading of the existing names under the two-language rule; Magatum's is the example in CLAUDE.md. Sanbi's fight is a placeholder until the lore is checked.
+The "based on" pairs for Karkoi and Bagnazu are Claude's reading of the existing names under the two-language rule; Magatum's is the example in CLAUDE.md. Sanbi's fight is a placeholder until the lore is checked. On 2026-12-02 Hookset, Hold Hop and Lost Ref were cut ([chapter 04](04-fight-box-modes.md)): Magatum's first section became Wake Trail ("follow its wake"), and Sanbi's (Hookset with decoys, Hold Hop, Lost Ref) became Wake Trail, Beat Notes and Twin Drift. Claude's pick: a chase, a rhythm and a two-finger finish, harder each time *(inferred)*. Sanbi's decoys have no mode to live in for now.
 
 ## The fish test screen
 
-![The fish test in the web build: the title screen's new Fish test button, the fish drop-down, Bagnazu's intro card (two sections), and Bagnazu's first section (Reel Spin) with the two-segment meter between the boxes.](img/2026-11-22-fish-test.png)
+![The fish test in the web build (2026-11-22, still with two boxes): the title screen's new Fish test button, the fish drop-down, Bagnazu's intro card (two sections), and Bagnazu's first section (Reel Spin) with the two-segment meter between the boxes.](img/2026-11-22-fish-test.png)
 
 - **Title screen → Fish test: fight a fish.** A drop-down at the top lists every fish with its section count; under it, Back, the stats for that fish (won, lost, the streak, current difficulty) and **Copy**.
 - The intro card shows the fish's description, its sections and their difficulty ranges, its curve and its pearl range.
 - Copy puts a results table on the clipboard:
 
 ```
-Sinoi the Fisherman fish test, build 0.0.1, Android, screen 1080x2400, motion sensor yes
+Sinoi the Fisherman fish test, build 0.0.1, Android, screen 1080x2400, motion sensor yes, one box (gap 40, speed 80%)
 streak: 2 now, best 5
 fish | sections | caught | lost | avg catch s | accuracy % | best
-Magatum | Hookset 3-5, Reel Spin 4-6, Tap Tempo 4-6 (bell) | 1 | 3 | 41.2 | 57 | Great, 142.0 cm
+Magatum | Wake Trail 3-5, Reel Spin 4-6, Tap Tempo 4-6 (bell) | 1 | 3 | 41.2 | 57 | Great, 142.0 cm
 ```
 
-- Results per fish and the streak are saved (`playtest.layouts.<layout>.fish`, one set per fight-box layout, and `playtest.streak`, save format v8, see [SAVE_FORMAT.md](../SAVE_FORMAT.md)). **Reset save** clears them.
+- Results per fish and the streak are saved (`playtest.fish` and `playtest.streak`, save format v9, see [SAVE_FORMAT.md](../SAVE_FORMAT.md)). **Reset save** clears them.
 
 ## Code
 
-- `scripts/fight/fight_stage.gd` — the fight box shared by both test screens: pads, segmented meter, cue, intro card, banners, touch routing, sensor, sounds.
+- `scripts/fight/fight_stage.gd` — the fight box shared by both test screens: the box, segmented meter, cue, intro card, banners, the section warning (`switch_to`), touch routing, sensor, sounds.
 - `scripts/fight/fish_fight.gd` — sections, segment fills, difficulty curves, carry-over, catch and escape.
 - `scripts/fight/fish_catalog.gd` — reads `fish.json`.
 - `scripts/fight/catch_reward.gd` — rolls a catch's quality, size and pearls from the streak and accuracy.

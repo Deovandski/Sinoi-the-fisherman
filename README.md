@@ -9,7 +9,7 @@ An active, touch-first pixel-art fishing game set in the world of the [#HusbandO
 ## What the game is
 
 - **Short, full-attention sessions.** Play for a few minutes, then put it down. No idle progress, no timers, no gacha: every catch is earned by playing.
-- **The fight box.** Fish are fought on a small trackpad-like box: trace the fish, tap and release on cue, flick against runs, spin to reel, and later use two fingers (index and middle). A shadow copy above the box shows what your fingers cover. Inspired by Stardew Valley's fishing and by rhythm games such as osu!.
+- **The fight box.** Fish are fought on a small trackpad-like box: follow the fish and its wake, tap on cue, shake, spin to reel, and later use two fingers (index and middle). The finger rests just under the box and plays a little above itself (a 40 px gap), so it never hides the fish. Inspired by Stardew Valley's fishing and by rhythm games such as osu!.
 - **Bait and tackle.** Like Stardew Valley, the right bait decides what bites and the right tackle is how you beat the hardest fish. Timing-forgiveness settings exist for accessibility, not as the way to win.
 - **The world of Vraki.** Regions, fish and hazards from canon lore: the docks of Sanbi, the man-eating Fihi of Lukewarm Lake, the Ptaina of the deep and the legendary True Sanbi King. Lore summaries live in the [Vraki West March Campaign](https://github.com/Deovandski/Vraki-West-March-Campaign-D-D).
 - **One Godot project, two builds.** Godot 4.7 exports both the Android app and the browser version on the website.
@@ -19,7 +19,7 @@ An active, touch-first pixel-art fishing game set in the world of the [#HusbandO
 The current build is a pre-production shell that proves the pipeline:
 
 - a **fish test**: pick any fish in the game from a drop-down and fight it. Each fish fights in one or more **sections** (a segmented meter); each section is a fight-box mode with its own difficulty range. Strong sections give the next a head start, and a catch streak earns better quality, bigger fish and bonus pearls, all saved (see [chapter 06](docs/white-paper/06-fish-fights.md));
-- a **fight-box playground** with nine modes to try and rank (Slide Guide, Shake, Tap Tempo, Reel Spin, Hookset, Hold Hop, Lost Ref, Beat Notes, Twin Drift), picked from a drop-down at the top. A **difficulty slider** (0 easy to 10 hard) sets how hard each mode plays. Each has an interactive pad, a shadow pad, a catch meter, results kept in the save, and a **Copy** button that puts your results on the clipboard to send back (see [chapter 04](docs/white-paper/04-fight-box-modes.md));
+- a **fight-box playground** with seven modes to try and rank (Slide Guide, Wake Trail, Shake, Tap Tempo, Reel Spin, Beat Notes, Twin Drift), picked from a drop-down at the top. A **difficulty slider** (0 easy to 10 hard) sets how hard each mode plays. Each plays in the one fight box, with a catch meter, results kept in the save, and a **Copy** button that puts your results on the clipboard to send back (see [chapter 04](docs/white-paper/04-fight-box-modes.md));
 - a **journal** of every fish caught: how many, best quality, the biggest catch, the average payoff in balls, the first catch date, the region and a short lore teaser that links to [husbandoutworld.com](https://husbandoutworld.com/);
 - **JSON save export and import** on the web (download / file picker) and on Android (system file picker, with a clipboard fallback);
 - automatic local saving (browser storage on the web, private app storage on Android);
