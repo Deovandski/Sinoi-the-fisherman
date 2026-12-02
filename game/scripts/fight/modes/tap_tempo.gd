@@ -1,243 +1,273 @@
 extends FightMode
-## Tap Tempo: tap anywhere in the pad; only the timing and speed matter.
-## The fish changes what it wants every few seconds:
-## - Steady: one tap per metronome beat.
-## - Faster: keep the tap rate above a target (a Taiko drumroll / a mash).
-## - Slower: keep the rate inside a slow band; rushing costs meter.
-## - Rhythm: the fish taps a one-bar pattern first ("listen"), then the
-##   player repeats it, rests included (call and response, like Rhythm Heaven).
-## Two fingers may alternate: index + middle tap faster than one finger.
+## Tap Tempo: a drum, like Taiko no Tatsujin (Deovandski, 2026-12-02).
+## Notes scroll along a lane at the top of the box towards the hit circle
+## on its left. Hit the drum as each one arrives:
+## - cyan note: the drum's centre (the cyan circle);
+## - black note: the drum's edge (the black ring around it);
+## - big note, cyan with a black ring (harder levels): centre and edge at
+##   once, one finger on each;
+## - yellow drumroll: tap as fast as you can until it ends (the old
+##   "Faster!" phase).
+## A tap on the wrong part is a miss; a tap with no note near costs nothing.
+## The rhythm is made bar by bar: quarter notes when easy; eighths,
+## sixteenth pairs and both-at-once notes join as the difficulty rises.
+## Played right under the finger (no gap): the lane is above the drum, so
+## the hand never covers what's coming.
 
-const RHYTHMS := [
-	[0.0, 1.0, 2.0, 2.5, 3.0],
-	[0.0, 1.5, 2.0, 3.0],
-	[0.0, 0.5, 1.0, 2.0],
-	[0.0, 2.0, 2.5, 3.0, 3.5],
-]
-const GRACE := 0.8
+enum Kind { CENTER, EDGE, BOTH, ROLL }
 
-var phase := "steady"
-var phase_start := 0.0
-var fast_rate := 6.0
-var rhythm: Array = RHYTHMS[0]
+const LANE_TOP := 4.0
+const LANE_HEIGHT := 26.0
+const HIT_X := 18.0
+const NOTE_RADIUS := 7.0
+const FLASH := 0.12
+
+## The notes, in time order: {"t", "kind", "end" (rolls), "done",
+## "center" / "edge" (when a big note's parts were hit)}.
+var notes: Array = []
 var _beat := 0.5
-var _taps: Array[float] = []
-var _ripples: Array = []  # [position, time]
-var _hit_slots := {}      # expected-hit key -> true once tapped
-var _checked_until := 0.0
-var _last_sound_slot := -1
+var _next_bar := 0.0
+var _bars := 0
+var _flash := {Kind.CENTER: -1.0, Kind.EDGE: -1.0}
 
 
 func _start() -> void:
-	_beat = 60.0 / num("bpm", 116.0)
-	fast_rate = num("fast_rate", 6.0) - 1.0
-	_begin("steady")
+	_beat = 60.0 / num("bpm", 110.0)
+	_next_bar = num("preempt", 1.4) + 0.6
+	_fill_chart()
 
 
 func max_fingers() -> int:
 	return 2
 
 
-## Start of the judged beat grid for this phase.
-func origin() -> float:
-	return phase_start + GRACE
+# --- The drum ---------------------------------------------------------------------
+
+func drum_center() -> Vector2:
+	var below := LANE_TOP + LANE_HEIGHT
+	return Vector2(side / 2.0, below + (side - below) / 2.0 + 1.0)
 
 
-## Expected tap times near `t` for the current phase (beats or the pattern).
-func expected_near(t: float) -> Array[float]:
-	var out: Array[float] = []
-	if phase == "steady":
-		var k := roundi((t - origin()) / _beat)
-		for i in [k - 1, k, k + 1]:
-			if i >= 0:
-				out.append(origin() + i * _beat)
-	elif phase == "rhythm":
-		var bar := floori((t - origin()) / (_beat * 4.0))
-		for b in [bar - 1, bar, bar + 1]:
-			if b < 1:  # bar 0 is the fish's turn ("listen")
+func outer_radius() -> float:
+	return minf(side / 2.0 - 6.0, (side - LANE_TOP - LANE_HEIGHT) / 2.0 - 5.0)
+
+
+func inner_radius() -> float:
+	return outer_radius() * 0.55
+
+
+## Which part of the drum a point is on: CENTER, EDGE, or -1 (off the drum).
+func region(p: Vector2) -> int:
+	var d := p.distance_to(drum_center())
+	if d <= inner_radius():
+		return Kind.CENTER
+	if d <= outer_radius() + 6.0:
+		return Kind.EDGE
+	return -1
+
+
+# --- The chart ----------------------------------------------------------------------
+
+## Writes bars ahead until the lane is full.
+func _fill_chart() -> void:
+	while _next_bar < time + num("preempt", 1.4) + _beat * 8.0:
+		_write_bar(_next_bar)
+		_next_bar += _beat * 4.0
+		_bars += 1
+
+
+## One bar of four beats. Chances come from the tuning, so harder levels
+## get busier bars; a chance below 0 means "not at this level yet".
+func _write_bar(start: float) -> void:
+	if _bars >= 2 and rng.randf() < num("roll", 0.1):
+		notes.append({"t": start, "kind": Kind.ROLL, "end": start + _beat * 2.0, "done": false})
+		_note(start + _beat * 3.0, Kind.CENTER)
+		return
+	var placed := 0
+	for b in 4:
+		var t := start + b * _beat
+		var split := 1
+		if rng.randf() < num("sixteenth", 0.0):
+			split = 4
+		elif rng.randf() < num("eighth", 0.3):
+			split = 2
+		for k in split:
+			var on_beat := k == 0
+			if on_beat and rng.randf() < num("rest", 0.25) and not (b == 3 and placed == 0):
 				continue
-			for p in rhythm:
-				out.append(origin() + (b * 4.0 + float(p)) * _beat)
-	return out
+			if split == 4 and k == 3:
+				continue  # sixteenths come in threes at most: "da-da-da", then a breath
+			if not on_beat and split == 2 and rng.randf() < 0.3:
+				continue
+			var kind := Kind.EDGE if rng.randf() < num("edge", 0.35) else Kind.CENTER
+			if on_beat and rng.randf() < num("both", 0.0):
+				kind = Kind.BOTH
+			_note(t + k * _beat / split, kind)
+			placed += 1
 
 
-func rate(window: float) -> float:
-	var count := 0
-	for t in _taps:
-		if t > time - window:
-			count += 1
-	return count / window
+func _note(t: float, kind: int) -> void:
+	notes.append({"t": t, "kind": kind, "done": false, "center": false, "edge": false})
 
 
-func _step(delta: float, _fingers: Dictionary) -> float:
-	_ripples = _ripples.filter(func(r): return time - r[1] < 0.4)
-	_taps = _taps.filter(func(t): return time - t < 2.5)
-	if time - phase_start >= num("phase_time", 6.0):
-		_next_phase()
+# --- Play ---------------------------------------------------------------------------
+
+func _step(_delta: float, _fingers: Dictionary) -> float:
+	_fill_chart()
 	var change := 0.0
-	var since := time - origin()
-	match phase:
-		"steady", "rhythm":
-			change += _beat_sounds_and_misses(since)
-			if phase == "steady":
-				cue = tr("Tap on the beat")
+	var good := num("good", 0.12)
+	var rolling := false
+	for n in notes:
+		if n.done:
+			continue
+		if n.kind == Kind.ROLL:
+			if time > n.end:
+				n.done = true
+			elif time >= n.t - good:
+				rolling = true
+			continue
+		if time > n.t + good:
+			n.done = true
+			if n.kind == Kind.BOTH and (n.center or n.edge):
+				# Only one part hit: half marks.
+				judge(0.5)
+				pop(Vector2(HIT_X, _lane_y()), tr("Half"), GOLD)
+				change += num("gain", 0.05) * 0.4
 			else:
-				cue = tr("Listen...") if since < _beat * 4.0 else tr("Your turn: repeat it")
-		"faster":
-			var r := rate(1.0)
-			cue = tr("Faster! %d/s") % int(fast_rate)
-			if since > 0.0:
-				if r >= fast_rate:
-					judge(1.0, delta)
-					change += num("rate_fill", 0.1) * delta
-				else:
-					judge(r / fast_rate, delta)
-					change -= num("rate_drain", 0.06) * delta * (1.0 - r / fast_rate)
-		"slower":
-			var r := rate(2.0)
-			var low := num("slow_low", 1.4)
-			var high := num("slow_high", 2.6)
-			cue = tr("Slow and steady")
-			if since > 0.0:
-				if r > high:
-					cue = tr("Slower!")
-					judge(0.0, delta)
-					change -= num("rate_drain", 0.06) * delta * 1.5
-				elif r < low:
-					judge(0.5, delta)
-					change -= num("rate_drain", 0.06) * delta * 0.5
-				else:
-					judge(1.0, delta)
-					change += num("rate_fill", 0.1) * delta
+				judge(0.0)
+				pop(Vector2(HIT_X, _lane_y()), tr("Miss"), RED)
+				sfx("miss")
+				change -= num("miss", 0.06)
+	notes = notes.filter(func(n): return not n.done or time - n.get("end", n.t) < 1.0)
+	cue = ""
+	if rolling:
+		cue = tr("Drumroll! Tap fast!")
+	else:
+		var next := _next_note()
+		if not next.is_empty() and next.kind == Kind.BOTH and next.t - time < num("preempt", 1.4):
+			cue = tr("Centre and edge at once!")
 	return change
 
 
-func _beat_sounds_and_misses(since: float) -> float:
-	var change := 0.0
-	# Metronome tick on each beat (and the fish's pattern in its listen bar).
-	if since >= 0.0:
-		var slot := floori(since / (_beat / 2.0))
-		if slot != _last_sound_slot:
-			_last_sound_slot = slot
-			var half_beats := float(slot) / 2.0
-			if phase == "rhythm" and since < _beat * 4.0:
-				if rhythm.has(half_beats):
-					sfx("tock")
-			elif slot % 2 == 0:
-				sfx("tick")
-	# Expected taps that passed without a tap are misses.
-	var good := num("good", 0.14)
-	for t in expected_near(time - good - 0.01):
-		if t > _checked_until and t < time - good:
-			_checked_until = t
-			if not _hit_slots.has(_key(t)):
-				change -= _miss(center(), "Missed beat" if phase == "steady" else "Missed")
-	return change
+## The next note still to hit (not a roll), or {}.
+func _next_note() -> Dictionary:
+	for n in notes:
+		if not n.done and n.kind != Kind.ROLL:
+			return n
+	return {}
 
 
 func touch(_index: int, at: Vector2, pressed: bool) -> float:
 	if not pressed:
 		return 0.0
-	_taps.append(time)
-	_ripples.append([at, time])
-	if time < origin() or phase == "faster" or phase == "slower":
+	var part := region(at)
+	if part < 0:
 		return 0.0
-	if phase == "rhythm" and time < origin() + _beat * 4.0 - num("good", 0.14):
-		return -_miss(at, tr("Wait, listen"))
-	var best := INF
-	var best_t := 0.0
-	for t in expected_near(time):
-		if absf(time - t) < absf(best):
-			best = time - t
-			best_t = t
-	if absf(best) > num("good", 0.14) or _hit_slots.has(_key(best_t)):
-		return -_miss(at, "Rest!" if phase == "rhythm" else "Off beat")
-	_hit_slots[_key(best_t)] = true
-	var grade := 1.0 if absf(best) <= num("perfect", 0.07) else 0.6
-	judge(grade)
-	pop(at, tr("Perfect") if grade == 1.0 else tr("Good"), GREEN if grade == 1.0 else GOLD)
-	sfx("hit")
-	return num("hit", 0.035) * grade
+	_flash[part] = time
+	sfx("tick" if part == Kind.CENTER else "tock")
+	var good := num("good", 0.12)
+	# A drumroll takes every tap.
+	for n in notes:
+		if not n.done and n.kind == Kind.ROLL and time >= n.t - good and time <= n.end:
+			return num("roll_gain", 0.012)
+	# Otherwise the nearest unhit note within the window.
+	var best: Dictionary = {}
+	var best_off := INF
+	for n in notes:
+		if n.done or n.kind == Kind.ROLL:
+			continue
+		var off := absf(time - n.t)
+		if off <= good and off < best_off:
+			best = n
+			best_off = off
+	if best.is_empty():
+		return 0.0
+	var where := Vector2(HIT_X, _lane_y())
+	if best.kind == Kind.BOTH:
+		best["center" if part == Kind.CENTER else "edge"] = true
+		if not (best.center and best.edge):
+			return 0.0  # waiting for the other part
+		best.done = true
+		return _hit(best_off, where)
+	if part != best.kind:
+		best.done = true
+		judge(0.0)
+		pop(where, tr("Wrong"), RED)
+		sfx("miss")
+		return -num("miss", 0.06)
+	best.done = true
+	return _hit(best_off, where)
 
 
-func _key(t: float) -> int:
-	return roundi(t * 1000.0)
+func _hit(off: float, where: Vector2) -> float:
+	if off <= num("perfect", 0.06):
+		judge(1.0)
+		pop(where, tr("Perfect"), GREEN)
+		return num("gain", 0.05)
+	judge(0.6)
+	pop(where, tr("Good"), GOLD)
+	return num("gain", 0.05) * 0.6
 
 
-func _miss(at: Vector2, label: String) -> float:
-	judge(0.0)
-	pop(at, label, RED)
-	sfx("miss")
-	return num("miss", 0.03)
+# --- Drawing ------------------------------------------------------------------------
+
+func _lane_y() -> float:
+	return LANE_TOP + LANE_HEIGHT / 2.0
 
 
-func _next_phase() -> void:
-	var options := ["steady", "faster", "slower", "rhythm"]
-	options.erase(phase)
-	_begin(options[rng.randi() % options.size()])
-
-
-func _begin(next: String) -> void:
-	phase = next
-	phase_start = time
-	_hit_slots.clear()
-	_checked_until = origin() - 0.001
-	_last_sound_slot = -1
-	if phase == "faster":
-		fast_rate = minf(fast_rate + 1.0, num("fast_rate", 6.0) + 2.0)
-	if phase == "rhythm":
-		rhythm = RHYTHMS[rng.randi() % RHYTHMS.size()]
+## Where a note at time `t` sits in the lane.
+func note_x(t: float) -> float:
+	return HIT_X + (t - time) / num("preempt", 1.4) * (side - 6.0 - HIT_X)
 
 
 func _draw_pad(canvas: CanvasItem, shadow: bool) -> void:
-	var c := center()
-	var radius := side * 0.28
-	var pulse := 0.0
-	var since := time - origin()
-	if since >= 0.0 and (phase == "steady" or phase == "rhythm"):
-		pulse = 1.0 - fmod(since, _beat) / _beat
-	elif phase == "faster":
-		pulse = 1.0 - fmod(time * fast_rate, 1.0)
-	elif phase == "slower":
-		pulse = 1.0 - fmod(time * 2.0, 1.0)
-	if not shadow:
-		ring(canvas, c, radius, FAINT)
-		return
-	canvas.draw_circle(c, radius + pulse * 3.0, Color(0.07, 0.54, 0.7, 0.25 + 0.2 * pulse))
-	ring(canvas, c, radius + pulse * 3.0, BLUE)
-	for r in _ripples:
-		var age: float = time - r[1]
-		ring(canvas, r[0], 4.0 + age * 40.0, Color(1, 1, 1, 0.8 - age * 2.0))
-	if phase == "faster" or phase == "slower":
-		_draw_rate_gauge(canvas)
-	elif phase == "rhythm":
-		_draw_rhythm(canvas)
+	var y := _lane_y()
+	var lane := Rect2(3, LANE_TOP, side - 6, LANE_HEIGHT)
+	if shadow:
+		canvas.draw_rect(lane, Color(0, 0, 0, 0.35))
+		canvas.draw_rect(lane, Color(1, 1, 1, 0.15), false, 1.0)
+		ring(canvas, Vector2(HIT_X, y), NOTE_RADIUS + 2.0, Color(1, 1, 1, 0.7), 1.0)
+		# Far notes first, so nearer ones lie on top.
+		for i in range(notes.size() - 1, -1, -1):
+			var n: Dictionary = notes[i]
+			if n.done:
+				continue
+			if n.kind == Kind.ROLL:
+				var x0 := maxf(note_x(n.t), HIT_X)
+				var x1 := note_x(n.end)
+				if x1 < HIT_X - NOTE_RADIUS or x0 > lane.end.x:
+					continue
+				x1 = minf(x1, lane.end.x)
+				canvas.draw_rect(Rect2(x0, y - 5, maxf(x1 - x0, 1.0), 10), GOLD)
+				canvas.draw_circle(Vector2(x0, y), 5.0, GOLD)
+				canvas.draw_circle(Vector2(x1, y), 5.0, GOLD)
+				continue
+			var x := note_x(n.t)
+			if x > lane.end.x + NOTE_RADIUS:
+				continue
+			_draw_note(canvas, Vector2(x, y), n.kind)
+	# The drum: a black edge around a cyan centre; a part lights up when hit.
+	var c := drum_center()
+	var outer := outer_radius()
+	var inner := inner_radius()
+	canvas.draw_circle(c, outer, Color("0a0d12"))
+	ring(canvas, c, outer, Color(1, 1, 1, 0.35), 1.0)
+	if time - _flash[Kind.EDGE] < FLASH:
+		ring(canvas, c, (outer + inner) / 2.0, Color(1, 1, 1, 0.35), outer - inner)
+	canvas.draw_circle(c, inner, CYAN if time - _flash[Kind.CENTER] >= FLASH else CYAN.lightened(0.5))
+	ring(canvas, c, inner, Color(1, 1, 1, 0.5), 1.0)
 
 
-func _draw_rate_gauge(canvas: CanvasItem) -> void:
-	var bar := Rect2(10, side - 12, side - 20, 5)
-	var top := 10.0
-	canvas.draw_rect(bar, Color(1, 1, 1, 0.12))
-	var low := fast_rate if phase == "faster" else num("slow_low", 1.4)
-	var high := top if phase == "faster" else num("slow_high", 2.6)
-	canvas.draw_rect(Rect2(bar.position.x + bar.size.x * low / top, bar.position.y, bar.size.x * (high - low) / top, bar.size.y), Color(0.02, 0.84, 0.63, 0.45))
-	var now := rate(1.0 if phase == "faster" else 2.0)
-	var x := bar.position.x + bar.size.x * clampf(now / top, 0.0, 1.0)
-	canvas.draw_rect(Rect2(x - 1, bar.position.y - 2, 2, bar.size.y + 4), WHITE)
-	text(canvas, Vector2(side / 2.0, side - 20), tr("%.1f taps/s") % now, WHITE)
-
-
-func _draw_rhythm(canvas: CanvasItem) -> void:
-	var left := 14.0
-	var width := side - 28.0
-	var y := 12.0
-	var since := time - origin()
-	var bar_progress := fmod(maxf(since, 0.0), _beat * 4.0) / (_beat * 4.0)
-	canvas.draw_line(Vector2(left, y), Vector2(left + width, y), Color(1, 1, 1, 0.2), 1.0)
-	for b in 4:
-		canvas.draw_line(Vector2(left + width * b / 4.0, y - 3), Vector2(left + width * b / 4.0, y + 3), Color(1, 1, 1, 0.3), 1.0)
-	for p in rhythm:
-		canvas.draw_circle(Vector2(left + width * float(p) / 4.0, y), 2.5, GOLD)
-	if since >= 0.0:
-		var x := left + width * bar_progress
-		canvas.draw_line(Vector2(x, y - 5), Vector2(x, y + 5), WHITE, 1.0)
+static func _draw_note(canvas: CanvasItem, at: Vector2, kind: int) -> void:
+	match kind:
+		Kind.CENTER:
+			canvas.draw_circle(at, NOTE_RADIUS, CYAN)
+			ring(canvas, at, NOTE_RADIUS, WHITE, 1.0)
+		Kind.EDGE:
+			canvas.draw_circle(at, NOTE_RADIUS, Color("0a0d12"))
+			ring(canvas, at, NOTE_RADIUS, WHITE, 1.0)
+		Kind.BOTH:
+			# A little drum: centre and edge together.
+			canvas.draw_circle(at, NOTE_RADIUS + 3.0, Color("0a0d12"))
+			canvas.draw_circle(at, NOTE_RADIUS - 1.0, CYAN)
+			ring(canvas, at, NOTE_RADIUS + 3.0, WHITE, 1.0)

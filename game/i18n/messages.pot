@@ -88,6 +88,7 @@ msgid "Starting in %d..."
 msgstr ""
 
 #: scripts/fight/modes/beat_notes.gd:67
+#: scripts/fight/modes/tap_tempo.gd:138
 msgid "Miss"
 msgstr ""
 
@@ -111,12 +112,12 @@ msgid "Early"
 msgstr ""
 
 #: scripts/fight/modes/beat_notes.gd:130
-#: scripts/fight/modes/tap_tempo.gd:158
+#: scripts/fight/modes/tap_tempo.gd:205
 msgid "Perfect"
 msgstr ""
 
 #: scripts/fight/modes/beat_notes.gd:136
-#: scripts/fight/modes/tap_tempo.gd:158
+#: scripts/fight/modes/tap_tempo.gd:208
 msgid "Good"
 msgstr ""
 
@@ -153,55 +154,34 @@ msgid "Other way!"
 msgstr ""
 
 #: scripts/fight/modes/reel_spin.gd:69
-#: scripts/fight/modes/shake_rub.gd:91
 msgid "Too fast!"
 msgstr ""
 
-#: scripts/fight/modes/shake_rub.gd:78
-msgid "Shake FAST!"
+#: scripts/fight/modes/shake_rub.gd:49
+msgid "Shake!"
 msgstr ""
 
-#: scripts/fight/modes/shake_rub.gd:78
-msgid "Rub FAST!"
+#: scripts/fight/modes/shake_rub.gd:49
+msgid "Rub back and forth!"
 msgstr ""
 
-#: scripts/fight/modes/shake_rub.gd:84
-msgid "Faster!"
+#: scripts/fight/modes/shake_rub.gd:55
+msgid "Great shaking!"
 msgstr ""
 
-#: scripts/fight/modes/shake_rub.gd:88
-msgid "Shake slow..."
+#: scripts/fight/modes/shake_rub.gd:57
+msgid "Harder fills faster!"
 msgstr ""
 
-#: scripts/fight/modes/shake_rub.gd:88
-msgid "Rub slow..."
+#: scripts/fight/modes/shake_rub.gd:59
+msgid "Harder!"
 msgstr ""
 
-#: scripts/fight/modes/shake_rub.gd:95
-msgid "Slower..."
-msgstr ""
-
-#: scripts/fight/modes/shake_rub.gd:99
-msgid "Keep shaking!"
-msgstr ""
-
-#: scripts/fight/modes/shake_rub.gd:99
-msgid "Keep rubbing!"
-msgstr ""
-
-#: scripts/fight/modes/shake_rub.gd:151
-msgid "FAST"
-msgstr ""
-
-#: scripts/fight/modes/shake_rub.gd:151
-msgid "SLOW"
-msgstr ""
-
-#: scripts/fight/modes/shake_rub.gd:164
+#: scripts/fight/modes/shake_rub.gd:109
 msgid "Shake the phone"
 msgstr ""
 
-#: scripts/fight/modes/shake_rub.gd:164
+#: scripts/fight/modes/shake_rub.gd:109
 msgid "Rub back and forth"
 msgstr ""
 
@@ -209,38 +189,20 @@ msgstr ""
 msgid "Back on the ring!"
 msgstr ""
 
-#: scripts/fight/modes/tap_tempo.gd:83
-msgid "Tap on the beat"
+#: scripts/fight/modes/tap_tempo.gd:134
+msgid "Half"
 msgstr ""
 
-#: scripts/fight/modes/tap_tempo.gd:85
-msgid "Listen..."
+#: scripts/fight/modes/tap_tempo.gd:144
+msgid "Drumroll! Tap fast!"
 msgstr ""
 
-#: scripts/fight/modes/tap_tempo.gd:85
-msgid "Your turn: repeat it"
+#: scripts/fight/modes/tap_tempo.gd:148
+msgid "Centre and edge at once!"
 msgstr ""
 
-#: scripts/fight/modes/tap_tempo.gd:88
-#, c-format
-msgid "Faster! %d/s"
-msgstr ""
-
-#: scripts/fight/modes/tap_tempo.gd:100
-msgid "Slow and steady"
-msgstr ""
-
-#: scripts/fight/modes/tap_tempo.gd:103
-msgid "Slower!"
-msgstr ""
-
-#: scripts/fight/modes/tap_tempo.gd:146
-msgid "Wait, listen"
-msgstr ""
-
-#: scripts/fight/modes/tap_tempo.gd:227
-#, c-format
-msgid "%.1f taps/s"
+#: scripts/fight/modes/tap_tempo.gd:195
+msgid "Wrong"
 msgstr ""
 
 #: scripts/fight/modes/twin_drift.gd:40
@@ -527,7 +489,7 @@ msgid "Sanbi Dockyard"
 msgstr ""
 
 #. data/fish.json: sanbi.description
-msgid "Placeholder fight for the canon fish. Chase its wake, keep its beat, then hold it with two fingers."
+msgid "Placeholder fight for the canon fish. Chase its wake, keep its beat, catch your breath shaking it loose, then hold it with two fingers."
 msgstr ""
 
 #. data/fish.json: sanbi.lore
@@ -571,7 +533,7 @@ msgid "Shake"
 msgstr ""
 
 #. data/fight_modes.json: shake_rub.hint
-msgid "Shake the phone slowly on SLOW and fast on FAST. No motion sensor? Rub back and forth under the box instead, slow or fast."
+msgid "Shake the phone to fill the meter: the harder you shake, the faster it fills. No motion sensor? Rub back and forth under the box instead."
 msgstr ""
 
 #. data/fight_modes.json: tap_tempo.name
@@ -579,7 +541,7 @@ msgid "Tap Tempo"
 msgstr ""
 
 #. data/fight_modes.json: tap_tempo.hint
-msgid "Tap under the box. Follow the cue: steady beat, faster, slower, or the rhythm shown."
+msgid "Hit the drum as each note reaches the circle: cyan notes on the cyan centre, black notes on the black edge, big notes on both at once. Yellow: drum as fast as you can."
 msgstr ""
 
 #. data/fight_modes.json: reel_spin.name

@@ -67,10 +67,11 @@
 			"curve": "climb",
 			"region": "Sanbi Dockyard",
 			"lore": "It takes a strong fisher to land two a day, unless you're from the one family the True Sanbi King blessed. Ask the docks about their daily prayer dance.",
-			"description": "Placeholder fight for the canon fish. Chase its wake, keep its beat, then hold it with two fingers.",
+			"description": "Placeholder fight for the canon fish. Chase its wake, keep its beat, catch your breath shaking it loose, then hold it with two fingers.",
 			"sections": [
 				{"mode": "wake_trail", "difficulty": [0.5, 0.7]},
 				{"mode": "beat_notes", "difficulty": [0.5, 0.7]},
+				{"mode": "shake_rub", "difficulty": [0.3, 0.5]},
 				{"mode": "twin_drift", "difficulty": [0.6, 0.8]}
 			]
 		}

@@ -79,9 +79,9 @@ All four existed before as the Cast button's placeholder catches. Their sections
 | Karkoi | carp (Karpfen + koi) | Deltacross | Slide Guide 1–3 | climb | 2–5 | 25–80 |
 | Bagnazu | catfish (bagre + namazu) | Sanbi swamps | Reel Spin 2–4, Slide Guide 3–5 | climb | 2–6 | 30–120 |
 | Magatum | tuna (maguro + atum) | Fostwater | Wake Trail 3–5, Reel Spin 4–6, Tap Tempo 4–6 | bell | 3–8 | 60–200 |
-| Sanbi (canon) | #HusbandOutWorld | Sanbi Dockyard | Wake Trail 5–7, Beat Notes 5–7, Twin Drift 6–8 | climb | 10–25 | 40–90 (placeholder) |
+| Sanbi (canon) | #HusbandOutWorld | Sanbi Dockyard | Wake Trail 5–7, Beat Notes 5–7, Shake 3–5, Twin Drift 6–8 | climb | 10–25 | 40–90 (placeholder) |
 
-The "based on" pairs for Karkoi and Bagnazu are Claude's reading of the existing names under the two-language rule; Magatum's is the example in CLAUDE.md. Sanbi's fight is a placeholder until the lore is checked. On 2026-12-02 Hookset, Hold Hop and Lost Ref were cut ([chapter 04](04-fight-box-modes.md)): Magatum's first section became Wake Trail ("follow its wake"), and Sanbi's (Hookset with decoys, Hold Hop, Lost Ref) became Wake Trail, Beat Notes and Twin Drift. Claude's pick: a chase, a rhythm and a two-finger finish, harder each time *(inferred)*. Sanbi's decoys have no mode to live in for now.
+The "based on" pairs for Karkoi and Bagnazu are Claude's reading of the existing names under the two-language rule; Magatum's is the example in CLAUDE.md. Sanbi's fight is a placeholder until the lore is checked. On 2026-12-02 Hookset, Hold Hop and Lost Ref were cut ([chapter 04](04-fight-box-modes.md)): Magatum's first section became Wake Trail ("follow its wake"), and Sanbi's (Hookset with decoys, Hold Hop, Lost Ref) became Wake Trail, Beat Notes and Twin Drift. Claude's pick: a chase, a rhythm and a two-finger finish, harder each time *(inferred)*. Sanbi's decoys have no mode to live in for now. Later that day Shake became a **breather** (Deovandski: it acts as relief when reeling in harder fish with several sections), so Sanbi got an easy Shake section (3–5) before its two-finger finish.
 
 ## The fish test screen
 

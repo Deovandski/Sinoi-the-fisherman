@@ -137,87 +137,134 @@ func _test_beat_notes() -> void:
 	_check(total > idle_total, "beat notes: hitting notes beats ignoring them")
 
 
+## Where to tap the drum for a note kind (the middle of each part).
+func _drum_at(mode: FightMode, kind: int) -> Vector2:
+	var c: Vector2 = mode.drum_center()
+	if kind == 1:  # EDGE
+		return c + Vector2(0, (mode.inner_radius() + mode.outer_radius()) / 2.0)
+	return c
+
+
+## Plays the drum for `seconds`. `how`: "right" hits every note with the right
+## part (both parts for big notes, quick taps on rolls), "wrong" uses the
+## other part, "one" hits only the centre of big notes, "none" never taps.
+## Returns [meter change, accuracy].
+func _drum(mode: FightMode, seconds: float, how: String) -> Array:
+	var total := 0.0
+	var done := {}
+	var frame := 0
+	var good := 0.0
+	var judged := 0.0
+	while mode.time < seconds:
+		for n in mode.notes:
+			var key := "%.4f" % n.t
+			if how == "none" or done.has(key) or n.t > mode.time:
+				continue
+			if n.kind == 3:  # ROLL: a tap every 6 frames until it ends
+				if mode.time <= n.end and frame % 6 == 0:
+					total += mode.touch(0, _drum_at(mode, 0), true)
+					mode.touch(0, _drum_at(mode, 0), false)
+				continue
+			done[key] = true
+			var kind: int = n.kind
+			if how == "wrong":
+				kind = 0 if kind == 1 else 1
+			if kind == 2:  # BOTH
+				total += mode.touch(0, _drum_at(mode, 0), true)
+				if how != "one":
+					total += mode.touch(1, _drum_at(mode, 1), true)
+				mode.touch(0, _drum_at(mode, 0), false)
+				mode.touch(1, _drum_at(mode, 1), false)
+			else:
+				total += mode.touch(0, _drum_at(mode, kind), true)
+				mode.touch(0, _drum_at(mode, kind), false)
+		total += mode.step(DT, {})
+		var j := mode.take_judgement()
+		good += j.x
+		judged += j.y
+		frame += 1
+	return [total, good / judged if judged > 0.0 else 0.0]
+
+
 func _test_tap_tempo() -> void:
-	var mode := FightCatalog.create("tap_tempo", SIDE, {"seed": 6, "phase_time": 100.0})
-	var beat := 60.0 / 116.0
-	var total := 0.0
-	var next_tap: float = mode.origin()
-	while mode.time < 5.0:
-		if mode.time >= next_tap:
-			total += mode.touch(0, Vector2(60, 60), true)
-			total += mode.touch(0, Vector2(60, 60), false)
-			next_tap += beat
-		total += mode.step(DT, {})
-	_check(mode.phase == "steady", "tap tempo: starts with a steady beat")
-	_check(total > 0.1, "tap tempo: tapping on the beat fills the meter")
-	var silent := FightCatalog.create("tap_tempo", SIDE, {"seed": 6, "phase_time": 100.0})
-	var silent_total := 0.0
-	while silent.time < 5.0:
-		silent_total += silent.step(DT, {})
-	_check(silent_total < -0.1, "tap tempo: missing beats drains it")
+	var drum := FightCatalog.create("tap_tempo", SIDE, {"seed": 6})
+	_check(drum.region(_drum_at(drum, 0)) == 0 and drum.region(_drum_at(drum, 1)) == 1, "tap tempo: the drum has a centre and an edge")
+	_check(drum.region(Vector2(2, 2)) == -1, "tap tempo: the corner of the box is off the drum")
+	_check(FightCatalog.gap("tap_tempo") == 0.0, "tap tempo: played right under the finger (no gap)")
+	var right: Array = _drum(drum, 12.0, "right")
+	_check(right[0] > 0.3 and right[1] > 0.9, "tap tempo: hitting every note with the right part fills the meter (%.2f, %d%%)" % [right[0], roundi(right[1] * 100.0)])
+	var none: Array = _drum(FightCatalog.create("tap_tempo", SIDE, {"seed": 6}), 12.0, "none")
+	_check(none[0] < -0.2, "tap tempo: missing the notes drains it")
+	var wrong: Array = _drum(FightCatalog.create("tap_tempo", SIDE, {"seed": 6}), 12.0, "wrong")
+	_check(wrong[0] < -0.2 and wrong[1] < 0.2, "tap tempo: the wrong part of the drum is a miss")
+	# Big notes need both parts at once.
+	var all_big := {"seed": 6, "both": 1.0, "roll": 0.0, "rest": 0.0, "eighth": 0.0, "sixteenth": 0.0}
+	var both: Array = _drum(FightCatalog.create("tap_tempo", SIDE, all_big), 8.0, "right")
+	var one: Array = _drum(FightCatalog.create("tap_tempo", SIDE, all_big), 8.0, "one")
+	_check(both[0] > 0.3 and one[0] < both[0] * 0.6 and one[1] < 0.6, "tap tempo: a big note hit on one part only gets half marks")
+	# Harder levels: busier bars, and both-at-once notes and sixteenths only there.
+	var counts := []
+	for d in [0.0, 1.0]:
+		var m := FightCatalog.create("tap_tempo", SIDE, {"seed": 6}, d)
+		while m._bars < 40:
+			m._write_bar(m._next_bar)
+			m._next_bar += m._beat * 4.0
+			m._bars += 1
+		var kinds := {0: 0, 1: 0, 2: 0, 3: 0}
+		var tight := 0
+		var last := -10.0
+		for n in m.notes:
+			kinds[n.kind] += 1
+			if n.t - last < m._beat * 0.3:
+				tight += 1
+			last = n.t
+		counts.append([m.notes.size() - kinds[3], kinds[2], tight])
+	_check(counts[1][0] > counts[0][0] * 1.4, "tap tempo: hard bars are busier (%d vs %d notes in 40 bars)" % [counts[1][0], counts[0][0]])
+	_check(counts[0][1] == 0 and counts[1][1] > 0, "tap tempo: both-at-once notes only at the harder levels")
+	_check(counts[0][2] == 0 and counts[1][2] > 0, "tap tempo: sixteenths only at the harder levels")
 
 
-## Shaking at `changes` direction changes a second (in the fight's time):
-## acceleration swinging back and forth, as a phone being shaken reports it.
-func _shake(mode: FightMode, changes: float, frames: int, strength := 14.0) -> float:
+## Shaking with `strength` m/s^2 swings (with a sensor) for `frames` frames.
+func _shake(mode: FightMode, strength: float, frames: int) -> float:
 	var total := 0.0
 	for f in frames:
-		var t := mode.time
-		mode.motion(Vector3(strength * sin(PI * changes * t), 9.8, 0), true)
+		mode.motion(Vector3(strength * sin(f * 0.9), 9.8, 0), true)
 		total += mode.step(DT, {})
 	return total
-
-
-## Rubbing back and forth at `changes` reversals a second (no sensor).
-func _rub(mode: FightMode, changes: float, frames: int) -> float:
-	var total := 0.0
-	for f in frames:
-		mode.motion(Vector3.ZERO, false)
-		var x := 60.0 + 30.0 * cos(PI * changes * mode.time)
-		total += mode.step(DT, {0: Vector2(x, 60)})
-	return total
-
-
-func _shake_mode(fast: bool) -> FightMode:
-	var mode := FightCatalog.create("shake_rub", SIDE, {"seed": 9, "phase_min": 100.0, "phase_max": 100.0})
-	mode.fast = fast
-	return mode
 
 
 func _test_shake_rub() -> void:
-	# With a sensor: only the tempo counts, slow or fast.
-	var fast_on_fast := _shake(_shake_mode(true), 8.0, 180, 25.0)
-	var slow_on_fast := _shake(_shake_mode(true), 2.0, 180)
-	var slow_on_slow := _shake(_shake_mode(false), 2.0, 180)
-	var fast_on_slow := _shake(_shake_mode(false), 8.0, 180, 25.0)
-	_check(fast_on_fast > 0.05, "shake: shaking fast on FAST fills the meter")
-	_check(slow_on_fast < 0.0, "shake: shaking slowly on FAST drains it")
-	_check(slow_on_slow > 0.05, "shake: shaking slowly on SLOW fills the meter")
-	_check(fast_on_slow < 0.0, "shake: shaking fast on SLOW drains it")
-	var check := _shake_mode(false)
-	_shake(check, 2.0, 180)
-	_check(check.has_sensor and check.rate > 1.0 and check.rate < 3.0, "shake: two changes a second read as about 2 (%.1f)" % check.rate)
-	# Not shaking at all on SLOW drains too.
-	var calm := _shake_mode(false)
+	# With a sensor: any shaking fills, harder fills faster.
+	var soft := FightCatalog.create("shake_rub", SIDE, {"seed": 9})
+	var hard := FightCatalog.create("shake_rub", SIDE, {"seed": 9})
+	var soft_total := _shake(soft, 6.0, 180)
+	var hard_total := _shake(hard, 24.0, 180)
+	_check(soft.has_sensor, "shake: sees the sensor")
+	_check(soft_total > 0.05, "shake: shaking fills the meter")
+	_check(hard_total > soft_total * 1.5, "shake: shaking harder fills it faster (%.2f vs %.2f)" % [hard_total, soft_total])
+	var huge := FightCatalog.create("shake_rub", SIDE, {"seed": 9})
+	var huge_total := _shake(huge, 200.0, 180)
+	_check(huge_total <= hard_total * 1.6 + 0.01, "shake: the bonus has a ceiling")
+	var calm := FightCatalog.create("shake_rub", SIDE, {"seed": 9})
+	_check(_shake(calm, 0.0, 180) < 0.0, "shake: not shaking drains it")
+	# Without a sensor: rubbing back and forth fills, faster rubbing fills faster.
+	var rub_totals := []
+	for speed in [0.3, 0.9]:
+		var rub := FightCatalog.create("shake_rub", SIDE, {"seed": 9})
+		var rubbed := 0.0
+		for f in 180:
+			rub.motion(Vector3.ZERO, false)
+			rubbed += rub.step(DT, {0: Vector2(60.0 + 30.0 * sin(f * speed), 60)})
+		_check(not rub.has_sensor, "shake: falls back to rubbing without a sensor")
+		rub_totals.append(rubbed)
+	_check(rub_totals[0] > 0.05 and rub_totals[1] > rub_totals[0], "shake: rubbing fills the meter, faster rubbing fills it faster")
+	var still := FightCatalog.create("shake_rub", SIDE, {"seed": 9})
 	var held := 0.0
 	for f in 180:
-		calm.motion(Vector3(0, 9.8, 0), true)
-		held += calm.step(DT, {})
-	_check(held < 0.0, "shake: holding still on SLOW drains it")
-	# Without a sensor: rubbing, judged the same way.
-	var rub_slow := _shake_mode(false)
-	var rubbed_slow := _rub(rub_slow, 2.0, 180)
-	_check(not rub_slow.has_sensor, "shake: falls back to rubbing without a sensor")
-	_check(rubbed_slow > 0.05, "shake: rubbing slowly on SLOW fills the meter")
-	_check(_rub(_shake_mode(true), 8.0, 180) > 0.05, "shake: rubbing fast on FAST fills the meter")
-	_check(_rub(_shake_mode(false), 8.0, 180) < 0.0, "shake: rubbing fast on SLOW drains it")
-	var still := _shake_mode(false)
-	var still_total := 0.0
-	for f in 180:
 		still.motion(Vector3.ZERO, false)
-		still_total += still.step(DT, {0: Vector2(60, 60)})
-	_check(still_total < 0.0, "shake: a still finger doesn't count as rubbing")
-	var swipe := _shake_mode(false)
+		held += still.step(DT, {0: Vector2(60, 60)})
+	_check(held < 0.0, "shake: a still finger doesn't count as rubbing")
+	var swipe := FightCatalog.create("shake_rub", SIDE, {"seed": 9})
 	var swiped := 0.0
 	for f in 120:
 		swipe.motion(Vector3.ZERO, false)

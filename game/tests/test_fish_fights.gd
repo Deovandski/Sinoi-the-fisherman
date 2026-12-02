@@ -84,6 +84,8 @@ func _test_difficulty_climbs() -> void:
 	var sanbi := FishFight.new(FishCatalog.entry("sanbi"), SIDE)
 	sanbi.add(0.8)
 	sanbi.add(0.8)
+	_check(sanbi.section_mode_id() == "shake_rub" and sanbi.section_range().x < 0.5, "Sanbi's third section is an easier Shake: a breather before the finish")
+	sanbi.add(0.8)
 	var last := sanbi.make_mode()
 	_check(last.id == "twin_drift" and is_equal_approx(last.difficulty, 0.6), "the last section starts at its own range")
 
