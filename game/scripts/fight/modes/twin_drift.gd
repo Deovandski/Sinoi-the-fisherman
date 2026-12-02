@@ -6,7 +6,10 @@ extends FightMode
 ## One-hand limits (finger "enslaving" research: neighbouring fingers can
 ## only move independently over a small range) are built in: the squares
 ## never sit more than `max_dy` apart vertically and keep at least
-## `min_gap` apart sideways.
+## `min_gap` apart sideways, centre to centre. Deovandski (2026-12-02): they
+## must never come too close in the middle, or there isn't room for two
+## fingers to track them; 46 px is about 15 mm on a typical phone, a little
+## more than two fingertips side by side.
 
 var boxes: Array[Vector2] = [Vector2.ZERO, Vector2.ZERO]
 var on_box: Array[bool] = [false, false]
@@ -52,15 +55,15 @@ func _move(delta: float) -> void:
 		var x := lane * (0.5 + i) + sin(a * 1.1 + _seeds[2 + i]) * (lane / 2.0 - half_box - 3.0)
 		var y := side / 2.0 + sin(a * 0.8 + _seeds[4 + i % 2] + i) * (side / 2.0 - half_box - 4.0)
 		boxes[i] = Vector2(x, y)
-	# One-hand limits: keep the squares a finger-width apart and not too far
+	# One-hand limits: keep the squares two fingers apart and not too far
 	# apart vertically (the right one follows the left).
 	var dy := boxes[1].y - boxes[0].y
 	var max_dy := num("max_dy", 30.0)
 	if absf(dy) > max_dy:
 		boxes[1].y = boxes[0].y + signf(dy) * max_dy
 	var gap := boxes[1].x - boxes[0].x
-	if gap < num("min_gap", 28.0):
-		var push := (num("min_gap", 28.0) - gap) / 2.0
+	if gap < num("min_gap", 46.0):
+		var push := (num("min_gap", 46.0) - gap) / 2.0
 		boxes[0].x -= push
 		boxes[1].x += push
 	for i in 2:

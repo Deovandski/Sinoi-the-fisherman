@@ -1,11 +1,11 @@
 class_name FightMode
 extends RefCounted
-## One fight-box mode. The host (scripts/touch_test.gd) owns the two pads,
-## the catch meter and the stats; a mode only judges input and draws.
+## One fight-box mode. The host (scripts/fight/fight_stage.gd) owns the box,
+## the catch meter and the touches; a mode only judges input and draws.
 ##
-## Coordinates are pad space: (0, 0) is the pad's top-left corner and both
-## axes run to `side`. The host converts touches into pad space (from
-## whichever box is the playing one), so modes never see screen positions.
+## Coordinates are pad space: (0, 0) is the box's top-left corner and both
+## axes run to `side`. The host converts touches into pad space (the point
+## the mode's gap above the finger), so modes never see screen positions.
 ##
 ## Meter changes are fractions of the catch meter: it starts at 0.25, the
 ## fish is caught at 1.0 and gets away at 0. Tuning numbers come from
@@ -14,14 +14,6 @@ extends RefCounted
 ## Every mode can be easy or hard. `difficulty` runs from 0 (easiest) to 1
 ## (hardest); a tuning value written as [easy, hard] is blended by it, so
 ## each fish can later pick its own difficulty per mode.
-
-## Which box is live. Only the Lost Ref mode changes it.
-## NORMAL: play in the bottom box, read the top one. WARN_UP: both boxes
-## pulse, the bottom is about to go out. TOP_ONLY: the bottom box is out
-## (red, arrow up); play in the top box, the only one left. BACK_DOWN: for a
-## second the top box flashes yellow and the bottom (still red, arrow down)
-## is live again; then the top box returns as the reference.
-enum Pads { NORMAL, WARN_UP, TOP_ONLY, BACK_DOWN }
 
 const GOLD := Color("ffd166")
 const GREEN := Color("06d6a0")
@@ -43,9 +35,6 @@ var difficulty := 0.5:
 var time := 0.0
 ## Short live instruction shown under the meter ("Faster!", "Lift!").
 var cue := ""
-## True in the one-box layout (data/fight_layouts.json): the host sets it.
-## Only Lost Ref reads it, to word its cues for the gap instead of the boxes.
-var one_box := false
 ## Sound names the host should play this frame ("tick", "tock", "hit", "miss").
 var sounds: Array[String] = []
 var rng := RandomNumberGenerator.new()
@@ -79,16 +68,11 @@ func uses_motion() -> bool:
 	return false
 
 
-## Which box is live right now (see Pads).
-func pads() -> Pads:
-	return Pads.NORMAL
-
-
 func _start() -> void:
 	pass
 
 
-## Called whenever `difficulty` changes (Lost Ref passes it to its inner mode).
+## Called whenever `difficulty` changes.
 func _difficulty_changed() -> void:
 	pass
 
@@ -109,8 +93,9 @@ func motion(_acceleration: Vector3, _available: bool) -> void:
 	pass
 
 
-## Draw the shadow pad (full picture) or the real pad (light outlines only,
-## because fingers cover it).
+## Draw the mode in the box. `shadow` is always true now (the full
+## picture): it's left from the two-box layout, where the box under the
+## fingers only showed light outlines.
 func _draw_pad(_canvas: CanvasItem, _shadow: bool) -> void:
 	pass
 

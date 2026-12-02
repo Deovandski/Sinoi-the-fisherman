@@ -7,8 +7,8 @@ extends Control
 ## - Back, the stats for this mode and level, and Copy (results to the
 ##   clipboard, to send back).
 ## - The fight box itself is a FightStage (scripts/fight/fight_stage.gd).
-## Results are kept per layout, mode and level in the save
-## (playtest.layouts.<layout>.fight_modes, see scripts/playtest.gd).
+## Results are kept per mode and level in the save (playtest.fight_modes,
+## see scripts/playtest.gd).
 
 const STAGE_TOP := 46.0
 const DEFAULT_LEVEL := 5
@@ -17,7 +17,6 @@ var _entries: Array = []
 var _index := 0
 var _sessions := {}       # mode id -> {difficulty level -> FightSession}
 var _levels := {}         # mode id -> difficulty level (0..10)
-var _layout_id := ""      # the layout these results belong to
 
 var _picker: OptionButton
 var _slider: DifficultySlider
@@ -50,19 +49,10 @@ func _ready() -> void:
 	_picker = UiParts.picker(names, _select)
 	_picker.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	_picker.offset_left = 2
-	_picker.offset_right = -UiParts.LAYOUT_WIDTH - 4
+	_picker.offset_right = -2
 	_picker.offset_top = 2
 	_picker.offset_bottom = 16
 	add_child(_picker)
-	# Two boxes or one box (experiment): switching restarts the fight.
-	UiParts.layout_picker(self, func(_i: int) -> void:
-		# Each layout keeps its own results: save these, load the new layout's.
-		_store_results()
-		_sessions.clear()
-		_levels.clear()
-		_load_results()
-		_stage.set_layout(FightLayouts.current())
-		_select(_index))
 
 	_slider = DifficultySlider.new()
 	_slider.set_anchors_preset(Control.PRESET_TOP_WIDE)
@@ -91,7 +81,7 @@ func _select(index: int) -> void:
 	_slider.set_level(level)
 	var fingers := tr_n("%d finger", "%d fingers", int(e.fingers)) % int(e.fingers)
 	_stage.play(FightCatalog.create(e.id, _stage.pad_side(), {}, level / float(DifficultySlider.MAX)),
-		{"title": tr(e.name), "body": tr(FightCatalog.hint(e, _stage.one_box())), "footer": tr("Difficulty %d/10 - %s") % [level, fingers]})
+		{"title": tr(e.name), "body": tr(e.hint), "footer": tr("Difficulty %d/10 - %s") % [level, fingers]})
 	_refresh_meter()
 
 
@@ -149,12 +139,11 @@ func _process(_delta: float) -> void:
 
 # --- Results ------------------------------------------------------------------------
 
-## Results live in the save per layout, mode and level (scripts/playtest.gd),
-## so they add up over several sessions. "Reset save" on the title screen
+## Results live in the save per mode and level (scripts/playtest.gd), so
+## they add up over several sessions. "Reset save" on the title screen
 ## clears them.
 func _load_results() -> void:
-	_layout_id = str(FightLayouts.current().id)
-	var saved := Playtest.results("fight_modes", _layout_id)
+	var saved := Playtest.results("fight_modes")
 	for id in saved:
 		var entry: Variant = saved[id]
 		if typeof(entry) != TYPE_DICTIONARY:
@@ -169,8 +158,6 @@ func _load_results() -> void:
 
 
 func _store_results() -> void:
-	if _layout_id == "":
-		return
 	var out := {}
 	for id in _sessions:
 		var levels := {}
@@ -179,26 +166,24 @@ func _store_results() -> void:
 				levels[str(level)] = _sessions[id][level].to_dict()
 		if not levels.is_empty() or _levels.has(id):
 			out[id] = {"difficulty": int(_levels.get(id, DEFAULT_LEVEL)), "levels": levels}
-	Playtest.store("fight_modes", _layout_id, out)
+	Playtest.store("fight_modes", out)
 
 
-## Every layout's results, so two boxes and one box compare line by line.
 func _copy_results() -> void:
 	_store_results()
 	var lines: Array[String] = [ResultsText.header("fight-box test", _stage.sensor_available()),
-		"layout | mode | difficulty (0-10) | caught | lost | avg catch s | accuracy %"]
-	for pair in Playtest.by_layout("fight_modes"):
-		var saved: Dictionary = pair[1]
-		for e in _entries:
-			var levels: Variant = saved.get(e.id, {}).get("levels", {}) if typeof(saved.get(e.id)) == TYPE_DICTIONARY else {}
-			if typeof(levels) != TYPE_DICTIONARY:
-				continue
-			var keys: Array = levels.keys().filter(func(k): return str(k).is_valid_int())
-			keys.sort_custom(func(a, b): return int(a) < int(b))
-			for level in keys:
-				var s := FightSession.from_dict(levels[level])
-				if s.played():
-					lines.append("%s | %s | %d | %s" % [pair[0].id, e.name, int(level), ResultsText.totals(s)])
+		"mode | difficulty (0-10) | caught | lost | avg catch s | accuracy %"]
+	var saved := Playtest.results("fight_modes")
+	for e in _entries:
+		var levels: Variant = saved.get(e.id, {}).get("levels", {}) if typeof(saved.get(e.id)) == TYPE_DICTIONARY else {}
+		if typeof(levels) != TYPE_DICTIONARY:
+			continue
+		var keys: Array = levels.keys().filter(func(k): return str(k).is_valid_int())
+		keys.sort_custom(func(a, b): return int(a) < int(b))
+		for level in keys:
+			var s := FightSession.from_dict(levels[level])
+			if s.played():
+				lines.append("%s | %d | %s" % [e.name, int(level), ResultsText.totals(s)])
 	if lines.size() == 2:
 		lines.append("(no modes played yet)")
 	ResultsText.copy(lines)

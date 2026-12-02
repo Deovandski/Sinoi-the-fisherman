@@ -51,9 +51,9 @@
 			"curve": "bell",
 			"region": "Fostwater",
 			"lore": "Runs where Fostwater's harbor glows, right where salt water meets fresh.",
-			"description": "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Set the hook, survive its runs, then match its tail beat.",
+			"description": "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Follow its wake, survive its runs, then match its tail beat.",
 			"sections": [
-				{"mode": "flick_hookset", "difficulty": [0.3, 0.5]},
+				{"mode": "wake_trail", "difficulty": [0.3, 0.5]},
 				{"mode": "reel_spin", "difficulty": [0.4, 0.6]},
 				{"mode": "tap_tempo", "difficulty": [0.4, 0.6]}
 			]
@@ -67,11 +67,11 @@
 			"curve": "climb",
 			"region": "Sanbi Dockyard",
 			"lore": "It takes a strong fisher to land two a day, unless you're from the one family the True Sanbi King blessed. Ask the docks about their daily prayer dance.",
-			"description": "Placeholder fight for the canon fish. Ignore its decoys, hold steady, and keep going when you lose sight of it.",
+			"description": "Placeholder fight for the canon fish. Chase its wake, keep its beat, then hold it with two fingers.",
 			"sections": [
-				{"mode": "flick_hookset", "difficulty": [0.5, 0.7]},
-				{"mode": "hold_hop", "difficulty": [0.5, 0.7]},
-				{"mode": "lost_ref", "difficulty": [0.6, 0.8]}
+				{"mode": "wake_trail", "difficulty": [0.5, 0.7]},
+				{"mode": "beat_notes", "difficulty": [0.5, 0.7]},
+				{"mode": "twin_drift", "difficulty": [0.6, 0.8]}
 			]
 		}
 	]

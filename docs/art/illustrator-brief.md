@@ -6,7 +6,7 @@ What to draw for Sinoi the Fisherman, at what size, how to animate it and how to
 
 A free Android fishing game in Stardew Valley-style pixel art, set in the #HusbandOutWorld world. You draw the fisher Sinoi, the fish, the fishing spots and the interface, at Stardew's scale of 16 x 16 pixel tiles.
 
-**What the player sees.** The phone is held upright (portrait). Each screen is one fishing spot: water, a dock or shore, Sinoi with a rod, and a background that says where we are. When a fish bites, the **fight box** appears: a small square pad at the bottom where the player traces, taps, flicks and holds, with a **shadow copy** of the pad above it showing what their fingers cover. Caught fish pop up as a big icon, go into a bag, and get sold for upgrades. Players travel between spots on a world map.
+**What the player sees.** The phone is held upright (portrait). Each screen is one fishing spot: water, a dock or shore, Sinoi with a rod, and a background that says where we are. When a fish bites, the **fight box** appears: a small square pad near the bottom where the player traces, taps, shakes and spins. The finger rests in a thin band just under the pad and plays a little above itself (a 40 px gap), so it never hides what's on the pad; a small ring marks where each finger plays. Caught fish pop up as a big icon, go into a bag, and get sold for upgrades. Players travel between spots on a world map.
 
 **First region: Sanbi.** A friendly fishing kingdom on the east coast: docks, a fish-drying factory, the Sanbi Fish Fountain, people who pray to the sea every morning. The canon fish to design first are the **Sanbi** (tuna-like, sheds fake lips and tails as decoys) and, later, the giant **True Sanbi King**.
 
@@ -45,10 +45,11 @@ Sinoi is only 32 pixels tall on a 400-pixel-tall screen, so every detail has to 
 | Fishing rod (separate layer) | fits the 48 x 48 frame | Own layer so better rods swap in without redrawing Sinoi |
 | Fish inventory icon | 16 x 16 | Bag, shop and journal lists |
 | Fish catch pop-up / journal art | 32 x 32 | Legendaries can go 48 x 48 |
-| Fight-box pad frame | about 160 x 160, 9-slice | Interactive pad and shadow pad share the frame; borders 8 px so it can stretch on tablets |
+| Fight-box pad frame | about 160 x 160, 9-slice | One pad; borders 8 px so it can stretch on tablets. Also a warning state (red pulse) and a flash (yellow) for when the fish changes mode |
+| Finger band under the pad | about 160 x 40, 9-slice | Where fingers rest; a dim state for modes played right on the pad |
 | Fight-box targets | 16 x 16 and 24 x 24 | Tap targets, trace marker, hold zone, spin center; each needs a "hit" and a "miss" frame |
-| Fight-box path dots and arrows | 4 x 4 to 8 x 8 | Show where a trace or flick goes |
-| Ghost finger dots (shadow pad) | 8 x 8 | Two colors for two fingers |
+| Fight-box path dots and arrows | 4 x 4 to 8 x 8 | Show where a trace goes; chevrons along the fish's wake |
+| Finger cursor rings | 10 x 10 | Where each finger plays; two colors for two fingers |
 | Line-tension and catch meters | about 160 x 6 | Frame plus fill |
 | Fish marker inside the fight box | 12 x 12 | Must read clearly while moving fast |
 | Bobber | 8 x 8 | Plus dip and splash frames |

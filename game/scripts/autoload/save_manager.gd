@@ -17,7 +17,7 @@ signal changed
 signal message(text: String)
 
 const FORMAT := "sinoi-save"
-const VERSION := 8
+const VERSION := 9
 const MAX_IMPORT_BYTES := 1_000_000
 
 var save_path := "user://save.json"
@@ -50,14 +50,14 @@ static func default_data() -> Dictionary:
 			"timing_forgiveness": 0,
 			"left_handed": false,
 		},
-		# Pre-production playtests (see FightSession.to_dict()), kept per
-		# fight-box layout (data/fight_layouts.json) so layouts can be compared:
-		# layouts.<layout id>.fight_modes: per mode, the chosen difficulty and
-		#   totals per level (fight-box test);
-		# layouts.<layout id>.fish: totals and bests per fish (fish test);
-		# streak: catches in a row in the fish test, now and best (any layout).
+		# Pre-production playtests (see FightSession.to_dict()):
+		# fight_modes: per mode, the chosen difficulty and totals per level
+		#   (fight-box test);
+		# fish: totals and bests per fish (fish test);
+		# streak: catches in a row in the fish test, now and best.
 		"playtest": {
-			"layouts": {},
+			"fight_modes": {},
+			"fish": {},
 			"streak": {"current": 0, "best": 0},
 		},
 	}

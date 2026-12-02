@@ -1,6 +1,9 @@
 extends FightMode
-## Reel Spin: circle one finger clockwise around the reel to wind in line
-## (osu!'s spinner, made into a reel). Spin speed has to sit in a band:
+## Reel Spin: slide one finger clockwise around a disc to wind in line
+## (osu!'s spinner, made into a reel). The disc is a wide track, like a
+## vinyl record: the finger counts anywhere between the label in the middle
+## and the rim, right under the finger (no gap: Deovandski, 2026-12-02).
+## Spin speed has to sit in a band:
 ## too slow and the fish pulls line back, too fast and tension builds.
 ## Now and then the fish makes a run: ease off (nearly stop) until it
 ## tires, or the tension snaps the line and costs a big chunk of meter.
@@ -10,6 +13,7 @@ var tension := 0.0       # 0..1, snaps at 1
 var running := false
 var phase_end := 0.0
 var angle := -PI / 2.0   # handle angle
+var on_disc := false     # the finger is on the disc's track
 var _last_angle := 0.0
 var _has_last := false
 var _turned := 0.0                 # total angle turned, radians
@@ -55,7 +59,10 @@ func _step(delta: float, fingers: Dictionary) -> float:
 			judge(1.0, delta)
 			change += num("fill", 0.09) * delta
 		elif spin < low:
-			cue = tr("Spin clockwise") if spin >= -0.1 else tr("Other way!")
+			if not on_disc and not fingers.is_empty():
+				cue = tr("Onto the disc!")
+			else:
+				cue = tr("Spin clockwise") if spin >= -0.1 else tr("Other way!")
 			judge(0.0, delta)
 			change -= num("drain", 0.04) * delta
 		else:
@@ -64,17 +71,31 @@ func _step(delta: float, fingers: Dictionary) -> float:
 	return change
 
 
+## The disc's track: from the label to the rim (a little past it, for slack).
+func inner_radius() -> float:
+	return side * num("disc_inner", 0.12)
+
+
+func outer_radius() -> float:
+	return side * num("disc_outer", 0.42)
+
+
+func on_track(p: Vector2) -> bool:
+	var d := p.distance_to(center())
+	return d >= inner_radius() and d <= outer_radius() + 4.0
+
+
 ## Spin speed over the last quarter second of finger movement, so phones
 ## (and browsers) that report touches less often than every frame still read
 ## a steady speed.
 func _read_spin(delta: float, fingers: Dictionary) -> void:
 	var c := center()
-	var reel := side * 0.32
 	var finger: Variant = null
 	for p in fingers.values():
 		finger = p
 		break
-	if finger != null and finger.distance_to(c) >= reel * 0.35 and finger.distance_to(c) <= reel * 1.7:
+	on_disc = finger != null and on_track(finger)
+	if on_disc:
 		var a: float = (finger - c).angle()
 		if _has_last:
 			_turned += wrapf(a - _last_angle, -PI, PI)
@@ -97,21 +118,32 @@ func _read_spin(delta: float, fingers: Dictionary) -> void:
 
 func _draw_pad(canvas: CanvasItem, shadow: bool) -> void:
 	var c := center()
-	var reel := side * 0.32
+	var outer := outer_radius()
+	var inner := inner_radius()
 	if not shadow:
-		ring(canvas, c, reel, FAINT)
+		ring(canvas, c, outer, FAINT)
 		return
-	canvas.draw_circle(c, reel, Color(0.07, 0.54, 0.7, 0.18))
-	ring(canvas, c, reel, BLUE, 2.0)
-	ring(canvas, c, reel * 0.35, Color(1, 1, 1, 0.15))
-	var knob := c + Vector2.from_angle(angle) * reel
-	canvas.draw_line(c, knob, Color(1, 1, 1, 0.35), 2.0)
-	canvas.draw_circle(knob, 5.0, GOLD)
-	# Clockwise arrow on the rim.
+	# The disc: a dark record with grooves, a blue label in the middle. The
+	# grooves turn with the handle, so the disc looks like it's spinning.
+	canvas.draw_circle(c, outer, Color("0b1824"))
+	var r := inner + 4.0
+	while r < outer - 2.0:
+		ring(canvas, c, r, Color(1, 1, 1, 0.06))
+		r += 5.0
+	for k in 4:
+		var a := angle + k * TAU / 4.0
+		canvas.draw_line(c + Vector2.from_angle(a) * (inner + 3.0), c + Vector2.from_angle(a) * (outer - 3.0), Color(1, 1, 1, 0.05), 1.0)
+	ring(canvas, c, outer, GREEN if on_disc else BLUE, 2.0)
+	canvas.draw_circle(c, inner, Color(0.07, 0.54, 0.7, 0.55))
+	ring(canvas, c, inner, Color(1, 1, 1, 0.25))
+	var knob := c + Vector2.from_angle(angle) * (outer - 6.0)
+	canvas.draw_line(c + Vector2.from_angle(angle) * inner, knob, Color(1, 1, 1, 0.35), 2.0)
+	canvas.draw_circle(knob, 4.0, GOLD)
+	# Clockwise arrows just outside the rim.
 	for k in 3:
 		var a := -PI / 2.0 + k * TAU / 3.0 + time * 0.5
-		var tip := c + Vector2.from_angle(a) * (reel + 6.0)
-		var back := c + Vector2.from_angle(a - 0.18) * (reel + 6.0)
+		var tip := c + Vector2.from_angle(a) * (outer + 4.0)
+		var back := c + Vector2.from_angle(a - 0.18) * (outer + 4.0)
 		canvas.draw_line(back, tip, Color(1, 1, 1, 0.4), 1.0)
 	# Speed meter (left) with the target band, tension meter (right).
 	var top := 3.0

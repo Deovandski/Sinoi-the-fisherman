@@ -18,12 +18,12 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 - **Heading from alpha into beta:** prepare to **lock the save format for 1.0**: review every key, remove placeholders and write the final version of this page.
 - **From 1.0 on:** the format is locked; changes must be additive and always migrate (`_migrate()` comes back then, with tests from the 1.0 format on).
 
-## Version 8 (current)
+## Version 9 (current)
 
 ```json
 {
   "format": "sinoi-save",
-  "version": 8,
+  "version": 9,
   "game_version": "0.0.1",
   "created_at": "2026-11-08T13:00:00",
   "updated_at": "2026-11-08T13:05:12",
@@ -39,24 +39,17 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
     "left_handed": false
   },
   "playtest": {
-    "layouts": {
-      "two_boxes": {
-        "fight_modes": {
-          "hold_hop": {
-            "difficulty": 7,
-            "levels": {
-              "5": { "catches": 4, "escapes": 0, "catch_seconds": 38.0, "good": 20.5, "judged": 24.0 },
-              "7": { "catches": 2, "escapes": 1, "catch_seconds": 21.5, "good": 8.0, "judged": 10.0 }
-            }
-          }
-        },
-        "fish": {
-          "magatum": { "catches": 1, "escapes": 3, "catch_seconds": 41.2, "good": 30.0, "judged": 52.5, "best_size_cm": 142.0, "best_quality": 2 }
+    "fight_modes": {
+      "wake_trail": {
+        "difficulty": 7,
+        "levels": {
+          "5": { "catches": 4, "escapes": 0, "catch_seconds": 38.0, "good": 20.5, "judged": 24.0 },
+          "7": { "catches": 2, "escapes": 1, "catch_seconds": 21.5, "good": 8.0, "judged": 10.0 }
         }
-      },
-      "one_box_gap32_85": {
-        "fight_modes": { "hold_hop": { "difficulty": 5, "levels": {} } }
       }
+    },
+    "fish": {
+      "magatum": { "catches": 1, "escapes": 3, "catch_seconds": 41.2, "good": 30.0, "judged": 52.5, "best_size_cm": 142.0, "best_quality": 2 }
     },
     "streak": { "current": 2, "best": 5 }
   }
@@ -78,15 +71,14 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | `journal.<id>.first_caught_at`, `.last_caught_at` | string | When the first and latest were caught. |
 | `settings.timing_forgiveness` | int | Accessibility timing window (0 = default). |
 | `settings.left_handed` | bool | Mirror the fight box. |
-| `playtest.layouts` | object | Pre-production playtest results, kept apart per fight-box layout and keyed by layout id (`game/data/fight_layouts.json`). Only layouts that were played appear. |
-| `playtest.layouts.<layout>.fight_modes` | object | Fight-box test results, keyed by mode id (`game/data/fight_modes.json`). Only modes that were played or rated appear. |
+| `playtest.fight_modes` | object | Fight-box test results, keyed by mode id (`game/data/fight_modes.json`). Only modes that were played or rated appear. |
 | `….fight_modes.<id>.difficulty` | int | The mode's difficulty slider level, 0 (easy) to 10 (hard); 5 is the middle. |
 | `….fight_modes.<id>.levels` | object | Results per difficulty level, keyed by the level as a string (`"0"` to `"10"`). |
 | `….levels.<level>.catches`, `.escapes` | int | Fish caught and fish that got away at that level. |
 | `….levels.<level>.catch_seconds` | float | Total seconds spent on caught fish (average = this ÷ catches). |
 | `….levels.<level>.good`, `.judged` | float | Accuracy totals: accuracy = good ÷ judged. |
-| `playtest.layouts.<layout>.fish` | object | Fish-test results, keyed by fish id (`game/data/fish.json`): `catches`, `escapes`, `catch_seconds`, `good`, `judged`, as above, plus `best_size_cm` and `best_quality`. Catches made in the fish test are also added to `catches`, `journal` and `pearls`. |
-| `playtest.streak.current`, `.best` | int | Fish-test catches in a row (across fish and layouts), now and best. An escape resets `current`. |
+| `playtest.fish` | object | Fish-test results, keyed by fish id (`game/data/fish.json`): `catches`, `escapes`, `catch_seconds`, `good`, `judged`, as above, plus `best_size_cm` and `best_quality`. Catches made in the fish test are also added to `catches`, `journal` and `pearls`. |
+| `playtest.streak.current`, `.best` | int | Fish-test catches in a row (across fish), now and best. An escape resets `current`. |
 
 ## Version history
 
@@ -100,10 +92,11 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | 6 | Catches record `quality`, `size_cm` and `streak` (older catches get 0); `playtest.fish` entries gain `best_size_cm` and `best_quality`. |
 | 7 | Adds the `journal`, built from the catch log when an older save loads. |
 | 8 | Playtest results move under `playtest.layouts.<layout id>`, one set per fight-box layout. Migrations are dropped until 1.0: older saves keep what fits and their playtest results start fresh. |
+| 9 | One fight box is official (2026-12-02), so playtest results are flat again: `playtest.fight_modes` and `playtest.fish`. Older saves keep what fits; their playtest results start fresh. |
 
 ## Import rules
 
-- Must parse as a JSON object, under 1 MB, with `format` = `sinoi-save` and a `version` from 1 to the current version (8).
+- Must parse as a JSON object, under 1 MB, with `format` = `sinoi-save` and a `version` from 1 to the current version (9).
 - Missing keys are filled with defaults. Values of the wrong type fall back to the default. Unknown keys are kept, so newer fields survive a round trip through an older build of the same version.
 - A rejected import leaves the current save untouched.
 

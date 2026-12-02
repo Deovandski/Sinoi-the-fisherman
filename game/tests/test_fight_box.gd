@@ -1,0 +1,101 @@
+extends SceneTree
+## Headless tests for the fight box (scripts/fight/fight_stage.gd): the gap
+## between finger and play point, modes without a gap, the speed, and the
+## transition between a fish's sections. Run from the repo root:
+##   godot --headless --path game -s res://tests/test_fight_box.gd
+## Exits with code 1 on failure.
+
+var _failures := 0
+
+
+func _initialize() -> void:
+	# The stage needs a running tree (its _ready builds the box).
+	await process_frame
+	_test_gap()
+	_test_no_gap()
+	_test_speed()
+	_test_transition()
+	if _failures == 0:
+		print("All fight box tests passed.")
+	quit(1 if _failures > 0 else 0)
+
+
+func _stage(mode_id := "slide_guide") -> FightStage:
+	var stage := FightStage.new()
+	stage.size = Vector2(180, 274)
+	root.add_child(stage)
+	stage.play(FightCatalog.create(mode_id, stage.pad_side(), {"seed": 1}, 0.5))
+	return stage
+
+
+func _press(stage: FightStage, at: Vector2, index := 0) -> void:
+	var press := InputEventScreenTouch.new()
+	press.index = index
+	press.pressed = true
+	press.position = at
+	stage._input(press)
+
+
+func _test_gap() -> void:
+	var stage := _stage()
+	var box := stage.box_rect()
+	_check(stage.gap() == 40.0, "the touch counts 40 px above the finger")
+	_check(box.end.y + 40.0 <= stage.size.y, "room under the box for the finger band")
+	_check(box.position.y >= FightStage.MIDDLE, "room above the box for the meter")
+	_check(stage._to_pad(box.position + Vector2(10, 50)).is_equal_approx(Vector2(10, 10)), "a finger 50 px down plays 10 px down")
+	_check(stage._touch_zone().has_point(Vector2(box.get_center().x, box.end.y + 38.0)), "a finger 38 px under the box counts (it plays the bottom edge)")
+	_check(not stage._touch_zone().has_point(Vector2(box.get_center().x, box.end.y + 48.0)), "a finger 48 px under the box doesn't")
+	_press(stage, Vector2(box.get_center().x, box.end.y + 20.0))
+	_check(stage._pad_touches.has(0), "pressing under the box starts play")
+	stage.queue_free()
+
+
+func _test_no_gap() -> void:
+	var gapped := _stage()
+	var box := gapped.box_rect()
+	gapped.queue_free()
+	for id in ["reel_spin", "beat_notes"]:
+		var stage := _stage(id)
+		_check(stage.gap() == 0.0, "%s: no gap" % id)
+		_check(stage.box_rect() == box, "%s: the box stays in the same place" % id)
+		_check(stage._to_pad(box.position + Vector2(10, 10)).is_equal_approx(Vector2(10, 10)), "%s: a finger plays right where it is" % id)
+		_check(not stage._touch_zone().has_point(Vector2(box.get_center().x, box.end.y + 20.0)), "%s: the band under the box doesn't count" % id)
+		stage.queue_free()
+
+
+func _test_speed() -> void:
+	var stage := _stage()
+	stage._intro_left = 0.0
+	stage._process(1.0)
+	_check(is_equal_approx(stage.mode.time, 0.8), "one second of play moves the fight 0.8 s (got %.3f)" % stage.mode.time)
+	stage.queue_free()
+
+
+func _test_transition() -> void:
+	var stage := _stage()
+	var box := stage.box_rect()
+	_press(stage, Vector2(box.get_center().x, box.end.y + 20.0))
+	stage._process(0.1)
+	stage.switch_to(FightCatalog.create("reel_spin", stage.pad_side(), {"seed": 1}, 0.5), "Section 2/3: Reel Spin")
+	_check(stage.switching(), "a new section starts with the warning")
+	_check(stage._pad_touches.is_empty(), "fingers stop counting when the mode changes")
+	_check(stage._banner.contains("Reel Spin") and stage._banner.contains("\n"), "the warning names the mode, and says where the finger goes when the gap changes")
+	var judged := [0]
+	stage.ticked.connect(func(_d: float, _j: Vector2) -> void: judged[0] += 1)
+	stage._process(0.5)
+	_check(stage.mode.time == 0.0 and judged[0] == 0, "nothing plays during the warning")
+	_press(stage, box.get_center())
+	_check(stage._pad_touches.is_empty(), "a press during the warning doesn't count")
+	stage._process(FightStage.WARN_TIME)
+	_check(not stage.switching() and stage._flash_left > 0.0, "then the box flashes and play starts")
+	stage._process(0.1)
+	_check(stage.mode.time > 0.0 and judged[0] == 1, "the new mode is playing")
+	stage.switch_to(FightCatalog.create("beat_notes", stage.pad_side(), {"seed": 1}, 0.5), "Section 3/3: Beat Notes")
+	_check(not stage._banner.contains("\n"), "no finger note when the gap stays the same")
+	stage.queue_free()
+
+
+func _check(ok: bool, what: String) -> void:
+	if not ok:
+		_failures += 1
+		print("FAIL: " + what)
