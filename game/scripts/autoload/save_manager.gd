@@ -6,14 +6,18 @@ extends Node
 ##   and desktop, with a clipboard fallback.
 ## - Import: file picker on every platform, with a clipboard fallback.
 ##
-## The JSON format is documented in docs/SAVE_FORMAT.md. Bump VERSION and add
-## a step to _migrate() whenever the format changes.
+## The JSON format is documented in docs/SAVE_FORMAT.md. Bump VERSION whenever
+## the format changes. Until 1.0 there are no migrations (Deovandski,
+## 2026-12-02): a save from an older version keeps what still fits the current
+## format (same keys, same kinds of value) and its prototype results
+## ("playtest") start fresh. From 1.0 on the format is locked and changes
+## migrate.
 
 signal changed
 signal message(text: String)
 
 const FORMAT := "sinoi-save"
-const VERSION := 7
+const VERSION := 8
 const MAX_IMPORT_BYTES := 1_000_000
 
 var save_path := "user://save.json"
@@ -46,13 +50,14 @@ static func default_data() -> Dictionary:
 			"timing_forgiveness": 0,
 			"left_handed": false,
 		},
-		# Pre-production playtests (see FightSession.to_dict()):
-		# fight_modes: per mode, the chosen difficulty and totals per level;
-		# fish: totals per fish from the fish test;
-		# streak: catches in a row in the fish test, now and best.
+		# Pre-production playtests (see FightSession.to_dict()), kept per
+		# fight-box layout (data/fight_layouts.json) so layouts can be compared:
+		# layouts.<layout id>.fight_modes: per mode, the chosen difficulty and
+		#   totals per level (fight-box test);
+		# layouts.<layout id>.fish: totals and bests per fish (fish test);
+		# streak: catches in a row in the fish test, now and best (any layout).
 		"playtest": {
-			"fight_modes": {},
-			"fish": {},
+			"layouts": {},
 			"streak": {"current": 0, "best": 0},
 		},
 	}
@@ -79,8 +84,11 @@ func apply_json(text: String) -> Dictionary:
 		return _fail(tr("That save has no version number."))
 	if version > VERSION:
 		return _fail(tr("That save comes from a newer version of the game. Update the game first."))
-	var migrated := _migrate(parsed, version)
-	data = _merge_defaults(migrated, default_data())
+	if version < VERSION:
+		# No migrations before 1.0: keep what still fits, start the prototype
+		# results fresh (their shape changes with the prototypes).
+		parsed.erase("playtest")
+	data = _merge_defaults(parsed, default_data())
 	data["version"] = VERSION
 	changed.emit()
 	return {"ok": true, "message": "Save loaded."}
@@ -88,61 +96,6 @@ func apply_json(text: String) -> Dictionary:
 
 func _fail(text: String) -> Dictionary:
 	return {"ok": false, "message": text}
-
-
-## Upgrades older saves one version at a time.
-func _migrate(save: Dictionary, from_version: int) -> Dictionary:
-	var out := save.duplicate(true)
-	if from_version < 2:
-		# v2 adds the fight-box playtest results.
-		out["playtest"] = {"fight_modes": {}}
-	if from_version < 3:
-		# v3 splits results by difficulty level. v2 results were played at the
-		# fixed tuning, which is today's middle level (5).
-		var modes: Variant = out.get("playtest", {}).get("fight_modes", {})
-		var upgraded := {}
-		if typeof(modes) == TYPE_DICTIONARY:
-			for id in modes:
-				if typeof(modes[id]) == TYPE_DICTIONARY:
-					upgraded[id] = {"difficulty": 5, "levels": {"5": modes[id]}}
-		out["playtest"] = {"fight_modes": upgraded}
-	if from_version < 4:
-		# v4 drops the "How hard?" ratings (the difficulty slider replaced
-		# them) and adds fish-test results.
-		var playtest: Dictionary = out.get("playtest", {}) if typeof(out.get("playtest")) == TYPE_DICTIONARY else {}
-		var modes: Variant = playtest.get("fight_modes", {})
-		if typeof(modes) == TYPE_DICTIONARY:
-			for id in modes:
-				var levels: Variant = modes[id].get("levels", {}) if typeof(modes[id]) == TYPE_DICTIONARY else {}
-				if typeof(levels) == TYPE_DICTIONARY:
-					for level in levels:
-						if typeof(levels[level]) == TYPE_DICTIONARY:
-							levels[level].erase("feel")
-		playtest["fish"] = {}
-		out["playtest"] = playtest
-	if from_version < 5:
-		# v5 adds the fish-test catch streak.
-		out["playtest"]["streak"] = {"current": 0, "best": 0}
-	if from_version < 6:
-		# v6: catches record quality, size and the streak they were made on;
-		# fish-test results keep each fish's best size and quality.
-		var catches: Variant = out.get("catches", [])
-		if typeof(catches) == TYPE_ARRAY:
-			for c in catches:
-				if typeof(c) == TYPE_DICTIONARY:
-					c["quality"] = int(c.get("quality", 0))
-					c["size_cm"] = float(c.get("size_cm", 0.0))
-					c["streak"] = int(c.get("streak", 0))
-		var fish: Variant = out["playtest"].get("fish", {})
-		if typeof(fish) == TYPE_DICTIONARY:
-			for id in fish:
-				if typeof(fish[id]) == TYPE_DICTIONARY:
-					fish[id]["best_size_cm"] = float(fish[id].get("best_size_cm", 0.0))
-					fish[id]["best_quality"] = int(fish[id].get("best_quality", 0))
-	if from_version < 7:
-		# v7 adds the journal, built from the catch log so far.
-		out["journal"] = Journal.rebuild(out.get("catches", []) if typeof(out.get("catches")) == TYPE_ARRAY else [])
-	return out
 
 
 ## Fills in keys a save is missing and drops values of the wrong type.

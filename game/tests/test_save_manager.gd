@@ -45,57 +45,34 @@ func _init() -> void:
 	_check(int(other.data.pearls) == 0, "wrong-typed value falls back to the default")
 	_check(other.data.has("settings") and other.data.settings.has("left_handed"), "missing keys are filled")
 
-	# Version 1 saves migrate to the current version (playtest results added, data kept).
-	var v1: Dictionary = other.apply_json('{"format": "sinoi-save", "version": 1, "pearls": 9}')
-	_check(v1.ok, "a version 1 save is accepted")
-	_check(int(other.data.version) == SaveManagerScript.VERSION, "a version 1 save is upgraded to the current version")
-	_check(int(other.data.pearls) == 9, "migration keeps existing data")
-	_check(other.data.has("playtest") and other.data.playtest.fight_modes.is_empty(), "migration adds empty fight-box playtest results")
+	# No migrations before 1.0: an older save keeps what still fits and its
+	# prototype results start fresh.
+	var v7: Dictionary = other.apply_json('{"format": "sinoi-save", "version": 7, "pearls": 9, "catches": [{"fish": "karkoi", "pearls": 3, "quality": 1, "size_cm": 20.0, "streak": 0, "caught_at": "a"}], "journal": {"karkoi": {"caught": 1, "pearls_total": 3, "biggest_cm": 20.0, "biggest_quality": 1, "best_quality": 1, "first_caught_at": "a", "last_caught_at": "a"}}, "playtest": {"fight_modes": {"slide_guide": {"difficulty": 5, "levels": {}}}, "fish": {}, "streak": {"current": 3, "best": 4}}}')
+	_check(v7.ok, "an older (version 7) save is accepted")
+	_check(int(other.data.version) == SaveManagerScript.VERSION, "it becomes the current version")
+	_check(int(other.data.pearls) == 9 and other.data.catches.size() == 1, "it keeps pearls and catches")
+	_check(int(other.data.journal.karkoi.caught) == 1, "it keeps the journal")
+	_check(other.data.playtest.layouts.is_empty() and not other.data.playtest.has("fight_modes"), "its prototype results start fresh")
+	_check(int(other.data.playtest.streak.best) == 0, "its fish-test streak starts fresh too")
+	var v1: Dictionary = other.apply_json('{"format": "sinoi-save", "version": 1, "pearls": 5}')
+	_check(v1.ok and int(other.data.pearls) == 5, "a version 1 save still loads what fits")
 
-	# Version 2 playtest results move under difficulty level 5.
-	var v2: Dictionary = other.apply_json('{"format": "sinoi-save", "version": 2, "playtest": {"fight_modes": {"slide_guide": {"feel": 2, "catches": 4}}}}')
-	_check(v2.ok, "a version 2 save is accepted")
-	var moved: Dictionary = other.data.playtest.fight_modes.slide_guide
-	_check(int(moved.difficulty) == 5 and int(moved.levels["5"].catches) == 4, "version 2 results move to difficulty 5")
-	_check(not moved.levels["5"].has("feel"), "old \"How hard?\" ratings are dropped")
-
-	# Version 3 saves lose their ratings and gain fish-test results.
-	var v3: Dictionary = other.apply_json('{"format": "sinoi-save", "version": 3, "playtest": {"fight_modes": {"hold_hop": {"difficulty": 7, "levels": {"7": {"feel": 4, "catches": 1}}}}}}')
-	_check(v3.ok, "a version 3 save is accepted")
-	_check(int(other.data.playtest.fight_modes.hold_hop.levels["7"].catches) == 1 and not other.data.playtest.fight_modes.hold_hop.levels["7"].has("feel"), "version 3 keeps results and drops ratings")
-	_check(other.data.playtest.has("fish") and other.data.playtest.fish.is_empty(), "version 3 gains empty fish-test results")
-
-	# Version 4 saves gain an empty streak and keep fish results.
-	var v4: Dictionary = other.apply_json('{"format": "sinoi-save", "version": 4, "playtest": {"fight_modes": {}, "fish": {"karkoi": {"catches": 3}}}}')
-	_check(v4.ok, "a version 4 save is accepted")
-	_check(int(other.data.playtest.fish.karkoi.catches) == 3, "version 4 keeps fish results")
-	_check(int(other.data.playtest.streak.current) == 0 and int(other.data.playtest.streak.best) == 0, "version 4 gains an empty streak")
-
-	# Version 5 catches gain quality, size and streak; fish results gain bests.
-	var v5: Dictionary = other.apply_json('{"format": "sinoi-save", "version": 5, "catches": [{"fish": "karkoi", "pearls": 3, "caught_at": "2026-11-22T10:00:00"}], "playtest": {"fight_modes": {}, "fish": {"karkoi": {"catches": 1}}, "streak": {"current": 1, "best": 1}}}')
-	_check(v5.ok, "a version 5 save is accepted")
-	var old_catch: Dictionary = other.data.catches[0]
-	_check(int(old_catch.pearls) == 3 and int(old_catch.quality) == 0 and float(old_catch.size_cm) == 0.0 and int(old_catch.streak) == 0, "version 5 catches keep their data and gain quality, size and streak")
-	_check(other.data.playtest.fish.karkoi.has("best_size_cm") and other.data.playtest.fish.karkoi.has("best_quality"), "version 5 fish results gain best size and quality")
-	_check(int(other.data.journal.karkoi.caught) == 1 and int(other.data.journal.karkoi.pearls_total) == 3, "older saves get a journal built from their catch log")
-
-	# Version 6 saves get a journal from their catches.
-	var v6: Dictionary = other.apply_json('{"format": "sinoi-save", "version": 6, "catches": [{"fish": "magatum", "pearls": 6, "quality": 1, "size_cm": 90.0, "streak": 0, "caught_at": "a"}, {"fish": "magatum", "pearls": 14, "quality": 2, "size_cm": 142.5, "streak": 1, "caught_at": "b"}]}')
-	_check(v6.ok, "a version 6 save is accepted")
-	_check(int(other.data.journal.magatum.caught) == 2 and is_equal_approx(float(other.data.journal.magatum.biggest_cm), 142.5), "version 6 journal counts catches and the biggest")
-
-	# Fight-box playtest results survive a round trip.
-	sm.data.playtest.fight_modes["hold_hop"] = {"difficulty": 7, "levels": {"7": {"catches": 2, "escapes": 1, "catch_seconds": 21.5, "good": 8.0, "judged": 10.0}}}
+	# Playtest results, kept per fight-box layout, survive a round trip.
+	sm.data.playtest.layouts = {
+		"two_boxes": {"fight_modes": {"hold_hop": {"difficulty": 7, "levels": {"7": {"catches": 2, "escapes": 1, "catch_seconds": 21.5, "good": 8.0, "judged": 10.0}}}}},
+		"one_box_gap32_85": {"fight_modes": {"hold_hop": {"difficulty": 7, "levels": {"7": {"catches": 5, "escapes": 0, "catch_seconds": 40.0, "good": 9.0, "judged": 10.0}}}}},
+	}
 	var round_trip: Node = SaveManagerScript.new()
 	_check(round_trip.apply_json(sm.to_json()).ok, "save with playtest results is accepted")
-	_check(int(round_trip.data.playtest.fight_modes.hold_hop.difficulty) == 7, "the chosen difficulty survives the round trip")
-	sm.data.playtest.fish["sanbi"] = {"catches": 1, "escapes": 2, "catch_seconds": 40.0, "good": 5.0, "judged": 9.0}
+	_check(int(round_trip.data.playtest.layouts.two_boxes.fight_modes.hold_hop.difficulty) == 7, "the chosen difficulty survives the round trip")
+	_check(int(round_trip.data.playtest.layouts.one_box_gap32_85.fight_modes.hold_hop.levels["7"].catches) == 5, "each layout keeps its own results")
+	sm.data.playtest.layouts["two_boxes"]["fish"] = {"sanbi": {"catches": 1, "escapes": 2, "catch_seconds": 40.0, "good": 5.0, "judged": 9.0}}
 	sm.data.playtest.streak = {"current": 2, "best": 6}
 	sm.data.journal = {"sanbi": {"caught": 4, "pearls_total": 70, "biggest_cm": 88.2, "biggest_quality": 3, "best_quality": 3, "first_caught_at": "a", "last_caught_at": "b"}}
-	_check(round_trip.apply_json(sm.to_json()).ok and int(round_trip.data.playtest.fish.sanbi.escapes) == 2, "fish-test results survive the round trip")
+	_check(round_trip.apply_json(sm.to_json()).ok and int(round_trip.data.playtest.layouts.two_boxes.fish.sanbi.escapes) == 2, "fish-test results survive the round trip")
 	_check(int(round_trip.data.playtest.streak.best) == 6, "the streak survives the round trip")
 	_check(int(round_trip.data.journal.sanbi.caught) == 4 and is_equal_approx(float(round_trip.data.journal.sanbi.biggest_cm), 88.2), "the journal survives the round trip")
-	var restored := FightSession.from_dict(round_trip.data.playtest.fight_modes.hold_hop.levels["7"])
+	var restored := FightSession.from_dict(round_trip.data.playtest.layouts.two_boxes.fight_modes.hold_hop.levels["7"])
 	_check(restored.catches == 2 and is_equal_approx(restored.average_catch_time(), 10.75), "playtest totals restore into a session")
 	round_trip.free()
 

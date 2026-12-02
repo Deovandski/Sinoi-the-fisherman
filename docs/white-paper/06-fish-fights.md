@@ -98,7 +98,7 @@ fish | sections | caught | lost | avg catch s | accuracy % | best
 Magatum | Hookset 3-5, Reel Spin 4-6, Tap Tempo 4-6 (bell) | 1 | 3 | 41.2 | 57 | Great, 142.0 cm
 ```
 
-- Results per fish and the streak are saved (`playtest.fish` and `playtest.streak`, save format v7, see [SAVE_FORMAT.md](../SAVE_FORMAT.md)). **Reset save** clears them.
+- Results per fish and the streak are saved (`playtest.layouts.<layout>.fish`, one set per fight-box layout, and `playtest.streak`, save format v8, see [SAVE_FORMAT.md](../SAVE_FORMAT.md)). **Reset save** clears them.
 
 ## Code
 

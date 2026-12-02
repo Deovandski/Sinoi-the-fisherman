@@ -18,19 +18,20 @@ On the touch-test fight box, add a carousel at the very top to pick between figh
 
 1. Open the game (website or APK) and tap **Fight box: try the modes**.
 2. Pick a mode from the drop-down at the top. A card explains the mode; touch the bottom box to start (Shake starts by itself).
+   The drop-down at the top right picks the **layout**: 2 boxes, or the one-box experiment with the finger under the box ([chapter 02](02-design-direction.md#experiment-one-box-with-an-offset-cursor-2026-12-02-open)). Switching restarts the fight.
 3. Set the **difficulty slider** under it: 0 (easy) to 10 (hard), 5 to start. Each mode remembers its own level; moving the slider restarts the fight at the new level.
 4. Play a few fish. The meter starts a quarter full: fill it to catch the fish, let it empty and the fish gets away. The row under the slider shows catches, losses, average catch time and accuracy for that mode and level.
 5. Tap **Copy** and paste the results to Deovandski. They look like this:
 
 ```
-Sinoi the Fisherman fight-box test, build 0.0.1, Android, screen 1080x2400, motion sensor yes
+Sinoi the Fisherman fight-box test, build 0.0.1, Android, screen 1080x2400, motion sensor yes, layout two_boxes (gap 0, speed 100%)
 mode | difficulty (0-10) | caught | lost | avg catch s | accuracy %
 Slide Guide | 5 | 4 | 1 | 7.9 | 81
 Slide Guide | 9 | 1 | 3 | 15.0 | 58
 Twin Drift | 2 | 1 | 3 | 18.2 | 52
 ```
 
-Results are kept in the save file per mode and per difficulty level (`playtest.fight_modes`, save format v7, see [SAVE_FORMAT.md](../SAVE_FORMAT.md)), so they add up over several sessions and travel with an exported save. **Reset save** on the title screen clears them. The "How hard?" 1–5 rating boxes were removed (issue #16): the difficulty slider does that job, and catch time, losses and accuracy measure it. The modes, their order and every tuning number live in [`game/data/fight_modes.json`](../../game/data/fight_modes.json), so balancing doesn't need code changes.
+Results are kept in the save file per fight-box layout, mode and difficulty level (`playtest.layouts.<layout>.fight_modes`, save format v8, see [SAVE_FORMAT.md](../SAVE_FORMAT.md)), so they add up over several sessions and travel with an exported save. **Reset save** on the title screen clears them. The "How hard?" 1–5 rating boxes were removed (issue #16): the difficulty slider does that job, and catch time, losses and accuracy measure it. The modes, their order and every tuning number live in [`game/data/fight_modes.json`](../../game/data/fight_modes.json), so balancing doesn't need code changes.
 
 ## Research: what similar games do
 

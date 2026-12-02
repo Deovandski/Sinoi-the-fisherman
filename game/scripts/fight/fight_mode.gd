@@ -43,6 +43,9 @@ var difficulty := 0.5:
 var time := 0.0
 ## Short live instruction shown under the meter ("Faster!", "Lift!").
 var cue := ""
+## True in the one-box layout (data/fight_layouts.json): the host sets it.
+## Only Lost Ref reads it, to word its cues for the gap instead of the boxes.
+var one_box := false
 ## Sound names the host should play this frame ("tick", "tock", "hit", "miss").
 var sounds: Array[String] = []
 var rng := RandomNumberGenerator.new()
