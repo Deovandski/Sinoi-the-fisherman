@@ -8,49 +8,49 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: scripts/autoload/save_manager.gd:68
+#: scripts/autoload/save_manager.gd:73
 msgid "That file is too big to be a save."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:71
-#: scripts/autoload/save_manager.gd:74
+#: scripts/autoload/save_manager.gd:76
+#: scripts/autoload/save_manager.gd:79
 msgid "That file isn't valid save data (not JSON)."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:76
+#: scripts/autoload/save_manager.gd:81
 msgid "That JSON isn't a Sinoi the Fisherman save."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:79
+#: scripts/autoload/save_manager.gd:84
 msgid "That save has no version number."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:81
+#: scripts/autoload/save_manager.gd:86
 msgid "That save comes from a newer version of the game. Update the game first."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:217
+#: scripts/autoload/save_manager.gd:170
 #, c-format
 msgid "Save downloaded as %s."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:228
+#: scripts/autoload/save_manager.gd:181
 msgid "Export cancelled."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:236
+#: scripts/autoload/save_manager.gd:189
 msgid "Save exported."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:241
+#: scripts/autoload/save_manager.gd:194
 msgid "Save copied to the clipboard. Paste it into a .json file to keep it."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:262
+#: scripts/autoload/save_manager.gd:215
 msgid "Import cancelled."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:266
+#: scripts/autoload/save_manager.gd:219
 msgid "Couldn't open that file. Try copying the save text and using Paste save."
 msgstr ""
 
@@ -66,19 +66,19 @@ msgid_plural "%d pearls"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/fight/fight_stage.gd:451
+#: scripts/fight/fight_stage.gd:454
 msgid "Touch under the box to start"
 msgstr ""
 
-#: scripts/fight/fight_stage.gd:451
+#: scripts/fight/fight_stage.gd:454
 msgid "Touch the box to start"
 msgstr ""
 
-#: scripts/fight/fight_stage.gd:451
+#: scripts/fight/fight_stage.gd:454
 msgid "Touch the bottom box to start"
 msgstr ""
 
-#: scripts/fight/fight_stage.gd:452
+#: scripts/fight/fight_stage.gd:455
 #, c-format
 msgid "Starting in %d..."
 msgstr ""
@@ -324,51 +324,51 @@ msgstr ""
 msgid "Find the squares"
 msgstr ""
 
-#: scripts/fish_test.gd:54
-#: scripts/fish_test.gd:83
+#: scripts/fish_test.gd:55
+#: scripts/fish_test.gd:89
 #, c-format
 msgid "%d section"
 msgid_plural "%d sections"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/fish_test.gd:83
+#: scripts/fish_test.gd:89
 #, c-format
 msgid "%d-%d pearls"
 msgstr ""
 
-#: scripts/fish_test.gd:106
+#: scripts/fish_test.gd:112
 #, c-format
 msgid "Section %d/%d: %s"
 msgstr ""
 
-#: scripts/fish_test.gd:108
+#: scripts/fish_test.gd:114
 #, c-format
 msgid "\nStrong finish! Head start +%d%%"
 msgstr ""
 
-#: scripts/fish_test.gd:117
+#: scripts/fish_test.gd:123
 #, c-format
 msgid "Caught %s!\n%s, %.1f cm, +%d pearls%s\nStreak %d (best %d)"
 msgstr ""
 
-#: scripts/fish_test.gd:123
+#: scripts/fish_test.gd:129
 #, c-format
 msgid "\nStreak of %d lost"
 msgstr ""
 
-#: scripts/fish_test.gd:125
+#: scripts/fish_test.gd:131
 #, c-format
 msgid "%s got away%s"
 msgstr ""
 
-#: scripts/fish_test.gd:170
+#: scripts/fish_test.gd:176
 #, c-format
 msgid "Won %d Lost %d Streak %d Lv %.1f"
 msgstr ""
 
-#: scripts/fish_test.gd:219
-#: scripts/touch_test.gd:192
+#: scripts/fish_test.gd:231
+#: scripts/touch_test.gd:205
 msgid "Results copied"
 msgstr ""
 
@@ -479,28 +479,28 @@ msgstr ""
 msgid "Save reset."
 msgstr ""
 
-#: scripts/touch_test.gd:85
+#: scripts/touch_test.gd:92
 #, c-format
 msgid "%d finger"
 msgid_plural "%d fingers"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/touch_test.gd:87
+#: scripts/touch_test.gd:94
 #, c-format
 msgid "Difficulty %d/10 - %s"
 msgstr ""
 
-#: scripts/touch_test.gd:116
+#: scripts/touch_test.gd:123
 #, c-format
 msgid "Caught! %.1f s"
 msgstr ""
 
-#: scripts/touch_test.gd:120
+#: scripts/touch_test.gd:127
 msgid "It got away"
 msgstr ""
 
-#: scripts/touch_test.gd:135
+#: scripts/touch_test.gd:142
 #, c-format
 msgid "Caught %d  Lost %d"
 msgstr ""
@@ -701,7 +701,7 @@ msgstr ""
 
 #. data/fight_layouts.json: one_box_gap24_85.name
 #, c-format
-msgid "1 box, finger 24 px below, 85% speed"
+msgid "1 box, 24 px gap, 85% speed"
 msgstr ""
 
 #. data/fight_layouts.json: one_box_gap24_85.short
@@ -710,16 +710,25 @@ msgstr ""
 
 #. data/fight_layouts.json: one_box_gap32_85.name
 #, c-format
-msgid "1 box, finger 32 px below, 85% speed"
+msgid "1 box, 32 px gap, 85% speed"
 msgstr ""
 
 #. data/fight_layouts.json: one_box_gap32_85.short
 msgid "1 box 32 85%"
 msgstr ""
 
+#. data/fight_layouts.json: one_box_gap32_85_big.name
+#, c-format
+msgid "1 big box, 32 px gap, 85% speed"
+msgstr ""
+
+#. data/fight_layouts.json: one_box_gap32_85_big.short
+msgid "1 big 32 85%"
+msgstr ""
+
 #. data/fight_layouts.json: one_box_gap32_80.name
 #, c-format
-msgid "1 box, finger 32 px below, 80% speed"
+msgid "1 box, 32 px gap, 80% speed"
 msgstr ""
 
 #. data/fight_layouts.json: one_box_gap32_80.short
@@ -728,7 +737,7 @@ msgstr ""
 
 #. data/fight_layouts.json: one_box_gap40_80.name
 #, c-format
-msgid "1 box, finger 40 px below, 80% speed"
+msgid "1 box, 40 px gap, 80% speed"
 msgstr ""
 
 #. data/fight_layouts.json: one_box_gap40_80.short
@@ -736,7 +745,7 @@ msgid "1 box 40 80%"
 msgstr ""
 
 #. data/fight_layouts.json: one_box_direct.name
-msgid "1 box, finger on top (no gap)"
+msgid "1 box, no gap (finger on top)"
 msgstr ""
 
 #. data/fight_layouts.json: one_box_direct.short

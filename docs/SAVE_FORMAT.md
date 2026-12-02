@@ -12,18 +12,18 @@ Saves are plain JSON, so players can back them up, move them between the browser
 
 ## Format policy until 1.0
 
-Decided by Deovandski, 2026-11-22:
+Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 
-- **Until alpha:** the save format can keep changing without worries. Still bump `VERSION` and add a simple `_migrate()` step (it's cheap and keeps testers' saves loading), but don't hold back a change to protect old pre-alpha saves.
-- **Heading from alpha into beta:** prepare to **lock the save format for 1.0**: review every key, remove placeholders, write the final version of this page, and test migrations from every alpha version.
-- **From 1.0 on:** the format is locked; changes must be additive and always migrate.
+- **Until 1.0: no migrations** (2026-12-02: "We can completely blow up the save mode and not have to worry about migrations and such until we hit V1 and launch."). Change the format freely and bump `VERSION`. An older save still loads: the keys that still fit are kept (pearls, catches, journal, settings), anything else falls back to its default, and its `playtest` section starts fresh.
+- **Heading from alpha into beta:** prepare to **lock the save format for 1.0**: review every key, remove placeholders and write the final version of this page.
+- **From 1.0 on:** the format is locked; changes must be additive and always migrate (`_migrate()` comes back then, with tests from the 1.0 format on).
 
-## Version 7 (current)
+## Version 8 (current)
 
 ```json
 {
   "format": "sinoi-save",
-  "version": 7,
+  "version": 8,
   "game_version": "0.0.1",
   "created_at": "2026-11-08T13:00:00",
   "updated_at": "2026-11-08T13:05:12",
@@ -39,17 +39,24 @@ Decided by Deovandski, 2026-11-22:
     "left_handed": false
   },
   "playtest": {
-    "fight_modes": {
-      "hold_hop": {
-        "difficulty": 7,
-        "levels": {
-          "5": { "catches": 4, "escapes": 0, "catch_seconds": 38.0, "good": 20.5, "judged": 24.0 },
-          "7": { "catches": 2, "escapes": 1, "catch_seconds": 21.5, "good": 8.0, "judged": 10.0 }
+    "layouts": {
+      "two_boxes": {
+        "fight_modes": {
+          "hold_hop": {
+            "difficulty": 7,
+            "levels": {
+              "5": { "catches": 4, "escapes": 0, "catch_seconds": 38.0, "good": 20.5, "judged": 24.0 },
+              "7": { "catches": 2, "escapes": 1, "catch_seconds": 21.5, "good": 8.0, "judged": 10.0 }
+            }
+          }
+        },
+        "fish": {
+          "magatum": { "catches": 1, "escapes": 3, "catch_seconds": 41.2, "good": 30.0, "judged": 52.5, "best_size_cm": 142.0, "best_quality": 2 }
         }
+      },
+      "one_box_gap32_85": {
+        "fight_modes": { "hold_hop": { "difficulty": 5, "levels": {} } }
       }
-    },
-    "fish": {
-      "magatum": { "catches": 1, "escapes": 3, "catch_seconds": 41.2, "good": 30.0, "judged": 52.5, "best_size_cm": 142.0, "best_quality": 2 }
     },
     "streak": { "current": 2, "best": 5 }
   }
@@ -59,7 +66,7 @@ Decided by Deovandski, 2026-11-22:
 | Key | Type | Meaning |
 | --- | --- | --- |
 | `format` | string | Always `sinoi-save`. Anything else is rejected. |
-| `version` | int | Save format version. Newer than the game's = rejected; older = migrated. |
+| `version` | int | Save format version. Newer than the game's = rejected; older = loaded without migrating (see the policy above). |
 | `game_version` | string | Game version that last wrote the save (informational). |
 | `created_at`, `updated_at` | string | UTC timestamps, ISO 8601 without zone. |
 | `pearls` | int | Money, in pearls (the base coin of Vraki). |
@@ -71,14 +78,15 @@ Decided by Deovandski, 2026-11-22:
 | `journal.<id>.first_caught_at`, `.last_caught_at` | string | When the first and latest were caught. |
 | `settings.timing_forgiveness` | int | Accessibility timing window (0 = default). |
 | `settings.left_handed` | bool | Mirror the fight box. |
-| `playtest.fight_modes` | object | Pre-production fight-box playtests, keyed by mode id (`game/data/fight_modes.json`). Only modes that were played or rated appear. |
-| `playtest.fight_modes.<id>.difficulty` | int | The mode's difficulty slider level, 0 (easy) to 10 (hard); 5 is the middle. |
-| `playtest.fight_modes.<id>.levels` | object | Results per difficulty level, keyed by the level as a string (`"0"` to `"10"`). |
+| `playtest.layouts` | object | Pre-production playtest results, kept apart per fight-box layout and keyed by layout id (`game/data/fight_layouts.json`). Only layouts that were played appear. |
+| `playtest.layouts.<layout>.fight_modes` | object | Fight-box test results, keyed by mode id (`game/data/fight_modes.json`). Only modes that were played or rated appear. |
+| `….fight_modes.<id>.difficulty` | int | The mode's difficulty slider level, 0 (easy) to 10 (hard); 5 is the middle. |
+| `….fight_modes.<id>.levels` | object | Results per difficulty level, keyed by the level as a string (`"0"` to `"10"`). |
 | `….levels.<level>.catches`, `.escapes` | int | Fish caught and fish that got away at that level. |
 | `….levels.<level>.catch_seconds` | float | Total seconds spent on caught fish (average = this ÷ catches). |
 | `….levels.<level>.good`, `.judged` | float | Accuracy totals: accuracy = good ÷ judged. |
-| `playtest.fish` | object | Fish-test results, keyed by fish id (`game/data/fish.json`): `catches`, `escapes`, `catch_seconds`, `good`, `judged`, as above, plus `best_size_cm` and `best_quality`. Catches made in the fish test are also added to `catches` and `pearls`. |
-| `playtest.streak.current`, `.best` | int | Fish-test catches in a row (across fish), now and best. An escape resets `current`. |
+| `playtest.layouts.<layout>.fish` | object | Fish-test results, keyed by fish id (`game/data/fish.json`): `catches`, `escapes`, `catch_seconds`, `good`, `judged`, as above, plus `best_size_cm` and `best_quality`. Catches made in the fish test are also added to `catches`, `journal` and `pearls`. |
+| `playtest.streak.current`, `.best` | int | Fish-test catches in a row (across fish and layouts), now and best. An escape resets `current`. |
 
 ## Version history
 
@@ -91,16 +99,16 @@ Decided by Deovandski, 2026-11-22:
 | 5 | Adds `playtest.streak` (fish-test catch streak). |
 | 6 | Catches record `quality`, `size_cm` and `streak` (older catches get 0); `playtest.fish` entries gain `best_size_cm` and `best_quality`. |
 | 7 | Adds the `journal`, built from the catch log when an older save loads. |
+| 8 | Playtest results move under `playtest.layouts.<layout id>`, one set per fight-box layout. Migrations are dropped until 1.0: older saves keep what fits and their playtest results start fresh. |
 
 ## Import rules
 
-- Must parse as a JSON object, under 1 MB, with `format` = `sinoi-save` and a `version` from 1 to the current version (7).
+- Must parse as a JSON object, under 1 MB, with `format` = `sinoi-save` and a `version` from 1 to the current version (8).
 - Missing keys are filled with defaults. Values of the wrong type fall back to the default. Unknown keys are kept, so newer fields survive a round trip through an older build of the same version.
 - A rejected import leaves the current save untouched.
 
 ## Changing the format
 
 1. Bump `VERSION` in `save_manager.gd`.
-2. Add a step to `_migrate()` that upgrades the previous version.
-3. Update `default_data()`, this page (including the version history) and `tests/test_save_manager.gd`.
-4. Follow the format policy above: free to change until alpha, locked from 1.0.
+2. Update `default_data()`, this page (including the version history) and `tests/test_save_manager.gd`.
+3. No migration step until 1.0 (policy above): check that an older save still loads what fits. From 1.0 on, every change adds a `_migrate()` step.

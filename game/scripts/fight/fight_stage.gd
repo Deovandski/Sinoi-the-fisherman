@@ -157,8 +157,11 @@ func _make_view(top: bool) -> Control:
 
 
 func _layout() -> void:
-	# The same box size in both layouts, so tuning in pixels feels the same.
+	# The same box size in both layouts, so tuning in pixels feels the same;
+	# a "big" one-box layout takes all the room it can instead.
 	_side = floorf(minf(size.x - 16.0, (size.y - MIDDLE - 2.0) / 2.0))
+	if one_box() and bool(_layout_data.get("big", false)):
+		_side = floorf(minf(size.x - 4.0, size.y - MIDDLE - float(_layout_data.get("gap", 0)) - 8.0))
 	if mode != null:
 		mode.side = _side
 	_top_view.position = top_rect().position
