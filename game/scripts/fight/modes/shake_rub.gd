@@ -1,38 +1,27 @@
 extends FightMode
-## Shake: the fish switches between SLOW and FAST. Shake the phone slowly or
-## fast to match (WarioWare: Smooth Moves' shakes, a "button mashing" catch
-## from fishing games). Deovandski (2026-12-02): two plain speeds instead of
-## the old gauge with a line to hold, which was too hard to get right.
+## Shake: just shake the phone. One meter shows how hard you're shaking;
+## any shaking fills the catch meter, and shaking harder fills it faster
+## (up to `bonus_max` times as fast). Deovandski (2026-12-02): it's a relief
+## section, a breather between the hard parts of a fish with several
+## sections, so there's nothing to get wrong except stopping.
 ##
-## Only the tempo counts, not how hard: how many times a second the phone
-## changes direction. Shaken back and forth, the phone's acceleration (gravity
-## removed) swings one way along the shake, then the other: each swing past
-## `peak` m/s^2 the other way is one change. Changes are counted over the last
-## second.
-## Slow is up to `slow_max` changes a second, fast from `fast_min`; in
-## between counts half. Rates are in the fight's own time, which runs at the
-## box's speed (80%): 4 a second there is about 3.2 a second of real time.
+## How hard: the phone's acceleration with gravity removed (a high-pass
+## filter), smoothed, over `shake_threshold` m/s^2; 1.0 is a good shake.
+## Below `start` (a lazy wiggle) it drains slowly.
 ##
 ## Phones without a motion sensor (and desktops) fall back to rubbing: move
-## a finger back and forth, slowly or fast, like WarioWare: Touched!'s rub
-## games. There, each reversal of the finger counts.
+## a finger back and forth, like WarioWare: Touched!'s rub games. Only
+## back-and-forth counts (the finger has to keep turning back), so one long
+## swipe doesn't fill it; faster rubbing counts as harder.
 
-var fast := false
-var rate := 0.0          # direction changes per second, smoothed
+var level := 0.0         # 0..~3, 1.0 = a good shake
 var has_sensor := false
-var phase_end := 0.0
 var _low_pass := Vector3.ZERO
-var _axis := Vector3.ZERO   # the direction the phone is being shaken along
-var _swing := 0          # which way the last swing went (-1, 1; 0 none yet)
-var _changes: Array[float] = []   # times of recent direction changes
+var _sensor_energy := 0.0
+var _rub_energy := 0.0
 var _last_finger: Variant = null
 var _last_dir := 0.0
-var _has_dir := false
-
-
-func _start() -> void:
-	fast = rng.randf() < 0.5
-	phase_end = _phase_time()
+var _turns: Array[float] = []
 
 
 func uses_motion() -> bool:
@@ -47,118 +36,74 @@ func motion(acceleration: Vector3, available: bool) -> void:
 	if _low_pass == Vector3.ZERO:
 		_low_pass = acceleration
 	_low_pass = _low_pass.lerp(acceleration, 0.1)
-	var shake := acceleration - _low_pass
-	var peak := num("peak", 3.0)
-	if shake.length() < peak:
-		return
-	# Follow the shake's axis (either way along it is the same axis).
-	if _axis == Vector3.ZERO:
-		_axis = shake.normalized()
-	var along := shake.dot(_axis)
-	_axis = _axis.lerp((shake if along >= 0.0 else -shake).normalized(), 0.05).normalized()
-	var way := 1 if along > 0.0 else -1
-	if absf(along) >= peak and way != _swing:
-		if _swing != 0:
-			_changes.append(time)
-		_swing = way
+	var shake := (acceleration - _low_pass).length()
+	_sensor_energy = lerpf(_sensor_energy, shake, 0.2)
 
 
 func _step(delta: float, fingers: Dictionary) -> float:
-	if time >= phase_end:
-		fast = not fast
-		phase_end = time + _phase_time()
-		sfx("tock")
 	if not has_sensor:
-		_read_rub(fingers)
-	_changes = _changes.filter(func(t): return time - t <= 1.0)
-	rate = lerpf(rate, float(_changes.size()), 1.0 - exp(-6.0 * delta))
-	var slow_max := num("slow_max", 4.0)
-	var fast_min := num("fast_min", 6.0)
-	if fast:
-		cue = tr("Shake FAST!") if has_sensor else tr("Rub FAST!")
-		if rate >= fast_min:
-			judge(1.0, delta)
-			return num("fill", 0.12) * delta
-		if rate > slow_max:
-			judge(0.5, delta)
-			cue = tr("Faster!")
-			return 0.0
+		_read_rub(delta, fingers)
+	level = _sensor_energy / num("shake_threshold", 6.0) if has_sensor else _rub_energy / num("rub_speed", 180.0)
+	if level < num("start", 0.3):
 		judge(0.0, delta)
-		return -num("drain", 0.06) * delta
-	cue = tr("Shake slow...") if has_sensor else tr("Rub slow...")
-	if rate >= fast_min:
-		judge(0.0, delta)
-		cue = tr("Too fast!")
-		return -num("wrong", 0.09) * delta
-	if rate > slow_max:
-		judge(0.5, delta)
-		cue = tr("Slower...")
-		return 0.0
-	if rate < num("slow_min", 0.8):
-		judge(0.0, delta)
-		cue = tr("Keep shaking!") if has_sensor else tr("Keep rubbing!")
-		return -num("drain", 0.06) * delta
-	judge(1.0, delta)
-	return num("fill", 0.12) * delta
+		cue = tr("Shake!") if has_sensor else tr("Rub back and forth!")
+		return -num("drain", 0.04) * delta
+	# Any real shaking fills; harder fills faster, up to bonus_max.
+	var power := clampf(level, num("start", 0.3), num("bonus_max", 2.5))
+	judge(minf(level, 1.0), delta)
+	if level >= 1.6:
+		cue = tr("Great shaking!")
+	elif level >= 1.0:
+		cue = tr("Harder fills faster!")
+	else:
+		cue = tr("Harder!")
+	return num("fill", 0.13) * power * delta
 
 
-## True when the tempo matches the phase right now.
-func matching() -> bool:
-	if fast:
-		return rate >= num("fast_min", 6.0)
-	return rate >= num("slow_min", 0.8) and rate <= num("slow_max", 4.0)
-
-
-func _phase_time() -> float:
-	return rng.randf_range(num("phase_min", 2.5), num("phase_max", 4.0))
-
-
-## Rubbing: every time the finger turns back counts as a change of direction.
-func _read_rub(fingers: Dictionary) -> void:
+## Rub energy: finger speed, counted only while the finger keeps reversing
+## direction (at least two turns in the last second).
+func _read_rub(delta: float, fingers: Dictionary) -> void:
+	_turns = _turns.filter(func(t): return time - t < 1.0)
+	var speed := 0.0
 	var finger: Variant = null
 	for p in fingers.values():
 		finger = p
 		break
-	if finger != null and _last_finger != null:
+	if finger != null and _last_finger != null and delta > 0.0:
 		var move: Vector2 = finger - _last_finger
-		if move.length() >= num("rub_min_move", 1.5):
+		speed = move.length() / delta
+		if move.length() > 1.5:
 			var dir := move.angle()
-			if _has_dir and absf(wrapf(dir - _last_dir, -PI, PI)) > PI * 0.6:
-				_changes.append(time)
+			if absf(wrapf(dir - _last_dir, -PI, PI)) > PI * 0.6:
+				_turns.append(time)
 			_last_dir = dir
-			_has_dir = true
-	if finger == null:
-		_has_dir = false
 	_last_finger = finger
+	var target := speed if _turns.size() >= 2 else 0.0
+	_rub_energy = lerpf(_rub_energy, target, 1.0 - exp(-5.0 * delta))
 
 
 func _draw_pad(canvas: CanvasItem, shadow: bool) -> void:
 	var c := center()
 	if not shadow:
 		return
-	# Two big lamps, SLOW and FAST: the one to play is gold, and it turns
-	# green while the tempo matches. No line to hold.
-	var w := side * 0.36
-	var h := 18.0
-	var y := side * 0.14
-	for k in 2:
-		var is_fast := k == 1
-		var lamp := Rect2(Vector2(c.x + (4.0 if is_fast else -4.0 - w), y), Vector2(w, h))
-		var live := is_fast == fast
-		var color := (GREEN if matching() else GOLD) if live else Color(1, 1, 1, 0.25)
-		canvas.draw_rect(lamp, Color(color, 0.25 if live else 0.06))
-		canvas.draw_rect(lamp, color, false, 2.0 if live else 1.0)
-		text(canvas, lamp.get_center(), tr("FAST") if is_fast else tr("SLOW"), color, 8)
-	# Your tempo, as a dot on a short scale under the lamps: left half slow,
-	# right half fast.
-	var scale := Rect2(Vector2(c.x - w - 4.0, y + h + 8.0), Vector2(w * 2.0 + 8.0, 3.0))
-	canvas.draw_rect(scale, Color(1, 1, 1, 0.12))
-	var at := scale.position.x + scale.size.x * clampf(rate / (num("fast_min", 6.0) * 1.5), 0.0, 1.0)
-	canvas.draw_circle(Vector2(at, scale.get_center().y), 3.0, WHITE)
-	# The fish wobbles at the tempo to match: a guide to shake along with.
-	var beat := 5.5 if fast else 2.0
-	var wobble := Vector2(sin(time * TAU * beat / 2.0) * (5.0 if fast else 10.0), 0.0)
-	var fish := c + Vector2(0, side * 0.14) + wobble
+	# The shake meter: a tall bar. Past the white line is a good shake; the
+	# gold part above it is the bonus for shaking harder.
+	var top := num("bonus_max", 2.5)
+	var bar := Rect2(side * 0.12, 10, 10, side - 20)
+	canvas.draw_rect(bar, Color(1, 1, 1, 0.12))
+	var good_y := bar.end.y - bar.size.y / top
+	canvas.draw_rect(Rect2(bar.position, Vector2(bar.size.x, good_y - bar.position.y)), Color(1, 0.82, 0.4, 0.12))
+	var fill := clampf(level / top, 0.0, 1.0)
+	var color := GOLD if level >= 1.0 else (GREEN if level >= num("start", 0.3) else Color(1, 1, 1, 0.4))
+	canvas.draw_rect(Rect2(bar.position.x, bar.end.y - bar.size.y * fill, bar.size.x, bar.size.y * fill), color)
+	canvas.draw_line(Vector2(bar.position.x - 3, good_y), Vector2(bar.end.x + 3, good_y), WHITE, 1.0)
+	var start_y := bar.end.y - bar.size.y * num("start", 0.3) / top
+	canvas.draw_line(Vector2(bar.position.x - 2, start_y), Vector2(bar.end.x + 2, start_y), Color(1, 1, 1, 0.4), 1.0)
+	if level >= num("start", 0.3):
+		text(canvas, Vector2(bar.end.x + 14, bar.position.y + 4), "x%.1f" % clampf(level, 0.0, top), GOLD)
+	# The fish wobbles as hard as you shake.
+	var wobble := Vector2(sin(time * 40.0), cos(time * 33.0)) * minf(level, 2.5) * 4.0
+	var fish := c + Vector2(side * 0.1, 0) + wobble
 	canvas.draw_circle(fish, 10.0, Color(0.94, 0.28, 0.44, 0.7))
 	canvas.draw_colored_polygon(PackedVector2Array([fish + Vector2(8, 0), fish + Vector2(18, -7), fish + Vector2(18, 7)]), Color(0.94, 0.28, 0.44, 0.7))
-	text(canvas, Vector2(c.x, side - 12), tr("Shake the phone") if has_sensor else tr("Rub back and forth"), Color(1, 1, 1, 0.7))
+	text(canvas, Vector2(c.x + side * 0.1, side - 12), tr("Shake the phone") if has_sensor else tr("Rub back and forth"), Color(1, 1, 1, 0.7))

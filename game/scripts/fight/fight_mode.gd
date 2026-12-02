@@ -19,6 +19,7 @@ const GOLD := Color("ffd166")
 const GREEN := Color("06d6a0")
 const RED := Color("ef476f")
 const BLUE := Color("118ab2")
+const CYAN := Color("22d3ee")
 const WHITE := Color("eef6fa")
 const FAINT := Color(1, 0.82, 0.4, 0.45)
 const POP_TIME := 0.6

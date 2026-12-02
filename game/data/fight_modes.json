@@ -1,5 +1,5 @@
 {
-	"_about": "Fight-box modes. Every mode can be played easy or hard: a tuning value written as [easy, hard] is blended by the difficulty (0 = easiest, 1 = hardest; the fight-box test's slider shows it as 0-10, default 5). A plain number stays the same at every difficulty. Meter changes are fractions of the catch meter (start 0.25, catch at 1.0, escape at 0). 'box' is the one fight box (Deovandski, 2026-12-02): a touch counts 'gap' game pixels ABOVE the finger, so the finger rests under what it plays and never covers it (40 px is about 13 mm on a typical phone), and every fight runs at 'speed' (0.8 = 80%) for leeway. A mode with its own 'gap' overrides it: 0 means the touch counts right under the finger (Reel Spin's disc, Beat Notes). See docs/white-paper/04-fight-box-modes.md.",
+	"_about": "Fight-box modes. Every mode can be played easy or hard: a tuning value written as [easy, hard] is blended by the difficulty (0 = easiest, 1 = hardest; the fight-box test's slider shows it as 0-10, default 5). A plain number stays the same at every difficulty. Meter changes are fractions of the catch meter (start 0.25, catch at 1.0, escape at 0). 'box' is the one fight box (Deovandski, 2026-12-02): a touch counts 'gap' game pixels ABOVE the finger, so the finger rests under what it plays and never covers it (40 px is about 13 mm on a typical phone), and every fight runs at 'speed' (0.8 = 80%) for leeway. A mode with its own 'gap' overrides it: 0 means the touch counts right under the finger (Reel Spin's disc, Tap Tempo's drum, Beat Notes). A chance below 0 in a tuning pair (Tap Tempo's 'sixteenth' and 'both') means it doesn't happen until the difficulty is high enough. See docs/white-paper/04-fight-box-modes.md.",
 	"box": {"gap": 40, "speed": 0.8},
 	"modes": [
 		{
@@ -16,23 +16,24 @@
 			"script": "res://scripts/fight/modes/wake_trail.gd",
 			"fingers": 1,
 			"hint": "The fish swims ahead and leaves a wake. Keep your finger inside the wake and follow it the way the fish went, before its tail fades under you.",
-			"tuning": {"width": [11, 7], "speed": [0.26, 0.4], "length": [2.6, 1.6], "turn": [1.4, 2.4], "fill": [0.12, 0.09], "back_drain": [0.04, 0.07], "drain": [0.07, 0.13]}
+			"tuning": {"width": [14, 7], "speed": [0.26, 0.48], "length": [2.6, 1.6], "turn": [1.4, 2.4], "fill": [0.12, 0.09], "back_drain": [0.04, 0.07], "drain": [0.07, 0.13]}
 		},
 		{
 			"id": "shake_rub",
 			"name": "Shake",
 			"script": "res://scripts/fight/modes/shake_rub.gd",
 			"fingers": 1,
-			"hint": "Shake the phone slowly on SLOW and fast on FAST. No motion sensor? Rub back and forth under the box instead, slow or fast.",
-			"tuning": {"peak": 3.0, "rub_min_move": 1.5, "slow_min": 0.8, "slow_max": 4.0, "fast_min": 6.0, "fill": [0.14, 0.1], "drain": [0.04, 0.08], "wrong": [0.06, 0.12], "phase_min": [2.6, 1.8], "phase_max": [4.0, 3.0]}
+			"hint": "Shake the phone to fill the meter: the harder you shake, the faster it fills. No motion sensor? Rub back and forth under the box instead.",
+			"tuning": {"shake_threshold": [5.0, 8.0], "rub_speed": [140, 240], "start": 0.3, "bonus_max": 2.5, "fill": [0.16, 0.11], "drain": [0.03, 0.06]}
 		},
 		{
 			"id": "tap_tempo",
 			"name": "Tap Tempo",
 			"script": "res://scripts/fight/modes/tap_tempo.gd",
 			"fingers": 2,
-			"hint": "Tap under the box. Follow the cue: steady beat, faster, slower, or the rhythm shown.",
-			"tuning": {"bpm": [96, 136], "phase_time": 6.0, "fast_rate": [4.5, 7.5], "slow_low": [1.2, 1.6], "slow_high": [3.0, 2.3], "perfect": [0.09, 0.05], "good": [0.18, 0.11], "hit": 0.035, "miss": [0.02, 0.04], "rate_fill": 0.1, "rate_drain": [0.04, 0.08]}
+			"hint": "Hit the drum as each note reaches the circle: cyan notes on the cyan centre, black notes on the black edge, big notes on both at once. Yellow: drum as fast as you can.",
+			"tuning": {"bpm": [90, 130], "preempt": [1.8, 1.1], "perfect": [0.07, 0.045], "good": [0.14, 0.09], "eighth": [0.15, 0.7], "sixteenth": [-0.15, 0.3], "edge": [0.3, 0.5], "both": [-0.2, 0.3], "roll": [0.1, 0.15], "rest": [0.4, 0.1], "gain": [0.06, 0.045], "roll_gain": 0.012, "miss": [0.04, 0.08]},
+			"gap": 0
 		},
 		{
 			"id": "reel_spin",
