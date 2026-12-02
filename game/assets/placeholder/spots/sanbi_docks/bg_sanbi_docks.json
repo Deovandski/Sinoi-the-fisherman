@@ -1,0 +1,20 @@
+{
+ "about": "Sanbi's docks on a morning: the city and its towers across the bay, fish drying on a rack.",
+ "vantage": "shore",
+ "size": {
+  "w": 180,
+  "h": 400
+ },
+ "horizon": 108,
+ "stand_y": 150,
+ "stand_x": 36,
+ "layers": [
+  "sky",
+  "clouds",
+  "far",
+  "water",
+  "near",
+  "fg"
+ ],
+ "notes": "Sinoi stands at (stand_x, stand_y), between 'near' and 'fg'. Clouds (and fog) drift in code. The water layer is a 4-frame loop."
+}

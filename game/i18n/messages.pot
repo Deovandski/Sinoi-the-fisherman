@@ -66,23 +66,23 @@ msgid_plural "%d pearls"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/fight/fight_stage.gd:112
+#: scripts/fight/fight_stage.gd:119
 msgid "Finger right on the box"
 msgstr ""
 
-#: scripts/fight/fight_stage.gd:112
+#: scripts/fight/fight_stage.gd:119
 msgid "Finger under the box"
 msgstr ""
 
-#: scripts/fight/fight_stage.gd:358
+#: scripts/fight/fight_stage.gd:393
 msgid "Touch under the box to start"
 msgstr ""
 
-#: scripts/fight/fight_stage.gd:358
+#: scripts/fight/fight_stage.gd:393
 msgid "Touch the box to start"
 msgstr ""
 
-#: scripts/fight/fight_stage.gd:359
+#: scripts/fight/fight_stage.gd:394
 #, c-format
 msgid "Starting in %d..."
 msgstr ""
@@ -104,6 +104,8 @@ msgstr ""
 #: scripts/fight/modes/beat_notes.gd:100
 #: scripts/fight/modes/beat_notes.gd:116
 #: scripts/fight/modes/beat_notes.gd:133
+#: scripts/fish_test.gd:132
+#: scripts/touch_test.gd:130
 msgid "OK"
 msgstr ""
 
@@ -233,51 +235,61 @@ msgstr ""
 msgid "Keep up!"
 msgstr ""
 
-#: scripts/fish_test.gd:54
-#: scripts/fish_test.gd:79
+#: scripts/fish_test.gd:58
+#: scripts/fish_test.gd:87
 #, c-format
 msgid "%d section"
 msgid_plural "%d sections"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/fish_test.gd:79
+#: scripts/fish_test.gd:87
 #, c-format
 msgid "%d-%d pearls"
 msgstr ""
 
-#: scripts/fish_test.gd:102
+#: scripts/fish_test.gd:110
 #, c-format
 msgid "Section %d/%d: %s"
 msgstr ""
 
-#: scripts/fish_test.gd:104
+#: scripts/fish_test.gd:112
 #, c-format
 msgid "\nStrong finish! Head start +%d%%"
 msgstr ""
 
-#: scripts/fish_test.gd:113
+#: scripts/fish_test.gd:128
 #, c-format
-msgid "Caught %s!\n%s, %.1f cm, +%d pearls%s\nStreak %d (best %d)"
+msgid "Caught %s!"
 msgstr ""
 
-#: scripts/fish_test.gd:119
+#: scripts/fish_test.gd:130
+#, c-format
+msgid "+%d pearls"
+msgstr ""
+
+#: scripts/fish_test.gd:131
+#, c-format
+msgid "Streak %d (best %d)"
+msgstr ""
+
+#: scripts/fish_test.gd:135
 #, c-format
 msgid "\nStreak of %d lost"
 msgstr ""
 
-#: scripts/fish_test.gd:121
+#: scripts/fish_test.gd:137
 #, c-format
 msgid "%s got away%s"
 msgstr ""
 
-#: scripts/fish_test.gd:166
+#: scripts/fish_test.gd:194
 #, c-format
 msgid "Won %d Lost %d Streak %d Lv %.1f"
 msgstr ""
 
-#: scripts/fish_test.gd:218
-#: scripts/touch_test.gd:190
+#: scripts/fish_test.gd:246
+#: scripts/touch_test.gd:212
 msgid "Results copied"
 msgstr ""
 
@@ -388,28 +400,37 @@ msgstr ""
 msgid "Save reset."
 msgstr ""
 
-#: scripts/touch_test.gd:82
+#: scripts/touch_test.gd:89
 #, c-format
 msgid "%d finger"
 msgid_plural "%d fingers"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/touch_test.gd:84
+#: scripts/touch_test.gd:91
 #, c-format
 msgid "Difficulty %d/10 - %s"
 msgstr ""
 
-#: scripts/touch_test.gd:113
+#: scripts/touch_test.gd:127
 #, c-format
-msgid "Caught! %.1f s"
+msgid "Caught in %.1f s"
 msgstr ""
 
-#: scripts/touch_test.gd:117
-msgid "It got away"
+#: scripts/touch_test.gd:129
+#, c-format
+msgid "Accuracy %d%%"
+msgstr ""
+
+#: scripts/touch_test.gd:130
+msgid "Caught!"
 msgstr ""
 
 #: scripts/touch_test.gd:132
+msgid "It got away"
+msgstr ""
+
+#: scripts/touch_test.gd:154
 #, c-format
 msgid "Caught %d  Lost %d"
 msgstr ""
@@ -437,6 +458,7 @@ msgid "Karkoi"
 msgstr ""
 
 #. data/fish.json: karkoi.region
+#. data/spots.json: deltacross.name
 msgid "Deltacross"
 msgstr ""
 
@@ -566,6 +588,38 @@ msgstr ""
 
 #. data/fight_modes.json: twin_drift.hint
 msgid "Index and middle finger: keep one on each square. They drift at different speeds."
+msgstr ""
+
+#. data/spots.json: sanbi_docks.name
+msgid "Sanbi docks"
+msgstr ""
+
+#. data/spots.json: flatland_lake.name
+msgid "Flatland lake"
+msgstr ""
+
+#. data/spots.json: sanbi_bay.name
+msgid "Sanbi bay"
+msgstr ""
+
+#. data/spots.json: endlessfog.name
+msgid "Endlessfog"
+msgstr ""
+
+#. data/spots.json: boats.shore.name
+msgid "From the shore"
+msgstr ""
+
+#. data/spots.json: boats.rowboat.name
+msgid "Rowboat"
+msgstr ""
+
+#. data/spots.json: boats.skiff.name
+msgid "Sail skiff"
+msgstr ""
+
+#. data/spots.json: boats.sanbi_boat.name
+msgid "Sanbi fishing boat"
 msgstr ""
 
 #. data/balls.json: sapphire (count)

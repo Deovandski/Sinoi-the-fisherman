@@ -17,7 +17,7 @@ A free Android fishing game in Stardew Valley-style pixel art, set in the #Husba
 - Cozy and readable over detailed: every sprite must read at a glance on a small phone screen.
 - Fish are based on real species with lore twists, so real fish photos are fair reference.
 
-**How you'll get templates.** During prototyping, placeholder sprites (often AI-generated) are made at the exact final sizes below. You draw the final art over them, keeping the same canvas, anchor point and animation tags, so your art drops into the game with no code changes.
+**How you'll get templates.** During prototyping, placeholder sprites are made at the exact final sizes below (drawn in code by `tools/mock_art.py`; see white paper chapter 07). You draw the final art over them, keeping the same canvas, anchor point and animation tags, so your art drops into the game with no code changes.
 
 **What code handles, so you don't draw it:** squash-and-stretch pops, screen shake, fading, sliding menus, simple bobbing, particle sprays, and moving the fight-box targets along their paths.
 
@@ -34,6 +34,8 @@ Draw everything at true size on a 180 x 320 pixel portrait screen built from 16 
 ![Size chart: the 180 x 400 screen at 1.2x next to sprite sizes at 4x](size-chart.png)
 
 Sinoi is only 32 pixels tall on a 400-pixel-tall screen, so every detail has to survive at that size. (The chart's "bar 24 x 160" shows the original Stardew-style bar; the fight box below replaces it.)
+
+**The scene above the fight box** (white paper [chapter 07](../white-paper/07-fishing-scene.md)): the box takes the lower half of the screen, so the scene is about 180 x 97 on the shortest phones and 180 x 140 to 155 on most. Each background has a **stand line** (y 150 of 400, where Sinoi's feet or a boat's waterline go) and a **horizon** (y 108); the game puts the stand line just above the box, so keep everything important within about 80 px above it. The water carries on behind the box. Mock art for all of this is in `game/assets/placeholder/` (drawn by `tools/mock_art.py`), at final sizes, to paint over.
 
 **Sizes per asset type** (proposed; confirmed once the prototype runs on phones)
 
@@ -57,7 +59,8 @@ Sinoi is only 32 pixels tall on a 400-pixel-tall screen, so every detail has to 
 | Character portraits (shopkeeper, Winga messenger) | 64 x 64 | Stardew's portrait size |
 | UI panels and buttons | 9-slice, e.g. 24 x 24 with 8 px borders | Godot stretches the middle, keeps corners crisp |
 | Item icons (bait, tackle, gels) | 16 x 16 | Same grid as fish icons |
-| Fishing spot background | 180 x 400, in 3 to 5 layers | Sky, far land, near land, water, foreground |
+| Fishing spot background | 180 x 400, in layers | `sky`, `clouds` (drifts in code), `far`, `water` (4-frame loop), `near`, `fg`; stand line at y 150, horizon at y 108 |
+| Boats | rowboat 44 x 16, skiff 72 x 52, Sanbi boat 104 x 60 (mocks) | Two layers each: `back` (behind Sinoi: mast, sail, cabin) and `front` (the hull, over his legs); a stand point for his feet; the bottom row is the waterline |
 | World map | 180 x 400 or a larger scrolling image | Can adapt the series world map |
 
 ## Asset list for the first playable region
@@ -66,7 +69,7 @@ About 60 to 80 sprites and 15 animations. Priority 1 is the smallest set that ma
 
 | Priority | Asset | Count | Size |
 | --- | --- | --- | --- |
-| 1 | Sinoi (idle, cast, wait, hook, reel, catch, fail) | 7 animations | 48 x 48 frames |
+| 1 | Sinoi (idle, cast, wait, hook, reel, strain, shake, tug, catch, fail) | 10 animations | 48 x 48 frames |
 | 1 | Basic rod | 1 (layer) | in Sinoi's frames |
 | 1 | Bobber + dip + splash | 3 small animations | 8 x 8, 32 x 32 |
 | 1 | Fight box: pad frame, targets, path dots, ghost fingers, meters, fish marker | about 12 pieces | see specs |
@@ -85,7 +88,7 @@ About 60 to 80 sprites and 15 animations. Priority 1 is the smallest set that ma
 | 3 | Title screen and logo | 1 | 180 x 400 |
 | 3 | App icon and store graphics | see below | |
 
-Sinoi's look (race, clothes, colors) isn't designed yet: that is the first design conversation with Deovandski, before any Sinoi animation.
+**Sinoi's look** comes from the series (decided 2026-12-02): Sinoi Sanbi-East, an older man with grey, receding hair, always chewing Steen, in sleeveless blue fish-scale overalls with pockets and purple buttons, and black shoes. See his illustration in the [HusbandOutWorld repo](https://github.com/Deovandski/HusbandOutWorld) (`Legacy/Behind The Scenes/Illustrations/Characters/Sinoi Sanbi-East.png`) and the 48 x 48 mock in `game/assets/placeholder/characters/`.
 
 ## Animation requirements
 
@@ -98,6 +101,9 @@ Few frames, strong poses: most loops are 4 frames at 6 to 10 frames per second; 
 | Sinoi waiting | 4 | 6 fps | Yes | Rod held out over the water |
 | Sinoi hook (strike) | 3 | 12 fps | No | Quick jerk upward on the bite |
 | Sinoi reeling | 4 | 10 fps | Yes | During the fight; rod bends |
+| Sinoi strain | 4 | 10 fps | Yes | The fish pulling away: leaning back, rod bent hard |
+| Sinoi shake | 4 | 12 fps | Yes | Shake mode: rattling the rod |
+| Sinoi tug | 4 | 10 fps | Yes | Rhythm modes: tugs to the beat |
 | Sinoi catch | 3 + hold | 10 fps | No | Holds the fish up, Stardew style; fish placed by code |
 | Sinoi fail / line snap | 4 | 10 fps | No | Stumble back, disappointed |
 | Bobber bob / dip | 4 / 3 | 6 / 12 fps | Yes / No | Dip plays on a bite |
@@ -110,7 +116,8 @@ Few frames, strong poses: most loops are 4 frames at 6 to 10 frames per second; 
 
 **Rules for every animation**
 
-- One Aseprite file per character or object, one **tag** per animation, lowercase: `idle`, `cast`, `wait`, `hook`, `reel`, `catch`, `fail`.
+- One Aseprite file per character or object, one **tag** per animation, lowercase: `idle`, `cast`, `wait`, `hook`, `reel`, `strain`, `shake`, `tug`, `catch`, `fail`.
+- **Slices** (1 x 1, with a key on each frame) mark points the game needs: `rod_tip` (where the fishing line starts) and `hold` (where a caught fish is held up in `catch`). Move them with the art; Aseprite's JSON export carries them.
 - Same canvas size and the same anchor point (Sinoi's feet, bottom center) in every frame.
 - Set frame timing in Aseprite (milliseconds per frame); the importer converts it.
 - Keep the rod on its own layer, and anything else that may change with upgrades.
@@ -159,7 +166,7 @@ game/assets/tiles/          ← tilesets
 game/assets/ui/             ← panels, buttons, icons, fonts
 game/assets/fx/             ← splash, ripple, sparkle
 game/assets/store/          ← app icon, store graphics
-game/assets/placeholder/    ← AI placeholders; nothing here ships
+game/assets/placeholder/    ← mock art (tools/mock_art.py), same names and sizes; replaced by the final art before release
 ```
 
 **What Godot does on its side** (already set; listed so you know why art looks the way it does)
@@ -205,7 +212,7 @@ Upscale with **nearest neighbor** only.
 
 ## Open questions
 
-- Sinoi's design: race, age, clothes, colors, personality. Is Sinoi from Sanbi?
+- Sinoi's design: answered (the series' Sinoi Sanbi-East, from Sanbi's east side). Personality touches in [chapter 07](../white-paper/07-fishing-scene.md#sinoi).
 - The palette: picked together before production art, or proposed by the illustrator?
 - Credit, pay and art ownership (a short written agreement before production work).
 - Using the Mitsukiven and Feiourm series art as style reference; are they open to being consulted?

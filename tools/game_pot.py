@@ -16,7 +16,7 @@ What it collects
   after: tr("Caught %d") % n).
 - From game/data/*.json, the fields the game shows through tr(): fish names,
   regions, descriptions and lore; quality names; fight mode names and hints;
-  ball names (as "%d sapphire" / "%d sapphires", see balls.gd); the support text.
+  spot and boat names; ball names (as "%d sapphire" / "%d sapphires", see balls.gd); the support text.
 The file has no creation date, so it only changes when the strings do.
 """
 import json
@@ -72,6 +72,11 @@ def collect() -> dict:
         for key in ("name", "hint"):
             if m.get(key):
                 add(po_escape(m[key]), None, f"#. data/fight_modes.json: {m['id']}.{key}")
+    spots = data("spots.json")
+    for s in spots.get("spots", []):
+        add(po_escape(s["name"]), None, f"#. data/spots.json: {s['id']}.name")
+    for b in spots.get("boats", []):
+        add(po_escape(b["name"]), None, f"#. data/spots.json: boats.{b['id']}.name")
     for b in data("balls.json").get("balls", []):
         if b.get("pearls", 1) > 1:
             add(po_escape(f"%d {b['name']}"), po_escape(f"%d {b['name']}s"), f"#. data/balls.json: {b['name']} (count)")

@@ -1,0 +1,17 @@
+{
+	"_about": "Fishing spots and the boats Sinoi fishes from (proposal, issue #43; docs/white-paper/07-fishing-scene.md). Each spot is a background, 180 x 400 in layers, from the #HusbandOutWorld world map; 'art' is the path without '_<layer>.png' (tools/mock_art.py draws the placeholders). 'boat' is how Sinoi fishes there: from the shore, or one of the boats, which he buys as he earns more. 'regions' lists the fish regions (fish.json) shown at this spot in the test screens, until issue #29 decides which fish live where. Names go through tr().",
+	"default": "sanbi_docks",
+	"boats": [
+		{"id": "shore", "name": "From the shore", "art": "", "about": "Docks, banks and rocks. Free: where every fisher starts."},
+		{"id": "rowboat", "name": "Rowboat", "art": "res://assets/placeholder/boats/boat_rowboat", "about": "Lakes, rivers and near the shore."},
+		{"id": "skiff", "name": "Sail skiff", "art": "res://assets/placeholder/boats/boat_skiff", "about": "Out into the bays and along the coast."},
+		{"id": "sanbi_boat", "name": "Sanbi fishing boat", "art": "res://assets/placeholder/boats/boat_sanbi_boat", "about": "The open sea and the islands."}
+	],
+	"spots": [
+		{"id": "sanbi_docks", "name": "Sanbi docks", "art": "res://assets/placeholder/spots/sanbi_docks/bg_sanbi_docks", "boat": "shore", "regions": ["Sanbi Dockyard"]},
+		{"id": "deltacross", "name": "Deltacross", "art": "res://assets/placeholder/spots/deltacross/bg_deltacross", "boat": "shore", "regions": ["Deltacross", "Sanbi swamps"]},
+		{"id": "flatland_lake", "name": "Flatland lake", "art": "res://assets/placeholder/spots/flatland_lake/bg_flatland_lake", "boat": "rowboat", "regions": []},
+		{"id": "sanbi_bay", "name": "Sanbi bay", "art": "res://assets/placeholder/spots/sanbi_bay/bg_sanbi_bay", "boat": "skiff", "regions": ["Fostwater"]},
+		{"id": "endlessfog", "name": "Endlessfog", "art": "res://assets/placeholder/spots/endlessfog/bg_endlessfog", "boat": "sanbi_boat", "regions": []}
+	]
+}

@@ -1,0 +1,996 @@
+#!/usr/bin/env python3
+"""Mock pixel art for Sinoi the Fisherman, drawn in code (issue #43).
+
+Placeholders at the exact final sizes in docs/art/illustrator-brief.md, so the
+illustrator can paint over them and keep the names, canvases, tags and anchor
+points: the game picks the final art up with no code changes.
+
+    python3 tools/mock_art.py            # writes game/assets/placeholder/ and docs/art/mock/
+
+What it writes (all 1x PNG, fully opaque or fully transparent pixels):
+- Sprite sheets the way the brief asks Aseprite to export them: one row per
+  tag, equal frames, plus JSON (Array) data with frame timings, `frameTags`
+  and `slices`. Slices with per-frame keys mark points the game needs (the
+  rod tip, where Sinoi's hands hold a caught fish): in Aseprite they're 1 x 1
+  slices the illustrator moves frame by frame.
+- Backgrounds as 180 x 400 layers (sky, clouds, far, water loop, near, fg),
+  with the spot's stand line and horizon in a small JSON.
+- Previews for the white paper in docs/art/mock/ (scaled up, nearest only).
+
+Colours: ENDESGA 32 (https://lospec.com/palette-list/endesga-32), proposed as
+the game's palette until Deovandski and the illustrator lock one.
+
+Sinoi follows the series' public look (Sinoi Sanbi-East: an older man, grey
+hair, always chewing Steen, blue fish-scale overalls with pockets, black
+shoes). Places follow the #HusbandOutWorld world map; see
+docs/white-paper/07-fishing-scene.md.
+"""
+import json
+import math
+import os
+import random
+import sys
+
+from PIL import Image
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, "game", "assets", "placeholder")
+DOCS = os.path.join(ROOT, "docs", "art", "mock")
+
+# ENDESGA 32, named for what they're used for here.
+P = {
+    "rust": "be4a2f", "orange_dk": "d77643", "sand": "ead4aa", "tan": "e4a672",
+    "wood": "b86f50", "wood_dk": "733e39", "plum_dk": "3e2731", "red_dk": "a22633",
+    "red": "e43b44", "orange": "f77622", "gold": "feae34", "yellow": "fee761",
+    "green": "63c74d", "green_dk": "3e8948", "pine": "265c42", "teal_dk": "193c3e",
+    "blue_dk": "124e89", "blue": "0099db", "cyan": "2ce8f5", "white": "ffffff",
+    "grey_lt": "c0cbdc", "grey": "8b9bb4", "grey_dk": "5a6988", "navy": "3a4466",
+    "navy_dk": "262b44", "ink": "181425", "pink_hot": "ff0044", "purple": "68386c",
+    "pink": "b55088", "pink_lt": "f6757a", "skin_lt": "e8b796", "skin": "c28569",
+}
+RGB = {k: tuple(int(v[i:i + 2], 16) for i in (0, 2, 4)) + (255,) for k, v in P.items()}
+CLEAR = (0, 0, 0, 0)
+
+# The background's layout (docs/white-paper/07-fishing-scene.md): 180 x 400,
+# horizon at y 108, Sinoi's feet (or a boat's waterline) at y 150. The game
+# lines the stand line up with the bottom of the space above the fight box.
+W, H = 180, 400
+HORIZON = 108
+STAND = 150
+
+
+# --- Pixel helpers ------------------------------------------------------------------
+
+def new(w, h, fill=CLEAR):
+    return Image.new("RGBA", (w, h), fill)
+
+
+def put(img, x, y, c):
+    x, y = int(round(x)), int(round(y))
+    if 0 <= x < img.width and 0 <= y < img.height:
+        img.putpixel((x, y), RGB[c] if isinstance(c, str) else c)
+
+
+def rect(img, x0, y0, x1, y1, c):
+    """Filled, inclusive."""
+    for y in range(int(y0), int(y1) + 1):
+        for x in range(int(x0), int(x1) + 1):
+            put(img, x, y, c)
+
+
+def line(img, x0, y0, x1, y1, c):
+    x0, y0, x1, y1 = int(round(x0)), int(round(y0)), int(round(x1)), int(round(y1))
+    dx, dy = abs(x1 - x0), -abs(y1 - y0)
+    sx, sy = (1 if x0 < x1 else -1), (1 if y0 < y1 else -1)
+    err = dx + dy
+    while True:
+        put(img, x0, y0, c)
+        if x0 == x1 and y0 == y1:
+            return
+        e2 = 2 * err
+        if e2 >= dy:
+            err += dy
+            x0 += sx
+        if e2 <= dx:
+            err += dx
+            y0 += sy
+
+
+def disc(img, cx, cy, r, c):
+    for y in range(int(cy - r - 1), int(cy + r + 2)):
+        for x in range(int(cx - r - 1), int(cx + r + 2)):
+            if (x - cx) ** 2 + (y - cy) ** 2 <= r * r:
+                put(img, x, y, c)
+
+
+def ellipse(img, cx, cy, rx, ry, c):
+    for y in range(int(cy - ry - 1), int(cy + ry + 2)):
+        for x in range(int(cx - rx - 1), int(cx + rx + 2)):
+            if ((x - cx) / max(rx, 0.1)) ** 2 + ((y - cy) / max(ry, 0.1)) ** 2 <= 1.0:
+                put(img, x, y, c)
+
+
+def poly(img, pts, c):
+    """Filled polygon, even-odd, sampled at pixel centres."""
+    ys = [p[1] for p in pts]
+    for y in range(int(min(ys)), int(max(ys)) + 1):
+        yc = y + 0.5
+        xs = []
+        for i in range(len(pts)):
+            (x0, y0), (x1, y1) = pts[i], pts[(i + 1) % len(pts)]
+            if (y0 <= yc < y1) or (y1 <= yc < y0):
+                xs.append(x0 + (yc - y0) * (x1 - x0) / (y1 - y0))
+        xs.sort()
+        for a, b in zip(xs[0::2], xs[1::2]):
+            for x in range(int(math.ceil(a - 0.5)), int(math.floor(b - 0.5)) + 1):
+                put(img, x, y, c)
+
+
+def outline(img, c="ink"):
+    """A 1 px outline around every opaque shape (4 neighbours)."""
+    src = img.copy()
+    px = src.load()
+    for y in range(img.height):
+        for x in range(img.width):
+            if px[x, y][3]:
+                continue
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                nx, ny = x + dx, y + dy
+                if 0 <= nx < img.width and 0 <= ny < img.height and px[nx, ny][3]:
+                    put(img, x, y, c)
+                    break
+    return img
+
+
+def dither(img, x0, y0, x1, y1, a, b, amount):
+    """Fill with colour a, and b on a 4x4 Bayer pattern where amount (0..1) says."""
+    bayer = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]
+    for y in range(int(y0), int(y1) + 1):
+        for x in range(int(x0), int(x1) + 1):
+            put(img, x, y, b if (bayer[y % 4][x % 4] + 0.5) / 16 < amount else a)
+
+
+def steps(img, y0, y1, colors):
+    """Solid colour bands top to bottom (no dither): reads as calm water."""
+    n = len(colors)
+    span = max(y1 - y0 + 1, 1)
+    for y in range(int(y0), int(y1) + 1):
+        i = min(int((y - y0) / span * n), n - 1)
+        rect(img, 0, y, img.width - 1, y, colors[i])
+
+
+def bands(img, y0, y1, colors):
+    """A dithered vertical gradient through `colors`, top to bottom."""
+    n = len(colors) - 1
+    span = max(y1 - y0, 1)
+    for y in range(int(y0), int(y1) + 1):
+        t = (y - y0) / span * n
+        i = min(int(t), n - 1)
+        dither(img, 0, y, img.width - 1, y, colors[i], colors[i + 1], t - i)
+
+
+# --- Sheets (Aseprite-style JSON) -------------------------------------------------------
+
+def write_sheet(path, tags, slices=None, extra=None):
+    """tags: [(name, [frames], [ms])]. One row per tag, equal frames."""
+    fw, fh = tags[0][1][0].size
+    cols = max(len(t[1]) for t in tags)
+    sheet = new(fw * cols, fh * len(tags))
+    frames, frame_tags = [], []
+    i = 0
+    name = os.path.splitext(os.path.basename(path))[0]
+    for row, (tag, imgs, durations) in enumerate(tags):
+        frame_tags.append({"name": tag, "from": i, "to": i + len(imgs) - 1, "direction": "forward"})
+        for col, (im, ms) in enumerate(zip(imgs, durations)):
+            sheet.paste(im, (col * fw, row * fh))
+            frames.append({
+                "filename": "%s %d.aseprite" % (name, i),
+                "frame": {"x": col * fw, "y": row * fh, "w": fw, "h": fh},
+                "rotated": False, "trimmed": False,
+                "spriteSourceSize": {"x": 0, "y": 0, "w": fw, "h": fh},
+                "sourceSize": {"w": fw, "h": fh}, "duration": int(ms),
+            })
+            i += 1
+    meta = {
+        "app": "tools/mock_art.py (placeholder; replace with the Aseprite export)",
+        "version": "1", "image": os.path.basename(path), "format": "RGBA8888",
+        "size": {"w": sheet.width, "h": sheet.height}, "scale": "1",
+        "frameTags": frame_tags, "layers": [{"name": name, "opacity": 255, "blendMode": "normal"}],
+        "slices": [],
+    }
+    for sname, keys in (slices or {}).items():
+        meta["slices"].append({"name": sname, "color": "#0000ffff", "keys": [
+            {"frame": f, "bounds": {"x": int(p[0]), "y": int(p[1]), "w": 1, "h": 1}} for f, p in sorted(keys.items())]})
+    if extra:
+        meta.update(extra)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    sheet.save(path, optimize=True)
+    with open(os.path.splitext(path)[0] + ".json", "w") as f:
+        json.dump({"frames": frames, "meta": meta}, f, indent=1)
+        f.write("\n")
+    return sheet
+
+
+def save(img, path):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    img.save(path, optimize=True)
+
+
+# --- Sinoi ------------------------------------------------------------------------------
+# A 48 x 48 frame, feet at the bottom centre-left (x 20, y 46), facing right
+# (towards the water). Body about 16 x 32, as in Stardew. The rod is its own
+# layer (sinoi_rod) so better rods swap in.
+
+FEET = (20, 46)
+
+
+def pose(**kw):
+    p = {"lean": 0, "crouch": 0, "grip": (24, 30), "angle": 45, "bend": 0.0,
+         "front": None, "chew": 0, "hands_up": None, "rod_free": None}
+    p.update(kw)
+    return p
+
+
+def rod_curve(p):
+    """Points along the rod from butt to tip, and the tip."""
+    gx, gy = p["grip"]
+    gx += p["lean"]
+    gy += p["crouch"]
+    a = math.radians(p["angle"])
+    d = (math.cos(a), -math.sin(a))
+    length = 21
+    butt = (gx - d[0] * 3, gy - d[1] * 3)
+    tip = (gx + d[0] * length, gy + d[1] * length)
+    perp = (math.sin(a), math.cos(a))  # bends down towards the line's pull
+    mid = ((butt[0] + tip[0]) / 2 + perp[0] * p["bend"] * 7, (butt[1] + tip[1]) / 2 + perp[1] * p["bend"] * 7)
+    # The bent tip droops: pull it along the curve.
+    tip = (tip[0] + perp[0] * p["bend"] * 5, tip[1] + perp[1] * p["bend"] * 5)
+    pts = []
+    for i in range(41):
+        t = i / 40
+        x = (1 - t) ** 2 * butt[0] + 2 * (1 - t) * t * mid[0] + t * t * tip[0]
+        y = (1 - t) ** 2 * butt[1] + 2 * (1 - t) * t * mid[1] + t * t * tip[1]
+        pts.append((x, y))
+    return pts, (round(tip[0]), round(tip[1]))
+
+
+def draw_rod(p):
+    img = new(48, 48)
+    if p.get("rod_free"):
+        # Leaning against Sinoi while his hands are busy (catch).
+        (x0, y0), (x1, y1) = p["rod_free"]
+        line(img, x0, y0, x1, y1, "wood_dk")
+        line(img, x0, y0, x0 + (x1 - x0) * 0.18, y0 + (y1 - y0) * 0.18, "tan")
+        put(img, x1, y1, "sand")
+        return img, (x1, y1)
+    pts, tip = rod_curve(p)
+    prev = None
+    for i, (x, y) in enumerate(pts):
+        c = "tan" if i < 8 else ("sand" if i > 37 else "wood_dk")
+        if prev:
+            line(img, prev[0], prev[1], x, y, c)
+        prev = (x, y)
+    # The reel: a small grey drum just ahead of the grip.
+    gx, gy = p["grip"][0] + p["lean"], p["grip"][1] + p["crouch"]
+    a = math.radians(p["angle"])
+    rx, ry = gx + math.cos(a) * 2 + math.sin(a) * 1.5, gy - math.sin(a) * 2 + math.cos(a) * 1.5
+    rect(img, rx - 1, ry - 1, rx, ry, "grey")
+    put(img, rx, ry, "grey_lt")
+    return img, tip
+
+
+def draw_sinoi(p):
+    img = new(48, 48)
+    ox, oy = p["lean"], p["crouch"]
+    fx, fy = FEET
+    # Shoulders and hands.
+    back_sh = (17 + ox, 25 + oy)
+    front_sh = (23 + ox, 25 + oy)
+    if p["hands_up"]:
+        # Both arms up, one each side of the head (Stardew's "got a fish" pose).
+        back_hand = (p["hands_up"][0] - 6 + ox, p["hands_up"][1] + oy)
+        front_hand = (p["hands_up"][0] + 5 + ox, p["hands_up"][1] + oy)
+    else:
+        gx, gy = p["grip"][0] + ox, p["grip"][1] + oy
+        a = math.radians(p["angle"])
+        back_hand = (gx, gy)
+        front_hand = p["front"] or (gx + math.cos(a) * 4, gy - math.sin(a) * 4)
+        if p["front"]:
+            front_hand = (p["front"][0] + ox, p["front"][1] + oy)
+    # Back arm (behind the body).
+    for d in (0, 1):
+        line(img, back_sh[0], back_sh[1] + d, back_hand[0], back_hand[1] + d, "skin")
+    rect(img, back_hand[0] - 1, back_hand[1], back_hand[0], back_hand[1] + 1, "skin")
+    # Legs: dark blue overalls, braced apart when leaning back.
+    spread = 1 if ox < -1 else 0
+    for x0 in (fx - 2 - spread, fx + 1 + spread):
+        rect(img, x0, 34 + oy, x0 + 2, 44, "blue_dk")
+        for y in range(35 + oy, 44, 3):
+            put(img, x0 + 1, y, "blue")
+    # Shoes.
+    rect(img, fx - 3 - spread, 45, fx, 46, "ink")
+    rect(img, fx + 1 + spread, 45, fx + 4 + spread, 46, "ink")
+    # Torso: the overalls/vest, fish-scale pattern, two pockets, a V neck.
+    tx0, ty0 = 16 + ox, 23 + oy
+    rect(img, tx0, ty0, tx0 + 8, ty0 + 11, "blue_dk")
+    for y in range(ty0 + 1, ty0 + 11, 2):
+        for x in range(tx0 + ((y // 2) % 2), tx0 + 9, 2):
+            put(img, x, y, "blue")
+    rect(img, tx0 + 1, ty0 + 4, tx0 + 2, ty0 + 5, "navy_dk")
+    rect(img, tx0 + 6, ty0 + 4, tx0 + 7, ty0 + 5, "navy_dk")
+    put(img, tx0 + 2, ty0 + 4, "pink")   # the pocket buttons (purple in the art)
+    put(img, tx0 + 7, ty0 + 4, "pink")
+    for y, (a, b) in enumerate([(3, 5), (3, 5), (4, 4)]):
+        rect(img, tx0 + a, ty0 + y, tx0 + b, ty0 + y, "skin_lt")
+    # Head: older face, grey hair (receding), Steen in the mouth.
+    hx, hy = 17 + ox, 15 + oy
+    rect(img, hx, hy, hx + 6, hy + 7, "skin_lt")
+    rect(img, hx, hy + 6, hx + 6, hy + 7, "skin")          # jaw shade
+    rect(img, hx, hy - 1, hx + 4, hy, "grey_lt")            # hair on top
+    rect(img, hx, hy + 1, hx + 1, hy + 4, "grey_lt")        # back of the head
+    put(img, hx + 2, hy + 2, "grey")                         # ear
+    put(img, hx + 5, hy + 3, "ink")                          # eye (heavy-lidded)
+    put(img, hx + 4, hy + 2, "grey")                         # brow
+    put(img, hx + 6, hy + 4, "skin")                         # nose
+    put(img, hx + 5, hy + 5, "wood_dk")                      # mouth
+    # Steen: a little stick he chews all day.
+    sx, sy = hx + 6, hy + 5
+    if p["chew"]:
+        line(img, sx, sy, sx + 3, sy - 1, "wood")
+    else:
+        line(img, sx, sy, sx + 3, sy + 1, "wood")
+    put(img, hx + 1, hy + 3, "skin")                         # neck shadow
+    rect(img, hx + 2, hy + 8, hx + 4, hy + 8, "skin")       # neck
+    # Front arm (in front of the body).
+    for d in (0, 1):
+        line(img, front_sh[0], front_sh[1] + d, front_hand[0], front_hand[1] + d, "skin_lt")
+    rect(img, front_hand[0], front_hand[1], front_hand[0] + 1, front_hand[1] + 1, "skin_lt")
+    outline(img, "ink")
+    return img, back_hand, front_hand
+
+
+# The animations: (tag, fps, [poses]). Grip = where the back hand holds the rod;
+# angle = the rod's angle from horizontal (90 = straight up); bend 0..1.
+def sinoi_animations():
+    reel_hand = lambda i: (26 + round(2 * math.cos(i * math.pi / 2)), 27 + round(2 * math.sin(i * math.pi / 2)))
+    return [
+        ("idle", 6, [pose(grip=(27, 33), angle=82, chew=c, crouch=y) for c, y in [(0, 0), (1, 0), (0, 1), (1, 0)]]),
+        ("cast", 12, [pose(grip=(g, 30), angle=a, lean=l) for g, a, l in
+                      [(23, 115, 0), (21, 135, -1), (20, 150, -2), (20, 152, -2), (23, 95, 0), (26, 35, 2), (25, 30, 1)]]),
+        ("wait", 6, [pose(grip=(25, 30), angle=a, bend=0.1, chew=c) for a, c in [(35, 0), (34, 1), (35, 0), (36, 1)]]),
+        ("hook", 12, [pose(grip=(25, 30), angle=a, bend=b, lean=l) for a, b, l in [(35, 0.2, 0), (72, 0.7, -2), (62, 0.5, -1)]]),
+        ("reel", 10, [pose(grip=(23, 30), angle=45, bend=b, front=reel_hand(i)) for i, b in enumerate([0.45, 0.5, 0.45, 0.4])]),
+        ("strain", 10, [pose(grip=(22, 31), angle=a, bend=0.85, lean=l) for a, l in [(28, -2), (26, -3), (28, -2), (30, -3)]]),
+        ("shake", 12, [pose(grip=(24, g), angle=a, bend=0.3) for a, g in [(45, 30), (56, 29), (38, 31), (52, 29)]]),
+        ("tug", 10, [pose(grip=(24, 30), angle=a, bend=b) for a, b in [(40, 0.3), (40, 0.3), (54, 0.65), (45, 0.4)]]),
+        ("catch", 10, [pose(hands_up=(21, y), rod_free=((15, 45), (11, 22))) for y in (22, 14, 9, 9)]),
+        ("fail", 10, [pose(grip=(23, 30), angle=a, bend=b, lean=l, crouch=c) for a, b, l, c in
+                      [(30, 0.8, -2, 0), (86, 0.0, -3, 0), (80, 0.0, -1, 1), (14, 0.0, 1, 2)]]),
+    ]
+
+
+def build_sinoi():
+    body_tags, rod_tags = [], []
+    tips, holds = {}, {}
+    i = 0
+    for tag, fps, poses in sinoi_animations():
+        bodies, rods, ms = [], [], []
+        for p in poses:
+            body, back_hand, front_hand = draw_sinoi(p)
+            rod, tip = draw_rod(p)
+            bodies.append(body)
+            rods.append(rod)
+            ms.append(1000 / fps)
+            tips[i] = tip
+            if p["hands_up"]:
+                holds[i] = (p["hands_up"][0], p["hands_up"][1] - 5)
+            i += 1
+        if tag == "catch":
+            ms[-1] = 600  # hold the fish up
+        body_tags.append((tag, bodies, ms))
+        rod_tags.append((tag, rods, ms))
+    extra = {"anchor": {"x": FEET[0], "y": FEET[1], "about": "Sinoi's feet: the same point in every frame"}}
+    write_sheet(os.path.join(OUT, "characters", "sinoi.png"), body_tags, {"rod_tip": tips, "hold": holds}, extra)
+    write_sheet(os.path.join(OUT, "characters", "sinoi_rod.png"), rod_tags, {"rod_tip": tips}, extra)
+    return body_tags, rod_tags, tips, holds
+
+
+# --- Bobber and splash ----------------------------------------------------------------------
+
+def build_bobber():
+    def bob(dy, sink=0):
+        img = new(8, 8)
+        cy = 3 + dy
+        disc(img, 3.5, cy + 0.5, 2.6, "white")
+        for y in range(0, cy + 1):
+            for x in range(8):
+                if img.getpixel((x, y))[3]:
+                    put(img, x, y, "red")
+        put(img, 3, cy - 3, "ink")
+        if sink:
+            rect(img, 0, 6, 7, 7, CLEAR)
+        return outline(img, "ink")
+    write_sheet(os.path.join(OUT, "fx", "bobber.png"), [
+        ("bob", [bob(0), bob(0), bob(1), bob(1)], [166] * 4),
+        ("dip", [bob(1), bob(3, 1), bob(2, 1)], [83] * 3),
+    ])
+    frames = []
+    for f in range(6):
+        img = new(16, 16)
+        r = 1 + f * 1.3
+        for k in range(8):
+            a = k * math.pi / 4 + 0.3
+            x, y = 8 + math.cos(a) * r, 11 - abs(math.sin(a)) * r * 1.2 + f * f * 0.25
+            if f < 5:
+                put(img, x, y, "white" if k % 2 else "grey_lt")
+        if f >= 2:
+            ellipse(img, 8, 13, 2 + f, 1, "cyan")
+            ellipse(img, 8, 13, 1 + f, 0.4, CLEAR)
+        frames.append(img)
+    write_sheet(os.path.join(OUT, "fx", "splash.png"), [("splash", frames, [83] * 6)])
+
+
+# --- Fish -------------------------------------------------------------------------------------
+
+FISH = {
+    "karkoi": {"back": "wood_dk", "side": "orange_dk", "belly": "tan", "fin": "rust", "height": 0.95, "whiskers": 1},
+    "bagnazu": {"back": "grey_dk", "side": "grey", "belly": "grey_lt", "fin": "navy", "height": 0.75, "whiskers": 3, "flat_head": True},
+    "magatum": {"back": "navy_dk", "side": "grey_dk", "belly": "grey_lt", "fin": "navy", "height": 1.0, "finlets": "gold", "crescent": True},
+    "sanbi": {"back": "blue", "side": "cyan", "belly": "white", "fin": "blue_dk", "height": 1.3, "lips": "blue_dk", "whiskers": 2, "big_eye": True},  # round, big lips and eye, whiskers (series art)
+}
+
+
+def draw_fish(spec, n):
+    """A fish facing right on an n x n canvas (12 marker, 16 icon, 32 pop-up)."""
+    img = new(n, n)
+    s = n / 32.0
+    cx, cy = n * 0.52, n * 0.5
+    rx, ry = n * 0.33, n * 0.2 * spec["height"]
+    # Tail.
+    tail_x = cx - rx + 1 * s
+    if spec.get("crescent"):
+        poly(img, [(tail_x, cy), (tail_x - 7 * s, cy - 6 * s), (tail_x - 4 * s, cy), (tail_x - 7 * s, cy + 6 * s)], spec["fin"])
+    else:
+        poly(img, [(tail_x + 1, cy), (tail_x - 6 * s, cy - 5 * s), (tail_x - 6 * s, cy + 5 * s)], spec["fin"])
+    # Fins on the back and belly.
+    poly(img, [(cx - 3 * s, cy - ry + 1), (cx + 2 * s, cy - ry - 4 * s), (cx + 5 * s, cy - ry + 1)], spec["fin"])
+    if n >= 16:
+        poly(img, [(cx - 2 * s, cy + ry - 1), (cx + 1 * s, cy + ry + 3 * s), (cx + 3 * s, cy + ry - 1)], spec["fin"])
+    # Body: back, side, belly.
+    ellipse(img, cx, cy, rx, ry, spec["side"])
+    for y in range(int(cy - ry - 1), int(cy + ry + 2)):
+        for x in range(img.width):
+            px = img.getpixel((x, y)) if 0 <= y < n else (0, 0, 0, 0)
+            if px[3] and px[:3] == RGB[spec["side"]][:3]:
+                if y < cy - ry * 0.35:
+                    put(img, x, y, spec["back"])
+                elif y > cy + ry * 0.4:
+                    put(img, x, y, spec["belly"])
+    if spec.get("flat_head"):
+        rect(img, cx + rx * 0.5, cy - ry * 0.7, cx + rx, cy + ry * 0.5, spec["side"])
+    if spec.get("finlets") and n >= 16:
+        for k in range(3):
+            put(img, cx - rx * 0.6 + k * 2 * s, cy - ry * 0.8, spec["finlets"])
+            put(img, cx - rx * 0.6 + k * 2 * s, cy + ry * 0.8, spec["finlets"])
+    if n >= 32:
+        # Scales: a light dot pattern on the side.
+        for y in range(int(cy - ry * 0.3), int(cy + ry * 0.4), 2):
+            for x in range(int(cx - rx * 0.6) + (y % 4) // 2, int(cx + rx * 0.4), 3):
+                if img.getpixel((x, y))[3]:
+                    put(img, x, y, "white" if spec["side"] in ("cyan", "grey_lt") else "sand")
+        # Gill line.
+        for y in range(int(cy - ry * 0.5), int(cy + ry * 0.5)):
+            put(img, cx + rx * 0.45, y, spec["back"])
+    # Eye.
+    ex, ey = cx + rx * 0.68, cy - ry * 0.25
+    if spec.get("big_eye") and n >= 16:
+        disc(img, ex, ey, 1.6 * s + 0.4, "white")
+        put(img, ex + 0.5, ey, "ink")
+    else:
+        put(img, ex, ey, "ink")
+        if n >= 32:
+            put(img, ex - 1, ey, "white")
+    # Lips (the Sanbi's big blue lips), whiskers.
+    if spec.get("lips") and n >= 16:
+        rect(img, cx + rx - 1, cy - 1 * s, cx + rx + 2 * s, cy + 1 * s + 0.5, spec["lips"])
+    for k in range(spec.get("whiskers", 0) if n >= 16 else 0):
+        line(img, cx + rx - 1, cy + 1 + k * s, cx + rx + 3 * s, cy + 3 * s + k * 2 * s, "grey_lt" if k % 2 == 0 else "grey")
+    outline(img, "ink")
+    return img
+
+
+def build_fish():
+    out = {}
+    for fid, spec in FISH.items():
+        for n, label in ((12, "marker12"), (16, "icon16"), (32, "big32")):
+            img = draw_fish(spec, n)
+            save(img, os.path.join(OUT, "fish", "fish_%s_%s.png" % (fid, label)))
+            out[(fid, n)] = img
+    return out
+
+
+# --- Boats ----------------------------------------------------------------------------------------
+# Each boat has a back layer (behind Sinoi: mast, sail, cabin) and a front layer
+# (the hull, over his legs), and a stand point where his feet go. The
+# waterline is the bottom row of the canvas; code bobs the boat.
+
+def build_boats():
+    boats = {}
+    # Rowboat: 44 x 16. Starter boat: lakes, rivers, near the shore.
+    back, front = new(44, 16), new(44, 16)
+    poly(front, [(0, 7), (43, 6), (38, 15), (5, 15)], "wood")
+    rect(front, 1, 7, 42, 8, "wood_dk")
+    for x in range(6, 40, 6):
+        line(front, x, 9, x, 14, "wood_dk")
+    line(back, 30, 2, 41, 12, "wood_dk")  # an oar resting across
+    rect(back, 39, 11, 42, 13, "wood")
+    boats["rowboat"] = (back, outline(front, "ink"), (14, 12))
+    # Sail skiff: 72 x 52. Bays and the coast.
+    back, front = new(72, 52), new(72, 52)
+    line(back, 44, 2, 44, 41, "wood_dk")
+    line(back, 45, 2, 45, 41, "wood")
+    poly(back, [(46, 4), (68, 38), (46, 38)], "sand")
+    poly(back, [(46, 4), (52, 14), (46, 14)], "white")
+    line(back, 46, 38, 68, 38, "wood_dk")
+    poly(back, [(43, 6), (30, 36), (43, 36)], "grey_lt")
+    outline(back, "ink")
+    poly(front, [(0, 40), (71, 38), (64, 51), (6, 51)], "white")
+    rect(front, 3, 43, 67, 44, "blue_dk")
+    rect(front, 1, 40, 70, 41, "grey_lt")
+    boats["skiff"] = (back, outline(front, "ink"), (18, 44))
+    # Sanbi fishing boat: 104 x 60. Open sea and the islands.
+    back, front = new(104, 60), new(104, 60)
+    rect(back, 60, 26, 84, 45, "white")
+    rect(back, 60, 24, 86, 26, "red_dk")
+    rect(back, 64, 30, 69, 35, "cyan")
+    rect(back, 74, 30, 79, 35, "cyan")
+    line(back, 92, 4, 92, 45, "wood_dk")
+    line(back, 92, 8, 101, 28, "grey")       # net boom
+    for k in range(4):
+        line(back, 95 + k * 2, 14 + k * 4, 101, 28, "grey_dk")
+    rect(back, 58, 20, 62, 24, "grey_dk")     # chimney
+    outline(back, "ink")
+    poly(front, [(0, 44), (103, 42), (96, 59), (8, 59)], "blue_dk")
+    rect(front, 1, 44, 102, 46, "white")
+    rect(front, 4, 52, 98, 53, "blue")
+    disc(front, 82, 49, 2, "gold")            # a Sanbi fish badge
+    boats["sanbi_boat"] = (back, outline(front, "ink"), (18, 48))
+    for name, (b, f, stand) in boats.items():
+        save(b, os.path.join(OUT, "boats", "boat_%s_back.png" % name))
+        save(f, os.path.join(OUT, "boats", "boat_%s_front.png" % name))
+        with open(os.path.join(OUT, "boats", "boat_%s.json" % name), "w") as fh:
+            json.dump({"stand": {"x": stand[0], "y": stand[1]}, "size": {"w": f.width, "h": f.height},
+                       "about": "Sinoi's feet go at 'stand'; the bottom row is the waterline; back draws behind Sinoi, front over him."}, fh, indent=1)
+            fh.write("\n")
+    return boats
+
+
+# --- Backgrounds --------------------------------------------------------------------------------
+
+def ridge(img, base, top, color, seed, rough=0.5, x0=0, x1=W - 1, peak=None):
+    """A land silhouette from y `top` (highest) down to `base`, filled."""
+    rng = random.Random(seed)
+    n = 33
+    hs = [rng.random() for _ in range(n)]
+    for _ in range(2):
+        hs = [(hs[max(i - 1, 0)] + hs[i] * 2 + hs[min(i + 1, n - 1)]) / 4 for i in range(n)]
+    for x in range(x0, x1 + 1):
+        t = (x - x0) / max(x1 - x0, 1) * (n - 1)
+        i = min(int(t), n - 2)
+        h = hs[i] + (hs[i + 1] - hs[i]) * (t - i)
+        if peak:
+            px, pw, ph = peak
+            h += ph * max(0.0, 1 - abs(x - px) / pw)
+        y = base - (base - top) * (h * rough + (1 - rough) * 0.5)
+        line(img, x, y, x, base, color)
+
+
+def trees(img, base, color, seed, x0=0, x1=W - 1, size=(4, 8), gap=(2, 5)):
+    rng = random.Random(seed)
+    x = x0
+    while x < x1:
+        h = rng.randint(*size)
+        poly(img, [(x, base), (x + h * 0.45, base - h), (x + h * 0.9, base)], color)
+        x += rng.randint(*gap)
+
+
+def clouds(img, seed, count, y0, y1, colors=("white", "grey_lt")):
+    rng = random.Random(seed)
+    for _ in range(count):
+        cx, cy = rng.randint(0, W), rng.randint(y0, y1)
+        w = rng.randint(14, 32)
+        for k in range(4):
+            disc(img, (cx + k * w / 4) % W, cy - rng.randint(0, 3), rng.randint(3, 6), colors[0])
+        rect(img, cx, cy, cx + w, cy + 2, colors[1])
+
+
+def water_frames(top, deep, mid, light, sparkle, seed, frames=4, calm=False):
+    """A seamless 4-frame loop: bands get darker with depth, wave dashes drift
+    sideways (faster near Sinoi than on the horizon) and wrap at the edges."""
+    rng = random.Random(seed)
+    rows = []
+    y = top + 1
+    while y < H:
+        depth = (y - top) / (H - top)
+        rows.append((y, rng.randint(0, W), 2 + int(depth * 10), 6 + int(depth * 30)))
+        y += 2 + int(depth * 9)
+    out = []
+    for f in range(frames):
+        img = new(W, H)
+        steps(img, top, H - 1, [light, mid, mid, deep, deep, deep])
+        for y, off, length, spacing in rows:
+            shift = int(f * spacing / frames * (0.5 if calm else 1))
+            x = (off + shift) % spacing - spacing
+            n = 0
+            while x < W:
+                for k in range(length):
+                    put(img, (x + k) % W, y, sparkle if (k == length // 2 and (n + f // 2) % 4 == 0) else light)
+                x += spacing + length * 2
+                n += 1
+        out.append(img)
+    return out
+
+
+def dock(img, x0, x1, top, posts=True):
+    rect(img, x0, top, x1, top + 3, "wood")
+    for x in range(x0, x1 + 1, 7):
+        line(img, x, top, x, top + 3, "wood_dk")
+    rect(img, x0, top + 4, x1, top + 4, "wood_dk")
+    if posts:
+        for x in range(x0 + 3, x1, 16):
+            rect(img, x, top + 5, x + 2, top + 18, "wood_dk")
+            put(img, x + 1, top + 18, "teal_dk")
+
+
+def reeds(img, x0, x1, base, seed, color="green_dk", tip="tan"):
+    rng = random.Random(seed)
+    for x in range(x0, x1, 2):
+        h = rng.randint(6, 16)
+        lean = rng.choice((-1, 0, 1))
+        line(img, x, base, x + lean, base - h, color)
+        if rng.random() < 0.35:
+            rect(img, x + lean, base - h - 2, x + lean, base - h, tip)
+
+
+def houses(img, base, seed, x0, x1, wall="sand", roof="rust", tall=(5, 10)):
+    rng = random.Random(seed)
+    x = x0
+    while x < x1:
+        w, h = rng.randint(5, 9), rng.randint(*tall)
+        rect(img, x, base - h, x + w, base, wall)
+        poly(img, [(x - 1, base - h), (x + w / 2, base - h - 4), (x + w + 1, base - h)], roof)
+        if rng.random() < 0.5:
+            put(img, x + 2, base - h + 3, "navy_dk")
+        x += w + rng.randint(1, 3)
+
+
+def tower(img, x, base, h, color="grey_lt", cap="red_dk", smoke=True):
+    rect(img, x, base - h, x + 3, base, color)
+    rect(img, x - 1, base - h - 2, x + 4, base - h, cap)
+    if smoke:
+        for k in range(3):
+            put(img, x + 2 + k, base - h - 4 - k * 2, "grey_lt")
+
+
+SPOTS = {}
+
+
+def spot(name, about, vantage):
+    def wrap(fn):
+        SPOTS[name] = (fn, about, vantage)
+        return fn
+    return wrap
+
+
+@spot("sanbi_docks", "Sanbi's docks on a morning: the city and its towers across the bay, fish drying on a rack.", "shore")
+def bg_sanbi_docks():
+    L = {k: new(W, H) for k in ("sky", "clouds", "far", "near", "fg")}
+    bands(L["sky"], 0, HORIZON, ["blue_dk", "blue", "pink_lt", "tan"])
+    disc(L["sky"], 140, HORIZON - 14, 9, "yellow")
+    clouds(L["clouds"], 3, 7, 20, 80, ("white", "pink_lt"))
+    ridge(L["far"], HORIZON, HORIZON - 16, "green_dk", 5, x0=60, x1=W - 1)
+    houses(L["far"], HORIZON, 6, 70, 176)
+    tower(L["far"], 96, HORIZON - 6, 18)
+    tower(L["far"], 150, HORIZON - 5, 14)
+    disc(L["far"], 124, HORIZON - 8, 4, "cyan")  # the Sanbi Fish Fountain, far off
+    dock(L["near"], 0, 72, STAND)
+    rect(L["near"], 48, STAND - 13, 49, STAND, "wood_dk")    # drying rack
+    rect(L["near"], 64, STAND - 13, 65, STAND, "wood_dk")
+    line(L["near"], 48, STAND - 12, 65, STAND - 12, "wood_dk")
+    for k in range(4):
+        rect(L["near"], 51 + k * 3, STAND - 11, 52 + k * 3, STAND - 7, "grey")
+    rect(L["fg"], 70, STAND - 4, 73, STAND + 22, "wood_dk")   # a post in front
+    water = water_frames(HORIZON, "navy_dk", "blue_dk", "blue", "white", 9)
+    return L, water, {"stand_x": 36, "vantage": "shore"}
+
+
+@spot("sanbi_bay", "Out in Sanbi's bay by boat: the Triangle peninsula and a coast tower on the horizon.", "boat")
+def bg_sanbi_bay():
+    L = {k: new(W, H) for k in ("sky", "clouds", "far", "near", "fg")}
+    bands(L["sky"], 0, HORIZON, ["blue_dk", "blue", "cyan", "grey_lt"])
+    clouds(L["clouds"], 11, 6, 15, 70)
+    ridge(L["far"], HORIZON, HORIZON - 10, "pine", 12, x0=110, x1=W - 1)
+    for k, x in enumerate((122, 140, 158)):
+        poly(L["far"], [(x, HORIZON - 4), (x + 5, HORIZON - 12 - k * 2), (x + 10, HORIZON - 4)], "grey_dk")
+    tower(L["far"], 170, HORIZON - 8, 12)
+    ridge(L["far"], HORIZON, HORIZON - 5, "grey_dk", 13, x0=0, x1=50)
+    water = water_frames(HORIZON, "navy_dk", "blue_dk", "blue", "white", 14)
+    return L, water, {"stand_x": 44, "vantage": "boat"}
+
+
+@spot("deltacross", "Deltacross: a calm river delta between two villages, forest behind, reeds on the bank.", "shore")
+def bg_deltacross():
+    L = {k: new(W, H) for k in ("sky", "clouds", "far", "near", "fg")}
+    bands(L["sky"], 0, HORIZON, ["blue", "cyan", "grey_lt", "sand"])
+    clouds(L["clouds"], 21, 5, 18, 60)
+    ridge(L["far"], HORIZON, HORIZON - 14, "pine", 22)
+    trees(L["far"], HORIZON, "teal_dk", 23, size=(6, 12))
+    for x in (30, 132):
+        houses(L["far"], HORIZON + 2, x, x, x + 22, wall="wood", roof="wood_dk", tall=(4, 6))
+    poly(L["near"], [(0, STAND - 2), (64, STAND), (58, STAND + 8), (0, STAND + 10)], "green_dk")
+    rect(L["near"], 0, STAND - 2, 62, STAND, "green")
+    reeds(L["fg"], 0, 26, STAND + 6, 24)
+    reeds(L["fg"], 150, 180, STAND + 18, 25)
+    water = water_frames(HORIZON, "navy_dk", "teal_dk", "grey_dk", "grey_lt", 26, calm=True)
+    return L, water, {"stand_x": 36, "vantage": "shore"}
+
+
+@spot("flatland_lake", "The big lake by Flatland: deep cold water under Fuhrair's snowy peaks.", "boat")
+def bg_flatland_lake():
+    L = {k: new(W, H) for k in ("sky", "clouds", "far", "near", "fg")}
+    bands(L["sky"], 0, HORIZON, ["navy", "blue_dk", "blue", "grey_lt"])
+    clouds(L["clouds"], 31, 4, 10, 40)
+    ridge(L["far"], HORIZON, HORIZON - 52, "grey_dk", 32, rough=0.8, peak=(50, 40, 0.6))
+    for x in range(W):
+        for y in range(HORIZON - 60, HORIZON - 30):
+            if L["far"].getpixel((x, y))[3] and (y < HORIZON - 40 or (x * 7 + y) % 5 == 0):
+                put(L["far"], x, y, "white")
+    ridge(L["far"], HORIZON, HORIZON - 12, "pine", 33)
+    trees(L["far"], HORIZON, "teal_dk", 34, size=(5, 9))
+    water = water_frames(HORIZON, "navy_dk", "navy", "blue_dk", "grey_lt", 35, calm=True)
+    return L, water, {"stand_x": 44, "vantage": "boat"}
+
+
+@spot("endlessfog", "Endlessfog island from the sea: warm, wet, always misty; Endlessboil steams on the mountain.", "boat")
+def bg_endlessfog():
+    L = {k: new(W, H) for k in ("sky", "clouds", "far", "near", "fg")}
+    bands(L["sky"], 0, HORIZON, ["grey_dk", "grey", "grey_lt", "grey_lt"])
+    ridge(L["far"], HORIZON, HORIZON - 40, "green_dk", 41, rough=0.6, x0=70, x1=W - 1, peak=(130, 30, 0.5))
+    trees(L["far"], HORIZON, "pine", 42, x0=70, size=(4, 8))
+    for k in range(5):
+        disc(L["far"], 127 + (k % 2) * 3, HORIZON - 50 - k * 7, 3 + k, "white")   # steam off the boiling lake
+    # The fog is its own layer (code drifts it like the clouds): low banks
+    # across the island and the water.
+    rng = random.Random(43)
+    for k in range(9):
+        y = rng.randint(HORIZON - 26, HORIZON + 6)
+        x = rng.randint(0, W)
+        w = rng.randint(30, 60)
+        for j in range(0, w, 6):
+            disc(L["clouds"], (x + j) % W, y, rng.randint(3, 5), "white")
+    water = water_frames(HORIZON, "teal_dk", "grey_dk", "grey", "grey_lt", 44, calm=True)
+    return L, water, {"stand_x": 44, "vantage": "boat"}
+
+
+def build_spots():
+    built = {}
+    for name, (fn, about, vantage) in SPOTS.items():
+        L, water, info = fn()
+        folder = os.path.join(OUT, "spots", name)
+        for layer, img in L.items():
+            save(img, os.path.join(folder, "bg_%s_%s.png" % (name, layer)))
+        write_sheet(os.path.join(folder, "bg_%s_water.png" % name), [("loop", water, [166] * len(water))])
+        with open(os.path.join(folder, "bg_%s.json" % name), "w") as fh:
+            json.dump({"about": about, "vantage": vantage, "size": {"w": W, "h": H}, "horizon": HORIZON,
+                       "stand_y": STAND, "stand_x": info["stand_x"],
+                       "layers": ["sky", "clouds", "far", "water", "near", "fg"],
+                       "notes": "Sinoi stands at (stand_x, stand_y), between 'near' and 'fg'. Clouds (and fog) drift in code. The water layer is a 4-frame loop."},
+                      fh, indent=1)
+            fh.write("\n")
+        built[name] = (L, water, info, vantage)
+    return built
+
+
+# --- Previews for the white paper ------------------------------------------------------------------
+
+def scaled(img, k):
+    return img.resize((img.width * k, img.height * k), Image.NEAREST)
+
+
+def compose_scene(L, water_img, frame, info, sinoi=None, rod=None, tip=None, boat=None, bob=0, height=H, offset=0):
+    """The spot at full size, Sinoi (and boat) placed, offset vertically."""
+    img = new(W, H, RGB["ink"])
+    for layer in ("sky", "clouds", "far"):
+        img.alpha_composite(L[layer] if layer != "clouds" else _shift(L[layer], frame * 3))
+    img.alpha_composite(water_img)
+    img.alpha_composite(L["near"])
+    sx, sy = info["stand_x"], STAND
+    if boat:
+        back, front, stand = boat
+        bx, by = sx - stand[0], sy + 2 - stand[1] + bob
+        img.alpha_composite(back, (bx, by))
+        feet_y = by + stand[1]
+    else:
+        feet_y = sy
+    if sinoi:
+        ox, oy = sx - FEET[0], feet_y - FEET[1]
+        img.alpha_composite(sinoi, (ox, oy))
+        img.alpha_composite(rod, (ox, oy))
+        if tip:
+            tx, ty = tip[0] + ox, tip[1] + oy
+            line(img, tx, ty, 120, STAND + 30, "grey_lt")
+    if boat:
+        img.alpha_composite(front, (bx, by))
+    img.alpha_composite(L["fg"])
+    out = new(W, height, RGB["blue_dk"])
+    out.alpha_composite(img, (0, offset))
+    return out
+
+
+def _shift(img, dx):
+    out = new(img.width, img.height)
+    dx %= img.width
+    out.alpha_composite(img.crop((img.width - dx, 0, img.width, img.height)), (0, 0))
+    out.alpha_composite(img.crop((0, 0, img.width - dx, img.height)), (dx, 0))
+    return out
+
+
+def screen_mock(scene_img, height):
+    """The real-game screen: HUD row, the scene, meter, fight box, finger band."""
+    hud = 16
+    stage_h = height - hud
+    side = int(min(W - 16, (stage_h - 24) / 2))
+    box_y = hud + max(22, stage_h - side - 46)
+    meter_y = box_y - 19
+    stand_target = meter_y - 8
+    out = new(W, height, RGB["ink"])
+    out.alpha_composite(scene_img.crop((0, 0, W, height)), (0, 0))
+    rect(out, 0, 0, W - 1, hud - 1, "navy_dk")
+    rect(out, 4, 4, 9, 9, "white")
+    rect(out, W - 14, 3, W - 4, 11, "wood")       # backpack button
+    bx = (W - side) // 2
+    rect(out, bx, meter_y, bx + side - 1, meter_y + 4, "navy")
+    rect(out, bx, meter_y, bx + side // 3, meter_y + 4, "green")
+    rect(out, bx, box_y, bx + side - 1, box_y + side - 1, "navy_dk")
+    for x in (bx, bx + side - 1):
+        line(out, x, box_y, x, box_y + side - 1, "grey")
+    line(out, bx, box_y, bx + side - 1, box_y, "grey")
+    line(out, bx, box_y + side - 1, bx + side - 1, box_y + side - 1, "grey")
+    rect(out, bx, box_y + side, bx + side - 1, min(box_y + side + 40, height - 1), "teal_dk")
+    return out, stand_target, hud, meter_y
+
+
+def build_previews(body_tags, rod_tags, tips, holds, fish, boats, spots):
+    os.makedirs(DOCS, exist_ok=True)
+    # 1. Sinoi: every tag, at 4x, one row each, with the line drawn from the rod tip.
+    rows = []
+    i = 0
+    for (tag, bodies, ms), (_, rods, _) in zip(body_tags, rod_tags):
+        strip = new(48 * 8, 48, RGB["navy_dk"])
+        for k, (b, r) in enumerate(zip(bodies, rods)):
+            cell = new(48, 48, RGB["navy_dk"])
+            cell.alpha_composite(b)
+            cell.alpha_composite(r)
+            if tag == "catch" and i in holds:
+                hx, hy = holds[i]
+                cell.alpha_composite(fish[("magatum", 16)], (hx - 8, max(hy - 8, 0)))
+            elif tag not in ("idle", "catch", "fail") and i in tips and not (tag == "cast" and k < 5):
+                line(cell, tips[i][0], tips[i][1], 47, 47, "grey_lt")
+            strip.paste(cell, (k * 48, 0))
+            i += 1
+        rows.append((tag, strip))
+    sheet = new(48 * 8 + 40, 48 * len(rows), RGB["navy_dk"])
+    for r, (tag, strip) in enumerate(rows):
+        sheet.paste(strip, (40, r * 48))
+        for k, ch in enumerate(tag):
+            pass
+    save(scaled(sheet, 3), os.path.join(DOCS, "sinoi_tags.png"))
+    # Animated GIFs per tag, 4x.
+    i = 0
+    for (tag, bodies, ms), (_, rods, _) in zip(body_tags, rod_tags):
+        frames = []
+        for b, r in zip(bodies, rods):
+            cell = new(64, 56, RGB["navy_dk"])
+            cell.alpha_composite(b, (4, 4))
+            cell.alpha_composite(r, (4, 4))
+            if tag == "catch" and i in holds:
+                cell.alpha_composite(fish[("magatum", 16)], (holds[i][0] - 4, max(holds[i][1] - 4, 0)))
+            elif tag not in ("idle", "catch", "fail") and not (tag == "cast" and len(frames) < 5):
+                line(cell, tips[i][0] + 4, tips[i][1] + 4, 63, 55, "grey_lt")
+            frames.append(scaled(cell.convert("RGB"), 4))
+            i += 1
+        frames[0].save(os.path.join(DOCS, "sinoi_%s.gif" % tag), save_all=True, append_images=frames[1:],
+                       duration=[int(m) for m in ms], loop=0, disposal=2)
+    # 2. Fish at 12, 16 and 32 px.
+    fs = new(4 * 40 + 8, 3 * 36 + 8, RGB["navy_dk"])
+    for c, fid in enumerate(FISH):
+        for r, n in enumerate((32, 16, 12)):
+            fs.alpha_composite(fish[(fid, n)], (6 + c * 40, 6 + r * 36))
+    save(scaled(fs, 4), os.path.join(DOCS, "fish.png"))
+    # 3. Boats.
+    bs = new(240, 64, RGB["blue_dk"])
+    x = 4
+    for name in ("rowboat", "skiff", "sanbi_boat"):
+        back, front, stand = boats[name]
+        y = 62 - front.height
+        bs.alpha_composite(back, (x, y))
+        body = draw_sinoi(pose(grip=(25, 30), angle=35, bend=0.1))[0]
+        rod = draw_rod(pose(grip=(25, 30), angle=35, bend=0.1))[0]
+        bs.alpha_composite(body, (x + stand[0] - FEET[0], y + stand[1] - FEET[1]))
+        bs.alpha_composite(rod, (x + stand[0] - FEET[0], y + stand[1] - FEET[1]))
+        bs.alpha_composite(front, (x, y))
+        x += front.width + 8
+    save(scaled(bs, 3), os.path.join(DOCS, "boats.png"))
+    # 4. Each spot, full 180 x 400, and as it shows on a 180 x 400 and a 180 x 320 phone.
+    wait_i = next(i for i, f in enumerate(_frames_index(body_tags)) if f[0] == "wait")
+    reel_i = next(i for i, f in enumerate(_frames_index(body_tags)) if f[0] == "reel")
+    boat_for = {"shore": None, "boat": None}
+    tiles = []
+    for name, (L, water, info, vantage) in spots.items():
+        boat = None
+        if vantage == "boat":
+            boat = boats["sanbi_boat" if name in ("endlessfog",) else ("skiff" if name == "sanbi_bay" else "rowboat")]
+        body, rod = _frame(body_tags, rod_tags, reel_i)
+        full = compose_scene(L, water[0], 0, info, body, rod, tips[reel_i], boat)
+        save(scaled(full, 2), os.path.join(DOCS, "spot_%s_full.png" % name))
+        phones = []
+        for height in (400, 320):
+            _, stand_target, hud, meter_y = screen_mock(new(W, height), height)
+            off = stand_target - STAND
+            scene = compose_scene(L, water[0], 0, info, body, rod, tips[reel_i], boat, height=height, offset=off)
+            shot, _, _, _ = screen_mock(scene, height)
+            phones.append(shot)
+        pair = new(W * 2 + 12, 400, RGB["ink"])
+        pair.alpha_composite(phones[0], (0, 0))
+        pair.alpha_composite(phones[1], (W + 12, 40))
+        save(scaled(pair, 2), os.path.join(DOCS, "spot_%s_phones.png" % name))
+        tiles.append(phones[0])
+    # All spots side by side at phone size.
+    strip = new(len(tiles) * (W + 6), 400, RGB["ink"])
+    for k, t in enumerate(tiles):
+        strip.alpha_composite(t, (k * (W + 6), 0))
+    save(scaled(strip, 2), os.path.join(DOCS, "spots_all.png"))
+    # 5. An animated screen: Sanbi docks, Sinoi reeling, water and clouds moving.
+    L, water, info, vantage = spots["sanbi_docks"]
+    _, stand_target, _, _ = screen_mock(new(W, 400), 400)
+    frames = []
+    reel_frames = [i for i, f in enumerate(_frames_index(body_tags)) if f[0] == "reel"]
+    for f in range(8):
+        k = reel_frames[f % len(reel_frames)]
+        body, rod = _frame(body_tags, rod_tags, k)
+        scene = compose_scene(L, water[f % 4], f, info, body, rod, tips[k], None, height=400, offset=stand_target - STAND)
+        shot, _, _, _ = screen_mock(scene, 400)
+        frames.append(scaled(shot.crop((0, 0, W, 200)).convert("RGB"), 3))
+    frames[0].save(os.path.join(DOCS, "scene_sanbi_docks.gif"), save_all=True, append_images=frames[1:], duration=120, loop=0)
+
+
+def _frames_index(body_tags):
+    out = []
+    for tag, bodies, ms in body_tags:
+        for k in range(len(bodies)):
+            out.append((tag, k))
+    return out
+
+
+def _frame(body_tags, rod_tags, i):
+    k = 0
+    for (tag, bodies, ms), (_, rods, _) in zip(body_tags, rod_tags):
+        if i < k + len(bodies):
+            return bodies[i - k], rods[i - k]
+        k += len(bodies)
+    raise IndexError(i)
+
+
+def main():
+    body_tags, rod_tags, tips, holds = build_sinoi()
+    build_bobber()
+    fish = build_fish()
+    boats = build_boats()
+    spots = build_spots()
+    if "--no-previews" not in sys.argv:
+        build_previews(body_tags, rod_tags, tips, holds, fish, boats, spots)
+    print("wrote mock art to %s and previews to %s" % (os.path.relpath(OUT, ROOT), os.path.relpath(DOCS, ROOT)))
+
+
+if __name__ == "__main__":
+    main()

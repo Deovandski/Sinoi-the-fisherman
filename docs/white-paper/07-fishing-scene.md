@@ -1,0 +1,163 @@
+# 07 — The fishing scene above the box (proposal)
+
+Recorded December 2, 2026 from Deovandski's brief in [issue #43](https://github.com/Deovandski/Sinoi-the-fisherman/issues/43). **Status: proposal with playable mock art.** Nothing here is decided except where marked; the mocks exist so Deovandski can react to something real, and so the illustrator gets exact sizes, poses and timings to paint over.
+
+What it covers: how much room there is above the fight box, Sinoi and what he does as the fight goes, where he fishes from (shore and boats), backgrounds proposed from the #HusbandOutWorld world map, the fish art, and the catch dialog. The backpack ([#44](https://github.com/Deovandski/Sinoi-the-fisherman/issues/44)) and rods, reels and tackle ([#45](https://github.com/Deovandski/Sinoi-the-fisherman/issues/45)) come next.
+
+## The brief
+
+Deovandski (2026-12-02): now that the fight box's size is known, propose how to fill the space above it. Sinoi reacts to what's happening to the fish, with a set of animations. The illustrator makes the final art; Claude makes mock drafts that become the requests the illustrator works from. Research whether Claude can draw ("almost like black and white or very just shape of solid colors, or maybe more if you can"). Animate the background, have different backgrounds, and have Sinoi fish from the shore and from boats, better ones as he earns more. Propose backgrounds from the world map and the fishing spots there (ocean, lakes). Do the same for the fish, which appear in a dialog when caught, with options from throwing it back to keeping it; the test screens get that dialog with just an OK button.
+
+Answers (2026-12-02): the mock Sinoi follows the series' Sinoi Sanbi-East, public facts only; this chapter and its art come first, then the backpack, then gear.
+
+## Screen space
+
+The fight box sits low (thumb reach), with the meter just above it and the finger band under it ([chapter 02](02-design-direction.md#one-box-with-an-offset-cursor-decided-2026-12-02)). Everything above the meter is the scene. Measured with the box's own layout rules (`FightStage`), with a 16 px row at the top for the game's HUD (pearls, backpack):
+
+| Phone (pixels) | Game screen | Box | Scene above the meter (game) | Test screens (2 rows of controls) |
+| --- | --- | --- | --- | --- |
+| 1080 x 1920 (16:9) | 180 x 320 | 140 | **97 px** | 89 px |
+| 1080 x 2160 (18:9) | 180 x 360 | 160 | **117 px** | 109 px |
+| 1080 x 2340 (19.5:9) | 180 x 390 | 164 | **143 px** | 126 px |
+| 1080 x 2400 / 1440 x 3200 (20:9) | 180 x 400 | 164 | **153 px** | 136 px |
+| 1536 x 2048 tablet (4:3) | 240 x 320 | 140 | **97 px**, 240 wide | 89 px |
+
+Most phones sold now are 19.5:9 or taller, so the usual scene is about **180 x 140 to 180 x 155**; the smallest is 180 x 97.
+
+**The layout rule (proposed):**
+
+- Backgrounds stay **180 x 400 in layers**, as the brief says. Each has a **stand line** (y 150), where Sinoi's feet or his boat's waterline go, and a **horizon** (y 108, 42 px above it).
+- The game puts the stand line **7 px above the meter**, so Sinoi and the water's edge are always just above the box. A short phone crops the top of the sky; a tall phone shows more of it. Above the art, code fills in the sky's top colour.
+- So **everything that matters sits within about 80 px above the stand line**: the horizon, the far land, landmarks. Sinoi's 48 x 48 frame needs 56 of those. Higher up is sky, clouds, the sun: nice to have.
+- **The water carries on behind the fight box** (it's opaque, so the water shows around it). The line goes from the rod tip down into the box: the fish is in there.
+- **Wider screens** (tablets) tile the layers sideways, so their left and right edges should join up, or fade to plain sky and water.
+
+![The Sanbi docks spot as it shows on a 180 x 400 phone (left) and a 180 x 320 phone (right): HUD row, scene, meter, fight box, finger band.](../art/mock/spot_sanbi_docks_phones.png)
+
+## Can Claude draw?
+
+Yes, at this size, in code. There's no image generator in this workflow, but pixel art at 1x is small enough to place pixel by pixel: [`tools/mock_art.py`](../../tools/mock_art.py) draws every placeholder from shapes, poses and a palette, with outlines, dithered skies and seamless water loops, and writes them in the exact formats the brief asks for. It's well past black and white: the mocks use the 32 colours of [ENDESGA 32](https://lospec.com/palette-list/endesga-32), proposed as the game's palette until it's locked with the illustrator.
+
+What code-drawn mocks are good for: sizes, silhouettes, poses, timing, layering, how a scene reads on a phone. What they can't do: painterly detail, expression, the series' style. That's the illustrator's job, and the mocks are built to be painted over (see [What the illustrator gets](#what-the-illustrator-gets)).
+
+## Sinoi
+
+**Look.** The series already has him: **Sinoi Sanbi-East**, an older man with grey, receding hair, always chewing Steen, in blue fish-scale overalls with pockets (purple buttons), sleeveless, black shoes (series illustration: `Legacy/Behind The Scenes/Illustrations/Characters/Sinoi Sanbi-East.png` in [HusbandOutWorld](https://github.com/Deovandski/HusbandOutWorld)). Publicly he works odd jobs in his retirement, keeps to himself, and doesn't talk much: a quiet fisher fits. Only public facts are used; his story notes stay out of the game.
+
+**The mock**: a 16 x 32 figure on the brief's 48 x 48 canvas, feet at (20, 46) in every frame, facing the water (right). The rod is its own layer (`sinoi_rod`), so better rods swap in. Two kinds of 1 x 1 slices mark points the game reads per frame: `rod_tip` (where the line starts) and `hold` (where a caught fish is held up).
+
+![Every animation, one row per tag: idle, cast, wait, hook, reel, strain, shake, tug, catch, fail.](../art/mock/sinoi_tags.png)
+
+| Tag | Frames | Speed | Loops | When it plays |
+| --- | --- | --- | --- | --- |
+| `idle` | 4 | 6 fps | yes | No fish on: rod upright, breathing, chewing Steen |
+| `cast` | 7 | 12 fps | no | Before every fish: wind-up, whip, release (the line appears on frame 6) |
+| `wait` | 4 | 6 fps | yes | The fish's intro card: rod out, bobber bobbing on the water |
+| `hook` | 3 | 12 fps | no | The player touches the box: the strike |
+| `reel` | 4 | 10 fps | yes | The fight going well (meter steady or rising); Reel Spin |
+| `strain` | 4 | 10 fps | yes | The fish pulling away (meter falling for a moment), and the box's warning between sections: leaning back, rod bent hard |
+| `shake` | 4 | 12 fps | yes | Shake: rattling the rod |
+| `tug` | 4 | 10 fps | yes | Tap Tempo and Beat Notes: tugs to the beat |
+| `catch` | 4 (last held) | 10 fps | no | Caught: holds the fish up over his head (Stardew's pose) until the dialog closes |
+| `fail` | 4 | 10 fps | no | Got away: the line snaps, he stumbles back and slumps |
+
+`strain`, `shake` and `tug` are new; the brief's list had the other seven. Animated previews: [idle](../art/mock/sinoi_idle.gif), [cast](../art/mock/sinoi_cast.gif), [wait](../art/mock/sinoi_wait.gif), [hook](../art/mock/sinoi_hook.gif), [reel](../art/mock/sinoi_reel.gif), [strain](../art/mock/sinoi_strain.gif), [shake](../art/mock/sinoi_shake.gif), [tug](../art/mock/sinoi_tug.gif), [catch](../art/mock/sinoi_catch.gif), [fail](../art/mock/sinoi_fail.gif).
+
+**How the game picks** (`scripts/scene/fishing_scene.gd`): one-shots (`cast`, `hook`, `catch`, `fail`) play to the end; otherwise it reads the fight box: the intro card means `wait`, the section warning means `strain`, then the mode (Shake → `shake`, Tap Tempo and Beat Notes → `tug`, Reel Spin → `reel`), and for the rest which way the meter is moving (`strain` when it falls faster than 1.5% a second, else `reel`).
+
+**Ideas for more personality (not built):** chewing Steen faster as a fight gets close; wiping his brow on long fights; a small nod at a streak of 5; wide eyes when a rare fish bites; dozing off if the player leaves him idle; a glance up when the Winga messenger flies in.
+
+## Where Sinoi fishes from: shore and boats (proposal)
+
+He starts on the shore and buys boats as he earns pearls; each boat reaches water the last can't. Prices are open, and tie in with travel costs (still waiting on the West March travel map).
+
+| Vantage | Mock size | Reaches | Notes |
+| --- | --- | --- | --- |
+| **From the shore** | (part of the spot) | Docks, banks, rocks | Free; where everyone starts |
+| **Rowboat** | 44 x 16 | Lakes, rivers, near the shore | An oar resting across it |
+| **Sail skiff** | 72 x 52 | Bays, along the coast | Mast and sail behind Sinoi |
+| **Sanbi fishing boat** | 104 x 60 | The open sea and the islands | Cabin, chimney, net boom, a Sanbi fish badge; Sanbi is the fishing hub ("As Sanbi became a hub for fishing, boat repairs became necessary": World Lore, Professions) |
+
+Each boat is two layers: **back** (mast, sail, cabin; behind Sinoi) and **front** (the hull, over his legs, so he stands *in* it), plus a JSON `stand` point for his feet. The bottom row is the waterline; code bobs the boat a pixel. In Dredge the boat's hold is where everything goes: a boat could add backpack room too (to settle in [#44](https://github.com/Deovandski/Sinoi-the-fisherman/issues/44)).
+
+![Sinoi in the rowboat, the sail skiff and the Sanbi fishing boat.](../art/mock/boats.png)
+
+## Backgrounds from the world map (proposal)
+
+From the [world map](https://github.com/Deovandski/HusbandOutWorld/blob/main/Legacy/Behind%20The%20Scenes/Illustrations/World%20Map/World%20Map%20(Final).png) and the World Lore's places (Land, City, Kingdoms, Economy). The Sanbi region "focus[es] on exporting Sanbi, fish-related products" (Economy), so it's the natural first region, as the brief already says. Each spot keeps one look (no day/night cycle): a fixed time of day and weather is part of its character.
+
+**Built as mocks (playable in the test screens):**
+
+| Spot | Water | From | In the picture |
+| --- | --- | --- | --- |
+| **Sanbi docks** | Sea, harbour | Shore | Dawn (Sanbi prays to the sea every morning): the city across the bay with its towers and the Sanbi Fish Fountain far off, fish drying on a rack on the dock |
+| **Deltacross** | River delta | Shore | Calm murky water between two villages that ferry people across; forest behind, reeds on the bank |
+| **Flatland lake** | Big cold lake | Rowboat | The large lake by Flatland under Fuhrair's snowy peaks (Fuhrair: "too cold and tall for anyone to live in") |
+| **Sanbi bay** | Bay | Sail skiff | Open water; the Triangle peninsula's triangular rocks and a coast tower on the horizon |
+| **Endlessfog** | Open sea, island | Sanbi boat | "Warm and humid all year long"; misty, fog banks drifting; Endlessboil steaming on the mountain |
+
+![The five mock spots on a 180 x 400 phone: Sanbi docks, Sanbi bay, Deltacross, Flatland lake, Endlessfog.](../art/mock/spots_all.png)
+
+**More to consider** (from the map and the World Lore):
+
+| Spot | Water | Hook from the lore | Notes |
+| --- | --- | --- | --- |
+| **Waterfall** | Falls, river | Grinds grain; the fishmeal centre (dried Sanbi fish) of the region | Spray and mill wheels animate |
+| **Cruro wetlands** | Swamp, channels | Cruros act on instinct; visitors rarely come | A danger spot; maybe where Bagnazu (catfish) lives |
+| **Lukewarm Lake** (Buhraies Lake) | Lake | "Known for Fihi, who developed a taste for human flesh" | Fihi is a canon fish; where it is on the map needs checking with Deovandski |
+| **Sweetlake** | Lake | An island of Sweet Sting nests, "extremely dangerous" | Big flowers, buzzing; a late-game spot |
+| **Tolerideme lakes** | Lakes | Pink trees, the Tolerideme kingdom | Soft pink palette, a calm, pretty spot |
+| **Triangle** | Stormy coast | Triangle-shaped buildings that "survived the harsh storms from the sea" | Rain and big waves |
+| **Ganyrami ruins** | Coast | Ruins where locals and bandits live side by side | Broken walls in the water |
+| **Tastyleaf coast** | Coast | East coast past the Cruro lands | Greenery, coast towers |
+| **Open sea / Newland strait** | Open ocean | Newland: "giant sloths are ruling the place" | Huge sloth silhouettes on the far shore |
+| **Whiteland** | Ice | The south pole; "white roundies live there" | Ice fishing through a hole: a different vantage altogether |
+
+**What moves:** the water (a 4-frame loop per spot), clouds and fog (one layer, drifted by code), the boat (bob), Sinoi, the bobber. Proposed next: smoke from the towers, a Winga crossing the sky now and then, drying fish swinging, reeds swaying, the waterfall's spray.
+
+**Layers** per spot, all 180 x 400: `sky`, `clouds` (drifts), `far`, `water` (4-frame sheet), `near` (dock, bank), `fg` (posts, reeds in front of Sinoi), plus `bg_<spot>.json` with the stand line, horizon and Sinoi's x. Spots live in [`game/data/spots.json`](../../game/data/spots.json) with their vantage and, for the test screens, which fish regions show there (until [#29](https://github.com/Deovandski/Sinoi-the-fisherman/issues/29) decides which fish live where).
+
+## The fish
+
+Each fish has three pieces of art, the brief's sizes: **32 x 32** for the catch dialog and journal (legendaries 48), **16 x 16** for the backpack, shop and when Sinoi holds it up, and **12 x 12** for a marker inside the fight box. The mocks follow the real fish and, for the Sanbi, the series' fauna art (round, pale blue, big blue lips, a big eye, whiskers):
+
+![Karkoi (carp), Bagnazu (catfish), Magatum (tuna) and the Sanbi, at 32, 16 and 12 px.](../art/mock/fish.png)
+
+The backpack will add each fish's **shape** in grid cells ([#44](https://github.com/Deovandski/Sinoi-the-fisherman/issues/44)); its icon has to read at 16 px inside that shape.
+
+## The catch dialog
+
+When a fish is landed, the fight pauses, Sinoi holds the fish up, and a dialog opens over the fight box (where the player's eyes already are): the fish's 32 px art, "Caught Magatum!", its quality and size, the pearls (and streak bonus), the streak.
+
+- **Now, in the test screens:** one button, **OK** (built; the fight-box test shows the catch time and accuracy instead of a fish).
+- **In the game (proposal):** **Keep** opens the backpack to place it ([#44](https://github.com/Deovandski/Sinoi-the-fisherman/issues/44)); **Throw back** lets it go: it still counts in the journal, and pays nothing. If the backpack is full, Keep asks what to drop. Open: whether throwing back earns something (goodwill, a lore line, a better bite next time).
+
+## What the illustrator gets
+
+Everything is in `game/assets/placeholder/`, drawn at 1x by `python3 tools/mock_art.py` (which also redraws the previews in `docs/art/mock/`):
+
+| Folder | Files | Format |
+| --- | --- | --- |
+| `characters/` | `sinoi.png` + `.json`, `sinoi_rod.png` + `.json` | One row per tag, 48 x 48 frames, Aseprite JSON (Array) with frame timings, `frameTags`, the slices `rod_tip` and `hold`, and the feet anchor |
+| `fx/` | `bobber` (tags `bob`, `dip`), `splash` | 8 x 8 and 16 x 16 sheets |
+| `boats/` | `boat_<name>_back.png`, `boat_<name>_front.png`, `boat_<name>.json` | Back and front layers, the stand point |
+| `spots/<spot>/` | `bg_<spot>_<layer>.png`, `bg_<spot>_water.png` + `.json`, `bg_<spot>.json` | 180 x 400 layers, a 4-frame water loop, stand line and horizon |
+| `fish/` | `fish_<id>_big32.png`, `_icon16.png`, `_marker12.png` | Per fish, three sizes |
+
+**To replace one:** keep the file name, canvas size, tags, the anchor and the slices (move `rod_tip` and `hold` with the art in each frame), and export from Aseprite as the brief says. Put the final art in the matching folder outside `placeholder/` (for fish, the game already looks in `assets/fish/` first); the game reads the JSON, so timings and new frames need no code.
+
+## How it's built
+
+- `scripts/art/sheet.gd` (`Sheet`): reads any Aseprite-exported sheet (frames, timings, tags, slices) and draws a frame.
+- `scripts/scene/spot_catalog.gd` (`SpotCatalog`) and `data/spots.json`: the spots and boats.
+- `scripts/scene/fishing_scene.gd` (`FishingScene`): draws the spot behind the whole screen (stand line 7 px above the meter), the boat, Sinoi, the line and bobber, and picks his animation from the fight. Tapping the view in the test screens shows the next spot.
+- `scripts/ui/catch_dialog.gd` (`CatchDialog`): the catch dialog, with any buttons (OK now; Keep and Throw back later). `FightStage.held` pauses the fight while it's open.
+- `tests/test_fishing_scene.gd`: the sheets, spots, Sinoi's reactions, the dialog.
+
+## Open questions
+
+- Which spots, and in what order after Sanbi? Where Lukewarm Lake is on the map.
+- Boat prices, and whether a boat adds backpack room.
+- Does throwing a fish back earn anything?
+- The palette: ENDESGA 32 as proposed, or the illustrator's pick.
+- A fixed time of day per spot (dawn at the docks, mist at Endlessfog): fine with the no-day/night rule?
