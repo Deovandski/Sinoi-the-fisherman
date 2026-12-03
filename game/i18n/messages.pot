@@ -609,7 +609,7 @@ msgstr ""
 
 #: scripts/inn_screen.gd:54
 #: scripts/market_screen.gd:94
-#: scripts/play_map.gd:310
+#: scripts/play_map.gd:313
 #: scripts/trip_screen.gd:285
 msgid "Sleep"
 msgstr ""
@@ -804,20 +804,20 @@ msgstr ""
 msgid "+%d%% market prices"
 msgstr ""
 
-#: scripts/map/travel.gd:137
+#: scripts/map/travel.gd:147
 msgid "Shore"
 msgstr ""
 
 #. data/places.json: SweetLake.water
-#: scripts/map/travel.gd:139
+#: scripts/map/travel.gd:149
 msgid "Lake"
 msgstr ""
 
-#: scripts/map/travel.gd:141
+#: scripts/map/travel.gd:151
 msgid "River"
 msgstr ""
 
-#: scripts/map/travel.gd:143
+#: scripts/map/travel.gd:153
 msgid "Ocean"
 msgstr ""
 
@@ -908,7 +908,7 @@ msgid "Nothing to fish here yet."
 msgstr ""
 
 #: scripts/play_map.gd:187
-#: scripts/world_map.gd:134
+#: scripts/world_map.gd:140
 #, c-format
 msgid "Water: %s"
 msgstr ""
@@ -971,54 +971,59 @@ msgstr ""
 msgid "Loan shark: loans, Nari Gel"
 msgstr ""
 
-#: scripts/play_map.gd:263
+#: scripts/play_map.gd:262
+#: scripts/world_map.gd:112
+msgid "Too dangerous for Sinoi. He'll never go there."
+msgstr ""
+
+#: scripts/play_map.gd:266
 msgid "No way there from here."
 msgstr ""
 
-#: scripts/play_map.gd:268
-#: scripts/world_map.gd:122
+#: scripts/play_map.gd:271
+#: scripts/world_map.gd:128
 #, c-format
 msgid "%d circle"
 msgid_plural "%d circles"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/play_map.gd:272
-#: scripts/world_map.gd:141
+#: scripts/play_map.gd:275
+#: scripts/world_map.gd:147
 #, c-format
 msgid "Fishing: %s"
 msgstr ""
 
-#: scripts/play_map.gd:272
+#: scripts/play_map.gd:275
 msgid "Nothing to fish there yet."
 msgstr ""
 
-#: scripts/play_map.gd:277
-#: scripts/world_map.gd:127
+#: scripts/play_map.gd:280
+#: scripts/world_map.gd:133
 #, c-format
 msgid "Travel: %s"
 msgstr ""
 
-#: scripts/play_map.gd:279
-#: scripts/world_map.gd:129
+#: scripts/play_map.gd:282
+#: scripts/world_map.gd:135
 #, c-format
 msgid "Need %s (you have %s)"
 msgstr ""
 
-#: scripts/play_map.gd:308
+#: scripts/play_map.gd:311
 msgid "Sinoi is out of energy. Sleep first."
 msgstr ""
 
-#: scripts/play_map.gd:314
+#: scripts/play_map.gd:317
 #, c-format
 msgid "A trip costs %s; you have %s."
 msgstr ""
 
-#: scripts/play_map.gd:316
+#: scripts/play_map.gd:319
 msgid "Short on pearls? The Forway embassy lends."
 msgstr ""
 
-#: scripts/play_map.gd:355
+#: scripts/play_map.gd:358
 #, c-format
 msgid "Day %d · %s"
 msgstr ""
@@ -1425,14 +1430,15 @@ msgid "You are here"
 msgstr ""
 
 #: scripts/world_map.gd:113
-msgid "No road or sea lane leads there."
-msgstr ""
-
-#: scripts/world_map.gd:114
+#: scripts/world_map.gd:120
 msgid "Can't go there"
 msgstr ""
 
-#: scripts/world_map.gd:141
+#: scripts/world_map.gd:119
+msgid "No road or sea lane leads there."
+msgstr ""
+
+#: scripts/world_map.gd:147
 msgid "No fishing spot here yet"
 msgstr ""
 
