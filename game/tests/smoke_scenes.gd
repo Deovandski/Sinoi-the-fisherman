@@ -31,7 +31,7 @@ func _ready() -> void:
 		get_tree().current_scene = n
 		for i in FRAMES:
 			await get_tree().process_frame
-		# Flick to scroll (issue #157): nothing plain inside a list may stop the touch.
+		# Flick to scroll (issue #156): nothing plain inside a list may stop the touch.
 		if is_instance_valid(n):
 			for sc in n.find_children("*", "ScrollContainer", true, false):
 				for c in sc.find_children("*", "Control", true, false):
