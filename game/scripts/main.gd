@@ -170,7 +170,8 @@ func _show_status(text: String) -> void:
 	_status.text = text
 
 
-## Play: the world map for now; the intro and the place's pop-up come next
-## (issues #57, #58).
+## Play: the webcomic intro the first time, then the world map (the place's
+## pop-up comes with issue #58).
 func _on_play() -> void:
-	get_tree().change_scene_to_file("res://scenes/world_map.tscn")
+	var seen := bool(SaveManager.data.get("play", {}).get("intro_seen", false))
+	get_tree().change_scene_to_file("res://scenes/world_map.tscn" if seen else "res://scenes/intro.tscn")

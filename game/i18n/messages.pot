@@ -35,49 +35,49 @@ msgid_plural "%d frames"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/autoload/save_manager.gd:78
+#: scripts/autoload/save_manager.gd:82
 msgid "That file is too big to be a save."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:81
-#: scripts/autoload/save_manager.gd:84
+#: scripts/autoload/save_manager.gd:85
+#: scripts/autoload/save_manager.gd:88
 msgid "That file isn't valid save data (not JSON)."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:86
+#: scripts/autoload/save_manager.gd:90
 msgid "That JSON isn't a Sinoi the Fisherman save."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:89
+#: scripts/autoload/save_manager.gd:93
 msgid "That save has no version number."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:91
+#: scripts/autoload/save_manager.gd:95
 msgid "That save comes from a newer version of the game. Update the game first."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:175
+#: scripts/autoload/save_manager.gd:179
 #, c-format
 msgid "Save downloaded as %s."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:186
+#: scripts/autoload/save_manager.gd:190
 msgid "Export cancelled."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:194
+#: scripts/autoload/save_manager.gd:198
 msgid "Save exported."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:199
+#: scripts/autoload/save_manager.gd:203
 msgid "Save copied to the clipboard. Paste it into a .json file to keep it."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:220
+#: scripts/autoload/save_manager.gd:224
 msgid "Import cancelled."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:224
+#: scripts/autoload/save_manager.gd:228
 msgid "Couldn't open that file. Try copying the save text and using Paste save."
 msgstr ""
 
@@ -181,27 +181,31 @@ msgstr ""
 msgid "Assets: all the art"
 msgstr ""
 
-#: scripts/debug_menu.gd:52
+#: scripts/debug_menu.gd:51
+msgid "Intro (webcomic)"
+msgstr ""
+
+#: scripts/debug_menu.gd:53
 msgid "Save"
 msgstr ""
 
-#: scripts/debug_menu.gd:54
+#: scripts/debug_menu.gd:55
 msgid "Export save"
 msgstr ""
 
-#: scripts/debug_menu.gd:55
+#: scripts/debug_menu.gd:56
 msgid "Import save"
 msgstr ""
 
-#: scripts/debug_menu.gd:57
+#: scripts/debug_menu.gd:58
 msgid "Reset save"
 msgstr ""
 
-#: scripts/debug_menu.gd:59
+#: scripts/debug_menu.gd:60
 msgid "Paste save"
 msgstr ""
 
-#: scripts/debug_menu.gd:103
+#: scripts/debug_menu.gd:104
 msgid "Save reset."
 msgstr ""
 
@@ -438,6 +442,30 @@ msgstr ""
 #: scripts/fish_test.gd:194
 #, c-format
 msgid "Won %d Lost %d Streak %d Lv %.1f"
+msgstr ""
+
+#: scripts/intro.gd:35
+msgid "Skip"
+msgstr ""
+
+#: scripts/intro.gd:117
+msgid "z"
+msgstr ""
+
+#: scripts/intro.gd:117
+msgid "Z"
+msgstr ""
+
+#: scripts/intro.gd:120
+msgid "*yawn*"
+msgstr ""
+
+#: scripts/intro.gd:123
+msgid "*chew*"
+msgstr ""
+
+#: scripts/intro.gd:126
+msgid "Time to fish."
 msgstr ""
 
 #: scripts/journal_screen.gd:68

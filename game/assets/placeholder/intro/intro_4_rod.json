@@ -1,0 +1,97 @@
+{
+ "frames": [
+  {
+   "filename": "intro_4_rod 0.aseprite",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 96
+   },
+   "duration": 600
+  },
+  {
+   "filename": "intro_4_rod 1.aseprite",
+   "frame": {
+    "x": 176,
+    "y": 0,
+    "w": 176,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 96
+   },
+   "duration": 500
+  },
+  {
+   "filename": "intro_4_rod 2.aseprite",
+   "frame": {
+    "x": 352,
+    "y": 0,
+    "w": 176,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 96
+   },
+   "duration": 500
+  }
+ ],
+ "meta": {
+  "app": "tools/mock_art.py (placeholder; replace with the Aseprite export)",
+  "version": "1",
+  "image": "intro_4_rod.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 528,
+   "h": 96
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "rod",
+    "from": 0,
+    "to": 2,
+    "direction": "forward"
+   }
+  ],
+  "layers": [
+   {
+    "name": "intro_4_rod",
+    "opacity": 255,
+    "blendMode": "normal"
+   }
+  ],
+  "slices": []
+ }
+}
