@@ -44,7 +44,8 @@ func _ready() -> void:
 	_scene.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_scene.scene_top = STAGE_TOP
 	_scene.switchable = false
-	_scene.energy_max = Skills.max_energy(_save)
+	# An inn can wake him with more than full (issue #126).
+	_scene.energy_max = maxi(Skills.max_energy(_save), int(_save.play.get("energy", 0)))
 	add_child(_scene)
 	_stage = FightStage.new()
 	_stage.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -204,7 +205,7 @@ func _on_caught() -> void:
 	_save.catches.append(entry)
 	Journal.record(_save.journal, entry)
 	# XP: one a fish, double for a Hash fish (issue #82).
-	var xp := Skills.xp_for(fish)
+	var xp := Skills.xp_for(fish, _save)
 	var levels := Skills.add_xp(_save, xp)
 	SaveManager.save_local()
 	_stage.play_sound("catch")
@@ -288,15 +289,15 @@ func _can_sell() -> bool:
 	return not _bag.pieces.is_empty() and Market.has_market(str(_save.get("location", "")))
 
 
-## The market (it ends with Sleep), or straight to sleep with nothing to sell.
+## The market (it ends with Sleep), or straight to bed with nothing to sell.
 func _sleep() -> void:
 	if _can_sell():
 		Market.after_trip = true
 		get_tree().change_scene_to_file("res://scenes/market.tscn")
 		return
-	var result := Trip.sleep(_save)
+	# Home or an inn (issue #126).
 	SaveManager.save_local()
-	get_tree().change_scene_to_file(Trip.scene_after_sleep(result))
+	InnScreen.go_to_bed(self)
 
 
 ## Back (BackNav, issue #108): does nothing while a fish is on the line, so a

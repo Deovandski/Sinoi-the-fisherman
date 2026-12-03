@@ -1,0 +1,143 @@
+class_name Inn
+extends RefCounted
+## Inns (issue #126; Deovandski, 2026-12-03). Sinoi sleeps free at home (his
+## house in Sanbi) and wakes with full energy. Anywhere else he pays for an
+## inn: the pearl, amethyst, aquamarine or sapphire inn (the ball scale), each
+## a bed and a meal. Better inns wake him with more energy (even above full)
+## and give a buff for his next trips: more XP per fish, a sense for more
+## fish, better prices. The buff lasts until his energy runs out; then he has
+## to sleep again. If he can't pay, he can sleep outside for a little energy.
+## Rules work on the save dictionary (save.play.buff: the tier id, or "").
+##
+##   Inn.options(save)          # what he can do tonight where he is
+##   Inn.stay(save, "amethyst") # pays, sleeps; returns Trip.sleep's outcome or "poor"
+##   Inn.xp_bonus(save)         # the buff's numbers, 0 without one
+
+const DATA := "res://data/inns.json"
+const HOME := "home"
+const ROUGH := "rough"
+
+static var _config: Dictionary
+
+
+static func config() -> Dictionary:
+	if _config.is_empty():
+		var file := FileAccess.open(DATA, FileAccess.READ)
+		var parsed: Variant = JSON.parse_string(file.get_as_text()) if file != null else null
+		_config = parsed if typeof(parsed) == TYPE_DICTIONARY else {}
+	return _config
+
+
+static func home() -> String:
+	return str(config().get("home", "Sanbi"))
+
+
+static func at_home(save: Dictionary) -> bool:
+	return str(save.get("location", home())) == home()
+
+
+static func tier(id: String) -> Dictionary:
+	for t in config().get("tiers", []):
+		if str(t.id) == id:
+			return t
+	return {}
+
+
+## The inns at a place, cheapest first.
+static func tiers_at(place: String) -> Array:
+	var all: Array = config().get("tiers", [])
+	if (config().get("only_pearl", []) as Array).has(place):
+		return all.slice(0, 1)
+	return all
+
+
+static func price(id: String) -> int:
+	return int(tier(id).get("price", 0))
+
+
+## Tonight's choices where Sinoi is: ["home"] in Sanbi; elsewhere the inns
+## and sleeping rough.
+static func options(save: Dictionary) -> Array:
+	if at_home(save):
+		return [HOME]
+	var out := tiers_at(str(save.get("location", ""))).map(func(t): return str(t.id))
+	out.append(ROUGH)
+	return out
+
+
+static func can_afford(save: Dictionary, id: String) -> bool:
+	return int(save.get("pearls", 0)) >= price(id)
+
+
+## The energy he wakes with after `id` (home, rough or an inn), with his full
+## energy `full` (after the night: grief counts) and `before` the bars he had.
+static func wake_energy(id: String, full: int, before: int) -> int:
+	var kept := mini(before, full)
+	match id:
+		HOME:
+			return full
+		ROUGH:
+			return maxi(ceili(full * float(config().get("rough", {}).get("energy", 0.3))), kept)
+	var t := tier(id)
+	var share := float(t.get("energy", 1.0))
+	if share >= 1.0:
+		return full + int(t.get("extra", 0))
+	return maxi(ceili(full * share), kept)
+
+
+## Sleeps at home, rough or at an inn (paying for it). Returns "poor" if he
+## can't pay, "nowhere" if that isn't on offer here, else Trip.sleep's outcome
+## ("" for a quiet night).
+static func stay(save: Dictionary, id: String) -> String:
+	if not options(save).has(id):
+		return "nowhere"
+	if id != HOME and id != ROUGH:
+		if not can_afford(save, id):
+			return "poor"
+		save.pearls = int(save.pearls) - price(id)
+	var before := int(save.play.get("energy", 0))
+	var outcome := Trip.sleep(save)
+	save.play.buff = id if not tier(id).get("buff", {}).is_empty() else ""
+	if not bool(save.play.get("game_over", false)):
+		save.play.energy = wake_energy(id, Skills.max_energy(save), before)
+	return outcome
+
+
+# --- The buff ------------------------------------------------------------------------
+
+static func buff(save: Dictionary) -> Dictionary:
+	var id := str(save.get("play", {}).get("buff", ""))
+	return tier(id).get("buff", {}) if id != "" else {}
+
+
+static func buff_name(save: Dictionary) -> String:
+	return str(buff(save).get("name", ""))
+
+
+static func xp_bonus(save: Dictionary) -> int:
+	return int(buff(save).get("xp", 0))
+
+
+static func sense_bonus(save: Dictionary) -> int:
+	return int(buff(save).get("sense", 0))
+
+
+static func market_bonus(save: Dictionary) -> float:
+	return float(buff(save).get("market", 0.0))
+
+
+## The buff ends when his energy runs out (Trip.spend_energy).
+static func clear_buff(save: Dictionary) -> void:
+	save.play.buff = ""
+
+
+## The buff in a few words: "+1 XP a fish, +1 fish sense".
+static func describe_buff(b: Dictionary) -> String:
+	var parts: Array[String] = []
+	if int(b.get("xp", 0)) > 0:
+		parts.append(TranslationServer.translate("+%d XP a fish") % int(b.xp))
+	if int(b.get("sense", 0)) > 0:
+		parts.append(TranslationServer.translate("+%d fish sense") % int(b.sense))
+	if float(b.get("market", 0.0)) > 0.0:
+		parts.append(TranslationServer.translate("+%d%% market prices") % roundi(float(b.market) * 100.0))
+	return ", ".join(parts)

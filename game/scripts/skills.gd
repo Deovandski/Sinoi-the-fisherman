@@ -40,10 +40,12 @@ static func xp_to_next(level: int) -> int:
 	return int(levels[level - 1]) if level - 1 < levels.size() else int(config().get("cap", 35))
 
 
-## XP for catching this fish: double for a Hash fish.
-static func xp_for(fish: Dictionary) -> int:
+## XP for catching this fish: double for a Hash fish, plus an inn's buff
+## (issue #126) when the save is given.
+static func xp_for(fish: Dictionary, save := {}) -> int:
 	var xp := int(config().get("xp_per_fish", 1))
-	return xp * int(config().get("hash_multiplier", 2)) if fish.has("hash_of") else xp
+	xp = xp * int(config().get("hash_multiplier", 2)) if fish.has("hash_of") else xp
+	return xp + (Inn.xp_bonus(save) if not save.is_empty() else 0)
 
 
 ## Adds XP; returns how many levels were gained (each gives skill points).
@@ -89,7 +91,7 @@ static func max_energy(save: Dictionary) -> int:
 
 ## Market prices are multiplied by this (Bartering).
 static func market_bonus(save: Dictionary) -> float:
-	return 1.0 + level(save, "barter") * float(config().get("skills", {}).get("barter", {}).get("market", 0.05))
+	return 1.0 + level(save, "barter") * float(config().get("skills", {}).get("barter", {}).get("market", 0.05)) + Inn.market_bonus(save)
 
 
 ## A loan's daily rate after Bartering (never below the floor).
@@ -101,7 +103,7 @@ static func loan_rate(save: Dictionary, base_rate: float) -> float:
 ## Fish Sinoi has a sense for: one more per Fish sense point, in order.
 static func sensed(save: Dictionary) -> Array:
 	var order: Array = config().get("skills", {}).get("sense", {}).get("order", [])
-	return order.slice(0, mini(level(save, "sense"), order.size()))
+	return order.slice(0, mini(level(save, "sense") + Inn.sense_bonus(save), order.size()))
 
 
 ## Sensed fish that bite at `place` in `kind` water (any kind if ""), by time:

@@ -195,12 +195,10 @@ func _on_sell() -> void:
 	_build_rows()
 
 
+## Home or an inn (issue #126).
 func _on_sleep() -> void:
-	Sound.play("sleep")
-	var result := Trip.sleep(_save)
 	SaveManager.save_local()
-	Market.after_trip = false
-	get_tree().change_scene_to_file(Trip.scene_after_sleep(result))
+	InnScreen.go_to_bed(self)
 
 
 func _to_map() -> void:
