@@ -1,5 +1,6 @@
 extends FightMode
-## Leap Run: Hold (issue #168, then Deo's playtest in #177; chapter 11): a
+## Leap Run (issue #168, then Deo's playtest in #177; chapter 11; it was
+## "Leap Run: Hold", and its id is still leap_hold): a
 ## wave of current flows in from the right and the hooked fish has to ride
 ## it. Hold anywhere to swim up, let go to sink: keep the fish inside the
 ## wave. It's Wave Trail turned round: there the finger follows the wave,
