@@ -9,8 +9,15 @@ var _failures := 0
 
 func _init() -> void:
 	var save: Dictionary = SaveManagerScript.default_data()
-	_check(int(save.pearls) == 30 and Trip.fee() == 5 and Trip.max_energy() == 10, "a new game: 30 pearls, trips cost 5, 10 energy")
+	_check(int(save.pearls) == 25 and Trip.fee() == 5 and Trip.max_energy() == 10, "a new game: 25 pearls, trips cost 5, 10 energy")
 	_check(int(save.play.energy) == 10 and int(save.play.day) == 1 and (save.play.trip as Dictionary).is_empty(), "a new game starts rested on day 1, not on a trip")
+
+	# Play starts the game with 25 pearls, whatever the test screens added.
+	var fresh: Dictionary = SaveManagerScript.default_data()
+	fresh.pearls = 400
+	fresh.play.day = 9
+	Trip.begin_game(fresh)
+	_check(int(fresh.pearls) == 25 and int(fresh.play.day) == 1 and fresh.location == "Sanbi", "Play starts the game with 25 pearls at Sanbi on day 1")
 
 	# Which fish bite where, and when.
 	var shore_day := _ids(Trip.pool("shore", false))
@@ -39,7 +46,7 @@ func _init() -> void:
 	# Setting out.
 	var spot := {"kind": "shore", "spot": "sanbi_docks"}
 	var r := Trip.start(save, "Sanbi", spot, true)
-	_check(r.ok and int(save.pearls) == 25 and Trip.active(save) and save.play.trip.night == true, "setting out pays 5 pearls and records the trip")
+	_check(r.ok and int(save.pearls) == 20 and Trip.active(save) and save.play.trip.night == true, "setting out pays 5 pearls and records the trip")
 	for i in 9:
 		Trip.spend_energy(save)
 	_check(Trip.spend_energy(save) == 0 and Trip.spend_energy(save) == 0, "ten bites use up the energy, and it stops at 0")

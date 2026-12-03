@@ -192,3 +192,4 @@ Status: **Kept** (in the design), **Cut** (rejected), **Testing** (prototype exi
 | 2026-12-02 | Fihi fight: Wake Trail, Tap Tempo (its shocks), Reel Spin, all hard | Claude (#70) | Testing | It swims like an eel, shocks in bursts, and is huge *(inferred)* | [06 fish fights](06-fish-fights.md) |
 | 2026-12-02 | Fish can be tied to places ('places') and be rarer ('bite') | Claude (#70) | Done | The Fihi lives only in Lukewarm Lake and shouldn't bite every time *(inferred)* | [10 main loop](10-main-loop.md) |
 | 2026-12-02 | Bahyum has nowhere to fish; Sinoi fishes from Tolerideme | Deo (#70) | Decided | Bahyum has no lakes | [09 world map](09-world-map.md) |
+| 2026-12-02 | Start with 25 pearls (was 30), set when Play starts the game | Deo (#72) | Decided | Deo's call; set at Play so pearls won in the Debug fish test don't carry into the game *(the second part inferred)* | [10 main loop](10-main-loop.md) |

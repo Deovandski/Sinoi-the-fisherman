@@ -18,7 +18,7 @@ His answers the same day:
 
 - One bar per fish hooked, caught or lost.
 - At the end of a trip, sell the backpack at the place's market, then Sinoi sleeps and the energy refills. "Different markets want different types of fish": each fish has a base price per region, and the price varies from it daily ([#60](https://github.com/Deovandski/Sinoi-the-fisherman/issues/60)).
-- A new game starts with 30 pearls; each trip costs 5 pearls.
+- A new game starts with 30 pearls; each trip costs 5 pearls. Later that evening: **25 pearls**, given when the player presses Play ([#72](https://github.com/Deovandski/Sinoi-the-fisherman/issues/72)).
 
 ## The intro (built, #57)
 
@@ -58,7 +58,7 @@ Play ─► intro (first time) ─► map, at Sinoi's place
 - **Trip.** Pick a spot at the place Sinoi is in and Day or Night, pay 5 pearls, fish. Every fish hooked uses one of 10 energy bars, whether it's caught or gets away. A catch goes into the backpack, where the player packs it (Dredge-style, [chapter 08](08-backpack.md)) or throws it back. When the bars are gone, the trip ends.
 - **Market.** The backpack is sold at the place's market, or kept for a better one. Prices differ by place and change every game day (below).
 - **Sleep.** Sinoi sleeps, the energy refills to 10, and a new game day starts. The clock moves only by playing (CLAUDE.md, hard rules); no real-time waiting.
-- **Money.** Start 30 pearls, a trip 5, travel 5 a circle ([chapter 09](09-world-map.md)). Running out leads to loans and the loan sharks ([#49](https://github.com/Deovandski/Sinoi-the-fisherman/issues/49)).
+- **Money.** Start 25 pearls, a trip 5, travel 5 a circle ([chapter 09](09-world-map.md)). Running out leads to loans and the loan sharks ([#49](https://github.com/Deovandski/Sinoi-the-fisherman/issues/49)).
 - **No freshness.** Fish don't spoil (Deovandski, 2026-12-02): packing the backpack is enough to manage.
 
 ## Day or night
