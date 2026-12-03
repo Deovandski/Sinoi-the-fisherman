@@ -129,6 +129,8 @@ func _build_popup() -> void:
 		_build_here(place)
 	else:
 		_build_away(place)
+	if Market.wants_hash(_selected):
+		_box.add_child(_small(tr("Its market buys Hash fish, and pays extra.")))
 	_build_sense()
 	_popup.visible = true
 	_popup.reset_size()
