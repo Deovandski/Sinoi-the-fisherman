@@ -1,0 +1,119 @@
+{
+ "frames": [
+  {
+   "filename": "intro_2_wake 0.aseprite",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 86,
+    "h": 90
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 86,
+    "h": 90
+   },
+   "sourceSize": {
+    "w": 86,
+    "h": 90
+   },
+   "duration": 350
+  },
+  {
+   "filename": "intro_2_wake 1.aseprite",
+   "frame": {
+    "x": 86,
+    "y": 0,
+    "w": 86,
+    "h": 90
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 86,
+    "h": 90
+   },
+   "sourceSize": {
+    "w": 86,
+    "h": 90
+   },
+   "duration": 500
+  },
+  {
+   "filename": "intro_2_wake 2.aseprite",
+   "frame": {
+    "x": 172,
+    "y": 0,
+    "w": 86,
+    "h": 90
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 86,
+    "h": 90
+   },
+   "sourceSize": {
+    "w": 86,
+    "h": 90
+   },
+   "duration": 300
+  },
+  {
+   "filename": "intro_2_wake 3.aseprite",
+   "frame": {
+    "x": 258,
+    "y": 0,
+    "w": 86,
+    "h": 90
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 86,
+    "h": 90
+   },
+   "sourceSize": {
+    "w": 86,
+    "h": 90
+   },
+   "duration": 900
+  }
+ ],
+ "meta": {
+  "app": "tools/mock_art.py (placeholder; replace with the Aseprite export)",
+  "version": "1",
+  "image": "intro_2_wake.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 344,
+   "h": 90
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "wake",
+    "from": 0,
+    "to": 3,
+    "direction": "forward"
+   }
+  ],
+  "layers": [
+   {
+    "name": "intro_2_wake",
+    "opacity": 255,
+    "blendMode": "normal"
+   }
+  ],
+  "slices": []
+ }
+}

@@ -791,6 +791,300 @@ def build_spots():
     return built
 
 
+# --- Intro (webcomic) -----------------------------------------------------------------------------
+# Four panels (issue #57): the morning Sinoi goes fishing. Wide panels are
+# 176 x 96, the two small ones in the middle row 86 x 90; each is an
+# Aseprite sheet with one short looping tag. No words in the art: the game
+# writes "Zzz" and the rest over the panels, so they can be translated.
+
+INTRO_WIDE = (176, 96)
+INTRO_SMALL = (86, 90)
+
+
+def vgrad(img, x0, y0, x1, y1, colors):
+    """bands() inside a box."""
+    n = len(colors) - 1
+    span = max(y1 - y0, 1)
+    for y in range(int(y0), int(y1) + 1):
+        t = (y - y0) / span * n
+        i = min(int(t), n - 1)
+        dither(img, x0, y, x1, y, colors[i], colors[i + 1], t - i)
+
+
+def planks(img, x0, y0, x1, y1, base, seam, every=12):
+    rect(img, x0, y0, x1, y1, base)
+    for x in range(x0 + every // 2, x1, every):
+        line(img, x, y0, x, y1, seam)
+
+
+def panel_sleep(breath):
+    """1: night, Sinoi asleep on his back, snoring."""
+    w, h = INTRO_WIDE
+    img = new(w, h)
+    planks(img, 0, 0, w - 1, 83, "navy_dk", "ink", 14)
+    rect(img, 0, 84, w - 1, h - 1, "plum_dk")
+    line(img, 0, 84, w - 1, 84, "ink")
+    # The window: night sky, a crescent moon, stars.
+    rect(img, 112, 8, 152, 40, "wood_dk")
+    rect(img, 114, 10, 150, 38, "navy")
+    for sx, sy in ((118, 14), (127, 30), (144, 33), (121, 24), (135, 13)):
+        put(img, sx, sy, "white")
+    disc(img, 142, 20, 5, "sand")
+    disc(img, 144, 18, 4, "navy")
+    line(img, 132, 10, 132, 38, "wood_dk")
+    line(img, 114, 24, 150, 24, "wood_dk")
+    # Moonlight on the floor.
+    poly(img, [(104, 95), (124, 84), (150, 84), (140, 95)], "purple")
+    # The bed.
+    rect(img, 8, 44, 13, 86, "wood")               # headboard
+    rect(img, 8, 44, 13, 45, "tan")
+    rect(img, 136, 58, 141, 86, "wood")            # footboard
+    rect(img, 136, 58, 141, 59, "tan")
+    rect(img, 14, 66, 135, 76, "wood_dk")          # frame
+    rect(img, 14, 62, 135, 66, "grey_lt")          # sheet
+    # Pillow.
+    ellipse(img, 26, 58, 12, 5, "sand")
+    ellipse(img, 26, 60, 11, 3, "tan")
+    # The blanket over him, rising and falling.
+    top = 50 - breath
+    poly(img, [(40, 64), (44, 56), (60, top + 2), (90, top), (118, top + 3), (134, 58), (134, 70), (40, 70)], "blue_dk")
+    for y in range(top, 71):
+        for x in range(40, 135):
+            if img.getpixel((x, y))[:3] == RGB["blue_dk"][:3] and y % 2 == 1 and (x + (y // 2)) % 2 == 0:
+                put(img, x, y, "blue")
+    line(img, 44, 56, 60, top + 2, "grey_lt")      # turned-down sheet edge
+    # His head on the pillow: lying on his back, nose up, chin to the right.
+    ellipse(img, 30, 53, 8, 6, "skin_lt")
+    ellipse(img, 30, 57, 7, 2, "skin")
+    rect(img, 21, 50, 25, 57, "grey_lt")           # hair on the pillow
+    put(img, 24, 48, "grey_lt")
+    put(img, 22, 49, "grey_lt")
+    rect(img, 31, 45, 32, 47, "skin_lt")           # nose
+    put(img, 33, 46, "skin")
+    line(img, 27, 49, 29, 49, "ink")               # closed eye
+    line(img, 26, 48, 29, 47, "grey")              # brow
+    if breath:
+        rect(img, 35, 48, 36, 50, "ink")           # snoring, mouth open
+    else:
+        rect(img, 35, 49, 36, 49, "ink")
+    dither(img, 33, 52, 38, 55, "skin_lt", "grey", 0.25)  # stubble
+    # The nightstand and his cup of Steen sticks.
+    rect(img, 148, 64, 168, 84, "wood")
+    rect(img, 148, 64, 168, 65, "tan")
+    rect(img, 150, 72, 166, 73, "wood_dk")
+    put(img, 158, 69, "gold")
+    rect(img, 154, 56, 159, 63, "grey")
+    rect(img, 155, 57, 158, 62, "grey_dk")
+    for k, (dx, top_y) in enumerate(((0, 50), (2, 52), (4, 51))):
+        line(img, 155 + dx, 56, 154 + dx + k, top_y, "wood")
+    return img
+
+
+def panel_wake(stage):
+    """2: morning, sitting up and stretching (stage 0 half, 1 yawn, 2 awake)."""
+    w, h = INTRO_SMALL
+    img = new(w, h)
+    planks(img, 0, 0, w - 1, h - 1, "wood_dk", "plum_dk", 12)
+    # Sunrise through the window.
+    rect(img, 4, 6, 34, 34, "wood")
+    vgrad(img, 6, 8, 32, 32, ["blue", "pink_lt", "orange", "gold"])
+    disc(img, 19, 32, 5, "yellow")
+    rect(img, 6, 33, 32, 34, "wood")
+    line(img, 19, 8, 19, 32, "wood")
+    # Light falling across the wall.
+    for y in range(36, 60):
+        for x in range(10 + (y - 36) // 2, 30 + (y - 36) // 2):
+            if (x + y) % 3 == 0:
+                put(img, x, y, "wood")
+    # Bed and blanket (his legs under it).
+    rect(img, 0, 66, w - 1, 89, "wood_dk")
+    rect(img, 0, 62, w - 1, 70, "blue_dk")
+    for y in range(62, 71):
+        for x in range(0, w):
+            if y % 2 == 1 and (x + y // 2) % 2 == 0:
+                put(img, x, y, "blue")
+    body = new(w, h)
+    # Arms, behind the head first.
+    sh_l, sh_r = (41, 47), (59, 47)
+    hands = {0: ((36, 36), (64, 36)), 1: ((33, 20), (67, 20)), 2: ((34, 22), (66, 22))}[stage]
+    for (sx, sy), (hx, hy) in ((sh_l, hands[0]), (sh_r, hands[1])):
+        for d in (-1, 0, 1):
+            line(body, sx + d, sy, hx + d, hy, "skin_lt")
+        rect(body, hx - 1, hy - 2, hx + 1, hy, "skin_lt")
+    # Torso: the fish-scale overalls over a sleep shirt.
+    rect(body, 40, 45, 60, 64, "grey_lt")
+    rect(body, 42, 50, 58, 64, "blue_dk")
+    for y in range(51, 65, 2):
+        for x in range(42 + (y // 2) % 2, 59, 2):
+            put(body, x, y, "blue")
+    rect(body, 43, 45, 44, 50, "blue_dk")          # straps
+    rect(body, 56, 45, 57, 50, "blue_dk")
+    put(body, 44, 50, "pink")
+    put(body, 56, 50, "pink")
+    # Head, front view, bed hair sticking up.
+    rect(body, 47, 42, 53, 45, "skin")             # neck
+    ellipse(body, 50, 33, 8, 9, "skin_lt")
+    ellipse(body, 50, 39, 7, 3, "skin")
+    rect(body, 42, 29, 43, 36, "grey_lt")          # sides
+    rect(body, 57, 29, 58, 36, "grey_lt")
+    for x, y0 in ((43, 22), (46, 21), (55, 22), (57, 24)):  # tufts
+        line(body, x, y0, x + 1, y0 + 5, "grey_lt")
+    put(body, 41, 33, "skin")                       # ears
+    put(body, 59, 33, "skin")
+    rect(body, 49, 34, 51, 36, "skin")             # nose
+    if stage == 2:
+        rect(body, 46, 31, 47, 32, "ink")          # one eye open
+        line(body, 52, 32, 54, 32, "ink")
+        line(body, 47, 39, 53, 39, "wood_dk")       # a grumpy mouth
+    else:
+        line(body, 45, 32, 47, 32, "ink")
+        line(body, 52, 32, 54, 32, "ink")
+        if stage == 1:
+            ellipse(body, 50, 39, 2, 2, "ink")     # yawn
+            put(body, 50, 40, "red_dk")
+        else:
+            line(body, 49, 39, 51, 39, "wood_dk")
+    line(body, 44, 29, 47, 30, "grey")              # brows
+    line(body, 53, 30, 56, 29, "grey")
+    dither(body, 44, 37, 56, 41, "skin_lt", "grey", 0.2)
+    outline(body, "ink")
+    img.alpha_composite(body)
+    # The blanket edge over his lap.
+    rect(img, 30, 62, 70, 64, "blue_dk")
+    line(img, 30, 62, 70, 62, "grey_lt")
+    return img
+
+
+def panel_steen(stage):
+    """3: close-up, Steen goes in (stage 0 hand coming, 1 in, 2-3 chewing)."""
+    w, h = INTRO_SMALL
+    img = new(w, h)
+    vgrad(img, 0, 0, w - 1, h - 1, ["sand", "tan", "orange_dk"])
+    head = new(w, h)
+    # Shoulders and the overalls.
+    poly(head, [(6, 90), (12, 74), (34, 68), (62, 70), (76, 80), (80, 90)], "grey_lt")
+    poly(head, [(14, 90), (20, 78), (40, 76), (62, 78), (70, 90)], "blue_dk")
+    for y in range(79, 90, 2):
+        for x in range(18 + (y // 2) % 2, 68, 2):
+            if head.getpixel((x, y))[:3] == RGB["blue_dk"][:3]:
+                put(head, x, y, "blue")
+    rect(head, 30, 60, 46, 74, "skin")             # neck
+    # Head in profile, facing right.
+    ellipse(head, 38, 36, 20, 23, "skin_lt")
+    ellipse(head, 44, 54, 13, 7, "skin")           # jaw shade
+    poly(head, [(56, 28), (64, 40), (63, 43), (56, 44)], "skin_lt")  # nose
+    line(head, 57, 44, 63, 43, "skin")
+    # Hair: grey, receding, thick at the back.
+    ellipse(head, 26, 32, 10, 18, "grey_lt")
+    poly(head, [(20, 16), (34, 12), (44, 14), (38, 18), (28, 22)], "grey_lt")
+    for y in range(20, 48, 4):
+        line(head, 19, y, 27, y + 2, "grey")
+    # Ear.
+    ellipse(head, 33, 38, 4, 6, "skin")
+    ellipse(head, 33, 38, 2, 4, "skin_lt")
+    # Brow, eye (heavy lid), wrinkles.
+    rect(head, 46, 26, 55, 28, "grey")
+    rect(head, 50, 31, 52, 33, "ink")
+    line(head, 48, 30, 54, 30, "skin")
+    line(head, 53, 35, 56, 36, "skin")
+    line(head, 44, 22, 50, 21, "skin")
+    # Stubble and the mouth.
+    dither(head, 42, 46, 58, 58, "skin_lt", "grey", 0.22)
+    line(head, 52, 50, 58, 50, "wood_dk")
+    # The hand and the Steen stick.
+    if stage == 0:
+        stick = ((66, 70), (73, 60))
+        hand = (70, 72)
+    elif stage == 1:
+        stick = ((57, 50), (67, 52))
+        hand = (66, 56)
+    else:
+        stick = ((57, 50), (69, 46)) if stage == 2 else ((57, 50), (69, 53))
+        hand = None
+    line(head, stick[0][0], stick[0][1], stick[1][0], stick[1][1], "wood")
+    line(head, stick[0][0], stick[0][1] + 1, stick[1][0], stick[1][1] + 1, "wood_dk")
+    if hand:
+        ellipse(head, hand[0], hand[1], 5, 4, "skin_lt")
+        for k in range(3):
+            line(head, hand[0] - 4 + k * 3, hand[1] - 3, hand[0] - 3 + k * 3, hand[1] - 5, "skin_lt")
+        line(head, hand[0] - 5, hand[1] + 4, hand[0] + 2, h - 1, "skin_lt")   # wrist
+        line(head, hand[0] - 4, hand[1] + 4, hand[0] + 3, h - 1, "skin_lt")
+    outline(head, "ink")
+    img.alpha_composite(head)
+    return img
+
+
+def panel_rod(stage):
+    """4: at the open door, grabbing the rod off the rack (0 reach, 1-2 got it)."""
+    w, h = INTRO_WIDE
+    img = new(w, h)
+    planks(img, 0, 0, w - 1, 85, "wood", "wood_dk", 12)
+    rect(img, 0, 86, w - 1, h - 1, "wood_dk")
+    line(img, 0, 86, w - 1, 86, "plum_dk")
+    # The open door: morning sea and the dock outside.
+    rect(img, 116, 14, 162, 86, "wood_dk")
+    vgrad(img, 119, 17, 159, 46, ["blue", "cyan", "sand"])
+    for y in range(47, 70):
+        for x in range(119, 160):
+            put(img, x, y, "blue" if y < 58 else "blue_dk")
+    for sx, sy in ((124, 52), (140, 50), (151, 56), (131, 62), (146, 65)):
+        line(img, sx, sy, sx + 3, sy, "cyan")
+    poly(img, [(126, 86), (134, 68), (146, 68), (156, 86)], "wood")
+    for y in range(70, 86, 4):
+        line(img, 126 + (86 - y) // 3, y, 156 - (86 - y) // 3, y, "wood_dk")
+    # Sunlight on the floor.
+    poly(img, [(110, 95), (118, 87), (160, 87), (174, 95)], "tan")
+    # Things on the wall: a net, a hat on a peg, the rod rack.
+    for x in range(8, 30, 3):
+        line(img, x, 18, x + 6, 40, "grey")
+    for y in range(20, 40, 4):
+        line(img, 8, y, 32, y, "grey")
+    rect(img, 6, 16, 34, 17, "wood_dk")
+    rect(img, 92, 44, 94, 46, "wood_dk")           # rack pegs
+    rect(img, 108, 44, 110, 46, "wood_dk")
+    if stage == 0:
+        line(img, 72, 45, 112, 43, "wood_dk")      # the rod on its rack
+        line(img, 72, 45, 78, 45, "tan")
+        put(img, 112, 43, "sand")
+    # Creel (fish basket) by the door.
+    rect(img, 96, 74, 110, 86, "orange_dk")
+    for y in range(76, 86, 3):
+        line(img, 96, y, 110, y, "wood")
+    rect(img, 95, 72, 111, 73, "wood")
+    # Sinoi, from the game's sprite, at 1x.
+    x0, y0 = 42, 86 - 46
+    if stage == 0:
+        body, _, _ = draw_sinoi(pose(grip=(22, 32), angle=40, front=(32, 6)))
+        img.alpha_composite(body, (x0, y0))
+    else:
+        p = pose(grip=(24, 30), angle=78, chew=stage == 2)
+        body, _, _ = draw_sinoi(p)
+        rod, _ = draw_rod(p)
+        img.alpha_composite(body, (x0, y0))
+        img.alpha_composite(rod, (x0, y0))
+    return img
+
+
+def build_intro():
+    out = os.path.join(OUT, "intro")
+    panels = [
+        ("intro_1_sleep", "sleep", [panel_sleep(0), panel_sleep(1)], [700, 700]),
+        ("intro_2_wake", "wake", [panel_wake(0), panel_wake(1), panel_wake(1), panel_wake(2)], [350, 500, 300, 900]),
+        ("intro_3_steen", "steen", [panel_steen(0), panel_steen(1), panel_steen(2), panel_steen(3)], [450, 450, 350, 350]),
+        ("intro_4_rod", "rod", [panel_rod(0), panel_rod(1), panel_rod(2)], [600, 500, 500]),
+    ]
+    for name, tag, frames, ms in panels:
+        write_sheet(os.path.join(out, name + ".png"), [(tag, frames, ms)])
+    # The page as the game lays it out, for the illustrator.
+    page = new(180, 300, RGB["ink"])
+    spots_ = [(2, 2), (2, 102), (92, 102), (2, 196)]
+    for (name, tag, frames, ms), at in zip(panels, spots_):
+        f = frames[1] if len(frames) > 1 else frames[0]
+        page.alpha_composite(f, at)
+    save(scaled(page, 3), os.path.join(DOCS, "intro_page.png"))
+    return panels
+
+
 # --- Previews for the white paper ------------------------------------------------------------------
 
 def scaled(img, k):
@@ -987,6 +1281,7 @@ def main():
     fish = build_fish()
     boats = build_boats()
     spots = build_spots()
+    build_intro()
     if "--no-previews" not in sys.argv:
         build_previews(body_tags, rod_tags, tips, holds, fish, boats, spots)
     print("wrote mock art to %s and previews to %s" % (os.path.relpath(OUT, ROOT), os.path.relpath(DOCS, ROOT)))

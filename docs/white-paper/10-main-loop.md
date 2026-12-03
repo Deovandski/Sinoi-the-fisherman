@@ -20,6 +20,12 @@ His answers the same day:
 - At the end of a trip, sell the backpack at the place's market, then Sinoi sleeps and the energy refills. "Different markets want different types of fish": each fish has a base price per region, and the price varies from it daily ([#60](https://github.com/Deovandski/Sinoi-the-fisherman/issues/60)).
 - A new game starts with 30 pearls; each trip costs 5 pearls.
 
+## The intro (built, #57)
+
+Four panels come in one after another (tap for the next sooner, Skip to go straight on), then the world map. It plays on the first Play; Debug › Intro replays it.
+
+![The intro in the web build: panel 1 with the snores; panel 2 comes in; all four; then the world map.](img/2026-12-02-intro.png)
+
 ## The loop
 
 ```
