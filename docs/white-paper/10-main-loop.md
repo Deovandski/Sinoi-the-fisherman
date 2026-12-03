@@ -94,9 +94,9 @@ Deovandski (2026-12-02): to unlock some things, give **treasures** (found while 
 
 Sundeath, Gandew and Hifuna have no water to fish. They stay on the map and can be travelled to (the routes pass through them), but for now the trip only costs pearls. Something to do there comes later (errands, above).
 
-## Save (planned)
+## Save
 
-The loop adds a `play` section to the save: the game day, energy, whether the intro was seen, the trip in progress (spot, day or night) and the play backpack (kept apart from the Backpack test's). Each PR that adds a key bumps the version ([save format](../SAVE_FORMAT.md)).
+The `play` section of the save (versions 12 and 13, [save format](../SAVE_FORMAT.md)): whether the intro was seen, the game day, energy, the trip in progress (place, kind, spot, day or night) and the play backpack, kept apart from the Backpack test's, with each fish's catch data.
 
 ## Still open
 
