@@ -85,6 +85,15 @@ func _ready() -> void:
 	add_child(_slider)
 
 	_stats = UiParts.status_row(self, 32, _copy_results)
+	# The season: the backgrounds and the fight box's colours (issue #173).
+	var season := UiParts.season_button(Seasons.now(SaveManager.data), _set_season)
+	season.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	season.offset_left = -50
+	season.offset_right = -2
+	season.offset_top = 48
+	season.offset_bottom = 60
+	add_child(season)
+	_set_season(Seasons.now(SaveManager.data))
 	_dialog = CatchDialog.new()
 	add_child(_dialog)
 	_dialog.chosen.connect(_on_dialog_closed)
@@ -245,3 +254,9 @@ func _copy_results() -> void:
 		lines.append("(no modes played yet)")
 	ResultsText.copy(lines)
 	_stage.show_banner(tr("Results copied"))
+
+
+func _set_season(season: String) -> void:
+	_scene.season = season
+	_stage.season = season
+	_scene.set_spot(_scene.spot_id)

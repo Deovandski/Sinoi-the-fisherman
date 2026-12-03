@@ -11,6 +11,25 @@ static func small_button(label: String, action: Callable) -> Button:
 	return b
 
 
+## A small button that steps through the seasons (Debug screens, issue
+## #173): shows the season's icon and name, and calls `changed(season)`.
+static func season_button(start: String, changed: Callable) -> Button:
+	var b := Button.new()
+	b.add_theme_font_size_override("font_size", 7)
+	b.focus_mode = Control.FOCUS_NONE
+	var show := func(season: String) -> void:
+		b.set_meta("season", season)
+		b.text = Seasons.label(season)
+		b.icon = Seasons.icon(season)
+	show.call(start if start in Seasons.ALL else "summer")
+	b.pressed.connect(func() -> void:
+		var i := Seasons.ALL.find(str(b.get_meta("season")))
+		var next: String = Seasons.ALL[(i + 1) % Seasons.ALL.size()]
+		show.call(next)
+		changed.call(next))
+	return b
+
+
 ## A screen's back button ("< Home", "< Map", "< Back"). It's in the
 ## "back_button" group, so Android's back and the browser's back press it
 ## (BackNav, issue #108).

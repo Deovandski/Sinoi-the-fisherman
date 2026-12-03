@@ -16,6 +16,7 @@ func _initialize() -> void:
 	_test_speed()
 	_test_transition()
 	_test_intro()
+	_test_seasons()
 	if _failures == 0:
 		print("All fight box tests passed.")
 	quit(1 if _failures > 0 else 0)
@@ -117,6 +118,26 @@ func _test_intro() -> void:
 	waiting._process(0.2)
 	_check(not waiting.intro_showing() and FightStage.INTRO_TIME == 7.0, "after 7 s it starts by itself")
 	waiting.queue_free()
+
+
+## The box takes the season's colours (issue #173); summer is the plain look.
+func _test_seasons() -> void:
+	for season in Seasons.ALL:
+		_check(season == "summer" or not FightCatalog.season_look(season).is_empty(), "seasons: %s has a look in fight_modes.json" % season)
+	var stage := _stage()
+	_check(stage._view.material == null, "seasons: no season, no recolouring")
+	stage.season = "winter"
+	var m := stage._view.material as ShaderMaterial
+	_check(m != null and m.shader != null, "seasons: winter puts the season shader on the box")
+	if m != null:
+		var look := FightCatalog.season_look("winter")
+		_check(Color(m.get_shader_parameter("water_to")).is_equal_approx(Color(str(look.water))), "seasons: the box's water takes winter's colour")
+		_check(int(m.get_shader_parameter("keep_count")) == 5, "seasons: the signal colours are kept as they are")
+	stage.season = "summer"
+	_check(stage._view.material == null, "seasons: summer is the plain look")
+	stage.season = "fall"
+	_check(stage._view.material != null, "seasons: fall recolours it again")
+	stage.queue_free()
 
 
 func _check(ok: bool, what: String) -> void:

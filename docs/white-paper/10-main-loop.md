@@ -245,7 +245,8 @@ Deovandski (2026-12-03): "Because we are [now] implementing the calendar, we wil
 | Fihi | as usual | as usual | as usual | more (1.2) |
 
   Hash fish keep to the night and don't follow the seasons. The weather's odds change too (`weather.json` `seasons`): rainier springs, clearer and stormier summers, foggy falls, grey winters, and in winter most of the rain falls as **snow** (not on the islands, in Endlessfog or in the desert). Snow makes fights a little harder (+0.06), brings more Sanbi and Fihi, and keeps the Bagnazu away; flakes drift over the scene. A place's map pop-up says what the season does ("Winter: More Sanbi, Fihi. Fewer Karkoi, Bagnazu, Magatum.").
-- Code: `Seasons` (`scripts/map/seasons.gd`), `FishingScene.season`. Art: `bg_<spot>_<season>_<layer>` (`tools/mock_art.py`, `season_layers()`).
+- **The fight box follows the season too** (issue #173; Deovandski: "add season palette coloring to the minigames as well"). A shader on the box recolours every minigame: the box's water turns teal in spring, plum in fall and a cold grey-blue in winter; leafy greens go fresher in spring, orange in fall and grey in winter; winter fades the colours and fall warms them. Summer is the plain look. The fight's signal colours (good, bad, the target, touches) never change, so play reads the same all year. The numbers are in `fight_modes.json` (`box` › `seasons`). Debug › Fight box and Debug › Fish fights have a season button (top right of the scene) that switches the background and the box together; they start on the game's own season.
+- Code: `Seasons` (`scripts/map/seasons.gd`), `FishingScene.season`, `FightStage.season` (`shaders/season_box.gdshader`). Art: `bg_<spot>_<season>_<layer>` (`tools/mock_art.py`, `season_layers()`).
 
 ### White Roundies, a winter visitor (built, #161)
 

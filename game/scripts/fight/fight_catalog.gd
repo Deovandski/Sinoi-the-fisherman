@@ -37,6 +37,14 @@ static func speed() -> float:
 	return clampf(float(_box.get("speed", 1.0)), 0.25, 1.0)
 
 
+## How the fight box looks in `season` (issue #173): the "box" > "seasons"
+## numbers for the season shader; {} for summer, "" or an unknown season.
+static func season_look(season: String) -> Dictionary:
+	entries()
+	var look: Variant = _box.get("seasons", {}).get(season, {})
+	return look if typeof(look) == TYPE_DICTIONARY else {}
+
+
 ## The gap for one mode: its own "gap" if it has one, else the box's.
 static func gap(id: String) -> float:
 	var e := entry(id)
