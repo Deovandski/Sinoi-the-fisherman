@@ -18,14 +18,28 @@ extends Node
 const BASE := Vector2i(180, 320)
 
 
+var _fitted := Vector2i.ZERO
+
+
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	get_tree().root.size_changed.connect(fit)
 	fit()
 
 
+## Also checked every frame (issue #114): in the web app, when the window
+## shrinks for a moment and grows back (Android's back-swipe preview), Godot
+## says so for the shrink but not for the grow, and the game stayed small
+## with black borders until something else resized it.
+func _process(_delta: float) -> void:
+	if DisplayServer.window_get_size() != _fitted:
+		fit()
+
+
 func fit() -> void:
 	var root := get_tree().root
-	var want := content_size(root.size)
+	_fitted = DisplayServer.window_get_size()
+	var want := content_size(_fitted)
 	if root.content_scale_size != want:
 		root.content_scale_size = want
 
