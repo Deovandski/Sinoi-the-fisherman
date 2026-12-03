@@ -17,6 +17,7 @@ func _ready() -> void:
 	var cases := [
 		["support", "main", "screen"],
 		["ai_info", "main", "screen"],
+		["ai_disclosure", "ai_info", "screen"],
 		["debug", "main", "screen"],
 		["sounds", "debug", "screen"],
 		["fish_test", "debug", "screen"],
