@@ -1,0 +1,93 @@
+extends FightMode
+## Line Guard (issue #168, Rise Up style; chapter 11): the line rises to the
+## surface on its own. Drag Sinoi's net to push driftwood and ice away from
+## the bobber; shove too hard and the pieces go spinning. Each piece that
+## goes by without touching the bobber fills the meter, a touch drains it.
+
+const BOBBER_Y := 0.72
+const BOBBER_R := 4.0
+const HAND_R := 8.0
+
+var hand := Vector2(60, 100)
+var pieces: Array = []    # {p, v, r, hit, done}
+var _hand_prev := Vector2.INF
+var _spawn := 0.0
+var _bot_target := Vector2(60, 100)
+
+
+func bobber() -> Vector2:
+	return Vector2(side / 2.0 + sin(time * 0.8) * 6.0, side * BOBBER_Y)
+
+
+func _step(delta: float, fingers: Dictionary) -> float:
+	var out := 0.0
+	var hand_v := Vector2.ZERO
+	if not fingers.is_empty():
+		var f: Vector2 = fingers.values()[0]
+		if _hand_prev != Vector2.INF and delta > 0.0:
+			hand_v = (f - _hand_prev) / delta
+		hand = f
+		_hand_prev = f
+	else:
+		_hand_prev = Vector2.INF
+	_spawn -= delta
+	if _spawn <= 0.0:
+		pieces.append({"p": Vector2(rng.randf_range(side * 0.2, side * 0.8), -8.0), "v": Vector2(rng.randf_range(-8, 8), num("speed", 36.0)), "r": rng.randf_range(3.5, 6.0), "hit": false, "done": false})
+		_spawn = num("spacing", 1.0)
+	var b := bobber()
+	for pc in pieces:
+		pc.v.y = move_toward(pc.v.y, num("speed", 36.0), 30.0 * delta)
+		pc.v.x = move_toward(pc.v.x, 0.0, 20.0 * delta)
+		pc.p += pc.v * delta
+		if not fingers.is_empty() and pc.p.distance_to(hand) < pc.r + HAND_R:
+			var n: Vector2 = (pc.p - hand).normalized()
+			pc.p = hand + n * (pc.r + HAND_R)
+			var push := maxf(hand_v.length() * 0.6, 50.0)
+			pc.v = n * push
+		if not pc.hit and pc.p.distance_to(b) < pc.r + BOBBER_R:
+			pc.hit = true
+			out -= num("drain", 0.1)
+			judge(0.0)
+			pop(b, tr("Snag!"), RED)
+			sfx("miss")
+		if not pc.done and (pc.p.y > side + 6.0 or pc.p.x < -6.0 or pc.p.x > side + 6.0 or pc.p.y < -30.0):
+			pc.done = true
+			if not pc.hit:
+				out += num("fill", 0.06)
+				judge(1.0)
+				sfx("hit")
+	pieces = pieces.filter(func(pc): return not pc.done)
+	return out
+
+
+func has_autoplay() -> bool:
+	return true
+
+
+## Puts the net between the bobber and the nearest piece heading for it.
+func autoplay(delta: float) -> Dictionary:
+	var b := bobber()
+	var target := b + Vector2(0, -30)
+	var nearest := INF
+	for pc in pieces:
+		if pc.hit or pc.p.y > b.y:
+			continue
+		var d: float = pc.p.distance_to(b)
+		if d < nearest and absf(pc.p.x - b.x) < 30.0:
+			nearest = d
+			var side_dir := -1.0 if pc.p.x > b.x else 1.0
+			target = pc.p + Vector2(side_dir * (pc.r + HAND_R - 2.0), 4.0)
+	_bot_target = _bot_target.move_toward(target, delta * 220.0)
+	return {"fingers": {0: _bot_target}}
+
+
+func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
+	var b := bobber()
+	canvas.draw_line(Vector2(b.x, side), b, Color(1, 1, 1, 0.4), 1.0)
+	canvas.draw_circle(b, BOBBER_R, Color("e43b44"))
+	canvas.draw_rect(Rect2(b.x - BOBBER_R, b.y - 1, BOBBER_R * 2.0, 2), WHITE)
+	for pc in pieces:
+		canvas.draw_circle(pc.p, pc.r, Color("c0cbdc") if int(pc.r * 10) % 2 else Color("8f563b"))
+	ring(canvas, hand, HAND_R, GOLD, 1.5)
+	canvas.draw_line(hand + Vector2(-5, -5), hand + Vector2(5, 5), Color(GOLD, 0.5), 1.0)
+	canvas.draw_line(hand + Vector2(5, -5), hand + Vector2(-5, 5), Color(GOLD, 0.5), 1.0)

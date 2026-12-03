@@ -1,0 +1,101 @@
+extends FightMode
+## Deep Drop (issue #168, Ridiculous Fishing's dive; chapter 11): the lure
+## sinks through the box; slide your finger left and right to steer it
+## around the fish and jellies coming up. The deeper it gets without a bump,
+## the better the fish: every few metres fills the meter, a bump drains it.
+
+const LURE_Y := 0.3
+
+var lure_x := 60.0
+var depth := 0.0
+var things: Array = []   # {x, y, vx, r, jelly}
+var _next_mark := 10.0
+var _spawn := 0.0
+var _hurt := 0.0
+
+
+func _start() -> void:
+	lure_x = side / 2.0
+
+
+func _step(delta: float, fingers: Dictionary) -> float:
+	var out := 0.0
+	if not fingers.is_empty():
+		var fx: float = fingers.values()[0].x
+		lure_x = move_toward(lure_x, clampf(fx, 4.0, side - 4.0), delta * num("steer", 140.0))
+	var sink := num("sink", 30.0)
+	depth += sink * delta / 10.0
+	_spawn -= delta
+	if _spawn <= 0.0:
+		var jelly := rng.randf() < 0.3
+		var from_left := rng.randf() < 0.5
+		things.append({"x": -8.0 if from_left else side + 8.0, "y": side + 6.0, "vx": rng.randf_range(10, num("swim", 30.0)) * (1.0 if from_left else -1.0) * (0.3 if jelly else 1.0), "r": 4.0 if jelly else rng.randf_range(4.0, 7.0), "jelly": jelly})
+		_spawn = num("spacing", 0.6)
+	for t in things:
+		t.y -= sink * delta
+		t.x += t.vx * delta
+	_hurt = maxf(_hurt - delta, 0.0)
+	var lp := Vector2(lure_x, side * LURE_Y)
+	for t in things:
+		if _hurt <= 0.0 and lp.distance_to(Vector2(t.x, t.y)) < t.r + 2.5:
+			_hurt = 0.7
+			out -= num("drain", 0.1)
+			judge(0.0)
+			pop(lp, tr("Bump!"), RED)
+			sfx("miss")
+	things = things.filter(func(t): return t.y > -10.0 and t.x > -20.0 and t.x < side + 20.0)
+	if depth >= _next_mark:
+		_next_mark += num("mark", 4.0)
+		if _hurt <= 0.0:
+			out += num("fill", 0.06)
+			judge(1.0)
+			pop(lp + Vector2(10, 0), tr("%d m") % int(depth), GREEN)
+			sfx("hit")
+	return out
+
+
+func has_autoplay() -> bool:
+	return true
+
+
+## Steer to the x farthest from anything about to reach the lure.
+func autoplay(_delta: float) -> Dictionary:
+	var ly := side * LURE_Y
+	var best := lure_x
+	var best_score := -INF
+	for i in 17:
+		var x := 6.0 + (side - 12.0) * i / 16.0
+		var score := -absf(x - lure_x) * 0.05
+		for t in things:
+			if t.y > ly - 6.0 and t.y < ly + 40.0:
+				var eta: float = (t.y - ly) / maxf(num("sink", 30.0), 1.0)
+				var tx: float = t.x + t.vx * eta
+				score -= 30.0 / maxf(absf(x - tx) - t.r, 1.0)
+		if score > best_score:
+			best_score = score
+			best = x
+	return {"fingers": {0: Vector2(best, side * 0.8)}}
+
+
+func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
+	# Darker as it goes deeper.
+	canvas.draw_rect(Rect2(0, 0, side, side), Color(0, 0, 0, clampf(depth / 200.0, 0.0, 0.5)))
+	for k in 8:
+		var y := fposmod(-time * num("sink", 30.0) + k * 17.0, side)
+		canvas.draw_line(Vector2(k * 15.0 + 4.0, y), Vector2(k * 15.0 + 4.0, y + 3.0), Color(1, 1, 1, 0.1), 1.0)
+	for t in things:
+		var p := Vector2(t.x, t.y)
+		if t.jelly:
+			canvas.draw_circle(p, t.r, Color("b55088"))
+			for k in 3:
+				canvas.draw_line(p + Vector2(-2 + k * 2, 2), p + Vector2(-2 + k * 2, 7 + sin(time * 6 + k) * 1.5), Color("f6757a"), 1.0)
+		else:
+			var dir := signf(t.vx)
+			canvas.draw_circle(p, t.r * 0.8, Color("8b9bb4"))
+			canvas.draw_colored_polygon(PackedVector2Array([p - Vector2(dir * t.r * 0.7, 0), p - Vector2(dir * t.r * 1.4, -3), p - Vector2(dir * t.r * 1.4, 3)]), Color("5a6988"))
+	var lp := Vector2(lure_x, side * LURE_Y)
+	canvas.draw_line(Vector2(lure_x, 0), lp, Color(1, 1, 1, 0.5), 1.0)
+	var c := GOLD if _hurt <= 0.0 or fmod(time, 0.15) < 0.08 else RED
+	canvas.draw_circle(lp, 2.5, c)
+	canvas.draw_arc(lp + Vector2(0, 3), 2.0, 0.0, PI, 6, WHITE, 1.0)
+	FightMode.text(canvas, Vector2(side - 14.0, 6.0), tr("%d m") % int(depth), WHITE)

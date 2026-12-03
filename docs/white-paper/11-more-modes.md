@@ -118,7 +118,14 @@ Every new mode is in `game/data/fight_modes.json`, can be picked on the fight-bo
 | --- | --- | --- |
 | 1 | Leap Run (tap) and **Leap Run: Hold** (its hold-to-rise variant) | Built (batch 1). One kick lifts the fish less than the gap, so the hardest level stays fair. |
 | 2 | River Run | Built (batch 1): 3 lanes when easy, 4 from the middle level up |
-| 3–24 | The rest | Coming in batches 2 to 4 |
+| 3 | Current Crossing | Built (batch 2): tap to hop a row, swipe to sidestep or hop back; dawdling lets the current drag at the line |
+| 4 | Deep Drop | Built (batch 2): steer the sinking lure with one finger around the fish and jellies coming up; every few metres without a bump fills the meter |
+| 5 | Coral Spiral | Built (batch 2): drag sideways to turn the coral; three gaps in a row make a dive through the next ring; four bounces on the same coral drain a little |
+| 6 | Reef Slide | Built (batch 2): swipe and slide to the wall, pick up pearls, reach the hook while the tide drains the meter |
+| 7 | Twin Lures | Built (batch 2): two fingers (left half, right half) or one finger switching sides |
+| 8 | Line Guard | Built (batch 2): drag the net to push driftwood and ice away from the bobber |
+| 9 | Wave Ride | Built (batch 2): holding keeps the skiff on the water (and makes it dive); let go at a crest to fly; a landing along the downslope fills, a splash drains |
+| 10–24 | The rest | Coming in batches 3 and 4 |
 
 ## Open questions for Deovandski
 
