@@ -75,6 +75,7 @@ func _ready() -> void:
 	for i in 4:
 		var player := AudioStreamPlayer.new()
 		player.volume_db = -8.0
+		player.bus = Sound.bus(Sound.SFX_BUS)
 		add_child(player)
 		_players.append(player)
 	_view = Control.new()

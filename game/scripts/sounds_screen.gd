@@ -64,6 +64,7 @@ func _ready() -> void:
 	scroll.add_child(_list)
 
 	_blip_player = AudioStreamPlayer.new()
+	_blip_player.bus = Sound.bus(Sound.SFX_BUS)
 	add_child(_blip_player)
 	_blips = Blip.build_all()
 	Sound.stop_music()
