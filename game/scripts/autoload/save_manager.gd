@@ -17,7 +17,7 @@ signal changed
 signal message(text: String)
 
 const FORMAT := "sinoi-save"
-const VERSION := 12
+const VERSION := 13
 const MAX_IMPORT_BYTES := 1_000_000
 
 var save_path := "user://save.json"
@@ -42,7 +42,7 @@ static func default_data() -> Dictionary:
 		"game_version": str(ProjectSettings.get_setting("application/config/version", "0.0.0")),
 		"created_at": now,
 		"updated_at": now,
-		"pearls": 0,
+		"pearls": Trip.start_pearls(),
 		"catches": [],
 		# One entry per fish species caught (see Journal.record()).
 		"journal": {},
@@ -53,9 +53,7 @@ static func default_data() -> Dictionary:
 		# Where Sinoi is on the world map (a place id in data/places.json).
 		"location": Travel.start(),
 		# Play mode (the main loop, docs/white-paper/10-main-loop.md).
-		"play": {
-			"intro_seen": false,
-		},
+		"play": Trip.new_play(),
 		# Pre-production playtests (see FightSession.to_dict()):
 		# fight_modes: per mode, the chosen difficulty and totals per level
 		#   (fight-box test);

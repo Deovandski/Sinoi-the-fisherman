@@ -42,7 +42,7 @@ func _init() -> void:
 	# Missing keys are filled and wrong types are replaced by defaults.
 	var partial: Dictionary = other.apply_json('{"format": "sinoi-save", "version": 1, "pearls": "lots"}')
 	_check(partial.ok, "partial save is accepted")
-	_check(int(other.data.pearls) == 0, "wrong-typed value falls back to the default")
+	_check(int(other.data.pearls) == Trip.start_pearls(), "wrong-typed value falls back to the default")
 	_check(other.data.has("settings") and other.data.settings.has("left_handed"), "missing keys are filled")
 
 	# No migrations before 1.0: an older save keeps what still fits and its

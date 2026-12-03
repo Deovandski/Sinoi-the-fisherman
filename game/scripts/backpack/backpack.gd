@@ -15,7 +15,8 @@ extends RefCounted
 ## Pure data, no drawing: scripts/backpack/backpack_view.gd shows it.
 
 ## A piece: {"id": int, "item": String (a fish id), "rot": 0..3,
-## "cell": Vector2i (top-left of its box) or (-1, -1) in the hand}.
+## "cell": Vector2i (top-left of its box) or (-1, -1) in the hand,
+## "data": Dictionary (the catch: quality, size, value; saved with it)}.
 var size := Vector2i(9, 9)
 var pieces: Array[Dictionary] = []
 var _next_id := 1
@@ -85,8 +86,8 @@ func fits(piece: Dictionary, cell: Vector2i, turns := -1) -> bool:
 	return true
 
 
-func add_to_hand(item: String, turns := 0) -> Dictionary:
-	var piece := {"id": _next_id, "item": item, "rot": posmod(turns, 4), "cell": Vector2i(-1, -1)}
+func add_to_hand(item: String, turns := 0, data := {}) -> Dictionary:
+	var piece := {"id": _next_id, "item": item, "rot": posmod(turns, 4), "cell": Vector2i(-1, -1), "data": data}
 	_next_id += 1
 	pieces.append(piece)
 	return piece
@@ -178,7 +179,10 @@ func _taken(except_id: int) -> Dictionary:
 func to_dict() -> Dictionary:
 	var out := []
 	for p in pieces:
-		out.append({"item": p.item, "rot": int(p.rot), "x": p.cell.x, "y": p.cell.y})
+		var d := {"item": p.item, "rot": int(p.rot), "x": p.cell.x, "y": p.cell.y}
+		if not (p.get("data", {}) as Dictionary).is_empty():
+			d["data"] = p.data
+		out.append(d)
 	return {"size": [size.x, size.y], "pieces": out}
 
 
@@ -193,7 +197,8 @@ static func from_dict(data: Dictionary, fallback_size := Vector2i(9, 9)) -> Back
 	for d in list:
 		if typeof(d) != TYPE_DICTIONARY or FishCatalog.entry(str(d.get("item", ""))).is_empty():
 			continue
-		var p := bag.add_to_hand(str(d.item), int(d.get("rot", 0)))
+		var extra: Variant = d.get("data", {})
+		var p := bag.add_to_hand(str(d.item), int(d.get("rot", 0)), extra if typeof(extra) == TYPE_DICTIONARY else {})
 		var cell := Vector2i(int(d.get("x", -1)), int(d.get("y", -1)))
 		if cell.x >= 0:
 			bag.place(p, cell)

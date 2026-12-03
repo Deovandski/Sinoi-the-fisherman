@@ -1,0 +1,253 @@
+extends Control
+## A fishing trip (issue #59; docs/white-paper/10-main-loop.md). Sinoi fishes
+## the spot picked on the Play map, by day or night. Each fish that bites
+## uses one energy bar (the bars stand behind him, on the left), caught or
+## lost. A catch can be kept, and packed into the backpack, or thrown back.
+## When the bars are gone the trip is over: Sinoi sleeps (energy back, a new
+## day) and goes back to the map; the market comes with issue #60.
+##
+## The rules live in scripts/map/trip.gd; this screen only plays them.
+
+const STAGE_TOP := 18.0
+
+var _save: Dictionary
+var _trip: Dictionary
+var _night := false
+var _fight: FishFight
+var _bag: Backpack
+var _streak := 0
+var _caught := 0
+var _over := false
+var _catch := {}        # the fish in the catch dialog
+var _rng := RandomNumberGenerator.new()
+
+var _scene: FishingScene
+var _stage: FightStage
+var _dialog: CatchDialog
+var _pack: PackOverlay
+var _title: Label
+var _bag_button: Button
+
+
+func _ready() -> void:
+	theme = UiTheme.build()
+	_rng.randomize()
+	_save = SaveManager.data
+	_trip = _save.play.get("trip", {})
+	if _trip.is_empty():
+		_leave.call_deferred()
+		return
+	_night = bool(_trip.get("night", false))
+	_bag = Backpack.from_dict(_save.play.get("backpack", {}), Trip.backpack_size())
+
+	_scene = FishingScene.new()
+	_scene.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_scene.scene_top = STAGE_TOP
+	_scene.switchable = false
+	_scene.energy_max = Trip.max_energy()
+	add_child(_scene)
+	_stage = FightStage.new()
+	_stage.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_stage.offset_top = STAGE_TOP
+	_stage.changed.connect(_on_changed)
+	_stage.ticked.connect(_on_ticked)
+	add_child(_stage)
+	_scene.stage = _stage
+	_scene.set_spot(str(_trip.get("spot", "")))
+	if _night:
+		# Until the night art exists (issue #48), the scene is tinted.
+		_scene.modulate = Color(0.5, 0.56, 0.86)
+
+	var top := HBoxContainer.new()
+	top.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	top.offset_left = 2
+	top.offset_right = -2
+	top.offset_top = 2
+	top.offset_bottom = 15
+	top.add_theme_constant_override("separation", 4)
+	add_child(top)
+	top.add_child(UiParts.small_button(tr("< Map"), _leave))
+	_title = UiParts.small_label(Color("d7e6ec"))
+	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_title.clip_text = true
+	top.add_child(_title)
+	_bag_button = UiParts.small_button("", _open_bag)
+	top.add_child(_bag_button)
+
+	_dialog = CatchDialog.new()
+	add_child(_dialog)
+	_dialog.chosen.connect(_on_dialog)
+	_pack = PackOverlay.new()
+	add_child(_pack)
+	_pack.changed.connect(_store_bag)
+	_pack.closed.connect(_after_pack)
+	_refresh()
+	_next_fish.call_deferred()
+
+
+func _refresh() -> void:
+	var place := tr(str(Travel.place(str(_trip.get("place", ""))).get("name", "")))
+	_title.text = "%s · %s · %s" % [place, Travel.kind_name(str(_trip.get("kind", ""))), tr("Night") if _night else tr("Day")]
+	_bag_button.text = tr("Bag %d/%d") % [_bag.used_cells(), _bag.size.x * _bag.size.y]
+	_scene.energy = int(_save.play.get("energy", 0))
+
+
+## The next bite, if there's energy for it.
+func _next_fish() -> void:
+	if int(_save.play.get("energy", 0)) <= 0:
+		_trip_over()
+		return
+	var fish := Trip.pick(str(_trip.get("kind", "shore")), _night, _rng)
+	_fight = FishFight.new(fish, _stage.pad_side())
+	if _night:
+		_fight.difficulty_bonus = Trip.night_difficulty()
+	# A bite: one bar gone, whatever happens next.
+	Trip.spend_energy(_save)
+	SaveManager.save_local()
+	_refresh()
+	var left := int(_save.play.energy)
+	_stage.play(_fight.make_mode(_stage.pad_side()), {
+		"title": tr("Something's biting!"),
+		"body": tr(FightCatalog.entry(_fight.section_mode_id()).get("hint", "")),
+		"footer": tr_n("%d energy bar left", "%d energy bars left", left) % left,
+	})
+	_refresh_meter()
+
+
+func _on_ticked(_delta: float, judgement: Vector2) -> void:
+	if _fight == null:
+		return
+	_fight.add_judgement(judgement)
+	if _stage.mode != null:
+		_stage.mode.difficulty = _fight.difficulty()
+
+
+func _on_changed(amount: float) -> void:
+	if _fight == null:
+		return
+	match _fight.add(amount):
+		FishFight.Result.SECTION_DONE:
+			var name: String = tr(FightCatalog.entry(_fight.section_mode_id()).get("name", ""))
+			_stage.switch_to(_fight.make_mode(_stage.pad_side()), tr("Section %d/%d: %s") % [_fight.section + 1, _fight.section_count(), name])
+			_stage.play_sound("tick")
+		FishFight.Result.CAUGHT:
+			_caught += 1
+			_on_caught()
+		FishFight.Result.ESCAPED:
+			_streak = 0
+			_stage.show_banner(tr("It got away"))
+			_stage.play_sound("miss")
+			_scene.escaped()
+			_fight = null
+			_after_fish.call_deferred()
+	_refresh_meter()
+
+
+
+func _on_caught() -> void:
+	var fish := _fight.fish
+	var reward := CatchReward.roll(fish, _streak, _fight.fight_accuracy(), _rng)
+	_streak += 1
+	_catch = {
+		"fish": str(fish.id),
+		"quality": int(reward.quality),
+		"size_cm": float(reward.size_cm),
+		"value": Trip.catch_value(reward, _night),
+		"night": _night,
+		"place": str(_trip.get("place", "")),
+		"caught_at": Time.get_datetime_string_from_system(true),
+	}
+	# The journal counts it now; its pearls come when it's sold (issue #60).
+	var entry := {"fish": _catch.fish, "pearls": 0, "quality": _catch.quality, "size_cm": _catch.size_cm, "streak": _streak - 1, "caught_at": _catch.caught_at}
+	_save.catches.append(entry)
+	Journal.record(_save.journal, entry)
+	SaveManager.save_local()
+	_stage.play_sound("catch")
+	_stage.held = true
+	_scene.locked = true
+	_scene.caught(FishCatalog.art(_catch.fish, 16))
+	_dialog.open(FishCatalog.art(_catch.fish, 32), tr("Caught %s!") % tr(fish.name), [
+		"%s, %.1f cm" % [tr(reward.quality_name), reward.size_cm],
+		tr("Worth about %d pearls") % int(_catch.value),
+	], [tr("Keep"), tr("Throw back")], _stage.position + _stage.box_rect().get_center())
+
+
+func _on_dialog(choice: int) -> void:
+	if _over:
+		_sleep()
+		return
+	_scene.release()
+	_scene.locked = false
+	if choice == 0:
+		_bag.add_to_hand(_catch.fish, 0, _catch.duplicate())
+		_store_bag()
+		_pack.open(_bag)
+	else:
+		_stage.held = false
+		_after_fish()
+
+
+func _after_pack() -> void:
+	_stage.held = false
+	_refresh()
+	_after_fish()
+
+
+## After a fish (caught or not): the next bite, or the end of the trip.
+func _after_fish() -> void:
+	_fight = null
+	if int(_save.play.get("energy", 0)) <= 0:
+		_trip_over()
+	else:
+		_next_fish()
+
+
+func _open_bag() -> void:
+	if _pack.is_open() or _dialog.visible:
+		return
+	_stage.held = true
+	_pack.open(_bag)
+
+
+func _store_bag() -> void:
+	_save.play.backpack = _bag.to_dict()
+	SaveManager.save_local()
+	_refresh()
+
+
+func _trip_over() -> void:
+	if _over:
+		return
+	_over = true
+	_stage.held = true
+	_scene.locked = true
+	Trip.end(_save)
+	SaveManager.save_local()
+	_dialog.open(null, tr("Out of energy"), [
+		tr_n("%d fish caught this trip", "%d fish caught this trip", _caught) % _caught,
+		tr("Backpack: %d/%d cells") % [_bag.used_cells(), _bag.size.x * _bag.size.y],
+		tr("Time to rest."),
+	], [tr("Sleep")])
+
+
+## Energy back, a new day, back to the map (the market comes first in #60).
+func _sleep() -> void:
+	Trip.sleep(_save)
+	SaveManager.save_local()
+	get_tree().change_scene_to_file("res://scenes/play_map.tscn")
+
+
+## Leaving early ends the trip: the fee is spent, the energy left stays.
+func _leave() -> void:
+	if not _save.is_empty() and Trip.active(_save):
+		Trip.end(_save)
+		SaveManager.save_local()
+	get_tree().change_scene_to_file("res://scenes/play_map.tscn")
+
+
+func _refresh_meter() -> void:
+	if _fight == null:
+		return
+	_stage.meter = _fight.fills.duplicate()
+	_stage.meter_current = _fight.section
+	_stage.meter_start = FishFight.START if _fight.section == 0 else 0.0

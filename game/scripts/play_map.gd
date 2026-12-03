@@ -138,7 +138,7 @@ func _build_here(place: Dictionary) -> void:
 		_box.add_child(_small(tr("Water: %s") % tr(str(place.get("water", "")))))
 		return
 	_kind = clampi(_kind, 0, fishing.size() - 1)
-	_box.add_child(_small(tr("Go fishing nearby:")))
+	_box.add_child(_small(tr("Energy %d/%d. Go fishing nearby:") % [int(SaveManager.data.play.get("energy", 0)), Trip.max_energy()]))
 	var kinds: Array[Control] = []
 	var group := ButtonGroup.new()
 	for i in fishing.size():
@@ -153,7 +153,7 @@ func _build_here(place: Dictionary) -> void:
 	night.pressed.connect(func(): _night = true)
 	_box.add_child(_row([day, night]))
 	var go := Button.new()
-	go.text = tr("Go fishing")
+	go.text = tr("Go fishing: %d pearls") % Trip.fee()
 	go.add_theme_font_size_override("font_size", 9)
 	go.pressed.connect(func(): fishing_chosen.emit(_selected, fishing[_kind], _night))
 	_box.add_child(go)
@@ -199,9 +199,27 @@ func _travel() -> void:
 	_build_popup()
 
 
-## The trip itself comes with issue #59.
-func _on_fishing_chosen(_place: String, _fishing: Dictionary, _is_night: bool) -> void:
-	_box.add_child(_small(tr("Fishing trips come next.")))
+## Sets out (pays the fee) and opens the trip, or says why not.
+func _on_fishing_chosen(place: String, fishing: Dictionary, is_night: bool) -> void:
+	var result := Trip.start(SaveManager.data, place, fishing, is_night)
+	if result.ok:
+		SaveManager.save_local()
+		get_tree().change_scene_to_file("res://scenes/trip.tscn")
+		return
+	_build_popup()
+	if result.reason == "tired":
+		_box.add_child(_small(tr("Sinoi is out of energy. Sleep first.")))
+		var sleep := Button.new()
+		sleep.text = tr("Sleep")
+		sleep.pressed.connect(func():
+			Trip.sleep(SaveManager.data)
+			SaveManager.save_local()
+			_refresh_status()
+			_build_popup())
+		_box.add_child(sleep)
+	else:
+		_box.add_child(_small(tr("A trip costs %d pearls; you have %d.") % [Trip.fee(), int(SaveManager.data.get("pearls", 0))]))
+	_place_popup.call_deferred()
 
 
 ## Above the place, inside the map; below it if there's no room above.
@@ -218,7 +236,8 @@ func _place_popup() -> void:
 
 
 func _refresh_status() -> void:
-	_status.text = tr("At %s, %d pearls") % [tr(str(Travel.place(_map.here).get("name", _map.here))), int(SaveManager.data.get("pearls", 0))]
+	var play: Dictionary = SaveManager.data.get("play", {})
+	_status.text = tr("Day %d · %d pearls") % [int(play.get("day", 1)), int(SaveManager.data.get("pearls", 0))]
 
 
 func _open_journal() -> void:

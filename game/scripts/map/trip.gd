@@ -1,0 +1,117 @@
+class_name Trip
+extends RefCounted
+## The rules of a fishing trip (issue #59; docs/white-paper/10-main-loop.md).
+## Pure functions on the save's data, so the screens stay thin and the tests
+## need no running game.
+##
+## A trip costs a fee; Sinoi has energy bars, and each fish hooked uses one,
+## caught or lost; when they're gone the trip is over. Sleeping refills them
+## and starts a new day. Which fish bite comes from fish.json: its 'waters'
+## and 'times'. Night is harder and pays more (data/trips.json).
+##
+##   var r := Trip.start(save, "Sanbi", {"kind": "shore", "spot": "sanbi_docks"}, false)
+##   var fish := Trip.pick("shore", false, rng)
+##   Trip.spend_energy(save)
+
+const PATH := "res://data/trips.json"
+
+static var _data := {}
+
+
+static func config() -> Dictionary:
+	if _data.is_empty():
+		var file := FileAccess.open(PATH, FileAccess.READ)
+		var parsed: Variant = JSON.parse_string(file.get_as_text()) if file != null else null
+		_data = parsed if typeof(parsed) == TYPE_DICTIONARY else {}
+	return _data
+
+
+static func fee() -> int:
+	return int(config().get("fee", 5))
+
+
+static func max_energy() -> int:
+	return int(config().get("energy", 10))
+
+
+static func start_pearls() -> int:
+	return int(config().get("start_pearls", 30))
+
+
+static func backpack_size() -> Vector2i:
+	var s: Array = config().get("backpack", [9, 9])
+	return Vector2i(int(s[0]), int(s[1]))
+
+
+static func night_difficulty() -> float:
+	return float(config().get("night", {}).get("difficulty", 0.15))
+
+
+static func night_pearls() -> float:
+	return float(config().get("night", {}).get("pearls", 1.2))
+
+
+## A new game's play section.
+static func new_play() -> Dictionary:
+	return {"intro_seen": false, "day": 1, "energy": max_energy(), "trip": {}, "backpack": {}}
+
+
+## Fish that bite in `kind` water at that time of day.
+static func pool(kind: String, night: bool) -> Array:
+	var out := []
+	for f in FishCatalog.entries():
+		var times: Array = f.get("times", ["day", "night"])
+		if (f.get("waters", []) as Array).has(kind) and times.has("night" if night else "day"):
+			out.append(f)
+	return out
+
+
+## The fish on the line: any from the pool, equally likely for now.
+static func pick(kind: String, night: bool, rng: RandomNumberGenerator) -> Dictionary:
+	var fish := pool(kind, night)
+	if fish.is_empty():
+		fish = FishCatalog.entries()
+	return fish[rng.randi_range(0, fish.size() - 1)]
+
+
+## Sets out: pays the fee and records the trip. Returns {"ok", "reason"}:
+## "tired" (no energy: sleep first) or "pearls" (can't pay the fee).
+static func start(save: Dictionary, place: String, fishing: Dictionary, night: bool) -> Dictionary:
+	var play: Dictionary = save.play
+	if int(play.get("energy", 0)) <= 0:
+		return {"ok": false, "reason": "tired"}
+	if int(save.get("pearls", 0)) < fee():
+		return {"ok": false, "reason": "pearls"}
+	save.pearls = int(save.pearls) - fee()
+	play.trip = {"place": place, "kind": str(fishing.get("kind", "shore")), "spot": str(fishing.get("spot", "")), "night": night}
+	return {"ok": true, "reason": ""}
+
+
+static func active(save: Dictionary) -> bool:
+	return not (save.get("play", {}).get("trip", {}) as Dictionary).is_empty()
+
+
+## One fish hooked: one bar gone. Returns the bars left.
+static func spend_energy(save: Dictionary) -> int:
+	var play: Dictionary = save.play
+	play.energy = maxi(int(play.get("energy", 0)) - 1, 0)
+	return int(play.energy)
+
+
+static func end(save: Dictionary) -> void:
+	save.play.trip = {}
+
+
+## Sleep: energy back to full, and a new day.
+static func sleep(save: Dictionary) -> void:
+	var play: Dictionary = save.play
+	play.energy = max_energy()
+	play.day = int(play.get("day", 1)) + 1
+	play.trip = {}
+
+
+## What a catch is worth (before the market's price, issue #60): its rolled
+## pearls, more at night.
+static func catch_value(reward: Dictionary, night: bool) -> int:
+	var value := float(reward.get("pearls", 0))
+	return roundi(value * (night_pearls() if night else 1.0))
