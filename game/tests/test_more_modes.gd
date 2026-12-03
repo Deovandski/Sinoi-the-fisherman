@@ -1,0 +1,110 @@
+extends SceneTree
+## Tests for the modes from chapter 11 (issue #168): each one played by its
+## own autoplay (a good player) must fill the meter, and left alone (or
+## played badly) must not. Run:
+##   godot --headless --path game -s res://tests/test_more_modes.gd
+
+const SIDE := 120.0
+const DT := 1.0 / 60.0
+## The chapter 11 modes; each needs an autoplay.
+const MODES := ["leap_run", "leap_hold", "river_run"]
+
+var _failures := 0
+
+
+func _init() -> void:
+	for id in MODES:
+		_check(not FightCatalog.entry(id).is_empty(), "%s is in fight_modes.json" % id)
+		_check(FightCatalog.create(id, SIDE).has_autoplay(), "%s can play itself (Demo)" % id)
+		for d in [0.0, 0.5, 1.0]:
+			var good := _play(id, d, true, 40.0)
+			var idle := _play(id, d, false, 40.0)
+			_check(good > 0.3, "%s at %d: a good player fills the meter (%.2f)" % [id, int(d * 10), good])
+			_check(idle < good - 0.3, "%s at %d: doing nothing does worse (%.2f vs %.2f)" % [id, int(d * 10), idle, good])
+	_test_swipe()
+	_test_river_run()
+	_test_leap_run()
+	if _failures == 0:
+		print("All chapter 11 mode tests passed.")
+	quit(1 if _failures > 0 else 0)
+
+
+## Plays `seconds` of mode `id`: with its autoplay, or with no input at all.
+func _play(id: String, difficulty: float, good: bool, seconds: float) -> float:
+	var mode := FightCatalog.create(id, SIDE, {"seed": 11}, difficulty)
+	var total := 0.0
+	var fingers := {}
+	while mode.time < seconds:
+		if good:
+			var input: Dictionary = mode.autoplay(DT)
+			for t in input.get("touches", []):
+				if t[2]:
+					fingers[t[0]] = t[1]
+				else:
+					fingers.erase(t[0])
+				total += mode.touch(t[0], t[1], t[2])
+			if input.has("fingers"):
+				fingers = input.fingers.duplicate()
+		total += mode.step(DT, fingers)
+	return total
+
+
+func _test_swipe() -> void:
+	var s := Swipe.new()
+	s.touch(0, Vector2(50, 50), true)
+	var got: Array[Vector2i] = []
+	got.append_array(s.step(0.0, {0: Vector2(50, 50)}))
+	got.append_array(s.step(0.05, {0: Vector2(56, 51)}))
+	got.append_array(s.step(0.1, {0: Vector2(66, 52)}))
+	_check(got == [Vector2i.RIGHT], "swipe: a quick move right is one swipe right, mid-move")
+	got.append_array(s.step(0.15, {0: Vector2(90, 52)}))
+	_check(got.size() == 1, "swipe: one swipe per touch")
+	s.touch(0, Vector2(90, 52), false)
+	s.touch(1, Vector2(50, 50), true)
+	s.step(0.2, {1: Vector2(50, 50)})
+	s.touch(1, Vector2(51, 51), false)
+	_check(s.taps.size() == 1, "swipe: a touch that doesn't move is a tap")
+	s.taps.clear()
+	s.touch(2, Vector2(50, 50), true)
+	s.step(0.3, {2: Vector2(50, 50)})
+	s.touch(2, Vector2(50, 41), false)
+	_check(s.step(0.32, {}) == [Vector2i.UP], "swipe: a short flick up counts on release")
+
+
+func _test_river_run() -> void:
+	var m := FightCatalog.create("river_run", SIDE, {"seed": 2}, 0.0)
+	_check(m.lanes() == 3, "river run: three lanes when easy")
+	_check(FightCatalog.create("river_run", SIDE, {"seed": 2}, 1.0).lanes() == 4, "river run: four lanes when hard")
+	var start: int = m.lane
+	m.touch(0, Vector2(60, 60), true)
+	m.step(DT, {0: Vector2(60, 60)})
+	m.step(DT, {0: Vector2(75, 60)})
+	_check(m.lane == start + 1, "river run: a swipe right moves one lane right")
+	m.touch(0, Vector2(75, 60), false)
+	m.touch(0, Vector2(60, 60), true)
+	m.step(DT, {0: Vector2(60, 60)})
+	m.step(DT, {0: Vector2(60, 45)})
+	_check(m._air > 0.0, "river run: a swipe up lifts the line over logs")
+
+
+func _test_leap_run() -> void:
+	var m := FightCatalog.create("leap_run", SIDE, {"seed": 2}, 0.5)
+	var y0: float = m.fish_y
+	m.touch(0, Vector2(60, 60), true)
+	m.step(DT, {0: Vector2(60, 60)})
+	_check(m.fish_y < y0, "leap run: a tap kicks the fish up")
+	var sink := FightCatalog.create("leap_run", SIDE, {"seed": 2}, 0.5)
+	for f in 30:
+		sink.step(DT, {})
+	_check(sink.fish_y > y0, "leap run: left alone it sinks")
+	_check(FightCatalog.create("leap_run", SIDE, {}, 0.0).gap_size() > FightCatalog.create("leap_run", SIDE, {}, 1.0).gap_size(), "leap run: the gaps shrink with difficulty")
+	var hold := FightCatalog.create("leap_hold", SIDE, {"seed": 2}, 0.5)
+	for f in 20:
+		hold.step(DT, {0: Vector2(60, 60)})
+	_check(hold.fish_y < y0 and hold.holds(), "leap run (hold): holding swims up")
+
+
+func _check(ok: bool, label: String) -> void:
+	if not ok:
+		_failures += 1
+		print("  FAIL ", label)

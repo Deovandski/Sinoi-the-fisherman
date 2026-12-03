@@ -1,6 +1,6 @@
 # 11 — More fight-box modes (research and proposal)
 
-Recorded December 3, 2026 from Deovandski's brief in [issue #166](https://github.com/Deovandski/Sinoi-the-fisherman/issues/166). **Status: proposal.** Nothing here is built or decided. Each idea becomes a prototype on the fight-box test screen (chapter 04's drop-down) and is ranked by playtests, like the first modes.
+Recorded December 3, 2026 from Deovandski's brief in [issue #166](https://github.com/Deovandski/Sinoi-the-fisherman/issues/166). **Status: being built as prototypes** ([issue #168](https://github.com/Deovandski/Sinoi-the-fisherman/issues/168); Deovandski, 2026-12-03: "Add all of it! Nothing better than playing it live! There's a reason we're doing pre-production"). Each idea becomes a mode on the fight-box test screen (Debug › Fight box, the drop-down) and is ranked by playtests, like the first modes. See [Build status](#build-status-issue-168).
 
 > I want you to go on a research spree of other mobile games, specifically ones that have interactive play. Propose at least 15 more gimmicks for the "fishing". One of them I want is a flappy bird style play. Another will be like those games where you're running in place and the roads are coming from up down and you have to keep changing lines due to obstacles. We're packing all kinds of mini games here. Also look at the gimmicks on Deovandski repo for reference.
 
@@ -109,6 +109,16 @@ Twenty-four ideas, in four groups. The two Deo asked for come first. "Meter" say
 4. The rest, as fish need them.
 
 The cheap test for each: does it feel like **this fish** doing something (running upstream, diving, leaping), and is it readable in under three seconds?
+
+## Build status (issue #168)
+
+Every new mode is in `game/data/fight_modes.json`, can be picked on the fight-box test screen, and has a **Demo** (the toggle next to the drop-down): the mode plays itself with its own autoplay, so you can watch how it's meant to go before trying it. Demo catches don't count in the results. The same autoplay is what `game/tests/test_more_modes.gd` uses to check that good play fills the meter and doing nothing doesn't, at difficulty 0, 5 and 10. Swipes are read by one shared helper, `scripts/fight/swipe.gd`: a swipe counts as soon as the finger has gone 12 px within 0.45 s (mid-move, like Subway Surfers), or on release for a shorter flick.
+
+| # | Mode | Status |
+| --- | --- | --- |
+| 1 | Leap Run (tap) and **Leap Run: Hold** (its hold-to-rise variant) | Built (batch 1). One kick lifts the fish less than the gap, so the hardest level stays fair. |
+| 2 | River Run | Built (batch 1): 3 lanes when easy, 4 from the middle level up |
+| 3–24 | The rest | Coming in batches 2 to 4 |
 
 ## Open questions for Deovandski
 

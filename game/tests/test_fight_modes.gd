@@ -29,7 +29,7 @@ func _init() -> void:
 
 func _test_catalog() -> void:
 	var entries := FightCatalog.entries()
-	_check(entries.size() == 7, "catalog lists 7 modes")
+	_check(entries.size() >= 7, "catalog lists the 7 first modes and the newer ones (chapter 11, issue #168)")
 	var ids := {}
 	for e in entries:
 		for key in ["id", "name", "script", "fingers", "hint", "tuning"]:

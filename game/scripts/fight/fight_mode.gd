@@ -94,6 +94,18 @@ func motion(_acceleration: Vector3, _available: bool) -> void:
 	pass
 
 
+## A good player's input for this frame, for the tests and a demo (issue
+## #168): {"fingers": {index: pad position}, "touches": [[index, position,
+## pressed], ...]}. Empty = the mode has no autoplay.
+func autoplay(_delta: float) -> Dictionary:
+	return {}
+
+
+## True if autoplay() plays this mode (the test screen's Demo).
+func has_autoplay() -> bool:
+	return false
+
+
 ## Draw the mode in the box. `shadow` is always true now (the full
 ## picture): it's left from the two-box layout, where the box under the
 ## fingers only showed light outlines.
