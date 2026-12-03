@@ -1,0 +1,40 @@
+extends SceneTree
+## Art and sound status lights (issue #75).
+
+var _failures := 0
+
+
+func _init() -> void:
+	var missing := []
+	for item in AssetCatalog.items():
+		if not AssetStatus.has(AssetCatalog.key_of(item)):
+			missing.append(AssetCatalog.key_of(item))
+	for kind in ["music", "sfx"]:
+		for name in Sound.names(kind):
+			if not AssetStatus.has(kind + "/" + name):
+				missing.append(kind + "/" + name)
+	for name in Blip.SOUNDS:
+		if not AssetStatus.has("blip/" + name):
+			missing.append("blip/" + name)
+	_check(missing.is_empty(), "every asset has a light in data/asset_status.json (add: %s)" % [missing])
+	for key in AssetStatus.all():
+		_check(AssetStatus.STATES.has(str(AssetStatus.all()[key])), "%s's state is ai, wip or done" % key)
+	_check(AssetStatus.state("characters/sinoi") == "ai", "Sinoi is still AI")
+	_check(AssetStatus.state("not/listed") == "ai", "anything unlisted counts as AI")
+	var c := AssetStatus.counts(["characters/sinoi", "fish/fish_karkoi"])
+	_check(c.ai == 2 and c.wip == 0 and c.done == 0, "counts by state")
+	var lights := StatusLights.new("wip")
+	_check(lights.state == "wip" and lights.get_combined_minimum_size().y >= 27.0, "the lights show three rows")
+	lights.state = "nonsense"
+	_check(lights.state == "ai", "an unknown state shows as AI")
+	lights.free()
+	_check(StatusLights.label_of("ai") == "AI" and StatusLights.label_of("wip") == "Illustrator WIP" and StatusLights.label_of("done") == "Done!", "the rows say AI, Illustrator WIP and Done!")
+	if _failures == 0:
+		print("All status light tests passed.")
+	quit(1 if _failures > 0 else 0)
+
+
+func _check(condition: bool, label: String) -> void:
+	if not condition:
+		_failures += 1
+		print("  FAIL ", label)

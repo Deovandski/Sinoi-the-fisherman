@@ -14,6 +14,8 @@ var _grid: GridContainer
 var _tiles: Array[AssetPreview] = []
 var _items: Array[Dictionary] = []
 var _selected := 0
+var _lights: StatusLights
+var _counts: Label
 
 
 func _ready() -> void:
@@ -37,6 +39,16 @@ func _ready() -> void:
 	title.add_theme_font_size_override("font_size", 10)
 	title.add_theme_color_override("font_color", Color("f3e3b3"))
 	top.add_child(title)
+	# How much of the art is still AI, in the illustrator's hands, or done.
+	_counts = UiParts.small_label(Color("9fc3d6"))
+	_counts.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_counts.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	var all_keys := []
+	for item in AssetCatalog.items():
+		all_keys.append(AssetCatalog.key_of(item))
+	var c := AssetStatus.counts(all_keys)
+	_counts.text = tr("AI %d · WIP %d · Done %d") % [c.ai, c.wip, c.done]
+	top.add_child(_counts)
 
 	_picker = OptionButton.new()
 	_picker.set_anchors_preset(Control.PRESET_TOP_WIDE)
@@ -59,6 +71,17 @@ func _ready() -> void:
 	_preview.offset_bottom = 185
 	_preview.tapped.connect(func(): _step(1))
 	add_child(_preview)
+	# The picked item's lights: AI / Illustrator WIP / Done! (issue #75).
+	var plate := ColorRect.new()
+	plate.color = Color(0.03, 0.06, 0.1, 0.8)
+	plate.position = Vector2(4, 37)
+	plate.size = Vector2(76, 30)
+	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(plate)
+	_lights = StatusLights.new()
+	_lights.position = Vector2(6, 38)
+	_lights.size = _lights.get_combined_minimum_size()
+	add_child(_lights)
 
 	var row := HBoxContainer.new()
 	row.set_anchors_preset(Control.PRESET_TOP_WIDE)
@@ -108,6 +131,9 @@ func _show_category(index: int) -> void:
 		tile.item = _items[i]
 		tile.tapped.connect(_select.bind(i))
 		cell.add_child(tile)
+		var led := StatusLights.new(AssetStatus.state(AssetCatalog.key_of(_items[i])), true)
+		led.position = Vector2(TILE.x - 9, 2)
+		tile.add_child(led)
 		var name_label := UiParts.small_label(Color("9fc3d6"))
 		name_label.text = tr(str(_items[i].name))
 		name_label.custom_minimum_size = Vector2(TILE.x, 0)
@@ -129,6 +155,7 @@ func _select(index: int) -> void:
 	for i in _tiles.size():
 		_tiles[i].backdrop = Color("27435c") if i == index else Color("08121c")
 	_preview.item = _items[index]
+	_lights.state = AssetStatus.state(AssetCatalog.key_of(_items[index]))
 	_update_info()
 
 
