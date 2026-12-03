@@ -155,3 +155,18 @@ Status: **Kept** (in the design), **Cut** (rejected), **Testing** (prototype exi
 | 2026-12-02 | A short grace when a run starts before the tension climbs | Claude (#52) | Testing | At difficulty 10 a run snapped the line even for a player who stopped at once: the spin reading needs about 0.35 s to drop | [04 fight-box modes](04-fight-box-modes.md) |
 | 2026-12-02 | Home screen with just Play and Debug; the test screens and save tools move to Debug | Deo (#54) | Done | Play becomes the game; the tests stay reachable for playtesting *(inferred)* | [09 world map](09-world-map.md) |
 | 2026-12-02 | Version 0.2 | Deo (#54) | Done | The first build with a playable loop on the way *(inferred)* | |
+| 2026-12-02 | The main loop: better gear, better fish, more balls, more gear | Deo (#55) | Decided | The core of the game; the prototypes now stitch into it | [10 main loop](10-main-loop.md) |
+| 2026-12-02 | Fishing trips with 10 energy bars, shown on the left behind Sinoi | Deo (#55) | Decided | Energy, not time, limits a trip (active play only) *(inferred)* | [10 main loop](10-main-loop.md) |
+| 2026-12-02 | One energy bar per fish hooked, caught or lost | Deo (#55) | Decided | Deo's pick; every fight costs the same, so losing a fish hurts *(inferred)* | [10 main loop](10-main-loop.md) |
+| 2026-12-02 | One bar per fish caught only / per fight section | Claude (#55) | Cut | Deo picked one bar per fish hooked | [10 main loop](10-main-loop.md) |
+| 2026-12-02 | Pick day or night per trip, free choice with consequences | Deo (#55) | Decided | Freedom to go anywhere and do anything, and pay for it | [10 main loop](10-main-loop.md) |
+| 2026-12-02 | Sell the backpack at the place's market when the trip ends, then sleep (energy back) | Deo (#55) | Decided | Deo's pick | [10 main loop](10-main-loop.md) |
+| 2026-12-02 | Sell only in market towns; inns cost pearls away from home | Claude (#55) | Cut | Deo picked selling at the place's market and sleeping | [10 main loop](10-main-loop.md) |
+| 2026-12-02 | Market prices by region per fish, varying daily | Deo (#55) | Decided | Different markets want different fish, a reason to travel | [10 main loop](10-main-loop.md) |
+| 2026-12-02 | Daily prices seeded by day, place and fish | Claude (#55) | Proposed | Reloading can't reroll a price, so travel stays the way to a better one *(inferred)* | [10 main loop](10-main-loop.md) |
+| 2026-12-02 | Start with 30 pearls; each trip costs 5 | Deo (#55) | Decided | Deo's pick; trips cost something, as decided with the loans (#49) | [10 main loop](10-main-loop.md) |
+| 2026-12-02 | Places hold their own items | Deo (#55) | Idea | Another reason to travel | [10 main loop](10-main-loop.md) |
+| 2026-12-02 | Give treasures or fish to people for quests and bonds: lower prices, cosmetics; the store stays always buyable | Deo (#55) | Idea | Rewards play without locking gear behind it *(inferred)* | [10 main loop](10-main-loop.md) |
+| 2026-12-02 | Errands (e.g. Queen Neferteri's) can send Sinoi far, to places like Sundeath and Gandew | Deo (#55) | Idea | Gives far places a purpose; a liberty with the story, since the player controls Sinoi | [10 main loop](10-main-loop.md) |
+| 2026-12-02 | No fish freshness | Deo (#55) | Decided | No need to complicate it; packing the backpack is enough | [10 main loop](10-main-loop.md) |
+| 2026-12-02 | Until night fish exist, night raises difficulty a notch and pays a little more | Claude (#55) | Proposed | Night must be harder now, before the Hash variants (#48) *(inferred)* | [10 main loop](10-main-loop.md) |

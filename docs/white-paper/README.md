@@ -13,6 +13,7 @@ This folder is the foundation the game is built on. Deovandski Skibinski Junior 
 | [07 — The fishing scene](07-fishing-scene.md): the space above the fight box, Sinoi's animations, shore and boats, backgrounds from the world map, fish art, the catch dialog, mock art for the illustrator | Proposal, Dec 2, 2026 |
 | [08 — The backpack](08-backpack.md): Dredge's cargo hold, fish shapes, packing by touch, the backpack test screen | Prototype, Dec 2, 2026 |
 | [09 — The world map and travel](09-world-map.md): the map screen, routes and prices from the Vraki route table, where each place sits, what's open | Prototype, Dec 2, 2026 |
+| [10 — The main loop](10-main-loop.md): Play, trips with 10 energy, day or night, markets by place and day, sleep; later gear, places' items, gifts and bonds | Decisions and plan, Dec 2, 2026 |
 
 Related: [illustrator brief](../art/illustrator-brief.md), [building](../BUILDING.md), [save format](../SAVE_FORMAT.md).
 
