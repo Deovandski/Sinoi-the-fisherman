@@ -11,15 +11,22 @@ extends Node
 ##    always does what that button does;
 ## 4. on the home screen, back leaves the game, as before.
 ##
-## Web: the page keeps one extra history entry. Back pops it, the game goes
-## back a screen and puts it back; on the home screen it isn't put back, and
-## the browser goes on back. Browsers may skip an entry added without a tap
-## in between, so two quick backs with no tap may still leave the game.
+## Web: the page keeps one extra history entry while you're away from the
+## home screen. Back uses it up and the game goes back a screen; the entry is
+## added again a moment later (ARM_DELAY), never inside the back event itself
+## (issue #122: adding it there, while Chrome was still animating the back
+## swipe, left the game zoomed out with black borders for seconds). On the
+## home screen no entry is added, so back leaves the game the browser's own
+## way; the game never calls history.back() itself.
 
 const HOME := "res://scenes/main.tscn"
+## Seconds after a back before the entry is added again: Chrome's back-swipe
+## animation is over by then.
+const ARM_DELAY := 0.8
 
 var _popstate: JavaScriptObject
 var _armed := false
+var _since_back := 99.0
 
 
 func _ready() -> void:
@@ -39,10 +46,13 @@ func _notification(what: int) -> void:
 			get_tree().quit()
 
 
-## Web: the history entry is added on a tap, because browsers skip entries a
-## page adds without one.
-func _input(event: InputEvent) -> void:
-	if OS.has_feature("web") and not _armed and ((event is InputEventScreenTouch or event is InputEventMouseButton) and event.pressed):
+## Web: away from the home screen, keep the entry in place (added again a
+## moment after each back).
+func _process(delta: float) -> void:
+	if not OS.has_feature("web"):
+		return
+	_since_back += delta
+	if not _armed and _since_back >= ARM_DELAY and not _at_home():
 		_arm()
 
 
@@ -51,12 +61,24 @@ func _arm() -> void:
 	JavaScriptBridge.eval("history.pushState({ sinoiBack: 1 }, '')", true)
 
 
+## The entry is used up: go back a screen. On the home screen (an entry left
+## from before), do nothing; the next back leaves.
 func _on_popstate(_args: Array) -> void:
 	_armed = false
-	if go_back() == "leave":
-		JavaScriptBridge.eval("history.back()", true)
-	else:
-		_arm()
+	_since_back = 0.0
+	go_back_in_game()
+
+
+func _at_home() -> bool:
+	var scene := get_tree().current_scene
+	return scene != null and scene.scene_file_path == HOME
+
+
+## Back, but never leaving: on the home screen it does nothing.
+func go_back_in_game() -> String:
+	if _at_home() and get_tree().get_nodes_in_group("closes_on_back").filter(func(n): return n is CanvasItem and n.is_visible_in_tree()).is_empty():
+		return "none"
+	return go_back()
 
 
 ## Goes back one step. Returns what happened: "panel" (a panel closed),
