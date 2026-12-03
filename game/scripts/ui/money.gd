@@ -136,7 +136,10 @@ static func relabel(b: Button, format: String, amounts: Array) -> void:
 	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	b.add_child(row)
 	b.set_meta("money_row", row)
-	b.custom_minimum_size.x = row.get_combined_minimum_size().x + 10.0
+	# Measured once it's on screen: before that the theme's font isn't known
+	# and the width comes out far too big.
+	row.minimum_size_changed.connect(_fit.bind(b))
+	_fit.call_deferred(b)
 	if not b.has_meta("money_fades"):
 		b.set_meta("money_fades", true)
 		b.draw.connect(_fade.bind(b))
@@ -151,6 +154,14 @@ static func plain(b: Button, words: String) -> void:
 			old.queue_free()
 		b.remove_meta("money_row")
 	b.text = words
+
+
+static func _fit(b: Button) -> void:
+	if not is_instance_valid(b):
+		return
+	var row: Variant = b.get_meta("money_row", null)
+	if row is Control and is_instance_valid(row) and (row as Control).is_inside_tree():
+		b.custom_minimum_size.x = (row as Control).get_combined_minimum_size().x + 10.0
 
 
 static func _fade(b: Button) -> void:

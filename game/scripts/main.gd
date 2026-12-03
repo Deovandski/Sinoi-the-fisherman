@@ -182,4 +182,7 @@ func _on_play() -> void:
 	if not seen:
 		Trip.begin_game(SaveManager.data)
 		SaveManager.save_local()
+	if bool(SaveManager.data.get("play", {}).get("game_over", false)):
+		get_tree().change_scene_to_file("res://scenes/game_over.tscn")
+		return
 	get_tree().change_scene_to_file("res://scenes/play_map.tscn" if seen else "res://scenes/intro.tscn")

@@ -133,6 +133,7 @@ func _build_popup() -> void:
 
 ## At Sinoi's place: where to fish, day or night, and go; the market.
 func _build_here(place: Dictionary) -> void:
+	_build_loan()
 	var fish_in_bag := (SaveManager.data.play.get("backpack", {}).get("pieces", []) as Array).size()
 	if fish_in_bag > 0 and Market.has_market(_selected):
 		var market := Button.new()
@@ -164,6 +165,34 @@ func _build_here(place: Dictionary) -> void:
 	_box.add_child(_row([day, night]))
 	var go := Money.button(tr("Go fishing: %s"), [Trip.fee()], func(): fishing_chosen.emit(_selected, fishing[_kind], _night), 9)
 	_box.add_child(go)
+
+
+## What Sinoi owes, and paying it back (issue #49).
+func _build_loan() -> void:
+	var l := Trip.loan(SaveManager.data)
+	if l.is_empty():
+		return
+	var day := int(SaveManager.data.play.get("day", 1))
+	var left := int(l.due_day) - day
+	var warn := Color("e43b44") if left <= 1 else Color("ffd166")
+	_box.add_child(Money.text(tr("Owe %s by day %d") % ["%s", int(l.due_day)], [int(l.owed)], 7, warn))
+	if int(SaveManager.data.get("pearls", 0)) >= int(l.owed):
+		_box.add_child(Money.button(tr("Repay %s"), [int(l.owed)], func():
+			Trip.repay(SaveManager.data)
+			SaveManager.save_local()
+			Sound.play("coins")
+			_refresh_status()
+			_build_popup(), 8))
+	elif left <= 0:
+		_box.add_child(_small(tr("It's due today. If it's not paid by morning, the loan sharks come.")))
+
+
+func _borrow() -> void:
+	if Trip.borrow(SaveManager.data):
+		SaveManager.save_local()
+		Sound.play("coin")
+		_refresh_status()
+		_build_popup()
 
 
 ## Another place: the way there, its fare, and what's there.
@@ -219,14 +248,21 @@ func _on_fishing_chosen(place: String, fishing: Dictionary, is_night: bool) -> v
 		var sleep := Button.new()
 		sleep.text = tr("Sleep")
 		sleep.pressed.connect(func():
-			Trip.sleep(SaveManager.data)
+			var slept := Trip.sleep(SaveManager.data)
 			SaveManager.save_local()
 			Sound.play("sleep")
+			if slept == "sharks":
+				get_tree().change_scene_to_file(Trip.scene_after_sleep(slept))
+				return
 			_refresh_status()
 			_build_popup())
 		_box.add_child(sleep)
 	else:
 		_box.add_child(Money.text(tr("A trip costs %s; you have %s."), [Trip.fee(), int(SaveManager.data.get("pearls", 0))], 7, Color("d7e6ec")))
+		if Trip.can_borrow(SaveManager.data):
+			var terms := Trip.loan_terms()
+			_box.add_child(_small(tr("A lender will help, for a price. Pay back on time, or the loan sharks come for Sinoi.")))
+			_box.add_child(Money.button(tr("Borrow %s, owe %s") , [terms.amount, terms.repay], _borrow, 8))
 	_place_popup.call_deferred()
 
 

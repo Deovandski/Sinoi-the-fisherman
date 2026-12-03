@@ -191,9 +191,10 @@ func _on_sell() -> void:
 
 func _on_sleep() -> void:
 	Sound.play("sleep")
-	Trip.sleep(_save)
+	var result := Trip.sleep(_save)
 	SaveManager.save_local()
-	_to_map()
+	Market.after_trip = false
+	get_tree().change_scene_to_file(Trip.scene_after_sleep(result))
 
 
 func _to_map() -> void:

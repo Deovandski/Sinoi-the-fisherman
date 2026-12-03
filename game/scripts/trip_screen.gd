@@ -248,9 +248,9 @@ func _sleep() -> void:
 		Market.after_trip = true
 		get_tree().change_scene_to_file("res://scenes/market.tscn")
 		return
-	Trip.sleep(_save)
+	var result := Trip.sleep(_save)
 	SaveManager.save_local()
-	get_tree().change_scene_to_file("res://scenes/play_map.tscn")
+	get_tree().change_scene_to_file(Trip.scene_after_sleep(result))
 
 
 ## Leaving early ends the trip: the fee is spent, the energy left stays.
