@@ -106,7 +106,7 @@ Placeholder chiptune sound, made by `tools/sound_gen.py` (square, triangle and n
 - Each fish has a **base price per region** (`data/markets.json`): a fish from far away is worth more where it's rare, and local fish are cheap at home. Four price regions to start: the Sanbi coast, the islands (Endlessfog, Endlessboil, Tastyleaf), the northern lakes and the west. They're only for prices, not lore. Magatum sells for 1.5x by the northern lakes and 0.9x in Sanbi; Karkoi 0.7x in the west, where it's caught, and 1.4x on the islands.
 - Every game day the price moves from the base by up to ±25%. The roll comes from the day, the place and the fish, so a price doesn't change by reloading, and travelling to a better market is a real choice.
 - A fish's price = its catch value (quality and size from its pearl range, [chapter 06](06-fish-fights.md), 1.2x at night) × the region's factor × the day's swing.
-- **The market screen** lists every fish in the backpack with today's price here and how far today is from this market's usual price (green above, red below). Tap a fish to keep it (to sell somewhere that pays more); **Sell** sells the rest. After a trip it ends with **Sleep**; the Play map's pop-up also has **Market: sell N fish** whenever the backpack has fish. Every place has a market except Hifuna.
+- **The market screen** lists every fish in the backpack with today's price here and how far today is from this market's usual price (green above, red below). Tap a fish to keep it (to sell somewhere that pays more); **Sell** sells the rest. After a trip it ends with **Sleep**; the Play map's pop-up at Sinoi's place always has the market (**Market: sell N fish** when the backpack has fish, #123). Every place has a market except Hifuna.
 - Selling adds the pearls to the catch log and the journal, so the Journal's average payoff counts trip catches too.
 
 ![The end of a trip, rendered natively: Out of energy → To the market; the Sanbi market with today's prices (-14% today); sold; after Sleep, day 2 on the map.](img/2026-12-02-market.png)
@@ -174,10 +174,9 @@ Sundeath, Gandew, Hifuna and Bahyum have no water to fish (Bahyum: Deovandski, 2
 
 ## Save
 
-The `play` section of the save (versions 12, 13 and 15, [save format](../SAVE_FORMAT.md)): whether the intro was seen, the game day, energy, the trip in progress (place, kind, spot, day or night), the play backpack (kept apart from the Backpack test's, with each fish's catch data), the loan and whether the loan sharks came. The Music and Sound switches are in `settings` (version 14).
+The `play` section of the save ([save format](../SAVE_FORMAT.md)): whether the intro was seen, the game day, energy, the trip in progress (place, kind, spot, day or night), the play backpack (kept apart from the Backpack test's, with each fish's catch data), the loans (Forway, the loan sharks, bounties handed in, Itanema), whether the game is over, Sinoi's XP, level and skills, and an inn's buff. The music and sound effects volumes are in `settings`.
 
 ## Still open
 
 - Who gives quests, and what treasures are (ask Deo as gear and people come in).
 - Whether energy can be raised (food, gear) or bought back mid-trip.
-- Where Sinoi sleeps away from Sanbi (an inn that costs pearls was offered and not chosen; sleeping is free for now).
