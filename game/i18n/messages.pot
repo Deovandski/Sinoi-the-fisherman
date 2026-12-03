@@ -517,6 +517,29 @@ msgstr ""
 msgid "Good"
 msgstr ""
 
+#: scripts/fight/modes/cast_length.gd:70
+#: scripts/fight/modes/slingshot_cast.gd:94
+msgid "Perfect!"
+msgstr ""
+
+#: scripts/fight/modes/cast_length.gd:70
+#: scripts/fight/modes/slingshot_cast.gd:94
+msgid "In!"
+msgstr ""
+
+#: scripts/fight/modes/cast_length.gd:75
+msgid "Too short"
+msgstr ""
+
+#: scripts/fight/modes/cast_length.gd:75
+msgid "Too long"
+msgstr ""
+
+#: scripts/fight/modes/cast_length.gd:92
+#: scripts/fight/modes/slingshot_cast.gd:79
+msgid "It swam off"
+msgstr ""
+
 #: scripts/fight/modes/coral_spiral.gd:75
 msgid "Dive!"
 msgstr ""
@@ -548,6 +571,28 @@ msgstr ""
 #: scripts/fight/modes/deep_drop.gd:101
 #, c-format
 msgid "%d m"
+msgstr ""
+
+#: scripts/fight/modes/depth_lane.gd:40
+msgid "Follow the lane"
+msgstr ""
+
+#: scripts/fight/modes/harpoon_swing.gd:46
+msgid "Bullseye!"
+msgstr ""
+
+#: scripts/fight/modes/harpoon_swing.gd:46
+msgid "Hit!"
+msgstr ""
+
+#: scripts/fight/modes/harpoon_swing.gd:50
+#: scripts/fight/modes/shadow_taps.gd:46
+#: scripts/fight/modes/slingshot_cast.gd:99
+msgid "Missed"
+msgstr ""
+
+#: scripts/fight/modes/harpoon_swing.gd:63
+msgid "It dove!"
 msgstr ""
 
 #: scripts/fight/modes/leap_run.gd:98
@@ -617,6 +662,23 @@ msgstr ""
 msgid "Nice!"
 msgstr ""
 
+#: scripts/fight/modes/scale_colours.gd:78
+msgid "Wrong colour!"
+msgstr ""
+
+#: scripts/fight/modes/scale_colours.gd:103
+msgid "Dropped!"
+msgstr ""
+
+#: scripts/fight/modes/shadow_taps.gd:62
+#: scripts/ui/festival_notice.gd:30
+msgid "Got it"
+msgstr ""
+
+#: scripts/fight/modes/shadow_taps.gd:66
+msgid "Just a ripple"
+msgstr ""
+
 #: scripts/fight/modes/shake_rub.gd:49
 msgid "Shake!"
 msgstr ""
@@ -647,6 +709,18 @@ msgstr ""
 
 #: scripts/fight/modes/slide_guide.gd:24
 msgid "Back on the ring!"
+msgstr ""
+
+#: scripts/fight/modes/spinning_snag.gd:79
+msgid "Clash!"
+msgstr ""
+
+#: scripts/fight/modes/spinning_snag.gd:89
+msgid "Tied!"
+msgstr ""
+
+#: scripts/fight/modes/spinning_snag.gd:96
+msgid "It's loosening"
 msgstr ""
 
 #: scripts/fight/modes/tap_tempo.gd:134
@@ -1809,10 +1883,6 @@ msgstr[1] ""
 msgid "During the festival a White Roundie is always on the shore there, eats more fish, and pays you back more often."
 msgstr ""
 
-#: scripts/ui/festival_notice.gd:30
-msgid "Got it"
-msgstr ""
-
 #: scripts/ui/money.gd:84
 msgid "Pearl"
 msgstr ""
@@ -2199,6 +2269,62 @@ msgstr ""
 
 #. data/fight_modes.json: wave_ride.hint
 msgid "A storm swell. Hold on the way down a wave to dive and pick up speed; let go to fly off the crest. Land on the far side's downslope."
+msgstr ""
+
+#. data/fight_modes.json: cast_length.name
+msgid "Cast Length"
+msgstr ""
+
+#. data/fight_modes.json: cast_length.hint
+msgid "Hold to pay out line, let go to cast. Land the lure inside the ripple: the middle is best."
+msgstr ""
+
+#. data/fight_modes.json: slingshot_cast.name
+msgid "Slingshot Cast"
+msgstr ""
+
+#. data/fight_modes.json: slingshot_cast.hint
+msgid "Press, drag back and let go: the lure flies the other way. Mind the wind arrow at the top."
+msgstr ""
+
+#. data/fight_modes.json: harpoon_swing.name
+msgid "Harpoon Swing"
+msgstr ""
+
+#. data/fight_modes.json: harpoon_swing.hint
+msgid "The aim sways over the fish below. Tap to throw when it's over the fish's middle."
+msgstr ""
+
+#. data/fight_modes.json: spinning_snag.name
+msgid "Spinning Snag"
+msgstr ""
+
+#. data/fight_modes.json: spinning_snag.hint
+msgid "Tap to throw a hook into the spinning kelp. Never into a hook that's already there."
+msgstr ""
+
+#. data/fight_modes.json: scale_colours.name
+msgid "Scale Colours"
+msgstr ""
+
+#. data/fight_modes.json: scale_colours.hint
+msgid "Tap to kick the lure up. It only passes the part of each ring in its own colour; a glowing fish changes its colour."
+msgstr ""
+
+#. data/fight_modes.json: shadow_taps.name
+msgid "Shadow Taps"
+msgstr ""
+
+#. data/fight_modes.json: shadow_taps.hint
+msgid "Tap the dark fish shadows as they scroll down. Never the ripples, and don't let a shadow slip past."
+msgstr ""
+
+#. data/fight_modes.json: depth_lane.name
+msgid "Depth Lane"
+msgstr ""
+
+#. data/fight_modes.json: depth_lane.hint
+msgid "Drag up and down to keep the lure inside the fish's depth lane as it scrolls in."
 msgstr ""
 
 #. data/places.json: Sanbi.water

@@ -1,0 +1,108 @@
+extends FightMode
+## Shadow Taps (issue #168, Piano Tiles style; chapter 11): four lanes of
+## water scroll down. Tap the dark fish shadows as they come, never the
+## empty ripples. A shadow tapped fills the meter; tapping a ripple or open
+## water, or letting a shadow slip past the bottom, drains it. Up to two
+## fingers.
+
+const LANES := 4
+
+var shadows: Array = []   # {lane, y, kind: "fish"/"ripple", done}
+var _next := 0.0
+var _last_lane := -1
+
+
+func max_fingers() -> int:
+	return 2
+
+
+func lane_w() -> float:
+	return side / LANES
+
+
+func tile_h() -> float:
+	return num("length", 22.0)
+
+
+func _step(delta: float, _fingers: Dictionary) -> float:
+	var out := 0.0
+	_next -= delta
+	if _next <= 0.0:
+		_next = num("spacing", 0.55)
+		var lane := rng.randi_range(0, LANES - 1)
+		if lane == _last_lane:
+			lane = (lane + 1 + rng.randi_range(0, LANES - 2)) % LANES
+		_last_lane = lane
+		shadows.append({"lane": lane, "y": -tile_h(), "kind": "fish", "done": false})
+		if rng.randf() < num("ripples", 0.3):
+			var other := (lane + 1 + rng.randi_range(0, LANES - 2)) % LANES
+			shadows.append({"lane": other, "y": -tile_h(), "kind": "ripple", "done": false})
+	for s in shadows:
+		s.y += num("speed", 60.0) * delta
+		if not s.done and s.kind == "fish" and s.y > side:
+			s.done = true
+			out -= num("drain", 0.08)
+			judge(0.0)
+			pop(Vector2((s.lane + 0.5) * lane_w(), side - 8.0), tr("Missed"), RED)
+			sfx("miss")
+	shadows = shadows.filter(func(s): return s.y < side + 4.0)
+	return out
+
+
+func touch(_index: int, at: Vector2, pressed: bool) -> float:
+	if not pressed:
+		return 0.0
+	var lane := clampi(int(at.x / lane_w()), 0, LANES - 1)
+	for s in shadows:
+		if s.done or s.lane != lane or at.y < s.y - 4.0 or at.y > s.y + tile_h() + 4.0:
+			continue
+		s.done = true
+		if s.kind == "fish":
+			judge(1.0)
+			pop(Vector2((lane + 0.5) * lane_w(), s.y), tr("Got it"), GREEN)
+			sfx("hit")
+			return num("fill", 0.05)
+		judge(0.0)
+		pop(Vector2((lane + 0.5) * lane_w(), s.y), tr("Just a ripple"), RED)
+		sfx("miss")
+		return -num("drain", 0.08)
+	judge(0.0)
+	sfx("miss")
+	return -num("drain", 0.08) * 0.5
+
+
+func has_autoplay() -> bool:
+	return true
+
+
+## Taps the lowest shadow once it's in the bottom half.
+func autoplay(_delta: float) -> Dictionary:
+	var best: Dictionary = {}
+	for s in shadows:
+		if s.done or s.kind != "fish" or s.y < side * 0.45:
+			continue
+		if best.is_empty() or s.y > best.y:
+			best = s
+	if best.is_empty():
+		return {}
+	var at := Vector2((best.lane + 0.5) * lane_w(), best.y + tile_h() / 2.0 + num("speed", 60.0) / 60.0)
+	return {"touches": [[0, at, true], [0, at, false]]}
+
+
+func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
+	for k in range(1, LANES):
+		canvas.draw_line(Vector2(k * lane_w(), 0), Vector2(k * lane_w(), side), Color(1, 1, 1, 0.08), 1.0)
+	for s in shadows:
+		var x: float = s.lane * lane_w()
+		var rect := Rect2(x + 3.0, s.y, lane_w() - 6.0, tile_h())
+		if s.kind == "fish":
+			if s.done:
+				continue
+			var mid := rect.get_center()
+			canvas.draw_circle(mid, minf(rect.size.x, rect.size.y) * 0.32, Color(0, 0, 0, 0.55))
+			canvas.draw_circle(mid + Vector2(0, -rect.size.y * 0.25), minf(rect.size.x, rect.size.y) * 0.22, Color(0, 0, 0, 0.55))
+			canvas.draw_colored_polygon(PackedVector2Array([mid + Vector2(0, rect.size.y * 0.25), mid + Vector2(-4, rect.size.y * 0.48), mid + Vector2(4, rect.size.y * 0.48)]), Color(0, 0, 0, 0.55))
+		else:
+			ring(canvas, rect.get_center(), 5.0, Color(WHITE, 0.35 if not s.done else 0.1))
+			ring(canvas, rect.get_center(), 9.0, Color(WHITE, 0.2 if not s.done else 0.05))
+	canvas.draw_line(Vector2(0, side - 1), Vector2(side, side - 1), Color(RED, 0.4), 1.0)
