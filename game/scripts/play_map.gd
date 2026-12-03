@@ -114,7 +114,12 @@ func _on_picked(id: String) -> void:
 	if _zooming:
 		finish_zoom()
 		return
-	_selected = id if id != "" else _map.here
+	var tapped := id if id != "" else _map.here
+	# Tapping the place whose pop-up is open closes it (issue #123).
+	if _popup.visible and tapped == _selected and id != "":
+		close_popup()
+		return
+	_selected = tapped
 	_map.selected = "" if _selected == _map.here else _selected
 	_map.trip = Travel.find(_map.here, _selected) if _selected != _map.here else {}
 	_build_popup()
@@ -124,11 +129,24 @@ func _build_popup() -> void:
 	for child in _box.get_children():
 		child.queue_free()
 	var place := Travel.place(_selected)
+	# The place's name, with an X at the top right that closes the pop-up
+	# (issue #123).
+	var head := HBoxContainer.new()
 	var title := Label.new()
 	title.text = tr(str(place.get("name", _selected)))
 	title.add_theme_font_size_override("font_size", 9)
 	title.add_theme_color_override("font_color", Color("ffd166"))
-	_box.add_child(title)
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(title)
+	var x := Button.new()
+	x.text = "X"
+	x.tooltip_text = tr("Close")
+	x.add_theme_font_size_override("font_size", 7)
+	x.custom_minimum_size = Vector2(12, 11)
+	x.focus_mode = Control.FOCUS_NONE
+	x.pressed.connect(close_popup)
+	head.add_child(x)
+	_box.add_child(head)
 	if _selected == _map.here:
 		_build_here(place)
 	else:
@@ -144,10 +162,11 @@ func _build_popup() -> void:
 ## At Sinoi's place: where to fish, day or night, and go; the market.
 func _build_here(place: Dictionary) -> void:
 	_build_loan()
+	# The market is always there where there is one, fish or not (issue #123).
 	var fish_in_bag := (SaveManager.data.play.get("backpack", {}).get("pieces", []) as Array).size()
-	if fish_in_bag > 0 and Market.has_market(_selected):
+	if Market.has_market(_selected):
 		var market := Button.new()
-		market.text = tr_n("Market: sell %d fish", "Market: sell %d fish", fish_in_bag) % fish_in_bag
+		market.text = tr_n("Market: sell %d fish", "Market: sell %d fish", fish_in_bag) % fish_in_bag if fish_in_bag > 0 else tr("Market")
 		market.add_theme_font_size_override("font_size", 8)
 		market.pressed.connect(func():
 			Market.after_trip = false
@@ -295,6 +314,23 @@ func _on_fishing_chosen(place: String, fishing: Dictionary, is_night: bool) -> v
 		if Loans.has_embassy(_selected):
 			_box.add_child(_small(tr("Short on pearls? The Forway embassy lends.")))
 	_place_popup.call_deferred()
+
+
+## Closes the place pop-up (its X, tapping the same place again, or back).
+func close_popup() -> void:
+	_popup.visible = false
+	_selected = _map.here
+	_map.selected = ""
+	_map.trip = {}
+
+
+## Back (BackNav, issue #108): closes the pop-up first, then goes home.
+func go_back() -> bool:
+	if _popup.visible:
+		close_popup()
+	else:
+		get_tree().change_scene_to_file("res://scenes/main.tscn")
+	return true
 
 
 ## Above the place, inside the map; below it if there's no room above.
