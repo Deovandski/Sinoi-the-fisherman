@@ -87,6 +87,8 @@ def collect() -> dict:
     support = data("credits.json").get("support_text")
     if support:
         add(po_escape(support), None, "#. data/credits.json: support_text")
+    for part, words in data("credits.json").get("support_screen", {}).items():
+        add(po_escape(words), None, f"#. data/credits.json: support_screen.{part}")
     return found
 
 

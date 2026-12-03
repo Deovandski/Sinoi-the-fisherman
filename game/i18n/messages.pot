@@ -116,7 +116,7 @@ msgid "Throw back"
 msgstr ""
 
 #: scripts/backpack/pack_overlay.gd:68
-#: scripts/ui/settings_panel.gd:51
+#: scripts/ui/settings_panel.gd:21
 msgid "Done"
 msgstr ""
 
@@ -171,7 +171,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: scripts/debug_menu.gd:27
-#: scripts/main.gd:83
+#: scripts/main.gd:84
 msgid "Debug"
 msgstr ""
 
@@ -657,41 +657,46 @@ msgstr ""
 msgid "Read more on %s"
 msgstr ""
 
-#: scripts/main.gd:66
+#: scripts/main.gd:67
 msgid "New version ready: tap to update"
 msgstr ""
 
-#: scripts/main.gd:69
+#: scripts/main.gd:70
 msgid "Sinoi the Fisherman"
 msgstr ""
 
-#: scripts/main.gd:70
+#: scripts/main.gd:71
 #, c-format
 msgid "Pre-production build %s"
 msgstr ""
 
-#: scripts/main.gd:71
+#: scripts/main.gd:72
 msgid "Made for touch screens. A mouse works for testing."
 msgstr ""
 
-#: scripts/main.gd:80
+#: scripts/main.gd:81
 msgid "Play"
 msgstr ""
 
-#: scripts/main.gd:96
-msgid "eBooks on Amazon"
-msgstr ""
-
 #: scripts/main.gd:97
-msgid "World Lore"
+#: scripts/support_screen.gd:34
+msgid "Support us"
 msgstr ""
 
-#: scripts/main.gd:140
+#: scripts/main.gd:103
+msgid "GitHub"
+msgstr ""
+
+#: scripts/main.gd:104
+msgid "Website"
+msgstr ""
+
+#: scripts/main.gd:147
 #, c-format
 msgid "%s   Catches: %d"
 msgstr ""
 
-#: scripts/main.gd:141
+#: scripts/main.gd:148
 #: scripts/world_map.gd:88
 #, c-format
 msgid "At %s"
@@ -765,6 +770,7 @@ msgid "Sold for %s."
 msgstr ""
 
 #: scripts/play_map.gd:49
+#: scripts/support_screen.gd:32
 msgid "< Home"
 msgstr ""
 
@@ -1039,7 +1045,7 @@ msgid "Music (loops)"
 msgstr ""
 
 #: scripts/sounds_screen.gd:75
-#: scripts/ui/settings_panel.gd:49
+#: scripts/ui/settings_panel.gd:19
 msgid "Sound effects"
 msgstr ""
 
@@ -1065,6 +1071,30 @@ msgstr ""
 #: scripts/sounds_screen.gd:140
 #, c-format
 msgid "Played %s"
+msgstr ""
+
+#: scripts/support_screen.gd:53
+msgid "Deovandski on a throne, in a yellow dragon robe, between two attendants in blue"
+msgstr ""
+
+#: scripts/support_screen.gd:55
+msgid "deovandski.com"
+msgstr ""
+
+#: scripts/support_screen.gd:55
+msgid "Wizard Deo Solutions"
+msgstr ""
+
+#: scripts/support_screen.gd:58
+msgid "The cast of A Husband Out of This World, bowing under the title"
+msgstr ""
+
+#: scripts/support_screen.gd:60
+msgid "Read it free"
+msgstr ""
+
+#: scripts/support_screen.gd:60
+msgid "eBooks on Amazon"
 msgstr ""
 
 #: scripts/touch_test.gd:89
@@ -1240,15 +1270,15 @@ msgid "Tap to close"
 msgstr ""
 
 #: scripts/ui/settings_gear.gd:17
-#: scripts/ui/settings_panel.gd:47
+#: scripts/ui/settings_panel.gd:17
 msgid "Settings"
 msgstr ""
 
-#: scripts/ui/settings_panel.gd:48
+#: scripts/ui/settings_panel.gd:18
 msgid "Music"
 msgstr ""
 
-#: scripts/ui/settings_panel.gd:90
+#: scripts/ui/settings_panel.gd:59
 msgid "Off"
 msgstr ""
 
@@ -1711,4 +1741,12 @@ msgstr[1] ""
 
 #. data/credits.json: support_text
 msgid "Brought to you by Deovandski, author of the #HusbandOutWorld series and CEO/Founder of Wizard Deo Solutions. Have fun! If you want to support me, buy the eBooks on Amazon, or host a West March D&D campaign using the World Lore."
+msgstr ""
+
+#. data/credits.json: support_screen.maker
+msgid "Brought to you by Deovandski, CEO/Founder of Wizard Deo Solutions, and Author of #HusbandOutWorld series!"
+msgstr ""
+
+#. data/credits.json: support_screen.series
+msgid "You can read everything for free on the official website! If you want to support the series, buy the eBooks on Amazon! Also spreading the word around is greatly appreciated! That's all we ask :)"
 msgstr ""

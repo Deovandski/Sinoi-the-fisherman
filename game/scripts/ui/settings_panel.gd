@@ -1,5 +1,5 @@
 class_name SettingsPanel
-extends Control
+extends OverlayPanel
 ## Settings (issue #91): the Music and Sound effects volumes, as sliders
 ## from 0 (off) to 100%. Opened by the gear (SettingsGear). Changes are heard
 ## at once and saved when a slider is let go and when the panel closes.
@@ -7,51 +7,20 @@ extends Control
 ##
 ##   SettingsPanel.show_for(some_control)
 
-const WIDTH := 150.0
-
-var _panel: PanelContainer
-
 
 static func show_for(from: Node) -> SettingsPanel:
-	var panel := SettingsPanel.new()
-	var host: Node = from.get_tree().current_scene if from.get_tree().current_scene != null else from.get_tree().root
-	host.add_child(panel)
-	panel.build()
-	return panel
-
-
-func _ready() -> void:
-	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	mouse_filter = Control.MOUSE_FILTER_STOP
-	move_to_front()
+	return OverlayPanel.open(SettingsPanel.new(), from) as SettingsPanel
 
 
 func build() -> void:
-	var dim := ColorRect.new()
-	dim.color = Color(0.03, 0.05, 0.09, 0.7)
-	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(dim)
-	_panel = PanelContainer.new()
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color("101d2c")
-	style.border_color = Color("9fc3d6")
-	style.set_border_width_all(1)
-	style.set_content_margin_all(6)
-	_panel.add_theme_stylebox_override("panel", style)
-	_panel.custom_minimum_size = Vector2(WIDTH, 0)
-	add_child(_panel)
-	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 4)
-	_panel.add_child(box)
-	box.add_child(_label(tr("Settings"), 10, Color("f3e3b3")))
+	super.build()
+	box.add_child(label(tr("Settings"), 10, Color("f3e3b3")))
 	box.add_child(_slider_row(tr("Music"), "music_volume", ""))
 	box.add_child(_slider_row(tr("Sound effects"), "sounds_volume", "coin"))
 	var done := Button.new()
 	done.text = tr("Done")
 	done.pressed.connect(close)
 	box.add_child(done)
-	_center.call_deferred()
 
 
 func _slider_row(title: String, key: String, sample: String) -> VBoxContainer:
@@ -59,10 +28,10 @@ func _slider_row(title: String, key: String, sample: String) -> VBoxContainer:
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 1)
 	var head := HBoxContainer.new()
-	var title_label := _label(title, 8, Color("eef6fa"))
+	var title_label := label(title, 8, Color("eef6fa"))
 	title_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(title_label)
-	var pct := _label("", 8, Color("9fc3d6"))
+	var pct := label("", 8, Color("9fc3d6"))
 	head.add_child(pct)
 	col.add_child(head)
 	var slider := HSlider.new()
@@ -134,24 +103,4 @@ func _save() -> void:
 
 func close() -> void:
 	_save()
-	queue_free()
-
-
-func _center() -> void:
-	_panel.reset_size()
-	_panel.position = ((size - _panel.size) / 2.0).round()
-
-
-func _label(text: String, font_size: int, color: Color) -> Label:
-	var l := Label.new()
-	l.text = text
-	l.add_theme_font_size_override("font_size", font_size)
-	l.add_theme_color_override("font_color", color)
-	return l
-
-
-func _gui_input(event: InputEvent) -> void:
-	# A tap outside the panel closes it.
-	if event is InputEventMouseButton and not event.pressed and not _panel.get_global_rect().has_point(event.global_position):
-		close()
-		accept_event()
+	super.close()

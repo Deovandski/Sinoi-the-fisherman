@@ -23,6 +23,12 @@ static func support_text() -> String:
 	return str(data().get("support_text", ""))
 
 
-## A link by name: "amazon", "world_lore" or "series".
+## A link by name: "amazon", "world_lore", "series", "github", "website",
+## "deovandski" or "wizard_deo".
 static func link(link_name: String) -> String:
 	return str(data().get("links", {}).get(link_name, ""))
+
+
+## The Support us screen's words (issue #96): "maker" or "series".
+static func support_screen(part: String) -> String:
+	return str(data().get("support_screen", {}).get(part, ""))
