@@ -735,7 +735,7 @@ def bg_deltacross():
     return L, water, {"stand_x": 36, "vantage": "shore"}
 
 
-@spot("flatland_lake", "The big lake by Flatland: deep cold water under Fuhrair's snowy peaks.", "boat")
+@spot("flatland_lake", "Lukewarm Lake, by Flatland, home of the Fihi: deep cold water under Fuhrair's snowy peaks.", "boat")
 def bg_flatland_lake():
     L = {k: new(W, H) for k in ("sky", "clouds", "far", "near", "fg")}
     bands(L["sky"], 0, HORIZON, ["navy", "blue_dk", "blue", "grey_lt"])

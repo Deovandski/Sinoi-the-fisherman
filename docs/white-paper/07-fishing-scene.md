@@ -104,7 +104,7 @@ From the [world map](https://github.com/Deovandski/HusbandOutWorld/blob/main/Leg
 | --- | --- | --- | --- |
 | **Waterfall** | Falls, river | Grinds grain; the fishmeal centre (dried Sanbi fish) of the region | Spray and mill wheels animate |
 | **Cruro wetlands** | Swamp, channels | Cruros act on instinct; visitors rarely come | A danger spot; maybe where Bagnazu (catfish) lives |
-| **Lukewarm Lake** (Buhraies Lake) | Lake | "Known for Fihi, who developed a taste for human flesh" | Fihi is a canon fish; where it is on the map needs checking with Deovandski |
+| **Lukewarm Lake** (Buhraies Lake) | Lake | "Known for Fihi, who developed a taste for human flesh" | Fihi is a canon fish; the lake is the one by Flatland (Deovandski, 2026-12-02) |
 | **Sweetlake** | Lake | An island of Sweet Sting nests, "extremely dangerous" | Big flowers, buzzing; a late-game spot |
 | **Tolerideme lakes** | Lakes | Pink trees, the Tolerideme kingdom | Soft pink palette, a calm, pretty spot |
 | **Triangle** | Stormy coast | Triangle-shaped buildings that "survived the harsh storms from the sea" | Rain and big waves |
@@ -160,7 +160,7 @@ Everything is in `game/assets/placeholder/`, drawn at 1x by `python3 tools/mock_
 - **Day and night** replaces "a fixed time of day per spot": each spot needs a night look.
 - **Throwing back pays nothing**; it's for making room.
 - **Boats: prices and capacity later.**
-- **The world map in the game**, travel by circles from Sanbi ([issue #47](https://github.com/Deovandski/Sinoi-the-fisherman/issues/47)). Lukewarm Lake's place on the map gets checked there; see [chapter 09](09-world-map.md).
+- **The world map in the game**, travel by circles from Sanbi ([issue #47](https://github.com/Deovandski/Sinoi-the-fisherman/issues/47)). Lukewarm Lake is the lake by Flatland (Deovandski, 2026-12-02); see [chapter 09](09-world-map.md).
 
 ## Open questions
 

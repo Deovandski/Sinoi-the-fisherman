@@ -44,8 +44,8 @@ The Vraki code stores routes, not positions, so each place's icon was found by e
 | Hifuna | 1416, 24 | None (the irradiated north) | |
 | Tolerideme | 1368, 144 | Lakes | |
 | Wingarest | 1572, 150 | Lakes | |
-| Bahyum | 1128, 204 | Big lake (Lukewarm Lake?) | |
-| Flatland | 876, 276 | Big lake (Lukewarm Lake?) | Flatland lake |
+| Bahyum | 1128, 204 | Lakes | |
+| Flatland | 876, 276 | Lukewarm Lake | Lukewarm Lake (`flatland_lake`) |
 | Fuhrair | 870, 48 | Big lake (north end) | |
 | Old Fuhrair | 792, 378 | Rivers | |
 | Gandew | 228, 100 | None (desert) | |
@@ -59,7 +59,7 @@ The Vraki code stores routes, not positions, so each place's icon was found by e
 | Endlessfog | 1854, 822 | Open sea, island | Endlessfog |
 | Endlessboil | 2010, 918 | A boiling lake | |
 
-- **Lukewarm Lake:** the big unlabeled lake between Flatland, Bahyum and Fuhrair is probably Lukewarm (Buhraies) Lake, home of the Fihi *(inferred; not named on the map)*. **Why: ask Deo** to confirm.
+- **Lukewarm Lake** (Buhraies Lake), home of the Fihi, is the lake by Flatland (Deovandski, 2026-12-02; it isn't named on the map). Its spot keeps the id `flatland_lake`, shown as Lukewarm Lake.
 - Hifuna, Gandew and Sundeath have no water to fish; they stay on the map because the routes pass through them, and Hifuna is where the Hash variants come from (#48).
 
 ## Save
