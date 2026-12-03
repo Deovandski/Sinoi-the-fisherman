@@ -121,8 +121,8 @@ func _water_line(place: Dictionary) -> String:
 
 func _spots_line(id: String) -> String:
 	var names := []
-	for s in Travel.place(id).get("spots", []):
-		names.append(tr(str(SpotCatalog.spot(str(s)).get("name", s))))
+	for f in Travel.fishing(id):
+		names.append(Travel.kind_name(str(f.kind)))
 	return tr("Fishing: %s") % ", ".join(names) if not names.is_empty() else tr("No fishing spot here yet")
 
 

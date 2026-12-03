@@ -33,6 +33,7 @@ The Vraki campaign's [route table](https://github.com/Deovandski/Vraki-West-Marc
 
 The Vraki code stores routes, not positions, so each place's icon was found by eye on the 2400 x 1200 travel map and stored as a fraction of its width and height (`game/data/places.json`), so a bigger or redrawn map still lines up. Checked by drawing the dots back onto the map.
 
+<!-- Since #58 each place's fishing (kind + spot) is in places.json; the table keeps the scan. -->
 | Place | x, y (px of 2400 x 1200) | Water | Spots so far |
 | --- | --- | --- | --- |
 | Sanbi | 1442, 608 | Sea, harbour | Sanbi docks, Sanbi bay |

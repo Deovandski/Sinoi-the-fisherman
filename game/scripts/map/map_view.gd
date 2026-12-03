@@ -35,6 +35,12 @@ var trip := {}:
 ## Where the map's top-left corner is drawn (0 or less: the map is bigger
 ## than the view).
 var offset := Vector2.ZERO
+## Map pixels per screen pixel: 1 is the art's own size; less shows more of
+## the world (the Play map zooms in from the whole world to Sinoi).
+var zoom := 1.0:
+	set(value):
+		zoom = maxf(value, 0.05)
+		_clamp()
 
 var _press_at := Vector2.ZERO
 var _press_offset := Vector2.ZERO
@@ -60,8 +66,18 @@ func map_pos(id: String) -> Vector2:
 
 
 func center_on(id: String) -> void:
-	offset = (size / 2.0 - map_pos(id)).round()
+	offset = (size / 2.0 - map_pos(id) * zoom).round()
 	_clamp()
+
+
+## Where a place is in this control.
+func screen_pos(id: String) -> Vector2:
+	return offset + map_pos(id) * zoom
+
+
+## The zoom that shows the whole map's width.
+func fit_zoom() -> float:
+	return size.x / map_size().x if map_size().x > 0.0 else 1.0
 
 
 ## The place nearest `at` (in this control) within reach of a finger, or "".
@@ -69,7 +85,7 @@ func place_at(at: Vector2) -> String:
 	var best := ""
 	var best_d := HIT
 	for p in Travel.places():
-		var d := (offset + map_pos(str(p.id))).distance_to(at)
+		var d := screen_pos(str(p.id)).distance_to(at)
 		if d <= best_d:
 			best = str(p.id)
 			best_d = d
@@ -77,7 +93,7 @@ func place_at(at: Vector2) -> String:
 
 
 func _clamp() -> void:
-	var m := map_size()
+	var m := map_size() * zoom
 	offset.x = (size.x - m.x) / 2.0 if m.x <= size.x else clampf(offset.x, size.x - m.x, 0.0)
 	offset.y = (size.y - m.y) / 2.0 if m.y <= size.y else clampf(offset.y, size.y - m.y, 0.0)
 	offset = offset.round()
@@ -109,17 +125,17 @@ func _gui_input(event: InputEvent) -> void:
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color("124e89"))
 	if texture != null:
-		draw_texture(texture, offset)
+		draw_texture_rect(texture, Rect2(offset, map_size() * zoom), false)
 	# The route: gold lines along its legs, place to place.
 	for leg in trip.get("legs", []):
-		var a := offset + map_pos(str(leg.from))
-		var b := offset + map_pos(str(leg.to))
+		var a := screen_pos(str(leg.from))
+		var b := screen_pos(str(leg.to))
 		draw_line(a, b, INK, 3.0)
 		draw_line(a, b, ROUTE, 1.0)
 	var font := ThemeDB.fallback_font
 	for p in Travel.places():
 		var id := str(p.id)
-		var at := offset + map_pos(id)
+		var at := screen_pos(id)
 		if not Rect2(Vector2(-40, -20), size + Vector2(80, 40)).has_point(at):
 			continue
 		var color := HERE if id == here else (PICKED if id == selected else PLACE)

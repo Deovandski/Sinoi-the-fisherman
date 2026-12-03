@@ -174,6 +174,7 @@ msgstr ""
 
 #: scripts/debug_menu.gd:49
 #: scripts/journal_screen.gd:29
+#: scripts/play_map.gd:53
 msgid "Journal"
 msgstr ""
 
@@ -551,6 +552,97 @@ msgstr ""
 msgid "At %s"
 msgstr ""
 
+#: scripts/map/travel.gd:137
+msgid "Shore"
+msgstr ""
+
+#. data/places.json: SweetLake.water
+#: scripts/map/travel.gd:139
+msgid "Lake"
+msgstr ""
+
+#: scripts/map/travel.gd:141
+msgid "River"
+msgstr ""
+
+#: scripts/map/travel.gd:143
+msgid "Ocean"
+msgstr ""
+
+#: scripts/play_map.gd:48
+msgid "< Home"
+msgstr ""
+
+#: scripts/play_map.gd:137
+msgid "Nothing to fish here yet."
+msgstr ""
+
+#: scripts/play_map.gd:138
+#: scripts/world_map.gd:119
+#, c-format
+msgid "Water: %s"
+msgstr ""
+
+#: scripts/play_map.gd:141
+msgid "Go fishing nearby:"
+msgstr ""
+
+#: scripts/play_map.gd:150
+msgid "Day"
+msgstr ""
+
+#: scripts/play_map.gd:152
+msgid "Night"
+msgstr ""
+
+#: scripts/play_map.gd:156
+msgid "Go fishing"
+msgstr ""
+
+#: scripts/play_map.gd:166
+msgid "No way there from here."
+msgstr ""
+
+#: scripts/play_map.gd:171
+#: scripts/world_map.gd:111
+#, c-format
+msgid "%d circle"
+msgid_plural "%d circles"
+msgstr[0] ""
+msgstr[1] ""
+
+#: scripts/play_map.gd:175
+#: scripts/world_map.gd:126
+#, c-format
+msgid "Fishing: %s"
+msgstr ""
+
+#: scripts/play_map.gd:175
+msgid "Nothing to fish there yet."
+msgstr ""
+
+#: scripts/play_map.gd:181
+#: scripts/world_map.gd:115
+#, c-format
+msgid "Travel: %d pearls"
+msgstr ""
+
+#: scripts/play_map.gd:184
+#: scripts/world_map.gd:115
+#, c-format
+msgid "Need %d pearls (you have %d)"
+msgstr ""
+
+#: scripts/play_map.gd:204
+msgid "Fishing trips come next."
+msgstr ""
+
+#: scripts/play_map.gd:221
+#: scripts/world_map.gd:83
+#, c-format
+msgid "At %s, %d pearls"
+msgstr ""
+
 #: scripts/touch_test.gd:89
 #, c-format
 msgid "%d finger"
@@ -605,11 +697,6 @@ msgstr ""
 msgid "+%d (test)"
 msgstr ""
 
-#: scripts/world_map.gd:83
-#, c-format
-msgid "At %s, %d pearls"
-msgstr ""
-
 #: scripts/world_map.gd:87
 msgid "Tap a place to see the way there."
 msgstr ""
@@ -624,33 +711,6 @@ msgstr ""
 
 #: scripts/world_map.gd:103
 msgid "Can't go there"
-msgstr ""
-
-#: scripts/world_map.gd:111
-#, c-format
-msgid "%d circle"
-msgid_plural "%d circles"
-msgstr[0] ""
-msgstr[1] ""
-
-#: scripts/world_map.gd:115
-#, c-format
-msgid "Travel: %d pearls"
-msgstr ""
-
-#: scripts/world_map.gd:115
-#, c-format
-msgid "Need %d pearls (you have %d)"
-msgstr ""
-
-#: scripts/world_map.gd:119
-#, c-format
-msgid "Water: %s"
-msgstr ""
-
-#: scripts/world_map.gd:126
-#, c-format
-msgid "Fishing: %s"
 msgstr ""
 
 #: scripts/world_map.gd:126
@@ -899,10 +959,6 @@ msgstr ""
 
 #. data/places.json: SweetLake.name
 msgid "SweetLake"
-msgstr ""
-
-#. data/places.json: SweetLake.water
-msgid "Lake"
 msgstr ""
 
 #. data/places.json: Blood.name

@@ -13,6 +13,7 @@ func _initialize() -> void:
 	_test_data()
 	_test_routes()
 	_test_travel()
+	_test_fishing()
 	await _test_view()
 	if _failures == 0:
 		print("All world map tests passed.")
@@ -32,8 +33,9 @@ func _test_data() -> void:
 	for p in Travel.places():
 		_check(in_routes.has(str(p.id)), "%s is on some route" % p.id)
 		_check(float(p.x) > 0.0 and float(p.x) < 1.0 and float(p.y) > 0.0 and float(p.y) < 1.0, "%s sits inside the map" % p.id)
-		for s in p.get("spots", []):
-			_check(SpotCatalog.spot(str(s)).get("id", "") == str(s), "%s's fishing spot %s exists" % [p.id, s])
+		for f in Travel.fishing(str(p.id)):
+			_check(SpotCatalog.spot(str(f.spot)).get("id", "") == str(f.spot), "%s's fishing spot %s exists" % [p.id, f.spot])
+			_check(Travel.KINDS.has(str(f.kind)), "%s fishes from a known kind of water (%s)" % [p.id, f.kind])
 	_check(Travel.start() == "Sanbi", "a new game starts at Sanbi")
 	_check(Travel.pearls_per_circle() > 0, "travel costs a flat price per circle")
 	var sanbi := Travel.place("Sanbi")
@@ -77,6 +79,14 @@ func _test_travel() -> void:
 	_check(Travel.go(save, "Forway").reason == "here", "you can't travel to where you are")
 
 
+func _test_fishing() -> void:
+	_check(Travel.fishing("Sanbi").size() == 2 and Travel.fishing("Sanbi")[1].kind == "ocean", "Sanbi has shore and ocean fishing")
+	_check(Travel.fishing("Flatland")[0].kind == "lake", "Flatland fishes its lake")
+	for dry in ["Sundeath", "Gandew", "Hifuna"]:
+		_check(Travel.fishing(dry).is_empty(), "%s has nothing to fish" % dry)
+	_check(Travel.kind_name("ocean") == "Ocean", "kinds have names")
+
+
 func _test_view() -> void:
 	var map := MapView.new()
 	map.size = Vector2(180, 220)
@@ -112,6 +122,15 @@ func _test_view() -> void:
 	tap.pressed = false
 	map._gui_input(tap)
 	_check(picked[0] == "Forway" and map.selected == "Forway", "tapping a place picks it")
+	# Zoomed out, the whole map's width fits and places stay where they are on it.
+	map.zoom = map.fit_zoom()
+	map.center_on("Sanbi")
+	_check(is_equal_approx(map.map_size().x * map.zoom, map.size.x), "fit zoom shows the whole width")
+	_check(map.screen_pos("Sanbi").x > 0.0 and map.screen_pos("Sanbi").x < map.size.x, "zoomed out, Sanbi is on screen")
+	_check(map.place_at(map.screen_pos("Deltacross")) == "Deltacross", "taps find places when zoomed out too")
+	map.zoom = 1.0
+	map.center_on("Sanbi")
+	_check(map.screen_pos("Sanbi").distance_to(map.size / 2.0) < 2.0, "back at 1x, centred on Sinoi")
 	map.queue_free()
 
 
