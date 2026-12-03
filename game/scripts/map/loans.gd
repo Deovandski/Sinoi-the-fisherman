@@ -8,6 +8,15 @@ extends RefCounted
 ## basically a Forway worker until it's paid. Embassies also post bounties
 ## for Hash fish.
 ##
+## Loan sharks (issue #85; Deovandski, 2026-12-03): one in every region, one
+## loan per region, 7%+ a day (more the farther from Sanbi), nothing taken
+## automatically, due by a final day. Nari Gel fakes Sinoi's looks so the
+## days late stop counting for a while, but every gel adds to his evasion.
+## Once a loan is late, a danger level (low, medium, high) grows with the
+## debt, the days late and the evasion, and each night a dice roll at that
+## level's chance may send the sharks after his daughter Itanema. If she
+## dies, Sinoi loses energy every day after until he dies too (game over).
+##
 ##   Loans.borrow_forway(save, 100)
 ##   var kept := Loans.garnish(save, 40)     # Forway takes its share first
 ##   Loans.overnight(save)                   # interest (in Trip.sleep)
@@ -26,7 +35,7 @@ static func config() -> Dictionary:
 
 
 static func new_loans() -> Dictionary:
-	return {"forway": {}, "sharks": {}}
+	return {"forway": {}, "sharks": {}, "hidden_until": 0, "evasion": 0, "itanema_died": 0}
 
 
 static func loans(save: Dictionary) -> Dictionary:
@@ -98,14 +107,204 @@ static func garnish(save: Dictionary, earned: int) -> Dictionary:
 	return {"kept": earned - share, "forway": share}
 
 
+# --- Loan sharks ------------------------------------------------------------------
+
+static func _sharks() -> Dictionary:
+	return config().get("sharks", {})
+
+
+## A loan shark works every region with a market.
+static func has_shark(place: String) -> bool:
+	return Market.has_market(place) and Market.region(place) != ""
+
+
+static func shark_amounts() -> Array:
+	return (_sharks().get("amounts", [100, 250, 500]) as Array).map(func(a): return int(a))
+
+
+## The shark's daily rate in a region (7%+, less with Bartering, never under the floor).
+static func shark_rate(save: Dictionary, region: String) -> float:
+	var base := float(_sharks().get("rate_by_region", {}).get(region, 0.07))
+	return maxf(Skills.loan_rate(save, base), float(_sharks().get("rate_floor", 0.05)))
+
+
+## The loan in a region ({} if none): {"owed", "due_day", "late"}.
+static func shark_loan(save: Dictionary, region: String) -> Dictionary:
+	return loans(save).sharks.get(region, {})
+
+
+static func shark_owed(save: Dictionary, region: String) -> int:
+	return ceili(float(shark_loan(save, region).get("owed", 0.0)))
+
+
+## Everything he owes the sharks, all regions.
+static func shark_total(save: Dictionary) -> int:
+	var total := 0
+	for region in loans(save).sharks:
+		total += shark_owed(save, str(region))
+	return total
+
+
+static func can_borrow_shark(save: Dictionary, region: String) -> bool:
+	return region != "" and shark_owed(save, region) == 0 and not itanema_dead(save)
+
+
+static func borrow_shark(save: Dictionary, region: String, amount: int) -> bool:
+	if not can_borrow_shark(save, region) or not shark_amounts().has(amount):
+		return false
+	save.pearls = int(save.get("pearls", 0)) + amount
+	var day := int(save.play.get("day", 1))
+	loans(save).sharks[region] = {"owed": float(amount), "due_day": day + int(_sharks().get("days", 10)), "late": 0}
+	return true
+
+
+## Pays the shark in a region up to `amount` (all he has if -1); returns what was paid.
+static func pay_shark(save: Dictionary, region: String, amount := -1) -> int:
+	var owed := shark_owed(save, region)
+	var purse := int(save.get("pearls", 0))
+	var pay := mini(owed, purse if amount < 0 else mini(amount, purse))
+	if pay <= 0:
+		return 0
+	save.pearls = purse - pay
+	var loan: Dictionary = loans(save).sharks[region]
+	loan.owed = maxf(float(loan.owed) - pay, 0.0)
+	if loan.owed < 0.5:
+		loans(save).sharks.erase(region)
+		if loans(save).sharks.is_empty():
+			loans(save).evasion = 0
+	return pay
+
+
+static func is_late(save: Dictionary, region: String) -> bool:
+	var loan := shark_loan(save, region)
+	return not loan.is_empty() and int(save.play.get("day", 1)) > int(loan.get("due_day", 0))
+
+
+## Days until a region's loan is due (negative: days late).
+static func days_left(save: Dictionary, region: String) -> int:
+	return int(shark_loan(save, region).get("due_day", 0)) - int(save.play.get("day", 1))
+
+
+# --- Nari Gel --------------------------------------------------------------------
+
+static func gel_price() -> int:
+	return int(config().get("nari_gel", {}).get("price", 30))
+
+
+static func gel_days() -> int:
+	return int(config().get("nari_gel", {}).get("days", 3))
+
+
+## Is Sinoi wearing a Nari Gel disguise tonight?
+static func hidden(save: Dictionary) -> bool:
+	return int(loans(save).get("hidden_until", 0)) >= int(save.play.get("day", 1))
+
+
+## A gel is worth buying only while he owes a shark.
+static func can_buy_gel(save: Dictionary) -> bool:
+	return shark_total(save) > 0 and not itanema_dead(save) and int(save.get("pearls", 0)) >= gel_price()
+
+
+## Buys a Nari Gel: hidden for the next few days (on top of any left), one
+## more evasion.
+static func buy_gel(save: Dictionary) -> bool:
+	if not can_buy_gel(save):
+		return false
+	save.pearls = int(save.pearls) - gel_price()
+	var l := loans(save)
+	var from := maxi(int(l.get("hidden_until", 0)), int(save.play.get("day", 1)) - 1)
+	l.hidden_until = from + gel_days()
+	l.evasion = int(l.get("evasion", 0)) + 1
+	return true
+
+
+# --- Danger ----------------------------------------------------------------------
+
+static func _danger() -> Dictionary:
+	return config().get("danger", {})
+
+
+## The danger score: 0 until a shark loan is late, then the overdue debt,
+## the days late and the evasion, added up.
+static func danger_score(save: Dictionary) -> float:
+	var d := _danger()
+	var overdue := 0
+	var late := 0
+	for region in loans(save).sharks:
+		if is_late(save, str(region)):
+			overdue += shark_owed(save, str(region))
+			late = maxi(late, int(loans(save).sharks[region].get("late", 0)))
+	if overdue == 0:
+		return 0.0
+	return overdue / float(d.get("per_pearls_owed", 50)) + late * float(d.get("per_day_late", 2)) + int(loans(save).get("evasion", 0)) * float(d.get("per_evasion", 4))
+
+
+## "" (no late loan), "low", "medium" or "high".
+static func danger(save: Dictionary) -> String:
+	if itanema_dead(save):
+		return ""
+	var score := danger_score(save)
+	if score <= 0.0:
+		return ""
+	if score >= float(_danger().get("high", 20)):
+		return "high"
+	if score >= float(_danger().get("medium", 8)):
+		return "medium"
+	return "low"
+
+
+## How full the danger bar is, 0..1 (full at twice the high mark).
+static func danger_fill(save: Dictionary) -> float:
+	return clampf(danger_score(save) / (2.0 * float(_danger().get("high", 20))), 0.0, 1.0)
+
+
+## Tonight's chance the sharks go for Itanema. While Sinoi is hidden they
+## can't find him, unless the danger is high: a gel doesn't work forever.
+static func roll_chance(save: Dictionary) -> float:
+	var level := danger(save)
+	if level == "" or (hidden(save) and level != "high"):
+		return 0.0
+	return float(_danger().get("roll", {}).get(level, 0.0))
+
+
+# --- Itanema and grief -----------------------------------------------------------
+
+static func itanema_dead(save: Dictionary) -> bool:
+	return int(loans(save).get("itanema_died", 0)) > 0
+
+
+## Energy bars grief has taken: a few more every day after she died.
+static func grief(save: Dictionary) -> int:
+	if not itanema_dead(save):
+		return 0
+	var days := int(save.play.get("day", 1)) - int(loans(save).itanema_died)
+	return maxi(days, 0) * int(config().get("grief", {}).get("per_day", 2))
+
+
 # --- Overnight -------------------------------------------------------------------
 
-## Each night: interest on what's owed. Returns "" (or, with the loan
-## sharks, what they did: issue #85).
-static func overnight(save: Dictionary) -> String:
-	var f: Dictionary = loans(save).forway
+## Each night (Trip.sleep, after the day has moved on): interest on what's
+## owed, the days late, and the sharks' roll. Returns "" for a quiet night,
+## "itanema" if the sharks killed her tonight, or "grief" if Sinoi has no
+## energy left (game over). `roll` is the dice (0..1); tests pass their own.
+static func overnight(save: Dictionary, roll := -1.0) -> String:
+	var l := loans(save)
+	var f: Dictionary = l.forway
 	if not f.is_empty():
 		f.owed = float(f.owed) * (1.0 + forway_rate(save))
+	for region in l.sharks:
+		var loan: Dictionary = l.sharks[region]
+		loan.owed = float(loan.owed) * (1.0 + shark_rate(save, str(region)))
+		if is_late(save, str(region)) and not hidden(save):
+			loan.late = int(loan.get("late", 0)) + 1
+	if itanema_dead(save):
+		return "grief" if Skills.max_energy(save) <= 0 else ""
+	var chance := roll_chance(save)
+	if chance > 0.0:
+		var dice := roll if roll >= 0.0 else randf()
+		if dice < chance:
+			l.itanema_died = int(save.play.get("day", 1))
+			return "itanema"
 	return ""
 
 

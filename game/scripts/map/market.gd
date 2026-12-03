@@ -28,6 +28,14 @@ static func has_market(place: String) -> bool:
 	return not (config().get("no_market", []) as Array).has(place) and not Travel.place(place).is_empty()
 
 
+## The market region a place belongs to ("" if none): sanbi_coast, islands...
+static func region(place: String) -> String:
+	for r in config().get("regions", []):
+		if (r.get("places", []) as Array).has(place):
+			return str(r.get("id", ""))
+	return ""
+
+
 ## The region's factor for `fish` at `place` (1.0 if it doesn't say).
 static func factor(place: String, fish: String) -> float:
 	for r in config().get("regions", []):

@@ -17,7 +17,7 @@ signal changed
 signal message(text: String)
 
 const FORMAT := "sinoi-save"
-const VERSION := 17
+const VERSION := 18
 const MAX_IMPORT_BYTES := 1_000_000
 
 var save_path := "user://save.json"

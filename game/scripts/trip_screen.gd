@@ -73,6 +73,10 @@ func _ready() -> void:
 	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_title.clip_text = true
 	top.add_child(_title)
+	# The loan sharks' danger, on the left (issue #85).
+	var danger := DangerBar.new()
+	add_child(danger)
+	danger.refresh(_save)
 	_bag_button = UiParts.small_button("", _open_bag)
 	top.add_child(_bag_button)
 

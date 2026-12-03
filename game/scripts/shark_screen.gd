@@ -1,0 +1,161 @@
+extends Control
+## The loan shark (issue #85; Deovandski, 2026-12-03). One works every
+## region, unnamed (his sprite is drawn after Maicon from the series). He
+## lends one loan per region at 7% a day or more, takes nothing
+## automatically, and wants it all back by a final day. He also sells Nari
+## Gel, which fakes Sinoi's looks for a few nights so the days late stop
+## counting, though every gel makes the sharks angrier. Late loans fill the
+## danger bar, and the sharks may go for Sinoi's daughter Itanema.
+
+const SPRITE := "res://assets/placeholder/characters/loan_shark"
+
+var _save: Dictionary
+var _place := ""
+var _region := ""
+var _box: VBoxContainer
+var _purse: Money
+var _danger: DangerBar
+var _sprite: Sheet
+var _art: Control
+var _t := 0.0
+
+
+func _ready() -> void:
+	theme = UiTheme.build()
+	_save = get_node("/root/SaveManager").data
+	_place = str(_save.get("location", Travel.start()))
+	_region = Market.region(_place)
+	_sprite = Sheet.open(SPRITE)
+	var bg := ColorRect.new()
+	bg.color = Color("1c1220")
+	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(bg)
+	var top := HBoxContainer.new()
+	top.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	top.offset_left = 2
+	top.offset_right = -2
+	top.offset_top = 2
+	top.offset_bottom = 15
+	top.add_theme_constant_override("separation", 4)
+	add_child(top)
+	top.add_child(UiParts.small_button(tr("< Map"), func(): get_tree().change_scene_to_file("res://scenes/play_map.tscn")))
+	var title := Label.new()
+	title.text = tr("Loan shark")
+	title.add_theme_font_size_override("font_size", 9)
+	title.add_theme_color_override("font_color", Color("e43b44"))
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top.add_child(title)
+	_purse = Money.new(0, 8, Color("ffd166"))
+	top.add_child(_purse)
+
+	# Him, flipping a pearl, at twice the size (the frame's top is empty).
+	_art = Control.new()
+	_art.position = Vector2(42, -6)
+	_art.size = Vector2(96, 96)
+	_art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_art.draw.connect(func():
+		if _sprite != null:
+			_art.draw_set_transform(Vector2.ZERO, 0.0, Vector2(2, 2))
+			_sprite.draw(_art, _sprite.frame_at("idle", _t), Vector2.ZERO))
+	add_child(_art)
+
+	var scroll := ScrollContainer.new()
+	scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
+	scroll.offset_left = 10
+	scroll.offset_right = -4
+	scroll.offset_top = 88
+	scroll.offset_bottom = -4
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	add_child(scroll)
+	_box = VBoxContainer.new()
+	_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_box.add_theme_constant_override("separation", 3)
+	scroll.add_child(_box)
+	_danger = DangerBar.new()
+	add_child(_danger)
+	_build()
+
+
+func _process(delta: float) -> void:
+	_t += delta
+	_art.queue_redraw()
+
+
+func _build() -> void:
+	for child in _box.get_children():
+		_box.remove_child(child)
+		child.queue_free()
+	_purse.amount = int(_save.get("pearls", 0))
+	_danger.refresh(_save)
+	if Loans.itanema_dead(_save):
+		_box.add_child(_label(tr("He doesn't look at Sinoi. There's nothing left to say."), 8, Color("c0cbdc")))
+		return
+	var rate := roundi(Loans.shark_rate(_save, _region) * 100.0)
+	var owed := Loans.shark_owed(_save, _region)
+	if owed > 0:
+		var debt := Money.text(tr("You owe him %s"), [owed], 8, Color("ffd166"))
+		debt.alignment = BoxContainer.ALIGNMENT_BEGIN
+		_box.add_child(debt)
+		var left := Loans.days_left(_save, _region)
+		if left >= 0:
+			_box.add_child(_label(tr_n("Grows %d%% a day. All of it is due in %d day.", "Grows %d%% a day. All of it is due in %d days.", left) % [rate, left], 7, Color("c0cbdc")))
+		else:
+			_box.add_child(_label(tr_n("Grows %d%% a day. It's %d day late.", "Grows %d%% a day. It's %d days late.", -left) % [rate, -left], 7, Color("e43b44")))
+		var pearls := int(_save.get("pearls", 0))
+		if pearls >= owed:
+			_box.add_child(Money.button(tr("Pay it all: %s"), [owed], _pay))
+		elif pearls > 0:
+			_box.add_child(Money.button(tr("Pay what you have: %s"), [pearls], _pay))
+	else:
+		_box.add_child(_label(tr("\"Need pearls? No questions, no shares, no paperwork.\""), 8, Color("eef6fa")))
+		_box.add_child(_label(tr("One loan in this region, %d%% a day. Nothing is taken from your sales: pay it all back here within %d days.") % [rate, int(Loans.config().get("sharks", {}).get("days", 10))], 7, Color("c0cbdc")))
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 3)
+		for amount in Loans.shark_amounts():
+			var b := Money.button(tr("Borrow %s"), [amount], _borrow.bind(amount), 7)
+			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			row.add_child(b)
+		_box.add_child(row)
+
+	# Nari Gel: only worth it while he owes a shark somewhere.
+	if Loans.shark_total(_save) > 0:
+		_box.add_child(_label(tr("Nari Gel"), 9, Color("b55088")))
+		_box.add_child(_label(tr_n("Fakes Sinoi's looks for %d night: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway.", "Fakes Sinoi's looks for %d nights: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway.", Loans.gel_days()) % Loans.gel_days(), 7, Color("c0cbdc")))
+		var gel := Money.button(tr("Buy Nari Gel: %s"), [Loans.gel_price()], _buy_gel)
+		gel.disabled = not Loans.can_buy_gel(_save)
+		_box.add_child(gel)
+	var elsewhere := Loans.shark_total(_save) - owed
+	if elsewhere > 0:
+		var other := Money.text(tr("Other regions' sharks are owed %s."), [elsewhere], 7, Color("8b9bb4"))
+		other.alignment = BoxContainer.ALIGNMENT_BEGIN
+		_box.add_child(other)
+
+
+func _borrow(amount: int) -> void:
+	if Loans.borrow_shark(_save, _region, amount):
+		get_node("/root/SaveManager").save_local()
+		Sound.play("coins")
+		_build()
+
+
+func _pay() -> void:
+	if Loans.pay_shark(_save, _region) > 0:
+		get_node("/root/SaveManager").save_local()
+		Sound.play("coin")
+		_build()
+
+
+func _buy_gel() -> void:
+	if Loans.buy_gel(_save):
+		get_node("/root/SaveManager").save_local()
+		Sound.play("coin")
+		_build()
+
+
+func _label(text: String, size: int, color: Color) -> Label:
+	var l := Label.new()
+	l.text = text
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.add_theme_font_size_override("font_size", size)
+	l.add_theme_color_override("font_color", color)
+	return l

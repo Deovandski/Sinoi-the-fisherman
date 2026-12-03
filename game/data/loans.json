@@ -1,5 +1,5 @@
 {
-	"_about": "Loans (Deovandski, 2026-12-03). 'forway': every named city and kingdom has a Forway embassy (not 'no_embassy'); one Forway loan at a time, of one of 'amounts'; 'rate' a game day on what's owed (Bartering lowers it); while it's owed, 'garnish' of everything Sinoi sells or hands in goes to Forway (issue #84). 'bounties': each embassy posts 'per_day' Hash bounties a day (the same all day: seeded by the day and the place), each paying 'reward' times the Hash fish's top pearl value, give or take 'spread' (issue #84). Amounts, bounty counts and rewards are Claude's first guess.",
+	"_about": "Loans (Deovandski, 2026-12-03). 'forway': every named city and kingdom has a Forway embassy (not 'no_embassy'); one Forway loan at a time, of one of 'amounts'; 'rate' a game day on what's owed (Bartering lowers it); while it's owed, 'garnish' of everything Sinoi sells or hands in goes to Forway (issue #84). 'bounties': each embassy posts 'per_day' Hash bounties a day (the same all day: seeded by the day and the place), each paying 'reward' times the Hash fish's top pearl value, give or take 'spread' (issue #84). Amounts, bounty counts and rewards are Claude's first guess. 'sharks' (issue #85): a loan shark lends in every region ('rate_by_region', from markets.json's regions), one loan per region, one of 'amounts', at the region's daily rate (Bartering takes some off, never under 'rate_floor'), due in 'days' days; nothing is taken automatically, and it's paid at a shark in the same region. 'nari_gel': 'price' pearls hide Sinoi for 'days' days (the days late stop counting, but each gel adds to his evasion). 'danger': once a shark loan is late, its score is the overdue debt / 'per_pearls_owed' + days late x 'per_day_late' + evasion x 'per_evasion'; 'medium' and 'high' are the score's thresholds, and each night the sharks may go for Itanema with the level's 'roll' chance. Rates by region come from Deovandski (7%+); the rest is Claude's first guess. 'grief': if the sharks kill Itanema, Sinoi has 'per_day' fewer energy bars each day after; at none, he dies (game over). Deovandski asked for the slow decline; 2 a day is Claude's first guess.",
 	"forway": {
 		"rate": 0.03,
 		"garnish": 0.7,
@@ -16,5 +16,39 @@
 		"per_day": 2,
 		"reward": 2.5,
 		"spread": 0.2
+	},
+	"sharks": {
+		"rate_by_region": {
+			"sanbi_coast": 0.07,
+			"islands": 0.08,
+			"north_lakes": 0.09,
+			"west": 0.1
+		},
+		"rate_floor": 0.05,
+		"amounts": [
+			100,
+			250,
+			500
+		],
+		"days": 10
+	},
+	"nari_gel": {
+		"price": 30,
+		"days": 3
+	},
+	"danger": {
+		"per_pearls_owed": 50,
+		"per_day_late": 2,
+		"per_evasion": 4,
+		"medium": 8,
+		"high": 20,
+		"roll": {
+			"low": 0.03,
+			"medium": 0.1,
+			"high": 0.3
+		}
+	},
+	"grief": {
+		"per_day": 2
 	}
 }
