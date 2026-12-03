@@ -1,6 +1,7 @@
 extends SceneTree
 ## Loans: Forway embassies and their Hash bounties (issue #84), and the loan
-## sharks, Nari Gel, the danger roll and grief (issue #85).
+## sharks, Nari Gel, the danger roll, and the sharks taking Itanema (issues
+## #85, #152).
 
 const SaveManagerScript := preload("res://scripts/autoload/save_manager.gd")
 
@@ -96,19 +97,36 @@ func _sharks() -> void:
 	for i in 6:
 		Loans.buy_gel(save)
 	_check(Loans.danger(save) == "high" and Loans.roll_chance(save) > 0.0, "high danger: they find him anyway")
-	# A bad roll.
-	_check(Loans.overnight(save, 0.0) == "itanema" and Loans.itanema_dead(save), "a bad roll: the sharks kill Itanema")
-	_check(Loans.danger(save) == "" and not Loans.can_borrow_shark(save, "islands"), "no more danger, no more shark loans")
+	# A bad roll: the sharks take Itanema (issue #152).
+	_check(Loans.overnight(save, 0.0) == "taken" and Loans.itanema_taken(save), "a bad roll: the sharks take Itanema")
+	var taken_day := int(save.play.day)
+	_check(Loans.ransom_due(save) == taken_day + 10 and Loans.ransom_days_left(save) == 10, "ten days to pay")
+	_check(Loans.danger(save) == "" and Loans.roll_chance(save) == 0.0, "no more rolls while they hold her")
+	_check(not Loans.can_borrow_shark(save, "islands") and not Loans.can_buy_gel(save), "no shark loans, no Nari Gel")
 	var full := Skills.max_energy(save)
-	save.play.day = int(save.play.day) + 1
-	_check(Skills.max_energy(save) == full - 2, "grief takes 2 bars a day (%d -> %d)" % [full, Skills.max_energy(save)])
+	save.play.day = int(save.play.day) + 3
+	_check(Skills.max_energy(save) == full, "no grief: energy stays")
+	save.play.day = taken_day
+	# The Forway ransom loan: what he's short, only with no Forway loan.
+	save.pearls = 0
+	var short := Loans.ransom_short(save)
+	_check(short == Loans.shark_total(save) and Loans.can_borrow_ransom(save), "Forway offers the ransom he's short (%d)" % short)
+	var held := save.duplicate(true)
+	_check(Loans.borrow_ransom(save) == short and int(save.pearls) == short and Loans.forway_owed(save) == short and not Loans.can_borrow_ransom(save), "the ransom loan: pearls in hand, owed to Forway, once")
+	for region in Loans.loans(save).sharks.keys():
+		Loans.pay_shark(save, str(region))
+	_check(not Loans.itanema_taken(save) and Loans.shark_total(save) == 0, "every shark paid: Itanema comes home")
+	# The other way: the days run out.
 	var outcome := ""
 	for i in 20:
-		outcome = Trip.sleep(save)
+		outcome = Trip.sleep(held)
 		if outcome != "":
 			break
-	_check(outcome == "grief" and bool(save.play.game_over) and Skills.max_energy(save) == 0, "until he has no energy left: game over")
-	_check(Trip.scene_after_sleep("itanema").ends_with("itanema.tscn") and Trip.scene_after_sleep("grief").ends_with("game_over.tscn") and Trip.scene_after_sleep("").ends_with("play_map.tscn"), "where each night leads")
+	_check(outcome == "lost" and bool(held.play.game_over) and int(held.play.day) == taken_day + 11, "ten days unpaid: game over (day %d)" % int(held.play.day))
+	var one := held.duplicate(true)
+	Loans.loans(one).forway = {"owed": 50.0, "since_day": 1}
+	_check(not Loans.can_borrow_ransom(one), "no ransom loan with a Forway loan already owed")
+	_check(Trip.scene_after_sleep("taken").ends_with("itanema.tscn") and Trip.scene_after_sleep("lost").ends_with("game_over.tscn") and Trip.scene_after_sleep("").ends_with("play_map.tscn"), "where each night leads")
 	# Paying off.
 	var paid: Dictionary = SaveManagerScript.default_data()
 	Loans.borrow_shark(paid, "islands", 100)

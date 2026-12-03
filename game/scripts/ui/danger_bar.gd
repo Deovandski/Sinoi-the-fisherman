@@ -10,11 +10,12 @@ extends Control
 ##   add_child(bar)
 ##   bar.refresh(SaveManager.data)      # after anything that changes the loans
 ##
-## It hides itself when there's no shark loan (and after Itanema's death,
-## when there's nothing left for the sharks to take).
+## It hides itself when there's no shark loan. While the sharks hold Itanema
+## (issue #152) it's a red countdown instead: it empties as the days to pay
+## run out, and its note says what he owes and by when.
 
 const W := 6.0
-const COLORS := {"": Color("63c74d"), "low": Color("63c74d"), "medium": Color("feae34"), "high": Color("e43b44")}
+const COLORS := {"": Color("63c74d"), "low": Color("63c74d"), "medium": Color("feae34"), "high": Color("e43b44"), "taken": Color("e43b44")}
 
 var _fill := 0.0
 var _level := ""
@@ -50,10 +51,21 @@ func _init() -> void:
 
 
 func refresh(save: Dictionary) -> void:
-	visible = Loans.shark_total(save) > 0 and not Loans.itanema_dead(save)
+	visible = Loans.shark_total(save) > 0
+	var lines: Array[String] = []
+	if Loans.itanema_taken(save):
+		# The countdown (issue #152): full when they take her, empty on the last day.
+		var left := Loans.ransom_days_left(save)
+		_level = "taken"
+		_fill = clampf(float(left + 1) / float(Loans.ransom_days() + 1), 0.05, 1.0)
+		lines.append(tr("The loan sharks hold Itanema."))
+		lines.append(tr("Pay them everything you owe by %s, or you'll never see her again.") % VrakiDate.text(Loans.ransom_due(save)))
+		lines.append(tr_n("%d day left.", "%d days left.", left) % left if left > 0 else tr("Today is the last day."))
+		_text.text = "\n".join(lines)
+		queue_redraw()
+		return
 	_level = Loans.danger(save)
 	_fill = Loans.danger_fill(save)
-	var lines: Array[String] = []
 	lines.append(tr("Loan sharks: danger %s.") % level_name(_level))
 	if _level == "":
 		var left := 999
@@ -81,6 +93,11 @@ static func level_name(level: String) -> String:
 	return TranslationServer.translate("none yet")
 
 
+func _process(_delta: float) -> void:
+	if _level == "taken" and visible:
+		queue_redraw()
+
+
 func _gui_input(event: InputEvent) -> void:
 	if (event is InputEventScreenTouch or event is InputEventMouseButton) and event.pressed:
 		_note.visible = not _note.visible
@@ -90,6 +107,12 @@ func _gui_input(event: InputEvent) -> void:
 func _draw() -> void:
 	var h := size.y
 	draw_rect(Rect2(0, 0, W, h), Color("1a0a10"))
+	if _level == "taken":
+		var th := (h - 2) * _fill
+		var pulse := 0.75 + 0.25 * sin(Time.get_ticks_msec() / 250.0)
+		draw_rect(Rect2(1, h - 1 - th, W - 2, th), Color(0.9, 0.23, 0.27, pulse))
+		draw_rect(Rect2(0, 0, W, h), Color("181425"), false, 1.0)
+		return
 	# Faint zones, so the empty bar already says where medium and high start.
 	var high := 0.5   # Loans.danger_fill is full at twice the high mark
 	var medium := high * float(Loans.config().get("danger", {}).get("medium", 8)) / float(Loans.config().get("danger", {}).get("high", 20))

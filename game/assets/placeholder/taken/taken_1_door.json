@@ -1,0 +1,81 @@
+{
+ "frames": [
+  {
+   "filename": "taken_1_door 0.aseprite",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 96
+   },
+   "duration": 500
+  },
+  {
+   "filename": "taken_1_door 1.aseprite",
+   "frame": {
+    "x": 0,
+    "y": 96,
+    "w": 176,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 96
+   },
+   "duration": 500
+  }
+ ],
+ "meta": {
+  "app": "tools/mock_art.py (placeholder; replace with the Aseprite export)",
+  "version": "1",
+  "image": "taken_1_door.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 176,
+   "h": 192
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "shut",
+    "from": 0,
+    "to": 0,
+    "direction": "forward"
+   },
+   {
+    "name": "open",
+    "from": 1,
+    "to": 1,
+    "direction": "forward"
+   }
+  ],
+  "layers": [
+   {
+    "name": "taken_1_door",
+    "opacity": 255,
+    "blendMode": "normal"
+   }
+  ],
+  "slices": []
+ }
+}

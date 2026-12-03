@@ -14,8 +14,11 @@ extends RefCounted
 ## days late stop counting for a while, but every gel adds to his evasion.
 ## Once a loan is late, a danger level (low, medium, high) grows with the
 ## debt, the days late and the evasion, and each night a dice roll at that
-## level's chance may send the sharks after his daughter Itanema. If she
-## dies, Sinoi loses energy every day after until he dies too (game over).
+## level's chance may send the sharks after his daughter Itanema. They take
+## her (issue #152; Deovandski, 2026-12-03: "the threat of having the 3 year
+## old child alive and kidnapped until Sinoi pays is stronger than just
+## killing her"): he has 10 days to pay every shark loan, or it's game over.
+## While they hold her, a Forway embassy lends him what he's short.
 ##
 ##   Loans.borrow_forway(save, 100)
 ##   var kept := Loans.garnish(save, 40)     # Forway takes its share first
@@ -35,7 +38,7 @@ static func config() -> Dictionary:
 
 
 static func new_loans() -> Dictionary:
-	return {"forway": {}, "sharks": {}, "hidden_until": 0, "evasion": 0, "itanema_died": 0}
+	return {"forway": {}, "sharks": {}, "hidden_until": 0, "evasion": 0, "itanema_taken": 0}
 
 
 static func loans(save: Dictionary) -> Dictionary:
@@ -153,7 +156,7 @@ static func shark_total(save: Dictionary) -> int:
 
 
 static func can_borrow_shark(save: Dictionary, region: String) -> bool:
-	return region != "" and shark_owed(save, region) == 0 and not itanema_dead(save)
+	return region != "" and shark_owed(save, region) == 0 and not itanema_taken(save)
 
 
 static func borrow_shark(save: Dictionary, region: String, amount: int) -> bool:
@@ -179,6 +182,8 @@ static func pay_shark(save: Dictionary, region: String, amount := -1) -> int:
 		loans(save).sharks.erase(region)
 		if loans(save).sharks.is_empty():
 			loans(save).evasion = 0
+			# Every shark paid: they bring Itanema home (issue #152).
+			loans(save).itanema_taken = 0
 		Achievements.count(save, "shark_repaid")
 	return pay
 
@@ -210,7 +215,7 @@ static func hidden(save: Dictionary) -> bool:
 
 ## A gel is worth buying only while he owes a shark.
 static func can_buy_gel(save: Dictionary) -> bool:
-	return shark_total(save) > 0 and not itanema_dead(save) and int(save.get("pearls", 0)) >= gel_price()
+	return shark_total(save) > 0 and not itanema_taken(save) and int(save.get("pearls", 0)) >= gel_price()
 
 
 ## Buys a Nari Gel: hidden for the next few days (on top of any left), one
@@ -249,7 +254,7 @@ static func danger_score(save: Dictionary) -> float:
 
 ## "" (no late loan), "low", "medium" or "high".
 static func danger(save: Dictionary) -> String:
-	if itanema_dead(save):
+	if itanema_taken(save):
 		return ""
 	var score := danger_score(save)
 	if score <= 0.0:
@@ -275,26 +280,56 @@ static func roll_chance(save: Dictionary) -> float:
 	return float(_danger().get("roll", {}).get(level, 0.0))
 
 
-# --- Itanema and grief -----------------------------------------------------------
+# --- Itanema taken (issue #152) -------------------------------------------------
 
-static func itanema_dead(save: Dictionary) -> bool:
-	return int(loans(save).get("itanema_died", 0)) > 0
+## Do the loan sharks hold Itanema?
+static func itanema_taken(save: Dictionary) -> bool:
+	return int(loans(save).get("itanema_taken", 0)) > 0
 
 
-## Energy bars grief has taken: a few more every day after she died.
-static func grief(save: Dictionary) -> int:
-	if not itanema_dead(save):
+## How many days Sinoi has to pay every shark loan once they take her (10).
+static func ransom_days() -> int:
+	return int(config().get("ransom", {}).get("days", 10))
+
+
+## The last day he can pay (0 if she isn't held).
+static func ransom_due(save: Dictionary) -> int:
+	if not itanema_taken(save):
 		return 0
-	var days := int(save.play.get("day", 1)) - int(loans(save).itanema_died)
-	return maxi(days, 0) * int(config().get("grief", {}).get("per_day", 2))
+	return int(loans(save).itanema_taken) + ransom_days()
+
+
+## Days left to pay (0 on the last day).
+static func ransom_days_left(save: Dictionary) -> int:
+	return ransom_due(save) - int(save.get("play", {}).get("day", 1))
+
+
+## What he's short of paying every shark today (0: he can pay it all).
+static func ransom_short(save: Dictionary) -> int:
+	return maxi(shark_total(save) - int(save.get("pearls", 0)), 0)
+
+
+## While they hold her, a Forway embassy lends him what he's short, if he
+## has no Forway loan yet (Deovandski, issue #152).
+static func can_borrow_ransom(save: Dictionary) -> bool:
+	return itanema_taken(save) and can_borrow_forway(save) and ransom_short(save) > 0
+
+
+static func borrow_ransom(save: Dictionary) -> int:
+	if not can_borrow_ransom(save):
+		return 0
+	var amount := ransom_short(save)
+	save.pearls = int(save.get("pearls", 0)) + amount
+	loans(save).forway = {"owed": float(amount), "since_day": int(save.play.get("day", 1)), "ransom": true}
+	return amount
 
 
 # --- Overnight -------------------------------------------------------------------
 
 ## Each night (Trip.sleep, after the day has moved on): interest on what's
 ## owed, the days late, and the sharks' roll. Returns "" for a quiet night,
-## "itanema" if the sharks killed her tonight, or "grief" if Sinoi has no
-## energy left (game over). `roll` is the dice (0..1); tests pass their own.
+## "taken" if the sharks took Itanema tonight, or "lost" if the days to pay
+## ran out (game over). `roll` is the dice (0..1); tests pass their own.
 static func overnight(save: Dictionary, roll := -1.0) -> String:
 	var l := loans(save)
 	var f: Dictionary = l.forway
@@ -305,14 +340,14 @@ static func overnight(save: Dictionary, roll := -1.0) -> String:
 		loan.owed = float(loan.owed) * (1.0 + shark_rate(save, str(region)))
 		if is_late(save, str(region)) and not hidden(save):
 			loan.late = int(loan.get("late", 0)) + 1
-	if itanema_dead(save):
-		return "grief" if Skills.max_energy(save) <= 0 else ""
+	if itanema_taken(save):
+		return "lost" if ransom_days_left(save) < 0 else ""
 	var chance := roll_chance(save)
 	if chance > 0.0:
 		var dice := roll if roll >= 0.0 else randf()
 		if dice < chance:
-			l.itanema_died = int(save.play.get("day", 1))
-			return "itanema"
+			l.itanema_taken = int(save.play.get("day", 1))
+			return "taken"
 	return ""
 
 

@@ -1,0 +1,119 @@
+{
+ "frames": [
+  {
+   "filename": "winga_mail 0.aseprite",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 40,
+    "h": 30
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 40,
+    "h": 30
+   },
+   "sourceSize": {
+    "w": 40,
+    "h": 30
+   },
+   "duration": 110
+  },
+  {
+   "filename": "winga_mail 1.aseprite",
+   "frame": {
+    "x": 40,
+    "y": 0,
+    "w": 40,
+    "h": 30
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 40,
+    "h": 30
+   },
+   "sourceSize": {
+    "w": 40,
+    "h": 30
+   },
+   "duration": 90
+  },
+  {
+   "filename": "winga_mail 2.aseprite",
+   "frame": {
+    "x": 80,
+    "y": 0,
+    "w": 40,
+    "h": 30
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 40,
+    "h": 30
+   },
+   "sourceSize": {
+    "w": 40,
+    "h": 30
+   },
+   "duration": 110
+  },
+  {
+   "filename": "winga_mail 3.aseprite",
+   "frame": {
+    "x": 120,
+    "y": 0,
+    "w": 40,
+    "h": 30
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 40,
+    "h": 30
+   },
+   "sourceSize": {
+    "w": 40,
+    "h": 30
+   },
+   "duration": 90
+  }
+ ],
+ "meta": {
+  "app": "tools/mock_art.py (placeholder; replace with the Aseprite export)",
+  "version": "1",
+  "image": "winga_mail.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 160,
+   "h": 30
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "fly",
+    "from": 0,
+    "to": 3,
+    "direction": "forward"
+   }
+  ],
+  "layers": [
+   {
+    "name": "winga_mail",
+    "opacity": 255,
+    "blendMode": "normal"
+   }
+  ],
+  "slices": []
+ }
+}

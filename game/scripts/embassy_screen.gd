@@ -109,6 +109,11 @@ func _build() -> void:
 			_box.add_child(Money.button(tr("Pay what you have: %s"), [pearls], _pay.bind(-1)))
 	else:
 		_box.add_child(_label(tr("One loan at a time, %d%% a day. Until it's paid, %d%% of everything you sell or hand in goes to Forway.") % [rate, share], 7, Color("c0cbdc")))
+		# While the sharks hold Itanema, Forway lends what he's short of the
+		# ransom (Deovandski, issue #152).
+		if Loans.can_borrow_ransom(_save):
+			_box.add_child(_label(tr("The guard has heard about Itanema. Forway can lend you what you're short of paying the loan sharks."), 7, Color("e43b44")))
+			_box.add_child(Money.button(tr("Borrow the ransom: %s"), [Loans.ransom_short(_save)], _borrow_ransom))
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 3)
 		for amount in Loans.forway_amounts():
@@ -168,6 +173,13 @@ func _has(fish: String) -> bool:
 
 func _borrow(amount: int) -> void:
 	if Loans.borrow_forway(_save, amount):
+		get_node("/root/SaveManager").save_local()
+		Sound.play("coins")
+		_build()
+
+
+func _borrow_ransom() -> void:
+	if Loans.borrow_ransom(_save) > 0:
 		get_node("/root/SaveManager").save_local()
 		Sound.play("coins")
 		_build()

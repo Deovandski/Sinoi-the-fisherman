@@ -101,10 +101,8 @@ static func barter_loan() -> float:
 
 
 ## Energy bars after a night's sleep: the base plus the Energy skill.
-## Grief takes bars away after Itanema dies (issue #85).
 static func max_energy(save: Dictionary) -> int:
-	var bars := Trip.max_energy() + level(save, "energy") * energy_per_point()
-	return maxi(bars - Loans.grief(save), 0)
+	return Trip.max_energy() + level(save, "energy") * energy_per_point()
 
 
 ## Market prices are multiplied by this (Bartering).

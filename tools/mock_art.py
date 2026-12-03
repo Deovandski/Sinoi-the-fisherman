@@ -1331,6 +1331,222 @@ def build_intro():
     return panels
 
 
+# --- Itanema taken (issue #152) ------------------------------------------------------------------
+# The morning after the sharks' roll goes bad. A Winga (World Lore, Fauna:
+# big macaw-like birds, the backbone of Forway's Winga mail) flies in with
+# a blue Winga mail (postcard size, black Forway seal: Vol 2, Lab Soreno).
+# Then three panels, like the intro: the loan shark at Sinoi's door in
+# Sanbi at night; little Itanema (3 in 1015 A.G.; black hair with straight
+# bangs, as in the series' art) in bed as his shadow fills the doorway; and
+# the shark walking off with her over his shoulder. No words in the art.
+
+TAKEN_WIDE = (176, 96)
+TAKEN_SMALL = (86, 90)
+
+
+def draw_winga(flap):
+    """A red Winga flying left, a blue Winga mail in its claws. flap 0..3."""
+    img = new(40, 30)
+    # Tail: long, red with a blue tip.
+    poly(img, [(23, 11), (38, 15), (38, 18), (23, 14)], "red")
+    line(img, 35, 16, 38, 16, "blue")
+    line(img, 35, 17, 38, 17, "blue_dk")
+    # Body and head.
+    ellipse(img, 17, 12, 7, 4, "red")
+    ellipse(img, 17, 14, 5, 2, "red_dk")
+    disc(img, 10, 10, 3, "red")
+    put(img, 10, 9, "white")
+    put(img, 9, 9, "ink")
+    put(img, 11, 10, "white")
+    poly(img, [(7, 9), (4, 11), (6, 13), (8, 12)], "grey_lt")   # the hooked beak
+    put(img, 5, 12, "ink")
+    # Legs down to the letter.
+    line(img, 15, 16, 15, 20, "grey")
+    line(img, 19, 16, 19, 20, "grey")
+    # The Winga mail: a blue envelope, a black Forway seal.
+    rect(img, 11, 20, 23, 27, "blue")
+    line(img, 11, 20, 17, 24, "blue_dk")
+    line(img, 23, 20, 17, 24, "blue_dk")
+    disc(img, 17, 24, 1, "ink")
+    # The wing: red at the shoulder, a yellow band, blue tips.
+    tip = [(19, 0), (27, 4), (21, 21), (27, 4)][flap]
+    poly(img, [(13, 10), (22, 10), tip], "red")
+    mid = ((13 + tip[0]) // 2 + 2, (10 + tip[1]) // 2)
+    poly(img, [((13 + mid[0]) // 2, (10 + mid[1]) // 2), ((22 + mid[0]) // 2, (10 + mid[1]) // 2), mid], "gold")
+    poly(img, [mid, (mid[0] + 3, mid[1]), tip], "blue")
+    outline(img, "ink")
+    return img
+
+
+def _night(img, w, h, ground):
+    vgrad(img, 0, 0, w - 1, ground, ["ink", "navy_dk", "navy", "purple"])
+    for sx, sy in ((12, 6), (40, 14), (63, 4), (101, 9), (130, 18), (150, 5), (77, 20), (24, 22)):
+        if sx < w and sy < ground - 10:
+            put(img, sx, sy, "grey_lt")
+    rect(img, 0, ground, w - 1, h - 1, "navy_dk")
+    for y in range(ground + 2, h, 4):
+        for x in range((y // 4) % 2 * 4, w, 8):
+            rect(img, x, y, x + 5, y + 1, "navy")
+
+
+def panel_door(open_):
+    """1: night in Sanbi; Sinoi's house, its door shut or forced open."""
+    w, h = TAKEN_WIDE
+    img = new(w, h)
+    _night(img, w, h, 78)
+    disc(img, 150, 18, 6, "sand")
+    disc(img, 152, 16, 5, "navy_dk")
+    # The neighbours, dark.
+    rect(img, 100, 46, 128, 78, "navy")
+    poly(img, [(96, 48), (114, 34), (132, 48)], "plum_dk")
+    rect(img, 136, 52, 175, 78, "navy")
+    poly(img, [(132, 54), (156, 40), (176, 54)], "plum_dk")
+    # Sinoi's house: moonlit walls, a dark red roof, the net he mends.
+    rect(img, 14, 42, 88, 78, "grey")
+    for y in range(44, 78, 5):
+        line(img, 14, y, 88, y, "grey_dk")
+    poly(img, [(8, 44), (51, 20), (94, 44)], "red_dk")
+    line(img, 8, 44, 94, 44, "plum_dk")
+    rect(img, 22, 50, 36, 62, "wood_dk")
+    rect(img, 23, 51, 35, 61, "navy_dk")
+    line(img, 29, 51, 29, 61, "wood_dk")
+    line(img, 23, 56, 35, 56, "wood_dk")
+    for y in range(48, 66, 3):                    # the net on the wall
+        for x in range(72 + (y // 3) % 2, 86, 3):
+            put(img, x, y, "grey_lt")
+    rect(img, 54, 56, 68, 78, "wood_dk")
+    if open_:
+        rect(img, 56, 58, 66, 78, "ink")
+        poly(img, [(56, 58), (60, 56), (60, 80), (56, 78)], "wood")   # the door, swung in
+    else:
+        rect(img, 56, 58, 66, 78, "wood")
+        line(img, 61, 58, 61, 78, "wood_dk")
+        put(img, 64, 68, "gold")
+    outline(img, "ink")
+    return img
+
+
+def draw_itanema_small(img, x, y, scared):
+    """Itanema at 3, sitting up: black hair with straight bangs, a blue
+    nightdress, her little fish toy. (x, y) is the top of her head."""
+    rect(img, x - 5, y, x + 5, y + 12, "ink")                # hair, to the shoulders
+    ellipse(img, x, y + 6, 4, 4, "skin_lt")                  # face
+    rect(img, x - 4, y + 1, x + 4, y + 3, "ink")             # straight bangs
+    if scared:
+        put(img, x - 2, y + 5, "white")
+        put(img, x + 2, y + 5, "white")
+    put(img, x - 2, y + 6, "wood_dk")
+    put(img, x + 2, y + 6, "wood_dk")
+    if scared == 2:
+        put(img, x - 2, y + 8, "cyan")                        # a tear
+    rect(img, x - 1, y + 8, x, y + 9, "plum_dk" if scared else "pink")
+    rect(img, x - 5, y + 11, x + 5, y + 20, "blue")          # nightdress
+    rect(img, x - 5, y + 11, x + 5, y + 11, "blue_dk")
+    ellipse(img, x + 5, y + 16, 3, 2, "grey_lt")             # the fish toy
+    put(img, x + 8, y + 15, "grey_lt")
+    put(img, x + 8, y + 17, "grey_lt")
+    put(img, x + 4, y + 16, "ink")
+
+
+def _silhouette(img):
+    """The loan shark as a shadow in a doorway: dark, but the grin shows."""
+    out = new(img.width, img.height)
+    for yy in range(img.height):
+        for xx in range(img.width):
+            r, g, b, a = img.getpixel((xx, yy))
+            if a == 0:
+                continue
+            if (r, g, b) == RGB["white"][:3]:
+                out.putpixel((xx, yy), RGB["white"])
+            else:
+                out.putpixel((xx, yy), RGB["ink"])
+    return out
+
+
+def panel_grab(stage):
+    """2: Itanema in bed as the shark's shadow fills the doorway."""
+    w, h = TAKEN_SMALL
+    img = new(w, h)
+    planks(img, 0, 0, w - 1, 71, "navy_dk", "ink", 12)
+    rect(img, 0, 72, w - 1, h - 1, "plum_dk")
+    line(img, 0, 72, w - 1, 72, "ink")
+    # The doorway, moonlight spilling in and the shadow across the floor.
+    rect(img, 54, 22, 80, 72, "wood_dk")
+    rect(img, 56, 24, 78, 72, "purple")
+    poly(img, [(56, 72), (78, 72), (60 - stage * 6, 89), (30 - stage * 6, 89)], "purple")
+    shark = _silhouette(draw_loan_shark(25, grin=1))
+    img.alpha_composite(shark, (43 - stage * 3, 25))
+    poly(img, [(54, 73), (66, 73), (46 - stage * 8, 89), (28 - stage * 8, 89)], "ink")
+    # Her little bed.
+    rect(img, 4, 58, 44, 70, "wood_dk")
+    rect(img, 4, 52, 8, 70, "wood")
+    rect(img, 6, 60, 44, 64, "blue_dk")
+    draw_itanema_small(img, 22, 37 + stage, 2 if stage else 1)
+    rect(img, 10, 57, 44, 62, "blue_dk")                    # the blanket over her legs
+    for x in range(10, 45, 2):
+        put(img, x, 58 + (x // 2) % 2, "blue")
+    outline(img, "ink")
+    return img
+
+
+def panel_away(step):
+    """3: the shark walks off into the night with Itanema over his shoulder."""
+    w, h = TAKEN_SMALL
+    img = new(w, h)
+    _night(img, w, h, 74)
+    rect(img, 0, 40, 22, 74, "grey_dk")                      # Sinoi's house behind
+    poly(img, [(0, 42), (10, 32), (26, 42)], "plum_dk")
+    rect(img, 8, 54, 16, 74, "ink")                          # its open door
+    shark = draw_loan_shark(25, grin=1).transpose(Image.FLIP_LEFT_RIGHT)
+    bob = step % 2
+    sx, sy = 30, 34 + bob
+    img.alpha_composite(shark, (sx, sy))
+    # Itanema tucked under his arm at his side: her head towards home, her
+    # legs kicking in front, one arm reaching back. Her own layer, outlined.
+    girl = new(w, h)
+    y0 = sy + 26                                            # his belt line
+    rect(girl, sx + 15, y0, sx + 29, y0 + 5, "blue")        # nightdress, lying along his side
+    rect(girl, sx + 15, y0 + 5, sx + 29, y0 + 5, "blue_dk")
+    kick = step % 2
+    line(girl, sx + 30, y0 + 1, sx + 35, y0 - 1 + kick * 3, "skin_lt")   # legs, kicking
+    line(girl, sx + 30, y0 + 3, sx + 35, y0 + 4 - kick * 3, "skin_lt")
+    rect(girl, sx + 5, y0 - 3, sx + 15, y0 + 6, "ink")       # her black hair
+    ellipse(girl, sx + 10, y0 + 2, 3, 3, "skin_lt")         # her face, looking back at us
+    rect(girl, sx + 7, y0 - 2, sx + 13, y0 - 1, "ink")       # straight bangs
+    put(girl, sx + 9, y0 + 1, "ink")
+    put(girl, sx + 11, y0 + 1, "ink")
+    put(girl, sx + 9, y0 + 2, "cyan")                       # tears
+    put(girl, sx + 11, y0 + 3, "cyan")
+    rect(girl, sx + 10, y0 + 4, sx + 10, y0 + 4, "plum_dk")  # crying
+    reach = [(sx + 1, y0 - 9), (sx + 2, y0 - 6)][kick]
+    for d in (0, 1):
+        line(girl, sx + 7, y0 + 1 + d, reach[0], reach[1] + d, "skin_lt")
+    for d in (0, 1):                                        # his arm over her
+        line(girl, sx + 22 + d, y0 - 4, sx + 21 + d, y0 + 5, "grey_dk")
+    rect(girl, sx + 20, y0 + 5, sx + 22, y0 + 6, "skin")
+    outline(girl, "ink")
+    img.alpha_composite(girl)
+    return img
+
+
+def build_taken():
+    out = os.path.join(OUT, "taken")
+    write_sheet(os.path.join(out, "winga_mail.png"), [("fly", [draw_winga(i) for i in range(4)], [110, 90, 110, 90])])
+    panels = [
+        ("taken_1_door", [("shut", [panel_door(False)], [500]), ("open", [panel_door(True)], [500])]),
+        ("taken_2_grab", [("grab", [panel_grab(0), panel_grab(1)], [700, 700])]),
+        ("taken_3_away", [("away", [panel_away(0), panel_away(1)], [320, 320])]),
+    ]
+    for name, tags in panels:
+        write_sheet(os.path.join(out, name + ".png"), tags)
+    page = new(180, 210, RGB["ink"])
+    page.alpha_composite(panel_door(True), (2, 2))
+    page.alpha_composite(panel_grab(1), (2, 102))
+    page.alpha_composite(panel_away(0), (92, 102))
+    page.alpha_composite(draw_winga(0), (130, 160))
+    save(scaled(page, 3), os.path.join(DOCS, "taken_page.png"))
+
+
 # --- Previews for the white paper ------------------------------------------------------------------
 
 def scaled(img, k):
@@ -1530,6 +1746,7 @@ def main():
     boats = build_boats()
     spots = build_spots()
     build_intro()
+    build_taken()
     if "--no-previews" not in sys.argv:
         build_previews(body_tags, rod_tags, tips, holds, fish, boats, spots)
     print("wrote mock art to %s and previews to %s" % (os.path.relpath(OUT, ROOT), os.path.relpath(DOCS, ROOT)))

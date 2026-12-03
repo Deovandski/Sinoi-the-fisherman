@@ -70,7 +70,7 @@ static func can_afford(save: Dictionary, id: String) -> bool:
 
 
 ## The energy he wakes with after `id` (home, rough or an inn), with his full
-## energy `full` (after the night: grief counts) and `before` the bars he had.
+## energy `full` and `before` the bars he had.
 static func wake_energy(id: String, full: int, before: int) -> int:
 	var kept := mini(before, full)
 	match id:

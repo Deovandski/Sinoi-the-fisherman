@@ -240,7 +240,7 @@ msgstr[1] ""
 #: scripts/embassy_screen.gd:36
 #: scripts/inn_screen.gd:52
 #: scripts/market_screen.gd:41
-#: scripts/shark_screen.gd:42
+#: scripts/shark_screen.gd:43
 #: scripts/sinoi_screen.gd:26
 #: scripts/trip_screen.gd:80
 msgid "< Map"
@@ -361,13 +361,13 @@ msgid "It grows %d%% a day. %d%% of everything you sell or hand in goes to Forwa
 msgstr ""
 
 #: scripts/embassy_screen.gd:107
-#: scripts/shark_screen.gd:111
+#: scripts/shark_screen.gd:116
 #, c-format
 msgid "Pay it all: %s"
 msgstr ""
 
 #: scripts/embassy_screen.gd:109
-#: scripts/shark_screen.gd:113
+#: scripts/shark_screen.gd:118
 #, c-format
 msgid "Pay what you have: %s"
 msgstr ""
@@ -378,33 +378,42 @@ msgid "One loan at a time, %d%% a day. Until it's paid, %d%% of everything you s
 msgstr ""
 
 #: scripts/embassy_screen.gd:115
-#: scripts/shark_screen.gd:120
+msgid "The guard has heard about Itanema. Forway can lend you what you're short of paying the loan sharks."
+msgstr ""
+
+#: scripts/embassy_screen.gd:116
+#, c-format
+msgid "Borrow the ransom: %s"
+msgstr ""
+
+#: scripts/embassy_screen.gd:120
+#: scripts/shark_screen.gd:125
 #, c-format
 msgid "Borrow %s"
 msgstr ""
 
-#: scripts/embassy_screen.gd:121
+#: scripts/embassy_screen.gd:126
 msgid "Today's Hash bounties"
 msgstr ""
 
-#: scripts/embassy_screen.gd:146
+#: scripts/embassy_screen.gd:151
 #, c-format
 msgid "Reward: %s"
 msgstr ""
 
-#: scripts/embassy_screen.gd:151
+#: scripts/embassy_screen.gd:156
 msgid "Paid"
 msgstr ""
 
-#: scripts/embassy_screen.gd:153
+#: scripts/embassy_screen.gd:158
 msgid "Hand in"
 msgstr ""
 
-#: scripts/embassy_screen.gd:157
+#: scripts/embassy_screen.gd:162
 msgid "Bring one"
 msgstr ""
 
-#: scripts/embassy_screen.gd:159
+#: scripts/embassy_screen.gd:164
 msgid "New bounties every day, and every embassy posts its own."
 msgstr ""
 
@@ -645,7 +654,7 @@ msgid "Game over"
 msgstr ""
 
 #: scripts/game_over.gd:26
-msgid "Without Itanema, Sinoi had nothing left. Grief took the last of his strength."
+msgid "The days ran out. Sinoi couldn't pay the loan sharks, and he never saw Itanema again."
 msgstr ""
 
 #: scripts/game_over.gd:27
@@ -707,6 +716,7 @@ msgid "Free, cold and hungry. Wake with %d energy."
 msgstr ""
 
 #: scripts/intro.gd:36
+#: scripts/itanema.gd:54
 msgid "Skip"
 msgstr ""
 
@@ -730,21 +740,43 @@ msgstr ""
 msgid "Time to fish."
 msgstr ""
 
-#: scripts/itanema.gd:23
-msgid "Itanema"
-msgstr ""
-
-#: scripts/itanema.gd:24
-msgid "The loan sharks stopped waiting. They went for Sinoi's daughter, Itanema, and she is dead."
-msgstr ""
-
-#: scripts/itanema.gd:25
-#, c-format
-msgid "It crushes him. Grief takes %d energy bars from him every day now, until there are none left."
-msgstr ""
-
-#: scripts/itanema.gd:27
+#: scripts/itanema.gd:62
 msgid "Go on"
+msgstr ""
+
+#: scripts/itanema.gd:68
+msgid "Sinoi. You were late, so we came by your house. Your girl is with us now."
+msgstr ""
+
+#: scripts/itanema.gd:88
+msgid "The loan sharks have Itanema."
+msgstr ""
+
+#: scripts/itanema.gd:89
+#, c-format
+msgid "Pay them everything you owe within %d day, by %s, or you'll never see her again."
+msgid_plural "Pay them everything you owe within %d days, by %s, or you'll never see her again."
+msgstr[0] ""
+msgstr[1] ""
+
+#: scripts/itanema.gd:90
+msgid "Short of pearls? A Forway embassy can lend you the rest."
+msgstr ""
+
+#: scripts/itanema.gd:196
+msgid "Winga mail for Sinoi"
+msgstr ""
+
+#: scripts/itanema.gd:256
+msgid "*crack*"
+msgstr ""
+
+#: scripts/itanema.gd:259
+msgid "Papa?"
+msgstr ""
+
+#: scripts/itanema.gd:262
+msgid "PAPA!"
 msgstr ""
 
 #: scripts/journal_screen.gd:68
@@ -1150,59 +1182,77 @@ msgstr ""
 msgid "Short on pearls? The Forway embassy lends."
 msgstr ""
 
-#: scripts/shark_screen.gd:44
+#: scripts/shark_screen.gd:45
 msgid "Loan shark"
 msgstr ""
 
-#: scripts/shark_screen.gd:96
-msgid "He doesn't look at Sinoi. There's nothing left to say."
+#: scripts/shark_screen.gd:97
+msgid "Paid in full. \"A pleasure doing business.\" By nightfall Itanema is home, safe."
 msgstr ""
 
 #: scripts/shark_screen.gd:101
 #, c-format
+msgid "\"Your girl's fine. For now. Pay us everything by %s, or you won't see her again.\""
+msgstr ""
+
+#: scripts/shark_screen.gd:102
+#: scripts/ui/danger_bar.gd:63
+msgid "Today is the last day."
+msgstr ""
+
+#: scripts/shark_screen.gd:102
+#: scripts/ui/danger_bar.gd:63
+#, c-format
+msgid "%d day left."
+msgid_plural "%d days left."
+msgstr[0] ""
+msgstr[1] ""
+
+#: scripts/shark_screen.gd:106
+#, c-format
 msgid "You owe him %s"
 msgstr ""
 
-#: scripts/shark_screen.gd:106
+#: scripts/shark_screen.gd:111
 #, c-format
 msgid "Grows %d%% a day. All of it is due in %d day."
 msgid_plural "Grows %d%% a day. All of it is due in %d days."
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/shark_screen.gd:108
+#: scripts/shark_screen.gd:113
 #, c-format
 msgid "Grows %d%% a day. It's %d day late."
 msgid_plural "Grows %d%% a day. It's %d days late."
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/shark_screen.gd:115
+#: scripts/shark_screen.gd:120
 msgid "\"Need pearls? No questions, no shares. Just one signature, in blood.\""
 msgstr ""
 
-#: scripts/shark_screen.gd:116
+#: scripts/shark_screen.gd:121
 #, c-format
 msgid "One loan in this region, %d%% a day, signed in blood. Nothing is taken from your sales: pay it all back here within %d days."
 msgstr ""
 
-#: scripts/shark_screen.gd:127
+#: scripts/shark_screen.gd:133
 msgid "Nari Gel"
 msgstr ""
 
-#: scripts/shark_screen.gd:128
+#: scripts/shark_screen.gd:134
 #, c-format
 msgid "Fakes Sinoi's looks for %d night: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
 msgid_plural "Fakes Sinoi's looks for %d nights: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/shark_screen.gd:129
+#: scripts/shark_screen.gd:135
 #, c-format
 msgid "Buy Nari Gel: %s"
 msgstr ""
 
-#: scripts/shark_screen.gd:134
+#: scripts/shark_screen.gd:140
 #, c-format
 msgid "Other regions' sharks are owed %s."
 msgstr ""
@@ -1266,19 +1316,19 @@ msgstr[1] ""
 msgid "Fish sense"
 msgstr ""
 
-#: scripts/skills.gd:172
+#: scripts/skills.gd:170
 msgid "day and night"
 msgstr ""
 
-#: scripts/skills.gd:172
+#: scripts/skills.gd:170
 msgid "by day"
 msgstr ""
 
-#: scripts/skills.gd:172
+#: scripts/skills.gd:170
 msgid "at night"
 msgstr ""
 
-#: scripts/skills.gd:179
+#: scripts/skills.gd:177
 #, c-format
 msgid "only at %s"
 msgstr ""
@@ -1479,43 +1529,52 @@ msgstr ""
 msgid "(night)"
 msgstr ""
 
-#: scripts/ui/danger_bar.gd:57
+#: scripts/ui/danger_bar.gd:61
+msgid "The loan sharks hold Itanema."
+msgstr ""
+
+#: scripts/ui/danger_bar.gd:62
+#, c-format
+msgid "Pay them everything you owe by %s, or you'll never see her again."
+msgstr ""
+
+#: scripts/ui/danger_bar.gd:69
 #, c-format
 msgid "Loan sharks: danger %s."
 msgstr ""
 
-#: scripts/ui/danger_bar.gd:62
+#: scripts/ui/danger_bar.gd:74
 #, c-format
 msgid "Nothing yet: the first loan is due in %d day."
 msgid_plural "Nothing yet: the first loan is due in %d days."
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/ui/danger_bar.gd:64
+#: scripts/ui/danger_bar.gd:76
 #, c-format
 msgid "Tonight's chance they go for Itanema: %d%%."
 msgstr ""
 
-#: scripts/ui/danger_bar.gd:67
+#: scripts/ui/danger_bar.gd:79
 #, c-format
 msgid "Nari Gel hides him %d more night."
 msgid_plural "Nari Gel hides him %d more nights."
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/ui/danger_bar.gd:76
+#: scripts/ui/danger_bar.gd:88
 msgid "low"
 msgstr ""
 
-#: scripts/ui/danger_bar.gd:78
+#: scripts/ui/danger_bar.gd:90
 msgid "medium"
 msgstr ""
 
-#: scripts/ui/danger_bar.gd:80
+#: scripts/ui/danger_bar.gd:92
 msgid "high"
 msgstr ""
 
-#: scripts/ui/danger_bar.gd:81
+#: scripts/ui/danger_bar.gd:93
 msgid "none yet"
 msgstr ""
 
