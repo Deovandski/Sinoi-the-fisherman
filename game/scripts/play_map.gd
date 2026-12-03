@@ -147,6 +147,20 @@ func _build_popup() -> void:
 	x.pressed.connect(close_popup)
 	head.add_child(x)
 	_box.add_child(head)
+	# Today's weather there, and what it does to the fishing (issue #145).
+	var kind := Weather.at(int(SaveManager.data.play.get("day", 1)), _selected)
+	var sky := HBoxContainer.new()
+	sky.add_theme_constant_override("separation", 3)
+	var pic := TextureRect.new()
+	pic.texture = Weather.icon(kind)
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	pic.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	sky.add_child(pic)
+	var says := _small(tr("%s today. %s") % [Weather.label(kind), Weather.describe(kind)])
+	says.custom_minimum_size.x = POPUP_W - 20
+	says.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sky.add_child(says)
+	_box.add_child(sky)
 	if _selected == _map.here:
 		_build_here(place)
 	else:
@@ -361,6 +375,12 @@ func _refresh_status() -> void:
 		child.queue_free()
 	# The Vraki date (issue #144): "Adrian 39 · 25".
 	_status.add_child(Money.text(tr("%s · %s") % [VrakiDate.short(int(play.get("day", 1))), "%s"], [int(SaveManager.data.get("pearls", 0))], 7, Color("d7e6ec")))
+	# Today's weather where Sinoi is (issue #145).
+	var sky := TextureRect.new()
+	sky.texture = Weather.icon(Weather.at(int(play.get("day", 1)), str(SaveManager.data.get("location", ""))))
+	sky.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	sky.tooltip_text = Weather.label(Weather.at(int(play.get("day", 1)), str(SaveManager.data.get("location", ""))))
+	_status.add_child(sky)
 	_danger.refresh(SaveManager.data)
 
 

@@ -206,6 +206,27 @@ Deovandski (2026-12-03): the game takes place in **1015 A.G.**, starting on **Ad
 - **Ages in 1015 A.G.:** Itanema (born 1012 A.G. Asa 24th) is 3, and Sinoi (born 965 A.G. Asa 12th) is 50. What this means for the loan sharks is Deovandski's call.
 - Data: `game/data/calendar.json`. Rules: `game/scripts/map/vraki_date.gd`. Tests: `test_calendar.gd`.
 
+## Weather (built, #145)
+
+Deovandski (2026-12-03): weather changes fishing; some fish are easier, some harder, some don't show up at all and others are more likely to bite. Sensing the next days' weather belongs to Fish sense (#147).
+
+- Five weathers: **clear, cloudy, rain, storm, fog**. Each game day every place has one, the same all day, drawn from the day and the place's climate, so reloading or looking again never changes it.
+- **Climates:** by market region (`markets.json`), with places of their own: Triangle's stormy coast, Endlessfog (mostly fog), and the desert (Gandew, Sundeath: nearly always clear). The rest use `default`.
+- **Effects** (Claude's first guess, to tune in `game/data/weather.json`):
+
+| Weather | Fights | More | Fewer | None |
+|---|---|---|---|---|
+| Clear | as usual | | | |
+| Cloudy | as usual | Magatum, Sanbi | | |
+| Rain | a little harder (+0.03) | Karkoi, Bagnazu | Magatum | |
+| Storm | harder (+0.12) | Sanbi, Hash fish | | Magatum, Karkoi |
+| Fog | easier (-0.05) | Hash fish, Fihi | | Magatum |
+
+- "Harder" adds to every fight's difficulty, the same way night does. If the weather keeps every fish of that water away, the trip falls back to the usual fish.
+- **Where it shows:** the map's top bar has today's weather icon for where Sinoi is; a place's pop-up says "Storm today. Harder fights. More Sanbi, Hash fish. No Magatum, Karkoi."; the trip's title names it, and the scene shows it (rain streaks, a darker storm with the odd lightning flash, drifting fog, a grey cloudy tint), stopping above the fight box.
+- The game has no seasons, so the weather doesn't follow the months.
+- Data: `game/data/weather.json`. Rules: `game/scripts/map/weather.gd`. Drawing: `game/scripts/ui/weather_overlay.gd`. Tests: `test_weather.gd`.
+
 ## Places hold their own items (idea, later)
 
 Deovandski (2026-12-02): certain places hold certain items, another reason to travel. A tackle shop that only Cruro has, a bait only sold at Deltacross, a treasure only found off Endlessfog. Comes with gear ([#45](https://github.com/Deovandski/Sinoi-the-fisherman/issues/45)).
