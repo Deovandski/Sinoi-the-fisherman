@@ -29,9 +29,9 @@ static func _sleep(from: Node, save: Dictionary, id: String) -> void:
 	if outcome == "poor" or outcome == "nowhere":
 		return
 	from.get_node("/root/SaveManager").save_local()
-	Sound.play("sleep")
 	Market.after_trip = false
-	from.get_tree().change_scene_to_file(Trip.scene_after_sleep(outcome))
+	# He spits his Steen stick out, gets into bed and snores (issue #171).
+	Bedtime.start(from, id, Trip.scene_after_sleep(outcome))
 
 
 func _ready() -> void:

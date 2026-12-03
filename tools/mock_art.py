@@ -226,7 +226,8 @@ FEET = (20, 46)
 
 def pose(**kw):
     p = {"lean": 0, "crouch": 0, "grip": (24, 30), "angle": 45, "bend": 0.0,
-         "front": None, "chew": 0, "hands_up": None, "rod_free": None}
+         "front": None, "chew": 0, "hands_up": None, "rod_free": None,
+         "steen": True, "mouth": False}
     p.update(kw)
     return p
 
@@ -333,9 +334,13 @@ def draw_sinoi(p):
     put(img, hx + 4, hy + 2, "grey")                         # brow
     put(img, hx + 6, hy + 4, "skin")                         # nose
     put(img, hx + 5, hy + 5, "wood_dk")                      # mouth
+    if p["mouth"]:
+        rect(img, hx + 5, hy + 5, hx + 6, hy + 6, "ink")     # puckered, spitting
     # Steen: a little stick he chews all day.
     sx, sy = hx + 6, hy + 5
-    if p["chew"]:
+    if not p["steen"]:
+        pass
+    elif p["chew"]:
         line(img, sx, sy, sx + 3, sy - 1, "wood")
     else:
         line(img, sx, sy, sx + 3, sy + 1, "wood")
@@ -1484,6 +1489,343 @@ def build_intro():
     return panels
 
 
+# --- Bedtime (issue #171) -----------------------------------------------------------------------
+# Every night: Sinoi spits his Steen stick out, gets into bed and snores.
+# One wide panel per place he can sleep (inns.json: home, the four inn
+# tiers, rough = outside), all with the bed in the same spot, so his poses
+# line up: the bed on the left (head at the left end), Sinoi standing on
+# the floor to its right, facing right, where he spits the stick into a
+# cup, a spittoon or the campfire. Three tags: spit, climb, snore (loops).
+# No words in the art: the game writes the "Zzz".
+
+BED_W = INTRO_WIDE
+SLEEP_PLACES = ["home", "pearl", "amethyst", "aquamarine", "sapphire", "rough"]
+# dy: how much lower than the intro's bed the mattress sits; target: where
+# the spat stick lands; blanket and sheet colours.
+BED_STYLE = {
+    "home": {"dy": 8, "target": (157, 74), "blanket": ("blue_dk", "blue"), "sheet": "grey_lt", "wood": ("wood", "tan")},
+    "pearl": {"dy": 12, "target": (160, 82), "blanket": ("wood_dk", "wood"), "sheet": "tan", "wood": ("wood_dk", "wood")},
+    "amethyst": {"dy": 8, "target": (160, 82), "blanket": ("purple", "pink"), "sheet": "sand", "wood": ("wood", "tan")},
+    "aquamarine": {"dy": 8, "target": (160, 82), "blanket": ("teal_dk", "cyan"), "sheet": "white", "wood": ("wood_dk", "gold")},
+    "sapphire": {"dy": 8, "target": (160, 82), "blanket": ("blue_dk", "gold"), "sheet": "white", "wood": ("navy_dk", "gold")},
+    "rough": {"dy": 18, "target": (158, 84), "blanket": ("green_dk", "pine"), "sheet": "grey_dk", "wood": None},
+}
+SINOI_AT = (116, 94 - 46)   # the 48 x 48 sprite's top-left; his feet at x 136
+
+
+def _window(img, x0, y0, x1, y1, frame, sky="navy"):
+    rect(img, x0, y0, x1, y1, frame)
+    rect(img, x0 + 2, y0 + 2, x1 - 2, y1 - 2, sky)
+    for sx, sy in ((x0 + 6, y0 + 6), (x0 + 15, y0 + 20), (x1 - 8, y1 - 6), (x0 + 9, y0 + 15)):
+        put(img, sx, sy, "white")
+    mx = (x0 + x1) // 2
+    line(img, mx, y0 + 2, mx, y1 - 2, frame)
+    line(img, x0 + 2, (y0 + y1) // 2, x1 - 2, (y0 + y1) // 2, frame)
+
+
+def bedroom(place, fire=0):
+    """The room and the bed, without Sinoi or the blanket."""
+    w, h = BED_W
+    st = BED_STYLE[place]
+    dy = st["dy"]
+    img = new(w, h)
+    floor = 90
+    if place == "home":
+        planks(img, 0, 0, w - 1, floor - 1, "navy_dk", "ink", 14)
+        rect(img, 0, floor, w - 1, h - 1, "plum_dk")
+        _window(img, 60, 8, 96, 36, "wood_dk")
+        disc(img, 88, 16, 4, "sand")
+        disc(img, 90, 14, 3, "navy")
+        # A shelf with a net and his old hat.
+        rect(img, 120, 30, 150, 31, "wood_dk")
+        ellipse(img, 128, 27, 6, 2, "tan")
+        rect(img, 125, 23, 131, 26, "tan")
+        for x in range(138, 150, 3):
+            line(img, x, 32, x + 3, 44, "grey")
+        # The nightstand and his cup of Steen sticks.
+        rect(img, 150, 76, 170, 92, "wood")
+        rect(img, 150, 76, 170, 77, "tan")
+        rect(img, 152, 83, 168, 84, "wood_dk")
+        put(img, 160, 80, "gold")
+        rect(img, 154, 69, 160, 75, "grey")
+        rect(img, 155, 70, 159, 74, "grey_dk")
+        for k, (dx, top_y) in enumerate(((0, 64), (2, 66), (4, 65))):
+            line(img, 155 + dx, 69, 154 + dx + k, top_y, "wood")
+    elif place == "pearl":
+        planks(img, 0, 0, w - 1, floor - 1, "wood_dk", "plum_dk", 10)
+        for x, y in ((24, 18), (70, 30), (101, 12), (140, 40)):
+            line(img, x, y, x + 2, y + 9, "ink")       # cracks
+        rect(img, 0, floor, w - 1, h - 1, "plum_dk")
+        dither(img, 0, floor, w - 1, h - 1, "plum_dk", "wood_dk", 0.3)
+        # A candle stub on a crate.
+        rect(img, 146, 66, 166, 88, "wood")
+        line(img, 146, 77, 166, 77, "wood_dk")
+        rect(img, 154, 59, 156, 65, "sand")
+        put(img, 155, 57, "gold" if fire % 2 else "yellow")
+        put(img, 155, 58, "orange")
+        # The bucket he spits into.
+        rect(img, 155, 82, 165, 92, "grey_dk")
+        rect(img, 155, 82, 165, 83, "grey")
+        line(img, 155, 87, 165, 87, "ink")
+    elif place == "amethyst":
+        rect(img, 0, 0, w - 1, floor - 1, "sand")
+        dither(img, 0, 0, w - 1, 20, "tan", "sand", 0.5)
+        rect(img, 0, 56, w - 1, 57, "wood")            # dado rail
+        rect(img, 0, 58, w - 1, floor - 1, "tan")
+        planks(img, 0, floor, w - 1, h - 1, "wood", "wood_dk", 16)
+        _window(img, 62, 8, 96, 36, "wood")
+        # A table with tonight's hot meal, still steaming.
+        rect(img, 120, 62, 146, 64, "wood")
+        rect(img, 122, 65, 124, 88, "wood_dk")
+        rect(img, 142, 65, 144, 88, "wood_dk")
+        ellipse(img, 133, 60, 6, 2, "white")
+        ellipse(img, 133, 59, 4, 1, "orange_dk")
+        for k in range(2):
+            line(img, 131 + k * 3, 56 - fire % 2, 132 + k * 3, 52 - fire % 2, "grey_lt")
+        # A clay spittoon.
+        ellipse(img, 160, 88, 6, 4, "orange_dk")
+        ellipse(img, 160, 85, 4, 1, "wood_dk")
+        rect(img, 156, 84, 164, 85, "rust")
+    elif place == "aquamarine":
+        rect(img, 0, 0, w - 1, floor - 1, "teal_dk")
+        for x in range(0, w, 8):
+            line(img, x, 0, x, floor - 1, "pine")      # striped paper
+        rect(img, 0, 0, w - 1, 3, "gold")
+        planks(img, 0, floor, w - 1, h - 1, "wood_dk", "plum_dk", 16)
+        ellipse(img, 90, 93, 40, 3, "cyan")             # a rug
+        _window(img, 62, 8, 96, 38, "gold", "navy_dk")
+        # A lamp on a little table.
+        rect(img, 146, 74, 162, 76, "wood_dk")
+        rect(img, 152, 77, 156, 92, "wood_dk")
+        poly(img, [(148, 70), (151, 62), (157, 62), (160, 70)], "yellow" if fire % 2 else "gold")
+        rect(img, 153, 71, 155, 73, "gold")
+        # A brass spittoon.
+        ellipse(img, 166, 89, 5, 3, "gold")
+        ellipse(img, 166, 86, 4, 1, "orange_dk")
+    elif place == "sapphire":
+        rect(img, 0, 0, w - 1, floor - 1, "blue_dk")
+        for x in range(4, w, 12):
+            for y in range(6, floor - 6, 12):
+                put(img, x + (y // 12) % 2 * 6, y, "navy")
+        rect(img, 0, 0, w - 1, 2, "gold")
+        rect(img, 0, floor - 3, w - 1, floor - 1, "gold")
+        rect(img, 0, floor, w - 1, h - 1, "red_dk")    # carpet
+        dither(img, 0, floor + 2, w - 1, h - 1, "red_dk", "rust", 0.25)
+        # Tall window with heavy drapes.
+        _window(img, 128, 6, 160, 50, "gold", "navy_dk")
+        poly(img, [(122, 4), (130, 4), (128, 56), (120, 58)], "purple")
+        poly(img, [(158, 4), (166, 4), (168, 58), (160, 56)], "purple")
+        # A candelabra.
+        rect(img, 102, 76, 104, 89, "gold")
+        line(img, 98, 76, 108, 76, "gold")
+        for cx in (98, 103, 108):
+            rect(img, cx, 72, cx, 75, "white")
+            put(img, cx, 71 - (fire + cx) % 2, "yellow")
+        # A gold spittoon.
+        ellipse(img, 160, 88, 6, 4, "gold")
+        ellipse(img, 160, 85, 4, 1, "orange_dk")
+        rect(img, 156, 84, 164, 84, "yellow")
+    else:   # rough: outside, under the stars, by a little fire
+        vgrad(img, 0, 0, w - 1, 70, ["ink", "navy_dk", "navy"])
+        for k in range(26):
+            put(img, (k * 37) % w, (k * 23) % 60, "white" if k % 3 else "grey_lt")
+        disc(img, 140, 14, 5, "sand")
+        disc(img, 142, 12, 4, "navy_dk")
+        ridge(img, 72, 52, "teal_dk", 5, rough=0.5, x1=w - 1)
+        rect(img, 0, 72, w - 1, h - 1, "pine")
+        dither(img, 0, 76, w - 1, h - 1, "pine", "green_dk", 0.2)
+        trees(img, 72, "teal_dk", 3, 0, 40)
+        # The campfire he spits into.
+        for k, (x0, x1) in enumerate(((150, 166), (152, 164))):
+            line(img, x0, 88 - k, x1, 86 + k, "wood_dk")
+        flame = [(153, 86), (158, 74 - fire % 2 * 2), (163, 86)]
+        poly(img, flame, "orange")
+        poly(img, [(155, 86), (158, 79 - fire % 2), (161, 86)], "yellow")
+        for k in range(3):
+            put(img, 150 + k * 7, 70 - (fire + k) % 3 * 3, "orange")
+        dither(img, 140, 80, 176, 95, "pine", "orange_dk", 0.08)
+    # The bed (the same footprint everywhere; a bedroll outside).
+    bl = BED_STYLE[place]["blanket"]
+    if place == "rough":
+        ellipse(img, 26, 63 + dy, 11, 3, "wood")       # his rolled-up coat
+        rect(img, 14, 66 + dy, 121, 71 + dy, "green_dk")   # the bedroll
+        line(img, 14, 66 + dy, 121, 66 + dy, "green")
+        return img
+    wood, trim = st["wood"]
+    if place == "pearl":
+        # A straw tick on a low frame.
+        rect(img, 14, 66 + dy, 121, 76 + dy, "wood_dk")
+        rect(img, 12, 60 + dy, 123, 66 + dy, "gold")
+        for x in range(12, 124, 3):
+            line(img, x, 60 + dy, x + 2, 65 + dy, "tan")
+        ellipse(img, 26, 58 + dy, 11, 4, "sand")
+        return img
+    if place == "sapphire":
+        # Four posts and a canopy.
+        rect(img, 6, 14, 9, 86 + dy, wood)
+        rect(img, 118, 14, 121, 86 + dy, wood)
+        rect(img, 4, 10, 123, 15, bl[0])
+        for x in range(4, 124, 4):
+            put(img, x, 15, "gold")
+        poly(img, [(10, 15), (20, 15), (12, 52)], "purple")
+        poly(img, [(107, 15), (117, 15), (116, 52)], "purple")
+    rect(img, 8, 44 + dy, 13, 86 + dy, wood)               # headboard
+    rect(img, 8, 44 + dy, 13, 45 + dy, trim)
+    rect(img, 116, 58 + dy, 121, 86 + dy, wood)            # footboard
+    rect(img, 116, 58 + dy, 121, 59 + dy, trim)
+    rect(img, 14, 66 + dy, 115, 76 + dy, wood if place != "home" else "wood_dk")   # frame
+    rect(img, 14, 62 + dy, 115, 66 + dy, st["sheet"])     # sheet
+    ellipse(img, 26, 58 + dy, 12, 5, "sand")               # pillow
+    ellipse(img, 26, 60 + dy, 11, 3, "tan")
+    if place in ("aquamarine", "sapphire"):
+        ellipse(img, 40, 59 + dy, 9, 4, "white")           # a second pillow
+    return img
+
+
+def _lying_head(img, dy, snore):
+    """His head on the pillow, on his back, nose up (from the intro)."""
+    ellipse(img, 30, 53 + dy, 8, 6, "skin_lt")
+    ellipse(img, 30, 57 + dy, 7, 2, "skin")
+    rect(img, 21, 50 + dy, 25, 57 + dy, "grey_lt")
+    put(img, 24, 48 + dy, "grey_lt")
+    put(img, 22, 49 + dy, "grey_lt")
+    rect(img, 31, 45 + dy, 32, 47 + dy, "skin_lt")
+    put(img, 33, 46 + dy, "skin")
+    line(img, 27, 49 + dy, 29, 49 + dy, "ink")
+    line(img, 26, 48 + dy, 29, 47 + dy, "grey")
+    if snore:
+        rect(img, 35, 48 + dy, 36, 50 + dy, "ink")
+    else:
+        rect(img, 35, 49 + dy, 36, 49 + dy, "ink")
+    dither(img, 33, 52 + dy, 38, 55 + dy, "skin_lt", "grey", 0.25)
+
+
+def _blanket(img, place, dy, breath, end=134):
+    dark, light = BED_STYLE[place]["blanket"]
+    top = 50 - breath + dy
+    end = min(end, 114) if place not in ("rough", "pearl") else end - 13
+    poly(img, [(40, 64 + dy), (44, 56 + dy), (60, top + 2), (90, top), (end - 16, top + 3), (end, 58 + dy), (end, 70 + dy), (40, 70 + dy)], dark)
+    for y in range(top, 71 + dy):
+        for x in range(40, end + 1):
+            if img.getpixel((x, y))[:3] == RGB[dark][:3] and y % 2 == 1 and (x + (y // 2)) % 2 == 0:
+                put(img, x, y, light)
+    line(img, 44, 56 + dy, 60, top + 2, BED_STYLE[place]["sheet"])
+
+
+def _lying_body(img, dy, end):
+    """Lying on top of the covers: the overalls and his shoes, toes up."""
+    for y in range(57 + dy, 65 + dy):
+        for x in range(38, end - 4):
+            put(img, x, y, "blue" if (x + y) % 3 == 0 else "blue_dk")
+    rect(img, 38, 55 + dy, 46, 57 + dy, "skin_lt")          # arm along his side
+    rect(img, end - 5, 55 + dy, end - 2, 62 + dy, "ink")    # shoes
+    rect(img, end - 9, 56 + dy, end - 6, 62 + dy, "ink")
+
+
+def _sitting(img, dy):
+    """Sitting up in bed on top of the covers, back to the pillow, legs out."""
+    top = 62 + dy                      # the top of the mattress
+    fig = new(*BED_W)
+    for y in range(top - 6, top):      # legs along the bed
+        for x in range(46, 104):
+            put(fig, x, y, "blue" if (x + y) % 3 == 0 else "blue_dk")
+    rect(fig, 104, top - 9, 107, top - 1, "ink")   # shoes, toes up
+    rect(fig, 100, top - 8, 103, top - 7, "ink")
+    rect(fig, 36, top - 20, 46, top - 1, "blue_dk")   # torso, upright
+    for y in range(top - 19, top - 1, 2):
+        for x in range(36 + (y // 2) % 2, 47, 2):
+            put(fig, x, y, "blue")
+    put(fig, 44, top - 15, "pink")
+    rect(fig, 39, top - 20, 42, top - 19, "skin_lt")  # neck
+    for d in (0, 1):                                    # arm, hand on his knee
+        line(fig, 42, top - 17 + d, 54, top - 7 + d, "skin_lt")
+    rect(fig, 37, top - 30, 44, top - 21, "skin_lt")  # head, facing right
+    rect(fig, 37, top - 31, 42, top - 30, "grey_lt")
+    rect(fig, 37, top - 29, 38, top - 25, "grey_lt")
+    put(fig, 39, top - 27, "grey")
+    line(fig, 42, top - 27, 43, top - 27, "ink")      # sleepy eye
+    put(fig, 45, top - 26, "skin")
+    put(fig, 43, top - 23, "wood_dk")
+    dither(fig, 40, top - 24, 44, top - 22, "skin_lt", "grey", 0.25)
+    outline(fig, "ink")
+    img.alpha_composite(fig)
+
+
+def _stick(img, at, k):
+    x, y = at
+    ends = [(3, -1), (2, 2), (-1, 3), (3, 1)]
+    line(img, x, y, x + ends[k % 4][0], y + ends[k % 4][1], "wood")
+
+
+def bedtime_frames(place):
+    st = BED_STYLE[place]
+    dy = st["dy"]
+    sx, sy = SINOI_AT
+    mouth = (sx + 23, sy + 20)
+    tx, ty = st["target"]
+    spit, climb, snore = [], [], []
+    # Spit: chew, chew, wind up, ptoo, the stick flies into the cup.
+    for k, (chew, lean, steen, mouth_open, flying) in enumerate((
+            (0, 0, True, False, None), (1, 0, True, False, None), (0, -1, True, False, None),
+            (0, 1, False, True, 0.0), (0, 1, False, False, 0.45), (0, 0, False, False, 0.8), (0, 0, False, False, 1.0))):
+        img = bedroom(place, k)
+        body, _, _ = draw_sinoi(pose(grip=(18, 35), front=(24, 35), angle=270, chew=chew, lean=lean, steen=steen, mouth=mouth_open))
+        img.alpha_composite(body, (sx, sy))
+        if flying is not None:
+            t = flying
+            x = mouth[0] + (tx - mouth[0]) * t
+            y = mouth[1] + (ty - mouth[1]) * t - math.sin(t * math.pi) * 14
+            _stick(img, (round(x), round(y)), k)
+        spit.append(img)
+    # Climb: turn to the bed, sit up in it, lie back, pull the blanket up.
+    img = bedroom(place, 7)
+    body, _, _ = draw_sinoi(pose(grip=(18, 35), front=(24, 35), angle=270, steen=False))
+    img.alpha_composite(body.transpose(Image.FLIP_LEFT_RIGHT), (sx - 6, sy))
+    climb.append(img)
+    img = bedroom(place, 8)
+    _sitting(img, dy)
+    climb.append(img)
+    img = bedroom(place, 9)
+    _lying_body(img, dy, 118)
+    _lying_head(img, dy, False)
+    climb.append(img)
+    img = bedroom(place, 10)
+    _lying_head(img, dy, False)
+    _blanket(img, place, dy, 0)
+    climb.append(img)
+    # Snore: breathing under the blanket, mouth open on the way in.
+    for k, breath in enumerate((0, 1)):
+        img = bedroom(place, 11 + k)
+        _lying_head(img, dy, breath)
+        _blanket(img, place, dy, breath)
+        snore.append(img)
+    return spit, climb, snore
+
+
+def build_bedtime():
+    out = os.path.join(OUT, "bedtime")
+    sheets = {}
+    for place in SLEEP_PLACES:
+        spit, climb, snore = bedtime_frames(place)
+        # Slices for the game's words: "mouth" where the Zzz start (snore,
+        # frames 11 and 12) and where the "*ptoo*" goes (spit, frame 3).
+        dy = BED_STYLE[place]["dy"]
+        sx, sy = SINOI_AT
+        write_sheet(os.path.join(out, "bedtime_%s.png" % place), [
+            ("spit", spit, [350, 350, 300, 160, 110, 110, 450]),
+            ("climb", climb, [450, 600, 550, 650]),
+            ("snore", snore, [800, 800]),
+        ], slices={"mouth": {3: (sx + 23, sy + 20), 11: (36, 48 + dy)}})
+        sheets[place] = (spit, climb, snore)
+    # One page with every place, for the illustrator: spit, climb, snore.
+    page = new(3 * 180 + 4, len(SLEEP_PLACES) * 100 + 4, RGB["ink"])
+    for row, place in enumerate(SLEEP_PLACES):
+        spit, climb, snore = sheets[place]
+        for col, f in enumerate((spit[4], climb[1], snore[1])):
+            page.alpha_composite(f, (4 + col * 180, 4 + row * 100))
+    save(scaled(page, 2), os.path.join(DOCS, "bedtime_page.png"))
+
+
 # --- Itanema taken (issue #152) ------------------------------------------------------------------
 # The morning after the sharks' roll goes bad. A Winga (World Lore, Fauna:
 # big macaw-like birds, the backbone of Forway's Winga mail) flies in with
@@ -1901,6 +2243,7 @@ def main():
     spots = build_spots()
     build_intro()
     build_taken()
+    build_bedtime()
     if "--no-previews" not in sys.argv:
         build_previews(body_tags, rod_tags, tips, holds, fish, boats, spots)
     print("wrote mock art to %s and previews to %s" % (os.path.relpath(OUT, ROOT), os.path.relpath(DOCS, ROOT)))

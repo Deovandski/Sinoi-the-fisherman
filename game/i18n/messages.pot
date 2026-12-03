@@ -250,6 +250,33 @@ msgid_plural "%d pearls"
 msgstr[0] ""
 msgstr[1] ""
 
+#: scripts/bedtime.gd:51
+#, c-format
+msgid "Home in %s"
+msgstr ""
+
+#: scripts/bedtime.gd:53
+msgid "Under the stars"
+msgstr ""
+
+#: scripts/bedtime.gd:143
+msgid "*ptoo*"
+msgstr ""
+
+#: scripts/bedtime.gd:151
+#: scripts/intro.gd:135
+msgid "z"
+msgstr ""
+
+#: scripts/bedtime.gd:151
+#: scripts/intro.gd:135
+msgid "Z"
+msgstr ""
+
+#: scripts/bedtime.gd:154
+msgid "Tap to wake up"
+msgstr ""
+
 #: scripts/calendar_screen.gd:42
 #: scripts/embassy_screen.gd:36
 #: scripts/inn_screen.gd:52
@@ -797,14 +824,6 @@ msgstr ""
 #: scripts/intro.gd:36
 #: scripts/itanema.gd:54
 msgid "Skip"
-msgstr ""
-
-#: scripts/intro.gd:135
-msgid "z"
-msgstr ""
-
-#: scripts/intro.gd:135
-msgid "Z"
 msgstr ""
 
 #: scripts/intro.gd:138

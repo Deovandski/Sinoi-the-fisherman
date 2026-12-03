@@ -56,9 +56,31 @@ func _init() -> void:
 	Inn.stay(save, "aquamarine")
 	Inn.stay(save, Inn.ROUGH)
 	_check(Inn.buff_name(save) == "", "sleeping outside ends it too")
+	_test_bedtime()
 	if _failures == 0:
 		print("All inn tests passed.")
 	quit(1 if _failures > 0 else 0)
+
+
+## Bedtime (issue #171): every place he can sleep has its own panel, with
+## the stick spat out, getting into bed, then snoring.
+func _test_bedtime() -> void:
+	var ids: Array = [Inn.HOME, Inn.ROUGH]
+	for t in Inn.config().tiers:
+		ids.append(str(t.id))
+	for id in ids:
+		_check(FileAccess.file_exists(Bedtime.ART + id + ".json"), "bedtime: %s has its own panel" % id)
+		var sheet := Bedtime.sheet_for(id)
+		_check(sheet != null and sheet.size == Vector2(176, 96), "bedtime: %s is 176 x 96" % id)
+		if sheet == null:
+			continue
+		for part in Bedtime.PARTS:
+			_check(sheet.has_tag(part) and sheet.length(part) > 0.0, "bedtime: %s has '%s'" % [id, part])
+		var at := Bedtime.starts(sheet)
+		_check(at[0] == 0.0 and at[1] > at[0] and at[2] > at[1], "bedtime: %s plays spit, climb, snore in order" % id)
+		_check(sheet.slice("mouth", sheet.tags.snore.x) != Vector2(-1, -1), "bedtime: %s marks his mouth for the Zzz" % id)
+		_check(Bedtime.caption(id) != "", "bedtime: %s has a caption" % id)
+	_check(Bedtime.sheet_for("nowhere") == Bedtime.sheet_for(Inn.HOME), "bedtime: an unknown place falls back to home")
 
 
 func _check(condition: bool, label: String) -> void:

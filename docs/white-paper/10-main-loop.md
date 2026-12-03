@@ -162,6 +162,8 @@ Why these prices: early on a trip costs 5 pearls and a day's catch is roughly 20
 
 Where: every Sleep button (the map's place pop-up, a trip's end, the market) goes home in Sanbi, or to the inn screen anywhere else. Rules: `game/scripts/map/inn.gd`; the screen: `inn_screen.gd`; tests: `test_inns.gd`.
 
+**Bedtime** (Deovandski, 2026-12-03, [#171](https://github.com/Deovandski/Sinoi-the-fisherman/issues/171): "just him spitting his chewing stick, getting into bed, and snoring. We will have different beds/bg depending on the inn, plus another also being his home."). Every night opens a short scene before the map (or the sharks' visit, or game over): Sinoi spits his Steen stick into a cup, a spittoon or the campfire, gets into bed, and snores. Each place has its own room and bed: home in Sanbi, the four inns (straw on a low frame; a plain room with tonight's hot meal; a private room with a lamp; a four-poster suite) and outside under the stars. A tap or Back goes on at once; otherwise it goes on after a few snores. The screen: `bedtime.gd`; the art: `assets/placeholder/bedtime/` (one sheet per place, tags `spit`, `climb`, `snore`).
+
 ## Achievements (built, #136)
 
 Deovandski (2026-12-03): add achievements; Claude makes up the list; a new option on the main menu; trackers implemented; Google Play achievements later.
