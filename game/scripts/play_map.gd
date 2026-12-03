@@ -172,6 +172,15 @@ func _build_here(place: Dictionary) -> void:
 			Market.after_trip = false
 			get_tree().change_scene_to_file("res://scenes/market.tscn"))
 		_box.add_child(market)
+	# Sleep (issue #126): free at home in Sanbi, an inn anywhere else.
+	var bed := Button.new()
+	bed.text = tr("Sleep at home (free)") if Inn.at_home(SaveManager.data) else tr("Inn: sleep here")
+	bed.add_theme_font_size_override("font_size", 8)
+	bed.pressed.connect(func(): InnScreen.go_to_bed(self))
+	_box.add_child(bed)
+	var buff := Inn.buff_name(SaveManager.data)
+	if buff != "":
+		_box.add_child(_small(tr("%s: %s, until his energy runs out.") % [tr(buff), Inn.describe_buff(Inn.buff(SaveManager.data))] if Inn.describe_buff(Inn.buff(SaveManager.data)) != "" else tr("%s, until his energy runs out.") % tr(buff)))
 	var fishing := Travel.fishing(_selected)
 	if fishing.is_empty():
 		_box.add_child(_small(tr("Nothing to fish here yet.")))
@@ -299,15 +308,7 @@ func _on_fishing_chosen(place: String, fishing: Dictionary, is_night: bool) -> v
 		_box.add_child(_small(tr("Sinoi is out of energy. Sleep first.")))
 		var sleep := Button.new()
 		sleep.text = tr("Sleep")
-		sleep.pressed.connect(func():
-			var slept := Trip.sleep(SaveManager.data)
-			SaveManager.save_local()
-			Sound.play("sleep")
-			if slept != "":
-				get_tree().change_scene_to_file(Trip.scene_after_sleep(slept))
-				return
-			_refresh_status()
-			_build_popup())
+		sleep.pressed.connect(func(): InnScreen.go_to_bed(self))
 		_box.add_child(sleep)
 	else:
 		_box.add_child(Money.text(tr("A trip costs %s; you have %s."), [Trip.fee(), int(SaveManager.data.get("pearls", 0))], 7, Color("d7e6ec")))

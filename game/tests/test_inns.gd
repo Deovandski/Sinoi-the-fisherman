@@ -1,0 +1,64 @@
+extends SceneTree
+## Inns (issue #126): free at home, paid inns elsewhere, buffs until the
+## energy runs out.
+
+const SaveManagerScript := preload("res://scripts/autoload/save_manager.gd")
+
+var _failures := 0
+
+
+func _init() -> void:
+	var save: Dictionary = SaveManagerScript.default_data()
+	Trip.begin_game(save)
+	var full := Skills.max_energy(save)
+	# Home: free, full.
+	save.location = "Sanbi"
+	save.play.energy = 2
+	_check(Inn.options(save) == [Inn.HOME], "in Sanbi Sinoi sleeps at home")
+	var pearls := int(save.pearls)
+	_check(Inn.stay(save, Inn.HOME) == "" and int(save.pearls) == pearls and int(save.play.energy) == full and str(save.play.buff) == "", "home: free, full energy, no buff")
+	_check(Inn.stay(save, "amethyst") == "nowhere", "no inns at home")
+	# Away: the four inns and sleeping rough.
+	save.location = "Forway"
+	_check(Inn.options(save) == ["pearl", "amethyst", "aquamarine", "sapphire", Inn.ROUGH], "away: pearl to sapphire, and outside")
+	_check(Inn.price("pearl") == 10 and Inn.price("amethyst") == 50 and Inn.price("aquamarine") == 500 and Inn.price("sapphire") == 5000, "prices follow the balls")
+	save.location = "Hifuna"
+	_check(Inn.options(save) == ["pearl", Inn.ROUGH], "Hifuna: only the pearl inn")
+	save.location = "Forway"
+	save.pearls = 5
+	_check(Inn.stay(save, "pearl") == "poor" and int(save.pearls) == 5, "can't pay: nothing happens")
+	save.play.energy = 1
+	var day := int(save.play.day)
+	_check(Inn.stay(save, Inn.ROUGH) == "" and int(save.play.day) == day + 1 and int(save.play.energy) == ceili(full * 0.3), "outside: free, a little energy (%d)" % int(save.play.energy))
+	save.pearls = 100
+	save.play.energy = 0
+	Inn.stay(save, "pearl")
+	_check(int(save.pearls) == 90 and int(save.play.energy) == ceili(full * 0.5) and str(save.play.buff) == "", "pearl inn: half energy, no buff")
+	save.play.energy = 9
+	Inn.stay(save, "pearl")
+	_check(int(save.play.energy) == 9, "an inn never takes energy away")
+	save.pearls = 6000
+	Inn.stay(save, "amethyst")
+	_check(int(save.play.energy) == full + 1 and Inn.buff_name(save) == "Well fed", "amethyst inn: full plus one bar, Well fed")
+	# The sapphire inn's buff.
+	Inn.stay(save, "sapphire")
+	_check(int(save.play.energy) == full + 3 and Inn.xp_bonus(save) == 2 and Inn.sense_bonus(save) == 2 and is_equal_approx(Inn.market_bonus(save), 0.1), "sapphire inn: full plus three, +2 XP, +2 sense, +10% prices")
+	var fish := FishCatalog.entry("karkoi")
+	_check(Skills.xp_for(fish, save) == Skills.xp_for(fish) + 2, "the buff adds XP a fish")
+	_check(Skills.sensed(save).size() == mini(Skills.level(save, "sense") + 2, (Skills.config().skills.sense.order as Array).size()), "and fish sense")
+	_check(is_equal_approx(Skills.market_bonus(save), 1.0 + 0.1 + Skills.level(save, "barter") * 0.05), "and market prices")
+	# It lasts until the energy runs out.
+	while int(save.play.energy) > 1:
+		Trip.spend_energy(save)
+	_check(Inn.buff_name(save) == "Pampered", "the buff lasts while there's energy")
+	Trip.spend_energy(save)
+	_check(Inn.buff_name(save) == "" and Inn.xp_bonus(save) == 0, "out of energy: the buff is gone")
+	if _failures == 0:
+		print("All inn tests passed.")
+	quit(1 if _failures > 0 else 0)
+
+
+func _check(condition: bool, label: String) -> void:
+	if not condition:
+		_failures += 1
+		print("  FAIL ", label)

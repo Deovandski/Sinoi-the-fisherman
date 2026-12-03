@@ -138,6 +138,23 @@ Deovandski (2026-12-03): "They can get a bunch of loans at the start for mass am
 
 The numbers (amounts, 10 days, gel price and nights, the danger weights, the roll chances, 2 bars a day) are Claude's first guesses, in `game/data/loans.json`, to tune in playtests.
 
+## Inns (built, #126)
+
+Deovandski (2026-12-03): Sinoi sleeps at his house in Sanbi for free and wakes with full energy. Anywhere else he takes an inn, by quality (sleep and food), which restores different amounts of energy and can give buffs for his next trips, lasting until his energy runs out and he has to sleep again. The inns follow the ball scale; Deovandski asked Claude to propose the costs from the game's other numbers.
+
+| Inn | Price | Wakes with | Buff (until his energy runs out) |
+| --- | --- | --- | --- |
+| Home (Sanbi only) | free | full | none |
+| Sleep outside | free | 30% of full (never less than he had) | none |
+| Pearl inn: a straw bed and bread | 10 pearls | half (never less than he had) | none |
+| Amethyst inn: a real bed and a hot meal | 1 amethyst (50) | full + 1 bar | Well fed |
+| Aquamarine inn: a private room and a feast | 1 aquamarine (500) | full + 2 bars | Well rested: +1 XP a fish, +1 fish sense |
+| Sapphire inn: the finest suite and a royal banquet | 1 sapphire (5,000) | full + 3 bars | Pampered: +2 XP a fish, +2 fish sense, +10% market prices |
+
+Why these prices: early on a trip costs 5 pearls and a day's catch is roughly 20 to 50 pearls (Karkoi and Bagnazu sell for 2 to 6), so the pearl inn is a cheap night and the amethyst inn about a good day's catch. The aquamarine and sapphire inns are for later, when Sanbi and Fihi (10 to 25 pearls), Hash fish, bounties and loans bring in hundreds. Sleeping outside is there so Sinoi is never stuck far from home without pearls. Hifuna (no market) has only the pearl inn. All of it is in `game/data/inns.json`.
+
+Where: every Sleep button (the map's place pop-up, a trip's end, the market) goes home in Sanbi, or to the inn screen anywhere else. Rules: `game/scripts/map/inn.gd`; the screen: `inn_screen.gd`; tests: `test_inns.gd`.
+
 ## Places hold their own items (idea, later)
 
 Deovandski (2026-12-02): certain places hold certain items, another reason to travel. A tackle shop that only Cruro has, a bait only sold at Deltacross, a treasure only found off Endlessfog. Comes with gear ([#45](https://github.com/Deovandski/Sinoi-the-fisherman/issues/45)).

@@ -53,7 +53,7 @@ static func night_pearls() -> float:
 
 ## A new game's play section.
 static func new_play() -> Dictionary:
-	return {"intro_seen": false, "day": 1, "energy": max_energy(), "trip": {}, "backpack": {}, "loans": Loans.new_loans(), "game_over": false, "progress": Skills.new_progress()}
+	return {"intro_seen": false, "day": 1, "energy": max_energy(), "trip": {}, "backpack": {}, "loans": Loans.new_loans(), "game_over": false, "progress": Skills.new_progress(), "buff": ""}
 
 
 ## Starting again from zero after the game is over: the purse, the day, the
@@ -136,6 +136,9 @@ static func active(save: Dictionary) -> bool:
 static func spend_energy(save: Dictionary) -> int:
 	var play: Dictionary = save.play
 	play.energy = maxi(int(play.get("energy", 0)) - 1, 0)
+	# An inn's buff lasts until his energy runs out (issue #126).
+	if int(play.energy) == 0:
+		Inn.clear_buff(save)
 	return int(play.energy)
 
 
@@ -144,7 +147,8 @@ static func end(save: Dictionary) -> void:
 
 
 ## Sleep: energy back to full, a new day, and the loans' interest. Returns ""
-## normally, or what happened in the night (Loans.overnight).
+## normally, or what happened in the night (Loans.overnight). Where he sleeps
+## and how much energy that gives is Inn.stay (issue #126), which calls this.
 static func sleep(save: Dictionary) -> String:
 	var play: Dictionary = save.play
 	play.day = int(play.get("day", 1)) + 1

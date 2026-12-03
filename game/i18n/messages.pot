@@ -138,7 +138,7 @@ msgstr ""
 
 #: scripts/backpack/pack_overlay.gd:66
 #: scripts/backpack_test.gd:63
-#: scripts/trip_screen.gd:224
+#: scripts/trip_screen.gd:225
 msgid "Throw back"
 msgstr ""
 
@@ -265,10 +265,11 @@ msgid "Save reset."
 msgstr ""
 
 #: scripts/embassy_screen.gd:36
+#: scripts/inn_screen.gd:52
 #: scripts/market_screen.gd:41
 #: scripts/shark_screen.gd:42
 #: scripts/sinoi_screen.gd:26
-#: scripts/trip_screen.gd:71
+#: scripts/trip_screen.gd:72
 msgid "< Map"
 msgstr ""
 
@@ -534,7 +535,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: scripts/fish_test.gd:110
-#: scripts/trip_screen.gd:172
+#: scripts/trip_screen.gd:173
 #, c-format
 msgid "Section %d/%d: %s"
 msgstr ""
@@ -545,7 +546,7 @@ msgid "\nStrong finish! Head start +%d%%"
 msgstr ""
 
 #: scripts/fish_test.gd:128
-#: scripts/trip_screen.gd:222
+#: scripts/trip_screen.gd:223
 #, c-format
 msgid "Caught %s!"
 msgstr ""
@@ -592,6 +593,53 @@ msgstr[1] ""
 
 #: scripts/game_over.gd:29
 msgid "Start again from zero"
+msgstr ""
+
+#: scripts/inn_screen.gd:54
+#: scripts/market_screen.gd:94
+#: scripts/play_map.gd:310
+#: scripts/trip_screen.gd:285
+msgid "Sleep"
+msgstr ""
+
+#: scripts/inn_screen.gd:81
+#, c-format
+msgid "A bed for the night in %s. Energy now: %d of %d."
+msgstr ""
+
+#: scripts/inn_screen.gd:84
+#, c-format
+msgid "%s lasts until his energy runs out."
+msgstr ""
+
+#: scripts/inn_screen.gd:88
+#: scripts/play_map.gd:177
+msgid "Sleep at home (free)"
+msgstr ""
+
+#: scripts/inn_screen.gd:95
+#, c-format
+msgid "Back home in %s, Sinoi sleeps for free and wakes with full energy."
+msgstr ""
+
+#: scripts/inn_screen.gd:117
+#, c-format
+msgid "Wake with %d energy."
+msgstr ""
+
+#: scripts/inn_screen.gd:122
+#, c-format
+msgid "Stay: %s"
+msgstr ""
+
+#: scripts/inn_screen.gd:133
+#: scripts/inn_screen.gd:136
+msgid "Sleep outside"
+msgstr ""
+
+#: scripts/inn_screen.gd:134
+#, c-format
+msgid "Free, cold and hungry. Wake with %d energy."
 msgstr ""
 
 #: scripts/intro.gd:36
@@ -729,6 +777,21 @@ msgstr ""
 msgid "At %s"
 msgstr ""
 
+#: scripts/map/inn.gd:138
+#, c-format
+msgid "+%d XP a fish"
+msgstr ""
+
+#: scripts/map/inn.gd:140
+#, c-format
+msgid "+%d fish sense"
+msgstr ""
+
+#: scripts/map/inn.gd:142
+#, c-format
+msgid "+%d%% market prices"
+msgstr ""
+
 #: scripts/map/travel.gd:137
 msgid "Shore"
 msgstr ""
@@ -759,12 +822,6 @@ msgstr ""
 #: scripts/market_screen.gd:89
 #, c-format
 msgid "Sell: %s"
-msgstr ""
-
-#: scripts/market_screen.gd:94
-#: scripts/play_map.gd:301
-#: scripts/trip_screen.gd:284
-msgid "Sleep"
 msgstr ""
 
 #: scripts/market_screen.gd:146
@@ -821,78 +878,92 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: scripts/play_map.gd:177
+msgid "Inn: sleep here"
+msgstr ""
+
+#: scripts/play_map.gd:183
+#, c-format
+msgid "%s: %s, until his energy runs out."
+msgstr ""
+
+#: scripts/play_map.gd:183
+#, c-format
+msgid "%s, until his energy runs out."
+msgstr ""
+
+#: scripts/play_map.gd:186
 msgid "Nothing to fish here yet."
 msgstr ""
 
-#: scripts/play_map.gd:178
+#: scripts/play_map.gd:187
 #: scripts/world_map.gd:134
 #, c-format
 msgid "Water: %s"
 msgstr ""
 
-#: scripts/play_map.gd:181
+#: scripts/play_map.gd:190
 #, c-format
 msgid "Energy %d/%d. Go fishing nearby:"
 msgstr ""
 
-#: scripts/play_map.gd:190
-#: scripts/play_map.gd:212
-#: scripts/trip_screen.gd:130
+#: scripts/play_map.gd:199
+#: scripts/play_map.gd:221
+#: scripts/trip_screen.gd:131
 msgid "Day"
 msgstr ""
 
-#: scripts/play_map.gd:192
-#: scripts/play_map.gd:212
-#: scripts/trip_screen.gd:130
+#: scripts/play_map.gd:201
+#: scripts/play_map.gd:221
+#: scripts/trip_screen.gd:131
 msgid "Night"
 msgstr ""
 
-#: scripts/play_map.gd:195
+#: scripts/play_map.gd:204
 #, c-format
 msgid "Go fishing: %s"
 msgstr ""
 
-#: scripts/play_map.gd:205
+#: scripts/play_map.gd:214
 msgid "Fish sense:"
 msgstr ""
 
-#: scripts/play_map.gd:228
+#: scripts/play_map.gd:237
 #, c-format
 msgid "Owe Forway %s"
 msgstr ""
 
-#: scripts/play_map.gd:233
+#: scripts/play_map.gd:242
 #, c-format
 msgid "Owe this region's shark %s"
 msgstr ""
 
-#: scripts/play_map.gd:234
+#: scripts/play_map.gd:243
 #, c-format
 msgid "Due in %d day."
 msgid_plural "Due in %d days."
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/play_map.gd:234
+#: scripts/play_map.gd:243
 #, c-format
 msgid "%d day late."
 msgid_plural "%d days late."
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/play_map.gd:237
+#: scripts/play_map.gd:246
 msgid "Forway embassy: loans, bounties"
 msgstr ""
 
-#: scripts/play_map.gd:244
+#: scripts/play_map.gd:253
 msgid "Loan shark: loans, Nari Gel"
 msgstr ""
 
-#: scripts/play_map.gd:254
+#: scripts/play_map.gd:263
 msgid "No way there from here."
 msgstr ""
 
-#: scripts/play_map.gd:259
+#: scripts/play_map.gd:268
 #: scripts/world_map.gd:122
 #, c-format
 msgid "%d circle"
@@ -900,42 +971,42 @@ msgid_plural "%d circles"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/play_map.gd:263
+#: scripts/play_map.gd:272
 #: scripts/world_map.gd:141
 #, c-format
 msgid "Fishing: %s"
 msgstr ""
 
-#: scripts/play_map.gd:263
+#: scripts/play_map.gd:272
 msgid "Nothing to fish there yet."
 msgstr ""
 
-#: scripts/play_map.gd:268
+#: scripts/play_map.gd:277
 #: scripts/world_map.gd:127
 #, c-format
 msgid "Travel: %s"
 msgstr ""
 
-#: scripts/play_map.gd:270
+#: scripts/play_map.gd:279
 #: scripts/world_map.gd:129
 #, c-format
 msgid "Need %s (you have %s)"
 msgstr ""
 
-#: scripts/play_map.gd:299
+#: scripts/play_map.gd:308
 msgid "Sinoi is out of energy. Sleep first."
 msgstr ""
 
-#: scripts/play_map.gd:313
+#: scripts/play_map.gd:314
 #, c-format
 msgid "A trip costs %s; you have %s."
 msgstr ""
 
-#: scripts/play_map.gd:315
+#: scripts/play_map.gd:316
 msgid "Short on pearls? The Forway embassy lends."
 msgstr ""
 
-#: scripts/play_map.gd:354
+#: scripts/play_map.gd:355
 #, c-format
 msgid "Day %d · %s"
 msgstr ""
@@ -1049,19 +1120,19 @@ msgstr ""
 msgid "Fish sense"
 msgstr ""
 
-#: scripts/skills.gd:134
+#: scripts/skills.gd:136
 msgid "day and night"
 msgstr ""
 
-#: scripts/skills.gd:134
+#: scripts/skills.gd:136
 msgid "by day"
 msgstr ""
 
-#: scripts/skills.gd:134
+#: scripts/skills.gd:136
 msgid "at night"
 msgstr ""
 
-#: scripts/skills.gd:141
+#: scripts/skills.gd:143
 #, c-format
 msgid "only at %s"
 msgstr ""
@@ -1154,7 +1225,7 @@ msgid "Caught!"
 msgstr ""
 
 #: scripts/touch_test.gd:132
-#: scripts/trip_screen.gd:179
+#: scripts/trip_screen.gd:180
 msgid "It got away"
 msgstr ""
 
@@ -1163,58 +1234,58 @@ msgstr ""
 msgid "Caught %d  Lost %d"
 msgstr ""
 
-#: scripts/trip_screen.gd:131
+#: scripts/trip_screen.gd:132
 #, c-format
 msgid "Bag %d/%d"
 msgstr ""
 
-#: scripts/trip_screen.gd:151
+#: scripts/trip_screen.gd:152
 msgid "Something's biting!"
 msgstr ""
 
-#: scripts/trip_screen.gd:153
+#: scripts/trip_screen.gd:154
 #, c-format
 msgid "%d energy bar left"
 msgid_plural "%d energy bars left"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/trip_screen.gd:218
+#: scripts/trip_screen.gd:219
 #, c-format
 msgid "+%d XP. Level up! Level %d"
 msgstr ""
 
-#: scripts/trip_screen.gd:221
+#: scripts/trip_screen.gd:222
 #, c-format
 msgid "+%d XP"
 msgstr ""
 
-#: scripts/trip_screen.gd:223
+#: scripts/trip_screen.gd:224
 #, c-format
 msgid "Worth about %s"
 msgstr ""
 
-#: scripts/trip_screen.gd:224
+#: scripts/trip_screen.gd:225
 msgid "Keep"
 msgstr ""
 
-#: scripts/trip_screen.gd:281
+#: scripts/trip_screen.gd:282
 msgid "Out of energy"
 msgstr ""
 
-#: scripts/trip_screen.gd:282
+#: scripts/trip_screen.gd:283
 #, c-format
 msgid "%d fish caught this trip"
 msgid_plural "%d fish caught this trip"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/trip_screen.gd:283
+#: scripts/trip_screen.gd:284
 #, c-format
 msgid "Backpack: %d/%d cells"
 msgstr ""
 
-#: scripts/trip_screen.gd:284
+#: scripts/trip_screen.gd:285
 msgid "To the market"
 msgstr ""
 
