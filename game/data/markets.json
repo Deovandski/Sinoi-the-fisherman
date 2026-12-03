@@ -1,5 +1,5 @@
 {
-	"_about": "Markets (issue #60; docs/white-paper/10-main-loop.md). Deovandski (2026-12-02): different markets want different fish; each fish has a base price per region, and the price moves from it every game day. A fish sells for its catch value (quality and size, from fish.json's pearls range, more at night) x its region's 'fish' factor (missing = 1.0) x the day's swing, at most 'variance' either way. The swing comes from the day, the place and the fish, so reloading doesn't change it. Regions here are only for prices (not lore): fish are cheap where they're caught and dear where they aren't. 'no_market' places have no market (Hifuna, the irradiated north). Factors are Claude's first guess; tune them here.",
+	"_about": "Markets (issue #60; docs/white-paper/10-main-loop.md). Deovandski (2026-12-02): different markets want different fish; each fish has a base price per region, and the price moves from it every game day. A fish sells for its catch value (quality and size, from fish.json's pearls range, more at night) x its region's 'fish' factor (missing = 1.0) x the day's swing, at most 'variance' either way. The swing comes from the day, the place and the fish, so reloading doesn't change it. Regions here are only for prices (not lore): fish are cheap where they're caught and dear where they aren't. 'no_market' places have no market (Hifuna, the irradiated north). Factors are Claude's first guess; tune them here. 'hash': Hash fish are trophies (Deovandski, 2026-12-03): only the 'interested' places' markets buy them, and they pay 'extra' times the usual price (with the day's swing); elsewhere they aren't wanted. Forway embassies post bounties for them too (issue #84). Which places are interested is Claude's first pick (issue #83).",
 	"variance": 0.25,
 	"no_market": [
 		"Hifuna"
@@ -74,5 +74,19 @@
 				"fihi": 1.3
 			}
 		}
-	]
+	],
+	"hash": {
+		"extra": 1.6,
+		"interested": [
+			"Sanbi",
+			"Forway",
+			"Cruro",
+			"Tolerideme",
+			"Fuhrair",
+			"Freeish",
+			"Ganyrami",
+			"Endlessfog",
+			"Gandew"
+		]
+	}
 }

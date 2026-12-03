@@ -22,9 +22,15 @@ func _init() -> void:
 	_check(swings.max() - swings.min() > 0.2, "prices really move from day to day")
 	_check(Market.swing(4, "Sanbi", "magatum") != Market.swing(4, "Flatland", "magatum"), "each market swings its own way")
 	_check(Market.price(catch_, "Sanbi", 1) >= 1, "a fish always sells for something")
-	var bounty := {"fish": "hash_magatum", "value": 22}
-	_check(Market.price(bounty, "Sanbi", 3) == 22 and Market.price(bounty, "Flatland", 9) == 22, "a Hash fish pays its bounty, the same everywhere, every day")
-	_check(not Market.is_bounty("magatum") and Market.is_bounty("hash_magatum"), "only Hash fish are bounties")
+	var trophy := {"fish": "hash_magatum", "value": 20}
+	_check(Market.wants_hash("Sanbi") and not Market.wants_hash("Flatland") and not Market.wants_hash("Hifuna"), "only some markets want Hash fish")
+	_check(Market.price(trophy, "Flatland", 3) == 0 and not Market.buys("Flatland", "hash_magatum") and Market.buys("Flatland", "magatum"), "where they're not wanted, they don't sell")
+	_check(Market.price(trophy, "Sanbi", 3) >= 24, "where they are, they pay extra (%d for a value of 20)" % Market.price(trophy, "Sanbi", 3))
+	var held := Backpack.new(Vector2i(9, 9))
+	var hp := held.add_to_hand("hash_magatum", 0, trophy)
+	held.place(hp, Vector2i(0, 0))
+	var s2: Dictionary = SaveManagerScript.default_data()
+	_check(Market.sell(s2, held, [hp], "Flatland") == 0 and held.pieces.size() == 1, "selling where it's not wanted does nothing: the fish stays")
 	_check(not Market.has_market("Hifuna") and Market.has_market("Sanbi") and Market.has_market("Sundeath"), "Hifuna has no market; even Sundeath does")
 
 	# Selling: pearls in, fish out, the catch log and journal get the pearls.

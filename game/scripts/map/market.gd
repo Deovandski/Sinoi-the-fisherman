@@ -44,17 +44,31 @@ static func swing(day: int, place: String, fish: String) -> float:
 	return 1.0 + v * (rng.randf() * 2.0 - 1.0)
 
 
-## A Hash fish pays a bounty for proof, the same everywhere (issue #48).
-static func is_bounty(fish: String) -> bool:
-	return bool(FishCatalog.entry(fish).get("bounty", false))
+## A Hash fish: a trophy (issue #83).
+static func is_hash(fish: String) -> bool:
+	return FishCatalog.entry(fish).has("hash_of")
 
 
-## What a caught fish (a backpack piece's data) sells for here today.
+## Does this place's market buy Hash fish (and pay extra for them)?
+static func wants_hash(place: String) -> bool:
+	return has_market(place) and (config().get("hash", {}).get("interested", []) as Array).has(place)
+
+
+## Does this market buy this fish at all? (Hash fish only where they're wanted.)
+static func buys(place: String, fish: String) -> bool:
+	return has_market(place) and (not is_hash(fish) or wants_hash(place))
+
+
+## What a caught fish (a backpack piece's data) sells for here today (0: not
+## bought here).
 static func price(catch_data: Dictionary, place: String, day: int, barter := 1.0) -> int:
 	var fish := str(catch_data.get("fish", ""))
 	var value := float(catch_data.get("value", 0))
-	if is_bounty(fish):
-		return maxi(1, roundi(value))
+	if is_hash(fish):
+		if not wants_hash(place):
+			return 0
+		var extra := float(config().get("hash", {}).get("extra", 1.6))
+		return maxi(1, roundi(value * extra * swing(day, place, fish) * barter))
 	return maxi(1, roundi(value * factor(place, fish) * swing(day, place, fish) * barter))
 
 
@@ -67,6 +81,8 @@ static func sell(save: Dictionary, bag: Backpack, pieces: Array, place: String) 
 	for piece in pieces:
 		var data: Dictionary = piece.get("data", {})
 		var fish := str(data.get("fish", piece.item))
+		if not buys(place, fish):
+			continue
 		if not data.has("fish"):
 			data = data.duplicate()
 			data["fish"] = fish

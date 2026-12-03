@@ -217,3 +217,7 @@ Status: **Kept** (in the design), **Cut** (rejected), **Testing** (prototype exi
 | 2026-12-03 | Energy +1 bar; Bartering +5% prices and -1% loan rates; Fish sense one more fish a point | Claude, Deo agreed (#82) | Testing | Small, steady gains to tune later | [10 main loop](10-main-loop.md) |
 | 2026-12-03 | Fish sense reveals fish in a set order: the common fish first, then the Hash variants | Claude (#82) | Testing | The fish a new player meets first come first *(inferred)* | [10 main loop](10-main-loop.md) |
 | 2026-12-03 | The Journal moves behind the Sinoi button on the map | Claude (#82) | Testing | The top bar has room for one button at 180 px *(inferred)* | [10 main loop](10-main-loop.md) |
+| 2026-12-03 | Hash fish are trophies: only some markets buy them, and they pay extra | Deo (#83) | Done | A reason to travel around more | [10 main loop](10-main-loop.md) |
+| 2026-12-03 | A Hash bounty the same at every market | Claude (#48) | Replaced (#83, #84) | Deo moved bounties to the Forway embassies and made markets choosy | [10 main loop](10-main-loop.md) |
+| 2026-12-03 | Nine places buy Hash fish, at 1.6x | Claude (#83) | Testing | About half the markets, spread over every region *(inferred)* | [10 main loop](10-main-loop.md) |
+| 2026-12-03 | Some people want a Hash fish to raise their bond | Deo (#83) | Idea | Comes with gifts and bonds | [10 main loop](10-main-loop.md) |

@@ -112,7 +112,8 @@ func _build_rows() -> void:
 		var change := roundi((Market.swing(_day, _place, fish) - 1.0) * 100.0)
 		var b := Button.new()
 		b.toggle_mode = true
-		b.button_pressed = true
+		b.button_pressed = Market.buys(_place, fish)
+		b.disabled = not Market.buys(_place, fish)
 		b.custom_minimum_size = Vector2(0, 22)
 		b.toggled.connect(func(_on: bool): _refresh())
 		var line := HBoxContainer.new()
@@ -137,12 +138,13 @@ func _build_rows() -> void:
 		line.add_child(what)
 		var cost := Money.new(price, 7, Color("ffd166"))
 		cost.interactive = false
+		cost.visible = price > 0
 		line.add_child(cost)
 		var trend := UiParts.small_label(Color("63c74d") if change > 3 else (Color("e43b44") if change < -3 else Color("ffd166")))
 		trend.text = ("+%d%%" % change) if change >= 0 else ("%d%%" % change)
-		if Market.is_bounty(fish):
-			trend.text = tr("bounty")
-			trend.add_theme_color_override("font_color", Color("b55088"))
+		if Market.is_hash(fish):
+			trend.text = tr("trophy") if Market.wants_hash(_place) else tr("not wanted")
+			trend.add_theme_color_override("font_color", Color("b55088") if Market.wants_hash(_place) else Color("5a6988"))
 		trend.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		line.add_child(trend)
 		b.set_meta("piece", piece)
