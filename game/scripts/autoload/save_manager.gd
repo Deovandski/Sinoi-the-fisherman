@@ -18,7 +18,10 @@ signal message(text: String)
 
 const FORMAT := "sinoi-save"
 const VERSION := 20
-const MAX_IMPORT_BYTES := 1_000_000
+## Imports only (the game's own save has no limit). 32 MB is about 200,000
+## catches, far beyond any real game, and still keeps a wrong file (a video,
+## say) from being read in whole (issue #134; it was 1 MB).
+const MAX_IMPORT_BYTES := 32_000_000
 
 var save_path := "user://save.json"
 var data: Dictionary = {}

@@ -80,7 +80,8 @@ func _init() -> void:
 	_check(restored.catches == 2 and is_equal_approx(restored.average_catch_time(), 10.75), "playtest totals restore into a session")
 	round_trip.free()
 
-	# The 1 MB limit is for imports only: a long game's own save still loads.
+	# The import limit (32 MB, issue #134) is for imports only: a long game's
+	# own save always loads, and a long game's export imports back.
 	var big: Node = SaveManagerScript.new()
 	big.save_path = "user://test_big_save.json"
 	big.data = SaveManagerScript.default_data()
@@ -88,12 +89,17 @@ func _init() -> void:
 	for i in 8000:
 		big.data.catches.append({"fish": "karkoi", "pearls": 3, "quality": 1, "size_cm": 20.0, "streak": 0, "caught_at": "2026-12-03T10:00:00"})
 	big.save_local()
-	_check(big.to_json().length() > SaveManagerScript.MAX_IMPORT_BYTES, "the big save is over the import limit")
-	_check(not big.apply_json(big.to_json()).ok, "an import over the limit is refused")
+	_check(big.to_json().length() > 1_000_000, "the big save is over the old 1 MB limit")
+	_check(SaveManagerScript.MAX_IMPORT_BYTES >= 32_000_000, "imports take up to 32 MB")
+	var reimport: Node = SaveManagerScript.new()
+	reimport.save_path = "user://test_big_import.json"
+	_check(reimport.apply_json(big.to_json()).ok and reimport.data.catches.size() == 8000, "a long game's export (8,000 catches) imports back")
+	reimport.free()
+	_check(not big.apply_json(big.to_json(), 1000).ok, "an import over the limit is refused")
 	var big_reloaded: Node = SaveManagerScript.new()
 	big_reloaded.save_path = big.save_path
 	big_reloaded.load_local()
-	_check(int(big_reloaded.data.pearls) == 77 and big_reloaded.data.catches.size() == 8000, "a local save over the import limit still loads")
+	_check(int(big_reloaded.data.pearls) == 77 and big_reloaded.data.catches.size() == 8000, "a long local save still loads")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(big.save_path))
 	big.free()
 	big_reloaded.free()
