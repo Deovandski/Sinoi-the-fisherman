@@ -89,19 +89,20 @@ func _build() -> void:
 	# The loan.
 	_box.add_child(_label(tr("Forway loan"), 9, Color("8fd3ff")))
 	var rate := roundi(Loans.forway_rate(_save) * 100.0)
+	var share := roundi(Loans.garnish_share() * 100.0)   # data/loans.json
 	var owed := Loans.forway_owed(_save)
 	if owed > 0:
 		var debt := Money.text(tr("You owe Forway %s"), [owed], 8, Color("ffd166"))
 		debt.alignment = BoxContainer.ALIGNMENT_BEGIN
 		_box.add_child(debt)
-		_box.add_child(_label(tr("It grows %d%% a day. 70%% of everything you sell or hand in goes to Forway until it's paid.") % rate, 7, Color("c0cbdc")))
+		_box.add_child(_label(tr("It grows %d%% a day. %d%% of everything you sell or hand in goes to Forway until it's paid.") % [rate, share], 7, Color("c0cbdc")))
 		var pearls := int(_save.get("pearls", 0))
 		if pearls >= owed:
 			_box.add_child(Money.button(tr("Pay it all: %s"), [owed], _pay.bind(-1)))
 		elif pearls > 0:
 			_box.add_child(Money.button(tr("Pay what you have: %s"), [pearls], _pay.bind(-1)))
 	else:
-		_box.add_child(_label(tr("One loan at a time, %d%% a day. Until it's paid, 70%% of everything you sell or hand in goes to Forway.") % rate, 7, Color("c0cbdc")))
+		_box.add_child(_label(tr("One loan at a time, %d%% a day. Until it's paid, %d%% of everything you sell or hand in goes to Forway.") % [rate, share], 7, Color("c0cbdc")))
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 3)
 		for amount in Loans.forway_amounts():

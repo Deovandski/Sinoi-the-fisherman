@@ -95,6 +95,11 @@ static func _reduce_forway(save: Dictionary, pearls: int) -> void:
 		loans(save).forway = {}
 
 
+## The share of money coming in that Forway takes while he owes it (0.7).
+static func garnish_share() -> float:
+	return float(config().get("forway", {}).get("garnish", 0.7))
+
+
 ## Money coming in (a sale, a bounty): Forway takes its share while he owes
 ## it. Returns {"kept": pearls for Sinoi, "forway": pearls to Forway}; the
 ## debt goes down by Forway's share. Doesn't touch the purse.
@@ -102,7 +107,7 @@ static func garnish(save: Dictionary, earned: int) -> Dictionary:
 	var owed := forway_owed(save)
 	if owed <= 0 or earned <= 0:
 		return {"kept": earned, "forway": 0}
-	var share := mini(owed, roundi(earned * float(config().get("forway", {}).get("garnish", 0.7))))
+	var share := mini(owed, roundi(earned * garnish_share()))
 	_reduce_forway(save, share)
 	return {"kept": earned - share, "forway": share}
 
