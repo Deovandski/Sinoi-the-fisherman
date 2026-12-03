@@ -239,3 +239,4 @@ Status: **Kept** (in the design), **Cut** (rejected), **Testing** (prototype exi
 | 2026-12-03 | Loan shark: "no paperwork" | Claude (#85) | Replaced | Deo: there's still a signature in blood, it's just easier | [10 main loop](10-main-loop.md) |
 | 2026-12-03 | Loan shark loans are signed in blood | Deo (#93) | Done | Less paperwork than Forway, but not none | [10 main loop](10-main-loop.md) |
 | 2026-12-03 | Home screen: credits behind a "Support us" button; GitHub and Website buttons | Deo (#96) | Done | A cleaner home screen, with the credits one tap away; links to the code and the game's site | [credits.json](../../game/data/credits.json) |
+| 2026-12-03 | Support us as a pop-up panel | Claude (#96) | Replaced | Deo wanted a full screen: his photo on the throne with deovandski.com and Wizard Deo Solutions, then the series cast with the free website and the eBooks | [credits.json](../../game/data/credits.json) |

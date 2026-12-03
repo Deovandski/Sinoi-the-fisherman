@@ -1,5 +1,5 @@
 {
-	"_about": "One source for the credits and the game's descriptions. 'tagline' (one line) is read by tools/web_postexport.py (play page meta description, manifest, <noscript>) and written into game/project.godot (config/description) by tools/sync_site.py. 'description' (a few sentences) is written by tools/sync_site.py into the landing page's meta description, link preview (og:description) and hero paragraph, and the summary line of site/llms.txt. The game reads the credits (title screen, journal links); tools/sync_site.py also writes the support block on the landing page. Edit here, then run python3 tools/sync_site.py. See CLAUDE.md, 'One source'. 'links': 'github' and 'website' are the game's own repository and website (the home screen's GitHub and Website buttons, issue #96).",
+	"_about": "One source for the credits and the game's descriptions. 'tagline' (one line) is read by tools/web_postexport.py (play page meta description, manifest, <noscript>) and written into game/project.godot (config/description) by tools/sync_site.py. 'description' (a few sentences) is written by tools/sync_site.py into the landing page's meta description, link preview (og:description) and hero paragraph, and the summary line of site/llms.txt. The game reads the credits (title screen, journal links); tools/sync_site.py also writes the support block on the landing page. Edit here, then run python3 tools/sync_site.py. See CLAUDE.md, 'One source'. 'links': 'github' and 'website' are the game's own repository and website (the home screen's GitHub and Website buttons, issue #96). 'support_screen' holds Deovandski's own words for the game's Support us screen (issue #96, 2026-12-03): 'maker' under his photo (links 'deovandski' and 'wizard_deo'), 'series' under the series art (links 'series' and 'amazon').",
 	"name": "Sinoi the Fisherman",
 	"tagline": "An active, touch-first pixel-art fishing game set in the world of #HusbandOutWorld.",
 	"description": "An active, touch-first pixel-art fishing game set in the world of the #HusbandOutWorld series. Fight every fish with taps, slides, spins and two-finger moves. Free, no ads, no in-app purchases, and open source.",
@@ -9,6 +9,12 @@
 		"world_lore": "https://github.com/Deovandski/Vraki-West-March-Campaign-D-D",
 		"series": "https://husbandoutworld.com/",
 		"github": "https://github.com/Deovandski/Sinoi-the-fisherman",
-		"website": "https://deovandski.github.io/Sinoi-the-fisherman/"
+		"website": "https://deovandski.github.io/Sinoi-the-fisherman/",
+		"deovandski": "https://deovandski.com/",
+		"wizard_deo": "https://www.wizarddeosolutions.com/"
+	},
+	"support_screen": {
+		"maker": "Brought to you by Deovandski, CEO/Founder of Wizard Deo Solutions, and Author of #HusbandOutWorld series!",
+		"series": "You can read everything for free on the official website! If you want to support the series, buy the eBooks on Amazon! Also spreading the word around is greatly appreciated! That's all we ask :)"
 	}
 }

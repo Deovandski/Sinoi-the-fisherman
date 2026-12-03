@@ -3,7 +3,8 @@ extends Control
 ## debug_menu.gd). Placeholder look until the title art exists.
 
 # The support text and links come from data/credits.json, shared with the
-# website (see CLAUDE.md, "One source"); the credits are behind Support us.
+# website (see CLAUDE.md, "One source"); the credits are on the Support us
+# screen (support_screen.gd).
 
 
 var _stats: VBoxContainer
@@ -95,7 +96,7 @@ func _build() -> void:
 	# beside it. The words and links: data/credits.json.
 	var support := _button(tr("Support us"), func():
 		Sound.play("ui_tap")
-		SupportPanel.show_for(self))
+		get_tree().change_scene_to_file("res://scenes/support.tscn"))
 	support.custom_minimum_size = Vector2(0, 22)
 	column.add_child(support)
 	column.add_child(_row([

@@ -171,7 +171,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: scripts/debug_menu.gd:27
-#: scripts/main.gd:83
+#: scripts/main.gd:84
 msgid "Debug"
 msgstr ""
 
@@ -657,46 +657,46 @@ msgstr ""
 msgid "Read more on %s"
 msgstr ""
 
-#: scripts/main.gd:66
+#: scripts/main.gd:67
 msgid "New version ready: tap to update"
 msgstr ""
 
-#: scripts/main.gd:69
+#: scripts/main.gd:70
 msgid "Sinoi the Fisherman"
 msgstr ""
 
-#: scripts/main.gd:70
+#: scripts/main.gd:71
 #, c-format
 msgid "Pre-production build %s"
 msgstr ""
 
-#: scripts/main.gd:71
+#: scripts/main.gd:72
 msgid "Made for touch screens. A mouse works for testing."
 msgstr ""
 
-#: scripts/main.gd:80
+#: scripts/main.gd:81
 msgid "Play"
 msgstr ""
 
-#: scripts/main.gd:96
-#: scripts/ui/support_panel.gd:17
+#: scripts/main.gd:97
+#: scripts/support_screen.gd:34
 msgid "Support us"
 msgstr ""
 
-#: scripts/main.gd:102
+#: scripts/main.gd:103
 msgid "GitHub"
 msgstr ""
 
-#: scripts/main.gd:103
+#: scripts/main.gd:104
 msgid "Website"
 msgstr ""
 
-#: scripts/main.gd:146
+#: scripts/main.gd:147
 #, c-format
 msgid "%s   Catches: %d"
 msgstr ""
 
-#: scripts/main.gd:147
+#: scripts/main.gd:148
 #: scripts/world_map.gd:88
 #, c-format
 msgid "At %s"
@@ -770,6 +770,7 @@ msgid "Sold for %s."
 msgstr ""
 
 #: scripts/play_map.gd:49
+#: scripts/support_screen.gd:32
 msgid "< Home"
 msgstr ""
 
@@ -1072,6 +1073,30 @@ msgstr ""
 msgid "Played %s"
 msgstr ""
 
+#: scripts/support_screen.gd:53
+msgid "Deovandski on a throne, in a yellow dragon robe, between two attendants in blue"
+msgstr ""
+
+#: scripts/support_screen.gd:55
+msgid "deovandski.com"
+msgstr ""
+
+#: scripts/support_screen.gd:55
+msgid "Wizard Deo Solutions"
+msgstr ""
+
+#: scripts/support_screen.gd:58
+msgid "The cast of A Husband Out of This World, bowing under the title"
+msgstr ""
+
+#: scripts/support_screen.gd:60
+msgid "Read it free"
+msgstr ""
+
+#: scripts/support_screen.gd:60
+msgid "eBooks on Amazon"
+msgstr ""
+
 #: scripts/touch_test.gd:89
 #, c-format
 msgid "%d finger"
@@ -1267,18 +1292,6 @@ msgstr ""
 
 #: scripts/ui/status_lights.gd:39
 msgid "AI"
-msgstr ""
-
-#: scripts/ui/support_panel.gd:20
-msgid "eBooks on Amazon"
-msgstr ""
-
-#: scripts/ui/support_panel.gd:20
-msgid "World Lore"
-msgstr ""
-
-#: scripts/ui/support_panel.gd:27
-msgid "Close"
 msgstr ""
 
 #: scripts/ui/ui_parts.gd:48
@@ -1728,4 +1741,12 @@ msgstr[1] ""
 
 #. data/credits.json: support_text
 msgid "Brought to you by Deovandski, author of the #HusbandOutWorld series and CEO/Founder of Wizard Deo Solutions. Have fun! If you want to support me, buy the eBooks on Amazon, or host a West March D&D campaign using the World Lore."
+msgstr ""
+
+#. data/credits.json: support_screen.maker
+msgid "Brought to you by Deovandski, CEO/Founder of Wizard Deo Solutions, and Author of #HusbandOutWorld series!"
+msgstr ""
+
+#. data/credits.json: support_screen.series
+msgid "You can read everything for free on the official website! If you want to support the series, buy the eBooks on Amazon! Also spreading the word around is greatly appreciated! That's all we ask :)"
 msgstr ""
