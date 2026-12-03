@@ -10,6 +10,8 @@ extends RefCounted
 ##   Roundies.here(save, "Sanbi")            # is one on the shore today?
 ##   var got := Roundies.give(save, catch_data, rng)   # {"trinket": id or ""}
 ##   Roundies.sell(save, "winga_feather")     # pearls kept
+##   Roundies.festival_on(day)                # the White Roundie festival (issue #164)
+##   Roundies.due_notice(save)                # a heads-up to show today, or {}
 
 const PATH := "res://data/roundies.json"
 
@@ -34,6 +36,8 @@ static func here(save: Dictionary, place: String) -> bool:
 	var day := _day(save)
 	if Seasons.of(day) != "winter":
 		return false
+	if festival_on(day) and place == festival_place():
+		return true   # the festival: always one on the shore
 	var chance := float(config().get("visits", {}).get(place, 0.0))
 	if chance <= 0.0:
 		return false
@@ -54,13 +58,18 @@ static func visit(save: Dictionary, place: String) -> Dictionary:
 
 
 static func gifts_left(save: Dictionary, place: String) -> int:
-	return maxi(int(config().get("gifts_per_visit", 3)) - int(visit(save, place).given), 0)
+	var per_visit := int(config().get("gifts_per_visit", 3))
+	if festival_on(_day(save)) and place == festival_place():
+		per_visit = int(_festival().get("gifts_per_visit", per_visit))
+	return maxi(per_visit - int(visit(save, place).given), 0)
 
 
-## The chance a fish worth `value` pearls brings a trinket back.
-static func payback_chance(value: int) -> float:
+## The chance a fish worth `value` pearls brings a trinket back (more during
+## the festival).
+static func payback_chance(value: int, festival := false) -> float:
 	var p: Dictionary = config().get("payback", {})
-	return minf(float(p.get("base", 0.3)) + value * float(p.get("per_pearl", 0.025)), float(p.get("max", 0.95)))
+	var bonus := float(_festival().get("payback_bonus", 0.0)) if festival else 0.0
+	return minf(float(p.get("base", 0.3)) + bonus + value * float(p.get("per_pearl", 0.025)), float(p.get("max", 0.95)))
 
 
 static func trinkets() -> Array:
@@ -99,8 +108,11 @@ static func give(save: Dictionary, catch_data: Dictionary, rng: RandomNumberGene
 		return {"ok": false, "trinket": ""}
 	visit(save, place).given = int(visit(save, place).given) + 1
 	Achievements.count(save, "roundie_fed")
+	var festival := festival_on(_day(save)) and place == festival_place()
+	if festival:
+		Achievements.count(save, "festival_fed")
 	var value := int(catch_data.get("value", 0))
-	if rng.randf() >= payback_chance(value):
+	if rng.randf() >= payback_chance(value, festival):
 		return {"ok": true, "trinket": ""}
 	var id := pick_trinket(value, rng)
 	var mine: Dictionary = save.play.get("trinkets", {})
@@ -129,3 +141,70 @@ static func sell(save: Dictionary, id: String) -> int:
 	save.pearls = int(save.get("pearls", 0)) + int(split.kept)
 	Achievements.purse(save)
 	return int(split.kept)
+
+
+# --- The White Roundie festival (issue #164) --------------------------------------
+
+static func _festival() -> Dictionary:
+	return config().get("festival", {})
+
+
+static func festival_place() -> String:
+	return str(_festival().get("place", "Freeish"))
+
+
+static func festival_days() -> int:
+	return int(_festival().get("days", 5))
+
+
+## The festival's first game day in `year` (it can be before day 1).
+static func festival_start(year: int) -> int:
+	return VrakiDate.day_of(year, str(_festival().get("month", "Adrian")), int(_festival().get("from", 1)))
+
+
+## Is the festival on, on game day `day`?
+static func festival_on(day: int) -> bool:
+	var year := int(VrakiDate.of(day).year)
+	for y in [year - 1, year]:
+		var start := festival_start(y)
+		if day >= start and day < start + festival_days():
+			return true
+	return false
+
+
+## The first day of the next festival that hasn't ended by `day` (today's,
+## if it's on).
+static func next_festival(day: int) -> int:
+	var year := int(VrakiDate.of(day).year)
+	for y in [year - 1, year, year + 1]:
+		var start := festival_start(y)
+		if day < start + festival_days():
+			return start
+	return festival_start(year + 1)
+
+
+## The heads-up to give today, if there's one not given yet: {"key", "days"
+## (until it starts), "start"} or {}. Twenty days before, then ten
+## (Deovandski); one missed while he was away still shows inside its window.
+static func due_notice(save: Dictionary) -> Dictionary:
+	var day := _day(save)
+	var start := next_festival(day)
+	var left := start - day
+	if left <= 0:
+		return {}
+	var seen: Array = save.get("play", {}).get("news_seen", [])
+	var marks: Array = (_festival().get("notices", [20, 10]) as Array).duplicate()
+	marks.sort()
+	# The nearest mark he's within: 10 days out shows the ten-day one.
+	for m in marks:
+		if left <= int(m):
+			var key := "festival|%d|%d" % [start, int(m)]
+			return {} if seen.has(key) else {"key": key, "days": left, "start": start}
+	return {}
+
+
+static func mark_seen(save: Dictionary, key: String) -> void:
+	var seen: Array = save.play.get("news_seen", [])
+	if not seen.has(key):
+		seen.append(key)
+	save.play["news_seen"] = seen

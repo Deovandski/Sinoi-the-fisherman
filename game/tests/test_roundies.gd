@@ -80,6 +80,37 @@ func _init() -> void:
 	kept = Roundies.sell(save, "old_sigil")
 	_check(kept < 90 and kept > 0, "Forway takes its share of a trinket sale (kept %d of 90)" % kept)
 	_check(Roundies.sell(save, "old_sigil") == -1, "can't sell what you don't have")
+	# The festival (issue #164): Adrian 1st to 5th at Freeish, heads-ups 20 and 10 days before.
+	var start := VrakiDate.day_of(1016, "Adrian", 1)
+	_check(Roundies.next_festival(1) == start and start == 328, "the first festival is Adrian 1st, 1016 A.G. (day %d)" % start)
+	_check(not Roundies.festival_on(1) and Roundies.festival_on(start) and Roundies.festival_on(start + 4) and not Roundies.festival_on(start + 5), "it lasts five days")
+	var fest: Dictionary = SaveManagerScript.default_data()
+	fest.location = "Freeish"
+	fest.play.day = start - 25
+	_check(Roundies.due_notice(fest).is_empty(), "no news 25 days before")
+	fest.play.day = start - 20
+	var n20 := Roundies.due_notice(fest)
+	_check(int(n20.get("days", 0)) == 20, "a heads-up 20 days before")
+	Roundies.mark_seen(fest, str(n20.key))
+	_check(Roundies.due_notice(fest).is_empty(), "once")
+	fest.play.day = start - 15
+	_check(Roundies.due_notice(fest).is_empty(), "nothing new between the two")
+	fest.play.day = start - 10
+	var n10 := Roundies.due_notice(fest)
+	_check(int(n10.get("days", 0)) == 10 and str(n10.key) != str(n20.key), "and again 10 days before")
+	Roundies.mark_seen(fest, str(n10.key))
+	fest.play.day = start - 3
+	_check(Roundies.due_notice(fest).is_empty(), "then no more")
+	var away: Dictionary = SaveManagerScript.default_data()
+	away.play.day = start - 14
+	_check(int(Roundies.due_notice(away).get("days", 0)) == 14, "a heads-up missed while away still shows")
+	fest.play.day = start + 1
+	_check(Roundies.here(fest, "Freeish"), "during the festival one is always on Freeish's shore")
+	_check(Roundies.gifts_left(fest, "Freeish") == 6, "and it eats six fish a day")
+	_check(Roundies.payback_chance(4, true) > Roundies.payback_chance(4), "it pays back more often at the festival")
+	Roundies.give(fest, {"fish": "sanbi", "value": 10}, rng)
+	_check(Achievements.is_unlocked(fest, "festival_friend"), "Festival Friend unlocks")
+	_check(Roundies.next_festival(start + 10) == VrakiDate.day_of(1017, "Adrian", 1), "then it's next year's")
 	if _failures == 0:
 		print("All roundie tests passed.")
 	quit(1 if _failures > 0 else 0)

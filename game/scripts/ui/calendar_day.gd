@@ -16,6 +16,7 @@ var rest := false
 var count := 0
 var fish_art: Texture2D
 var sky: Texture2D
+var festival := false   # the White Roundie festival (issue #164)
 
 var _down := false
 
@@ -63,6 +64,11 @@ func _draw() -> void:
 	draw_string(font, Vector2(2, 8), str(number), HORIZONTAL_ALIGNMENT_LEFT, -1, 7, col)
 	if sky != null:
 		draw_texture(sky, Vector2(size.x - sky.get_width() - 1, 1))
+	if festival and not before:
+		# A little gold pennant, bottom right.
+		var b := Vector2(size.x - 3, size.y - 2)
+		draw_line(b, b + Vector2(0, -10), Color("c0cbdc"), 1.0)
+		draw_colored_polygon(PackedVector2Array([b + Vector2(0, -10), b + Vector2(-6, -8), b + Vector2(0, -6)]), Color("ffd166"))
 	if count > 0:
 		if fish_art != null:
 			draw_texture_rect(fish_art, Rect2(1, size.y - 15, 14, 14), false)

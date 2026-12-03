@@ -28,6 +28,8 @@ func build() -> void:
 	if _day == _today:
 		sub = tr("Today. %s") % sub
 	box.add_child(label(sub, 7, Color("9fc3d6"), true))
+	if Roundies.festival_on(_day):
+		box.add_child(label(tr("The White Roundie festival in %s.") % tr(Roundies.festival_place()), 7, Color("ffd166"), true))
 	var place := DayLog.place_on(save, _day)
 	if _day == _today and place == "":
 		place = str(save.get("location", ""))

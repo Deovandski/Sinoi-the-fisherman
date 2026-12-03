@@ -79,6 +79,7 @@ func _ready() -> void:
 	_season.tooltip_text = tr("Calendar")
 	_season.position = Vector2(10, 20)
 	add_child(_season)
+	move_child(_season, _popup.get_index())   # under the place pop-up
 
 	_danger = DangerBar.new()
 	add_child(_danger)
@@ -91,6 +92,12 @@ func _ready() -> void:
 	_from_zoom = _map.fit_zoom()
 	_map.zoom = _from_zoom
 	_map.center_on(_map.here)
+	# A heads-up about the White Roundie festival, 20 and 10 days before (issue #164).
+	var due := Roundies.due_notice(SaveManager.data)
+	if not due.is_empty():
+		Roundies.mark_seen(SaveManager.data, str(due.key))
+		SaveManager.save_local()
+		OverlayPanel.open(FestivalNotice.new(due), self)
 
 
 func _process(delta: float) -> void:
@@ -220,6 +227,14 @@ func _build_popup() -> void:
 
 ## At Sinoi's place: where to fish, day or night, and go; the market.
 func _build_here(place: Dictionary) -> void:
+	# The White Roundie festival (issue #164).
+	if _selected == Roundies.festival_place():
+		var today := int(SaveManager.data.play.get("day", 1))
+		var left := Roundies.next_festival(today) - today
+		if Roundies.festival_on(today):
+			_box.add_child(_small(tr("The White Roundie festival is on!")))
+		elif left <= 20:
+			_box.add_child(_small(tr_n("The White Roundie festival starts in %d day.", "The White Roundie festival starts in %d days.", left) % left))
 	# A White Roundie on the shore, in winter (issue #161).
 	if Roundies.here(SaveManager.data, _selected):
 		var roundie := Button.new()
