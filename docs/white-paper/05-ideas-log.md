@@ -147,7 +147,7 @@ Status: **Kept** (in the design), **Cut** (rejected), **Testing** (prototype exi
 | 2026-12-02 | 5 pearls a circle | Claude (#47) | Testing | Deo asked for a flat cost per circle; 5 pearls is the Vraki campaign's boat passage price *(inferred)* | [09 world map](09-world-map.md) |
 | 2026-12-02 | Fewest circles between places (Dijkstra), as the Vraki website does | Claude (#47) | Prototype | Same answer as the campaign's own map, so players of both see the same fares *(inferred)* | [09 world map](09-world-map.md) |
 | 2026-12-02 | The placeholder map is the Vraki travel map, circles drawn, at 720 x 360 in 128 colours | Claude (#47) | Placeholder | ENDESGA 32 turned the sea grey; the illustrator's pixel map replaces it *(inferred)* | [09 world map](09-world-map.md) |
-| 2026-12-02 | The unlabeled lake by Flatland and Bahyum is Lukewarm (Buhraies) Lake | Claude (#47) | Open | Inferred from the World Lore; it isn't named on the map. **Why: ask Deo** to confirm | [09 world map](09-world-map.md) |
+| 2026-12-02 | The unlabeled lake by Flatland and Bahyum is Lukewarm (Buhraies) Lake | Claude (#47) | Decided (#68) | Deovandski: "Lukewarm lake is the lake by Flatland." | [09 world map](09-world-map.md) |
 | 2026-12-02 | A +50 pearls test button on the map | Claude (#47) | Testing | Testers can travel without fishing first; goes when trips and money come in (#49) *(inferred)* | [09 world map](09-world-map.md) |
 | 2026-12-02 | Pinch to zoom the map | Claude (#47) | Open | Not needed yet: dragging covers 720 x 360 *(inferred)* | [09 world map](09-world-map.md) |
 | 2026-12-02 | Reel Spin fish take 30% less time | Deo (#52) | Testing | Deo's call after playing; reeling felt too long *(inferred)* | [04 fight-box modes](04-fight-box-modes.md) |

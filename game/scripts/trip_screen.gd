@@ -54,6 +54,7 @@ func _ready() -> void:
 	add_child(_stage)
 	_scene.stage = _stage
 	_scene.set_spot(str(_trip.get("spot", "")))
+	_scene.title = _water_name()
 	if _night:
 		# Until the night art exists (issue #48), the scene is tinted.
 		_scene.modulate = Color(0.5, 0.56, 0.86)
@@ -258,3 +259,14 @@ func _refresh_meter() -> void:
 	_stage.meter = _fight.fills.duplicate()
 	_stage.meter_current = _fight.section
 	_stage.meter_start = FishFight.START if _fight.section == 0 else 0.0
+
+
+## What's fished here: the place's water when it names it (Lukewarm Lake),
+## else the place and the kind ("Forway shore").
+func _water_name() -> String:
+	var place := Travel.place(str(_trip.get("place", "")))
+	var water := str(place.get("water", ""))
+	if water.contains("Lake") and str(_trip.get("kind", "")) == "lake":
+		return tr(water)
+	return "%s, %s" % [tr(str(place.get("name", ""))), Travel.kind_name(str(_trip.get("kind", "")))]
+

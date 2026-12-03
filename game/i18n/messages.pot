@@ -105,7 +105,7 @@ msgstr ""
 
 #: scripts/backpack/pack_overlay.gd:65
 #: scripts/backpack_test.gd:59
-#: scripts/trip_screen.gd:172
+#: scripts/trip_screen.gd:173
 msgid "Throw back"
 msgstr ""
 
@@ -422,7 +422,7 @@ msgid "%d-%d pearls"
 msgstr ""
 
 #: scripts/fish_test.gd:110
-#: scripts/trip_screen.gd:131
+#: scripts/trip_screen.gd:132
 #, c-format
 msgid "Section %d/%d: %s"
 msgstr ""
@@ -433,7 +433,7 @@ msgid "\nStrong finish! Head start +%d%%"
 msgstr ""
 
 #: scripts/fish_test.gd:128
-#: scripts/trip_screen.gd:169
+#: scripts/trip_screen.gd:170
 #, c-format
 msgid "Caught %s!"
 msgstr ""
@@ -588,7 +588,7 @@ msgid "Ocean"
 msgstr ""
 
 #: scripts/market_screen.gd:40
-#: scripts/trip_screen.gd:69
+#: scripts/trip_screen.gd:70
 msgid "< Map"
 msgstr ""
 
@@ -604,7 +604,7 @@ msgstr ""
 
 #: scripts/market_screen.gd:95
 #: scripts/play_map.gd:222
-#: scripts/trip_screen.gd:229
+#: scripts/trip_screen.gd:230
 msgid "Sleep"
 msgstr ""
 
@@ -656,12 +656,12 @@ msgid "Energy %d/%d. Go fishing nearby:"
 msgstr ""
 
 #: scripts/play_map.gd:159
-#: scripts/trip_screen.gd:90
+#: scripts/trip_screen.gd:91
 msgid "Day"
 msgstr ""
 
 #: scripts/play_map.gd:161
-#: scripts/trip_screen.gd:90
+#: scripts/trip_screen.gd:91
 msgid "Night"
 msgstr ""
 
@@ -745,7 +745,7 @@ msgid "Caught!"
 msgstr ""
 
 #: scripts/touch_test.gd:132
-#: scripts/trip_screen.gd:138
+#: scripts/trip_screen.gd:139
 msgid "It got away"
 msgstr ""
 
@@ -754,48 +754,48 @@ msgstr ""
 msgid "Caught %d  Lost %d"
 msgstr ""
 
-#: scripts/trip_screen.gd:91
+#: scripts/trip_screen.gd:92
 #, c-format
 msgid "Bag %d/%d"
 msgstr ""
 
-#: scripts/trip_screen.gd:110
+#: scripts/trip_screen.gd:111
 msgid "Something's biting!"
 msgstr ""
 
-#: scripts/trip_screen.gd:112
+#: scripts/trip_screen.gd:113
 #, c-format
 msgid "%d energy bar left"
 msgid_plural "%d energy bars left"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/trip_screen.gd:171
+#: scripts/trip_screen.gd:172
 #, c-format
 msgid "Worth about %d pearls"
 msgstr ""
 
-#: scripts/trip_screen.gd:172
+#: scripts/trip_screen.gd:173
 msgid "Keep"
 msgstr ""
 
-#: scripts/trip_screen.gd:226
+#: scripts/trip_screen.gd:227
 msgid "Out of energy"
 msgstr ""
 
-#: scripts/trip_screen.gd:227
+#: scripts/trip_screen.gd:228
 #, c-format
 msgid "%d fish caught this trip"
 msgid_plural "%d fish caught this trip"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/trip_screen.gd:228
+#: scripts/trip_screen.gd:229
 #, c-format
 msgid "Backpack: %d/%d cells"
 msgstr ""
 
-#: scripts/trip_screen.gd:229
+#: scripts/trip_screen.gd:230
 msgid "To the market"
 msgstr ""
 
@@ -1030,6 +1030,7 @@ msgstr ""
 
 #. data/places.json: Tolerideme.water
 #. data/places.json: Wingarest.water
+#. data/places.json: Bahyum.water
 msgid "Lakes"
 msgstr ""
 
@@ -1041,13 +1042,13 @@ msgstr ""
 msgid "Bahyum"
 msgstr ""
 
-#. data/places.json: Bahyum.water
-#. data/places.json: Flatland.water
-msgid "Big lake (Lukewarm Lake?)"
-msgstr ""
-
 #. data/places.json: Flatland.name
 msgid "Flatland"
+msgstr ""
+
+#. data/places.json: Flatland.water
+#. data/spots.json: flatland_lake.name
+msgid "Lukewarm Lake"
 msgstr ""
 
 #. data/places.json: Fuhrair.name
@@ -1134,10 +1135,6 @@ msgstr ""
 
 #. data/spots.json: sanbi_docks.name
 msgid "Sanbi docks"
-msgstr ""
-
-#. data/spots.json: flatland_lake.name
-msgid "Flatland lake"
 msgstr ""
 
 #. data/spots.json: sanbi_bay.name

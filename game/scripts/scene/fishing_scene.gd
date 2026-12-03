@@ -39,6 +39,9 @@ var locked := false
 var spot_id := ""
 ## False on a trip: the spot is where Sinoi went, so taps don't switch it.
 var switchable := true
+## Shown top-left instead of the spot's name (a trip shows where Sinoi is,
+## since places without their own background borrow one).
+var title := ""
 
 var _info := {}           # the spot's JSON (stand line, horizon)
 var _layers := {}         # layer name -> Texture2D
@@ -275,7 +278,7 @@ func _draw() -> void:
 	# The screen's own rows (pickers, stats) sit on a plain strip.
 	if scene_top > 0.0:
 		draw_rect(Rect2(0, 0, size.x, scene_top), HUD)
-	var spot_name := tr(str(SpotCatalog.spot(spot_id).get("name", "")))
+	var spot_name := title if title != "" else tr(str(SpotCatalog.spot(spot_id).get("name", "")))
 	var font := ThemeDB.fallback_font
 	draw_string(font, Vector2(4, scene_top + 11), spot_name + ("  >" if switchable else ""), HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color(1, 1, 1, 0.75))
 
