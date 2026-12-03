@@ -2,7 +2,8 @@ extends Control
 ## The calendar (issue #146): one Vraki month at a time, in five-day weeks
 ## (Freeday .. Forrday, data/calendar.json). Each day shows its number, the
 ## weather (today where Sinoi is; past days where he fished) and how many
-## fish he caught, with the one he caught most. Tap a day for what he caught.
+## fish he caught, with the one he caught most. Fish sense shows the
+## weather of the days ahead too, where he is (issue #147). Tap a day for what he caught.
 ## < > step through the months, from the start (Adrian 1015 A.G.) to today's.
 ## Opened from the date on the map's top bar; back goes to the map.
 
@@ -147,7 +148,7 @@ func _show(year: int, month: String) -> void:
 	_year = year
 	_month = month
 	var first := _month_number(int(_start().year), str(_start().month))
-	var now := VrakiDate.of(_today)
+	var now := VrakiDate.of(_today + Skills.forecast_days(SaveManager.data))
 	var last := _month_number(int(now.year), str(now.month))
 	var n := _month_number(year, month)
 	_prev.disabled = n <= first
@@ -162,6 +163,10 @@ func _show(year: int, month: String) -> void:
 	var fished := 0
 	var save: Dictionary = SaveManager.data
 	var here := str(save.get("location", ""))
+	# Fish sense: the days ahead whose weather Sinoi senses, where he is (issue #147).
+	var sensed := {}
+	for f in Skills.forecast(save, here):
+		sensed[int(f.day)] = str(f.kind)
 	for i in length:
 		var day := start_day + i
 		var cell := CalendarDay.new()
@@ -183,6 +188,8 @@ func _show(year: int, month: String) -> void:
 			cell.sky = Weather.icon(Weather.at(day, here))
 		elif not info.is_empty() and not info.places.is_empty():
 			cell.sky = Weather.icon(Weather.at(day, str(info.places[0])))
+		elif sensed.has(day):
+			cell.sky = Weather.icon(sensed[day])
 		cell.picked.connect(_open_day)
 		_grid.add_child(cell)
 	_summary.text = tr("%d fish on %d days this month") % [fish, fished] if fish > 0 else tr("No fish caught this month yet")

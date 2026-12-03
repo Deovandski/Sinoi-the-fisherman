@@ -82,9 +82,12 @@ func _build() -> void:
 	var names := []
 	for id in sensed:
 		names.append(tr(str(FishCatalog.entry(str(id)).get("name", id))))
-	var sense_text := tr("A sense for where and when one more fish bites, a point.")
+	var sense_text := tr("A sense for where and when one more fish bites, and the weather one more day ahead, a point.")
 	if not names.is_empty():
 		sense_text += " " + tr("Known: %s.") % ", ".join(names)
+	var days := Skills.forecast_days(_save)
+	if days > 0:
+		sense_text += " " + tr_n("Weather: %d day ahead.", "Weather: %d days ahead.", days) % days
 	_skill("sense", tr("Fish sense"), sense_text)
 
 
