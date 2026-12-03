@@ -246,6 +246,10 @@ func _build_loan() -> void:
 		b.text = tr("Forway embassy: loans, bounties")
 		b.add_theme_font_size_override("font_size", 8)
 		b.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/embassy.tscn"))
+		# Forrday, the rest day: embassies are closed to the public (issue #144).
+		if VrakiDate.is_rest_day(int(SaveManager.data.play.get("day", 1))):
+			b.text = tr("Forway embassy: closed on Forrday")
+			b.disabled = true
 		_box.add_child(b)
 	# The loan shark (issue #85): one in every region with a market.
 	if _selected == _map.here and Loans.has_shark(_selected):
@@ -355,7 +359,8 @@ func _refresh_status() -> void:
 	for child in _status.get_children():
 		_status.remove_child(child)
 		child.queue_free()
-	_status.add_child(Money.text(tr("Day %d · %s") % [int(play.get("day", 1)), "%s"], [int(SaveManager.data.get("pearls", 0))], 7, Color("d7e6ec")))
+	# The Vraki date (issue #144): "Adrian 39 · 25".
+	_status.add_child(Money.text(tr("%s · %s") % [VrakiDate.short(int(play.get("day", 1))), "%s"], [int(SaveManager.data.get("pearls", 0))], 7, Color("d7e6ec")))
 	_danger.refresh(SaveManager.data)
 
 
