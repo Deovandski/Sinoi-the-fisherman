@@ -286,7 +286,7 @@ func _draw() -> void:
 ## A column of bars standing on the stand line, left of Sinoi: full ones
 ## gold, used ones dark (issue #59). Drawn before Sinoi, so he's in front.
 func _draw_energy(bottom_left: Vector2) -> void:
-	var bar := Vector2(7, 3)
+	var bar := Vector2(7, 3 if energy_max <= 12 else 2)
 	var gap := 1.0
 	var height := energy_max * (bar.y + gap) + 3.0
 	var top := bottom_left.y - height

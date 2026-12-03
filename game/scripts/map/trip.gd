@@ -53,7 +53,7 @@ static func night_pearls() -> float:
 
 ## A new game's play section.
 static func new_play() -> Dictionary:
-	return {"intro_seen": false, "day": 1, "energy": max_energy(), "trip": {}, "backpack": {}, "loan": {}, "game_over": false}
+	return {"intro_seen": false, "day": 1, "energy": max_energy(), "trip": {}, "backpack": {}, "loan": {}, "game_over": false, "progress": Skills.new_progress()}
 
 
 # --- Loans and the loan sharks (issue #49) ------------------------------------------
@@ -176,7 +176,7 @@ static func end(save: Dictionary) -> void:
 ## when a loan fell due and was paid, "sharks" when it couldn't be.
 static func sleep(save: Dictionary) -> String:
 	var play: Dictionary = save.play
-	play.energy = max_energy()
+	play.energy = Skills.max_energy(save)
 	play.day = int(play.get("day", 1)) + 1
 	play.trip = {}
 	# A loan past its day: paid from his purse if he can, else the sharks.

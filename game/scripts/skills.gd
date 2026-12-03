@@ -1,0 +1,140 @@
+class_name Skills
+extends RefCounted
+## Sinoi's XP, levels and skills (issue #82; data/skills.json). Pure
+## functions on the save's data, like Trip and Market.
+##
+##   var gained := Skills.add_xp(save, Skills.xp_for(fish))   # levels gained
+##   Skills.spend(save, "energy")                             # a skill point
+##   Skills.max_energy(save)                                  # 10 + energy points
+##   Skills.sensed(save)                                      # fish ids Sinoi has a sense for
+
+const PATH := "res://data/skills.json"
+const NAMES := ["energy", "barter", "sense"]
+
+static var _data := {}
+
+
+static func config() -> Dictionary:
+	if _data.is_empty():
+		var file := FileAccess.open(PATH, FileAccess.READ)
+		var parsed: Variant = JSON.parse_string(file.get_as_text()) if file != null else null
+		_data = parsed if typeof(parsed) == TYPE_DICTIONARY else {}
+	return _data
+
+
+## A new game's progress.
+static func new_progress() -> Dictionary:
+	return {"xp": 0, "level": 1, "points": 0, "skills": {"energy": 0, "barter": 0, "sense": 0}}
+
+
+static func progress(save: Dictionary) -> Dictionary:
+	var play: Dictionary = save.get("play", {})
+	if not play.has("progress"):
+		play["progress"] = new_progress()
+	return play.progress
+
+
+## XP the given level takes to finish (level 1: 5, level 2: 10 ... then the cap).
+static func xp_to_next(level: int) -> int:
+	var levels: Array = config().get("levels", [5, 10, 15, 20, 25, 30, 35])
+	return int(levels[level - 1]) if level - 1 < levels.size() else int(config().get("cap", 35))
+
+
+## XP for catching this fish: double for a Hash fish.
+static func xp_for(fish: Dictionary) -> int:
+	var xp := int(config().get("xp_per_fish", 1))
+	return xp * int(config().get("hash_multiplier", 2)) if fish.has("hash_of") else xp
+
+
+## Adds XP; returns how many levels were gained (each gives skill points).
+static func add_xp(save: Dictionary, amount: int) -> int:
+	var p := progress(save)
+	p.xp = int(p.xp) + amount
+	var gained := 0
+	while int(p.xp) >= xp_to_next(int(p.level)):
+		p.xp = int(p.xp) - xp_to_next(int(p.level))
+		p.level = int(p.level) + 1
+		p.points = int(p.points) + int(config().get("points_per_level", 1))
+		gained += 1
+	return gained
+
+
+static func level(save: Dictionary, skill: String) -> int:
+	return int(progress(save).skills.get(skill, 0))
+
+
+static func max_level(skill: String) -> int:
+	return int(config().get("skills", {}).get(skill, {}).get("max", 10))
+
+
+static func can_spend(save: Dictionary, skill: String) -> bool:
+	return int(progress(save).points) > 0 and level(save, skill) < max_level(skill)
+
+
+static func spend(save: Dictionary, skill: String) -> bool:
+	if not can_spend(save, skill):
+		return false
+	var p := progress(save)
+	p.points = int(p.points) - 1
+	p.skills[skill] = level(save, skill) + 1
+	return true
+
+
+## Energy bars after a night's sleep: the base plus the Energy skill.
+static func max_energy(save: Dictionary) -> int:
+	return Trip.max_energy() + level(save, "energy") * int(config().get("skills", {}).get("energy", {}).get("per_point", 1))
+
+
+## Market prices are multiplied by this (Bartering).
+static func market_bonus(save: Dictionary) -> float:
+	return 1.0 + level(save, "barter") * float(config().get("skills", {}).get("barter", {}).get("market", 0.05))
+
+
+## A loan's daily rate after Bartering (never below the floor).
+static func loan_rate(save: Dictionary, base_rate: float) -> float:
+	var b: Dictionary = config().get("skills", {}).get("barter", {})
+	return maxf(base_rate - level(save, "barter") * float(b.get("loan", 0.01)), float(b.get("loan_floor", 0.01)))
+
+
+## Fish Sinoi has a sense for: one more per Fish sense point, in order.
+static func sensed(save: Dictionary) -> Array:
+	var order: Array = config().get("skills", {}).get("sense", {}).get("order", [])
+	return order.slice(0, mini(level(save, "sense"), order.size()))
+
+
+## Sensed fish that bite at `place` in `kind` water (any kind if ""), by time:
+## {"day": [fish...], "night": [fish...]}.
+static func sense_at(save: Dictionary, place: String, kind := "") -> Dictionary:
+	var out := {"day": [], "night": []}
+	var kinds: Array = []
+	for f in Travel.fishing(place):
+		if kind == "" or f.kind == kind:
+			kinds.append(str(f.kind))
+	for id in sensed(save):
+		var fish := FishCatalog.entry(str(id))
+		var places: Array = fish.get("places", [])
+		if not places.is_empty() and not places.has(place):
+			continue
+		var waters: Array = fish.get("waters", [])
+		if not kinds.any(func(k): return waters.has(k)):
+			continue
+		for t in fish.get("times", ["day", "night"]):
+			out[t].append(fish)
+	return out
+
+
+## "Lakes and rivers, by day and night, only at Flatland" for the Journal.
+static func describe(fish: Dictionary) -> String:
+	var waters := []
+	for w in fish.get("waters", []):
+		waters.append(Travel.kind_name(str(w)))
+	var times: Array = fish.get("times", ["day", "night"])
+	var when := TranslationServer.translate("day and night") if times.size() > 1 else (TranslationServer.translate("by day") if times.has("day") else TranslationServer.translate("at night"))
+	var text := "%s, %s" % [", ".join(waters), when]
+	var places: Array = fish.get("places", [])
+	if not places.is_empty():
+		var names := []
+		for p in places:
+			names.append(TranslationServer.translate(str(Travel.place(str(p)).get("name", p))))
+		text += ", " + TranslationServer.translate("only at %s") % ", ".join(names)
+	return text

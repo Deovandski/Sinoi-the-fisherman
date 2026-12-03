@@ -61,6 +61,18 @@ Play ─► intro (first time) ─► map, at Sinoi's place
 - **Money.** Start 25 pearls, a trip 5, travel 5 a circle ([chapter 09](09-world-map.md)). Running out leads to loans and the loan sharks ([#49](https://github.com/Deovandski/Sinoi-the-fisherman/issues/49)).
 - **No freshness.** Fish don't spoil (Deovandski, 2026-12-02): packing the backpack is enough to manage.
 
+## Sinoi's XP and skills (built, #82)
+
+Deovandski (2026-12-03): every fish caught is XP (a Hash fish counts double). Level 1 takes 5 fish, then each level takes 5 more (10, 15, 20, 25, 30, 35), and 35 a level after that. Each level gives one skill point (`data/skills.json`):
+
+- **Energy:** +1 bar a point (up to 10 more).
+- **Bartering:** markets pay 5% more and loan rates are 1% lower a point (never under 1%).
+- **Fish sense:** each point gives a sense for one more fish (Karkoi, Bagnazu, Magatum, Sanbi, Fihi, then their Hash variants): where and when it bites. It shows under a place's pop-up on the Play map (Day and Night rows of fish badges), in the Journal ("Fish sense: Lake, day and night, only at Flatland"), and top right while fishing (badges of what Sinoi senses can bite there now).
+
+The map's top bar shows Sinoi's level (with "!" when a point is waiting) and opens the Sinoi screen: level, XP bar, points and the three skills; the Journal opens from there.
+
+![The Sinoi screen at level 4; Flatland's pop-up with fish sense by day and night; a night trip on Lukewarm Lake with the sense badges top right.](img/2026-12-03-skills.png)
+
 ## Money on screen (built, #73)
 
 Deovandski (2026-12-02): no ball names in the UI; every amount shows the balls themselves, like 30 (pearl) 2 (amethyst), and tapping it tells the names and the exchange rates. One piece does it everywhere (`scripts/ui/money.gd`): the home screen, the Play map, fares, the trip fee, catches, the market, the Journal and the test screens. An amount is split into balls biggest first (1 sapphire = 10 aquamarines, 1 aquamarine = 10 amethysts, 1 amethyst = 50 pearls, `data/balls.json`). Tapping an amount that isn't on a button opens the money panel: the balls it's made of, by name, the total in pearls and the exchange rates.

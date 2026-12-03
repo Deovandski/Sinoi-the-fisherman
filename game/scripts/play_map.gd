@@ -50,7 +50,10 @@ func _ready() -> void:
 	_status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_status.alignment = BoxContainer.ALIGNMENT_BEGIN
 	top.add_child(_status)
-	top.add_child(UiParts.small_button(tr("Journal"), _open_journal))
+	# Sinoi's level; "!" when a skill point is waiting (issue #82).
+	var p := Skills.progress(SaveManager.data)
+	var sinoi := UiParts.small_button(tr("Lv %d") % int(p.level) + ("!" if int(p.points) > 0 else ""), func(): get_tree().change_scene_to_file("res://scenes/sinoi.tscn"))
+	top.add_child(sinoi)
 
 	_popup = PanelContainer.new()
 	_popup.custom_minimum_size = Vector2(POPUP_W, 0)
@@ -126,6 +129,7 @@ func _build_popup() -> void:
 		_build_here(place)
 	else:
 		_build_away(place)
+	_build_sense()
 	_popup.visible = true
 	_popup.reset_size()
 	_place_popup.call_deferred()
@@ -149,7 +153,7 @@ func _build_here(place: Dictionary) -> void:
 		_box.add_child(_small(tr("Water: %s") % tr(str(place.get("water", "")))))
 		return
 	_kind = clampi(_kind, 0, fishing.size() - 1)
-	_box.add_child(_small(tr("Energy %d/%d. Go fishing nearby:") % [int(SaveManager.data.play.get("energy", 0)), Trip.max_energy()]))
+	_box.add_child(_small(tr("Energy %d/%d. Go fishing nearby:") % [int(SaveManager.data.play.get("energy", 0)), Skills.max_energy(SaveManager.data)]))
 	var kinds: Array[Control] = []
 	var group := ButtonGroup.new()
 	for i in fishing.size():
@@ -165,6 +169,31 @@ func _build_here(place: Dictionary) -> void:
 	_box.add_child(_row([day, night]))
 	var go := Money.button(tr("Go fishing: %s"), [Trip.fee()], func(): fishing_chosen.emit(_selected, fishing[_kind], _night), 9)
 	_box.add_child(go)
+
+
+## Fish sense (issue #82): the fish Sinoi has a sense for that bite here,
+## by day and at night, as little badges.
+func _build_sense() -> void:
+	var sense := Skills.sense_at(SaveManager.data, _selected)
+	if sense.day.is_empty() and sense.night.is_empty():
+		return
+	_box.add_child(_small(tr("Fish sense:")))
+	for t in ["day", "night"]:
+		if sense[t].is_empty():
+			continue
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 2)
+		var label := UiParts.small_label(Color("9fc3d6"))
+		label.text = tr("Day") if t == "day" else tr("Night")
+		label.custom_minimum_size = Vector2(26, 0)
+		row.add_child(label)
+		for fish in sense[t]:
+			var pic := TextureRect.new()
+			pic.texture = FishCatalog.art(str(fish.id), 12)
+			pic.custom_minimum_size = Vector2(12, 12)
+			pic.tooltip_text = tr(str(fish.name))
+			row.add_child(pic)
+		_box.add_child(row)
 
 
 ## What Sinoi owes, and paying it back (issue #49).
@@ -286,10 +315,6 @@ func _refresh_status() -> void:
 		child.queue_free()
 	_status.add_child(Money.text(tr("Day %d · %s") % [int(play.get("day", 1)), "%s"], [int(SaveManager.data.get("pearls", 0))], 7, Color("d7e6ec")))
 
-
-func _open_journal() -> void:
-	JournalBack.scene = "res://scenes/play_map.tscn"
-	get_tree().change_scene_to_file("res://scenes/journal.tscn")
 
 
 func _small(text: String) -> Label:
