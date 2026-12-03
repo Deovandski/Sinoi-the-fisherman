@@ -13,8 +13,12 @@ const MUSIC_BUS := "Music"
 const SFX_BUS := "SFX"
 
 
-## The bus for music or sound effects ("Music" / "SFX", made on first use),
-## so their volumes are set apart (issue #91):  player.bus = Sound.bus(Sound.SFX_BUS)
+## The bus for music or sound effects ("Music" / "SFX"), so their volumes
+## are set apart (issue #91):  player.bus = Sound.bus(Sound.SFX_BUS)
+## Both are in game/default_bus_layout.tres, which loads at start. They must
+## be there: in the web build (Web Audio "sample" playback) a bus added while
+## the game runs never reaches the speakers (issue #106). Adding one here is
+## only a fallback for the headless tests.
 static func bus(bus_name: String) -> String:
 	if AudioServer.get_bus_index(bus_name) < 0:
 		AudioServer.add_bus()
