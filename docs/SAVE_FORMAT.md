@@ -145,7 +145,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 
 ## Import rules
 
-- Must parse as a JSON object, under 1 MB (imports only: the game's own local save has no size limit, so a long game is never thrown away), with `format` = `sinoi-save` and a `version` from 1 to the current version (20).
+- Must parse as a JSON object, under 32 MB (imports only, issue #134: the game's own local save has no size limit, so a long game is never thrown away; 32 MB is about 200,000 catches), with `format` = `sinoi-save` and a `version` from 1 to the current version (20).
 - Missing keys are filled with defaults. Values of the wrong type fall back to the default. Unknown keys are kept, so newer fields survive a round trip through an older build of the same version.
 - A rejected import leaves the current save untouched.
 - A local save the game can't read (damaged, or from a newer version) is copied to `user://save.unreadable.json` before a fresh game starts, so the fresh game's first save doesn't destroy it.
