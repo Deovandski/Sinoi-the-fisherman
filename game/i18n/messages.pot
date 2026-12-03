@@ -280,55 +280,56 @@ msgstr ""
 
 #: scripts/embassy_screen.gd:69
 #, c-format
-msgid "You owe Forway %s, growing %d%% a day."
+msgid "You owe Forway %s"
 msgstr ""
 
-#: scripts/embassy_screen.gd:70
-msgid "70% of everything you sell or hand in goes to Forway until it's paid."
-msgstr ""
-
-#: scripts/embassy_screen.gd:73
+#: scripts/embassy_screen.gd:72
 #, c-format
-msgid "Pay it all: %s"
+msgid "It grows %d%% a day. 70%% of everything you sell or hand in goes to Forway until it's paid."
 msgstr ""
 
 #: scripts/embassy_screen.gd:75
 #, c-format
-msgid "Pay what you have: %s"
+msgid "Pay it all: %s"
 msgstr ""
 
 #: scripts/embassy_screen.gd:77
 #, c-format
+msgid "Pay what you have: %s"
+msgstr ""
+
+#: scripts/embassy_screen.gd:79
+#, c-format
 msgid "One loan at a time, %d%% a day. Until it's paid, 70%% of everything you sell or hand in goes to Forway."
 msgstr ""
 
-#: scripts/embassy_screen.gd:81
+#: scripts/embassy_screen.gd:83
 #, c-format
 msgid "Borrow %s"
 msgstr ""
 
-#: scripts/embassy_screen.gd:87
+#: scripts/embassy_screen.gd:89
 msgid "Today's Hash bounties"
 msgstr ""
 
-#: scripts/embassy_screen.gd:109
+#: scripts/embassy_screen.gd:114
 #, c-format
 msgid "Reward: %s"
 msgstr ""
 
-#: scripts/embassy_screen.gd:114
+#: scripts/embassy_screen.gd:119
 msgid "Paid"
 msgstr ""
 
-#: scripts/embassy_screen.gd:116
+#: scripts/embassy_screen.gd:121
 msgid "Hand in"
 msgstr ""
 
-#: scripts/embassy_screen.gd:118
+#: scripts/embassy_screen.gd:125
 msgid "Bring one"
 msgstr ""
 
-#: scripts/embassy_screen.gd:120
+#: scripts/embassy_screen.gd:127
 msgid "New bounties every day, and every embassy posts its own."
 msgstr ""
 
