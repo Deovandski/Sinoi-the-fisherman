@@ -156,9 +156,12 @@ static func plain(b: Button, words: String) -> void:
 	b.text = words
 
 
-static func _fit(b: Button) -> void:
-	if not is_instance_valid(b):
+## Untyped on purpose: a deferred call can arrive after the button is freed
+## (a screen rebuilt in the same frame), and a typed argument errors then.
+static func _fit(target: Variant) -> void:
+	if not is_instance_valid(target) or not target is Button:
 		return
+	var b := target as Button
 	var row: Variant = b.get_meta("money_row", null)
 	if row is Control and is_instance_valid(row) and (row as Control).is_inside_tree():
 		b.custom_minimum_size.x = (row as Control).get_combined_minimum_size().x + 10.0
