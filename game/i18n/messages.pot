@@ -37,6 +37,7 @@ msgstr ""
 
 #: scripts/assets_screen.gd:36
 #: scripts/debug_menu.gd:25
+#: scripts/journal_screen.gd:27
 #: scripts/sounds_screen.gd:30
 #: scripts/ui/ui_parts.gd:52
 #: scripts/world_map.gd:35
@@ -1850,6 +1851,50 @@ msgid "%d amethyst"
 msgid_plural "%d amethysts"
 msgstr[0] ""
 msgstr[1] ""
+
+#. data/inns.json: pearl.name
+msgid "Pearl inn"
+msgstr ""
+
+#. data/inns.json: pearl.about
+msgid "A straw bed and bread."
+msgstr ""
+
+#. data/inns.json: amethyst.name
+msgid "Amethyst inn"
+msgstr ""
+
+#. data/inns.json: amethyst.about
+msgid "A real bed and a hot meal."
+msgstr ""
+
+#. data/inns.json: amethyst.buff.name
+msgid "Well fed"
+msgstr ""
+
+#. data/inns.json: aquamarine.name
+msgid "Aquamarine inn"
+msgstr ""
+
+#. data/inns.json: aquamarine.about
+msgid "A private room and a feast."
+msgstr ""
+
+#. data/inns.json: aquamarine.buff.name
+msgid "Well rested"
+msgstr ""
+
+#. data/inns.json: sapphire.name
+msgid "Sapphire inn"
+msgstr ""
+
+#. data/inns.json: sapphire.about
+msgid "The finest suite and a royal banquet."
+msgstr ""
+
+#. data/inns.json: sapphire.buff.name
+msgid "Pampered"
+msgstr ""
 
 #. data/credits.json: support_text
 msgid "Brought to you by Deovandski, author of the #HusbandOutWorld series and CEO/Founder of Wizard Deo Solutions. Have fun! If you want to support me, buy the eBooks on Amazon, or host a West March D&D campaign using the World Lore."
