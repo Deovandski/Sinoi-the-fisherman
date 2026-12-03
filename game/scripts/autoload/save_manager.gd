@@ -17,7 +17,7 @@ signal changed
 signal message(text: String)
 
 const FORMAT := "sinoi-save"
-const VERSION := 9
+const VERSION := 10
 const MAX_IMPORT_BYTES := 1_000_000
 
 var save_path := "user://save.json"
@@ -54,11 +54,14 @@ static func default_data() -> Dictionary:
 		# fight_modes: per mode, the chosen difficulty and totals per level
 		#   (fight-box test);
 		# fish: totals and bests per fish (fish test);
-		# streak: catches in a row in the fish test, now and best.
+		# streak: catches in a row in the fish test, now and best;
+		# backpack: what's packed in the backpack test (size and pieces).
 		"playtest": {
 			"fight_modes": {},
 			"fish": {},
 			"streak": {"current": 0, "best": 0},
+			# The backpack test screen's backpack (scripts/backpack/backpack.gd).
+			"backpack": {},
 		},
 	}
 

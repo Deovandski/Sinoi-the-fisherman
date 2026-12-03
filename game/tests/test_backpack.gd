@@ -1,0 +1,182 @@
+extends SceneTree
+## Headless tests for the backpack (issue #44): shapes, turning, fitting,
+## saving, and packing by touch in the view. Run from the repo root:
+##   godot --headless --path game -s res://tests/test_backpack.gd
+## Exits with code 1 on failure.
+
+var _failures := 0
+
+
+func _initialize() -> void:
+	await process_frame
+	_test_shapes()
+	_test_fitting()
+	_test_save()
+	await _test_view()
+	if _failures == 0:
+		print("All backpack tests passed.")
+	quit(1 if _failures > 0 else 0)
+
+
+func _test_shapes() -> void:
+	var l := Backpack.parse(["XX", "X."])
+	_check(l == [Vector2i(0, 0), Vector2i(1, 0), Vector2i(0, 1)], "a shape reads from rows of X")
+	var once := Backpack.turned(l, 1)
+	_check(once == [Vector2i(0, 0), Vector2i(1, 0), Vector2i(1, 1)], "turning clockwise moves the cells")
+	_check(Backpack.turned(l, 4) == Backpack.turned(l, 0), "four turns come back to the start")
+	var long := Backpack.parse(["XXXX", "XXX."])
+	_check(Backpack.box(long) == Vector2i(4, 2) and Backpack.box(Backpack.turned(long, 1)) == Vector2i(2, 4), "a turned piece's box swaps width and height")
+	for f in FishCatalog.entries():
+		var cells := Backpack.shape_of(str(f.id))
+		var b := Backpack.box(cells)
+		_check(not cells.is_empty() and b.x <= 9 and b.y <= 9, "%s has a shape that fits a 9 x 9 backpack" % f.id)
+		_check(_connected(cells), "%s's shape is one piece" % f.id)
+	_check(Backpack.shape_of("magatum").size() > Backpack.shape_of("karkoi").size(), "a tuna takes more room than a carp")
+
+
+func _connected(cells: Array[Vector2i]) -> bool:
+	var left := cells.duplicate()
+	var queue: Array[Vector2i] = [left.pop_front()]
+	while not queue.is_empty():
+		var c: Vector2i = queue.pop_front()
+		for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+			var n: Vector2i = c + d
+			if left.has(n):
+				left.erase(n)
+				queue.append(n)
+	return left.is_empty()
+
+
+func _test_fitting() -> void:
+	var bag := Backpack.new(Vector2i(9, 9))
+	var tuna := bag.add_to_hand("magatum")
+	_check(not bag.in_grid(tuna) and bag.hand().size() == 1, "a new fish waits in the hand")
+	_check(bag.place(tuna, Vector2i(0, 0)) and bag.in_grid(tuna), "it goes into the grid where it fits")
+	_check(bag.used_cells() == 7 and bag.free_cells() == 74, "it takes its 7 cells")
+	var carp := bag.add_to_hand("karkoi")
+	_check(not bag.fits(carp, Vector2i(2, 0)), "no two pieces on the same cell")
+	_check(bag.fits(carp, Vector2i(3, 1)), "but the tuna's empty corner can take part of a carp")
+	_check(not bag.fits(carp, Vector2i(8, 0)) and not bag.fits(carp, Vector2i(-1, 0)), "nothing sticks out of the grid")
+	_check(bag.place(carp, Vector2i(4, 0)), "a carp beside the tuna")
+	_check(bag.piece_at(Vector2i(5, 1)) == carp and bag.piece_at(Vector2i(8, 8)).is_empty(), "which piece is on a cell")
+	# Turning: free in the hand, only where it fits in the grid.
+	var held := bag.add_to_hand("magatum")
+	_check(bag.rotate(held) and int(held.rot) == 1, "a piece in the hand turns freely")
+	var blocker := bag.add_to_hand("karkoi")
+	bag.place(blocker, Vector2i(0, 2))
+	_check(not bag.rotate(tuna) and int(tuna.rot) == 0, "a piece in the grid can't turn into another one")
+	bag.remove(blocker)
+	var alone := Backpack.new(Vector2i(9, 9))
+	var spin := alone.add_to_hand("magatum")
+	alone.place(spin, Vector2i(0, 0))
+	_check(alone.rotate(spin) and int(spin.rot) == 1, "a piece with room around it turns in place")
+	# Lifting and throwing back.
+	bag.lift(carp)
+	_check(not bag.in_grid(carp) and bag.used_cells() == 7, "lifting a piece frees its cells")
+	bag.remove(carp)
+	_check(not bag.pieces.has(carp), "throwing a fish back removes it")
+	# Packing a 9 x 9 full of carp: 16 of them, no overlaps.
+	var full := Backpack.new(Vector2i(9, 9))
+	var n := 0
+	while true:
+		var p := full.add_to_hand("karkoi")
+		var at := full.first_fit(p)
+		if at.x < 0:
+			full.remove(p)
+			break
+		full.place(p, at)
+		n += 1
+	_check(n == 16 and full.used_cells() == 64, "16 carp pack into a 9 x 9 (got %d)" % n)
+
+
+func _test_save() -> void:
+	var bag := Backpack.new(Vector2i(9, 9))
+	var a := bag.add_to_hand("magatum", 1)
+	bag.place(a, Vector2i(7, 0))
+	bag.add_to_hand("karkoi")
+	var back := Backpack.from_dict(bag.to_dict())
+	_check(back.size == Vector2i(9, 9) and back.placed().size() == 1 and back.hand().size() == 1, "the backpack survives a save")
+	_check(int(back.placed()[0].rot) == 1 and back.placed()[0].cell == Vector2i(7, 0), "with each piece where it was, turned the same way")
+	var data := bag.to_dict()
+	data["size"] = [5, 5]
+	var small := Backpack.from_dict(data)
+	_check(small.size == Vector2i(5, 5) and small.placed().is_empty() and small.hand().size() == 2, "in a smaller backpack, what no longer fits goes to the hand")
+	var junk := Backpack.from_dict({"size": "big", "pieces": [{"item": "not-a-fish"}, 3]})
+	_check(junk.size == Vector2i(9, 9) and junk.pieces.is_empty(), "a broken save gives an empty backpack")
+
+
+func _mouse(view: BackpackView, at: Vector2, pressed: bool) -> void:
+	var e := InputEventMouseButton.new()
+	e.button_index = MOUSE_BUTTON_LEFT
+	e.pressed = pressed
+	e.position = at
+	view._gui_input(e)
+
+
+func _motion(view: BackpackView, at: Vector2) -> void:
+	var e := InputEventMouseMotion.new()
+	e.position = at
+	view._gui_input(e)
+
+
+## Drags from `from` to `to` in steps, like a finger.
+func _drag(view: BackpackView, from: Vector2, to: Vector2) -> void:
+	_mouse(view, from, true)
+	for i in range(1, 9):
+		_motion(view, from.lerp(to, i / 8.0))
+	_mouse(view, to, false)
+
+
+func _test_view() -> void:
+	var view := BackpackView.new()
+	view.size = Vector2(180, 240)
+	root.add_child(view)
+	view.bag = Backpack.new(Vector2i(9, 9))
+	_check(view.cell_px() == 16 and view.grid_rect().size == Vector2(144, 144), "a 9 x 9 backpack is 144 px across (16 px cells)")
+	var carp := view.bag.add_to_hand("karkoi")
+	var start := view.piece_origin(carp) + Vector2(8, 8)
+	# Drag it so its box lands on cell (2, 3): the piece floats LIFT above the finger.
+	var target := view.grid_rect().position + Vector2(2, 3) * 16 + Vector2(8, 8) - BackpackView.LIFT
+	_drag(view, start, target)
+	_check(view.bag.in_grid(carp) and carp.cell == Vector2i(2, 3), "dragging a fish from the hand packs it where it floats (got %s)" % str(carp.cell))
+	# A drop where it doesn't fit puts it back.
+	var tuna := view.bag.add_to_hand("magatum")
+	var refused := [""]
+	view.refused.connect(func(r: String) -> void: refused[0] = r)
+	var on_carp := view.grid_rect().position + Vector2(2, 3) * 16 + Vector2(8, 8) - BackpackView.LIFT
+	_drag(view, view.piece_origin(tuna) + Vector2(8, 8), on_carp)
+	_check(not view.bag.in_grid(tuna) and refused[0] != "", "a drop on another fish is refused and it stays in the hand")
+	# Moving a packed fish, and a bad move puts it back where it was.
+	var carp_at := view.piece_origin(carp) + Vector2(8, 8)
+	# Picked up, it floats LIFT above the finger: the finger moves down that much.
+	_drag(view, carp_at, carp_at + Vector2(16 * 4, 0) - BackpackView.LIFT)
+	_check(carp.cell == Vector2i(6, 3), "a packed fish moves cell by cell (got %s)" % str(carp.cell))
+	_drag(view, view.piece_origin(carp) + Vector2(8, 8), view.piece_origin(carp) + Vector2(16 * 5 + 8, 8) - BackpackView.LIFT)
+	_check(carp.cell == Vector2i(6, 3), "dragged off the edge, it goes back where it was")
+	# Tap to select; turn and throw back act on it.
+	var tap_at := view.piece_origin(carp) + Vector2(8, 8)
+	_mouse(view, tap_at, true)
+	_mouse(view, tap_at, false)
+	_check(view.selected == carp, "tapping a fish selects it")
+	view.throw_back()
+	_check(not view.bag.pieces.has(carp) and view.selected.is_empty(), "throw back removes the selected fish")
+	view.turn()
+	_check(int(tuna.rot) == 1, "with nothing selected, turn turns the fish in the hand")
+	# A second finger turns the piece while it's dragged.
+	var from := view.piece_origin(tuna) + Vector2(8, 8)
+	_mouse(view, from, true)
+	_motion(view, from + Vector2(0, -30))
+	var second := InputEventScreenTouch.new()
+	second.index = 1
+	second.pressed = true
+	view._input(second)
+	_check(int(tuna.rot) == 2, "a second finger's tap turns the dragged fish")
+	_mouse(view, from + Vector2(0, -30), false)
+	view.queue_free()
+	await process_frame
+
+
+func _check(ok: bool, what: String) -> void:
+	if not ok:
+		_failures += 1
+		print("FAIL: " + what)

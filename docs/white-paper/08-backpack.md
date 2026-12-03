@@ -1,0 +1,79 @@
+# 08 — The backpack (research and prototype)
+
+Recorded December 2, 2026 from Deovandski's brief in [issue #44](https://github.com/Deovandski/Sinoi-the-fisherman/issues/44). **Status: prototype to play.** Decided items are marked.
+
+## The brief
+
+Deovandski (2026-12-02): a backpack system like Dredge's inventory. Each fish takes a different amount of the grid, and part of the game is fitting them into the space you have: a puzzle, and a reason to spend money on a bigger backpack. A third test screen to add fish, try backpack sizes, and turn and pack them. Rods, reels and tackle take space too, so packing gets harder over time ([issue #45](https://github.com/Deovandski/Sinoi-the-fisherman/issues/45)).
+
+Answers (2026-12-02):
+
+- **Gear takes cells too, like Dredge.**
+- **The test screen starts with a 9 x 9 grid and two fish.**
+- **Throwing a fish back pays nothing**: it's how the player makes room on a trip, mostly letting the small ones go. The tension is choosing what to keep while the energy runs out ([chapter 02](02-design-direction.md#trips-energy-and-loans-decided-2026-12-02-numbers-open)).
+- **Boats and how much they carry: later.**
+
+## Research: Dredge's cargo hold
+
+How Dredge (Black Salt Games, 2023) does it, the parts that matter here:
+
+- **Everything is a shape on one grid.** Fish, dredged materials and loot each take a fixed shape of tiles: a mackerel is a straight 2, an eel a straight 3, a cod an L ([GameSkinny](https://www.gameskinny.com/i0ll7/dredge-fishing-guide-how-to-catch-fish)); bigger, more valuable fish take more tiles in stranger shapes ([TheGamer](https://www.thegamer.com/dredge-review/)). Reviewers compare it to Tetris and to Resident Evil 4's case.
+- **Equipment shares the space.** Rods, engines, lights, nets and pots sit in the same grid, so the player chooses between better gear and room for fish ([PC Gamer](https://www.pcgamer.com/dredge-review/)). Rods take 2 to 4 slots, and each rod only catches some kinds of water ([Gamepressure](https://www.gamepressure.com/dredge-pc/all-rods/za10a53)).
+- **Turning.** Pieces turn in 90-degree steps while being placed (right mouse button, or the shoulder buttons on a controller).
+- **Upgrades make room.** Upgrading the boat expands the hold ([Wikipedia](https://en.wikipedia.org/wiki/Dredge_(video_game))).
+- **Time pauses while you pack.** Dredge's clock stops while you find room for a catch, which reviewers called a nice touch ([NME](https://www.nme.com/reviews/dredge-review-3418763)). Worth copying once our clock exists ([issue #48](https://github.com/Deovandski/Sinoi-the-fisherman/issues/48)).
+- Fish in Dredge also go stale and rot over time. **Not copied:** here the pressure is energy and the trip's cost, not a clock.
+
+## The design (proposal, except where marked)
+
+- **A grid of cells**, starting at 9 x 9 in the test screen (**decided**). One cell is 16 px on screen, the size of a fish icon, so the grid is 144 px wide: it fits the 180-wide screen with room to spare, and 16 px cells match the art grid.
+- **Every item has a shape**, written as rows of `X` in the data: each fish's `shape` in `game/data/fish.json`, and gear's in its own data next ([#45](https://github.com/Deovandski/Sinoi-the-fisherman/issues/45)). The first shapes follow the real fish's build:
+
+| Fish | Shape | Cells |
+| --- | --- | --- |
+| Karkoi (carp) | `XX` / `XX` | 4 |
+| Bagnazu (catfish) | `XXX` / `XX.` | 5 |
+| Sanbi | `XXX` / `XXX` | 6 |
+| Magatum (tuna) | `XXXX` / `XXX.` | 7 |
+
+- **A catch arrives in the hand** (the box under the grid), like Dredge's catch waiting to be placed. Several can wait; the hand shows the next and "+2 more".
+- **Packing by touch:**
+  - **Drag** a piece from the hand or the grid. It **floats 20 px above the finger**, the same idea as the fight box's offset touch, so the finger never hides where it's going. The cells it would land on light **green** where it fits and **red** where it doesn't.
+  - **Let go** to drop it. A bad drop puts it back where it was; dropping on the hand puts it back in the hand.
+  - **Tap** a piece to select it; then **Turn** (clockwise; in the grid only if it still fits there) or **Throw back**. With nothing selected, the buttons act on the piece in the hand.
+  - **While dragging, a tap with a second finger turns the piece.** Two fingers of one hand, as the fight box allows.
+- **Throw back** removes the fish: no pearls (**decided**).
+- **A bigger backpack costs pearls** (**decided**); the sizes and prices are open. If a backpack shrinks or a save changes, anything that no longer fits goes back to the hand instead of vanishing.
+
+### In the game (proposal)
+
+After a catch, **Keep** (the catch dialog, [chapter 07](07-fishing-scene.md#the-catch-dialog)) opens the backpack with the fish in the hand. The player packs it, or makes room by throwing others back, or throws it back instead. The fishing clock (when it exists) waits while the backpack is open, as in Dredge. Back in town, the market buys what's in the backpack. Whether fish size changes a fish's shape (a 200 cm Magatum taking more cells than a 60 cm one) is open.
+
+## The test screen
+
+![The backpack test in the web build: a Magatum and a turned Karkoi packed in the 9 x 9 grid with a Karkoi waiting in the hand (left); a Karkoi dragged above the finger, its landing cells lit green (right).](img/2026-12-02-backpack.png)
+
+**Title screen → Backpack: pack your catch.**
+
+- **Top:** a size picker (9 x 9, 7 x 7, 5 x 5, 9 x 6), then Back, "11/81 cells, ~10 pearls" (what's packed is worth, at each fish's average price), and Copy (the grid as text: `M`, `K`, `.`).
+- **Middle:** the grid, and the hand under it.
+- **Bottom:** "Add Karkoi" and "Add Magatum" (Deovandski's two fish to start; `game/data/backpack.json` lists the sizes and fish), then Turn, Throw back and Empty.
+- What's packed is kept in the save (`playtest.backpack`, save format v10).
+
+## Art
+
+Each fish needs **backpack art the size of its shape**, 16 px per cell (a Magatum's is 64 x 32, with its empty corner left clear), drawn so it still reads when turned. Until then the prototype shows the 16 px icon in the middle of the piece. The cell, the piece's frame and the green and red highlights are UI-kit pieces.
+
+## How it's built
+
+- `scripts/backpack/backpack.gd` (`Backpack`): the grid model. Shapes, turning, fitting, the hand, saving. No drawing.
+- `scripts/backpack/backpack_view.gd` (`BackpackView`): draws it and handles touch; reusable in the game's catch flow.
+- `scripts/backpack_test.gd`, `scenes/backpack_test.tscn`: the test screen; `data/backpack.json`: its sizes and fish.
+- `tests/test_backpack.gd`: shapes (every fish's fits 9 x 9 and is one piece), turning, fitting and overlaps, 16 carp packing a 9 x 9, saving and shrinking, and dragging, bad drops, tapping, turning and the second-finger turn in the view.
+
+## Open questions
+
+- Backpack sizes and prices; whether a boat adds room (with the boats, later).
+- Gear shapes (next, [#45](https://github.com/Deovandski/Sinoi-the-fisherman/issues/45)).
+- Does a bigger fish take more cells?
+- Where you sell: does the backpack empty at the market, or can you sell part of it?

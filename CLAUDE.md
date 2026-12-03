@@ -102,6 +102,7 @@ godot --headless --path game -s res://tests/test_fight_modes.gd
 godot --headless --path game -s res://tests/test_fish_fights.gd
 godot --headless --path game -s res://tests/test_fight_box.gd
 godot --headless --path game -s res://tests/test_fishing_scene.gd
+godot --headless --path game -s res://tests/test_backpack.gd
 python3 tools/mock_art.py                                               # after changing the mock art: redraws game/assets/placeholder/ and docs/art/mock/
 mkdir -p site/play && godot --headless --path game --export-release "Web" ../site/play/index.html && python3 tools/web_postexport.py site/play
 python3 tools/build_llms_full.py site                                   # after the export

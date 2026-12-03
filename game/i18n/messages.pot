@@ -8,50 +8,104 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: scripts/autoload/save_manager.gd:73
+#: scripts/autoload/save_manager.gd:76
 msgid "That file is too big to be a save."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:76
 #: scripts/autoload/save_manager.gd:79
+#: scripts/autoload/save_manager.gd:82
 msgid "That file isn't valid save data (not JSON)."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:81
+#: scripts/autoload/save_manager.gd:84
 msgid "That JSON isn't a Sinoi the Fisherman save."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:84
+#: scripts/autoload/save_manager.gd:87
 msgid "That save has no version number."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:86
+#: scripts/autoload/save_manager.gd:89
 msgid "That save comes from a newer version of the game. Update the game first."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:170
+#: scripts/autoload/save_manager.gd:173
 #, c-format
 msgid "Save downloaded as %s."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:181
+#: scripts/autoload/save_manager.gd:184
 msgid "Export cancelled."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:189
+#: scripts/autoload/save_manager.gd:192
 msgid "Save exported."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:194
+#: scripts/autoload/save_manager.gd:197
 msgid "Save copied to the clipboard. Paste it into a .json file to keep it."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:215
+#: scripts/autoload/save_manager.gd:218
 msgid "Import cancelled."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:219
+#: scripts/autoload/save_manager.gd:222
 msgid "Couldn't open that file. Try copying the save text and using Paste save."
+msgstr ""
+
+#: scripts/backpack/backpack_view.gd:123
+msgid "No room to turn it here"
+msgstr ""
+
+#: scripts/backpack/backpack_view.gd:193
+msgid "It doesn't fit there"
+msgstr ""
+
+#: scripts/backpack/backpack_view.gd:240
+msgid "Nothing in hand"
+msgstr ""
+
+#: scripts/backpack/backpack_view.gd:245
+#, c-format
+msgid "+%d more"
+msgstr ""
+
+#: scripts/backpack_test.gd:30
+#, c-format
+msgid "Backpack %d x %d"
+msgstr ""
+
+#: scripts/backpack_test.gd:56
+#, c-format
+msgid "Add %s"
+msgstr ""
+
+#: scripts/backpack_test.gd:58
+msgid "Turn"
+msgstr ""
+
+#: scripts/backpack_test.gd:59
+msgid "Throw back"
+msgstr ""
+
+#: scripts/backpack_test.gd:60
+msgid "Empty"
+msgstr ""
+
+#: scripts/backpack_test.gd:103
+msgid "Drag it into the backpack"
+msgstr ""
+
+#: scripts/backpack_test.gd:135
+#, c-format
+msgid "%d/%d cells, ~%d pearls"
+msgstr ""
+
+#: scripts/backpack_test.gd:154
+#: scripts/fish_test.gd:246
+#: scripts/touch_test.gd:212
+msgid "Results copied"
 msgstr ""
 
 #: scripts/balls.gd:34
@@ -288,11 +342,6 @@ msgstr ""
 msgid "Won %d Lost %d Streak %d Lv %.1f"
 msgstr ""
 
-#: scripts/fish_test.gd:246
-#: scripts/touch_test.gd:212
-msgid "Results copied"
-msgstr ""
-
 #: scripts/journal_screen.gd:29
 #: scripts/main.gd:71
 msgid "Journal"
@@ -367,36 +416,40 @@ msgstr ""
 msgid "Fight box: try the modes"
 msgstr ""
 
-#: scripts/main.gd:75
-msgid "Export save"
+#: scripts/main.gd:74
+msgid "Backpack: pack your catch"
 msgstr ""
 
 #: scripts/main.gd:76
+msgid "Export save"
+msgstr ""
+
+#: scripts/main.gd:77
 msgid "Import save"
 msgstr ""
 
-#: scripts/main.gd:78
+#: scripts/main.gd:79
 msgid "Reset save"
 msgstr ""
 
-#: scripts/main.gd:80
+#: scripts/main.gd:81
 msgid "Paste save"
 msgstr ""
 
-#: scripts/main.gd:89
+#: scripts/main.gd:90
 msgid "eBooks on Amazon"
 msgstr ""
 
-#: scripts/main.gd:90
+#: scripts/main.gd:91
 msgid "World Lore"
 msgstr ""
 
-#: scripts/main.gd:130
+#: scripts/main.gd:131
 #, c-format
 msgid "Pearls: %d   Catches: %d"
 msgstr ""
 
-#: scripts/main.gd:187
+#: scripts/main.gd:188
 msgid "Save reset."
 msgstr ""
 

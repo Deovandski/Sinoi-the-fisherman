@@ -71,6 +71,7 @@ func _build() -> void:
 		_button(tr("Journal"), func(): get_tree().change_scene_to_file("res://scenes/journal.tscn")),
 	]))
 	column.add_child(_button(tr("Fight box: try the modes"), _on_touch_test))
+	column.add_child(_button(tr("Backpack: pack your catch"), func(): get_tree().change_scene_to_file("res://scenes/backpack_test.tscn")))
 	column.add_child(_row([
 		_button(tr("Export save"), SaveManager.export_save),
 		_button(tr("Import save"), SaveManager.import_save),
