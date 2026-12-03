@@ -1,0 +1,20 @@
+{
+	"_about": "Loans (Deovandski, 2026-12-03). 'forway': every named city and kingdom has a Forway embassy (not 'no_embassy'); one Forway loan at a time, of one of 'amounts'; 'rate' a game day on what's owed (Bartering lowers it); while it's owed, 'garnish' of everything Sinoi sells or hands in goes to Forway (issue #84). 'bounties': each embassy posts 'per_day' Hash bounties a day (the same all day: seeded by the day and the place), each paying 'reward' times the Hash fish's top pearl value, give or take 'spread' (issue #84). Amounts, bounty counts and rewards are Claude's first guess.",
+	"forway": {
+		"rate": 0.03,
+		"garnish": 0.7,
+		"amounts": [
+			50,
+			100,
+			200
+		],
+		"no_embassy": [
+			"Hifuna"
+		]
+	},
+	"bounties": {
+		"per_day": 2,
+		"reward": 2.5,
+		"spread": 0.2
+	}
+}
