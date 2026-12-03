@@ -28,7 +28,9 @@ signal changed(amount: float)
 ## One frame of play went by, with the judgement totals for that frame.
 signal ticked(delta: float, judgement: Vector2)
 
-const INTRO_TIME := 3.0
+## How long the intro card waits before the fight starts by itself (issue
+## #133; a touch on the box starts it sooner). A bar on the card fills meanwhile.
+const INTRO_TIME := 7.0
 const BANNER_TIME := 1.2
 ## Section transition: the warning pulse, then the yellow flash (seconds).
 const WARN_TIME := 1.4
@@ -93,8 +95,9 @@ func _ready() -> void:
 
 
 ## Starts `new_mode`. With an intro ({"title", "body", "footer"}) the card
-## shows first and play waits for a touch (or 3 s for modes that don't need
-## touch); without one, play continues straight away.
+## shows first; play starts at the first touch on the box, or by itself after
+## INTRO_TIME (a bar on the card fills to show when). Without one, play
+## continues straight away.
 func play(new_mode: FightMode, intro := {}) -> void:
 	_set_mode(new_mode)
 	_warn_left = 0.0
@@ -130,6 +133,11 @@ func switching() -> bool:
 ## True while the mode's intro card waits for the first touch.
 func intro_showing() -> bool:
 	return _intro_left > 0.0
+
+
+## How far the intro card's wait has gone, 0..1 (1: the fight starts).
+func intro_progress() -> float:
+	return clampf(1.0 - _intro_left / INTRO_TIME, 0.0, 1.0)
 
 
 ## The top of the meter, in this control's coordinates: the scene above the
@@ -390,10 +398,15 @@ func _draw_overlay() -> void:
 		var font := ThemeDB.fallback_font
 		FightMode.text(_overlay, Vector2(card.get_center().x, card.position.y + 10.0), str(_intro.get("title", "")), Color("ffd166"), 10)
 		_overlay.draw_multiline_string(font, card.position + Vector2(6, 26), str(_intro.get("body", "")), HORIZONTAL_ALIGNMENT_CENTER, card.size.x - 12.0, 7, -1, Color("eef6fa"))
-		FightMode.text(_overlay, Vector2(card.get_center().x, card.end.y - 22.0), str(_intro.get("footer", "")), Color("9fc3d6"))
+		FightMode.text(_overlay, Vector2(card.get_center().x, card.end.y - 26.0), str(_intro.get("footer", "")), Color("9fc3d6"))
 		var touch_to_start := tr("Touch under the box to start") if _gap > 0.0 else tr("Touch the box to start")
 		var start := touch_to_start if not mode.uses_motion() else tr("Starting in %d...") % ceili(_intro_left)
-		FightMode.text(_overlay, Vector2(card.get_center().x, card.end.y - 10.0), start, Color("f3e3b3"))
+		FightMode.text(_overlay, Vector2(card.get_center().x, card.end.y - 14.0), start, Color("f3e3b3"))
+		# The bar fills as the card waits; full, the fight starts by itself.
+		var bar := Rect2(card.position.x + 8.0, card.end.y - 7.0, card.size.x - 16.0, 3.0)
+		_overlay.draw_rect(bar, Color("243447"))
+		_overlay.draw_rect(Rect2(bar.position, Vector2(bar.size.x * intro_progress(), bar.size.y)), Color("feae34"))
+		_overlay.draw_rect(bar, Color("5a6988"), false, 1.0)
 	elif _banner_left > 0.0:
 		# First line large, any further lines (after "\n") smaller.
 		var lines := _banner.split("\n")
