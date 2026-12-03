@@ -9,7 +9,8 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #: scripts/assets_screen.gd:34
-#: scripts/debug_menu.gd:24
+#: scripts/debug_menu.gd:25
+#: scripts/sounds_screen.gd:29
 #: scripts/ui/ui_parts.gd:43
 #: scripts/world_map.gd:35
 msgid "< Back"
@@ -35,49 +36,49 @@ msgid_plural "%d frames"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/autoload/save_manager.gd:80
+#: scripts/autoload/save_manager.gd:82
 msgid "That file is too big to be a save."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:83
-#: scripts/autoload/save_manager.gd:86
+#: scripts/autoload/save_manager.gd:85
+#: scripts/autoload/save_manager.gd:88
 msgid "That file isn't valid save data (not JSON)."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:88
+#: scripts/autoload/save_manager.gd:90
 msgid "That JSON isn't a Sinoi the Fisherman save."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:91
+#: scripts/autoload/save_manager.gd:93
 msgid "That save has no version number."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:93
+#: scripts/autoload/save_manager.gd:95
 msgid "That save comes from a newer version of the game. Update the game first."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:177
+#: scripts/autoload/save_manager.gd:179
 #, c-format
 msgid "Save downloaded as %s."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:188
+#: scripts/autoload/save_manager.gd:190
 msgid "Export cancelled."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:196
+#: scripts/autoload/save_manager.gd:198
 msgid "Save exported."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:201
+#: scripts/autoload/save_manager.gd:203
 msgid "Save copied to the clipboard. Paste it into a .json file to keep it."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:222
+#: scripts/autoload/save_manager.gd:224
 msgid "Import cancelled."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:226
+#: scripts/autoload/save_manager.gd:228
 msgid "Couldn't open that file. Try copying the save text and using Paste save."
 msgstr ""
 
@@ -105,7 +106,7 @@ msgstr ""
 
 #: scripts/backpack/pack_overlay.gd:65
 #: scripts/backpack_test.gd:63
-#: scripts/trip_screen.gd:173
+#: scripts/trip_screen.gd:178
 msgid "Throw back"
 msgstr ""
 
@@ -113,12 +114,12 @@ msgstr ""
 msgid "Done"
 msgstr ""
 
-#: scripts/backpack/pack_overlay.gd:92
+#: scripts/backpack/pack_overlay.gd:93
 #, c-format
 msgid "Backpack %d/%d cells"
 msgstr ""
 
-#: scripts/backpack/pack_overlay.gd:96
+#: scripts/backpack/pack_overlay.gd:97
 msgid "Drag the fish into the backpack, or throw it back."
 msgstr ""
 
@@ -163,66 +164,92 @@ msgid_plural "%d pearls"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/debug_menu.gd:26
-#: scripts/main.gd:72
+#: scripts/debug_menu.gd:27
+#: scripts/main.gd:73
 msgid "Debug"
 msgstr ""
 
-#: scripts/debug_menu.gd:44
+#: scripts/debug_menu.gd:45
 msgid "Test screens"
 msgstr ""
 
-#: scripts/debug_menu.gd:45
+#: scripts/debug_menu.gd:46
 msgid "Fish test"
 msgstr ""
 
-#: scripts/debug_menu.gd:46
+#: scripts/debug_menu.gd:47
 msgid "Fight box: try the modes"
 msgstr ""
 
-#: scripts/debug_menu.gd:47
+#: scripts/debug_menu.gd:48
 msgid "Backpack test"
 msgstr ""
 
-#: scripts/debug_menu.gd:48
+#: scripts/debug_menu.gd:49
 msgid "World map"
 msgstr ""
 
-#: scripts/debug_menu.gd:49
+#: scripts/debug_menu.gd:50
 #: scripts/journal_screen.gd:29
 #: scripts/play_map.gd:53
 msgid "Journal"
 msgstr ""
 
-#: scripts/debug_menu.gd:50
+#: scripts/debug_menu.gd:51
 msgid "Assets: all the art"
 msgstr ""
 
-#: scripts/debug_menu.gd:51
+#: scripts/debug_menu.gd:52
 msgid "Intro (webcomic)"
 msgstr ""
 
 #: scripts/debug_menu.gd:53
-msgid "Save"
+msgid "Sounds: music and effects"
 msgstr ""
 
 #: scripts/debug_menu.gd:55
-msgid "Export save"
+msgid "Settings"
 msgstr ""
 
 #: scripts/debug_menu.gd:56
-msgid "Import save"
+msgid "Music"
+msgstr ""
+
+#: scripts/debug_menu.gd:56
+msgid "Sound"
 msgstr ""
 
 #: scripts/debug_menu.gd:58
-msgid "Reset save"
+msgid "Save"
 msgstr ""
 
 #: scripts/debug_menu.gd:60
+msgid "Export save"
+msgstr ""
+
+#: scripts/debug_menu.gd:61
+msgid "Import save"
+msgstr ""
+
+#: scripts/debug_menu.gd:63
+msgid "Reset save"
+msgstr ""
+
+#: scripts/debug_menu.gd:65
 msgid "Paste save"
 msgstr ""
 
-#: scripts/debug_menu.gd:104
+#: scripts/debug_menu.gd:80
+#, c-format
+msgid "%s: on"
+msgstr ""
+
+#: scripts/debug_menu.gd:80
+#, c-format
+msgid "%s: off"
+msgstr ""
+
+#: scripts/debug_menu.gd:124
 msgid "Save reset."
 msgstr ""
 
@@ -417,7 +444,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: scripts/fish_test.gd:110
-#: scripts/trip_screen.gd:132
+#: scripts/trip_screen.gd:134
 #, c-format
 msgid "Section %d/%d: %s"
 msgstr ""
@@ -428,7 +455,7 @@ msgid "\nStrong finish! Head start +%d%%"
 msgstr ""
 
 #: scripts/fish_test.gd:128
-#: scripts/trip_screen.gd:170
+#: scripts/trip_screen.gd:175
 #, c-format
 msgid "Caught %s!"
 msgstr ""
@@ -458,27 +485,27 @@ msgstr ""
 msgid "Won %d Lost %d Streak %d Lv %.1f"
 msgstr ""
 
-#: scripts/intro.gd:35
+#: scripts/intro.gd:36
 msgid "Skip"
 msgstr ""
 
-#: scripts/intro.gd:120
+#: scripts/intro.gd:124
 msgid "z"
 msgstr ""
 
-#: scripts/intro.gd:120
+#: scripts/intro.gd:124
 msgid "Z"
 msgstr ""
 
-#: scripts/intro.gd:123
+#: scripts/intro.gd:127
 msgid "*yawn*"
 msgstr ""
 
-#: scripts/intro.gd:126
+#: scripts/intro.gd:130
 msgid "*chew*"
 msgstr ""
 
-#: scripts/intro.gd:129
+#: scripts/intro.gd:133
 msgid "Time to fish."
 msgstr ""
 
@@ -526,41 +553,41 @@ msgstr ""
 msgid "Read more on %s"
 msgstr ""
 
-#: scripts/main.gd:55
+#: scripts/main.gd:56
 msgid "New version ready: tap to update"
 msgstr ""
 
-#: scripts/main.gd:58
+#: scripts/main.gd:59
 msgid "Sinoi the Fisherman"
 msgstr ""
 
-#: scripts/main.gd:59
+#: scripts/main.gd:60
 #, c-format
 msgid "Pre-production build %s"
 msgstr ""
 
-#: scripts/main.gd:60
+#: scripts/main.gd:61
 msgid "Made for touch screens. A mouse works for testing."
 msgstr ""
 
-#: scripts/main.gd:69
+#: scripts/main.gd:70
 msgid "Play"
 msgstr ""
 
-#: scripts/main.gd:85
+#: scripts/main.gd:86
 msgid "eBooks on Amazon"
 msgstr ""
 
-#: scripts/main.gd:86
+#: scripts/main.gd:87
 msgid "World Lore"
 msgstr ""
 
-#: scripts/main.gd:129
+#: scripts/main.gd:130
 #, c-format
 msgid "%s   Catches: %d"
 msgstr ""
 
-#: scripts/main.gd:130
+#: scripts/main.gd:131
 #: scripts/world_map.gd:88
 #, c-format
 msgid "At %s"
@@ -583,44 +610,44 @@ msgstr ""
 msgid "Ocean"
 msgstr ""
 
-#: scripts/market_screen.gd:40
-#: scripts/trip_screen.gd:70
+#: scripts/market_screen.gd:41
+#: scripts/trip_screen.gd:71
 msgid "< Map"
 msgstr ""
 
-#: scripts/market_screen.gd:42
+#: scripts/market_screen.gd:43
 #, c-format
 msgid "%s market"
 msgstr ""
 
-#: scripts/market_screen.gd:57
+#: scripts/market_screen.gd:58
 #, c-format
 msgid "Day %d. Prices change every day, and every market pays its own. Tap a fish to keep it."
 msgstr ""
 
-#: scripts/market_screen.gd:88
+#: scripts/market_screen.gd:89
 #, c-format
 msgid "Sell: %s"
 msgstr ""
 
-#: scripts/market_screen.gd:93
-#: scripts/play_map.gd:217
-#: scripts/trip_screen.gd:230
+#: scripts/market_screen.gd:94
+#: scripts/play_map.gd:220
+#: scripts/trip_screen.gd:238
 msgid "Sleep"
 msgstr ""
 
-#: scripts/market_screen.gd:150
+#: scripts/market_screen.gd:151
 msgid "Nothing to sell: the backpack is empty."
 msgstr ""
 
-#: scripts/market_screen.gd:170
+#: scripts/market_screen.gd:171
 #, c-format
 msgid "Sell %d fish: %s"
 msgid_plural "Sell %d fish: %s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/market_screen.gd:183
+#: scripts/market_screen.gd:185
 #, c-format
 msgid "Sold for %s."
 msgstr ""
@@ -629,48 +656,48 @@ msgstr ""
 msgid "< Home"
 msgstr ""
 
-#: scripts/play_map.gd:138
+#: scripts/play_map.gd:139
 #, c-format
 msgid "Market: sell %d fish"
 msgid_plural "Market: sell %d fish"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/play_map.gd:146
+#: scripts/play_map.gd:147
 msgid "Nothing to fish here yet."
 msgstr ""
 
-#: scripts/play_map.gd:147
+#: scripts/play_map.gd:148
 #: scripts/world_map.gd:129
 #, c-format
 msgid "Water: %s"
 msgstr ""
 
-#: scripts/play_map.gd:150
+#: scripts/play_map.gd:151
 #, c-format
 msgid "Energy %d/%d. Go fishing nearby:"
 msgstr ""
 
-#: scripts/play_map.gd:159
-#: scripts/trip_screen.gd:91
+#: scripts/play_map.gd:160
+#: scripts/trip_screen.gd:92
 msgid "Day"
 msgstr ""
 
-#: scripts/play_map.gd:161
-#: scripts/trip_screen.gd:91
+#: scripts/play_map.gd:162
+#: scripts/trip_screen.gd:92
 msgid "Night"
 msgstr ""
 
-#: scripts/play_map.gd:164
+#: scripts/play_map.gd:165
 #, c-format
 msgid "Go fishing: %s"
 msgstr ""
 
-#: scripts/play_map.gd:172
+#: scripts/play_map.gd:173
 msgid "No way there from here."
 msgstr ""
 
-#: scripts/play_map.gd:177
+#: scripts/play_map.gd:178
 #: scripts/world_map.gd:117
 #, c-format
 msgid "%d circle"
@@ -678,40 +705,75 @@ msgid_plural "%d circles"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/play_map.gd:181
+#: scripts/play_map.gd:182
 #: scripts/world_map.gd:136
 #, c-format
 msgid "Fishing: %s"
 msgstr ""
 
-#: scripts/play_map.gd:181
+#: scripts/play_map.gd:182
 msgid "Nothing to fish there yet."
 msgstr ""
 
-#: scripts/play_map.gd:186
+#: scripts/play_map.gd:187
 #: scripts/world_map.gd:122
 #, c-format
 msgid "Travel: %s"
 msgstr ""
 
-#: scripts/play_map.gd:188
+#: scripts/play_map.gd:189
 #: scripts/world_map.gd:124
 #, c-format
 msgid "Need %s (you have %s)"
 msgstr ""
 
-#: scripts/play_map.gd:215
+#: scripts/play_map.gd:218
 msgid "Sinoi is out of energy. Sleep first."
 msgstr ""
 
-#: scripts/play_map.gd:225
+#: scripts/play_map.gd:229
 #, c-format
 msgid "A trip costs %s; you have %s."
 msgstr ""
 
-#: scripts/play_map.gd:247
+#: scripts/play_map.gd:251
 #, c-format
 msgid "Day %d · %s"
+msgstr ""
+
+#: scripts/sounds_screen.gd:31
+msgid "Sounds"
+msgstr ""
+
+#: scripts/sounds_screen.gd:60
+msgid "Music (loops)"
+msgstr ""
+
+#: scripts/sounds_screen.gd:63
+msgid "Sound effects"
+msgstr ""
+
+#: scripts/sounds_screen.gd:66
+msgid "Fight box (made in code)"
+msgstr ""
+
+#: scripts/sounds_screen.gd:69
+msgid "Tap to listen. Music loops until tapped again."
+msgstr ""
+
+#: scripts/sounds_screen.gd:99
+msgid "Stopped."
+msgstr ""
+
+#: scripts/sounds_screen.gd:103
+#, c-format
+msgid "Playing %s (loops)"
+msgstr ""
+
+#: scripts/sounds_screen.gd:106
+#: scripts/sounds_screen.gd:110
+#, c-format
+msgid "Played %s"
 msgstr ""
 
 #: scripts/touch_test.gd:89
@@ -741,7 +803,7 @@ msgid "Caught!"
 msgstr ""
 
 #: scripts/touch_test.gd:132
-#: scripts/trip_screen.gd:139
+#: scripts/trip_screen.gd:141
 msgid "It got away"
 msgstr ""
 
@@ -750,48 +812,48 @@ msgstr ""
 msgid "Caught %d  Lost %d"
 msgstr ""
 
-#: scripts/trip_screen.gd:92
+#: scripts/trip_screen.gd:93
 #, c-format
 msgid "Bag %d/%d"
 msgstr ""
 
-#: scripts/trip_screen.gd:111
+#: scripts/trip_screen.gd:113
 msgid "Something's biting!"
 msgstr ""
 
-#: scripts/trip_screen.gd:113
+#: scripts/trip_screen.gd:115
 #, c-format
 msgid "%d energy bar left"
 msgid_plural "%d energy bars left"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/trip_screen.gd:172
+#: scripts/trip_screen.gd:177
 #, c-format
 msgid "Worth about %s"
 msgstr ""
 
-#: scripts/trip_screen.gd:173
+#: scripts/trip_screen.gd:178
 msgid "Keep"
 msgstr ""
 
-#: scripts/trip_screen.gd:227
+#: scripts/trip_screen.gd:235
 msgid "Out of energy"
 msgstr ""
 
-#: scripts/trip_screen.gd:228
+#: scripts/trip_screen.gd:236
 #, c-format
 msgid "%d fish caught this trip"
 msgid_plural "%d fish caught this trip"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/trip_screen.gd:229
+#: scripts/trip_screen.gd:237
 #, c-format
 msgid "Backpack: %d/%d cells"
 msgstr ""
 
-#: scripts/trip_screen.gd:230
+#: scripts/trip_screen.gd:238
 msgid "To the market"
 msgstr ""
 

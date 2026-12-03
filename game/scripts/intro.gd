@@ -27,6 +27,7 @@ var _time := 0.0
 var _shift := 0.0          # taps pull the timeline forward
 var _leaving := false
 var _font: Font
+var _cued := 0             # panels whose sound has played
 
 
 func _ready() -> void:
@@ -106,6 +107,9 @@ func _draw() -> void:
 		draw_rect(box.grow(1), Color(0.95, 0.89, 0.7, fade))
 		draw_texture_rect_region(sheet.texture, box, sheet.frames[sheet.frame_at(str(_panels[i][1]), since)], Color(1, 1, 1, fade))
 		_draw_words(i, box, since, fade)
+		if _cued < i + 1:
+			_cued = i + 1
+			Sound.play(["snore", "yawn", "pack", "reel"][i])
 
 
 ## The panel's words: drawn by the game, so they translate.

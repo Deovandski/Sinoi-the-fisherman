@@ -66,6 +66,7 @@ func _ready() -> void:
 	_box.add_theme_constant_override("separation", 2)
 	_popup.add_child(_box)
 
+	Sound.music("map")
 	_map.here = str(SaveManager.data.get("location", Travel.start()))
 	_selected = _map.here
 	_refresh_status()
@@ -195,6 +196,7 @@ func _travel() -> void:
 	if not result.ok:
 		return
 	SaveManager.save_local()
+	Sound.play("travel")
 	_map.here = _selected
 	_map.selected = ""
 	_map.trip = {}
@@ -208,6 +210,7 @@ func _on_fishing_chosen(place: String, fishing: Dictionary, is_night: bool) -> v
 	var result := Trip.start(SaveManager.data, place, fishing, is_night)
 	if result.ok:
 		SaveManager.save_local()
+		Sound.play("cast")
 		get_tree().change_scene_to_file("res://scenes/trip.tscn")
 		return
 	_build_popup()
@@ -218,6 +221,7 @@ func _on_fishing_chosen(place: String, fishing: Dictionary, is_night: bool) -> v
 		sleep.pressed.connect(func():
 			Trip.sleep(SaveManager.data)
 			SaveManager.save_local()
+			Sound.play("sleep")
 			_refresh_status()
 			_build_popup())
 		_box.add_child(sleep)
