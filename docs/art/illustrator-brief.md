@@ -62,7 +62,7 @@ Sinoi is only 32 pixels tall on a 400-pixel-tall screen, so every detail has to 
 | Item icons (bait, tackle, gels) | 16 x 16 | Same grid as fish icons |
 | Fishing spot background | 180 x 400, in layers | `sky`, `clouds` (drifts in code), `far`, `water` (4-frame loop), `near`, `fg`; stand line at y 150, horizon at y 108 |
 | Boats | rowboat 44 x 16, skiff 72 x 52, Sanbi boat 104 x 60 (mocks) | Two layers each: `back` (behind Sinoi: mast, sail, cabin) and `front` (the hull, over his legs); a stand point for his feet; the bottom row is the waterline |
-| World map | 180 x 400 or a larger scrolling image | Can adapt the series world map |
+| World map | 720 x 360 or larger, scrolling (the placeholder is the Vraki travel map at that size) | The whole world, dragged around on a 180-wide screen. **No names drawn in**: the game writes them, so they can be translated. Place positions are stored as fractions of the map, so keep the geography where the series map has it. See [chapter 09](../white-paper/09-world-map.md) |
 
 ## Asset list for the first playable region
 
@@ -85,7 +85,7 @@ About 60 to 80 sprites and 15 animations. Priority 1 is the smallest set that ma
 | 2 | UI kit: panel, buttons, bag slots, coins (Pearl, Amethyst, Aquamarine, Sapphire balls) | about 12 pieces | 9-slice, 16 x 16 |
 | 2 | Market / shop screen with shopkeeper portrait | 1 screen + 1 portrait | 180 x 400, 64 x 64 |
 | 3 | Winga messenger bird flying in with a notice | 1 animation + portrait | 32 x 32, 64 x 64 |
-| 3 | World map with Sanbi and 2 locked spots | 1 | 180 x 400 or larger |
+| 3 | World map (22 places, the routes between them) | 1 | 720 x 360 or larger |
 | 3 | Title screen and logo | 1 | 180 x 400 |
 | 3 | App icon and store graphics | see below | |
 

@@ -56,6 +56,7 @@ func _init() -> void:
 	_check(int(other.data.playtest.streak.best) == 0, "its fish-test streak starts fresh too")
 	var v1: Dictionary = other.apply_json('{"format": "sinoi-save", "version": 1, "pearls": 5}')
 	_check(v1.ok and int(other.data.pearls) == 5, "a version 1 save still loads what fits")
+	_check(str(other.data.location) == "Sanbi", "an older save starts at Sanbi")
 
 	_check(typeof(SaveManagerScript.new().default_data().playtest.get("backpack")) == TYPE_DICTIONARY, "the backpack test has a place in the save")
 	# Playtest results survive a round trip.
@@ -68,6 +69,8 @@ func _init() -> void:
 	sm.data.journal = {"sanbi": {"caught": 4, "pearls_total": 70, "biggest_cm": 88.2, "biggest_quality": 3, "best_quality": 3, "first_caught_at": "a", "last_caught_at": "b"}}
 	_check(round_trip.apply_json(sm.to_json()).ok and int(round_trip.data.playtest.fish.sanbi.escapes) == 2, "fish-test results survive the round trip")
 	_check(int(round_trip.data.playtest.streak.best) == 6, "the streak survives the round trip")
+	sm.data.location = "Forway"
+	_check(round_trip.apply_json(sm.to_json()).ok and str(round_trip.data.location) == "Forway", "where Sinoi is survives the round trip")
 	_check(int(round_trip.data.journal.sanbi.caught) == 4 and is_equal_approx(float(round_trip.data.journal.sanbi.biggest_cm), 88.2), "the journal survives the round trip")
 	var restored := FightSession.from_dict(round_trip.data.playtest.fight_modes.wake_trail.levels["7"])
 	_check(restored.catches == 2 and is_equal_approx(restored.average_catch_time(), 10.75), "playtest totals restore into a session")

@@ -160,7 +160,7 @@ Everything is in `game/assets/placeholder/`, drawn at 1x by `python3 tools/mock_
 - **Day and night** replaces "a fixed time of day per spot": each spot needs a night look.
 - **Throwing back pays nothing**; it's for making room.
 - **Boats: prices and capacity later.**
-- **The world map in the game**, travel by circles from Sanbi ([issue #47](https://github.com/Deovandski/Sinoi-the-fisherman/issues/47)). Lukewarm Lake's place on the map gets checked there.
+- **The world map in the game**, travel by circles from Sanbi ([issue #47](https://github.com/Deovandski/Sinoi-the-fisherman/issues/47)). Lukewarm Lake's place on the map gets checked there; see [chapter 09](09-world-map.md).
 
 ## Open questions
 

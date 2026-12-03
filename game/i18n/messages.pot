@@ -8,49 +8,49 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: scripts/autoload/save_manager.gd:76
+#: scripts/autoload/save_manager.gd:78
 msgid "That file is too big to be a save."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:79
-#: scripts/autoload/save_manager.gd:82
+#: scripts/autoload/save_manager.gd:81
+#: scripts/autoload/save_manager.gd:84
 msgid "That file isn't valid save data (not JSON)."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:84
+#: scripts/autoload/save_manager.gd:86
 msgid "That JSON isn't a Sinoi the Fisherman save."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:87
+#: scripts/autoload/save_manager.gd:89
 msgid "That save has no version number."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:89
+#: scripts/autoload/save_manager.gd:91
 msgid "That save comes from a newer version of the game. Update the game first."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:173
+#: scripts/autoload/save_manager.gd:175
 #, c-format
 msgid "Save downloaded as %s."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:184
+#: scripts/autoload/save_manager.gd:186
 msgid "Export cancelled."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:192
+#: scripts/autoload/save_manager.gd:194
 msgid "Save exported."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:197
+#: scripts/autoload/save_manager.gd:199
 msgid "Save copied to the clipboard. Paste it into a .json file to keep it."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:218
+#: scripts/autoload/save_manager.gd:220
 msgid "Import cancelled."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:222
+#: scripts/autoload/save_manager.gd:224
 msgid "Couldn't open that file. Try copying the save text and using Paste save."
 msgstr ""
 
@@ -343,7 +343,7 @@ msgid "Won %d Lost %d Streak %d Lv %.1f"
 msgstr ""
 
 #: scripts/journal_screen.gd:29
-#: scripts/main.gd:71
+#: scripts/main.gd:76
 msgid "Journal"
 msgstr ""
 
@@ -412,44 +412,53 @@ msgstr ""
 msgid "Fish test"
 msgstr ""
 
+#: scripts/main.gd:71
+msgid "Backpack"
+msgstr ""
+
 #: scripts/main.gd:73
 msgid "Fight box: try the modes"
 msgstr ""
 
-#: scripts/main.gd:74
-msgid "Backpack: pack your catch"
-msgstr ""
-
-#: scripts/main.gd:76
-msgid "Export save"
-msgstr ""
-
-#: scripts/main.gd:77
-msgid "Import save"
+#: scripts/main.gd:75
+msgid "World map"
 msgstr ""
 
 #: scripts/main.gd:79
+msgid "Export save"
+msgstr ""
+
+#: scripts/main.gd:80
+msgid "Import save"
+msgstr ""
+
+#: scripts/main.gd:82
 msgid "Reset save"
 msgstr ""
 
-#: scripts/main.gd:81
+#: scripts/main.gd:84
 msgid "Paste save"
 msgstr ""
 
-#: scripts/main.gd:90
+#: scripts/main.gd:93
 msgid "eBooks on Amazon"
 msgstr ""
 
-#: scripts/main.gd:91
+#: scripts/main.gd:94
 msgid "World Lore"
 msgstr ""
 
-#: scripts/main.gd:131
+#: scripts/main.gd:134
 #, c-format
 msgid "Pearls: %d   Catches: %d"
 msgstr ""
 
-#: scripts/main.gd:188
+#: scripts/main.gd:135
+#, c-format
+msgid "At %s"
+msgstr ""
+
+#: scripts/main.gd:192
 msgid "Save reset."
 msgstr ""
 
@@ -499,6 +508,7 @@ msgid "Hard"
 msgstr ""
 
 #: scripts/ui/ui_parts.gd:43
+#: scripts/world_map.gd:34
 msgid "< Back"
 msgstr ""
 
@@ -506,11 +516,69 @@ msgstr ""
 msgid "Copy"
 msgstr ""
 
+#: scripts/world_map.gd:41
+#, c-format
+msgid "+%d (test)"
+msgstr ""
+
+#: scripts/world_map.gd:83
+#, c-format
+msgid "At %s, %d pearls"
+msgstr ""
+
+#: scripts/world_map.gd:87
+msgid "Tap a place to see the way there."
+msgstr ""
+
+#: scripts/world_map.gd:96
+msgid "You are here"
+msgstr ""
+
+#: scripts/world_map.gd:102
+msgid "No road or sea lane leads there."
+msgstr ""
+
+#: scripts/world_map.gd:103
+msgid "Can't go there"
+msgstr ""
+
+#: scripts/world_map.gd:111
+#, c-format
+msgid "%d circle"
+msgid_plural "%d circles"
+msgstr[0] ""
+msgstr[1] ""
+
+#: scripts/world_map.gd:115
+#, c-format
+msgid "Travel: %d pearls"
+msgstr ""
+
+#: scripts/world_map.gd:115
+#, c-format
+msgid "Need %d pearls (you have %d)"
+msgstr ""
+
+#: scripts/world_map.gd:119
+#, c-format
+msgid "Water: %s"
+msgstr ""
+
+#: scripts/world_map.gd:126
+#, c-format
+msgid "Fishing: %s"
+msgstr ""
+
+#: scripts/world_map.gd:126
+msgid "No fishing spot here yet"
+msgstr ""
+
 #. data/fish.json: karkoi.name
 msgid "Karkoi"
 msgstr ""
 
 #. data/fish.json: karkoi.region
+#. data/places.json: Deltacross.name
 #. data/spots.json: deltacross.name
 msgid "Deltacross"
 msgstr ""
@@ -556,6 +624,7 @@ msgid "Runs where Fostwater's harbor glows, right where salt water meets fresh."
 msgstr ""
 
 #. data/fish.json: sanbi.name
+#. data/places.json: Sanbi.name
 msgid "Sanbi"
 msgstr ""
 
@@ -643,6 +712,160 @@ msgstr ""
 msgid "Index and middle finger: keep one on each square. They drift at different speeds."
 msgstr ""
 
+#. data/places.json: Sanbi.water
+msgid "Sea, harbour"
+msgstr ""
+
+#. data/places.json: Forway.name
+msgid "Forway"
+msgstr ""
+
+#. data/places.json: Forway.water
+#. data/places.json: Tastyleaf.water
+#. data/places.json: Ganyrami.water
+msgid "Coast"
+msgstr ""
+
+#. data/places.json: Waterfall.name
+msgid "Waterfall"
+msgstr ""
+
+#. data/places.json: Waterfall.water
+msgid "Falls, river"
+msgstr ""
+
+#. data/places.json: Cruro.name
+msgid "Cruro"
+msgstr ""
+
+#. data/places.json: Cruro.water
+msgid "Swamp, channels"
+msgstr ""
+
+#. data/places.json: Tastyleaf.name
+msgid "Tastyleaf"
+msgstr ""
+
+#. data/places.json: Hifuna.name
+msgid "Hifuna"
+msgstr ""
+
+#. data/places.json: Hifuna.water
+msgid "None (the irradiated north)"
+msgstr ""
+
+#. data/places.json: Tolerideme.name
+msgid "Tolerideme"
+msgstr ""
+
+#. data/places.json: Tolerideme.water
+#. data/places.json: Wingarest.water
+msgid "Lakes"
+msgstr ""
+
+#. data/places.json: Wingarest.name
+msgid "Wingarest"
+msgstr ""
+
+#. data/places.json: Bahyum.name
+msgid "Bahyum"
+msgstr ""
+
+#. data/places.json: Bahyum.water
+#. data/places.json: Flatland.water
+msgid "Big lake (Lukewarm Lake?)"
+msgstr ""
+
+#. data/places.json: Flatland.name
+msgid "Flatland"
+msgstr ""
+
+#. data/places.json: Fuhrair.name
+msgid "Fuhrair"
+msgstr ""
+
+#. data/places.json: Fuhrair.water
+msgid "Big lake (north end)"
+msgstr ""
+
+#. data/places.json: Old Fuhrair.name
+msgid "Old Fuhrair"
+msgstr ""
+
+#. data/places.json: Old Fuhrair.water
+#. data/places.json: Freeish.water
+msgid "Rivers"
+msgstr ""
+
+#. data/places.json: Gandew.name
+msgid "Gandew"
+msgstr ""
+
+#. data/places.json: Gandew.water
+msgid "None (desert)"
+msgstr ""
+
+#. data/places.json: Sundeath.name
+msgid "Sundeath"
+msgstr ""
+
+#. data/places.json: Sundeath.water
+msgid "None (desert edge)"
+msgstr ""
+
+#. data/places.json: SweetLake.name
+msgid "SweetLake"
+msgstr ""
+
+#. data/places.json: SweetLake.water
+msgid "Lake"
+msgstr ""
+
+#. data/places.json: Blood.name
+msgid "Blood"
+msgstr ""
+
+#. data/places.json: Blood.water
+msgid "Rivers, mountain lakes"
+msgstr ""
+
+#. data/places.json: Freeish.name
+msgid "Freeish"
+msgstr ""
+
+#. data/places.json: Ganyrami.name
+msgid "Ganyrami"
+msgstr ""
+
+#. data/places.json: Deltacross.water
+msgid "River delta"
+msgstr ""
+
+#. data/places.json: Triangle.name
+msgid "Triangle"
+msgstr ""
+
+#. data/places.json: Triangle.water
+msgid "Stormy coast"
+msgstr ""
+
+#. data/places.json: Endlessfog.name
+#. data/spots.json: endlessfog.name
+msgid "Endlessfog"
+msgstr ""
+
+#. data/places.json: Endlessfog.water
+msgid "Open sea, island"
+msgstr ""
+
+#. data/places.json: Endlessboil.name
+msgid "Endlessboil"
+msgstr ""
+
+#. data/places.json: Endlessboil.water
+msgid "A boiling lake"
+msgstr ""
+
 #. data/spots.json: sanbi_docks.name
 msgid "Sanbi docks"
 msgstr ""
@@ -653,10 +876,6 @@ msgstr ""
 
 #. data/spots.json: sanbi_bay.name
 msgid "Sanbi bay"
-msgstr ""
-
-#. data/spots.json: endlessfog.name
-msgid "Endlessfog"
 msgstr ""
 
 #. data/spots.json: boats.shore.name

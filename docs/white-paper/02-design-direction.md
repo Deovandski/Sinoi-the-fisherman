@@ -122,7 +122,7 @@ Deovandski (2026-12-02): going out fishing costs money; Sinoi only has so much e
 
 - The game has the **world map**: the player taps a place to go there. **Everyone starts at Sanbi.**
 - **Travel costs money, by circles**, from the Vraki West March travel map (the world map with circles drawn along the roads and sea lanes; its route table counts the circles between places). For now, **a flat cost per circle**.
-- Details in [issue #47](https://github.com/Deovandski/Sinoi-the-fisherman/issues/47).
+- Details in [issue #47](https://github.com/Deovandski/Sinoi-the-fisherman/issues/47); the prototype (5 pearls a circle, routes generated from the Vraki table) is in [chapter 09](09-world-map.md).
 
 ## The backpack (decided 2026-12-02)
 

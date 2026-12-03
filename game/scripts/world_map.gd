@@ -1,0 +1,141 @@
+extends Control
+## The world map (issue #47; docs/white-paper/09-world-map.md): see where
+## Sinoi is, tap a place to see the way there (the fewest circles on the
+## Vraki West March travel map) and what it costs, and travel. A new game
+## starts at Sanbi; travel costs a flat price per circle, paid in pearls.
+## Running out of pearls means a loan, later (issue #49).
+
+const TEST_PEARLS := 50
+
+var _map: MapView
+var _status: Label
+var _title: Label
+var _info: Label
+var _go: Button
+var _selected := ""
+
+
+func _ready() -> void:
+	theme = UiTheme.build()
+	var bg := ColorRect.new()
+	bg.color = Color("0d1b2a")
+	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(bg)
+
+	var top := HBoxContainer.new()
+	top.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	top.offset_left = 2
+	top.offset_right = -2
+	top.offset_top = 2
+	top.offset_bottom = 16
+	top.add_theme_constant_override("separation", 4)
+	add_child(top)
+	top.add_child(UiParts.small_button(tr("< Back"), func(): get_tree().change_scene_to_file("res://scenes/main.tscn")))
+	_status = UiParts.small_label()
+	_status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_status.clip_text = true
+	top.add_child(_status)
+	# Pre-production help: pearls to try travelling with (catch fish in the
+	# fish test to earn real ones).
+	top.add_child(UiParts.small_button(tr("+%d (test)") % TEST_PEARLS, _add_test_pearls))
+
+	_map = MapView.new()
+	_map.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_map.offset_top = 19
+	_map.offset_bottom = -74
+	add_child(_map)
+	_map.picked.connect(_on_picked)
+
+	var panel := VBoxContainer.new()
+	panel.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	panel.offset_top = -72
+	panel.offset_bottom = -2
+	panel.offset_left = 4
+	panel.offset_right = -4
+	panel.add_theme_constant_override("separation", 1)
+	add_child(panel)
+	_title = UiParts.small_label(Color("ffd166"))
+	_title.add_theme_font_size_override("font_size", 9)
+	panel.add_child(_title)
+	_info = UiParts.small_label()
+	_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_info.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	panel.add_child(_info)
+	_go = Button.new()
+	_go.focus_mode = Control.FOCUS_NONE
+	_go.pressed.connect(_travel)
+	panel.add_child(_go)
+
+	_map.here = _here()
+	_map.center_on.call_deferred(_map.here)
+	_on_picked("")
+
+
+func _here() -> String:
+	var at := str(SaveManager.data.get("location", Travel.start()))
+	return at if not Travel.place(at).is_empty() else Travel.start()
+
+
+func _on_picked(id: String) -> void:
+	_selected = id
+	var here := _here()
+	_status.text = tr("At %s, %d pearls") % [tr(here), int(SaveManager.data.get("pearls", 0))]
+	if id == "":
+		_map.trip = {}
+		_title.text = tr(here)
+		_info.text = _spots_line(here) + "\n" + tr("Tap a place to see the way there.")
+		_go.visible = false
+		return
+	var place := Travel.place(id)
+	_title.text = tr(str(place.get("name", id)))
+	_go.visible = true
+	if id == here:
+		_map.trip = {}
+		_info.text = _water_line(place) + "\n" + _spots_line(id)
+		_go.text = tr("You are here")
+		_go.disabled = true
+		return
+	var trip := Travel.find(here, id)
+	_map.trip = trip
+	if trip.is_empty():
+		_info.text = _water_line(place) + "\n" + tr("No road or sea lane leads there.")
+		_go.text = tr("Can't go there")
+		_go.disabled = true
+		return
+	var stops := [tr(here)]
+	for leg in trip.legs:
+		stops.append(tr(str(leg.to)))
+	var cost := Travel.price(trip)
+	_info.text = "%s\n%s\n%s" % [
+		tr_n("%d circle", "%d circles", int(trip.circles)) % int(trip.circles) + "  " + " > ".join(stops),
+		_water_line(place), _spots_line(id)]
+	var pearls := int(SaveManager.data.get("pearls", 0))
+	_go.disabled = pearls < cost
+	_go.text = tr("Travel: %d pearls") % cost if pearls >= cost else tr("Need %d pearls (you have %d)") % [cost, pearls]
+
+
+func _water_line(place: Dictionary) -> String:
+	return tr("Water: %s") % tr(str(place.get("water", "")))
+
+
+func _spots_line(id: String) -> String:
+	var names := []
+	for s in Travel.place(id).get("spots", []):
+		names.append(tr(str(SpotCatalog.spot(str(s)).get("name", s))))
+	return tr("Fishing: %s") % ", ".join(names) if not names.is_empty() else tr("No fishing spot here yet")
+
+
+func _travel() -> void:
+	var result := Travel.go(SaveManager.data, _selected)
+	if result.ok:
+		SaveManager.save_local()
+		_map.here = _selected
+		_map.center_on(_selected)
+	_on_picked(_selected)
+
+
+func _add_test_pearls() -> void:
+	SaveManager.data.pearls = int(SaveManager.data.get("pearls", 0)) + TEST_PEARLS
+	SaveManager.save_local()
+	_on_picked(_selected)
