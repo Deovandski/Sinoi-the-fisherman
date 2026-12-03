@@ -54,7 +54,7 @@ SITE_URL = "https://deovandski.github.io/Sinoi-the-fisherman/"
 # Languages in menu order (issue #2). Each needs i18n/<code>/meta.json.
 LANGUAGES = ["zh", "ja", "pt", "es", "ar", "ko"]
 # English pages that get translated copies. /play/ is the game itself (one copy only).
-PAGES = ["index.html", "privacy.html", "debug/index.html"]
+PAGES = ["index.html", "privacy.html", "ai.html", "debug/index.html"]
 # Pages kept out of search: no language links for them.
 NOINDEX = {"debug/index.html"}
 

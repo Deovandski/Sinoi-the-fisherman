@@ -134,6 +134,13 @@ h3 { font-size: 18px; margin: 0 0 6px; }
 code { font-size: .9em; background: var(--paper-2); padding: 1px 6px; border-radius: 5px; }
 ul.plain { padding-inline-start: 20px; }
 ul.plain li { margin: 4px 0; }
+h4 { font-size: 16px; margin: 18px 0 4px; }
+blockquote.note {
+  margin: 12px 0; padding: 14px 18px; border-radius: 12px; max-width: 44rem;
+  background: var(--paper-2); border: 1px solid var(--rule); border-inline-start: 6px solid var(--sea);
+  color: var(--ink-soft); font-size: 15px;
+}
+blockquote.note strong { color: var(--ink); }
 
 .support {
   margin: 64px 0 0; padding: 26px 28px; border-radius: 14px;

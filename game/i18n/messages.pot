@@ -8,6 +8,25 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+#: scripts/ai_info_screen.gd:27
+#: scripts/play_map.gd:49
+#: scripts/support_screen.gd:32
+msgid "< Home"
+msgstr ""
+
+#: scripts/ai_info_screen.gd:29
+#: scripts/main.gd:106
+msgid "AI info"
+msgstr ""
+
+#: scripts/ai_info_screen.gd:47
+msgid "This game is made by people, with help from an AI assistant, Claude (by Anthropic). In short:"
+msgstr ""
+
+#: scripts/ai_info_screen.gd:57
+msgid "Read the full AI disclosure"
+msgstr ""
+
 #: scripts/assets_screen.gd:36
 #: scripts/debug_menu.gd:25
 #: scripts/sounds_screen.gd:30
@@ -683,20 +702,20 @@ msgstr ""
 msgid "Support us"
 msgstr ""
 
-#: scripts/main.gd:103
+#: scripts/main.gd:104
 msgid "GitHub"
 msgstr ""
 
-#: scripts/main.gd:104
+#: scripts/main.gd:105
 msgid "Website"
 msgstr ""
 
-#: scripts/main.gd:147
+#: scripts/main.gd:151
 #, c-format
 msgid "%s   Catches: %d"
 msgstr ""
 
-#: scripts/main.gd:148
+#: scripts/main.gd:152
 #: scripts/world_map.gd:88
 #, c-format
 msgid "At %s"
@@ -767,11 +786,6 @@ msgstr ""
 #: scripts/market_screen.gd:194
 #, c-format
 msgid "Sold for %s."
-msgstr ""
-
-#: scripts/play_map.gd:49
-#: scripts/support_screen.gd:32
-msgid "< Home"
 msgstr ""
 
 #: scripts/play_map.gd:56
@@ -1749,4 +1763,48 @@ msgstr ""
 
 #. data/credits.json: support_screen.series
 msgid "You can read everything for free on the official website! If you want to support the series, buy the eBooks on Amazon! Also spreading the word around is greatly appreciated! That's all we ask :)"
+msgstr ""
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+msgid "Made by people"
+msgstr ""
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+msgid "The #HusbandOutWorld world: its lore, places, characters and names (Deovandski)."
+msgstr ""
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+msgid "The series art (Mitsukiven and Feiourm)."
+msgstr ""
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+msgid "The game's idea, its rules and every design decision (Deovandski)."
+msgstr ""
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+msgid "The final art, drawn by the illustrator over the placeholders."
+msgstr ""
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+msgid "Directing, playtesting and approving every change (Deovandski)."
+msgstr ""
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+msgid "Made with AI (Claude)"
+msgstr ""
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+msgid "The game's code and tests, the website and the build."
+msgstr ""
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+msgid "The research, and the drafts of the white paper and the illustrator brief."
+msgstr ""
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+msgid "The placeholder art, sounds and music, made in code until the final versions arrive."
+msgstr ""
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+msgid "The website's translations, marked as AI-translated."
 msgstr ""
