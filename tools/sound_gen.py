@@ -199,6 +199,12 @@ def sfx_all():
     # A White Roundie's purr (issue #161): a low rumble from the hair on its neck.
     n = int(RATE * 1.1)
     s["rumble"] = (noise(1.1, 21, 0.96) * (0.55 + 0.45 * square(24, 1.1, 0.5)) + 0.35 * sine(55, 1.1)) * env(n, 0.15, 0.2, 0.8, 0.35) * 0.9
+    # Bedtime (issue #171): "ptoo", the Steen stick spat out, and its tick.
+    n = int(RATE * 0.35)
+    ptoo = noise(0.12, 31, 0.6) * env(int(RATE * 0.12), 0.003, 0.05, 0.3, 0.04) * 0.8
+    ptoo = mix(ptoo, at(square(sweep(520, 300, 0.1, 1.0), 0.1, 0.3) * env(int(RATE * 0.1), 0.004, 0.04, 0.3, 0.04) * 0.35, 0.02, 0.35))
+    tick = sine(freq(88), 0.06) * fade(int(RATE * 0.06), 6.0) * 0.5
+    s["spit"] = mix(ptoo, at(tick, 0.26, 0.35))
     s["yawn"] = triangle(sweep(220, 330, 0.7, 0.5) * (1 + 0.01 * np.sin(np.arange(int(RATE * 0.7)) / RATE * 30)), 0.7) * env(int(RATE * 0.7), 0.1, 0.2, 0.7, 0.3) * 0.7
     return s
 
