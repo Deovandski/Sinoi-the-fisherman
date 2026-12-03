@@ -19,6 +19,15 @@ static func show_for(from: Node, pearls: int) -> MoneyInfo:
 	return panel
 
 
+## The exchange rates, biggest ball first: [{"big", "small", "times"}].
+static func rate_pairs() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	var balls := Balls.denominations()
+	for i in balls.size() - 1:
+		out.append({"big": str(balls[i].name), "small": str(balls[i + 1].name), "times": int(balls[i].pearls) / int(balls[i + 1].pearls)})
+	return out
+
+
 ## "1 amethyst = 50 pearls" lines, biggest ball first.
 static func rates() -> Array[String]:
 	var out: Array[String] = []
@@ -79,10 +88,30 @@ func build(pearls: int) -> void:
 	if Money.split(pearls).size() > 1:
 		box.add_child(_label(TranslationServer.translate_plural("%d pearl in all", "%d pearls in all", pearls) % pearls, Color("9fc3d6")))
 	box.add_child(_label(tr("Exchange rates"), Color("feae34")))
-	for line in rates():
-		box.add_child(_label(line, Color("c0cbdc")))
+	# Each rate with the balls' pictures (issue #92):
+	# [sapphire] 1 sapphire = 10 aquamarines [aquamarine]
+	for pair in rate_pairs():
+		var line := HBoxContainer.new()
+		line.add_theme_constant_override("separation", 3)
+		line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		line.add_child(_pic(str(pair.big)))
+		var times := int(pair.times)
+		var small := str(pair.small)
+		var right := TranslationServer.translate_plural("%d " + small, "%d " + small + "s", times) % times
+		line.add_child(_label("1 %s = %s" % [Money.ball_name(str(pair.big)), right], Color("c0cbdc")))
+		line.add_child(_pic(small))
+		box.add_child(line)
 	box.add_child(_label(tr("Tap to close"), Color("5a6988")))
 	_center.call_deferred(panel)
+
+
+func _pic(ball: String) -> TextureRect:
+	var pic := TextureRect.new()
+	pic.texture = Money.icon(ball)
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	pic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return pic
 
 
 func _center(panel: Control) -> void:
