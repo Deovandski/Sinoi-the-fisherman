@@ -125,7 +125,7 @@ Sundeath, Gandew, Hifuna and Bahyum have no water to fish (Bahyum: Deovandski, 2
 
 ## Save
 
-The `play` section of the save (versions 12 and 13, [save format](../SAVE_FORMAT.md)): whether the intro was seen, the game day, energy, the trip in progress (place, kind, spot, day or night) and the play backpack, kept apart from the Backpack test's, with each fish's catch data.
+The `play` section of the save (versions 12, 13 and 15, [save format](../SAVE_FORMAT.md)): whether the intro was seen, the game day, energy, the trip in progress (place, kind, spot, day or night), the play backpack (kept apart from the Backpack test's, with each fish's catch data), the loan and whether the loan sharks came. The Music and Sound switches are in `settings` (version 14).
 
 ## Still open
 
