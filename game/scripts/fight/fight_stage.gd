@@ -43,6 +43,13 @@ var meter: Array[float] = [0.25]
 var meter_current := 0
 ## Marks where a segment starts filling (drawn as a faint tick).
 var meter_start := 0.25
+## Paused: nothing is judged and touches are ignored (the catch dialog is
+## open). The screen that owns the stage sets it.
+var held := false:
+	set(value):
+		held = value
+		if held and mode != null:
+			_release_pad_touches(false)
 
 var _intro := {}
 var _intro_left := 0.0
@@ -119,6 +126,23 @@ func switching() -> bool:
 	return _warn_left > 0.0
 
 
+## True while the mode's intro card waits for the first touch.
+func intro_showing() -> bool:
+	return _intro_left > 0.0
+
+
+## The top of the meter, in this control's coordinates: the scene above the
+## box (scripts/scene/fishing_scene.gd) ends just above it.
+func meter_top() -> float:
+	return box_rect().position.y - MIDDLE + 3.0
+
+
+## Where the fishing line enters the box (the middle of its top edge).
+func line_target() -> Vector2:
+	var box := box_rect()
+	return Vector2(box.get_center().x, box.position.y)
+
+
 func pad_side() -> float:
 	return _side
 
@@ -189,6 +213,12 @@ func _touch_zone() -> Rect2:
 func _process(delta: float) -> void:
 	if mode == null:
 		return
+	if held:
+		_banner_left -= delta
+		queue_redraw()
+		_view.queue_redraw()
+		_overlay.queue_redraw()
+		return
 	if mode.uses_motion():
 		mode.motion(_sensor.read(), _sensor.available())
 	if _intro_left > 0.0:
@@ -226,6 +256,11 @@ func _report(amount: float) -> void:
 
 func _input(event: InputEvent) -> void:
 	if mode == null or not is_visible_in_tree():
+		return
+	if held:
+		# Keep track of lifted fingers, judge nothing.
+		if event is InputEventScreenTouch and not event.pressed:
+			_touches.erase(event.index)
 		return
 	if event is InputEventScreenTouch:
 		var at: Vector2 = (make_input_local(event) as InputEventScreenTouch).position

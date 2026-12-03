@@ -22,6 +22,8 @@ var _picker: OptionButton
 var _slider: DifficultySlider
 var _stats: Label
 var _stage: FightStage
+var _scene: FishingScene
+var _dialog: CatchDialog
 
 
 func _ready() -> void:
@@ -30,11 +32,12 @@ func _ready() -> void:
 	_load_results()
 	tree_exiting.connect(_store_results)
 
-	var bg := ColorRect.new()
-	bg.color = Color("0d1b2a")
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(bg)
+	# The fishing scene fills the screen behind the box (issue #43); tap it to
+	# switch spot.
+	_scene = FishingScene.new()
+	_scene.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_scene.scene_top = STAGE_TOP
+	add_child(_scene)
 
 	_stage = FightStage.new()
 	_stage.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -42,6 +45,7 @@ func _ready() -> void:
 	_stage.changed.connect(_on_changed)
 	_stage.ticked.connect(_on_ticked)
 	add_child(_stage)
+	_scene.stage = _stage
 
 	var names := PackedStringArray()
 	for e in _entries:
@@ -64,6 +68,9 @@ func _ready() -> void:
 	add_child(_slider)
 
 	_stats = UiParts.status_row(self, 32, _copy_results)
+	_dialog = CatchDialog.new()
+	add_child(_dialog)
+	_dialog.chosen.connect(_on_dialog_closed)
 	_select.call_deferred(0)
 
 
@@ -110,14 +117,29 @@ func _on_ticked(delta: float, judgement: Vector2) -> void:
 func _on_changed(amount: float) -> void:
 	match _session().add(amount):
 		1:
-			_stage.show_banner(tr("Caught! %.1f s") % _session().last_catch_time)
 			_stage.play_sound("catch")
 			_store_results()
+			# The catch dialog (OK only here): play waits until it closes.
+			var s := _session()
+			_stage.held = true
+			_scene.locked = true
+			_scene.caught(null)
+			var lines := [tr("Caught in %.1f s") % s.last_catch_time]
+			if s.judged > 0.0:
+				lines.append(tr("Accuracy %d%%") % roundi(s.accuracy() * 100.0))
+			_dialog.open(null, tr("Caught!"), lines, [tr("OK")], _stage.position + _stage.box_rect().get_center())
 		-1:
 			_stage.show_banner(tr("It got away"))
 			_stage.play_sound("miss")
+			_scene.escaped()
 			_store_results()
 	_refresh_meter()
+
+
+func _on_dialog_closed(_choice: int) -> void:
+	_stage.held = false
+	_scene.locked = false
+	_scene.release()
 
 
 func _refresh_meter() -> void:

@@ -10,6 +10,7 @@ This folder is the foundation the game is built on. Deovandski Skibinski Junior 
 | [04 — Fight-box modes](04-fight-box-modes.md): research on similar games, nine prototype modes, predicted ranking, how to playtest | Prototypes, Nov 21, 2026 |
 | [05 — Ideas log](05-ideas-log.md): every idea so far, kept or cut, and why | Kept up to date |
 | [06 — Fish fights](06-fish-fights.md): fish sections (a mode and a difficulty range each), the fish data, the fish test | Prototype, Nov 22, 2026 |
+| [07 — The fishing scene](07-fishing-scene.md): the space above the fight box, Sinoi's animations, shore and boats, backgrounds from the world map, fish art, the catch dialog, mock art for the illustrator | Proposal, Dec 2, 2026 |
 
 Related: [illustrator brief](../art/illustrator-brief.md), [building](../BUILDING.md), [save format](../SAVE_FORMAT.md).
 
@@ -27,7 +28,7 @@ Related: [illustrator brief](../art/illustrator-brief.md), [building](../BUILDIN
 - Based on Stardew Valley's fishing, taken further. Loop: fish, sell, upgrade gear and abilities, catch harder fish, travel.
 - Set in the #HusbandOutWorld world; players fish different regions; travel costs money (exact costs once the West March travel map is done).
 - A random mechanic that pushes players to act, such as going somewhere else.
-- No seasons, no day/night cycle.
+- No seasons. Day and night: added 2026-12-02 (Deovandski): the time of day changes which fish bite, and night brings harder ones. The clock moves with play, never with real time.
 - New fish are based on real fish, named by translating into two languages, chopping and joining.
 - Pixel art like Stardew Valley.
 - Credits text: "Brought to you by Deovandski, Author of #HusbandOutWorld series and CEO/Founder of Wizard Deo Solutions. Have Fun! And if you want to support me, buy the eBooks on amazon, or host a West March D&D Campaign using the World Lore", linking to https://www.amazon.com/dp/B0BT5XM4QC.

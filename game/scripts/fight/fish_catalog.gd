@@ -46,3 +46,15 @@ static func entry(id: String) -> Dictionary:
 		if e.id == id:
 			return e
 	return {}
+
+
+## A fish's art at 12 (fight-box marker), 16 (icon) or 32 (catch pop-up and
+## journal) pixels: the illustrator's file when it exists, else the
+## placeholder from tools/mock_art.py; null if neither does.
+static func art(id: String, px := 32) -> Texture2D:
+	var label: String = {12: "marker12", 16: "icon16", 32: "big32"}.get(px, "big32")
+	for folder in ["res://assets/fish/", "res://assets/placeholder/fish/"]:
+		var path := "%sfish_%s_%s.png" % [folder, id, label]
+		if ResourceLoader.exists(path):
+			return load(path)
+	return null
