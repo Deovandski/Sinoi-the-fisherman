@@ -196,12 +196,13 @@ Deovandski (2026-12-03): add achievements; Claude makes up the list; a new optio
 | First Week | Reach day 7. | 15 |
 | A Month Out | Reach day 30. | 40 |
 | Roundie Friend | Give a White Roundie a fish. | 15 |
+| Festival Friend | Give a White Roundie a fish at the festival in Freeish. | 20 |
 | Trinket Collector | Get every kind of trinket from the White Roundies. | 50 |
 
 - **Trackers** count the stats behind them in the save (`achievements.stats`), where things happen: a catch (and whether it was at night or a Hash fish, and its kind), a sale, a bounty, a trip between places (circles and places visited), a night's sleep (the day, the sapphire inn, sleeping outside), a level, a loan paid off, and the purse after anything that pays. `game/scripts/achievements/achievements.gd`.
 - **Unlocks** show as a short "Achievement unlocked" toast over any screen (the `AchievementToasts` autoload), and stay through a game over.
 - **The screen**: "Achievements: N of 25" under Play on the home screen opens the list: unlocked ones lit with their date, the rest dim with a progress bar for the ones that take many steps.
-- **Google Play, later**: each achievement has a `play_games_id` (empty) and Play points (800 of Play's 1,000 used, in fives). `game/scripts/achievements/play_games.gd` already reports unlocks and progress (incremental for goals over 1) once a Play Games plugin is in the Android export and the IDs are filled in; until then it does nothing. Steps in `docs/BUILDING.md`.
+- **Google Play, later**: each achievement has a `play_games_id` (empty) and Play points (820 of Play's 1,000 used, in fives). `game/scripts/achievements/play_games.gd` already reports unlocks and progress (incremental for goals over 1) once a Play Games plugin is in the Android export and the IDs are filled in; until then it does nothing. Steps in `docs/BUILDING.md`.
 
 ## The calendar (built, #144)
 
@@ -253,7 +254,9 @@ From the series (World Lore, Beasts: **White Roundies**; art in `Illustrations/B
 - **When and where:** only in winter. Each day there's a 60% chance one is on the shore at Freeish and 25% at Sanbi, the same all day. The place's map pop-up then shows "A White Roundie is on the shore!", which opens its screen.
 - **Giving fish:** pick a fish from the backpack. It eats up to three a day. A fish worth v pearls brings a trinket back with a 30% + 2.5% × v chance (95% at most), and better fish make the rarer trinkets likelier. Tap the Roundie to rub its belly: it purrs (a rumble), and nothing else happens.
 - **Trinkets** (all from the lore): a cocona shell (3 pearls), a Steen stick (4), a Winga feather (12), a White Roundie hair strand (40; Nari Gel is made with these) and an old sigil (90; made before 987 A.G., collectors' items). They're listed on Sinoi's screen, and any market buys them one at a time; Forway takes its share while you owe it.
-- **Achievements:** Roundie Friend (feed one) and Trinket Collector (every kind of trinket).
+- **Achievements:** Roundie Friend (feed one), Festival Friend (feed one at the festival) and Trinket Collector (every kind of trinket).
+- **The White Roundie festival** (issue #164; the lore: "there's a whole festival around their arrival in Freeish Kingdom you cannot miss out on"). The lore gives no date, so it's the first five days of winter, Adrian 1st to 5th, when they arrive (Claude's guess); the first one is Adrian 1st, 1016 A.G. (day 328). During it a White Roundie is always on Freeish's shore, eats up to six fish a day, and pays back more often (+20%). Freeish's map pop-up says when it starts (from 20 days out) and that it's on; the calendar marks its days with a gold pennant.
+- **Heads-ups** (Deovandski: "20 days before it happens then again at 10"): "Word from Freeish" opens on the map 20 days before and again 10 days before, once each (`play.news_seen`). One missed while away (asleep at an inn, travelling) still shows while it's inside its window.
 - The odds, the three a day and the prices are Claude's first guesses, in `game/data/roundies.json`. Rules: `game/scripts/map/roundies.gd`; screen: `roundie_screen.gd`; art: `characters/white_roundie` (idle, eat, purr); sound: `sfx/rumble`; tests: `test_roundies.gd`. Save v24 (`play.trinkets`, `play.roundie`).
 
 ## Weather (built, #145)

@@ -74,15 +74,15 @@ msgid "%s (%d)"
 msgstr ""
 
 #: scripts/assets_screen.gd:95
-#: scripts/play_map.gd:268
-#: scripts/play_map.gd:288
+#: scripts/play_map.gd:283
+#: scripts/play_map.gd:303
 #: scripts/trip_screen.gd:145
 msgid "Night"
 msgstr ""
 
 #: scripts/assets_screen.gd:95
-#: scripts/play_map.gd:266
-#: scripts/play_map.gd:288
+#: scripts/play_map.gd:281
+#: scripts/play_map.gd:303
 #: scripts/trip_screen.gd:145
 msgid "Day"
 msgstr ""
@@ -263,7 +263,7 @@ msgstr ""
 
 #: scripts/calendar_screen.gd:44
 #: scripts/play_map.gd:79
-#: scripts/play_map.gd:431
+#: scripts/play_map.gd:446
 msgid "Calendar"
 msgstr ""
 
@@ -280,12 +280,12 @@ msgstr ""
 msgid "%s, %d %s"
 msgstr ""
 
-#: scripts/calendar_screen.gd:195
+#: scripts/calendar_screen.gd:196
 #, c-format
 msgid "%d fish on %d days this month"
 msgstr ""
 
-#: scripts/calendar_screen.gd:195
+#: scripts/calendar_screen.gd:196
 msgid "No fish caught this month yet"
 msgstr ""
 
@@ -686,7 +686,7 @@ msgstr ""
 
 #: scripts/inn_screen.gd:54
 #: scripts/market_screen.gd:94
-#: scripts/play_map.gd:384
+#: scripts/play_map.gd:399
 #: scripts/trip_screen.gd:303
 msgid "Sleep"
 msgstr ""
@@ -702,7 +702,7 @@ msgid "%s lasts until he sleeps again."
 msgstr ""
 
 #: scripts/inn_screen.gd:88
-#: scripts/play_map.gd:244
+#: scripts/play_map.gd:259
 msgid "Sleep at home (free)"
 msgstr ""
 
@@ -1046,127 +1046,138 @@ msgstr ""
 msgid "Lv %d"
 msgstr ""
 
-#: scripts/play_map.gd:153
+#: scripts/play_map.gd:160
 msgid "Close"
 msgstr ""
 
-#: scripts/play_map.gd:169
+#: scripts/play_map.gd:176
 #, c-format
 msgid "%s today. %s"
 msgstr ""
 
-#: scripts/play_map.gd:185
+#: scripts/play_map.gd:192
 #, c-format
 msgid "%s: %s"
 msgstr ""
 
-#: scripts/play_map.gd:198
+#: scripts/play_map.gd:205
 msgid "Sensed ahead:"
 msgstr ""
 
-#: scripts/play_map.gd:214
+#: scripts/play_map.gd:221
 msgid "Its market buys Hash fish, and pays extra."
 msgstr ""
 
-#: scripts/play_map.gd:226
+#: scripts/play_map.gd:235
+msgid "The White Roundie festival is on!"
+msgstr ""
+
+#: scripts/play_map.gd:237
+#, c-format
+msgid "The White Roundie festival starts in %d day."
+msgid_plural "The White Roundie festival starts in %d days."
+msgstr[0] ""
+msgstr[1] ""
+
+#: scripts/play_map.gd:241
 msgid "A White Roundie is on the shore!"
 msgstr ""
 
-#: scripts/play_map.gd:236
+#: scripts/play_map.gd:251
 msgid "Market"
 msgstr ""
 
-#: scripts/play_map.gd:236
+#: scripts/play_map.gd:251
 #, c-format
 msgid "Market: sell %d fish"
 msgid_plural "Market: sell %d fish"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/play_map.gd:244
+#: scripts/play_map.gd:259
 msgid "Inn: sleep here"
 msgstr ""
 
-#: scripts/play_map.gd:250
+#: scripts/play_map.gd:265
 #, c-format
 msgid "%s: %s, until he sleeps again."
 msgstr ""
 
-#: scripts/play_map.gd:250
+#: scripts/play_map.gd:265
 #, c-format
 msgid "%s, until he sleeps again."
 msgstr ""
 
-#: scripts/play_map.gd:253
+#: scripts/play_map.gd:268
 msgid "Nothing to fish here yet."
 msgstr ""
 
-#: scripts/play_map.gd:254
+#: scripts/play_map.gd:269
 #: scripts/world_map.gd:140
 #, c-format
 msgid "Water: %s"
 msgstr ""
 
-#: scripts/play_map.gd:257
+#: scripts/play_map.gd:272
 #, c-format
 msgid "Energy %d/%d. Go fishing nearby:"
 msgstr ""
 
-#: scripts/play_map.gd:271
+#: scripts/play_map.gd:286
 #, c-format
 msgid "Go fishing: %s"
 msgstr ""
 
-#: scripts/play_map.gd:281
+#: scripts/play_map.gd:296
 msgid "Fish sense:"
 msgstr ""
 
-#: scripts/play_map.gd:304
+#: scripts/play_map.gd:319
 #, c-format
 msgid "Owe Forway %s"
 msgstr ""
 
-#: scripts/play_map.gd:309
+#: scripts/play_map.gd:324
 #, c-format
 msgid "Owe this region's shark %s"
 msgstr ""
 
-#: scripts/play_map.gd:310
+#: scripts/play_map.gd:325
 #, c-format
 msgid "Due in %d day."
 msgid_plural "Due in %d days."
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/play_map.gd:310
+#: scripts/play_map.gd:325
 #, c-format
 msgid "%d day late."
 msgid_plural "%d days late."
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/play_map.gd:313
+#: scripts/play_map.gd:328
 msgid "Forway embassy: loans, bounties"
 msgstr ""
 
-#: scripts/play_map.gd:318
+#: scripts/play_map.gd:333
 msgid "Forway embassy: closed on Forrday"
 msgstr ""
 
-#: scripts/play_map.gd:324
+#: scripts/play_map.gd:339
 msgid "Loan shark: loans, Nari Gel"
 msgstr ""
 
-#: scripts/play_map.gd:333
+#: scripts/play_map.gd:348
 #: scripts/world_map.gd:112
 msgid "Too dangerous for Sinoi. He'll never go there."
 msgstr ""
 
-#: scripts/play_map.gd:337
+#: scripts/play_map.gd:352
 msgid "No way there from here."
 msgstr ""
 
-#: scripts/play_map.gd:342
+#: scripts/play_map.gd:357
 #: scripts/world_map.gd:128
 #, c-format
 msgid "%d circle"
@@ -1174,38 +1185,38 @@ msgid_plural "%d circles"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/play_map.gd:346
+#: scripts/play_map.gd:361
 #: scripts/world_map.gd:147
 #, c-format
 msgid "Fishing: %s"
 msgstr ""
 
-#: scripts/play_map.gd:346
+#: scripts/play_map.gd:361
 msgid "Nothing to fish there yet."
 msgstr ""
 
-#: scripts/play_map.gd:351
+#: scripts/play_map.gd:366
 #: scripts/world_map.gd:133
 #, c-format
 msgid "Travel: %s"
 msgstr ""
 
-#: scripts/play_map.gd:353
+#: scripts/play_map.gd:368
 #: scripts/world_map.gd:135
 #, c-format
 msgid "Need %s (you have %s)"
 msgstr ""
 
-#: scripts/play_map.gd:382
+#: scripts/play_map.gd:397
 msgid "Sinoi is out of energy. Sleep first."
 msgstr ""
 
-#: scripts/play_map.gd:388
+#: scripts/play_map.gd:403
 #, c-format
 msgid "A trip costs %s; you have %s."
 msgstr ""
 
-#: scripts/play_map.gd:390
+#: scripts/play_map.gd:405
 msgid "Short on pearls? The Forway embassy lends."
 msgstr ""
 
@@ -1584,37 +1595,42 @@ msgstr ""
 msgid "Today. %s"
 msgstr ""
 
-#: scripts/ui/calendar_day_panel.gd:42
+#: scripts/ui/calendar_day_panel.gd:32
+#, c-format
+msgid "The White Roundie festival in %s."
+msgstr ""
+
+#: scripts/ui/calendar_day_panel.gd:44
 #, c-format
 msgid "%s at %s"
 msgstr ""
 
-#: scripts/ui/calendar_day_panel.gd:59
+#: scripts/ui/calendar_day_panel.gd:61
 #, c-format
 msgid "Fish sense: %s at %s. %s"
 msgstr ""
 
-#: scripts/ui/calendar_day_panel.gd:64
+#: scripts/ui/calendar_day_panel.gd:66
 msgid "Still ahead. More Fish sense lets Sinoi feel the weather further ahead."
 msgstr ""
 
-#: scripts/ui/calendar_day_panel.gd:67
+#: scripts/ui/calendar_day_panel.gd:69
 msgid "No fish caught."
 msgstr ""
 
-#: scripts/ui/calendar_day_panel.gd:69
+#: scripts/ui/calendar_day_panel.gd:71
 #, c-format
 msgid "%d fish caught:"
 msgid_plural "%d fish caught:"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/ui/calendar_day_panel.gd:83
+#: scripts/ui/calendar_day_panel.gd:85
 #, c-format
 msgid "%s, %s, %.1f cm"
 msgstr ""
 
-#: scripts/ui/calendar_day_panel.gd:85
+#: scripts/ui/calendar_day_panel.gd:87
 msgid "(night)"
 msgstr ""
 
@@ -1675,6 +1691,36 @@ msgstr ""
 #: scripts/ui/difficulty_slider.gd:52
 #: scripts/ui/difficulty_slider.gd:64
 msgid "Hard"
+msgstr ""
+
+#: scripts/ui/festival_notice.gd:24
+#, c-format
+msgid "Word from %s"
+msgstr ""
+
+#: scripts/ui/festival_notice.gd:25
+#, c-format
+msgid "The White Roundies are coming up from Whiteland, and %s holds a festival for their arrival."
+msgstr ""
+
+#: scripts/ui/festival_notice.gd:26
+#, c-format
+msgid "From %s, for %d days."
+msgstr ""
+
+#: scripts/ui/festival_notice.gd:27
+#, c-format
+msgid "%d day to go."
+msgid_plural "%d days to go."
+msgstr[0] ""
+msgstr[1] ""
+
+#: scripts/ui/festival_notice.gd:28
+msgid "During the festival a White Roundie is always on the shore there, eats more fish, and pays you back more often."
+msgstr ""
+
+#: scripts/ui/festival_notice.gd:30
+msgid "Got it"
 msgstr ""
 
 #: scripts/ui/money.gd:84
@@ -2549,6 +2595,14 @@ msgstr ""
 
 #. data/achievements.json: roundie_friend.about
 msgid "Give a White Roundie a fish."
+msgstr ""
+
+#. data/achievements.json: festival_friend.name
+msgid "Festival Friend"
+msgstr ""
+
+#. data/achievements.json: festival_friend.about
+msgid "Give a White Roundie a fish at the festival in Freeish."
 msgstr ""
 
 #. data/achievements.json: trinket_collector.name

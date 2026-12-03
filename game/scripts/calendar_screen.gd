@@ -177,6 +177,7 @@ func _show(year: int, month: String) -> void:
 		cell.today = day == _today
 		cell.before = day < 1
 		cell.ahead = day > _today
+		cell.festival = Roundies.festival_on(day)
 		cell.rest = VrakiDate.weekdays()[i % VrakiDate.weekdays().size()] == VrakiDate.config().get("rest_day", "")
 		var info: Dictionary = _days.get(day, {})
 		if not info.is_empty():
