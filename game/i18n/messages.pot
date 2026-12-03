@@ -724,7 +724,7 @@ msgid "%s   Catches: %d"
 msgstr ""
 
 #: scripts/main.gd:152
-#: scripts/world_map.gd:88
+#: scripts/world_map.gd:93
 #, c-format
 msgid "At %s"
 msgstr ""
@@ -817,7 +817,7 @@ msgid "Nothing to fish here yet."
 msgstr ""
 
 #: scripts/play_map.gd:159
-#: scripts/world_map.gd:129
+#: scripts/world_map.gd:134
 #, c-format
 msgid "Water: %s"
 msgstr ""
@@ -885,7 +885,7 @@ msgid "No way there from here."
 msgstr ""
 
 #: scripts/play_map.gd:240
-#: scripts/world_map.gd:117
+#: scripts/world_map.gd:122
 #, c-format
 msgid "%d circle"
 msgid_plural "%d circles"
@@ -893,7 +893,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: scripts/play_map.gd:244
-#: scripts/world_map.gd:136
+#: scripts/world_map.gd:141
 #, c-format
 msgid "Fishing: %s"
 msgstr ""
@@ -903,13 +903,13 @@ msgid "Nothing to fish there yet."
 msgstr ""
 
 #: scripts/play_map.gd:249
-#: scripts/world_map.gd:122
+#: scripts/world_map.gd:127
 #, c-format
 msgid "Travel: %s"
 msgstr ""
 
 #: scripts/play_map.gd:251
-#: scripts/world_map.gd:124
+#: scripts/world_map.gd:129
 #, c-format
 msgid "Need %s (you have %s)"
 msgstr ""
@@ -1325,23 +1325,23 @@ msgstr ""
 msgid "+%s (test)"
 msgstr ""
 
-#: scripts/world_map.gd:93
+#: scripts/world_map.gd:98
 msgid "Tap a place to see the way there."
 msgstr ""
 
-#: scripts/world_map.gd:102
+#: scripts/world_map.gd:107
 msgid "You are here"
 msgstr ""
 
-#: scripts/world_map.gd:108
+#: scripts/world_map.gd:113
 msgid "No road or sea lane leads there."
 msgstr ""
 
-#: scripts/world_map.gd:109
+#: scripts/world_map.gd:114
 msgid "Can't go there"
 msgstr ""
 
-#: scripts/world_map.gd:136
+#: scripts/world_map.gd:141
 msgid "No fishing spot here yet"
 msgstr ""
 

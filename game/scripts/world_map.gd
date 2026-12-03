@@ -52,23 +52,28 @@ func _ready() -> void:
 	add_child(_map)
 	_map.picked.connect(_on_picked)
 
+	# The place panel sits at the bottom and grows upwards to fit what it
+	# says; the map ends just above it (issue #115: a fixed 72 px pushed the
+	# Travel button off the screen).
 	var panel := VBoxContainer.new()
 	panel.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	panel.offset_top = -72
+	panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	panel.offset_top = -2
 	panel.offset_bottom = -2
 	panel.offset_left = 4
 	panel.offset_right = -4
 	panel.add_theme_constant_override("separation", 1)
 	add_child(panel)
+	panel.resized.connect(func(): _map.offset_bottom = -(panel.size.y + 4.0))
 	_title = UiParts.small_label(Color("ffd166"))
 	_title.add_theme_font_size_override("font_size", 9)
 	panel.add_child(_title)
 	_info = UiParts.small_label()
 	_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_info.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	panel.add_child(_info)
 	_go = Button.new()
 	_go.focus_mode = Control.FOCUS_NONE
+	_go.custom_minimum_size.y = 18
 	_go.pressed.connect(_travel)
 	panel.add_child(_go)
 
