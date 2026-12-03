@@ -90,6 +90,14 @@ def collect() -> dict:
                 add(po_escape(t[key]), None, f"#. data/inns.json: {t['id']}.{key}")
         if t.get("buff", {}).get("name"):
             add(po_escape(t["buff"]["name"]), None, f"#. data/inns.json: {t['id']}.buff.name")
+    cal = data("calendar.json")
+    for m in cal.get("months", []):
+        add(po_escape(m["name"]), None, "#. data/calendar.json: month (a name: written by sound)")
+        add(po_escape(m["season"]), None, "#. data/calendar.json: season")
+    for w in cal.get("weekdays", []):
+        add(po_escape(w), None, "#. data/calendar.json: weekday (a name: written by sound)")
+    if cal.get("era"):
+        add(po_escape(cal["era"]), None, "#. data/calendar.json: era (After Ganyrami)")
     for a in data("achievements.json").get("achievements", []):
         for key in ("name", "about"):
             add(po_escape(a[key]), None, f"#. data/achievements.json: {a['id']}.{key}")

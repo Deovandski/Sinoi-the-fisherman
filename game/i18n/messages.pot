@@ -313,65 +313,70 @@ msgstr ""
 msgid "%s embassy. Forway lends, and pays bounties on Hash fish."
 msgstr ""
 
-#: scripts/embassy_screen.gd:90
+#: scripts/embassy_screen.gd:92
+#, c-format
+msgid "Closed: it's Forrday, the rest day. The embassy opens again tomorrow: %s"
+msgstr ""
+
+#: scripts/embassy_screen.gd:96
 msgid "Forway loan"
 msgstr ""
 
-#: scripts/embassy_screen.gd:95
+#: scripts/embassy_screen.gd:101
 #, c-format
 msgid "You owe Forway %s"
 msgstr ""
 
-#: scripts/embassy_screen.gd:98
+#: scripts/embassy_screen.gd:104
 #, c-format
 msgid "It grows %d%% a day. %d%% of everything you sell or hand in goes to Forway until it's paid."
 msgstr ""
 
-#: scripts/embassy_screen.gd:101
+#: scripts/embassy_screen.gd:107
 #: scripts/shark_screen.gd:111
 #, c-format
 msgid "Pay it all: %s"
 msgstr ""
 
-#: scripts/embassy_screen.gd:103
+#: scripts/embassy_screen.gd:109
 #: scripts/shark_screen.gd:113
 #, c-format
 msgid "Pay what you have: %s"
 msgstr ""
 
-#: scripts/embassy_screen.gd:105
+#: scripts/embassy_screen.gd:111
 #, c-format
 msgid "One loan at a time, %d%% a day. Until it's paid, %d%% of everything you sell or hand in goes to Forway."
 msgstr ""
 
-#: scripts/embassy_screen.gd:109
+#: scripts/embassy_screen.gd:115
 #: scripts/shark_screen.gd:120
 #, c-format
 msgid "Borrow %s"
 msgstr ""
 
-#: scripts/embassy_screen.gd:115
+#: scripts/embassy_screen.gd:121
 msgid "Today's Hash bounties"
 msgstr ""
 
-#: scripts/embassy_screen.gd:140
+#: scripts/embassy_screen.gd:146
 #, c-format
 msgid "Reward: %s"
 msgstr ""
 
-#: scripts/embassy_screen.gd:145
+#: scripts/embassy_screen.gd:151
 msgid "Paid"
 msgstr ""
 
-#: scripts/embassy_screen.gd:147
+#: scripts/embassy_screen.gd:153
 msgid "Hand in"
 msgstr ""
 
-#: scripts/embassy_screen.gd:151
+#: scripts/embassy_screen.gd:157
 msgid "Bring one"
 msgstr ""
 
-#: scripts/embassy_screen.gd:153
+#: scripts/embassy_screen.gd:159
 msgid "New bounties every day, and every embassy posts its own."
 msgstr ""
 
@@ -628,7 +633,7 @@ msgstr ""
 
 #: scripts/inn_screen.gd:54
 #: scripts/market_screen.gd:94
-#: scripts/play_map.gd:313
+#: scripts/play_map.gd:317
 #: scripts/trip_screen.gd:287
 msgid "Sleep"
 msgstr ""
@@ -845,6 +850,32 @@ msgstr ""
 msgid "Ocean"
 msgstr ""
 
+#: scripts/map/vraki_date.gd:84
+#: scripts/map/vraki_date.gd:92
+#, c-format
+msgid "%dth"
+msgstr ""
+
+#: scripts/map/vraki_date.gd:87
+#, c-format
+msgid "%dst"
+msgstr ""
+
+#: scripts/map/vraki_date.gd:89
+#, c-format
+msgid "%dnd"
+msgstr ""
+
+#: scripts/map/vraki_date.gd:91
+#, c-format
+msgid "%drd"
+msgstr ""
+
+#: scripts/map/vraki_date.gd:98
+#, c-format
+msgid "%s %s, %d %s"
+msgstr ""
+
 #: scripts/market_screen.gd:43
 #, c-format
 msgid "%s market"
@@ -852,7 +883,7 @@ msgstr ""
 
 #: scripts/market_screen.gd:58
 #, c-format
-msgid "Day %d. Prices change every day, and every market pays its own. Tap a fish to keep it."
+msgid "%s. Prices change every day, and every market pays its own. Tap a fish to keep it."
 msgstr ""
 
 #: scripts/market_screen.gd:89
@@ -991,20 +1022,24 @@ msgstr[1] ""
 msgid "Forway embassy: loans, bounties"
 msgstr ""
 
-#: scripts/play_map.gd:253
+#: scripts/play_map.gd:251
+msgid "Forway embassy: closed on Forrday"
+msgstr ""
+
+#: scripts/play_map.gd:257
 msgid "Loan shark: loans, Nari Gel"
 msgstr ""
 
-#: scripts/play_map.gd:262
+#: scripts/play_map.gd:266
 #: scripts/world_map.gd:112
 msgid "Too dangerous for Sinoi. He'll never go there."
 msgstr ""
 
-#: scripts/play_map.gd:266
+#: scripts/play_map.gd:270
 msgid "No way there from here."
 msgstr ""
 
-#: scripts/play_map.gd:271
+#: scripts/play_map.gd:275
 #: scripts/world_map.gd:128
 #, c-format
 msgid "%d circle"
@@ -1012,44 +1047,44 @@ msgid_plural "%d circles"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/play_map.gd:275
+#: scripts/play_map.gd:279
 #: scripts/world_map.gd:147
 #, c-format
 msgid "Fishing: %s"
 msgstr ""
 
-#: scripts/play_map.gd:275
+#: scripts/play_map.gd:279
 msgid "Nothing to fish there yet."
 msgstr ""
 
-#: scripts/play_map.gd:280
+#: scripts/play_map.gd:284
 #: scripts/world_map.gd:133
 #, c-format
 msgid "Travel: %s"
 msgstr ""
 
-#: scripts/play_map.gd:282
+#: scripts/play_map.gd:286
 #: scripts/world_map.gd:135
 #, c-format
 msgid "Need %s (you have %s)"
 msgstr ""
 
-#: scripts/play_map.gd:311
+#: scripts/play_map.gd:315
 msgid "Sinoi is out of energy. Sleep first."
 msgstr ""
 
-#: scripts/play_map.gd:317
+#: scripts/play_map.gd:321
 #, c-format
 msgid "A trip costs %s; you have %s."
 msgstr ""
 
-#: scripts/play_map.gd:319
+#: scripts/play_map.gd:323
 msgid "Short on pearls? The Forway embassy lends."
 msgstr ""
 
-#: scripts/play_map.gd:358
+#: scripts/play_map.gd:363
 #, c-format
-msgid "Day %d · %s"
+msgid "%s · %s"
 msgstr ""
 
 #: scripts/shark_screen.gd:44
@@ -1924,6 +1959,62 @@ msgstr ""
 
 #. data/inns.json: sapphire.buff.name
 msgid "Pampered"
+msgstr ""
+
+#. data/calendar.json: month (a name: written by sound)
+msgid "Asa"
+msgstr ""
+
+#. data/calendar.json: season
+msgid "Spring"
+msgstr ""
+
+#. data/calendar.json: month (a name: written by sound)
+msgid "Paulin"
+msgstr ""
+
+#. data/calendar.json: season
+msgid "Summer"
+msgstr ""
+
+#. data/calendar.json: month (a name: written by sound)
+msgid "Moacir"
+msgstr ""
+
+#. data/calendar.json: season
+msgid "Fall"
+msgstr ""
+
+#. data/calendar.json: month (a name: written by sound)
+msgid "Adrian"
+msgstr ""
+
+#. data/calendar.json: season
+msgid "Winter"
+msgstr ""
+
+#. data/calendar.json: weekday (a name: written by sound)
+msgid "Freeday"
+msgstr ""
+
+#. data/calendar.json: weekday (a name: written by sound)
+msgid "Tollday"
+msgstr ""
+
+#. data/calendar.json: weekday (a name: written by sound)
+msgid "Sannday"
+msgstr ""
+
+#. data/calendar.json: weekday (a name: written by sound)
+msgid "Gannday"
+msgstr ""
+
+#. data/calendar.json: weekday (a name: written by sound)
+msgid "Forrday"
+msgstr ""
+
+#. data/calendar.json: era (After Ganyrami)
+msgid "A.G."
 msgstr ""
 
 #. data/achievements.json: first_bite.name

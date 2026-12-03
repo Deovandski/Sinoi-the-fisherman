@@ -1,0 +1,13 @@
+{
+	"_about": "The Vraki calendar (issue #144; World Lore, '02 - Time, Calendar & Units', from the series). Designed by the courtroom scientist Adrian with the Prosperity Treaty; years count from the Fall of Ganyrami, A.G. (After Ganyrami). A year is 365 days in 4 months (named after the treaty's founders) and 73 weeks of 5 days (named after the kingdoms in the order they joined the rebellion). Every month is a whole number of weeks, so each month starts on a Freeday. Dates are written like 'Paulin 14th, 1039 A.G.'. Forrday is the rest day: embassies are closed to the public. 'start' is where the game begins (Deovandski, 2026-12-03): Adrian 39th, 1015 A.G.; the save's play.day 1 is that day, and each night moves it on by one. The months' seasons are shown as a name only: the game has no seasons (CLAUDE.md).",
+	"months": [
+		{"name": "Asa", "season": "Spring", "days": 85},
+		{"name": "Paulin", "season": "Summer", "days": 110},
+		{"name": "Moacir", "season": "Fall", "days": 85},
+		{"name": "Adrian", "season": "Winter", "days": 85}
+	],
+	"weekdays": ["Freeday", "Tollday", "Sannday", "Gannday", "Forrday"],
+	"rest_day": "Forrday",
+	"era": "A.G.",
+	"start": {"year": 1015, "month": "Adrian", "day": 39}
+}

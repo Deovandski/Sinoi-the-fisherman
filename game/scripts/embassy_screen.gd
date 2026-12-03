@@ -85,6 +85,12 @@ func _build() -> void:
 		child.queue_free()
 	_purse.amount = int(_save.get("pearls", 0))
 	_box.add_child(_label(tr("%s embassy. Forway lends, and pays bounties on Hash fish.") % tr(str(Travel.place(_place).get("name", _place))), 7, Color("c0cbdc")))
+	# Forrday, the rest day: embassies are closed to the public (World Lore;
+	# issue #144).
+	var today := int(_save.play.get("day", 1))
+	if VrakiDate.is_rest_day(today):
+		_box.add_child(_label(tr("Closed: it's Forrday, the rest day. The embassy opens again tomorrow: %s") % VrakiDate.text(today + 1), 8, Color("feae34")))
+		return
 
 	# The loan.
 	_box.add_child(_label(tr("Forway loan"), 9, Color("8fd3ff")))

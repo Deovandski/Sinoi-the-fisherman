@@ -194,6 +194,18 @@ Deovandski (2026-12-03): add achievements; Claude makes up the list; a new optio
 - **The screen**: "Achievements: N of 25" under Play on the home screen opens the list: unlocked ones lit with their date, the rest dim with a progress bar for the ones that take many steps.
 - **Google Play, later**: each achievement has a `play_games_id` (empty) and Play points (735 of Play's 1,000 used, in fives). `game/scripts/achievements/play_games.gd` already reports unlocks and progress (incremental for goals over 1) once a Play Games plugin is in the Android export and the IDs are filled in; until then it does nothing. Steps in `docs/BUILDING.md`.
 
+## The calendar (built, #144)
+
+Deovandski (2026-12-03): the game takes place in **1015 A.G.**, starting on **Adrian 39th**, on the Vraki calendar (World Lore, *02 - Time, Calendar & Units*).
+
+- A year is 365 days in four months: Asa (85 days), Paulin (110), Moacir (85) and Adrian (85). Weeks have five days: Freeday, Tollday, Sannday, Gannday and Forrday. Every month is whole weeks, so each starts on a Freeday: Adrian 39th, 1015 A.G. is a Gannday.
+- `play.day` 1 is the start, and each night moves it on. Day 47 is Adrian 85th, and day 48 is Asa 1st, 1016 A.G.
+- The map's top bar shows the date ("Adrian 39"), and the market writes it the lore's way ("Adrian 39th, 1015 A.G.").
+- **Forrday is the rest day: embassies are closed to the public** (lore). The map's embassy button and the embassy screen say so, and it opens again the next day.
+- The months keep their season names, but the game has no seasons (CLAUDE.md), so nothing changes with them.
+- **Ages in 1015 A.G.:** Itanema (born 1012 A.G. Asa 24th) is 3, and Sinoi (born 965 A.G. Asa 12th) is 50. What this means for the loan sharks is Deovandski's call.
+- Data: `game/data/calendar.json`. Rules: `game/scripts/map/vraki_date.gd`. Tests: `test_calendar.gd`.
+
 ## Places hold their own items (idea, later)
 
 Deovandski (2026-12-02): certain places hold certain items, another reason to travel. A tackle shop that only Cruro has, a bait only sold at Deltacross, a treasure only found off Endlessfog. Comes with gear ([#45](https://github.com/Deovandski/Sinoi-the-fisherman/issues/45)).

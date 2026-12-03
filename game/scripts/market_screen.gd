@@ -55,7 +55,7 @@ func _ready() -> void:
 	sub.offset_top = 17
 	sub.offset_bottom = 37
 	sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	sub.text = tr("Day %d. Prices change every day, and every market pays its own. Tap a fish to keep it.") % _day
+	sub.text = tr("%s. Prices change every day, and every market pays its own. Tap a fish to keep it.") % VrakiDate.text(_day)
 	add_child(sub)
 
 	var scroll := ScrollContainer.new()

@@ -1,0 +1,32 @@
+extends SceneTree
+## The Vraki calendar (issue #144).
+
+var _failures := 0
+
+
+func _init() -> void:
+	_check(VrakiDate.year_days() == 365, "a year is 365 days")
+	var d := VrakiDate.of(1)
+	_check(int(d.year) == 1015 and d.month == "Adrian" and int(d.day) == 39, "day 1 is Adrian 39th, 1015 A.G.")
+	_check(d.weekday == "Gannday", "Adrian 39th is a Gannday (each month starts on Freeday; got %s)" % d.weekday)
+	_check(VrakiDate.text(1) == "Adrian 39th, 1015 A.G.", "written the lore's way: %s" % VrakiDate.text(1))
+	_check(VrakiDate.of(2).weekday == "Forrday" and VrakiDate.is_rest_day(2), "day 2 is Forrday, the rest day")
+	_check(VrakiDate.of(3).weekday == "Freeday", "then the week starts again")
+	var last := VrakiDate.of(47)
+	_check(last.month == "Adrian" and int(last.day) == 85 and int(last.year) == 1015, "day 47 is Adrian 85th, the year's last")
+	var new_year := VrakiDate.of(48)
+	_check(new_year.month == "Asa" and int(new_year.day) == 1 and int(new_year.year) == 1016 and new_year.weekday == "Freeday", "day 48 is Asa 1st, 1016 A.G., a Freeday")
+	_check(VrakiDate.of(48 + 85).month == "Paulin" and int(VrakiDate.of(48 + 85 + 109).day) == 110, "Paulin has 110 days")
+	_check(VrakiDate.day_of(1016, "Asa", 1) == 48 and VrakiDate.day_of(1015, "Adrian", 39) == 1, "a date back to its game day")
+	_check(VrakiDate.ordinal(1) == "1st" and VrakiDate.ordinal(2) == "2nd" and VrakiDate.ordinal(3) == "3rd" and VrakiDate.ordinal(11) == "11th" and VrakiDate.ordinal(22) == "22nd" and VrakiDate.ordinal(39) == "39th", "ordinals")
+	# The series' birthdays: in 1015 A.G. Itanema (1012 A.G.) is 3 and Sinoi (965 A.G.) is 50.
+	_check(int(VrakiDate.of(1).year) - 1012 == 3 and int(VrakiDate.of(1).year) - 965 == 50, "Itanema is 3 and Sinoi 50 at the start")
+	if _failures == 0:
+		print("All calendar tests passed.")
+	quit(1 if _failures > 0 else 0)
+
+
+func _check(ok: bool, label: String) -> void:
+	if not ok:
+		_failures += 1
+		print("  FAIL ", label)
