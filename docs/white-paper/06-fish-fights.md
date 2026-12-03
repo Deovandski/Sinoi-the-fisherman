@@ -37,7 +37,7 @@ Decided by Deovandski (2026-11-22): **the game keeps a journal with every fish c
 
 ![The title screen with the Journal button after importing a sample save, and the Journal: Karkoi and Magatum caught, each with count, best quality, biggest catch, average payoff in balls, first catch date, region, a lore teaser and a Read more button; the two fish not caught yet show "???" and where they're seen.](img/2026-11-22-journal.png)
 
-- **Title screen → Journal** lists every fish in `fish.json` order. The top line counts species found and total catches.
+- **Home › Debug › Journal** (on the title screen before 0.2) lists every fish in `fish.json` order. The top line counts species found and total catches.
 - A caught fish shows (Deovandski asked for all of these, 2026-11-22): how many were caught and the **best quality**; the biggest catch (size and that catch's quality); the **average payoff in balls** (pearls, shown as amethysts and up once it reaches 50: "1 amethyst, 2.8 pearls", from `data/balls.json`); the **first catch date**; the **region**; and a **lore teaser** with a "Read more on husbandoutworld.com" button.
 - Fish not caught yet show "???" and where they're seen ("Seen around Sanbi Dockyard"), a nudge to go there. Their lore stays hidden until caught.
 - **Lore teasers follow the "nudge, don't dump" rule** (CLAUDE.md): a line or two from canon, enough to bait curious players to the website. Regions are canon places; which fish lives where is a placeholder until the West March travel map sets fish per region.
@@ -87,7 +87,7 @@ The "based on" pairs for Karkoi and Bagnazu are Claude's reading of the existing
 
 ![The fish test in the web build (2026-11-22, still with two boxes): the title screen's new Fish test button, the fish drop-down, Bagnazu's intro card (two sections), and Bagnazu's first section (Reel Spin) with the two-segment meter between the boxes.](img/2026-11-22-fish-test.png)
 
-- **Title screen → Fish test: fight a fish.** A drop-down at the top lists every fish with its section count; under it, Back, the stats for that fish (won, lost, the streak, current difficulty) and **Copy**.
+- **Home › Debug › Fish test** (on the title screen before 0.2). A drop-down at the top lists every fish with its section count; under it, Back, the stats for that fish (won, lost, the streak, current difficulty) and **Copy**.
 - The intro card shows the fish's description, its sections and their difficulty ranges, its curve and its pearl range.
 - Copy puts a results table on the clipboard:
 

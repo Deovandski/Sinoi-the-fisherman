@@ -1,9 +1,6 @@
 extends Control
-## Title screen of the pre-production build.
-##
-## Everything here is placeholder: it exists to prove the pipeline (Godot ->
-## web + Android), the touch input and the JSON save/load. Real art and the
-## fishing fight replace it once production starts.
+## Home screen: Play, and Debug (the test screens and save tools, in
+## debug_menu.gd). Placeholder look until the title art exists.
 
 # The support text and links come from data/credits.json, shared with the
 # website (see CLAUDE.md, "One source").
@@ -65,29 +62,23 @@ func _build() -> void:
 
 	_stats = _label("", 9, Color("ffffff"))
 	column.add_child(_stats)
+	column.add_child(_spacer(6))
 
-	column.add_child(_row([
-		_button(tr("Fish test"), _on_fish_test),
-		_button(tr("Backpack"), func(): get_tree().change_scene_to_file("res://scenes/backpack_test.tscn")),
-	]))
-	column.add_child(_button(tr("Fight box: try the modes"), _on_touch_test))
-	column.add_child(_row([
-		_button(tr("World map"), func(): get_tree().change_scene_to_file("res://scenes/world_map.tscn")),
-		_button(tr("Journal"), func(): get_tree().change_scene_to_file("res://scenes/journal.tscn")),
-	]))
-	column.add_child(_row([
-		_button(tr("Export save"), SaveManager.export_save),
-		_button(tr("Import save"), SaveManager.import_save),
-	]))
-	var tools: Array[Control] = [_button(tr("Reset save"), _on_reset)]
-	if not OS.has_feature("web"):
-		tools.push_front(_button(tr("Paste save"), SaveManager.import_from_clipboard))
-	column.add_child(_row(tools))
+	# Play on the left, Debug (the test screens and tools) on the right.
+	var play := _button(tr("Play"), _on_play)
+	play.custom_minimum_size = Vector2(0, 28)
+	play.add_theme_font_size_override("font_size", 12)
+	var debug := _button(tr("Debug"), func(): get_tree().change_scene_to_file("res://scenes/debug.tscn"))
+	debug.custom_minimum_size = Vector2(0, 28)
+	var choices := _row([play, debug])
+	play.size_flags_stretch_ratio = 1.6
+	column.add_child(choices)
+	column.add_child(_spacer(4))
 
 	_status = _label("", 7, Color("ffe08a"))
 	column.add_child(_status)
 
-	column.add_child(_spacer(4))
+	column.add_child(_spacer(12))
 	column.add_child(_label(tr(Credits.support_text()), 6, Color("d7e6ec")))
 	column.add_child(_row([
 		_button(tr("eBooks on Amazon"), func(): OS.shell_open(Credits.link("amazon"))),
@@ -179,14 +170,7 @@ func _show_status(text: String) -> void:
 	_status.text = text
 
 
-func _on_fish_test() -> void:
-	get_tree().change_scene_to_file("res://scenes/fish_test.tscn")
-
-
-func _on_touch_test() -> void:
-	get_tree().change_scene_to_file("res://scenes/touch_test.tscn")
-
-
-func _on_reset() -> void:
-	SaveManager.reset()
-	_show_status(tr("Save reset."))
+## Play: the world map for now; the intro and the place's pop-up come next
+## (issues #57, #58).
+func _on_play() -> void:
+	get_tree().change_scene_to_file("res://scenes/world_map.tscn")

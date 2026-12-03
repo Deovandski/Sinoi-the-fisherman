@@ -120,6 +120,66 @@ msgid_plural "%d pearls"
 msgstr[0] ""
 msgstr[1] ""
 
+#: scripts/debug_menu.gd:24
+#: scripts/ui/ui_parts.gd:43
+#: scripts/world_map.gd:34
+msgid "< Back"
+msgstr ""
+
+#: scripts/debug_menu.gd:26
+#: scripts/main.gd:71
+msgid "Debug"
+msgstr ""
+
+#: scripts/debug_menu.gd:44
+msgid "Test screens"
+msgstr ""
+
+#: scripts/debug_menu.gd:45
+msgid "Fish test"
+msgstr ""
+
+#: scripts/debug_menu.gd:46
+msgid "Fight box: try the modes"
+msgstr ""
+
+#: scripts/debug_menu.gd:47
+msgid "Backpack test"
+msgstr ""
+
+#: scripts/debug_menu.gd:48
+msgid "World map"
+msgstr ""
+
+#: scripts/debug_menu.gd:49
+#: scripts/journal_screen.gd:29
+msgid "Journal"
+msgstr ""
+
+#: scripts/debug_menu.gd:51
+msgid "Save"
+msgstr ""
+
+#: scripts/debug_menu.gd:53
+msgid "Export save"
+msgstr ""
+
+#: scripts/debug_menu.gd:54
+msgid "Import save"
+msgstr ""
+
+#: scripts/debug_menu.gd:56
+msgid "Reset save"
+msgstr ""
+
+#: scripts/debug_menu.gd:58
+msgid "Paste save"
+msgstr ""
+
+#: scripts/debug_menu.gd:102
+msgid "Save reset."
+msgstr ""
+
 #: scripts/fight/fight_stage.gd:119
 msgid "Finger right on the box"
 msgstr ""
@@ -355,11 +415,6 @@ msgstr ""
 msgid "Won %d Lost %d Streak %d Lv %.1f"
 msgstr ""
 
-#: scripts/journal_screen.gd:29
-#: scripts/main.gd:76
-msgid "Journal"
-msgstr ""
-
 #: scripts/journal_screen.gd:68
 #, c-format
 msgid "%d of %d fish found - %d caught in all"
@@ -404,75 +459,43 @@ msgstr ""
 msgid "Read more on %s"
 msgstr ""
 
-#: scripts/main.gd:58
+#: scripts/main.gd:55
 msgid "New version ready: tap to update"
 msgstr ""
 
-#: scripts/main.gd:61
+#: scripts/main.gd:58
 msgid "Sinoi the Fisherman"
 msgstr ""
 
-#: scripts/main.gd:62
+#: scripts/main.gd:59
 #, c-format
 msgid "Pre-production build %s"
 msgstr ""
 
-#: scripts/main.gd:63
+#: scripts/main.gd:60
 msgid "Made for touch screens. A mouse works for testing."
 msgstr ""
 
-#: scripts/main.gd:70
-msgid "Fish test"
-msgstr ""
-
-#: scripts/main.gd:71
-msgid "Backpack"
-msgstr ""
-
-#: scripts/main.gd:73
-msgid "Fight box: try the modes"
-msgstr ""
-
-#: scripts/main.gd:75
-msgid "World map"
-msgstr ""
-
-#: scripts/main.gd:79
-msgid "Export save"
-msgstr ""
-
-#: scripts/main.gd:80
-msgid "Import save"
-msgstr ""
-
-#: scripts/main.gd:82
-msgid "Reset save"
+#: scripts/main.gd:68
+msgid "Play"
 msgstr ""
 
 #: scripts/main.gd:84
-msgid "Paste save"
-msgstr ""
-
-#: scripts/main.gd:93
 msgid "eBooks on Amazon"
 msgstr ""
 
-#: scripts/main.gd:94
+#: scripts/main.gd:85
 msgid "World Lore"
 msgstr ""
 
-#: scripts/main.gd:134
+#: scripts/main.gd:125
 #, c-format
 msgid "Pearls: %d   Catches: %d"
 msgstr ""
 
-#: scripts/main.gd:135
+#: scripts/main.gd:126
 #, c-format
 msgid "At %s"
-msgstr ""
-
-#: scripts/main.gd:192
-msgid "Save reset."
 msgstr ""
 
 #: scripts/touch_test.gd:89
@@ -518,11 +541,6 @@ msgstr ""
 #: scripts/ui/difficulty_slider.gd:52
 #: scripts/ui/difficulty_slider.gd:64
 msgid "Hard"
-msgstr ""
-
-#: scripts/ui/ui_parts.gd:43
-#: scripts/world_map.gd:34
-msgid "< Back"
 msgstr ""
 
 #: scripts/ui/ui_parts.gd:48

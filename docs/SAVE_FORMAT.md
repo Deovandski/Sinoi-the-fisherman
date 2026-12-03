@@ -24,7 +24,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 {
   "format": "sinoi-save",
   "version": 11,
-  "game_version": "0.0.1",
+  "game_version": "0.2",
   "created_at": "2026-11-08T13:00:00",
   "updated_at": "2026-11-08T13:05:12",
   "pearls": 12,
