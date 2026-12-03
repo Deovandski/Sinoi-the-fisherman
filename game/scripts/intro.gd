@@ -91,6 +91,11 @@ func finish() -> void:
 	# Looked up by path so the script loads in the headless tests too.
 	var save := get_node_or_null("/root/SaveManager")
 	if save != null:
+		# A game that never pressed Play (Debug › Intro) starts here as a new
+		# one: 25 pearls, day 1 (issue #135). Play has already done this when
+		# it opened the intro, so nothing changes then.
+		if not bool(save.data.get("play", {}).get("intro_seen", false)):
+			Trip.begin_game(save.data)
 		save.data.play.intro_seen = true
 		save.save_local()
 	if is_inside_tree():
