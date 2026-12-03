@@ -19,7 +19,7 @@ extends RefCounted
 
 const DATA := "res://data/achievements.json"
 ## Stats that are sets of ids (their value is how many).
-const SETS := ["species", "places"]
+const SETS := ["species", "places", "trinkets"]
 
 static var _config: Dictionary
 ## Newly unlocked ids not shown yet (AchievementToasts takes them).
@@ -124,6 +124,8 @@ static func goal(a: Dictionary) -> int:
 				return FishCatalog.entries().size()
 			"places":
 				return Travel.places().filter(func(p): return not Travel.off_limits(str(p.id))).size()
+			"trinkets":
+				return Roundies.trinkets().size()
 	return int(g)
 
 

@@ -220,6 +220,14 @@ func _build_popup() -> void:
 
 ## At Sinoi's place: where to fish, day or night, and go; the market.
 func _build_here(place: Dictionary) -> void:
+	# A White Roundie on the shore, in winter (issue #161).
+	if Roundies.here(SaveManager.data, _selected):
+		var roundie := Button.new()
+		roundie.text = tr("A White Roundie is on the shore!")
+		roundie.add_theme_font_size_override("font_size", 8)
+		roundie.add_theme_color_override("font_color", Color("ffd166"))
+		roundie.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/roundie.tscn"))
+		_box.add_child(roundie)
 	_build_loan()
 	# The market is always there where there is one, fish or not (issue #123).
 	var fish_in_bag := (SaveManager.data.play.get("backpack", {}).get("pieces", []) as Array).size()

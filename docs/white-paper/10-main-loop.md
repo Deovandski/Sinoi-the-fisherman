@@ -86,7 +86,7 @@ The icons (9 px with text, 16 px in the panel) come from the series' own ball ar
 Placeholder chiptune sound, made by `tools/sound_gen.py` (square, triangle and noise voices, fixed seeds, so a rerun writes the same files) until a composer's tracks and real recordings replace it (same names in `game/assets/music/` and `game/assets/sfx/`).
 
 - **Music** (loops, 15–25 s each, faded from one to the next): `title` (home, Debug), `map` (the Play map), `fishing_day` and `fishing_night` (trips: calm major by day, slow minor at night), `market`.
-- **Sound effects:** taps, a coin and a heap of coins (selling), the cast, a bite (a zap when it's a Fihi), the catch fanfare and splash, an escape, packing, throwing back, out of energy, the sleep lullaby, the travel bell, and the intro's snore and yawn. The fight box keeps its own code-made blips.
+- **Sound effects:** taps, a coin and a heap of coins (selling), the cast, a bite (a zap when it's a Fihi), the catch fanfare and splash, an escape, packing, throwing back, out of energy, the sleep lullaby, the travel bell, and the intro's snore and yawn, and a White Roundie's rumbling purr. The fight box keeps its own code-made blips.
 - **Switches:** Debug › Settings › Music and Sound (saved in `settings`, save v14). **Debug › Sounds** plays every track and effect, like Debug › Assets for the art.
 
 ![Debug with the Music and Sound switches, and Debug › Sounds.](img/2026-12-02-sounds.png)
@@ -195,11 +195,13 @@ Deovandski (2026-12-03): add achievements; Claude makes up the list; a new optio
 | Under the Stars | Sleep outside. | 10 |
 | First Week | Reach day 7. | 15 |
 | A Month Out | Reach day 30. | 40 |
+| Roundie Friend | Give a White Roundie a fish. | 15 |
+| Trinket Collector | Get every kind of trinket from the White Roundies. | 50 |
 
 - **Trackers** count the stats behind them in the save (`achievements.stats`), where things happen: a catch (and whether it was at night or a Hash fish, and its kind), a sale, a bounty, a trip between places (circles and places visited), a night's sleep (the day, the sapphire inn, sleeping outside), a level, a loan paid off, and the purse after anything that pays. `game/scripts/achievements/achievements.gd`.
 - **Unlocks** show as a short "Achievement unlocked" toast over any screen (the `AchievementToasts` autoload), and stay through a game over.
 - **The screen**: "Achievements: N of 25" under Play on the home screen opens the list: unlocked ones lit with their date, the rest dim with a progress bar for the ones that take many steps.
-- **Google Play, later**: each achievement has a `play_games_id` (empty) and Play points (735 of Play's 1,000 used, in fives). `game/scripts/achievements/play_games.gd` already reports unlocks and progress (incremental for goals over 1) once a Play Games plugin is in the Android export and the IDs are filled in; until then it does nothing. Steps in `docs/BUILDING.md`.
+- **Google Play, later**: each achievement has a `play_games_id` (empty) and Play points (800 of Play's 1,000 used, in fives). `game/scripts/achievements/play_games.gd` already reports unlocks and progress (incremental for goals over 1) once a Play Games plugin is in the Android export and the IDs are filled in; until then it does nothing. Steps in `docs/BUILDING.md`.
 
 ## The calendar (built, #144)
 
@@ -241,6 +243,18 @@ Deovandski (2026-12-03): "Because we are [now] implementing the calendar, we wil
 
   Hash fish keep to the night and don't follow the seasons. The weather's odds change too (`weather.json` `seasons`): rainier springs, clearer and stormier summers, foggy falls, grey winters, and in winter most of the rain falls as **snow** (not on the islands, in Endlessfog or in the desert). Snow makes fights a little harder (+0.06), brings more Sanbi and Fihi, and keeps the Bagnazu away; flakes drift over the scene. A place's map pop-up says what the season does ("Winter: More Sanbi, Fihi. Fewer Karkoi, Bagnazu, Magatum.").
 - Code: `Seasons` (`scripts/map/seasons.gd`), `FishingScene.season`. Art: `bg_<spot>_<season>_<layer>` (`tools/mock_art.py`, `season_layers()`).
+
+### White Roundies, a winter visitor (built, #161)
+
+Deovandski (2026-12-03): "a special event on winters where a mammal that comes from the south will appear on the shore and Sinoi will be able to give it fish in exchange for trinkets... There's an entry about it on #HusbandOutWorld lore."
+
+From the series (World Lore, Beasts: **White Roundies**; art in `Illustrations/Beasts/White Roundies.png`): gentle, very intelligent seal-like mammals from Whiteland in the far south. In winter they come up to the shores of Freeish, and sometimes as far as Sanbi, to eat fish. They can't speak Vraki but understand actions; "they might seem to exchange items randomly, but the better the meat, the higher chances they will try to payback the goodness." Rubbing their belly makes the hair on their neck rumble like a purr.
+
+- **When and where:** only in winter. Each day there's a 60% chance one is on the shore at Freeish and 25% at Sanbi, the same all day. The place's map pop-up then shows "A White Roundie is on the shore!", which opens its screen.
+- **Giving fish:** pick a fish from the backpack. It eats up to three a day. A fish worth v pearls brings a trinket back with a 30% + 2.5% × v chance (95% at most), and better fish make the rarer trinkets likelier. Tap the Roundie to rub its belly: it purrs (a rumble), and nothing else happens.
+- **Trinkets** (all from the lore): a cocona shell (3 pearls), a Steen stick (4), a Winga feather (12), a White Roundie hair strand (40; Nari Gel is made with these) and an old sigil (90; made before 987 A.G., collectors' items). They're listed on Sinoi's screen, and any market buys them one at a time; Forway takes its share while you owe it.
+- **Achievements:** Roundie Friend (feed one) and Trinket Collector (every kind of trinket).
+- The odds, the three a day and the prices are Claude's first guesses, in `game/data/roundies.json`. Rules: `game/scripts/map/roundies.gd`; screen: `roundie_screen.gd`; art: `characters/white_roundie` (idle, eat, purr); sound: `sfx/rumble`; tests: `test_roundies.gd`. Save v24 (`play.trinkets`, `play.roundie`).
 
 ## Weather (built, #145)
 

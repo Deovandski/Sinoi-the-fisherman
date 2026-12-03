@@ -470,6 +470,70 @@ def build_loan_shark():
     write_sheet(os.path.join(OUT, "characters", "loan_shark.png"), [("idle", idle, ms)])
 
 
+# --- The White Roundie (issue #161) ------------------------------------------------------------
+# From the series (World Lore, Beasts: White Roundies; Illustrations/Beasts/
+# White Roundies.png): a big seal-like mammal from Whiteland, bigger than a
+# person. Grey head and back, a pale belly and tail flukes, a rusty-orange
+# collar with long striped (orange and black) sensory tentacles around the
+# neck, front flippers, whiskers and a gentle smile. A 64 x 40 frame, lying
+# on the shore facing left (towards Sinoi). Tags: idle (breathing, the
+# tentacles swaying), eat (head up, gulps a fish), purr (eyes shut, the
+# tentacles trembling: the rumble when you rub its belly).
+
+def draw_roundie(sway=0, head=0, mouth=0, fish=False, eyes=1, tremble=0):
+    img = new(64, 40)
+    # Tail flukes, then the body: grey back, pale belly.
+    poly(img, [(50, 28), (62, 20), (60, 27), (63, 34), (50, 33)], "grey_lt")
+    line(img, 56, 24, 60, 22, "grey")
+    ellipse(img, 36, 28, 18, 8, "grey_lt")
+    ellipse(img, 36, 25, 17, 6, "grey_dk")
+    ellipse(img, 38, 31, 15, 4, "white")
+    dither(img, 22, 28, 50, 30, "grey_lt", "white", 0.5)
+    # Front flipper.
+    poly(img, [(26, 30), (18, 38), (24, 38), (31, 33)], "grey_dk")
+    # The collar.
+    ellipse(img, 22, 22 - head, 5, 6, "orange_dk")
+    # Head: round, grey, a paler snout, whiskers.
+    hy = 15 - head
+    disc(img, 15, hy, 7, "grey_dk")
+    ellipse(img, 10, hy + 3, 4, 3, "grey")
+    put(img, 6, hy + 2, "ink")                     # nose
+    if eyes:
+        put(img, 13, hy - 2, "ink")
+        put(img, 14, hy - 3, "white")
+    else:
+        line(img, 12, hy - 2, 14, hy - 2, "ink")   # eyes shut, content
+    if mouth:
+        ellipse(img, 9, hy + 5, 2, 1 + mouth, "ink")
+        if fish:
+            poly(img, [(8, hy + 5), (1, hy + 3), (1, hy + 8)], "blue")    # a fish going down
+            put(img, 2, hy + 5, "ink")
+    else:
+        line(img, 8, hy + 5, 11, hy + 6, "ink")     # the smile
+    for k in (-1, 1):
+        line(img, 8, hy + 3, 3, hy + 3 + k * 2, "grey_lt")   # whiskers
+    # The sensory tentacles: long, striped orange and black, swaying back.
+    for k in range(7):
+        x0, y0 = 20 + (k % 3), 19 - head + k * 2
+        x1 = 30 + k * 2 + sway + (tremble if k % 2 else -tremble)
+        y1 = 12 - head + k * 4 + (sway if k % 2 else 0)
+        n = max(abs(x1 - x0), abs(y1 - y0))
+        for i in range(n + 1):
+            x = round(x0 + (x1 - x0) * i / n)
+            y = round(y0 + (y1 - y0) * i / n)
+            put(img, x, y, "orange" if (i // 2) % 2 == 0 else "ink")
+    outline(img, "ink")
+    return img
+
+
+def build_roundie():
+    idle = [draw_roundie(sway=s) for s in (0, 1, 2, 1)]
+    eat = [draw_roundie(head=2, mouth=1), draw_roundie(head=3, mouth=2, fish=True), draw_roundie(head=2, mouth=1), draw_roundie()]
+    purr = [draw_roundie(eyes=0, tremble=t) for t in (0, 1, 0, 1)]
+    write_sheet(os.path.join(OUT, "characters", "white_roundie.png"),
+                [("idle", idle, [300, 300, 300, 300]), ("eat", eat, [180, 260, 180, 300]), ("purr", purr, [70, 70, 70, 70])])
+
+
 # --- The Forway guard at the embassy desk ---------------------------------------------------
 # Issue #118: a Forway guard (the series' Forway Guards.png in
 # Deovandski/HusbandOutWorld, Legacy/Behind The Scenes/Illustrations/Guards/)
@@ -1830,6 +1894,7 @@ def main():
     body_tags, rod_tags, tips, holds = build_sinoi()
     build_loan_shark()
     build_forway_guard()
+    build_roundie()
     build_bobber()
     fish = build_fish()
     boats = build_boats()

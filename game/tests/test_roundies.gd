@@ -1,0 +1,91 @@
+extends SceneTree
+## White Roundies (issue #161): a winter visitor that trades trinkets for fish.
+
+const SaveManagerScript = preload("res://scripts/autoload/save_manager.gd")
+
+var _failures := 0
+
+
+func _init() -> void:
+	var save: Dictionary = SaveManagerScript.default_data()
+	# Only in winter, and the same all day.
+	var winter_days := 0
+	var seen := 0
+	for d in range(1, 366):
+		save.play.day = d
+		var here := Roundies.here(save, "Freeish")
+		_check(here == Roundies.here(save, "Freeish"), "the same all day")
+		if Seasons.of(d) != "winter":
+			_check(not here, "no Roundie outside winter (day %d)" % d)
+		else:
+			winter_days += 1
+			seen += 1 if here else 0
+	_check(seen > winter_days / 3, "often at Freeish in winter (%d of %d days)" % [seen, winter_days])
+	var sanbi := 0
+	for d in range(1, 48):
+		save.play.day = d
+		sanbi += 1 if Roundies.here(save, "Sanbi") else 0
+	_check(sanbi > 0 and sanbi < seen, "sometimes as far as Sanbi (%d days)" % sanbi)
+	save.play.day = 1
+	var none := true
+	for d in range(1, 48):
+		save.play.day = d
+		if Roundies.here(save, "Waterfall"):
+			none = false
+	_check(none, "never inland")
+	# Better fish, likelier payback, rarer trinkets.
+	_check(Roundies.payback_chance(40) > Roundies.payback_chance(4) and Roundies.payback_chance(1000) <= 0.95, "the better the fish, the likelier the payback")
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 3
+	var rare_cheap := 0
+	var rare_good := 0
+	for i in 3000:
+		if Roundies.pick_trinket(2, rng) in ["roundie_hair", "old_sigil"]:
+			rare_cheap += 1
+		if Roundies.pick_trinket(60, rng) in ["roundie_hair", "old_sigil"]:
+			rare_good += 1
+	_check(rare_good > rare_cheap * 2, "better fish bring rarer trinkets (%d vs %d)" % [rare_good, rare_cheap])
+	# Feeding it: three a day, trinkets kept, achievements counted.
+	var day := 1
+	while true:
+		save.play.day = day
+		if Roundies.here(save, "Freeish"):
+			break
+		day += 1
+	save.location = "Freeish"
+	_check(Roundies.gifts_left(save, "Freeish") == 3, "it eats three fish a day")
+	var got := 0
+	for i in 3:
+		var r := Roundies.give(save, {"fish": "sanbi", "value": 400}, rng)
+		_check(bool(r.ok), "it takes fish %d" % (i + 1))
+		got += 1 if str(r.trinket) != "" else 0
+	_check(got >= 1, "great fish bring something back (%d of 3)" % got)
+	_check(not bool(Roundies.give(save, {"fish": "sanbi", "value": 400}, rng).ok) and Roundies.gifts_left(save, "Freeish") == 0, "then it's full")
+	save.play.day = day + 1
+	_check(Roundies.visit(save, "Freeish").given == 0, "a new day starts again")
+	var mine := Roundies.owned(save)
+	var total := 0
+	for id in mine:
+		total += int(mine[id])
+	_check(total == got, "the trinkets are kept (%s)" % [mine])
+	_check(int(Achievements.record(save).stats.get("roundie_fed", 0)) == 3 and Achievements.is_unlocked(save, "roundie_friend"), "Roundie Friend unlocks")
+	# Selling: Forway takes its share while you owe it.
+	var id: String = mine.keys()[0]
+	var price := int(Roundies.trinket(id).pearls)
+	save.pearls = 0
+	var kept := Roundies.sell(save, id)
+	_check(kept == price and int(save.pearls) == price, "a market buys a trinket for its price (%d)" % price)
+	Loans.loans(save).forway = {"owed": 500.0, "since_day": 1}
+	save.play.trinkets = {"old_sigil": 1}
+	kept = Roundies.sell(save, "old_sigil")
+	_check(kept < 90 and kept > 0, "Forway takes its share of a trinket sale (kept %d of 90)" % kept)
+	_check(Roundies.sell(save, "old_sigil") == -1, "can't sell what you don't have")
+	if _failures == 0:
+		print("All roundie tests passed.")
+	quit(1 if _failures > 0 else 0)
+
+
+func _check(ok: bool, label: String) -> void:
+	if not ok:
+		_failures += 1
+		print("  FAIL ", label)

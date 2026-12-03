@@ -74,15 +74,15 @@ msgid "%s (%d)"
 msgstr ""
 
 #: scripts/assets_screen.gd:95
-#: scripts/play_map.gd:260
-#: scripts/play_map.gd:280
+#: scripts/play_map.gd:268
+#: scripts/play_map.gd:288
 #: scripts/trip_screen.gd:145
 msgid "Night"
 msgstr ""
 
 #: scripts/assets_screen.gd:95
-#: scripts/play_map.gd:258
-#: scripts/play_map.gd:280
+#: scripts/play_map.gd:266
+#: scripts/play_map.gd:288
 #: scripts/trip_screen.gd:145
 msgid "Day"
 msgstr ""
@@ -254,6 +254,7 @@ msgstr[1] ""
 #: scripts/embassy_screen.gd:36
 #: scripts/inn_screen.gd:52
 #: scripts/market_screen.gd:41
+#: scripts/roundie_screen.gd:42
 #: scripts/shark_screen.gd:43
 #: scripts/sinoi_screen.gd:26
 #: scripts/trip_screen.gd:81
@@ -262,7 +263,7 @@ msgstr ""
 
 #: scripts/calendar_screen.gd:44
 #: scripts/play_map.gd:79
-#: scripts/play_map.gd:423
+#: scripts/play_map.gd:431
 msgid "Calendar"
 msgstr ""
 
@@ -685,7 +686,7 @@ msgstr ""
 
 #: scripts/inn_screen.gd:54
 #: scripts/market_screen.gd:94
-#: scripts/play_map.gd:376
+#: scripts/play_map.gd:384
 #: scripts/trip_screen.gd:303
 msgid "Sleep"
 msgstr ""
@@ -701,7 +702,7 @@ msgid "%s lasts until he sleeps again."
 msgstr ""
 
 #: scripts/inn_screen.gd:88
-#: scripts/play_map.gd:236
+#: scripts/play_map.gd:244
 msgid "Sleep at home (free)"
 msgstr ""
 
@@ -1012,21 +1013,32 @@ msgstr ""
 msgid "Nothing to sell: the backpack is empty."
 msgstr ""
 
-#: scripts/market_screen.gd:176
+#: scripts/market_screen.gd:162
+#: scripts/sinoi_screen.gd:95
+msgid "Trinkets"
+msgstr ""
+
+#: scripts/market_screen.gd:168
+#, c-format
+msgid "Sell 1 %s (%d left): %s"
+msgstr ""
+
+#: scripts/market_screen.gd:182
+#: scripts/market_screen.gd:219
+#, c-format
+msgid "Sold for %s."
+msgstr ""
+
+#: scripts/market_screen.gd:201
 #, c-format
 msgid "Sell %d fish: %s"
 msgid_plural "Sell %d fish: %s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/market_screen.gd:192
+#: scripts/market_screen.gd:217
 #, c-format
 msgid "Sold for %s; Forway took %s."
-msgstr ""
-
-#: scripts/market_screen.gd:194
-#, c-format
-msgid "Sold for %s."
 msgstr ""
 
 #: scripts/play_map.gd:57
@@ -1056,101 +1068,105 @@ msgstr ""
 msgid "Its market buys Hash fish, and pays extra."
 msgstr ""
 
-#: scripts/play_map.gd:228
+#: scripts/play_map.gd:226
+msgid "A White Roundie is on the shore!"
+msgstr ""
+
+#: scripts/play_map.gd:236
 msgid "Market"
 msgstr ""
 
-#: scripts/play_map.gd:228
+#: scripts/play_map.gd:236
 #, c-format
 msgid "Market: sell %d fish"
 msgid_plural "Market: sell %d fish"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/play_map.gd:236
+#: scripts/play_map.gd:244
 msgid "Inn: sleep here"
 msgstr ""
 
-#: scripts/play_map.gd:242
+#: scripts/play_map.gd:250
 #, c-format
 msgid "%s: %s, until he sleeps again."
 msgstr ""
 
-#: scripts/play_map.gd:242
+#: scripts/play_map.gd:250
 #, c-format
 msgid "%s, until he sleeps again."
 msgstr ""
 
-#: scripts/play_map.gd:245
+#: scripts/play_map.gd:253
 msgid "Nothing to fish here yet."
 msgstr ""
 
-#: scripts/play_map.gd:246
+#: scripts/play_map.gd:254
 #: scripts/world_map.gd:140
 #, c-format
 msgid "Water: %s"
 msgstr ""
 
-#: scripts/play_map.gd:249
+#: scripts/play_map.gd:257
 #, c-format
 msgid "Energy %d/%d. Go fishing nearby:"
 msgstr ""
 
-#: scripts/play_map.gd:263
+#: scripts/play_map.gd:271
 #, c-format
 msgid "Go fishing: %s"
 msgstr ""
 
-#: scripts/play_map.gd:273
+#: scripts/play_map.gd:281
 msgid "Fish sense:"
 msgstr ""
 
-#: scripts/play_map.gd:296
+#: scripts/play_map.gd:304
 #, c-format
 msgid "Owe Forway %s"
 msgstr ""
 
-#: scripts/play_map.gd:301
+#: scripts/play_map.gd:309
 #, c-format
 msgid "Owe this region's shark %s"
 msgstr ""
 
-#: scripts/play_map.gd:302
+#: scripts/play_map.gd:310
 #, c-format
 msgid "Due in %d day."
 msgid_plural "Due in %d days."
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/play_map.gd:302
+#: scripts/play_map.gd:310
 #, c-format
 msgid "%d day late."
 msgid_plural "%d days late."
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/play_map.gd:305
+#: scripts/play_map.gd:313
 msgid "Forway embassy: loans, bounties"
 msgstr ""
 
-#: scripts/play_map.gd:310
+#: scripts/play_map.gd:318
 msgid "Forway embassy: closed on Forrday"
 msgstr ""
 
-#: scripts/play_map.gd:316
+#: scripts/play_map.gd:324
 msgid "Loan shark: loans, Nari Gel"
 msgstr ""
 
-#: scripts/play_map.gd:325
+#: scripts/play_map.gd:333
 #: scripts/world_map.gd:112
 msgid "Too dangerous for Sinoi. He'll never go there."
 msgstr ""
 
-#: scripts/play_map.gd:329
+#: scripts/play_map.gd:337
 msgid "No way there from here."
 msgstr ""
 
-#: scripts/play_map.gd:334
+#: scripts/play_map.gd:342
 #: scripts/world_map.gd:128
 #, c-format
 msgid "%d circle"
@@ -1158,39 +1174,92 @@ msgid_plural "%d circles"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/play_map.gd:338
+#: scripts/play_map.gd:346
 #: scripts/world_map.gd:147
 #, c-format
 msgid "Fishing: %s"
 msgstr ""
 
-#: scripts/play_map.gd:338
+#: scripts/play_map.gd:346
 msgid "Nothing to fish there yet."
 msgstr ""
 
-#: scripts/play_map.gd:343
+#: scripts/play_map.gd:351
 #: scripts/world_map.gd:133
 #, c-format
 msgid "Travel: %s"
 msgstr ""
 
-#: scripts/play_map.gd:345
+#: scripts/play_map.gd:353
 #: scripts/world_map.gd:135
 #, c-format
 msgid "Need %s (you have %s)"
 msgstr ""
 
-#: scripts/play_map.gd:374
+#: scripts/play_map.gd:382
 msgid "Sinoi is out of energy. Sleep first."
 msgstr ""
 
-#: scripts/play_map.gd:380
+#: scripts/play_map.gd:388
 #, c-format
 msgid "A trip costs %s; you have %s."
 msgstr ""
 
-#: scripts/play_map.gd:382
+#: scripts/play_map.gd:390
 msgid "Short on pearls? The Forway embassy lends."
+msgstr ""
+
+#: scripts/roundie_screen.gd:44
+msgid "White Roundie"
+msgstr ""
+
+#: scripts/roundie_screen.gd:58
+msgid "Rub its belly"
+msgstr ""
+
+#: scripts/roundie_screen.gd:110
+msgid "Rrrrmmmm..."
+msgstr ""
+
+#: scripts/roundie_screen.gd:132
+msgid "The shore is empty. White Roundies come up from Whiteland in winter."
+msgstr ""
+
+#: scripts/roundie_screen.gd:135
+msgid "A White Roundie hauled itself onto the shore, all the way from Whiteland. It can't speak Vraki, but it eyes your backpack and points its snout at the sea."
+msgstr ""
+
+#: scripts/roundie_screen.gd:137
+msgid "It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."
+msgstr ""
+
+#: scripts/roundie_screen.gd:139
+#, c-format
+msgid "It will eat %d more fish today. The better the fish, the likelier it pays you back."
+msgid_plural "It will eat %d more fish today. The better the fish, the likelier it pays you back."
+msgstr[0] ""
+msgstr[1] ""
+
+#: scripts/roundie_screen.gd:163
+#, c-format
+msgid "Give: %s"
+msgstr ""
+
+#: scripts/roundie_screen.gd:170
+msgid "Your backpack is empty. Go fishing and come back with something for it."
+msgstr ""
+
+#: scripts/roundie_screen.gd:171
+msgid "Tap it to rub its belly."
+msgstr ""
+
+#: scripts/roundie_screen.gd:185
+#, c-format
+msgid "It gulps the fish down, then nudges something across the sand to you: %s!"
+msgstr ""
+
+#: scripts/roundie_screen.gd:188
+msgid "It gulps the fish down and rumbles happily."
 msgstr ""
 
 #: scripts/shark_screen.gd:45
@@ -1325,6 +1394,15 @@ msgstr[1] ""
 
 #: scripts/sinoi_screen.gd:91
 msgid "Fish sense"
+msgstr ""
+
+#: scripts/sinoi_screen.gd:96
+msgid "Gifts from the White Roundies. Any market buys them."
+msgstr ""
+
+#: scripts/sinoi_screen.gd:100
+#, c-format
+msgid "%s ×%d: %s"
 msgstr ""
 
 #: scripts/skills.gd:170
@@ -2225,6 +2303,46 @@ msgstr ""
 msgid "Snow"
 msgstr ""
 
+#. data/roundies.json: cocona_shell.name
+msgid "Cocona shell"
+msgstr ""
+
+#. data/roundies.json: cocona_shell.about
+msgid "Drinks in the cities come in these; when you're done, you let it float away downstream."
+msgstr ""
+
+#. data/roundies.json: steen_stick.name
+msgid "Steen stick"
+msgstr ""
+
+#. data/roundies.json: steen_stick.about
+msgid "Sanbi folk chew the stems to pass the time. This one is barely chewed."
+msgstr ""
+
+#. data/roundies.json: winga_feather.name
+msgid "Winga feather"
+msgstr ""
+
+#. data/roundies.json: winga_feather.about
+msgid "From a Winga, the birds that carry Forway's mail."
+msgstr ""
+
+#. data/roundies.json: roundie_hair.name
+msgid "White Roundie hair strand"
+msgstr ""
+
+#. data/roundies.json: roundie_hair.about
+msgid "From its own neck. Nari Gel is made with these."
+msgstr ""
+
+#. data/roundies.json: old_sigil.name
+msgid "Old sigil"
+msgstr ""
+
+#. data/roundies.json: old_sigil.about
+msgid "Its logograms say it was made before 987 A.G. Some people collect these."
+msgstr ""
+
 #. data/achievements.json: first_bite.name
 msgid "First Bite"
 msgstr ""
@@ -2423,6 +2541,22 @@ msgstr ""
 
 #. data/achievements.json: a_month_out.about
 msgid "Reach day 30."
+msgstr ""
+
+#. data/achievements.json: roundie_friend.name
+msgid "Roundie Friend"
+msgstr ""
+
+#. data/achievements.json: roundie_friend.about
+msgid "Give a White Roundie a fish."
+msgstr ""
+
+#. data/achievements.json: trinket_collector.name
+msgid "Trinket Collector"
+msgstr ""
+
+#. data/achievements.json: trinket_collector.about
+msgid "Get every kind of trinket from the White Roundies."
 msgstr ""
 
 #. data/credits.json: support_text

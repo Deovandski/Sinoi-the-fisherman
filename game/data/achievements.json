@@ -25,6 +25,8 @@
 		{"id": "royal_treatment", "name": "Royal Treatment", "about": "Stay at a sapphire inn.", "stat": "sapphire_inn", "goal": 1, "points": 40, "play_games_id": ""},
 		{"id": "under_the_stars", "name": "Under the Stars", "about": "Sleep outside.", "stat": "slept_outside", "goal": 1, "points": 10, "play_games_id": ""},
 		{"id": "first_week", "name": "First Week", "about": "Reach day 7.", "stat": "day", "goal": 7, "points": 15, "play_games_id": ""},
-		{"id": "a_month_out", "name": "A Month Out", "about": "Reach day 30.", "stat": "day", "goal": 30, "points": 40, "play_games_id": ""}
+		{"id": "a_month_out", "name": "A Month Out", "about": "Reach day 30.", "stat": "day", "goal": 30, "points": 40, "play_games_id": ""},
+		{"id": "roundie_friend", "name": "Roundie Friend", "about": "Give a White Roundie a fish.", "stat": "roundie_fed", "goal": 1, "points": 15, "play_games_id": ""},
+		{"id": "trinket_collector", "name": "Trinket Collector", "about": "Get every kind of trinket from the White Roundies.", "stat": "trinkets", "goal": "all", "points": 50, "play_games_id": ""}
 	]
 }
