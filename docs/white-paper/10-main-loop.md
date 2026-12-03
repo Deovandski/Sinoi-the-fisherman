@@ -209,7 +209,7 @@ Deovandski (2026-12-03): the game takes place in **1015 A.G.**, starting on **Ad
 - `play.day` 1 is the start, and each night moves it on. Day 47 is Adrian 85th, and day 48 is Asa 1st, 1016 A.G.
 - The map's top bar shows the date ("Adrian 39"), and the market writes it the lore's way ("Adrian 39th, 1015 A.G.").
 - **Forrday is the rest day: embassies are closed to the public** (lore). The map's embassy button and the embassy screen say so, and it opens again the next day.
-- The months keep their season names, but the game has no seasons (CLAUDE.md), so nothing changes with them.
+- The months are the seasons (issue #154): Asa spring, Paulin summer, Moacir fall, Adrian winter. See "Seasons" below.
 - **Ages in 1015 A.G.:** Itanema (born 1012 A.G. Asa 24th) is 3, and Sinoi (born 965 A.G. Asa 12th) is 50. So the loan sharks take her rather than kill her (Deovandski, #152; see Loan sharks).
 - Data: `game/data/calendar.json`. Rules: `game/scripts/map/vraki_date.gd`. Tests: `test_calendar.gd`.
 
@@ -221,6 +221,16 @@ Deovandski (2026-12-03): the game takes place in **1015 A.G.**, starting on **Ad
 - Tap a day for its date, weather and every fish caught (fish, quality, size, and "(night)").
 - Trip catches now record the game `day`, `place` and `night` (save v22). Fish-test catches and catches from older saves have no day, so they stay off the calendar.
 - Code: `calendar_screen.gd`, `ui/calendar_day.gd` (a day), `ui/calendar_day_panel.gd` (a day, opened), `map/day_log.gd` (catches by day). Tests: `test_calendar.gd`, `back_nav`.
+
+### Seasons (built, #154)
+
+Deovandski (2026-12-03): "Because we are [now] implementing the calendar, we will have to activate seasons." The Vraki months are the seasons: Asa spring, Paulin summer, Moacir fall, Adrian winter. The game starts in winter (Adrian 39th).
+
+- **The world map stays the same all year.** A season badge (icon and name) sits at its top left, and pressing it opens the calendar.
+- **The fishing backgrounds follow the season.** Every spot has spring, summer, fall and winter versions. The placeholders are recolours of summer: blossom in spring, oranges and rusts in fall (the pines stay green), and bare greys with snow on every top edge and greyer water in winter. Warm Endlessfog gets no snow.
+- **Debug › Assets** has a season toggle and a day / night toggle at the top; every preview below follows them. It starts on the game's own season. Night is the game's night tint until night art exists (#48). Debug › Sounds shows everything, as before.
+- Seasons don't change which fish bite or the weather yet.
+- Code: `Seasons` (`scripts/map/seasons.gd`), `FishingScene.season`. Art: `bg_<spot>_<season>_<layer>` (`tools/mock_art.py`, `season_layers()`).
 
 ## Weather (built, #145)
 
@@ -240,7 +250,7 @@ Deovandski (2026-12-03): weather changes fishing; some fish are easier, some har
 
 - "Harder" adds to every fight's difficulty, the same way night does. If the weather keeps every fish of that water away, the trip falls back to the usual fish.
 - **Where it shows:** the map's top bar has today's weather icon for where Sinoi is; a place's pop-up says "Storm today. Harder fights. More Sanbi, Hash fish. No Magatum, Karkoi."; the trip's title names it, and the scene shows it (rain streaks, a darker storm with the odd lightning flash, drifting fog, a grey cloudy tint), stopping above the fight box.
-- The game has no seasons, so the weather doesn't follow the months.
+- The weather doesn't follow the seasons yet (whether it should, with snow in winter, is Deovandski's call).
 - Data: `game/data/weather.json`. Rules: `game/scripts/map/weather.gd`. Drawing: `game/scripts/ui/weather_overlay.gd`. Tests: `test_weather.gd`.
 
 ### Sensing the weather ahead (built, #147)

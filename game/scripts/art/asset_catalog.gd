@@ -9,8 +9,9 @@ extends RefCounted
 ## What an item is, from the files the illustrator brief asks for:
 ## - "sheet": an Aseprite sheet (name.json with frames + name.png). Its
 ##   variants are its tags (idle, cast, reel...).
-## - "spot": a background (bg_x.json listing its layers + bg_x_<layer>.png).
-##   Variants: the whole scene, then each layer.
+## - "spot": a background (bg_x.json listing its layers + bg_x_<layer>.png,
+##   and its seasons' bg_x_<season>_<layer>.png, issue #154). Variants: the
+##   whole scene, then each layer; AssetPreview.season picks the season.
 ## - "boat": a boat (boat_x.json with a stand point + _back and _front PNGs).
 ##   Variants: the boat, then each layer.
 ## - "images": still PNGs; ones sharing a name but the last part (fish_karkoi_
@@ -111,6 +112,10 @@ static func _scan(dir: String, category: String, out: Array[Dictionary]) -> void
 				if pngs.has("%s_%s" % [stem, layer]):
 					layers.append(str(layer))
 					used["%s_%s" % [stem, layer]] = true
+			# The seasons' versions of the layers (issue #154) belong to the spot too.
+			for season in data.get("seasons", []):
+				for layer in data.layers:
+					used["%s_%s_%s" % [stem, season, layer]] = true
 			var variants: Array[String] = ["scene"]
 			variants.append_array(layers)
 			out.append({"category": category, "kind": "spot", "name": _pretty(stem), "path": dir + "/" + stem, "variants": variants, "layers": layers, "data": data})

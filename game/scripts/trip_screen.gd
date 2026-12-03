@@ -62,12 +62,13 @@ func _ready() -> void:
 	_sky.kind = _weather()
 	_sky.offset_top = STAGE_TOP
 	_sky.bottom_from = func() -> float: return _stage.meter_top() - 2.0
+	_scene.season = Seasons.now(_save)   # the backgrounds follow the seasons (issue #154)
 	_scene.set_spot(str(_trip.get("spot", "")))
 	_scene.title = _water_name()
 	Sound.music("fishing_night" if _night else "fishing_day")
 	if _night:
 		# Until the night art exists (issue #48), the scene is tinted.
-		_scene.modulate = Color(0.5, 0.56, 0.86)
+		_scene.modulate = FishingScene.NIGHT_TINT
 
 	var top := HBoxContainer.new()
 	top.set_anchors_preset(Control.PRESET_TOP_WIDE)

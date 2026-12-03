@@ -1018,6 +1018,89 @@ def bg_endlessfog():
     return L, water, {"stand_x": 44, "vantage": "boat"}
 
 
+# --- Seasons (issue #154) ------------------------------------------------------------------------
+# The Vraki months are the seasons (Asa spring, Paulin summer, Moacir fall,
+# Adrian winter). Every spot above is drawn in summer; the other three are
+# placeholder recolours of it: spring greens with blossom, fall's oranges
+# and rusts (the pines stay green), winter's bare greys with snow on every
+# top edge and a greyer sky and water. Spots in MILD_WINTER (warm places)
+# get no snow. The files are bg_<spot>_<season>_<layer>.png and
+# bg_<spot>_<season>_water; summer is the plain bg_<spot>_<layer>.
+
+SEASONS = ["spring", "fall", "winter"]
+MILD_WINTER = {"endlessfog"}
+SEASON_MAP = {
+    "spring": {"green_dk": "green", "teal_dk": "pine"},
+    "fall": {"green": "orange", "green_dk": "rust", "teal_dk": "wood_dk"},
+    "winter": {"green": "grey_lt", "green_dk": "grey", "teal_dk": "grey_dk", "tan": "sand",
+               "blue": "grey", "cyan": "grey_lt", "pink_lt": "grey_lt", "yellow": "sand", "orange": "sand", "pink": "grey"},
+}
+WINTER_WATER = {"blue": "grey_dk", "blue_dk": "navy", "teal_dk": "navy", "cyan": "grey_lt"}
+MILD_MAP = {"green": "green_dk", "green_dk": "pine"}
+
+
+def recolour(img, mapping):
+    out = img.copy()
+    back = {RGB[k][:3]: RGB[v] for k, v in mapping.items()}
+    px = out.load()
+    for y in range(out.height):
+        for x in range(out.width):
+            c = px[x, y]
+            if c[3] and c[:3] in back:
+                px[x, y] = back[c[:3]]
+    return out
+
+
+def sprinkle(img, colors, among, every, seed):
+    """Dots of `colors` on some of the pixels coloured `among` (blossom, leaves)."""
+    rng = random.Random(seed)
+    want = {RGB[k][:3] for k in among}
+    px = img.load()
+    for y in range(img.height):
+        for x in range(img.width):
+            c = px[x, y]
+            if c[3] and c[:3] in want and rng.random() < every:
+                px[x, y] = RGB[rng.choice(colors)]
+    return img
+
+
+def snow(img, depth=2):
+    """White on every top edge: each opaque pixel with nothing above it."""
+    out = img.copy()
+    px = img.load()
+    po = out.load()
+    for x in range(img.width):
+        for y in range(img.height):
+            if px[x, y][3] and (y == 0 or not px[x, y - 1][3]):
+                for d in range(depth):
+                    if y + d < img.height and px[x, y + d][3] and (d == 0 or (x + y) % 2 == 0):
+                        po[x, y + d] = RGB["white"]
+    return out
+
+
+def season_layers(name, L, water, season):
+    seed = sum(map(ord, name)) + len(season)
+    if season == "winter" and name in MILD_WINTER:
+        layers = {k: recolour(v, MILD_MAP) for k, v in L.items()}
+        sky = recolour(L["sky"], {"grey_lt": "grey"})
+        layers["sky"] = sky
+        return layers, water
+    mapping = SEASON_MAP[season]
+    layers = {}
+    for k, v in L.items():
+        img = recolour(v, mapping)
+        if season == "spring" and k in ("far", "near", "fg"):
+            sprinkle(img, ["pink_lt", "pink", "white"], ["green", "pine"], 0.07, seed)
+        if season == "fall" and k in ("far", "near", "fg"):
+            sprinkle(img, ["gold", "red_dk"], ["orange", "rust"], 0.08, seed)
+        if season == "winter" and k in ("far", "near", "fg"):
+            img = snow(img, 2 if k == "far" else 1)
+        layers[k] = img
+    if season == "winter":
+        water = [recolour(f, WINTER_WATER) for f in water]
+    return layers, water
+
+
 def build_spots():
     built = {}
     for name, (fn, about, vantage) in SPOTS.items():
@@ -1026,11 +1109,17 @@ def build_spots():
         for layer, img in L.items():
             save(img, os.path.join(folder, "bg_%s_%s.png" % (name, layer)))
         write_sheet(os.path.join(folder, "bg_%s_water.png" % name), [("loop", water, [166] * len(water))])
+        for season in SEASONS:
+            SL, SW = season_layers(name, L, water, season)
+            for layer, img in SL.items():
+                save(img, os.path.join(folder, "bg_%s_%s_%s.png" % (name, season, layer)))
+            write_sheet(os.path.join(folder, "bg_%s_%s_water.png" % (name, season)), [("loop", SW, [166] * len(SW))])
         with open(os.path.join(folder, "bg_%s.json" % name), "w") as fh:
             json.dump({"about": about, "vantage": vantage, "size": {"w": W, "h": H}, "horizon": HORIZON,
                        "stand_y": STAND, "stand_x": info["stand_x"],
                        "layers": ["sky", "clouds", "far", "water", "near", "fg"],
-                       "notes": "Sinoi stands at (stand_x, stand_y), between 'near' and 'fg'. Clouds (and fog) drift in code. The water layer is a 4-frame loop."},
+                       "seasons": ["summer"] + SEASONS,
+                       "notes": "Sinoi stands at (stand_x, stand_y), between 'near' and 'fg'. Clouds (and fog) drift in code. The water layer is a 4-frame loop. Summer is the plain bg_<spot>_<layer>; the other seasons are bg_<spot>_<season>_<layer> (and _<season>_water), and a missing one falls back to summer's (issue #154)."},
                       fh, indent=1)
             fh.write("\n")
         built[name] = (L, water, info, vantage)

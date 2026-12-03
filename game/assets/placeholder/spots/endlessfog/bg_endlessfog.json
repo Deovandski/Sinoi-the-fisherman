@@ -16,5 +16,11 @@
   "near",
   "fg"
  ],
- "notes": "Sinoi stands at (stand_x, stand_y), between 'near' and 'fg'. Clouds (and fog) drift in code. The water layer is a 4-frame loop."
+ "seasons": [
+  "summer",
+  "spring",
+  "fall",
+  "winter"
+ ],
+ "notes": "Sinoi stands at (stand_x, stand_y), between 'near' and 'fg'. Clouds (and fog) drift in code. The water layer is a 4-frame loop. Summer is the plain bg_<spot>_<layer>; the other seasons are bg_<spot>_<season>_<layer> (and _<season>_water), and a missing one falls back to summer's (issue #154)."
 }

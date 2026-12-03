@@ -66,7 +66,7 @@ Sinoi is only 32 pixels tall on a 400-pixel-tall screen, so every detail has to 
 
 ## Checking art in the game
 
-**Home › Debug › Assets** shows every picture in `game/assets/placeholder/` (and `game/assets/final/` when it exists), one category per folder: Characters, Fish, Tackle, Boats, Effects, Backgrounds, Map. Tap a tile to preview it; tap the preview (or ‹ ›) to step through its animations (Aseprite tags), a background's layers, a boat's layers or a fish's sizes. A new folder becomes a new category by itself, so art dropped in with the names and formats below shows up with no code change. Sheets meant to be drawn over another with the same tags (`sinoi_rod` over `sinoi`) are previewed together.
+**Home › Debug › Assets** has season and day / night toggles at the top that change every preview below (night is the game's tint until night art exists), and shows every picture in `game/assets/placeholder/` (and `game/assets/final/` when it exists), one category per folder: Characters, Fish, Tackle, Boats, Effects, Backgrounds, Map. Tap a tile to preview it; tap the preview (or ‹ ›) to step through its animations (Aseprite tags), a background's layers, a boat's layers or a fish's sizes. A new folder becomes a new category by itself, so art dropped in with the names and formats below shows up with no code change. Sheets meant to be drawn over another with the same tags (`sinoi_rod` over `sinoi`) are previewed together.
 
 ## Where each piece stands: the status lights
 
@@ -165,14 +165,14 @@ Deliver every asset twice: the `.aseprite` source and an exported PNG sprite she
 - **PNG, RGBA, 1x.** Never upscale before export: Godot does the scaling.
 - **Sprite sheets:** File > Export Sprite Sheet, **by rows** (one row per tag), equal frame sizes, no trimming, plus **JSON (Array)** data with tag names and frame timings.
 - **Tilesets:** one PNG on a strict 16 x 16 grid, no gaps. Water edges need corner and edge pieces; the exact set is agreed later.
-- **Backgrounds:** one PNG per layer, all 180 x 400 and aligned.
+- **Backgrounds:** one PNG per layer, all 180 x 400 and aligned. Every spot comes in **four seasons** (issue #154; the Vraki months: Asa spring, Paulin summer, Moacir fall, Adrian winter): summer is the plain set, and the others add the season to the name. A layer that doesn't change with the season can be left out: the game uses summer's. The mocks are recolours (blossom, autumn leaves, snow on every top edge); warm places like Endlessfog get no snow.
 - **Transparency:** fully transparent or fully opaque pixels only.
 
 **Naming:** `what_name_detail`, lowercase, underscores, no spaces.
 
 - `sinoi.aseprite` → `sinoi.png` + `sinoi.json`
 - `fish_sanbi_icon16.png`, `fish_sanbi_big32.png`, `fish_sanbi_marker12.png`
-- `bg_sanbi_docks_sky.png`, `bg_sanbi_docks_water.png`
+- `bg_sanbi_docks_sky.png`, `bg_sanbi_docks_water.png` (summer); `bg_sanbi_docks_winter_sky.png`, `bg_sanbi_docks_winter_water.png` (winter; also `_spring_` and `_fall_`)
 - `tiles_water.png`, `ui_panel.png`, `fightbox_pad.png`, `fightbox_target24.png`
 
 **Folders in the repository**

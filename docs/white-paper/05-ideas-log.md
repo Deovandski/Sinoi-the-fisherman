@@ -7,7 +7,7 @@ Status: **Kept** (in the design), **Cut** (rejected), **Testing** (prototype exi
 | Date | Idea | From | Status | Why | Where |
 | --- | --- | --- | --- | --- | --- |
 | 2026-11-07 | Base the fishing on Stardew Valley's minigame, taken further | Deo | Kept | The loop centres on the catch, and some fish are truly hard to land | [02](02-design-direction.md) |
-| 2026-11-07 | Seasons | Brief | Cut | "For the sake of not going too crazy": scope | [README](README.md) |
+| 2026-11-07 | Seasons | Brief | Cut, then brought back on 2026-12-03 (#154) | "For the sake of not going too crazy": scope. Back with the Vraki calendar | [README](README.md) |
 | 2026-11-07 | Day/night cycle | Brief | Replaced | Same reason as seasons: scope. Brought back by Deo on 2026-12-02 (night brings harder fish) | [README](README.md) |
 | 2026-11-07 | Idle progress, offline earnings, energy timers | Brief | Cut | Active play is the core pillar: short sessions with full attention | [02](02-design-direction.md) |
 | 2026-11-07 | Ads and in-app purchases | Brief | Cut | Free game; only a credits banner pointing to the eBooks and the World Lore | [README](README.md) |
@@ -277,3 +277,6 @@ Status: **Kept** (in the design), **Cut** (rejected), **Testing** (prototype exi
 | 2026-12-03 | The sharks take Itanema instead of killing her: a Winga mail, a cutscene, then 10 days to pay every shark or game over | Deo (#152) | Done | Deo: "The threat of having the 3 year old child alive and kidnapped until Sinoi pays is stronger than just killing her. Also adds more pressure on the player." | [10 main loop](10-main-loop.md) |
 | 2026-12-03 | A Forway embassy lends the ransom Sinoi is short, if he has no Forway loan yet | Deo (#152) | Done | Deo: "Sinoi can take a Forway loan to pay the loan shark if he has no Forway loan yet"; the exact amount, so he can always pay *(inferred)* | [10 main loop](10-main-loop.md) |
 | 2026-12-03 | Kidnapping options weighed: a non-canon bad ending; take her until paid; come for Sinoi himself | Claude (#144) | Option 2 chosen | Deo picked the one with the most pressure | [10 main loop](10-main-loop.md) |
+| 2026-12-03 | Seasons are back: the Vraki months are the seasons, and the fishing backgrounds change with them; the world map stays the same, with a season badge that opens the calendar | Deo (#154) | Done | Deo: "Because we are [now] implementing the calendar, we will have to activate seasons" | [10 main loop](10-main-loop.md) |
+| 2026-12-03 | Debug › Assets: season and day / night toggles that change every preview | Deo (#154) | Done | To test all the new backgrounds *(inferred)* | [10 main loop](10-main-loop.md) |
+| 2026-12-03 | Seasons changing which fish bite, and the weather (snow in winter) | Claude (#154) | Open | **Why: ask Deo** (asked 2026-12-03) | [10 main loop](10-main-loop.md) |
