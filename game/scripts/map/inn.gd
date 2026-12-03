@@ -5,8 +5,8 @@ extends RefCounted
 ## inn: the pearl, amethyst, aquamarine or sapphire inn (the ball scale), each
 ## a bed and a meal. Better inns wake him with more energy (even above full)
 ## and give a buff for his next trips: more XP per fish, a sense for more
-## fish, better prices. The buff lasts until his energy runs out; then he has
-## to sleep again. If he can't pay, he can sleep outside for a little energy.
+## fish, better prices. The buff lasts until he sleeps again (issue #132),
+## wherever that is: the next bed's buff, or none, replaces it. If he can't pay, he can sleep outside for a little energy.
 ## Rules work on the save dictionary (save.play.buff: the tier id, or "").
 ##
 ##   Inn.options(save)          # what he can do tonight where he is
@@ -126,7 +126,7 @@ static func market_bonus(save: Dictionary) -> float:
 	return float(buff(save).get("market", 0.0))
 
 
-## The buff ends when his energy runs out (Trip.spend_energy).
+## Ends the buff (the next night does this through stay()).
 static func clear_buff(save: Dictionary) -> void:
 	save.play.buff = ""
 

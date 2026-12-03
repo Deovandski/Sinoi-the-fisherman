@@ -140,9 +140,9 @@ The numbers (amounts, 10 days, gel price and nights, the danger weights, the rol
 
 ## Inns (built, #126)
 
-Deovandski (2026-12-03): Sinoi sleeps at his house in Sanbi for free and wakes with full energy. Anywhere else he takes an inn, by quality (sleep and food), which restores different amounts of energy and can give buffs for his next trips, lasting until his energy runs out and he has to sleep again. The inns follow the ball scale; Deovandski asked Claude to propose the costs from the game's other numbers.
+Deovandski (2026-12-03): Sinoi sleeps at his house in Sanbi for free and wakes with full energy. Anywhere else he takes an inn, by quality (sleep and food), which restores different amounts of energy and can give buffs for his next trips, lasting until his energy runs out and he has to sleep again. Deovandski (2026-12-03, #132): the buff lasts until Sinoi rests again. The inns follow the ball scale; Deovandski asked Claude to propose the costs from the game's other numbers.
 
-| Inn | Price | Wakes with | Buff (until his energy runs out) |
+| Inn | Price | Wakes with | Buff (until he sleeps again) |
 | --- | --- | --- | --- |
 | Home (Sanbi only) | free | full | none |
 | Sleep outside | free | 30% of full (never less than he had) | none |

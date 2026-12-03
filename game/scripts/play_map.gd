@@ -180,7 +180,7 @@ func _build_here(place: Dictionary) -> void:
 	_box.add_child(bed)
 	var buff := Inn.buff_name(SaveManager.data)
 	if buff != "":
-		_box.add_child(_small(tr("%s: %s, until his energy runs out.") % [tr(buff), Inn.describe_buff(Inn.buff(SaveManager.data))] if Inn.describe_buff(Inn.buff(SaveManager.data)) != "" else tr("%s, until his energy runs out.") % tr(buff)))
+		_box.add_child(_small(tr("%s: %s, until he sleeps again.") % [tr(buff), Inn.describe_buff(Inn.buff(SaveManager.data))] if Inn.describe_buff(Inn.buff(SaveManager.data)) != "" else tr("%s, until he sleeps again.") % tr(buff)))
 	var fishing := Travel.fishing(_selected)
 	if fishing.is_empty():
 		_box.add_child(_small(tr("Nothing to fish here yet.")))

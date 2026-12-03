@@ -1,6 +1,6 @@
 extends SceneTree
-## Inns (issue #126): free at home, paid inns elsewhere, buffs until the
-## energy runs out.
+## Inns (issue #126): free at home, paid inns elsewhere, buffs until he
+## sleeps again (issue #132).
 
 const SaveManagerScript := preload("res://scripts/autoload/save_manager.gd")
 
@@ -47,12 +47,15 @@ func _init() -> void:
 	_check(Skills.xp_for(fish, save) == Skills.xp_for(fish) + 2, "the buff adds XP a fish")
 	_check(Skills.sensed(save).size() == mini(Skills.level(save, "sense") + 2, (Skills.config().skills.sense.order as Array).size()), "and fish sense")
 	_check(is_equal_approx(Skills.market_bonus(save), 1.0 + 0.1 + Skills.level(save, "barter") * 0.05), "and market prices")
-	# It lasts until the energy runs out.
-	while int(save.play.energy) > 1:
+	# It lasts until he sleeps again (issue #132), even with no energy left.
+	while int(save.play.energy) > 0:
 		Trip.spend_energy(save)
-	_check(Inn.buff_name(save) == "Pampered", "the buff lasts while there's energy")
-	Trip.spend_energy(save)
-	_check(Inn.buff_name(save) == "" and Inn.xp_bonus(save) == 0, "out of energy: the buff is gone")
+	_check(Inn.buff_name(save) == "Pampered" and Inn.xp_bonus(save) == 2, "out of energy: the buff stays, so the last fish and the market still get it")
+	Inn.stay(save, "pearl")
+	_check(Inn.buff_name(save) == "", "the next night (a bed without a buff) ends it")
+	Inn.stay(save, "aquamarine")
+	Inn.stay(save, Inn.ROUGH)
+	_check(Inn.buff_name(save) == "", "sleeping outside ends it too")
 	if _failures == 0:
 		print("All inn tests passed.")
 	quit(1 if _failures > 0 else 0)

@@ -136,9 +136,6 @@ static func active(save: Dictionary) -> bool:
 static func spend_energy(save: Dictionary) -> int:
 	var play: Dictionary = save.play
 	play.energy = maxi(int(play.get("energy", 0)) - 1, 0)
-	# An inn's buff lasts until his energy runs out (issue #126).
-	if int(play.energy) == 0:
-		Inn.clear_buff(save)
 	return int(play.energy)
 
 
