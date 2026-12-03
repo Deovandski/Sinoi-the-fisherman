@@ -177,39 +177,52 @@ msgstr ""
 msgid "Good"
 msgstr ""
 
-#: scripts/fight/modes/reel_spin.gd:32
-msgid "RUN!"
+#: scripts/fight/modes/reel_spin.gd:44
+msgid "CRANK IT!"
 msgstr ""
 
 #: scripts/fight/modes/reel_spin.gd:49
-msgid "SNAP!"
-msgstr ""
-
-#: scripts/fight/modes/reel_spin.gd:53
-msgid "Ease off!"
-msgstr ""
-
-#: scripts/fight/modes/reel_spin.gd:53
-msgid "Let it run..."
-msgstr ""
-
-#: scripts/fight/modes/reel_spin.gd:58
-msgid "Reeling"
-msgstr ""
-
-#: scripts/fight/modes/reel_spin.gd:63
-msgid "Onto the disc!"
-msgstr ""
-
-#: scripts/fight/modes/reel_spin.gd:65
-msgid "Spin clockwise"
-msgstr ""
-
-#: scripts/fight/modes/reel_spin.gd:65
-msgid "Other way!"
+msgid "RUN!"
 msgstr ""
 
 #: scripts/fight/modes/reel_spin.gd:69
+msgid "SNAP!"
+msgstr ""
+
+#: scripts/fight/modes/reel_spin.gd:75
+msgid "Cranking!"
+msgstr ""
+
+#: scripts/fight/modes/reel_spin.gd:79
+#: scripts/fight/modes/reel_spin.gd:93
+msgid "Onto the disc!"
+msgstr ""
+
+#: scripts/fight/modes/reel_spin.gd:79
+msgid "Faster!"
+msgstr ""
+
+#: scripts/fight/modes/reel_spin.gd:83
+msgid "Ease off!"
+msgstr ""
+
+#: scripts/fight/modes/reel_spin.gd:83
+msgid "Let it run..."
+msgstr ""
+
+#: scripts/fight/modes/reel_spin.gd:88
+msgid "Reeling"
+msgstr ""
+
+#: scripts/fight/modes/reel_spin.gd:95
+msgid "Spin clockwise"
+msgstr ""
+
+#: scripts/fight/modes/reel_spin.gd:95
+msgid "Other way!"
+msgstr ""
+
+#: scripts/fight/modes/reel_spin.gd:99
 msgid "Too fast!"
 msgstr ""
 
@@ -693,7 +706,7 @@ msgid "Reel Spin"
 msgstr ""
 
 #. data/fight_modes.json: reel_spin.hint
-msgid "Slide your finger clockwise around the disc to reel. When the fish runs, ease off or the line snaps."
+msgid "Slide your finger clockwise around the disc to reel. When the fish runs, ease off or the line snaps. When it swims at you, crank fast!"
 msgstr ""
 
 #. data/fight_modes.json: beat_notes.name

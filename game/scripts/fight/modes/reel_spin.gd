@@ -7,10 +7,16 @@ extends FightMode
 ## too slow and the fish pulls line back, too fast and tension builds.
 ## Now and then the fish makes a run: ease off (nearly stop) until it
 ## tires, or the tension snaps the line and costs a big chunk of meter.
+## Other times it turns and swims at the boat ("Crank it!"): the line goes
+## slack, so spin fast to take it up. Fast spinning reels in quicker then
+## and can't snap the line; too slow and the fish gains on the slack.
 
 var spin := 0.0          # smoothed turns per second, clockwise positive
 var tension := 0.0       # 0..1, snaps at 1
 var running := false
+var cranking := false     # the fish swims at the boat: spin fast
+var _phase_start := 0.0
+var _arrows := 0.0       # where the clockwise arrows are; they hurry while cranking
 var phase_end := 0.0
 var angle := -PI / 2.0   # handle angle
 var on_disc := false     # the finger is on the disc's track
@@ -25,20 +31,34 @@ func _start() -> void:
 
 
 func _step(delta: float, fingers: Dictionary) -> float:
+	_arrows += delta * (2.5 if cranking else 0.5)
 	if time >= phase_end:
-		running = not running
-		if running:
+		_phase_start = time
+		if running or cranking:
+			running = false
+			cranking = false
+			phase_end = time + rng.randf_range(num("reel_min", 3.0), num("reel_max", 5.0))
+		elif rng.randf() < num("crank_chance", 0.4):
+			cranking = true
+			phase_end = time + rng.randf_range(num("crank_min", 1.5), num("crank_max_time", 2.0))
+			pop(center(), tr("CRANK IT!"), GOLD)
+			sfx("tock")
+		else:
+			running = true
 			phase_end = time + rng.randf_range(num("run_min", 1.5), num("run_max_time", 2.5))
 			pop(center(), tr("RUN!"), RED)
 			sfx("tock")
-		else:
-			phase_end = time + rng.randf_range(num("reel_min", 3.0), num("reel_max", 5.0))
 	_read_spin(delta, fingers)
 	var change := 0.0
 	var low := num("band_low", 0.8)
 	var high := num("band_high", 2.2)
 	var limit := num("run_max", 0.35) if running else high
-	if spin > limit:
+	# A run gives a moment to let go before the tension climbs: the spin
+	# reading needs about a third of a second to drop, and so do people.
+	var grace := running and time - _phase_start < num("run_grace", 0.5)
+	if cranking:
+		limit = INF
+	if spin > limit and not grace:
 		tension += num("tension_up", 1.2) * delta * (2.0 if running else 1.0)
 	else:
 		tension -= num("tension_down", 0.6) * delta
@@ -49,7 +69,17 @@ func _step(delta: float, fingers: Dictionary) -> float:
 		pop(center(), tr("SNAP!"), RED)
 		sfx("miss")
 		return -num("snap", 0.25)
-	if running:
+	if cranking:
+		var fast := num("crank_low", 2.0)
+		if spin >= fast:
+			cue = tr("Cranking!")
+			judge(1.0, delta)
+			change += num("fill", 0.09) * num("crank_fill", 1.5) * delta
+		else:
+			cue = tr("Onto the disc!") if not on_disc and not fingers.is_empty() else tr("Faster!")
+			judge(clampf(spin / fast, 0.0, 1.0) * 0.5, delta)
+			change -= num("drain", 0.04) * delta
+	elif running:
 		cue = tr("Ease off!") if spin > limit else tr("Let it run...")
 		judge(1.0 if spin <= limit else 0.0, delta)
 		change += num("drain", 0.04) * 0.25 * delta if spin <= limit else 0.0
@@ -133,7 +163,7 @@ func _draw_pad(canvas: CanvasItem, shadow: bool) -> void:
 	for k in 4:
 		var a := angle + k * TAU / 4.0
 		canvas.draw_line(c + Vector2.from_angle(a) * (inner + 3.0), c + Vector2.from_angle(a) * (outer - 3.0), Color(1, 1, 1, 0.05), 1.0)
-	ring(canvas, c, outer, GREEN if on_disc else BLUE, 2.0)
+	ring(canvas, c, outer, (GOLD if cranking else GREEN) if on_disc else BLUE, 2.0)
 	canvas.draw_circle(c, inner, Color(0.07, 0.54, 0.7, 0.55))
 	ring(canvas, c, inner, Color(1, 1, 1, 0.25))
 	var knob := c + Vector2.from_angle(angle) * (outer - 6.0)
@@ -141,17 +171,22 @@ func _draw_pad(canvas: CanvasItem, shadow: bool) -> void:
 	canvas.draw_circle(knob, 4.0, GOLD)
 	# Clockwise arrows just outside the rim.
 	for k in 3:
-		var a := -PI / 2.0 + k * TAU / 3.0 + time * 0.5
+		var a := -PI / 2.0 + k * TAU / 3.0 + _arrows
 		var tip := c + Vector2.from_angle(a) * (outer + 4.0)
 		var back := c + Vector2.from_angle(a - 0.18) * (outer + 4.0)
-		canvas.draw_line(back, tip, Color(1, 1, 1, 0.4), 1.0)
+		canvas.draw_line(back, tip, Color(GOLD, 0.8) if cranking else Color(1, 1, 1, 0.4), 1.0)
 	# Speed meter (left) with the target band, tension meter (right).
 	var top := 3.0
 	var meter := Rect2(4, 8, 4, side - 16)
 	canvas.draw_rect(meter, Color(1, 1, 1, 0.12))
 	var low := 0.0 if running else num("band_low", 0.8)
 	var high := num("run_max", 0.35) if running else num("band_high", 2.2)
-	canvas.draw_rect(Rect2(meter.position.x, meter.end.y - meter.size.y * high / top, meter.size.x, meter.size.y * (high - low) / top), Color(0.02, 0.84, 0.63, 0.5))
+	var band := Color(0.02, 0.84, 0.63, 0.5)
+	if cranking:
+		low = num("crank_low", 2.0)
+		high = top
+		band = Color(GOLD, 0.6)
+	canvas.draw_rect(Rect2(meter.position.x, meter.end.y - meter.size.y * high / top, meter.size.x, meter.size.y * (high - low) / top), band)
 	var y := meter.end.y - meter.size.y * clampf(spin / top, 0.0, 1.0)
 	canvas.draw_rect(Rect2(meter.position.x - 2, y - 1, meter.size.x + 4, 2), WHITE)
 	var t_meter := Rect2(side - 8, 8, 4, side - 16)

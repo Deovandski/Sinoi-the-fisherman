@@ -381,6 +381,37 @@ func _test_reel_spin() -> void:
 		a += TAU * 1.5 * DT
 		off_disc += outside.step(DT, {0: outside.center() + Vector2.from_angle(a) * (outside.outer_radius() + 10.0)})
 	_check(off_disc < 0.0 and not outside.on_disc, "reel spin: spinning off the disc doesn't reel")
+	# Crank it!: the fish swims at the boat. Fast spinning reels in quicker
+	# than the normal band and can't snap; slow spinning loses line.
+	var crank_opts := {"seed": 10, "reel_min": 0.0, "reel_max": 0.0, "crank_chance": 1.0, "crank_min": 100.0, "crank_max_time": 100.0}
+	var cranked := FightCatalog.create("reel_spin", SIDE, crank_opts, 1.0)
+	var crank_gain := 0.0
+	var crank_snapped := false
+	a = 0.0
+	for f in 240:
+		a += TAU * 4.0 * DT
+		var ch: float = cranked.step(DT, {0: cranked.center() + Vector2.from_angle(a) * 35.0})
+		crank_gain += ch
+		crank_snapped = crank_snapped or ch <= -0.15
+	_check(cranked.cranking and crank_gain > total and not crank_snapped, "reel spin: cranking fast reels in quicker than the band and never snaps")
+	var lazy := FightCatalog.create("reel_spin", SIDE, crank_opts, 1.0)
+	var lazy_total := 0.0
+	a = 0.0
+	for f in 240:
+		a += TAU * 1.2 * DT
+		lazy_total += lazy.step(DT, {0: lazy.center() + Vector2.from_angle(a) * 35.0})
+	_check(lazy_total < 0.0 and lazy.cue == tr("Faster!"), "reel spin: cranking too slowly loses line")
+	# A run at the hardest level: letting go the moment it starts doesn't snap.
+	for d in [0.0, 1.0]:
+		var calm := FightCatalog.create("reel_spin", SIDE, {"seed": 10, "reel_min": 1.0, "reel_max": 1.0, "crank_chance": 0.0}, d)
+		var calm_snapped := false
+		a = 0.0
+		for f in 240:
+			if not calm.running:
+				a += TAU * 1.4 * DT
+			if calm.step(DT, {0: calm.center() + Vector2.from_angle(a) * 35.0}) <= -0.15:
+				calm_snapped = true
+		_check(not calm_snapped, "reel spin: stopping as a run starts doesn't snap (difficulty %d)" % int(d * 10))
 
 
 func _test_difficulty() -> void:
