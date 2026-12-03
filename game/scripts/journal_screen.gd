@@ -81,6 +81,10 @@ func _card(fish: Dictionary, e: Dictionary, names: Array) -> Control:
 	panel.add_child(column)
 	var caught := int(e.get("caught", 0))
 	var region := str(fish.get("region", ""))
+	# Fish sense (issue #82): where and when it bites, once Sinoi has a sense for it.
+	var sense := ""
+	if Skills.sensed(SaveManager.data).has(str(fish.id)):
+		sense = tr("Fish sense: %s") % Skills.describe(fish)
 	var name := Label.new()
 	name.add_theme_font_size_override("font_size", 9)
 	column.add_child(name)
@@ -88,6 +92,8 @@ func _card(fish: Dictionary, e: Dictionary, names: Array) -> Control:
 		name.text = "???"
 		name.add_theme_color_override("font_color", Color("6fa3c0"))
 		column.add_child(_line(tr("Seen around %s. Not caught yet.") % tr(region) if region != "" else tr("Not caught yet."), Color("6fa3c0")))
+		if sense != "":
+			column.add_child(_line(sense, Color("63c74d"), true))
 		return panel
 	name.text = tr(str(fish.name))
 	name.add_theme_color_override("font_color", Color("ffd166"))
@@ -100,6 +106,8 @@ func _card(fish: Dictionary, e: Dictionary, names: Array) -> Control:
 	column.add_child(_line(tr("First caught: %s") % str(e.get("first_caught_at", "")).left(10)))
 	if region != "":
 		column.add_child(_line(tr("Region: %s") % tr(region)))
+	if sense != "":
+		column.add_child(_line(sense, Color("63c74d"), true))
 	var lore := str(fish.get("lore", ""))
 	if lore != "":
 		column.add_child(_line(tr(lore), Color("c9dbe4"), true))

@@ -59,6 +59,7 @@ func _init() -> void:
 	_check(v1.ok and int(other.data.pearls) == 5, "a version 1 save still loads what fits")
 	_check(str(other.data.location) == "Sanbi", "an older save starts at Sanbi")
 	_check(other.data.play.intro_seen == false, "an older save gets the play section")
+	_check(int(other.data.play.progress.level) == 1, "an older save starts at level 1")
 
 	_check(typeof(SaveManagerScript.new().default_data().playtest.get("backpack")) == TYPE_DICTIONARY, "the backpack test has a place in the save")
 	# Playtest results survive a round trip.

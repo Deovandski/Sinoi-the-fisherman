@@ -44,7 +44,7 @@ func _ready() -> void:
 	_scene.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_scene.scene_top = STAGE_TOP
 	_scene.switchable = false
-	_scene.energy_max = Trip.max_energy()
+	_scene.energy_max = Skills.max_energy(_save)
 	add_child(_scene)
 	_stage = FightStage.new()
 	_stage.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -76,6 +76,7 @@ func _ready() -> void:
 	_bag_button = UiParts.small_button("", _open_bag)
 	top.add_child(_bag_button)
 
+	_add_sense_badges()
 	_dialog = CatchDialog.new()
 	add_child(_dialog)
 	_dialog.chosen.connect(_on_dialog)
@@ -85,6 +86,39 @@ func _ready() -> void:
 	_pack.closed.connect(_after_pack)
 	_refresh()
 	_next_fish.call_deferred()
+
+
+## Fish sense (issue #82): what Sinoi senses can bite here, now, as badges
+## at the top right of the scene, like fish badges.
+func _add_sense_badges() -> void:
+	var sense := Skills.sense_at(_save, str(_trip.get("place", "")), str(_trip.get("kind", "")))
+	var fish: Array = sense["night" if _night else "day"]
+	if fish.is_empty():
+		return
+	var row := HBoxContainer.new()
+	row.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	row.offset_left = -4.0 - fish.size() * 14.0
+	row.offset_right = -3
+	row.offset_top = STAGE_TOP + 3
+	row.offset_bottom = STAGE_TOP + 17
+	row.add_theme_constant_override("separation", 2)
+	row.alignment = BoxContainer.ALIGNMENT_END
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for f in fish:
+		var badge := PanelContainer.new()
+		var style := StyleBoxFlat.new()
+		style.bg_color = Color(0.05, 0.1, 0.16, 0.8)
+		style.border_color = Color("63c74d")
+		style.set_border_width_all(1)
+		badge.add_theme_stylebox_override("panel", style)
+		badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var pic := TextureRect.new()
+		pic.texture = FishCatalog.art(str(f.id), 12)
+		pic.custom_minimum_size = Vector2(12, 12)
+		pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		badge.add_child(pic)
+		row.add_child(badge)
+	add_child(row)
 
 
 func _refresh() -> void:
@@ -165,6 +199,9 @@ func _on_caught() -> void:
 	var entry := {"fish": _catch.fish, "pearls": 0, "quality": _catch.quality, "size_cm": _catch.size_cm, "streak": _streak - 1, "caught_at": _catch.caught_at}
 	_save.catches.append(entry)
 	Journal.record(_save.journal, entry)
+	# XP: one a fish, double for a Hash fish (issue #82).
+	var xp := Skills.xp_for(fish)
+	var levels := Skills.add_xp(_save, xp)
 	SaveManager.save_local()
 	_stage.play_sound("catch")
 	Sound.play("fanfare")
@@ -172,8 +209,13 @@ func _on_caught() -> void:
 	_stage.held = true
 	_scene.locked = true
 	_scene.caught(FishCatalog.art(_catch.fish, 16))
-	_dialog.open(FishCatalog.art(_catch.fish, 32), tr("Caught %s!") % tr(fish.name), [
-		"%s, %.1f cm" % [tr(reward.quality_name), reward.size_cm],
+	var lines: Array = ["%s, %.1f cm" % [tr(reward.quality_name), reward.size_cm]]
+	if levels > 0:
+		lines.append(tr("+%d XP. Level up! Level %d") % [xp, int(Skills.progress(_save).level)])
+		Sound.play("coins")
+	else:
+		lines.append(tr("+%d XP") % xp)
+	_dialog.open(FishCatalog.art(_catch.fish, 32), tr("Caught %s!") % tr(fish.name), lines + [
 		Money.text(tr("Worth about %s"), [int(_catch.value)], 8, Color("c9dbe4")),
 	], [tr("Keep"), tr("Throw back")], _stage.position + _stage.box_rect().get_center())
 

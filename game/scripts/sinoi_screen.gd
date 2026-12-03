@@ -1,0 +1,122 @@
+extends Control
+## Sinoi (issue #82): his level, XP and skills. Each level gives a skill
+## point: Energy (+1 bar), Bartering (better market prices and loan rates)
+## or Fish sense (where and when one more fish bites). The Journal opens
+## from here too. Opened from the Play map's top bar.
+
+var _save: Dictionary
+var _box: VBoxContainer
+
+
+func _ready() -> void:
+	theme = UiTheme.build()
+	_save = get_node("/root/SaveManager").data
+	var bg := ColorRect.new()
+	bg.color = Color("0d1b2a")
+	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(bg)
+	var top := HBoxContainer.new()
+	top.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	top.offset_left = 2
+	top.offset_right = -2
+	top.offset_top = 2
+	top.offset_bottom = 15
+	top.add_theme_constant_override("separation", 6)
+	add_child(top)
+	top.add_child(UiParts.small_button(tr("< Map"), func(): get_tree().change_scene_to_file("res://scenes/play_map.tscn")))
+	var title := Label.new()
+	title.text = tr("Sinoi")
+	title.add_theme_font_size_override("font_size", 10)
+	title.add_theme_color_override("font_color", Color("f3e3b3"))
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top.add_child(title)
+	top.add_child(UiParts.small_button(tr("Journal"), func():
+		JournalBack.scene = "res://scenes/sinoi.tscn"
+		get_tree().change_scene_to_file("res://scenes/journal.tscn")))
+	var scroll := ScrollContainer.new()
+	scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
+	scroll.offset_left = 4
+	scroll.offset_right = -4
+	scroll.offset_top = 18
+	scroll.offset_bottom = -4
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	add_child(scroll)
+	_box = VBoxContainer.new()
+	_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_box.add_theme_constant_override("separation", 4)
+	scroll.add_child(_box)
+	_build()
+
+
+func _build() -> void:
+	for child in _box.get_children():
+		_box.remove_child(child)
+		child.queue_free()
+	var p := Skills.progress(_save)
+	var level := int(p.level)
+	var need := Skills.xp_to_next(level)
+	_box.add_child(_label(tr("Level %d") % level, 12, Color("ffd166")))
+	var bar := ProgressBar.new()
+	bar.max_value = need
+	bar.value = int(p.xp)
+	bar.show_percentage = false
+	bar.custom_minimum_size = Vector2(0, 6)
+	bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var back := StyleBoxFlat.new()
+	back.bg_color = Color("26324a")
+	var fill := StyleBoxFlat.new()
+	fill.bg_color = Color("feae34")
+	bar.add_theme_stylebox_override("background", back)
+	bar.add_theme_stylebox_override("fill", fill)
+	_box.add_child(bar)
+	_box.add_child(_label(tr("%d / %d XP to level %d. A fish is 1 XP, a Hash fish 2.") % [int(p.xp), need, level + 1], 7, Color("9fc3d6")))
+	var points := int(p.points)
+	_box.add_child(_label(tr_n("%d skill point to spend", "%d skill points to spend", points) % points, 8, Color("63c74d") if points > 0 else Color("5a6988")))
+	_skill("energy", tr("Energy"), tr("%d energy bars after a night's sleep (+1 a point).") % Skills.max_energy(_save))
+	_skill("barter", tr("Bartering"), tr("Markets pay %d%% more; loan rates %d%% lower (a point: +5%%, -1%%).") % [Skills.level(_save, "barter") * 5, Skills.level(_save, "barter")])
+	var sensed := Skills.sensed(_save)
+	var names := []
+	for id in sensed:
+		names.append(tr(str(FishCatalog.entry(str(id)).get("name", id))))
+	var sense_text := tr("A sense for where and when one more fish bites, a point.")
+	if not names.is_empty():
+		sense_text += " " + tr("Known: %s.") % ", ".join(names)
+	_skill("sense", tr("Fish sense"), sense_text)
+
+
+func _skill(key: String, name: String, effect: String) -> void:
+	var panel := PanelContainer.new()
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("16324a")
+	style.border_color = Color("3d6680")
+	style.set_border_width_all(1)
+	style.set_content_margin_all(4)
+	panel.add_theme_stylebox_override("panel", style)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 1)
+	panel.add_child(col)
+	var row := HBoxContainer.new()
+	var title := _label("%s  %d/%d" % [name, Skills.level(_save, key), Skills.max_level(key)], 9, Color("eef6fa"))
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(title)
+	var plus := UiParts.small_button("+", func():
+		if Skills.spend(_save, key):
+			if key == "energy":
+				_save.play.energy = int(_save.play.get("energy", 0)) + 1
+			get_node("/root/SaveManager").save_local()
+			Sound.play("ui_tap")
+			_build())
+	plus.disabled = not Skills.can_spend(_save, key)
+	row.add_child(plus)
+	col.add_child(row)
+	col.add_child(_label(effect, 7, Color("c0cbdc")))
+	_box.add_child(panel)
+
+
+func _label(text: String, size: int, color: Color) -> Label:
+	var l := Label.new()
+	l.text = text
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.add_theme_font_size_override("font_size", size)
+	l.add_theme_color_override("font_color", color)
+	return l

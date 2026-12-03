@@ -50,12 +50,12 @@ static func is_bounty(fish: String) -> bool:
 
 
 ## What a caught fish (a backpack piece's data) sells for here today.
-static func price(catch_data: Dictionary, place: String, day: int) -> int:
+static func price(catch_data: Dictionary, place: String, day: int, barter := 1.0) -> int:
 	var fish := str(catch_data.get("fish", ""))
 	var value := float(catch_data.get("value", 0))
 	if is_bounty(fish):
 		return maxi(1, roundi(value))
-	return maxi(1, roundi(value * factor(place, fish) * swing(day, place, fish)))
+	return maxi(1, roundi(value * factor(place, fish) * swing(day, place, fish) * barter))
 
 
 ## Sells `pieces` of `bag` at `place`: pearls into the save, the fish out of
@@ -70,7 +70,7 @@ static func sell(save: Dictionary, bag: Backpack, pieces: Array, place: String) 
 		if not data.has("fish"):
 			data = data.duplicate()
 			data["fish"] = fish
-		var p := price(data, place, day)
+		var p := price(data, place, day, Skills.market_bonus(save))
 		total += p
 		bag.remove(piece)
 		for c in save.get("catches", []):

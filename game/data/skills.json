@@ -1,0 +1,43 @@
+{
+	"_about": "Sinoi's XP, levels and skills (issue #82; Deovandski, 2026-12-03). Each fish caught gives 'xp_per_fish' XP, times 'hash_multiplier' for a Hash fish. 'levels' is the XP each level takes (level 1 takes 5, then 10, 15...), then 'cap' for every level after. Each level gives 'points_per_level' skill points. Skills: 'energy' adds 'per_point' bars; 'barter' adds 'market' to market prices and takes 'loan' off loan rates (never below 'loan_floor'), per point; 'sense' reveals where and when one more fish bites, per point, in 'order' (fish.json ids). 'max' caps each skill.",
+	"xp_per_fish": 1,
+	"hash_multiplier": 2,
+	"levels": [
+		5,
+		10,
+		15,
+		20,
+		25,
+		30,
+		35
+	],
+	"cap": 35,
+	"points_per_level": 1,
+	"skills": {
+		"energy": {
+			"per_point": 1,
+			"max": 10
+		},
+		"barter": {
+			"market": 0.05,
+			"loan": 0.01,
+			"loan_floor": 0.01,
+			"max": 10
+		},
+		"sense": {
+			"max": 10,
+			"order": [
+				"karkoi",
+				"bagnazu",
+				"magatum",
+				"sanbi",
+				"fihi",
+				"hash_karkoi",
+				"hash_bagnazu",
+				"hash_magatum",
+				"hash_sanbi",
+				"hash_fihi"
+			]
+		}
+	}
+}

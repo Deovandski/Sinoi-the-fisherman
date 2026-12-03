@@ -212,3 +212,8 @@ Status: **Kept** (in the design), **Cut** (rejected), **Testing** (prototype exi
 | 2026-12-02 | A loan past due is paid from the purse when he wakes; unpaid, game over | Deo (#49) | Done | Deo's loan sharks; paying automatically spares a player who has the money but forgot | [10 main loop](10-main-loop.md) |
 | 2026-12-02 | Who lends to Sinoi, and who the loan sharks are | Claude (#49) | Open | The World Lore has lenders (Forway embassies, guilds) but no one who kills over debt. **Why: ask Deo** | [10 main loop](10-main-loop.md) |
 | 2026-12-02 | A smoke test that opens every screen with the autoloads running | Claude (#49) | Done | A script error in the Play map got past the headless tests, which can't load screens that use the save *(inferred)* | |
+| 2026-12-03 | XP for Sinoi: levels take 5, 10 ... 35 fish, then 35; a Hash fish counts double | Deo (#82) | Done | Growth from playing, alongside gear | [10 main loop](10-main-loop.md) |
+| 2026-12-03 | Skills: Energy, Bartering, Fish sense; one point a level | Deo (#82) | Done | Deo's picks | [10 main loop](10-main-loop.md) |
+| 2026-12-03 | Energy +1 bar; Bartering +5% prices and -1% loan rates; Fish sense one more fish a point | Claude, Deo agreed (#82) | Testing | Small, steady gains to tune later | [10 main loop](10-main-loop.md) |
+| 2026-12-03 | Fish sense reveals fish in a set order: the common fish first, then the Hash variants | Claude (#82) | Testing | The fish a new player meets first come first *(inferred)* | [10 main loop](10-main-loop.md) |
+| 2026-12-03 | The Journal moves behind the Sinoi button on the map | Claude (#82) | Testing | The top bar has room for one button at 180 px *(inferred)* | [10 main loop](10-main-loop.md) |

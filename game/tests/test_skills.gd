@@ -1,0 +1,57 @@
+extends SceneTree
+## Sinoi's XP, levels and skills (issue #82).
+
+const SaveManagerScript := preload("res://scripts/autoload/save_manager.gd")
+
+var _failures := 0
+
+
+func _init() -> void:
+	var save: Dictionary = SaveManagerScript.default_data()
+	var p := Skills.progress(save)
+	_check(int(p.level) == 1 and int(p.xp) == 0 and int(p.points) == 0, "a new game: level 1, no XP, no points")
+	var steps := []
+	for level in range(1, 11):
+		steps.append(Skills.xp_to_next(level))
+	_check(steps == [5, 10, 15, 20, 25, 30, 35, 35, 35, 35], "levels take 5, 10, 15 ... 35, then 35 each: %s" % [steps])
+	_check(Skills.xp_for(FishCatalog.entry("karkoi")) == 1 and Skills.xp_for(FishCatalog.entry("hash_karkoi")) == 2, "a fish is 1 XP, a Hash fish 2")
+
+	_check(Skills.add_xp(save, 4) == 0 and Skills.add_xp(save, 1) == 1, "the fifth fish reaches level 2")
+	_check(int(p.level) == 2 and int(p.points) == 1 and int(p.xp) == 0, "level 2 brings a skill point")
+	_check(Skills.add_xp(save, 30) == 2 and int(p.level) == 4 and int(p.xp) == 5, "XP carries over across several levels")
+
+	# Skills.
+	_check(Skills.max_energy(save) == 10, "10 energy bars to start")
+	_check(Skills.spend(save, "energy") and Skills.max_energy(save) == 11, "an Energy point adds a bar")
+	_check(Skills.spend(save, "barter") and is_equal_approx(Skills.market_bonus(save), 1.05), "a Bartering point: markets pay 5% more")
+	_check(is_equal_approx(Skills.loan_rate(save, 0.07), 0.06) and is_equal_approx(Skills.loan_rate(save, 0.01), 0.01), "and loans cost 1% less, never under 1%")
+	_check(Skills.spend(save, "sense") and Skills.sensed(save) == ["karkoi"], "a Fish sense point: a sense for the first fish")
+	_check(not Skills.spend(save, "sense") and int(p.points) == 0, "no points, no spending")
+	p.points = 99
+	for i in 30:
+		Skills.spend(save, "sense")
+	_check(Skills.level(save, "sense") == Skills.max_level("sense") and Skills.sensed(save).size() == 10, "Fish sense stops at its cap: every fish known")
+
+	# Where and when.
+	var lake := Skills.sense_at(save, "Flatland", "lake")
+	var ids: Array = lake.night.map(func(f): return str(f.id))
+	_check(ids.has("fihi") and ids.has("hash_fihi") and ids.has("karkoi"), "at Lukewarm Lake by night: the Fihi, its Hash and Karkoi")
+	_check(not lake.day.map(func(f): return str(f.id)).has("hash_fihi"), "no Hash fish by day")
+	_check(Skills.sense_at(save, "Sundeath").day.is_empty(), "nothing to sense where there's no water")
+	_check(Skills.describe(FishCatalog.entry("fihi")).contains("Flatland") and Skills.describe(FishCatalog.entry("magatum")).contains("by day"), "the Journal's line says where and when")
+
+	# Energy after sleep follows the skill.
+	save.play.energy = 0
+	Trip.sleep(save)
+	_check(int(save.play.energy) == Skills.max_energy(save), "sleep refills to the skilled maximum")
+	_check(Market.price({"fish": "karkoi", "value": 20}, "Sanbi", 1, 1.5) > Market.price({"fish": "karkoi", "value": 20}, "Sanbi", 1), "bartering raises market prices")
+
+	if _failures == 0:
+		print("All skill tests passed.")
+	quit(1 if _failures > 0 else 0)
+
+
+func _check(condition: bool, label: String) -> void:
+	if not condition:
+		_failures += 1
+		print("  FAIL ", label)

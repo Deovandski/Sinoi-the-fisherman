@@ -107,7 +107,7 @@ func _build_rows() -> void:
 		var data: Dictionary = piece.get("data", {})
 		var fish := str(data.get("fish", piece.item))
 		data["fish"] = fish
-		var price := Market.price(data, _place, _day)
+		var price := Market.price(data, _place, _day, Skills.market_bonus(_save))
 		# How today's price here compares with this market's usual one.
 		var change := roundi((Market.swing(_day, _place, fish) - 1.0) * 100.0)
 		var b := Button.new()
