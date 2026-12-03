@@ -28,9 +28,17 @@ const TAGS_WITH_LINE := ["wait", "hook", "reel", "strain", "shake", "tug"]
 var stage: FightStage
 ## Rows above this belong to the screen's own controls.
 var scene_top := 0.0
+## Energy bars on the left, behind Sinoi (issue #59); -1 hides them.
+var energy := -1:
+	set(value):
+		energy = value
+		queue_redraw()
+var energy_max := 10
 ## Ignore taps (a dialog is open).
 var locked := false
 var spot_id := ""
+## False on a trip: the spot is where Sinoi went, so taps don't switch it.
+var switchable := true
 
 var _info := {}           # the spot's JSON (stand line, horizon)
 var _layers := {}         # layer name -> Texture2D
@@ -198,7 +206,7 @@ func _read_trend(delta: float) -> void:
 # clicks too) only above the stand line; the fight box reads its own touches.
 
 func _gui_input(event: InputEvent) -> void:
-	if locked or not (event is InputEventMouseButton) or not event.pressed or event.button_index != MOUSE_BUTTON_LEFT:
+	if locked or not switchable or not (event is InputEventMouseButton) or not event.pressed or event.button_index != MOUSE_BUTTON_LEFT:
 		return
 	var at: Vector2 = (event as InputEventMouseButton).position
 	if at.y > scene_top and at.y < _stand_y() + 6.0:
@@ -234,6 +242,8 @@ func _draw() -> void:
 	# The boat (back), Sinoi and his rod, the line, the boat (front).
 	var stand_x := x0 + float(_info.get("stand_x", 36))
 	var feet_y := _stand_y()
+	if energy >= 0:
+		_draw_energy(Vector2(stand_x - 30.0, feet_y))
 	var boat_at := Vector2.ZERO
 	if not _boat.is_empty():
 		var bob := roundf(sin(_time * 1.6))
@@ -267,7 +277,23 @@ func _draw() -> void:
 		draw_rect(Rect2(0, 0, size.x, scene_top), HUD)
 	var spot_name := tr(str(SpotCatalog.spot(spot_id).get("name", "")))
 	var font := ThemeDB.fallback_font
-	draw_string(font, Vector2(4, scene_top + 11), spot_name + "  >", HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color(1, 1, 1, 0.75))
+	draw_string(font, Vector2(4, scene_top + 11), spot_name + ("  >" if switchable else ""), HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color(1, 1, 1, 0.75))
+
+
+## A column of bars standing on the stand line, left of Sinoi: full ones
+## gold, used ones dark (issue #59). Drawn before Sinoi, so he's in front.
+func _draw_energy(bottom_left: Vector2) -> void:
+	var bar := Vector2(7, 3)
+	var gap := 1.0
+	var height := energy_max * (bar.y + gap) + 3.0
+	var top := bottom_left.y - height
+	draw_rect(Rect2(bottom_left.x - 2.0, top - 2.0, bar.x + 4.0, height + 2.0), Color(0.07, 0.08, 0.15, 0.75))
+	for i in energy_max:
+		var y := bottom_left.y - 2.0 - (i + 1) * (bar.y + gap) + gap
+		var full := i < energy
+		draw_rect(Rect2(bottom_left.x, y, bar.x, bar.y), Color("feae34") if full else Color("3a4466"))
+		if full:
+			draw_rect(Rect2(bottom_left.x, y, bar.x, 1.0), Color("fee761"))
 
 
 ## Where the line goes: the bobber on the water while waiting, else down into

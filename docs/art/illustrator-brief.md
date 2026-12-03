@@ -90,6 +90,7 @@ About 60 to 80 sprites and 15 animations. Priority 1 is the smallest set that ma
 | 2 | Market / shop screen with shopkeeper portrait | 1 screen + 1 portrait | 180 x 400, 64 x 64 |
 | 3 | Winga messenger bird flying in with a notice | 1 animation + portrait | 32 x 32, 64 x 64 |
 | 3 | World map (22 places, the routes between them) | 1 | 720 x 360 or larger |
+| 2 | Energy bars (10, on the left behind Sinoi in a trip) | full and used | 7 x 3 each, stacked; drawn by code for now |
 | 2 | Intro webcomic: Sinoi asleep and snoring; waking and stretching; putting a Steen stick in his mouth (close-up); grabbing his rod at the open door | 4 panels, a short loop each (`sleep`, `wake`, `steen`, `rod` tags) | 176 x 96 (1 and 4), 86 x 90 (2 and 3); no words in the art (the game writes "Zzz", "*yawn*"…). Mocks in `game/assets/placeholder/intro/`, the page in `docs/art/mock/intro_page.png` |
 | 3 | Title screen and logo | 1 | 180 x 400 |
 | 3 | App icon and store graphics | see below | |

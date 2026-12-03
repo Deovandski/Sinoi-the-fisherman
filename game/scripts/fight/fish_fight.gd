@@ -26,6 +26,8 @@ var fills: Array[float] = []
 ## Head start the current section got from the one before (0 for the first).
 var last_carry := 0.0
 var start := START
+## Added to every section's difficulty (night fishing, issue #59).
+var difficulty_bonus := 0.0
 var carry_max := 0.25
 var carry_threshold := 0.5
 var _side := 120.0
@@ -87,7 +89,7 @@ func difficulty() -> float:
 	var r := section_range()
 	var u := section_progress()
 	var weight := sin(PI * u) if curve() == "bell" else u
-	return lerpf(r.x, r.y, weight)
+	return clampf(lerpf(r.x, r.y, weight) + difficulty_bonus, 0.0, 1.0)
 
 
 ## Builds the mode for the current section at its current difficulty.

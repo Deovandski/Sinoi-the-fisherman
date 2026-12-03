@@ -1,0 +1,76 @@
+extends SceneTree
+## Fishing trips (issue #59): fee, energy, which fish bite, night, the
+## catch's data in the backpack.
+
+const SaveManagerScript := preload("res://scripts/autoload/save_manager.gd")
+
+var _failures := 0
+
+
+func _init() -> void:
+	var save: Dictionary = SaveManagerScript.default_data()
+	_check(int(save.pearls) == 30 and Trip.fee() == 5 and Trip.max_energy() == 10, "a new game: 30 pearls, trips cost 5, 10 energy")
+	_check(int(save.play.energy) == 10 and int(save.play.day) == 1 and (save.play.trip as Dictionary).is_empty(), "a new game starts rested on day 1, not on a trip")
+
+	# Which fish bite where, and when.
+	var shore_day := _ids(Trip.pool("shore", false))
+	_check(shore_day.has("magatum") and shore_day.has("sanbi") and not shore_day.has("karkoi"), "shore by day: Magatum and Sanbi")
+	_check(not _ids(Trip.pool("shore", true)).has("magatum"), "Magatum doesn't bite at night")
+	_check(_ids(Trip.pool("lake", false)).has("karkoi") and _ids(Trip.pool("river", true)).has("bagnazu"), "lakes and rivers have Karkoi and Bagnazu")
+	for kind in Travel.KINDS:
+		for night in [false, true]:
+			_check(not Trip.pool(kind, night).is_empty(), "something bites in %s water by %s" % [kind, "night" if night else "day"])
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 3
+	for i in 20:
+		_check(_ids(Trip.pool("ocean", false)).has(str(Trip.pick("ocean", false, rng).id)), "a pick comes from the pool")
+
+	# Setting out.
+	var spot := {"kind": "shore", "spot": "sanbi_docks"}
+	var r := Trip.start(save, "Sanbi", spot, true)
+	_check(r.ok and int(save.pearls) == 25 and Trip.active(save) and save.play.trip.night == true, "setting out pays 5 pearls and records the trip")
+	for i in 9:
+		Trip.spend_energy(save)
+	_check(Trip.spend_energy(save) == 0 and Trip.spend_energy(save) == 0, "ten bites use up the energy, and it stops at 0")
+	Trip.end(save)
+	_check(not Trip.active(save), "the trip ends")
+	_check(Trip.start(save, "Sanbi", spot, false).reason == "tired", "no energy: sleep first")
+	Trip.sleep(save)
+	_check(int(save.play.energy) == 10 and int(save.play.day) == 2, "sleeping refills energy and starts a new day")
+	save.pearls = 4
+	_check(Trip.start(save, "Sanbi", spot, false).reason == "pearls" and int(save.pearls) == 4, "can't pay the fee: no trip, nothing taken")
+
+	# Night: harder and worth more.
+	var fish := FishCatalog.entry("karkoi")
+	var day_fight := FishFight.new(fish, 120.0)
+	var night_fight := FishFight.new(fish, 120.0)
+	night_fight.difficulty_bonus = Trip.night_difficulty()
+	_check(night_fight.difficulty() > day_fight.difficulty(), "night fights are harder")
+	_check(Trip.catch_value({"pearls": 10}, true) == 12 and Trip.catch_value({"pearls": 10}, false) == 10, "night catches are worth more")
+
+	# The catch's data rides along in the backpack and the save.
+	var bag := Backpack.new(Trip.backpack_size())
+	var piece := bag.add_to_hand("magatum", 0, {"quality": 2, "size_cm": 140.0, "value": 9})
+	bag.place(piece, Vector2i(0, 0))
+	var back := Backpack.from_dict(JSON.parse_string(JSON.stringify(bag.to_dict())))
+	_check(int(back.placed()[0].data.value) == 9 and int(back.placed()[0].data.quality) == 2, "a packed catch keeps its quality and value through a save")
+
+	# The energy bars in the scene.
+	var scene := FishingScene.new()
+	scene.energy = 7
+	_check(scene.energy == 7 and scene.energy_max == 10, "the scene shows energy bars")
+	scene.free()
+
+	if _failures == 0:
+		print("All trip tests passed.")
+	quit(1 if _failures > 0 else 0)
+
+
+func _ids(fish: Array) -> Array:
+	return fish.map(func(f): return str(f.id))
+
+
+func _check(condition: bool, label: String) -> void:
+	if not condition:
+		_failures += 1
+		print("  FAIL ", label)

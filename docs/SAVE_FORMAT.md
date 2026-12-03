@@ -18,19 +18,28 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 - **Heading from alpha into beta:** prepare to **lock the save format for 1.0**: review every key, remove placeholders and write the final version of this page.
 - **From 1.0 on:** the format is locked; changes must be additive and always migrate (`_migrate()` comes back then, with tests from the 1.0 format on).
 
-## Version 12 (current)
+## Version 13 (current)
 
 ```json
 {
   "format": "sinoi-save",
-  "version": 12,
+  "version": 13,
   "game_version": "0.2",
   "created_at": "2026-11-08T13:00:00",
   "updated_at": "2026-11-08T13:05:12",
   "pearls": 12,
   "location": "Sanbi",
   "play": {
-    "intro_seen": true
+    "intro_seen": true,
+    "day": 3,
+    "energy": 6,
+    "trip": { "place": "Sanbi", "kind": "shore", "spot": "sanbi_docks", "night": false },
+    "backpack": {
+      "size": [9, 9],
+      "pieces": [
+        { "item": "sanbi", "rot": 0, "x": 0, "y": 0, "data": { "fish": "sanbi", "quality": 1, "size_cm": 73.2, "value": 20, "night": false, "place": "Sanbi", "caught_at": "2026-12-02T20:30:00" } }
+      ]
+    }
   },
   "catches": [
     { "fish": "magatum", "pearls": 14, "quality": 2, "size_cm": 142.0, "streak": 4, "caught_at": "2026-11-08T13:04:50" }
@@ -73,9 +82,13 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | `version` | int | Save format version. Newer than the game's = rejected; older = loaded without migrating (see the policy above). |
 | `game_version` | string | Game version that last wrote the save (informational). |
 | `created_at`, `updated_at` | string | UTC timestamps, ISO 8601 without zone. |
-| `pearls` | int | Money, in pearls (the base coin of Vraki). |
+| `pearls` | int | Money, in pearls (the base coin of Vraki). A new game starts with 30 (`data/trips.json`). |
 | `location` | string | Where Sinoi is: a place id from `game/data/places.json`. A new game starts at Sanbi; travelling on the world map changes it (issue #47). |
 | `play.intro_seen` | bool | Play's webcomic intro has been shown (it plays on the first Play; Debug › Intro replays it). Issue #57. |
+| `play.day` | int | The game's own day, from 1. Sleeping starts the next (issue #59). |
+| `play.energy` | int | Energy bars left, 0 to 10 (`data/trips.json`). Each fish hooked uses one; sleeping refills them. |
+| `play.trip` | object | The trip in progress (`{}` when none): `place`, `kind` (shore, lake, river, ocean), `spot` (the background, from `spots.json`) and `night`. |
+| `play.backpack` | object | The play backpack, as `playtest.backpack`; each piece also keeps its catch in `data`: `fish`, `quality`, `size_cm`, `value` (pearls before the market's price), `night`, `place`, `caught_at`. |
  | array | Catch log, filled by the fish test for now. Each entry: `fish` (id), `pearls` earned, `quality` (tier index into `rewards.quality_names` in `fish.json`: 0 Normal … 3 Prime), `size_cm`, `streak` (catches already in a row when it was caught) and `caught_at`. |
 | `journal` | object | The fishing journal, one entry per fish id caught. Average payoff = `pearls_total` ÷ `caught`. |
 | `journal.<id>.caught`, `.pearls_total` | int | How many of that fish were caught, and the pearls they paid in total. |
@@ -110,10 +123,11 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | 10 | Adds `playtest.backpack` (the backpack test screen, issue #44). |
 | 11 | Adds `location`, where Sinoi is on the world map (issue #47). Older saves start at Sanbi. |
 | 12 | Adds the `play` section with `intro_seen` (issue #57). |
+| 13 | A new game starts with 30 pearls; `play` gains `day`, `energy`, `trip` and `backpack` (fishing trips, issue #59). Catches from trips go in `catches` and `journal` with 0 pearls until they're sold. |
 
 ## Import rules
 
-- Must parse as a JSON object, under 1 MB, with `format` = `sinoi-save` and a `version` from 1 to the current version (12).
+- Must parse as a JSON object, under 1 MB, with `format` = `sinoi-save` and a `version` from 1 to the current version (13).
 - Missing keys are filled with defaults. Values of the wrong type fall back to the default. Unknown keys are kept, so newer fields survive a round trip through an older build of the same version.
 - A rejected import leaves the current save untouched.
 

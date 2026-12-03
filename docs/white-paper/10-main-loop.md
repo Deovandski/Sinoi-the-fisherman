@@ -34,6 +34,14 @@ Each place lists its fishing in `places.json` (`fishing`: kind + the spot whose 
 
 ![The Play map in the web build: zooming in from the whole world; Sanbi's pop-up (Shore or Ocean, Day or Night); and Triangle picked, 17 circles away.](img/2026-12-02-play-map.png)
 
+## Trips (built, #59)
+
+**Go fishing: 5 pearls** in the pop-up pays the fee and opens the trip at that place's spot, by day or by night (night tints the scene until the night art exists). Energy bars stand on the left, behind Sinoi. Each bite uses one, caught or lost: the card says "Something's biting!" with the first section's hint, and the fish's name shows only when it's caught. A catch can be **kept**, which opens the backpack to pack it (Done once the hand is empty), or **thrown back**. **Bag** in the top bar opens the backpack between fish. When the bars run out, "Out of energy" sums up the trip and **Sleep** refills them, starts the next day and goes back to the map; the market comes first in #60. **< Map** leaves early: the trip ends, the fee is spent and the energy left stays. With no energy, the pop-up offers Sleep; without 5 pearls, it says so (loans come with #49).
+
+Which fish bite comes from `fish.json`: each fish's `waters` (shore, lake, river, ocean) and `times` (day, night). With four fish: Magatum and Sanbi on shores and the ocean (Magatum by day only), Karkoi and Bagnazu in lakes and rivers. Night adds 0.15 to every fight's difficulty and pays 1.2x (`trips.json`).
+
+![A trip: night picked on the map, the night-tinted dock with the energy bars, the first bite; then a catch, the backpack to pack it, and out of energy.](img/2026-12-02-trip.png)
+
 ## The loop
 
 ```
