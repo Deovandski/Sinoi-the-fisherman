@@ -2,7 +2,8 @@ extends Control
 ## The loan shark (issue #85; Deovandski, 2026-12-03). One works every
 ## region, unnamed (his sprite is drawn after Maicon from the series). He
 ## lends one loan per region at 7% a day or more, takes nothing
-## automatically, and wants it all back by a final day. He also sells Nari
+## automatically, and wants it all back by a final day. Less paperwork than
+## Forway, but not none: Sinoi signs in blood (Deovandski, 2026-12-03). He also sells Nari
 ## Gel, which fakes Sinoi's looks for a few nights so the days late stop
 ## counting, though every gel makes the sharks angrier. Late loans fill the
 ## danger bar, and the sharks may go for Sinoi's daughter Itanema.
@@ -111,8 +112,8 @@ func _build() -> void:
 		elif pearls > 0:
 			_box.add_child(Money.button(tr("Pay what you have: %s"), [pearls], _pay))
 	else:
-		_box.add_child(_label(tr("\"Need pearls? No questions, no shares, no paperwork.\""), 8, Color("eef6fa")))
-		_box.add_child(_label(tr("One loan in this region, %d%% a day. Nothing is taken from your sales: pay it all back here within %d days.") % [rate, int(Loans.config().get("sharks", {}).get("days", 10))], 7, Color("c0cbdc")))
+		_box.add_child(_label(tr("\"Need pearls? No questions, no shares. Just one signature, in blood.\""), 8, Color("eef6fa")))
+		_box.add_child(_label(tr("One loan in this region, %d%% a day, signed in blood. Nothing is taken from your sales: pay it all back here within %d days.") % [rate, int(Loans.config().get("sharks", {}).get("days", 10))], 7, Color("c0cbdc")))
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 3)
 		for amount in Loans.shark_amounts():
