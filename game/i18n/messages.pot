@@ -641,18 +641,22 @@ msgstr ""
 msgid "Sleep"
 msgstr ""
 
-#: scripts/market_screen.gd:151
+#: scripts/market_screen.gd:144
+msgid "bounty"
+msgstr ""
+
+#: scripts/market_screen.gd:154
 msgid "Nothing to sell: the backpack is empty."
 msgstr ""
 
-#: scripts/market_screen.gd:171
+#: scripts/market_screen.gd:174
 #, c-format
 msgid "Sell %d fish: %s"
 msgid_plural "Sell %d fish: %s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/market_screen.gd:185
+#: scripts/market_screen.gd:188
 #, c-format
 msgid "Sold for %s."
 msgstr ""
@@ -950,6 +954,7 @@ msgid "Karkoi"
 msgstr ""
 
 #. data/fish.json: karkoi.region
+#. data/fish.json: hash_karkoi.region
 #. data/places.json: Deltacross.name
 #. data/spots.json: deltacross.name
 msgid "Deltacross"
@@ -968,6 +973,7 @@ msgid "Bagnazu"
 msgstr ""
 
 #. data/fish.json: bagnazu.region
+#. data/fish.json: hash_bagnazu.region
 msgid "Sanbi swamps"
 msgstr ""
 
@@ -984,6 +990,7 @@ msgid "Magatum"
 msgstr ""
 
 #. data/fish.json: magatum.region
+#. data/fish.json: hash_magatum.region
 msgid "Fostwater"
 msgstr ""
 
@@ -1001,6 +1008,7 @@ msgid "Sanbi"
 msgstr ""
 
 #. data/fish.json: sanbi.region
+#. data/fish.json: hash_sanbi.region
 msgid "Sanbi Dockyard"
 msgstr ""
 
@@ -1017,6 +1025,7 @@ msgid "Fihi"
 msgstr ""
 
 #. data/fish.json: fihi.region
+#. data/fish.json: hash_fihi.region
 #. data/places.json: Flatland.water
 #. data/spots.json: flatland_lake.name
 msgid "Lukewarm Lake"
@@ -1028,6 +1037,66 @@ msgstr ""
 
 #. data/fish.json: fihi.lore
 msgid "The big ones in Lukewarm Lake learned to eat people. Freeish grills the small ones in Rakuja sauce."
+msgstr ""
+
+#. data/fish.json: hash_karkoi.name
+msgid "Hash Karkoi"
+msgstr ""
+
+#. data/fish.json: hash_karkoi.description
+msgid "A pond fish gone wrong. It still drifts, but it bites back now."
+msgstr ""
+
+#. data/fish.json: hash_karkoi.lore
+msgid "Lived too long in the Hifuna's poison: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof."
+msgstr ""
+
+#. data/fish.json: hash_bagnazu.name
+msgid "Hash Bagnazu"
+msgstr ""
+
+#. data/fish.json: hash_bagnazu.description
+msgid "A swamp catfish twice its size. Reel it up, keep up as it wanders, then chase it down."
+msgstr ""
+
+#. data/fish.json: hash_bagnazu.lore
+msgid "Its meat smells rotten and metallic. Bring a piece back and the bounty board pays anyway."
+msgstr ""
+
+#. data/fish.json: hash_magatum.name
+msgid "Hash Magatum"
+msgstr ""
+
+#. data/fish.json: hash_magatum.description
+msgid "A Magatum that only comes out at night. Its fight peaks in the middle, and the peak is high."
+msgstr ""
+
+#. data/fish.json: hash_magatum.lore
+msgid "Bigger, patchier and far angrier than any harbor tuna. Not for eating; for the bounty."
+msgstr ""
+
+#. data/fish.json: hash_sanbi.name
+msgid "Hash Sanbi"
+msgstr ""
+
+#. data/fish.json: hash_sanbi.description
+msgid "The canon fish, warped by the Hifuna. Every section of the Sanbi's fight, harder."
+msgstr ""
+
+#. data/fish.json: hash_sanbi.lore
+msgid "Its radio waves hurt far worse than a Sanbi's. The docks pay to see one gone."
+msgstr ""
+
+#. data/fish.json: hash_fihi.name
+msgid "Hash Fihi"
+msgstr ""
+
+#. data/fish.json: hash_fihi.description
+msgid "The worst thing in Lukewarm Lake, at night. Its shocks come faster, and it never tires."
+msgstr ""
+
+#. data/fish.json: hash_fihi.lore
+msgid "If the Fihi of Lukewarm Lake eat people, the Hash ones eat boats. A bounty for the bold."
 msgstr ""
 
 #. data/fish.json: rewards.quality_names

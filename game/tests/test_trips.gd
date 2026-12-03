@@ -38,6 +38,21 @@ func _init() -> void:
 			fihi += 1
 	_check(fihi > 250 and fihi < 550, "the Fihi bites about half as often as the others (%d of 2000)" % fihi)
 	_check(Travel.fishing("Bahyum").is_empty() and not Travel.fishing("Tolerideme").is_empty(), "Bahyum has nowhere to fish; Tolerideme does")
+	# Hash variants (issue #48): night only, from a real fish, bigger and harder.
+	var hashes := 0
+	for f in FishCatalog.entries():
+		if not f.has("hash_of"):
+			continue
+		hashes += 1
+		var base := FishCatalog.entry(str(f.hash_of))
+		_check(not base.is_empty() and f.waters == base.waters and f.get("places", []) == base.get("places", []), "%s lives where %s does" % [f.id, base.id])
+		_check(f.times == ["night"] and bool(f.get("bounty", false)), "%s bites only at night and pays a bounty" % f.id)
+		_check(float(f.size_cm[1]) > float(base.size_cm[1]) and Backpack.parse(f.shape).size() > Backpack.parse(base.shape).size(), "%s is bigger than %s" % [f.id, base.id])
+		_check(float(f.sections[0].difficulty[1]) > float(base.sections[0].difficulty[1]), "%s fights harder than %s" % [f.id, base.id])
+		_check(FishCatalog.art(str(f.id), 32) != null, "%s has art" % f.id)
+	_check(hashes == 5, "every fish has a Hash variant")
+	_check(_ids(Trip.pool("shore", true)).has("hash_sanbi") and not _ids(Trip.pool("shore", false)).has("hash_sanbi"), "Hash fish bite at night, not by day")
+	_check(_ids(Trip.pool("lake", true, "Flatland")).has("hash_fihi") and not _ids(Trip.pool("lake", true, "Tolerideme")).has("hash_fihi"), "the Hash Fihi stays in Lukewarm Lake")
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 3
 	for i in 20:

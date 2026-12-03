@@ -86,6 +86,18 @@ All four existed before as the Cast button's placeholder catches. Their sections
 
 ![The Fihi's mock art next to the Sanbi: 32, 16 and 12 px.](img/2026-12-02-fihi.png)
 
+**Hash variants** (2026-12-02, [#48](https://github.com/Deovandski/Sinoi-the-fisherman/issues/48)): one per fish, night only, a bounty instead of a market price ([chapter 10](10-main-loop.md#day-or-night)).
+
+| Fish | Sections (difficulty 0–10) | Curve | Bounty | Size (cm) |
+| --- | --- | --- | --- | --- |
+| Hash Karkoi | Slide Guide 3.5–6, Reel Spin 3–5 | climb | 8–16 | 60–160 |
+| Hash Bagnazu | Reel Spin 4.5–6.5, Slide Guide 5–7, Wake Trail 5–7 | climb | 10–20 | 70–240 |
+| Hash Magatum | Wake Trail 5.5–7.5, Reel Spin 6–8, Tap Tempo 6–8 | bell | 14–30 | 140–400 |
+| Hash Sanbi | Wake Trail 7–9, Beat Notes 7–9, Shake 4.5–6.5, Twin Drift 8–9.5 | climb | 30–60 | 80–180 |
+| Hash Fihi | Wake Trail 6.5–9, Tap Tempo 7.5–10, Reel Spin 8–10 | climb | 30–70 | 200–600 |
+
+![The fish and their Hash variants (mock art), and a Hash Sanbi at the market, paid as a bounty.](img/2026-12-02-hash.png)
+
 The "based on" pairs for Karkoi and Bagnazu are Claude's reading of the existing names under the two-language rule; Magatum's is the example in CLAUDE.md. Sanbi's fight is a placeholder until the lore is checked. On 2026-12-02 Hookset, Hold Hop and Lost Ref were cut ([chapter 04](04-fight-box-modes.md)): Magatum's first section became Wake Trail ("follow its wake"), and Sanbi's (Hookset with decoys, Hold Hop, Lost Ref) became Wake Trail, Beat Notes and Twin Drift. Claude's pick: a chase, a rhythm and a two-finger finish, harder each time *(inferred)*. Sanbi's decoys have no mode to live in for now. Later that day Shake became a **breather** (Deovandski: it acts as relief when reeling in harder fish with several sections), so Sanbi got an easy Shake section (3–5) before its two-finger finish.
 
 ## The fish test screen

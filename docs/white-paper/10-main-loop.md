@@ -82,7 +82,8 @@ Placeholder chiptune sound, made by `tools/sound_gen.py` (square, triangle and n
 ## Day or night
 
 - The player picks **Day** or **Night** for each trip; nothing stops a night trip at a hard place except its fish.
-- Night brings harder fish and, later, the **Hash** variants ([#48](https://github.com/Deovandski/Sinoi-the-fisherman/issues/48), [chapter 02](02-design-direction.md#day-and-night-decided-2026-12-02)). Until those exist, night raises every fish's difficulty a notch and pays a little more *(Claude's placeholder, tuned in data)*.
+- Night brings harder fish, and every fight is a notch harder and pays 1.2x (`trips.json`).
+- **Hash variants** (built, [#48](https://github.com/Deovandski/Sinoi-the-fisherman/issues/48)): every fish has one (Hash Karkoi, Hash Bagnazu, Hash Magatum, Hash Sanbi, Hash Fihi). The World Lore's Hash {creature} lived too long in the Hifuna: bigger, lopsided, far more aggressive, its meat irradiated and unfit to eat. So a Hash fish bites **only at night**, where its fish lives, about 1 bite in 3 there (`bite` 0.4); its fight is the same fish's, harder; it's bigger (size and backpack shape); and it pays a **bounty** for proof: the same at every market, every day, shown as "bounty" in purple. Mock art: the same fish in sickly greens and purples, patchy, with a glowing pink eye and a green glow.
 - The fishing scene gets a night tint until the night art exists ([chapter 07](07-fishing-scene.md)).
 
 ## Markets: prices by place and day (built, #60)
