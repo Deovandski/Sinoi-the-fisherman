@@ -85,6 +85,8 @@ static func pay_forway(save: Dictionary, amount := -1) -> int:
 		return 0
 	save.pearls = int(save.pearls) - pay
 	_reduce_forway(save, pay)
+	if loans(save).forway.is_empty():
+		Achievements.count(save, "forway_repaid")
 	return pay
 
 
@@ -177,6 +179,7 @@ static func pay_shark(save: Dictionary, region: String, amount := -1) -> int:
 		loans(save).sharks.erase(region)
 		if loans(save).sharks.is_empty():
 			loans(save).evasion = 0
+		Achievements.count(save, "shark_repaid")
 	return pay
 
 
@@ -353,5 +356,7 @@ static func claim_bounty(save: Dictionary, bag: Backpack, bounty: Dictionary) ->
 			var done: Array = loans(save).get("bounties_done", [])
 			done.append(str(bounty.key))
 			loans(save)["bounties_done"] = done
+			Achievements.count(save, "bounties")
+			Achievements.purse(save)
 			return result
 	return {}

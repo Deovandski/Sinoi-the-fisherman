@@ -83,6 +83,7 @@ static func begin_game(save: Dictionary) -> void:
 	save.pearls = start_pearls()
 	save.play = new_play()
 	save.location = Travel.start()
+	Achievements.add_to_set(save, "places", Travel.start())
 
 
 ## Fish that bite in `kind` water at that time of day, at `place` (fish
@@ -153,6 +154,7 @@ static func sleep(save: Dictionary) -> String:
 	# Loans grow overnight, and the sharks may come (issue #85).
 	var outcome := Loans.overnight(save)
 	play.energy = Skills.max_energy(save)
+	Achievements.highest(save, "day", int(play.day))
 	if outcome == "grief":
 		play.game_over = true
 	return outcome

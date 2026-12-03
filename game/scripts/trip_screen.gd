@@ -204,6 +204,8 @@ func _on_caught() -> void:
 	var entry := {"fish": _catch.fish, "pearls": 0, "quality": _catch.quality, "size_cm": _catch.size_cm, "streak": _streak - 1, "caught_at": _catch.caught_at}
 	_save.catches.append(entry)
 	Journal.record(_save.journal, entry)
+	# Achievements (issue #136): the catch, its kind, day or night.
+	Achievements.caught(_save, fish, _night)
 	# XP: one a fish, double for a Hash fish (issue #82).
 	var xp := Skills.xp_for(fish, _save)
 	var levels := Skills.add_xp(_save, xp)

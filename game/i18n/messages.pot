@@ -8,6 +8,27 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+#: scripts/achievements_screen.gd:24
+#: scripts/ai_info_screen.gd:27
+#: scripts/play_map.gd:49
+#: scripts/support_screen.gd:32
+msgid "< Home"
+msgstr ""
+
+#: scripts/achievements_screen.gd:26
+msgid "Achievements"
+msgstr ""
+
+#: scripts/achievements_screen.gd:32
+#, c-format
+msgid "%d of %d"
+msgstr ""
+
+#: scripts/achievements_screen.gd:74
+#, c-format
+msgid "Unlocked %s"
+msgstr ""
+
 #: scripts/ai_disclosure_screen.gd:34
 msgid "< AI info"
 msgstr ""
@@ -16,14 +37,8 @@ msgstr ""
 msgid "Open it on the website"
 msgstr ""
 
-#: scripts/ai_info_screen.gd:27
-#: scripts/play_map.gd:49
-#: scripts/support_screen.gd:32
-msgid "< Home"
-msgstr ""
-
 #: scripts/ai_info_screen.gd:29
-#: scripts/main.gd:106
+#: scripts/main.gd:112
 msgid "AI info"
 msgstr ""
 
@@ -69,68 +84,72 @@ msgid_plural "%d frames"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/autoload/save_manager.gd:88
-msgid "That file is too big to be a save."
+#: scripts/autoload/achievement_toasts.gd:33
+msgid "Achievement unlocked"
 msgstr ""
 
 #: scripts/autoload/save_manager.gd:91
+msgid "That file is too big to be a save."
+msgstr ""
+
 #: scripts/autoload/save_manager.gd:94
+#: scripts/autoload/save_manager.gd:97
 msgid "That file isn't valid save data (not JSON)."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:96
+#: scripts/autoload/save_manager.gd:99
 msgid "That JSON isn't a Sinoi the Fisherman save."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:99
+#: scripts/autoload/save_manager.gd:102
 msgid "That save has no version number."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:101
+#: scripts/autoload/save_manager.gd:104
 msgid "That save comes from a newer version of the game. Update the game first."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:109
+#: scripts/autoload/save_manager.gd:112
 msgid "Save loaded."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:193
+#: scripts/autoload/save_manager.gd:196
 #, c-format
 msgid "Save downloaded as %s."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:195
+#: scripts/autoload/save_manager.gd:198
 #: scripts/debug_menu.gd:57
 msgid "Export save"
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:197
-#: scripts/autoload/save_manager.gd:231
+#: scripts/autoload/save_manager.gd:200
+#: scripts/autoload/save_manager.gd:234
 msgid "JSON save"
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:204
+#: scripts/autoload/save_manager.gd:207
 msgid "Export cancelled."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:212
+#: scripts/autoload/save_manager.gd:215
 msgid "Save exported."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:217
+#: scripts/autoload/save_manager.gd:220
 msgid "Save copied to the clipboard. Paste it into a .json file to keep it."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:229
+#: scripts/autoload/save_manager.gd:232
 #: scripts/debug_menu.gd:58
 msgid "Import save"
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:238
+#: scripts/autoload/save_manager.gd:241
 msgid "Import cancelled."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:242
+#: scripts/autoload/save_manager.gd:245
 msgid "Couldn't open that file. Try copying the save text and using Paste save."
 msgstr ""
 
@@ -158,7 +177,7 @@ msgstr ""
 
 #: scripts/backpack/pack_overlay.gd:66
 #: scripts/backpack_test.gd:63
-#: scripts/trip_screen.gd:225
+#: scripts/trip_screen.gd:227
 msgid "Throw back"
 msgstr ""
 
@@ -558,7 +577,7 @@ msgid "\nStrong finish! Head start +%d%%"
 msgstr ""
 
 #: scripts/fish_test.gd:128
-#: scripts/trip_screen.gd:223
+#: scripts/trip_screen.gd:225
 #, c-format
 msgid "Caught %s!"
 msgstr ""
@@ -610,7 +629,7 @@ msgstr ""
 #: scripts/inn_screen.gd:54
 #: scripts/market_screen.gd:94
 #: scripts/play_map.gd:313
-#: scripts/trip_screen.gd:285
+#: scripts/trip_screen.gd:287
 msgid "Sleep"
 msgstr ""
 
@@ -765,59 +784,64 @@ msgstr ""
 msgid "Play"
 msgstr ""
 
-#: scripts/main.gd:97
+#: scripts/main.gd:90
+#, c-format
+msgid "Achievements: %d of %d"
+msgstr ""
+
+#: scripts/main.gd:103
 #: scripts/support_screen.gd:34
 msgid "Support us"
 msgstr ""
 
-#: scripts/main.gd:104
+#: scripts/main.gd:110
 msgid "GitHub"
 msgstr ""
 
-#: scripts/main.gd:105
+#: scripts/main.gd:111
 msgid "Website"
 msgstr ""
 
-#: scripts/main.gd:151
+#: scripts/main.gd:157
 #, c-format
 msgid "%s   Catches: %d"
 msgstr ""
 
-#: scripts/main.gd:152
+#: scripts/main.gd:158
 #: scripts/world_map.gd:93
 #, c-format
 msgid "At %s"
 msgstr ""
 
-#: scripts/map/inn.gd:138
+#: scripts/map/inn.gd:142
 #, c-format
 msgid "+%d XP a fish"
 msgstr ""
 
-#: scripts/map/inn.gd:140
+#: scripts/map/inn.gd:144
 #, c-format
 msgid "+%d fish sense"
 msgstr ""
 
-#: scripts/map/inn.gd:142
+#: scripts/map/inn.gd:146
 #, c-format
 msgid "+%d%% market prices"
 msgstr ""
 
-#: scripts/map/travel.gd:147
+#: scripts/map/travel.gd:149
 msgid "Shore"
 msgstr ""
 
 #. data/places.json: SweetLake.water
-#: scripts/map/travel.gd:149
+#: scripts/map/travel.gd:151
 msgid "Lake"
 msgstr ""
 
-#: scripts/map/travel.gd:151
+#: scripts/map/travel.gd:153
 msgid "River"
 msgstr ""
 
-#: scripts/map/travel.gd:153
+#: scripts/map/travel.gd:155
 msgid "Ocean"
 msgstr ""
 
@@ -1137,19 +1161,19 @@ msgstr ""
 msgid "Fish sense"
 msgstr ""
 
-#: scripts/skills.gd:151
+#: scripts/skills.gd:153
 msgid "day and night"
 msgstr ""
 
-#: scripts/skills.gd:151
+#: scripts/skills.gd:153
 msgid "by day"
 msgstr ""
 
-#: scripts/skills.gd:151
+#: scripts/skills.gd:153
 msgid "at night"
 msgstr ""
 
-#: scripts/skills.gd:158
+#: scripts/skills.gd:160
 #, c-format
 msgid "only at %s"
 msgstr ""
@@ -1267,42 +1291,42 @@ msgid_plural "%d energy bars left"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/trip_screen.gd:219
+#: scripts/trip_screen.gd:221
 #, c-format
 msgid "+%d XP. Level up! Level %d"
 msgstr ""
 
-#: scripts/trip_screen.gd:222
+#: scripts/trip_screen.gd:224
 #, c-format
 msgid "+%d XP"
 msgstr ""
 
-#: scripts/trip_screen.gd:224
+#: scripts/trip_screen.gd:226
 #, c-format
 msgid "Worth about %s"
 msgstr ""
 
-#: scripts/trip_screen.gd:225
+#: scripts/trip_screen.gd:227
 msgid "Keep"
 msgstr ""
 
-#: scripts/trip_screen.gd:282
+#: scripts/trip_screen.gd:284
 msgid "Out of energy"
 msgstr ""
 
-#: scripts/trip_screen.gd:283
+#: scripts/trip_screen.gd:285
 #, c-format
 msgid "%d fish caught this trip"
 msgid_plural "%d fish caught this trip"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/trip_screen.gd:284
+#: scripts/trip_screen.gd:286
 #, c-format
 msgid "Backpack: %d/%d cells"
 msgstr ""
 
-#: scripts/trip_screen.gd:285
+#: scripts/trip_screen.gd:287
 msgid "To the market"
 msgstr ""
 
@@ -1900,6 +1924,206 @@ msgstr ""
 
 #. data/inns.json: sapphire.buff.name
 msgid "Pampered"
+msgstr ""
+
+#. data/achievements.json: first_bite.name
+msgid "First Bite"
+msgstr ""
+
+#. data/achievements.json: first_bite.about
+msgid "Catch your first fish."
+msgstr ""
+
+#. data/achievements.json: full_net.name
+msgid "Full Net"
+msgstr ""
+
+#. data/achievements.json: full_net.about
+msgid "Catch 50 fish."
+msgstr ""
+
+#. data/achievements.json: old_hand.name
+msgid "Old Hand"
+msgstr ""
+
+#. data/achievements.json: old_hand.about
+msgid "Catch 500 fish."
+msgstr ""
+
+#. data/achievements.json: night_shift.name
+msgid "Night Shift"
+msgstr ""
+
+#. data/achievements.json: night_shift.about
+msgid "Catch a fish at night."
+msgstr ""
+
+#. data/achievements.json: hash_hunter.name
+msgid "Hash Hunter"
+msgstr ""
+
+#. data/achievements.json: hash_hunter.about
+msgid "Catch a Hash fish."
+msgstr ""
+
+#. data/achievements.json: trophy_wall.name
+msgid "Trophy Wall"
+msgstr ""
+
+#. data/achievements.json: trophy_wall.about
+msgid "Catch 10 Hash fish."
+msgstr ""
+
+#. data/achievements.json: namesake.name
+msgid "Namesake"
+msgstr ""
+
+#. data/achievements.json: namesake.about
+msgid "Catch a Sanbi."
+msgstr ""
+
+#. data/achievements.json: lukewarm_catch.name
+msgid "Lukewarm Catch"
+msgstr ""
+
+#. data/achievements.json: lukewarm_catch.about
+msgid "Catch a Fihi."
+msgstr ""
+
+#. data/achievements.json: every_fin.name
+msgid "Every Fin"
+msgstr ""
+
+#. data/achievements.json: every_fin.about
+msgid "Catch every kind of fish."
+msgstr ""
+
+#. data/achievements.json: first_sale.name
+msgid "First Sale"
+msgstr ""
+
+#. data/achievements.json: first_sale.about
+msgid "Sell a fish at a market."
+msgstr ""
+
+#. data/achievements.json: amethyst_purse.name
+msgid "Amethyst Purse"
+msgstr ""
+
+#. data/achievements.json: amethyst_purse.about
+msgid "Hold an amethyst's worth: 50 pearls."
+msgstr ""
+
+#. data/achievements.json: aquamarine_purse.name
+msgid "Aquamarine Purse"
+msgstr ""
+
+#. data/achievements.json: aquamarine_purse.about
+msgid "Hold an aquamarine's worth: 500 pearls."
+msgstr ""
+
+#. data/achievements.json: sapphire_purse.name
+msgid "Sapphire Purse"
+msgstr ""
+
+#. data/achievements.json: sapphire_purse.about
+msgid "Hold a sapphire's worth: 5,000 pearls."
+msgstr ""
+
+#. data/achievements.json: wanderer.name
+msgid "Wanderer"
+msgstr ""
+
+#. data/achievements.json: wanderer.about
+msgid "Visit 5 places."
+msgstr ""
+
+#. data/achievements.json: every_port.name
+msgid "Every Port"
+msgstr ""
+
+#. data/achievements.json: every_port.about
+msgid "Visit every place Sinoi can go."
+msgstr ""
+
+#. data/achievements.json: long_haul.name
+msgid "Long Haul"
+msgstr ""
+
+#. data/achievements.json: long_haul.about
+msgid "Travel 100 circles."
+msgstr ""
+
+#. data/achievements.json: seasoned.name
+msgid "Seasoned"
+msgstr ""
+
+#. data/achievements.json: seasoned.about
+msgid "Reach level 5."
+msgstr ""
+
+#. data/achievements.json: master_fisher.name
+msgid "Master Fisher"
+msgstr ""
+
+#. data/achievements.json: master_fisher.about
+msgid "Reach level 10."
+msgstr ""
+
+#. data/achievements.json: bounty_paid.name
+msgid "Bounty Paid"
+msgstr ""
+
+#. data/achievements.json: bounty_paid.about
+msgid "Hand in a Hash bounty at a Forway embassy."
+msgstr ""
+
+#. data/achievements.json: debt_free.name
+msgid "Debt Free"
+msgstr ""
+
+#. data/achievements.json: debt_free.about
+msgid "Pay back a Forway loan."
+msgstr ""
+
+#. data/achievements.json: close_call.name
+msgid "Close Call"
+msgstr ""
+
+#. data/achievements.json: close_call.about
+msgid "Pay back a loan shark."
+msgstr ""
+
+#. data/achievements.json: royal_treatment.name
+msgid "Royal Treatment"
+msgstr ""
+
+#. data/achievements.json: royal_treatment.about
+msgid "Stay at a sapphire inn."
+msgstr ""
+
+#. data/achievements.json: under_the_stars.name
+msgid "Under the Stars"
+msgstr ""
+
+#. data/achievements.json: under_the_stars.about
+msgid "Sleep outside."
+msgstr ""
+
+#. data/achievements.json: first_week.name
+msgid "First Week"
+msgstr ""
+
+#. data/achievements.json: first_week.about
+msgid "Reach day 7."
+msgstr ""
+
+#. data/achievements.json: a_month_out.name
+msgid "A Month Out"
+msgstr ""
+
+#. data/achievements.json: a_month_out.about
+msgid "Reach day 30."
 msgstr ""
 
 #. data/credits.json: support_text

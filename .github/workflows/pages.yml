@@ -79,6 +79,7 @@ jobs:
           ~/godot/godot --headless --path game -s res://tests/test_loans.gd
           ~/godot/godot --headless --path game -s res://tests/test_screen_fit.gd
           ~/godot/godot --headless --path game -s res://tests/test_inns.gd
+          ~/godot/godot --headless --path game -s res://tests/test_achievements.gd
           # Every screen, opened with the autoloads running: fails on any script error.
           ~/godot/godot --headless --path game res://tests/smoke_scenes.tscn 2>&1 | tee /tmp/smoke.log
           ! grep -q "SCRIPT ERROR" /tmp/smoke.log

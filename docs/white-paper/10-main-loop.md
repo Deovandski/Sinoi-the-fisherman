@@ -155,6 +155,45 @@ Why these prices: early on a trip costs 5 pearls and a day's catch is roughly 20
 
 Where: every Sleep button (the map's place pop-up, a trip's end, the market) goes home in Sanbi, or to the inn screen anywhere else. Rules: `game/scripts/map/inn.gd`; the screen: `inn_screen.gd`; tests: `test_inns.gd`.
 
+## Achievements (built, #136)
+
+Deovandski (2026-12-03): add achievements; Claude makes up the list; a new option on the main menu; trackers implemented; Google Play achievements later.
+
+- **The list** is in `game/data/achievements.json` (25 to start; names and lines are Claude's, so rename, add or cut freely, but keep an id once Google Play has it):
+
+| Achievement | How | Play points |
+| --- | --- | --- |
+| First Bite | Catch your first fish. | 10 |
+| Full Net | Catch 50 fish. | 20 |
+| Old Hand | Catch 500 fish. | 50 |
+| Night Shift | Catch a fish at night. | 10 |
+| Hash Hunter | Catch a Hash fish. | 20 |
+| Trophy Wall | Catch 10 Hash fish. | 40 |
+| Namesake | Catch a Sanbi. | 15 |
+| Lukewarm Catch | Catch a Fihi. | 15 |
+| Every Fin | Catch every kind of fish. | 75 |
+| First Sale | Sell a fish at a market. | 10 |
+| Amethyst Purse | Hold an amethyst's worth: 50 pearls. | 15 |
+| Aquamarine Purse | Hold an aquamarine's worth: 500 pearls. | 30 |
+| Sapphire Purse | Hold a sapphire's worth: 5,000 pearls. | 60 |
+| Wanderer | Visit 5 places. | 20 |
+| Every Port | Visit every place Sinoi can go. | 75 |
+| Long Haul | Travel 100 circles. | 30 |
+| Seasoned | Reach level 5. | 20 |
+| Master Fisher | Reach level 10. | 50 |
+| Bounty Paid | Hand in a Hash bounty at a Forway embassy. | 20 |
+| Debt Free | Pay back a Forway loan. | 20 |
+| Close Call | Pay back a loan shark. | 25 |
+| Royal Treatment | Stay at a sapphire inn. | 40 |
+| Under the Stars | Sleep outside. | 10 |
+| First Week | Reach day 7. | 15 |
+| A Month Out | Reach day 30. | 40 |
+
+- **Trackers** count the stats behind them in the save (`achievements.stats`), where things happen: a catch (and whether it was at night or a Hash fish, and its kind), a sale, a bounty, a trip between places (circles and places visited), a night's sleep (the day, the sapphire inn, sleeping outside), a level, a loan paid off, and the purse after anything that pays. `game/scripts/achievements/achievements.gd`.
+- **Unlocks** show as a short "Achievement unlocked" toast over any screen (the `AchievementToasts` autoload), and stay through a game over.
+- **The screen**: "Achievements: N of 25" under Play on the home screen opens the list: unlocked ones lit with their date, the rest dim with a progress bar for the ones that take many steps.
+- **Google Play, later**: each achievement has a `play_games_id` (empty) and Play points (735 of Play's 1,000 used, in fives). `game/scripts/achievements/play_games.gd` already reports unlocks and progress (incremental for goals over 1) once a Play Games plugin is in the Android export and the IDs are filled in; until then it does nothing. Steps in `docs/BUILDING.md`.
+
 ## Places hold their own items (idea, later)
 
 Deovandski (2026-12-02): certain places hold certain items, another reason to travel. A tackle shop that only Cruro has, a bait only sold at Deltacross, a treasure only found off Endlessfog. Comes with gear ([#45](https://github.com/Deovandski/Sinoi-the-fisherman/issues/45)).

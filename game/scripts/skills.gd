@@ -58,6 +58,8 @@ static func add_xp(save: Dictionary, amount: int) -> int:
 		p.level = int(p.level) + 1
 		p.points = int(p.points) + int(config().get("points_per_level", 1))
 		gained += 1
+	if gained > 0:
+		Achievements.highest(save, "level", int(p.level))
 	return gained
 
 

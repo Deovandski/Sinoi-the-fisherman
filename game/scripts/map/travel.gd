@@ -128,6 +128,8 @@ static func go(save: Dictionary, to: String) -> Dictionary:
 		return {"ok": false, "reason": "pearls", "trip": trip}
 	save["pearls"] = int(save.get("pearls", 0)) - cost
 	save["location"] = to
+	Achievements.count(save, "circles", int(trip.circles))
+	Achievements.add_to_set(save, "places", to)
 	return {"ok": true, "trip": trip}
 
 

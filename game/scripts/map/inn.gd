@@ -100,6 +100,10 @@ static func stay(save: Dictionary, id: String) -> String:
 	save.play.buff = id if not tier(id).get("buff", {}).is_empty() else ""
 	if not bool(save.play.get("game_over", false)):
 		save.play.energy = wake_energy(id, Skills.max_energy(save), before)
+	if id == "sapphire":
+		Achievements.count(save, "sapphire_inn")
+	elif id == ROUGH:
+		Achievements.count(save, "slept_outside")
 	return outcome
 
 
