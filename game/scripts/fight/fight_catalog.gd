@@ -38,7 +38,7 @@ static func speed() -> float:
 
 
 ## How the fight box looks in `season` (issue #173): the "box" > "seasons"
-## numbers for the season shader; {} for summer, "" or an unknown season.
+## numbers for the season shader; {} for "" or an unknown season.
 static func season_look(season: String) -> Dictionary:
 	entries()
 	var look: Variant = _box.get("seasons", {}).get(season, {})

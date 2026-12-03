@@ -120,10 +120,10 @@ func _test_intro() -> void:
 	waiting.queue_free()
 
 
-## The box takes the season's colours (issue #173); summer is the plain look.
+## The box takes the season's colours (issue #173), summer included.
 func _test_seasons() -> void:
 	for season in Seasons.ALL:
-		_check(season == "summer" or not FightCatalog.season_look(season).is_empty(), "seasons: %s has a look in fight_modes.json" % season)
+		_check(not FightCatalog.season_look(season).is_empty(), "seasons: %s has a look in fight_modes.json" % season)
 	var stage := _stage()
 	_check(stage._view.material == null, "seasons: no season, no recolouring")
 	stage.season = "winter"
@@ -133,10 +133,10 @@ func _test_seasons() -> void:
 		var look := FightCatalog.season_look("winter")
 		_check(Color(m.get_shader_parameter("water_to")).is_equal_approx(Color(str(look.water))), "seasons: the box's water takes winter's colour")
 		_check(int(m.get_shader_parameter("keep_count")) == 5, "seasons: the signal colours are kept as they are")
+	stage.season = ""
+	_check(stage._view.material == null, "seasons: no season is the plain look again")
 	stage.season = "summer"
-	_check(stage._view.material == null, "seasons: summer is the plain look")
-	stage.season = "fall"
-	_check(stage._view.material != null, "seasons: fall recolours it again")
+	_check(stage._view.material != null, "seasons: summer has its own look (dark and sunny)")
 	stage.queue_free()
 
 

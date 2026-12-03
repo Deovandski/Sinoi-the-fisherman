@@ -81,7 +81,7 @@ var _next_player := 0
 var _side := 120.0
 var _view: Control
 ## The season the box is coloured for (issue #173): "spring", "summer",
-## "fall" or "winter" (Seasons.now(save)); "" and "summer" are the plain look.
+## "fall" or "winter" (Seasons.now(save)); "" is the plain look.
 var season := "":
 	set(value):
 		season = value
