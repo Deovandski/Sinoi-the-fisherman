@@ -7,7 +7,7 @@ extends SceneTree
 const SIDE := 120.0
 const DT := 1.0 / 60.0
 ## The chapter 11 modes; each needs an autoplay.
-const MODES := ["leap_run", "leap_hold", "river_run", "current_crossing", "deep_drop", "coral_spiral", "reef_slide", "twin_lures", "line_guard", "wave_ride"]
+const MODES := ["leap_run", "leap_hold", "river_run", "current_crossing", "deep_drop", "coral_spiral", "reef_slide", "twin_lures", "line_guard", "wave_ride", "cast_length", "slingshot_cast", "harpoon_swing", "spinning_snag", "scale_colours", "shadow_taps", "depth_lane"]
 
 var _failures := 0
 

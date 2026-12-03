@@ -125,7 +125,14 @@ Every new mode is in `game/data/fight_modes.json`, can be picked on the fight-bo
 | 7 | Twin Lures | Built (batch 2): two fingers (left half, right half) or one finger switching sides |
 | 8 | Line Guard | Built (batch 2): drag the net to push driftwood and ice away from the bobber |
 | 9 | Wave Ride | Built (batch 2): holding keeps the skiff on the water (and makes it dive); let go at a crest to fly; a landing along the downslope fills, a splash drains |
-| 10–24 | The rest | Coming in batches 3 and 4 |
+| 10 | Cast Length | Built (batch 3): hold to pay out line, let go to cast into the ripple; the middle fills more; the ripple drifts at higher levels |
+| 11 | Slingshot Cast | Built (batch 3): press, drag back, let go; the wind arrow pushes the lure sideways. The wind is random for each cast for now; tying it to the day's weather is a follow-up |
+| 12 | Harpoon Swing | Built (batch 3): the aim swings side to side across the fish's line (and bobs off it at higher levels); tap when it's over the fish |
+| 13 | Spinning Snag | Built (batch 3): tap to throw hooks into the spinning kelp; set enough and the knot is tied; it reverses now and then at higher levels |
+| 14 | Scale Colours | Built (batch 3): tap to kick; get in through the bottom of a ring in your colour, hover inside until the top comes round to it, kick out. Glowing fish between rings change the colour. The four colours are the fight's signal colours, so they look the same in every season |
+| 15 | Shadow Taps | Built (batch 3): four lanes, up to two fingers, touched right where the finger is (no gap) |
+| 16 | Depth Lane | Built (batch 3): drag up and down to stay in the lane |
+| 17–24 | The rest | Coming in batch 4 |
 
 ## Open questions for Deovandski
 
