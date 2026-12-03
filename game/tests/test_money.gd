@@ -14,6 +14,8 @@ func _init() -> void:
 			var tex := Money.icon(ball, px)
 			_check(tex != null and tex.get_width() == px, "%s has a %d px icon" % [ball, px])
 		_check(Money.ball_name(ball) != "", "%s has a name for the money panel" % ball)
+	var pairs := MoneyInfo.rate_pairs()
+	_check(pairs.size() == 3 and str(pairs[0].big) == "sapphire" and int(pairs[0].times) == 10 and str(pairs[2].small) == "pearl" and int(pairs[2].times) == 50, "rate pairs for the pictures: sapphire first, 50 pearls to an amethyst")
 	var rates := MoneyInfo.rates()
 	_check(rates.size() == 3 and rates[0].begins_with("1 Sapphire = 10") and rates[2].begins_with("1 Amethyst = 50"), "the panel's exchange rates: %s" % [rates])
 
