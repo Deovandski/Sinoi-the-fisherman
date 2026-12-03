@@ -3,7 +3,7 @@ extends Control
 ## debug_menu.gd). Placeholder look until the title art exists.
 
 # The support text and links come from data/credits.json, shared with the
-# website (see CLAUDE.md, "One source").
+# website (see CLAUDE.md, "One source"); the credits are behind Support us.
 
 
 var _stats: VBoxContainer
@@ -91,10 +91,16 @@ func _build() -> void:
 	column.add_child(_status)
 
 	column.add_child(_spacer(12))
-	column.add_child(_label(tr(Credits.support_text()), 6, Color("d7e6ec")))
+	# Support us opens the credits (issue #96); GitHub and the game's website
+	# beside it. The words and links: data/credits.json.
+	var support := _button(tr("Support us"), func():
+		Sound.play("ui_tap")
+		SupportPanel.show_for(self))
+	support.custom_minimum_size = Vector2(0, 22)
+	column.add_child(support)
 	column.add_child(_row([
-		_button(tr("eBooks on Amazon"), func(): OS.shell_open(Credits.link("amazon"))),
-		_button(tr("World Lore"), func(): OS.shell_open(Credits.link("world_lore"))),
+		_button(tr("GitHub"), func(): OS.shell_open(Credits.link("github"))),
+		_button(tr("Website"), func(): OS.shell_open(Credits.link("website"))),
 	]))
 	column.add_child(_spacer(8))
 

@@ -1,0 +1,80 @@
+class_name OverlayPanel
+extends Control
+## A panel over the whole screen (issues #91, #96): the screen dims, the
+## panel sits in the middle, and a tap outside it (or close()) shuts it.
+## Extend it and fill `box` in build():
+##
+##   class_name MyPanel extends OverlayPanel
+##   func build() -> void:
+##       super.build()
+##       box.add_child(...)
+##   ...
+##   OverlayPanel.open(MyPanel.new(), some_control)
+
+const WIDTH := 150.0
+
+var box: VBoxContainer
+var border := Color("9fc3d6")
+var _panel: PanelContainer
+
+
+## Puts `panel` over the screen that `from` is on and builds it.
+static func open(panel: OverlayPanel, from: Node) -> OverlayPanel:
+	var host: Node = from.get_tree().current_scene if from.get_tree().current_scene != null else from.get_tree().root
+	host.add_child(panel)
+	panel.build()
+	panel._center.call_deferred()
+	return panel
+
+
+func _ready() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	move_to_front()
+
+
+func build() -> void:
+	var dim := ColorRect.new()
+	dim.color = Color(0.03, 0.05, 0.09, 0.7)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(dim)
+	_panel = PanelContainer.new()
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("101d2c")
+	style.border_color = border
+	style.set_border_width_all(1)
+	style.set_content_margin_all(6)
+	_panel.add_theme_stylebox_override("panel", style)
+	_panel.custom_minimum_size = Vector2(WIDTH, 0)
+	add_child(_panel)
+	box = VBoxContainer.new()
+	box.add_theme_constant_override("separation", 4)
+	_panel.add_child(box)
+
+
+func close() -> void:
+	queue_free()
+
+
+func _center() -> void:
+	_panel.reset_size()
+	_panel.position = ((size - _panel.size) / 2.0).round()
+
+
+## A label for the panel (wrapping when `wrap`).
+func label(text: String, font_size: int, color: Color, wrap := false) -> Label:
+	var l := Label.new()
+	l.text = text
+	l.add_theme_font_size_override("font_size", font_size)
+	l.add_theme_color_override("font_color", color)
+	if wrap:
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.custom_minimum_size = Vector2(WIDTH - 12, 0)
+	return l
+
+
+func _gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and not event.pressed and _panel != null and not _panel.get_global_rect().has_point(event.global_position):
+		close()
+		accept_event()

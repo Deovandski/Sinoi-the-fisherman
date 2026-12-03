@@ -116,7 +116,7 @@ msgid "Throw back"
 msgstr ""
 
 #: scripts/backpack/pack_overlay.gd:68
-#: scripts/ui/settings_panel.gd:51
+#: scripts/ui/settings_panel.gd:21
 msgid "Done"
 msgstr ""
 
@@ -679,19 +679,24 @@ msgid "Play"
 msgstr ""
 
 #: scripts/main.gd:96
-msgid "eBooks on Amazon"
+#: scripts/ui/support_panel.gd:17
+msgid "Support us"
 msgstr ""
 
-#: scripts/main.gd:97
-msgid "World Lore"
+#: scripts/main.gd:102
+msgid "GitHub"
 msgstr ""
 
-#: scripts/main.gd:140
+#: scripts/main.gd:103
+msgid "Website"
+msgstr ""
+
+#: scripts/main.gd:146
 #, c-format
 msgid "%s   Catches: %d"
 msgstr ""
 
-#: scripts/main.gd:141
+#: scripts/main.gd:147
 #: scripts/world_map.gd:88
 #, c-format
 msgid "At %s"
@@ -1039,7 +1044,7 @@ msgid "Music (loops)"
 msgstr ""
 
 #: scripts/sounds_screen.gd:75
-#: scripts/ui/settings_panel.gd:49
+#: scripts/ui/settings_panel.gd:19
 msgid "Sound effects"
 msgstr ""
 
@@ -1240,15 +1245,15 @@ msgid "Tap to close"
 msgstr ""
 
 #: scripts/ui/settings_gear.gd:17
-#: scripts/ui/settings_panel.gd:47
+#: scripts/ui/settings_panel.gd:17
 msgid "Settings"
 msgstr ""
 
-#: scripts/ui/settings_panel.gd:48
+#: scripts/ui/settings_panel.gd:18
 msgid "Music"
 msgstr ""
 
-#: scripts/ui/settings_panel.gd:90
+#: scripts/ui/settings_panel.gd:59
 msgid "Off"
 msgstr ""
 
@@ -1262,6 +1267,18 @@ msgstr ""
 
 #: scripts/ui/status_lights.gd:39
 msgid "AI"
+msgstr ""
+
+#: scripts/ui/support_panel.gd:20
+msgid "eBooks on Amazon"
+msgstr ""
+
+#: scripts/ui/support_panel.gd:20
+msgid "World Lore"
+msgstr ""
+
+#: scripts/ui/support_panel.gd:27
+msgid "Close"
 msgstr ""
 
 #: scripts/ui/ui_parts.gd:48

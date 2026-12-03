@@ -1,5 +1,5 @@
 {
-	"_about": "One source for the credits and the game's descriptions. 'tagline' (one line) is read by tools/web_postexport.py (play page meta description, manifest, <noscript>) and written into game/project.godot (config/description) by tools/sync_site.py. 'description' (a few sentences) is written by tools/sync_site.py into the landing page's meta description, link preview (og:description) and hero paragraph, and the summary line of site/llms.txt. The game reads the credits (title screen, journal links); tools/sync_site.py also writes the support block on the landing page. Edit here, then run python3 tools/sync_site.py. See CLAUDE.md, 'One source'.",
+	"_about": "One source for the credits and the game's descriptions. 'tagline' (one line) is read by tools/web_postexport.py (play page meta description, manifest, <noscript>) and written into game/project.godot (config/description) by tools/sync_site.py. 'description' (a few sentences) is written by tools/sync_site.py into the landing page's meta description, link preview (og:description) and hero paragraph, and the summary line of site/llms.txt. The game reads the credits (title screen, journal links); tools/sync_site.py also writes the support block on the landing page. Edit here, then run python3 tools/sync_site.py. See CLAUDE.md, 'One source'. 'links': 'github' and 'website' are the game's own repository and website (the home screen's GitHub and Website buttons, issue #96).",
 	"name": "Sinoi the Fisherman",
 	"tagline": "An active, touch-first pixel-art fishing game set in the world of #HusbandOutWorld.",
 	"description": "An active, touch-first pixel-art fishing game set in the world of the #HusbandOutWorld series. Fight every fish with taps, slides, spins and two-finger moves. Free, no ads, no in-app purchases, and open source.",
@@ -7,6 +7,8 @@
 	"links": {
 		"amazon": "https://www.amazon.com/dp/B0BT5XM4QC",
 		"world_lore": "https://github.com/Deovandski/Vraki-West-March-Campaign-D-D",
-		"series": "https://husbandoutworld.com/"
+		"series": "https://husbandoutworld.com/",
+		"github": "https://github.com/Deovandski/Sinoi-the-fisherman",
+		"website": "https://deovandski.github.io/Sinoi-the-fisherman/"
 	}
 }
