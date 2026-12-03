@@ -56,7 +56,7 @@ Play ─► intro (first time) ─► map, at Sinoi's place
 ```
 
 - **Trip.** Pick a spot at the place Sinoi is in and Day or Night, pay 5 pearls, fish. Every fish hooked uses one of 10 energy bars, whether it's caught or gets away. A catch goes into the backpack, where the player packs it (Dredge-style, [chapter 08](08-backpack.md)) or throws it back. When the bars are gone, the trip ends.
-- **Market.** The backpack is sold at the place's market. Prices differ by place and change every game day (below).
+- **Market.** The backpack is sold at the place's market, or kept for a better one. Prices differ by place and change every game day (below).
 - **Sleep.** Sinoi sleeps, the energy refills to 10, and a new game day starts. The clock moves only by playing (CLAUDE.md, hard rules); no real-time waiting.
 - **Money.** Start 30 pearls, a trip 5, travel 5 a circle ([chapter 09](09-world-map.md)). Running out leads to loans and the loan sharks ([#49](https://github.com/Deovandski/Sinoi-the-fisherman/issues/49)).
 - **No freshness.** Fish don't spoil (Deovandski, 2026-12-02): packing the backpack is enough to manage.
@@ -67,11 +67,15 @@ Play ─► intro (first time) ─► map, at Sinoi's place
 - Night brings harder fish and, later, the **Hash** variants ([#48](https://github.com/Deovandski/Sinoi-the-fisherman/issues/48), [chapter 02](02-design-direction.md#day-and-night-decided-2026-12-02)). Until those exist, night raises every fish's difficulty a notch and pays a little more *(Claude's placeholder, tuned in data)*.
 - The fishing scene gets a night tint until the night art exists ([chapter 07](07-fishing-scene.md)).
 
-## Markets: prices by place and day
+## Markets: prices by place and day (built, #60)
 
-- Each fish has a **base price per region** (data, not code): a fish from far away is worth more where it's rare, and local fish are cheap at home.
-- Every game day the price moves from the base by a set variance (start: ±25%). The roll is seeded by the day, the place and the fish, so a price doesn't change by reloading, and travelling to a better market is a real choice.
-- The catch's quality and size still scale its price ([chapter 06](06-fish-fights.md)).
+- Each fish has a **base price per region** (`data/markets.json`): a fish from far away is worth more where it's rare, and local fish are cheap at home. Four price regions to start: the Sanbi coast, the islands (Endlessfog, Endlessboil, Tastyleaf), the northern lakes and the west. They're only for prices, not lore. Magatum sells for 1.5x by the northern lakes and 0.9x in Sanbi; Karkoi 0.7x in the west, where it's caught, and 1.4x on the islands.
+- Every game day the price moves from the base by up to ±25%. The roll comes from the day, the place and the fish, so a price doesn't change by reloading, and travelling to a better market is a real choice.
+- A fish's price = its catch value (quality and size from its pearl range, [chapter 06](06-fish-fights.md), 1.2x at night) × the region's factor × the day's swing.
+- **The market screen** lists every fish in the backpack with today's price here and how far today is from this market's usual price (green above, red below). Tap a fish to keep it (to sell somewhere that pays more); **Sell** sells the rest. After a trip it ends with **Sleep**; the Play map's pop-up also has **Market: sell N fish** whenever the backpack has fish. Every place has a market except Hifuna.
+- Selling adds the pearls to the catch log and the journal, so the Journal's average payoff counts trip catches too.
+
+![The end of a trip, rendered natively: Out of energy → To the market; the Sanbi market with today's prices (-14% today); sold; after Sleep, day 2 on the map.](img/2026-12-02-market.png)
 
 ## Places hold their own items (idea, later)
 

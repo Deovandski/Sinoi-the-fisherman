@@ -130,8 +130,17 @@ func _build_popup() -> void:
 	_place_popup.call_deferred()
 
 
-## At Sinoi's place: where to fish, day or night, and go.
+## At Sinoi's place: where to fish, day or night, and go; the market.
 func _build_here(place: Dictionary) -> void:
+	var fish_in_bag := (SaveManager.data.play.get("backpack", {}).get("pieces", []) as Array).size()
+	if fish_in_bag > 0 and Market.has_market(_selected):
+		var market := Button.new()
+		market.text = tr_n("Market: sell %d fish", "Market: sell %d fish", fish_in_bag) % fish_in_bag
+		market.add_theme_font_size_override("font_size", 8)
+		market.pressed.connect(func():
+			Market.after_trip = false
+			get_tree().change_scene_to_file("res://scenes/market.tscn"))
+		_box.add_child(market)
 	var fishing := Travel.fishing(_selected)
 	if fishing.is_empty():
 		_box.add_child(_small(tr("Nothing to fish here yet.")))

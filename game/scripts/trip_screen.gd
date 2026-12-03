@@ -3,8 +3,8 @@ extends Control
 ## the spot picked on the Play map, by day or night. Each fish that bites
 ## uses one energy bar (the bars stand behind him, on the left), caught or
 ## lost. A catch can be kept, and packed into the backpack, or thrown back.
-## When the bars are gone the trip is over: Sinoi sleeps (energy back, a new
-## day) and goes back to the map; the market comes with issue #60.
+## When the bars are gone the trip is over: the market at the place (issue
+## #60), then Sinoi sleeps (energy back, a new day).
 ##
 ## The rules live in scripts/map/trip.gd; this screen only plays them.
 
@@ -226,12 +226,19 @@ func _trip_over() -> void:
 	_dialog.open(null, tr("Out of energy"), [
 		tr_n("%d fish caught this trip", "%d fish caught this trip", _caught) % _caught,
 		tr("Backpack: %d/%d cells") % [_bag.used_cells(), _bag.size.x * _bag.size.y],
-		tr("Time to rest."),
-	], [tr("Sleep")])
+	], [tr("To the market") if _can_sell() else tr("Sleep")])
 
 
-## Energy back, a new day, back to the map (the market comes first in #60).
+func _can_sell() -> bool:
+	return not _bag.pieces.is_empty() and Market.has_market(str(_save.get("location", "")))
+
+
+## The market (it ends with Sleep), or straight to sleep with nothing to sell.
 func _sleep() -> void:
+	if _can_sell():
+		Market.after_trip = true
+		get_tree().change_scene_to_file("res://scenes/market.tscn")
+		return
 	Trip.sleep(_save)
 	SaveManager.save_local()
 	get_tree().change_scene_to_file("res://scenes/play_map.tscn")

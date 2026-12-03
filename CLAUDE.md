@@ -107,6 +107,7 @@ godot --headless --path game -s res://tests/test_world_map.gd
 godot --headless --path game -s res://tests/test_assets.gd
 godot --headless --path game -s res://tests/test_intro.gd
 godot --headless --path game -s res://tests/test_trips.gd
+godot --headless --path game -s res://tests/test_markets.gd
 python3 tools/world_map.py                                              # after the Vraki route table or travel map changes: game/data/routes.json + the placeholder map
 python3 tools/mock_art.py                                               # after changing the mock art: redraws game/assets/placeholder/ and docs/art/mock/
 mkdir -p site/play && godot --headless --path game --export-release "Web" ../site/play/index.html && python3 tools/web_postexport.py site/play

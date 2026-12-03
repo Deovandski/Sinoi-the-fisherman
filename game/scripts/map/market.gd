@@ -1,0 +1,77 @@
+class_name Market
+extends RefCounted
+## Selling fish (issue #60; docs/white-paper/10-main-loop.md). Each fish's
+## price at a place = its catch value x the region's factor for that fish x
+## the day's swing (data/markets.json). The swing comes from the day, the
+## place and the fish, so it holds all day and reloading can't reroll it.
+##
+##   var p := Market.price(piece.data, "Flatland", day)
+##   var total := Market.sell(save, bag, [piece], "Flatland")
+
+const PATH := "res://data/markets.json"
+
+## Set before opening the market screen: true when a trip just ended (the
+## screen then offers Sleep), false when opened from the map.
+static var after_trip := false
+static var _data := {}
+
+
+static func config() -> Dictionary:
+	if _data.is_empty():
+		var file := FileAccess.open(PATH, FileAccess.READ)
+		var parsed: Variant = JSON.parse_string(file.get_as_text()) if file != null else null
+		_data = parsed if typeof(parsed) == TYPE_DICTIONARY else {}
+	return _data
+
+
+static func has_market(place: String) -> bool:
+	return not (config().get("no_market", []) as Array).has(place) and not Travel.place(place).is_empty()
+
+
+## The region's factor for `fish` at `place` (1.0 if it doesn't say).
+static func factor(place: String, fish: String) -> float:
+	for r in config().get("regions", []):
+		if (r.get("places", []) as Array).has(place):
+			return float(r.get("fish", {}).get(fish, 1.0))
+	return 1.0
+
+
+## Today's swing for `fish` at `place`: 1 +/- variance.
+static func swing(day: int, place: String, fish: String) -> float:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = ("%d|%s|%s" % [day, place, fish]).hash()
+	var v := float(config().get("variance", 0.25))
+	return 1.0 + v * (rng.randf() * 2.0 - 1.0)
+
+
+## What a caught fish (a backpack piece's data) sells for here today.
+static func price(catch_data: Dictionary, place: String, day: int) -> int:
+	var fish := str(catch_data.get("fish", ""))
+	var value := float(catch_data.get("value", 0))
+	return maxi(1, roundi(value * factor(place, fish) * swing(day, place, fish)))
+
+
+## Sells `pieces` of `bag` at `place`: pearls into the save, the fish out of
+## the bag, and each sale's pearls into its catch log entry and the journal.
+## Returns the pearls earned.
+static func sell(save: Dictionary, bag: Backpack, pieces: Array, place: String) -> int:
+	var day := int(save.get("play", {}).get("day", 1))
+	var total := 0
+	for piece in pieces:
+		var data: Dictionary = piece.get("data", {})
+		var fish := str(data.get("fish", piece.item))
+		if not data.has("fish"):
+			data = data.duplicate()
+			data["fish"] = fish
+		var p := price(data, place, day)
+		total += p
+		bag.remove(piece)
+		for c in save.get("catches", []):
+			if str(c.get("fish", "")) == fish and str(c.get("caught_at", "")) == str(data.get("caught_at", "-")) and int(c.get("pearls", 0)) == 0:
+				c.pearls = p
+				break
+		var entry: Dictionary = save.get("journal", {}).get(fish, {})
+		if not entry.is_empty():
+			entry.pearls_total = int(entry.get("pearls_total", 0)) + p
+	save.pearls = int(save.get("pearls", 0)) + total
+	return total
