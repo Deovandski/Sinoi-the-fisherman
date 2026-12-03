@@ -107,6 +107,12 @@ func _on_picked(id: String) -> void:
 		Money.plain(_go, tr("You are here"))
 		_go.disabled = true
 		return
+	if Travel.off_limits(id):
+		_map.trip = {}
+		_info.text = _water_line(place) + "\n" + tr("Too dangerous for Sinoi. He'll never go there.")
+		Money.plain(_go, tr("Can't go there"))
+		_go.disabled = true
+		return
 	var trip := Travel.find(here, id)
 	_map.trip = trip
 	if trip.is_empty():

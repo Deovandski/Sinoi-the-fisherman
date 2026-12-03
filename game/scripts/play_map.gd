@@ -258,6 +258,9 @@ func _build_loan() -> void:
 
 ## Another place: the way there, its fare, and what's there.
 func _build_away(place: Dictionary) -> void:
+	if Travel.off_limits(_selected):
+		_box.add_child(_small(tr("Too dangerous for Sinoi. He'll never go there.")))
+		return
 	var trip := Travel.find(_map.here, _selected)
 	if trip.is_empty():
 		_box.add_child(_small(tr("No way there from here.")))

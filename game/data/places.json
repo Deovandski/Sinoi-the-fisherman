@@ -1,31 +1,290 @@
 {
-	"_about": "Places on the world map (issue #47; docs/white-paper/09-world-map.md). 'x' and 'y' are where the place's icon sits on the West March travel map, as a fraction of its width and height (0..1, so any size of map works); hand-placed from a visual scan of the map, because the Vraki code doesn't store positions. 'id' matches the place names in routes.json (generated from the Vraki route table). 'water' is what there is to fish there, from the map; 'fishing' is where Sinoi can fish there: the kind (shore, lake, river or ocean, as the place's water has it) and the spot in spots.json whose background and boat it uses; places without a spot of their own borrow one that looks alike until they get theirs (issue #58). Places with no water (Hifuna, Gandew, Sundeath) have none. 'travel': where a new game starts and the flat price per circle (Deovandski, 2026-12-02; 5 pearls a circle is the Vraki campaign's price of passage on a merchant boat). Names go through tr().",
+	"_about": "Places on the world map (issue #47; docs/white-paper/09-world-map.md). 'x' and 'y' are where the place's icon sits on the West March travel map, as a fraction of its width and height (0..1, so any size of map works); hand-placed from a visual scan of the map, because the Vraki code doesn't store positions. 'id' matches the place names in routes.json (generated from the Vraki route table). 'water' is what there is to fish there, from the map; 'fishing' is where Sinoi can fish there: the kind (shore, lake, river or ocean, as the place's water has it) and the spot in spots.json whose background and boat it uses; places without a spot of their own borrow one that looks alike until they get theirs (issue #58). Places with no water (Hifuna, Gandew, Sundeath) have none. 'travel': where a new game starts and the flat price per circle (Deovandski, 2026-12-02; 5 pearls a circle is the Vraki campaign's price of passage on a merchant boat). Names go through tr(). 'off_limits': places Sinoi never travels to, and never passes through (Deovandski, 2026-12-03, issue #131: Hifuna is too dangerous for him).",
 	"travel": {
 		"start": "Sanbi",
-		"pearls_per_circle": 5
+		"pearls_per_circle": 5,
+		"off_limits": [
+			"Hifuna"
+		]
 	},
 	"places": [
-		{"id": "Sanbi", "name": "Sanbi", "x": 0.6008, "y": 0.5067, "water": "Sea, harbour", "fishing": [{"kind": "shore", "spot": "sanbi_docks"},{"kind": "ocean", "spot": "sanbi_bay"}]},
-		{"id": "Forway", "name": "Forway", "x": 0.44, "y": 0.41, "water": "Coast", "fishing": [{"kind": "shore", "spot": "sanbi_docks"}]},
-		{"id": "Waterfall", "name": "Waterfall", "x": 0.5825, "y": 0.285, "water": "Falls, river", "fishing": [{"kind": "river", "spot": "deltacross"}]},
-		{"id": "Cruro", "name": "Cruro", "x": 0.735, "y": 0.28, "water": "Swamp, channels", "fishing": [{"kind": "river", "spot": "deltacross"}]},
-		{"id": "Tastyleaf", "name": "Tastyleaf", "x": 0.8125, "y": 0.13, "water": "Coast", "fishing": [{"kind": "shore", "spot": "sanbi_docks"}]},
-		{"id": "Hifuna", "name": "Hifuna", "x": 0.59, "y": 0.02, "water": "None (the irradiated north)", "fishing": []},
-		{"id": "Tolerideme", "name": "Tolerideme", "x": 0.57, "y": 0.12, "water": "Lakes", "fishing": [{"kind": "lake", "spot": "flatland_lake"}]},
-		{"id": "Wingarest", "name": "Wingarest", "x": 0.655, "y": 0.125, "water": "Lakes", "fishing": [{"kind": "lake", "spot": "flatland_lake"}]},
-		{"id": "Bahyum", "name": "Bahyum", "x": 0.47, "y": 0.17, "water": "None (fish from Tolerideme)", "fishing": []},
-		{"id": "Flatland", "name": "Flatland", "x": 0.365, "y": 0.23, "water": "Lukewarm Lake", "fishing": [{"kind": "lake", "spot": "flatland_lake"}]},
-		{"id": "Fuhrair", "name": "Fuhrair", "x": 0.3625, "y": 0.04, "water": "Big lake (north end)", "fishing": [{"kind": "lake", "spot": "flatland_lake"}]},
-		{"id": "Old Fuhrair", "name": "Old Fuhrair", "x": 0.33, "y": 0.315, "water": "Rivers", "fishing": [{"kind": "river", "spot": "deltacross"}]},
-		{"id": "Gandew", "name": "Gandew", "x": 0.095, "y": 0.0833, "water": "None (desert)", "fishing": []},
-		{"id": "Sundeath", "name": "Sundeath", "x": 0.0925, "y": 0.525, "water": "None (desert edge)", "fishing": []},
-		{"id": "SweetLake", "name": "SweetLake", "x": 0.0375, "y": 0.76, "water": "Lake", "fishing": [{"kind": "lake", "spot": "flatland_lake"}]},
-		{"id": "Blood", "name": "Blood", "x": 0.1775, "y": 0.785, "water": "Rivers, mountain lakes", "fishing": [{"kind": "river", "spot": "deltacross"},{"kind": "lake", "spot": "flatland_lake"}]},
-		{"id": "Freeish", "name": "Freeish", "x": 0.3, "y": 0.71, "water": "Rivers", "fishing": [{"kind": "river", "spot": "deltacross"}]},
-		{"id": "Ganyrami", "name": "Ganyrami", "x": 0.3575, "y": 0.795, "water": "Coast", "fishing": [{"kind": "shore", "spot": "sanbi_docks"}]},
-		{"id": "Deltacross", "name": "Deltacross", "x": 0.3775, "y": 0.575, "water": "River delta", "fishing": [{"kind": "river", "spot": "deltacross"}]},
-		{"id": "Triangle", "name": "Triangle", "x": 0.58, "y": 0.855, "water": "Stormy coast", "fishing": [{"kind": "shore", "spot": "sanbi_docks"},{"kind": "ocean", "spot": "sanbi_bay"}]},
-		{"id": "Endlessfog", "name": "Endlessfog", "x": 0.7725, "y": 0.685, "water": "Open sea, island", "fishing": [{"kind": "ocean", "spot": "endlessfog"}]},
-		{"id": "Endlessboil", "name": "Endlessboil", "x": 0.8375, "y": 0.765, "water": "A boiling lake", "fishing": [{"kind": "lake", "spot": "flatland_lake"}]}
+		{
+			"id": "Sanbi",
+			"name": "Sanbi",
+			"x": 0.6008,
+			"y": 0.5067,
+			"water": "Sea, harbour",
+			"fishing": [
+				{
+					"kind": "shore",
+					"spot": "sanbi_docks"
+				},
+				{
+					"kind": "ocean",
+					"spot": "sanbi_bay"
+				}
+			]
+		},
+		{
+			"id": "Forway",
+			"name": "Forway",
+			"x": 0.44,
+			"y": 0.41,
+			"water": "Coast",
+			"fishing": [
+				{
+					"kind": "shore",
+					"spot": "sanbi_docks"
+				}
+			]
+		},
+		{
+			"id": "Waterfall",
+			"name": "Waterfall",
+			"x": 0.5825,
+			"y": 0.285,
+			"water": "Falls, river",
+			"fishing": [
+				{
+					"kind": "river",
+					"spot": "deltacross"
+				}
+			]
+		},
+		{
+			"id": "Cruro",
+			"name": "Cruro",
+			"x": 0.735,
+			"y": 0.28,
+			"water": "Swamp, channels",
+			"fishing": [
+				{
+					"kind": "river",
+					"spot": "deltacross"
+				}
+			]
+		},
+		{
+			"id": "Tastyleaf",
+			"name": "Tastyleaf",
+			"x": 0.8125,
+			"y": 0.13,
+			"water": "Coast",
+			"fishing": [
+				{
+					"kind": "shore",
+					"spot": "sanbi_docks"
+				}
+			]
+		},
+		{
+			"id": "Hifuna",
+			"name": "Hifuna",
+			"x": 0.59,
+			"y": 0.02,
+			"water": "None (the irradiated north)",
+			"fishing": []
+		},
+		{
+			"id": "Tolerideme",
+			"name": "Tolerideme",
+			"x": 0.57,
+			"y": 0.12,
+			"water": "Lakes",
+			"fishing": [
+				{
+					"kind": "lake",
+					"spot": "flatland_lake"
+				}
+			]
+		},
+		{
+			"id": "Wingarest",
+			"name": "Wingarest",
+			"x": 0.655,
+			"y": 0.125,
+			"water": "Lakes",
+			"fishing": [
+				{
+					"kind": "lake",
+					"spot": "flatland_lake"
+				}
+			]
+		},
+		{
+			"id": "Bahyum",
+			"name": "Bahyum",
+			"x": 0.47,
+			"y": 0.17,
+			"water": "None (fish from Tolerideme)",
+			"fishing": []
+		},
+		{
+			"id": "Flatland",
+			"name": "Flatland",
+			"x": 0.365,
+			"y": 0.23,
+			"water": "Lukewarm Lake",
+			"fishing": [
+				{
+					"kind": "lake",
+					"spot": "flatland_lake"
+				}
+			]
+		},
+		{
+			"id": "Fuhrair",
+			"name": "Fuhrair",
+			"x": 0.3625,
+			"y": 0.04,
+			"water": "Big lake (north end)",
+			"fishing": [
+				{
+					"kind": "lake",
+					"spot": "flatland_lake"
+				}
+			]
+		},
+		{
+			"id": "Old Fuhrair",
+			"name": "Old Fuhrair",
+			"x": 0.33,
+			"y": 0.315,
+			"water": "Rivers",
+			"fishing": [
+				{
+					"kind": "river",
+					"spot": "deltacross"
+				}
+			]
+		},
+		{
+			"id": "Gandew",
+			"name": "Gandew",
+			"x": 0.095,
+			"y": 0.0833,
+			"water": "None (desert)",
+			"fishing": []
+		},
+		{
+			"id": "Sundeath",
+			"name": "Sundeath",
+			"x": 0.0925,
+			"y": 0.525,
+			"water": "None (desert edge)",
+			"fishing": []
+		},
+		{
+			"id": "SweetLake",
+			"name": "SweetLake",
+			"x": 0.0375,
+			"y": 0.76,
+			"water": "Lake",
+			"fishing": [
+				{
+					"kind": "lake",
+					"spot": "flatland_lake"
+				}
+			]
+		},
+		{
+			"id": "Blood",
+			"name": "Blood",
+			"x": 0.1775,
+			"y": 0.785,
+			"water": "Rivers, mountain lakes",
+			"fishing": [
+				{
+					"kind": "river",
+					"spot": "deltacross"
+				},
+				{
+					"kind": "lake",
+					"spot": "flatland_lake"
+				}
+			]
+		},
+		{
+			"id": "Freeish",
+			"name": "Freeish",
+			"x": 0.3,
+			"y": 0.71,
+			"water": "Rivers",
+			"fishing": [
+				{
+					"kind": "river",
+					"spot": "deltacross"
+				}
+			]
+		},
+		{
+			"id": "Ganyrami",
+			"name": "Ganyrami",
+			"x": 0.3575,
+			"y": 0.795,
+			"water": "Coast",
+			"fishing": [
+				{
+					"kind": "shore",
+					"spot": "sanbi_docks"
+				}
+			]
+		},
+		{
+			"id": "Deltacross",
+			"name": "Deltacross",
+			"x": 0.3775,
+			"y": 0.575,
+			"water": "River delta",
+			"fishing": [
+				{
+					"kind": "river",
+					"spot": "deltacross"
+				}
+			]
+		},
+		{
+			"id": "Triangle",
+			"name": "Triangle",
+			"x": 0.58,
+			"y": 0.855,
+			"water": "Stormy coast",
+			"fishing": [
+				{
+					"kind": "shore",
+					"spot": "sanbi_docks"
+				},
+				{
+					"kind": "ocean",
+					"spot": "sanbi_bay"
+				}
+			]
+		},
+		{
+			"id": "Endlessfog",
+			"name": "Endlessfog",
+			"x": 0.7725,
+			"y": 0.685,
+			"water": "Open sea, island",
+			"fishing": [
+				{
+					"kind": "ocean",
+					"spot": "endlessfog"
+				}
+			]
+		},
+		{
+			"id": "Endlessboil",
+			"name": "Endlessboil",
+			"x": 0.8375,
+			"y": 0.765,
+			"water": "A boiling lake",
+			"fishing": [
+				{
+					"kind": "lake",
+					"spot": "flatland_lake"
+				}
+			]
+		}
 	]
 }

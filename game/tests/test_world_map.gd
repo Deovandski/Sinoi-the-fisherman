@@ -15,6 +15,19 @@ func _initialize() -> void:
 	_test_travel()
 	_test_fishing()
 	await _test_view()
+	# Hifuna is off limits (issue #131): no trips there or through it, and
+	# every other place can still be reached from Sanbi.
+	_check(Travel.off_limits("Hifuna") and Travel.find("Sanbi", "Hifuna").is_empty(), "no way to Hifuna")
+	var blocked := {"location": "Sanbi", "pearls": 99999}
+	_check(str(Travel.go(blocked, "Hifuna").reason) == "off_limits" and str(blocked.location) == "Sanbi", "travelling to Hifuna is refused")
+	for p in Travel.places():
+		var id := str(p.id)
+		if id == "Sanbi" or Travel.off_limits(id):
+			continue
+		var t := Travel.find("Sanbi", id)
+		_check(not t.is_empty(), "%s can still be reached" % id)
+		for leg in t.get("legs", []):
+			_check(not Travel.off_limits(str(leg.to)), "the way to %s doesn't pass through Hifuna" % id)
 	if _failures == 0:
 		print("All world map tests passed.")
 	quit(1 if _failures > 0 else 0)
@@ -63,7 +76,7 @@ func _test_routes() -> void:
 	_check(not far.is_empty() and total == int(far.circles), "a long trip's legs add up to its circles")
 	for p in Travel.places():
 		if str(p.id) != "Sanbi":
-			_check(not Travel.find("Sanbi", str(p.id)).is_empty(), "%s can be reached from Sanbi" % p.id)
+			_check(Travel.off_limits(str(p.id)) or not Travel.find("Sanbi", str(p.id)).is_empty(), "%s can be reached from Sanbi" % p.id)
 	_check(Travel.find("Sanbi", "Sanbi").is_empty() and Travel.find("Sanbi", "Atlantis").is_empty(), "no trip to where you are, or to nowhere")
 
 

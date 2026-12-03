@@ -58,10 +58,17 @@ static func pearls_per_circle() -> int:
 	return int(_travel.get("pearls_per_circle", 5))
 
 
+## Places Sinoi never goes to or through (issue #131: Hifuna, too dangerous).
+static func off_limits(id: String) -> bool:
+	_load()
+	return (_travel.get("off_limits", []) as Array).has(id)
+
+
 ## The fewest circles from `from` to `to`: {"from", "to", "circles",
-## "legs": [{"from", "to", "circles"}]}, or {} if no road or lane joins them.
+## "legs": [{"from", "to", "circles"}]}, or {} if no road or lane joins them
+## (or `to` is off limits; routes never pass through an off-limits place).
 static func find(from: String, to: String) -> Dictionary:
-	if from == to or place(from).is_empty() or place(to).is_empty():
+	if from == to or place(from).is_empty() or place(to).is_empty() or off_limits(to):
 		return {}
 	var dist := {from: 0}
 	var prev := {}
@@ -76,7 +83,7 @@ static func find(from: String, to: String) -> Dictionary:
 		done[u] = true
 		for r in routes():
 			var v := str(r.to) if str(r.from) == u else (str(r.from) if str(r.to) == u else "")
-			if v == "" or done.has(v):
+			if v == "" or done.has(v) or off_limits(v):
 				continue
 			var d := int(dist[u]) + int(r.circles)
 			if not dist.has(v) or d < int(dist[v]):
@@ -105,11 +112,14 @@ static func _read(path: String) -> Dictionary:
 
 ## Travels to `to` from the save's current place, paying the price from its
 ## pearls: {"ok": true, "trip": ...} or {"ok": false, "reason": "no_route" |
-## "here" | "pearls", "trip": ...}. Changes `save` (SaveManager.data) only when ok.
+## "here" | "pearls" | "off_limits", "trip": ...}. Changes `save`
+## (SaveManager.data) only when ok.
 static func go(save: Dictionary, to: String) -> Dictionary:
 	var here := str(save.get("location", start()))
 	if here == to:
 		return {"ok": false, "reason": "here", "trip": {}}
+	if off_limits(to):
+		return {"ok": false, "reason": "off_limits", "trip": {}}
 	var trip := find(here, to)
 	if trip.is_empty():
 		return {"ok": false, "reason": "no_route", "trip": {}}
