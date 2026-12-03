@@ -45,10 +45,27 @@ static func _odds(climate: String) -> Dictionary:
 	return config().get("climates", {}).get(climate, config().get("climates", {}).get("default", {"clear": 1}))
 
 
-## The weather at a place on game day `day`.
+## A climate's odds in a season (issue #160): each weather's weight times
+## the season's factor, and in winter part of the rain falls as snow (not in
+## warm climates).
+static func season_odds(climate: String, season: String) -> Dictionary:
+	var odds := _odds(climate).duplicate()
+	var factors: Dictionary = config().get("seasons", {}).get(season, {})
+	for k in factors:
+		odds[k] = float(odds.get(k, 0)) * float(factors[k])
+	var snow: Dictionary = config().get("snow", {})
+	if season == "winter" and not (snow.get("warm", []) as Array).has(climate):
+		var rain := float(odds.get("rain", 0))
+		var share := float(snow.get("from_rain", 0.0))
+		odds["snow"] = float(odds.get("snow", 0)) + rain * share
+		odds["rain"] = rain * (1.0 - share)
+	return odds
+
+
+## The weather at a place on game day `day` (in that day's season).
 static func at(day: int, place: String) -> String:
 	var climate := climate_of(place)
-	var odds := _odds(climate)
+	var odds := season_odds(climate, Seasons.of(day))
 	var total := 0.0
 	for k in kinds():
 		total += float(odds.get(k, 0))
@@ -129,8 +146,9 @@ static func icon(kind: String) -> ImageTexture:
 		"rain": ["...WWW...", "..WWWWW..", ".WWWWWWW.", "WWWWWWWWW", ".........", ".B..B..B.", "B..B..B..", ".B..B..B.", "B..B..B.."],
 		"storm": ["...GGG...", "..GGGGG..", ".GGGGGGG.", "GGGGGGGGG", "....YY...", "...YY....", "..YYYY...", "....YY...", "...Y....."],
 		"fog": [".........", "WWWW.WWW.", ".........", ".WWWWW.WW", ".........", "WW.WWWWW.", ".........", ".WWWW.WWW", "........."],
+		"snow": ["...WWW...", "..WWWWW..", ".WWWWWWW.", "WWWWWWWWW", ".........", ".S...S...", "...S...S.", ".S...S...", "...S...S."],
 	}
-	var colors := {"Y": Color("feae34"), "W": Color("c0cbdc"), "B": Color("0099db"), "G": Color("5a6988")}
+	var colors := {"Y": Color("feae34"), "W": Color("c0cbdc"), "B": Color("0099db"), "G": Color("5a6988"), "S": Color("ffffff")}
 	var img := Image.create(9, 9, false, Image.FORMAT_RGBA8)
 	img.fill(Color(0, 0, 0, 0))
 	var rows: Array = shapes.get(kind, shapes.clear)

@@ -62,6 +62,37 @@ func _init() -> void:
 		clear_ocean[str(Trip.pick("ocean", false, rng, "", "clear").get("id", ""))] = true
 	_check(clear_ocean.has("magatum"), "Magatum is back when it clears up")
 	_check(Weather.icon("rain") != null and Weather.icon("rain").get_width() == 9, "each weather has a 9x9 icon")
+	# Seasons (issue #160): the weather's odds and the fish change with them.
+	var snow_days := 0
+	var summer_snow := 0
+	var warm_snow := 0
+	for d in range(1, 366 * 2):
+		var w := Weather.at(d, "Sanbi")
+		if w == "snow":
+			snow_days += 1
+			if Seasons.of(d) != "winter":
+				summer_snow += 1
+		if Weather.at(d, "Endlessfog") == "snow" or Weather.at(d, "Gandew") == "snow":
+			warm_snow += 1
+	_check(snow_days > 0 and summer_snow == 0, "snow falls at Sanbi only in winter (%d days in two years)" % snow_days)
+	_check(warm_snow == 0, "no snow in warm places (Endlessfog, the desert)")
+	var winter := Weather.season_odds("sanbi_coast", "winter")
+	var summer := Weather.season_odds("sanbi_coast", "summer")
+	_check(float(winter.snow) > 0.0 and float(winter.rain) < float(summer.rain), "winter turns most of the rain to snow")
+	_check(float(summer.clear) > float(Weather.season_odds("sanbi_coast", "fall").clear), "summer is clearer than fall")
+	_check(Weather.difficulty("snow") > 0.0 and Weather.bite("snow", FishCatalog.entry("bagnazu")) == 0.0, "snow: harder fights, no Bagnazu")
+	_check(Weather.icon("snow") != null and Weather.label("snow") == "Snow", "snow has an icon and a name")
+	_check(is_equal_approx(Seasons.bite("winter", magatum), 0.4) and Seasons.bite("summer", magatum) > 1.0, "Magatum: few in winter, more in summer")
+	_check(Seasons.bite("winter", hash_fish) == 1.0 if not hash_fish.is_empty() else true, "Hash fish don't follow the seasons")
+	_check(Seasons.describe("winter").contains("More Sanbi") and Seasons.describe("winter").contains("Fewer"), "the season's description: %s" % Seasons.describe("winter"))
+	var counts := {"winter": 0, "summer": 0}
+	for season in counts:
+		var r := RandomNumberGenerator.new()
+		r.seed = 5
+		for i in 2000:
+			if str(Trip.pick("ocean", false, r, "", "", season).get("id", "")) == "magatum":
+				counts[season] += 1
+	_check(counts.winter * 2 < counts.summer, "a winter trip brings far fewer Magatum than a summer one (%d vs %d)" % [counts.winter, counts.summer])
 	if _failures == 0:
 		print("All weather tests passed.")
 	quit(1 if _failures > 0 else 0)

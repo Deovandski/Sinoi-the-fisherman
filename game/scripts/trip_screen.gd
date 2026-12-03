@@ -154,7 +154,7 @@ func _next_fish() -> void:
 		return
 	# Today's weather picks who bites and how hard they fight (issue #145).
 	var weather := _weather()
-	var fish := Trip.pick(str(_trip.get("kind", "shore")), _night, _rng, str(_trip.get("place", "")), weather)
+	var fish := Trip.pick(str(_trip.get("kind", "shore")), _night, _rng, str(_trip.get("place", "")), weather, Seasons.now(_save))
 	_fight = FishFight.new(fish, _stage.pad_side())
 	_fight.difficulty_bonus = (Trip.night_difficulty() if _night else 0.0) + Weather.difficulty(weather)
 	# A bite: one bar gone, whatever happens next.
