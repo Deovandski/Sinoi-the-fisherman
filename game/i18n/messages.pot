@@ -553,6 +553,14 @@ msgstr ""
 msgid "Turn the coral!"
 msgstr ""
 
+#: scripts/fight/modes/crab_thieves.gd:47
+msgid "Bait stolen!"
+msgstr ""
+
+#: scripts/fight/modes/crab_thieves.gd:61
+msgid "Bonk!"
+msgstr ""
+
 #: scripts/fight/modes/current_crossing.gd:105
 msgid "Across!"
 msgstr ""
@@ -595,8 +603,74 @@ msgstr ""
 msgid "It dove!"
 msgstr ""
 
+#: scripts/fight/modes/ice_jig.gd:65
+msgid "Nothing's interested"
+msgstr ""
+
+#: scripts/fight/modes/ice_jig.gd:80
+#: scripts/fight/modes/reef_slide.gd:113
+msgid "Hooked!"
+msgstr ""
+
+#: scripts/fight/modes/ice_jig.gd:98
+msgid "Snap!"
+msgstr ""
+
+#: scripts/fight/modes/ice_jig.gd:104
+msgid "Up through the ice!"
+msgstr ""
+
+#: scripts/fight/modes/ice_jig.gd:114
+msgid "Spooked it"
+msgstr ""
+
+#: scripts/fight/modes/ice_jig.gd:167
+msgid "Flick!"
+msgstr ""
+
+#: scripts/fight/modes/knot_tying.gd:52
+msgid "One wrap too many"
+msgstr ""
+
+#: scripts/fight/modes/knot_tying.gd:60
+msgid "A neat knot!"
+msgstr ""
+
+#: scripts/fight/modes/knot_tying.gd:72
+msgid "Too slow"
+msgstr ""
+
+#: scripts/fight/modes/knot_tying.gd:85
+msgid "Slipped"
+msgstr ""
+
+#: scripts/fight/modes/knot_tying.gd:97
+msgid "Not enough wraps"
+msgstr ""
+
+#: scripts/fight/modes/knot_tying.gd:125
+msgid "Trace the knot"
+msgstr ""
+
+#: scripts/fight/modes/knot_tying.gd:133
+#, c-format
+msgid "Wrap it %d times"
+msgstr ""
+
 #: scripts/fight/modes/leap_run.gd:98
 msgid "Hold to swim up!"
+msgstr ""
+
+#: scripts/fight/modes/leaping_catch.gd:39
+msgid "Splash! It got back in"
+msgstr ""
+
+#: scripts/fight/modes/leaping_catch.gd:55
+msgid "Perfect grab!"
+msgstr ""
+
+#: scripts/fight/modes/leaping_catch.gd:55
+msgid "Grabbed"
 msgstr ""
 
 #: scripts/fight/modes/line_guard.gd:51
@@ -605,8 +679,12 @@ msgstr ""
 msgid "Snag!"
 msgstr ""
 
-#: scripts/fight/modes/reef_slide.gd:113
-msgid "Hooked!"
+#: scripts/fight/modes/net_sweep.gd:71
+msgid "Ouch! Spiny!"
+msgstr ""
+
+#: scripts/fight/modes/net_sweep.gd:81
+msgid "Combo!"
 msgstr ""
 
 #: scripts/fight/modes/reel_spin.gd:44
@@ -660,6 +738,27 @@ msgstr ""
 
 #: scripts/fight/modes/river_run.gd:93
 msgid "Nice!"
+msgstr ""
+
+#: scripts/fight/modes/sand_sift.gd:93
+msgid "Washed out!"
+msgstr ""
+
+#: scripts/fight/modes/sand_sift.gd:99
+#, c-format
+msgid "%d of %d kept"
+msgstr ""
+
+#: scripts/fight/modes/sand_sift.gd:104
+msgid "The tide came in"
+msgstr ""
+
+#: scripts/fight/modes/sand_sift.gd:108
+msgid "Shake to settle!"
+msgstr ""
+
+#: scripts/fight/modes/sand_sift.gd:108
+msgid "Rub up and down to settle!"
 msgstr ""
 
 #: scripts/fight/modes/scale_colours.gd:78
@@ -739,6 +838,18 @@ msgstr ""
 msgid "Wrong"
 msgstr ""
 
+#: scripts/fight/modes/tire_it_out.gd:46
+msgid "It ran for open water!"
+msgstr ""
+
+#: scripts/fight/modes/tire_it_out.gd:61
+msgid "Turned back!"
+msgstr ""
+
+#: scripts/fight/modes/tire_it_out.gd:78
+msgid "Too tired"
+msgstr ""
+
 #: scripts/fight/modes/twin_drift.gd:40
 msgid "Both squares!"
 msgstr ""
@@ -777,6 +888,18 @@ msgstr ""
 
 #: scripts/fight/modes/wave_ride.gd:92
 msgid "Too slow! Dive down the waves."
+msgstr ""
+
+#: scripts/fight/modes/weed_cut.gd:80
+msgid "In the net!"
+msgstr ""
+
+#: scripts/fight/modes/weed_cut.gd:85
+msgid "Missed the net"
+msgstr ""
+
+#: scripts/fight/modes/weed_cut.gd:96
+msgid "The weed dragged it off"
 msgstr ""
 
 #: scripts/fish_test.gd:58
@@ -2325,6 +2448,70 @@ msgstr ""
 
 #. data/fight_modes.json: depth_lane.hint
 msgid "Drag up and down to keep the lure inside the fish's depth lane as it scrolls in."
+msgstr ""
+
+#. data/fight_modes.json: net_sweep.name
+msgid "Net Sweep"
+msgstr ""
+
+#. data/fight_modes.json: net_sweep.hint
+msgid "Swipe through the leaping fish to scoop them up; three in one swipe is a combo. Lift your finger before it touches a spiny one."
+msgstr ""
+
+#. data/fight_modes.json: leaping_catch.name
+msgid "Leaping Catch"
+msgstr ""
+
+#. data/fight_modes.json: leaping_catch.hint
+msgid "Tap the fish at the very top of its jump to grab it."
+msgstr ""
+
+#. data/fight_modes.json: weed_cut.name
+msgid "Weed Cut"
+msgstr ""
+
+#. data/fight_modes.json: weed_cut.hint
+msgid "Swipe across a weed strand to cut it. Cut the last one when the swing will drop the fish into the net."
+msgstr ""
+
+#. data/fight_modes.json: ice_jig.name
+msgid "Ice Jig"
+msgstr ""
+
+#. data/fight_modes.json: ice_jig.hint
+msgid "Move your finger up and down to jig. When the rod tip flashes, flick up hard. Then hold to reel, let go to ease off: keep the gauge in the green."
+msgstr ""
+
+#. data/fight_modes.json: knot_tying.name
+msgid "Knot Tying"
+msgstr ""
+
+#. data/fight_modes.json: knot_tying.hint
+msgid "Trace the knot from the green dot to the end without slipping off, then tap exactly the number of wraps it asks for."
+msgstr ""
+
+#. data/fight_modes.json: sand_sift.name
+msgid "Sand Sift"
+msgstr ""
+
+#. data/fight_modes.json: sand_sift.hint
+msgid "Shake the phone (or rub up and down) to settle the treasures, then tilt the pan (hold a finger to one side, or tilt the phone) to wash the sand out. Not too steep."
+msgstr ""
+
+#. data/fight_modes.json: crab_thieves.name
+msgid "Crab Thieves"
+msgstr ""
+
+#. data/fight_modes.json: crab_thieves.hint
+msgid "Tap the crabs as they pop out of their holes, before they grab the bait."
+msgstr ""
+
+#. data/fight_modes.json: tire_it_out.name
+msgid "Tire It Out"
+msgstr ""
+
+#. data/fight_modes.json: tire_it_out.hint
+msgid "The fish runs for open water at the top. Tap ahead of it to throw a pebble: a close splash turns it back. Throws cost stamina."
 msgstr ""
 
 #. data/places.json: Sanbi.water

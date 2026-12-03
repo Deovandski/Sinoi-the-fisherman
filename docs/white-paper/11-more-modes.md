@@ -132,7 +132,16 @@ Every new mode is in `game/data/fight_modes.json`, can be picked on the fight-bo
 | 14 | Scale Colours | Built (batch 3): tap to kick; get in through the bottom of a ring in your colour, hover inside until the top comes round to it, kick out. Glowing fish between rings change the colour. The four colours are the fight's signal colours, so they look the same in every season |
 | 15 | Shadow Taps | Built (batch 3): four lanes, up to two fingers, touched right where the finger is (no gap) |
 | 16 | Depth Lane | Built (batch 3): drag up and down to stay in the lane |
-| 17–24 | The rest | Coming in batch 4 |
+| 17 | Net Sweep | Built (batch 4): swipe through leaping fish, up to two fingers, touched right under the finger; three in one swipe is a combo; lift before a spiny one |
+| 18 | Leaping Catch | Built (batch 4): tap the fish at the top of its jump; the closer to the top, the more it fills |
+| 19 | Weed Cut | Built (batch 4): swipe across strands to cut them; the fish swings on the rest (real rope physics); cut the last so it drops into the net |
+| 20 | Ice Jig | Built (batch 4): jig by moving the finger up and down, flick up hard on the flash, then hold and let go to keep the gauge in the green. Not yet tied to winter: a fish or a place can pick it like any mode |
+| 21 | Knot Tying | Built (batch 4) as a fight section for now: trace the knot, then tap the exact number of wraps. Whether it becomes a step before legendary fish that sets the line's strength is still an open question below |
+| 22 | Sand Sift | Built (batch 4): shake (or rub up and down) to settle, tilt (finger left or right of the middle, or the phone) to wash the sand out; too steep, or too soon, loses treasures. A fight section for now, like Knot Tying |
+| 23 | Crab Thieves | Built (batch 4): six holes round the bait box, up to two fingers |
+| 24 | Tire It Out | Built (batch 4): tap ahead of the fish to throw a pebble; a close splash turns it back to the net; throws cost stamina |
+
+Every chapter 11 mode is now playable on the fight-box test screen, with a Demo. None is in a fish's sections yet: which ones stay, and for which fish, comes from the playtests.
 
 ## Open questions for Deovandski
 
