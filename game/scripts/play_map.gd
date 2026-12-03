@@ -11,6 +11,7 @@ signal fishing_chosen(place: String, fishing: Dictionary, night: bool)
 const ZOOM_TIME := 1.4
 const POPUP_W := 136.0
 
+var _season: Button
 var _map: MapView
 var _status: HBoxContainer
 var _danger: DangerBar
@@ -69,6 +70,15 @@ func _ready() -> void:
 	_box = VBoxContainer.new()
 	_box.add_theme_constant_override("separation", 2)
 	_popup.add_child(_box)
+
+	# The season (issue #154): the map stays the same all year, so a badge on
+	# its top left says which season it is; pressing it opens the calendar.
+	var season := Seasons.now(SaveManager.data)
+	_season = UiParts.small_button(Seasons.label(season), func(): get_tree().change_scene_to_file("res://scenes/calendar.tscn"))
+	_season.icon = Seasons.icon(season)
+	_season.tooltip_text = tr("Calendar")
+	_season.position = Vector2(10, 20)
+	add_child(_season)
 
 	_danger = DangerBar.new()
 	add_child(_danger)

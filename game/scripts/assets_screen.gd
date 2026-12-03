@@ -2,7 +2,9 @@ extends Control
 ## Debug › Assets (issue #56): every piece of art in the game, by category.
 ## Pick a category, tap a tile to preview it, and tap the preview (or ‹ ›)
 ## to cycle through its animations, layers or sizes. The list comes from the
-## art folders (AssetCatalog), so new art appears here by itself.
+## art folders (AssetCatalog), so new art appears here by itself. The toggles
+## at the top (issue #154) show every preview below in a season, by day or
+## at night; they start on the game's own season.
 
 const TILE := Vector2(42, 34)
 
@@ -16,6 +18,9 @@ var _items: Array[Dictionary] = []
 var _selected := 0
 var _lights: StatusLights
 var _counts: Label
+var _season := "summer"
+var _night := false
+var _season_name: Label
 
 
 func _ready() -> void:
@@ -63,23 +68,52 @@ func _ready() -> void:
 		_picker.add_item(tr("%s (%d)") % [tr(AssetCatalog.category_name(cat)), AssetCatalog.items_in(cat).size()])
 	_picker.item_selected.connect(_show_category)
 
+	# Season and day / night (issue #154): every preview below follows them.
+	_season = Seasons.now(SaveManager.data)
+	var toggles := HBoxContainer.new()
+	toggles.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	toggles.offset_left = 2
+	toggles.offset_right = -2
+	toggles.offset_top = 34
+	toggles.offset_bottom = 48
+	toggles.add_theme_constant_override("separation", 2)
+	add_child(toggles)
+	var seasons := ButtonGroup.new()
+	for season in Seasons.ALL:
+		var b := _toggle("", Seasons.icon(season), seasons, season == _season, func(): _set_look(season, _night))
+		b.tooltip_text = Seasons.label(season)
+		b.size_flags_horizontal = Control.SIZE_FILL
+		b.custom_minimum_size = Vector2(18, 0)
+		toggles.add_child(b)
+	_season_name = UiParts.small_label(Color("ffd166"))
+	_season_name.text = Seasons.label(_season)
+	_season_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_season_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	toggles.add_child(_season_name)
+	var times := ButtonGroup.new()
+	for night in [false, true]:
+		var t := _toggle(tr("Night") if night else tr("Day"), null, times, not night, func(): _set_look(_season, night))
+		t.size_flags_horizontal = Control.SIZE_FILL
+		t.custom_minimum_size = Vector2(30, 0)
+		toggles.add_child(t)
+
 	_preview = AssetPreview.new()
 	_preview.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	_preview.offset_left = 2
 	_preview.offset_right = -2
-	_preview.offset_top = 35
-	_preview.offset_bottom = 185
+	_preview.offset_top = 51
+	_preview.offset_bottom = 201
 	_preview.tapped.connect(func(): _step(1))
 	add_child(_preview)
 	# The picked item's lights: AI / Illustrator WIP / Done! (issue #75).
 	var plate := ColorRect.new()
 	plate.color = Color(0.03, 0.06, 0.1, 0.8)
-	plate.position = Vector2(4, 37)
+	plate.position = Vector2(4, 53)
 	plate.size = Vector2(76, 30)
 	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(plate)
 	_lights = StatusLights.new()
-	_lights.position = Vector2(6, 38)
+	_lights.position = Vector2(6, 54)
 	_lights.size = _lights.get_combined_minimum_size()
 	add_child(_lights)
 
@@ -87,8 +121,8 @@ func _ready() -> void:
 	row.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	row.offset_left = 2
 	row.offset_right = -2
-	row.offset_top = 187
-	row.offset_bottom = 201
+	row.offset_top = 203
+	row.offset_bottom = 217
 	row.add_theme_constant_override("separation", 3)
 	add_child(row)
 	row.add_child(UiParts.small_button("‹", func(): _step(-1)))
@@ -103,7 +137,7 @@ func _ready() -> void:
 	scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
 	scroll.offset_left = 2
 	scroll.offset_right = -2
-	scroll.offset_top = 204
+	scroll.offset_top = 220
 	scroll.offset_bottom = -2
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	add_child(scroll)
@@ -115,6 +149,35 @@ func _ready() -> void:
 
 	if not _categories.is_empty():
 		_show_category(0)
+
+
+func _toggle(text: String, icon: Texture2D, group: ButtonGroup, on: bool, action: Callable) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.icon = icon
+	b.toggle_mode = true
+	b.button_group = group
+	b.button_pressed = on
+	b.focus_mode = Control.FOCUS_NONE
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.clip_text = true
+	b.add_theme_font_size_override("font_size", 6)
+	b.add_theme_constant_override("h_separation", 1)
+	b.add_theme_color_override("font_pressed_color", Color("ffd166"))
+	b.add_theme_color_override("font_hover_pressed_color", Color("ffd166"))
+	b.pressed.connect(action)
+	return b
+
+
+func _set_look(season: String, night: bool) -> void:
+	_season = season
+	_night = night
+	_season_name.text = Seasons.label(season)
+	_preview.season = season
+	_preview.night = night
+	for tile in _tiles:
+		tile.season = season
+		tile.night = night
 
 
 func _show_category(index: int) -> void:
@@ -129,6 +192,8 @@ func _show_category(index: int) -> void:
 		var tile := AssetPreview.new()
 		tile.custom_minimum_size = TILE
 		tile.item = _items[i]
+		tile.season = _season
+		tile.night = _night
 		tile.tapped.connect(_select.bind(i))
 		cell.add_child(tile)
 		var led := StatusLights.new(AssetStatus.state(AssetCatalog.key_of(_items[i])), true)
@@ -155,6 +220,8 @@ func _select(index: int) -> void:
 	for i in _tiles.size():
 		_tiles[i].backdrop = Color("27435c") if i == index else Color("08121c")
 	_preview.item = _items[index]
+	_preview.season = _season
+	_preview.night = _night
 	_lights.state = AssetStatus.state(AssetCatalog.key_of(_items[index]))
 	_update_info()
 

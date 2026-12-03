@@ -25,6 +25,12 @@ const HUD := Color("262b44")
 const TAGS_WITH_LINE := ["wait", "hook", "reel", "strain", "shake", "tug"]
 
 ## The fight box this scene sits above (it reads its layout and state).
+## Until the night art exists (issue #48), night scenes are tinted this colour.
+const NIGHT_TINT := Color(0.5, 0.56, 0.86)
+## The season the backgrounds are drawn in (issue #154): "spring", "summer",
+## "fall" or "winter" (Seasons.of(day)). Set it before set_spot(); "" is summer.
+var season := ""
+
 var stage: FightStage
 ## Rows above this belong to the screen's own controls.
 var scene_top := 0.0
@@ -82,11 +88,15 @@ func set_spot(id: String) -> void:
 	spot_id = str(s.id)
 	var art := str(s.art)
 	_layers.clear()
+	# The season's version of each layer (issue #154), else summer's (the plain one).
+	var seasonal := "%s_%s" % [art, season] if season != "" and season != "summer" else art
 	for layer in ["sky", "clouds", "far", "near", "fg"]:
-		var path := "%s_%s.png" % [art, layer]
-		if ResourceLoader.exists(path):
-			_layers[layer] = load(path)
-	_water = Sheet.open(art + "_water")
+		for base in [seasonal, art]:
+			var path := "%s_%s.png" % [base, layer]
+			if ResourceLoader.exists(path):
+				_layers[layer] = load(path)
+				break
+	_water = Sheet.open((seasonal if FileAccess.file_exists(seasonal + "_water.json") else art) + "_water")
 	_info = _read_json(art + ".json")
 	if _layers.has("sky"):
 		_sky_top = (_layers.sky as Texture2D).get_image().get_pixel(0, 0)

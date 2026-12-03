@@ -79,7 +79,7 @@ Prototypes of these, plus the modes from issue #1, are in [chapter 04](04-fight-
 
 ## Bait and tackle (direction decided; item list proposed)
 
-With no seasons, **bait and region become the main levers for which fish bite** (and, since 2026-12-02, the time of day: see [Day and night](#day-and-night-decided-2026-12-02)), and **tackle becomes the main lever for difficulty**. Stardew's items, translated to the fight box (verify Stardew details against the [Stardew Valley Wiki](https://stardewvalleywiki.com/Fishing) before final balancing):
+With no seasons deciding which fish bite (the seasons came back on 2026-12-03, issue #154, but so far only change the backgrounds), **bait and region become the main levers for which fish bite** (and, since 2026-12-02, the time of day: see [Day and night](#day-and-night-decided-2026-12-02)), and **tackle becomes the main lever for difficulty**. Stardew's items, translated to the fight box (verify Stardew details against the [Stardew Valley Wiki](https://stardewvalleywiki.com/Fishing) before final balancing):
 
 | Stardew item | Stardew effect | Fight-box version |
 | --- | --- | --- |

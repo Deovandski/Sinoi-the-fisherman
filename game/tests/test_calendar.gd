@@ -35,6 +35,19 @@ func _init() -> void:
 	_check(DayLog.on(save, 2).size() == 3 and DayLog.on(save, 3).is_empty(), "the catches of one day")
 	_check(DayLog.place_on(save, 5) == "Waterfall" and DayLog.place_on(save, 4) == "", "where he fished that day")
 	_check(SaveManager.VERSION >= 22, "the save is v22 or later (catches carry their day)")
+	# Seasons (issue #154): the months are the seasons.
+	_check(Seasons.of(1) == "winter" and Seasons.of(47) == "winter", "the game starts in winter (Adrian)")
+	_check(Seasons.of(48) == "spring" and Seasons.of(48 + 85) == "summer" and Seasons.of(48 + 85 + 110) == "fall" and Seasons.of(48 + 365) == "spring", "Asa spring, Paulin summer, Moacir fall")
+	_check(Seasons.label("winter") == "Winter" and Seasons.now({"play": {"day": 60}}) == "spring", "names and the save's season")
+	for season in Seasons.ALL:
+		_check(Seasons.icon(season) != null and Seasons.icon(season).get_width() == 9, "%s has a 9x9 icon" % season)
+	# Every spot has its seasons' backgrounds.
+	for spot in SpotCatalog.spots():
+		var art := str(spot.art)
+		for season in ["spring", "fall", "winter"]:
+			_check(ResourceLoader.exists("%s_%s_far.png" % [art, season]) and FileAccess.file_exists("%s_%s_water.json" % [art, season]), "%s has a %s background" % [spot.id, season])
+	var spots := AssetCatalog.items_in("spots")
+	_check(spots.size() == SpotCatalog.spots().size() and spots.all(func(i): return i.kind == "spot"), "the seasons' layers belong to their spot in Debug › Assets (%d items)" % spots.size())
 	if _failures == 0:
 		print("All calendar tests passed.")
 	quit(1 if _failures > 0 else 0)

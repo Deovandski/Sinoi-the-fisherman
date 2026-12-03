@@ -1,0 +1,119 @@
+{
+ "frames": [
+  {
+   "filename": "bg_flatland_lake_spring_water 0.aseprite",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 400
+   },
+   "duration": 166
+  },
+  {
+   "filename": "bg_flatland_lake_spring_water 1.aseprite",
+   "frame": {
+    "x": 180,
+    "y": 0,
+    "w": 180,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 400
+   },
+   "duration": 166
+  },
+  {
+   "filename": "bg_flatland_lake_spring_water 2.aseprite",
+   "frame": {
+    "x": 360,
+    "y": 0,
+    "w": 180,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 400
+   },
+   "duration": 166
+  },
+  {
+   "filename": "bg_flatland_lake_spring_water 3.aseprite",
+   "frame": {
+    "x": 540,
+    "y": 0,
+    "w": 180,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 400
+   },
+   "duration": 166
+  }
+ ],
+ "meta": {
+  "app": "tools/mock_art.py (placeholder; replace with the Aseprite export)",
+  "version": "1",
+  "image": "bg_flatland_lake_spring_water.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 720,
+   "h": 400
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "loop",
+    "from": 0,
+    "to": 3,
+    "direction": "forward"
+   }
+  ],
+  "layers": [
+   {
+    "name": "bg_flatland_lake_spring_water",
+    "opacity": 255,
+    "blendMode": "normal"
+   }
+  ],
+  "slices": []
+ }
+}
