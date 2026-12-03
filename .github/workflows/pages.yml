@@ -91,6 +91,10 @@ jobs:
           ~/godot/godot --headless --path game res://tests/lifecycle.tscn 2>&1 | tee /tmp/life.log
           ! grep -q "SCRIPT ERROR" /tmp/life.log
           grep -q "LIFECYCLE OK" /tmp/life.log
+          # A new game starts with the starting pearls (issue #135).
+          ~/godot/godot --headless --path game res://tests/new_game.tscn 2>&1 | tee /tmp/newgame.log
+          ! grep -q "SCRIPT ERROR" /tmp/newgame.log
+          grep -q "NEW GAME OK" /tmp/newgame.log
 
       - name: Shared site pieces match their one source; game strings match messages.pot
         run: |
