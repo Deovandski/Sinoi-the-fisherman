@@ -7,7 +7,7 @@ extends SceneTree
 const SIDE := 120.0
 const DT := 1.0 / 60.0
 ## The chapter 11 modes; each needs an autoplay.
-const MODES := ["leap_run", "leap_hold", "river_run", "current_crossing", "deep_drop", "coral_spiral", "reef_slide", "twin_lures", "line_guard", "wave_ride", "cast_length", "slingshot_cast", "harpoon_swing", "spinning_snag", "scale_colours", "shadow_taps", "depth_lane", "net_sweep", "leaping_catch", "weed_cut", "ice_jig", "knot_tying", "sand_sift", "crab_thieves", "tire_it_out"]
+const MODES := ["leap_hold", "river_run", "current_crossing", "deep_drop", "coral_spiral", "reef_slide", "line_guard", "wave_ride", "cast_length", "slingshot_cast", "harpoon_swing", "spinning_snag", "scale_colours", "shadow_taps", "depth_lane", "net_sweep", "leaping_catch", "weed_cut", "ice_jig", "knot_tying", "sand_sift", "crab_thieves", "tire_it_out"]
 
 var _failures := 0
 
@@ -88,20 +88,18 @@ func _test_river_run() -> void:
 
 
 func _test_leap_run() -> void:
-	var m := FightCatalog.create("leap_run", SIDE, {"seed": 2}, 0.5)
-	var y0: float = m.fish_y
-	m.touch(0, Vector2(60, 60), true)
-	m.step(DT, {0: Vector2(60, 60)})
-	_check(m.fish_y < y0, "leap run: a tap kicks the fish up")
-	var sink := FightCatalog.create("leap_run", SIDE, {"seed": 2}, 0.5)
-	for f in 30:
-		sink.step(DT, {})
-	_check(sink.fish_y > y0, "leap run: left alone it sinks")
-	_check(FightCatalog.create("leap_run", SIDE, {}, 0.0).gap_size() > FightCatalog.create("leap_run", SIDE, {}, 1.0).gap_size(), "leap run: the gaps shrink with difficulty")
 	var hold := FightCatalog.create("leap_hold", SIDE, {"seed": 2}, 0.5)
+	var y0: float = hold.fish_y
 	for f in 20:
 		hold.step(DT, {0: Vector2(60, 60)})
-	_check(hold.fish_y < y0 and hold.holds(), "leap run (hold): holding swims up")
+	_check(hold.fish_y < y0, "leap run (hold): holding swims up")
+	var sink := FightCatalog.create("leap_hold", SIDE, {"seed": 2}, 0.5)
+	for f in 20:
+		sink.step(DT, {})
+	_check(sink.fish_y > y0, "leap run (hold): letting go sinks")
+	_check(FightCatalog.create("leap_hold", SIDE, {}, 0.0).width() > FightCatalog.create("leap_hold", SIDE, {}, 1.0).width(), "leap run (hold): the wave narrows with difficulty")
+	_check(FightCatalog.gap("leap_hold") == 0.0, "leap run (hold): no finger gap (Deo's playtest, #177)")
+	_check(FightCatalog.entry("leap_run").is_empty() and FightCatalog.entry("twin_lures").is_empty(), "Leap Run (tap) and Twin Lures are gone (#177)")
 
 
 func _check(ok: bool, label: String) -> void:
