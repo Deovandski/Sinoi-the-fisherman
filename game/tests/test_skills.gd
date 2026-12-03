@@ -25,12 +25,18 @@ func _init() -> void:
 	_check(Skills.spend(save, "energy") and Skills.max_energy(save) == 11, "an Energy point adds a bar")
 	_check(Skills.spend(save, "barter") and is_equal_approx(Skills.market_bonus(save), 1.05), "a Bartering point: markets pay 5% more")
 	_check(is_equal_approx(Skills.loan_rate(save, 0.07), 0.06) and is_equal_approx(Skills.loan_rate(save, 0.01), 0.01), "and loans cost 1% less, never under 1%")
+	_check(Skills.forecast_days(save) == 0 and Skills.forecast(save, "Sanbi").is_empty(), "no Fish sense: no weather ahead")
 	_check(Skills.spend(save, "sense") and Skills.sensed(save) == ["karkoi"], "a Fish sense point: a sense for the first fish")
+	_check(Skills.forecast_days(save) == 1, "a Fish sense point: the weather one day ahead (issue #147)")
+	var ahead := Skills.forecast(save, "Sanbi")
+	var today := int(save.play.get("day", 1))
+	_check(ahead.size() == 1 and int(ahead[0].day) == today + 1 and str(ahead[0].kind) == Weather.at(today + 1, "Sanbi"), "the forecast is tomorrow's real weather there")
 	_check(not Skills.spend(save, "sense") and int(p.points) == 0, "no points, no spending")
 	p.points = 99
 	for i in 30:
 		Skills.spend(save, "sense")
 	_check(Skills.level(save, "sense") == Skills.max_level("sense") and Skills.sensed(save).size() == 10, "Fish sense stops at its cap: every fish known")
+	_check(Skills.forecast_days(save) == 10 and Skills.forecast(save, "Triangle").size() == 10, "and the weather ten days ahead")
 
 	# Where and when.
 	var lake := Skills.sense_at(save, "Flatland", "lake")

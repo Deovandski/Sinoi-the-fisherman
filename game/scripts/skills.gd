@@ -7,6 +7,7 @@ extends RefCounted
 ##   Skills.spend(save, "energy")                             # a skill point
 ##   Skills.max_energy(save)                                  # 10 + energy points
 ##   Skills.sensed(save)                                      # fish ids Sinoi has a sense for
+##   Skills.forecast_days(save)                               # days of weather he senses ahead
 
 const PATH := "res://data/skills.json"
 const NAMES := ["energy", "barter", "sense"]
@@ -121,6 +122,24 @@ static func loan_rate(save: Dictionary, base_rate: float) -> float:
 static func sensed(save: Dictionary) -> Array:
 	var order: Array = config().get("skills", {}).get("sense", {}).get("order", [])
 	return order.slice(0, mini(level(save, "sense") + Inn.sense_bonus(save), order.size()))
+
+
+## How many days ahead Sinoi senses the weather (issue #147): Fish sense
+## points (and an inn's sense bonus) times `forecast_days`, up to `forecast_max`.
+static func forecast_days(save: Dictionary) -> int:
+	var s: Dictionary = config().get("skills", {}).get("sense", {})
+	var points := level(save, "sense") + Inn.sense_bonus(save)
+	return clampi(points * int(s.get("forecast_days", 1)), 0, int(s.get("forecast_max", 10)))
+
+
+## The weather Sinoi senses at `place` from tomorrow on: [{"day", "kind"}...],
+## as many days as forecast_days(); empty without Fish sense.
+static func forecast(save: Dictionary, place: String) -> Array:
+	var today := int(save.get("play", {}).get("day", 1))
+	var out := []
+	for i in forecast_days(save):
+		out.append({"day": today + 1 + i, "kind": Weather.at(today + 1 + i, place)})
+	return out
 
 
 ## Sensed fish that bite at `place` in `kind` water (any kind if ""), by time:

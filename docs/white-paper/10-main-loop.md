@@ -236,6 +236,14 @@ Deovandski (2026-12-03): weather changes fishing; some fish are easier, some har
 - The game has no seasons, so the weather doesn't follow the months.
 - Data: `game/data/weather.json`. Rules: `game/scripts/map/weather.gd`. Drawing: `game/scripts/ui/weather_overlay.gd`. Tests: `test_weather.gd`.
 
+### Sensing the weather ahead (built, #147)
+
+- Fish sense now also senses the weather: each point (and an inn's sense bonus) adds one more day ahead, up to 10 (`forecast_days` and `forecast_max` in `skills.json`). With no points Sinoi only knows today's weather.
+- A place's map pop-up shows "Sensed ahead:" with an icon for each day; hovering one gives its date and weather.
+- The calendar shows those days' weather where Sinoi is, and tapping one says what it does to the fishing ("Fish sense: Cloudy at Sanbi. More Magatum, Sanbi."). The `>` button reaches next month once the forecast does.
+- Sinoi's screen says how far ahead he senses it.
+- Rules: `Skills.forecast_days()` and `Skills.forecast()`. Tests: `test_skills.gd`.
+
 ## Places hold their own items (idea, later)
 
 Deovandski (2026-12-02): certain places hold certain items, another reason to travel. A tackle shop that only Cruro has, a bait only sold at Deltacross, a treasure only found off Endlessfog. Comes with gear ([#45](https://github.com/Deovandski/Sinoi-the-fisherman/issues/45)).

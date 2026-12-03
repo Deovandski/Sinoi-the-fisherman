@@ -161,6 +161,25 @@ func _build_popup() -> void:
 	says.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sky.add_child(says)
 	_box.add_child(sky)
+	# Fish sense: the weather of the days ahead (issue #147).
+	var ahead := Skills.forecast(SaveManager.data, _selected)
+	if not ahead.is_empty():
+		var row := HFlowContainer.new()
+		row.add_theme_constant_override("h_separation", 2)
+		row.add_theme_constant_override("v_separation", 1)
+		row.custom_minimum_size.x = POPUP_W - 8
+		var label := UiParts.small_label(Color("9fc3d6"))
+		label.text = tr("Sensed ahead:")
+		row.add_child(label)
+		for f in ahead:
+			var icon := TextureRect.new()
+			icon.texture = Weather.icon(str(f.kind))
+			icon.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+			icon.custom_minimum_size = Vector2(9, 9)
+			icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			icon.tooltip_text = "%s: %s" % [VrakiDate.short(int(f.day)), Weather.label(str(f.kind))]
+			row.add_child(icon)
+		_box.add_child(row)
 	if _selected == _map.here:
 		_build_here(place)
 	else:
