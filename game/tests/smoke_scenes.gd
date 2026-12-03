@@ -4,6 +4,7 @@ extends Node
 ## Run: godot --headless --path game res://tests/smoke_scenes.tscn
 ## It prints SMOKE OK when every screen opened; CI also fails on any
 ## "SCRIPT ERROR" in the output. The save is a fresh one, never written.
+## It also checks every list can be flicked (issue #156: TouchScroll).
 
 const FRAMES := 20
 
@@ -30,6 +31,12 @@ func _ready() -> void:
 		get_tree().current_scene = n
 		for i in FRAMES:
 			await get_tree().process_frame
+		# Flick to scroll (issue #157): nothing plain inside a list may stop the touch.
+		if is_instance_valid(n):
+			for sc in n.find_children("*", "ScrollContainer", true, false):
+				for c in sc.find_children("*", "Control", true, false):
+					if TouchScroll.blocks_scroll(c):
+						print("SCRIPT ERROR: %s: %s (%s) inside a list stops the touch, so the list can't be flicked" % [path, c.name, c.get_class()])
 		if is_instance_valid(n):
 			n.queue_free()
 		await get_tree().process_frame
