@@ -44,10 +44,17 @@ static func swing(day: int, place: String, fish: String) -> float:
 	return 1.0 + v * (rng.randf() * 2.0 - 1.0)
 
 
+## A Hash fish pays a bounty for proof, the same everywhere (issue #48).
+static func is_bounty(fish: String) -> bool:
+	return bool(FishCatalog.entry(fish).get("bounty", false))
+
+
 ## What a caught fish (a backpack piece's data) sells for here today.
 static func price(catch_data: Dictionary, place: String, day: int) -> int:
 	var fish := str(catch_data.get("fish", ""))
 	var value := float(catch_data.get("value", 0))
+	if is_bounty(fish):
+		return maxi(1, roundi(value))
 	return maxi(1, roundi(value * factor(place, fish) * swing(day, place, fish)))
 
 

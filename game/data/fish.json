@@ -1,5 +1,5 @@
 {
-	"_about": "Every fish in the game so far, easiest first. 'waters' are the kinds of water it bites in (shore, lake, river, ocean: places.json 'fishing'), 'times' when (day, night); a trip draws its fish from those (issue #59). 'places' (optional) limits it to those places; 'bite' (default 1) is how often it bites compared with the others there (issue #70). A fish's fight is one or more sections; each section is one fight-box mode (an id from fight_modes.json) with a difficulty range [from, to] on the 0 (easy) .. 1 (hard) scale. 'curve' says how difficulty moves through a section as its meter fills: 'climb' rises from 'from' to 'to'; 'bell' rises to 'to' halfway and eases back to 'from'. 'rules' apply to every fish: each fight starts at 'start'; a finished section hands the next one a head start of up to 'carry_max', scaled by how well it was played (accuracy above 'carry_threshold'). Names follow the two-language rule (see CLAUDE.md); Sanbi is canon. 'pearls' is the reward range [min, max]. See docs/white-paper/06-fish-fights.md. 'shape' is the cells the fish takes in the backpack (rows, X = a cell; it can be turned), like Dredge's cargo hold (docs/white-paper/08-backpack.md).",
+	"_about": "Every fish in the game so far, easiest first. 'waters' are the kinds of water it bites in (shore, lake, river, ocean: places.json 'fishing'), 'times' when (day, night); a trip draws its fish from those (issue #59). 'places' (optional) limits it to those places; 'bite' (default 1) is how often it bites compared with the others there (issue #70). 'hash_of' marks a Hash variant (World Lore: a creature that lived too long in the Hifuna: bigger, lopsided, far more aggressive, its meat unfit to eat): it bites only at night, and 'bounty' means its pearls are a bounty paid for proof, the same at every market (issue #48). A fish's fight is one or more sections; each section is one fight-box mode (an id from fight_modes.json) with a difficulty range [from, to] on the 0 (easy) .. 1 (hard) scale. 'curve' says how difficulty moves through a section as its meter fills: 'climb' rises from 'from' to 'to'; 'bell' rises to 'to' halfway and eases back to 'from'. 'rules' apply to every fish: each fight starts at 'start'; a finished section hands the next one a head start of up to 'carry_max', scaled by how well it was played (accuracy above 'carry_threshold'). Names follow the two-language rule (see CLAUDE.md); Sanbi is canon. 'pearls' is the reward range [min, max]. See docs/white-paper/06-fish-fights.md. 'shape' is the cells the fish takes in the backpack (rows, X = a cell; it can be turned), like Dredge's cargo hold (docs/white-paper/08-backpack.md).",
 	"_about_lore": "'region' is where the fish is found (canon places from the World Lore; placeholders until the West March travel map sets fish per region). 'lore' is a one- or two-line teaser shown in the journal: it nudges at the lore without dumping it, so curious players follow the journal's link to the series' website (links.series in credits.json). Facts must come from the series; new fish get flavour tied to canon places, not new canon. See CLAUDE.md, 'Nudge the lore'.",
 	"rules": {"start": 0.25, "carry_max": 0.25, "carry_threshold": 0.5},
 	"_about_rewards": "What a catch earns. Quality: a roll of 0..1, plus 'quality_per_streak' for every catch already in the streak, plus up to 'quality_accuracy' for accuracy above 50%; the whole part picks a tier (capped at the last). Size: rolled in the fish's 'size_cm' range, pushed toward the top by 'size_per_streak' per streak catch. Pearls: rolled in the fish's range, times the tier's 'quality_pearls' multiplier, plus 'pearls_per_streak' per streak catch (capped at 'pearls_streak_cap').",
@@ -94,6 +94,91 @@
 				{"mode": "wake_trail", "difficulty": [0.45, 0.7]},
 				{"mode": "tap_tempo", "difficulty": [0.55, 0.8]},
 				{"mode": "reel_spin", "difficulty": [0.65, 0.9]}
+			]
+		},
+		{
+			"id": "hash_karkoi", "hash_of": "karkoi", "bounty": true, "waters": ["lake", "river"], "times": ["night"], "bite": 0.4,
+			"name": "Hash Karkoi",
+			"based_on": "Hash variant of Karkoi (World Lore: a creature that lived too long in the Hifuna)",
+			"pearls": [8, 16],
+			"size_cm": [60, 160],
+			"shape": ["XXX", "XXX"],
+			"curve": "climb",
+			"region": "Deltacross",
+			"lore": "Lived too long in the Hifuna's poison: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof.",
+			"description": "A pond fish gone wrong. It still drifts, but it bites back now.",
+			"sections": [
+				{"mode": "slide_guide", "difficulty": [0.35, 0.6]},
+				{"mode": "reel_spin", "difficulty": [0.3, 0.5]}
+			]
+		},
+		{
+			"id": "hash_bagnazu", "hash_of": "bagnazu", "bounty": true, "waters": ["river", "lake"], "times": ["night"], "bite": 0.4,
+			"name": "Hash Bagnazu",
+			"based_on": "Hash variant of Bagnazu (World Lore: a creature that lived too long in the Hifuna)",
+			"pearls": [10, 20],
+			"size_cm": [70, 240],
+			"shape": ["XXXX", "XXX."],
+			"curve": "climb",
+			"region": "Sanbi swamps",
+			"lore": "Its meat smells rotten and metallic. Bring a piece back and the bounty board pays anyway.",
+			"description": "A swamp catfish twice its size. Reel it up, keep up as it wanders, then chase it down.",
+			"sections": [
+				{"mode": "reel_spin", "difficulty": [0.45, 0.65]},
+				{"mode": "slide_guide", "difficulty": [0.5, 0.7]},
+				{"mode": "wake_trail", "difficulty": [0.5, 0.7]}
+			]
+		},
+		{
+			"id": "hash_magatum", "hash_of": "magatum", "bounty": true, "waters": ["ocean", "shore"], "times": ["night"], "bite": 0.4,
+			"name": "Hash Magatum",
+			"based_on": "Hash variant of Magatum (World Lore: a creature that lived too long in the Hifuna)",
+			"pearls": [14, 30],
+			"size_cm": [140, 400],
+			"shape": ["XXXXX", "XXXX."],
+			"curve": "bell",
+			"region": "Fostwater",
+			"lore": "Bigger, patchier and far angrier than any harbor tuna. Not for eating; for the bounty.",
+			"description": "A Magatum that only comes out at night. Its fight peaks in the middle, and the peak is high.",
+			"sections": [
+				{"mode": "wake_trail", "difficulty": [0.55, 0.75]},
+				{"mode": "reel_spin", "difficulty": [0.6, 0.8]},
+				{"mode": "tap_tempo", "difficulty": [0.6, 0.8]}
+			]
+		},
+		{
+			"id": "hash_sanbi", "hash_of": "sanbi", "bounty": true, "waters": ["shore", "ocean"], "times": ["night"], "bite": 0.4,
+			"name": "Hash Sanbi",
+			"based_on": "Hash variant of Sanbi (World Lore: a creature that lived too long in the Hifuna)",
+			"pearls": [30, 60],
+			"size_cm": [80, 180],
+			"shape": ["XXXX", "XXXX"],
+			"curve": "climb",
+			"region": "Sanbi Dockyard",
+			"lore": "Its radio waves hurt far worse than a Sanbi's. The docks pay to see one gone.",
+			"description": "The canon fish, warped by the Hifuna. Every section of the Sanbi's fight, harder.",
+			"sections": [
+				{"mode": "wake_trail", "difficulty": [0.7, 0.9]},
+				{"mode": "beat_notes", "difficulty": [0.7, 0.9]},
+				{"mode": "shake_rub", "difficulty": [0.45, 0.65]},
+				{"mode": "twin_drift", "difficulty": [0.8, 0.95]}
+			]
+		},
+		{
+			"id": "hash_fihi", "hash_of": "fihi", "bounty": true, "waters": ["lake"], "times": ["night"], "places": ["Flatland"], "bite": 0.4,
+			"name": "Hash Fihi",
+			"based_on": "Hash variant of Fihi (World Lore: a creature that lived too long in the Hifuna)",
+			"pearls": [30, 70],
+			"size_cm": [200, 600],
+			"shape": ["XXXXXXX", ".XXXXX."],
+			"curve": "climb",
+			"region": "Lukewarm Lake",
+			"lore": "If the Fihi of Lukewarm Lake eat people, the Hash ones eat boats. A bounty for the bold.",
+			"description": "The worst thing in Lukewarm Lake, at night. Its shocks come faster, and it never tires.",
+			"sections": [
+				{"mode": "wake_trail", "difficulty": [0.65, 0.9]},
+				{"mode": "tap_tempo", "difficulty": [0.75, 1.0]},
+				{"mode": "reel_spin", "difficulty": [0.8, 1.0]}
 			]
 		}
 	]
