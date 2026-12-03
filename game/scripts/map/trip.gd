@@ -101,11 +101,12 @@ static func pool(kind: String, night: bool, place := "") -> Array:
 
 ## The fish on the line: from the pool, each as likely as its 'bite' (1 if
 ## it doesn't say; the Fihi bites half as often), times the weather's
-## (issue #145: 0 means it doesn't show up today).
-static func pick(kind: String, night: bool, rng: RandomNumberGenerator, place := "", weather := "") -> Dictionary:
+## (issue #145: 0 means it doesn't show up today) and the season's (issue
+## #160).
+static func pick(kind: String, night: bool, rng: RandomNumberGenerator, place := "", weather := "", season := "") -> Dictionary:
 	var fish := pool(kind, night, place)
-	if weather != "":
-		fish = fish.filter(func(f): return Weather.bite(weather, f) > 0.0)
+	if weather != "" or season != "":
+		fish = fish.filter(func(f): return (weather == "" or Weather.bite(weather, f) > 0.0) and Seasons.bite(season, f) > 0.0)
 	if fish.is_empty():
 		fish = pool(kind, night, place)
 	if fish.is_empty():
@@ -113,7 +114,7 @@ static func pick(kind: String, night: bool, rng: RandomNumberGenerator, place :=
 	var weights := []
 	var total := 0.0
 	for f in fish:
-		var w := float(f.get("bite", 1.0)) * (Weather.bite(weather, f) if weather != "" else 1.0)
+		var w := float(f.get("bite", 1.0)) * (Weather.bite(weather, f) if weather != "" else 1.0) * Seasons.bite(season, f)
 		weights.append(w)
 		total += w
 	var roll := rng.randf() * total

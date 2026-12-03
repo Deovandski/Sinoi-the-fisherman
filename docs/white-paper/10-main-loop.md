@@ -229,7 +229,17 @@ Deovandski (2026-12-03): "Because we are [now] implementing the calendar, we wil
 - **The world map stays the same all year.** A season badge (icon and name) sits at its top left, and pressing it opens the calendar.
 - **The fishing backgrounds follow the season.** Every spot has spring, summer, fall and winter versions. The placeholders are recolours of summer: blossom in spring, oranges and rusts in fall (the pines stay green), and bare greys with snow on every top edge and greyer water in winter. Warm Endlessfog gets no snow.
 - **Debug › Assets** has a season toggle and a day / night toggle at the top; every preview below follows them. It starts on the game's own season. Night is the game's night tint until night art exists (#48). Debug › Sounds shows everything, as before.
-- Seasons don't change which fish bite or the weather yet.
+- **Seasons change the fish and the weather** (issue #160; Deovandski: "Yes"). Each fish has a season factor in `fish.json` (`seasons`; Claude's first guess):
+
+| Fish | Spring | Summer | Fall | Winter |
+|---|---|---|---|---|
+| Karkoi | more (1.3) | more (1.2) | as usual | fewer (0.6) |
+| Bagnazu | as usual | more (1.4) | a few more (1.1) | fewer (0.5) |
+| Magatum | as usual | more (1.5) | more (1.2) | few (0.4) |
+| Sanbi | a few fewer (0.9) | as usual | as usual | more (1.4) |
+| Fihi | as usual | as usual | as usual | more (1.2) |
+
+  Hash fish keep to the night and don't follow the seasons. The weather's odds change too (`weather.json` `seasons`): rainier springs, clearer and stormier summers, foggy falls, grey winters, and in winter most of the rain falls as **snow** (not on the islands, in Endlessfog or in the desert). Snow makes fights a little harder (+0.06), brings more Sanbi and Fihi, and keeps the Bagnazu away; flakes drift over the scene. A place's map pop-up says what the season does ("Winter: More Sanbi, Fihi. Fewer Karkoi, Bagnazu, Magatum.").
 - Code: `Seasons` (`scripts/map/seasons.gd`), `FishingScene.season`. Art: `bg_<spot>_<season>_<layer>` (`tools/mock_art.py`, `season_layers()`).
 
 ## Weather (built, #145)
@@ -250,7 +260,7 @@ Deovandski (2026-12-03): weather changes fishing; some fish are easier, some har
 
 - "Harder" adds to every fight's difficulty, the same way night does. If the weather keeps every fish of that water away, the trip falls back to the usual fish.
 - **Where it shows:** the map's top bar has today's weather icon for where Sinoi is; a place's pop-up says "Storm today. Harder fights. More Sanbi, Hash fish. No Magatum, Karkoi."; the trip's title names it, and the scene shows it (rain streaks, a darker storm with the odd lightning flash, drifting fog, a grey cloudy tint), stopping above the fight box.
-- The weather doesn't follow the seasons yet (whether it should, with snow in winter, is Deovandski's call).
+- The weather follows the seasons (issue #160): see Seasons above.
 - Data: `game/data/weather.json`. Rules: `game/scripts/map/weather.gd`. Drawing: `game/scripts/ui/weather_overlay.gd`. Tests: `test_weather.gd`.
 
 ### Sensing the weather ahead (built, #147)

@@ -171,6 +171,22 @@ func _build_popup() -> void:
 	says.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sky.add_child(says)
 	_box.add_child(sky)
+	# The season's fish (issue #160).
+	var season := Seasons.now(SaveManager.data)
+	var season_says := Seasons.describe(season)
+	if season_says != "":
+		var srow := HBoxContainer.new()
+		srow.add_theme_constant_override("separation", 3)
+		var sicon := TextureRect.new()
+		sicon.texture = Seasons.icon(season)
+		sicon.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+		sicon.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		srow.add_child(sicon)
+		var stext := _small(tr("%s: %s") % [Seasons.label(season), season_says])
+		stext.custom_minimum_size.x = POPUP_W - 20
+		stext.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		srow.add_child(stext)
+		_box.add_child(srow)
 	# Fish sense: the weather of the days ahead (issue #147).
 	var ahead := Skills.forecast(SaveManager.data, _selected)
 	if not ahead.is_empty():

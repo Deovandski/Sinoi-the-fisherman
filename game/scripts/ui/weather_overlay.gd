@@ -1,6 +1,6 @@
 class_name WeatherOverlay
 extends Control
-## The weather over a scene (issue #145): rain streaks, a darker storm with
+## The weather over a scene (issues #145, #160): rain streaks, snowflakes, a darker storm with
 ## the odd flash, drifting fog bands, a grey cloudy tint; nothing when it's
 ## clear. It never takes touches. Set `kind` and, if it should stop above
 ## something (the fight box), `bottom` (local y; 0 = to the bottom) or
@@ -58,6 +58,14 @@ func _draw() -> void:
 				draw_line(Vector2(x0, y0), Vector2(x0 - 2.0, y0 + len), Color(0.62, 0.76, 0.9, 0.55), 1.0)
 			if heavy and _flash > 0.0:
 				draw_rect(Rect2(0, 0, w, h), Color(1, 1, 1, 0.35 * _flash))
+		"snow":
+			# Slow flakes drifting down (issue #160).
+			draw_rect(Rect2(0, 0, w, h), Color(0.75, 0.82, 0.92, 0.16))
+			for i in 55:
+				var x0 := fposmod(float(i * 41 % 223) * w / 223.0 + sin(_t * 0.8 + i) * 6.0 + _t * 4.0, w)
+				var y0 := fposmod(float(i * 67 % 191) * h / 191.0 + _t * (18.0 + float(i % 4) * 5.0), h)
+				var r := 1.0 if i % 3 else 2.0
+				draw_rect(Rect2(roundf(x0), roundf(y0), r, r), Color(1, 1, 1, 0.85))
 		"fog":
 			draw_rect(Rect2(0, 0, w, h), Color(0.8, 0.84, 0.88, 0.25))
 			for i in 5:
