@@ -68,7 +68,7 @@ func _ready() -> void:
 	top.offset_bottom = 15
 	top.add_theme_constant_override("separation", 4)
 	add_child(top)
-	top.add_child(UiParts.small_button(tr("< Map"), _leave))
+	top.add_child(UiParts.back_button(tr("< Map"), _leave))
 	_title = UiParts.small_label(Color("d7e6ec"))
 	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_title.clip_text = true
@@ -297,6 +297,15 @@ func _sleep() -> void:
 	var result := Trip.sleep(_save)
 	SaveManager.save_local()
 	get_tree().change_scene_to_file(Trip.scene_after_sleep(result))
+
+
+## Back (BackNav, issue #108): does nothing while a fish is on the line, so a
+## stray swipe can't end a fight; otherwise it's "< Map".
+func go_back() -> bool:
+	if _fight != null:
+		return true
+	_leave()
+	return true
 
 
 ## Leaving early ends the trip: the fee is spent, the energy left stays.

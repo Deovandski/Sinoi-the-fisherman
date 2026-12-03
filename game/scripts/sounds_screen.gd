@@ -27,7 +27,7 @@ func _ready() -> void:
 	top.offset_bottom = 15
 	top.add_theme_constant_override("separation", 6)
 	add_child(top)
-	top.add_child(UiParts.small_button(tr("< Back"), _back))
+	top.add_child(UiParts.back_button(tr("< Back"), _back))
 	var title := Label.new()
 	title.text = tr("Sounds")
 	title.add_theme_font_size_override("font_size", 10)

@@ -46,7 +46,7 @@ func _ready() -> void:
 	top.offset_bottom = 15
 	top.add_theme_constant_override("separation", 4)
 	add_child(top)
-	top.add_child(UiParts.small_button(tr("< Home"), func(): get_tree().change_scene_to_file("res://scenes/main.tscn")))
+	top.add_child(UiParts.back_button(tr("< Home"), func(): get_tree().change_scene_to_file("res://scenes/main.tscn")))
 	_status = HBoxContainer.new()
 	_status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_status.alignment = BoxContainer.ALIGNMENT_BEGIN

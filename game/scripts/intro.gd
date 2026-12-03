@@ -78,6 +78,12 @@ func advance() -> void:
 		finish()
 
 
+## Back skips the intro, like Skip (BackNav, issue #108).
+func go_back() -> bool:
+	finish()
+	return true
+
+
 func finish() -> void:
 	if _leaving:
 		return

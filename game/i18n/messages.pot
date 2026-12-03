@@ -30,7 +30,7 @@ msgstr ""
 #: scripts/assets_screen.gd:36
 #: scripts/debug_menu.gd:25
 #: scripts/sounds_screen.gd:30
-#: scripts/ui/ui_parts.gd:43
+#: scripts/ui/ui_parts.gd:52
 #: scripts/world_map.gd:35
 msgid "< Back"
 msgstr ""
@@ -123,28 +123,28 @@ msgstr ""
 msgid "+%d more"
 msgstr ""
 
-#: scripts/backpack/pack_overlay.gd:65
+#: scripts/backpack/pack_overlay.gd:66
 #: scripts/backpack_test.gd:62
 msgid "Turn"
 msgstr ""
 
-#: scripts/backpack/pack_overlay.gd:65
+#: scripts/backpack/pack_overlay.gd:66
 #: scripts/backpack_test.gd:63
 #: scripts/trip_screen.gd:224
 msgid "Throw back"
 msgstr ""
 
-#: scripts/backpack/pack_overlay.gd:68
+#: scripts/backpack/pack_overlay.gd:69
 #: scripts/ui/settings_panel.gd:21
 msgid "Done"
 msgstr ""
 
-#: scripts/backpack/pack_overlay.gd:93
+#: scripts/backpack/pack_overlay.gd:94
 #, c-format
 msgid "Backpack %d/%d cells"
 msgstr ""
 
-#: scripts/backpack/pack_overlay.gd:97
+#: scripts/backpack/pack_overlay.gd:98
 msgid "Drag the fish into the backpack, or throw it back."
 msgstr ""
 
@@ -590,23 +590,23 @@ msgstr ""
 msgid "Skip"
 msgstr ""
 
-#: scripts/intro.gd:124
+#: scripts/intro.gd:130
 msgid "z"
 msgstr ""
 
-#: scripts/intro.gd:124
+#: scripts/intro.gd:130
 msgid "Z"
 msgstr ""
 
-#: scripts/intro.gd:127
+#: scripts/intro.gd:133
 msgid "*yawn*"
 msgstr ""
 
-#: scripts/intro.gd:130
+#: scripts/intro.gd:136
 msgid "*chew*"
 msgstr ""
 
-#: scripts/intro.gd:133
+#: scripts/intro.gd:139
 msgid "Time to fish."
 msgstr ""
 
@@ -1268,18 +1268,18 @@ msgstr ""
 msgid "Sapphire"
 msgstr ""
 
-#: scripts/ui/money_info.gd:89
+#: scripts/ui/money_info.gd:90
 #, c-format
 msgid "%d pearl in all"
 msgid_plural "%d pearls in all"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/ui/money_info.gd:90
+#: scripts/ui/money_info.gd:91
 msgid "Exchange rates"
 msgstr ""
 
-#: scripts/ui/money_info.gd:104
+#: scripts/ui/money_info.gd:105
 msgid "Tap to close"
 msgstr ""
 
@@ -1308,7 +1308,7 @@ msgstr ""
 msgid "AI"
 msgstr ""
 
-#: scripts/ui/ui_parts.gd:48
+#: scripts/ui/ui_parts.gd:57
 msgid "Copy"
 msgstr ""
 
