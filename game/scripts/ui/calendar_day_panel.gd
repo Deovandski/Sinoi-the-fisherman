@@ -1,0 +1,81 @@
+class_name CalendarDayPanel
+extends OverlayPanel
+## A day on the calendar, opened (issue #146): its date, the weather and
+## every fish Sinoi caught that day, with where.
+
+var _day := 1
+var _today := 1
+
+
+func _init(day: int = 1, today: int = 1) -> void:
+	_day = day
+	_today = today
+
+
+func build() -> void:
+	super.build()
+	var save: Dictionary = SaveManager.data
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 4)
+	var title := label(VrakiDate.text(_day), 9, Color("ffd166"), true)
+	title.custom_minimum_size.x = WIDTH - 32
+	head.add_child(title)
+	head.add_child(UiParts.small_button("X", close))
+	box.add_child(head)
+	var sub := VrakiDate.weekday(_day)
+	if VrakiDate.is_rest_day(_day):
+		sub = tr("%s, the rest day") % sub
+	if _day == _today:
+		sub = tr("Today. %s") % sub
+	box.add_child(label(sub, 7, Color("9fc3d6"), true))
+	var place := DayLog.place_on(save, _day)
+	if _day == _today and place == "":
+		place = str(save.get("location", ""))
+	if _day <= _today and place != "":
+		var kind := Weather.at(_day, place)
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 3)
+		var icon := TextureRect.new()
+		icon.texture = Weather.icon(kind)
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+		row.add_child(icon)
+		var w := label(tr("%s at %s") % [Weather.label(kind), tr(place)], 7, Color("d7e6ec"), true)
+		w.custom_minimum_size.x = WIDTH - 24
+		row.add_child(w)
+		box.add_child(row)
+	var catches := DayLog.on(save, _day)
+	if _day > _today:
+		box.add_child(label(tr("Still ahead."), 7, Color("c9dbe4"), true))
+		return
+	if catches.is_empty():
+		box.add_child(label(tr("No fish caught."), 7, Color("c9dbe4"), true))
+		return
+	box.add_child(label(tr_n("%d fish caught:", "%d fish caught:", catches.size()) % catches.size(), 7, Color("f3e3b3"), true))
+	var list := VBoxContainer.new()
+	list.add_theme_constant_override("separation", 1)
+	for c in catches:
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 3)
+		var art := TextureRect.new()
+		art.texture = FishCatalog.art(str(c.get("fish", "")), 16)
+		art.custom_minimum_size = Vector2(16, 16)
+		art.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+		row.add_child(art)
+		var fish := FishCatalog.entry(str(c.get("fish", "")))
+		var names: Array = FishCatalog.rewards().get("quality_names", ["Normal"])
+		var quality := str(names[clampi(int(c.get("quality", 0)), 0, names.size() - 1)])
+		var text := tr("%s, %s, %.1f cm") % [tr(str(fish.get("name", c.get("fish", "")))), tr(quality), float(c.get("size_cm", 0.0))]
+		if bool(c.get("night", false)):
+			text += " " + tr("(night)")
+		var l := label(text, 7, Color("d7e6ec"), true)
+		l.custom_minimum_size.x = WIDTH - 32
+		row.add_child(l)
+		list.add_child(row)
+	if catches.size() > 8:
+		var scroll := ScrollContainer.new()
+		scroll.custom_minimum_size = Vector2(WIDTH - 12, 150)
+		scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		scroll.add_child(list)
+		box.add_child(scroll)
+	else:
+		box.add_child(list)

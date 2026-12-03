@@ -18,12 +18,12 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 - **Heading from alpha into beta:** prepare to **lock the save format for 1.0**: review every key, remove placeholders and write the final version of this page.
 - **From 1.0 on:** the format is locked; changes must be additive and always migrate (`_migrate()` comes back then, with tests from the 1.0 format on).
 
-## Version 21 (current)
+## Version 22 (current)
 
 ```json
 {
   "format": "sinoi-save",
-  "version": 21,
+  "version": 22,
   "game_version": "0.2",
   "created_at": "2026-11-08T13:00:00",
   "updated_at": "2026-11-08T13:05:12",
@@ -46,7 +46,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
     }
   },
   "catches": [
-    { "fish": "magatum", "pearls": 14, "quality": 2, "size_cm": 142.0, "streak": 4, "caught_at": "2026-11-08T13:04:50" }
+    { "fish": "magatum", "pearls": 14, "quality": 2, "size_cm": 142.0, "streak": 4, "caught_at": "2026-11-08T13:04:50", "day": 3, "place": "Sanbi", "night": false }
   ],
   "journal": {
     "magatum": { "caught": 1, "pearls_total": 14, "biggest_cm": 142.0, "biggest_quality": 2, "best_quality": 2, "first_caught_at": "2026-11-08T13:04:50", "last_caught_at": "2026-11-08T13:04:50" }
@@ -100,7 +100,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | `play.game_over` | bool | The loan sharks came: Play shows the game over screen until the player starts again from zero. |
 | `play.progress` | object | Sinoi's `xp` (toward the next level), `level`, unspent skill `points` and `skills` (`energy`, `barter`, `sense` points). Issue #82, `data/skills.json`. |
 | `play.backpack` | object | The play backpack, as `playtest.backpack`; each piece also keeps its catch in `data`: `fish`, `quality`, `size_cm`, `value` (pearls before the market's price), `night`, `place`, `caught_at`. |
-| `catches` | array | Catch log, filled by fishing trips and the fish test. Each entry: `fish` (id), `pearls` earned (0 for a trip catch until it is sold), `quality` (tier index into `rewards.quality_names` in `fish.json`: 0 Normal … 3 Prime), `size_cm`, `streak` (catches already in a row when it was caught) and `caught_at`. |
+| `catches` | array | Catch log, filled by fishing trips and the fish test. Each entry: `fish` (id), `pearls` earned (0 for a trip catch until it is sold), `quality` (tier index into `rewards.quality_names` in `fish.json`: 0 Normal … 3 Prime), `size_cm`, `streak` (catches already in a row when it was caught) and `caught_at` (the real time). A trip catch also has `day` (the game day, `play.day`: the calendar shows it on that day, issue #146), `place` and `night`; fish-test catches and catches from older saves have no `day` and stay off the calendar. |
 | `journal` | object | The fishing journal, one entry per fish id caught. Average payoff = `pearls_total` ÷ `caught`. |
 | `journal.<id>.caught`, `.pearls_total` | int | How many of that fish were caught, and the pearls they paid in total. |
 | `journal.<id>.biggest_cm`, `.biggest_quality` | float, int | The biggest catch and that catch's quality tier. |
@@ -144,10 +144,11 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | 19 | `settings.music` and `settings.sounds` (on/off) become `settings.music_volume` and `settings.sounds_volume` (0 to 1; issue #91). |
 | 20 | `play.buff`: an inn's buff (issue #126). |
 | 21 | `achievements`: the stats behind the achievements and when each was unlocked (issue #136). |
+| 22 | Trip catches gain `day`, `place` and `night`, for the calendar (issue #146). |
 
 ## Import rules
 
-- Must parse as a JSON object, under 32 MB (imports only, issue #134: the game's own local save has no size limit, so a long game is never thrown away; 32 MB is about 200,000 catches), with `format` = `sinoi-save` and a `version` from 1 to the current version (21).
+- Must parse as a JSON object, under 32 MB (imports only, issue #134: the game's own local save has no size limit, so a long game is never thrown away; 32 MB is about 200,000 catches), with `format` = `sinoi-save` and a `version` from 1 to the current version (22).
 - Missing keys are filled with defaults. Values of the wrong type fall back to the default. Unknown keys are kept, so newer fields survive a round trip through an older build of the same version.
 - A rejected import leaves the current save untouched.
 - A local save the game can't read (damaged, or from a newer version) is copied to `user://save.unreadable.json` before a fresh game starts, so the fresh game's first save doesn't destroy it.

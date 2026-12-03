@@ -1,0 +1,208 @@
+extends Control
+## The calendar (issue #146): one Vraki month at a time, in five-day weeks
+## (Freeday .. Forrday, data/calendar.json). Each day shows its number, the
+## weather (today where Sinoi is; past days where he fished) and how many
+## fish he caught, with the one he caught most. Tap a day for what he caught.
+## < > step through the months, from the start (Adrian 1015 A.G.) to today's.
+## Opened from the date on the map's top bar; back goes to the map.
+
+const CELL_H := 30.0
+
+var _today := 1
+var _year := 0
+var _month := ""
+var _title: Label
+var _summary: Label
+var _grid: GridContainer
+var _scroll: ScrollContainer
+var _prev: Button
+var _next: Button
+var _days := {}
+
+
+func _ready() -> void:
+	theme = UiTheme.build()
+	var bg := ColorRect.new()
+	bg.color = Color("0d1b2a")
+	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(bg)
+	var save: Dictionary = SaveManager.data
+	_today = int(save.get("play", {}).get("day", 1))
+	_days = DayLog.days(save)
+
+	var top := HBoxContainer.new()
+	top.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	top.offset_left = 2
+	top.offset_right = -2
+	top.offset_top = 2
+	top.offset_bottom = 15
+	top.add_theme_constant_override("separation", 6)
+	add_child(top)
+	top.add_child(UiParts.back_button(tr("< Map"), go_back))
+	var heading := Label.new()
+	heading.text = tr("Calendar")
+	heading.add_theme_font_size_override("font_size", 10)
+	heading.add_theme_color_override("font_color", Color("f3e3b3"))
+	top.add_child(heading)
+
+	var nav := HBoxContainer.new()
+	nav.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	nav.offset_left = 4
+	nav.offset_right = -4
+	nav.offset_top = 18
+	nav.offset_bottom = 32
+	add_child(nav)
+	_prev = UiParts.small_button("<", func(): _step(-1))
+	_prev.custom_minimum_size = Vector2(22, 0)
+	_prev.tooltip_text = tr("Month before")
+	nav.add_child(_prev)
+	_title = Label.new()
+	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_title.add_theme_font_size_override("font_size", 9)
+	_title.add_theme_color_override("font_color", Color("ffd166"))
+	nav.add_child(_title)
+	_next = UiParts.small_button(">", func(): _step(1))
+	_next.custom_minimum_size = Vector2(22, 0)
+	_next.tooltip_text = tr("Month after")
+	nav.add_child(_next)
+
+	_summary = UiParts.small_label(Color("9fc3d6"))
+	_summary.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	_summary.offset_left = 4
+	_summary.offset_right = -4
+	_summary.offset_top = 33
+	_summary.offset_bottom = 43
+	_summary.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	add_child(_summary)
+
+	var heads := GridContainer.new()
+	heads.columns = VrakiDate.weekdays().size()
+	heads.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	heads.offset_left = 4
+	heads.offset_right = -4
+	heads.offset_top = 45
+	heads.offset_bottom = 54
+	heads.add_theme_constant_override("h_separation", 2)
+	add_child(heads)
+	for w in VrakiDate.weekdays():
+		var l := UiParts.small_label(Color("ffd166") if str(w) == str(VrakiDate.config().get("rest_day", "")) else Color("c9dbe4"))
+		l.text = _abbrev(tr(str(w)))
+		l.tooltip_text = tr(str(w))
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		l.clip_text = true
+		heads.add_child(l)
+
+	_scroll = ScrollContainer.new()
+	_scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_scroll.offset_top = 56
+	_scroll.offset_left = 4
+	_scroll.offset_right = -4
+	_scroll.offset_bottom = -4
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	add_child(_scroll)
+	_grid = GridContainer.new()
+	_grid.columns = VrakiDate.weekdays().size()
+	_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_grid.add_theme_constant_override("h_separation", 2)
+	_grid.add_theme_constant_override("v_separation", 2)
+	_scroll.add_child(_grid)
+
+	var d := VrakiDate.of(_today)
+	_show(int(d.year), str(d.month))
+	await get_tree().process_frame
+	_scroll_to_today()
+
+
+func go_back() -> bool:
+	get_tree().change_scene_to_file("res://scenes/play_map.tscn")
+	return true
+
+
+## "Freeday" -> "Fre" (the first three letters of the translated name).
+static func _abbrev(name: String) -> String:
+	return name.left(3)
+
+
+func _start() -> Dictionary:
+	return VrakiDate.config().get("start", {"year": 1015, "month": "Adrian"})
+
+
+## The months you can step through: from the start's month to today's.
+func _month_number(year: int, month: String) -> int:
+	return year * VrakiDate.months().size() + VrakiDate.month_index(month)
+
+
+func _step(by: int) -> void:
+	if (by < 0 and _prev.disabled) or (by > 0 and _next.disabled):
+		return
+	var n := _month_number(_year, _month) + by
+	var months := VrakiDate.months()
+	_show(n / months.size(), str(months[n % months.size()].name))
+	_scroll.scroll_vertical = 0
+
+
+func _show(year: int, month: String) -> void:
+	_year = year
+	_month = month
+	var first := _month_number(int(_start().year), str(_start().month))
+	var now := VrakiDate.of(_today)
+	var last := _month_number(int(now.year), str(now.month))
+	var n := _month_number(year, month)
+	_prev.disabled = n <= first
+	_next.disabled = n >= last
+	_title.text = tr("%s, %d %s") % [tr(month), year, tr(str(VrakiDate.config().get("era", "A.G.")))]
+	for child in _grid.get_children():
+		_grid.remove_child(child)
+		child.queue_free()
+	var start_day := VrakiDate.day_of(year, month, 1)
+	var length := int(VrakiDate.months()[VrakiDate.month_index(month)].days)
+	var fish := 0
+	var fished := 0
+	var save: Dictionary = SaveManager.data
+	var here := str(save.get("location", ""))
+	for i in length:
+		var day := start_day + i
+		var cell := CalendarDay.new()
+		cell.custom_minimum_size = Vector2(0, CELL_H)
+		cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		cell.number = i + 1
+		cell.day = day
+		cell.today = day == _today
+		cell.before = day < 1
+		cell.ahead = day > _today
+		cell.rest = VrakiDate.weekdays()[i % VrakiDate.weekdays().size()] == VrakiDate.config().get("rest_day", "")
+		var info: Dictionary = _days.get(day, {})
+		if not info.is_empty():
+			cell.count = int(info.count)
+			cell.fish_art = FishCatalog.art(_most(info.fish), 16)
+			fish += int(info.count)
+			fished += 1
+		if cell.today:
+			cell.sky = Weather.icon(Weather.at(day, here))
+		elif not info.is_empty() and not info.places.is_empty():
+			cell.sky = Weather.icon(Weather.at(day, str(info.places[0])))
+		cell.picked.connect(_open_day)
+		_grid.add_child(cell)
+	_summary.text = tr("%d fish on %d days this month") % [fish, fished] if fish > 0 else tr("No fish caught this month yet")
+
+
+static func _most(counts: Dictionary) -> String:
+	var best := ""
+	for id in counts:
+		if best == "" or int(counts[id]) > int(counts[best]):
+			best = str(id)
+	return best
+
+
+func _scroll_to_today() -> void:
+	for cell in _grid.get_children():
+		if cell is CalendarDay and cell.today:
+			_scroll.ensure_control_visible(cell)
+			cell.grab_focus()
+			return
+
+
+func _open_day(day: int) -> void:
+	OverlayPanel.open(CalendarDayPanel.new(day, _today), self)

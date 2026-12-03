@@ -215,7 +215,8 @@ func _on_caught() -> void:
 		"caught_at": Time.get_datetime_string_from_system(true),
 	}
 	# The journal counts it now; its pearls come when it's sold (issue #60).
-	var entry := {"fish": _catch.fish, "pearls": 0, "quality": _catch.quality, "size_cm": _catch.size_cm, "streak": _streak - 1, "caught_at": _catch.caught_at}
+	var entry := {"fish": _catch.fish, "pearls": 0, "quality": _catch.quality, "size_cm": _catch.size_cm, "streak": _streak - 1, "caught_at": _catch.caught_at,
+		"day": int(_save.play.get("day", 1)), "place": _catch.place, "night": _night}
 	_save.catches.append(entry)
 	Journal.record(_save.journal, entry)
 	# Achievements (issue #136): the catch, its kind, day or night.

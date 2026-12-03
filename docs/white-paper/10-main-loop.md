@@ -206,6 +206,15 @@ Deovandski (2026-12-03): the game takes place in **1015 A.G.**, starting on **Ad
 - **Ages in 1015 A.G.:** Itanema (born 1012 A.G. Asa 24th) is 3, and Sinoi (born 965 A.G. Asa 12th) is 50. What this means for the loan sharks is Deovandski's call.
 - Data: `game/data/calendar.json`. Rules: `game/scripts/map/vraki_date.gd`. Tests: `test_calendar.gd`.
 
+### The calendar screen (built, #146)
+
+- The date on the map's top bar opens it; back goes to the map.
+- One month at a time, in five-day weeks (Freeday to Forrday; the rest day's column is gold). `<` and `>` step from the start month (Adrian 1015 A.G.) to today's. It opens on today, which has a gold border.
+- Each day shows the fish Sinoi caught most that day and how many fish in all, plus the weather: today's where he is, and on past days where he fished. Days before the story starts (Adrian 1st to 38th, 1015) are dimmed.
+- Tap a day for its date, weather and every fish caught (fish, quality, size, and "(night)").
+- Trip catches now record the game `day`, `place` and `night` (save v22). Fish-test catches and catches from older saves have no day, so they stay off the calendar.
+- Code: `calendar_screen.gd`, `ui/calendar_day.gd` (a day), `ui/calendar_day_panel.gd` (a day, opened), `map/day_log.gd` (catches by day). Tests: `test_calendar.gd`, `back_nav`.
+
 ## Weather (built, #145)
 
 Deovandski (2026-12-03): weather changes fishing; some fish are easier, some harder, some don't show up at all and others are more likely to bite. Sensing the next days' weather belongs to Fish sense (#147).
