@@ -45,7 +45,8 @@ Sinoi is only 32 pixels tall on a 400-pixel-tall screen, so every detail has to 
 | Sinoi body | about 16 x 32 | Stardew's character size |
 | Sinoi animation frame (canvas) | 48 x 48 | Room for the rod and line in every frame; feet at the same spot in every frame |
 | Fishing rod (separate layer) | fits the 48 x 48 frame | Own layer so better rods swap in without redrawing Sinoi |
-| Fish inventory icon | 16 x 16 | Bag, shop and journal lists |
+| Fish inventory icon | 16 x 16 | Shop and journal lists |
+| Fish backpack art | 16 px per cell of the fish's shape (Magatum: 64 x 32) | The backpack grid (white paper [chapter 08](../white-paper/08-backpack.md)); must read when turned |
 | Fish catch pop-up / journal art | 32 x 32 | Legendaries can go 48 x 48 |
 | Fight-box pad frame | about 160 x 160, 9-slice | One pad; borders 8 px so it can stretch on tablets. Also a warning state (red pulse) and a flash (yellow) for when the fish changes mode |
 | Finger band under the pad | about 160 x 40, 9-slice | Where fingers rest; a dim state for modes played right on the pad |

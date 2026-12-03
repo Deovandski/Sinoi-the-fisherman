@@ -57,6 +57,7 @@ func _init() -> void:
 	var v1: Dictionary = other.apply_json('{"format": "sinoi-save", "version": 1, "pearls": 5}')
 	_check(v1.ok and int(other.data.pearls) == 5, "a version 1 save still loads what fits")
 
+	_check(typeof(SaveManagerScript.new().default_data().playtest.get("backpack")) == TYPE_DICTIONARY, "the backpack test has a place in the save")
 	# Playtest results survive a round trip.
 	sm.data.playtest.fight_modes = {"wake_trail": {"difficulty": 7, "levels": {"7": {"catches": 2, "escapes": 1, "catch_seconds": 21.5, "good": 8.0, "judged": 10.0}}}}
 	var round_trip: Node = SaveManagerScript.new()

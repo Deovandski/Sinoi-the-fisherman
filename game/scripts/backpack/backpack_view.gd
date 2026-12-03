@@ -1,0 +1,289 @@
+class_name BackpackView
+extends Control
+## Shows a Backpack and lets the player pack it by touch (issue #44,
+## docs/white-paper/08-backpack.md):
+## - the grid on top, and the hand under it (the next piece waiting, with how
+##   many more);
+## - drag a piece (from the hand or the grid) to move it: it floats a little
+##   above the finger, like the fight box's touch, so the finger never hides
+##   where it's going; the cells under it light green where it fits, red where
+##   it doesn't; let go to drop it. A bad drop puts it back where it was;
+##   dropping it on the hand puts it back in the hand;
+## - tap a piece to select it; then turn it (turn()) or throw it back
+##   (throw_back());
+## - while dragging, a tap with a second finger turns the piece.
+##
+##   var view := BackpackView.new()
+##   view.bag = Backpack.new(Vector2i(9, 9))
+##   view.changed.connect(_save)
+##
+## One cell is 16 px (the size of a fish icon), smaller if the backpack is too
+## wide for the screen.
+
+## The backpack changed (something moved, turned, arrived or was thrown back).
+signal changed
+## Something the player tried didn't work (a turn that doesn't fit).
+signal refused(reason: String)
+
+const CELL := 16
+const LIFT := Vector2(0, -20)     # the dragged piece floats this far above the finger
+const TAP_SLOP := 4.0
+const GRID_BG := Color("16324a")
+const GRID_LINE := Color("23415a")
+const PIECE := Color("3a4466")
+const PIECE_EDGE := Color("8b9bb4")
+const PICKED := Color("ffd166")
+const GOOD := Color(0.02, 0.84, 0.63, 0.55)
+const BAD := Color(0.94, 0.28, 0.44, 0.55)
+
+var bag: Backpack:
+	set(value):
+		bag = value
+		selected = {}
+		_drag = {}
+		queue_redraw()
+## The piece the player tapped ({} if none).
+var selected: Dictionary = {}
+
+var _press_at := Vector2.ZERO
+var _pressing: Dictionary = {}    # piece under the press, before it becomes a drag
+var _drag: Dictionary = {}        # the piece being dragged
+var _drag_from := Vector2i(-1, -1)
+var _grab := Vector2.ZERO          # finger - the piece's drawn top-left, at the press
+var _finger := Vector2.ZERO
+
+
+func _ready() -> void:
+	mouse_filter = Control.MOUSE_FILTER_STOP
+
+
+# --- Layout --------------------------------------------------------------------------
+
+func cell_px() -> int:
+	if bag == null:
+		return CELL
+	return mini(CELL, floori((size.x - 4.0) / bag.size.x))
+
+
+func grid_rect() -> Rect2:
+	var c := cell_px()
+	var w := float(c * bag.size.x)
+	return Rect2(Vector2(floorf((size.x - w) / 2.0), 0.0), Vector2(w, c * bag.size.y))
+
+
+## The hand: under the grid, tall enough for the longest piece standing up.
+func hand_rect() -> Rect2:
+	var g := grid_rect()
+	var c := cell_px()
+	return Rect2(Vector2(4.0, g.end.y + 6.0), Vector2(size.x - 8.0, c * 4 + 8))
+
+
+func cell_at(at: Vector2) -> Vector2i:
+	var g := grid_rect()
+	var c := float(cell_px())
+	return Vector2i(floori((at.x - g.position.x) / c), floori((at.y - g.position.y) / c))
+
+
+## Where a piece's box is drawn: in the grid, or centred in the hand.
+func piece_origin(piece: Dictionary) -> Vector2:
+	var c := cell_px()
+	if bag.in_grid(piece):
+		return grid_rect().position + Vector2(piece.cell) * c
+	var b := Backpack.box(bag.cells_of(piece)) * c
+	var h := hand_rect()
+	return (h.get_center() - Vector2(b) / 2.0).floor()
+
+
+func _hand_piece() -> Dictionary:
+	var waiting := bag.hand()
+	return waiting[0] if not waiting.is_empty() else {}
+
+
+## The piece drawn under `at` (grid first, then the hand's first piece).
+func piece_under(at: Vector2) -> Dictionary:
+	var cell := cell_at(at)
+	if grid_rect().has_point(at):
+		return bag.piece_at(cell)
+	var first := _hand_piece()
+	if not first.is_empty() and hand_rect().has_point(at):
+		return first
+	return {}
+
+
+# --- Actions -------------------------------------------------------------------------
+
+## Turns the selected piece (or the one in the hand) clockwise.
+func turn() -> void:
+	var piece := selected if not selected.is_empty() else _hand_piece()
+	if piece.is_empty():
+		return
+	if bag.rotate(piece):
+		changed.emit()
+	else:
+		refused.emit(tr("No room to turn it here"))
+	queue_redraw()
+
+
+## Throws the selected piece (or the one in the hand) back: it's gone.
+func throw_back() -> void:
+	var piece := selected if not selected.is_empty() else _hand_piece()
+	if piece.is_empty():
+		return
+	bag.remove(piece)
+	selected = {}
+	changed.emit()
+	queue_redraw()
+
+
+# --- Touch (mouse events, which phones send for taps too) ----------------------------------
+
+func _gui_input(event: InputEvent) -> void:
+	if bag == null:
+		return
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		if event.pressed:
+			_press(event.position)
+		else:
+			_release(event.position)
+		accept_event()
+	elif event is InputEventMouseMotion and (not _pressing.is_empty() or not _drag.is_empty()):
+		_move(event.position)
+		accept_event()
+
+
+## A second finger tapping while a piece is dragged turns it.
+func _input(event: InputEvent) -> void:
+	if _drag.is_empty() or not is_visible_in_tree():
+		return
+	if event is InputEventScreenTouch and event.pressed and event.index > 0:
+		_drag.rot = posmod(int(_drag.rot) + 1, 4)
+		queue_redraw()
+		get_viewport().set_input_as_handled()
+
+
+func _press(at: Vector2) -> void:
+	_press_at = at
+	_finger = at
+	_pressing = piece_under(at)
+	if not _pressing.is_empty():
+		_grab = at - piece_origin(_pressing)
+
+
+func _move(at: Vector2) -> void:
+	_finger = at
+	if _drag.is_empty() and not _pressing.is_empty() and at.distance_to(_press_at) > TAP_SLOP:
+		_drag = _pressing
+		_drag_from = _drag.cell
+		bag.lift(_drag)
+		selected = {}
+	queue_redraw()
+
+
+func _release(at: Vector2) -> void:
+	_finger = at
+	if not _drag.is_empty():
+		var piece := _drag
+		_drag = {}
+		var cell := drop_cell(at)
+		if hand_rect().has_point(at):
+			pass  # back in the hand
+		elif not bag.place(piece, cell):
+			if _drag_from.x >= 0 and not bag.place(piece, _drag_from):
+				bag.lift(piece)  # turned while dragging and no longer fits where it was
+			refused.emit(tr("It doesn't fit there"))
+		changed.emit()
+	elif not _pressing.is_empty():
+		selected = {} if selected == _pressing else _pressing
+	else:
+		selected = {}
+	_pressing = {}
+	queue_redraw()
+
+
+## The grid cell the dragged piece's box would start at if dropped with the
+## finger at `at` (the piece floats LIFT above the finger).
+func drop_cell(at: Vector2) -> Vector2i:
+	var origin := at + LIFT - _grab
+	var g := grid_rect()
+	var c := float(cell_px())
+	return Vector2i(roundi((origin.x - g.position.x) / c), roundi((origin.y - g.position.y) / c))
+
+
+# --- Drawing -------------------------------------------------------------------------
+
+func _process(_delta: float) -> void:
+	if not _drag.is_empty():
+		queue_redraw()
+
+
+func _draw() -> void:
+	if bag == null:
+		return
+	var g := grid_rect()
+	var c := cell_px()
+	draw_rect(g.grow(2.0), Color("0d1b2a"))
+	for y in bag.size.y:
+		for x in bag.size.x:
+			var r := Rect2(g.position + Vector2(x, y) * c, Vector2(c, c))
+			draw_rect(r, GRID_BG)
+			draw_rect(r, GRID_LINE, false, 1.0)
+	draw_rect(g.grow(2.0), PIECE_EDGE, false, 1.0)
+	for p in bag.placed():
+		_draw_piece(p, piece_origin(p), p == selected)
+	# The hand.
+	var h := hand_rect()
+	draw_rect(h, Color(0.05, 0.1, 0.16, 0.9))
+	draw_rect(h, GRID_LINE, false, 1.0)
+	var waiting := bag.hand().filter(func(p: Dictionary) -> bool: return p != _drag)
+	if waiting.is_empty():
+		var font := ThemeDB.fallback_font
+		draw_string(font, Vector2(h.position.x, h.get_center().y + 3.0), tr("Nothing in hand"), HORIZONTAL_ALIGNMENT_CENTER, h.size.x, 8, Color(1, 1, 1, 0.4))
+	else:
+		_draw_piece(waiting[0], piece_origin(waiting[0]), waiting[0] == selected)
+		if waiting.size() > 1:
+			var font := ThemeDB.fallback_font
+			draw_string(font, h.position + Vector2(4, 10), tr("+%d more") % (waiting.size() - 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color(1, 1, 1, 0.6))
+	# The dragged piece: where it would land, then the piece itself above the finger.
+	if not _drag.is_empty():
+		var cell := drop_cell(_finger)
+		var ok := bag.fits(_drag, cell)
+		for off in bag.cells_of(_drag):
+			var at: Vector2i = cell + off
+			if at.x >= 0 and at.y >= 0 and at.x < bag.size.x and at.y < bag.size.y:
+				draw_rect(Rect2(g.position + Vector2(at) * c, Vector2(c, c)), GOOD if ok else BAD)
+		_draw_piece(_drag, (_finger + LIFT - _grab).round(), true)
+
+
+func _draw_piece(piece: Dictionary, origin: Vector2, picked: bool) -> void:
+	var c := cell_px()
+	var cells := bag.cells_of(piece)
+	for off in cells:
+		var r := Rect2(origin + Vector2(off) * c, Vector2(c, c))
+		draw_rect(r, PIECE)
+		draw_rect(r.grow(-0.5), PIECE_EDGE if not picked else PICKED, false, 1.0)
+	# The fish's 16 px icon in the middle of its box, turned with the piece.
+	var icon := _icon(str(piece.item), int(piece.rot))
+	if icon != null:
+		var centre := origin + Vector2(Backpack.box(cells) * c) / 2.0
+		draw_texture(icon, (centre - icon.get_size() / 2.0).round())
+
+
+## The fish's icon turned `turns` quarter turns clockwise, made once and kept
+## (whole-pixel turns of the image itself, so pixels stay crisp).
+static var _icons := {}
+
+
+static func _icon(item: String, turns: int) -> Texture2D:
+	var key := "%s:%d" % [item, turns]
+	if _icons.has(key):
+		return _icons[key]
+	var base := FishCatalog.art(item, 16)
+	var out: Texture2D = base
+	if base != null and turns % 4 != 0:
+		var img := base.get_image()
+		img.decompress()
+		for i in turns % 4:
+			img.rotate_90(CLOCKWISE)
+		out = ImageTexture.create_from_image(img)
+	_icons[key] = out
+	return out

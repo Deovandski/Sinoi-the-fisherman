@@ -18,12 +18,12 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 - **Heading from alpha into beta:** prepare to **lock the save format for 1.0**: review every key, remove placeholders and write the final version of this page.
 - **From 1.0 on:** the format is locked; changes must be additive and always migrate (`_migrate()` comes back then, with tests from the 1.0 format on).
 
-## Version 9 (current)
+## Version 10 (current)
 
 ```json
 {
   "format": "sinoi-save",
-  "version": 9,
+  "version": 10,
   "game_version": "0.0.1",
   "created_at": "2026-11-08T13:00:00",
   "updated_at": "2026-11-08T13:05:12",
@@ -51,7 +51,14 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
     "fish": {
       "magatum": { "catches": 1, "escapes": 3, "catch_seconds": 41.2, "good": 30.0, "judged": 52.5, "best_size_cm": 142.0, "best_quality": 2 }
     },
-    "streak": { "current": 2, "best": 5 }
+    "streak": { "current": 2, "best": 5 },
+    "backpack": {
+      "size": [9, 9],
+      "pieces": [
+        { "item": "magatum", "rot": 0, "x": 0, "y": 0 },
+        { "item": "karkoi", "rot": 1, "x": -1, "y": -1 }
+      ]
+    }
   }
 }
 ```
@@ -79,6 +86,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | `….levels.<level>.good`, `.judged` | float | Accuracy totals: accuracy = good ÷ judged. |
 | `playtest.fish` | object | Fish-test results, keyed by fish id (`game/data/fish.json`): `catches`, `escapes`, `catch_seconds`, `good`, `judged`, as above, plus `best_size_cm` and `best_quality`. Catches made in the fish test are also added to `catches`, `journal` and `pearls`. |
 | `playtest.streak.current`, `.best` | int | Fish-test catches in a row (across fish), now and best. An escape resets `current`. |
+| `playtest.backpack` | object | The backpack test screen's backpack: `size` [columns, rows], and `pieces`, each with `item` (a fish id), `rot` (quarter turns clockwise, 0-3) and the cell `x`, `y` of its box's top-left (-1, -1 = waiting in the hand). Pieces that no longer fit go back to the hand when it loads. |
 
 ## Version history
 
@@ -93,10 +101,11 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | 7 | Adds the `journal`, built from the catch log when an older save loads. |
 | 8 | Playtest results move under `playtest.layouts.<layout id>`, one set per fight-box layout. Migrations are dropped until 1.0: older saves keep what fits and their playtest results start fresh. |
 | 9 | One fight box is official (2026-12-02), so playtest results are flat again: `playtest.fight_modes` and `playtest.fish`. Older saves keep what fits; their playtest results start fresh. |
+| 10 | Adds `playtest.backpack` (the backpack test screen, issue #44). |
 
 ## Import rules
 
-- Must parse as a JSON object, under 1 MB, with `format` = `sinoi-save` and a `version` from 1 to the current version (9).
+- Must parse as a JSON object, under 1 MB, with `format` = `sinoi-save` and a `version` from 1 to the current version (10).
 - Missing keys are filled with defaults. Values of the wrong type fall back to the default. Unknown keys are kept, so newer fields survive a round trip through an older build of the same version.
 - A rejected import leaves the current save untouched.
 

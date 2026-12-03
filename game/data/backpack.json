@@ -1,0 +1,7 @@
+{
+	"_about": "Sinoi's backpack (issue #44, docs/white-paper/08-backpack.md): a grid of cells, like Dredge's cargo hold. Each fish takes its 'shape' from fish.json; rods, reels and tackle will take cells too (issue #45). 'test' sets up the backpack test screen: the sizes to try (columns x rows) and the fish it can add. Deovandski (2026-12-02): start with 9 x 9 and two fish.",
+	"test": {
+		"sizes": [[9, 9], [7, 7], [5, 5], [9, 6]],
+		"fish": ["karkoi", "magatum"]
+	}
+}
