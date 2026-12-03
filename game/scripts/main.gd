@@ -152,44 +152,79 @@ func _refresh() -> void:
 	_stats.add_child(_label(tr("At %s") % tr(str(SaveManager.data.get("location", Travel.start()))), 9, Color("ffffff")))
 
 
-## Web/PWA only. Since issue #18 the worker is network first and takes over at
-## once, so a new deploy simply runs on the next visit. Workers installed
-## before that were cache first and wait with the new build: for those, offer
-## a button (once) instead of reloading under the player.
-func _watch_for_web_update() -> void:
-	if not OS.has_feature("web"):
-		return
-	JavaScriptBridge.pwa_update_available.connect(_show_update_button)
-	if JavaScriptBridge.pwa_needs_update():
-		_show_update_button()
-	# Browsers don't reliably re-check the service worker when an installed
-	# app opens, so check after launch (at 5 s and 30 s), whenever the app
-	# comes back to the foreground, and every 10 minutes while it's open.
-	# Offline, the check fails quietly.
-	JavaScriptBridge.eval("""
-		if ('serviceWorker' in navigator && !window.sinoiUpdateTimer) {
-			var sinoiCheckForUpdate = function () {
+## Web/PWA only (issue #107). The page and game files are network first
+## (#18), so opening the app always runs the newest deploy. The prompt is
+## only for a deploy that lands while the game is open: the page compares
+## the version it's running (index.js?v=<CACHE_VERSION>, written by
+## tools/web_postexport.py) with the deployed worker's CACHE_VERSION, after
+## launch (5 s, 30 s), whenever the app comes back to the foreground, and
+## every 10 minutes. Offline, the check fails quietly. (Godot's own PWA
+## prompt fired for every new worker, even on a launch that already ran the
+## new game, and its update call did nothing: since #18 a new worker takes
+## over at once, so there's never a waiting one.)
+const UPDATE_JS := """
+	if (!window.sinoiUpdate) {
+		var running = '';
+		var tag = document.querySelector('script[src*="index.js?v="]');
+		try { running = tag ? (new URL(tag.src).searchParams.get('v') || '') : ''; } catch (e) {}
+		window.sinoiUpdate = { ready: false, running: running };
+		window.sinoiUpdate.check = function () {
+			if (!running) { return; }
+			fetch('index.service.worker.js', { cache: 'no-store' })
+				.then(function (r) { return r.ok ? r.text() : ''; })
+				.then(function (t) {
+					var m = t.match(/const CACHE_VERSION = '([^']*)';/);
+					if (m && m[1] !== running) { window.sinoiUpdate.ready = true; }
+				})
+				.catch(function () {});
+			if ('serviceWorker' in navigator) {
 				navigator.serviceWorker.getRegistration()
 					.then(function (r) { return r ? r.update() : null; })
 					.catch(function () {});
-			};
-			setTimeout(sinoiCheckForUpdate, 5000);
-			setTimeout(sinoiCheckForUpdate, 30000);
-			window.sinoiUpdateTimer = setInterval(sinoiCheckForUpdate, 600000);
-			document.addEventListener('visibilitychange', function () {
-				if (document.visibilityState === 'visible') { sinoiCheckForUpdate(); }
-			});
-		}
-	""", true)
+			}
+		};
+		setTimeout(window.sinoiUpdate.check, 5000);
+		setTimeout(window.sinoiUpdate.check, 30000);
+		setInterval(window.sinoiUpdate.check, 600000);
+		document.addEventListener('visibilitychange', function () {
+			if (document.visibilityState === 'visible') { window.sinoiUpdate.check(); }
+		});
+	}
+"""
+
+
+func _watch_for_web_update() -> void:
+	if not OS.has_feature("web"):
+		return
+	JavaScriptBridge.eval(UPDATE_JS, true)
+	var timer := Timer.new()
+	timer.wait_time = 2.0
+	timer.timeout.connect(func():
+		if not _update_button.visible and bool(JavaScriptBridge.eval("!!(window.sinoiUpdate && window.sinoiUpdate.ready)", true)):
+			_show_update_button())
+	add_child(timer)
+	timer.start()
 
 
 func _show_update_button() -> void:
 	_update_button.visible = true
 
 
+## Saves, then reloads the page: the new deploy loads from the network. The
+## short wait lets the browser finish writing the save (IndexedDB). A worker
+## from before #18 that's still waiting is told to take over first.
 func _on_update_pressed() -> void:
 	SaveManager.save_local()
-	JavaScriptBridge.pwa_update()
+	_update_button.disabled = true
+	JavaScriptBridge.eval("""
+		setTimeout(function () {
+			var reload = function () { location.reload(); };
+			if (!('serviceWorker' in navigator)) { reload(); return; }
+			navigator.serviceWorker.getRegistration().then(function (r) {
+				if (r && r.waiting) { r.waiting.postMessage('update'); setTimeout(reload, 1500); } else { reload(); }
+			}).catch(reload);
+		}, 700);
+	""", true)
 
 
 func _show_status(text: String) -> void:

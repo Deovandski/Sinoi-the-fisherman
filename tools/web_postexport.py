@@ -32,7 +32,8 @@ Run after every web export:
    WebGL) with a link home, so readers that don't run scripts see what the
    page is, adds the meta description, and loads index.js as
    index.js?v=<CACHE_VERSION>: a new name each export, so the browser's
-   in-memory copy of the old script can't run with a new page.
+   in-memory copy of the old script can't run with a new page. The title
+   screen also reads that ?v= to tell whether a newer deploy is out (#107).
 The name and one-line description come from game/data/credits.json, the one
 source the game and the website share (CLAUDE.md, "One source").
 """
