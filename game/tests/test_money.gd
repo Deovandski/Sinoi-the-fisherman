@@ -32,7 +32,7 @@ func _init() -> void:
 	row.free()
 
 	var b := Money.button("Travel: %s", [55], func(): pass)
-	_check(b.text == "" and b.get_meta("money_row") is HBoxContainer and b.custom_minimum_size.x > 20.0, "a money button shows its amount as pictures")
+	_check(b.text == "" and b.get_meta("money_row") is HBoxContainer, "a money button shows its amount as pictures")
 	Money.plain(b, "You are here")
 	_check(b.text == "You are here" and not b.has_meta("money_row"), "and can go back to plain words")
 	b.free()

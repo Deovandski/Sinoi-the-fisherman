@@ -111,6 +111,7 @@ godot --headless --path game -s res://tests/test_markets.gd
 godot --headless --path game -s res://tests/test_money.gd
 godot --headless --path game -s res://tests/test_sounds.gd
 godot --headless --path game -s res://tests/test_status_lights.gd
+godot --headless --path game res://tests/smoke_scenes.tscn                  # opens every screen with the autoloads on; look for SMOKE OK and no SCRIPT ERROR
 python3 tools/world_map.py                                              # after the Vraki route table or travel map changes: game/data/routes.json + the placeholder map
 python3 tools/ball_icons.py                                             # after the series' ball art changes: the money icons (game/assets/placeholder/ui/)
 python3 tools/sound_gen.py                                              # after changing the placeholder sounds: game/assets/placeholder/sfx/ and music/ (needs ffmpeg)

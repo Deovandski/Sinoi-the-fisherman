@@ -73,6 +73,34 @@ func _init() -> void:
 	save.pearls = 4
 	_check(Trip.start(save, "Sanbi", spot, false).reason == "pearls" and int(save.pearls) == 4, "can't pay the fee: no trip, nothing taken")
 
+	# Loans and the loan sharks (issue #49).
+	var broke: Dictionary = SaveManagerScript.default_data()
+	broke.pearls = 3
+	var terms := Trip.loan_terms()
+	_check(Trip.can_borrow(broke) and Trip.borrow(broke) and int(broke.pearls) == 3 + terms.amount, "broke: borrow 25")
+	_check(not Trip.can_borrow(broke) and int(Trip.loan(broke).owed) == terms.repay and int(Trip.loan(broke).due_day) == 1 + terms.days, "one loan at a time, 35 owed by day 6")
+	broke.pearls = 40
+	_check(Trip.repay(broke) and int(broke.pearls) == 5 and Trip.loan(broke).is_empty(), "repaying clears it")
+	broke.pearls = 0
+	Trip.borrow(broke)
+	broke.pearls = 0
+	for d in terms.days - 1:
+		_check(Trip.sleep(broke) == "", "no trouble before the day")
+	broke.pearls = 50
+	_check(Trip.sleep(broke) == "" and not Trip.loan(broke).is_empty(), "the due day itself is still fine")
+	_check(Trip.sleep(broke) == "repaid" and int(broke.pearls) == 15, "past the day it's paid from the purse")
+	broke.pearls = 0
+	_check(Trip.borrow(broke), "borrow again once the first is paid")
+	broke.pearls = 0
+	for d in terms.days + 1:
+		Trip.sleep(broke)
+	_check(broke.play.game_over == true, "unpaid past the day: the loan sharks, game over")
+	broke.catches.append({"fish": "karkoi"})
+	broke.journal["karkoi"] = {"caught": 1}
+	Trip.start_over(broke)
+	_check(broke.catches.is_empty() and broke.journal.is_empty() and int(broke.pearls) == 25 and broke.play.game_over == false and Trip.loan(broke).is_empty() and int(broke.play.day) == 1, "starting again from zero")
+	_check(Trip.scene_after_sleep("sharks").ends_with("game_over.tscn") and Trip.scene_after_sleep("").ends_with("play_map.tscn"), "the sharks lead to game over")
+
 	# Night: harder and worth more.
 	var fish := FishCatalog.entry("karkoi")
 	var day_fight := FishFight.new(fish, 120.0)

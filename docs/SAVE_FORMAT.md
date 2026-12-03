@@ -18,12 +18,12 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 - **Heading from alpha into beta:** prepare to **lock the save format for 1.0**: review every key, remove placeholders and write the final version of this page.
 - **From 1.0 on:** the format is locked; changes must be additive and always migrate (`_migrate()` comes back then, with tests from the 1.0 format on).
 
-## Version 14 (current)
+## Version 15 (current)
 
 ```json
 {
   "format": "sinoi-save",
-  "version": 14,
+  "version": 15,
   "game_version": "0.2",
   "created_at": "2026-11-08T13:00:00",
   "updated_at": "2026-11-08T13:05:12",
@@ -34,6 +34,8 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
     "day": 3,
     "energy": 6,
     "trip": { "place": "Sanbi", "kind": "shore", "spot": "sanbi_docks", "night": false },
+    "loan": { "owed": 35, "due_day": 6 },
+    "game_over": false,
     "backpack": {
       "size": [9, 9],
       "pieces": [
@@ -90,6 +92,8 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | `play.day` | int | The game's own day, from 1. Sleeping starts the next (issue #59). |
 | `play.energy` | int | Energy bars left, 0 to 10 (`data/trips.json`). Each fish hooked uses one; sleeping refills them. |
 | `play.trip` | object | The trip in progress (`{}` when none): `place`, `kind` (shore, lake, river, ocean), `spot` (the background, from `spots.json`) and `night`. |
+| `play.loan` | object | What Sinoi owes (`{}` when nothing): `owed` (pearls) and `due_day`. Repaid by hand, or from his purse when he wakes past the day; if he can't, `game_over` (issue #49). |
+| `play.game_over` | bool | The loan sharks came: Play shows the game over screen until the player starts again from zero. |
 | `play.backpack` | object | The play backpack, as `playtest.backpack`; each piece also keeps its catch in `data`: `fish`, `quality`, `size_cm`, `value` (pearls before the market's price), `night`, `place`, `caught_at`. |
  | array | Catch log, filled by the fish test for now. Each entry: `fish` (id), `pearls` earned, `quality` (tier index into `rewards.quality_names` in `fish.json`: 0 Normal … 3 Prime), `size_cm`, `streak` (catches already in a row when it was caught) and `caught_at`. |
 | `journal` | object | The fishing journal, one entry per fish id caught. Average payoff = `pearls_total` ÷ `caught`. |
@@ -128,10 +132,11 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | 12 | Adds the `play` section with `intro_seen` (issue #57). |
 | 13 | A new game starts with 30 pearls; `play` gains `day`, `energy`, `trip` and `backpack` (fishing trips, issue #59). Catches from trips go in `catches` and `journal` with 0 pearls until they're sold; selling at a market (issue #60) fills in the catch's `pearls` and adds them to the journal's `pearls_total`. |
 | 14 | `settings` gains `music` and `sounds` (issue #74). |
+| 15 | `play` gains `loan` and `game_over` (issue #49). |
 
 ## Import rules
 
-- Must parse as a JSON object, under 1 MB, with `format` = `sinoi-save` and a `version` from 1 to the current version (14).
+- Must parse as a JSON object, under 1 MB, with `format` = `sinoi-save` and a `version` from 1 to the current version (15).
 - Missing keys are filled with defaults. Values of the wrong type fall back to the default. Unknown keys are kept, so newer fields survive a round trip through an older build of the same version.
 - A rejected import leaves the current save untouched.
 

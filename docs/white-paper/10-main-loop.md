@@ -96,6 +96,16 @@ Placeholder chiptune sound, made by `tools/sound_gen.py` (square, triangle and n
 
 ![The end of a trip, rendered natively: Out of energy → To the market; the Sanbi market with today's prices (-14% today); sold; after Sleep, day 2 on the map.](img/2026-12-02-market.png)
 
+## Loans and the loan sharks (built, #49)
+
+Deovandski (2026-12-02): out of energy and out of money, Sinoi has to take a loan; if he doesn't pay it, the loan sharks kill him: game over, start again from zero.
+
+- When he can't pay a trip's fee, the pop-up offers **Borrow 25, owe 35** (`trips.json` › `loan`), one loan at a time. The pop-up then shows **Owe 35 by day 6** (red on the last day) and **Repay** once he has the pearls.
+- When he wakes past the due day, the loan is paid from his purse if it can be. If not, the loan sharks come: **Game over**, and **Start again from zero** wipes the purse, day, backpack, catches and journal (settings and the test screens' results stay) and the intro plays again.
+- The World Lore has lenders (Forway embassies lend at set rates; most adventurers owe a guild or lender), but no one who kills over a debt. **Who lends to Sinoi, and who the loan sharks are: ask Deo.** The game says "a lender" and "the loan sharks" until then.
+
+![Broke at Sanbi: the trip fee, the lender's offer, Borrow 25 owe 35; then "Owe 35 by day 6"; and the game over screen.](img/2026-12-02-loans.png)
+
 ## Places hold their own items (idea, later)
 
 Deovandski (2026-12-02): certain places hold certain items, another reason to travel. A tackle shop that only Cruro has, a bait only sold at Deltacross, a treasure only found off Endlessfog. Comes with gear ([#45](https://github.com/Deovandski/Sinoi-the-fisherman/issues/45)).
@@ -115,7 +125,7 @@ Sundeath, Gandew, Hifuna and Bahyum have no water to fish (Bahyum: Deovandski, 2
 
 ## Save
 
-The `play` section of the save (versions 12 and 13, [save format](../SAVE_FORMAT.md)): whether the intro was seen, the game day, energy, the trip in progress (place, kind, spot, day or night) and the play backpack, kept apart from the Backpack test's, with each fish's catch data.
+The `play` section of the save (versions 12, 13 and 15, [save format](../SAVE_FORMAT.md)): whether the intro was seen, the game day, energy, the trip in progress (place, kind, spot, day or night), the play backpack (kept apart from the Backpack test's, with each fish's catch data), the loan and whether the loan sharks came. The Music and Sound switches are in `settings` (version 14).
 
 ## Still open
 
