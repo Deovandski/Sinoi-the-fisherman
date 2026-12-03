@@ -1,0 +1,121 @@
+class_name Travel
+extends RefCounted
+## Travel on the world map by circles (issue #47; docs/white-paper/09-world-map.md).
+##
+## data/routes.json is generated from the Vraki West March campaign's route
+## table (tools/world_map.py): each road and sea lane with how many circles it
+## takes. A trip takes the fewest circles between two places, adding up legs
+## through towns; the same search as the Vraki website's travel planner
+## (site/js/map.js there). data/places.json says where each place is on the
+## map, where a new game starts, and the flat price per circle.
+##
+##   var trip := Travel.find("Sanbi", "Deltacross")   # {"circles": 13, "legs": [...]}
+##   var price := Travel.price(trip)                   # pearls
+
+const ROUTES := "res://data/routes.json"
+const PLACES := "res://data/places.json"
+
+static var _routes: Array = []
+static var _places: Array = []
+static var _travel := {}
+
+
+static func _load() -> void:
+	if not _routes.is_empty():
+		return
+	var r := _read(ROUTES)
+	_routes = r.get("routes", [])
+	var p := _read(PLACES)
+	_places = p.get("places", [])
+	_travel = p.get("travel", {})
+
+
+static func routes() -> Array:
+	_load()
+	return _routes
+
+
+static func places() -> Array:
+	_load()
+	return _places
+
+
+static func place(id: String) -> Dictionary:
+	for p in places():
+		if str(p.id) == id:
+			return p
+	return {}
+
+
+## Where a new game starts.
+static func start() -> String:
+	_load()
+	return str(_travel.get("start", "Sanbi"))
+
+
+static func pearls_per_circle() -> int:
+	_load()
+	return int(_travel.get("pearls_per_circle", 5))
+
+
+## The fewest circles from `from` to `to`: {"from", "to", "circles",
+## "legs": [{"from", "to", "circles"}]}, or {} if no road or lane joins them.
+static func find(from: String, to: String) -> Dictionary:
+	if from == to or place(from).is_empty() or place(to).is_empty():
+		return {}
+	var dist := {from: 0}
+	var prev := {}
+	var done := {}
+	while true:
+		var u := ""
+		for k in dist:
+			if not done.has(k) and (u == "" or int(dist[k]) < int(dist[u])):
+				u = k
+		if u == "" or u == to:
+			break
+		done[u] = true
+		for r in routes():
+			var v := str(r.to) if str(r.from) == u else (str(r.from) if str(r.to) == u else "")
+			if v == "" or done.has(v):
+				continue
+			var d := int(dist[u]) + int(r.circles)
+			if not dist.has(v) or d < int(dist[v]):
+				dist[v] = d
+				prev[v] = [u, int(r.circles)]
+	if not dist.has(to):
+		return {}
+	var legs := []
+	var v := to
+	while v != from:
+		legs.push_front({"from": prev[v][0], "to": v, "circles": prev[v][1]})
+		v = prev[v][0]
+	return {"from": from, "to": to, "circles": int(dist[to]), "legs": legs}
+
+
+## What a trip costs: a flat price per circle (for now).
+static func price(trip: Dictionary) -> int:
+	return int(trip.get("circles", 0)) * pearls_per_circle()
+
+
+static func _read(path: String) -> Dictionary:
+	var file := FileAccess.open(path, FileAccess.READ)
+	var data: Variant = JSON.parse_string(file.get_as_text()) if file != null else null
+	return data if typeof(data) == TYPE_DICTIONARY else {}
+
+
+## Travels to `to` from the save's current place, paying the price from its
+## pearls: {"ok": true, "trip": ...} or {"ok": false, "reason": "no_route" |
+## "here" | "pearls", "trip": ...}. Changes `save` (SaveManager.data) only when ok.
+static func go(save: Dictionary, to: String) -> Dictionary:
+	var here := str(save.get("location", start()))
+	if here == to:
+		return {"ok": false, "reason": "here", "trip": {}}
+	var trip := find(here, to)
+	if trip.is_empty():
+		return {"ok": false, "reason": "no_route", "trip": {}}
+	var cost := price(trip)
+	if int(save.get("pearls", 0)) < cost:
+		return {"ok": false, "reason": "pearls", "trip": trip}
+	save["pearls"] = int(save.get("pearls", 0)) - cost
+	save["location"] = to
+	return {"ok": true, "trip": trip}

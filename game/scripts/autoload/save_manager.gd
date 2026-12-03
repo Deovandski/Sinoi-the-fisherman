@@ -17,7 +17,7 @@ signal changed
 signal message(text: String)
 
 const FORMAT := "sinoi-save"
-const VERSION := 10
+const VERSION := 11
 const MAX_IMPORT_BYTES := 1_000_000
 
 var save_path := "user://save.json"
@@ -50,6 +50,8 @@ static func default_data() -> Dictionary:
 			"timing_forgiveness": 0,
 			"left_handed": false,
 		},
+		# Where Sinoi is on the world map (a place id in data/places.json).
+		"location": Travel.start(),
 		# Pre-production playtests (see FightSession.to_dict()):
 		# fight_modes: per mode, the chosen difficulty and totals per level
 		#   (fight-box test);

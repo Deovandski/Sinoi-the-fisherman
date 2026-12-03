@@ -1,0 +1,75 @@
+# 09 — The world map and travel
+
+Prototype, Dec 2, 2026 ([issue #47](https://github.com/Deovandski/Sinoi-the-fisherman/issues/47)).
+
+What it covers: the world map screen, where the routes and their prices come from, where each place sits on the map, and what's still open.
+
+## What Deo asked for
+
+Deovandski (2026-12-02): download the world map and scan it visually for reference. Put the world map in the app; the player taps a place to travel there. Everyone starts at Sanbi. Travel costs money by the circles on the Vraki West March travel map, reusing all that work, at a flat cost per circle for now. Boats and how much they carry are for later.
+
+## The screen
+
+Title screen › **World map**.
+
+- The map fills the screen between a top bar (Back, where Sinoi is and his pearls) and a panel at the bottom. Drag to pan; tap a place to pick it.
+- A picked place shows its way from here, drawn along the map: the circles, the stops (`Sanbi > Forway > Bahyum`), what water there is, and its fishing spots ("No fishing spot here yet" for most).
+- **Travel: N pearls** pays and moves Sinoi there. Without the pearls, the button says how many are needed. The title screen shows where he is.
+- **+50 (test)** in the top bar adds pearls, so testers can travel without fishing first. It goes when trips and money come in (#49).
+- Gold dot and ring: where Sinoi is. Cyan: the picked place.
+
+![The world map in the web build: Waterfall picked from Sanbi, 5 circles for 25 pearls (left); after travelling there, the map dragged east toward Cruro and Endlessfog (right).](img/2026-12-02-world-map.png)
+
+## Routes and price (one source: the Vraki route table)
+
+The Vraki campaign's [route table](https://github.com/Deovandski/Vraki-West-March-Campaign-D-D/blob/main/Maps/README.md#route-lengths) counts the circles on every road and sea lane between its 22 places (35 routes, plus 5 lanes that run off the map). Its website finds the fewest circles between two places; the game does the same (`Travel.find()`, Dijkstra).
+
+- `tools/world_map.py` reads that table and writes `game/data/routes.json`, plus the travel map as the placeholder picture (`game/assets/placeholder/map/world_map.png`, 720 x 360). The game can't read another repository when it runs, so these are **generated copies**: rerun the script when the Vraki table or map changes. The table stays the one source.
+- **Price: 5 pearls a circle**, flat (`places.json` › `travel`). 5 pearls is the Vraki campaign's price of passage on a merchant boat *(inferred as a fair starting point; tune with the economy)*.
+- Examples: Sanbi to Forway 6 circles (30 pearls); Sanbi to Endlessfog 13 (65); Forway to Cruro 16 (80), through Sanbi.
+- The lanes off the map (toward Newland and the far south and west) aren't travelled yet.
+
+## Where places sit (map scan)
+
+The Vraki code stores routes, not positions, so each place's icon was found by eye on the 2400 x 1200 travel map and stored as a fraction of its width and height (`game/data/places.json`), so a bigger or redrawn map still lines up. Checked by drawing the dots back onto the map.
+
+| Place | x, y (px of 2400 x 1200) | Water | Spots so far |
+| --- | --- | --- | --- |
+| Sanbi | 1442, 608 | Sea, harbour | Sanbi docks, Sanbi bay |
+| Forway | 1056, 492 | Coast | |
+| Waterfall | 1398, 342 | Falls, river | |
+| Cruro | 1764, 336 | Swamp, channels | |
+| Tastyleaf | 1950, 156 | Coast | |
+| Hifuna | 1416, 24 | None (the irradiated north) | |
+| Tolerideme | 1368, 144 | Lakes | |
+| Wingarest | 1572, 150 | Lakes | |
+| Bahyum | 1128, 204 | Big lake (Lukewarm Lake?) | |
+| Flatland | 876, 276 | Big lake (Lukewarm Lake?) | Flatland lake |
+| Fuhrair | 870, 48 | Big lake (north end) | |
+| Old Fuhrair | 792, 378 | Rivers | |
+| Gandew | 228, 100 | None (desert) | |
+| Sundeath | 222, 630 | None (desert edge) | |
+| SweetLake | 90, 912 | Lake | |
+| Blood | 426, 942 | Rivers, mountain lakes | |
+| Freeish | 720, 852 | Rivers | |
+| Ganyrami | 858, 954 | Coast | |
+| Deltacross | 906, 690 | River delta | Deltacross |
+| Triangle | 1392, 1026 | Stormy coast | |
+| Endlessfog | 1854, 822 | Open sea, island | Endlessfog |
+| Endlessboil | 2010, 918 | A boiling lake | |
+
+- **Lukewarm Lake:** the big unlabeled lake between Flatland, Bahyum and Fuhrair is probably Lukewarm (Buhraies) Lake, home of the Fihi *(inferred; not named on the map)*. **Why: ask Deo** to confirm.
+- Hifuna, Gandew and Sundeath have no water to fish; they stay on the map because the routes pass through them, and Hifuna is where the Hash variants come from (#48).
+
+## Save
+
+`location` (a place id, `Sanbi` in a new game), save version 11 ([save format](../SAVE_FORMAT.md)).
+
+## Still open
+
+- **Time:** travelling should move the game's clock (day and night, [#48](https://github.com/Deovandski/Sinoi-the-fisherman/issues/48)): a time per circle.
+- **Trips, energy and loans** ([#49](https://github.com/Deovandski/Sinoi-the-fisherman/issues/49)): what a trip costs beyond the fare, and running out of pearls on the way.
+- **Boats and capacity:** later (Deo, 2026-12-02). Sea lanes may need a boat of your own, or a passage fare.
+- **Fishing from the map:** a place's spots open from the panel once more places have spots.
+- **Pinch to zoom:** the map is shown at one size for now; dragging is enough at 720 x 360.
+- **Final art:** the illustrator's pixel map, with the names drawn by the game (no text baked into art, so it can be translated) — see the [illustrator brief](../art/illustrator-brief.md).

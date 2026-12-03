@@ -1,0 +1,121 @@
+extends SceneTree
+## Headless tests for the world map and travel (issue #47): the places and
+## routes data, the fewest-circles search, the price, travelling, and the map
+## view. Run from the repo root:
+##   godot --headless --path game -s res://tests/test_world_map.gd
+## Exits with code 1 on failure.
+
+var _failures := 0
+
+
+func _initialize() -> void:
+	await process_frame
+	_test_data()
+	_test_routes()
+	_test_travel()
+	await _test_view()
+	if _failures == 0:
+		print("All world map tests passed.")
+	quit(1 if _failures > 0 else 0)
+
+
+func _test_data() -> void:
+	var routes := Travel.routes()
+	_check(routes.size() >= 30, "the Vraki route table is in (%d roads and sea lanes)" % routes.size())
+	var in_routes := {}
+	for r in routes:
+		in_routes[str(r.from)] = true
+		in_routes[str(r.to)] = true
+		_check(int(r.circles) > 0, "%s - %s takes some circles" % [r.from, r.to])
+	for id in in_routes:
+		_check(not Travel.place(id).is_empty(), "%s (on a route) has a place on the map" % id)
+	for p in Travel.places():
+		_check(in_routes.has(str(p.id)), "%s is on some route" % p.id)
+		_check(float(p.x) > 0.0 and float(p.x) < 1.0 and float(p.y) > 0.0 and float(p.y) < 1.0, "%s sits inside the map" % p.id)
+		for s in p.get("spots", []):
+			_check(SpotCatalog.spot(str(s)).get("id", "") == str(s), "%s's fishing spot %s exists" % [p.id, s])
+	_check(Travel.start() == "Sanbi", "a new game starts at Sanbi")
+	_check(Travel.pearls_per_circle() > 0, "travel costs a flat price per circle")
+	var sanbi := Travel.place("Sanbi")
+	var forway := Travel.place("Forway")
+	_check(float(forway.x) < float(sanbi.x), "Forway is west of Sanbi, as on the map")
+	var sm: Node = SaveManagerScript.new()
+	_check(str(sm.default_data().get("location", "")) == "Sanbi", "a new save starts at Sanbi")
+	sm.free()
+
+
+const SaveManagerScript := preload("res://scripts/autoload/save_manager.gd")
+
+
+func _test_routes() -> void:
+	# The Vraki README's own examples.
+	_check(int(Travel.find("Forway", "Sanbi").get("circles", 0)) == 6, "Forway to Sanbi is 6 circles")
+	_check(int(Travel.find("Sanbi", "Endlessfog").get("circles", 0)) == 13, "Sanbi to Endlessfog is 13 (by sea)")
+	var cruro := Travel.find("Forway", "Cruro")
+	_check(int(cruro.get("circles", 0)) == 16 and cruro.legs.size() == 2 and str(cruro.legs[0].to) == "Sanbi", "Forway to Cruro is 16, through Sanbi (6 + 10)")
+	_check(int(Travel.find("Sanbi", "Forway").get("circles", 0)) == 6, "roads go both ways")
+	var far := Travel.find("Sanbi", "SweetLake")
+	var total := 0
+	for leg in far.legs:
+		total += int(leg.circles)
+	_check(not far.is_empty() and total == int(far.circles), "a long trip's legs add up to its circles")
+	for p in Travel.places():
+		if str(p.id) != "Sanbi":
+			_check(not Travel.find("Sanbi", str(p.id)).is_empty(), "%s can be reached from Sanbi" % p.id)
+	_check(Travel.find("Sanbi", "Sanbi").is_empty() and Travel.find("Sanbi", "Atlantis").is_empty(), "no trip to where you are, or to nowhere")
+
+
+func _test_travel() -> void:
+	var save := {"pearls": 100, "location": "Sanbi"}
+	var trip := Travel.find("Sanbi", "Forway")
+	_check(Travel.price(trip) == 6 * Travel.pearls_per_circle(), "the price is the circles times the price per circle")
+	var ok := Travel.go(save, "Forway")
+	_check(ok.ok and save.location == "Forway" and int(save.pearls) == 100 - Travel.price(trip), "travelling moves Sinoi and pays the price")
+	var broke := {"pearls": 3, "location": "Sanbi"}
+	var no := Travel.go(broke, "Endlessfog")
+	_check(not no.ok and no.reason == "pearls" and broke.location == "Sanbi" and int(broke.pearls) == 3, "not enough pearls: no trip, nothing paid")
+	_check(Travel.go(save, "Forway").reason == "here", "you can't travel to where you are")
+
+
+func _test_view() -> void:
+	var map := MapView.new()
+	map.size = Vector2(180, 220)
+	root.add_child(map)
+	await process_frame
+	_check(map.texture != null and map.map_size() == Vector2(720, 360), "the map art loads (720 x 360)")
+	map.here = "Sanbi"
+	map.center_on("Sanbi")
+	var sanbi_at := map.offset + map.map_pos("Sanbi")
+	_check(sanbi_at.distance_to(map.size / 2.0) < 2.0, "the map opens centred on where Sinoi is")
+	_check(map.place_at(sanbi_at + Vector2(3, 3)) == "Sanbi" and map.place_at(sanbi_at + Vector2(60, 60)) != "Sanbi", "a tap near a place picks it")
+	# Drag to look around; it stops at the map's edge.
+	var picked := ["?"]
+	map.picked.connect(func(id: String) -> void: picked[0] = id)
+	var e := InputEventMouseButton.new()
+	e.button_index = MOUSE_BUTTON_LEFT
+	e.pressed = true
+	e.position = Vector2(90, 110)
+	map._gui_input(e)
+	var m := InputEventMouseMotion.new()
+	m.position = Vector2(90 + 5000, 110)
+	map._gui_input(m)
+	e.pressed = false
+	e.position = m.position
+	map._gui_input(e)
+	_check(map.offset.x == 0.0 and picked[0] == "?", "dragging moves the map, up to its edge, and picks nothing")
+	var tap := InputEventMouseButton.new()
+	tap.button_index = MOUSE_BUTTON_LEFT
+	tap.pressed = true
+	var forway_at := map.offset + map.map_pos("Forway")
+	tap.position = forway_at
+	map._gui_input(tap)
+	tap.pressed = false
+	map._gui_input(tap)
+	_check(picked[0] == "Forway" and map.selected == "Forway", "tapping a place picks it")
+	map.queue_free()
+
+
+func _check(ok: bool, what: String) -> void:
+	if not ok:
+		_failures += 1
+		print("FAIL: " + what)

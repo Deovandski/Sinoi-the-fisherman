@@ -18,16 +18,17 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 - **Heading from alpha into beta:** prepare to **lock the save format for 1.0**: review every key, remove placeholders and write the final version of this page.
 - **From 1.0 on:** the format is locked; changes must be additive and always migrate (`_migrate()` comes back then, with tests from the 1.0 format on).
 
-## Version 10 (current)
+## Version 11 (current)
 
 ```json
 {
   "format": "sinoi-save",
-  "version": 10,
+  "version": 11,
   "game_version": "0.0.1",
   "created_at": "2026-11-08T13:00:00",
   "updated_at": "2026-11-08T13:05:12",
   "pearls": 12,
+  "location": "Sanbi",
   "catches": [
     { "fish": "magatum", "pearls": 14, "quality": 2, "size_cm": 142.0, "streak": 4, "caught_at": "2026-11-08T13:04:50" }
   ],
@@ -70,6 +71,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | `game_version` | string | Game version that last wrote the save (informational). |
 | `created_at`, `updated_at` | string | UTC timestamps, ISO 8601 without zone. |
 | `pearls` | int | Money, in pearls (the base coin of Vraki). |
+| `location` | string | Where Sinoi is: a place id from `game/data/places.json`. A new game starts at Sanbi; travelling on the world map changes it (issue #47). |
 | `catches` | array | Catch log, filled by the fish test for now. Each entry: `fish` (id), `pearls` earned, `quality` (tier index into `rewards.quality_names` in `fish.json`: 0 Normal … 3 Prime), `size_cm`, `streak` (catches already in a row when it was caught) and `caught_at`. |
 | `journal` | object | The fishing journal, one entry per fish id caught. Average payoff = `pearls_total` ÷ `caught`. |
 | `journal.<id>.caught`, `.pearls_total` | int | How many of that fish were caught, and the pearls they paid in total. |
@@ -102,10 +104,11 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | 8 | Playtest results move under `playtest.layouts.<layout id>`, one set per fight-box layout. Migrations are dropped until 1.0: older saves keep what fits and their playtest results start fresh. |
 | 9 | One fight box is official (2026-12-02), so playtest results are flat again: `playtest.fight_modes` and `playtest.fish`. Older saves keep what fits; their playtest results start fresh. |
 | 10 | Adds `playtest.backpack` (the backpack test screen, issue #44). |
+| 11 | Adds `location`, where Sinoi is on the world map (issue #47). Older saves start at Sanbi. |
 
 ## Import rules
 
-- Must parse as a JSON object, under 1 MB, with `format` = `sinoi-save` and a `version` from 1 to the current version (10).
+- Must parse as a JSON object, under 1 MB, with `format` = `sinoi-save` and a `version` from 1 to the current version (11).
 - Missing keys are filled with defaults. Values of the wrong type fall back to the default. Unknown keys are kept, so newer fields survive a round trip through an older build of the same version.
 - A rejected import leaves the current save untouched.
 
