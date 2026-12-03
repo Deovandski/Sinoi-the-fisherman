@@ -236,3 +236,5 @@ Status: **Kept** (in the design), **Cut** (rejected), **Testing** (prototype exi
 | 2026-12-03 | Fill the screen with a fractional scale instead | Claude (#90) | Cut | Pixels of uneven sizes (some 5 px, some 6 px wide) and it breaks the integer-scale rule *(inferred)* | this row |
 | 2026-12-03 | Settings gear on the home screen with Music and Sound effects volume sliders | Deo (#91) | Done | Volume, not just on/off, where players find it | [SAVE_FORMAT](../SAVE_FORMAT.md) |
 | 2026-12-03 | Music / Sound on-off switches in Debug › Settings | Claude (#74) | Replaced | The gear's sliders do the same (0 = off), in one place *(inferred)* | this row |
+| 2026-12-03 | Loan shark: "no paperwork" | Claude (#85) | Replaced | Deo: there's still a signature in blood, it's just easier | [10 main loop](10-main-loop.md) |
+| 2026-12-03 | Loan shark loans are signed in blood | Deo (#93) | Done | Less paperwork than Forway, but not none | [10 main loop](10-main-loop.md) |
