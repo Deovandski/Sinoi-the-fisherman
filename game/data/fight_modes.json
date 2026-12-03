@@ -203,6 +203,76 @@
 			"fingers": 1,
 			"hint": "Drag up and down to keep the lure inside the fish's depth lane as it scrolls in.",
 			"tuning": {"speed": [30, 55], "width": [24, 13], "wiggle": [0.5, 1.0], "follow": 220, "fill": [0.07, 0.05], "drain": [0.05, 0.08]}
+		},
+		{
+			"id": "net_sweep",
+			"name": "Net Sweep",
+			"script": "res://scripts/fight/modes/net_sweep.gd",
+			"fingers": 2,
+			"hint": "Swipe through the leaping fish to scoop them up; three in one swipe is a combo. Lift your finger before it touches a spiny one.",
+			"gap": 0,
+			"tuning": {"gravity": [150, 190], "spacing": [0.9, 0.55], "pairs": [0.2, 0.5], "spiny": [0.15, 0.35], "fill": [0.06, 0.045], "drain": [0.06, 0.09]}
+		},
+		{
+			"id": "leaping_catch",
+			"name": "Leaping Catch",
+			"script": "res://scripts/fight/modes/leaping_catch.gd",
+			"fingers": 1,
+			"hint": "Tap the fish at the very top of its jump to grab it.",
+			"gap": 0,
+			"tuning": {"gravity": [180, 260], "drift": [10, 30], "reach": [8, 4], "spacing": [0.8, 0.5], "fill": [0.12, 0.09], "drain": [0.07, 0.1]}
+		},
+		{
+			"id": "weed_cut",
+			"name": "Weed Cut",
+			"script": "res://scripts/fight/modes/weed_cut.gd",
+			"fingers": 1,
+			"hint": "Swipe across a weed strand to cut it. Cut the last one when the swing will drop the fish into the net.",
+			"gap": 0,
+			"tuning": {"strands": [2, 3], "gravity": 260, "patience": [10.0, 7.0], "fill": [0.16, 0.12], "drain": [0.08, 0.12]}
+		},
+		{
+			"id": "ice_jig",
+			"name": "Ice Jig",
+			"script": "res://scripts/fight/modes/ice_jig.gd",
+			"fingers": 1,
+			"hint": "Move your finger up and down to jig. When the rod tip flashes, flick up hard. Then hold to reel, let go to ease off: keep the gauge in the green.",
+			"tuning": {"jig": [0.12, 0.1], "fade": [0.05, 0.08], "flick": 320, "window": [0.6, 0.35], "rise": [0.6, 0.8], "ease": [0.6, 0.7], "pull": [0.2, 0.45], "green_low": [0.3, 0.4], "green_high": [0.75, 0.65], "reel_time": [2.5, 3.5], "patience": [7.0, 5.0], "fill": [0.09, 0.07], "drain": [0.07, 0.1]}
+		},
+		{
+			"id": "knot_tying",
+			"name": "Knot Tying",
+			"script": "res://scripts/fight/modes/knot_tying.gd",
+			"fingers": 1,
+			"hint": "Trace the knot from the green dot to the end without slipping off, then tap exactly the number of wraps it asks for.",
+			"gap": 0,
+			"tuning": {"loops": [1, 2], "tolerance": [9, 6], "wraps_min": [3, 4], "wraps_max": [4, 7], "settle": 0.9, "time": [14.0, 10.0], "fill": [0.2, 0.15], "drain": [0.08, 0.12]}
+		},
+		{
+			"id": "sand_sift",
+			"name": "Sand Sift",
+			"script": "res://scripts/fight/modes/sand_sift.gd",
+			"fingers": 1,
+			"hint": "Shake the phone (or rub up and down) to settle the treasures, then tilt the pan (hold a finger to one side, or tilt the phone) to wash the sand out. Not too steep.",
+			"tuning": {"shake": [5.0, 7.0], "rub_speed": [100, 160], "settle_rate": [0.6, 0.45], "unsettle": [0.06, 0.08], "wash": [0.35, 0.32], "steep": [0.85, 0.75], "patience": [16.0, 14.0], "fill": [0.1, 0.08], "drain": [0.06, 0.09]}
+		},
+		{
+			"id": "crab_thieves",
+			"name": "Crab Thieves",
+			"script": "res://scripts/fight/modes/crab_thieves.gd",
+			"fingers": 2,
+			"hint": "Tap the crabs as they pop out of their holes, before they grab the bait.",
+			"gap": 0,
+			"tuning": {"spacing": [1.0, 0.5], "up": [1.4, 0.8], "reach": [12, 9], "fill": [0.07, 0.05], "drain": [0.07, 0.1]}
+		},
+		{
+			"id": "tire_it_out",
+			"name": "Tire It Out",
+			"script": "res://scripts/fight/modes/tire_it_out.gd",
+			"fingers": 1,
+			"hint": "The fish runs for open water at the top. Tap ahead of it to throw a pebble: a close splash turns it back. Throws cost stamina.",
+			"gap": 0,
+			"tuning": {"speed": [26, 38], "weave": [0.5, 0.75], "scare": [20, 16], "cost": [0.25, 0.3], "regen": [0.3, 0.26], "fill": [0.09, 0.07], "drain": [0.07, 0.1]}
 		}
 	]
 }
