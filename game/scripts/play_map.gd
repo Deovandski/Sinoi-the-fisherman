@@ -373,8 +373,11 @@ func _refresh_status() -> void:
 	for child in _status.get_children():
 		_status.remove_child(child)
 		child.queue_free()
-	# The Vraki date (issue #144): "Adrian 39 · 25".
-	_status.add_child(Money.text(tr("%s · %s") % [VrakiDate.short(int(play.get("day", 1))), "%s"], [int(SaveManager.data.get("pearls", 0))], 7, Color("d7e6ec")))
+	# The Vraki date (issue #144), which opens the calendar (issue #146), then the money.
+	var date := UiParts.small_button(VrakiDate.short(int(play.get("day", 1))), func(): get_tree().change_scene_to_file("res://scenes/calendar.tscn"))
+	date.tooltip_text = tr("Calendar")
+	_status.add_child(date)
+	_status.add_child(Money.text("%s", [int(SaveManager.data.get("pearls", 0))], 7, Color("d7e6ec")))
 	# Today's weather where Sinoi is (issue #145).
 	var sky := TextureRect.new()
 	sky.texture = Weather.icon(Weather.at(int(play.get("day", 1)), str(SaveManager.data.get("location", ""))))

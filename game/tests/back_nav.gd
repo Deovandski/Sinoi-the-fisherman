@@ -29,6 +29,7 @@ func _ready() -> void:
 		["itanema", "play_map", "screen"],
 		["journal", "debug", "screen"],
 		["sinoi", "play_map", "screen"],
+		["calendar", "play_map", "screen"],
 		["intro", "play_map", "screen"],
 		["main", "main", "leave"],
 		["game_over", "game_over", "none"],

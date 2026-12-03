@@ -177,7 +177,7 @@ msgstr ""
 
 #: scripts/backpack/pack_overlay.gd:66
 #: scripts/backpack_test.gd:63
-#: scripts/trip_screen.gd:241
+#: scripts/trip_screen.gd:242
 msgid "Throw back"
 msgstr ""
 
@@ -236,6 +236,43 @@ msgid_plural "%d pearls"
 msgstr[0] ""
 msgstr[1] ""
 
+#: scripts/calendar_screen.gd:41
+#: scripts/embassy_screen.gd:36
+#: scripts/inn_screen.gd:52
+#: scripts/market_screen.gd:41
+#: scripts/shark_screen.gd:42
+#: scripts/sinoi_screen.gd:26
+#: scripts/trip_screen.gd:80
+msgid "< Map"
+msgstr ""
+
+#: scripts/calendar_screen.gd:43
+#: scripts/play_map.gd:378
+msgid "Calendar"
+msgstr ""
+
+#: scripts/calendar_screen.gd:57
+msgid "Month before"
+msgstr ""
+
+#: scripts/calendar_screen.gd:67
+msgid "Month after"
+msgstr ""
+
+#: scripts/calendar_screen.gd:155
+#, c-format
+msgid "%s, %d %s"
+msgstr ""
+
+#: scripts/calendar_screen.gd:188
+#, c-format
+msgid "%d fish on %d days this month"
+msgstr ""
+
+#: scripts/calendar_screen.gd:188
+msgid "No fish caught this month yet"
+msgstr ""
+
 #: scripts/debug_menu.gd:27
 #: scripts/main.gd:84
 msgid "Debug"
@@ -293,15 +330,6 @@ msgstr ""
 
 #: scripts/debug_menu.gd:106
 msgid "Save reset."
-msgstr ""
-
-#: scripts/embassy_screen.gd:36
-#: scripts/inn_screen.gd:52
-#: scripts/market_screen.gd:41
-#: scripts/shark_screen.gd:42
-#: scripts/sinoi_screen.gd:26
-#: scripts/trip_screen.gd:80
-msgid "< Map"
 msgstr ""
 
 #: scripts/embassy_screen.gd:38
@@ -582,7 +610,7 @@ msgid "\nStrong finish! Head start +%d%%"
 msgstr ""
 
 #: scripts/fish_test.gd:128
-#: scripts/trip_screen.gd:239
+#: scripts/trip_screen.gd:240
 #, c-format
 msgid "Caught %s!"
 msgstr ""
@@ -634,7 +662,7 @@ msgstr ""
 #: scripts/inn_screen.gd:54
 #: scripts/market_screen.gd:94
 #: scripts/play_map.gd:331
-#: scripts/trip_screen.gd:301
+#: scripts/trip_screen.gd:302
 msgid "Sleep"
 msgstr ""
 
@@ -1118,11 +1146,6 @@ msgstr ""
 msgid "Short on pearls? The Forway embassy lends."
 msgstr ""
 
-#: scripts/play_map.gd:377
-#, c-format
-msgid "%s · %s"
-msgstr ""
-
 #: scripts/shark_screen.gd:44
 msgid "Loan shark"
 msgstr ""
@@ -1362,43 +1385,82 @@ msgid_plural "%d energy bars left"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/trip_screen.gd:235
+#: scripts/trip_screen.gd:236
 #, c-format
 msgid "+%d XP. Level up! Level %d"
 msgstr ""
 
-#: scripts/trip_screen.gd:238
+#: scripts/trip_screen.gd:239
 #, c-format
 msgid "+%d XP"
 msgstr ""
 
-#: scripts/trip_screen.gd:240
+#: scripts/trip_screen.gd:241
 #, c-format
 msgid "Worth about %s"
 msgstr ""
 
-#: scripts/trip_screen.gd:241
+#: scripts/trip_screen.gd:242
 msgid "Keep"
 msgstr ""
 
-#: scripts/trip_screen.gd:298
+#: scripts/trip_screen.gd:299
 msgid "Out of energy"
 msgstr ""
 
-#: scripts/trip_screen.gd:299
+#: scripts/trip_screen.gd:300
 #, c-format
 msgid "%d fish caught this trip"
 msgid_plural "%d fish caught this trip"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/trip_screen.gd:300
+#: scripts/trip_screen.gd:301
 #, c-format
 msgid "Backpack: %d/%d cells"
 msgstr ""
 
-#: scripts/trip_screen.gd:301
+#: scripts/trip_screen.gd:302
 msgid "To the market"
+msgstr ""
+
+#: scripts/ui/calendar_day_panel.gd:27
+#, c-format
+msgid "%s, the rest day"
+msgstr ""
+
+#: scripts/ui/calendar_day_panel.gd:29
+#, c-format
+msgid "Today. %s"
+msgstr ""
+
+#: scripts/ui/calendar_day_panel.gd:42
+#, c-format
+msgid "%s at %s"
+msgstr ""
+
+#: scripts/ui/calendar_day_panel.gd:48
+msgid "Still ahead."
+msgstr ""
+
+#: scripts/ui/calendar_day_panel.gd:51
+msgid "No fish caught."
+msgstr ""
+
+#: scripts/ui/calendar_day_panel.gd:53
+#, c-format
+msgid "%d fish caught:"
+msgid_plural "%d fish caught:"
+msgstr[0] ""
+msgstr[1] ""
+
+#: scripts/ui/calendar_day_panel.gd:67
+#, c-format
+msgid "%s, %s, %.1f cm"
+msgstr ""
+
+#: scripts/ui/calendar_day_panel.gd:69
+msgid "(night)"
 msgstr ""
 
 #: scripts/ui/danger_bar.gd:57

@@ -21,6 +21,20 @@ func _init() -> void:
 	_check(VrakiDate.ordinal(1) == "1st" and VrakiDate.ordinal(2) == "2nd" and VrakiDate.ordinal(3) == "3rd" and VrakiDate.ordinal(11) == "11th" and VrakiDate.ordinal(22) == "22nd" and VrakiDate.ordinal(39) == "39th", "ordinals")
 	# The series' birthdays: in 1015 A.G. Itanema (1012 A.G.) is 3 and Sinoi (965 A.G.) is 50.
 	_check(int(VrakiDate.of(1).year) - 1012 == 3 and int(VrakiDate.of(1).year) - 965 == 50, "Itanema is 3 and Sinoi 50 at the start")
+	# The calendar's catch log (issue #146): only catches with a game day.
+	var save := {"catches": [
+		{"fish": "magatum", "quality": 0, "size_cm": 90.0, "caught_at": "x"},
+		{"fish": "magatum", "quality": 1, "size_cm": 95.0, "caught_at": "x", "day": 2, "place": "Sanbi", "night": false},
+		{"fish": "sanbi", "quality": 0, "size_cm": 40.0, "caught_at": "x", "day": 2, "place": "Sanbi", "night": true},
+		{"fish": "magatum", "quality": 0, "size_cm": 80.0, "caught_at": "x", "day": 2, "place": "Sanbi", "night": false},
+		{"fish": "karkoi", "quality": 0, "size_cm": 30.0, "caught_at": "x", "day": 5, "place": "Waterfall", "night": false},
+	]}
+	var days := DayLog.days(save)
+	_check(days.size() == 2 and days.has(2) and days.has(5), "catches without a day stay off the calendar")
+	_check(int(days[2].count) == 3 and int(days[2].fish.magatum) == 2 and int(days[2].night) == 1, "day 2: three fish, two Magatum, one at night")
+	_check(DayLog.on(save, 2).size() == 3 and DayLog.on(save, 3).is_empty(), "the catches of one day")
+	_check(DayLog.place_on(save, 5) == "Waterfall" and DayLog.place_on(save, 4) == "", "where he fished that day")
+	_check(SaveManager.VERSION >= 22, "the save is v22 or later (catches carry their day)")
 	if _failures == 0:
 		print("All calendar tests passed.")
 	quit(1 if _failures > 0 else 0)
