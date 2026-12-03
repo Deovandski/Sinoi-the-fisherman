@@ -1,0 +1,79 @@
+# 10 — The main loop
+
+Decisions and plan, Dec 2, 2026 ([issue #55](https://github.com/Deovandski/Sinoi-the-fisherman/issues/55)).
+
+What it covers: how the prototypes (fight box, fishing scene, backpack, world map) stitch into the game's loop: Play, trips, energy, day or night, markets, sleep, and what comes after (gear, places' items, gifts and bonds).
+
+## What Deo asked for
+
+Deovandski (2026-12-02): "the main loop of the game is the user getting better equipment, better fish, more money (balls), and then getting more equipment and doing better." With the prototypes as they stand, stitch the loop together:
+
+- Home has **Play** and **Debug** (the test screens) ([#54](https://github.com/Deovandski/Sinoi-the-fisherman/issues/54)).
+- Play opens with a **webcomic intro**: Sinoi asleep and snoring, waking, putting a stick in his mouth, grabbing his rod ([#57](https://github.com/Deovandski/Sinoi-the-fisherman/issues/57)).
+- The **world map** comes into view and zooms in to where Sinoi is. A small pop-up above his place offers fishing nearby (shore, lake or ocean, as the place has them) and **day or night** ([#58](https://github.com/Deovandski/Sinoi-the-fisherman/issues/58)).
+- A fishing **trip** has **10 energy bars**, shown on the left behind Sinoi. Each catch is sorted into the **backpack**; when the energy runs out, the trip is over ([#59](https://github.com/Deovandski/Sinoi-the-fisherman/issues/59)).
+- **Freedom with consequences:** the player can go anywhere and do anything, and pays for it, such as fishing at night in a place known for hard fish.
+
+His answers the same day:
+
+- One bar per fish hooked, caught or lost.
+- At the end of a trip, sell the backpack at the place's market, then Sinoi sleeps and the energy refills. "Different markets want different types of fish": each fish has a base price per region, and the price varies from it daily ([#60](https://github.com/Deovandski/Sinoi-the-fisherman/issues/60)).
+- A new game starts with 30 pearls; each trip costs 5 pearls.
+
+## The loop
+
+```
+Play ─► intro (first time) ─► map, at Sinoi's place
+            ▲                    │  pop-up: fish here (shore / lake / ocean), Day or Night, or travel (5 pearls a circle)
+            │                    ▼
+          sleep ◄── market ◄── trip: 5 pearls, 10 energy, one bar per fish hooked,
+     (energy back,  (sell the     catches packed into the backpack (throw back what won't fit)
+      next day)     backpack)
+            │
+            └─► spend pearls on gear (#45): harder fish, better places, more pearls
+```
+
+- **Trip.** Pick a spot at the place Sinoi is in and Day or Night, pay 5 pearls, fish. Every fish hooked uses one of 10 energy bars, whether it's caught or gets away. A catch goes into the backpack, where the player packs it (Dredge-style, [chapter 08](08-backpack.md)) or throws it back. When the bars are gone, the trip ends.
+- **Market.** The backpack is sold at the place's market. Prices differ by place and change every game day (below).
+- **Sleep.** Sinoi sleeps, the energy refills to 10, and a new game day starts. The clock moves only by playing (CLAUDE.md, hard rules); no real-time waiting.
+- **Money.** Start 30 pearls, a trip 5, travel 5 a circle ([chapter 09](09-world-map.md)). Running out leads to loans and the loan sharks ([#49](https://github.com/Deovandski/Sinoi-the-fisherman/issues/49)).
+- **No freshness.** Fish don't spoil (Deovandski, 2026-12-02): packing the backpack is enough to manage.
+
+## Day or night
+
+- The player picks **Day** or **Night** for each trip; nothing stops a night trip at a hard place except its fish.
+- Night brings harder fish and, later, the **Hash** variants ([#48](https://github.com/Deovandski/Sinoi-the-fisherman/issues/48), [chapter 02](02-design-direction.md#day-and-night-decided-2026-12-02)). Until those exist, night raises every fish's difficulty a notch and pays a little more *(Claude's placeholder, tuned in data)*.
+- The fishing scene gets a night tint until the night art exists ([chapter 07](07-fishing-scene.md)).
+
+## Markets: prices by place and day
+
+- Each fish has a **base price per region** (data, not code): a fish from far away is worth more where it's rare, and local fish are cheap at home.
+- Every game day the price moves from the base by a set variance (start: ±25%). The roll is seeded by the day, the place and the fish, so a price doesn't change by reloading, and travelling to a better market is a real choice.
+- The catch's quality and size still scale its price ([chapter 06](06-fish-fights.md)).
+
+## Places hold their own items (idea, later)
+
+Deovandski (2026-12-02): certain places hold certain items, another reason to travel. A tackle shop that only Cruro has, a bait only sold at Deltacross, a treasure only found off Endlessfog. Comes with gear ([#45](https://github.com/Deovandski/Sinoi-the-fisherman/issues/45)).
+
+## Gifts, quests and bonds (idea, later)
+
+Deovandski (2026-12-02): to unlock some things, give **treasures** (found while fishing) and/or fish to specific people.
+
+- Everything in a store can **always be bought outright** with pearls.
+- Gifts and quests **raise the bond** with a person and **lower their prices**.
+- **Cosmetics** unlock only through bonds.
+- Errands can send Sinoi far from home. Sinoi would normally stay around the Sanbi Kingdom; giving the player control of him is where the game takes liberties. Example from Deo: Queen Neferteri asking him to do something. (The World Lore's Notable People lists Queen Neferteri Sanbi Royal as the runaway heir of Sundeath's Pharaohs, which would make a Sundeath errand fit.)
+
+## Places with nothing to do yet
+
+Sundeath, Gandew and Hifuna have no water to fish. They stay on the map and can be travelled to (the routes pass through them), but for now the trip only costs pearls. Something to do there comes later (errands, above).
+
+## Save (planned)
+
+The loop adds a `play` section to the save: the game day, energy, whether the intro was seen, the trip in progress (spot, day or night) and the play backpack (kept apart from the Backpack test's). Each PR that adds a key bumps the version ([save format](../SAVE_FORMAT.md)).
+
+## Still open
+
+- Who gives quests, and what treasures are (ask Deo as gear and people come in).
+- Whether energy can be raised (food, gear) or bought back mid-trip.
+- Where Sinoi sleeps away from Sanbi (an inn that costs pearls was offered and not chosen; sleeping is free for now).
