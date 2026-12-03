@@ -24,6 +24,10 @@ func _init() -> void:
 	Sound.play("coin")
 	Sound.music("map")
 	_check(Sound.sounds_on(), "sound is on by default")
+	# The buses are in the bus layout, not added at run time: added ones
+	# never reach the speakers in the web build (issue #106).
+	var layout := FileAccess.get_file_as_string("res://default_bus_layout.tres")
+	_check(layout.contains('&"Music"') and layout.contains('&"SFX"') and ProjectSettings.get_setting("audio/buses/default_bus_layout", "res://default_bus_layout.tres") == "res://default_bus_layout.tres", "Music and SFX are in default_bus_layout.tres")
 	# Volumes (issue #91): their own buses, 0 mutes.
 	_check(Sound.volume({}, "music_volume") == 1.0 and Sound.volume({"sounds_volume": 1.7}, "sounds_volume") == 1.0, "volume defaults to full and stays within 0..1")
 	Sound.set_bus_volume(Sound.SFX_BUS, 0.5)
