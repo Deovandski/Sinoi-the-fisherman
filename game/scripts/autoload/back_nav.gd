@@ -11,13 +11,16 @@ extends Node
 ##    always does what that button does;
 ## 4. on the home screen, back leaves the game, as before.
 ##
-## Web: the page keeps one extra history entry while you're away from the
-## home screen. Back uses it up and the game goes back a screen; the entry is
-## added again a moment later (ARM_DELAY), never inside the back event itself
-## (issue #122: adding it there, while Chrome was still animating the back
-## swipe, left the game zoomed out with black borders for seconds). On the
-## home screen no entry is added, so back leaves the game the browser's own
-## way; the game never calls history.back() itself.
+## Web: while you're away from the home screen, the page listens for the
+## next back. Where the browser has CloseWatcher (Chrome 120+), that's how:
+## back becomes a "close request", like closing a dialog, so the browser
+## doesn't treat it as leaving the page and doesn't play its back-swipe
+## animation, which shrank the whole game to show black around it (issues
+## #122, #156). Elsewhere the page keeps one extra history entry instead.
+## Either way it's set up again a moment after each back (ARM_DELAY), never
+## inside the back event itself, and dropped on the home screen, so back
+## there leaves the game the browser's own way; the game never calls
+## history.back() itself.
 
 const HOME := "res://scenes/main.tscn"
 ## Seconds after a back before the entry is added again: Chrome's back-swipe
@@ -25,6 +28,8 @@ const HOME := "res://scenes/main.tscn"
 const ARM_DELAY := 0.8
 
 var _popstate: JavaScriptObject
+var _on_close: JavaScriptObject
+var _watcher: JavaScriptObject   # the CloseWatcher, while one is set up
 var _armed := false
 var _since_back := 99.0
 
@@ -33,6 +38,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	if OS.has_feature("web"):
 		_popstate = JavaScriptBridge.create_callback(_on_popstate)
+		_on_close = JavaScriptBridge.create_callback(_on_popstate)
 		var window := JavaScriptBridge.get_interface("window")
 		if window != null:
 			window.addEventListener("popstate", _popstate)
@@ -54,17 +60,27 @@ func _process(delta: float) -> void:
 	_since_back += delta
 	if not _armed and _since_back >= ARM_DELAY and not _at_home():
 		_arm()
+	elif _armed and _watcher != null and _at_home():
+		# Home: back leaves the game again.
+		_watcher.destroy()
+		_watcher = null
+		_armed = false
 
 
 func _arm() -> void:
 	_armed = true
+	if bool(JavaScriptBridge.eval("typeof CloseWatcher === 'function'", true)):
+		_watcher = JavaScriptBridge.create_object("CloseWatcher")
+		_watcher.onclose = _on_close
+		return
 	JavaScriptBridge.eval("history.pushState({ sinoiBack: 1 }, '')", true)
 
 
-## The entry is used up: go back a screen. On the home screen (an entry left
+## The entry is used up, or the CloseWatcher closed: go back a screen. On the home screen (an entry left
 ## from before), do nothing; the next back leaves.
 func _on_popstate(_args: Array) -> void:
 	_armed = false
+	_watcher = null
 	_since_back = 0.0
 	go_back_in_game()
 
