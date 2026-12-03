@@ -86,6 +86,12 @@ func _build() -> void:
 	var choices := _row([play, debug])
 	play.size_flags_stretch_ratio = 1.6
 	column.add_child(choices)
+	# Achievements (issue #136), under Play.
+	var trophies := _button(tr("Achievements: %d of %d") % [Achievements.unlocked_count(SaveManager.data), Achievements.all().size()], func():
+		Sound.play("ui_tap")
+		get_tree().change_scene_to_file("res://scenes/achievements.tscn"))
+	trophies.custom_minimum_size = Vector2(0, 20)
+	column.add_child(trophies)
 	column.add_child(_spacer(4))
 
 	_status = _label("", 7, Color("ffe08a"))

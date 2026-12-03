@@ -87,11 +87,13 @@ static func price(catch_data: Dictionary, place: String, day: int, barter := 1.0
 static func sell(save: Dictionary, bag: Backpack, pieces: Array, place: String) -> Dictionary:
 	var day := int(save.get("play", {}).get("day", 1))
 	var total := 0
+	var sold := 0
 	for piece in pieces:
 		var data: Dictionary = piece.get("data", {})
 		var fish := str(data.get("fish", piece.item))
 		if not buys(place, fish):
 			continue
+		sold += 1
 		if not data.has("fish"):
 			data = data.duplicate()
 			data["fish"] = fish
@@ -107,4 +109,7 @@ static func sell(save: Dictionary, bag: Backpack, pieces: Array, place: String) 
 			entry.pearls_total = int(entry.get("pearls_total", 0)) + p
 	var split := Loans.garnish(save, total)
 	save.pearls = int(save.get("pearls", 0)) + int(split.kept)
+	if total > 0:
+		Achievements.count(save, "fish_sold", sold)
+		Achievements.purse(save)
 	return {"earned": total, "kept": int(split.kept), "forway": int(split.forway)}

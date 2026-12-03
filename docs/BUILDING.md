@@ -98,6 +98,15 @@ cd site && python3 -m http.server 8000                             # open http:/
 
 The version is MAJOR.MINOR.PATCH (0.2.41). People set MAJOR.MINOR in `game/project.godot` (`config/version`) and `game/export_presets.cfg` (`version/name`). The PATCH is never stored. `tools/version.py` counts the pull requests merged into main since MAJOR.MINOR last changed, and CI stamps the result into each build before exporting it. That covers the title screen, the debug page's `stats.json`, and the APK's version name and version code (MAJOR × 1,000,000 + MINOR × 10,000 + PATCH, so it always grows). Raising MAJOR or MINOR starts the count again at 0. A PR's build shows the number it would get, with `-pr`. CI needs the full git history for this (`fetch-depth: 0`). `python3 tools/version.py --check` fails if a patch number is ever written into the repo.
 
+## Google Play achievements (later)
+
+The achievements (`game/data/achievements.json`, issue #136) already unlock in the game. To send them to Google Play Games as well:
+1. In Google Play Console, create each achievement with the same name and description. Make the ones with a goal over 1 **incremental**, with that many steps. Use the same points.
+2. Copy each achievement ID that Play gives into its `play_games_id` in `achievements.json`.
+3. Add a Play Games Services plugin for Godot 4 to the Android export. `game/scripts/achievements/play_games.gd` finds the plugin by its engine singleton, then unlocks achievements (or sets their steps) as they happen.
+
+The web build and phones without Play keep working as they do now.
+
 ## Android debug build (test phones)
 
 Godot creates a debug keystore automatically the first time you export. With a phone in developer mode and USB debugging on:

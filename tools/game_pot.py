@@ -90,6 +90,9 @@ def collect() -> dict:
                 add(po_escape(t[key]), None, f"#. data/inns.json: {t['id']}.{key}")
         if t.get("buff", {}).get("name"):
             add(po_escape(t["buff"]["name"]), None, f"#. data/inns.json: {t['id']}.buff.name")
+    for a in data("achievements.json").get("achievements", []):
+        for key in ("name", "about"):
+            add(po_escape(a[key]), None, f"#. data/achievements.json: {a['id']}.{key}")
     support = data("credits.json").get("support_text")
     if support:
         add(po_escape(support), None, "#. data/credits.json: support_text")
