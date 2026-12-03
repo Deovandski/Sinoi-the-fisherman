@@ -6,7 +6,7 @@ extends Control
 # website (see CLAUDE.md, "One source").
 
 
-var _stats: Label
+var _stats: VBoxContainer
 var _status: Label
 var _update_button: Button
 
@@ -60,7 +60,8 @@ func _build() -> void:
 	column.add_child(_label(tr("Made for touch screens. A mouse works for testing."), 7, Color("c9dbe4")))
 	column.add_child(_spacer(2))
 
-	_stats = _label("", 9, Color("ffffff"))
+	_stats = VBoxContainer.new()
+	_stats.add_theme_constant_override("separation", 0)
 	column.add_child(_stats)
 	column.add_child(_spacer(6))
 
@@ -122,8 +123,11 @@ func _spacer(height: int) -> Control:
 
 func _refresh() -> void:
 	var catches: Array = SaveManager.data.get("catches", [])
-	_stats.text = tr("Pearls: %d   Catches: %d") % [int(SaveManager.data.get("pearls", 0)), catches.size()]
-	_stats.text += "\n" + tr("At %s") % tr(str(SaveManager.data.get("location", Travel.start())))
+	for child in _stats.get_children():
+		_stats.remove_child(child)
+		child.queue_free()
+	_stats.add_child(Money.text(tr("%s   Catches: %d") % ["%s", catches.size()], [int(SaveManager.data.get("pearls", 0))], 9, Color("ffffff")))
+	_stats.add_child(_label(tr("At %s") % tr(str(SaveManager.data.get("location", Travel.start()))), 9, Color("ffffff")))
 
 
 ## Web/PWA only. Since issue #18 the worker is network first and takes over at

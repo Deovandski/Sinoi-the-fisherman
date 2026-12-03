@@ -12,7 +12,7 @@ const ZOOM_TIME := 1.4
 const POPUP_W := 136.0
 
 var _map: MapView
-var _status: Label
+var _status: HBoxContainer
 var _popup: PanelContainer
 var _box: VBoxContainer
 var _selected := ""
@@ -46,9 +46,9 @@ func _ready() -> void:
 	top.add_theme_constant_override("separation", 4)
 	add_child(top)
 	top.add_child(UiParts.small_button(tr("< Home"), func(): get_tree().change_scene_to_file("res://scenes/main.tscn")))
-	_status = UiParts.small_label(Color("d7e6ec"))
+	_status = HBoxContainer.new()
 	_status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_status.clip_text = true
+	_status.alignment = BoxContainer.ALIGNMENT_BEGIN
 	top.add_child(_status)
 	top.add_child(UiParts.small_button(tr("Journal"), _open_journal))
 
@@ -161,10 +161,7 @@ func _build_here(place: Dictionary) -> void:
 	var night := _toggle(tr("Night"), times, _night)
 	night.pressed.connect(func(): _night = true)
 	_box.add_child(_row([day, night]))
-	var go := Button.new()
-	go.text = tr("Go fishing: %d pearls") % Trip.fee()
-	go.add_theme_font_size_override("font_size", 9)
-	go.pressed.connect(func(): fishing_chosen.emit(_selected, fishing[_kind], _night))
+	var go := Money.button(tr("Go fishing: %s"), [Trip.fee()], func(): fishing_chosen.emit(_selected, fishing[_kind], _night), 9)
 	_box.add_child(go)
 
 
@@ -184,13 +181,11 @@ func _build_away(place: Dictionary) -> void:
 	_box.add_child(_small(tr("Fishing: %s") % ", ".join(kinds) if not kinds.is_empty() else tr("Nothing to fish there yet.")))
 	var cost := Travel.price(trip)
 	var pearls := int(SaveManager.data.get("pearls", 0))
-	var go := Button.new()
-	go.add_theme_font_size_override("font_size", 9)
+	var go: Button
 	if pearls >= cost:
-		go.text = tr("Travel: %d pearls") % cost
-		go.pressed.connect(_travel)
+		go = Money.button(tr("Travel: %s"), [cost], _travel, 9)
 	else:
-		go.text = tr("Need %d pearls (you have %d)") % [cost, pearls]
+		go = Money.button(tr("Need %s (you have %s)"), [cost, pearls], func(): pass, 8)
 		go.disabled = true
 	_box.add_child(go)
 
@@ -227,7 +222,7 @@ func _on_fishing_chosen(place: String, fishing: Dictionary, is_night: bool) -> v
 			_build_popup())
 		_box.add_child(sleep)
 	else:
-		_box.add_child(_small(tr("A trip costs %d pearls; you have %d.") % [Trip.fee(), int(SaveManager.data.get("pearls", 0))]))
+		_box.add_child(Money.text(tr("A trip costs %s; you have %s."), [Trip.fee(), int(SaveManager.data.get("pearls", 0))], 7, Color("d7e6ec")))
 	_place_popup.call_deferred()
 
 
@@ -246,7 +241,10 @@ func _place_popup() -> void:
 
 func _refresh_status() -> void:
 	var play: Dictionary = SaveManager.data.get("play", {})
-	_status.text = tr("Day %d · %d pearls") % [int(play.get("day", 1)), int(SaveManager.data.get("pearls", 0))]
+	for child in _status.get_children():
+		_status.remove_child(child)
+		child.queue_free()
+	_status.add_child(Money.text(tr("Day %d · %s") % [int(play.get("day", 1)), "%s"], [int(SaveManager.data.get("pearls", 0))], 7, Color("d7e6ec")))
 
 
 func _open_journal() -> void:

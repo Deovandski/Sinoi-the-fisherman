@@ -70,6 +70,7 @@ jobs:
           ~/godot/godot --headless --path game -s res://tests/test_intro.gd
           ~/godot/godot --headless --path game -s res://tests/test_trips.gd
           ~/godot/godot --headless --path game -s res://tests/test_markets.gd
+          ~/godot/godot --headless --path game -s res://tests/test_money.gd
 
       - name: Shared site pieces match their one source; game strings match messages.pot
         run: |

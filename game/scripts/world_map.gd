@@ -9,6 +9,7 @@ const TEST_PEARLS := 50
 
 var _map: MapView
 var _status: Label
+var _purse: Money
 var _title: Label
 var _info: Label
 var _go: Button
@@ -36,9 +37,13 @@ func _ready() -> void:
 	_status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_status.clip_text = true
 	top.add_child(_status)
+	_purse = Money.new(0, 7)
+	top.add_child(_purse)
 	# Pre-production help: pearls to try travelling with (catch fish in the
 	# fish test to earn real ones).
-	top.add_child(UiParts.small_button(tr("+%d (test)") % TEST_PEARLS, _add_test_pearls))
+	var plus := Money.button(tr("+%s (test)"), [TEST_PEARLS], _add_test_pearls, 7)
+	plus.custom_minimum_size.y = 13
+	top.add_child(plus)
 
 	_map = MapView.new()
 	_map.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -80,7 +85,8 @@ func _here() -> String:
 func _on_picked(id: String) -> void:
 	_selected = id
 	var here := _here()
-	_status.text = tr("At %s, %d pearls") % [tr(here), int(SaveManager.data.get("pearls", 0))]
+	_status.text = tr("At %s") % tr(here)
+	_purse.amount = int(SaveManager.data.get("pearls", 0))
 	if id == "":
 		_map.trip = {}
 		_title.text = tr(here)
@@ -93,14 +99,14 @@ func _on_picked(id: String) -> void:
 	if id == here:
 		_map.trip = {}
 		_info.text = _water_line(place) + "\n" + _spots_line(id)
-		_go.text = tr("You are here")
+		Money.plain(_go, tr("You are here"))
 		_go.disabled = true
 		return
 	var trip := Travel.find(here, id)
 	_map.trip = trip
 	if trip.is_empty():
 		_info.text = _water_line(place) + "\n" + tr("No road or sea lane leads there.")
-		_go.text = tr("Can't go there")
+		Money.plain(_go, tr("Can't go there"))
 		_go.disabled = true
 		return
 	var stops := [tr(here)]
@@ -112,7 +118,11 @@ func _on_picked(id: String) -> void:
 		_water_line(place), _spots_line(id)]
 	var pearls := int(SaveManager.data.get("pearls", 0))
 	_go.disabled = pearls < cost
-	_go.text = tr("Travel: %d pearls") % cost if pearls >= cost else tr("Need %d pearls (you have %d)") % [cost, pearls]
+	if pearls >= cost:
+		Money.relabel(_go, tr("Travel: %s"), [cost])
+	else:
+		Money.relabel(_go, tr("Need %s (you have %s)"), [cost, pearls])
+	_go.queue_redraw()
 
 
 func _water_line(place: Dictionary) -> String:

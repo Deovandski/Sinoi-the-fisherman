@@ -66,7 +66,8 @@ func _ready() -> void:
 	col.add_child(_buttons)
 
 
-## Shows the dialog. `art` may be null (no picture); `lines` are short facts.
+## Shows the dialog. `art` may be null (no picture); `lines` are short facts
+## (strings, or controls such as Money.text() for amounts).
 ## The panel is centred on `centre` (the fight box's middle, in this
 ## control's coordinates), or on the screen if it's (-1, -1).
 func open(art: Texture2D, title: String, lines: Array, buttons: Array, centre := Vector2(-1, -1)) -> void:
@@ -79,6 +80,10 @@ func open(art: Texture2D, title: String, lines: Array, buttons: Array, centre :=
 		_lines.remove_child(c)
 		c.queue_free()
 	for text in lines:
+		# A line can be a ready-made control (money: Money.text()).
+		if text is Control:
+			_lines.add_child(text)
+			continue
 		var l := Label.new()
 		l.text = str(text)
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

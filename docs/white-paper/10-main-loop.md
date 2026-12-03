@@ -61,6 +61,14 @@ Play ─► intro (first time) ─► map, at Sinoi's place
 - **Money.** Start 25 pearls, a trip 5, travel 5 a circle ([chapter 09](09-world-map.md)). Running out leads to loans and the loan sharks ([#49](https://github.com/Deovandski/Sinoi-the-fisherman/issues/49)).
 - **No freshness.** Fish don't spoil (Deovandski, 2026-12-02): packing the backpack is enough to manage.
 
+## Money on screen (built, #73)
+
+Deovandski (2026-12-02): no ball names in the UI; every amount shows the balls themselves, like 30 (pearl) 2 (amethyst), and tapping it tells the names and the exchange rates. One piece does it everywhere (`scripts/ui/money.gd`): the home screen, the Play map, fares, the trip fee, catches, the market, the Journal and the test screens. An amount is split into balls biggest first (1 sapphire = 10 aquamarines, 1 aquamarine = 10 amethysts, 1 amethyst = 50 pearls, `data/balls.json`). Tapping an amount that isn't on a button opens the money panel: the balls it's made of, by name, the total in pearls and the exchange rates.
+
+The icons (9 px with text, 16 px in the panel) come from the series' own ball art (Pearl, Amethyst, Aquamarine and Sapphire in HusbandOutWorld's Natural and Crafted Resources): shrunk to 9 px the gold swirl drowns the gem and the four look alike, so `tools/ball_icons.py` reads each ball's colours from the series art and draws it as pixel art, a gem-coloured ball in a gold swirl.
+
+![Money as balls: the home screen, the Play map's status, the money panel (names and rates), and the market's prices and Sell button.](img/2026-12-02-money.png)
+
 ## Day or night
 
 - The player picks **Day** or **Night** for each trip; nothing stops a night trip at a hard place except its fish.

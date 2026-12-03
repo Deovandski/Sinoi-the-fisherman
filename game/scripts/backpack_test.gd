@@ -12,6 +12,7 @@ var _sizes: Array[Vector2i] = []
 var _fish: Array[String] = []
 var _view: BackpackView
 var _stats: Label
+var _worth: Money
 var _note: Label
 var _size_picker: OptionButton
 
@@ -36,6 +37,9 @@ func _ready() -> void:
 	_size_picker.offset_bottom = 16
 	add_child(_size_picker)
 	_stats = UiParts.status_row(self, 19, _copy)
+	_worth = Money.new(0, 7)
+	_stats.get_parent().add_child(_worth)
+	_stats.get_parent().move_child(_worth, _stats.get_index() + 1)
 
 	_view = BackpackView.new()
 	_view.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -132,7 +136,8 @@ func _refresh() -> void:
 	for p in bag.placed():
 		var pearls: Array = FishCatalog.entry(str(p.item)).get("pearls", [0, 0])
 		worth += roundi((float(pearls[0]) + float(pearls[1])) / 2.0)
-	_stats.text = tr("%d/%d cells, ~%d pearls") % [bag.used_cells(), total, worth]
+	_stats.text = tr("%d/%d cells, about") % [bag.used_cells(), total]
+	_worth.amount = worth
 	_view.queue_redraw()
 
 
