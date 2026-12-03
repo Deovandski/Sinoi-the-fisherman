@@ -470,6 +470,93 @@ def build_loan_shark():
     write_sheet(os.path.join(OUT, "characters", "loan_shark.png"), [("idle", idle, ms)])
 
 
+# --- The Forway guard at the embassy desk ---------------------------------------------------
+# Issue #118: a Forway guard (the series' Forway Guards.png in
+# Deovandski/HusbandOutWorld, Legacy/Behind The Scenes/Illustrations/Guards/)
+# sits behind a black desk, writing with a blue feather; now and then he looks
+# up at the player. White hooded armour with a grille on the hood, black hair,
+# a black suit and gloves under the plates, gold trim, the Forway colour wheel
+# on his shoulder and a bow on his back. A 64 x 48 frame, facing the player.
+
+def draw_forway_guard(look, pen):
+    img = new(64, 48)
+    cx = 32
+    # The bow over his shoulder, behind him.
+    for t in range(0, 15):
+        x = cx + 10 - t // 2
+        put(img, x, 8 + t, "wood")
+    line(img, cx + 7, 7, cx + 12, 4, "wood_dk")       # arrows
+    line(img, cx + 9, 7, cx + 13, 5, "wood_dk")
+    put(img, cx + 12, 4, "grey_lt")
+    put(img, cx + 13, 5, "grey_lt")
+    # Shoulders and chest: white plates over black, gold trim.
+    rect(img, cx - 10, 20, cx + 9, 31, "white")
+    rect(img, cx - 10, 20, cx - 8, 31, "grey_lt")      # shade on the left plate
+    rect(img, cx - 3, 22, cx + 2, 31, "grey_lt")       # breastplate shade
+    line(img, cx - 10, 20, cx + 9, 20, "gold")
+    put(img, cx - 1, 21, "gold")
+    put(img, cx, 21, "gold")
+    rect(img, cx + 6, 21, cx + 9, 24, "ink")           # the black sleeve with the emblem
+    put(img, cx + 7, 22, "red")
+    put(img, cx + 8, 22, "blue")
+    put(img, cx + 7, 23, "green")
+    put(img, cx + 8, 23, "yellow")
+    # Head in the white hood.
+    hy = 8 + (1 if not look else 0)
+    rect(img, cx - 5, hy, cx + 4, hy + 11, "white")    # the hood
+    rect(img, cx - 5, hy + 2, cx - 4, hy + 11, "grey_lt")
+    rect(img, cx - 2, hy - 1, cx + 1, hy, "grey")      # the grille on top
+    put(img, cx - 1, hy - 1, "grey_dk")
+    put(img, cx + 1, hy - 1, "grey_dk")
+    rect(img, cx - 3, hy + 2, cx + 2, hy + 9, "skin_lt")   # face
+    rect(img, cx - 3, hy + 2, cx + 2, hy + 3, "ink")       # black hair
+    put(img, cx - 3, hy + 4, "ink")
+    if look:
+        put(img, cx - 2, hy + 5, "blue_dk")            # eyes on the player
+        put(img, cx + 1, hy + 5, "blue_dk")
+        put(img, cx - 2, hy + 4, "ink")
+        put(img, cx + 1, hy + 4, "ink")
+        rect(img, cx - 1, hy + 8, cx, hy + 8, "wood_dk")   # a flat mouth
+    else:
+        rect(img, cx - 2, hy + 5, cx - 1, hy + 5, "ink")   # eyes down on the paper
+        rect(img, cx + 1, hy + 5, cx + 2, hy + 5, "ink")
+        rect(img, cx - 3, hy + 9, cx + 2, hy + 9, "skin")
+    rect(img, cx - 1, hy + 12, cx, hy + 12, "skin")     # neck
+    # The desk: black, with a lighter edge, a paper and an ink pot.
+    rect(img, 4, 31, 59, 46, "ink")
+    rect(img, 4, 31, 59, 32, "navy_dk")
+    line(img, 4, 33, 59, 33, "grey_dk")
+    rect(img, 6, 36, 57, 37, "navy_dk")
+    rect(img, cx - 8, 29, cx + 5, 32, "white")          # the paper, lying flat
+    for x in range(cx - 7, cx + 4, 2):
+        put(img, x, 30 + (x % 2), "grey")              # his writing
+    rect(img, cx + 12, 27, cx + 14, 31, "navy")         # the ink pot
+    put(img, cx + 13, 27, "blue_dk")
+    # Arms: black sleeves, white bracers, black gloves on the desk.
+    rect(img, cx - 13, 23, cx - 10, 30, "white")        # left arm, hand on the paper
+    rect(img, cx - 13, 28, cx - 10, 29, "gold")
+    rect(img, cx - 9, 29, cx - 7, 31, "ink")
+    px, py = cx + 1 + pen[0], 28 + pen[1]              # the writing hand
+    rect(img, cx + 9, 23, cx + 12, 28, "white")
+    rect(img, cx + 9, 27, cx + 12, 28, "gold")
+    line(img, cx + 10, 29, px + 1, py, "ink")
+    rect(img, px, py - 1, px + 2, py + 1, "ink")
+    # The blue feather pen, its nib on the paper.
+    line(img, px + 1, py, px + 4, py - 7, "blue")
+    line(img, px + 2, py - 1, px + 5, py - 7, "cyan")
+    put(img, px + 3, py - 6, "blue_dk")
+    put(img, px, py + 1, "grey_dk")
+    outline(img, "ink")
+    return img
+
+
+def build_forway_guard():
+    writing = [(-3, 0), (-1, 1), (1, 0), (3, 1), (-2, 0), (0, 1), (2, 0), (4, 1)]
+    frames = [draw_forway_guard(False, p) for p in writing] + [draw_forway_guard(True, (4, -2)), draw_forway_guard(True, (4, -2))]
+    ms = [160] * len(writing) + [900, 700]
+    write_sheet(os.path.join(OUT, "characters", "forway_guard.png"), [("idle", frames, ms)])
+
+
 # --- Bobber and splash ----------------------------------------------------------------------
 
 def build_bobber():
@@ -1437,6 +1524,7 @@ def _frame(body_tags, rod_tags, i):
 def main():
     body_tags, rod_tags, tips, holds = build_sinoi()
     build_loan_shark()
+    build_forway_guard()
     build_bobber()
     fish = build_fish()
     boats = build_boats()

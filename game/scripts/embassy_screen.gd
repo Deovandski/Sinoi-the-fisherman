@@ -11,6 +11,9 @@ var _place := ""
 var _bag: Backpack
 var _box: VBoxContainer
 var _purse: Money
+var _guard: Sheet
+var _art: Control
+var _t := 0.0
 
 
 func _ready() -> void:
@@ -39,11 +42,28 @@ func _ready() -> void:
 	top.add_child(title)
 	_purse = Money.new(0, 8, Color("ffd166"))
 	top.add_child(_purse)
+	# A Forway guard at a black desk, writing with a blue feather and now and
+	# then looking up at Sinoi (issue #118), at twice the size.
+	_guard = Sheet.open("res://assets/placeholder/characters/forway_guard")
+	_art = Control.new()
+	_art.anchor_left = 0.5
+	_art.anchor_right = 0.5
+	_art.offset_left = -64
+	_art.offset_right = 64
+	_art.offset_top = 16
+	_art.offset_bottom = 112
+	_art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_art.draw.connect(func():
+		if _guard != null:
+			_art.draw_set_transform(Vector2.ZERO, 0.0, Vector2(2, 2))
+			_guard.draw(_art, _guard.frame_at("idle", _t), Vector2.ZERO))
+	add_child(_art)
+
 	var scroll := ScrollContainer.new()
 	scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
 	scroll.offset_left = 4
 	scroll.offset_right = -4
-	scroll.offset_top = 18
+	scroll.offset_top = 112
 	scroll.offset_bottom = -4
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	add_child(scroll)
@@ -52,6 +72,11 @@ func _ready() -> void:
 	_box.add_theme_constant_override("separation", 3)
 	scroll.add_child(_box)
 	_build()
+
+
+func _process(delta: float) -> void:
+	_t += delta
+	_art.queue_redraw()
 
 
 func _build() -> void:
