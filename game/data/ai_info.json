@@ -1,0 +1,24 @@
+{
+	"_about": "Written by tools/sync_site.py from the 'At a glance' section of AI-DISCLOSURE.md (the one source); don't edit it here. The game's AI info screen shows it (issue #102).",
+	"groups": [
+		{
+			"title": "Made by people",
+			"items": [
+				"The #HusbandOutWorld world: its lore, places, characters and names (Deovandski).",
+				"The series art (Mitsukiven and Feiourm).",
+				"The game's idea, its rules and every design decision (Deovandski).",
+				"The final art, drawn by the illustrator over the placeholders.",
+				"Directing, playtesting and approving every change (Deovandski)."
+			]
+		},
+		{
+			"title": "Made with AI (Claude)",
+			"items": [
+				"The game's code and tests, the website and the build.",
+				"The research, and the drafts of the white paper and the illustrator brief.",
+				"The placeholder art, sounds and music, made in code until the final versions arrive.",
+				"The website's translations, marked as AI-translated."
+			]
+		}
+	]
+}

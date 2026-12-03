@@ -99,9 +99,13 @@ func _build() -> void:
 		get_tree().change_scene_to_file("res://scenes/support.tscn"))
 	support.custom_minimum_size = Vector2(0, 22)
 	column.add_child(support)
+	# AI info (issue #102): what's made by people and what's made with AI.
 	column.add_child(_row([
 		_button(tr("GitHub"), func(): OS.shell_open(Credits.link("github"))),
 		_button(tr("Website"), func(): OS.shell_open(Credits.link("website"))),
+		_button(tr("AI info"), func():
+			Sound.play("ui_tap")
+			get_tree().change_scene_to_file("res://scenes/ai_info.tscn")),
 	]))
 	column.add_child(_spacer(8))
 

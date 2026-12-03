@@ -28,10 +28,12 @@ and is rebuilt from:
     hero         the same "description": the landing page's hero paragraph
     privacy      PRIVACY.md, the privacy policy (privacy page), rendered by
                  markdown_html(): headings, paragraphs, lists, bold, links,
-                 inline code and HTML comments (dropped)
+                 inline code, "> " quotes and HTML comments (dropped)
+    ai           AI-DISCLOSURE.md, the AI disclosure (ai.html), the same way
 Outside the pages it also writes "description" into the summary line of
-site/llms.txt (the "> " line under the title) and "tagline" into
-config/description in game/project.godot.
+site/llms.txt (the "> " line under the title), "tagline" into
+config/description in game/project.godot, and the disclosure's "At a glance"
+section into game/data/ai_info.json (the game's AI info screen, issue #102).
 Pieces are written without indentation; each one is indented like its
 opening marker. In a piece, {root} is the way back to the site root from that
 page ("./" or "../") and {home} the landing page before a #link ("" on the
@@ -48,7 +50,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 # Every page with shared pieces, and its {root}: the way back to site/.
-PAGES = {"index.html": "./", "privacy.html": "./", "debug/index.html": "../"}
+PAGES = {"index.html": "./", "privacy.html": "./", "ai.html": "./", "debug/index.html": "../"}
 PARTS = ROOT / "tools/site_parts"
 
 
@@ -169,12 +171,16 @@ def inline(text: str) -> str:
 
 
 def markdown_html(text: str) -> str:
-    """The small Markdown subset PRIVACY.md uses, as the privacy page's HTML: "# " is the page's <h2>, "## " an <h3>,
-    "- " list items, other lines paragraphs. The first paragraph is the lede and "Last updated …" is muted."""
+    """The small Markdown subset PRIVACY.md and AI-DISCLOSURE.md use, as a page's HTML: "# " is the page's <h2>,
+    "## " an <h3>, "### " an <h4>, "- " list items, "> " lines a quote (one line each), other lines paragraphs.
+    The first paragraph is the lede and "Last updated …" is muted."""
     text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
-    out, para, items = [], [], []
+    out, para, items, quote = [], [], [], []
 
     def flush():
+        if quote:
+            out.append('<blockquote class="note">' + "<br>\n".join(inline(q) for q in quote) + "</blockquote>")
+            quote.clear()
         if para:
             body = inline(" ".join(para))
             cls = ' class="lede"' if not any(line.startswith("<p") for line in out) else (
@@ -191,9 +197,16 @@ def markdown_html(text: str) -> str:
         s = line.strip()
         if not s:
             flush()
+        elif s.startswith("### "):
+            flush()
+            out.append(f"<h4>{inline(s[4:])}</h4>")
         elif s.startswith("## "):
             flush()
             out += ["", f"<h3>{inline(s[3:])}</h3>"]
+        elif s.startswith("> ") or s == ">":
+            if para or items:
+                flush()
+            quote.append(s[2:])
         elif s.startswith("# "):
             flush()
             out.append(f"<h2>{inline(s[2:])}</h2>")
@@ -232,8 +245,39 @@ def piece_privacy() -> str:
     return markdown_html((ROOT / "PRIVACY.md").read_text(encoding="utf-8"))
 
 
+def piece_ai() -> str:
+    return markdown_html((ROOT / "AI-DISCLOSURE.md").read_text(encoding="utf-8"))
+
+
+AI_INFO = ROOT / "game/data/ai_info.json"
+
+
+def plain(text: str) -> str:
+    """Markdown inline to plain words: **bold**, `code` and [links](url) lose their marks."""
+    text = re.sub(r"\[([^\]]+)\]\([^)\s]+\)", r"\1", text)
+    return text.replace("**", "").replace("`", "")
+
+
+def ai_info() -> str:
+    """The game's AI info screen (issue #102): AI-DISCLOSURE.md's "At a glance" section, as JSON."""
+    text = re.sub(r"<!--.*?-->", "", (ROOT / "AI-DISCLOSURE.md").read_text(encoding="utf-8"), flags=re.S)
+    m = re.search(r"^## At a glance\n(.*?)(?=^## )", text, re.S | re.M)
+    if not m:
+        sys.exit("AI-DISCLOSURE.md: no '## At a glance' section")
+    groups = []
+    for line in m.group(1).split("\n"):
+        s = line.strip()
+        if s.startswith("### "):
+            groups.append({"title": plain(s[4:]), "items": []})
+        elif s.startswith("- ") and groups:
+            groups[-1]["items"].append(plain(s[2:]))
+    data = {"_about": "Written by tools/sync_site.py from the 'At a glance' section of AI-DISCLOSURE.md (the one source); "
+                      "don't edit it here. The game's AI info screen shows it (issue #102).", "groups": groups}
+    return json.dumps(data, indent="\t", ensure_ascii=False) + "\n"
+
+
 PIECES = {"loader": piece_loader, "header": piece_header, "footer": piece_footer, "install-app": piece_install_app, "support": piece_support,
-          "privacy": piece_privacy, "description": piece_description, "hero": piece_hero, "languages": None}
+          "privacy": piece_privacy, "ai": piece_ai, "description": piece_description, "hero": piece_hero, "languages": None}
 # The languages piece counts translated text on the pages as written, so it goes in a second pass.
 PASSES = [[n for n in PIECES if n != "languages"], ["languages"]]
 
@@ -275,6 +319,11 @@ def main() -> None:
             stale.append(f"{path.relative_to(ROOT)}: description")
             if not check:
                 path.write_text(text[:m.start()] + wanted + text[m.end():], encoding="utf-8")
+    wanted_info = ai_info()
+    if not AI_INFO.exists() or AI_INFO.read_text(encoding="utf-8") != wanted_info:
+        stale.append(f"{AI_INFO.relative_to(ROOT)}: At a glance")
+        if not check:
+            AI_INFO.write_text(wanted_info, encoding="utf-8")
     for item in stale:
         print(("out of date: " if check else "updated: ") + item)
     if check and stale:
