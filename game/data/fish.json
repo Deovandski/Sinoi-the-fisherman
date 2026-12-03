@@ -1,5 +1,5 @@
 {
-	"_about": "Every fish in the game so far, easiest first. 'waters' are the kinds of water it bites in (shore, lake, river, ocean: places.json 'fishing'), 'times' when (day, night); a trip draws its fish from those (issue #59). A fish's fight is one or more sections; each section is one fight-box mode (an id from fight_modes.json) with a difficulty range [from, to] on the 0 (easy) .. 1 (hard) scale. 'curve' says how difficulty moves through a section as its meter fills: 'climb' rises from 'from' to 'to'; 'bell' rises to 'to' halfway and eases back to 'from'. 'rules' apply to every fish: each fight starts at 'start'; a finished section hands the next one a head start of up to 'carry_max', scaled by how well it was played (accuracy above 'carry_threshold'). Names follow the two-language rule (see CLAUDE.md); Sanbi is canon. 'pearls' is the reward range [min, max]. See docs/white-paper/06-fish-fights.md. 'shape' is the cells the fish takes in the backpack (rows, X = a cell; it can be turned), like Dredge's cargo hold (docs/white-paper/08-backpack.md).",
+	"_about": "Every fish in the game so far, easiest first. 'waters' are the kinds of water it bites in (shore, lake, river, ocean: places.json 'fishing'), 'times' when (day, night); a trip draws its fish from those (issue #59). 'places' (optional) limits it to those places; 'bite' (default 1) is how often it bites compared with the others there (issue #70). A fish's fight is one or more sections; each section is one fight-box mode (an id from fight_modes.json) with a difficulty range [from, to] on the 0 (easy) .. 1 (hard) scale. 'curve' says how difficulty moves through a section as its meter fills: 'climb' rises from 'from' to 'to'; 'bell' rises to 'to' halfway and eases back to 'from'. 'rules' apply to every fish: each fight starts at 'start'; a finished section hands the next one a head start of up to 'carry_max', scaled by how well it was played (accuracy above 'carry_threshold'). Names follow the two-language rule (see CLAUDE.md); Sanbi is canon. 'pearls' is the reward range [min, max]. See docs/white-paper/06-fish-fights.md. 'shape' is the cells the fish takes in the backpack (rows, X = a cell; it can be turned), like Dredge's cargo hold (docs/white-paper/08-backpack.md).",
 	"_about_lore": "'region' is where the fish is found (canon places from the World Lore; placeholders until the West March travel map sets fish per region). 'lore' is a one- or two-line teaser shown in the journal: it nudges at the lore without dumping it, so curious players follow the journal's link to the series' website (links.series in credits.json). Facts must come from the series; new fish get flavour tied to canon places, not new canon. See CLAUDE.md, 'Nudge the lore'.",
 	"rules": {"start": 0.25, "carry_max": 0.25, "carry_threshold": 0.5},
 	"_about_rewards": "What a catch earns. Quality: a roll of 0..1, plus 'quality_per_streak' for every catch already in the streak, plus up to 'quality_accuracy' for accuracy above 50%; the whole part picks a tier (capped at the last). Size: rolled in the fish's 'size_cm' range, pushed toward the top by 'size_per_streak' per streak catch. Pearls: rolled in the fish's range, times the tier's 'quality_pearls' multiplier, plus 'pearls_per_streak' per streak catch (capped at 'pearls_streak_cap').",
@@ -77,6 +77,23 @@
 				{"mode": "beat_notes", "difficulty": [0.5, 0.7]},
 				{"mode": "shake_rub", "difficulty": [0.3, 0.5]},
 				{"mode": "twin_drift", "difficulty": [0.6, 0.8]}
+			]
+		},
+		{
+			"id": "fihi", "waters": ["lake"], "times": ["day", "night"], "places": ["Flatland"], "bite": 0.5,
+			"name": "Fihi",
+			"based_on": "canon fish from #HusbandOutWorld (a platypus-eel)",
+			"pearls": [8, 20],
+			"size_cm": [80, 300],
+			"shape": ["XXXXXX", "..XXX."],
+			"curve": "climb",
+			"region": "Lukewarm Lake",
+			"lore": "The big ones in Lukewarm Lake learned to eat people. Freeish grills the small ones in Rakuja sauce.",
+			"description": "A platypus-eel that stores elemental energy and lets it out in shocks. Follow its wake, ride out the shocks, then reel it in before it bites back.",
+			"sections": [
+				{"mode": "wake_trail", "difficulty": [0.45, 0.7]},
+				{"mode": "tap_tempo", "difficulty": [0.55, 0.8]},
+				{"mode": "reel_spin", "difficulty": [0.65, 0.9]}
 			]
 		}
 	]

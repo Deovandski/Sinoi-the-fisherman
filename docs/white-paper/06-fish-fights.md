@@ -80,6 +80,11 @@ All four existed before as the Cast button's placeholder catches. Their sections
 | Bagnazu | catfish (bagre + namazu) | Sanbi swamps | Reel Spin 2–4, Slide Guide 3–5 | climb | 2–6 | 30–120 |
 | Magatum | tuna (maguro + atum) | Fostwater | Wake Trail 3–5, Reel Spin 4–6, Tap Tempo 4–6 | bell | 3–8 | 60–200 |
 | Sanbi (canon) | #HusbandOutWorld | Sanbi Dockyard | Wake Trail 5–7, Beat Notes 5–7, Shake 3–5, Twin Drift 6–8 | climb | 10–25 | 40–90 (placeholder) |
+| Fihi (canon) | #HusbandOutWorld (a platypus-eel) | Lukewarm Lake | Wake Trail 4.5–7, Tap Tempo 5.5–8, Reel Spin 6.5–9 | climb | 8–20 | 80–300 |
+
+**The Fihi** (added 2026-12-02, [#70](https://github.com/Deovandski/Sinoi-the-fisherman/issues/70), Deovandski's go-ahead). The World Lore (Fauna) calls it a platypus-eel fish that absorbs and releases elemental energy and shocks things; the huge ones in Lukewarm Lake (the lake by Flatland) eat people, and Freeish grills the small ones in Rakuja sauce. Its fight is Claude's reading: follow it as it swims (Wake Trail), ride out its shocks (Tap Tempo's drum), then haul it in (Reel Spin). It bites only at Lukewarm Lake, by day or night, half as often as the common fish there (`places` and `bite` in `fish.json`). Its backpack shape is a long eel (6 + 3 cells). Mock art: a wavy green eel, a flat grey bill, a ribbon fin and sparks.
+
+![The Fihi's mock art next to the Sanbi: 32, 16 and 12 px.](img/2026-12-02-fihi.png)
 
 The "based on" pairs for Karkoi and Bagnazu are Claude's reading of the existing names under the two-language rule; Magatum's is the example in CLAUDE.md. Sanbi's fight is a placeholder until the lore is checked. On 2026-12-02 Hookset, Hold Hop and Lost Ref were cut ([chapter 04](04-fight-box-modes.md)): Magatum's first section became Wake Trail ("follow its wake"), and Sanbi's (Hookset with decoys, Hold Hop, Lost Ref) became Wake Trail, Beat Notes and Twin Drift. Claude's pick: a chase, a rhythm and a two-finger finish, harder each time *(inferred)*. Sanbi's decoys have no mode to live in for now. Later that day Shake became a **breather** (Deovandski: it acts as relief when reeling in harder fish with several sections), so Sanbi got an easy Shake section (3–5) before its two-finger finish.
 

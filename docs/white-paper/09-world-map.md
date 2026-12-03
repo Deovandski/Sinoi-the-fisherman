@@ -44,7 +44,7 @@ The Vraki code stores routes, not positions, so each place's icon was found by e
 | Hifuna | 1416, 24 | None (the irradiated north) | |
 | Tolerideme | 1368, 144 | Lakes | |
 | Wingarest | 1572, 150 | Lakes | |
-| Bahyum | 1128, 204 | Lakes | |
+| Bahyum | 1128, 204 | None (fish from Tolerideme) | |
 | Flatland | 876, 276 | Lukewarm Lake | Lukewarm Lake (`flatland_lake`) |
 | Fuhrair | 870, 48 | Big lake (north end) | |
 | Old Fuhrair | 792, 378 | Rivers | |
