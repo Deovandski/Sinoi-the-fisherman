@@ -10,11 +10,11 @@ Deovandski (2026-12-02): download the world map and scan it visually for referen
 
 ## The screen
 
-Title screen › **World map**.
+Home › **Play** (for now; the intro and the place's pop-up come in [#57](https://github.com/Deovandski/Sinoi-the-fisherman/issues/57) and [#58](https://github.com/Deovandski/Sinoi-the-fisherman/issues/58)), or Home › Debug › **World map**.
 
 - The map fills the screen between a top bar (Back, where Sinoi is and his pearls) and a panel at the bottom. Drag to pan; tap a place to pick it.
 - A picked place shows its way from here, drawn along the map: the circles, the stops (`Sanbi > Forway > Bahyum`), what water there is, and its fishing spots ("No fishing spot here yet" for most).
-- **Travel: N pearls** pays and moves Sinoi there. Without the pearls, the button says how many are needed. The title screen shows where he is.
+- **Travel: N pearls** pays and moves Sinoi there. Without the pearls, the button says how many are needed. The home screen shows where he is.
 - **+50 (test)** in the top bar adds pearls, so testers can travel without fishing first. It goes when trips and money come in (#49).
 - Gold dot and ring: where Sinoi is. Cyan: the picked place.
 

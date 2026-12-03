@@ -53,7 +53,7 @@ After a catch, **Keep** (the catch dialog, [chapter 07](07-fishing-scene.md#the-
 
 ![The backpack test in the web build: a Magatum and a turned Karkoi packed in the 9 x 9 grid with a Karkoi waiting in the hand (left); a Karkoi dragged above the finger, its landing cells lit green (right).](img/2026-12-02-backpack.png)
 
-**Title screen → Backpack: pack your catch.**
+**Home › Debug › Backpack test** (on the title screen as *Backpack: pack your catch* before 0.2).
 
 - **Top:** a size picker (9 x 9, 7 x 7, 5 x 5, 9 x 6), then Back, "11/81 cells, ~10 pearls" (what's packed is worth, at each fish's average price), and Copy (the grid as text: `M`, `K`, `.`).
 - **Middle:** the grid, and the hand under it.

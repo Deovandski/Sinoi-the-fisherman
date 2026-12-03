@@ -24,7 +24,7 @@ func _ready() -> void:
 	top.offset_bottom = 15
 	top.add_theme_constant_override("separation", 6)
 	add_child(top)
-	top.add_child(UiParts.small_button("< Back", func(): get_tree().change_scene_to_file("res://scenes/main.tscn")))
+	top.add_child(UiParts.small_button("< Back", func(): get_tree().change_scene_to_file("res://scenes/debug.tscn")))
 	var title := Label.new()
 	title.text = tr("Journal")
 	title.add_theme_font_size_override("font_size", 10)

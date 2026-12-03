@@ -31,7 +31,7 @@ func _ready() -> void:
 	top.offset_bottom = 16
 	top.add_theme_constant_override("separation", 4)
 	add_child(top)
-	top.add_child(UiParts.small_button(tr("< Back"), func(): get_tree().change_scene_to_file("res://scenes/main.tscn")))
+	top.add_child(UiParts.small_button(tr("< Back"), func(): get_tree().change_scene_to_file("res://scenes/debug.tscn")))
 	_status = UiParts.small_label()
 	_status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_status.clip_text = true

@@ -153,3 +153,5 @@ Status: **Kept** (in the design), **Cut** (rejected), **Testing** (prototype exi
 | 2026-12-02 | Reel Spin fish take 30% less time | Deo (#52) | Testing | Deo's call after playing; reeling felt too long *(inferred)* | [04 fight-box modes](04-fight-box-modes.md) |
 | 2026-12-02 | Reel Spin's "Crank it!": the fish swims at the boat, spin fast to take up the slack | Deo (#52) | Testing | Deo asked for a fast-spin moment next to "let it run" and "keep it in the band" | [04 fight-box modes](04-fight-box-modes.md) |
 | 2026-12-02 | A short grace when a run starts before the tension climbs | Claude (#52) | Testing | At difficulty 10 a run snapped the line even for a player who stopped at once: the spin reading needs about 0.35 s to drop | [04 fight-box modes](04-fight-box-modes.md) |
+| 2026-12-02 | Home screen with just Play and Debug; the test screens and save tools move to Debug | Deo (#54) | Done | Play becomes the game; the tests stay reachable for playtesting *(inferred)* | [09 world map](09-world-map.md) |
+| 2026-12-02 | Version 0.2 | Deo (#54) | Done | The first build with a playable loop on the way *(inferred)* | |
