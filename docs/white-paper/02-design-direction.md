@@ -79,7 +79,7 @@ Prototypes of these, plus the modes from issue #1, are in [chapter 04](04-fight-
 
 ## Bait and tackle (direction decided; item list proposed)
 
-With no seasons and no day/night cycle, **bait and region become the main levers for which fish bite**, and **tackle becomes the main lever for difficulty**. Stardew's items, translated to the fight box (verify Stardew details against the [Stardew Valley Wiki](https://stardewvalleywiki.com/Fishing) before final balancing):
+With no seasons, **bait and region become the main levers for which fish bite** (and, since 2026-12-02, the time of day: see [Day and night](#day-and-night-decided-2026-12-02)), and **tackle becomes the main lever for difficulty**. Stardew's items, translated to the fight box (verify Stardew details against the [Stardew Valley Wiki](https://stardewvalleywiki.com/Fishing) before final balancing):
 
 | Stardew item | Stardew effect | Fight-box version |
 | --- | --- | --- |
@@ -100,6 +100,35 @@ With no seasons and no day/night cycle, **bait and region become the main levers
 | Quality Bobber | Better fish quality | Better fish quality |
 
 Lore gear on top: for example an insulated line that blocks Fihi shocks, or ear-plugs that cancel Ptaina stuns.
+
+## Day and night (decided 2026-12-02)
+
+Deovandski (2026-12-02), replacing "no day/night cycle": "Let's go for day night rule. Because we can change what fishes appears, and even have a night, like Dave the Diver, harder type of fish appears."
+
+- **The time of day changes which fish bite.** Night brings harder fish, including **Hash** variants: in the World Lore (Beasts), "Hash {X}" is the "bigger & more veracious version" of a creature "that lived in the Hifuna for long enough" (Hifuna is the irradiated far north). Their meat is "unsuitable for consumption", and hunters bring back a piece "to prove the hunt was completed", so a Hash fish could pay a bounty instead of a market price. (Deovandski remembered the prefix as Hifuna; the lore's prefix is Hash.)
+- **The clock is the game's own**, moved by playing (each fish, each trip, travel), never by real time: the active-play rule still holds. *(inferred; to confirm)* The Vraki campaign's four shifts (Graveyard, Morning, Afternoon, Night) are a ready-made, canon way to split the day.
+- Each spot needs a night look (art). Details in [issue #48](https://github.com/Deovandski/Sinoi-the-fisherman/issues/48).
+
+## Trips, energy and loans (decided 2026-12-02; numbers open)
+
+Deovandski (2026-12-02): going out fishing costs money; Sinoi only has so much energy per trip and only so much room to carry fish, so the player has to pick and choose. That's the management side, on top of the random rewards: keep this fish, or throw it back and gamble on a better one, knowing the energy is running out.
+
+- **Throwing a fish back earns nothing.** It's how the player makes room, mostly by letting the small ones go; the risk is throwing everything back while waiting for a big one, and running out of energy.
+- **Energy** is spent by fishing and restored by playing (resting in town, which costs), never by waiting real time (no energy timers).
+- **Out of energy and out of money: take a loan.** **Don't pay the loan back and the loan sharks kill Sinoi: game over**, and the player starts again from zero.
+- Details in [issue #49](https://github.com/Deovandski/Sinoi-the-fisherman/issues/49): trip costs, how much energy a fish takes, loan sizes and deadlines, who the lenders are in the lore.
+
+## The world map and travel (decided 2026-12-02)
+
+- The game has the **world map**: the player taps a place to go there. **Everyone starts at Sanbi.**
+- **Travel costs money, by circles**, from the Vraki West March travel map (the world map with circles drawn along the roads and sea lanes; its route table counts the circles between places). For now, **a flat cost per circle**.
+- Details in [issue #47](https://github.com/Deovandski/Sinoi-the-fisherman/issues/47).
+
+## The backpack (decided 2026-12-02)
+
+- A **Dredge-style grid**: each fish takes a shape of cells, and the player fits them in, rotating them. Rods, reels and tackle take cells too. A bigger backpack costs money.
+- **The test screen starts with a 9 x 9 grid and two fish.** Details in [issue #44](https://github.com/Deovandski/Sinoi-the-fisherman/issues/44).
+- **Boats and how much they carry: to figure out later.**
 
 ## Difficulty ladder (proposal)
 

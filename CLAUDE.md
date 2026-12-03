@@ -11,7 +11,8 @@ This repo is **Sinoi the Fisherman**: an open-source, active, touch-first pixel-
 
 ## Hard rules
 
-- **Active play only:** no idle progress, no offline earnings, no energy timers, no gacha, no ads, no in-app purchases. No seasons, no day/night cycle.
+- **Active play only:** no idle progress, no offline earnings, no energy timers, no gacha, no ads, no in-app purchases. Energy, if any, is spent and restored by playing, never by waiting real time. No seasons.
+- **Day and night** (Deo, 2026-12-02; replaces "no day/night cycle"): the time of day changes which fish bite, and night brings harder ones (Hash variants, like Dave the Diver's night dives). The clock is the game's own, moved by playing (fishing, travelling), never by the real clock.
 - **Never commit secrets:** keystores, `export_credentials.cfg`, passwords, service-account JSON, `.env`. CI builds debug APKs only.
 - **Touch first:** every interaction must work with touch; the fight box uses at most 2 fingers (index + middle of one hand) and must also work one-handed at the start. Mouse emulates one finger for testing.
 - **Pixel rules:** base resolution 180 x 320 portrait, `canvas_items` stretch, integer scale, aspect `expand`, Nearest filtering. Draw at 1x.

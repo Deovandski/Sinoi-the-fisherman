@@ -36,7 +36,7 @@ Most phones sold now are 19.5:9 or taller, so the usual scene is about **180 x 1
 
 ## Can Claude draw?
 
-Yes, at this size, in code. There's no image generator in this workflow, but pixel art at 1x is small enough to place pixel by pixel: [`tools/mock_art.py`](../../tools/mock_art.py) draws every placeholder from shapes, poses and a palette, with outlines, dithered skies and seamless water loops, and writes them in the exact formats the brief asks for. It's well past black and white: the mocks use the 32 colours of [ENDESGA 32](https://lospec.com/palette-list/endesga-32), proposed as the game's palette until it's locked with the illustrator.
+Yes, at this size, in code. There's no image generator in this workflow, but pixel art at 1x is small enough to place pixel by pixel: [`tools/mock_art.py`](../../tools/mock_art.py) draws every placeholder from shapes, poses and a palette, with outlines, dithered skies and seamless water loops, and writes them in the exact formats the brief asks for. It's well past black and white: the mocks use the 32 colours of [ENDESGA 32](https://lospec.com/palette-list/endesga-32), **now the game's palette** (Deovandski, 2026-12-02).
 
 What code-drawn mocks are good for: sizes, silhouettes, poses, timing, layering, how a scene reads on a phone. What they can't do: painterly detail, expression, the series' style. That's the illustrator's job, and the mocks are built to be painted over (see [What the illustrator gets](#what-the-illustrator-gets)).
 
@@ -69,7 +69,7 @@ What code-drawn mocks are good for: sizes, silhouettes, poses, timing, layering,
 
 ## Where Sinoi fishes from: shore and boats (proposal)
 
-He starts on the shore and buys boats as he earns pearls; each boat reaches water the last can't. Prices are open, and tie in with travel costs (still waiting on the West March travel map).
+He starts on the shore and buys boats as he earns pearls; each boat reaches water the last can't. **Prices and how much each boat carries are to be figured out later** (Deovandski, 2026-12-02).
 
 | Vantage | Mock size | Reaches | Notes |
 | --- | --- | --- | --- |
@@ -78,13 +78,13 @@ He starts on the shore and buys boats as he earns pearls; each boat reaches wate
 | **Sail skiff** | 72 x 52 | Bays, along the coast | Mast and sail behind Sinoi |
 | **Sanbi fishing boat** | 104 x 60 | The open sea and the islands | Cabin, chimney, net boom, a Sanbi fish badge; Sanbi is the fishing hub ("As Sanbi became a hub for fishing, boat repairs became necessary": World Lore, Professions) |
 
-Each boat is two layers: **back** (mast, sail, cabin; behind Sinoi) and **front** (the hull, over his legs, so he stands *in* it), plus a JSON `stand` point for his feet. The bottom row is the waterline; code bobs the boat a pixel. In Dredge the boat's hold is where everything goes: a boat could add backpack room too (to settle in [#44](https://github.com/Deovandski/Sinoi-the-fisherman/issues/44)).
+Each boat is two layers: **back** (mast, sail, cabin; behind Sinoi) and **front** (the hull, over his legs, so he stands *in* it), plus a JSON `stand` point for his feet. The bottom row is the waterline; code bobs the boat a pixel. In Dredge the boat's hold is where everything goes: whether a boat adds room is part of that later decision.
 
 ![Sinoi in the rowboat, the sail skiff and the Sanbi fishing boat.](../art/mock/boats.png)
 
 ## Backgrounds from the world map (proposal)
 
-From the [world map](https://github.com/Deovandski/HusbandOutWorld/blob/main/Legacy/Behind%20The%20Scenes/Illustrations/World%20Map/World%20Map%20(Final).png) and the World Lore's places (Land, City, Kingdoms, Economy). The Sanbi region "focus[es] on exporting Sanbi, fish-related products" (Economy), so it's the natural first region, as the brief already says. Each spot keeps one look (no day/night cycle): a fixed time of day and weather is part of its character.
+From the [world map](https://github.com/Deovandski/HusbandOutWorld/blob/main/Legacy/Behind%20The%20Scenes/Illustrations/World%20Map/World%20Map%20(Final).png) and the World Lore's places (Land, City, Kingdoms, Economy). The Sanbi region "focus[es] on exporting Sanbi, fish-related products" (Economy), so it's the natural first region, as the brief already says. Each spot keeps its weather and character; since 2026-12-02 there is **day and night** ([chapter 02](02-design-direction.md#day-and-night-decided-2026-12-02)), so each spot also needs a **night look**: night versions of the `sky`, `far` and `water` layers, lights in the windows, the moon (a code tint can stand in until the art exists).
 
 **Built as mocks (playable in the test screens):**
 
@@ -130,7 +130,7 @@ The backpack will add each fish's **shape** in grid cells ([#44](https://github.
 When a fish is landed, the fight pauses, Sinoi holds the fish up, and a dialog opens over the fight box (where the player's eyes already are): the fish's 32 px art, "Caught Magatum!", its quality and size, the pearls (and streak bonus), the streak.
 
 - **Now, in the test screens:** one button, **OK** (built; the fight-box test shows the catch time and accuracy instead of a fish).
-- **In the game (proposal):** **Keep** opens the backpack to place it ([#44](https://github.com/Deovandski/Sinoi-the-fisherman/issues/44)); **Throw back** lets it go: it still counts in the journal, and pays nothing. If the backpack is full, Keep asks what to drop. Open: whether throwing back earns something (goodwill, a lore line, a better bite next time).
+- **In the game:** **Keep** opens the backpack to place it ([#44](https://github.com/Deovandski/Sinoi-the-fisherman/issues/44)); **Throw back** lets it go: it still counts in the journal, and **pays nothing** (Deovandski, 2026-12-02). Throwing back is how the player makes room on a trip: mostly the small fish, but throw back too much while waiting for a big one and the energy runs out ([chapter 02](02-design-direction.md#trips-energy-and-loans-decided-2026-12-02-numbers-open)). If the backpack is full, Keep asks what to drop.
 
 ## What the illustrator gets
 
@@ -154,10 +154,14 @@ Everything is in `game/assets/placeholder/`, drawn at 1x by `python3 tools/mock_
 - `scripts/ui/catch_dialog.gd` (`CatchDialog`): the catch dialog, with any buttons (OK now; Keep and Throw back later). `FightStage.held` pauses the fight while it's open.
 - `tests/test_fishing_scene.gd`: the sheets, spots, Sinoi's reactions, the dialog.
 
+## Decided since (2026-12-02)
+
+- **Palette: ENDESGA 32.**
+- **Day and night** replaces "a fixed time of day per spot": each spot needs a night look.
+- **Throwing back pays nothing**; it's for making room.
+- **Boats: prices and capacity later.**
+- **The world map in the game**, travel by circles from Sanbi ([issue #47](https://github.com/Deovandski/Sinoi-the-fisherman/issues/47)). Lukewarm Lake's place on the map gets checked there.
+
 ## Open questions
 
-- Which spots, and in what order after Sanbi? Where Lukewarm Lake is on the map.
-- Boat prices, and whether a boat adds backpack room.
-- Does throwing a fish back earn anything?
-- The palette: ENDESGA 32 as proposed, or the illustrator's pick.
-- A fixed time of day per spot (dawn at the docks, mist at Endlessfog): fine with the no-day/night rule?
+- Which spots, and in what order after Sanbi?

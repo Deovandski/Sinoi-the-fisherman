@@ -28,7 +28,7 @@ Related: [illustrator brief](../art/illustrator-brief.md), [building](../BUILDIN
 - Based on Stardew Valley's fishing, taken further. Loop: fish, sell, upgrade gear and abilities, catch harder fish, travel.
 - Set in the #HusbandOutWorld world; players fish different regions; travel costs money (exact costs once the West March travel map is done).
 - A random mechanic that pushes players to act, such as going somewhere else.
-- No seasons, no day/night cycle.
+- No seasons. Day and night: added 2026-12-02 (Deovandski): the time of day changes which fish bite, and night brings harder ones. The clock moves with play, never with real time.
 - New fish are based on real fish, named by translating into two languages, chopping and joining.
 - Pixel art like Stardew Valley.
 - Credits text: "Brought to you by Deovandski, Author of #HusbandOutWorld series and CEO/Founder of Wizard Deo Solutions. Have Fun! And if you want to support me, buy the eBooks on amazon, or host a West March D&D Campaign using the World Lore", linking to https://www.amazon.com/dp/B0BT5XM4QC.
