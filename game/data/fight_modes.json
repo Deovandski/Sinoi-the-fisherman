@@ -60,6 +60,30 @@
 			"fingers": 2,
 			"hint": "Index and middle finger: keep one on each square. They drift at different speeds.",
 			"tuning": {"half": [12, 8], "speed": [0.7, 1.4], "max_dy": [20, 34], "min_gap": 46, "fill": [0.12, 0.09], "one_drain": [0.02, 0.05], "drain": [0.07, 0.13]}
+		},
+		{
+			"id": "leap_run",
+			"name": "Leap Run",
+			"script": "res://scripts/fight/modes/leap_run.gd",
+			"fingers": 1,
+			"hint": "The fish swims upstream between rocks. Tap anywhere and it kicks up; let it be and it sinks. Slip through the gaps.",
+			"tuning": {"gap": [46, 26], "speed": [40, 62], "spacing": [1.8, 1.3], "gravity": [190, 240], "kick": [85, 76], "vary": [0.35, 0.7], "fill": [0.1, 0.07], "drain": [0.08, 0.12]}
+		},
+		{
+			"id": "leap_hold",
+			"name": "Leap Run: Hold",
+			"script": "res://scripts/fight/modes/leap_run.gd",
+			"fingers": 1,
+			"hint": "Like Leap Run, but hold to swim up and let go to sink. Slip through the gaps between the rocks.",
+			"tuning": {"hold": true, "gap": [46, 26], "speed": [40, 62], "spacing": [1.8, 1.3], "gravity": [180, 240], "thrust": [380, 460], "kick": [80, 76], "vary": [0.35, 0.8], "fill": [0.1, 0.07], "drain": [0.08, 0.12]}
+		},
+		{
+			"id": "river_run",
+			"name": "River Run",
+			"script": "res://scripts/fight/modes/river_run.gd",
+			"fingers": 1,
+			"hint": "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log, down to drop it under a branch. Grab the bubbles.",
+			"tuning": {"lanes": [3, 4], "speed": [55, 95], "spacing": [1.0, 0.6], "mixed": [0.15, 0.4], "fill": [0.07, 0.05], "bubble_fill": [0.03, 0.02], "drain": [0.08, 0.12]}
 		}
 	]
 }

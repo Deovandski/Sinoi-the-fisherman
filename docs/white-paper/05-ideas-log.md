@@ -286,8 +286,8 @@ Status: **Kept** (in the design), **Cut** (rejected), **Testing** (prototype exi
 | 2026-12-03 | The trinkets are things from the lore (cocona shell, Steen stick, Winga feather, Roundie hair strand, old sigil), and markets buy them | Claude (#161) | Done | Never invent lore: each is something the series already has; selling gives them a use *(inferred)* | [10 main loop](10-main-loop.md) |
 | 2026-12-03 | The White Roundie festival in Freeish, Adrian 1st to 5th: a Roundie always there, more fish, more payback | Deo (#164), from the lore; dates by Claude | Done | The lore has a festival for their arrival; it gives no date, so the first days of winter *(inferred)* | [10 main loop](10-main-loop.md) |
 | 2026-12-03 | Heads-ups 20 and 10 days before the festival | Deo (#164) | Done | Deo: "give a heads up for the player 20 days before it happens then again at 10" | [10 main loop](10-main-loop.md) |
-| 2026-12-03 | Mode idea: Leap Run (Flappy Bird style) | Deo (#166) | Proposed | Deo asked for it | [11](11-more-modes.md) |
-| 2026-12-03 | Mode idea: River Run (lane runner) | Deo (#166) | Proposed | Deo asked for it | [11](11-more-modes.md) |
+| 2026-12-03 | Mode idea: Leap Run (Flappy Bird style) | Deo (#166) | Testing (#168) | Deo asked for it; built to play live ("Add all of it!") | [11](11-more-modes.md) |
+| 2026-12-03 | Mode idea: River Run (lane runner) | Deo (#166) | Testing (#168) | Deo asked for it; built to play live ("Add all of it!") | [11](11-more-modes.md) |
 | 2026-12-03 | Mode idea: Current Crossing (Crossy Road) | Claude (#166) | Proposed | From the research spree: Crossy Road *(inferred: a new verb or a fit for a place, season or weather)* | [11](11-more-modes.md) |
 | 2026-12-03 | Mode idea: Deep Drop (Ridiculous Fishing's dive) | Claude (#166) | Proposed | From the research spree: Ridiculous Fishing's dive *(inferred: a new verb or a fit for a place, season or weather)* | [11](11-more-modes.md) |
 | 2026-12-03 | Mode idea: Coral Spiral (Helix Jump) | Claude (#166) | Proposed | From the research spree: Helix Jump *(inferred: a new verb or a fit for a place, season or weather)* | [11](11-more-modes.md) |
@@ -310,3 +310,5 @@ Status: **Kept** (in the design), **Cut** (rejected), **Testing** (prototype exi
 | 2026-12-03 | Mode idea: Sand Sift (Deo's GoldPan) | Claude (#166) | Proposed | From the research spree: Deo's GoldPan *(inferred: a new verb or a fit for a place, season or weather)* | [11](11-more-modes.md) |
 | 2026-12-03 | Mode idea: Crab Thieves (Deo's WhackAMole) | Claude (#166) | Proposed | From the research spree: Deo's WhackAMole *(inferred: a new verb or a fit for a place, season or weather)* | [11](11-more-modes.md) |
 | 2026-12-03 | Mode idea: Tire It Out (Deo's DinoAmbush) | Claude (#166) | Proposed | From the research spree: Deo's DinoAmbush *(inferred: a new verb or a fit for a place, season or weather)* | [11](11-more-modes.md) |
+| 2026-12-03 | A Demo toggle on the fight-box test: each new mode plays itself with its autoplay | Claude (#168) | Kept | To see how a new mode is meant to go before trying it; the same autoplay tests the modes *(inferred)* | [11](11-more-modes.md#build-status-issue-168) |
+| 2026-12-03 | Leap Run: Hold, the hold-to-rise variant, as its own mode | Claude (#168) | Testing | So both versions can be played and compared live *(inferred)* | [11](11-more-modes.md) |

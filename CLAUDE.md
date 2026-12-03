@@ -108,6 +108,7 @@ Settings (the gear, top right of every page) › **DEBUG** opens `site/debug/`: 
 godot --headless --path game --import                                   # first run / after adding assets
 godot --headless --path game -s res://tests/test_save_manager.gd        # tests (must pass)
 godot --headless --path game -s res://tests/test_fight_modes.gd
+godot --headless --path game -s res://tests/test_more_modes.gd
 godot --headless --path game -s res://tests/test_fish_fights.gd
 godot --headless --path game -s res://tests/test_fight_box.gd
 godot --headless --path game -s res://tests/test_fishing_scene.gd

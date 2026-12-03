@@ -53,8 +53,20 @@ var held := false:
 		if held and mode != null:
 			_release_pad_touches(false)
 
+## Demo (issue #168): the mode plays itself with its autoplay, to watch
+## how it's meant to be played. Touches are ignored meanwhile.
+var demo := false:
+	set(value):
+		demo = value
+		_demo_fingers.clear()
+		if demo:
+			_intro_left = 0.0
+			if mode != null:
+				_release_pad_touches(false)
+
 var _intro := {}
 var _intro_left := 0.0
+var _demo_fingers := {}   # demo touch index -> pad position
 var _warn_left := 0.0
 var _flash_left := 0.0
 var _banner := ""
@@ -99,6 +111,7 @@ func _ready() -> void:
 ## INTRO_TIME (a bar on the card fills to show when). Without one, play
 ## continues straight away.
 func play(new_mode: FightMode, intro := {}) -> void:
+	_demo_fingers.clear()
 	_set_mode(new_mode)
 	_warn_left = 0.0
 	_flash_left = 0.0
@@ -243,6 +256,8 @@ func _process(delta: float) -> void:
 		for i in _pad_touches:
 			if _touches.has(i):
 				fingers[i] = _to_pad(_touches[i])
+		if demo:
+			fingers = _demo_input(delta * speed())
 		var playing := mode
 		# The fight's own clock runs at the box's speed; the session's times
 		# (ticked) stay in real seconds.
@@ -258,13 +273,28 @@ func _process(delta: float) -> void:
 	_overlay.queue_redraw()
 
 
+## One frame of the mode's autoplay: its touches go to the mode, and the
+## fingers it holds are returned for step().
+func _demo_input(delta: float) -> Dictionary:
+	var input: Dictionary = mode.autoplay(delta)
+	for t in input.get("touches", []):
+		if t[2]:
+			_demo_fingers[t[0]] = t[1]
+		else:
+			_demo_fingers.erase(t[0])
+		_report(mode.touch(t[0], t[1], t[2]))
+	if input.has("fingers"):
+		_demo_fingers = (input.fingers as Dictionary).duplicate()
+	return _demo_fingers
+
+
 func _report(amount: float) -> void:
 	if amount != 0.0:
 		changed.emit(amount)
 
 
 func _input(event: InputEvent) -> void:
-	if mode == null or not is_visible_in_tree():
+	if mode == null or not is_visible_in_tree() or demo:
 		return
 	if held:
 		# Keep track of lifted fingers, judge nothing.

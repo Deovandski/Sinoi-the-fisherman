@@ -13,6 +13,8 @@ extends Control
 const STAGE_TOP := 46.0
 const DEFAULT_LEVEL := 5
 
+var _demo: Button
+var _demo_session := FightSession.new()
 var _entries: Array = []
 var _index := 0
 var _sessions := {}       # mode id -> {difficulty level -> FightSession}
@@ -53,10 +55,25 @@ func _ready() -> void:
 	_picker = UiParts.picker(names, _select)
 	_picker.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	_picker.offset_left = 2
-	_picker.offset_right = -2
+	_picker.offset_right = -36
 	_picker.offset_top = 2
 	_picker.offset_bottom = 16
 	add_child(_picker)
+
+	# Demo (issue #168): the mode plays itself, to see how it's meant to go.
+	# Its catches aren't counted in the results.
+	_demo = Button.new()
+	_demo.text = tr("Demo")
+	_demo.toggle_mode = true
+	_demo.focus_mode = Control.FOCUS_NONE
+	_demo.add_theme_font_size_override("font_size", 7)
+	_demo.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	_demo.offset_left = -34
+	_demo.offset_right = -2
+	_demo.offset_top = 2
+	_demo.offset_bottom = 16
+	_demo.toggled.connect(_on_demo)
+	add_child(_demo)
 
 	_slider = DifficultySlider.new()
 	_slider.set_anchors_preset(Control.PRESET_TOP_WIDE)
@@ -89,11 +106,29 @@ func _select(index: int) -> void:
 	var fingers := tr_n("%d finger", "%d fingers", int(e.fingers)) % int(e.fingers)
 	_stage.play(FightCatalog.create(e.id, _stage.pad_side(), {}, level / float(DifficultySlider.MAX)),
 		{"title": tr(e.name), "body": tr(e.hint), "footer": tr("Difficulty %d/10 - %s") % [level, fingers]})
+	if _demo != null and _demo.button_pressed:
+		_on_demo(true)
 	_refresh_meter()
 
 
 func _session() -> FightSession:
+	if _stage.demo:
+		return _demo_session
 	return _sessions[_entries[_index].id][_level()]
+
+
+func _on_demo(on: bool) -> void:
+	_demo_session = FightSession.new()
+	_stage.demo = on and _has_autoplay()
+	if on and not _stage.demo:
+		_demo.button_pressed = false
+		_stage.show_banner(tr("No demo for this mode yet"))
+	_refresh_meter()
+
+
+## Whether the current mode can play itself.
+func _has_autoplay() -> bool:
+	return _stage.mode != null and _stage.mode.has_autoplay()
 
 
 func _level() -> int:

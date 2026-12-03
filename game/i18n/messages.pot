@@ -234,7 +234,7 @@ msgstr ""
 
 #: scripts/backpack_test.gd:159
 #: scripts/fish_test.gd:246
-#: scripts/touch_test.gd:212
+#: scripts/touch_test.gd:247
 msgid "Results copied"
 msgstr ""
 
@@ -433,23 +433,23 @@ msgstr ""
 msgid "New bounties every day, and every embassy posts its own."
 msgstr ""
 
-#: scripts/fight/fight_stage.gd:123
+#: scripts/fight/fight_stage.gd:136
 msgid "Finger right on the box"
 msgstr ""
 
-#: scripts/fight/fight_stage.gd:123
+#: scripts/fight/fight_stage.gd:136
 msgid "Finger under the box"
 msgstr ""
 
-#: scripts/fight/fight_stage.gd:402
+#: scripts/fight/fight_stage.gd:432
 msgid "Touch under the box to start"
 msgstr ""
 
-#: scripts/fight/fight_stage.gd:402
+#: scripts/fight/fight_stage.gd:432
 msgid "Touch the box to start"
 msgstr ""
 
-#: scripts/fight/fight_stage.gd:403
+#: scripts/fight/fight_stage.gd:433
 #, c-format
 msgid "Starting in %d..."
 msgstr ""
@@ -472,7 +472,7 @@ msgstr ""
 #: scripts/fight/modes/beat_notes.gd:116
 #: scripts/fight/modes/beat_notes.gd:133
 #: scripts/fish_test.gd:132
-#: scripts/touch_test.gd:130
+#: scripts/touch_test.gd:165
 msgid "OK"
 msgstr ""
 
@@ -488,6 +488,18 @@ msgstr ""
 #: scripts/fight/modes/beat_notes.gd:136
 #: scripts/fight/modes/tap_tempo.gd:208
 msgid "Good"
+msgstr ""
+
+#: scripts/fight/modes/leap_run.gd:67
+msgid "Bump!"
+msgstr ""
+
+#: scripts/fight/modes/leap_run.gd:89
+msgid "Ouch!"
+msgstr ""
+
+#: scripts/fight/modes/leap_run.gd:98
+msgid "Hold to swim up!"
 msgstr ""
 
 #: scripts/fight/modes/reel_spin.gd:44
@@ -537,6 +549,14 @@ msgstr ""
 
 #: scripts/fight/modes/reel_spin.gd:99
 msgid "Too fast!"
+msgstr ""
+
+#: scripts/fight/modes/river_run.gd:93
+msgid "Nice!"
+msgstr ""
+
+#: scripts/fight/modes/river_run.gd:99
+msgid "Snag!"
 msgstr ""
 
 #: scripts/fight/modes/shake_rub.gd:49
@@ -1494,38 +1514,46 @@ msgstr ""
 msgid "Wizard Deo Solutions"
 msgstr ""
 
-#: scripts/touch_test.gd:89
+#: scripts/touch_test.gd:66
+msgid "Demo"
+msgstr ""
+
+#: scripts/touch_test.gd:106
 #, c-format
 msgid "%d finger"
 msgid_plural "%d fingers"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/touch_test.gd:91
+#: scripts/touch_test.gd:108
 #, c-format
 msgid "Difficulty %d/10 - %s"
 msgstr ""
 
-#: scripts/touch_test.gd:127
+#: scripts/touch_test.gd:125
+msgid "No demo for this mode yet"
+msgstr ""
+
+#: scripts/touch_test.gd:162
 #, c-format
 msgid "Caught in %.1f s"
 msgstr ""
 
-#: scripts/touch_test.gd:129
+#: scripts/touch_test.gd:164
 #, c-format
 msgid "Accuracy %d%%"
 msgstr ""
 
-#: scripts/touch_test.gd:130
+#: scripts/touch_test.gd:165
 msgid "Caught!"
 msgstr ""
 
-#: scripts/touch_test.gd:132
+#: scripts/touch_test.gd:167
 #: scripts/trip_screen.gd:195
 msgid "It got away"
 msgstr ""
 
-#: scripts/touch_test.gd:154
+#: scripts/touch_test.gd:189
 #, c-format
 msgid "Caught %d  Lost %d"
 msgstr ""
@@ -2029,6 +2057,30 @@ msgstr ""
 
 #. data/fight_modes.json: twin_drift.hint
 msgid "Index and middle finger: keep one on each square. They drift at different speeds."
+msgstr ""
+
+#. data/fight_modes.json: leap_run.name
+msgid "Leap Run"
+msgstr ""
+
+#. data/fight_modes.json: leap_run.hint
+msgid "The fish swims upstream between rocks. Tap anywhere and it kicks up; let it be and it sinks. Slip through the gaps."
+msgstr ""
+
+#. data/fight_modes.json: leap_hold.name
+msgid "Leap Run: Hold"
+msgstr ""
+
+#. data/fight_modes.json: leap_hold.hint
+msgid "Like Leap Run, but hold to swim up and let go to sink. Slip through the gaps between the rocks."
+msgstr ""
+
+#. data/fight_modes.json: river_run.name
+msgid "River Run"
+msgstr ""
+
+#. data/fight_modes.json: river_run.hint
+msgid "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log, down to drop it under a branch. Grab the bubbles."
 msgstr ""
 
 #. data/places.json: Sanbi.water
