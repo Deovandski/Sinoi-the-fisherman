@@ -42,6 +42,7 @@ static func rates() -> Array[String]:
 
 
 func _ready() -> void:
+	add_to_group("closes_on_back")   # back closes it (BackNav, issue #108)
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	move_to_front()
@@ -132,3 +133,7 @@ func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and not event.pressed:
 		queue_free()
 		accept_event()
+
+
+func close() -> void:
+	queue_free()

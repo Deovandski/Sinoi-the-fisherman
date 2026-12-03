@@ -21,6 +21,7 @@ var _done: Button
 
 
 func _ready() -> void:
+	add_to_group("closes_on_back")   # back closes it (BackNav, issue #108)
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	visible = false
@@ -97,6 +98,11 @@ func _refresh() -> void:
 		_note.text = tr("Drag the fish into the backpack, or throw it back.")
 	else:
 		_note.text = ""
+
+
+## Back closes it too (BackNav, issue #108), if nothing is left in hand.
+func close() -> void:
+	_close()
 
 
 func _close() -> void:

@@ -38,7 +38,7 @@ func _ready() -> void:
 	top.add_theme_constant_override("separation", 4)
 	add_child(top)
 	if not Market.after_trip:
-		top.add_child(UiParts.small_button(tr("< Map"), _to_map))
+		top.add_child(UiParts.back_button(tr("< Map"), _to_map))
 	var title := Label.new()
 	title.text = tr("%s market") % tr(str(Travel.place(_place).get("name", _place)))
 	title.add_theme_font_size_override("font_size", 10)

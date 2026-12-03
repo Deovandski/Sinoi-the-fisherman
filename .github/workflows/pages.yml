@@ -82,6 +82,10 @@ jobs:
           ~/godot/godot --headless --path game res://tests/smoke_scenes.tscn 2>&1 | tee /tmp/smoke.log
           ! grep -q "SCRIPT ERROR" /tmp/smoke.log
           grep -q "SMOKE OK" /tmp/smoke.log
+          # Back goes back inside the game (issue #108).
+          ~/godot/godot --headless --path game res://tests/back_nav.tscn 2>&1 | tee /tmp/back.log
+          ! grep -q "SCRIPT ERROR" /tmp/back.log
+          grep -q "BACK OK" /tmp/back.log
 
       - name: Shared site pieces match their one source; game strings match messages.pot
         run: |

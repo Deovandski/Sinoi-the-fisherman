@@ -11,6 +11,15 @@ static func small_button(label: String, action: Callable) -> Button:
 	return b
 
 
+## A screen's back button ("< Home", "< Map", "< Back"). It's in the
+## "back_button" group, so Android's back and the browser's back press it
+## (BackNav, issue #108).
+static func back_button(label: String, action: Callable) -> Button:
+	var b := small_button(label, action)
+	b.add_to_group("back_button")
+	return b
+
+
 ## A drop-down listing `names`; `on_pick` gets the chosen index.
 static func picker(names: PackedStringArray, on_pick: Callable) -> OptionButton:
 	var p := OptionButton.new()
@@ -40,7 +49,7 @@ static func status_row(parent: Control, y: float, on_copy: Callable) -> Label:
 	row.offset_bottom = y + 13
 	row.add_theme_constant_override("separation", 6)
 	parent.add_child(row)
-	row.add_child(small_button(TranslationServer.translate("< Back"), func(): parent.get_tree().change_scene_to_file("res://scenes/debug.tscn")))
+	row.add_child(back_button(TranslationServer.translate("< Back"), func(): parent.get_tree().change_scene_to_file("res://scenes/debug.tscn")))
 	var stats := small_label()
 	stats.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	stats.clip_text = true

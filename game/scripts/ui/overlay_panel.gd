@@ -28,6 +28,7 @@ static func open(panel: OverlayPanel, from: Node) -> OverlayPanel:
 
 
 func _ready() -> void:
+	add_to_group("closes_on_back")   # back closes it (BackNav, issue #108)
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	move_to_front()
