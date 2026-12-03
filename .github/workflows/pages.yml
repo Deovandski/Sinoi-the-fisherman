@@ -30,6 +30,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0   # tools/version.py counts the merges since MAJOR.MINOR changed
 
       - name: Cache Godot and web templates
         id: godot-cache
@@ -86,6 +88,11 @@ jobs:
           pip install --quiet lxml
           python3 tools/sync_site.py --check
           python3 tools/game_pot.py --check
+
+      - name: Version is MAJOR.MINOR in the repo; the build adds the patch (issue #97)
+        run: |
+          python3 tools/version.py --check
+          python3 tools/version.py --stamp
 
       - name: Export web build (installable PWA at /play/)
         run: |

@@ -94,6 +94,10 @@ cd site && python3 -m http.server 8000                             # open http:/
 - Load `/play/` once online, then turn the connection off (DevTools > Network > Offline) and reload: the game must start.
 - Install it (browser menu > *Install app* / *Add to Home screen*) and check the fight-box touch test with two fingers.
 
+## Version numbers
+
+The version is MAJOR.MINOR.PATCH (0.2.41). People set MAJOR.MINOR in `game/project.godot` (`config/version`) and `game/export_presets.cfg` (`version/name`). The PATCH is never stored. `tools/version.py` counts the pull requests merged into main since MAJOR.MINOR last changed, and CI stamps the result into each build before exporting it. That covers the title screen, the debug page's `stats.json`, and the APK's version name and version code (MAJOR × 1,000,000 + MINOR × 10,000 + PATCH, so it always grows). Raising MAJOR or MINOR starts the count again at 0. A PR's build shows the number it would get, with `-pr`. CI needs the full git history for this (`fetch-depth: 0`). `python3 tools/version.py --check` fails if a patch number is ever written into the repo.
+
 ## Android debug build (test phones)
 
 Godot creates a debug keystore automatically the first time you export. With a phone in developer mode and USB debugging on:

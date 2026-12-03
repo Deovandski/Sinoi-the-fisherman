@@ -34,6 +34,12 @@ Anything shown in two places (the same text, widget or game on two pages, or in 
 
 The game's offline worker is network first (`tools/web_postexport.py`): pages and game files come from the network with `cache: 'no-cache'`, and the saved copy is used only offline. Keep it that way. A file may be served saved-copy-first only if its name changes with every build. After touching the worker or the export, run `python3 tools/check_fresh_deploy.py site` (CI runs it too).
 
+## Version numbers
+
+MAJOR.MINOR is set by hand; the patch number is counted by the build (Deo, 2026-12-03, issue #97).
+- `game/project.godot` holds only `config/version="MAJOR.MINOR"` (and `export_presets.cfg` the same `version/name`). Change it only when Deo asks for a new major or minor version.
+- Never write a patch number in the repo, and never bump the version in a feature PR. `tools/version.py` works it out: the number of PRs merged into main since MAJOR.MINOR last changed (0.2.41). CI checks the format (`--check`) and stamps the full version and the Android version code into the build (`--stamp`, not committed). A PR's own build shows the number it will get, with `-pr`.
+
 ## Nudge the lore, don't dump it
 
 In-game lore (journal teasers, notices, descriptions) should make curious players want more, then point them to the series' website (`links.series` in `game/data/credits.json`, https://husbandoutworld.com/).
@@ -125,6 +131,7 @@ python3 tools/build_stats.py site                                       # after 
 python3 tools/check_fresh_deploy.py site                                # fake deploy: fresh page/script, offline (needs playwright + Chrome)
 python3 tools/sync_site.py                                              # after editing credits.json, PRIVACY.md, tools/site_parts/ or i18n/
 python3 tools/game_pot.py                                               # after changing game strings (tr()) or shown data
+python3 tools/version.py                                                # the full version (MAJOR.MINOR + merges since); --check, --stamp (CI)
 python3 tools/i18n.py status                                            # translations: what's left (todo / apply / prune / build)
 ```
 

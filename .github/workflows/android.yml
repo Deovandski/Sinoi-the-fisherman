@@ -25,6 +25,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0   # tools/version.py counts the merges since MAJOR.MINOR changed
 
       - name: Cache Godot and Android templates
         id: godot-cache
@@ -75,6 +77,11 @@ jobs:
           keytool -genkeypair -v -keystore "$RUNNER_TEMP/debug.keystore" -storepass android -keypass android \
             -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 3650 \
             -dname "CN=Android Debug,O=Android,C=US"
+
+      - name: Stamp the version (MAJOR.MINOR + merges since; issue #97)
+        run: |
+          python3 tools/version.py --check
+          python3 tools/version.py --stamp
 
       - name: Export debug APK
         env:
