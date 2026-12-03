@@ -24,7 +24,7 @@ func _ready() -> void:
 	top.offset_bottom = 15
 	top.add_theme_constant_override("separation", 6)
 	add_child(top)
-	top.add_child(UiParts.small_button("< Back", func(): get_tree().change_scene_to_file("res://scenes/debug.tscn")))
+	top.add_child(UiParts.small_button("< Back", _back))
 	var title := Label.new()
 	title.text = tr("Journal")
 	title.add_theme_font_size_override("font_size", 10)
@@ -117,3 +117,9 @@ func _line(text: String, color := Color("eef6fa"), wrap := false) -> Label:
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		l.custom_minimum_size = Vector2(150, 0)
 	return l
+
+
+func _back() -> void:
+	var to := JournalBack.scene
+	JournalBack.scene = "res://scenes/debug.tscn"
+	get_tree().change_scene_to_file(to)

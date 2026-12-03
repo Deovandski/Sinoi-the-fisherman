@@ -1,0 +1,255 @@
+extends Control
+## Play's world map (issue #58). It opens on the whole world and zooms in to
+## where Sinoi is. A small pop-up above his place offers the fishing there
+## (shore, lake, river or ocean, as the place has them) and day or night;
+## tapping another place shows the way there and its fare instead. Places
+## with no water can still be travelled to: there's just nothing to do there
+## yet (docs/white-paper/10-main-loop.md).
+
+signal fishing_chosen(place: String, fishing: Dictionary, night: bool)
+
+const ZOOM_TIME := 1.4
+const POPUP_W := 136.0
+
+var _map: MapView
+var _status: Label
+var _popup: PanelContainer
+var _box: VBoxContainer
+var _selected := ""
+var _kind := 0
+var _night := false
+var _zoom_t := 0.0
+var _zooming := true
+var _from_zoom := 0.25
+
+
+func _ready() -> void:
+	theme = UiTheme.build()
+	var bg := ColorRect.new()
+	bg.color = Color("0d1b2a")
+	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(bg)
+
+	_map = MapView.new()
+	_map.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_map.offset_top = 18
+	_map.picked.connect(_on_picked)
+	fishing_chosen.connect(_on_fishing_chosen)
+	add_child(_map)
+
+	var top := HBoxContainer.new()
+	top.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	top.offset_left = 2
+	top.offset_right = -2
+	top.offset_top = 2
+	top.offset_bottom = 15
+	top.add_theme_constant_override("separation", 4)
+	add_child(top)
+	top.add_child(UiParts.small_button(tr("< Home"), func(): get_tree().change_scene_to_file("res://scenes/main.tscn")))
+	_status = UiParts.small_label(Color("d7e6ec"))
+	_status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_status.clip_text = true
+	top.add_child(_status)
+	top.add_child(UiParts.small_button(tr("Journal"), _open_journal))
+
+	_popup = PanelContainer.new()
+	_popup.custom_minimum_size = Vector2(POPUP_W, 0)
+	_popup.visible = false
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.05, 0.1, 0.16, 0.94)
+	style.border_color = Color("ffd166")
+	style.set_border_width_all(1)
+	style.set_content_margin_all(4)
+	_popup.add_theme_stylebox_override("panel", style)
+	add_child(_popup)
+	_box = VBoxContainer.new()
+	_box.add_theme_constant_override("separation", 2)
+	_popup.add_child(_box)
+
+	_map.here = str(SaveManager.data.get("location", Travel.start()))
+	_selected = _map.here
+	_refresh_status()
+	await get_tree().process_frame
+	_from_zoom = _map.fit_zoom()
+	_map.zoom = _from_zoom
+	_map.center_on(_map.here)
+
+
+func _process(delta: float) -> void:
+	if _zooming:
+		_zoom_t += delta
+		var t := clampf(_zoom_t / ZOOM_TIME, 0.0, 1.0)
+		_map.zoom = lerpf(_from_zoom, 1.0, t * t * (3.0 - 2.0 * t))
+		_map.center_on(_map.here)
+		if t >= 1.0:
+			finish_zoom()
+	elif _popup.visible:
+		_place_popup()
+
+
+## Ends the zoom-in (a tap does this early) and shows the pop-up.
+func finish_zoom() -> void:
+	if not _zooming:
+		return
+	_zooming = false
+	_map.zoom = 1.0
+	_map.center_on(_map.here)
+	_build_popup()
+
+
+func _gui_input(event: InputEvent) -> void:
+	if _zooming and event is InputEventMouseButton and event.pressed:
+		finish_zoom()
+
+
+func _on_picked(id: String) -> void:
+	if _zooming:
+		finish_zoom()
+		return
+	_selected = id if id != "" else _map.here
+	_map.selected = "" if _selected == _map.here else _selected
+	_map.trip = Travel.find(_map.here, _selected) if _selected != _map.here else {}
+	_build_popup()
+
+
+func _build_popup() -> void:
+	for child in _box.get_children():
+		child.queue_free()
+	var place := Travel.place(_selected)
+	var title := Label.new()
+	title.text = tr(str(place.get("name", _selected)))
+	title.add_theme_font_size_override("font_size", 9)
+	title.add_theme_color_override("font_color", Color("ffd166"))
+	_box.add_child(title)
+	if _selected == _map.here:
+		_build_here(place)
+	else:
+		_build_away(place)
+	_popup.visible = true
+	_popup.reset_size()
+	_place_popup.call_deferred()
+
+
+## At Sinoi's place: where to fish, day or night, and go.
+func _build_here(place: Dictionary) -> void:
+	var fishing := Travel.fishing(_selected)
+	if fishing.is_empty():
+		_box.add_child(_small(tr("Nothing to fish here yet.")))
+		_box.add_child(_small(tr("Water: %s") % tr(str(place.get("water", "")))))
+		return
+	_kind = clampi(_kind, 0, fishing.size() - 1)
+	_box.add_child(_small(tr("Go fishing nearby:")))
+	var kinds: Array[Control] = []
+	var group := ButtonGroup.new()
+	for i in fishing.size():
+		var b := _toggle(Travel.kind_name(str(fishing[i].kind)), group, i == _kind)
+		b.pressed.connect(func(): _kind = i)
+		kinds.append(b)
+	_box.add_child(_row(kinds))
+	var times := ButtonGroup.new()
+	var day := _toggle(tr("Day"), times, not _night)
+	day.pressed.connect(func(): _night = false)
+	var night := _toggle(tr("Night"), times, _night)
+	night.pressed.connect(func(): _night = true)
+	_box.add_child(_row([day, night]))
+	var go := Button.new()
+	go.text = tr("Go fishing")
+	go.add_theme_font_size_override("font_size", 9)
+	go.pressed.connect(func(): fishing_chosen.emit(_selected, fishing[_kind], _night))
+	_box.add_child(go)
+
+
+## Another place: the way there, its fare, and what's there.
+func _build_away(place: Dictionary) -> void:
+	var trip := Travel.find(_map.here, _selected)
+	if trip.is_empty():
+		_box.add_child(_small(tr("No way there from here.")))
+		return
+	var stops := [tr(str(Travel.place(_map.here).get("name", _map.here)))]
+	for leg in trip.legs:
+		stops.append(tr(str(Travel.place(str(leg.to)).get("name", leg.to))))
+	_box.add_child(_small(tr_n("%d circle", "%d circles", int(trip.circles)) % int(trip.circles) + "  " + " > ".join(stops)))
+	var kinds := []
+	for f in Travel.fishing(_selected):
+		kinds.append(Travel.kind_name(str(f.kind)))
+	_box.add_child(_small(tr("Fishing: %s") % ", ".join(kinds) if not kinds.is_empty() else tr("Nothing to fish there yet.")))
+	var cost := Travel.price(trip)
+	var pearls := int(SaveManager.data.get("pearls", 0))
+	var go := Button.new()
+	go.add_theme_font_size_override("font_size", 9)
+	if pearls >= cost:
+		go.text = tr("Travel: %d pearls") % cost
+		go.pressed.connect(_travel)
+	else:
+		go.text = tr("Need %d pearls (you have %d)") % [cost, pearls]
+		go.disabled = true
+	_box.add_child(go)
+
+
+func _travel() -> void:
+	var result := Travel.go(SaveManager.data, _selected)
+	if not result.ok:
+		return
+	SaveManager.save_local()
+	_map.here = _selected
+	_map.selected = ""
+	_map.trip = {}
+	_map.center_on(_map.here)
+	_refresh_status()
+	_build_popup()
+
+
+## The trip itself comes with issue #59.
+func _on_fishing_chosen(_place: String, _fishing: Dictionary, _is_night: bool) -> void:
+	_box.add_child(_small(tr("Fishing trips come next.")))
+
+
+## Above the place, inside the map; below it if there's no room above.
+func _place_popup() -> void:
+	var at := _map.position + _map.screen_pos(_selected)
+	var s := _popup.get_combined_minimum_size()
+	var pos := Vector2(at.x - s.x / 2.0, at.y - s.y - 12.0)
+	if pos.y < _map.position.y + 2.0:
+		pos.y = at.y + 20.0
+	pos.x = clampf(pos.x, 2.0, size.x - s.x - 2.0)
+	pos.y = clampf(pos.y, _map.position.y + 2.0, size.y - s.y - 2.0)
+	_popup.position = pos.round()
+	_popup.size = s
+
+
+func _refresh_status() -> void:
+	_status.text = tr("At %s, %d pearls") % [tr(str(Travel.place(_map.here).get("name", _map.here))), int(SaveManager.data.get("pearls", 0))]
+
+
+func _open_journal() -> void:
+	JournalBack.scene = "res://scenes/play_map.tscn"
+	get_tree().change_scene_to_file("res://scenes/journal.tscn")
+
+
+func _small(text: String) -> Label:
+	var label := UiParts.small_label(Color("d7e6ec"))
+	label.text = text
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.custom_minimum_size = Vector2(POPUP_W - 8, 0)
+	return label
+
+
+func _toggle(text: String, group: ButtonGroup, on: bool) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.toggle_mode = true
+	b.button_group = group
+	b.button_pressed = on
+	b.add_theme_font_size_override("font_size", 8)
+	b.add_theme_color_override("font_pressed_color", Color("ffd166"))
+	b.add_theme_color_override("font_hover_pressed_color", Color("ffd166"))
+	return b
+
+
+func _row(children: Array) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 2)
+	for child in children:
+		child.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(child)
+	return row

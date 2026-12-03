@@ -26,6 +26,14 @@ Four panels come in one after another (tap for the next sooner, Skip to go strai
 
 ![The intro in the web build: panel 1 with the snores; panel 2 comes in; all four; then the world map.](img/2026-12-02-intro.png)
 
+## The Play map (built, #58)
+
+After the intro (and every Play after it), the world map opens on the whole world and zooms in to where Sinoi is (a tap skips the zoom). A pop-up above his place offers **Go fishing nearby**: one button per kind of water the place has (Shore, Lake, River, Ocean), **Day** or **Night**, and Go fishing. Tapping another place moves the pop-up there with the way, its circles, what can be fished there and **Travel** (or how many pearls are missing); tapping empty map goes back to Sinoi's place. Places with no water say "Nothing to fish here yet". The top bar has Home, where Sinoi is with his pearls, and the Journal.
+
+Each place lists its fishing in `places.json` (`fishing`: kind + the spot whose background it uses). Only Sanbi, Flatland, Deltacross and Endlessfog have backgrounds of their own; the rest borrow one that looks alike until the illustrator draws theirs.
+
+![The Play map in the web build: zooming in from the whole world; Sanbi's pop-up (Shore or Ocean, Day or Night); and Triangle picked, 17 circles away.](img/2026-12-02-play-map.png)
+
 ## The loop
 
 ```

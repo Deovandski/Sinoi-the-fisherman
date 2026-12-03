@@ -8,7 +8,7 @@ extends Control
 ## Skip goes straight on. The words are drawn here, not in the art, so they
 ## translate. The panels are Aseprite sheets in assets/placeholder/intro/.
 
-const NEXT_SCENE := "res://scenes/world_map.tscn"
+const NEXT_SCENE := "res://scenes/play_map.tscn"
 const ART := "res://assets/placeholder/intro/"
 const PAGE := Vector2(180, 292)
 ## When each panel comes in (seconds), and how long the last one stays.

@@ -119,3 +119,27 @@ static func go(save: Dictionary, to: String) -> Dictionary:
 	save["pearls"] = int(save.get("pearls", 0)) - cost
 	save["location"] = to
 	return {"ok": true, "trip": trip}
+
+
+## Where Sinoi can fish at a place: [{kind, spot}], kind = shore, lake, river
+## or ocean; spot = the spots.json background it uses (issue #58).
+static func fishing(id: String) -> Array:
+	return place(id).get("fishing", [])
+
+
+const KINDS := ["shore", "lake", "river", "ocean"]
+
+
+## "Shore", "Lake"... translated.
+static func kind_name(kind: String) -> String:
+	match kind:
+		"shore":
+			return TranslationServer.translate("Shore")
+		"lake":
+			return TranslationServer.translate("Lake")
+		"river":
+			return TranslationServer.translate("River")
+		"ocean":
+			return TranslationServer.translate("Ocean")
+	return kind.capitalize()
+
