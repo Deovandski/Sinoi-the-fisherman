@@ -1,0 +1,67 @@
+extends Node
+## Screenshots of the game for the website (issue #158), taken from the real
+## screens with a made-up save (never written). tools/site_screens.py runs it
+## under a virtual display and puts the PRE-PRODUCTION banner on each:
+##   python3 tools/site_screens.py
+## By hand: godot --path game --rendering-driver opengl3 res://tests/site_screens.tscn -- <folder>
+## writes <folder>/<name>.png at 2x (402 x 852), then quits.
+
+const SIZE := Vector2i(402, 852)
+
+var _out := "user://site_screens"
+
+
+func _ready() -> void:
+	var args := OS.get_cmdline_user_args()
+	if not args.is_empty():
+		_out = args[0]
+	DirAccess.make_dir_recursive_absolute(_out)
+	get_window().size = SIZE
+	await get_tree().process_frame
+	var sm := get_node("/root/SaveManager")
+	sm.save_path = "user://site_screens_save.json"   # never touch a real save
+	sm.data = sm.default_data()
+	var save: Dictionary = sm.data
+	save.play.intro_seen = true
+	save.pearls = 182
+	save.location = "Sanbi"
+	save.play.day = 11   # Adrian 49th, 1015 A.G. (winter; a Gannday, so the embassy is open)
+	save.play.energy = 7
+	save.play.progress.skills.sense = 3
+	# A few days of catches, for the home screen, the journal and the calendar.
+	var fish := ["magatum", "sanbi", "karkoi", "bagnazu", "sanbi", "hash_sanbi"]
+	var n := 0
+	for d in [1, 2, 4, 5, 7, 8, 10]:
+		for i in (d % 3) + 1:
+			var id: String = fish[n % fish.size()]
+			n += 1
+			var entry := {"fish": id, "pearls": 6 + (n * 7) % 20, "quality": n % 3, "size_cm": 30.0 + n * 3.0, "streak": 0, "caught_at": "2026-12-%02dT%02d:%02d:00" % [1 + d / 4, 9 + i, (n * 13) % 60], "day": d, "place": "Sanbi", "night": id.begins_with("hash_")}
+			save.catches.append(entry)
+			Journal.record(save.journal, entry)
+
+	await _shot("home", "res://scenes/main.tscn")
+	await _shot("map", "res://scenes/play_map.tscn", func(s): s._on_picked("Sanbi"))
+	# A fishing trip in winter, mid-fight.
+	Trip.start(save, "Sanbi", {"kind": "shore", "spot": "sanbi_docks"}, false)
+	await _shot("fight", "res://scenes/trip.tscn", func(s): s._stage._intro_left = 0.0, 40)
+	await _shot("calendar", "res://scenes/calendar.tscn")
+	await _shot("embassy", "res://scenes/embassy.tscn")
+	await _shot("journal", "res://scenes/journal.tscn")
+	get_tree().quit()
+
+
+func _shot(name: String, scene: String, setup := Callable(), frames := 20) -> void:
+	var s: Node = load(scene).instantiate()
+	get_tree().root.add_child(s)
+	get_tree().current_scene = s
+	for i in 10:
+		await get_tree().process_frame
+	if setup.is_valid():
+		setup.call(s)
+	for i in frames:
+		await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	get_tree().root.get_texture().get_image().save_png(_out.path_join(name + ".png"))
+	print("SCREEN ", name)
+	s.queue_free()
+	await get_tree().process_frame

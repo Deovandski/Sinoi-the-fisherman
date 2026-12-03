@@ -216,3 +216,19 @@ html[lang^="zh"] body, html[lang="ja"] body, html[lang="ko"] body { line-height:
 /* Loading screen (pixel-loader.css, #32): the site's night sea behind the sprite, the bubble in sand. */
 .pixel-loader { --loader-bg: var(--sea-deep); --loader-bubble: var(--sand); --loader-ink: #10202b; }
 .page-terminal .pixel-loader { --loader-bg: #000; }
+
+/* Screenshots (issue #158): a row you can swipe on phones, a grid on wide screens.
+   Each picture carries its own PRE-PRODUCTION banner (tools/site_screens.py). */
+.screens-title { margin-top: 32px; }
+.screens-note { color: var(--ink-soft); margin: 0 0 14px; max-width: 44rem; }
+.screens {
+  display: grid; gap: 14px; grid-auto-flow: column; grid-auto-columns: minmax(170px, 1fr);
+  overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; overscroll-behavior-x: contain;
+}
+.screens figure { margin: 0; scroll-snap-align: start; }
+.screens img {
+  display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--rule);
+  image-rendering: pixelated; background: #0d1b2a;
+}
+.screens figcaption { font-size: 14px; color: var(--ink-soft); margin-top: 6px; text-align: center; }
+@media (max-width: 640px) { .screens { grid-auto-columns: 62%; } }
