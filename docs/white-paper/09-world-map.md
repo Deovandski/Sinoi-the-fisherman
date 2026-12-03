@@ -60,7 +60,7 @@ The Vraki code stores routes, not positions, so each place's icon was found by e
 | Endlessboil | 2010, 918 | A boiling lake | |
 
 - **Lukewarm Lake** (Buhraies Lake), home of the Fihi, is the lake by Flatland (Deovandski, 2026-12-02; it isn't named on the map). Its spot keeps the id `flatland_lake`, shown as Lukewarm Lake.
-- Hifuna, Gandew and Sundeath have no water to fish; they stay on the map because the routes pass through them, and Hifuna is where the Hash variants come from (#48).
+- Hifuna, Gandew and Sundeath have no water to fish; they stay on the map because the routes pass through Gandew and Sundeath, and Hifuna is where the Hash variants come from (#48). Hifuna is off limits (Deovandski, 2026-12-03, #131: too dangerous for Sinoi): no trip goes there or through it.
 
 ## Save
 
