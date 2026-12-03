@@ -83,6 +83,7 @@ func is_open() -> bool:
 
 
 func _on_changed() -> void:
+	Sound.play("pack")
 	_refresh()
 	changed.emit()
 

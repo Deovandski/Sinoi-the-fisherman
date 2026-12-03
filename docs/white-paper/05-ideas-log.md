@@ -197,3 +197,8 @@ Status: **Kept** (in the design), **Cut** (rejected), **Testing** (prototype exi
 | 2026-12-02 | Money icons drawn from the series' ball art by a script, not shrunk straight | Claude (#73) | Done | Straight shrinking to 9 px made the four balls look alike *(inferred)* | [10 main loop](10-main-loop.md) |
 | 2026-12-02 | Amounts on buttons don't open the money panel (the button wins) | Claude (#73) | Testing | A tap on "Travel: 25" should travel *(inferred)* | [10 main loop](10-main-loop.md) |
 | 2026-12-02 | The fish test's intro card drops its pearl range | Claude (#73) | Done | The card is drawn text, with no room for ball pictures; the Journal shows payoffs *(inferred)* | [06 fish fights](06-fish-fights.md) |
+\n
+| 2026-12-02 | Generated placeholder sound effects and looping music; Debug › Sounds to hear them all | Deo (#74) | Done | Sound and a way to check it, like the art gallery | [10 main loop](10-main-loop.md) |
+| 2026-12-02 | Chiptune voices made by a script with fixed seeds | Claude (#74) | Done | Matches the pixel art; reruns give the same files; small OGG files for the web *(inferred)* | [10 main loop](10-main-loop.md) |
+| 2026-12-02 | A track per place in the loop (home, map, day, night, market) | Claude (#74) | Testing | The music tells the player where they are and whether it's night *(inferred)* | [10 main loop](10-main-loop.md) |
+| 2026-12-02 | Music and Sound switches in Debug for now | Claude (#74) | Testing | The home screen keeps just Play and Debug (Deo's layout); a settings screen can take them later *(inferred)* | [10 main loop](10-main-loop.md) |

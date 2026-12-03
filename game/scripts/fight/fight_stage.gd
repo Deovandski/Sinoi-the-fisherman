@@ -153,7 +153,7 @@ func show_banner(text: String) -> void:
 
 
 func play_sound(sound: String) -> void:
-	if not _sounds.has(sound):
+	if not _sounds.has(sound) or not Sound.sounds_on():
 		return
 	var player := _players[_next_player]
 	_next_player = (_next_player + 1) % _players.size()

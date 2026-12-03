@@ -55,6 +55,7 @@ func _ready() -> void:
 	_scene.stage = _stage
 	_scene.set_spot(str(_trip.get("spot", "")))
 	_scene.title = _water_name()
+	Sound.music("fishing_night" if _night else "fishing_day")
 	if _night:
 		# Until the night art exists (issue #48), the scene is tinted.
 		_scene.modulate = Color(0.5, 0.56, 0.86)
@@ -104,6 +105,7 @@ func _next_fish() -> void:
 		_fight.difficulty_bonus = Trip.night_difficulty()
 	# A bite: one bar gone, whatever happens next.
 	Trip.spend_energy(_save)
+	Sound.play("shock" if str(fish.id) == "fihi" else "bite")
 	SaveManager.save_local()
 	_refresh()
 	var left := int(_save.play.energy)
@@ -137,6 +139,7 @@ func _on_changed(amount: float) -> void:
 		FishFight.Result.ESCAPED:
 			_streak = 0
 			_stage.show_banner(tr("It got away"))
+			Sound.play("escape")
 			_stage.play_sound("miss")
 			_scene.escaped()
 			_fight = null
@@ -164,6 +167,8 @@ func _on_caught() -> void:
 	Journal.record(_save.journal, entry)
 	SaveManager.save_local()
 	_stage.play_sound("catch")
+	Sound.play("fanfare")
+	Sound.play("splash")
 	_stage.held = true
 	_scene.locked = true
 	_scene.caught(FishCatalog.art(_catch.fish, 16))
@@ -180,10 +185,12 @@ func _on_dialog(choice: int) -> void:
 	_scene.release()
 	_scene.locked = false
 	if choice == 0:
+		Sound.play("pack")
 		_bag.add_to_hand(_catch.fish, 0, _catch.duplicate())
 		_store_bag()
 		_pack.open(_bag)
 	else:
+		Sound.play("throw_back")
 		_stage.held = false
 		_after_fish()
 
@@ -220,6 +227,7 @@ func _trip_over() -> void:
 	if _over:
 		return
 	_over = true
+	Sound.play("energy_out")
 	_stage.held = true
 	_scene.locked = true
 	Trip.end(_save)

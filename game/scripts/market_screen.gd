@@ -22,6 +22,7 @@ func _ready() -> void:
 	_place = str(_save.get("location", Travel.start()))
 	_day = int(_save.play.get("day", 1))
 	_bag = Backpack.from_dict(_save.play.get("backpack", {}), Trip.backpack_size())
+	Sound.music("market")
 
 	var bg := ColorRect.new()
 	bg.color = Color("2a1d22")
@@ -175,6 +176,7 @@ func _refresh() -> void:
 
 func _on_sell() -> void:
 	var earned := Market.sell(_save, _bag, _chosen(), _place)
+	Sound.play("coins" if earned >= 20 else "coin")
 	_save.play.backpack = _bag.to_dict()
 	SaveManager.save_local()
 	for child in _note.get_children():
@@ -185,6 +187,7 @@ func _on_sell() -> void:
 
 
 func _on_sleep() -> void:
+	Sound.play("sleep")
 	Trip.sleep(_save)
 	SaveManager.save_local()
 	_to_map()

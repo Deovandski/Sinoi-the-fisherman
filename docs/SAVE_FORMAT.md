@@ -18,12 +18,12 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 - **Heading from alpha into beta:** prepare to **lock the save format for 1.0**: review every key, remove placeholders and write the final version of this page.
 - **From 1.0 on:** the format is locked; changes must be additive and always migrate (`_migrate()` comes back then, with tests from the 1.0 format on).
 
-## Version 13 (current)
+## Version 14 (current)
 
 ```json
 {
   "format": "sinoi-save",
-  "version": 13,
+  "version": 14,
   "game_version": "0.2",
   "created_at": "2026-11-08T13:00:00",
   "updated_at": "2026-11-08T13:05:12",
@@ -49,7 +49,9 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
   },
   "settings": {
     "timing_forgiveness": 0,
-    "left_handed": false
+    "left_handed": false,
+    "music": true,
+    "sounds": true
   },
   "playtest": {
     "fight_modes": {
@@ -97,6 +99,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | `journal.<id>.first_caught_at`, `.last_caught_at` | string | When the first and latest were caught. |
 | `settings.timing_forgiveness` | int | Accessibility timing window (0 = default). |
 | `settings.left_handed` | bool | Mirror the fight box. |
+| `settings.music`, `settings.sounds` | bool | Music and sound effects on or off (Debug › Settings; issue #74). |
 | `playtest.fight_modes` | object | Fight-box test results, keyed by mode id (`game/data/fight_modes.json`). Only modes that were played or rated appear. |
 | `….fight_modes.<id>.difficulty` | int | The mode's difficulty slider level, 0 (easy) to 10 (hard); 5 is the middle. |
 | `….fight_modes.<id>.levels` | object | Results per difficulty level, keyed by the level as a string (`"0"` to `"10"`). |
@@ -124,10 +127,11 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | 11 | Adds `location`, where Sinoi is on the world map (issue #47). Older saves start at Sanbi. |
 | 12 | Adds the `play` section with `intro_seen` (issue #57). |
 | 13 | A new game starts with 30 pearls; `play` gains `day`, `energy`, `trip` and `backpack` (fishing trips, issue #59). Catches from trips go in `catches` and `journal` with 0 pearls until they're sold; selling at a market (issue #60) fills in the catch's `pearls` and adds them to the journal's `pearls_total`. |
+| 14 | `settings` gains `music` and `sounds` (issue #74). |
 
 ## Import rules
 
-- Must parse as a JSON object, under 1 MB, with `format` = `sinoi-save` and a `version` from 1 to the current version (13).
+- Must parse as a JSON object, under 1 MB, with `format` = `sinoi-save` and a `version` from 1 to the current version (14).
 - Missing keys are filled with defaults. Values of the wrong type fall back to the default. Unknown keys are kept, so newer fields survive a round trip through an older build of the same version.
 - A rejected import leaves the current save untouched.
 

@@ -18,6 +18,7 @@ func _ready() -> void:
 	SaveManager.message.connect(_show_status)
 	_watch_for_web_update()
 	_refresh()
+	Sound.music("title")
 
 
 func _build() -> void:
@@ -176,6 +177,7 @@ func _show_status(text: String) -> void:
 
 ## Play: the webcomic intro the first time, then the Play map.
 func _on_play() -> void:
+	Sound.play("ui_tap")
 	var seen := bool(SaveManager.data.get("play", {}).get("intro_seen", false))
 	if not seen:
 		Trip.begin_game(SaveManager.data)
