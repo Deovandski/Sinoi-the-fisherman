@@ -86,6 +86,10 @@ jobs:
           ~/godot/godot --headless --path game res://tests/back_nav.tscn 2>&1 | tee /tmp/back.log
           ! grep -q "SCRIPT ERROR" /tmp/back.log
           grep -q "BACK OK" /tmp/back.log
+          # Going to the background saves and mutes (issue #119).
+          ~/godot/godot --headless --path game res://tests/lifecycle.tscn 2>&1 | tee /tmp/life.log
+          ! grep -q "SCRIPT ERROR" /tmp/life.log
+          grep -q "LIFECYCLE OK" /tmp/life.log
 
       - name: Shared site pieces match their one source; game strings match messages.pot
         run: |
@@ -109,6 +113,7 @@ jobs:
           done
           test -f site/manifest.webmanifest || { echo "::error::missing site/manifest.webmanifest"; exit 1; }
           grep -q "Sinoi: network first" site/play/index.service.worker.js || { echo "::error::service worker isn't network first"; exit 1; }
+          grep -q "globalThis.sinoiGodot=" site/play/index.js || { echo "::error::index.js doesn't expose window.sinoiGodot (background save and sound, #119)"; exit 1; }
           grep -q 'src="index.js?v=' site/play/index.html || { echo "::error::index.js isn't versioned"; exit 1; }
 
       - name: Fake-deploy check (new page and script on the first visit, offline still works)

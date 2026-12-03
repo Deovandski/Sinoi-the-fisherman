@@ -34,6 +34,11 @@ Run after every web export:
    index.js?v=<CACHE_VERSION>: a new name each export, so the browser's
    in-memory copy of the old script can't run with a new page. The title
    screen also reads that ?v= to tell whether a newer deploy is out (#107).
+6. Engine script: exposes Godot's file system and audio objects to the
+   page as window.sinoiGodot, so the game can, when the app goes to the
+   background, write its save to the browser's storage at once and suspend
+   the sound (issue #119; the browser stops Godot's frames in the
+   background, so Godot can't do either itself).
 The name and one-line description come from game/data/credits.json, the one
 source the game and the website share (CLAUDE.md, "One source").
 """
@@ -227,12 +232,28 @@ def patch_play_page(path: pathlib.Path) -> None:
     path.write_text(text, encoding="utf-8")
 
 
+ENGINE_HOOK_BEFORE = "var GodotOS={request_quit"
+ENGINE_HOOK = "globalThis.sinoiGodot={get fs(){return GodotFS},get audio(){return GodotAudio}};"
+
+
+def patch_engine(path: pathlib.Path) -> None:
+    text = path.read_text(encoding="utf-8")
+    if ENGINE_HOOK in text:
+        print("engine: already exposes window.sinoiGodot")
+        return
+    if text.count(ENGINE_HOOK_BEFORE) != 1:
+        sys.exit(f"engine: expected one '{ENGINE_HOOK_BEFORE}' in {path}; Godot's engine script changed, update this script")
+    path.write_text(text.replace(ENGINE_HOOK_BEFORE, ENGINE_HOOK + ENGINE_HOOK_BEFORE, 1), encoding="utf-8")
+    print("engine: exposes Godot's file system and audio as window.sinoiGodot (background save and sound)")
+
+
 def main(folder: str) -> None:
     base = pathlib.Path(folder)
     manifest = patch_manifest(base / "index.manifest.json")
     write_site_manifest(manifest, base)
     patch_service_worker(base / "index.service.worker.js")
     patch_play_page(base / "index.html")
+    patch_engine(base / "index.js")
 
 
 if __name__ == "__main__":
