@@ -1,0 +1,13 @@
+{
+	"_about": "White Roundies (issue #161; Deovandski, 2026-12-03: 'a special event on winters where a mammal that comes from the south will appear on the shore and Sinoi will be able to give it fish in exchange for trinkets'). From the series' World Lore (Beasts: White Roundies): gentle, very intelligent seal-like mammals from Whiteland in the far south that come up to the shores of Freeish, and sometimes as far as Sanbi, in winter to eat fish. They can't speak Vraki but understand actions; 'they might seem to exchange items randomly, but the better the meat, the higher chances they will try to payback the goodness.' Rub their belly and the hair on their neck rumbles like a purr. 'visits': each winter day, the chance one is on the shore at that place (the same all day). It eats up to 'gifts_per_visit' fish a day. A fish worth v pearls gets a trinket back with chance 'payback.base' + v x 'payback.per_pearl', up to 'payback.max'; which trinket is drawn by 'weight', times (1 + v x 'better_fish') so better fish bring rarer ones. 'pearls' is what a market pays for one (Forway takes its share while you owe it). The trinkets are things from the series' lore; the odds and prices are Claude's first guess.",
+	"visits": {"Freeish": 0.6, "Sanbi": 0.25},
+	"gifts_per_visit": 3,
+	"payback": {"base": 0.3, "per_pearl": 0.025, "max": 0.95},
+	"trinkets": [
+		{"id": "cocona_shell", "name": "Cocona shell", "about": "Drinks in the cities come in these; when you're done, you let it float away downstream.", "weight": 50, "better_fish": 0.0, "pearls": 3},
+		{"id": "steen_stick", "name": "Steen stick", "about": "Sanbi folk chew the stems to pass the time. This one is barely chewed.", "weight": 40, "better_fish": 0.0, "pearls": 4},
+		{"id": "winga_feather", "name": "Winga feather", "about": "From a Winga, the birds that carry Forway's mail.", "weight": 20, "better_fish": 0.05, "pearls": 12},
+		{"id": "roundie_hair", "name": "White Roundie hair strand", "about": "From its own neck. Nari Gel is made with these.", "weight": 8, "better_fish": 0.1, "pearls": 40},
+		{"id": "old_sigil", "name": "Old sigil", "about": "Its logograms say it was made before 987 A.G. Some people collect these.", "weight": 3, "better_fish": 0.15, "pearls": 90}
+	]
+}

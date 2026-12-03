@@ -89,6 +89,15 @@ func _build() -> void:
 	if days > 0:
 		sense_text += " " + tr_n("Weather: %d day ahead.", "Weather: %d days ahead.", days) % days
 	_skill("sense", tr("Fish sense"), sense_text)
+	# Trinkets from the White Roundies (issue #161).
+	var mine := Roundies.owned(_save)
+	if not mine.is_empty():
+		_box.add_child(_label(tr("Trinkets"), 9, Color("f3e3b3")))
+		_box.add_child(_label(tr("Gifts from the White Roundies. Any market buys them."), 7, Color("9fc3d6")))
+		for t in Roundies.trinkets():
+			var n := int(mine.get(str(t.id), 0))
+			if n > 0:
+				_box.add_child(_label(tr("%s ×%d: %s") % [tr(str(t.name)), n, tr(str(t.about))], 7, Color("d7e6ec")))
 
 
 func _skill(key: String, name: String, effect: String) -> void:

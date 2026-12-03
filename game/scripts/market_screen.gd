@@ -155,7 +155,32 @@ func _build_rows() -> void:
 		var empty := UiParts.small_label(Color("c0cbdc"))
 		empty.text = tr("Nothing to sell: the backpack is empty.")
 		_list.add_child(empty)
+	# Trinkets from the White Roundies (issue #161): one at a time.
+	var mine := Roundies.owned(_save)
+	if not mine.is_empty():
+		var head := UiParts.small_label(Color("f3e3b3"))
+		head.text = tr("Trinkets")
+		_list.add_child(head)
+		for t in Roundies.trinkets():
+			var n := int(mine.get(str(t.id), 0))
+			if n <= 0:
+				continue
+			var b := Money.button(tr("Sell 1 %s (%d left): %s") % [tr(str(t.name)), n, "%s"], [int(t.get("pearls", 0))], _sell_trinket.bind(str(t.id)), 7)
+			_list.add_child(b)
 	_refresh()
+
+
+func _sell_trinket(id: String) -> void:
+	var kept := Roundies.sell(_save, id)
+	if kept < 0:
+		return
+	Sound.play("coin")
+	SaveManager.save_local()
+	for child in _note.get_children():
+		_note.remove_child(child)
+		child.queue_free()
+	_note.add_child(Money.text(tr("Sold for %s."), [kept], 8, Color("ffd166")))
+	_build_rows()
 
 
 func _chosen() -> Array:

@@ -196,6 +196,9 @@ def sfx_all():
     snore = mix(noise(0.6, 11, 0.93) * env(int(RATE * 0.6), 0.25, 0.1, 0.8, 0.25) * (0.6 + 0.4 * square(38, 0.6, 0.5)),
                 at(noise(0.5, 12, 0.85) * env(int(RATE * 0.5), 0.15, 0.1, 0.5, 0.25) * 0.5, 0.75, 1.3))
     s["snore"] = snore
+    # A White Roundie's purr (issue #161): a low rumble from the hair on its neck.
+    n = int(RATE * 1.1)
+    s["rumble"] = (noise(1.1, 21, 0.96) * (0.55 + 0.45 * square(24, 1.1, 0.5)) + 0.35 * sine(55, 1.1)) * env(n, 0.15, 0.2, 0.8, 0.35) * 0.9
     s["yawn"] = triangle(sweep(220, 330, 0.7, 0.5) * (1 + 0.01 * np.sin(np.arange(int(RATE * 0.7)) / RATE * 30)), 0.7) * env(int(RATE * 0.7), 0.1, 0.2, 0.7, 0.3) * 0.7
     return s
 

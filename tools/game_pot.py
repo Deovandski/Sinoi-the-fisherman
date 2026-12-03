@@ -100,6 +100,9 @@ def collect() -> dict:
         add(po_escape(cal["era"]), None, "#. data/calendar.json: era (After Ganyrami)")
     for k, n in data("weather.json").get("names", {}).items():
         add(po_escape(n), None, f"#. data/weather.json: weather {k}")
+    for t in data("roundies.json").get("trinkets", []):
+        for key in ("name", "about"):
+            add(po_escape(t[key]), None, f"#. data/roundies.json: {t['id']}.{key}")
     for a in data("achievements.json").get("achievements", []):
         for key in ("name", "about"):
             add(po_escape(a[key]), None, f"#. data/achievements.json: {a['id']}.{key}")
