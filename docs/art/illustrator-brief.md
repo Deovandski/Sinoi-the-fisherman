@@ -97,6 +97,7 @@ About 60 to 80 sprites and 15 animations. Priority 1 is the smallest set that ma
 | 2 | Rod upgrades | 3 more rods | layer |
 | 2 | Bait and tackle icons | 15 or more (see white paper ch. 02) | 16 x 16 |
 | 2 | UI kit: panel, buttons, bag slots, coins (Pearl, Amethyst, Aquamarine, Sapphire balls) | about 12 pieces | 9-slice, 16 x 16 |
+| 2 | Loan shark (unnamed, drawn after Maicon from the series: `Legacy/Behind The Scenes/Illustrations/Characters/Maicon Crossroads Black-Dove.png`): idle, flipping a pearl | 1 animation (`idle`) | 48 x 48 frames, feet at the bottom centre, facing left; shown at 2x on his screen. Mock in `game/assets/placeholder/characters/loan_shark` |
 | 2 | Market / shop screen with shopkeeper portrait | 1 screen + 1 portrait | 180 x 400, 64 x 64 |
 | 3 | Winga messenger bird flying in with a notice | 1 animation + portrait | 32 x 32, 64 x 64 |
 | 3 | World map (22 places, the routes between them) | 1 | 720 x 360 or larger |

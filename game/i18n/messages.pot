@@ -111,7 +111,7 @@ msgstr ""
 
 #: scripts/backpack/pack_overlay.gd:65
 #: scripts/backpack_test.gd:63
-#: scripts/trip_screen.gd:220
+#: scripts/trip_screen.gd:224
 msgid "Throw back"
 msgstr ""
 
@@ -260,6 +260,7 @@ msgstr ""
 
 #: scripts/embassy_screen.gd:33
 #: scripts/market_screen.gd:41
+#: scripts/shark_screen.gd:41
 #: scripts/sinoi_screen.gd:26
 #: scripts/trip_screen.gd:71
 msgid "< Map"
@@ -289,11 +290,13 @@ msgid "It grows %d%% a day. 70%% of everything you sell or hand in goes to Forwa
 msgstr ""
 
 #: scripts/embassy_screen.gd:75
+#: scripts/shark_screen.gd:106
 #, c-format
 msgid "Pay it all: %s"
 msgstr ""
 
 #: scripts/embassy_screen.gd:77
+#: scripts/shark_screen.gd:108
 #, c-format
 msgid "Pay what you have: %s"
 msgstr ""
@@ -304,6 +307,7 @@ msgid "One loan at a time, %d%% a day. Until it's paid, 70%% of everything you s
 msgstr ""
 
 #: scripts/embassy_screen.gd:83
+#: scripts/shark_screen.gd:115
 #, c-format
 msgid "Borrow %s"
 msgstr ""
@@ -524,7 +528,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: scripts/fish_test.gd:110
-#: scripts/trip_screen.gd:168
+#: scripts/trip_screen.gd:172
 #, c-format
 msgid "Section %d/%d: %s"
 msgstr ""
@@ -535,7 +539,7 @@ msgid "\nStrong finish! Head start +%d%%"
 msgstr ""
 
 #: scripts/fish_test.gd:128
-#: scripts/trip_screen.gd:218
+#: scripts/trip_screen.gd:222
 #, c-format
 msgid "Caught %s!"
 msgstr ""
@@ -565,22 +569,22 @@ msgstr ""
 msgid "Won %d Lost %d Streak %d Lv %.1f"
 msgstr ""
 
-#: scripts/game_over.gd:24
+#: scripts/game_over.gd:25
 msgid "Game over"
 msgstr ""
 
-#: scripts/game_over.gd:25
-msgid "The loan came due and Sinoi couldn't pay. The loan sharks came for him."
+#: scripts/game_over.gd:26
+msgid "Without Itanema, Sinoi had nothing left. Grief took the last of his strength."
 msgstr ""
 
-#: scripts/game_over.gd:26
+#: scripts/game_over.gd:27
 #, c-format
 msgid "He fished for %d day."
 msgid_plural "He fished for %d days."
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/game_over.gd:28
+#: scripts/game_over.gd:29
 msgid "Start again from zero"
 msgstr ""
 
@@ -606,6 +610,23 @@ msgstr ""
 
 #: scripts/intro.gd:133
 msgid "Time to fish."
+msgstr ""
+
+#: scripts/itanema.gd:23
+msgid "Itanema"
+msgstr ""
+
+#: scripts/itanema.gd:24
+msgid "The loan sharks stopped waiting. They went for Sinoi's daughter, Itanema, and she is dead."
+msgstr ""
+
+#: scripts/itanema.gd:25
+#, c-format
+msgid "It crushes him. Grief takes %d energy bars from him every day now, until there are none left."
+msgstr ""
+
+#: scripts/itanema.gd:27
+msgid "Go on"
 msgstr ""
 
 #: scripts/journal_screen.gd:68
@@ -730,8 +751,8 @@ msgid "Sell: %s"
 msgstr ""
 
 #: scripts/market_screen.gd:94
-#: scripts/play_map.gd:265
-#: scripts/trip_screen.gd:280
+#: scripts/play_map.gd:282
+#: scripts/trip_screen.gd:284
 msgid "Sleep"
 msgstr ""
 
@@ -764,76 +785,99 @@ msgstr ""
 msgid "Sold for %s."
 msgstr ""
 
-#: scripts/play_map.gd:48
+#: scripts/play_map.gd:49
 msgid "< Home"
 msgstr ""
 
-#: scripts/play_map.gd:55
+#: scripts/play_map.gd:56
 #, c-format
 msgid "Lv %d"
 msgstr ""
 
-#: scripts/play_map.gd:133
+#: scripts/play_map.gd:137
 msgid "Its market buys Hash fish, and pays extra."
 msgstr ""
 
-#: scripts/play_map.gd:146
+#: scripts/play_map.gd:150
 #, c-format
 msgid "Market: sell %d fish"
 msgid_plural "Market: sell %d fish"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/play_map.gd:154
+#: scripts/play_map.gd:158
 msgid "Nothing to fish here yet."
 msgstr ""
 
-#: scripts/play_map.gd:155
+#: scripts/play_map.gd:159
 #: scripts/world_map.gd:129
 #, c-format
 msgid "Water: %s"
 msgstr ""
 
-#: scripts/play_map.gd:158
+#: scripts/play_map.gd:162
 #, c-format
 msgid "Energy %d/%d. Go fishing nearby:"
 msgstr ""
 
-#: scripts/play_map.gd:167
-#: scripts/play_map.gd:189
-#: scripts/trip_screen.gd:126
+#: scripts/play_map.gd:171
+#: scripts/play_map.gd:193
+#: scripts/trip_screen.gd:130
 msgid "Day"
 msgstr ""
 
-#: scripts/play_map.gd:169
-#: scripts/play_map.gd:189
-#: scripts/trip_screen.gd:126
+#: scripts/play_map.gd:173
+#: scripts/play_map.gd:193
+#: scripts/trip_screen.gd:130
 msgid "Night"
 msgstr ""
 
-#: scripts/play_map.gd:172
+#: scripts/play_map.gd:176
 #, c-format
 msgid "Go fishing: %s"
 msgstr ""
 
-#: scripts/play_map.gd:182
+#: scripts/play_map.gd:186
 msgid "Fish sense:"
 msgstr ""
 
-#: scripts/play_map.gd:205
+#: scripts/play_map.gd:209
 #, c-format
 msgid "Owe Forway %s"
 msgstr ""
 
-#: scripts/play_map.gd:208
+#: scripts/play_map.gd:214
+#, c-format
+msgid "Owe this region's shark %s"
+msgstr ""
+
+#: scripts/play_map.gd:215
+#, c-format
+msgid "Due in %d day."
+msgid_plural "Due in %d days."
+msgstr[0] ""
+msgstr[1] ""
+
+#: scripts/play_map.gd:215
+#, c-format
+msgid "%d day late."
+msgid_plural "%d days late."
+msgstr[0] ""
+msgstr[1] ""
+
+#: scripts/play_map.gd:218
 msgid "Forway embassy: loans, bounties"
 msgstr ""
 
-#: scripts/play_map.gd:218
+#: scripts/play_map.gd:225
+msgid "Loan shark: loans, Nari Gel"
+msgstr ""
+
+#: scripts/play_map.gd:235
 msgid "No way there from here."
 msgstr ""
 
-#: scripts/play_map.gd:223
+#: scripts/play_map.gd:240
 #: scripts/world_map.gd:117
 #, c-format
 msgid "%d circle"
@@ -841,44 +885,101 @@ msgid_plural "%d circles"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/play_map.gd:227
+#: scripts/play_map.gd:244
 #: scripts/world_map.gd:136
 #, c-format
 msgid "Fishing: %s"
 msgstr ""
 
-#: scripts/play_map.gd:227
+#: scripts/play_map.gd:244
 msgid "Nothing to fish there yet."
 msgstr ""
 
-#: scripts/play_map.gd:232
+#: scripts/play_map.gd:249
 #: scripts/world_map.gd:122
 #, c-format
 msgid "Travel: %s"
 msgstr ""
 
-#: scripts/play_map.gd:234
+#: scripts/play_map.gd:251
 #: scripts/world_map.gd:124
 #, c-format
 msgid "Need %s (you have %s)"
 msgstr ""
 
-#: scripts/play_map.gd:263
+#: scripts/play_map.gd:280
 msgid "Sinoi is out of energy. Sleep first."
 msgstr ""
 
-#: scripts/play_map.gd:277
+#: scripts/play_map.gd:294
 #, c-format
 msgid "A trip costs %s; you have %s."
 msgstr ""
 
-#: scripts/play_map.gd:279
+#: scripts/play_map.gd:296
 msgid "Short on pearls? The Forway embassy lends."
 msgstr ""
 
-#: scripts/play_map.gd:301
+#: scripts/play_map.gd:318
 #, c-format
 msgid "Day %d · %s"
+msgstr ""
+
+#: scripts/shark_screen.gd:43
+msgid "Loan shark"
+msgstr ""
+
+#: scripts/shark_screen.gd:91
+msgid "He doesn't look at Sinoi. There's nothing left to say."
+msgstr ""
+
+#: scripts/shark_screen.gd:96
+#, c-format
+msgid "You owe him %s"
+msgstr ""
+
+#: scripts/shark_screen.gd:101
+#, c-format
+msgid "Grows %d%% a day. All of it is due in %d day."
+msgid_plural "Grows %d%% a day. All of it is due in %d days."
+msgstr[0] ""
+msgstr[1] ""
+
+#: scripts/shark_screen.gd:103
+#, c-format
+msgid "Grows %d%% a day. It's %d day late."
+msgid_plural "Grows %d%% a day. It's %d days late."
+msgstr[0] ""
+msgstr[1] ""
+
+#: scripts/shark_screen.gd:110
+msgid "\"Need pearls? No questions, no shares, no paperwork.\""
+msgstr ""
+
+#: scripts/shark_screen.gd:111
+#, c-format
+msgid "One loan in this region, %d%% a day. Nothing is taken from your sales: pay it all back here within %d days."
+msgstr ""
+
+#: scripts/shark_screen.gd:122
+msgid "Nari Gel"
+msgstr ""
+
+#: scripts/shark_screen.gd:123
+#, c-format
+msgid "Fakes Sinoi's looks for %d night: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
+msgid_plural "Fakes Sinoi's looks for %d nights: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
+msgstr[0] ""
+msgstr[1] ""
+
+#: scripts/shark_screen.gd:124
+#, c-format
+msgid "Buy Nari Gel: %s"
+msgstr ""
+
+#: scripts/shark_screen.gd:129
+#, c-format
+msgid "Other regions' sharks are owed %s."
 msgstr ""
 
 #: scripts/sinoi_screen.gd:28
@@ -933,19 +1034,19 @@ msgstr ""
 msgid "Fish sense"
 msgstr ""
 
-#: scripts/skills.gd:132
+#: scripts/skills.gd:134
 msgid "day and night"
 msgstr ""
 
-#: scripts/skills.gd:132
+#: scripts/skills.gd:134
 msgid "by day"
 msgstr ""
 
-#: scripts/skills.gd:132
+#: scripts/skills.gd:134
 msgid "at night"
 msgstr ""
 
-#: scripts/skills.gd:139
+#: scripts/skills.gd:141
 #, c-format
 msgid "only at %s"
 msgstr ""
@@ -1013,7 +1114,7 @@ msgid "Caught!"
 msgstr ""
 
 #: scripts/touch_test.gd:132
-#: scripts/trip_screen.gd:175
+#: scripts/trip_screen.gd:179
 msgid "It got away"
 msgstr ""
 
@@ -1022,59 +1123,99 @@ msgstr ""
 msgid "Caught %d  Lost %d"
 msgstr ""
 
-#: scripts/trip_screen.gd:127
+#: scripts/trip_screen.gd:131
 #, c-format
 msgid "Bag %d/%d"
 msgstr ""
 
-#: scripts/trip_screen.gd:147
+#: scripts/trip_screen.gd:151
 msgid "Something's biting!"
 msgstr ""
 
-#: scripts/trip_screen.gd:149
+#: scripts/trip_screen.gd:153
 #, c-format
 msgid "%d energy bar left"
 msgid_plural "%d energy bars left"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/trip_screen.gd:214
+#: scripts/trip_screen.gd:218
 #, c-format
 msgid "+%d XP. Level up! Level %d"
 msgstr ""
 
-#: scripts/trip_screen.gd:217
+#: scripts/trip_screen.gd:221
 #, c-format
 msgid "+%d XP"
 msgstr ""
 
-#: scripts/trip_screen.gd:219
+#: scripts/trip_screen.gd:223
 #, c-format
 msgid "Worth about %s"
 msgstr ""
 
-#: scripts/trip_screen.gd:220
+#: scripts/trip_screen.gd:224
 msgid "Keep"
 msgstr ""
 
-#: scripts/trip_screen.gd:277
+#: scripts/trip_screen.gd:281
 msgid "Out of energy"
 msgstr ""
 
-#: scripts/trip_screen.gd:278
+#: scripts/trip_screen.gd:282
 #, c-format
 msgid "%d fish caught this trip"
 msgid_plural "%d fish caught this trip"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/trip_screen.gd:279
+#: scripts/trip_screen.gd:283
 #, c-format
 msgid "Backpack: %d/%d cells"
 msgstr ""
 
-#: scripts/trip_screen.gd:280
+#: scripts/trip_screen.gd:284
 msgid "To the market"
+msgstr ""
+
+#: scripts/ui/danger_bar.gd:57
+#, c-format
+msgid "Loan sharks: danger %s."
+msgstr ""
+
+#: scripts/ui/danger_bar.gd:62
+#, c-format
+msgid "Nothing yet: the first loan is due in %d day."
+msgid_plural "Nothing yet: the first loan is due in %d days."
+msgstr[0] ""
+msgstr[1] ""
+
+#: scripts/ui/danger_bar.gd:64
+#, c-format
+msgid "Tonight's chance they go for Itanema: %d%%."
+msgstr ""
+
+#: scripts/ui/danger_bar.gd:67
+#, c-format
+msgid "Nari Gel hides him %d more night."
+msgid_plural "Nari Gel hides him %d more nights."
+msgstr[0] ""
+msgstr[1] ""
+
+#: scripts/ui/danger_bar.gd:76
+msgid "low"
+msgstr ""
+
+#: scripts/ui/danger_bar.gd:78
+msgid "medium"
+msgstr ""
+
+#: scripts/ui/danger_bar.gd:80
+msgid "high"
+msgstr ""
+
+#: scripts/ui/danger_bar.gd:81
+msgid "none yet"
 msgstr ""
 
 #: scripts/ui/difficulty_slider.gd:51

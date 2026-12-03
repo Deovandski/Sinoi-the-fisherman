@@ -13,6 +13,7 @@ const POPUP_W := 136.0
 
 var _map: MapView
 var _status: HBoxContainer
+var _danger: DangerBar
 var _popup: PanelContainer
 var _box: VBoxContainer
 var _selected := ""
@@ -68,6 +69,9 @@ func _ready() -> void:
 	_box = VBoxContainer.new()
 	_box.add_theme_constant_override("separation", 2)
 	_popup.add_child(_box)
+
+	_danger = DangerBar.new()
+	add_child(_danger)
 
 	Sound.music("map")
 	_map.here = str(SaveManager.data.get("location", Travel.start()))
@@ -203,12 +207,25 @@ func _build_loan() -> void:
 	var owed := Loans.forway_owed(SaveManager.data)
 	if owed > 0:
 		_box.add_child(Money.text(tr("Owe Forway %s"), [owed], 7, Color("8fd3ff")))
+	var region := Market.region(_selected)
+	var shark := Loans.shark_owed(SaveManager.data, region) if region != "" else 0
+	if shark > 0:
+		var left := Loans.days_left(SaveManager.data, region)
+		_box.add_child(Money.text(tr("Owe this region's shark %s"), [shark], 7, Color("e43b44")))
+		_box.add_child(_small(tr_n("Due in %d day.", "Due in %d days.", left) % left if left >= 0 else tr_n("%d day late.", "%d days late.", -left) % -left))
 	if _selected == _map.here and Loans.has_embassy(_selected):
 		var b := Button.new()
 		b.text = tr("Forway embassy: loans, bounties")
 		b.add_theme_font_size_override("font_size", 8)
 		b.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/embassy.tscn"))
 		_box.add_child(b)
+	# The loan shark (issue #85): one in every region with a market.
+	if _selected == _map.here and Loans.has_shark(_selected):
+		var s := Button.new()
+		s.text = tr("Loan shark: loans, Nari Gel")
+		s.add_theme_font_size_override("font_size", 8)
+		s.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/shark.tscn"))
+		_box.add_child(s)
 
 
 ## Another place: the way there, its fare, and what's there.
@@ -267,7 +284,7 @@ func _on_fishing_chosen(place: String, fishing: Dictionary, is_night: bool) -> v
 			var slept := Trip.sleep(SaveManager.data)
 			SaveManager.save_local()
 			Sound.play("sleep")
-			if slept == "sharks":
+			if slept != "":
 				get_tree().change_scene_to_file(Trip.scene_after_sleep(slept))
 				return
 			_refresh_status()
@@ -299,6 +316,7 @@ func _refresh_status() -> void:
 		_status.remove_child(child)
 		child.queue_free()
 	_status.add_child(Money.text(tr("Day %d · %s") % [int(play.get("day", 1)), "%s"], [int(SaveManager.data.get("pearls", 0))], 7, Color("d7e6ec")))
+	_danger.refresh(SaveManager.data)
 
 
 

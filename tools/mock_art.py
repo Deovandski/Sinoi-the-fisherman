@@ -395,6 +395,81 @@ def build_sinoi():
     return body_tags, rod_tags, tips, holds
 
 
+# --- The loan shark ------------------------------------------------------------------------
+# Issue #85: drawn after Maicon from the series (the character art in
+# Deovandski/HusbandOutWorld, Legacy/Behind The Scenes/Illustrations/
+# Characters/Maicon Crossroads Black-Dove.png), but never named in the game.
+# Short and stout: long grey hair, a wide grin, a long tan vest with a purple
+# wavy trim, dark sleeves with purple cuffs, a wide belt of blue and gold
+# jewels, dark boots; one hand on his hip. A 48 x 48 frame like Sinoi's, feet at the
+# bottom centre, facing left (towards Sinoi). He flips a pearl while he waits.
+
+def draw_loan_shark(coin_y, grin=1, lean=0):
+    img = new(48, 48)
+    ox = lean
+    cx = 24 + ox
+    # Boots and legs.
+    for x0 in (cx - 4, cx + 1):
+        rect(img, x0, 36, x0 + 2, 43, "navy_dk")
+        rect(img, x0 - 1, 44, x0 + 3, 46, "ink")
+    # Long vest down to the knees, open at the front over a dark shirt.
+    rect(img, cx - 6, 22, cx + 5, 38, "tan")
+    rect(img, cx - 1, 22, cx, 37, "plum_dk")
+    rect(img, cx - 1, 22, cx, 25, "skin")         # the open neck
+    for y in range(22, 39):                      # the wavy purple trim
+        w = (y // 2) % 2
+        put(img, cx - 6 + w, y, "purple")
+        put(img, cx + 5 - w, y, "purple")
+        put(img, cx - 2, y, "purple")
+        put(img, cx + 1, y, "purple")
+    for x in range(cx - 6, cx + 6):              # the hem
+        put(img, x, 38 + (x % 2), "purple")
+    # The wide belt: blue jewels set in gold.
+    rect(img, cx - 6, 29, cx + 5, 31, "gold")
+    for x in range(cx - 5, cx + 5, 3):
+        rect(img, x, 30, x + 1, 30, "blue")
+    put(img, cx - 2, 30, "cyan")
+    # Arms in dark sleeves with purple cuffs: the back one on his hip, the
+    # front one up, flipping a pearl.
+    for d in (0, 1):
+        line(img, cx + 5, 23 + d, cx + 7, 27 + d, "grey_dk")
+    rect(img, cx + 6, 27, cx + 8, 28, "purple")
+    rect(img, cx + 6, 29, cx + 7, 30, "skin")
+    for d in (0, 1):
+        line(img, cx - 6, 23 + d, cx - 8, 26 + d, "grey_dk")
+    rect(img, cx - 9, 26, cx - 8, 27, "purple")
+    rect(img, cx - 10, 25, cx - 9, 26, "skin")
+    disc(img, cx - 10, coin_y, 1, "white")
+    put(img, cx - 10, coin_y, "grey_lt")
+    # Head: long grey hair to the shoulders, a wide grin.
+    hx, hy = cx - 4, 13
+    rect(img, hx - 1, hy - 1, hx + 7, hy + 9, "grey_lt")     # the hair behind
+    rect(img, hx + 6, hy + 6, hx + 8, hy + 12, "grey_lt")    # down his back
+    rect(img, hx, hy + 1, hx + 5, hy + 8, "skin_lt")         # the face
+    rect(img, hx, hy + 7, hx + 5, hy + 8, "skin")            # jaw shade
+    rect(img, hx - 1, hy - 1, hx + 6, hy, "grey_lt")         # fringe
+    put(img, hx, hy + 1, "grey_lt")
+    put(img, hx + 1, hy + 3, "ink")                          # eyes, narrowed
+    put(img, hx + 4, hy + 3, "ink")
+    put(img, hx + 1, hy + 2, "grey")
+    put(img, hx + 4, hy + 2, "grey")
+    if grin:                                                 # the grin
+        rect(img, hx + 1, hy + 6, hx + 4, hy + 6, "white")
+        put(img, hx, hy + 5, "wood_dk")
+        put(img, hx + 5, hy + 5, "wood_dk")
+    else:
+        rect(img, hx + 1, hy + 6, hx + 4, hy + 6, "wood_dk")
+    rect(img, hx + 2, hy + 9, hx + 3, hy + 9, "skin")        # neck
+    outline(img, "ink")
+    return img
+
+
+def build_loan_shark():
+    idle = [draw_loan_shark(y, grin=g) for y, g in [(25, 1), (21, 1), (19, 1), (22, 1), (25, 0), (25, 1)]]
+    ms = [140, 110, 110, 110, 400, 500]
+    write_sheet(os.path.join(OUT, "characters", "loan_shark.png"), [("idle", idle, ms)])
+
+
 # --- Bobber and splash ----------------------------------------------------------------------
 
 def build_bobber():
@@ -1361,6 +1436,7 @@ def _frame(body_tags, rod_tags, i):
 
 def main():
     body_tags, rod_tags, tips, holds = build_sinoi()
+    build_loan_shark()
     build_bobber()
     fish = build_fish()
     boats = build_boats()

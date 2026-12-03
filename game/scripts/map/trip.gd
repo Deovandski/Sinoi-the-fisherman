@@ -56,7 +56,7 @@ static func new_play() -> Dictionary:
 	return {"intro_seen": false, "day": 1, "energy": max_energy(), "trip": {}, "backpack": {}, "loans": Loans.new_loans(), "game_over": false, "progress": Skills.new_progress()}
 
 
-## Starting again from zero after the loan sharks: the purse, the day, the
+## Starting again from zero after the game is over: the purse, the day, the
 ## backpack, the catches and the journal all go (settings and the test
 ## screens' results stay). The intro plays again.
 static func start_over(save: Dictionary) -> void:
@@ -65,9 +65,15 @@ static func start_over(save: Dictionary) -> void:
 	begin_game(save)
 
 
-## Where to go after sleeping: the game over screen if the sharks came.
+## Where to go after sleeping: the news if the sharks killed Itanema in the
+## night, the game over screen once grief has taken all of Sinoi's energy.
 static func scene_after_sleep(result: String) -> String:
-	return "res://scenes/game_over.tscn" if result == "sharks" else "res://scenes/play_map.tscn"
+	match result:
+		"itanema":
+			return "res://scenes/itanema.tscn"
+		"grief":
+			return "res://scenes/game_over.tscn"
+	return "res://scenes/play_map.tscn"
 
 
 ## Play starts a new game (the first Play, before the intro): the purse is
@@ -141,14 +147,14 @@ static func end(save: Dictionary) -> void:
 ## normally, or what happened in the night (Loans.overnight).
 static func sleep(save: Dictionary) -> String:
 	var play: Dictionary = save.play
-	play.energy = Skills.max_energy(save)
 	play.day = int(play.get("day", 1)) + 1
 	play.trip = {}
-	# Loans grow overnight (and the sharks may come: issue #85).
+	# Loans grow overnight, and the sharks may come (issue #85).
 	var outcome := Loans.overnight(save)
-	if outcome != "":
-		return outcome
-	return ""
+	play.energy = Skills.max_energy(save)
+	if outcome == "grief":
+		play.game_over = true
+	return outcome
 
 
 ## What a catch is worth (before the market's price, issue #60): its rolled
