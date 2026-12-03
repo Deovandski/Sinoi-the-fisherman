@@ -37,6 +37,7 @@ msgstr ""
 
 #: scripts/assets_screen.gd:36
 #: scripts/debug_menu.gd:25
+#: scripts/journal_screen.gd:27
 #: scripts/sounds_screen.gd:30
 #: scripts/ui/ui_parts.gd:52
 #: scripts/world_map.gd:35
@@ -68,49 +69,68 @@ msgid_plural "%d frames"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/autoload/save_manager.gd:83
+#: scripts/autoload/save_manager.gd:85
 msgid "That file is too big to be a save."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:86
-#: scripts/autoload/save_manager.gd:89
+#: scripts/autoload/save_manager.gd:88
+#: scripts/autoload/save_manager.gd:91
 msgid "That file isn't valid save data (not JSON)."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:91
+#: scripts/autoload/save_manager.gd:93
 msgid "That JSON isn't a Sinoi the Fisherman save."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:94
+#: scripts/autoload/save_manager.gd:96
 msgid "That save has no version number."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:96
+#: scripts/autoload/save_manager.gd:98
 msgid "That save comes from a newer version of the game. Update the game first."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:180
+#: scripts/autoload/save_manager.gd:106
+msgid "Save loaded."
+msgstr ""
+
+#: scripts/autoload/save_manager.gd:190
 #, c-format
 msgid "Save downloaded as %s."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:191
+#: scripts/autoload/save_manager.gd:192
+#: scripts/debug_menu.gd:57
+msgid "Export save"
+msgstr ""
+
+#: scripts/autoload/save_manager.gd:194
+#: scripts/autoload/save_manager.gd:228
+msgid "JSON save"
+msgstr ""
+
+#: scripts/autoload/save_manager.gd:201
 msgid "Export cancelled."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:199
+#: scripts/autoload/save_manager.gd:209
 msgid "Save exported."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:204
+#: scripts/autoload/save_manager.gd:214
 msgid "Save copied to the clipboard. Paste it into a .json file to keep it."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:225
+#: scripts/autoload/save_manager.gd:226
+#: scripts/debug_menu.gd:58
+msgid "Import save"
+msgstr ""
+
+#: scripts/autoload/save_manager.gd:235
 msgid "Import cancelled."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:229
+#: scripts/autoload/save_manager.gd:239
 msgid "Couldn't open that file. Try copying the save text and using Paste save."
 msgstr ""
 
@@ -244,14 +264,6 @@ msgstr ""
 msgid "Save"
 msgstr ""
 
-#: scripts/debug_menu.gd:57
-msgid "Export save"
-msgstr ""
-
-#: scripts/debug_menu.gd:58
-msgid "Import save"
-msgstr ""
-
 #: scripts/debug_menu.gd:60
 msgid "Reset save"
 msgstr ""
@@ -286,61 +298,61 @@ msgstr ""
 msgid "Forway loan"
 msgstr ""
 
-#: scripts/embassy_screen.gd:94
+#: scripts/embassy_screen.gd:95
 #, c-format
 msgid "You owe Forway %s"
 msgstr ""
 
-#: scripts/embassy_screen.gd:97
+#: scripts/embassy_screen.gd:98
 #, c-format
-msgid "It grows %d%% a day. 70%% of everything you sell or hand in goes to Forway until it's paid."
+msgid "It grows %d%% a day. %d%% of everything you sell or hand in goes to Forway until it's paid."
 msgstr ""
 
-#: scripts/embassy_screen.gd:100
+#: scripts/embassy_screen.gd:101
 #: scripts/shark_screen.gd:111
 #, c-format
 msgid "Pay it all: %s"
 msgstr ""
 
-#: scripts/embassy_screen.gd:102
+#: scripts/embassy_screen.gd:103
 #: scripts/shark_screen.gd:113
 #, c-format
 msgid "Pay what you have: %s"
 msgstr ""
 
-#: scripts/embassy_screen.gd:104
+#: scripts/embassy_screen.gd:105
 #, c-format
-msgid "One loan at a time, %d%% a day. Until it's paid, 70%% of everything you sell or hand in goes to Forway."
+msgid "One loan at a time, %d%% a day. Until it's paid, %d%% of everything you sell or hand in goes to Forway."
 msgstr ""
 
-#: scripts/embassy_screen.gd:108
+#: scripts/embassy_screen.gd:109
 #: scripts/shark_screen.gd:120
 #, c-format
 msgid "Borrow %s"
 msgstr ""
 
-#: scripts/embassy_screen.gd:114
+#: scripts/embassy_screen.gd:115
 msgid "Today's Hash bounties"
 msgstr ""
 
-#: scripts/embassy_screen.gd:139
+#: scripts/embassy_screen.gd:140
 #, c-format
 msgid "Reward: %s"
 msgstr ""
 
-#: scripts/embassy_screen.gd:144
+#: scripts/embassy_screen.gd:145
 msgid "Paid"
 msgstr ""
 
-#: scripts/embassy_screen.gd:146
+#: scripts/embassy_screen.gd:147
 msgid "Hand in"
 msgstr ""
 
-#: scripts/embassy_screen.gd:150
+#: scripts/embassy_screen.gd:151
 msgid "Bring one"
 msgstr ""
 
-#: scripts/embassy_screen.gd:152
+#: scripts/embassy_screen.gd:153
 msgid "New bounties every day, and every embassy posts its own."
 msgstr ""
 
@@ -1079,7 +1091,7 @@ msgstr ""
 
 #: scripts/sinoi_screen.gd:72
 #, c-format
-msgid "%d / %d XP to level %d. A fish is 1 XP, a Hash fish 2."
+msgid "%d / %d XP to level %d. A fish is %d XP, a Hash fish %d."
 msgstr ""
 
 #: scripts/sinoi_screen.gd:74
@@ -1095,44 +1107,44 @@ msgstr ""
 
 #: scripts/sinoi_screen.gd:75
 #, c-format
-msgid "%d energy bars after a night's sleep (+1 a point)."
+msgid "%d energy bars after a night's sleep (+%d a point)."
 msgstr ""
 
-#: scripts/sinoi_screen.gd:76
+#: scripts/sinoi_screen.gd:80
 msgid "Bartering"
 msgstr ""
 
-#: scripts/sinoi_screen.gd:76
+#: scripts/sinoi_screen.gd:80
 #, c-format
-msgid "Markets pay %d%% more; loan rates %d%% lower (a point: +5%%, -1%%)."
+msgid "Markets pay %d%% more; loan rates %d%% lower (a point: +%d%%, -%d%%)."
 msgstr ""
 
-#: scripts/sinoi_screen.gd:81
+#: scripts/sinoi_screen.gd:85
 msgid "A sense for where and when one more fish bites, a point."
 msgstr ""
 
-#: scripts/sinoi_screen.gd:83
+#: scripts/sinoi_screen.gd:87
 #, c-format
 msgid "Known: %s."
 msgstr ""
 
-#: scripts/sinoi_screen.gd:84
+#: scripts/sinoi_screen.gd:88
 msgid "Fish sense"
 msgstr ""
 
-#: scripts/skills.gd:136
+#: scripts/skills.gd:151
 msgid "day and night"
 msgstr ""
 
-#: scripts/skills.gd:136
+#: scripts/skills.gd:151
 msgid "by day"
 msgstr ""
 
-#: scripts/skills.gd:136
+#: scripts/skills.gd:151
 msgid "at night"
 msgstr ""
 
-#: scripts/skills.gd:143
+#: scripts/skills.gd:158
 #, c-format
 msgid "only at %s"
 msgstr ""
@@ -1839,6 +1851,50 @@ msgid "%d amethyst"
 msgid_plural "%d amethysts"
 msgstr[0] ""
 msgstr[1] ""
+
+#. data/inns.json: pearl.name
+msgid "Pearl inn"
+msgstr ""
+
+#. data/inns.json: pearl.about
+msgid "A straw bed and bread."
+msgstr ""
+
+#. data/inns.json: amethyst.name
+msgid "Amethyst inn"
+msgstr ""
+
+#. data/inns.json: amethyst.about
+msgid "A real bed and a hot meal."
+msgstr ""
+
+#. data/inns.json: amethyst.buff.name
+msgid "Well fed"
+msgstr ""
+
+#. data/inns.json: aquamarine.name
+msgid "Aquamarine inn"
+msgstr ""
+
+#. data/inns.json: aquamarine.about
+msgid "A private room and a feast."
+msgstr ""
+
+#. data/inns.json: aquamarine.buff.name
+msgid "Well rested"
+msgstr ""
+
+#. data/inns.json: sapphire.name
+msgid "Sapphire inn"
+msgstr ""
+
+#. data/inns.json: sapphire.about
+msgid "The finest suite and a royal banquet."
+msgstr ""
+
+#. data/inns.json: sapphire.buff.name
+msgid "Pampered"
+msgstr ""
 
 #. data/credits.json: support_text
 msgid "Brought to you by Deovandski, author of the #HusbandOutWorld series and CEO/Founder of Wizard Deo Solutions. Have fun! If you want to support me, buy the eBooks on Amazon, or host a West March D&D campaign using the World Lore."

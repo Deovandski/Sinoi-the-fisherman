@@ -40,6 +40,22 @@ func _init() -> void:
 	_check(Skills.sense_at(save, "Sundeath").day.is_empty(), "nothing to sense where there's no water")
 	_check(Skills.describe(FishCatalog.entry("fihi")).contains("Flatland") and Skills.describe(FishCatalog.entry("magatum")).contains("by day"), "the Journal's line says where and when")
 
+	# The Sinoi screen's words take their numbers from skills.json.
+	var cfg: Dictionary = Skills.config().get("skills", {})
+	_check(Skills.energy_per_point() == int(cfg.energy.per_point) and is_equal_approx(Skills.barter_market(), float(cfg.barter.market)) and is_equal_approx(Skills.barter_loan(), float(cfg.barter.loan)), "per-point numbers come from skills.json")
+	var screen: Control = load("res://scenes/sinoi.tscn").instantiate()
+	screen.set("_save", save)
+	screen.set("_box", VBoxContainer.new())
+	screen.call("_build")
+	var words := []
+	for label in (screen.get("_box") as Node).find_children("*", "Label", true, false):
+		words.append(label.text)
+	var all := " | ".join(words)
+	_check(all.contains("A fish is %d XP, a Hash fish %d." % [Skills.xp_for({}), Skills.xp_for({"hash_of": ""})]), "the XP line uses skills.json: %s" % all)
+	_check(all.contains("a point: +%d%%, -%d%%" % [roundi(Skills.barter_market() * 100.0), roundi(Skills.barter_loan() * 100.0)]), "the Bartering line uses skills.json")
+	screen.get("_box").free()
+	screen.free()
+
 	# Energy after sleep follows the skill.
 	save.play.energy = 0
 	Trip.sleep(save)

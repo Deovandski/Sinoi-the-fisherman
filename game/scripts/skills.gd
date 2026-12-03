@@ -82,22 +82,37 @@ static func spend(save: Dictionary, skill: String) -> bool:
 	return true
 
 
+## Energy bars each Energy point adds.
+static func energy_per_point() -> int:
+	return int(config().get("skills", {}).get("energy", {}).get("per_point", 1))
+
+
+## What each Bartering point adds to market prices (0.05 = +5%).
+static func barter_market() -> float:
+	return float(config().get("skills", {}).get("barter", {}).get("market", 0.05))
+
+
+## What each Bartering point takes off a loan's daily rate (0.01 = 1%).
+static func barter_loan() -> float:
+	return float(config().get("skills", {}).get("barter", {}).get("loan", 0.01))
+
+
 ## Energy bars after a night's sleep: the base plus the Energy skill.
 ## Grief takes bars away after Itanema dies (issue #85).
 static func max_energy(save: Dictionary) -> int:
-	var bars := Trip.max_energy() + level(save, "energy") * int(config().get("skills", {}).get("energy", {}).get("per_point", 1))
+	var bars := Trip.max_energy() + level(save, "energy") * energy_per_point()
 	return maxi(bars - Loans.grief(save), 0)
 
 
 ## Market prices are multiplied by this (Bartering).
 static func market_bonus(save: Dictionary) -> float:
-	return 1.0 + level(save, "barter") * float(config().get("skills", {}).get("barter", {}).get("market", 0.05)) + Inn.market_bonus(save)
+	return 1.0 + level(save, "barter") * barter_market() + Inn.market_bonus(save)
 
 
 ## A loan's daily rate after Bartering (never below the floor).
 static func loan_rate(save: Dictionary, base_rate: float) -> float:
 	var b: Dictionary = config().get("skills", {}).get("barter", {})
-	return maxf(base_rate - level(save, "barter") * float(b.get("loan", 0.01)), float(b.get("loan_floor", 0.01)))
+	return maxf(base_rate - level(save, "barter") * barter_loan(), float(b.get("loan_floor", 0.01)))
 
 
 ## Fish Sinoi has a sense for: one more per Fish sense point, in order.

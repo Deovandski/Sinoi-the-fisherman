@@ -78,8 +78,10 @@ func to_json() -> String:
 
 
 ## Validates and applies a save. Returns {"ok": bool, "message": String}.
-func apply_json(text: String) -> Dictionary:
-	if text.length() > MAX_IMPORT_BYTES:
+## `max_bytes` guards imports against huge files; the game's own local save
+## passes 0 (no limit), so a long game's save is never thrown away for its size.
+func apply_json(text: String, max_bytes := MAX_IMPORT_BYTES) -> Dictionary:
+	if max_bytes > 0 and text.length() > max_bytes:
 		return _fail(tr("That file is too big to be a save."))
 	var json := JSON.new()
 	if json.parse(text) != OK:
@@ -101,7 +103,7 @@ func apply_json(text: String) -> Dictionary:
 	data = _merge_defaults(parsed, default_data())
 	data["version"] = VERSION
 	changed.emit()
-	return {"ok": true, "message": "Save loaded."}
+	return {"ok": true, "message": tr("Save loaded.")}
 
 
 func _fail(text: String) -> Dictionary:
@@ -147,12 +149,20 @@ func save_local() -> bool:
 
 func load_local() -> void:
 	if FileAccess.file_exists(save_path):
-		var result := apply_json(FileAccess.get_file_as_string(save_path))
+		var result := apply_json(FileAccess.get_file_as_string(save_path), 0)
 		if result.ok:
 			return
-		push_warning("Local save unreadable, starting fresh: %s" % result.message)
+		# Keep the unreadable save (a newer version's, or damaged) before the
+		# fresh game's first save writes over it.
+		DirAccess.copy_absolute(save_path, unreadable_path())
+		push_warning("Local save unreadable, starting fresh (kept as %s): %s" % [unreadable_path(), result.message])
 	data = default_data()
 	changed.emit()
+
+
+## Where load_local() keeps a save it couldn't read: user://save.unreadable.json.
+func unreadable_path() -> String:
+	return save_path.get_basename() + ".unreadable.json"
 
 
 func reset() -> void:
@@ -179,9 +189,9 @@ func export_save() -> void:
 		JavaScriptBridge.download_buffer(text.to_utf8_buffer(), file_name, "application/json")
 		message.emit(tr("Save downloaded as %s.") % file_name)
 	elif DisplayServer.has_feature(DisplayServer.FEATURE_NATIVE_DIALOG_FILE):
-		DisplayServer.file_dialog_show("Export save", OS.get_system_dir(OS.SYSTEM_DIR_DOCUMENTS),
+		DisplayServer.file_dialog_show(tr("Export save"), OS.get_system_dir(OS.SYSTEM_DIR_DOCUMENTS),
 			file_name, false, DisplayServer.FILE_DIALOG_MODE_SAVE_FILE,
-			PackedStringArray(["*.json ; JSON save"]), _on_export_path_chosen.bind(text))
+			PackedStringArray(["*.json ; " + tr("JSON save")]), _on_export_path_chosen.bind(text))
 	else:
 		_export_to_clipboard(text)
 
@@ -213,9 +223,9 @@ func import_save() -> void:
 	if OS.has_feature("web"):
 		_web_pick_file()
 	elif DisplayServer.has_feature(DisplayServer.FEATURE_NATIVE_DIALOG_FILE):
-		DisplayServer.file_dialog_show("Import save", OS.get_system_dir(OS.SYSTEM_DIR_DOCUMENTS),
+		DisplayServer.file_dialog_show(tr("Import save"), OS.get_system_dir(OS.SYSTEM_DIR_DOCUMENTS),
 			"", false, DisplayServer.FILE_DIALOG_MODE_OPEN_FILE,
-			PackedStringArray(["*.json ; JSON save"]), _on_import_path_chosen)
+			PackedStringArray(["*.json ; " + tr("JSON save")]), _on_import_path_chosen)
 	else:
 		import_from_clipboard()
 

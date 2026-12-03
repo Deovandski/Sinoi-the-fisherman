@@ -20,6 +20,7 @@ func _init() -> void:
 	# 70% of a sale goes to Forway.
 	var split := Loans.garnish(save, 50)
 	_check(int(split.forway) == 35 and int(split.kept) == 15 and Loans.forway_owed(save) == 72, "a sale of 50: Forway takes 35, Sinoi keeps 15")
+	_check(is_equal_approx(Loans.garnish_share(), float(Loans.config().forway.garnish)), "Forway's share (shown at the embassy) comes from loans.json")
 	var bag := Backpack.new(Vector2i(9, 9))
 	var piece := bag.add_to_hand("magatum", 0, {"fish": "magatum", "value": 20})
 	bag.place(piece, Vector2i(0, 0))

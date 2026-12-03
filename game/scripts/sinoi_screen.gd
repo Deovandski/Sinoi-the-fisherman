@@ -69,11 +69,15 @@ func _build() -> void:
 	bar.add_theme_stylebox_override("background", back)
 	bar.add_theme_stylebox_override("fill", fill)
 	_box.add_child(bar)
-	_box.add_child(_label(tr("%d / %d XP to level %d. A fish is 1 XP, a Hash fish 2.") % [int(p.xp), need, level + 1], 7, Color("9fc3d6")))
+	_box.add_child(_label(tr("%d / %d XP to level %d. A fish is %d XP, a Hash fish %d.") % [int(p.xp), need, level + 1, Skills.xp_for({}), Skills.xp_for({"hash_of": ""})], 7, Color("9fc3d6")))
 	var points := int(p.points)
 	_box.add_child(_label(tr_n("%d skill point to spend", "%d skill points to spend", points) % points, 8, Color("63c74d") if points > 0 else Color("5a6988")))
-	_skill("energy", tr("Energy"), tr("%d energy bars after a night's sleep (+1 a point).") % Skills.max_energy(_save))
-	_skill("barter", tr("Bartering"), tr("Markets pay %d%% more; loan rates %d%% lower (a point: +5%%, -1%%).") % [Skills.level(_save, "barter") * 5, Skills.level(_save, "barter")])
+	_skill("energy", tr("Energy"), tr("%d energy bars after a night's sleep (+%d a point).") % [Skills.max_energy(_save), Skills.energy_per_point()])
+	# The numbers come from data/skills.json, so tuning them keeps this right.
+	var barter := Skills.level(_save, "barter")
+	var market := roundi(Skills.barter_market() * 100.0)
+	var loan := roundi(Skills.barter_loan() * 100.0)
+	_skill("barter", tr("Bartering"), tr("Markets pay %d%% more; loan rates %d%% lower (a point: +%d%%, -%d%%).") % [barter * market, barter * loan, market, loan])
 	var sensed := Skills.sensed(_save)
 	var names := []
 	for id in sensed:
@@ -102,7 +106,7 @@ func _skill(key: String, name: String, effect: String) -> void:
 	var plus := UiParts.small_button("+", func():
 		if Skills.spend(_save, key):
 			if key == "energy":
-				_save.play.energy = int(_save.play.get("energy", 0)) + 1
+				_save.play.energy = int(_save.play.get("energy", 0)) + Skills.energy_per_point()
 			get_node("/root/SaveManager").save_local()
 			Sound.play("ui_tap")
 			_build())

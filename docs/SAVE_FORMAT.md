@@ -92,14 +92,14 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | `location` | string | Where Sinoi is: a place id from `game/data/places.json`. A new game starts at Sanbi; travelling on the world map changes it (issue #47). |
 | `play.intro_seen` | bool | Play's webcomic intro has been shown (it plays on the first Play; Debug › Intro replays it). Issue #57. |
 | `play.day` | int | The game's own day, from 1. Sleeping starts the next (issue #59). |
-| `play.energy` | int | Energy bars left, 0 to 10 (`data/trips.json`). Each fish hooked uses one; sleeping refills them. |
+| `play.energy` | int | Energy bars left, from 0 up to his full energy: 10 (`data/trips.json`) plus the Energy skill, less grief; a better inn wakes him with a few more (`data/inns.json`). Each fish hooked uses one; sleeping refills them. |
 | `play.trip` | object | The trip in progress (`{}` when none): `place`, `kind` (shore, lake, river, ocean), `spot` (the background, from `spots.json`) and `night`. |
 | `play.loans` | object | `forway`: the Forway loan (`{}` when none): `owed` (pearls, grows by the daily rate each night) and `since_day`. `sharks`: loan shark loans by market region (`sanbi_coast`, `islands`, `north_lakes`, `west`), each `owed` (grows each night), `due_day` (the final deadline) and `late` (nights late Sinoi wasn't hidden). `hidden_until`: the last day a Nari Gel hides him (0: never). `evasion`: Nari Gels used since the sharks were last paid off. `itanema_died`: the day the sharks killed Itanema (0: she's alive); grief counts from it. Issue #85. `bounties_done`: the bounty keys already handed in (`day|place|n`). Issue #84, `data/loans.json`. |
 | `play.buff` | string | The inn whose buff Sinoi has (`amethyst`, `aquamarine`, `sapphire`; `data/inns.json`), or `""`. It ends when his energy runs out. Issue #126. |
 | `play.game_over` | bool | The loan sharks came: Play shows the game over screen until the player starts again from zero. |
 | `play.progress` | object | Sinoi's `xp` (toward the next level), `level`, unspent skill `points` and `skills` (`energy`, `barter`, `sense` points). Issue #82, `data/skills.json`. |
 | `play.backpack` | object | The play backpack, as `playtest.backpack`; each piece also keeps its catch in `data`: `fish`, `quality`, `size_cm`, `value` (pearls before the market's price), `night`, `place`, `caught_at`. |
- | array | Catch log, filled by the fish test for now. Each entry: `fish` (id), `pearls` earned, `quality` (tier index into `rewards.quality_names` in `fish.json`: 0 Normal … 3 Prime), `size_cm`, `streak` (catches already in a row when it was caught) and `caught_at`. |
+| `catches` | array | Catch log, filled by fishing trips and the fish test. Each entry: `fish` (id), `pearls` earned (0 for a trip catch until it is sold), `quality` (tier index into `rewards.quality_names` in `fish.json`: 0 Normal … 3 Prime), `size_cm`, `streak` (catches already in a row when it was caught) and `caught_at`. |
 | `journal` | object | The fishing journal, one entry per fish id caught. Average payoff = `pearls_total` ÷ `caught`. |
 | `journal.<id>.caught`, `.pearls_total` | int | How many of that fish were caught, and the pearls they paid in total. |
 | `journal.<id>.biggest_cm`, `.biggest_quality` | float, int | The biggest catch and that catch's quality tier. |
@@ -145,9 +145,10 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 
 ## Import rules
 
-- Must parse as a JSON object, under 1 MB, with `format` = `sinoi-save` and a `version` from 1 to the current version (20).
+- Must parse as a JSON object, under 1 MB (imports only: the game's own local save has no size limit, so a long game is never thrown away), with `format` = `sinoi-save` and a `version` from 1 to the current version (20).
 - Missing keys are filled with defaults. Values of the wrong type fall back to the default. Unknown keys are kept, so newer fields survive a round trip through an older build of the same version.
 - A rejected import leaves the current save untouched.
+- A local save the game can't read (damaged, or from a newer version) is copied to `user://save.unreadable.json` before a fresh game starts, so the fresh game's first save doesn't destroy it.
 
 ## Changing the format
 

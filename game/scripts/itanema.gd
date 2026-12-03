@@ -27,8 +27,14 @@ func _ready() -> void:
 	go.text = tr("Go on")
 	go.add_theme_font_size_override("font_size", 10)
 	go.custom_minimum_size = Vector2(0, 24)
-	go.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/play_map.tscn"))
+	go.pressed.connect(go_back)
 	column.add_child(go)
+
+
+## Back (BackNav, issue #108) does what "Go on" does: on to the Play map.
+func go_back() -> bool:
+	get_tree().change_scene_to_file("res://scenes/play_map.tscn")
+	return true
 
 
 func _label(text: String, size: int, color: Color) -> Label:

@@ -97,8 +97,7 @@ func music(name: String) -> void:
 	var s := stream("music", name)
 	if s == null:
 		return
-	if _fade != null:
-		_fade.kill()
+	_stop_fade()
 	if _music.playing:
 		_fade = create_tween()
 		_fade.tween_property(_music, "volume_db", -40.0, FADE)
@@ -117,7 +116,16 @@ func _start(s: AudioStream) -> void:
 
 func stop_music() -> void:
 	_track = ""
+	_stop_fade()
 	_music.stop()
+
+
+## A cross-fade still running would start its next track after the music
+## was stopped (the game over and Itanema screens): end it first.
+func _stop_fade() -> void:
+	if _fade != null:
+		_fade.kill()
+		_fade = null
 
 
 func current_track() -> String:
@@ -128,6 +136,7 @@ func current_track() -> String:
 func refresh() -> void:
 	_apply_volumes()
 	if not music_on():
+		_stop_fade()
 		_music.stop()
 	elif _track != "" and not _music.playing:
 		var t := _track

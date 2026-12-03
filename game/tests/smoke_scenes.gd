@@ -9,6 +9,9 @@ const FRAMES := 20
 
 
 func _ready() -> void:
+	# The root is still adding this scene: adding the first screen now fails
+	# ("Parent node is busy"), and it would never be opened.
+	await get_tree().process_frame
 	var save := get_node("/root/SaveManager")
 	save.save_path = "user://smoke_save.json"   # never touch a real save
 	save.data = save.default_data()
