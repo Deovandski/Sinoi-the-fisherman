@@ -21,6 +21,7 @@ var _over := false
 var _catch := {}        # the fish in the catch dialog
 var _rng := RandomNumberGenerator.new()
 
+var _sky: WeatherOverlay
 var _scene: FishingScene
 var _stage: FightStage
 var _dialog: CatchDialog
@@ -47,6 +48,10 @@ func _ready() -> void:
 	# An inn can wake him with more than full (issue #126).
 	_scene.energy_max = maxi(Skills.max_energy(_save), int(_save.play.get("energy", 0)))
 	add_child(_scene)
+	# The weather over the water (issue #145), stopping above the fight box.
+	_sky = WeatherOverlay.new()
+	_sky.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(_sky)
 	_stage = FightStage.new()
 	_stage.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_stage.offset_top = STAGE_TOP
@@ -54,6 +59,9 @@ func _ready() -> void:
 	_stage.ticked.connect(_on_ticked)
 	add_child(_stage)
 	_scene.stage = _stage
+	_sky.kind = _weather()
+	_sky.offset_top = STAGE_TOP
+	_sky.bottom_from = func() -> float: return _stage.meter_top() - 2.0
 	_scene.set_spot(str(_trip.get("spot", "")))
 	_scene.title = _water_name()
 	Sound.music("fishing_night" if _night else "fishing_day")
@@ -126,9 +134,14 @@ func _add_sense_badges() -> void:
 	add_child(row)
 
 
+## Today's weather where the trip is.
+func _weather() -> String:
+	return Weather.at(int(_save.play.get("day", 1)), str(_trip.get("place", "")))
+
+
 func _refresh() -> void:
 	var place := tr(str(Travel.place(str(_trip.get("place", ""))).get("name", "")))
-	_title.text = "%s · %s · %s" % [place, Travel.kind_name(str(_trip.get("kind", ""))), tr("Night") if _night else tr("Day")]
+	_title.text = "%s · %s · %s · %s" % [place, Travel.kind_name(str(_trip.get("kind", ""))), tr("Night") if _night else tr("Day"), Weather.label(_weather())]
 	_bag_button.text = tr("Bag %d/%d") % [_bag.used_cells(), _bag.size.x * _bag.size.y]
 	_scene.energy = int(_save.play.get("energy", 0))
 
@@ -138,10 +151,11 @@ func _next_fish() -> void:
 	if int(_save.play.get("energy", 0)) <= 0:
 		_trip_over()
 		return
-	var fish := Trip.pick(str(_trip.get("kind", "shore")), _night, _rng, str(_trip.get("place", "")))
+	# Today's weather picks who bites and how hard they fight (issue #145).
+	var weather := _weather()
+	var fish := Trip.pick(str(_trip.get("kind", "shore")), _night, _rng, str(_trip.get("place", "")), weather)
 	_fight = FishFight.new(fish, _stage.pad_side())
-	if _night:
-		_fight.difficulty_bonus = Trip.night_difficulty()
+	_fight.difficulty_bonus = (Trip.night_difficulty() if _night else 0.0) + Weather.difficulty(weather)
 	# A bite: one bar gone, whatever happens next.
 	Trip.spend_energy(_save)
 	Sound.play("shock" if str(fish.id) == "fihi" else "bite")

@@ -1,0 +1,25 @@
+{
+	"_about": "Weather (issue #145; Deovandski, 2026-12-03: weather changes fishing, some fish easier, some harder, some not showing up at all, others more likely to appear). Each game day every place has a weather, the same all day and for everyone in its climate, drawn from the day and the climate so reloading doesn't change it. 'kinds' are the weathers. 'climates' give each one's odds (weights) by market region (markets.json); 'places' override a region for places with their own (Triangle's stormy coast, Endlessfog, the desert); anything else uses 'default'. 'effects': 'difficulty' is added to every fight's difficulty (0..1 scale, like night's 0.15), 'bite' multiplies a fish's chance to bite ('hash' = every Hash fish), 'absent' fish don't show up at all. The game has no seasons (CLAUDE.md), so the weather doesn't follow the months. All the odds and effects are Claude's first guess, to tune here; none of it is lore.",
+	"kinds": ["clear", "cloudy", "rain", "storm", "fog"],
+	"names": {"clear": "Clear", "cloudy": "Cloudy", "rain": "Rain", "storm": "Storm", "fog": "Fog"},
+	"climates": {
+		"default": {"clear": 40, "cloudy": 25, "rain": 20, "storm": 7, "fog": 8},
+		"sanbi_coast": {"clear": 35, "cloudy": 25, "rain": 22, "storm": 10, "fog": 8},
+		"islands": {"clear": 25, "cloudy": 20, "rain": 20, "storm": 10, "fog": 25},
+		"north_lakes": {"clear": 40, "cloudy": 25, "rain": 20, "storm": 5, "fog": 10},
+		"west": {"clear": 45, "cloudy": 25, "rain": 18, "storm": 5, "fog": 7}
+	},
+	"places": {
+		"Triangle": {"clear": 25, "cloudy": 20, "rain": 20, "storm": 30, "fog": 5},
+		"Endlessfog": {"clear": 15, "cloudy": 15, "rain": 15, "storm": 10, "fog": 45},
+		"Gandew": {"clear": 80, "cloudy": 15, "rain": 3, "storm": 2, "fog": 0},
+		"Sundeath": {"clear": 80, "cloudy": 15, "rain": 3, "storm": 2, "fog": 0}
+	},
+	"effects": {
+		"clear": {"difficulty": 0.0, "bite": {}, "absent": []},
+		"cloudy": {"difficulty": 0.0, "bite": {"magatum": 1.5, "sanbi": 1.2}, "absent": []},
+		"rain": {"difficulty": 0.03, "bite": {"karkoi": 1.6, "bagnazu": 1.6, "magatum": 0.6}, "absent": []},
+		"storm": {"difficulty": 0.12, "bite": {"sanbi": 1.8, "hash": 1.8}, "absent": ["magatum", "karkoi"]},
+		"fog": {"difficulty": -0.05, "bite": {"hash": 2.0, "fihi": 1.5}, "absent": ["magatum"]}
+	}
+}
