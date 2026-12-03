@@ -65,13 +65,13 @@ static func start_over(save: Dictionary) -> void:
 	begin_game(save)
 
 
-## Where to go after sleeping: the news if the sharks killed Itanema in the
-## night, the game over screen once grief has taken all of Sinoi's energy.
+## Where to go after sleeping: the Winga mail if the sharks took Itanema in
+## the night, the game over screen if the days to pay ran out (issue #152).
 static func scene_after_sleep(result: String) -> String:
 	match result:
-		"itanema":
+		"taken":
 			return "res://scenes/itanema.tscn"
-		"grief":
+		"lost":
 			return "res://scenes/game_over.tscn"
 	return "res://scenes/play_map.tscn"
 
@@ -163,7 +163,7 @@ static func sleep(save: Dictionary) -> String:
 	var outcome := Loans.overnight(save)
 	play.energy = Skills.max_energy(save)
 	Achievements.highest(save, "day", int(play.day))
-	if outcome == "grief":
+	if outcome == "lost":
 		play.game_over = true
 	return outcome
 

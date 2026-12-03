@@ -134,9 +134,16 @@ Deovandski (2026-12-03): "They can get a bunch of loans at the start for mass am
 - **Nari Gel** (30 pearls, from the shark): fakes Sinoi's looks for 3 nights. While he's hidden, the days late stop counting and the sharks don't roll, unless the danger is already high: a gel doesn't work forever. Every gel adds to his **evasion**, which raises the danger. Evasion clears when every shark is paid off.
 - **The danger bar** (left edge of the map, the trip and the shark's screen; tap it for the details) shows while he owes a shark. It starts counting once a loan is late: overdue pearls / 50 + days late x 2 + evasion x 4. Low under 8, medium from 8, high from 20.
 - **The nightly roll:** each night after the deadline the sharks may go for his daughter **Itanema**: 3% at low, 10% at medium, 30% at high.
-- **If the roll goes bad,** Itanema is dead and it crushes Sinoi (Deovandski's answer: the game goes on, "but with each passing day after her [death] Sinoi energy gets less and less energy until he dies"). Grief takes 2 energy bars a day; at none, it's game over and the game starts again from zero. No more shark loans after that.
+- **If the roll goes bad, the sharks take Itanema** (issue #152; Deovandski, 2026-12-03: "The threat of having the 3 year old child alive and kidnapped until Sinoi pays is stronger than just killing her. Also adds more pressure on the player."). This replaces the first version, where she died and grief took 2 energy bars a day.
+  - The morning after, a **Winga mail** arrives: a red Winga (World Lore, Fauna: the backbone of Forway's courier service) flies in with a blue Winga mail with a black Forway seal (the series, Vol 2). It opens, and the letter reads "Sinoi. You were late, so we came by your house. Your girl is with us now."
+  - Then three panels, like the intro: the loan shark at Sinoi's door in Sanbi at night; little Itanema in bed as his shadow fills the doorway ("Papa?"); the shark walking off with her under his arm ("PAPA!").
+  - Then the warning: pay them everything you owe **within 10 days**, by the date shown, or he never sees her again. Short of pearls? A Forway embassy can lend the rest.
+  - **While they hold her:** no more rolls, no shark loans, no Nari Gel. The danger bar becomes a red countdown that empties as the days run out, and its note says what's owed and by when. The shark's screen says so too.
+  - **The ransom loan:** if Sinoi has no Forway loan yet, any embassy (not on Forrday) lends exactly what he's short of paying every shark, as a normal Forway loan (3% a day, 70% of sales).
+  - **Paying every shark brings her home** ("By nightfall Itanema is home, safe."). If the 10 days run out, it's game over, and the game starts again from zero.
+  - Art: `assets/placeholder/taken/` (`tools/mock_art.py`, `build_taken()`); the page as laid out is `docs/art/mock/taken_page.png`. Screen: `itanema.gd`.
 
-The numbers (amounts, 10 days, gel price and nights, the danger weights, the roll chances, 2 bars a day) are Claude's first guesses, in `game/data/loans.json`, to tune in playtests.
+The numbers (amounts, 10 days, gel price and nights, the danger weights, the roll chances) are Claude's first guesses, in `game/data/loans.json`, to tune in playtests.
 
 ## Inns (built, #126)
 
@@ -203,7 +210,7 @@ Deovandski (2026-12-03): the game takes place in **1015 A.G.**, starting on **Ad
 - The map's top bar shows the date ("Adrian 39"), and the market writes it the lore's way ("Adrian 39th, 1015 A.G.").
 - **Forrday is the rest day: embassies are closed to the public** (lore). The map's embassy button and the embassy screen say so, and it opens again the next day.
 - The months keep their season names, but the game has no seasons (CLAUDE.md), so nothing changes with them.
-- **Ages in 1015 A.G.:** Itanema (born 1012 A.G. Asa 24th) is 3, and Sinoi (born 965 A.G. Asa 12th) is 50. What this means for the loan sharks is Deovandski's call.
+- **Ages in 1015 A.G.:** Itanema (born 1012 A.G. Asa 24th) is 3, and Sinoi (born 965 A.G. Asa 12th) is 50. So the loan sharks take her rather than kill her (Deovandski, #152; see Loan sharks).
 - Data: `game/data/calendar.json`. Rules: `game/scripts/map/vraki_date.gd`. Tests: `test_calendar.gd`.
 
 ### The calendar screen (built, #146)

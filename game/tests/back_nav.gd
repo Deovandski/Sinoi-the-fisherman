@@ -26,7 +26,7 @@ func _ready() -> void:
 		["embassy", "play_map", "screen"],
 		["market", "play_map", "screen"],
 		["inn", "play_map", "screen"],
-		["itanema", "play_map", "screen"],
+		["itanema", "itanema", "screen"],   # back skips to the warning first (issue #152)
 		["journal", "debug", "screen"],
 		["sinoi", "play_map", "screen"],
 		["calendar", "play_map", "screen"],

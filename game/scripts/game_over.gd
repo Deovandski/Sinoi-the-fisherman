@@ -1,8 +1,8 @@
 extends Control
-## Game over (issue #85; Deovandski, 2026-12-03): after the loan sharks
-## killed his daughter Itanema, grief took a little more of Sinoi's energy
-## every day until there was none left. The only way on is to start again
-## from zero: a new purse, day 1, an empty backpack, no catches.
+## Game over (issues #85, #152; Deovandski, 2026-12-03): the loan sharks
+## took his daughter Itanema and Sinoi couldn't pay them in time. The only
+## way on is to start again from zero: a new purse, day 1, an empty
+## backpack, no catches.
 
 func _ready() -> void:
 	theme = UiTheme.build()
@@ -23,7 +23,7 @@ func _ready() -> void:
 	var data: Dictionary = save.data if save != null else {}
 	var play: Dictionary = data.get("play", {})
 	column.add_child(_label(tr("Game over"), 16, Color("e43b44")))
-	column.add_child(_label(tr("Without Itanema, Sinoi had nothing left. Grief took the last of his strength."), 8, Color("eef6fa")))
+	column.add_child(_label(tr("The days ran out. Sinoi couldn't pay the loan sharks, and he never saw Itanema again."), 8, Color("eef6fa")))
 	column.add_child(_label(tr_n("He fished for %d day.", "He fished for %d days.", int(play.get("day", 1))) % int(play.get("day", 1)), 8, Color("c0cbdc")))
 	var again := Button.new()
 	again.text = tr("Start again from zero")
