@@ -54,7 +54,7 @@ msgstr ""
 #: scripts/debug_menu.gd:25
 #: scripts/journal_screen.gd:27
 #: scripts/sounds_screen.gd:30
-#: scripts/ui/ui_parts.gd:52
+#: scripts/ui/ui_parts.gd:71
 #: scripts/world_map.gd:35
 msgid "< Back"
 msgstr ""
@@ -76,14 +76,14 @@ msgstr ""
 #: scripts/assets_screen.gd:95
 #: scripts/play_map.gd:283
 #: scripts/play_map.gd:303
-#: scripts/trip_screen.gd:145
+#: scripts/trip_screen.gd:146
 msgid "Night"
 msgstr ""
 
 #: scripts/assets_screen.gd:95
 #: scripts/play_map.gd:281
 #: scripts/play_map.gd:303
-#: scripts/trip_screen.gd:145
+#: scripts/trip_screen.gd:146
 msgid "Day"
 msgstr ""
 
@@ -191,7 +191,7 @@ msgstr ""
 
 #: scripts/backpack/pack_overlay.gd:66
 #: scripts/backpack_test.gd:63
-#: scripts/trip_screen.gd:243
+#: scripts/trip_screen.gd:244
 msgid "Throw back"
 msgstr ""
 
@@ -233,8 +233,8 @@ msgid "%d/%d cells, about"
 msgstr ""
 
 #: scripts/backpack_test.gd:159
-#: scripts/fish_test.gd:246
-#: scripts/touch_test.gd:247
+#: scripts/fish_test.gd:255
+#: scripts/touch_test.gd:256
 msgid "Results copied"
 msgstr ""
 
@@ -284,7 +284,7 @@ msgstr ""
 #: scripts/roundie_screen.gd:42
 #: scripts/shark_screen.gd:43
 #: scripts/sinoi_screen.gd:26
-#: scripts/trip_screen.gd:81
+#: scripts/trip_screen.gd:82
 msgid "< Map"
 msgstr ""
 
@@ -460,23 +460,23 @@ msgstr ""
 msgid "New bounties every day, and every embassy posts its own."
 msgstr ""
 
-#: scripts/fight/fight_stage.gd:136
+#: scripts/fight/fight_stage.gd:143
 msgid "Finger right on the box"
 msgstr ""
 
-#: scripts/fight/fight_stage.gd:136
+#: scripts/fight/fight_stage.gd:143
 msgid "Finger under the box"
 msgstr ""
 
-#: scripts/fight/fight_stage.gd:432
+#: scripts/fight/fight_stage.gd:468
 msgid "Touch under the box to start"
 msgstr ""
 
-#: scripts/fight/fight_stage.gd:432
+#: scripts/fight/fight_stage.gd:468
 msgid "Touch the box to start"
 msgstr ""
 
-#: scripts/fight/fight_stage.gd:433
+#: scripts/fight/fight_stage.gd:469
 #, c-format
 msgid "Starting in %d..."
 msgstr ""
@@ -498,8 +498,8 @@ msgstr ""
 #: scripts/fight/modes/beat_notes.gd:100
 #: scripts/fight/modes/beat_notes.gd:116
 #: scripts/fight/modes/beat_notes.gd:133
-#: scripts/fish_test.gd:132
-#: scripts/touch_test.gd:165
+#: scripts/fish_test.gd:141
+#: scripts/touch_test.gd:174
 msgid "OK"
 msgstr ""
 
@@ -706,51 +706,51 @@ msgid "Too slow! Dive down the waves."
 msgstr ""
 
 #: scripts/fish_test.gd:58
-#: scripts/fish_test.gd:87
+#: scripts/fish_test.gd:96
 #, c-format
 msgid "%d section"
 msgid_plural "%d sections"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/fish_test.gd:110
-#: scripts/trip_screen.gd:188
+#: scripts/fish_test.gd:119
+#: scripts/trip_screen.gd:189
 #, c-format
 msgid "Section %d/%d: %s"
 msgstr ""
 
-#: scripts/fish_test.gd:112
+#: scripts/fish_test.gd:121
 #, c-format
 msgid "\nStrong finish! Head start +%d%%"
 msgstr ""
 
-#: scripts/fish_test.gd:128
-#: scripts/trip_screen.gd:241
+#: scripts/fish_test.gd:137
+#: scripts/trip_screen.gd:242
 #, c-format
 msgid "Caught %s!"
 msgstr ""
 
-#: scripts/fish_test.gd:130
+#: scripts/fish_test.gd:139
 #, c-format
 msgid "+%s"
 msgstr ""
 
-#: scripts/fish_test.gd:131
+#: scripts/fish_test.gd:140
 #, c-format
 msgid "Streak %d (best %d)"
 msgstr ""
 
-#: scripts/fish_test.gd:135
+#: scripts/fish_test.gd:144
 #, c-format
 msgid "\nStreak of %d lost"
 msgstr ""
 
-#: scripts/fish_test.gd:137
+#: scripts/fish_test.gd:146
 #, c-format
 msgid "%s got away%s"
 msgstr ""
 
-#: scripts/fish_test.gd:194
+#: scripts/fish_test.gd:203
 #, c-format
 msgid "Won %d Lost %d Streak %d Lv %.1f"
 msgstr ""
@@ -777,7 +777,7 @@ msgstr ""
 #: scripts/inn_screen.gd:54
 #: scripts/market_screen.gd:94
 #: scripts/play_map.gd:399
-#: scripts/trip_screen.gd:303
+#: scripts/trip_screen.gd:304
 msgid "Sleep"
 msgstr ""
 
@@ -1580,98 +1580,98 @@ msgstr ""
 msgid "Demo"
 msgstr ""
 
-#: scripts/touch_test.gd:106
+#: scripts/touch_test.gd:115
 #, c-format
 msgid "%d finger"
 msgid_plural "%d fingers"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/touch_test.gd:108
+#: scripts/touch_test.gd:117
 #, c-format
 msgid "Difficulty %d/10 - %s"
 msgstr ""
 
-#: scripts/touch_test.gd:125
+#: scripts/touch_test.gd:134
 msgid "No demo for this mode yet"
 msgstr ""
 
-#: scripts/touch_test.gd:162
+#: scripts/touch_test.gd:171
 #, c-format
 msgid "Caught in %.1f s"
 msgstr ""
 
-#: scripts/touch_test.gd:164
+#: scripts/touch_test.gd:173
 #, c-format
 msgid "Accuracy %d%%"
 msgstr ""
 
-#: scripts/touch_test.gd:165
+#: scripts/touch_test.gd:174
 msgid "Caught!"
 msgstr ""
 
-#: scripts/touch_test.gd:167
-#: scripts/trip_screen.gd:195
+#: scripts/touch_test.gd:176
+#: scripts/trip_screen.gd:196
 msgid "It got away"
 msgstr ""
 
-#: scripts/touch_test.gd:189
+#: scripts/touch_test.gd:198
 #, c-format
 msgid "Caught %d  Lost %d"
 msgstr ""
 
-#: scripts/trip_screen.gd:146
+#: scripts/trip_screen.gd:147
 #, c-format
 msgid "Bag %d/%d"
 msgstr ""
 
-#: scripts/trip_screen.gd:167
+#: scripts/trip_screen.gd:168
 msgid "Something's biting!"
 msgstr ""
 
-#: scripts/trip_screen.gd:169
+#: scripts/trip_screen.gd:170
 #, c-format
 msgid "%d energy bar left"
 msgid_plural "%d energy bars left"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/trip_screen.gd:237
+#: scripts/trip_screen.gd:238
 #, c-format
 msgid "+%d XP. Level up! Level %d"
 msgstr ""
 
-#: scripts/trip_screen.gd:240
+#: scripts/trip_screen.gd:241
 #, c-format
 msgid "+%d XP"
 msgstr ""
 
-#: scripts/trip_screen.gd:242
+#: scripts/trip_screen.gd:243
 #, c-format
 msgid "Worth about %s"
 msgstr ""
 
-#: scripts/trip_screen.gd:243
+#: scripts/trip_screen.gd:244
 msgid "Keep"
 msgstr ""
 
-#: scripts/trip_screen.gd:300
+#: scripts/trip_screen.gd:301
 msgid "Out of energy"
 msgstr ""
 
-#: scripts/trip_screen.gd:301
+#: scripts/trip_screen.gd:302
 #, c-format
 msgid "%d fish caught this trip"
 msgid_plural "%d fish caught this trip"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/trip_screen.gd:302
+#: scripts/trip_screen.gd:303
 #, c-format
 msgid "Backpack: %d/%d cells"
 msgstr ""
 
-#: scripts/trip_screen.gd:303
+#: scripts/trip_screen.gd:304
 msgid "To the market"
 msgstr ""
 
@@ -1869,7 +1869,7 @@ msgstr ""
 msgid "AI"
 msgstr ""
 
-#: scripts/ui/ui_parts.gd:57
+#: scripts/ui/ui_parts.gd:76
 msgid "Copy"
 msgstr ""
 

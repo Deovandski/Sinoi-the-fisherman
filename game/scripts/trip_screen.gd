@@ -63,6 +63,7 @@ func _ready() -> void:
 	_sky.offset_top = STAGE_TOP
 	_sky.bottom_from = func() -> float: return _stage.meter_top() - 2.0
 	_scene.season = Seasons.now(_save)   # the backgrounds follow the seasons (issue #154)
+	_stage.season = _scene.season        # and so does the fight box (issue #173)
 	_scene.set_spot(str(_trip.get("spot", "")))
 	_scene.title = _water_name()
 	Sound.music("fishing_night" if _night else "fishing_day")

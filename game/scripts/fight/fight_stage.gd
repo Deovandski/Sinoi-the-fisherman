@@ -80,6 +80,12 @@ var _players: Array[AudioStreamPlayer] = []
 var _next_player := 0
 var _side := 120.0
 var _view: Control
+## The season the box is coloured for (issue #173): "spring", "summer",
+## "fall" or "winter" (Seasons.now(save)); "" is the plain look.
+var season := "":
+	set(value):
+		season = value
+		_apply_season()
 var _overlay: Control
 
 
@@ -97,6 +103,7 @@ func _ready() -> void:
 	_view.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_view.draw.connect(_draw_box)
 	add_child(_view)
+	_apply_season()
 	_overlay = Control.new()
 	_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -163,6 +170,35 @@ func meter_top() -> float:
 func line_target() -> Vector2:
 	var box := box_rect()
 	return Vector2(box.get_center().x, box.position.y)
+
+
+const SEASON_SHADER := "res://shaders/season_box.gdshader"
+## The box's water (behind every mode); the season shader recolours it.
+const BOX_WATER := Color("16324a")
+
+
+## Puts the season's colours on the box (a shader on the pad), or takes them off.
+func _apply_season() -> void:
+	if _view == null:
+		return
+	var look := FightCatalog.season_look(season)
+	if look.is_empty():
+		_view.material = null
+		return
+	var m := ShaderMaterial.new()
+	m.shader = load(SEASON_SHADER)
+	m.set_shader_parameter("water_from", BOX_WATER)
+	m.set_shader_parameter("water_to", Color(str(look.get("water", BOX_WATER.to_html(false)))))
+	m.set_shader_parameter("green_to", Color(str(look.get("green_to", "63c74d"))))
+	m.set_shader_parameter("green_amount", float(look.get("green_amount", 0.0)))
+	m.set_shader_parameter("saturation", float(look.get("saturation", 1.0)))
+	m.set_shader_parameter("tint", Color(str(look.get("tint", "ffffff"))))
+	m.set_shader_parameter("tint_amount", float(look.get("tint_amount", 0.0)))
+	# The signal colours stay the same all year.
+	var keep := [FightMode.GOLD, FightMode.GREEN, FightMode.RED, FightMode.CYAN, FightMode.WHITE]
+	m.set_shader_parameter("keep", PackedColorArray(keep))
+	m.set_shader_parameter("keep_count", keep.size())
+	_view.material = m
 
 
 func pad_side() -> float:
@@ -369,7 +405,7 @@ func _draw() -> void:
 ## section transition (a red pulse, then a yellow flash).
 func _draw_box() -> void:
 	var rect := Rect2(Vector2.ZERO, _view.size)
-	_view.draw_rect(rect, Color("16324a"))
+	_view.draw_rect(rect, BOX_WATER)
 	if mode != null:
 		mode.draw_pad(_view, true)
 	var i := 0

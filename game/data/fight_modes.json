@@ -1,6 +1,12 @@
 {
 	"_about": "Fight-box modes. Every mode can be played easy or hard: a tuning value written as [easy, hard] is blended by the difficulty (0 = easiest, 1 = hardest; the fight-box test's slider shows it as 0-10, default 5). A plain number stays the same at every difficulty. Meter changes are fractions of the catch meter (start 0.25, catch at 1.0, escape at 0). 'box' is the one fight box (Deovandski, 2026-12-02): a touch counts 'gap' game pixels ABOVE the finger, so the finger rests under what it plays and never covers it (40 px is about 13 mm on a typical phone), and every fight runs at 'speed' (0.8 = 80%) for leeway. A mode with its own 'gap' overrides it: 0 means the touch counts right under the finger (Reel Spin's disc, Tap Tempo's drum, Beat Notes). A chance below 0 in a tuning pair (Tap Tempo's 'sixteenth' and 'both') means it doesn't happen until the difficulty is high enough. See docs/white-paper/04-fight-box-modes.md.",
-	"box": {"gap": 40, "speed": 0.8},
+	"box": {"gap": 40, "speed": 0.8, "seasons": {
+		"_about": "The fight box in the season's colours (issue #173; Deovandski, 2026-12-03: 'add season palette coloring to the minigames'), like the fishing backgrounds (#154). 'green_to' is what leafy greens turn into ('green_amount' 0 to 1 how far), 'saturation' below 1 fades colours, 'tint' goes lightly over everything ('tint_amount'), 'water' replaces the box's water colour. The signal colours (good, bad, the target, touches) never change. Colours are the art palette's.",
+		"spring": {"water": "193c3e", "green_to": "63c74d", "green_amount": 0.35, "saturation": 1.1, "tint": "f6757a", "tint_amount": 0.08},
+		"summer": {"water": "4f2a0c", "green_to": "63c74d", "green_amount": 0.0, "saturation": 1.05, "tint": "feae34", "tint_amount": 0.1},
+		"fall": {"water": "4a1f24", "green_to": "d77643", "green_amount": 0.85, "saturation": 1.0, "tint": "feae34", "tint_amount": 0.14},
+		"winter": {"water": "2e1f45", "green_to": "c0cbdc", "green_amount": 0.9, "saturation": 0.55, "tint": "b55088", "tint_amount": 0.12}
+	}},
 	"modes": [
 		{
 			"id": "slide_guide",
