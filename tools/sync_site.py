@@ -258,6 +258,34 @@ def plain(text: str) -> str:
     return text.replace("**", "").replace("`", "")
 
 
+def full_blocks(text: str) -> list:
+    """The whole disclosure as plain-text blocks: {"t": "h1"|"h2"|"h3"|"p"|"li"|"quote", "s": words}."""
+    blocks, para = [], []
+
+    def flush():
+        if para:
+            blocks.append({"t": "p", "s": plain(" ".join(para))})
+            para.clear()
+
+    for line in text.split("\n"):
+        s = line.strip()
+        if not s:
+            flush()
+            continue
+        for mark, kind in (("### ", "h3"), ("## ", "h2"), ("# ", "h1"), ("- ", "li"), ("> ", "quote")):
+            if s.startswith(mark):
+                flush()
+                blocks.append({"t": kind, "s": plain(s[len(mark):])})
+                break
+        else:
+            if blocks and blocks[-1]["t"] == "li" and not para:
+                blocks[-1]["s"] += " " + plain(s)
+            else:
+                para.append(s)
+    flush()
+    return blocks
+
+
 def ai_info() -> str:
     """The game's AI info screen (issue #102): AI-DISCLOSURE.md's "At a glance" section, as JSON."""
     text = re.sub(r"<!--.*?-->", "", (ROOT / "AI-DISCLOSURE.md").read_text(encoding="utf-8"), flags=re.S)
@@ -271,8 +299,10 @@ def ai_info() -> str:
             groups.append({"title": plain(s[4:]), "items": []})
         elif s.startswith("- ") and groups:
             groups[-1]["items"].append(plain(s[2:]))
-    data = {"_about": "Written by tools/sync_site.py from the 'At a glance' section of AI-DISCLOSURE.md (the one source); "
-                      "don't edit it here. The game's AI info screen shows it (issue #102).", "groups": groups}
+    data = {"_about": "Written by tools/sync_site.py from AI-DISCLOSURE.md (the one source); don't edit it here. "
+                      "'groups' is its 'At a glance' section, for the game's AI info screen (issue #102); 'full' is the "
+                      "whole disclosure as blocks (h1, h2, h3, p, li, quote), for the in-game full disclosure (issue #109).",
+            "groups": groups, "full": full_blocks(text)}
     return json.dumps(data, indent="\t", ensure_ascii=False) + "\n"
 
 

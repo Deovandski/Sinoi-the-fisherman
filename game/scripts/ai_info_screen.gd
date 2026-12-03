@@ -1,7 +1,7 @@
 extends Control
 ## AI info (issue #102; Deovandski, 2026-12-03): in short, what in the game
 ## is made by people and what is made with AI, then a button to the full AI
-## disclosure on the website. The lists are the "At a glance" section of
+## disclosure (shown in the game since issue #109: ai_disclosure_screen.gd). The lists are the "At a glance" section of
 ## AI-DISCLOSURE.md, copied into data/ai_info.json by tools/sync_site.py
 ## (the one source; the website's AI disclosure page shows the same text).
 
@@ -56,7 +56,8 @@ func _ready() -> void:
 	var full := Button.new()
 	full.text = tr("Read the full AI disclosure")
 	full.custom_minimum_size = Vector2(0, 22)
-	full.pressed.connect(func(): OS.shell_open(Credits.link("ai")))
+	# Inside the game (issue #109): back comes back here.
+	full.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/ai_disclosure.tscn"))
 	box.add_child(full)
 	box.add_child(_gap(6))
 

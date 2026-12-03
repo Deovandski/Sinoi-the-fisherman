@@ -93,6 +93,8 @@ def collect() -> dict:
         add(po_escape(group["title"]), None, "#. data/ai_info.json (from AI-DISCLOSURE.md)")
         for item in group.get("items", []):
             add(po_escape(item), None, "#. data/ai_info.json (from AI-DISCLOSURE.md)")
+    for block in data("ai_info.json").get("full", []):
+        add(po_escape(block["s"]), None, "#. data/ai_info.json, full (from AI-DISCLOSURE.md)")
     return found
 
 
