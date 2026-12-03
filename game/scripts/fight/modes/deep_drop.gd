@@ -1,8 +1,10 @@
 extends FightMode
 ## Deep Drop (issue #168, Ridiculous Fishing's dive; chapter 11): the lure
-## sinks through the box; slide your finger left and right to steer it
-## around the fish and jellies coming up. The deeper it gets without a bump,
-## the better the fish: every few metres fills the meter, a bump drains it.
+## sinks through the box; slide the slider at the bottom left and right to
+## steer it around the fish and jellies coming up (Deo's playtest, #177:
+## only the slider steers, so it's clear where the finger goes). The deeper
+## it gets without a bump, the better the fish: every few metres fills the
+## meter, a bump drains it.
 
 const LURE_Y := 0.3
 
@@ -12,17 +14,23 @@ var things: Array = []   # {x, y, vx, r, jelly}
 var _next_mark := 10.0
 var _spawn := 0.0
 var _hurt := 0.0
+var slider: PadSlider
 
 
 func _start() -> void:
 	lure_x = side / 2.0
+	slider = PadSlider.new(Rect2(4.0, side - 15.0, side - 8.0, 12.0))
+
+
+func touch(index: int, at: Vector2, pressed: bool) -> float:
+	slider.touch(index, at, pressed)
+	return 0.0
 
 
 func _step(delta: float, fingers: Dictionary) -> float:
 	var out := 0.0
-	if not fingers.is_empty():
-		var fx: float = fingers.values()[0].x
-		lure_x = move_toward(lure_x, clampf(fx, 4.0, side - 4.0), delta * num("steer", 140.0))
+	if slider.step(fingers):
+		lure_x = move_toward(lure_x, clampf(slider.x(), 4.0, side - 4.0), delta * num("steer", 140.0))
 	var sink := num("sink", 30.0)
 	depth += sink * delta / 10.0
 	_spawn -= delta
@@ -74,7 +82,10 @@ func autoplay(_delta: float) -> Dictionary:
 		if score > best_score:
 			best_score = score
 			best = x
-	return {"fingers": {0: Vector2(best, side * 0.8)}}
+	var at := slider.point(best)
+	if slider.grabbed < 0:
+		return {"touches": [[0, at, true]]}
+	return {"fingers": {0: at}}
 
 
 func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
@@ -99,3 +110,4 @@ func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
 	canvas.draw_circle(lp, 2.5, c)
 	canvas.draw_arc(lp + Vector2(0, 3), 2.0, 0.0, PI, 6, WHITE, 1.0)
 	FightMode.text(canvas, Vector2(side - 14.0, 6.0), tr("%d m") % int(depth), WHITE)
+	slider.draw(canvas, GOLD)

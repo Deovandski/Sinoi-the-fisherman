@@ -6,13 +6,18 @@ extends FightMode
 
 const BOBBER_Y := 0.72
 const BOBBER_R := 4.0
-const HAND_R := 8.0
 
 var hand := Vector2(60, 100)
 var pieces: Array = []    # {p, v, r, hit, done}
 var _hand_prev := Vector2.INF
 var _spawn := 0.0
 var _bot_target := Vector2(60, 100)
+
+
+## The net's size: it grows with the difficulty, as the pieces come
+## faster and thicker (Deo's playtest, #177).
+func net_r() -> float:
+	return num("net", 9.0)
 
 
 func bobber() -> Vector2:
@@ -39,9 +44,9 @@ func _step(delta: float, fingers: Dictionary) -> float:
 		pc.v.y = move_toward(pc.v.y, num("speed", 36.0), 30.0 * delta)
 		pc.v.x = move_toward(pc.v.x, 0.0, 20.0 * delta)
 		pc.p += pc.v * delta
-		if not fingers.is_empty() and pc.p.distance_to(hand) < pc.r + HAND_R:
+		if not fingers.is_empty() and pc.p.distance_to(hand) < pc.r + net_r():
 			var n: Vector2 = (pc.p - hand).normalized()
-			pc.p = hand + n * (pc.r + HAND_R)
+			pc.p = hand + n * (pc.r + net_r())
 			var push := maxf(hand_v.length() * 0.6, 50.0)
 			pc.v = n * push
 		if not pc.hit and pc.p.distance_to(b) < pc.r + BOBBER_R:
@@ -76,18 +81,28 @@ func autoplay(delta: float) -> Dictionary:
 		if d < nearest and absf(pc.p.x - b.x) < 30.0:
 			nearest = d
 			var side_dir := -1.0 if pc.p.x > b.x else 1.0
-			target = pc.p + Vector2(side_dir * (pc.r + HAND_R - 2.0), 4.0)
+			target = pc.p + Vector2(side_dir * (pc.r + net_r() - 2.0), 4.0)
 	_bot_target = _bot_target.move_toward(target, delta * 220.0)
 	return {"fingers": {0: _bot_target}}
 
 
 func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
+	# Waves sliding down past the rising line, for a sense of motion.
+	var flow := num("speed", 36.0)
+	for k in 7:
+		var y := fposmod(time * flow + k * side / 7.0, side + 10.0) - 5.0
+		var pts := PackedVector2Array()
+		for i in 13:
+			var x := side * i / 12.0
+			pts.append(Vector2(x, y + sin(x * 0.12 + k * 1.7 + time * 2.0) * 1.5))
+		canvas.draw_polyline(pts, Color(1, 1, 1, 0.08), 1.0)
 	var b := bobber()
 	canvas.draw_line(Vector2(b.x, side), b, Color(1, 1, 1, 0.4), 1.0)
 	canvas.draw_circle(b, BOBBER_R, Color("e43b44"))
 	canvas.draw_rect(Rect2(b.x - BOBBER_R, b.y - 1, BOBBER_R * 2.0, 2), WHITE)
 	for pc in pieces:
 		canvas.draw_circle(pc.p, pc.r, Color("c0cbdc") if int(pc.r * 10) % 2 else Color("8f563b"))
-	ring(canvas, hand, HAND_R, GOLD, 1.5)
-	canvas.draw_line(hand + Vector2(-5, -5), hand + Vector2(5, 5), Color(GOLD, 0.5), 1.0)
-	canvas.draw_line(hand + Vector2(5, -5), hand + Vector2(-5, 5), Color(GOLD, 0.5), 1.0)
+	ring(canvas, hand, net_r(), GOLD, 1.5)
+	var c := net_r() * 0.6
+	canvas.draw_line(hand + Vector2(-c, -c), hand + Vector2(c, c), Color(GOLD, 0.5), 1.0)
+	canvas.draw_line(hand + Vector2(c, -c), hand + Vector2(-c, c), Color(GOLD, 0.5), 1.0)

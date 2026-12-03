@@ -540,16 +540,15 @@ msgstr ""
 msgid "It swam off"
 msgstr ""
 
-#: scripts/fight/modes/coral_spiral.gd:75
+#: scripts/fight/modes/coral_spiral.gd:78
 msgid "Dive!"
 msgstr ""
 
-#: scripts/fight/modes/coral_spiral.gd:89
-#: scripts/fight/modes/leap_run.gd:89
+#: scripts/fight/modes/coral_spiral.gd:92
 msgid "Ouch!"
 msgstr ""
 
-#: scripts/fight/modes/coral_spiral.gd:99
+#: scripts/fight/modes/coral_spiral.gd:102
 msgid "Turn the coral!"
 msgstr ""
 
@@ -566,8 +565,7 @@ msgid "Across!"
 msgstr ""
 
 #: scripts/fight/modes/current_crossing.gd:119
-#: scripts/fight/modes/deep_drop.gd:44
-#: scripts/fight/modes/leap_run.gd:67
+#: scripts/fight/modes/deep_drop.gd:52
 msgid "Bump!"
 msgstr ""
 
@@ -575,8 +573,8 @@ msgstr ""
 msgid "The current pulls: keep going!"
 msgstr ""
 
-#: scripts/fight/modes/deep_drop.gd:52
-#: scripts/fight/modes/deep_drop.gd:101
+#: scripts/fight/modes/deep_drop.gd:60
+#: scripts/fight/modes/deep_drop.gd:112
 #, c-format
 msgid "%d m"
 msgstr ""
@@ -657,8 +655,8 @@ msgstr ""
 msgid "Wrap it %d times"
 msgstr ""
 
-#: scripts/fight/modes/leap_run.gd:98
-msgid "Hold to swim up!"
+#: scripts/fight/modes/leap_hold.gd:70
+msgid "Back into the wave!"
 msgstr ""
 
 #: scripts/fight/modes/leaping_catch.gd:39
@@ -673,9 +671,8 @@ msgstr ""
 msgid "Grabbed"
 msgstr ""
 
-#: scripts/fight/modes/line_guard.gd:51
+#: scripts/fight/modes/line_guard.gd:56
 #: scripts/fight/modes/river_run.gd:99
-#: scripts/fight/modes/twin_lures.gd:54
 msgid "Snag!"
 msgstr ""
 
@@ -878,15 +875,15 @@ msgstr ""
 msgid "Keep up!"
 msgstr ""
 
-#: scripts/fight/modes/wave_ride.gd:79
+#: scripts/fight/modes/wave_ride.gd:112
 msgid "Smooth!"
 msgstr ""
 
-#: scripts/fight/modes/wave_ride.gd:85
+#: scripts/fight/modes/wave_ride.gd:118
 msgid "Splash!"
 msgstr ""
 
-#: scripts/fight/modes/wave_ride.gd:92
+#: scripts/fight/modes/wave_ride.gd:125
 msgid "Too slow! Dive down the waves."
 msgstr ""
 
@@ -2314,20 +2311,12 @@ msgstr ""
 msgid "Index and middle finger: keep one on each square. They drift at different speeds."
 msgstr ""
 
-#. data/fight_modes.json: leap_run.name
+#. data/fight_modes.json: leap_hold.name
 msgid "Leap Run"
 msgstr ""
 
-#. data/fight_modes.json: leap_run.hint
-msgid "The fish swims upstream between rocks. Tap anywhere and it kicks up; let it be and it sinks. Slip through the gaps."
-msgstr ""
-
-#. data/fight_modes.json: leap_hold.name
-msgid "Leap Run: Hold"
-msgstr ""
-
 #. data/fight_modes.json: leap_hold.hint
-msgid "Like Leap Run, but hold to swim up and let go to sink. Slip through the gaps between the rocks."
+msgid "A wave of current flows in. Hold anywhere to swim up, let go to sink: keep the fish inside the wave."
 msgstr ""
 
 #. data/fight_modes.json: river_run.name
@@ -2368,14 +2357,6 @@ msgstr ""
 
 #. data/fight_modes.json: reef_slide.hint
 msgid "Swipe and the fish slides until it hits the coral. Pick up pearls and reach the hook before the tide wears you down."
-msgstr ""
-
-#. data/fight_modes.json: twin_lures.name
-msgid "Twin Lures"
-msgstr ""
-
-#. data/fight_modes.json: twin_lures.hint
-msgid "Two lures on one ring. Press the left half of the box to turn it one way, the right half the other. Keep both lures off the driftwood."
 msgstr ""
 
 #. data/fight_modes.json: line_guard.name
