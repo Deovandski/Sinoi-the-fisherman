@@ -108,7 +108,9 @@ godot --headless --path game -s res://tests/test_assets.gd
 godot --headless --path game -s res://tests/test_intro.gd
 godot --headless --path game -s res://tests/test_trips.gd
 godot --headless --path game -s res://tests/test_markets.gd
+godot --headless --path game -s res://tests/test_money.gd
 python3 tools/world_map.py                                              # after the Vraki route table or travel map changes: game/data/routes.json + the placeholder map
+python3 tools/ball_icons.py                                             # after the series' ball art changes: the money icons (game/assets/placeholder/ui/)
 python3 tools/mock_art.py                                               # after changing the mock art: redraws game/assets/placeholder/ and docs/art/mock/
 mkdir -p site/play && godot --headless --path game --export-release "Web" ../site/play/index.html && python3 tools/web_postexport.py site/play
 python3 tools/build_llms_full.py site                                   # after the export

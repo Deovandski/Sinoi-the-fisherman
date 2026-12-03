@@ -169,7 +169,7 @@ func _on_caught() -> void:
 	_scene.caught(FishCatalog.art(_catch.fish, 16))
 	_dialog.open(FishCatalog.art(_catch.fish, 32), tr("Caught %s!") % tr(fish.name), [
 		"%s, %.1f cm" % [tr(reward.quality_name), reward.size_cm],
-		tr("Worth about %d pearls") % int(_catch.value),
+		Money.text(tr("Worth about %s"), [int(_catch.value)], 8, Color("c9dbe4")),
 	], [tr("Keep"), tr("Throw back")], _stage.position + _stage.box_rect().get_center())
 
 

@@ -94,7 +94,9 @@ func _card(fish: Dictionary, e: Dictionary, names: Array) -> Control:
 	var quality := func(key: String) -> String: return tr(str(names[clampi(int(e.get(key, 0)), 0, names.size() - 1)]))
 	column.add_child(_line(tr("Caught: %d   Best: %s") % [caught, quality.call("best_quality")]))
 	column.add_child(_line(tr("Biggest: %.1f cm (%s)") % [float(e.get("biggest_cm", 0.0)), quality.call("biggest_quality")]))
-	column.add_child(_line(tr("Average payoff: %s") % Balls.format(Journal.average_pearls(e))))
+	var payoff := Money.text(tr("Average payoff: %s"), [roundi(Journal.average_pearls(e))], 7, Color("c9dbe4"))
+	payoff.alignment = BoxContainer.ALIGNMENT_BEGIN
+	column.add_child(payoff)
 	column.add_child(_line(tr("First caught: %s") % str(e.get("first_caught_at", "")).left(10)))
 	if region != "":
 		column.add_child(_line(tr("Region: %s") % tr(region)))

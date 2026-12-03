@@ -1,0 +1,48 @@
+extends SceneTree
+## Money as ball pictures (issue #73).
+
+var _failures := 0
+
+
+func _init() -> void:
+	_check(Money.split(130) == [[2, "amethyst"], [30, "pearl"]], "130 pearls is 2 amethysts and 30 pearls")
+	_check(Money.split(0) == [[0, "pearl"]], "nothing shows as 0 pearls")
+	_check(Money.split(5555) == [[1, "sapphire"], [1, "aquamarine"], [1, "amethyst"], [5, "pearl"]], "every ball, biggest first")
+	_check(Money.split(500) == [[1, "aquamarine"]], "round amounts show one ball")
+	for ball in ["pearl", "amethyst", "aquamarine", "sapphire"]:
+		for px in [9, 16]:
+			var tex := Money.icon(ball, px)
+			_check(tex != null and tex.get_width() == px, "%s has a %d px icon" % [ball, px])
+		_check(Money.ball_name(ball) != "", "%s has a name for the money panel" % ball)
+	var rates := MoneyInfo.rates()
+	_check(rates.size() == 3 and rates[0].begins_with("1 Sapphire = 10") and rates[2].begins_with("1 Amethyst = 50"), "the panel's exchange rates: %s" % [rates])
+
+	var m := Money.new(130)
+	_check(m.get_child_count() == 4, "a display has a number and a picture per ball")
+	_check((m.get_child(1) as TextureRect).texture == Money.icon("amethyst"), "pictures, not names")
+	m.amount = 7
+	_check(m.get_child_count() == 2 and (m.get_child(0) as Label).text == "7", "changing the amount redraws it")
+	m.free()
+
+	var row := Money.text("Need %s (you have %s)", [25, 4])
+	var kinds := []
+	for c in row.get_children():
+		kinds.append("money" if c is Money else (c as Label).text)
+	_check(kinds == ["Need", "money", "(you have", "money", ")"], "words and amounts in order: %s" % [kinds])
+	row.free()
+
+	var b := Money.button("Travel: %s", [55], func(): pass)
+	_check(b.text == "" and b.get_meta("money_row") is HBoxContainer and b.custom_minimum_size.x > 20.0, "a money button shows its amount as pictures")
+	Money.plain(b, "You are here")
+	_check(b.text == "You are here" and not b.has_meta("money_row"), "and can go back to plain words")
+	b.free()
+
+	if _failures == 0:
+		print("All money tests passed.")
+	quit(1 if _failures > 0 else 0)
+
+
+func _check(condition: bool, label: String) -> void:
+	if not condition:
+		_failures += 1
+		print("  FAIL ", label)

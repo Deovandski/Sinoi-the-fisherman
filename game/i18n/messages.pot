@@ -11,7 +11,7 @@ msgstr ""
 #: scripts/assets_screen.gd:34
 #: scripts/debug_menu.gd:24
 #: scripts/ui/ui_parts.gd:43
-#: scripts/world_map.gd:34
+#: scripts/world_map.gd:35
 msgid "< Back"
 msgstr ""
 
@@ -99,12 +99,12 @@ msgid "+%d more"
 msgstr ""
 
 #: scripts/backpack/pack_overlay.gd:65
-#: scripts/backpack_test.gd:58
+#: scripts/backpack_test.gd:62
 msgid "Turn"
 msgstr ""
 
 #: scripts/backpack/pack_overlay.gd:65
-#: scripts/backpack_test.gd:59
+#: scripts/backpack_test.gd:63
 #: scripts/trip_screen.gd:173
 msgid "Throw back"
 msgstr ""
@@ -122,30 +122,30 @@ msgstr ""
 msgid "Drag the fish into the backpack, or throw it back."
 msgstr ""
 
-#: scripts/backpack_test.gd:30
+#: scripts/backpack_test.gd:31
 #, c-format
 msgid "Backpack %d x %d"
 msgstr ""
 
-#: scripts/backpack_test.gd:56
+#: scripts/backpack_test.gd:60
 #, c-format
 msgid "Add %s"
 msgstr ""
 
-#: scripts/backpack_test.gd:60
+#: scripts/backpack_test.gd:64
 msgid "Empty"
 msgstr ""
 
-#: scripts/backpack_test.gd:103
+#: scripts/backpack_test.gd:107
 msgid "Drag it into the backpack"
 msgstr ""
 
-#: scripts/backpack_test.gd:135
+#: scripts/backpack_test.gd:139
 #, c-format
-msgid "%d/%d cells, ~%d pearls"
+msgid "%d/%d cells, about"
 msgstr ""
 
-#: scripts/backpack_test.gd:154
+#: scripts/backpack_test.gd:159
 #: scripts/fish_test.gd:246
 #: scripts/touch_test.gd:212
 msgid "Results copied"
@@ -164,7 +164,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: scripts/debug_menu.gd:26
-#: scripts/main.gd:71
+#: scripts/main.gd:72
 msgid "Debug"
 msgstr ""
 
@@ -416,11 +416,6 @@ msgid_plural "%d sections"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/fish_test.gd:87
-#, c-format
-msgid "%d-%d pearls"
-msgstr ""
-
 #: scripts/fish_test.gd:110
 #: scripts/trip_screen.gd:132
 #, c-format
@@ -440,7 +435,7 @@ msgstr ""
 
 #: scripts/fish_test.gd:130
 #, c-format
-msgid "+%d pearls"
+msgid "+%s"
 msgstr ""
 
 #: scripts/fish_test.gd:131
@@ -516,17 +511,17 @@ msgstr ""
 msgid "Average payoff: %s"
 msgstr ""
 
-#: scripts/journal_screen.gd:98
+#: scripts/journal_screen.gd:100
 #, c-format
 msgid "First caught: %s"
 msgstr ""
 
-#: scripts/journal_screen.gd:100
+#: scripts/journal_screen.gd:102
 #, c-format
 msgid "Region: %s"
 msgstr ""
 
-#: scripts/journal_screen.gd:107
+#: scripts/journal_screen.gd:109
 #, c-format
 msgid "Read more on %s"
 msgstr ""
@@ -548,24 +543,25 @@ msgstr ""
 msgid "Made for touch screens. A mouse works for testing."
 msgstr ""
 
-#: scripts/main.gd:68
+#: scripts/main.gd:69
 msgid "Play"
 msgstr ""
 
-#: scripts/main.gd:84
+#: scripts/main.gd:85
 msgid "eBooks on Amazon"
 msgstr ""
 
-#: scripts/main.gd:85
+#: scripts/main.gd:86
 msgid "World Lore"
 msgstr ""
 
-#: scripts/main.gd:125
+#: scripts/main.gd:129
 #, c-format
-msgid "Pearls: %d   Catches: %d"
+msgid "%s   Catches: %d"
 msgstr ""
 
-#: scripts/main.gd:126
+#: scripts/main.gd:130
+#: scripts/world_map.gd:88
 #, c-format
 msgid "At %s"
 msgstr ""
@@ -602,8 +598,13 @@ msgstr ""
 msgid "Day %d. Prices change every day, and every market pays its own. Tap a fish to keep it."
 msgstr ""
 
-#: scripts/market_screen.gd:95
-#: scripts/play_map.gd:222
+#: scripts/market_screen.gd:88
+#, c-format
+msgid "Sell: %s"
+msgstr ""
+
+#: scripts/market_screen.gd:93
+#: scripts/play_map.gd:217
 #: scripts/trip_screen.gd:230
 msgid "Sleep"
 msgstr ""
@@ -614,19 +615,14 @@ msgstr ""
 
 #: scripts/market_screen.gd:170
 #, c-format
-msgid "Sell %d fish: %d pearls"
-msgid_plural "Sell %d fish: %d pearls"
+msgid "Sell %d fish: %s"
+msgid_plural "Sell %d fish: %s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/market_screen.gd:172
+#: scripts/market_screen.gd:183
 #, c-format
-msgid "%d pearls"
-msgstr ""
-
-#: scripts/market_screen.gd:179
-#, c-format
-msgid "Sold for %d pearls."
+msgid "Sold for %s."
 msgstr ""
 
 #: scripts/play_map.gd:48
@@ -645,7 +641,7 @@ msgid "Nothing to fish here yet."
 msgstr ""
 
 #: scripts/play_map.gd:147
-#: scripts/world_map.gd:119
+#: scripts/world_map.gd:129
 #, c-format
 msgid "Water: %s"
 msgstr ""
@@ -665,57 +661,57 @@ msgstr ""
 msgid "Night"
 msgstr ""
 
-#: scripts/play_map.gd:165
+#: scripts/play_map.gd:164
 #, c-format
-msgid "Go fishing: %d pearls"
+msgid "Go fishing: %s"
 msgstr ""
 
-#: scripts/play_map.gd:175
+#: scripts/play_map.gd:172
 msgid "No way there from here."
 msgstr ""
 
-#: scripts/play_map.gd:180
-#: scripts/world_map.gd:111
+#: scripts/play_map.gd:177
+#: scripts/world_map.gd:117
 #, c-format
 msgid "%d circle"
 msgid_plural "%d circles"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/play_map.gd:184
-#: scripts/world_map.gd:126
+#: scripts/play_map.gd:181
+#: scripts/world_map.gd:136
 #, c-format
 msgid "Fishing: %s"
 msgstr ""
 
-#: scripts/play_map.gd:184
+#: scripts/play_map.gd:181
 msgid "Nothing to fish there yet."
 msgstr ""
 
-#: scripts/play_map.gd:190
-#: scripts/world_map.gd:115
+#: scripts/play_map.gd:186
+#: scripts/world_map.gd:122
 #, c-format
-msgid "Travel: %d pearls"
+msgid "Travel: %s"
 msgstr ""
 
-#: scripts/play_map.gd:193
-#: scripts/world_map.gd:115
+#: scripts/play_map.gd:188
+#: scripts/world_map.gd:124
 #, c-format
-msgid "Need %d pearls (you have %d)"
+msgid "Need %s (you have %s)"
 msgstr ""
 
-#: scripts/play_map.gd:220
+#: scripts/play_map.gd:215
 msgid "Sinoi is out of energy. Sleep first."
 msgstr ""
 
-#: scripts/play_map.gd:230
+#: scripts/play_map.gd:225
 #, c-format
-msgid "A trip costs %d pearls; you have %d."
+msgid "A trip costs %s; you have %s."
 msgstr ""
 
-#: scripts/play_map.gd:249
+#: scripts/play_map.gd:247
 #, c-format
-msgid "Day %d · %d pearls"
+msgid "Day %d · %s"
 msgstr ""
 
 #: scripts/touch_test.gd:89
@@ -772,7 +768,7 @@ msgstr[1] ""
 
 #: scripts/trip_screen.gd:172
 #, c-format
-msgid "Worth about %d pearls"
+msgid "Worth about %s"
 msgstr ""
 
 #: scripts/trip_screen.gd:173
@@ -809,37 +805,63 @@ msgstr ""
 msgid "Hard"
 msgstr ""
 
+#: scripts/ui/money.gd:84
+msgid "Pearl"
+msgstr ""
+
+#: scripts/ui/money.gd:86
+msgid "Amethyst"
+msgstr ""
+
+#: scripts/ui/money.gd:88
+msgid "Aquamarine"
+msgstr ""
+
+#: scripts/ui/money.gd:90
+msgid "Sapphire"
+msgstr ""
+
+#: scripts/ui/money_info.gd:80
+#, c-format
+msgid "%d pearl in all"
+msgid_plural "%d pearls in all"
+msgstr[0] ""
+msgstr[1] ""
+
+#: scripts/ui/money_info.gd:81
+msgid "Exchange rates"
+msgstr ""
+
+#: scripts/ui/money_info.gd:84
+msgid "Tap to close"
+msgstr ""
+
 #: scripts/ui/ui_parts.gd:48
 msgid "Copy"
 msgstr ""
 
-#: scripts/world_map.gd:41
+#: scripts/world_map.gd:44
 #, c-format
-msgid "+%d (test)"
+msgid "+%s (test)"
 msgstr ""
 
-#: scripts/world_map.gd:83
-#, c-format
-msgid "At %s, %d pearls"
-msgstr ""
-
-#: scripts/world_map.gd:87
+#: scripts/world_map.gd:93
 msgid "Tap a place to see the way there."
 msgstr ""
 
-#: scripts/world_map.gd:96
+#: scripts/world_map.gd:102
 msgid "You are here"
 msgstr ""
 
-#: scripts/world_map.gd:102
+#: scripts/world_map.gd:108
 msgid "No road or sea lane leads there."
 msgstr ""
 
-#: scripts/world_map.gd:103
+#: scripts/world_map.gd:109
 msgid "Can't go there"
 msgstr ""
 
-#: scripts/world_map.gd:126
+#: scripts/world_map.gd:136
 msgid "No fishing spot here yet"
 msgstr ""
 

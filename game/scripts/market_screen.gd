@@ -12,8 +12,8 @@ var _bag: Backpack
 var _list: VBoxContainer
 var _rows := {}           # piece id -> Button (toggle: on = sell it)
 var _sell: Button
-var _note: Label
-var _purse: Label
+var _note: HBoxContainer
+var _purse: Money
 
 
 func _ready() -> void:
@@ -44,7 +44,7 @@ func _ready() -> void:
 	title.add_theme_color_override("font_color", Color("f3e3b3"))
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(title)
-	_purse = UiParts.small_label(Color("ffd166"))
+	_purse = Money.new(0, 8, Color("ffd166"))
 	top.add_child(_purse)
 
 	var sub := UiParts.small_label(Color("c0cbdc"))
@@ -70,11 +70,11 @@ func _ready() -> void:
 	_list.add_theme_constant_override("separation", 2)
 	scroll.add_child(_list)
 
-	_note = UiParts.small_label(Color("ffd166"))
+	_note = HBoxContainer.new()
 	_note.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
 	_note.offset_top = -48
-	_note.offset_bottom = -38
-	_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_note.offset_bottom = -36
+	_note.alignment = BoxContainer.ALIGNMENT_CENTER
 	add_child(_note)
 
 	var row := HBoxContainer.new()
@@ -85,10 +85,8 @@ func _ready() -> void:
 	row.offset_bottom = -12
 	row.add_theme_constant_override("separation", 4)
 	add_child(row)
-	_sell = Button.new()
+	_sell = Money.button(tr("Sell: %s"), [0], _on_sell)
 	_sell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_sell.add_theme_font_size_override("font_size", 8)
-	_sell.pressed.connect(_on_sell)
 	row.add_child(_sell)
 	if Market.after_trip:
 		var sleep := Button.new()
@@ -136,11 +134,13 @@ func _build_rows() -> void:
 		what.clip_text = true
 		what.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		line.add_child(what)
-		var cost := UiParts.small_label(Color("ffd166"))
-		cost.text = "%d %s" % [price, ("+%d%%" % change) if change >= 0 else ("%d%%" % change)]
-		cost.add_theme_color_override("font_color", Color("63c74d") if change > 3 else (Color("e43b44") if change < -3 else Color("ffd166")))
-		cost.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var cost := Money.new(price, 7, Color("ffd166"))
+		cost.interactive = false
 		line.add_child(cost)
+		var trend := UiParts.small_label(Color("63c74d") if change > 3 else (Color("e43b44") if change < -3 else Color("ffd166")))
+		trend.text = ("+%d%%" % change) if change >= 0 else ("%d%%" % change)
+		trend.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		line.add_child(trend)
 		b.set_meta("piece", piece)
 		b.set_meta("price", price)
 		_list.add_child(b)
@@ -167,16 +167,20 @@ func _refresh() -> void:
 		if _rows[id].button_pressed:
 			total += int(_rows[id].get_meta("price"))
 			count += 1
-	_sell.text = tr_n("Sell %d fish: %d pearls", "Sell %d fish: %d pearls", count) % [count, total]
+	Money.relabel(_sell, tr_n("Sell %d fish: %s", "Sell %d fish: %s", count) % [count, "%s"], [total])
 	_sell.disabled = count == 0
-	_purse.text = tr("%d pearls") % int(_save.get("pearls", 0))
+	_sell.queue_redraw()
+	_purse.amount = int(_save.get("pearls", 0))
 
 
 func _on_sell() -> void:
 	var earned := Market.sell(_save, _bag, _chosen(), _place)
 	_save.play.backpack = _bag.to_dict()
 	SaveManager.save_local()
-	_note.text = tr("Sold for %d pearls.") % earned
+	for child in _note.get_children():
+		_note.remove_child(child)
+		child.queue_free()
+	_note.add_child(Money.text(tr("Sold for %s."), [earned], 8, Color("ffd166")))
 	_build_rows()
 
 

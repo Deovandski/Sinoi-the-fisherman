@@ -193,3 +193,7 @@ Status: **Kept** (in the design), **Cut** (rejected), **Testing** (prototype exi
 | 2026-12-02 | Fish can be tied to places ('places') and be rarer ('bite') | Claude (#70) | Done | The Fihi lives only in Lukewarm Lake and shouldn't bite every time *(inferred)* | [10 main loop](10-main-loop.md) |
 | 2026-12-02 | Bahyum has nowhere to fish; Sinoi fishes from Tolerideme | Deo (#70) | Decided | Bahyum has no lakes | [09 world map](09-world-map.md) |
 | 2026-12-02 | Start with 25 pearls (was 30), set when Play starts the game | Deo (#72) | Decided | Deo's call; set at Play so pearls won in the Debug fish test don't carry into the game *(the second part inferred)* | [10 main loop](10-main-loop.md) |
+| 2026-12-02 | Money as ball pictures everywhere, no ball names; tap for names and rates | Deo (#73) | Done | The balls are the series' currency; pictures read faster than words *(inferred)* | [10 main loop](10-main-loop.md) |
+| 2026-12-02 | Money icons drawn from the series' ball art by a script, not shrunk straight | Claude (#73) | Done | Straight shrinking to 9 px made the four balls look alike *(inferred)* | [10 main loop](10-main-loop.md) |
+| 2026-12-02 | Amounts on buttons don't open the money panel (the button wins) | Claude (#73) | Testing | A tap on "Travel: 25" should travel *(inferred)* | [10 main loop](10-main-loop.md) |
+| 2026-12-02 | The fish test's intro card drops its pearl range | Claude (#73) | Done | The card is drawn text, with no room for ball pictures; the Journal shows payoffs *(inferred)* | [06 fish fights](06-fish-fights.md) |

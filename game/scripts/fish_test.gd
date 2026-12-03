@@ -84,7 +84,7 @@ func _select(index: int) -> void:
 	_stage.play(_fight.make_mode(_stage.pad_side()), {
 		"title": tr(e.name),
 		"body": "%s\n\n%s" % [tr(e.get("description", "")), _fight.sections_summary()],
-		"footer": "%s - %s - %s" % [tr_n("%d section", "%d sections", count) % count, e.get("curve", "climb"), tr("%d-%d pearls") % [int(e.pearls[0]), int(e.pearls[1])]],
+		"footer": "%s - %s" % [tr_n("%d section", "%d sections", count) % count, e.get("curve", "climb")],
 	})
 	_refresh_meter()
 
@@ -127,7 +127,7 @@ func _on_changed(amount: float) -> void:
 			_scene.caught(FishCatalog.art(id, 16))
 			_dialog.open(FishCatalog.art(id, 32), tr("Caught %s!") % tr(_fight.fish.name), [
 				"%s, %.1f cm" % [tr(reward.quality_name), reward.size_cm],
-				tr("+%d pearls") % reward.pearls + bonus,
+				Money.text(tr("+%s") + bonus, [int(reward.pearls)], 8, Color("c9dbe4")),
 				tr("Streak %d (best %d)") % [_streak, _best_streak],
 			], [tr("OK")], _box_centre())
 		FishFight.Result.ESCAPED:
