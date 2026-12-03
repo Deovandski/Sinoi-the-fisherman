@@ -92,7 +92,7 @@ Deovandski (2026-12-02): to unlock some things, give **treasures** (found while 
 
 ## Places with nothing to do yet
 
-Sundeath, Gandew and Hifuna have no water to fish. They stay on the map and can be travelled to (the routes pass through them), but for now the trip only costs pearls. Something to do there comes later (errands, above).
+Sundeath, Gandew, Hifuna and Bahyum have no water to fish (Bahyum: Deovandski, 2026-12-02; Sinoi fishes from Tolerideme instead). They stay on the map and can be travelled to (the routes pass through them), but for now the trip only costs pearls. Something to do there comes later (errands, above).
 
 ## Save
 

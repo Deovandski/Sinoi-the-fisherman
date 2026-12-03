@@ -188,3 +188,7 @@ Status: **Kept** (in the design), **Cut** (rejected), **Testing** (prototype exi
 | 2026-12-02 | Keep fish unsold to sell at a better market later | Claude (#60) | Testing | Turns the price differences into a reason to travel *(inferred)* | [10 main loop](10-main-loop.md) |
 | 2026-12-02 | Every place has a market except Hifuna | Claude (#60) | Testing | Hifuna is the irradiated north; the rest are towns and cities *(inferred)* | [10 main loop](10-main-loop.md) |
 | 2026-12-02 | Desert towns (Sundeath, Gandew) pay extra for any fish | Claude (#60) | Idea | A reason to go there before errands exist; not done, since Deo said there's no reason to go there yet *(inferred)* | [10 main loop](10-main-loop.md) |
+| 2026-12-02 | Add the Fihi, the canon man-eating platypus-eel of Lukewarm Lake | Claude, Deo agreed (#70) | Done | A canon fish for the lake now confirmed by Flatland; a reason to fish there | [06 fish fights](06-fish-fights.md) |
+| 2026-12-02 | Fihi fight: Wake Trail, Tap Tempo (its shocks), Reel Spin, all hard | Claude (#70) | Testing | It swims like an eel, shocks in bursts, and is huge *(inferred)* | [06 fish fights](06-fish-fights.md) |
+| 2026-12-02 | Fish can be tied to places ('places') and be rarer ('bite') | Claude (#70) | Done | The Fihi lives only in Lukewarm Lake and shouldn't bite every time *(inferred)* | [10 main loop](10-main-loop.md) |
+| 2026-12-02 | Bahyum has nowhere to fish; Sinoi fishes from Tolerideme | Deo (#70) | Decided | Bahyum has no lakes | [09 world map](09-world-map.md) |

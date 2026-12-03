@@ -82,6 +82,7 @@ About 60 to 80 sprites and 15 animations. Priority 1 is the smallest set that ma
 | 1 | Water tiles | 1 set, 4-frame loop | 16 x 16 |
 | 1 | Fish: Sanbi + 3 common fish | 4 fish x 3 sizes | 16, 32, 12 px |
 | 2 | 8 more Sanbi-region fish | 8 fish x 3 sizes | 16, 32, 12 px |
+| 2 | Fihi (canon, Lukewarm Lake): a platypus-eel, holds elemental charge; the big ones eat people | 1 fish x 3 sizes | 16, 32, 12 px; mock in `game/assets/placeholder/fish/fish_fihi_*` |
 | 2 | True Sanbi King (legendary) | 1 fish x 3 sizes | 16, 48, 12 px |
 | 2 | Fish shadow swimming in the water | 1 animation | 16 x 8 |
 | 2 | Rod upgrades | 3 more rods | layer |

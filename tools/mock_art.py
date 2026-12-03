@@ -499,11 +499,48 @@ def draw_fish(spec, n):
     return img
 
 
+def draw_fihi(n):
+    """The Fihi (canon, World Lore: a platypus-eel that stores elemental
+    energy and shocks things): a long wavy eel body, a flat duck bill, a
+    ribbon fin along its back, and sparks."""
+    img = new(n, n)
+    s = n / 32.0
+    mid = n * 0.52
+    x0, x1 = 2 * s, 24 * s
+    for xi in range(int(x0), int(x1) + 1):
+        u = (xi - x0) / (x1 - x0)                      # 0 tail .. 1 head
+        cy = mid + math.sin(u * math.pi * 1.6) * 2.2 * s
+        half = 0.8 + 3.2 * s * min(1.0, 0.25 + u)
+        for yi in range(int(cy - half), int(cy + half) + 1):
+            c = "teal_dk" if yi < cy - half * 0.3 else ("green_dk" if yi < cy + half * 0.45 else "sand")
+            put(img, xi, yi, c)
+        if n >= 16 and xi % 2 == 0 and u < 0.85:
+            put(img, xi, cy - half - 1, "green")       # the ribbon fin
+    hy = mid + math.sin(1.6 * math.pi) * 2.2 * s
+    ellipse(img, 24.5 * s, hy, 3.6 * s, 3.4 * s, "green_dk")
+    ellipse(img, 24.5 * s, hy - 1.8 * s, 3.2 * s, 1.4 * s, "teal_dk")
+    # The bill: flat and wide, like a platypus's.
+    rect(img, 27 * s, hy - 1.2 * s, 31 * s, hy + 1.0 * s, "grey_dk")
+    rect(img, 27 * s, hy - 1.2 * s, 31 * s, hy - 1.2 * s + max(0, s - 1), "grey")
+    put(img, 25.5 * s, hy - 1.2 * s, "ink")             # eye
+    if n >= 32:
+        put(img, 25.5 * s - 1, hy - 1.2 * s, "yellow")
+    outline(img, "ink")
+    if n >= 16:
+        # Sparks: it's holding a charge.
+        for sx, sy, c in ((9, 8, "yellow"), (17, 24, "cyan"), (5, 22, "cyan"), (20, 7, "yellow")):
+            put(img, sx * s, sy * s, c)
+            if n >= 32:
+                put(img, sx * s + 1, sy * s - 1, c)
+                put(img, sx * s - 1, sy * s + 1, c)
+    return img
+
+
 def build_fish():
     out = {}
-    for fid, spec in FISH.items():
+    for fid, spec in list(FISH.items()) + [("fihi", None)]:
         for n, label in ((12, "marker12"), (16, "icon16"), (32, "big32")):
-            img = draw_fish(spec, n)
+            img = draw_fihi(n) if fid == "fihi" else draw_fish(spec, n)
             save(img, os.path.join(OUT, "fish", "fish_%s_%s.png" % (fid, label)))
             out[(fid, n)] = img
     return out

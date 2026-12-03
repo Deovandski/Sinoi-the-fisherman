@@ -20,6 +20,17 @@ func _init() -> void:
 	for kind in Travel.KINDS:
 		for night in [false, true]:
 			_check(not Trip.pool(kind, night).is_empty(), "something bites in %s water by %s" % [kind, "night" if night else "day"])
+	# The Fihi bites only at Lukewarm Lake (Flatland), and less often.
+	_check(_ids(Trip.pool("lake", false, "Flatland")).has("fihi"), "the Fihi bites at Lukewarm Lake")
+	_check(not _ids(Trip.pool("lake", true, "Tolerideme")).has("fihi") and not _ids(Trip.pool("lake", false)).has("fihi"), "the Fihi bites nowhere else")
+	var r_fihi := RandomNumberGenerator.new()
+	r_fihi.seed = 7
+	var fihi := 0
+	for i in 2000:
+		if str(Trip.pick("lake", false, r_fihi, "Flatland").id) == "fihi":
+			fihi += 1
+	_check(fihi > 250 and fihi < 550, "the Fihi bites about half as often as the others (%d of 2000)" % fihi)
+	_check(Travel.fishing("Bahyum").is_empty() and not Travel.fishing("Tolerideme").is_empty(), "Bahyum has nowhere to fish; Tolerideme does")
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 3
 	for i in 20:

@@ -98,7 +98,7 @@ func _next_fish() -> void:
 	if int(_save.play.get("energy", 0)) <= 0:
 		_trip_over()
 		return
-	var fish := Trip.pick(str(_trip.get("kind", "shore")), _night, _rng)
+	var fish := Trip.pick(str(_trip.get("kind", "shore")), _night, _rng, str(_trip.get("place", "")))
 	_fight = FishFight.new(fish, _stage.pad_side())
 	if _night:
 		_fight.difficulty_bonus = Trip.night_difficulty()

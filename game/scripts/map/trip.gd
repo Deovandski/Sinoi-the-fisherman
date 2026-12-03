@@ -56,22 +56,34 @@ static func new_play() -> Dictionary:
 	return {"intro_seen": false, "day": 1, "energy": max_energy(), "trip": {}, "backpack": {}}
 
 
-## Fish that bite in `kind` water at that time of day.
-static func pool(kind: String, night: bool) -> Array:
+## Fish that bite in `kind` water at that time of day, at `place` (fish
+## with a 'places' list bite only there, like the Fihi at Lukewarm Lake).
+static func pool(kind: String, night: bool, place := "") -> Array:
 	var out := []
 	for f in FishCatalog.entries():
 		var times: Array = f.get("times", ["day", "night"])
-		if (f.get("waters", []) as Array).has(kind) and times.has("night" if night else "day"):
+		var places: Array = f.get("places", [])
+		if (f.get("waters", []) as Array).has(kind) and times.has("night" if night else "day") \
+				and (places.is_empty() or places.has(place)):
 			out.append(f)
 	return out
 
 
-## The fish on the line: any from the pool, equally likely for now.
-static func pick(kind: String, night: bool, rng: RandomNumberGenerator) -> Dictionary:
-	var fish := pool(kind, night)
+## The fish on the line: from the pool, each as likely as its 'bite' (1 if
+## it doesn't say; the Fihi bites half as often).
+static func pick(kind: String, night: bool, rng: RandomNumberGenerator, place := "") -> Dictionary:
+	var fish := pool(kind, night, place)
 	if fish.is_empty():
 		fish = FishCatalog.entries()
-	return fish[rng.randi_range(0, fish.size() - 1)]
+	var total := 0.0
+	for f in fish:
+		total += float(f.get("bite", 1.0))
+	var roll := rng.randf() * total
+	for f in fish:
+		roll -= float(f.get("bite", 1.0))
+		if roll < 0.0:
+			return f
+	return fish[-1]
 
 
 ## Sets out: pays the fee and records the trip. Returns {"ok", "reason"}:
