@@ -82,7 +82,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | `version` | int | Save format version. Newer than the game's = rejected; older = loaded without migrating (see the policy above). |
 | `game_version` | string | Game version that last wrote the save (informational). |
 | `created_at`, `updated_at` | string | UTC timestamps, ISO 8601 without zone. |
-| `pearls` | int | Money, in pearls (the base coin of Vraki). A new game starts with 30 (`data/trips.json`). |
+| `pearls` | int | Money, in pearls (the base coin of Vraki). A new game starts with 25 (`data/trips.json`), set again when Play starts the game (issue #72). |
 | `location` | string | Where Sinoi is: a place id from `game/data/places.json`. A new game starts at Sanbi; travelling on the world map changes it (issue #47). |
 | `play.intro_seen` | bool | Play's webcomic intro has been shown (it plays on the first Play; Debug › Intro replays it). Issue #57. |
 | `play.day` | int | The game's own day, from 1. Sleeping starts the next (issue #59). |

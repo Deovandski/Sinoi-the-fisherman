@@ -56,6 +56,15 @@ static func new_play() -> Dictionary:
 	return {"intro_seen": false, "day": 1, "energy": max_energy(), "trip": {}, "backpack": {}}
 
 
+## Play starts a new game (the first Play, before the intro): the purse is
+## set to the starting pearls, whatever the Debug test screens added to the
+## save, and the play section starts fresh (issue #72).
+static func begin_game(save: Dictionary) -> void:
+	save.pearls = start_pearls()
+	save.play = new_play()
+	save.location = Travel.start()
+
+
 ## Fish that bite in `kind` water at that time of day, at `place` (fish
 ## with a 'places' list bite only there, like the Fihi at Lukewarm Lake).
 static func pool(kind: String, night: bool, place := "") -> Array:

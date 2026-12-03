@@ -173,4 +173,7 @@ func _show_status(text: String) -> void:
 ## Play: the webcomic intro the first time, then the Play map.
 func _on_play() -> void:
 	var seen := bool(SaveManager.data.get("play", {}).get("intro_seen", false))
+	if not seen:
+		Trip.begin_game(SaveManager.data)
+		SaveManager.save_local()
 	get_tree().change_scene_to_file("res://scenes/play_map.tscn" if seen else "res://scenes/intro.tscn")

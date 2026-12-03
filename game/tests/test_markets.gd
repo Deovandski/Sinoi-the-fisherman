@@ -35,7 +35,7 @@ func _init() -> void:
 	bag.place(other, Vector2i(0, 4))
 	var expect := Market.price(catch_, "Flatland", int(save.play.day))
 	var earned := Market.sell(save, bag, [piece], "Flatland")
-	_check(earned == expect and int(save.pearls) == 30 + expect, "selling pays today's price")
+	_check(earned == expect and int(save.pearls) == Trip.start_pearls() + expect, "selling pays today's price")
 	_check(bag.pieces.size() == 1 and bag.pieces[0].item == "karkoi", "the sold fish leaves the backpack; the rest stay")
 	_check(int(save.catches[0].pearls) == expect and int(save.journal.magatum.pearls_total) == expect, "the catch log and journal get the pearls")
 
