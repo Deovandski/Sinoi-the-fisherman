@@ -490,16 +490,51 @@ msgstr ""
 msgid "Good"
 msgstr ""
 
-#: scripts/fight/modes/leap_run.gd:67
-msgid "Bump!"
+#: scripts/fight/modes/coral_spiral.gd:75
+msgid "Dive!"
 msgstr ""
 
+#: scripts/fight/modes/coral_spiral.gd:89
 #: scripts/fight/modes/leap_run.gd:89
 msgid "Ouch!"
 msgstr ""
 
+#: scripts/fight/modes/coral_spiral.gd:99
+msgid "Turn the coral!"
+msgstr ""
+
+#: scripts/fight/modes/current_crossing.gd:105
+msgid "Across!"
+msgstr ""
+
+#: scripts/fight/modes/current_crossing.gd:119
+#: scripts/fight/modes/deep_drop.gd:44
+#: scripts/fight/modes/leap_run.gd:67
+msgid "Bump!"
+msgstr ""
+
+#: scripts/fight/modes/current_crossing.gd:125
+msgid "The current pulls: keep going!"
+msgstr ""
+
+#: scripts/fight/modes/deep_drop.gd:52
+#: scripts/fight/modes/deep_drop.gd:101
+#, c-format
+msgid "%d m"
+msgstr ""
+
 #: scripts/fight/modes/leap_run.gd:98
 msgid "Hold to swim up!"
+msgstr ""
+
+#: scripts/fight/modes/line_guard.gd:51
+#: scripts/fight/modes/river_run.gd:99
+#: scripts/fight/modes/twin_lures.gd:54
+msgid "Snag!"
+msgstr ""
+
+#: scripts/fight/modes/reef_slide.gd:113
+msgid "Hooked!"
 msgstr ""
 
 #: scripts/fight/modes/reel_spin.gd:44
@@ -553,10 +588,6 @@ msgstr ""
 
 #: scripts/fight/modes/river_run.gd:93
 msgid "Nice!"
-msgstr ""
-
-#: scripts/fight/modes/river_run.gd:99
-msgid "Snag!"
 msgstr ""
 
 #: scripts/fight/modes/shake_rub.gd:49
@@ -633,6 +664,18 @@ msgstr ""
 
 #: scripts/fight/modes/wake_trail.gd:78
 msgid "Keep up!"
+msgstr ""
+
+#: scripts/fight/modes/wave_ride.gd:79
+msgid "Smooth!"
+msgstr ""
+
+#: scripts/fight/modes/wave_ride.gd:85
+msgid "Splash!"
+msgstr ""
+
+#: scripts/fight/modes/wave_ride.gd:92
+msgid "Too slow! Dive down the waves."
 msgstr ""
 
 #: scripts/fish_test.gd:58
@@ -2081,6 +2124,62 @@ msgstr ""
 
 #. data/fight_modes.json: river_run.hint
 msgid "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log, down to drop it under a branch. Grab the bubbles."
+msgstr ""
+
+#. data/fight_modes.json: current_crossing.name
+msgid "Current Crossing"
+msgstr ""
+
+#. data/fight_modes.json: current_crossing.hint
+msgid "Get the fish across the currents. Tap to hop forward a row, swipe left or right to sidestep, swipe down to hop back. Don't wait too long: the current pulls."
+msgstr ""
+
+#. data/fight_modes.json: deep_drop.name
+msgid "Deep Drop"
+msgstr ""
+
+#. data/fight_modes.json: deep_drop.hint
+msgid "The lure sinks. Slide your finger left and right to steer it around the fish and jellies coming up. The deeper without a bump, the better."
+msgstr ""
+
+#. data/fight_modes.json: coral_spiral.name
+msgid "Coral Spiral"
+msgstr ""
+
+#. data/fight_modes.json: coral_spiral.hint
+msgid "Drag sideways to turn the coral rings so the lure drops through each gap. Stay off the red coral. Three gaps in a row and it dives through the next ring."
+msgstr ""
+
+#. data/fight_modes.json: reef_slide.name
+msgid "Reef Slide"
+msgstr ""
+
+#. data/fight_modes.json: reef_slide.hint
+msgid "Swipe and the fish slides until it hits the coral. Pick up pearls and reach the hook before the tide wears you down."
+msgstr ""
+
+#. data/fight_modes.json: twin_lures.name
+msgid "Twin Lures"
+msgstr ""
+
+#. data/fight_modes.json: twin_lures.hint
+msgid "Two lures on one ring. Press the left half of the box to turn it one way, the right half the other. Keep both lures off the driftwood."
+msgstr ""
+
+#. data/fight_modes.json: line_guard.name
+msgid "Line Guard"
+msgstr ""
+
+#. data/fight_modes.json: line_guard.hint
+msgid "The line rises on its own. Drag the net to push driftwood and ice away from the bobber. Shove too hard and they go spinning."
+msgstr ""
+
+#. data/fight_modes.json: wave_ride.name
+msgid "Wave Ride"
+msgstr ""
+
+#. data/fight_modes.json: wave_ride.hint
+msgid "A storm swell. Hold on the way down a wave to dive and pick up speed; let go to fly off the crest. Land on the far side's downslope."
 msgstr ""
 
 #. data/places.json: Sanbi.water
