@@ -8,6 +8,33 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+#: scripts/assets_screen.gd:34
+#: scripts/debug_menu.gd:24
+#: scripts/ui/ui_parts.gd:43
+#: scripts/world_map.gd:34
+msgid "< Back"
+msgstr ""
+
+#: scripts/assets_screen.gd:36
+msgid "Assets"
+msgstr ""
+
+#: scripts/assets_screen.gd:51
+#, c-format
+msgid "%s (%d)"
+msgstr ""
+
+#: scripts/assets_screen.gd:126
+msgid "No art here yet"
+msgstr ""
+
+#: scripts/assets_screen.gd:147
+#, c-format
+msgid "%d frame"
+msgid_plural "%d frames"
+msgstr[0] ""
+msgstr[1] ""
+
 #: scripts/autoload/save_manager.gd:78
 msgid "That file is too big to be a save."
 msgstr ""
@@ -120,12 +147,6 @@ msgid_plural "%d pearls"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/debug_menu.gd:24
-#: scripts/ui/ui_parts.gd:43
-#: scripts/world_map.gd:34
-msgid "< Back"
-msgstr ""
-
 #: scripts/debug_menu.gd:26
 #: scripts/main.gd:71
 msgid "Debug"
@@ -156,27 +177,31 @@ msgstr ""
 msgid "Journal"
 msgstr ""
 
-#: scripts/debug_menu.gd:51
+#: scripts/debug_menu.gd:50
+msgid "Assets: all the art"
+msgstr ""
+
+#: scripts/debug_menu.gd:52
 msgid "Save"
 msgstr ""
 
-#: scripts/debug_menu.gd:53
+#: scripts/debug_menu.gd:54
 msgid "Export save"
 msgstr ""
 
-#: scripts/debug_menu.gd:54
+#: scripts/debug_menu.gd:55
 msgid "Import save"
 msgstr ""
 
-#: scripts/debug_menu.gd:56
+#: scripts/debug_menu.gd:57
 msgid "Reset save"
 msgstr ""
 
-#: scripts/debug_menu.gd:58
+#: scripts/debug_menu.gd:59
 msgid "Paste save"
 msgstr ""
 
-#: scripts/debug_menu.gd:102
+#: scripts/debug_menu.gd:103
 msgid "Save reset."
 msgstr ""
 
