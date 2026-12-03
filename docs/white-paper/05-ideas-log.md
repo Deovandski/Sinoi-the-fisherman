@@ -221,3 +221,8 @@ Status: **Kept** (in the design), **Cut** (rejected), **Testing** (prototype exi
 | 2026-12-03 | A Hash bounty the same at every market | Claude (#48) | Replaced (#83, #84) | Deo moved bounties to the Forway embassies and made markets choosy | [10 main loop](10-main-loop.md) |
 | 2026-12-03 | Nine places buy Hash fish, at 1.6x | Claude (#83) | Testing | About half the markets, spread over every region *(inferred)* | [10 main loop](10-main-loop.md) |
 | 2026-12-03 | Some people want a Hash fish to raise their bond | Deo (#83) | Idea | Comes with gifts and bonds | [10 main loop](10-main-loop.md) |
+| 2026-12-03 | Two ways to borrow: Forway embassies or loan sharks | Deo (#84, #85) | Decided | Options for the player: borrow big early and bet on it | [10 main loop](10-main-loop.md) |
+| 2026-12-03 | One unnamed lender, 25 owed 35 in 5 days | Claude (#49) | Replaced | Deo's Forway and loan shark options | [10 main loop](10-main-loop.md) |
+| 2026-12-03 | Forway: one loan, 3% a day, 70% of every sale and bounty until repaid; an embassy at every named place | Deo (#84) | Done | Lower rate, but Sinoi works for Forway until it's paid | [10 main loop](10-main-loop.md) |
+| 2026-12-03 | Forway loan amounts 50, 100, 200 | Claude (#84) | Testing | Enough to matter at the start without a lifetime of debt *(inferred)* | [10 main loop](10-main-loop.md) |
+| 2026-12-03 | Forway embassies post Hash bounties, two a day each | Deo (#84) | Done | Deo: "Those will be given out by Forway embassies" | [10 main loop](10-main-loop.md) |

@@ -258,6 +258,80 @@ msgstr ""
 msgid "Save reset."
 msgstr ""
 
+#: scripts/embassy_screen.gd:33
+#: scripts/market_screen.gd:41
+#: scripts/sinoi_screen.gd:26
+#: scripts/trip_screen.gd:71
+msgid "< Map"
+msgstr ""
+
+#: scripts/embassy_screen.gd:35
+msgid "Forway embassy"
+msgstr ""
+
+#: scripts/embassy_screen.gd:62
+#, c-format
+msgid "%s embassy. Forway lends, and pays bounties on Hash fish."
+msgstr ""
+
+#: scripts/embassy_screen.gd:65
+msgid "Forway loan"
+msgstr ""
+
+#: scripts/embassy_screen.gd:69
+#, c-format
+msgid "You owe Forway %s, growing %d%% a day."
+msgstr ""
+
+#: scripts/embassy_screen.gd:70
+msgid "70% of everything you sell or hand in goes to Forway until it's paid."
+msgstr ""
+
+#: scripts/embassy_screen.gd:73
+#, c-format
+msgid "Pay it all: %s"
+msgstr ""
+
+#: scripts/embassy_screen.gd:75
+#, c-format
+msgid "Pay what you have: %s"
+msgstr ""
+
+#: scripts/embassy_screen.gd:77
+#, c-format
+msgid "One loan at a time, %d%% a day. Until it's paid, 70%% of everything you sell or hand in goes to Forway."
+msgstr ""
+
+#: scripts/embassy_screen.gd:81
+#, c-format
+msgid "Borrow %s"
+msgstr ""
+
+#: scripts/embassy_screen.gd:87
+msgid "Today's Hash bounties"
+msgstr ""
+
+#: scripts/embassy_screen.gd:109
+#, c-format
+msgid "Reward: %s"
+msgstr ""
+
+#: scripts/embassy_screen.gd:114
+msgid "Paid"
+msgstr ""
+
+#: scripts/embassy_screen.gd:116
+msgid "Hand in"
+msgstr ""
+
+#: scripts/embassy_screen.gd:118
+msgid "Bring one"
+msgstr ""
+
+#: scripts/embassy_screen.gd:120
+msgid "New bounties every day, and every embassy posts its own."
+msgstr ""
+
 #: scripts/fight/fight_stage.gd:119
 msgid "Finger right on the box"
 msgstr ""
@@ -639,12 +713,6 @@ msgstr ""
 msgid "Ocean"
 msgstr ""
 
-#: scripts/market_screen.gd:41
-#: scripts/sinoi_screen.gd:26
-#: scripts/trip_screen.gd:71
-msgid "< Map"
-msgstr ""
-
 #: scripts/market_screen.gd:43
 #, c-format
 msgid "%s market"
@@ -661,7 +729,7 @@ msgid "Sell: %s"
 msgstr ""
 
 #: scripts/market_screen.gd:94
-#: scripts/play_map.gd:280
+#: scripts/play_map.gd:265
 #: scripts/trip_screen.gd:280
 msgid "Sleep"
 msgstr ""
@@ -685,7 +753,12 @@ msgid_plural "Sell %d fish: %s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/market_screen.gd:190
+#: scripts/market_screen.gd:192
+#, c-format
+msgid "Sold for %s; Forway took %s."
+msgstr ""
+
+#: scripts/market_screen.gd:194
 #, c-format
 msgid "Sold for %s."
 msgstr ""
@@ -746,25 +819,20 @@ msgstr ""
 msgid "Fish sense:"
 msgstr ""
 
-#: scripts/play_map.gd:209
+#: scripts/play_map.gd:205
 #, c-format
-msgid "Owe %s by day %d"
+msgid "Owe Forway %s"
 msgstr ""
 
-#: scripts/play_map.gd:211
-#, c-format
-msgid "Repay %s"
+#: scripts/play_map.gd:208
+msgid "Forway embassy: loans, bounties"
 msgstr ""
 
 #: scripts/play_map.gd:218
-msgid "It's due today. If it's not paid by morning, the loan sharks come."
-msgstr ""
-
-#: scripts/play_map.gd:233
 msgid "No way there from here."
 msgstr ""
 
-#: scripts/play_map.gd:238
+#: scripts/play_map.gd:223
 #: scripts/world_map.gd:117
 #, c-format
 msgid "%d circle"
@@ -772,47 +840,42 @@ msgid_plural "%d circles"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/play_map.gd:242
+#: scripts/play_map.gd:227
 #: scripts/world_map.gd:136
 #, c-format
 msgid "Fishing: %s"
 msgstr ""
 
-#: scripts/play_map.gd:242
+#: scripts/play_map.gd:227
 msgid "Nothing to fish there yet."
 msgstr ""
 
-#: scripts/play_map.gd:247
+#: scripts/play_map.gd:232
 #: scripts/world_map.gd:122
 #, c-format
 msgid "Travel: %s"
 msgstr ""
 
-#: scripts/play_map.gd:249
+#: scripts/play_map.gd:234
 #: scripts/world_map.gd:124
 #, c-format
 msgid "Need %s (you have %s)"
 msgstr ""
 
-#: scripts/play_map.gd:278
+#: scripts/play_map.gd:263
 msgid "Sinoi is out of energy. Sleep first."
 msgstr ""
 
-#: scripts/play_map.gd:292
+#: scripts/play_map.gd:277
 #, c-format
 msgid "A trip costs %s; you have %s."
 msgstr ""
 
-#: scripts/play_map.gd:295
-msgid "A lender will help, for a price. Pay back on time, or the loan sharks come for Sinoi."
+#: scripts/play_map.gd:279
+msgid "Short on pearls? The Forway embassy lends."
 msgstr ""
 
-#: scripts/play_map.gd:296
-#, c-format
-msgid "Borrow %s, owe %s"
-msgstr ""
-
-#: scripts/play_map.gd:318
+#: scripts/play_map.gd:301
 #, c-format
 msgid "Day %d · %s"
 msgstr ""

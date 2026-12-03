@@ -18,12 +18,12 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 - **Heading from alpha into beta:** prepare to **lock the save format for 1.0**: review every key, remove placeholders and write the final version of this page.
 - **From 1.0 on:** the format is locked; changes must be additive and always migrate (`_migrate()` comes back then, with tests from the 1.0 format on).
 
-## Version 16 (current)
+## Version 17 (current)
 
 ```json
 {
   "format": "sinoi-save",
-  "version": 16,
+  "version": 17,
   "game_version": "0.2",
   "created_at": "2026-11-08T13:00:00",
   "updated_at": "2026-11-08T13:05:12",
@@ -34,7 +34,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
     "day": 3,
     "energy": 6,
     "trip": { "place": "Sanbi", "kind": "shore", "spot": "sanbi_docks", "night": false },
-    "loan": { "owed": 35, "due_day": 6 },
+    "loans": { "forway": { "owed": 72.4, "since_day": 2 }, "sharks": {}, "bounties_done": ["3|Sanbi|0"] },
     "game_over": false,
     "progress": { "xp": 3, "level": 2, "points": 1, "skills": { "energy": 0, "barter": 0, "sense": 0 } },
     "backpack": {
@@ -93,7 +93,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | `play.day` | int | The game's own day, from 1. Sleeping starts the next (issue #59). |
 | `play.energy` | int | Energy bars left, 0 to 10 (`data/trips.json`). Each fish hooked uses one; sleeping refills them. |
 | `play.trip` | object | The trip in progress (`{}` when none): `place`, `kind` (shore, lake, river, ocean), `spot` (the background, from `spots.json`) and `night`. |
-| `play.loan` | object | What Sinoi owes (`{}` when nothing): `owed` (pearls) and `due_day`. Repaid by hand, or from his purse when he wakes past the day; if he can't, `game_over` (issue #49). |
+| `play.loans` | object | `forway`: the Forway loan (`{}` when none): `owed` (pearls, grows by the daily rate each night) and `since_day`. `sharks`: loan shark loans by region (issue #85). `bounties_done`: the bounty keys already handed in (`day|place|n`). Issue #84, `data/loans.json`. |
 | `play.game_over` | bool | The loan sharks came: Play shows the game over screen until the player starts again from zero. |
 | `play.progress` | object | Sinoi's `xp` (toward the next level), `level`, unspent skill `points` and `skills` (`energy`, `barter`, `sense` points). Issue #82, `data/skills.json`. |
 | `play.backpack` | object | The play backpack, as `playtest.backpack`; each piece also keeps its catch in `data`: `fish`, `quality`, `size_cm`, `value` (pearls before the market's price), `night`, `place`, `caught_at`. |
@@ -136,10 +136,11 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | 14 | `settings` gains `music` and `sounds` (issue #74). |
 | 15 | `play` gains `loan` and `game_over` (issue #49). |
 | 16 | `play` gains `progress`: XP, level and skills (issue #82). |
+| 17 | `play.loan` (the placeholder lender) becomes `play.loans` (Forway, the loan sharks, bounties handed in; issue #84). |
 
 ## Import rules
 
-- Must parse as a JSON object, under 1 MB, with `format` = `sinoi-save` and a `version` from 1 to the current version (16).
+- Must parse as a JSON object, under 1 MB, with `format` = `sinoi-save` and a `version` from 1 to the current version (17).
 - Missing keys are filled with defaults. Values of the wrong type fall back to the default. Unknown keys are kept, so newer fields survive a round trip through an older build of the same version.
 - A rejected import leaves the current save untouched.
 

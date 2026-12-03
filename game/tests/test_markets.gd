@@ -30,7 +30,7 @@ func _init() -> void:
 	var hp := held.add_to_hand("hash_magatum", 0, trophy)
 	held.place(hp, Vector2i(0, 0))
 	var s2: Dictionary = SaveManagerScript.default_data()
-	_check(Market.sell(s2, held, [hp], "Flatland") == 0 and held.pieces.size() == 1, "selling where it's not wanted does nothing: the fish stays")
+	_check(int(Market.sell(s2, held, [hp], "Flatland").earned) == 0 and held.pieces.size() == 1, "selling where it's not wanted does nothing: the fish stays")
 	_check(not Market.has_market("Hifuna") and Market.has_market("Sanbi") and Market.has_market("Sundeath"), "Hifuna has no market; even Sundeath does")
 
 	# Selling: pearls in, fish out, the catch log and journal get the pearls.
@@ -43,7 +43,7 @@ func _init() -> void:
 	var other := bag.add_to_hand("karkoi", 0, {"fish": "karkoi", "value": 3, "caught_at": "t2"})
 	bag.place(other, Vector2i(0, 4))
 	var expect := Market.price(catch_, "Flatland", int(save.play.day))
-	var earned := Market.sell(save, bag, [piece], "Flatland")
+	var earned := int(Market.sell(save, bag, [piece], "Flatland").earned)
 	_check(earned == expect and int(save.pearls) == Trip.start_pearls() + expect, "selling pays today's price")
 	_check(bag.pieces.size() == 1 and bag.pieces[0].item == "karkoi", "the sold fish leaves the backpack; the rest stay")
 	_check(int(save.catches[0].pearls) == expect and int(save.journal.magatum.pearls_total) == expect, "the catch log and journal get the pearls")

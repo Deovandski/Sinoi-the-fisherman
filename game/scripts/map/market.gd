@@ -6,7 +6,7 @@ extends RefCounted
 ## place and the fish, so it holds all day and reloading can't reroll it.
 ##
 ##   var p := Market.price(piece.data, "Flatland", day)
-##   var total := Market.sell(save, bag, [piece], "Flatland")
+##   var sale := Market.sell(save, bag, [piece], "Flatland")   # {earned, kept, forway}
 
 const PATH := "res://data/markets.json"
 
@@ -72,10 +72,11 @@ static func price(catch_data: Dictionary, place: String, day: int, barter := 1.0
 	return maxi(1, roundi(value * factor(place, fish) * swing(day, place, fish) * barter))
 
 
-## Sells `pieces` of `bag` at `place`: pearls into the save, the fish out of
-## the bag, and each sale's pearls into its catch log entry and the journal.
-## Returns the pearls earned.
-static func sell(save: Dictionary, bag: Backpack, pieces: Array, place: String) -> int:
+## Sells `pieces` of `bag` at `place`: pearls into the save (less Forway's
+## share while Sinoi owes Forway, issue #84), the fish out of the bag, and
+## each sale's pearls into its catch log entry and the journal. Returns
+## {"earned": the sale, "kept": what he got, "forway": what Forway took}.
+static func sell(save: Dictionary, bag: Backpack, pieces: Array, place: String) -> Dictionary:
 	var day := int(save.get("play", {}).get("day", 1))
 	var total := 0
 	for piece in pieces:
@@ -96,5 +97,6 @@ static func sell(save: Dictionary, bag: Backpack, pieces: Array, place: String) 
 		var entry: Dictionary = save.get("journal", {}).get(fish, {})
 		if not entry.is_empty():
 			entry.pearls_total = int(entry.get("pearls_total", 0)) + p
-	save.pearls = int(save.get("pearls", 0)) + total
-	return total
+	var split := Loans.garnish(save, total)
+	save.pearls = int(save.get("pearls", 0)) + int(split.kept)
+	return {"earned": total, "kept": int(split.kept), "forway": int(split.forway)}

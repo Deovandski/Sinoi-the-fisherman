@@ -180,14 +180,18 @@ func _refresh() -> void:
 
 
 func _on_sell() -> void:
-	var earned := Market.sell(_save, _bag, _chosen(), _place)
+	var sale := Market.sell(_save, _bag, _chosen(), _place)
+	var earned := int(sale.earned)
 	Sound.play("coins" if earned >= 20 else "coin")
 	_save.play.backpack = _bag.to_dict()
 	SaveManager.save_local()
 	for child in _note.get_children():
 		_note.remove_child(child)
 		child.queue_free()
-	_note.add_child(Money.text(tr("Sold for %s."), [earned], 8, Color("ffd166")))
+	if int(sale.forway) > 0:
+		_note.add_child(Money.text(tr("Sold for %s; Forway took %s."), [earned, int(sale.forway)], 8, Color("ffd166")))
+	else:
+		_note.add_child(Money.text(tr("Sold for %s."), [earned], 8, Color("ffd166")))
 	_build_rows()
 
 

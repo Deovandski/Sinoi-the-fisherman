@@ -111,15 +111,23 @@ Placeholder chiptune sound, made by `tools/sound_gen.py` (square, triangle and n
 
 ![The end of a trip, rendered natively: Out of energy → To the market; the Sanbi market with today's prices (-14% today); sold; after Sleep, day 2 on the map.](img/2026-12-02-market.png)
 
-## Loans and the loan sharks (built, #49)
+## Loans: Forway and the loan sharks
 
-Deovandski (2026-12-02): out of energy and out of money, Sinoi has to take a loan; if he doesn't pay it, the loan sharks kill him: game over, start again from zero.
+Deovandski (2026-12-02): out of money, Sinoi takes a loan, and an unpaid one ends badly. On 2026-12-03 he gave two ways to borrow, both about choice: a player can borrow a lot at the start and bet on buying what they need quickly. (The first version, one unnamed lender with a 5-day deadline, is replaced.)
 
-- When he can't pay a trip's fee, the pop-up offers **Borrow 25, owe 35** (`trips.json` › `loan`), one loan at a time. The pop-up then shows **Owe 35 by day 6** (red on the last day) and **Repay** once he has the pearls.
-- When he wakes past the due day, the loan is paid from his purse if it can be. If not, the loan sharks come: **Game over**, and **Start again from zero** wipes the purse, day, backpack, catches and journal (settings and the test screens' results stay) and the intro plays again.
-- The World Lore has lenders (Forway embassies lend at set rates; most adventurers owe a guild or lender), but no one who kills over a debt. **Who lends to Sinoi, and who the loan sharks are: ask Deo.** The game says "a lender" and "the loan sharks" until then.
+### Forway embassies (built, #84)
 
-![Broke at Sanbi: the trip fee, the lender's offer, Borrow 25 owe 35; then "Owe 35 by day 6"; and the game over screen.](img/2026-12-02-loans.png)
+Every named city and kingdom on the map has a Forway embassy (not Hifuna); the World Lore's embassies bank, lend and post quests. The map pop-up at Sinoi's place opens it.
+
+- **One Forway loan at a time:** 50, 100 or 200 pearls, at **3% a game day** on what's owed (each night's sleep adds it; Bartering takes 1% off a point, never under 1%).
+- **A Forway worker:** while it's owed, **70% of everything Sinoi sells or hands in** goes to Forway; the market says "Sold for 20; Forway took 14". He can also pay it off at any embassy. No deadline, no danger.
+- **Hash bounties:** each embassy posts two bounties a day, the same all day and different at each embassy (`loans.json` › `bounties`): a Hash fish and a reward (about 2.5× its top pearl value). Hand in a matching Hash fish from the backpack to collect; each bounty pays once. Forway takes its 70% of bounties too while it's owed.
+
+![The Sanbi embassy: borrow 50, 100 or 200 and today's two Hash bounties; after borrowing 100 and handing in a Hash Karkoi (Forway took its 70% of the reward off the debt); the map pop-up with the debt and the embassy button.](img/2026-12-03-forway.png)
+
+### Loan sharks (#85)
+
+Coming next: a loan per region, 7%+ a day, a final deadline, Nari Gel, the danger bar and Itanema.
 
 ## Places hold their own items (idea, later)
 

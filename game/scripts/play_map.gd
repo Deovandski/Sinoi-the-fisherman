@@ -198,32 +198,17 @@ func _build_sense() -> void:
 		_box.add_child(row)
 
 
-## What Sinoi owes, and paying it back (issue #49).
+## What Sinoi owes, and the embassy at his place (issues #84, #85).
 func _build_loan() -> void:
-	var l := Trip.loan(SaveManager.data)
-	if l.is_empty():
-		return
-	var day := int(SaveManager.data.play.get("day", 1))
-	var left := int(l.due_day) - day
-	var warn := Color("e43b44") if left <= 1 else Color("ffd166")
-	_box.add_child(Money.text(tr("Owe %s by day %d") % ["%s", int(l.due_day)], [int(l.owed)], 7, warn))
-	if int(SaveManager.data.get("pearls", 0)) >= int(l.owed):
-		_box.add_child(Money.button(tr("Repay %s"), [int(l.owed)], func():
-			Trip.repay(SaveManager.data)
-			SaveManager.save_local()
-			Sound.play("coins")
-			_refresh_status()
-			_build_popup(), 8))
-	elif left <= 0:
-		_box.add_child(_small(tr("It's due today. If it's not paid by morning, the loan sharks come.")))
-
-
-func _borrow() -> void:
-	if Trip.borrow(SaveManager.data):
-		SaveManager.save_local()
-		Sound.play("coin")
-		_refresh_status()
-		_build_popup()
+	var owed := Loans.forway_owed(SaveManager.data)
+	if owed > 0:
+		_box.add_child(Money.text(tr("Owe Forway %s"), [owed], 7, Color("8fd3ff")))
+	if _selected == _map.here and Loans.has_embassy(_selected):
+		var b := Button.new()
+		b.text = tr("Forway embassy: loans, bounties")
+		b.add_theme_font_size_override("font_size", 8)
+		b.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/embassy.tscn"))
+		_box.add_child(b)
 
 
 ## Another place: the way there, its fare, and what's there.
@@ -290,10 +275,8 @@ func _on_fishing_chosen(place: String, fishing: Dictionary, is_night: bool) -> v
 		_box.add_child(sleep)
 	else:
 		_box.add_child(Money.text(tr("A trip costs %s; you have %s."), [Trip.fee(), int(SaveManager.data.get("pearls", 0))], 7, Color("d7e6ec")))
-		if Trip.can_borrow(SaveManager.data):
-			var terms := Trip.loan_terms()
-			_box.add_child(_small(tr("A lender will help, for a price. Pay back on time, or the loan sharks come for Sinoi.")))
-			_box.add_child(Money.button(tr("Borrow %s, owe %s") , [terms.amount, terms.repay], _borrow, 8))
+		if Loans.has_embassy(_selected):
+			_box.add_child(_small(tr("Short on pearls? The Forway embassy lends.")))
 	_place_popup.call_deferred()
 
 

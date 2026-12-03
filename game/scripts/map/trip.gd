@@ -53,42 +53,7 @@ static func night_pearls() -> float:
 
 ## A new game's play section.
 static func new_play() -> Dictionary:
-	return {"intro_seen": false, "day": 1, "energy": max_energy(), "trip": {}, "backpack": {}, "loan": {}, "game_over": false, "progress": Skills.new_progress()}
-
-
-# --- Loans and the loan sharks (issue #49) ------------------------------------------
-
-static func loan_terms() -> Dictionary:
-	var l: Dictionary = config().get("loan", {})
-	return {"amount": int(l.get("amount", 25)), "repay": int(l.get("repay", 35)), "days": int(l.get("days", 5))}
-
-
-static func loan(save: Dictionary) -> Dictionary:
-	return save.get("play", {}).get("loan", {})
-
-
-## Sinoi can borrow when he can't pay a trip and owes nothing yet.
-static func can_borrow(save: Dictionary) -> bool:
-	return loan(save).is_empty() and int(save.get("pearls", 0)) < fee()
-
-
-static func borrow(save: Dictionary) -> bool:
-	if not can_borrow(save):
-		return false
-	var terms := loan_terms()
-	save.pearls = int(save.pearls) + terms.amount
-	save.play.loan = {"owed": terms.repay, "due_day": int(save.play.get("day", 1)) + terms.days}
-	return true
-
-
-## Pays the loan back now, if he has the pearls.
-static func repay(save: Dictionary) -> bool:
-	var l := loan(save)
-	if l.is_empty() or int(save.get("pearls", 0)) < int(l.owed):
-		return false
-	save.pearls = int(save.pearls) - int(l.owed)
-	save.play.loan = {}
-	return true
+	return {"intro_seen": false, "day": 1, "energy": max_energy(), "trip": {}, "backpack": {}, "loans": Loans.new_loans(), "game_over": false, "progress": Skills.new_progress()}
 
 
 ## Starting again from zero after the loan sharks: the purse, the day, the
@@ -172,20 +137,17 @@ static func end(save: Dictionary) -> void:
 	save.play.trip = {}
 
 
-## Sleep: energy back to full, and a new day. Returns "" normally, "repaid"
-## when a loan fell due and was paid, "sharks" when it couldn't be.
+## Sleep: energy back to full, a new day, and the loans' interest. Returns ""
+## normally, or what happened in the night (Loans.overnight).
 static func sleep(save: Dictionary) -> String:
 	var play: Dictionary = save.play
 	play.energy = Skills.max_energy(save)
 	play.day = int(play.get("day", 1)) + 1
 	play.trip = {}
-	# A loan past its day: paid from his purse if he can, else the sharks.
-	var l := loan(save)
-	if not l.is_empty() and int(play.day) > int(l.get("due_day", 0)):
-		if repay(save):
-			return "repaid"
-		play.game_over = true
-		return "sharks"
+	# Loans grow overnight (and the sharks may come: issue #85).
+	var outcome := Loans.overnight(save)
+	if outcome != "":
+		return outcome
 	return ""
 
 
