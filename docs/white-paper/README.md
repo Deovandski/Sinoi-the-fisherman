@@ -14,6 +14,7 @@ This folder is the foundation the game is built on. Deovandski Skibinski Junior 
 | [08 — The backpack](08-backpack.md): Dredge's cargo hold, fish shapes, packing by touch, the backpack test screen | Prototype, Dec 2, 2026 |
 | [09 — The world map and travel](09-world-map.md): the map screen, routes and prices from the Vraki route table, where each place sits, what's open | Prototype, Dec 2, 2026 |
 | [10 — The main loop](10-main-loop.md): Play, trips with 10 energy, day or night, markets by place and day, sleep; later gear, places' items, gifts and bonds | Decisions and plan, Dec 2, 2026 |
+| [11 — More fight-box modes](11-more-modes.md): research on 18 mobile games and Deovandski's own mini-games, 24 proposed modes (a Flappy Bird style run and a lane runner first), the order to prototype | Proposal, Dec 3, 2026 |
 
 Related: [illustrator brief](../art/illustrator-brief.md), [building](../BUILDING.md), [save format](../SAVE_FORMAT.md).
 

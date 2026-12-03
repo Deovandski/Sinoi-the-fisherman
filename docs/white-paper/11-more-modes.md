@@ -1,0 +1,142 @@
+# 11 — More fight-box modes (research and proposal)
+
+Recorded December 3, 2026 from Deovandski's brief in [issue #166](https://github.com/Deovandski/Sinoi-the-fisherman/issues/166). **Status: proposal.** Nothing here is built or decided. Each idea becomes a prototype on the fight-box test screen (chapter 04's drop-down) and is ranked by playtests, like the first modes.
+
+> I want you to go on a research spree of other mobile games, specifically ones that have interactive play. Propose at least 15 more gimmicks for the "fishing". One of them I want is a flappy bird style play. Another will be like those games where you're running in place and the roads are coming from up down and you have to keep changing lines due to obstacles. We're packing all kinds of mini games here. Also look at the gimmicks on Deovandski repo for reference.
+
+## Ground rules every new mode keeps
+
+These come from the decisions already made (chapters 02 and 04), so a new mode drops into a fish's sections without new rules.
+
+- **One box**, low on the screen, with the touch counting 40 px above the finger (or `"gap": 0` for modes you touch directly). Base width 180 px; the view can be wider (201 px on a Pixel 8 Pro), so modes lay out with anchors.
+- **The catch meter** is the score: good moves fill it, mistakes drain it, full = caught, empty = it got away. No mode has its own "game over"; a crash is a drain, and the fish swims on. This turns endless-runner deaths into a tension the player can recover from.
+- **At most two fingers**, index and middle of one hand, and every mode must be playable one-handed at the start.
+- **Difficulty 0–10** blends an `[easy, hard]` pair for every number in `fight_modes.json`, so each fish can set its own level, and tackle can soften one.
+- **Touch first; motion only as a side flavour** with a touch fallback (Shake's rule).
+- **Mechanics only, never names or assets** from other games (chapter 02). The proposed names below are working titles.
+
+## Research: what mobile games do with touch
+
+| Game | The interaction | What we'd take |
+| --- | --- | --- |
+| Flappy Bird | Tap anywhere and the bird flaps up; stop and it falls. Pipes come from the right with a small gap. Researchers at NYU showed that gravity, flap speed, gap size and spacing alone move it from impossible to easy. | **Leap Run** (Deo's request): tap-to-rise through gaps, tuned by the same few numbers |
+| Jetpack Joyride | Hold anywhere to rise, release to fall; only the height is yours, the speed is not. Lasers are telegraphed by a thin warning beam. | **Hold-to-rise** variant of Leap Run; warning beams for incoming snags |
+| Subway Surfers | Three lanes: swipe left or right to change lane, up to jump, down to roll; swipes still work mid-jump. The studio balances it with collider sizes and how fast a swipe registers. | **River Run** (Deo's request): the lane runner |
+| Crossy Road | Tap to hop forward one row, swipe to sidestep, and hop backwards to dodge. Rivers have logs and lily pads, and the screen pushes you on if you wait too long. | **Current Crossing** |
+| Ridiculous Fishing | Three phases: tilt to dodge fish while the lure sinks, catch every fish you can on the way up, then tap to shoot them out of the air. | **Deep Drop** and **Leaping Catch** |
+| Fruit Ninja | Swipe to slice; three or more in one swipe is a combo; bombs end the run, so you learn to abort a swipe. | **Net Sweep** |
+| Stick Hero | Hold to grow a stick, release to drop it as a bridge: too short or too long and you fall. | **Cast Length** |
+| Knife Hit | Tap to throw a knife into a spinning log, never into a knife already stuck in it. | **Spinning Snag** |
+| Angry Birds | Drag back and release: the slingshot's pull sets direction and power, and the pull feels more tactile on glass than on a stick. | **Slingshot Cast** |
+| Cut the Rope | Swipe across ropes to cut them, so the candy swings and falls into the mouth. | **Weed Cut** |
+| Duet | Two dots on one ring; touch left or right to turn it, and neither dot may touch the falling blocks. | **Twin Lures** |
+| Color Switch | Tap to bounce up and pass only through the part of each spinning ring that matches your colour. | **Scale Colours** |
+| Helix Jump | Drag sideways to turn the tower so the ball drops through gaps; red segments end the run; three gaps in a row make a fireball. | **Coral Spiral** |
+| Rise Up | You don't steer the balloon; you drag a shield that pushes obstacles out of its way, and swatting too hard sends debris flying. | **Line Guard** |
+| Tomb of the Mask | Swipe and you slide until you hit a wall; you can queue the next turn before you stop. | **Reef Slide** |
+| Piano Tiles | Tap the black tiles as they scroll, never the white ones; arcade mode keeps a steady speed and a missed tile ends it. | **Shadow Taps** |
+| Tiny Wings | Hold to dive down a hill, release to fly off the next crest. | **Wave Ride** |
+| Dave the Diver | Harpoon fishing with a fight minigame after the hit (a bar, mashing, or a timed key sequence). | Confirms the "fight after the hit" structure; the sequence-of-keys idea sits in **Knot Tying** |
+
+### From Deovandski's own games
+
+`Deovandski/Deovandski` keeps its mini-games in `src/components/reusable/` (README there). The ones that point at fishing:
+
+| Deo's game | What it does | Where it leads here |
+| --- | --- | --- |
+| **IceFlasher** | Ice fishing with a working three-colour flasher: jig by scrolling or swiping, flick hard when the rod tip flashes, then reel with the line gauge in the green. | **Ice Jig**, a winter mode for Adrian |
+| **PaperPlane** | Fold a paper plane, then throw it: precision decides the distance. | **Knot Tying**, a precision step before a cast |
+| **PerfectEgg** | Four steps, each one of six tap mechanics (beat, mash, hold, release, stop the swing, exact count); misses fill one Chaos meter for the whole run. | The fish's sections are already this shape; "stop the swing" and "exact count" become **Harpoon Swing** and part of **Knot Tying** |
+| **GoldPan** | Shake to settle the layers, tilt-and-wash the top off (too steep loses the gold), then a gentle swirl. | **Sand Sift**, for clams and pearls on the shore |
+| **DinoAmbush** | The endless runner reversed: the dino dodges on its own and you spend mana throwing things at it. | **Tire It Out**, the fish runs and you throw |
+| **WhackAMole** | Hit the character in a corner before it hides, faster for 30 s. | **Crab Thieves**, crabs stealing the bait |
+| **StageKaraoke** | Bars scroll in on a pitch lane; steer by dragging. | **Depth Lane**: follow a depth line as the fish dives |
+| **IsoDarts** (now in HusbandOutWorld) | A swaying aim on a board of territories. | The swaying aim of **Harpoon Swing** |
+
+## The proposals
+
+Twenty-four ideas, in four groups. The two Deo asked for come first. "Meter" says what fills and what drains it.
+
+### Deo's two
+
+| # | Working title | What the player does | Fingers | Meter | Difficulty 0 → 10 | Where it fits |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | **Leap Run** (Flappy Bird style) | The hooked fish swims upstream; tap anywhere in the box to make it kick up, let go and it sinks. Rocks and falls come from the right with a gap to slip through. A **hold-to-rise** variant (Jetpack-style) swaps taps for holding. | 1 | Each gap passed fills; touching a rock drains and the fish wobbles for a moment (no game over) | Gap 46 → 26 px, scroll ×0.7 → ×1.3, stronger gravity and kick, gaps vary more in height | Salmon-style runs up rivers and falls (Waterfall, Freeish's rivers); a natural "it's escaping upstream" section |
+| 2 | **River Run** (lane runner) | Seen from behind the fleeing fish as the river rushes at you: **swipe left or right** to change lane (3 lanes, 4 on hard), **swipe up** to lift the line over a log, **swipe down** to drop it under a branch. Swipes count mid-jump. Bubbles in a lane are slack: grab them. | 1 | Bubbles and clean dodges fill; a snag drains and costs a lane change cooldown | Speed ×0.7 → ×1.5, more obstacles per second, logs and branches mixed in sooner, a fourth lane, shorter warning | River and delta spots (Deltacross); the "it's running downstream" section |
+
+### Movement and dodging
+
+| # | Working title | What the player does | Fingers | Meter | Where it fits |
+| --- | --- | --- | --- | --- | --- |
+| 3 | **Current Crossing** (Crossy Road) | Tap to make the fish hop forward one row across currents, swipe sideways to sidestep, and back-hop to dodge drifting logs and boats. The current pushes you on if you wait too long. | 1 | Each row crossed fills; a hit drains | Busy harbours (Sanbi's docks), the Triangle's currents |
+| 4 | **Deep Drop** (Ridiculous Fishing's dive) | The lure sinks through the box; drag it left and right to **dodge** fish and jellies on the way down. Deeper = a better fish. | 1 | Depth reached fills; every bump drains | The start of a deep-sea fight, before the hook is set |
+| 5 | **Coral Spiral** (Helix Jump) | The lure falls down a coral column; drag sideways to turn the rings and drop through the gaps. Red (stinging) segments drain; three gaps in a row make a "dive" that breaks the next ring. | 1 | Rings passed fill | Reefs and the islands |
+| 6 | **Reef Slide** (Tomb of the Mask) | Swipe a direction and the fish slides until it hits a wall in a little reef maze; queue the next swipe early. Reach the open water (the hook) before the tide timer. | 1 | Pearls collected and reaching the exit fill | A puzzle-ish breather between fast sections |
+| 7 | **Twin Lures** (Duet) | Two lures on one ring at the bottom of the box: press the left half to turn it one way, the right half the other; neither lure may touch the falling debris. | 1–2 | Debris passed fills; a hit drains | Two-hook rigs; a hard section for legendary fish |
+| 8 | **Line Guard** (Rise Up) | The line rises to the surface on its own; drag a hand (Sinoi's net) to push driftwood and ice away from it. Pushing too hard sends debris spinning. | 1 | Height fills; a cut line drains a lot | Storms and the White Roundies' winter ice |
+| 9 | **Wave Ride** (Tiny Wings) | In a storm, Sinoi's skiff rides the swell while the fish pulls: **hold** on the way down a wave, **release** to lift off the crest. | 1 | Clean launches fill; a bad landing drains | Storm weather (#145), the Triangle |
+
+### Timing and aim
+
+| # | Working title | What the player does | Fingers | Meter | Where it fits |
+| --- | --- | --- | --- | --- | --- |
+| 10 | **Cast Length** (Stick Hero) | Hold to pay out line, release to cast: the lure must land inside the ripple where the fish is. Too short or long and the fish moves. | 1 | A landing in the ripple fills (centre = more) | The bite, before the fight; also good for Fish sense |
+| 11 | **Slingshot Cast** (Angry Birds) | Drag back from the rod and let go: the pull sets the angle and power. The day's wind (weather) bends the arc. | 1 | Landing near the fish fills | Casting on the open sea; ties the weather in |
+| 12 | **Harpoon Swing** (Deo's IsoDarts swaying aim, PerfectEgg's "stop the swing") | An aim sways back and forth over a fish circling below; tap to throw when it's over the fish. | 1 | Hits fill (the fish's middle = more) | Big, slow fish; spearfishing off the rocks |
+| 13 | **Spinning Snag** (Knife Hit) | A whirlpool spins a knot of kelp; tap to throw hooks into it, never into a hook already stuck there. | 1 | Hooks set fill; a clash drains | Whirlpools in the Triangle |
+| 14 | **Scale Colours** (Color Switch) | Tap to bounce the lure up through rings of fish scales; it only passes the segment of its own colour, and its colour changes as it goes. | 1 | Rings passed fill | Night and Hash fish (their glow) |
+| 15 | **Shadow Taps** (Piano Tiles) | Four lanes of water scroll down; tap the dark fish shadows, never the empty ripples. | 1–2 | Shadows tapped fill; an empty ripple drains | Schools of small fish; a rhythm section that isn't Tap Tempo's drum |
+| 16 | **Depth Lane** (Deo's StageKaraoke pitch lane) | The fish's depth scrolls in as a lane; drag the line up and down to stay on it. | 1 | Time on the lane fills | Deep divers; it's Slide Guide in one dimension, so an easy section |
+
+### Gestures and Deo's games
+
+| # | Working title | What the player does | Fingers | Meter | Where it fits |
+| --- | --- | --- | --- | --- | --- |
+| 17 | **Net Sweep** (Fruit Ninja) | Fish leap out of the water; swipe through them to scoop them into the net. Three in one swipe is a combo. Spiny fish are the "bombs": stop the swipe. | 1–2 | Fish scooped fill; a spiny one drains | Schools jumping at dusk; the end of a big catch |
+| 18 | **Leaping Catch** (Ridiculous Fishing's last phase) | As the fish breaks the surface it flips into the air; tap it at the top of its jump to grab it. | 1 | Each grab fills | The final moment of a fight |
+| 19 | **Weed Cut** (Cut the Rope) | The fish is tangled in weed strands; swipe to cut them in the right order so it swings into the net. | 1 | The fish reaching the net fills | Swamps and lakes |
+| 20 | **Ice Jig** (Deo's IceFlasher) | Winter ice fishing: swipe up and down to jig, flick hard when the rod tip flashes, then reel with the line gauge in the green. | 1 | Flicks on time and the gauge in the green fill | Winter (Adrian) lakes, a seasonal mode (#154) |
+| 21 | **Knot Tying** (Deo's PaperPlane, PerfectEgg's "exact count") | Before a big cast, follow the path of a knot with a finger, then tap the exact number of wraps. A neat knot makes the line stronger for the fight. | 1 | Not a fight section: it sets the next fight's line strength | Before legendary fish |
+| 22 | **Sand Sift** (Deo's GoldPan) | Shake (or rub) to settle the sand, tilt to wash the top off, swirl gently: clams and pearls stay at the bottom. Too steep and they wash out. | 1 + motion | What's left at the end | Shore digging, a side activity (Freeish, Sanbi's beach) |
+| 23 | **Crab Thieves** (Deo's WhackAMole) | Crabs pop out of holes around the bait box; tap them before they steal the bait. | 1–2 | Each crab tapped fills | A waiting game while the bobber sits |
+| 24 | **Tire It Out** (Deo's DinoAmbush) | The fish runs on its own and dodges; you spend stamina throwing pebbles and splashes to turn it back towards the net. | 1 | The fish tiring fills; wasted throws drain stamina | A reversal: the fish is the runner |
+
+## Suggested order to prototype
+
+1. **Leap Run** and **River Run** (Deo's two).
+2. **Cast Length**, **Harpoon Swing** and **Net Sweep**: cheap to build, and each is a new verb (hold-and-release, stop the swing, swipe through).
+3. **Ice Jig** and **Wave Ride**: they tie modes to the seasons and the weather that were just added.
+4. The rest, as fish need them.
+
+The cheap test for each: does it feel like **this fish** doing something (running upstream, diving, leaping), and is it readable in under three seconds?
+
+## Open questions for Deovandski
+
+- Which 5 to 8 to prototype first, after Leap Run and River Run?
+- Should some be **events outside the fight** (Cast Length, Knot Tying, Sand Sift, Crab Thieves), or only fight sections?
+- Is a two-finger version wanted for any of these besides Twin Lures and Shadow Taps?
+
+## Sources
+
+Every row in the research table comes from public descriptions of those games, collected for issue #166:
+[Flappy Bird design (Game Developer)](https://gamedeveloper.com/business/a-flappy-case-of-a-flappy-bird),
+[NYU Game Center's Flappy Bird study (Technical.ly)](https://technical.ly/uncategorized/nyu-game-center-flappy-bird-case-study),
+[Jetpack Joyride (Wikipedia)](https://wikipedia.com/wiki/Jetpack_Joyride),
+[Subway Surfers controls (Poki)](https://www.poki.com/en/g/subway-surfers),
+[Subway Surfers balancing (Unity)](https://unity.com/resources/subway-surfers),
+[Crossy Road (MobyGames)](https://www.mobygames.com/game/70612/),
+[Ridiculous Fishing (Destructoid)](https://www.destructoid.com/reviews/review-ridiculous-fishing/),
+[Fruit Ninja (Wikipedia)](https://en.wikipedia.org/wiki/Fruit_Ninja),
+[Stick Hero (Phaser)](https://phaser.io/news/2019/07/stick-hero-tutorial-part-1),
+[Knife Hit (itch.io)](https://autumnmeaning.itch.io/knife-hit),
+[slingshots on touch (Pocket Gamer)](https://www.pocketgamer.com/angry-birds/the-best-5-iphone-and-android-games-for-angry-birds-fans-a-celebration-of-the-ca/),
+[Cut the Rope (Gamezebo)](https://www.gamezebo.com/reviews/cut-the-rope-review/),
+[Duet (MobyGames)](https://www.mobygames.com/game/duet),
+[Color Switch (itch.io)](https://lethe.itch.io/color-switch),
+[Helix Jump (CrazyGames)](https://www.crazygames.com/game/helix-jump),
+[Rise Up (Kiz10)](https://kiz10.com/rise-up),
+[Tomb of the Mask (Game Developer)](https://gamedeveloper.com/design/tomb-of-the-mask-enemy-analysis),
+[Piano Tiles (MobyGames)](https://www.mobygames.com/game/70662?s=platform),
+[Tiny Wings (Pocket Gamer)](https://www.pocketgamer.com/tiny-wings-hd/review/),
+[Dave the Diver mini-games (Gamepressure)](https://www.gamepressure.com/dave-the-diver/mini-games/z010d74),
+and `Deovandski/Deovandski`'s `src/components/reusable/README.md`.
