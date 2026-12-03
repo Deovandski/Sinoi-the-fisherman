@@ -61,7 +61,7 @@ Twenty-four ideas, in four groups. The two Deo asked for come first. "Meter" say
 
 | # | Working title | What the player does | Fingers | Meter | Difficulty 0 → 10 | Where it fits |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | **Leap Run: Hold** | Built (batch 1), then changed after Deo's playtest (#177): no longer gaps between rocks but a wave of current to follow. Hold anywhere to swim up, let go to sink, and keep the fish inside the wave (Wave Trail turned round). No finger gap. The tap version (Leap Run) is cut |
+| 1 | **Leap Run** (was Leap Run: Hold; id `leap_hold`) | Built (batch 1), then changed after Deo's playtest (#177): no longer gaps between rocks but a wave of current to follow. Hold anywhere to swim up, let go to sink, and keep the fish inside the wave (Wave Trail turned round). No finger gap. The tap version (Leap Run) is cut |
 | 2 | River Run | Built (batch 1): 3 lanes when easy, 4 from the middle level up. No finger gap (#177) |
 
 ### Movement and dodging
@@ -72,7 +72,7 @@ Twenty-four ideas, in four groups. The two Deo asked for come first. "Meter" say
 | 4 | Deep Drop | Built (batch 2): steer the sinking lure around the fish and jellies coming up with the slider at the bottom of the box (#177: only the slider steers, so it's clear where the finger goes; no finger gap); every few metres without a bump fills the meter |
 | 5 | Coral Spiral | Built (batch 2): slide along the strip at the top of the box to turn the coral (#177: only the strip turns it; no finger gap); three gaps in a row make a dive through the next ring; four bounces on the same coral drain a little |
 | 6 | **Reef Slide** (Tomb of the Mask) | Swipe a direction and the fish slides until it hits a wall in a little reef maze; queue the next swipe early. Reach the open water (the hook) before the tide timer. | 1 | Pearls collected and reaching the exit fill | A puzzle-ish breather between fast sections |
-| 7 | ~~Twin Lures~~ | Built (batch 2), cut after Deo's playtest (#177) |
+| 7 | ~~Twin Lures~~ | Built (batch 2), cut after Deo's playtest (#177): "it seemed boring. Too much waiting around to take action" |
 | 8 | Line Guard | Built (batch 2): drag the net to push driftwood and ice away from the bobber. The net grows with the difficulty, and waves slide past for a sense of motion (#177) |
 | 9 | Wave Ride | Built (batch 2), controls changed after Deo's playtest (#177): two boxes on the left, one above the other, and the finger follows the wave there. Bottom dives (faster down the slopes, keeps the skiff on the water); top eases off (slower down, lighter up, floats in the air); no box is neutral. The box to use next glows. No finger gap. Land along the downslope after a crest to fill |
 
