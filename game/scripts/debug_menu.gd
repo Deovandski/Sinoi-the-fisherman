@@ -52,9 +52,6 @@ func _ready() -> void:
 	column.add_child(_go(tr("Intro (webcomic)"), "res://scenes/intro.tscn"))
 	column.add_child(_go(tr("Sounds: music and effects"), "res://scenes/sounds.tscn"))
 
-	column.add_child(_heading(tr("Settings")))
-	column.add_child(_row([_switch("music", tr("Music")), _switch("sounds", tr("Sound"))]))
-
 	column.add_child(_heading(tr("Save")))
 	column.add_child(_row([
 		_button(tr("Export save"), SaveManager.export_save),
@@ -70,21 +67,6 @@ func _ready() -> void:
 	_status.custom_minimum_size = Vector2(164, 0)
 	column.add_child(_status)
 	SaveManager.message.connect(_show_status)
-
-
-## A button that turns a setting (settings.music or settings.sounds) on and off.
-func _switch(key: String, name: String) -> Button:
-	var b := Button.new()
-	var show := func():
-		var on := bool(SaveManager.data.settings.get(key, true))
-		b.text = (tr("%s: on") if on else tr("%s: off")) % name
-	show.call()
-	b.pressed.connect(func():
-		SaveManager.data.settings[key] = not bool(SaveManager.data.settings.get(key, true))
-		SaveManager.save_local()
-		Sound.refresh()
-		show.call())
-	return b
 
 
 func _heading(text: String) -> Label:

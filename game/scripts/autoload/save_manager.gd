@@ -17,7 +17,7 @@ signal changed
 signal message(text: String)
 
 const FORMAT := "sinoi-save"
-const VERSION := 18
+const VERSION := 19
 const MAX_IMPORT_BYTES := 1_000_000
 
 var save_path := "user://save.json"
@@ -49,8 +49,9 @@ static func default_data() -> Dictionary:
 		"settings": {
 			"timing_forgiveness": 0,
 			"left_handed": false,
-			"music": true,
-			"sounds": true,
+			# Volumes, 0..1 (issue #91; 0 = off).
+			"music_volume": 1.0,
+			"sounds_volume": 1.0,
 		},
 		# Where Sinoi is on the world map (a place id in data/places.json).
 		"location": Travel.start(),

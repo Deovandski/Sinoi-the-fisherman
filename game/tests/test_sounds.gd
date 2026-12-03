@@ -24,6 +24,13 @@ func _init() -> void:
 	Sound.play("coin")
 	Sound.music("map")
 	_check(Sound.sounds_on(), "sound is on by default")
+	# Volumes (issue #91): their own buses, 0 mutes.
+	_check(Sound.volume({}, "music_volume") == 1.0 and Sound.volume({"sounds_volume": 1.7}, "sounds_volume") == 1.0, "volume defaults to full and stays within 0..1")
+	Sound.set_bus_volume(Sound.SFX_BUS, 0.5)
+	var sfx := AudioServer.get_bus_index(Sound.SFX_BUS)
+	_check(sfx > 0 and not AudioServer.is_bus_mute(sfx) and is_equal_approx(AudioServer.get_bus_volume_db(sfx), linear_to_db(0.5)), "the SFX bus at half volume")
+	Sound.set_bus_volume(Sound.MUSIC_BUS, 0.0)
+	_check(AudioServer.is_bus_mute(AudioServer.get_bus_index(Sound.MUSIC_BUS)), "0 mutes the music bus")
 	audio.free()
 	if _failures == 0:
 		print("All sound tests passed.")

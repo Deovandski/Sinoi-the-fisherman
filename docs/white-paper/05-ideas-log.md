@@ -234,3 +234,5 @@ Status: **Kept** (in the design), **Cut** (rejected), **Testing** (prototype exi
 | 2026-12-03 | Old game over text ("the loan came due") | Claude (#49) | Replaced | The game now ends through grief, not a missed payment | [10 main loop](10-main-loop.md) |
 | 2026-12-03 | Fill the whole phone screen: keep the whole-number scale and grow the view to the screen (201 x 426 on a Pixel 8 Pro) | Deo reported (#90), Claude's fix | Done | Integer scale alone left black bars on screens that aren't a multiple of 180 wide | [CLAUDE.md pixel rules](../../CLAUDE.md) |
 | 2026-12-03 | Fill the screen with a fractional scale instead | Claude (#90) | Cut | Pixels of uneven sizes (some 5 px, some 6 px wide) and it breaks the integer-scale rule *(inferred)* | this row |
+| 2026-12-03 | Settings gear on the home screen with Music and Sound effects volume sliders | Deo (#91) | Done | Volume, not just on/off, where players find it | [SAVE_FORMAT](../SAVE_FORMAT.md) |
+| 2026-12-03 | Music / Sound on-off switches in Debug › Settings | Claude (#74) | Replaced | The gear's sliders do the same (0 = off), in one place *(inferred)* | this row |

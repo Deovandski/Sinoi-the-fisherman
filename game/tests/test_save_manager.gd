@@ -44,7 +44,7 @@ func _init() -> void:
 	_check(partial.ok, "partial save is accepted")
 	_check(int(other.data.pearls) == Trip.start_pearls(), "wrong-typed value falls back to the default")
 	_check(other.data.has("settings") and other.data.settings.has("left_handed"), "missing keys are filled")
-	_check(other.data.settings.get("music") == true and other.data.settings.get("sounds") == true, "music and sound start on")
+	_check(float(other.data.settings.get("music_volume")) == 1.0 and float(other.data.settings.get("sounds_volume")) == 1.0, "music and sound effects start at full volume")
 
 	# No migrations before 1.0: an older save keeps what still fits and its
 	# prototype results start fresh.

@@ -18,12 +18,12 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 - **Heading from alpha into beta:** prepare to **lock the save format for 1.0**: review every key, remove placeholders and write the final version of this page.
 - **From 1.0 on:** the format is locked; changes must be additive and always migrate (`_migrate()` comes back then, with tests from the 1.0 format on).
 
-## Version 18 (current)
+## Version 19 (current)
 
 ```json
 {
   "format": "sinoi-save",
-  "version": 18,
+  "version": 19,
   "game_version": "0.2",
   "created_at": "2026-11-08T13:00:00",
   "updated_at": "2026-11-08T13:05:12",
@@ -53,8 +53,8 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
   "settings": {
     "timing_forgiveness": 0,
     "left_handed": false,
-    "music": true,
-    "sounds": true
+    "music_volume": 1.0,
+    "sounds_volume": 0.6
   },
   "playtest": {
     "fight_modes": {
@@ -105,7 +105,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | `journal.<id>.first_caught_at`, `.last_caught_at` | string | When the first and latest were caught. |
 | `settings.timing_forgiveness` | int | Accessibility timing window (0 = default). |
 | `settings.left_handed` | bool | Mirror the fight box. |
-| `settings.music`, `settings.sounds` | bool | Music and sound effects on or off (Debug › Settings; issue #74). |
+| `settings.music_volume`, `settings.sounds_volume` | float | Music and sound effects volume, 0 to 1 (0 = off; the home screen's gear; issue #91). |
 | `playtest.fight_modes` | object | Fight-box test results, keyed by mode id (`game/data/fight_modes.json`). Only modes that were played or rated appear. |
 | `….fight_modes.<id>.difficulty` | int | The mode's difficulty slider level, 0 (easy) to 10 (hard); 5 is the middle. |
 | `….fight_modes.<id>.levels` | object | Results per difficulty level, keyed by the level as a string (`"0"` to `"10"`). |
@@ -138,10 +138,11 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | 16 | `play` gains `progress`: XP, level and skills (issue #82). |
 | 17 | `play.loan` (the placeholder lender) becomes `play.loans` (Forway, the loan sharks, bounties handed in; issue #84). |
 | 18 | `play.loans` gains the loan sharks' loans, `hidden_until`, `evasion` and `itanema_died` (issue #85). |
+| 19 | `settings.music` and `settings.sounds` (on/off) become `settings.music_volume` and `settings.sounds_volume` (0 to 1; issue #91). |
 
 ## Import rules
 
-- Must parse as a JSON object, under 1 MB, with `format` = `sinoi-save` and a `version` from 1 to the current version (18).
+- Must parse as a JSON object, under 1 MB, with `format` = `sinoi-save` and a `version` from 1 to the current version (19).
 - Missing keys are filled with defaults. Values of the wrong type fall back to the default. Unknown keys are kept, so newer fields survive a round trip through an older build of the same version.
 - A rejected import leaves the current save untouched.
 

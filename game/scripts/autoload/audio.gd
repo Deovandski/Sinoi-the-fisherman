@@ -6,8 +6,9 @@ extends Node
 ##
 ## Sounds are found by name: game/assets/sfx/<name>.ogg (final) or
 ## game/assets/placeholder/sfx/<name>.ogg (tools/sound_gen.py); music the
-## same way under music/. Music and Sound can each be switched off (the
-## save's settings.music and settings.sounds; Debug has the switches).
+## same way under music/. Music and sound effects each have a volume, 0 to
+## 1 (the save's settings.music_volume and settings.sounds_volume; the gear
+## on the home screen has the sliders, issue #91), on their own buses.
 
 const FADE := 0.6
 const VOICES := 6
@@ -24,12 +25,15 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_music = AudioStreamPlayer.new()
 	_music.volume_db = -8.0
+	_music.bus = Sound.bus(Sound.MUSIC_BUS)
 	add_child(_music)
 	for i in VOICES:
 		var p := AudioStreamPlayer.new()
 		p.volume_db = -4.0
+		p.bus = Sound.bus(Sound.SFX_BUS)
 		add_child(p)
 		_voices.append(p)
+	_apply_volumes()
 
 
 func _settings() -> Dictionary:
@@ -38,11 +42,16 @@ func _settings() -> Dictionary:
 
 
 func music_on() -> bool:
-	return bool(_settings().get("music", true))
+	return Sound.volume(_settings(), "music_volume") > 0.0
 
 
 func sounds_on() -> bool:
-	return bool(_settings().get("sounds", true))
+	return Sound.volume(_settings(), "sounds_volume") > 0.0
+
+
+func _apply_volumes() -> void:
+	Sound.set_bus_volume(Sound.MUSIC_BUS, Sound.volume(_settings(), "music_volume"))
+	Sound.set_bus_volume(Sound.SFX_BUS, Sound.volume(_settings(), "sounds_volume"))
 
 
 ## The file for a sound or track, or "" if there's none.
@@ -115,8 +124,9 @@ func current_track() -> String:
 	return _track
 
 
-## Switches (saved in settings by the caller).
+## After a volume changes (saved in settings by the caller).
 func refresh() -> void:
+	_apply_volumes()
 	if not music_on():
 		_music.stop()
 	elif _track != "" and not _music.playing:

@@ -52,6 +52,16 @@ func _build() -> void:
 	center.add_child(column)
 
 	column.add_child(_spacer(8))
+
+	# Settings, top right (issue #91): the music and sound effects volumes.
+	var gear := SettingsGear.new()
+	gear.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	gear.offset_left = -18
+	gear.offset_right = -2
+	gear.offset_top = 2
+	gear.offset_bottom = 17
+	add_child(gear)
+
 	# Shown only when the installed web app (PWA) has downloaded a new version.
 	_update_button = _button(tr("New version ready: tap to update"), _on_update_pressed)
 	_update_button.visible = false

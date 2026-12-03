@@ -41,49 +41,49 @@ msgid_plural "%d frames"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/autoload/save_manager.gd:82
+#: scripts/autoload/save_manager.gd:83
 msgid "That file is too big to be a save."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:85
-#: scripts/autoload/save_manager.gd:88
+#: scripts/autoload/save_manager.gd:86
+#: scripts/autoload/save_manager.gd:89
 msgid "That file isn't valid save data (not JSON)."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:90
+#: scripts/autoload/save_manager.gd:91
 msgid "That JSON isn't a Sinoi the Fisherman save."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:93
+#: scripts/autoload/save_manager.gd:94
 msgid "That save has no version number."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:95
+#: scripts/autoload/save_manager.gd:96
 msgid "That save comes from a newer version of the game. Update the game first."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:179
+#: scripts/autoload/save_manager.gd:180
 #, c-format
 msgid "Save downloaded as %s."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:190
+#: scripts/autoload/save_manager.gd:191
 msgid "Export cancelled."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:198
+#: scripts/autoload/save_manager.gd:199
 msgid "Save exported."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:203
+#: scripts/autoload/save_manager.gd:204
 msgid "Save copied to the clipboard. Paste it into a .json file to keep it."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:224
+#: scripts/autoload/save_manager.gd:225
 msgid "Import cancelled."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:228
+#: scripts/autoload/save_manager.gd:229
 msgid "Couldn't open that file. Try copying the save text and using Paste save."
 msgstr ""
 
@@ -116,6 +116,7 @@ msgid "Throw back"
 msgstr ""
 
 #: scripts/backpack/pack_overlay.gd:68
+#: scripts/ui/settings_panel.gd:51
 msgid "Done"
 msgstr ""
 
@@ -170,7 +171,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: scripts/debug_menu.gd:27
-#: scripts/main.gd:73
+#: scripts/main.gd:83
 msgid "Debug"
 msgstr ""
 
@@ -213,48 +214,26 @@ msgid "Sounds: music and effects"
 msgstr ""
 
 #: scripts/debug_menu.gd:55
-msgid "Settings"
-msgstr ""
-
-#: scripts/debug_menu.gd:56
-msgid "Music"
-msgstr ""
-
-#: scripts/debug_menu.gd:56
-msgid "Sound"
-msgstr ""
-
-#: scripts/debug_menu.gd:58
 msgid "Save"
 msgstr ""
 
-#: scripts/debug_menu.gd:60
+#: scripts/debug_menu.gd:57
 msgid "Export save"
 msgstr ""
 
-#: scripts/debug_menu.gd:61
+#: scripts/debug_menu.gd:58
 msgid "Import save"
 msgstr ""
 
-#: scripts/debug_menu.gd:63
+#: scripts/debug_menu.gd:60
 msgid "Reset save"
 msgstr ""
 
-#: scripts/debug_menu.gd:65
+#: scripts/debug_menu.gd:62
 msgid "Paste save"
 msgstr ""
 
-#: scripts/debug_menu.gd:80
-#, c-format
-msgid "%s: on"
-msgstr ""
-
-#: scripts/debug_menu.gd:80
-#, c-format
-msgid "%s: off"
-msgstr ""
-
-#: scripts/debug_menu.gd:124
+#: scripts/debug_menu.gd:106
 msgid "Save reset."
 msgstr ""
 
@@ -337,23 +316,23 @@ msgstr ""
 msgid "New bounties every day, and every embassy posts its own."
 msgstr ""
 
-#: scripts/fight/fight_stage.gd:119
+#: scripts/fight/fight_stage.gd:120
 msgid "Finger right on the box"
 msgstr ""
 
-#: scripts/fight/fight_stage.gd:119
+#: scripts/fight/fight_stage.gd:120
 msgid "Finger under the box"
 msgstr ""
 
-#: scripts/fight/fight_stage.gd:393
+#: scripts/fight/fight_stage.gd:394
 msgid "Touch under the box to start"
 msgstr ""
 
-#: scripts/fight/fight_stage.gd:393
+#: scripts/fight/fight_stage.gd:394
 msgid "Touch the box to start"
 msgstr ""
 
-#: scripts/fight/fight_stage.gd:394
+#: scripts/fight/fight_stage.gd:395
 #, c-format
 msgid "Starting in %d..."
 msgstr ""
@@ -678,41 +657,41 @@ msgstr ""
 msgid "Read more on %s"
 msgstr ""
 
-#: scripts/main.gd:56
+#: scripts/main.gd:66
 msgid "New version ready: tap to update"
 msgstr ""
 
-#: scripts/main.gd:59
+#: scripts/main.gd:69
 msgid "Sinoi the Fisherman"
 msgstr ""
 
-#: scripts/main.gd:60
+#: scripts/main.gd:70
 #, c-format
 msgid "Pre-production build %s"
 msgstr ""
 
-#: scripts/main.gd:61
+#: scripts/main.gd:71
 msgid "Made for touch screens. A mouse works for testing."
 msgstr ""
 
-#: scripts/main.gd:70
+#: scripts/main.gd:80
 msgid "Play"
 msgstr ""
 
-#: scripts/main.gd:86
+#: scripts/main.gd:96
 msgid "eBooks on Amazon"
 msgstr ""
 
-#: scripts/main.gd:87
+#: scripts/main.gd:97
 msgid "World Lore"
 msgstr ""
 
-#: scripts/main.gd:130
+#: scripts/main.gd:140
 #, c-format
 msgid "%s   Catches: %d"
 msgstr ""
 
-#: scripts/main.gd:131
+#: scripts/main.gd:141
 #: scripts/world_map.gd:88
 #, c-format
 msgid "At %s"
@@ -1055,34 +1034,35 @@ msgstr ""
 msgid "Sounds"
 msgstr ""
 
-#: scripts/sounds_screen.gd:71
+#: scripts/sounds_screen.gd:72
 msgid "Music (loops)"
 msgstr ""
 
-#: scripts/sounds_screen.gd:74
+#: scripts/sounds_screen.gd:75
+#: scripts/ui/settings_panel.gd:49
 msgid "Sound effects"
 msgstr ""
 
-#: scripts/sounds_screen.gd:77
+#: scripts/sounds_screen.gd:78
 msgid "Fight box (made in code)"
 msgstr ""
 
-#: scripts/sounds_screen.gd:88
+#: scripts/sounds_screen.gd:89
 #, c-format
 msgid "Tap to listen. AI %d · WIP %d · Done %d"
 msgstr ""
 
-#: scripts/sounds_screen.gd:128
+#: scripts/sounds_screen.gd:129
 msgid "Stopped."
 msgstr ""
 
-#: scripts/sounds_screen.gd:132
+#: scripts/sounds_screen.gd:133
 #, c-format
 msgid "Playing %s (loops)"
 msgstr ""
 
-#: scripts/sounds_screen.gd:135
-#: scripts/sounds_screen.gd:139
+#: scripts/sounds_screen.gd:136
+#: scripts/sounds_screen.gd:140
 #, c-format
 msgid "Played %s"
 msgstr ""
@@ -1257,6 +1237,19 @@ msgstr ""
 
 #: scripts/ui/money_info.gd:84
 msgid "Tap to close"
+msgstr ""
+
+#: scripts/ui/settings_gear.gd:17
+#: scripts/ui/settings_panel.gd:47
+msgid "Settings"
+msgstr ""
+
+#: scripts/ui/settings_panel.gd:48
+msgid "Music"
+msgstr ""
+
+#: scripts/ui/settings_panel.gd:90
+msgid "Off"
 msgstr ""
 
 #: scripts/ui/status_lights.gd:36
