@@ -81,7 +81,7 @@ func _build() -> void:
 	_box.add_child(_label(tr("A bed for the night in %s. Energy now: %d of %d.") % [tr(place), now, full], 8, Color("d7e6ec")))
 	var buff := Inn.buff_name(_save)
 	if buff != "":
-		_box.add_child(_label(tr("%s lasts until his energy runs out.") % tr(buff), 7, Color("b55088")))
+		_box.add_child(_label(tr("%s lasts until he sleeps again.") % tr(buff), 7, Color("b55088")))
 	for id in Inn.options(_save):
 		if id == Inn.HOME:
 			var home := Button.new()
