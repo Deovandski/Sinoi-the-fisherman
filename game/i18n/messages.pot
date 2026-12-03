@@ -8,28 +8,33 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: scripts/assets_screen.gd:34
+#: scripts/assets_screen.gd:36
 #: scripts/debug_menu.gd:25
-#: scripts/sounds_screen.gd:29
+#: scripts/sounds_screen.gd:30
 #: scripts/ui/ui_parts.gd:43
 #: scripts/world_map.gd:35
 msgid "< Back"
 msgstr ""
 
-#: scripts/assets_screen.gd:36
+#: scripts/assets_screen.gd:38
 msgid "Assets"
 msgstr ""
 
-#: scripts/assets_screen.gd:51
+#: scripts/assets_screen.gd:50
+#, c-format
+msgid "AI %d · WIP %d · Done %d"
+msgstr ""
+
+#: scripts/assets_screen.gd:63
 #, c-format
 msgid "%s (%d)"
 msgstr ""
 
-#: scripts/assets_screen.gd:126
+#: scripts/assets_screen.gd:152
 msgid "No art here yet"
 msgstr ""
 
-#: scripts/assets_screen.gd:147
+#: scripts/assets_screen.gd:174
 #, c-format
 msgid "%d frame"
 msgid_plural "%d frames"
@@ -741,37 +746,38 @@ msgstr ""
 msgid "Day %d · %s"
 msgstr ""
 
-#: scripts/sounds_screen.gd:31
+#: scripts/sounds_screen.gd:32
 msgid "Sounds"
 msgstr ""
 
-#: scripts/sounds_screen.gd:60
+#: scripts/sounds_screen.gd:71
 msgid "Music (loops)"
 msgstr ""
 
-#: scripts/sounds_screen.gd:63
+#: scripts/sounds_screen.gd:74
 msgid "Sound effects"
 msgstr ""
 
-#: scripts/sounds_screen.gd:66
+#: scripts/sounds_screen.gd:77
 msgid "Fight box (made in code)"
 msgstr ""
 
-#: scripts/sounds_screen.gd:69
-msgid "Tap to listen. Music loops until tapped again."
+#: scripts/sounds_screen.gd:88
+#, c-format
+msgid "Tap to listen. AI %d · WIP %d · Done %d"
 msgstr ""
 
-#: scripts/sounds_screen.gd:99
+#: scripts/sounds_screen.gd:128
 msgid "Stopped."
 msgstr ""
 
-#: scripts/sounds_screen.gd:103
+#: scripts/sounds_screen.gd:132
 #, c-format
 msgid "Playing %s (loops)"
 msgstr ""
 
-#: scripts/sounds_screen.gd:106
-#: scripts/sounds_screen.gd:110
+#: scripts/sounds_screen.gd:135
+#: scripts/sounds_screen.gd:139
 #, c-format
 msgid "Played %s"
 msgstr ""
@@ -896,6 +902,18 @@ msgstr ""
 
 #: scripts/ui/money_info.gd:84
 msgid "Tap to close"
+msgstr ""
+
+#: scripts/ui/status_lights.gd:36
+msgid "Illustrator WIP"
+msgstr ""
+
+#: scripts/ui/status_lights.gd:38
+msgid "Done!"
+msgstr ""
+
+#: scripts/ui/status_lights.gd:39
+msgid "AI"
 msgstr ""
 
 #: scripts/ui/ui_parts.gd:48

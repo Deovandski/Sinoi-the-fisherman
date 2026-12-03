@@ -68,6 +68,14 @@ Sinoi is only 32 pixels tall on a 400-pixel-tall screen, so every detail has to 
 
 **Home › Debug › Assets** shows every picture in `game/assets/placeholder/` (and `game/assets/final/` when it exists), one category per folder: Characters, Fish, Tackle, Boats, Effects, Backgrounds, Map. Tap a tile to preview it; tap the preview (or ‹ ›) to step through its animations (Aseprite tags), a background's layers, a boat's layers or a fish's sizes. A new folder becomes a new category by itself, so art dropped in with the names and formats below shows up with no code change. Sheets meant to be drawn over another with the same tags (`sinoi_rod` over `sinoi`) are previewed together.
 
+## Where each piece stands: the status lights
+
+Every picture and sound has three lights in Debug › Assets and Debug › Sounds: **AI** (Claude's placeholder), **Illustrator WIP** and **Done!**, with one lit (Deovandski, 2026-12-02, [#75](https://github.com/Deovandski/Sinoi-the-fisherman/issues/75)). Tiles and rows have a small light of the lit state's colour (amber AI, cyan WIP, green Done), and the header counts them. Everything starts as AI.
+
+The state lives in `game/data/asset_status.json`: one line per asset (`"characters/sinoi": "ai"`), keyed by its path under `game/assets/placeholder/` without the extension (fish and ball icons by group: `fish/fish_karkoi` covers its three sizes; `blip/<name>` for the fight box's code-made sounds). To flip a light, change `"ai"` to `"wip"` or `"done"` in the commit that brings the work in; the commit message says what changed and who made it. A test fails if an asset has no line, so new art and sounds can't slip in untracked.
+
+![The status lights: Debug › Assets (Sinoi lit as AI; every tile's small light) and Debug › Sounds.](../white-paper/img/2026-12-02-status-lights.png)
+
 ## Asset list for the first playable region
 
 About 60 to 80 sprites and 15 animations. Priority 1 is the smallest set that makes the fishing fight look real on a phone.

@@ -10,6 +10,7 @@ var _note: Label
 var _blips := {}
 var _blip_player: AudioStreamPlayer
 var _playing := ""
+var _lights: StatusLights
 
 
 func _ready() -> void:
@@ -35,15 +36,25 @@ func _ready() -> void:
 	_note = UiParts.small_label(Color("9fc3d6"))
 	_note.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	_note.offset_left = 4
+	_note.offset_right = -78
 	_note.offset_top = 17
-	_note.offset_bottom = 27
+	_note.offset_bottom = 33
+	_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(_note)
+	# The last sound played: AI / Illustrator WIP / Done! (issue #75).
+	_lights = StatusLights.new()
+	_lights.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	_lights.offset_left = -74
+	_lights.offset_right = -2
+	_lights.offset_top = 2
+	_lights.offset_bottom = 31
+	add_child(_lights)
 
 	var scroll := ScrollContainer.new()
 	scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
 	scroll.offset_left = 4
 	scroll.offset_right = -4
-	scroll.offset_top = 30
+	scroll.offset_top = 36
 	scroll.offset_bottom = -4
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	add_child(scroll)
@@ -66,7 +77,15 @@ func _ready() -> void:
 	_heading(tr("Fight box (made in code)"))
 	for name in _blips:
 		_row(name, "blip")
-	_note.text = tr("Tap to listen. Music loops until tapped again.")
+	var keys := []
+	for name in Sound.names("music"):
+		keys.append("music/" + name)
+	for name in Sound.names("sfx"):
+		keys.append("sfx/" + name)
+	for name in _blips:
+		keys.append("blip/" + name)
+	var c := AssetStatus.counts(keys)
+	_note.text = tr("Tap to listen. AI %d · WIP %d · Done %d") % [c.ai, c.wip, c.done]
 
 
 func _heading(text: String) -> void:
@@ -85,12 +104,22 @@ func _row(name: String, kind: String) -> void:
 	b.set_meta("kind", kind)
 	b.set_meta("sound", name)
 	b.pressed.connect(_on_row.bind(b))
+	var led := StatusLights.new(AssetStatus.state(_key(kind, name)), true)
+	led.set_anchors_preset(Control.PRESET_CENTER_RIGHT)
+	led.offset_left = -12
+	led.offset_top = -4
+	b.add_child(led)
 	_list.add_child(b)
+
+
+func _key(kind: String, name: String) -> String:
+	return ("blip/" if kind == "blip" else kind + "/") + name
 
 
 func _on_row(b: Button) -> void:
 	var kind := str(b.get_meta("kind"))
 	var name := str(b.get_meta("sound"))
+	_lights.state = AssetStatus.state(_key(kind, name))
 	match kind:
 		"music":
 			if _playing == name:

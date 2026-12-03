@@ -29,9 +29,10 @@ const CATEGORY_NAMES := {
 	"map": "Map",
 	"tackle": "Tackle",
 	"intro": "Intro",
+	"ui": "Interface",
 }
 ## Shown first, in this order; other folders follow A to Z.
-const ORDER := ["characters", "fish", "tackle", "boats", "fx", "spots", "map", "intro"]
+const ORDER := ["characters", "fish", "tackle", "boats", "fx", "spots", "map", "intro", "ui"]
 
 
 static func categories() -> Array[String]:
@@ -68,6 +69,21 @@ static func items_in(category: String) -> Array[Dictionary]:
 	for root in ROOTS:
 		_scan(root + "/" + category, category, out)
 	return out
+
+
+## The item's key in data/asset_status.json: its path under the art folder,
+## without extension ("characters/sinoi", "fish/fish_karkoi").
+static func key_of(item: Dictionary) -> String:
+	var path := str(item.get("path", ""))
+	if item.get("kind") == "images":
+		var files: Array = item.files
+		var first := str(files[0])
+		var group := first if files.size() == 1 else first.substr(0, first.rfind("_"))
+		path += "/" + group
+	for root in ROOTS:
+		if path.begins_with(root + "/"):
+			return path.substr(root.length() + 1)
+	return path
 
 
 static func _scan(dir: String, category: String, out: Array[Dictionary]) -> void:
