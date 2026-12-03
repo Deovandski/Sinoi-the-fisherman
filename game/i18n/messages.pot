@@ -818,46 +818,46 @@ msgstr ""
 msgid "Level %d"
 msgstr ""
 
-#: scripts/sinoi_screen.gd:65
+#: scripts/sinoi_screen.gd:72
 #, c-format
 msgid "%d / %d XP to level %d. A fish is 1 XP, a Hash fish 2."
 msgstr ""
 
-#: scripts/sinoi_screen.gd:67
+#: scripts/sinoi_screen.gd:74
 #, c-format
 msgid "%d skill point to spend"
 msgid_plural "%d skill points to spend"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/sinoi_screen.gd:68
+#: scripts/sinoi_screen.gd:75
 msgid "Energy"
 msgstr ""
 
-#: scripts/sinoi_screen.gd:68
+#: scripts/sinoi_screen.gd:75
 #, c-format
 msgid "%d energy bars after a night's sleep (+1 a point)."
 msgstr ""
 
-#: scripts/sinoi_screen.gd:69
+#: scripts/sinoi_screen.gd:76
 msgid "Bartering"
-msgstr ""
-
-#: scripts/sinoi_screen.gd:69
-#, c-format
-msgid "Markets pay %d%% more; loan rates %d%% lower (a point: +5%%, -1%%)."
-msgstr ""
-
-#: scripts/sinoi_screen.gd:74
-msgid "A sense for where and when one more fish bites, a point."
 msgstr ""
 
 #: scripts/sinoi_screen.gd:76
 #, c-format
+msgid "Markets pay %d%% more; loan rates %d%% lower (a point: +5%%, -1%%)."
+msgstr ""
+
+#: scripts/sinoi_screen.gd:81
+msgid "A sense for where and when one more fish bites, a point."
+msgstr ""
+
+#: scripts/sinoi_screen.gd:83
+#, c-format
 msgid "Known: %s."
 msgstr ""
 
-#: scripts/sinoi_screen.gd:77
+#: scripts/sinoi_screen.gd:84
 msgid "Fish sense"
 msgstr ""
 
