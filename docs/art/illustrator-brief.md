@@ -64,6 +64,10 @@ Sinoi is only 32 pixels tall on a 400-pixel-tall screen, so every detail has to 
 | Boats | rowboat 44 x 16, skiff 72 x 52, Sanbi boat 104 x 60 (mocks) | Two layers each: `back` (behind Sinoi: mast, sail, cabin) and `front` (the hull, over his legs); a stand point for his feet; the bottom row is the waterline |
 | World map | 720 x 360 or larger, scrolling (the placeholder is the Vraki travel map at that size) | The whole world, dragged around on a 180-wide screen. **No names drawn in**: the game writes them, so they can be translated. Place positions are stored as fractions of the map, so keep the geography where the series map has it. See [chapter 09](../white-paper/09-world-map.md) |
 
+## Checking art in the game
+
+**Home › Debug › Assets** shows every picture in `game/assets/placeholder/` (and `game/assets/final/` when it exists), one category per folder: Characters, Fish, Tackle, Boats, Effects, Backgrounds, Map. Tap a tile to preview it; tap the preview (or ‹ ›) to step through its animations (Aseprite tags), a background's layers, a boat's layers or a fish's sizes. A new folder becomes a new category by itself, so art dropped in with the names and formats below shows up with no code change. Sheets meant to be drawn over another with the same tags (`sinoi_rod` over `sinoi`) are previewed together.
+
 ## Asset list for the first playable region
 
 About 60 to 80 sprites and 15 animations. Priority 1 is the smallest set that makes the fishing fight look real on a phone.

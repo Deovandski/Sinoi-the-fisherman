@@ -66,6 +66,7 @@ jobs:
           ~/godot/godot --headless --path game -s res://tests/test_fishing_scene.gd
           ~/godot/godot --headless --path game -s res://tests/test_backpack.gd
           ~/godot/godot --headless --path game -s res://tests/test_world_map.gd
+          ~/godot/godot --headless --path game -s res://tests/test_assets.gd
 
       - name: Shared site pieces match their one source; game strings match messages.pot
         run: |

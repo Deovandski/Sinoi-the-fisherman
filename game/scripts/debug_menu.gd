@@ -47,6 +47,7 @@ func _ready() -> void:
 	column.add_child(_go(tr("Backpack test"), "res://scenes/backpack_test.tscn"))
 	column.add_child(_go(tr("World map"), "res://scenes/world_map.tscn"))
 	column.add_child(_go(tr("Journal"), "res://scenes/journal.tscn"))
+	column.add_child(_go(tr("Assets: all the art"), "res://scenes/assets.tscn"))
 
 	column.add_child(_heading(tr("Save")))
 	column.add_child(_row([
