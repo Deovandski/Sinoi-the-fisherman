@@ -15,6 +15,7 @@ func _initialize() -> void:
 	_test_no_gap()
 	_test_speed()
 	_test_transition()
+	_test_intro()
 	if _failures == 0:
 		print("All fight box tests passed.")
 	quit(1 if _failures > 0 else 0)
@@ -93,6 +94,29 @@ func _test_transition() -> void:
 	stage.switch_to(FightCatalog.create("beat_notes", stage.pad_side(), {"seed": 1}, 0.5), "Section 3/3: Beat Notes")
 	_check(not stage._banner.contains("\n"), "no finger note when the gap stays the same")
 	stage.queue_free()
+
+
+## The intro card (issue #133): a touch starts the fight; otherwise it starts
+## by itself after FightStage.INTRO_TIME (7 s) while a bar fills.
+func _test_intro() -> void:
+	var card := {"title": "Karkoi", "body": "Slide Guide", "footer": "1 section"}
+	var stage := _stage()
+	stage.play(FightCatalog.create("slide_guide", stage.pad_side(), {"seed": 1}, 0.5), card)
+	_check(stage.intro_showing() and stage.intro_progress() == 0.0, "the card shows, the bar empty")
+	stage._process(3.5)
+	_check(stage.intro_showing() and is_equal_approx(stage.intro_progress(), 0.5), "at 3.5 s the card still waits (no more 3 s start) and the bar is half full")
+	_check(stage.mode.time == 0.0, "nothing plays while the card waits")
+	var box := stage.box_rect()
+	_press(stage, Vector2(box.get_center().x, box.end.y + 20.0))
+	_check(not stage.intro_showing() and stage._pad_touches.has(0), "a touch under the box starts the fight at once")
+	stage.queue_free()
+	var waiting := _stage()
+	waiting.play(FightCatalog.create("slide_guide", waiting.pad_side(), {"seed": 1}, 0.5), card)
+	waiting._process(FightStage.INTRO_TIME - 0.1)
+	_check(waiting.intro_showing(), "just before 7 s it still waits")
+	waiting._process(0.2)
+	_check(not waiting.intro_showing() and FightStage.INTRO_TIME == 7.0, "after 7 s it starts by itself")
+	waiting.queue_free()
 
 
 func _check(ok: bool, what: String) -> void:
