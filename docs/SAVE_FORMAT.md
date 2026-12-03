@@ -123,7 +123,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | 10 | Adds `playtest.backpack` (the backpack test screen, issue #44). |
 | 11 | Adds `location`, where Sinoi is on the world map (issue #47). Older saves start at Sanbi. |
 | 12 | Adds the `play` section with `intro_seen` (issue #57). |
-| 13 | A new game starts with 30 pearls; `play` gains `day`, `energy`, `trip` and `backpack` (fishing trips, issue #59). Catches from trips go in `catches` and `journal` with 0 pearls until they're sold. |
+| 13 | A new game starts with 30 pearls; `play` gains `day`, `energy`, `trip` and `backpack` (fishing trips, issue #59). Catches from trips go in `catches` and `journal` with 0 pearls until they're sold; selling at a market (issue #60) fills in the catch's `pearls` and adds them to the journal's `pearls_total`. |
 
 ## Import rules
 

@@ -184,3 +184,7 @@ Status: **Kept** (in the design), **Cut** (rejected), **Testing** (prototype exi
 | 2026-12-02 | Each fish lists its waters and times in fish.json | Claude (#59) | Done | Which fish bite is data, ready for more fish and the night ones (#48) *(inferred)* | [10 main loop](10-main-loop.md) |
 | 2026-12-02 | Leaving a trip early ends it (fee spent, energy kept) | Claude (#59) | Testing | Simple and fair; no half-trips to resume *(inferred)* | [10 main loop](10-main-loop.md) |
 | 2026-12-02 | Night tint on the scene until the night art exists | Claude (#59) | Placeholder | Night has to look different now *(inferred)* | [07 fishing scene](07-fishing-scene.md) |
+| 2026-12-02 | Four price regions (Sanbi coast, islands, northern lakes, west), only for market prices | Claude (#60) | Testing | Gives "different markets want different fish" a shape to tune; not lore *(inferred)* | [10 main loop](10-main-loop.md) |
+| 2026-12-02 | Keep fish unsold to sell at a better market later | Claude (#60) | Testing | Turns the price differences into a reason to travel *(inferred)* | [10 main loop](10-main-loop.md) |
+| 2026-12-02 | Every place has a market except Hifuna | Claude (#60) | Testing | Hifuna is the irradiated north; the rest are towns and cities *(inferred)* | [10 main loop](10-main-loop.md) |
+| 2026-12-02 | Desert towns (Sundeath, Gandew) pay extra for any fish | Claude (#60) | Idea | A reason to go there before errands exist; not done, since Deo said there's no reason to go there yet *(inferred)* | [10 main loop](10-main-loop.md) |

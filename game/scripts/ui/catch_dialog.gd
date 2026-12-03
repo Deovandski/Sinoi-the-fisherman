@@ -73,7 +73,10 @@ func open(art: Texture2D, title: String, lines: Array, buttons: Array, centre :=
 	_title.text = title
 	_art.texture = art
 	_art.visible = art != null
+	# Detach the last dialog's lines now (queue_free alone leaves them in
+	# place until the frame ends, and the panel would be sized with them).
 	for c in _lines.get_children():
+		_lines.remove_child(c)
 		c.queue_free()
 	for text in lines:
 		var l := Label.new()
@@ -85,6 +88,7 @@ func open(art: Texture2D, title: String, lines: Array, buttons: Array, centre :=
 		l.add_theme_color_override("font_color", Color("c9dbe4"))
 		_lines.add_child(l)
 	for c in _buttons.get_children():
+		_buttons.remove_child(c)
 		c.queue_free()
 	for i in buttons.size():
 		var b := Button.new()
