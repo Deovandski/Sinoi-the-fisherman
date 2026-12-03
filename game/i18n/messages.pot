@@ -68,49 +68,68 @@ msgid_plural "%d frames"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/autoload/save_manager.gd:83
+#: scripts/autoload/save_manager.gd:85
 msgid "That file is too big to be a save."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:86
-#: scripts/autoload/save_manager.gd:89
+#: scripts/autoload/save_manager.gd:88
+#: scripts/autoload/save_manager.gd:91
 msgid "That file isn't valid save data (not JSON)."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:91
+#: scripts/autoload/save_manager.gd:93
 msgid "That JSON isn't a Sinoi the Fisherman save."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:94
+#: scripts/autoload/save_manager.gd:96
 msgid "That save has no version number."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:96
+#: scripts/autoload/save_manager.gd:98
 msgid "That save comes from a newer version of the game. Update the game first."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:180
+#: scripts/autoload/save_manager.gd:106
+msgid "Save loaded."
+msgstr ""
+
+#: scripts/autoload/save_manager.gd:190
 #, c-format
 msgid "Save downloaded as %s."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:191
+#: scripts/autoload/save_manager.gd:192
+#: scripts/debug_menu.gd:57
+msgid "Export save"
+msgstr ""
+
+#: scripts/autoload/save_manager.gd:194
+#: scripts/autoload/save_manager.gd:228
+msgid "JSON save"
+msgstr ""
+
+#: scripts/autoload/save_manager.gd:201
 msgid "Export cancelled."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:199
+#: scripts/autoload/save_manager.gd:209
 msgid "Save exported."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:204
+#: scripts/autoload/save_manager.gd:214
 msgid "Save copied to the clipboard. Paste it into a .json file to keep it."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:225
+#: scripts/autoload/save_manager.gd:226
+#: scripts/debug_menu.gd:58
+msgid "Import save"
+msgstr ""
+
+#: scripts/autoload/save_manager.gd:235
 msgid "Import cancelled."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:229
+#: scripts/autoload/save_manager.gd:239
 msgid "Couldn't open that file. Try copying the save text and using Paste save."
 msgstr ""
 
@@ -242,14 +261,6 @@ msgstr ""
 
 #: scripts/debug_menu.gd:55
 msgid "Save"
-msgstr ""
-
-#: scripts/debug_menu.gd:57
-msgid "Export save"
-msgstr ""
-
-#: scripts/debug_menu.gd:58
-msgid "Import save"
 msgstr ""
 
 #: scripts/debug_menu.gd:60

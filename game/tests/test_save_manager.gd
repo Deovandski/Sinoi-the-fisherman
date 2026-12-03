@@ -80,6 +80,37 @@ func _init() -> void:
 	_check(restored.catches == 2 and is_equal_approx(restored.average_catch_time(), 10.75), "playtest totals restore into a session")
 	round_trip.free()
 
+	# The 1 MB limit is for imports only: a long game's own save still loads.
+	var big: Node = SaveManagerScript.new()
+	big.save_path = "user://test_big_save.json"
+	big.data = SaveManagerScript.default_data()
+	big.data.pearls = 77
+	for i in 8000:
+		big.data.catches.append({"fish": "karkoi", "pearls": 3, "quality": 1, "size_cm": 20.0, "streak": 0, "caught_at": "2026-12-03T10:00:00"})
+	big.save_local()
+	_check(big.to_json().length() > SaveManagerScript.MAX_IMPORT_BYTES, "the big save is over the import limit")
+	_check(not big.apply_json(big.to_json()).ok, "an import over the limit is refused")
+	var big_reloaded: Node = SaveManagerScript.new()
+	big_reloaded.save_path = big.save_path
+	big_reloaded.load_local()
+	_check(int(big_reloaded.data.pearls) == 77 and big_reloaded.data.catches.size() == 8000, "a local save over the import limit still loads")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(big.save_path))
+	big.free()
+	big_reloaded.free()
+
+	# An unreadable local save is kept before the fresh game writes over it.
+	var bad := FileAccess.open("user://test_bad_save.json", FileAccess.WRITE)
+	bad.store_string('{"format": "sinoi-save", "version": 999, "pearls": 5}')
+	bad.close()
+	var fresh: Node = SaveManagerScript.new()
+	fresh.save_path = "user://test_bad_save.json"
+	fresh.load_local()
+	_check(int(fresh.data.pearls) == Trip.start_pearls(), "an unreadable local save starts a fresh game")
+	_check(FileAccess.get_file_as_string(fresh.unreadable_path()).contains('"version": 999'), "the unreadable save is kept as %s" % fresh.unreadable_path())
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(fresh.save_path))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(fresh.unreadable_path()))
+	fresh.free()
+
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(sm.save_path))
 	sm.free()
 	other.free()
