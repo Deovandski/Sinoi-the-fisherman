@@ -1,11 +1,11 @@
 extends Control
 ## Support us (issue #96; Deovandski, 2026-12-03): a screen of its own,
 ## opened from the home screen. Two sections, in Deovandski's words
-## (data/credits.json, support_screen):
-## - his photo on the throne, who brings you the game, and links to
-##   deovandski.com and Wizard Deo Solutions;
+## (data/credits.json, support_screen), the series first (issue #104):
 ## - the #HusbandOutWorld cast, where to read the series for free, the
-##   eBooks on Amazon, and spreading the word.
+##   eBooks on Amazon, and spreading the word;
+## - his photo on the throne, who brings you the game, and links to
+##   deovandski.com and Wizard Deo Solutions.
 ## The two pictures are photos and painted art, not pixel art, so they're
 ## drawn smooth (linear filtering) at the screen's full resolution.
 
@@ -49,15 +49,15 @@ func _ready() -> void:
 	_box.add_theme_constant_override("separation", 5)
 	scroll.add_child(_box)
 
-	# Who brings you the game.
-	_box.add_child(_picture(THRONE, tr("Deovandski on a throne, in a yellow dragon robe, between two attendants in blue")))
-	_box.add_child(_words(tr(Credits.support_screen("maker"))))
-	_box.add_child(_links([[tr("deovandski.com"), "deovandski"], [tr("Wizard Deo Solutions"), "wizard_deo"]]))
-	_box.add_child(_rule())
-	# The series.
+	# The series first (Deovandski, 2026-12-03: "so it's not as self-aggrandizing").
 	_box.add_child(_picture(CAST, tr("The cast of A Husband Out of This World, bowing under the title")))
 	_box.add_child(_words(tr(Credits.support_screen("series"))))
 	_box.add_child(_links([[tr("Read it free"), "series"], [tr("eBooks on Amazon"), "amazon"]]))
+	_box.add_child(_rule())
+	# Then who brings you the game.
+	_box.add_child(_picture(THRONE, tr("Deovandski on a throne, in a yellow dragon robe, between two attendants in blue")))
+	_box.add_child(_words(tr(Credits.support_screen("maker"))))
+	_box.add_child(_links([[tr("deovandski.com"), "deovandski"], [tr("Wizard Deo Solutions"), "wizard_deo"]]))
 	_box.add_child(_gap(8))
 
 
