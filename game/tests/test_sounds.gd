@@ -35,6 +35,16 @@ func _init() -> void:
 	_check(sfx > 0 and not AudioServer.is_bus_mute(sfx) and is_equal_approx(AudioServer.get_bus_volume_db(sfx), linear_to_db(0.5)), "the SFX bus at half volume")
 	Sound.set_bus_volume(Sound.MUSIC_BUS, 0.0)
 	_check(AudioServer.is_bus_mute(AudioServer.get_bus_index(Sound.MUSIC_BUS)), "0 mutes the music bus")
+	# Stopping the music mid cross-fade keeps it stopped: the fade used to
+	# start its next track anyway (the game over and Itanema screens).
+	root.add_child(audio)
+	await process_frame
+	audio.music("map")
+	await process_frame
+	audio.music("title")
+	audio.stop_music()
+	await create_timer(AudioScript.FADE + 0.4).timeout
+	_check(not audio._music.playing and audio.current_track() == "", "stopping the music mid cross-fade keeps it stopped")
 	audio.free()
 	if _failures == 0:
 		print("All sound tests passed.")
