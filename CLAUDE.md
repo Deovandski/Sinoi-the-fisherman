@@ -15,7 +15,7 @@ This repo is **Sinoi the Fisherman**: an open-source, active, touch-first pixel-
 - **Day and night** (Deo, 2026-12-02; replaces "no day/night cycle"): the time of day changes which fish bite, and night brings harder ones (Hash variants, like Dave the Diver's night dives). The clock is the game's own, moved by playing (fishing, travelling), never by the real clock.
 - **Never commit secrets:** keystores, `export_credentials.cfg`, passwords, service-account JSON, `.env`. CI builds debug APKs only.
 - **Touch first:** every interaction must work with touch; the fight box uses at most 2 fingers (index + middle of one hand) and must also work one-handed at the start. Mouse emulates one finger for testing.
-- **Pixel rules:** base resolution 180 x 320 portrait, `canvas_items` stretch, integer scale, aspect `expand`, Nearest filtering. Draw at 1x.
+- **Pixel rules:** base resolution 180 x 320 portrait, `canvas_items` stretch, integer scale, aspect `expand`, Nearest filtering. Draw at 1x. The `ScreenFitter` autoload (`scripts/autoload/screen_fit.gd`, issue #90) grows the view to fill the screen at that whole scale (201 x 426 on a Pixel 8 Pro), so lay screens out with anchors and never assume exactly 180 wide.
 - **Saves:** any change to save data bumps `SaveManager.VERSION` and updates `docs/SAVE_FORMAT.md` and the tests. No migrations until 1.0 (Deo, 2026-12-02): an older save keeps what still fits and its playtest results start fresh. From 1.0 the format is locked and every change migrates (policy in `docs/SAVE_FORMAT.md`).
 - **Fish names:** real fish, translated into two languages, chopped and joined (tuna: *maguro* + *atum* = Magatum). Canon fish (Sanbi, Fihi, Ptaina, True Sanbi King) keep their names.
 - **Never remove, rename or edit `site/google0c08003a2b869d98.html`:** it's the Google Search Console verification file. Google re-checks it, and removing it un-verifies the site.
@@ -113,6 +113,7 @@ godot --headless --path game -s res://tests/test_sounds.gd
 godot --headless --path game -s res://tests/test_status_lights.gd
 godot --headless --path game -s res://tests/test_skills.gd
 godot --headless --path game -s res://tests/test_loans.gd
+godot --headless --path game -s res://tests/test_screen_fit.gd
 godot --headless --path game res://tests/smoke_scenes.tscn                  # opens every screen with the autoloads on; look for SMOKE OK and no SCRIPT ERROR
 python3 tools/world_map.py                                              # after the Vraki route table or travel map changes: game/data/routes.json + the placeholder map
 python3 tools/ball_icons.py                                             # after the series' ball art changes: the money icons (game/assets/placeholder/ui/)

@@ -50,8 +50,12 @@ func _ready() -> void:
 
 	# Him, flipping a pearl, at twice the size (the frame's top is empty).
 	_art = Control.new()
-	_art.position = Vector2(42, -6)
-	_art.size = Vector2(96, 96)
+	_art.anchor_left = 0.5
+	_art.anchor_right = 0.5
+	_art.offset_left = -48
+	_art.offset_right = 48
+	_art.offset_top = -6
+	_art.offset_bottom = 90
 	_art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_art.draw.connect(func():
 		if _sprite != null:

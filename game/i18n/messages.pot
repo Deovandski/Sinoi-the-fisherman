@@ -290,13 +290,13 @@ msgid "It grows %d%% a day. 70%% of everything you sell or hand in goes to Forwa
 msgstr ""
 
 #: scripts/embassy_screen.gd:75
-#: scripts/shark_screen.gd:106
+#: scripts/shark_screen.gd:110
 #, c-format
 msgid "Pay it all: %s"
 msgstr ""
 
 #: scripts/embassy_screen.gd:77
-#: scripts/shark_screen.gd:108
+#: scripts/shark_screen.gd:112
 #, c-format
 msgid "Pay what you have: %s"
 msgstr ""
@@ -307,7 +307,7 @@ msgid "One loan at a time, %d%% a day. Until it's paid, 70%% of everything you s
 msgstr ""
 
 #: scripts/embassy_screen.gd:83
-#: scripts/shark_screen.gd:115
+#: scripts/shark_screen.gd:119
 #, c-format
 msgid "Borrow %s"
 msgstr ""
@@ -929,55 +929,55 @@ msgstr ""
 msgid "Loan shark"
 msgstr ""
 
-#: scripts/shark_screen.gd:91
+#: scripts/shark_screen.gd:95
 msgid "He doesn't look at Sinoi. There's nothing left to say."
 msgstr ""
 
-#: scripts/shark_screen.gd:96
+#: scripts/shark_screen.gd:100
 #, c-format
 msgid "You owe him %s"
 msgstr ""
 
-#: scripts/shark_screen.gd:101
+#: scripts/shark_screen.gd:105
 #, c-format
 msgid "Grows %d%% a day. All of it is due in %d day."
 msgid_plural "Grows %d%% a day. All of it is due in %d days."
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/shark_screen.gd:103
+#: scripts/shark_screen.gd:107
 #, c-format
 msgid "Grows %d%% a day. It's %d day late."
 msgid_plural "Grows %d%% a day. It's %d days late."
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/shark_screen.gd:110
+#: scripts/shark_screen.gd:114
 msgid "\"Need pearls? No questions, no shares, no paperwork.\""
 msgstr ""
 
-#: scripts/shark_screen.gd:111
+#: scripts/shark_screen.gd:115
 #, c-format
 msgid "One loan in this region, %d%% a day. Nothing is taken from your sales: pay it all back here within %d days."
 msgstr ""
 
-#: scripts/shark_screen.gd:122
+#: scripts/shark_screen.gd:126
 msgid "Nari Gel"
 msgstr ""
 
-#: scripts/shark_screen.gd:123
+#: scripts/shark_screen.gd:127
 #, c-format
 msgid "Fakes Sinoi's looks for %d night: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
 msgid_plural "Fakes Sinoi's looks for %d nights: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/shark_screen.gd:124
+#: scripts/shark_screen.gd:128
 #, c-format
 msgid "Buy Nari Gel: %s"
 msgstr ""
 
-#: scripts/shark_screen.gd:129
+#: scripts/shark_screen.gd:133
 #, c-format
 msgid "Other regions' sharks are owed %s."
 msgstr ""
