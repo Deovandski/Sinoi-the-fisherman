@@ -146,9 +146,29 @@ static func find(from: String, to: String) -> Dictionary:
 	return {"from": from, "to": to, "circles": int(dist[to]), "legs": legs}
 
 
-## What a trip costs: a flat price per circle (for now).
+## What a trip costs: each leg's circles at its price per circle (3 on a
+## main road, 5 elsewhere; issue #260).
 static func price(trip: Dictionary) -> int:
-	return int(trip.get("circles", 0)) * pearls_per_circle()
+	var total := 0
+	for leg in trip.get("legs", []):
+		total += int(leg.circles) * pearls_per_circle_on(str(leg.from), str(leg.to))
+	return total
+
+
+## True for the roads between the kingdoms ("main_roads" in places.json):
+## cheaper, with a campfire and a road inn at every circle.
+static func is_main_road(a: String, b: String) -> bool:
+	_load()
+	for r in _travel.get("main_roads", []):
+		if (str(r[0]) == a and str(r[1]) == b) or (str(r[0]) == b and str(r[1]) == a):
+			return true
+	return false
+
+
+## The price of a circle on the road from `a` to `b`.
+static func pearls_per_circle_on(a: String, b: String) -> int:
+	_load()
+	return int(_travel.get("main_road_pearls", 3)) if is_main_road(a, b) else pearls_per_circle()
 
 
 static func _read(path: String) -> Dictionary:

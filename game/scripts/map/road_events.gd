@@ -5,9 +5,11 @@ extends RefCounted
 ## an encounter from the region's table, an omen (a sign or a rumour), or
 ## nothing. Like the weather (issue #145), a roll comes from the day, the road
 ## and the circle, never from chance at the moment, so reloading changes
-## nothing and Danger sense (skills.json "danger") can see it coming. A trip
-## takes days: `circles_per_day()` circles a day, and every day after the
-## first ends with a night on the road (the journey screen sleeps him rough).
+## nothing and Danger sense (skills.json "danger") can see it coming. A circle
+## is a day and a night (issue #260): Sinoi sleeps at every circle (a
+## campfire, a road inn or rough: RoadNights). The season sets the odds: a
+## little more trouble in summer, less in winter, and one kind of event more
+## likely in each season (fauna in spring, bandits in summer...).
 ##
 ##   var plan := RoadEvents.plan(day, Travel.find("Sanbi", "Forway"))   # [{"i", "kind", "id"}]
 ##   var lines := RoadEvents.apply(save, choice.do, rng)                  # what it cost or gave
@@ -25,23 +27,31 @@ static func config() -> Dictionary:
 	return _data
 
 
-static func circles_per_day() -> int:
-	return maxi(int(config().get("circles_per_day", 4)), 1)
-
-
-## How many days a trip of `circles` takes (a short hop is the same day).
-static func days_for(circles: int) -> int:
-	return maxi(ceili(float(circles) / circles_per_day()), 1)
-
-
-## Nights on the road: one after each full day but the last.
+## Nights on the road for a trip of `circles`: one at every circle
+## (Deovandski, 2026-12-04: "1 circle = 1 night").
 static func nights_for(circles: int) -> int:
-	return days_for(circles) - 1
+	return maxi(circles, 0)
 
 
-## True if the night falls after circle `i` (0-based) of a trip of `circles`.
-static func night_after(i: int, circles: int) -> bool:
-	return (i + 1) % circles_per_day() == 0 and i + 1 < circles
+## The season's odds: {"rate": encounter chance multiplier, "kinds": {kind: weight}}.
+static func season_odds(season: String) -> Dictionary:
+	var s: Dictionary = config().get("seasons", {}).get(season, {})
+	return {"rate": float(s.get("rate", 1.0)), "kinds": s.get("kinds", {})}
+
+
+## The chance of an encounter at a circle in `season`.
+static func encounter_chance(season: String) -> float:
+	return float(config().get("chances", {}).get("encounter", 0.1)) * float(season_odds(season).rate)
+
+
+## How likely event `e` is to be the one met in `season` (its kind's weight).
+static func weight(e: Dictionary, season: String) -> float:
+	return float(season_odds(season).kinds.get(str(e.get("kind", "")), 1.0))
+
+
+## True for an event that's no trouble (the music plays on).
+static func is_good(e: Dictionary) -> bool:
+	return bool(e.get("good", false))
 
 
 static func event(id: String) -> Dictionary:
@@ -82,32 +92,40 @@ static func _region(a: String, b: String) -> String:
 	return ""
 
 
-## What circle `i` of `trip` holds for a trip that set out on `start_day`:
-## {} (nothing), {"kind": "encounter", "id"} or {"kind": "omen", "id"}.
-static func roll(start_day: int, trip: Dictionary, i: int) -> Dictionary:
+## What circle `i` of `trip` holds on game day `day`: {} (nothing),
+## {"kind": "encounter", "id"} or {"kind": "omen", "id"}.
+static func roll(day: int, trip: Dictionary, i: int) -> Dictionary:
 	var leg := leg_at(trip, i)
 	if leg.is_empty():
 		return {}
-	var day := start_day + i / circles_per_day()
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash("road|%d|%s|%s|%d" % [day, leg.from, leg.to, int(leg.k)])
-	var chances: Dictionary = config().get("chances", {})
+	var season := Seasons.of(day)
+	var chance := encounter_chance(season)
 	var r := rng.randf()
 	var pool := events_in(str(leg.region))
-	if r < float(chances.get("encounter", 0.13)) and not pool.is_empty():
-		return {"kind": "encounter", "id": str(pool[rng.randi() % pool.size()].id)}
+	if r < chance and not pool.is_empty():
+		var total := 0.0
+		for e in pool:
+			total += weight(e, season)
+		var pick := rng.randf() * total
+		for e in pool:
+			pick -= weight(e, season)
+			if pick <= 0.0:
+				return {"kind": "encounter", "id": str(e.id)}
+		return {"kind": "encounter", "id": str(pool[pool.size() - 1].id)}
 	var omens: Array = config().get("omens", [])
-	if r < float(chances.get("encounter", 0.13)) + float(chances.get("omen", 0.07)) and not omens.is_empty():
+	if r < chance + float(config().get("chances", {}).get("omen", 0.07)) and not omens.is_empty():
 		return {"kind": "omen", "id": str(omens[rng.randi() % omens.size()].id)}
 	return {}
 
 
-## Every circle that holds something on a trip set out on `start_day`:
-## [{"i", "kind", "id"}].
+## Every circle that holds something on a trip set out on `start_day` (circle
+## i is reached on day start_day + i): [{"i", "kind", "id"}].
 static func plan(start_day: int, trip: Dictionary) -> Array:
 	var out := []
 	for i in int(trip.get("circles", 0)):
-		var r := roll(start_day, trip, i)
+		var r := roll(start_day + i, trip, i)
 		if not r.is_empty():
 			r["i"] = i
 			out.append(r)
@@ -123,8 +141,9 @@ static func encounters(start_day: int, trip: Dictionary) -> Array:
 
 ## Applies an event's effects to the save; returns what happened, for the
 ## screen to say: [{"what": "pearls" | "fish" | "tackle" | "xp" | "energy" |
-## "days" | "trinket" | "nothing", "amount": int, "name": String}]. A night
-## lost ("days") is only reported: the journey screen sleeps it.
+## "days" | "trinket" | "camp" | "nothing", "amount": int, "name": String}].
+## A night lost ("days") and tonight's camp ("camp") are only reported: the
+## journey screen sleeps them.
 static func apply(save: Dictionary, effects: Dictionary, rng: RandomNumberGenerator) -> Array:
 	var out := []
 	var play: Dictionary = save.play
@@ -180,6 +199,8 @@ static func apply(save: Dictionary, effects: Dictionary, rng: RandomNumberGenera
 		out.append({"what": "energy", "amount": int(play.energy) - before})
 	if int(effects.get("days", 0)) > 0:
 		out.append({"what": "days", "amount": int(effects.days)})
+	if str(effects.get("camp", "")) != "":
+		out.append({"what": "camp", "name": str(effects.camp)})
 	if int(effects.get("trinket", 0)) > 0:
 		var all := Roundies.trinkets()
 		if not all.is_empty():

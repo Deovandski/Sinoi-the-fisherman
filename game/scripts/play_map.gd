@@ -534,9 +534,10 @@ func _build_away(place: Dictionary) -> void:
 	for leg in trip.legs:
 		stops.append(tr(str(Travel.place(str(leg.to)).get("name", leg.to))))
 	_box.add_child(_small(tr_n("%d circle", "%d circles", int(trip.circles)) % int(trip.circles) + "  " + " > ".join(stops)))
-	# The road takes days, and Danger sense sees what waits on it (issue #253).
-	var days := RoadEvents.days_for(int(trip.circles))
-	_box.add_child(_small(tr_n("%d day on the road", "%d days on the road", days) % days))
+	# A night at every circle (issue #260), and Danger sense sees what waits
+	# on the road (issue #253).
+	var nights := RoadEvents.nights_for(int(trip.circles))
+	_box.add_child(_small(tr_n("%d night on the road", "%d nights on the road", nights) % nights))
 	var danger := Skills.senses_danger(SaveManager.data)
 	if danger.count:
 		var ahead := RoadEvents.encounters(int(SaveManager.data.play.get("day", 1)), trip)
