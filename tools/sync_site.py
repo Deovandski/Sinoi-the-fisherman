@@ -30,6 +30,11 @@ and is rebuilt from:
                  markdown_html(): headings, paragraphs, lists, bold, links,
                  inline code, "> " quotes and HTML comments (dropped)
     ai           AI-DISCLOSURE.md, the AI disclosure (ai.html), the same way
+    screens      tools/site_parts/history.json: the newest version's screenshots
+                 and the History card on the landing page (issue #232)
+    history      the same file: every version, newest first, with what was in
+                 it, its numbers (tools/site_history.py) and its screenshots
+                 (history.html)
 Outside the pages it also writes "description" into the summary line of
 site/llms.txt (the "> " line under the title), "tagline" into
 config/description in game/project.godot, and the disclosure's "At a glance"
@@ -50,7 +55,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 # Every page with shared pieces, and its {root}: the way back to site/.
-PAGES = {"index.html": "./", "privacy.html": "./", "ai.html": "./", "debug/index.html": "../"}
+PAGES = {"index.html": "./", "privacy.html": "./", "ai.html": "./", "history.html": "./", "debug/index.html": "../"}
 PARTS = ROOT / "tools/site_parts"
 
 
@@ -231,6 +236,82 @@ def piece_hero() -> str:
     return f'<p class="lead">{html.escape(credits()["description"], quote=False)}</p>'
 
 
+HISTORY = ROOT / "tools/site_parts/history.json"
+# The History page's numbers: (label, key in a version's stats), in order.
+HISTORY_STATS = [
+    ("Days", "days"),
+    ("Commits", "commits"),
+    ("Merged pull requests", "pull_requests"),
+    ("Issues opened", "issues_opened"),
+    ("Issues closed", "issues_closed"),
+    ("Lines of GDScript (the game and its tests)", "lines_gdscript"),
+    ("Lines of Python (the tools)", "lines_python"),
+    ("Lines of website code", "lines_web"),
+    ("Test files", "tests"),
+    ("Fish", "fish"),
+    ("Fight-box modes", "modes"),
+    ("Places on the map", "places"),
+    ("Achievements", "achievements"),
+    ("Soundtrack tracks", "tracks"),
+    ("Languages in the game", "game_languages"),
+    ("Languages on the website", "site_languages"),
+    ("Commits since the start", "commits_total"),
+]
+
+
+def history() -> list:
+    return json.loads(HISTORY.read_text(encoding="utf-8"))["versions"]
+
+
+def gallery(v: dict, indent_by: str = "") -> str:
+    lines = ['<div class="screens">']
+    for f in v["screens"]:
+        src = f'img/screens/{v["id"]}/{f["file"]}'
+        lines.append(f'  <figure><a href="{src}" data-gallery="screens-{v["id"]}"><img src="{src}" alt="{html.escape(f["alt"])}" '
+                     f'width="402" height="886" loading="lazy"></a><figcaption>{html.escape(f["caption"], quote=False)}</figcaption></figure>')
+    lines.append("</div>")
+    return "\n".join(indent_by + line for line in lines)
+
+
+def piece_screens() -> str:
+    """The landing page: the newest version's screenshots, then the History card (issue #232)."""
+    v = history()[-1]
+    return "\n".join([
+        '<h3 class="screens-title" id="screens">Screenshots</h3>',
+        '<p class="screens-note">From the pre-production build, with placeholder art. The real art comes with production.</p>',
+        f'<h4 class="screens-version">{html.escape(v["title"], quote=False)}</h4>',
+        gallery(v),
+        '<a class="card history-card" href="history.html">',
+        '  <h3>History</h3>',
+        '  <p>Every version so far: its screenshots, what was in it, and the numbers behind it.</p>',
+        "</a>",
+    ])
+
+
+def piece_history() -> str:
+    """The History page: every version, newest first (issue #232)."""
+    out = []
+    versions = history()
+    for i, v in enumerate(reversed(versions)):
+        st = v.get("stats", {})
+        newest = i == 0
+        out += [f'<section class="history-version" id="v{v["id"].replace(".", "-")}">',
+                f'  <h2>{html.escape(v["title"], quote=False)}</h2>',
+                f'  <p class="history-dates" translate="no"><bdi dir="ltr">{st.get("start", "")} – {st.get("end", "")} · {st.get("commit", "")}</bdi></p>']  # dates read left to right in Arabic too
+        if newest:
+            out.append('  <p class="history-now">The version being built now: its numbers grow with every change.</p>')
+        out += [f'  <p class="lede">{html.escape(v["summary"], quote=False)}</p>',
+                "  <h3>What was in it</h3>" if not newest else "  <h3>What's in it so far</h3>",
+                '  <ul class="plain">']
+        out += [f"    <li>{html.escape(a, quote=False)}</li>" for a in v["available"]]
+        out += ["  </ul>", "  <h3>By the numbers</h3>", '  <dl class="history-stats">']
+        for label, key in HISTORY_STATS:
+            if key in st:
+                out += [f'    <div><dt>{label}</dt><dd translate="no">{st[key]:,}</dd></div>']
+        out += ["  </dl>", "  <h3>Screenshots</h3>", gallery(v, "  "), "</section>"]
+    return "\n".join(out)
+
+
 def other_files() -> list:
     """(path, regex for the line, the line it should be) for one-source lines outside the pages."""
     c = credits()
@@ -307,7 +388,8 @@ def ai_info() -> str:
 
 
 PIECES = {"loader": piece_loader, "header": piece_header, "footer": piece_footer, "install-app": piece_install_app, "support": piece_support,
-          "privacy": piece_privacy, "ai": piece_ai, "description": piece_description, "hero": piece_hero, "languages": None}
+          "privacy": piece_privacy, "ai": piece_ai, "description": piece_description, "hero": piece_hero, "screens": piece_screens,
+          "history": piece_history, "languages": None}
 # The languages piece counts translated text on the pages as written, so it goes in a second pass.
 PASSES = [[n for n in PIECES if n != "languages"], ["languages"]]
 

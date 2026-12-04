@@ -10,11 +10,11 @@ picture, so it stays when the picture is opened full size or shared.
 
     python3 tools/site_screens.py          # needs godot, xvfb-run and Pillow
 
-Run it again whenever the screens change; the page (site/index.html,
-#screens) lists the files by name. Each version keeps its own folder
-(Deovandski, 2026-12-04, issue #230): the newest version's pictures are the
-page's screenshots, and the older folders are its history, one <details> per
-version (site/index.html, #screens-history).
+Run it again whenever the screens change. Each version keeps its own folder
+(Deovandski, 2026-12-04, issues #230 and #232), listed with its captions in
+tools/site_parts/history.json: the newest version's pictures are the home
+page's screenshots, and every version's are on the History page
+(site/history.html), both written by tools/sync_site.py.
 """
 import os
 import subprocess
