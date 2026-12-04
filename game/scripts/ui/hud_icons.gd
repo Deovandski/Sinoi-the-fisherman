@@ -11,9 +11,10 @@ extends RefCounted
 ## The level icon was a proposal with two alternatives (STYLES): "hook" (a
 ## silver hook on a blue badge; gold with a spark when there are points),
 ## "star" (silver, then gold and sparkling) and "chevrons" (rank stripes,
-## then gold with an arrow up). STYLE picks the one in use; Deo chooses.
+## then gold with an arrow up). STYLE picks the one in use: Deo chose the
+## chevrons.
 
-const STYLE := "hook"
+const STYLE := "chevrons"   # Deo's pick, 2026-12-03: "Chevrons are perfect!"
 const STYLES := ["hook", "star", "chevrons"]
 
 const COLOURS := {

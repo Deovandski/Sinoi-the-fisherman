@@ -13,6 +13,7 @@ const POPUP_W := 136.0
 
 var _season: Button
 var _date: Button
+var _weather: Button
 var _bottom: HBoxContainer
 var _map: MapView
 var _status: HBoxContainer
@@ -92,9 +93,10 @@ func _ready() -> void:
 	_box.add_theme_constant_override("separation", 2)
 	_popup.add_child(_box)
 
-	# The season and the day, side by side in the middle of the bottom edge
-	# (issue #186; the season was a badge top left, #154, and the day was
-	# in the top bar, #146). Each opens the calendar.
+	# The season, the day and the weather, side by side in the middle of the
+	# bottom edge (issue #186; the season was a badge top left, #154, and the
+	# day and weather were in the top bar, #146 and #145). The season and the
+	# day open the calendar.
 	_bottom = HBoxContainer.new()
 	_bottom.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
 	_bottom.offset_top = -15
@@ -112,7 +114,13 @@ func _ready() -> void:
 	_date = UiParts.small_button("", func(): get_tree().change_scene_to_file("res://scenes/calendar.tscn"))
 	_date.tooltip_text = tr("Calendar")
 	_bottom.add_child(_date)
-	for b in [_season, _date]:
+	# The weather where Sinoi is: pressing it opens his place's pop-up, which
+	# says what the weather does to the fishing (and, with fish sense, the
+	# days ahead), so it isn't said twice.
+	_weather = UiParts.small_button("", func(): _on_picked(""))
+	_weather.tooltip_text = tr("Today's weather here")
+	_bottom.add_child(_weather)
+	for b in [_season, _date, _weather]:
 		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 
 	_danger = DangerBar.new()
@@ -492,12 +500,11 @@ func _refresh_status() -> void:
 	if _date != null:
 		_date.text = VrakiDate.short(int(play.get("day", 1)))
 	_status.add_child(Money.text("%s", [int(SaveManager.data.get("pearls", 0))], 7, Color("d7e6ec")))
-	# Today's weather where Sinoi is (issue #145).
-	var sky := TextureRect.new()
-	sky.texture = Weather.icon(Weather.at(int(play.get("day", 1)), str(SaveManager.data.get("location", ""))))
-	sky.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
-	sky.tooltip_text = Weather.label(Weather.at(int(play.get("day", 1)), str(SaveManager.data.get("location", ""))))
-	_status.add_child(sky)
+	# Today's weather where Sinoi is (issue #145), at the bottom (issue #186).
+	if _weather != null:
+		var kind := Weather.at(int(play.get("day", 1)), str(SaveManager.data.get("location", "")))
+		_weather.icon = Weather.icon(kind)
+		_weather.text = Weather.label(kind)
 	_danger.refresh(SaveManager.data)
 
 
