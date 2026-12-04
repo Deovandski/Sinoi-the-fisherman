@@ -37,6 +37,9 @@ const COLOURS := {
 	"r": Color("e43b44"),   # awning red
 	"R": Color("be4a2f"),   # roof
 	"Z": Color("181425"),   # outline / door
+	"o": Color("f77622"),   # orange arch
+	"e": Color("63c74d"),   # green arch
+	"p": Color("f6757a"),   # iridescent pink
 }
 
 const ROWS := {
@@ -122,20 +125,23 @@ const ROWS := {
 ## The places' buttons in the map's pop-up (issue #186): icons instead of
 ## names, 13 x 13. "energy" sits by the money in the top bar (9 x 9).
 const PLACES := {
+	# The Forway embassy, after the series' art (Deo, 2026-12-03): a dark
+	# brick keep with battlements, iridescent oval windows and a dome, framed
+	# by tall orange, green and blue arches.
 	"embassy": [
-		"......PFFF...",
-		"......PFF....",
-		"......P......",
-		"....GGGGG....",
-		"..GGGGGGGGG..",
-		".GGGGGGGGGGG.",
-		".ggggggggggg.",
-		"..G.G.G.G.G..",
-		"..G.G.G.G.G..",
-		"..G.G.G.G.G..",
-		"..G.G.G.G.G..",
-		".ggggggggggg.",
-		"GGGGGGGGGGGGG",
+		".....pwp.....",
+		"..eee.D......",
+		"ooe.DDDDD.FFF",
+		"o.eDZDZDZD..F",
+		"o.eDDDDDDD..F",
+		"o.eDpDDwDDp.F",
+		"o.eDwDDpDDw.F",
+		"o.eDpDDwDDp.F",
+		"o.eDDDZZDDD.F",
+		"o.eDDDZZDDD.F",
+		"ggggggggggggg",
+		"g.g.g.g.g.g.g",
+		"ggggggggggggg",
 	],
 	"shark": [
 		"..........YY.",
