@@ -46,9 +46,9 @@ static func night_pearls() -> float:
 	return float(config().get("night", {}).get("pearls", 1.2))
 
 
-## A new game's play section.
+## A new game's play section. The backpack starts with the starter rod in it (issue #45).
 static func new_play() -> Dictionary:
-	return {"intro_seen": false, "day": 1, "energy": max_energy(), "trip": {}, "backpack": {}, "bag": "", "loans": Loans.new_loans(), "game_over": false, "progress": Skills.new_progress(), "buff": "", "trinkets": {}, "roundie": {}, "news_seen": [], "barter_done": []}
+	return {"intro_seen": false, "day": 1, "energy": max_energy(), "trip": {}, "backpack": Gear.starting_backpack(Bags.size_of(Bags.all()[0])), "bag": "", "loans": Loans.new_loans(), "game_over": false, "progress": Skills.new_progress(), "buff": "", "trinkets": {}, "roundie": {}, "news_seen": [], "barter_done": []}
 
 
 ## Starting again from zero after the game is over: the purse, the day, the
@@ -98,7 +98,10 @@ static func pool(kind: String, night: bool, place := "") -> Array:
 ## it doesn't say; the Fihi bites half as often), times the weather's
 ## (issue #145: 0 means it doesn't show up today) and the season's (issue
 ## #160).
-static func pick(kind: String, night: bool, rng: RandomNumberGenerator, place := "", weather := "", season := "") -> Dictionary:
+## `rarity` (tackle, issue #45) makes fish that bite less often bite more:
+## each one's chance is multiplied by 1 + rarity x (1 - bite). `allowed`, when
+## valid, keeps only the fish it returns true for (unless that leaves none).
+static func pick(kind: String, night: bool, rng: RandomNumberGenerator, place := "", weather := "", season := "", rarity := 0.0, allowed := Callable()) -> Dictionary:
 	var fish := pool(kind, night, place)
 	if weather != "" or season != "":
 		fish = fish.filter(func(f): return (weather == "" or Weather.bite(weather, f) > 0.0) and Seasons.bite(season, f) > 0.0)
@@ -106,10 +109,16 @@ static func pick(kind: String, night: bool, rng: RandomNumberGenerator, place :=
 		fish = pool(kind, night, place)
 	if fish.is_empty():
 		fish = FishCatalog.entries()
+	if allowed.is_valid():
+		var kept := fish.filter(allowed)
+		if not kept.is_empty():
+			fish = kept
 	var weights := []
 	var total := 0.0
 	for f in fish:
-		var w := float(f.get("bite", 1.0)) * (Weather.bite(weather, f) if weather != "" else 1.0) * Seasons.bite(season, f)
+		var bite := float(f.get("bite", 1.0))
+		var w := bite * (Weather.bite(weather, f) if weather != "" else 1.0) * Seasons.bite(season, f)
+		w *= 1.0 + rarity * maxf(1.0 - bite, 0.0)
 		weights.append(w)
 		total += w
 	var roll := rng.randf() * total

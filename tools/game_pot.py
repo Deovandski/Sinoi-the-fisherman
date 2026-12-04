@@ -14,7 +14,7 @@ What it collects
   TranslationServer.translate("…") and translate_plural("…", "…", n). Strings
   built at run time can't be found, so always pass tr() a literal (format it
   after: tr("Caught %d") % n).
-- From game/data/*.json, the fields the game shows through tr(): fish names,
+- From game/data/*.json, the fields the game shows through tr(): gear names (gear.json), fish names,
   regions, descriptions and lore; quality names; fight mode names and hints;
   spot and boat names; place names and waters; inn names, blurbs and buffs; backpack names and blurbs; the tagline; Sinoi's mumbles (with what each means); ball names (as "%d sapphire" / "%d sapphires", see balls.gd); the support text.
 The file has no creation date, so it only changes when the strings do.
@@ -112,6 +112,14 @@ def collect() -> dict:
         for key in ("name", "about"):
             if b.get(key):
                 add(po_escape(b[key]), None, f"#. data/backpack.json: bags.{b['id']}.{key}")
+    gear = data("gear.json")
+    for w in gear.get("weights", []):
+        add(po_escape(w["name"]), None, f"#. data/gear.json: weights.{w['id']}.name")
+    for group in ("rods", "reels", "tackle"):
+        for g in gear.get(group, []):
+            for key in ("name", "about"):
+                if g.get(key):
+                    add(po_escape(g[key]), None, f"#. data/gear.json: {g['id']}.{key}")
     lines = data("sinoi_lines.json").get("lines", {})
     for moment, said in lines.items():
         for line in said:

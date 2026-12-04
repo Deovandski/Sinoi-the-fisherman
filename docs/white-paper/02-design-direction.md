@@ -101,6 +101,18 @@ With no seasons deciding which fish bite (the seasons came back on 2026-12-03, i
 
 Lore gear on top: for example an insulated line that blocks Fihi shocks, or ear-plugs that cancel Ptaina stuns.
 
+## Rods, reels and tackle (decided 2026-12-02; built 2026-12-04)
+
+Deovandski (2026-12-02, [#45](https://github.com/Deovandski/Sinoi-the-fisherman/issues/45)): "not every Rod can catch every fish. Just like in the dredge system but just not as complicated. I am thinking of having weight-based rods with three different tier systems. And using the same currency mechanic like pearls as the quality of the rod. In some sense the rod basically act as a way to decrease the difficulty". Tackle adds pearls, quality and rarity, and gear takes room in the backpack, so space gets tighter as Sinoi buys more.
+
+- **Rods: 3 weights x 4 balls.** Light, Medium, Heavy decide which fish a rod can land: its own weight class or lighter. Each fish has a `weight` in `fish.json` (Karkoi and Sanbi light; Bagnazu, Magatum and the Hash Karkoi and Sanbi medium; Fihi and the other Hash fish heavy). The ball a rod is made with (Pearl, Amethyst, Aquamarine, Sapphire) sets its price and takes 0, 5, 10 or 15% off every fight's difficulty, like a night or a storm adds to it.
+- **A fish too heavy for the rod snaps the line.** It shows what bit and which rod it takes, and it costs the bite's energy bar (Deovandski, 2026-12-04: "should still cost energy if the line snaps"); the next bite is always one the rod can land, so it never happens twice in a row. Young fish are a weight class lighter ([chapter 06](06-fish-fights.md)), so the starter rod lands young medium fish.
+- **Reels** give a hooked fish a head start (3, 6, 10 or 15% of the meter). **Tackle** (from Stardew's list above): a Quality bobber (better quality), a Gilded hook (+20% pearls), a Curiosity lure (fish that bite less often bite more).
+- **Everything Sinoi carries is a piece in the backpack**, and what's in the backpack is what he fishes with: one rod, at most one reel, each tackle once. Gear can be moved and turned but never sold, bartered, given away or thrown back ("Sinoi keeps his gear"). A new game starts with the Light pearl rod upright in the backpack's last column; the first backpack grew from 6 x 4 to 7 x 4 so it still holds 4 Sanbi beside it ([chapter 08](08-backpack.md)).
+- **Every market sells gear**, under Rods, reels and tackle: rods no worse than his in weight and ball (cheapest first, six at most), better reels, and the tackle he doesn't carry. A new rod or reel replaces his; it must fit in the backpack.
+- **The fish test** has a rod button: tap it to try each rod's ease, and a fish too heavy for it says so.
+- All numbers (prices, ease, head starts, tackle, shapes, which fish is which weight) are Claude's first guess, in `game/data/gear.json`. Bait (which fish bite, how fast) isn't built yet. Code: `scripts/backpack/gear.gd`; tests: `tests/test_gear.gd`.
+
 ## Day and night (decided 2026-12-02)
 
 Deovandski (2026-12-02), replacing "no day/night cycle": "Let's go for day night rule. Because we can change what fishes appears, and even have a night, like Dave the Diver, harder type of fish appears."

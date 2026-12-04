@@ -383,8 +383,9 @@ static func bounties(save: Dictionary, place: String) -> Array:
 static func claim_bounty(save: Dictionary, bag: Backpack, bounty: Dictionary) -> Dictionary:
 	if bool(bounty.get("done", false)):
 		return {}
-	for piece in bag.pieces:
-		if str(piece.get("data", {}).get("fish", piece.item)) == str(bounty.fish):
+	for piece in bag.fish():
+		# A bounty wants a grown Hash fish: a young one doesn't count (issue #45).
+		if str(piece.get("data", {}).get("fish", piece.item)) == str(bounty.fish) and not bool(piece.get("data", {}).get("young", false)):
 			bag.remove(piece)
 			var result := garnish(save, int(bounty.reward))
 			save.pearls = int(save.get("pearls", 0)) + int(result.kept)

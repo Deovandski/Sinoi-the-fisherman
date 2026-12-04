@@ -45,13 +45,112 @@ static func entry(id: String) -> Dictionary:
 	for e in entries():
 		if e.id == id:
 			return e
+	# "<id>_young": the young one, as a backpack piece names it.
+	if id.ends_with(YOUNG_SUFFIX):
+		var adult := entry(id.trim_suffix(YOUNG_SUFFIX))
+		if not adult.is_empty():
+			return young(adult)
 	return {}
+
+
+# --- Young and adult (Deovandski, 2026-12-04, issue #45) ----------------------------------
+
+const YOUNG_SUFFIX := "_young"
+
+
+## The young version of a fish: rules.young.scale (0.5) of everything the
+## adult has: size, pearls, fight difficulty and backpack cells, and a weight
+## class lighter. It keeps the adult's id (journal, art, achievements) and
+## its backpack piece is "<id>_young" ('item').
+static func young(fish: Dictionary) -> Dictionary:
+	if bool(fish.get("young", false)):
+		return fish
+	var k := float(rules().get("young", {}).get("scale", 0.5))
+	var y := fish.duplicate(true)
+	y["young"] = true
+	y["item"] = str(fish.id) + YOUNG_SUFFIX
+	var s: Array = fish.get("size_cm", [0, 0])
+	y["size_cm"] = [snappedf(float(s[0]) * k, 0.1), snappedf(float(s[1]) * k, 0.1)]
+	var p: Array = fish.get("pearls", [1, 1])
+	y["pearls"] = [maxi(roundi(float(p[0]) * k), 1), maxi(roundi(float(p[1]) * k), 1)]
+	for sec in y.get("sections", []):
+		var d: Array = sec.get("difficulty", [0.0, 0.0])
+		sec["difficulty"] = [float(d[0]) * k, float(d[1]) * k]
+	y["shape"] = half_shape(fish.get("shape", ["X"]), k)
+	var weights := ["light", "medium", "heavy"]
+	y["weight"] = weights[maxi(weights.find(str(fish.get("weight", "light"))) - 1, 0)]
+	return y
+
+
+## A shape cut down to about `k` of its cells: its rows or its columns,
+## whichever lands nearer, never empty.
+static func half_shape(rows: Array, k := 0.5) -> Array:
+	var cells := 0
+	for r in rows:
+		cells += str(r).count("X")
+	var target := maxf(cells * k, 1.0)
+	var by_rows := rows.slice(0, maxi(ceili(rows.size() * k), 1))
+	var width := 0
+	for r in rows:
+		width = maxi(width, str(r).length())
+	var keep := maxi(ceili(width * k), 1)
+	var by_cols := []
+	for r in rows:
+		by_cols.append(str(r).substr(0, keep))
+	var best := by_rows
+	if absf(_count(by_cols) - target) < absf(_count(by_rows) - target):
+		best = by_cols
+	best = best.filter(func(r): return str(r).contains("X"))
+	return best if not best.is_empty() else ["X"]
+
+
+static func _count(rows: Array) -> int:
+	var n := 0
+	for r in rows:
+		n += str(r).count("X")
+	return n
+
+
+## The fish's name as shown: "Young Sanbi" for a young one.
+static func display_name(fish: Dictionary) -> String:
+	var name := TranslationServer.translate(str(fish.get("name", "")))
+	return TranslationServer.translate("Young %s") % name if bool(fish.get("young", false)) else name
+
+
+## How much of the school biting at `place` on `day` (by day or at night) is
+## young, 0..1: the same all day (or night), different from day to day and
+## between day and night (rules.young.share is the range). Fish sense reads it.
+static func young_share(place: String, day: int, night: bool) -> float:
+	var r: Array = rules().get("young", {}).get("share", [0.15, 0.85])
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash("%s|%d|%s|young" % [place, day, "night" if night else "day"])
+	return lerpf(float(r[0]), float(r[1]), rng.randf())
+
+
+## The name of a backpack piece's fish: "Young Sanbi" for a young one.
+static func piece_name(piece: Dictionary) -> String:
+	var data: Dictionary = piece.get("data", {})
+	var fish := entry(str(data.get("fish", piece.get("item", ""))))
+	if bool(data.get("young", false)) or str(piece.get("item", "")).ends_with(YOUNG_SUFFIX):
+		fish = young(fish)
+	return display_name(fish)
+
+
+## "young", "mixed" or "adult": what the school at `place` mostly is then.
+static func school(place: String, day: int, night: bool) -> String:
+	var share := young_share(place, day, night)
+	if share >= 0.6:
+		return "young"
+	if share <= 0.4:
+		return "adult"
+	return "mixed"
 
 
 ## A fish's art at 12 (fight-box marker), 16 (icon) or 32 (catch pop-up and
 ## journal) pixels: the illustrator's file when it exists, else the
 ## placeholder from tools/mock_art.py; null if neither does.
 static func art(id: String, px := 32) -> Texture2D:
+	id = id.trim_suffix(YOUNG_SUFFIX)   # a young one looks like its adult
 	var label: String = {12: "marker12", 16: "icon16", 32: "big32"}.get(px, "big32")
 	for folder in ["res://assets/fish/", "res://assets/placeholder/fish/"]:
 		var path := "%sfish_%s_%s.png" % [folder, id, label]

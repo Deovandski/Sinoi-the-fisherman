@@ -165,8 +165,8 @@ func _build() -> void:
 
 
 func _has(fish: String) -> bool:
-	for piece in _bag.pieces:
-		if str(piece.get("data", {}).get("fish", piece.item)) == fish:
+	for piece in _bag.fish():
+		if str(piece.get("data", {}).get("fish", piece.item)) == fish and not bool(piece.get("data", {}).get("young", false)):
 			return true
 	return false
 

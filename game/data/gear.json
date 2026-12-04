@@ -1,0 +1,262 @@
+{
+	"_about": "Rods, reels and tackle (issue #45; docs/white-paper/02-design-direction.md, 'Rods, reels and tackle'). Deovandski (2026-12-02): rods come in three weight classes, and a rod can only land fish of its class or lighter ('weights', in order; each fish has a 'weight' in fish.json); the ball a rod is made with (Pearl, Amethyst, Aquamarine, Sapphire) sets its price and how much easier it makes every fight ('ease', taken off the 0..1 difficulty); tackle gives extra pearls, better quality and rarer fish; and gear takes room in the backpack, like Dredge, so space gets tighter as Sinoi buys more. Everything Sinoi carries is a piece in the play backpack ('shape': rows, X = a cell; it can be turned), and what's in the backpack is what he fishes with: one rod (a new game starts with 'starter' in it; a save with no rod fishes with the starter), at most one reel, and each kind of tackle once. Gear can be moved and turned but never sold, bartered, given away or thrown back. Every market sells gear: buying a rod or a reel replaces the one he carries (the old one is left behind), and it must fit. A fish too heavy for the rod snaps the line: it costs the bite's energy bar (Deovandski, 2026-12-04), and the next bite is always one the rod can land. 'head_start' (reels) is added to where a fish's meter starts (fish.json rules.start); 'quality' (tackle) is added to the catch's quality roll; 'pearls_bonus' multiplies a catch's worth (0.2 = +20%); 'rarity' makes fish that bite less often ('bite' under 1) bite more: each fish's chance is multiplied by 1 + rarity x (1 - bite). Deovandski decided the weight classes, the four balls, the easier fights and the backpack room; the shapes, every price, the ease, head start and tackle numbers, which fish are which weight, and the tackle list (from Stardew's, white paper chapter 02) are Claude's first guess: tune them here.",
+	"weights": [
+		{
+			"id": "light",
+			"name": "Light"
+		},
+		{
+			"id": "medium",
+			"name": "Medium"
+		},
+		{
+			"id": "heavy",
+			"name": "Heavy"
+		}
+	],
+	"starter": "rod_light_pearl",
+	"rods": [
+		{
+			"id": "rod_light_pearl",
+			"name": "Light pearl rod",
+			"weight": "light",
+			"ball": "pearl",
+			"ease": 0.0,
+			"shape": [
+				"X",
+				"X",
+				"X"
+			],
+			"pearls": 0
+		},
+		{
+			"id": "rod_light_amethyst",
+			"name": "Light amethyst rod",
+			"weight": "light",
+			"ball": "amethyst",
+			"ease": 0.05,
+			"shape": [
+				"X",
+				"X",
+				"X"
+			],
+			"pearls": 80
+		},
+		{
+			"id": "rod_light_aquamarine",
+			"name": "Light aquamarine rod",
+			"weight": "light",
+			"ball": "aquamarine",
+			"ease": 0.1,
+			"shape": [
+				"X",
+				"X",
+				"X"
+			],
+			"pearls": 240
+		},
+		{
+			"id": "rod_light_sapphire",
+			"name": "Light sapphire rod",
+			"weight": "light",
+			"ball": "sapphire",
+			"ease": 0.15,
+			"shape": [
+				"X",
+				"X",
+				"X"
+			],
+			"pearls": 600
+		},
+		{
+			"id": "rod_medium_pearl",
+			"name": "Medium pearl rod",
+			"weight": "medium",
+			"ball": "pearl",
+			"ease": 0.0,
+			"shape": [
+				"X",
+				"X",
+				"X",
+				"X"
+			],
+			"pearls": 100
+		},
+		{
+			"id": "rod_medium_amethyst",
+			"name": "Medium amethyst rod",
+			"weight": "medium",
+			"ball": "amethyst",
+			"ease": 0.05,
+			"shape": [
+				"X",
+				"X",
+				"X",
+				"X"
+			],
+			"pearls": 300
+		},
+		{
+			"id": "rod_medium_aquamarine",
+			"name": "Medium aquamarine rod",
+			"weight": "medium",
+			"ball": "aquamarine",
+			"ease": 0.1,
+			"shape": [
+				"X",
+				"X",
+				"X",
+				"X"
+			],
+			"pearls": 700
+		},
+		{
+			"id": "rod_medium_sapphire",
+			"name": "Medium sapphire rod",
+			"weight": "medium",
+			"ball": "sapphire",
+			"ease": 0.15,
+			"shape": [
+				"X",
+				"X",
+				"X",
+				"X"
+			],
+			"pearls": 1500
+		},
+		{
+			"id": "rod_heavy_pearl",
+			"name": "Heavy pearl rod",
+			"weight": "heavy",
+			"ball": "pearl",
+			"ease": 0.0,
+			"shape": [
+				"X",
+				"X",
+				"X",
+				"X",
+				"X"
+			],
+			"pearls": 250
+		},
+		{
+			"id": "rod_heavy_amethyst",
+			"name": "Heavy amethyst rod",
+			"weight": "heavy",
+			"ball": "amethyst",
+			"ease": 0.05,
+			"shape": [
+				"X",
+				"X",
+				"X",
+				"X",
+				"X"
+			],
+			"pearls": 650
+		},
+		{
+			"id": "rod_heavy_aquamarine",
+			"name": "Heavy aquamarine rod",
+			"weight": "heavy",
+			"ball": "aquamarine",
+			"ease": 0.1,
+			"shape": [
+				"X",
+				"X",
+				"X",
+				"X",
+				"X"
+			],
+			"pearls": 1400
+		},
+		{
+			"id": "rod_heavy_sapphire",
+			"name": "Heavy sapphire rod",
+			"weight": "heavy",
+			"ball": "sapphire",
+			"ease": 0.15,
+			"shape": [
+				"X",
+				"X",
+				"X",
+				"X",
+				"X"
+			],
+			"pearls": 3000
+		}
+	],
+	"reels": [
+		{
+			"id": "reel_pearl",
+			"name": "Pearl reel",
+			"ball": "pearl",
+			"head_start": 0.03,
+			"shape": [
+				"X"
+			],
+			"pearls": 60
+		},
+		{
+			"id": "reel_amethyst",
+			"name": "Amethyst reel",
+			"ball": "amethyst",
+			"head_start": 0.06,
+			"shape": [
+				"X"
+			],
+			"pearls": 180
+		},
+		{
+			"id": "reel_aquamarine",
+			"name": "Aquamarine reel",
+			"ball": "aquamarine",
+			"head_start": 0.1,
+			"shape": [
+				"X"
+			],
+			"pearls": 450
+		},
+		{
+			"id": "reel_sapphire",
+			"name": "Sapphire reel",
+			"ball": "sapphire",
+			"head_start": 0.15,
+			"shape": [
+				"X"
+			],
+			"pearls": 1000
+		}
+	],
+	"tackle": [
+		{
+			"id": "tackle_quality_bobber",
+			"name": "Quality bobber",
+			"about": "Better fish more often.",
+			"quality": 0.3,
+			"shape": [
+				"X"
+			],
+			"pearls": 180
+		},
+		{
+			"id": "tackle_gilded_hook",
+			"name": "Gilded hook",
+			"about": "Every catch is worth 20% more.",
+			"pearls_bonus": 0.2,
+			"shape": [
+				"X"
+			],
+			"pearls": 220
+		},
+		{
+			"id": "tackle_curiosity_lure",
+			"name": "Curiosity lure",
+			"about": "Rare fish bite more often.",
+			"rarity": 1.0,
+			"shape": [
+				"X"
+			],
+			"pearls": 250
+		}
+	]
+}

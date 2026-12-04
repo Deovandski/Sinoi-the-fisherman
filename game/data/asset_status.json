@@ -1,5 +1,5 @@
 {
-	"_about": "Where each piece of the game's art and sound stands (issue #75; Deovandski, 2026-12-02): 'ai' = Claude's placeholder (made by tools/mock_art.py, ball_icons.py, sound_gen.py, world_map.py or in code), 'wip' = the illustrator (or composer) is working on it, 'done' = their final version is in. The soundtrack is Deovandski's, made with Suno (issue #182): his tracks go in game/assets/music/ and are 'done'. Shown as three lights (AI / Illustrator WIP / Done!) in Debug \u203a Assets and Debug \u203a Sounds. Keys: the file's path under game/assets/placeholder/ (or game/assets/), without extension; fish and ball icons by their group (fish/fish_karkoi covers its three sizes); blip/<name> for the fight box's code-made sounds. Only the state lives here: the commit that flips a light says what changed and who made it. test_status_lights.gd fails when an asset has no entry.",
+	"_about": "Where each piece of the game's art and sound stands (issue #75; Deovandski, 2026-12-02): 'ai' = Claude's placeholder (made by tools/mock_art.py, ball_icons.py, sound_gen.py, world_map.py or in code), 'wip' = the illustrator (or composer) is working on it, 'done' = their final version is in. The soundtrack is Deovandski's, made with Suno (issue #182): his tracks go in game/assets/music/ and are 'done'. Shown as three lights (AI / Illustrator WIP / Done!) in Debug › Assets and Debug › Sounds. Keys: the file's path under game/assets/placeholder/ (or game/assets/), without extension; fish and ball icons by their group (fish/fish_karkoi covers its three sizes); blip/<name> for the fight box's code-made sounds. Only the state lives here: the commit that flips a light says what changed and who made it. test_status_lights.gd fails when an asset has no entry.",
 	"assets": {
 		"menu/menu_sunset": "ai",
 		"characters/sinoi": "ai",
@@ -79,6 +79,27 @@
 		"fish/fish_hash_bagnazu": "ai",
 		"fish/fish_hash_magatum": "ai",
 		"fish/fish_hash_sanbi": "ai",
-		"fish/fish_hash_fihi": "ai"
+		"fish/fish_hash_fihi": "ai",
+		"tackle/reel_amethyst_icon16": "ai",
+		"tackle/reel_aquamarine_icon16": "ai",
+		"tackle/reel_pearl_icon16": "ai",
+		"tackle/reel_sapphire_icon16": "ai",
+		"tackle/rod_heavy_amethyst_icon16": "ai",
+		"tackle/rod_heavy_aquamarine_icon16": "ai",
+		"tackle/rod_heavy_pearl_icon16": "ai",
+		"tackle/rod_heavy_sapphire_icon16": "ai",
+		"tackle/rod_light_amethyst_icon16": "ai",
+		"tackle/rod_light_aquamarine_icon16": "ai",
+		"tackle/rod_light_pearl_icon16": "ai",
+		"tackle/rod_light_sapphire_icon16": "ai",
+		"tackle/rod_medium_amethyst_icon16": "ai",
+		"tackle/rod_medium_aquamarine_icon16": "ai",
+		"tackle/rod_medium_pearl_icon16": "ai",
+		"tackle/rod_medium_sapphire_icon16": "ai",
+		"tackle/tackle_curiosity_lure_icon16": "ai",
+		"tackle/tackle_gilded_hook_icon16": "ai",
+		"tackle/tackle_quality_bobber_icon16": "ai",
+		"fish/fish_sabala": "ai",
+		"fish/fish_dock_sanbi": "ai"
 	}
 }

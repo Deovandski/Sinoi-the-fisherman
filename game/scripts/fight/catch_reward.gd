@@ -18,6 +18,7 @@ static func roll(fish: Dictionary, streak: int, accuracy: float, rng: RandomNumb
 	var score := rng.randf()
 	score += streak * float(rewards.get("quality_per_streak", 0.25))
 	score += float(rewards.get("quality_accuracy", 0.5)) * clampf((accuracy - 0.5) / 0.5, 0.0, 1.0)
+	score += float(rewards.get("quality_bonus", 0.0))   # tackle (issue #45)
 	var quality := clampi(floori(score), 0, top)
 
 	# Higher streaks push the size roll toward the top of the range.
@@ -30,7 +31,7 @@ static func roll(fish: Dictionary, streak: int, accuracy: float, rng: RandomNumb
 	var base := rng.randi_range(int(pearl_range[0]), int(pearl_range[1]))
 	var multiplier := float(multipliers[mini(quality, multipliers.size() - 1)])
 	var bonus := minf(streak * float(rewards.get("pearls_per_streak", 0.1)), float(rewards.get("pearls_streak_cap", 1.0)))
-	var pearls := roundi(base * multiplier * (1.0 + bonus))
+	var pearls := roundi(base * multiplier * (1.0 + bonus) * (1.0 + float(rewards.get("pearls_bonus", 0.0))))
 
 	return {"quality": quality, "quality_name": str(names[quality]), "size_cm": size_cm,
 		"pearls": pearls, "base_pearls": base, "bonus": bonus}

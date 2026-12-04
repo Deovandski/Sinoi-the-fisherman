@@ -35,7 +35,7 @@ func _init() -> void:
 	p.points = 99
 	for i in 30:
 		Skills.spend(save, "sense")
-	_check(Skills.level(save, "sense") == Skills.max_level("sense") and Skills.sensed(save).size() == 10, "Fish sense stops at its cap: every fish known")
+	_check(Skills.level(save, "sense") == Skills.max_level("sense") and Skills.sensed(save).size() == FishCatalog.entries().size(), "Fish sense stops at its cap: every fish known (%d)" % Skills.sensed(save).size())
 	_check(Skills.forecast_days(save) == 10 and Skills.forecast(save, "Triangle").size() == 10, "and the weather ten days ahead")
 
 	# Where and when.

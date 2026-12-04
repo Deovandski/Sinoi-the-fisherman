@@ -18,12 +18,12 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 - **Heading from alpha into beta:** prepare to **lock the save format for 1.0**: review every key, remove placeholders and write the final version of this page.
 - **From 1.0 on:** the format is locked; changes must be additive and always migrate (`_migrate()` comes back then, with tests from the 1.0 format on).
 
-## Version 28 (current)
+## Version 29 (current)
 
 ```json
 {
   "format": "sinoi-save",
-  "version": 28,
+  "version": 29,
   "game_version": "0.2",
   "created_at": "2026-11-08T13:00:00",
   "updated_at": "2026-11-08T13:05:12",
@@ -46,6 +46,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
     "backpack": {
       "size": [6, 6],
       "pieces": [
+        { "item": "rod_light_pearl", "rot": 0, "x": 5, "y": 0 },
         { "item": "sanbi", "rot": 0, "x": 0, "y": 0, "data": { "fish": "sanbi", "quality": 1, "size_cm": 73.2, "value": 20, "night": false, "place": "Sanbi", "caught_at": "2026-12-02T20:30:00" } }
       ]
     }
@@ -110,8 +111,8 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | `play.game_over` | bool | The loan sharks came: Play shows the game over screen until the player starts again from zero. |
 | `play.progress` | object | Sinoi's `xp` (toward the next level), `level`, unspent skill `points` and `skills` (`energy`, `barter`, `sense` points). Issue #82, `data/skills.json`. |
 | `play.bag` | string | The backpack Sinoi has: an id from `bags` in `data/backpack.json` (`woven`, `canvas`, `leather`, `oilskin`, `voyager`). `""` or an unknown id means the first, `woven` (6 x 4). Markets sell the bigger ones. Issue #192. |
-| `play.backpack` | object | The play backpack, as `playtest.backpack` (its `size` always follows `play.bag`); each piece also keeps its catch in `data`: `fish`, `quality`, `size_cm`, `value` (pearls before the market's price), `night`, `place`, `caught_at`. |
-| `catches` | array | Catch log, filled by fishing trips and the fish test. Each entry: `fish` (id), `pearls` earned (0 for a trip catch until it is sold), `quality` (tier index into `rewards.quality_names` in `fish.json`: 0 Normal … 3 Prime), `size_cm`, `streak` (catches already in a row when it was caught) and `caught_at` (the real time). A trip catch also has `day` (the game day, `play.day`: the calendar shows it on that day, issue #146), `place` and `night`; fish-test catches and catches from older saves have no `day` and stay off the calendar. |
+| `play.backpack` | object | The play backpack, as `playtest.backpack` (its `size` always follows `play.bag`); each piece also keeps its catch in `data`: `fish`, `quality`, `size_cm`, `value` (pearls before the market's price), `night`, `place`, `caught_at`. A piece's `item` can also be gear from `data/gear.json` (`rod_…`, `reel_…`, `tackle_…`, no `data`): what Sinoi carries is what he fishes with, one rod, at most one reel, each tackle once (issue #45). A new game's backpack starts with the starter rod (`rod_light_pearl`); a save with no rod fishes with it. A young fish's piece is `<fish id>_young` (half the adult's cells) and its `data` has `"young": true`. |
+| `catches` | array | Catch log, filled by fishing trips and the fish test. Each entry: `fish` (id), `pearls` earned (0 for a trip catch until it is sold), `quality` (tier index into `rewards.quality_names` in `fish.json`: 0 Normal … 3 Prime), `size_cm`, `streak` (catches already in a row when it was caught) and `caught_at` (the real time). A trip catch also has `day` (the game day, `play.day`: the calendar shows it on that day, issue #146), `place` and `night`, and `young: true` when the fish was young (issue #45); fish-test catches and catches from older saves have no `day` and stay off the calendar. |
 | `journal` | object | The fishing journal, one entry per fish id caught. Average payoff = `pearls_total` ÷ `caught`. |
 | `journal.<id>.caught`, `.pearls_total` | int | How many of that fish were caught, and the pearls they paid in total. |
 | `journal.<id>.biggest_cm`, `.biggest_quality` | float, int | The biggest catch and that catch's quality tier. |
@@ -163,6 +164,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | 26 | `play` gains `bag`: the backpack Sinoi has (issue #192). The play backpack's size now comes from it (the first is 6 x 4), so an older save's 9 x 9 backpack loads at 6 x 4 and fish that don't fit wait in the hand. |
 | 27 | `play` gains `barter_done`: the Cruro trades taken (issue #206). `play.trinkets` also holds the Cruros' treasures. |
 | 28 | `settings` gains `language`: "" (the device's language) or a language code (issue #212). |
+| 29 | `play.backpack` can hold gear (rods, reels, tackle from `data/gear.json`), and a new game's backpack starts with the starter rod in it (issue #45). An older save with no rod fishes with the starter. Fish come young or adult: a young one's backpack piece is `<id>_young`, and its catch-log entry and piece `data` have `"young": true` (missing means adult). |
 
 ## Import rules
 

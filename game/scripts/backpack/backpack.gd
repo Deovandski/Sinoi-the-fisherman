@@ -64,8 +64,10 @@ static func box(cells: Array[Vector2i]) -> Vector2i:
 	return big
 
 
-## The shape of an item (a fish id for now; gear in issue #45).
+## The shape of an item: a fish id, or a rod, reel or tackle (Gear, issue #45).
 static func shape_of(item: String) -> Array[Vector2i]:
+	if Gear.is_gear(item):
+		return parse(Gear.shape(item))
 	var fish := FishCatalog.entry(item)
 	var rows: Array = fish.get("shape", ["X"])
 	return parse(rows)
@@ -134,6 +136,12 @@ func hand() -> Array[Dictionary]:
 	return pieces.filter(func(p: Dictionary) -> bool: return not in_grid(p))
 
 
+## The fish in the backpack, placed or in the hand: every piece but the gear
+## (issue #45). Selling, bartering, bounties and the White Roundie use these.
+func fish() -> Array[Dictionary]:
+	return pieces.filter(func(p: Dictionary) -> bool: return not Gear.is_gear(str(p.item)))
+
+
 ## The placed piece covering `cell`, or {}.
 func piece_at(cell: Vector2i) -> Dictionary:
 	for p in placed():
@@ -195,7 +203,10 @@ static func from_dict(data: Dictionary, fallback_size := Vector2i(9, 9)) -> Back
 	if typeof(list) != TYPE_ARRAY:
 		return bag
 	for d in list:
-		if typeof(d) != TYPE_DICTIONARY or FishCatalog.entry(str(d.get("item", ""))).is_empty():
+		if typeof(d) != TYPE_DICTIONARY:
+			continue
+		var item := str(d.get("item", ""))
+		if FishCatalog.entry(item).is_empty() and not Gear.is_gear(item):
 			continue
 		var extra: Variant = d.get("data", {})
 		var p := bag.add_to_hand(str(d.item), int(d.get("rot", 0)), extra if typeof(extra) == TYPE_DICTIONARY else {})

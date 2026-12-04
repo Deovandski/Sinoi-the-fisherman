@@ -169,6 +169,10 @@ msgid "No room to turn it here"
 msgstr "Tidak ada ruang untuk memutarnya di sini"
 
 #: scripts/backpack/backpack_view.gd
+msgid "Sinoi keeps his gear"
+msgstr "Sinoi menyimpan perlengkapannya"
+
+#: scripts/backpack/backpack_view.gd
 msgid "It doesn't fit there"
 msgstr "Tidak muat di situ"
 
@@ -180,6 +184,28 @@ msgstr "Tangan kosong"
 #, c-format
 msgid "+%d more"
 msgstr "+%d lagi"
+
+#: scripts/backpack/gear.gd
+msgid "Lands light fish."
+msgstr "Mendaratkan ikan ringan."
+
+#: scripts/backpack/gear.gd
+msgid "Lands light and medium fish."
+msgstr "Mendaratkan ikan ringan dan sedang."
+
+#: scripts/backpack/gear.gd
+msgid "Lands any fish."
+msgstr "Mendaratkan ikan apa saja."
+
+#: scripts/backpack/gear.gd
+#, c-format
+msgid "Fights %d%% easier."
+msgstr "Pertarungan %d%% lebih mudah."
+
+#: scripts/backpack/gear.gd
+#, c-format
+msgid "A hooked fish starts %d%% closer to landed."
+msgstr "Ikan yang terkait mulai %d%% lebih dekat untuk didaratkan."
 
 #: scripts/backpack/pack_overlay.gd
 #: scripts/backpack_test.gd
@@ -524,6 +550,11 @@ msgstr "Sentuh kotak untuk mulai"
 #, c-format
 msgid "Starting in %d..."
 msgstr "Mulai dalam %d..."
+
+#: scripts/fight/fish_catalog.gd
+#, c-format
+msgid "Young %s"
+msgstr "%s muda"
 
 #: scripts/fight/modes/beat_notes.gd
 #: scripts/fight/modes/tap_tempo.gd
@@ -905,6 +936,10 @@ msgstr "Rumput air menyeretnya pergi"
 msgid "%d section"
 msgid_plural "%d sections"
 msgstr[0] "%d bagian"
+
+#: scripts/fish_test.gd
+msgid "Too heavy for this rod: on a trip the line would snap."
+msgstr "Terlalu berat untuk joran ini: saat memancing, senarnya akan putus."
 
 #: scripts/fish_test.gd
 #, c-format
@@ -1348,6 +1383,19 @@ msgid "Sinoi now carries the %s."
 msgstr "Sinoi sekarang memakai %s."
 
 #: scripts/market_screen.gd
+msgid "Rods, reels and tackle"
+msgstr "Joran, reel, dan perlengkapan"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Yours: %s. %s"
+msgstr "Milikmu: %s. %s"
+
+#: scripts/market_screen.gd
+msgid "No room in the backpack for it."
+msgstr "Tidak ada tempat di ransel untuk itu."
+
+#: scripts/market_screen.gd
 #, c-format
 msgid "Sold for %s."
 msgstr "Terjual seharga %s."
@@ -1724,6 +1772,18 @@ msgid "%s ×%d: %s"
 msgstr "%s ×%d: %s"
 
 #: scripts/skills.gd
+msgid "Mostly young"
+msgstr "Kebanyakan muda"
+
+#: scripts/skills.gd
+msgid "Mostly adult"
+msgstr "Kebanyakan dewasa"
+
+#: scripts/skills.gd
+msgid "Mixed ages"
+msgstr "Usia campur"
+
+#: scripts/skills.gd
 msgid "day and night"
 msgstr "siang dan malam"
 
@@ -1861,6 +1921,31 @@ msgstr[0] "Sisa %d batang energi"
 #: scripts/trip_screen.gd
 msgid "Out of time! It got away"
 msgstr "Waktu habis! Dia lolos"
+
+#: scripts/trip_screen.gd
+msgid "Too heavy! The line snapped"
+msgstr "Terlalu berat! Senarnya putus"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "A %s bit, too heavy for your rod."
+msgstr "Seekor %s menyambar, terlalu berat untuk joranmu."
+
+#: scripts/trip_screen.gd
+msgid "It takes a heavy rod."
+msgstr "Perlu joran berat."
+
+#: scripts/trip_screen.gd
+msgid "It takes a medium or heavy rod."
+msgstr "Perlu joran sedang atau berat."
+
+#: scripts/trip_screen.gd
+msgid "Markets sell them."
+msgstr "Pasar menjualnya."
+
+#: scripts/trip_screen.gd
+msgid "Fish on"
+msgstr "Lanjut memancing"
 
 #: scripts/trip_screen.gd
 #, c-format
@@ -2128,6 +2213,40 @@ msgstr "Tidak ada jalan atau jalur laut ke sana."
 msgid "No fishing spot here yet"
 msgstr "Belum ada tempat memancing di sini"
 
+#. data/fish.json: sabala.name
+msgid "Sabala"
+msgstr "Sabala"
+
+#. data/fish.json: sabala.region
+msgid "Sanbi Kingdom"
+msgstr "Kerajaan Sanbi"
+
+#. data/fish.json: sabala.description
+msgid "A quick little striped fish that bites all day and tires fast."
+msgstr "Ikan kecil bergaris yang gesit, menyambar sepanjang hari dan cepat lelah."
+
+#. data/fish.json: sabala.lore
+msgid "Schools flash past the Sanbi docks every morning: the first fish most Sanbi fishers ever land."
+msgstr "Kawanannya melintas di dermaga Sanbi setiap pagi: ikan pertama hampir setiap nelayan Sanbi."
+
+#. data/fish.json: dock_sanbi.name
+msgid "Dock Sanbi"
+msgstr "Sanbi Dermaga"
+
+#. data/fish.json: dock_sanbi.region
+#. data/fish.json: sanbi.region
+#. data/fish.json: hash_sanbi.region
+msgid "Sanbi Dockyard"
+msgstr "Galangan Sanbi"
+
+#. data/fish.json: dock_sanbi.description
+msgid "A small Sanbi of the docks: the same big lips and eyes, half the fight."
+msgstr "Sanbi kecil dari dermaga: bibir besar dan mata yang sama, setengah pertarungannya."
+
+#. data/fish.json: dock_sanbi.lore
+msgid "Small enough to slip through the Dockyard's nets, and cheeky enough to steal the bait from them."
+msgstr "Cukup kecil untuk lolos dari jaring Galangan, dan cukup nakal untuk mencuri umpannya."
+
 #. data/fish.json: karkoi.name
 msgid "Karkoi"
 msgstr "Karkoi"
@@ -2185,11 +2304,6 @@ msgstr "Berenang di tempat pelabuhan Fostwater berpendar, tepat di mana air asin
 #. data/places.json: Sanbi.name
 msgid "Sanbi"
 msgstr "Sanbi"
-
-#. data/fish.json: sanbi.region
-#. data/fish.json: hash_sanbi.region
-msgid "Sanbi Dockyard"
-msgstr "Galangan Sanbi"
 
 #. data/fish.json: sanbi.description
 msgid "Placeholder fight for the canon fish. Chase its wake, keep its beat, catch your breath shaking it loose, then hold it with two fingers."
@@ -2886,8 +3000,8 @@ msgid "Woven backpack"
 msgstr "Ransel anyaman"
 
 #. data/backpack.json: bags.woven.about
-msgid "Holds 4 Sanbi."
-msgstr "Muat 4 Sanbi."
+msgid "Holds 4 Sanbi next to the rod."
+msgstr "Muat 4 Sanbi di samping joran."
 
 #. data/backpack.json: bags.canvas.name
 msgid "Canvas backpack"
@@ -2920,6 +3034,106 @@ msgstr "Ransel pengembara"
 #. data/backpack.json: bags.voyager.about
 msgid "Holds 13 Sanbi, the most a fisher can carry."
 msgstr "Muat 13 Sanbi, paling banyak yang bisa dibawa nelayan."
+
+#. data/gear.json: weights.light.name
+msgid "Light"
+msgstr "Ringan"
+
+#. data/gear.json: weights.medium.name
+msgid "Medium"
+msgstr "Sedang"
+
+#. data/gear.json: weights.heavy.name
+msgid "Heavy"
+msgstr "Berat"
+
+#. data/gear.json: rod_light_pearl.name
+msgid "Light pearl rod"
+msgstr "Joran ringan Pearl"
+
+#. data/gear.json: rod_light_amethyst.name
+msgid "Light amethyst rod"
+msgstr "Joran ringan Amethyst"
+
+#. data/gear.json: rod_light_aquamarine.name
+msgid "Light aquamarine rod"
+msgstr "Joran ringan Aquamarine"
+
+#. data/gear.json: rod_light_sapphire.name
+msgid "Light sapphire rod"
+msgstr "Joran ringan Sapphire"
+
+#. data/gear.json: rod_medium_pearl.name
+msgid "Medium pearl rod"
+msgstr "Joran sedang Pearl"
+
+#. data/gear.json: rod_medium_amethyst.name
+msgid "Medium amethyst rod"
+msgstr "Joran sedang Amethyst"
+
+#. data/gear.json: rod_medium_aquamarine.name
+msgid "Medium aquamarine rod"
+msgstr "Joran sedang Aquamarine"
+
+#. data/gear.json: rod_medium_sapphire.name
+msgid "Medium sapphire rod"
+msgstr "Joran sedang Sapphire"
+
+#. data/gear.json: rod_heavy_pearl.name
+msgid "Heavy pearl rod"
+msgstr "Joran berat Pearl"
+
+#. data/gear.json: rod_heavy_amethyst.name
+msgid "Heavy amethyst rod"
+msgstr "Joran berat Amethyst"
+
+#. data/gear.json: rod_heavy_aquamarine.name
+msgid "Heavy aquamarine rod"
+msgstr "Joran berat Aquamarine"
+
+#. data/gear.json: rod_heavy_sapphire.name
+msgid "Heavy sapphire rod"
+msgstr "Joran berat Sapphire"
+
+#. data/gear.json: reel_pearl.name
+msgid "Pearl reel"
+msgstr "Reel Pearl"
+
+#. data/gear.json: reel_amethyst.name
+msgid "Amethyst reel"
+msgstr "Reel Amethyst"
+
+#. data/gear.json: reel_aquamarine.name
+msgid "Aquamarine reel"
+msgstr "Reel Aquamarine"
+
+#. data/gear.json: reel_sapphire.name
+msgid "Sapphire reel"
+msgstr "Reel Sapphire"
+
+#. data/gear.json: tackle_quality_bobber.name
+msgid "Quality bobber"
+msgstr "Pelampung kualitas"
+
+#. data/gear.json: tackle_quality_bobber.about
+msgid "Better fish more often."
+msgstr "Ikan yang lebih bagus lebih sering."
+
+#. data/gear.json: tackle_gilded_hook.name
+msgid "Gilded hook"
+msgstr "Kail berlapis emas"
+
+#. data/gear.json: tackle_gilded_hook.about
+msgid "Every catch is worth 20% more."
+msgstr "Setiap tangkapan bernilai 20% lebih."
+
+#. data/gear.json: tackle_curiosity_lure.name
+msgid "Curiosity lure"
+msgstr "Umpan rasa penasaran"
+
+#. data/gear.json: tackle_curiosity_lure.about
+msgid "Rare fish bite more often."
+msgstr "Ikan langka lebih sering menyambar."
 
 #. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Out you go. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ou’ya’go’"

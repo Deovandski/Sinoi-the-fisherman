@@ -28,6 +28,9 @@ var _stats: Label
 var _stage: FightStage
 var _scene: FishingScene
 var _dialog: CatchDialog
+## The rod being tried (issue #45): tap it to try the next one.
+var _rod: Dictionary = {}
+var _rod_button: Button
 
 
 func _ready() -> void:
@@ -74,6 +77,16 @@ func _ready() -> void:
 	season.offset_bottom = 60
 	add_child(season)
 	_set_season(Seasons.now(SaveManager.data))
+	# The rod (issue #45): a better one makes the fight easier; a fish too
+	# heavy for it would snap the line on a trip.
+	_rod = Gear.starter()
+	_rod_button = UiParts.small_button(tr(str(_rod.get("name", ""))), _next_rod)
+	_rod_button.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	_rod_button.offset_left = 2
+	_rod_button.offset_right = 80
+	_rod_button.offset_top = 48
+	_rod_button.offset_bottom = 60
+	add_child(_rod_button)
 	_dialog = CatchDialog.new()
 	add_child(_dialog)
 	_dialog.chosen.connect(_on_dialog_closed)
@@ -89,10 +102,14 @@ func _select(index: int) -> void:
 	if not _sessions.has(e.id):
 		_sessions[e.id] = FightSession.new()
 	_fight = FishFight.new(e, _stage.pad_side())
+	_fight.difficulty_bonus = -float(_rod.get("ease", 0.0))
 	var count := _fight.section_count()
+	var body := "%s\n\n%s" % [tr(e.get("description", "")), _fight.sections_summary()]
+	if not Gear.can_land({"weight": Gear.weight_rank(str(_rod.get("weight", "light")))}, e):
+		body += "\n\n" + tr("Too heavy for this rod: on a trip the line would snap.")
 	_stage.play(_fight.make_mode(_stage.pad_side()), {
 		"title": tr(e.name),
-		"body": "%s\n\n%s" % [tr(e.get("description", "")), _fight.sections_summary()],
+		"body": body,
 		"footer": "%s - %s" % [tr_n("%d section", "%d sections", count) % count, _curve_name(str(e.get("curve", "climb")))],
 	})
 	_refresh_meter()
@@ -284,3 +301,12 @@ func _curve_name(curve: String) -> String:
 			return tr("bell (up, then down)")
 		_:
 			return tr("rising")
+
+
+## The next rod to try, round and round (issue #45).
+func _next_rod() -> void:
+	var list := Gear.rods()
+	var i := list.find(_rod)
+	_rod = list[(i + 1) % list.size()]
+	_rod_button.text = tr(str(_rod.get("name", "")))
+	_select(_index)

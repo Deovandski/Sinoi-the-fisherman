@@ -46,6 +46,8 @@ static func xp_to_next(level: int) -> int:
 static func xp_for(fish: Dictionary, save := {}) -> int:
 	var xp := int(config().get("xp_per_fish", 1))
 	xp = xp * int(config().get("hash_multiplier", 2)) if fish.has("hash_of") else xp
+	if bool(fish.get("young", false)):   # a young fish: half, at least 1 (issue #45)
+		xp = maxi(ceili(xp * float(FishCatalog.rules().get("young", {}).get("scale", 0.5))), 1)
 	return xp + (Inn.xp_bonus(save) if not save.is_empty() else 0)
 
 
@@ -120,6 +122,22 @@ static func loan_rate(save: Dictionary, base_rate: float) -> float:
 static func sensed(save: Dictionary) -> Array:
 	var order: Array = config().get("skills", {}).get("sense", {}).get("order", [])
 	return order.slice(0, mini(level(save, "sense") + Inn.sense_bonus(save), order.size()))
+
+
+## With any Fish sense (a point, or an inn's bonus), Sinoi also senses whether
+## the school biting is mostly young or adult, by day and at night (issue #45).
+static func senses_school(save: Dictionary) -> bool:
+	return level(save, "sense") + Inn.sense_bonus(save) > 0
+
+
+## "Mostly young", "Mixed ages" or "Mostly adult", for a school (FishCatalog.school()).
+static func school_text(school: String) -> String:
+	match school:
+		"young":
+			return TranslationServer.translate("Mostly young")
+		"adult":
+			return TranslationServer.translate("Mostly adult")
+	return TranslationServer.translate("Mixed ages")
 
 
 ## How many days ahead Sinoi senses the weather (issue #147): Fish sense

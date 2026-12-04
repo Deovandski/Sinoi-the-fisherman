@@ -1,7 +1,7 @@
 {
-	"_about": "Every fish in the game so far, easiest first. 'waters' are the kinds of water it bites in (shore, lake, river, ocean: places.json 'fishing'), 'times' when (day, night); a trip draws its fish from those (issue #59). 'places' (optional) limits it to those places; 'bite' (default 1) is how often it bites compared with the others there (issue #70). 'hash_of' marks a Hash variant (World Lore: a creature that lived too long in the Hifuna: bigger, lopsided, far more aggressive, its meat unfit to eat): it bites only at night, and 'bounty' means its pearls are a bounty paid for proof, the same at every market (issue #48). A fish's fight is one or more sections; each section is one fight-box mode (an id from fight_modes.json) with a difficulty range [from, to] on the 0 (easy) .. 1 (hard) scale. 'curve' says how difficulty moves through a section as its meter fills: 'climb' rises from 'from' to 'to'; 'bell' rises to 'to' halfway and eases back to 'from'. 'rules' apply to every fish: each fight starts at 'start'; a finished section hands the next one a head start of up to 'carry_max', scaled by how well it was played (accuracy above 'carry_threshold'). 'time_limit' (Deovandski, 2026-12-04, issue #218): each section (one minigame) must be won within that many seconds of play, or the fish escapes; the clock starts again with every section and stops while the box is between sections. Names follow the two-language rule (see CLAUDE.md); Sanbi is canon. 'pearls' is the reward range [min, max]. See docs/white-paper/06-fish-fights.md. 'shape' is the cells the fish takes in the backpack (rows, X = a cell; it can be turned), like Dredge's cargo hold (docs/white-paper/08-backpack.md). 'seasons' (optional, issue #160) multiplies how often it bites in that season (spring, summer, fall, winter; missing = 1, 0 = it doesn't bite then); Hash fish keep to the night and aren't changed by the season. The season numbers are Claude's first guess.",
+	"_about": "Every fish in the game so far, easiest first. 'waters' are the kinds of water it bites in (shore, lake, river, ocean: places.json 'fishing'), 'times' when (day, night); a trip draws its fish from those (issue #59). 'places' (optional) limits it to those places; 'bite' (default 1) is how often it bites compared with the others there (issue #70). 'hash_of' marks a Hash variant (World Lore: a creature that lived too long in the Hifuna: bigger, lopsided, far more aggressive, its meat unfit to eat): it bites only at night, and 'bounty' means its pearls are a bounty paid for proof, the same at every market (issue #48). A fish's fight is one or more sections; each section is one fight-box mode (an id from fight_modes.json) with a difficulty range [from, to] on the 0 (easy) .. 1 (hard) scale. 'curve' says how difficulty moves through a section as its meter fills: 'climb' rises from 'from' to 'to'; 'bell' rises to 'to' halfway and eases back to 'from'. 'rules' apply to every fish: each fight starts at 'start'; a finished section hands the next one a head start of up to 'carry_max', scaled by how well it was played (accuracy above 'carry_threshold'). 'time_limit' (Deovandski, 2026-12-04, issue #218): each section (one minigame) must be won within that many seconds of play, or the fish escapes; the clock starts again with every section and stops while the box is between sections. Names follow the two-language rule (see CLAUDE.md); Sanbi is canon. 'pearls' is the reward range [min, max]. See docs/white-paper/06-fish-fights.md. 'shape' is the cells the fish takes in the backpack (rows, X = a cell; it can be turned), like Dredge's cargo hold (docs/white-paper/08-backpack.md). 'seasons' (optional, issue #160) multiplies how often it bites in that season (spring, summer, fall, winter; missing = 1, 0 = it doesn't bite then); Hash fish keep to the night and aren't changed by the season. The season numbers are Claude's first guess. 'weight' (light, medium, heavy; gear.json 'weights', issue #45) is how heavy a rod it takes to land the fish: a lighter rod can't, and the line snaps; which fish is which is Claude's first guess (Magatum is medium so it comes early). 'young' (Deovandski, 2026-12-04, issue #45): every fish bites young or adult; a young one is 'scale' (0.5) of the adult in everything: size, pearls, fight difficulty, backpack cells, and a weight class lighter. How much of the school is young changes by place, by day, and between day and night, within 'share'; Fish sense reads it. Sabala and the Dock Sanbi (Deovandski, 2026-12-04: easier fish in the Sanbi Kingdom, the start, especially by day) are light, easy fights for the starter rod; their numbers are Claude's first guess.",
 	"_about_lore": "'region' is where the fish is found (canon places from the World Lore; placeholders until the West March travel map sets fish per region). 'lore' is a one- or two-line teaser shown in the journal: it nudges at the lore without dumping it, so curious players follow the journal's link to the series' website (links.series in credits.json). Facts must come from the series; new fish get flavour tied to canon places, not new canon. See CLAUDE.md, 'Nudge the lore'.",
-	"rules": {"start": 0.25, "carry_max": 0.25, "carry_threshold": 0.5, "time_limit": 30},
+	"rules": {"start": 0.25, "carry_max": 0.25, "carry_threshold": 0.5, "time_limit": 30, "young": {"scale": 0.5, "share": [0.15, 0.85]}},
 	"_about_rewards": "What a catch earns. Quality: a roll of 0..1, plus 'quality_per_streak' for every catch already in the streak, plus up to 'quality_accuracy' for accuracy above 50%; the whole part picks a tier (capped at the last). Size: rolled in the fish's 'size_cm' range, pushed toward the top by 'size_per_streak' per streak catch. Pearls: rolled in the fish's range, times the tier's 'quality_pearls' multiplier, plus 'pearls_per_streak' per streak catch (capped at 'pearls_streak_cap').",
 	"rewards": {
 		"quality_names": ["Normal", "Fine", "Great", "Prime"],
@@ -14,7 +14,41 @@
 	},
 	"fish": [
 		{
-			"id": "karkoi", "waters": ["lake", "river"], "times": ["day", "night"],
+			"id": "sabala", "waters": ["shore", "ocean"], "times": ["day"], "weight": "light",
+			"places": ["Sanbi", "Tastyleaf", "Triangle", "Endlessfog"], "bite": 1.2,
+			"seasons": {"summer": 1.3, "winter": 0.8},
+			"name": "Sabala",
+			"based_on": "mackerel (Japanese saba + Portuguese cavala)",
+			"pearls": [2, 6],
+			"size_cm": [20, 45],
+			"shape": ["XX"],
+			"curve": "climb",
+			"region": "Sanbi Kingdom",
+			"lore": "Schools flash past the Sanbi docks every morning: the first fish most Sanbi fishers ever land.",
+			"description": "A quick little striped fish that bites all day and tires fast.",
+			"sections": [
+				{"mode": "slide_guide", "difficulty": [0.05, 0.2]}
+			]
+		},
+		{
+			"id": "dock_sanbi", "waters": ["shore"], "times": ["day", "night"], "weight": "light",
+			"places": ["Sanbi", "Tastyleaf", "Triangle"],
+			"name": "Dock Sanbi",
+			"based_on": "a small Sanbi (canon fish) that keeps to the docks",
+			"pearls": [5, 12],
+			"size_cm": [25, 45],
+			"shape": ["XX", "XX"],
+			"curve": "climb",
+			"region": "Sanbi Dockyard",
+			"lore": "Small enough to slip through the Dockyard's nets, and cheeky enough to steal the bait from them.",
+			"description": "A small Sanbi of the docks: the same big lips and eyes, half the fight.",
+			"sections": [
+				{"mode": "wake_trail", "difficulty": [0.1, 0.25]},
+				{"mode": "shake_rub", "difficulty": [0.1, 0.25]}
+			]
+		},
+		{
+			"id": "karkoi", "waters": ["lake", "river"], "times": ["day", "night"], "weight": "light",
 			"seasons": {"spring": 1.3, "summer": 1.2, "winter": 0.6},
 			"name": "Karkoi",
 			"based_on": "carp (German Karpfen + Japanese koi)",
@@ -30,7 +64,7 @@
 			]
 		},
 		{
-			"id": "bagnazu", "waters": ["river", "lake"], "times": ["night", "day"],
+			"id": "bagnazu", "waters": ["river", "lake"], "times": ["night", "day"], "weight": "medium",
 			"seasons": {"summer": 1.4, "fall": 1.1, "winter": 0.5},
 			"name": "Bagnazu",
 			"based_on": "catfish (Portuguese bagre + Japanese namazu)",
@@ -47,7 +81,7 @@
 			]
 		},
 		{
-			"id": "magatum", "waters": ["ocean", "shore"], "times": ["day"],
+			"id": "magatum", "waters": ["ocean", "shore"], "times": ["day"], "weight": "medium",
 			"seasons": {"summer": 1.5, "fall": 1.2, "winter": 0.4},
 			"name": "Magatum",
 			"based_on": "tuna (Japanese maguro + Portuguese atum)",
@@ -65,7 +99,7 @@
 			]
 		},
 		{
-			"id": "sanbi", "waters": ["shore", "ocean"], "times": ["day", "night"],
+			"id": "sanbi", "waters": ["shore", "ocean"], "times": ["day", "night"], "weight": "light",
 			"seasons": {"spring": 0.9, "winter": 1.4},
 			"name": "Sanbi",
 			"based_on": "canon fish from #HusbandOutWorld",
@@ -84,7 +118,7 @@
 			]
 		},
 		{
-			"id": "fihi", "waters": ["lake"], "times": ["day", "night"], "places": ["Flatland"], "bite": 0.5,
+			"id": "fihi", "waters": ["lake"], "times": ["day", "night"], "weight": "heavy", "places": ["Flatland"], "bite": 0.5,
 			"seasons": {"winter": 1.2},
 			"name": "Fihi",
 			"based_on": "canon fish from #HusbandOutWorld (a platypus-eel)",
@@ -102,7 +136,7 @@
 			]
 		},
 		{
-			"id": "hash_karkoi", "hash_of": "karkoi", "bounty": true, "waters": ["lake", "river"], "times": ["night"], "bite": 0.4,
+			"id": "hash_karkoi", "hash_of": "karkoi", "bounty": true, "waters": ["lake", "river"], "times": ["night"], "weight": "medium", "bite": 0.4,
 			"name": "Hash Karkoi",
 			"based_on": "Hash variant of Karkoi (World Lore: a creature that lived too long in the Hifuna)",
 			"pearls": [8, 16],
@@ -118,7 +152,7 @@
 			]
 		},
 		{
-			"id": "hash_bagnazu", "hash_of": "bagnazu", "bounty": true, "waters": ["river", "lake"], "times": ["night"], "bite": 0.4,
+			"id": "hash_bagnazu", "hash_of": "bagnazu", "bounty": true, "waters": ["river", "lake"], "times": ["night"], "weight": "heavy", "bite": 0.4,
 			"name": "Hash Bagnazu",
 			"based_on": "Hash variant of Bagnazu (World Lore: a creature that lived too long in the Hifuna)",
 			"pearls": [10, 20],
@@ -135,7 +169,7 @@
 			]
 		},
 		{
-			"id": "hash_magatum", "hash_of": "magatum", "bounty": true, "waters": ["ocean", "shore"], "times": ["night"], "bite": 0.4,
+			"id": "hash_magatum", "hash_of": "magatum", "bounty": true, "waters": ["ocean", "shore"], "times": ["night"], "weight": "heavy", "bite": 0.4,
 			"name": "Hash Magatum",
 			"based_on": "Hash variant of Magatum (World Lore: a creature that lived too long in the Hifuna)",
 			"pearls": [14, 30],
@@ -152,7 +186,7 @@
 			]
 		},
 		{
-			"id": "hash_sanbi", "hash_of": "sanbi", "bounty": true, "waters": ["shore", "ocean"], "times": ["night"], "bite": 0.4,
+			"id": "hash_sanbi", "hash_of": "sanbi", "bounty": true, "waters": ["shore", "ocean"], "times": ["night"], "weight": "medium", "bite": 0.4,
 			"name": "Hash Sanbi",
 			"based_on": "Hash variant of Sanbi (World Lore: a creature that lived too long in the Hifuna)",
 			"pearls": [30, 60],
@@ -170,7 +204,7 @@
 			]
 		},
 		{
-			"id": "hash_fihi", "hash_of": "fihi", "bounty": true, "waters": ["lake"], "times": ["night"], "places": ["Flatland"], "bite": 0.4,
+			"id": "hash_fihi", "hash_of": "fihi", "bounty": true, "waters": ["lake"], "times": ["night"], "weight": "heavy", "places": ["Flatland"], "bite": 0.4,
 			"name": "Hash Fihi",
 			"based_on": "Hash variant of Fihi (World Lore: a creature that lived too long in the Hifuna)",
 			"pearls": [30, 70],

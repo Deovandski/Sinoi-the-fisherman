@@ -73,7 +73,7 @@ Deovandski (2026-12-03): every fish caught is XP (a Hash fish counts double). Le
 
 - **Energy:** +1 bar a point (up to 10 more).
 - **Bartering:** markets pay 5% more and loan rates are 1% lower a point (never under 1%).
-- **Fish sense:** each point gives a sense for one more fish (Karkoi, Bagnazu, Magatum, Sanbi, Fihi, then their Hash variants): where and when it bites. It shows under a place's pop-up on the Play map (Day and Night rows of fish badges), in the Journal ("Fish sense: Lake, day and night, only at Flatland"), and top right while fishing (badges of what Sinoi senses can bite there now).
+- **Fish sense:** each point gives a sense for one more fish (Karkoi, Bagnazu, Magatum, Sanbi, the Dock Sanbi, Sabala, Fihi, then the Hash variants; up to 12 points since #45): where and when it bites. From the first point it also senses whether the school biting at a place is **mostly young, mixed or mostly adult**, by day and at night (Deovandski, 2026-12-04, #45: "that will vary per day and per night. That way we add more reason for the sense skill"): after the badges in a place's pop-up, and before the badges while fishing. It shows under a place's pop-up on the Play map (Day and Night rows of fish badges), in the Journal ("Fish sense: Lake, day and night, only at Flatland"), and top right while fishing (badges of what Sinoi senses can bite there now).
 
 The map's top bar shows Sinoi's level (with "!" when a point is waiting) and opens the Sinoi screen: level, XP bar, points and the three skills; the Journal opens from there.
 

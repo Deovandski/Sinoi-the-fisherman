@@ -169,6 +169,10 @@ msgid "No room to turn it here"
 msgstr "这里没地方转"
 
 #: scripts/backpack/backpack_view.gd
+msgid "Sinoi keeps his gear"
+msgstr "西诺伊会留着他的装备"
+
+#: scripts/backpack/backpack_view.gd
 msgid "It doesn't fit there"
 msgstr "放不下"
 
@@ -180,6 +184,28 @@ msgstr "手上没东西"
 #, c-format
 msgid "+%d more"
 msgstr "还有 %d 个"
+
+#: scripts/backpack/gear.gd
+msgid "Lands light fish."
+msgstr "能钓起轻型鱼。"
+
+#: scripts/backpack/gear.gd
+msgid "Lands light and medium fish."
+msgstr "能钓起轻型和中型鱼。"
+
+#: scripts/backpack/gear.gd
+msgid "Lands any fish."
+msgstr "能钓起任何鱼。"
+
+#: scripts/backpack/gear.gd
+#, c-format
+msgid "Fights %d%% easier."
+msgstr "搏斗容易 %d%%。"
+
+#: scripts/backpack/gear.gd
+#, c-format
+msgid "A hooked fish starts %d%% closer to landed."
+msgstr "上钩的鱼一开始就离钓起近 %d%%。"
 
 #: scripts/backpack/pack_overlay.gd
 #: scripts/backpack_test.gd
@@ -524,6 +550,11 @@ msgstr "按住框开始"
 #, c-format
 msgid "Starting in %d..."
 msgstr "%d 秒后开始……"
+
+#: scripts/fight/fish_catalog.gd
+#, c-format
+msgid "Young %s"
+msgstr "幼年%s"
 
 #: scripts/fight/modes/beat_notes.gd
 #: scripts/fight/modes/tap_tempo.gd
@@ -905,6 +936,10 @@ msgstr "水草把它拖走了"
 msgid "%d section"
 msgid_plural "%d sections"
 msgstr[0] "%d 段"
+
+#: scripts/fish_test.gd
+msgid "Too heavy for this rod: on a trip the line would snap."
+msgstr "这根竿太轻了：出行时鱼线会断。"
 
 #: scripts/fish_test.gd
 #, c-format
@@ -1348,6 +1383,19 @@ msgid "Sinoi now carries the %s."
 msgstr "西诺伊现在背着%s。"
 
 #: scripts/market_screen.gd
+msgid "Rods, reels and tackle"
+msgstr "鱼竿、渔轮和钓具"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Yours: %s. %s"
+msgstr "你的：%s。%s"
+
+#: scripts/market_screen.gd
+msgid "No room in the backpack for it."
+msgstr "背包里没地方放了。"
+
+#: scripts/market_screen.gd
 #, c-format
 msgid "Sold for %s."
 msgstr "卖了 %s。"
@@ -1724,6 +1772,18 @@ msgid "%s ×%d: %s"
 msgstr "%s ×%d：%s"
 
 #: scripts/skills.gd
+msgid "Mostly young"
+msgstr "多是幼鱼"
+
+#: scripts/skills.gd
+msgid "Mostly adult"
+msgstr "多是成鱼"
+
+#: scripts/skills.gd
+msgid "Mixed ages"
+msgstr "老少混杂"
+
+#: scripts/skills.gd
 msgid "day and night"
 msgstr "白天和夜晚"
 
@@ -1861,6 +1921,31 @@ msgstr[0] "还剩 %d 格体力"
 #: scripts/trip_screen.gd
 msgid "Out of time! It got away"
 msgstr "时间到！它跑了"
+
+#: scripts/trip_screen.gd
+msgid "Too heavy! The line snapped"
+msgstr "太重了！鱼线断了"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "A %s bit, too heavy for your rod."
+msgstr "一条%s咬钩了，你的竿撑不住。"
+
+#: scripts/trip_screen.gd
+msgid "It takes a heavy rod."
+msgstr "要一根重型竿。"
+
+#: scripts/trip_screen.gd
+msgid "It takes a medium or heavy rod."
+msgstr "要一根中型或重型竿。"
+
+#: scripts/trip_screen.gd
+msgid "Markets sell them."
+msgstr "市场有卖。"
+
+#: scripts/trip_screen.gd
+msgid "Fish on"
+msgstr "继续钓"
 
 #: scripts/trip_screen.gd
 #, c-format
@@ -2128,6 +2213,40 @@ msgstr "没有道路或航线通往那里。"
 msgid "No fishing spot here yet"
 msgstr "这里还没有钓点"
 
+#. data/fish.json: sabala.name
+msgid "Sabala"
+msgstr "萨巴拉"
+
+#. data/fish.json: sabala.region
+msgid "Sanbi Kingdom"
+msgstr "桑比王国"
+
+#. data/fish.json: sabala.description
+msgid "A quick little striped fish that bites all day and tires fast."
+msgstr "一种带条纹的灵巧小鱼，整天咬钩，很快就没力气。"
+
+#. data/fish.json: sabala.lore
+msgid "Schools flash past the Sanbi docks every morning: the first fish most Sanbi fishers ever land."
+msgstr "每天早上鱼群都会掠过桑比码头：几乎每个桑比渔夫钓到的第一条鱼。"
+
+#. data/fish.json: dock_sanbi.name
+msgid "Dock Sanbi"
+msgstr "码头桑比"
+
+#. data/fish.json: dock_sanbi.region
+#. data/fish.json: sanbi.region
+#. data/fish.json: hash_sanbi.region
+msgid "Sanbi Dockyard"
+msgstr "桑比船坞"
+
+#. data/fish.json: dock_sanbi.description
+msgid "A small Sanbi of the docks: the same big lips and eyes, half the fight."
+msgstr "码头上的小桑比：一样的大嘴唇和大眼睛，搏斗只有一半难。"
+
+#. data/fish.json: dock_sanbi.lore
+msgid "Small enough to slip through the Dockyard's nets, and cheeky enough to steal the bait from them."
+msgstr "小到能从船坞的网里溜走，也胆大到敢偷网上的饵。"
+
 #. data/fish.json: karkoi.name
 msgid "Karkoi"
 msgstr "卡尔科伊"
@@ -2185,11 +2304,6 @@ msgstr "在福斯特沃特港口发光的地方游弋，正好是咸水与淡水
 #. data/places.json: Sanbi.name
 msgid "Sanbi"
 msgstr "桑比"
-
-#. data/fish.json: sanbi.region
-#. data/fish.json: hash_sanbi.region
-msgid "Sanbi Dockyard"
-msgstr "桑比船坞"
 
 #. data/fish.json: sanbi.description
 msgid "Placeholder fight for the canon fish. Chase its wake, keep its beat, catch your breath shaking it loose, then hold it with two fingers."
@@ -2886,8 +3000,8 @@ msgid "Woven backpack"
 msgstr "编织背包"
 
 #. data/backpack.json: bags.woven.about
-msgid "Holds 4 Sanbi."
-msgstr "能装 4 条桑比。"
+msgid "Holds 4 Sanbi next to the rod."
+msgstr "竿旁还能放 4 条桑比。"
 
 #. data/backpack.json: bags.canvas.name
 msgid "Canvas backpack"
@@ -2920,6 +3034,106 @@ msgstr "旅行者背包"
 #. data/backpack.json: bags.voyager.about
 msgid "Holds 13 Sanbi, the most a fisher can carry."
 msgstr "能装 13 条桑比，渔夫最多也就背得了这么多。"
+
+#. data/gear.json: weights.light.name
+msgid "Light"
+msgstr "轻型"
+
+#. data/gear.json: weights.medium.name
+msgid "Medium"
+msgstr "中型"
+
+#. data/gear.json: weights.heavy.name
+msgid "Heavy"
+msgstr "重型"
+
+#. data/gear.json: rod_light_pearl.name
+msgid "Light pearl rod"
+msgstr "轻型珀尔竿"
+
+#. data/gear.json: rod_light_amethyst.name
+msgid "Light amethyst rod"
+msgstr "轻型阿米西斯特竿"
+
+#. data/gear.json: rod_light_aquamarine.name
+msgid "Light aquamarine rod"
+msgstr "轻型阿夸马林竿"
+
+#. data/gear.json: rod_light_sapphire.name
+msgid "Light sapphire rod"
+msgstr "轻型萨菲尔竿"
+
+#. data/gear.json: rod_medium_pearl.name
+msgid "Medium pearl rod"
+msgstr "中型珀尔竿"
+
+#. data/gear.json: rod_medium_amethyst.name
+msgid "Medium amethyst rod"
+msgstr "中型阿米西斯特竿"
+
+#. data/gear.json: rod_medium_aquamarine.name
+msgid "Medium aquamarine rod"
+msgstr "中型阿夸马林竿"
+
+#. data/gear.json: rod_medium_sapphire.name
+msgid "Medium sapphire rod"
+msgstr "中型萨菲尔竿"
+
+#. data/gear.json: rod_heavy_pearl.name
+msgid "Heavy pearl rod"
+msgstr "重型珀尔竿"
+
+#. data/gear.json: rod_heavy_amethyst.name
+msgid "Heavy amethyst rod"
+msgstr "重型阿米西斯特竿"
+
+#. data/gear.json: rod_heavy_aquamarine.name
+msgid "Heavy aquamarine rod"
+msgstr "重型阿夸马林竿"
+
+#. data/gear.json: rod_heavy_sapphire.name
+msgid "Heavy sapphire rod"
+msgstr "重型萨菲尔竿"
+
+#. data/gear.json: reel_pearl.name
+msgid "Pearl reel"
+msgstr "珀尔渔轮"
+
+#. data/gear.json: reel_amethyst.name
+msgid "Amethyst reel"
+msgstr "阿米西斯特渔轮"
+
+#. data/gear.json: reel_aquamarine.name
+msgid "Aquamarine reel"
+msgstr "阿夸马林渔轮"
+
+#. data/gear.json: reel_sapphire.name
+msgid "Sapphire reel"
+msgstr "萨菲尔渔轮"
+
+#. data/gear.json: tackle_quality_bobber.name
+msgid "Quality bobber"
+msgstr "品质浮漂"
+
+#. data/gear.json: tackle_quality_bobber.about
+msgid "Better fish more often."
+msgstr "更常钓到好鱼。"
+
+#. data/gear.json: tackle_gilded_hook.name
+msgid "Gilded hook"
+msgstr "镀金鱼钩"
+
+#. data/gear.json: tackle_gilded_hook.about
+msgid "Every catch is worth 20% more."
+msgstr "每条渔获多值 20%。"
+
+#. data/gear.json: tackle_curiosity_lure.name
+msgid "Curiosity lure"
+msgstr "好奇诱饵"
+
+#. data/gear.json: tackle_curiosity_lure.about
+msgid "Rare fish bite more often."
+msgstr "稀有鱼更常咬钩。"
 
 #. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Out you go. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ou’ya’go’"

@@ -174,6 +174,10 @@ msgid "No room to turn it here"
 msgstr "لا مكان لتدويرها هنا"
 
 #: scripts/backpack/backpack_view.gd
+msgid "Sinoi keeps his gear"
+msgstr "سينوي يحتفظ بعدّته"
+
+#: scripts/backpack/backpack_view.gd
 msgid "It doesn't fit there"
 msgstr "لا تتسع هناك"
 
@@ -185,6 +189,28 @@ msgstr "لا شيء في اليد"
 #, c-format
 msgid "+%d more"
 msgstr "+%d أخرى"
+
+#: scripts/backpack/gear.gd
+msgid "Lands light fish."
+msgstr "تصطاد الأسماك الخفيفة."
+
+#: scripts/backpack/gear.gd
+msgid "Lands light and medium fish."
+msgstr "تصطاد الأسماك الخفيفة والمتوسطة."
+
+#: scripts/backpack/gear.gd
+msgid "Lands any fish."
+msgstr "تصطاد أي سمكة."
+
+#: scripts/backpack/gear.gd
+#, c-format
+msgid "Fights %d%% easier."
+msgstr "القتال أسهل بنسبة %d%%."
+
+#: scripts/backpack/gear.gd
+#, c-format
+msgid "A hooked fish starts %d%% closer to landed."
+msgstr "السمكة العالقة تبدأ أقرب إلى الصيد بنسبة %d%%."
 
 #: scripts/backpack/pack_overlay.gd
 #: scripts/backpack_test.gd
@@ -534,6 +560,11 @@ msgstr "المس الصندوق لتبدأ"
 #, c-format
 msgid "Starting in %d..."
 msgstr "يبدأ خلال %d..."
+
+#: scripts/fight/fish_catalog.gd
+#, c-format
+msgid "Young %s"
+msgstr "%s صغير"
 
 #: scripts/fight/modes/beat_notes.gd
 #: scripts/fight/modes/tap_tempo.gd
@@ -920,6 +951,10 @@ msgstr[2] "قسمان %d"
 msgstr[3] "%d أقسام"
 msgstr[4] "%d قسمًا"
 msgstr[5] "%d قسم"
+
+#: scripts/fish_test.gd
+msgid "Too heavy for this rod: on a trip the line would snap."
+msgstr "أثقل من هذه الصنارة: في رحلة صيد سينقطع الخيط."
 
 #: scripts/fish_test.gd
 #, c-format
@@ -1373,6 +1408,19 @@ msgid "Sinoi now carries the %s."
 msgstr "يحمل سينوي الآن %s."
 
 #: scripts/market_screen.gd
+msgid "Rods, reels and tackle"
+msgstr "صنارات وبكرات وعُدّة"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Yours: %s. %s"
+msgstr "عدّتك: %s. %s"
+
+#: scripts/market_screen.gd
+msgid "No room in the backpack for it."
+msgstr "لا مكان لها في حقيبة الظهر."
+
+#: scripts/market_screen.gd
 #, c-format
 msgid "Sold for %s."
 msgstr "بِيعت بـ %s."
@@ -1814,6 +1862,18 @@ msgid "%s ×%d: %s"
 msgstr "%s ×%d: %s"
 
 #: scripts/skills.gd
+msgid "Mostly young"
+msgstr "صغار في الغالب"
+
+#: scripts/skills.gd
+msgid "Mostly adult"
+msgstr "بالغة في الغالب"
+
+#: scripts/skills.gd
+msgid "Mixed ages"
+msgstr "أعمار مختلطة"
+
+#: scripts/skills.gd
 msgid "day and night"
 msgstr "نهارًا وليلًا"
 
@@ -1961,6 +2021,31 @@ msgstr[5] "بقي %d شريط طاقة"
 #: scripts/trip_screen.gd
 msgid "Out of time! It got away"
 msgstr "انتهى الوقت! هربت"
+
+#: scripts/trip_screen.gd
+msgid "Too heavy! The line snapped"
+msgstr "ثقيلة جدًا! انقطع الخيط"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "A %s bit, too heavy for your rod."
+msgstr "علقت %s، وهي أثقل من صنارتك."
+
+#: scripts/trip_screen.gd
+msgid "It takes a heavy rod."
+msgstr "تحتاج صنارة ثقيلة."
+
+#: scripts/trip_screen.gd
+msgid "It takes a medium or heavy rod."
+msgstr "تحتاج صنارة متوسطة أو ثقيلة."
+
+#: scripts/trip_screen.gd
+msgid "Markets sell them."
+msgstr "تبيعها الأسواق."
+
+#: scripts/trip_screen.gd
+msgid "Fish on"
+msgstr "واصل الصيد"
 
 #: scripts/trip_screen.gd
 #, c-format
@@ -2258,6 +2343,40 @@ msgstr "لا طريق ولا ممر بحري يؤدي إلى هناك."
 msgid "No fishing spot here yet"
 msgstr "لا مكان صيد هنا بعد"
 
+#. data/fish.json: sabala.name
+msgid "Sabala"
+msgstr "سابالا"
+
+#. data/fish.json: sabala.region
+msgid "Sanbi Kingdom"
+msgstr "مملكة سانبي"
+
+#. data/fish.json: sabala.description
+msgid "A quick little striped fish that bites all day and tires fast."
+msgstr "سمكة صغيرة مخططة وسريعة، تعلق طوال النهار وتتعب بسرعة."
+
+#. data/fish.json: sabala.lore
+msgid "Schools flash past the Sanbi docks every morning: the first fish most Sanbi fishers ever land."
+msgstr "تمر أسرابها بأرصفة سانبي كل صباح: أول سمكة يصطادها معظم صيادي سانبي."
+
+#. data/fish.json: dock_sanbi.name
+msgid "Dock Sanbi"
+msgstr "سانبي الرصيف"
+
+#. data/fish.json: dock_sanbi.region
+#. data/fish.json: sanbi.region
+#. data/fish.json: hash_sanbi.region
+msgid "Sanbi Dockyard"
+msgstr "حوض سفن سانبي"
+
+#. data/fish.json: dock_sanbi.description
+msgid "A small Sanbi of the docks: the same big lips and eyes, half the fight."
+msgstr "سانبي صغيرة من الأرصفة: الشفاه الكبيرة والعيون نفسها، ونصف القتال."
+
+#. data/fish.json: dock_sanbi.lore
+msgid "Small enough to slip through the Dockyard's nets, and cheeky enough to steal the bait from them."
+msgstr "صغيرة بما يكفي لتنسلّ من شباك حوض السفن، ووقحة بما يكفي لتسرق طُعمها."
+
 #. data/fish.json: karkoi.name
 msgid "Karkoi"
 msgstr "كاركوي"
@@ -2315,11 +2434,6 @@ msgstr "تجري حيث يتوهّج ميناء فوستووتر، تمامًا 
 #. data/places.json: Sanbi.name
 msgid "Sanbi"
 msgstr "سانبي"
-
-#. data/fish.json: sanbi.region
-#. data/fish.json: hash_sanbi.region
-msgid "Sanbi Dockyard"
-msgstr "حوض سفن سانبي"
 
 #. data/fish.json: sanbi.description
 msgid "Placeholder fight for the canon fish. Chase its wake, keep its beat, catch your breath shaking it loose, then hold it with two fingers."
@@ -3031,8 +3145,8 @@ msgid "Woven backpack"
 msgstr "حقيبة ظهر منسوجة"
 
 #. data/backpack.json: bags.woven.about
-msgid "Holds 4 Sanbi."
-msgstr "تتسع لـ 4 سانبي."
+msgid "Holds 4 Sanbi next to the rod."
+msgstr "تتسع لأربع سانبي بجانب الصنارة."
 
 #. data/backpack.json: bags.canvas.name
 msgid "Canvas backpack"
@@ -3065,6 +3179,106 @@ msgstr "حقيبة ظهر الرحّالة"
 #. data/backpack.json: bags.voyager.about
 msgid "Holds 13 Sanbi, the most a fisher can carry."
 msgstr "تتسع لـ 13 سانبي، أقصى ما يحمله صياد."
+
+#. data/gear.json: weights.light.name
+msgid "Light"
+msgstr "خفيفة"
+
+#. data/gear.json: weights.medium.name
+msgid "Medium"
+msgstr "متوسطة"
+
+#. data/gear.json: weights.heavy.name
+msgid "Heavy"
+msgstr "ثقيلة"
+
+#. data/gear.json: rod_light_pearl.name
+msgid "Light pearl rod"
+msgstr "صنارة بيرل خفيفة"
+
+#. data/gear.json: rod_light_amethyst.name
+msgid "Light amethyst rod"
+msgstr "صنارة أميثيست خفيفة"
+
+#. data/gear.json: rod_light_aquamarine.name
+msgid "Light aquamarine rod"
+msgstr "صنارة أكوامارين خفيفة"
+
+#. data/gear.json: rod_light_sapphire.name
+msgid "Light sapphire rod"
+msgstr "صنارة سافاير خفيفة"
+
+#. data/gear.json: rod_medium_pearl.name
+msgid "Medium pearl rod"
+msgstr "صنارة بيرل متوسطة"
+
+#. data/gear.json: rod_medium_amethyst.name
+msgid "Medium amethyst rod"
+msgstr "صنارة أميثيست متوسطة"
+
+#. data/gear.json: rod_medium_aquamarine.name
+msgid "Medium aquamarine rod"
+msgstr "صنارة أكوامارين متوسطة"
+
+#. data/gear.json: rod_medium_sapphire.name
+msgid "Medium sapphire rod"
+msgstr "صنارة سافاير متوسطة"
+
+#. data/gear.json: rod_heavy_pearl.name
+msgid "Heavy pearl rod"
+msgstr "صنارة بيرل ثقيلة"
+
+#. data/gear.json: rod_heavy_amethyst.name
+msgid "Heavy amethyst rod"
+msgstr "صنارة أميثيست ثقيلة"
+
+#. data/gear.json: rod_heavy_aquamarine.name
+msgid "Heavy aquamarine rod"
+msgstr "صنارة أكوامارين ثقيلة"
+
+#. data/gear.json: rod_heavy_sapphire.name
+msgid "Heavy sapphire rod"
+msgstr "صنارة سافاير ثقيلة"
+
+#. data/gear.json: reel_pearl.name
+msgid "Pearl reel"
+msgstr "بكرة بيرل"
+
+#. data/gear.json: reel_amethyst.name
+msgid "Amethyst reel"
+msgstr "بكرة أميثيست"
+
+#. data/gear.json: reel_aquamarine.name
+msgid "Aquamarine reel"
+msgstr "بكرة أكوامارين"
+
+#. data/gear.json: reel_sapphire.name
+msgid "Sapphire reel"
+msgstr "بكرة سافاير"
+
+#. data/gear.json: tackle_quality_bobber.name
+msgid "Quality bobber"
+msgstr "عوّامة الجودة"
+
+#. data/gear.json: tackle_quality_bobber.about
+msgid "Better fish more often."
+msgstr "أسماك أفضل أكثر."
+
+#. data/gear.json: tackle_gilded_hook.name
+msgid "Gilded hook"
+msgstr "خطّاف مذهّب"
+
+#. data/gear.json: tackle_gilded_hook.about
+msgid "Every catch is worth 20% more."
+msgstr "كل صيدة تساوي 20% أكثر."
+
+#. data/gear.json: tackle_curiosity_lure.name
+msgid "Curiosity lure"
+msgstr "طُعم الفضول"
+
+#. data/gear.json: tackle_curiosity_lure.about
+msgid "Rare fish bite more often."
+msgstr "الأسماك النادرة تعلق أكثر."
 
 #. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Out you go. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ou’ya’go’"

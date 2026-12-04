@@ -137,6 +137,9 @@ func throw_back() -> void:
 	var piece := selected if not selected.is_empty() else _hand_piece()
 	if piece.is_empty():
 		return
+	if Gear.is_gear(str(piece.item)):   # rods, reels and tackle stay (issue #45)
+		refused.emit(tr("Sinoi keeps his gear"))
+		return
 	bag.remove(piece)
 	selected = {}
 	changed.emit()
@@ -336,7 +339,7 @@ static func _icon(item: String, turns: int) -> Texture2D:
 	var key := "%s:%d" % [item, turns]
 	if _icons.has(key):
 		return _icons[key]
-	var base := FishCatalog.art(item, 16)
+	var base := Gear.icon(item) if Gear.is_gear(item) else FishCatalog.art(item, 16)
 	var out: Texture2D = base
 	if base != null and turns % 4 != 0:
 		var img := base.get_image()

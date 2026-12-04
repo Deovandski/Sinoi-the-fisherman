@@ -138,7 +138,7 @@ func _build() -> void:
 	else:
 		_box.add_child(_label(tr_n("It will eat %d more fish today. The better the fish, the likelier it pays you back.", "It will eat %d more fish today. The better the fish, the likelier it pays you back.", left) % left, 7, Color("eef6fa")))
 		var names: Array = FishCatalog.rewards().get("quality_names", ["Normal"])
-		for piece in _bag.pieces:
+		for piece in _bag.fish():
 			var data: Dictionary = piece.get("data", {})
 			var fish := str(data.get("fish", piece.item))
 			var row := Button.new()
@@ -160,13 +160,13 @@ func _build() -> void:
 			line.add_child(icon)
 			var what := UiParts.small_label(Color("eef6fa"))
 			var quality: String = names[clampi(int(data.get("quality", 0)), 0, names.size() - 1)]
-			what.text = tr("Give: %s") % ("%s, %s, %.0f cm" % [tr(str(FishCatalog.entry(fish).get("name", fish))), tr(quality), float(data.get("size_cm", 0))])
+			what.text = tr("Give: %s") % ("%s, %s, %.0f cm" % [FishCatalog.piece_name(piece), tr(quality), float(data.get("size_cm", 0))])
 			what.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			what.clip_text = true
 			what.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			line.add_child(what)
 			_box.add_child(row)
-		if _bag.pieces.is_empty():
+		if _bag.fish().is_empty():
 			_box.add_child(_label(tr("Your backpack is empty. Go fishing and come back with something for it."), 7, Color("8b9bb4")))
 	_box.add_child(_label(tr("Tap it to rub its belly."), 7, Color("8b9bb4")))
 

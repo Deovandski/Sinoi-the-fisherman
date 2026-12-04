@@ -95,7 +95,7 @@ About 60 to 80 sprites and 15 animations. Priority 1 is the smallest set that ma
 | 2 | True Sanbi King (legendary) | 1 fish x 3 sizes | 16, 48, 12 px |
 | 2 | Fish shadow swimming in the water | 1 animation | 16 x 8 |
 | 2 | Rod upgrades | 3 more rods | layer |
-| 2 | Bait and tackle icons | 15 or more (see white paper ch. 02) | 16 x 16 |
+| 2 | Bait and tackle icons | 15 or more (see white paper ch. 02); so far 12 rods (3 weights x 4 balls), 4 reels and 3 tackle, in `game/data/gear.json` | 16 x 16, drawn over the piece's cells in the backpack: `tackle/<gear id>_icon16.png` (`rod_light_pearl_icon16.png`). Mocks in `game/assets/placeholder/tackle/`, all on one sheet in `docs/art/mock/gear.png` |
 | 2 | UI kit: panel, buttons, bag slots, coins (Pearl, Amethyst, Aquamarine, Sapphire balls) | about 12 pieces | 9-slice, 16 x 16 |
 | 2 | Loan shark (unnamed, drawn after Maicon from the series: `Legacy/Behind The Scenes/Illustrations/Characters/Maicon Crossroads Black-Dove.png`): idle, flipping a pearl | 1 animation (`idle`) | 48 x 48 frames, feet at the bottom centre, facing left; shown at 2x on his screen. Mock in `game/assets/placeholder/characters/loan_shark` |
 | 2 | Forway guard at the embassy desk (the series' `Legacy/Behind The Scenes/Illustrations/Guards/Forway Guards.png`: white hooded armour with a grille, black hair, black suit and gloves, gold trim, the Forway colour wheel on the shoulder, a bow on the back), behind a black desk, writing with a blue feather and now and then looking up at the player | 1 animation (`idle`: writing frames, then looking up) | 64 x 48 frames, facing the player; shown at 2x on the embassy screen. Mock in `game/assets/placeholder/characters/forway_guard` |

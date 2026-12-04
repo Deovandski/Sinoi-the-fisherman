@@ -169,6 +169,10 @@ msgid "No room to turn it here"
 msgstr "여기서는 돌릴 자리가 없어요"
 
 #: scripts/backpack/backpack_view.gd
+msgid "Sinoi keeps his gear"
+msgstr "시노이는 장비를 버리지 않아요"
+
+#: scripts/backpack/backpack_view.gd
 msgid "It doesn't fit there"
 msgstr "거기엔 안 들어가요"
 
@@ -180,6 +184,28 @@ msgstr "손에 든 게 없음"
 #, c-format
 msgid "+%d more"
 msgstr "+%d개 더"
+
+#: scripts/backpack/gear.gd
+msgid "Lands light fish."
+msgstr "가벼운 물고기를 낚아요."
+
+#: scripts/backpack/gear.gd
+msgid "Lands light and medium fish."
+msgstr "가볍고 중간인 물고기를 낚아요."
+
+#: scripts/backpack/gear.gd
+msgid "Lands any fish."
+msgstr "어떤 물고기든 낚아요."
+
+#: scripts/backpack/gear.gd
+#, c-format
+msgid "Fights %d%% easier."
+msgstr "파이트가 %d%% 쉬워요."
+
+#: scripts/backpack/gear.gd
+#, c-format
+msgid "A hooked fish starts %d%% closer to landed."
+msgstr "걸린 물고기가 %d%% 더 낚은 쪽에서 시작해요."
 
 #: scripts/backpack/pack_overlay.gd
 #: scripts/backpack_test.gd
@@ -524,6 +550,11 @@ msgstr "박스를 눌러 시작"
 #, c-format
 msgid "Starting in %d..."
 msgstr "%d초 후 시작..."
+
+#: scripts/fight/fish_catalog.gd
+#, c-format
+msgid "Young %s"
+msgstr "어린 %s"
 
 #: scripts/fight/modes/beat_notes.gd
 #: scripts/fight/modes/tap_tempo.gd
@@ -905,6 +936,10 @@ msgstr "수초가 끌고 가 버렸어요"
 msgid "%d section"
 msgid_plural "%d sections"
 msgstr[0] "%d 구간"
+
+#: scripts/fish_test.gd
+msgid "Too heavy for this rod: on a trip the line would snap."
+msgstr "이 낚싯대엔 너무 무거워요: 낚시를 나가면 줄이 끊어져요."
 
 #: scripts/fish_test.gd
 #, c-format
@@ -1348,6 +1383,19 @@ msgid "Sinoi now carries the %s."
 msgstr "시노이가 이제 %s을(를) 메고 있어요."
 
 #: scripts/market_screen.gd
+msgid "Rods, reels and tackle"
+msgstr "낚싯대, 릴, 채비"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Yours: %s. %s"
+msgstr "내 것: %s. %s"
+
+#: scripts/market_screen.gd
+msgid "No room in the backpack for it."
+msgstr "배낭에 넣을 자리가 없어요."
+
+#: scripts/market_screen.gd
 #, c-format
 msgid "Sold for %s."
 msgstr "%s에 팔았어요."
@@ -1724,6 +1772,18 @@ msgid "%s ×%d: %s"
 msgstr "%s ×%d: %s"
 
 #: scripts/skills.gd
+msgid "Mostly young"
+msgstr "대부분 어린 물고기"
+
+#: scripts/skills.gd
+msgid "Mostly adult"
+msgstr "대부분 다 자란 물고기"
+
+#: scripts/skills.gd
+msgid "Mixed ages"
+msgstr "나이가 섞임"
+
+#: scripts/skills.gd
 msgid "day and night"
 msgstr "낮과 밤"
 
@@ -1861,6 +1921,31 @@ msgstr[0] "남은 기력 %d칸"
 #: scripts/trip_screen.gd
 msgid "Out of time! It got away"
 msgstr "시간 초과! 도망갔어요"
+
+#: scripts/trip_screen.gd
+msgid "Too heavy! The line snapped"
+msgstr "너무 무거워요! 줄이 끊어졌어요"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "A %s bit, too heavy for your rod."
+msgstr "%s가 물었지만 낚싯대에 너무 무거워요."
+
+#: scripts/trip_screen.gd
+msgid "It takes a heavy rod."
+msgstr "무거운 낚싯대가 필요해요."
+
+#: scripts/trip_screen.gd
+msgid "It takes a medium or heavy rod."
+msgstr "중간이나 무거운 낚싯대가 필요해요."
+
+#: scripts/trip_screen.gd
+msgid "Markets sell them."
+msgstr "시장에서 팔아요."
+
+#: scripts/trip_screen.gd
+msgid "Fish on"
+msgstr "계속 낚시"
 
 #: scripts/trip_screen.gd
 #, c-format
@@ -2128,6 +2213,40 @@ msgstr "그곳으로 가는 길도 뱃길도 없어요."
 msgid "No fishing spot here yet"
 msgstr "여긴 아직 낚시터가 없어요"
 
+#. data/fish.json: sabala.name
+msgid "Sabala"
+msgstr "사발라"
+
+#. data/fish.json: sabala.region
+msgid "Sanbi Kingdom"
+msgstr "산비 왕국"
+
+#. data/fish.json: sabala.description
+msgid "A quick little striped fish that bites all day and tires fast."
+msgstr "하루 종일 물고 금방 지치는, 재빠른 줄무늬 작은 물고기."
+
+#. data/fish.json: sabala.lore
+msgid "Schools flash past the Sanbi docks every morning: the first fish most Sanbi fishers ever land."
+msgstr "매일 아침 떼를 지어 산비 부두를 스쳐 가요: 산비 어부 대부분이 처음 낚는 물고기."
+
+#. data/fish.json: dock_sanbi.name
+msgid "Dock Sanbi"
+msgstr "부두 산비"
+
+#. data/fish.json: dock_sanbi.region
+#. data/fish.json: sanbi.region
+#. data/fish.json: hash_sanbi.region
+msgid "Sanbi Dockyard"
+msgstr "산비 조선소"
+
+#. data/fish.json: dock_sanbi.description
+msgid "A small Sanbi of the docks: the same big lips and eyes, half the fight."
+msgstr "부두의 작은 산비: 똑같은 큰 입술과 눈, 파이트는 절반."
+
+#. data/fish.json: dock_sanbi.lore
+msgid "Small enough to slip through the Dockyard's nets, and cheeky enough to steal the bait from them."
+msgstr "조선소의 그물을 빠져나갈 만큼 작고, 그 그물에서 미끼를 훔칠 만큼 뻔뻔해요."
+
 #. data/fish.json: karkoi.name
 msgid "Karkoi"
 msgstr "카르코이"
@@ -2185,11 +2304,6 @@ msgstr "포스트워터 항구가 빛나는 곳, 바닷물과 민물이 만나�
 #. data/places.json: Sanbi.name
 msgid "Sanbi"
 msgstr "산비"
-
-#. data/fish.json: sanbi.region
-#. data/fish.json: hash_sanbi.region
-msgid "Sanbi Dockyard"
-msgstr "산비 조선소"
 
 #. data/fish.json: sanbi.description
 msgid "Placeholder fight for the canon fish. Chase its wake, keep its beat, catch your breath shaking it loose, then hold it with two fingers."
@@ -2886,8 +3000,8 @@ msgid "Woven backpack"
 msgstr "엮은 배낭"
 
 #. data/backpack.json: bags.woven.about
-msgid "Holds 4 Sanbi."
-msgstr "산비 4마리가 들어간다."
+msgid "Holds 4 Sanbi next to the rod."
+msgstr "낚싯대 옆에 산비 4마리가 들어가요."
 
 #. data/backpack.json: bags.canvas.name
 msgid "Canvas backpack"
@@ -2920,6 +3034,106 @@ msgstr "여행자의 배낭"
 #. data/backpack.json: bags.voyager.about
 msgid "Holds 13 Sanbi, the most a fisher can carry."
 msgstr "산비 13마리가 들어간다. 어부가 질 수 있는 최대다."
+
+#. data/gear.json: weights.light.name
+msgid "Light"
+msgstr "가벼움"
+
+#. data/gear.json: weights.medium.name
+msgid "Medium"
+msgstr "중간"
+
+#. data/gear.json: weights.heavy.name
+msgid "Heavy"
+msgstr "무거움"
+
+#. data/gear.json: rod_light_pearl.name
+msgid "Light pearl rod"
+msgstr "가벼운 펄 낚싯대"
+
+#. data/gear.json: rod_light_amethyst.name
+msgid "Light amethyst rod"
+msgstr "가벼운 애머시스트 낚싯대"
+
+#. data/gear.json: rod_light_aquamarine.name
+msgid "Light aquamarine rod"
+msgstr "가벼운 아쿠아마린 낚싯대"
+
+#. data/gear.json: rod_light_sapphire.name
+msgid "Light sapphire rod"
+msgstr "가벼운 사파이어 낚싯대"
+
+#. data/gear.json: rod_medium_pearl.name
+msgid "Medium pearl rod"
+msgstr "중간 펄 낚싯대"
+
+#. data/gear.json: rod_medium_amethyst.name
+msgid "Medium amethyst rod"
+msgstr "중간 애머시스트 낚싯대"
+
+#. data/gear.json: rod_medium_aquamarine.name
+msgid "Medium aquamarine rod"
+msgstr "중간 아쿠아마린 낚싯대"
+
+#. data/gear.json: rod_medium_sapphire.name
+msgid "Medium sapphire rod"
+msgstr "중간 사파이어 낚싯대"
+
+#. data/gear.json: rod_heavy_pearl.name
+msgid "Heavy pearl rod"
+msgstr "무거운 펄 낚싯대"
+
+#. data/gear.json: rod_heavy_amethyst.name
+msgid "Heavy amethyst rod"
+msgstr "무거운 애머시스트 낚싯대"
+
+#. data/gear.json: rod_heavy_aquamarine.name
+msgid "Heavy aquamarine rod"
+msgstr "무거운 아쿠아마린 낚싯대"
+
+#. data/gear.json: rod_heavy_sapphire.name
+msgid "Heavy sapphire rod"
+msgstr "무거운 사파이어 낚싯대"
+
+#. data/gear.json: reel_pearl.name
+msgid "Pearl reel"
+msgstr "펄 릴"
+
+#. data/gear.json: reel_amethyst.name
+msgid "Amethyst reel"
+msgstr "애머시스트 릴"
+
+#. data/gear.json: reel_aquamarine.name
+msgid "Aquamarine reel"
+msgstr "아쿠아마린 릴"
+
+#. data/gear.json: reel_sapphire.name
+msgid "Sapphire reel"
+msgstr "사파이어 릴"
+
+#. data/gear.json: tackle_quality_bobber.name
+msgid "Quality bobber"
+msgstr "품질 찌"
+
+#. data/gear.json: tackle_quality_bobber.about
+msgid "Better fish more often."
+msgstr "좋은 물고기가 더 자주 와요."
+
+#. data/gear.json: tackle_gilded_hook.name
+msgid "Gilded hook"
+msgstr "금도금 바늘"
+
+#. data/gear.json: tackle_gilded_hook.about
+msgid "Every catch is worth 20% more."
+msgstr "잡은 물고기마다 20% 더 쳐줘요."
+
+#. data/gear.json: tackle_curiosity_lure.name
+msgid "Curiosity lure"
+msgstr "호기심 루어"
+
+#. data/gear.json: tackle_curiosity_lure.about
+msgid "Rare fish bite more often."
+msgstr "희귀한 물고기가 더 자주 물어요."
 
 #. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Out you go. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ou’ya’go’"

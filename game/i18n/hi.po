@@ -170,6 +170,10 @@ msgid "No room to turn it here"
 msgstr "यहाँ घुमाने की जगह नहीं"
 
 #: scripts/backpack/backpack_view.gd
+msgid "Sinoi keeps his gear"
+msgstr "सिनोई अपना सामान रखता है"
+
+#: scripts/backpack/backpack_view.gd
 msgid "It doesn't fit there"
 msgstr "वहाँ नहीं समाता"
 
@@ -181,6 +185,28 @@ msgstr "हाथ में कुछ नहीं"
 #, c-format
 msgid "+%d more"
 msgstr "+%d और"
+
+#: scripts/backpack/gear.gd
+msgid "Lands light fish."
+msgstr "हल्की मछलियाँ पकड़ती है।"
+
+#: scripts/backpack/gear.gd
+msgid "Lands light and medium fish."
+msgstr "हल्की और मझोली मछलियाँ पकड़ती है।"
+
+#: scripts/backpack/gear.gd
+msgid "Lands any fish."
+msgstr "कोई भी मछली पकड़ती है।"
+
+#: scripts/backpack/gear.gd
+#, c-format
+msgid "Fights %d%% easier."
+msgstr "लड़ाई %d%% आसान।"
+
+#: scripts/backpack/gear.gd
+#, c-format
+msgid "A hooked fish starts %d%% closer to landed."
+msgstr "फँसी मछली पकड़ के %d%% करीब से शुरू होती है।"
 
 #: scripts/backpack/pack_overlay.gd
 #: scripts/backpack_test.gd
@@ -526,6 +552,11 @@ msgstr "शुरू करने के लिए बॉक्स छुएँ"
 #, c-format
 msgid "Starting in %d..."
 msgstr "%d में शुरू..."
+
+#: scripts/fight/fish_catalog.gd
+#, c-format
+msgid "Young %s"
+msgstr "युवा %s"
 
 #: scripts/fight/modes/beat_notes.gd
 #: scripts/fight/modes/tap_tempo.gd
@@ -908,6 +939,10 @@ msgid "%d section"
 msgid_plural "%d sections"
 msgstr[0] "%d हिस्सा"
 msgstr[1] "%d हिस्से"
+
+#: scripts/fish_test.gd
+msgid "Too heavy for this rod: on a trip the line would snap."
+msgstr "इस बंसी के लिए बहुत भारी: यात्रा पर डोरी टूट जाएगी।"
 
 #: scripts/fish_test.gd
 #, c-format
@@ -1353,6 +1388,19 @@ msgid "Sinoi now carries the %s."
 msgstr "सिनोई अब %s उठाए है।"
 
 #: scripts/market_screen.gd
+msgid "Rods, reels and tackle"
+msgstr "बंसी, रील और सामान"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Yours: %s. %s"
+msgstr "आपका: %s। %s"
+
+#: scripts/market_screen.gd
+msgid "No room in the backpack for it."
+msgstr "बैकपैक में इसकी जगह नहीं है।"
+
+#: scripts/market_screen.gd
 #, c-format
 msgid "Sold for %s."
 msgstr "%s में बिकी।"
@@ -1742,6 +1790,18 @@ msgid "%s ×%d: %s"
 msgstr "%s ×%d: %s"
 
 #: scripts/skills.gd
+msgid "Mostly young"
+msgstr "ज़्यादातर युवा"
+
+#: scripts/skills.gd
+msgid "Mostly adult"
+msgstr "ज़्यादातर वयस्क"
+
+#: scripts/skills.gd
+msgid "Mixed ages"
+msgstr "मिली-जुली उम्र"
+
+#: scripts/skills.gd
 msgid "day and night"
 msgstr "दिन और रात"
 
@@ -1881,6 +1941,31 @@ msgstr[1] "%d ऊर्जा बार बचे"
 #: scripts/trip_screen.gd
 msgid "Out of time! It got away"
 msgstr "समय ख़त्म! वह भाग गई"
+
+#: scripts/trip_screen.gd
+msgid "Too heavy! The line snapped"
+msgstr "बहुत भारी! डोरी टूट गई"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "A %s bit, too heavy for your rod."
+msgstr "एक %s फँसी, आपकी बंसी के लिए बहुत भारी।"
+
+#: scripts/trip_screen.gd
+msgid "It takes a heavy rod."
+msgstr "भारी बंसी चाहिए।"
+
+#: scripts/trip_screen.gd
+msgid "It takes a medium or heavy rod."
+msgstr "मझोली या भारी बंसी चाहिए।"
+
+#: scripts/trip_screen.gd
+msgid "Markets sell them."
+msgstr "बाज़ार में मिलती हैं।"
+
+#: scripts/trip_screen.gd
+msgid "Fish on"
+msgstr "मछली पकड़ते रहें"
 
 #: scripts/trip_screen.gd
 #, c-format
@@ -2154,6 +2239,40 @@ msgstr "वहाँ कोई सड़क या समुद्री रा�
 msgid "No fishing spot here yet"
 msgstr "यहाँ अभी मछली पकड़ने की जगह नहीं"
 
+#. data/fish.json: sabala.name
+msgid "Sabala"
+msgstr "साबाला"
+
+#. data/fish.json: sabala.region
+msgid "Sanbi Kingdom"
+msgstr "सनबी राज्य"
+
+#. data/fish.json: sabala.description
+msgid "A quick little striped fish that bites all day and tires fast."
+msgstr "एक फुर्तीली धारीदार छोटी मछली, जो दिनभर फँसती है और जल्दी थक जाती है।"
+
+#. data/fish.json: sabala.lore
+msgid "Schools flash past the Sanbi docks every morning: the first fish most Sanbi fishers ever land."
+msgstr "हर सुबह इनके झुंड सनबी के घाटों से गुज़रते हैं: सनबी के लगभग हर मछुआरे की पहली मछली।"
+
+#. data/fish.json: dock_sanbi.name
+msgid "Dock Sanbi"
+msgstr "घाट सनबी"
+
+#. data/fish.json: dock_sanbi.region
+#. data/fish.json: sanbi.region
+#. data/fish.json: hash_sanbi.region
+msgid "Sanbi Dockyard"
+msgstr "सनबी गोदी"
+
+#. data/fish.json: dock_sanbi.description
+msgid "A small Sanbi of the docks: the same big lips and eyes, half the fight."
+msgstr "घाटों की छोटी सनबी: वही बड़े होंठ और आँखें, आधी लड़ाई।"
+
+#. data/fish.json: dock_sanbi.lore
+msgid "Small enough to slip through the Dockyard's nets, and cheeky enough to steal the bait from them."
+msgstr "गोदी के जालों से निकल जाने लायक छोटी, और उनसे चारा चुराने लायक ढीठ।"
+
 #. data/fish.json: karkoi.name
 msgid "Karkoi"
 msgstr "कारकोई"
@@ -2211,11 +2330,6 @@ msgstr "वहाँ तैरती है जहाँ फ़ॉस्टव�
 #. data/places.json: Sanbi.name
 msgid "Sanbi"
 msgstr "सनबी"
-
-#. data/fish.json: sanbi.region
-#. data/fish.json: hash_sanbi.region
-msgid "Sanbi Dockyard"
-msgstr "सनबी गोदी"
 
 #. data/fish.json: sanbi.description
 msgid "Placeholder fight for the canon fish. Chase its wake, keep its beat, catch your breath shaking it loose, then hold it with two fingers."
@@ -2915,8 +3029,8 @@ msgid "Woven backpack"
 msgstr "बुना हुआ बैकपैक"
 
 #. data/backpack.json: bags.woven.about
-msgid "Holds 4 Sanbi."
-msgstr "इसमें 4 सनबी आती हैं।"
+msgid "Holds 4 Sanbi next to the rod."
+msgstr "बंसी के साथ 4 सनबी आती हैं।"
 
 #. data/backpack.json: bags.canvas.name
 msgid "Canvas backpack"
@@ -2949,6 +3063,106 @@ msgstr "यात्री का बैकपैक"
 #. data/backpack.json: bags.voyager.about
 msgid "Holds 13 Sanbi, the most a fisher can carry."
 msgstr "इसमें 13 सनबी आती हैं, एक मछुआरा इससे ज़्यादा नहीं उठा सकता।"
+
+#. data/gear.json: weights.light.name
+msgid "Light"
+msgstr "हल्की"
+
+#. data/gear.json: weights.medium.name
+msgid "Medium"
+msgstr "मझोली"
+
+#. data/gear.json: weights.heavy.name
+msgid "Heavy"
+msgstr "भारी"
+
+#. data/gear.json: rod_light_pearl.name
+msgid "Light pearl rod"
+msgstr "हल्की पर्ल बंसी"
+
+#. data/gear.json: rod_light_amethyst.name
+msgid "Light amethyst rod"
+msgstr "हल्की एमेथिस्ट बंसी"
+
+#. data/gear.json: rod_light_aquamarine.name
+msgid "Light aquamarine rod"
+msgstr "हल्की एक्वामरीन बंसी"
+
+#. data/gear.json: rod_light_sapphire.name
+msgid "Light sapphire rod"
+msgstr "हल्की सफ़ायर बंसी"
+
+#. data/gear.json: rod_medium_pearl.name
+msgid "Medium pearl rod"
+msgstr "मझोली पर्ल बंसी"
+
+#. data/gear.json: rod_medium_amethyst.name
+msgid "Medium amethyst rod"
+msgstr "मझोली एमेथिस्ट बंसी"
+
+#. data/gear.json: rod_medium_aquamarine.name
+msgid "Medium aquamarine rod"
+msgstr "मझोली एक्वामरीन बंसी"
+
+#. data/gear.json: rod_medium_sapphire.name
+msgid "Medium sapphire rod"
+msgstr "मझोली सफ़ायर बंसी"
+
+#. data/gear.json: rod_heavy_pearl.name
+msgid "Heavy pearl rod"
+msgstr "भारी पर्ल बंसी"
+
+#. data/gear.json: rod_heavy_amethyst.name
+msgid "Heavy amethyst rod"
+msgstr "भारी एमेथिस्ट बंसी"
+
+#. data/gear.json: rod_heavy_aquamarine.name
+msgid "Heavy aquamarine rod"
+msgstr "भारी एक्वामरीन बंसी"
+
+#. data/gear.json: rod_heavy_sapphire.name
+msgid "Heavy sapphire rod"
+msgstr "भारी सफ़ायर बंसी"
+
+#. data/gear.json: reel_pearl.name
+msgid "Pearl reel"
+msgstr "पर्ल रील"
+
+#. data/gear.json: reel_amethyst.name
+msgid "Amethyst reel"
+msgstr "एमेथिस्ट रील"
+
+#. data/gear.json: reel_aquamarine.name
+msgid "Aquamarine reel"
+msgstr "एक्वामरीन रील"
+
+#. data/gear.json: reel_sapphire.name
+msgid "Sapphire reel"
+msgstr "सफ़ायर रील"
+
+#. data/gear.json: tackle_quality_bobber.name
+msgid "Quality bobber"
+msgstr "क्वालिटी बॉबर"
+
+#. data/gear.json: tackle_quality_bobber.about
+msgid "Better fish more often."
+msgstr "अच्छी मछलियाँ ज़्यादा बार।"
+
+#. data/gear.json: tackle_gilded_hook.name
+msgid "Gilded hook"
+msgstr "सुनहरा काँटा"
+
+#. data/gear.json: tackle_gilded_hook.about
+msgid "Every catch is worth 20% more."
+msgstr "हर पकड़ की कीमत 20% ज़्यादा।"
+
+#. data/gear.json: tackle_curiosity_lure.name
+msgid "Curiosity lure"
+msgstr "जिज्ञासा चारा"
+
+#. data/gear.json: tackle_curiosity_lure.about
+msgid "Rare fish bite more often."
+msgstr "दुर्लभ मछलियाँ ज़्यादा बार फँसती हैं।"
 
 #. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Out you go. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ou’ya’go’"
