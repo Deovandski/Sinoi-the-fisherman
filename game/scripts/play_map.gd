@@ -272,7 +272,8 @@ func _build_popup() -> void:
 		_build_here(place)
 	else:
 		_build_away(place)
-	if Market.wants_hash(_selected):
+	# At Sinoi's place the market's icon carries this (issue #186).
+	if Market.wants_hash(_selected) and _selected != _map.here:
 		_box.add_child(_small(tr("Its market buys Hash fish, and pays extra.")))
 	_build_sense()
 	_popup.visible = true
@@ -299,22 +300,7 @@ func _build_here(place: Dictionary) -> void:
 		roundie.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/roundie.tscn"))
 		_box.add_child(roundie)
 	_build_loan()
-	# The market is always there where there is one, fish or not (issue #123).
-	var fish_in_bag := (SaveManager.data.play.get("backpack", {}).get("pieces", []) as Array).size()
-	if Market.has_market(_selected):
-		var market := Button.new()
-		market.text = tr_n("Market: sell %d fish", "Market: sell %d fish", fish_in_bag) % fish_in_bag if fish_in_bag > 0 else tr("Market")
-		market.add_theme_font_size_override("font_size", 8)
-		market.pressed.connect(func():
-			Market.after_trip = false
-			get_tree().change_scene_to_file("res://scenes/market.tscn"))
-		_box.add_child(market)
-	# Sleep (issue #126): free at home in Sanbi, an inn anywhere else.
-	var bed := Button.new()
-	bed.text = tr("Sleep at home (free)") if Inn.at_home(SaveManager.data) else tr("Inn: sleep here")
-	bed.add_theme_font_size_override("font_size", 8)
-	bed.pressed.connect(func(): InnScreen.go_to_bed(self))
-	_box.add_child(bed)
+	_build_places()
 	var buff := Inn.buff_name(SaveManager.data)
 	if buff != "":
 		_box.add_child(_small(tr("%s: %s, until he sleeps again.") % [tr(buff), Inn.describe_buff(Inn.buff(SaveManager.data))] if Inn.describe_buff(Inn.buff(SaveManager.data)) != "" else tr("%s, until he sleeps again.") % tr(buff)))
@@ -324,7 +310,9 @@ func _build_here(place: Dictionary) -> void:
 		_box.add_child(_small(tr("Water: %s") % tr(str(place.get("water", "")))))
 		return
 	_kind = clampi(_kind, 0, fishing.size() - 1)
-	_box.add_child(_small(tr("Energy %d/%d. Go fishing nearby:") % [int(SaveManager.data.play.get("energy", 0)), Skills.max_energy(SaveManager.data)]))
+	# A clear line between the places and the fishing (issue #186); the
+	# energy is in the top bar now.
+	_box.add_child(_divider(tr("Go fishing nearby")))
 	var kinds: Array[Control] = []
 	var group := ButtonGroup.new()
 	for i in fishing.size():
@@ -378,23 +366,79 @@ func _build_loan() -> void:
 		var left := Loans.days_left(SaveManager.data, region)
 		_box.add_child(Money.text(tr("Owe this region's shark %s"), [shark], 7, Color("e43b44")))
 		_box.add_child(_small(tr_n("Due in %d day.", "Due in %d days.", left) % left if left >= 0 else tr_n("%d day late.", "%d days late.", -left) % -left))
-	if _selected == _map.here and Loans.has_embassy(_selected):
-		var b := Button.new()
-		b.text = tr("Forway embassy: loans, bounties")
-		b.add_theme_font_size_override("font_size", 8)
-		b.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/embassy.tscn"))
+
+
+## The places at Sinoi's spot as a row of icons (issue #186: the player
+## learns the symbols; each screen says its name): the market (with a notice
+## when it buys Hash fish), the inn or his home, the Forway embassy and the
+## loan shark. Pressing one opens its screen.
+func _build_places() -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 3)
+	if Market.has_market(_selected):
+		var market := _place_button("market", tr("Market"), func():
+			Market.after_trip = false
+			get_tree().change_scene_to_file("res://scenes/market.tscn"))
+		if Market.wants_hash(_selected):
+			var notice := TextureRect.new()
+			notice.texture = HudIcons.icon("notice")
+			notice.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+			notice.offset_left = -7
+			notice.offset_top = 1
+			notice.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			market.add_child(notice)
+			market.tooltip_text = tr("Market: buys Hash fish, and pays extra")
+		row.add_child(market)
+	# Sleep (issue #126): free at home in Sanbi, an inn anywhere else.
+	var home := Inn.at_home(SaveManager.data)
+	row.add_child(_place_button("home" if home else "inn", tr("Sleep at home (free)") if home else tr("Inn"), func(): InnScreen.go_to_bed(self)))
+	if Loans.has_embassy(_selected):
+		var embassy := _place_button("embassy", tr("Forway embassy"), func(): get_tree().change_scene_to_file("res://scenes/embassy.tscn"))
 		# Forrday, the rest day: embassies are closed to the public (issue #144).
 		if VrakiDate.is_rest_day(int(SaveManager.data.play.get("day", 1))):
-			b.text = tr("Forway embassy: closed on Forrday")
-			b.disabled = true
-		_box.add_child(b)
+			embassy.disabled = true
+			embassy.tooltip_text = tr("Forway embassy: closed on Forrday")
+			embassy.modulate = Color(1, 1, 1, 0.45)
+		row.add_child(embassy)
 	# The loan shark (issue #85): one in every region with a market.
-	if _selected == _map.here and Loans.has_shark(_selected):
-		var s := Button.new()
-		s.text = tr("Loan shark: loans, Nari Gel")
-		s.add_theme_font_size_override("font_size", 8)
-		s.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/shark.tscn"))
-		_box.add_child(s)
+	if Loans.has_shark(_selected):
+		row.add_child(_place_button("shark", tr("Loan shark"), func(): get_tree().change_scene_to_file("res://scenes/shark.tscn")))
+	_box.add_child(row)
+
+
+func _place_button(icon_name: String, name: String, action: Callable) -> Button:
+	var b := Button.new()
+	b.icon = HudIcons.icon(icon_name)
+	b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	b.custom_minimum_size = Vector2(24, 20)
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.focus_mode = Control.FOCUS_NONE
+	b.tooltip_text = name
+	b.set_meta("place", icon_name)
+	b.pressed.connect(action)
+	return b
+
+
+## A gold line with a heading in it, between parts of the pop-up.
+func _divider(text: String) -> Control:
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 1)
+	var line := ColorRect.new()
+	line.color = Color("ffd166")
+	line.custom_minimum_size = Vector2(0, 1)
+	box.add_child(_gap(3))
+	box.add_child(line)
+	var label := UiParts.small_label(Color("ffd166"))
+	label.text = text
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	box.add_child(label)
+	return box
+
+
+func _gap(h: float) -> Control:
+	var c := Control.new()
+	c.custom_minimum_size = Vector2(0, h)
+	return c
 
 
 ## Another place: the way there, its fare, and what's there.
@@ -500,6 +544,19 @@ func _refresh_status() -> void:
 	if _date != null:
 		_date.text = VrakiDate.short(int(play.get("day", 1)))
 	_status.add_child(Money.text("%s", [int(SaveManager.data.get("pearls", 0))], 7, Color("d7e6ec")))
+	# Energy, from the pop-up's fishing line (issue #186).
+	var energy := HBoxContainer.new()
+	energy.add_theme_constant_override("separation", 1)
+	var bolt := TextureRect.new()
+	bolt.texture = HudIcons.icon("energy")
+	bolt.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	energy.add_child(bolt)
+	var amount := UiParts.small_label(Color("d7e6ec"))
+	amount.text = "%d/%d" % [int(play.get("energy", 0)), Skills.max_energy(SaveManager.data)]
+	energy.add_child(amount)
+	energy.tooltip_text = tr("Energy")
+	energy.mouse_filter = Control.MOUSE_FILTER_PASS
+	_status.add_child(energy)
 	# Today's weather where Sinoi is (issue #145), at the bottom (issue #186).
 	if _weather != null:
 		var kind := Weather.at(int(play.get("day", 1)), str(SaveManager.data.get("location", "")))

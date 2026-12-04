@@ -29,6 +29,14 @@ const COLOURS := {
 	"W": Color("eef6fa"),   # white
 	"S": Color("c0cbdc"),   # silver
 	"D": Color("3a4466"),   # dark blue-grey
+	"G": Color("c0cbdc"),   # stone
+	"g": Color("8b9bb4"),   # stone, shade
+	"F": Color("0099db"),   # flag
+	"P": Color("5a6988"),   # pole, fin
+	"w": Color("2ce8f5"),   # water
+	"r": Color("e43b44"),   # awning red
+	"R": Color("be4a2f"),   # roof
+	"Z": Color("181425"),   # outline / door
 }
 
 const ROWS := {
@@ -111,6 +119,105 @@ const ROWS := {
 	],
 }
 
+## The places' buttons in the map's pop-up (issue #186): icons instead of
+## names, 13 x 13. "energy" sits by the money in the top bar (9 x 9).
+const PLACES := {
+	"embassy": [
+		"......PFFF...",
+		"......PFF....",
+		"......P......",
+		"....GGGGG....",
+		"..GGGGGGGGG..",
+		".GGGGGGGGGGG.",
+		".ggggggggggg.",
+		"..G.G.G.G.G..",
+		"..G.G.G.G.G..",
+		"..G.G.G.G.G..",
+		"..G.G.G.G.G..",
+		".ggggggggggg.",
+		"GGGGGGGGGGGGG",
+	],
+	"shark": [
+		"..........YY.",
+		".....P...YOOY",
+		"....PP...YOOY",
+		"...PPP....YY.",
+		"...PPPP......",
+		"..PPPPP......",
+		"..PPPPPP.....",
+		".PPPPPPPP....",
+		".PPPPPPPPP...",
+		"wwwwwwwwwwwww",
+		"NwNNNwNNNwNNN",
+		"NNNNNNNNNNNNN",
+		".............",
+	],
+	"market": [
+		"rWrWrWrWrWrWr",
+		"rWrWrWrWrWrWr",
+		".rWrWrWrWrWr.",
+		".B.........B.",
+		".B.........B.",
+		".B.SS..SS..B.",
+		".BSSSSSSSS.B.",
+		".BBBBBBBBBBB.",
+		".BbbbbbbbbbB.",
+		".BbbbbbbbbbB.",
+		".BbbbbbbbbbB.",
+		".BBBBBBBBBBB.",
+		".............",
+	],
+	"inn": [
+		"........YY...",
+		".......Y.....",
+		".......Y.....",
+		"........YY...",
+		".............",
+		"B............",
+		"B.WW.........",
+		"BWWWWNNNNNNN.",
+		"BNNNNNNNNNNNB",
+		"BBBBBBBBBBBBB",
+		"B...........B",
+		"B...........B",
+		".............",
+	],
+	"home": [
+		"......R......",
+		".....RRR.....",
+		"....RRRRR....",
+		"...RRRRRRR...",
+		"..RRRRRRRRR..",
+		".RRRRRRRRRRR.",
+		"..bbbbbbbbb..",
+		"..bYYbbbbbb..",
+		"..bYYbbZZbb..",
+		"..bbbbbZZbb..",
+		"..bbbbbZZbb..",
+		"..bbbbbZZbb..",
+		".............",
+	],
+	"energy": [
+		"....YY...",
+		"...YY....",
+		"..YY.....",
+		".YYYYY...",
+		"...YY....",
+		"..YY.....",
+		".YY......",
+		"YY.......",
+		".........",
+	],
+	# The notice on the market's button when it buys Hash fish.
+	"notice": [
+		".OOO.",
+		"OOZOO",
+		"OOZOO",
+		"OOOOO",
+		".OZO.",
+	],
+}
+
 static var _cache := {}
 
 
@@ -126,8 +233,9 @@ static func level(has_points: bool, style := STYLE) -> Texture2D:
 static func icon(name: String) -> Texture2D:
 	if _cache.has(name):
 		return _cache[name]
-	var rows: Array = ROWS.get(name, [])
-	var img := Image.create(9, 9, false, Image.FORMAT_RGBA8)
+	var rows: Array = ROWS.get(name, PLACES.get(name, []))
+	var w: int = (rows[0] as String).length() if not rows.is_empty() else 9
+	var img := Image.create(w, maxi(rows.size(), 1), false, Image.FORMAT_RGBA8)
 	for y in rows.size():
 		var row: String = rows[y]
 		for x in row.length():
