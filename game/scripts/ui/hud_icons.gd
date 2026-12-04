@@ -40,6 +40,9 @@ const COLOURS := {
 	"o": Color("f77622"),   # orange arch
 	"e": Color("63c74d"),   # green arch
 	"p": Color("f6757a"),   # iridescent pink
+	"c": Color("4b4c3f"),   # Cruro scales
+	"C": Color("dcd7c3"),   # Cruro belly, teeth
+	"y": Color("e8c04a"),   # Cruro eye
 }
 
 const ROWS := {
@@ -142,6 +145,23 @@ const PLACES := {
 		"ggggggggggggg",
 		"g.g.g.g.g.g.g",
 		"ggggggggggggg",
+	],
+	# Barter with a Cruro (issue #206): his head, crest and teeth, over a
+	# two-way arrow: something for something.
+	"barter": [
+		".......e.e.e.",
+		"......eeeeee.",
+		".....cccccc..",
+		".....ccycccc.",
+		"ccccccccccccc",
+		"cCcCcCcccccc.",
+		"CCCCCCCccccc.",
+		".......cccc..",
+		".......cccc..",
+		".............",
+		"..W.......W..",
+		".WWWWWWWWWWW.",
+		"..W.......W..",
 	],
 	"shark": [
 		"..........YY.",

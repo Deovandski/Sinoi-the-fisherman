@@ -48,9 +48,67 @@ func _init() -> void:
 	_check(bag.pieces.size() == 1 and bag.pieces[0].item == "karkoi", "the sold fish leaves the backpack; the rest stay")
 	_check(int(save.catches[0].pearls) == expect and int(save.journal.magatum.pearls_total) == expect, "the catch log and journal get the pearls")
 
+	_test_barter()
+
 	if _failures == 0:
 		print("All market tests passed.")
 	quit(1 if _failures > 0 else 0)
+
+
+## Cruro barter (issue #206).
+func _test_barter() -> void:
+	_check(not Market.has_market("Cruro") and Barter.at("Cruro") and not Barter.at("Sanbi"), "Cruro has no market; a Cruro barters there")
+	var save: Dictionary = SaveManagerScript.new().default_data()
+	save.play = Trip.new_play()
+	save["location"] = "Cruro"
+	save.play.day = 5
+	var offers := Barter.offers(save, "Cruro")
+	_check(offers.size() == 3, "three offers a day")
+	_check(JSON.stringify(offers) == JSON.stringify(Barter.offers(save, "Cruro")), "the same offers all day")
+	save.play.day = 6
+	_check(JSON.stringify(offers) != JSON.stringify(Barter.offers(save, "Cruro")), "new offers the next day")
+	save.play.day = 5
+	_check(Barter.offers(save, "Sanbi").is_empty(), "no offers where no Cruro barters")
+	var kinds := {}
+	for d in range(1, 60):
+		save.play.day = d
+		for o in Barter.offers(save, "Cruro"):
+			kinds[str(o.kind)] = true
+			_check(not FishCatalog.entry(str(o.want)).has("hash_of") and int(o.count) >= 1, "he asks for plain fish")
+			if str(o.kind) == "fish":
+				_check(str(o.give) != str(o.want) and not FishCatalog.entry(str(o.give)).is_empty(), "he gives a different fish")
+			else:
+				_check(not Roundies.trinket(str(o.give)).is_empty(), "he gives a known trinket or treasure")
+	_check(kinds.has("fish") and kinds.has("trinket") and kinds.has("treasure"), "fish, trinkets and treasures all come up")
+	# A trade: pay with the fish he wants (a Hash one counts half).
+	save.play.day = 5
+	var offer: Dictionary = Barter.offers(save, "Cruro")[0]
+	var bag := Backpack.new(Vector2i(9, 9))
+	_check(not Barter.can_take(bag, offer), "can't trade without his fish")
+	var want := str(offer.want)
+	var hash_id := ""
+	for f in FishCatalog.entries():
+		if str(f.get("hash_of", "")) == want:
+			hash_id = str(f.id)
+	for i in int(offer.count) * 2:
+		bag.add_to_hand(hash_id, 0, {"fish": hash_id, "value": 30})
+	_check(is_equal_approx(Barter.have(bag, offer), float(offer.count)), "two Hash fish count as one")
+	bag.add_to_hand(want, 0, {"fish": want, "value": 3})
+	var before := bag.pieces.size()
+	var got := Barter.take(save, bag, offer)
+	_check(bool(got.ok), "the trade goes through")
+	_check(bool(Barter.offers(save, "Cruro")[0].done), "and it's done for today")
+	_check(not Barter.can_take(bag, offer) or bool(Barter.offers(save, "Cruro")[0].done), "an offer is taken once a day")
+	if str(offer.kind) == "fish":
+		var fresh: Dictionary = bag.pieces[-1]
+		_check(str(fresh.item) == str(offer.give) and bool(fresh.data.traded) and int(fresh.data.value) > 0, "his fish goes to the backpack's hand")
+	else:
+		_check(int(save.play.trinkets.get(str(offer.give), 0)) == 1, "the trinket or treasure is kept")
+	_check(int(got.gave.size()) >= 1 and str(got.gave[0]) == want, "the plain fish goes first")
+	# Treasures sell at markets like trinkets.
+	save.play.trinkets = {"bone_hook": 1}
+	var pearls := int(save.pearls)
+	_check(Roundies.sell(save, "bone_hook") == int(Barter.treasure("bone_hook").pearls) and int(save.pearls) == pearls + int(Barter.treasure("bone_hook").pearls), "a market buys a treasure")
 
 
 func _check(condition: bool, label: String) -> void:

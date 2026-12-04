@@ -47,6 +47,10 @@ P = {
     "grey_lt": "c0cbdc", "grey": "8b9bb4", "grey_dk": "5a6988", "navy": "3a4466",
     "navy_dk": "262b44", "ink": "181425", "pink_hot": "ff0044", "purple": "68386c",
     "pink": "b55088", "pink_lt": "f6757a", "skin_lt": "e8b796", "skin": "c28569",
+    # A Cruro (issue #206; the series' Illustrations/Races/Cruros.png): dark
+    # olive scales, a cream belly, a green crest, yellow eyes.
+    "cruro": "4b4c3f", "cruro_dk": "33342b", "cruro_lt": "dcd7c3", "crest": "3ea65a",
+    "crest_dk": "2a7a40", "cruro_eye": "e8c04a",
 }
 RGB = {k: tuple(int(v[i:i + 2], 16) for i in (0, 2, 4)) + (255,) for k, v in P.items()}
 CLEAR = (0, 0, 0, 0)
@@ -619,6 +623,89 @@ def build_reactions():
     extra = {"anchor": {"x": FEET[0], "y": FEET[1], "about": "Sinoi's feet: the same point as sinoi.png"}}
     write_sheet(os.path.join(OUT, "characters", "sinoi_react.png"), tags, None, extra)
     return tags
+
+
+# --- A Cruro at Cruro, bartering (issue #206) ----------------------------------------
+# After the series' Illustrations/Races/Cruros.png: an alligator-like humanoid,
+# dark olive scales with a cream belly and throat, a spiky green crest, yellow
+# eyes, a long tail. Cruros can't speak, only grunt; the smart ones write, so he
+# keeps his offers in a journal on a driftwood counter. A 64 x 64 frame, his
+# head turned to the left as in the reference. Tags: write (his idle: tail
+# swaying, scribbling, a blink), grunt (jaw open; the game draws the word),
+# nod (a trade done).
+
+def draw_cruro(nod=0, jaw=0, pen=0, blink=False, tail=0):
+    img = new(64, 64)
+    hy = nod                                       # the head bobs down on a nod
+    # The tail, curling out behind him on the right.
+    for k in range(16):
+        x = 40 + k
+        y = 44 - round(k * 0.5) + (tail if k > 10 else 0)
+        rect(img, x, y, x, y + max(1, 5 - k // 3), "cruro")
+        put(img, x, y + max(1, 5 - k // 3), "cruro_dk")
+    # Body: dark sides, the cream belly down the middle, a scaly hatch.
+    rect(img, 24, 30, 40, 52, "cruro")
+    rect(img, 27, 29, 37, 52, "cruro_lt")
+    for y in range(32, 50, 3):
+        put(img, 25, y, "cruro_dk")
+        put(img, 39, y + 1, "cruro_dk")
+    line(img, 28, 36, 36, 36, "grey_lt")           # a hint of muscle
+    line(img, 28, 41, 36, 41, "grey_lt")
+    # Neck and throat.
+    rect(img, 28, 22 + hy, 37, 30, "cruro")
+    rect(img, 30, 23 + hy, 35, 30, "cruro_lt")
+    # Head, turned left: the skull, then the long snout.
+    rect(img, 27, 11 + hy, 39, 23 + hy, "cruro")
+    rect(img, 14, 17 + hy, 28, 21 + hy, "cruro")    # upper snout
+    put(img, 15, 17 + hy, "cruro_dk")               # nostril
+    line(img, 27, 12 + hy, 36, 12 + hy, "cruro_dk") # brow ridge
+    # The lower jaw: shut, or dropped open for a grunt.
+    jy = 22 + hy + jaw
+    rect(img, 15, jy, 28, jy + 1, "cruro_lt")
+    if jaw:
+        rect(img, 16, 22 + hy, 27, jy - 1, "plum_dk")
+    for x in range(17, 28, 3):                       # teeth
+        put(img, x, 21 + hy, "white")
+    # The eye: yellow with a slit, or shut.
+    if blink:
+        line(img, 29, 15 + hy, 32, 15 + hy, "cruro_dk")
+    else:
+        rect(img, 29, 14 + hy, 32, 16 + hy, "cruro_eye")
+        line(img, 31, 14 + hy, 31, 16 + hy, "ink")
+    # The crest: green spikes swept back.
+    for k, (x, h) in enumerate([(30, 6), (33, 9), (36, 8), (39, 7), (42, 5)]):
+        top = 10 + hy - h
+        for j in range(h):
+            w = max(1, (j * 3) // h + 1)
+            rect(img, x + j // 2 - w // 2, top + j, x + j // 2 + w // 2, top + j, "crest" if k % 2 else "crest_dk")
+    rect(img, 29, 9 + hy, 41, 11 + hy, "crest")
+    # Arms down to the counter; the right one writes.
+    for d in (0, 1, 2):
+        line(img, 22 + d, 30, 17 + d, 47, "cruro_dk" if d == 0 else "cruro")
+        line(img, 42 - d, 30, 45 - d + pen, 46, "cruro_dk" if d == 0 else "cruro")
+    rect(img, 16, 47, 20, 49, "cruro_lt")             # left hand, on the journal
+    rect(img, 42 + pen, 47, 46 + pen, 49, "cruro_lt")   # right hand
+    line(img, 45 + pen, 44, 43 + pen, 49, "wood_dk")    # the pen, a reed
+    # The counter: a driftwood log, and his open journal on it.
+    rect(img, 4, 50, 59, 63, "wood")
+    for y in (53, 57, 61):
+        line(img, 5, y, 58, y, "wood_dk")
+    rect(img, 18, 46, 44, 51, "sand")
+    line(img, 31, 46, 31, 51, "tan")
+    for k in range(3):                                 # his scrawl so far
+        line(img, 20, 47 + k * 2, 20 + 3 + ((k + pen) % 3) * 2, 47 + k * 2, "grey_dk")
+        line(img, 33, 47 + k * 2, 35 + (k * 2 + pen) % 6, 47 + k * 2, "grey_dk")
+    outline(img, "ink")
+    return img
+
+
+def build_cruro():
+    write = [draw_cruro(pen=p, tail=t, blink=b) for p, t, b in [(0, 0, False), (1, 0, False), (2, 1, False), (1, 1, False), (0, 0, True), (2, 0, False)]]
+    grunt = [draw_cruro(jaw=j) for j in (1, 3, 2, 0)]
+    nod = [draw_cruro(nod=n) for n in (0, 2, 3, 1)]
+    write_sheet(os.path.join(OUT, "characters", "cruro.png"),
+                [("write", write, [220, 220, 220, 220, 140, 220]), ("grunt", grunt, [90, 180, 120, 160]), ("nod", nod, [140, 140, 160, 160])])
+    return [("write", write), ("grunt", grunt), ("nod", nod)]
 
 # --- The Forway guard at the embassy desk ---------------------------------------------------
 # Issue #118: a Forway guard (the series' Forway Guards.png in
@@ -2319,6 +2406,7 @@ def main():
     build_forway_guard()
     build_roundie()
     build_reactions()
+    build_cruro()
     build_bobber()
     fish = build_fish()
     boats = build_boats()

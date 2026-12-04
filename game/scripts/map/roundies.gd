@@ -76,8 +76,14 @@ static func trinkets() -> Array:
 	return config().get("trinkets", [])
 
 
+## Everything kept in play.trinkets: the Roundies' trinkets and the Cruros'
+## treasures (issue #206). Markets buy them all.
+static func keepsakes() -> Array:
+	return trinkets() + Barter.treasures()
+
+
 static func trinket(id: String) -> Dictionary:
-	for t in trinkets():
+	for t in keepsakes():
 		if str(t.id) == id:
 			return t
 	return {}

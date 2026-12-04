@@ -31,6 +31,7 @@ func _ready() -> void:
 		["sinoi", "play_map", "screen"],
 		["calendar", "play_map", "screen"],
 		["roundie", "play_map", "screen"],
+		["barter", "play_map", "screen"],
 		["intro", "play_map", "screen"],
 		["main", "main", "leave"],
 		["game_over", "game_over", "none"],

@@ -18,12 +18,12 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 - **Heading from alpha into beta:** prepare to **lock the save format for 1.0**: review every key, remove placeholders and write the final version of this page.
 - **From 1.0 on:** the format is locked; changes must be additive and always migrate (`_migrate()` comes back then, with tests from the 1.0 format on).
 
-## Version 26 (current)
+## Version 27 (current)
 
 ```json
 {
   "format": "sinoi-save",
-  "version": 26,
+  "version": 27,
   "game_version": "0.2",
   "created_at": "2026-11-08T13:00:00",
   "updated_at": "2026-11-08T13:05:12",
@@ -40,6 +40,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
     "trinkets": { "winga_feather": 2, "cocona_shell": 1 },
     "roundie": { "day": 9, "place": "Sanbi", "given": 1 },
     "news_seen": ["festival|328|20"],
+    "barter_done": ["9|Cruro|1"],
     "progress": { "xp": 3, "level": 2, "points": 1, "skills": { "energy": 0, "barter": 0, "sense": 0 } },
     "bag": "canvas",
     "backpack": {
@@ -100,7 +101,8 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | `play.trip` | object | The trip in progress (`{}` when none): `place`, `kind` (shore, lake, river, ocean), `spot` (the background, from `spots.json`) and `night`. |
 | `play.loans` | object | `forway`: the Forway loan (`{}` when none): `owed` (pearls, grows by the daily rate each night) and `since_day` (and `ransom`: true when it was lent to pay the sharks while they held Itanema, issue #152). `sharks`: loan shark loans by market region (`sanbi_coast`, `islands`, `north_lakes`, `west`), each `owed` (grows each night), `due_day` (the final deadline) and `late` (nights late Sinoi wasn't hidden). `hidden_until`: the last day a Nari Gel hides him (0: never). `evasion`: Nari Gels used since the sharks were last paid off. `itanema_taken`: the day the loan sharks took Itanema (0: she's home); Sinoi has `ransom.days` (10) days from it to pay every shark loan, and paying them all brings her home (issue #152). Issue #85. `bounties_done`: the bounty keys already handed in (`day|place|n`). Issue #84, `data/loans.json`. |
 | `play.buff` | string | The inn whose buff Sinoi has (`amethyst`, `aquamarine`, `sapphire`; `data/inns.json`), or `""`. It lasts until he sleeps again (the next bed sets it, or clears it). Issues #126, #132. |
-| `play.trinkets` | object | Trinkets the White Roundies gave Sinoi, by id (`data/roundies.json`): how many he has. Markets buy them. Issue #161. |
+| `play.trinkets` | object | Trinkets the White Roundies gave Sinoi, by id (`data/roundies.json`), and treasures from Cruro trades (`treasures` in `data/barter.json`, issue #206): how many he has. Markets buy them. Issue #161. |
+| `play.barter_done` | array | The Cruro trades already taken: `day\|place\|n` (each offer once a day). Issue #206. |
 | `play.roundie` | object | Today's White Roundie visit: `day`, `place` and `given` (fish it has eaten today; it takes `gifts_per_visit`). A new day or place starts it again. Issue #161. |
 | `play.news_seen` | array | Heads-ups already shown, so each shows once: `festival|<first day>|<days before>` for the White Roundie festival (20 and 10 days before). Issue #164. |
 | `achievements` | object | Achievements (issue #136, `data/achievements.json`): `stats` (counts such as `fish_caught`, `night_caught`, `hash_caught`, `fish_sold`, `bounties`, `circles`, `forway_repaid`, `shark_repaid`, `sapphire_inn`, `slept_outside`; highest values `pearls_held`, `level`, `day`; and the lists `species` and `places`) and `unlocked` (achievement id: the date it was unlocked). A game over keeps it. |
@@ -157,10 +159,11 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | 24 | `play` gains `trinkets` and `roundie`: the White Roundies' winter visits (issue #161). |
 | 25 | `play` gains `news_seen`: the festival heads-ups already shown (issue #164). |
 | 26 | `play` gains `bag`: the backpack Sinoi has (issue #192). The play backpack's size now comes from it (the first is 6 x 4), so an older save's 9 x 9 backpack loads at 6 x 4 and fish that don't fit wait in the hand. |
+| 27 | `play` gains `barter_done`: the Cruro trades taken (issue #206). `play.trinkets` also holds the Cruros' treasures. |
 
 ## Import rules
 
-- Must parse as a JSON object, under 32 MB (imports only, issue #134: the game's own local save has no size limit, so a long game is never thrown away; 32 MB is about 200,000 catches), with `format` = `sinoi-save` and a `version` from 1 to the current version (26).
+- Must parse as a JSON object, under 32 MB (imports only, issue #134: the game's own local save has no size limit, so a long game is never thrown away; 32 MB is about 200,000 catches), with `format` = `sinoi-save` and a `version` from 1 to the current version (27).
 - Missing keys are filled with defaults. Values of the wrong type fall back to the default. Unknown keys are kept, so newer fields survive a round trip through an older build of the same version.
 - A rejected import leaves the current save untouched.
 - A local save the game can't read (damaged, or from a newer version) is copied to `user://save.unreadable.json` before a fresh game starts, so the fresh game's first save doesn't destroy it.
