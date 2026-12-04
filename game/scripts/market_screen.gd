@@ -161,7 +161,7 @@ func _build_rows() -> void:
 		var head := UiParts.small_label(Color("f3e3b3"))
 		head.text = tr("Trinkets")
 		_list.add_child(head)
-		for t in Roundies.trinkets():
+		for t in Roundies.keepsakes():
 			var n := int(mine.get(str(t.id), 0))
 			if n <= 0:
 				continue

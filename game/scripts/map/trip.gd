@@ -48,7 +48,7 @@ static func night_pearls() -> float:
 
 ## A new game's play section.
 static func new_play() -> Dictionary:
-	return {"intro_seen": false, "day": 1, "energy": max_energy(), "trip": {}, "backpack": {}, "bag": "", "loans": Loans.new_loans(), "game_over": false, "progress": Skills.new_progress(), "buff": "", "trinkets": {}, "roundie": {}, "news_seen": []}
+	return {"intro_seen": false, "day": 1, "energy": max_energy(), "trip": {}, "backpack": {}, "bag": "", "loans": Loans.new_loans(), "game_over": false, "progress": Skills.new_progress(), "buff": "", "trinkets": {}, "roundie": {}, "news_seen": [], "barter_done": []}
 
 
 ## Starting again from zero after the game is over: the purse, the day, the

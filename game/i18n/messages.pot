@@ -192,6 +192,7 @@ msgid "Throw back"
 msgstr ""
 
 #: scripts/backpack/pack_overlay.gd
+#: scripts/barter_screen.gd
 #: scripts/ui/settings_panel.gd
 msgid "Done"
 msgstr ""
@@ -246,6 +247,64 @@ msgid_plural "%d pearls"
 msgstr[0] ""
 msgstr[1] ""
 
+#: scripts/barter_screen.gd
+#: scripts/calendar_screen.gd
+#: scripts/embassy_screen.gd
+#: scripts/inn_screen.gd
+#: scripts/market_screen.gd
+#: scripts/roundie_screen.gd
+#: scripts/shark_screen.gd
+#: scripts/sinoi_screen.gd
+#: scripts/trip_screen.gd
+msgid "< Map"
+msgstr ""
+
+#: scripts/barter_screen.gd
+#: scripts/play_map.gd
+msgid "Barter with a Cruro"
+msgstr ""
+
+#: scripts/barter_screen.gd
+msgid "*grunt*"
+msgstr ""
+
+#: scripts/barter_screen.gd
+msgid "Cruros can't talk, but this one writes. Today's trades, from his journal:"
+msgstr ""
+
+#: scripts/barter_screen.gd
+msgid "A Hash fish counts as half: not every Cruro wants to eat one. Fish he gives go in your backpack."
+msgstr ""
+
+#: scripts/barter_screen.gd
+#, c-format
+msgid "%d %s for %s"
+msgstr ""
+
+#: scripts/barter_screen.gd
+msgid "Trade"
+msgstr ""
+
+#: scripts/barter_screen.gd
+#, c-format
+msgid "Have %s/%d"
+msgstr ""
+
+#: scripts/barter_screen.gd
+#, c-format
+msgid "a %s %s"
+msgstr ""
+
+#: scripts/barter_screen.gd
+#, c-format
+msgid "Traded. The %s is in your backpack's hand: pack it on the map."
+msgstr ""
+
+#: scripts/barter_screen.gd
+#, c-format
+msgid "Traded for the %s. %s Any market buys it."
+msgstr ""
+
 #: scripts/bedtime.gd
 #, c-format
 msgid "Home in %s"
@@ -271,17 +330,6 @@ msgstr ""
 
 #: scripts/bedtime.gd
 msgid "Tap to wake up"
-msgstr ""
-
-#: scripts/calendar_screen.gd
-#: scripts/embassy_screen.gd
-#: scripts/inn_screen.gd
-#: scripts/market_screen.gd
-#: scripts/roundie_screen.gd
-#: scripts/shark_screen.gd
-#: scripts/sinoi_screen.gd
-#: scripts/trip_screen.gd
-msgid "< Map"
 msgstr ""
 
 #: scripts/calendar_screen.gd
@@ -1675,7 +1723,7 @@ msgid "Fish sense"
 msgstr ""
 
 #: scripts/sinoi_screen.gd
-msgid "Gifts from the White Roundies. Any market buys them."
+msgid "Gifts from the White Roundies and trades with the Cruros. Any market buys them."
 msgstr ""
 
 #: scripts/sinoi_screen.gd

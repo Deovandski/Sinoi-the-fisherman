@@ -414,6 +414,9 @@ func _build_places() -> void:
 			market.add_child(notice)
 			market.tooltip_text = tr("Market: buys Hash fish, and pays extra")
 		row.add_child(market)
+	# No market at Cruro: a Cruro barters instead (issue #206).
+	if Barter.at(_selected):
+		row.add_child(_place_button("barter", tr("Barter with a Cruro"), func(): get_tree().change_scene_to_file("res://scenes/barter.tscn")))
 	# Sleep (issue #126): free at home in Sanbi, an inn anywhere else.
 	var home := Inn.at_home(SaveManager.data)
 	row.add_child(_place_button("home" if home else "inn", tr("Sleep at home (free)") if home else tr("Inn"), func(): InnScreen.go_to_bed(self)))
