@@ -93,7 +93,7 @@ func _select(index: int) -> void:
 	_stage.play(_fight.make_mode(_stage.pad_side()), {
 		"title": tr(e.name),
 		"body": "%s\n\n%s" % [tr(e.get("description", "")), _fight.sections_summary()],
-		"footer": "%s - %s" % [tr_n("%d section", "%d sections", count) % count, e.get("curve", "climb")],
+		"footer": "%s - %s" % [tr_n("%d section", "%d sections", count) % count, _curve_name(str(e.get("curve", "climb")))],
 	})
 	_refresh_meter()
 
@@ -275,3 +275,12 @@ func _set_season(season: String) -> void:
 	_scene.season = season
 	_stage.season = season
 	_scene.set_spot(_scene.spot_id)
+
+
+## A fight's difficulty curve, in the player's language (issue #28).
+func _curve_name(curve: String) -> String:
+	match curve:
+		"bell":
+			return tr("bell (up, then down)")
+		_:
+			return tr("rising")

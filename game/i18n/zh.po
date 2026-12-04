@@ -953,6 +953,14 @@ msgstr "\n%d 连胜中断"
 msgid "Won %d Lost %d Streak %d Lv %.1f"
 msgstr "胜 %d 负 %d 连胜 %d 级 %.1f"
 
+#: scripts/fish_test.gd
+msgid "bell (up, then down)"
+msgstr "钟形（先升后降）"
+
+#: scripts/fish_test.gd
+msgid "rising"
+msgstr "上升"
+
 #: scripts/game_over.gd
 msgid "Game over"
 msgstr "游戏结束"
@@ -2066,6 +2074,10 @@ msgstr "语言"
 #: scripts/ui/settings_panel.gd
 msgid "Device language"
 msgstr "跟随设备语言"
+
+#: scripts/ui/settings_panel.gd
+msgid "Want a language added?"
+msgstr "想要添加一种语言？"
 
 #: scripts/ui/settings_panel.gd
 msgid "Off"

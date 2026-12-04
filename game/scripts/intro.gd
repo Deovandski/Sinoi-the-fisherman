@@ -35,6 +35,8 @@ func _ready() -> void:
 	_font = get_theme_default_font()
 	var skip := UiParts.small_button(tr("Skip"), finish)
 	skip.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	# Grows to the left to fit the word in every language (issue #28: German "Überspringen").
+	skip.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	skip.offset_left = -34
 	skip.offset_right = -2
 	skip.offset_top = 2

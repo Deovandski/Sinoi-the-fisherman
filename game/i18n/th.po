@@ -953,6 +953,14 @@ msgstr "\nเสียสถิติต่อเนื่อง %d"
 msgid "Won %d Lost %d Streak %d Lv %.1f"
 msgstr "ชนะ %d แพ้ %d ต่อเนื่อง %d เลเวล %.1f"
 
+#: scripts/fish_test.gd
+msgid "bell (up, then down)"
+msgstr "ระฆัง (ขึ้นแล้วลง)"
+
+#: scripts/fish_test.gd
+msgid "rising"
+msgstr "ไต่ขึ้น"
+
 #: scripts/game_over.gd
 msgid "Game over"
 msgstr "จบเกม"
@@ -2066,6 +2074,10 @@ msgstr "ภาษา"
 #: scripts/ui/settings_panel.gd
 msgid "Device language"
 msgstr "ภาษาของอุปกรณ์"
+
+#: scripts/ui/settings_panel.gd
+msgid "Want a language added?"
+msgstr "อยากให้เพิ่มภาษาไหม?"
 
 #: scripts/ui/settings_panel.gd
 msgid "Off"

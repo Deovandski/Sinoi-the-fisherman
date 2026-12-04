@@ -956,6 +956,14 @@ msgstr "\nSerie di %d persa"
 msgid "Won %d Lost %d Streak %d Lv %.1f"
 msgstr "Vinte %d Perse %d Serie %d Liv %.1f"
 
+#: scripts/fish_test.gd
+msgid "bell (up, then down)"
+msgstr "a campana (sale, poi scende)"
+
+#: scripts/fish_test.gd
+msgid "rising"
+msgstr "in salita"
+
 #: scripts/game_over.gd
 msgid "Game over"
 msgstr "Partita finita"
@@ -2092,6 +2100,10 @@ msgstr "Lingua"
 #: scripts/ui/settings_panel.gd
 msgid "Device language"
 msgstr "Lingua del dispositivo"
+
+#: scripts/ui/settings_panel.gd
+msgid "Want a language added?"
+msgstr "Vuoi un'altra lingua?"
 
 #: scripts/ui/settings_panel.gd
 msgid "Off"

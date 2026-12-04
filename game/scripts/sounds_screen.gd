@@ -33,14 +33,24 @@ func _ready() -> void:
 	title.add_theme_font_size_override("font_size", 10)
 	title.add_theme_color_override("font_color", Color("f3e3b3"))
 	top.add_child(title)
+	# The note and the list share a column, so a note that wraps further in
+	# another language pushes the list down (issue #28); the note keeps clear
+	# of the status lights on the right.
+	var column := VBoxContainer.new()
+	column.set_anchors_preset(Control.PRESET_FULL_RECT)
+	column.offset_left = 4
+	column.offset_right = -4
+	column.offset_top = 17
+	column.offset_bottom = -4
+	column.add_theme_constant_override("separation", 3)
+	add_child(column)
+	var note_box := MarginContainer.new()
+	# The lights are on the right, or on the left in a right-to-left language.
+	note_box.add_theme_constant_override("margin_left" if is_layout_rtl() else "margin_right", 74)
+	column.add_child(note_box)
 	_note = UiParts.small_label(Color("9fc3d6"))
-	_note.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	_note.offset_left = 4
-	_note.offset_right = -78
-	_note.offset_top = 17
-	_note.offset_bottom = 33
 	_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	add_child(_note)
+	note_box.add_child(_note)
 	# The last sound played: AI / Illustrator WIP / Done! (issue #75).
 	_lights = StatusLights.new()
 	_lights.set_anchors_preset(Control.PRESET_TOP_RIGHT)
@@ -51,13 +61,9 @@ func _ready() -> void:
 	add_child(_lights)
 
 	var scroll := ScrollContainer.new()
-	scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
-	scroll.offset_left = 4
-	scroll.offset_right = -4
-	scroll.offset_top = 36
-	scroll.offset_bottom = -4
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	add_child(scroll)
+	column.add_child(scroll)
 	_list = VBoxContainer.new()
 	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_list.add_theme_constant_override("separation", 2)

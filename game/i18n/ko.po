@@ -953,6 +953,14 @@ msgstr "\n%d 연속 기록이 끊겼어요"
 msgid "Won %d Lost %d Streak %d Lv %.1f"
 msgstr "승 %d 패 %d 연속 %d Lv %.1f"
 
+#: scripts/fish_test.gd
+msgid "bell (up, then down)"
+msgstr "종 모양(올랐다가 내려감)"
+
+#: scripts/fish_test.gd
+msgid "rising"
+msgstr "상승"
+
 #: scripts/game_over.gd
 msgid "Game over"
 msgstr "게임 오버"
@@ -2066,6 +2074,10 @@ msgstr "언어"
 #: scripts/ui/settings_panel.gd
 msgid "Device language"
 msgstr "기기 언어"
+
+#: scripts/ui/settings_panel.gd
+msgid "Want a language added?"
+msgstr "언어를 추가하고 싶나요?"
 
 #: scripts/ui/settings_panel.gd
 msgid "Off"
