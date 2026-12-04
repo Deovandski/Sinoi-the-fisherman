@@ -6,7 +6,7 @@ extends Control
 ## pearl as on his own screen. The meter's green part is always lit while
 ## the card shows (issue #224); it fills on from the start edge into amber
 ## (medium), then red (high), as the danger grows (the late debt, the days
-## late, the Nari Gel evasion). Tapping the card opens a short note
+## late, the Fake Skin evasion). Tapping the card opens a short note
 ## under it: the level, tonight's chance, and how long a gel still hides him.
 ## Holding it explains the card in plain words (issue #247).
 ##
@@ -102,7 +102,7 @@ func refresh(save: Dictionary) -> void:
 		lines.append(tr("Tonight's chance they go for Itanema: %d%%.") % roundi(Loans.roll_chance(save) * 100.0))
 	if Loans.hidden(save):
 		var days := int(Loans.loans(save).hidden_until) - int(save.play.get("day", 1)) + 1
-		lines.append(tr_n("Nari Gel hides him %d more night.", "Nari Gel hides him %d more nights.", days) % days)
+		lines.append(tr_n("Fake Skin hides him %d more night.", "Fake Skin hides him %d more nights.", days) % days)
 	_text.text = "\n".join(lines)
 	queue_redraw()
 

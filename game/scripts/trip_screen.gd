@@ -177,8 +177,11 @@ func _next_fish() -> void:
 	var fish := Trip.pick(str(_trip.get("kind", "shore")), _night, _rng, str(_trip.get("place", "")), weather, Seasons.now(_save),
 		float(fx.rarity), landable if _snapped_last else Callable())
 	_snapped_last = false
-	# Young or adult (issue #45): today's school here decides the odds.
-	if _rng.randf() < FishCatalog.young_share(str(_trip.get("place", "")), int(_save.play.get("day", 1)), _night):
+	# Young or adult (issue #45): today's school here decides the odds, unless
+	# the fish's age goes by the water (the Sanbi: young by the shore, adult
+	# in the ocean, issue #268).
+	var age := FishCatalog.age_in(fish, str(_trip.get("kind", "shore")))
+	if age == "young" or (age == "" and _rng.randf() < FishCatalog.young_share(str(_trip.get("place", "")), int(_save.play.get("day", 1)), _night)):
 		fish = FishCatalog.young(fish)
 	if not Gear.can_land(fx, fish):
 		_snap(fish)

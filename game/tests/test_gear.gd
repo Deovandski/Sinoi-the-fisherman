@@ -60,7 +60,9 @@ func _test_effects() -> void:
 	var sanbi := FishCatalog.entry("sanbi")
 	var magatum := FishCatalog.entry("magatum")
 	var fihi := FishCatalog.entry("fihi")
-	_check(Gear.can_land(fx, sanbi) and not Gear.can_land(fx, magatum) and not Gear.can_land(fx, fihi), "a light rod lands light fish only")
+	# An adult Sanbi needs a medium rod (issue #268); the young one by the
+	# shore is a class lighter, so the starter rod lands it.
+	_check(not Gear.can_land(fx, sanbi) and Gear.can_land(fx, FishCatalog.young(sanbi)) and not Gear.can_land(fx, magatum) and not Gear.can_land(fx, fihi), "a light rod lands light fish only (and the young Sanbi)")
 	_check(is_zero_approx(float(fx.ease)) and is_zero_approx(float(fx.head_start)), "the starter makes nothing easier")
 	Gear.fit_in(bag, "rod_medium_aquamarine")
 	Gear.fit_in(bag, "reel_amethyst")
@@ -224,7 +226,8 @@ func _test_sanbi_start() -> void:
 	var day := Trip.pool("shore", false, "Sanbi").map(func(f): return str(f.id))
 	_check(day.has("sabala") and day.has("dock_sanbi"), "both bite on Sanbi's shore by day (%s)" % str(day))
 	var light := Gear.effects(Backpack.new(Vector2i(7, 4)))
-	var landable := Trip.pool("shore", false, "Sanbi").filter(func(f): return Gear.can_land(light, f))
+	# As they bite there: the Sanbi by the shore is a young one (issue #268).
+	var landable := Trip.pool("shore", false, "Sanbi").filter(func(f): return Gear.can_land(light, FishCatalog.young(f) if FishCatalog.age_in(f, "shore") == "young" else f))
 	_check(landable.size() >= 3, "most of Sanbi's daytime shore fish suit the starter rod (%d)" % landable.size())
 
 

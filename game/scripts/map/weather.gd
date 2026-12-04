@@ -31,12 +31,16 @@ static func kinds() -> Array:
 	return config().get("kinds", ["clear"])
 
 
-## The climate a place uses: its own, else its market region's, else default.
+## The climate a place uses: its own, else the one "climate_of" puts it in,
+## else default (issue #268: no longer the market region).
 static func climate_of(place: String) -> String:
 	if config().get("places", {}).has(place):
 		return place
-	var region := Market.region(place)
-	return region if config().get("climates", {}).has(region) else "default"
+	var of: Dictionary = config().get("climate_of", {})
+	for climate in of:
+		if (of[climate] as Array).has(place) and config().get("climates", {}).has(climate):
+			return str(climate)
+	return "default"
 
 
 static func _odds(climate: String) -> Dictionary:

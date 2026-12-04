@@ -84,7 +84,7 @@ func _build() -> void:
 		_box.remove_child(child)
 		child.queue_free()
 	_purse.amount = int(_save.get("pearls", 0))
-	_box.add_child(_label(tr("%s embassy. Forway lends, and pays bounties on Hash fish.") % tr(str(Travel.place(_place).get("name", _place))), 7, Color("c0cbdc")))
+	_box.add_child(_label(tr("%s embassy. Forway lends, and pays bounties on Hash fish to keep the waters safe for fishers and hunters.") % tr(str(Travel.place(_place).get("name", _place))), 7, Color("c0cbdc")))
 	# Forrday, the rest day: embassies are closed to the public (World Lore;
 	# issue #144).
 	var today := int(_save.play.get("day", 1))
@@ -108,7 +108,7 @@ func _build() -> void:
 		elif pearls > 0:
 			_box.add_child(Money.button(tr("Pay what you have: %s"), [pearls], _pay.bind(-1)))
 	else:
-		_box.add_child(_label(tr("One loan at a time, %d%% a day. Until it's paid, %d%% of everything you sell or hand in goes to Forway.") % [rate, share], 7, Color("c0cbdc")))
+		_box.add_child(_label(tr("One loan at a time, %d%% a day, signed in blood like every contract. Until it's paid, %d%% of everything you sell or hand in goes to Forway.") % [rate, share], 7, Color("c0cbdc")))
 		# While the sharks hold Itanema, Forway lends what he's short of the
 		# ransom (Deovandski, issue #152).
 		if Loans.can_borrow_ransom(_save):

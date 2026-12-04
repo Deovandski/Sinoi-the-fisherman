@@ -1,5 +1,5 @@
 {
-	"_about": "Loans (Deovandski, 2026-12-03). 'forway': every named city and kingdom has a Forway embassy (not 'no_embassy'); one Forway loan at a time, of one of 'amounts'; 'rate' a game day on what's owed (Bartering lowers it); while it's owed, 'garnish' of everything Sinoi sells or hands in goes to Forway (issue #84). 'bounties': each embassy posts 'per_day' Hash bounties a day (the same all day: seeded by the day and the place), each paying 'reward' times the Hash fish's top pearl value, give or take 'spread' (issue #84). Amounts, bounty counts and rewards are Claude's first guess. 'sharks' (issue #85): a loan shark lends in every region ('rate_by_region', from markets.json's regions), one loan per region, one of 'amounts', at the region's daily rate (Bartering takes some off, never under 'rate_floor'), due in 'days' days; nothing is taken automatically, and it's paid at a shark in the same region. 'nari_gel': 'price' pearls hide Sinoi for 'days' days (the days late stop counting, but each gel adds to his evasion). 'danger': once a shark loan is late, its score is the overdue debt / 'per_pearls_owed' + days late x 'per_day_late' + evasion x 'per_evasion'; 'medium' and 'high' are the score's thresholds, and each night the sharks may go for Itanema with the level's 'roll' chance. Rates by region come from Deovandski (7%+); the rest is Claude's first guess. 'ransom' (issue #152; Deovandski, 2026-12-03): the sharks' roll takes Itanema, and Sinoi has 'days' days to pay every shark loan or it's game over (Deovandski: 10). While they hold her there are no more rolls, no shark loans and no Nari Gel, and a Forway embassy lends him what he's short if he has no Forway loan yet.",
+	"_about": "Loans (Deovandski, 2026-12-03). 'forway': every named city and kingdom has a Forway embassy (not 'no_embassy'); one Forway loan at a time, of one of 'amounts'; 'rate' a game day on what's owed (Bartering lowers it); while it's owed, 'garnish' of everything Sinoi sells or hands in goes to Forway (issue #84). 'bounties': each embassy posts 'per_day' Hash bounties a day (the same all day: seeded by the day and the place), each paying 'reward' times the Hash fish's top pearl value, give or take 'spread' (issue #84). Amounts, bounty counts and rewards are Claude's first guess. 'sharks' (issue #85): a loan shark lends in every region ('rate_by_region': the lore's economic regions in markets.json, issue #268; a place in two regions has its 'home' region's shark), one loan per region, one of 'amounts', at the region's daily rate (Bartering takes some off, never under 'rate_floor'), due in 'days' days; nothing is taken automatically, and it's paid at a shark in the same region. 'nari_gel': the World Lore's Fake Skin nari gel (Science - Nari Gels.md; Deovandski, 2026-12-04, issue #268: 'adjust price and lore to #HusbandOutWorld'), made from someone else's skin, so Sinoi wears their face: the lore's price is 25 to 350+ pearls depending on the body part and whose, and 'price' (75, a stranger's face) is Claude's pick in that range; it hides Sinoi for 'days' days (the days late stop counting, but each gel adds to his evasion). 'danger': once a shark loan is late, its score is the overdue debt / 'per_pearls_owed' + days late x 'per_day_late' + evasion x 'per_evasion'; 'medium' and 'high' are the score's thresholds, and each night the sharks may go for Itanema with the level's 'roll' chance. Rates by region come from Deovandski (7%+); the rest is Claude's first guess. 'ransom' (issue #152; Deovandski, 2026-12-03): the sharks' roll takes Itanema, and Sinoi has 'days' days to pay every shark loan or it's game over (Deovandski: 10). While they hold her there are no more rolls, no shark loans and no Fake Skin, and a Forway embassy lends him what he's short if he has no Forway loan yet.",
 	"forway": {
 		"rate": 0.03,
 		"garnish": 0.7,
@@ -20,10 +20,10 @@
 	},
 	"sharks": {
 		"rate_by_region": {
-			"sanbi_coast": 0.07,
-			"islands": 0.08,
-			"north_lakes": 0.09,
-			"west": 0.1
+			"sanbi": 0.07,
+			"tolerideme": 0.08,
+			"freeish": 0.09,
+			"gandew": 0.1
 		},
 		"rate_floor": 0.05,
 		"amounts": [
@@ -34,7 +34,7 @@
 		"days": 10
 	},
 	"nari_gel": {
-		"price": 30,
+		"price": 75,
 		"days": 3
 	},
 	"danger": {

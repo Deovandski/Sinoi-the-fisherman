@@ -20,8 +20,8 @@ func _init() -> void:
 	_check(int(fresh.pearls) == 25 and int(fresh.play.day) == 1 and fresh.location == "Sanbi", "Play starts the game with 25 pearls at Sanbi on day 1")
 
 	# Which fish bite where, and when.
-	var shore_day := _ids(Trip.pool("shore", false))
-	_check(shore_day.has("magatum") and shore_day.has("sanbi") and not shore_day.has("karkoi"), "shore by day: Magatum and Sanbi")
+	var shore_day := _ids(Trip.pool("shore", false, "Sanbi"))
+	_check(shore_day.has("magatum") and shore_day.has("sanbi") and not shore_day.has("karkoi"), "shore by day at Sanbi: Magatum and Sanbi")
 	_check(not _ids(Trip.pool("shore", true)).has("magatum"), "Magatum doesn't bite at night")
 	_check(_ids(Trip.pool("lake", false)).has("karkoi") and _ids(Trip.pool("river", true)).has("bagnazu"), "lakes and rivers have Karkoi and Bagnazu")
 	for kind in Travel.KINDS:
@@ -45,13 +45,22 @@ func _init() -> void:
 			continue
 		hashes += 1
 		var base := FishCatalog.entry(str(f.hash_of))
-		_check(not base.is_empty() and f.waters == base.waters and f.get("places", []) == base.get("places", []), "%s lives where %s does" % [f.id, base.id])
+		# Where its fish lives; the Hash Sanbi only out in the ocean (issue #268).
+		_check(not base.is_empty() and (f.waters as Array).all(func(w): return (base.waters as Array).has(w)) and f.get("places", []) == base.get("places", []), "%s lives where %s does" % [f.id, base.id])
 		_check(f.times == ["night"] and bool(f.get("bounty", false)), "%s bites only at night and pays a bounty" % f.id)
 		_check(float(f.size_cm[1]) > float(base.size_cm[1]) and Backpack.parse(f.shape).size() > Backpack.parse(base.shape).size(), "%s is bigger than %s" % [f.id, base.id])
 		_check(float(f.sections[0].difficulty[1]) > float(base.sections[0].difficulty[1]), "%s fights harder than %s" % [f.id, base.id])
 		_check(FishCatalog.art(str(f.id), 32) != null, "%s has art" % f.id)
 	_check(hashes == 5, "every fish has a Hash variant")
-	_check(_ids(Trip.pool("shore", true)).has("hash_sanbi") and not _ids(Trip.pool("shore", false)).has("hash_sanbi"), "Hash fish bite at night, not by day")
+	_check(_ids(Trip.pool("ocean", true, "Sanbi")).has("hash_sanbi") and not _ids(Trip.pool("ocean", false, "Sanbi")).has("hash_sanbi"), "Hash fish bite at night, not by day")
+	# The Sanbi by the lore (issue #268): young by the Sanbi Kingdom's shore,
+	# adult in the ocean, Hash out in the ocean at night, and only around the
+	# Sanbi Kingdom.
+	var sanbi := FishCatalog.entry("sanbi")
+	_check(FishCatalog.age_in(sanbi, "shore") == "young" and FishCatalog.age_in(sanbi, "ocean") == "adult", "the Sanbi is young by the shore and adult in the ocean")
+	_check(not _ids(Trip.pool("shore", true, "Sanbi")).has("hash_sanbi") and _ids(Trip.pool("ocean", true, "Sanbi")).has("hash_sanbi"), "the Hash Sanbi is out in the ocean at night")
+	_check(_ids(Trip.pool("shore", false, "Sanbi")).has("sanbi") and not _ids(Trip.pool("shore", false, "Deltacross")).has("sanbi"), "the Sanbi keeps to the Sanbi Kingdom")
+	_check(FishCatalog.entry("dock_sanbi").get("aka", "") == "Rock Sanbi" and int(FishCatalog.entry("dock_sanbi").pearls[1]) < int(FishCatalog.entry("sabala").pearls[1]), "the Dock Sanbi (Rock Sanbi) is a meh fish, cheaper than a Sabala")
 	_check(_ids(Trip.pool("lake", true, "Flatland")).has("hash_fihi") and not _ids(Trip.pool("lake", true, "Tolerideme")).has("hash_fihi"), "the Hash Fihi stays in Lukewarm Lake")
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 3

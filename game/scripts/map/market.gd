@@ -28,20 +28,36 @@ static func has_market(place: String) -> bool:
 	return not (config().get("no_market", []) as Array).has(place) and not Travel.place(place).is_empty()
 
 
-## The market region a place belongs to ("" if none): sanbi_coast, islands...
+## The economic regions a place belongs to (the World Lore's, issue #268):
+## ["sanbi", "tolerideme", ...]; Forway is in all four, most places in one.
+static func regions(place: String) -> Array[String]:
+	var out: Array[String] = []
+	for r in config().get("regions", []):
+		if (r.get("places", []) as Array).has(place):
+			out.append(str(r.get("id", "")))
+	return out
+
+
+## The region a place counts as for its loan shark (and its name on screen):
+## its "home" when it sits in several, else its one region; "" if none.
 static func region(place: String) -> String:
-	for r in config().get("regions", []):
-		if (r.get("places", []) as Array).has(place):
-			return str(r.get("id", ""))
-	return ""
+	var home := str(config().get("home", {}).get(place, ""))
+	if home != "":
+		return home
+	var all := regions(place)
+	return all[0] if not all.is_empty() else ""
 
 
-## The region's factor for `fish` at `place` (1.0 if it doesn't say).
+## The regions' factor for `fish` at `place` (1.0 if they don't say): the
+## average of its regions' when it sits in several.
 static func factor(place: String, fish: String) -> float:
+	var total := 0.0
+	var n := 0
 	for r in config().get("regions", []):
 		if (r.get("places", []) as Array).has(place):
-			return float(r.get("fish", {}).get(fish, 1.0))
-	return 1.0
+			total += float(r.get("fish", {}).get(fish, 1.0))
+			n += 1
+	return total / n if n > 0 else 1.0
 
 
 ## Today's swing for `fish` at `place`: 1 +/- variance.

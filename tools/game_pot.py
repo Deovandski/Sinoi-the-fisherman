@@ -68,7 +68,7 @@ def collect() -> dict:
 
     fish = data("fish.json")
     for f in fish.get("fish", []):
-        for key in ("name", "region", "description", "lore"):
+        for key in ("name", "aka", "region", "description", "lore"):
             if f.get(key):
                 add(po_escape(f[key]), None, f"#. data/fish.json: {f['id']}.{key}")
     for q in fish.get("rewards", {}).get("quality_names", []):

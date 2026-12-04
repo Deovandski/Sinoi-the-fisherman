@@ -10,7 +10,7 @@ extends RefCounted
 ##
 ## Loan sharks (issue #85; Deovandski, 2026-12-03): one in every region, one
 ## loan per region, 7%+ a day (more the farther from Sanbi), nothing taken
-## automatically, due by a final day. Nari Gel fakes Sinoi's looks so the
+## automatically, due by a final day. Fake Skin, the nari gel, gives Sinoi someone else's face so the
 ## days late stop counting for a while, but every gel adds to his evasion.
 ## Once a loan is late, a danger level (low, medium, high) grows with the
 ## debt, the days late and the evasion, and each night a dice roll at that
@@ -45,6 +45,13 @@ static func loans(save: Dictionary) -> Dictionary:
 	var play: Dictionary = save.get("play", {})
 	if not play.has("loans"):
 		play["loans"] = new_loans()
+	# A shark loan from a region the game no longer has (the price regions
+	# became the lore's in issue #268) can't be paid anywhere: an older save
+	# keeps what still fits (no migrations before 1.0), so it's dropped.
+	var known: Dictionary = _sharks().get("rate_by_region", {})
+	for region in (play.loans.get("sharks", {}) as Dictionary).keys():
+		if not known.has(region):
+			play.loans.sharks.erase(region)
 	return play.loans
 
 
@@ -198,7 +205,7 @@ static func days_left(save: Dictionary, region: String) -> int:
 	return int(shark_loan(save, region).get("due_day", 0)) - int(save.play.get("day", 1))
 
 
-# --- Nari Gel --------------------------------------------------------------------
+# --- Fake Skin (the nari gel; issue #268) --------------------------------------------------------------------
 
 static func gel_price() -> int:
 	return int(config().get("nari_gel", {}).get("price", 30))
@@ -208,7 +215,7 @@ static func gel_days() -> int:
 	return int(config().get("nari_gel", {}).get("days", 3))
 
 
-## Is Sinoi wearing a Nari Gel disguise tonight?
+## Is Sinoi wearing a Fake Skin disguise tonight?
 static func hidden(save: Dictionary) -> bool:
 	return int(loans(save).get("hidden_until", 0)) >= int(save.play.get("day", 1))
 
@@ -218,7 +225,7 @@ static func can_buy_gel(save: Dictionary) -> bool:
 	return shark_total(save) > 0 and not itanema_taken(save) and int(save.get("pearls", 0)) >= gel_price()
 
 
-## Buys a Nari Gel: hidden for the next few days (on top of any left), one
+## Buys a Fake Skin gel: hidden for the next few days (on top of any left), one
 ## more evasion.
 static func buy_gel(save: Dictionary) -> bool:
 	if not can_buy_gel(save):

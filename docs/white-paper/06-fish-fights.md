@@ -80,12 +80,22 @@ All four existed before as the Cast button's placeholder catches. Their sections
 | Karkoi | carp (Karpfen + koi) | Deltacross | Slide Guide 1–3 | climb | 2–5 | 25–80 |
 | Bagnazu | catfish (bagre + namazu) | Sanbi swamps | Reel Spin 2–4, Slide Guide 3–5 | climb | 2–6 | 30–120 |
 | Magatum | tuna (maguro + atum) | Fostwater | Wake Trail 3–5, Reel Spin 4–6, Tap Tempo 4–6 | bell | 3–8 | 60–200 |
-| Sanbi (canon) | #HusbandOutWorld | Sanbi Dockyard | Wake Trail 5–7, Beat Notes 5–7, Shake 3–5, Twin Drift 6–8 | climb | 10–25 | 40–90 (placeholder) |
+| Sanbi (canon) | #HusbandOutWorld | Sanbi Kingdom: young by the shore, adult in the ocean | Wake Trail 5–7, Beat Notes 5–7, Shake 3–5, Twin Drift 6–8 | climb | 10–25 | 40–90 (placeholder) |
 | Fihi (canon) | #HusbandOutWorld (a platypus-eel) | Lukewarm Lake | Wake Trail 4.5–7, Tap Tempo 5.5–8, Reel Spin 6.5–9 | climb | 8–20 | 80–300 |
 | Sabala | mackerel (saba + cavala) | Sanbi Kingdom | Slide Guide 0.5–2 | climb | 2–6 | 20–45 |
-| Dock Sanbi | a small Sanbi (canon fish) | Sanbi Dockyard | Wake Trail 1–2.5, Shake 1–2.5 | climb | 5–12 | 25–45 |
+| Dock Sanbi ("Rock Sanbi") | an offshoot of the Sanbi (World Lore Q&A Q9) | Sanbi Dockyard | Wake Trail 1–2.5, Shake 1–2.5 | climb | 1–4 | 25–45 |
 
 **Easier fish at the start** (Deovandski, 2026-12-04, [#45](https://github.com/Deovandski/Sinoi-the-fisherman/issues/45): "a new variant of the Sanbi fish, like a smaller version of it… more compatible with the pearl rods. We need to ensure some easier fish in Sanbi Kingdom as well. Especially during the day. Since that is the start place"). The Sanbi itself is one of the hardest fights in the game, and the first fish a new player meets. Two light, easy fish now bite in the Sanbi Kingdom: **Sabala**, a striped mackerel, by day on the shore and at sea (Sanbi, Tastyleaf, Triangle, Endlessfog; it bites a little more often than most), and the **Dock Sanbi**, a small Sanbi of the docks, by day and night on the shore (Sanbi, Tastyleaf, Triangle). Both are first in `fish.json` ("easiest first"); the numbers and the mock art are Claude's.
+
+**The Sanbi by the lore** (Deovandski, 2026-12-04, [#268](https://github.com/Deovandski/Sinoi-the-fisherman/issues/268), World Lore Q&A D4 and Q9):
+- "Have younger and rock sanbi by Sanbi Kingdom shore and adult Sanbi in the ocean. The getting into Hash at night."
+  - The Sanbi keeps to the Sanbi Kingdom (Sanbi, Tastyleaf, Triangle, Endlessfog).
+  - By the shore it's always young; in the ocean always adult (`age_by_water` in `fish.json`).
+  - An adult is a medium fish ("adult Sanbi yes"), so it needs a medium rod. The young one is a class lighter, so the starter rod lands it.
+  - The Hash Sanbi is out in the ocean at night, and it's heavy.
+- **The Dock Sanbi** is "an offshot from Sanbi fish that grew smaller and lost most of its Sanbi quality and became kinda of a meh fish, now basically food for the poor because the fish kinda tastes like shit, partly because it literally eats a lot of human shit". The game says it for all ages: it "eats whatever the city tips into the water, and tastes like it". Its price fell to 1–4 pearls.
+- **"Rock Sanbi"** is another way of saying Dock Sanbi (Deo: "Like cultural lingo evolution"). The journal shows it as "Also called: Rock Sanbi" (`aka`).
+- **New fish come from the World Lore now:** Deo is documenting 30 new fish there, and the game takes them from there (CLAUDE.md). The five game fish get full lore entries too.
 
 **Young and adult** (Deovandski, 2026-12-04, #45: "for all fish, we should have two sizes, young and adult. Young version put it at 50% everything compared to the adult"). Every bite is young or adult. A young fish is half the adult in everything: size, pearls, fight difficulty and backpack cells (`FishCatalog.young()` cuts the shape's rows or columns, whichever lands nearer half), and a weight class lighter, so the starter rod lands a young Magatum. It's "Young Sanbi" wherever it's named, half the XP (at least 1), counts half in a Cruro barter, and doesn't claim a Hash bounty. How much of the school is young is set by place and day, and differs between day and night (15–85%, `rules.young` in `fish.json`); Fish sense reads it ([chapter 10](10-main-loop.md)). A young piece in the backpack is `<id>_young`; its catch has `"young": true` (save version 29).
 

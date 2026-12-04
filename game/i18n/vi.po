@@ -467,8 +467,8 @@ msgstr "Đại sứ quán Forway"
 
 #: scripts/embassy_screen.gd
 #, c-format
-msgid "%s embassy. Forway lends, and pays bounties on Hash fish."
-msgstr "Đại sứ quán %s. Forway cho vay, và trả tiền thưởng cho cá Hash."
+msgid "%s embassy. Forway lends, and pays bounties on Hash fish to keep the waters safe for fishers and hunters."
+msgstr ""
 
 #: scripts/embassy_screen.gd
 #, c-format
@@ -503,8 +503,8 @@ msgstr "Trả số đang có: %s"
 
 #: scripts/embassy_screen.gd
 #, c-format
-msgid "One loan at a time, %d%% a day. Until it's paid, %d%% of everything you sell or hand in goes to Forway."
-msgstr "Mỗi lần một khoản vay, %d%% mỗi ngày. Đến khi trả xong, %d%% mọi thứ bạn bán hay nộp sẽ về Forway."
+msgid "One loan at a time, %d%% a day, signed in blood like every contract. Until it's paid, %d%% of everything you sell or hand in goes to Forway."
+msgstr ""
 
 #: scripts/embassy_screen.gd
 msgid "The guard has heard about Itanema. Forway can lend you what you're short of paying the loan sharks."
@@ -1100,8 +1100,8 @@ msgid "Go on"
 msgstr "Tiếp"
 
 #: scripts/itanema.gd
-msgid "Sinoi. You were late, so we came by your house. Your girl is with us now."
-msgstr "Sinoi. Ông đến muộn, nên bọn tôi ghé nhà ông. Con gái ông giờ ở với bọn tôi."
+msgid "Sinoi can't read, but the drawing is plain: they came to his house, and they have Itanema."
+msgstr ""
 
 #: scripts/itanema.gd
 msgid "The loan sharks have Itanema."
@@ -1176,6 +1176,11 @@ msgstr "Lần đầu câu được: %s"
 #, c-format
 msgid "Region: %s"
 msgstr "Vùng: %s"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Also called: %s"
+msgstr ""
 
 #: scripts/journal_screen.gd
 #, c-format
@@ -1878,6 +1883,10 @@ msgid "A White Roundie hauled itself onto the shore, all the way from Whiteland.
 msgstr "Một con White Roundie lết lên bờ, từ tận Whiteland. Nó không biết nói tiếng Vraki, nhưng cứ nhìn ba lô của bạn và chĩa mõm ra biển."
 
 #: scripts/roundie_screen.gd
+msgid "The locals keep well back from it. Sinoi doesn't."
+msgstr ""
+
+#: scripts/roundie_screen.gd
 msgid "It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."
 msgstr "Nó no rồi. Nó lăn ngửa ra đòi gãi bụng. Có lẽ mai nó lại ăn."
 
@@ -1948,8 +1957,8 @@ msgid_plural "Grows %d%% a day. It's %d days late."
 msgstr[0] "Tăng %d%% mỗi ngày. Đã trễ %d ngày."
 
 #: scripts/shark_screen.gd
-msgid "\"Need pearls? No questions, no shares. Just one signature, in blood.\""
-msgstr "\"Cần bi Pearl? Không hỏi han, không ăn chia. Chỉ một chữ ký, bằng máu.\""
+msgid "\"Need pearls? No questions, no shares. Sign in blood and they're yours.\""
+msgstr ""
 
 #: scripts/shark_screen.gd
 #, c-format
@@ -1957,19 +1966,19 @@ msgid "One loan in this region, %d%% a day, signed in blood. Nothing is taken fr
 msgstr "Mỗi vùng một khoản vay, %d%% mỗi ngày, ký bằng máu. Không trích gì từ tiền bán của bạn: trả hết ở đây trong %d ngày."
 
 #: scripts/shark_screen.gd
-msgid "Nari Gel"
-msgstr "Nari Gel"
+msgid "Fake Skin (nari gel)"
+msgstr ""
 
 #: scripts/shark_screen.gd
 #, c-format
-msgid "Fakes Sinoi's looks for %d night: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
-msgid_plural "Fakes Sinoi's looks for %d nights: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
-msgstr[0] "Đổi dạng vẻ ngoài của Sinoi trong %d đêm: số ngày trễ ngừng đếm. Mỗi lọ gel làm bọn cho vay càng tức, và khi nguy hiểm cao chúng vẫn tìm ra ông."
+msgid "A nari gel that gives Sinoi someone else's face for %d night: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
+msgid_plural "A nari gel that gives Sinoi someone else's face for %d nights: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
+msgstr[0] ""
 
 #: scripts/shark_screen.gd
 #, c-format
-msgid "Buy Nari Gel: %s"
-msgstr "Mua Nari Gel: %s"
+msgid "Buy Fake Skin: %s"
+msgstr ""
 
 #: scripts/shark_screen.gd
 #, c-format
@@ -2324,9 +2333,9 @@ msgstr "Khả năng tối nay chúng đến bắt Itanema: %d%%."
 
 #: scripts/ui/danger_bar.gd
 #, c-format
-msgid "Nari Gel hides him %d more night."
-msgid_plural "Nari Gel hides him %d more nights."
-msgstr[0] "Nari Gel còn giấu ông thêm %d đêm."
+msgid "Fake Skin hides him %d more night."
+msgid_plural "Fake Skin hides him %d more nights."
+msgstr[0] ""
 
 #: scripts/ui/danger_bar.gd
 msgid "low"
@@ -2366,8 +2375,8 @@ msgid "The loan sharks took Itanema. Pay back everything you owe before the last
 msgstr "Bọn cho vay nặng lãi đã bắt Itanema. Trả hết số tiền bạn nợ trước ngày cuối để đưa cô ấy về. Thanh cho biết còn bao nhiêu ngày."
 
 #: scripts/ui/explainers.gd
-msgid "You borrowed from a loan shark. Pay it back at a loan shark in the same region before it's due. Once a loan is late, the bar fills: green, then amber, then red. The fuller it is, the likelier the sharks come for Itanema at night. Nari Gel hides Sinoi for a few nights, but it makes them angrier. Tap the card for today's numbers."
-msgstr "Bạn đã vay của bọn cho vay nặng lãi. Hãy trả lại cho một kẻ cho vay ở cùng vùng trước hạn. Khi một khoản vay bị trễ, thanh sẽ đầy dần: xanh lá, rồi vàng cam, rồi đỏ. Càng đầy, chúng càng dễ đến bắt Itanema vào ban đêm. Nari Gel giấu Sinoi vài đêm, nhưng làm chúng tức hơn. Chạm vào thẻ để xem số liệu hôm nay."
+msgid "You borrowed from a loan shark. Pay it back at a loan shark in the same region before it's due. Once a loan is late, the bar fills: green, then amber, then red. The fuller it is, the likelier the sharks come for Itanema at night. Fake Skin, a nari gel, hides Sinoi for a few nights, but it makes them angrier. Tap the card for today's numbers."
+msgstr ""
 
 #: scripts/ui/explainers.gd
 msgid "Backpack"
@@ -2806,6 +2815,10 @@ msgstr "Mỗi sáng từng đàn lướt qua bến tàu Sanbi: con cá đầu ti
 msgid "Dock Sanbi"
 msgstr "Sanbi bến tàu"
 
+#. data/fish.json: dock_sanbi.aka
+msgid "Rock Sanbi"
+msgstr ""
+
 #. data/fish.json: dock_sanbi.region
 #. data/fish.json: sanbi.region
 #. data/fish.json: hash_sanbi.region
@@ -2813,12 +2826,12 @@ msgid "Sanbi Dockyard"
 msgstr "Xưởng tàu Sanbi"
 
 #. data/fish.json: dock_sanbi.description
-msgid "A small Sanbi of the docks: the same big lips and eyes, half the fight."
-msgstr "Một con Sanbi nhỏ ở bến tàu: cùng đôi môi to và mắt lớn, chỉ bằng nửa trận đấu."
+msgid "A small, plain offshoot of the Sanbi that lives off the docks: the same big lips and eyes, half the fight, and hardly worth selling."
+msgstr ""
 
 #. data/fish.json: dock_sanbi.lore
-msgid "Small enough to slip through the Dockyard's nets, and cheeky enough to steal the bait from them."
-msgstr "Đủ nhỏ để lách qua lưới của Xưởng tàu, và đủ láu lỉnh để trộm mồi của chúng."
+msgid "A Sanbi that stayed small and lost its shine. It eats whatever the city tips into the water, and tastes like it: food for the poor."
+msgstr ""
 
 #. data/fish.json: karkoi.name
 msgid "Karkoi"
