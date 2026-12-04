@@ -18,6 +18,7 @@ const PLACES := "res://data/places.json"
 static var _routes: Array = []
 static var _places: Array = []
 static var _travel := {}
+static var _kingdoms := {}
 
 
 static func _load() -> void:
@@ -28,6 +29,7 @@ static func _load() -> void:
 	var p := _read(PLACES)
 	_places = p.get("places", [])
 	_travel = p.get("travel", {})
+	_kingdoms = p.get("kingdoms", {})
 
 
 static func routes() -> Array:
@@ -56,6 +58,14 @@ static func start() -> String:
 static func pearls_per_circle() -> int:
 	_load()
 	return int(_travel.get("pearls_per_circle", 5))
+
+
+## A kingdom's colour (its name on the map), from the Forway logo's colour
+## wheel; transparent for a place that isn't one of the four kingdoms.
+static func kingdom_color(id: String) -> Color:
+	_load()
+	var hex := str(_kingdoms.get(id, ""))
+	return Color(hex) if hex != "" else Color(0, 0, 0, 0)
 
 
 ## Places Sinoi never goes to or through: Hifuna, too dangerous (issue
