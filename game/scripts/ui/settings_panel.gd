@@ -62,7 +62,12 @@ func _slider_row(title: String, key: String, sample: String) -> VBoxContainer:
 func _language_row() -> VBoxContainer:
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 1)
-	col.add_child(label(tr("Language"), 8, Color("eef6fa")))
+	# In another language the English word follows, so a player who picked a
+	# language they can't read can still find the way back.
+	var title := tr("Language")
+	if title != "Language":
+		title += " · Language"
+	col.add_child(label(title, 8, Color("eef6fa")))
 	var pick := OptionButton.new()
 	pick.custom_minimum_size = Vector2(0, 16)
 	pick.add_item(tr("Device language"))
