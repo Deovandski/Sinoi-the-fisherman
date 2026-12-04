@@ -37,6 +37,11 @@ var _from_zoom := 0.25
 
 func _ready() -> void:
 	theme = UiTheme.build()
+	# A trip between towns that wasn't finished (the game closed on the road,
+	# issue #253) picks up where it stopped.
+	if not (SaveManager.data.play.get("journey", {}) as Dictionary).is_empty():
+		get_tree().change_scene_to_file.call_deferred(JourneyScreen.SCENE)
+		return
 	var bg := ColorRect.new()
 	bg.color = Color("0d1b2a")
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -529,6 +534,21 @@ func _build_away(place: Dictionary) -> void:
 	for leg in trip.legs:
 		stops.append(tr(str(Travel.place(str(leg.to)).get("name", leg.to))))
 	_box.add_child(_small(tr_n("%d circle", "%d circles", int(trip.circles)) % int(trip.circles) + "  " + " > ".join(stops)))
+	# The road takes days, and Danger sense sees what waits on it (issue #253).
+	var days := RoadEvents.days_for(int(trip.circles))
+	_box.add_child(_small(tr_n("%d day on the road", "%d days on the road", days) % days))
+	var danger := Skills.senses_danger(SaveManager.data)
+	if danger.count:
+		var ahead := RoadEvents.encounters(int(SaveManager.data.play.get("day", 1)), trip)
+		var line := tr("Danger sense: the road looks quiet.") if ahead.is_empty() else tr_n("Danger sense: %d encounter on the way.", "Danger sense: %d encounters on the way.", ahead.size()) % ahead.size()
+		if danger.names and not ahead.is_empty():
+			var names := []
+			for r in ahead:
+				names.append(tr(str(RoadEvents.event(str(r.id)).get("title", ""))))
+			line += " " + ", ".join(names) + "."
+		var sense := _small(line)
+		sense.add_theme_color_override("font_color", Color("ffd166"))
+		_box.add_child(sense)
 	var kinds := []
 	for f in Travel.fishing(_selected):
 		kinds.append(Travel.kind_name(str(f.kind)))
@@ -549,14 +569,9 @@ func _travel() -> void:
 	var result := Travel.go(SaveManager.data, _selected)
 	if not result.ok:
 		return
-	SaveManager.save_local()
 	Sound.play("travel")
-	_map.here = _selected
-	_map.selected = ""
-	_map.trip = {}
-	_map.center_on(_map.here)
-	_refresh_status()
-	_build_popup()
+	# The road takes days and things happen on it (issue #253).
+	JourneyScreen.begin(self, result.trip)
 
 
 ## Sets out (pays the fee) and opens the trip, or says why not.

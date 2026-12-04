@@ -127,6 +127,14 @@ def collect() -> dict:
     for a in data("achievements.json").get("achievements", []):
         for key in ("name", "about"):
             add(po_escape(a[key]), None, f"#. data/achievements.json: {a['id']}.{key}")
+    road = data("road_events.json")   # issue #253
+    for e in road.get("events", []):
+        for key in ("title", "text"):
+            add(po_escape(e[key]), None, f"#. data/road_events.json: {e['id']}.{key} (an event on the road; kid friendly, plain words)")
+        for c in e.get("choices", []):
+            add(po_escape(c["text"]), None, f"#. data/road_events.json: {e['id']}: a choice (a button)")
+    for o in road.get("omens", []):
+        add(po_escape(o["text"]), None, f"#. data/road_events.json: omens.{o['id']} (a sign or a rumour on the road)")
     tagline = data("credits.json").get("tagline")
     if tagline:
         add(po_escape(tagline), None, "#. data/credits.json: tagline (the text the main menu's Share sends)")

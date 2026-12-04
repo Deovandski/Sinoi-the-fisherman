@@ -1095,6 +1095,7 @@ msgid "Time to fish."
 msgstr "Hora de pescar."
 
 #: scripts/itanema.gd
+#: scripts/ui/road_event_card.gd
 msgid "Go on"
 msgstr "Continuar"
 
@@ -1181,6 +1182,45 @@ msgstr "Região: %s"
 #, c-format
 msgid "Read more on %s"
 msgstr "Leia mais em %s"
+
+#: scripts/journey_screen.gd
+#, c-format
+msgid "On the road to %s"
+msgstr ""
+
+#: scripts/journey_screen.gd
+msgid "Hurry"
+msgstr ""
+
+#: scripts/journey_screen.gd
+msgid "Sinoi is on the road. He'll get there soon."
+msgstr ""
+
+#: scripts/journey_screen.gd
+#, c-format
+msgid "Circle %d of %d · %s"
+msgstr ""
+
+#: scripts/journey_screen.gd
+msgid "A night on the road under the stars."
+msgstr ""
+
+#: scripts/journey_screen.gd
+#, c-format
+msgid "Sinoi made it to %s."
+msgstr ""
+
+#: scripts/journey_screen.gd
+msgid "Sinoi slipped past."
+msgstr ""
+
+#: scripts/journey_screen.gd
+msgid "Made it!"
+msgstr ""
+
+#: scripts/journey_screen.gd
+msgid "Didn't make it."
+msgstr ""
 
 #: scripts/main.gd
 #, c-format
@@ -1667,6 +1707,24 @@ msgstr[0] "%d círculo"
 msgstr[1] "%d círculos"
 
 #: scripts/play_map.gd
+#, c-format
+msgid "%d day on the road"
+msgid_plural "%d days on the road"
+msgstr[0] ""
+msgstr[1] ""
+
+#: scripts/play_map.gd
+msgid "Danger sense: the road looks quiet."
+msgstr ""
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Danger sense: %d encounter on the way."
+msgid_plural "Danger sense: %d encounters on the way."
+msgstr[0] ""
+msgstr[1] ""
+
+#: scripts/play_map.gd
 #: scripts/world_map.gd
 #, c-format
 msgid "Fishing: %s"
@@ -1887,6 +1945,29 @@ msgstr[1] "Tempo: %d dias à frente."
 #: scripts/sinoi_screen.gd
 msgid "Fish sense"
 msgstr "Faro de pesca"
+
+#: scripts/sinoi_screen.gd
+msgid "A sense for trouble on the road: first how much is waiting, then what it is, then how to slip past it."
+msgstr ""
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "Slips past %d encounter a trip."
+msgid_plural "Slips past %d encounters a trip."
+msgstr[0] ""
+msgstr[1] ""
+
+#: scripts/sinoi_screen.gd
+msgid "Knows what waits on the way."
+msgstr ""
+
+#: scripts/sinoi_screen.gd
+msgid "Knows how much waits on the way."
+msgstr ""
+
+#: scripts/sinoi_screen.gd
+msgid "Danger sense"
+msgstr ""
 
 #: scripts/sinoi_screen.gd
 msgid "Gifts from the White Roundies and trades with the Cruros. Any market buys them."
@@ -2325,6 +2406,14 @@ msgid "Go to this place. It costs money for every circle on the way."
 msgstr "Vá para este lugar. Cada círculo do caminho custa dinheiro."
 
 #: scripts/ui/explainers.gd
+msgid "On the road"
+msgstr ""
+
+#: scripts/ui/explainers.gd
+msgid "A trip takes a day for each circle, with a night under the stars in between. Things happen on the road, good and bad. Danger sense warns you ahead. Press Hurry to go faster."
+msgstr ""
+
+#: scripts/ui/explainers.gd
 msgid "Move fish up onto the buyer's crate to sell them. The chips show today's prices here. Fish left in your backpack are kept."
 msgstr "Suba os peixes para a caixa do comprador para vendê-los. As fichas mostram os preços de hoje aqui. Peixes deixados na mochila ficam com você."
 
@@ -2496,6 +2585,73 @@ msgstr "Câmbio"
 #: scripts/ui/money_info.gd
 msgid "Tap to close"
 msgstr "Toque para fechar"
+
+#: scripts/ui/road_escape.gd
+msgid "Fill the meter before time runs out!"
+msgstr ""
+
+#: scripts/ui/road_event_card.gd
+msgid "Slip past (Danger sense)"
+msgstr ""
+
+#: scripts/ui/road_event_card.gd
+msgid "Sinoi carries on."
+msgstr ""
+
+#: scripts/ui/road_event_card.gd
+#, c-format
+msgid "Lost %s."
+msgstr ""
+
+#: scripts/ui/road_event_card.gd
+#, c-format
+msgid "Got %s."
+msgstr ""
+
+#: scripts/ui/road_event_card.gd
+#, c-format
+msgid "Lost the %s."
+msgstr ""
+
+#: scripts/ui/road_event_card.gd
+#, c-format
+msgid "Lost %d XP."
+msgstr ""
+
+#: scripts/ui/road_event_card.gd
+#, c-format
+msgid "Gained %d XP."
+msgstr ""
+
+#: scripts/ui/road_event_card.gd
+#, c-format
+msgid "Lost %d energy bar."
+msgid_plural "Lost %d energy bars."
+msgstr[0] ""
+msgstr[1] ""
+
+#: scripts/ui/road_event_card.gd
+#, c-format
+msgid "Gained %d energy bar."
+msgid_plural "Gained %d energy bars."
+msgstr[0] ""
+msgstr[1] ""
+
+#: scripts/ui/road_event_card.gd
+#, c-format
+msgid "Lost %d day on the road."
+msgid_plural "Lost %d days on the road."
+msgstr[0] ""
+msgstr[1] ""
+
+#: scripts/ui/road_event_card.gd
+#, c-format
+msgid "Got a %s."
+msgstr ""
+
+#: scripts/ui/road_event_card.gd
+msgid "Nothing to take."
+msgstr ""
 
 #: scripts/ui/settings_gear.gd
 #: scripts/ui/settings_panel.gd
@@ -3831,6 +3987,363 @@ msgstr "Colecionador de bugigangas"
 #. data/achievements.json: trinket_collector.about
 msgid "Get every kind of trinket from the White Roundies."
 msgstr "Ganhe todos os tipos de bugigangas dos White Roundies."
+
+#. data/road_events.json: bagarisa_herd.title (an event on the road; kid friendly, plain words)
+msgid "A Bagarisa herd"
+msgstr ""
+
+#. data/road_events.json: bagarisa_herd.text (an event on the road; kid friendly, plain words)
+msgid "A herd of Bagarisa blocks the road. They smell terrible and don't want to move."
+msgstr ""
+
+#. data/road_events.json: bagarisa_herd: a choice (a button)
+msgid "Wait for them to pass"
+msgstr ""
+
+#. data/road_events.json: bagarisa_herd: a choice (a button)
+msgid "Run past them!"
+msgstr ""
+
+#. data/road_events.json: blue_wozens.title (an event on the road; kid friendly, plain words)
+msgid "The Blue Wozens"
+msgstr ""
+
+#. data/road_events.json: blue_wozens.text (an event on the road; kid friendly, plain words)
+msgid "Bandits in blue hats ask for a \"donation\". They'd rather take your balls than fight."
+msgstr ""
+
+#. data/road_events.json: blue_wozens: a choice (a button)
+#. data/road_events.json: smugglers: a choice (a button)
+msgid "Pay them"
+msgstr ""
+
+#. data/road_events.json: blue_wozens: a choice (a button)
+#. data/road_events.json: walking_skin: a choice (a button)
+#. data/road_events.json: aldemeri_bandits: a choice (a button)
+msgid "Run for it!"
+msgstr ""
+
+#. data/road_events.json: forway_patrol.title (an event on the road; kid friendly, plain words)
+msgid "A Forway patrol"
+msgstr ""
+
+#. data/road_events.json: forway_patrol.text (an event on the road; kid friendly, plain words)
+msgid "Forway guards stop Sinoi and ask to see his badge. It takes a long time."
+msgstr ""
+
+#. data/road_events.json: forway_patrol: a choice (a button)
+msgid "Wait for them"
+msgstr ""
+
+#. data/road_events.json: forway_patrol: a choice (a button)
+msgid "Give them a fish to hurry up"
+msgstr ""
+
+#. data/road_events.json: stray_egua.title (an event on the road; kid friendly, plain words)
+msgid "A stray Egua"
+msgstr ""
+
+#. data/road_events.json: stray_egua.text (an event on the road; kid friendly, plain words)
+msgid "A friendly Egua trots up and carries Sinoi's pack for a while."
+msgstr ""
+
+#. data/road_events.json: stray_egua: a choice (a button)
+msgid "Pat it"
+msgstr ""
+
+#. data/road_events.json: wozen_pack.title (an event on the road; kid friendly, plain words)
+msgid "A Wozen pack"
+msgstr ""
+
+#. data/road_events.json: wozen_pack.text (an event on the road; kid friendly, plain words)
+msgid "Wozens circle Sinoi's camp, sniffing at the fish in his backpack."
+msgstr ""
+
+#. data/road_events.json: wozen_pack: a choice (a button)
+#. data/road_events.json: pink_winga: a choice (a button)
+#. data/road_events.json: crocus: a choice (a button)
+msgid "Throw them a fish"
+msgstr ""
+
+#. data/road_events.json: wozen_pack: a choice (a button)
+msgid "Scare them off!"
+msgstr ""
+
+#. data/road_events.json: falling_greenbread.title (an event on the road; kid friendly, plain words)
+msgid "Falling Greenbread"
+msgstr ""
+
+#. data/road_events.json: falling_greenbread.text (an event on the road; kid friendly, plain words)
+msgid "A huge Greenbread fruit drops from high up. Look out!"
+msgstr ""
+
+#. data/road_events.json: falling_greenbread: a choice (a button)
+msgid "Dodge it!"
+msgstr ""
+
+#. data/road_events.json: village_festival.title (an event on the road; kid friendly, plain words)
+msgid "A village festival"
+msgstr ""
+
+#. data/road_events.json: village_festival.text (an event on the road; kid friendly, plain words)
+msgid "A village throws a party: free food, loud music and lots of dancing."
+msgstr ""
+
+#. data/road_events.json: village_festival: a choice (a button)
+msgid "Join in"
+msgstr ""
+
+#. data/road_events.json: village_festival: a choice (a button)
+msgid "Keep going"
+msgstr ""
+
+#. data/road_events.json: walking_skin.title (an event on the road; kid friendly, plain words)
+msgid "Walking Skin"
+msgstr ""
+
+#. data/road_events.json: walking_skin.text (an event on the road; kid friendly, plain words)
+msgid "A swarm of Walking Skin drifts out of Bahyum, right across the path."
+msgstr ""
+
+#. data/road_events.json: walking_skin: a choice (a button)
+msgid "Hide until they pass"
+msgstr ""
+
+#. data/road_events.json: pink_winga.title (an event on the road; kid friendly, plain words)
+msgid "Pink Winga"
+msgstr ""
+
+#. data/road_events.json: pink_winga.text (an event on the road; kid friendly, plain words)
+msgid "A flock of pink Winga circles overhead. They're beautiful, and they don't like visitors."
+msgstr ""
+
+#. data/road_events.json: pink_winga: a choice (a button)
+msgid "Keep low and walk on"
+msgstr ""
+
+#. data/road_events.json: waterfall_queue.title (an event on the road; kid friendly, plain words)
+msgid "The elevator queue"
+msgstr ""
+
+#. data/road_events.json: waterfall_queue.text (an event on the road; kid friendly, plain words)
+msgid "The Waterfall elevator has a long line, and Sanbians go first."
+msgstr ""
+
+#. data/road_events.json: waterfall_queue: a choice (a button)
+msgid "Wait in line"
+msgstr ""
+
+#. data/road_events.json: waterfall_queue: a choice (a button)
+msgid "Pay to skip the line"
+msgstr ""
+
+#. data/road_events.json: crocus.title (an event on the road; kid friendly, plain words)
+msgid "Crocus in the reeds"
+msgstr ""
+
+#. data/road_events.json: crocus.text (an event on the road; kid friendly, plain words)
+msgid "Two Crocus hide in the reeds, waiting for a snack."
+msgstr ""
+
+#. data/road_events.json: crocus: a choice (a button)
+msgid "Sneak across!"
+msgstr ""
+
+#. data/road_events.json: cruro_hunters.title (an event on the road; kid friendly, plain words)
+msgid "Cruro hunters"
+msgstr ""
+
+#. data/road_events.json: cruro_hunters.text (an event on the road; kid friendly, plain words)
+msgid "Cruro hunters block the path and grunt at Sinoi's backpack."
+msgstr ""
+
+#. data/road_events.json: cruro_hunters: a choice (a button)
+msgid "Trade them a fish"
+msgstr ""
+
+#. data/road_events.json: cruro_hunters: a choice (a button)
+msgid "Walk the long way round"
+msgstr ""
+
+#. data/road_events.json: guards_fishing.title (an event on the road; kid friendly, plain words)
+msgid "Guards gone fishing"
+msgstr ""
+
+#. data/road_events.json: guards_fishing.text (an event on the road; kid friendly, plain words)
+msgid "Off-duty Sanbi guards are fishing by the road and share their tricks."
+msgstr ""
+
+#. data/road_events.json: guards_fishing: a choice (a button)
+msgid "Fish with them"
+msgstr ""
+
+#. data/road_events.json: guards_fishing: a choice (a button)
+msgid "Wave and keep going"
+msgstr ""
+
+#. data/road_events.json: aldemeri_bandits.title (an event on the road; kid friendly, plain words)
+msgid "Aldemeri bandits"
+msgstr ""
+
+#. data/road_events.json: aldemeri_bandits.text (an event on the road; kid friendly, plain words)
+msgid "Bandits climb out of the Aldemeri ruins. They want Sinoi's tackle."
+msgstr ""
+
+#. data/road_events.json: aldemeri_bandits: a choice (a button)
+msgid "Hand it over"
+msgstr ""
+
+#. data/road_events.json: sandstorm.title (an event on the road; kid friendly, plain words)
+msgid "Sandstorm"
+msgstr ""
+
+#. data/road_events.json: sandstorm.text (an event on the road; kid friendly, plain words)
+msgid "A sandstorm hides the road. Sinoi can't see a thing."
+msgstr ""
+
+#. data/road_events.json: sandstorm: a choice (a button)
+msgid "Wait it out"
+msgstr ""
+
+#. data/road_events.json: sandstorm: a choice (a button)
+msgid "Push on through!"
+msgstr ""
+
+#. data/road_events.json: saynas.title (an event on the road; kid friendly, plain words)
+msgid "Playful Saynas"
+msgstr ""
+
+#. data/road_events.json: saynas.text (an event on the road; kid friendly, plain words)
+msgid "Saynas play in the sand: \"Pohw-pohhhww!\" One tags along for a while."
+msgstr ""
+
+#. data/road_events.json: saynas: a choice (a button)
+msgid "Play with them"
+msgstr ""
+
+#. data/road_events.json: sundeath_patrol.title (an event on the road; kid friendly, plain words)
+msgid "A Sundeath patrol"
+msgstr ""
+
+#. data/road_events.json: sundeath_patrol.text (an event on the road; kid friendly, plain words)
+msgid "A Sundeath patrol is looking for someone guilty, and they check every bag."
+msgstr ""
+
+#. data/road_events.json: sundeath_patrol: a choice (a button)
+msgid "Let them look"
+msgstr ""
+
+#. data/road_events.json: sundeath_patrol: a choice (a button)
+msgid "Pay a \"fine\""
+msgstr ""
+
+#. data/road_events.json: ptaina.title (an event on the road; kid friendly, plain words)
+msgid "A Ptaina"
+msgstr ""
+
+#. data/road_events.json: ptaina.text (an event on the road; kid friendly, plain words)
+msgid "A Ptaina stuns the fish around the boat, and the helmsman too."
+msgstr ""
+
+#. data/road_events.json: ptaina: a choice (a button)
+msgid "Hold on tight"
+msgstr ""
+
+#. data/road_events.json: ptaina: a choice (a button)
+msgid "Take the wheel!"
+msgstr ""
+
+#. data/road_events.json: white_roundies.title (an event on the road; kid friendly, plain words)
+msgid "White Roundies"
+msgstr ""
+
+#. data/road_events.json: white_roundies.text (an event on the road; kid friendly, plain words)
+msgid "White Roundies swim alongside the boat. They'll trade a treasure for some food."
+msgstr ""
+
+#. data/road_events.json: white_roundies: a choice (a button)
+msgid "Give them a fish"
+msgstr ""
+
+#. data/road_events.json: white_roundies: a choice (a button)
+msgid "Wave goodbye"
+msgstr ""
+
+#. data/road_events.json: sea_fog.title (an event on the road; kid friendly, plain words)
+msgid "Sea fog"
+msgstr ""
+
+#. data/road_events.json: sea_fog.text (an event on the road; kid friendly, plain words)
+msgid "Thick fog rolls in, and the boat slows to a crawl."
+msgstr ""
+
+#. data/road_events.json: sea_fog: a choice (a button)
+msgid "Wait for it to clear"
+msgstr ""
+
+#. data/road_events.json: sea_fog: a choice (a button)
+msgid "Steer through it!"
+msgstr ""
+
+#. data/road_events.json: smugglers.title (an event on the road; kid friendly, plain words)
+msgid "Smugglers"
+msgstr ""
+
+#. data/road_events.json: smugglers.text (an event on the road; kid friendly, plain words)
+msgid "Smugglers want some balls to make sure Sinoi forgets he saw them."
+msgstr ""
+
+#. data/road_events.json: smugglers: a choice (a button)
+msgid "Row away fast!"
+msgstr ""
+
+#. data/road_events.json: giant_sanbi.title (an event on the road; kid friendly, plain words)
+msgid "A giant Sanbi"
+msgstr ""
+
+#. data/road_events.json: giant_sanbi.text (an event on the road; kid friendly, plain words)
+msgid "A giant Sanbi rises next to the boat and stares right at Sinoi."
+msgstr ""
+
+#. data/road_events.json: giant_sanbi: a choice (a button)
+msgid "Stare back"
+msgstr ""
+
+#. data/road_events.json: omens.tracks (a sign or a rumour on the road)
+msgid "Fresh tracks cross the road. Something big came this way."
+msgstr ""
+
+#. data/road_events.json: omens.smoke (a sign or a rumour on the road)
+msgid "Smoke rises far away. Someone's cooking, or something's burning."
+msgstr ""
+
+#. data/road_events.json: omens.travellers (a sign or a rumour on the road)
+msgid "Travellers going the other way swap gossip with Sinoi."
+msgstr ""
+
+#. data/road_events.json: omens.bahyum_mood (a sign or a rumour on the road)
+msgid "A rumour: \"Bahyum's mood tracker hit 5 last week.\""
+msgstr ""
+
+#. data/road_events.json: omens.fuhraies (a sign or a rumour on the road)
+msgid "A rumour: \"A Fuhraies was seen near Fuhrair.\""
+msgstr ""
+
+#. data/road_events.json: omens.blue_wozens_den (a sign or a rumour on the road)
+msgid "A rumour: \"The Blue Wozens' den is near Fiera's Hut.\""
+msgstr ""
+
+#. data/road_events.json: omens.flingas (a sign or a rumour on the road)
+msgid "A rumour: \"Flingas in winter again. Something's coming.\""
+msgstr ""
+
+#. data/road_events.json: omens.walking_hearts (a sign or a rumour on the road)
+msgid "A rumour: \"Someone is selling Walking Hearts in Ganyrami.\""
+msgstr ""
+
+#. data/road_events.json: omens.stinger (a sign or a rumour on the road)
+msgid "A rumour: \"The Stinger beat a Sand Worm with his bare hands.\""
+msgstr ""
 
 #. data/credits.json: tagline (the text the main menu's Share sends)
 msgid "An active, touch-first pixel-art fishing game set in the world of #HusbandOutWorld."

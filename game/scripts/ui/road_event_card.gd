@@ -1,0 +1,130 @@
+class_name RoadEventCard
+extends Control
+## An encounter on the road (issue #253): the screen dims, a card says what
+## happened and offers its choices. A choice that's played (a short escape
+## fight) is marked with a ▶. After the choice the card says what it cost or
+## gave, and Go on closes it. It can't be closed without choosing: the road
+## doesn't wait (back does nothing while it's open).
+##
+##   var card := RoadEventCard.new()
+##   add_child(card)
+##   card.show_event(event, choices)          # from data/road_events.json
+##   card.chosen.connect(func(choice): ...)
+##   card.show_result(tr("Made it!"), lines)  # lines from RoadEvents.apply()
+##   card.done.connect(...)
+
+signal chosen(choice: Dictionary)
+signal done
+
+const WIDTH := 160.0
+
+var _box: VBoxContainer
+var _panel: PanelContainer
+
+
+func _ready() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	var dim := ColorRect.new()
+	dim.color = Color(0.03, 0.05, 0.09, 0.75)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(dim)
+	_panel = PanelContainer.new()
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("101d2c")
+	style.border_color = Color("e43b44")
+	style.set_border_width_all(1)
+	style.set_content_margin_all(6)
+	_panel.add_theme_stylebox_override("panel", style)
+	_panel.custom_minimum_size = Vector2(WIDTH, 0)
+	add_child(_panel)
+	_box = VBoxContainer.new()
+	_box.add_theme_constant_override("separation", 4)
+	_panel.add_child(_box)
+
+
+## Back while a card is open: handled, nothing happens (it must be answered).
+func go_back() -> bool:
+	return true
+
+
+func _clear() -> void:
+	for c in _box.get_children():
+		_box.remove_child(c)
+		c.queue_free()
+
+
+func _label(text: String, font_size: int, color: Color) -> Label:
+	var l := Label.new()
+	l.text = text
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size = Vector2(WIDTH - 12, 0)
+	l.add_theme_font_size_override("font_size", font_size)
+	l.add_theme_color_override("font_color", color)
+	return l
+
+
+func show_event(e: Dictionary, choices: Array) -> void:
+	_clear()
+	_box.add_child(_label(tr(str(e.get("title", ""))), 9, Color("ffd166")))
+	_box.add_child(_label(tr(str(e.get("text", ""))), 7, Color("eef6fa")))
+	for choice in choices:
+		var b := Button.new()
+		var words := tr("Slip past (Danger sense)") if choice.get("slip", false) else tr(str(choice.get("text", "")))
+		b.text = ("▶ " + words) if choice.has("play") else words
+		b.add_theme_font_size_override("font_size", 8)
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		b.custom_minimum_size = Vector2(0, 18)
+		b.focus_mode = Control.FOCUS_NONE
+		b.pressed.connect(func(): chosen.emit(choice))
+		_box.add_child(b)
+	_center.call_deferred()
+
+
+## What the choice did: an optional headline, then a line for each effect.
+func show_result(headline: String, lines: Array) -> void:
+	_clear()
+	if headline != "":
+		_box.add_child(_label(headline, 9, Color("ffd166")))
+	if lines.is_empty() and headline == "":
+		_box.add_child(_label(tr("Sinoi carries on."), 7, Color("eef6fa")))
+	for line in lines:
+		_box.add_child(_line(line))
+	var go := Button.new()
+	go.text = tr("Go on")
+	go.add_theme_font_size_override("font_size", 8)
+	go.focus_mode = Control.FOCUS_NONE
+	go.pressed.connect(func():
+		done.emit()
+		queue_free())
+	_box.add_child(go)
+	_center.call_deferred()
+
+
+## One effect, in words.
+func _line(l: Dictionary) -> Control:
+	var n := int(l.get("amount", 0))
+	var bad := Color("e43b44")
+	var good := Color("63c74d")
+	match str(l.get("what", "")):
+		"pearls":
+			return Money.text(tr("Lost %s.") if n < 0 else tr("Got %s."), [absi(n)], 7, bad if n < 0 else good, false)
+		"fish", "tackle":
+			return _label(tr("Lost the %s.") % str(l.get("name", "")), 7, bad)
+		"xp":
+			return _label((tr("Lost %d XP.") if n < 0 else tr("Gained %d XP.")) % absi(n), 7, bad if n < 0 else good)
+		"energy":
+			if n < 0:
+				return _label(tr_n("Lost %d energy bar.", "Lost %d energy bars.", -n) % -n, 7, bad)
+			return _label(tr_n("Gained %d energy bar.", "Gained %d energy bars.", n) % n, 7, good)
+		"days":
+			return _label(tr_n("Lost %d day on the road.", "Lost %d days on the road.", n) % n, 7, bad)
+		"trinket":
+			return _label(tr("Got a %s.") % str(l.get("name", "")), 7, good)
+	return _label(tr("Nothing to take."), 7, Color("c0cbdc"))
+
+
+func _center() -> void:
+	_panel.reset_size()
+	_panel.position = ((size - _panel.size) / 2.0).round()

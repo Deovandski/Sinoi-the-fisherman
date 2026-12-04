@@ -89,6 +89,16 @@ func _build() -> void:
 	if days > 0:
 		sense_text += " " + tr_n("Weather: %d day ahead.", "Weather: %d days ahead.", days) % days
 	_skill("sense", tr("Fish sense"), sense_text)
+	# Danger sense (issue #253): what's waiting on the road.
+	var danger := Skills.senses_danger(_save)
+	var danger_text := tr("A sense for trouble on the road: first how much is waiting, then what it is, then how to slip past it.")
+	if int(danger.slips) > 0:
+		danger_text += " " + tr_n("Slips past %d encounter a trip.", "Slips past %d encounters a trip.", int(danger.slips)) % int(danger.slips)
+	elif danger.names:
+		danger_text += " " + tr("Knows what waits on the way.")
+	elif danger.count:
+		danger_text += " " + tr("Knows how much waits on the way.")
+	_skill("danger", tr("Danger sense"), danger_text)
 	# Trinkets from the White Roundies (issue #161).
 	var mine := Roundies.owned(_save)
 	if not mine.is_empty():

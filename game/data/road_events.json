@@ -1,0 +1,192 @@
+{
+	"_about": "Events on the road between towns (issue #253; Deovandski, 2026-12-04: option B, 'Have events roll like weather', a new skill 'danger sense', 'Lost can be money, tackle, fish and experience. Also energy', travel takes days, and every West March group but one, since the game is for all ages). Adapted from the Vraki West March campaign's 'Events & Encounters' (one d12 table per region, a d6 roll per circle on long trips: 1 encounter, 2 a sign or omen) and its rumours; each event's 'source' names the row it comes from. The game's version is its own: plain words, kid friendly, and losses a fisherman can take. Each circle rolls once, from the day, the road and the circle (scripts/map/road_events.gd), like the weather, so reloading changes nothing and Danger sense can see it coming. 'chances': per circle, an encounter or else an omen. 'circles_per_day': how far Sinoi walks or sails a day (1: a circle is a day, Deovandski, 2026-12-04); every day after the first ends with a night on the road (sleeping rough). 'escape': a choice with 'play' is a short fight in that fight-box mode: the meter starts at 'start' and must fill within 'time' seconds at 'difficulty'. Effects: 'pearls' (a fixed amount, + or -), 'pearls_pct' (a share of the purse lost, at least 'min'), 'fish' (-1: the best fish in the backpack), 'fish_any' (-1: any fish), 'tackle' (-1: a piece of tackle; rods and reels are never taken), 'xp' and 'energy' (+ or -; XP never drops a level), 'days' (+1: a night lost on the road), 'trinket' (+1: a White Roundie trinket). A 'play' choice has 'win' and 'lose' effects. Danger sense (skills.json 'danger') counts the encounters ahead, then names them, then lets Sinoi slip past some. Every number is Claude's first guess: tune them here.",
+	"source": "https://github.com/Deovandski/Vraki-West-March-Campaign-D-D/blob/main/D%26D%20Campaign/07%20-%20Events%20%26%20Encounters.md",
+	"chances": {"encounter": 0.13, "omen": 0.07},
+	"circles_per_day": 1,
+	"escape": {"start": 0.35, "time": 20.0, "difficulty": 0.3},
+	"events": [
+		{
+			"id": "bagarisa_herd", "regions": ["Forway Plains & Roads"], "source": "Forway Plains & Roads 1",
+			"title": "A Bagarisa herd", "text": "A herd of Bagarisa blocks the road. They smell terrible and don't want to move.",
+			"choices": [
+				{"text": "Wait for them to pass", "do": {"energy": -1}},
+				{"text": "Run past them!", "play": "river_run", "win": {}, "lose": {"energy": -2}}
+			]
+		},
+		{
+			"id": "blue_wozens", "regions": ["Forway Plains & Roads", "Sanbi Coast & Swamps"], "source": "Forway Plains & Roads 2",
+			"title": "The Blue Wozens", "text": "Bandits in blue hats ask for a \"donation\". They'd rather take your balls than fight.",
+			"choices": [
+				{"text": "Pay them", "do": {"pearls_pct": 0.15, "min": 3}},
+				{"text": "Run for it!", "play": "leap_hold", "win": {}, "lose": {"pearls_pct": 0.3, "min": 5}}
+			]
+		},
+		{
+			"id": "forway_patrol", "regions": ["Forway Plains & Roads"], "source": "Forway Plains & Roads 3",
+			"title": "A Forway patrol", "text": "Forway guards stop Sinoi and ask to see his badge. It takes a long time.",
+			"choices": [
+				{"text": "Wait for them", "do": {"energy": -1}},
+				{"text": "Give them a fish to hurry up", "do": {"fish_any": -1}}
+			]
+		},
+		{
+			"id": "stray_egua", "regions": ["Forway Plains & Roads", "Freeish Forests"], "source": "Forway Plains & Roads 12",
+			"title": "A stray Egua", "text": "A friendly Egua trots up and carries Sinoi's pack for a while.",
+			"choices": [
+				{"text": "Pat it", "do": {"energy": 1}}
+			]
+		},
+		{
+			"id": "wozen_pack", "regions": ["Freeish Forests", "Forway Plains & Roads"], "source": "Freeish Forests 1",
+			"title": "A Wozen pack", "text": "Wozens circle Sinoi's camp, sniffing at the fish in his backpack.",
+			"choices": [
+				{"text": "Throw them a fish", "do": {"fish_any": -1}},
+				{"text": "Scare them off!", "play": "tire_it_out", "win": {}, "lose": {"fish": -1, "energy": -1}}
+			]
+		},
+		{
+			"id": "falling_greenbread", "regions": ["Freeish Forests"], "source": "Freeish Forests 4",
+			"title": "Falling Greenbread", "text": "A huge Greenbread fruit drops from high up. Look out!",
+			"choices": [
+				{"text": "Dodge it!", "play": "deep_drop", "win": {}, "lose": {"energy": -2}}
+			]
+		},
+		{
+			"id": "village_festival", "regions": ["Freeish Forests"], "source": "Freeish Forests 12",
+			"title": "A village festival", "text": "A village throws a party: free food, loud music and lots of dancing.",
+			"choices": [
+				{"text": "Join in", "do": {"energy": 2, "xp": 1}},
+				{"text": "Keep going", "do": {}}
+			]
+		},
+		{
+			"id": "walking_skin", "regions": ["Buhraies Plains"], "source": "Buhraies Plains 3",
+			"title": "Walking Skin", "text": "A swarm of Walking Skin drifts out of Bahyum, right across the path.",
+			"choices": [
+				{"text": "Hide until they pass", "do": {"energy": -1}},
+				{"text": "Run for it!", "play": "leap_hold", "win": {}, "lose": {"xp": -3}}
+			]
+		},
+		{
+			"id": "pink_winga", "regions": ["Buhraies Plains"], "source": "Buhraies Plains 5",
+			"title": "Pink Winga", "text": "A flock of pink Winga circles overhead. They're beautiful, and they don't like visitors.",
+			"choices": [
+				{"text": "Keep low and walk on", "do": {"energy": -1}},
+				{"text": "Throw them a fish", "do": {"fish_any": -1}}
+			]
+		},
+		{
+			"id": "waterfall_queue", "regions": ["Buhraies Plains"], "source": "Buhraies Plains 10",
+			"title": "The elevator queue", "text": "The Waterfall elevator has a long line, and Sanbians go first.",
+			"choices": [
+				{"text": "Wait in line", "do": {"energy": -1}},
+				{"text": "Pay to skip the line", "do": {"pearls": -5}}
+			]
+		},
+		{
+			"id": "crocus", "regions": ["Sanbi Coast & Swamps"], "source": "Sanbi Coast & Swamps 1",
+			"title": "Crocus in the reeds", "text": "Two Crocus hide in the reeds, waiting for a snack.",
+			"choices": [
+				{"text": "Sneak across!", "play": "current_crossing", "win": {}, "lose": {"fish": -1}},
+				{"text": "Throw them a fish", "do": {"fish_any": -1}}
+			]
+		},
+		{
+			"id": "cruro_hunters", "regions": ["Sanbi Coast & Swamps"], "source": "Sanbi Coast & Swamps 2",
+			"title": "Cruro hunters", "text": "Cruro hunters block the path and grunt at Sinoi's backpack.",
+			"choices": [
+				{"text": "Trade them a fish", "do": {"fish_any": -1, "pearls": 5}},
+				{"text": "Walk the long way round", "do": {"energy": -1}}
+			]
+		},
+		{
+			"id": "guards_fishing", "regions": ["Sanbi Coast & Swamps"], "source": "Sanbi Coast & Swamps 5",
+			"title": "Guards gone fishing", "text": "Off-duty Sanbi guards are fishing by the road and share their tricks.",
+			"choices": [
+				{"text": "Fish with them", "do": {"xp": 2, "energy": -1}},
+				{"text": "Wave and keep going", "do": {}}
+			]
+		},
+		{
+			"id": "aldemeri_bandits", "regions": ["Sanbi Coast & Swamps"], "source": "Sanbi Coast & Swamps 7",
+			"title": "Aldemeri bandits", "text": "Bandits climb out of the Aldemeri ruins. They want Sinoi's tackle.",
+			"choices": [
+				{"text": "Hand it over", "do": {"tackle": -1}},
+				{"text": "Run for it!", "play": "leap_hold", "win": {}, "lose": {"tackle": -1, "pearls_pct": 0.1, "min": 3}}
+			]
+		},
+		{
+			"id": "sandstorm", "regions": ["Desert"], "source": "Desert 6",
+			"title": "Sandstorm", "text": "A sandstorm hides the road. Sinoi can't see a thing.",
+			"choices": [
+				{"text": "Wait it out", "do": {"days": 1}},
+				{"text": "Push on through!", "play": "river_run", "win": {}, "lose": {"days": 1, "energy": -2}}
+			]
+		},
+		{
+			"id": "saynas", "regions": ["Desert"], "source": "Desert 9",
+			"title": "Playful Saynas", "text": "Saynas play in the sand: \"Pohw-pohhhww!\" One tags along for a while.",
+			"choices": [
+				{"text": "Play with them", "do": {"energy": 1, "xp": 1}}
+			]
+		},
+		{
+			"id": "sundeath_patrol", "regions": ["Desert"], "source": "Desert 12",
+			"title": "A Sundeath patrol", "text": "A Sundeath patrol is looking for someone guilty, and they check every bag.",
+			"choices": [
+				{"text": "Let them look", "do": {"fish_any": -1}},
+				{"text": "Pay a \"fine\"", "do": {"pearls_pct": 0.1, "min": 3}}
+			]
+		},
+		{
+			"id": "ptaina", "regions": ["Sea & Islands"], "source": "Sea & Islands 1",
+			"title": "A Ptaina", "text": "A Ptaina stuns the fish around the boat, and the helmsman too.",
+			"choices": [
+				{"text": "Hold on tight", "do": {"energy": -1}},
+				{"text": "Take the wheel!", "play": "wave_ride", "win": {"xp": 2}, "lose": {"energy": -2}}
+			]
+		},
+		{
+			"id": "white_roundies", "regions": ["Sea & Islands"], "source": "Sea & Islands 2",
+			"title": "White Roundies", "text": "White Roundies swim alongside the boat. They'll trade a treasure for some food.",
+			"choices": [
+				{"text": "Give them a fish", "do": {"fish_any": -1, "trinket": 1}},
+				{"text": "Wave goodbye", "do": {}}
+			]
+		},
+		{
+			"id": "sea_fog", "regions": ["Sea & Islands"], "source": "Sea & Islands 4",
+			"title": "Sea fog", "text": "Thick fog rolls in, and the boat slows to a crawl.",
+			"choices": [
+				{"text": "Wait for it to clear", "do": {"days": 1}},
+				{"text": "Steer through it!", "play": "current_crossing", "win": {}, "lose": {"days": 1, "energy": -1}}
+			]
+		},
+		{
+			"id": "smugglers", "regions": ["Sea & Islands"], "source": "Sea & Islands 9",
+			"title": "Smugglers", "text": "Smugglers want some balls to make sure Sinoi forgets he saw them.",
+			"choices": [
+				{"text": "Pay them", "do": {"pearls_pct": 0.1, "min": 3}},
+				{"text": "Row away fast!", "play": "wave_ride", "win": {}, "lose": {"pearls_pct": 0.2, "min": 5}}
+			]
+		},
+		{
+			"id": "giant_sanbi", "regions": ["Sea & Islands"], "source": "Sea & Islands 10",
+			"title": "A giant Sanbi", "text": "A giant Sanbi rises next to the boat and stares right at Sinoi.",
+			"choices": [
+				{"text": "Stare back", "do": {"xp": 3}}
+			]
+		}
+	],
+	"omens": [
+		{"id": "tracks", "text": "Fresh tracks cross the road. Something big came this way.", "source": "Events & Encounters: sign or omen"},
+		{"id": "smoke", "text": "Smoke rises far away. Someone's cooking, or something's burning.", "source": "Events & Encounters: sign or omen"},
+		{"id": "travellers", "text": "Travellers going the other way swap gossip with Sinoi.", "source": "Forway Plains & Roads 10"},
+		{"id": "bahyum_mood", "text": "A rumour: \"Bahyum's mood tracker hit 5 last week.\"", "source": "Rumours 1"},
+		{"id": "fuhraies", "text": "A rumour: \"A Fuhraies was seen near Fuhrair.\"", "source": "Rumours 2"},
+		{"id": "blue_wozens_den", "text": "A rumour: \"The Blue Wozens' den is near Fiera's Hut.\"", "source": "Rumours 3"},
+		{"id": "flingas", "text": "A rumour: \"Flingas in winter again. Something's coming.\"", "source": "Rumours 6"},
+		{"id": "walking_hearts", "text": "A rumour: \"Someone is selling Walking Hearts in Ganyrami.\"", "source": "Rumours 7"},
+		{"id": "stinger", "text": "A rumour: \"The Stinger beat a Sand Worm with his bare hands.\"", "source": "Rumours 8"}
+	]
+}
