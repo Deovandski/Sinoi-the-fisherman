@@ -13,7 +13,11 @@ same way, so the table stays the one source: this script reads it and writes
 - game/data/routes.json: every road and sea lane with its circle count (and
   the lanes that run off the map), plus where they came from;
 - game/assets/placeholder/map/world_map.png: the travel map (circles drawn)
-  at 720 x 360, a placeholder until the illustrator's pixel map.
+  at 720 x 360, a placeholder until the illustrator's pixel map. It's drawn
+  from Deovandski's version without the printed names (issue #228:
+  docs/art/source/world-map-no-text.jpg, the same picture as the Vraki map
+  to the pixel, minus the names), since the game writes the names on top;
+  --map picks another picture.
 
 The game can't read another repository when it runs, so these are generated
 copies: rerun this script when the Vraki table or map changes. Where places
@@ -32,6 +36,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW = "https://raw.githubusercontent.com/Deovandski/Vraki-West-March-Campaign-D-D/main/"
 README = "Maps/README.md"
 MAP = "Maps/web/west-march-map-2400.jpg"
+# The same map without the printed names (Deovandski, 2026-12-04, issue #228).
+MAP_NO_TEXT = os.path.join(ROOT, "docs", "art", "source", "world-map-no-text.jpg")
 OUT_ROUTES = os.path.join(ROOT, "game", "data", "routes.json")
 OUT_MAP = os.path.join(ROOT, "game", "assets", "placeholder", "map", "world_map.png")
 MAP_SIZE = (720, 360)
@@ -82,6 +88,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--vraki", help="a local clone of Deovandski/Vraki-West-March-Campaign-D-D (default: fetch from GitHub)")
     ap.add_argument("--no-map", action="store_true", help="only the routes")
+    ap.add_argument("--map", default=MAP_NO_TEXT, help="the picture to draw the map from (default: the version without names; 'vraki' for the Vraki map)")
     args = ap.parse_args()
     readme = read(README, args.vraki).decode("utf-8")
     routes, edges = routes_from(readme)
@@ -98,7 +105,8 @@ def main():
     print("wrote %s: %d routes, %d off the map" % (os.path.relpath(OUT_ROUTES, ROOT), len(routes), len(edges)))
     if not args.no_map:
         from PIL import Image
-        img = Image.open(io.BytesIO(read(MAP, args.vraki))).convert("RGB").resize(MAP_SIZE, Image.LANCZOS)
+        source = read(MAP, args.vraki) if args.map == "vraki" else open(args.map, "rb").read()
+        img = Image.open(io.BytesIO(source)).convert("RGB").resize(MAP_SIZE, Image.LANCZOS)
         # 128 colours picked from the map itself: a quarter of the size, and
         # the sea stays blue (ENDESGA 32's nearest colours turn it grey).
         img = img.quantize(colors=128, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
