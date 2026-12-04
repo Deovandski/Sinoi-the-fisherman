@@ -14,6 +14,7 @@ func _initialize() -> void:
 	_test_save()
 	await _test_view()
 	await _test_drop_guess()
+	_test_bags()
 	if _failures == 0:
 		print("All backpack tests passed.")
 	quit(1 if _failures > 0 else 0)
@@ -241,6 +242,47 @@ func _test_drop_guess() -> void:
 	_check(not view.bag.in_grid(d), "a fish dropped over the hand goes back to the hand")
 	view.queue_free()
 	await process_frame
+
+
+## The play backpacks (issue #192).
+func _test_bags() -> void:
+	var play := {"bag": "", "backpack": {}}
+	var start := Bags.backpack(play)
+	_check(start.size == Vector2i(6, 4), "a new game's backpack is 6 x 4 (got %s)" % str(start.size))
+	for i in 4:
+		var p := start.add_to_hand("sanbi")
+		_check(start.place(p, start.first_fit(p)), "Sanbi %d fits in the first backpack" % (i + 1))
+	var fifth := start.add_to_hand("sanbi")
+	var turned := start.add_to_hand("sanbi", 1)
+	_check(start.first_fit(fifth).x < 0 and start.first_fit(turned).x < 0, "a fifth Sanbi doesn't fit, either way round")
+	var sizes := []
+	var prices := []
+	for b in Bags.all():
+		var s := Bags.size_of(b)
+		sizes.append(s.x * s.y)
+		prices.append(int(b.pearls))
+		_check(s.x <= 9, "%s fits the screen (9 cells wide at most)" % b.id)
+	for i in range(1, sizes.size()):
+		_check(sizes[i] > sizes[i - 1] and prices[i] > prices[i - 1], "each backpack is bigger and dearer than the last")
+	# Buying: the fish keep their cells, the pearls go.
+	var packed := Bags.backpack(play)
+	var fish := packed.add_to_hand("sanbi", 0, {"value": 20})
+	packed.place(fish, Vector2i(3, 2))
+	play.backpack = packed.to_dict()
+	var save := {"pearls": 50, "play": play}
+	_check(not Bags.buy(save, "canvas"), "can't buy a backpack without the pearls")
+	save.pearls = 500
+	_check(not Bags.buy(save, "woven"), "can't buy the one he has")
+	_check(Bags.buy(save, "canvas") and int(save.pearls) == 380 and play.bag == "canvas", "buying the canvas backpack pays 120 and swaps it")
+	var bigger := Bags.backpack(play)
+	_check(bigger.size == Vector2i(6, 6) and bigger.placed().size() == 1 and bigger.placed()[0].cell == Vector2i(3, 2), "the fish stay where they were in the bigger backpack")
+	_check(not Bags.buy(save, "woven") and Bags.better(play).size() == Bags.all().size() - 2, "markets only sell bigger ones than his")
+	# An older save's 9 x 9 backpack shrinks to his bag; what doesn't fit waits in the hand.
+	var old := Backpack.new(Vector2i(9, 9))
+	old.place(old.add_to_hand("karkoi"), Vector2i(7, 7))
+	old.place(old.add_to_hand("karkoi"), Vector2i(0, 0))
+	var shrunk := Bags.backpack({"backpack": old.to_dict()})
+	_check(shrunk.size == Vector2i(6, 4) and shrunk.placed().size() == 1 and shrunk.hand().size() == 1, "an older save's bigger backpack shrinks, and nothing is lost")
 
 
 func _check(ok: bool, what: String) -> void:

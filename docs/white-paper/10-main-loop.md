@@ -120,6 +120,7 @@ Placeholder chiptune sound, made by `tools/sound_gen.py` (square, triangle and n
 - A fish's price = its catch value (quality and size from its pearl range, [chapter 06](06-fish-fights.md), 1.2x at night) × the region's factor × the day's swing.
 - **The market screen** lists every fish in the backpack with today's price here and how far today is from this market's usual price (green above, red below). Tap a fish to keep it (to sell somewhere that pays more); **Sell** sells the rest. After a trip it ends with **Sleep**; the Play map's pop-up at Sinoi's place always has the market (**Market: sell N fish** when the backpack has fish, #123). Every place has a market except Hifuna.
 - Selling adds the pearls to the catch log and the journal, so the Journal's average payoff counts trip catches too.
+- **Backpacks** ([#192](https://github.com/Deovandski/Sinoi-the-fisherman/issues/192)): under the fish, every market lists Sinoi's backpack and sells the bigger ones. He starts with room for 4 Sanbi ([chapter 08](08-backpack.md)).
 
 ![The end of a trip, rendered natively: Out of energy → To the market; the Sanbi market with today's prices (-14% today); sold; after Sleep, day 2 on the map.](img/2026-12-02-market.png)
 

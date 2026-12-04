@@ -39,7 +39,7 @@ func _ready() -> void:
 		_leave.call_deferred()
 		return
 	_night = bool(_trip.get("night", false))
-	_bag = Backpack.from_dict(_save.play.get("backpack", {}), Trip.backpack_size())
+	_bag = Bags.backpack(_save.play)
 
 	_scene = FishingScene.new()
 	_scene.set_anchors_preset(Control.PRESET_FULL_RECT)

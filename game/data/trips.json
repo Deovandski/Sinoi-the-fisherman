@@ -1,14 +1,10 @@
 {
-	"_about": "Fishing trips (issue #59; docs/white-paper/10-main-loop.md). 'fee': pearls a trip costs (bait and supplies). 'energy': bars Sinoi has after a night's sleep; each fish hooked (caught or lost) uses one, and the trip ends when they're gone. 'start_pearls': a new game's purse. 'night': until the night fish (Hash variants, issue #48) exist, night adds 'difficulty' (0..1 scale) to every fish's fight and multiplies its pearls by 'pearls'. 'backpack': the play backpack's size in cells. Deovandski chose fee 5, energy 10 (one bar per fish hooked) and 30 starting pearls on 2026-12-02, then 25 the same evening (the purse is set when Play starts a new game, issue #72); the night numbers are Claude's placeholder. Loans moved to loans.json (issues #84, #85).",
+	"_about": "Fishing trips (issue #59; docs/white-paper/10-main-loop.md). 'fee': pearls a trip costs (bait and supplies). 'energy': bars Sinoi has after a night's sleep; each fish hooked (caught or lost) uses one, and the trip ends when they're gone. 'start_pearls': a new game's purse. 'night': until the night fish (Hash variants, issue #48) exist, night adds 'difficulty' (0..1 scale) to every fish's fight and multiplies its pearls by 'pearls'. The play backpack's size comes from the backpack Sinoi has (backpack.json 'bags', issue #192). Deovandski chose fee 5, energy 10 (one bar per fish hooked) and 30 starting pearls on 2026-12-02, then 25 the same evening (the purse is set when Play starts a new game, issue #72); the night numbers are Claude's placeholder. Loans moved to loans.json (issues #84, #85).",
 	"fee": 5,
 	"energy": 10,
 	"start_pearls": 25,
 	"night": {
 		"difficulty": 0.15,
 		"pearls": 1.2
-	},
-	"backpack": [
-		9,
-		9
-	]
+	}
 }

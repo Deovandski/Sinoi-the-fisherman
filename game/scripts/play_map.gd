@@ -590,7 +590,7 @@ func _refresh_status() -> void:
 
 ## The backpack (issue #186): the same one trips fill, opened over the map.
 func _open_pack() -> void:
-	_bag = Backpack.from_dict(SaveManager.data.play.get("backpack", {}), Trip.backpack_size())
+	_bag = Bags.backpack(SaveManager.data.play)
 	_pack.open(_bag)
 
 
@@ -601,7 +601,7 @@ func _store_bag() -> void:
 
 
 func _refresh_pack_count() -> void:
-	var bag := Backpack.from_dict(SaveManager.data.get("play", {}).get("backpack", {}), Trip.backpack_size())
+	var bag := Bags.backpack(SaveManager.data.get("play", {}))
 	var count := bag.placed().size() + bag.hand().size()
 	_pack_button.text = str(count)
 	_pack_button.tooltip_text = tr_n("Backpack: %d fish", "Backpack: %d fish", count) % count

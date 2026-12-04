@@ -91,7 +91,7 @@ func _init() -> void:
 	_check(Trip.catch_value({"pearls": 10}, true) == 12 and Trip.catch_value({"pearls": 10}, false) == 10, "night catches are worth more")
 
 	# The catch's data rides along in the backpack and the save.
-	var bag := Backpack.new(Trip.backpack_size())
+	var bag := Backpack.new(Bags.size({}))
 	var piece := bag.add_to_hand("magatum", 0, {"quality": 2, "size_cm": 140.0, "value": 9})
 	bag.place(piece, Vector2i(0, 0))
 	var back := Backpack.from_dict(JSON.parse_string(JSON.stringify(bag.to_dict())))
