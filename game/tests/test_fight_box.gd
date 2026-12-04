@@ -94,7 +94,13 @@ func _test_transition() -> void:
 	stage._process(0.1)
 	_check(stage.mode.time > 0.0 and judged[0] == 1, "the new mode is playing")
 	stage.switch_to(FightCatalog.create("beat_notes", stage.pad_side(), {"seed": 1}, 0.5), "Section 3/3: Beat Notes")
-	_check(not stage._banner.contains("\n"), "no finger note when the gap stays the same")
+	_check(stage._banner.ends_with("\n" + TranslationServer.translate("Finger right on the box")), "every section says where the finger goes, even when it stays the same (issue #255)")
+	# A press under the box in a mode played right on it says where to play.
+	stage._process(FightStage.WARN_TIME + 0.1)
+	stage._banner = ""
+	stage._wrong_spot_at = -10000
+	_press(stage, Vector2(box.get_center().x, box.end.y + 10.0))
+	_check(stage._pad_touches.is_empty() and stage._banner == TranslationServer.translate("Finger right on the box"), "tapping under the box in Beat Notes says: finger right on the box")
 	stage.queue_free()
 
 

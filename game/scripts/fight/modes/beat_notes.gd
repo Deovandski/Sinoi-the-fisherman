@@ -116,12 +116,16 @@ func touch(index: int, at: Vector2, pressed: bool) -> float:
 				pop(n.end, tr("OK"), GREEN)
 				return num("gain", 0.05) * 0.6
 		return 0.0
-	var reach := num("radius", 10.0) + 4.0
-	for n in notes:
-		if n.state != "wait" or absf(now - n.t) > num("early", 0.35):
+	# The circle that's due soonest among those in reach (issue #255: a tap
+	# out of number order hits the circle it's on, not the next one in line).
+	var reach := num("radius", 10.0) + 6.0
+	var n: Dictionary = {}
+	for c in notes:
+		if c.state != "wait" or absf(now - c.t) > num("early", 0.35) or at.distance_to(c.pos) > reach:
 			continue
-		if at.distance_to(n.pos) > reach:
-			continue
+		if n.is_empty() or absf(now - c.t) < absf(now - n.t):
+			n = c
+	if not n.is_empty():
 		var error: float = now - n.t
 		if error < -num("ok", 0.18):
 			n.state = "done"
