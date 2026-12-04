@@ -17,6 +17,7 @@ func build() -> void:
 	box.add_child(label(tr("Settings"), 10, Color("f3e3b3")))
 	box.add_child(_slider_row(tr("Music"), "music_volume", ""))
 	box.add_child(_slider_row(tr("Sound effects"), "sounds_volume", "coin"))
+	box.add_child(_language_row())
 	var done := Button.new()
 	done.text = tr("Done")
 	done.pressed.connect(close)
@@ -52,6 +53,36 @@ func _slider_row(title: String, key: String, sample: String) -> VBoxContainer:
 			Sound.play(sample)
 		_save())
 	col.add_child(slider)
+	return col
+
+
+## The game's language (issue #212): the device's, or one of the series'
+## languages, each by its own name. Picking one saves it and redraws the
+## screen in it.
+func _language_row() -> VBoxContainer:
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 1)
+	col.add_child(label(tr("Language"), 8, Color("eef6fa")))
+	var pick := OptionButton.new()
+	pick.custom_minimum_size = Vector2(0, 16)
+	pick.add_item(tr("Device language"))
+	pick.set_item_metadata(0, "")
+	var langs := get_node_or_null("/root/Languages")
+	var chosen: String = langs.chosen_code() if langs != null else ""
+	for code in Languages.LIST:
+		pick.add_item(str(Languages.LIST[code][1]))
+		var i := pick.item_count - 1
+		pick.set_item_metadata(i, code)
+		if code == chosen:
+			pick.select(i)
+	if chosen == "":
+		pick.select(0)
+	pick.item_selected.connect(func(i: int):
+		var code := str(pick.get_item_metadata(i))
+		close()
+		if langs != null:
+			langs.choose(code))
+	col.add_child(pick)
 	return col
 
 

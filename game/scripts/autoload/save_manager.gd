@@ -17,7 +17,7 @@ signal changed
 signal message(text: String)
 
 const FORMAT := "sinoi-save"
-const VERSION := 27
+const VERSION := 28
 ## Imports only (the game's own save has no limit). 32 MB is about 200,000
 ## catches, far beyond any real game, and still keeps a wrong file (a video,
 ## say) from being read in whole (issue #134; it was 1 MB).
@@ -55,6 +55,9 @@ static func default_data() -> Dictionary:
 			# Volumes, 0..1 (issue #91; 0 = off).
 			"music_volume": 1.0,
 			"sounds_volume": 1.0,
+			# The game's language (issue #212): "" follows the device, or a
+			# code from Languages.LIST.
+			"language": "",
 		},
 		# Where Sinoi is on the world map (a place id in data/places.json).
 		"location": Travel.start(),

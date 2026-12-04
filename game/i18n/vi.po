@@ -1,0 +1,3378 @@
+# Sinoi the Fisherman: the game's strings in Tiếng Việt.
+# Written with tools/game_i18n.py from messages.pot (#212); see CLAUDE.md, "Translations".
+msgid ""
+msgstr ""
+"Project-Id-Version: Sinoi the Fisherman\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: scripts/achievements_screen.gd
+#: scripts/ai_info_screen.gd
+#: scripts/play_map.gd
+#: scripts/support_screen.gd
+msgid "< Home"
+msgstr "< Trang chủ"
+
+#: scripts/achievements_screen.gd
+#: scripts/main.gd
+msgid "Achievements"
+msgstr "Thành tựu"
+
+#: scripts/achievements_screen.gd
+#, c-format
+msgid "%d of %d"
+msgstr "%d / %d"
+
+#: scripts/achievements_screen.gd
+#, c-format
+msgid "Unlocked %s"
+msgstr "Đã mở khóa: %s"
+
+#: scripts/ai_disclosure_screen.gd
+msgid "< AI info"
+msgstr "< Thông tin AI"
+
+#: scripts/ai_disclosure_screen.gd
+msgid "Open it on the website"
+msgstr "Mở trên trang web"
+
+#: scripts/ai_info_screen.gd
+#: scripts/main.gd
+msgid "AI info"
+msgstr "Thông tin AI"
+
+#: scripts/ai_info_screen.gd
+msgid "This game is made by people, with help from an AI assistant, Claude (by Anthropic). In short:"
+msgstr "Trò chơi này do con người làm, với sự giúp đỡ của trợ lý AI Claude (của Anthropic). Tóm lại:"
+
+#: scripts/ai_info_screen.gd
+msgid "Read the full AI disclosure"
+msgstr "Đọc toàn bộ bản công bố về AI"
+
+#: scripts/assets_screen.gd
+#: scripts/debug_menu.gd
+#: scripts/journal_screen.gd
+#: scripts/sounds_screen.gd
+#: scripts/ui/ui_parts.gd
+#: scripts/world_map.gd
+msgid "< Back"
+msgstr "< Quay lại"
+
+#: scripts/assets_screen.gd
+msgid "Assets"
+msgstr "Tài nguyên"
+
+#: scripts/assets_screen.gd
+#, c-format
+msgid "AI %d · WIP %d · Done %d"
+msgstr "AI %d · Đang làm %d · Xong %d"
+
+#: scripts/assets_screen.gd
+#, c-format
+msgid "%s (%d)"
+msgstr "%s (%d)"
+
+#: scripts/assets_screen.gd
+#: scripts/play_map.gd
+#: scripts/trip_screen.gd
+msgid "Night"
+msgstr "Đêm"
+
+#: scripts/assets_screen.gd
+#: scripts/play_map.gd
+#: scripts/trip_screen.gd
+msgid "Day"
+msgstr "Ngày"
+
+#: scripts/assets_screen.gd
+msgid "No art here yet"
+msgstr "Chưa có hình ở đây"
+
+#: scripts/assets_screen.gd
+#, c-format
+msgid "%d frame"
+msgid_plural "%d frames"
+msgstr[0] "%d khung hình"
+
+#: scripts/autoload/achievement_toasts.gd
+msgid "Achievement unlocked"
+msgstr "Đã mở khóa thành tựu"
+
+#: scripts/autoload/save_manager.gd
+msgid "That file is too big to be a save."
+msgstr "Tệp đó quá lớn, không thể là bản lưu."
+
+#: scripts/autoload/save_manager.gd
+msgid "That file isn't valid save data (not JSON)."
+msgstr "Tệp đó không phải dữ liệu lưu hợp lệ (không phải JSON)."
+
+#: scripts/autoload/save_manager.gd
+msgid "That JSON isn't a Sinoi the Fisherman save."
+msgstr "JSON đó không phải bản lưu của Sinoi the Fisherman."
+
+#: scripts/autoload/save_manager.gd
+msgid "That save has no version number."
+msgstr "Bản lưu đó không có số phiên bản."
+
+#: scripts/autoload/save_manager.gd
+msgid "That save comes from a newer version of the game. Update the game first."
+msgstr "Bản lưu đó đến từ phiên bản mới hơn. Hãy cập nhật trò chơi trước."
+
+#: scripts/autoload/save_manager.gd
+msgid "Save loaded."
+msgstr "Đã tải bản lưu."
+
+#: scripts/autoload/save_manager.gd
+#, c-format
+msgid "Save downloaded as %s."
+msgstr "Đã tải bản lưu xuống thành %s."
+
+#: scripts/autoload/save_manager.gd
+#: scripts/debug_menu.gd
+msgid "Export save"
+msgstr "Xuất bản lưu"
+
+#: scripts/autoload/save_manager.gd
+msgid "JSON save"
+msgstr "Bản lưu JSON"
+
+#: scripts/autoload/save_manager.gd
+msgid "Export cancelled."
+msgstr "Đã hủy xuất."
+
+#: scripts/autoload/save_manager.gd
+msgid "Save exported."
+msgstr "Đã xuất bản lưu."
+
+#: scripts/autoload/save_manager.gd
+msgid "Save copied to the clipboard. Paste it into a .json file to keep it."
+msgstr "Đã chép bản lưu vào bộ nhớ tạm. Dán vào một tệp .json để giữ lại."
+
+#: scripts/autoload/save_manager.gd
+#: scripts/debug_menu.gd
+msgid "Import save"
+msgstr "Nhập bản lưu"
+
+#: scripts/autoload/save_manager.gd
+msgid "Import cancelled."
+msgstr "Đã hủy nhập."
+
+#: scripts/autoload/save_manager.gd
+msgid "Couldn't open that file. Try copying the save text and using Paste save."
+msgstr "Không mở được tệp đó. Thử chép văn bản bản lưu rồi dùng Dán bản lưu."
+
+#: scripts/backpack/backpack_view.gd
+msgid "No room to turn it here"
+msgstr "Không có chỗ để xoay ở đây"
+
+#: scripts/backpack/backpack_view.gd
+msgid "It doesn't fit there"
+msgstr "Chỗ đó không vừa"
+
+#: scripts/backpack/backpack_view.gd
+msgid "Nothing in hand"
+msgstr "Tay không cầm gì"
+
+#: scripts/backpack/backpack_view.gd
+#, c-format
+msgid "+%d more"
+msgstr "+%d nữa"
+
+#: scripts/backpack/pack_overlay.gd
+#: scripts/backpack_test.gd
+msgid "Turn"
+msgstr "Xoay"
+
+#: scripts/backpack/pack_overlay.gd
+#: scripts/backpack_test.gd
+#: scripts/trip_screen.gd
+msgid "Throw back"
+msgstr "Thả đi"
+
+#: scripts/backpack/pack_overlay.gd
+#: scripts/barter_screen.gd
+#: scripts/ui/settings_panel.gd
+msgid "Done"
+msgstr "Xong"
+
+#: scripts/backpack/pack_overlay.gd
+#, c-format
+msgid "Backpack %d/%d cells"
+msgstr "Ba lô %d/%d ô"
+
+#: scripts/backpack/pack_overlay.gd
+msgid "Drag the fish into the backpack, or throw it back."
+msgstr "Kéo cá vào ba lô, hoặc thả nó đi."
+
+#: scripts/backpack_test.gd
+#, c-format
+msgid "Backpack %d x %d"
+msgstr "Ba lô %d × %d"
+
+#: scripts/backpack_test.gd
+#, c-format
+msgid "Add %s"
+msgstr "Thêm %s"
+
+#: scripts/backpack_test.gd
+msgid "Empty"
+msgstr "Làm trống"
+
+#: scripts/backpack_test.gd
+msgid "Drag it into the backpack"
+msgstr "Kéo vào ba lô"
+
+#: scripts/backpack_test.gd
+#, c-format
+msgid "%d/%d cells, about"
+msgstr "%d/%d ô, khoảng"
+
+#: scripts/backpack_test.gd
+#: scripts/fish_test.gd
+#: scripts/touch_test.gd
+msgid "Results copied"
+msgstr "Đã chép kết quả"
+
+#: scripts/balls.gd
+#, c-format
+msgid "%.1f pearls"
+msgstr "%.1f bi Pearl"
+
+#: scripts/balls.gd
+#, c-format
+msgid "%d pearl"
+msgid_plural "%d pearls"
+msgstr[0] "%d bi Pearl"
+
+#: scripts/barter_screen.gd
+#: scripts/calendar_screen.gd
+#: scripts/embassy_screen.gd
+#: scripts/inn_screen.gd
+#: scripts/market_screen.gd
+#: scripts/roundie_screen.gd
+#: scripts/shark_screen.gd
+#: scripts/sinoi_screen.gd
+#: scripts/trip_screen.gd
+msgid "< Map"
+msgstr "< Bản đồ"
+
+#: scripts/barter_screen.gd
+#: scripts/play_map.gd
+msgid "Barter with a Cruro"
+msgstr "Đổi chác với một Cruro"
+
+#: scripts/barter_screen.gd
+msgid "*grunt*"
+msgstr "*ừ hự*"
+
+#: scripts/barter_screen.gd
+msgid "Cruros can't talk, but this one writes. Today's trades, from his journal:"
+msgstr "Cruro không biết nói, nhưng con này biết viết. Các vụ đổi hôm nay, chép từ sổ của nó:"
+
+#: scripts/barter_screen.gd
+msgid "A Hash fish counts as half: not every Cruro wants to eat one. Fish he gives go in your backpack."
+msgstr "Cá Hash chỉ tính nửa con: không phải Cruro nào cũng muốn ăn. Cá nó đưa sẽ vào ba lô của bạn."
+
+#: scripts/barter_screen.gd
+#, c-format
+msgid "%d %s for %s"
+msgstr "%d con %s lấy %s"
+
+#: scripts/barter_screen.gd
+msgid "Trade"
+msgstr "Đổi"
+
+#: scripts/barter_screen.gd
+#, c-format
+msgid "Have %s/%d"
+msgstr "Có %s/%d"
+
+#: scripts/barter_screen.gd
+#, c-format
+msgid "a %s %s"
+msgstr "một con %s %s"
+
+#: scripts/barter_screen.gd
+#, c-format
+msgid "Traded. The %s is in your backpack's hand: pack it on the map."
+msgstr "Đã đổi. %s đang ở tay ba lô: xếp nó trên bản đồ."
+
+#: scripts/barter_screen.gd
+#, c-format
+msgid "Traded for the %s. %s Any market buys it."
+msgstr "Đã đổi lấy %s. %s Chợ nào cũng mua."
+
+#: scripts/bedtime.gd
+#, c-format
+msgid "Home in %s"
+msgstr "Nhà ở %s"
+
+#: scripts/bedtime.gd
+msgid "Under the stars"
+msgstr "Dưới trời sao"
+
+#: scripts/bedtime.gd
+msgid "*ptoo*"
+msgstr "*phì*"
+
+#: scripts/bedtime.gd
+#: scripts/intro.gd
+msgid "z"
+msgstr "z"
+
+#: scripts/bedtime.gd
+#: scripts/intro.gd
+msgid "Z"
+msgstr "Z"
+
+#: scripts/bedtime.gd
+msgid "Tap to wake up"
+msgstr "Chạm để thức dậy"
+
+#: scripts/calendar_screen.gd
+#: scripts/play_map.gd
+msgid "Calendar"
+msgstr "Lịch"
+
+#: scripts/calendar_screen.gd
+msgid "Month before"
+msgstr "Tháng trước"
+
+#: scripts/calendar_screen.gd
+msgid "Month after"
+msgstr "Tháng sau"
+
+#: scripts/calendar_screen.gd
+#, c-format
+msgid "%s, %d %s"
+msgstr "%s, %d %s"
+
+#: scripts/calendar_screen.gd
+#, c-format
+msgid "%d fish on %d days this month"
+msgstr "%d con cá trong %d ngày tháng này"
+
+#: scripts/calendar_screen.gd
+msgid "No fish caught this month yet"
+msgstr "Tháng này chưa câu được con nào"
+
+#: scripts/debug_menu.gd
+#: scripts/main.gd
+msgid "Debug"
+msgstr "Gỡ lỗi"
+
+#: scripts/debug_menu.gd
+msgid "Test screens"
+msgstr "Màn hình thử"
+
+#: scripts/debug_menu.gd
+msgid "Fish test"
+msgstr "Thử cá"
+
+#: scripts/debug_menu.gd
+msgid "Fight box: try the modes"
+msgstr "Ô vật lộn: thử các chế độ"
+
+#: scripts/debug_menu.gd
+msgid "Backpack test"
+msgstr "Thử ba lô"
+
+#: scripts/debug_menu.gd
+msgid "World map"
+msgstr "Bản đồ thế giới"
+
+#: scripts/debug_menu.gd
+#: scripts/journal_screen.gd
+#: scripts/sinoi_screen.gd
+msgid "Journal"
+msgstr "Nhật ký"
+
+#: scripts/debug_menu.gd
+msgid "Assets: all the art"
+msgstr "Tài nguyên: toàn bộ hình"
+
+#: scripts/debug_menu.gd
+msgid "Intro (webcomic)"
+msgstr "Mở đầu (truyện tranh web)"
+
+#: scripts/debug_menu.gd
+msgid "Sounds: music and effects"
+msgstr "Âm thanh: nhạc và hiệu ứng"
+
+#: scripts/debug_menu.gd
+msgid "Save"
+msgstr "Bản lưu"
+
+#: scripts/debug_menu.gd
+msgid "Reset save"
+msgstr "Đặt lại bản lưu"
+
+#: scripts/debug_menu.gd
+msgid "Paste save"
+msgstr "Dán bản lưu"
+
+#: scripts/debug_menu.gd
+msgid "Save reset."
+msgstr "Đã đặt lại bản lưu."
+
+#: scripts/embassy_screen.gd
+#: scripts/play_map.gd
+msgid "Forway embassy"
+msgstr "Đại sứ quán Forway"
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "%s embassy. Forway lends, and pays bounties on Hash fish."
+msgstr "Đại sứ quán %s. Forway cho vay, và trả tiền thưởng cho cá Hash."
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "Closed: it's Forrday, the rest day. The embassy opens again tomorrow: %s"
+msgstr "Đóng cửa: hôm nay là Forrday, ngày nghỉ. Đại sứ quán mở lại ngày mai: %s"
+
+#: scripts/embassy_screen.gd
+msgid "Forway loan"
+msgstr "Khoản vay Forway"
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "You owe Forway %s"
+msgstr "Bạn nợ Forway %s"
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "It grows %d%% a day. %d%% of everything you sell or hand in goes to Forway until it's paid."
+msgstr "Nó tăng %d%% mỗi ngày. Đến khi trả xong, %d%% mọi thứ bạn bán hay nộp sẽ về Forway."
+
+#: scripts/embassy_screen.gd
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Pay it all: %s"
+msgstr "Trả hết: %s"
+
+#: scripts/embassy_screen.gd
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Pay what you have: %s"
+msgstr "Trả số đang có: %s"
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "One loan at a time, %d%% a day. Until it's paid, %d%% of everything you sell or hand in goes to Forway."
+msgstr "Mỗi lần một khoản vay, %d%% mỗi ngày. Đến khi trả xong, %d%% mọi thứ bạn bán hay nộp sẽ về Forway."
+
+#: scripts/embassy_screen.gd
+msgid "The guard has heard about Itanema. Forway can lend you what you're short of paying the loan sharks."
+msgstr "Lính gác đã nghe chuyện Itanema. Forway có thể cho bạn vay phần còn thiếu để trả bọn cho vay nặng lãi."
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "Borrow the ransom: %s"
+msgstr "Vay tiền chuộc: %s"
+
+#: scripts/embassy_screen.gd
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Borrow %s"
+msgstr "Vay %s"
+
+#: scripts/embassy_screen.gd
+msgid "Today's Hash bounties"
+msgstr "Tiền thưởng Hash hôm nay"
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "Reward: %s"
+msgstr "Phần thưởng: %s"
+
+#: scripts/embassy_screen.gd
+msgid "Paid"
+msgstr "Đã trả"
+
+#: scripts/embassy_screen.gd
+msgid "Hand in"
+msgstr "Nộp"
+
+#: scripts/embassy_screen.gd
+msgid "Bring one"
+msgstr "Mang một con tới"
+
+#: scripts/embassy_screen.gd
+msgid "New bounties every day, and every embassy posts its own."
+msgstr "Tiền thưởng mới mỗi ngày, mỗi đại sứ quán có phần riêng."
+
+#: scripts/fight/fight_stage.gd
+msgid "Finger right on the box"
+msgstr "Ngón tay ngay trên ô"
+
+#: scripts/fight/fight_stage.gd
+msgid "Finger under the box"
+msgstr "Ngón tay dưới ô"
+
+#: scripts/fight/fight_stage.gd
+msgid "Touch under the box to start"
+msgstr "Chạm dưới ô để bắt đầu"
+
+#: scripts/fight/fight_stage.gd
+msgid "Touch the box to start"
+msgstr "Chạm vào ô để bắt đầu"
+
+#: scripts/fight/fight_stage.gd
+#, c-format
+msgid "Starting in %d..."
+msgstr "Bắt đầu sau %d..."
+
+#: scripts/fight/modes/beat_notes.gd
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Miss"
+msgstr ""
+
+#: scripts/fight/modes/beat_notes.gd
+msgid "Follow the ball"
+msgstr ""
+
+#: scripts/fight/modes/beat_notes.gd
+msgid "Break"
+msgstr ""
+
+#: scripts/fight/modes/beat_notes.gd
+#: scripts/fish_test.gd
+#: scripts/touch_test.gd
+msgid "OK"
+msgstr ""
+
+#: scripts/fight/modes/beat_notes.gd
+msgid "Early"
+msgstr ""
+
+#: scripts/fight/modes/beat_notes.gd
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Perfect"
+msgstr ""
+
+#: scripts/fight/modes/beat_notes.gd
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Good"
+msgstr ""
+
+#: scripts/fight/modes/cast_length.gd
+#: scripts/fight/modes/slingshot_cast.gd
+msgid "Perfect!"
+msgstr ""
+
+#: scripts/fight/modes/cast_length.gd
+#: scripts/fight/modes/slingshot_cast.gd
+msgid "In!"
+msgstr ""
+
+#: scripts/fight/modes/cast_length.gd
+msgid "Too short"
+msgstr ""
+
+#: scripts/fight/modes/cast_length.gd
+msgid "Too long"
+msgstr ""
+
+#: scripts/fight/modes/cast_length.gd
+#: scripts/fight/modes/slingshot_cast.gd
+msgid "It swam off"
+msgstr ""
+
+#: scripts/fight/modes/coral_spiral.gd
+msgid "Dive!"
+msgstr ""
+
+#: scripts/fight/modes/coral_spiral.gd
+msgid "Ouch!"
+msgstr ""
+
+#: scripts/fight/modes/coral_spiral.gd
+msgid "Turn the coral!"
+msgstr ""
+
+#: scripts/fight/modes/crab_thieves.gd
+msgid "A bite out of your fish!"
+msgstr ""
+
+#: scripts/fight/modes/crab_thieves.gd
+msgid "Bonk!"
+msgstr ""
+
+#: scripts/fight/modes/current_crossing.gd
+msgid "Across!"
+msgstr ""
+
+#: scripts/fight/modes/current_crossing.gd
+#: scripts/fight/modes/deep_drop.gd
+msgid "Bump!"
+msgstr ""
+
+#: scripts/fight/modes/current_crossing.gd
+msgid "The current pulls: keep going!"
+msgstr ""
+
+#: scripts/fight/modes/deep_drop.gd
+#, c-format
+msgid "%d m"
+msgstr ""
+
+#: scripts/fight/modes/depth_lane.gd
+msgid "Follow the lane"
+msgstr ""
+
+#: scripts/fight/modes/harpoon_swing.gd
+msgid "Bullseye!"
+msgstr ""
+
+#: scripts/fight/modes/harpoon_swing.gd
+msgid "Hit!"
+msgstr ""
+
+#: scripts/fight/modes/harpoon_swing.gd
+#: scripts/fight/modes/shadow_taps.gd
+#: scripts/fight/modes/slingshot_cast.gd
+msgid "Missed"
+msgstr ""
+
+#: scripts/fight/modes/harpoon_swing.gd
+msgid "It dove!"
+msgstr ""
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Nothing's interested"
+msgstr ""
+
+#: scripts/fight/modes/ice_jig.gd
+#: scripts/fight/modes/reef_slide.gd
+msgid "Hooked!"
+msgstr ""
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Snap!"
+msgstr ""
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Up through the ice!"
+msgstr ""
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Spooked it"
+msgstr ""
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Flick!"
+msgstr ""
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Slow"
+msgstr ""
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Faster"
+msgstr ""
+
+#: scripts/fight/modes/knot_tying.gd
+msgid "A neat knot!"
+msgstr ""
+
+#: scripts/fight/modes/knot_tying.gd
+msgid "Too slow"
+msgstr ""
+
+#: scripts/fight/modes/knot_tying.gd
+msgid "Slipped"
+msgstr ""
+
+#: scripts/fight/modes/knot_tying.gd
+msgid "Trace the knot"
+msgstr ""
+
+#: scripts/fight/modes/leap_hold.gd
+msgid "Back into the wave!"
+msgstr ""
+
+#: scripts/fight/modes/line_guard.gd
+#: scripts/fight/modes/river_run.gd
+msgid "Snag!"
+msgstr ""
+
+#: scripts/fight/modes/net_sweep.gd
+msgid "Ouch! Spiny!"
+msgstr ""
+
+#: scripts/fight/modes/net_sweep.gd
+msgid "Combo!"
+msgstr ""
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "CRANK IT!"
+msgstr ""
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "RUN!"
+msgstr ""
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "SNAP!"
+msgstr ""
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Cranking!"
+msgstr ""
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Onto the disc!"
+msgstr ""
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Faster!"
+msgstr ""
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Ease off!"
+msgstr ""
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Let it run..."
+msgstr ""
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Reeling"
+msgstr ""
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Spin clockwise"
+msgstr ""
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Other way!"
+msgstr ""
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Too fast!"
+msgstr ""
+
+#: scripts/fight/modes/river_run.gd
+msgid "Nice!"
+msgstr ""
+
+#: scripts/fight/modes/scale_colours.gd
+msgid "Wrong colour!"
+msgstr ""
+
+#: scripts/fight/modes/scale_colours.gd
+msgid "Dropped!"
+msgstr ""
+
+#: scripts/fight/modes/shadow_taps.gd
+#: scripts/ui/festival_notice.gd
+msgid "Got it"
+msgstr ""
+
+#: scripts/fight/modes/shadow_taps.gd
+msgid "Just a ripple"
+msgstr ""
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Shake!"
+msgstr ""
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Rub back and forth!"
+msgstr ""
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Great shaking!"
+msgstr ""
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Harder fills faster!"
+msgstr ""
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Harder!"
+msgstr ""
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Shake the phone"
+msgstr ""
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Rub back and forth"
+msgstr ""
+
+#: scripts/fight/modes/slide_guide.gd
+msgid "Back on the ring!"
+msgstr ""
+
+#: scripts/fight/modes/spinning_snag.gd
+msgid "Clash!"
+msgstr ""
+
+#: scripts/fight/modes/spinning_snag.gd
+msgid "Tied!"
+msgstr ""
+
+#: scripts/fight/modes/spinning_snag.gd
+msgid "It's loosening"
+msgstr ""
+
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Half"
+msgstr ""
+
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Drumroll! Tap fast!"
+msgstr ""
+
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Centre and edge at once!"
+msgstr ""
+
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Wrong"
+msgstr ""
+
+#: scripts/fight/modes/tire_it_out.gd
+msgid "It ran for open water!"
+msgstr ""
+
+#: scripts/fight/modes/tire_it_out.gd
+msgid "Turned back!"
+msgstr ""
+
+#: scripts/fight/modes/tire_it_out.gd
+msgid "Too tired"
+msgstr ""
+
+#: scripts/fight/modes/twin_drift.gd
+msgid "Both squares!"
+msgstr ""
+
+#: scripts/fight/modes/twin_drift.gd
+msgid "Index + middle finger"
+msgstr ""
+
+#: scripts/fight/modes/twin_drift.gd
+msgid "Find the squares"
+msgstr ""
+
+#: scripts/fight/modes/wake_trail.gd
+msgid "Follow the wake"
+msgstr ""
+
+#: scripts/fight/modes/wake_trail.gd
+msgid "Back in the wake!"
+msgstr ""
+
+#: scripts/fight/modes/wake_trail.gd
+msgid "Wrong way!"
+msgstr ""
+
+#: scripts/fight/modes/wake_trail.gd
+msgid "Keep up!"
+msgstr ""
+
+#: scripts/fight/modes/wave_ride.gd
+msgid "Smooth!"
+msgstr ""
+
+#: scripts/fight/modes/wave_ride.gd
+msgid "Splash!"
+msgstr ""
+
+#: scripts/fight/modes/wave_ride.gd
+msgid "Too slow! Dive down the waves."
+msgstr ""
+
+#: scripts/fight/modes/weed_cut.gd
+msgid "In the net!"
+msgstr ""
+
+#: scripts/fight/modes/weed_cut.gd
+msgid "Missed the net"
+msgstr ""
+
+#: scripts/fight/modes/weed_cut.gd
+msgid "The weed dragged it off"
+msgstr ""
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "%d section"
+msgid_plural "%d sections"
+msgstr[0] ""
+
+#: scripts/fish_test.gd
+#: scripts/trip_screen.gd
+#, c-format
+msgid "Section %d/%d: %s"
+msgstr ""
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "\nStrong finish! Head start +%d%%"
+msgstr ""
+
+#: scripts/fish_test.gd
+#: scripts/trip_screen.gd
+#, c-format
+msgid "Caught %s!"
+msgstr ""
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "+%s"
+msgstr ""
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "Streak %d (best %d)"
+msgstr ""
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "\nStreak of %d lost"
+msgstr ""
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "%s got away%s"
+msgstr ""
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "Won %d Lost %d Streak %d Lv %.1f"
+msgstr ""
+
+#: scripts/game_over.gd
+msgid "Game over"
+msgstr ""
+
+#: scripts/game_over.gd
+msgid "The days ran out. Sinoi couldn't pay the loan sharks, and he never saw Itanema again."
+msgstr ""
+
+#: scripts/game_over.gd
+#, c-format
+msgid "He fished for %d day."
+msgid_plural "He fished for %d days."
+msgstr[0] ""
+
+#: scripts/game_over.gd
+msgid "Start again from zero"
+msgstr ""
+
+#: scripts/inn_screen.gd
+#: scripts/market_screen.gd
+#: scripts/play_map.gd
+#: scripts/trip_screen.gd
+msgid "Sleep"
+msgstr ""
+
+#: scripts/inn_screen.gd
+#, c-format
+msgid "A bed for the night in %s. Energy now: %d of %d."
+msgstr ""
+
+#: scripts/inn_screen.gd
+#, c-format
+msgid "%s lasts until he sleeps again."
+msgstr ""
+
+#: scripts/inn_screen.gd
+#: scripts/play_map.gd
+msgid "Sleep at home (free)"
+msgstr ""
+
+#: scripts/inn_screen.gd
+#, c-format
+msgid "Back home in %s, Sinoi sleeps for free and wakes with full energy."
+msgstr ""
+
+#: scripts/inn_screen.gd
+#, c-format
+msgid "Wake with %d energy."
+msgstr ""
+
+#: scripts/inn_screen.gd
+#, c-format
+msgid "Stay: %s"
+msgstr ""
+
+#: scripts/inn_screen.gd
+msgid "Sleep outside"
+msgstr ""
+
+#: scripts/inn_screen.gd
+#, c-format
+msgid "Free, cold and hungry. Wake with %d energy."
+msgstr ""
+
+#: scripts/intro.gd
+#: scripts/itanema.gd
+msgid "Skip"
+msgstr ""
+
+#: scripts/intro.gd
+msgid "*yawn*"
+msgstr ""
+
+#: scripts/intro.gd
+msgid "*chew*"
+msgstr ""
+
+#: scripts/intro.gd
+msgid "Time to fish."
+msgstr ""
+
+#: scripts/itanema.gd
+msgid "Go on"
+msgstr ""
+
+#: scripts/itanema.gd
+msgid "Sinoi. You were late, so we came by your house. Your girl is with us now."
+msgstr ""
+
+#: scripts/itanema.gd
+msgid "The loan sharks have Itanema."
+msgstr ""
+
+#: scripts/itanema.gd
+#, c-format
+msgid "Pay them everything you owe within %d day, by %s, or you'll never see her again."
+msgid_plural "Pay them everything you owe within %d days, by %s, or you'll never see her again."
+msgstr[0] ""
+
+#: scripts/itanema.gd
+msgid "Short of pearls? A Forway embassy can lend you the rest."
+msgstr ""
+
+#: scripts/itanema.gd
+msgid "Winga mail for Sinoi"
+msgstr ""
+
+#: scripts/itanema.gd
+msgid "*crack*"
+msgstr ""
+
+#: scripts/itanema.gd
+msgid "Papa?"
+msgstr ""
+
+#: scripts/itanema.gd
+msgid "PAPA!"
+msgstr ""
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "%d of %d fish found - %d caught in all"
+msgstr ""
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Fish sense: %s"
+msgstr ""
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Seen around %s. Not caught yet."
+msgstr ""
+
+#: scripts/journal_screen.gd
+msgid "Not caught yet."
+msgstr ""
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Caught: %d   Best: %s"
+msgstr ""
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Biggest: %.1f cm (%s)"
+msgstr ""
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Average payoff: %s"
+msgstr ""
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "First caught: %s"
+msgstr ""
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Region: %s"
+msgstr ""
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Read more on %s"
+msgstr ""
+
+#: scripts/main.gd
+msgid "A Husband Out of This World"
+msgstr ""
+
+#: scripts/main.gd
+msgid "Sinoi the Fisherman"
+msgstr ""
+
+#: scripts/main.gd
+#, c-format
+msgid "Pre-production build %s"
+msgstr ""
+
+#: scripts/main.gd
+msgid "New version ready: tap to update"
+msgstr ""
+
+#: scripts/main.gd
+msgid "Play"
+msgstr ""
+
+#: scripts/main.gd
+#: scripts/support_screen.gd
+msgid "Support us"
+msgstr ""
+
+#: scripts/main.gd
+msgid "Share"
+msgstr ""
+
+#: scripts/main.gd
+msgid "GitHub"
+msgstr ""
+
+#: scripts/main.gd
+msgid "Website"
+msgstr ""
+
+#: scripts/main.gd
+#, c-format
+msgid "%s   Catches: %d"
+msgstr ""
+
+#: scripts/main.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "At %s"
+msgstr ""
+
+#: scripts/main.gd
+#, c-format
+msgid "Sinoi the Fisherman: %s"
+msgstr ""
+
+#: scripts/map/inn.gd
+#, c-format
+msgid "+%d XP a fish"
+msgstr ""
+
+#: scripts/map/inn.gd
+#, c-format
+msgid "+%d fish sense"
+msgstr ""
+
+#: scripts/map/inn.gd
+#, c-format
+msgid "+%d%% market prices"
+msgstr ""
+
+#: scripts/map/seasons.gd
+#: scripts/map/weather.gd
+#, c-format
+msgid "More %s."
+msgstr ""
+
+#: scripts/map/seasons.gd
+#: scripts/map/weather.gd
+#, c-format
+msgid "Fewer %s."
+msgstr ""
+
+#: scripts/map/seasons.gd
+#: scripts/map/weather.gd
+#, c-format
+msgid "No %s."
+msgstr ""
+
+#: scripts/map/travel.gd
+msgid "Too cold for Sinoi. He'll never go there."
+msgstr ""
+
+#: scripts/map/travel.gd
+msgid "Too hot for Sinoi. He'll never go there."
+msgstr ""
+
+#: scripts/map/travel.gd
+msgid "Too dangerous for Sinoi. He'll never go there."
+msgstr ""
+
+#: scripts/map/travel.gd
+msgid "Shore"
+msgstr ""
+
+#. data/places.json: SweetLake.water
+#: scripts/map/travel.gd
+msgid "Lake"
+msgstr ""
+
+#: scripts/map/travel.gd
+msgid "River"
+msgstr ""
+
+#: scripts/map/travel.gd
+msgid "Ocean"
+msgstr ""
+
+#: scripts/map/vraki_date.gd
+#, c-format
+msgid "%dth"
+msgstr ""
+
+#: scripts/map/vraki_date.gd
+#, c-format
+msgid "%dst"
+msgstr ""
+
+#: scripts/map/vraki_date.gd
+#, c-format
+msgid "%dnd"
+msgstr ""
+
+#: scripts/map/vraki_date.gd
+#, c-format
+msgid "%drd"
+msgstr ""
+
+#: scripts/map/vraki_date.gd
+#, c-format
+msgid "%s %s, %d %s"
+msgstr ""
+
+#: scripts/map/weather.gd
+msgid "Harder fights."
+msgstr ""
+
+#: scripts/map/weather.gd
+msgid "Easier fights."
+msgstr ""
+
+#: scripts/map/weather.gd
+msgid "Hash fish"
+msgstr ""
+
+#: scripts/map/weather.gd
+msgid "Fish bite as usual."
+msgstr ""
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "%s market"
+msgstr ""
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "%s. Prices change every day, and every market pays its own. Tap a fish to keep it."
+msgstr ""
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sell: %s"
+msgstr ""
+
+#: scripts/market_screen.gd
+msgid "trophy"
+msgstr ""
+
+#: scripts/market_screen.gd
+msgid "not wanted"
+msgstr ""
+
+#: scripts/market_screen.gd
+msgid "Nothing to sell: the backpack is empty."
+msgstr ""
+
+#: scripts/market_screen.gd
+#: scripts/sinoi_screen.gd
+msgid "Trinkets"
+msgstr ""
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sell 1 %s (%d left): %s"
+msgstr ""
+
+#: scripts/market_screen.gd
+msgid "Backpacks"
+msgstr ""
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Yours: %s, %d x %d. %s"
+msgstr ""
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "%s, %d x %d. %s"
+msgstr ""
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Buy: %s"
+msgstr ""
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sinoi now carries the %s."
+msgstr ""
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sold for %s."
+msgstr ""
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sell %d fish: %s"
+msgid_plural "Sell %d fish: %s"
+msgstr[0] ""
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sold for %s; Forway took %s."
+msgstr ""
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Level %d: a skill point to spend"
+msgstr ""
+
+#: scripts/play_map.gd
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "Level %d"
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Today's weather here"
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Close"
+msgstr ""
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%s today. %s"
+msgstr ""
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%s: %s"
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Sensed ahead:"
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Its market buys Hash fish, and pays extra."
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "The White Roundie festival is on!"
+msgstr ""
+
+#: scripts/play_map.gd
+#, c-format
+msgid "The White Roundie festival starts in %d day."
+msgid_plural "The White Roundie festival starts in %d days."
+msgstr[0] ""
+
+#: scripts/play_map.gd
+msgid "A White Roundie is on the shore!"
+msgstr ""
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%s: %s, until he sleeps again."
+msgstr ""
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%s, until he sleeps again."
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Nothing to fish here yet."
+msgstr ""
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "Water: %s"
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Go fishing nearby"
+msgstr ""
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Go fishing: %s"
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Fish sense:"
+msgstr ""
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Owe Forway %s"
+msgstr ""
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Owe this region's shark %s"
+msgstr ""
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Due in %d day."
+msgid_plural "Due in %d days."
+msgstr[0] ""
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%d day late."
+msgid_plural "%d days late."
+msgstr[0] ""
+
+#: scripts/play_map.gd
+msgid "Market"
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Market: buys Hash fish, and pays extra"
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Inn"
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Forway embassy: closed on Forrday"
+msgstr ""
+
+#: scripts/play_map.gd
+#: scripts/shark_screen.gd
+msgid "Loan shark"
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "No way there from here."
+msgstr ""
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "%d circle"
+msgid_plural "%d circles"
+msgstr[0] ""
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "Fishing: %s"
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Nothing to fish there yet."
+msgstr ""
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "Travel: %s"
+msgstr ""
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "Need %s (you have %s)"
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Sinoi is out of energy. Sleep first."
+msgstr ""
+
+#: scripts/play_map.gd
+#, c-format
+msgid "A trip costs %s; you have %s."
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Short on pearls? The Forway embassy lends."
+msgstr ""
+
+#: scripts/play_map.gd
+#: scripts/sinoi_screen.gd
+msgid "Energy"
+msgstr ""
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Backpack: %d fish"
+msgid_plural "Backpack: %d fish"
+msgstr[0] ""
+
+#: scripts/roundie_screen.gd
+msgid "White Roundie"
+msgstr ""
+
+#: scripts/roundie_screen.gd
+msgid "Rub its belly"
+msgstr ""
+
+#: scripts/roundie_screen.gd
+msgid "Rrrrmmmm..."
+msgstr ""
+
+#: scripts/roundie_screen.gd
+msgid "The shore is empty. White Roundies come up from Whiteland in winter."
+msgstr ""
+
+#: scripts/roundie_screen.gd
+msgid "A White Roundie hauled itself onto the shore, all the way from Whiteland. It can't speak Vraki, but it eyes your backpack and points its snout at the sea."
+msgstr ""
+
+#: scripts/roundie_screen.gd
+msgid "It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."
+msgstr ""
+
+#: scripts/roundie_screen.gd
+#, c-format
+msgid "It will eat %d more fish today. The better the fish, the likelier it pays you back."
+msgid_plural "It will eat %d more fish today. The better the fish, the likelier it pays you back."
+msgstr[0] ""
+
+#: scripts/roundie_screen.gd
+#, c-format
+msgid "Give: %s"
+msgstr ""
+
+#: scripts/roundie_screen.gd
+msgid "Your backpack is empty. Go fishing and come back with something for it."
+msgstr ""
+
+#: scripts/roundie_screen.gd
+msgid "Tap it to rub its belly."
+msgstr ""
+
+#: scripts/roundie_screen.gd
+#, c-format
+msgid "It gulps the fish down, then nudges something across the sand to you: %s!"
+msgstr ""
+
+#: scripts/roundie_screen.gd
+msgid "It gulps the fish down and rumbles happily."
+msgstr ""
+
+#: scripts/shark_screen.gd
+msgid "Paid in full. \"A pleasure doing business.\" By nightfall Itanema is home, safe."
+msgstr ""
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "\"Your girl's fine. For now. Pay us everything by %s, or you won't see her again.\""
+msgstr ""
+
+#: scripts/shark_screen.gd
+#: scripts/ui/danger_bar.gd
+msgid "Today is the last day."
+msgstr ""
+
+#: scripts/shark_screen.gd
+#: scripts/ui/danger_bar.gd
+#, c-format
+msgid "%d day left."
+msgid_plural "%d days left."
+msgstr[0] ""
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "You owe him %s"
+msgstr ""
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Grows %d%% a day. All of it is due in %d day."
+msgid_plural "Grows %d%% a day. All of it is due in %d days."
+msgstr[0] ""
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Grows %d%% a day. It's %d day late."
+msgid_plural "Grows %d%% a day. It's %d days late."
+msgstr[0] ""
+
+#: scripts/shark_screen.gd
+msgid "\"Need pearls? No questions, no shares. Just one signature, in blood.\""
+msgstr ""
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "One loan in this region, %d%% a day, signed in blood. Nothing is taken from your sales: pay it all back here within %d days."
+msgstr ""
+
+#: scripts/shark_screen.gd
+msgid "Nari Gel"
+msgstr ""
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Fakes Sinoi's looks for %d night: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
+msgid_plural "Fakes Sinoi's looks for %d nights: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
+msgstr[0] ""
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Buy Nari Gel: %s"
+msgstr ""
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Other regions' sharks are owed %s."
+msgstr ""
+
+#: scripts/sinoi_screen.gd
+msgid "Sinoi"
+msgstr ""
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "%d / %d XP to level %d. A fish is %d XP, a Hash fish %d."
+msgstr ""
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "%d skill point to spend"
+msgid_plural "%d skill points to spend"
+msgstr[0] ""
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "%d energy bars after a night's sleep (+%d a point)."
+msgstr ""
+
+#: scripts/sinoi_screen.gd
+msgid "Bartering"
+msgstr ""
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "Markets pay %d%% more; loan rates %d%% lower (a point: +%d%%, -%d%%)."
+msgstr ""
+
+#: scripts/sinoi_screen.gd
+msgid "A sense for where and when one more fish bites, and the weather one more day ahead, a point."
+msgstr ""
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "Known: %s."
+msgstr ""
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "Weather: %d day ahead."
+msgid_plural "Weather: %d days ahead."
+msgstr[0] ""
+
+#: scripts/sinoi_screen.gd
+msgid "Fish sense"
+msgstr ""
+
+#: scripts/sinoi_screen.gd
+msgid "Gifts from the White Roundies and trades with the Cruros. Any market buys them."
+msgstr ""
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "%s ×%d: %s"
+msgstr ""
+
+#: scripts/skills.gd
+msgid "day and night"
+msgstr ""
+
+#: scripts/skills.gd
+msgid "by day"
+msgstr ""
+
+#: scripts/skills.gd
+msgid "at night"
+msgstr ""
+
+#: scripts/skills.gd
+#, c-format
+msgid "only at %s"
+msgstr ""
+
+#: scripts/sounds_screen.gd
+msgid "Sounds"
+msgstr ""
+
+#: scripts/sounds_screen.gd
+msgid "Music (loops)"
+msgstr ""
+
+#: scripts/sounds_screen.gd
+#: scripts/ui/settings_panel.gd
+msgid "Sound effects"
+msgstr ""
+
+#: scripts/sounds_screen.gd
+msgid "Fight box (made in code)"
+msgstr ""
+
+#: scripts/sounds_screen.gd
+#, c-format
+msgid "Tap to listen. AI %d · WIP %d · Done %d"
+msgstr ""
+
+#: scripts/sounds_screen.gd
+msgid "Stopped."
+msgstr ""
+
+#: scripts/sounds_screen.gd
+#, c-format
+msgid "Playing %s (loops)"
+msgstr ""
+
+#: scripts/sounds_screen.gd
+#, c-format
+msgid "Played %s"
+msgstr ""
+
+#: scripts/support_screen.gd
+msgid "The cast of A Husband Out of This World, bowing under the title"
+msgstr ""
+
+#: scripts/support_screen.gd
+msgid "Read it free"
+msgstr ""
+
+#: scripts/support_screen.gd
+msgid "eBooks on Amazon"
+msgstr ""
+
+#: scripts/support_screen.gd
+msgid "Deovandski on a throne, in a yellow dragon robe, between two attendants in blue"
+msgstr ""
+
+#: scripts/support_screen.gd
+msgid "deovandski.com"
+msgstr ""
+
+#: scripts/support_screen.gd
+msgid "Wizard Deo Solutions"
+msgstr ""
+
+#: scripts/touch_test.gd
+msgid "Demo"
+msgstr ""
+
+#: scripts/touch_test.gd
+#, c-format
+msgid "%d finger"
+msgid_plural "%d fingers"
+msgstr[0] ""
+
+#: scripts/touch_test.gd
+#, c-format
+msgid "Difficulty %d/10 - %s"
+msgstr ""
+
+#: scripts/touch_test.gd
+msgid "No demo for this mode yet"
+msgstr ""
+
+#: scripts/touch_test.gd
+#, c-format
+msgid "Caught in %.1f s"
+msgstr ""
+
+#: scripts/touch_test.gd
+#, c-format
+msgid "Accuracy %d%%"
+msgstr ""
+
+#: scripts/touch_test.gd
+msgid "Caught!"
+msgstr ""
+
+#: scripts/touch_test.gd
+#: scripts/trip_screen.gd
+msgid "It got away"
+msgstr ""
+
+#: scripts/touch_test.gd
+#, c-format
+msgid "Caught %d  Lost %d"
+msgstr ""
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "Bag %d/%d"
+msgstr ""
+
+#: scripts/trip_screen.gd
+msgid "Something's biting!"
+msgstr ""
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "%d energy bar left"
+msgid_plural "%d energy bars left"
+msgstr[0] ""
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "+%d XP. Level up! Level %d"
+msgstr ""
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "+%d XP"
+msgstr ""
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "Worth about %s"
+msgstr ""
+
+#: scripts/trip_screen.gd
+msgid "Keep"
+msgstr ""
+
+#: scripts/trip_screen.gd
+msgid "Out of energy"
+msgstr ""
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "%d fish caught this trip"
+msgid_plural "%d fish caught this trip"
+msgstr[0] ""
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "Backpack: %d/%d cells"
+msgstr ""
+
+#: scripts/trip_screen.gd
+msgid "To the market"
+msgstr ""
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "%s, the rest day"
+msgstr ""
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "Today. %s"
+msgstr ""
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "The White Roundie festival in %s."
+msgstr ""
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "%s at %s"
+msgstr ""
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "Fish sense: %s at %s. %s"
+msgstr ""
+
+#: scripts/ui/calendar_day_panel.gd
+msgid "Still ahead. More Fish sense lets Sinoi feel the weather further ahead."
+msgstr ""
+
+#: scripts/ui/calendar_day_panel.gd
+msgid "No fish caught."
+msgstr ""
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "%d fish caught:"
+msgid_plural "%d fish caught:"
+msgstr[0] ""
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "%s, %s, %.1f cm"
+msgstr ""
+
+#: scripts/ui/calendar_day_panel.gd
+msgid "(night)"
+msgstr ""
+
+#: scripts/ui/danger_bar.gd
+msgid "The loan sharks hold Itanema."
+msgstr ""
+
+#: scripts/ui/danger_bar.gd
+#, c-format
+msgid "Pay them everything you owe by %s, or you'll never see her again."
+msgstr ""
+
+#: scripts/ui/danger_bar.gd
+#, c-format
+msgid "Loan sharks: danger %s."
+msgstr ""
+
+#: scripts/ui/danger_bar.gd
+#, c-format
+msgid "Nothing yet: the first loan is due in %d day."
+msgid_plural "Nothing yet: the first loan is due in %d days."
+msgstr[0] ""
+
+#: scripts/ui/danger_bar.gd
+#, c-format
+msgid "Tonight's chance they go for Itanema: %d%%."
+msgstr ""
+
+#: scripts/ui/danger_bar.gd
+#, c-format
+msgid "Nari Gel hides him %d more night."
+msgid_plural "Nari Gel hides him %d more nights."
+msgstr[0] ""
+
+#: scripts/ui/danger_bar.gd
+msgid "low"
+msgstr ""
+
+#: scripts/ui/danger_bar.gd
+msgid "medium"
+msgstr ""
+
+#: scripts/ui/danger_bar.gd
+msgid "high"
+msgstr ""
+
+#: scripts/ui/danger_bar.gd
+msgid "none yet"
+msgstr ""
+
+#: scripts/ui/difficulty_slider.gd
+msgid "Easy"
+msgstr ""
+
+#: scripts/ui/difficulty_slider.gd
+msgid "Hard"
+msgstr ""
+
+#: scripts/ui/festival_notice.gd
+#, c-format
+msgid "Word from %s"
+msgstr ""
+
+#: scripts/ui/festival_notice.gd
+#, c-format
+msgid "The White Roundies are coming up from Whiteland, and %s holds a festival for their arrival."
+msgstr ""
+
+#: scripts/ui/festival_notice.gd
+#, c-format
+msgid "From %s, for %d days."
+msgstr ""
+
+#: scripts/ui/festival_notice.gd
+#, c-format
+msgid "%d day to go."
+msgid_plural "%d days to go."
+msgstr[0] ""
+
+#: scripts/ui/festival_notice.gd
+msgid "During the festival a White Roundie is always on the shore there, eats more fish, and pays you back more often."
+msgstr ""
+
+#: scripts/ui/money.gd
+msgid "Pearl"
+msgstr ""
+
+#: scripts/ui/money.gd
+msgid "Amethyst"
+msgstr ""
+
+#: scripts/ui/money.gd
+msgid "Aquamarine"
+msgstr ""
+
+#: scripts/ui/money.gd
+msgid "Sapphire"
+msgstr ""
+
+#: scripts/ui/money_info.gd
+#, c-format
+msgid "%d pearl in all"
+msgid_plural "%d pearls in all"
+msgstr[0] ""
+
+#: scripts/ui/money_info.gd
+msgid "Exchange rates"
+msgstr ""
+
+#: scripts/ui/money_info.gd
+msgid "Tap to close"
+msgstr ""
+
+#: scripts/ui/settings_gear.gd
+#: scripts/ui/settings_panel.gd
+msgid "Settings"
+msgstr ""
+
+#: scripts/ui/settings_panel.gd
+msgid "Music"
+msgstr ""
+
+#: scripts/ui/settings_panel.gd
+msgid "Off"
+msgstr ""
+
+#: scripts/ui/share_link.gd
+msgid "Link copied. Paste it in a message or a post."
+msgstr ""
+
+#: scripts/ui/status_lights.gd
+msgid "Illustrator WIP"
+msgstr ""
+
+#: scripts/ui/status_lights.gd
+msgid "Done!"
+msgstr ""
+
+#: scripts/ui/status_lights.gd
+msgid "AI"
+msgstr ""
+
+#: scripts/ui/ui_parts.gd
+msgid "Copy"
+msgstr ""
+
+#: scripts/world_map.gd
+#, c-format
+msgid "+%s (test)"
+msgstr ""
+
+#: scripts/world_map.gd
+msgid "Tap a place to see the way there."
+msgstr ""
+
+#: scripts/world_map.gd
+msgid "You are here"
+msgstr ""
+
+#: scripts/world_map.gd
+msgid "Can't go there"
+msgstr ""
+
+#: scripts/world_map.gd
+msgid "No road or sea lane leads there."
+msgstr ""
+
+#: scripts/world_map.gd
+msgid "No fishing spot here yet"
+msgstr ""
+
+#. data/fish.json: karkoi.name
+msgid "Karkoi"
+msgstr ""
+
+#. data/fish.json: karkoi.region
+#. data/fish.json: hash_karkoi.region
+#. data/places.json: Deltacross.name
+#. data/spots.json: deltacross.name
+msgid "Deltacross"
+msgstr ""
+
+#. data/fish.json: karkoi.description
+msgid "A lazy pond fish. It drifts about and gives up quickly."
+msgstr ""
+
+#. data/fish.json: karkoi.lore
+msgid "Thick around the Deltacross ferry, where a crossing costs 2 pearls and drinks float by in cocona shells."
+msgstr ""
+
+#. data/fish.json: bagnazu.name
+msgid "Bagnazu"
+msgstr ""
+
+#. data/fish.json: bagnazu.region
+#. data/fish.json: hash_bagnazu.region
+msgid "Sanbi swamps"
+msgstr ""
+
+#. data/fish.json: bagnazu.description
+msgid "A heavy bottom-feeder. Reel it up, then keep up as it wanders."
+msgstr ""
+
+#. data/fish.json: bagnazu.lore
+msgid "Lurks in Sanbi's swamps, where Cruros harvest the very pearls in your pocket. Mind the Crocus."
+msgstr ""
+
+#. data/fish.json: magatum.name
+msgid "Magatum"
+msgstr ""
+
+#. data/fish.json: magatum.region
+#. data/fish.json: hash_magatum.region
+msgid "Fostwater"
+msgstr ""
+
+#. data/fish.json: magatum.description
+msgid "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Follow its wake, survive its runs, then match its tail beat."
+msgstr ""
+
+#. data/fish.json: magatum.lore
+msgid "Runs where Fostwater's harbor glows, right where salt water meets fresh."
+msgstr ""
+
+#. data/fish.json: sanbi.name
+#. data/places.json: Sanbi.name
+msgid "Sanbi"
+msgstr ""
+
+#. data/fish.json: sanbi.region
+#. data/fish.json: hash_sanbi.region
+msgid "Sanbi Dockyard"
+msgstr ""
+
+#. data/fish.json: sanbi.description
+msgid "Placeholder fight for the canon fish. Chase its wake, keep its beat, catch your breath shaking it loose, then hold it with two fingers."
+msgstr ""
+
+#. data/fish.json: sanbi.lore
+msgid "It takes a strong fisher to land two a day, unless you're from the one family the True Sanbi King blessed. Ask the docks about their daily prayer dance."
+msgstr ""
+
+#. data/fish.json: fihi.name
+msgid "Fihi"
+msgstr ""
+
+#. data/fish.json: fihi.region
+#. data/fish.json: hash_fihi.region
+#. data/places.json: Flatland.water
+#. data/spots.json: flatland_lake.name
+msgid "Lukewarm Lake"
+msgstr ""
+
+#. data/fish.json: fihi.description
+msgid "A platypus-eel that stores elemental energy and lets it out in shocks. Follow its wake, ride out the shocks, then reel it in before it bites back."
+msgstr ""
+
+#. data/fish.json: fihi.lore
+msgid "The big ones in Lukewarm Lake learned to eat people. Freeish grills the small ones in Rakuja sauce."
+msgstr ""
+
+#. data/fish.json: hash_karkoi.name
+msgid "Hash Karkoi"
+msgstr ""
+
+#. data/fish.json: hash_karkoi.description
+msgid "A pond fish gone wrong. It still drifts, but it bites back now."
+msgstr ""
+
+#. data/fish.json: hash_karkoi.lore
+msgid "Lived too long in the Hifuna's poison: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof."
+msgstr ""
+
+#. data/fish.json: hash_bagnazu.name
+msgid "Hash Bagnazu"
+msgstr ""
+
+#. data/fish.json: hash_bagnazu.description
+msgid "A swamp catfish twice its size. Reel it up, keep up as it wanders, then chase it down."
+msgstr ""
+
+#. data/fish.json: hash_bagnazu.lore
+msgid "Its meat smells rotten and metallic. Bring a piece back and the bounty board pays anyway."
+msgstr ""
+
+#. data/fish.json: hash_magatum.name
+msgid "Hash Magatum"
+msgstr ""
+
+#. data/fish.json: hash_magatum.description
+msgid "A Magatum that only comes out at night. Its fight peaks in the middle, and the peak is high."
+msgstr ""
+
+#. data/fish.json: hash_magatum.lore
+msgid "Bigger, patchier and far angrier than any harbor tuna. Not for eating; for the bounty."
+msgstr ""
+
+#. data/fish.json: hash_sanbi.name
+msgid "Hash Sanbi"
+msgstr ""
+
+#. data/fish.json: hash_sanbi.description
+msgid "The canon fish, warped by the Hifuna. Every section of the Sanbi's fight, harder."
+msgstr ""
+
+#. data/fish.json: hash_sanbi.lore
+msgid "Its radio waves hurt far worse than a Sanbi's. The docks pay to see one gone."
+msgstr ""
+
+#. data/fish.json: hash_fihi.name
+msgid "Hash Fihi"
+msgstr ""
+
+#. data/fish.json: hash_fihi.description
+msgid "The worst thing in Lukewarm Lake, at night. Its shocks come faster, and it never tires."
+msgstr ""
+
+#. data/fish.json: hash_fihi.lore
+msgid "If the Fihi of Lukewarm Lake eat people, the Hash ones eat boats. A bounty for the bold."
+msgstr ""
+
+#. data/fish.json: rewards.quality_names
+msgid "Normal"
+msgstr ""
+
+#. data/fish.json: rewards.quality_names
+msgid "Fine"
+msgstr ""
+
+#. data/fish.json: rewards.quality_names
+msgid "Great"
+msgstr ""
+
+#. data/fish.json: rewards.quality_names
+msgid "Prime"
+msgstr ""
+
+#. data/fight_modes.json: slide_guide.name
+msgid "Slide Guide"
+msgstr ""
+
+#. data/fight_modes.json: slide_guide.hint
+msgid "Keep your finger on the moving ring. Rest your finger under the box: the touch counts at the cursor just above it."
+msgstr ""
+
+#. data/fight_modes.json: wake_trail.name
+msgid "Wake Trail"
+msgstr ""
+
+#. data/fight_modes.json: wake_trail.hint
+msgid "The fish swims ahead and leaves a wake. Keep your finger inside the wake and follow it the way the fish went, before its tail fades under you."
+msgstr ""
+
+#. data/fight_modes.json: shake_rub.name
+msgid "Shake"
+msgstr ""
+
+#. data/fight_modes.json: shake_rub.hint
+msgid "Shake the phone to fill the meter: the harder you shake, the faster it fills. No motion sensor? Rub back and forth under the box instead."
+msgstr ""
+
+#. data/fight_modes.json: tap_tempo.name
+msgid "Tap Tempo"
+msgstr ""
+
+#. data/fight_modes.json: tap_tempo.hint
+msgid "Hit the drum as each note reaches the circle: cyan notes on the cyan centre, black notes on the black edge, big notes on both at once. Yellow: drum as fast as you can."
+msgstr ""
+
+#. data/fight_modes.json: reel_spin.name
+msgid "Reel Spin"
+msgstr ""
+
+#. data/fight_modes.json: reel_spin.hint
+msgid "Slide your finger clockwise around the disc to reel. When the fish runs, ease off or the line snaps. When it swims at you, crank fast!"
+msgstr ""
+
+#. data/fight_modes.json: beat_notes.name
+msgid "Beat Notes"
+msgstr ""
+
+#. data/fight_modes.json: beat_notes.hint
+msgid "Tap each circle as its ring closes, in number order. Drag circles: hold and follow the ball."
+msgstr ""
+
+#. data/fight_modes.json: twin_drift.name
+msgid "Twin Drift"
+msgstr ""
+
+#. data/fight_modes.json: twin_drift.hint
+msgid "Index and middle finger: keep one on each square. They drift at different speeds."
+msgstr ""
+
+#. data/fight_modes.json: leap_hold.name
+msgid "Leap Run"
+msgstr ""
+
+#. data/fight_modes.json: leap_hold.hint
+msgid "A wave of current flows in. Hold anywhere to swim up, let go to sink: keep the fish inside the wave."
+msgstr ""
+
+#. data/fight_modes.json: river_run.name
+msgid "River Run"
+msgstr ""
+
+#. data/fight_modes.json: river_run.hint
+msgid "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log, down to drop it under a branch. Grab the bubbles."
+msgstr ""
+
+#. data/fight_modes.json: current_crossing.name
+msgid "Current Crossing"
+msgstr ""
+
+#. data/fight_modes.json: current_crossing.hint
+msgid "Get the fish across the currents. Tap to hop forward a row, swipe left or right to sidestep, swipe down to hop back. Don't wait too long: the current pulls."
+msgstr ""
+
+#. data/fight_modes.json: deep_drop.name
+msgid "Deep Drop"
+msgstr ""
+
+#. data/fight_modes.json: deep_drop.hint
+msgid "The lure sinks. Slide your finger left and right to steer it around the fish and jellies coming up. The deeper without a bump, the better."
+msgstr ""
+
+#. data/fight_modes.json: coral_spiral.name
+msgid "Coral Spiral"
+msgstr ""
+
+#. data/fight_modes.json: coral_spiral.hint
+msgid "Drag sideways to turn the coral rings so the lure drops through each gap. Stay off the red coral. Three gaps in a row and it dives through the next ring."
+msgstr ""
+
+#. data/fight_modes.json: reef_slide.name
+msgid "Reef Slide"
+msgstr ""
+
+#. data/fight_modes.json: reef_slide.hint
+msgid "Swipe and the fish slides until it hits the coral. Pick up pearls and reach the hook before the tide wears you down."
+msgstr ""
+
+#. data/fight_modes.json: line_guard.name
+msgid "Line Guard"
+msgstr ""
+
+#. data/fight_modes.json: line_guard.hint
+msgid "The line rises on its own. Drag the net to push driftwood and ice away from the bobber. Shove too hard and they go spinning."
+msgstr ""
+
+#. data/fight_modes.json: wave_ride.name
+msgid "Wave Ride"
+msgstr ""
+
+#. data/fight_modes.json: wave_ride.hint
+msgid "A storm swell. Hold on the way down a wave to dive and pick up speed; let go to fly off the crest. Land on the far side's downslope."
+msgstr ""
+
+#. data/fight_modes.json: cast_length.name
+msgid "Cast Length"
+msgstr ""
+
+#. data/fight_modes.json: cast_length.hint
+msgid "Hold to pay out line, let go to cast. Land the lure inside the ripple: the middle is best."
+msgstr ""
+
+#. data/fight_modes.json: slingshot_cast.name
+msgid "Slingshot Cast"
+msgstr ""
+
+#. data/fight_modes.json: slingshot_cast.hint
+msgid "Press, drag back and let go: the lure flies the other way. Mind the wind arrow at the top."
+msgstr ""
+
+#. data/fight_modes.json: harpoon_swing.name
+msgid "Harpoon Swing"
+msgstr ""
+
+#. data/fight_modes.json: harpoon_swing.hint
+msgid "The aim sways over the fish below. Tap to throw when it's over the fish's middle."
+msgstr ""
+
+#. data/fight_modes.json: spinning_snag.name
+msgid "Spinning Snag"
+msgstr ""
+
+#. data/fight_modes.json: spinning_snag.hint
+msgid "Tap to throw a hook into the spinning kelp. Never into a hook that's already there."
+msgstr ""
+
+#. data/fight_modes.json: scale_colours.name
+msgid "Scale Colours"
+msgstr ""
+
+#. data/fight_modes.json: scale_colours.hint
+msgid "Tap to kick the lure up. It only passes the part of each ring in its own colour; a glowing fish changes its colour."
+msgstr ""
+
+#. data/fight_modes.json: shadow_taps.name
+msgid "Shadow Taps"
+msgstr ""
+
+#. data/fight_modes.json: shadow_taps.hint
+msgid "Tap the dark fish shadows as they scroll down. Never the ripples, and don't let a shadow slip past."
+msgstr ""
+
+#. data/fight_modes.json: depth_lane.name
+msgid "Depth Lane"
+msgstr ""
+
+#. data/fight_modes.json: depth_lane.hint
+msgid "Drag up and down to keep the lure inside the fish's depth lane as it scrolls in."
+msgstr ""
+
+#. data/fight_modes.json: net_sweep.name
+msgid "Net Sweep"
+msgstr ""
+
+#. data/fight_modes.json: net_sweep.hint
+msgid "Swipe through the leaping fish to scoop them up; three in one swipe is a combo. Lift your finger before it touches a spiny one."
+msgstr ""
+
+#. data/fight_modes.json: weed_cut.name
+msgid "Weed Cut"
+msgstr ""
+
+#. data/fight_modes.json: weed_cut.hint
+msgid "Swipe across a weed strand to cut it. Cut the last one when the swing will drop the fish into the net."
+msgstr ""
+
+#. data/fight_modes.json: ice_jig.name
+msgid "Ice Jig"
+msgstr ""
+
+#. data/fight_modes.json: ice_jig.hint
+msgid "Move your finger up and down to jig, as the track on the right shows. When the rod tip flashes, flick up hard. Then hold to reel and let go to ease off: the track says Slow or Faster."
+msgstr ""
+
+#. data/fight_modes.json: knot_tying.name
+msgid "Knot Tying"
+msgstr ""
+
+#. data/fight_modes.json: knot_tying.hint
+msgid "Trace the knot from the green dot to the end without slipping off. It spins and squiggles: take it steady."
+msgstr ""
+
+#. data/fight_modes.json: crab_thieves.name
+msgid "Crab Thieves"
+msgstr ""
+
+#. data/fight_modes.json: crab_thieves.hint
+msgid "Tap the crabs as they pop out of their holes, before they take a bite of your fish."
+msgstr ""
+
+#. data/fight_modes.json: tire_it_out.name
+msgid "Tire It Out"
+msgstr ""
+
+#. data/fight_modes.json: tire_it_out.hint
+msgid "The fish runs for open water at the top. Tap ahead of it to throw a pebble: a close splash turns it back. Throws cost stamina."
+msgstr ""
+
+#. data/places.json: Sanbi.water
+msgid "Sea, harbour"
+msgstr ""
+
+#. data/places.json: Forway.name
+msgid "Forway"
+msgstr ""
+
+#. data/places.json: Forway.water
+#. data/places.json: Tastyleaf.water
+#. data/places.json: Ganyrami.water
+msgid "Coast"
+msgstr ""
+
+#. data/places.json: Waterfall.name
+msgid "Waterfall"
+msgstr ""
+
+#. data/places.json: Waterfall.water
+msgid "Falls, river"
+msgstr ""
+
+#. data/places.json: Cruro.name
+msgid "Cruro"
+msgstr ""
+
+#. data/places.json: Cruro.water
+msgid "Swamp, channels"
+msgstr ""
+
+#. data/places.json: Aldemeri.name
+msgid "Aldemeri"
+msgstr ""
+
+#. data/places.json: Aldemeri.water
+msgid "None (the fallen plains)"
+msgstr ""
+
+#. data/places.json: Tastyleaf.name
+msgid "Tastyleaf"
+msgstr ""
+
+#. data/places.json: Hifuna.name
+msgid "Hifuna"
+msgstr ""
+
+#. data/places.json: Hifuna.water
+msgid "None (the irradiated north)"
+msgstr ""
+
+#. data/places.json: Tolerideme.name
+msgid "Tolerideme"
+msgstr ""
+
+#. data/places.json: Tolerideme.water
+#. data/places.json: Wingarest.water
+msgid "Lakes"
+msgstr ""
+
+#. data/places.json: Wingarest.name
+msgid "Wingarest"
+msgstr ""
+
+#. data/places.json: Bahyum.name
+msgid "Bahyum"
+msgstr ""
+
+#. data/places.json: Bahyum.water
+msgid "None (fish from Tolerideme)"
+msgstr ""
+
+#. data/places.json: Flatland.name
+msgid "Flatland"
+msgstr ""
+
+#. data/places.json: Fuhrair.name
+msgid "Fuhrair"
+msgstr ""
+
+#. data/places.json: Fuhrair.water
+msgid "Big lake (north end)"
+msgstr ""
+
+#. data/places.json: Old Fuhrair.name
+msgid "Old Fuhrair"
+msgstr ""
+
+#. data/places.json: Old Fuhrair.water
+#. data/places.json: Freeish.water
+msgid "Rivers"
+msgstr ""
+
+#. data/places.json: Gandew.name
+msgid "Gandew"
+msgstr ""
+
+#. data/places.json: Gandew.water
+msgid "None (desert)"
+msgstr ""
+
+#. data/places.json: Sundeath.name
+msgid "Sundeath"
+msgstr ""
+
+#. data/places.json: Sundeath.water
+msgid "None (desert edge)"
+msgstr ""
+
+#. data/places.json: SweetLake.name
+msgid "SweetLake"
+msgstr ""
+
+#. data/places.json: Blood.name
+msgid "Blood"
+msgstr ""
+
+#. data/places.json: Blood.water
+msgid "Rivers, mountain lakes"
+msgstr ""
+
+#. data/places.json: Freeish.name
+msgid "Freeish"
+msgstr ""
+
+#. data/places.json: Ganyrami.name
+msgid "Ganyrami"
+msgstr ""
+
+#. data/places.json: Deltacross.water
+msgid "River delta"
+msgstr ""
+
+#. data/places.json: Triangle.name
+msgid "Triangle"
+msgstr ""
+
+#. data/places.json: Triangle.water
+msgid "Stormy coast"
+msgstr ""
+
+#. data/places.json: Endlessfog.name
+#. data/spots.json: endlessfog.name
+msgid "Endlessfog"
+msgstr ""
+
+#. data/places.json: Endlessfog.water
+msgid "Open sea, island"
+msgstr ""
+
+#. data/places.json: Endlessboil.name
+msgid "Endlessboil"
+msgstr ""
+
+#. data/places.json: Endlessboil.water
+msgid "A boiling lake"
+msgstr ""
+
+#. data/spots.json: sanbi_docks.name
+msgid "Sanbi docks"
+msgstr ""
+
+#. data/spots.json: sanbi_bay.name
+msgid "Sanbi bay"
+msgstr ""
+
+#. data/spots.json: boats.shore.name
+msgid "From the shore"
+msgstr ""
+
+#. data/spots.json: boats.rowboat.name
+msgid "Rowboat"
+msgstr ""
+
+#. data/spots.json: boats.skiff.name
+msgid "Sail skiff"
+msgstr ""
+
+#. data/spots.json: boats.sanbi_boat.name
+msgid "Sanbi fishing boat"
+msgstr ""
+
+#. data/balls.json: sapphire (count)
+#, c-format
+msgid "%d sapphire"
+msgid_plural "%d sapphires"
+msgstr[0] ""
+
+#. data/balls.json: aquamarine (count)
+#, c-format
+msgid "%d aquamarine"
+msgid_plural "%d aquamarines"
+msgstr[0] ""
+
+#. data/balls.json: amethyst (count)
+#, c-format
+msgid "%d amethyst"
+msgid_plural "%d amethysts"
+msgstr[0] ""
+
+#. data/inns.json: pearl.name
+msgid "Pearl inn"
+msgstr ""
+
+#. data/inns.json: pearl.about
+msgid "A straw bed and bread."
+msgstr ""
+
+#. data/inns.json: amethyst.name
+msgid "Amethyst inn"
+msgstr ""
+
+#. data/inns.json: amethyst.about
+msgid "A real bed and a hot meal."
+msgstr ""
+
+#. data/inns.json: amethyst.buff.name
+msgid "Well fed"
+msgstr ""
+
+#. data/inns.json: aquamarine.name
+msgid "Aquamarine inn"
+msgstr ""
+
+#. data/inns.json: aquamarine.about
+msgid "A private room and a feast."
+msgstr ""
+
+#. data/inns.json: aquamarine.buff.name
+msgid "Well rested"
+msgstr ""
+
+#. data/inns.json: sapphire.name
+msgid "Sapphire inn"
+msgstr ""
+
+#. data/inns.json: sapphire.about
+msgid "The finest suite and a royal banquet."
+msgstr ""
+
+#. data/inns.json: sapphire.buff.name
+msgid "Pampered"
+msgstr ""
+
+#. data/calendar.json: month (a name: written by sound)
+msgid "Asa"
+msgstr ""
+
+#. data/calendar.json: season
+msgid "Spring"
+msgstr ""
+
+#. data/calendar.json: month (a name: written by sound)
+msgid "Paulin"
+msgstr ""
+
+#. data/calendar.json: season
+msgid "Summer"
+msgstr ""
+
+#. data/calendar.json: month (a name: written by sound)
+msgid "Moacir"
+msgstr ""
+
+#. data/calendar.json: season
+msgid "Fall"
+msgstr ""
+
+#. data/calendar.json: month (a name: written by sound)
+msgid "Adrian"
+msgstr ""
+
+#. data/calendar.json: season
+msgid "Winter"
+msgstr ""
+
+#. data/calendar.json: weekday (a name: written by sound)
+msgid "Freeday"
+msgstr ""
+
+#. data/calendar.json: weekday (a name: written by sound)
+msgid "Tollday"
+msgstr ""
+
+#. data/calendar.json: weekday (a name: written by sound)
+msgid "Sannday"
+msgstr ""
+
+#. data/calendar.json: weekday (a name: written by sound)
+msgid "Gannday"
+msgstr ""
+
+#. data/calendar.json: weekday (a name: written by sound)
+msgid "Forrday"
+msgstr ""
+
+#. data/calendar.json: era (After Ganyrami)
+msgid "A.G."
+msgstr ""
+
+#. data/weather.json: weather clear
+msgid "Clear"
+msgstr ""
+
+#. data/weather.json: weather cloudy
+msgid "Cloudy"
+msgstr ""
+
+#. data/weather.json: weather rain
+msgid "Rain"
+msgstr ""
+
+#. data/weather.json: weather storm
+msgid "Storm"
+msgstr ""
+
+#. data/weather.json: weather fog
+msgid "Fog"
+msgstr ""
+
+#. data/weather.json: weather snow
+msgid "Snow"
+msgstr ""
+
+#. data/roundies.json: cocona_shell.name
+msgid "Cocona shell"
+msgstr ""
+
+#. data/roundies.json: cocona_shell.about
+msgid "Drinks in the cities come in these; when you're done, you let it float away downstream."
+msgstr ""
+
+#. data/roundies.json: steen_stick.name
+msgid "Steen stick"
+msgstr ""
+
+#. data/roundies.json: steen_stick.about
+msgid "Sanbi folk chew the stems to pass the time. This one is barely chewed."
+msgstr ""
+
+#. data/roundies.json: winga_feather.name
+msgid "Winga feather"
+msgstr ""
+
+#. data/roundies.json: winga_feather.about
+msgid "From a Winga, the birds that carry Forway's mail."
+msgstr ""
+
+#. data/roundies.json: roundie_hair.name
+msgid "White Roundie hair strand"
+msgstr ""
+
+#. data/roundies.json: roundie_hair.about
+msgid "From its own neck. Nari Gel is made with these."
+msgstr ""
+
+#. data/roundies.json: old_sigil.name
+msgid "Old sigil"
+msgstr ""
+
+#. data/roundies.json: old_sigil.about
+msgid "Its logograms say it was made before 987 A.G. Some people collect these."
+msgstr ""
+
+#. data/backpack.json: bags.woven.name
+msgid "Woven backpack"
+msgstr ""
+
+#. data/backpack.json: bags.woven.about
+msgid "Holds 4 Sanbi."
+msgstr ""
+
+#. data/backpack.json: bags.canvas.name
+msgid "Canvas backpack"
+msgstr ""
+
+#. data/backpack.json: bags.canvas.about
+msgid "Holds 6 Sanbi."
+msgstr ""
+
+#. data/backpack.json: bags.leather.name
+msgid "Leather backpack"
+msgstr ""
+
+#. data/backpack.json: bags.leather.about
+msgid "Holds 8 Sanbi."
+msgstr ""
+
+#. data/backpack.json: bags.oilskin.name
+msgid "Oilskin backpack"
+msgstr ""
+
+#. data/backpack.json: bags.oilskin.about
+msgid "Holds 12 Sanbi."
+msgstr ""
+
+#. data/backpack.json: bags.voyager.name
+msgid "Voyager's backpack"
+msgstr ""
+
+#. data/backpack.json: bags.voyager.about
+msgid "Holds 13 Sanbi, the most a fisher can carry."
+msgstr ""
+
+#. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Out you go. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ou’ya’go’"
+msgstr ""
+
+#. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Go on, bite. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "G’on’—bi’e’"
+msgstr ""
+
+#. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Let's see what bites. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Le’s’se’wha’bi’es’"
+msgstr ""
+
+#. data/sinoi_lines.json: Sinoi mumbles (cast). It means: (coughs) Casting. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "*cough* …ca’in’"
+msgstr ""
+
+#. data/sinoi_lines.json: Sinoi mumbles (wait). It means: (chews his stick) Mm. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "*chew* …mm’"
+msgstr ""
+
+#. data/sinoi_lines.json: Sinoi mumbles (wait). It means: The fish are sleeping too. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Fis’ar’slee’pin’too’"
+msgstr ""
+
+#. data/sinoi_lines.json: Sinoi mumbles (wait). It means: Waiting... waiting... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Wa’in’…wa’in’…"
+msgstr ""
+
+#. data/sinoi_lines.json: Sinoi mumbles (wait). It means: Should have stayed in bed. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Shou’ve’stay’d’in’bed’"
+msgstr ""
+
+#. data/sinoi_lines.json: Sinoi mumbles (wait). It means: (spits) Take your time. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "*spits* …tak’yer’tim’"
+msgstr ""
+
+#. data/sinoi_lines.json: Sinoi mumbles (wait). It means: My back aches. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ma’back’ache’"
+msgstr ""
+
+#. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Got you! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "GOT’CHA’!"
+msgstr ""
+
+#. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Hah! Hooked! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Hah’! Hoo’d’!"
+msgstr ""
+
+#. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Come here! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "C’mere’!"
+msgstr ""
+
+#. data/sinoi_lines.json: Sinoi mumbles (strain). It means: Ugh, a strong one. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ugh’—stron’un’"
+msgstr ""
+
+#. data/sinoi_lines.json: Sinoi mumbles (strain). It means: Don't you dare... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Do’n’yo’DAR’…"
+msgstr ""
+
+#. data/sinoi_lines.json: Sinoi mumbles (strain). It means: My arms... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ma’ar’s’…"
+msgstr ""
+
+#. data/sinoi_lines.json: Sinoi mumbles (strain). It means: Stay put! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "STA’PUT’!"
+msgstr ""
+
+#. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Good fish. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Goo’fis’"
+msgstr ""
+
+#. data/sinoi_lines.json: Sinoi mumbles (catch). It means: That'll sell. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Tha’ll’sell’"
+msgstr ""
+
+#. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Dinner. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Din’er’"
+msgstr ""
+
+#. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Not bad. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "No’bad’"
+msgstr ""
+
+#. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Into the bag with you. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "In’th’bag’wi’ya’"
+msgstr ""
+
+#. data/sinoi_lines.json: Sinoi mumbles (big). It means: Whoa, a big one! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "WHOA’—bi’un’!"
+msgstr ""
+
+#. data/sinoi_lines.json: Sinoi mumbles (big). It means: Worth more than a single ball. (He said 'I'm not paying a single ball' the same way in Vol. 2.) Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Wor’mor’n’a’sin’bal’"
+msgstr ""
+
+#. data/sinoi_lines.json: Sinoi mumbles (lost). It means: Ugh, it slipped. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ugh’—slip’d’"
+msgstr ""
+
+#. data/sinoi_lines.json: Sinoi mumbles (lost). It means: Fine. Go on, then. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "FIN’. G’on’ then’"
+msgstr ""
+
+#. data/sinoi_lines.json: Sinoi mumbles (lost). It means: (spits) Next time. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "*spits* …ne’time’"
+msgstr ""
+
+#. data/achievements.json: first_bite.name
+msgid "First Bite"
+msgstr ""
+
+#. data/achievements.json: first_bite.about
+msgid "Catch your first fish."
+msgstr ""
+
+#. data/achievements.json: full_net.name
+msgid "Full Net"
+msgstr ""
+
+#. data/achievements.json: full_net.about
+msgid "Catch 50 fish."
+msgstr ""
+
+#. data/achievements.json: old_hand.name
+msgid "Old Hand"
+msgstr ""
+
+#. data/achievements.json: old_hand.about
+msgid "Catch 500 fish."
+msgstr ""
+
+#. data/achievements.json: night_shift.name
+msgid "Night Shift"
+msgstr ""
+
+#. data/achievements.json: night_shift.about
+msgid "Catch a fish at night."
+msgstr ""
+
+#. data/achievements.json: hash_hunter.name
+msgid "Hash Hunter"
+msgstr ""
+
+#. data/achievements.json: hash_hunter.about
+msgid "Catch a Hash fish."
+msgstr ""
+
+#. data/achievements.json: trophy_wall.name
+msgid "Trophy Wall"
+msgstr ""
+
+#. data/achievements.json: trophy_wall.about
+msgid "Catch 10 Hash fish."
+msgstr ""
+
+#. data/achievements.json: namesake.name
+msgid "Namesake"
+msgstr ""
+
+#. data/achievements.json: namesake.about
+msgid "Catch a Sanbi."
+msgstr ""
+
+#. data/achievements.json: lukewarm_catch.name
+msgid "Lukewarm Catch"
+msgstr ""
+
+#. data/achievements.json: lukewarm_catch.about
+msgid "Catch a Fihi."
+msgstr ""
+
+#. data/achievements.json: every_fin.name
+msgid "Every Fin"
+msgstr ""
+
+#. data/achievements.json: every_fin.about
+msgid "Catch every kind of fish."
+msgstr ""
+
+#. data/achievements.json: first_sale.name
+msgid "First Sale"
+msgstr ""
+
+#. data/achievements.json: first_sale.about
+msgid "Sell a fish at a market."
+msgstr ""
+
+#. data/achievements.json: amethyst_purse.name
+msgid "Amethyst Purse"
+msgstr ""
+
+#. data/achievements.json: amethyst_purse.about
+msgid "Hold an amethyst's worth: 50 pearls."
+msgstr ""
+
+#. data/achievements.json: aquamarine_purse.name
+msgid "Aquamarine Purse"
+msgstr ""
+
+#. data/achievements.json: aquamarine_purse.about
+msgid "Hold an aquamarine's worth: 500 pearls."
+msgstr ""
+
+#. data/achievements.json: sapphire_purse.name
+msgid "Sapphire Purse"
+msgstr ""
+
+#. data/achievements.json: sapphire_purse.about
+msgid "Hold a sapphire's worth: 5,000 pearls."
+msgstr ""
+
+#. data/achievements.json: wanderer.name
+msgid "Wanderer"
+msgstr ""
+
+#. data/achievements.json: wanderer.about
+msgid "Visit 5 places."
+msgstr ""
+
+#. data/achievements.json: every_port.name
+msgid "Every Port"
+msgstr ""
+
+#. data/achievements.json: every_port.about
+msgid "Visit every place Sinoi can go."
+msgstr ""
+
+#. data/achievements.json: long_haul.name
+msgid "Long Haul"
+msgstr ""
+
+#. data/achievements.json: long_haul.about
+msgid "Travel 100 circles."
+msgstr ""
+
+#. data/achievements.json: seasoned.name
+msgid "Seasoned"
+msgstr ""
+
+#. data/achievements.json: seasoned.about
+msgid "Reach level 5."
+msgstr ""
+
+#. data/achievements.json: master_fisher.name
+msgid "Master Fisher"
+msgstr ""
+
+#. data/achievements.json: master_fisher.about
+msgid "Reach level 10."
+msgstr ""
+
+#. data/achievements.json: bounty_paid.name
+msgid "Bounty Paid"
+msgstr ""
+
+#. data/achievements.json: bounty_paid.about
+msgid "Hand in a Hash bounty at a Forway embassy."
+msgstr ""
+
+#. data/achievements.json: debt_free.name
+msgid "Debt Free"
+msgstr ""
+
+#. data/achievements.json: debt_free.about
+msgid "Pay back a Forway loan."
+msgstr ""
+
+#. data/achievements.json: close_call.name
+msgid "Close Call"
+msgstr ""
+
+#. data/achievements.json: close_call.about
+msgid "Pay back a loan shark."
+msgstr ""
+
+#. data/achievements.json: royal_treatment.name
+msgid "Royal Treatment"
+msgstr ""
+
+#. data/achievements.json: royal_treatment.about
+msgid "Stay at a sapphire inn."
+msgstr ""
+
+#. data/achievements.json: under_the_stars.name
+msgid "Under the Stars"
+msgstr ""
+
+#. data/achievements.json: under_the_stars.about
+msgid "Sleep outside."
+msgstr ""
+
+#. data/achievements.json: first_week.name
+msgid "First Week"
+msgstr ""
+
+#. data/achievements.json: first_week.about
+msgid "Reach day 7."
+msgstr ""
+
+#. data/achievements.json: a_month_out.name
+msgid "A Month Out"
+msgstr ""
+
+#. data/achievements.json: a_month_out.about
+msgid "Reach day 30."
+msgstr ""
+
+#. data/achievements.json: roundie_friend.name
+msgid "Roundie Friend"
+msgstr ""
+
+#. data/achievements.json: roundie_friend.about
+msgid "Give a White Roundie a fish."
+msgstr ""
+
+#. data/achievements.json: festival_friend.name
+msgid "Festival Friend"
+msgstr ""
+
+#. data/achievements.json: festival_friend.about
+msgid "Give a White Roundie a fish at the festival in Freeish."
+msgstr ""
+
+#. data/achievements.json: trinket_collector.name
+msgid "Trinket Collector"
+msgstr ""
+
+#. data/achievements.json: trinket_collector.about
+msgid "Get every kind of trinket from the White Roundies."
+msgstr ""
+
+#. data/credits.json: tagline (the text the main menu's Share sends)
+msgid "An active, touch-first pixel-art fishing game set in the world of #HusbandOutWorld."
+msgstr ""
+
+#. data/credits.json: support_text
+msgid "Brought to you by Deovandski, author of the #HusbandOutWorld series and CEO/Founder of Wizard Deo Solutions. Have fun! If you want to support me, buy the eBooks on Amazon, or host a West March D&D campaign using the World Lore."
+msgstr ""
+
+#. data/credits.json: support_screen.maker
+msgid "Brought to you by Deovandski, CEO/Founder of Wizard Deo Solutions, and Author of #HusbandOutWorld series!"
+msgstr ""
+
+#. data/credits.json: support_screen.series
+msgid "You can read everything for free on the official website! If you want to support the series, buy the eBooks on Amazon! Also spreading the word around is greatly appreciated! That's all we ask :)"
+msgstr ""
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Made by people"
+msgstr ""
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The #HusbandOutWorld world: its lore, places, characters and names (Deovandski)."
+msgstr ""
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The series art (Mitsukiven and Feiourm)."
+msgstr ""
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The game's idea, its rules and every design decision (Deovandski)."
+msgstr ""
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The final art, drawn by the illustrator over the placeholders."
+msgstr ""
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Directing, playtesting and approving every change (Deovandski)."
+msgstr ""
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Made with AI (Claude)"
+msgstr ""
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The game's code and tests, the website and the build."
+msgstr ""
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The research, and the drafts of the white paper and the illustrator brief."
+msgstr ""
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The placeholder art and sound effects, made in code until the final versions arrive."
+msgstr ""
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The website's translations, marked as AI-translated."
+msgstr ""
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Made with AI by Deovandski"
+msgstr ""
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The music: his own tracks, made with Suno, an AI music generator."
+msgstr ""
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "AI Disclosure"
+msgstr ""
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "This project is built with an AI assistant, Claude (by Anthropic), working under the direction of Deovandski Skibinski Junior. This page says plainly which parts are human work, which parts the AI wrote, and how the two fit together. It follows the same approach as the Vraki West March Campaign's disclosure."
+msgstr ""
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "At a glance"
+msgstr ""
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "In more detail"
+msgstr ""
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The world is human-made. The #HusbandOutWorld world, its lore, kingdoms, characters and names come from Deovandski Skibinski Junior. The series illustrations are by Mitsukiven and Feiourm."
+msgstr ""
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The game concept and design decisions are human. Deovandski set the concept (an active, touch-first fishing game in the world of Vraki), the rules (no seasons, day and night only as play time, no idle play, free with no ads or purchases, the fish-naming method) and every design decision recorded in the white paper (the fight box, one-to-two-finger play, the shadow pad and then the one box with an offset cursor, forgiveness settings, bait and tackle as the intended counter, the main loop, markets, loans and Hash fish)."
+msgstr ""
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Much of the code and writing is AI-assisted. The research, the white paper drafts, the illustrator brief, the Godot code, the website and the build workflows were written by Claude following Deovandski's direction."
+msgstr ""
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Placeholder art and sound are made by the AI; final art is human. During pre-production, Claude draws the placeholder sprites, backgrounds and the intro webcomic in code (tools/mock_art.py, tools/world_map.py) and makes the placeholder sound effects in code too (tools/sound_gen.py; it made placeholder music as well, until Deovandski's tracks replaced it). The money icons are the series' own ball art, scaled down by code (tools/ball_icons.py). The project's illustrator draws the final art over those templates. In the game, Debug › Assets and Debug › Sounds show a light for every piece: AI (a placeholder), Illustrator WIP or Done!"
+msgstr ""
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The soundtrack is AI-generated, by Deovandski. He makes all of the game's music with Suno, an AI music generator, and picks where each track plays."
+msgstr ""
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The photos and series art on the game's Support us screen are Deovandski's own photo and the series' illustration, not AI."
+msgstr ""
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Translations are AI-written. The website's translations are written by Claude ahead of time, and every translated page says so in a banner."
+msgstr ""
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "A human decides. Deovandski directs the work, reviews it and chooses what is committed. If something here contradicts the #HusbandOutWorld series, the series wins: please open an issue."
+msgstr ""
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Attribution statement"
+msgstr ""
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "AI system: Claude, a large language model by Anthropic, used as an assistant with access to this repository and the #HusbandOutWorld repositories (from November 2026)."
+msgstr ""
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Human contribution: the world, lore and characters; the series art; the game concept, requirements and design decisions; direction, playtesting and approval of the work; final art (illustrator)."
+msgstr ""
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "AI contribution: market and technical research; drafting the white paper and the illustrator brief; writing the Godot project, tests, website and workflows; placeholder art, sounds and music; the website's translations."
+msgstr ""
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "AI system (music): Suno, an AI music generator, used by Deovandski to make the soundtrack (from December 2026)."
+msgstr ""
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Accountability: Deovandski Skibinski Junior."
+msgstr ""
