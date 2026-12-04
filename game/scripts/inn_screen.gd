@@ -37,8 +37,8 @@ static func _sleep(from: Node, save: Dictionary, id: String) -> void:
 func _ready() -> void:
 	theme = UiTheme.build()
 	_save = get_node("/root/SaveManager").data
-	# Deo's night tracks, for the inn as for night fishing (issue #182).
-	Sound.music_for("night", str(_save.get("location", "")), Seasons.now(_save))
+	# The inn's music: Deo's tracks tagged "inn" (issue #182, music.json).
+	Sound.music_for("inn", str(_save.get("location", "")), Seasons.now(_save))
 	var bg := ColorRect.new()
 	bg.color = Color("1a1426")
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)

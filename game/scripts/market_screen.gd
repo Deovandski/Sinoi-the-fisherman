@@ -22,7 +22,7 @@ func _ready() -> void:
 	_place = str(_save.get("location", Travel.start()))
 	_day = int(_save.play.get("day", 1))
 	_bag = Backpack.from_dict(_save.play.get("backpack", {}), Trip.backpack_size())
-	Sound.music_for("market", _place, Seasons.now(_save))
+	Sound.music_for("world", _place, Seasons.now(_save))
 
 	var bg := ColorRect.new()
 	bg.color = Color("2a1d22")

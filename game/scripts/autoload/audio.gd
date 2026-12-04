@@ -6,10 +6,11 @@ extends Node
 ##
 ## Sounds are found by name: game/assets/sfx/<name>.ogg (final) or
 ## game/assets/placeholder/sfx/<name>.ogg (tools/sound_gen.py); music the
-## same way under music/. Deo's tracks (made with Suno, issue #182) keep
-## their titles after a dash: music/map-blue-scales-slow.ogg is one of the
-## "map" tracks. When a name has several, they play one after another, each
-## fading into the next; a single track loops. Music and sound effects each have a volume, 0 to
+## same way under music/. The music is Deo's (made with Suno, issue #182):
+## a screen asks for a vibe ("world", "night"...) and game/data/music.json
+## says which tracks play there (MusicCatalog). Several play in a random
+## order, each fading into the next; a single track loops. A track's own
+## file name plays just that track (Debug › Sounds). Music and sound effects each have a volume, 0 to
 ## 1 (the save's settings.music_volume and settings.sounds_volume; the gear
 ## on the home screen has the sliders, issue #91), on their own buses.
 
@@ -92,16 +93,17 @@ func play(name: String) -> void:
 	p.play()
 
 
-## The tracks for a name: the file named exactly so, or else every
-## "<name>-<title>" file, in order (issue #182).
+## The tracks for a name: the file named exactly so, or else a vibe's
+## tracks from music.json, shuffled (issue #182).
 func tracks_for(name: String) -> Array[String]:
 	var out: Array[String] = []
 	if path_of("music", name) != "":
 		out.append(name)
 		return out
-	for n in Sound.names("music"):
-		if n.begins_with(name + "-"):
-			out.append(n)
+	for t in MusicCatalog.tracks(name):
+		if path_of("music", t) != "":
+			out.append(t)
+	out.shuffle()
 	return out
 
 
@@ -117,8 +119,7 @@ func music(name: String) -> void:
 	_playlist = tracks_for(name)
 	if _playlist.is_empty():
 		return
-	# Start on a different track each time a playlist comes back round.
-	_at = randi() % _playlist.size()
+	_at = 0
 	var s := _stream_at(_at)
 	if s == null:
 		return
@@ -139,11 +140,18 @@ func _stream_at(i: int) -> AudioStream:
 	return s
 
 
-## One track of several ended: on to the next.
+## One track of several ended: on to the next (a new shuffle each round,
+## never the same track twice in a row).
 func _next_track() -> void:
 	if _playlist.size() < 2 or _track == "" or not music_on():
 		return
-	_at = (_at + 1) % _playlist.size()
+	_at += 1
+	if _at >= _playlist.size():
+		var last := _playlist[-1]
+		_playlist.shuffle()
+		if _playlist[0] == last:
+			_playlist.reverse()
+		_at = 0
 	var s := _stream_at(_at)
 	if s != null:
 		_start(s)

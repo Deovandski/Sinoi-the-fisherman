@@ -3,8 +3,8 @@ extends RefCounted
 ## Music and sound effects from anywhere (issue #74):
 ##
 ##   Sound.play("coin")            # a sound effect, once
-##   Sound.music("night")          # a name's music, looping (fades from the last)
-##   Sound.music_for("map", "", "winter")  # map_winter if there is one, else map
+##   Sound.music("night")          # a vibe's music (fades from the last)
+##   Sound.music_for("world", "", "winter")  # world_winter tracks if there are any, else world
 ##
 ## It reaches the "Audio" autoload (scripts/autoload/audio.gd) by path, so
 ## scripts that use it still load in the headless tests, where it's absent
@@ -58,37 +58,34 @@ static func music(name: String) -> void:
 		a.music(name)
 
 
-## Plays the best music for a place and season (issue #182: Deo's Suno
-## soundtrack comes with tracks for the cities and seasons). Looks for, in
-## order: <base>_<place>_<season>, <base>_<place>, <base>_<season>, <base>.
-## So "map" in winter plays map_winter tracks if there are any (a file
-## map_winter.ogg, or titled ones like map_winter-snowy-docks.ogg), and the
-## market in Sanbi plays market_sanbi ones; anything missing falls back.
-static func music_for(base: String, place := "", season := "") -> void:
-	music(track_for(base, place, season))
+## Plays the best music for a vibe, place and season (issue #182: Deo's
+## Suno soundtrack, with tracks for the cities and seasons to come). Looks
+## for tracks tagged, in order: <vibe>_<place>_<season>, <vibe>_<place>,
+## <vibe>_<season>, then plain <vibe> (game/data/music.json).
+static func music_for(vibe: String, place := "", season := "") -> void:
+	music(track_for(vibe, place, season))
 
 
-static func track_for(base: String, place := "", season := "") -> String:
+static func track_for(vibe: String, place := "", season := "") -> String:
 	var tries: Array[String] = []
 	if place != "" and season != "":
-		tries.append("%s_%s_%s" % [base, place, season])
+		tries.append("%s_%s_%s" % [vibe, place, season])
 	if place != "":
-		tries.append("%s_%s" % [base, place])
+		tries.append("%s_%s" % [vibe, place])
 	if season != "":
-		tries.append("%s_%s" % [base, season])
+		tries.append("%s_%s" % [vibe, season])
 	for name in tries:
-		if has_track(name):
+		if not MusicCatalog.tagged(name).is_empty():
 			return name
-	return base
+	return vibe
 
 
-## Whether there's music for this name: a file named so, or Deo's titled
-## tracks for it ("map-blue-scales-slow" is a "map" track).
+## Whether there's music for this name: a track's file, or a vibe with
+## tracks (its own or "any" ones).
 static func has_track(name: String) -> bool:
-	for n in names("music"):
-		if n == name or n.begins_with(name + "-"):
-			return true
-	return false
+	if names("music").has(name) or not MusicCatalog.tagged(name).is_empty():
+		return true
+	return name in MusicCatalog.VIBES and not MusicCatalog.tracks(name).is_empty()
 
 
 static func stop_music() -> void:

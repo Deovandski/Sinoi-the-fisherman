@@ -100,6 +100,8 @@ func _heading(text: String) -> void:
 func _row(name: String, kind: String) -> void:
 	var b := Button.new()
 	b.text = name.replace("_", " ").capitalize()
+	if kind == "music" and MusicCatalog.all().has(name):
+		b.text = MusicCatalog.title_of(name)   # Deo's titles (music.json)
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.add_theme_font_size_override("font_size", 8)
 	b.set_meta("kind", kind)

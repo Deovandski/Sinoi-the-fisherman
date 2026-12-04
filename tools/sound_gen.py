@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""Placeholder sound effects and looping music, synthesized (issue #74).
+"""Placeholder sound effects, synthesized (issue #74).
 
-    python3 tools/sound_gen.py            # writes game/assets/placeholder/sfx/*.ogg and music/*.ogg
+    python3 tools/sound_gen.py            # writes game/assets/placeholder/sfx/*.ogg
 
 Chiptune-style, like the pixel art: square, triangle and noise voices. Every
 sound is made from code and a fixed seed, so a rerun writes the same files.
-The music tracks loop seamlessly (a whole number of bars; notes that ring
-past the end are folded back onto the start), and the game sets them to
-loop. Needs ffmpeg with libvorbis (OGG keeps the web build small).
-A composer's tracks and real recordings replace these: put them in
-game/assets/music/ and game/assets/sfx/ with the same names.
+Needs ffmpeg with libvorbis (OGG keeps the web build small). Real recordings
+replace these: put them in game/assets/sfx/ with the same names.
+
+It made placeholder music too, until Deovandski's own tracks (made with Suno,
+issue #182) took over: those live in game/assets/music/ and
+game/data/music.json, and nothing here makes music any more.
 """
 import math
 import os
@@ -22,7 +23,6 @@ import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SFX = os.path.join(ROOT, "game", "assets", "placeholder", "sfx")
-MUSIC = os.path.join(ROOT, "game", "assets", "placeholder", "music")
 RATE = 32000
 
 
@@ -211,92 +211,6 @@ def sfx_all():
 
 # --- Music ---------------------------------------------------------------------------
 
-MAJOR = [0, 2, 4, 5, 7, 9, 11]
-MINOR = [0, 2, 3, 5, 7, 8, 10]
-
-
-def chord(root, mode, degree):
-    scale = MAJOR if mode == "major" else MINOR
-    return [root + scale[(degree + k) % 7] + 12 * ((degree + k) // 7) for k in (0, 2, 4)]
-
-
-def compose(spec):
-    """Renders a loop: bars of chords, a bass, an arpeggio and a melody."""
-    rng = random.Random(spec["seed"])
-    bpm = spec["bpm"]
-    beat = 60.0 / bpm
-    bars = len(spec["chords"])
-    total = bars * 4 * beat
-    out = np.zeros(int(RATE * (total + 2.0)))
-    scale = MAJOR if spec["mode"] == "major" else MINOR
-    root = spec["root"]
-
-    def place(sound, start, gain):
-        i = int(start * RATE)
-        out[i:i + len(sound)] += sound[:len(out) - i] * gain
-
-    # A motif of two bars, reused with changes (A A' B A).
-    motif = []
-    for b in range(2):
-        pattern = rng.choice(spec.get("rhythms", [[1, 1, 1, 1], [1.5, 0.5, 1, 1], [0.5, 0.5, 1, 2], [1, 0.5, 0.5, 2]]))
-        motif.append(pattern)
-    for bar, degree in enumerate(spec["chords"]):
-        start = bar * 4 * beat
-        notes = chord(root, spec["mode"], degree)
-        # Bass: root on 1, fifth on 3 (triangle).
-        for k, m in ((0, notes[0] - 12), (2, notes[2] - 24)):
-            dur = beat * 1.8
-            place(triangle(freq(m), dur) * env(int(RATE * dur), 0.005, 0.1, 0.7, 0.1), start + k * beat, spec.get("bass", 0.5))
-        # Arpeggio / pad.
-        step = beat / spec.get("arp_div", 2)
-        for k in range(int(4 * beat / step)):
-            m = notes[k % 3] + 12
-            dur = step * 0.9
-            place(square(freq(m), dur, 0.125) * env(int(RATE * dur), 0.002, 0.04, 0.4, 0.03), start + k * step, spec.get("arp", 0.12))
-        # Drums: a soft kick and hats.
-        if spec.get("drums", True):
-            for k in range(4):
-                if k in (0, 2):
-                    kick = sine(sweep(120, 45, 0.15), 0.15) * fade(int(RATE * 0.15), 2)
-                    place(kick, start + k * beat, 0.5)
-                hat = noise(0.03, bar * 4 + k) * fade(int(RATE * 0.03), 3)
-                place(hat, start + (k + 0.5) * beat, 0.12)
-        # Melody.
-        part = bar % 8
-        rhythm = motif[part % 2] if part not in (4, 5) else rng.choice([[2, 1, 1], [1, 1, 2], [1, 1, 1, 1]])
-        pos = 0.0
-        last = notes[0] + 12
-        for k, length in enumerate(rhythm):
-            if rng.random() < spec.get("rest", 0.15) and k > 0:
-                pos += length
-                continue
-            target = rng.choice(notes) + 12 if rng.random() < 0.7 else last + rng.choice([-2, -1, 1, 2])
-            # Snap to the scale.
-            rel = (target - root) % 12
-            nearest = min(scale, key=lambda s: abs(s - rel))
-            m = target - rel + nearest
-            if bar == bars - 1 and k == len(rhythm) - 1:
-                m = root + 12          # end on the tonic: a smooth loop
-            dur = length * beat * 0.95
-            voice = square(freq(m), dur, spec.get("duty", 0.25)) if spec.get("lead") != "sine" else sine(freq(m), dur)
-            place(voice * env(int(RATE * dur), 0.01, 0.08, 0.55, 0.08), start + pos * beat, spec.get("melody", 0.22))
-            last = m
-            pos += length
-    # Fold the tail onto the start, so the loop point is seamless.
-    n = int(RATE * total)
-    loop = out[:n].copy()
-    tail = out[n:]
-    loop[:len(tail)] += tail[:n]
-    return loop
-
-
-TRACKS = {
-    "title": {"seed": 1, "bpm": 96, "root": 60, "mode": "major", "chords": [0, 4, 5, 3, 0, 4, 3, 4], "arp_div": 2, "melody": 0.2, "lead": "sine"},
-    # "map" is Deo's own track now (made with Suno, issue #182): game/assets/music/map.ogg.
-    "fishing_day": {"seed": 3, "bpm": 88, "root": 65, "mode": "major", "chords": [0, 5, 3, 4, 0, 5, 1, 4], "arp_div": 2, "melody": 0.18, "lead": "sine", "drums": False, "rest": 0.3},
-    # Night fishing (and the inn) play Deo's "night" tracks now (made with Suno, issue #182).
-    "market": {"seed": 5, "bpm": 126, "root": 67, "mode": "major", "chords": [0, 3, 4, 0, 0, 3, 4, 0], "arp_div": 2, "melody": 0.22, "duty": 0.125},
-}
 
 
 def main():
@@ -304,10 +218,6 @@ def main():
     for name, data in sfx_all().items():
         write_ogg(os.path.join(SFX, name + ".ogg"), data, 0.7)
         print("wrote sfx/%s.ogg (%.2f s)" % (name, len(data) / RATE))
-    for name, spec in TRACKS.items():
-        data = compose(spec)
-        write_ogg(os.path.join(MUSIC, name + ".ogg"), data, 0.6)
-        print("wrote music/%s.ogg (%.1f s loop)" % (name, len(data) / RATE))
 
 
 if __name__ == "__main__":
