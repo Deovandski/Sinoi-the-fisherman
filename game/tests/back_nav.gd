@@ -42,6 +42,20 @@ func _ready() -> void:
 			await get_tree().process_frame
 		var now := get_tree().current_scene.scene_file_path.get_file().get_basename()
 		_check(did == c[2] and now == c[1], "%s: back -> %s (%s), wanted %s (%s)" % [c[0], now, did, c[1], c[2]])
+	# Back right after panning the map is the edge-swipe gesture caught by
+	# the pan (issue #196): the map stays. Later, back goes home as usual.
+	await _open("res://scenes/play_map.tscn")
+	var map: MapView = get_tree().current_scene.find_children("*", "MapView", true, false)[0]
+	map.last_drag_ms = Time.get_ticks_msec()
+	back.go_back()
+	for i in 6:
+		await get_tree().process_frame
+	_check(get_tree().current_scene.scene_file_path.ends_with("play_map.tscn"), "a back just after panning the map stays on the map")
+	map.last_drag_ms -= 5000
+	back.go_back()
+	for i in 6:
+		await get_tree().process_frame
+	_check(get_tree().current_scene.scene_file_path.ends_with("main.tscn"), "a back a while after panning goes home")
 	# A panel closes first, and the screen stays.
 	await _open("res://scenes/main.tscn")
 	var panel := SettingsPanel.show_for(get_tree().current_scene)

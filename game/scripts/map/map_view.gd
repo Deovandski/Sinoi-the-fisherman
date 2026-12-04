@@ -50,6 +50,9 @@ var _press_at := Vector2.ZERO
 var _press_offset := Vector2.ZERO
 var _pressed := false
 var _dragging := false
+## When the player last dragged the map (Time.get_ticks_msec()), so a back
+## gesture right after panning can be told from a real back (issue #196).
+var last_drag_ms := -100000
 
 
 func _ready() -> void:
@@ -102,6 +105,12 @@ func place_at(at: Vector2) -> String:
 	return best
 
 
+## True while the player is panning the map, or just was: a swipe in from the
+## screen's edge then is the phone's back gesture caught mid-pan, not a back.
+func panning(within_ms := 900) -> bool:
+	return _pressed or Time.get_ticks_msec() - last_drag_ms <= within_ms
+
+
 func _clamp() -> void:
 	var m := map_size() * zoom
 	offset.x = (size.x - m.x) / 2.0 if m.x <= size.x else clampf(offset.x, size.x - m.x, 0.0)
@@ -119,6 +128,8 @@ func _gui_input(event: InputEvent) -> void:
 			_press_offset = offset
 		elif _pressed:
 			_pressed = false
+			if _dragging:
+				last_drag_ms = Time.get_ticks_msec()
 			if not _dragging:
 				selected = place_at(event.position)
 				picked.emit(selected)
@@ -127,6 +138,7 @@ func _gui_input(event: InputEvent) -> void:
 	elif event is InputEventMouseMotion and _pressed:
 		if _dragging or event.position.distance_to(_press_at) > TAP_SLOP:
 			_dragging = true
+			last_drag_ms = Time.get_ticks_msec()
 			offset = _press_offset + (event.position - _press_at)
 			_clamp()
 		accept_event()

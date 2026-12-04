@@ -530,8 +530,13 @@ func close_popup() -> void:
 	_map.trip = {}
 
 
-## Back (BackNav, issue #108): closes the pop-up first, then goes home.
+## Back (BackNav, issue #108): closes the pop-up first, then goes home. A
+## back that comes while the map is being panned, or just after, is the
+## phone's edge-swipe back gesture caught by a pan that ran off the screen's
+## edge (issue #196): it does nothing, so panning never leaves the map.
 func go_back() -> bool:
+	if _map.panning():
+		return true
 	if _popup.visible:
 		close_popup()
 	else:
