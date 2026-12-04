@@ -24,6 +24,7 @@ const PLACE := Color("eef6fa")
 const PICKED := Color("2ce8f5")
 const ROUTE := Color("ffd166")
 const INK := Color("181425")
+const LABEL_BOX := Color(0, 0, 0, 0.72)   # behind every place name (issue #202)
 
 var texture: Texture2D
 var here := ""
@@ -168,5 +169,11 @@ func _draw() -> void:
 		var label := tr(str(p.get("name", id)))
 		var w := font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 7).x
 		var pos := (at + Vector2(-w / 2.0, 12.0)).round()
+		# A dark box behind the name, so it reads over any part of the map
+		# (issue #202), and the four kingdoms in the Forway logo's colours.
+		var ascent := font.get_ascent(7)
+		draw_rect(Rect2(pos + Vector2(-2, -ascent - 1), Vector2(w + 4, ascent + font.get_descent(7) + 2)).abs(), LABEL_BOX)
+		var kingdom := Travel.kingdom_color(id)
+		var text_color := kingdom if kingdom.a > 0.0 and id != selected else color
 		draw_string_outline(font, pos, label, HORIZONTAL_ALIGNMENT_LEFT, -1, 7, 2, INK)
-		draw_string(font, pos, label, HORIZONTAL_ALIGNMENT_LEFT, -1, 7, color)
+		draw_string(font, pos, label, HORIZONTAL_ALIGNMENT_LEFT, -1, 7, text_color)
