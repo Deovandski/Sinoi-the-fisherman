@@ -12,9 +12,10 @@ extends RefCounted
 
 const MUSIC_BUS := "Music"
 const SFX_BUS := "SFX"
-## How loud the sound effects are at full volume (issue #184): 30%, so they
-## sit under Deo's music. The slider in the gear still goes 0 to 100% on top.
-const SFX_LEVEL := 0.3
+## How loud the sound effects are at full volume (issue #184): 15%, so they
+## sit under Deo's music (first 30%; Deo: "still too loud. Cut it back 50%").
+## The slider in the gear still goes 0 to 100% on top.
+const SFX_LEVEL := 0.15
 
 
 ## The bus for music or sound effects ("Music" / "SFX"), so their volumes
@@ -38,7 +39,7 @@ static func volume(settings: Dictionary, key: String) -> float:
 
 
 ## Sets a bus to a volume, 0..1 (0 mutes it). The sound effects' bus is
-## scaled by SFX_LEVEL, so 100% on their slider is 30% of what it was.
+## scaled by SFX_LEVEL, so 100% on their slider is 15% of what it was.
 static func set_bus_volume(bus_name: String, v: float) -> void:
 	var i := AudioServer.get_bus_index(bus(bus_name))
 	AudioServer.set_bus_mute(i, v <= 0.001)
