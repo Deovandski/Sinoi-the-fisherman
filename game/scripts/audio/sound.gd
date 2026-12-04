@@ -94,6 +94,20 @@ static func has_track(name: String) -> bool:
 	return name in MusicCatalog.VIBES and not MusicCatalog.tracks(name).is_empty()
 
 
+## Trouble on the road: a record scratch stops the music (issue #255).
+static func scratch() -> void:
+	var a := _audio()
+	if a != null:
+		a.scratch()
+
+
+## The trouble is over: the music fades back in where it stopped.
+static func unscratch() -> void:
+	var a := _audio()
+	if a != null:
+		a.unscratch()
+
+
 static func stop_music() -> void:
 	var a := _audio()
 	if a != null:

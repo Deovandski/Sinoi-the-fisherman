@@ -54,7 +54,7 @@ func _ready() -> void:
 		get_tree().change_scene_to_file.call_deferred("res://scenes/play_map.tscn")
 		return
 	_at = int(j.get("at", 0))
-	Sound.music_for("world", "", Seasons.now(_save))
+	Sound.music_for("road", "", Seasons.now(_save))
 	var bg := ColorRect.new()
 	bg.color = Color("124e89")
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -257,6 +257,7 @@ func _turn_round() -> void:
 
 ## After the circle: the night (or nights, when the road held him up).
 func _after_circle(i: int, extra_nights := 0) -> void:
+	Sound.unscratch()
 	SaveManager.save_local()
 	_refresh()
 	_busy = true
@@ -396,7 +397,11 @@ func _clear_note() -> void:
 # --- Encounters --------------------------------------------------------------------------------
 
 func _show_event(e: Dictionary, i: int) -> void:
-	Sound.play("bite")
+	# Trouble scratches the music to a stop; it comes back after (issue #255).
+	if RoadEvents.is_good(e):
+		Sound.play("bite")
+	else:
+		Sound.scratch()
 	var card := RoadEventCard.new()
 	add_child(card)
 	var choices: Array = (e.get("choices", []) as Array).duplicate()

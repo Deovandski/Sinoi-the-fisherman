@@ -206,6 +206,11 @@ def sfx_all():
     tick = sine(freq(88), 0.06) * fade(int(RATE * 0.06), 6.0) * 0.5
     s["spit"] = mix(ptoo, at(tick, 0.26, 0.35))
     s["yawn"] = triangle(sweep(220, 330, 0.7, 0.5) * (1 + 0.01 * np.sin(np.arange(int(RATE * 0.7)) / RATE * 30)), 0.7) * env(int(RATE * 0.7), 0.1, 0.2, 0.7, 0.3) * 0.7
+    # A record scratch (issue #255): trouble on the road stops the music.
+    fwd = (noise(0.12, 41, 0.5) * 0.6 + square(sweep(300, 900, 0.12), 0.12, 0.3) * 0.4) * env(int(RATE * 0.12), 0.005, 0.03, 0.7, 0.03)
+    back = (noise(0.1, 42, 0.5) * 0.6 + square(sweep(800, 250, 0.1), 0.1, 0.3) * 0.4) * env(int(RATE * 0.1), 0.005, 0.03, 0.7, 0.03)
+    slide = (noise(0.4, 43, 0.7) * 0.4 + square(sweep(500, 60, 0.4), 0.4, 0.3) * 0.5) * fade(int(RATE * 0.4), 1.5)
+    s["scratch"] = mix(fwd, at(back, 0.13, 0.25), at(slide, 0.26, 0.7))
     return s
 
 

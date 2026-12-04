@@ -13,11 +13,24 @@ extends Node
 ## file name plays just that track (Debug › Sounds). Music and sound effects each have a volume, 0 to
 ## 1 (the save's settings.music_volume and settings.sounds_volume; the gear
 ## on the home screen has the sliders, issue #91), on their own buses.
+##
+## Issue #255 (Deovandski, 2026-12-04):
+## - A screen whose vibe shares the track that's playing keeps it going
+##   (the map, a trip and the market share the tracks for anywhere).
+## - A new track cross-fades in over FADE seconds with an equal-power curve:
+##   two players, one fading out while the other fades in, with no dip.
+## - Trouble on the road scratches the music to a stop (scratch(): a record
+##   scratch, the track slows and fades out and waits); unscratch() fades it
+##   back in where it stopped.
 
-const FADE := 0.6
+const FADE := 1.5
 const VOICES := 6
+const LEVEL_DB := -8.0
+const SILENT_DB := -60.0
 
-var _music: AudioStreamPlayer
+var _music: AudioStreamPlayer   # the player that's playing (or last played)
+var _other: AudioStreamPlayer   # the one that fades out, or waits for the next track
+var _scratched := false
 var _track := ""
 var _voices: Array[AudioStreamPlayer] = []
 var _next := 0
@@ -27,13 +40,23 @@ var _playlist: Array[String] = []
 var _at := 0
 
 
+func _on_finished(player: AudioStreamPlayer) -> void:
+	if player == _music:
+		_next_track()
+
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	_music = AudioStreamPlayer.new()
-	_music.volume_db = -8.0
-	_music.bus = Sound.bus(Sound.MUSIC_BUS)
-	add_child(_music)
-	_music.finished.connect(_next_track)
+	for i in 2:
+		var m := AudioStreamPlayer.new()
+		m.volume_db = LEVEL_DB
+		m.bus = Sound.bus(Sound.MUSIC_BUS)
+		add_child(m)
+		m.finished.connect(_on_finished.bind(m))
+		if i == 0:
+			_music = m
+		else:
+			_other = m
 	for i in VOICES:
 		var p := AudioStreamPlayer.new()
 		p.volume_db = -4.0
@@ -108,28 +131,33 @@ func tracks_for(name: String) -> Array[String]:
 
 
 ## Plays a name's music: its one track on a loop, or its tracks one after
-## another. The same name keeps playing.
+## another. The same name keeps playing, and so does a track the new name
+## shares with the old one (issue #255).
 func music(name: String) -> void:
+	if _scratched:
+		_unscratch_now()
 	if name == _track and (_music.playing or not music_on()):
 		return
 	_track = name
 	if not music_on():
-		_music.stop()
+		_stop_players()
 		return
-	_playlist = tracks_for(name)
-	if _playlist.is_empty():
+	var list := tracks_for(name)
+	if list.is_empty():
 		return
+	var now := now_playing()
+	if _music.playing and now != "" and list.has(now):
+		list.erase(now)
+		list.push_front(now)
+		_playlist = list
+		_at = 0
+		_stream_at(_at)   # loops only if it's now the one track
+		return
+	_playlist = list
 	_at = 0
 	var s := _stream_at(_at)
-	if s == null:
-		return
-	_stop_fade()
-	if _music.playing:
-		_fade = create_tween()
-		_fade.tween_property(_music, "volume_db", -40.0, FADE)
-		_fade.tween_callback(func(): _start(s))
-	else:
-		_start(s)
+	if s != null:
+		_cross_to(s)
 
 
 ## The playlist's track at `i`: looping when it's the only one.
@@ -140,10 +168,11 @@ func _stream_at(i: int) -> AudioStream:
 	return s
 
 
-## One track of several ended: on to the next (a new shuffle each round,
-## never the same track twice in a row).
+## One track of several ends (or is about to: _process starts the next
+## FADE seconds before the end): on to the next, a new shuffle each round,
+## never the same track twice in a row.
 func _next_track() -> void:
-	if _playlist.size() < 2 or _track == "" or not music_on():
+	if _playlist.size() < 2 or _track == "" or not music_on() or _scratched:
 		return
 	_at += 1
 	if _at >= _playlist.size():
@@ -154,21 +183,113 @@ func _next_track() -> void:
 		_at = 0
 	var s := _stream_at(_at)
 	if s != null:
-		_start(s)
+		_cross_to(s)
 
 
-func _start(s: AudioStream) -> void:
+func _process(_delta: float) -> void:
+	if _playlist.size() < 2 or _scratched or _fade != null or not _music.playing or _music.stream == null:
+		return
+	if _music.stream.get_length() - _music.get_playback_position() <= FADE:
+		_next_track()
+
+
+## Cross-fades from what's playing to `s` (from `at` seconds in), equal
+## power: the two volumes follow cos and sin, so the sum stays level.
+func _cross_to(s: AudioStream, at := 0.0) -> void:
+	_stop_fade()
+	var old := _music
+	_music = _other
+	_other = old
 	_music.stream = s
-	_music.volume_db = -30.0
-	_music.play()
+	_music.pitch_scale = 1.0
+	_music.stream_paused = false
+	_music.volume_db = SILENT_DB
+	_music.play(at)
+	var fading_out := _other.playing
+	var step := func(x: float) -> void:
+		_music.volume_db = _level(sin(x * PI / 2.0))
+		if fading_out:
+			_other.volume_db = _level(cos(x * PI / 2.0))
 	_fade = create_tween()
-	_fade.tween_property(_music, "volume_db", -8.0, FADE)
+	_fade.tween_method(step, 0.0, 1.0, FADE)
+	_fade.tween_callback(_end_cross)
+
+
+func _end_cross() -> void:
+	_other.stop()
+	_fade = null
+
+
+## A share (0..1) of the music's level, in dB.
+static func _level(share: float) -> float:
+	return maxf(LEVEL_DB + linear_to_db(maxf(share, 0.0001)), SILENT_DB)
+
+
+## Trouble on the road (issue #255; Deovandski: "have the sound effect of
+## music scratch to a halt and fade out"): a record scratch, and the track
+## slows and fades to a stop, waiting where it was.
+func scratch() -> void:
+	play("scratch")
+	if _scratched or not _music.playing:
+		return
+	_scratched = true
+	_stop_fade()
+	_other.stop()
+	_fade = create_tween().set_parallel()
+	_fade.tween_property(_music, "pitch_scale", 0.35, 0.45)
+	_fade.tween_property(_music, "volume_db", SILENT_DB, 0.45)
+	_fade.chain().tween_callback(_pause_scratched)
+
+
+func _pause_scratched() -> void:
+	_music.stream_paused = true
+	_fade = null
+
+
+## "When the event is done, fade in and continue": the track picks up where
+## it stopped and fades back in.
+func unscratch() -> void:
+	if not _scratched:
+		return
+	_scratched = false
+	_stop_fade()
+	_music.pitch_scale = 1.0
+	_music.stream_paused = false
+	_fade = create_tween()
+	_fade.tween_method(_fade_in_step, 0.0, 1.0, FADE)
+	_fade.tween_callback(func() -> void: _fade = null)
+
+
+func _fade_in_step(x: float) -> void:
+	_music.volume_db = _level(sin(x * PI / 2.0))
+
+
+## A new screen's music while scratched: back to normal at once.
+func _unscratch_now() -> void:
+	_scratched = false
+	_stop_fade()
+	_music.pitch_scale = 1.0
+	_music.stream_paused = false
+	_music.volume_db = LEVEL_DB
+
+
+func is_scratched() -> bool:
+	return _scratched
 
 
 func stop_music() -> void:
 	_track = ""
+	_stop_players()
+
+
+func _stop_players() -> void:
+	_scratched = false
 	_stop_fade()
-	_music.stop()
+	for m in [_music, _other]:
+		m.stop()
+		m.pitch_scale = 1.0
+		m.stream_paused = false
+		m.volume_db = LEVEL_DB
 
 
 ## A cross-fade still running would start its next track after the music
@@ -193,8 +314,7 @@ func now_playing() -> String:
 func refresh() -> void:
 	_apply_volumes()
 	if not music_on():
-		_stop_fade()
-		_music.stop()
+		_stop_players()
 	elif _track != "" and not _music.playing:
 		var t := _track
 		_track = ""
