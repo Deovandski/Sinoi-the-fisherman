@@ -246,6 +246,18 @@ const PLACES := {
 		"......WWW",
 		".......WW",
 	],
+	# Achievements (issue #208): a gold cup on the main menu's top left.
+	"trophy": [
+		"YYYYYYYYY",
+		"OYYYYYYYO",
+		"O.YYYYY.O",
+		".OYYYYYO.",
+		"...YYY...",
+		"....Y....",
+		"...OYO...",
+		"..OOOOO..",
+		"..KKKKK..",
+	],
 	# The notice on the market's button when it buys Hash fish.
 	"notice": [
 		".OOO.",

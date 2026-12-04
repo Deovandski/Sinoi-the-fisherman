@@ -707,6 +707,108 @@ def build_cruro():
                 [("write", write, [220, 220, 220, 220, 140, 220]), ("grunt", grunt, [90, 180, 120, 160]), ("nod", nod, [140, 140, 160, 160])])
     return [("write", write), ("grunt", grunt), ("nod", nod)]
 
+
+# --- The main menu: Sinoi asleep in his boat at sunset (issue #208) -------------------
+# A 240 x 440 scene the main menu lays bottom-centred behind its buttons (the
+# top of the screen shows sky, the buttons sit over the sea). Four frames of
+# one tag, "sleep": the water shimmers, the boat bobs and he breathes and
+# snores. The game draws the Zzz. The horizon is at y 252 and the boat's
+# waterline at y 306, so on a 180 x 320 screen he sits in the gap between the
+# title and the buttons.
+
+MENU_W, MENU_H, MENU_HORIZON = 240, 440, 252
+
+
+def menu_sky():
+    img = new(MENU_W, MENU_H)
+    bands(img, 0, MENU_HORIZON, ["navy_dk", "purple", "pink", "pink_lt", "orange", "gold"])
+    # The sun, half set, with a paler core.
+    sx, sy = 168, MENU_HORIZON
+    disc(img, sx, sy, 20, "orange")
+    disc(img, sx, sy, 16, "gold")
+    disc(img, sx, sy, 11, "yellow")
+    # Long thin clouds catching the light.
+    for x0, y, w, c in [(10, 120, 70, "pink"), (30, 126, 50, "pink_lt"), (120, 150, 90, "purple"),
+                        (140, 156, 60, "pink"), (20, 196, 80, "orange_dk"), (150, 214, 70, "orange"), (40, 230, 50, "orange")]:
+        rect(img, x0, y, x0 + w, y, c)
+        rect(img, x0 + 6, y + 1, x0 + w - 8, y + 1, c)
+    # A far island on the left, in shadow.
+    for x in range(0, 96):
+        h = round(10 * math.sin(x / 96 * math.pi) + 4 * math.sin(x / 9.0))
+        rect(img, x, MENU_HORIZON - max(h, 1), x, MENU_HORIZON, "plum_dk")
+    # The sea: warm near the horizon, deep blue below.
+    bands(img, MENU_HORIZON + 1, MENU_H - 1, ["purple", "navy", "blue_dk", "navy_dk"])
+    return img
+
+
+def menu_frame(i):
+    img = menu_sky()
+    sx = 168
+    # The sun's path on the water: broken gold lines that shimmer.
+    for k, y in enumerate(range(MENU_HORIZON + 2, MENU_H, 3)):
+        spread = 4 + k * 0.9
+        for j in range(3):
+            x0 = sx - spread + ((k * 7 + j * 11 + i * 5) % max(int(spread * 2), 1))
+            w = 2 + (k + j + i) % 4
+            c = "yellow" if k < 8 else ("gold" if k < 22 else "orange")
+            if (k + j + i) % 3 != 0:
+                rect(img, x0, y, x0 + w, y, c)
+    # Small waves.
+    for k in range(40):
+        x = (k * 37 + i * 3) % MENU_W
+        y = MENU_HORIZON + 8 + (k * 53) % (MENU_H - MENU_HORIZON - 12)
+        rect(img, x, y, x + 3, y, "blue" if k % 3 else "pink")
+    # The boat, bobbing, with Sinoi asleep in it.
+    bob = (0, 1, 1, 0)[i]
+    by = 306 + bob
+    bx = 70
+    # His rod, propped up at the stern, its line down into the water.
+    line(img, bx + 70, by - 6, bx + 92, by - 34, "tan")
+    line(img, bx + 71, by - 6, bx + 93, by - 34, "wood")
+    line(img, bx + 92, by - 34, bx + 98, by + 14, "grey_lt")
+    put(img, bx + 98, by + 14 - bob, "red")
+    put(img, bx + 98, by + 15 - bob, "white")
+    # Sinoi lying back, head on the bow, feet up on the stern.
+    breath = (0, 1, 1, 0)[i]
+    for x in range(bx + 18, bx + 56):                     # overalls
+        for y in range(by - 10 - (breath if 26 < x - bx < 44 else 0), by - 4):
+            put(img, x, y, "blue" if (x + y) % 3 == 0 else "blue_dk")
+    rect(img, bx + 56, by - 9, bx + 64, by - 6, "blue_dk")   # legs up over the stern
+    rect(img, bx + 64, by - 12, bx + 67, by - 6, "ink")      # shoes
+    rect(img, bx + 68, by - 13, bx + 71, by - 7, "ink")
+    rect(img, bx + 24, by - 12 - breath, bx + 34, by - 10 - breath, "skin_lt")  # arm on his chest
+    # The head: on his back, nose up, grey hair, the Steen in his mouth.
+    hx, hy = bx + 10, by - 12
+    ellipse(img, hx + 3, hy + 3, 5, 4, "skin_lt")
+    rect(img, hx - 2, hy + 1, hx + 1, hy + 6, "grey_lt")     # hair
+    rect(img, hx + 3, hy - 2, hx + 4, hy - 1, "skin_lt")     # nose up
+    line(img, hx + 1, hy + 1, hx + 3, hy + 1, "ink")         # eyes shut
+    snore = i in (1, 2)
+    if snore:
+        rect(img, hx + 6, hy + 1, hx + 7, hy + 2, "ink")
+    else:
+        put(img, hx + 6, hy + 2, "ink")
+    line(img, hx + 7, hy + 1, hx + 9, hy - 3 + (1 if snore else 0), "wood")   # the Steen, bobbing
+    # The hull over him: a rowboat, wood planks, dark rim.
+    poly(img, [(bx, by - 6), (bx + 80, by - 7), (bx + 72, by + 6), (bx + 8, by + 6)], "wood")
+    rect(img, bx + 1, by - 6, bx + 79, by - 5, "wood_dk")
+    for x in range(bx + 12, bx + 72, 10):
+        line(img, x, by - 3, x, by + 4, "wood_dk")
+    rect(img, bx + 8, by + 6, bx + 72, by + 6, "ink")
+    # Its reflection, broken by the water.
+    for y in range(by + 8, by + 14):
+        for x in range(bx + 10, bx + 70, 3 + (y + i) % 3):
+            put(img, x, y, "wood_dk")
+    return img
+
+
+def build_menu_scene():
+    frames = [menu_frame(i) for i in range(4)]
+    write_sheet(os.path.join(OUT, "menu", "menu_sunset.png"), [("sleep", frames, [500, 500, 500, 500])],
+                {"zzz": {i: (80 + 13, 306 + (0, 1, 1, 0)[i] - 22) for i in range(4)}},
+                {"anchor": {"about": "Laid bottom-centred behind the main menu; 'zzz' is where the game draws his snore."}})
+    return frames
+
 # --- The Forway guard at the embassy desk ---------------------------------------------------
 # Issue #118: a Forway guard (the series' Forway Guards.png in
 # Deovandski/HusbandOutWorld, Legacy/Behind The Scenes/Illustrations/Guards/)
@@ -2407,6 +2509,7 @@ def main():
     build_roundie()
     build_reactions()
     build_cruro()
+    build_menu_scene()
     build_bobber()
     fish = build_fish()
     boats = build_boats()
