@@ -440,9 +440,7 @@ func _draw_box() -> void:
 	if mode != null:
 		mode.draw_pad(_view, true)
 	var i := 0
-	for index in _pad_touches:
-		if not _touches.has(index):
-			continue
+	for index in fingers_left_to_right():
 		var color: Color = FINGER_COLORS[mini(i, FINGER_COLORS.size() - 1)]
 		var at := _to_pad(_touches[index])
 		FightMode.ring(_view, at, 5.0, color, 2.0)
@@ -462,6 +460,15 @@ func _draw_box() -> void:
 	_view.draw_rect(rect.grow(-(line - 1.0) / 2.0), border, false, line)
 
 
+## The fingers on the pad, left to right. Their rings take FINGER_COLORS in
+## this order, so the left finger is always gold and the right one green,
+## like Twin Drift's squares, whichever touched first (issue #242).
+func fingers_left_to_right() -> Array:
+	var out := _pad_touches.keys().filter(func(index): return _touches.has(index))
+	out.sort_custom(func(a, b): return (_touches[a] as Vector2).x < (_touches[b] as Vector2).x)
+	return out
+
+
 ## The band under the box where fingers rest (dimmer while the mode has no
 ## gap), and a thin line from each finger up to the point it plays.
 func _draw_finger_band() -> void:
@@ -474,9 +481,7 @@ func _draw_finger_band() -> void:
 	if _gap <= 0.0:
 		return
 	var i := 0
-	for index in _pad_touches:
-		if not _touches.has(index):
-			continue
+	for index in fingers_left_to_right():
 		var color: Color = FINGER_COLORS[mini(i, FINGER_COLORS.size() - 1)]
 		var finger: Vector2 = _touches[index]
 		var cursor := finger - Vector2(0.0, _gap)

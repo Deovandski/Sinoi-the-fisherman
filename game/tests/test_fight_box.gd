@@ -17,6 +17,7 @@ func _initialize() -> void:
 	_test_transition()
 	_test_intro()
 	_test_seasons()
+	_test_finger_colours()
 	if _failures == 0:
 		print("All fight box tests passed.")
 	quit(1 if _failures > 0 else 0)
@@ -137,6 +138,20 @@ func _test_seasons() -> void:
 	_check(stage._view.material == null, "seasons: no season is the plain look again")
 	stage.season = "summer"
 	_check(stage._view.material != null, "seasons: summer has its own look (dark and sunny)")
+	stage.queue_free()
+
+
+## Two fingers take their colours left to right, whichever touched first, so
+## Twin Drift's gold square on the left always has the gold ring (issue #242).
+func _test_finger_colours() -> void:
+	var stage := _stage("twin_drift")
+	var box := stage.box_rect()
+	stage._intro_left = 0.0
+	var y := box.end.y + 20.0
+	_press(stage, Vector2(box.end.x - 20.0, y), 0)    # the right finger first
+	_press(stage, Vector2(box.position.x + 20.0, y), 1)
+	var order := stage.fingers_left_to_right()
+	_check(order.size() == 2 and int(order[0]) == 1 and int(order[1]) == 0, "the left finger comes first, and so takes gold (got %s)" % str(order))
 	stage.queue_free()
 
 
