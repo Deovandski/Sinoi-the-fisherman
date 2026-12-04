@@ -50,6 +50,22 @@ static func tier(id: String) -> Dictionary:
 	return {}
 
 
+const TODO := "{to-do}"
+
+
+## The name the data gives tier `id`'s inn at `place` (inns.json "names"):
+## a lore name, "{to-do}" while it has none, or "" (no such inn there).
+static func lore_name(place: String, id: String) -> String:
+	return str(config().get("names", {}).get(place, {}).get(id, ""))
+
+
+## What the inn is called on screen, untranslated: its lore name, or the
+## tier's own ("Pearl inn") while the lore has none (issue #261).
+static func name_at(place: String, id: String) -> String:
+	var n := lore_name(place, id)
+	return str(tier(id).get("name", id)) if n == "" or n == TODO else n
+
+
 ## The inns at a place, cheapest first.
 static func tiers_at(place: String) -> Array:
 	var all: Array = config().get("tiers", [])

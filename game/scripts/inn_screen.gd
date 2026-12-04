@@ -110,7 +110,7 @@ func _inn_card(t: Dictionary, full: int, now: int) -> PanelContainer:
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
 	pic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	head.add_child(pic)
-	var name_label := _label(tr(str(t.get("name", id))), 9, Color("f3e3b3"))
+	var name_label := _label(tr(Inn.name_at(str(_save.get("location", "")), id)), 9, Color("f3e3b3"))
 	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(name_label)
 	col.add_child(head)

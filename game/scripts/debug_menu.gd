@@ -42,14 +42,21 @@ func _ready() -> void:
 	column.add_theme_constant_override("separation", 3)
 	center.add_child(column)
 
-	column.add_child(_heading(tr("Test screens")))
+	# Grouped (issue #261): the games, the world, then art and sound.
+	column.add_child(_heading(tr("Games")))
 	column.add_child(_go(tr("Fish test"), "res://scenes/fish_test.tscn"))
 	# Fish games and land games, each tried on its own screen (issue #257).
 	column.add_child(_go(tr("Fish games: try the modes"), "res://scenes/touch_test.tscn"))
 	column.add_child(_go(tr("Land games: try them"), "res://scenes/land_test.tscn"))
-	column.add_child(_go(tr("Backpack test"), "res://scenes/backpack_test.tscn"))
+	column.add_child(_go(tr("Road events: try them"), "res://scenes/road_test.tscn"))
+
+	column.add_child(_heading(tr("World")))
 	column.add_child(_go(tr("World map"), "res://scenes/world_map.tscn"))
+	column.add_child(_go(tr("Inns: where they are"), "res://scenes/inns_test.tscn"))
+	column.add_child(_go(tr("Backpack test"), "res://scenes/backpack_test.tscn"))
 	column.add_child(_go(tr("Journal"), "res://scenes/journal.tscn"))
+
+	column.add_child(_heading(tr("Art and sound")))
 	column.add_child(_go(tr("Assets: all the art"), "res://scenes/assets.tscn"))
 	column.add_child(_go(tr("Intro (webcomic)"), "res://scenes/intro.tscn"))
 	# Music and sound effects, each in its own view (issue #249).

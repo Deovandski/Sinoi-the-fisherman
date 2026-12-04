@@ -188,6 +188,14 @@ Where: every Sleep button (the map's place pop-up, a trip's end, the market) goe
 
 **Bedtime** (Deovandski, 2026-12-03, [#171](https://github.com/Deovandski/Sinoi-the-fisherman/issues/171): "just him spitting his chewing stick, getting into bed, and snoring. We will have different beds/bg depending on the inn, plus another also being his home."). Every night opens a short scene before the map (or the sharks' visit, or game over): Sinoi spits his Steen stick into a cup, a spittoon or the campfire, gets into bed, and snores. Each place has its own room and bed: home in Sanbi, the four inns (straw on a low frame; a plain room with tonight's hot meal; a private room with a lamp; a four-poster suite) and outside under the stars. A tap or Back goes on at once; otherwise it goes on after a few snores. The screen: `bedtime.gd`; the art: `assets/placeholder/bedtime/` (one sheet per place, tags `spit`, `climb`, `snore`).
 
+**Names** ([#261](https://github.com/Deovandski/Sinoi-the-fisherman/issues/261), [#128](https://github.com/Deovandski/Sinoi-the-fisherman/issues/128)): each town's inns by tier, in `inns.json` › `names`.
+- From the World Lore: Waterfall's Longing for Sun Hotel (pearl), Halfway Inn (amethyst) and Above the Clouds Hotel (aquamarine), and the Sleepy Jona guild's beds in Wingarest (amethyst).
+- Deovandski (2026-12-04) confirmed that the Broken Knuckle in Forway and the Falling Rock Tavern in Old Fuhrair rent beds (pearl).
+- Every other town and tier is `{to-do}` until the series has a name ([Deovandski/HusbandOutWorld#176](https://github.com/Deovandski/HusbandOutWorld/issues/176)). The game shows the tier's own name for those.
+- Debug › **Inns: where they are** lists every inn, the town ones and the road ones ([09](09-world-map.md)), with `{to-do}` in orange. Pressing one shows it on the map.
+
+![The Debug menu in groups, Debug › Inns (a town inn, then a road inn on its road), and Debug › Road events (the Blue Wozens' card, then its result on a copy of the save).](img/2026-12-04-debug-road-inns.png)
+
 ## Achievements (built, #136)
 
 Deovandski (2026-12-03): add achievements; Claude makes up the list; a new option on the main menu; trackers implemented; Google Play achievements later.

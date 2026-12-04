@@ -89,6 +89,10 @@ def collect() -> dict:
     for b in data("balls.json").get("balls", []):
         if b.get("pearls", 1) > 1:
             add(po_escape(f"%d {b['name']}"), po_escape(f"%d {b['name']}s"), f"#. data/balls.json: {b['name']} (count)")
+    for place, names in data("inns.json").get("names", {}).items():   # issue #261
+        for tier, name in names.items():
+            if name != "{to-do}":
+                add(po_escape(name), None, f"#. data/inns.json: names.{place}.{tier} (an inn's name: write it by sound, as the glossary spells names)")
     for t in data("inns.json").get("tiers", []):
         for key in ("name", "about"):
             if t.get(key):

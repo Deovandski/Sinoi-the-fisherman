@@ -57,6 +57,7 @@ func _init() -> void:
 	Inn.stay(save, Inn.ROUGH)
 	_check(Inn.buff_name(save) == "", "sleeping outside ends it too")
 	_test_bedtime()
+	_test_names()
 	if _failures == 0:
 		print("All inn tests passed.")
 	quit(1 if _failures > 0 else 0)
@@ -81,6 +82,20 @@ func _test_bedtime() -> void:
 		_check(sheet.slice("mouth", sheet.tags.snore.x) != Vector2(-1, -1), "bedtime: %s marks his mouth for the Zzz" % id)
 		_check(Bedtime.caption(id) != "", "bedtime: %s has a caption" % id)
 	_check(Bedtime.sheet_for("nowhere") == Bedtime.sheet_for(Inn.HOME), "bedtime: an unknown place falls back to home")
+
+
+## Inn names (issue #261): the lore's where it has one, {to-do} elsewhere,
+## and the tier's own name on screen for those.
+func _test_names() -> void:
+	_check(Inn.name_at("Waterfall", "pearl") == "Longing for Sun Hotel" and Inn.name_at("Forway", "pearl") == "Broken Knuckle", "the lore's inns keep their names")
+	_check(Inn.lore_name("Cruro", "pearl") == Inn.TODO and Inn.name_at("Cruro", "pearl") == "Pearl inn", "a {to-do} shows the tier's name")
+	var all := true
+	for p in Travel.places():
+		if str(p.id) == Inn.home():
+			continue
+		for t in Inn.tiers_at(str(p.id)):
+			all = all and Inn.lore_name(str(p.id), str(t.id)) != ""
+	_check(all, "every town's every inn has a name or a {to-do}")
 
 
 func _check(condition: bool, label: String) -> void:
