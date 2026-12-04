@@ -54,7 +54,7 @@ In-game lore (journal teasers, notices, descriptions) should make curious player
 ## Keep the white paper's record of ideas
 
 During the research phase, every idea gets recorded, including the ones that don't make the cut.
-- Add a row to `docs/white-paper/05-ideas-log.md` whenever an idea is proposed, kept, cut, replaced or changed: date, idea, who raised it, status, **why**, and where it's described.
+- Add a row whenever an idea is proposed, kept, cut, replaced or changed: date, idea, who raised it, status, **why**, and where it's described. Rows go in **the issue's own file**, `docs/white-paper/ideas/YYYY-MM-DD-<issue>-<slug>.md` (format in `ideas/README.md`), never at the end of `05-ideas-log.md`: that table is closed to new rows so open PRs stop conflicting there (Deo, 2026-12-03, #200; CI runs `python3 tools/ideas_log.py --check`). Changing an old row's status in place is fine. `python3 tools/ideas_log.py` prints the whole log.
 - Record the reason, not just the result. If you worked the reason out yourself, mark it *(inferred)*. If you can't infer why, write **Why: ask Deo** and ask Deovandski, then fill in his answer.
 - Keep the chapters in step: a decision belongs in its chapter, and a prototype's results go back into the chapter that describes it.
 
@@ -145,6 +145,7 @@ python3 tools/build_stats.py site                                       # after 
 python3 tools/check_fresh_deploy.py site                                # fake deploy: fresh page/script, offline (needs playwright + Chrome)
 python3 tools/sync_site.py                                              # after editing credits.json, PRIVACY.md, tools/site_parts/ or i18n/
 python3 tools/game_pot.py                                               # after changing game strings (tr()) or shown data
+python3 tools/ideas_log.py                                              # the whole ideas log in date order; --check (CI)
 python3 tools/version.py                                                # the full version (MAJOR.MINOR + merges since); --check, --stamp (CI)
 python3 tools/i18n.py status                                            # translations: what's left (todo / apply / prune / build)
 ```
