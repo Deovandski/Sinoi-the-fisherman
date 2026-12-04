@@ -7,21 +7,21 @@
   "en": "The Vraki calendar, with seasons, weather and the White Roundies' festival",
   "t": "弗拉基历，带有季节、天气和怀特朗迪节"
  },
+ "10e83bea9a43": {
+  "en": "A loan shark offering pearls for a signature in blood",
+  "t": "放高利贷的人拿珍珠换一个血签"
+ },
  "112f4bb44543": {
   "en": "The fight box: one box with an offset cursor, and a test screen to try and rank its modes",
   "t": "搏斗框：一个光标偏移的框，以及用来试玩和评比各种模式的测试界面"
- },
- "12f56996aad4": {
-  "en": "The 0.1 fight box test: Slide Guide, with a difficulty slider, Sinoi on Sanbi's docks above the box",
-  "t": "0.1 的搏斗框测试：Slide Guide，带难度滑块，西诺伊站在框上方的桑比码头"
  },
  "15c5dda683d1": {
   "en": "The groundwork: the website, the fight box and its first test screens, before there was a game to play.",
   "t": "打地基：网站、搏斗框和它最早的测试界面，那时还没有能玩的游戏。"
  },
- "26491925a749": {
-  "en": "The backpack",
-  "t": "背包"
+ "20e6c16436e6": {
+  "en": "The loan shark",
+  "t": "高利贷"
  },
  "2965887faa8d": {
   "en": "The website's History page, with every version's screenshots and numbers",
@@ -38,6 +38,10 @@
  "334959962cfa": {
   "en": "The game and the website in the series' 14 languages",
   "t": "游戏和网站都有系列的 14 种语言"
+ },
+ "3582cd49106b": {
+  "en": "The market",
+  "t": "市场"
  },
  "498886a184ac": {
   "en": "Soundtrack tracks",
@@ -79,9 +83,9 @@
   "en": "28 fight-box modes, Deo's soundtrack, and Sinoi's mumbles from Vol. 2",
   "t": "28 种搏斗框模式、Deo 的原声，以及第 2 卷里西诺伊的含糊嘟囔"
  },
- "714c240776c6": {
-  "en": "The 0.1 world map, with Sanbi picked: where to fish there and a line to tap a place",
-  "t": "0.1 的世界地图，选中了桑比：在那里钓鱼的地方，以及一行提示点选地点"
+ "6ec2ccdb5177": {
+  "en": "The world map with Sanbi picked: its embassy, loan shark and market, and where to go fishing by day or night",
+  "t": "选中桑比的世界地图：那里的大使馆、高利贷和市场，以及白天或夜里去哪儿钓鱼"
  },
  "7230374eff7d": {
   "en": "Markets whose prices change by place and day, inns, and bigger backpacks to buy",
@@ -111,6 +115,10 @@
   "en": "The game becomes a game: Play mode, from the webcomic intro to trips, markets, loans and the seasons.",
   "t": "游戏真正成了游戏：游玩模式，从网络漫画开场到出行、市场、贷款和季节。"
  },
+ "8d24e7e1831f": {
+  "en": "The 0.1 fish test: a Karkoi fight in the fight box, with the ring a finger steers from just below it",
+  "t": "0.1 的钓鱼测试：在搏斗框里和一条卡尔科伊搏斗，手指在下方不远处操纵着圆环"
+ },
  "8dc5b184f9b5": {
   "en": "The website, installable as an app, in English and 6 more languages, with a privacy page and a Stats for nerds page",
   "t": "网站，可以作为应用安装，有英语和另外 6 种语言，还有隐私页面和详细统计信息页面"
@@ -127,13 +135,13 @@
   "en": "The version being built now: its numbers grow with every change.",
   "t": "正在制作的版本：数字会随每次改动增长。"
  },
- "9411287ceb3a": {
-  "en": "The 0.1 backpack test: a 9 by 9 grid with five fish packed in",
-  "t": "0.1 的背包测试：一个 9×9 的格子，放了五条鱼"
- },
  "942b58e429db": {
   "en": "History — Sinoi the Fisherman",
   "t": "历史 — Sinoi the Fisherman"
+ },
+ "963342823162": {
+  "en": "From the game as of <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/pull/124\">pull request #124</a>, merged 2026-12-03.",
+  "t": "取自 <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/pull/124\">拉取请求 #124</a> 时的游戏，合并于 2026-12-03。"
  },
  "9e3a8c4190d5": {
   "en": "Issues closed",
@@ -147,6 +155,10 @@
   "en": "Lines of website code",
   "t": "网站代码行数"
  },
+ "aecaadf9646c": {
+  "en": "Sanbi's market: four fish from the backpack, each with today's price",
+  "t": "桑比市场：背包里的四条鱼，各有今天的价格"
+ },
  "b0aea331ff22": {
   "en": "Test files",
   "t": "测试文件"
@@ -158,6 +170,10 @@
  "b43ead04421b": {
   "en": "A 30-second clock on every fight section",
   "t": "每段搏斗都有 30 秒倒计时"
+ },
+ "b58564c47952": {
+  "en": "The 0.1 home screen: the game's name, the pearls and catches, buttons for the Fish test, the Journal, the fight box modes and the save tools, and the credits below",
+  "t": "0.1 的主界面：游戏名、珍珠和渔获，钓鱼测试、图鉴、搏斗框模式和存档工具的按钮，下面是制作信息"
  },
  "b9aa24bc92fb": {
   "en": "The fight box modes",
@@ -175,6 +191,14 @@
   "en": "The journal, and saves you can export and import",
   "t": "图鉴，以及可以导出和导入的存档"
  },
+ "c39a13332a3e": {
+  "en": "The webcomic intro",
+  "t": "网络漫画开场"
+ },
+ "c500680a0ffc": {
+  "en": "The 0.2 home screen: the game's name, the pearls and catches, Play and Debug, then Support us, GitHub, Website and AI info",
+  "t": "0.2 的主界面：游戏名、珍珠和渔获、开始游戏和调试，下面是支持我们、GitHub、网站和 AI 信息"
+ },
  "c5b172085e99": {
   "en": "Places on the map",
   "t": "地图上的地点"
@@ -183,17 +207,21 @@
   "en": "Languages in the game",
   "t": "游戏语言"
  },
- "c86a82253ccd": {
-  "en": "The 0.1 home screen: the game's name, the pearls and catches, and buttons for the Fish test, the Backpack, the fight box modes, the World map, the Journal and the save tools",
-  "t": "0.1 的主界面：游戏名、珍珠和渔获，以及钓鱼测试、背包、搏斗框模式、世界地图、图鉴和存档工具的按钮"
+ "cfc8e7a63f1d": {
+  "en": "The 0.1 fight box test: Slide Guide, with a difficulty slider and the fight box below",
+  "t": "0.1 的搏斗框测试：Slide Guide，带难度滑块，下面是搏斗框"
  },
  "de9e8590d84c": {
   "en": "Lines of GDScript (the game and its tests)",
   "t": "GDScript 行数（游戏及其测试）"
  },
- "e834e46d3cb9": {
-  "en": "The 0.1 fish test: Sinoi fishing for a Karkoi above the fight box",
-  "t": "0.1 的钓鱼测试：西诺伊在搏斗框上方钓一条卡尔科伊"
+ "e3075d39cdac": {
+  "en": "From the game as of <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/pull/40\">pull request #40</a>, merged 2026-12-02.",
+  "t": "取自 <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/pull/40\">拉取请求 #40</a> 时的游戏，合并于 2026-12-02。"
+ },
+ "e33cb5fa4510": {
+  "en": "The webcomic intro: Sinoi asleep, waking up, chewing his Steen stick, then off to fish with his rod",
+  "t": "网络漫画开场：西诺伊在睡觉、醒来、嚼着斯廷茎，然后拿起钓竿去钓鱼"
  },
  "e9e87124089b": {
   "en": "The fishing scene above the box: Sinoi on the docks, with a catch dialog",
@@ -203,6 +231,10 @@
   "en": "Polish on the way to production: the map without printed names, a new home screen, and the website's History.",
   "t": "迈向正式制作的打磨：不印地名的地图、新的主界面，以及网站的历史页面。"
  },
+ "f624c9fc10cd": {
+  "en": "A fight",
+  "t": "一场搏斗"
+ },
  "f6bb0f468a85": {
   "en": "Days",
   "t": "天数"
@@ -210,6 +242,10 @@
  "f6e3d93fbbf3": {
   "en": "The fish test: fish with fights in several sections, a streak and rewards",
   "t": "钓鱼测试：分几段搏斗的鱼、连胜和奖励"
+ },
+ "f7e937b70201": {
+  "en": "Sinoi fishing off Sanbi's docks, following a fish's wake in the fight box",
+  "t": "西诺伊在桑比码头钓鱼，在搏斗框里追着鱼的尾迹"
  },
  "fa089bb7b90b": {
   "en": "The world map from the West March travel map: tap a place to travel there",
