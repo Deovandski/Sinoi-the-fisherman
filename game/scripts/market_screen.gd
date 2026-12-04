@@ -21,7 +21,7 @@ func _ready() -> void:
 	_save = SaveManager.data
 	_place = str(_save.get("location", Travel.start()))
 	_day = int(_save.play.get("day", 1))
-	_bag = Backpack.from_dict(_save.play.get("backpack", {}), Trip.backpack_size())
+	_bag = Bags.backpack(_save.play)
 	Sound.music_for("world", _place, Seasons.now(_save))
 
 	var bg := ColorRect.new()
@@ -167,7 +167,53 @@ func _build_rows() -> void:
 				continue
 			var b := Money.button(tr("Sell 1 %s (%d left): %s") % [tr(str(t.name)), n, "%s"], [int(t.get("pearls", 0))], _sell_trinket.bind(str(t.id)), 7)
 			_list.add_child(b)
+	_build_bags()
 	_refresh()
+
+
+## Backpacks (issue #192): Sinoi's, then the bigger ones this market sells.
+func _build_bags() -> void:
+	var head := UiParts.small_label(Color("f3e3b3"))
+	head.text = tr("Backpacks")
+	_list.add_child(head)
+	var have := Bags.current(_save.play)
+	var hs := Bags.size_of(have)
+	var mine := UiParts.small_label(Color("c0cbdc"))
+	mine.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	mine.text = tr("Yours: %s, %d x %d. %s") % [tr(str(have.name)), hs.x, hs.y, tr(str(have.get("about", "")))]
+	_list.add_child(mine)
+	var purse := int(_save.get("pearls", 0))
+	for b in Bags.better(_save.play):
+		var s := Bags.size_of(b)
+		var price := int(b.get("pearls", 0))
+		var line := HBoxContainer.new()
+		line.add_theme_constant_override("separation", 4)
+		var what := UiParts.small_label(Color("eef6fa"))
+		what.text = tr("%s, %d x %d. %s") % [tr(str(b.name)), s.x, s.y, tr(str(b.get("about", "")))]
+		what.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		what.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		what.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		line.add_child(what)
+		var buy := Money.button(tr("Buy: %s"), [price], _buy_bag.bind(str(b.id)), 7)
+		buy.disabled = purse < price
+		buy.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		line.add_child(buy)
+		_list.add_child(line)
+
+
+func _buy_bag(id: String) -> void:
+	if not Bags.buy(_save, id):
+		return
+	Sound.play("coins")
+	_bag = Bags.backpack(_save.play)
+	SaveManager.save_local()
+	for child in _note.get_children():
+		_note.remove_child(child)
+		child.queue_free()
+	var note := UiParts.small_label(Color("ffd166"))
+	note.text = tr("Sinoi now carries the %s.") % tr(str(Bags.current(_save.play).name))
+	_note.add_child(note)
+	_build_rows()
 
 
 func _sell_trinket(id: String) -> void:

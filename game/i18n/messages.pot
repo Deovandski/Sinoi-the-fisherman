@@ -1262,20 +1262,44 @@ msgstr ""
 msgid "Sell 1 %s (%d left): %s"
 msgstr ""
 
-#: scripts/market_screen.gd:182
-#: scripts/market_screen.gd:219
+#: scripts/market_screen.gd:177
+msgid "Backpacks"
+msgstr ""
+
+#: scripts/market_screen.gd:183
+#, c-format
+msgid "Yours: %s, %d x %d. %s"
+msgstr ""
+
+#: scripts/market_screen.gd:192
+#, c-format
+msgid "%s, %d x %d. %s"
+msgstr ""
+
+#: scripts/market_screen.gd:197
+#, c-format
+msgid "Buy: %s"
+msgstr ""
+
+#: scripts/market_screen.gd:214
+#, c-format
+msgid "Sinoi now carries the %s."
+msgstr ""
+
+#: scripts/market_screen.gd:228
+#: scripts/market_screen.gd:265
 #, c-format
 msgid "Sold for %s."
 msgstr ""
 
-#: scripts/market_screen.gd:201
+#: scripts/market_screen.gd:247
 #, c-format
 msgid "Sell %d fish: %s"
 msgid_plural "Sell %d fish: %s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/market_screen.gd:217
+#: scripts/market_screen.gd:263
 #, c-format
 msgid "Sold for %s; Forway took %s."
 msgstr ""
@@ -2800,6 +2824,46 @@ msgstr ""
 
 #. data/roundies.json: old_sigil.about
 msgid "Its logograms say it was made before 987 A.G. Some people collect these."
+msgstr ""
+
+#. data/backpack.json: bags.woven.name
+msgid "Woven backpack"
+msgstr ""
+
+#. data/backpack.json: bags.woven.about
+msgid "Holds 4 Sanbi."
+msgstr ""
+
+#. data/backpack.json: bags.canvas.name
+msgid "Canvas backpack"
+msgstr ""
+
+#. data/backpack.json: bags.canvas.about
+msgid "Holds 6 Sanbi."
+msgstr ""
+
+#. data/backpack.json: bags.leather.name
+msgid "Leather backpack"
+msgstr ""
+
+#. data/backpack.json: bags.leather.about
+msgid "Holds 8 Sanbi."
+msgstr ""
+
+#. data/backpack.json: bags.oilskin.name
+msgid "Oilskin backpack"
+msgstr ""
+
+#. data/backpack.json: bags.oilskin.about
+msgid "Holds 12 Sanbi."
+msgstr ""
+
+#. data/backpack.json: bags.voyager.name
+msgid "Voyager's backpack"
+msgstr ""
+
+#. data/backpack.json: bags.voyager.about
+msgid "Holds 13 Sanbi, the most a fisher can carry."
 msgstr ""
 
 #. data/achievements.json: first_bite.name

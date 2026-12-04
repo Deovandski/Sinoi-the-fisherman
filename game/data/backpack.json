@@ -1,7 +1,52 @@
 {
-	"_about": "Sinoi's backpack (issue #44, docs/white-paper/08-backpack.md): a grid of cells, like Dredge's cargo hold. Each fish takes its 'shape' from fish.json; rods, reels and tackle will take cells too (issue #45). 'test' sets up the backpack test screen: the sizes to try (columns x rows) and the fish it can add. Deovandski (2026-12-02): start with 9 x 9 and two fish.",
+	"_about": "Sinoi's backpack (issue #44, docs/white-paper/08-backpack.md): a grid of cells, like Dredge's cargo hold. Each fish takes its 'shape' from fish.json; rods, reels and tackle will take cells too (issue #45). 'test' sets up the backpack test screen: the sizes to try (columns x rows) and the fish it can add. Deovandski (2026-12-02): start with 9 x 9 and two fish. 'bags' are the play backpacks (issue #192): Sinoi starts with the first, and every market sells the better ones. 'size' is columns x rows, 'pearls' the price. Deovandski (2026-12-03): the first holds 4 Sanbi (3 x 2 each), so it's 6 x 4; the rest come from buying better backpacks at the market. The names, sizes past the first and prices are Claude's first guess; tune them here.",
 	"test": {
-		"sizes": [[9, 9], [7, 7], [5, 5], [9, 6]],
-		"fish": ["karkoi", "magatum"]
-	}
+		"sizes": [
+			[9, 9],
+			[7, 7],
+			[5, 5],
+			[9, 6]
+		],
+		"fish": [
+			"karkoi",
+			"magatum"
+		]
+	},
+	"bags": [
+		{
+			"id": "woven",
+			"name": "Woven backpack",
+			"about": "Holds 4 Sanbi.",
+			"size": [6, 4],
+			"pearls": 0
+		},
+		{
+			"id": "canvas",
+			"name": "Canvas backpack",
+			"about": "Holds 6 Sanbi.",
+			"size": [6, 6],
+			"pearls": 120
+		},
+		{
+			"id": "leather",
+			"name": "Leather backpack",
+			"about": "Holds 8 Sanbi.",
+			"size": [8, 6],
+			"pearls": 300
+		},
+		{
+			"id": "oilskin",
+			"name": "Oilskin backpack",
+			"about": "Holds 12 Sanbi.",
+			"size": [9, 8],
+			"pearls": 600
+		},
+		{
+			"id": "voyager",
+			"name": "Voyager's backpack",
+			"about": "Holds 13 Sanbi, the most a fisher can carry.",
+			"size": [9, 9],
+			"pearls": 1000
+		}
+	]
 }

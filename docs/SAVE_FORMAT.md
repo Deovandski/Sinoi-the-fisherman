@@ -18,12 +18,12 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 - **Heading from alpha into beta:** prepare to **lock the save format for 1.0**: review every key, remove placeholders and write the final version of this page.
 - **From 1.0 on:** the format is locked; changes must be additive and always migrate (`_migrate()` comes back then, with tests from the 1.0 format on).
 
-## Version 25 (current)
+## Version 26 (current)
 
 ```json
 {
   "format": "sinoi-save",
-  "version": 25,
+  "version": 26,
   "game_version": "0.2",
   "created_at": "2026-11-08T13:00:00",
   "updated_at": "2026-11-08T13:05:12",
@@ -41,8 +41,9 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
     "roundie": { "day": 9, "place": "Sanbi", "given": 1 },
     "news_seen": ["festival|328|20"],
     "progress": { "xp": 3, "level": 2, "points": 1, "skills": { "energy": 0, "barter": 0, "sense": 0 } },
+    "bag": "canvas",
     "backpack": {
-      "size": [9, 9],
+      "size": [6, 6],
       "pieces": [
         { "item": "sanbi", "rot": 0, "x": 0, "y": 0, "data": { "fish": "sanbi", "quality": 1, "size_cm": 73.2, "value": 20, "night": false, "place": "Sanbi", "caught_at": "2026-12-02T20:30:00" } }
       ]
@@ -105,7 +106,8 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | `achievements` | object | Achievements (issue #136, `data/achievements.json`): `stats` (counts such as `fish_caught`, `night_caught`, `hash_caught`, `fish_sold`, `bounties`, `circles`, `forway_repaid`, `shark_repaid`, `sapphire_inn`, `slept_outside`; highest values `pearls_held`, `level`, `day`; and the lists `species` and `places`) and `unlocked` (achievement id: the date it was unlocked). A game over keeps it. |
 | `play.game_over` | bool | The loan sharks came: Play shows the game over screen until the player starts again from zero. |
 | `play.progress` | object | Sinoi's `xp` (toward the next level), `level`, unspent skill `points` and `skills` (`energy`, `barter`, `sense` points). Issue #82, `data/skills.json`. |
-| `play.backpack` | object | The play backpack, as `playtest.backpack`; each piece also keeps its catch in `data`: `fish`, `quality`, `size_cm`, `value` (pearls before the market's price), `night`, `place`, `caught_at`. |
+| `play.bag` | string | The backpack Sinoi has: an id from `bags` in `data/backpack.json` (`woven`, `canvas`, `leather`, `oilskin`, `voyager`). `""` or an unknown id means the first, `woven` (6 x 4). Markets sell the bigger ones. Issue #192. |
+| `play.backpack` | object | The play backpack, as `playtest.backpack` (its `size` always follows `play.bag`); each piece also keeps its catch in `data`: `fish`, `quality`, `size_cm`, `value` (pearls before the market's price), `night`, `place`, `caught_at`. |
 | `catches` | array | Catch log, filled by fishing trips and the fish test. Each entry: `fish` (id), `pearls` earned (0 for a trip catch until it is sold), `quality` (tier index into `rewards.quality_names` in `fish.json`: 0 Normal … 3 Prime), `size_cm`, `streak` (catches already in a row when it was caught) and `caught_at` (the real time). A trip catch also has `day` (the game day, `play.day`: the calendar shows it on that day, issue #146), `place` and `night`; fish-test catches and catches from older saves have no `day` and stay off the calendar. |
 | `journal` | object | The fishing journal, one entry per fish id caught. Average payoff = `pearls_total` ÷ `caught`. |
 | `journal.<id>.caught`, `.pearls_total` | int | How many of that fish were caught, and the pearls they paid in total. |
@@ -154,10 +156,11 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | 23 | `play.loans.itanema_died` becomes `itanema_taken`: the sharks take Itanema instead of killing her, and grief is gone (issue #152). |
 | 24 | `play` gains `trinkets` and `roundie`: the White Roundies' winter visits (issue #161). |
 | 25 | `play` gains `news_seen`: the festival heads-ups already shown (issue #164). |
+| 26 | `play` gains `bag`: the backpack Sinoi has (issue #192). The play backpack's size now comes from it (the first is 6 x 4), so an older save's 9 x 9 backpack loads at 6 x 4 and fish that don't fit wait in the hand. |
 
 ## Import rules
 
-- Must parse as a JSON object, under 32 MB (imports only, issue #134: the game's own local save has no size limit, so a long game is never thrown away; 32 MB is about 200,000 catches), with `format` = `sinoi-save` and a `version` from 1 to the current version (25).
+- Must parse as a JSON object, under 32 MB (imports only, issue #134: the game's own local save has no size limit, so a long game is never thrown away; 32 MB is about 200,000 catches), with `format` = `sinoi-save` and a `version` from 1 to the current version (26).
 - Missing keys are filled with defaults. Values of the wrong type fall back to the default. Unknown keys are kept, so newer fields survive a round trip through an older build of the same version.
 - A rejected import leaves the current save untouched.
 - A local save the game can't read (damaged, or from a newer version) is copied to `user://save.unreadable.json` before a fresh game starts, so the fresh game's first save doesn't destroy it.

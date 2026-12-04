@@ -26,7 +26,7 @@ func _ready() -> void:
 	_rng.randomize()
 	_save = get_node("/root/SaveManager").data
 	_place = str(_save.get("location", Travel.start()))
-	_bag = Backpack.from_dict(_save.play.get("backpack", {}), Trip.backpack_size())
+	_bag = Bags.backpack(_save.play)
 	var bg := ColorRect.new()
 	bg.color = Color("1a2130")
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)

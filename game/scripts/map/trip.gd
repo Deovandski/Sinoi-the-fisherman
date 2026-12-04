@@ -38,11 +38,6 @@ static func start_pearls() -> int:
 	return int(config().get("start_pearls", 30))
 
 
-static func backpack_size() -> Vector2i:
-	var s: Array = config().get("backpack", [9, 9])
-	return Vector2i(int(s[0]), int(s[1]))
-
-
 static func night_difficulty() -> float:
 	return float(config().get("night", {}).get("difficulty", 0.15))
 
@@ -53,7 +48,7 @@ static func night_pearls() -> float:
 
 ## A new game's play section.
 static func new_play() -> Dictionary:
-	return {"intro_seen": false, "day": 1, "energy": max_energy(), "trip": {}, "backpack": {}, "loans": Loans.new_loans(), "game_over": false, "progress": Skills.new_progress(), "buff": "", "trinkets": {}, "roundie": {}, "news_seen": []}
+	return {"intro_seen": false, "day": 1, "energy": max_energy(), "trip": {}, "backpack": {}, "bag": "", "loans": Loans.new_loans(), "game_over": false, "progress": Skills.new_progress(), "buff": "", "trinkets": {}, "roundie": {}, "news_seen": []}
 
 
 ## Starting again from zero after the game is over: the purse, the day, the
