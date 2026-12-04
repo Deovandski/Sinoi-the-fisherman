@@ -275,7 +275,7 @@ func _on_choice(card: RoadEventCard, e: Dictionary, choice: Dictionary, i: int) 
 		card.visible = false
 		var escape := LandGameRun.new()
 		add_child(escape)
-		escape.start(str(choice.play), tr(str(e.title)))
+		escape.start(str(choice.play), tr(str(e.title)), -1.0, "", "", str(choice.get("hero", "")))
 		escape.finished.connect(func(won: bool):
 			escape.queue_free()
 			card.visible = true

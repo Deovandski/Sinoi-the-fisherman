@@ -49,9 +49,24 @@ static func rules(id := "") -> Dictionary:
 	}
 
 
+## The marker a land game draws where its fish game draws the fish (issue
+## #262): "sinoi", "boat" or "beast"; the illustrator's file when it exists,
+## else the placeholder from tools/mock_art.py; null for "" (the engine's
+## own picture, like Ride the Swell's skiff).
+static func hero_art(hero: String) -> Texture2D:
+	if hero == "":
+		return null
+	for folder in ["res://assets/land/", "res://assets/placeholder/land/"]:
+		var path := "%shero_%s_marker12.png" % [folder, hero]
+		if ResourceLoader.exists(path):
+			return load(path)
+	return null
+
+
 ## Builds the land game `id` on its engine, for a pad of `side` pixels.
-## `difficulty` < 0 uses the game's rules.
-static func create(id: String, side: float, overrides := {}, difficulty := -1.0) -> FightMode:
+## `difficulty` < 0 uses the game's rules. `hero` replaces the game's own
+## marker ("boat" for the sea fog's Sneak Across).
+static func create(id: String, side: float, overrides := {}, difficulty := -1.0, hero := "") -> FightMode:
 	var e := entry(id)
 	if e.is_empty():
 		push_error("LandGames: unknown land game '%s'" % id)
@@ -60,4 +75,7 @@ static func create(id: String, side: float, overrides := {}, difficulty := -1.0)
 	tuning.merge(overrides, true)
 	if difficulty < 0.0:
 		difficulty = float(rules(id).difficulty)
-	return FightCatalog.create(str(e.engine), side, tuning, difficulty)
+	var mode := FightCatalog.create(str(e.engine), side, tuning, difficulty)
+	if mode != null:
+		mode.hero = hero_art(hero if hero != "" else str(e.get("hero", "")))
+	return mode

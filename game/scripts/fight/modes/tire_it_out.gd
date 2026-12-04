@@ -112,9 +112,10 @@ func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
 		canvas.draw_circle(pb.at, 1.0 + h * 2.0, Color("8b9bb4"))
 	var a := heading.angle()
 	var d := Vector2(cos(a), sin(a))
-	canvas.draw_circle(fish, 4.0, Color(0, 0, 0, 0.45))
-	canvas.draw_circle(fish - d * 4.0, 3.0, Color(0, 0, 0, 0.45))
-	canvas.draw_colored_polygon(PackedVector2Array([fish - d * 6.0, fish - d * 10.0 + d.orthogonal() * 3.0, fish - d * 10.0 - d.orthogonal() * 3.0]), Color(0, 0, 0, 0.45))
+	if not draw_hero(canvas, fish - d * 3.0, d.x < 0.0):
+		canvas.draw_circle(fish, 4.0, Color(0, 0, 0, 0.45))
+		canvas.draw_circle(fish - d * 4.0, 3.0, Color(0, 0, 0, 0.45))
+		canvas.draw_colored_polygon(PackedVector2Array([fish - d * 6.0, fish - d * 10.0 + d.orthogonal() * 3.0, fish - d * 10.0 - d.orthogonal() * 3.0]), Color(0, 0, 0, 0.45))
 	# Stamina, bottom left.
 	canvas.draw_rect(Rect2(4, side - 6, 30, 3), Color(0, 0, 0, 0.4))
 	canvas.draw_rect(Rect2(4, side - 6, 30 * stamina, 3), GOLD if stamina >= num("cost", 0.3) else RED)

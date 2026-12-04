@@ -39,8 +39,9 @@ func go_back() -> bool:
 
 ## Plays the land game `id` under `title` ("" shows the game's name), at its
 ## rules' difficulty, or `difficulty` (0..1) when that's 0 or more. `footer`
-## replaces the card's last line; `note` goes under the hint.
-func start(id: String, title := "", difficulty := -1.0, footer := "", note := "") -> void:
+## replaces the card's last line; `note` goes under the hint; `hero` replaces
+## the game's marker (issue #262).
+func start(id: String, title := "", difficulty := -1.0, footer := "", note := "", hero := "") -> void:
 	var rules := LandGames.rules(id)
 	var e := LandGames.entry(id)
 	_meter = float(rules.start)
@@ -58,7 +59,7 @@ func start(id: String, title := "", difficulty := -1.0, footer := "", note := ""
 	_stage.time_limit = _left
 	_stage.changed.connect(_on_changed)
 	_stage.ticked.connect(_on_ticked)
-	var mode := LandGames.create(id, _stage.pad_side(), {}, difficulty)
+	var mode := LandGames.create(id, _stage.pad_side(), {}, difficulty, hero)
 	_stage.play(mode, {
 		"title": title if title != "" else tr(str(e.get("name", id))),
 		"body": tr(str(e.get("hint", ""))) + ("\n\n" + note if note != "" else ""),

@@ -158,7 +158,7 @@
 			"title": "Sea fog", "text": "Thick fog rolls in, and the boat slows to a crawl.",
 			"choices": [
 				{"text": "Wait for it to clear", "do": {"days": 1}},
-				{"text": "Steer through it!", "play": "sneak_across", "win": {}, "lose": {"days": 1, "energy": -1}}
+				{"text": "Steer through it!", "play": "sneak_across", "hero": "boat", "win": {}, "lose": {"days": 1, "energy": -1}}
 			]
 		},
 		{

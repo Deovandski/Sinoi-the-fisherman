@@ -108,6 +108,8 @@ func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
 	var tilt := clampf(vy / (120.0 * scale()), -0.6, 0.6)
 	var d := Vector2(cos(tilt), sin(tilt))
 	var colour := GREEN if _on else GOLD
+	if draw_hero(canvas, p, false, not _on and fmod(time, 0.3) < 0.15):
+		return
 	canvas.draw_circle(p, RADIUS, colour)
 	canvas.draw_colored_polygon(PackedVector2Array([p - d * RADIUS, p - d * (RADIUS + 4.0) + d.orthogonal() * 3.0, p - d * (RADIUS + 4.0) - d.orthogonal() * 3.0]), colour)
 	canvas.draw_circle(p + d * 1.5 - d.orthogonal() * 1.0, 0.8, Color("181425"))

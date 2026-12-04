@@ -171,6 +171,25 @@ func clamp_in_pad(p: Vector2, margin: float) -> Vector2:
 	return Vector2(clampf(p.x, margin, side - margin), clampf(p.y, margin, side - margin))
 
 
+## What a land game draws where its fish game draws the fish (issue #262):
+## Sinoi, his boat, or a beast. Null in a fish game.
+var hero: Texture2D = null
+
+
+## Draws `hero` centred on `at` (flipped to face left when `left`), if this
+## run has one: true when it did, so the mode skips its own fish.
+## `blink` draws it faint (the mode's hurt flash).
+func draw_hero(canvas: CanvasItem, at: Vector2, left := false, blink := false, scale_by := 1.0) -> bool:
+	if hero == null:
+		return false
+	var s := hero.get_size() * scale_by
+	var rect := Rect2((at - s / 2.0).round(), s)
+	if left:
+		rect = Rect2(rect.position + Vector2(rect.size.x, 0), Vector2(-rect.size.x, rect.size.y))
+	canvas.draw_texture_rect(hero, rect, false, Color(1, 1, 1, 0.45 if blink else 1.0))
+	return true
+
+
 static func text(canvas: CanvasItem, at: Vector2, label: String, color: Color, size := 7) -> void:
 	var font := ThemeDB.fallback_font
 	var width := font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x

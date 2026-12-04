@@ -218,5 +218,10 @@ func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
 					canvas.draw_rect(rect, Color("663931"), false, 1.0)
 	var body := Color("feae34") if _hurt <= 0.0 or fmod(time, 0.15) < 0.08 else Color(RED, 0.6)
 	var p := Vector2(col_x(col), row_y(row))
+	if not draw_hero(canvas, p, false, _hurt > 0.0 and fmod(time, 0.15) >= 0.08):
+		_draw_fish(canvas, p, c, body)
+
+
+func _draw_fish(canvas: CanvasItem, p: Vector2, c: float, body: Color) -> void:
 	canvas.draw_circle(p, c * 0.3, body)
 	canvas.draw_colored_polygon(PackedVector2Array([p + Vector2(0, c * 0.25), p + Vector2(-3, c * 0.45), p + Vector2(3, c * 0.45)]), body.darkened(0.2))
