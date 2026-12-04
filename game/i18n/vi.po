@@ -1487,6 +1487,19 @@ msgid "Go fishing nearby"
 msgstr "Đi câu gần đây"
 
 #: scripts/play_map.gd
+msgid "Where"
+msgstr "Ở đâu"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%s only"
+msgstr "Chỉ có %s"
+
+#: scripts/play_map.gd
+msgid "When"
+msgstr "Khi nào"
+
+#: scripts/play_map.gd
 #, c-format
 msgid "Go fishing: %s"
 msgstr "Đi câu: %s"

@@ -127,6 +127,77 @@ const ROWS := {
 
 ## The places' buttons in the map's pop-up (issue #186): icons instead of
 ## names, 13 x 13. "energy" sits by the money in the top bar (9 x 9).
+## The fishing pop-up's switches (issue #241): the time of day and the kind
+## of water, 9 x 9, with a dark edge so they read on the gold thumb too.
+const SWITCHES := {
+	"day": [
+		"....o....",
+		".o.ZZZ.o.",
+		"..ZoooZ..",
+		".ZooYooZ.",
+		"oZoYYYoZo",
+		".ZooYooZ.",
+		"..ZoooZ..",
+		".o.ZZZ.o.",
+		"....o....",
+	],
+	"night": [
+		"...ZZZ...",
+		"..ZWWZ...",
+		".ZWWZ....",
+		".ZWZ.....",
+		".ZWZ.....",
+		".ZWWZ....",
+		"..ZWWZZZ.",
+		"...ZZZ...",
+		".........",
+	],
+	"shore": [
+		".........",
+		".........",
+		"..w...w..",
+		".wnw.wnw.",
+		"wn.nwn.nw",
+		"ZZZZZZZZZ",
+		"TTTTTTTTT",
+		"bTTbTTTbT",
+		"ZZZZZZZZZ",
+	],
+	"ocean": [
+		"..w...w..",
+		".wnw.wnw.",
+		"wnNnwnNnw",
+		"NNNNNNNNN",
+		".........",
+		"..w...w..",
+		".wnw.wnw.",
+		"wnNnwnNnw",
+		"NNNNNNNNN",
+	],
+	"lake": [
+		".........",
+		".e.....e.",
+		"eZZZZZZZe",
+		"ZwwwnwwwZ",
+		"ZwnnNnnwZ",
+		"ZwwwnwwwZ",
+		".ZZZZZZZ.",
+		".........",
+		".........",
+	],
+	"river": [
+		"ZnnZ.....",
+		".ZnnZ....",
+		"..ZnwZ...",
+		"...ZnnZ..",
+		"...ZnwZ..",
+		"..ZnnZ...",
+		".ZnwZ....",
+		"ZnnZ.....",
+		".........",
+	],
+}
+
 const PLACES := {
 	# The Forway embassy, after the series' art (Deo, 2026-12-03): a dark
 	# brick keep with battlements, iridescent oval windows and a dome, framed
@@ -296,7 +367,7 @@ static func level(has_points: bool, style := STYLE) -> Texture2D:
 static func icon(name: String) -> Texture2D:
 	if _cache.has(name):
 		return _cache[name]
-	var rows: Array = ROWS.get(name, PLACES.get(name, []))
+	var rows: Array = ROWS.get(name, PLACES.get(name, SWITCHES.get(name, [])))
 	var w: int = (rows[0] as String).length() if not rows.is_empty() else 9
 	var img := Image.create(w, maxi(rows.size(), 1), false, Image.FORMAT_RGBA8)
 	for y in rows.size():

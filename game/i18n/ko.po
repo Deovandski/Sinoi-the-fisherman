@@ -1487,6 +1487,19 @@ msgid "Go fishing nearby"
 msgstr "근처에서 낚시하기"
 
 #: scripts/play_map.gd
+msgid "Where"
+msgstr "어디서"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%s only"
+msgstr "%s만"
+
+#: scripts/play_map.gd
+msgid "When"
+msgstr "언제"
+
+#: scripts/play_map.gd
 #, c-format
 msgid "Go fishing: %s"
 msgstr "낚시하러 가기: %s"
