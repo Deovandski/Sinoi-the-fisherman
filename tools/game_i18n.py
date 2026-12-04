@@ -200,7 +200,7 @@ def cmd_status() -> None:
     for lang in LANGUAGES:
         done = translations(lang)
         n = sum(1 for e in entries if key(e) in done)
-        print(f"{lang}: {round(100 * n / max(len(entries), 1))}% ({n}/{len(entries)})")
+        print(f"{lang}: {100 * n // max(len(entries), 1)}% ({n}/{len(entries)})")  # rounded down: 100% only when complete
 
 
 def cmd_todo(lang: str, maximum: int) -> None:

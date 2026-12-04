@@ -910,6 +910,11 @@ msgstr[0] "%d Abschnitt"
 msgstr[1] "%d Abschnitte"
 
 #: scripts/fish_test.gd
+#, c-format
+msgid "Out of time! %s got away%s"
+msgstr "Die Zeit ist um! %s ist entwischt%s"
+
+#: scripts/fish_test.gd
 #: scripts/trip_screen.gd
 #, c-format
 msgid "Section %d/%d: %s"
@@ -938,13 +943,13 @@ msgstr "Serie %d (beste %d)"
 
 #: scripts/fish_test.gd
 #, c-format
-msgid "\nStreak of %d lost"
-msgstr "\nSerie von %d verloren"
+msgid "%s got away%s"
+msgstr "%s ist entwischt%s"
 
 #: scripts/fish_test.gd
 #, c-format
-msgid "%s got away%s"
-msgstr "%s ist entwischt%s"
+msgid "\nStreak of %d lost"
+msgstr "\nSerie von %d verloren"
 
 #: scripts/fish_test.gd
 #, c-format
@@ -1864,6 +1869,10 @@ msgid "%d energy bar left"
 msgid_plural "%d energy bars left"
 msgstr[0] "Noch %d Energiebalken"
 msgstr[1] "Noch %d Energiebalken"
+
+#: scripts/trip_screen.gd
+msgid "Out of time! It got away"
+msgstr "Die Zeit ist um! Er ist entwischt"
 
 #: scripts/trip_screen.gd
 #, c-format

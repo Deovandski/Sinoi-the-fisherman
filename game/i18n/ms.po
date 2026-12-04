@@ -907,6 +907,11 @@ msgid_plural "%d sections"
 msgstr[0] "%d bahagian"
 
 #: scripts/fish_test.gd
+#, c-format
+msgid "Out of time! %s got away%s"
+msgstr "Masa tamat! %s terlepas%s"
+
+#: scripts/fish_test.gd
 #: scripts/trip_screen.gd
 #, c-format
 msgid "Section %d/%d: %s"
@@ -935,13 +940,13 @@ msgstr "Rentetan %d (terbaik %d)"
 
 #: scripts/fish_test.gd
 #, c-format
-msgid "\nStreak of %d lost"
-msgstr "\nRentetan %d terputus"
+msgid "%s got away%s"
+msgstr "%s terlepas%s"
 
 #: scripts/fish_test.gd
 #, c-format
-msgid "%s got away%s"
-msgstr "%s terlepas%s"
+msgid "\nStreak of %d lost"
+msgstr "\nRentetan %d terputus"
 
 #: scripts/fish_test.gd
 #, c-format
@@ -1844,6 +1849,10 @@ msgstr "Ada yang makan umpan!"
 msgid "%d energy bar left"
 msgid_plural "%d energy bars left"
 msgstr[0] "Tinggal %d bar tenaga"
+
+#: scripts/trip_screen.gd
+msgid "Out of time! It got away"
+msgstr "Masa tamat! Ia terlepas"
 
 #: scripts/trip_screen.gd
 #, c-format
