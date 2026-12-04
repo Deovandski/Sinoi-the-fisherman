@@ -1,44 +1,55 @@
 class_name DangerBar
 extends Control
-## The loan sharks' danger bar (issue #85): a thin upright meter on the left
-## of the screen, shown while Sinoi owes a loan shark. It fills from the
-## bottom as the danger grows (the late debt, the days late, the Nari Gel
-## evasion), green, then amber (medium), then red (high). Tapping it opens a
-## short note: the level, tonight's chance, and how long a gel still hides him.
+## The loan sharks' danger bar (issue #85), shown while Sinoi owes a loan
+## shark: a small dark-blue card in the top right corner (issue #216) with a
+## thin horizontal meter on top and the loan shark under it, flipping his
+## pearl as on his own screen. The meter fills from the start edge as the
+## danger grows (the late debt, the days late, the Nari Gel evasion), green,
+## then amber (medium), then red (high). Tapping the card opens a short note
+## under it: the level, tonight's chance, and how long a gel still hides him.
 ##
 ##   var bar := DangerBar.new()
 ##   add_child(bar)
 ##   bar.refresh(SaveManager.data)      # after anything that changes the loans
+##   bar.place_at(STAGE_TOP + 20)        # optional: where its top goes (default 17)
 ##
 ## It hides itself when there's no shark loan. While the sharks hold Itanema
-## (issue #152) it's a red countdown instead: it empties as the days to pay
-## run out, and its note says what he owes and by when.
+## (issue #152) the meter is a red countdown instead: it empties as the days
+## to pay run out, and its note says what he owes and by when.
 
-const W := 6.0
+const W := 40.0                     # the card
+const H := 48.0
+const BAR := Rect2(4, 4, 32, 4)     # the meter, inside the card
+const SHARK := "res://assets/placeholder/characters/loan_shark"
+const SHARK_BOX := Rect2(12, 11, 22, 37)   # where he is in his 48 x 48 frame
+const BG := Color(0.05, 0.1, 0.16, 0.94)   # the map pop-up's dark blue
+const EDGE := Color("ffd166")
 const COLORS := {"": Color("63c74d"), "low": Color("63c74d"), "medium": Color("feae34"), "high": Color("e43b44"), "taken": Color("e43b44")}
 
 var _fill := 0.0
 var _level := ""
 var _note: PanelContainer
 var _text: Label
+var _shark: Sheet
+var _t := 0.0
 
 
 func _init() -> void:
-	set_anchors_preset(Control.PRESET_LEFT_WIDE)
-	offset_left = 1
-	offset_right = 1 + W
-	offset_top = 20
-	offset_bottom = -150
+	anchor_left = 1.0
+	anchor_right = 1.0
+	offset_right = -2
+	offset_left = -2 - W
+	place_at(17)
 	mouse_filter = Control.MOUSE_FILTER_STOP
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	visible = false
 	_note = PanelContainer.new()
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.1, 0.04, 0.06, 0.95)
-	style.border_color = Color("e43b44")
+	style.bg_color = BG
+	style.border_color = EDGE
 	style.set_border_width_all(1)
 	style.set_content_margin_all(3)
 	_note.add_theme_stylebox_override("panel", style)
-	_note.position = Vector2(W + 3, 0)
 	_note.visible = false
 	_note.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_text = Label.new()
@@ -48,6 +59,18 @@ func _init() -> void:
 	_text.add_theme_color_override("font_color", Color("eef6fa"))
 	_note.add_child(_text)
 	add_child(_note)
+	# The note hangs under the card, lined up with its end edge.
+	_note.position = Vector2(W - 116, H + 2)
+
+
+func _ready() -> void:
+	_shark = Sheet.open(SHARK)
+
+
+## Puts the card's top `y` pixels down from the top of the screen.
+func place_at(y: float) -> void:
+	offset_top = y
+	offset_bottom = y + H
 
 
 func refresh(save: Dictionary) -> void:
@@ -93,8 +116,9 @@ static func level_name(level: String) -> String:
 	return TranslationServer.translate("none yet")
 
 
-func _process(_delta: float) -> void:
-	if _level == "taken" and visible:
+func _process(delta: float) -> void:
+	if visible:
+		_t += delta
 		queue_redraw()
 
 
@@ -105,23 +129,44 @@ func _gui_input(event: InputEvent) -> void:
 
 
 func _draw() -> void:
-	var h := size.y
-	draw_rect(Rect2(0, 0, W, h), Color("1a0a10"))
+	draw_rect(Rect2(Vector2.ZERO, size), BG)
+	draw_rect(Rect2(Vector2.ZERO, size), EDGE, false, 1.0)
+	# Him, flipping his pearl, under the meter (the frame trimmed to him).
+	if _shark != null:
+		var at := Vector2(floorf((size.x - SHARK_BOX.size.x) / 2.0), BAR.end.y + 1) - SHARK_BOX.position
+		var clip := Rect2(Vector2(1, BAR.end.y + 1), size - Vector2(2, BAR.end.y + 2))
+		_shark.draw_clipped(self, _shark.frame_at("idle", _t), at, clip)
+	_draw_meter(BAR)
+
+
+## The meter, filling from the start edge (the right one in Arabic).
+func _draw_meter(r: Rect2) -> void:
+	var rtl := is_layout_rtl()
+	var fill_rect := func(from: float, to: float, color: Color) -> void:
+		var a := r.position.x + 1 + (r.size.x - 2) * from
+		var b := r.position.x + 1 + (r.size.x - 2) * to
+		if rtl:
+			var w := r.position.x * 2 + r.size.x
+			var na := w - b
+			b = w - a
+			a = na
+		draw_rect(Rect2(a, r.position.y + 1, b - a, r.size.y - 2), color)
+	draw_rect(r, Color("1a0a10"))
 	if _level == "taken":
-		var th := (h - 2) * _fill
 		var pulse := 0.75 + 0.25 * sin(Time.get_ticks_msec() / 250.0)
-		draw_rect(Rect2(1, h - 1 - th, W - 2, th), Color(0.9, 0.23, 0.27, pulse))
-		draw_rect(Rect2(0, 0, W, h), Color("181425"), false, 1.0)
+		fill_rect.call(0.0, _fill, Color(0.9, 0.23, 0.27, pulse))
+		draw_rect(r, Color("181425"), false, 1.0)
 		return
-	# Faint zones, so the empty bar already says where medium and high start.
+	# Faint zones, so the empty meter already says where medium and high start.
 	var high := 0.5   # Loans.danger_fill is full at twice the high mark
 	var medium := high * float(Loans.config().get("danger", {}).get("medium", 8)) / float(Loans.config().get("danger", {}).get("high", 20))
-	draw_rect(Rect2(1, h * (1.0 - medium), W - 2, h * medium - 1), Color(0.39, 0.78, 0.3, 0.18))
-	draw_rect(Rect2(1, h * (1.0 - high), W - 2, h * (high - medium)), Color(1.0, 0.68, 0.2, 0.18))
-	draw_rect(Rect2(1, 1, W - 2, h * (1.0 - high) - 1), Color(0.9, 0.23, 0.27, 0.18))
+	fill_rect.call(0.0, medium, Color(0.39, 0.78, 0.3, 0.18))
+	fill_rect.call(medium, high, Color(1.0, 0.68, 0.2, 0.18))
+	fill_rect.call(high, 1.0, Color(0.9, 0.23, 0.27, 0.18))
 	if _fill > 0.0:
-		var fh := (h - 2) * _fill
-		draw_rect(Rect2(1, h - 1 - fh, W - 2, fh), COLORS.get(_level, COLORS[""]))
-	draw_rect(Rect2(0, 0, W, h), Color("181425"), false, 1.0)
+		fill_rect.call(0.0, _fill, COLORS.get(_level, COLORS[""]))
+	draw_rect(r, Color("181425"), false, 1.0)
 	for mark in [medium, high]:
-		draw_line(Vector2(0, h * (1.0 - mark)), Vector2(W, h * (1.0 - mark)), Color("181425"), 1.0)
+		var m: float = mark
+		var x: float = r.position.x + 1 + (r.size.x - 2) * (1.0 - m if rtl else m)
+		draw_line(Vector2(x, r.position.y), Vector2(x, r.end.y), Color("181425"), 1.0)
