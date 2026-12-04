@@ -13,6 +13,7 @@ The research behind the game is done by both of us: Deovandski brings the games 
 | Source | What we took | Where |
 | --- | --- | --- |
 | **#HusbandOutWorld** (Deovandski's series) and its World Lore | The whole world: Sanbi and its canon fish, the Hash creatures, the balls as money, travel in circles, the Vraki calendar, Forway, the Cruros, the White Roundies | [01](01-research-analysis.md), [09](09-world-map.md), [10](10-main-loop.md) |
+| **The Vraki West March campaign** (Deovandski's D&D 5e campaign in the same world) | Road events: a roll per circle on long trips, an encounter table per region, signs and omens, its rumours; the Blue Wozens' toll, Forway patrols and the White Roundies on the road | [09](09-world-map.md) |
 | **Stardew Valley** | The closest to the idea: fishing where the catch is the point and some fish are truly hard; its bait and tackle; its fish behaviours (mixed, dart, smooth, sinker, floater) as path styles; the pixel-art look; holding the catch up over the head | [02](02-design-direction.md), [07](07-fishing-scene.md) |
 | **DREDGE** | The backpack as a cargo grid of shaped fish packed by hand; gear that takes room in it; rods that can't land every fish; the market as a counter with the backpack under it (the fishmonger and the shipwright) | [02](02-design-direction.md), [08](08-backpack.md), [10](10-main-loop.md) |
 | **Dave the Diver** | Night brings harder fish (night dives, here the Hash variants); a fight after the hit | [02](02-design-direction.md), [11](11-more-modes.md) |

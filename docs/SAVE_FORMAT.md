@@ -18,12 +18,12 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 - **Heading from alpha into beta:** prepare to **lock the save format for 1.0**: review every key, remove placeholders and write the final version of this page.
 - **From 1.0 on:** the format is locked; changes must be additive and always migrate (`_migrate()` comes back then, with tests from the 1.0 format on).
 
-## Version 29 (current)
+## Version 30 (current)
 
 ```json
 {
   "format": "sinoi-save",
-  "version": 29,
+  "version": 30,
   "game_version": "0.2",
   "created_at": "2026-11-08T13:00:00",
   "updated_at": "2026-11-08T13:05:12",
@@ -41,7 +41,8 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
     "roundie": { "day": 9, "place": "Sanbi", "given": 1 },
     "news_seen": ["festival|328|20"],
     "barter_done": ["9|Cruro|1"],
-    "progress": { "xp": 3, "level": 2, "points": 1, "skills": { "energy": 0, "barter": 0, "sense": 0 } },
+    "progress": { "xp": 3, "level": 2, "points": 1, "skills": { "energy": 0, "barter": 0, "sense": 0, "danger": 0 } },
+    "journey": {},
     "bag": "canvas",
     "backpack": {
       "size": [6, 6],
@@ -109,7 +110,8 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | `play.news_seen` | array | Heads-ups already shown, so each shows once: `festival|<first day>|<days before>` for the White Roundie festival (20 and 10 days before). Issue #164. |
 | `achievements` | object | Achievements (issue #136, `data/achievements.json`): `stats` (counts such as `fish_caught`, `night_caught`, `hash_caught`, `fish_sold`, `bounties`, `circles`, `forway_repaid`, `shark_repaid`, `sapphire_inn`, `slept_outside`; highest values `pearls_held`, `level`, `day`; and the lists `species` and `places`) and `unlocked` (achievement id: the date it was unlocked). A game over keeps it. |
 | `play.game_over` | bool | The loan sharks came: Play shows the game over screen until the player starts again from zero. |
-| `play.progress` | object | Sinoi's `xp` (toward the next level), `level`, unspent skill `points` and `skills` (`energy`, `barter`, `sense` points). Issue #82, `data/skills.json`. |
+| `play.progress` | object | Sinoi's `xp` (toward the next level), `level`, unspent skill `points` and `skills` (`energy`, `barter`, `sense` and `danger` points; Danger sense since issue #253). Issue #82, `data/skills.json`. |
+| `play.journey` | object | A trip between towns under way (issue #253, `{}` when none): `from`, `to`, `day` (the day he set out, which fixes every circle's roll, `data/road_events.json`), `at` (circles behind him), `slips` (encounters slipped past with Danger sense) and `nights` (nights slept on the road). `location` is already the destination; the Play map resumes the journey until it's done. |
 | `play.bag` | string | The backpack Sinoi has: an id from `bags` in `data/backpack.json` (`woven`, `canvas`, `leather`, `oilskin`, `voyager`). `""` or an unknown id means the first, `woven` (6 x 4). Markets sell the bigger ones. Issue #192. |
 | `play.backpack` | object | The play backpack, as `playtest.backpack` (its `size` always follows `play.bag`); each piece also keeps its catch in `data`: `fish`, `quality`, `size_cm`, `value` (pearls before the market's price), `night`, `place`, `caught_at`. A piece's `item` can also be gear from `data/gear.json` (`rod_…`, `reel_…`, `tackle_…`, no `data`): what Sinoi carries is what he fishes with, one rod, at most one reel, each tackle once (issue #45). A new game's backpack starts with the starter rod (`rod_light_pearl`); a save with no rod fishes with it. A young fish's piece is `<fish id>_young` (half the adult's cells) and its `data` has `"young": true`. |
 | `catches` | array | Catch log, filled by fishing trips and the fish test. Each entry: `fish` (id), `pearls` earned (0 for a trip catch until it is sold), `quality` (tier index into `rewards.quality_names` in `fish.json`: 0 Normal … 3 Prime), `size_cm`, `streak` (catches already in a row when it was caught) and `caught_at` (the real time). A trip catch also has `day` (the game day, `play.day`: the calendar shows it on that day, issue #146), `place` and `night`, and `young: true` when the fish was young (issue #45); fish-test catches and catches from older saves have no `day` and stay off the calendar. |
@@ -165,10 +167,11 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | 27 | `play` gains `barter_done`: the Cruro trades taken (issue #206). `play.trinkets` also holds the Cruros' treasures. |
 | 28 | `settings` gains `language`: "" (the device's language) or a language code (issue #212). |
 | 29 | `play.backpack` can hold gear (rods, reels, tackle from `data/gear.json`), and a new game's backpack starts with the starter rod in it (issue #45). An older save with no rod fishes with the starter. Fish come young or adult: a young one's backpack piece is `<id>_young`, and its catch-log entry and piece `data` have `"young": true` (missing means adult). |
+| 30 | `play` gains `journey`: a trip between towns takes days and rolls events on the road, and is resumed if the game closes mid-way; `play.progress.skills` gains `danger` (Danger sense). Issue #253. |
 
 ## Import rules
 
-- Must parse as a JSON object, under 32 MB (imports only, issue #134: the game's own local save has no size limit, so a long game is never thrown away; 32 MB is about 200,000 catches), with `format` = `sinoi-save` and a `version` from 1 to the current version (28).
+- Must parse as a JSON object, under 32 MB (imports only, issue #134: the game's own local save has no size limit, so a long game is never thrown away; 32 MB is about 200,000 catches), with `format` = `sinoi-save` and a `version` from 1 to the current version (30).
 - Missing keys are filled with defaults. Values of the wrong type fall back to the default. Unknown keys are kept, so newer fields survive a round trip through an older build of the same version.
 - A rejected import leaves the current save untouched.
 - A local save the game can't read (damaged, or from a newer version) is copied to `user://save.unreadable.json` before a fresh game starts, so the fresh game's first save doesn't destroy it.

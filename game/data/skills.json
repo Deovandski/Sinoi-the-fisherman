@@ -1,5 +1,5 @@
 {
-	"_about": "Sinoi's XP, levels and skills (issue #82; Deovandski, 2026-12-03). Each fish caught gives 'xp_per_fish' XP, times 'hash_multiplier' for a Hash fish. 'levels' is the XP each level takes (level 1 takes 5, then 10, 15...), then 'cap' for every level after. Each level gives 'points_per_level' skill points. Skills: 'energy' adds 'per_point' bars; 'barter' adds 'market' to market prices and takes 'loan' off loan rates (never below 'loan_floor'), per point; 'sense' reveals where and when one more fish bites, per point, in 'order' (fish.json ids), and lets Sinoi sense the weather 'forecast_days' more days ahead per point, up to 'forecast_max' (issue #147). 'max' caps each skill (sense's is 12, one per fish, since Sabala and the Dock Sanbi joined, issue #45). Any Fish sense also tells whether the school biting at a place is mostly young or adult, by day and at night (issue #45).",
+	"_about": "Sinoi's XP, levels and skills (issue #82; Deovandski, 2026-12-03). Each fish caught gives 'xp_per_fish' XP, times 'hash_multiplier' for a Hash fish. 'levels' is the XP each level takes (level 1 takes 5, then 10, 15...), then 'cap' for every level after. Each level gives 'points_per_level' skill points. Skills: 'energy' adds 'per_point' bars; 'barter' adds 'market' to market prices and takes 'loan' off loan rates (never below 'loan_floor'), per point; 'sense' reveals where and when one more fish bites, per point, in 'order' (fish.json ids), and lets Sinoi sense the weather 'forecast_days' more days ahead per point, up to 'forecast_max' (issue #147). 'max' caps each skill (sense's is 12, one per fish, since Sabala and the Dock Sanbi joined, issue #45). Any Fish sense also tells whether the school biting at a place is mostly young or adult, by day and at night (issue #45). 'danger' (Danger sense, issue #253; Deovandski, 2026-12-04) senses the road: from 'count_at' points the travel pop-up says how many encounters wait on the way, from 'names_at' what they are, and from 'slip_from' each point lets Sinoi slip past one encounter a trip (the encounters roll like the weather, data/road_events.json).",
 	"xp_per_fish": 1,
 	"hash_multiplier": 2,
 	"levels": [
@@ -23,6 +23,12 @@
 			"loan": 0.01,
 			"loan_floor": 0.01,
 			"max": 10
+		},
+		"danger": {
+			"max": 5,
+			"count_at": 1,
+			"names_at": 2,
+			"slip_from": 3
 		},
 		"sense": {
 			"max": 12,

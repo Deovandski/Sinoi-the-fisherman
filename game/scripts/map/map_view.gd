@@ -47,6 +47,12 @@ var trip := {}:
 		trip = value
 		queue_redraw()
 var _trip_ms := 0
+## Sinoi on the road (the journey screen, issue #253): where he is, as a
+## fraction of the map, or (-1, -1) when he's in a town.
+var traveller := Vector2(-1, -1):
+	set(value):
+		traveller = value
+		queue_redraw()
 ## Where the map's top-left corner is drawn (0 or less: the map is bigger
 ## than the view).
 var offset := Vector2.ZERO
@@ -248,6 +254,11 @@ func _draw() -> void:
 	# towards the destination (issue #251).
 	if not trip.is_empty():
 		_route(_route_points())
+	if traveller.x >= 0.0:
+		var t := offset + traveller * map_size() * zoom
+		draw_circle(t, 5.0, INK)
+		draw_circle(t, 4.0, HERE)
+		draw_arc(t, 7.0, 0.0, TAU, 20, HERE, 1.0)
 	var font := ThemeDB.fallback_font
 	for p in Travel.places():
 		var id := str(p.id)

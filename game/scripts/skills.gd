@@ -8,9 +8,10 @@ extends RefCounted
 ##   Skills.max_energy(save)                                  # 10 + energy points
 ##   Skills.sensed(save)                                      # fish ids Sinoi has a sense for
 ##   Skills.forecast_days(save)                               # days of weather he senses ahead
+##   Skills.senses_danger(save)                               # Danger sense: how much he sees of the road
 
 const PATH := "res://data/skills.json"
-const NAMES := ["energy", "barter", "sense"]
+const NAMES := ["energy", "barter", "sense", "danger"]
 
 static var _data := {}
 
@@ -25,7 +26,7 @@ static func config() -> Dictionary:
 
 ## A new game's progress.
 static func new_progress() -> Dictionary:
-	return {"xp": 0, "level": 1, "points": 0, "skills": {"energy": 0, "barter": 0, "sense": 0}}
+	return {"xp": 0, "level": 1, "points": 0, "skills": {"energy": 0, "barter": 0, "sense": 0, "danger": 0}}
 
 
 static func progress(save: Dictionary) -> Dictionary:
@@ -138,6 +139,19 @@ static func school_text(school: String) -> String:
 		"adult":
 			return TranslationServer.translate("Mostly adult")
 	return TranslationServer.translate("Mixed ages")
+
+
+## Danger sense (issue #253): what Sinoi senses of the road ahead.
+## {"count": he knows how many encounters, "names": and what they are,
+## "slips": how many he can slip past on a trip}.
+static func senses_danger(save: Dictionary) -> Dictionary:
+	var d: Dictionary = config().get("skills", {}).get("danger", {})
+	var points := level(save, "danger")
+	return {
+		"count": points >= int(d.get("count_at", 1)),
+		"names": points >= int(d.get("names_at", 2)),
+		"slips": maxi(points - int(d.get("slip_from", 3)) + 1, 0),
+	}
 
 
 ## How many days ahead Sinoi senses the weather (issue #147): Fish sense
