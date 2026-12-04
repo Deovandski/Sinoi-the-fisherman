@@ -160,7 +160,7 @@ func _build() -> void:
 			line.add_child(icon)
 			var what := UiParts.small_label(Color("eef6fa"))
 			var quality: String = names[clampi(int(data.get("quality", 0)), 0, names.size() - 1)]
-			what.text = tr("Give: %s") % ("%s, %s, %.0f cm" % [tr(str(FishCatalog.entry(fish).get("name", fish))), tr(quality), float(data.get("size_cm", 0))])
+			what.text = tr("Give: %s") % ("%s, %s, %.0f cm" % [FishCatalog.piece_name(piece), tr(quality), float(data.get("size_cm", 0))])
 			what.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			what.clip_text = true
 			what.mouse_filter = Control.MOUSE_FILTER_IGNORE

@@ -552,6 +552,11 @@ msgstr ""
 msgid "Starting in %d..."
 msgstr ""
 
+#: scripts/fight/fish_catalog.gd
+#, c-format
+msgid "Young %s"
+msgstr ""
+
 #: scripts/fight/modes/beat_notes.gd
 #: scripts/fight/modes/tap_tempo.gd
 msgid "Miss"
@@ -1784,6 +1789,18 @@ msgid "%s ×%d: %s"
 msgstr ""
 
 #: scripts/skills.gd
+msgid "Mostly young"
+msgstr ""
+
+#: scripts/skills.gd
+msgid "Mostly adult"
+msgstr ""
+
+#: scripts/skills.gd
+msgid "Mixed ages"
+msgstr ""
+
+#: scripts/skills.gd
 msgid "day and night"
 msgstr ""
 
@@ -2221,6 +2238,40 @@ msgstr ""
 msgid "No fishing spot here yet"
 msgstr ""
 
+#. data/fish.json: sabala.name
+msgid "Sabala"
+msgstr ""
+
+#. data/fish.json: sabala.region
+msgid "Sanbi Kingdom"
+msgstr ""
+
+#. data/fish.json: sabala.description
+msgid "A quick little striped fish that bites all day and tires fast."
+msgstr ""
+
+#. data/fish.json: sabala.lore
+msgid "Schools flash past the Sanbi docks every morning: the first fish most Sanbi fishers ever land."
+msgstr ""
+
+#. data/fish.json: dock_sanbi.name
+msgid "Dock Sanbi"
+msgstr ""
+
+#. data/fish.json: dock_sanbi.region
+#. data/fish.json: sanbi.region
+#. data/fish.json: hash_sanbi.region
+msgid "Sanbi Dockyard"
+msgstr ""
+
+#. data/fish.json: dock_sanbi.description
+msgid "A small Sanbi of the docks: the same big lips and eyes, half the fight."
+msgstr ""
+
+#. data/fish.json: dock_sanbi.lore
+msgid "Small enough to slip through the Dockyard's nets, and cheeky enough to steal the bait from them."
+msgstr ""
+
 #. data/fish.json: karkoi.name
 msgid "Karkoi"
 msgstr ""
@@ -2277,11 +2328,6 @@ msgstr ""
 #. data/fish.json: sanbi.name
 #. data/places.json: Sanbi.name
 msgid "Sanbi"
-msgstr ""
-
-#. data/fish.json: sanbi.region
-#. data/fish.json: hash_sanbi.region
-msgid "Sanbi Dockyard"
 msgstr ""
 
 #. data/fish.json: sanbi.description

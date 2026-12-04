@@ -15,6 +15,8 @@ func _init() -> void:
 	_test_market()
 	_test_fish_only()
 	_test_trip_and_catch()
+	_test_young()
+	_test_sanbi_start()
 	if _failures == 0:
 		print("All gear tests passed.")
 	quit(1 if _failures > 0 else 0)
@@ -166,6 +168,64 @@ func _test_trip_and_catch() -> void:
 		p[0] += int(a.pearls)
 		p[1] += int(b.pearls)
 	_check(q[1] > q[0] and p[1] > p[0], "tackle raises quality and pearls (quality %d vs %d, pearls %d vs %d)" % [q[1], q[0], p[1], p[0]])
+
+
+## Young and adult (Deovandski, 2026-12-04): a young fish is half the adult in
+## everything, a weight class lighter; the school's mix changes by day and night.
+func _test_young() -> void:
+	var adult := FishCatalog.entry("sanbi")
+	var y := FishCatalog.young(adult)
+	_check(bool(y.young) and str(y.id) == "sanbi" and str(y.item) == "sanbi_young", "a young Sanbi keeps its id; its piece is sanbi_young")
+	_check(is_equal_approx(float(y.size_cm[1]), float(adult.size_cm[1]) * 0.5) and int(y.pearls[1]) == roundi(float(adult.pearls[1]) * 0.5), "half the size and the pearls")
+	for i in adult.sections.size():
+		_check(is_equal_approx(float(y.sections[i].difficulty[1]), float(adult.sections[i].difficulty[1]) * 0.5), "half the difficulty (section %d)" % i)
+	_check(Backpack.shape_of("sanbi_young").size() == 3 and Backpack.shape_of("sanbi").size() == 6, "half the backpack cells")
+	_check(str(FishCatalog.young(FishCatalog.entry("magatum")).weight) == "light" and str(FishCatalog.young(FishCatalog.entry("fihi")).weight) == "medium", "a weight class lighter")
+	_check(Gear.can_land(Gear.effects(Backpack.new(Vector2i(7, 4))), FishCatalog.young(FishCatalog.entry("magatum"))), "so the starter rod lands a young Magatum")
+	_check(FishCatalog.entry("sanbi_young").get("young", false) and FishCatalog.entry("nope_young").is_empty(), "entry() knows young pieces")
+	for f in FishCatalog.entries():
+		var cells := Backpack.shape_of(str(f.id)).size()
+		var half := Backpack.shape_of(str(f.id) + "_young").size()
+		_check(half >= 1 and half < cells or cells == 1, "%s young takes fewer cells (%d of %d)" % [f.id, half, cells])
+	var bag := Backpack.new(Vector2i(7, 4))
+	bag.place(bag.add_to_hand("sanbi_young", 0, {"fish": "sanbi", "young": true}), Vector2i(0, 0))
+	var back := Backpack.from_dict(bag.to_dict(), bag.size)
+	_check(back.pieces.size() == 1 and back.in_grid(back.pieces[0]), "a young fish survives saving and loading")
+	_check(FishCatalog.piece_name(back.pieces[0]) == "Young Sanbi", "it's called a Young Sanbi")
+	_check(Skills.xp_for(y) == 1 and Skills.xp_for(FishCatalog.young(FishCatalog.entry("hash_sanbi"))) == 1 and Skills.xp_for(FishCatalog.entry("hash_sanbi")) == 2, "half the XP, at least 1")
+	# The school: the same all day, different from day to day and between day and night.
+	var seen := {}
+	var differs := false
+	for d in range(1, 30):
+		var day := FishCatalog.young_share("Sanbi", d, false)
+		_check(day >= 0.15 and day <= 0.85 and day == FishCatalog.young_share("Sanbi", d, false), "the share stays in range and holds all day (%d)" % d)
+		differs = differs or absf(day - FishCatalog.young_share("Sanbi", d, true)) > 0.05
+		seen[FishCatalog.school("Sanbi", d, false)] = true
+	_check(differs and seen.size() == 3, "it changes between day and night, and every mix shows up (%s)" % str(seen.keys()))
+	# Fish sense reads it, from the first point.
+	var save: Dictionary = SaveManagerScript.default_data()
+	_check(not Skills.senses_school(save), "no Fish sense, no sense of the school")
+	save.play.progress.skills.sense = 1
+	_check(Skills.senses_school(save) and Skills.school_text("young") != Skills.school_text("adult"), "one point of Fish sense reads it")
+	# Bounties want a grown Hash fish; a young one counts half in a barter.
+	var hb := Backpack.new(Vector2i(9, 9))
+	hb.place(hb.add_to_hand("hash_sanbi_young", 0, {"fish": "hash_sanbi", "young": true}), Vector2i(0, 0))
+	var bounty := {"fish": "hash_sanbi", "reward": 10, "key": "t", "done": false}
+	_check(Loans.claim_bounty(save, hb, bounty).is_empty() and hb.pieces.size() == 1, "a young Hash fish doesn't claim a bounty")
+
+
+## Easier fish at the start (Deovandski, 2026-12-04): the Sanbi Kingdom, by day.
+func _test_sanbi_start() -> void:
+	for id in ["sabala", "dock_sanbi"]:
+		var f := FishCatalog.entry(id)
+		_check(not f.is_empty() and Gear.fish_weight(f) == "light" and FishCatalog.art(id, 16) != null, "%s is a light fish with art" % id)
+		for sec in f.sections:
+			_check(float(sec.difficulty[1]) <= 0.25, "%s is an easy fight" % id)
+	var day := Trip.pool("shore", false, "Sanbi").map(func(f): return str(f.id))
+	_check(day.has("sabala") and day.has("dock_sanbi"), "both bite on Sanbi's shore by day (%s)" % str(day))
+	var light := Gear.effects(Backpack.new(Vector2i(7, 4)))
+	var landable := Trip.pool("shore", false, "Sanbi").filter(func(f): return Gear.can_land(light, f))
+	_check(landable.size() >= 3, "most of Sanbi's daytime shore fish suit the starter rod (%d)" % landable.size())
 
 
 func _check(ok: bool, what: String) -> void:

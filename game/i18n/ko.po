@@ -551,6 +551,11 @@ msgstr "박스를 눌러 시작"
 msgid "Starting in %d..."
 msgstr "%d초 후 시작..."
 
+#: scripts/fight/fish_catalog.gd
+#, c-format
+msgid "Young %s"
+msgstr "어린 %s"
+
 #: scripts/fight/modes/beat_notes.gd
 #: scripts/fight/modes/tap_tempo.gd
 msgid "Miss"
@@ -1767,6 +1772,18 @@ msgid "%s ×%d: %s"
 msgstr "%s ×%d: %s"
 
 #: scripts/skills.gd
+msgid "Mostly young"
+msgstr "대부분 어린 물고기"
+
+#: scripts/skills.gd
+msgid "Mostly adult"
+msgstr "대부분 다 자란 물고기"
+
+#: scripts/skills.gd
+msgid "Mixed ages"
+msgstr "나이가 섞임"
+
+#: scripts/skills.gd
 msgid "day and night"
 msgstr "낮과 밤"
 
@@ -2196,6 +2213,40 @@ msgstr "그곳으로 가는 길도 뱃길도 없어요."
 msgid "No fishing spot here yet"
 msgstr "여긴 아직 낚시터가 없어요"
 
+#. data/fish.json: sabala.name
+msgid "Sabala"
+msgstr "사발라"
+
+#. data/fish.json: sabala.region
+msgid "Sanbi Kingdom"
+msgstr "산비 왕국"
+
+#. data/fish.json: sabala.description
+msgid "A quick little striped fish that bites all day and tires fast."
+msgstr "하루 종일 물고 금방 지치는, 재빠른 줄무늬 작은 물고기."
+
+#. data/fish.json: sabala.lore
+msgid "Schools flash past the Sanbi docks every morning: the first fish most Sanbi fishers ever land."
+msgstr "매일 아침 떼를 지어 산비 부두를 스쳐 가요: 산비 어부 대부분이 처음 낚는 물고기."
+
+#. data/fish.json: dock_sanbi.name
+msgid "Dock Sanbi"
+msgstr "부두 산비"
+
+#. data/fish.json: dock_sanbi.region
+#. data/fish.json: sanbi.region
+#. data/fish.json: hash_sanbi.region
+msgid "Sanbi Dockyard"
+msgstr "산비 조선소"
+
+#. data/fish.json: dock_sanbi.description
+msgid "A small Sanbi of the docks: the same big lips and eyes, half the fight."
+msgstr "부두의 작은 산비: 똑같은 큰 입술과 눈, 파이트는 절반."
+
+#. data/fish.json: dock_sanbi.lore
+msgid "Small enough to slip through the Dockyard's nets, and cheeky enough to steal the bait from them."
+msgstr "조선소의 그물을 빠져나갈 만큼 작고, 그 그물에서 미끼를 훔칠 만큼 뻔뻔해요."
+
 #. data/fish.json: karkoi.name
 msgid "Karkoi"
 msgstr "카르코이"
@@ -2253,11 +2304,6 @@ msgstr "포스트워터 항구가 빛나는 곳, 바닷물과 민물이 만나�
 #. data/places.json: Sanbi.name
 msgid "Sanbi"
 msgstr "산비"
-
-#. data/fish.json: sanbi.region
-#. data/fish.json: hash_sanbi.region
-msgid "Sanbi Dockyard"
-msgstr "산비 조선소"
 
 #. data/fish.json: sanbi.description
 msgid "Placeholder fight for the canon fish. Chase its wake, keep its beat, catch your breath shaking it loose, then hold it with two fingers."

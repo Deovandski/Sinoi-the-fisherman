@@ -551,6 +551,11 @@ msgstr "ボックスに触れて開始"
 msgid "Starting in %d..."
 msgstr "%d 秒後に開始…"
 
+#: scripts/fight/fish_catalog.gd
+#, c-format
+msgid "Young %s"
+msgstr "幼い%s"
+
 #: scripts/fight/modes/beat_notes.gd
 #: scripts/fight/modes/tap_tempo.gd
 msgid "Miss"
@@ -1767,6 +1772,18 @@ msgid "%s ×%d: %s"
 msgstr "%s ×%d：%s"
 
 #: scripts/skills.gd
+msgid "Mostly young"
+msgstr "ほとんど幼魚"
+
+#: scripts/skills.gd
+msgid "Mostly adult"
+msgstr "ほとんど成魚"
+
+#: scripts/skills.gd
+msgid "Mixed ages"
+msgstr "年齢まちまち"
+
+#: scripts/skills.gd
 msgid "day and night"
 msgstr "昼も夜も"
 
@@ -2196,6 +2213,40 @@ msgstr "道も航路もない。"
 msgid "No fishing spot here yet"
 msgstr "ここにはまだ釣り場がない"
 
+#. data/fish.json: sabala.name
+msgid "Sabala"
+msgstr "サバラ"
+
+#. data/fish.json: sabala.region
+msgid "Sanbi Kingdom"
+msgstr "サンビ王国"
+
+#. data/fish.json: sabala.description
+msgid "A quick little striped fish that bites all day and tires fast."
+msgstr "一日中かかって、すぐにへばる、すばしこい縞模様の小魚。"
+
+#. data/fish.json: sabala.lore
+msgid "Schools flash past the Sanbi docks every morning: the first fish most Sanbi fishers ever land."
+msgstr "毎朝サンビの桟橋を群れが駆け抜ける：サンビの漁師のほとんどが最初に釣る魚。"
+
+#. data/fish.json: dock_sanbi.name
+msgid "Dock Sanbi"
+msgstr "桟橋サンビ"
+
+#. data/fish.json: dock_sanbi.region
+#. data/fish.json: sanbi.region
+#. data/fish.json: hash_sanbi.region
+msgid "Sanbi Dockyard"
+msgstr "サンビ造船所"
+
+#. data/fish.json: dock_sanbi.description
+msgid "A small Sanbi of the docks: the same big lips and eyes, half the fight."
+msgstr "桟橋の小さなサンビ：同じ大きな唇と目で、ファイトは半分。"
+
+#. data/fish.json: dock_sanbi.lore
+msgid "Small enough to slip through the Dockyard's nets, and cheeky enough to steal the bait from them."
+msgstr "造船所の網をすり抜けるほど小さく、その網から餌を盗むほど図太い。"
+
 #. data/fish.json: karkoi.name
 msgid "Karkoi"
 msgstr "カルコイ"
@@ -2253,11 +2304,6 @@ msgstr "フォストウォーターの港が光るあたり、ちょうど海水
 #. data/places.json: Sanbi.name
 msgid "Sanbi"
 msgstr "サンビ"
-
-#. data/fish.json: sanbi.region
-#. data/fish.json: hash_sanbi.region
-msgid "Sanbi Dockyard"
-msgstr "サンビ造船所"
 
 #. data/fish.json: sanbi.description
 msgid "Placeholder fight for the canon fish. Chase its wake, keep its beat, catch your breath shaking it loose, then hold it with two fingers."

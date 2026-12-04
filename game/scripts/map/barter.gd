@@ -179,4 +179,7 @@ static func _payers(bag: Backpack, offer: Dictionary) -> Array:
 
 static func _counts_as(piece: Dictionary) -> float:
 	var fish := str(piece.get("data", {}).get("fish", piece.item))
-	return float(config().get("hash_counts", 0.5)) if FishCatalog.entry(fish).has("hash_of") else 1.0
+	var n := float(config().get("hash_counts", 0.5)) if FishCatalog.entry(fish).has("hash_of") else 1.0
+	if bool(piece.get("data", {}).get("young", false)):   # a young fish counts half (issue #45)
+		n *= float(FishCatalog.rules().get("young", {}).get("scale", 0.5))
+	return n

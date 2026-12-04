@@ -553,6 +553,11 @@ msgstr "Box berühren zum Start"
 msgid "Starting in %d..."
 msgstr "Start in %d..."
 
+#: scripts/fight/fish_catalog.gd
+#, c-format
+msgid "Young %s"
+msgstr "Junger %s"
+
 #: scripts/fight/modes/beat_notes.gd
 #: scripts/fight/modes/tap_tempo.gd
 msgid "Miss"
@@ -1785,6 +1790,18 @@ msgid "%s ×%d: %s"
 msgstr "%s ×%d: %s"
 
 #: scripts/skills.gd
+msgid "Mostly young"
+msgstr "Meist junge"
+
+#: scripts/skills.gd
+msgid "Mostly adult"
+msgstr "Meist ausgewachsene"
+
+#: scripts/skills.gd
+msgid "Mixed ages"
+msgstr "Gemischtes Alter"
+
+#: scripts/skills.gd
 msgid "day and night"
 msgstr "Tag und Nacht"
 
@@ -2222,6 +2239,40 @@ msgstr "Keine Straße und keine Seeroute führt dorthin."
 msgid "No fishing spot here yet"
 msgstr "Hier gibt es noch keinen Angelplatz"
 
+#. data/fish.json: sabala.name
+msgid "Sabala"
+msgstr "Sabala"
+
+#. data/fish.json: sabala.region
+msgid "Sanbi Kingdom"
+msgstr "Königreich Sanbi"
+
+#. data/fish.json: sabala.description
+msgid "A quick little striped fish that bites all day and tires fast."
+msgstr "Ein flinker kleiner Streifenfisch, der den ganzen Tag beißt und schnell müde wird."
+
+#. data/fish.json: sabala.lore
+msgid "Schools flash past the Sanbi docks every morning: the first fish most Sanbi fishers ever land."
+msgstr "Jeden Morgen flitzen Schwärme an Sanbis Hafen vorbei: der erste Fisch, den fast jeder Fischer aus Sanbi fängt."
+
+#. data/fish.json: dock_sanbi.name
+msgid "Dock Sanbi"
+msgstr "Hafen-Sanbi"
+
+#. data/fish.json: dock_sanbi.region
+#. data/fish.json: sanbi.region
+#. data/fish.json: hash_sanbi.region
+msgid "Sanbi Dockyard"
+msgstr "Werft von Sanbi"
+
+#. data/fish.json: dock_sanbi.description
+msgid "A small Sanbi of the docks: the same big lips and eyes, half the fight."
+msgstr "Ein kleiner Sanbi aus dem Hafen: dieselben dicken Lippen und Augen, der halbe Kampf."
+
+#. data/fish.json: dock_sanbi.lore
+msgid "Small enough to slip through the Dockyard's nets, and cheeky enough to steal the bait from them."
+msgstr "Klein genug, um durch die Netze der Werft zu schlüpfen, und frech genug, ihnen den Köder zu klauen."
+
 #. data/fish.json: karkoi.name
 msgid "Karkoi"
 msgstr "Karkoi"
@@ -2279,11 +2330,6 @@ msgstr "Zieht dort, wo der Hafen von Fostwater leuchtet, genau wo Salzwasser auf
 #. data/places.json: Sanbi.name
 msgid "Sanbi"
 msgstr "Sanbi"
-
-#. data/fish.json: sanbi.region
-#. data/fish.json: hash_sanbi.region
-msgid "Sanbi Dockyard"
-msgstr "Werft von Sanbi"
 
 #. data/fish.json: sanbi.description
 msgid "Placeholder fight for the canon fish. Chase its wake, keep its beat, catch your breath shaking it loose, then hold it with two fingers."

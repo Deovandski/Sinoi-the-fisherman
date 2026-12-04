@@ -1,5 +1,5 @@
 {
-	"_about": "Sinoi's XP, levels and skills (issue #82; Deovandski, 2026-12-03). Each fish caught gives 'xp_per_fish' XP, times 'hash_multiplier' for a Hash fish. 'levels' is the XP each level takes (level 1 takes 5, then 10, 15...), then 'cap' for every level after. Each level gives 'points_per_level' skill points. Skills: 'energy' adds 'per_point' bars; 'barter' adds 'market' to market prices and takes 'loan' off loan rates (never below 'loan_floor'), per point; 'sense' reveals where and when one more fish bites, per point, in 'order' (fish.json ids), and lets Sinoi sense the weather 'forecast_days' more days ahead per point, up to 'forecast_max' (issue #147). 'max' caps each skill.",
+	"_about": "Sinoi's XP, levels and skills (issue #82; Deovandski, 2026-12-03). Each fish caught gives 'xp_per_fish' XP, times 'hash_multiplier' for a Hash fish. 'levels' is the XP each level takes (level 1 takes 5, then 10, 15...), then 'cap' for every level after. Each level gives 'points_per_level' skill points. Skills: 'energy' adds 'per_point' bars; 'barter' adds 'market' to market prices and takes 'loan' off loan rates (never below 'loan_floor'), per point; 'sense' reveals where and when one more fish bites, per point, in 'order' (fish.json ids), and lets Sinoi sense the weather 'forecast_days' more days ahead per point, up to 'forecast_max' (issue #147). 'max' caps each skill (sense's is 12, one per fish, since Sabala and the Dock Sanbi joined, issue #45). Any Fish sense also tells whether the school biting at a place is mostly young or adult, by day and at night (issue #45).",
 	"xp_per_fish": 1,
 	"hash_multiplier": 2,
 	"levels": [
@@ -25,7 +25,7 @@
 			"max": 10
 		},
 		"sense": {
-			"max": 10,
+			"max": 12,
 			"forecast_days": 1,
 			"forecast_max": 10,
 			"order": [
@@ -33,6 +33,8 @@
 				"bagnazu",
 				"magatum",
 				"sanbi",
+				"dock_sanbi",
+				"sabala",
 				"fihi",
 				"hash_karkoi",
 				"hash_bagnazu",

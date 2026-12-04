@@ -1041,6 +1041,12 @@ FISH = {
     "magatum": {"back": "navy_dk", "side": "grey_dk", "belly": "grey_lt", "fin": "navy", "height": 1.0, "finlets": "gold", "crescent": True},
     "sanbi": {"back": "blue", "side": "cyan", "belly": "white", "fin": "blue_dk", "height": 1.3, "lips": "blue_dk", "whiskers": 2, "big_eye": True},  # round, big lips and eye, whiskers (series art)
 }
+# Fish with no Hash variant (issue #45): Sabala, a striped mackerel, and the
+# Dock Sanbi, a small Sanbi in darker blues.
+FISH_PLAIN = {
+    "sabala": {"back": "teal_dk", "side": "grey", "belly": "white", "fin": "grey_dk", "height": 0.8, "finlets": "yellow", "crescent": True},
+    "dock_sanbi": {"back": "blue_dk", "side": "blue", "belly": "cyan", "fin": "navy", "height": 1.15, "lips": "navy", "whiskers": 1, "big_eye": True},
+}
 
 
 def draw_fish(spec, n):
@@ -1191,6 +1197,11 @@ def build_fish():
             img = draw_fihi(n) if fid == "fihi" else draw_fish(spec, n)
             # Its Hash variant (issue #48).
             save(hashify(img, n), os.path.join(OUT, "fish", "fish_hash_%s_%s.png" % (fid, label)))
+            save(img, os.path.join(OUT, "fish", "fish_%s_%s.png" % (fid, label)))
+            out[(fid, n)] = img
+    for fid, spec in FISH_PLAIN.items():
+        for n, label in ((12, "marker12"), (16, "icon16"), (32, "big32")):
+            img = draw_fish(spec, n)
             save(img, os.path.join(OUT, "fish", "fish_%s_%s.png" % (fid, label)))
             out[(fid, n)] = img
     return out

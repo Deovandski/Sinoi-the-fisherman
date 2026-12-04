@@ -113,10 +113,12 @@ func _ready() -> void:
 func _add_sense_badges() -> void:
 	var sense := Skills.sense_at(_save, str(_trip.get("place", "")), str(_trip.get("kind", "")))
 	var fish: Array = sense["night" if _night else "day"]
-	if fish.is_empty():
+	var school := Skills.senses_school(_save)
+	if fish.is_empty() and not school:
 		return
 	var row := HBoxContainer.new()
 	row.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	row.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	row.offset_left = -4.0 - fish.size() * 14.0
 	row.offset_right = -3
 	row.offset_top = STAGE_TOP + 3
@@ -124,6 +126,13 @@ func _add_sense_badges() -> void:
 	row.add_theme_constant_override("separation", 2)
 	row.alignment = BoxContainer.ALIGNMENT_END
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# Whether today's school is mostly young or adult (issue #45), before the badges.
+	if school:
+		var age := UiParts.small_label(Color("ffe08a"))
+		age.text = Skills.school_text(FishCatalog.school(str(_trip.get("place", "")), int(_save.play.get("day", 1)), _night))
+		age.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		age.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_child(age)
 	for f in fish:
 		var badge := PanelContainer.new()
 		var style := StyleBoxFlat.new()
@@ -167,6 +176,9 @@ func _next_fish() -> void:
 	var fish := Trip.pick(str(_trip.get("kind", "shore")), _night, _rng, str(_trip.get("place", "")), weather, Seasons.now(_save),
 		float(fx.rarity), landable if _snapped_last else Callable())
 	_snapped_last = false
+	# Young or adult (issue #45): today's school here decides the odds.
+	if _rng.randf() < FishCatalog.young_share(str(_trip.get("place", "")), int(_save.play.get("day", 1)), _night):
+		fish = FishCatalog.young(fish)
 	if not Gear.can_land(fx, fish):
 		_snap(fish)
 		return
@@ -220,18 +232,21 @@ func _on_changed(amount: float) -> void:
 	_refresh_meter()
 
 
-## A fish too heavy for the rod (issue #45): the line snaps. It shows what
-## bit and the rod it takes, and costs no energy; the next bite is one the
-## rod can land.
+## A fish too heavy for the rod (issue #45): the line snaps. It costs the
+## bite's energy bar (Deovandski, 2026-12-04), shows what bit and the rod it
+## takes, and the next bite is one the rod can land.
 func _snap(fish: Dictionary) -> void:
 	_snapped_last = true
 	_snapped = true
+	Trip.spend_energy(_save)
+	SaveManager.save_local()
+	_refresh()
 	Sound.play("escape")
 	_stage.held = true
 	_scene.escaped()
 	var need := Gear.weight_rank(Gear.fish_weight(fish))
 	_dialog.open(FishCatalog.art(str(fish.id), 32), tr("Too heavy! The line snapped"), [
-		tr("A %s bit, too heavy for your rod.") % tr(str(fish.name)),
+		tr("A %s bit, too heavy for your rod.") % FishCatalog.display_name(fish),
 		tr("It takes a heavy rod.") if need >= 2 else tr("It takes a medium or heavy rod."),
 		tr("Markets sell them."),
 	], [tr("Fish on")], _stage.position + _stage.box_rect().get_center())
@@ -269,9 +284,14 @@ func _on_caught() -> void:
 		"place": str(_trip.get("place", "")),
 		"caught_at": Time.get_datetime_string_from_system(true),
 	}
+	var young := bool(fish.get("young", false))
+	if young:   # issue #45: half the fish, half the backpack room
+		_catch["young"] = true
 	# The journal counts it now; its pearls come when it's sold (issue #60).
 	var entry := {"fish": _catch.fish, "pearls": 0, "quality": _catch.quality, "size_cm": _catch.size_cm, "streak": _streak - 1, "caught_at": _catch.caught_at,
 		"day": int(_save.play.get("day", 1)), "place": _catch.place, "night": _night}
+	if young:
+		entry["young"] = true
 	_save.catches.append(entry)
 	Journal.record(_save.journal, entry)
 	# Achievements (issue #136): the catch, its kind, day or night.
@@ -293,7 +313,7 @@ func _on_caught() -> void:
 		Sound.play("coins")
 	else:
 		lines.append(tr("+%d XP") % xp)
-	_dialog.open(FishCatalog.art(_catch.fish, 32), tr("Caught %s!") % tr(fish.name), lines + [
+	_dialog.open(FishCatalog.art(_catch.fish, 32), tr("Caught %s!") % FishCatalog.display_name(fish), lines + [
 		Money.text(tr("Worth about %s"), [int(_catch.value)], 8, Color("c9dbe4")),
 	], [tr("Keep"), tr("Throw back")], _stage.position + _stage.box_rect().get_center())
 
@@ -311,7 +331,8 @@ func _on_dialog(choice: int) -> void:
 	_scene.locked = false
 	if choice == 0:
 		Sound.play("pack")
-		_bag.add_to_hand(_catch.fish, 0, _catch.duplicate())
+		var item := str(_catch.fish) + (FishCatalog.YOUNG_SUFFIX if bool(_catch.get("young", false)) else "")
+		_bag.add_to_hand(item, 0, _catch.duplicate())
 		_store_bag()
 		_pack.open(_bag)
 	else:

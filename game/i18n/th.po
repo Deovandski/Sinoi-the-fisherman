@@ -551,6 +551,11 @@ msgstr "แตะกล่องเพื่อเริ่ม"
 msgid "Starting in %d..."
 msgstr "เริ่มใน %d..."
 
+#: scripts/fight/fish_catalog.gd
+#, c-format
+msgid "Young %s"
+msgstr "%s วัยเยาว์"
+
 #: scripts/fight/modes/beat_notes.gd
 #: scripts/fight/modes/tap_tempo.gd
 msgid "Miss"
@@ -1767,6 +1772,18 @@ msgid "%s ×%d: %s"
 msgstr "%s ×%d: %s"
 
 #: scripts/skills.gd
+msgid "Mostly young"
+msgstr "ส่วนใหญ่ยังเด็ก"
+
+#: scripts/skills.gd
+msgid "Mostly adult"
+msgstr "ส่วนใหญ่โตเต็มวัย"
+
+#: scripts/skills.gd
+msgid "Mixed ages"
+msgstr "อายุปนกัน"
+
+#: scripts/skills.gd
 msgid "day and night"
 msgstr "ทั้งกลางวันและกลางคืน"
 
@@ -2196,6 +2213,40 @@ msgstr "ไม่มีถนนหรือเส้นทางเรือไ
 msgid "No fishing spot here yet"
 msgstr "ที่นี่ยังไม่มีจุดตกปลา"
 
+#. data/fish.json: sabala.name
+msgid "Sabala"
+msgstr "ซาบาลา"
+
+#. data/fish.json: sabala.region
+msgid "Sanbi Kingdom"
+msgstr "อาณาจักรซันบี"
+
+#. data/fish.json: sabala.description
+msgid "A quick little striped fish that bites all day and tires fast."
+msgstr "ปลาลายตัวเล็กที่ว่องไว กินเบ็ดทั้งวันและเหนื่อยเร็ว"
+
+#. data/fish.json: sabala.lore
+msgid "Schools flash past the Sanbi docks every morning: the first fish most Sanbi fishers ever land."
+msgstr "ทุกเช้าฝูงปลาจะพุ่งผ่านท่าเรือซันบี: ปลาตัวแรกที่ชาวประมงซันบีแทบทุกคนจับได้"
+
+#. data/fish.json: dock_sanbi.name
+msgid "Dock Sanbi"
+msgstr "ซันบีท่าเรือ"
+
+#. data/fish.json: dock_sanbi.region
+#. data/fish.json: sanbi.region
+#. data/fish.json: hash_sanbi.region
+msgid "Sanbi Dockyard"
+msgstr "อู่เรือซันบี"
+
+#. data/fish.json: dock_sanbi.description
+msgid "A small Sanbi of the docks: the same big lips and eyes, half the fight."
+msgstr "ซันบีตัวเล็กแห่งท่าเรือ: ริมฝีปากใหญ่และตาโตเหมือนกัน แต่สู้แค่ครึ่งเดียว"
+
+#. data/fish.json: dock_sanbi.lore
+msgid "Small enough to slip through the Dockyard's nets, and cheeky enough to steal the bait from them."
+msgstr "ตัวเล็กพอจะลอดตาข่ายของอู่เรือ และกล้าพอจะขโมยเหยื่อไปจากมัน"
+
 #. data/fish.json: karkoi.name
 msgid "Karkoi"
 msgstr "คาร์คอย"
@@ -2253,11 +2304,6 @@ msgstr "ว่ายอยู่ตรงที่ท่าเรือฟอส
 #. data/places.json: Sanbi.name
 msgid "Sanbi"
 msgstr "ซันบี"
-
-#. data/fish.json: sanbi.region
-#. data/fish.json: hash_sanbi.region
-msgid "Sanbi Dockyard"
-msgstr "อู่เรือซันบี"
 
 #. data/fish.json: sanbi.description
 msgid "Placeholder fight for the canon fish. Chase its wake, keep its beat, catch your breath shaking it loose, then hold it with two fingers."

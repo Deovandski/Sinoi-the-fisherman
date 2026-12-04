@@ -365,11 +365,14 @@ func _build_here(place: Dictionary) -> void:
 ## by day and at night, as little badges.
 func _build_sense() -> void:
 	var sense := Skills.sense_at(SaveManager.data, _selected)
-	if sense.day.is_empty() and sense.night.is_empty():
+	# And whether the school is mostly young or adult today (issue #45).
+	var school := Skills.senses_school(SaveManager.data) and not Travel.fishing(_selected).is_empty()
+	if sense.day.is_empty() and sense.night.is_empty() and not school:
 		return
 	_box.add_child(_small(tr("Fish sense:")))
+	var today := int(SaveManager.data.get("play", {}).get("day", 1))
 	for t in ["day", "night"]:
-		if sense[t].is_empty():
+		if sense[t].is_empty() and not school:
 			continue
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 2)
@@ -383,6 +386,10 @@ func _build_sense() -> void:
 			pic.custom_minimum_size = Vector2(12, 12)
 			pic.tooltip_text = tr(str(fish.name))
 			row.add_child(pic)
+		if school:
+			var age := UiParts.small_label(Color("ffe08a"))
+			age.text = Skills.school_text(FishCatalog.school(_selected, today, t == "night"))
+			row.add_child(age)
 		_box.add_child(row)
 
 

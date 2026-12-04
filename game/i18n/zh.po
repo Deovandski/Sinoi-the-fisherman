@@ -551,6 +551,11 @@ msgstr "按住框开始"
 msgid "Starting in %d..."
 msgstr "%d 秒后开始……"
 
+#: scripts/fight/fish_catalog.gd
+#, c-format
+msgid "Young %s"
+msgstr "幼年%s"
+
 #: scripts/fight/modes/beat_notes.gd
 #: scripts/fight/modes/tap_tempo.gd
 msgid "Miss"
@@ -1767,6 +1772,18 @@ msgid "%s ×%d: %s"
 msgstr "%s ×%d：%s"
 
 #: scripts/skills.gd
+msgid "Mostly young"
+msgstr "多是幼鱼"
+
+#: scripts/skills.gd
+msgid "Mostly adult"
+msgstr "多是成鱼"
+
+#: scripts/skills.gd
+msgid "Mixed ages"
+msgstr "老少混杂"
+
+#: scripts/skills.gd
 msgid "day and night"
 msgstr "白天和夜晚"
 
@@ -2196,6 +2213,40 @@ msgstr "没有道路或航线通往那里。"
 msgid "No fishing spot here yet"
 msgstr "这里还没有钓点"
 
+#. data/fish.json: sabala.name
+msgid "Sabala"
+msgstr "萨巴拉"
+
+#. data/fish.json: sabala.region
+msgid "Sanbi Kingdom"
+msgstr "桑比王国"
+
+#. data/fish.json: sabala.description
+msgid "A quick little striped fish that bites all day and tires fast."
+msgstr "一种带条纹的灵巧小鱼，整天咬钩，很快就没力气。"
+
+#. data/fish.json: sabala.lore
+msgid "Schools flash past the Sanbi docks every morning: the first fish most Sanbi fishers ever land."
+msgstr "每天早上鱼群都会掠过桑比码头：几乎每个桑比渔夫钓到的第一条鱼。"
+
+#. data/fish.json: dock_sanbi.name
+msgid "Dock Sanbi"
+msgstr "码头桑比"
+
+#. data/fish.json: dock_sanbi.region
+#. data/fish.json: sanbi.region
+#. data/fish.json: hash_sanbi.region
+msgid "Sanbi Dockyard"
+msgstr "桑比船坞"
+
+#. data/fish.json: dock_sanbi.description
+msgid "A small Sanbi of the docks: the same big lips and eyes, half the fight."
+msgstr "码头上的小桑比：一样的大嘴唇和大眼睛，搏斗只有一半难。"
+
+#. data/fish.json: dock_sanbi.lore
+msgid "Small enough to slip through the Dockyard's nets, and cheeky enough to steal the bait from them."
+msgstr "小到能从船坞的网里溜走，也胆大到敢偷网上的饵。"
+
 #. data/fish.json: karkoi.name
 msgid "Karkoi"
 msgstr "卡尔科伊"
@@ -2253,11 +2304,6 @@ msgstr "在福斯特沃特港口发光的地方游弋，正好是咸水与淡水
 #. data/places.json: Sanbi.name
 msgid "Sanbi"
 msgstr "桑比"
-
-#. data/fish.json: sanbi.region
-#. data/fish.json: hash_sanbi.region
-msgid "Sanbi Dockyard"
-msgstr "桑比船坞"
 
 #. data/fish.json: sanbi.description
 msgid "Placeholder fight for the canon fish. Chase its wake, keep its beat, catch your breath shaking it loose, then hold it with two fingers."

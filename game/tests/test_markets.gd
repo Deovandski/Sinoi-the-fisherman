@@ -81,15 +81,22 @@ func _test_barter() -> void:
 				_check(not Roundies.trinket(str(o.give)).is_empty(), "he gives a known trinket or treasure")
 	_check(kinds.has("fish") and kinds.has("trinket") and kinds.has("treasure"), "fish, trinkets and treasures all come up")
 	# A trade: pay with the fish he wants (a Hash one counts half).
-	save.play.day = 5
-	var offer: Dictionary = Barter.offers(save, "Cruro")[0]
+	# (A day whose first offer wants a fish that has a Hash version.)
+	var offer: Dictionary = {}
+	var want := ""
+	var hash_id := ""
+	for d in range(5, 60):
+		save.play.day = d
+		offer = Barter.offers(save, "Cruro")[0]
+		want = str(offer.want)
+		for f in FishCatalog.entries():
+			if str(f.get("hash_of", "")) == want:
+				hash_id = str(f.id)
+		if hash_id != "":
+			break
+		hash_id = ""
 	var bag := Backpack.new(Vector2i(9, 9))
 	_check(not Barter.can_take(bag, offer), "can't trade without his fish")
-	var want := str(offer.want)
-	var hash_id := ""
-	for f in FishCatalog.entries():
-		if str(f.get("hash_of", "")) == want:
-			hash_id = str(f.id)
 	for i in int(offer.count) * 2:
 		bag.add_to_hand(hash_id, 0, {"fish": hash_id, "value": 30})
 	_check(is_equal_approx(Barter.have(bag, offer), float(offer.count)), "two Hash fish count as one")

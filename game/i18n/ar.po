@@ -561,6 +561,11 @@ msgstr "المس الصندوق لتبدأ"
 msgid "Starting in %d..."
 msgstr "يبدأ خلال %d..."
 
+#: scripts/fight/fish_catalog.gd
+#, c-format
+msgid "Young %s"
+msgstr "%s صغير"
+
 #: scripts/fight/modes/beat_notes.gd
 #: scripts/fight/modes/tap_tempo.gd
 msgid "Miss"
@@ -1857,6 +1862,18 @@ msgid "%s ×%d: %s"
 msgstr "%s ×%d: %s"
 
 #: scripts/skills.gd
+msgid "Mostly young"
+msgstr "صغار في الغالب"
+
+#: scripts/skills.gd
+msgid "Mostly adult"
+msgstr "بالغة في الغالب"
+
+#: scripts/skills.gd
+msgid "Mixed ages"
+msgstr "أعمار مختلطة"
+
+#: scripts/skills.gd
 msgid "day and night"
 msgstr "نهارًا وليلًا"
 
@@ -2326,6 +2343,40 @@ msgstr "لا طريق ولا ممر بحري يؤدي إلى هناك."
 msgid "No fishing spot here yet"
 msgstr "لا مكان صيد هنا بعد"
 
+#. data/fish.json: sabala.name
+msgid "Sabala"
+msgstr "سابالا"
+
+#. data/fish.json: sabala.region
+msgid "Sanbi Kingdom"
+msgstr "مملكة سانبي"
+
+#. data/fish.json: sabala.description
+msgid "A quick little striped fish that bites all day and tires fast."
+msgstr "سمكة صغيرة مخططة وسريعة، تعلق طوال النهار وتتعب بسرعة."
+
+#. data/fish.json: sabala.lore
+msgid "Schools flash past the Sanbi docks every morning: the first fish most Sanbi fishers ever land."
+msgstr "تمر أسرابها بأرصفة سانبي كل صباح: أول سمكة يصطادها معظم صيادي سانبي."
+
+#. data/fish.json: dock_sanbi.name
+msgid "Dock Sanbi"
+msgstr "سانبي الرصيف"
+
+#. data/fish.json: dock_sanbi.region
+#. data/fish.json: sanbi.region
+#. data/fish.json: hash_sanbi.region
+msgid "Sanbi Dockyard"
+msgstr "حوض سفن سانبي"
+
+#. data/fish.json: dock_sanbi.description
+msgid "A small Sanbi of the docks: the same big lips and eyes, half the fight."
+msgstr "سانبي صغيرة من الأرصفة: الشفاه الكبيرة والعيون نفسها، ونصف القتال."
+
+#. data/fish.json: dock_sanbi.lore
+msgid "Small enough to slip through the Dockyard's nets, and cheeky enough to steal the bait from them."
+msgstr "صغيرة بما يكفي لتنسلّ من شباك حوض السفن، ووقحة بما يكفي لتسرق طُعمها."
+
 #. data/fish.json: karkoi.name
 msgid "Karkoi"
 msgstr "كاركوي"
@@ -2383,11 +2434,6 @@ msgstr "تجري حيث يتوهّج ميناء فوستووتر، تمامًا 
 #. data/places.json: Sanbi.name
 msgid "Sanbi"
 msgstr "سانبي"
-
-#. data/fish.json: sanbi.region
-#. data/fish.json: hash_sanbi.region
-msgid "Sanbi Dockyard"
-msgstr "حوض سفن سانبي"
 
 #. data/fish.json: sanbi.description
 msgid "Placeholder fight for the canon fish. Chase its wake, keep its beat, catch your breath shaking it loose, then hold it with two fingers."
