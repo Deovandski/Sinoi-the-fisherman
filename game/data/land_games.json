@@ -1,0 +1,48 @@
+{
+	"_about": "Land games (issue #257; Deovandski, 2026-12-04: 'let's officially divide \"land games\" vs \"fish games\" as this gives us more flexibility'). Fish games are what Sinoi plays on the line: the fight box's modes in fight_modes.json. Land games are what he does himself, off the line, on land or in a boat: for now the escapes on the road (road_events.json, a choice with 'play'). Each land game runs on a fish game's code, its 'engine' (a fight_modes.json id), with its own name, hint and tuning: 'tuning' replaces the engine's values, so tuning a land game never changes a fish fight, nor the other way. 'rules' is how every land game is played: the meter starts at 'start' and must fill within 'time' seconds, at 'difficulty' (0 easiest .. 1 hardest); a game can set its own 'start', 'time' or 'difficulty'. Debug › Land games plays them as the road does. Every number is Claude's first guess: tune them here.",
+	"rules": {"start": 0.35, "time": 20.0, "difficulty": 0.3},
+	"games": [
+		{
+			"id": "run_for_it",
+			"name": "Run for It",
+			"engine": "leap_hold",
+			"hint": "Sinoi runs along a winding trail. Hold anywhere to climb, let go to drop: keep him on the trail.",
+			"tuning": {}
+		},
+		{
+			"id": "dodge_the_herd",
+			"name": "Dodge the Herd",
+			"engine": "river_run",
+			"hint": "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log, down to duck under a branch. Grab the bubbles for a boost.",
+			"tuning": {}
+		},
+		{
+			"id": "sneak_across",
+			"name": "Sneak Across",
+			"engine": "current_crossing",
+			"hint": "Get across without being caught. Tap to step forward a row, swipe left or right to sidestep, swipe down to step back. Don't wait too long: the danger closes in.",
+			"tuning": {}
+		},
+		{
+			"id": "scare_them_off",
+			"name": "Scare Them Off",
+			"engine": "tire_it_out",
+			"hint": "Something creeps toward the top. Tap ahead of it to throw a pebble: a close one turns it back. Throws cost stamina.",
+			"tuning": {}
+		},
+		{
+			"id": "duck_and_dodge",
+			"name": "Duck and Dodge",
+			"engine": "deep_drop",
+			"hint": "Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better.",
+			"tuning": {}
+		},
+		{
+			"id": "ride_the_swell",
+			"name": "Ride the Swell",
+			"engine": "wave_ride",
+			"hint": "The boat rides a swell. Hold on the way down a wave to pick up speed; let go to fly off the crest. Land on the far side's downslope.",
+			"tuning": {}
+		}
+	]
+}

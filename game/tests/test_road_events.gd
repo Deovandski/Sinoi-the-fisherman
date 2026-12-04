@@ -45,7 +45,7 @@ func _init() -> void:
 		_check(str(e.get("source", "")) != "" and not (e.choices as Array).is_empty(), "%s has a West March source and choices" % e.id)
 		for c in e.choices:
 			if c.has("play"):
-				_check(not FightCatalog.entry(str(c.play)).is_empty() and c.has("win") and c.has("lose"), "%s: '%s' plays a real mode" % [e.id, c.text])
+				_check(not LandGames.entry(str(c.play)).is_empty() and c.has("win") and c.has("lose"), "%s: '%s' plays a land game" % [e.id, c.text])
 			else:
 				_check(c.has("do"), "%s: '%s' does something" % [e.id, c.text])
 	for region in regions:

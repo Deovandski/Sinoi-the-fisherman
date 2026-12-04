@@ -16,6 +16,7 @@ This folder is the foundation the game is built on. Deovandski Skibinski Junior 
 | [10 — The main loop](10-main-loop.md): Play, trips with 10 energy, day or night, markets by place and day, sleep; later gear, places' items, gifts and bonds | Decisions and plan, Dec 2, 2026 |
 | [11 — More fight-box modes](11-more-modes.md): research on 18 mobile games and Deovandski's own mini-games, 24 proposed modes (a Flappy Bird style run and a lane runner first), the order to prototype | Proposal, Dec 3, 2026 |
 | [12 — Inspired by](12-inspired-by.md): every game and work the ideas come from, and what we took from each | Kept up to date |
+| [13 — Land games and fish games](13-land-games.md): the two kinds of minigames, land games built on fish games' code, the first six, the debug screens | Proposal and prototype, Dec 4, 2026 |
 
 Related: [illustrator brief](../art/illustrator-brief.md), [building](../BUILDING.md), [save format](../SAVE_FORMAT.md).
 

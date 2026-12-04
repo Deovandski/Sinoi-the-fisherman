@@ -273,7 +273,7 @@ func _on_choice(card: RoadEventCard, e: Dictionary, choice: Dictionary, i: int) 
 		return
 	if choice.has("play"):
 		card.visible = false
-		var escape := RoadEscape.new()
+		var escape := LandGameRun.new()
 		add_child(escape)
 		escape.start(str(choice.play), tr(str(e.title)))
 		escape.finished.connect(func(won: bool):

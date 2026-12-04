@@ -402,8 +402,12 @@ msgid "Fish test"
 msgstr "Thử cá"
 
 #: scripts/debug_menu.gd
-msgid "Fight box: try the modes"
-msgstr "Ô vật lộn: thử các chế độ"
+msgid "Fish games: try the modes"
+msgstr ""
+
+#: scripts/debug_menu.gd
+msgid "Land games: try them"
+msgstr ""
 
 #: scripts/debug_menu.gd
 msgid "Backpack test"
@@ -1210,11 +1214,49 @@ msgid "Sinoi slipped past."
 msgstr ""
 
 #: scripts/journey_screen.gd
+#: scripts/land_test.gd
 msgid "Made it!"
 msgstr ""
 
 #: scripts/journey_screen.gd
+#: scripts/land_test.gd
 msgid "Didn't make it."
+msgstr ""
+
+#: scripts/land/land_game_run.gd
+msgid "Fill the meter before time runs out!"
+msgstr ""
+
+#: scripts/land_test.gd
+#: scripts/main.gd
+msgid "Play"
+msgstr "Chơi"
+
+#: scripts/land_test.gd
+#: scripts/touch_test.gd
+#, c-format
+msgid "Difficulty %d/10 - %s"
+msgstr "Độ khó %d/10 - %s"
+
+#: scripts/land_test.gd
+#: scripts/touch_test.gd
+#, c-format
+msgid "%d finger"
+msgid_plural "%d fingers"
+msgstr[0] "%d ngón tay"
+
+#: scripts/land_test.gd
+#, c-format
+msgid "On the road: %s"
+msgstr ""
+
+#: scripts/land_test.gd
+#, c-format
+msgid "Won %d, lost %d"
+msgstr ""
+
+#: scripts/land_test.gd
+msgid "Copied"
 msgstr ""
 
 #: scripts/main.gd
@@ -1233,10 +1275,6 @@ msgstr "A Husband Out of This World"
 #: scripts/main.gd
 msgid "Sinoi the Fisherman"
 msgstr "Sinoi the Fisherman"
-
-#: scripts/main.gd
-msgid "Play"
-msgstr "Chơi"
 
 #: scripts/main.gd
 #: scripts/support_screen.gd
@@ -2042,17 +2080,6 @@ msgid "Demo"
 msgstr "Minh họa"
 
 #: scripts/touch_test.gd
-#, c-format
-msgid "%d finger"
-msgid_plural "%d fingers"
-msgstr[0] "%d ngón tay"
-
-#: scripts/touch_test.gd
-#, c-format
-msgid "Difficulty %d/10 - %s"
-msgstr "Độ khó %d/10 - %s"
-
-#: scripts/touch_test.gd
 msgid "No demo for this mode yet"
 msgstr "Chế độ này chưa có minh họa"
 
@@ -2556,10 +2583,6 @@ msgstr "Tỷ giá"
 #: scripts/ui/money_info.gd
 msgid "Tap to close"
 msgstr "Chạm để đóng"
-
-#: scripts/ui/road_escape.gd
-msgid "Fill the meter before time runs out!"
-msgstr ""
 
 #: scripts/ui/road_event_card.gd
 msgid "Slip past (Danger sense)"
@@ -3952,6 +3975,54 @@ msgstr "Nhà sưu tầm đồ lặt vặt"
 #. data/achievements.json: trinket_collector.about
 msgid "Get every kind of trinket from the White Roundies."
 msgstr "Nhận đủ mọi loại đồ lặt vặt từ các White Roundie."
+
+#. data/land_games.json: run_for_it.name (a land game: Sinoi off the line)
+msgid "Run for It"
+msgstr ""
+
+#. data/land_games.json: run_for_it.hint (how to play it)
+msgid "Sinoi runs along a winding trail. Hold anywhere to climb, let go to drop: keep him on the trail."
+msgstr ""
+
+#. data/land_games.json: dodge_the_herd.name (a land game: Sinoi off the line)
+msgid "Dodge the Herd"
+msgstr ""
+
+#. data/land_games.json: dodge_the_herd.hint (how to play it)
+msgid "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log, down to duck under a branch. Grab the bubbles for a boost."
+msgstr ""
+
+#. data/land_games.json: sneak_across.name (a land game: Sinoi off the line)
+msgid "Sneak Across"
+msgstr ""
+
+#. data/land_games.json: sneak_across.hint (how to play it)
+msgid "Get across without being caught. Tap to step forward a row, swipe left or right to sidestep, swipe down to step back. Don't wait too long: the danger closes in."
+msgstr ""
+
+#. data/land_games.json: scare_them_off.name (a land game: Sinoi off the line)
+msgid "Scare Them Off"
+msgstr ""
+
+#. data/land_games.json: scare_them_off.hint (how to play it)
+msgid "Something creeps toward the top. Tap ahead of it to throw a pebble: a close one turns it back. Throws cost stamina."
+msgstr ""
+
+#. data/land_games.json: duck_and_dodge.name (a land game: Sinoi off the line)
+msgid "Duck and Dodge"
+msgstr ""
+
+#. data/land_games.json: duck_and_dodge.hint (how to play it)
+msgid "Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better."
+msgstr ""
+
+#. data/land_games.json: ride_the_swell.name (a land game: Sinoi off the line)
+msgid "Ride the Swell"
+msgstr ""
+
+#. data/land_games.json: ride_the_swell.hint (how to play it)
+msgid "The boat rides a swell. Hold on the way down a wave to pick up speed; let go to fly off the crest. Land on the far side's downslope."
+msgstr ""
 
 #. data/road_events.json: bagarisa_herd.title (an event on the road; kid friendly, plain words)
 msgid "A Bagarisa herd"

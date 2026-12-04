@@ -1,0 +1,100 @@
+class_name LandGameRun
+extends Control
+## One run of a land game (issue #257; the road's escapes, issue #253): the
+## meter starts part way and must fill before the clock runs out; empty or
+## out of time and he didn't make it. The game and its numbers come from
+## data/land_games.json (LandGames). Used by the journey for a played choice
+## and by Debug › Land games.
+##
+##   var run := LandGameRun.new()
+##   add_child(run)
+##   run.start("run_for_it", tr("The Blue Wozens"))
+##   run.finished.connect(func(won: bool): ...)
+
+signal finished(won: bool)
+
+## Room above the fight box (the journey keeps 40 for its header).
+var stage_top := 40.0
+
+var _stage: FightStage
+var _meter := 0.35
+var _left := 20.0
+var _over := false
+
+
+func _ready() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	var bg := ColorRect.new()
+	bg.color = Color("0d1b2a")
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(bg)
+
+
+## Back during a run: handled, nothing happens (finish the run).
+func go_back() -> bool:
+	return true
+
+
+## Plays the land game `id` under `title` ("" shows the game's name), at its
+## rules' difficulty, or `difficulty` (0..1) when that's 0 or more. `footer`
+## replaces the card's last line; `note` goes under the hint.
+func start(id: String, title := "", difficulty := -1.0, footer := "", note := "") -> void:
+	var rules := LandGames.rules(id)
+	var e := LandGames.entry(id)
+	_meter = float(rules.start)
+	_left = float(rules.time)
+	_over = false
+	if _stage != null:
+		remove_child(_stage)
+		_stage.queue_free()
+	_stage = FightStage.new()
+	_stage.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_stage.offset_top = stage_top
+	add_child(_stage)
+	_stage.meter = [_meter]
+	_stage.meter_start = _meter
+	_stage.time_limit = _left
+	_stage.changed.connect(_on_changed)
+	_stage.ticked.connect(_on_ticked)
+	var mode := LandGames.create(id, _stage.pad_side(), {}, difficulty)
+	_stage.play(mode, {
+		"title": title if title != "" else tr(str(e.get("name", id))),
+		"body": tr(str(e.get("hint", ""))) + ("\n\n" + note if note != "" else ""),
+		"footer": footer if footer != "" else tr("Fill the meter before time runs out!"),
+	})
+
+
+func _on_changed(amount: float) -> void:
+	if _over:
+		return
+	_meter = clampf(_meter + amount, 0.0, 1.0)
+	_stage.meter[0] = _meter
+	_stage.queue_redraw()
+	if _meter >= 1.0:
+		_end(true)
+	elif _meter <= 0.0:
+		_end(false)
+
+
+func _on_ticked(delta: float, _judgement: Vector2) -> void:
+	if _over or _stage.intro_showing():
+		return
+	_left -= delta
+	_stage.time_left = maxf(_left, 0.0)
+	if _left <= 0.0:
+		_end(false)
+
+
+func _end(won: bool) -> void:
+	_over = true
+	_stage.held = true
+	Sound.play("fanfare" if won else "escape")
+	finished.emit(won)
+
+
+## A line over the fight box (the test screen's "Made it!").
+func banner(text: String) -> void:
+	if _stage != null:
+		_stage.show_banner(text)
