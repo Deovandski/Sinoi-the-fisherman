@@ -56,7 +56,7 @@ func _build() -> void:
 	add_child(gear)
 
 	# The top: the series' logo, then the game's name (issue #208), the
-	# version, the purse and where Sinoi is. The sky shows through.
+	# version, Play and Debug, the purse and where Sinoi is. The sky shows through.
 	var top := VBoxContainer.new()
 	top.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	top.offset_left = 8
@@ -81,14 +81,26 @@ func _build() -> void:
 	_update_button.visible = false
 	top.add_child(_update_button)
 	top.add_child(_spacer(2))
+	# Play on the left, Debug (the test screens and tools) on the right, up
+	# in the sky under the version, with the purse and where Sinoi is under
+	# them (Deovandski, 2026-12-04, issue #222).
+	var play := _button(tr("Play"), _on_play)
+	play.custom_minimum_size = Vector2(0, 28)
+	play.add_theme_font_size_override("font_size", 12)
+	var debug := _button(tr("Debug"), func(): get_tree().change_scene_to_file("res://scenes/debug.tscn"))
+	debug.custom_minimum_size = Vector2(0, 28)
+	var choices := _row([play, debug])
+	play.size_flags_stretch_ratio = 1.6
+	top.add_child(choices)
+	top.add_child(_spacer(2))
 	_stats = VBoxContainer.new()
 	_stats.add_theme_constant_override("separation", 0)
 	top.add_child(_stats)
 	_status = _label("", 7, Color("ffe08a"), 2)
 	top.add_child(_status)
 
-	# The bottom, over the sea: Play and Debug, Support us and Share, then
-	# GitHub, Website and AI info. Between the two, Sinoi sleeps.
+	# The bottom, over the sea: Support us and Share, then GitHub, Website
+	# and AI info. Between the two, Sinoi sleeps.
 	var bottom := VBoxContainer.new()
 	bottom.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
 	bottom.offset_left = 8
@@ -97,15 +109,6 @@ func _build() -> void:
 	bottom.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	bottom.add_theme_constant_override("separation", 3)
 	add_child(bottom)
-	# Play on the left, Debug (the test screens and tools) on the right.
-	var play := _button(tr("Play"), _on_play)
-	play.custom_minimum_size = Vector2(0, 28)
-	play.add_theme_font_size_override("font_size", 12)
-	var debug := _button(tr("Debug"), func(): get_tree().change_scene_to_file("res://scenes/debug.tscn"))
-	debug.custom_minimum_size = Vector2(0, 28)
-	var choices := _row([play, debug])
-	play.size_flags_stretch_ratio = 1.6
-	bottom.add_child(choices)
 	# Support us opens the credits (issue #96). The words and links:
 	# data/credits.json.
 	var support := _button(tr("Support us"), func():
