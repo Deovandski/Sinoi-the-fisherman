@@ -234,9 +234,16 @@ html[lang^="zh"] body, html[lang="ja"] body, html[lang="ko"] body { line-height:
 @media (max-width: 640px) { .screens { grid-auto-columns: 62%; } }
 
 /* Install, front and center in the hero (issue #230): a bigger button under Play. */
-.hero-install { margin-top: 14px; }
-.hero-install .install-app__btn { font-size: 1.1rem; padding: 14px 24px; box-shadow: 0 3px 14px rgba(0, 0, 0, 0.3); }
-.hero-install .install-app__note { color: var(--mist); max-width: 46ch; margin: 0; }
+/* Install first (issue #239): the app is the hero's main action, the browser is the section below. */
+.hero-pitch { max-width: 40rem; color: var(--foam); font-size: 17px; margin: 0 0 12px; }
+.hero-install { margin-top: 4px; }
+.hero-install .install-app__btn { font-size: 1.15rem; padding: 15px 28px; box-shadow: 0 3px 14px rgba(0, 0, 0, 0.3); }
+.hero-install .install-app__note { color: var(--foam); font-size: 16px; max-width: 46ch; margin: 0; }
+.hero-alt { margin: 18px 0 0; font-size: 15px; color: var(--mist); }
+.hero-alt a { color: var(--mist); }
+.hero-alt a:hover { color: var(--foam); }
+.browser-play .touch-note { margin-top: 18px; color: var(--ink); background: var(--paper-2); border-color: var(--rule); }
+.browser-play .touch-note strong { color: var(--ink); }
 
 /* Screenshots by version (issues #230, #232): the newest version on the home page, then a card to the History page. */
 .screens-version { margin: 4px 0 8px; font-size: 1rem; color: var(--ink-soft); }
