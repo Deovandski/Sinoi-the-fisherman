@@ -166,6 +166,7 @@ func _process(delta: float) -> void:
 func _arrive_at_circle() -> void:
 	var i := _at
 	_at += 1
+	_clear_note()
 	var j: Dictionary = _save.play.journey
 	var roll := RoadEvents.roll(int(j.get("day", 1)), _trip, i)
 	_rng.seed = hash("road-outcome|%d|%d|%s" % [int(j.get("day", 1)), i, str(_trip.to)])
@@ -205,14 +206,16 @@ func _night(count: int) -> void:
 			break
 	SaveManager.save_local()
 	_refresh()
-	_say(tr("A night on the road under the stars."), Color("ffd166"))
+	# A night falls after every circle (a circle is a day), so it joins the
+	# circle's omen instead of hiding it.
+	_say(tr("A night on the road under the stars."), Color("ffd166"), true)
 	Sound.play("sleep")
 	if outcome == "taken" or outcome == "lost":
 		_save.play.journey = {}
 		SaveManager.save_local()
 		get_tree().change_scene_to_file(Trip.scene_after_sleep(outcome))
 		return
-	await get_tree().create_timer(0.9).timeout
+	await get_tree().create_timer(0.3 if _hurry.button_pressed else 0.9).timeout
 	if _at >= int(_trip.circles):
 		_arrive()
 	else:
@@ -231,16 +234,21 @@ func _arrive() -> void:
 	get_tree().change_scene_to_file("res://scenes/play_map.tscn")
 
 
-func _say(text: String, color := Color("c0cbdc")) -> void:
-	for c in _note.get_children():
-		_note.remove_child(c)
-		c.queue_free()
+func _say(text: String, color := Color("c0cbdc"), keep := false) -> void:
+	if not keep:
+		_clear_note()
 	var l := UiParts.small_label(color)
 	l.text = text
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.custom_minimum_size = Vector2(size.x - 12, 0)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_note.add_child(l)
+
+
+func _clear_note() -> void:
+	for c in _note.get_children():
+		_note.remove_child(c)
+		c.queue_free()
 
 
 # --- Encounters --------------------------------------------------------------------------------

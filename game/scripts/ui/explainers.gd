@@ -90,7 +90,7 @@ static func travel() -> Dictionary:
 
 ## The road (issue #253): the journey screen's Hurry button and the trip's days.
 static func road() -> Dictionary:
-	return _card(TranslationServer.translate("On the road"), TranslationServer.translate("A trip takes days: a few circles a day, and a night under the stars in between. Things happen on the road, good and bad. Danger sense warns you ahead. Hold Hurry to walk faster."))
+	return _card(TranslationServer.translate("On the road"), TranslationServer.translate("A trip takes a day for each circle, with a night under the stars in between. Things happen on the road, good and bad. Danger sense warns you ahead. Press Hurry to go faster."))
 
 
 # --- The market ------------------------------------------------------------------------------
