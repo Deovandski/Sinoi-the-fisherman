@@ -1531,533 +1531,533 @@ msgstr "Un'uscita costa %s; hai %s."
 
 #: scripts/play_map.gd
 msgid "Short on pearls? The Forway embassy lends."
-msgstr ""
+msgstr "Ti mancano Pearl? L'ambasciata di Forway presta."
 
 #: scripts/play_map.gd
 #: scripts/sinoi_screen.gd
 msgid "Energy"
-msgstr ""
+msgstr "Energia"
 
 #: scripts/play_map.gd
 #, c-format
 msgid "Backpack: %d fish"
 msgid_plural "Backpack: %d fish"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Zaino: %d pesce"
+msgstr[1] "Zaino: %d pesci"
 
 #: scripts/roundie_screen.gd
 msgid "White Roundie"
-msgstr ""
+msgstr "White Roundie"
 
 #: scripts/roundie_screen.gd
 msgid "Rub its belly"
-msgstr ""
+msgstr "Grattagli la pancia"
 
 #: scripts/roundie_screen.gd
 msgid "Rrrrmmmm..."
-msgstr ""
+msgstr "Rrrrmmmm..."
 
 #: scripts/roundie_screen.gd
 msgid "The shore is empty. White Roundies come up from Whiteland in winter."
-msgstr ""
+msgstr "La riva è vuota. I White Roundie risalgono da Whiteland d'inverno."
 
 #: scripts/roundie_screen.gd
 msgid "A White Roundie hauled itself onto the shore, all the way from Whiteland. It can't speak Vraki, but it eyes your backpack and points its snout at the sea."
-msgstr ""
+msgstr "Un White Roundie si è trascinato sulla riva, arrivato fin da Whiteland. Non parla vraki, ma fissa il tuo zaino e punta il muso verso il mare."
 
 #: scripts/roundie_screen.gd
 msgid "It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."
-msgstr ""
+msgstr "È sazio. Si rotola sulla schiena per farsi grattare la pancia. Forse mangerà di nuovo domani."
 
 #: scripts/roundie_screen.gd
 #, c-format
 msgid "It will eat %d more fish today. The better the fish, the likelier it pays you back."
 msgid_plural "It will eat %d more fish today. The better the fish, the likelier it pays you back."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Oggi mangerà ancora %d pesce. Più è buono il pesce, più è probabile che ricambi."
+msgstr[1] "Oggi mangerà ancora %d pesci. Più è buono il pesce, più è probabile che ricambi."
 
 #: scripts/roundie_screen.gd
 #, c-format
 msgid "Give: %s"
-msgstr ""
+msgstr "Dai: %s"
 
 #: scripts/roundie_screen.gd
 msgid "Your backpack is empty. Go fishing and come back with something for it."
-msgstr ""
+msgstr "Il tuo zaino è vuoto. Vai a pescare e torna con qualcosa per lui."
 
 #: scripts/roundie_screen.gd
 msgid "Tap it to rub its belly."
-msgstr ""
+msgstr "Toccalo per grattargli la pancia."
 
 #: scripts/roundie_screen.gd
 #, c-format
 msgid "It gulps the fish down, then nudges something across the sand to you: %s!"
-msgstr ""
+msgstr "Ingoia il pesce, poi spinge qualcosa verso di te sulla sabbia: %s!"
 
 #: scripts/roundie_screen.gd
 msgid "It gulps the fish down and rumbles happily."
-msgstr ""
+msgstr "Ingoia il pesce e brontola felice."
 
 #: scripts/shark_screen.gd
 msgid "Paid in full. \"A pleasure doing business.\" By nightfall Itanema is home, safe."
-msgstr ""
+msgstr "Tutto pagato. \"Un piacere fare affari.\" Prima che faccia buio, Itanema è a casa, al sicuro."
 
 #: scripts/shark_screen.gd
 #, c-format
 msgid "\"Your girl's fine. For now. Pay us everything by %s, or you won't see her again.\""
-msgstr ""
+msgstr "\"La tua ragazza sta bene. Per ora. Pagaci tutto entro il %s, o non la rivedrai.\""
 
 #: scripts/shark_screen.gd
 #: scripts/ui/danger_bar.gd
 msgid "Today is the last day."
-msgstr ""
+msgstr "Oggi è l'ultimo giorno."
 
 #: scripts/shark_screen.gd
 #: scripts/ui/danger_bar.gd
 #, c-format
 msgid "%d day left."
 msgid_plural "%d days left."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Manca %d giorno."
+msgstr[1] "Mancano %d giorni."
 
 #: scripts/shark_screen.gd
 #, c-format
 msgid "You owe him %s"
-msgstr ""
+msgstr "Gli devi %s"
 
 #: scripts/shark_screen.gd
 #, c-format
 msgid "Grows %d%% a day. All of it is due in %d day."
 msgid_plural "Grows %d%% a day. All of it is due in %d days."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Cresce del %d%% al giorno. Tutto scade tra %d giorno."
+msgstr[1] "Cresce del %d%% al giorno. Tutto scade tra %d giorni."
 
 #: scripts/shark_screen.gd
 #, c-format
 msgid "Grows %d%% a day. It's %d day late."
 msgid_plural "Grows %d%% a day. It's %d days late."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Cresce del %d%% al giorno. È in ritardo di %d giorno."
+msgstr[1] "Cresce del %d%% al giorno. È in ritardo di %d giorni."
 
 #: scripts/shark_screen.gd
 msgid "\"Need pearls? No questions, no shares. Just one signature, in blood.\""
-msgstr ""
+msgstr "\"Ti servono Pearl? Niente domande, niente percentuali. Solo una firma, col sangue.\""
 
 #: scripts/shark_screen.gd
 #, c-format
 msgid "One loan in this region, %d%% a day, signed in blood. Nothing is taken from your sales: pay it all back here within %d days."
-msgstr ""
+msgstr "Un prestito per regione, %d%% al giorno, firmato col sangue. Non ti tolgono niente dalle vendite: ripaga tutto qui entro %d giorni."
 
 #: scripts/shark_screen.gd
 msgid "Nari Gel"
-msgstr ""
+msgstr "Nari Gel"
 
 #: scripts/shark_screen.gd
 #, c-format
 msgid "Fakes Sinoi's looks for %d night: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
 msgid_plural "Fakes Sinoi's looks for %d nights: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Camuffa l'aspetto di Sinoi per %d notte: i giorni di ritardo smettono di contare. Ogni gel fa arrabbiare di più gli strozzini, e quando il pericolo è alto lo trovano comunque."
+msgstr[1] "Camuffa l'aspetto di Sinoi per %d notti: i giorni di ritardo smettono di contare. Ogni gel fa arrabbiare di più gli strozzini, e quando il pericolo è alto lo trovano comunque."
 
 #: scripts/shark_screen.gd
 #, c-format
 msgid "Buy Nari Gel: %s"
-msgstr ""
+msgstr "Compra Nari Gel: %s"
 
 #: scripts/shark_screen.gd
 #, c-format
 msgid "Other regions' sharks are owed %s."
-msgstr ""
+msgstr "Agli strozzini delle altre regioni spettano %s."
 
 #: scripts/sinoi_screen.gd
 msgid "Sinoi"
-msgstr ""
+msgstr "Sinoi"
 
 #: scripts/sinoi_screen.gd
 #, c-format
 msgid "%d / %d XP to level %d. A fish is %d XP, a Hash fish %d."
-msgstr ""
+msgstr "%d / %d PE per il livello %d. Un pesce vale %d PE, un pesce Hash %d."
 
 #: scripts/sinoi_screen.gd
 #, c-format
 msgid "%d skill point to spend"
 msgid_plural "%d skill points to spend"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d punto abilità da spendere"
+msgstr[1] "%d punti abilità da spendere"
 
 #: scripts/sinoi_screen.gd
 #, c-format
 msgid "%d energy bars after a night's sleep (+%d a point)."
-msgstr ""
+msgstr "%d barre di energia dopo una notte di sonno (+%d per punto)."
 
 #: scripts/sinoi_screen.gd
 msgid "Bartering"
-msgstr ""
+msgstr "Contrattare"
 
 #: scripts/sinoi_screen.gd
 #, c-format
 msgid "Markets pay %d%% more; loan rates %d%% lower (a point: +%d%%, -%d%%)."
-msgstr ""
+msgstr "I mercati pagano il %d%% in più; interessi del %d%% più bassi (per punto: +%d%%, -%d%%)."
 
 #: scripts/sinoi_screen.gd
 msgid "A sense for where and when one more fish bites, and the weather one more day ahead, a point."
-msgstr ""
+msgstr "Per ogni punto, il fiuto per dove e quando abbocca un pesce in più, e il meteo di un giorno in più."
 
 #: scripts/sinoi_screen.gd
 #, c-format
 msgid "Known: %s."
-msgstr ""
+msgstr "Noti: %s."
 
 #: scripts/sinoi_screen.gd
 #, c-format
 msgid "Weather: %d day ahead."
 msgid_plural "Weather: %d days ahead."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Meteo: %d giorno in anticipo."
+msgstr[1] "Meteo: %d giorni in anticipo."
 
 #: scripts/sinoi_screen.gd
 msgid "Fish sense"
-msgstr ""
+msgstr "Fiuto da pescatore"
 
 #: scripts/sinoi_screen.gd
 msgid "Gifts from the White Roundies and trades with the Cruros. Any market buys them."
-msgstr ""
+msgstr "Regali dei White Roundie e scambi con i Cruro. Qualsiasi mercato li compra."
 
 #: scripts/sinoi_screen.gd
 #, c-format
 msgid "%s ×%d: %s"
-msgstr ""
+msgstr "%s ×%d: %s"
 
 #: scripts/skills.gd
 msgid "day and night"
-msgstr ""
+msgstr "giorno e notte"
 
 #: scripts/skills.gd
 msgid "by day"
-msgstr ""
+msgstr "di giorno"
 
 #: scripts/skills.gd
 msgid "at night"
-msgstr ""
+msgstr "di notte"
 
 #: scripts/skills.gd
 #, c-format
 msgid "only at %s"
-msgstr ""
+msgstr "solo a %s"
 
 #: scripts/sounds_screen.gd
 msgid "Sounds"
-msgstr ""
+msgstr "Suoni"
 
 #: scripts/sounds_screen.gd
 msgid "Music (loops)"
-msgstr ""
+msgstr "Musica (in loop)"
 
 #: scripts/sounds_screen.gd
 #: scripts/ui/settings_panel.gd
 msgid "Sound effects"
-msgstr ""
+msgstr "Effetti sonori"
 
 #: scripts/sounds_screen.gd
 msgid "Fight box (made in code)"
-msgstr ""
+msgstr "Box di lotta (fatti col codice)"
 
 #: scripts/sounds_screen.gd
 #, c-format
 msgid "Tap to listen. AI %d · WIP %d · Done %d"
-msgstr ""
+msgstr "Tocca per ascoltare. IA %d · In corso %d · Fatti %d"
 
 #: scripts/sounds_screen.gd
 msgid "Stopped."
-msgstr ""
+msgstr "Fermato."
 
 #: scripts/sounds_screen.gd
 #, c-format
 msgid "Playing %s (loops)"
-msgstr ""
+msgstr "In riproduzione %s (in loop)"
 
 #: scripts/sounds_screen.gd
 #, c-format
 msgid "Played %s"
-msgstr ""
+msgstr "Riprodotto %s"
 
 #: scripts/support_screen.gd
 msgid "The cast of A Husband Out of This World, bowing under the title"
-msgstr ""
+msgstr "I personaggi di A Husband Out of This World si inchinano sotto il titolo"
 
 #: scripts/support_screen.gd
 msgid "Read it free"
-msgstr ""
+msgstr "Leggilo gratis"
 
 #: scripts/support_screen.gd
 msgid "eBooks on Amazon"
-msgstr ""
+msgstr "eBook su Amazon"
 
 #: scripts/support_screen.gd
 msgid "Deovandski on a throne, in a yellow dragon robe, between two attendants in blue"
-msgstr ""
+msgstr "Deovandski su un trono, con una veste gialla a draghi, tra due servitori in blu"
 
 #: scripts/support_screen.gd
 msgid "deovandski.com"
-msgstr ""
+msgstr "deovandski.com"
 
 #: scripts/support_screen.gd
 msgid "Wizard Deo Solutions"
-msgstr ""
+msgstr "Wizard Deo Solutions"
 
 #: scripts/touch_test.gd
 msgid "Demo"
-msgstr ""
+msgstr "Demo"
 
 #: scripts/touch_test.gd
 #, c-format
 msgid "%d finger"
 msgid_plural "%d fingers"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d dito"
+msgstr[1] "%d dita"
 
 #: scripts/touch_test.gd
 #, c-format
 msgid "Difficulty %d/10 - %s"
-msgstr ""
+msgstr "Difficoltà %d/10 - %s"
 
 #: scripts/touch_test.gd
 msgid "No demo for this mode yet"
-msgstr ""
+msgstr "Ancora nessuna demo per questa modalità"
 
 #: scripts/touch_test.gd
 #, c-format
 msgid "Caught in %.1f s"
-msgstr ""
+msgstr "Preso in %.1f s"
 
 #: scripts/touch_test.gd
 #, c-format
 msgid "Accuracy %d%%"
-msgstr ""
+msgstr "Precisione %d%%"
 
 #: scripts/touch_test.gd
 msgid "Caught!"
-msgstr ""
+msgstr "Preso!"
 
 #: scripts/touch_test.gd
 #: scripts/trip_screen.gd
 msgid "It got away"
-msgstr ""
+msgstr "È scappato"
 
 #: scripts/touch_test.gd
 #, c-format
 msgid "Caught %d  Lost %d"
-msgstr ""
+msgstr "Presi %d  Persi %d"
 
 #: scripts/trip_screen.gd
 #, c-format
 msgid "Bag %d/%d"
-msgstr ""
+msgstr "Borsa %d/%d"
 
 #: scripts/trip_screen.gd
 msgid "Something's biting!"
-msgstr ""
+msgstr "Qualcosa abbocca!"
 
 #: scripts/trip_screen.gd
 #, c-format
 msgid "%d energy bar left"
 msgid_plural "%d energy bars left"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Resta %d barra di energia"
+msgstr[1] "Restano %d barre di energia"
 
 #: scripts/trip_screen.gd
 #, c-format
 msgid "+%d XP. Level up! Level %d"
-msgstr ""
+msgstr "+%d PE. Livello su! Livello %d"
 
 #: scripts/trip_screen.gd
 #, c-format
 msgid "+%d XP"
-msgstr ""
+msgstr "+%d PE"
 
 #: scripts/trip_screen.gd
 #, c-format
 msgid "Worth about %s"
-msgstr ""
+msgstr "Vale circa %s"
 
 #: scripts/trip_screen.gd
 msgid "Keep"
-msgstr ""
+msgstr "Tieni"
 
 #: scripts/trip_screen.gd
 msgid "Out of energy"
-msgstr ""
+msgstr "Senza energia"
 
 #: scripts/trip_screen.gd
 #, c-format
 msgid "%d fish caught this trip"
 msgid_plural "%d fish caught this trip"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d pesce preso in quest'uscita"
+msgstr[1] "%d pesci presi in quest'uscita"
 
 #: scripts/trip_screen.gd
 #, c-format
 msgid "Backpack: %d/%d cells"
-msgstr ""
+msgstr "Zaino: %d/%d caselle"
 
 #: scripts/trip_screen.gd
 msgid "To the market"
-msgstr ""
+msgstr "Al mercato"
 
 #: scripts/ui/calendar_day_panel.gd
 #, c-format
 msgid "%s, the rest day"
-msgstr ""
+msgstr "%s, il giorno di riposo"
 
 #: scripts/ui/calendar_day_panel.gd
 #, c-format
 msgid "Today. %s"
-msgstr ""
+msgstr "Oggi. %s"
 
 #: scripts/ui/calendar_day_panel.gd
 #, c-format
 msgid "The White Roundie festival in %s."
-msgstr ""
+msgstr "La festa dei White Roundie a %s."
 
 #: scripts/ui/calendar_day_panel.gd
 #, c-format
 msgid "%s at %s"
-msgstr ""
+msgstr "%s a %s"
 
 #: scripts/ui/calendar_day_panel.gd
 #, c-format
 msgid "Fish sense: %s at %s. %s"
-msgstr ""
+msgstr "Fiuto da pescatore: %s a %s. %s"
 
 #: scripts/ui/calendar_day_panel.gd
 msgid "Still ahead. More Fish sense lets Sinoi feel the weather further ahead."
-msgstr ""
+msgstr "È ancora lontano. Più fiuto da pescatore fa sentire a Sinoi il meteo più avanti."
 
 #: scripts/ui/calendar_day_panel.gd
 msgid "No fish caught."
-msgstr ""
+msgstr "Nessun pesce preso."
 
 #: scripts/ui/calendar_day_panel.gd
 #, c-format
 msgid "%d fish caught:"
 msgid_plural "%d fish caught:"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d pesce preso:"
+msgstr[1] "%d pesci presi:"
 
 #: scripts/ui/calendar_day_panel.gd
 #, c-format
 msgid "%s, %s, %.1f cm"
-msgstr ""
+msgstr "%s, %s, %.1f cm"
 
 #: scripts/ui/calendar_day_panel.gd
 msgid "(night)"
-msgstr ""
+msgstr "(notte)"
 
 #: scripts/ui/danger_bar.gd
 msgid "The loan sharks hold Itanema."
-msgstr ""
+msgstr "Gli strozzini tengono Itanema."
 
 #: scripts/ui/danger_bar.gd
 #, c-format
 msgid "Pay them everything you owe by %s, or you'll never see her again."
-msgstr ""
+msgstr "Pagagli tutto quello che devi entro il %s, o non la rivedrai mai più."
 
 #: scripts/ui/danger_bar.gd
 #, c-format
 msgid "Loan sharks: danger %s."
-msgstr ""
+msgstr "Strozzini: pericolo %s."
 
 #: scripts/ui/danger_bar.gd
 #, c-format
 msgid "Nothing yet: the first loan is due in %d day."
 msgid_plural "Nothing yet: the first loan is due in %d days."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Ancora niente: il primo prestito scade tra %d giorno."
+msgstr[1] "Ancora niente: il primo prestito scade tra %d giorni."
 
 #: scripts/ui/danger_bar.gd
 #, c-format
 msgid "Tonight's chance they go for Itanema: %d%%."
-msgstr ""
+msgstr "Probabilità che stanotte vadano da Itanema: %d%%."
 
 #: scripts/ui/danger_bar.gd
 #, c-format
 msgid "Nari Gel hides him %d more night."
 msgid_plural "Nari Gel hides him %d more nights."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Il Nari Gel lo nasconde ancora %d notte."
+msgstr[1] "Il Nari Gel lo nasconde ancora %d notti."
 
 #: scripts/ui/danger_bar.gd
 msgid "low"
-msgstr ""
+msgstr "basso"
 
 #: scripts/ui/danger_bar.gd
 msgid "medium"
-msgstr ""
+msgstr "medio"
 
 #: scripts/ui/danger_bar.gd
 msgid "high"
-msgstr ""
+msgstr "alto"
 
 #: scripts/ui/danger_bar.gd
 msgid "none yet"
-msgstr ""
+msgstr "ancora nessuno"
 
 #: scripts/ui/difficulty_slider.gd
 msgid "Easy"
-msgstr ""
+msgstr "Facile"
 
 #: scripts/ui/difficulty_slider.gd
 msgid "Hard"
-msgstr ""
+msgstr "Difficile"
 
 #: scripts/ui/festival_notice.gd
 #, c-format
 msgid "Word from %s"
-msgstr ""
+msgstr "Notizie da %s"
 
 #: scripts/ui/festival_notice.gd
 #, c-format
 msgid "The White Roundies are coming up from Whiteland, and %s holds a festival for their arrival."
-msgstr ""
+msgstr "I White Roundie stanno risalendo da Whiteland, e %s fa una festa per il loro arrivo."
 
 #: scripts/ui/festival_notice.gd
 #, c-format
 msgid "From %s, for %d days."
-msgstr ""
+msgstr "Dal %s, per %d giorni."
 
 #: scripts/ui/festival_notice.gd
 #, c-format
 msgid "%d day to go."
 msgid_plural "%d days to go."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Manca %d giorno."
+msgstr[1] "Mancano %d giorni."
 
 #: scripts/ui/festival_notice.gd
 msgid "During the festival a White Roundie is always on the shore there, eats more fish, and pays you back more often."
-msgstr ""
+msgstr "Durante la festa c'è sempre un White Roundie su quella riva: mangia più pesci e ricambia più spesso."
 
 #: scripts/ui/money.gd
 msgid "Pearl"
-msgstr ""
+msgstr "Pearl"
 
 #: scripts/ui/money.gd
 msgid "Amethyst"
-msgstr ""
+msgstr "Amethyst"
 
 #: scripts/ui/money.gd
 msgid "Aquamarine"
-msgstr ""
+msgstr "Aquamarine"
 
 #: scripts/ui/money.gd
 msgid "Sapphire"
-msgstr ""
+msgstr "Sapphire"
 
 #: scripts/ui/money_info.gd
 #, c-format
 msgid "%d pearl in all"
 msgid_plural "%d pearls in all"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d Pearl in tutto"
+msgstr[1] "%d Pearl in tutto"
 
 #: scripts/ui/money_info.gd
 msgid "Exchange rates"

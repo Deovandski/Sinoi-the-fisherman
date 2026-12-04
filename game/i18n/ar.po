@@ -1571,597 +1571,597 @@ msgstr "الرحلة تكلّف %s؛ معك %s."
 
 #: scripts/play_map.gd
 msgid "Short on pearls? The Forway embassy lends."
-msgstr ""
+msgstr "تنقصك البيرل؟ سفارة فورواي تُقرض."
 
 #: scripts/play_map.gd
 #: scripts/sinoi_screen.gd
 msgid "Energy"
-msgstr ""
+msgstr "الطاقة"
 
 #: scripts/play_map.gd
 #, c-format
 msgid "Backpack: %d fish"
 msgid_plural "Backpack: %d fish"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-msgstr[4] ""
-msgstr[5] ""
+msgstr[0] "الحقيبة: %d سمكة"
+msgstr[1] "الحقيبة: سمكة (%d)"
+msgstr[2] "الحقيبة: سمكتان (%d)"
+msgstr[3] "الحقيبة: %d أسماك"
+msgstr[4] "الحقيبة: %d سمكة"
+msgstr[5] "الحقيبة: %d سمكة"
 
 #: scripts/roundie_screen.gd
 msgid "White Roundie"
-msgstr ""
+msgstr "وايت راوندي"
 
 #: scripts/roundie_screen.gd
 msgid "Rub its belly"
-msgstr ""
+msgstr "افرك بطنه"
 
 #: scripts/roundie_screen.gd
 msgid "Rrrrmmmm..."
-msgstr ""
+msgstr "ررررممم..."
 
 #: scripts/roundie_screen.gd
 msgid "The shore is empty. White Roundies come up from Whiteland in winter."
-msgstr ""
+msgstr "الشاطئ خالٍ. الوايت راونديز يأتون من وايتلاند في الشتاء."
 
 #: scripts/roundie_screen.gd
 msgid "A White Roundie hauled itself onto the shore, all the way from Whiteland. It can't speak Vraki, but it eyes your backpack and points its snout at the sea."
-msgstr ""
+msgstr "سحب وايت راوندي نفسه إلى الشاطئ، قادمًا من وايتلاند البعيدة. لا يتكلم لغة فراكي، لكنه يحدّق في حقيبتك ويشير بخطمه إلى البحر."
 
 #: scripts/roundie_screen.gd
 msgid "It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."
-msgstr ""
+msgstr "لقد شبع. يتقلّب على ظهره لتفرك بطنه. ربما يأكل مجددًا غدًا."
 
 #: scripts/roundie_screen.gd
 #, c-format
 msgid "It will eat %d more fish today. The better the fish, the likelier it pays you back."
 msgid_plural "It will eat %d more fish today. The better the fish, the likelier it pays you back."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-msgstr[4] ""
-msgstr[5] ""
+msgstr[0] "سيأكل %d سمكة أخرى اليوم. كلما كانت السمكة أفضل، زاد احتمال أن يردّ الجميل."
+msgstr[1] "سيأكل سمكة أخرى (%d) اليوم. كلما كانت السمكة أفضل، زاد احتمال أن يردّ الجميل."
+msgstr[2] "سيأكل سمكتين أخريين (%d) اليوم. كلما كانت السمكة أفضل، زاد احتمال أن يردّ الجميل."
+msgstr[3] "سيأكل %d أسماك أخرى اليوم. كلما كانت السمكة أفضل، زاد احتمال أن يردّ الجميل."
+msgstr[4] "سيأكل %d سمكة أخرى اليوم. كلما كانت السمكة أفضل، زاد احتمال أن يردّ الجميل."
+msgstr[5] "سيأكل %d سمكة أخرى اليوم. كلما كانت السمكة أفضل، زاد احتمال أن يردّ الجميل."
 
 #: scripts/roundie_screen.gd
 #, c-format
 msgid "Give: %s"
-msgstr ""
+msgstr "أعطِ: %s"
 
 #: scripts/roundie_screen.gd
 msgid "Your backpack is empty. Go fishing and come back with something for it."
-msgstr ""
+msgstr "حقيبتك فارغة. اذهب للصيد وعُد بشيء له."
 
 #: scripts/roundie_screen.gd
 msgid "Tap it to rub its belly."
-msgstr ""
+msgstr "المسه لتفرك بطنه."
 
 #: scripts/roundie_screen.gd
 #, c-format
 msgid "It gulps the fish down, then nudges something across the sand to you: %s!"
-msgstr ""
+msgstr "يبتلع السمكة، ثم يدفع إليك شيئًا عبر الرمل: %s!"
 
 #: scripts/roundie_screen.gd
 msgid "It gulps the fish down and rumbles happily."
-msgstr ""
+msgstr "يبتلع السمكة ويهمهم سعيدًا."
 
 #: scripts/shark_screen.gd
 msgid "Paid in full. \"A pleasure doing business.\" By nightfall Itanema is home, safe."
-msgstr ""
+msgstr "سُدّد بالكامل. «سرّنا التعامل معك.» قبل حلول الليل عادت إيتانيما إلى البيت سالمة."
 
 #: scripts/shark_screen.gd
 #, c-format
 msgid "\"Your girl's fine. For now. Pay us everything by %s, or you won't see her again.\""
-msgstr ""
+msgstr "«ابنتك بخير. حتى الآن. ادفع لنا كل شيء قبل %s، وإلا فلن تراها مجددًا.»"
 
 #: scripts/shark_screen.gd
 #: scripts/ui/danger_bar.gd
 msgid "Today is the last day."
-msgstr ""
+msgstr "اليوم هو آخر يوم."
 
 #: scripts/shark_screen.gd
 #: scripts/ui/danger_bar.gd
 #, c-format
 msgid "%d day left."
 msgid_plural "%d days left."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-msgstr[4] ""
-msgstr[5] ""
+msgstr[0] "بقي %d يوم."
+msgstr[1] "بقي يوم (%d)."
+msgstr[2] "بقي يومان (%d)."
+msgstr[3] "بقيت %d أيام."
+msgstr[4] "بقي %d يومًا."
+msgstr[5] "بقي %d يوم."
 
 #: scripts/shark_screen.gd
 #, c-format
 msgid "You owe him %s"
-msgstr ""
+msgstr "عليك له %s"
 
 #: scripts/shark_screen.gd
 #, c-format
 msgid "Grows %d%% a day. All of it is due in %d day."
 msgid_plural "Grows %d%% a day. All of it is due in %d days."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-msgstr[4] ""
-msgstr[5] ""
+msgstr[0] "يزيد %d%% يوميًا. كله مستحق خلال %d يوم."
+msgstr[1] "يزيد %d%% يوميًا. كله مستحق خلال يوم (%d)."
+msgstr[2] "يزيد %d%% يوميًا. كله مستحق خلال يومين (%d)."
+msgstr[3] "يزيد %d%% يوميًا. كله مستحق خلال %d أيام."
+msgstr[4] "يزيد %d%% يوميًا. كله مستحق خلال %d يومًا."
+msgstr[5] "يزيد %d%% يوميًا. كله مستحق خلال %d يوم."
 
 #: scripts/shark_screen.gd
 #, c-format
 msgid "Grows %d%% a day. It's %d day late."
 msgid_plural "Grows %d%% a day. It's %d days late."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-msgstr[4] ""
-msgstr[5] ""
+msgstr[0] "يزيد %d%% يوميًا. متأخر %d يوم."
+msgstr[1] "يزيد %d%% يوميًا. متأخر يومًا (%d)."
+msgstr[2] "يزيد %d%% يوميًا. متأخر يومين (%d)."
+msgstr[3] "يزيد %d%% يوميًا. متأخر %d أيام."
+msgstr[4] "يزيد %d%% يوميًا. متأخر %d يومًا."
+msgstr[5] "يزيد %d%% يوميًا. متأخر %d يوم."
 
 #: scripts/shark_screen.gd
 msgid "\"Need pearls? No questions, no shares. Just one signature, in blood.\""
-msgstr ""
+msgstr "«تحتاج بيرل؟ لا أسئلة، ولا حصص. توقيع واحد فقط، بالدم.»"
 
 #: scripts/shark_screen.gd
 #, c-format
 msgid "One loan in this region, %d%% a day, signed in blood. Nothing is taken from your sales: pay it all back here within %d days."
-msgstr ""
+msgstr "قرض واحد في هذه المنطقة، %d%% يوميًا، موقَّع بالدم. لا يؤخذ شيء من مبيعاتك: سدّده كله هنا خلال %d يومًا."
 
 #: scripts/shark_screen.gd
 msgid "Nari Gel"
-msgstr ""
+msgstr "هلام ناري"
 
 #: scripts/shark_screen.gd
 #, c-format
 msgid "Fakes Sinoi's looks for %d night: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
 msgid_plural "Fakes Sinoi's looks for %d nights: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-msgstr[4] ""
-msgstr[5] ""
+msgstr[0] "يزيّف مظهر سينوي %d ليلة: تتوقف أيام التأخير عن العدّ. كل هلام يزيد غضب المرابين، وحين يشتدّ الخطر يجدونه على أي حال."
+msgstr[1] "يزيّف مظهر سينوي ليلة (%d): تتوقف أيام التأخير عن العدّ. كل هلام يزيد غضب المرابين، وحين يشتدّ الخطر يجدونه على أي حال."
+msgstr[2] "يزيّف مظهر سينوي ليلتين (%d): تتوقف أيام التأخير عن العدّ. كل هلام يزيد غضب المرابين، وحين يشتدّ الخطر يجدونه على أي حال."
+msgstr[3] "يزيّف مظهر سينوي %d ليالٍ: تتوقف أيام التأخير عن العدّ. كل هلام يزيد غضب المرابين، وحين يشتدّ الخطر يجدونه على أي حال."
+msgstr[4] "يزيّف مظهر سينوي %d ليلة: تتوقف أيام التأخير عن العدّ. كل هلام يزيد غضب المرابين، وحين يشتدّ الخطر يجدونه على أي حال."
+msgstr[5] "يزيّف مظهر سينوي %d ليلة: تتوقف أيام التأخير عن العدّ. كل هلام يزيد غضب المرابين، وحين يشتدّ الخطر يجدونه على أي حال."
 
 #: scripts/shark_screen.gd
 #, c-format
 msgid "Buy Nari Gel: %s"
-msgstr ""
+msgstr "اشترِ هلام ناري: %s"
 
 #: scripts/shark_screen.gd
 #, c-format
 msgid "Other regions' sharks are owed %s."
-msgstr ""
+msgstr "لمرابي المناطق الأخرى عليك %s."
 
 #: scripts/sinoi_screen.gd
 msgid "Sinoi"
-msgstr ""
+msgstr "سينوي"
 
 #: scripts/sinoi_screen.gd
 #, c-format
 msgid "%d / %d XP to level %d. A fish is %d XP, a Hash fish %d."
-msgstr ""
+msgstr "%d / %d خبرة للمستوى %d. السمكة %d خبرة، وسمكة الهاش %d."
 
 #: scripts/sinoi_screen.gd
 #, c-format
 msgid "%d skill point to spend"
 msgid_plural "%d skill points to spend"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-msgstr[4] ""
-msgstr[5] ""
+msgstr[0] "%d نقطة مهارة لإنفاقها"
+msgstr[1] "نقطة مهارة (%d) لإنفاقها"
+msgstr[2] "نقطتا مهارة (%d) لإنفاقهما"
+msgstr[3] "%d نقاط مهارة لإنفاقها"
+msgstr[4] "%d نقطة مهارة لإنفاقها"
+msgstr[5] "%d نقطة مهارة لإنفاقها"
 
 #: scripts/sinoi_screen.gd
 #, c-format
 msgid "%d energy bars after a night's sleep (+%d a point)."
-msgstr ""
+msgstr "%d أشرطة طاقة بعد نوم ليلة (+%d لكل نقطة)."
 
 #: scripts/sinoi_screen.gd
 msgid "Bartering"
-msgstr ""
+msgstr "المساومة"
 
 #: scripts/sinoi_screen.gd
 #, c-format
 msgid "Markets pay %d%% more; loan rates %d%% lower (a point: +%d%%, -%d%%)."
-msgstr ""
+msgstr "الأسواق تدفع %d%% أكثر؛ فوائد القروض أقل بـ %d%% (لكل نقطة: +%d%%، -%d%%)."
 
 #: scripts/sinoi_screen.gd
 msgid "A sense for where and when one more fish bites, and the weather one more day ahead, a point."
-msgstr ""
+msgstr "مع كل نقطة: إحساس بمكان ووقت عضّ نوع آخر من السمك، والطقس يومًا إضافيًا مقدمًا."
 
 #: scripts/sinoi_screen.gd
 #, c-format
 msgid "Known: %s."
-msgstr ""
+msgstr "معروف: %s."
 
 #: scripts/sinoi_screen.gd
 #, c-format
 msgid "Weather: %d day ahead."
 msgid_plural "Weather: %d days ahead."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-msgstr[4] ""
-msgstr[5] ""
+msgstr[0] "الطقس: %d يوم مقدمًا."
+msgstr[1] "الطقس: يوم (%d) مقدمًا."
+msgstr[2] "الطقس: يومان (%d) مقدمًا."
+msgstr[3] "الطقس: %d أيام مقدمًا."
+msgstr[4] "الطقس: %d يومًا مقدمًا."
+msgstr[5] "الطقس: %d يوم مقدمًا."
 
 #: scripts/sinoi_screen.gd
 msgid "Fish sense"
-msgstr ""
+msgstr "حاسة الصيد"
 
 #: scripts/sinoi_screen.gd
 msgid "Gifts from the White Roundies and trades with the Cruros. Any market buys them."
-msgstr ""
+msgstr "هدايا من الوايت راونديز ومقايضات مع الكرورو. أي سوق يشتريها."
 
 #: scripts/sinoi_screen.gd
 #, c-format
 msgid "%s ×%d: %s"
-msgstr ""
+msgstr "%s ×%d: %s"
 
 #: scripts/skills.gd
 msgid "day and night"
-msgstr ""
+msgstr "نهارًا وليلًا"
 
 #: scripts/skills.gd
 msgid "by day"
-msgstr ""
+msgstr "نهارًا"
 
 #: scripts/skills.gd
 msgid "at night"
-msgstr ""
+msgstr "ليلًا"
 
 #: scripts/skills.gd
 #, c-format
 msgid "only at %s"
-msgstr ""
+msgstr "في %s فقط"
 
 #: scripts/sounds_screen.gd
 msgid "Sounds"
-msgstr ""
+msgstr "الأصوات"
 
 #: scripts/sounds_screen.gd
 msgid "Music (loops)"
-msgstr ""
+msgstr "الموسيقى (تكرار)"
 
 #: scripts/sounds_screen.gd
 #: scripts/ui/settings_panel.gd
 msgid "Sound effects"
-msgstr ""
+msgstr "المؤثرات الصوتية"
 
 #: scripts/sounds_screen.gd
 msgid "Fight box (made in code)"
-msgstr ""
+msgstr "صندوق القتال (مصنوعة بالكود)"
 
 #: scripts/sounds_screen.gd
 #, c-format
 msgid "Tap to listen. AI %d · WIP %d · Done %d"
-msgstr ""
+msgstr "المس لتستمع. ذكاء اصطناعي %d · قيد العمل %d · جاهز %d"
 
 #: scripts/sounds_screen.gd
 msgid "Stopped."
-msgstr ""
+msgstr "توقّف."
 
 #: scripts/sounds_screen.gd
 #, c-format
 msgid "Playing %s (loops)"
-msgstr ""
+msgstr "يُشغَّل %s (تكرار)"
 
 #: scripts/sounds_screen.gd
 #, c-format
 msgid "Played %s"
-msgstr ""
+msgstr "شُغِّل %s"
 
 #: scripts/support_screen.gd
 msgid "The cast of A Husband Out of This World, bowing under the title"
-msgstr ""
+msgstr "شخصيات A Husband Out of This World تنحني تحت العنوان"
 
 #: scripts/support_screen.gd
 msgid "Read it free"
-msgstr ""
+msgstr "اقرأها مجانًا"
 
 #: scripts/support_screen.gd
 msgid "eBooks on Amazon"
-msgstr ""
+msgstr "الكتب الإلكترونية على أمازون"
 
 #: scripts/support_screen.gd
 msgid "Deovandski on a throne, in a yellow dragon robe, between two attendants in blue"
-msgstr ""
+msgstr "Deovandski على عرش، في رداء أصفر مطرّز بالتنانين، بين خادمَين بالأزرق"
 
 #: scripts/support_screen.gd
 msgid "deovandski.com"
-msgstr ""
+msgstr "deovandski.com"
 
 #: scripts/support_screen.gd
 msgid "Wizard Deo Solutions"
-msgstr ""
+msgstr "Wizard Deo Solutions"
 
 #: scripts/touch_test.gd
 msgid "Demo"
-msgstr ""
+msgstr "عرض"
 
 #: scripts/touch_test.gd
 #, c-format
 msgid "%d finger"
 msgid_plural "%d fingers"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-msgstr[4] ""
-msgstr[5] ""
+msgstr[0] "%d إصبع"
+msgstr[1] "إصبع واحد (%d)"
+msgstr[2] "إصبعان (%d)"
+msgstr[3] "%d أصابع"
+msgstr[4] "%d إصبعًا"
+msgstr[5] "%d إصبع"
 
 #: scripts/touch_test.gd
 #, c-format
 msgid "Difficulty %d/10 - %s"
-msgstr ""
+msgstr "الصعوبة %d/10 - %s"
 
 #: scripts/touch_test.gd
 msgid "No demo for this mode yet"
-msgstr ""
+msgstr "لا عرض لهذا النمط بعد"
 
 #: scripts/touch_test.gd
 #, c-format
 msgid "Caught in %.1f s"
-msgstr ""
+msgstr "اصطيدت في %.1f ث"
 
 #: scripts/touch_test.gd
 #, c-format
 msgid "Accuracy %d%%"
-msgstr ""
+msgstr "الدقة %d%%"
 
 #: scripts/touch_test.gd
 msgid "Caught!"
-msgstr ""
+msgstr "اصطدتها!"
 
 #: scripts/touch_test.gd
 #: scripts/trip_screen.gd
 msgid "It got away"
-msgstr ""
+msgstr "هربت"
 
 #: scripts/touch_test.gd
 #, c-format
 msgid "Caught %d  Lost %d"
-msgstr ""
+msgstr "مصطاد %d  هارب %d"
 
 #: scripts/trip_screen.gd
 #, c-format
 msgid "Bag %d/%d"
-msgstr ""
+msgstr "الحقيبة %d/%d"
 
 #: scripts/trip_screen.gd
 msgid "Something's biting!"
-msgstr ""
+msgstr "شيء ما يعضّ!"
 
 #: scripts/trip_screen.gd
 #, c-format
 msgid "%d energy bar left"
 msgid_plural "%d energy bars left"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-msgstr[4] ""
-msgstr[5] ""
+msgstr[0] "بقي %d شريط طاقة"
+msgstr[1] "بقي شريط طاقة (%d)"
+msgstr[2] "بقي شريطا طاقة (%d)"
+msgstr[3] "بقيت %d أشرطة طاقة"
+msgstr[4] "بقي %d شريط طاقة"
+msgstr[5] "بقي %d شريط طاقة"
 
 #: scripts/trip_screen.gd
 #, c-format
 msgid "+%d XP. Level up! Level %d"
-msgstr ""
+msgstr "‎+%d خبرة. ترقية! المستوى %d"
 
 #: scripts/trip_screen.gd
 #, c-format
 msgid "+%d XP"
-msgstr ""
+msgstr "‎+%d خبرة"
 
 #: scripts/trip_screen.gd
 #, c-format
 msgid "Worth about %s"
-msgstr ""
+msgstr "تساوي نحو %s"
 
 #: scripts/trip_screen.gd
 msgid "Keep"
-msgstr ""
+msgstr "احتفظ"
 
 #: scripts/trip_screen.gd
 msgid "Out of energy"
-msgstr ""
+msgstr "نفدت الطاقة"
 
 #: scripts/trip_screen.gd
 #, c-format
 msgid "%d fish caught this trip"
 msgid_plural "%d fish caught this trip"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-msgstr[4] ""
-msgstr[5] ""
+msgstr[0] "%d سمكة في هذه الرحلة"
+msgstr[1] "سمكة (%d) في هذه الرحلة"
+msgstr[2] "سمكتان (%d) في هذه الرحلة"
+msgstr[3] "%d أسماك في هذه الرحلة"
+msgstr[4] "%d سمكة في هذه الرحلة"
+msgstr[5] "%d سمكة في هذه الرحلة"
 
 #: scripts/trip_screen.gd
 #, c-format
 msgid "Backpack: %d/%d cells"
-msgstr ""
+msgstr "الحقيبة: %d/%d خانة"
 
 #: scripts/trip_screen.gd
 msgid "To the market"
-msgstr ""
+msgstr "إلى السوق"
 
 #: scripts/ui/calendar_day_panel.gd
 #, c-format
 msgid "%s, the rest day"
-msgstr ""
+msgstr "%s، يوم الراحة"
 
 #: scripts/ui/calendar_day_panel.gd
 #, c-format
 msgid "Today. %s"
-msgstr ""
+msgstr "اليوم. %s"
 
 #: scripts/ui/calendar_day_panel.gd
 #, c-format
 msgid "The White Roundie festival in %s."
-msgstr ""
+msgstr "مهرجان الوايت راوندي في %s."
 
 #: scripts/ui/calendar_day_panel.gd
 #, c-format
 msgid "%s at %s"
-msgstr ""
+msgstr "%s في %s"
 
 #: scripts/ui/calendar_day_panel.gd
 #, c-format
 msgid "Fish sense: %s at %s. %s"
-msgstr ""
+msgstr "حاسة الصيد: %s في %s. %s"
 
 #: scripts/ui/calendar_day_panel.gd
 msgid "Still ahead. More Fish sense lets Sinoi feel the weather further ahead."
-msgstr ""
+msgstr "ما زال بعيدًا. كلما قويت حاسة الصيد أحسّ سينوي بالطقس أبعد."
 
 #: scripts/ui/calendar_day_panel.gd
 msgid "No fish caught."
-msgstr ""
+msgstr "لم تُصطد أي سمكة."
 
 #: scripts/ui/calendar_day_panel.gd
 #, c-format
 msgid "%d fish caught:"
 msgid_plural "%d fish caught:"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-msgstr[4] ""
-msgstr[5] ""
+msgstr[0] "%d سمكة مصطادة:"
+msgstr[1] "سمكة (%d) مصطادة:"
+msgstr[2] "سمكتان (%d) مصطادتان:"
+msgstr[3] "%d أسماك مصطادة:"
+msgstr[4] "%d سمكة مصطادة:"
+msgstr[5] "%d سمكة مصطادة:"
 
 #: scripts/ui/calendar_day_panel.gd
 #, c-format
 msgid "%s, %s, %.1f cm"
-msgstr ""
+msgstr "%s، %s، %.1f سم"
 
 #: scripts/ui/calendar_day_panel.gd
 msgid "(night)"
-msgstr ""
+msgstr "(ليلًا)"
 
 #: scripts/ui/danger_bar.gd
 msgid "The loan sharks hold Itanema."
-msgstr ""
+msgstr "مرابو القروض يحتجزون إيتانيما."
 
 #: scripts/ui/danger_bar.gd
 #, c-format
 msgid "Pay them everything you owe by %s, or you'll never see her again."
-msgstr ""
+msgstr "ادفع لهم كل ما عليك قبل %s، وإلا فلن تراها أبدًا."
 
 #: scripts/ui/danger_bar.gd
 #, c-format
 msgid "Loan sharks: danger %s."
-msgstr ""
+msgstr "مرابو القروض: الخطر %s."
 
 #: scripts/ui/danger_bar.gd
 #, c-format
 msgid "Nothing yet: the first loan is due in %d day."
 msgid_plural "Nothing yet: the first loan is due in %d days."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-msgstr[4] ""
-msgstr[5] ""
+msgstr[0] "لا شيء بعد: أول قرض يستحق بعد %d يوم."
+msgstr[1] "لا شيء بعد: أول قرض يستحق بعد يوم (%d)."
+msgstr[2] "لا شيء بعد: أول قرض يستحق بعد يومين (%d)."
+msgstr[3] "لا شيء بعد: أول قرض يستحق بعد %d أيام."
+msgstr[4] "لا شيء بعد: أول قرض يستحق بعد %d يومًا."
+msgstr[5] "لا شيء بعد: أول قرض يستحق بعد %d يوم."
 
 #: scripts/ui/danger_bar.gd
 #, c-format
 msgid "Tonight's chance they go for Itanema: %d%%."
-msgstr ""
+msgstr "احتمال أن يذهبوا إلى إيتانيما الليلة: %d%%."
 
 #: scripts/ui/danger_bar.gd
 #, c-format
 msgid "Nari Gel hides him %d more night."
 msgid_plural "Nari Gel hides him %d more nights."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-msgstr[4] ""
-msgstr[5] ""
+msgstr[0] "يخفيه هلام ناري %d ليلة أخرى."
+msgstr[1] "يخفيه هلام ناري ليلة (%d) أخرى."
+msgstr[2] "يخفيه هلام ناري ليلتين (%d) أخريين."
+msgstr[3] "يخفيه هلام ناري %d ليالٍ أخرى."
+msgstr[4] "يخفيه هلام ناري %d ليلة أخرى."
+msgstr[5] "يخفيه هلام ناري %d ليلة أخرى."
 
 #: scripts/ui/danger_bar.gd
 msgid "low"
-msgstr ""
+msgstr "منخفض"
 
 #: scripts/ui/danger_bar.gd
 msgid "medium"
-msgstr ""
+msgstr "متوسط"
 
 #: scripts/ui/danger_bar.gd
 msgid "high"
-msgstr ""
+msgstr "مرتفع"
 
 #: scripts/ui/danger_bar.gd
 msgid "none yet"
-msgstr ""
+msgstr "لا شيء بعد"
 
 #: scripts/ui/difficulty_slider.gd
 msgid "Easy"
-msgstr ""
+msgstr "سهل"
 
 #: scripts/ui/difficulty_slider.gd
 msgid "Hard"
-msgstr ""
+msgstr "صعب"
 
 #: scripts/ui/festival_notice.gd
 #, c-format
 msgid "Word from %s"
-msgstr ""
+msgstr "أخبار من %s"
 
 #: scripts/ui/festival_notice.gd
 #, c-format
 msgid "The White Roundies are coming up from Whiteland, and %s holds a festival for their arrival."
-msgstr ""
+msgstr "الوايت راونديز قادمون من وايتلاند، و%s تقيم مهرجانًا لوصولهم."
 
 #: scripts/ui/festival_notice.gd
 #, c-format
 msgid "From %s, for %d days."
-msgstr ""
+msgstr "من %s، لمدة %d أيام."
 
 #: scripts/ui/festival_notice.gd
 #, c-format
 msgid "%d day to go."
 msgid_plural "%d days to go."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-msgstr[4] ""
-msgstr[5] ""
+msgstr[0] "بقي %d يوم."
+msgstr[1] "بقي يوم (%d)."
+msgstr[2] "بقي يومان (%d)."
+msgstr[3] "بقيت %d أيام."
+msgstr[4] "بقي %d يومًا."
+msgstr[5] "بقي %d يوم."
 
 #: scripts/ui/festival_notice.gd
 msgid "During the festival a White Roundie is always on the shore there, eats more fish, and pays you back more often."
-msgstr ""
+msgstr "خلال المهرجان يكون هناك دائمًا وايت راوندي على الشاطئ، يأكل سمكًا أكثر، ويردّ الجميل أكثر."
 
 #: scripts/ui/money.gd
 msgid "Pearl"
-msgstr ""
+msgstr "بيرل"
 
 #: scripts/ui/money.gd
 msgid "Amethyst"
-msgstr ""
+msgstr "أميثيست"
 
 #: scripts/ui/money.gd
 msgid "Aquamarine"
-msgstr ""
+msgstr "أكوامارين"
 
 #: scripts/ui/money.gd
 msgid "Sapphire"
-msgstr ""
+msgstr "سافاير"
 
 #: scripts/ui/money_info.gd
 #, c-format
 msgid "%d pearl in all"
 msgid_plural "%d pearls in all"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-msgstr[4] ""
-msgstr[5] ""
+msgstr[0] "%d بيرل في المجمل"
+msgstr[1] "%d بيرل في المجمل"
+msgstr[2] "%d بيرل في المجمل"
+msgstr[3] "%d بيرل في المجمل"
+msgstr[4] "%d بيرل في المجمل"
+msgstr[5] "%d بيرل في المجمل"
 
 #: scripts/ui/money_info.gd
 msgid "Exchange rates"
