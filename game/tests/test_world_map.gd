@@ -14,6 +14,7 @@ func _initialize() -> void:
 	_test_routes()
 	_test_travel()
 	_test_fishing()
+	await _test_switch()
 	await _test_view()
 	# Hifuna is off limits (issue #131): no trips there or through it, and
 	# every other place can still be reached from Sanbi.
@@ -111,6 +112,54 @@ func _test_fishing() -> void:
 	for dry in ["Sundeath", "Gandew", "Hifuna"]:
 		_check(Travel.fishing(dry).is_empty(), "%s has nothing to fish" % dry)
 	_check(Travel.kind_name("ocean") == "Ocean", "kinds have names")
+
+
+## The fishing pop-up's sliding switch (issue #241).
+func _test_switch() -> void:
+	var sw := SegmentSwitch.new([{"text": "Day", "icon": HudIcons.icon("day")}, {"text": "Night", "icon": HudIcons.icon("night")}], 0)
+	sw.size = Vector2(128, SegmentSwitch.HEIGHT)
+	root.add_child(sw)
+	await process_frame
+	var got := []
+	sw.changed.connect(func(i): got.append(i))
+	_check(sw.selected == 0 and HudIcons.icon("day") != null and HudIcons.icon("ocean") != null, "it starts on the first choice, with its icons")
+	_tap(sw, Vector2(10, 7))
+	_check(sw.selected == 1 and got == [1], "a tap anywhere flips two choices")
+	_tap(sw, Vector2(10, 7))
+	_check(sw.selected == 0 and got == [1, 0], "and back")
+	# Dragging the thumb across picks where it's let go.
+	_mouse(sw, Vector2(20, 7), true)
+	var drag := InputEventMouseMotion.new()
+	drag.position = Vector2(110, 7)
+	drag.button_mask = MOUSE_BUTTON_MASK_LEFT
+	sw._gui_input(drag)
+	_mouse(sw, Vector2(110, 7), false)
+	_check(sw.selected == 1, "dragging the thumb across picks the other side")
+	# Right to left: the first choice is on the right.
+	sw.layout_direction = Control.LAYOUT_DIRECTION_RTL
+	_check(sw._x_of(0.0) > sw._x_of(1.0) and roundi(sw._at_of(120.0)) == 0, "it mirrors in a right-to-left language")
+	sw.queue_free()
+	# Three choices: a tap picks the one under the finger.
+	var three := SegmentSwitch.new([{"text": "A"}, {"text": "B"}, {"text": "C"}], 0)
+	three.size = Vector2(150, SegmentSwitch.HEIGHT)
+	root.add_child(three)
+	await process_frame
+	_tap(three, Vector2(140, 7))
+	_check(three.selected == 2, "with three choices a tap picks the one tapped")
+	three.queue_free()
+
+
+func _mouse(c: Control, at: Vector2, down: bool) -> void:
+	var e := InputEventMouseButton.new()
+	e.button_index = MOUSE_BUTTON_LEFT
+	e.pressed = down
+	e.position = at
+	c._gui_input(e)
+
+
+func _tap(c: Control, at: Vector2) -> void:
+	_mouse(c, at, true)
+	_mouse(c, at, false)
 
 
 func _test_view() -> void:

@@ -1487,6 +1487,19 @@ msgid "Go fishing nearby"
 msgstr "去附近钓鱼"
 
 #: scripts/play_map.gd
+msgid "Where"
+msgstr "地点"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%s only"
+msgstr "只有%s"
+
+#: scripts/play_map.gd
+msgid "When"
+msgstr "时间"
+
+#: scripts/play_map.gd
 #, c-format
 msgid "Go fishing: %s"
 msgstr "去钓鱼：%s"

@@ -1494,6 +1494,19 @@ msgid "Go fishing nearby"
 msgstr "पास में मछली पकड़ें"
 
 #: scripts/play_map.gd
+msgid "Where"
+msgstr "कहाँ"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%s only"
+msgstr "सिर्फ़ %s"
+
+#: scripts/play_map.gd
+msgid "When"
+msgstr "कब"
+
+#: scripts/play_map.gd
 #, c-format
 msgid "Go fishing: %s"
 msgstr "मछली पकड़ने जाएँ: %s"

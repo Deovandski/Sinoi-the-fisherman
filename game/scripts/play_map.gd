@@ -344,19 +344,37 @@ func _build_here(place: Dictionary) -> void:
 	# A clear line between the places and the fishing (issue #186); the
 	# energy is in the top bar now.
 	_box.add_child(_divider(tr("Go fishing nearby")))
-	var kinds: Array[Control] = []
-	var group := ButtonGroup.new()
-	for i in fishing.size():
-		var b := _toggle(Travel.kind_name(str(fishing[i].kind)), group, i == _kind)
-		b.pressed.connect(func(): _kind = i)
-		kinds.append(b)
-	_box.add_child(_row(kinds))
-	var times := ButtonGroup.new()
-	var day := _toggle(tr("Day"), times, not _night)
-	day.pressed.connect(func(): _night = false)
-	var night := _toggle(tr("Night"), times, _night)
-	night.pressed.connect(func(): _night = true)
-	_box.add_child(_row([day, night]))
+	# Sliding switches (issue #241; Deovandski picked option A, 2026-12-04):
+	# Where (the kind of water) and When (day or night), so it's plain that
+	# one is picked. A place with one kind of water says so instead.
+	_box.add_child(_switch_label(tr("Where")))
+	if fishing.size() == 1:
+		var only := HBoxContainer.new()
+		only.alignment = BoxContainer.ALIGNMENT_CENTER
+		only.add_theme_constant_override("separation", 3)
+		var pic := TextureRect.new()
+		pic.texture = HudIcons.icon(str(fishing[0].kind))
+		pic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+		only.add_child(pic)
+		var word := _small(tr("%s only") % Travel.kind_name(str(fishing[0].kind)))
+		word.custom_minimum_size = Vector2.ZERO
+		word.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		only.add_child(word)
+		_box.add_child(only)
+	else:
+		var kinds := []
+		for f in fishing:
+			kinds.append({"text": Travel.kind_name(str(f.kind)), "icon": HudIcons.icon(str(f.kind))})
+		var where := SegmentSwitch.new(kinds, _kind)
+		where.changed.connect(func(i: int): _kind = i)
+		_box.add_child(where)
+	_box.add_child(_switch_label(tr("When")))
+	var when := SegmentSwitch.new([
+		{"text": tr("Day"), "icon": HudIcons.icon("day")},
+		{"text": tr("Night"), "icon": HudIcons.icon("night")},
+	], 1 if _night else 0)
+	when.changed.connect(func(i: int): _night = i == 1)
+	_box.add_child(when)
 	var go := Money.button(tr("Go fishing: %s"), [Trip.fee()], func(): fishing_chosen.emit(_selected, fishing[_kind], _night), 9)
 	_box.add_child(go)
 
@@ -650,22 +668,10 @@ func _small(text: String) -> Label:
 	return label
 
 
-func _toggle(text: String, group: ButtonGroup, on: bool) -> Button:
-	var b := Button.new()
-	b.text = text
-	b.toggle_mode = true
-	b.button_group = group
-	b.button_pressed = on
-	b.add_theme_font_size_override("font_size", 8)
-	b.add_theme_color_override("font_pressed_color", Color("ffd166"))
-	b.add_theme_color_override("font_hover_pressed_color", Color("ffd166"))
-	return b
+## A switch's small heading ("Where", "When").
+func _switch_label(text: String) -> Label:
+	var label := UiParts.small_label(Color("9fc3d6"))
+	label.text = text
+	return label
 
 
-func _row(children: Array) -> HBoxContainer:
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 2)
-	for child in children:
-		child.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		row.add_child(child)
-	return row
