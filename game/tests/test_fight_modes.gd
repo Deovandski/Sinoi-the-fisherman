@@ -135,6 +135,14 @@ func _test_beat_notes() -> void:
 		early.step(DT, {})
 	_check(early.touch(0, first.pos, true) < 0.0, "beat notes: a too-early tap is a miss")
 	_check(total > idle_total, "beat notes: hitting notes beats ignoring them")
+	# Issue #255: easier at the Sanbi's difficulty (5 to 7): a tap 0.2 s late
+	# still counts, and the circles are bigger.
+	var late := FightCatalog.create("beat_notes", SIDE, {"seed": 5}, 0.6)
+	var due: Dictionary = late.next_note()
+	while late.time < due.t + 0.2:
+		late.step(DT, {})
+	_check(late.touch(0, due.pos, true) > 0.0, "beat notes: at difficulty 6 a tap 0.2 s late still counts")
+	_check(late.num("radius", 0.0) >= 11.5 and late.num("preempt", 0.0) >= 1.3, "beat notes: at difficulty 6 the circles are about 12 px and the ring takes about 1.4 s")
 
 
 ## Where to tap the drum for a note kind (the middle of each part).

@@ -75,6 +75,7 @@ var _warn_left := 0.0
 var _flash_left := 0.0
 var _banner := ""
 var _banner_left := 0.0
+var _wrong_spot_at := -10000   # when the last "finger goes here" nudge showed (ms)
 var _gap := 0.0           # the current mode's gap
 var _touches := {}        # touch index -> position in this control
 var _pad_touches := {}    # touch indexes counted by the mode (in order)
@@ -142,9 +143,9 @@ func switch_to(new_mode: FightMode, title: String) -> void:
 	_intro_left = 0.0
 	_warn_left = WARN_TIME
 	_flash_left = 0.0
-	# Tell the player where the finger goes when that changes.
-	if _gap != old_gap:
-		title += "\n" + (tr("Finger right on the box") if _gap <= 0.0 else tr("Finger under the box"))
+	# Tell the player where the finger goes, at every section (issue #255:
+	# players kept playing under the box in Beat Notes, which has no gap).
+	title += "\n" + (tr("Finger right on the box") if _gap <= 0.0 else tr("Finger under the box"))
 	_banner = title
 	_banner_left = WARN_TIME
 
@@ -203,6 +204,19 @@ func _apply_season() -> void:
 	m.set_shader_parameter("keep", PackedColorArray(keep))
 	m.set_shader_parameter("keep_count", keep.size())
 	_view.material = m
+
+
+## A touch that missed the place where the finger goes (issue #255): under
+## the box in a mode played right on it (Beat Notes, Reel Spin), says so,
+## at most every few seconds.
+func _nudge_wrong_spot(at: Vector2) -> void:
+	if _gap > 0.0 or _intro_left > 0.0 or Time.get_ticks_msec() - _wrong_spot_at < 3000:
+		return
+	var box := box_rect()
+	var band := Rect2(Vector2(box.position.x, box.end.y), Vector2(box.size.x, FightCatalog.box_gap() + 8.0))
+	if band.has_point(at):
+		_wrong_spot_at = Time.get_ticks_msec()
+		show_banner(tr("Finger right on the box"))
 
 
 func pad_side() -> float:
@@ -349,6 +363,8 @@ func _input(event: InputEvent) -> void:
 				_pad_touches[event.index] = true
 				_intro_left = 0.0
 				_report(mode.touch(event.index, _to_pad(at), true))
+			elif not switching():
+				_nudge_wrong_spot(at)
 		else:
 			_touches[event.index] = at
 			if _pad_touches.has(event.index):
@@ -443,7 +459,9 @@ func _draw_box() -> void:
 	for index in fingers_left_to_right():
 		var color: Color = FINGER_COLORS[mini(i, FINGER_COLORS.size() - 1)]
 		var at := _to_pad(_touches[index])
-		FightMode.ring(_view, at, 5.0, color, 2.0)
+		# Right under the finger (no gap), a wider ring shows round the
+		# fingertip, so the player sees where the touch counts (issue #255).
+		FightMode.ring(_view, at, 5.0 if _gap > 0.0 else 9.0, color, 2.0)
 		_view.draw_circle(at, 1.5, color)
 		i += 1
 	var border := Color("6fa3c0")
