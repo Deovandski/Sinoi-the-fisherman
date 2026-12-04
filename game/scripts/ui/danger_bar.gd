@@ -3,9 +3,10 @@ extends Control
 ## The loan sharks' danger bar (issue #85), shown while Sinoi owes a loan
 ## shark: a small dark-blue card in the top right corner (issue #216) with a
 ## thin horizontal meter on top and the loan shark under it, flipping his
-## pearl as on his own screen. The meter fills from the start edge as the
-## danger grows (the late debt, the days late, the Nari Gel evasion), green,
-## then amber (medium), then red (high). Tapping the card opens a short note
+## pearl as on his own screen. The meter's green part is always lit while
+## the card shows (issue #224); it fills on from the start edge into amber
+## (medium), then red (high), as the danger grows (the late debt, the days
+## late, the Nari Gel evasion). Tapping the card opens a short note
 ## under it: the level, tonight's chance, and how long a gel still hides him.
 ##
 ##   var bar := DangerBar.new()
@@ -163,8 +164,14 @@ func _draw_meter(r: Rect2) -> void:
 	fill_rect.call(0.0, medium, Color(0.39, 0.78, 0.3, 0.18))
 	fill_rect.call(medium, high, Color(1.0, 0.68, 0.2, 0.18))
 	fill_rect.call(high, 1.0, Color(0.9, 0.23, 0.27, 0.18))
-	if _fill > 0.0:
-		fill_rect.call(0.0, _fill, COLORS.get(_level, COLORS[""]))
+	# Lit (Deovandski, 2026-12-04, issue #224): the green part always, while
+	# the card shows; then amber and red as the danger grows into them.
+	var lit := maxf(_fill, medium)
+	fill_rect.call(0.0, minf(lit, medium), COLORS["low"])
+	if lit > medium:
+		fill_rect.call(medium, minf(lit, high), COLORS["medium"])
+	if lit > high:
+		fill_rect.call(high, lit, COLORS["high"])
 	draw_rect(r, Color("181425"), false, 1.0)
 	for mark in [medium, high]:
 		var m: float = mark
