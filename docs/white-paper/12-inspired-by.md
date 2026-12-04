@@ -1,0 +1,45 @@
+# 12 — Inspired by
+
+Started December 4, 2026 at Deovandski's request ([#245](https://github.com/Deovandski/Sinoi-the-fisherman/issues/245)). **Kept up to date:** whenever an idea comes from another game (or a book, a site, anything else), it gets a line here.
+
+A good chunk of Sinoi the Fisherman comes from Deovandski playing all kinds of games for thousands of hours, and from his AuDHD eventually data-crunching that massive pile of experiences into what you see and play. Many ideas have no single source; they come out of that pile. This chapter keeps track of the ones we can name.
+
+The research behind the game is done by both of us: Deovandski brings the games he has played and what he wants from them, and Claude looks them up and digs into the details ([chapter 01](01-research-analysis.md), [04](04-fight-box-modes.md), [11](11-more-modes.md)).
+
+**The rule** ([chapter 02](02-design-direction.md)): we take mechanics and feelings only, never names, characters or assets.
+
+## The foundation
+
+| Source | What we took | Where |
+| --- | --- | --- |
+| **#HusbandOutWorld** (Deovandski's series) and its World Lore | The whole world: Sanbi and its canon fish, the Hash creatures, the balls as money, travel in circles, the Vraki calendar, Forway, the Cruros, the White Roundies | [01](01-research-analysis.md), [09](09-world-map.md), [10](10-main-loop.md) |
+| **Stardew Valley** | The closest to the idea: fishing where the catch is the point and some fish are truly hard; its bait and tackle; its fish behaviours (mixed, dart, smooth, sinker, floater) as path styles; the pixel-art look; holding the catch up over the head | [02](02-design-direction.md), [07](07-fishing-scene.md) |
+| **DREDGE** | The backpack as a cargo grid of shaped fish packed by hand; gear that takes room in it; rods that can't land every fish; the market as a counter with the backpack under it (the fishmonger and the shipwright) | [02](02-design-direction.md), [08](08-backpack.md), [10](10-main-loop.md) |
+| **Dave the Diver** | Night brings harder fish (night dives, here the Hash variants); a fight after the hit | [02](02-design-direction.md), [11](11-more-modes.md) |
+
+## The fight box
+
+| Source | What we took | Where |
+| --- | --- | --- |
+| **osu!** and **Osu! Tatakae! Ouendan / Elite Beat Agents** | Circles, sliders and spinners; approach timing; the feel of following under a finger | [02](02-design-direction.md), [04](04-fight-box-modes.md) |
+| **Project Diva** | Hit grades and a forgiving gauge: the forgiveness settings | [02](02-design-direction.md), [04](04-fight-box-modes.md) |
+| **Taiko no Tatsujin** | Tap Tempo's drum: a note lane, a centre and an edge | [04](04-fight-box-modes.md) |
+| **Phigros**, **Rhythm Heaven**, **WarioWare: Touched!** | Timing windows for taps, holds, drags and flicks; touch microgames with one-word orders | [04](04-fight-box-modes.md) |
+| **Ridiculous Fishing** | Deep Drop (dodging on the way down) and Leaping Catch | [04](04-fight-box-modes.md), [11](11-more-modes.md) |
+| **Flappy Bird**, **Jetpack Joyride** | Leap Run and its hold-to-rise variant | [11](11-more-modes.md) |
+| **Subway Surfers** | River Run, the lane runner | [11](11-more-modes.md) |
+| **Crossy Road**, **Fruit Ninja**, **Stick Hero**, **Knife Hit**, **Angry Birds**, **Cut the Rope**, **Duet**, **Color Switch**, **Helix Jump**, **Rise Up**, **Tomb of the Mask**, **Piano Tiles**, **Tiny Wings** | One mode idea each (Current Crossing, Net Sweep, Cast Length, Spinning Snag, Slingshot Cast, Weed Cut, Twin Lures, Scale Colours, Coral Spiral, Line Guard, Reef Slide, Shadow Taps, Wave Ride) | [11](11-more-modes.md) |
+| **Deovandski's own games**: IceFlasher, PaperPlane, PerfectEgg, GoldPan, DinoAmbush, WhackAMole, StageKaraoke, IsoDarts | Ice Jig, Knot Tying, Harpoon Swing, Sand Sift, Tire It Out, Crab Thieves, Depth Lane | [11](11-more-modes.md) |
+
+## What we chose not to be
+
+Inspiration works both ways: these showed us what to avoid.
+
+| Source | What we learned | Where |
+| --- | --- | --- |
+| **Clash of Critters** | A loop built on collecting and gacha: rejected as a model | [02](02-design-direction.md) |
+| Free-to-play fishing games (**Fishing Clash**, **Let's Fish**, **Tiny Fishing**, idle fishing games) | Ads, pay-to-win and idle play are what players complain about; an offline mode is what they ask for. Hence free, no ads, no purchases, active play only | [01](01-research-analysis.md) |
+
+## Adding to this chapter
+
+When an idea comes from somewhere, add a row in the right table: the source, what we took (the mechanic or the feeling, in a few words) and the chapter that describes it. Keep the idea's row in the ideas log too ([chapter 05](05-ideas-log.md)).

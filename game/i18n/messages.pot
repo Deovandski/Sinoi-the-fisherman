@@ -169,6 +169,7 @@ msgid "No room to turn it here"
 msgstr ""
 
 #: scripts/backpack/backpack_view.gd
+#: scripts/map/market_counter.gd
 msgid "Sinoi keeps his gear"
 msgstr ""
 
@@ -198,6 +199,7 @@ msgid "Lands any fish."
 msgstr ""
 
 #: scripts/backpack/gear.gd
+#: scripts/ui/buff_chips.gd
 #, c-format
 msgid "Fights %d%% easier."
 msgstr ""
@@ -1237,6 +1239,44 @@ msgstr ""
 msgid "+%d%% market prices"
 msgstr ""
 
+#: scripts/map/market_counter.gd
+msgid "Fish go to the fish buyer"
+msgstr ""
+
+#: scripts/map/market_counter.gd
+#: scripts/market_screen.gd
+msgid "This market doesn't buy Hash fish"
+msgstr ""
+
+#: scripts/map/market_counter.gd
+#: scripts/market_screen.gd
+msgid "The crate is full: sell these first"
+msgstr ""
+
+#: scripts/map/market_counter.gd
+msgid "No room in the backpack for it."
+msgstr ""
+
+#: scripts/map/market_counter.gd
+msgid "Not enough money for it yet"
+msgstr ""
+
+#: scripts/map/market_counter.gd
+msgid "No room on the counter"
+msgstr ""
+
+#: scripts/map/market_counter.gd
+msgid "No room to put his old one back"
+msgstr ""
+
+#: scripts/map/market_counter.gd
+msgid "Not sold here"
+msgstr ""
+
+#: scripts/map/market_counter.gd
+msgid "Take things out of the new room first"
+msgstr ""
+
 #: scripts/map/seasons.gd
 #: scripts/map/weather.gd
 #, c-format
@@ -1331,8 +1371,11 @@ msgid "%s market"
 msgstr ""
 
 #: scripts/market_screen.gd
-#, c-format
-msgid "%s. Prices change every day, and every market pays its own. Tap a fish to keep it."
+msgid "Your backpack"
+msgstr ""
+
+#: scripts/market_screen.gd
+msgid "All fish"
 msgstr ""
 
 #: scripts/market_screen.gd
@@ -1341,15 +1384,23 @@ msgid "Sell: %s"
 msgstr ""
 
 #: scripts/market_screen.gd
-msgid "trophy"
+msgid "Fish"
 msgstr ""
 
 #: scripts/market_screen.gd
-msgid "not wanted"
+msgid "Rods"
 msgstr ""
 
 #: scripts/market_screen.gd
-msgid "Nothing to sell: the backpack is empty."
+msgid "Reels"
+msgstr ""
+
+#: scripts/market_screen.gd
+msgid "Tackle"
+msgstr ""
+
+#: scripts/market_screen.gd
+msgid "Backpacks"
 msgstr ""
 
 #: scripts/market_screen.gd
@@ -1359,49 +1410,53 @@ msgstr ""
 
 #: scripts/market_screen.gd
 #, c-format
-msgid "Sell 1 %s (%d left): %s"
-msgstr ""
-
-#: scripts/market_screen.gd
-msgid "Backpacks"
+msgid "Left behind: %s"
 msgstr ""
 
 #: scripts/market_screen.gd
 #, c-format
-msgid "Yours: %s, %d x %d. %s"
+msgid "Yours: %s"
+msgstr ""
+
+#: scripts/market_screen.gd
+msgid "not wanted"
 msgstr ""
 
 #: scripts/market_screen.gd
 #, c-format
-msgid "%s, %d x %d. %s"
+msgid "%s: a trophy here, %s against the usual price today."
+msgstr ""
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "%s: %s against this market's usual price today."
+msgstr ""
+
+#: scripts/market_screen.gd
+msgid "Yours"
+msgstr ""
+
+#: scripts/market_screen.gd
+msgid "The biggest backpack there is."
+msgstr ""
+
+#: scripts/market_screen.gd
+msgid "Nothing on the counter"
+msgstr ""
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Deal: you get %s"
+msgstr ""
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Deal: you pay %s"
 msgstr ""
 
 #: scripts/market_screen.gd
 #, c-format
 msgid "Buy: %s"
-msgstr ""
-
-#: scripts/market_screen.gd
-#, c-format
-msgid "Sinoi now carries the %s."
-msgstr ""
-
-#: scripts/market_screen.gd
-msgid "Rods, reels and tackle"
-msgstr ""
-
-#: scripts/market_screen.gd
-#, c-format
-msgid "Yours: %s. %s"
-msgstr ""
-
-#: scripts/market_screen.gd
-msgid "No room in the backpack for it."
-msgstr ""
-
-#: scripts/market_screen.gd
-#, c-format
-msgid "Sold for %s."
 msgstr ""
 
 #: scripts/market_screen.gd
@@ -1414,6 +1469,16 @@ msgstr[1] ""
 #: scripts/market_screen.gd
 #, c-format
 msgid "Sold for %s; Forway took %s."
+msgstr ""
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sold for %s."
+msgstr ""
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sinoi now carries the %s."
 msgstr ""
 
 #: scripts/play_map.gd

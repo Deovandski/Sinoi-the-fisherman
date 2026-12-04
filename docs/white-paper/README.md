@@ -4,7 +4,7 @@ This folder is the foundation the game is built on. Deovandski Skibinski Junior 
 
 | Chapter | Status |
 | --- | --- |
-| [01 — Research analysis](01-research-analysis.md): market, lore, Claude's capabilities, tech stack, tools, publishing | Research, Nov 7, 2026 |
+| [01 — Research analysis](01-research-analysis.md): market, lore, Claude's capabilities, tech stack, tools, publishing | Research by Deovandski and Claude, Nov 7, 2026 |
 | [02 — Design direction](02-design-direction.md): active play, the fight box, bait and tackle | Decisions, Nov 8, 2026 |
 | [03 — Plan and roles](03-plan-and-roles.md): timeline, who does what, art pipeline, playtesting | Plan, Nov 8, 2026 |
 | [04 — Fight-box modes](04-fight-box-modes.md): research on similar games, nine prototype modes, predicted ranking, how to playtest | Prototypes, Nov 21, 2026 |
@@ -15,6 +15,7 @@ This folder is the foundation the game is built on. Deovandski Skibinski Junior 
 | [09 — The world map and travel](09-world-map.md): the map screen, routes and prices from the Vraki route table, where each place sits, what's open | Prototype, Dec 2, 2026 |
 | [10 — The main loop](10-main-loop.md): Play, trips with 10 energy, day or night, markets by place and day, sleep; later gear, places' items, gifts and bonds | Decisions and plan, Dec 2, 2026 |
 | [11 — More fight-box modes](11-more-modes.md): research on 18 mobile games and Deovandski's own mini-games, 24 proposed modes (a Flappy Bird style run and a lane runner first), the order to prototype | Proposal, Dec 3, 2026 |
+| [12 — Inspired by](12-inspired-by.md): every game and work the ideas come from, and what we took from each | Kept up to date |
 
 Related: [illustrator brief](../art/illustrator-brief.md), [building](../BUILDING.md), [save format](../SAVE_FORMAT.md).
 

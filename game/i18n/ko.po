@@ -169,6 +169,7 @@ msgid "No room to turn it here"
 msgstr "여기서는 돌릴 자리가 없어요"
 
 #: scripts/backpack/backpack_view.gd
+#: scripts/map/market_counter.gd
 msgid "Sinoi keeps his gear"
 msgstr "시노이는 장비를 버리지 않아요"
 
@@ -198,6 +199,7 @@ msgid "Lands any fish."
 msgstr "어떤 물고기든 낚아요."
 
 #: scripts/backpack/gear.gd
+#: scripts/ui/buff_chips.gd
 #, c-format
 msgid "Fights %d%% easier."
 msgstr "파이트가 %d%% 쉬워요."
@@ -1233,6 +1235,44 @@ msgstr "물고기 감각 +%d"
 msgid "+%d%% market prices"
 msgstr "시장 가격 +%d%%"
 
+#: scripts/map/market_counter.gd
+msgid "Fish go to the fish buyer"
+msgstr "물고기는 생선 장수에게"
+
+#: scripts/map/market_counter.gd
+#: scripts/market_screen.gd
+msgid "This market doesn't buy Hash fish"
+msgstr "이 시장은 해시 물고기를 사지 않아요"
+
+#: scripts/map/market_counter.gd
+#: scripts/market_screen.gd
+msgid "The crate is full: sell these first"
+msgstr "상자가 꽉 찼어요: 이것부터 파세요"
+
+#: scripts/map/market_counter.gd
+msgid "No room in the backpack for it."
+msgstr "배낭에 넣을 자리가 없어요."
+
+#: scripts/map/market_counter.gd
+msgid "Not enough money for it yet"
+msgstr "아직 돈이 모자라요"
+
+#: scripts/map/market_counter.gd
+msgid "No room on the counter"
+msgstr "카운터에 자리가 없어요"
+
+#: scripts/map/market_counter.gd
+msgid "No room to put his old one back"
+msgstr "옛것을 다시 넣을 자리가 없어요"
+
+#: scripts/map/market_counter.gd
+msgid "Not sold here"
+msgstr "여기서는 안 팔아요"
+
+#: scripts/map/market_counter.gd
+msgid "Take things out of the new room first"
+msgstr "새 공간에서 물건부터 빼세요"
+
 #: scripts/map/seasons.gd
 #: scripts/map/weather.gd
 #, c-format
@@ -1327,9 +1367,12 @@ msgid "%s market"
 msgstr "%s 시장"
 
 #: scripts/market_screen.gd
-#, c-format
-msgid "%s. Prices change every day, and every market pays its own. Tap a fish to keep it."
-msgstr "%s. 가격은 매일 바뀌고, 시장마다 따로 매겨요. 물고기를 탭하면 남겨 둬요."
+msgid "Your backpack"
+msgstr "내 배낭"
+
+#: scripts/market_screen.gd
+msgid "All fish"
+msgstr "물고기 전부"
 
 #: scripts/market_screen.gd
 #, c-format
@@ -1337,16 +1380,24 @@ msgid "Sell: %s"
 msgstr "판매: %s"
 
 #: scripts/market_screen.gd
-msgid "trophy"
-msgstr "트로피"
+msgid "Fish"
+msgstr "물고기"
 
 #: scripts/market_screen.gd
-msgid "not wanted"
-msgstr "안 사요"
+msgid "Rods"
+msgstr "낚싯대"
 
 #: scripts/market_screen.gd
-msgid "Nothing to sell: the backpack is empty."
-msgstr "팔 게 없어요: 배낭이 비었어요."
+msgid "Reels"
+msgstr "릴"
+
+#: scripts/market_screen.gd
+msgid "Tackle"
+msgstr "채비"
+
+#: scripts/market_screen.gd
+msgid "Backpacks"
+msgstr "배낭"
 
 #: scripts/market_screen.gd
 #: scripts/sinoi_screen.gd
@@ -1355,50 +1406,54 @@ msgstr "장신구"
 
 #: scripts/market_screen.gd
 #, c-format
-msgid "Sell 1 %s (%d left): %s"
-msgstr "%s 1개 판매 (%d개 남음): %s"
-
-#: scripts/market_screen.gd
-msgid "Backpacks"
-msgstr "배낭"
+msgid "Left behind: %s"
+msgstr "두고 감: %s"
 
 #: scripts/market_screen.gd
 #, c-format
-msgid "Yours: %s, %d x %d. %s"
-msgstr "지금 배낭: %s, %d × %d. %s"
+msgid "Yours: %s"
+msgstr "내 것: %s"
+
+#: scripts/market_screen.gd
+msgid "not wanted"
+msgstr "안 사요"
 
 #: scripts/market_screen.gd
 #, c-format
-msgid "%s, %d x %d. %s"
-msgstr "%s, %d × %d. %s"
+msgid "%s: a trophy here, %s against the usual price today."
+msgstr "%s: 여기선 트로피, 오늘은 평소 가격보다 %s."
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "%s: %s against this market's usual price today."
+msgstr "%s: 오늘은 이 시장의 평소 가격보다 %s."
+
+#: scripts/market_screen.gd
+msgid "Yours"
+msgstr "내 것"
+
+#: scripts/market_screen.gd
+msgid "The biggest backpack there is."
+msgstr "더 큰 배낭은 없어요."
+
+#: scripts/market_screen.gd
+msgid "Nothing on the counter"
+msgstr "카운터가 비어 있어요"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Deal: you get %s"
+msgstr "거래: %s 받기"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Deal: you pay %s"
+msgstr "거래: %s 내기"
 
 #: scripts/market_screen.gd
 #, c-format
 msgid "Buy: %s"
 msgstr "구매: %s"
-
-#: scripts/market_screen.gd
-#, c-format
-msgid "Sinoi now carries the %s."
-msgstr "시노이가 이제 %s을(를) 메고 있어요."
-
-#: scripts/market_screen.gd
-msgid "Rods, reels and tackle"
-msgstr "낚싯대, 릴, 채비"
-
-#: scripts/market_screen.gd
-#, c-format
-msgid "Yours: %s. %s"
-msgstr "내 것: %s. %s"
-
-#: scripts/market_screen.gd
-msgid "No room in the backpack for it."
-msgstr "배낭에 넣을 자리가 없어요."
-
-#: scripts/market_screen.gd
-#, c-format
-msgid "Sold for %s."
-msgstr "%s에 팔았어요."
 
 #: scripts/market_screen.gd
 #, c-format
@@ -1410,6 +1465,16 @@ msgstr[0] "물고기 %d마리 판매: %s"
 #, c-format
 msgid "Sold for %s; Forway took %s."
 msgstr "%s에 팔았어요. 포웨이가 %s 가져갔어요."
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sold for %s."
+msgstr "%s에 팔았어요."
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sinoi now carries the %s."
+msgstr "시노이가 이제 %s을(를) 메고 있어요."
 
 #: scripts/play_map.gd
 #, c-format

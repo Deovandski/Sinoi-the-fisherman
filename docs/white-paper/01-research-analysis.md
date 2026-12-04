@@ -1,6 +1,6 @@
 # 01 — Research analysis
 
-Research by Claude for Deovandski, November 7, 2026. Later decisions (chapter 02) supersede parts of this chapter; those spots are marked.
+Research by Deovandski and Claude, November 7, 2026. Later decisions (chapter 02) supersede parts of this chapter; those spots are marked.
 
 ## Executive summary
 

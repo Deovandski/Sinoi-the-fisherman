@@ -169,6 +169,7 @@ msgid "No room to turn it here"
 msgstr "Tidak ada ruang untuk memutarnya di sini"
 
 #: scripts/backpack/backpack_view.gd
+#: scripts/map/market_counter.gd
 msgid "Sinoi keeps his gear"
 msgstr "Sinoi menyimpan perlengkapannya"
 
@@ -198,6 +199,7 @@ msgid "Lands any fish."
 msgstr "Mendaratkan ikan apa saja."
 
 #: scripts/backpack/gear.gd
+#: scripts/ui/buff_chips.gd
 #, c-format
 msgid "Fights %d%% easier."
 msgstr "Pertarungan %d%% lebih mudah."
@@ -1233,6 +1235,44 @@ msgstr "+%d insting ikan"
 msgid "+%d%% market prices"
 msgstr "+%d%% harga pasar"
 
+#: scripts/map/market_counter.gd
+msgid "Fish go to the fish buyer"
+msgstr "Ikan pergi ke penjual ikan"
+
+#: scripts/map/market_counter.gd
+#: scripts/market_screen.gd
+msgid "This market doesn't buy Hash fish"
+msgstr "Pasar ini tidak membeli ikan Hash"
+
+#: scripts/map/market_counter.gd
+#: scripts/market_screen.gd
+msgid "The crate is full: sell these first"
+msgstr "Peti sudah penuh: jual ini dulu"
+
+#: scripts/map/market_counter.gd
+msgid "No room in the backpack for it."
+msgstr "Tidak ada tempat di ransel untuk itu."
+
+#: scripts/map/market_counter.gd
+msgid "Not enough money for it yet"
+msgstr "Uangnya belum cukup"
+
+#: scripts/map/market_counter.gd
+msgid "No room on the counter"
+msgstr "Tidak ada tempat di meja"
+
+#: scripts/map/market_counter.gd
+msgid "No room to put his old one back"
+msgstr "Tidak ada tempat untuk mengembalikan yang lama"
+
+#: scripts/map/market_counter.gd
+msgid "Not sold here"
+msgstr "Tidak dijual di sini"
+
+#: scripts/map/market_counter.gd
+msgid "Take things out of the new room first"
+msgstr "Keluarkan barang dari ruang baru dulu"
+
 #: scripts/map/seasons.gd
 #: scripts/map/weather.gd
 #, c-format
@@ -1327,9 +1367,12 @@ msgid "%s market"
 msgstr "Pasar %s"
 
 #: scripts/market_screen.gd
-#, c-format
-msgid "%s. Prices change every day, and every market pays its own. Tap a fish to keep it."
-msgstr "%s. Harga berubah setiap hari, dan tiap pasar punya harga sendiri. Ketuk ikan untuk menyimpannya."
+msgid "Your backpack"
+msgstr "Ranselmu"
+
+#: scripts/market_screen.gd
+msgid "All fish"
+msgstr "Semua ikan"
 
 #: scripts/market_screen.gd
 #, c-format
@@ -1337,16 +1380,24 @@ msgid "Sell: %s"
 msgstr "Jual: %s"
 
 #: scripts/market_screen.gd
-msgid "trophy"
-msgstr "trofi"
+msgid "Fish"
+msgstr "Ikan"
 
 #: scripts/market_screen.gd
-msgid "not wanted"
-msgstr "tidak dicari"
+msgid "Rods"
+msgstr "Joran"
 
 #: scripts/market_screen.gd
-msgid "Nothing to sell: the backpack is empty."
-msgstr "Tidak ada yang bisa dijual: ransel kosong."
+msgid "Reels"
+msgstr "Gulungan"
+
+#: scripts/market_screen.gd
+msgid "Tackle"
+msgstr "Perlengkapan"
+
+#: scripts/market_screen.gd
+msgid "Backpacks"
+msgstr "Ransel"
 
 #: scripts/market_screen.gd
 #: scripts/sinoi_screen.gd
@@ -1355,50 +1406,54 @@ msgstr "Pernak-pernik"
 
 #: scripts/market_screen.gd
 #, c-format
-msgid "Sell 1 %s (%d left): %s"
-msgstr "Jual 1 %s (sisa %d): %s"
-
-#: scripts/market_screen.gd
-msgid "Backpacks"
-msgstr "Ransel"
+msgid "Left behind: %s"
+msgstr "Ditinggal: %s"
 
 #: scripts/market_screen.gd
 #, c-format
-msgid "Yours: %s, %d x %d. %s"
-msgstr "Milikmu: %s, %d × %d. %s"
+msgid "Yours: %s"
+msgstr "Milikmu: %s"
+
+#: scripts/market_screen.gd
+msgid "not wanted"
+msgstr "tidak dicari"
 
 #: scripts/market_screen.gd
 #, c-format
-msgid "%s, %d x %d. %s"
-msgstr "%s, %d × %d. %s"
+msgid "%s: a trophy here, %s against the usual price today."
+msgstr "%s: trofi di sini, %s dibanding harga biasa hari ini."
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "%s: %s against this market's usual price today."
+msgstr "%s: %s dibanding harga biasa pasar ini hari ini."
+
+#: scripts/market_screen.gd
+msgid "Yours"
+msgstr "Milikmu"
+
+#: scripts/market_screen.gd
+msgid "The biggest backpack there is."
+msgstr "Ransel terbesar yang ada."
+
+#: scripts/market_screen.gd
+msgid "Nothing on the counter"
+msgstr "Tidak ada apa-apa di meja"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Deal: you get %s"
+msgstr "Transaksi: kamu dapat %s"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Deal: you pay %s"
+msgstr "Transaksi: kamu bayar %s"
 
 #: scripts/market_screen.gd
 #, c-format
 msgid "Buy: %s"
 msgstr "Beli: %s"
-
-#: scripts/market_screen.gd
-#, c-format
-msgid "Sinoi now carries the %s."
-msgstr "Sinoi sekarang memakai %s."
-
-#: scripts/market_screen.gd
-msgid "Rods, reels and tackle"
-msgstr "Joran, reel, dan perlengkapan"
-
-#: scripts/market_screen.gd
-#, c-format
-msgid "Yours: %s. %s"
-msgstr "Milikmu: %s. %s"
-
-#: scripts/market_screen.gd
-msgid "No room in the backpack for it."
-msgstr "Tidak ada tempat di ransel untuk itu."
-
-#: scripts/market_screen.gd
-#, c-format
-msgid "Sold for %s."
-msgstr "Terjual seharga %s."
 
 #: scripts/market_screen.gd
 #, c-format
@@ -1410,6 +1465,16 @@ msgstr[0] "Jual %d ikan: %s"
 #, c-format
 msgid "Sold for %s; Forway took %s."
 msgstr "Terjual seharga %s; Forway mengambil %s."
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sold for %s."
+msgstr "Terjual seharga %s."
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sinoi now carries the %s."
+msgstr "Sinoi sekarang memakai %s."
 
 #: scripts/play_map.gd
 #, c-format

@@ -174,6 +174,7 @@ msgid "No room to turn it here"
 msgstr "لا مكان لتدويرها هنا"
 
 #: scripts/backpack/backpack_view.gd
+#: scripts/map/market_counter.gd
 msgid "Sinoi keeps his gear"
 msgstr "سينوي يحتفظ بعدّته"
 
@@ -203,6 +204,7 @@ msgid "Lands any fish."
 msgstr "تصطاد أي سمكة."
 
 #: scripts/backpack/gear.gd
+#: scripts/ui/buff_chips.gd
 #, c-format
 msgid "Fights %d%% easier."
 msgstr "القتال أسهل بنسبة %d%%."
@@ -1258,6 +1260,44 @@ msgstr "‎+%d لحاسة الصيد"
 msgid "+%d%% market prices"
 msgstr "‎+%d%% لأسعار السوق"
 
+#: scripts/map/market_counter.gd
+msgid "Fish go to the fish buyer"
+msgstr "السمك يذهب إلى تاجر السمك"
+
+#: scripts/map/market_counter.gd
+#: scripts/market_screen.gd
+msgid "This market doesn't buy Hash fish"
+msgstr "هذا السوق لا يشتري أسماك الهاش"
+
+#: scripts/map/market_counter.gd
+#: scripts/market_screen.gd
+msgid "The crate is full: sell these first"
+msgstr "الصندوق ممتلئ: بِع هذه أولاً"
+
+#: scripts/map/market_counter.gd
+msgid "No room in the backpack for it."
+msgstr "لا مكان لها في حقيبة الظهر."
+
+#: scripts/map/market_counter.gd
+msgid "Not enough money for it yet"
+msgstr "المال لا يكفي بعد"
+
+#: scripts/map/market_counter.gd
+msgid "No room on the counter"
+msgstr "لا مكان على المنضدة"
+
+#: scripts/map/market_counter.gd
+msgid "No room to put his old one back"
+msgstr "لا مكان لإعادة القديم"
+
+#: scripts/map/market_counter.gd
+msgid "Not sold here"
+msgstr "لا يُباع هنا"
+
+#: scripts/map/market_counter.gd
+msgid "Take things out of the new room first"
+msgstr "أخرج الأشياء من المساحة الجديدة أولاً"
+
 #: scripts/map/seasons.gd
 #: scripts/map/weather.gd
 #, c-format
@@ -1352,9 +1392,12 @@ msgid "%s market"
 msgstr "سوق %s"
 
 #: scripts/market_screen.gd
-#, c-format
-msgid "%s. Prices change every day, and every market pays its own. Tap a fish to keep it."
-msgstr "%s. الأسعار تتغير كل يوم، ولكل سوق أسعاره. المس سمكة لتحتفظ بها."
+msgid "Your backpack"
+msgstr "حقيبة ظهرك"
+
+#: scripts/market_screen.gd
+msgid "All fish"
+msgstr "كل السمك"
 
 #: scripts/market_screen.gd
 #, c-format
@@ -1362,16 +1405,24 @@ msgid "Sell: %s"
 msgstr "بِع: %s"
 
 #: scripts/market_screen.gd
-msgid "trophy"
-msgstr "غنيمة"
+msgid "Fish"
+msgstr "السمك"
 
 #: scripts/market_screen.gd
-msgid "not wanted"
-msgstr "غير مرغوبة"
+msgid "Rods"
+msgstr "الصنانير"
 
 #: scripts/market_screen.gd
-msgid "Nothing to sell: the backpack is empty."
-msgstr "لا شيء للبيع: الحقيبة فارغة."
+msgid "Reels"
+msgstr "البكرات"
+
+#: scripts/market_screen.gd
+msgid "Tackle"
+msgstr "العُدّة"
+
+#: scripts/market_screen.gd
+msgid "Backpacks"
+msgstr "الحقائب"
 
 #: scripts/market_screen.gd
 #: scripts/sinoi_screen.gd
@@ -1380,50 +1431,54 @@ msgstr "تُحَف صغيرة"
 
 #: scripts/market_screen.gd
 #, c-format
-msgid "Sell 1 %s (%d left): %s"
-msgstr "بِع 1 %s (بقي %d): %s"
-
-#: scripts/market_screen.gd
-msgid "Backpacks"
-msgstr "الحقائب"
+msgid "Left behind: %s"
+msgstr "تُرك هنا: %s"
 
 #: scripts/market_screen.gd
 #, c-format
-msgid "Yours: %s, %d x %d. %s"
-msgstr "حقيبتك: %s، %d × %d. %s"
+msgid "Yours: %s"
+msgstr "لك: %s"
+
+#: scripts/market_screen.gd
+msgid "not wanted"
+msgstr "غير مرغوبة"
 
 #: scripts/market_screen.gd
 #, c-format
-msgid "%s, %d x %d. %s"
-msgstr "%s، %d × %d. %s"
+msgid "%s: a trophy here, %s against the usual price today."
+msgstr "%s: جائزة هنا، %s مقارنة بالسعر المعتاد اليوم."
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "%s: %s against this market's usual price today."
+msgstr "%s: %s مقارنة بسعر هذا السوق المعتاد اليوم."
+
+#: scripts/market_screen.gd
+msgid "Yours"
+msgstr "لك"
+
+#: scripts/market_screen.gd
+msgid "The biggest backpack there is."
+msgstr "هذه أكبر حقيبة ظهر."
+
+#: scripts/market_screen.gd
+msgid "Nothing on the counter"
+msgstr "لا شيء على المنضدة"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Deal: you get %s"
+msgstr "صفقة: تحصل على %s"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Deal: you pay %s"
+msgstr "صفقة: تدفع %s"
 
 #: scripts/market_screen.gd
 #, c-format
 msgid "Buy: %s"
 msgstr "اشترِ: %s"
-
-#: scripts/market_screen.gd
-#, c-format
-msgid "Sinoi now carries the %s."
-msgstr "يحمل سينوي الآن %s."
-
-#: scripts/market_screen.gd
-msgid "Rods, reels and tackle"
-msgstr "صنارات وبكرات وعُدّة"
-
-#: scripts/market_screen.gd
-#, c-format
-msgid "Yours: %s. %s"
-msgstr "عدّتك: %s. %s"
-
-#: scripts/market_screen.gd
-msgid "No room in the backpack for it."
-msgstr "لا مكان لها في حقيبة الظهر."
-
-#: scripts/market_screen.gd
-#, c-format
-msgid "Sold for %s."
-msgstr "بِيعت بـ %s."
 
 #: scripts/market_screen.gd
 #, c-format
@@ -1440,6 +1495,16 @@ msgstr[5] "بِع %d سمكة: %s"
 #, c-format
 msgid "Sold for %s; Forway took %s."
 msgstr "بِيعت بـ %s؛ أخذت فورواي %s."
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sold for %s."
+msgstr "بِيعت بـ %s."
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sinoi now carries the %s."
+msgstr "يحمل سينوي الآن %s."
 
 #: scripts/play_map.gd
 #, c-format

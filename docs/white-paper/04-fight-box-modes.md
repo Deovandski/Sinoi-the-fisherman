@@ -38,6 +38,8 @@ Results are kept in the save file per mode and difficulty level (`playtest.fight
 
 ## Research: what similar games do
 
+Research by Deovandski and Claude: Deovandski named the games he plays (osu!, Project Diva, Taiko no Tatsujin, Stardew Valley) and Claude looked into them and the rest.
+
 Mechanics only, never names or assets (as decided in chapter 02).
 
 | Game | What it does | What we take |
