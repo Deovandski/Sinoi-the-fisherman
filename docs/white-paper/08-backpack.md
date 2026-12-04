@@ -40,6 +40,7 @@ How Dredge (Black Salt Games, 2023) does it, the parts that matter here:
 - **Packing by touch:**
   - **Drag** a piece from the hand or the grid. It **floats 20 px above the finger**, the same idea as the fight box's offset touch, so the finger never hides where it's going. The cells it would land on light **green** where it fits and **red** where it doesn't.
   - **Let go** to drop it. A bad drop puts it back where it was; dropping on the hand puts it back in the hand.
+  - **Drops guess what the player meant** ([#190](https://github.com/Deovandski/Sinoi-the-fisherman/issues/190); Deo: quick drags to the corners weren't landing, so the system should "guess" more from the hovering). A piece let go a little past an edge or corner, or partly over another fish, snaps to the nearest spot it fits, up to 1.25 cells away, and the green cells show that spot while dragging. A quick flick that ends somewhere it can't go lands where it last showed green, if that was in the last quarter second. Whether it goes back to the hand is judged by where the piece is, not the finger (the finger is 20 px under the piece, so on the bottom row it used to be over the hand already). Dragged well off the grid and held there, it still goes back. `SNAP` and `HOVER_MS` in `backpack_view.gd`.
   - **Tap** a piece to select it; then **Turn** (clockwise; in the grid only if it still fits there) or **Throw back**. With nothing selected, the buttons act on the piece in the hand.
   - **While dragging, a tap with a second finger turns the piece.** Two fingers of one hand, as the fight box allows.
 - **Throw back** removes the fish: no pearls (**decided**).
@@ -69,7 +70,7 @@ Each fish needs **backpack art the size of its shape**, 16 px per cell (a Magatu
 - `scripts/backpack/backpack.gd` (`Backpack`): the grid model. Shapes, turning, fitting, the hand, saving. No drawing.
 - `scripts/backpack/backpack_view.gd` (`BackpackView`): draws it and handles touch; reusable in the game's catch flow.
 - `scripts/backpack_test.gd`, `scenes/backpack_test.tscn`: the test screen; `data/backpack.json`: its sizes and fish.
-- `tests/test_backpack.gd`: shapes (every fish's fits 9 x 9 and is one piece), turning, fitting and overlaps, 16 carp packing a 9 x 9, saving and shrinking, and dragging, bad drops, tapping, turning and the second-finger turn in the view.
+- `tests/test_backpack.gd`: shapes (every fish's fits 9 x 9 and is one piece), turning, fitting and overlaps, 16 carp packing a 9 x 9, saving and shrinking, and dragging, bad drops, the drop guess at edges, corners and quick flicks, tapping, turning and the second-finger turn in the view.
 
 ## Open questions
 
