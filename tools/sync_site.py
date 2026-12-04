@@ -317,16 +317,26 @@ def sync(text: str, page: str, names: list) -> tuple[str, list[str]]:
     root = PAGES[page]
     home = "" if page == "index.html" else root
     for name in names:
-        pattern = re.compile(r"^([ \t]*)(<!-- one-source:%s .*?-->\n)(.*?)(\n[ \t]*<!-- /one-source:%s -->)" % (re.escape(name), re.escape(name)), re.S | re.M)
-        match = pattern.search(text)
-        if not match:
+        # The content never runs past another marker of the same name, so empty
+        # markers and a piece used twice on a page (issue #230) stay apart.
+        pattern = re.compile(r"^([ \t]*)(<!-- one-source:%s .*?-->\n)((?:(?!<!-- /?one-source:%s ).)*?)(\n?[ \t]*<!-- /one-source:%s -->)"
+                             % (re.escape(name), re.escape(name), re.escape(name)), re.S | re.M)
+        matches = list(pattern.finditer(text))
+        if not matches:
             continue
         built = (i18n().alternates(page) if name == "languages" else
                  PIECES[name](page) if name == "header" else PIECES[name]())
-        wanted = indent(built.replace("{root}", root).replace("{home}", home), match.group(1))
-        if match.group(3) != wanted:
-            text = text[:match.start(3)] + wanted + text[match.end(3):]
-            changed.append(f"{page}: {name}")
+        # A piece can sit in several places on a page (the Install app block:
+        # the hero and the install section, issue #230); the last goes first
+        # so the earlier positions stay right.
+        for match in reversed(matches):
+            wanted = indent(built.replace("{root}", root).replace("{home}", home), match.group(1))
+            if not match.group(4).startswith("\n"):
+                wanted += "\n"   # the markers were empty and side by side
+            if match.group(3) != wanted:
+                text = text[:match.start(3)] + wanted + text[match.end(3):]
+                if f"{page}: {name}" not in changed:
+                    changed.append(f"{page}: {name}")
     return text, changed
 
 

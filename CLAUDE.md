@@ -142,7 +142,8 @@ python3 tools/world_map.py                                              # after 
 python3 tools/ball_icons.py                                             # after the series' ball art changes: the money icons (game/assets/placeholder/ui/)
 python3 tools/sound_gen.py                                              # after changing the placeholder sounds: game/assets/placeholder/sfx/ and music/ (needs ffmpeg)
 python3 tools/mock_art.py                                               # after changing the mock art: redraws game/assets/placeholder/ and docs/art/mock/
-python3 tools/site_screens.py                                           # after the screens change: the website's screenshots (site/img/screens/, with the PRE-PRODUCTION banner; needs xvfb-run)
+python3 tools/site_screens.py                                           # after the screens change: the website's screenshots (site/img/screens/<MAJOR.MINOR>/, with the PRE-PRODUCTION banner; needs xvfb-run). On a new MAJOR.MINOR, add its gallery to site/index.html (#screens) and move the old one under History (#screens-history)
+python3 tools/site_music.py                                             # the home page's night music (site/audio/, from game/assets/music/; needs ffmpeg); --check (CI)
 mkdir -p site/play && godot --headless --path game --export-release "Web" ../site/play/index.html && python3 tools/web_postexport.py site/play
 python3 tools/build_llms_full.py site                                   # after the export
 python3 tools/build_stats.py site                                       # after the export: stats.json for the debug page

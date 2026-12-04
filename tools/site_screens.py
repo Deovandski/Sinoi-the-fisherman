@@ -4,13 +4,17 @@
 Runs game/tests/site_screens.tscn under a virtual display (xvfb-run), then
 puts a PRE-PRODUCTION banner across the top of each screenshot (Deovandski,
 2026-12-03: "On those screenshots on the website do tag 'PRE-PRODUCTION'
-banner up top") and writes them to site/img/screens/. The banner is part of
-the picture, so it stays when the picture is opened full size or shared.
+banner up top") and writes them to site/img/screens/<MAJOR.MINOR>/ (0.3/,
+from config/version in game/project.godot). The banner is part of the
+picture, so it stays when the picture is opened full size or shared.
 
     python3 tools/site_screens.py          # needs godot, xvfb-run and Pillow
 
 Run it again whenever the screens change; the page (site/index.html,
-#screens) lists the files by name.
+#screens) lists the files by name. Each version keeps its own folder
+(Deovandski, 2026-12-04, issue #230): the newest version's pictures are the
+page's screenshots, and the older folders are its history, one <details> per
+version (site/index.html, #screens-history).
 """
 import os
 import subprocess
@@ -20,7 +24,10 @@ import tempfile
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "site", "img", "screens")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import version  # noqa: E402
+
+OUT = os.path.join(ROOT, "site", "img", "screens", version.base())
 NAMES = ["home", "map", "fight", "calendar", "embassy", "journal"]
 BANNER = "PRE-PRODUCTION"
 BANNER_H = 34

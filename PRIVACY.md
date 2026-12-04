@@ -17,6 +17,8 @@ The site is hosted on GitHub Pages, so [GitHub](https://docs.github.com/site-pol
 
 **Languages.** The site opens in your browser's language when a translation is ready. If you pick a language in Settings, your browser remembers that choice on your device (local storage). It's never sent anywhere; clearing this site's data forgets it.
 
+**Music.** The home page plays a track from the game's soundtrack, quietly. If you turn it off, your browser remembers that on your device (local storage). It's never sent anywhere; clearing this site's data forgets it.
+
 **Stats for nerds.** The debug page (Settings › DEBUG, `debug/`) shows what your browser tells the page about itself: browser and device, screen, storage use, connection, page timings. It reads this only to show it to you on that page. Nothing is saved and nothing is sent anywhere; the page only asks this website for its build file (`stats.json`) and times three small requests to it.
 
 ## Google Play

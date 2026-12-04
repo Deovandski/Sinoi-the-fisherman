@@ -19,6 +19,10 @@
   "en": "Open <a href=\"~/play/\">the game</a>, tap <em>Share</em> → <em>Add to Home Screen</em>.",
   "t": "افتح <a href=\"~/play/\">اللعبة</a>، ثم اضغط <em>مشاركة</em> ← <em>إضافة إلى الشاشة الرئيسية</em>."
  },
+ "10422f4118cc": {
+  "en": "The home screen: the version at the top, then the A Husband Out of This World logo and the game's name over a sunset where Sinoi sleeps in his boat, with Play and Debug under the name, the purse and catches below them, and a trophy for the achievements",
+  "t": "الشاشة الرئيسية: الإصدار في الأعلى، ثم شعار A Husband Out of This World واسم اللعبة فوق غروب ينام فيه سينوي في قاربه، والعب والتصحيح تحت الاسم، والمال والصيد تحتهما، وكأس للإنجازات"
+ },
  "18ad18373374": {
   "en": "Updates arrive on their own: the next time you open the game online, it's the newest version. Your save stays on your device and carries over.",
   "t": "تصل التحديثات من تلقاء نفسها: في المرة التالية التي تفتح فيها اللعبة متصلًا بالإنترنت، ستكون أحدث نسخة. يبقى ملف حفظك على جهازك وينتقل معك."
@@ -50,6 +54,10 @@
  "432a8cb71a48": {
   "en": "<strong>Made for touch screens.</strong> The game is designed first for phones and tablets, and later sections need up to two fingers at once. A mouse works for trying the prototype, but it can't do multi-finger moves.",
   "t": "<strong>مصنوعة للشاشات اللمسية.</strong> صُمِّمت اللعبة أولًا للهواتف والأجهزة اللوحية، وتحتاج المراحل اللاحقة إلى إصبعين معًا في آنٍ واحد. يمكن تجربة النموذج الأولي بالفأرة، لكنها لا تستطيع تنفيذ حركات الأصابع المتعددة."
+ },
+ "43b19811192e": {
+  "en": "Music off",
+  "t": "الموسيقى: إيقاف"
  },
  "44809a8a91fa": {
   "en": "Install it as an app",
@@ -111,6 +119,10 @@
   "en": "A short-session fishing game you give your full attention for a few minutes, then put down. No idling, no timers, no gacha: every catch is earned by playing.",
   "t": "لعبة صيد لجلسات قصيرة: تمنحها انتباهك الكامل لبضع دقائق ثم تتركها. لا لعب في الخمول، ولا مؤقّتات، ولا غاتشا: كل صيدة تُكسَب باللعب."
  },
+ "6ade8a810292": {
+  "en": "The game is in <strong>active pre-production</strong>: a playable build (0.3) with placeholder art, changing almost every day. It already has a webcomic intro, the world map, fishing trips with energy, a backpack to pack your catch, markets whose prices change by place and day, loans, inns, achievements, the Vraki calendar with seasons and weather, plus the test screens behind Debug. The real game, with art by the project's illustrator, starts in Q1 2027.",
+  "t": "اللعبة في <strong>مرحلة ما قبل الإنتاج</strong>: نسخة قابلة للعب (0.3) برسوم مؤقتة، تتغير كل يوم تقريبًا. فيها بالفعل مقدمة على شكل قصة ويب مصوّرة، وخريطة العالم، ورحلات صيد بالطاقة، وحقيبة ظهر لترتيب صيدك، وأسواق تتغير أسعارها حسب المكان واليوم، وقروض، ونُزُل، وإنجازات، وتقويم فراكي بالفصول والطقس، إضافة إلى شاشات الاختبار خلف التصحيح. تبدأ اللعبة الحقيقية، برسوم رسّامة المشروع، في الربع الأول من 2027."
+ },
  "70f8bb9a8a53": {
   "en": "Home",
   "t": "الرئيسية"
@@ -119,10 +131,6 @@
   "en": "Host a West March campaign",
   "t": "أدِر حملة ويست مارش"
  },
- "71d8381edd07": {
-  "en": "The game is in <strong>active pre-production</strong>: a playable build (0.2) with placeholder art, changing almost every day. It already has a webcomic intro, the world map, fishing trips with energy, a backpack to pack your catch, markets whose prices change by place and day, loans, inns, achievements, the Vraki calendar with seasons and weather, plus the test screens behind Debug. The real game, with art by the project's illustrator, starts in Q1 2027.",
-  "t": "اللعبة في <strong>مرحلة ما قبل الإنتاج</strong>: نسخة قابلة للعب (0.2) برسوم مؤقتة، تتغير كل يوم تقريبًا. فيها بالفعل مقدمة على شكل قصة ويب مصوّرة، وخريطة العالم، ورحلات صيد بالطاقة، وحقيبة ظهر لترتيب صيدك، وأسواق تتغير أسعارها حسب المكان واليوم، وقروض، ونُزُل، وإنجازات، وتقويم فراكي بالفصول والطقس، إضافة إلى شاشات الاختبار خلف التصحيح. تبدأ اللعبة الحقيقية، برسوم رسّامة المشروع، في الربع الأول من 2027."
- },
  "7243fbabb15f": {
   "en": "No app store needed: the browser version installs like an app, opens straight into the game, and works with no signal after the first load. Good for players who'd rather not sideload an APK.",
   "t": "لا حاجة إلى متجر تطبيقات: تُثبَّت نسخة المتصفح مثل التطبيق، وتفتح مباشرة على اللعبة، وتعمل دون إشارة بعد أول تحميل. مناسبة للاعبين الذين يفضّلون عدم تثبيت ملف APK يدويًا."
@@ -130,6 +138,10 @@
  "7a1e2efb42bf": {
   "en": "Tap <em>Install app</em> above, or open <a href=\"~/play/\">the game</a>, then the browser menu (⋮) → <em>Install app</em> or <em>Add to Home screen</em>.",
   "t": "اضغط <em>تثبيت التطبيق</em> في الأعلى، أو افتح <a href=\"~/play/\">اللعبة</a> ثم قائمة المتصفح (⋮) ← <em>تثبيت التطبيق</em> أو <em>إضافة إلى الشاشة الرئيسية</em>."
+ },
+ "7f19ae34bd22": {
+  "en": "Music on",
+  "t": "الموسيقى: تشغيل"
  },
  "8059a8d11213": {
   "en": "The world map of Vraki, with Sanbi's pop-up: today's weather, the weather Fish sense feels ahead, and where to go fishing",
@@ -147,6 +159,10 @@
   "en": "Clearing your browser",
   "t": "مسح بيانات المتصفح"
  },
+ "90ccd6497400": {
+  "en": "History",
+  "t": "السجل"
+ },
  "9527d07616a1": {
   "en": "<strong>Q1 2027:</strong> prototype of the fishing fight on real phones, with placeholder art.",
   "t": "<strong>الربع الأول من 2027:</strong> نموذج أولي لقتال الصيد على هواتف حقيقية، برسوم مؤقّتة."
@@ -163,6 +179,10 @@
   "en": "The fight box",
   "t": "صندوق القتال"
  },
+ "a8e506e6bfdf": {
+  "en": "Version 0.3.x",
+  "t": "الإصدار ⁦0.3.x⁩"
+ },
  "ab242ddb4fc6": {
   "en": "Clearing site data for this page deletes the browser save. Export first if you want to keep it.",
   "t": "مسح بيانات الموقع لهذه الصفحة يحذف ملف الحفظ في المتصفح. صدّره أولًا إن أردت الاحتفاظ به."
@@ -174,6 +194,10 @@
  "b2c3c8b56520": {
   "en": "This is an open-source project, built in the open with Claude agents under the direction of the author. Everything that shapes the game is in the repository.",
   "t": "هذا مشروع مفتوح المصدر، يُبنى علنًا مع وكلاء Claude بتوجيه من المؤلف. كل ما يشكّل اللعبة موجود في المستودع."
+ },
+ "b6c8185f5d64": {
+  "en": "Version 0.2.x",
+  "t": "الإصدار ⁦0.2.x⁩"
  },
  "b7ac1c49db50": {
   "en": "Enlarge",
