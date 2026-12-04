@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="fr" dir="ltr" data-lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Languages: which translations are ready (lang.js reads it), and language links for search engines. -->
+  <!-- one-source:languages (tools/sync_site.py; from tools/i18n.py and i18n/) -->
+  <meta name="site-langs" content="zh ja pt es ar ko ms th de vi it fr hi id">
+  <!-- /one-source:languages -->
+  <!-- First and not deferred: opens a translated page before this one paints (lang.js). -->
+  <script src="../lang.js"></script>
+  <title>Transparence sur l'IA — Sinoi the Fisherman</title>
+  <meta name="description" content="Ce qui, dans Sinoi the Fisherman, est fait par des humains et ce qui est fait avec l'IA (Claude) : le monde, les graphismes et le design sont humains ; une grande partie du code, les éléments provisoires et les traductions sont faits avec l'aide de l'IA.">
+  <link rel="canonical" href="https://deovandski.github.io/Sinoi-the-fisherman/fr/ai.html">
+  <link rel="alternate" type="text/markdown" href="../llms.txt" title="llms.txt">
+  <link rel="sitemap" type="application/xml" href="../sitemap.xml">
+  <link rel="icon" type="image/png" href="../icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#10243a">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../nav-menu.css">
+  <link rel="stylesheet" href="../pixel-loader.css">
+  <link rel="stylesheet" href="../install-app.css">
+  <link rel="stylesheet" href="../share-page.css">
+  <!-- Not deferred: it keeps the browser's install offer even if it comes early (install-app.js). -->
+  <script src="../install-app.js"></script>
+  <script src="../settings.js" defer></script>
+  <script src="../share-page.js" defer></script>
+  <script src="../nav-menu.js" defer></script>
+<link rel="alternate" hreflang="x-default" href="https://deovandski.github.io/Sinoi-the-fisherman/ai.html"><link rel="alternate" hreflang="en" href="https://deovandski.github.io/Sinoi-the-fisherman/ai.html"><link rel="alternate" hreflang="zh-Hans" href="https://deovandski.github.io/Sinoi-the-fisherman/zh/ai.html"><link rel="alternate" hreflang="ja" href="https://deovandski.github.io/Sinoi-the-fisherman/ja/ai.html"><link rel="alternate" hreflang="pt-BR" href="https://deovandski.github.io/Sinoi-the-fisherman/pt/ai.html"><link rel="alternate" hreflang="es-ES" href="https://deovandski.github.io/Sinoi-the-fisherman/es/ai.html"><link rel="alternate" hreflang="ar" href="https://deovandski.github.io/Sinoi-the-fisherman/ar/ai.html"><link rel="alternate" hreflang="ko" href="https://deovandski.github.io/Sinoi-the-fisherman/ko/ai.html"><link rel="alternate" hreflang="ms-MY" href="https://deovandski.github.io/Sinoi-the-fisherman/ms/ai.html"><link rel="alternate" hreflang="th" href="https://deovandski.github.io/Sinoi-the-fisherman/th/ai.html"><link rel="alternate" hreflang="de-DE" href="https://deovandski.github.io/Sinoi-the-fisherman/de/ai.html"><link rel="alternate" hreflang="vi" href="https://deovandski.github.io/Sinoi-the-fisherman/vi/ai.html"><link rel="alternate" hreflang="it" href="https://deovandski.github.io/Sinoi-the-fisherman/it/ai.html"><link rel="alternate" hreflang="fr" href="https://deovandski.github.io/Sinoi-the-fisherman/fr/ai.html"><link rel="alternate" hreflang="hi" href="https://deovandski.github.io/Sinoi-the-fisherman/hi/ai.html"><link rel="alternate" hreflang="id" href="https://deovandski.github.io/Sinoi-the-fisherman/id/ai.html"></head>
+<body>
+  <!-- one-source:loader (tools/sync_site.py; edit tools/site_parts/loader.html and loader.json) -->
+  <!-- Loading screen (#32): covers the page until its scripts have laid it out. pixel-loader.css; sprite and words in tools/site_parts/loader.json. -->
+  <div class="pixel-loader" role="status" aria-label="Chargement" data-pixel-loader>
+    <div class="pixel-loader__stage">
+      <p class="pixel-loader__bubble">Un instant, s'il te plaît<span class="pixel-loader__dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></p>
+      <svg class="pixel-loader__sprite" viewbox="6 4 21 27" width="21" height="27" shape-rendering="crispEdges" aria-hidden="true"><rect x="10" y="4" width="1" height="1" fill="#111111"></rect><rect x="21" y="4" width="1" height="1" fill="#111111"></rect><rect x="9" y="5" width="1" height="1" fill="#111111"></rect><rect x="10" y="5" width="1" height="1" fill="#2b2b30"></rect><rect x="11" y="5" width="1" height="1" fill="#111111"></rect><rect x="20" y="5" width="1" height="1" fill="#111111"></rect><rect x="21" y="5" width="1" height="1" fill="#2b2b30"></rect><rect x="22" y="5" width="1" height="1" fill="#111111"></rect><rect x="8" y="6" width="1" height="1" fill="#111111"></rect><rect x="9" y="6" width="3" height="1" fill="#2b2b30"></rect><rect x="12" y="6" width="1" height="1" fill="#111111"></rect><rect x="19" y="6" width="1" height="1" fill="#111111"></rect><rect x="20" y="6" width="3" height="1" fill="#2b2b30"></rect><rect x="23" y="6" width="1" height="1" fill="#111111"></rect><rect x="8" y="7" width="1" height="1" fill="#111111"></rect><rect x="9" y="7" width="1" height="1" fill="#2b2b30"></rect><rect x="10" y="7" width="1" height="1" fill="#e88aa8"></rect><rect x="11" y="7" width="2" height="1" fill="#2b2b30"></rect><rect x="13" y="7" width="6" height="1" fill="#111111"></rect><rect x="19" y="7" width="3" height="1" fill="#2b2b30"></rect><rect x="22" y="7" width="1" height="1" fill="#e88aa8"></rect><rect x="23" y="7" width="1" height="1" fill="#111111"></rect><rect x="8" y="8" width="1" height="1" fill="#111111"></rect><rect x="9" y="8" width="1" height="1" fill="#2b2b30"></rect><rect x="10" y="8" width="1" height="1" fill="#e88aa8"></rect><rect x="11" y="8" width="11" height="1" fill="#2b2b30"></rect><rect x="22" y="8" width="1" height="1" fill="#e88aa8"></rect><rect x="23" y="8" width="1" height="1" fill="#111111"></rect><rect x="7" y="9" width="1" height="1" fill="#111111"></rect><rect x="8" y="9" width="16" height="1" fill="#2b2b30"></rect><rect x="24" y="9" width="1" height="1" fill="#111111"></rect><rect x="7" y="10" width="1" height="1" fill="#111111"></rect><rect x="8" y="10" width="1" height="1" fill="#2b2b30"></rect><rect x="9" y="10" width="2" height="1" fill="#111111"></rect><rect x="11" y="10" width="13" height="1" fill="#2b2b30"></rect><rect x="24" y="10" width="1" height="1" fill="#111111"></rect><rect x="8" y="11" width="2" height="1" fill="#111111"></rect><rect x="10" y="11" width="13" height="1" fill="#2b2b30"></rect><rect x="23" y="11" width="1" height="1" fill="#111111"></rect><rect x="8" y="12" width="1" height="1" fill="#111111"></rect><rect x="9" y="12" width="15" height="1" fill="#2b2b30"></rect><rect x="24" y="12" width="1" height="1" fill="#111111"></rect><rect x="8" y="13" width="1" height="1" fill="#111111"></rect><rect x="9" y="13" width="3" height="1" fill="#2b2b30"></rect><rect x="12" y="13" width="1" height="1" fill="#b6e04a"></rect><rect x="13" y="13" width="1" height="1" fill="#111111"></rect><rect x="14" y="13" width="4" height="1" fill="#2b2b30"></rect><rect x="18" y="13" width="1" height="1" fill="#b6e04a"></rect><rect x="19" y="13" width="1" height="1" fill="#111111"></rect><rect x="20" y="13" width="4" height="1" fill="#2b2b30"></rect><rect x="24" y="13" width="2" height="1" fill="#111111"></rect><rect x="8" y="14" width="1" height="1" fill="#111111"></rect><rect x="9" y="14" width="3" height="1" fill="#2b2b30"></rect><rect x="12" y="14" width="1" height="1" fill="#b6e04a"></rect><rect x="13" y="14" width="1" height="1" fill="#111111"></rect><rect x="14" y="14" width="4" height="1" fill="#2b2b30"></rect><rect x="18" y="14" width="1" height="1" fill="#b6e04a"></rect><rect x="19" y="14" width="1" height="1" fill="#111111"></rect><rect x="20" y="14" width="6" height="1" fill="#2b2b30"></rect><rect x="26" y="14" width="1" height="1" fill="#111111"></rect><rect x="8" y="15" width="1" height="1" fill="#111111"></rect><rect x="9" y="15" width="5" height="1" fill="#2b2b30"></rect><rect x="14" y="15" width="5" height="1" fill="#f4f4f4"></rect><rect x="19" y="15" width="7" height="1" fill="#2b2b30"></rect><rect x="26" y="15" width="1" height="1" fill="#111111"></rect><rect x="7" y="16" width="2" height="1" fill="#111111"></rect><rect x="9" y="16" width="4" height="1" fill="#2b2b30"></rect><rect x="13" y="16" width="3" height="1" fill="#f4f4f4"></rect><rect x="16" y="16" width="1" height="1" fill="#e88aa8"></rect><rect x="17" y="16" width="3" height="1" fill="#f4f4f4"></rect><rect x="20" y="16" width="6" height="1" fill="#2b2b30"></rect><rect x="26" y="16" width="1" height="1" fill="#111111"></rect><rect x="6" y="17" width="1" height="1" fill="#111111"></rect><rect x="7" y="17" width="3" height="1" fill="#bdbdbd"></rect><rect x="10" y="17" width="3" height="1" fill="#2b2b30"></rect><rect x="13" y="17" width="7" height="1" fill="#f4f4f4"></rect><rect x="20" y="17" width="3" height="1" fill="#2b2b30"></rect><rect x="23" y="17" width="3" height="1" fill="#bdbdbd"></rect><rect x="26" y="17" width="1" height="1" fill="#111111"></rect><rect x="7" y="18" width="4" height="1" fill="#111111"></rect><rect x="11" y="18" width="2" height="1" fill="#2b2b30"></rect><rect x="13" y="18" width="7" height="1" fill="#f4f4f4"></rect><rect x="20" y="18" width="2" height="1" fill="#2b2b30"></rect><rect x="22" y="18" width="1" height="1" fill="#111111"></rect><rect x="23" y="18" width="2" height="1" fill="#2b2b30"></rect><rect x="25" y="18" width="1" height="1" fill="#111111"></rect><rect x="7" y="19" width="1" height="1" fill="#111111"></rect><rect x="8" y="19" width="1" height="1" fill="#bdbdbd"></rect><rect x="9" y="19" width="2" height="1" fill="#111111"></rect><rect x="11" y="19" width="3" height="1" fill="#2b2b30"></rect><rect x="14" y="19" width="5" height="1" fill="#f4f4f4"></rect><rect x="19" y="19" width="3" height="1" fill="#2b2b30"></rect><rect x="22" y="19" width="1" height="1" fill="#111111"></rect><rect x="23" y="19" width="1" height="1" fill="#2b2b30"></rect><rect x="24" y="19" width="1" height="1" fill="#bdbdbd"></rect><rect x="25" y="19" width="1" height="1" fill="#111111"></rect><rect x="8" y="20" width="2" height="1" fill="#111111"></rect><rect x="10" y="20" width="15" height="1" fill="#2b2b30"></rect><rect x="25" y="20" width="1" height="1" fill="#111111"></rect><rect x="8" y="21" width="1" height="1" fill="#111111"></rect><rect x="9" y="21" width="4" height="1" fill="#2b2b30"></rect><rect x="13" y="21" width="7" height="1" fill="#f4f4f4"></rect><rect x="20" y="21" width="5" height="1" fill="#2b2b30"></rect><rect x="25" y="21" width="1" height="1" fill="#111111"></rect><rect x="8" y="22" width="1" height="1" fill="#111111"></rect><rect x="9" y="22" width="4" height="1" fill="#2b2b30"></rect><rect x="13" y="22" width="7" height="1" fill="#f4f4f4"></rect><rect x="20" y="22" width="5" height="1" fill="#2b2b30"></rect><rect x="25" y="22" width="1" height="1" fill="#111111"></rect><rect x="8" y="23" width="1" height="1" fill="#111111"></rect><rect x="9" y="23" width="4" height="1" fill="#2b2b30"></rect><rect x="13" y="23" width="7" height="1" fill="#f4f4f4"></rect><rect x="20" y="23" width="5" height="1" fill="#2b2b30"></rect><rect x="25" y="23" width="1" height="1" fill="#111111"></rect><rect x="8" y="24" width="1" height="1" fill="#111111"></rect><rect x="9" y="24" width="4" height="1" fill="#2b2b30"></rect><rect x="13" y="24" width="7" height="1" fill="#f4f4f4"></rect><rect x="20" y="24" width="5" height="1" fill="#2b2b30"></rect><rect x="25" y="24" width="1" height="1" fill="#111111"></rect><rect x="8" y="25" width="1" height="1" fill="#111111"></rect><rect x="9" y="25" width="4" height="1" fill="#2b2b30"></rect><rect x="13" y="25" width="7" height="1" fill="#f4f4f4"></rect><rect x="20" y="25" width="5" height="1" fill="#2b2b30"></rect><rect x="25" y="25" width="1" height="1" fill="#111111"></rect><rect x="9" y="26" width="1" height="1" fill="#111111"></rect><rect x="10" y="26" width="4" height="1" fill="#2b2b30"></rect><rect x="14" y="26" width="5" height="1" fill="#f4f4f4"></rect><rect x="19" y="26" width="4" height="1" fill="#2b2b30"></rect><rect x="23" y="26" width="2" height="1" fill="#111111"></rect><rect x="10" y="27" width="1" height="1" fill="#111111"></rect><rect x="11" y="27" width="4" height="1" fill="#2b2b30"></rect><rect x="15" y="27" width="3" height="1" fill="#f4f4f4"></rect><rect x="18" y="27" width="4" height="1" fill="#2b2b30"></rect><rect x="22" y="27" width="1" height="1" fill="#111111"></rect><rect x="10" y="28" width="1" height="1" fill="#111111"></rect><rect x="11" y="28" width="3" height="1" fill="#f4f4f4"></rect><rect x="14" y="28" width="4" height="1" fill="#2b2b30"></rect><rect x="18" y="28" width="3" height="1" fill="#f4f4f4"></rect><rect x="21" y="28" width="1" height="1" fill="#111111"></rect><rect x="10" y="29" width="1" height="1" fill="#111111"></rect><rect x="11" y="29" width="3" height="1" fill="#f4f4f4"></rect><rect x="14" y="29" width="4" height="1" fill="#2b2b30"></rect><rect x="18" y="29" width="3" height="1" fill="#f4f4f4"></rect><rect x="21" y="29" width="1" height="1" fill="#111111"></rect><rect x="11" y="30" width="10" height="1" fill="#111111"></rect></svg>
+      <span class="pixel-loader__shadow" aria-hidden="true"></span>
+    </div>
+  </div>
+  <script>
+    /* PixelLoader: lifts the cover once the page has laid out and its fonts are in (at most 1.5 s for fonts, 8 s in all),
+       and at once on a Back-button return. From Deovandski/Deovandski src/components/reusable/PixelLoader.astro. */
+    (function () {
+      var el = document.querySelector('[data-pixel-loader]');
+      if (!el) return;
+      var done = false;
+      function lift() {
+        if (done) return;
+        done = true;
+        el.classList.add('is-done');
+        el.removeAttribute('role');
+        setTimeout(function () { el.remove(); }, 400);
+      }
+      function ready() {
+        var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+        Promise.race([fonts, new Promise(function (r) { setTimeout(r, 1500); })]).then(function () {
+          // Two frames: the page's own scripts have laid it out and it has painted once.
+          requestAnimationFrame(function () { requestAnimationFrame(lift); });
+        });
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready);
+      else ready();
+      setTimeout(lift, 8000);
+      addEventListener('pageshow', function (e) { if (e.persisted) lift(); });
+    })();
+  </script>
+  <noscript><style>[data-pixel-loader]{display:none!important}</style></noscript>
+  <!-- /one-source:loader -->
+  <div class="wrap">
+    <!-- one-source:header (tools/sync_site.py; edit tools/site_parts/header.html) -->
+    <header class="top">
+      <a class="brand" href="./"><img src="../icon.png" alt=""><span class="brand__name" translate="no">Sinoi the Fisherman</span></a>
+      <!-- Main menu: a row of links, a drop-down on phones (nav-menu.css/.js; the list is tools/site_parts/nav.json). -->
+      <nav class="navmenu navmenu--end" aria-label="Principal" data-navmenu>
+        <ul class="navmenu__row">
+          <li><a href="../play/">Jouer</a></li>
+          <li><a href="./#about">À propos</a></li>
+          <li><a href="./#install">Installer</a></li>
+          <li><a href="./#saves">Sauvegardes</a></li>
+          <li><a href="./#docs">Docs</a></li>
+          <li><a href="privacy.html">Confidentialité</a></li>
+          <li><a href="https://github.com/Deovandski/Sinoi-the-fisherman">GitHub</a></li>
+        </ul>
+        <details class="navmenu__drop">
+          <summary><span class="navmenu__here">Menu</span><span class="navmenu__caret" aria-hidden="true">▾</span></summary>
+          <ul class="navmenu__list">
+            <li><a href="../play/">Jouer</a></li>
+            <li><a href="./#about">À propos</a></li>
+            <li><a href="./#install">Installer</a></li>
+            <li><a href="./#saves">Sauvegardes</a></li>
+            <li><a href="./#docs">Docs</a></li>
+            <li><a href="privacy.html">Confidentialité</a></li>
+            <li><a href="https://github.com/Deovandski/Sinoi-the-fisherman">GitHub</a></li>
+          </ul>
+        </details>
+      </nav>
+      <!-- The gear opens Settings (settings.js). Gear.astro in Deovandski/Deovandski-repo-template. -->
+      <button class="gear" id="gear" type="button" aria-haspopup="dialog" aria-controls="site-settings" aria-label="Réglages" title="Réglages"><svg viewbox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6a.5.5 0 0 0 .1-.6l-2-3.5a.5.5 0 0 0-.6-.2l-2.5 1a7.5 7.5 0 0 0-1.7-1l-.4-2.6a.5.5 0 0 0-.5-.5h-4a.5.5 0 0 0-.5.4l-.4 2.7c-.6.2-1.2.6-1.7 1l-2.5-1a.5.5 0 0 0-.6.2l-2 3.5a.5.5 0 0 0 .1.6L4.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6a.5.5 0 0 0-.1.6l2 3.5c.1.2.4.3.6.2l2.5-1c.5.4 1.1.8 1.7 1l.4 2.6c0 .3.2.5.5.5h4c.3 0 .5-.2.5-.4l.4-2.7c.6-.2 1.2-.6 1.7-1l2.5 1c.2.1.5 0 .6-.2l2-3.5a.5.5 0 0 0-.1-.6L19.4 13ZM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"></path></svg></button>
+    </header>
+    <div class="i18n-banner" role="note">Traduit en français par l'IA à partir des œuvres originales de Deovandski et Mitsukiven/Feiourm. Change de langue dans les Paramètres (⚙) en haut à droite. <a href="../ai.html" data-lang-switch="en" hreflang="en" lang="en" translate="no">English</a></div><!-- Settings: the × (top right) or Esc closes it. Language names come from i18n/<lang>/meta.json. SettingsDialog.astro in Deovandski/Deovandski-repo-template. -->
+    <dialog id="site-settings" class="site-settings" aria-labelledby="site-settings-title">
+      <form method="dialog">
+        <div class="settings-head">
+          <h2 id="site-settings-title">Réglages</h2>
+          <button class="settings-close" value="close" aria-label="Fermer" title="Fermer"><svg viewbox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4 6.4 5Z"></path></svg></button>
+        </div>
+        <label class="setting"><span>Langue</span>
+          <select data-setting="lang" translate="no">
+            <option value="en" lang="en">English</option>
+            <option value="zh" lang="zh-Hans">中文（简体）</option>
+            <option value="ja" lang="ja">日本語</option>
+            <option value="pt" lang="pt-BR">Português (Brasil)</option>
+            <option value="es" lang="es-ES">Español (España)</option>
+            <option value="ar" lang="ar">العربية</option>
+            <option value="ko" lang="ko">한국어</option>
+            <option value="ms" lang="ms-MY">Bahasa Melayu</option>
+            <option value="th" lang="th">ไทย</option>
+            <option value="de" lang="de-DE">Deutsch</option>
+            <option value="vi" lang="vi">Tiếng Việt</option>
+            <option value="it" lang="it">Italiano</option>
+            <option value="fr" lang="fr">Français</option>
+            <option value="hi" lang="hi">हिन्दी</option>
+            <option value="id" lang="id">Bahasa Indonesia</option>
+          </select>
+        </label>
+        <p class="setting-link"><a href="https://github.com/Deovandski/Sinoi-the-fisherman/issues/2">Une langue te manque ?</a></p>
+        <div class="setting setting-app"><span>Appli</span>
+          <div class="settings-app">
+            <div class="install-app" data-install-app>
+              <span class="install-app__strings" hidden>
+                <span data-k="installed">Tu utilises l'appli installée.</span>
+                <span data-k="done">Installée ! Ouvre-la depuis ton écran d'accueil ou ta liste d'applis.</span>
+                <span data-k="android">Pas de bouton d'installation ? Ouvre cette page dans Chrome (⋮ → Ouvrir dans Chrome), puis ⋮ → Installer l'application.</span>
+                <span data-k="ios">Sur iPhone ou iPad : touche Partager, puis Sur l'écran d'accueil.</span>
+                <span data-k="other">Pour l'installer, ouvre cette page dans Chrome, Edge ou Samsung Internet. Sur iPhone ou iPad : Partager, puis Sur l'écran d'accueil.</span>
+              </span>
+              <button type="button" class="install-app__btn" hidden>
+                <svg viewbox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M11 3h2v9.6l3.3-3.3 1.4 1.4L12 16.4l-5.7-5.7 1.4-1.4 3.3 3.3V3Zm-6 15h14v2H5v-2Z"></path></svg>
+                <span>Installer l'appli</span>
+              </button>
+              <p class="install-app__note" aria-live="polite"></p>
+            </div>
+            <!-- Share this page: only inside the installed app (share-page.js, #36). -->
+            <div class="share-page" data-share-page data-when="installed" hidden>
+              <span class="share-page__strings" hidden>
+                <span data-k="copied">Lien copié. Colle-le où tu veux.</span>
+                <span data-k="failed">Impossible de partager ici. L'adresse est {url}</span>
+              </span>
+              <button type="button" class="share-page__btn">
+                <svg viewbox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M18 16.1c-.8 0-1.5.3-2 .8l-7.1-4.2c.1-.2.1-.5.1-.7s0-.5-.1-.7L16 7.2c.5.5 1.2.8 2 .8 1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3c0 .2 0 .5.1.7L8 9.8C7.5 9.3 6.8 9 6 9c-1.7 0-3 1.3-3 3s1.3 3 3 3c.8 0 1.5-.3 2-.8l7.1 4.2c-.1.2-.1.4-.1.6 0 1.6 1.3 2.9 3 2.9s3-1.3 3-2.9-1.3-2.9-3-2.9Z"></path></svg>
+                <span>Partager cette page</span>
+              </button>
+              <p class="share-page__note" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+        <div class="setting setting-debug"><span>Stats pour les geeks</span><a class="debug-btn" href="debug/" translate="no">DEBUG</a></div>
+      </form>
+    </dialog>
+    <!-- /one-source:header -->
+    <section style="padding-top: 24px">
+      <!-- one-source:ai (tools/sync_site.py; edit AI-DISCLOSURE.md) -->
+      <h2>Transparence sur l'IA</h2>
+      <p class="lede">Ce projet est construit avec un assistant IA, <strong>Claude</strong> (d'Anthropic), qui travaille sous la direction de Deovandski Skibinski Junior. Cette page dit clairement quelles parties sont un travail humain, quelles parties l'IA a écrites, et comment les deux s'articulent. Elle suit la même approche que la déclaration de la <a href="https://github.com/Deovandski/Vraki-West-March-Campaign-D-D/blob/main/AI-DISCLOSURE.md">Vraki West March Campaign</a>.</p>
+
+      <h3>En bref</h3>
+      <h4>Fait par des humains</h4>
+      <ul class="plain">
+        <li>Le monde de #HusbandOutWorld : son lore, ses lieux, ses personnages et ses noms (Deovandski).</li>
+        <li>Les illustrations de la série (Mitsukiven et Feiourm).</li>
+        <li>L'idée du jeu, ses règles et chaque décision de design (Deovandski).</li>
+        <li>Les graphismes finaux, dessinés par l'illustratrice par-dessus les éléments provisoires.</li>
+        <li>La direction, les tests de jeu et la validation de chaque changement (Deovandski).</li>
+      </ul>
+      <h4>Fait avec l'IA (Claude)</h4>
+      <ul class="plain">
+        <li>Le code et les tests du jeu, le site web et le build.</li>
+        <li>Les recherches, et les brouillons du livre blanc et du brief de l'illustratrice.</li>
+        <li>Les graphismes et effets sonores provisoires, faits en code en attendant les versions finales.</li>
+        <li>Les traductions du site, indiquées comme traduites par IA.</li>
+      </ul>
+      <h4>Fait avec l'IA par Deovandski</h4>
+      <ul class="plain">
+        <li>La musique : ses propres morceaux, faits avec Suno, un générateur de musique par IA.</li>
+      </ul>
+
+      <h3>En détail</h3>
+      <ul class="plain">
+        <li><strong>Le monde est fait par des humains.</strong> Le monde de #HusbandOutWorld, son lore, ses royaumes, ses personnages et ses noms viennent de Deovandski Skibinski Junior. Les illustrations de la série sont de <strong>Mitsukiven</strong> et <strong>Feiourm</strong>.</li>
+        <li><strong>Le concept du jeu et les décisions de design sont humains.</strong> Deovandski a fixé le concept (un jeu de pêche actif, pensé pour le tactile, dans le monde de Vraki), les règles (pas de saisons, le jour et la nuit seulement comme temps de jeu, pas de jeu passif, gratuit sans pubs ni achats, la méthode pour nommer les poissons) et chaque décision de design consignée dans le livre blanc (la boîte de combat, le jeu à un ou deux doigts, le pad fantôme puis la boîte unique avec un curseur décalé, les réglages de tolérance, l'appât et le matériel comme parade prévue, la boucle principale, les marchés, les prêts et les poissons Hash).</li>
+        <li><strong>Une grande partie du code et des textes est faite avec l'aide de l'IA.</strong> Les recherches, les brouillons du livre blanc, le brief de l'illustratrice, le code Godot, le site web et les workflows de build ont été écrits par Claude selon les directives de Deovandski.</li>
+        <li><strong>Les graphismes et sons provisoires sont faits par l'IA ; les graphismes finaux sont humains.</strong> Pendant la préproduction, Claude dessine en code les sprites provisoires, les décors et le webcomic d'introduction (<code>tools/mock_art.py</code>, <code>tools/world_map.py</code>) et fait aussi en code les effets sonores provisoires (<code>tools/sound_gen.py</code> ; il a aussi fait de la musique provisoire, jusqu'à ce que les morceaux de Deovandski la remplacent). Les icônes d'argent sont les propres illustrations des boules de la série, réduites par code (<code>tools/ball_icons.py</code>). L'illustratrice du projet dessine les graphismes finaux par-dessus ces modèles. Dans le jeu, Debug › Ressources et Debug › Sons affichent un voyant pour chaque élément : <strong>IA</strong> (provisoire), <strong>En cours chez l'illustratrice</strong> ou <strong>Fini !</strong></li>
+        <li><strong>La bande-son est générée par IA, par Deovandski.</strong> Il fait toute la musique du jeu avec <a href="https://suno.com/@deovandski">Suno</a>, un générateur de musique par IA, et choisit où chaque morceau est joué.</li>
+        <li><strong>Les photos et les illustrations de la série sur l'écran « Nous soutenir » du jeu</strong> sont la propre photo de Deovandski et l'illustration de la série, pas de l'IA.</li>
+        <li><strong>Les traductions sont écrites par l'IA.</strong> Les traductions du site sont écrites à l'avance par Claude, et chaque page traduite l'indique dans un bandeau.</li>
+        <li><strong>C'est un humain qui décide.</strong> Deovandski dirige le travail, le relit et choisit ce qui est commité. Si quelque chose ici contredit la série #HusbandOutWorld, <strong>c'est la série qui fait foi</strong> : merci d'ouvrir une issue.</li>
+      </ul>
+
+      <h3>Mention d'attribution</h3>
+      <blockquote class="note"><strong>Système d'IA :</strong> Claude, un grand modèle de langage d'Anthropic, utilisé comme assistant avec accès à ce dépôt et aux dépôts de #HusbandOutWorld (depuis novembre 2026).<br>
+      <strong>Contribution humaine :</strong> le monde, le lore et les personnages ; les illustrations de la série ; le concept, les exigences et les décisions de design du jeu ; la direction, les tests de jeu et la validation du travail ; les graphismes finaux (illustratrice).<br>
+      <strong>Contribution de l'IA :</strong> recherches de marché et techniques ; rédaction du livre blanc et du brief de l'illustratrice ; écriture du projet Godot, des tests, du site web et des workflows ; graphismes, sons et musique provisoires ; les traductions du site.<br>
+      <strong>Système d'IA (musique) :</strong> Suno, un générateur de musique par IA, utilisé par Deovandski pour faire la bande-son (depuis décembre 2026).<br>
+      <strong>Responsabilité :</strong> Deovandski Skibinski Junior.</blockquote>
+      <!-- /one-source:ai -->
+    </section>
+    <!-- one-source:footer (tools/sync_site.py; edit tools/site_parts/footer.html) -->
+    <footer>
+      <p>Pas de cookies, pas de mesure d'audience, pas de pubs. <a href="privacy.html">Confidentialité</a> · <a href="https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/LICENSE">Licence</a> · <a href="ai.html">Transparence sur l'IA</a> · <a href="../llms.txt">llms.txt</a> · <a href="../llms-full.txt">llms-full.txt</a></p>
+      <p>Code du jeu © Deovandski Skibinski Junior, licence MIT. #HusbandOutWorld, son monde et ses personnages © Deovandski Skibinski Junior. A Husband Out of This World et #HusbandOutWorld sont des marques de Deovandski Skibinski Junior.</p>
+    </footer>
+    <!-- /one-source:footer -->
+  </div>
+</body>
+</html>

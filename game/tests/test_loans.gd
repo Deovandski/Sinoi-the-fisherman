@@ -66,6 +66,7 @@ func _sharks() -> void:
 	var save: Dictionary = SaveManagerScript.default_data()
 	save.location = "Sanbi"
 	_check(Loans.has_shark("Sanbi") and Loans.has_shark("Sundeath") and Market.region("Sundeath") == "west", "a shark in every region with a market")
+	_check(not Loans.has_shark("Cruro"), "no loan shark in Cruro: Cruros barter, there's no market (Deovandski, 2026-12-04)")
 	_check(Loans.shark_rate(save, "sanbi_coast") >= 0.07 and Loans.shark_rate(save, "west") > Loans.shark_rate(save, "sanbi_coast"), "7%% or more, more far from Sanbi")
 	_check(Loans.borrow_shark(save, "sanbi_coast", 100) and int(save.pearls) == 125, "borrow 100 from the Sanbi coast shark")
 	_check(not Loans.borrow_shark(save, "sanbi_coast", 100), "one loan per region")
