@@ -15,6 +15,7 @@ on:
 
 permissions:
   contents: read
+  issues: read     # tools/site_history.py counts the issues for the History page (#232)
   pages: write
   id-token: write
 
@@ -107,6 +108,7 @@ jobs:
           pip install --quiet lxml fonttools
           python3 tools/sync_site.py --check
           python3 tools/site_music.py --check
+          python3 tools/site_history.py --check
           python3 tools/game_pot.py --check
           python3 tools/ideas_log.py --check
           # The game's 14 translations follow messages.pot, and their fonts have every character (issue #212).
@@ -137,6 +139,16 @@ jobs:
         run: |
           pip install --quiet playwright
           python3 tools/check_fresh_deploy.py site --chrome "$(command -v google-chrome || command -v chromium)"
+
+      - name: History page numbers for the version being built now (issue #232)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # The newest version's commits, issues and lines grow with every change, so they're counted
+          # here, before llms-full.txt and the translated pages are built (the numbers are translate="no").
+          python3 tools/site_history.py
+          python3 tools/sync_site.py
+          python3 tools/site_history.py --check
 
       - name: Build llms-full.txt (text of every page, for AI readers)
         run: |

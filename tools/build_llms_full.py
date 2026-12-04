@@ -23,6 +23,7 @@ PAGES = [
     ("play/index.html", "play/"),
     ("privacy.html", "privacy.html"),
     ("ai.html", "ai.html"),
+    ("history.html", "history.html"),
 ]
 
 SKIP_TAGS = {"script", "style", "nav", "dialog", "canvas", "svg", "template", "button"}

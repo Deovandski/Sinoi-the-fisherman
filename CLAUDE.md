@@ -65,6 +65,13 @@ On the website (`site/`, not the game), every picture opens bigger when pressed,
 - The viewer shows the date under the caption when it knows one: `data-date="YYYY-MM-DD"` on the picture, or a `YYYY-MM-DD` at the start of its file name.
 - Opt out with `data-no-zoom`. A new page in `site/` that shows pictures loads the viewer the same way `index.html` does.
 
+## History page
+
+The website keeps every version's record (Deo, 2026-12-04, issue #232: "This is history in the making so I want to preserve the progress"). The home page shows only the newest version's screenshots and a History card; `site/history.html` shows every version, newest first: its dates, what was in it, its numbers (commits, merged PRs, issues opened and closed, lines of code, tests, fish, modes, places, achievements, tracks, languages) and its screenshots.
+- One source: `tools/site_parts/history.json` (each version's `from`/`to` commits on main, summary, `available` list and screens with alt text and captions). `tools/site_history.py` adds the `stats`; `python3 tools/sync_site.py` writes both pages (`screens` and `history` pieces). Edit the JSON, never the pages.
+- A finished version's numbers stay as they are. The newest (`"to": null`) is counted again in CI before every deploy; its numbers sit in `translate="no"` elements so translations don't go stale.
+- **On a new MAJOR.MINOR** (only when Deo asks): set the old version's `to` to the last commit on main before the bump, add the new version (its `from` is the bump's merge commit, `to` null), run `python3 tools/site_screens.py`, list its screens, run `site_history.py` and `sync_site.py`, and translate the new text. Never retake an old version's screenshots: they are the record.
+
 ## Website pages for AI readers
 
 A new page in `site/` also needs: an entry in `site/sitemap.xml` and `site/llms.txt` (both hand-written), an entry in `PAGES` in `tools/build_llms_full.py`, and in its head a `<meta name="description">`, `<link rel="canonical">`, `<link rel="alternate" type="text/markdown" href="llms.txt">` and the sitemap link. See `docs/BUILDING.md`.
@@ -142,7 +149,8 @@ python3 tools/world_map.py                                              # after 
 python3 tools/ball_icons.py                                             # after the series' ball art changes: the money icons (game/assets/placeholder/ui/)
 python3 tools/sound_gen.py                                              # after changing the placeholder sounds: game/assets/placeholder/sfx/ and music/ (needs ffmpeg)
 python3 tools/mock_art.py                                               # after changing the mock art: redraws game/assets/placeholder/ and docs/art/mock/
-python3 tools/site_screens.py                                           # after the screens change: the website's screenshots (site/img/screens/<MAJOR.MINOR>/, with the PRE-PRODUCTION banner; needs xvfb-run). On a new MAJOR.MINOR, add its gallery to site/index.html (#screens) and move the old one under History (#screens-history)
+python3 tools/site_screens.py                                           # after the screens change: the website's screenshots (site/img/screens/<MAJOR.MINOR>/, with the PRE-PRODUCTION banner; needs xvfb-run), listed in tools/site_parts/history.json
+python3 tools/site_history.py                                           # the History page's numbers (git + GitHub issues via gh) into tools/site_parts/history.json, then run sync_site.py; --check (CI, which also refreshes the newest version before each deploy)
 python3 tools/site_music.py                                             # the home page's night music (site/audio/, from game/assets/music/; needs ffmpeg); --check (CI)
 mkdir -p site/play && godot --headless --path game --export-release "Web" ../site/play/index.html && python3 tools/web_postexport.py site/play
 python3 tools/build_llms_full.py site                                   # after the export
