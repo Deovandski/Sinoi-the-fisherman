@@ -84,7 +84,7 @@ func _ready() -> void:
 	_danger = DangerBar.new()
 	add_child(_danger)
 
-	Sound.music("map")
+	Sound.music_for("world", "", Seasons.now(SaveManager.data))
 	_map.here = str(SaveManager.data.get("location", Travel.start()))
 	_selected = _map.here
 	_refresh_status()

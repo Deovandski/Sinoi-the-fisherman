@@ -279,7 +279,7 @@ msgstr ""
 
 #: scripts/calendar_screen.gd:42
 #: scripts/embassy_screen.gd:36
-#: scripts/inn_screen.gd:52
+#: scripts/inn_screen.gd:54
 #: scripts/market_screen.gd:41
 #: scripts/roundie_screen.gd:42
 #: scripts/shark_screen.gd:43
@@ -930,49 +930,49 @@ msgstr[1] ""
 msgid "Start again from zero"
 msgstr ""
 
-#: scripts/inn_screen.gd:54
+#: scripts/inn_screen.gd:56
 #: scripts/market_screen.gd:94
 #: scripts/play_map.gd:399
 #: scripts/trip_screen.gd:304
 msgid "Sleep"
 msgstr ""
 
-#: scripts/inn_screen.gd:81
+#: scripts/inn_screen.gd:83
 #, c-format
 msgid "A bed for the night in %s. Energy now: %d of %d."
 msgstr ""
 
-#: scripts/inn_screen.gd:84
+#: scripts/inn_screen.gd:86
 #, c-format
 msgid "%s lasts until he sleeps again."
 msgstr ""
 
-#: scripts/inn_screen.gd:88
+#: scripts/inn_screen.gd:90
 #: scripts/play_map.gd:259
 msgid "Sleep at home (free)"
 msgstr ""
 
-#: scripts/inn_screen.gd:95
+#: scripts/inn_screen.gd:97
 #, c-format
 msgid "Back home in %s, Sinoi sleeps for free and wakes with full energy."
 msgstr ""
 
-#: scripts/inn_screen.gd:117
+#: scripts/inn_screen.gd:119
 #, c-format
 msgid "Wake with %d energy."
 msgstr ""
 
-#: scripts/inn_screen.gd:122
+#: scripts/inn_screen.gd:124
 #, c-format
 msgid "Stay: %s"
 msgstr ""
 
-#: scripts/inn_screen.gd:133
-#: scripts/inn_screen.gd:136
+#: scripts/inn_screen.gd:135
+#: scripts/inn_screen.gd:138
 msgid "Sleep outside"
 msgstr ""
 
-#: scripts/inn_screen.gd:134
+#: scripts/inn_screen.gd:136
 #, c-format
 msgid "Free, cold and hungry. Wake with %d energy."
 msgstr ""
@@ -1693,17 +1693,17 @@ msgstr ""
 msgid "Tap to listen. AI %d · WIP %d · Done %d"
 msgstr ""
 
-#: scripts/sounds_screen.gd:129
+#: scripts/sounds_screen.gd:131
 msgid "Stopped."
 msgstr ""
 
-#: scripts/sounds_screen.gd:133
+#: scripts/sounds_screen.gd:135
 #, c-format
 msgid "Playing %s (loops)"
 msgstr ""
 
-#: scripts/sounds_screen.gd:136
-#: scripts/sounds_screen.gd:140
+#: scripts/sounds_screen.gd:138
+#: scripts/sounds_screen.gd:142
 #, c-format
 msgid "Played %s"
 msgstr ""
@@ -3082,12 +3082,22 @@ msgstr ""
 
 #. data/ai_info.json (from AI-DISCLOSURE.md)
 #. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The placeholder art, sounds and music, made in code until the final versions arrive."
+msgid "The placeholder art and sound effects, made in code until the final versions arrive."
 msgstr ""
 
 #. data/ai_info.json (from AI-DISCLOSURE.md)
 #. data/ai_info.json, full (from AI-DISCLOSURE.md)
 msgid "The website's translations, marked as AI-translated."
+msgstr ""
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Made with AI by Deovandski"
+msgstr ""
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The music: his own tracks, made with Suno, an AI music generator."
 msgstr ""
 
 #. data/ai_info.json, full (from AI-DISCLOSURE.md)
@@ -3119,7 +3129,11 @@ msgid "Much of the code and writing is AI-assisted. The research, the white pape
 msgstr ""
 
 #. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "Placeholder art and sound are made by the AI; final art is human. During pre-production, Claude draws the placeholder sprites, backgrounds and the intro webcomic in code (tools/mock_art.py, tools/world_map.py) and makes the placeholder sounds and music in code too (tools/sound_gen.py). The money icons are the series' own ball art, scaled down by code (tools/ball_icons.py). The project's illustrator draws the final art over those templates. In the game, Debug › Assets and Debug › Sounds show a light for every piece: AI (a placeholder), Illustrator WIP or Done!"
+msgid "Placeholder art and sound are made by the AI; final art is human. During pre-production, Claude draws the placeholder sprites, backgrounds and the intro webcomic in code (tools/mock_art.py, tools/world_map.py) and makes the placeholder sound effects in code too (tools/sound_gen.py; it made placeholder music as well, until Deovandski's tracks replaced it). The money icons are the series' own ball art, scaled down by code (tools/ball_icons.py). The project's illustrator draws the final art over those templates. In the game, Debug › Assets and Debug › Sounds show a light for every piece: AI (a placeholder), Illustrator WIP or Done!"
+msgstr ""
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The soundtrack is AI-generated, by Deovandski. He makes all of the game's music with Suno, an AI music generator, and picks where each track plays."
 msgstr ""
 
 #. data/ai_info.json, full (from AI-DISCLOSURE.md)
@@ -3148,6 +3162,10 @@ msgstr ""
 
 #. data/ai_info.json, full (from AI-DISCLOSURE.md)
 msgid "AI contribution: market and technical research; drafting the white paper and the illustrator brief; writing the Godot project, tests, website and workflows; placeholder art, sounds and music; the website's translations."
+msgstr ""
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "AI system (music): Suno, an AI music generator, used by Deovandski to make the soundtrack (from December 2026)."
 msgstr ""
 
 #. data/ai_info.json, full (from AI-DISCLOSURE.md)

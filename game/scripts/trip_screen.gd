@@ -66,7 +66,7 @@ func _ready() -> void:
 	_stage.season = _scene.season        # and so does the fight box (issue #173)
 	_scene.set_spot(str(_trip.get("spot", "")))
 	_scene.title = _water_name()
-	Sound.music("fishing_night" if _night else "fishing_day")
+	Sound.music_for("night" if _night else "day", str(_save.get("location", "")), _scene.season)
 	if _night:
 		# Until the night art exists (issue #48), the scene is tinted.
 		_scene.modulate = FishingScene.NIGHT_TINT

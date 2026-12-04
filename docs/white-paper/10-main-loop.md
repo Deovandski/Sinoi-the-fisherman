@@ -85,9 +85,16 @@ The icons (9 px with text, 16 px in the panel) come from the series' own ball ar
 
 Placeholder chiptune sound, made by `tools/sound_gen.py` (square, triangle and noise voices, fixed seeds, so a rerun writes the same files) until a composer's tracks and real recordings replace it (same names in `game/assets/music/` and `game/assets/sfx/`).
 
-- **Music** (loops, 15–25 s each, faded from one to the next): `title` (home, Debug), `map` (the Play map), `fishing_day` and `fishing_night` (trips: calm major by day, slow minor at night), `market`.
+- **Music** (loops, 15–25 s each, faded from one to the next): `title` (home, Debug), `map` (the Play map), `fishing_day` and `fishing_night` (trips), `market`. These placeholders are gone: the music is Deo's now (below).
 - **Sound effects:** taps, a coin and a heap of coins (selling), the cast, a bite (a zap when it's a Fihi), the catch fanfare and splash, an escape, packing, throwing back, out of energy, the sleep lullaby, the travel bell, and the intro's snore and yawn, and a White Roundie's rumbling purr. The fight box keeps its own code-made blips.
 - **Switches:** Debug › Settings › Music and Sound (saved in `settings`, save v14). **Debug › Sounds** plays every track and effect, like Debug › Assets for the art.
+- **The soundtrack is Deo's, made with Suno** (Deovandski, 2026-12-03, [#182](https://github.com/Deovandski/Sinoi-the-fisherman/issues/182): "We're officially making the soundtrack of this game AI generated"; his profile: [suno.com/@deovandski](https://suno.com/@deovandski)). His tracks replaced all the placeholder music: they live in `game/assets/music/` as Ogg Vorbis (converted from his files), named by their titles, and `game/data/music.json` tags each with the **vibes** it plays in:
+  - `title`: the main menu. Deo's first track, "Blue Scales (slow)", alone (Deo: "Use the first song I sent as the main menu music").
+  - `world`: the map, the market, the loan sharks, the inn and every other menu outside fishing and the main menu (other screens keep the map's music playing).
+  - `day` and `night`: day and night fishing.
+  - `inn`: the inn, for the tracks Deo labelled "night/inn".
+  - `any`: anywhere but the main menu (Deo: "The ones I did not label night can go anywhere randomly"). "Blue Scales (slow)", "Fishing for a Future" and "Pequenos e Grandes Peixes" are `any`; "Sincera" is `night`; "Sway do Banjo" and "Sincera Too" are `night` and `inn`.
+  - A vibe plays its tracks and the `any` ones in a random order, each fading into the next, never the same one twice in a row. A vibe can be narrowed to a place or season (`world_winter`, `night_sanbi_summer`): `Sound.music_for()` uses the closest that has tracks. Deo is making more for each vibe; the sound effects stay placeholders for now.
 
 ![Debug with the Music and Sound switches, and Debug › Sounds.](img/2026-12-02-sounds.png)
 
