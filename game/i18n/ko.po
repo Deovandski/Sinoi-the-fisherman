@@ -289,6 +289,7 @@ msgstr "< 지도"
 
 #: scripts/barter_screen.gd
 #: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 msgid "Barter with a Cruro"
 msgstr "크루로와 물물교환"
 
@@ -448,6 +449,7 @@ msgstr "세이브를 초기화했어요."
 
 #: scripts/embassy_screen.gd
 #: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 msgid "Forway embassy"
 msgstr "포웨이 대사관"
 
@@ -574,6 +576,7 @@ msgstr "끊김"
 #: scripts/fight/modes/beat_notes.gd
 #: scripts/fish_test.gd
 #: scripts/touch_test.gd
+#: scripts/ui/explain_dialog.gd
 msgid "OK"
 msgstr "괜찮음"
 
@@ -1371,6 +1374,11 @@ msgid "Your backpack"
 msgstr "내 배낭"
 
 #: scripts/market_screen.gd
+msgid "Drag something here to learn about it"
+msgstr "여기로 끌어오면 설명을 볼 수 있어요"
+
+#: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "All fish"
 msgstr "물고기 전부"
 
@@ -1380,27 +1388,33 @@ msgid "Sell: %s"
 msgstr "판매: %s"
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Fish"
 msgstr "물고기"
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Rods"
 msgstr "낚싯대"
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Reels"
 msgstr "릴"
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Tackle"
 msgstr "채비"
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Backpacks"
 msgstr "배낭"
 
 #: scripts/market_screen.gd
 #: scripts/sinoi_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Trinkets"
 msgstr "장신구"
 
@@ -1415,6 +1429,7 @@ msgid "Yours: %s"
 msgstr "내 것: %s"
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "not wanted"
 msgstr "안 사요"
 
@@ -1429,6 +1444,7 @@ msgid "%s: %s against this market's usual price today."
 msgstr "%s: 오늘은 이 시장의 평소 가격보다 %s."
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Yours"
 msgstr "내 것"
 
@@ -1552,6 +1568,7 @@ msgid "Go fishing nearby"
 msgstr "근처에서 낚시하기"
 
 #: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 msgid "Where"
 msgstr "어디서"
 
@@ -1561,6 +1578,7 @@ msgid "%s only"
 msgstr "%s만"
 
 #: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 msgid "When"
 msgstr "언제"
 
@@ -1596,6 +1614,7 @@ msgid_plural "%d days late."
 msgstr[0] "%d일 연체."
 
 #: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 msgid "Market"
 msgstr "시장"
 
@@ -1604,6 +1623,7 @@ msgid "Market: buys Hash fish, and pays extra"
 msgstr "시장: 해시 물고기를 사고, 웃돈을 줘요"
 
 #: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 msgid "Inn"
 msgstr "여관"
 
@@ -1613,6 +1633,7 @@ msgstr "포웨이 대사관: 포데이는 휴관"
 
 #: scripts/play_map.gd
 #: scripts/shark_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Loan shark"
 msgstr "사채업자"
 
@@ -1664,6 +1685,7 @@ msgstr "펄이 모자라요? 포웨이 대사관이 빌려줘요."
 
 #: scripts/play_map.gd
 #: scripts/sinoi_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Energy"
 msgstr "기력"
 
@@ -2165,6 +2187,235 @@ msgstr "쉬움"
 #: scripts/ui/difficulty_slider.gd
 msgid "Hard"
 msgstr "어려움"
+
+#: scripts/ui/explain_dialog.gd
+#, c-format
+msgid "Price: %s"
+msgstr "가격: %s"
+
+#: scripts/ui/explainers.gd
+msgid "The loan sharks"
+msgstr "사채업자들"
+
+#: scripts/ui/explainers.gd
+msgid "The loan sharks took Itanema. Pay back everything you owe before the last day to get her back. The bar shows how many days are left."
+msgstr "사채업자들이 이타네마를 데려갔어요. 마지막 날 전에 빚을 전부 갚으면 그녀를 되찾아요. 막대는 남은 날을 보여 줘요."
+
+#: scripts/ui/explainers.gd
+msgid "You borrowed from a loan shark. Pay it back at a loan shark in the same region before it's due. Once a loan is late, the bar fills: green, then amber, then red. The fuller it is, the likelier the sharks come for Itanema at night. Nari Gel hides Sinoi for a few nights, but it makes them angrier. Tap the card for today's numbers."
+msgstr "사채업자에게 돈을 빌렸어요. 기한 전에 같은 지역의 사채업자에게 갚으세요. 연체되면 막대가 차올라요: 초록, 주황, 빨강 순서로요. 많이 찰수록 밤에 사채업자들이 이타네마를 데리러 올 가능성이 커져요. 나리 젤은 시노이를 며칠 밤 숨겨 주지만, 그들을 더 화나게 해요. 카드를 누르면 오늘의 숫자가 나와요."
+
+#: scripts/ui/explainers.gd
+msgid "Backpack"
+msgstr "배낭"
+
+#: scripts/ui/explainers.gd
+msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Tap to open it and move things around."
+msgstr "시노이가 가진 모든 것: 물고기와 장비예요. 숫자는 안에 든 물고기 수예요. 눌러서 열고 정리할 수 있어요."
+
+#: scripts/ui/explainers.gd
+msgid "Sinoi's level"
+msgstr "시노이의 레벨"
+
+#: scripts/ui/explainers.gd
+msgid "Every fish Sinoi lands gives him experience. Each new level gives a skill point. When the icon is gold, a point is waiting: tap to spend it."
+msgstr "시노이가 물고기를 낚을 때마다 경험치를 얻어요. 레벨이 오를 때마다 기술 포인트가 하나 생겨요. 아이콘이 금색이면 포인트가 기다리고 있어요: 눌러서 쓰세요."
+
+#: scripts/ui/explainers.gd
+msgid "Money"
+msgstr "돈"
+
+#: scripts/ui/explainers.gd
+msgid "Sinoi's money, counted in balls: pearls, then amethysts, aquamarines and sapphires. Tap it to see what each ball is worth."
+msgstr "시노이의 돈은 볼로 세요: 펄, 그다음 애머시스트, 아쿠아마린, 사파이어예요. 누르면 볼 하나가 얼마인지 볼 수 있어요."
+
+#: scripts/ui/explainers.gd
+msgid "Each fish that bites uses one bar, caught or not. When it runs out, the trip ends. Sleeping fills it up again."
+msgstr "물고기가 물 때마다 한 칸을 써요. 잡든 못 잡든요. 다 떨어지면 낚시가 끝나요. 자면 다시 가득 차요."
+
+#: scripts/ui/explainers.gd
+msgid "The season changes which fish bite and what the weather is like. Tap to open the calendar."
+msgstr "계절에 따라 무는 물고기와 날씨가 달라져요. 누르면 달력이 열려요."
+
+#: scripts/ui/explainers.gd
+msgid "Today"
+msgstr "오늘"
+
+#: scripts/ui/explainers.gd
+msgid "The date in the Vraki calendar. A new day starts when Sinoi sleeps. Tap to open the calendar."
+msgstr "브라키 달력의 날짜예요. 시노이가 자면 새 날이 시작돼요. 누르면 달력이 열려요."
+
+#: scripts/ui/explainers.gd
+msgid "Today's weather where Sinoi is. It changes which fish bite and how hard they fight. Tap to see more about it."
+msgstr "시노이가 있는 곳의 오늘 날씨예요. 무는 물고기와 물고기가 얼마나 세게 버티는지가 달라져요. 누르면 더 볼 수 있어요."
+
+#: scripts/ui/explainers.gd
+msgid "Sell fish and buy gear. Prices change every day, and every market pays its own. A ! means it buys Hash fish."
+msgstr "물고기를 팔고 장비를 사요. 가격은 날마다 바뀌고, 시장마다 달라요. !가 있으면 해시 물고기를 사 줘요."
+
+#: scripts/ui/explainers.gd
+msgid "Sleep here to end the day and fill your energy. Better rooms cost more and give more."
+msgstr "여기서 자면 하루가 끝나고 기력이 가득 차요. 좋은 방일수록 비싸고 효과도 커요."
+
+#: scripts/ui/explainers.gd
+msgid "Home"
+msgstr "집"
+
+#: scripts/ui/explainers.gd
+msgid "Sinoi's home in Sanbi. Sleep here for free to end the day and fill your energy."
+msgstr "산비에 있는 시노이의 집이에요. 여기서는 공짜로 자고 하루를 마치며 기력을 채워요."
+
+#: scripts/ui/explainers.gd
+msgid "Borrow money from Forway, with no deadline. While you owe it, Forway takes part of every sale. You can also pay it back here, and hand in Hash fish for bounties. Closed on Forrday."
+msgstr "포웨이에서 기한 없이 돈을 빌려요. 빚이 있는 동안 포웨이가 판매액의 일부를 가져가요. 여기서 갚을 수도 있고, 해시 물고기를 넘겨 현상금도 받아요. 포데이에는 쉬어요."
+
+#: scripts/ui/explainers.gd
+msgid "Borrow money fast. Pay it back on time, or the sharks get dangerous."
+msgstr "돈을 빨리 빌려요. 제때 갚지 않으면 사채업자들이 위험해져요."
+
+#: scripts/ui/explainers.gd
+msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
+msgstr "여기엔 시장이 없어요. 크루로가 물고기를 다른 물고기나 보물과 바꿔 줘요. 하루에 몇 건이에요."
+
+#: scripts/ui/explainers.gd
+msgid "The kind of water to fish in. Each one has its own fish."
+msgstr "낚시할 물의 종류예요. 저마다 다른 물고기가 있어요."
+
+#: scripts/ui/explainers.gd
+msgid "Fish by day or by night. Night brings harder fish, like the Hash fish, and pays more."
+msgstr "낮에 낚을지 밤에 낚을지 골라요. 밤에는 해시 물고기처럼 더 어려운 물고기가 나오고, 더 비싸게 팔려요."
+
+#: scripts/ui/explainers.gd
+msgid "Go fishing"
+msgstr "낚시하러 가기"
+
+#: scripts/ui/explainers.gd
+msgid "Pay the fee and fish here until your energy runs out."
+msgstr "요금을 내고 기력이 다 떨어질 때까지 여기서 낚시해요."
+
+#: scripts/ui/explainers.gd
+msgid "Travel"
+msgstr "이동"
+
+#: scripts/ui/explainers.gd
+msgid "Go to this place. It costs money for every circle on the way."
+msgstr "이곳으로 가요. 가는 길의 원 하나마다 돈이 들어요."
+
+#: scripts/ui/explainers.gd
+msgid "Move fish up onto the buyer's crate to sell them. The chips show today's prices here. Fish left in your backpack are kept."
+msgstr "물고기를 위쪽 구매자의 상자로 옮기면 팔려요. 칩은 오늘 이곳의 가격이에요. 배낭에 남긴 물고기는 그대로 가져가요."
+
+#: scripts/ui/explainers.gd
+msgid "Move a rod down into your backpack to buy it. It replaces yours. Heavier rods land bigger fish; better balls make fights easier."
+msgstr "낚싯대를 아래 배낭으로 옮기면 살 수 있어요. 지금 낚싯대와 바뀌어요. 무거운 낚싯대일수록 큰 물고기를 낚고, 좋은 볼일수록 싸움이 쉬워져요."
+
+#: scripts/ui/explainers.gd
+msgid "A reel gives every hooked fish a head start. Move one down to buy it; it replaces yours."
+msgstr "릴은 걸린 물고기마다 먼저 앞서가게 해 줘요. 아래로 옮기면 살 수 있어요. 지금 릴과 바뀌어요."
+
+#: scripts/ui/explainers.gd
+msgid "Small extras: better fish, more money, rarer fish. Sinoi can carry one of each."
+msgstr "작은 덤: 더 좋은 물고기, 더 많은 돈, 더 귀한 물고기. 시노이는 종류마다 하나씩 가질 수 있어요."
+
+#: scripts/ui/explainers.gd
+msgid "A bigger backpack holds more fish. Pick one and your backpack grows."
+msgstr "큰 배낭일수록 물고기가 더 많이 들어가요. 하나 고르면 배낭이 커져요."
+
+#: scripts/ui/explainers.gd
+msgid "Gifts and treasures you've found. Tap one to add it to the sale."
+msgstr "찾아낸 선물과 보물이에요. 누르면 판매에 하나씩 더해져요."
+
+#: scripts/ui/explainers.gd
+msgid "Moves every fish this market buys onto the crate."
+msgstr "이 시장이 사는 물고기를 모두 상자에 넣어요."
+
+#: scripts/ui/explainers.gd
+msgid "Deal"
+msgstr "거래"
+
+#: scripts/ui/explainers.gd
+msgid "Sells and buys everything on the counter at once. Nothing happens until you press it."
+msgstr "카운터 위의 모든 것을 한 번에 팔고 사요. 누르기 전엔 아무 일도 없어요."
+
+#: scripts/ui/explainers.gd
+msgid "Drag a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."
+msgstr "물고기나 장비를 여기로 끌어오면 설명을 볼 수 있어요. 장비는 시노이가 가진 것과 비교돼요."
+
+#: scripts/ui/explainers.gd
+msgid "Quality"
+msgstr "품질"
+
+#: scripts/ui/explainers.gd
+msgid "Size"
+msgstr "크기"
+
+#: scripts/ui/explainers.gd
+msgid "Weight"
+msgstr "무게"
+
+#: scripts/ui/explainers.gd
+msgid "Your rod"
+msgstr "내 낚싯대"
+
+#: scripts/ui/explainers.gd
+msgid "lands it"
+msgstr "낚을 수 있음"
+
+#: scripts/ui/explainers.gd
+msgid "too heavy"
+msgstr "너무 무거움"
+
+#: scripts/ui/explainers.gd
+msgid "Here"
+msgstr "여기"
+
+#: scripts/ui/explainers.gd
+msgid "Today here"
+msgstr "오늘 여기"
+
+#: scripts/ui/explainers.gd
+msgid "Sinoi's old one, left on the counter. Take it back to keep it."
+msgstr "시노이의 옛것이에요. 카운터에 두고 왔어요. 다시 가져가면 지킬 수 있어요."
+
+#: scripts/ui/explainers.gd
+msgid "Room"
+msgstr "자리"
+
+#: scripts/ui/explainers.gd
+msgid "Now"
+msgstr "지금"
+
+#: scripts/ui/explainers.gd
+msgid "With it"
+msgstr "넣으면"
+
+#: scripts/ui/explainers.gd
+msgid "This"
+msgstr "이것"
+
+#: scripts/ui/explainers.gd
+msgid "Lands up to"
+msgstr "낚을 수 있는 무게"
+
+#: scripts/ui/explainers.gd
+msgid "Fights easier"
+msgstr "싸움이 쉬워짐"
+
+#: scripts/ui/explainers.gd
+msgid "Head start"
+msgstr "앞서가기"
+
+#: scripts/ui/explainers.gd
+msgid "Better fish"
+msgstr "더 좋은 물고기"
+
+#: scripts/ui/explainers.gd
+msgid "More money"
+msgstr "더 많은 돈"
+
+#: scripts/ui/explainers.gd
+msgid "Rarer fish"
+msgstr "더 귀한 물고기"
 
 #: scripts/ui/festival_notice.gd
 #, c-format

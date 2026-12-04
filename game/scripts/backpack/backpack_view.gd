@@ -45,6 +45,8 @@ signal dragging(piece: Dictionary, top_left: Vector2)
 ## A dragged piece was let go away from this grid (trading views only); it's
 ## back where it was.
 signal dropped_away(piece: Dictionary, top_left: Vector2)
+## A piece was held still for a moment (`explains` views: say what it is, issue #247).
+signal held(piece: Dictionary)
 
 const CELL := 16
 const LIFT := Vector2(0, -20)     # the dragged piece floats this far above the finger
@@ -73,6 +75,8 @@ var max_cell := CELL
 var show_hand := true
 ## Trade pieces with another view (see the top of this file).
 var trades := false
+## A hold on a piece emits `held` instead of picking it up (issue #247).
+var explains := false
 ## Pieces drawn dimmed (the old rod left on the counter).
 var dimmed: Callable = func(_p: Dictionary) -> bool: return false
 
@@ -86,6 +90,7 @@ var _grab := Vector2.ZERO          # finger - the piece's drawn top-left, at the
 var _finger := Vector2.ZERO
 var _hover := Vector2i(-1, -1)    # the last spot the dragged piece showed green
 var _hover_ms := 0
+var _press_ms := 0
 
 
 func _ready() -> void:
@@ -205,6 +210,7 @@ func _input(event: InputEvent) -> void:
 func _press(at: Vector2) -> void:
 	_press_at = at
 	_finger = at
+	_press_ms = Time.get_ticks_msec()
 	_pressing = piece_under(at)
 	if not _pressing.is_empty():
 		_grab = at - piece_origin(_pressing)
@@ -361,6 +367,11 @@ func landing(at: Vector2) -> Vector2i:
 func _process(_delta: float) -> void:
 	if not _drag.is_empty():
 		queue_redraw()
+	elif explains and not _pressing.is_empty() and Time.get_ticks_msec() - _press_ms >= int(Explain.HOLD * 1000.0):
+		var piece := _pressing
+		_pressing = {}   # the release that follows does nothing
+		Input.vibrate_handheld(25)
+		held.emit(piece)
 
 
 func _draw() -> void:

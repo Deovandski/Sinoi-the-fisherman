@@ -291,6 +291,7 @@ msgstr "< नक्शा"
 
 #: scripts/barter_screen.gd
 #: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 msgid "Barter with a Cruro"
 msgstr "क्रूरो से अदला-बदली"
 
@@ -450,6 +451,7 @@ msgstr "सेव रीसेट हो गया।"
 
 #: scripts/embassy_screen.gd
 #: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 msgid "Forway embassy"
 msgstr "फ़ॉरवे दूतावास"
 
@@ -576,6 +578,7 @@ msgstr "टूट गया"
 #: scripts/fight/modes/beat_notes.gd
 #: scripts/fish_test.gd
 #: scripts/touch_test.gd
+#: scripts/ui/explain_dialog.gd
 msgid "OK"
 msgstr "ठीक"
 
@@ -1376,6 +1379,11 @@ msgid "Your backpack"
 msgstr "आपका बैकपैक"
 
 #: scripts/market_screen.gd
+msgid "Drag something here to learn about it"
+msgstr "जानने के लिए कुछ यहाँ खींचें"
+
+#: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "All fish"
 msgstr "सारी मछलियाँ"
 
@@ -1385,27 +1393,33 @@ msgid "Sell: %s"
 msgstr "बेचें: %s"
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Fish"
 msgstr "मछलियाँ"
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Rods"
 msgstr "छड़ें"
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Reels"
 msgstr "रील"
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Tackle"
 msgstr "काँटा-डोरी"
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Backpacks"
 msgstr "बैकपैक"
 
 #: scripts/market_screen.gd
 #: scripts/sinoi_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Trinkets"
 msgstr "छोटी चीज़ें"
 
@@ -1420,6 +1434,7 @@ msgid "Yours: %s"
 msgstr "आपका: %s"
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "not wanted"
 msgstr "नहीं चाहिए"
 
@@ -1434,6 +1449,7 @@ msgid "%s: %s against this market's usual price today."
 msgstr "%s: आज इस बाज़ार के सामान्य दाम से %s।"
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Yours"
 msgstr "आपका"
 
@@ -1559,6 +1575,7 @@ msgid "Go fishing nearby"
 msgstr "पास में मछली पकड़ें"
 
 #: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 msgid "Where"
 msgstr "कहाँ"
 
@@ -1568,6 +1585,7 @@ msgid "%s only"
 msgstr "सिर्फ़ %s"
 
 #: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 msgid "When"
 msgstr "कब"
 
@@ -1605,6 +1623,7 @@ msgstr[0] "%d दिन देर।"
 msgstr[1] "%d दिन देर।"
 
 #: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 msgid "Market"
 msgstr "बाज़ार"
 
@@ -1613,6 +1632,7 @@ msgid "Market: buys Hash fish, and pays extra"
 msgstr "बाज़ार: हैश मछलियाँ ख़रीदता है, और ज़्यादा देता है"
 
 #: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 msgid "Inn"
 msgstr "सराय"
 
@@ -1622,6 +1642,7 @@ msgstr "फ़ॉरवे दूतावास: फ़ॉरडे को ब�
 
 #: scripts/play_map.gd
 #: scripts/shark_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Loan shark"
 msgstr "सूदख़ोर"
 
@@ -1674,6 +1695,7 @@ msgstr "पर्ल कम हैं? फ़ॉरवे दूतावास 
 
 #: scripts/play_map.gd
 #: scripts/sinoi_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Energy"
 msgstr "ऊर्जा"
 
@@ -2189,6 +2211,235 @@ msgstr "आसान"
 #: scripts/ui/difficulty_slider.gd
 msgid "Hard"
 msgstr "कठिन"
+
+#: scripts/ui/explain_dialog.gd
+#, c-format
+msgid "Price: %s"
+msgstr "दाम: %s"
+
+#: scripts/ui/explainers.gd
+msgid "The loan sharks"
+msgstr "सूदख़ोर"
+
+#: scripts/ui/explainers.gd
+msgid "The loan sharks took Itanema. Pay back everything you owe before the last day to get her back. The bar shows how many days are left."
+msgstr "सूदख़ोरों ने इटानेमा को उठा लिया है। उसे वापस पाने के लिए आख़िरी दिन से पहले अपना सारा कर्ज़ चुका दें। पट्टी बताती है कि कितने दिन बचे हैं।"
+
+#: scripts/ui/explainers.gd
+msgid "You borrowed from a loan shark. Pay it back at a loan shark in the same region before it's due. Once a loan is late, the bar fills: green, then amber, then red. The fuller it is, the likelier the sharks come for Itanema at night. Nari Gel hides Sinoi for a few nights, but it makes them angrier. Tap the card for today's numbers."
+msgstr "आपने एक सूदख़ोर से उधार लिया है। समय से पहले उसी इलाक़े के किसी सूदख़ोर को चुका दें। कर्ज़ में देर होते ही पट्टी भरने लगती है: हरा, फिर नारंगी, फिर लाल। जितनी भरी, उतना ज़्यादा डर कि रात को वे इटानेमा को ले जाएँ। नरी जेल सिनोई को कुछ रातें छिपा देती है, पर उन्हें और नाराज़ करती है। आज के आँकड़ों के लिए कार्ड छुएँ।"
+
+#: scripts/ui/explainers.gd
+msgid "Backpack"
+msgstr "बैकपैक"
+
+#: scripts/ui/explainers.gd
+msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Tap to open it and move things around."
+msgstr "सिनोई के पास जो कुछ है: उसकी मछलियाँ और सामान। संख्या बताती है कि अंदर कितनी मछलियाँ हैं। खोलकर चीज़ें जमाने के लिए छुएँ।"
+
+#: scripts/ui/explainers.gd
+msgid "Sinoi's level"
+msgstr "सिनोई का लेवल"
+
+#: scripts/ui/explainers.gd
+msgid "Every fish Sinoi lands gives him experience. Each new level gives a skill point. When the icon is gold, a point is waiting: tap to spend it."
+msgstr "सिनोई जो भी मछली पकड़ता है, उससे अनुभव मिलता है। हर नए लेवल पर एक स्किल पॉइंट मिलता है। आइकन सुनहरा हो तो एक पॉइंट इंतज़ार में है: ख़र्च करने के लिए छुएँ।"
+
+#: scripts/ui/explainers.gd
+msgid "Money"
+msgstr "पैसे"
+
+#: scripts/ui/explainers.gd
+msgid "Sinoi's money, counted in balls: pearls, then amethysts, aquamarines and sapphires. Tap it to see what each ball is worth."
+msgstr "सिनोई के पैसे गेंदों में गिने जाते हैं: पर्ल, फिर एमेथिस्ट, एक्वामरीन और सफ़ायर। हर गेंद की क़ीमत देखने के लिए छुएँ।"
+
+#: scripts/ui/explainers.gd
+msgid "Each fish that bites uses one bar, caught or not. When it runs out, the trip ends. Sleeping fills it up again."
+msgstr "काँटा पकड़ने वाली हर मछली एक पट्टी लेती है, पकड़ी जाए या नहीं। ख़त्म होने पर सफ़र ख़त्म। सोने से फिर भर जाती है।"
+
+#: scripts/ui/explainers.gd
+msgid "The season changes which fish bite and what the weather is like. Tap to open the calendar."
+msgstr "मौसम बदलता है कि कौन-सी मछलियाँ काँटा पकड़ती हैं और हवा-पानी कैसा है। कैलेंडर खोलने के लिए छुएँ।"
+
+#: scripts/ui/explainers.gd
+msgid "Today"
+msgstr "आज"
+
+#: scripts/ui/explainers.gd
+msgid "The date in the Vraki calendar. A new day starts when Sinoi sleeps. Tap to open the calendar."
+msgstr "व्राकी कैलेंडर की तारीख़। सिनोई के सोने पर नया दिन शुरू होता है। कैलेंडर खोलने के लिए छुएँ।"
+
+#: scripts/ui/explainers.gd
+msgid "Today's weather where Sinoi is. It changes which fish bite and how hard they fight. Tap to see more about it."
+msgstr "जहाँ सिनोई है, वहाँ का आज का मौसम। इससे बदलता है कि कौन-सी मछलियाँ काँटा पकड़ती हैं और कितना लड़ती हैं। और जानने के लिए छुएँ।"
+
+#: scripts/ui/explainers.gd
+msgid "Sell fish and buy gear. Prices change every day, and every market pays its own. A ! means it buys Hash fish."
+msgstr "मछलियाँ बेचें और सामान ख़रीदें। दाम रोज़ बदलते हैं, और हर बाज़ार के अपने दाम हैं। ! का मतलब है कि वह हैश मछलियाँ ख़रीदता है।"
+
+#: scripts/ui/explainers.gd
+msgid "Sleep here to end the day and fill your energy. Better rooms cost more and give more."
+msgstr "दिन ख़त्म करने और ऊर्जा भरने के लिए यहाँ सोएँ। बेहतर कमरे महँगे हैं और ज़्यादा देते हैं।"
+
+#: scripts/ui/explainers.gd
+msgid "Home"
+msgstr "घर"
+
+#: scripts/ui/explainers.gd
+msgid "Sinoi's home in Sanbi. Sleep here for free to end the day and fill your energy."
+msgstr "सनबी में सिनोई का घर। यहाँ मुफ़्त सोएँ, दिन ख़त्म करें और ऊर्जा भरें।"
+
+#: scripts/ui/explainers.gd
+msgid "Borrow money from Forway, with no deadline. While you owe it, Forway takes part of every sale. You can also pay it back here, and hand in Hash fish for bounties. Closed on Forrday."
+msgstr "फ़ॉरवे से उधार लें, कोई आख़िरी तारीख़ नहीं। जब तक कर्ज़ है, फ़ॉरवे हर बिक्री का हिस्सा लेता है। यहाँ आप चुका भी सकते हैं, और इनाम के लिए हैश मछलियाँ दे सकते हैं। फ़ॉरडे को बंद।"
+
+#: scripts/ui/explainers.gd
+msgid "Borrow money fast. Pay it back on time, or the sharks get dangerous."
+msgstr "जल्दी उधार लें। समय पर चुकाएँ, वरना सूदख़ोर ख़तरनाक हो जाते हैं।"
+
+#: scripts/ui/explainers.gd
+msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
+msgstr "यहाँ बाज़ार नहीं है। एक क्रूरो मछली के बदले दूसरी मछली या ख़ज़ाना देता है, दिन में कुछ सौदे।"
+
+#: scripts/ui/explainers.gd
+msgid "The kind of water to fish in. Each one has its own fish."
+msgstr "किस तरह के पानी में मछली पकड़नी है। हर एक की अपनी मछलियाँ हैं।"
+
+#: scripts/ui/explainers.gd
+msgid "Fish by day or by night. Night brings harder fish, like the Hash fish, and pays more."
+msgstr "दिन में पकड़ें या रात में। रात में हैश मछलियों जैसी कठिन मछलियाँ आती हैं, और ज़्यादा पैसे मिलते हैं।"
+
+#: scripts/ui/explainers.gd
+msgid "Go fishing"
+msgstr "मछली पकड़ने चलें"
+
+#: scripts/ui/explainers.gd
+msgid "Pay the fee and fish here until your energy runs out."
+msgstr "फ़ीस दें और ऊर्जा ख़त्म होने तक यहाँ मछली पकड़ें।"
+
+#: scripts/ui/explainers.gd
+msgid "Travel"
+msgstr "यात्रा"
+
+#: scripts/ui/explainers.gd
+msgid "Go to this place. It costs money for every circle on the way."
+msgstr "इस जगह जाएँ। रास्ते के हर घेरे का पैसा लगता है।"
+
+#: scripts/ui/explainers.gd
+msgid "Move fish up onto the buyer's crate to sell them. The chips show today's prices here. Fish left in your backpack are kept."
+msgstr "बेचने के लिए मछलियों को ऊपर ख़रीदार की टोकरी में डालें। चिप्स यहाँ के आज के दाम दिखाते हैं। बैकपैक में बची मछलियाँ आपके पास रहती हैं।"
+
+#: scripts/ui/explainers.gd
+msgid "Move a rod down into your backpack to buy it. It replaces yours. Heavier rods land bigger fish; better balls make fights easier."
+msgstr "ख़रीदने के लिए छड़ को नीचे अपने बैकपैक में डालें। यह आपकी छड़ की जगह लेती है। भारी छड़ें बड़ी मछलियाँ पकड़ती हैं; बेहतर गेंदों से लड़ाई आसान होती है।"
+
+#: scripts/ui/explainers.gd
+msgid "A reel gives every hooked fish a head start. Move one down to buy it; it replaces yours."
+msgstr "रील हर फँसी मछली पर शुरुआती बढ़त देती है। ख़रीदने के लिए एक नीचे डालें; यह आपकी रील की जगह लेती है।"
+
+#: scripts/ui/explainers.gd
+msgid "Small extras: better fish, more money, rarer fish. Sinoi can carry one of each."
+msgstr "छोटे फ़ायदे: बेहतर मछलियाँ, ज़्यादा पैसे, दुर्लभ मछलियाँ। सिनोई हर एक का एक रख सकता है।"
+
+#: scripts/ui/explainers.gd
+msgid "A bigger backpack holds more fish. Pick one and your backpack grows."
+msgstr "बड़ा बैकपैक ज़्यादा मछलियाँ रखता है। एक चुनें और आपका बैकपैक बड़ा हो जाएगा।"
+
+#: scripts/ui/explainers.gd
+msgid "Gifts and treasures you've found. Tap one to add it to the sale."
+msgstr "आपको मिले तोहफ़े और ख़ज़ाने। बिक्री में जोड़ने के लिए किसी को छुएँ।"
+
+#: scripts/ui/explainers.gd
+msgid "Moves every fish this market buys onto the crate."
+msgstr "यह बाज़ार जो भी मछली ख़रीदता है, सब टोकरी में डाल देता है।"
+
+#: scripts/ui/explainers.gd
+msgid "Deal"
+msgstr "सौदा"
+
+#: scripts/ui/explainers.gd
+msgid "Sells and buys everything on the counter at once. Nothing happens until you press it."
+msgstr "काउंटर पर सब कुछ एक साथ बेचता और ख़रीदता है। दबाने तक कुछ नहीं होता।"
+
+#: scripts/ui/explainers.gd
+msgid "Drag a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."
+msgstr "जानने के लिए कोई मछली या सामान यहाँ खींचें। सामान की तुलना सिनोई के पास वाले से होती है।"
+
+#: scripts/ui/explainers.gd
+msgid "Quality"
+msgstr "गुणवत्ता"
+
+#: scripts/ui/explainers.gd
+msgid "Size"
+msgstr "आकार"
+
+#: scripts/ui/explainers.gd
+msgid "Weight"
+msgstr "वज़न"
+
+#: scripts/ui/explainers.gd
+msgid "Your rod"
+msgstr "आपकी छड़"
+
+#: scripts/ui/explainers.gd
+msgid "lands it"
+msgstr "पकड़ लेगी"
+
+#: scripts/ui/explainers.gd
+msgid "too heavy"
+msgstr "बहुत भारी"
+
+#: scripts/ui/explainers.gd
+msgid "Here"
+msgstr "यहाँ"
+
+#: scripts/ui/explainers.gd
+msgid "Today here"
+msgstr "आज यहाँ"
+
+#: scripts/ui/explainers.gd
+msgid "Sinoi's old one, left on the counter. Take it back to keep it."
+msgstr "सिनोई की पुरानी, काउंटर पर छोड़ी हुई। रखनी हो तो वापस ले लें।"
+
+#: scripts/ui/explainers.gd
+msgid "Room"
+msgstr "जगह"
+
+#: scripts/ui/explainers.gd
+msgid "Now"
+msgstr "अभी"
+
+#: scripts/ui/explainers.gd
+msgid "With it"
+msgstr "इसके साथ"
+
+#: scripts/ui/explainers.gd
+msgid "This"
+msgstr "यह"
+
+#: scripts/ui/explainers.gd
+msgid "Lands up to"
+msgstr "पकड़ती है"
+
+#: scripts/ui/explainers.gd
+msgid "Fights easier"
+msgstr "लड़ाई आसान"
+
+#: scripts/ui/explainers.gd
+msgid "Head start"
+msgstr "बढ़त"
+
+#: scripts/ui/explainers.gd
+msgid "Better fish"
+msgstr "बेहतर मछलियाँ"
+
+#: scripts/ui/explainers.gd
+msgid "More money"
+msgstr "ज़्यादा पैसे"
+
+#: scripts/ui/explainers.gd
+msgid "Rarer fish"
+msgstr "दुर्लभ मछलियाँ"
 
 #: scripts/ui/festival_notice.gd
 #, c-format

@@ -289,6 +289,7 @@ msgstr "< 地図"
 
 #: scripts/barter_screen.gd
 #: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 msgid "Barter with a Cruro"
 msgstr "クルロと物々交換"
 
@@ -448,6 +449,7 @@ msgstr "セーブをリセットしました。"
 
 #: scripts/embassy_screen.gd
 #: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 msgid "Forway embassy"
 msgstr "フォーウェイ大使館"
 
@@ -574,6 +576,7 @@ msgstr "切れた"
 #: scripts/fight/modes/beat_notes.gd
 #: scripts/fish_test.gd
 #: scripts/touch_test.gd
+#: scripts/ui/explain_dialog.gd
 msgid "OK"
 msgstr "OK"
 
@@ -1371,6 +1374,11 @@ msgid "Your backpack"
 msgstr "あなたのバックパック"
 
 #: scripts/market_screen.gd
+msgid "Drag something here to learn about it"
+msgstr "ここにドラッグすると説明が見られる"
+
+#: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "All fish"
 msgstr "魚をぜんぶ"
 
@@ -1380,27 +1388,33 @@ msgid "Sell: %s"
 msgstr "売る：%s"
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Fish"
 msgstr "魚"
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Rods"
 msgstr "竿"
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Reels"
 msgstr "リール"
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Tackle"
 msgstr "仕掛け"
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Backpacks"
 msgstr "バックパック"
 
 #: scripts/market_screen.gd
 #: scripts/sinoi_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Trinkets"
 msgstr "小物"
 
@@ -1415,6 +1429,7 @@ msgid "Yours: %s"
 msgstr "あなたの：%s"
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "not wanted"
 msgstr "いらない"
 
@@ -1429,6 +1444,7 @@ msgid "%s: %s against this market's usual price today."
 msgstr "%s：今日はこの市場のいつもの値段から%s。"
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Yours"
 msgstr "あなたの"
 
@@ -1552,6 +1568,7 @@ msgid "Go fishing nearby"
 msgstr "近くで釣りをする"
 
 #: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 msgid "Where"
 msgstr "どこで"
 
@@ -1561,6 +1578,7 @@ msgid "%s only"
 msgstr "%sのみ"
 
 #: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 msgid "When"
 msgstr "いつ"
 
@@ -1596,6 +1614,7 @@ msgid_plural "%d days late."
 msgstr[0] "%d 日の遅れ。"
 
 #: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 msgid "Market"
 msgstr "市場"
 
@@ -1604,6 +1623,7 @@ msgid "Market: buys Hash fish, and pays extra"
 msgstr "市場：ハッシュの魚を買い取り、上乗せしてくれる"
 
 #: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 msgid "Inn"
 msgstr "宿屋"
 
@@ -1613,6 +1633,7 @@ msgstr "フォーウェイ大使館：フォーデイは休館"
 
 #: scripts/play_map.gd
 #: scripts/shark_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Loan shark"
 msgstr "高利貸し"
 
@@ -1664,6 +1685,7 @@ msgstr "パールが足りない？フォーウェイ大使館が貸してくれ
 
 #: scripts/play_map.gd
 #: scripts/sinoi_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Energy"
 msgstr "体力"
 
@@ -2165,6 +2187,235 @@ msgstr "やさしい"
 #: scripts/ui/difficulty_slider.gd
 msgid "Hard"
 msgstr "むずかしい"
+
+#: scripts/ui/explain_dialog.gd
+#, c-format
+msgid "Price: %s"
+msgstr "値段：%s"
+
+#: scripts/ui/explainers.gd
+msgid "The loan sharks"
+msgstr "高利貸し"
+
+#: scripts/ui/explainers.gd
+msgid "The loan sharks took Itanema. Pay back everything you owe before the last day to get her back. The bar shows how many days are left."
+msgstr "高利貸しがイタネマを連れ去った。最後の日までに借りた分をすべて返せば、彼女は戻ってくる。バーは残りの日数。"
+
+#: scripts/ui/explainers.gd
+msgid "You borrowed from a loan shark. Pay it back at a loan shark in the same region before it's due. Once a loan is late, the bar fills: green, then amber, then red. The fuller it is, the likelier the sharks come for Itanema at night. Nari Gel hides Sinoi for a few nights, but it makes them angrier. Tap the card for today's numbers."
+msgstr "高利貸しからお金を借りている。期限までに、同じ地方の高利貸しに返そう。返済が遅れると、バーがたまっていく：緑、黄、赤の順。たまるほど、夜にイタネマがさらわれやすくなる。ナリジェルでシノイを数晩隠せるが、相手はもっと怒る。カードをタップすると今日の数字が見られる。"
+
+#: scripts/ui/explainers.gd
+msgid "Backpack"
+msgstr "バックパック"
+
+#: scripts/ui/explainers.gd
+msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Tap to open it and move things around."
+msgstr "シノイが持っているものすべて：魚と道具。数字は入っている魚の数。タップで開いて中を並べ替えられる。"
+
+#: scripts/ui/explainers.gd
+msgid "Sinoi's level"
+msgstr "シノイのレベル"
+
+#: scripts/ui/explainers.gd
+msgid "Every fish Sinoi lands gives him experience. Each new level gives a skill point. When the icon is gold, a point is waiting: tap to spend it."
+msgstr "魚を釣り上げるたびにシノイは経験を積む。レベルが上がるたびにスキルポイントが1つ。アイコンが金色ならポイントが待っている：タップして使おう。"
+
+#: scripts/ui/explainers.gd
+msgid "Money"
+msgstr "お金"
+
+#: scripts/ui/explainers.gd
+msgid "Sinoi's money, counted in balls: pearls, then amethysts, aquamarines and sapphires. Tap it to see what each ball is worth."
+msgstr "シノイのお金はボールで数える：パール、アメジスト、アクアマリン、サファイア。タップすると各ボールの価値がわかる。"
+
+#: scripts/ui/explainers.gd
+msgid "Each fish that bites uses one bar, caught or not. When it runs out, the trip ends. Sleeping fills it up again."
+msgstr "魚がかかるたびに1本使う。釣れても釣れなくても。なくなると釣りは終わり。眠るとまた満タンになる。"
+
+#: scripts/ui/explainers.gd
+msgid "The season changes which fish bite and what the weather is like. Tap to open the calendar."
+msgstr "季節によって、かかる魚と天気が変わる。タップでカレンダーを開く。"
+
+#: scripts/ui/explainers.gd
+msgid "Today"
+msgstr "今日"
+
+#: scripts/ui/explainers.gd
+msgid "The date in the Vraki calendar. A new day starts when Sinoi sleeps. Tap to open the calendar."
+msgstr "ヴラキ暦の日付。シノイが眠ると新しい日になる。タップでカレンダーを開く。"
+
+#: scripts/ui/explainers.gd
+msgid "Today's weather where Sinoi is. It changes which fish bite and how hard they fight. Tap to see more about it."
+msgstr "シノイがいる場所の今日の天気。かかる魚や、魚の手ごわさが変わる。タップでくわしく見られる。"
+
+#: scripts/ui/explainers.gd
+msgid "Sell fish and buy gear. Prices change every day, and every market pays its own. A ! means it buys Hash fish."
+msgstr "魚を売って、道具を買う。値段は毎日変わり、市場ごとにちがう。! はハッシュの魚を買い取る印。"
+
+#: scripts/ui/explainers.gd
+msgid "Sleep here to end the day and fill your energy. Better rooms cost more and give more."
+msgstr "ここで眠ると一日が終わり、体力が満タンになる。いい部屋ほど高く、効き目も大きい。"
+
+#: scripts/ui/explainers.gd
+msgid "Home"
+msgstr "家"
+
+#: scripts/ui/explainers.gd
+msgid "Sinoi's home in Sanbi. Sleep here for free to end the day and fill your energy."
+msgstr "サンビにあるシノイの家。ここなら無料で眠れて、一日が終わり体力も満タンになる。"
+
+#: scripts/ui/explainers.gd
+msgid "Borrow money from Forway, with no deadline. While you owe it, Forway takes part of every sale. You can also pay it back here, and hand in Hash fish for bounties. Closed on Forrday."
+msgstr "フォーウェイからお金を借りる。期限なし。借りている間は、売り上げの一部をフォーウェイが取る。ここで返済もできるし、ハッシュの魚を渡して賞金ももらえる。フォーデイは休み。"
+
+#: scripts/ui/explainers.gd
+msgid "Borrow money fast. Pay it back on time, or the sharks get dangerous."
+msgstr "すぐにお金を借りられる。期限までに返さないと、高利貸しが危険になる。"
+
+#: scripts/ui/explainers.gd
+msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
+msgstr "ここに市場はない。クルロが魚をほかの魚や宝物と交換してくれる。一日に数件。"
+
+#: scripts/ui/explainers.gd
+msgid "The kind of water to fish in. Each one has its own fish."
+msgstr "釣る水の種類。それぞれに違う魚がいる。"
+
+#: scripts/ui/explainers.gd
+msgid "Fish by day or by night. Night brings harder fish, like the Hash fish, and pays more."
+msgstr "昼に釣るか夜に釣るか。夜はハッシュの魚など手ごわい魚が出るが、高く売れる。"
+
+#: scripts/ui/explainers.gd
+msgid "Go fishing"
+msgstr "釣りに行く"
+
+#: scripts/ui/explainers.gd
+msgid "Pay the fee and fish here until your energy runs out."
+msgstr "料金を払って、体力がなくなるまでここで釣る。"
+
+#: scripts/ui/explainers.gd
+msgid "Travel"
+msgstr "旅に出る"
+
+#: scripts/ui/explainers.gd
+msgid "Go to this place. It costs money for every circle on the way."
+msgstr "この場所へ行く。道中の丸ひとつごとにお金がかかる。"
+
+#: scripts/ui/explainers.gd
+msgid "Move fish up onto the buyer's crate to sell them. The chips show today's prices here. Fish left in your backpack are kept."
+msgstr "魚を上の買い手の箱へ動かすと売れる。チップはここの今日の値段。バックパックに残した魚はそのまま持っておける。"
+
+#: scripts/ui/explainers.gd
+msgid "Move a rod down into your backpack to buy it. It replaces yours. Heavier rods land bigger fish; better balls make fights easier."
+msgstr "竿を下のバックパックへ動かすと買える。今の竿と入れ替わる。重い竿ほど大きな魚を釣り上げ、いいボールほど戦いが楽になる。"
+
+#: scripts/ui/explainers.gd
+msgid "A reel gives every hooked fish a head start. Move one down to buy it; it replaces yours."
+msgstr "リールは、かかった魚に先手を取らせてくれる。下へ動かすと買える。今のリールと入れ替わる。"
+
+#: scripts/ui/explainers.gd
+msgid "Small extras: better fish, more money, rarer fish. Sinoi can carry one of each."
+msgstr "ちょっとしたおまけ：いい魚、多めのお金、めずらしい魚。シノイは各1つまで持てる。"
+
+#: scripts/ui/explainers.gd
+msgid "A bigger backpack holds more fish. Pick one and your backpack grows."
+msgstr "大きいバックパックほど魚がたくさん入る。選ぶとバックパックが広がる。"
+
+#: scripts/ui/explainers.gd
+msgid "Gifts and treasures you've found. Tap one to add it to the sale."
+msgstr "見つけた贈り物や宝物。タップすると売る品に加わる。"
+
+#: scripts/ui/explainers.gd
+msgid "Moves every fish this market buys onto the crate."
+msgstr "この市場が買う魚をすべて箱に入れる。"
+
+#: scripts/ui/explainers.gd
+msgid "Deal"
+msgstr "取引"
+
+#: scripts/ui/explainers.gd
+msgid "Sells and buys everything on the counter at once. Nothing happens until you press it."
+msgstr "カウンターの上のものを一度に売り買いする。押すまで何も起きない。"
+
+#: scripts/ui/explainers.gd
+msgid "Drag a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."
+msgstr "魚や道具をここにドラッグすると説明が見られる。道具はシノイが持っているものと比べられる。"
+
+#: scripts/ui/explainers.gd
+msgid "Quality"
+msgstr "品質"
+
+#: scripts/ui/explainers.gd
+msgid "Size"
+msgstr "大きさ"
+
+#: scripts/ui/explainers.gd
+msgid "Weight"
+msgstr "重さ"
+
+#: scripts/ui/explainers.gd
+msgid "Your rod"
+msgstr "あなたの竿"
+
+#: scripts/ui/explainers.gd
+msgid "lands it"
+msgstr "釣り上げられる"
+
+#: scripts/ui/explainers.gd
+msgid "too heavy"
+msgstr "重すぎる"
+
+#: scripts/ui/explainers.gd
+msgid "Here"
+msgstr "ここでは"
+
+#: scripts/ui/explainers.gd
+msgid "Today here"
+msgstr "今日のここ"
+
+#: scripts/ui/explainers.gd
+msgid "Sinoi's old one, left on the counter. Take it back to keep it."
+msgstr "シノイの古いもの。カウンターに置いてある。取り戻せば手元に残る。"
+
+#: scripts/ui/explainers.gd
+msgid "Room"
+msgstr "場所"
+
+#: scripts/ui/explainers.gd
+msgid "Now"
+msgstr "今"
+
+#: scripts/ui/explainers.gd
+msgid "With it"
+msgstr "付けると"
+
+#: scripts/ui/explainers.gd
+msgid "This"
+msgstr "これ"
+
+#: scripts/ui/explainers.gd
+msgid "Lands up to"
+msgstr "釣り上げられる重さ"
+
+#: scripts/ui/explainers.gd
+msgid "Fights easier"
+msgstr "戦いが楽に"
+
+#: scripts/ui/explainers.gd
+msgid "Head start"
+msgstr "先手"
+
+#: scripts/ui/explainers.gd
+msgid "Better fish"
+msgstr "いい魚"
+
+#: scripts/ui/explainers.gd
+msgid "More money"
+msgstr "多めのお金"
+
+#: scripts/ui/explainers.gd
+msgid "Rarer fish"
+msgstr "めずらしい魚"
 
 #: scripts/ui/festival_notice.gd
 #, c-format

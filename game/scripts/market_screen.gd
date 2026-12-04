@@ -7,6 +7,10 @@ extends Control
 ## backpack and trinkets are picked from cards. After a trip, Sleep ends the
 ## day; opened from the map, Back returns there. The rules live in
 ## MarketCounter (scripts/map/market_counter.gd).
+##
+## Holding anything explains it (issue #247), and the ? box next to "Your
+## backpack" explains whatever is dragged into it: a fish's stats and price,
+## or gear compared with what Sinoi carries (Explainers in ui/explainers.gd).
 
 const TABS := ["fish", "rods", "reels", "tackle", "bags", "trinkets"]
 const FIXED_H := 142.0   # everything on screen but the two grids, at most
@@ -26,6 +30,7 @@ var _info: HBoxContainer
 var _all: Button
 var _deal: Button
 var _shown := {}              # the piece the chips are about (a gear stall)
+var _help: Button             # the ? box
 
 
 func _ready() -> void:
@@ -86,6 +91,7 @@ func _ready() -> void:
 		b.pressed.connect(_pick_tab.bind(id))
 		tabs.add_child(b)
 		_tabs[id] = b
+		Explain.attach(b, func() -> Dictionary: return Explainers.stall(id))
 
 	# The space a small backpack leaves goes above the counter, so the grids
 	# and the Deal button sit near the thumbs.
@@ -110,9 +116,23 @@ func _ready() -> void:
 	_cards.add_theme_constant_override("separation", 2)
 	_cards_scroll.add_child(_cards)
 
+	var mid := HBoxContainer.new()
+	mid.add_theme_constant_override("separation", 3)
+	column.add_child(mid)
 	var yours := UiParts.small_label(Color("9fc3d6"))
 	yours.text = tr("Your backpack")
-	column.add_child(yours)
+	yours.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	yours.size_flags_vertical = Control.SIZE_SHRINK_END
+	mid.add_child(yours)
+	# The ? box (issue #247): drag something into it to learn about it.
+	_help = Button.new()
+	_help.text = "?"
+	_help.focus_mode = Control.FOCUS_NONE
+	_help.custom_minimum_size = Vector2(18, 16)
+	_help.add_theme_font_size_override("font_size", 9)
+	_help.tooltip_text = tr("Drag something here to learn about it")
+	_help.pressed.connect(func(): ExplainDialog.show_for(self, Explainers.help_box()))
+	mid.add_child(_help)
 	_mine_view = _view()
 	column.add_child(_mine_view)
 
@@ -130,9 +150,11 @@ func _ready() -> void:
 	_all.add_theme_font_size_override("font_size", 8)
 	_all.pressed.connect(_on_all_fish)
 	row.add_child(_all)
+	Explain.attach(_all, func() -> Dictionary: return Explainers.all_fish())
 	_deal = Money.button(tr("Sell: %s"), [0], _on_deal)
 	_deal.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(_deal)
+	Explain.attach(_deal, func() -> Dictionary: return Explainers.deal())
 	if Market.after_trip:
 		var sleep := Button.new()
 		sleep.text = tr("Sleep")
@@ -141,13 +163,27 @@ func _ready() -> void:
 		row.add_child(sleep)
 
 	_stall_view.tapped.connect(func(p): _down(p))
-	_stall_view.dropped_away.connect(func(p, at): _down(p, _mine_view.landing_for(str(p.item), int(p.rot), at), int(p.rot)))
-	_stall_view.dragging.connect(func(p, at): _mine_view.show_ghost(str(p.item), int(p.rot), at))
+	_stall_view.dropped_away.connect(func(p, at):
+		if _over_help(_stall_view, p, at):
+			_explain(p)
+		else:
+			_down(p, _mine_view.landing_for(str(p.item), int(p.rot), at), int(p.rot)))
+	_stall_view.dragging.connect(func(p, at):
+		_mine_view.show_ghost(str(p.item), int(p.rot), at)
+		_light_help(_over_help(_stall_view, p, at)))
+	_stall_view.held.connect(_explain)
 	_stall_view.touched.connect(_about)
 	_stall_view.changed.connect(_refresh)
 	_mine_view.tapped.connect(func(p): _up(p))
-	_mine_view.dropped_away.connect(func(p, at): _up(p, _stall_view.landing_for(str(p.item), int(p.rot), at), int(p.rot)))
-	_mine_view.dragging.connect(func(p, at): _stall_view.show_ghost(str(p.item), int(p.rot), at))
+	_mine_view.dropped_away.connect(func(p, at):
+		if _over_help(_mine_view, p, at):
+			_explain(p)
+		else:
+			_up(p, _stall_view.landing_for(str(p.item), int(p.rot), at), int(p.rot)))
+	_mine_view.dragging.connect(func(p, at):
+		_stall_view.show_ghost(str(p.item), int(p.rot), at)
+		_light_help(_over_help(_mine_view, p, at)))
+	_mine_view.held.connect(_explain)
 	_mine_view.touched.connect(_about)
 	_mine_view.changed.connect(_refresh)
 	_stall_view.dimmed = func(p: Dictionary) -> bool: return p.get("left", false)
@@ -158,8 +194,29 @@ func _ready() -> void:
 func _view() -> BackpackView:
 	var v := BackpackView.new()
 	v.trades = true
+	v.explains = true
 	v.show_hand = false
 	return v
+
+
+# --- The ? box (issue #247) -------------------------------------------------------------------
+
+## True if a piece dragged in `view`, drawn at `top_left`, has its middle over the ? box.
+func _over_help(view: BackpackView, piece: Dictionary, top_left: Vector2) -> bool:
+	var box := Vector2(Backpack.box(view.bag.cells_of(piece)) * view.cell_px())
+	return _help.get_global_rect().grow(4.0).has_point(top_left + box / 2.0)
+
+
+func _light_help(on: bool) -> void:
+	_help.modulate = Color("ffd166") if on else Color.WHITE
+
+
+## Explains a piece: a fish's stats and price here, or gear compared with his.
+func _explain(piece: Dictionary) -> void:
+	_light_help(false)
+	_stall_view.show_ghost("", 0, Vector2.ZERO)
+	_mine_view.show_ghost("", 0, Vector2.ZERO)
+	ExplainDialog.show_for(self, Explainers.piece(_save, _place, piece))
 
 
 ## Fits both grids on the screen: the biggest cell (16 px at most) that

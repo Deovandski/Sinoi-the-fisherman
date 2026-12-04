@@ -291,6 +291,7 @@ msgstr "< Mapa"
 
 #: scripts/barter_screen.gd
 #: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 msgid "Barter with a Cruro"
 msgstr "Trueque con un Cruro"
 
@@ -450,6 +451,7 @@ msgstr "Partida reiniciada."
 
 #: scripts/embassy_screen.gd
 #: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 msgid "Forway embassy"
 msgstr "Embajada de Forway"
 
@@ -576,6 +578,7 @@ msgstr "Se rompió"
 #: scripts/fight/modes/beat_notes.gd
 #: scripts/fish_test.gd
 #: scripts/touch_test.gd
+#: scripts/ui/explain_dialog.gd
 msgid "OK"
 msgstr "Vale"
 
@@ -1376,6 +1379,11 @@ msgid "Your backpack"
 msgstr "Tu mochila"
 
 #: scripts/market_screen.gd
+msgid "Drag something here to learn about it"
+msgstr "Arrastra algo aquí para saber más"
+
+#: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "All fish"
 msgstr "Todos los peces"
 
@@ -1385,27 +1393,33 @@ msgid "Sell: %s"
 msgstr "Vender: %s"
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Fish"
 msgstr "Peces"
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Rods"
 msgstr "Cañas"
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Reels"
 msgstr "Carretes"
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Tackle"
 msgstr "Aparejos"
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Backpacks"
 msgstr "Mochilas"
 
 #: scripts/market_screen.gd
 #: scripts/sinoi_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Trinkets"
 msgstr "Baratijas"
 
@@ -1420,6 +1434,7 @@ msgid "Yours: %s"
 msgstr "Tuyo: %s"
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "not wanted"
 msgstr "no lo quieren"
 
@@ -1434,6 +1449,7 @@ msgid "%s: %s against this market's usual price today."
 msgstr "%s: %s respecto al precio habitual de este mercado hoy."
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Yours"
 msgstr "Tuyo"
 
@@ -1559,6 +1575,7 @@ msgid "Go fishing nearby"
 msgstr "Pescar cerca"
 
 #: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 msgid "Where"
 msgstr "Dónde"
 
@@ -1568,6 +1585,7 @@ msgid "%s only"
 msgstr "Solo %s"
 
 #: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 msgid "When"
 msgstr "Cuándo"
 
@@ -1605,6 +1623,7 @@ msgstr[0] "%d día de retraso."
 msgstr[1] "%d días de retraso."
 
 #: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 msgid "Market"
 msgstr "Mercado"
 
@@ -1613,6 +1632,7 @@ msgid "Market: buys Hash fish, and pays extra"
 msgstr "Mercado: compra peces Hash, y paga más"
 
 #: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 msgid "Inn"
 msgstr "Posada"
 
@@ -1622,6 +1642,7 @@ msgstr "Embajada de Forway: cerrada en Forrday"
 
 #: scripts/play_map.gd
 #: scripts/shark_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Loan shark"
 msgstr "Usurero"
 
@@ -1674,6 +1695,7 @@ msgstr "¿Te faltan Pearls? La embajada de Forway presta."
 
 #: scripts/play_map.gd
 #: scripts/sinoi_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Energy"
 msgstr "Energía"
 
@@ -2189,6 +2211,235 @@ msgstr "Fácil"
 #: scripts/ui/difficulty_slider.gd
 msgid "Hard"
 msgstr "Difícil"
+
+#: scripts/ui/explain_dialog.gd
+#, c-format
+msgid "Price: %s"
+msgstr "Precio: %s"
+
+#: scripts/ui/explainers.gd
+msgid "The loan sharks"
+msgstr "Los prestamistas"
+
+#: scripts/ui/explainers.gd
+msgid "The loan sharks took Itanema. Pay back everything you owe before the last day to get her back. The bar shows how many days are left."
+msgstr "Los prestamistas tienen a Itanema. Devuelve todo lo que debes antes del último día para recuperarla. La barra muestra cuántos días quedan."
+
+#: scripts/ui/explainers.gd
+msgid "You borrowed from a loan shark. Pay it back at a loan shark in the same region before it's due. Once a loan is late, the bar fills: green, then amber, then red. The fuller it is, the likelier the sharks come for Itanema at night. Nari Gel hides Sinoi for a few nights, but it makes them angrier. Tap the card for today's numbers."
+msgstr "Pediste dinero a un prestamista. Devuélvelo a un prestamista de la misma región antes de que venza. Cuando un préstamo se retrasa, la barra se llena: verde, luego ámbar, luego rojo. Cuanto más llena, más probable es que vengan de noche a por Itanema. El Nari Gel esconde a Sinoi unas noches, pero los enfada más. Toca la tarjeta para ver los números de hoy."
+
+#: scripts/ui/explainers.gd
+msgid "Backpack"
+msgstr "Mochila"
+
+#: scripts/ui/explainers.gd
+msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Tap to open it and move things around."
+msgstr "Todo lo que lleva Sinoi: sus peces y su equipo. El número es cuántos peces hay dentro. Tócala para abrirla y mover las cosas."
+
+#: scripts/ui/explainers.gd
+msgid "Sinoi's level"
+msgstr "Nivel de Sinoi"
+
+#: scripts/ui/explainers.gd
+msgid "Every fish Sinoi lands gives him experience. Each new level gives a skill point. When the icon is gold, a point is waiting: tap to spend it."
+msgstr "Cada pez que Sinoi saca le da experiencia. Cada nivel nuevo da un punto de habilidad. Cuando el icono es dorado, hay un punto esperando: tócalo para gastarlo."
+
+#: scripts/ui/explainers.gd
+msgid "Money"
+msgstr "Dinero"
+
+#: scripts/ui/explainers.gd
+msgid "Sinoi's money, counted in balls: pearls, then amethysts, aquamarines and sapphires. Tap it to see what each ball is worth."
+msgstr "El dinero de Sinoi, contado en bolas: Pearl, luego Amethyst, Aquamarine y Sapphire. Tócalo para ver cuánto vale cada bola."
+
+#: scripts/ui/explainers.gd
+msgid "Each fish that bites uses one bar, caught or not. When it runs out, the trip ends. Sleeping fills it up again."
+msgstr "Cada pez que pica gasta una barra, lo saques o no. Cuando se acaban, termina la salida. Dormir las vuelve a llenar."
+
+#: scripts/ui/explainers.gd
+msgid "The season changes which fish bite and what the weather is like. Tap to open the calendar."
+msgstr "La estación cambia qué peces pican y cómo es el tiempo. Toca para abrir el calendario."
+
+#: scripts/ui/explainers.gd
+msgid "Today"
+msgstr "Hoy"
+
+#: scripts/ui/explainers.gd
+msgid "The date in the Vraki calendar. A new day starts when Sinoi sleeps. Tap to open the calendar."
+msgstr "La fecha en el calendario vraki. Un día nuevo empieza cuando Sinoi duerme. Toca para abrir el calendario."
+
+#: scripts/ui/explainers.gd
+msgid "Today's weather where Sinoi is. It changes which fish bite and how hard they fight. Tap to see more about it."
+msgstr "El tiempo de hoy donde está Sinoi. Cambia qué peces pican y lo fuerte que luchan. Toca para saber más."
+
+#: scripts/ui/explainers.gd
+msgid "Sell fish and buy gear. Prices change every day, and every market pays its own. A ! means it buys Hash fish."
+msgstr "Vende peces y compra equipo. Los precios cambian cada día, y cada mercado paga lo suyo. Un ! significa que compra peces Hash."
+
+#: scripts/ui/explainers.gd
+msgid "Sleep here to end the day and fill your energy. Better rooms cost more and give more."
+msgstr "Duerme aquí para terminar el día y llenar tu energía. Las mejores habitaciones cuestan más y dan más."
+
+#: scripts/ui/explainers.gd
+msgid "Home"
+msgstr "Casa"
+
+#: scripts/ui/explainers.gd
+msgid "Sinoi's home in Sanbi. Sleep here for free to end the day and fill your energy."
+msgstr "La casa de Sinoi en Sanbi. Duerme aquí gratis para terminar el día y llenar tu energía."
+
+#: scripts/ui/explainers.gd
+msgid "Borrow money from Forway, with no deadline. While you owe it, Forway takes part of every sale. You can also pay it back here, and hand in Hash fish for bounties. Closed on Forrday."
+msgstr "Pide dinero a Forway, sin plazo. Mientras le debas, Forway se queda parte de cada venta. Aquí también puedes devolverlo y entregar peces Hash por recompensas. Cerrado el Forrday."
+
+#: scripts/ui/explainers.gd
+msgid "Borrow money fast. Pay it back on time, or the sharks get dangerous."
+msgstr "Pide dinero rápido. Devuélvelo a tiempo o los prestamistas se vuelven peligrosos."
+
+#: scripts/ui/explainers.gd
+msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
+msgstr "Aquí no hay mercado. Un Cruro cambia peces por otros peces o tesoros, unas pocas ofertas al día."
+
+#: scripts/ui/explainers.gd
+msgid "The kind of water to fish in. Each one has its own fish."
+msgstr "El tipo de agua donde pescar. Cada una tiene sus propios peces."
+
+#: scripts/ui/explainers.gd
+msgid "Fish by day or by night. Night brings harder fish, like the Hash fish, and pays more."
+msgstr "Pesca de día o de noche. La noche trae peces más difíciles, como los Hash, y paga más."
+
+#: scripts/ui/explainers.gd
+msgid "Go fishing"
+msgstr "Ir a pescar"
+
+#: scripts/ui/explainers.gd
+msgid "Pay the fee and fish here until your energy runs out."
+msgstr "Paga la tarifa y pesca aquí hasta que se te acabe la energía."
+
+#: scripts/ui/explainers.gd
+msgid "Travel"
+msgstr "Viajar"
+
+#: scripts/ui/explainers.gd
+msgid "Go to this place. It costs money for every circle on the way."
+msgstr "Ve a este lugar. Cada círculo del camino cuesta dinero."
+
+#: scripts/ui/explainers.gd
+msgid "Move fish up onto the buyer's crate to sell them. The chips show today's prices here. Fish left in your backpack are kept."
+msgstr "Sube los peces a la caja del comprador para venderlos. Las fichas muestran los precios de hoy aquí. Los peces que dejes en la mochila se quedan contigo."
+
+#: scripts/ui/explainers.gd
+msgid "Move a rod down into your backpack to buy it. It replaces yours. Heavier rods land bigger fish; better balls make fights easier."
+msgstr "Baja una caña a tu mochila para comprarla. Sustituye a la tuya. Las cañas más pesadas sacan peces más grandes; mejores bolas hacen las peleas más fáciles."
+
+#: scripts/ui/explainers.gd
+msgid "A reel gives every hooked fish a head start. Move one down to buy it; it replaces yours."
+msgstr "Un carrete da ventaja a cada pez enganchado. Baja uno para comprarlo; sustituye al tuyo."
+
+#: scripts/ui/explainers.gd
+msgid "Small extras: better fish, more money, rarer fish. Sinoi can carry one of each."
+msgstr "Pequeños extras: mejores peces, más dinero, peces más raros. Sinoi puede llevar uno de cada."
+
+#: scripts/ui/explainers.gd
+msgid "A bigger backpack holds more fish. Pick one and your backpack grows."
+msgstr "Una mochila más grande lleva más peces. Elige una y tu mochila crece."
+
+#: scripts/ui/explainers.gd
+msgid "Gifts and treasures you've found. Tap one to add it to the sale."
+msgstr "Regalos y tesoros que has encontrado. Toca uno para añadirlo a la venta."
+
+#: scripts/ui/explainers.gd
+msgid "Moves every fish this market buys onto the crate."
+msgstr "Pone en la caja todos los peces que compra este mercado."
+
+#: scripts/ui/explainers.gd
+msgid "Deal"
+msgstr "Trato"
+
+#: scripts/ui/explainers.gd
+msgid "Sells and buys everything on the counter at once. Nothing happens until you press it."
+msgstr "Vende y compra todo lo del mostrador de una vez. No pasa nada hasta que lo pulses."
+
+#: scripts/ui/explainers.gd
+msgid "Drag a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."
+msgstr "Arrastra aquí un pez o una pieza de equipo para saber más. El equipo se compara con el de Sinoi."
+
+#: scripts/ui/explainers.gd
+msgid "Quality"
+msgstr "Calidad"
+
+#: scripts/ui/explainers.gd
+msgid "Size"
+msgstr "Tamaño"
+
+#: scripts/ui/explainers.gd
+msgid "Weight"
+msgstr "Peso"
+
+#: scripts/ui/explainers.gd
+msgid "Your rod"
+msgstr "Tu caña"
+
+#: scripts/ui/explainers.gd
+msgid "lands it"
+msgstr "lo saca"
+
+#: scripts/ui/explainers.gd
+msgid "too heavy"
+msgstr "demasiado pesado"
+
+#: scripts/ui/explainers.gd
+msgid "Here"
+msgstr "Aquí"
+
+#: scripts/ui/explainers.gd
+msgid "Today here"
+msgstr "Hoy aquí"
+
+#: scripts/ui/explainers.gd
+msgid "Sinoi's old one, left on the counter. Take it back to keep it."
+msgstr "La vieja de Sinoi, dejada en el mostrador. Recógela para quedártela."
+
+#: scripts/ui/explainers.gd
+msgid "Room"
+msgstr "Espacio"
+
+#: scripts/ui/explainers.gd
+msgid "Now"
+msgstr "Ahora"
+
+#: scripts/ui/explainers.gd
+msgid "With it"
+msgstr "Con esto"
+
+#: scripts/ui/explainers.gd
+msgid "This"
+msgstr "Esta"
+
+#: scripts/ui/explainers.gd
+msgid "Lands up to"
+msgstr "Saca hasta"
+
+#: scripts/ui/explainers.gd
+msgid "Fights easier"
+msgstr "Peleas más fáciles"
+
+#: scripts/ui/explainers.gd
+msgid "Head start"
+msgstr "Ventaja"
+
+#: scripts/ui/explainers.gd
+msgid "Better fish"
+msgstr "Mejores peces"
+
+#: scripts/ui/explainers.gd
+msgid "More money"
+msgstr "Más dinero"
+
+#: scripts/ui/explainers.gd
+msgid "Rarer fish"
+msgstr "Peces más raros"
 
 #: scripts/ui/festival_notice.gd
 #, c-format
