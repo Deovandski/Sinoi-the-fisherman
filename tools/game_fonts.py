@@ -12,6 +12,11 @@ list shows them all).
     python3 tools/game_fonts.py           # rewrite game/assets/fonts/ (needs fontTools and the Noto sources)
     python3 tools/game_fonts.py --check   # exit 1 if a translation uses a character its font lacks (CI)
 
+Every fallback's line metrics are set to the default font's (ascent 1.069 em,
+descent 0.293 em, no line gap; issue #220): Godot takes a line's height from
+the tallest font in the chain, and Noto Sans Arabic's tall line made every
+button in the game taller, in every language.
+
 Run it after every translation batch. Sources (all SIL Open Font License 1.1,
 see game/assets/fonts/OFL.txt):
 - Noto Sans CJK (SC, JP, KR): the system's NotoSansCJK-Regular.ttc (fonts-noto-cjk),
@@ -41,6 +46,9 @@ FONTS = {
     "noto_sans_thai.ttf": (("google", "notosansthai/NotoSansThai%5Bwdth,wght%5D.ttf"), ["th"]),
     "noto_sans_devanagari.ttf": (("google", "notosansdevanagari/NotoSansDevanagari%5Bwdth,wght%5D.ttf"), ["hi"]),
 }
+# The default font's line, in em (Godot's built-in font: 8 + 3 px at size 7).
+ASCENT = 1.069
+DESCENT = 0.293
 COMMON = "0123456789 .,:;!?%()[]-+/'\"’…—×·"
 
 
@@ -87,6 +95,24 @@ def source_font(src: tuple, cjk: str, cache: Path):
     return font
 
 
+def fit_metrics(font) -> None:
+    """Gives the font the default font's line (ascent, descent, no gap)."""
+    upm = font["head"].unitsPerEm
+    asc, desc = round(ASCENT * upm), round(DESCENT * upm)
+    hhea = font["hhea"]
+    hhea.ascent, hhea.descent, hhea.lineGap = asc, -desc, 0
+    os2 = font["OS/2"]
+    os2.sTypoAscender, os2.sTypoDescender, os2.sTypoLineGap = asc, -desc, 0
+    os2.usWinAscent, os2.usWinDescent = asc, desc
+    if os2.version >= 4:
+        os2.fsSelection |= 1 << 7   # USE_TYPO_METRICS
+
+
+def metrics_fit(font) -> bool:
+    upm = font["head"].unitsPerEm
+    return font["hhea"].ascent == round(ASCENT * upm) and font["hhea"].descent == -round(DESCENT * upm) and font["hhea"].lineGap == 0
+
+
 def build(cjk: str, cache: Path) -> None:
     from fontTools import subset
     OUT.mkdir(parents=True, exist_ok=True)
@@ -103,6 +129,7 @@ def build(cjk: str, cache: Path) -> None:
         sub.populate(unicodes=[ord(c) for c in chars])
         sub.subset(font)
         font.flavor = None
+        fit_metrics(font)
         font.save(OUT / name)
         print(f"{name}: {len(chars)} characters, {(OUT / name).stat().st_size // 1024} KB")
 
@@ -110,11 +137,15 @@ def build(cjk: str, cache: Path) -> None:
 def check() -> int:
     from fontTools.ttLib import TTFont
     covered = {}
+    bad = 0
     for name in FONTS:
         path = OUT / name
-        covered[name] = set(TTFont(path).getBestCmap().keys()) if path.exists() else set()
+        font = TTFont(path) if path.exists() else None
+        covered[name] = set(font.getBestCmap().keys()) if font else set()
+        if font and not metrics_fit(font):
+            bad += 1
+            print(f"{name}: its line is taller than the default font's, so every button grows (run python3 tools/game_fonts.py)")
     everything = set().union(*covered.values())
-    bad = 0
     for lang in LANGUAGES:
         missing = sorted({c for c in po_text(lang) + names() if needs_font(c) and ord(c) not in everything})
         if missing:

@@ -137,6 +137,12 @@ func _ready() -> void:
 
 	_danger = DangerBar.new()
 	add_child(_danger)
+	# The map and the danger card start under the top bar, however tall its
+	# buttons come out (issue #220).
+	top.resized.connect(func():
+		var bottom := top.position.y + top.size.y
+		_map.offset_top = maxf(18.0, bottom + 1.0)
+		_danger.place_at(_map.offset_top + 1.0))
 
 	Sound.music_for("world", "", Seasons.now(SaveManager.data))
 	_map.here = str(SaveManager.data.get("location", Travel.start()))

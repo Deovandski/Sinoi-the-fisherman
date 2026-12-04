@@ -11,7 +11,7 @@ extends Control
 ##   var bar := DangerBar.new()
 ##   add_child(bar)
 ##   bar.refresh(SaveManager.data)      # after anything that changes the loans
-##   bar.place_at(STAGE_TOP + 20)        # optional: where its top goes (default 17)
+##   bar.place_at(STAGE_TOP + 20)        # optional: where its top goes (default 19, under the top bar)
 ##
 ## It hides itself when there's no shark loan. While the sharks hold Itanema
 ## (issue #152) the meter is a red countdown instead: it empties as the days
@@ -39,7 +39,7 @@ func _init() -> void:
 	anchor_right = 1.0
 	offset_right = -2
 	offset_left = -2 - W
-	place_at(17)
+	place_at(19)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	visible = false
