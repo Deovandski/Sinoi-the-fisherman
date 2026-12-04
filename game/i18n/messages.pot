@@ -10,7 +10,7 @@ msgstr ""
 
 #: scripts/achievements_screen.gd:24
 #: scripts/ai_info_screen.gd:27
-#: scripts/play_map.gd:57
+#: scripts/play_map.gd:61
 #: scripts/support_screen.gd:32
 msgid "< Home"
 msgstr ""
@@ -74,15 +74,15 @@ msgid "%s (%d)"
 msgstr ""
 
 #: scripts/assets_screen.gd:95
-#: scripts/play_map.gd:326
-#: scripts/play_map.gd:346
+#: scripts/play_map.gd:343
+#: scripts/play_map.gd:363
 #: scripts/trip_screen.gd:146
 msgid "Night"
 msgstr ""
 
 #: scripts/assets_screen.gd:95
-#: scripts/play_map.gd:324
-#: scripts/play_map.gd:346
+#: scripts/play_map.gd:341
+#: scripts/play_map.gd:363
 #: scripts/trip_screen.gd:146
 msgid "Day"
 msgstr ""
@@ -289,8 +289,8 @@ msgid "< Map"
 msgstr ""
 
 #: scripts/calendar_screen.gd:44
-#: scripts/play_map.gd:112
-#: scripts/play_map.gd:115
+#: scripts/play_map.gd:124
+#: scripts/play_map.gd:127
 msgid "Calendar"
 msgstr ""
 
@@ -376,7 +376,7 @@ msgid "Save reset."
 msgstr ""
 
 #: scripts/embassy_screen.gd:38
-#: scripts/play_map.gd:396
+#: scripts/play_map.gd:413
 msgid "Forway embassy"
 msgstr ""
 
@@ -933,7 +933,7 @@ msgstr ""
 
 #: scripts/inn_screen.gd:56
 #: scripts/market_screen.gd:94
-#: scripts/play_map.gd:498
+#: scripts/play_map.gd:515
 #: scripts/trip_screen.gd:304
 msgid "Sleep"
 msgstr ""
@@ -949,7 +949,7 @@ msgid "%s lasts until he sleeps again."
 msgstr ""
 
 #: scripts/inn_screen.gd:90
-#: scripts/play_map.gd:394
+#: scripts/play_map.gd:411
 msgid "Sleep at home (free)"
 msgstr ""
 
@@ -1280,146 +1280,146 @@ msgstr[1] ""
 msgid "Sold for %s; Forway took %s."
 msgstr ""
 
-#: scripts/play_map.gd:74
+#: scripts/play_map.gd:78
 #, c-format
 msgid "Level %d: a skill point to spend"
 msgstr ""
 
-#: scripts/play_map.gd:74
+#: scripts/play_map.gd:78
 #: scripts/sinoi_screen.gd:58
 #, c-format
 msgid "Level %d"
 msgstr ""
 
-#: scripts/play_map.gd:121
+#: scripts/play_map.gd:133
 msgid "Today's weather here"
 msgstr ""
 
-#: scripts/play_map.gd:215
+#: scripts/play_map.gd:232
 msgid "Close"
 msgstr ""
 
-#: scripts/play_map.gd:231
+#: scripts/play_map.gd:248
 #, c-format
 msgid "%s today. %s"
 msgstr ""
 
-#: scripts/play_map.gd:247
+#: scripts/play_map.gd:264
 #, c-format
 msgid "%s: %s"
 msgstr ""
 
-#: scripts/play_map.gd:260
+#: scripts/play_map.gd:277
 msgid "Sensed ahead:"
 msgstr ""
 
-#: scripts/play_map.gd:277
+#: scripts/play_map.gd:294
 msgid "Its market buys Hash fish, and pays extra."
 msgstr ""
 
-#: scripts/play_map.gd:291
+#: scripts/play_map.gd:308
 msgid "The White Roundie festival is on!"
 msgstr ""
 
-#: scripts/play_map.gd:293
+#: scripts/play_map.gd:310
 #, c-format
 msgid "The White Roundie festival starts in %d day."
 msgid_plural "The White Roundie festival starts in %d days."
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/play_map.gd:297
+#: scripts/play_map.gd:314
 msgid "A White Roundie is on the shore!"
 msgstr ""
 
-#: scripts/play_map.gd:306
+#: scripts/play_map.gd:323
 #, c-format
 msgid "%s: %s, until he sleeps again."
 msgstr ""
 
-#: scripts/play_map.gd:306
+#: scripts/play_map.gd:323
 #, c-format
 msgid "%s, until he sleeps again."
 msgstr ""
 
-#: scripts/play_map.gd:309
+#: scripts/play_map.gd:326
 msgid "Nothing to fish here yet."
 msgstr ""
 
-#: scripts/play_map.gd:310
+#: scripts/play_map.gd:327
 #: scripts/world_map.gd:140
 #, c-format
 msgid "Water: %s"
 msgstr ""
 
-#: scripts/play_map.gd:315
+#: scripts/play_map.gd:332
 msgid "Go fishing nearby"
 msgstr ""
 
-#: scripts/play_map.gd:329
+#: scripts/play_map.gd:346
 #, c-format
 msgid "Go fishing: %s"
 msgstr ""
 
-#: scripts/play_map.gd:339
+#: scripts/play_map.gd:356
 msgid "Fish sense:"
 msgstr ""
 
-#: scripts/play_map.gd:362
+#: scripts/play_map.gd:379
 #, c-format
 msgid "Owe Forway %s"
 msgstr ""
 
-#: scripts/play_map.gd:367
+#: scripts/play_map.gd:384
 #, c-format
 msgid "Owe this region's shark %s"
 msgstr ""
 
-#: scripts/play_map.gd:368
+#: scripts/play_map.gd:385
 #, c-format
 msgid "Due in %d day."
 msgid_plural "Due in %d days."
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/play_map.gd:368
+#: scripts/play_map.gd:385
 #, c-format
 msgid "%d day late."
 msgid_plural "%d days late."
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/play_map.gd:379
+#: scripts/play_map.gd:396
 msgid "Market"
 msgstr ""
 
-#: scripts/play_map.gd:390
+#: scripts/play_map.gd:407
 msgid "Market: buys Hash fish, and pays extra"
 msgstr ""
 
-#: scripts/play_map.gd:394
+#: scripts/play_map.gd:411
 msgid "Inn"
 msgstr ""
 
-#: scripts/play_map.gd:400
+#: scripts/play_map.gd:417
 msgid "Forway embassy: closed on Forrday"
 msgstr ""
 
-#: scripts/play_map.gd:405
+#: scripts/play_map.gd:422
 #: scripts/shark_screen.gd:45
 msgid "Loan shark"
 msgstr ""
 
-#: scripts/play_map.gd:447
+#: scripts/play_map.gd:464
 #: scripts/world_map.gd:112
 msgid "Too dangerous for Sinoi. He'll never go there."
 msgstr ""
 
-#: scripts/play_map.gd:451
+#: scripts/play_map.gd:468
 msgid "No way there from here."
 msgstr ""
 
-#: scripts/play_map.gd:456
+#: scripts/play_map.gd:473
 #: scripts/world_map.gd:128
 #, c-format
 msgid "%d circle"
@@ -1427,47 +1427,47 @@ msgid_plural "%d circles"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/play_map.gd:460
+#: scripts/play_map.gd:477
 #: scripts/world_map.gd:147
 #, c-format
 msgid "Fishing: %s"
 msgstr ""
 
-#: scripts/play_map.gd:460
+#: scripts/play_map.gd:477
 msgid "Nothing to fish there yet."
 msgstr ""
 
-#: scripts/play_map.gd:465
+#: scripts/play_map.gd:482
 #: scripts/world_map.gd:133
 #, c-format
 msgid "Travel: %s"
 msgstr ""
 
-#: scripts/play_map.gd:467
+#: scripts/play_map.gd:484
 #: scripts/world_map.gd:135
 #, c-format
 msgid "Need %s (you have %s)"
 msgstr ""
 
-#: scripts/play_map.gd:496
+#: scripts/play_map.gd:513
 msgid "Sinoi is out of energy. Sleep first."
 msgstr ""
 
-#: scripts/play_map.gd:502
+#: scripts/play_map.gd:519
 #, c-format
 msgid "A trip costs %s; you have %s."
 msgstr ""
 
-#: scripts/play_map.gd:504
+#: scripts/play_map.gd:521
 msgid "Short on pearls? The Forway embassy lends."
 msgstr ""
 
-#: scripts/play_map.gd:557
+#: scripts/play_map.gd:577
 #: scripts/sinoi_screen.gd:75
 msgid "Energy"
 msgstr ""
 
-#: scripts/play_map.gd:585
+#: scripts/play_map.gd:607
 #, c-format
 msgid "Backpack: %d fish"
 msgid_plural "Backpack: %d fish"

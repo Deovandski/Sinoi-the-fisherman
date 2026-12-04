@@ -8,6 +8,8 @@ extends Control
 
 signal fishing_chosen(place: String, fishing: Dictionary, night: bool)
 
+## The footer's least height (the season, day and weather buttons).
+const FOOTER_MIN := 17.0
 const ZOOM_TIME := 1.4
 const POPUP_W := 136.0
 
@@ -15,6 +17,8 @@ var _season: Button
 var _date: Button
 var _weather: Button
 var _bottom: HBoxContainer
+var _footer: ColorRect
+var _scroll: ScrollContainer
 var _map: MapView
 var _status: HBoxContainer
 var _pack_button: Button
@@ -89,23 +93,31 @@ func _ready() -> void:
 	style.set_content_margin_all(4)
 	_popup.add_theme_stylebox_override("panel", style)
 	add_child(_popup)
+	# A pop-up taller than the space above the footer scrolls (issue #188).
+	_scroll = ScrollContainer.new()
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_popup.add_child(_scroll)
 	_box = VBoxContainer.new()
 	_box.add_theme_constant_override("separation", 2)
-	_popup.add_child(_box)
+	_scroll.add_child(_box)
 
 	# The season, the day and the weather, side by side in the middle of the
 	# bottom edge (issue #186; the season was a badge top left, #154, and the
 	# day and weather were in the top bar, #146 and #145). The season and the
 	# day open the calendar.
+	# A footer of their own (issue #188): the map stops above it and the
+	# place pop-up never covers it. It takes the space the map leaves.
+	_footer = ColorRect.new()
+	_footer.color = Color("0d1b2a")
+	_footer.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	_footer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_footer)
 	_bottom = HBoxContainer.new()
 	_bottom.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	_bottom.offset_top = -15
-	_bottom.offset_bottom = -2   # _place_bottom() moves it into the space under the map
 	_bottom.alignment = BoxContainer.ALIGNMENT_CENTER
 	_bottom.add_theme_constant_override("separation", 4)
 	_bottom.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_bottom)
-	move_child(_bottom, _popup.get_index())   # under the place pop-up
 	var season := Seasons.now(SaveManager.data)
 	_season = UiParts.small_button(Seasons.label(season), func(): get_tree().change_scene_to_file("res://scenes/calendar.tscn"))
 	_season.icon = Seasons.icon(season)
@@ -143,7 +155,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	_place_bottom()
+	_layout_footer()
 	if _zooming:
 		_zoom_t += delta
 		var t := clampf(_zoom_t / ZOOM_TIME, 0.0, 1.0)
@@ -155,16 +167,21 @@ func _process(delta: float) -> void:
 		_place_popup()
 
 
-## The season and the day sit in the middle of the space under the map
-## (issue #186); with no space there, along the bottom edge over the map.
-func _place_bottom() -> void:
-	var free := size.y - (_map.offset_top + _map.map_bottom())
-	if free >= 15.0:
-		_bottom.offset_top = -free
-		_bottom.offset_bottom = 0
-	else:
-		_bottom.offset_top = -15
-		_bottom.offset_bottom = -2
+## The footer's height: the space the map leaves at its own size, at
+## least FOOTER_MIN (issue #188).
+func footer_height() -> float:
+	return maxf(FOOTER_MIN, size.y - _map.offset_top - _map.map_size().y)
+
+
+## The map stops at the footer, and the season, day and weather sit in the
+## middle of it.
+func _layout_footer() -> void:
+	var h := footer_height()
+	_map.offset_bottom = -h
+	_footer.offset_top = -h
+	_footer.offset_bottom = 0
+	_bottom.offset_top = -h
+	_bottom.offset_bottom = 0
 
 
 ## Ends the zoom-in (a tap does this early) and shows the pop-up.
@@ -525,12 +542,15 @@ func go_back() -> bool:
 ## Above the place, inside the map; below it if there's no room above.
 func _place_popup() -> void:
 	var at := _map.position + _map.screen_pos(_selected)
+	var room := size.y - footer_height() - _map.position.y - 4.0 - 10.0
+	_scroll.custom_minimum_size = Vector2(0, minf(_box.get_combined_minimum_size().y, maxf(room, 40.0)))
 	var s := _popup.get_combined_minimum_size()
 	var pos := Vector2(at.x - s.x / 2.0, at.y - s.y - 12.0)
 	if pos.y < _map.position.y + 2.0:
 		pos.y = at.y + 20.0
 	pos.x = clampf(pos.x, 2.0, size.x - s.x - 2.0)
-	pos.y = clampf(pos.y, _map.position.y + 2.0, size.y - s.y - 2.0)
+	# Never over the footer (issue #188).
+	pos.y = clampf(pos.y, _map.position.y + 2.0, maxf(_map.position.y + 2.0, size.y - footer_height() - s.y - 2.0))
 	_popup.position = pos.round()
 	_popup.size = s
 
@@ -561,7 +581,9 @@ func _refresh_status() -> void:
 	if _weather != null:
 		var kind := Weather.at(int(play.get("day", 1)), str(SaveManager.data.get("location", "")))
 		_weather.icon = Weather.icon(kind)
-		_weather.text = Weather.label(kind)
+		# "Sanbi | Clear" (issue #188): where, and what the sky is doing.
+		var here := str(SaveManager.data.get("location", ""))
+		_weather.text = "%s | %s" % [tr(str(Travel.place(here).get("name", here))), Weather.label(kind)]
 	_danger.refresh(SaveManager.data)
 
 
