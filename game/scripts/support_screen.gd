@@ -93,10 +93,13 @@ func _words(text: String) -> Label:
 	return l
 
 
-## A row of link buttons: [[label, link name in credits.json], ...].
-func _links(pairs: Array) -> HBoxContainer:
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 3)
+## A row of link buttons: [[label, link name in credits.json], ...]. On a
+## narrow screen (180 px wide, as on smaller phones) the buttons wrap onto
+## their own lines instead of pushing the page wider than the screen (#194).
+func _links(pairs: Array) -> HFlowContainer:
+	var row := HFlowContainer.new()
+	row.add_theme_constant_override("h_separation", 3)
+	row.add_theme_constant_override("v_separation", 3)
 	for pair in pairs:
 		var b := Button.new()
 		b.text = str(pair[0])
