@@ -38,7 +38,7 @@ msgid "Open it on the website"
 msgstr ""
 
 #: scripts/ai_info_screen.gd:29
-#: scripts/main.gd:112
+#: scripts/main.gd:119
 msgid "AI info"
 msgstr ""
 
@@ -1088,6 +1088,7 @@ msgid "New version ready: tap to update"
 msgstr ""
 
 #: scripts/main.gd:70
+#: scripts/main.gd:247
 msgid "Sinoi the Fisherman"
 msgstr ""
 
@@ -1114,23 +1115,32 @@ msgstr ""
 msgid "Support us"
 msgstr ""
 
-#: scripts/main.gd:110
+#: scripts/main.gd:109
+msgid "Share"
+msgstr ""
+
+#: scripts/main.gd:117
 msgid "GitHub"
 msgstr ""
 
-#: scripts/main.gd:111
+#: scripts/main.gd:118
 msgid "Website"
 msgstr ""
 
-#: scripts/main.gd:157
+#: scripts/main.gd:164
 #, c-format
 msgid "%s   Catches: %d"
 msgstr ""
 
-#: scripts/main.gd:158
+#: scripts/main.gd:165
 #: scripts/world_map.gd:93
 #, c-format
 msgid "At %s"
+msgstr ""
+
+#: scripts/main.gd:247
+#, c-format
+msgid "Sinoi the Fisherman: %s"
 msgstr ""
 
 #: scripts/map/inn.gd:142
@@ -2034,6 +2044,10 @@ msgstr ""
 
 #: scripts/ui/settings_panel.gd:59
 msgid "Off"
+msgstr ""
+
+#: scripts/ui/share_link.gd:55
+msgid "Link copied. Paste it in a message or a post."
 msgstr ""
 
 #: scripts/ui/status_lights.gd:36
@@ -3088,6 +3102,10 @@ msgstr ""
 
 #. data/achievements.json: trinket_collector.about
 msgid "Get every kind of trinket from the White Roundies."
+msgstr ""
+
+#. data/credits.json: tagline (the text the main menu's Share sends)
+msgid "An active, touch-first pixel-art fishing game set in the world of #HusbandOutWorld."
 msgstr ""
 
 #. data/credits.json: support_text

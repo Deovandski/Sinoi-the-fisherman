@@ -104,7 +104,14 @@ func _build() -> void:
 		Sound.play("ui_tap")
 		get_tree().change_scene_to_file("res://scenes/support.tscn"))
 	support.custom_minimum_size = Vector2(0, 22)
-	column.add_child(support)
+	# Share (issue #198): the phone's share sheet, to Messenger, social media
+	# and the rest; the link is copied where the sheet can't open.
+	var share := _button(tr("Share"), _on_share)
+	share.icon = HudIcons.icon("share")
+	share.custom_minimum_size = Vector2(0, 22)
+	var support_row := _row([support, share])
+	support.size_flags_stretch_ratio = 1.6
+	column.add_child(support_row)
 	# AI info (issue #102): what's made by people and what's made with AI.
 	column.add_child(_row([
 		_button(tr("GitHub"), func(): OS.shell_open(Credits.link("github"))),
@@ -231,6 +238,13 @@ func _on_update_pressed() -> void:
 			}).catch(reload);
 		}, 700);
 	""", true)
+
+
+## Shares the game's website with the tagline (data/credits.json).
+func _on_share() -> void:
+	Sound.play("ui_tap")
+	var tagline := str(Credits.data().get("tagline", ""))
+	ShareLink.share(self, tr("Sinoi the Fisherman"), tr("Sinoi the Fisherman: %s") % tr(tagline), Credits.link("website"), _show_status)
 
 
 func _show_status(text: String) -> void:
