@@ -1,0 +1,78 @@
+{
+ "10bd24be98fd": {
+  "en": "When you <strong>export</strong> a save, the game writes a JSON file to the place you choose (or your downloads, or your clipboard). When you <strong>import</strong> one, it reads only the file you pick.",
+  "t": "Saat kamu <strong>mengekspor</strong> simpanan, game menulis file JSON ke tempat yang kamu pilih (atau ke unduhan, atau papan klipmu). Saat kamu <strong>mengimpor</strong> simpanan, game hanya membaca file yang kamu pilih."
+ },
+ "1fc13386a3b2": {
+  "en": "Privacy for Sinoi the Fisherman: no accounts, cookies, analytics, ads or tracking. Saves and the offline game files stay on your device.",
+  "t": "Privasi untuk Sinoi the Fisherman: tanpa akun, cookie, analitik, iklan, atau pelacakan. Simpanan dan file game offline tetap di perangkatmu."
+ },
+ "2622bbdfda0c": {
+  "en": "<strong>Languages.</strong> The site opens in your browser's language when a translation is ready. If you pick a language in Settings, your browser remembers that choice on your device (local storage). It's never sent anywhere; clearing this site's data forgets it.",
+  "t": "<strong>Bahasa.</strong> Situs ini terbuka dalam bahasa browsermu bila terjemahannya sudah siap. Jika kamu memilih bahasa di Pengaturan, browsermu mengingat pilihan itu di perangkatmu (penyimpanan lokal). Pilihan itu tidak pernah dikirim ke mana pun; menghapus data situs ini akan melupakannya."
+ },
+ "27a6464214a3": {
+  "en": "The site is hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> sees your IP address when it sends you the pages. The site sets no cookies and runs no analytics.",
+  "t": "Situs ini di-host di GitHub Pages, jadi <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> melihat alamat IP-mu saat mengirimkan halaman. Situs ini tidak memasang cookie dan tidak menjalankan analitik."
+ },
+ "2cffb6430f15": {
+  "en": "Privacy — Sinoi the Fisherman",
+  "t": "Privasi — Sinoi the Fisherman"
+ },
+ "32e71b945680": {
+  "en": "The Android app asks for no permissions.",
+  "t": "Aplikasi Android tidak meminta izin apa pun."
+ },
+ "36f800782dd2": {
+  "en": "This website",
+  "t": "Situs ini"
+ },
+ "485a60609d0c": {
+  "en": "Your save is stored only on your device: in the app's private storage on Android, or in this site's browser storage (IndexedDB) on the web.",
+  "t": "Simpananmu hanya disimpan di perangkatmu: di penyimpanan pribadi aplikasi di Android, atau di penyimpanan browser situs ini (IndexedDB) di web."
+ },
+ "4b5505f9b1e1": {
+  "en": "Last updated November 26, 2026. Copyright (c) 2026, Deovandski Skibinski Junior.",
+  "t": "Terakhir diperbarui 26 November 2026. Hak cipta (c) 2026, Deovandski Skibinski Junior."
+ },
+ "56452b6b8068": {
+  "en": "Nothing is sent to us or anyone else. The game works offline.",
+  "t": "Tidak ada yang dikirim ke kami atau siapa pun. Game berjalan offline."
+ },
+ "678d413c2f7f": {
+  "en": "<strong>Installed web app:</strong> if you install the browser version or play it once, your browser keeps a copy of the game's files (the engine, game data, icons and an offline page, about 40 MB) so it can start with no signal. They're stored only on your device, never sent anywhere, and contain no personal data. The app only checks this website for a newer version of those files. Uninstalling the app or clearing this site's data removes them, along with the browser save.",
+  "t": "<strong>Aplikasi web terpasang:</strong> jika kamu memasang versi browser atau memainkannya sekali, browsermu menyimpan salinan file game (engine, data game, ikon, dan halaman offline, sekitar 40 MB) agar bisa dimulai tanpa sinyal. File itu hanya disimpan di perangkatmu, tidak pernah dikirim ke mana pun, dan tidak berisi data pribadi. Aplikasi hanya menanyakan ke situs ini apakah ada versi yang lebih baru dari file itu. Mencopot aplikasi atau menghapus data situs ini akan menghapusnya, bersama simpanan di browser."
+ },
+ "7eb60d1025d6": {
+  "en": "Open an <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/issues\">issue on GitHub</a>.",
+  "t": "Buka sebuah <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/issues\">issue di GitHub</a>."
+ },
+ "9a1fc1731f62": {
+  "en": "Questions",
+  "t": "Pertanyaan"
+ },
+ "aae5e58a3b87": {
+  "en": "The game (Android app and browser version)",
+  "t": "Game (aplikasi Android dan versi browser)"
+ },
+ "d5b091197de2": {
+  "en": "Sinoi the Fisherman collects no personal data. There are no accounts, no cookies, no analytics, no ads and no tracking, in the app or on this website.",
+  "t": "Sinoi the Fisherman tidak mengumpulkan data pribadi. Tidak ada akun, cookie, analitik, iklan, atau pelacakan, baik di aplikasi maupun di situs ini."
+ },
+ "da68b612ec36": {
+  "en": "Google Play",
+  "t": "Google Play"
+ },
+ "e8f09db77287": {
+  "en": "Links to Amazon and GitHub open in your browser; those sites have their own privacy policies.",
+  "t": "Tautan ke Amazon dan GitHub terbuka di browsermu; situs-situs itu punya kebijakan privasi sendiri."
+ },
+ "ed8240833c19": {
+  "en": "If you install the app from Google Play, Google handles the download and may collect data under its own policies. The app itself adds nothing.",
+  "t": "Jika kamu memasang aplikasi dari Google Play, Google menangani unduhannya dan mungkin mengumpulkan data menurut kebijakannya sendiri. Aplikasinya sendiri tidak menambahkan apa pun."
+ },
+ "f9f98ec16f76": {
+  "en": "<strong>Stats for nerds.</strong> The debug page (Settings › DEBUG, <code>debug/</code>) shows what your browser tells the page about itself: browser and device, screen, storage use, connection, page timings. It reads this only to show it to you on that page. Nothing is saved and nothing is sent anywhere; the page only asks this website for its build file (<code>stats.json</code>) and times three small requests to it.",
+  "t": "<strong>Statistik untuk para nerd.</strong> Halaman debug (Pengaturan › DEBUG, <code>debug/</code>) menampilkan apa yang browsermu katakan kepada halaman tentang dirinya: browser dan perangkat, layar, penggunaan penyimpanan, koneksi, waktu muat halaman. Halaman itu membacanya hanya untuk menampilkannya kepadamu di sana. Tidak ada yang disimpan dan tidak ada yang dikirim; halaman itu hanya meminta file build-nya (<code>stats.json</code>) dari situs ini dan mengukur waktu tiga permintaan kecil ke sana."
+ }
+}

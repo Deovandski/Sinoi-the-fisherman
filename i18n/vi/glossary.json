@@ -1,0 +1,51 @@
+{
+ "_about": "How names and recurring terms are written in this language, for the website and the game's .po files. World names come from HusbandOutWorld content/i18n/vi/glossary.json: the series wins.",
+ "rule": "Story names stay exactly as in English, as in HusbandOutWorld's glossary for this language. Plain words around them are translated. The currency balls uses the language's own word for ball.",
+ "keep_as_is": [
+  "Sinoi the Fisherman",
+  "A Husband Out of This World",
+  "#HusbandOutWorld",
+  "Deovandski",
+  "Deovandski Skibinski Junior",
+  "Mitsukiven",
+  "Feiourm",
+  "Wizard Deo Solutions",
+  "D&D",
+  "Claude",
+  "Godot",
+  "Stardew Valley",
+  "GitHub",
+  "GitHub Pages",
+  "Google Play",
+  "Amazon",
+  "Chrome",
+  "Edge",
+  "Samsung Internet",
+  "Safari",
+  "iPhone",
+  "iPad",
+  "Android",
+  "IndexedDB",
+  "JSON",
+  "APK",
+  "MIT",
+  "llms.txt",
+  "llms-full.txt",
+  "husbandoutworld.com",
+  "DEBUG"
+ ],
+ "names": {
+  "_note": "Names stay exactly as in English (Sinoi, Sanbi, Fihi, Ptaina, True Sanbi King, Vraki, Lukewarm Lake, Deltacross, Karkoi, Bagnazu, Magatum, Pearl, Amethyst, Aquamarine, Sapphire).",
+  "balls (currency)": "viên bi (bi Pearl, bi Sapphire)"
+ },
+ "terms": {
+  "fight box": "hộp giằng co",
+  "Stats for nerds": "Thống kê cho dân mê kỹ thuật",
+  "World Lore": "World Lore",
+  "West March campaign": "chiến dịch West March",
+  "white paper": "sách trắng",
+  "bait and tackle": "mồi và đồ nghề",
+  "save (game save)": "bản lưu",
+  "pre-production": "tiền sản xuất"
+ }
+}

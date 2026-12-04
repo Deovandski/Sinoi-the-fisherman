@@ -1,4 +1,12 @@
 {
+ "01864962fd3f": {
+  "en": "A Forway embassy",
+  "t": "Uma embaixada de Forway"
+ },
+ "023a6d6388c9": {
+  "en": "Sinoi fishing off Sanbi's docks in winter, following a fish's wake in the fight box",
+  "t": "Sinoi pescando nas docas de Sanbi no inverno, seguindo o rastro de um peixe na caixa de luta"
+ },
  "036187b7fb16": {
   "en": "Where it stands",
   "t": "Em que pé está"
@@ -27,6 +35,10 @@
   "en": "#HusbandOutWorld: the full series source files",
   "t": "#HusbandOutWorld: os arquivos-fonte de toda a série"
  },
+ "2b7951154692": {
+  "en": "The journal",
+  "t": "O diário"
+ },
  "2f593d95b71e": {
   "en": "Next picture",
   "t": "Próxima imagem"
@@ -34,10 +46,6 @@
  "30b2f51e7e5d": {
   "en": "The world of Vraki",
   "t": "O mundo de Vraki"
- },
- "348d83dd303b": {
-  "en": "An active, touch-first pixel-art fishing game set in the world of the #HusbandOutWorld series. Fight every fish with taps, slides, flicks and two-finger moves. Free, no ads, no in-app purchases, and open source.",
-  "t": "Um jogo de pesca em pixel art, ativo e pensado primeiro para o toque, ambientado no mundo da série #HusbandOutWorld. Enfrente cada peixe com toques, deslizes, arrastos rápidos e gestos com dois dedos. Grátis, sem anúncios, sem compras no app e de código aberto."
  },
  "432a8cb71a48": {
   "en": "<strong>Made for touch screens.</strong> The game is designed first for phones and tablets, and later sections need up to two fingers at once. A mouse works for trying the prototype, but it can't do multi-finger moves.",
@@ -71,13 +79,21 @@
   "en": "Previous picture",
   "t": "Imagem anterior"
  },
+ "597b6356e6ce": {
+  "en": "Screenshots",
+  "t": "Capturas de tela"
+ },
  "5e4c5e848349": {
   "en": "Press <em>Import save</em> and pick a save file. The game checks it before loading, and refuses files from newer versions.",
-  "t": "Toque em <em>Import save</em> e escolha um arquivo de save. O jogo confere o arquivo antes de carregar e recusa arquivos de versões mais novas."
+  "t": "Toque em <em>Importar save</em> e escolha um arquivo de save. O jogo confere o arquivo antes de carregar e recusa arquivos de versões mais novas."
  },
  "5f32af20a73b": {
   "en": "Sinoi the Fisherman — a touch-first pixel fishing game",
   "t": "Sinoi the Fisherman — um jogo de pesca em pixel art pensado para o toque"
+ },
+ "5f9b297bc73c": {
+  "en": "The calendar",
+  "t": "O calendário"
  },
  "616b3a6fd860": {
   "en": "Sinoi the Fisherman",
@@ -95,9 +111,17 @@
   "en": "A short-session fishing game you give your full attention for a few minutes, then put down. No idling, no timers, no gacha: every catch is earned by playing.",
   "t": "Um jogo de pesca para sessões curtas: você dá atenção total por alguns minutos e depois larga. Sem jogo ocioso, sem cronômetros, sem gacha: cada peixe é conquistado jogando."
  },
+ "70f8bb9a8a53": {
+  "en": "Home",
+  "t": "Início"
+ },
  "7105be944df4": {
   "en": "Host a West March campaign",
   "t": "Mestre uma campanha West March"
+ },
+ "71d8381edd07": {
+  "en": "The game is in <strong>active pre-production</strong>: a playable build (0.2) with placeholder art, changing almost every day. It already has a webcomic intro, the world map, fishing trips with energy, a backpack to pack your catch, markets whose prices change by place and day, loans, inns, achievements, the Vraki calendar with seasons and weather, plus the test screens behind Debug. The real game, with art by the project's illustrator, starts in Q1 2027.",
+  "t": "O jogo está em <strong>pré-produção ativa</strong>: uma versão jogável (0.2) com arte provisória, que muda quase todo dia. Já tem uma intro em webcomic, o mapa do mundo, viagens de pesca com energia, uma mochila para guardar o que você pesca, mercados com preços que mudam por lugar e dia, empréstimos, pousadas, conquistas, o calendário de Vraki com estações e clima, além das telas de teste no Debug. O jogo de verdade, com a arte da ilustradora do projeto, começa no 1º trimestre de 2027."
  },
  "7243fbabb15f": {
   "en": "No app store needed: the browser version installs like an app, opens straight into the game, and works with no signal after the first load. Good for players who'd rather not sideload an APK.",
@@ -107,9 +131,17 @@
   "en": "Tap <em>Install app</em> above, or open <a href=\"~/play/\">the game</a>, then the browser menu (⋮) → <em>Install app</em> or <em>Add to Home screen</em>.",
   "t": "Toque em <em>Instalar app</em> acima, ou abra <a href=\"~/play/\">o jogo</a> e depois o menu do navegador (⋮) → <em>Instalar app</em> ou <em>Adicionar à tela inicial</em>."
  },
+ "8059a8d11213": {
+  "en": "The world map of Vraki, with Sanbi's pop-up: today's weather, the weather Fish sense feels ahead, and where to go fishing",
+  "t": "O mapa do mundo de Vraki, com a janela de Sanbi: o tempo de hoje, o tempo que o Faro de pesca sente chegando e onde ir pescar"
+ },
  "823bb04a84c4": {
   "en": "husbandoutworld.com",
   "t": "husbandoutworld.com"
+ },
+ "85d7548d6cb7": {
+  "en": "Active pre-production · production starts Q1 2027",
+  "t": "Pré-produção ativa · a produção começa no 1º trimestre de 2027"
  },
  "8a351444f67c": {
   "en": "Clearing your browser",
@@ -127,10 +159,6 @@
   "en": "Brought to you by Deovandski, author of the #HusbandOutWorld series and CEO/Founder of Wizard Deo Solutions. Have fun! If you want to support me, buy the eBooks on Amazon, or host a West March D&amp;D campaign using the World Lore.",
   "t": "Oferecido por Deovandski, autor da série #HusbandOutWorld e CEO/fundador da Wizard Deo Solutions. Divirta-se! Se quiser me apoiar, compre os eBooks na Amazon ou mestre uma campanha de D&amp;D no estilo West March usando a Lore do Mundo."
  },
- "a01cbc3a7bf6": {
-  "en": "Right now this is a pre-production build: a title screen, placeholder catches, JSON save export and import, and a two-finger touch test of the fight box. The real game, with art by the project's illustrator, starts in Q1 2027.",
-  "t": "Por enquanto, esta é uma versão de pré-produção: tela de título, capturas provisórias, exportação e importação do save em JSON e um teste de toque com dois dedos da caixa de luta. O jogo de verdade, com a arte da ilustradora do projeto, começa no 1º trimestre de 2027."
- },
  "a2d8fe8c39e5": {
   "en": "The fight box",
   "t": "A caixa de luta"
@@ -139,6 +167,10 @@
   "en": "Clearing site data for this page deletes the browser save. Export first if you want to keep it.",
   "t": "Limpar os dados do site desta página apaga o save do navegador. Exporte antes se quiser guardá-lo."
  },
+ "aebde37ff21d": {
+  "en": "The Vraki calendar for Adrian 1015 A.G., with each day's weather and catches",
+  "t": "O calendário de Vraki de Adrian 1015 A.G., com o tempo e as pescas de cada dia"
+ },
  "b2c3c8b56520": {
   "en": "This is an open-source project, built in the open with Claude agents under the direction of the author. Everything that shapes the game is in the repository.",
   "t": "Este é um projeto de código aberto, construído às claras com agentes Claude sob a direção do autor. Tudo o que dá forma ao jogo está no repositório."
@@ -146,6 +178,10 @@
  "b7ac1c49db50": {
   "en": "Enlarge",
   "t": "Ampliar"
+ },
+ "bd27e14486fc": {
+  "en": "From the pre-production build, with placeholder art. The real art comes with production.",
+  "t": "Da versão de pré-produção, com arte provisória. A arte de verdade chega com a produção."
  },
  "c60f2f817f12": {
   "en": "Source on GitHub",
@@ -159,9 +195,13 @@
   "en": "Illustrator brief: sprite sizes, animation, Godot export rules",
   "t": "Briefing para ilustração: tamanhos de sprites, animação, regras de exportação no Godot"
  },
+ "ca27e1b1ccd9": {
+  "en": "The journal: every fish caught, with its biggest catch, where it lives and a line of lore",
+  "t": "O diário: cada peixe pescado, com a maior pesca, onde vive e uma linha de lore"
+ },
  "d23d98f2639d": {
   "en": "Press <em>Export save</em> to download your save as a small <code>.json</code> file. Keep it as a backup or move it to another device.",
-  "t": "Toque em <em>Export save</em> para baixar seu save como um pequeno arquivo <code>.json</code>. Guarde como backup ou leve para outro aparelho."
+  "t": "Toque em <em>Exportar save</em> para baixar seu save como um pequeno arquivo <code>.json</code>. Guarde como backup ou leve para outro aparelho."
  },
  "d6fbc9d2bdd5": {
   "en": "Import",
@@ -171,21 +211,29 @@
   "en": "Vraki West March Campaign: World Lore summaries",
   "t": "Campanha West March de Vraki: resumos da Lore do Mundo"
  },
+ "deaa76beef76": {
+  "en": "Fish are fought on a small trackpad-like box: follow the fish and its wake, tap on cue, shake, spin to reel. Your finger rests just under the box and plays a little above itself, so it never hides the fish.",
+  "t": "Os peixes são enfrentados numa caixinha parecida com um trackpad: siga o peixe e o rastro dele, toque na hora certa, sacuda, gire para recolher a linha. Seu dedo fica logo abaixo da caixa e joga um pouco acima de si mesmo, então nunca esconde o peixe."
+ },
+ "def385301998": {
+  "en": "A Forway embassy: the guard at his desk, Forway loans and today's Hash bounties",
+  "t": "Uma embaixada de Forway: o guarda à mesa, os empréstimos de Forway e as recompensas Hash do dia"
+ },
  "df667f5f223b": {
   "en": "Building the web and Android versions",
   "t": "Como gerar as versões web e Android"
+ },
+ "e00019ab34f3": {
+  "en": "A fight in winter",
+  "t": "Uma luta no inverno"
  },
  "e35ed872ea07": {
   "en": "White paper (draft research and design direction)",
   "t": "White paper (rascunho da pesquisa e da direção de design)"
  },
- "ed264a40f740": {
-  "en": "Fish are fought on a small trackpad-like box: trace the fish, tap and release on cue, flick against runs, spin to reel. A shadow copy above the box lets you see past your fingers.",
-  "t": "A luta com o peixe acontece numa caixinha parecida com um touchpad: siga o peixe, toque e solte no momento certo, arraste rápido contra as arrancadas e gire para recolher a linha. Uma cópia-sombra acima da caixa deixa você ver o que seus dedos escondem."
- },
- "ef8221dbcd01": {
-  "en": "Pre-production · production starts Q1 2027",
-  "t": "Pré-produção · a produção começa no 1º trimestre de 2027"
+ "e49d93359d7d": {
+  "en": "The world map",
+  "t": "O mapa do mundo"
  },
  "efb30f79d2ea": {
   "en": "Bait and tackle",
@@ -195,6 +243,10 @@
   "en": "One Godot project builds both the Android app and the browser version you can play on this site.",
   "t": "Um único projeto Godot gera o app Android e a versão para navegador que você pode jogar neste site."
  },
+ "f06c574dea01": {
+  "en": "The home screen: the A Husband Out of This World logo and the game's name over a sunset where Sinoi sleeps in his boat, with Play, Debug, Support us and Share below and a trophy for the achievements",
+  "t": "A tela inicial: o logo de A Husband Out of This World e o nome do jogo sobre um pôr do sol em que Sinoi dorme no barco, com Jogar, Debug, Apoie-nos e Compartilhar embaixo e um troféu para as conquistas"
+ },
  "f1406e4a42f1": {
   "en": "<strong>Now:</strong> research, design white paper, art requirements, build pipeline.",
   "t": "<strong>Agora:</strong> pesquisa, white paper de design, requisitos de arte, pipeline de build."
@@ -202,6 +254,10 @@
  "f3e4fadb9e37": {
   "en": "Export",
   "t": "Exportar"
+ },
+ "f5226c60e011": {
+  "en": "An active, touch-first pixel-art fishing game set in the world of the #HusbandOutWorld series. Fight every fish with taps, slides, spins and two-finger moves. Free, no ads, no in-app purchases, and open source.",
+  "t": "Um jogo de pesca ativo em pixel art, feito para telas de toque, no mundo da série #HusbandOutWorld. Enfrente cada peixe com toques, deslizes, giros e gestos de dois dedos. Gratuito, sem anúncios, sem compras no app, e de código aberto."
  },
  "f8c94a3b4b1e": {
   "en": "What it is",

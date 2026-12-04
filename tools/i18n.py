@@ -52,7 +52,7 @@ SITE = os.path.join(ROOT, "site")
 STORE = os.path.join(ROOT, "i18n")
 SITE_URL = "https://deovandski.github.io/Sinoi-the-fisherman/"
 # Languages in menu order (issue #2). Each needs i18n/<code>/meta.json.
-LANGUAGES = ["zh", "ja", "pt", "es", "ar", "ko"]
+LANGUAGES = ["zh", "ja", "pt", "es", "ar", "ko", "ms", "th", "de", "vi", "it", "fr", "hi", "id"]
 # English pages that get translated copies. /play/ is the game itself (one copy only).
 PAGES = ["index.html", "privacy.html", "ai.html", "debug/index.html"]
 # Pages kept out of search: no language links for them.

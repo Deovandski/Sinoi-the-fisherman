@@ -1,0 +1,78 @@
+{
+ "10bd24be98fd": {
+  "en": "When you <strong>export</strong> a save, the game writes a JSON file to the place you choose (or your downloads, or your clipboard). When you <strong>import</strong> one, it reads only the file you pick.",
+  "t": "Quand tu <strong>exportes</strong> une sauvegarde, le jeu écrit un fichier JSON à l'endroit que tu choisis (ou dans tes téléchargements, ou ton presse-papiers). Quand tu en <strong>importes</strong> une, il lit seulement le fichier que tu choisis."
+ },
+ "1fc13386a3b2": {
+  "en": "Privacy for Sinoi the Fisherman: no accounts, cookies, analytics, ads or tracking. Saves and the offline game files stay on your device.",
+  "t": "Confidentialité de Sinoi the Fisherman : pas de comptes, de cookies, de mesure d'audience, de pubs ni de pistage. Les sauvegardes et les fichiers du jeu hors ligne restent sur ton appareil."
+ },
+ "2622bbdfda0c": {
+  "en": "<strong>Languages.</strong> The site opens in your browser's language when a translation is ready. If you pick a language in Settings, your browser remembers that choice on your device (local storage). It's never sent anywhere; clearing this site's data forgets it.",
+  "t": "<strong>Langues.</strong> Le site s'ouvre dans la langue de ton navigateur quand une traduction est prête. Si tu choisis une langue dans les Paramètres, ton navigateur retient ce choix sur ton appareil (stockage local). Il n'est jamais envoyé nulle part ; effacer les données de ce site l'oublie."
+ },
+ "27a6464214a3": {
+  "en": "The site is hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> sees your IP address when it sends you the pages. The site sets no cookies and runs no analytics.",
+  "t": "Le site est hébergé sur GitHub Pages, donc <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> voit ton adresse IP quand il t'envoie les pages. Le site ne dépose aucun cookie et ne fait aucune mesure d'audience."
+ },
+ "2cffb6430f15": {
+  "en": "Privacy — Sinoi the Fisherman",
+  "t": "Confidentialité — Sinoi the Fisherman"
+ },
+ "32e71b945680": {
+  "en": "The Android app asks for no permissions.",
+  "t": "L'appli Android ne demande aucune autorisation."
+ },
+ "36f800782dd2": {
+  "en": "This website",
+  "t": "Ce site"
+ },
+ "485a60609d0c": {
+  "en": "Your save is stored only on your device: in the app's private storage on Android, or in this site's browser storage (IndexedDB) on the web.",
+  "t": "Ta sauvegarde est stockée uniquement sur ton appareil : dans le stockage privé de l'appli sur Android, ou dans le stockage du navigateur de ce site (IndexedDB) sur le web."
+ },
+ "4b5505f9b1e1": {
+  "en": "Last updated November 26, 2026. Copyright (c) 2026, Deovandski Skibinski Junior.",
+  "t": "Dernière mise à jour le 26 novembre 2026. Copyright (c) 2026, Deovandski Skibinski Junior."
+ },
+ "56452b6b8068": {
+  "en": "Nothing is sent to us or anyone else. The game works offline.",
+  "t": "Rien n'est envoyé ni à nous ni à personne. Le jeu fonctionne hors ligne."
+ },
+ "678d413c2f7f": {
+  "en": "<strong>Installed web app:</strong> if you install the browser version or play it once, your browser keeps a copy of the game's files (the engine, game data, icons and an offline page, about 40 MB) so it can start with no signal. They're stored only on your device, never sent anywhere, and contain no personal data. The app only checks this website for a newer version of those files. Uninstalling the app or clearing this site's data removes them, along with the browser save.",
+  "t": "<strong>Appli web installée :</strong> si tu installes la version navigateur ou que tu y joues une fois, ton navigateur garde une copie des fichiers du jeu (le moteur, les données du jeu, les icônes et une page hors ligne, environ 40 Mo) pour pouvoir démarrer sans réseau. Ils sont stockés uniquement sur ton appareil, ne sont jamais envoyés nulle part et ne contiennent aucune donnée personnelle. L'appli demande seulement à ce site s'il existe une version plus récente de ces fichiers. Désinstaller l'appli ou effacer les données de ce site les supprime, avec la sauvegarde du navigateur."
+ },
+ "7eb60d1025d6": {
+  "en": "Open an <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/issues\">issue on GitHub</a>.",
+  "t": "Ouvre une <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/issues\">issue sur GitHub</a>."
+ },
+ "9a1fc1731f62": {
+  "en": "Questions",
+  "t": "Questions"
+ },
+ "aae5e58a3b87": {
+  "en": "The game (Android app and browser version)",
+  "t": "Le jeu (appli Android et version navigateur)"
+ },
+ "d5b091197de2": {
+  "en": "Sinoi the Fisherman collects no personal data. There are no accounts, no cookies, no analytics, no ads and no tracking, in the app or on this website.",
+  "t": "Sinoi the Fisherman ne collecte aucune donnée personnelle. Il n'y a ni comptes, ni cookies, ni mesure d'audience, ni pubs, ni pistage, que ce soit dans l'appli ou sur ce site."
+ },
+ "da68b612ec36": {
+  "en": "Google Play",
+  "t": "Google Play"
+ },
+ "e8f09db77287": {
+  "en": "Links to Amazon and GitHub open in your browser; those sites have their own privacy policies.",
+  "t": "Les liens vers Amazon et GitHub s'ouvrent dans ton navigateur ; ces sites ont leurs propres politiques de confidentialité."
+ },
+ "ed8240833c19": {
+  "en": "If you install the app from Google Play, Google handles the download and may collect data under its own policies. The app itself adds nothing.",
+  "t": "Si tu installes l'appli depuis Google Play, Google s'occupe du téléchargement et peut collecter des données selon ses propres règles. L'appli elle-même n'ajoute rien."
+ },
+ "f9f98ec16f76": {
+  "en": "<strong>Stats for nerds.</strong> The debug page (Settings › DEBUG, <code>debug/</code>) shows what your browser tells the page about itself: browser and device, screen, storage use, connection, page timings. It reads this only to show it to you on that page. Nothing is saved and nothing is sent anywhere; the page only asks this website for its build file (<code>stats.json</code>) and times three small requests to it.",
+  "t": "<strong>Stats pour les geeks.</strong> La page de debug (Paramètres › DEBUG, <code>debug/</code>) montre ce que ton navigateur dit de lui-même à la page : navigateur et appareil, écran, stockage utilisé, connexion, temps de chargement. Elle ne lit ces infos que pour te les montrer sur cette page. Rien n'est enregistré et rien n'est envoyé ; la page demande seulement à ce site son fichier de build (<code>stats.json</code>) et chronomètre trois petites requêtes vers lui."
+ }
+}
