@@ -246,6 +246,19 @@ const PLACES := {
 		"......WWW",
 		".......WW",
 	],
+	# A new version is ready (issue #226): a gold arrow down into a tray, on
+	# the main menu's small update button by the version.
+	"update": [
+		"....Y....",
+		"....Y....",
+		"....Y....",
+		"..YYYYY..",
+		"...YYY...",
+		"W...Y...W",
+		"W.......W",
+		"W.......W",
+		"WWWWWWWWW",
+	],
 	# Achievements (issue #208): a gold cup on the main menu's top left.
 	"trophy": [
 		"YYYYYYYYY",
