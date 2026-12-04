@@ -428,8 +428,16 @@ msgid "Intro (webcomic)"
 msgstr "인트로(웹툰)"
 
 #: scripts/debug_menu.gd
-msgid "Sounds: music and effects"
-msgstr "사운드: 음악과 효과음"
+#: scripts/sounds_screen.gd
+#: scripts/ui/settings_panel.gd
+msgid "Music"
+msgstr "음악"
+
+#: scripts/debug_menu.gd
+#: scripts/sounds_screen.gd
+#: scripts/ui/settings_panel.gd
+msgid "Sound effects"
+msgstr "효과음"
 
 #: scripts/debug_menu.gd
 msgid "Save"
@@ -1901,17 +1909,8 @@ msgid "only at %s"
 msgstr "%s에서만"
 
 #: scripts/sounds_screen.gd
-msgid "Sounds"
-msgstr "사운드"
-
-#: scripts/sounds_screen.gd
 msgid "Music (loops)"
 msgstr "음악 (반복)"
-
-#: scripts/sounds_screen.gd
-#: scripts/ui/settings_panel.gd
-msgid "Sound effects"
-msgstr "효과음"
 
 #: scripts/sounds_screen.gd
 msgid "Fight box (made in code)"
@@ -1919,8 +1918,8 @@ msgstr "파이트 박스 (코드로 만든 소리)"
 
 #: scripts/sounds_screen.gd
 #, c-format
-msgid "Tap to listen. AI %d · WIP %d · Done %d"
-msgstr "탭해서 들어 보세요. AI %d · 작업 중 %d · 완료 %d"
+msgid "Tap to listen. %s %d · %s %d · %s %d"
+msgstr "눌러서 들어 보세요. %s %d · %s %d · %s %d"
 
 #: scripts/sounds_screen.gd
 msgid "Stopped."
@@ -2478,10 +2477,6 @@ msgid "Settings"
 msgstr "설정"
 
 #: scripts/ui/settings_panel.gd
-msgid "Music"
-msgstr "음악"
-
-#: scripts/ui/settings_panel.gd
 msgid "Language"
 msgstr "언어"
 
@@ -2502,16 +2497,28 @@ msgid "Link copied. Paste it in a message or a post."
 msgstr "링크를 복사했어요. 메시지나 게시물에 붙여 넣으세요."
 
 #: scripts/ui/status_lights.gd
+msgid "AI"
+msgstr "AI"
+
+#: scripts/ui/status_lights.gd
+msgid "Deo Review"
+msgstr "Deo 검토"
+
+#: scripts/ui/status_lights.gd
+msgid "Suno (AI)"
+msgstr "Suno (AI)"
+
+#: scripts/ui/status_lights.gd
+msgid "TBD"
+msgstr "미정"
+
+#: scripts/ui/status_lights.gd
 msgid "Illustrator WIP"
 msgstr "일러스트레이터 작업 중"
 
 #: scripts/ui/status_lights.gd
 msgid "Done!"
 msgstr "완료!"
-
-#: scripts/ui/status_lights.gd
-msgid "AI"
-msgstr "AI"
 
 #: scripts/ui/ui_parts.gd
 msgid "Copy"

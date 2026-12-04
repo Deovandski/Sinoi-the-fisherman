@@ -428,8 +428,16 @@ msgid "Intro (webcomic)"
 msgstr "开场（网络漫画）"
 
 #: scripts/debug_menu.gd
-msgid "Sounds: music and effects"
-msgstr "声音：音乐和音效"
+#: scripts/sounds_screen.gd
+#: scripts/ui/settings_panel.gd
+msgid "Music"
+msgstr "音乐"
+
+#: scripts/debug_menu.gd
+#: scripts/sounds_screen.gd
+#: scripts/ui/settings_panel.gd
+msgid "Sound effects"
+msgstr "音效"
 
 #: scripts/debug_menu.gd
 msgid "Save"
@@ -1901,17 +1909,8 @@ msgid "only at %s"
 msgstr "只在 %s"
 
 #: scripts/sounds_screen.gd
-msgid "Sounds"
-msgstr "声音"
-
-#: scripts/sounds_screen.gd
 msgid "Music (loops)"
 msgstr "音乐（循环）"
-
-#: scripts/sounds_screen.gd
-#: scripts/ui/settings_panel.gd
-msgid "Sound effects"
-msgstr "音效"
 
 #: scripts/sounds_screen.gd
 msgid "Fight box (made in code)"
@@ -1919,8 +1918,8 @@ msgstr "搏斗框（代码生成）"
 
 #: scripts/sounds_screen.gd
 #, c-format
-msgid "Tap to listen. AI %d · WIP %d · Done %d"
-msgstr "点击试听。AI %d · 制作中 %d · 完成 %d"
+msgid "Tap to listen. %s %d · %s %d · %s %d"
+msgstr "点一下就能听。%s %d · %s %d · %s %d"
 
 #: scripts/sounds_screen.gd
 msgid "Stopped."
@@ -2478,10 +2477,6 @@ msgid "Settings"
 msgstr "设置"
 
 #: scripts/ui/settings_panel.gd
-msgid "Music"
-msgstr "音乐"
-
-#: scripts/ui/settings_panel.gd
 msgid "Language"
 msgstr "语言"
 
@@ -2502,16 +2497,28 @@ msgid "Link copied. Paste it in a message or a post."
 msgstr "链接已复制。粘贴到消息或帖子里。"
 
 #: scripts/ui/status_lights.gd
+msgid "AI"
+msgstr "AI"
+
+#: scripts/ui/status_lights.gd
+msgid "Deo Review"
+msgstr "Deo 审核"
+
+#: scripts/ui/status_lights.gd
+msgid "Suno (AI)"
+msgstr "Suno（AI）"
+
+#: scripts/ui/status_lights.gd
+msgid "TBD"
+msgstr "待定"
+
+#: scripts/ui/status_lights.gd
 msgid "Illustrator WIP"
 msgstr "画师制作中"
 
 #: scripts/ui/status_lights.gd
 msgid "Done!"
 msgstr "完成！"
-
-#: scripts/ui/status_lights.gd
-msgid "AI"
-msgstr "AI"
 
 #: scripts/ui/ui_parts.gd
 msgid "Copy"

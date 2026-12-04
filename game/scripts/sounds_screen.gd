@@ -1,9 +1,17 @@
+class_name SoundsScreen
 extends Control
-## Debug › Sounds (issue #74): every music track and sound effect in the
-## game, like Debug › Assets for the art. Tap one to hear it; a track loops
-## until you tap it again (or another). The fight box's own blips (made in
-## code, scripts/fight/blip.gd) are at the end. The lists come from the
-## sound folders, so new sounds show up by themselves.
+## Debug › Music and Debug › Sound effects (issues #74, #249): every music
+## track, or every sound effect (with the fight box's own blips, made in code
+## in scripts/fight/blip.gd, at the end), like Debug › Assets for the art.
+## Tap one to hear it; a track loops until you tap it again (or another). The
+## lists come from the sound folders, so new sounds show up by themselves.
+## Each view names its lights its own way: music is AI / Deo Review / Suno
+## (AI), sound effects AI / Deo Review / TBD (Deo, 2026-12-04).
+##
+##   SoundsScreen.open(self, "sfx")      # "music" or "sfx"
+
+## Which view the next opening shows.
+static var view := "music"
 
 var _list: VBoxContainer
 var _note: Label
@@ -13,8 +21,29 @@ var _playing := ""
 var _lights: StatusLights
 
 
+## What a view lists, in order: [[kind, name], ...]. Music lists the
+## tracks; sound effects list the effects, then the fight box's blips.
+static func sounds_of(which: String, blips: Array) -> Array:
+	var out := []
+	if which != "sfx":
+		for name in Sound.names("music"):
+			out.append(["music", name])
+		return out
+	for name in Sound.names("sfx"):
+		out.append(["sfx", name])
+	for name in blips:
+		out.append(["blip", name])
+	return out
+
+
+static func open(from: Node, which: String) -> void:
+	view = which
+	from.get_tree().change_scene_to_file("res://scenes/sounds.tscn")
+
+
 func _ready() -> void:
 	theme = UiTheme.build()
+	var music := view != "sfx"
 	var bg := ColorRect.new()
 	bg.color = Color("0d1b2a")
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -29,7 +58,7 @@ func _ready() -> void:
 	add_child(top)
 	top.add_child(UiParts.back_button(tr("< Back"), _back))
 	var title := Label.new()
-	title.text = tr("Sounds")
+	title.text = tr("Music") if music else tr("Sound effects")
 	title.add_theme_font_size_override("font_size", 10)
 	title.add_theme_color_override("font_color", Color("f3e3b3"))
 	top.add_child(title)
@@ -51,8 +80,9 @@ func _ready() -> void:
 	_note = UiParts.small_label(Color("9fc3d6"))
 	_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	note_box.add_child(_note)
-	# The last sound played: AI / Illustrator WIP / Done! (issue #75).
+	# The last sound played (issue #75), its rows named for this view.
 	_lights = StatusLights.new()
+	_lights.labels = StatusLights.music_labels() if music else StatusLights.sfx_labels()
 	_lights.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	_lights.offset_left = -74
 	_lights.offset_right = -2
@@ -75,24 +105,17 @@ func _ready() -> void:
 	_blips = Blip.build_all()
 	Sound.stop_music()
 
-	_heading(tr("Music (loops)"))
-	for name in Sound.names("music"):
-		_row(name, "music")
-	_heading(tr("Sound effects"))
-	for name in Sound.names("sfx"):
-		_row(name, "sfx")
-	_heading(tr("Fight box (made in code)"))
-	for name in _blips:
-		_row(name, "blip")
 	var keys := []
-	for name in Sound.names("music"):
-		keys.append("music/" + name)
-	for name in Sound.names("sfx"):
-		keys.append("sfx/" + name)
-	for name in _blips:
-		keys.append("blip/" + name)
+	var kind := ""
+	for entry in sounds_of(view, _blips.keys()):
+		if entry[0] != kind:
+			kind = entry[0]
+			_heading({"music": tr("Music (loops)"), "sfx": tr("Sound effects"), "blip": tr("Fight box (made in code)")}[kind])
+		_row(entry[1], kind)
+		keys.append(_key(kind, entry[1]))
 	var c := AssetStatus.counts(keys)
-	_note.text = tr("Tap to listen. AI %d · WIP %d · Done %d") % [c.ai, c.wip, c.done]
+	var names := _lights.labels
+	_note.text = tr("Tap to listen. %s %d · %s %d · %s %d") % [names.ai, c.ai, names.wip, c.wip, names.done, c.done]
 
 
 func _heading(text: String) -> void:

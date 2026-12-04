@@ -428,8 +428,16 @@ msgid "Intro (webcomic)"
 msgstr "イントロ（ウェブコミック）"
 
 #: scripts/debug_menu.gd
-msgid "Sounds: music and effects"
-msgstr "サウンド：音楽と効果音"
+#: scripts/sounds_screen.gd
+#: scripts/ui/settings_panel.gd
+msgid "Music"
+msgstr "音楽"
+
+#: scripts/debug_menu.gd
+#: scripts/sounds_screen.gd
+#: scripts/ui/settings_panel.gd
+msgid "Sound effects"
+msgstr "効果音"
 
 #: scripts/debug_menu.gd
 msgid "Save"
@@ -1901,17 +1909,8 @@ msgid "only at %s"
 msgstr "%s だけ"
 
 #: scripts/sounds_screen.gd
-msgid "Sounds"
-msgstr "サウンド"
-
-#: scripts/sounds_screen.gd
 msgid "Music (loops)"
 msgstr "音楽（ループ）"
-
-#: scripts/sounds_screen.gd
-#: scripts/ui/settings_panel.gd
-msgid "Sound effects"
-msgstr "効果音"
 
 #: scripts/sounds_screen.gd
 msgid "Fight box (made in code)"
@@ -1919,8 +1918,8 @@ msgstr "ファイトボックス（コードで生成）"
 
 #: scripts/sounds_screen.gd
 #, c-format
-msgid "Tap to listen. AI %d · WIP %d · Done %d"
-msgstr "タップで再生。AI %d · 制作中 %d · 完成 %d"
+msgid "Tap to listen. %s %d · %s %d · %s %d"
+msgstr "タップで再生。%s %d · %s %d · %s %d"
 
 #: scripts/sounds_screen.gd
 msgid "Stopped."
@@ -2478,10 +2477,6 @@ msgid "Settings"
 msgstr "設定"
 
 #: scripts/ui/settings_panel.gd
-msgid "Music"
-msgstr "音楽"
-
-#: scripts/ui/settings_panel.gd
 msgid "Language"
 msgstr "言語"
 
@@ -2502,16 +2497,28 @@ msgid "Link copied. Paste it in a message or a post."
 msgstr "リンクをコピーした。メッセージや投稿に貼り付けてね。"
 
 #: scripts/ui/status_lights.gd
+msgid "AI"
+msgstr "AI"
+
+#: scripts/ui/status_lights.gd
+msgid "Deo Review"
+msgstr "Deo確認中"
+
+#: scripts/ui/status_lights.gd
+msgid "Suno (AI)"
+msgstr "Suno（AI）"
+
+#: scripts/ui/status_lights.gd
+msgid "TBD"
+msgstr "未定"
+
+#: scripts/ui/status_lights.gd
 msgid "Illustrator WIP"
 msgstr "イラストレーター制作中"
 
 #: scripts/ui/status_lights.gd
 msgid "Done!"
 msgstr "完成！"
-
-#: scripts/ui/status_lights.gd
-msgid "AI"
-msgstr "AI"
 
 #: scripts/ui/ui_parts.gd
 msgid "Copy"

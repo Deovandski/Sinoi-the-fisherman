@@ -430,8 +430,16 @@ msgid "Intro (webcomic)"
 msgstr "Introducción (webcómic)"
 
 #: scripts/debug_menu.gd
-msgid "Sounds: music and effects"
-msgstr "Sonidos: música y efectos"
+#: scripts/sounds_screen.gd
+#: scripts/ui/settings_panel.gd
+msgid "Music"
+msgstr "Música"
+
+#: scripts/debug_menu.gd
+#: scripts/sounds_screen.gd
+#: scripts/ui/settings_panel.gd
+msgid "Sound effects"
+msgstr "Efectos de sonido"
 
 #: scripts/debug_menu.gd
 msgid "Save"
@@ -1919,17 +1927,8 @@ msgid "only at %s"
 msgstr "solo en %s"
 
 #: scripts/sounds_screen.gd
-msgid "Sounds"
-msgstr "Sonidos"
-
-#: scripts/sounds_screen.gd
 msgid "Music (loops)"
 msgstr "Música (en bucle)"
-
-#: scripts/sounds_screen.gd
-#: scripts/ui/settings_panel.gd
-msgid "Sound effects"
-msgstr "Efectos de sonido"
 
 #: scripts/sounds_screen.gd
 msgid "Fight box (made in code)"
@@ -1937,8 +1936,8 @@ msgstr "Caja de pelea (hechos con código)"
 
 #: scripts/sounds_screen.gd
 #, c-format
-msgid "Tap to listen. AI %d · WIP %d · Done %d"
-msgstr "Toca para escuchar. IA %d · En curso %d · Listos %d"
+msgid "Tap to listen. %s %d · %s %d · %s %d"
+msgstr "Toca para escuchar. %s %d · %s %d · %s %d"
 
 #: scripts/sounds_screen.gd
 msgid "Stopped."
@@ -2504,10 +2503,6 @@ msgid "Settings"
 msgstr "Ajustes"
 
 #: scripts/ui/settings_panel.gd
-msgid "Music"
-msgstr "Música"
-
-#: scripts/ui/settings_panel.gd
 msgid "Language"
 msgstr "Idioma"
 
@@ -2528,16 +2523,28 @@ msgid "Link copied. Paste it in a message or a post."
 msgstr "Enlace copiado. Pégalo en un mensaje o en una publicación."
 
 #: scripts/ui/status_lights.gd
+msgid "AI"
+msgstr "IA"
+
+#: scripts/ui/status_lights.gd
+msgid "Deo Review"
+msgstr "Revisión de Deo"
+
+#: scripts/ui/status_lights.gd
+msgid "Suno (AI)"
+msgstr "Suno (IA)"
+
+#: scripts/ui/status_lights.gd
+msgid "TBD"
+msgstr "Por definir"
+
+#: scripts/ui/status_lights.gd
 msgid "Illustrator WIP"
 msgstr "En curso por la ilustradora"
 
 #: scripts/ui/status_lights.gd
 msgid "Done!"
 msgstr "¡Hecho!"
-
-#: scripts/ui/status_lights.gd
-msgid "AI"
-msgstr "IA"
 
 #: scripts/ui/ui_parts.gd
 msgid "Copy"

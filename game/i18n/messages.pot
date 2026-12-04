@@ -429,7 +429,15 @@ msgid "Intro (webcomic)"
 msgstr ""
 
 #: scripts/debug_menu.gd
-msgid "Sounds: music and effects"
+#: scripts/sounds_screen.gd
+#: scripts/ui/settings_panel.gd
+msgid "Music"
+msgstr ""
+
+#: scripts/debug_menu.gd
+#: scripts/sounds_screen.gd
+#: scripts/ui/settings_panel.gd
+msgid "Sound effects"
 msgstr ""
 
 #: scripts/debug_menu.gd
@@ -1918,16 +1926,7 @@ msgid "only at %s"
 msgstr ""
 
 #: scripts/sounds_screen.gd
-msgid "Sounds"
-msgstr ""
-
-#: scripts/sounds_screen.gd
 msgid "Music (loops)"
-msgstr ""
-
-#: scripts/sounds_screen.gd
-#: scripts/ui/settings_panel.gd
-msgid "Sound effects"
 msgstr ""
 
 #: scripts/sounds_screen.gd
@@ -1936,7 +1935,7 @@ msgstr ""
 
 #: scripts/sounds_screen.gd
 #, c-format
-msgid "Tap to listen. AI %d · WIP %d · Done %d"
+msgid "Tap to listen. %s %d · %s %d · %s %d"
 msgstr ""
 
 #: scripts/sounds_screen.gd
@@ -2503,10 +2502,6 @@ msgid "Settings"
 msgstr ""
 
 #: scripts/ui/settings_panel.gd
-msgid "Music"
-msgstr ""
-
-#: scripts/ui/settings_panel.gd
 msgid "Language"
 msgstr ""
 
@@ -2527,15 +2522,27 @@ msgid "Link copied. Paste it in a message or a post."
 msgstr ""
 
 #: scripts/ui/status_lights.gd
+msgid "AI"
+msgstr ""
+
+#: scripts/ui/status_lights.gd
+msgid "Deo Review"
+msgstr ""
+
+#: scripts/ui/status_lights.gd
+msgid "Suno (AI)"
+msgstr ""
+
+#: scripts/ui/status_lights.gd
+msgid "TBD"
+msgstr ""
+
+#: scripts/ui/status_lights.gd
 msgid "Illustrator WIP"
 msgstr ""
 
 #: scripts/ui/status_lights.gd
 msgid "Done!"
-msgstr ""
-
-#: scripts/ui/status_lights.gd
-msgid "AI"
 msgstr ""
 
 #: scripts/ui/ui_parts.gd

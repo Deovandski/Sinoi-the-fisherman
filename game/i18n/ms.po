@@ -428,8 +428,16 @@ msgid "Intro (webcomic)"
 msgstr "Pengenalan (komik web)"
 
 #: scripts/debug_menu.gd
-msgid "Sounds: music and effects"
-msgstr "Bunyi: muzik dan kesan"
+#: scripts/sounds_screen.gd
+#: scripts/ui/settings_panel.gd
+msgid "Music"
+msgstr "Muzik"
+
+#: scripts/debug_menu.gd
+#: scripts/sounds_screen.gd
+#: scripts/ui/settings_panel.gd
+msgid "Sound effects"
+msgstr "Kesan bunyi"
 
 #: scripts/debug_menu.gd
 msgid "Save"
@@ -1901,17 +1909,8 @@ msgid "only at %s"
 msgstr "hanya di %s"
 
 #: scripts/sounds_screen.gd
-msgid "Sounds"
-msgstr "Bunyi"
-
-#: scripts/sounds_screen.gd
 msgid "Music (loops)"
 msgstr "Muzik (berulang)"
-
-#: scripts/sounds_screen.gd
-#: scripts/ui/settings_panel.gd
-msgid "Sound effects"
-msgstr "Kesan bunyi"
 
 #: scripts/sounds_screen.gd
 msgid "Fight box (made in code)"
@@ -1919,8 +1918,8 @@ msgstr "Kotak lawan (dibuat dengan kod)"
 
 #: scripts/sounds_screen.gd
 #, c-format
-msgid "Tap to listen. AI %d · WIP %d · Done %d"
-msgstr "Ketik untuk dengar. AI %d · Dalam kerja %d · Siap %d"
+msgid "Tap to listen. %s %d · %s %d · %s %d"
+msgstr "Ketik untuk dengar. %s %d · %s %d · %s %d"
 
 #: scripts/sounds_screen.gd
 msgid "Stopped."
@@ -2478,10 +2477,6 @@ msgid "Settings"
 msgstr "Tetapan"
 
 #: scripts/ui/settings_panel.gd
-msgid "Music"
-msgstr "Muzik"
-
-#: scripts/ui/settings_panel.gd
 msgid "Language"
 msgstr "Bahasa"
 
@@ -2502,16 +2497,28 @@ msgid "Link copied. Paste it in a message or a post."
 msgstr "Pautan disalin. Tampal dalam mesej atau hantaran."
 
 #: scripts/ui/status_lights.gd
+msgid "AI"
+msgstr "AI"
+
+#: scripts/ui/status_lights.gd
+msgid "Deo Review"
+msgstr "Semakan Deo"
+
+#: scripts/ui/status_lights.gd
+msgid "Suno (AI)"
+msgstr "Suno (AI)"
+
+#: scripts/ui/status_lights.gd
+msgid "TBD"
+msgstr "Belum pasti"
+
+#: scripts/ui/status_lights.gd
 msgid "Illustrator WIP"
 msgstr "Dalam kerja pelukis"
 
 #: scripts/ui/status_lights.gd
 msgid "Done!"
 msgstr "Siap!"
-
-#: scripts/ui/status_lights.gd
-msgid "AI"
-msgstr "AI"
 
 #: scripts/ui/ui_parts.gd
 msgid "Copy"

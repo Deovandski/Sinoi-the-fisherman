@@ -430,8 +430,16 @@ msgid "Intro (webcomic)"
 msgstr "Intro (webcomic)"
 
 #: scripts/debug_menu.gd
-msgid "Sounds: music and effects"
-msgstr "Suoni: musica ed effetti"
+#: scripts/sounds_screen.gd
+#: scripts/ui/settings_panel.gd
+msgid "Music"
+msgstr "Musica"
+
+#: scripts/debug_menu.gd
+#: scripts/sounds_screen.gd
+#: scripts/ui/settings_panel.gd
+msgid "Sound effects"
+msgstr "Effetti sonori"
 
 #: scripts/debug_menu.gd
 msgid "Save"
@@ -1919,17 +1927,8 @@ msgid "only at %s"
 msgstr "solo a %s"
 
 #: scripts/sounds_screen.gd
-msgid "Sounds"
-msgstr "Suoni"
-
-#: scripts/sounds_screen.gd
 msgid "Music (loops)"
 msgstr "Musica (in loop)"
-
-#: scripts/sounds_screen.gd
-#: scripts/ui/settings_panel.gd
-msgid "Sound effects"
-msgstr "Effetti sonori"
 
 #: scripts/sounds_screen.gd
 msgid "Fight box (made in code)"
@@ -1937,8 +1936,8 @@ msgstr "Box di lotta (fatti col codice)"
 
 #: scripts/sounds_screen.gd
 #, c-format
-msgid "Tap to listen. AI %d · WIP %d · Done %d"
-msgstr "Tocca per ascoltare. IA %d · In corso %d · Fatti %d"
+msgid "Tap to listen. %s %d · %s %d · %s %d"
+msgstr "Tocca per ascoltare. %s %d · %s %d · %s %d"
 
 #: scripts/sounds_screen.gd
 msgid "Stopped."
@@ -2504,10 +2503,6 @@ msgid "Settings"
 msgstr "Impostazioni"
 
 #: scripts/ui/settings_panel.gd
-msgid "Music"
-msgstr "Musica"
-
-#: scripts/ui/settings_panel.gd
 msgid "Language"
 msgstr "Lingua"
 
@@ -2528,16 +2523,28 @@ msgid "Link copied. Paste it in a message or a post."
 msgstr "Link copiato. Incollalo in un messaggio o in un post."
 
 #: scripts/ui/status_lights.gd
+msgid "AI"
+msgstr "IA"
+
+#: scripts/ui/status_lights.gd
+msgid "Deo Review"
+msgstr "Revisione di Deo"
+
+#: scripts/ui/status_lights.gd
+msgid "Suno (AI)"
+msgstr "Suno (IA)"
+
+#: scripts/ui/status_lights.gd
+msgid "TBD"
+msgstr "Da definire"
+
+#: scripts/ui/status_lights.gd
 msgid "Illustrator WIP"
 msgstr "In corso dall'illustratrice"
 
 #: scripts/ui/status_lights.gd
 msgid "Done!"
 msgstr "Fatto!"
-
-#: scripts/ui/status_lights.gd
-msgid "AI"
-msgstr "IA"
 
 #: scripts/ui/ui_parts.gd
 msgid "Copy"

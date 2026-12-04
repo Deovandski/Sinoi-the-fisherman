@@ -428,8 +428,16 @@ msgid "Intro (webcomic)"
 msgstr "Intro (komik web)"
 
 #: scripts/debug_menu.gd
-msgid "Sounds: music and effects"
-msgstr "Suara: musik dan efek"
+#: scripts/sounds_screen.gd
+#: scripts/ui/settings_panel.gd
+msgid "Music"
+msgstr "Musik"
+
+#: scripts/debug_menu.gd
+#: scripts/sounds_screen.gd
+#: scripts/ui/settings_panel.gd
+msgid "Sound effects"
+msgstr "Efek suara"
 
 #: scripts/debug_menu.gd
 msgid "Save"
@@ -1901,17 +1909,8 @@ msgid "only at %s"
 msgstr "hanya di %s"
 
 #: scripts/sounds_screen.gd
-msgid "Sounds"
-msgstr "Suara"
-
-#: scripts/sounds_screen.gd
 msgid "Music (loops)"
 msgstr "Musik (diulang)"
-
-#: scripts/sounds_screen.gd
-#: scripts/ui/settings_panel.gd
-msgid "Sound effects"
-msgstr "Efek suara"
 
 #: scripts/sounds_screen.gd
 msgid "Fight box (made in code)"
@@ -1919,8 +1918,8 @@ msgstr "Kotak tarung (dibuat dengan kode)"
 
 #: scripts/sounds_screen.gd
 #, c-format
-msgid "Tap to listen. AI %d · WIP %d · Done %d"
-msgstr "Ketuk untuk mendengar. AI %d · Dikerjakan %d · Selesai %d"
+msgid "Tap to listen. %s %d · %s %d · %s %d"
+msgstr "Ketuk untuk mendengar. %s %d · %s %d · %s %d"
 
 #: scripts/sounds_screen.gd
 msgid "Stopped."
@@ -2478,10 +2477,6 @@ msgid "Settings"
 msgstr "Pengaturan"
 
 #: scripts/ui/settings_panel.gd
-msgid "Music"
-msgstr "Musik"
-
-#: scripts/ui/settings_panel.gd
 msgid "Language"
 msgstr "Bahasa"
 
@@ -2502,16 +2497,28 @@ msgid "Link copied. Paste it in a message or a post."
 msgstr "Tautan disalin. Tempel di pesan atau unggahan."
 
 #: scripts/ui/status_lights.gd
+msgid "AI"
+msgstr "AI"
+
+#: scripts/ui/status_lights.gd
+msgid "Deo Review"
+msgstr "Tinjauan Deo"
+
+#: scripts/ui/status_lights.gd
+msgid "Suno (AI)"
+msgstr "Suno (AI)"
+
+#: scripts/ui/status_lights.gd
+msgid "TBD"
+msgstr "Belum pasti"
+
+#: scripts/ui/status_lights.gd
 msgid "Illustrator WIP"
 msgstr "Sedang digarap ilustrator"
 
 #: scripts/ui/status_lights.gd
 msgid "Done!"
 msgstr "Selesai!"
-
-#: scripts/ui/status_lights.gd
-msgid "AI"
-msgstr "AI"
 
 #: scripts/ui/ui_parts.gd
 msgid "Copy"

@@ -7,6 +7,10 @@ extends Control
 ##   var lights := StatusLights.new()
 ##   lights.state = AssetStatus.state("characters/sinoi")   # "ai", "wip", "done"
 ##   box.add_child(lights)
+##
+## Music and sound effects name the rows their own way (issue #249):
+##   lights.labels = StatusLights.music_labels()   # AI, Deo Review, Suno (AI)
+##   lights.labels = StatusLights.sfx_labels()     # AI, Deo Review, TBD
 
 const COLORS := {"ai": Color("feae34"), "wip": Color("2ce8f5"), "done": Color("63c74d")}
 const OFF := Color("2a3346")
@@ -16,6 +20,11 @@ const ROW := 9.0
 var state := "ai":
 	set(value):
 		state = value if COLORS.has(value) else "ai"
+		queue_redraw()
+## The rows' names, by state ({} for AI, Illustrator WIP, Done!).
+var labels := {}:
+	set(value):
+		labels = value
 		queue_redraw()
 var compact := false:
 	set(value):
@@ -28,6 +37,22 @@ func _init(p_state := "ai", p_compact := false) -> void:
 	state = p_state
 	compact = p_compact
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+
+## Music (issue #249; Deo, 2026-12-04): his tracks are made with Suno, and
+## reviewing them is on him, not an illustrator.
+static func music_labels() -> Dictionary:
+	return {"ai": TranslationServer.translate("AI"), "wip": TranslationServer.translate("Deo Review"), "done": TranslationServer.translate("Suno (AI)")}
+
+
+## Sound effects (issue #249): where the final ones come from is still to be decided.
+static func sfx_labels() -> Dictionary:
+	return {"ai": TranslationServer.translate("AI"), "wip": TranslationServer.translate("Deo Review"), "done": TranslationServer.translate("TBD")}
+
+
+## A row's name: this light's own, or the art's.
+func name_of(s: String) -> String:
+	return str(labels.get(s, label_of(s)))
 
 
 static func label_of(s: String) -> String:
@@ -56,7 +81,7 @@ func _draw() -> void:
 		var c := Color("eef6fa") if lit else Color("5a6988")
 		# A label too long for the space ends in "…" (issue #28: German, Arabic).
 		var line := TextLine.new()
-		line.add_string(label_of(s), font, 7)
+		line.add_string(name_of(s), font, 7)
 		line.width = maxf(size.x - (LED * 2 + 6), 8.0)
 		line.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		line.draw(get_canvas_item(), Vector2(LED * 2 + 6, y - line.get_size().y / 2.0), c)

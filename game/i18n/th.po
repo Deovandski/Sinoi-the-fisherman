@@ -428,8 +428,16 @@ msgid "Intro (webcomic)"
 msgstr "อินโทร (เว็บคอมิก)"
 
 #: scripts/debug_menu.gd
-msgid "Sounds: music and effects"
-msgstr "เสียง: เพลงและเอฟเฟกต์"
+#: scripts/sounds_screen.gd
+#: scripts/ui/settings_panel.gd
+msgid "Music"
+msgstr "เพลง"
+
+#: scripts/debug_menu.gd
+#: scripts/sounds_screen.gd
+#: scripts/ui/settings_panel.gd
+msgid "Sound effects"
+msgstr "เสียงเอฟเฟกต์"
 
 #: scripts/debug_menu.gd
 msgid "Save"
@@ -1901,17 +1909,8 @@ msgid "only at %s"
 msgstr "เฉพาะที่ %s"
 
 #: scripts/sounds_screen.gd
-msgid "Sounds"
-msgstr "เสียง"
-
-#: scripts/sounds_screen.gd
 msgid "Music (loops)"
 msgstr "เพลง (วนซ้ำ)"
-
-#: scripts/sounds_screen.gd
-#: scripts/ui/settings_panel.gd
-msgid "Sound effects"
-msgstr "เสียงเอฟเฟกต์"
 
 #: scripts/sounds_screen.gd
 msgid "Fight box (made in code)"
@@ -1919,8 +1918,8 @@ msgstr "กล่องต่อสู้ (สร้างด้วยโค้�
 
 #: scripts/sounds_screen.gd
 #, c-format
-msgid "Tap to listen. AI %d · WIP %d · Done %d"
-msgstr "แตะเพื่อฟัง AI %d · กำลังทำ %d · เสร็จ %d"
+msgid "Tap to listen. %s %d · %s %d · %s %d"
+msgstr "แตะเพื่อฟัง %s %d · %s %d · %s %d"
 
 #: scripts/sounds_screen.gd
 msgid "Stopped."
@@ -2478,10 +2477,6 @@ msgid "Settings"
 msgstr "การตั้งค่า"
 
 #: scripts/ui/settings_panel.gd
-msgid "Music"
-msgstr "เพลง"
-
-#: scripts/ui/settings_panel.gd
 msgid "Language"
 msgstr "ภาษา"
 
@@ -2502,16 +2497,28 @@ msgid "Link copied. Paste it in a message or a post."
 msgstr "คัดลอกลิงก์แล้ว วางในข้อความหรือโพสต์ได้เลย"
 
 #: scripts/ui/status_lights.gd
+msgid "AI"
+msgstr "AI"
+
+#: scripts/ui/status_lights.gd
+msgid "Deo Review"
+msgstr "Deo ตรวจ"
+
+#: scripts/ui/status_lights.gd
+msgid "Suno (AI)"
+msgstr "Suno (AI)"
+
+#: scripts/ui/status_lights.gd
+msgid "TBD"
+msgstr "ยังไม่กำหนด"
+
+#: scripts/ui/status_lights.gd
 msgid "Illustrator WIP"
 msgstr "นักวาดกำลังทำ"
 
 #: scripts/ui/status_lights.gd
 msgid "Done!"
 msgstr "เสร็จ!"
-
-#: scripts/ui/status_lights.gd
-msgid "AI"
-msgstr "AI"
 
 #: scripts/ui/ui_parts.gd
 msgid "Copy"

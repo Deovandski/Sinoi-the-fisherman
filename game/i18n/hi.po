@@ -430,8 +430,16 @@ msgid "Intro (webcomic)"
 msgstr "इंट्रो (वेबकॉमिक)"
 
 #: scripts/debug_menu.gd
-msgid "Sounds: music and effects"
-msgstr "आवाज़ें: संगीत और इफ़ेक्ट"
+#: scripts/sounds_screen.gd
+#: scripts/ui/settings_panel.gd
+msgid "Music"
+msgstr "संगीत"
+
+#: scripts/debug_menu.gd
+#: scripts/sounds_screen.gd
+#: scripts/ui/settings_panel.gd
+msgid "Sound effects"
+msgstr "साउंड इफ़ेक्ट"
 
 #: scripts/debug_menu.gd
 msgid "Save"
@@ -1919,17 +1927,8 @@ msgid "only at %s"
 msgstr "सिर्फ़ %s में"
 
 #: scripts/sounds_screen.gd
-msgid "Sounds"
-msgstr "आवाज़ें"
-
-#: scripts/sounds_screen.gd
 msgid "Music (loops)"
 msgstr "संगीत (दोहराव)"
-
-#: scripts/sounds_screen.gd
-#: scripts/ui/settings_panel.gd
-msgid "Sound effects"
-msgstr "साउंड इफ़ेक्ट"
 
 #: scripts/sounds_screen.gd
 msgid "Fight box (made in code)"
@@ -1937,8 +1936,8 @@ msgstr "फ़ाइट बॉक्स (कोड से बने)"
 
 #: scripts/sounds_screen.gd
 #, c-format
-msgid "Tap to listen. AI %d · WIP %d · Done %d"
-msgstr "सुनने के लिए टैप करें। AI %d · चल रहा %d · पूरा %d"
+msgid "Tap to listen. %s %d · %s %d · %s %d"
+msgstr "सुनने के लिए छुएँ। %s %d · %s %d · %s %d"
 
 #: scripts/sounds_screen.gd
 msgid "Stopped."
@@ -2504,10 +2503,6 @@ msgid "Settings"
 msgstr "सेटिंग्स"
 
 #: scripts/ui/settings_panel.gd
-msgid "Music"
-msgstr "संगीत"
-
-#: scripts/ui/settings_panel.gd
 msgid "Language"
 msgstr "भाषा"
 
@@ -2528,16 +2523,28 @@ msgid "Link copied. Paste it in a message or a post."
 msgstr "लिंक कॉपी हुआ। इसे किसी संदेश या पोस्ट में पेस्ट करें।"
 
 #: scripts/ui/status_lights.gd
+msgid "AI"
+msgstr "AI"
+
+#: scripts/ui/status_lights.gd
+msgid "Deo Review"
+msgstr "Deo की जाँच"
+
+#: scripts/ui/status_lights.gd
+msgid "Suno (AI)"
+msgstr "Suno (AI)"
+
+#: scripts/ui/status_lights.gd
+msgid "TBD"
+msgstr "तय नहीं"
+
+#: scripts/ui/status_lights.gd
 msgid "Illustrator WIP"
 msgstr "चित्रकार का काम चल रहा"
 
 #: scripts/ui/status_lights.gd
 msgid "Done!"
 msgstr "पूरा!"
-
-#: scripts/ui/status_lights.gd
-msgid "AI"
-msgstr "AI"
 
 #: scripts/ui/ui_parts.gd
 msgid "Copy"
