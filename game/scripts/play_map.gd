@@ -236,6 +236,14 @@ func _build_popup() -> void:
 	x.pressed.connect(close_popup)
 	head.add_child(x)
 	_box.add_child(head)
+	# A place he won't go to: only him reacting and why (issue #200). (An
+	# older save can have him there already: then it's just where he is.)
+	if Travel.off_limits(_selected) and _selected != _map.here:
+		_build_away(place)
+		_popup.visible = true
+		_popup.reset_size()
+		_place_popup.call_deferred()
+		return
 	# Today's weather there, and what it does to the fishing (issue #145).
 	var kind := Weather.at(int(SaveManager.data.play.get("day", 1)), _selected)
 	var sky := HBoxContainer.new()
@@ -461,7 +469,13 @@ func _gap(h: float) -> Control:
 ## Another place: the way there, its fare, and what's there.
 func _build_away(place: Dictionary) -> void:
 	if Travel.off_limits(_selected):
-		_box.add_child(_small(tr("Too dangerous for Sinoi. He'll never go there.")))
+		# Him freezing, sweating or scared, then why (issue #200).
+		var me := SinoiReaction.for_place(_selected)
+		me.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		_box.add_child(me)
+		var why := _small(Travel.off_limits_text(_selected))
+		why.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_box.add_child(why)
 		return
 	var trip := Travel.find(_map.here, _selected)
 	if trip.is_empty():

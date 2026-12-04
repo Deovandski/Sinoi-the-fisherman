@@ -41,7 +41,7 @@ func _init() -> void:
 	Travel.go(save, "Forway")
 	_check(Achievements.progress(save, Achievements.entry("wanderer")) == 2, "Sanbi and Forway: 2 places")
 	_check(int(Achievements.record(save).stats.circles) == 6, "6 circles travelled")
-	_check(Achievements.goal(Achievements.entry("every_port")) == Travel.places().size() - 1, "Every Port leaves out Hifuna")
+	_check(Achievements.goal(Achievements.entry("every_port")) == Travel.places().filter(func(p): return Travel.off_limits_why(str(p.id)) == "").size() and Achievements.goal(Achievements.entry("every_port")) < Travel.places().size() - 1, "Every Port leaves out the places he won't go (Hifuna, the cold north, the hot desert)")
 	# Sleeping: days, the inn, outside.
 	Inn.stay(save, Inn.ROUGH)
 	_check(Achievements.is_unlocked(save, "under_the_stars"), "sleeping outside unlocks Under the Stars")

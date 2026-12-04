@@ -321,7 +321,7 @@ Deovandski (2026-12-02): to unlock some things, give **treasures** (found while 
 
 ## Places with nothing to do yet
 
-Sundeath, Gandew, Hifuna and Bahyum have no water to fish (Bahyum: Deovandski, 2026-12-02; Sinoi fishes from Tolerideme instead). They stay on the map and can be travelled to (the routes pass through them), but for now the trip only costs pearls. Something to do there comes later (errands, above).
+Sundeath, Gandew, Hifuna and Bahyum have no water to fish (Bahyum: Deovandski, 2026-12-02; Sinoi fishes from Tolerideme instead). They stay on the map, but Sinoi never goes to any of them, or to Fuhrair, Old Fuhrair or Endlessboil: too dangerous, too cold or too hot ([#200](https://github.com/Deovandski/Sinoi-the-fisherman/issues/200), [chapter 09](09-world-map.md)). Something to do there comes later (errands, above).
 
 ## Save
 

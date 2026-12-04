@@ -18,6 +18,12 @@ func _initialize() -> void:
 	# Hifuna is off limits (issue #131): no trips there or through it, and
 	# every other place can still be reached from Sanbi.
 	_check(Travel.off_limits("Hifuna") and Travel.find("Sanbi", "Hifuna").is_empty(), "no way to Hifuna")
+	# Too cold or too hot for him (issue #200): no trips there or through.
+	for pair in [["Hifuna", "danger"], ["Bahyum", "danger"], ["Fuhrair", "cold"], ["Old Fuhrair", "cold"], ["Gandew", "hot"], ["Sundeath", "hot"], ["Endlessboil", "hot"]]:
+		_check(Travel.off_limits_why(pair[0]) == pair[1] and Travel.find("Sanbi", pair[0]).is_empty(), "%s is off limits (%s)" % pair)
+		_check(SinoiReaction.for_place(pair[0]).tag == {"danger": "scared", "cold": "cold", "hot": "hot"}[pair[1]], "%s shows him %s" % pair)
+	_check(Travel.off_limits_why("Sanbi") == "" and not Travel.off_limits("Flatland"), "the other places are open")
+	_check(Sheet.open(SinoiReaction.SHEET).has_tag("cold") and Sheet.open(SinoiReaction.SHEET).has_tag("hot") and Sheet.open(SinoiReaction.SHEET).has_tag("scared"), "the reaction sheet has cold, hot and scared")
 	var blocked := {"location": "Sanbi", "pearls": 99999}
 	_check(str(Travel.go(blocked, "Hifuna").reason) == "off_limits" and str(blocked.location) == "Sanbi", "travelling to Hifuna is refused")
 	for p in Travel.places():

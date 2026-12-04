@@ -109,7 +109,7 @@ func _on_picked(id: String) -> void:
 		return
 	if Travel.off_limits(id):
 		_map.trip = {}
-		_info.text = _water_line(place) + "\n" + tr("Too dangerous for Sinoi. He'll never go there.")
+		_info.text = _water_line(place) + "\n" + Travel.off_limits_text(id)
 		Money.plain(_go, tr("Can't go there"))
 		_go.disabled = true
 		return

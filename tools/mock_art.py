@@ -539,6 +539,87 @@ def build_roundie():
                 [("idle", idle, [300, 300, 300, 300]), ("eat", eat, [180, 260, 180, 300]), ("purr", purr, [70, 70, 70, 70])])
 
 
+
+# --- Sinoi won't go there (issue #200) -------------------------------------------------
+# The map's pop-up for a place Sinoi never goes to shows him reacting: freezing
+# (Fuhrair, Old Fuhrair), sweating (Gandew, Sundeath) or scared (Hifuna). The
+# same 48 x 48 frame and feet as sinoi.png, no rod. Tags cold, hot, scared.
+
+def _head_at(p):
+    return 17 + p["lean"], 15 + p["crouch"]
+
+
+def react_cold(i):
+    shiver = (0, 1, 0, -1, 0, 1)[i]
+    p = pose(grip=(22, 28), front=(18, 28), crouch=1, lean=shiver, mouth=i % 2 == 1)
+    body, _, _ = draw_sinoi(p)
+    body = recolour(body, {"skin": "grey"})                         # the shade goes grey-blue
+    hx, hy = _head_at(p)
+    put(body, hx + 6, hy + 4, "cyan")                               # a cold nose
+    put(body, hx + 5, hy + 5, "blue")                               # blue lips
+    put(body, hx + 4, hy + 4, "pink_lt")                            # a nipped cheek
+    # Shiver marks either side of him.
+    for x in ((hx - 4, hx + 10) if i % 2 else (hx - 5, hx + 11)):
+        line(body, x, hy + 10, x, hy + 13, "grey_lt")
+    # His breath, puffing out and drifting up.
+    for k, (dx, dy) in enumerate([(2, 0), (4, -1), (6, -3)]):
+        if i % 3 >= k:
+            put(body, hx + 7 + dx, hy + 5 + dy, "white")
+            put(body, hx + 8 + dx, hy + 5 + dy, "grey_lt")
+    # Snow falling past him.
+    for k, (x, y) in enumerate([(6, 4), (36, 2), (30, 14), (4, 22), (40, 26), (12, 10)]):
+        put(body, x + (i + k) % 2, (y + i * 3) % 44, "white")
+    return body
+
+
+def react_hot(i):
+    fan = (0, 2, 0, 2, 0, 2)[i]
+    p = pose(grip=(18, 33), front=(28, 17 + fan), crouch=1)
+    body, _, _ = draw_sinoi(p)
+    body = recolour(body, {"skin_lt": "tan"})                       # sunburnt
+    hx, hy = _head_at(p)
+    put(body, hx + 4, hy + 4, "red")                                # flushed cheek
+    # Sweat drops running down from his head.
+    for k, (x, y0) in enumerate([(hx - 1, hy + 1), (hx + 3, hy - 1), (hx + 7, hy + 2)]):
+        y = y0 + ((i + k * 2) % 6) * 2
+        put(body, x, y, "cyan")
+        put(body, x, y + 1, "blue")
+    # The heat shimmering above him: two wavy lines rising.
+    for k, x0 in enumerate((hx, hx + 5)):
+        for j in range(7):
+            x = x0 + (1 if (j + i + k) % 4 in (1, 2) else 0)
+            put(body, x, hy - 3 - j, "orange" if j < 4 else "gold")
+    return body
+
+
+def react_scared(i):
+    tremble = (0, -1, 0, -1, 0, -1)[i]
+    p = pose(grip=(25, 23), front=(28, 22), lean=-2 + tremble, mouth=True, steen=i < 2)
+    body, _, _ = draw_sinoi(p)
+    hx, hy = _head_at(p)
+    put(body, hx + 5, hy + 2, "white")                              # eyes wide
+    put(body, hx + 4, hy + 3, "white")
+    put(body, hx + 4, hy + 1, "grey")                               # brow up
+    if i >= 2:                                                      # the Steen drops
+        y = min(hy + 6 + (i - 2) * 6, 44)
+        line(body, hx + 7, y, hx + 9, y + 1, "wood")
+    put(body, hx - 1, hy + 2 + (i % 3), "cyan")                     # a nervous drop
+    if i % 2 == 0:                                                  # a "!" over his head
+        rect(body, hx + 3, hy - 9, hx + 4, hy - 5, "yellow")
+        rect(body, hx + 3, hy - 3, hx + 4, hy - 2, "yellow")
+    return body
+
+
+def build_reactions():
+    tags = [
+        ("cold", [react_cold(i) for i in range(6)], [110] * 6),
+        ("hot", [react_hot(i) for i in range(6)], [160] * 6),
+        ("scared", [react_scared(i) for i in range(6)], [90] * 6),
+    ]
+    extra = {"anchor": {"x": FEET[0], "y": FEET[1], "about": "Sinoi's feet: the same point as sinoi.png"}}
+    write_sheet(os.path.join(OUT, "characters", "sinoi_react.png"), tags, None, extra)
+    return tags
+
 # --- The Forway guard at the embassy desk ---------------------------------------------------
 # Issue #118: a Forway guard (the series' Forway Guards.png in
 # Deovandski/HusbandOutWorld, Legacy/Behind The Scenes/Illustrations/Guards/)
@@ -2237,6 +2318,7 @@ def main():
     build_loan_shark()
     build_forway_guard()
     build_roundie()
+    build_reactions()
     build_bobber()
     fish = build_fish()
     boats = build_boats()

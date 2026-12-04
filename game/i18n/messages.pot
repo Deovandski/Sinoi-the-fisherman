@@ -74,15 +74,15 @@ msgid "%s (%d)"
 msgstr ""
 
 #: scripts/assets_screen.gd:95
-#: scripts/play_map.gd:343
-#: scripts/play_map.gd:363
+#: scripts/play_map.gd:351
+#: scripts/play_map.gd:371
 #: scripts/trip_screen.gd:146
 msgid "Night"
 msgstr ""
 
 #: scripts/assets_screen.gd:95
-#: scripts/play_map.gd:341
-#: scripts/play_map.gd:363
+#: scripts/play_map.gd:349
+#: scripts/play_map.gd:371
 #: scripts/trip_screen.gd:146
 msgid "Day"
 msgstr ""
@@ -376,7 +376,7 @@ msgid "Save reset."
 msgstr ""
 
 #: scripts/embassy_screen.gd:38
-#: scripts/play_map.gd:413
+#: scripts/play_map.gd:421
 msgid "Forway embassy"
 msgstr ""
 
@@ -933,7 +933,7 @@ msgstr ""
 
 #: scripts/inn_screen.gd:56
 #: scripts/market_screen.gd:94
-#: scripts/play_map.gd:515
+#: scripts/play_map.gd:529
 #: scripts/trip_screen.gd:304
 msgid "Sleep"
 msgstr ""
@@ -949,7 +949,7 @@ msgid "%s lasts until he sleeps again."
 msgstr ""
 
 #: scripts/inn_screen.gd:90
-#: scripts/play_map.gd:411
+#: scripts/play_map.gd:419
 msgid "Sleep at home (free)"
 msgstr ""
 
@@ -1176,20 +1176,32 @@ msgstr ""
 msgid "No %s."
 msgstr ""
 
-#: scripts/map/travel.gd:149
+#: scripts/map/travel.gd:81
+msgid "Too cold for Sinoi. He'll never go there."
+msgstr ""
+
+#: scripts/map/travel.gd:83
+msgid "Too hot for Sinoi. He'll never go there."
+msgstr ""
+
+#: scripts/map/travel.gd:84
+msgid "Too dangerous for Sinoi. He'll never go there."
+msgstr ""
+
+#: scripts/map/travel.gd:169
 msgid "Shore"
 msgstr ""
 
 #. data/places.json: SweetLake.water
-#: scripts/map/travel.gd:151
+#: scripts/map/travel.gd:171
 msgid "Lake"
 msgstr ""
 
-#: scripts/map/travel.gd:153
+#: scripts/map/travel.gd:173
 msgid "River"
 msgstr ""
 
-#: scripts/map/travel.gd:155
+#: scripts/map/travel.gd:175
 msgid "Ocean"
 msgstr ""
 
@@ -1333,127 +1345,122 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
-#: scripts/play_map.gd:248
+#: scripts/play_map.gd:256
 #, c-format
 msgid "%s today. %s"
 msgstr ""
 
-#: scripts/play_map.gd:264
+#: scripts/play_map.gd:272
 #, c-format
 msgid "%s: %s"
 msgstr ""
 
-#: scripts/play_map.gd:277
+#: scripts/play_map.gd:285
 msgid "Sensed ahead:"
 msgstr ""
 
-#: scripts/play_map.gd:294
+#: scripts/play_map.gd:302
 msgid "Its market buys Hash fish, and pays extra."
 msgstr ""
 
-#: scripts/play_map.gd:308
+#: scripts/play_map.gd:316
 msgid "The White Roundie festival is on!"
 msgstr ""
 
-#: scripts/play_map.gd:310
+#: scripts/play_map.gd:318
 #, c-format
 msgid "The White Roundie festival starts in %d day."
 msgid_plural "The White Roundie festival starts in %d days."
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/play_map.gd:314
+#: scripts/play_map.gd:322
 msgid "A White Roundie is on the shore!"
 msgstr ""
 
-#: scripts/play_map.gd:323
+#: scripts/play_map.gd:331
 #, c-format
 msgid "%s: %s, until he sleeps again."
 msgstr ""
 
-#: scripts/play_map.gd:323
+#: scripts/play_map.gd:331
 #, c-format
 msgid "%s, until he sleeps again."
 msgstr ""
 
-#: scripts/play_map.gd:326
+#: scripts/play_map.gd:334
 msgid "Nothing to fish here yet."
 msgstr ""
 
-#: scripts/play_map.gd:327
+#: scripts/play_map.gd:335
 #: scripts/world_map.gd:140
 #, c-format
 msgid "Water: %s"
 msgstr ""
 
-#: scripts/play_map.gd:332
+#: scripts/play_map.gd:340
 msgid "Go fishing nearby"
 msgstr ""
 
-#: scripts/play_map.gd:346
+#: scripts/play_map.gd:354
 #, c-format
 msgid "Go fishing: %s"
 msgstr ""
 
-#: scripts/play_map.gd:356
+#: scripts/play_map.gd:364
 msgid "Fish sense:"
 msgstr ""
 
-#: scripts/play_map.gd:379
+#: scripts/play_map.gd:387
 #, c-format
 msgid "Owe Forway %s"
 msgstr ""
 
-#: scripts/play_map.gd:384
+#: scripts/play_map.gd:392
 #, c-format
 msgid "Owe this region's shark %s"
 msgstr ""
 
-#: scripts/play_map.gd:385
+#: scripts/play_map.gd:393
 #, c-format
 msgid "Due in %d day."
 msgid_plural "Due in %d days."
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/play_map.gd:385
+#: scripts/play_map.gd:393
 #, c-format
 msgid "%d day late."
 msgid_plural "%d days late."
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/play_map.gd:396
+#: scripts/play_map.gd:404
 msgid "Market"
 msgstr ""
 
-#: scripts/play_map.gd:407
+#: scripts/play_map.gd:415
 msgid "Market: buys Hash fish, and pays extra"
 msgstr ""
 
-#: scripts/play_map.gd:411
+#: scripts/play_map.gd:419
 msgid "Inn"
 msgstr ""
 
-#: scripts/play_map.gd:417
+#: scripts/play_map.gd:425
 msgid "Forway embassy: closed on Forrday"
 msgstr ""
 
-#: scripts/play_map.gd:422
+#: scripts/play_map.gd:430
 #: scripts/shark_screen.gd:45
 msgid "Loan shark"
 msgstr ""
 
-#: scripts/play_map.gd:464
-#: scripts/world_map.gd:112
-msgid "Too dangerous for Sinoi. He'll never go there."
-msgstr ""
-
-#: scripts/play_map.gd:468
+#: scripts/play_map.gd:482
 msgid "No way there from here."
 msgstr ""
 
-#: scripts/play_map.gd:473
+#: scripts/play_map.gd:487
 #: scripts/world_map.gd:128
 #, c-format
 msgid "%d circle"
@@ -1461,47 +1468,47 @@ msgid_plural "%d circles"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/play_map.gd:477
+#: scripts/play_map.gd:491
 #: scripts/world_map.gd:147
 #, c-format
 msgid "Fishing: %s"
 msgstr ""
 
-#: scripts/play_map.gd:477
+#: scripts/play_map.gd:491
 msgid "Nothing to fish there yet."
 msgstr ""
 
-#: scripts/play_map.gd:482
+#: scripts/play_map.gd:496
 #: scripts/world_map.gd:133
 #, c-format
 msgid "Travel: %s"
 msgstr ""
 
-#: scripts/play_map.gd:484
+#: scripts/play_map.gd:498
 #: scripts/world_map.gd:135
 #, c-format
 msgid "Need %s (you have %s)"
 msgstr ""
 
-#: scripts/play_map.gd:513
+#: scripts/play_map.gd:527
 msgid "Sinoi is out of energy. Sleep first."
 msgstr ""
 
-#: scripts/play_map.gd:519
+#: scripts/play_map.gd:533
 #, c-format
 msgid "A trip costs %s; you have %s."
 msgstr ""
 
-#: scripts/play_map.gd:521
+#: scripts/play_map.gd:535
 msgid "Short on pearls? The Forway embassy lends."
 msgstr ""
 
-#: scripts/play_map.gd:582
+#: scripts/play_map.gd:596
 #: scripts/sinoi_screen.gd:75
 msgid "Energy"
 msgstr ""
 
-#: scripts/play_map.gd:612
+#: scripts/play_map.gd:626
 #, c-format
 msgid "Backpack: %d fish"
 msgid_plural "Backpack: %d fish"
