@@ -14,7 +14,10 @@ Run it again whenever the screens change. Each version keeps its own folder
 (Deovandski, 2026-12-04, issues #230 and #232), listed with its captions in
 tools/site_parts/history.json: the newest version's pictures are the home
 page's screenshots, and every version's are on the History page
-(site/history.html), both written by tools/sync_site.py.
+(site/history.html), both written by tools/sync_site.py. When a version
+ends, its pictures are frozen: this script's game/tests/site_screens.gd is
+copied to tools/history_screens/pr<N>.gd and tools/history_screens.py takes
+them from that commit (issue #234; "History page" in CLAUDE.md).
 """
 import os
 import subprocess

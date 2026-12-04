@@ -41,7 +41,7 @@ The game's offline worker is network first (`tools/web_postexport.py`): pages an
 ## Version numbers
 
 MAJOR.MINOR is set by hand; the patch number is counted by the build (Deo, 2026-12-03, issue #97).
-- `game/project.godot` holds only `config/version="MAJOR.MINOR"` (and `export_presets.cfg` the same `version/name`). Change it only when Deo asks for a new major or minor version.
+- `game/project.godot` holds only `config/version="MAJOR.MINOR"` (and `export_presets.cfg` the same `version/name`). Change it only when Deo asks for a new major or minor version, and then always do the History page steps too ("When Deo asks for a new MAJOR.MINOR" under History page).
 - Never write a patch number in the repo, and never bump the version in a feature PR. `tools/version.py` works it out: the number of PRs merged into main since MAJOR.MINOR last changed (0.2.41). CI checks the format (`--check`) and stamps the full version and the Android version code into the build (`--stamp`, not committed). A PR's own build shows the number it will get, with `-pr`.
 
 ## Nudge the lore, don't dump it
@@ -68,9 +68,16 @@ On the website (`site/`, not the game), every picture opens bigger when pressed,
 ## History page
 
 The website keeps every version's record (Deo, 2026-12-04, issue #232: "This is history in the making so I want to preserve the progress"). The home page shows only the newest version's screenshots and a History card; `site/history.html` shows every version, newest first: its dates, what was in it, its numbers (commits, merged PRs, issues opened and closed, lines of code, tests, fish, modes, places, achievements, tracks, languages) and its screenshots.
-- One source: `tools/site_parts/history.json` (each version's `from`/`to` commits on main, summary, `available` list and screens with alt text and captions). `tools/site_history.py` adds the `stats`; `python3 tools/sync_site.py` writes both pages (`screens` and `history` pieces). Edit the JSON, never the pages.
+- One source: `tools/site_parts/history.json` (each version's `from`/`to` commits on main, summary, `available` list, screens with alt text and captions, and for a finished version `shots`). `tools/site_history.py` adds the `stats`; `python3 tools/sync_site.py` writes both pages (`screens` and `history` pieces). Edit the JSON, never the pages.
 - A finished version's numbers stay as they are. The newest (`"to": null`) is counted again in CI before every deploy; its numbers sit in `translate="no"` elements so translations don't go stale.
-- **On a new MAJOR.MINOR** (only when Deo asks): set the old version's `to` to the last commit on main before the bump, add the new version (its `from` is the bump's merge commit, `to` null), run `python3 tools/site_screens.py`, list its screens, run `site_history.py` and `sync_site.py`, and translate the new text. Never retake an old version's screenshots: they are the record.
+- **Screenshots:** the newest version's come from `tools/site_screens.py` (today's code, `game/tests/site_screens.gd`). A finished version's come from the game as it was at one PR, chosen by Deo (#234: 0.1 from #40, 0.2 from #124), recorded in its `shots` (`pr`, `merged`, `commit`, `script`). Its capture script lives in `tools/history_screens/pr<N>.gd`, written for that commit's code; `python3 tools/history_screens.py <version>` checks the commit out in a temporary worktree, runs the script there and stamps the pictures. They are the record: never retake an old version's set from today's code.
+
+**When Deo asks for a new MAJOR.MINOR** ("upgrade to 0.4"), the version bump always comes with the History page, in the same PR:
+1. Change `config/version` in `game/project.godot` and `version/name` in `export_presets.cfg` (see "Version numbers").
+2. Close the outgoing version in `history.json`: set its `to` to the last commit on main before the bump, and bring its `available` list up to date ("What was in it": what players could do by the end).
+3. Freeze its screenshots: copy `game/tests/site_screens.gd` to `tools/history_screens/pr<N>.gd` (N = the last PR merged before the bump) and add `"shots": {"pr", "merged", "commit", "script"}`. Run `python3 tools/history_screens.py <old version>` so its pictures come from that commit, and look at them. If Deo names another PR for the pictures, write the script for that PR's code instead (start from the nearest one in `tools/history_screens/`).
+4. Add the new version: `id`, `title` ("Version 0.4.x"), `from` (the bump's merge commit; until it merges, the bump PR's own commit, fixed after the merge), `"to": null`, a one-line `summary`, its `available` list so far, and its screens. Then run `python3 tools/site_screens.py` (writes `site/img/screens/<new>/`).
+5. Run `python3 tools/site_history.py` and `python3 tools/sync_site.py`, translate the new text (see Translations), add the ideas-log row, and check the home page and `history.html` at 1280 and 412 px and in Arabic.
 
 ## Website pages for AI readers
 
@@ -151,6 +158,7 @@ python3 tools/sound_gen.py                                              # after 
 python3 tools/mock_art.py                                               # after changing the mock art: redraws game/assets/placeholder/ and docs/art/mock/
 python3 tools/site_screens.py                                           # after the screens change: the website's screenshots (site/img/screens/<MAJOR.MINOR>/, with the PRE-PRODUCTION banner; needs xvfb-run), listed in tools/site_parts/history.json
 python3 tools/site_history.py                                           # the History page's numbers (git + GitHub issues via gh) into tools/site_parts/history.json, then run sync_site.py; --check (CI, which also refreshes the newest version before each deploy)
+python3 tools/history_screens.py 0.2                                    # a finished version's screenshots, taken again from its own commit (shots in history.json, scripts in tools/history_screens/; needs xvfb-run); --all
 python3 tools/site_music.py                                             # the home page's night music (site/audio/, from game/assets/music/; needs ffmpeg); --check (CI)
 mkdir -p site/play && godot --headless --path game --export-release "Web" ../site/play/index.html && python3 tools/web_postexport.py site/play
 python3 tools/build_llms_full.py site                                   # after the export

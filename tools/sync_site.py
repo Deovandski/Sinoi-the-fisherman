@@ -263,12 +263,19 @@ def history() -> list:
     return json.loads(HISTORY.read_text(encoding="utf-8"))["versions"]
 
 
+def png_size(path: pathlib.Path) -> tuple:
+    """Width and height from a PNG's header (no Pillow needed in CI)."""
+    head = path.read_bytes()[16:24]
+    return int.from_bytes(head[:4], "big"), int.from_bytes(head[4:], "big")
+
+
 def gallery(v: dict, indent_by: str = "") -> str:
     lines = ['<div class="screens">']
     for f in v["screens"]:
         src = f'img/screens/{v["id"]}/{f["file"]}'
+        w, h = png_size(SITE / src)
         lines.append(f'  <figure><a href="{src}" data-gallery="screens-{v["id"]}"><img src="{src}" alt="{html.escape(f["alt"])}" '
-                     f'width="402" height="886" loading="lazy"></a><figcaption>{html.escape(f["caption"], quote=False)}</figcaption></figure>')
+                     f'width="{w}" height="{h}" loading="lazy"></a><figcaption>{html.escape(f["caption"], quote=False)}</figcaption></figure>')
     lines.append("</div>")
     return "\n".join(indent_by + line for line in lines)
 
@@ -308,7 +315,12 @@ def piece_history() -> str:
         for label, key in HISTORY_STATS:
             if key in st:
                 out += [f'    <div><dt>{label}</dt><dd translate="no">{st[key]:,}</dd></div>']
-        out += ["  </dl>", "  <h3>Screenshots</h3>", gallery(v, "  "), "</section>"]
+        out += ["  </dl>", "  <h3>Screenshots</h3>"]
+        shots = v.get("shots")
+        if shots:   # which build a finished version's pictures come from (issue #234)
+            pr = int(shots["pr"])
+            out.append(f'  <p class="screens-note">From the game as of <a href="{credits()["links"]["github"]}/pull/{pr}">pull request #{pr}</a>, merged {shots["merged"]}.</p>')
+        out += [gallery(v, "  "), "</section>"]
     return "\n".join(out)
 
 

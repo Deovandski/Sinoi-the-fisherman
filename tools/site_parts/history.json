@@ -1,215 +1,227 @@
 {
-	"_about": "The website's History (issue #232; Deovandski, 2026-12-04: \"This is history in the making so I want to preserve the progress\"). One entry per version, oldest first: 'from' and 'to' are its first and last commits on main ('to': null for the newest, meaning today's main); 'summary' and 'available' say what was in it (English; translated on the site); 'screens' are its screenshots in site/img/screens/<id>/ (tools/site_screens.py takes the newest version's), each with alt text and a caption. 'stats' come from tools/site_history.py: don't edit them by hand. tools/sync_site.py writes the History page (site/history.html) and the newest version's screenshots on the home page from this file. On a new MAJOR.MINOR: set the old newest version's 'to', add the new version with 'to': null, run tools/site_screens.py and tools/site_history.py, then tools/sync_site.py.",
-	"versions": [
-		{
-			"id": "0.1",
-			"title": "Version 0.1.x",
-			"from": "7b663b0",
-			"to": "f2e4aad",
-			"summary": "The groundwork: the website, the fight box and its first test screens, before there was a game to play.",
-			"available": [
-				"The website, installable as an app, in English and 6 more languages, with a privacy page and a Stats for nerds page",
-				"The fight box: one box with an offset cursor, and a test screen to try and rank its modes",
-				"The fish test: fish with fights in several sections, a streak and rewards",
-				"The fishing scene above the box: Sinoi on the docks, with a catch dialog",
-				"A Dredge-style backpack to pack fish into, on its own test screen",
-				"The world map from the West March travel map: tap a place to travel there",
-				"The journal, and saves you can export and import"
-			],
-			"screens": [
-				{
-					"file": "home.png",
-					"alt": "The 0.1 home screen: the game's name, the pearls and catches, and buttons for the Fish test, the Backpack, the fight box modes, the World map, the Journal and the save tools",
-					"caption": "Home"
-				},
-				{
-					"file": "map.png",
-					"alt": "The 0.1 world map, with Sanbi picked: where to fish there and a line to tap a place",
-					"caption": "The world map"
-				},
-				{
-					"file": "fight.png",
-					"alt": "The 0.1 fish test: Sinoi fishing for a Karkoi above the fight box",
-					"caption": "The fish test"
-				},
-				{
-					"file": "modes.png",
-					"alt": "The 0.1 fight box test: Slide Guide, with a difficulty slider, Sinoi on Sanbi's docks above the box",
-					"caption": "The fight box modes"
-				},
-				{
-					"file": "backpack.png",
-					"alt": "The 0.1 backpack test: a 9 by 9 grid with five fish packed in",
-					"caption": "The backpack"
-				},
-				{
-					"file": "journal.png",
-					"alt": "The 0.1 journal: Karkoi, Bagnazu and Magatum caught, each with its biggest catch, where it lives and a line of lore",
-					"caption": "The journal"
-				}
-			],
-			"stats": {
-				"start": "2026-11-08",
-				"end": "2026-12-02",
-				"commit": "f2e4aad",
-				"days": 25,
-				"commits": 65,
-				"commits_total": 65,
-				"pull_requests": 25,
-				"lines_gdscript": 6517,
-				"lines_python": 2828,
-				"lines_web": 2113,
-				"tests": 7,
-				"fish": 4,
-				"modes": 7,
-				"places": 22,
-				"achievements": 0,
-				"tracks": 0,
-				"game_languages": 1,
-				"site_languages": 7,
-				"issues_opened": 28,
-				"issues_closed": 22,
-				"issues_total": 28
-			}
-		},
-		{
-			"id": "0.2",
-			"title": "Version 0.2.x",
-			"from": "8bf9b7c",
-			"to": "570ac91",
-			"summary": "The game becomes a game: Play mode, from the webcomic intro to trips, markets, loans and the seasons.",
-			"available": [
-				"Play: a webcomic intro, then fishing trips with energy and a backpack to fill",
-				"Markets whose prices change by place and day, inns, and bigger backpacks to buy",
-				"Forway embassies (loans and Hash bounties) and the loan sharks, with Nari Gel and the danger bar",
-				"Night fishing and Hash fish, Sinoi's levels and skills, and 28 achievements",
-				"The Vraki calendar, with seasons, weather and the White Roundies' festival",
-				"28 fight-box modes, Deo's soundtrack, and Sinoi's mumbles from Vol. 2",
-				"The game and the website in the series' 14 languages"
-			],
-			"screens": [
-				{
-					"file": "home.png",
-					"alt": "The home screen: the A Husband Out of This World logo and the game's name over a sunset where Sinoi sleeps in his boat, with Play, Debug, Support us and Share below and a trophy for the achievements",
-					"caption": "Home"
-				},
-				{
-					"file": "map.png",
-					"alt": "The world map of Vraki, with Sanbi's pop-up: today's weather, the weather Fish sense feels ahead, and where to go fishing",
-					"caption": "The world map"
-				},
-				{
-					"file": "fight.png",
-					"alt": "Sinoi fishing off Sanbi's docks in winter, following a fish's wake in the fight box",
-					"caption": "A fight in winter"
-				},
-				{
-					"file": "calendar.png",
-					"alt": "The Vraki calendar for Adrian 1015 A.G., with each day's weather and catches",
-					"caption": "The calendar"
-				},
-				{
-					"file": "embassy.png",
-					"alt": "A Forway embassy: the guard at his desk, Forway loans and today's Hash bounties",
-					"caption": "A Forway embassy"
-				},
-				{
-					"file": "journal.png",
-					"alt": "The journal: every fish caught, with its biggest catch, where it lives and a line of lore",
-					"caption": "The journal"
-				}
-			],
-			"stats": {
-				"start": "2026-12-02",
-				"end": "2026-12-04",
-				"commit": "570ac91",
-				"days": 3,
-				"commits": 221,
-				"commits_total": 286,
-				"pull_requests": 89,
-				"lines_gdscript": 21917,
-				"lines_python": 5570,
-				"lines_web": 2426,
-				"tests": 24,
-				"fish": 10,
-				"modes": 28,
-				"places": 23,
-				"achievements": 28,
-				"tracks": 6,
-				"game_languages": 15,
-				"site_languages": 15,
-				"issues_opened": 86,
-				"issues_closed": 83,
-				"issues_total": 114
-			}
-		},
-		{
-			"id": "0.3",
-			"title": "Version 0.3.x",
-			"from": "3125ff7",
-			"to": null,
-			"summary": "Polish on the way to production: the map without printed names, a new home screen, and the website's History.",
-			"available": [
-				"The world map without printed names, with the game's own name boxes on top",
-				"The version at the top of the home screen, with a small update button",
-				"A 30-second clock on every fight section",
-				"The website's History page, with every version's screenshots and numbers"
-			],
-			"screens": [
-				{
-					"file": "home.png",
-					"alt": "The home screen: the version at the top, then the A Husband Out of This World logo and the game's name over a sunset where Sinoi sleeps in his boat, with Play and Debug under the name, the purse and catches below them, and a trophy for the achievements",
-					"caption": "Home"
-				},
-				{
-					"file": "map.png",
-					"alt": "The world map of Vraki, with Sanbi's pop-up: today's weather, the weather Fish sense feels ahead, and where to go fishing",
-					"caption": "The world map"
-				},
-				{
-					"file": "fight.png",
-					"alt": "Sinoi fishing off Sanbi's docks in winter, following a fish's wake in the fight box",
-					"caption": "A fight in winter"
-				},
-				{
-					"file": "calendar.png",
-					"alt": "The Vraki calendar for Adrian 1015 A.G., with each day's weather and catches",
-					"caption": "The calendar"
-				},
-				{
-					"file": "embassy.png",
-					"alt": "A Forway embassy: the guard at his desk, Forway loans and today's Hash bounties",
-					"caption": "A Forway embassy"
-				},
-				{
-					"file": "journal.png",
-					"alt": "The journal: every fish caught, with its biggest catch, where it lives and a line of lore",
-					"caption": "The journal"
-				}
-			],
-			"stats": {
-				"start": "2026-12-04",
-				"end": "2026-12-04",
-				"commit": "167441a",
-				"days": 1,
-				"commits": 5,
-				"commits_total": 291,
-				"pull_requests": 2,
-				"lines_gdscript": 21917,
-				"lines_python": 5639,
-				"lines_web": 2604,
-				"tests": 24,
-				"fish": 10,
-				"modes": 28,
-				"places": 23,
-				"achievements": 28,
-				"tracks": 6,
-				"game_languages": 15,
-				"site_languages": 15,
-				"issues_opened": 1,
-				"issues_closed": 2,
-				"issues_total": 115
-			}
-		}
-	]
+  "_about": "The website's History (issue #232; Deovandski, 2026-12-04: \"This is history in the making so I want to preserve the progress\"). One entry per version, oldest first: 'from' and 'to' are its first and last commits on main ('to': null for the newest, meaning today's main); 'summary' and 'available' say what was in it (English; translated on the site); 'screens' are its screenshots in site/img/screens/<id>/ (tools/site_screens.py takes the newest version's), each with alt text and a caption. 'stats' come from tools/site_history.py: don't edit them by hand. tools/sync_site.py writes the History page (site/history.html) and the newest version's screenshots on the home page from this file. On a new MAJOR.MINOR: set the old newest version's 'to', add the new version with 'to': null, run tools/site_screens.py and tools/site_history.py, then tools/sync_site.py. 'shots' says which build a finished version's screenshots were taken from (Deo, 2026-12-04, issue #234: 0.1 from #40, 0.2 from #124): its pull request, the day it was merged, the commit, and the capture script tools/history_screens.py runs in a checkout of that commit to take them again.",
+  "versions": [
+    {
+      "id": "0.1",
+      "title": "Version 0.1.x",
+      "from": "7b663b0",
+      "to": "f2e4aad",
+      "summary": "The groundwork: the website, the fight box and its first test screens, before there was a game to play.",
+      "available": [
+        "The website, installable as an app, in English and 6 more languages, with a privacy page and a Stats for nerds page",
+        "The fight box: one box with an offset cursor, and a test screen to try and rank its modes",
+        "The fish test: fish with fights in several sections, a streak and rewards",
+        "The fishing scene above the box: Sinoi on the docks, with a catch dialog",
+        "A Dredge-style backpack to pack fish into, on its own test screen",
+        "The world map from the West March travel map: tap a place to travel there",
+        "The journal, and saves you can export and import"
+      ],
+      "screens": [
+        {
+          "file": "home.png",
+          "alt": "The 0.1 home screen: the game's name, the pearls and catches, buttons for the Fish test, the Journal, the fight box modes and the save tools, and the credits below",
+          "caption": "Home"
+        },
+        {
+          "file": "fight.png",
+          "alt": "The 0.1 fish test: a Karkoi fight in the fight box, with the ring a finger steers from just below it",
+          "caption": "The fish test"
+        },
+        {
+          "file": "modes.png",
+          "alt": "The 0.1 fight box test: Slide Guide, with a difficulty slider and the fight box below",
+          "caption": "The fight box modes"
+        },
+        {
+          "file": "journal.png",
+          "alt": "The 0.1 journal: Karkoi, Bagnazu and Magatum caught, each with its biggest catch, where it lives and a line of lore",
+          "caption": "The journal"
+        }
+      ],
+      "stats": {
+        "start": "2026-11-08",
+        "end": "2026-12-02",
+        "commit": "f2e4aad",
+        "days": 25,
+        "commits": 65,
+        "commits_total": 65,
+        "pull_requests": 25,
+        "lines_gdscript": 6517,
+        "lines_python": 2828,
+        "lines_web": 2113,
+        "tests": 7,
+        "fish": 4,
+        "modes": 7,
+        "places": 22,
+        "achievements": 0,
+        "tracks": 0,
+        "game_languages": 1,
+        "site_languages": 7,
+        "issues_opened": 28,
+        "issues_closed": 22,
+        "issues_total": 28
+      },
+      "shots": {
+        "pr": 40,
+        "merged": "2026-12-02",
+        "commit": "95f5e05",
+        "script": "tools/history_screens/pr40.gd"
+      }
+    },
+    {
+      "id": "0.2",
+      "title": "Version 0.2.x",
+      "from": "8bf9b7c",
+      "to": "570ac91",
+      "summary": "The game becomes a game: Play mode, from the webcomic intro to trips, markets, loans and the seasons.",
+      "available": [
+        "Play: a webcomic intro, then fishing trips with energy and a backpack to fill",
+        "Markets whose prices change by place and day, inns, and bigger backpacks to buy",
+        "Forway embassies (loans and Hash bounties) and the loan sharks, with Nari Gel and the danger bar",
+        "Night fishing and Hash fish, Sinoi's levels and skills, and 28 achievements",
+        "The Vraki calendar, with seasons, weather and the White Roundies' festival",
+        "28 fight-box modes, Deo's soundtrack, and Sinoi's mumbles from Vol. 2",
+        "The game and the website in the series' 14 languages"
+      ],
+      "screens": [
+        {
+          "file": "home.png",
+          "alt": "The 0.2 home screen: the game's name, the pearls and catches, Play and Debug, then Support us, GitHub, Website and AI info",
+          "caption": "Home"
+        },
+        {
+          "file": "intro.png",
+          "alt": "The webcomic intro: Sinoi asleep, waking up, chewing his Steen stick, then off to fish with his rod",
+          "caption": "The webcomic intro"
+        },
+        {
+          "file": "map.png",
+          "alt": "The world map with Sanbi picked: its embassy, loan shark and market, and where to go fishing by day or night",
+          "caption": "The world map"
+        },
+        {
+          "file": "fight.png",
+          "alt": "Sinoi fishing off Sanbi's docks, following a fish's wake in the fight box",
+          "caption": "A fight"
+        },
+        {
+          "file": "market.png",
+          "alt": "Sanbi's market: four fish from the backpack, each with today's price",
+          "caption": "The market"
+        },
+        {
+          "file": "embassy.png",
+          "alt": "A Forway embassy: the guard at his desk, Forway loans and today's Hash bounties",
+          "caption": "A Forway embassy"
+        },
+        {
+          "file": "shark.png",
+          "alt": "A loan shark offering pearls for a signature in blood",
+          "caption": "The loan shark"
+        },
+        {
+          "file": "journal.png",
+          "alt": "The journal: every fish caught, with its biggest catch, where it lives and a line of lore",
+          "caption": "The journal"
+        }
+      ],
+      "stats": {
+        "start": "2026-12-02",
+        "end": "2026-12-04",
+        "commit": "570ac91",
+        "days": 3,
+        "commits": 221,
+        "commits_total": 286,
+        "pull_requests": 89,
+        "lines_gdscript": 21917,
+        "lines_python": 5570,
+        "lines_web": 2426,
+        "tests": 24,
+        "fish": 10,
+        "modes": 28,
+        "places": 23,
+        "achievements": 28,
+        "tracks": 6,
+        "game_languages": 15,
+        "site_languages": 15,
+        "issues_opened": 86,
+        "issues_closed": 83,
+        "issues_total": 114
+      },
+      "shots": {
+        "pr": 124,
+        "merged": "2026-12-03",
+        "commit": "c34bf38",
+        "script": "tools/history_screens/pr124.gd"
+      }
+    },
+    {
+      "id": "0.3",
+      "title": "Version 0.3.x",
+      "from": "3125ff7",
+      "to": null,
+      "summary": "Polish on the way to production: the map without printed names, a new home screen, and the website's History.",
+      "available": [
+        "The world map without printed names, with the game's own name boxes on top",
+        "The version at the top of the home screen, with a small update button",
+        "A 30-second clock on every fight section",
+        "The website's History page, with every version's screenshots and numbers"
+      ],
+      "screens": [
+        {
+          "file": "home.png",
+          "alt": "The home screen: the version at the top, then the A Husband Out of This World logo and the game's name over a sunset where Sinoi sleeps in his boat, with Play and Debug under the name, the purse and catches below them, and a trophy for the achievements",
+          "caption": "Home"
+        },
+        {
+          "file": "map.png",
+          "alt": "The world map of Vraki, with Sanbi's pop-up: today's weather, the weather Fish sense feels ahead, and where to go fishing",
+          "caption": "The world map"
+        },
+        {
+          "file": "fight.png",
+          "alt": "Sinoi fishing off Sanbi's docks in winter, following a fish's wake in the fight box",
+          "caption": "A fight in winter"
+        },
+        {
+          "file": "calendar.png",
+          "alt": "The Vraki calendar for Adrian 1015 A.G., with each day's weather and catches",
+          "caption": "The calendar"
+        },
+        {
+          "file": "embassy.png",
+          "alt": "A Forway embassy: the guard at his desk, Forway loans and today's Hash bounties",
+          "caption": "A Forway embassy"
+        },
+        {
+          "file": "journal.png",
+          "alt": "The journal: every fish caught, with its biggest catch, where it lives and a line of lore",
+          "caption": "The journal"
+        }
+      ],
+      "stats": {
+        "start": "2026-12-04",
+        "end": "2026-12-04",
+        "commit": "167441a",
+        "days": 1,
+        "commits": 5,
+        "commits_total": 291,
+        "pull_requests": 2,
+        "lines_gdscript": 21917,
+        "lines_python": 5639,
+        "lines_web": 2604,
+        "tests": 24,
+        "fish": 10,
+        "modes": 28,
+        "places": 23,
+        "achievements": 28,
+        "tracks": 6,
+        "game_languages": 15,
+        "site_languages": 15,
+        "issues_opened": 1,
+        "issues_closed": 2,
+        "issues_total": 115
+      }
+    }
+  ]
 }

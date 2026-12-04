@@ -7,21 +7,21 @@
   "en": "The Vraki calendar, with seasons, weather and the White Roundies' festival",
   "t": "ปฏิทินวรากี พร้อมฤดูกาล สภาพอากาศ และเทศกาลไวต์ราวนดี"
  },
+ "10e83bea9a43": {
+  "en": "A loan shark offering pearls for a signature in blood",
+  "t": "เจ้าหนี้นอกระบบที่เสนอไข่มุกแลกกับการเซ็นชื่อด้วยเลือด"
+ },
  "112f4bb44543": {
   "en": "The fight box: one box with an offset cursor, and a test screen to try and rank its modes",
   "t": "กล่องต่อสู้: กล่องเดียวที่มีเคอร์เซอร์เยื้อง และหน้าจอทดสอบสำหรับลองและจัดอันดับโหมดต่าง ๆ"
- },
- "12f56996aad4": {
-  "en": "The 0.1 fight box test: Slide Guide, with a difficulty slider, Sinoi on Sanbi's docks above the box",
-  "t": "การทดสอบกล่องต่อสู้ของ 0.1: Slide Guide พร้อมแถบเลื่อนระดับความยาก ซีนอยอยู่บนท่าเรือซันบีเหนือกล่อง"
  },
  "15c5dda683d1": {
   "en": "The groundwork: the website, the fight box and its first test screens, before there was a game to play.",
   "t": "การวางรากฐาน: เว็บไซต์ กล่องต่อสู้และหน้าจอทดสอบแรก ๆ ของมัน ก่อนที่จะมีเกมให้เล่น"
  },
- "26491925a749": {
-  "en": "The backpack",
-  "t": "กระเป๋าเป้"
+ "20e6c16436e6": {
+  "en": "The loan shark",
+  "t": "เจ้าหนี้นอกระบบ"
  },
  "2965887faa8d": {
   "en": "The website's History page, with every version's screenshots and numbers",
@@ -38,6 +38,10 @@
  "334959962cfa": {
   "en": "The game and the website in the series' 14 languages",
   "t": "เกมและเว็บไซต์ใน 14 ภาษาของซีรีส์"
+ },
+ "3582cd49106b": {
+  "en": "The market",
+  "t": "ตลาด"
  },
  "498886a184ac": {
   "en": "Soundtrack tracks",
@@ -79,9 +83,9 @@
   "en": "28 fight-box modes, Deo's soundtrack, and Sinoi's mumbles from Vol. 2",
   "t": "โหมดกล่องต่อสู้ 28 แบบ เพลงประกอบของ Deo และเสียงพึมพำของซีนอยจากเล่ม 2"
  },
- "714c240776c6": {
-  "en": "The 0.1 world map, with Sanbi picked: where to fish there and a line to tap a place",
-  "t": "แผนที่โลกของ 0.1 ที่เลือกซันบีไว้: จุดตกปลาที่นั่น และบรรทัดที่บอกให้แตะสถานที่"
+ "6ec2ccdb5177": {
+  "en": "The world map with Sanbi picked: its embassy, loan shark and market, and where to go fishing by day or night",
+  "t": "แผนที่โลกที่เลือกซันบีไว้: สถานทูต เจ้าหนี้นอกระบบ และตลาดที่นั่น และจุดตกปลาตอนกลางวันหรือกลางคืน"
  },
  "7230374eff7d": {
   "en": "Markets whose prices change by place and day, inns, and bigger backpacks to buy",
@@ -111,6 +115,10 @@
   "en": "The game becomes a game: Play mode, from the webcomic intro to trips, markets, loans and the seasons.",
   "t": "เกมกลายเป็นเกมจริง: โหมดเล่น ตั้งแต่บทนำเว็บคอมมิกไปจนถึงการเดินทาง ตลาด เงินกู้ และฤดูกาล"
  },
+ "8d24e7e1831f": {
+  "en": "The 0.1 fish test: a Karkoi fight in the fight box, with the ring a finger steers from just below it",
+  "t": "การทดสอบปลาของ 0.1: การต่อสู้กับคาร์คอยในกล่องต่อสู้ พร้อมวงแหวนที่นิ้วบังคับจากด้านล่างใกล้ ๆ"
+ },
  "8dc5b184f9b5": {
   "en": "The website, installable as an app, in English and 6 more languages, with a privacy page and a Stats for nerds page",
   "t": "เว็บไซต์ที่ติดตั้งเป็นแอปได้ เป็นภาษาอังกฤษและอีก 6 ภาษา พร้อมหน้าความเป็นส่วนตัวและหน้าสถิติสำหรับคนชอบเจาะลึก"
@@ -127,13 +135,13 @@
   "en": "The version being built now: its numbers grow with every change.",
   "t": "เวอร์ชันที่กำลังสร้างอยู่: ตัวเลขจะเพิ่มขึ้นทุกครั้งที่มีการเปลี่ยนแปลง"
  },
- "9411287ceb3a": {
-  "en": "The 0.1 backpack test: a 9 by 9 grid with five fish packed in",
-  "t": "การทดสอบกระเป๋าเป้ของ 0.1: ตาราง 9 x 9 ที่ใส่ปลาไว้ห้าตัว"
- },
  "942b58e429db": {
   "en": "History — Sinoi the Fisherman",
   "t": "ประวัติ — Sinoi the Fisherman"
+ },
+ "963342823162": {
+  "en": "From the game as of <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/pull/124\">pull request #124</a>, merged 2026-12-03.",
+  "t": "จากเกมในตอนที่มี <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/pull/124\">พูลรีเควสต์ #124</a> รวมเมื่อ 2026-12-03"
  },
  "9e3a8c4190d5": {
   "en": "Issues closed",
@@ -147,6 +155,10 @@
   "en": "Lines of website code",
   "t": "บรรทัดโค้ดเว็บไซต์"
  },
+ "aecaadf9646c": {
+  "en": "Sanbi's market: four fish from the backpack, each with today's price",
+  "t": "ตลาดซันบี: ปลาสี่ตัวจากกระเป๋าเป้ แต่ละตัวมีราคาของวันนี้"
+ },
  "b0aea331ff22": {
   "en": "Test files",
   "t": "ไฟล์ทดสอบ"
@@ -158,6 +170,10 @@
  "b43ead04421b": {
   "en": "A 30-second clock on every fight section",
   "t": "นาฬิกา 30 วินาทีในทุกช่วงของการสู้"
+ },
+ "b58564c47952": {
+  "en": "The 0.1 home screen: the game's name, the pearls and catches, buttons for the Fish test, the Journal, the fight box modes and the save tools, and the credits below",
+  "t": "หน้าจอหลักของ 0.1: ชื่อเกม ไข่มุกและปลาที่จับได้ ปุ่มสำหรับการทดสอบปลา สมุดบันทึก โหมดกล่องต่อสู้ และเครื่องมือเซฟ และเครดิตด้านล่าง"
  },
  "b9aa24bc92fb": {
   "en": "The fight box modes",
@@ -175,6 +191,14 @@
   "en": "The journal, and saves you can export and import",
   "t": "สมุดบันทึก และเซฟที่ส่งออกและนำเข้าได้"
  },
+ "c39a13332a3e": {
+  "en": "The webcomic intro",
+  "t": "บทนำเว็บคอมมิก"
+ },
+ "c500680a0ffc": {
+  "en": "The 0.2 home screen: the game's name, the pearls and catches, Play and Debug, then Support us, GitHub, Website and AI info",
+  "t": "หน้าจอหลักของ 0.2: ชื่อเกม ไข่มุกและปลาที่จับได้ ปุ่มเล่นและดีบัก แล้วตามด้วยสนับสนุนเรา GitHub เว็บไซต์ และข้อมูล AI"
+ },
  "c5b172085e99": {
   "en": "Places on the map",
   "t": "สถานที่บนแผนที่"
@@ -183,17 +207,21 @@
   "en": "Languages in the game",
   "t": "ภาษาในเกม"
  },
- "c86a82253ccd": {
-  "en": "The 0.1 home screen: the game's name, the pearls and catches, and buttons for the Fish test, the Backpack, the fight box modes, the World map, the Journal and the save tools",
-  "t": "หน้าจอหลักของ 0.1: ชื่อเกม ไข่มุกและปลาที่จับได้ และปุ่มสำหรับการทดสอบปลา กระเป๋าเป้ โหมดกล่องต่อสู้ แผนที่โลก สมุดบันทึก และเครื่องมือเซฟ"
+ "cfc8e7a63f1d": {
+  "en": "The 0.1 fight box test: Slide Guide, with a difficulty slider and the fight box below",
+  "t": "การทดสอบกล่องต่อสู้ของ 0.1: Slide Guide พร้อมแถบเลื่อนระดับความยากและกล่องต่อสู้ด้านล่าง"
  },
  "de9e8590d84c": {
   "en": "Lines of GDScript (the game and its tests)",
   "t": "บรรทัด GDScript (ตัวเกมและการทดสอบ)"
  },
- "e834e46d3cb9": {
-  "en": "The 0.1 fish test: Sinoi fishing for a Karkoi above the fight box",
-  "t": "การทดสอบปลาของ 0.1: ซีนอยกำลังตกคาร์คอยเหนือกล่องต่อสู้"
+ "e3075d39cdac": {
+  "en": "From the game as of <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/pull/40\">pull request #40</a>, merged 2026-12-02.",
+  "t": "จากเกมในตอนที่มี <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/pull/40\">พูลรีเควสต์ #40</a> รวมเมื่อ 2026-12-02"
+ },
+ "e33cb5fa4510": {
+  "en": "The webcomic intro: Sinoi asleep, waking up, chewing his Steen stick, then off to fish with his rod",
+  "t": "บทนำเว็บคอมมิก: ซีนอยนอนหลับ ตื่นขึ้น เคี้ยวก้านสตีน แล้วถือคันเบ็ดออกไปตกปลา"
  },
  "e9e87124089b": {
   "en": "The fishing scene above the box: Sinoi on the docks, with a catch dialog",
@@ -203,6 +231,10 @@
   "en": "Polish on the way to production: the map without printed names, a new home screen, and the website's History.",
   "t": "ขัดเกลาระหว่างทางสู่การผลิตจริง: แผนที่ที่ไม่มีชื่อพิมพ์ไว้ หน้าจอหลักแบบใหม่ และหน้าประวัติของเว็บไซต์"
  },
+ "f624c9fc10cd": {
+  "en": "A fight",
+  "t": "การต่อสู้"
+ },
  "f6bb0f468a85": {
   "en": "Days",
   "t": "วัน"
@@ -210,6 +242,10 @@
  "f6e3d93fbbf3": {
   "en": "The fish test: fish with fights in several sections, a streak and rewards",
   "t": "การทดสอบปลา: ปลาที่สู้กันหลายช่วง สถิติชนะติดต่อกัน และรางวัล"
+ },
+ "f7e937b70201": {
+  "en": "Sinoi fishing off Sanbi's docks, following a fish's wake in the fight box",
+  "t": "ซีนอยตกปลาที่ท่าเรือซันบี ไล่ตามรอยน้ำของปลาในกล่องต่อสู้"
  },
  "fa089bb7b90b": {
   "en": "The world map from the West March travel map: tap a place to travel there",
