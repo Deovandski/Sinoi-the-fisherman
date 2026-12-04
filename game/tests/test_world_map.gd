@@ -19,13 +19,15 @@ func _initialize() -> void:
 	# every other place can still be reached from Sanbi.
 	_check(Travel.off_limits("Hifuna") and Travel.find("Sanbi", "Hifuna").is_empty(), "no way to Hifuna")
 	# Too cold or too hot for him (issue #200): no trips there or through.
-	for pair in [["Hifuna", "danger"], ["Bahyum", "danger"], ["Fuhrair", "cold"], ["Old Fuhrair", "cold"], ["Gandew", "hot"], ["Sundeath", "hot"], ["Endlessboil", "hot"]]:
+	for pair in [["Hifuna", "danger"], ["Bahyum", "danger"], ["Aldemeri", "danger"], ["Fuhrair", "cold"], ["Old Fuhrair", "cold"], ["Gandew", "hot"], ["Sundeath", "hot"], ["Endlessboil", "hot"]]:
 		_check(Travel.off_limits_why(pair[0]) == pair[1] and Travel.find("Sanbi", pair[0]).is_empty(), "%s is off limits (%s)" % pair)
 		_check(SinoiReaction.for_place(pair[0]).tag == {"danger": "scared", "cold": "cold", "hot": "hot"}[pair[1]], "%s shows him %s" % pair)
 	_check(Travel.off_limits_why("Sanbi") == "" and not Travel.off_limits("Flatland"), "the other places are open")
 	# The kingdoms' colours, from the Forway logo (issue #202).
 	_check(Travel.kingdom_color("Sanbi") == Color("5574bb") and Travel.kingdom_color("Gandew") == Color("cc894f") and Travel.kingdom_color("Freeish") == Color("017c01") and Travel.kingdom_color("Tolerideme") == Color("9f4a4d"), "the four kingdoms have the Forway logo's colours")
 	_check(Travel.kingdom_color("Forway").a == 0.0, "other places have no kingdom colour")
+	# Aldemeri (issue #204): on the map between Sanbi and Cruro, nothing there.
+	_check(not Travel.place("Aldemeri").is_empty() and Travel.fishing("Aldemeri").is_empty() and not Market.has_market("Aldemeri"), "Aldemeri is on the map with no fishing and no market")
 	_check(Sheet.open(SinoiReaction.SHEET).has_tag("cold") and Sheet.open(SinoiReaction.SHEET).has_tag("hot") and Sheet.open(SinoiReaction.SHEET).has_tag("scared"), "the reaction sheet has cold, hot and scared")
 	var blocked := {"location": "Sanbi", "pearls": 99999}
 	_check(str(Travel.go(blocked, "Hifuna").reason) == "off_limits" and str(blocked.location) == "Sanbi", "travelling to Hifuna is refused")
@@ -54,7 +56,8 @@ func _test_data() -> void:
 	for id in in_routes:
 		_check(not Travel.place(id).is_empty(), "%s (on a route) has a place on the map" % id)
 	for p in Travel.places():
-		_check(in_routes.has(str(p.id)), "%s is on some route" % p.id)
+		# Aldemeri (issue #204) has no road on the Vraki table: a place he never goes to may have none.
+		_check(in_routes.has(str(p.id)) or Travel.off_limits(str(p.id)), "%s is on some route" % p.id)
 		_check(float(p.x) > 0.0 and float(p.x) < 1.0 and float(p.y) > 0.0 and float(p.y) < 1.0, "%s sits inside the map" % p.id)
 		for f in Travel.fishing(str(p.id)):
 			_check(SpotCatalog.spot(str(f.spot)).get("id", "") == str(f.spot), "%s's fishing spot %s exists" % [p.id, f.spot])
