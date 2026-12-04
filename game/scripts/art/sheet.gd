@@ -99,3 +99,16 @@ func draw(canvas: CanvasItem, frame: int, at: Vector2) -> void:
 	if texture == null or frame < 0 or frame >= frames.size():
 		return
 	canvas.draw_texture_rect_region(texture, Rect2(at.round(), size), frames[frame])
+
+
+## Like draw(), but only the part of the frame inside `clip` (canvas pixels):
+## a sprite in a small card without spilling over its edge (issue #216).
+func draw_clipped(canvas: CanvasItem, frame: int, at: Vector2, clip: Rect2) -> void:
+	if texture == null or frame < 0 or frame >= frames.size():
+		return
+	var dest := Rect2(at.round(), size).intersection(clip)
+	if dest.size.x <= 0 or dest.size.y <= 0:
+		return
+	var src: Rect2 = frames[frame]
+	src = Rect2(src.position + dest.position - at.round(), dest.size)
+	canvas.draw_texture_rect_region(texture, dest, src)

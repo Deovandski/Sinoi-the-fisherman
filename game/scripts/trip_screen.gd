@@ -84,8 +84,10 @@ func _ready() -> void:
 	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_title.clip_text = true
 	top.add_child(_title)
-	# The loan sharks' danger, on the left (issue #85).
+	# The loan sharks' danger, in the top right corner (issues #85, #216),
+	# under the fish sense badges.
 	var danger := DangerBar.new()
+	danger.place_at(STAGE_TOP + 20)
 	add_child(danger)
 	danger.refresh(_save)
 	_bag_button = UiParts.small_button("", _open_bag)
