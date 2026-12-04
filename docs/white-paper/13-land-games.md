@@ -47,7 +47,7 @@ Plays every land game the way the road does. It has:
 - the card, which says which road events use the game;
 - won and lost counts for each game and level, which **Copy** sends to the clipboard.
 
-The results last until the screen closes; they aren't saved. Code: `scripts/land_test.gd`, `scenes/land_test.tscn`. The fish games' screen is the old fight-box test, renamed.
+The results last until the screen closes; they aren't saved. The Debug menu is now in groups ([#261](https://github.com/Deovandski/Sinoi-the-fisherman/issues/261)): **Games** (Fish test, Fish games, Land games, Road events), **World** (World map, Inns, Backpack test, Journal), **Art and sound** and **Save**. Code: `scripts/land_test.gd`, `scenes/land_test.tscn`. The fish games' screen is the old fight-box test, renamed.
 
 ![Debug › Land games: Run for It and Duck and Dodge, the debug menu with both screens, and Run for It in Arabic.](img/2026-12-04-land-games.png)
 

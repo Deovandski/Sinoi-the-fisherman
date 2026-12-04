@@ -54,7 +54,9 @@ msgstr "Baca pengungkapan AI selengkapnya"
 
 #: scripts/assets_screen.gd
 #: scripts/debug_menu.gd
+#: scripts/inns_test.gd
 #: scripts/journal_screen.gd
+#: scripts/road_test.gd
 #: scripts/sounds_screen.gd
 #: scripts/ui/ui_parts.gd
 #: scripts/world_map.gd
@@ -394,8 +396,8 @@ msgid "Debug"
 msgstr "Debug"
 
 #: scripts/debug_menu.gd
-msgid "Test screens"
-msgstr "Layar uji"
+msgid "Games"
+msgstr ""
 
 #: scripts/debug_menu.gd
 msgid "Fish test"
@@ -410,18 +412,35 @@ msgid "Land games: try them"
 msgstr ""
 
 #: scripts/debug_menu.gd
-msgid "Backpack test"
-msgstr "Uji ransel"
+msgid "Road events: try them"
+msgstr ""
+
+#: scripts/debug_menu.gd
+msgid "World"
+msgstr ""
 
 #: scripts/debug_menu.gd
 msgid "World map"
 msgstr "Peta dunia"
 
 #: scripts/debug_menu.gd
+#: scripts/inns_test.gd
+msgid "Inns: where they are"
+msgstr ""
+
+#: scripts/debug_menu.gd
+msgid "Backpack test"
+msgstr "Uji ransel"
+
+#: scripts/debug_menu.gd
 #: scripts/journal_screen.gd
 #: scripts/sinoi_screen.gd
 msgid "Journal"
 msgstr "Jurnal"
+
+#: scripts/debug_menu.gd
+msgid "Art and sound"
+msgstr ""
 
 #: scripts/debug_menu.gd
 msgid "Assets: all the art"
@@ -1077,6 +1096,28 @@ msgstr "Tidur di luar"
 msgid "Free, cold and hungry. Wake with %d energy."
 msgstr "Gratis, dingin dan lapar. Bangun dengan %d energi."
 
+#: scripts/inns_test.gd
+msgid "Press an inn to see it on the map."
+msgstr ""
+
+#: scripts/inns_test.gd
+msgid "In town"
+msgstr ""
+
+#: scripts/inns_test.gd
+#: scripts/ui/explainers.gd
+msgid "On the road"
+msgstr ""
+
+#: scripts/inns_test.gd
+#, c-format
+msgid "%s, circle %d: %s"
+msgstr ""
+
+#: scripts/inns_test.gd
+msgid "main road"
+msgstr ""
+
 #: scripts/intro.gd
 #: scripts/itanema.gd
 msgid "Skip"
@@ -1224,22 +1265,27 @@ msgid "Sinoi heads on to %s."
 msgstr ""
 
 #: scripts/journey_screen.gd
+#: scripts/road_test.gd
 msgid "Night falls"
 msgstr ""
 
 #: scripts/journey_screen.gd
+#: scripts/road_test.gd
 msgid "Where does Sinoi sleep tonight?"
 msgstr ""
 
 #: scripts/journey_screen.gd
+#: scripts/road_test.gd
 msgid "The merchants' campfire (free)"
 msgstr ""
 
 #: scripts/journey_screen.gd
+#: scripts/road_test.gd
 msgid "Campfire (free)"
 msgstr ""
 
 #: scripts/journey_screen.gd
+#: scripts/road_test.gd
 msgid "Sleep rough (free)"
 msgstr ""
 
@@ -1270,16 +1316,19 @@ msgid "Sinoi made it to %s."
 msgstr ""
 
 #: scripts/journey_screen.gd
+#: scripts/road_test.gd
 msgid "Sinoi slipped past."
 msgstr ""
 
 #: scripts/journey_screen.gd
 #: scripts/land_test.gd
+#: scripts/road_test.gd
 msgid "Made it!"
 msgstr ""
 
 #: scripts/journey_screen.gd
 #: scripts/land_test.gd
+#: scripts/road_test.gd
 msgid "Didn't make it."
 msgstr ""
 
@@ -1289,6 +1338,7 @@ msgstr ""
 
 #: scripts/land_test.gd
 #: scripts/main.gd
+#: scripts/road_test.gd
 msgid "Play"
 msgstr "Main"
 
@@ -1856,6 +1906,51 @@ msgstr "Energi"
 msgid "Backpack: %d fish"
 msgid_plural "Backpack: %d fish"
 msgstr[0] "Ransel: %d ikan"
+
+#: scripts/road_test.gd
+msgid "A night on a main road"
+msgstr ""
+
+#: scripts/road_test.gd
+msgid "Nothing here touches your real save."
+msgstr ""
+
+#: scripts/road_test.gd
+msgid "The card Sinoi gets at every circle: a road inn, a campfire on a main road, or sleeping rough."
+msgstr ""
+
+#: scripts/road_test.gd
+#, c-format
+msgid "Where: %s"
+msgstr ""
+
+#: scripts/road_test.gd
+#, c-format
+msgid "Kind: %s"
+msgstr ""
+
+#: scripts/road_test.gd
+msgid "good"
+msgstr ""
+
+#: scripts/road_test.gd
+msgid "trouble"
+msgstr ""
+
+#: scripts/road_test.gd
+#, c-format
+msgid "Likelier in: %s"
+msgstr ""
+
+#: scripts/road_test.gd
+#, c-format
+msgid "From: %s"
+msgstr ""
+
+#: scripts/road_test.gd
+#, c-format
+msgid "Picked: %s"
+msgstr ""
 
 #: scripts/roundie_screen.gd
 msgid "White Roundie"
@@ -2464,10 +2559,6 @@ msgstr "Bepergian"
 #: scripts/ui/explainers.gd
 msgid "Go to this place. It costs money for every circle on the way."
 msgstr "Pergi ke tempat ini. Setiap lingkaran di jalan butuh uang."
-
-#: scripts/ui/explainers.gd
-msgid "On the road"
-msgstr ""
 
 #: scripts/ui/explainers.gd
 msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind; Hurry goes faster."
@@ -3403,6 +3494,30 @@ msgstr[0] "%d Aquamarine"
 msgid "%d amethyst"
 msgid_plural "%d amethysts"
 msgstr[0] "%d Amethyst"
+
+#. data/inns.json: names.Forway.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Broken Knuckle"
+msgstr ""
+
+#. data/inns.json: names.Waterfall.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Longing for Sun Hotel"
+msgstr ""
+
+#. data/inns.json: names.Waterfall.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "Halfway Inn"
+msgstr ""
+
+#. data/inns.json: names.Waterfall.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+msgid "Above the Clouds Hotel"
+msgstr ""
+
+#. data/inns.json: names.Wingarest.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "The Sleepy Jona's beds"
+msgstr ""
+
+#. data/inns.json: names.Old Fuhrair.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Falling Rock Tavern"
+msgstr ""
 
 #. data/inns.json: pearl.name
 msgid "Pearl inn"
