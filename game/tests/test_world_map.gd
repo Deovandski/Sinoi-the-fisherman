@@ -16,6 +16,7 @@ func _initialize() -> void:
 	_test_fishing()
 	await _test_switch()
 	await _test_explain()
+	_test_paths()
 	await _test_view()
 	# Hifuna is off limits (issue #131): no trips there or through it, and
 	# every other place can still be reached from Sanbi.
@@ -203,6 +204,29 @@ func _dialogs() -> Array:
 		if n is ExplainDialog and not n.is_queued_for_deletion():
 			out.append(n)
 	return out
+
+## The routes' paths (issue #251): traced over the map's circles by
+## tools/world_map.py, from town to town, and turned round for the way back.
+func _test_paths() -> void:
+	var missing := []
+	for r in Travel.routes():
+		var path: Array = r.get("path", [])
+		if path.size() < 3:
+			missing.append("%s-%s" % [r.from, r.to])
+	_check(missing.is_empty(), "every road and lane has a traced path (missing: %s)" % [missing])
+	var there := Travel.path("Forway", "Sanbi")
+	var back := Travel.path("Sanbi", "Forway")
+	var f := Travel.place("Forway")
+	_check(there.size() >= 6 and there[0].is_equal_approx(Vector2(float(f.x), float(f.y))), "Forway to Sanbi starts at Forway")
+	var flipped := back.duplicate()
+	flipped.reverse()
+	_check(flipped == there, "and the way back is the same path turned round")
+	var inside := true
+	for r in Travel.routes():
+		for p in r.get("path", []):
+			inside = inside and float(p[0]) >= 0.0 and float(p[0]) <= 1.0 and float(p[1]) >= 0.0 and float(p[1]) <= 1.0
+	_check(inside, "every path stays on the map")
+	_check(Travel.path("Sanbi", "Nowhere").is_empty(), "no path where there's no road")
 
 
 func _mouse(c: Control, at: Vector2, down: bool) -> void:
