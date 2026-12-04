@@ -289,6 +289,7 @@ msgstr "< Bản đồ"
 
 #: scripts/barter_screen.gd
 #: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 msgid "Barter with a Cruro"
 msgstr "Đổi chác với một Cruro"
 
@@ -448,6 +449,7 @@ msgstr "Đã đặt lại bản lưu."
 
 #: scripts/embassy_screen.gd
 #: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 msgid "Forway embassy"
 msgstr "Đại sứ quán Forway"
 
@@ -574,6 +576,7 @@ msgstr "Đứt"
 #: scripts/fight/modes/beat_notes.gd
 #: scripts/fish_test.gd
 #: scripts/touch_test.gd
+#: scripts/ui/explain_dialog.gd
 msgid "OK"
 msgstr "Ổn"
 
@@ -1371,6 +1374,11 @@ msgid "Your backpack"
 msgstr "Ba lô của bạn"
 
 #: scripts/market_screen.gd
+msgid "Drag something here to learn about it"
+msgstr "Kéo thứ gì đó vào đây để tìm hiểu"
+
+#: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "All fish"
 msgstr "Tất cả cá"
 
@@ -1380,27 +1388,33 @@ msgid "Sell: %s"
 msgstr "Bán: %s"
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Fish"
 msgstr "Cá"
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Rods"
 msgstr "Cần câu"
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Reels"
 msgstr "Máy câu"
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Tackle"
 msgstr "Đồ câu"
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Backpacks"
 msgstr "Ba lô"
 
 #: scripts/market_screen.gd
 #: scripts/sinoi_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Trinkets"
 msgstr "Đồ lặt vặt"
 
@@ -1415,6 +1429,7 @@ msgid "Yours: %s"
 msgstr "Của bạn: %s"
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "not wanted"
 msgstr "không mua"
 
@@ -1429,6 +1444,7 @@ msgid "%s: %s against this market's usual price today."
 msgstr "%s: %s so với giá thường của chợ này hôm nay."
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Yours"
 msgstr "Của bạn"
 
@@ -1552,6 +1568,7 @@ msgid "Go fishing nearby"
 msgstr "Đi câu gần đây"
 
 #: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 msgid "Where"
 msgstr "Ở đâu"
 
@@ -1561,6 +1578,7 @@ msgid "%s only"
 msgstr "Chỉ có %s"
 
 #: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 msgid "When"
 msgstr "Khi nào"
 
@@ -1596,6 +1614,7 @@ msgid_plural "%d days late."
 msgstr[0] "Trễ %d ngày."
 
 #: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 msgid "Market"
 msgstr "Chợ"
 
@@ -1604,6 +1623,7 @@ msgid "Market: buys Hash fish, and pays extra"
 msgstr "Chợ: mua cá Hash, và trả thêm"
 
 #: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 msgid "Inn"
 msgstr "Quán trọ"
 
@@ -1613,6 +1633,7 @@ msgstr "Đại sứ quán Forway: đóng cửa ngày Forrday"
 
 #: scripts/play_map.gd
 #: scripts/shark_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Loan shark"
 msgstr "Kẻ cho vay nặng lãi"
 
@@ -1664,6 +1685,7 @@ msgstr "Thiếu bi Pearl? Đại sứ quán Forway cho vay."
 
 #: scripts/play_map.gd
 #: scripts/sinoi_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Energy"
 msgstr "Năng lượng"
 
@@ -2165,6 +2187,235 @@ msgstr "Dễ"
 #: scripts/ui/difficulty_slider.gd
 msgid "Hard"
 msgstr "Khó"
+
+#: scripts/ui/explain_dialog.gd
+#, c-format
+msgid "Price: %s"
+msgstr "Giá: %s"
+
+#: scripts/ui/explainers.gd
+msgid "The loan sharks"
+msgstr "Bọn cho vay nặng lãi"
+
+#: scripts/ui/explainers.gd
+msgid "The loan sharks took Itanema. Pay back everything you owe before the last day to get her back. The bar shows how many days are left."
+msgstr "Bọn cho vay nặng lãi đã bắt Itanema. Trả hết số tiền bạn nợ trước ngày cuối để đưa cô ấy về. Thanh cho biết còn bao nhiêu ngày."
+
+#: scripts/ui/explainers.gd
+msgid "You borrowed from a loan shark. Pay it back at a loan shark in the same region before it's due. Once a loan is late, the bar fills: green, then amber, then red. The fuller it is, the likelier the sharks come for Itanema at night. Nari Gel hides Sinoi for a few nights, but it makes them angrier. Tap the card for today's numbers."
+msgstr "Bạn đã vay của bọn cho vay nặng lãi. Hãy trả lại cho một kẻ cho vay ở cùng vùng trước hạn. Khi một khoản vay bị trễ, thanh sẽ đầy dần: xanh lá, rồi vàng cam, rồi đỏ. Càng đầy, chúng càng dễ đến bắt Itanema vào ban đêm. Nari Gel giấu Sinoi vài đêm, nhưng làm chúng tức hơn. Chạm vào thẻ để xem số liệu hôm nay."
+
+#: scripts/ui/explainers.gd
+msgid "Backpack"
+msgstr "Ba lô"
+
+#: scripts/ui/explainers.gd
+msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Tap to open it and move things around."
+msgstr "Mọi thứ Sinoi mang theo: cá và đồ nghề. Con số là số cá trong đó. Chạm để mở và sắp xếp lại."
+
+#: scripts/ui/explainers.gd
+msgid "Sinoi's level"
+msgstr "Cấp của Sinoi"
+
+#: scripts/ui/explainers.gd
+msgid "Every fish Sinoi lands gives him experience. Each new level gives a skill point. When the icon is gold, a point is waiting: tap to spend it."
+msgstr "Mỗi con cá Sinoi câu được cho anh kinh nghiệm. Mỗi cấp mới cho một điểm kỹ năng. Khi biểu tượng màu vàng, có một điểm đang chờ: chạm để dùng."
+
+#: scripts/ui/explainers.gd
+msgid "Money"
+msgstr "Tiền"
+
+#: scripts/ui/explainers.gd
+msgid "Sinoi's money, counted in balls: pearls, then amethysts, aquamarines and sapphires. Tap it to see what each ball is worth."
+msgstr "Tiền của Sinoi, tính bằng bi: Pearl, rồi Amethyst, Aquamarine và Sapphire. Chạm để xem mỗi viên bi đáng giá bao nhiêu."
+
+#: scripts/ui/explainers.gd
+msgid "Each fish that bites uses one bar, caught or not. When it runs out, the trip ends. Sleeping fills it up again."
+msgstr "Mỗi con cá cắn câu tốn một vạch, câu được hay không. Khi hết, chuyến câu kết thúc. Ngủ sẽ nạp đầy lại."
+
+#: scripts/ui/explainers.gd
+msgid "The season changes which fish bite and what the weather is like. Tap to open the calendar."
+msgstr "Mùa thay đổi loại cá cắn câu và thời tiết. Chạm để mở lịch."
+
+#: scripts/ui/explainers.gd
+msgid "Today"
+msgstr "Hôm nay"
+
+#: scripts/ui/explainers.gd
+msgid "The date in the Vraki calendar. A new day starts when Sinoi sleeps. Tap to open the calendar."
+msgstr "Ngày theo lịch Vraki. Một ngày mới bắt đầu khi Sinoi ngủ. Chạm để mở lịch."
+
+#: scripts/ui/explainers.gd
+msgid "Today's weather where Sinoi is. It changes which fish bite and how hard they fight. Tap to see more about it."
+msgstr "Thời tiết hôm nay nơi Sinoi đang ở. Nó thay đổi loại cá cắn câu và độ khó khi kéo cá. Chạm để xem thêm."
+
+#: scripts/ui/explainers.gd
+msgid "Sell fish and buy gear. Prices change every day, and every market pays its own. A ! means it buys Hash fish."
+msgstr "Bán cá và mua đồ nghề. Giá thay đổi mỗi ngày, và mỗi chợ một giá. Dấu ! nghĩa là chợ đó mua cá Hash."
+
+#: scripts/ui/explainers.gd
+msgid "Sleep here to end the day and fill your energy. Better rooms cost more and give more."
+msgstr "Ngủ ở đây để kết thúc ngày và nạp đầy năng lượng. Phòng tốt hơn đắt hơn và cho nhiều hơn."
+
+#: scripts/ui/explainers.gd
+msgid "Home"
+msgstr "Nhà"
+
+#: scripts/ui/explainers.gd
+msgid "Sinoi's home in Sanbi. Sleep here for free to end the day and fill your energy."
+msgstr "Nhà của Sinoi ở Sanbi. Ngủ ở đây miễn phí để kết thúc ngày và nạp đầy năng lượng."
+
+#: scripts/ui/explainers.gd
+msgid "Borrow money from Forway, with no deadline. While you owe it, Forway takes part of every sale. You can also pay it back here, and hand in Hash fish for bounties. Closed on Forrday."
+msgstr "Vay tiền của Forway, không có hạn. Khi còn nợ, Forway lấy một phần mỗi lần bán. Ở đây bạn cũng có thể trả nợ, và nộp cá Hash để lấy tiền thưởng. Đóng cửa vào Forrday."
+
+#: scripts/ui/explainers.gd
+msgid "Borrow money fast. Pay it back on time, or the sharks get dangerous."
+msgstr "Vay tiền nhanh. Trả đúng hạn, nếu không bọn cho vay sẽ trở nên nguy hiểm."
+
+#: scripts/ui/explainers.gd
+msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
+msgstr "Ở đây không có chợ. Một Cruro đổi cá lấy cá khác hoặc báu vật, vài lời mời mỗi ngày."
+
+#: scripts/ui/explainers.gd
+msgid "The kind of water to fish in. Each one has its own fish."
+msgstr "Loại nước để câu. Mỗi loại có cá riêng."
+
+#: scripts/ui/explainers.gd
+msgid "Fish by day or by night. Night brings harder fish, like the Hash fish, and pays more."
+msgstr "Câu ban ngày hoặc ban đêm. Ban đêm có cá khó hơn, như cá Hash, và được trả nhiều hơn."
+
+#: scripts/ui/explainers.gd
+msgid "Go fishing"
+msgstr "Đi câu"
+
+#: scripts/ui/explainers.gd
+msgid "Pay the fee and fish here until your energy runs out."
+msgstr "Trả phí và câu ở đây cho đến khi hết năng lượng."
+
+#: scripts/ui/explainers.gd
+msgid "Travel"
+msgstr "Đi đến"
+
+#: scripts/ui/explainers.gd
+msgid "Go to this place. It costs money for every circle on the way."
+msgstr "Đi đến nơi này. Mỗi vòng trên đường đi đều tốn tiền."
+
+#: scripts/ui/explainers.gd
+msgid "Move fish up onto the buyer's crate to sell them. The chips show today's prices here. Fish left in your backpack are kept."
+msgstr "Đưa cá lên thùng của người mua để bán. Các thẻ nhỏ cho biết giá hôm nay ở đây. Cá để lại trong ba lô sẽ được giữ."
+
+#: scripts/ui/explainers.gd
+msgid "Move a rod down into your backpack to buy it. It replaces yours. Heavier rods land bigger fish; better balls make fights easier."
+msgstr "Đưa một cần câu xuống ba lô để mua. Nó thay cần của bạn. Cần nặng hơn kéo được cá to hơn; bi tốt hơn giúp kéo cá dễ hơn."
+
+#: scripts/ui/explainers.gd
+msgid "A reel gives every hooked fish a head start. Move one down to buy it; it replaces yours."
+msgstr "Máy câu giúp mỗi con cá mắc câu được khởi đầu sớm. Đưa một cái xuống để mua; nó thay máy của bạn."
+
+#: scripts/ui/explainers.gd
+msgid "Small extras: better fish, more money, rarer fish. Sinoi can carry one of each."
+msgstr "Đồ thêm nho nhỏ: cá tốt hơn, nhiều tiền hơn, cá hiếm hơn. Sinoi mang được mỗi loại một cái."
+
+#: scripts/ui/explainers.gd
+msgid "A bigger backpack holds more fish. Pick one and your backpack grows."
+msgstr "Ba lô lớn hơn chứa nhiều cá hơn. Chọn một cái và ba lô của bạn lớn lên."
+
+#: scripts/ui/explainers.gd
+msgid "Gifts and treasures you've found. Tap one to add it to the sale."
+msgstr "Quà và báu vật bạn đã tìm thấy. Chạm vào một món để thêm vào lần bán."
+
+#: scripts/ui/explainers.gd
+msgid "Moves every fish this market buys onto the crate."
+msgstr "Đưa mọi con cá chợ này mua vào thùng."
+
+#: scripts/ui/explainers.gd
+msgid "Deal"
+msgstr "Chốt"
+
+#: scripts/ui/explainers.gd
+msgid "Sells and buys everything on the counter at once. Nothing happens until you press it."
+msgstr "Bán và mua mọi thứ trên quầy cùng lúc. Không có gì xảy ra cho đến khi bạn bấm."
+
+#: scripts/ui/explainers.gd
+msgid "Drag a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."
+msgstr "Kéo một con cá hoặc món đồ nghề vào đây để tìm hiểu. Đồ nghề được so với đồ Sinoi đang mang."
+
+#: scripts/ui/explainers.gd
+msgid "Quality"
+msgstr "Chất lượng"
+
+#: scripts/ui/explainers.gd
+msgid "Size"
+msgstr "Kích thước"
+
+#: scripts/ui/explainers.gd
+msgid "Weight"
+msgstr "Hạng cân"
+
+#: scripts/ui/explainers.gd
+msgid "Your rod"
+msgstr "Cần của bạn"
+
+#: scripts/ui/explainers.gd
+msgid "lands it"
+msgstr "kéo được"
+
+#: scripts/ui/explainers.gd
+msgid "too heavy"
+msgstr "quá nặng"
+
+#: scripts/ui/explainers.gd
+msgid "Here"
+msgstr "Ở đây"
+
+#: scripts/ui/explainers.gd
+msgid "Today here"
+msgstr "Hôm nay ở đây"
+
+#: scripts/ui/explainers.gd
+msgid "Sinoi's old one, left on the counter. Take it back to keep it."
+msgstr "Đồ cũ của Sinoi, để lại trên quầy. Lấy lại để giữ nó."
+
+#: scripts/ui/explainers.gd
+msgid "Room"
+msgstr "Chỗ"
+
+#: scripts/ui/explainers.gd
+msgid "Now"
+msgstr "Hiện tại"
+
+#: scripts/ui/explainers.gd
+msgid "With it"
+msgstr "Có nó"
+
+#: scripts/ui/explainers.gd
+msgid "This"
+msgstr "Cái này"
+
+#: scripts/ui/explainers.gd
+msgid "Lands up to"
+msgstr "Kéo được tới"
+
+#: scripts/ui/explainers.gd
+msgid "Fights easier"
+msgstr "Kéo cá dễ hơn"
+
+#: scripts/ui/explainers.gd
+msgid "Head start"
+msgstr "Khởi đầu sớm"
+
+#: scripts/ui/explainers.gd
+msgid "Better fish"
+msgstr "Cá tốt hơn"
+
+#: scripts/ui/explainers.gd
+msgid "More money"
+msgstr "Nhiều tiền hơn"
+
+#: scripts/ui/explainers.gd
+msgid "Rarer fish"
+msgstr "Cá hiếm hơn"
 
 #: scripts/ui/festival_notice.gd
 #, c-format

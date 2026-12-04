@@ -15,6 +15,7 @@ func _initialize() -> void:
 	_test_travel()
 	_test_fishing()
 	await _test_switch()
+	await _test_explain()
 	await _test_view()
 	# Hifuna is off limits (issue #131): no trips there or through it, and
 	# every other place can still be reached from Sanbi.
@@ -147,6 +148,61 @@ func _test_switch() -> void:
 	_tap(three, Vector2(140, 7))
 	_check(three.selected == 2, "with three choices a tap picks the one tapped")
 	three.queue_free()
+
+
+## Hold to explain (issue #247): a hold opens the dialog and never presses
+## the button; a quick tap still presses it.
+func _test_explain() -> void:
+	var b := Button.new()
+	b.position = Vector2(10, 10)
+	b.size = Vector2(60, 20)
+	root.add_child(b)
+	await process_frame
+	var presses := [0]
+	b.pressed.connect(func(): presses[0] += 1)
+	var e := Explain.attach(b, "Inn", "Sleep here to end the day.")
+	var at := b.get_global_rect().get_center()
+	_push(at, true)
+	_push(at, false)
+	_check(presses[0] == 1 and _dialogs().is_empty(), "a quick tap still presses it")
+	_push(at, true)
+	e._process(Explain.HOLD + 0.05)
+	_check(_dialogs().size() == 1, "holding it opens the explainer")
+	_push(at, false)
+	_check(presses[0] == 1, "and letting go doesn't press it")
+	for d in _dialogs():
+		_check(d.info.title == "Inn" and d.is_in_group("closes_on_back"), "the dialog says what it is, and back closes it")
+		d.close()
+	await process_frame
+	_push(at, true)
+	var m := InputEventMouseMotion.new()
+	m.position = at + Vector2(20, 0)
+	m.global_position = m.position
+	root.push_input(m)
+	e._process(Explain.HOLD + 0.05)
+	_check(_dialogs().is_empty(), "a finger that moves away is scrolling, not holding")
+	_push(at + Vector2(20, 0), false)
+	# The danger card explains itself too, and in plain words.
+	var save: Dictionary = load("res://scripts/autoload/save_manager.gd").default_data()
+	_check(str(Explainers.danger(save).text).length() > 40 and Explainers.place("shark").title != "", "the loan shark card and the place buttons have explainers")
+	b.queue_free()
+
+
+func _push(at: Vector2, down: bool) -> void:
+	var e := InputEventMouseButton.new()
+	e.button_index = MOUSE_BUTTON_LEFT
+	e.pressed = down
+	e.position = at
+	e.global_position = at
+	root.push_input(e)
+
+
+func _dialogs() -> Array:
+	var out := []
+	for n in root.get_children():
+		if n is ExplainDialog and not n.is_queued_for_deletion():
+			out.append(n)
+	return out
 
 
 func _mouse(c: Control, at: Vector2, down: bool) -> void:

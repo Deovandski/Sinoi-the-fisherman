@@ -289,6 +289,7 @@ msgstr "< Peta"
 
 #: scripts/barter_screen.gd
 #: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 msgid "Barter with a Cruro"
 msgstr "Barter dengan Cruro"
 
@@ -448,6 +449,7 @@ msgstr "Simpanan diatur ulang."
 
 #: scripts/embassy_screen.gd
 #: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 msgid "Forway embassy"
 msgstr "Kedutaan Forway"
 
@@ -574,6 +576,7 @@ msgstr "Putus"
 #: scripts/fight/modes/beat_notes.gd
 #: scripts/fish_test.gd
 #: scripts/touch_test.gd
+#: scripts/ui/explain_dialog.gd
 msgid "OK"
 msgstr "Oke"
 
@@ -1371,6 +1374,11 @@ msgid "Your backpack"
 msgstr "Ranselmu"
 
 #: scripts/market_screen.gd
+msgid "Drag something here to learn about it"
+msgstr "Seret sesuatu ke sini untuk tahu tentangnya"
+
+#: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "All fish"
 msgstr "Semua ikan"
 
@@ -1380,27 +1388,33 @@ msgid "Sell: %s"
 msgstr "Jual: %s"
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Fish"
 msgstr "Ikan"
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Rods"
 msgstr "Joran"
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Reels"
 msgstr "Gulungan"
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Tackle"
 msgstr "Perlengkapan"
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Backpacks"
 msgstr "Ransel"
 
 #: scripts/market_screen.gd
 #: scripts/sinoi_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Trinkets"
 msgstr "Pernak-pernik"
 
@@ -1415,6 +1429,7 @@ msgid "Yours: %s"
 msgstr "Milikmu: %s"
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "not wanted"
 msgstr "tidak dicari"
 
@@ -1429,6 +1444,7 @@ msgid "%s: %s against this market's usual price today."
 msgstr "%s: %s dibanding harga biasa pasar ini hari ini."
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Yours"
 msgstr "Milikmu"
 
@@ -1552,6 +1568,7 @@ msgid "Go fishing nearby"
 msgstr "Memancing di dekat sini"
 
 #: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 msgid "Where"
 msgstr "Di mana"
 
@@ -1561,6 +1578,7 @@ msgid "%s only"
 msgstr "Hanya %s"
 
 #: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 msgid "When"
 msgstr "Kapan"
 
@@ -1596,6 +1614,7 @@ msgid_plural "%d days late."
 msgstr[0] "Terlambat %d hari."
 
 #: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 msgid "Market"
 msgstr "Pasar"
 
@@ -1604,6 +1623,7 @@ msgid "Market: buys Hash fish, and pays extra"
 msgstr "Pasar: membeli ikan Hash, dan membayar lebih"
 
 #: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 msgid "Inn"
 msgstr "Penginapan"
 
@@ -1613,6 +1633,7 @@ msgstr "Kedutaan Forway: tutup pada Forrday"
 
 #: scripts/play_map.gd
 #: scripts/shark_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Loan shark"
 msgstr "Rentenir"
 
@@ -1664,6 +1685,7 @@ msgstr "Kurang Pearl? Kedutaan Forway meminjamkan."
 
 #: scripts/play_map.gd
 #: scripts/sinoi_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Energy"
 msgstr "Energi"
 
@@ -2165,6 +2187,235 @@ msgstr "Mudah"
 #: scripts/ui/difficulty_slider.gd
 msgid "Hard"
 msgstr "Sulit"
+
+#: scripts/ui/explain_dialog.gd
+#, c-format
+msgid "Price: %s"
+msgstr "Harga: %s"
+
+#: scripts/ui/explainers.gd
+msgid "The loan sharks"
+msgstr "Rentenir"
+
+#: scripts/ui/explainers.gd
+msgid "The loan sharks took Itanema. Pay back everything you owe before the last day to get her back. The bar shows how many days are left."
+msgstr "Para rentenir membawa Itanema. Bayar semua utangmu sebelum hari terakhir untuk mendapatkannya kembali. Bilah menunjukkan sisa harinya."
+
+#: scripts/ui/explainers.gd
+msgid "You borrowed from a loan shark. Pay it back at a loan shark in the same region before it's due. Once a loan is late, the bar fills: green, then amber, then red. The fuller it is, the likelier the sharks come for Itanema at night. Nari Gel hides Sinoi for a few nights, but it makes them angrier. Tap the card for today's numbers."
+msgstr "Kamu meminjam dari rentenir. Bayar kembali ke rentenir di wilayah yang sama sebelum jatuh tempo. Begitu pinjaman terlambat, bilah mulai terisi: hijau, lalu kuning, lalu merah. Makin penuh, makin mungkin mereka datang mengambil Itanema di malam hari. Nari Gel menyembunyikan Sinoi beberapa malam, tapi membuat mereka makin marah. Ketuk kartunya untuk angka hari ini."
+
+#: scripts/ui/explainers.gd
+msgid "Backpack"
+msgstr "Ransel"
+
+#: scripts/ui/explainers.gd
+msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Tap to open it and move things around."
+msgstr "Semua yang dibawa Sinoi: ikan dan perlengkapannya. Angkanya adalah jumlah ikan di dalamnya. Ketuk untuk membukanya dan menata barang."
+
+#: scripts/ui/explainers.gd
+msgid "Sinoi's level"
+msgstr "Level Sinoi"
+
+#: scripts/ui/explainers.gd
+msgid "Every fish Sinoi lands gives him experience. Each new level gives a skill point. When the icon is gold, a point is waiting: tap to spend it."
+msgstr "Setiap ikan yang ditangkap Sinoi memberinya pengalaman. Setiap level baru memberi satu poin keahlian. Saat ikonnya emas, ada poin yang menunggu: ketuk untuk memakainya."
+
+#: scripts/ui/explainers.gd
+msgid "Money"
+msgstr "Uang"
+
+#: scripts/ui/explainers.gd
+msgid "Sinoi's money, counted in balls: pearls, then amethysts, aquamarines and sapphires. Tap it to see what each ball is worth."
+msgstr "Uang Sinoi, dihitung dalam bola: Pearl, lalu Amethyst, Aquamarine, dan Sapphire. Ketuk untuk melihat nilai tiap bola."
+
+#: scripts/ui/explainers.gd
+msgid "Each fish that bites uses one bar, caught or not. When it runs out, the trip ends. Sleeping fills it up again."
+msgstr "Setiap ikan yang menggigit memakai satu bilah, tertangkap atau tidak. Saat habis, perjalanan selesai. Tidur mengisinya lagi."
+
+#: scripts/ui/explainers.gd
+msgid "The season changes which fish bite and what the weather is like. Tap to open the calendar."
+msgstr "Musim mengubah ikan apa yang menggigit dan cuacanya. Ketuk untuk membuka kalender."
+
+#: scripts/ui/explainers.gd
+msgid "Today"
+msgstr "Hari ini"
+
+#: scripts/ui/explainers.gd
+msgid "The date in the Vraki calendar. A new day starts when Sinoi sleeps. Tap to open the calendar."
+msgstr "Tanggal di kalender Vraki. Hari baru dimulai saat Sinoi tidur. Ketuk untuk membuka kalender."
+
+#: scripts/ui/explainers.gd
+msgid "Today's weather where Sinoi is. It changes which fish bite and how hard they fight. Tap to see more about it."
+msgstr "Cuaca hari ini di tempat Sinoi. Cuaca mengubah ikan apa yang menggigit dan seberapa kuat mereka melawan. Ketuk untuk tahu lebih banyak."
+
+#: scripts/ui/explainers.gd
+msgid "Sell fish and buy gear. Prices change every day, and every market pays its own. A ! means it buys Hash fish."
+msgstr "Jual ikan dan beli perlengkapan. Harga berubah setiap hari, dan tiap pasar punya harganya sendiri. Tanda ! berarti pasar itu membeli ikan Hash."
+
+#: scripts/ui/explainers.gd
+msgid "Sleep here to end the day and fill your energy. Better rooms cost more and give more."
+msgstr "Tidur di sini untuk mengakhiri hari dan mengisi energi. Kamar yang lebih baik lebih mahal dan memberi lebih."
+
+#: scripts/ui/explainers.gd
+msgid "Home"
+msgstr "Rumah"
+
+#: scripts/ui/explainers.gd
+msgid "Sinoi's home in Sanbi. Sleep here for free to end the day and fill your energy."
+msgstr "Rumah Sinoi di Sanbi. Tidur di sini gratis untuk mengakhiri hari dan mengisi energi."
+
+#: scripts/ui/explainers.gd
+msgid "Borrow money from Forway, with no deadline. While you owe it, Forway takes part of every sale. You can also pay it back here, and hand in Hash fish for bounties. Closed on Forrday."
+msgstr "Pinjam uang dari Forway, tanpa tenggat. Selama kamu berutang, Forway mengambil sebagian dari setiap penjualan. Di sini kamu juga bisa membayarnya kembali, dan menyerahkan ikan Hash untuk hadiah. Tutup di hari Forrday."
+
+#: scripts/ui/explainers.gd
+msgid "Borrow money fast. Pay it back on time, or the sharks get dangerous."
+msgstr "Pinjam uang dengan cepat. Bayar tepat waktu, atau para rentenir jadi berbahaya."
+
+#: scripts/ui/explainers.gd
+msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
+msgstr "Tidak ada pasar di sini. Seekor Cruro menukar ikan dengan ikan lain atau harta, beberapa tawaran sehari."
+
+#: scripts/ui/explainers.gd
+msgid "The kind of water to fish in. Each one has its own fish."
+msgstr "Jenis air untuk memancing. Masing-masing punya ikannya sendiri."
+
+#: scripts/ui/explainers.gd
+msgid "Fish by day or by night. Night brings harder fish, like the Hash fish, and pays more."
+msgstr "Memancing siang atau malam. Malam membawa ikan yang lebih sulit, seperti ikan Hash, dan bayarannya lebih besar."
+
+#: scripts/ui/explainers.gd
+msgid "Go fishing"
+msgstr "Pergi memancing"
+
+#: scripts/ui/explainers.gd
+msgid "Pay the fee and fish here until your energy runs out."
+msgstr "Bayar biayanya dan memancinglah di sini sampai energimu habis."
+
+#: scripts/ui/explainers.gd
+msgid "Travel"
+msgstr "Bepergian"
+
+#: scripts/ui/explainers.gd
+msgid "Go to this place. It costs money for every circle on the way."
+msgstr "Pergi ke tempat ini. Setiap lingkaran di jalan butuh uang."
+
+#: scripts/ui/explainers.gd
+msgid "Move fish up onto the buyer's crate to sell them. The chips show today's prices here. Fish left in your backpack are kept."
+msgstr "Naikkan ikan ke peti pembeli untuk menjualnya. Cip menunjukkan harga hari ini di sini. Ikan yang tetap di ranselmu disimpan."
+
+#: scripts/ui/explainers.gd
+msgid "Move a rod down into your backpack to buy it. It replaces yours. Heavier rods land bigger fish; better balls make fights easier."
+msgstr "Turunkan joran ke ranselmu untuk membelinya. Joran itu menggantikan milikmu. Joran yang lebih berat menangkap ikan yang lebih besar; bola yang lebih baik membuat pertarungan lebih mudah."
+
+#: scripts/ui/explainers.gd
+msgid "A reel gives every hooked fish a head start. Move one down to buy it; it replaces yours."
+msgstr "Gulungan memberi setiap ikan yang terkait start lebih awal. Turunkan satu untuk membelinya; gulungan itu menggantikan milikmu."
+
+#: scripts/ui/explainers.gd
+msgid "Small extras: better fish, more money, rarer fish. Sinoi can carry one of each."
+msgstr "Tambahan kecil: ikan yang lebih baik, uang lebih banyak, ikan yang lebih langka. Sinoi bisa membawa satu dari masing-masing."
+
+#: scripts/ui/explainers.gd
+msgid "A bigger backpack holds more fish. Pick one and your backpack grows."
+msgstr "Ransel yang lebih besar memuat lebih banyak ikan. Pilih satu dan ranselmu membesar."
+
+#: scripts/ui/explainers.gd
+msgid "Gifts and treasures you've found. Tap one to add it to the sale."
+msgstr "Hadiah dan harta yang kamu temukan. Ketuk satu untuk menambahkannya ke penjualan."
+
+#: scripts/ui/explainers.gd
+msgid "Moves every fish this market buys onto the crate."
+msgstr "Menaruh setiap ikan yang dibeli pasar ini ke peti."
+
+#: scripts/ui/explainers.gd
+msgid "Deal"
+msgstr "Transaksi"
+
+#: scripts/ui/explainers.gd
+msgid "Sells and buys everything on the counter at once. Nothing happens until you press it."
+msgstr "Menjual dan membeli semua yang ada di meja sekaligus. Tidak terjadi apa-apa sampai kamu menekannya."
+
+#: scripts/ui/explainers.gd
+msgid "Drag a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."
+msgstr "Seret ikan atau perlengkapan ke sini untuk tahu tentangnya. Perlengkapan dibandingkan dengan milik Sinoi."
+
+#: scripts/ui/explainers.gd
+msgid "Quality"
+msgstr "Kualitas"
+
+#: scripts/ui/explainers.gd
+msgid "Size"
+msgstr "Ukuran"
+
+#: scripts/ui/explainers.gd
+msgid "Weight"
+msgstr "Berat"
+
+#: scripts/ui/explainers.gd
+msgid "Your rod"
+msgstr "Joranmu"
+
+#: scripts/ui/explainers.gd
+msgid "lands it"
+msgstr "bisa menangkapnya"
+
+#: scripts/ui/explainers.gd
+msgid "too heavy"
+msgstr "terlalu berat"
+
+#: scripts/ui/explainers.gd
+msgid "Here"
+msgstr "Di sini"
+
+#: scripts/ui/explainers.gd
+msgid "Today here"
+msgstr "Hari ini di sini"
+
+#: scripts/ui/explainers.gd
+msgid "Sinoi's old one, left on the counter. Take it back to keep it."
+msgstr "Joran lama Sinoi, ditinggal di meja. Ambil lagi untuk menyimpannya."
+
+#: scripts/ui/explainers.gd
+msgid "Room"
+msgstr "Ruang"
+
+#: scripts/ui/explainers.gd
+msgid "Now"
+msgstr "Sekarang"
+
+#: scripts/ui/explainers.gd
+msgid "With it"
+msgstr "Dengan ini"
+
+#: scripts/ui/explainers.gd
+msgid "This"
+msgstr "Ini"
+
+#: scripts/ui/explainers.gd
+msgid "Lands up to"
+msgstr "Menangkap sampai"
+
+#: scripts/ui/explainers.gd
+msgid "Fights easier"
+msgstr "Pertarungan lebih mudah"
+
+#: scripts/ui/explainers.gd
+msgid "Head start"
+msgstr "Start awal"
+
+#: scripts/ui/explainers.gd
+msgid "Better fish"
+msgstr "Ikan lebih baik"
+
+#: scripts/ui/explainers.gd
+msgid "More money"
+msgstr "Uang lebih banyak"
+
+#: scripts/ui/explainers.gd
+msgid "Rarer fish"
+msgstr "Ikan lebih langka"
 
 #: scripts/ui/festival_notice.gd
 #, c-format

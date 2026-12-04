@@ -8,6 +8,7 @@ extends Control
 ## (medium), then red (high), as the danger grows (the late debt, the days
 ## late, the Nari Gel evasion). Tapping the card opens a short note
 ## under it: the level, tonight's chance, and how long a gel still hides him.
+## Holding it explains the card in plain words (issue #247).
 ##
 ##   var bar := DangerBar.new()
 ##   add_child(bar)
@@ -62,6 +63,7 @@ func _init() -> void:
 	add_child(_note)
 	# The note hangs under the card, lined up with its end edge.
 	_note.position = Vector2(W - 116, H + 2)
+	Explain.attach(self, func() -> Dictionary: return Explainers.danger(SaveManager.data))
 
 
 func _ready() -> void:
@@ -124,7 +126,8 @@ func _process(delta: float) -> void:
 
 
 func _gui_input(event: InputEvent) -> void:
-	if (event is InputEventScreenTouch or event is InputEventMouseButton) and event.pressed:
+	# On letting go, so a hold (which explains the card) doesn't also open the note.
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
 		_note.visible = not _note.visible
 		accept_event()
 

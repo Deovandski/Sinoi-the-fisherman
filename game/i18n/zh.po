@@ -289,6 +289,7 @@ msgstr "< 地图"
 
 #: scripts/barter_screen.gd
 #: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 msgid "Barter with a Cruro"
 msgstr "和克鲁罗以物易物"
 
@@ -448,6 +449,7 @@ msgstr "存档已重置。"
 
 #: scripts/embassy_screen.gd
 #: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 msgid "Forway embassy"
 msgstr "福威大使馆"
 
@@ -574,6 +576,7 @@ msgstr "断了"
 #: scripts/fight/modes/beat_notes.gd
 #: scripts/fish_test.gd
 #: scripts/touch_test.gd
+#: scripts/ui/explain_dialog.gd
 msgid "OK"
 msgstr "还行"
 
@@ -1371,6 +1374,11 @@ msgid "Your backpack"
 msgstr "你的背包"
 
 #: scripts/market_screen.gd
+msgid "Drag something here to learn about it"
+msgstr "把东西拖到这里来了解它"
+
+#: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "All fish"
 msgstr "全部的鱼"
 
@@ -1380,27 +1388,33 @@ msgid "Sell: %s"
 msgstr "卖出：%s"
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Fish"
 msgstr "鱼"
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Rods"
 msgstr "鱼竿"
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Reels"
 msgstr "渔轮"
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Tackle"
 msgstr "钓具"
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Backpacks"
 msgstr "背包"
 
 #: scripts/market_screen.gd
 #: scripts/sinoi_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Trinkets"
 msgstr "小玩意"
 
@@ -1415,6 +1429,7 @@ msgid "Yours: %s"
 msgstr "你的：%s"
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "not wanted"
 msgstr "不收"
 
@@ -1429,6 +1444,7 @@ msgid "%s: %s against this market's usual price today."
 msgstr "%s：今天比这个市场平常的价格%s。"
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Yours"
 msgstr "你的"
 
@@ -1552,6 +1568,7 @@ msgid "Go fishing nearby"
 msgstr "去附近钓鱼"
 
 #: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 msgid "Where"
 msgstr "地点"
 
@@ -1561,6 +1578,7 @@ msgid "%s only"
 msgstr "只有%s"
 
 #: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 msgid "When"
 msgstr "时间"
 
@@ -1596,6 +1614,7 @@ msgid_plural "%d days late."
 msgstr[0] "逾期 %d 天。"
 
 #: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 msgid "Market"
 msgstr "市场"
 
@@ -1604,6 +1623,7 @@ msgid "Market: buys Hash fish, and pays extra"
 msgstr "市场：收哈什鱼，还会多给钱"
 
 #: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 msgid "Inn"
 msgstr "旅店"
 
@@ -1613,6 +1633,7 @@ msgstr "福威大使馆：福日闭馆"
 
 #: scripts/play_map.gd
 #: scripts/shark_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Loan shark"
 msgstr "高利贷"
 
@@ -1664,6 +1685,7 @@ msgstr "珀尔不够？福威大使馆会借给你。"
 
 #: scripts/play_map.gd
 #: scripts/sinoi_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Energy"
 msgstr "体力"
 
@@ -2165,6 +2187,235 @@ msgstr "简单"
 #: scripts/ui/difficulty_slider.gd
 msgid "Hard"
 msgstr "困难"
+
+#: scripts/ui/explain_dialog.gd
+#, c-format
+msgid "Price: %s"
+msgstr "价格：%s"
+
+#: scripts/ui/explainers.gd
+msgid "The loan sharks"
+msgstr "高利贷"
+
+#: scripts/ui/explainers.gd
+msgid "The loan sharks took Itanema. Pay back everything you owe before the last day to get her back. The bar shows how many days are left."
+msgstr "高利贷绑走了伊塔内玛。在最后一天之前还清你欠的所有钱，才能把她接回来。横条显示还剩几天。"
+
+#: scripts/ui/explainers.gd
+msgid "You borrowed from a loan shark. Pay it back at a loan shark in the same region before it's due. Once a loan is late, the bar fills: green, then amber, then red. The fuller it is, the likelier the sharks come for Itanema at night. Nari Gel hides Sinoi for a few nights, but it makes them angrier. Tap the card for today's numbers."
+msgstr "你向高利贷借了钱。在到期前，到同一地区的高利贷那里还钱。一旦逾期，横条就会变满：先绿，再橙，再红。越满，他们越可能在夜里来抓伊塔内玛。纳里凝胶能把西诺伊藏几个晚上，但会让他们更生气。点一下卡片看今天的数字。"
+
+#: scripts/ui/explainers.gd
+msgid "Backpack"
+msgstr "背包"
+
+#: scripts/ui/explainers.gd
+msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Tap to open it and move things around."
+msgstr "西诺伊带着的一切：他的鱼和装备。数字是里面有几条鱼。点一下打开它，整理东西。"
+
+#: scripts/ui/explainers.gd
+msgid "Sinoi's level"
+msgstr "西诺伊的等级"
+
+#: scripts/ui/explainers.gd
+msgid "Every fish Sinoi lands gives him experience. Each new level gives a skill point. When the icon is gold, a point is waiting: tap to spend it."
+msgstr "西诺伊每钓上一条鱼都会得到经验。每升一级得到一个技能点。图标变成金色时，有一个点在等你：点一下去用掉它。"
+
+#: scripts/ui/explainers.gd
+msgid "Money"
+msgstr "钱"
+
+#: scripts/ui/explainers.gd
+msgid "Sinoi's money, counted in balls: pearls, then amethysts, aquamarines and sapphires. Tap it to see what each ball is worth."
+msgstr "西诺伊的钱，用球来算：珀尔，然后是阿米西斯特、阿夸马林和萨菲尔。点一下看每种球值多少。"
+
+#: scripts/ui/explainers.gd
+msgid "Each fish that bites uses one bar, caught or not. When it runs out, the trip ends. Sleeping fills it up again."
+msgstr "每条咬钩的鱼都会用掉一格，不管钓没钓上。用完了，这趟出行就结束。睡一觉就会补满。"
+
+#: scripts/ui/explainers.gd
+msgid "The season changes which fish bite and what the weather is like. Tap to open the calendar."
+msgstr "季节会改变哪些鱼咬钩，以及天气怎样。点一下打开日历。"
+
+#: scripts/ui/explainers.gd
+msgid "Today"
+msgstr "今天"
+
+#: scripts/ui/explainers.gd
+msgid "The date in the Vraki calendar. A new day starts when Sinoi sleeps. Tap to open the calendar."
+msgstr "弗拉基历的日期。西诺伊睡觉后，新的一天就开始了。点一下打开日历。"
+
+#: scripts/ui/explainers.gd
+msgid "Today's weather where Sinoi is. It changes which fish bite and how hard they fight. Tap to see more about it."
+msgstr "西诺伊所在地今天的天气。它会改变哪些鱼咬钩，以及它们挣扎得多厉害。点一下了解更多。"
+
+#: scripts/ui/explainers.gd
+msgid "Sell fish and buy gear. Prices change every day, and every market pays its own. A ! means it buys Hash fish."
+msgstr "卖鱼、买装备。价格每天都在变，每个市场的价格也不一样。有 ! 表示这里收哈什鱼。"
+
+#: scripts/ui/explainers.gd
+msgid "Sleep here to end the day and fill your energy. Better rooms cost more and give more."
+msgstr "在这里睡觉，结束这一天并补满体力。房间越好越贵，效果也越好。"
+
+#: scripts/ui/explainers.gd
+msgid "Home"
+msgstr "家"
+
+#: scripts/ui/explainers.gd
+msgid "Sinoi's home in Sanbi. Sleep here for free to end the day and fill your energy."
+msgstr "西诺伊在桑比的家。在这里睡觉免费，结束这一天并补满体力。"
+
+#: scripts/ui/explainers.gd
+msgid "Borrow money from Forway, with no deadline. While you owe it, Forway takes part of every sale. You can also pay it back here, and hand in Hash fish for bounties. Closed on Forrday."
+msgstr "向福威借钱，没有期限。只要还欠着，福威会从每次卖鱼里拿走一部分。你也可以在这里还钱，并交上哈什鱼领赏金。福日不开门。"
+
+#: scripts/ui/explainers.gd
+msgid "Borrow money fast. Pay it back on time, or the sharks get dangerous."
+msgstr "快速借钱。按时还，不然高利贷会变得危险。"
+
+#: scripts/ui/explainers.gd
+msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
+msgstr "这里没有市场。克鲁罗会用鱼换别的鱼或宝物，每天几笔交易。"
+
+#: scripts/ui/explainers.gd
+msgid "The kind of water to fish in. Each one has its own fish."
+msgstr "在哪种水里钓鱼。每种水都有自己的鱼。"
+
+#: scripts/ui/explainers.gd
+msgid "Fish by day or by night. Night brings harder fish, like the Hash fish, and pays more."
+msgstr "白天钓还是晚上钓。夜里的鱼更难钓，比如哈什鱼，但卖得更多。"
+
+#: scripts/ui/explainers.gd
+msgid "Go fishing"
+msgstr "去钓鱼"
+
+#: scripts/ui/explainers.gd
+msgid "Pay the fee and fish here until your energy runs out."
+msgstr "付钱，在这里钓鱼，直到体力用完。"
+
+#: scripts/ui/explainers.gd
+msgid "Travel"
+msgstr "出发"
+
+#: scripts/ui/explainers.gd
+msgid "Go to this place. It costs money for every circle on the way."
+msgstr "去这个地方。路上每一个圆圈都要花钱。"
+
+#: scripts/ui/explainers.gd
+msgid "Move fish up onto the buyer's crate to sell them. The chips show today's prices here. Fish left in your backpack are kept."
+msgstr "把鱼往上移到买家的箱子里来卖掉。小标签显示这里今天的价格。留在背包里的鱼会留着。"
+
+#: scripts/ui/explainers.gd
+msgid "Move a rod down into your backpack to buy it. It replaces yours. Heavier rods land bigger fish; better balls make fights easier."
+msgstr "把鱼竿往下移到背包里就能买下。它会换掉你的。越重的鱼竿能钓越大的鱼；球越好，搏斗越轻松。"
+
+#: scripts/ui/explainers.gd
+msgid "A reel gives every hooked fish a head start. Move one down to buy it; it replaces yours."
+msgstr "渔轮让每条上钩的鱼一开始就领先一步。往下移一个就能买下；它会换掉你的。"
+
+#: scripts/ui/explainers.gd
+msgid "Small extras: better fish, more money, rarer fish. Sinoi can carry one of each."
+msgstr "小小的额外好处：更好的鱼、更多钱、更稀有的鱼。每种西诺伊可以带一个。"
+
+#: scripts/ui/explainers.gd
+msgid "A bigger backpack holds more fish. Pick one and your backpack grows."
+msgstr "更大的背包能装更多鱼。选一个，你的背包就变大。"
+
+#: scripts/ui/explainers.gd
+msgid "Gifts and treasures you've found. Tap one to add it to the sale."
+msgstr "你找到的礼物和宝物。点一个，把它加进这次出售。"
+
+#: scripts/ui/explainers.gd
+msgid "Moves every fish this market buys onto the crate."
+msgstr "把这个市场收的每条鱼都放进箱子。"
+
+#: scripts/ui/explainers.gd
+msgid "Deal"
+msgstr "成交"
+
+#: scripts/ui/explainers.gd
+msgid "Sells and buys everything on the counter at once. Nothing happens until you press it."
+msgstr "一次卖出并买下柜台上的所有东西。不按就什么都不会发生。"
+
+#: scripts/ui/explainers.gd
+msgid "Drag a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."
+msgstr "把鱼或装备拖到这里来了解它。装备会和西诺伊带着的作比较。"
+
+#: scripts/ui/explainers.gd
+msgid "Quality"
+msgstr "品质"
+
+#: scripts/ui/explainers.gd
+msgid "Size"
+msgstr "大小"
+
+#: scripts/ui/explainers.gd
+msgid "Weight"
+msgstr "重量"
+
+#: scripts/ui/explainers.gd
+msgid "Your rod"
+msgstr "你的鱼竿"
+
+#: scripts/ui/explainers.gd
+msgid "lands it"
+msgstr "钓得上"
+
+#: scripts/ui/explainers.gd
+msgid "too heavy"
+msgstr "太重"
+
+#: scripts/ui/explainers.gd
+msgid "Here"
+msgstr "这里"
+
+#: scripts/ui/explainers.gd
+msgid "Today here"
+msgstr "今天这里"
+
+#: scripts/ui/explainers.gd
+msgid "Sinoi's old one, left on the counter. Take it back to keep it."
+msgstr "西诺伊的旧东西，留在柜台上。拿回来就能留着。"
+
+#: scripts/ui/explainers.gd
+msgid "Room"
+msgstr "空间"
+
+#: scripts/ui/explainers.gd
+msgid "Now"
+msgstr "现在"
+
+#: scripts/ui/explainers.gd
+msgid "With it"
+msgstr "加上它"
+
+#: scripts/ui/explainers.gd
+msgid "This"
+msgstr "这个"
+
+#: scripts/ui/explainers.gd
+msgid "Lands up to"
+msgstr "最多钓"
+
+#: scripts/ui/explainers.gd
+msgid "Fights easier"
+msgstr "搏斗更轻松"
+
+#: scripts/ui/explainers.gd
+msgid "Head start"
+msgstr "领先"
+
+#: scripts/ui/explainers.gd
+msgid "Better fish"
+msgstr "更好的鱼"
+
+#: scripts/ui/explainers.gd
+msgid "More money"
+msgstr "更多钱"
+
+#: scripts/ui/explainers.gd
+msgid "Rarer fish"
+msgstr "更稀有的鱼"
 
 #: scripts/ui/festival_notice.gd
 #, c-format

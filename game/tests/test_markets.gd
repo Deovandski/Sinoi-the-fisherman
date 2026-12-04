@@ -51,6 +51,7 @@ func _init() -> void:
 	_test_barter()
 	_test_counter()
 	_test_counter_drag()
+	_test_explainers()
 
 	if _failures == 0:
 		print("All market tests passed.")
@@ -251,4 +252,51 @@ func _test_counter_drag() -> void:
 	_check(tapped.size() == 1 and tapped[0] == on_top, "a tap on a trading grid is reported, not selected")
 	top.free()
 	low.free()
+
+
+## The ? box and holds on the counter (issue #247): a fish says its stats and
+## price; gear is compared with what Sinoi carries.
+func _test_explainers() -> void:
+	var save: Dictionary = SaveManagerScript.default_data()
+	save.location = "Sanbi"
+	save.pearls = 5000
+	var c := MarketCounter.new(save, "Sanbi")
+	var rod: Dictionary = (c.stalls.rods as Backpack).pieces.filter(func(p): return float(Gear.entry(str(p.item)).get("ease", 0.0)) > 0.0)[0]
+	var info := Explainers.piece(save, "Sanbi", rod)
+	_check(info.head.size() == 3 and info.has("price"), "a rod on the counter is compared with his, with its price")
+	var easier: Array = (info.rows as Array).filter(func(r): return r[0] == TranslationServer.translate("Fights easier"))
+	_check(easier.size() == 1 and easier[0][1] == "0%" and int(easier[0][3]) == 1, "the starter rod's 0%% against a better one, marked better")
+	var his := {}
+	for p in c.mine.pieces:
+		if Gear.kind_of(str(p.item)) == "rod":
+			his = p
+	_check(Explainers.piece(save, "Sanbi", his).head.size() == 2, "his own rod just shows its stats")
+	var tackle: Dictionary = (c.stalls.tackle as Backpack).pieces[0]
+	var t := Explainers.piece(save, "Sanbi", tackle)
+	_check(t.head.size() == 3 and (t.rows as Array).size() >= 2, "tackle shows what his tackle adds up to now and with it")
+	var bag := Backpack.new(Vector2i(8, 4))
+	var fish := bag.add_to_hand("sanbi", 0, {"fish": "sanbi", "value": 12, "quality": 2, "size_cm": 44.0, "caught_at": "e1"})
+	var f := Explainers.piece(save, "Sanbi", fish)
+	_check(f.has("price") and (f.rows as Array).size() >= 4 and str(f.title) != "", "a fish shows its quality, size, weight, whether his rod lands it, and its price")
+	_check(not Explainers.piece(save, "Flatland", bag.add_to_hand("hash_sanbi", 0, {"fish": "hash_sanbi", "value": 20})).has("price"), "a Hash fish where it isn't wanted has no price")
+
+	# A hold on a piece of the counter says it's held, and the release that follows does nothing.
+	var view := BackpackView.new()
+	view.trades = true
+	view.explains = true
+	view.show_hand = false
+	get_root().add_child(view)
+	view.size = Vector2(180, 70)
+	view.bag = c.stalls.rods
+	var held := []
+	var tapped := []
+	view.held.connect(func(p): held.append(p))
+	view.tapped.connect(func(p): tapped.append(p))
+	var at := view.piece_origin(rod) + Vector2(3, 3)
+	view._press(at)
+	view._press_ms -= 1000
+	view._process(0.0)
+	view._release(at)
+	_check(held.size() == 1 and held[0] == rod and tapped.is_empty(), "holding a piece explains it instead of moving it")
+	view.free()
 

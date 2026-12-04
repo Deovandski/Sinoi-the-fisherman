@@ -95,6 +95,7 @@ func _ready() -> void:
 	danger.refresh(_save)
 	_bag_button = UiParts.small_button("", _open_bag)
 	top.add_child(_bag_button)
+	Explain.attach(_bag_button, func() -> Dictionary: return Explainers.backpack())
 
 	_add_sense_badges()
 	_dialog = CatchDialog.new()

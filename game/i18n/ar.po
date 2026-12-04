@@ -299,6 +299,7 @@ msgstr "< الخريطة"
 
 #: scripts/barter_screen.gd
 #: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 msgid "Barter with a Cruro"
 msgstr "مقايضة مع كرورو"
 
@@ -458,6 +459,7 @@ msgstr "تمت إعادة ضبط الحفظ."
 
 #: scripts/embassy_screen.gd
 #: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 msgid "Forway embassy"
 msgstr "سفارة فورواي"
 
@@ -584,6 +586,7 @@ msgstr "انقطع"
 #: scripts/fight/modes/beat_notes.gd
 #: scripts/fish_test.gd
 #: scripts/touch_test.gd
+#: scripts/ui/explain_dialog.gd
 msgid "OK"
 msgstr "مقبول"
 
@@ -1396,6 +1399,11 @@ msgid "Your backpack"
 msgstr "حقيبة ظهرك"
 
 #: scripts/market_screen.gd
+msgid "Drag something here to learn about it"
+msgstr "اسحب شيئًا إلى هنا لتعرف عنه"
+
+#: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "All fish"
 msgstr "كل السمك"
 
@@ -1405,27 +1413,33 @@ msgid "Sell: %s"
 msgstr "بِع: %s"
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Fish"
 msgstr "السمك"
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Rods"
 msgstr "الصنانير"
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Reels"
 msgstr "البكرات"
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Tackle"
 msgstr "العُدّة"
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Backpacks"
 msgstr "الحقائب"
 
 #: scripts/market_screen.gd
 #: scripts/sinoi_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Trinkets"
 msgstr "تُحَف صغيرة"
 
@@ -1440,6 +1454,7 @@ msgid "Yours: %s"
 msgstr "لك: %s"
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "not wanted"
 msgstr "غير مرغوبة"
 
@@ -1454,6 +1469,7 @@ msgid "%s: %s against this market's usual price today."
 msgstr "%s: %s مقارنة بسعر هذا السوق المعتاد اليوم."
 
 #: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Yours"
 msgstr "لك"
 
@@ -1587,6 +1603,7 @@ msgid "Go fishing nearby"
 msgstr "اذهب للصيد قريبًا"
 
 #: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 msgid "Where"
 msgstr "أين"
 
@@ -1596,6 +1613,7 @@ msgid "%s only"
 msgstr "%s فقط"
 
 #: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 msgid "When"
 msgstr "متى"
 
@@ -1641,6 +1659,7 @@ msgstr[4] "متأخر %d يومًا."
 msgstr[5] "متأخر %d يوم."
 
 #: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 msgid "Market"
 msgstr "السوق"
 
@@ -1649,6 +1668,7 @@ msgid "Market: buys Hash fish, and pays extra"
 msgstr "السوق: يشتري أسماك الهاش، ويدفع زيادة"
 
 #: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 msgid "Inn"
 msgstr "النُّزُل"
 
@@ -1658,6 +1678,7 @@ msgstr "سفارة فورواي: مغلقة يوم فورداي"
 
 #: scripts/play_map.gd
 #: scripts/shark_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Loan shark"
 msgstr "مرابي القروض"
 
@@ -1714,6 +1735,7 @@ msgstr "تنقصك البيرل؟ سفارة فورواي تُقرض."
 
 #: scripts/play_map.gd
 #: scripts/sinoi_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Energy"
 msgstr "الطاقة"
 
@@ -2285,6 +2307,235 @@ msgstr "سهل"
 #: scripts/ui/difficulty_slider.gd
 msgid "Hard"
 msgstr "صعب"
+
+#: scripts/ui/explain_dialog.gd
+#, c-format
+msgid "Price: %s"
+msgstr "السعر: %s"
+
+#: scripts/ui/explainers.gd
+msgid "The loan sharks"
+msgstr "مرابو القروض"
+
+#: scripts/ui/explainers.gd
+msgid "The loan sharks took Itanema. Pay back everything you owe before the last day to get her back. The bar shows how many days are left."
+msgstr "مرابو القروض أخذوا إيتانيما. سدّد كل ما عليك قبل اليوم الأخير لتستعيدها. يبيّن الشريط كم يومًا بقي."
+
+#: scripts/ui/explainers.gd
+msgid "You borrowed from a loan shark. Pay it back at a loan shark in the same region before it's due. Once a loan is late, the bar fills: green, then amber, then red. The fuller it is, the likelier the sharks come for Itanema at night. Nari Gel hides Sinoi for a few nights, but it makes them angrier. Tap the card for today's numbers."
+msgstr "اقترضت من مرابي قروض. سدّد القرض لمرابٍ في المنطقة نفسها قبل موعده. حين يتأخر القرض يمتلئ الشريط: أخضر، ثم كهرماني، ثم أحمر. كلما امتلأ أكثر، زاد احتمال أن يأتوا ليلًا لأخذ إيتانيما. هلام ناري يخبّئ سينوي بضع ليالٍ، لكنه يزيدهم غضبًا. اضغط البطاقة لترى أرقام اليوم."
+
+#: scripts/ui/explainers.gd
+msgid "Backpack"
+msgstr "حقيبة الظهر"
+
+#: scripts/ui/explainers.gd
+msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Tap to open it and move things around."
+msgstr "كل ما يحمله سينوي: سمكه وعدّته. الرقم هو عدد السمك فيها. اضغط لتفتحها وترتّب ما فيها."
+
+#: scripts/ui/explainers.gd
+msgid "Sinoi's level"
+msgstr "مستوى سينوي"
+
+#: scripts/ui/explainers.gd
+msgid "Every fish Sinoi lands gives him experience. Each new level gives a skill point. When the icon is gold, a point is waiting: tap to spend it."
+msgstr "كل سمكة يصطادها سينوي تمنحه خبرة. كل مستوى جديد يمنح نقطة مهارة. حين تصير الأيقونة ذهبية تكون هناك نقطة تنتظر: اضغط لتصرفها."
+
+#: scripts/ui/explainers.gd
+msgid "Money"
+msgstr "المال"
+
+#: scripts/ui/explainers.gd
+msgid "Sinoi's money, counted in balls: pearls, then amethysts, aquamarines and sapphires. Tap it to see what each ball is worth."
+msgstr "مال سينوي يُعدّ بالكرات: بيرل، ثم أميثيست وأكوامارين وسافاير. اضغط لترى قيمة كل كرة."
+
+#: scripts/ui/explainers.gd
+msgid "Each fish that bites uses one bar, caught or not. When it runs out, the trip ends. Sleeping fills it up again."
+msgstr "كل سمكة تعضّ تستهلك شريطًا، اصطدتها أم لا. حين تنفد تنتهي الرحلة. النوم يملؤها من جديد."
+
+#: scripts/ui/explainers.gd
+msgid "The season changes which fish bite and what the weather is like. Tap to open the calendar."
+msgstr "الفصل يغيّر السمك الذي يعضّ والطقس. اضغط لتفتح التقويم."
+
+#: scripts/ui/explainers.gd
+msgid "Today"
+msgstr "اليوم"
+
+#: scripts/ui/explainers.gd
+msgid "The date in the Vraki calendar. A new day starts when Sinoi sleeps. Tap to open the calendar."
+msgstr "التاريخ في تقويم فراكي. يبدأ يوم جديد حين ينام سينوي. اضغط لتفتح التقويم."
+
+#: scripts/ui/explainers.gd
+msgid "Today's weather where Sinoi is. It changes which fish bite and how hard they fight. Tap to see more about it."
+msgstr "طقس اليوم حيث يكون سينوي. يغيّر السمك الذي يعضّ وشدّة مقاومته. اضغط لتعرف المزيد."
+
+#: scripts/ui/explainers.gd
+msgid "Sell fish and buy gear. Prices change every day, and every market pays its own. A ! means it buys Hash fish."
+msgstr "بِع السمك واشترِ العدّة. الأسعار تتغير كل يوم، ولكل سوق أسعاره. علامة ! تعني أنه يشتري أسماك الهاش."
+
+#: scripts/ui/explainers.gd
+msgid "Sleep here to end the day and fill your energy. Better rooms cost more and give more."
+msgstr "نم هنا لتنهي اليوم وتملأ طاقتك. الغرف الأفضل أغلى وتعطي أكثر."
+
+#: scripts/ui/explainers.gd
+msgid "Home"
+msgstr "البيت"
+
+#: scripts/ui/explainers.gd
+msgid "Sinoi's home in Sanbi. Sleep here for free to end the day and fill your energy."
+msgstr "بيت سينوي في سانبي. النوم هنا مجاني، وينهي اليوم ويملأ طاقتك."
+
+#: scripts/ui/explainers.gd
+msgid "Borrow money from Forway, with no deadline. While you owe it, Forway takes part of every sale. You can also pay it back here, and hand in Hash fish for bounties. Closed on Forrday."
+msgstr "اقترض من فورواي بلا موعد نهائي. ما دمت مدينًا لها، تأخذ فورواي جزءًا من كل بيع. يمكنك هنا أيضًا السداد وتسليم أسماك الهاش مقابل مكافآت. مغلق يوم فورداي."
+
+#: scripts/ui/explainers.gd
+msgid "Borrow money fast. Pay it back on time, or the sharks get dangerous."
+msgstr "اقترض بسرعة. سدّد في الموعد، وإلا صار المرابون خطرين."
+
+#: scripts/ui/explainers.gd
+msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
+msgstr "لا سوق هنا. كرورو يبادل السمك بسمك آخر أو بكنوز، بضعة عروض في اليوم."
+
+#: scripts/ui/explainers.gd
+msgid "The kind of water to fish in. Each one has its own fish."
+msgstr "نوع الماء الذي تصطاد فيه. لكل نوع سمكه."
+
+#: scripts/ui/explainers.gd
+msgid "Fish by day or by night. Night brings harder fish, like the Hash fish, and pays more."
+msgstr "اصطد نهارًا أو ليلًا. الليل يأتي بسمك أصعب، مثل أسماك الهاش، ويدفع أكثر."
+
+#: scripts/ui/explainers.gd
+msgid "Go fishing"
+msgstr "اذهب للصيد"
+
+#: scripts/ui/explainers.gd
+msgid "Pay the fee and fish here until your energy runs out."
+msgstr "ادفع الرسم واصطد هنا حتى تنفد طاقتك."
+
+#: scripts/ui/explainers.gd
+msgid "Travel"
+msgstr "سافر"
+
+#: scripts/ui/explainers.gd
+msgid "Go to this place. It costs money for every circle on the way."
+msgstr "اذهب إلى هذا المكان. كل دائرة في الطريق تكلّف مالًا."
+
+#: scripts/ui/explainers.gd
+msgid "Move fish up onto the buyer's crate to sell them. The chips show today's prices here. Fish left in your backpack are kept."
+msgstr "انقل السمك إلى أعلى، إلى صندوق المشتري، لتبيعه. تبيّن الشارات أسعار اليوم هنا. السمك الذي يبقى في حقيبتك تحتفظ به."
+
+#: scripts/ui/explainers.gd
+msgid "Move a rod down into your backpack to buy it. It replaces yours. Heavier rods land bigger fish; better balls make fights easier."
+msgstr "انقل صنارة إلى أسفل، إلى حقيبتك، لتشتريها. تحلّ محل صنارتك. الصنانير الأثقل تصطاد سمكًا أكبر، والكرات الأفضل تجعل القتال أسهل."
+
+#: scripts/ui/explainers.gd
+msgid "A reel gives every hooked fish a head start. Move one down to buy it; it replaces yours."
+msgstr "البكرة تمنح كل سمكة عالقة سبقًا. انقل واحدة إلى أسفل لتشتريها، وتحلّ محل بكرتك."
+
+#: scripts/ui/explainers.gd
+msgid "Small extras: better fish, more money, rarer fish. Sinoi can carry one of each."
+msgstr "إضافات صغيرة: سمك أفضل، مال أكثر، سمك أندر. يحمل سينوي واحدة من كل نوع."
+
+#: scripts/ui/explainers.gd
+msgid "A bigger backpack holds more fish. Pick one and your backpack grows."
+msgstr "حقيبة أكبر تتسع لسمك أكثر. اختر واحدة فتكبر حقيبتك."
+
+#: scripts/ui/explainers.gd
+msgid "Gifts and treasures you've found. Tap one to add it to the sale."
+msgstr "هدايا وكنوز وجدتها. اضغط واحدة لتضيفها إلى البيع."
+
+#: scripts/ui/explainers.gd
+msgid "Moves every fish this market buys onto the crate."
+msgstr "ينقل كل سمكة يشتريها هذا السوق إلى الصندوق."
+
+#: scripts/ui/explainers.gd
+msgid "Deal"
+msgstr "صفقة"
+
+#: scripts/ui/explainers.gd
+msgid "Sells and buys everything on the counter at once. Nothing happens until you press it."
+msgstr "يبيع ويشتري كل ما على المنضدة دفعة واحدة. لا يحدث شيء حتى تضغطه."
+
+#: scripts/ui/explainers.gd
+msgid "Drag a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."
+msgstr "اسحب سمكة أو قطعة عدّة إلى هنا لتعرف عنها. تُقارَن العدّة بما يحمله سينوي."
+
+#: scripts/ui/explainers.gd
+msgid "Quality"
+msgstr "الجودة"
+
+#: scripts/ui/explainers.gd
+msgid "Size"
+msgstr "الحجم"
+
+#: scripts/ui/explainers.gd
+msgid "Weight"
+msgstr "الوزن"
+
+#: scripts/ui/explainers.gd
+msgid "Your rod"
+msgstr "صنارتك"
+
+#: scripts/ui/explainers.gd
+msgid "lands it"
+msgstr "تصطادها"
+
+#: scripts/ui/explainers.gd
+msgid "too heavy"
+msgstr "ثقيلة جدًا"
+
+#: scripts/ui/explainers.gd
+msgid "Here"
+msgstr "هنا"
+
+#: scripts/ui/explainers.gd
+msgid "Today here"
+msgstr "اليوم هنا"
+
+#: scripts/ui/explainers.gd
+msgid "Sinoi's old one, left on the counter. Take it back to keep it."
+msgstr "القديمة لسينوي، تُركت على المنضدة. استعدها لتحتفظ بها."
+
+#: scripts/ui/explainers.gd
+msgid "Room"
+msgstr "المساحة"
+
+#: scripts/ui/explainers.gd
+msgid "Now"
+msgstr "الآن"
+
+#: scripts/ui/explainers.gd
+msgid "With it"
+msgstr "معها"
+
+#: scripts/ui/explainers.gd
+msgid "This"
+msgstr "هذه"
+
+#: scripts/ui/explainers.gd
+msgid "Lands up to"
+msgstr "تصطاد حتى"
+
+#: scripts/ui/explainers.gd
+msgid "Fights easier"
+msgstr "قتال أسهل"
+
+#: scripts/ui/explainers.gd
+msgid "Head start"
+msgstr "سبق"
+
+#: scripts/ui/explainers.gd
+msgid "Better fish"
+msgstr "سمك أفضل"
+
+#: scripts/ui/explainers.gd
+msgid "More money"
+msgstr "مال أكثر"
+
+#: scripts/ui/explainers.gd
+msgid "Rarer fish"
+msgstr "سمك أندر"
 
 #: scripts/ui/festival_notice.gd
 #, c-format

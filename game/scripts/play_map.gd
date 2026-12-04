@@ -70,6 +70,8 @@ func _ready() -> void:
 	_pack_button.icon = HudIcons.backpack()
 	_pack_button.icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	top.add_child(_pack_button)
+	# Hold anything to have it explained (issue #247).
+	Explain.attach(_pack_button, func() -> Dictionary: return Explainers.backpack())
 	var p := Skills.progress(SaveManager.data)
 	var waiting := int(p.points) > 0
 	var sinoi := UiParts.small_button(str(int(p.level)), func(): get_tree().change_scene_to_file("res://scenes/sinoi.tscn"))
@@ -77,6 +79,7 @@ func _ready() -> void:
 	sinoi.icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	sinoi.tooltip_text = tr("Level %d: a skill point to spend") % int(p.level) if waiting else tr("Level %d") % int(p.level)
 	top.add_child(sinoi)
+	Explain.attach(sinoi, func() -> Dictionary: return Explainers.level(SaveManager.data))
 	_refresh_pack_count()
 	_pack = PackOverlay.new()
 	add_child(_pack)
@@ -134,6 +137,9 @@ func _ready() -> void:
 	_bottom.add_child(_weather)
 	for b in [_season, _date, _weather]:
 		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	Explain.attach(_season, func() -> Dictionary: return Explainers.season(SaveManager.data))
+	Explain.attach(_date, func() -> Dictionary: return Explainers.date())
+	Explain.attach(_weather, func() -> Dictionary: return Explainers.weather(SaveManager.data))
 
 	_danger = DangerBar.new()
 	add_child(_danger)
@@ -368,6 +374,7 @@ func _build_here(place: Dictionary) -> void:
 		var where := SegmentSwitch.new(kinds, _kind)
 		where.changed.connect(func(i: int): _kind = i)
 		_box.add_child(where)
+		Explain.attach(where, func() -> Dictionary: return Explainers.where())
 	_box.add_child(_switch_label(tr("When")))
 	var when := SegmentSwitch.new([
 		{"text": tr("Day"), "icon": HudIcons.icon("day")},
@@ -375,8 +382,10 @@ func _build_here(place: Dictionary) -> void:
 	], 1 if _night else 0)
 	when.changed.connect(func(i: int): _night = i == 1)
 	_box.add_child(when)
+	Explain.attach(when, func() -> Dictionary: return Explainers.when())
 	var go := Money.button(tr("Go fishing: %s"), [Trip.fee()], func(): fishing_chosen.emit(_selected, fishing[_kind], _night), 9)
 	_box.add_child(go)
+	Explain.attach(go, func() -> Dictionary: return Explainers.go_fishing())
 
 
 ## Fish sense (issue #82): the fish Sinoi has a sense for that bite here,
@@ -475,6 +484,7 @@ func _place_button(icon_name: String, name: String, action: Callable) -> Button:
 	b.tooltip_text = name
 	b.set_meta("place", icon_name)
 	b.pressed.connect(action)
+	Explain.attach(b, func() -> Dictionary: return Explainers.place(icon_name))
 	return b
 
 
@@ -532,6 +542,7 @@ func _build_away(place: Dictionary) -> void:
 		go = Money.button(tr("Need %s (you have %s)"), [cost, pearls], func(): pass, 8)
 		go.disabled = true
 	_box.add_child(go)
+	Explain.attach(go, func() -> Dictionary: return Explainers.travel())
 
 
 func _travel() -> void:
@@ -616,7 +627,9 @@ func _refresh_status() -> void:
 	# The Vraki date (issue #144) is at the bottom (issue #186); here, the money.
 	if _date != null:
 		_date.text = VrakiDate.short(int(play.get("day", 1)))
-	_status.add_child(Money.text("%s", [int(SaveManager.data.get("pearls", 0))], 7, Color("d7e6ec")))
+	var purse := Money.text("%s", [int(SaveManager.data.get("pearls", 0))], 7, Color("d7e6ec"))
+	_status.add_child(purse)
+	Explain.attach(purse, func() -> Dictionary: return Explainers.money())
 	# Energy, from the pop-up's fishing line (issue #186).
 	var energy := HBoxContainer.new()
 	energy.add_theme_constant_override("separation", 1)
@@ -630,6 +643,7 @@ func _refresh_status() -> void:
 	energy.tooltip_text = tr("Energy")
 	energy.mouse_filter = Control.MOUSE_FILTER_PASS
 	_status.add_child(energy)
+	Explain.attach(energy, func() -> Dictionary: return Explainers.energy())
 	# Today's weather where Sinoi is (issue #145), at the bottom (issue #186).
 	if _weather != null:
 		var kind := Weather.at(int(play.get("day", 1)), str(SaveManager.data.get("location", "")))
