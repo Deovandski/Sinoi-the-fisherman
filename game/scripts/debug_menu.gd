@@ -44,7 +44,9 @@ func _ready() -> void:
 
 	column.add_child(_heading(tr("Test screens")))
 	column.add_child(_go(tr("Fish test"), "res://scenes/fish_test.tscn"))
-	column.add_child(_go(tr("Fight box: try the modes"), "res://scenes/touch_test.tscn"))
+	# Fish games and land games, each tried on its own screen (issue #257).
+	column.add_child(_go(tr("Fish games: try the modes"), "res://scenes/touch_test.tscn"))
+	column.add_child(_go(tr("Land games: try them"), "res://scenes/land_test.tscn"))
 	column.add_child(_go(tr("Backpack test"), "res://scenes/backpack_test.tscn"))
 	column.add_child(_go(tr("World map"), "res://scenes/world_map.tscn"))
 	column.add_child(_go(tr("Journal"), "res://scenes/journal.tscn"))

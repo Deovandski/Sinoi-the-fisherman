@@ -1,5 +1,6 @@
 extends Control
-## Fight-box test: try every fight-box mode at any difficulty.
+## Fish games test (Debug › Fish games): try every fight-box mode at any
+## difficulty. The land games have their own screen (land_test.gd, #257).
 ##
 ## - A drop-down at the top picks the mode (data/fight_modes.json).
 ## - Under it, a difficulty slider (0 easy .. 10 hard); each mode remembers

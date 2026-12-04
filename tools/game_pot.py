@@ -127,6 +127,9 @@ def collect() -> dict:
     for a in data("achievements.json").get("achievements", []):
         for key in ("name", "about"):
             add(po_escape(a[key]), None, f"#. data/achievements.json: {a['id']}.{key}")
+    for g in data("land_games.json").get("games", []):   # issue #257
+        add(po_escape(g["name"]), None, f"#. data/land_games.json: {g['id']}.name (a land game: Sinoi off the line)")
+        add(po_escape(g["hint"]), None, f"#. data/land_games.json: {g['id']}.hint (how to play it)")
     road = data("road_events.json")   # issue #253
     for e in road.get("events", []):
         for key in ("title", "text"):
