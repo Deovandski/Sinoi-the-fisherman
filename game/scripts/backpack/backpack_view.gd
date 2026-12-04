@@ -9,6 +9,10 @@ extends Control
 ##   where it's going; the cells under it light green where it fits, red where
 ##   it doesn't; let go to drop it. A bad drop puts it back where it was;
 ##   dropping it on the hand puts it back in the hand;
+## - drops guess what the player meant (issue #190): a piece let go a little
+##   off the grid or half over another fish snaps to the nearest spot it fits
+##   (the green cells show where), and a quick flick that ends somewhere
+##   wrong lands where it was last hovering green;
 ## - tap a piece to select it; then turn it (turn()) or throw it back
 ##   (throw_back());
 ## - while dragging, a tap with a second finger turns the piece.
@@ -28,6 +32,8 @@ signal refused(reason: String)
 const CELL := 16
 const LIFT := Vector2(0, -20)     # the dragged piece floats this far above the finger
 const TAP_SLOP := 4.0
+const SNAP := 1.25                # how far (in cells) a drop may snap to the nearest fit
+const HOVER_MS := 250             # a drop with no fit uses the last green spot from this recently
 const GRID_BG := Color("16324a")
 const GRID_LINE := Color("23415a")
 const PIECE := Color("3a4466")
@@ -51,6 +57,8 @@ var _drag: Dictionary = {}        # the piece being dragged
 var _drag_from := Vector2i(-1, -1)
 var _grab := Vector2.ZERO          # finger - the piece's drawn top-left, at the press
 var _finger := Vector2.ZERO
+var _hover := Vector2i(-1, -1)    # the last spot the dragged piece showed green
+var _hover_ms := 0
 
 
 func _ready() -> void:
@@ -157,6 +165,7 @@ func _input(event: InputEvent) -> void:
 		return
 	if event is InputEventScreenTouch and event.pressed and event.index > 0:
 		_drag.rot = posmod(int(_drag.rot) + 1, 4)
+		_hover = Vector2i(-1, -1)  # turned, the last green spot no longer holds
 		queue_redraw()
 		get_viewport().set_input_as_handled()
 
@@ -176,6 +185,12 @@ func _move(at: Vector2) -> void:
 		_drag_from = _drag.cell
 		bag.lift(_drag)
 		selected = {}
+		_hover = Vector2i(-1, -1)
+	if not _drag.is_empty():
+		var spot := landing(at)
+		if spot.x >= 0:
+			_hover = spot
+			_hover_ms = Time.get_ticks_msec()
 	queue_redraw()
 
 
@@ -183,11 +198,14 @@ func _release(at: Vector2) -> void:
 	_finger = at
 	if not _drag.is_empty():
 		var piece := _drag
+		var cell := landing(at)
+		var to_hand := over_hand(at)
 		_drag = {}
-		var cell := drop_cell(at)
-		if hand_rect().has_point(at):
+		if cell.x < 0 and not to_hand and _hover.x >= 0 and Time.get_ticks_msec() - _hover_ms <= HOVER_MS:
+			cell = _hover  # a quick flick: where it was last hovering green
+		if to_hand:
 			pass  # back in the hand
-		elif not bag.place(piece, cell):
+		elif cell.x < 0 or not bag.place(piece, cell):
 			if _drag_from.x >= 0 and not bag.place(piece, _drag_from):
 				bag.lift(piece)  # turned while dragging and no longer fits where it was
 			refused.emit(tr("It doesn't fit there"))
@@ -207,6 +225,46 @@ func drop_cell(at: Vector2) -> Vector2i:
 	var g := grid_rect()
 	var c := float(cell_px())
 	return Vector2i(roundi((origin.x - g.position.x) / c), roundi((origin.y - g.position.y) / c))
+
+
+## True if the dragged piece, with the finger at `at`, is over the hand
+## (judged by the piece, not the finger, which is LIFT below it).
+func over_hand(at: Vector2) -> bool:
+	if _drag.is_empty():
+		return hand_rect().has_point(at)
+	var b := Vector2(Backpack.box(bag.cells_of(_drag)) * cell_px())
+	return hand_rect().has_point(at + LIFT - _grab + b / 2.0)
+
+
+## Where the dragged piece lands if let go with the finger at `at`: the cell
+## under it if it fits there, otherwise the nearest cell it fits within SNAP
+## cells (pulled inside the grid when it hangs over an edge), or (-1, -1).
+## Only pieces mostly over the grid snap, so dragging well off it still
+## means "put it back".
+func landing(at: Vector2) -> Vector2i:
+	if _drag.is_empty() or over_hand(at):
+		return Vector2i(-1, -1)
+	var exact := drop_cell(at)
+	if bag.fits(_drag, exact):
+		return exact
+	var c := float(cell_px())
+	var box := Backpack.box(bag.cells_of(_drag))
+	var o := (at + LIFT - _grab - grid_rect().position) / c   # the piece's top-left, in cells
+	var centre := o + Vector2(box) / 2.0
+	if centre.x < -1.0 or centre.y < -1.0 or centre.x > bag.size.x + 1.0 or centre.y > bag.size.y + 1.0:
+		return Vector2i(-1, -1)
+	o = Vector2(clampf(o.x, 0.0, maxf(0.0, bag.size.x - box.x)), clampf(o.y, 0.0, maxf(0.0, bag.size.y - box.y)))
+	var best := Vector2i(-1, -1)
+	var best_d := SNAP
+	var mid := Vector2i(o.round())
+	for dy in range(-2, 3):
+		for dx in range(-2, 3):
+			var cand := mid + Vector2i(dx, dy)
+			var d := Vector2(cand).distance_to(o)
+			if d <= best_d and bag.fits(_drag, cand):
+				best = cand
+				best_d = d
+	return best
 
 
 # --- Drawing -------------------------------------------------------------------------
@@ -245,9 +303,10 @@ func _draw() -> void:
 			draw_string(font, h.position + Vector2(4, 10), tr("+%d more") % (waiting.size() - 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color(1, 1, 1, 0.6))
 	# The dragged piece: where it would land, then the piece itself above the finger.
 	if not _drag.is_empty():
-		var cell := drop_cell(_finger)
-		var ok := bag.fits(_drag, cell)
-		for off in bag.cells_of(_drag):
+		var spot := landing(_finger)
+		var ok := spot.x >= 0
+		var cell := spot if ok else drop_cell(_finger)
+		for off in bag.cells_of(_drag) if not over_hand(_finger) else []:
 			var at: Vector2i = cell + off
 			if at.x >= 0 and at.y >= 0 and at.x < bag.size.x and at.y < bag.size.y:
 				draw_rect(Rect2(g.position + Vector2(at) * c, Vector2(c, c)), GOOD if ok else BAD)

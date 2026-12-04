@@ -13,6 +13,7 @@ func _initialize() -> void:
 	_test_fitting()
 	_test_save()
 	await _test_view()
+	await _test_drop_guess()
 	if _failures == 0:
 		print("All backpack tests passed.")
 	quit(1 if _failures > 0 else 0)
@@ -144,15 +145,15 @@ func _test_view() -> void:
 	var refused := [""]
 	view.refused.connect(func(r: String) -> void: refused[0] = r)
 	var on_carp := view.grid_rect().position + Vector2(2, 3) * 16 + Vector2(8, 8) - BackpackView.LIFT
-	_drag(view, view.piece_origin(tuna) + Vector2(8, 8), on_carp)
-	_check(not view.bag.in_grid(tuna) and refused[0] != "", "a drop on another fish is refused and it stays in the hand")
+	_slow_drag(view, view.piece_origin(tuna) + Vector2(8, 8), on_carp)
+	_check(not view.bag.in_grid(tuna) and refused[0] != "", "a drop right on another fish, with no room near, is refused and it stays in the hand")
 	# Moving a packed fish, and a bad move puts it back where it was.
 	var carp_at := view.piece_origin(carp) + Vector2(8, 8)
 	# Picked up, it floats LIFT above the finger: the finger moves down that much.
 	_drag(view, carp_at, carp_at + Vector2(16 * 4, 0) - BackpackView.LIFT)
 	_check(carp.cell == Vector2i(6, 3), "a packed fish moves cell by cell (got %s)" % str(carp.cell))
-	_drag(view, view.piece_origin(carp) + Vector2(8, 8), view.piece_origin(carp) + Vector2(16 * 5 + 8, 8) - BackpackView.LIFT)
-	_check(carp.cell == Vector2i(6, 3), "dragged off the edge, it goes back where it was")
+	_slow_drag(view, view.piece_origin(carp) + Vector2(8, 8), view.piece_origin(carp) + Vector2(16 * 5 + 8, 8) - BackpackView.LIFT)
+	_check(carp.cell == Vector2i(6, 3), "dragged well off the edge (and held there), it goes back where it was")
 	# Tap to select; turn and throw back act on it.
 	var tap_at := view.piece_origin(carp) + Vector2(8, 8)
 	_mouse(view, tap_at, true)
@@ -172,6 +173,72 @@ func _test_view() -> void:
 	view._input(second)
 	_check(int(tuna.rot) == 2, "a second finger's tap turns the dragged fish")
 	_mouse(view, from + Vector2(0, -30), false)
+	view.queue_free()
+	await process_frame
+
+
+## A slow drag: the finger rests at `to` long enough that the last green spot
+## is forgotten.
+func _slow_drag(view: BackpackView, from: Vector2, to: Vector2) -> void:
+	_mouse(view, from, true)
+	for i in range(1, 9):
+		_motion(view, from.lerp(to, i / 8.0))
+	view._hover_ms -= 10000
+	_mouse(view, to, false)
+
+
+## Where to put the finger so a piece grabbed `grab` px from its top-left
+## floats with its top-left at `cell` (fractions allowed).
+func _finger_for(view: BackpackView, cell: Vector2, grab: Vector2) -> Vector2:
+	return view.grid_rect().position + cell * view.cell_px() + grab - BackpackView.LIFT
+
+
+## Quick drops near edges and corners land where the player meant (issue #190).
+func _test_drop_guess() -> void:
+	var view := BackpackView.new()
+	view.size = Vector2(180, 240)
+	root.add_child(view)
+	view.bag = Backpack.new(Vector2i(6, 4))
+	var grab := Vector2(8, 8)
+	# Let go a little past the top-left corner: it snaps into the corner.
+	var a := view.bag.add_to_hand("karkoi")
+	_slow_drag(view, view.piece_origin(a) + grab, _finger_for(view, Vector2(-0.45, -0.4), grab))
+	_check(a.cell == Vector2i(0, 0), "a drop just past the top-left corner snaps into it (got %s)" % str(a.cell))
+	# The bottom-right corner: the finger ends below the grid, over the hand,
+	# but the fish is over the corner, so that's where it goes.
+	var b := view.bag.add_to_hand("sanbi")
+	var box := Backpack.box(view.bag.cells_of(b))
+	var corner := Vector2(view.bag.size - box) + Vector2(0.3, 0.35)
+	var finger := _finger_for(view, corner, Vector2(grab.x, box.y * 16 - 4))
+	_check(view.hand_rect().has_point(finger) or finger.y > view.grid_rect().end.y, "(the finger is under the grid)")
+	_slow_drag(view, view.piece_origin(b) + Vector2(grab.x, box.y * 16 - 4), finger)
+	_check(b.cell == view.bag.size - box, "a drop on the bottom-right corner with the finger under the grid packs it there (got %s)" % str(b.cell))
+	# Half over another fish: it goes to the nearest free spot instead.
+	var c := view.bag.add_to_hand("karkoi")
+	_slow_drag(view, view.piece_origin(c) + grab, _finger_for(view, Vector2(1.3, 0.0), grab))
+	_check(view.bag.in_grid(c) and c.cell != Vector2i(1, 0) and Vector2(c.cell).distance_to(Vector2(1.3, 0.0)) <= BackpackView.SNAP, "a drop half on another fish snaps to the nearest free spot (got %s)" % str(c.cell))
+	# A quick flick: it showed green over a spot, then the finger flew off the
+	# grid as it let go. It lands where it was hovering.
+	var d := view.bag.add_to_hand("karkoi")
+	var from := view.piece_origin(d) + grab
+	var spot := Vector2(0, 2)
+	_mouse(view, from, true)
+	_motion(view, from.lerp(_finger_for(view, spot, grab), 0.5))
+	_motion(view, _finger_for(view, spot, grab))
+	_mouse(view, _finger_for(view, spot + Vector2(-4, -1), grab), false)
+	_check(d.cell == Vector2i(spot), "a quick flick lands where it was last hovering green (got %s)" % str(d.cell))
+	# Right on top of a fish with no room near: refused, back to the hand.
+	var refused := [""]
+	view.refused.connect(func(r: String) -> void: refused[0] = r)
+	_slow_drag(view, view.piece_origin(d) + grab, _finger_for(view, Vector2(0, 2), grab))
+	view.bag.lift(d)
+	var e := view.bag.add_to_hand("karkoi")
+	_slow_drag(view, view.piece_origin(e) + grab, _finger_for(view, Vector2(0, 0), grab))
+	_check(not view.bag.in_grid(e) and refused[0] != "", "a drop right on a fish with no room near is refused")
+	view.bag.remove(e)
+	# Dropped over the hand, it goes back to the hand.
+	_slow_drag(view, view.piece_origin(d) + grab, view.hand_rect().get_center() + grab - BackpackView.LIFT)
+	_check(not view.bag.in_grid(d), "a fish dropped over the hand goes back to the hand")
 	view.queue_free()
 	await process_frame
 
