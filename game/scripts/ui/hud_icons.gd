@@ -1,0 +1,252 @@
+class_name HudIcons
+extends RefCounted
+## The small icons on the map's top bar (issue #186): the backpack, and
+## Sinoi's level with its "a skill point is waiting" version. Drawn here at
+## 9 x 9 from rows of letters, like the season and weather icons, until the
+## illustrator's versions arrive.
+##
+##   button.icon = HudIcons.backpack()
+##   button.icon = HudIcons.level(points > 0)
+##
+## The level icon was a proposal with two alternatives (STYLES): "hook" (a
+## silver hook on a blue badge; gold with a spark when there are points),
+## "star" (silver, then gold and sparkling) and "chevrons" (rank stripes,
+## then gold with an arrow up). STYLE picks the one in use: Deo chose the
+## chevrons.
+
+const STYLE := "chevrons"   # Deo's pick, 2026-12-03: "Chevrons are perfect!"
+const STYLES := ["hook", "star", "chevrons"]
+
+const COLOURS := {
+	"K": Color("3f2832"),   # strap, dark
+	"B": Color("733e39"),   # pack outline
+	"b": Color("b86f50"),   # pack body
+	"T": Color("e4a672"),   # pack flap
+	"Y": Color("fee761"),   # gold
+	"O": Color("feae34"),   # deep gold
+	"N": Color("124e89"),   # badge blue
+	"n": Color("0099db"),   # badge edge
+	"W": Color("eef6fa"),   # white
+	"S": Color("c0cbdc"),   # silver
+	"D": Color("3a4466"),   # dark blue-grey
+	"G": Color("c0cbdc"),   # stone
+	"g": Color("8b9bb4"),   # stone, shade
+	"F": Color("0099db"),   # flag
+	"P": Color("5a6988"),   # pole, fin
+	"w": Color("2ce8f5"),   # water
+	"r": Color("e43b44"),   # awning red
+	"R": Color("be4a2f"),   # roof
+	"Z": Color("181425"),   # outline / door
+	"o": Color("f77622"),   # orange arch
+	"e": Color("63c74d"),   # green arch
+	"p": Color("f6757a"),   # iridescent pink
+}
+
+const ROWS := {
+	"backpack": [
+		"...KKK...",
+		"..K...K..",
+		".BBBBBBB.",
+		".BTTTTTB.",
+		".BBBYBBB.",
+		".BbbbbbB.",
+		".BbbbbbB.",
+		".BbbbbbB.",
+		".BBBBBBB.",
+	],
+	"hook": [
+		"..nnnnn..",
+		".nNNNSSn.",
+		"nNNNNSNNn",
+		"nNSNNSNNn",
+		"nNSSNSNNn",
+		"nNSNNSNNn",
+		"nNNSSNNNn",
+		".nNNNNNn.",
+		"..nnnnn..",
+	],
+	"hook_points": [
+		"..OOOOWYW",
+		".OYYYDDWY",
+		"OYYYYDYYW",
+		"OYDYYDYYO",
+		"OYDDYDYYO",
+		"OYDYYDYYO",
+		"OYYDDYYYO",
+		".OYYYYYO.",
+		"..OOOOO..",
+	],
+	"star": [
+		"....S....",
+		"....S....",
+		"...SSS...",
+		"SSSSSSSSS",
+		".SSSSSSS.",
+		"..SSSSS..",
+		"..SS.SS..",
+		".SS...SS.",
+		".S.....S.",
+	],
+	"star_points": [
+		"W...Y...W",
+		"....Y....",
+		"...YOY...",
+		"YYYYOYYYY",
+		".YYOOOYY.",
+		"..YYYYY..",
+		"..YY.YY..",
+		".YY...YY.",
+		"WY.....YW",
+	],
+	"chevrons": [
+		"....S....",
+		"...S.S...",
+		"..S...S..",
+		".S..S..S.",
+		"S..S.S..S",
+		"..S...S..",
+		".S..S..S.",
+		"S..S.S..S",
+		"..S...S..",
+	],
+	"chevrons_points": [
+		"....W....",
+		"...WWW...",
+		"..W.W.W..",
+		".Y..W..Y.",
+		"Y..YWY..Y",
+		"..Y.W.Y..",
+		".Y..Y..Y.",
+		"Y..Y.Y..Y",
+		"..Y...Y..",
+	],
+}
+
+## The places' buttons in the map's pop-up (issue #186): icons instead of
+## names, 13 x 13. "energy" sits by the money in the top bar (9 x 9).
+const PLACES := {
+	# The Forway embassy, after the series' art (Deo, 2026-12-03): a dark
+	# brick keep with battlements, iridescent oval windows and a dome, framed
+	# by tall orange, green and blue arches.
+	"embassy": [
+		".....pwp.....",
+		"..eee.D......",
+		"ooe.DDDDD.FFF",
+		"o.eDZDZDZD..F",
+		"o.eDDDDDDD..F",
+		"o.eDpDDwDDp.F",
+		"o.eDwDDpDDw.F",
+		"o.eDpDDwDDp.F",
+		"o.eDDDZZDDD.F",
+		"o.eDDDZZDDD.F",
+		"ggggggggggggg",
+		"g.g.g.g.g.g.g",
+		"ggggggggggggg",
+	],
+	"shark": [
+		"..........YY.",
+		".....P...YOOY",
+		"....PP...YOOY",
+		"...PPP....YY.",
+		"...PPPP......",
+		"..PPPPP......",
+		"..PPPPPP.....",
+		".PPPPPPPP....",
+		".PPPPPPPPP...",
+		"wwwwwwwwwwwww",
+		"NwNNNwNNNwNNN",
+		"NNNNNNNNNNNNN",
+		".............",
+	],
+	"market": [
+		"rWrWrWrWrWrWr",
+		"rWrWrWrWrWrWr",
+		".rWrWrWrWrWr.",
+		".B.........B.",
+		".B.........B.",
+		".B.SS..SS..B.",
+		".BSSSSSSSS.B.",
+		".BBBBBBBBBBB.",
+		".BbbbbbbbbbB.",
+		".BbbbbbbbbbB.",
+		".BbbbbbbbbbB.",
+		".BBBBBBBBBBB.",
+		".............",
+	],
+	"inn": [
+		"........YY...",
+		".......Y.....",
+		".......Y.....",
+		"........YY...",
+		".............",
+		"B............",
+		"B.WW.........",
+		"BWWWWNNNNNNN.",
+		"BNNNNNNNNNNNB",
+		"BBBBBBBBBBBBB",
+		"B...........B",
+		"B...........B",
+		".............",
+	],
+	"home": [
+		"......R......",
+		".....RRR.....",
+		"....RRRRR....",
+		"...RRRRRRR...",
+		"..RRRRRRRRR..",
+		".RRRRRRRRRRR.",
+		"..bbbbbbbbb..",
+		"..bYYbbbbbb..",
+		"..bYYbbZZbb..",
+		"..bbbbbZZbb..",
+		"..bbbbbZZbb..",
+		"..bbbbbZZbb..",
+		".............",
+	],
+	"energy": [
+		"....YY...",
+		"...YY....",
+		"..YY.....",
+		".YYYYY...",
+		"...YY....",
+		"..YY.....",
+		".YY......",
+		"YY.......",
+		".........",
+	],
+	# The notice on the market's button when it buys Hash fish.
+	"notice": [
+		".OOO.",
+		"OOZOO",
+		"OOZOO",
+		"OOOOO",
+		".OZO.",
+	],
+}
+
+static var _cache := {}
+
+
+static func backpack() -> Texture2D:
+	return icon("backpack")
+
+
+## Sinoi's level icon; the gold version when a skill point is waiting.
+static func level(has_points: bool, style := STYLE) -> Texture2D:
+	return icon(style + ("_points" if has_points else ""))
+
+
+static func icon(name: String) -> Texture2D:
+	if _cache.has(name):
+		return _cache[name]
+	var rows: Array = ROWS.get(name, PLACES.get(name, []))
+	var w: int = (rows[0] as String).length() if not rows.is_empty() else 9
+	var img := Image.create(w, maxi(rows.size(), 1), false, Image.FORMAT_RGBA8)
+	for y in rows.size():
+		var row: String = rows[y]
+		for x in row.length():
+			if COLOURS.has(row[x]):
+				img.set_pixel(x, y, COLOURS[row[x]])
+	var tex := ImageTexture.create_from_image(img)
+	_cache[name] = tex
+	return tex

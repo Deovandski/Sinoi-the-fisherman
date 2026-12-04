@@ -28,6 +28,7 @@ func _initialize() -> void:
 		_check(not t.is_empty(), "%s can still be reached" % id)
 		for leg in t.get("legs", []):
 			_check(not Travel.off_limits(str(leg.to)), "the way to %s doesn't pass through Hifuna" % id)
+	_test_top_bar()
 	if _failures == 0:
 		print("All world map tests passed.")
 	quit(1 if _failures > 0 else 0)
@@ -145,6 +146,25 @@ func _test_view() -> void:
 	map.center_on("Sanbi")
 	_check(map.screen_pos("Sanbi").distance_to(map.size / 2.0) < 2.0, "back at 1x, centred on Sinoi")
 	map.queue_free()
+
+
+## The map's top bar and bottom row (issue #186): icons, and the map kept
+## at the top of its view when it's shorter than the view.
+func _test_top_bar() -> void:
+	_check(HudIcons.backpack() != null and HudIcons.backpack().get_width() == 9, "the backpack icon is 9 x 9")
+	for style in HudIcons.STYLES:
+		var plain := HudIcons.level(false, style).get_image()
+		var points := HudIcons.level(true, style).get_image()
+		_check(plain.get_data() != points.get_data(), "the %s level icon looks different with a skill point waiting" % style)
+	var view := MapView.new()
+	view.size = Vector2(200, 4000)
+	view.align = 0.0
+	view.zoom = 1.0
+	_check(view.offset.y == 0.0, "with align 0, a map shorter than its view sits at the top")
+	view.align = 0.5
+	view.zoom = 1.0
+	_check(view.offset.y > 0.0, "with align 0.5 it sits in the middle")
+	view.free()
 
 
 func _check(ok: bool, what: String) -> void:

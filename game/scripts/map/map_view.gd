@@ -41,6 +41,10 @@ var zoom := 1.0:
 	set(value):
 		zoom = maxf(value, 0.05)
 		_clamp()
+## Where the map sits when it's shorter than the view: 0 at the top, 0.5 in
+## the middle (the Play map keeps it at the top, issue #186, and uses the
+## space under it).
+var align := 0.5
 
 var _press_at := Vector2.ZERO
 var _press_offset := Vector2.ZERO
@@ -75,6 +79,12 @@ func screen_pos(id: String) -> Vector2:
 	return offset + map_pos(id) * zoom
 
 
+## How far down the view the map's art reaches (the view's height when the
+## map fills it).
+func map_bottom() -> float:
+	return minf(offset.y + map_size().y * zoom, size.y)
+
+
 ## The zoom that shows the whole map's width.
 func fit_zoom() -> float:
 	return size.x / map_size().x if map_size().x > 0.0 else 1.0
@@ -95,7 +105,7 @@ func place_at(at: Vector2) -> String:
 func _clamp() -> void:
 	var m := map_size() * zoom
 	offset.x = (size.x - m.x) / 2.0 if m.x <= size.x else clampf(offset.x, size.x - m.x, 0.0)
-	offset.y = (size.y - m.y) / 2.0 if m.y <= size.y else clampf(offset.y, size.y - m.y, 0.0)
+	offset.y = (size.y - m.y) * align if m.y <= size.y else clampf(offset.y, size.y - m.y, 0.0)
 	offset = offset.round()
 	queue_redraw()
 
