@@ -214,6 +214,18 @@ const PLACES := {
 		"YY.......",
 		".........",
 	],
+	# Share (issue #198): three dots joined, the usual share mark.
+	"share": [
+		".......WW",
+		"......WWW",
+		".....W...",
+		"WW..W....",
+		"WWWW.....",
+		"WW..W....",
+		".....W...",
+		"......WWW",
+		".......WW",
+	],
 	# The notice on the market's button when it buys Hash fish.
 	"notice": [
 		".OOO.",
