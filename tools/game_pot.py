@@ -16,7 +16,7 @@ What it collects
   after: tr("Caught %d") % n).
 - From game/data/*.json, the fields the game shows through tr(): fish names,
   regions, descriptions and lore; quality names; fight mode names and hints;
-  spot and boat names; place names and waters; inn names, blurbs and buffs; backpack names and blurbs; the tagline; ball names (as "%d sapphire" / "%d sapphires", see balls.gd); the support text.
+  spot and boat names; place names and waters; inn names, blurbs and buffs; backpack names and blurbs; the tagline; Sinoi's mumbles (with what each means); ball names (as "%d sapphire" / "%d sapphires", see balls.gd); the support text.
 The file has no creation date, so it only changes when the strings do.
 """
 import json
@@ -112,6 +112,10 @@ def collect() -> dict:
         for key in ("name", "about"):
             if b.get(key):
                 add(po_escape(b[key]), None, f"#. data/backpack.json: bags.{b['id']}.{key}")
+    lines = data("sinoi_lines.json").get("lines", {})
+    for moment, said in lines.items():
+        for line in said:
+            add(po_escape(line["say"]), None, f"#. data/sinoi_lines.json: Sinoi mumbles ({moment}). It means: {line.get('means', '')} Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).")
     for a in data("achievements.json").get("achievements", []):
         for key in ("name", "about"):
             add(po_escape(a[key]), None, f"#. data/achievements.json: {a['id']}.{key}")

@@ -14,6 +14,7 @@ func _initialize() -> void:
 	_test_spots()
 	await _test_reactions()
 	await _test_catch_dialog()
+	await _test_mumbles()
 	if _failures == 0:
 		print("All fishing scene tests passed.")
 	quit(1 if _failures > 0 else 0)
@@ -175,6 +176,56 @@ func _test_catch_dialog() -> void:
 	holder.queue_free()
 	made[0].queue_free()
 	stage.queue_free()
+
+
+## Sinoi mumbles (issue #210).
+func _test_mumbles() -> void:
+	var made := _make()
+	var scene: FishingScene = made[0]
+	var stage: FightStage = made[1]
+	await process_frame
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/sinoi_lines.json"))
+	for moment in ["cast", "wait", "hook", "strain", "catch", "big", "lost"]:
+		_check(not (data.lines.get(moment, []) as Array).is_empty(), "he has lines for %s" % moment)
+		for line in data.lines[moment]:
+			_check(str(line.say).contains("’") or str(line.say).begins_with("*"), "'%s' is mumbled (apostrophes)" % line.say)
+			_check(str(line.get("means", "")) != "", "'%s' says what it means, for translators" % line.say)
+		scene._quiet = 0.0
+		var said := scene.say(moment, true)
+		var known := false
+		for line in data.lines[moment]:
+			known = known or said == str(line.say)
+		_check(known, "%s: he says one of its lines (got '%s')" % [moment, said])
+	# Not too often: a line, then quiet for the cooldown.
+	scene._quiet = 0.0
+	scene._say = ""
+	scene.say("hook", true)
+	_check(scene.say("hook") == "", "no second line during the cooldown")
+	# The bubble goes away after a while, and catches and losses always speak.
+	for i in 80:
+		scene._process(0.05)
+	_check(scene.saying() == "", "the bubble goes away")
+	scene.caught(null, true)
+	var big_lines := (data.lines.big as Array).map(func(l): return str(l.say))
+	_check(big_lines.has(scene.saying()), "a Great or Prime catch gets a 'big' line")
+	scene.escaped()
+	var lost_lines := (data.lines.lost as Array).map(func(l): return str(l.say))
+	_check(lost_lines.has(scene.saying()), "losing one gets a 'lost' line")
+	# Watching the bobber, he mumbles now and then.
+	stage.play(FightCatalog.create("slide_guide", stage.pad_side(), {"seed": 1}), {"title": "Slide Guide", "body": "", "footer": ""})
+	scene._say = ""
+	scene._quiet = 0.0
+	scene._one_shot = false
+	var heard := false
+	for i in 400:
+		scene._process(0.05)
+		if scene.current_tag() == "wait" and (data.lines.wait as Array).map(func(l): return str(l.say)).has(scene.saying()):
+			heard = true
+			break
+	_check(heard, "waiting, he mumbles now and then")
+	scene.queue_free()
+	stage.queue_free()
+	await process_frame
 
 
 func _check(ok: bool, what: String) -> void:
