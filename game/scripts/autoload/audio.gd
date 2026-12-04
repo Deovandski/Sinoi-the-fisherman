@@ -6,7 +6,10 @@ extends Node
 ##
 ## Sounds are found by name: game/assets/sfx/<name>.ogg (final) or
 ## game/assets/placeholder/sfx/<name>.ogg (tools/sound_gen.py); music the
-## same way under music/. Music and sound effects each have a volume, 0 to
+## same way under music/. Deo's tracks (made with Suno, issue #182) keep
+## their titles after a dash: music/map-blue-scales-slow.ogg is one of the
+## "map" tracks. When a name has several, they play one after another, each
+## fading into the next; a single track loops. Music and sound effects each have a volume, 0 to
 ## 1 (the save's settings.music_volume and settings.sounds_volume; the gear
 ## on the home screen has the sliders, issue #91), on their own buses.
 
@@ -19,6 +22,8 @@ var _voices: Array[AudioStreamPlayer] = []
 var _next := 0
 var _cache := {}
 var _fade: Tween
+var _playlist: Array[String] = []
+var _at := 0
 
 
 func _ready() -> void:
@@ -27,6 +32,7 @@ func _ready() -> void:
 	_music.volume_db = -8.0
 	_music.bus = Sound.bus(Sound.MUSIC_BUS)
 	add_child(_music)
+	_music.finished.connect(_next_track)
 	for i in VOICES:
 		var p := AudioStreamPlayer.new()
 		p.volume_db = -4.0
@@ -69,7 +75,7 @@ func stream(kind: String, name: String) -> AudioStream:
 		var path := path_of(kind, name)
 		var s: AudioStream = load(path) if path != "" else null
 		if kind == "music" and s is AudioStreamOggVorbis:
-			(s as AudioStreamOggVorbis).loop = true
+			(s as AudioStreamOggVorbis).loop = true   # music() turns it off in a playlist
 		_cache[key] = s
 	return _cache[key]
 
@@ -86,7 +92,21 @@ func play(name: String) -> void:
 	p.play()
 
 
-## Plays a music track (looping); the same track keeps playing.
+## The tracks for a name: the file named exactly so, or else every
+## "<name>-<title>" file, in order (issue #182).
+func tracks_for(name: String) -> Array[String]:
+	var out: Array[String] = []
+	if path_of("music", name) != "":
+		out.append(name)
+		return out
+	for n in Sound.names("music"):
+		if n.begins_with(name + "-"):
+			out.append(n)
+	return out
+
+
+## Plays a name's music: its one track on a loop, or its tracks one after
+## another. The same name keeps playing.
 func music(name: String) -> void:
 	if name == _track and (_music.playing or not music_on()):
 		return
@@ -94,7 +114,12 @@ func music(name: String) -> void:
 	if not music_on():
 		_music.stop()
 		return
-	var s := stream("music", name)
+	_playlist = tracks_for(name)
+	if _playlist.is_empty():
+		return
+	# Start on a different track each time a playlist comes back round.
+	_at = randi() % _playlist.size()
+	var s := _stream_at(_at)
 	if s == null:
 		return
 	_stop_fade()
@@ -103,6 +128,24 @@ func music(name: String) -> void:
 		_fade.tween_property(_music, "volume_db", -40.0, FADE)
 		_fade.tween_callback(func(): _start(s))
 	else:
+		_start(s)
+
+
+## The playlist's track at `i`: looping when it's the only one.
+func _stream_at(i: int) -> AudioStream:
+	var s := stream("music", _playlist[i])
+	if s is AudioStreamOggVorbis:
+		(s as AudioStreamOggVorbis).loop = _playlist.size() == 1
+	return s
+
+
+## One track of several ended: on to the next.
+func _next_track() -> void:
+	if _playlist.size() < 2 or _track == "" or not music_on():
+		return
+	_at = (_at + 1) % _playlist.size()
+	var s := _stream_at(_at)
+	if s != null:
 		_start(s)
 
 
@@ -128,8 +171,14 @@ func _stop_fade() -> void:
 		_fade = null
 
 
+## The name playing (as asked for: "map", not one of its tracks).
 func current_track() -> String:
 	return _track
+
+
+## The file playing now (for Debug › Sounds), or "".
+func now_playing() -> String:
+	return _playlist[_at] if _track != "" and _at < _playlist.size() else ""
 
 
 ## After a volume changes (saved in settings by the caller).

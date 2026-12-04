@@ -15,10 +15,11 @@ func _init() -> void:
 	for name in SFX:
 		_check(Sound.names("sfx").has(name) and audio.stream("sfx", name) != null, "sound effect %s exists and loads" % name)
 	for name in MUSIC:
-		var s: AudioStream = audio.stream("music", name)
-		_check(Sound.names("music").has(name) and s != null, "track %s exists and loads" % name)
-		_check(s is AudioStreamOggVorbis and (s as AudioStreamOggVorbis).loop, "track %s loops" % name)
-		_check(s.get_length() > 10.0, "track %s is a real loop (%.1f s)" % [name, s.get_length()])
+		var tracks: Array[String] = audio.tracks_for(name)
+		_check(Sound.has_track(name) and not tracks.is_empty(), "music for %s exists" % name)
+		for t in tracks:
+			var s: AudioStream = audio.stream("music", t)
+			_check(s is AudioStreamOggVorbis and s.get_length() > 10.0, "track %s loads and is a real track" % t)
 	_check(audio.path_of("sfx", "no_such_sound") == "" and audio.stream("sfx", "no_such_sound") == null, "a missing sound is skipped, not an error")
 	# Without the autoload (as here), the helpers do nothing rather than fail.
 	Sound.play("coin")
@@ -45,6 +46,16 @@ func _init() -> void:
 	audio.stop_music()
 	await create_timer(AudioScript.FADE + 0.4).timeout
 	_check(not audio._music.playing and audio.current_track() == "", "stopping the music mid cross-fade keeps it stopped")
+	# Deo's soundtrack (issue #182): the map's track is his, not the placeholder,
+	# and city or season tracks are picked when they exist, else the base track.
+	var map_tracks: Array[String] = audio.tracks_for("map")
+	_check(map_tracks.size() >= 2 and map_tracks.all(func(t): return audio.path_of("music", t).begins_with("res://assets/music/")), "the map plays Deo's tracks (assets/music), not a placeholder")
+	var title_tracks: Array[String] = audio.tracks_for("title")
+	_check(title_tracks.size() == 1 and title_tracks[0] == "title", "a name with one file is just that file")
+	_check(Sound.has_track("map") and not Sound.has_track("map_nowhere"), "has_track finds real tracks only")
+	_check(Sound.track_for("map", "", "no_such_season") == "map", "no season track: the base track")
+	_check(Sound.track_for("market", "no_such_city", "winter") == "market", "no city track: the base track")
+	_check(Sound.track_for("map", "", "") == "map", "no place or season: the base track")
 	audio.free()
 	if _failures == 0:
 		print("All sound tests passed.")

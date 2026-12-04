@@ -292,7 +292,7 @@ def compose(spec):
 
 TRACKS = {
     "title": {"seed": 1, "bpm": 96, "root": 60, "mode": "major", "chords": [0, 4, 5, 3, 0, 4, 3, 4], "arp_div": 2, "melody": 0.2, "lead": "sine"},
-    "map": {"seed": 2, "bpm": 112, "root": 62, "mode": "major", "chords": [0, 3, 4, 0, 5, 3, 4, 4], "arp_div": 2, "melody": 0.22},
+    # "map" is Deo's own track now (made with Suno, issue #182): game/assets/music/map.ogg.
     "fishing_day": {"seed": 3, "bpm": 88, "root": 65, "mode": "major", "chords": [0, 5, 3, 4, 0, 5, 1, 4], "arp_div": 2, "melody": 0.18, "lead": "sine", "drums": False, "rest": 0.3},
     "fishing_night": {"seed": 4, "bpm": 76, "root": 57, "mode": "minor", "chords": [0, 5, 3, 4, 0, 5, 6, 4], "arp_div": 1, "melody": 0.16, "lead": "sine", "drums": False, "rest": 0.4},
     "market": {"seed": 5, "bpm": 126, "root": 67, "mode": "major", "chords": [0, 3, 4, 0, 0, 3, 4, 0], "arp_div": 2, "melody": 0.22, "duty": 0.125},

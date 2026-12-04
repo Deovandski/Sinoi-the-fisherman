@@ -4,6 +4,7 @@ extends RefCounted
 ##
 ##   Sound.play("coin")            # a sound effect, once
 ##   Sound.music("fishing_night")  # a looping track (fades from the last)
+##   Sound.music_for("map", "", "winter")  # map_winter if there is one, else map
 ##
 ## It reaches the "Audio" autoload (scripts/autoload/audio.gd) by path, so
 ## scripts that use it still load in the headless tests, where it's absent
@@ -55,6 +56,39 @@ static func music(name: String) -> void:
 	var a := _audio()
 	if a != null:
 		a.music(name)
+
+
+## Plays the best music for a place and season (issue #182: Deo's Suno
+## soundtrack comes with tracks for the cities and seasons). Looks for, in
+## order: <base>_<place>_<season>, <base>_<place>, <base>_<season>, <base>.
+## So "map" in winter plays map_winter tracks if there are any (a file
+## map_winter.ogg, or titled ones like map_winter-snowy-docks.ogg), and the
+## market in Sanbi plays market_sanbi ones; anything missing falls back.
+static func music_for(base: String, place := "", season := "") -> void:
+	music(track_for(base, place, season))
+
+
+static func track_for(base: String, place := "", season := "") -> String:
+	var tries: Array[String] = []
+	if place != "" and season != "":
+		tries.append("%s_%s_%s" % [base, place, season])
+	if place != "":
+		tries.append("%s_%s" % [base, place])
+	if season != "":
+		tries.append("%s_%s" % [base, season])
+	for name in tries:
+		if has_track(name):
+			return name
+	return base
+
+
+## Whether there's music for this name: a file named so, or Deo's titled
+## tracks for it ("map-blue-scales-slow" is a "map" track).
+static func has_track(name: String) -> bool:
+	for n in names("music"):
+		if n == name or n.begins_with(name + "-"):
+			return true
+	return false
 
 
 static func stop_music() -> void:

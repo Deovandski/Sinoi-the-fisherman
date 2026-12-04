@@ -19,6 +19,12 @@
 				"The placeholder art, sounds and music, made in code until the final versions arrive.",
 				"The website's translations, marked as AI-translated."
 			]
+		},
+		{
+			"title": "Made with AI by Deovandski",
+			"items": [
+				"The music: his own tracks, made with Suno, an AI music generator."
+			]
 		}
 	],
 	"full": [
@@ -79,6 +85,14 @@
 			"s": "The website's translations, marked as AI-translated."
 		},
 		{
+			"t": "h3",
+			"s": "Made with AI by Deovandski"
+		},
+		{
+			"t": "li",
+			"s": "The music: his own tracks, made with Suno, an AI music generator."
+		},
+		{
 			"t": "h2",
 			"s": "In more detail"
 		},
@@ -97,6 +111,10 @@
 		{
 			"t": "li",
 			"s": "Placeholder art and sound are made by the AI; final art is human. During pre-production, Claude draws the placeholder sprites, backgrounds and the intro webcomic in code (tools/mock_art.py, tools/world_map.py) and makes the placeholder sounds and music in code too (tools/sound_gen.py). The money icons are the series' own ball art, scaled down by code (tools/ball_icons.py). The project's illustrator draws the final art over those templates. In the game, Debug › Assets and Debug › Sounds show a light for every piece: AI (a placeholder), Illustrator WIP or Done!"
+		},
+		{
+			"t": "li",
+			"s": "The soundtrack is AI-generated, by Deovandski. He makes the game's music with Suno, an AI music generator, and brings each track in as it's ready, starting with the map's. Until a track arrives, its placeholder is made in code like the sound effects."
 		},
 		{
 			"t": "li",
@@ -125,6 +143,10 @@
 		{
 			"t": "quote",
 			"s": "AI contribution: market and technical research; drafting the white paper and the illustrator brief; writing the Godot project, tests, website and workflows; placeholder art, sounds and music; the website's translations."
+		},
+		{
+			"t": "quote",
+			"s": "AI system (music): Suno, an AI music generator, used by Deovandski to make the soundtrack (from December 2026)."
 		},
 		{
 			"t": "quote",
