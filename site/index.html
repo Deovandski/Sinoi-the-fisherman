@@ -190,11 +190,10 @@
       <!-- one-source:hero (tools/sync_site.py; edit "description" in game/data/credits.json) -->
       <p class="lead">An active, touch-first pixel-art fishing game set in the world of the #HusbandOutWorld series. Fight every fish with taps, slides, spins and two-finger moves. Free, no ads, no in-app purchases, and open source.</p>
       <!-- /one-source:hero -->
-      <div class="actions">
-        <a class="btn" href="play/">Play the prototype</a>
-        <a class="btn ghost" href="https://github.com/Deovandski/Sinoi-the-fisherman">Source on GitHub</a>
-      </div>
-      <!-- Install, front and center (issue #230): the same block as in #install and Settings › App. -->
+      <!-- Install first (issue #239): the app is the closest to the Android and iPhone apps to come,
+           so the hero's main action is installing it; playing in the browser is the section below.
+           The same Install block as in #install and Settings › App. -->
+      <p class="hero-pitch">Get the app: it opens full screen, works offline, and is the closest you can get today to the Android and iPhone apps to come.</p>
       <div class="hero-install">
         <!-- one-source:install-app (tools/sync_site.py; edit tools/site_parts/install-app.html) -->
         <div class="install-app" data-install-app>
@@ -213,10 +212,7 @@
         </div>
         <!-- /one-source:install-app -->
       </div>
-      <div class="touch-note" role="note">
-        <span aria-hidden="true">👆</span>
-        <div><strong>Made for touch screens.</strong> The game is designed first for phones and tablets, and later sections need up to two fingers at once. A mouse works for trying the prototype, but it can't do multi-finger moves.</div>
-      </div>
+      <p class="hero-alt"><a href="#browser">Or play the prototype in your browser</a> · <a href="https://github.com/Deovandski/Sinoi-the-fisherman">Source on GitHub</a></p>
       <span class="bobber" aria-hidden="true"></span>
     </div>
 
@@ -231,6 +227,19 @@
         <span class="site-music__off" hidden>Music off</span>
       </button>
     </div>
+
+    <!-- Playing in the browser (issue #239): second to the app, right under the hero. -->
+    <section id="browser" class="browser-play">
+      <h2>Or play in your browser</h2>
+      <p class="lede">No install: the prototype runs right here, and it's the quickest look. The app is closer to the real thing, and it keeps working offline.</p>
+      <div class="actions">
+        <a class="btn" href="play/">Play the prototype</a>
+      </div>
+      <div class="touch-note" role="note">
+        <span aria-hidden="true">👆</span>
+        <div><strong>Made for touch screens.</strong> The game is designed first for phones and tablets, and later sections need up to two fingers at once. A mouse works for trying the prototype, but it can't do multi-finger moves.</div>
+      </div>
+    </section>
 
     <section id="about">
       <h2>What it is</h2>
