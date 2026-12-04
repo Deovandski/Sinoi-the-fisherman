@@ -279,7 +279,7 @@ msgstr ""
 
 #: scripts/calendar_screen.gd:42
 #: scripts/embassy_screen.gd:36
-#: scripts/inn_screen.gd:52
+#: scripts/inn_screen.gd:54
 #: scripts/market_screen.gd:41
 #: scripts/roundie_screen.gd:42
 #: scripts/shark_screen.gd:43
@@ -930,49 +930,49 @@ msgstr[1] ""
 msgid "Start again from zero"
 msgstr ""
 
-#: scripts/inn_screen.gd:54
+#: scripts/inn_screen.gd:56
 #: scripts/market_screen.gd:94
 #: scripts/play_map.gd:399
 #: scripts/trip_screen.gd:304
 msgid "Sleep"
 msgstr ""
 
-#: scripts/inn_screen.gd:81
+#: scripts/inn_screen.gd:83
 #, c-format
 msgid "A bed for the night in %s. Energy now: %d of %d."
 msgstr ""
 
-#: scripts/inn_screen.gd:84
+#: scripts/inn_screen.gd:86
 #, c-format
 msgid "%s lasts until he sleeps again."
 msgstr ""
 
-#: scripts/inn_screen.gd:88
+#: scripts/inn_screen.gd:90
 #: scripts/play_map.gd:259
 msgid "Sleep at home (free)"
 msgstr ""
 
-#: scripts/inn_screen.gd:95
+#: scripts/inn_screen.gd:97
 #, c-format
 msgid "Back home in %s, Sinoi sleeps for free and wakes with full energy."
 msgstr ""
 
-#: scripts/inn_screen.gd:117
+#: scripts/inn_screen.gd:119
 #, c-format
 msgid "Wake with %d energy."
 msgstr ""
 
-#: scripts/inn_screen.gd:122
+#: scripts/inn_screen.gd:124
 #, c-format
 msgid "Stay: %s"
 msgstr ""
 
-#: scripts/inn_screen.gd:133
-#: scripts/inn_screen.gd:136
+#: scripts/inn_screen.gd:135
+#: scripts/inn_screen.gd:138
 msgid "Sleep outside"
 msgstr ""
 
-#: scripts/inn_screen.gd:134
+#: scripts/inn_screen.gd:136
 #, c-format
 msgid "Free, cold and hungry. Wake with %d energy."
 msgstr ""

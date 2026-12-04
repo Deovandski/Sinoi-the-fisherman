@@ -3,7 +3,7 @@ extends RefCounted
 ## Music and sound effects from anywhere (issue #74):
 ##
 ##   Sound.play("coin")            # a sound effect, once
-##   Sound.music("fishing_night")  # a looping track (fades from the last)
+##   Sound.music("night")          # a name's music, looping (fades from the last)
 ##   Sound.music_for("map", "", "winter")  # map_winter if there is one, else map
 ##
 ## It reaches the "Audio" autoload (scripts/autoload/audio.gd) by path, so
