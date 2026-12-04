@@ -232,7 +232,7 @@ func _on_caught() -> void:
 	Sound.play("splash")
 	_stage.held = true
 	_scene.locked = true
-	_scene.caught(FishCatalog.art(_catch.fish, 16))
+	_scene.caught(FishCatalog.art(_catch.fish, 16), int(_catch.quality) >= 2)
 	var lines: Array = ["%s, %.1f cm" % [tr(reward.quality_name), reward.size_cm]]
 	if levels > 0:
 		lines.append(tr("+%d XP. Level up! Level %d") % [xp, int(Skills.progress(_save).level)])

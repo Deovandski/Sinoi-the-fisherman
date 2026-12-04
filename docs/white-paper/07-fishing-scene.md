@@ -165,3 +165,13 @@ Everything is in `game/assets/placeholder/`, drawn at 1x by `python3 tools/mock_
 ## Open questions
 
 - Which spots, and in what order after Sanbi?
+
+## Sinoi mumbles (built, [#210](https://github.com/Deovandski/Sinoi-the-fisherman/issues/210))
+
+Deovandski (2026-12-03): "Read up on Vol 2 where Sinoi appears. You will see he has a very specific way to speak. Very mumbled. Have him say stuff while fishing." In *A Husband Out of This World*, Vol. 2, Sinoi chews a stick with his eyes barely open, coughs and spits, and talks in clipped words run together with apostrophes ("Get'in", "I'wil'rop'y'off'fath'awa'—jus'lax'", "Wa'?"), shouting in capitals when he's cross ("FIN'", "I'NOT'PAYIN'A'SIN'BAL!").
+
+- Now and then a line shows in a small bubble over his head for 2.6 s: casting ("Ou’ya’go’"), watching the bobber ("Fis’ar’slee’pin’too’", every 7 to 13 s), hooking ("GOT’CHA’!"), a hard pull ("STA’PUT’!"), a catch ("Tha’ll’sell’"), a Great or Prime catch ("WHOA’—bi’un’!"), a lost fish ("FIN’. G’on’ then’").
+- Catches and losses always get a line; the others about half the time, at most one every 6 s, so it stays a nudge, not chatter.
+- The 27 lines are Claude's, made up in his voice (some nod to the book: "Wor’mor’n’a’sin’bal’"). Each has a `means` in plain English for translators; the rule for translating him is in CLAUDE.md (Translations), ported from the series' glossaries.
+- Data: `game/data/sinoi_lines.json`; drawing and timing: `FishingScene.say()`.
+

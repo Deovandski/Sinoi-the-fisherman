@@ -15,6 +15,9 @@ extends Control
 ##   (Reel Spin);
 ## - caught: catch (holds the fish up) until the dialog closes, then cast;
 ## - got away: fail, then cast.
+## Now and then he mumbles a line in a speech bubble (issue #210,
+## data/sinoi_lines.json): casting, waiting, hooking, straining, catching
+## (big catches get their own), losing one.
 ##
 ## In the test screens, tapping the view switches to the next spot.
 
@@ -69,6 +72,13 @@ var _was_intro := false
 var _last_auto := ""
 var _trend := 0.0
 var _last_fill := -1.0
+var _lines := {}          # data/sinoi_lines.json
+var _say := ""            # the line in his bubble ("" when quiet)
+var _say_left := 0.0
+var _quiet := 0.0         # cooldown before the next line
+var _next_wait := 9.0     # seconds of bobber-watching before a wait line
+var _rng := RandomNumberGenerator.new()
+var _was_strain := false
 
 
 func _ready() -> void:
@@ -76,6 +86,8 @@ func _ready() -> void:
 	_sinoi = Sheet.open("res://assets/placeholder/characters/sinoi")
 	_rod = Sheet.open("res://assets/placeholder/characters/sinoi_rod")
 	_bobber = Sheet.open("res://assets/placeholder/fx/bobber")
+	_lines = _read_json("res://data/sinoi_lines.json")
+	_rng.randomize()
 	if spot_id == "":
 		set_spot(SpotCatalog.for_region(""))
 
@@ -115,10 +127,11 @@ func set_spot(id: String) -> void:
 
 
 ## Sinoi holds up the fish (`icon`, 16 px) until release().
-func caught(icon: Texture2D) -> void:
+func caught(icon: Texture2D, big := false) -> void:
 	_held_fish = icon
 	_play("catch", true)
 	_queue.clear()
+	say("big" if big else "catch", true)
 
 
 ## The catch dialog closed: Sinoi casts again.
@@ -134,6 +147,28 @@ func escaped() -> void:
 	_held_fish = null
 	_queue = ["cast"]
 	_play("fail", false)
+	say("lost", true)
+
+
+## Sinoi mumbles a line for `moment` (cast, wait, hook, strain, catch, big,
+## lost), if it's his turn: not too often (cooldown), and only some of the
+## time unless `sure`. Returns the line ("" if he stays quiet).
+func say(moment: String, sure := false) -> String:
+	var options: Array = _lines.get("lines", {}).get(moment, [])
+	if options.is_empty() or (_quiet > 0.0 and not sure):
+		return ""
+	if not sure and _rng.randf() >= float(_lines.get("chance", 0.5)):
+		return ""
+	_say = tr(str(options[_rng.randi() % options.size()].say))
+	_say_left = float(_lines.get("show", 2.6))
+	_quiet = float(_lines.get("cooldown", 6.0))
+	queue_redraw()
+	return _say
+
+
+## The line in his bubble right now ("" when quiet; tests read it).
+func saying() -> String:
+	return _say
 
 
 ## The tag Sinoi is playing right now (tests read it).
@@ -192,16 +227,39 @@ func _process(delta: float) -> void:
 			# The player touched the box: strike.
 			_queue = []
 			_play("hook", false)
+			say("hook")
 		elif want == "wait" and _last_auto != "wait" and _last_auto != "":
 			_queue = ["wait"]
 			_play("cast", false)
+			say("cast")
 		elif want != _tag:
 			_tag = want
 			_tag_time = 0.0
 		if not _one_shot:
 			_last_auto = want
 	_was_intro = intro
+	_update_say(delta)
 	queue_redraw()
+
+
+func _update_say(delta: float) -> void:
+	_quiet = maxf(_quiet - delta, 0.0)
+	if _say != "":
+		_say_left -= delta
+		if _say_left <= 0.0:
+			_say = ""
+	# Watching the bobber: a mumble now and then.
+	if _tag == "wait" and _say == "":
+		_next_wait -= delta
+		if _next_wait <= 0.0:
+			var every: Array = _lines.get("wait_every", [7.0, 13.0])
+			_next_wait = _rng.randf_range(float(every[0]), float(every[1]))
+			say("wait", true)
+	# A hard pull starts.
+	var strain := _tag == "strain"
+	if strain and not _was_strain:
+		say("strain")
+	_was_strain = strain
 
 
 ## How the current meter segment is moving (fills per second, smoothed).
@@ -285,12 +343,33 @@ func _draw() -> void:
 	if not _boat.is_empty():
 		draw_texture(_boat.front, boat_at)
 	_tiled(_layers.get("fg"), x0, y0, 0.0)
+	if _say != "" and _sinoi != null:
+		var anchor2: Dictionary = _sinoi.meta.get("anchor", {"x": 20, "y": 46})
+		_draw_bubble(Vector2(stand_x, feet_y - float(anchor2.y) + 12.0))
 	# The screen's own rows (pickers, stats) sit on a plain strip.
 	if scene_top > 0.0:
 		draw_rect(Rect2(0, 0, size.x, scene_top), HUD)
 	var spot_name := title if title != "" else tr(str(SpotCatalog.spot(spot_id).get("name", "")))
 	var font := ThemeDB.fallback_font
 	draw_string(font, Vector2(4, scene_top + 11), spot_name + ("  >" if switchable else ""), HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color(1, 1, 1, 0.75))
+
+
+## His line in a small bubble over his head, its tail pointing down at him;
+## kept on screen and below the screen's own rows.
+func _draw_bubble(head: Vector2) -> void:
+	var font := ThemeDB.fallback_font
+	var fs := 7
+	var w := font.get_string_size(_say, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	var box := Rect2(Vector2(head.x - 6.0, head.y - 15.0), Vector2(w + 8.0, 11.0))
+	box.position.x = clampf(box.position.x, 2.0, maxf(2.0, size.x - box.size.x - 2.0))
+	box.position.y = maxf(box.position.y, scene_top + 14.0)
+	box.position = box.position.round()
+	var tail := [Vector2(head.x - 1.0, box.end.y), Vector2(head.x + 3.0, box.end.y), Vector2(head.x, box.end.y + 3.0)]
+	draw_rect(box.grow(1.0), Color("181425"))
+	draw_colored_polygon(PackedVector2Array([tail[0] + Vector2(-1, 0), tail[1] + Vector2(1, 0), tail[2] + Vector2(0, 1)]), Color("181425"))
+	draw_rect(box, Color("f3e3b3"))
+	draw_colored_polygon(PackedVector2Array(tail), Color("f3e3b3"))
+	draw_string(font, box.position + Vector2(4.0, 8.0), _say, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color("262b44"))
 
 
 ## A column of bars standing on the stand line, left of Sinoi: full ones

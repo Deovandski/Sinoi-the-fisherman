@@ -1,0 +1,50 @@
+{
+	"_about": "What Sinoi mumbles while he fishes (issue #210). Deovandski (2026-12-03): 'Read up on Vol 2 where Sinoi appears. You will see he has a very specific way to speak. Very mumbled. Have him say stuff while fishing.' In the series' A Husband Out of This World, Vol. 2 (Lab Soreno), Sinoi chews a stick, barely opens his eyes, coughs and spits, and talks in clipped, run-together words joined by apostrophes ('Get'in', 'I'wil'rop'y'off'fath'awa'—jus'lax'', 'Wa'?'), shouting in capitals when he's cross ('FIN'', 'I'NOT'PAYIN'A'SIN'BAL!'). These lines are Claude's, made up in that voice; 'means' is what each says in plain English, for translators (never shown). 'chance' is how often a moment gets a line, 'cooldown' the seconds between lines, 'show' how long a line stays up. Moments: cast, wait (said now and then while the bobber floats), hook, strain (a hard pull), catch, big (a Great or Prime catch), lost. Translating: see 'Sinoi's mumbles' in CLAUDE.md, Translations.",
+	"chance": 0.55,
+	"cooldown": 6.0,
+	"show": 2.6,
+	"wait_every": [7.0, 13.0],
+	"lines": {
+		"cast": [
+			{"say": "Ou’ya’go’", "means": "Out you go."},
+			{"say": "G’on’—bi’e’", "means": "Go on, bite."},
+			{"say": "Le’s’se’wha’bi’es’", "means": "Let's see what bites."},
+			{"say": "*cough* …ca’in’", "means": "(coughs) Casting."}
+		],
+		"wait": [
+			{"say": "*chew* …mm’", "means": "(chews his stick) Mm."},
+			{"say": "Fis’ar’slee’pin’too’", "means": "The fish are sleeping too."},
+			{"say": "Wa’in’…wa’in’…", "means": "Waiting... waiting..."},
+			{"say": "Shou’ve’stay’d’in’bed’", "means": "Should have stayed in bed."},
+			{"say": "*spits* …tak’yer’tim’", "means": "(spits) Take your time."},
+			{"say": "Ma’back’ache’", "means": "My back aches."}
+		],
+		"hook": [
+			{"say": "GOT’CHA’!", "means": "Got you!"},
+			{"say": "Hah’! Hoo’d’!", "means": "Hah! Hooked!"},
+			{"say": "C’mere’!", "means": "Come here!"}
+		],
+		"strain": [
+			{"say": "Ugh’—stron’un’", "means": "Ugh, a strong one."},
+			{"say": "Do’n’yo’DAR’…", "means": "Don't you dare..."},
+			{"say": "Ma’ar’s’…", "means": "My arms..."},
+			{"say": "STA’PUT’!", "means": "Stay put!"}
+		],
+		"catch": [
+			{"say": "Goo’fis’", "means": "Good fish."},
+			{"say": "Tha’ll’sell’", "means": "That'll sell."},
+			{"say": "Din’er’", "means": "Dinner."},
+			{"say": "No’bad’", "means": "Not bad."},
+			{"say": "In’th’bag’wi’ya’", "means": "Into the bag with you."}
+		],
+		"big": [
+			{"say": "WHOA’—bi’un’!", "means": "Whoa, a big one!"},
+			{"say": "Wor’mor’n’a’sin’bal’", "means": "Worth more than a single ball. (He said 'I'm not paying a single ball' the same way in Vol. 2.)"}
+		],
+		"lost": [
+			{"say": "Ugh’—slip’d’", "means": "Ugh, it slipped."},
+			{"say": "FIN’. G’on’ then’", "means": "Fine. Go on, then."},
+			{"say": "*spits* …ne’time’", "means": "(spits) Next time."}
+		]
+	}
+}
