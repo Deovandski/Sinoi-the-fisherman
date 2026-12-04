@@ -1,0 +1,118 @@
+{
+ "063ab18cf6b3": {
+  "en": "Made by people",
+  "t": "สร้างโดยมนุษย์"
+ },
+ "075c48449232": {
+  "en": "Directing, playtesting and approving every change (Deovandski).",
+  "t": "การกำกับ ทดสอบเล่น และอนุมัติทุกการเปลี่ยนแปลง (Deovandski)"
+ },
+ "1cf1109a8942": {
+  "en": "<strong>The soundtrack is AI-generated, by Deovandski.</strong> He makes all of the game's music with <a href=\"https://suno.com/@deovandski\">Suno</a>, an AI music generator, and picks where each track plays.",
+  "t": "<strong>ซาวด์แทร็กสร้างด้วย AI โดย Deovandski</strong> เขาทำเพลงทั้งหมดของเกมด้วย <a href=\"https://suno.com/@deovandski\">Suno</a> เครื่องมือสร้างเพลงด้วย AI และเลือกว่าแต่ละเพลงจะเล่นที่ไหน"
+ },
+ "1f7e9136f7c2": {
+  "en": "<strong>A human decides.</strong> Deovandski directs the work, reviews it and chooses what is committed. If something here contradicts the #HusbandOutWorld series, <strong>the series wins</strong>: please open an issue.",
+  "t": "<strong>มนุษย์เป็นผู้ตัดสินใจ</strong> Deovandski กำกับงาน ตรวจทาน และเลือกสิ่งที่จะคอมมิต หากสิ่งใดในนี้ขัดกับซีรีส์ #HusbandOutWorld <strong>ให้ถือซีรีส์เป็นหลัก</strong>: โปรดเปิด issue"
+ },
+ "2003a6c073ef": {
+  "en": "The final art, drawn by the illustrator over the placeholders.",
+  "t": "ภาพสุดท้าย ที่นักวาดวาดทับภาพชั่วคราว"
+ },
+ "2b30135729bd": {
+  "en": "<strong>Much of the code and writing is AI-assisted.</strong> The research, the white paper drafts, the illustrator brief, the Godot code, the website and the build workflows were written by Claude following Deovandski's direction.",
+  "t": "<strong>โค้ดและงานเขียนส่วนใหญ่ได้รับความช่วยเหลือจาก AI</strong> การค้นคว้า ฉบับร่างไวต์เปเปอร์ บรีฟสำหรับนักวาด โค้ด Godot เว็บไซต์ และเวิร์กโฟลว์การบิลด์ เขียนโดย Claude ตามการกำกับของ Deovandski"
+ },
+ "2eb52d6bf43f": {
+  "en": "The game's code and tests, the website and the build.",
+  "t": "โค้ดและการทดสอบของเกม เว็บไซต์ และการบิลด์"
+ },
+ "3b93c8f667b7": {
+  "en": "What in Sinoi the Fisherman is made by people and what is made with AI (Claude): the world, art and design are human; much of the code, the placeholders and the translations are AI-assisted.",
+  "t": "อะไรใน Sinoi the Fisherman ที่มนุษย์สร้าง และอะไรที่สร้างด้วย AI (Claude): โลก ภาพ และการออกแบบเป็นของมนุษย์ ส่วนโค้ดจำนวนมาก ภาพชั่วคราว และคำแปลได้รับความช่วยเหลือจาก AI"
+ },
+ "4e5b2ac44ef0": {
+  "en": "<strong>Placeholder art and sound are made by the AI; final art is human.</strong> During pre-production, Claude draws the placeholder sprites, backgrounds and the intro webcomic in code (<code>tools/mock_art.py</code>, <code>tools/world_map.py</code>) and makes the placeholder sound effects in code too (<code>tools/sound_gen.py</code>; it made placeholder music as well, until Deovandski's tracks replaced it). The money icons are the series' own ball art, scaled down by code (<code>tools/ball_icons.py</code>). The project's illustrator draws the final art over those templates. In the game, Debug › Assets and Debug › Sounds show a light for every piece: <strong>AI</strong> (a placeholder), <strong>Illustrator WIP</strong> or <strong>Done!</strong>",
+  "t": "<strong>ภาพและเสียงชั่วคราวสร้างโดย AI ส่วนภาพสุดท้ายเป็นของมนุษย์</strong> ระหว่างพรีโปรดักชัน Claude วาดสไปรต์ ฉากหลัง และเว็บคอมิกเปิดเรื่องแบบชั่วคราวด้วยโค้ด (<code>tools/mock_art.py</code>, <code>tools/world_map.py</code>) และสร้างเสียงประกอบชั่วคราวด้วยโค้ดเช่นกัน (<code>tools/sound_gen.py</code>; เคยทำเพลงชั่วคราวด้วย จนกระทั่งเพลงของ Deovandski มาแทน) ไอคอนเงินคือภาพบอลของซีรีส์เอง ย่อขนาดด้วยโค้ด (<code>tools/ball_icons.py</code>) นักวาดของโปรเจกต์วาดภาพสุดท้ายทับเทมเพลตเหล่านั้น ในเกม ดีบัก › แอสเซต และ ดีบัก › เสียง จะแสดงไฟให้ทุกชิ้น: <strong>AI</strong> (ชั่วคราว), <strong>นักวาดกำลังทำ</strong> หรือ <strong>เสร็จ!</strong>"
+ },
+ "57f5bd067927": {
+  "en": "<strong>The world is human-made.</strong> The #HusbandOutWorld world, its lore, kingdoms, characters and names come from Deovandski Skibinski Junior. The series illustrations are by <strong>Mitsukiven</strong> and <strong>Feiourm</strong>.",
+  "t": "<strong>โลกสร้างโดยมนุษย์</strong> โลก ข้อมูลโลก อาณาจักร ตัวละคร และชื่อของ #HusbandOutWorld มาจาก Deovandski Skibinski Junior ภาพประกอบของซีรีส์วาดโดย <strong>Mitsukiven</strong> และ <strong>Feiourm</strong>"
+ },
+ "5df12fb5d697": {
+  "en": "The series art (Mitsukiven and Feiourm).",
+  "t": "ภาพประกอบของซีรีส์ (Mitsukiven และ Feiourm)"
+ },
+ "806d28bc3ac1": {
+  "en": "The website's translations, marked as AI-translated.",
+  "t": "คำแปลของเว็บไซต์ ซึ่งระบุว่าแปลด้วย AI"
+ },
+ "8472d2b3ddbc": {
+  "en": "<strong>Translations are AI-written.</strong> The website's translations are written by Claude ahead of time, and every translated page says so in a banner.",
+  "t": "<strong>คำแปลเขียนโดย AI</strong> คำแปลของเว็บไซต์เขียนโดย Claude ล่วงหน้า และทุกหน้าที่แปลจะบอกไว้ในแบนเนอร์"
+ },
+ "8edac4b5a79d": {
+  "en": "The research, and the drafts of the white paper and the illustrator brief.",
+  "t": "การค้นคว้า และฉบับร่างของไวต์เปเปอร์และบรีฟสำหรับนักวาด"
+ },
+ "975bed97af00": {
+  "en": "AI Disclosure",
+  "t": "การเปิดเผยการใช้ AI"
+ },
+ "aff9c732ee00": {
+  "en": "Attribution statement",
+  "t": "คำแถลงการระบุที่มา"
+ },
+ "b893b1ce5369": {
+  "en": "<strong>The photos and series art on the game's Support us screen</strong> are Deovandski's own photo and the series' illustration, not AI.",
+  "t": "<strong>ภาพถ่ายและภาพของซีรีส์ในหน้า สนับสนุนเรา ของเกม</strong> คือภาพถ่ายของ Deovandski เองและภาพประกอบของซีรีส์ ไม่ใช่ AI"
+ },
+ "bd53b438575f": {
+  "en": "In more detail",
+  "t": "รายละเอียดเพิ่มเติม"
+ },
+ "ca555a7849e8": {
+  "en": "Made with AI by Deovandski",
+  "t": "สร้างด้วย AI โดย Deovandski"
+ },
+ "cb99ca5e41cd": {
+  "en": "The placeholder art and sound effects, made in code until the final versions arrive.",
+  "t": "ภาพและเสียงประกอบชั่วคราว ที่สร้างด้วยโค้ดจนกว่าเวอร์ชันสุดท้ายจะมาถึง"
+ },
+ "d37db3552352": {
+  "en": "<strong>The game concept and design decisions are human.</strong> Deovandski set the concept (an active, touch-first fishing game in the world of Vraki), the rules (no seasons, day and night only as play time, no idle play, free with no ads or purchases, the fish-naming method) and every design decision recorded in the white paper (the fight box, one-to-two-finger play, the shadow pad and then the one box with an offset cursor, forgiveness settings, bait and tackle as the intended counter, the main loop, markets, loans and Hash fish).",
+  "t": "<strong>แนวคิดของเกมและการตัดสินใจด้านการออกแบบมาจากมนุษย์</strong> Deovandski กำหนดแนวคิด (เกมตกปลาแบบแอ็กทีฟที่ออกแบบเพื่อจอสัมผัสเป็นหลักในโลกวรากี) กติกา (ไม่มีฤดูกาล กลางวันกลางคืนเป็นเพียงเวลาในการเล่น ไม่มีการเล่นแบบปล่อยทิ้งไว้ ฟรีโดยไม่มีโฆษณาหรือการซื้อ วิธีตั้งชื่อปลา) และทุกการตัดสินใจด้านการออกแบบที่บันทึกไว้ในไวต์เปเปอร์ (กล่องต่อสู้ การเล่นด้วยหนึ่งถึงสองนิ้ว แผ่นเงา แล้วต่อมาเป็นกล่องเดียวที่มีเคอร์เซอร์เยื้อง การตั้งค่าความผ่อนปรน เหยื่อและอุปกรณ์ในฐานะวิธีรับมือที่ตั้งใจไว้ ลูปหลัก ตลาด เงินกู้ และปลาแฮช)"
+ },
+ "d6df2a72a6a3": {
+  "en": "<strong>AI system:</strong> Claude, a large language model by Anthropic, used as an assistant with access to this repository and the #HusbandOutWorld repositories (from November 2026).<br>\n      <strong>Human contribution:</strong> the world, lore and characters; the series art; the game concept, requirements and design decisions; direction, playtesting and approval of the work; final art (illustrator).<br>\n      <strong>AI contribution:</strong> market and technical research; drafting the white paper and the illustrator brief; writing the Godot project, tests, website and workflows; placeholder art, sounds and music; the website's translations.<br>\n      <strong>AI system (music):</strong> Suno, an AI music generator, used by Deovandski to make the soundtrack (from December 2026).<br>\n      <strong>Accountability:</strong> Deovandski Skibinski Junior.",
+  "t": "<strong>ระบบ AI:</strong> Claude โมเดลภาษาขนาดใหญ่โดย Anthropic ใช้เป็นผู้ช่วยที่เข้าถึงรีโพนี้และรีโพของ #HusbandOutWorld ได้ (ตั้งแต่พฤศจิกายน 2026)<br>\n      <strong>ส่วนของมนุษย์:</strong> โลก ข้อมูลโลก และตัวละคร; ภาพของซีรีส์; แนวคิด ข้อกำหนด และการตัดสินใจด้านการออกแบบของเกม; การกำกับ ทดสอบเล่น และอนุมัติงาน; ภาพสุดท้าย (นักวาด)<br>\n      <strong>ส่วนของ AI:</strong> การค้นคว้าด้านตลาดและเทคนิค; ร่างไวต์เปเปอร์และบรีฟสำหรับนักวาด; เขียนโปรเจกต์ Godot การทดสอบ เว็บไซต์ และเวิร์กโฟลว์; ภาพ เสียง และเพลงชั่วคราว; คำแปลของเว็บไซต์<br>\n      <strong>ระบบ AI (เพลง):</strong> Suno เครื่องมือสร้างเพลงด้วย AI ที่ Deovandski ใช้ทำซาวด์แทร็ก (ตั้งแต่ธันวาคม 2026)<br>\n      <strong>ผู้รับผิดชอบ:</strong> Deovandski Skibinski Junior"
+ },
+ "e72fec0eb288": {
+  "en": "The #HusbandOutWorld world: its lore, places, characters and names (Deovandski).",
+  "t": "โลกของ #HusbandOutWorld: ข้อมูลโลก สถานที่ ตัวละคร และชื่อ (Deovandski)"
+ },
+ "e9b7ececbcc0": {
+  "en": "Made with AI (Claude)",
+  "t": "สร้างด้วย AI (Claude)"
+ },
+ "f20829721aa4": {
+  "en": "The music: his own tracks, made with Suno, an AI music generator.",
+  "t": "เพลง: เพลงของเขาเอง ทำด้วย Suno เครื่องมือสร้างเพลงด้วย AI"
+ },
+ "f33f79b51035": {
+  "en": "This project is built with an AI assistant, <strong>Claude</strong> (by Anthropic), working under the direction of Deovandski Skibinski Junior. This page says plainly which parts are human work, which parts the AI wrote, and how the two fit together. It follows the same approach as the <a href=\"https://github.com/Deovandski/Vraki-West-March-Campaign-D-D/blob/main/AI-DISCLOSURE.md\">Vraki West March Campaign's disclosure</a>.",
+  "t": "โปรเจกต์นี้สร้างขึ้นด้วยผู้ช่วย AI ชื่อ <strong>Claude</strong> (โดย Anthropic) ภายใต้การกำกับของ Deovandski Skibinski Junior หน้านี้บอกอย่างตรงไปตรงมาว่าส่วนไหนเป็นงานของมนุษย์ ส่วนไหน AI เขียน และทั้งสองทำงานร่วมกันอย่างไร โดยใช้แนวทางเดียวกับการเปิดเผยของ <a href=\"https://github.com/Deovandski/Vraki-West-March-Campaign-D-D/blob/main/AI-DISCLOSURE.md\">Vraki West March Campaign</a>"
+ },
+ "fca77b7e3a12": {
+  "en": "At a glance",
+  "t": "ภาพรวม"
+ },
+ "fd5b765a1550": {
+  "en": "AI disclosure — Sinoi the Fisherman",
+  "t": "การเปิดเผยการใช้ AI — Sinoi the Fisherman"
+ },
+ "fdb865028318": {
+  "en": "The game's idea, its rules and every design decision (Deovandski).",
+  "t": "ไอเดียของเกม กติกา และทุกการตัดสินใจด้านการออกแบบ (Deovandski)"
+ }
+}
