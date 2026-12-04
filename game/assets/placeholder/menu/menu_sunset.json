@@ -1,0 +1,165 @@
+{
+ "frames": [
+  {
+   "filename": "menu_sunset 0.aseprite",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 240,
+    "h": 440
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 240,
+    "h": 440
+   },
+   "sourceSize": {
+    "w": 240,
+    "h": 440
+   },
+   "duration": 500
+  },
+  {
+   "filename": "menu_sunset 1.aseprite",
+   "frame": {
+    "x": 240,
+    "y": 0,
+    "w": 240,
+    "h": 440
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 240,
+    "h": 440
+   },
+   "sourceSize": {
+    "w": 240,
+    "h": 440
+   },
+   "duration": 500
+  },
+  {
+   "filename": "menu_sunset 2.aseprite",
+   "frame": {
+    "x": 480,
+    "y": 0,
+    "w": 240,
+    "h": 440
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 240,
+    "h": 440
+   },
+   "sourceSize": {
+    "w": 240,
+    "h": 440
+   },
+   "duration": 500
+  },
+  {
+   "filename": "menu_sunset 3.aseprite",
+   "frame": {
+    "x": 720,
+    "y": 0,
+    "w": 240,
+    "h": 440
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 240,
+    "h": 440
+   },
+   "sourceSize": {
+    "w": 240,
+    "h": 440
+   },
+   "duration": 500
+  }
+ ],
+ "meta": {
+  "app": "tools/mock_art.py (placeholder; replace with the Aseprite export)",
+  "version": "1",
+  "image": "menu_sunset.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 960,
+   "h": 440
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "sleep",
+    "from": 0,
+    "to": 3,
+    "direction": "forward"
+   }
+  ],
+  "layers": [
+   {
+    "name": "menu_sunset",
+    "opacity": 255,
+    "blendMode": "normal"
+   }
+  ],
+  "slices": [
+   {
+    "name": "zzz",
+    "color": "#0000ffff",
+    "keys": [
+     {
+      "frame": 0,
+      "bounds": {
+       "x": 93,
+       "y": 284,
+       "w": 1,
+       "h": 1
+      }
+     },
+     {
+      "frame": 1,
+      "bounds": {
+       "x": 93,
+       "y": 285,
+       "w": 1,
+       "h": 1
+      }
+     },
+     {
+      "frame": 2,
+      "bounds": {
+       "x": 93,
+       "y": 285,
+       "w": 1,
+       "h": 1
+      }
+     },
+     {
+      "frame": 3,
+      "bounds": {
+       "x": 93,
+       "y": 284,
+       "w": 1,
+       "h": 1
+      }
+     }
+    ]
+   }
+  ],
+  "anchor": {
+   "about": "Laid bottom-centred behind the main menu; 'zzz' is where the game draws his snore."
+  }
+ }
+}

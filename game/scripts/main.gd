@@ -1,11 +1,14 @@
 extends Control
-## Home screen: Play, and Debug (the test screens and save tools, in
-## debug_menu.gd). Placeholder look until the title art exists.
+## Home screen: the series' logo and the game's name over a sunset where
+## Sinoi sleeps in his boat (issue #208); Play, and Debug (the test screens and
+## save tools, in debug_menu.gd); the trophy (achievements) and the gear.
 
 # The support text and links come from data/credits.json, shared with the
 # website (see CLAUDE.md, "One source"); the credits are on the Support us
 # screen (support_screen.gd).
 
+
+const LOGO := "res://assets/credits/husbandoutworld_logo.png"
 
 var _stats: VBoxContainer
 var _status: Label
@@ -23,60 +26,77 @@ func _ready() -> void:
 
 
 func _build() -> void:
-	var sky := ColorRect.new()
-	sky.color = Color("10243a")
-	sky.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(sky)
+	# Sinoi asleep in his boat at sunset, behind everything (issue #208).
+	add_child(MenuScene.new())
 
-	var water := ColorRect.new()
-	water.color = Color("16486a")
-	water.anchor_left = 0.0
-	water.anchor_right = 1.0
-	water.anchor_top = 0.62
-	water.anchor_bottom = 1.0
-	add_child(water)
-
-	var scroll := ScrollContainer.new()
-	scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
-	add_child(scroll)
-
-	var center := CenterContainer.new()
-	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	center.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.add_child(center)
-
-	var column := VBoxContainer.new()
-	column.custom_minimum_size = Vector2(164, 0)
-	column.add_theme_constant_override("separation", 3)
-	center.add_child(column)
-
-	column.add_child(_spacer(8))
+	# Achievements (issue #136): a trophy at the top left (issue #208), how
+	# many are unlocked beside it.
+	var trophy := Button.new()
+	trophy.icon = HudIcons.icon("trophy")
+	trophy.text = "%d/%d" % [Achievements.unlocked_count(SaveManager.data), Achievements.all().size()]
+	trophy.tooltip_text = tr("Achievements")
+	trophy.add_theme_font_size_override("font_size", 7)
+	trophy.focus_mode = Control.FOCUS_NONE
+	trophy.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+	trophy.offset_left = 2
+	trophy.offset_top = 2
+	trophy.offset_bottom = 17
+	trophy.pressed.connect(func():
+		Sound.play("ui_tap")
+		get_tree().change_scene_to_file("res://scenes/achievements.tscn"))
+	add_child(trophy)
 
 	# Settings, top right (issue #91): the music and sound effects volumes.
 	var gear := SettingsGear.new()
 	gear.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
-	gear.offset_left = -18
+	gear.offset_left = -23
 	gear.offset_right = -2
 	gear.offset_top = 2
 	gear.offset_bottom = 17
 	add_child(gear)
 
+	# The top: the series' logo, then the game's name (issue #208), the
+	# version, the purse and where Sinoi is. The sky shows through.
+	var top := VBoxContainer.new()
+	top.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	top.offset_left = 8
+	top.offset_right = -8
+	top.offset_top = 18
+	top.add_theme_constant_override("separation", 1)
+	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(top)
+	var logo := TextureRect.new()
+	logo.texture = load(LOGO)
+	logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	logo.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR   # painted lettering, not pixel art
+	logo.custom_minimum_size = Vector2(0, 62)
+	logo.tooltip_text = tr("A Husband Out of This World")
+	logo.set_meta("alt", tr("A Husband Out of This World"))
+	top.add_child(logo)
+	top.add_child(_label(tr("Sinoi the Fisherman"), 15, Color("f3e3b3"), 3))
+	top.add_child(_label(tr("Pre-production build %s") % str(ProjectSettings.get_setting("application/config/version")), 7, Color("e3eef4"), 2))
 	# Shown only when the installed web app (PWA) has downloaded a new version.
 	_update_button = _button(tr("New version ready: tap to update"), _on_update_pressed)
 	_update_button.visible = false
-	column.add_child(_update_button)
-	column.add_child(_label(tr("Sinoi the Fisherman"), 16, Color("f3e3b3")))
-	column.add_child(_label(tr("Pre-production build %s") % str(ProjectSettings.get_setting("application/config/version")), 7, Color("9fc3d6")))
-	column.add_child(_label(tr("Made for touch screens. A mouse works for testing."), 7, Color("c9dbe4")))
-	column.add_child(_spacer(2))
-
+	top.add_child(_update_button)
+	top.add_child(_spacer(2))
 	_stats = VBoxContainer.new()
 	_stats.add_theme_constant_override("separation", 0)
-	column.add_child(_stats)
-	column.add_child(_spacer(6))
+	top.add_child(_stats)
+	_status = _label("", 7, Color("ffe08a"), 2)
+	top.add_child(_status)
 
+	# The bottom, over the sea: Play and Debug, Support us and Share, then
+	# GitHub, Website and AI info. Between the two, Sinoi sleeps.
+	var bottom := VBoxContainer.new()
+	bottom.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	bottom.offset_left = 8
+	bottom.offset_right = -8
+	bottom.offset_bottom = -6
+	bottom.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	bottom.add_theme_constant_override("separation", 3)
+	add_child(bottom)
 	# Play on the left, Debug (the test screens and tools) on the right.
 	var play := _button(tr("Play"), _on_play)
 	play.custom_minimum_size = Vector2(0, 28)
@@ -85,21 +105,9 @@ func _build() -> void:
 	debug.custom_minimum_size = Vector2(0, 28)
 	var choices := _row([play, debug])
 	play.size_flags_stretch_ratio = 1.6
-	column.add_child(choices)
-	# Achievements (issue #136), under Play.
-	var trophies := _button(tr("Achievements: %d of %d") % [Achievements.unlocked_count(SaveManager.data), Achievements.all().size()], func():
-		Sound.play("ui_tap")
-		get_tree().change_scene_to_file("res://scenes/achievements.tscn"))
-	trophies.custom_minimum_size = Vector2(0, 20)
-	column.add_child(trophies)
-	column.add_child(_spacer(4))
-
-	_status = _label("", 7, Color("ffe08a"))
-	column.add_child(_status)
-
-	column.add_child(_spacer(12))
-	# Support us opens the credits (issue #96); GitHub and the game's website
-	# beside it. The words and links: data/credits.json.
+	bottom.add_child(choices)
+	# Support us opens the credits (issue #96). The words and links:
+	# data/credits.json.
 	var support := _button(tr("Support us"), func():
 		Sound.play("ui_tap")
 		get_tree().change_scene_to_file("res://scenes/support.tscn"))
@@ -111,16 +119,15 @@ func _build() -> void:
 	share.custom_minimum_size = Vector2(0, 22)
 	var support_row := _row([support, share])
 	support.size_flags_stretch_ratio = 1.6
-	column.add_child(support_row)
+	bottom.add_child(support_row)
 	# AI info (issue #102): what's made by people and what's made with AI.
-	column.add_child(_row([
+	bottom.add_child(_row([
 		_button(tr("GitHub"), func(): OS.shell_open(Credits.link("github"))),
 		_button(tr("Website"), func(): OS.shell_open(Credits.link("website"))),
 		_button(tr("AI info"), func():
 			Sound.play("ui_tap")
 			get_tree().change_scene_to_file("res://scenes/ai_info.tscn")),
 	]))
-	column.add_child(_spacer(8))
 
 
 func _row(children: Array) -> HBoxContainer:
@@ -132,14 +139,18 @@ func _row(children: Array) -> HBoxContainer:
 	return row
 
 
-func _label(text: String, font_size: int, color: Color) -> Label:
+## A centred label; `outline` (px) draws a dark edge so it reads over the sky.
+func _label(text: String, font_size: int, color: Color, outline := 0) -> Label:
 	var label := Label.new()
 	label.text = text
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.custom_minimum_size = Vector2(164, 0)
+	label.custom_minimum_size = Vector2(120, 0)
 	label.add_theme_font_size_override("font_size", font_size)
 	label.add_theme_color_override("font_color", color)
+	if outline > 0:
+		label.add_theme_constant_override("outline_size", outline)
+		label.add_theme_color_override("font_outline_color", Color("181425"))
 	return label
 
 
@@ -161,8 +172,12 @@ func _refresh() -> void:
 	for child in _stats.get_children():
 		_stats.remove_child(child)
 		child.queue_free()
-	_stats.add_child(Money.text(tr("%s   Catches: %d") % ["%s", catches.size()], [int(SaveManager.data.get("pearls", 0))], 9, Color("ffffff")))
-	_stats.add_child(_label(tr("At %s") % tr(str(SaveManager.data.get("location", Travel.start()))), 9, Color("ffffff")))
+	var purse := Money.text(tr("%s   Catches: %d") % ["%s", catches.size()], [int(SaveManager.data.get("pearls", 0))], 9, Color("ffffff"))
+	for l in purse.find_children("*", "Label", true, false):
+		l.add_theme_constant_override("outline_size", 2)
+		l.add_theme_color_override("font_outline_color", Color("181425"))
+	_stats.add_child(purse)
+	_stats.add_child(_label(tr("At %s") % tr(str(SaveManager.data.get("location", Travel.start()))), 9, Color("ffffff"), 2))
 
 
 ## Web/PWA only (issue #107). The page and game files are network first
