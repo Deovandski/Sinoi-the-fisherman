@@ -37,6 +37,23 @@ static func routes() -> Array:
 	return _routes
 
 
+## Where a road or lane runs on the map (issue #251): its towns and circles,
+## as fractions of the map, from `from` to `to` (turned round when the route
+## is listed the other way). Empty when it has no traced path.
+static func path(from: String, to: String) -> Array[Vector2]:
+	var out: Array[Vector2] = []
+	for r in routes():
+		var forward: bool = str(r.from) == from and str(r.to) == to
+		if not forward and not (str(r.from) == to and str(r.to) == from):
+			continue
+		for p in r.get("path", []):
+			out.append(Vector2(float(p[0]), float(p[1])))
+		if not forward:
+			out.reverse()
+		break
+	return out
+
+
 static func places() -> Array:
 	_load()
 	return _places

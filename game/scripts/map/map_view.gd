@@ -25,6 +25,12 @@ const PICKED := Color("2ce8f5")
 const ROUTE := Color("ffd166")
 const INK := Color("181425")
 const LABEL_BOX := Color(0, 0, 0, 0.72)   # behind every place name (issue #202)
+## The route's chevrons (issue #251): one every circle's spacing on the
+## Vraki map (112 of its 5000 px), never closer than CHEVRON_MIN on screen,
+## marching towards where Sinoi is going.
+const CIRCLE_STEP := 112.0 / 5000.0
+const CHEVRON_MIN := 7.0
+const CHEVRON_SPEED := 0.6     # of a step a second
 
 var texture: Texture2D
 var here := ""
@@ -145,16 +151,56 @@ func _gui_input(event: InputEvent) -> void:
 		accept_event()
 
 
+func _process(_delta: float) -> void:
+	if not trip.is_empty():
+		queue_redraw()   # the chevrons march
+
+
+## Chevrons along the screen polyline `pts`, evenly spaced, moving forward.
+func _chevrons(pts: PackedVector2Array) -> void:
+	var step := maxf(CIRCLE_STEP * map_size().x * zoom, CHEVRON_MIN)
+	var arm := clampf(step * 0.3, 2.5, 5.0)
+	var total := 0.0
+	for i in range(1, pts.size()):
+		total += pts[i - 1].distance_to(pts[i])
+	var phase := fmod(Time.get_ticks_msec() / 1000.0 * CHEVRON_SPEED, 1.0) * step
+	var at := step * 0.5 + phase
+	var seg := 1
+	var walked := 0.0   # distance along the path to the start of segment `seg`
+	while at < total - step * 0.4:
+		while seg < pts.size() - 1 and walked + pts[seg - 1].distance_to(pts[seg]) < at:
+			walked += pts[seg - 1].distance_to(pts[seg])
+			seg += 1
+		var a := pts[seg - 1]
+		var b := pts[seg]
+		var dir := (b - a).normalized()
+		var p := a + dir * (at - walked)
+		if Rect2(Vector2(-10, -10), self.size + Vector2(20, 20)).has_point(p):
+			var side := Vector2(-dir.y, dir.x)
+			var shape := PackedVector2Array([p - dir * arm + side * arm, p + dir * arm * 0.6, p - dir * arm - side * arm])
+			draw_polyline(shape, INK, 3.0)
+			draw_polyline(shape, ROUTE, 1.5)
+		at += step
+
+
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color("124e89"))
 	if texture != null:
 		draw_texture_rect(texture, Rect2(offset, map_size() * zoom), false)
-	# The route: gold lines along its legs, place to place.
+	# The route: gold chevrons over the circles of each leg, pointing the
+	# way (issue #251); a straight line for a leg with no traced path.
 	for leg in trip.get("legs", []):
-		var a := screen_pos(str(leg.from))
-		var b := screen_pos(str(leg.to))
-		draw_line(a, b, INK, 3.0)
-		draw_line(a, b, ROUTE, 1.0)
+		var path := Travel.path(str(leg.from), str(leg.to))
+		if path.size() < 2:
+			var a := screen_pos(str(leg.from))
+			var b := screen_pos(str(leg.to))
+			draw_line(a, b, INK, 3.0)
+			draw_line(a, b, ROUTE, 1.0)
+			continue
+		var pts := PackedVector2Array()
+		for f in path:
+			pts.append(offset + f * map_size() * zoom)
+		_chevrons(pts)
 	var font := ThemeDB.fallback_font
 	for p in Travel.places():
 		var id := str(p.id)

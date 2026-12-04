@@ -156,7 +156,7 @@ godot --headless --path game res://tests/back_nav.tscn                      # ba
 godot --headless --path game res://tests/lifecycle.tscn                     # going to the background saves and mutes; look for LIFECYCLE OK
 godot --headless --path game res://tests/new_game.tscn                      # a new game (no save, unreadable save, intro first) starts with 25 pearls; look for NEW GAME OK
 xvfb-run -a godot --path game --rendering-driver opengl3 res://tests/lang_screens.tscn -- de /tmp/de   # every screen (and Settings) in one language, as pictures, to check translations fit; try de and ar
-python3 tools/world_map.py                                              # after the Vraki route table or travel map changes: game/data/routes.json + the placeholder map
+python3 tools/world_map.py                                              # after the Vraki route table or travel map changes: game/data/routes.json (with each route's traced circles, needs numpy + scipy; --no-paths keeps them) + the placeholder map
 python3 tools/ball_icons.py                                             # after the series' ball art changes: the money icons (game/assets/placeholder/ui/)
 python3 tools/sound_gen.py                                              # after changing the placeholder sounds: game/assets/placeholder/sfx/ and music/ (needs ffmpeg)
 python3 tools/mock_art.py                                               # after changing the mock art: redraws game/assets/placeholder/ and docs/art/mock/
