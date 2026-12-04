@@ -22,23 +22,31 @@ const HIT := 12.0
 const HERE := Color("ffd166")
 const PLACE := Color("eef6fa")
 const PICKED := Color("2ce8f5")
-const ROUTE := Color("ffd166")
 const INK := Color("181425")
 const LABEL_BOX := Color(0, 0, 0, 0.72)   # behind every place name (issue #202)
-## The route's chevrons (issue #251): one every circle's spacing on the
-## Vraki map (112 of its 5000 px), never closer than CHEVRON_MIN on screen,
-## marching towards where Sinoi is going.
+## The route (issue #251): a dark lane over the circles of each leg, drawn
+## out from where Sinoi is to where he's going when a place is picked
+## (REVEAL_TIME), with white chevrons riding it like a conveyor: they appear
+## at the start, move towards the destination and fade out there. One every
+## circle's spacing on the Vraki map (112 of its 5000 px), never closer than
+## CHEVRON_MIN on screen.
 const CIRCLE_STEP := 112.0 / 5000.0
-const CHEVRON_MIN := 7.0
-const CHEVRON_SPEED := 0.6     # of a step a second
+const CHEVRON_MIN := 8.0
+const CHEVRON_SPEED := 0.8     # steps a second
+const REVEAL_TIME := 0.7       # seconds for the lane to reach the destination
+const LANE := Color(0.03, 0.04, 0.07, 0.72)
+const CHEVRON := Color("ffffff")
 
 var texture: Texture2D
 var here := ""
 var selected := ""
 var trip := {}:
 	set(value):
+		if value != trip:
+			_trip_ms = Time.get_ticks_msec()   # the lane draws itself out again
 		trip = value
 		queue_redraw()
+var _trip_ms := 0
 ## Where the map's top-left corner is drawn (0 or less: the map is bigger
 ## than the view).
 var offset := Vector2.ZERO
@@ -156,30 +164,79 @@ func _process(_delta: float) -> void:
 		queue_redraw()   # the chevrons march
 
 
-## Chevrons along the screen polyline `pts`, evenly spaced, moving forward.
-func _chevrons(pts: PackedVector2Array) -> void:
-	var step := maxf(CIRCLE_STEP * map_size().x * zoom, CHEVRON_MIN)
-	var arm := clampf(step * 0.3, 2.5, 5.0)
-	var total := 0.0
+## The whole trip as one screen polyline, leg after leg (a leg with no
+## traced path is a straight line between its towns).
+func _route_points() -> PackedVector2Array:
+	var pts := PackedVector2Array()
+	for leg in trip.get("legs", []):
+		var path := Travel.path(str(leg.from), str(leg.to))
+		var leg_pts := PackedVector2Array()
+		if path.size() < 2:
+			leg_pts = PackedVector2Array([screen_pos(str(leg.from)), screen_pos(str(leg.to))])
+		else:
+			for f in path:
+				leg_pts.append(offset + f * map_size() * zoom)
+		if not pts.is_empty() and not leg_pts.is_empty() and pts[pts.size() - 1].distance_to(leg_pts[0]) < 1.0:
+			leg_pts.remove_at(0)
+		pts.append_array(leg_pts)
+	return pts
+
+
+## The point `at` along `pts` (lengths in `lengths`, cumulative), and the
+## direction there: [point, direction].
+static func _along(pts: PackedVector2Array, lengths: PackedFloat32Array, at: float) -> Array:
+	var i := 1
+	while i < pts.size() - 1 and lengths[i] < at:
+		i += 1
+	var a := pts[i - 1]
+	var b := pts[i]
+	var dir := (b - a).normalized() if a != b else Vector2.RIGHT
+	return [a + dir * (at - lengths[i - 1]), dir]
+
+
+## The route: the lane drawn out to `reveal` (0..1), then the chevrons on it.
+func _route(pts: PackedVector2Array) -> void:
+	if pts.size() < 2:
+		return
+	var lengths := PackedFloat32Array([0.0])
 	for i in range(1, pts.size()):
-		total += pts[i - 1].distance_to(pts[i])
+		lengths.append(lengths[i - 1] + pts[i - 1].distance_to(pts[i]))
+	var total := lengths[lengths.size() - 1]
+	var step := maxf(CIRCLE_STEP * map_size().x * zoom, CHEVRON_MIN)
+	var width := clampf(step * 0.6, 6.0, 10.0)
+	var reveal := clampf((Time.get_ticks_msec() - _trip_ms) / 1000.0 / REVEAL_TIME, 0.0, 1.0)
+	var shown := total * (1.0 - pow(1.0 - reveal, 2.0))   # eases out
+	# The lane, as far as it has got.
+	var lane := PackedVector2Array([pts[0]])
+	for i in range(1, pts.size()):
+		if lengths[i] <= shown:
+			lane.append(pts[i])
+		else:
+			lane.append(_along(pts, lengths, shown)[0])
+			break
+	if lane.size() >= 2:
+		draw_polyline(lane, LANE, width, true)
+		for p in [lane[0], lane[lane.size() - 1]]:
+			draw_circle(p, width / 2.0, LANE)
+	# The chevrons: a conveyor from the start towards the destination.
+	var arm := width * 0.46
 	var phase := fmod(Time.get_ticks_msec() / 1000.0 * CHEVRON_SPEED, 1.0) * step
-	var at := step * 0.5 + phase
-	var seg := 1
-	var walked := 0.0   # distance along the path to the start of segment `seg`
-	while at < total - step * 0.4:
-		while seg < pts.size() - 1 and walked + pts[seg - 1].distance_to(pts[seg]) < at:
-			walked += pts[seg - 1].distance_to(pts[seg])
-			seg += 1
-		var a := pts[seg - 1]
-		var b := pts[seg]
-		var dir := (b - a).normalized()
-		var p := a + dir * (at - walked)
-		if Rect2(Vector2(-10, -10), self.size + Vector2(20, 20)).has_point(p):
+	var at := phase
+	while at < shown:
+		var here_dir: Array = _along(pts, lengths, at)
+		var p: Vector2 = here_dir[0]
+		var dir: Vector2 = here_dir[1]
+		# Fade in at the start, out at the end (and at the lane's tip while it grows).
+		var fade := clampf(at / step, 0.0, 1.0) * clampf((shown - at) / step, 0.0, 1.0)
+		if fade > 0.02 and Rect2(Vector2(-10, -10), self.size + Vector2(20, 20)).has_point(p):
 			var side := Vector2(-dir.y, dir.x)
-			var shape := PackedVector2Array([p - dir * arm + side * arm, p + dir * arm * 0.6, p - dir * arm - side * arm])
-			draw_polyline(shape, INK, 3.0)
-			draw_polyline(shape, ROUTE, 1.5)
+			var arrow := PackedVector2Array([
+				p + dir * arm,
+				p - dir * arm * 0.4 + side * arm,
+				p - dir * arm * 0.05,
+				p - dir * arm * 0.4 - side * arm,
+			])
+			draw_colored_polygon(arrow, Color(CHEVRON, fade))
 		at += step
 
 
@@ -187,20 +244,10 @@ func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color("124e89"))
 	if texture != null:
 		draw_texture_rect(texture, Rect2(offset, map_size() * zoom), false)
-	# The route: gold chevrons over the circles of each leg, pointing the
-	# way (issue #251); a straight line for a leg with no traced path.
-	for leg in trip.get("legs", []):
-		var path := Travel.path(str(leg.from), str(leg.to))
-		if path.size() < 2:
-			var a := screen_pos(str(leg.from))
-			var b := screen_pos(str(leg.to))
-			draw_line(a, b, INK, 3.0)
-			draw_line(a, b, ROUTE, 1.0)
-			continue
-		var pts := PackedVector2Array()
-		for f in path:
-			pts.append(offset + f * map_size() * zoom)
-		_chevrons(pts)
+	# The route: a dark lane over the circles with white chevrons riding it
+	# towards the destination (issue #251).
+	if not trip.is_empty():
+		_route(_route_points())
 	var font := ThemeDB.fallback_font
 	for p in Travel.places():
 		var id := str(p.id)
