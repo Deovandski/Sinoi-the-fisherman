@@ -1,27 +1,38 @@
 extends Control
-## The market at Sinoi's place (issue #60): every fish in the backpack with
-## today's price here and how far it is from this market's usual price. Tap
-## a fish to leave it out; Sell sells the rest. Fish not sold stay in the
-## backpack for a market that pays more. After a trip, Sleep ends the day;
-## opened from the map, Back returns there.
+## The market at Sinoi's place (issue #60), as one counter (issue #245, like
+## Dredge's fishmonger and shipwright): icon tabs pick a stall, the stall's
+## counter is on top and Sinoi's backpack below. Tap a piece (or drag it) to
+## move it across: fish go up to be sold, gear comes down to be bought. The
+## Deal button settles everything at once; leaving changes nothing. A bigger
+## backpack and trinkets are picked from cards. After a trip, Sleep ends the
+## day; opened from the map, Back returns there. The rules live in
+## MarketCounter (scripts/map/market_counter.gd).
+
+const TABS := ["fish", "rods", "reels", "tackle", "bags", "trinkets"]
+const FIXED_H := 142.0   # everything on screen but the two grids, at most
 
 var _save: Dictionary
 var _place := ""
-var _day := 1
-var _bag: Backpack
-var _list: VBoxContainer
-var _rows := {}           # piece id -> Button (toggle: on = sell it)
-var _sell: Button
-var _note: HBoxContainer
+var _counter: MarketCounter
+var _tab := "fish"
+var _tabs := {}               # tab id -> Button
 var _purse: Money
+var _head: HFlowContainer     # the stall's name and its chips
+var _stall_view: BackpackView
+var _cards_scroll: ScrollContainer
+var _cards: VBoxContainer
+var _mine_view: BackpackView
+var _info: HBoxContainer
+var _all: Button
+var _deal: Button
+var _shown := {}              # the piece the chips are about (a gear stall)
 
 
 func _ready() -> void:
 	theme = UiTheme.build()
 	_save = SaveManager.data
 	_place = str(_save.get("location", Travel.start()))
-	_day = int(_save.play.get("day", 1))
-	_bag = Bags.backpack(_save.play)
+	_counter = MarketCounter.new(_save, _place)
 	Sound.music_for("world", _place, Seasons.now(_save))
 
 	var bg := ColorRect.new()
@@ -29,14 +40,19 @@ func _ready() -> void:
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 
+	var column := VBoxContainer.new()
+	column.set_anchors_preset(Control.PRESET_FULL_RECT)
+	column.offset_left = 3
+	column.offset_right = -3
+	column.offset_top = 2
+	column.offset_bottom = -10
+	column.add_theme_constant_override("separation", 3)
+	add_child(column)
+
 	var top := HBoxContainer.new()
-	top.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	top.offset_left = 2
-	top.offset_right = -2
-	top.offset_top = 2
-	top.offset_bottom = 15
 	top.add_theme_constant_override("separation", 4)
-	add_child(top)
+	top.custom_minimum_size = Vector2(0, 13)
+	column.add_child(top)
 	if not Market.after_trip:
 		top.add_child(UiParts.back_button(tr("< Map"), _to_map))
 	var title := Label.new()
@@ -44,284 +60,464 @@ func _ready() -> void:
 	title.add_theme_font_size_override("font_size", 10)
 	title.add_theme_color_override("font_color", Color("f3e3b3"))
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	title.clip_text = true
 	top.add_child(title)
 	_purse = Money.new(0, 8, Color("ffd166"))
 	top.add_child(_purse)
 
-	# The help line and the list share a column, so a line that wraps further
-	# in another language pushes the list down (issue #28).
-	var column := VBoxContainer.new()
-	column.set_anchors_preset(Control.PRESET_FULL_RECT)
-	column.offset_left = 4
-	column.offset_right = -4
-	column.offset_top = 17
-	column.offset_bottom = -50
-	column.add_theme_constant_override("separation", 3)
-	add_child(column)
-	var sub := UiParts.small_label(Color("c0cbdc"))
-	sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	sub.text = tr("%s. Prices change every day, and every market pays its own. Tap a fish to keep it.") % VrakiDate.text(_day)
-	column.add_child(sub)
+	# The stalls, as icons (like the place pop-up's buttons).
+	var tabs := HBoxContainer.new()
+	tabs.add_theme_constant_override("separation", 2)
+	column.add_child(tabs)
+	var group := ButtonGroup.new()
+	for id in TABS:
+		if id == "trinkets" and Roundies.owned(_save).is_empty():
+			continue
+		var b := Button.new()
+		b.toggle_mode = true
+		b.button_group = group
+		b.icon = _tab_icon(id)
+		b.tooltip_text = _tab_name(id)
+		b.focus_mode = Control.FOCUS_NONE
+		b.custom_minimum_size = Vector2(0, 20)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		b.button_pressed = id == _tab
+		b.pressed.connect(_pick_tab.bind(id))
+		tabs.add_child(b)
+		_tabs[id] = b
 
-	var scroll := ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	column.add_child(scroll)
-	_list = VBoxContainer.new()
-	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_list.add_theme_constant_override("separation", 2)
-	scroll.add_child(_list)
+	# The space a small backpack leaves goes above the counter, so the grids
+	# and the Deal button sit near the thumbs.
+	var gap := Control.new()
+	gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	column.add_child(gap)
 
-	_note = HBoxContainer.new()
-	_note.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	_note.offset_top = -48
-	_note.offset_bottom = -36
-	_note.alignment = BoxContainer.ALIGNMENT_CENTER
-	add_child(_note)
+	_head = HFlowContainer.new()
+	_head.add_theme_constant_override("h_separation", 3)
+	_head.add_theme_constant_override("v_separation", 2)
+	column.add_child(_head)
+
+	_stall_view = _view()
+	column.add_child(_stall_view)
+	_cards_scroll = ScrollContainer.new()
+	_cards_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_cards_scroll.visible = false
+	column.add_child(_cards_scroll)
+	_cards = VBoxContainer.new()
+	_cards.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_cards.add_theme_constant_override("separation", 2)
+	_cards_scroll.add_child(_cards)
+
+	var yours := UiParts.small_label(Color("9fc3d6"))
+	yours.text = tr("Your backpack")
+	column.add_child(yours)
+	_mine_view = _view()
+	column.add_child(_mine_view)
+
+	_info = HBoxContainer.new()
+	_info.alignment = BoxContainer.ALIGNMENT_CENTER
+	_info.custom_minimum_size = Vector2(0, 11)
+	column.add_child(_info)
 
 	var row := HBoxContainer.new()
-	row.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	row.offset_left = 4
-	row.offset_right = -4
-	row.offset_top = -34
-	row.offset_bottom = -12
-	row.add_theme_constant_override("separation", 4)
-	add_child(row)
-	_sell = Money.button(tr("Sell: %s"), [0], _on_sell)
-	_sell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(_sell)
+	row.add_theme_constant_override("separation", 3)
+	row.custom_minimum_size = Vector2(0, 22)
+	column.add_child(row)
+	_all = Button.new()
+	_all.text = tr("All fish")
+	_all.add_theme_font_size_override("font_size", 8)
+	_all.pressed.connect(_on_all_fish)
+	row.add_child(_all)
+	_deal = Money.button(tr("Sell: %s"), [0], _on_deal)
+	_deal.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(_deal)
 	if Market.after_trip:
 		var sleep := Button.new()
 		sleep.text = tr("Sleep")
 		sleep.add_theme_font_size_override("font_size", 8)
 		sleep.pressed.connect(_on_sleep)
 		row.add_child(sleep)
-	_build_rows()
+
+	_stall_view.tapped.connect(func(p): _down(p))
+	_stall_view.dropped_away.connect(func(p, at): _down(p, _mine_view.landing_for(str(p.item), int(p.rot), at), int(p.rot)))
+	_stall_view.dragging.connect(func(p, at): _mine_view.show_ghost(str(p.item), int(p.rot), at))
+	_stall_view.touched.connect(_about)
+	_stall_view.changed.connect(_refresh)
+	_mine_view.tapped.connect(func(p): _up(p))
+	_mine_view.dropped_away.connect(func(p, at): _up(p, _stall_view.landing_for(str(p.item), int(p.rot), at), int(p.rot)))
+	_mine_view.dragging.connect(func(p, at): _stall_view.show_ghost(str(p.item), int(p.rot), at))
+	_mine_view.touched.connect(_about)
+	_mine_view.changed.connect(_refresh)
+	_stall_view.dimmed = func(p: Dictionary) -> bool: return p.get("left", false)
+	resized.connect(_fit_cells)
+	_pick_tab(_tab)
 
 
-func _build_rows() -> void:
-	for child in _list.get_children():
-		child.queue_free()
-	_rows.clear()
-	var names: Array = FishCatalog.rewards().get("quality_names", ["Normal"])
-	for piece in _bag.fish():
-		var data: Dictionary = piece.get("data", {})
-		var fish := str(data.get("fish", piece.item))
-		data["fish"] = fish
-		var price := Market.price(data, _place, _day, Skills.market_bonus(_save))
-		# How today's price here compares with this market's usual one.
-		var change := roundi((Market.swing(_day, _place, fish) - 1.0) * 100.0)
-		var b := Button.new()
-		b.toggle_mode = true
-		b.button_pressed = Market.buys(_place, fish)
-		b.disabled = not Market.buys(_place, fish)
-		b.custom_minimum_size = Vector2(0, 22)
-		b.toggled.connect(func(_on: bool): _refresh())
-		var line := HBoxContainer.new()
-		line.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		line.offset_left = 3
-		line.offset_right = -4
-		line.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		line.add_theme_constant_override("separation", 4)
-		b.add_child(line)
-		var icon := TextureRect.new()
-		icon.texture = FishCatalog.art(fish, 16)
-		icon.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
-		icon.custom_minimum_size = Vector2(16, 16)
-		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		line.add_child(icon)
-		var what := UiParts.small_label(Color("eef6fa"))
-		var quality: String = names[clampi(int(data.get("quality", 0)), 0, names.size() - 1)]
-		what.text = "%s, %s, %.0f cm" % [FishCatalog.piece_name(piece), tr(quality), float(data.get("size_cm", 0))]
-		what.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		what.clip_text = true
-		what.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		line.add_child(what)
-		var cost := Money.new(price, 7, Color("ffd166"))
-		cost.interactive = false
-		cost.visible = price > 0
-		line.add_child(cost)
-		var trend := UiParts.small_label(Color("63c74d") if change > 3 else (Color("e43b44") if change < -3 else Color("ffd166")))
-		trend.text = ("+%d%%" % change) if change >= 0 else ("%d%%" % change)
-		if Market.is_hash(fish):
-			trend.text = tr("trophy") if Market.wants_hash(_place) else tr("not wanted")
-			trend.add_theme_color_override("font_color", Color("b55088") if Market.wants_hash(_place) else Color("5a6988"))
-		trend.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		line.add_child(trend)
-		b.set_meta("piece", piece)
-		b.set_meta("price", price)
-		_list.add_child(b)
-		_rows[int(piece.id)] = b
-	if _bag.fish().is_empty():
-		var empty := UiParts.small_label(Color("c0cbdc"))
-		empty.text = tr("Nothing to sell: the backpack is empty.")
-		_list.add_child(empty)
-	# Trinkets from the White Roundies (issue #161): one at a time.
-	var mine := Roundies.owned(_save)
-	if not mine.is_empty():
-		var head := UiParts.small_label(Color("f3e3b3"))
-		head.text = tr("Trinkets")
-		_list.add_child(head)
-		for t in Roundies.keepsakes():
-			var n := int(mine.get(str(t.id), 0))
-			if n <= 0:
-				continue
-			var b := Money.button(tr("Sell 1 %s (%d left): %s") % [tr(str(t.name)), n, "%s"], [int(t.get("pearls", 0))], _sell_trinket.bind(str(t.id)), 7)
-			_list.add_child(b)
-	_build_bags()
-	_build_gear()
+func _view() -> BackpackView:
+	var v := BackpackView.new()
+	v.trades = true
+	v.show_hand = false
+	return v
+
+
+## Fits both grids on the screen: the biggest cell (16 px at most) that
+## leaves room for everything else.
+func _fit_cells() -> void:
+	var rows := MarketCounter.ROWS + _counter.mine.size.y
+	var cols := maxi(_counter.mine.size.x, MarketCounter.ROWS)
+	var c := mini(BackpackView.CELL, floori((size.x - 10.0) / cols))
+	c = mini(c, floori((size.y - FIXED_H) / rows))
+	c = maxi(c, 8)
+	for v in [_stall_view, _mine_view]:
+		v.max_cell = c
+		v.queue_redraw()
+	_stall_view.custom_minimum_size = Vector2(0, MarketCounter.ROWS * c + 4)
+	_mine_view.custom_minimum_size = Vector2(0, _counter.mine.size.y * c + 4)
+	_cards_scroll.custom_minimum_size = Vector2(0, MarketCounter.ROWS * c + 4)
+
+
+func _tab_name(id: String) -> String:
+	match id:
+		"fish":
+			return tr("Fish")
+		"rods":
+			return tr("Rods")
+		"reels":
+			return tr("Reels")
+		"tackle":
+			return tr("Tackle")
+		"bags":
+			return tr("Backpacks")
+	return tr("Trinkets")
+
+
+## "9 x 8", kept in reading order in right-to-left languages.
+static func _size_text(s: Vector2i) -> String:
+	return "\u2066%d × %d\u2069" % [s.x, s.y]
+
+
+static func _tab_icon(id: String) -> Texture2D:
+	match id:
+		"fish":
+			return FishCatalog.art("sanbi", 16)
+		"rods":
+			return Gear.icon("rod_light_pearl")
+		"reels":
+			return Gear.icon("reel_pearl")
+		"tackle":
+			return Gear.icon("tackle_gilded_hook")
+		"bags":
+			return HudIcons.icon("backpack")
+	return HudIcons.icon("trinket")
+
+
+func _pick_tab(id: String) -> void:
+	_tab = id
+	if _tabs.has(id):
+		_tabs[id].button_pressed = true
+	_shown = {}
+	var cards := id == "bags" or id == "trinkets"
+	_stall_view.visible = not cards
+	_cards_scroll.visible = cards
+	_all.visible = id == "fish"
+	if not cards:
+		_stall_view.bag = _counter.stalls[id]
+		var first: Array = (_counter.stalls[id] as Backpack).placed().filter(func(p): return not p.get("left", false))
+		if id != "fish" and not first.is_empty():
+			_shown = first[0]
+	_mine_view.bag = _counter.mine
+	_fit_cells()
+	_build_cards()
+	_say("")
 	_refresh()
 
 
-## Backpacks (issue #192): Sinoi's, then the bigger ones this market sells.
-func _build_bags() -> void:
-	var head := UiParts.small_label(Color("f3e3b3"))
-	head.text = tr("Backpacks")
-	_list.add_child(head)
-	var have := Bags.current(_save.play)
-	var hs := Bags.size_of(have)
-	var mine := UiParts.small_label(Color("c0cbdc"))
-	mine.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	mine.text = tr("Yours: %s, %d x %d. %s") % [tr(str(have.name)), hs.x, hs.y, tr(str(have.get("about", "")))]
-	_list.add_child(mine)
-	var purse := int(_save.get("pearls", 0))
-	for b in Bags.better(_save.play):
-		var s := Bags.size_of(b)
-		var price := int(b.get("pearls", 0))
-		var line := HBoxContainer.new()
-		line.add_theme_constant_override("separation", 4)
-		var what := UiParts.small_label(Color("eef6fa"))
-		what.text = tr("%s, %d x %d. %s") % [tr(str(b.name)), s.x, s.y, tr(str(b.get("about", "")))]
-		what.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		what.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		what.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		line.add_child(what)
-		var buy := Money.button(tr("Buy: %s"), [price], _buy_bag.bind(str(b.id)), 7)
-		buy.disabled = purse < price
-		buy.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		line.add_child(buy)
-		_list.add_child(line)
+# --- Moving pieces ---------------------------------------------------------------------------
+
+func _up(piece: Dictionary, cell := Vector2i(-1, -1), rot := -1) -> void:
+	_stall_view.show_ghost("", 0, Vector2.ZERO)
+	var why := _counter.move_up(piece, _tab, cell, rot)
+	_moved(why, piece)
 
 
-func _buy_bag(id: String) -> void:
-	if not Bags.buy(_save, id):
-		return
-	Sound.play("coins")
-	_bag = Bags.backpack(_save.play)
-	SaveManager.save_local()
-	for child in _note.get_children():
-		_note.remove_child(child)
-		child.queue_free()
-	var note := UiParts.small_label(Color("ffd166"))
-	note.text = tr("Sinoi now carries the %s.") % tr(str(Bags.current(_save.play).name))
-	_note.add_child(note)
-	_build_rows()
+func _down(piece: Dictionary, cell := Vector2i(-1, -1), rot := -1) -> void:
+	_mine_view.show_ghost("", 0, Vector2.ZERO)
+	var why := _counter.move_down(piece, _tab, cell, rot)
+	_moved(why, piece)
 
 
-## Rods, reels and tackle (issue #45): what Sinoi carries, then what this
-## market sells him. A new rod or reel replaces his; it all goes in the backpack.
-func _build_gear() -> void:
-	var head := UiParts.small_label(Color("f3e3b3"))
-	head.text = tr("Rods, reels and tackle")
-	_list.add_child(head)
-	var have := Gear.carried(_bag)
-	var mine := UiParts.small_label(Color("c0cbdc"))
-	mine.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	var names: Array = [tr(str(have.rod.name))]
-	if not (have.reel as Dictionary).is_empty():
-		names.append(tr(str(have.reel.name)))
-	for t in have.tackle:
-		names.append(tr(str(t.name)))
-	mine.text = tr("Yours: %s. %s") % [", ".join(names), Gear.lands_text(str(have.rod.get("weight", "light")))]
-	_list.add_child(mine)
-	var offers := Gear.offers(_bag)
-	var purse := int(_save.get("pearls", 0))
-	for group in ["rods", "reels", "tackle"]:
-		for e in offers[group]:
-			var price := int(e.get("pearls", 0))
-			var line := HBoxContainer.new()
-			line.add_theme_constant_override("separation", 4)
-			var what := UiParts.small_label(Color("eef6fa"))
-			what.text = "%s. %s" % [tr(str(e.name)), Gear.about(e)]
-			what.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			what.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			what.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-			line.add_child(what)
-			var buy := Money.button(tr("Buy: %s"), [price], _buy_gear.bind(str(e.id)), 7)
-			buy.disabled = purse < price
-			buy.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-			line.add_child(buy)
-			_list.add_child(line)
-
-
-func _buy_gear(id: String) -> void:
-	var why := Gear.buy(_save, id)
-	for child in _note.get_children():
-		_note.remove_child(child)
-		child.queue_free()
-	var note := UiParts.small_label(Color("ffd166"))
+func _moved(why: String, piece: Dictionary) -> void:
 	if why == "":
-		Sound.play("coins")
-		_bag = Bags.backpack(_save.play)
-		SaveManager.save_local()
-		note.text = tr("Sinoi now carries the %s.") % tr(str(Gear.entry(id).name))
-	elif why == "room":
-		note.text = tr("No room in the backpack for it.")
-		note.add_theme_color_override("font_color", Color("e43b44"))
+		Sound.play("ui_tap")
+		_about(piece)
 	else:
-		return
-	_note.add_child(note)
-	_build_rows()
+		_say(why, Color("e43b44"))
+	_stall_view.bag = _counter.stalls.get(_tab, _counter.stalls.fish)
+	_mine_view.bag = _counter.mine
+	_refresh()
 
 
-func _sell_trinket(id: String) -> void:
-	var kept := Roundies.sell(_save, id)
-	if kept < 0:
+func _on_all_fish() -> void:
+	var before := _counter.fish_count()
+	_counter.all_fish_up()
+	if _counter.fish_count() == before and not _counter.mine.fish().is_empty():
+		_say(tr("The crate is full: sell these first"), Color("e43b44"))
+	else:
+		Sound.play("ui_tap")
+	_stall_view.queue_redraw()
+	_mine_view.queue_redraw()
+	_refresh()
+
+
+# --- What's shown ------------------------------------------------------------------------------
+
+## The line under the backpack: what the touched piece is and what it's worth.
+func _about(piece: Dictionary) -> void:
+	var item := str(piece.item)
+	if Gear.is_gear(item):
+		var e := Gear.entry(item)
+		if piece.get("left", false):
+			_say(tr("Left behind: %s") % tr(str(e.name)))
+		elif piece.get("for_sale", false):
+			_say_money("%s: %s" % [tr(str(e.name)), "%s"], MarketCounter.gear_price(item))
+		else:
+			_say(tr("Yours: %s") % tr(str(e.name)))
+		if MarketCounter.tab_of(item) == _tab:
+			_shown = piece
+			_refresh()
 		return
-	Sound.play("coin")
-	SaveManager.save_local()
-	for child in _note.get_children():
-		_note.remove_child(child)
+	var data: Dictionary = piece.get("data", {})
+	var names: Array = FishCatalog.rewards().get("quality_names", ["Normal"])
+	var quality: String = names[clampi(int(data.get("quality", 0)), 0, names.size() - 1)]
+	var what := "%s, %s, %.0f cm" % [FishCatalog.piece_name(piece), tr(quality), float(data.get("size_cm", 0))]
+	var price := _counter.fish_price(piece)
+	if price <= 0:
+		_say(what + " · " + tr("not wanted"))
+	else:
+		_say_money(what + ": %s", price)
+
+
+func _clear_info() -> void:
+	for child in _info.get_children():
+		_info.remove_child(child)
 		child.queue_free()
-	_note.add_child(Money.text(tr("Sold for %s."), [kept], 8, Color("ffd166")))
-	_build_rows()
 
 
-func _chosen() -> Array:
-	var out := []
-	for id in _rows:
-		if _rows[id].button_pressed:
-			out.append(_rows[id].get_meta("piece"))
-	return out
+func _say(text: String, color := Color("c0cbdc")) -> void:
+	_clear_info()
+	var label := UiParts.small_label(color)
+	label.text = text
+	label.clip_text = true
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_info.add_child(label)
 
 
+func _say_money(format: String, amount: int, color := Color("eef6fa")) -> void:
+	_clear_info()
+	_info.add_child(Money.text(format, [amount], 7, color, false))
+
+
+## The stall's heading: its name, then its chips (today's prices on the fish
+## stall; what the picked piece does on a gear stall).
+func _build_head() -> void:
+	for child in _head.get_children():
+		_head.remove_child(child)
+		child.queue_free()
+	var name := UiParts.small_label(Color("f3e3b3"))
+	name.text = _tab_name(_tab)
+	_head.add_child(name)
+	var on_about := func(line: String): _say(line)
+	if _tab == "fish":
+		var seen := {}
+		for p in _counter.mine.fish() + (_counter.stalls.fish as Backpack).pieces:
+			var fish := str(p.get("data", {}).get("fish", p.item))
+			if seen.has(fish):
+				continue
+			seen[fish] = true
+			_head.add_child(BuffChips.make(_fish_chip(fish), on_about, _trend_color(fish)))
+	elif _tab in MarketCounter.GEAR_TABS and not _shown.is_empty():
+		for chip in BuffChips.of(Gear.entry(str(_shown.item))):
+			_head.add_child(BuffChips.make(chip, on_about))
+
+
+## Today's price for `fish` here against this market's usual one.
+func _fish_chip(fish: String) -> Dictionary:
+	var shown := tr(str(FishCatalog.entry(fish).get("name", fish)))
+	var art := FishCatalog.art(fish, 16)
+	if Market.is_hash(fish):
+		if not Market.wants_hash(_place):
+			return {"icon": art, "text": "✕", "about": tr("This market doesn't buy Hash fish")}
+		return {"icon": art, "text": _trend(fish), "about": tr("%s: a trophy here, %s against the usual price today.") % [shown, _trend(fish)]}
+	return {"icon": art, "text": _trend(fish), "about": tr("%s: %s against this market's usual price today.") % [shown, _trend(fish)]}
+
+
+func _trend(fish: String) -> String:
+	var change := roundi((Market.swing(_counter.day, _place, fish) - 1.0) * 100.0)
+	return ("+%d%%" % change) if change >= 0 else ("%d%%" % change)
+
+
+func _trend_color(fish: String) -> Color:
+	if Market.is_hash(fish):
+		return Color("b55088") if Market.wants_hash(_place) else Color("5a6988")
+	var change := roundi((Market.swing(_counter.day, _place, fish) - 1.0) * 100.0)
+	return Color("63c74d") if change > 3 else (Color("e43b44") if change < -3 else Color("ffd166"))
+
+
+## The cards of the Backpacks and Trinkets stalls.
+func _build_cards() -> void:
+	for child in _cards.get_children():
+		_cards.remove_child(child)
+		child.queue_free()
+	if _tab == "bags":
+		var have := Bags.current(_save.play)
+		_cards.add_child(_card(_bag_pic(Bags.size_of(have)), "%s, %s" % [tr(str(have.name)), _size_text(Bags.size_of(have))], -1, tr("Yours"), false, Callable()))
+		for b in Bags.better(_save.play):
+			var s := Bags.size_of(b)
+			var id := str(b.id)
+			_cards.add_child(_card(_bag_pic(s), "%s, %s" % [tr(str(b.name)), _size_text(s)], int(b.get("pearls", 0)), "", _counter.bag_id == id, func():
+				var why := _counter.pick_bag(id)
+				if why != "":
+					_say(why, Color("e43b44"))
+				else:
+					Sound.play("ui_tap")
+					_say(tr(str(b.get("about", ""))))
+				_mine_view.bag = _counter.mine
+				_fit_cells()
+				_build_cards()
+				_refresh()))
+		if Bags.better(_save.play).is_empty():
+			var done := UiParts.small_label(Color("c0cbdc"))
+			done.text = tr("The biggest backpack there is.")
+			_cards.add_child(done)
+	elif _tab == "trinkets":
+		var mine := Roundies.owned(_save)
+		for t in Roundies.keepsakes():
+			var have := int(mine.get(str(t.id), 0))
+			if have <= 0:
+				continue
+			var id := str(t.id)
+			var picked := int(_counter.trinkets.get(id, 0))
+			_cards.add_child(_card(HudIcons.icon("trinket"), tr(str(t.name)), int(t.get("pearls", 0)), "%d / %d" % [picked, have], picked > 0, func():
+				_counter.pick_trinket(id)
+				Sound.play("ui_tap")
+				_build_cards()
+				_refresh()))
+
+
+func _card(pic: Texture2D, words: String, price: int, note: String, picked: bool, on_press: Callable) -> Button:
+	var b := Button.new()
+	b.custom_minimum_size = Vector2(0, 20)
+	b.focus_mode = Control.FOCUS_NONE
+	if picked:
+		b.add_theme_color_override("font_color", Color("ffd166"))
+		var box := StyleBoxFlat.new()
+		box.bg_color = Color("262b44")
+		box.border_color = Color("ffd166")
+		box.set_border_width_all(1)
+		box.set_corner_radius_all(3)
+		for state in ["normal", "hover", "pressed"]:
+			b.add_theme_stylebox_override(state, box)
+	if on_press.is_valid():
+		b.pressed.connect(on_press)
+	else:
+		b.disabled = true
+	var row := HBoxContainer.new()
+	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	row.offset_left = 3
+	row.offset_right = -3
+	row.add_theme_constant_override("separation", 4)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(row)
+	var icon := TextureRect.new()
+	icon.texture = pic
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	icon.custom_minimum_size = Vector2(28, 16)
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(icon)
+	var what := UiParts.small_label(Color("eef6fa"))
+	what.text = words
+	what.clip_text = true
+	what.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	what.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(what)
+	if note != "":
+		var n := UiParts.small_label(Color("9fc3d6"))
+		n.text = note
+		n.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_child(n)
+	if price >= 0:
+		var cost := Money.new(price, 7, Color("ffd166"))
+		cost.interactive = false
+		row.add_child(cost)
+	return b
+
+
+## A backpack's grid, 2 px a cell, for its card.
+static func _bag_pic(s: Vector2i) -> Texture2D:
+	var img := Image.create(s.x * 3 + 1, s.y * 3 + 1, false, Image.FORMAT_RGBA8)
+	img.fill(Color("8b9bb4"))
+	for y in s.y:
+		for x in s.x:
+			img.fill_rect(Rect2i(x * 3 + 1, y * 3 + 1, 2, 2), Color("16324a"))
+	return ImageTexture.create_from_image(img)
+
+
+## The purse, the heading and the Deal button.
 func _refresh() -> void:
-	var total := 0
-	var count := 0
-	for id in _rows:
-		if _rows[id].button_pressed:
-			total += int(_rows[id].get_meta("price"))
-			count += 1
-	Money.relabel(_sell, tr_n("Sell %d fish: %s", "Sell %d fish: %s", count) % [count, "%s"], [total])
-	_sell.disabled = count == 0
-	_sell.queue_redraw()
 	_purse.amount = int(_save.get("pearls", 0))
-
-
-func _on_sell() -> void:
-	var sale := Market.sell(_save, _bag, _chosen(), _place)
-	var earned := int(sale.earned)
-	Sound.play("coins" if earned >= 20 else "coin")
-	_save.play.backpack = _bag.to_dict()
-	SaveManager.save_local()
-	for child in _note.get_children():
-		_note.remove_child(child)
-		child.queue_free()
-	if int(sale.forway) > 0:
-		_note.add_child(Money.text(tr("Sold for %s; Forway took %s."), [earned, int(sale.forway)], 8, Color("ffd166")))
+	_build_head()
+	var fish := _counter.fish_count()
+	var selling := fish > 0 or _counter.trinket_total() > 0
+	var buying := _counter.cost() > 0
+	var net := _counter.net()
+	_deal.disabled = not _counter.pending() or not _counter.can_afford()
+	if not _counter.pending():
+		Money.plain(_deal, tr("Nothing on the counter"))
+	elif selling and buying:
+		if net >= 0:
+			Money.relabel(_deal, tr("Deal: you get %s"), [net])
+		else:
+			Money.relabel(_deal, tr("Deal: you pay %s"), [-net])
+	elif buying:
+		Money.relabel(_deal, tr("Buy: %s"), [_counter.cost()])
+	elif fish > 0 and _counter.trinket_total() == 0:
+		Money.relabel(_deal, tr_n("Sell %d fish: %s", "Sell %d fish: %s", fish) % [fish, "%s"], [_counter.fish_total()])
 	else:
-		_note.add_child(Money.text(tr("Sold for %s."), [earned], 8, Color("ffd166")))
-	_build_rows()
+		Money.relabel(_deal, tr("Sell: %s"), [_counter.fish_total() + _counter.trinket_total()])
+	_deal.queue_redraw()
+	_stall_view.queue_redraw()
+	_mine_view.queue_redraw()
+
+
+func _on_deal() -> void:
+	var had := Bags.current(_save.play)
+	var bought := []
+	for p in _counter.mine.pieces:
+		if p.get("for_sale", false):
+			bought.append(tr(str(Gear.entry(str(p.item)).name)))
+	var out := _counter.deal()
+	if out.is_empty():
+		return
+	Sound.play("coins" if int(out.earned) >= 20 or int(out.paid) > 0 else "coin")
+	SaveManager.save_local()
+	_pick_tab(_tab)   # the stalls are restocked
+	_shown_after_deal(out, had, bought)
+
+
+## What the deal did, on the line under the backpack.
+func _shown_after_deal(out: Dictionary, had: Dictionary, bought: Array) -> void:
+	if int(out.forway) > 0:
+		_clear_info()
+		_info.add_child(Money.text(tr("Sold for %s; Forway took %s."), [int(out.earned), int(out.forway)], 7, Color("ffd166"), false))
+	elif int(out.earned) > 0:
+		_say_money(tr("Sold for %s."), int(out.earned), Color("ffd166"))
+	elif Bags.current(_save.play) != had:
+		_say(tr("Sinoi now carries the %s.") % tr(str(Bags.current(_save.play).name)), Color("ffd166"))
+	elif not bought.is_empty():
+		_say(tr("Sinoi now carries the %s.") % bought[0], Color("ffd166"))
 
 
 ## Home or an inn (issue #126).

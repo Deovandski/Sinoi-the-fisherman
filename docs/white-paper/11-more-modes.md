@@ -17,6 +17,8 @@ These come from the decisions already made (chapters 02 and 04), so a new mode d
 
 ## Research: what mobile games do with touch
 
+Research by Deovandski and Claude: Deovandski asked for a Flappy Bird style run and a lane runner and pointed to his own mini-games; Claude went through the rest.
+
 | Game | The interaction | What we'd take |
 | --- | --- | --- |
 | Flappy Bird | Tap anywhere and the bird flaps up; stop and it falls. Pipes come from the right with a small gap. Researchers at NYU showed that gravity, flap speed, gap size and spacing alone move it from impossible to easy. | **Leap Run** (Deo's request): tap-to-rise through gaps, tuned by the same few numbers |

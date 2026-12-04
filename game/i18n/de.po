@@ -170,6 +170,7 @@ msgid "No room to turn it here"
 msgstr "Hier ist kein Platz zum Drehen"
 
 #: scripts/backpack/backpack_view.gd
+#: scripts/map/market_counter.gd
 msgid "Sinoi keeps his gear"
 msgstr "Sinoi behält seine Ausrüstung"
 
@@ -199,6 +200,7 @@ msgid "Lands any fish."
 msgstr "Landet jeden Fisch."
 
 #: scripts/backpack/gear.gd
+#: scripts/ui/buff_chips.gd
 #, c-format
 msgid "Fights %d%% easier."
 msgstr "Kämpfe %d%% leichter."
@@ -1238,6 +1240,44 @@ msgstr "+%d Fischgespür"
 msgid "+%d%% market prices"
 msgstr "+%d%% Marktpreise"
 
+#: scripts/map/market_counter.gd
+msgid "Fish go to the fish buyer"
+msgstr "Fische gehen zum Fischhändler"
+
+#: scripts/map/market_counter.gd
+#: scripts/market_screen.gd
+msgid "This market doesn't buy Hash fish"
+msgstr "Dieser Markt kauft keine Hash-Fische"
+
+#: scripts/map/market_counter.gd
+#: scripts/market_screen.gd
+msgid "The crate is full: sell these first"
+msgstr "Die Kiste ist voll: erst diese verkaufen"
+
+#: scripts/map/market_counter.gd
+msgid "No room in the backpack for it."
+msgstr "Kein Platz im Rucksack dafür."
+
+#: scripts/map/market_counter.gd
+msgid "Not enough money for it yet"
+msgstr "Noch nicht genug Geld dafür"
+
+#: scripts/map/market_counter.gd
+msgid "No room on the counter"
+msgstr "Kein Platz auf der Theke"
+
+#: scripts/map/market_counter.gd
+msgid "No room to put his old one back"
+msgstr "Kein Platz, um seine alte zurückzulegen"
+
+#: scripts/map/market_counter.gd
+msgid "Not sold here"
+msgstr "Hier nicht zu haben"
+
+#: scripts/map/market_counter.gd
+msgid "Take things out of the new room first"
+msgstr "Erst den neuen Platz wieder leeren"
+
 #: scripts/map/seasons.gd
 #: scripts/map/weather.gd
 #, c-format
@@ -1332,9 +1372,12 @@ msgid "%s market"
 msgstr "Markt von %s"
 
 #: scripts/market_screen.gd
-#, c-format
-msgid "%s. Prices change every day, and every market pays its own. Tap a fish to keep it."
-msgstr "%s. Die Preise ändern sich jeden Tag, und jeder Markt zahlt seine eigenen. Tippe einen Fisch an, um ihn zu behalten."
+msgid "Your backpack"
+msgstr "Dein Rucksack"
+
+#: scripts/market_screen.gd
+msgid "All fish"
+msgstr "Alle Fische"
 
 #: scripts/market_screen.gd
 #, c-format
@@ -1342,16 +1385,24 @@ msgid "Sell: %s"
 msgstr "Verkaufen: %s"
 
 #: scripts/market_screen.gd
-msgid "trophy"
-msgstr "Trophäe"
+msgid "Fish"
+msgstr "Fische"
 
 #: scripts/market_screen.gd
-msgid "not wanted"
-msgstr "unerwünscht"
+msgid "Rods"
+msgstr "Ruten"
 
 #: scripts/market_screen.gd
-msgid "Nothing to sell: the backpack is empty."
-msgstr "Nichts zu verkaufen: Der Rucksack ist leer."
+msgid "Reels"
+msgstr "Rollen"
+
+#: scripts/market_screen.gd
+msgid "Tackle"
+msgstr "Zubehör"
+
+#: scripts/market_screen.gd
+msgid "Backpacks"
+msgstr "Rucksäcke"
 
 #: scripts/market_screen.gd
 #: scripts/sinoi_screen.gd
@@ -1360,50 +1411,54 @@ msgstr "Krimskrams"
 
 #: scripts/market_screen.gd
 #, c-format
-msgid "Sell 1 %s (%d left): %s"
-msgstr "1 %s verkaufen (%d übrig): %s"
-
-#: scripts/market_screen.gd
-msgid "Backpacks"
-msgstr "Rucksäcke"
+msgid "Left behind: %s"
+msgstr "Zurückgelassen: %s"
 
 #: scripts/market_screen.gd
 #, c-format
-msgid "Yours: %s, %d x %d. %s"
-msgstr "Deiner: %s, %d × %d. %s"
+msgid "Yours: %s"
+msgstr "Deins: %s"
+
+#: scripts/market_screen.gd
+msgid "not wanted"
+msgstr "unerwünscht"
 
 #: scripts/market_screen.gd
 #, c-format
-msgid "%s, %d x %d. %s"
-msgstr "%s, %d × %d. %s"
+msgid "%s: a trophy here, %s against the usual price today."
+msgstr "%s: hier eine Trophäe, heute %s gegenüber dem üblichen Preis."
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "%s: %s against this market's usual price today."
+msgstr "%s: heute %s gegenüber dem üblichen Preis dieses Markts."
+
+#: scripts/market_screen.gd
+msgid "Yours"
+msgstr "Deins"
+
+#: scripts/market_screen.gd
+msgid "The biggest backpack there is."
+msgstr "Der größte Rucksack, den es gibt."
+
+#: scripts/market_screen.gd
+msgid "Nothing on the counter"
+msgstr "Nichts auf der Theke"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Deal: you get %s"
+msgstr "Handel: du bekommst %s"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Deal: you pay %s"
+msgstr "Handel: du zahlst %s"
 
 #: scripts/market_screen.gd
 #, c-format
 msgid "Buy: %s"
 msgstr "Kaufen: %s"
-
-#: scripts/market_screen.gd
-#, c-format
-msgid "Sinoi now carries the %s."
-msgstr "Sinoi trägt jetzt den %s."
-
-#: scripts/market_screen.gd
-msgid "Rods, reels and tackle"
-msgstr "Ruten, Rollen und Zubehör"
-
-#: scripts/market_screen.gd
-#, c-format
-msgid "Yours: %s. %s"
-msgstr "Deins: %s. %s"
-
-#: scripts/market_screen.gd
-msgid "No room in the backpack for it."
-msgstr "Kein Platz im Rucksack dafür."
-
-#: scripts/market_screen.gd
-#, c-format
-msgid "Sold for %s."
-msgstr "Verkauft für %s."
 
 #: scripts/market_screen.gd
 #, c-format
@@ -1416,6 +1471,16 @@ msgstr[1] "%d Fische verkaufen: %s"
 #, c-format
 msgid "Sold for %s; Forway took %s."
 msgstr "Verkauft für %s; Forway hat %s genommen."
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sold for %s."
+msgstr "Verkauft für %s."
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sinoi now carries the %s."
+msgstr "Sinoi trägt jetzt den %s."
 
 #: scripts/play_map.gd
 #, c-format

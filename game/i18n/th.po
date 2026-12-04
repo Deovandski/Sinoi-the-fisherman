@@ -169,6 +169,7 @@ msgid "No room to turn it here"
 msgstr "ไม่มีที่ให้หมุนตรงนี้"
 
 #: scripts/backpack/backpack_view.gd
+#: scripts/map/market_counter.gd
 msgid "Sinoi keeps his gear"
 msgstr "ซีนอยเก็บอุปกรณ์ของเขาไว้"
 
@@ -198,6 +199,7 @@ msgid "Lands any fish."
 msgstr "ดึงปลาได้ทุกตัว"
 
 #: scripts/backpack/gear.gd
+#: scripts/ui/buff_chips.gd
 #, c-format
 msgid "Fights %d%% easier."
 msgstr "การต่อสู้ง่ายขึ้น %d%%"
@@ -1233,6 +1235,44 @@ msgstr "+%d สัมผัสปลา"
 msgid "+%d%% market prices"
 msgstr "+%d%% ราคาตลาด"
 
+#: scripts/map/market_counter.gd
+msgid "Fish go to the fish buyer"
+msgstr "ปลาต้องไปที่คนรับซื้อปลา"
+
+#: scripts/map/market_counter.gd
+#: scripts/market_screen.gd
+msgid "This market doesn't buy Hash fish"
+msgstr "ตลาดนี้ไม่รับซื้อปลาแฮช"
+
+#: scripts/map/market_counter.gd
+#: scripts/market_screen.gd
+msgid "The crate is full: sell these first"
+msgstr "ลังเต็มแล้ว: ขายพวกนี้ก่อน"
+
+#: scripts/map/market_counter.gd
+msgid "No room in the backpack for it."
+msgstr "ไม่มีที่ในกระเป๋าเป้แล้ว"
+
+#: scripts/map/market_counter.gd
+msgid "Not enough money for it yet"
+msgstr "เงินยังไม่พอ"
+
+#: scripts/map/market_counter.gd
+msgid "No room on the counter"
+msgstr "ไม่มีที่บนเคาน์เตอร์"
+
+#: scripts/map/market_counter.gd
+msgid "No room to put his old one back"
+msgstr "ไม่มีที่จะใส่อันเก่าคืน"
+
+#: scripts/map/market_counter.gd
+msgid "Not sold here"
+msgstr "ที่นี่ไม่ขาย"
+
+#: scripts/map/market_counter.gd
+msgid "Take things out of the new room first"
+msgstr "เอาของออกจากที่ว่างใหม่ก่อน"
+
 #: scripts/map/seasons.gd
 #: scripts/map/weather.gd
 #, c-format
@@ -1327,9 +1367,12 @@ msgid "%s market"
 msgstr "ตลาด %s"
 
 #: scripts/market_screen.gd
-#, c-format
-msgid "%s. Prices change every day, and every market pays its own. Tap a fish to keep it."
-msgstr "%s ราคาเปลี่ยนทุกวัน และแต่ละตลาดให้ราคาไม่เท่ากัน แตะปลาเพื่อเก็บไว้"
+msgid "Your backpack"
+msgstr "กระเป๋าเป้ของคุณ"
+
+#: scripts/market_screen.gd
+msgid "All fish"
+msgstr "ปลาทั้งหมด"
 
 #: scripts/market_screen.gd
 #, c-format
@@ -1337,16 +1380,24 @@ msgid "Sell: %s"
 msgstr "ขาย: %s"
 
 #: scripts/market_screen.gd
-msgid "trophy"
-msgstr "ถ้วยรางวัล"
+msgid "Fish"
+msgstr "ปลา"
 
 #: scripts/market_screen.gd
-msgid "not wanted"
-msgstr "ไม่รับซื้อ"
+msgid "Rods"
+msgstr "คันเบ็ด"
 
 #: scripts/market_screen.gd
-msgid "Nothing to sell: the backpack is empty."
-msgstr "ไม่มีอะไรจะขาย: เป้ว่างเปล่า"
+msgid "Reels"
+msgstr "รอก"
+
+#: scripts/market_screen.gd
+msgid "Tackle"
+msgstr "เหยื่อและตะขอ"
+
+#: scripts/market_screen.gd
+msgid "Backpacks"
+msgstr "เป้"
 
 #: scripts/market_screen.gd
 #: scripts/sinoi_screen.gd
@@ -1355,50 +1406,54 @@ msgstr "ของกระจุกกระจิก"
 
 #: scripts/market_screen.gd
 #, c-format
-msgid "Sell 1 %s (%d left): %s"
-msgstr "ขาย %s 1 ชิ้น (เหลือ %d): %s"
-
-#: scripts/market_screen.gd
-msgid "Backpacks"
-msgstr "เป้"
+msgid "Left behind: %s"
+msgstr "ทิ้งไว้: %s"
 
 #: scripts/market_screen.gd
 #, c-format
-msgid "Yours: %s, %d x %d. %s"
-msgstr "ของคุณ: %s, %d × %d %s"
+msgid "Yours: %s"
+msgstr "ของคุณ: %s"
+
+#: scripts/market_screen.gd
+msgid "not wanted"
+msgstr "ไม่รับซื้อ"
 
 #: scripts/market_screen.gd
 #, c-format
-msgid "%s, %d x %d. %s"
-msgstr "%s, %d × %d %s"
+msgid "%s: a trophy here, %s against the usual price today."
+msgstr "%s: ที่นี่เป็นถ้วยรางวัล วันนี้ %s เทียบกับราคาปกติ"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "%s: %s against this market's usual price today."
+msgstr "%s: วันนี้ %s เทียบกับราคาปกติของตลาดนี้"
+
+#: scripts/market_screen.gd
+msgid "Yours"
+msgstr "ของคุณ"
+
+#: scripts/market_screen.gd
+msgid "The biggest backpack there is."
+msgstr "กระเป๋าเป้ใหญ่ที่สุดแล้ว"
+
+#: scripts/market_screen.gd
+msgid "Nothing on the counter"
+msgstr "ไม่มีอะไรบนเคาน์เตอร์"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Deal: you get %s"
+msgstr "ตกลง: คุณได้ %s"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Deal: you pay %s"
+msgstr "ตกลง: คุณจ่าย %s"
 
 #: scripts/market_screen.gd
 #, c-format
 msgid "Buy: %s"
 msgstr "ซื้อ: %s"
-
-#: scripts/market_screen.gd
-#, c-format
-msgid "Sinoi now carries the %s."
-msgstr "ตอนนี้ซีนอยสะพาย %s"
-
-#: scripts/market_screen.gd
-msgid "Rods, reels and tackle"
-msgstr "คันเบ็ด รอก และอุปกรณ์"
-
-#: scripts/market_screen.gd
-#, c-format
-msgid "Yours: %s. %s"
-msgstr "ของคุณ: %s %s"
-
-#: scripts/market_screen.gd
-msgid "No room in the backpack for it."
-msgstr "ไม่มีที่ในกระเป๋าเป้แล้ว"
-
-#: scripts/market_screen.gd
-#, c-format
-msgid "Sold for %s."
-msgstr "ขายได้ %s"
 
 #: scripts/market_screen.gd
 #, c-format
@@ -1410,6 +1465,16 @@ msgstr[0] "ขายปลา %d ตัว: %s"
 #, c-format
 msgid "Sold for %s; Forway took %s."
 msgstr "ขายได้ %s ฟอร์เวย์เอาไป %s"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sold for %s."
+msgstr "ขายได้ %s"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sinoi now carries the %s."
+msgstr "ตอนนี้ซีนอยสะพาย %s"
 
 #: scripts/play_map.gd
 #, c-format

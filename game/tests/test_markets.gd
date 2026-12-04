@@ -49,6 +49,8 @@ func _init() -> void:
 	_check(int(save.catches[0].pearls) == expect and int(save.journal.magatum.pearls_total) == expect, "the catch log and journal get the pearls")
 
 	_test_barter()
+	_test_counter()
+	_test_counter_drag()
 
 	if _failures == 0:
 		print("All market tests passed.")
@@ -122,3 +124,131 @@ func _check(condition: bool, label: String) -> void:
 	if not condition:
 		_failures += 1
 		print("  FAIL ", label)
+
+
+## The counter (issue #245): nothing changes until the deal; fish up are
+## sold, gear down is bought, a new rod replaces his, a bigger backpack grows.
+func _test_counter() -> void:
+	var save: Dictionary = SaveManagerScript.default_data()
+	save.location = "Sanbi"
+	var bag := Bags.backpack(save.play)
+	var sanbi := bag.add_to_hand("sanbi", 0, {"fish": "sanbi", "value": 20, "quality": 1, "size_cm": 50.0, "caught_at": "c1"})
+	bag.place(sanbi, bag.first_fit(sanbi))
+	var hash_fish := bag.add_to_hand("hash_magatum", 0, {"fish": "hash_magatum", "value": 20, "caught_at": "c2"})
+	bag.place(hash_fish, bag.first_fit(hash_fish))
+	save.play.backpack = bag.to_dict()
+	save.pearls = 150
+	var purse := int(save.pearls)
+	var saved_bag: Dictionary = (save.play.backpack as Dictionary).duplicate(true)
+
+	var c := MarketCounter.new(save, "Sanbi")
+	var mine_rod := {}
+	for p in c.mine.pieces:
+		if Gear.kind_of(str(p.item)) == "rod":
+			mine_rod = p
+	_check(c.move_up(mine_rod, "fish") != "", "his own gear can't go on the counter")
+	var fish_piece := {}
+	for p in c.mine.fish():
+		if str(p.item) == "sanbi":
+			fish_piece = p
+	var price := c.fish_price(fish_piece)
+	_check(c.move_up(fish_piece, "fish") == "" and c.fish_count() == 1 and c.fish_total() == price, "a fish moved up goes on the crate at today's price")
+	_check(int(save.pearls) == purse and save.play.backpack == saved_bag, "nothing is sold until the deal")
+	var crate_piece: Dictionary = c.stalls.fish.pieces[0]
+	_check(c.move_down(crate_piece, "fish") == "" and c.fish_count() == 0, "and it can come back down")
+	c.move_up(c.mine.fish().filter(func(p): return str(p.item) == "sanbi")[0], "fish")
+
+	# A new rod: the old one is left on the counter, and taking it back undoes the swap.
+	var rods: Backpack = c.stalls.rods
+	var offer := {}
+	for p in rods.pieces:
+		if MarketCounter.gear_price(str(p.item)) <= purse + price and not p.get("left", false):
+			offer = p
+			break
+	_check(not offer.is_empty(), "the rod stall has a rod he can pay for")
+	var new_id := str(offer.item)
+	_check(c.move_down(offer, "rods") == "", "a rod moved down is picked")
+	_check(Gear.carried(c.mine).rod.id == new_id and c.cost() == MarketCounter.gear_price(new_id), "it replaces his rod, and costs its price")
+	var left: Array = rods.pieces.filter(func(p): return p.get("left", false))
+	_check(left.size() == 1 and str(left[0].item) == "rod_light_pearl", "his old rod is left on the counter")
+	_check(c.move_down(left[0], "rods") == "" and Gear.carried(c.mine).rod.id == "rod_light_pearl" and c.cost() == 0, "taking the old one back undoes it")
+	var again: Dictionary = rods.pieces.filter(func(p): return str(p.item) == new_id)[0]
+	c.move_down(again, "rods")
+
+	# Too dear: refused.
+	var dear := {}
+	for p in (c.stalls.reels as Backpack).pieces:
+		if MarketCounter.gear_price(str(p.item)) > purse + price:
+			dear = p
+	if not dear.is_empty():
+		_check(c.move_down(dear, "reels") != "" and c.cost() == MarketCounter.gear_price(new_id), "gear he can't pay for stays on the counter")
+
+	# The deal: the fish sold, the rod paid for, the old rod gone.
+	var out := c.deal()
+	_check(int(out.earned) == price and int(out.paid) == MarketCounter.gear_price(new_id), "the deal sells and buys at once")
+	_check(int(save.pearls) == purse + price - MarketCounter.gear_price(new_id), "the purse gets the sale less the rod")
+	var after := Bags.backpack(save.play)
+	_check(Gear.carried(after).rod.id == new_id and after.fish().size() == 1 and str(after.fish()[0].item) == "hash_magatum", "the backpack keeps the new rod and the unsold fish")
+	_check(c.fish_count() == 0 and c.cost() == 0 and not c.pending(), "the counter is clear after the deal")
+
+	# Hash fish where they're not wanted.
+	var flat := MarketCounter.new(save, "Flatland")
+	_check(flat.move_up(flat.mine.fish()[0], "fish") != "", "Hash fish don't go up where they're not wanted")
+
+	# A bigger backpack: the grid grows at once, and back again.
+	save.pearls = 10000
+	var c2 := MarketCounter.new(save, "Sanbi")
+	var bigger: Dictionary = Bags.better(save.play)[0]
+	var was := c2.mine.size
+	_check(c2.pick_bag(str(bigger.id)) == "" and c2.mine.size == Bags.size_of(bigger), "a picked backpack grows the grid")
+	_check(c2.pick_bag(str(bigger.id)) == "" and c2.mine.size == was, "picking it again puts it back")
+	c2.pick_bag(str(bigger.id))
+	c2.deal()
+	_check(str(save.play.bag) == str(bigger.id) and int(save.pearls) == 10000 - int(bigger.pearls), "the deal buys it")
+
+
+## Dragging between the two grids (issue #245): a piece let go over the other
+## view is reported with where it was drawn, and lands in the cell under it.
+func _test_counter_drag() -> void:
+	var save: Dictionary = SaveManagerScript.default_data()
+	save.location = "Sanbi"
+	var bag := Backpack.new(Vector2i(8, 4))
+	var fish := bag.add_to_hand("sanbi", 0, {"fish": "sanbi", "value": 9, "caught_at": "d1"})
+	bag.place(fish, Vector2i(0, 0))
+	save.play.backpack = bag.to_dict()
+	save.play.bag = "woven"
+	var c := MarketCounter.new(save, "Sanbi")
+	var top := BackpackView.new()
+	var low := BackpackView.new()
+	for v in [top, low]:
+		v.trades = true
+		v.show_hand = false
+		get_root().add_child(v)
+		v.size = Vector2(180, 70)
+	low.position = Vector2(0, 100)
+	top.bag = c.stalls.fish
+	low.bag = c.mine
+	var got := []
+	low.dropped_away.connect(func(p, at): got.append([p, at]))
+	var piece: Dictionary = c.mine.fish()[0]
+	var start := low.piece_origin(piece) + Vector2(4, 4)
+	var target := top.grid_rect().position + Vector2(top.cell_px() * 4, top.cell_px()) - low.LIFT + Vector2(4, 4) - Vector2(0, 100)
+	low._press(start)
+	low._move(start + Vector2(0, -10))
+	low._move(target)
+	low._release(target)
+	_check(got.size() == 1, "letting go over the other grid reports the drop")
+	if got.size() == 1:
+		var cell := top.landing_for(str(piece.item), int(piece.rot), got[0][1])
+		_check(cell == Vector2i(4, 1), "it lands in the cell under it (%s)" % cell)
+		_check(c.move_up(piece, "fish", cell) == "" and (c.stalls.fish as Backpack).pieces[0].cell == Vector2i(4, 1), "and the counter puts it there")
+	var tapped := []
+	top.tapped.connect(func(p): tapped.append(p))
+	var on_top: Dictionary = (c.stalls.fish as Backpack).placed()[0]
+	var at := top.piece_origin(on_top) + Vector2(3, 3)
+	top._press(at)
+	top._release(at)
+	_check(tapped.size() == 1 and tapped[0] == on_top, "a tap on a trading grid is reported, not selected")
+	top.free()
+	low.free()
+

@@ -169,6 +169,7 @@ msgid "No room to turn it here"
 msgstr "Không có chỗ để xoay ở đây"
 
 #: scripts/backpack/backpack_view.gd
+#: scripts/map/market_counter.gd
 msgid "Sinoi keeps his gear"
 msgstr "Sinoi giữ đồ nghề của mình"
 
@@ -198,6 +199,7 @@ msgid "Lands any fish."
 msgstr "Kéo được mọi loại cá."
 
 #: scripts/backpack/gear.gd
+#: scripts/ui/buff_chips.gd
 #, c-format
 msgid "Fights %d%% easier."
 msgstr "Trận đấu dễ hơn %d%%."
@@ -1233,6 +1235,44 @@ msgstr "+%d giác quan câu cá"
 msgid "+%d%% market prices"
 msgstr "+%d%% giá chợ"
 
+#: scripts/map/market_counter.gd
+msgid "Fish go to the fish buyer"
+msgstr "Cá thì đưa cho người mua cá"
+
+#: scripts/map/market_counter.gd
+#: scripts/market_screen.gd
+msgid "This market doesn't buy Hash fish"
+msgstr "Chợ này không mua cá Hash"
+
+#: scripts/map/market_counter.gd
+#: scripts/market_screen.gd
+msgid "The crate is full: sell these first"
+msgstr "Thùng đã đầy: bán chỗ này trước"
+
+#: scripts/map/market_counter.gd
+msgid "No room in the backpack for it."
+msgstr "Không còn chỗ trong ba lô."
+
+#: scripts/map/market_counter.gd
+msgid "Not enough money for it yet"
+msgstr "Chưa đủ tiền"
+
+#: scripts/map/market_counter.gd
+msgid "No room on the counter"
+msgstr "Hết chỗ trên quầy"
+
+#: scripts/map/market_counter.gd
+msgid "No room to put his old one back"
+msgstr "Không còn chỗ để trả lại cái cũ"
+
+#: scripts/map/market_counter.gd
+msgid "Not sold here"
+msgstr "Không bán ở đây"
+
+#: scripts/map/market_counter.gd
+msgid "Take things out of the new room first"
+msgstr "Lấy đồ ra khỏi chỗ mới trước đã"
+
 #: scripts/map/seasons.gd
 #: scripts/map/weather.gd
 #, c-format
@@ -1327,9 +1367,12 @@ msgid "%s market"
 msgstr "Chợ %s"
 
 #: scripts/market_screen.gd
-#, c-format
-msgid "%s. Prices change every day, and every market pays its own. Tap a fish to keep it."
-msgstr "%s. Giá đổi mỗi ngày, và mỗi chợ trả giá riêng. Chạm vào một con cá để giữ lại."
+msgid "Your backpack"
+msgstr "Ba lô của bạn"
+
+#: scripts/market_screen.gd
+msgid "All fish"
+msgstr "Tất cả cá"
 
 #: scripts/market_screen.gd
 #, c-format
@@ -1337,16 +1380,24 @@ msgid "Sell: %s"
 msgstr "Bán: %s"
 
 #: scripts/market_screen.gd
-msgid "trophy"
-msgstr "chiến lợi phẩm"
+msgid "Fish"
+msgstr "Cá"
 
 #: scripts/market_screen.gd
-msgid "not wanted"
-msgstr "không mua"
+msgid "Rods"
+msgstr "Cần câu"
 
 #: scripts/market_screen.gd
-msgid "Nothing to sell: the backpack is empty."
-msgstr "Không có gì để bán: ba lô trống."
+msgid "Reels"
+msgstr "Máy câu"
+
+#: scripts/market_screen.gd
+msgid "Tackle"
+msgstr "Đồ câu"
+
+#: scripts/market_screen.gd
+msgid "Backpacks"
+msgstr "Ba lô"
 
 #: scripts/market_screen.gd
 #: scripts/sinoi_screen.gd
@@ -1355,50 +1406,54 @@ msgstr "Đồ lặt vặt"
 
 #: scripts/market_screen.gd
 #, c-format
-msgid "Sell 1 %s (%d left): %s"
-msgstr "Bán 1 %s (còn %d): %s"
-
-#: scripts/market_screen.gd
-msgid "Backpacks"
-msgstr "Ba lô"
+msgid "Left behind: %s"
+msgstr "Để lại: %s"
 
 #: scripts/market_screen.gd
 #, c-format
-msgid "Yours: %s, %d x %d. %s"
-msgstr "Của bạn: %s, %d × %d. %s"
+msgid "Yours: %s"
+msgstr "Của bạn: %s"
+
+#: scripts/market_screen.gd
+msgid "not wanted"
+msgstr "không mua"
 
 #: scripts/market_screen.gd
 #, c-format
-msgid "%s, %d x %d. %s"
-msgstr "%s, %d × %d. %s"
+msgid "%s: a trophy here, %s against the usual price today."
+msgstr "%s: là chiến lợi phẩm ở đây, %s so với giá thường hôm nay."
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "%s: %s against this market's usual price today."
+msgstr "%s: %s so với giá thường của chợ này hôm nay."
+
+#: scripts/market_screen.gd
+msgid "Yours"
+msgstr "Của bạn"
+
+#: scripts/market_screen.gd
+msgid "The biggest backpack there is."
+msgstr "Ba lô lớn nhất đấy."
+
+#: scripts/market_screen.gd
+msgid "Nothing on the counter"
+msgstr "Trên quầy chưa có gì"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Deal: you get %s"
+msgstr "Chốt: bạn nhận %s"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Deal: you pay %s"
+msgstr "Chốt: bạn trả %s"
 
 #: scripts/market_screen.gd
 #, c-format
 msgid "Buy: %s"
 msgstr "Mua: %s"
-
-#: scripts/market_screen.gd
-#, c-format
-msgid "Sinoi now carries the %s."
-msgstr "Giờ Sinoi đeo %s."
-
-#: scripts/market_screen.gd
-msgid "Rods, reels and tackle"
-msgstr "Cần, máy câu và đồ nghề"
-
-#: scripts/market_screen.gd
-#, c-format
-msgid "Yours: %s. %s"
-msgstr "Của bạn: %s. %s"
-
-#: scripts/market_screen.gd
-msgid "No room in the backpack for it."
-msgstr "Không còn chỗ trong ba lô."
-
-#: scripts/market_screen.gd
-#, c-format
-msgid "Sold for %s."
-msgstr "Đã bán được %s."
 
 #: scripts/market_screen.gd
 #, c-format
@@ -1410,6 +1465,16 @@ msgstr[0] "Bán %d con cá: %s"
 #, c-format
 msgid "Sold for %s; Forway took %s."
 msgstr "Đã bán được %s; Forway lấy %s."
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sold for %s."
+msgstr "Đã bán được %s."
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sinoi now carries the %s."
+msgstr "Giờ Sinoi đeo %s."
 
 #: scripts/play_map.gd
 #, c-format

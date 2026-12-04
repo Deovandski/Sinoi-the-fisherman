@@ -57,6 +57,8 @@ During the research phase, every idea gets recorded, including the ones that don
 - Add a row whenever an idea is proposed, kept, cut, replaced or changed: date, idea, who raised it, status, **why**, and where it's described. Rows go in **the issue's own file**, `docs/white-paper/ideas/YYYY-MM-DD-<issue>-<slug>.md` (format in `ideas/README.md`), never at the end of `05-ideas-log.md`: that table is closed to new rows so open PRs stop conflicting there (Deo, 2026-12-03, #200; CI runs `python3 tools/ideas_log.py --check`). Changing an old row's status in place is fine. `python3 tools/ideas_log.py` prints the whole log.
 - Record the reason, not just the result. If you worked the reason out yourself, mark it *(inferred)*. If you can't infer why, write **Why: ask Deo** and ask Deovandski, then fill in his answer.
 - Keep the chapters in step: a decision belongs in its chapter, and a prototype's results go back into the chapter that describes it.
+- **Inspired by** (Deo, 2026-12-04, #245): `docs/white-paper/12-inspired-by.md` tracks every game and work an idea comes from (what we took, and where it's described). When an idea comes from somewhere, add its row there too. A good chunk comes from Deo's thousands of hours of play, so ask him when a source isn't clear.
+- **Research is credited to both of us:** write "Research by Deovandski and Claude" (Deo brings the games and what he wants from them; Claude looks them up).
 
 ## Website pictures are clickable
 

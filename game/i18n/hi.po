@@ -170,6 +170,7 @@ msgid "No room to turn it here"
 msgstr "यहाँ घुमाने की जगह नहीं"
 
 #: scripts/backpack/backpack_view.gd
+#: scripts/map/market_counter.gd
 msgid "Sinoi keeps his gear"
 msgstr "सिनोई अपना सामान रखता है"
 
@@ -199,6 +200,7 @@ msgid "Lands any fish."
 msgstr "कोई भी मछली पकड़ती है।"
 
 #: scripts/backpack/gear.gd
+#: scripts/ui/buff_chips.gd
 #, c-format
 msgid "Fights %d%% easier."
 msgstr "लड़ाई %d%% आसान।"
@@ -1238,6 +1240,44 @@ msgstr "+%d मछली की समझ"
 msgid "+%d%% market prices"
 msgstr "बाज़ार भाव +%d%%"
 
+#: scripts/map/market_counter.gd
+msgid "Fish go to the fish buyer"
+msgstr "मछलियाँ मछली ख़रीदार के पास जाती हैं"
+
+#: scripts/map/market_counter.gd
+#: scripts/market_screen.gd
+msgid "This market doesn't buy Hash fish"
+msgstr "यह बाज़ार हैश मछलियाँ नहीं ख़रीदता"
+
+#: scripts/map/market_counter.gd
+#: scripts/market_screen.gd
+msgid "The crate is full: sell these first"
+msgstr "टोकरी भर गई: पहले इन्हें बेचें"
+
+#: scripts/map/market_counter.gd
+msgid "No room in the backpack for it."
+msgstr "बैकपैक में इसकी जगह नहीं है।"
+
+#: scripts/map/market_counter.gd
+msgid "Not enough money for it yet"
+msgstr "अभी इसके लिए पैसे कम हैं"
+
+#: scripts/map/market_counter.gd
+msgid "No room on the counter"
+msgstr "काउंटर पर जगह नहीं है"
+
+#: scripts/map/market_counter.gd
+msgid "No room to put his old one back"
+msgstr "पुराना वापस रखने की जगह नहीं है"
+
+#: scripts/map/market_counter.gd
+msgid "Not sold here"
+msgstr "यहाँ नहीं बिकता"
+
+#: scripts/map/market_counter.gd
+msgid "Take things out of the new room first"
+msgstr "पहले नई जगह से सामान निकालें"
+
 #: scripts/map/seasons.gd
 #: scripts/map/weather.gd
 #, c-format
@@ -1332,9 +1372,12 @@ msgid "%s market"
 msgstr "%s बाज़ार"
 
 #: scripts/market_screen.gd
-#, c-format
-msgid "%s. Prices change every day, and every market pays its own. Tap a fish to keep it."
-msgstr "%s। दाम हर दिन बदलते हैं, और हर बाज़ार अपना देता है। मछली रखने के लिए उस पर टैप करें।"
+msgid "Your backpack"
+msgstr "आपका बैकपैक"
+
+#: scripts/market_screen.gd
+msgid "All fish"
+msgstr "सारी मछलियाँ"
 
 #: scripts/market_screen.gd
 #, c-format
@@ -1342,16 +1385,24 @@ msgid "Sell: %s"
 msgstr "बेचें: %s"
 
 #: scripts/market_screen.gd
-msgid "trophy"
-msgstr "ट्रॉफ़ी"
+msgid "Fish"
+msgstr "मछलियाँ"
 
 #: scripts/market_screen.gd
-msgid "not wanted"
-msgstr "नहीं चाहिए"
+msgid "Rods"
+msgstr "छड़ें"
 
 #: scripts/market_screen.gd
-msgid "Nothing to sell: the backpack is empty."
-msgstr "बेचने को कुछ नहीं: बैकपैक ख़ाली है।"
+msgid "Reels"
+msgstr "रील"
+
+#: scripts/market_screen.gd
+msgid "Tackle"
+msgstr "काँटा-डोरी"
+
+#: scripts/market_screen.gd
+msgid "Backpacks"
+msgstr "बैकपैक"
 
 #: scripts/market_screen.gd
 #: scripts/sinoi_screen.gd
@@ -1360,50 +1411,54 @@ msgstr "छोटी चीज़ें"
 
 #: scripts/market_screen.gd
 #, c-format
-msgid "Sell 1 %s (%d left): %s"
-msgstr "1 %s बेचें (%d बची): %s"
-
-#: scripts/market_screen.gd
-msgid "Backpacks"
-msgstr "बैकपैक"
+msgid "Left behind: %s"
+msgstr "छोड़ा गया: %s"
 
 #: scripts/market_screen.gd
 #, c-format
-msgid "Yours: %s, %d x %d. %s"
-msgstr "आपका: %s, %d × %d। %s"
+msgid "Yours: %s"
+msgstr "आपका: %s"
+
+#: scripts/market_screen.gd
+msgid "not wanted"
+msgstr "नहीं चाहिए"
 
 #: scripts/market_screen.gd
 #, c-format
-msgid "%s, %d x %d. %s"
-msgstr "%s, %d × %d। %s"
+msgid "%s: a trophy here, %s against the usual price today."
+msgstr "%s: यहाँ ट्रॉफ़ी है, आज सामान्य दाम से %s।"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "%s: %s against this market's usual price today."
+msgstr "%s: आज इस बाज़ार के सामान्य दाम से %s।"
+
+#: scripts/market_screen.gd
+msgid "Yours"
+msgstr "आपका"
+
+#: scripts/market_screen.gd
+msgid "The biggest backpack there is."
+msgstr "इससे बड़ा बैकपैक नहीं है।"
+
+#: scripts/market_screen.gd
+msgid "Nothing on the counter"
+msgstr "काउंटर पर कुछ नहीं"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Deal: you get %s"
+msgstr "सौदा: आपको %s मिलेंगे"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Deal: you pay %s"
+msgstr "सौदा: आप %s देंगे"
 
 #: scripts/market_screen.gd
 #, c-format
 msgid "Buy: %s"
 msgstr "ख़रीदें: %s"
-
-#: scripts/market_screen.gd
-#, c-format
-msgid "Sinoi now carries the %s."
-msgstr "सिनोई अब %s उठाए है।"
-
-#: scripts/market_screen.gd
-msgid "Rods, reels and tackle"
-msgstr "बंसी, रील और सामान"
-
-#: scripts/market_screen.gd
-#, c-format
-msgid "Yours: %s. %s"
-msgstr "आपका: %s। %s"
-
-#: scripts/market_screen.gd
-msgid "No room in the backpack for it."
-msgstr "बैकपैक में इसकी जगह नहीं है।"
-
-#: scripts/market_screen.gd
-#, c-format
-msgid "Sold for %s."
-msgstr "%s में बिकी।"
 
 #: scripts/market_screen.gd
 #, c-format
@@ -1416,6 +1471,16 @@ msgstr[1] "%d मछलियाँ बेचें: %s"
 #, c-format
 msgid "Sold for %s; Forway took %s."
 msgstr "%s में बिकी; फ़ॉरवे ने %s लिए।"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sold for %s."
+msgstr "%s में बिकी।"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sinoi now carries the %s."
+msgstr "सिनोई अब %s उठाए है।"
 
 #: scripts/play_map.gd
 #, c-format

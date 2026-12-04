@@ -169,6 +169,7 @@ msgid "No room to turn it here"
 msgstr "这里没地方转"
 
 #: scripts/backpack/backpack_view.gd
+#: scripts/map/market_counter.gd
 msgid "Sinoi keeps his gear"
 msgstr "西诺伊会留着他的装备"
 
@@ -198,6 +199,7 @@ msgid "Lands any fish."
 msgstr "能钓起任何鱼。"
 
 #: scripts/backpack/gear.gd
+#: scripts/ui/buff_chips.gd
 #, c-format
 msgid "Fights %d%% easier."
 msgstr "搏斗容易 %d%%。"
@@ -1233,6 +1235,44 @@ msgstr "+%d 鱼感"
 msgid "+%d%% market prices"
 msgstr "市场价格 +%d%%"
 
+#: scripts/map/market_counter.gd
+msgid "Fish go to the fish buyer"
+msgstr "鱼要交给鱼贩"
+
+#: scripts/map/market_counter.gd
+#: scripts/market_screen.gd
+msgid "This market doesn't buy Hash fish"
+msgstr "这个市场不收哈什鱼"
+
+#: scripts/map/market_counter.gd
+#: scripts/market_screen.gd
+msgid "The crate is full: sell these first"
+msgstr "箱子满了：先卖掉这些"
+
+#: scripts/map/market_counter.gd
+msgid "No room in the backpack for it."
+msgstr "背包里没地方放了。"
+
+#: scripts/map/market_counter.gd
+msgid "Not enough money for it yet"
+msgstr "钱还不够"
+
+#: scripts/map/market_counter.gd
+msgid "No room on the counter"
+msgstr "柜台上没地方了"
+
+#: scripts/map/market_counter.gd
+msgid "No room to put his old one back"
+msgstr "没地方放回旧的了"
+
+#: scripts/map/market_counter.gd
+msgid "Not sold here"
+msgstr "这里不卖"
+
+#: scripts/map/market_counter.gd
+msgid "Take things out of the new room first"
+msgstr "先把新空间里的东西拿出来"
+
 #: scripts/map/seasons.gd
 #: scripts/map/weather.gd
 #, c-format
@@ -1327,9 +1367,12 @@ msgid "%s market"
 msgstr "%s 市场"
 
 #: scripts/market_screen.gd
-#, c-format
-msgid "%s. Prices change every day, and every market pays its own. Tap a fish to keep it."
-msgstr "%s。价格每天都变，每个市场出价不同。点一条鱼把它留下。"
+msgid "Your backpack"
+msgstr "你的背包"
+
+#: scripts/market_screen.gd
+msgid "All fish"
+msgstr "全部的鱼"
 
 #: scripts/market_screen.gd
 #, c-format
@@ -1337,16 +1380,24 @@ msgid "Sell: %s"
 msgstr "卖出：%s"
 
 #: scripts/market_screen.gd
-msgid "trophy"
-msgstr "战利品"
+msgid "Fish"
+msgstr "鱼"
 
 #: scripts/market_screen.gd
-msgid "not wanted"
-msgstr "不收"
+msgid "Rods"
+msgstr "鱼竿"
 
 #: scripts/market_screen.gd
-msgid "Nothing to sell: the backpack is empty."
-msgstr "没东西可卖：背包是空的。"
+msgid "Reels"
+msgstr "渔轮"
+
+#: scripts/market_screen.gd
+msgid "Tackle"
+msgstr "钓具"
+
+#: scripts/market_screen.gd
+msgid "Backpacks"
+msgstr "背包"
 
 #: scripts/market_screen.gd
 #: scripts/sinoi_screen.gd
@@ -1355,50 +1406,54 @@ msgstr "小玩意"
 
 #: scripts/market_screen.gd
 #, c-format
-msgid "Sell 1 %s (%d left): %s"
-msgstr "卖 1 个%s（剩 %d）：%s"
-
-#: scripts/market_screen.gd
-msgid "Backpacks"
-msgstr "背包"
+msgid "Left behind: %s"
+msgstr "留下：%s"
 
 #: scripts/market_screen.gd
 #, c-format
-msgid "Yours: %s, %d x %d. %s"
-msgstr "你的：%s，%d × %d。%s"
+msgid "Yours: %s"
+msgstr "你的：%s"
+
+#: scripts/market_screen.gd
+msgid "not wanted"
+msgstr "不收"
 
 #: scripts/market_screen.gd
 #, c-format
-msgid "%s, %d x %d. %s"
-msgstr "%s，%d × %d。%s"
+msgid "%s: a trophy here, %s against the usual price today."
+msgstr "%s：在这里是战利品，今天比平常价格%s。"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "%s: %s against this market's usual price today."
+msgstr "%s：今天比这个市场平常的价格%s。"
+
+#: scripts/market_screen.gd
+msgid "Yours"
+msgstr "你的"
+
+#: scripts/market_screen.gd
+msgid "The biggest backpack there is."
+msgstr "这是最大的背包了。"
+
+#: scripts/market_screen.gd
+msgid "Nothing on the counter"
+msgstr "柜台上什么都没有"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Deal: you get %s"
+msgstr "成交：你得到%s"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Deal: you pay %s"
+msgstr "成交：你支付%s"
 
 #: scripts/market_screen.gd
 #, c-format
 msgid "Buy: %s"
 msgstr "购买：%s"
-
-#: scripts/market_screen.gd
-#, c-format
-msgid "Sinoi now carries the %s."
-msgstr "西诺伊现在背着%s。"
-
-#: scripts/market_screen.gd
-msgid "Rods, reels and tackle"
-msgstr "鱼竿、渔轮和钓具"
-
-#: scripts/market_screen.gd
-#, c-format
-msgid "Yours: %s. %s"
-msgstr "你的：%s。%s"
-
-#: scripts/market_screen.gd
-msgid "No room in the backpack for it."
-msgstr "背包里没地方放了。"
-
-#: scripts/market_screen.gd
-#, c-format
-msgid "Sold for %s."
-msgstr "卖了 %s。"
 
 #: scripts/market_screen.gd
 #, c-format
@@ -1410,6 +1465,16 @@ msgstr[0] "卖 %d 条鱼：%s"
 #, c-format
 msgid "Sold for %s; Forway took %s."
 msgstr "卖了 %s；福威拿走了 %s。"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sold for %s."
+msgstr "卖了 %s。"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sinoi now carries the %s."
+msgstr "西诺伊现在背着%s。"
 
 #: scripts/play_map.gd
 #, c-format

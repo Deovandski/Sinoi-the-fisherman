@@ -1,0 +1,15 @@
+# #245: The market as one counter
+
+| Date | Idea | From | Status | Why | Where |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-04 | Redesign the market: less text, icons and buffs, stalls you click through like the place pop-up | Deovandski (#245) | Done | Deo: "Too much text"; the long list of sentences and Buy buttons was hard to read | [10 main loop](../10-main-loop.md) |
+| 2026-12-04 | Sell like Dredge: the seller's grid and Sinoi's backpack side by side, move fish across, then Sell | Deovandski (#245) | Done | Deo's idea, after Dredge's fishmonger | `scripts/map/market_counter.gd`, `scripts/market_screen.gd` |
+| 2026-12-04 | Option A: a hub of stall icons, each stall a list of tiles, and a separate sell pop-up | Claude (#245) | Cut | Deo picked B ("B it is!"); A needed three screens where B needs one *(inferred)* | Issue #245's proposal |
+| 2026-12-04 | Option B: one counter, the stall on top and the backpack below, icon tabs for the stalls; fish go up, gear comes down, one Deal button | Claude, picked by Deovandski (#245) | Done | Deo: "B it is! Go for it"; it's closest to Dredge, and buying gear shows that gear takes room in the backpack | [10 main loop](../10-main-loop.md) |
+| 2026-12-04 | A tap moves a piece across, a drag puts it in a chosen cell; nothing is sold or bought until Deal, and leaving changes nothing | Claude (#245) | Done | Touch first and one-handed; a slip of the finger never costs money *(inferred)* | `scripts/map/market_counter.gd` |
+| 2026-12-04 | A new rod or reel leaves the old one dimmed on the counter; taking it back undoes the swap | Claude (#245) | Done | Gear is never sold ("Sinoi keeps his gear"), so the swap has to be undoable before the deal *(inferred)* | `scripts/map/market_counter.gd` |
+| 2026-12-04 | Buffs as chips (weight, % easier, head start, quality, +pearls, rarer fish); a tap on a chip says it in a line | Claude (#245) | Done | Deo: "More icon with buffs whenever we can" | `scripts/ui/buff_chips.gd` |
+| 2026-12-04 | Bigger backpacks and trinkets stay as cards; a picked backpack grows the grid at once | Claude (#245) | Done | A backpack can't go inside a backpack, and trinkets aren't pieces *(inferred)* | `scripts/market_screen.gd` |
+| 2026-12-04 | The grids sit near the bottom of the screen, with the spare room above the counter | Claude (#245) | Done | Closer to the thumbs on a tall phone *(inferred)* | `scripts/market_screen.gd` |
+| 2026-12-04 | Research is credited to both Deovandski and Claude | Deovandski (#245) | Done | Deo: "have it both me and you doing research" | [01](../01-research-analysis.md), [04](../04-fight-box-modes.md), [11](../11-more-modes.md), [12](../12-inspired-by.md) |
+| 2026-12-04 | An "Inspired by" chapter that keeps track of every game and work the ideas come from, noting that a good chunk comes from Deo's thousands of hours of play and his AuDHD data-crunching them | Deovandski (#245) | Done | Deo asked for it, to keep the record of where things come from | [12 inspired by](../12-inspired-by.md) |

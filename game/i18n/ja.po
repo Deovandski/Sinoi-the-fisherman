@@ -169,6 +169,7 @@ msgid "No room to turn it here"
 msgstr "ここでは回せない"
 
 #: scripts/backpack/backpack_view.gd
+#: scripts/map/market_counter.gd
 msgid "Sinoi keeps his gear"
 msgstr "シノイは道具を手放さない"
 
@@ -198,6 +199,7 @@ msgid "Lands any fish."
 msgstr "どんな魚でも釣り上げられる。"
 
 #: scripts/backpack/gear.gd
+#: scripts/ui/buff_chips.gd
 #, c-format
 msgid "Fights %d%% easier."
 msgstr "ファイトが %d%% 楽になる。"
@@ -1233,6 +1235,44 @@ msgstr "魚の勘 +%d"
 msgid "+%d%% market prices"
 msgstr "市場価格 +%d%%"
 
+#: scripts/map/market_counter.gd
+msgid "Fish go to the fish buyer"
+msgstr "魚は魚屋へ"
+
+#: scripts/map/market_counter.gd
+#: scripts/market_screen.gd
+msgid "This market doesn't buy Hash fish"
+msgstr "この市場はハッシュの魚を買わない"
+
+#: scripts/map/market_counter.gd
+#: scripts/market_screen.gd
+msgid "The crate is full: sell these first"
+msgstr "箱がいっぱい：先にこれを売ろう"
+
+#: scripts/map/market_counter.gd
+msgid "No room in the backpack for it."
+msgstr "バックパックに入る場所がない。"
+
+#: scripts/map/market_counter.gd
+msgid "Not enough money for it yet"
+msgstr "まだお金が足りない"
+
+#: scripts/map/market_counter.gd
+msgid "No room on the counter"
+msgstr "カウンターに置く場所がない"
+
+#: scripts/map/market_counter.gd
+msgid "No room to put his old one back"
+msgstr "古いのを戻す場所がない"
+
+#: scripts/map/market_counter.gd
+msgid "Not sold here"
+msgstr "ここでは売っていない"
+
+#: scripts/map/market_counter.gd
+msgid "Take things out of the new room first"
+msgstr "先に新しい場所から物を出そう"
+
 #: scripts/map/seasons.gd
 #: scripts/map/weather.gd
 #, c-format
@@ -1327,9 +1367,12 @@ msgid "%s market"
 msgstr "%s の市場"
 
 #: scripts/market_screen.gd
-#, c-format
-msgid "%s. Prices change every day, and every market pays its own. Tap a fish to keep it."
-msgstr "%s。値段は毎日変わり、市場ごとに違う。魚をタップすると手元に残せる。"
+msgid "Your backpack"
+msgstr "あなたのバックパック"
+
+#: scripts/market_screen.gd
+msgid "All fish"
+msgstr "魚をぜんぶ"
 
 #: scripts/market_screen.gd
 #, c-format
@@ -1337,16 +1380,24 @@ msgid "Sell: %s"
 msgstr "売る：%s"
 
 #: scripts/market_screen.gd
-msgid "trophy"
-msgstr "トロフィー"
+msgid "Fish"
+msgstr "魚"
 
 #: scripts/market_screen.gd
-msgid "not wanted"
-msgstr "いらない"
+msgid "Rods"
+msgstr "竿"
 
 #: scripts/market_screen.gd
-msgid "Nothing to sell: the backpack is empty."
-msgstr "売るものがない：バックパックは空っぽ。"
+msgid "Reels"
+msgstr "リール"
+
+#: scripts/market_screen.gd
+msgid "Tackle"
+msgstr "仕掛け"
+
+#: scripts/market_screen.gd
+msgid "Backpacks"
+msgstr "バックパック"
 
 #: scripts/market_screen.gd
 #: scripts/sinoi_screen.gd
@@ -1355,50 +1406,54 @@ msgstr "小物"
 
 #: scripts/market_screen.gd
 #, c-format
-msgid "Sell 1 %s (%d left): %s"
-msgstr "%s を1つ売る（残り %d）：%s"
-
-#: scripts/market_screen.gd
-msgid "Backpacks"
-msgstr "バックパック"
+msgid "Left behind: %s"
+msgstr "置いていく：%s"
 
 #: scripts/market_screen.gd
 #, c-format
-msgid "Yours: %s, %d x %d. %s"
-msgstr "今のもの：%s、%d × %d。%s"
+msgid "Yours: %s"
+msgstr "あなたの：%s"
+
+#: scripts/market_screen.gd
+msgid "not wanted"
+msgstr "いらない"
 
 #: scripts/market_screen.gd
 #, c-format
-msgid "%s, %d x %d. %s"
-msgstr "%s、%d × %d。%s"
+msgid "%s: a trophy here, %s against the usual price today."
+msgstr "%s：ここではトロフィー、今日はいつもの値段から%s。"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "%s: %s against this market's usual price today."
+msgstr "%s：今日はこの市場のいつもの値段から%s。"
+
+#: scripts/market_screen.gd
+msgid "Yours"
+msgstr "あなたの"
+
+#: scripts/market_screen.gd
+msgid "The biggest backpack there is."
+msgstr "これ以上大きいバックパックはない。"
+
+#: scripts/market_screen.gd
+msgid "Nothing on the counter"
+msgstr "カウンターに何もない"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Deal: you get %s"
+msgstr "取引：%sもらう"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Deal: you pay %s"
+msgstr "取引：%s払う"
 
 #: scripts/market_screen.gd
 #, c-format
 msgid "Buy: %s"
 msgstr "買う：%s"
-
-#: scripts/market_screen.gd
-#, c-format
-msgid "Sinoi now carries the %s."
-msgstr "シノイは今 %s を背負っている。"
-
-#: scripts/market_screen.gd
-msgid "Rods, reels and tackle"
-msgstr "竿、リール、仕掛け"
-
-#: scripts/market_screen.gd
-#, c-format
-msgid "Yours: %s. %s"
-msgstr "あなたの：%s。%s"
-
-#: scripts/market_screen.gd
-msgid "No room in the backpack for it."
-msgstr "バックパックに入る場所がない。"
-
-#: scripts/market_screen.gd
-#, c-format
-msgid "Sold for %s."
-msgstr "%s で売れた。"
 
 #: scripts/market_screen.gd
 #, c-format
@@ -1410,6 +1465,16 @@ msgstr[0] "魚 %d 匹を売る：%s"
 #, c-format
 msgid "Sold for %s; Forway took %s."
 msgstr "%s で売れた。フォーウェイが %s 取った。"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sold for %s."
+msgstr "%s で売れた。"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sinoi now carries the %s."
+msgstr "シノイは今 %s を背負っている。"
 
 #: scripts/play_map.gd
 #, c-format

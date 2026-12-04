@@ -22,12 +22,29 @@ extends Control
 ##   view.changed.connect(_save)
 ##
 ## One cell is 16 px (the size of a fish icon), smaller if the backpack is too
-## wide for the screen.
+## wide for the screen (or than `max_cell`).
+##
+## Two views can trade pieces (the market's counter, issue #245): set
+## `trades = true` on both. Then a tap on a piece emits `tapped` instead of
+## selecting it, a drag let go away from this grid emits `dropped_away` (the
+## piece goes back first, and the screen moves it if it can), `dragging`
+## follows the drag so the other view can show where it would land
+## (`show_ghost`), and `show_hand = false` hides the hand.
 
 ## The backpack changed (something moved, turned, arrived or was thrown back).
 signal changed
 ## Something the player tried didn't work (a turn that doesn't fit).
 signal refused(reason: String)
+## A finger went down on a piece (trading views: show what it is).
+signal touched(piece: Dictionary)
+## A piece was tapped (trading views only).
+signal tapped(piece: Dictionary)
+## A piece is being dragged; `top_left` is where its box is drawn, in global
+## coordinates (trading views only).
+signal dragging(piece: Dictionary, top_left: Vector2)
+## A dragged piece was let go away from this grid (trading views only); it's
+## back where it was.
+signal dropped_away(piece: Dictionary, top_left: Vector2)
 
 const CELL := 16
 const LIFT := Vector2(0, -20)     # the dragged piece floats this far above the finger
@@ -50,6 +67,16 @@ var bag: Backpack:
 		queue_redraw()
 ## The piece the player tapped ({} if none).
 var selected: Dictionary = {}
+## The biggest a cell may be (the market fits two grids on one screen).
+var max_cell := CELL
+## Show the hand under the grid.
+var show_hand := true
+## Trade pieces with another view (see the top of this file).
+var trades := false
+## Pieces drawn dimmed (the old rod left on the counter).
+var dimmed: Callable = func(_p: Dictionary) -> bool: return false
+
+var _ghost: Dictionary = {}       # a piece from another view hovering here: {"cells", "top_left"}
 
 var _press_at := Vector2.ZERO
 var _pressing: Dictionary = {}    # piece under the press, before it becomes a drag
@@ -69,8 +96,8 @@ func _ready() -> void:
 
 func cell_px() -> int:
 	if bag == null:
-		return CELL
-	return mini(CELL, floori((size.x - 4.0) / bag.size.x))
+		return max_cell
+	return maxi(4, mini(max_cell, floori((size.x - 4.0) / bag.size.x)))
 
 
 func grid_rect() -> Rect2:
@@ -81,6 +108,8 @@ func grid_rect() -> Rect2:
 
 ## The hand: under the grid, tall enough for the longest piece standing up.
 func hand_rect() -> Rect2:
+	if not show_hand:
+		return Rect2()
 	var g := grid_rect()
 	var c := cell_px()
 	return Rect2(Vector2(4.0, g.end.y + 6.0), Vector2(size.x - 8.0, c * 4 + 8))
@@ -179,6 +208,8 @@ func _press(at: Vector2) -> void:
 	_pressing = piece_under(at)
 	if not _pressing.is_empty():
 		_grab = at - piece_origin(_pressing)
+		if trades:
+			touched.emit(_pressing)
 
 
 func _move(at: Vector2) -> void:
@@ -189,7 +220,10 @@ func _move(at: Vector2) -> void:
 		bag.lift(_drag)
 		selected = {}
 		_hover = Vector2i(-1, -1)
+		z_index = 1   # draw the floating piece over the other view
 	if not _drag.is_empty():
+		if trades:
+			dragging.emit(_drag, get_global_transform() * (at + LIFT - _grab))
 		var spot := landing(at)
 		if spot.x >= 0:
 			_hover = spot
@@ -204,6 +238,15 @@ func _release(at: Vector2) -> void:
 		var cell := landing(at)
 		var to_hand := over_hand(at)
 		_drag = {}
+		z_index = 0
+		if trades and cell.x < 0 and not _over_grid(piece, at):
+			if _drag_from.x < 0 or not bag.place(piece, _drag_from):
+				bag.place(piece, bag.first_fit(piece))
+			changed.emit()
+			dropped_away.emit(piece, get_global_transform() * (at + LIFT - _grab))
+			_pressing = {}
+			queue_redraw()
+			return
 		if cell.x < 0 and not to_hand and _hover.x >= 0 and Time.get_ticks_msec() - _hover_ms <= HOVER_MS:
 			cell = _hover  # a quick flick: where it was last hovering green
 		if to_hand:
@@ -213,11 +256,54 @@ func _release(at: Vector2) -> void:
 				bag.lift(piece)  # turned while dragging and no longer fits where it was
 			refused.emit(tr("It doesn't fit there"))
 		changed.emit()
+	elif not _pressing.is_empty() and trades:
+		tapped.emit(_pressing)
 	elif not _pressing.is_empty():
 		selected = {} if selected == _pressing else _pressing
 	else:
 		selected = {}
 	_pressing = {}
+	queue_redraw()
+
+
+## True if the dragged piece's middle is over this grid (or just around it).
+func _over_grid(piece: Dictionary, at: Vector2) -> bool:
+	var b := Vector2(Backpack.box(bag.cells_of(piece)) * cell_px())
+	return grid_rect().grow(cell_px() * 0.5).has_point(at + LIFT - _grab + b / 2.0)
+
+
+# --- Pieces from another view ------------------------------------------------------------
+
+## Where a piece from another view (`item` turned `rot`), drawn with its box
+## at `top_left` (global), would land here: the cell under it, or the nearest
+## within SNAP cells it fits, or (-1, -1).
+func landing_for(item: String, rot: int, top_left: Vector2) -> Vector2i:
+	if bag == null:
+		return Vector2i(-1, -1)
+	var probe := {"id": -1, "item": item, "rot": rot, "cell": Vector2i(-1, -1)}
+	var c := float(cell_px())
+	var o := (get_global_transform().affine_inverse() * top_left - grid_rect().position) / c
+	var box := Backpack.box(bag.cells_of(probe))
+	var centre := o + Vector2(box) / 2.0
+	if centre.x < -0.5 or centre.y < -0.5 or centre.x > bag.size.x + 0.5 or centre.y > bag.size.y + 0.5:
+		return Vector2i(-1, -1)
+	var best := Vector2i(-1, -1)
+	var best_d := SNAP + 0.5
+	var mid := Vector2i(o.round())
+	for dy in range(-2, 3):
+		for dx in range(-2, 3):
+			var cand := mid + Vector2i(dx, dy)
+			var d := Vector2(cand).distance_to(o)
+			if d <= best_d and bag.fits(probe, cand):
+				best = cand
+				best_d = d
+	return best
+
+
+## Shows where a piece dragged in another view would land here (green) or
+## that it won't (red); `item` "" clears it.
+func show_ghost(item: String, rot: int, top_left: Vector2) -> void:
+	_ghost = {} if item == "" else {"item": item, "rot": rot, "top_left": top_left}
 	queue_redraw()
 
 
@@ -290,7 +376,27 @@ func _draw() -> void:
 			draw_rect(r, GRID_LINE, false, 1.0)
 	draw_rect(g.grow(2.0), PIECE_EDGE, false, 1.0)
 	for p in bag.placed():
-		_draw_piece(p, piece_origin(p), p == selected)
+		_draw_piece(p, piece_origin(p), p == selected, dimmed.call(p))
+	if not _ghost.is_empty():
+		var probe := {"id": -1, "item": _ghost.item, "rot": _ghost.rot, "cell": Vector2i(-1, -1)}
+		var spot := landing_for(str(_ghost.item), int(_ghost.rot), _ghost.top_left)
+		var ok := spot.x >= 0
+		var o := (get_global_transform().affine_inverse() * Vector2(_ghost.top_left) - g.position) / float(c)
+		var cell := spot if ok else Vector2i(o.round())
+		var over := Rect2(Vector2(-0.5, -0.5), Vector2(bag.size) + Vector2.ONE).has_point(o + Vector2(Backpack.box(bag.cells_of(probe))) / 2.0)
+		if ok or over:
+			for off in bag.cells_of(probe):
+				var at: Vector2i = cell + off
+				if at.x >= 0 and at.y >= 0 and at.x < bag.size.x and at.y < bag.size.y:
+					draw_rect(Rect2(g.position + Vector2(at) * c, Vector2(c, c)), GOOD if ok else BAD)
+	if not show_hand:
+		if not _drag.is_empty():
+			var spot := landing(_finger)
+			if spot.x >= 0:
+				for off in bag.cells_of(_drag):
+					draw_rect(Rect2(g.position + Vector2(spot + off) * c, Vector2(c, c)), GOOD)
+			_draw_piece(_drag, (_finger + LIFT - _grab).round(), true)
+		return
 	# The hand.
 	var h := hand_rect()
 	draw_rect(h, Color(0.05, 0.1, 0.16, 0.9))
@@ -316,18 +422,21 @@ func _draw() -> void:
 		_draw_piece(_drag, (_finger + LIFT - _grab).round(), true)
 
 
-func _draw_piece(piece: Dictionary, origin: Vector2, picked: bool) -> void:
+func _draw_piece(piece: Dictionary, origin: Vector2, picked: bool, dim := false) -> void:
 	var c := cell_px()
 	var cells := bag.cells_of(piece)
+	var tint := Color(1, 1, 1, 0.4) if dim else Color.WHITE
 	for off in cells:
 		var r := Rect2(origin + Vector2(off) * c, Vector2(c, c))
-		draw_rect(r, PIECE)
-		draw_rect(r.grow(-0.5), PIECE_EDGE if not picked else PICKED, false, 1.0)
-	# The fish's 16 px icon in the middle of its box, turned with the piece.
+		draw_rect(r, PIECE * tint)
+		draw_rect(r.grow(-0.5), (PIECE_EDGE if not picked else PICKED) * tint, false, 1.0)
+	# The fish's 16 px icon in the middle of its box, turned with the piece
+	# (drawn smaller when the cells are).
 	var icon := _icon(str(piece.item), int(piece.rot))
 	if icon != null:
 		var centre := origin + Vector2(Backpack.box(cells) * c) / 2.0
-		draw_texture(icon, (centre - icon.get_size() / 2.0).round())
+		var px := Vector2(icon.get_size()) * minf(1.0, float(c) / CELL)
+		draw_texture_rect(icon, Rect2((centre - px / 2.0).round(), px.round()), false, tint)
 
 
 ## The fish's icon turned `turns` quarter turns clockwise, made once and kept
