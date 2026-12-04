@@ -12,8 +12,13 @@ const ZOOM_TIME := 1.4
 const POPUP_W := 136.0
 
 var _season: Button
+var _date: Button
+var _bottom: HBoxContainer
 var _map: MapView
 var _status: HBoxContainer
+var _pack_button: Button
+var _pack: PackOverlay
+var _bag: Backpack
 var _danger: DangerBar
 var _popup: PanelContainer
 var _box: VBoxContainer
@@ -35,6 +40,7 @@ func _ready() -> void:
 	_map = MapView.new()
 	_map.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_map.offset_top = 18
+	_map.align = 0.0   # the map right under the top bar, no gap (issue #186)
 	_map.picked.connect(_on_picked)
 	fishing_chosen.connect(_on_fishing_chosen)
 	add_child(_map)
@@ -52,10 +58,25 @@ func _ready() -> void:
 	_status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_status.alignment = BoxContainer.ALIGNMENT_BEGIN
 	top.add_child(_status)
-	# Sinoi's level; "!" when a skill point is waiting (issue #82).
+	# Top right (issue #186): the backpack, with how many fish are in it
+	# (number then icon, like the money), which opens it; then Sinoi's level
+	# with its icon, gold when a skill point is waiting (issue #82).
+	_pack_button = UiParts.small_button("", _open_pack)
+	_pack_button.icon = HudIcons.backpack()
+	_pack_button.icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	top.add_child(_pack_button)
 	var p := Skills.progress(SaveManager.data)
-	var sinoi := UiParts.small_button(tr("Lv %d") % int(p.level) + ("!" if int(p.points) > 0 else ""), func(): get_tree().change_scene_to_file("res://scenes/sinoi.tscn"))
+	var waiting := int(p.points) > 0
+	var sinoi := UiParts.small_button(str(int(p.level)), func(): get_tree().change_scene_to_file("res://scenes/sinoi.tscn"))
+	sinoi.icon = HudIcons.level(waiting)
+	sinoi.icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	sinoi.tooltip_text = tr("Level %d: a skill point to spend") % int(p.level) if waiting else tr("Level %d") % int(p.level)
 	top.add_child(sinoi)
+	_refresh_pack_count()
+	_pack = PackOverlay.new()
+	add_child(_pack)
+	_pack.changed.connect(_store_bag)
+	_pack.closed.connect(_refresh_pack_count)
 
 	_popup = PanelContainer.new()
 	_popup.custom_minimum_size = Vector2(POPUP_W, 0)
@@ -71,15 +92,28 @@ func _ready() -> void:
 	_box.add_theme_constant_override("separation", 2)
 	_popup.add_child(_box)
 
-	# The season (issue #154): the map stays the same all year, so a badge on
-	# its top left says which season it is; pressing it opens the calendar.
+	# The season and the day, side by side in the middle of the bottom edge
+	# (issue #186; the season was a badge top left, #154, and the day was
+	# in the top bar, #146). Each opens the calendar.
+	_bottom = HBoxContainer.new()
+	_bottom.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	_bottom.offset_top = -15
+	_bottom.offset_bottom = -2   # _place_bottom() moves it into the space under the map
+	_bottom.alignment = BoxContainer.ALIGNMENT_CENTER
+	_bottom.add_theme_constant_override("separation", 4)
+	_bottom.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_bottom)
+	move_child(_bottom, _popup.get_index())   # under the place pop-up
 	var season := Seasons.now(SaveManager.data)
 	_season = UiParts.small_button(Seasons.label(season), func(): get_tree().change_scene_to_file("res://scenes/calendar.tscn"))
 	_season.icon = Seasons.icon(season)
 	_season.tooltip_text = tr("Calendar")
-	_season.position = Vector2(10, 20)
-	add_child(_season)
-	move_child(_season, _popup.get_index())   # under the place pop-up
+	_bottom.add_child(_season)
+	_date = UiParts.small_button("", func(): get_tree().change_scene_to_file("res://scenes/calendar.tscn"))
+	_date.tooltip_text = tr("Calendar")
+	_bottom.add_child(_date)
+	for b in [_season, _date]:
+		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 
 	_danger = DangerBar.new()
 	add_child(_danger)
@@ -101,6 +135,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	_place_bottom()
 	if _zooming:
 		_zoom_t += delta
 		var t := clampf(_zoom_t / ZOOM_TIME, 0.0, 1.0)
@@ -110,6 +145,18 @@ func _process(delta: float) -> void:
 			finish_zoom()
 	elif _popup.visible:
 		_place_popup()
+
+
+## The season and the day sit in the middle of the space under the map
+## (issue #186); with no space there, along the bottom edge over the map.
+func _place_bottom() -> void:
+	var free := size.y - (_map.offset_top + _map.map_bottom())
+	if free >= 15.0:
+		_bottom.offset_top = -free
+		_bottom.offset_bottom = 0
+	else:
+		_bottom.offset_top = -15
+		_bottom.offset_bottom = -2
 
 
 ## Ends the zoom-in (a tap does this early) and shows the pop-up.
@@ -441,10 +488,9 @@ func _refresh_status() -> void:
 	for child in _status.get_children():
 		_status.remove_child(child)
 		child.queue_free()
-	# The Vraki date (issue #144), which opens the calendar (issue #146), then the money.
-	var date := UiParts.small_button(VrakiDate.short(int(play.get("day", 1))), func(): get_tree().change_scene_to_file("res://scenes/calendar.tscn"))
-	date.tooltip_text = tr("Calendar")
-	_status.add_child(date)
+	# The Vraki date (issue #144) is at the bottom (issue #186); here, the money.
+	if _date != null:
+		_date.text = VrakiDate.short(int(play.get("day", 1)))
 	_status.add_child(Money.text("%s", [int(SaveManager.data.get("pearls", 0))], 7, Color("d7e6ec")))
 	# Today's weather where Sinoi is (issue #145).
 	var sky := TextureRect.new()
@@ -454,6 +500,25 @@ func _refresh_status() -> void:
 	_status.add_child(sky)
 	_danger.refresh(SaveManager.data)
 
+
+
+## The backpack (issue #186): the same one trips fill, opened over the map.
+func _open_pack() -> void:
+	_bag = Backpack.from_dict(SaveManager.data.play.get("backpack", {}), Trip.backpack_size())
+	_pack.open(_bag)
+
+
+func _store_bag() -> void:
+	SaveManager.data.play.backpack = _bag.to_dict()
+	SaveManager.save_local()
+	_refresh_pack_count()
+
+
+func _refresh_pack_count() -> void:
+	var bag := Backpack.from_dict(SaveManager.data.get("play", {}).get("backpack", {}), Trip.backpack_size())
+	var count := bag.placed().size() + bag.hand().size()
+	_pack_button.text = str(count)
+	_pack_button.tooltip_text = tr_n("Backpack: %d fish", "Backpack: %d fish", count) % count
 
 
 func _small(text: String) -> Label:
