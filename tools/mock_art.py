@@ -2368,11 +2368,14 @@ def panel_grab(stage):
     return img
 
 
-def panel_away(step):
-    """3: the shark walks off into the night with Itanema over his shoulder."""
+def panel_away(step, night=True):
+    """3: the shark walks off into the night with Itanema over his shoulder.
+    Without the night (`night=False`), just the house, him and her, for the
+    sharks' drawing (letter_drawing)."""
     w, h = TAKEN_SMALL
     img = new(w, h)
-    _night(img, w, h, 74)
+    if night:
+        _night(img, w, h, 74)
     rect(img, 0, 40, 22, 74, "grey_dk")                      # Sinoi's house behind
     poly(img, [(0, 42), (10, 32), (26, 42)], "plum_dk")
     rect(img, 8, 54, 16, 74, "ink")                          # its open door
@@ -2408,8 +2411,55 @@ def panel_away(step):
     return img
 
 
+def letter_drawing():
+    """The sharks' message (issue #276; Deovandski, 2026-12-04: "a drawing which
+    is basically a black and white of the guy stealing the daughter"): panel 3
+    without the night, redrawn in charcoal for the paper. Sinoi can't read,
+    so the message is a picture. Outlines and dark parts in ink, mid tones
+    hatched, light parts left as paper (transparent), a scribbled ground
+    line, the whole thing a little shaky like a quick sketch."""
+    # The house's door and the two of them, twice the size: a drawing
+    # fills the paper (140 x 104).
+    src = panel_away(0, night=False).crop((8, 28, 78, 80))
+    src = src.resize((src.width * 2, src.height * 2), Image.NEAREST)
+    w, h = src.size
+    px = src.load()
+    img = new(w, h)
+    ink = (24, 20, 37, 255)
+    grey = (24, 20, 37, 150)
+    rng = random.Random(276)
+
+    def lum(c):
+        return (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) / 255.0
+
+    for y in range(h):
+        for x in range(w):
+            c = px[x, y]
+            if c[3] == 0:
+                continue
+            l = lum(c)
+            edge = False
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                nx, ny = x + dx, y + dy
+                if not (0 <= nx < w and 0 <= ny < h) or px[nx, ny][3] == 0:
+                    edge = True
+                elif dx + dy > 0 and abs(lum(px[nx, ny]) - l) > 0.22:   # an inner line
+                    edge = True
+            if edge or l < 0.3:
+                img.putpixel((x, y), ink)
+            elif l < 0.78 and (x + y) % 3 == 0:          # hatching
+                img.putpixel((x, y), grey)
+    # A scribbled ground line under them, a little uneven.
+    y = h - 6
+    for x in range(2, w - 2):
+        if rng.random() < 0.85:
+            img.putpixel((x, y + (1 if rng.random() < 0.2 else 0)), ink)
+    return img
+
+
 def build_taken():
     out = os.path.join(OUT, "taken")
+    save(letter_drawing(), os.path.join(out, "letter_drawing.png"))
     write_sheet(os.path.join(out, "winga_mail.png"), [("fly", [draw_winga(i) for i in range(4)], [110, 90, 110, 90])])
     panels = [
         ("taken_1_door", [("shut", [panel_door(False)], [500]), ("open", [panel_door(True)], [500])]),

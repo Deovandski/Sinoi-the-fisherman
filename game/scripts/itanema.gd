@@ -5,8 +5,9 @@ extends Control
 ##
 ## 1. A Winga flies in with a blue Winga mail (World Lore: Forway's courier
 ##    birds; blue envelope, black Forway seal) and drops it. It opens, and
-##    the letter unfolds: a drawing, since Sinoi can't read (World Lore,
-##    Characters › Sinoi; Deovandski, 2026-12-04, issue #268: "Drawing").
+##    the letter unfolds: a charcoal drawing of the shark carrying Itanema
+##    off, since Sinoi can't read (World Lore, Characters › Sinoi;
+##    Deovandski, 2026-12-04, issues #268 and #276).
 ## 2. Three panels, like the intro: the loan shark at Sinoi's door in Sanbi
 ##    at night; Itanema in bed as his shadow fills the doorway; the shark
 ##    walking off with her under his arm.
@@ -45,12 +46,15 @@ var _go: Button
 var _skip: Button
 var _cued := {}
 var _letter: Label
+var _sketch: Texture2D   # the sharks' drawing (taken/letter_drawing)
 var _warning: PanelContainer
 
 
 func _ready() -> void:
 	theme = UiTheme.build()
 	_font = get_theme_default_font()
+	if ResourceLoader.exists(ART + "letter_drawing.png"):
+		_sketch = load(ART + "letter_drawing.png")
 	Sound.stop_music()
 	_skip = UiParts.small_button(tr("Skip"), skip)
 	_skip.set_anchors_preset(Control.PRESET_TOP_RIGHT)
@@ -111,7 +115,7 @@ func _place_words() -> void:
 	var origin := ((size - PAGE) / 2.0).floor()
 	var t := now()
 	var mid := origin + PAGE / 2.0
-	_letter.position = (mid + Vector2(-75, 54)).round()
+	_letter.position = (mid + Vector2(-75, 60)).round()
 	_letter.modulate.a = clampf((t - LETTER - 0.4) / 0.3, 0.0, 1.0) * (1.0 - clampf((t - PANELS) / FADE, 0.0, 1.0))
 	_letter.visible = _letter.modulate.a > 0.0
 	_warning.position = origin + Vector2(2, 196)
@@ -228,42 +232,24 @@ func _draw_mail(origin: Vector2, t: float, alpha: float) -> void:
 	else:
 		# The letter, unfolded.
 		var k := clampf((t - LETTER) / 0.4, 0.0, 1.0)
-		var paper := Rect2(mid - Vector2(70, 50) * (0.5 + 0.5 * k), Vector2(140, 100) * (0.5 + 0.5 * k))
+		var paper := Rect2(mid - Vector2(76, 56) * (0.5 + 0.5 * k), Vector2(152, 112) * (0.5 + 0.5 * k))
 		draw_rect(paper, Color(0.92, 0.83, 0.67, alpha))
 		draw_rect(paper, Color("733e39", alpha), false, 1.0)
 		if k >= 1.0:
-			_drawing(paper.position, alpha)
-			draw_circle(paper.position + Vector2(126, 88), 5, Color("181425", alpha))   # their mark
+			_drawing(paper, alpha)
+			draw_circle(paper.end - Vector2(9, 9), 4, Color("181425", alpha))   # their mark
 
 
-## The letter is a drawing in charcoal (Sinoi can't read): his house with its
-## door open, an arrow to a shark's fin with Itanema's fish toy beside it,
-## and ten marks for the days he has.
-func _drawing(at: Vector2, alpha: float) -> void:
-	var ink := Color("181425", alpha)
-	# The house: walls, roof, the door open.
-	var h := at + Vector2(14, 22)
-	draw_rect(Rect2(h + Vector2(0, 14), Vector2(28, 22)), ink, false, 1.0)
-	draw_polyline(PackedVector2Array([h + Vector2(-3, 15), h + Vector2(14, 2), h + Vector2(31, 15)]), ink, 1.0)
-	draw_rect(Rect2(h + Vector2(10, 24), Vector2(8, 12)), Color("181425", alpha * 0.25))
-	draw_line(h + Vector2(18, 24), h + Vector2(22, 26), ink, 1.0)
-	draw_line(h + Vector2(22, 26), h + Vector2(22, 37), ink, 1.0)
-	# The arrow.
-	draw_line(at + Vector2(52, 44), at + Vector2(76, 44), ink, 1.0)
-	draw_colored_polygon(PackedVector2Array([at + Vector2(80, 44), at + Vector2(75, 41), at + Vector2(75, 47)]), ink)
-	# A shark's fin over a wave line.
-	var f := at + Vector2(92, 52)
-	draw_colored_polygon(PackedVector2Array([f, f + Vector2(9, -20), f + Vector2(20, 0)]), ink)
-	draw_polyline(PackedVector2Array([f + Vector2(-6, 2), f + Vector2(0, 0), f + Vector2(6, 2), f + Vector2(12, 0), f + Vector2(18, 2), f + Vector2(26, 0)]), ink, 1.0)
-	# Itanema's fish toy (blue, like the one in the panels).
-	var toy := at + Vector2(122, 36)
-	draw_circle(toy, 3.5, Color("0099db", alpha))
-	draw_colored_polygon(PackedVector2Array([toy + Vector2(-3, 0), toy + Vector2(-7, -3), toy + Vector2(-7, 3)]), Color("0099db", alpha))
-	draw_circle(toy + Vector2(1.5, -1), 0.8, ink)
-	# Ten marks: the days he has.
-	for i in 10:
-		var x := at.x + 22.0 + i * 7.0 + (3.0 if i >= 5 else 0.0)
-		draw_line(Vector2(x, at.y + 80), Vector2(x, at.y + 90), ink, 1.0)
+## The letter is the sharks' drawing (issue #276; Deovandski, 2026-12-04: "a
+## drawing which is basically a black and white of the guy stealing the
+## daughter"): the shark carrying Itanema off from Sinoi's house, in
+## charcoal. Sinoi can't read. Art: taken/letter_drawing (tools/mock_art.py).
+func _drawing(paper: Rect2, alpha: float) -> void:
+	var tex := _sketch
+	if tex == null:
+		return
+	var at := (paper.position + (paper.size - tex.get_size()) / 2.0 - Vector2(0, 2)).round()
+	draw_texture(tex, at, Color(1, 1, 1, alpha))
 
 
 ## A blue Winga mail with its black Forway seal; `open` 0..1 lifts the flap
