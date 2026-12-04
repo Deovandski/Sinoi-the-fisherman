@@ -24,6 +24,13 @@ func _init() -> void:
 		var r := LandGames.rules(id)
 		_check(r.start > 0.0 and r.start < 1.0 and r.time > 0.0 and r.difficulty >= 0.0 and r.difficulty <= 1.0, "%s: sane rules %s" % [id, r])
 
+	# What they draw (issue #262): Sinoi, his boat or a beast, not a fish.
+	for g in games:
+		var hero := str(g.get("hero", ""))
+		_check(hero in ["", "sinoi", "boat", "beast"] and (hero == "" or LandGames.hero_art(hero) != null), "%s draws %s" % [g.id, hero if hero != "" else "its engine's own picture"])
+	_check(LandGames.create("run_for_it", 120.0).hero != null and FightCatalog.create("leap_hold", 120.0).hero == null, "a land game draws Sinoi; its fish game still draws the fish")
+	_check(LandGames.create("sneak_across", 120.0, {}, -1.0, "boat").hero == LandGames.hero_art("boat"), "the sea fog's Sneak Across draws the boat")
+
 	# The road plays land games only.
 	for e in RoadEvents.config().get("events", []):
 		for c in e.get("choices", []):

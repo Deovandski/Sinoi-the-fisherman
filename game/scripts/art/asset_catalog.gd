@@ -24,6 +24,7 @@ const ROOTS := ["res://assets/placeholder", "res://assets/final"]
 const CATEGORY_NAMES := {
 	"characters": "Characters",
 	"fish": "Fish",
+	"land": "Land games",
 	"boats": "Boats",
 	"fx": "Effects",
 	"spots": "Backgrounds",
@@ -33,7 +34,7 @@ const CATEGORY_NAMES := {
 	"ui": "Interface",
 }
 ## Shown first, in this order; other folders follow A to Z.
-const ORDER := ["characters", "fish", "tackle", "boats", "fx", "spots", "map", "intro", "ui"]
+const ORDER := ["characters", "fish", "land", "tackle", "boats", "fx", "spots", "map", "intro", "ui"]
 
 
 static func categories() -> Array[String]:

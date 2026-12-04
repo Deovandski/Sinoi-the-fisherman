@@ -204,8 +204,9 @@ func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
 	var py := side * PLAYER_Y - (6.0 * sin(PI * (1.0 - _air / AIR_TIME)) if _air > 0.0 else 0.0)
 	var scale := 1.3 if _air > 0.0 else (0.7 if _duck > 0.0 else 1.0)
 	var body := Color("feae34") if _hurt <= 0.0 or fmod(time, 0.15) < 0.08 else Color(RED, 0.6)
-	canvas.draw_colored_polygon(PackedVector2Array([Vector2(_x, py + 7.0 * scale), Vector2(_x - 3.0 * scale, py + 11.0 * scale), Vector2(_x + 3.0 * scale, py + 11.0 * scale)]), body.darkened(0.2))
-	canvas.draw_circle(Vector2(_x, py), 4.0 * scale, body)
+	if not draw_hero(canvas, Vector2(_x, py + 3.0 * scale), false, _hurt > 0.0 and fmod(time, 0.15) >= 0.08, scale):
+		canvas.draw_colored_polygon(PackedVector2Array([Vector2(_x, py + 7.0 * scale), Vector2(_x - 3.0 * scale, py + 11.0 * scale), Vector2(_x + 3.0 * scale, py + 11.0 * scale)]), body.darkened(0.2))
+		canvas.draw_circle(Vector2(_x, py), 4.0 * scale, body)
 	if _air > 0.0:
 		FightMode.text(canvas, Vector2(_x, py - 10.0), "^", WHITE)
 	elif _duck > 0.0:

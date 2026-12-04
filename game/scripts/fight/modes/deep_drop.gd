@@ -105,9 +105,11 @@ func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
 			canvas.draw_circle(p, t.r * 0.8, Color("8b9bb4"))
 			canvas.draw_colored_polygon(PackedVector2Array([p - Vector2(dir * t.r * 0.7, 0), p - Vector2(dir * t.r * 1.4, -3), p - Vector2(dir * t.r * 1.4, 3)]), Color("5a6988"))
 	var lp := Vector2(lure_x, side * LURE_Y)
-	canvas.draw_line(Vector2(lure_x, 0), lp, Color(1, 1, 1, 0.5), 1.0)
+	if hero == null:   # a land game's Sinoi isn't on a line (issue #262)
+		canvas.draw_line(Vector2(lure_x, 0), lp, Color(1, 1, 1, 0.5), 1.0)
 	var c := GOLD if _hurt <= 0.0 or fmod(time, 0.15) < 0.08 else RED
-	canvas.draw_circle(lp, 2.5, c)
-	canvas.draw_arc(lp + Vector2(0, 3), 2.0, 0.0, PI, 6, WHITE, 1.0)
+	if not draw_hero(canvas, lp + Vector2(0, 3), false, _hurt > 0.0 and fmod(time, 0.15) >= 0.08):
+		canvas.draw_circle(lp, 2.5, c)
+		canvas.draw_arc(lp + Vector2(0, 3), 2.0, 0.0, PI, 6, WHITE, 1.0)
 	FightMode.text(canvas, Vector2(side - 14.0, 6.0), tr("%d m") % int(depth), WHITE)
 	slider.draw(canvas, GOLD)

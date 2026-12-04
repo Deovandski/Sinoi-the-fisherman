@@ -1207,6 +1207,64 @@ def build_fish():
     return out
 
 
+# --- Land game markers (issue #262) ---------------------------------------------------------------
+# 12 x 12, like the fish marker: what a land game draws where its fish game
+# draws the fish. Sinoi (grey hair, blue overalls, seen from the side or
+# above alike), his rowboat (seen from above, him in it) and a beast's dark
+# shadow (the wozens that Scare Them Off chases back).
+
+def draw_marker_sinoi():
+    img = new(12, 12)
+    disc(img, 6, 3, 2, "skin")              # head
+    rect(img, 4, 1, 8, 1, "grey_lt")        # grey hair
+    put(img, 4, 2, "grey_lt")
+    put(img, 8, 2, "grey_lt")
+    put(img, 7, 4, "wood")                  # the Steen stick
+    rect(img, 4, 6, 8, 9, "blue")           # fish-scale overalls
+    put(img, 5, 7, "cyan")
+    put(img, 7, 8, "cyan")
+    rect(img, 3, 6, 3, 8, "skin")           # arms
+    rect(img, 9, 6, 9, 8, "skin")
+    rect(img, 4, 10, 5, 10, "ink")          # shoes
+    rect(img, 7, 10, 8, 10, "ink")
+    outline(img)
+    return img
+
+
+def draw_marker_boat():
+    img = new(12, 12)
+    ellipse(img, 6, 6, 3, 5, "wood")        # the hull from above
+    ellipse(img, 6, 6, 2, 4, "wood_dk")
+    rect(img, 4, 6, 8, 6, "wood")           # a seat
+    disc(img, 6, 4, 1, "grey_lt")           # Sinoi's head
+    put(img, 6, 5, "blue")
+    line(img, 2, 7, 10, 5, "tan")           # the oars
+    outline(img)
+    return img
+
+
+def draw_marker_beast():
+    img = new(12, 12)
+    shade = (24, 20, 37, 150)
+    ellipse(img, 6, 6, 4, 2, "ink")         # body
+    disc(img, 10, 5, 2, "ink")              # head
+    put(img, 11, 3, "ink")                  # ear
+    for x in (3, 5, 7, 9):                  # legs
+        put(img, x, 8, "ink")
+        put(img, x, 9, "ink")
+    line(img, 2, 5, 0, 3, "ink")            # tail
+    for y in range(12):
+        for x in range(12):
+            if img.getpixel((x, y))[3] > 0:
+                img.putpixel((x, y), shade)
+    return img
+
+
+def build_land_markers():
+    for name, img in (("sinoi", draw_marker_sinoi()), ("boat", draw_marker_boat()), ("beast", draw_marker_beast())):
+        save(img, os.path.join(OUT, "land", "hero_%s_marker12.png" % name))
+
+
 # --- Boats ----------------------------------------------------------------------------------------
 # Each boat has a back layer (behind Sinoi: mast, sail, cabin) and a front layer
 # (the hull, over his legs), and a stand point where his feet go. The
@@ -2626,6 +2684,7 @@ def main():
     build_bobber()
     build_gear()
     fish = build_fish()
+    build_land_markers()
     boats = build_boats()
     spots = build_spots()
     build_intro()
