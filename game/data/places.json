@@ -1,11 +1,12 @@
 {
-	"_about": "Places on the world map (issue #47; docs/white-paper/09-world-map.md). 'x' and 'y' are where the place's icon sits on the West March travel map, as a fraction of its width and height (0..1, so any size of map works); hand-placed from a visual scan of the map, because the Vraki code doesn't store positions. 'id' matches the place names in routes.json (generated from the Vraki route table). 'water' is what there is to fish there, from the map; 'fishing' is where Sinoi can fish there: the kind (shore, lake, river or ocean, as the place's water has it) and the spot in spots.json whose background and boat it uses; places without a spot of their own borrow one that looks alike until they get theirs (issue #58). Places with no water (Hifuna, Gandew, Sundeath) have none. 'travel': where a new game starts and the flat price per circle (Deovandski, 2026-12-02; 5 pearls a circle is the Vraki campaign's price of passage on a merchant boat). Names go through tr(). 'off_limits': places Sinoi never travels to, and never passes through, and why: 'danger' (Deovandski, 2026-12-03, issue #131: Hifuna is too dangerous for him; Bahyum too, issue #200), 'cold' or 'hot' (Deovandski, 2026-12-03, issue #200: Fuhrair and Old Fuhrair are too cold for him; Gandew, Sundeath and Endlessboil too hot). The map's pop-up shows him scared, freezing or sweating.",
+	"_about": "Places on the world map (issue #47; docs/white-paper/09-world-map.md). 'x' and 'y' are where the place's icon sits on the West March travel map, as a fraction of its width and height (0..1, so any size of map works); hand-placed from a visual scan of the map, because the Vraki code doesn't store positions. 'id' matches the place names in routes.json (generated from the Vraki route table). 'water' is what there is to fish there, from the map; 'fishing' is where Sinoi can fish there: the kind (shore, lake, river or ocean, as the place's water has it) and the spot in spots.json whose background and boat it uses; places without a spot of their own borrow one that looks alike until they get theirs (issue #58). Places with no water (Hifuna, Gandew, Sundeath) have none. 'travel': where a new game starts and the flat price per circle (Deovandski, 2026-12-02; 5 pearls a circle is the Vraki campaign's price of passage on a merchant boat). Names go through tr(). 'off_limits': places Sinoi never travels to, and never passes through, and why: 'danger' (Deovandski, 2026-12-03, issue #131: Hifuna is too dangerous for him; Bahyum too, issue #200; Aldemeri, issue #204), 'cold' or 'hot' (Deovandski, 2026-12-03, issue #200: Fuhrair and Old Fuhrair are too cold for him; Gandew, Sundeath and Endlessboil too hot). The map's pop-up shows him scared, freezing or sweating.",
 	"travel": {
 		"start": "Sanbi",
 		"pearls_per_circle": 5,
 		"off_limits": {
 			"Hifuna": "danger",
 			"Bahyum": "danger",
+			"Aldemeri": "danger",
 			"Fuhrair": "cold",
 			"Old Fuhrair": "cold",
 			"Gandew": "hot",
@@ -76,6 +77,14 @@
 					"spot": "deltacross"
 				}
 			]
+		},
+		{
+			"id": "Aldemeri",
+			"name": "Aldemeri",
+			"x": 0.688,
+			"y": 0.415,
+			"water": "None (the fallen plains)",
+			"fishing": []
 		},
 		{
 			"id": "Tastyleaf",
