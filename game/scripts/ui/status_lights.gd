@@ -54,7 +54,12 @@ func _draw() -> void:
 		var y := 1.0 + i * ROW + ROW / 2.0
 		_led(Vector2(LED + 2, y), COLORS[s], lit)
 		var c := Color("eef6fa") if lit else Color("5a6988")
-		draw_string(font, Vector2(LED * 2 + 6, y + 3), label_of(s), HORIZONTAL_ALIGNMENT_LEFT, -1, 7, c)
+		# A label too long for the space ends in "…" (issue #28: German, Arabic).
+		var line := TextLine.new()
+		line.add_string(label_of(s), font, 7)
+		line.width = maxf(size.x - (LED * 2 + 6), 8.0)
+		line.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		line.draw(get_canvas_item(), Vector2(LED * 2 + 6, y - line.get_size().y / 2.0), c)
 
 
 func _led(at: Vector2, c: Color, lit: bool) -> void:

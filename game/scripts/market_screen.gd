@@ -48,24 +48,25 @@ func _ready() -> void:
 	_purse = Money.new(0, 8, Color("ffd166"))
 	top.add_child(_purse)
 
+	# The help line and the list share a column, so a line that wraps further
+	# in another language pushes the list down (issue #28).
+	var column := VBoxContainer.new()
+	column.set_anchors_preset(Control.PRESET_FULL_RECT)
+	column.offset_left = 4
+	column.offset_right = -4
+	column.offset_top = 17
+	column.offset_bottom = -50
+	column.add_theme_constant_override("separation", 3)
+	add_child(column)
 	var sub := UiParts.small_label(Color("c0cbdc"))
-	sub.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	sub.offset_left = 4
-	sub.offset_right = -4
-	sub.offset_top = 17
-	sub.offset_bottom = 37
 	sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	sub.text = tr("%s. Prices change every day, and every market pays its own. Tap a fish to keep it.") % VrakiDate.text(_day)
-	add_child(sub)
+	column.add_child(sub)
 
 	var scroll := ScrollContainer.new()
-	scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
-	scroll.offset_left = 4
-	scroll.offset_right = -4
-	scroll.offset_top = 40
-	scroll.offset_bottom = -50
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	add_child(scroll)
+	column.add_child(scroll)
 	_list = VBoxContainer.new()
 	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_list.add_theme_constant_override("separation", 2)

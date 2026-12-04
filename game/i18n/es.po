@@ -956,6 +956,14 @@ msgstr "\nRacha de %d perdida"
 msgid "Won %d Lost %d Streak %d Lv %.1f"
 msgstr "Ganados %d Perdidos %d Racha %d Nv %.1f"
 
+#: scripts/fish_test.gd
+msgid "bell (up, then down)"
+msgstr "campana (sube y luego baja)"
+
+#: scripts/fish_test.gd
+msgid "rising"
+msgstr "en subida"
+
 #: scripts/game_over.gd
 msgid "Game over"
 msgstr "Fin de la partida"
@@ -2092,6 +2100,10 @@ msgstr "Idioma"
 #: scripts/ui/settings_panel.gd
 msgid "Device language"
 msgstr "Idioma del dispositivo"
+
+#: scripts/ui/settings_panel.gd
+msgid "Want a language added?"
+msgstr "¿Quieres otro idioma?"
 
 #: scripts/ui/settings_panel.gd
 msgid "Off"

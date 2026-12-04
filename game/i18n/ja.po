@@ -953,6 +953,14 @@ msgstr "\n%d 連続が途切れた"
 msgid "Won %d Lost %d Streak %d Lv %.1f"
 msgstr "勝 %d 負 %d 連続 %d Lv %.1f"
 
+#: scripts/fish_test.gd
+msgid "bell (up, then down)"
+msgstr "山なり（上がって下がる）"
+
+#: scripts/fish_test.gd
+msgid "rising"
+msgstr "上昇"
+
 #: scripts/game_over.gd
 msgid "Game over"
 msgstr "ゲームオーバー"
@@ -2066,6 +2074,10 @@ msgstr "言語"
 #: scripts/ui/settings_panel.gd
 msgid "Device language"
 msgstr "端末の言語"
+
+#: scripts/ui/settings_panel.gd
+msgid "Want a language added?"
+msgstr "言語を追加してほしい？"
 
 #: scripts/ui/settings_panel.gd
 msgid "Off"

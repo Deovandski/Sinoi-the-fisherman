@@ -53,6 +53,8 @@ func _ready() -> void:
 	Sound.stop_music()
 	_skip = UiParts.small_button(tr("Skip"), skip)
 	_skip.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	# Grows to the left to fit the word in every language (issue #28: German "Überspringen").
+	_skip.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	_skip.offset_left = -34
 	_skip.offset_right = -2
 	_skip.offset_top = 2

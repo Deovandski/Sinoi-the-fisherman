@@ -956,6 +956,14 @@ msgstr "\nSerie von %d verloren"
 msgid "Won %d Lost %d Streak %d Lv %.1f"
 msgstr "Siege %d Niederlagen %d Serie %d Lv %.1f"
 
+#: scripts/fish_test.gd
+msgid "bell (up, then down)"
+msgstr "Glocke (hoch, dann runter)"
+
+#: scripts/fish_test.gd
+msgid "rising"
+msgstr "steigend"
+
 #: scripts/game_over.gd
 msgid "Game over"
 msgstr "Spiel vorbei"
@@ -2092,6 +2100,10 @@ msgstr "Sprache"
 #: scripts/ui/settings_panel.gd
 msgid "Device language"
 msgstr "Gerätesprache"
+
+#: scripts/ui/settings_panel.gd
+msgid "Want a language added?"
+msgstr "Eine Sprache wünschen?"
 
 #: scripts/ui/settings_panel.gd
 msgid "Off"

@@ -88,9 +88,12 @@ func _button(text: String, on_press: Callable) -> Button:
 	return button
 
 
-func _row(children: Array) -> HBoxContainer:
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 3)
+## Buttons side by side, wrapping onto the next line when the words don't
+## fit (issue #28: German "Spielstand importieren").
+func _row(children: Array) -> HFlowContainer:
+	var row := HFlowContainer.new()
+	row.add_theme_constant_override("h_separation", 3)
+	row.add_theme_constant_override("v_separation", 3)
 	for child in children:
 		child.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(child)

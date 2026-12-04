@@ -953,6 +953,14 @@ msgstr "\nMất chuỗi %d"
 msgid "Won %d Lost %d Streak %d Lv %.1f"
 msgstr "Thắng %d Thua %d Chuỗi %d Cấp %.1f"
 
+#: scripts/fish_test.gd
+msgid "bell (up, then down)"
+msgstr "hình chuông (lên rồi xuống)"
+
+#: scripts/fish_test.gd
+msgid "rising"
+msgstr "tăng dần"
+
 #: scripts/game_over.gd
 msgid "Game over"
 msgstr "Hết trò chơi"
@@ -2066,6 +2074,10 @@ msgstr "Ngôn ngữ"
 #: scripts/ui/settings_panel.gd
 msgid "Device language"
 msgstr "Ngôn ngữ của thiết bị"
+
+#: scripts/ui/settings_panel.gd
+msgid "Want a language added?"
+msgstr "Muốn thêm ngôn ngữ?"
 
 #: scripts/ui/settings_panel.gd
 msgid "Off"

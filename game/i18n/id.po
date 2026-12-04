@@ -953,6 +953,14 @@ msgstr "\nRentetan %d putus"
 msgid "Won %d Lost %d Streak %d Lv %.1f"
 msgstr "Menang %d Kalah %d Beruntun %d Lv %.1f"
 
+#: scripts/fish_test.gd
+msgid "bell (up, then down)"
+msgstr "lonceng (naik, lalu turun)"
+
+#: scripts/fish_test.gd
+msgid "rising"
+msgstr "naik"
+
 #: scripts/game_over.gd
 msgid "Game over"
 msgstr "Permainan berakhir"
@@ -2066,6 +2074,10 @@ msgstr "Bahasa"
 #: scripts/ui/settings_panel.gd
 msgid "Device language"
 msgstr "Bahasa perangkat"
+
+#: scripts/ui/settings_panel.gd
+msgid "Want a language added?"
+msgstr "Ingin bahasa lain ditambahkan?"
 
 #: scripts/ui/settings_panel.gd
 msgid "Off"
