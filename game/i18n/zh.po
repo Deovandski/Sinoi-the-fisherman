@@ -1183,16 +1183,21 @@ msgid "Read more on %s"
 msgstr "在 %s 上了解更多"
 
 #: scripts/journey_screen.gd
-#, c-format
-msgid "On the road to %s"
-msgstr ""
-
-#: scripts/journey_screen.gd
 msgid "Hurry"
 msgstr ""
 
 #: scripts/journey_screen.gd
-msgid "Sinoi is on the road. He'll get there soon."
+msgid "Sinoi is on the road. Press Turn back to head home."
+msgstr ""
+
+#: scripts/journey_screen.gd
+#, c-format
+msgid "Heading back to %s"
+msgstr ""
+
+#: scripts/journey_screen.gd
+#, c-format
+msgid "On the road to %s"
 msgstr ""
 
 #: scripts/journey_screen.gd
@@ -1201,7 +1206,62 @@ msgid "Circle %d of %d · %s"
 msgstr ""
 
 #: scripts/journey_screen.gd
+#, c-format
+msgid "Go on to %s"
+msgstr ""
+
+#: scripts/journey_screen.gd
+msgid "Turn back"
+msgstr ""
+
+#: scripts/journey_screen.gd
+msgid "Sinoi turns back."
+msgstr ""
+
+#: scripts/journey_screen.gd
+#, c-format
+msgid "Sinoi heads on to %s."
+msgstr ""
+
+#: scripts/journey_screen.gd
+msgid "Night falls"
+msgstr ""
+
+#: scripts/journey_screen.gd
+msgid "Where does Sinoi sleep tonight?"
+msgstr ""
+
+#: scripts/journey_screen.gd
+msgid "The merchants' campfire (free)"
+msgstr ""
+
+#: scripts/journey_screen.gd
+msgid "Campfire (free)"
+msgstr ""
+
+#: scripts/journey_screen.gd
+msgid "Sleep rough (free)"
+msgstr ""
+
+#: scripts/journey_screen.gd
+msgid "A night of stew and songs with the merchants."
+msgstr ""
+
+#: scripts/journey_screen.gd
+msgid "A night by the campfire."
+msgstr ""
+
+#: scripts/journey_screen.gd
 msgid "A night on the road under the stars."
+msgstr ""
+
+#: scripts/journey_screen.gd
+msgid "A night at the road inn."
+msgstr ""
+
+#: scripts/journey_screen.gd
+#, c-format
+msgid "Sinoi is back in %s."
 msgstr ""
 
 #: scripts/journey_screen.gd
@@ -1736,8 +1796,8 @@ msgstr[0] "%d 圈"
 
 #: scripts/play_map.gd
 #, c-format
-msgid "%d day on the road"
-msgid_plural "%d days on the road"
+msgid "%d night on the road"
+msgid_plural "%d nights on the road"
 msgstr[0] ""
 
 #: scripts/play_map.gd
@@ -2410,7 +2470,7 @@ msgid "On the road"
 msgstr ""
 
 #: scripts/ui/explainers.gd
-msgid "A trip takes a day for each circle, with a night under the stars in between. Things happen on the road, good and bad. Danger sense warns you ahead. Press Hurry to go faster."
+msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind; Hurry goes faster."
 msgstr ""
 
 #: scripts/ui/explainers.gd
@@ -2638,6 +2698,10 @@ msgstr[0] ""
 #: scripts/ui/road_event_card.gd
 #, c-format
 msgid "Got a %s."
+msgstr ""
+
+#: scripts/ui/road_event_card.gd
+msgid "Sinoi will sleep at the merchants' campfire tonight."
 msgstr ""
 
 #: scripts/ui/road_event_card.gd
@@ -4022,6 +4086,22 @@ msgstr ""
 
 #. data/land_games.json: ride_the_swell.hint (how to play it)
 msgid "The boat rides a swell. Hold on the way down a wave to pick up speed; let go to fly off the crest. Land on the far side's downslope."
+msgstr ""
+
+#. data/road_events.json: merchants_camp.title (an event on the road; kid friendly, plain words)
+msgid "Travelling merchants"
+msgstr ""
+
+#. data/road_events.json: merchants_camp.text (an event on the road; kid friendly, plain words)
+msgid "A caravan of travelling merchants has a big campfire going. They wave Sinoi over: there's stew, songs and room by the fire."
+msgstr ""
+
+#. data/road_events.json: merchants_camp: a choice (a button)
+msgid "Stay at their campfire tonight"
+msgstr ""
+
+#. data/road_events.json: merchants_camp: a choice (a button)
+msgid "Thank them and walk on"
 msgstr ""
 
 #. data/road_events.json: bagarisa_herd.title (an event on the road; kid friendly, plain words)

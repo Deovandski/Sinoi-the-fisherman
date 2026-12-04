@@ -8,10 +8,8 @@ var _failures := 0
 
 
 func _init() -> void:
-	# Days on the road.
-	var per := RoadEvents.circles_per_day()
-	_check(RoadEvents.days_for(per) == 1 and RoadEvents.days_for(per + 1) == 2 and RoadEvents.nights_for(per * 3) == 2, "a day is %d circles; every day after the first ends with a night" % per)
-	_check(RoadEvents.night_after(per - 1, per * 2) and not RoadEvents.night_after(per - 1, per), "the night falls after the day's last circle, but not at the end of the trip")
+	# A night at every circle (issue #260: "1 circle = 1 night").
+	_check(RoadEvents.nights_for(13) == 13 and RoadEvents.nights_for(1) == 1, "a trip of 13 circles is 13 nights on the road")
 
 	# Rolled like the weather: the same day, road and circle always roll the same.
 	var trip := Travel.find("Sanbi", "Triangle")
@@ -34,7 +32,7 @@ func _init() -> void:
 				omens += 1
 		circles += int(trip.circles)
 	var rate := float(encounters) / circles
-	_check(rate > 0.08 and rate < 0.2, "about one encounter every 6 to 8 circles (%.2f a circle)" % rate)
+	_check(rate > 0.07 and rate < 0.14, "about 10% of circles hold an encounter (%.3f a circle)" % rate)
 	_check(omens > 0, "and omens now and then")
 
 	# The data: every choice does something or is played in a real mode.
@@ -54,6 +52,8 @@ func _init() -> void:
 	var text := JSON.stringify(RoadEvents.config())
 	_check(not text.contains("Pussy") and not text.contains("courtesan") and not text.contains("bastard"), "for all ages: none of the adult West March bits")
 
+	_test_seasons()
+	_test_nights()
 	_test_effects()
 	_test_danger_sense()
 	if _failures == 0:
@@ -119,6 +119,79 @@ func _test_danger_sense() -> void:
 	p.skills["danger"] = 5
 	_check(int(Skills.senses_danger(save).slips) == 3 and Skills.max_level("danger") == 5, "from three, slip past one more a point")
 	_check(Skills.NAMES.has("danger") and Skills.new_progress().skills.has("danger"), "Danger sense is one of Sinoi's skills")
+
+
+## Each season makes one kind of trouble likelier (issue #260): bandits in
+## summer, fauna in spring, people in fall, weather in winter.
+func _test_seasons() -> void:
+	for e in RoadEvents.config().get("events", []):
+		_check(str(e.get("kind", "")) in ["fauna", "bandits", "people", "weather"], "%s has a kind" % e.id)
+	var days := {}
+	for day in range(1, 400):
+		var season := Seasons.of(day)
+		if not days.has(season):
+			days[season] = []
+		days[season].append(day)
+	_check(days.size() == 4, "a year has four seasons")
+	_check(RoadEvents.encounter_chance("summer") > RoadEvents.encounter_chance("winter"), "more trouble in summer than in winter")
+	var trip := Travel.find("Sanbi", "Endlessfog")   # Sea & Islands: smugglers (bandits) and a lot of fauna
+	var share := {}
+	for season in ["summer", "winter"]:
+		var bandits := 0
+		var all := 0
+		for d in days[season]:
+			for k in 60:
+				var r := RoadEvents.roll(int(d) * 1000 + k, trip, k % int(trip.circles))
+				if r.get("kind", "") == "encounter":
+					all += 1
+					if str(RoadEvents.event(str(r.id)).kind) == "bandits":
+						bandits += 1
+		share[season] = float(bandits) / maxi(all, 1)
+	_check(share.summer > share.winter, "bandits are likelier in summer (%.2f) than in winter (%.2f)" % [share.summer, share.winter])
+	_check(not RoadEvents.event("merchants_camp").is_empty() and RoadEvents.is_good(RoadEvents.event("merchants_camp")) and not RoadEvents.is_good(RoadEvents.event("blue_wozens")), "the merchants' campfire is a good event; the Blue Wozens aren't")
+
+
+## Nights on the road (issue #260): campfires and road inns.
+func _test_nights() -> void:
+	var main := Travel.find("Sanbi", "Forway")
+	var other := Travel.find("Sanbi", "Endlessfog")
+	var every := true
+	for i in int(main.circles):
+		every = every and RoadNights.inn_at(main, i) != ""
+	_check(every, "a main road has a road inn at every circle")
+	var count := 0
+	for i in int(other.circles):
+		if RoadNights.inn_at(other, i) != "":
+			count += 1
+	_check(count == int(other.circles) / 2, "other roads have one every other circle (%d of %d)" % [count, other.circles])
+	var back := Travel.find("Forway", "Sanbi")
+	var same := true
+	for i in int(main.circles):
+		same = same and RoadNights.inn_at(main, i) == RoadNights.inn_at(back, int(main.circles) - 1 - i)
+	_check(same, "the road inns stand where they stand, whichever way he walks")
+	var tiers := {}
+	for r in RoadNights.all():
+		tiers[r.tier] = int(tiers.get(r.tier, 0)) + 1
+	_check(int(tiers.get("pearl", 0)) > int(tiers.get("amethyst", 0)) + int(tiers.get("aquamarine", 0)) and int(tiers.get("amethyst", 0)) > 0 and not tiers.has("sapphire"), "most road inns are pearl inns, a few better, none sapphire: %s" % tiers)
+	_check(RoadNights.price("pearl") == Inn.price("pearl") and RoadNights.price("amethyst") > Inn.price("amethyst"), "the better road inns cost more than in town")
+	var ids := RoadNights.options(main, 0).map(func(o): return str(o.id))
+	_check(ids.has("campfire") and ids.has("rough"), "a main road has a campfire")
+	ids = RoadNights.options(other, 0, "merchants").map(func(o): return str(o.id))
+	_check(not ids.has("campfire") and ids[0] == "merchants", "other roads don't; the merchants' campfire comes first when they invite him")
+	var save: Dictionary = SaveManagerScript.default_data()
+	save.location = "Forway"
+	save.play.energy = 0
+	RoadNights.sleep(save, "campfire", 0)
+	var camp := int(save.play.energy)
+	save.play.energy = 0
+	RoadNights.sleep(save, "rough", 0)
+	_check(camp > int(save.play.energy), "a campfire beats sleeping rough (%d > %d)" % [camp, save.play.energy])
+	save.play.energy = 0
+	var pearls := int(save.pearls)
+	RoadNights.sleep(save, "merchants", 0)
+	_check(int(save.pearls) == pearls and str(save.play.buff) == "amethyst" and int(save.play.energy) >= Skills.max_energy(save), "the merchants' campfire is free and as good as an amethyst inn")
+	save.pearls = 0
+	_check(RoadNights.sleep(save, "amethyst", RoadNights.price("amethyst")) == "poor", "a road inn needs paying for")
 
 
 func _check(condition: bool, label: String) -> void:

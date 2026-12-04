@@ -99,7 +99,10 @@ func _test_routes() -> void:
 func _test_travel() -> void:
 	var save := {"pearls": 100, "location": "Sanbi"}
 	var trip := Travel.find("Sanbi", "Forway")
-	_check(Travel.price(trip) == 6 * Travel.pearls_per_circle(), "the price is the circles times the price per circle")
+	_check(Travel.is_main_road("Sanbi", "Forway") and Travel.price(trip) == 6 * 3, "Sanbi to Forway is a main road: 3 pearls a circle (issue #260)")
+	var far := Travel.find("Sanbi", "Endlessfog")
+	_check(not Travel.is_main_road("Sanbi", "Endlessfog") and Travel.price(far) == int(far.circles) * Travel.pearls_per_circle(), "other roads cost 5 pearls a circle")
+
 	var ok := Travel.go(save, "Forway")
 	_check(ok.ok and save.location == "Forway" and int(save.pearls) == 100 - Travel.price(trip), "travelling moves Sinoi and pays the price")
 	var broke := {"pearls": 3, "location": "Sanbi"}

@@ -16,6 +16,8 @@ extends RefCounted
 const DATA := "res://data/inns.json"
 const HOME := "home"
 const ROUGH := "rough"
+const CAMPFIRE := "campfire"     # on a main road (issue #260)
+const MERCHANTS := "merchants"   # the travelling merchants' campfire (a road event)
 
 static var _config: Dictionary
 
@@ -26,6 +28,11 @@ static func config() -> Dictionary:
 		var parsed: Variant = JSON.parse_string(file.get_as_text()) if file != null else null
 		_config = parsed if typeof(parsed) == TYPE_DICTIONARY else {}
 	return _config
+
+
+## The nights between towns: inns.json "road" (RoadNights uses it).
+static func road() -> Dictionary:
+	return config().get("road", {})
 
 
 static func home() -> String:
@@ -78,6 +85,10 @@ static func wake_energy(id: String, full: int, before: int) -> int:
 			return full
 		ROUGH:
 			return maxi(ceili(full * float(config().get("rough", {}).get("energy", 0.3))), kept)
+		CAMPFIRE:
+			return maxi(ceili(full * float(road().get("campfire", {}).get("energy", 0.4))), kept)
+		MERCHANTS:
+			id = merchants_tier()
 	var t := tier(id)
 	var share := float(t.get("energy", 1.0))
 	if share >= 1.0:
@@ -91,18 +102,32 @@ static func wake_energy(id: String, full: int, before: int) -> int:
 static func stay(save: Dictionary, id: String) -> String:
 	if not options(save).has(id):
 		return "nowhere"
-	if id != HOME and id != ROUGH:
-		if not can_afford(save, id):
+	return sleep_as(save, id, 0 if id == HOME or id == ROUGH else price(id))
+
+
+## The inn tier the merchants' campfire counts as (its energy and buff).
+static func merchants_tier() -> String:
+	return str(road().get("merchants", "amethyst"))
+
+
+## Sleeps a night as `id` (home, rough, campfire, merchants or an inn tier),
+## paying `cost` pearls: the town's inns go through stay(), the road's nights
+## through RoadNights. Returns "poor" if he can't pay, else Trip.sleep's
+## outcome ("" for a quiet night).
+static func sleep_as(save: Dictionary, id: String, cost: int) -> String:
+	if cost > 0:
+		if int(save.get("pearls", 0)) < cost:
 			return "poor"
-		save.pearls = int(save.pearls) - price(id)
+		save.pearls = int(save.pearls) - cost
 	var before := int(save.play.get("energy", 0))
 	var outcome := Trip.sleep(save)
-	save.play.buff = id if not tier(id).get("buff", {}).is_empty() else ""
+	var as_tier := merchants_tier() if id == MERCHANTS else id
+	save.play.buff = as_tier if not tier(as_tier).get("buff", {}).is_empty() else ""
 	if not bool(save.play.get("game_over", false)):
 		save.play.energy = wake_energy(id, Skills.max_energy(save), before)
 	if id == "sapphire":
 		Achievements.count(save, "sapphire_inn")
-	elif id == ROUGH:
+	elif id == ROUGH or id == CAMPFIRE:
 		Achievements.count(save, "slept_outside")
 	return outcome
 

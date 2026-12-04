@@ -70,14 +70,19 @@ func show_event(e: Dictionary, choices: Array) -> void:
 	_box.add_child(_label(tr(str(e.get("title", ""))), 9, Color("ffd166")))
 	_box.add_child(_label(tr(str(e.get("text", ""))), 7, Color("eef6fa")))
 	for choice in choices:
-		var b := Button.new()
 		var words := tr("Slip past (Danger sense)") if choice.get("slip", false) else tr(str(choice.get("text", "")))
-		b.text = ("▶ " + words) if choice.has("play") else words
-		b.add_theme_font_size_override("font_size", 8)
-		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		var b: Button
+		if int(choice.get("price", 0)) > 0:   # a night at a road inn (issue #260)
+			b = Money.button(words + ": %s", [int(choice.price)], func(): chosen.emit(choice), 8)
+		else:
+			b = Button.new()
+			b.text = ("▶ " + words) if choice.has("play") else words
+			b.add_theme_font_size_override("font_size", 8)
+			b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			b.pressed.connect(func(): chosen.emit(choice))
 		b.custom_minimum_size = Vector2(0, 18)
 		b.focus_mode = Control.FOCUS_NONE
-		b.pressed.connect(func(): chosen.emit(choice))
+		b.disabled = bool(choice.get("poor", false))
 		_box.add_child(b)
 	_center.call_deferred()
 
@@ -122,6 +127,8 @@ func _line(l: Dictionary) -> Control:
 			return _label(tr_n("Lost %d day on the road.", "Lost %d days on the road.", n) % n, 7, bad)
 		"trinket":
 			return _label(tr("Got a %s.") % str(l.get("name", "")), 7, good)
+		"camp":
+			return _label(tr("Sinoi will sleep at the merchants' campfire tonight."), 7, good)
 	return _label(tr("Nothing to take."), 7, Color("c0cbdc"))
 
 

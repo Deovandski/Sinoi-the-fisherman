@@ -1,32 +1,36 @@
 class_name JourneyScreen
 extends Control
 ## The road between towns (issue #253; Deovandski, 2026-12-04: "Have B!").
-## Sinoi's marker walks the route's lane on the map circle by circle. Each
-## circle has already rolled (RoadEvents, like the weather): most pass
+## Sinoi's marker walks the route's lane on the map from circle to circle.
+## Each circle has already rolled (RoadEvents, like the weather): most pass
 ## quietly, an omen says a line, and an encounter stops him with a card of
 ## choices: pay, hand something over, wait, or run, which is played as a
-## short fight in a fight-box mode. A trip takes days (RoadEvents.
-## circles_per_day()), and each night on the road he sleeps rough, so the
-## loans, the sharks and his energy go on as on any night. Danger sense lets
-## him slip past an encounter or two. The trip is kept in play.journey, so
-## closing the game mid-way picks it up again from the Play map.
+## land game. A circle is a day and a night (issue #260: "1 circle = 1
+## night"): at every circle he sleeps at a campfire, a road inn or rough
+## (RoadNights), so the loans, the sharks and his energy go on as on any
+## night. Danger sense lets him slip past an encounter or two, and he can turn
+## back the way he came. The trip is kept in play.journey, so closing the
+## game mid-way picks it up again from the Play map.
 ##
 ##   JourneyScreen.begin(self, trip)    # after Travel.go() has paid for it
 
 const SCENE := "res://scenes/journey.tscn"
-const STEP_TIME := 0.55     # seconds a circle
-const FAST_TIME := 0.15     # while the player holds the "Hurry" button
+const STEP_TIME := 0.55     # seconds from one circle to the next
+const FAST_TIME := 0.15     # with Hurry on
 
 var _save: Dictionary
 var _trip := {}
 var _map: MapView
+var _title: Label
 var _status: Label
 var _note: HBoxContainer
 var _hurry: Button
+var _turn: Button
 var _pts: PackedVector2Array = PackedVector2Array()   # the route, in map fractions
 var _lengths: PackedFloat32Array = PackedFloat32Array()
-var _at := 0                  # circles behind him
-var _t := 0.0                 # how far into the current circle, 0..1
+var _stops: PackedFloat32Array = PackedFloat32Array()  # how far along each stop is: the start, every circle, the end
+var _at := 0                  # the stop he's at: 0 the start, 1..N the circles, N + 1 the end
+var _t := 0.0                 # how far to the next stop, 0..1
 var _busy := false            # a card, a fight or a night is showing
 var _rng := RandomNumberGenerator.new()
 
@@ -35,7 +39,7 @@ var _rng := RandomNumberGenerator.new()
 ## trip and opens the road.
 static func begin(from: Node, trip: Dictionary) -> void:
 	var save: Dictionary = from.get_node("/root/SaveManager").data
-	save.play.journey = {"from": str(trip.from), "to": str(trip.to), "day": int(save.play.get("day", 1)), "at": 0, "slips": 0, "nights": 0}
+	save.play.journey = {"from": str(trip.from), "to": str(trip.to), "day": int(save.play.get("day", 1)), "at": 0, "slips": 0, "nights": 0, "back": false, "walked": 0, "sleep": "", "camp": ""}
 	from.get_node("/root/SaveManager").save_local()
 	from.get_tree().change_scene_to_file(SCENE)
 
@@ -72,13 +76,12 @@ func _ready() -> void:
 	top.offset_top = 2
 	top.offset_bottom = 14
 	add_child(top)
-	var title := Label.new()
-	title.text = tr("On the road to %s") % tr(str(Travel.place(str(_trip.to)).get("name", _trip.to)))
-	title.add_theme_font_size_override("font_size", 9)
-	title.add_theme_color_override("font_color", Color("f3e3b3"))
-	title.clip_text = true
-	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	top.add_child(title)
+	_title = Label.new()
+	_title.add_theme_font_size_override("font_size", 9)
+	_title.add_theme_color_override("font_color", Color("f3e3b3"))
+	_title.clip_text = true
+	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top.add_child(_title)
 	top.add_child(Money.new(int(_save.get("pearls", 0)), 7, Color("ffd166")))
 
 	var bottom := VBoxContainer.new()
@@ -96,12 +99,23 @@ func _ready() -> void:
 	_note.alignment = BoxContainer.ALIGNMENT_CENTER
 	_note.custom_minimum_size = Vector2(0, 10)
 	bottom.add_child(_note)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 3)
+	bottom.add_child(row)
+	_turn = Button.new()
+	_turn.focus_mode = Control.FOCUS_NONE
+	_turn.add_theme_font_size_override("font_size", 8)
+	_turn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_turn.clip_text = true
+	_turn.pressed.connect(_turn_round)
+	row.add_child(_turn)
 	_hurry = Button.new()
 	_hurry.text = tr("Hurry")
 	_hurry.toggle_mode = true
 	_hurry.focus_mode = Control.FOCUS_NONE
 	_hurry.add_theme_font_size_override("font_size", 8)
-	bottom.add_child(_hurry)
+	_hurry.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(_hurry)
 	Explain.attach(_hurry, func() -> Dictionary: return Explainers.road())
 
 	_build_route()
@@ -109,13 +123,27 @@ func _ready() -> void:
 	_refresh()
 
 
-## Back can't turn him round half way: say so instead (issue #108).
+## Back can't skip the road: it says how to turn round instead (issue #108).
 func go_back() -> bool:
-	_say(tr("Sinoi is on the road. He'll get there soon."), Color("ffd166"))
+	_say(tr("Sinoi is on the road. Press Turn back to head home."), Color("ffd166"))
 	return true
 
 
+func _back() -> bool:
+	return bool(_save.play.journey.get("back", false))
+
+
+## Where this way of the road ends.
+func _goal() -> String:
+	return str(_trip.from) if _back() else str(_trip.to)
+
+
+func _name(id: String) -> String:
+	return tr(str(Travel.place(id).get("name", id)))
+
+
 func _build_route() -> void:
+	var leg_ends: Array[int] = []   # the last point of each leg
 	for leg in _trip.get("legs", []):
 		var path := Travel.path(str(leg.from), str(leg.to))
 		if path.size() < 2:
@@ -125,17 +153,37 @@ func _build_route() -> void:
 		for p in path:
 			if _pts.is_empty() or _pts[_pts.size() - 1].distance_to(p) > 0.0001:
 				_pts.append(p)
+		leg_ends.append(_pts.size() - 1)
 	_lengths.append(0.0)
 	for i in range(1, _pts.size()):
 		_lengths.append(_lengths[i - 1] + _pts[i - 1].distance_to(_pts[i]))
+	# The stops: the start, each leg's circles spread evenly between its two
+	# towns (a road of n circles has n + 1 stretches), and the end.
+	_stops.append(0.0)
+	var start := 0.0
+	var legs: Array = _trip.get("legs", [])
+	for li in legs.size():
+		var end := _lengths[leg_ends[li]]
+		var n := int(legs[li].circles)
+		for k in n:
+			_stops.append(lerpf(start, end, float(k + 1) / (n + 1)))
+		start = end
+	_stops.append(_lengths[_lengths.size() - 1] if not _lengths.is_empty() else 0.0)
 
 
-## Where he is: `_at + _t` circles along a route of `circles`, spread evenly
-## over the lane.
+## The stop he's walking to.
+func _target() -> int:
+	return _at - 1 if _back() else _at + 1
+
+
+## Where he is: between stop `_at` and the next, `_t` of the way.
 func _place_traveller() -> void:
-	var n := maxi(int(_trip.circles), 1)
-	var total := _lengths[_lengths.size() - 1] if not _lengths.is_empty() else 0.0
-	var at := total * clampf((float(_at) + _t) / n, 0.0, 1.0)
+	if _stops.is_empty():
+		return
+	var last := _stops.size() - 1
+	var from := _stops[clampi(_at, 0, last)]
+	var to := _stops[clampi(_target(), 0, last)]
+	var at := lerpf(from, to, _t)
 	var i := 1
 	while i < _pts.size() - 1 and _lengths[i] < at:
 		i += 1
@@ -147,9 +195,11 @@ func _place_traveller() -> void:
 
 
 func _refresh() -> void:
-	var j: Dictionary = _save.play.journey
 	var day := int(_save.play.get("day", 1))
-	_status.text = tr("Circle %d of %d · %s") % [mini(_at + 1, int(_trip.circles)), int(_trip.circles), VrakiDate.short(day)]
+	var n := int(_trip.circles)
+	_title.text = (tr("Heading back to %s") if _back() else tr("On the road to %s")) % _name(_goal())
+	_status.text = tr("Circle %d of %d · %s") % [clampi(_at, 1, n), n, VrakiDate.short(day)] if _at >= 1 else VrakiDate.short(day)
+	_turn.text = tr("Go on to %s") % _name(str(_trip.to)) if _back() else tr("Turn back")
 
 
 func _process(delta: float) -> void:
@@ -158,18 +208,25 @@ func _process(delta: float) -> void:
 	_t += delta / (FAST_TIME if _hurry.button_pressed else STEP_TIME)
 	if _t >= 1.0:
 		_t = 0.0
-		_arrive_at_circle()
+		_reach_stop()
 	_place_traveller()
 
 
-## He's done circle `_at`: what it holds, then the night if the day is over.
-func _arrive_at_circle() -> void:
-	var i := _at
-	_at += 1
+## He reached the next stop: a circle (its roll, then the night) or the end.
+func _reach_stop() -> void:
+	var target := _target()
+	if target <= 0 or target > int(_trip.circles):
+		_arrive()
+		return
+	_at = target
 	_clear_note()
 	var j: Dictionary = _save.play.journey
-	var roll := RoadEvents.roll(int(j.get("day", 1)), _trip, i)
-	_rng.seed = hash("road-outcome|%d|%d|%s" % [int(j.get("day", 1)), i, str(_trip.to)])
+	var i := _at - 1                                     # the circle he's at
+	var day := int(j.get("day", 1)) + int(j.get("walked", 0))
+	j.walked = int(j.get("walked", 0)) + 1
+	j.at = _at
+	var roll := RoadEvents.roll(day, _trip, i)
+	_rng.seed = hash("road-outcome|%d|%d|%s" % [day, i, str(_trip.to)])
 	if str(roll.get("kind", "")) == "encounter":
 		_busy = true
 		_show_event(RoadEvents.event(str(roll.id)), i)
@@ -179,36 +236,110 @@ func _arrive_at_circle() -> void:
 	_after_circle(i)
 
 
-## Saves where he is, sleeps if the day is over, and arrives at the end.
-func _after_circle(i: int, extra_nights := 0) -> void:
+## Turns him round, or round again (Deovandski, 2026-12-04: "He can turn
+## back"). The fare isn't given back.
+func _turn_round() -> void:
+	for c in get_children():   # not while a card or a land game is open
+		if c is RoadEventCard or c is LandGameRun:
+			return
 	var j: Dictionary = _save.play.journey
-	j.at = _at
-	var nights := extra_nights + (1 if RoadEvents.night_after(i, int(_trip.circles)) else 0)
+	var was_going_to := _target()
+	j.back = not bool(j.get("back", false))
+	# Part way to the next stop: he walks back to the one he left, from
+	# where he stands.
+	if _t > 0.0:
+		_at = was_going_to
+		_t = 1.0 - _t
 	SaveManager.save_local()
 	_refresh()
-	if nights > 0:
-		_night(nights)
-		return
-	if _at >= int(_trip.circles):
-		_arrive()
-		return
-	_busy = false
+	_say(tr("Sinoi turns back.") if _back() else tr("Sinoi heads on to %s.") % _name(str(_trip.to)), Color("ffd166"))
 
 
-## Nights on the road: sleeping rough, as any night (the loans, the sharks).
-func _night(count: int) -> void:
+## After the circle: the night (or nights, when the road held him up).
+func _after_circle(i: int, extra_nights := 0) -> void:
+	SaveManager.save_local()
+	_refresh()
 	_busy = true
-	var outcome := ""
-	for n in count:
-		outcome = Inn.stay(_save, Inn.ROUGH)
-		_save.play.journey.nights = int(_save.play.journey.get("nights", 0)) + 1
+	_night(i, extra_nights)
+
+
+# --- Nights ------------------------------------------------------------------------------------
+
+## Tonight's choice after circle `i`: asks, or with Hurry on picks what he
+## chose last night if it's here and he can pay.
+func _night(i: int, extra: int) -> void:
+	var j: Dictionary = _save.play.journey
+	var options := RoadNights.options(_trip, i, str(j.get("camp", "")))
+	var auto := _auto_pick(options)
+	if not auto.is_empty():
+		_sleep(auto, i, extra)
+		return
+	var card := RoadEventCard.new()
+	add_child(card)
+	var choices := []
+	for o in options:
+		var c: Dictionary = o.duplicate()
+		c["text"] = _option_name(str(o.id))
+		c["poor"] = int(o.price) > int(_save.get("pearls", 0))
+		choices.append(c)
+	card.show_event({"title": tr("Night falls"), "text": tr("Where does Sinoi sleep tonight?")}, choices)
+	card.chosen.connect(func(choice: Dictionary):
+		card.queue_free()
+		_sleep(choice, i, extra), CONNECT_ONE_SHOT)
+
+
+func _option_name(id: String) -> String:
+	match id:
+		RoadNights.MERCHANTS:
+			return tr("The merchants' campfire (free)")
+		RoadNights.CAMPFIRE:
+			return tr("Campfire (free)")
+		RoadNights.ROUGH:
+			return tr("Sleep rough (free)")
+	return tr(str(Inn.tier(id).get("name", id)))
+
+
+## What kind of night an option is, for remembering it.
+static func _kind(id: String) -> String:
+	return id if id in [RoadNights.MERCHANTS, RoadNights.CAMPFIRE, RoadNights.ROUGH] else "inn"
+
+
+func _auto_pick(options: Array) -> Dictionary:
+	if not _hurry.button_pressed:
+		return {}
+	for o in options:   # the merchants' campfire is always the pick
+		if str(o.id) == RoadNights.MERCHANTS:
+			return o
+	var last := str(_save.play.journey.get("sleep", ""))
+	if last == "":
+		return {}
+	var order: Array = {"inn": ["inn", RoadNights.CAMPFIRE, RoadNights.ROUGH], RoadNights.CAMPFIRE: [RoadNights.CAMPFIRE, RoadNights.ROUGH]}.get(last, [RoadNights.ROUGH])
+	for want in order:
+		for o in options:
+			if _kind(str(o.id)) == want and int(o.price) <= int(_save.get("pearls", 0)):
+				return o
+	return {}
+
+
+func _sleep(option: Dictionary, i: int, extra: int) -> void:
+	var j: Dictionary = _save.play.journey
+	var id := str(option.id)
+	if _kind(id) != RoadNights.MERCHANTS:
+		j.sleep = _kind(id)
+	j.camp = ""
+	var outcome := RoadNights.sleep(_save, id, int(option.price))
+	if outcome == "poor":
+		outcome = RoadNights.sleep(_save, RoadNights.ROUGH, 0)
+	j.nights = int(j.get("nights", 0)) + 1
+	# A night lost to the road (waiting out a sandstorm) is slept rough.
+	for n in extra:
 		if outcome == "taken" or outcome == "lost":
 			break
+		outcome = RoadNights.sleep(_save, RoadNights.ROUGH, 0)
+		j.nights = int(j.nights) + 1
 	SaveManager.save_local()
 	_refresh()
-	# A night falls after every circle (a circle is a day), so it joins the
-	# circle's omen instead of hiding it.
-	_say(tr("A night on the road under the stars."), Color("ffd166"), true)
+	_say(_night_words(id), Color("ffd166"), true)
 	Sound.play("sleep")
 	if outcome == "taken" or outcome == "lost":
 		_save.play.journey = {}
@@ -216,19 +347,30 @@ func _night(count: int) -> void:
 		get_tree().change_scene_to_file(Trip.scene_after_sleep(outcome))
 		return
 	await get_tree().create_timer(0.3 if _hurry.button_pressed else 0.9).timeout
-	if _at >= int(_trip.circles):
-		_arrive()
-	else:
-		_busy = false
+	_busy = false
+
+
+func _night_words(id: String) -> String:
+	match id:
+		RoadNights.MERCHANTS:
+			return tr("A night of stew and songs with the merchants.")
+		RoadNights.CAMPFIRE:
+			return tr("A night by the campfire.")
+		RoadNights.ROUGH:
+			return tr("A night on the road under the stars.")
+	return tr("A night at the road inn.")
 
 
 func _arrive() -> void:
 	_busy = true
+	var goal := _goal()
+	_save.location = goal
 	_save.play.journey = {}
 	SaveManager.save_local()
 	_t = 0.0
+	_at = 0 if goal == str(_trip.from) else int(_trip.circles) + 1
 	_place_traveller()
-	_say(tr("Sinoi made it to %s.") % tr(str(Travel.place(str(_trip.to)).get("name", _trip.to))), Color("ffd166"))
+	_say((tr("Sinoi is back in %s.") if goal == str(_trip.from) else tr("Sinoi made it to %s.")) % _name(goal), Color("ffd166"))
 	Sound.play("travel")
 	await get_tree().create_timer(1.2).timeout
 	get_tree().change_scene_to_file("res://scenes/play_map.tscn")
@@ -286,10 +428,12 @@ func _on_choice(card: RoadEventCard, e: Dictionary, choice: Dictionary, i: int) 
 
 func _resolve(card: RoadEventCard, effects: Dictionary, headline: String, i: int) -> void:
 	var lines := RoadEvents.apply(_save, effects, _rng)
-	SaveManager.save_local()
 	var extra := 0
 	for l in lines:
 		if str(l.what) == "days":
 			extra += int(l.amount)
+		elif str(l.what) == "camp":
+			_save.play.journey.camp = str(l.name)
+	SaveManager.save_local()
 	card.show_result(headline, lines)
 	card.done.connect(func(): _after_circle(i, extra), CONNECT_ONE_SHOT)

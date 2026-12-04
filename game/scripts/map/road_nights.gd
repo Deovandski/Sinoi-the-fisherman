@@ -1,0 +1,106 @@
+class_name RoadNights
+extends RefCounted
+## Nights between towns (issue #260; Deovandski, 2026-12-04: "1 circle = 1
+## night", "add campfires and more inns on main roads … On other routes have
+## inns every other circle. Also on the road only a few inns are of higher
+## quality and they are a bit more expensive compared to city ones").
+## After every circle Sinoi sleeps at one of:
+## - a campfire: free, main roads only (Travel.is_main_road), a little better
+##   than sleeping rough;
+## - a road inn: at every circle of a main road, every other circle elsewhere;
+##   mostly pearl inns, a few amethyst or aquamarine at a markup;
+## - the travelling merchants' campfire, when that event invited him: free,
+##   as good as an amethyst inn;
+## - rough, anywhere.
+## Where the road inns stand never changes, whichever way he walks the road.
+## Numbers: inns.json "road".
+##
+##   RoadNights.options(save, trip, i)   # [{"id", "price"}] after circle i
+##   RoadNights.sleep(save, "campfire", 0)
+
+const ROUGH := Inn.ROUGH
+const CAMPFIRE := Inn.CAMPFIRE
+const MERCHANTS := Inn.MERCHANTS
+
+
+## The road inn at circle `k` (0-based, counted from `a`) of the road from
+## `a` to `b`: an inn tier id, or "" for none.
+static func inn_on(a: String, b: String, k: int) -> String:
+	var r := _route(a, b)
+	if r.is_empty():
+		return ""
+	var n := int(r.circles)
+	var ck := k if str(r.from) == a else n - 1 - k   # counted the way routes.json lists the road
+	if ck < 0 or ck >= n:
+		return ""
+	var road := Inn.road()
+	var every: Dictionary = road.get("every", {})
+	var step := maxi(int(every.get("main", 1)) if Travel.is_main_road(a, b) else int(every.get("other", 2)), 1)
+	if (ck + 1) % step != 0:
+		return ""
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash("road-inn|%s|%s|%d" % [str(r.from), str(r.to), ck])
+	var x := rng.randf()
+	var better: Dictionary = road.get("better", {})
+	# The best tiers first: aquamarine's chance, then amethyst's.
+	var tiers: Array = (Inn.config().get("tiers", []) as Array).map(func(t): return str(t.id))
+	tiers.reverse()
+	for t in tiers:
+		var p := float(better.get(t, 0.0))
+		if x < p:
+			return t
+		x -= p
+	return "pearl"
+
+
+## The road inn after circle `i` of `trip`.
+static func inn_at(trip: Dictionary, i: int) -> String:
+	var leg := RoadEvents.leg_at(trip, i)
+	return "" if leg.is_empty() else inn_on(str(leg.from), str(leg.to), int(leg.k))
+
+
+## What a night at a road inn of tier `id` costs: the city price, times the
+## markup for the better ones.
+static func price(id: String) -> int:
+	var p := Inn.price(id)
+	return p if id == "pearl" else roundi(p * float(Inn.road().get("markup", 1.5)))
+
+
+## Tonight's choices after circle `i` of `trip`, best first: [{"id", "price"}].
+## `camp` is "merchants" when that event invited him tonight.
+static func options(trip: Dictionary, i: int, camp := "") -> Array:
+	var out := []
+	if camp == MERCHANTS:
+		out.append({"id": MERCHANTS, "price": 0})
+	var inn := inn_at(trip, i)
+	if inn != "":
+		out.append({"id": inn, "price": price(inn)})
+	var leg := RoadEvents.leg_at(trip, i)
+	if not leg.is_empty() and Travel.is_main_road(str(leg.from), str(leg.to)):
+		out.append({"id": CAMPFIRE, "price": 0})
+	out.append({"id": ROUGH, "price": 0})
+	return out
+
+
+## Sleeps the night (see Inn.sleep_as).
+static func sleep(save: Dictionary, id: String, cost: int) -> String:
+	return Inn.sleep_as(save, id, cost)
+
+
+## Every road inn on the map: [{"from", "to", "k", "tier", "main"}] (for
+## Debug › Inns).
+static func all() -> Array:
+	var out := []
+	for r in Travel.routes():
+		for k in int(r.circles):
+			var t := inn_on(str(r.from), str(r.to), k)
+			if t != "":
+				out.append({"from": str(r.from), "to": str(r.to), "k": k, "tier": t, "main": Travel.is_main_road(str(r.from), str(r.to))})
+	return out
+
+
+static func _route(a: String, b: String) -> Dictionary:
+	for r in Travel.routes():
+		if (str(r.from) == a and str(r.to) == b) or (str(r.from) == b and str(r.to) == a):
+			return r
+	return {}
