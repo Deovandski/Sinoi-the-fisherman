@@ -174,12 +174,17 @@ func _next_fish() -> void:
 	_refresh_meter()
 
 
-func _on_ticked(_delta: float, judgement: Vector2) -> void:
+func _on_ticked(delta: float, judgement: Vector2) -> void:
 	if _fight == null:
 		return
 	_fight.add_judgement(judgement)
 	if _stage.mode != null:
 		_stage.mode.difficulty = _fight.difficulty()
+	# 30 seconds a section, or it gets away (issue #218).
+	if _fight.tick(delta) == FishFight.Result.ESCAPED:
+		_escaped(tr("Out of time! It got away"))
+		return
+	_stage.time_left = _fight.time_left
 
 
 func _on_changed(amount: float) -> void:
@@ -194,13 +199,21 @@ func _on_changed(amount: float) -> void:
 			_caught += 1
 			_on_caught()
 		FishFight.Result.ESCAPED:
-			_streak = 0
-			_stage.show_banner(tr("It got away"))
-			Sound.play("escape")
-			_stage.play_sound("miss")
-			_scene.escaped()
-			_fight = null
-			_after_fish.call_deferred()
+			_escaped(tr("It got away"))
+			return
+	_refresh_meter()
+
+
+## The fish is gone (an empty meter, or the section's time ran out).
+func _escaped(banner: String) -> void:
+	_streak = 0
+	_stage.show_banner(banner)
+	Sound.play("escape")
+	_stage.play_sound("miss")
+	_scene.escaped()
+	_fight = null
+	_stage.time_left = -1.0
+	_after_fish.call_deferred()
 	_refresh_meter()
 
 
@@ -229,6 +242,7 @@ func _on_caught() -> void:
 	var xp := Skills.xp_for(fish, _save)
 	var levels := Skills.add_xp(_save, xp)
 	SaveManager.save_local()
+	_stage.time_left = -1.0
 	_stage.play_sound("catch")
 	Sound.play("fanfare")
 	Sound.play("splash")
@@ -344,6 +358,8 @@ func _refresh_meter() -> void:
 	_stage.meter = _fight.fills.duplicate()
 	_stage.meter_current = _fight.section
 	_stage.meter_start = FishFight.START if _fight.section == 0 else 0.0
+	_stage.time_limit = _fight.time_limit
+	_stage.time_left = _fight.time_left
 
 
 ## What's fished here: the place's water when it names it (Lukewarm Lake),
