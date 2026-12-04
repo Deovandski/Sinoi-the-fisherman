@@ -1,8 +1,8 @@
 extends FightMode
 ## Crab Thieves (issue #168, Deo's WhackAMole; chapter 11): crabs pop out
-## of the holes around the bait box. Tap each one before it grabs the bait.
-## A crab tapped fills the meter; one that gets away with bait drains it,
-## and so does tapping an empty hole. Up to two fingers, touched right
+## of the holes around the fish on the hook. Tap each one before it takes a
+## bite of it. A crab tapped fills the meter; one that gets a bite drains
+## it, and so does tapping an empty hole. Up to two fingers, touched right
 ## under the finger.
 
 const HOLES := 6
@@ -44,7 +44,7 @@ func _step(delta: float, _fingers: Dictionary) -> float:
 			c.done = true
 			out -= num("drain", 0.08)
 			judge(0.0)
-			pop(hole(c.hole), tr("Bait stolen!"), RED)
+			pop(hole(c.hole), tr("A bite out of your fish!"), RED)
 			sfx("miss")
 	crabs = crabs.filter(func(c): return not c.done)
 	return out
@@ -80,10 +80,20 @@ func autoplay(_delta: float) -> Dictionary:
 
 
 func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
-	# The bait box in the middle.
+	# The hooked fish in the middle, hanging from the line (#180), wriggling.
 	var c := center()
-	canvas.draw_rect(Rect2(c - Vector2(10, 7), Vector2(20, 14)), Color("8f563b"))
-	canvas.draw_rect(Rect2(c - Vector2(10, 7), Vector2(20, 3)), Color("b86f50"))
+	var k := side / 120.0 * 1.5      # big enough to read, on any box size
+	var sway := sin(time * 5.0) * 0.25
+	var hook := c + Vector2(0, -12.0 * k)
+	canvas.draw_line(Vector2(c.x, 0), hook, Color(1, 1, 1, 0.5), 1.0)
+	canvas.draw_arc(hook + Vector2(-2, 3) * k, 2.5 * k, 0.0, PI, 8, Color("c0cbdc"), 1.0)
+	var d := Vector2(sin(sway), cos(sway))           # head up at the hook, tail down
+	var fish_body := hook + d * 8.0 * k
+	canvas.draw_circle(fish_body, 4.5 * k, Color("c0cbdc"))
+	canvas.draw_circle(hook + d * 3.5 * k, 3.0 * k, Color("c0cbdc"))
+	var tail := hook + d * 12.5 * k
+	canvas.draw_colored_polygon(PackedVector2Array([tail, tail + (d * 4.0 + d.orthogonal() * 4.0) * k, tail + (d * 4.0 - d.orthogonal() * 4.0) * k]), Color("8b9bb4"))
+	canvas.draw_circle(hook + (d * 3.0 + d.orthogonal() * 1.5) * k, 0.8 * k, Color("181425"))
 	for i in HOLES:
 		var h := hole(i)
 		canvas.draw_circle(h, 7.0, Color(0, 0, 0, 0.4))
@@ -97,5 +107,5 @@ func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
 		for s in [-1.0, 1.0]:
 			canvas.draw_circle(body + Vector2(6.0 * s, -2.0), 2.0, Color("e43b44"))
 			canvas.draw_line(body + Vector2(3.0 * s, -3.0), body + Vector2(2.0 * s, -6.0), WHITE, 1.0)
-		# How long until it grabs the bait.
+		# How long until it takes a bite.
 		progress_arc(canvas, h, 9.0, crab.up / num("up", 1.2), FAINT, 1.0)

@@ -28,10 +28,15 @@ func _start() -> void:
 	_new_knot()
 
 
+## How many hooks are already in a new knot: none when easy, more as it
+## gets harder (#180). They count towards the hooks a knot needs.
 func _new_knot() -> void:
 	hooks.clear()
-	for k in int(num("stuck", 1.0)):
-		hooks.append(rng.randf() * TAU)
+	var stuck := int(num("stuck", 1.0))
+	# Spread evenly, then nudged, so they never start on top of each other.
+	var start := rng.randf() * TAU
+	for k in stuck:
+		hooks.append(fposmod(start + k * TAU / maxf(stuck, 1) + rng.randf_range(-0.3, 0.3), TAU))
 	_spin = 1.0 if rng.randf() < 0.5 else -1.0
 	_turn_at = rng.randf_range(2.0, 4.0)
 
@@ -83,7 +88,7 @@ func _step(delta: float, _fingers: Dictionary) -> float:
 				out += num("fill", 0.06)
 				judge(1.0)
 				sfx("hit")
-				if hooks.size() >= int(num("needed", 6.0)) + int(num("stuck", 1.0)):
+				if hooks.size() >= int(num("needed", 6.0)):
 					out += num("fill", 0.06) * 2.0
 					judge(1.0, 2.0)
 					pop(knot(), tr("Tied!"), GOLD)
@@ -138,6 +143,6 @@ func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
 	canvas.draw_line(p, p + Vector2(0, 9), Color("c0cbdc"), 1.0)
 	canvas.draw_circle(p, 1.5, GOLD)
 	# Hooks still to set.
-	var left := int(num("needed", 6.0)) + int(num("stuck", 1.0)) - hooks.size()
+	var left := int(num("needed", 6.0)) - hooks.size()
 	for k in left:
 		canvas.draw_circle(Vector2(6.0 + k * 5.0, side - 6.0), 1.5, GOLD)

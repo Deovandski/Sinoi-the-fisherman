@@ -7,9 +7,8 @@ extends FightMode
 ## and drains, and so does dropping out of the bottom.
 
 const COLOURS := [Color("ffd166"), Color("ef476f"), Color("22d3ee"), Color("06d6a0")]
-const RING_R := 22.0
 const RING_W := 4.0
-const SPACING := 86.0
+const SPACING := 90.3     # 5% more room between rings than at first (#180)
 const LURE_R := 2.5
 
 var y := 0.0            # world height of the lure (up is negative)
@@ -19,6 +18,12 @@ var cam := 0.0          # world y at the top of the box
 var rings: Array = []   # {y, angle, speed, passed_bottom, passed}
 var switches: Array = []  # {y, colour, used}
 var _hurt := 0.0
+
+
+## The rings' size: bigger when easy, smaller when hard (#180). The kick
+## (how bouncy the lure is) also grows with the difficulty.
+func ring_r() -> float:
+	return num("ring", 23.1)
 
 
 func lure_x() -> float:
@@ -60,8 +65,8 @@ func _step(delta: float, _fingers: Dictionary) -> float:
 		ring.angle = fposmod(ring.angle + ring.speed * delta, TAU)
 		if ring.passed:
 			continue
-		var bottom: float = ring.y + RING_R
-		var top: float = ring.y - RING_R
+		var bottom: float = ring.y + ring_r()
+		var top: float = ring.y - ring_r()
 		# Crossing the bottom of the ring (going up) or its top.
 		for edge in [[bottom, PI / 2.0, "passed_bottom"], [top, -PI / 2.0, ""]]:
 			var e: float = edge[0]
@@ -130,8 +135,8 @@ func autoplay(_delta: float) -> Dictionary:
 	var kick := num("kick", 150.0)
 	var g := num("gravity", 380.0)
 	var rise := kick * kick / (2.0 * g)
-	var bottom: float = ring.y + RING_R
-	var top: float = ring.y - RING_R
+	var bottom: float = ring.y + ring_r()
+	var top: float = ring.y - ring_r()
 	var edge := top if ring.passed_bottom else bottom
 	var facing := -PI / 2.0 if ring.passed_bottom else PI / 2.0
 	# A kick from here reaches the edge: does it meet the lure's colour?
@@ -145,7 +150,7 @@ func autoplay(_delta: float) -> Dictionary:
 			return tap
 	# Otherwise hover: kick just before falling so low that a kick couldn't
 	# bring it back up (or out of the ring).
-	var floor_y: float = (ring.y + rise - RING_R + 3.0) if ring.passed_bottom else (bottom + rise + 4.0)
+	var floor_y: float = (ring.y + rise - ring_r() + 3.0) if ring.passed_bottom else (bottom + rise + 4.0)
 	if y >= floor_y:
 		return tap
 	return {}
@@ -154,11 +159,11 @@ func autoplay(_delta: float) -> Dictionary:
 func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
 	for r in rings:
 		var c := Vector2(lure_x(), r.y - cam)
-		if c.y < -RING_R - 4.0 or c.y > side + RING_R + 4.0:
+		if c.y < -ring_r() - 4.0 or c.y > side + ring_r() + 4.0:
 			continue
 		for k in 4:
 			var a0: float = r.angle + k * TAU / 4.0
-			canvas.draw_arc(c, RING_R, a0 + 0.04, a0 + TAU / 4.0 - 0.04, 10, Color(COLOURS[k], 0.9), RING_W)
+			canvas.draw_arc(c, ring_r(), a0 + 0.04, a0 + TAU / 4.0 - 0.04, 10, Color(COLOURS[k], 0.9), RING_W)
 	for s in switches:
 		if s.used:
 			continue
