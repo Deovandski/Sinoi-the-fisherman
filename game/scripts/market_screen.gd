@@ -104,7 +104,7 @@ func _build_rows() -> void:
 		child.queue_free()
 	_rows.clear()
 	var names: Array = FishCatalog.rewards().get("quality_names", ["Normal"])
-	for piece in _bag.pieces:
+	for piece in _bag.fish():
 		var data: Dictionary = piece.get("data", {})
 		var fish := str(data.get("fish", piece.item))
 		data["fish"] = fish
@@ -152,7 +152,7 @@ func _build_rows() -> void:
 		b.set_meta("price", price)
 		_list.add_child(b)
 		_rows[int(piece.id)] = b
-	if _bag.pieces.is_empty():
+	if _bag.fish().is_empty():
 		var empty := UiParts.small_label(Color("c0cbdc"))
 		empty.text = tr("Nothing to sell: the backpack is empty.")
 		_list.add_child(empty)
@@ -169,6 +169,7 @@ func _build_rows() -> void:
 			var b := Money.button(tr("Sell 1 %s (%d left): %s") % [tr(str(t.name)), n, "%s"], [int(t.get("pearls", 0))], _sell_trinket.bind(str(t.id)), 7)
 			_list.add_child(b)
 	_build_bags()
+	_build_gear()
 	_refresh()
 
 
@@ -213,6 +214,62 @@ func _buy_bag(id: String) -> void:
 		child.queue_free()
 	var note := UiParts.small_label(Color("ffd166"))
 	note.text = tr("Sinoi now carries the %s.") % tr(str(Bags.current(_save.play).name))
+	_note.add_child(note)
+	_build_rows()
+
+
+## Rods, reels and tackle (issue #45): what Sinoi carries, then what this
+## market sells him. A new rod or reel replaces his; it all goes in the backpack.
+func _build_gear() -> void:
+	var head := UiParts.small_label(Color("f3e3b3"))
+	head.text = tr("Rods, reels and tackle")
+	_list.add_child(head)
+	var have := Gear.carried(_bag)
+	var mine := UiParts.small_label(Color("c0cbdc"))
+	mine.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var names: Array = [tr(str(have.rod.name))]
+	if not (have.reel as Dictionary).is_empty():
+		names.append(tr(str(have.reel.name)))
+	for t in have.tackle:
+		names.append(tr(str(t.name)))
+	mine.text = tr("Yours: %s. %s") % [", ".join(names), Gear.lands_text(str(have.rod.get("weight", "light")))]
+	_list.add_child(mine)
+	var offers := Gear.offers(_bag)
+	var purse := int(_save.get("pearls", 0))
+	for group in ["rods", "reels", "tackle"]:
+		for e in offers[group]:
+			var price := int(e.get("pearls", 0))
+			var line := HBoxContainer.new()
+			line.add_theme_constant_override("separation", 4)
+			var what := UiParts.small_label(Color("eef6fa"))
+			what.text = "%s. %s" % [tr(str(e.name)), Gear.about(e)]
+			what.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			what.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			what.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			line.add_child(what)
+			var buy := Money.button(tr("Buy: %s"), [price], _buy_gear.bind(str(e.id)), 7)
+			buy.disabled = purse < price
+			buy.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			line.add_child(buy)
+			_list.add_child(line)
+
+
+func _buy_gear(id: String) -> void:
+	var why := Gear.buy(_save, id)
+	for child in _note.get_children():
+		_note.remove_child(child)
+		child.queue_free()
+	var note := UiParts.small_label(Color("ffd166"))
+	if why == "":
+		Sound.play("coins")
+		_bag = Bags.backpack(_save.play)
+		SaveManager.save_local()
+		note.text = tr("Sinoi now carries the %s.") % tr(str(Gear.entry(id).name))
+	elif why == "room":
+		note.text = tr("No room in the backpack for it.")
+		note.add_theme_color_override("font_color", Color("e43b44"))
+	else:
+		return
 	_note.add_child(note)
 	_build_rows()
 

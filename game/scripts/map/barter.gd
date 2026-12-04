@@ -172,7 +172,7 @@ static func traded_fish(fish: String, quality: int, place: String) -> Dictionary
 
 static func _payers(bag: Backpack, offer: Dictionary) -> Array:
 	var want := str(offer.want)
-	return bag.pieces.filter(func(p):
+	return bag.fish().filter(func(p):
 		var fish := str(p.get("data", {}).get("fish", p.item))
 		return fish == want or str(FishCatalog.entry(fish).get("hash_of", "")) == want)
 

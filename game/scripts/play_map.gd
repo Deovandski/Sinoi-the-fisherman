@@ -630,7 +630,7 @@ func _store_bag() -> void:
 
 func _refresh_pack_count() -> void:
 	var bag := Bags.backpack(SaveManager.data.get("play", {}))
-	var count := bag.placed().size() + bag.hand().size()
+	var count := bag.fish().size()   # gear doesn't count (issue #45)
 	_pack_button.text = str(count)
 	_pack_button.tooltip_text = tr_n("Backpack: %d fish", "Backpack: %d fish", count) % count
 

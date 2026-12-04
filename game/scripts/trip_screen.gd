@@ -14,6 +14,9 @@ var _save: Dictionary
 var _trip: Dictionary
 var _night := false
 var _fight: FishFight
+## A fish too heavy for the rod just snapped the line (issue #45).
+var _snapped := false
+var _snapped_last := false
 var _bag: Backpack
 var _streak := 0
 var _caught := 0
@@ -157,9 +160,22 @@ func _next_fish() -> void:
 		return
 	# Today's weather picks who bites and how hard they fight (issue #145).
 	var weather := _weather()
-	var fish := Trip.pick(str(_trip.get("kind", "shore")), _night, _rng, str(_trip.get("place", "")), weather, Seasons.now(_save))
+	# The gear in the backpack (issue #45): tackle draws rarer fish; right
+	# after a snapped line only fish the rod can land bite.
+	var fx := Gear.effects(_bag)
+	var landable := func(f: Dictionary) -> bool: return Gear.can_land(fx, f)
+	var fish := Trip.pick(str(_trip.get("kind", "shore")), _night, _rng, str(_trip.get("place", "")), weather, Seasons.now(_save),
+		float(fx.rarity), landable if _snapped_last else Callable())
+	_snapped_last = false
+	if not Gear.can_land(fx, fish):
+		_snap(fish)
+		return
 	_fight = FishFight.new(fish, _stage.pad_side())
-	_fight.difficulty_bonus = (Trip.night_difficulty() if _night else 0.0) + Weather.difficulty(weather)
+	# A better rod makes every fight easier; a reel gives a head start.
+	_fight.difficulty_bonus = (Trip.night_difficulty() if _night else 0.0) + Weather.difficulty(weather) - float(fx.ease)
+	if float(fx.head_start) > 0.0:
+		_fight.start = minf(_fight.start + float(fx.head_start), 0.9)
+		_fight.restart()
 	# A bite: one bar gone, whatever happens next.
 	Trip.spend_energy(_save)
 	Sound.play("shock" if str(fish.id) == "fihi" else "bite")
@@ -204,6 +220,23 @@ func _on_changed(amount: float) -> void:
 	_refresh_meter()
 
 
+## A fish too heavy for the rod (issue #45): the line snaps. It shows what
+## bit and the rod it takes, and costs no energy; the next bite is one the
+## rod can land.
+func _snap(fish: Dictionary) -> void:
+	_snapped_last = true
+	_snapped = true
+	Sound.play("escape")
+	_stage.held = true
+	_scene.escaped()
+	var need := Gear.weight_rank(Gear.fish_weight(fish))
+	_dialog.open(FishCatalog.art(str(fish.id), 32), tr("Too heavy! The line snapped"), [
+		tr("A %s bit, too heavy for your rod.") % tr(str(fish.name)),
+		tr("It takes a heavy rod.") if need >= 2 else tr("It takes a medium or heavy rod."),
+		tr("Markets sell them."),
+	], [tr("Fish on")], _stage.position + _stage.box_rect().get_center())
+
+
 ## The fish is gone (an empty meter, or the section's time ran out).
 func _escaped(banner: String) -> void:
 	_streak = 0
@@ -220,7 +253,12 @@ func _escaped(banner: String) -> void:
 
 func _on_caught() -> void:
 	var fish := _fight.fish
-	var reward := CatchReward.roll(fish, _streak, _fight.fight_accuracy(), _rng)
+	# Tackle (issue #45): better quality, and more pearls.
+	var fx := Gear.effects(_bag)
+	var rewards := FishCatalog.rewards().duplicate()
+	rewards["quality_bonus"] = float(fx.quality)
+	rewards["pearls_bonus"] = float(fx.pearls_bonus)
+	var reward := CatchReward.roll(fish, _streak, _fight.fight_accuracy(), _rng, rewards)
 	_streak += 1
 	_catch = {
 		"fish": str(fish.id),
@@ -263,6 +301,11 @@ func _on_caught() -> void:
 func _on_dialog(choice: int) -> void:
 	if _over:
 		_sleep()
+		return
+	if _snapped:
+		_snapped = false
+		_stage.held = false
+		_after_fish()
 		return
 	_scene.release()
 	_scene.locked = false
@@ -321,7 +364,7 @@ func _trip_over() -> void:
 
 
 func _can_sell() -> bool:
-	return not _bag.pieces.is_empty() and Market.has_market(str(_save.get("location", "")))
+	return not _bag.fish().is_empty() and Market.has_market(str(_save.get("location", "")))
 
 
 ## The market (it ends with Sleep), or straight to bed with nothing to sell.

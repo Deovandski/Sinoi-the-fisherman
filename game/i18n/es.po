@@ -170,6 +170,10 @@ msgid "No room to turn it here"
 msgstr "No hay sitio para girarlo aquí"
 
 #: scripts/backpack/backpack_view.gd
+msgid "Sinoi keeps his gear"
+msgstr "Sinoi se queda con su equipo"
+
+#: scripts/backpack/backpack_view.gd
 msgid "It doesn't fit there"
 msgstr "Ahí no cabe"
 
@@ -181,6 +185,28 @@ msgstr "Nada en la mano"
 #, c-format
 msgid "+%d more"
 msgstr "+%d más"
+
+#: scripts/backpack/gear.gd
+msgid "Lands light fish."
+msgstr "Saca peces ligeros."
+
+#: scripts/backpack/gear.gd
+msgid "Lands light and medium fish."
+msgstr "Saca peces ligeros y medianos."
+
+#: scripts/backpack/gear.gd
+msgid "Lands any fish."
+msgstr "Saca cualquier pez."
+
+#: scripts/backpack/gear.gd
+#, c-format
+msgid "Fights %d%% easier."
+msgstr "Combates un %d%% más fáciles."
+
+#: scripts/backpack/gear.gd
+#, c-format
+msgid "A hooked fish starts %d%% closer to landed."
+msgstr "Un pez enganchado empieza un %d%% más cerca de sacarse."
 
 #: scripts/backpack/pack_overlay.gd
 #: scripts/backpack_test.gd
@@ -910,6 +936,10 @@ msgstr[0] "%d tramo"
 msgstr[1] "%d tramos"
 
 #: scripts/fish_test.gd
+msgid "Too heavy for this rod: on a trip the line would snap."
+msgstr "Demasiado pesado para esta caña: en una salida se rompería el sedal."
+
+#: scripts/fish_test.gd
 #, c-format
 msgid "Out of time! %s got away%s"
 msgstr "¡Se acabó el tiempo! %s se escapó%s"
@@ -1351,6 +1381,19 @@ msgstr "Comprar: %s"
 #, c-format
 msgid "Sinoi now carries the %s."
 msgstr "Sinoi ahora lleva la %s."
+
+#: scripts/market_screen.gd
+msgid "Rods, reels and tackle"
+msgstr "Cañas, carretes y aparejos"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Yours: %s. %s"
+msgstr "Lo tuyo: %s. %s"
+
+#: scripts/market_screen.gd
+msgid "No room in the backpack for it."
+msgstr "No hay sitio en la mochila para eso."
 
 #: scripts/market_screen.gd
 #, c-format
@@ -1881,6 +1924,31 @@ msgstr[1] "Quedan %d barras de energía"
 #: scripts/trip_screen.gd
 msgid "Out of time! It got away"
 msgstr "¡Se acabó el tiempo! Se escapó"
+
+#: scripts/trip_screen.gd
+msgid "Too heavy! The line snapped"
+msgstr "¡Demasiado pesado! Se rompió el sedal"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "A %s bit, too heavy for your rod."
+msgstr "Ha picado un %s, demasiado pesado para tu caña."
+
+#: scripts/trip_screen.gd
+msgid "It takes a heavy rod."
+msgstr "Hace falta una caña pesada."
+
+#: scripts/trip_screen.gd
+msgid "It takes a medium or heavy rod."
+msgstr "Hace falta una caña mediana o pesada."
+
+#: scripts/trip_screen.gd
+msgid "Markets sell them."
+msgstr "Los mercados las venden."
+
+#: scripts/trip_screen.gd
+msgid "Fish on"
+msgstr "A seguir pescando"
 
 #: scripts/trip_screen.gd
 #, c-format
@@ -2915,8 +2983,8 @@ msgid "Woven backpack"
 msgstr "Mochila tejida"
 
 #. data/backpack.json: bags.woven.about
-msgid "Holds 4 Sanbi."
-msgstr "Caben 4 Sanbi."
+msgid "Holds 4 Sanbi next to the rod."
+msgstr "Caben 4 Sanbi junto a la caña."
 
 #. data/backpack.json: bags.canvas.name
 msgid "Canvas backpack"
@@ -2949,6 +3017,106 @@ msgstr "Mochila de viajero"
 #. data/backpack.json: bags.voyager.about
 msgid "Holds 13 Sanbi, the most a fisher can carry."
 msgstr "Caben 13 Sanbi, lo máximo que puede cargar un pescador."
+
+#. data/gear.json: weights.light.name
+msgid "Light"
+msgstr "Ligera"
+
+#. data/gear.json: weights.medium.name
+msgid "Medium"
+msgstr "Mediana"
+
+#. data/gear.json: weights.heavy.name
+msgid "Heavy"
+msgstr "Pesada"
+
+#. data/gear.json: rod_light_pearl.name
+msgid "Light pearl rod"
+msgstr "Caña ligera Pearl"
+
+#. data/gear.json: rod_light_amethyst.name
+msgid "Light amethyst rod"
+msgstr "Caña ligera Amethyst"
+
+#. data/gear.json: rod_light_aquamarine.name
+msgid "Light aquamarine rod"
+msgstr "Caña ligera Aquamarine"
+
+#. data/gear.json: rod_light_sapphire.name
+msgid "Light sapphire rod"
+msgstr "Caña ligera Sapphire"
+
+#. data/gear.json: rod_medium_pearl.name
+msgid "Medium pearl rod"
+msgstr "Caña mediana Pearl"
+
+#. data/gear.json: rod_medium_amethyst.name
+msgid "Medium amethyst rod"
+msgstr "Caña mediana Amethyst"
+
+#. data/gear.json: rod_medium_aquamarine.name
+msgid "Medium aquamarine rod"
+msgstr "Caña mediana Aquamarine"
+
+#. data/gear.json: rod_medium_sapphire.name
+msgid "Medium sapphire rod"
+msgstr "Caña mediana Sapphire"
+
+#. data/gear.json: rod_heavy_pearl.name
+msgid "Heavy pearl rod"
+msgstr "Caña pesada Pearl"
+
+#. data/gear.json: rod_heavy_amethyst.name
+msgid "Heavy amethyst rod"
+msgstr "Caña pesada Amethyst"
+
+#. data/gear.json: rod_heavy_aquamarine.name
+msgid "Heavy aquamarine rod"
+msgstr "Caña pesada Aquamarine"
+
+#. data/gear.json: rod_heavy_sapphire.name
+msgid "Heavy sapphire rod"
+msgstr "Caña pesada Sapphire"
+
+#. data/gear.json: reel_pearl.name
+msgid "Pearl reel"
+msgstr "Carrete Pearl"
+
+#. data/gear.json: reel_amethyst.name
+msgid "Amethyst reel"
+msgstr "Carrete Amethyst"
+
+#. data/gear.json: reel_aquamarine.name
+msgid "Aquamarine reel"
+msgstr "Carrete Aquamarine"
+
+#. data/gear.json: reel_sapphire.name
+msgid "Sapphire reel"
+msgstr "Carrete Sapphire"
+
+#. data/gear.json: tackle_quality_bobber.name
+msgid "Quality bobber"
+msgstr "Boya de calidad"
+
+#. data/gear.json: tackle_quality_bobber.about
+msgid "Better fish more often."
+msgstr "Peces mejores más a menudo."
+
+#. data/gear.json: tackle_gilded_hook.name
+msgid "Gilded hook"
+msgstr "Anzuelo dorado"
+
+#. data/gear.json: tackle_gilded_hook.about
+msgid "Every catch is worth 20% more."
+msgstr "Cada captura vale un 20% más."
+
+#. data/gear.json: tackle_curiosity_lure.name
+msgid "Curiosity lure"
+msgstr "Señuelo de la curiosidad"
+
+#. data/gear.json: tackle_curiosity_lure.about
+msgid "Rare fish bite more often."
+msgstr "Los peces raros pican más a menudo."
 
 #. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Out you go. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ou’ya’go’"

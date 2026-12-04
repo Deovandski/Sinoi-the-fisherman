@@ -138,7 +138,7 @@ func _build() -> void:
 	else:
 		_box.add_child(_label(tr_n("It will eat %d more fish today. The better the fish, the likelier it pays you back.", "It will eat %d more fish today. The better the fish, the likelier it pays you back.", left) % left, 7, Color("eef6fa")))
 		var names: Array = FishCatalog.rewards().get("quality_names", ["Normal"])
-		for piece in _bag.pieces:
+		for piece in _bag.fish():
 			var data: Dictionary = piece.get("data", {})
 			var fish := str(data.get("fish", piece.item))
 			var row := Button.new()
@@ -166,7 +166,7 @@ func _build() -> void:
 			what.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			line.add_child(what)
 			_box.add_child(row)
-		if _bag.pieces.is_empty():
+		if _bag.fish().is_empty():
 			_box.add_child(_label(tr("Your backpack is empty. Go fishing and come back with something for it."), 7, Color("8b9bb4")))
 	_box.add_child(_label(tr("Tap it to rub its belly."), 7, Color("8b9bb4")))
 

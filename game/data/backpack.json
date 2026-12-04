@@ -1,5 +1,5 @@
 {
-	"_about": "Sinoi's backpack (issue #44, docs/white-paper/08-backpack.md): a grid of cells, like Dredge's cargo hold. Each fish takes its 'shape' from fish.json; rods, reels and tackle will take cells too (issue #45). 'test' sets up the backpack test screen: the sizes to try (columns x rows) and the fish it can add. Deovandski (2026-12-02): start with 9 x 9 and two fish. 'bags' are the play backpacks (issue #192): Sinoi starts with the first, and every market sells the better ones. 'size' is columns x rows, 'pearls' the price. Deovandski (2026-12-03): the first holds 4 Sanbi (3 x 2 each), so it's 6 x 4; the rest come from buying better backpacks at the market. The names, sizes past the first and prices are Claude's first guess; tune them here.",
+	"_about": "Sinoi's backpack (issue #44, docs/white-paper/08-backpack.md): a grid of cells, like Dredge's cargo hold. Each fish takes its 'shape' from fish.json; rods, reels and tackle take cells too (gear.json, issue #45). 'test' sets up the backpack test screen: the sizes to try (columns x rows) and the fish it can add. Deovandski (2026-12-02): start with 9 x 9 and two fish. 'bags' are the play backpacks (issue #192): Sinoi starts with the first, and every market sells the better ones. 'size' is columns x rows, 'pearls' the price. Deovandski (2026-12-03): the first holds 4 Sanbi (3 x 2 each), so it was 6 x 4; since gear takes cells (issue #45) it's 7 x 4, so the starter rod (1 x 3) fits in the last column and it still holds 4 Sanbi; the rest come from buying better backpacks at the market. The names, sizes past the first and prices are Claude's first guess; tune them here.",
 	"test": {
 		"sizes": [
 			[9, 9],
@@ -16,8 +16,8 @@
 		{
 			"id": "woven",
 			"name": "Woven backpack",
-			"about": "Holds 4 Sanbi.",
-			"size": [6, 4],
+			"about": "Holds 4 Sanbi next to the rod.",
+			"size": [7, 4],
 			"pearls": 0
 		},
 		{

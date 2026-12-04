@@ -1,8 +1,8 @@
 class_name Bags
 extends RefCounted
 ## The play backpacks (issue #192, docs/white-paper/08-backpack.md): Sinoi
-## starts with the first in game/data/backpack.json "bags" (6 x 4, room for 4
-## Sanbi), and every market sells the better ones. Which one he has is
+## starts with the first in game/data/backpack.json "bags" (7 x 4, room for 4
+## Sanbi and the starter rod), and every market sells the better ones. Which one he has is
 ## play.bag in the save; its size is the play backpack's size.
 ##
 ##   var bag := Bags.backpack(SaveManager.data.play)   # the Backpack, sized to his bag
@@ -19,7 +19,7 @@ static func all() -> Array:
 			if typeof(parsed) == TYPE_DICTIONARY:
 				_bags = parsed.get("bags", [])
 		if _bags.is_empty():
-			_bags = [{"id": "woven", "name": "Woven backpack", "about": "", "size": [6, 4], "pearls": 0}]
+			_bags = [{"id": "woven", "name": "Woven backpack", "about": "", "size": [7, 4], "pearls": 0}]
 	return _bags
 
 
@@ -37,7 +37,7 @@ static func current(play: Dictionary) -> Dictionary:
 
 
 static func size_of(bag: Dictionary) -> Vector2i:
-	var s: Array = bag.get("size", [6, 4])
+	var s: Array = bag.get("size", [7, 4])
 	return Vector2i(int(s[0]), int(s[1]))
 
 

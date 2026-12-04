@@ -220,6 +220,108 @@ def save(img, path):
     img.save(path, optimize=True)
 
 
+# --- Rods, reels and tackle (issue #45) ------------------------------------------------
+# 16 x 16 item icons (illustrator brief: "Item icons (bait, tackle, gels)"),
+# drawn in the backpack over the piece's cells. A rod's thickness says its
+# weight (light, medium, heavy); the ball on its handle and a reel's frame say
+# its ball (Pearl, Amethyst, Aquamarine, Sapphire). game/data/gear.json lists them.
+
+GEAR_BALLS = {"pearl": ("white", "grey_lt"), "amethyst": ("pink", "purple"),
+              "aquamarine": ("cyan", "teal_dk"), "sapphire": ("blue", "blue_dk")}
+
+
+def gear_rod_icon(weight, ball):
+    img = new(16, 16)
+    thick = {"light": 0, "medium": 1, "heavy": 2}[weight]
+    # The blank, from the handle (bottom left) to the tip (top right).
+    for i in range(13):
+        x, y = 2 + i, 13 - i
+        put(img, x, y, "wood_dk" if i < 4 else ("grey_dk" if thick else "grey"))
+        if thick >= 1 and i < 10:
+            put(img, x + 1, y, "grey" if i >= 4 else "wood")
+        if thick >= 2 and i < 7:
+            put(img, x, y + 1, "grey_dk" if i >= 4 else "wood_dk")
+    # Line guides along it, more on heavier rods.
+    for g in range(2 + thick):
+        i = 6 + g * 2
+        put(img, 2 + i, 12 - i, "grey_lt")
+    # The line hanging from the tip.
+    for y in range(2, 9):
+        put(img, 15, y, "grey_lt")
+    # The ball set in the handle's end.
+    hi, lo = GEAR_BALLS[ball]
+    rect(img, 0, 13, 2, 15, lo)
+    put(img, 1, 14, hi)
+    put(img, 0, 13, hi)
+    return outline(img, "ink")
+
+
+def gear_reel_icon(ball):
+    img = new(16, 16)
+    hi, lo = GEAR_BALLS[ball]
+    disc(img, 7.5, 8.5, 5.4, lo)
+    disc(img, 7.5, 8.5, 3.6, hi)
+    disc(img, 7.5, 8.5, 1.6, "grey_dk")
+    rect(img, 6, 1, 9, 2, "grey")        # the foot that clamps on the rod
+    rect(img, 7, 3, 8, 3, "grey_dk")
+    line(img, 8, 8, 13, 11, "grey_dk")   # the handle
+    rect(img, 13, 11, 14, 13, "wood")
+    return outline(img, "ink")
+
+
+def gear_tackle_icon(kind):
+    img = new(16, 16)
+    if kind == "quality_bobber":
+        disc(img, 7.5, 9.5, 4.4, "white")
+        for y in range(4, 10):
+            for x in range(16):
+                if img.getpixel((x, y))[3]:
+                    put(img, x, y, "red")
+        line(img, 7, 1, 7, 4, "ink")
+        # A gold star: better fish.
+        for x, y in [(12, 2), (11, 3), (12, 3), (13, 3), (12, 4)]:
+            put(img, x, y, "gold")
+    elif kind == "gilded_hook":
+        for x, y in [(8, 1), (8, 2), (8, 3), (8, 4), (8, 5), (8, 6), (8, 7), (8, 8), (8, 9), (8, 10),
+                     (7, 11), (6, 12), (5, 12), (4, 11), (3, 10), (3, 9), (4, 8)]:
+            put(img, x, y, "gold")
+        put(img, 9, 11, "yellow")
+        put(img, 8, 11, "orange")
+        rect(img, 7, 1, 9, 1, "orange")   # the eye
+        put(img, 5, 7, "gold")            # the barb
+    elif kind == "curiosity_lure":
+        disc(img, 7.5, 8.5, 3.6, "pink")
+        rect(img, 4, 8, 11, 9, "pink_lt")
+        put(img, 9, 7, "white")
+        put(img, 10, 7, "ink")
+        for x, y in [(3, 6), (2, 5), (3, 11), (2, 12)]:
+            put(img, x, y, "pink")          # the tail
+        put(img, 13, 8, "grey_lt")
+        put(img, 14, 8, "grey_lt")
+        put(img, 7, 13, "grey")              # the hook under it
+        put(img, 8, 14, "grey")
+    return outline(img, "ink")
+
+
+def build_gear():
+    with open(os.path.join(ROOT, "game", "data", "gear.json")) as f:
+        gear = json.load(f)
+    out = os.path.join(OUT, "tackle")
+    icons = []
+    for r in gear["rods"]:
+        icons.append((r["id"], gear_rod_icon(r["weight"], r["ball"])))
+    for r in gear["reels"]:
+        icons.append((r["id"], gear_reel_icon(r["ball"])))
+    for t in gear["tackle"]:
+        icons.append((t["id"], gear_tackle_icon(t["id"][len("tackle_"):])))
+    for gid, img in icons:
+        save(img, os.path.join(out, "%s_icon16.png" % gid))
+    sheet = new(18 * len(icons), 18, RGB["navy_dk"])
+    for i, (_, img) in enumerate(icons):
+        sheet.alpha_composite(img, (18 * i + 1, 1))
+    save(scaled(sheet, 4), os.path.join(DOCS, "gear.png"))
+
+
 # --- Sinoi ------------------------------------------------------------------------------
 # A 48 x 48 frame, feet at the bottom centre-left (x 20, y 46), facing right
 # (towards the water). Body about 16 x 32, as in Stardew. The rod is its own
@@ -2511,6 +2613,7 @@ def main():
     build_cruro()
     build_menu_scene()
     build_bobber()
+    build_gear()
     fish = build_fish()
     boats = build_boats()
     spots = build_spots()

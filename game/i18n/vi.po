@@ -169,6 +169,10 @@ msgid "No room to turn it here"
 msgstr "Không có chỗ để xoay ở đây"
 
 #: scripts/backpack/backpack_view.gd
+msgid "Sinoi keeps his gear"
+msgstr "Sinoi giữ đồ nghề của mình"
+
+#: scripts/backpack/backpack_view.gd
 msgid "It doesn't fit there"
 msgstr "Chỗ đó không vừa"
 
@@ -180,6 +184,28 @@ msgstr "Tay không cầm gì"
 #, c-format
 msgid "+%d more"
 msgstr "+%d nữa"
+
+#: scripts/backpack/gear.gd
+msgid "Lands light fish."
+msgstr "Kéo được cá nhẹ."
+
+#: scripts/backpack/gear.gd
+msgid "Lands light and medium fish."
+msgstr "Kéo được cá nhẹ và vừa."
+
+#: scripts/backpack/gear.gd
+msgid "Lands any fish."
+msgstr "Kéo được mọi loại cá."
+
+#: scripts/backpack/gear.gd
+#, c-format
+msgid "Fights %d%% easier."
+msgstr "Trận đấu dễ hơn %d%%."
+
+#: scripts/backpack/gear.gd
+#, c-format
+msgid "A hooked fish starts %d%% closer to landed."
+msgstr "Cá mắc câu bắt đầu gần được kéo lên hơn %d%%."
 
 #: scripts/backpack/pack_overlay.gd
 #: scripts/backpack_test.gd
@@ -907,6 +933,10 @@ msgid_plural "%d sections"
 msgstr[0] "%d đoạn"
 
 #: scripts/fish_test.gd
+msgid "Too heavy for this rod: on a trip the line would snap."
+msgstr "Quá nặng với cần này: khi đi câu dây sẽ đứt."
+
+#: scripts/fish_test.gd
 #, c-format
 msgid "Out of time! %s got away%s"
 msgstr "Hết giờ! %s đã thoát%s"
@@ -1346,6 +1376,19 @@ msgstr "Mua: %s"
 #, c-format
 msgid "Sinoi now carries the %s."
 msgstr "Giờ Sinoi đeo %s."
+
+#: scripts/market_screen.gd
+msgid "Rods, reels and tackle"
+msgstr "Cần, máy câu và đồ nghề"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Yours: %s. %s"
+msgstr "Của bạn: %s. %s"
+
+#: scripts/market_screen.gd
+msgid "No room in the backpack for it."
+msgstr "Không còn chỗ trong ba lô."
 
 #: scripts/market_screen.gd
 #, c-format
@@ -1861,6 +1904,31 @@ msgstr[0] "Còn %d vạch năng lượng"
 #: scripts/trip_screen.gd
 msgid "Out of time! It got away"
 msgstr "Hết giờ! Nó thoát rồi"
+
+#: scripts/trip_screen.gd
+msgid "Too heavy! The line snapped"
+msgstr "Quá nặng! Dây đứt rồi"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "A %s bit, too heavy for your rod."
+msgstr "Một con %s cắn câu, quá nặng với cần của bạn."
+
+#: scripts/trip_screen.gd
+msgid "It takes a heavy rod."
+msgstr "Cần một cần câu nặng."
+
+#: scripts/trip_screen.gd
+msgid "It takes a medium or heavy rod."
+msgstr "Cần một cần câu vừa hoặc nặng."
+
+#: scripts/trip_screen.gd
+msgid "Markets sell them."
+msgstr "Chợ có bán."
+
+#: scripts/trip_screen.gd
+msgid "Fish on"
+msgstr "Câu tiếp"
 
 #: scripts/trip_screen.gd
 #, c-format
@@ -2886,8 +2954,8 @@ msgid "Woven backpack"
 msgstr "Ba lô đan"
 
 #. data/backpack.json: bags.woven.about
-msgid "Holds 4 Sanbi."
-msgstr "Chứa được 4 Sanbi."
+msgid "Holds 4 Sanbi next to the rod."
+msgstr "Chứa 4 Sanbi bên cạnh cần câu."
 
 #. data/backpack.json: bags.canvas.name
 msgid "Canvas backpack"
@@ -2920,6 +2988,106 @@ msgstr "Ba lô của lữ khách"
 #. data/backpack.json: bags.voyager.about
 msgid "Holds 13 Sanbi, the most a fisher can carry."
 msgstr "Chứa được 13 Sanbi, nhiều nhất một ngư dân mang nổi."
+
+#. data/gear.json: weights.light.name
+msgid "Light"
+msgstr "Nhẹ"
+
+#. data/gear.json: weights.medium.name
+msgid "Medium"
+msgstr "Vừa"
+
+#. data/gear.json: weights.heavy.name
+msgid "Heavy"
+msgstr "Nặng"
+
+#. data/gear.json: rod_light_pearl.name
+msgid "Light pearl rod"
+msgstr "Cần nhẹ Pearl"
+
+#. data/gear.json: rod_light_amethyst.name
+msgid "Light amethyst rod"
+msgstr "Cần nhẹ Amethyst"
+
+#. data/gear.json: rod_light_aquamarine.name
+msgid "Light aquamarine rod"
+msgstr "Cần nhẹ Aquamarine"
+
+#. data/gear.json: rod_light_sapphire.name
+msgid "Light sapphire rod"
+msgstr "Cần nhẹ Sapphire"
+
+#. data/gear.json: rod_medium_pearl.name
+msgid "Medium pearl rod"
+msgstr "Cần vừa Pearl"
+
+#. data/gear.json: rod_medium_amethyst.name
+msgid "Medium amethyst rod"
+msgstr "Cần vừa Amethyst"
+
+#. data/gear.json: rod_medium_aquamarine.name
+msgid "Medium aquamarine rod"
+msgstr "Cần vừa Aquamarine"
+
+#. data/gear.json: rod_medium_sapphire.name
+msgid "Medium sapphire rod"
+msgstr "Cần vừa Sapphire"
+
+#. data/gear.json: rod_heavy_pearl.name
+msgid "Heavy pearl rod"
+msgstr "Cần nặng Pearl"
+
+#. data/gear.json: rod_heavy_amethyst.name
+msgid "Heavy amethyst rod"
+msgstr "Cần nặng Amethyst"
+
+#. data/gear.json: rod_heavy_aquamarine.name
+msgid "Heavy aquamarine rod"
+msgstr "Cần nặng Aquamarine"
+
+#. data/gear.json: rod_heavy_sapphire.name
+msgid "Heavy sapphire rod"
+msgstr "Cần nặng Sapphire"
+
+#. data/gear.json: reel_pearl.name
+msgid "Pearl reel"
+msgstr "Máy câu Pearl"
+
+#. data/gear.json: reel_amethyst.name
+msgid "Amethyst reel"
+msgstr "Máy câu Amethyst"
+
+#. data/gear.json: reel_aquamarine.name
+msgid "Aquamarine reel"
+msgstr "Máy câu Aquamarine"
+
+#. data/gear.json: reel_sapphire.name
+msgid "Sapphire reel"
+msgstr "Máy câu Sapphire"
+
+#. data/gear.json: tackle_quality_bobber.name
+msgid "Quality bobber"
+msgstr "Phao chất lượng"
+
+#. data/gear.json: tackle_quality_bobber.about
+msgid "Better fish more often."
+msgstr "Cá tốt hơn thường xuyên hơn."
+
+#. data/gear.json: tackle_gilded_hook.name
+msgid "Gilded hook"
+msgstr "Lưỡi câu mạ vàng"
+
+#. data/gear.json: tackle_gilded_hook.about
+msgid "Every catch is worth 20% more."
+msgstr "Mỗi con cá đáng giá thêm 20%."
+
+#. data/gear.json: tackle_curiosity_lure.name
+msgid "Curiosity lure"
+msgstr "Mồi tò mò"
+
+#. data/gear.json: tackle_curiosity_lure.about
+msgid "Rare fish bite more often."
+msgstr "Cá hiếm cắn câu thường hơn."
 
 #. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Out you go. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ou’ya’go’"

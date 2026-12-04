@@ -248,7 +248,10 @@ func _test_drop_guess() -> void:
 func _test_bags() -> void:
 	var play := {"bag": "", "backpack": {}}
 	var start := Bags.backpack(play)
-	_check(start.size == Vector2i(6, 4), "a new game's backpack is 6 x 4 (got %s)" % str(start.size))
+	_check(start.size == Vector2i(7, 4), "a new game's backpack is 7 x 4 (got %s)" % str(start.size))
+	# The starter rod goes in the last column (issue #45), and 4 Sanbi still fit beside it.
+	start = Backpack.from_dict(Gear.starting_backpack(start.size), start.size)
+	_check(start.pieces.size() == 1 and start.pieces[0].cell == Vector2i(6, 0), "a new game's backpack has the starter rod in the last column")
 	for i in 4:
 		var p := start.add_to_hand("sanbi")
 		_check(start.place(p, start.first_fit(p)), "Sanbi %d fits in the first backpack" % (i + 1))
@@ -282,7 +285,7 @@ func _test_bags() -> void:
 	old.place(old.add_to_hand("karkoi"), Vector2i(7, 7))
 	old.place(old.add_to_hand("karkoi"), Vector2i(0, 0))
 	var shrunk := Bags.backpack({"backpack": old.to_dict()})
-	_check(shrunk.size == Vector2i(6, 4) and shrunk.placed().size() == 1 and shrunk.hand().size() == 1, "an older save's bigger backpack shrinks, and nothing is lost")
+	_check(shrunk.size == Vector2i(7, 4) and shrunk.placed().size() == 1 and shrunk.hand().size() == 1, "an older save's bigger backpack shrinks, and nothing is lost")
 
 
 func _check(ok: bool, what: String) -> void:

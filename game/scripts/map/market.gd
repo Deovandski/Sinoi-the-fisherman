@@ -89,6 +89,8 @@ static func sell(save: Dictionary, bag: Backpack, pieces: Array, place: String) 
 	var total := 0
 	var sold := 0
 	for piece in pieces:
+		if Gear.is_gear(str(piece.item)):   # gear is never sold (issue #45)
+			continue
 		var data: Dictionary = piece.get("data", {})
 		var fish := str(data.get("fish", piece.item))
 		if not buys(place, fish):

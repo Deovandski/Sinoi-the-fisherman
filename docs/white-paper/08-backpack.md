@@ -45,17 +45,17 @@ How Dredge (Black Salt Games, 2023) does it, the parts that matter here:
   - **While dragging, a tap with a second finger turns the piece.** Two fingers of one hand, as the fight box allows.
 - **Throw back** removes the fish: no pearls (**decided**).
 - **A bigger backpack costs pearls** (**decided**). If a backpack shrinks or a save changes, anything that no longer fits goes back to the hand instead of vanishing.
-- **The play backpacks** ([#192](https://github.com/Deovandski/Sinoi-the-fisherman/issues/192); Deo, 2026-12-03: "reduce the default backpack size to hold 4 sanbi fish. The rest is done through upgraded by purchasing better quality backpack on the market"). Sinoi starts with a **Woven backpack, 6 x 4**: exactly 4 Sanbi (3 x 2 each), and a fifth doesn't fit either way round. Every market sells the bigger ones, in the market's Backpacks list; buying one keeps every fish where it was. With 10 energy a day, the starting backpack is now what limits a trip, until he buys a bigger one. The names, sizes past the first and prices are Claude's first guess (`bags` in `data/backpack.json`); how many Sanbi each holds was worked out by trying every packing:
+- **The play backpacks** ([#192](https://github.com/Deovandski/Sinoi-the-fisherman/issues/192); Deo, 2026-12-03: "reduce the default backpack size to hold 4 sanbi fish. The rest is done through upgraded by purchasing better quality backpack on the market"). Sinoi starts with a **Woven backpack, 7 x 4** (6 x 4 until gear took cells, [#45](https://github.com/Deovandski/Sinoi-the-fisherman/issues/45)): his rod upright in the last column, and beside it exactly 4 Sanbi (3 x 2 each); a fifth doesn't fit either way round. Every market sells the bigger ones, in the market's Backpacks list; buying one keeps every fish where it was. With 10 energy a day, the starting backpack is now what limits a trip, until he buys a bigger one. The names, sizes past the first and prices are Claude's first guess (`bags` in `data/backpack.json`); how many Sanbi each holds was worked out by trying every packing:
 
 | Backpack | Size | Sanbi | Pearls |
 |---|---|---|---|
-| Woven | 6 x 4 | 4 | (the start) |
+| Woven | 7 x 4 | 4, with the starter rod | (the start) |
 | Canvas | 6 x 6 | 6 | 120 |
 | Leather | 8 x 6 | 8 | 300 |
 | Oilskin | 9 x 8 | 12 | 600 |
 | Voyager's | 9 x 9 | 13 | 1000 |
 
-  Which one he has is `play.bag` in the save (version 26). An older save's 9 x 9 backpack loads at 6 x 4, and the fish that don't fit wait in the hand. `scripts/backpack/bags.gd`.
+  Which one he has is `play.bag` in the save (version 26). An older save's 9 x 9 backpack loads at 7 x 4, and the fish that don't fit wait in the hand. `scripts/backpack/bags.gd`.
 
 ### In the game (proposal)
 
