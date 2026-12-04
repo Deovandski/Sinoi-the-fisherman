@@ -55,8 +55,39 @@ func _build() -> void:
 	gear.offset_bottom = 17
 	add_child(gear)
 
-	# The top: the series' logo, then the game's name (issue #208), the
-	# version, Play and Debug, the purse and where Sinoi is. The sky shows through.
+	# The version, at the very top between the trophy and the gear (issue
+	# #226), and by it a small update button, shown only when the installed
+	# web app (PWA) has downloaded a new version.
+	var version_row := HBoxContainer.new()
+	version_row.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	version_row.offset_left = 58
+	version_row.offset_right = -25
+	version_row.offset_top = 2
+	version_row.offset_bottom = 17
+	version_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	version_row.add_theme_constant_override("separation", 2)
+	version_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(version_row)
+	var version := _label(tr("Pre-production build %s") % str(ProjectSettings.get_setting("application/config/version")), 7, Color("e3eef4"), 2)
+	version.autowrap_mode = TextServer.AUTOWRAP_OFF
+	version.custom_minimum_size = Vector2.ZERO
+	version.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	version.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	version.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	version.clip_text = true
+	version.tooltip_text = version.text
+	version_row.add_child(version)
+	_update_button = Button.new()
+	_update_button.icon = HudIcons.icon("update")
+	_update_button.tooltip_text = tr("New version ready: tap to update")
+	_update_button.focus_mode = Control.FOCUS_NONE
+	_update_button.custom_minimum_size = Vector2(17, 15)
+	_update_button.pressed.connect(_on_update_pressed)
+	_update_button.visible = false
+	version_row.add_child(_update_button)
+
+	# The top: the series' logo, then the game's name (issue #208), Play and
+	# Debug, the purse and where Sinoi is. The sky shows through.
 	var top := VBoxContainer.new()
 	top.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	top.offset_left = 8
@@ -75,11 +106,6 @@ func _build() -> void:
 	logo.set_meta("alt", tr("A Husband Out of This World"))
 	top.add_child(logo)
 	top.add_child(_label(tr("Sinoi the Fisherman"), 15, Color("f3e3b3"), 3))
-	top.add_child(_label(tr("Pre-production build %s") % str(ProjectSettings.get_setting("application/config/version")), 7, Color("e3eef4"), 2))
-	# Shown only when the installed web app (PWA) has downloaded a new version.
-	_update_button = _button(tr("New version ready: tap to update"), _on_update_pressed)
-	_update_button.visible = false
-	top.add_child(_update_button)
 	top.add_child(_spacer(2))
 	# Play on the left, Debug (the test screens and tools) on the right, up
 	# in the sky under the version, with the purse and where Sinoi is under
