@@ -1,0 +1,3386 @@
+# Sinoi the Fisherman: the game's strings in ไทย.
+# Written with tools/game_i18n.py from messages.pot (#212); see CLAUDE.md, "Translations".
+msgid ""
+msgstr ""
+"Project-Id-Version: Sinoi the Fisherman\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: scripts/achievements_screen.gd
+#: scripts/ai_info_screen.gd
+#: scripts/play_map.gd
+#: scripts/support_screen.gd
+msgid "< Home"
+msgstr "< หน้าแรก"
+
+#: scripts/achievements_screen.gd
+#: scripts/main.gd
+msgid "Achievements"
+msgstr "ความสำเร็จ"
+
+#: scripts/achievements_screen.gd
+#, c-format
+msgid "%d of %d"
+msgstr "%d จาก %d"
+
+#: scripts/achievements_screen.gd
+#, c-format
+msgid "Unlocked %s"
+msgstr "ปลดล็อก %s"
+
+#: scripts/ai_disclosure_screen.gd
+msgid "< AI info"
+msgstr "< ข้อมูล AI"
+
+#: scripts/ai_disclosure_screen.gd
+msgid "Open it on the website"
+msgstr "เปิดบนเว็บไซต์"
+
+#: scripts/ai_info_screen.gd
+#: scripts/main.gd
+msgid "AI info"
+msgstr "ข้อมูล AI"
+
+#: scripts/ai_info_screen.gd
+msgid "This game is made by people, with help from an AI assistant, Claude (by Anthropic). In short:"
+msgstr "เกมนี้สร้างโดยคน โดยมีผู้ช่วย AI ชื่อ Claude (ของ Anthropic) คอยช่วย สรุปสั้น ๆ:"
+
+#: scripts/ai_info_screen.gd
+msgid "Read the full AI disclosure"
+msgstr "อ่านคำชี้แจงเรื่อง AI ฉบับเต็ม"
+
+#: scripts/assets_screen.gd
+#: scripts/debug_menu.gd
+#: scripts/journal_screen.gd
+#: scripts/sounds_screen.gd
+#: scripts/ui/ui_parts.gd
+#: scripts/world_map.gd
+msgid "< Back"
+msgstr "< กลับ"
+
+#: scripts/assets_screen.gd
+msgid "Assets"
+msgstr "แอสเซต"
+
+#: scripts/assets_screen.gd
+#, c-format
+msgid "AI %d · WIP %d · Done %d"
+msgstr "AI %d · กำลังทำ %d · เสร็จ %d"
+
+#: scripts/assets_screen.gd
+#, c-format
+msgid "%s (%d)"
+msgstr "%s (%d)"
+
+#: scripts/assets_screen.gd
+#: scripts/play_map.gd
+#: scripts/trip_screen.gd
+msgid "Night"
+msgstr "กลางคืน"
+
+#: scripts/assets_screen.gd
+#: scripts/play_map.gd
+#: scripts/trip_screen.gd
+msgid "Day"
+msgstr "กลางวัน"
+
+#: scripts/assets_screen.gd
+msgid "No art here yet"
+msgstr "ยังไม่มีภาพตรงนี้"
+
+#: scripts/assets_screen.gd
+#, c-format
+msgid "%d frame"
+msgid_plural "%d frames"
+msgstr[0] "%d เฟรม"
+
+#: scripts/autoload/achievement_toasts.gd
+msgid "Achievement unlocked"
+msgstr "ปลดล็อกความสำเร็จ"
+
+#: scripts/autoload/save_manager.gd
+msgid "That file is too big to be a save."
+msgstr "ไฟล์นี้ใหญ่เกินกว่าจะเป็นเซฟ"
+
+#: scripts/autoload/save_manager.gd
+msgid "That file isn't valid save data (not JSON)."
+msgstr "ไฟล์นี้ไม่ใช่ข้อมูลเซฟที่ถูกต้อง (ไม่ใช่ JSON)"
+
+#: scripts/autoload/save_manager.gd
+msgid "That JSON isn't a Sinoi the Fisherman save."
+msgstr "JSON นี้ไม่ใช่เซฟของ Sinoi the Fisherman"
+
+#: scripts/autoload/save_manager.gd
+msgid "That save has no version number."
+msgstr "เซฟนี้ไม่มีหมายเลขเวอร์ชัน"
+
+#: scripts/autoload/save_manager.gd
+msgid "That save comes from a newer version of the game. Update the game first."
+msgstr "เซฟนี้มาจากเกมเวอร์ชันใหม่กว่า อัปเดตเกมก่อน"
+
+#: scripts/autoload/save_manager.gd
+msgid "Save loaded."
+msgstr "โหลดเซฟแล้ว"
+
+#: scripts/autoload/save_manager.gd
+#, c-format
+msgid "Save downloaded as %s."
+msgstr "ดาวน์โหลดเซฟเป็น %s แล้ว"
+
+#: scripts/autoload/save_manager.gd
+#: scripts/debug_menu.gd
+msgid "Export save"
+msgstr "ส่งออกเซฟ"
+
+#: scripts/autoload/save_manager.gd
+msgid "JSON save"
+msgstr "เซฟ JSON"
+
+#: scripts/autoload/save_manager.gd
+msgid "Export cancelled."
+msgstr "ยกเลิกการส่งออกแล้ว"
+
+#: scripts/autoload/save_manager.gd
+msgid "Save exported."
+msgstr "ส่งออกเซฟแล้ว"
+
+#: scripts/autoload/save_manager.gd
+msgid "Save copied to the clipboard. Paste it into a .json file to keep it."
+msgstr "คัดลอกเซฟไปที่คลิปบอร์ดแล้ว วางลงในไฟล์ .json เพื่อเก็บไว้"
+
+#: scripts/autoload/save_manager.gd
+#: scripts/debug_menu.gd
+msgid "Import save"
+msgstr "นำเข้าเซฟ"
+
+#: scripts/autoload/save_manager.gd
+msgid "Import cancelled."
+msgstr "ยกเลิกการนำเข้าแล้ว"
+
+#: scripts/autoload/save_manager.gd
+msgid "Couldn't open that file. Try copying the save text and using Paste save."
+msgstr "เปิดไฟล์นั้นไม่ได้ ลองคัดลอกข้อความเซฟแล้วใช้ วางเซฟ"
+
+#: scripts/backpack/backpack_view.gd
+msgid "No room to turn it here"
+msgstr "ไม่มีที่ให้หมุนตรงนี้"
+
+#: scripts/backpack/backpack_view.gd
+msgid "It doesn't fit there"
+msgstr "ใส่ตรงนั้นไม่ได้"
+
+#: scripts/backpack/backpack_view.gd
+msgid "Nothing in hand"
+msgstr "ไม่มีอะไรในมือ"
+
+#: scripts/backpack/backpack_view.gd
+#, c-format
+msgid "+%d more"
+msgstr "+%d อีก"
+
+#: scripts/backpack/pack_overlay.gd
+#: scripts/backpack_test.gd
+msgid "Turn"
+msgstr "หมุน"
+
+#: scripts/backpack/pack_overlay.gd
+#: scripts/backpack_test.gd
+#: scripts/trip_screen.gd
+msgid "Throw back"
+msgstr "ปล่อยคืน"
+
+#: scripts/backpack/pack_overlay.gd
+#: scripts/barter_screen.gd
+#: scripts/ui/settings_panel.gd
+msgid "Done"
+msgstr "เสร็จ"
+
+#: scripts/backpack/pack_overlay.gd
+#, c-format
+msgid "Backpack %d/%d cells"
+msgstr "เป้ %d/%d ช่อง"
+
+#: scripts/backpack/pack_overlay.gd
+msgid "Drag the fish into the backpack, or throw it back."
+msgstr "ลากปลาเข้าเป้ หรือปล่อยคืนไป"
+
+#: scripts/backpack_test.gd
+#, c-format
+msgid "Backpack %d x %d"
+msgstr "เป้ %d × %d"
+
+#: scripts/backpack_test.gd
+#, c-format
+msgid "Add %s"
+msgstr "เพิ่ม%s"
+
+#: scripts/backpack_test.gd
+msgid "Empty"
+msgstr "ล้าง"
+
+#: scripts/backpack_test.gd
+msgid "Drag it into the backpack"
+msgstr "ลากเข้าเป้"
+
+#: scripts/backpack_test.gd
+#, c-format
+msgid "%d/%d cells, about"
+msgstr "%d/%d ช่อง ประมาณ"
+
+#: scripts/backpack_test.gd
+#: scripts/fish_test.gd
+#: scripts/touch_test.gd
+msgid "Results copied"
+msgstr "คัดลอกผลแล้ว"
+
+#: scripts/balls.gd
+#, c-format
+msgid "%.1f pearls"
+msgstr "%.1f เพิร์ล"
+
+#: scripts/balls.gd
+#, c-format
+msgid "%d pearl"
+msgid_plural "%d pearls"
+msgstr[0] "%d เพิร์ล"
+
+#: scripts/barter_screen.gd
+#: scripts/calendar_screen.gd
+#: scripts/embassy_screen.gd
+#: scripts/inn_screen.gd
+#: scripts/market_screen.gd
+#: scripts/roundie_screen.gd
+#: scripts/shark_screen.gd
+#: scripts/sinoi_screen.gd
+#: scripts/trip_screen.gd
+msgid "< Map"
+msgstr "< แผนที่"
+
+#: scripts/barter_screen.gd
+#: scripts/play_map.gd
+msgid "Barter with a Cruro"
+msgstr "แลกของกับครูโร"
+
+#: scripts/barter_screen.gd
+msgid "*grunt*"
+msgstr "*ครืด*"
+
+#: scripts/barter_screen.gd
+msgid "Cruros can't talk, but this one writes. Today's trades, from his journal:"
+msgstr "ครูโรพูดไม่ได้ แต่ตัวนี้เขียนหนังสือเป็น ข้อเสนอแลกของวันนี้จากสมุดของมัน:"
+
+#: scripts/barter_screen.gd
+msgid "A Hash fish counts as half: not every Cruro wants to eat one. Fish he gives go in your backpack."
+msgstr "ปลาแฮชนับเป็นครึ่งตัว: ไม่ใช่ครูโรทุกตัวอยากกิน ปลาที่มันให้จะเข้าเป้ของคุณ"
+
+#: scripts/barter_screen.gd
+#, c-format
+msgid "%d %s for %s"
+msgstr "%d %s แลก %s"
+
+#: scripts/barter_screen.gd
+msgid "Trade"
+msgstr "แลก"
+
+#: scripts/barter_screen.gd
+#, c-format
+msgid "Have %s/%d"
+msgstr "มี %s/%d"
+
+#: scripts/barter_screen.gd
+#, c-format
+msgid "a %s %s"
+msgstr "%s %s หนึ่งตัว"
+
+#: scripts/barter_screen.gd
+#, c-format
+msgid "Traded. The %s is in your backpack's hand: pack it on the map."
+msgstr "แลกแล้ว %s อยู่ในมือของเป้: ไปจัดใส่บนแผนที่"
+
+#: scripts/barter_screen.gd
+#, c-format
+msgid "Traded for the %s. %s Any market buys it."
+msgstr "แลกได้ %s แล้ว %s ตลาดไหนก็รับซื้อ"
+
+#: scripts/bedtime.gd
+#, c-format
+msgid "Home in %s"
+msgstr "บ้านที่ %s"
+
+#: scripts/bedtime.gd
+msgid "Under the stars"
+msgstr "ใต้แสงดาว"
+
+#: scripts/bedtime.gd
+msgid "*ptoo*"
+msgstr "*ถุย*"
+
+#: scripts/bedtime.gd
+#: scripts/intro.gd
+msgid "z"
+msgstr "z"
+
+#: scripts/bedtime.gd
+#: scripts/intro.gd
+msgid "Z"
+msgstr "Z"
+
+#: scripts/bedtime.gd
+msgid "Tap to wake up"
+msgstr "แตะเพื่อตื่น"
+
+#: scripts/calendar_screen.gd
+#: scripts/play_map.gd
+msgid "Calendar"
+msgstr "ปฏิทิน"
+
+#: scripts/calendar_screen.gd
+msgid "Month before"
+msgstr "เดือนก่อน"
+
+#: scripts/calendar_screen.gd
+msgid "Month after"
+msgstr "เดือนหน้า"
+
+#: scripts/calendar_screen.gd
+#, c-format
+msgid "%s, %d %s"
+msgstr "%s, %d %s"
+
+#: scripts/calendar_screen.gd
+#, c-format
+msgid "%d fish on %d days this month"
+msgstr "ปลา %d ตัวใน %d วันเดือนนี้"
+
+#: scripts/calendar_screen.gd
+msgid "No fish caught this month yet"
+msgstr "เดือนนี้ยังไม่ได้ปลาเลย"
+
+#: scripts/debug_menu.gd
+#: scripts/main.gd
+msgid "Debug"
+msgstr "ดีบัก"
+
+#: scripts/debug_menu.gd
+msgid "Test screens"
+msgstr "หน้าจอทดสอบ"
+
+#: scripts/debug_menu.gd
+msgid "Fish test"
+msgstr "ทดสอบปลา"
+
+#: scripts/debug_menu.gd
+msgid "Fight box: try the modes"
+msgstr "กล่องต่อสู้: ลองโหมดต่าง ๆ"
+
+#: scripts/debug_menu.gd
+msgid "Backpack test"
+msgstr "ทดสอบเป้"
+
+#: scripts/debug_menu.gd
+msgid "World map"
+msgstr "แผนที่โลก"
+
+#: scripts/debug_menu.gd
+#: scripts/journal_screen.gd
+#: scripts/sinoi_screen.gd
+msgid "Journal"
+msgstr "บันทึกการตกปลา"
+
+#: scripts/debug_menu.gd
+msgid "Assets: all the art"
+msgstr "แอสเซต: ภาพทั้งหมด"
+
+#: scripts/debug_menu.gd
+msgid "Intro (webcomic)"
+msgstr "อินโทร (เว็บคอมิก)"
+
+#: scripts/debug_menu.gd
+msgid "Sounds: music and effects"
+msgstr "เสียง: เพลงและเอฟเฟกต์"
+
+#: scripts/debug_menu.gd
+msgid "Save"
+msgstr "เซฟ"
+
+#: scripts/debug_menu.gd
+msgid "Reset save"
+msgstr "รีเซ็ตเซฟ"
+
+#: scripts/debug_menu.gd
+msgid "Paste save"
+msgstr "วางเซฟ"
+
+#: scripts/debug_menu.gd
+msgid "Save reset."
+msgstr "รีเซ็ตเซฟแล้ว"
+
+#: scripts/embassy_screen.gd
+#: scripts/play_map.gd
+msgid "Forway embassy"
+msgstr "สถานทูตฟอร์เวย์"
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "%s embassy. Forway lends, and pays bounties on Hash fish."
+msgstr "สถานทูต %s ฟอร์เวย์ให้กู้เงิน และจ่ายค่าหัวปลาแฮช"
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "Closed: it's Forrday, the rest day. The embassy opens again tomorrow: %s"
+msgstr "ปิด: วันนี้วันฟอร์เดย์ วันหยุดพัก สถานทูตเปิดอีกทีพรุ่งนี้: %s"
+
+#: scripts/embassy_screen.gd
+msgid "Forway loan"
+msgstr "เงินกู้ฟอร์เวย์"
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "You owe Forway %s"
+msgstr "คุณติดหนี้ฟอร์เวย์ %s"
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "It grows %d%% a day. %d%% of everything you sell or hand in goes to Forway until it's paid."
+msgstr "เพิ่มวันละ %d%% จนกว่าจะจ่ายหมด %d%% ของทุกอย่างที่ขายหรือส่งมอบจะตกเป็นของฟอร์เวย์"
+
+#: scripts/embassy_screen.gd
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Pay it all: %s"
+msgstr "จ่ายหมด: %s"
+
+#: scripts/embassy_screen.gd
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Pay what you have: %s"
+msgstr "จ่ายเท่าที่มี: %s"
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "One loan at a time, %d%% a day. Until it's paid, %d%% of everything you sell or hand in goes to Forway."
+msgstr "กู้ได้ทีละก้อน วันละ %d%% จนกว่าจะจ่ายหมด %d%% ของทุกอย่างที่ขายหรือส่งมอบจะตกเป็นของฟอร์เวย์"
+
+#: scripts/embassy_screen.gd
+msgid "The guard has heard about Itanema. Forway can lend you what you're short of paying the loan sharks."
+msgstr "ยามได้ยินเรื่องอิตาเนมาแล้ว ฟอร์เวย์ให้กู้ส่วนที่ขาดเพื่อจ่ายเจ้าหนี้นอกระบบได้"
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "Borrow the ransom: %s"
+msgstr "กู้ค่าไถ่: %s"
+
+#: scripts/embassy_screen.gd
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Borrow %s"
+msgstr "กู้ %s"
+
+#: scripts/embassy_screen.gd
+msgid "Today's Hash bounties"
+msgstr "ค่าหัวแฮชวันนี้"
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "Reward: %s"
+msgstr "รางวัล: %s"
+
+#: scripts/embassy_screen.gd
+msgid "Paid"
+msgstr "จ่ายแล้ว"
+
+#: scripts/embassy_screen.gd
+msgid "Hand in"
+msgstr "ส่งมอบ"
+
+#: scripts/embassy_screen.gd
+msgid "Bring one"
+msgstr "เอามาหนึ่งตัว"
+
+#: scripts/embassy_screen.gd
+msgid "New bounties every day, and every embassy posts its own."
+msgstr "ค่าหัวใหม่ทุกวัน และแต่ละสถานทูตมีของตัวเอง"
+
+#: scripts/fight/fight_stage.gd
+msgid "Finger right on the box"
+msgstr "นิ้วอยู่บนกล่องพอดี"
+
+#: scripts/fight/fight_stage.gd
+msgid "Finger under the box"
+msgstr "นิ้วอยู่ใต้กล่อง"
+
+#: scripts/fight/fight_stage.gd
+msgid "Touch under the box to start"
+msgstr "แตะใต้กล่องเพื่อเริ่ม"
+
+#: scripts/fight/fight_stage.gd
+msgid "Touch the box to start"
+msgstr "แตะกล่องเพื่อเริ่ม"
+
+#: scripts/fight/fight_stage.gd
+#, c-format
+msgid "Starting in %d..."
+msgstr "เริ่มใน %d..."
+
+#: scripts/fight/modes/beat_notes.gd
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Miss"
+msgstr "พลาด"
+
+#: scripts/fight/modes/beat_notes.gd
+msgid "Follow the ball"
+msgstr "ตามลูกบอล"
+
+#: scripts/fight/modes/beat_notes.gd
+msgid "Break"
+msgstr "ขาด"
+
+#: scripts/fight/modes/beat_notes.gd
+#: scripts/fish_test.gd
+#: scripts/touch_test.gd
+msgid "OK"
+msgstr "โอเค"
+
+#: scripts/fight/modes/beat_notes.gd
+msgid "Early"
+msgstr "เร็วไป"
+
+#: scripts/fight/modes/beat_notes.gd
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Perfect"
+msgstr "เพอร์เฟกต์"
+
+#: scripts/fight/modes/beat_notes.gd
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Good"
+msgstr "ดี"
+
+#: scripts/fight/modes/cast_length.gd
+#: scripts/fight/modes/slingshot_cast.gd
+msgid "Perfect!"
+msgstr "เพอร์เฟกต์!"
+
+#: scripts/fight/modes/cast_length.gd
+#: scripts/fight/modes/slingshot_cast.gd
+msgid "In!"
+msgstr "เข้า!"
+
+#: scripts/fight/modes/cast_length.gd
+msgid "Too short"
+msgstr "สั้นไป"
+
+#: scripts/fight/modes/cast_length.gd
+msgid "Too long"
+msgstr "ยาวไป"
+
+#: scripts/fight/modes/cast_length.gd
+#: scripts/fight/modes/slingshot_cast.gd
+msgid "It swam off"
+msgstr "มันว่ายหนีไปแล้ว"
+
+#: scripts/fight/modes/coral_spiral.gd
+msgid "Dive!"
+msgstr "ดำลงไป!"
+
+#: scripts/fight/modes/coral_spiral.gd
+msgid "Ouch!"
+msgstr "โอ๊ย!"
+
+#: scripts/fight/modes/coral_spiral.gd
+msgid "Turn the coral!"
+msgstr "หมุนปะการัง!"
+
+#: scripts/fight/modes/crab_thieves.gd
+msgid "A bite out of your fish!"
+msgstr "ปลาของคุณโดนงับไปคำนึง!"
+
+#: scripts/fight/modes/crab_thieves.gd
+msgid "Bonk!"
+msgstr "ป๊อก!"
+
+#: scripts/fight/modes/current_crossing.gd
+msgid "Across!"
+msgstr "ข้ามแล้ว!"
+
+#: scripts/fight/modes/current_crossing.gd
+#: scripts/fight/modes/deep_drop.gd
+msgid "Bump!"
+msgstr "ชน!"
+
+#: scripts/fight/modes/current_crossing.gd
+msgid "The current pulls: keep going!"
+msgstr "กระแสน้ำดึง: ไปต่อ!"
+
+#: scripts/fight/modes/deep_drop.gd
+#, c-format
+msgid "%d m"
+msgstr "%d ม."
+
+#: scripts/fight/modes/depth_lane.gd
+msgid "Follow the lane"
+msgstr "ตามเลน"
+
+#: scripts/fight/modes/harpoon_swing.gd
+msgid "Bullseye!"
+msgstr "เข้าเป้า!"
+
+#: scripts/fight/modes/harpoon_swing.gd
+msgid "Hit!"
+msgstr "โดน!"
+
+#: scripts/fight/modes/harpoon_swing.gd
+#: scripts/fight/modes/shadow_taps.gd
+#: scripts/fight/modes/slingshot_cast.gd
+msgid "Missed"
+msgstr "พลาด"
+
+#: scripts/fight/modes/harpoon_swing.gd
+msgid "It dove!"
+msgstr "มันดำลงไปแล้ว!"
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Nothing's interested"
+msgstr "ไม่มีตัวไหนสนใจ"
+
+#: scripts/fight/modes/ice_jig.gd
+#: scripts/fight/modes/reef_slide.gd
+msgid "Hooked!"
+msgstr "ติดเบ็ด!"
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Snap!"
+msgstr "ผึง!"
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Up through the ice!"
+msgstr "ขึ้นทะลุน้ำแข็ง!"
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Spooked it"
+msgstr "ทำมันตกใจ"
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Flick!"
+msgstr "สะบัด!"
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Slow"
+msgstr "ช้า"
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Faster"
+msgstr "เร็วขึ้น"
+
+#: scripts/fight/modes/knot_tying.gd
+msgid "A neat knot!"
+msgstr "ปมสวย!"
+
+#: scripts/fight/modes/knot_tying.gd
+msgid "Too slow"
+msgstr "ช้าไป"
+
+#: scripts/fight/modes/knot_tying.gd
+msgid "Slipped"
+msgstr "หลุด"
+
+#: scripts/fight/modes/knot_tying.gd
+msgid "Trace the knot"
+msgstr "ลากตามปม"
+
+#: scripts/fight/modes/leap_hold.gd
+msgid "Back into the wave!"
+msgstr "กลับเข้าคลื่น!"
+
+#: scripts/fight/modes/line_guard.gd
+#: scripts/fight/modes/river_run.gd
+msgid "Snag!"
+msgstr "ติด!"
+
+#: scripts/fight/modes/net_sweep.gd
+msgid "Ouch! Spiny!"
+msgstr "โอ๊ย! หนาม!"
+
+#: scripts/fight/modes/net_sweep.gd
+msgid "Combo!"
+msgstr "คอมโบ!"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "CRANK IT!"
+msgstr "หมุนเลย!"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "RUN!"
+msgstr "วิ่ง!"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "SNAP!"
+msgstr "ผึง!"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Cranking!"
+msgstr "กำลังหมุน!"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Onto the disc!"
+msgstr "ขึ้นจาน!"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Faster!"
+msgstr "เร็วอีก!"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Ease off!"
+msgstr "ผ่อนหน่อย!"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Let it run..."
+msgstr "ปล่อยให้มันวิ่ง..."
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Reeling"
+msgstr "กำลังม้วนสาย"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Spin clockwise"
+msgstr "หมุนตามเข็มนาฬิกา"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Other way!"
+msgstr "อีกทาง!"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Too fast!"
+msgstr "เร็วไป!"
+
+#: scripts/fight/modes/river_run.gd
+msgid "Nice!"
+msgstr "เยี่ยม!"
+
+#: scripts/fight/modes/scale_colours.gd
+msgid "Wrong colour!"
+msgstr "สีผิด!"
+
+#: scripts/fight/modes/scale_colours.gd
+msgid "Dropped!"
+msgstr "หล่น!"
+
+#: scripts/fight/modes/shadow_taps.gd
+#: scripts/ui/festival_notice.gd
+msgid "Got it"
+msgstr "ได้แล้ว"
+
+#: scripts/fight/modes/shadow_taps.gd
+msgid "Just a ripple"
+msgstr "แค่ระลอกน้ำ"
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Shake!"
+msgstr "เขย่า!"
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Rub back and forth!"
+msgstr "ถูไปมา!"
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Great shaking!"
+msgstr "เขย่าดีมาก!"
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Harder fills faster!"
+msgstr "ยิ่งแรงยิ่งเต็มเร็ว!"
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Harder!"
+msgstr "แรงอีก!"
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Shake the phone"
+msgstr "เขย่าโทรศัพท์"
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Rub back and forth"
+msgstr "ถูไปมา"
+
+#: scripts/fight/modes/slide_guide.gd
+msgid "Back on the ring!"
+msgstr "กลับไปที่วง!"
+
+#: scripts/fight/modes/spinning_snag.gd
+msgid "Clash!"
+msgstr "ชนกัน!"
+
+#: scripts/fight/modes/spinning_snag.gd
+msgid "Tied!"
+msgstr "ผูกแล้ว!"
+
+#: scripts/fight/modes/spinning_snag.gd
+msgid "It's loosening"
+msgstr "มันเริ่มหลวม"
+
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Half"
+msgstr "ครึ่ง"
+
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Drumroll! Tap fast!"
+msgstr "รัวกลอง! แตะรัว ๆ!"
+
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Centre and edge at once!"
+msgstr "ตรงกลางกับขอบพร้อมกัน!"
+
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Wrong"
+msgstr "ผิด"
+
+#: scripts/fight/modes/tire_it_out.gd
+msgid "It ran for open water!"
+msgstr "มันหนีไปน้ำโล่ง!"
+
+#: scripts/fight/modes/tire_it_out.gd
+msgid "Turned back!"
+msgstr "หันกลับแล้ว!"
+
+#: scripts/fight/modes/tire_it_out.gd
+msgid "Too tired"
+msgstr "เหนื่อยเกินไป"
+
+#: scripts/fight/modes/twin_drift.gd
+msgid "Both squares!"
+msgstr "ทั้งสองช่อง!"
+
+#: scripts/fight/modes/twin_drift.gd
+msgid "Index + middle finger"
+msgstr "นิ้วชี้ + นิ้วกลาง"
+
+#: scripts/fight/modes/twin_drift.gd
+msgid "Find the squares"
+msgstr "หาช่อง"
+
+#: scripts/fight/modes/wake_trail.gd
+msgid "Follow the wake"
+msgstr "ตามรอยน้ำ"
+
+#: scripts/fight/modes/wake_trail.gd
+msgid "Back in the wake!"
+msgstr "กลับเข้ารอยน้ำ!"
+
+#: scripts/fight/modes/wake_trail.gd
+msgid "Wrong way!"
+msgstr "ผิดทาง!"
+
+#: scripts/fight/modes/wake_trail.gd
+msgid "Keep up!"
+msgstr "ตามให้ทัน!"
+
+#: scripts/fight/modes/wave_ride.gd
+msgid "Smooth!"
+msgstr "ลื่นไหล!"
+
+#: scripts/fight/modes/wave_ride.gd
+msgid "Splash!"
+msgstr "ตูม!"
+
+#: scripts/fight/modes/wave_ride.gd
+msgid "Too slow! Dive down the waves."
+msgstr "ช้าไป! ดำตามคลื่นลงไป"
+
+#: scripts/fight/modes/weed_cut.gd
+msgid "In the net!"
+msgstr "ลงสวิง!"
+
+#: scripts/fight/modes/weed_cut.gd
+msgid "Missed the net"
+msgstr "สวิงพลาด"
+
+#: scripts/fight/modes/weed_cut.gd
+msgid "The weed dragged it off"
+msgstr "สาหร่ายลากมันไป"
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "%d section"
+msgid_plural "%d sections"
+msgstr[0] "%d ช่วง"
+
+#: scripts/fish_test.gd
+#: scripts/trip_screen.gd
+#, c-format
+msgid "Section %d/%d: %s"
+msgstr "ช่วง %d/%d: %s"
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "\nStrong finish! Head start +%d%%"
+msgstr "\nจบสวย! ออกตัวก่อน +%d%%"
+
+#: scripts/fish_test.gd
+#: scripts/trip_screen.gd
+#, c-format
+msgid "Caught %s!"
+msgstr "ได้ %s!"
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "+%s"
+msgstr "+%s"
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "Streak %d (best %d)"
+msgstr "ต่อเนื่อง %d (ดีที่สุด %d)"
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "\nStreak of %d lost"
+msgstr "\nเสียสถิติต่อเนื่อง %d"
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "%s got away%s"
+msgstr "%s หนีไปได้%s"
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "Won %d Lost %d Streak %d Lv %.1f"
+msgstr "ชนะ %d แพ้ %d ต่อเนื่อง %d เลเวล %.1f"
+
+#: scripts/game_over.gd
+msgid "Game over"
+msgstr "จบเกม"
+
+#: scripts/game_over.gd
+msgid "The days ran out. Sinoi couldn't pay the loan sharks, and he never saw Itanema again."
+msgstr "วันหมดแล้ว ซีนอยจ่ายเจ้าหนี้นอกระบบไม่ไหว และไม่ได้เจออิตาเนมาอีกเลย"
+
+#: scripts/game_over.gd
+#, c-format
+msgid "He fished for %d day."
+msgid_plural "He fished for %d days."
+msgstr[0] "เขาตกปลาไป %d วัน"
+
+#: scripts/game_over.gd
+msgid "Start again from zero"
+msgstr "เริ่มใหม่จากศูนย์"
+
+#: scripts/inn_screen.gd
+#: scripts/market_screen.gd
+#: scripts/play_map.gd
+#: scripts/trip_screen.gd
+msgid "Sleep"
+msgstr "นอน"
+
+#: scripts/inn_screen.gd
+#, c-format
+msgid "A bed for the night in %s. Energy now: %d of %d."
+msgstr "เตียงหนึ่งคืนที่ %s พลังตอนนี้: %d จาก %d"
+
+#: scripts/inn_screen.gd
+#, c-format
+msgid "%s lasts until he sleeps again."
+msgstr "%s อยู่จนกว่าเขาจะนอนอีกครั้ง"
+
+#: scripts/inn_screen.gd
+#: scripts/play_map.gd
+msgid "Sleep at home (free)"
+msgstr "นอนที่บ้าน (ฟรี)"
+
+#: scripts/inn_screen.gd
+#, c-format
+msgid "Back home in %s, Sinoi sleeps for free and wakes with full energy."
+msgstr "กลับบ้านที่ %s ซีนอยนอนฟรีและตื่นมาพลังเต็ม"
+
+#: scripts/inn_screen.gd
+#, c-format
+msgid "Wake with %d energy."
+msgstr "ตื่นมาพร้อมพลัง %d"
+
+#: scripts/inn_screen.gd
+#, c-format
+msgid "Stay: %s"
+msgstr "ที่พัก: %s"
+
+#: scripts/inn_screen.gd
+msgid "Sleep outside"
+msgstr "นอนข้างนอก"
+
+#: scripts/inn_screen.gd
+#, c-format
+msgid "Free, cold and hungry. Wake with %d energy."
+msgstr "ฟรี แต่หนาวและหิว ตื่นมาพร้อมพลัง %d"
+
+#: scripts/intro.gd
+#: scripts/itanema.gd
+msgid "Skip"
+msgstr "ข้าม"
+
+#: scripts/intro.gd
+msgid "*yawn*"
+msgstr "*หาว*"
+
+#: scripts/intro.gd
+msgid "*chew*"
+msgstr "*เคี้ยว*"
+
+#: scripts/intro.gd
+msgid "Time to fish."
+msgstr "ได้เวลาตกปลาแล้ว"
+
+#: scripts/itanema.gd
+msgid "Go on"
+msgstr "ต่อไป"
+
+#: scripts/itanema.gd
+msgid "Sinoi. You were late, so we came by your house. Your girl is with us now."
+msgstr "ซีนอย แกมาสาย พวกเราเลยแวะไปบ้านแก ลูกสาวแกอยู่กับพวกเราแล้วตอนนี้"
+
+#: scripts/itanema.gd
+msgid "The loan sharks have Itanema."
+msgstr "เจ้าหนี้นอกระบบจับอิตาเนมาไป"
+
+#: scripts/itanema.gd
+#, c-format
+msgid "Pay them everything you owe within %d day, by %s, or you'll never see her again."
+msgid_plural "Pay them everything you owe within %d days, by %s, or you'll never see her again."
+msgstr[0] "จ่ายหนี้ทั้งหมดภายใน %d วัน ก่อน %s ไม่อย่างนั้นแกจะไม่ได้เจอเธออีก"
+
+#: scripts/itanema.gd
+msgid "Short of pearls? A Forway embassy can lend you the rest."
+msgstr "เพิร์ลไม่พอ? สถานทูตฟอร์เวย์ให้กู้ส่วนที่เหลือได้"
+
+#: scripts/itanema.gd
+msgid "Winga mail for Sinoi"
+msgstr "จดหมายวิงกาถึงซีนอย"
+
+#: scripts/itanema.gd
+msgid "*crack*"
+msgstr "*แกร๊ก*"
+
+#: scripts/itanema.gd
+msgid "Papa?"
+msgstr "พ่อ?"
+
+#: scripts/itanema.gd
+msgid "PAPA!"
+msgstr "พ่อ!"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "%d of %d fish found - %d caught in all"
+msgstr "พบปลา %d จาก %d ชนิด - จับได้ทั้งหมด %d ตัว"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Fish sense: %s"
+msgstr "สัมผัสปลา: %s"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Seen around %s. Not caught yet."
+msgstr "เห็นแถว %s ยังจับไม่ได้"
+
+#: scripts/journal_screen.gd
+msgid "Not caught yet."
+msgstr "ยังจับไม่ได้"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Caught: %d   Best: %s"
+msgstr "จับได้: %d   ดีที่สุด: %s"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Biggest: %.1f cm (%s)"
+msgstr "ใหญ่สุด: %.1f ซม. (%s)"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Average payoff: %s"
+msgstr "รายได้เฉลี่ย: %s"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "First caught: %s"
+msgstr "จับได้ครั้งแรก: %s"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Region: %s"
+msgstr "ภูมิภาค: %s"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Read more on %s"
+msgstr "อ่านต่อที่ %s"
+
+#: scripts/main.gd
+msgid "A Husband Out of This World"
+msgstr "A Husband Out of This World"
+
+#: scripts/main.gd
+msgid "Sinoi the Fisherman"
+msgstr "Sinoi the Fisherman"
+
+#: scripts/main.gd
+#, c-format
+msgid "Pre-production build %s"
+msgstr "บิลด์ช่วงพรีโปรดักชัน %s"
+
+#: scripts/main.gd
+msgid "New version ready: tap to update"
+msgstr "มีเวอร์ชันใหม่: แตะเพื่ออัปเดต"
+
+#: scripts/main.gd
+msgid "Play"
+msgstr "เล่น"
+
+#: scripts/main.gd
+#: scripts/support_screen.gd
+msgid "Support us"
+msgstr "สนับสนุนเรา"
+
+#: scripts/main.gd
+msgid "Share"
+msgstr "แชร์"
+
+#: scripts/main.gd
+msgid "GitHub"
+msgstr "GitHub"
+
+#: scripts/main.gd
+msgid "Website"
+msgstr "เว็บไซต์"
+
+#: scripts/main.gd
+#, c-format
+msgid "%s   Catches: %d"
+msgstr "%s   จับได้: %d"
+
+#: scripts/main.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "At %s"
+msgstr "ที่ %s"
+
+#: scripts/main.gd
+#, c-format
+msgid "Sinoi the Fisherman: %s"
+msgstr "Sinoi the Fisherman: %s"
+
+#: scripts/map/inn.gd
+#, c-format
+msgid "+%d XP a fish"
+msgstr "+%d XP ต่อปลาหนึ่งตัว"
+
+#: scripts/map/inn.gd
+#, c-format
+msgid "+%d fish sense"
+msgstr "+%d สัมผัสปลา"
+
+#: scripts/map/inn.gd
+#, c-format
+msgid "+%d%% market prices"
+msgstr "+%d%% ราคาตลาด"
+
+#: scripts/map/seasons.gd
+#: scripts/map/weather.gd
+#, c-format
+msgid "More %s."
+msgstr "%s มากขึ้น"
+
+#: scripts/map/seasons.gd
+#: scripts/map/weather.gd
+#, c-format
+msgid "Fewer %s."
+msgstr "%s น้อยลง"
+
+#: scripts/map/seasons.gd
+#: scripts/map/weather.gd
+#, c-format
+msgid "No %s."
+msgstr "ไม่มี %s"
+
+#: scripts/map/travel.gd
+msgid "Too cold for Sinoi. He'll never go there."
+msgstr "หนาวเกินไปสำหรับซีนอย เขาไม่มีวันไปที่นั่น"
+
+#: scripts/map/travel.gd
+msgid "Too hot for Sinoi. He'll never go there."
+msgstr "ร้อนเกินไปสำหรับซีนอย เขาไม่มีวันไปที่นั่น"
+
+#: scripts/map/travel.gd
+msgid "Too dangerous for Sinoi. He'll never go there."
+msgstr "อันตรายเกินไปสำหรับซีนอย เขาไม่มีวันไปที่นั่น"
+
+#: scripts/map/travel.gd
+msgid "Shore"
+msgstr "ชายฝั่ง"
+
+#. data/places.json: SweetLake.water
+#: scripts/map/travel.gd
+msgid "Lake"
+msgstr "ทะเลสาบ"
+
+#: scripts/map/travel.gd
+msgid "River"
+msgstr "แม่น้ำ"
+
+#: scripts/map/travel.gd
+msgid "Ocean"
+msgstr "มหาสมุทร"
+
+#: scripts/map/vraki_date.gd
+#, c-format
+msgid "%dth"
+msgstr "%d"
+
+#: scripts/map/vraki_date.gd
+#, c-format
+msgid "%dst"
+msgstr "%d"
+
+#: scripts/map/vraki_date.gd
+#, c-format
+msgid "%dnd"
+msgstr "%d"
+
+#: scripts/map/vraki_date.gd
+#, c-format
+msgid "%drd"
+msgstr "%d"
+
+#: scripts/map/vraki_date.gd
+#, c-format
+msgid "%s %s, %d %s"
+msgstr "%s %s, %d %s"
+
+#: scripts/map/weather.gd
+msgid "Harder fights."
+msgstr "การต่อสู้ยากขึ้น"
+
+#: scripts/map/weather.gd
+msgid "Easier fights."
+msgstr "การต่อสู้ง่ายขึ้น"
+
+#: scripts/map/weather.gd
+msgid "Hash fish"
+msgstr "ปลาแฮช"
+
+#: scripts/map/weather.gd
+msgid "Fish bite as usual."
+msgstr "ปลากินเหยื่อตามปกติ"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "%s market"
+msgstr "ตลาด %s"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "%s. Prices change every day, and every market pays its own. Tap a fish to keep it."
+msgstr "%s ราคาเปลี่ยนทุกวัน และแต่ละตลาดให้ราคาไม่เท่ากัน แตะปลาเพื่อเก็บไว้"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sell: %s"
+msgstr "ขาย: %s"
+
+#: scripts/market_screen.gd
+msgid "trophy"
+msgstr "ถ้วยรางวัล"
+
+#: scripts/market_screen.gd
+msgid "not wanted"
+msgstr "ไม่รับซื้อ"
+
+#: scripts/market_screen.gd
+msgid "Nothing to sell: the backpack is empty."
+msgstr "ไม่มีอะไรจะขาย: เป้ว่างเปล่า"
+
+#: scripts/market_screen.gd
+#: scripts/sinoi_screen.gd
+msgid "Trinkets"
+msgstr "ของกระจุกกระจิก"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sell 1 %s (%d left): %s"
+msgstr "ขาย %s 1 ชิ้น (เหลือ %d): %s"
+
+#: scripts/market_screen.gd
+msgid "Backpacks"
+msgstr "เป้"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Yours: %s, %d x %d. %s"
+msgstr "ของคุณ: %s, %d × %d %s"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "%s, %d x %d. %s"
+msgstr "%s, %d × %d %s"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Buy: %s"
+msgstr "ซื้อ: %s"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sinoi now carries the %s."
+msgstr "ตอนนี้ซีนอยสะพาย %s"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sold for %s."
+msgstr "ขายได้ %s"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sell %d fish: %s"
+msgid_plural "Sell %d fish: %s"
+msgstr[0] "ขายปลา %d ตัว: %s"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sold for %s; Forway took %s."
+msgstr "ขายได้ %s ฟอร์เวย์เอาไป %s"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Level %d: a skill point to spend"
+msgstr "เลเวล %d: มีแต้มทักษะให้ใช้"
+
+#: scripts/play_map.gd
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "Level %d"
+msgstr "เลเวล %d"
+
+#: scripts/play_map.gd
+msgid "Today's weather here"
+msgstr "อากาศวันนี้ที่นี่"
+
+#: scripts/play_map.gd
+msgid "Close"
+msgstr "ปิด"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%s today. %s"
+msgstr "วันนี้%s %s"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%s: %s"
+msgstr "%s: %s"
+
+#: scripts/play_map.gd
+msgid "Sensed ahead:"
+msgstr "สัมผัสล่วงหน้า:"
+
+#: scripts/play_map.gd
+msgid "Its market buys Hash fish, and pays extra."
+msgstr "ตลาดที่นี่รับซื้อปลาแฮช และให้ราคาพิเศษ"
+
+#: scripts/play_map.gd
+msgid "The White Roundie festival is on!"
+msgstr "เทศกาลไวต์ราวนดีเริ่มแล้ว!"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "The White Roundie festival starts in %d day."
+msgid_plural "The White Roundie festival starts in %d days."
+msgstr[0] "เทศกาลไวต์ราวนดีจะเริ่มในอีก %d วัน"
+
+#: scripts/play_map.gd
+msgid "A White Roundie is on the shore!"
+msgstr "มีไวต์ราวนดีอยู่บนชายฝั่ง!"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%s: %s, until he sleeps again."
+msgstr "%s: %s จนกว่าเขาจะนอนอีกครั้ง"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%s, until he sleeps again."
+msgstr "%s จนกว่าเขาจะนอนอีกครั้ง"
+
+#: scripts/play_map.gd
+msgid "Nothing to fish here yet."
+msgstr "ที่นี่ยังไม่มีอะไรให้ตก"
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "Water: %s"
+msgstr "น้ำ: %s"
+
+#: scripts/play_map.gd
+msgid "Go fishing nearby"
+msgstr "ไปตกปลาแถวนี้"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Go fishing: %s"
+msgstr "ไปตกปลา: %s"
+
+#: scripts/play_map.gd
+msgid "Fish sense:"
+msgstr "สัมผัสปลา:"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Owe Forway %s"
+msgstr "ติดหนี้ฟอร์เวย์ %s"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Owe this region's shark %s"
+msgstr "ติดหนี้เจ้าหนี้นอกระบบแถวนี้ %s"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Due in %d day."
+msgid_plural "Due in %d days."
+msgstr[0] "ครบกำหนดในอีก %d วัน"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%d day late."
+msgid_plural "%d days late."
+msgstr[0] "เลยกำหนด %d วัน"
+
+#: scripts/play_map.gd
+msgid "Market"
+msgstr "ตลาด"
+
+#: scripts/play_map.gd
+msgid "Market: buys Hash fish, and pays extra"
+msgstr "ตลาด: รับซื้อปลาแฮช และให้ราคาพิเศษ"
+
+#: scripts/play_map.gd
+msgid "Inn"
+msgstr "โรงเตี๊ยม"
+
+#: scripts/play_map.gd
+msgid "Forway embassy: closed on Forrday"
+msgstr "สถานทูตฟอร์เวย์: ปิดวันฟอร์เดย์"
+
+#: scripts/play_map.gd
+#: scripts/shark_screen.gd
+msgid "Loan shark"
+msgstr "เจ้าหนี้นอกระบบ"
+
+#: scripts/play_map.gd
+msgid "No way there from here."
+msgstr "จากที่นี่ไปไม่ได้"
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "%d circle"
+msgid_plural "%d circles"
+msgstr[0] "%d วง"
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "Fishing: %s"
+msgstr "ตกปลา: %s"
+
+#: scripts/play_map.gd
+msgid "Nothing to fish there yet."
+msgstr "ที่นั่นยังไม่มีอะไรให้ตก"
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "Travel: %s"
+msgstr "เดินทาง: %s"
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "Need %s (you have %s)"
+msgstr "ต้องใช้ %s (คุณมี %s)"
+
+#: scripts/play_map.gd
+msgid "Sinoi is out of energy. Sleep first."
+msgstr "ซีนอยหมดแรงแล้ว นอนก่อน"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "A trip costs %s; you have %s."
+msgstr "ออกไปตกปลาครั้งหนึ่ง %s คุณมี %s"
+
+#: scripts/play_map.gd
+msgid "Short on pearls? The Forway embassy lends."
+msgstr "เพิร์ลไม่พอ? สถานทูตฟอร์เวย์ให้กู้"
+
+#: scripts/play_map.gd
+#: scripts/sinoi_screen.gd
+msgid "Energy"
+msgstr "พลัง"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Backpack: %d fish"
+msgid_plural "Backpack: %d fish"
+msgstr[0] "เป้: ปลา %d ตัว"
+
+#: scripts/roundie_screen.gd
+msgid "White Roundie"
+msgstr "ไวต์ราวนดี"
+
+#: scripts/roundie_screen.gd
+msgid "Rub its belly"
+msgstr "ลูบท้องมัน"
+
+#: scripts/roundie_screen.gd
+msgid "Rrrrmmmm..."
+msgstr "ครืดดดด..."
+
+#: scripts/roundie_screen.gd
+msgid "The shore is empty. White Roundies come up from Whiteland in winter."
+msgstr "ชายฝั่งว่างเปล่า ไวต์ราวนดีจะขึ้นมาจากไวต์แลนด์ในหน้าหนาว"
+
+#: scripts/roundie_screen.gd
+msgid "A White Roundie hauled itself onto the shore, all the way from Whiteland. It can't speak Vraki, but it eyes your backpack and points its snout at the sea."
+msgstr "ไวต์ราวนดีตัวหนึ่งลากตัวขึ้นมาบนฝั่ง จากไวต์แลนด์อันไกลโพ้น มันพูดภาษาวรากีไม่ได้ แต่จ้องเป้ของคุณและชี้จมูกไปทางทะเล"
+
+#: scripts/roundie_screen.gd
+msgid "It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."
+msgstr "มันอิ่มแล้ว มันพลิกหงายให้ลูบท้อง พรุ่งนี้อาจจะกินอีก"
+
+#: scripts/roundie_screen.gd
+#, c-format
+msgid "It will eat %d more fish today. The better the fish, the likelier it pays you back."
+msgid_plural "It will eat %d more fish today. The better the fish, the likelier it pays you back."
+msgstr[0] "วันนี้มันจะกินปลาอีก %d ตัว ยิ่งปลาดี ยิ่งมีโอกาสที่มันจะตอบแทน"
+
+#: scripts/roundie_screen.gd
+#, c-format
+msgid "Give: %s"
+msgstr "ให้: %s"
+
+#: scripts/roundie_screen.gd
+msgid "Your backpack is empty. Go fishing and come back with something for it."
+msgstr "เป้ของคุณว่าง ไปตกปลาแล้วเอาอะไรกลับมาให้มัน"
+
+#: scripts/roundie_screen.gd
+msgid "Tap it to rub its belly."
+msgstr "แตะเพื่อลูบท้องมัน"
+
+#: scripts/roundie_screen.gd
+#, c-format
+msgid "It gulps the fish down, then nudges something across the sand to you: %s!"
+msgstr "มันกลืนปลาลงไป แล้วดันอะไรบางอย่างข้ามผืนทรายมาให้คุณ: %s!"
+
+#: scripts/roundie_screen.gd
+msgid "It gulps the fish down and rumbles happily."
+msgstr "มันกลืนปลาลงไปแล้วครางอย่างมีความสุข"
+
+#: scripts/shark_screen.gd
+msgid "Paid in full. \"A pleasure doing business.\" By nightfall Itanema is home, safe."
+msgstr "จ่ายครบแล้ว \"ยินดีที่ได้ทำธุรกิจด้วย\" ก่อนค่ำ อิตาเนมากลับถึงบ้านอย่างปลอดภัย"
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "\"Your girl's fine. For now. Pay us everything by %s, or you won't see her again.\""
+msgstr "\"ลูกสาวแกไม่เป็นไร ตอนนี้นะ จ่ายมาให้ครบก่อน %s ไม่งั้นแกจะไม่ได้เห็นเธออีก\""
+
+#: scripts/shark_screen.gd
+#: scripts/ui/danger_bar.gd
+msgid "Today is the last day."
+msgstr "วันนี้วันสุดท้าย"
+
+#: scripts/shark_screen.gd
+#: scripts/ui/danger_bar.gd
+#, c-format
+msgid "%d day left."
+msgid_plural "%d days left."
+msgstr[0] "เหลืออีก %d วัน"
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "You owe him %s"
+msgstr "คุณติดหนี้เขา %s"
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Grows %d%% a day. All of it is due in %d day."
+msgid_plural "Grows %d%% a day. All of it is due in %d days."
+msgstr[0] "เพิ่มวันละ %d%% ทั้งหมดครบกำหนดในอีก %d วัน"
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Grows %d%% a day. It's %d day late."
+msgid_plural "Grows %d%% a day. It's %d days late."
+msgstr[0] "เพิ่มวันละ %d%% เลยกำหนดมา %d วัน"
+
+#: scripts/shark_screen.gd
+msgid "\"Need pearls? No questions, no shares. Just one signature, in blood.\""
+msgstr "\"ต้องการเพิร์ล? ไม่ถามอะไร ไม่หักส่วนแบ่ง แค่เซ็นชื่อครั้งเดียว ด้วยเลือด\""
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "One loan in this region, %d%% a day, signed in blood. Nothing is taken from your sales: pay it all back here within %d days."
+msgstr "กู้ได้หนึ่งก้อนในภูมิภาคนี้ วันละ %d%% เซ็นด้วยเลือด ไม่หักจากยอดขาย: จ่ายคืนทั้งหมดที่นี่ภายใน %d วัน"
+
+#: scripts/shark_screen.gd
+msgid "Nari Gel"
+msgstr "เจลนาริ"
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Fakes Sinoi's looks for %d night: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
+msgid_plural "Fakes Sinoi's looks for %d nights: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
+msgstr[0] "ปลอมโฉมซีนอย %d คืน: วันที่เลยกำหนดจะหยุดนับ เจลแต่ละครั้งทำให้เจ้าหนี้โกรธมากขึ้น และเมื่ออันตรายสูง พวกมันก็หาเขาเจออยู่ดี"
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Buy Nari Gel: %s"
+msgstr "ซื้อเจลนาริ: %s"
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Other regions' sharks are owed %s."
+msgstr "เจ้าหนี้ภูมิภาคอื่นยังทวง %s"
+
+#: scripts/sinoi_screen.gd
+msgid "Sinoi"
+msgstr "ซีนอย"
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "%d / %d XP to level %d. A fish is %d XP, a Hash fish %d."
+msgstr "%d / %d XP สู่เลเวล %d ปลาหนึ่งตัวได้ %d XP ปลาแฮช %d"
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "%d skill point to spend"
+msgid_plural "%d skill points to spend"
+msgstr[0] "มีแต้มทักษะ %d แต้มให้ใช้"
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "%d energy bars after a night's sleep (+%d a point)."
+msgstr "พลัง %d ขีดหลังนอนหนึ่งคืน (+%d ต่อแต้ม)"
+
+#: scripts/sinoi_screen.gd
+msgid "Bartering"
+msgstr "การต่อรอง"
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "Markets pay %d%% more; loan rates %d%% lower (a point: +%d%%, -%d%%)."
+msgstr "ตลาดจ่ายเพิ่ม %d%% ดอกเบี้ยเงินกู้ลด %d%% (ต่อแต้ม: +%d%%, -%d%%)"
+
+#: scripts/sinoi_screen.gd
+msgid "A sense for where and when one more fish bites, and the weather one more day ahead, a point."
+msgstr "ทุกแต้ม: รู้สึกได้ว่าปลาอีกหนึ่งชนิดกินเหยื่อที่ไหนเมื่อไร และรู้อากาศล่วงหน้าอีกหนึ่งวัน"
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "Known: %s."
+msgstr "รู้แล้ว: %s"
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "Weather: %d day ahead."
+msgid_plural "Weather: %d days ahead."
+msgstr[0] "อากาศ: ล่วงหน้า %d วัน"
+
+#: scripts/sinoi_screen.gd
+msgid "Fish sense"
+msgstr "สัมผัสปลา"
+
+#: scripts/sinoi_screen.gd
+msgid "Gifts from the White Roundies and trades with the Cruros. Any market buys them."
+msgstr "ของขวัญจากไวต์ราวนดีและของที่แลกกับครูโร ตลาดไหนก็รับซื้อ"
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "%s ×%d: %s"
+msgstr "%s ×%d: %s"
+
+#: scripts/skills.gd
+msgid "day and night"
+msgstr "ทั้งกลางวันและกลางคืน"
+
+#: scripts/skills.gd
+msgid "by day"
+msgstr "ตอนกลางวัน"
+
+#: scripts/skills.gd
+msgid "at night"
+msgstr "ตอนกลางคืน"
+
+#: scripts/skills.gd
+#, c-format
+msgid "only at %s"
+msgstr "เฉพาะที่ %s"
+
+#: scripts/sounds_screen.gd
+msgid "Sounds"
+msgstr "เสียง"
+
+#: scripts/sounds_screen.gd
+msgid "Music (loops)"
+msgstr "เพลง (วนซ้ำ)"
+
+#: scripts/sounds_screen.gd
+#: scripts/ui/settings_panel.gd
+msgid "Sound effects"
+msgstr "เสียงเอฟเฟกต์"
+
+#: scripts/sounds_screen.gd
+msgid "Fight box (made in code)"
+msgstr "กล่องต่อสู้ (สร้างด้วยโค้ด)"
+
+#: scripts/sounds_screen.gd
+#, c-format
+msgid "Tap to listen. AI %d · WIP %d · Done %d"
+msgstr "แตะเพื่อฟัง AI %d · กำลังทำ %d · เสร็จ %d"
+
+#: scripts/sounds_screen.gd
+msgid "Stopped."
+msgstr "หยุดแล้ว"
+
+#: scripts/sounds_screen.gd
+#, c-format
+msgid "Playing %s (loops)"
+msgstr "กำลังเล่น %s (วนซ้ำ)"
+
+#: scripts/sounds_screen.gd
+#, c-format
+msgid "Played %s"
+msgstr "เล่น %s แล้ว"
+
+#: scripts/support_screen.gd
+msgid "The cast of A Husband Out of This World, bowing under the title"
+msgstr "ตัวละครจาก A Husband Out of This World โค้งคำนับใต้ชื่อเรื่อง"
+
+#: scripts/support_screen.gd
+msgid "Read it free"
+msgstr "อ่านฟรี"
+
+#: scripts/support_screen.gd
+msgid "eBooks on Amazon"
+msgstr "อีบุ๊กบน Amazon"
+
+#: scripts/support_screen.gd
+msgid "Deovandski on a throne, in a yellow dragon robe, between two attendants in blue"
+msgstr "Deovandski บนบัลลังก์ สวมเสื้อคลุมลายมังกรสีเหลือง ระหว่างผู้ติดตามสองคนในชุดสีน้ำเงิน"
+
+#: scripts/support_screen.gd
+msgid "deovandski.com"
+msgstr "deovandski.com"
+
+#: scripts/support_screen.gd
+msgid "Wizard Deo Solutions"
+msgstr "Wizard Deo Solutions"
+
+#: scripts/touch_test.gd
+msgid "Demo"
+msgstr "เดโม"
+
+#: scripts/touch_test.gd
+#, c-format
+msgid "%d finger"
+msgid_plural "%d fingers"
+msgstr[0] "%d นิ้ว"
+
+#: scripts/touch_test.gd
+#, c-format
+msgid "Difficulty %d/10 - %s"
+msgstr "ความยาก %d/10 - %s"
+
+#: scripts/touch_test.gd
+msgid "No demo for this mode yet"
+msgstr "โหมดนี้ยังไม่มีเดโม"
+
+#: scripts/touch_test.gd
+#, c-format
+msgid "Caught in %.1f s"
+msgstr "จับได้ใน %.1f วิ"
+
+#: scripts/touch_test.gd
+#, c-format
+msgid "Accuracy %d%%"
+msgstr "ความแม่นยำ %d%%"
+
+#: scripts/touch_test.gd
+msgid "Caught!"
+msgstr "จับได้!"
+
+#: scripts/touch_test.gd
+#: scripts/trip_screen.gd
+msgid "It got away"
+msgstr "มันหนีไปแล้ว"
+
+#: scripts/touch_test.gd
+#, c-format
+msgid "Caught %d  Lost %d"
+msgstr "จับได้ %d  หลุด %d"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "Bag %d/%d"
+msgstr "ถุง %d/%d"
+
+#: scripts/trip_screen.gd
+msgid "Something's biting!"
+msgstr "มีอะไรมากินเหยื่อ!"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "%d energy bar left"
+msgid_plural "%d energy bars left"
+msgstr[0] "เหลือพลัง %d ขีด"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "+%d XP. Level up! Level %d"
+msgstr "+%d XP เลเวลอัป! เลเวล %d"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "+%d XP"
+msgstr "+%d XP"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "Worth about %s"
+msgstr "มีค่าประมาณ %s"
+
+#: scripts/trip_screen.gd
+msgid "Keep"
+msgstr "เก็บไว้"
+
+#: scripts/trip_screen.gd
+msgid "Out of energy"
+msgstr "หมดพลัง"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "%d fish caught this trip"
+msgid_plural "%d fish caught this trip"
+msgstr[0] "ทริปนี้จับปลาได้ %d ตัว"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "Backpack: %d/%d cells"
+msgstr "เป้: %d/%d ช่อง"
+
+#: scripts/trip_screen.gd
+msgid "To the market"
+msgstr "ไปตลาด"
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "%s, the rest day"
+msgstr "%s วันหยุดพัก"
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "Today. %s"
+msgstr "วันนี้ %s"
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "The White Roundie festival in %s."
+msgstr "เทศกาลไวต์ราวนดีที่ %s"
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "%s at %s"
+msgstr "%s ที่ %s"
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "Fish sense: %s at %s. %s"
+msgstr "สัมผัสปลา: %s ที่ %s %s"
+
+#: scripts/ui/calendar_day_panel.gd
+msgid "Still ahead. More Fish sense lets Sinoi feel the weather further ahead."
+msgstr "ยังอยู่ข้างหน้า สัมผัสปลายิ่งมาก ซีนอยยิ่งรู้อากาศได้ไกลขึ้น"
+
+#: scripts/ui/calendar_day_panel.gd
+msgid "No fish caught."
+msgstr "ไม่ได้ปลาเลย"
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "%d fish caught:"
+msgid_plural "%d fish caught:"
+msgstr[0] "จับปลาได้ %d ตัว:"
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "%s, %s, %.1f cm"
+msgstr "%s, %s, %.1f ซม."
+
+#: scripts/ui/calendar_day_panel.gd
+msgid "(night)"
+msgstr "(กลางคืน)"
+
+#: scripts/ui/danger_bar.gd
+msgid "The loan sharks hold Itanema."
+msgstr "เจ้าหนี้นอกระบบจับตัวอิตาเนมาไว้"
+
+#: scripts/ui/danger_bar.gd
+#, c-format
+msgid "Pay them everything you owe by %s, or you'll never see her again."
+msgstr "จ่ายหนี้ทั้งหมดก่อน %s ไม่อย่างนั้นจะไม่ได้เจอเธออีก"
+
+#: scripts/ui/danger_bar.gd
+#, c-format
+msgid "Loan sharks: danger %s."
+msgstr "เจ้าหนี้นอกระบบ: อันตราย %s"
+
+#: scripts/ui/danger_bar.gd
+#, c-format
+msgid "Nothing yet: the first loan is due in %d day."
+msgid_plural "Nothing yet: the first loan is due in %d days."
+msgstr[0] "ยังไม่มีอะไร: เงินกู้ก้อนแรกครบกำหนดในอีก %d วัน"
+
+#: scripts/ui/danger_bar.gd
+#, c-format
+msgid "Tonight's chance they go for Itanema: %d%%."
+msgstr "โอกาสที่คืนนี้พวกมันจะไปหาอิตาเนมา: %d%%"
+
+#: scripts/ui/danger_bar.gd
+#, c-format
+msgid "Nari Gel hides him %d more night."
+msgid_plural "Nari Gel hides him %d more nights."
+msgstr[0] "เจลนาริซ่อนเขาได้อีก %d คืน"
+
+#: scripts/ui/danger_bar.gd
+msgid "low"
+msgstr "ต่ำ"
+
+#: scripts/ui/danger_bar.gd
+msgid "medium"
+msgstr "กลาง"
+
+#: scripts/ui/danger_bar.gd
+msgid "high"
+msgstr "สูง"
+
+#: scripts/ui/danger_bar.gd
+msgid "none yet"
+msgstr "ยังไม่มี"
+
+#: scripts/ui/difficulty_slider.gd
+msgid "Easy"
+msgstr "ง่าย"
+
+#: scripts/ui/difficulty_slider.gd
+msgid "Hard"
+msgstr "ยาก"
+
+#: scripts/ui/festival_notice.gd
+#, c-format
+msgid "Word from %s"
+msgstr "ข่าวจาก %s"
+
+#: scripts/ui/festival_notice.gd
+#, c-format
+msgid "The White Roundies are coming up from Whiteland, and %s holds a festival for their arrival."
+msgstr "ไวต์ราวนดีกำลังขึ้นมาจากไวต์แลนด์ และ %s จัดเทศกาลต้อนรับการมาถึงของพวกมัน"
+
+#: scripts/ui/festival_notice.gd
+#, c-format
+msgid "From %s, for %d days."
+msgstr "ตั้งแต่ %s นาน %d วัน"
+
+#: scripts/ui/festival_notice.gd
+#, c-format
+msgid "%d day to go."
+msgid_plural "%d days to go."
+msgstr[0] "อีก %d วัน"
+
+#: scripts/ui/festival_notice.gd
+msgid "During the festival a White Roundie is always on the shore there, eats more fish, and pays you back more often."
+msgstr "ระหว่างเทศกาล ชายฝั่งที่นั่นจะมีไวต์ราวนดีอยู่เสมอ มันกินปลามากขึ้น และตอบแทนบ่อยขึ้น"
+
+#: scripts/ui/money.gd
+msgid "Pearl"
+msgstr "เพิร์ล"
+
+#: scripts/ui/money.gd
+msgid "Amethyst"
+msgstr "อเมทิสต์"
+
+#: scripts/ui/money.gd
+msgid "Aquamarine"
+msgstr "อความารีน"
+
+#: scripts/ui/money.gd
+msgid "Sapphire"
+msgstr "แซฟไฟร์"
+
+#: scripts/ui/money_info.gd
+#, c-format
+msgid "%d pearl in all"
+msgid_plural "%d pearls in all"
+msgstr[0] "รวม %d เพิร์ล"
+
+#: scripts/ui/money_info.gd
+msgid "Exchange rates"
+msgstr "อัตราแลกเปลี่ยน"
+
+#: scripts/ui/money_info.gd
+msgid "Tap to close"
+msgstr "แตะเพื่อปิด"
+
+#: scripts/ui/settings_gear.gd
+#: scripts/ui/settings_panel.gd
+msgid "Settings"
+msgstr "การตั้งค่า"
+
+#: scripts/ui/settings_panel.gd
+msgid "Music"
+msgstr "เพลง"
+
+#: scripts/ui/settings_panel.gd
+msgid "Language"
+msgstr "ภาษา"
+
+#: scripts/ui/settings_panel.gd
+msgid "Device language"
+msgstr "ภาษาของอุปกรณ์"
+
+#: scripts/ui/settings_panel.gd
+msgid "Off"
+msgstr "ปิด"
+
+#: scripts/ui/share_link.gd
+msgid "Link copied. Paste it in a message or a post."
+msgstr "คัดลอกลิงก์แล้ว วางในข้อความหรือโพสต์ได้เลย"
+
+#: scripts/ui/status_lights.gd
+msgid "Illustrator WIP"
+msgstr "นักวาดกำลังทำ"
+
+#: scripts/ui/status_lights.gd
+msgid "Done!"
+msgstr "เสร็จ!"
+
+#: scripts/ui/status_lights.gd
+msgid "AI"
+msgstr "AI"
+
+#: scripts/ui/ui_parts.gd
+msgid "Copy"
+msgstr "คัดลอก"
+
+#: scripts/world_map.gd
+#, c-format
+msgid "+%s (test)"
+msgstr "+%s (ทดสอบ)"
+
+#: scripts/world_map.gd
+msgid "Tap a place to see the way there."
+msgstr "แตะสถานที่เพื่อดูเส้นทางไปที่นั่น"
+
+#: scripts/world_map.gd
+msgid "You are here"
+msgstr "คุณอยู่ที่นี่"
+
+#: scripts/world_map.gd
+msgid "Can't go there"
+msgstr "ไปที่นั่นไม่ได้"
+
+#: scripts/world_map.gd
+msgid "No road or sea lane leads there."
+msgstr "ไม่มีถนนหรือเส้นทางเรือไปที่นั่น"
+
+#: scripts/world_map.gd
+msgid "No fishing spot here yet"
+msgstr "ที่นี่ยังไม่มีจุดตกปลา"
+
+#. data/fish.json: karkoi.name
+msgid "Karkoi"
+msgstr "คาร์คอย"
+
+#. data/fish.json: karkoi.region
+#. data/fish.json: hash_karkoi.region
+#. data/places.json: Deltacross.name
+#. data/spots.json: deltacross.name
+msgid "Deltacross"
+msgstr "เดลตาครอส"
+
+#. data/fish.json: karkoi.description
+msgid "A lazy pond fish. It drifts about and gives up quickly."
+msgstr "ปลาบ่อขี้เกียจ ลอยไปมาแล้วยอมแพ้เร็ว"
+
+#. data/fish.json: karkoi.lore
+msgid "Thick around the Deltacross ferry, where a crossing costs 2 pearls and drinks float by in cocona shells."
+msgstr "มีเยอะแถวท่าเรือข้ามฟากเดลตาครอส ที่ค่าข้ามฟาก 2 เพิร์ล และเครื่องดื่มลอยมาในกะลาโคโคนา"
+
+#. data/fish.json: bagnazu.name
+msgid "Bagnazu"
+msgstr "แบกนาซู"
+
+#. data/fish.json: bagnazu.region
+#. data/fish.json: hash_bagnazu.region
+msgid "Sanbi swamps"
+msgstr "หนองน้ำซันบี"
+
+#. data/fish.json: bagnazu.description
+msgid "A heavy bottom-feeder. Reel it up, then keep up as it wanders."
+msgstr "ปลาหน้าดินตัวหนัก ดึงขึ้นมาแล้วตามมันให้ทันตอนมันเตร็ดเตร่"
+
+#. data/fish.json: bagnazu.lore
+msgid "Lurks in Sanbi's swamps, where Cruros harvest the very pearls in your pocket. Mind the Crocus."
+msgstr "ซุ่มอยู่ในหนองน้ำของซันบี ที่ซึ่งครูโรเก็บเกี่ยวเพิร์ลแบบเดียวกับที่อยู่ในกระเป๋าคุณ ระวังโครคัสด้วย"
+
+#. data/fish.json: magatum.name
+msgid "Magatum"
+msgstr "มากาตุม"
+
+#. data/fish.json: magatum.region
+#. data/fish.json: hash_magatum.region
+msgid "Fostwater"
+msgstr "ฟอสต์วอเตอร์"
+
+#. data/fish.json: magatum.description
+msgid "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Follow its wake, survive its runs, then match its tail beat."
+msgstr "เร็วและแรง แต่หมดแรงไว: ทุกช่วงของการต่อสู้พีกตรงกลาง ตามรอยน้ำ ทนการพุ่ง แล้วจับจังหวะหางของมัน"
+
+#. data/fish.json: magatum.lore
+msgid "Runs where Fostwater's harbor glows, right where salt water meets fresh."
+msgstr "ว่ายอยู่ตรงที่ท่าเรือฟอสต์วอเตอร์เรืองแสง ตรงที่น้ำเค็มบรรจบน้ำจืดพอดี"
+
+#. data/fish.json: sanbi.name
+#. data/places.json: Sanbi.name
+msgid "Sanbi"
+msgstr "ซันบี"
+
+#. data/fish.json: sanbi.region
+#. data/fish.json: hash_sanbi.region
+msgid "Sanbi Dockyard"
+msgstr "อู่เรือซันบี"
+
+#. data/fish.json: sanbi.description
+msgid "Placeholder fight for the canon fish. Chase its wake, keep its beat, catch your breath shaking it loose, then hold it with two fingers."
+msgstr "การต่อสู้ชั่วคราวของปลาในเนื้อเรื่อง ไล่ตามรอยน้ำ รักษาจังหวะ พักหายใจตอนสะบัดมัน แล้วจับไว้ด้วยสองนิ้ว"
+
+#. data/fish.json: sanbi.lore
+msgid "It takes a strong fisher to land two a day, unless you're from the one family the True Sanbi King blessed. Ask the docks about their daily prayer dance."
+msgstr "ต้องเป็นนักตกปลาแข็งแรงถึงจะได้วันละสองตัว เว้นแต่คุณมาจากครอบครัวเดียวที่ราชาซันบีที่แท้จริงอวยพร ลองถามที่ท่าเรือเรื่องการรำสวดประจำวันของพวกเขา"
+
+#. data/fish.json: fihi.name
+msgid "Fihi"
+msgstr "ฟีฮี"
+
+#. data/fish.json: fihi.region
+#. data/fish.json: hash_fihi.region
+#. data/places.json: Flatland.water
+#. data/spots.json: flatland_lake.name
+msgid "Lukewarm Lake"
+msgstr "ทะเลสาบลุคแวร์ม"
+
+#. data/fish.json: fihi.description
+msgid "A platypus-eel that stores elemental energy and lets it out in shocks. Follow its wake, ride out the shocks, then reel it in before it bites back."
+msgstr "ปลาไหลตุ่นปากเป็ดที่เก็บพลังธาตุแล้วปล่อยออกมาเป็นไฟช็อต ตามรอยน้ำ ทนไฟช็อต แล้วม้วนขึ้นมาก่อนมันจะกัดกลับ"
+
+#. data/fish.json: fihi.lore
+msgid "The big ones in Lukewarm Lake learned to eat people. Freeish grills the small ones in Rakuja sauce."
+msgstr "ตัวใหญ่ในทะเลสาบลุคแวร์มเรียนรู้ที่จะกินคน ที่ฟรีอิชเอาตัวเล็กไปย่างกับซอสราคูจา"
+
+#. data/fish.json: hash_karkoi.name
+msgid "Hash Karkoi"
+msgstr "แฮชคาร์คอย"
+
+#. data/fish.json: hash_karkoi.description
+msgid "A pond fish gone wrong. It still drifts, but it bites back now."
+msgstr "ปลาบ่อที่ผิดเพี้ยนไป มันยังลอยไปมา แต่ตอนนี้กัดกลับแล้ว"
+
+#. data/fish.json: hash_karkoi.lore
+msgid "Lived too long in the Hifuna's poison: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof."
+msgstr "อยู่ในพิษของฮิฟูนานานเกินไป: ใหญ่กว่า เบี้ยว และดุร้าย ไม่มีใครกิน กระดานค่าหัวจ่ายเงินให้หลักฐาน"
+
+#. data/fish.json: hash_bagnazu.name
+msgid "Hash Bagnazu"
+msgstr "แฮชแบกนาซู"
+
+#. data/fish.json: hash_bagnazu.description
+msgid "A swamp catfish twice its size. Reel it up, keep up as it wanders, then chase it down."
+msgstr "ปลาดุกหนองน้ำตัวใหญ่สองเท่า ดึงขึ้นมา ตามมันตอนเตร็ดเตร่ แล้วไล่ล่ามัน"
+
+#. data/fish.json: hash_bagnazu.lore
+msgid "Its meat smells rotten and metallic. Bring a piece back and the bounty board pays anyway."
+msgstr "เนื้อมันมีกลิ่นเน่าและกลิ่นโลหะ เอาชิ้นหนึ่งกลับไป กระดานค่าหัวก็ยังจ่าย"
+
+#. data/fish.json: hash_magatum.name
+msgid "Hash Magatum"
+msgstr "แฮชมากาตุม"
+
+#. data/fish.json: hash_magatum.description
+msgid "A Magatum that only comes out at night. Its fight peaks in the middle, and the peak is high."
+msgstr "มากาตุมที่ออกมาเฉพาะกลางคืน การต่อสู้พีกตรงกลาง และพีกนั้นสูง"
+
+#. data/fish.json: hash_magatum.lore
+msgid "Bigger, patchier and far angrier than any harbor tuna. Not for eating; for the bounty."
+msgstr "ใหญ่กว่า ด่างกว่า และโมโหกว่าทูน่าท่าเรือตัวไหน ๆ ไม่ได้เอาไว้กิน แต่เอาไว้ขึ้นค่าหัว"
+
+#. data/fish.json: hash_sanbi.name
+msgid "Hash Sanbi"
+msgstr "แฮชซันบี"
+
+#. data/fish.json: hash_sanbi.description
+msgid "The canon fish, warped by the Hifuna. Every section of the Sanbi's fight, harder."
+msgstr "ปลาในเนื้อเรื่องที่ถูกฮิฟูนาบิดเบือน ทุกช่วงของการต่อสู้ซันบียากขึ้น"
+
+#. data/fish.json: hash_sanbi.lore
+msgid "Its radio waves hurt far worse than a Sanbi's. The docks pay to see one gone."
+msgstr "คลื่นวิทยุของมันเจ็บกว่าของซันบีมาก ท่าเรือยอมจ่ายเพื่อให้มันหายไป"
+
+#. data/fish.json: hash_fihi.name
+msgid "Hash Fihi"
+msgstr "แฮชฟีฮี"
+
+#. data/fish.json: hash_fihi.description
+msgid "The worst thing in Lukewarm Lake, at night. Its shocks come faster, and it never tires."
+msgstr "สิ่งที่แย่ที่สุดในทะเลสาบลุคแวร์มยามค่ำคืน ไฟช็อตมาเร็วกว่า และมันไม่เคยเหนื่อย"
+
+#. data/fish.json: hash_fihi.lore
+msgid "If the Fihi of Lukewarm Lake eat people, the Hash ones eat boats. A bounty for the bold."
+msgstr "ถ้าฟีฮีในทะเลสาบลุคแวร์มกินคน พวกแฮชก็กินเรือ ค่าหัวสำหรับคนกล้า"
+
+#. data/fish.json: rewards.quality_names
+msgid "Normal"
+msgstr "ธรรมดา"
+
+#. data/fish.json: rewards.quality_names
+msgid "Fine"
+msgstr "ดี"
+
+#. data/fish.json: rewards.quality_names
+msgid "Great"
+msgstr "ดีมาก"
+
+#. data/fish.json: rewards.quality_names
+msgid "Prime"
+msgstr "ชั้นยอด"
+
+#. data/fight_modes.json: slide_guide.name
+msgid "Slide Guide"
+msgstr "ไกด์สไลด์"
+
+#. data/fight_modes.json: slide_guide.hint
+msgid "Keep your finger on the moving ring. Rest your finger under the box: the touch counts at the cursor just above it."
+msgstr "วางนิ้วไว้บนวงที่เคลื่อนที่ วางนิ้วใต้กล่องได้: จุดสัมผัสนับที่เคอร์เซอร์ที่อยู่เหนือขึ้นไป"
+
+#. data/fight_modes.json: wake_trail.name
+msgid "Wake Trail"
+msgstr "ตามรอยน้ำ"
+
+#. data/fight_modes.json: wake_trail.hint
+msgid "The fish swims ahead and leaves a wake. Keep your finger inside the wake and follow it the way the fish went, before its tail fades under you."
+msgstr "ปลาว่ายนำหน้าและทิ้งรอยน้ำไว้ วางนิ้วไว้ในรอยน้ำแล้วตามไปทางที่ปลาว่าย ก่อนที่หางของมันจะจางหายใต้นิ้วคุณ"
+
+#. data/fight_modes.json: shake_rub.name
+msgid "Shake"
+msgstr "เขย่า"
+
+#. data/fight_modes.json: shake_rub.hint
+msgid "Shake the phone to fill the meter: the harder you shake, the faster it fills. No motion sensor? Rub back and forth under the box instead."
+msgstr "เขย่าโทรศัพท์เพื่อเติมมาตรวัด: ยิ่งเขย่าแรงยิ่งเต็มเร็ว ไม่มีเซนเซอร์ตรวจจับการเคลื่อนไหว? ถูไปมาใต้กล่องแทน"
+
+#. data/fight_modes.json: tap_tempo.name
+msgid "Tap Tempo"
+msgstr "จังหวะแตะ"
+
+#. data/fight_modes.json: tap_tempo.hint
+msgid "Hit the drum as each note reaches the circle: cyan notes on the cyan centre, black notes on the black edge, big notes on both at once. Yellow: drum as fast as you can."
+msgstr "ตีกลองเมื่อโน้ตแต่ละตัวมาถึงวงกลม: โน้ตสีฟ้าตีตรงกลางสีฟ้า โน้ตสีดำตีขอบสีดำ โน้ตใหญ่ตีทั้งสองพร้อมกัน สีเหลือง: รัวให้เร็วที่สุด"
+
+#. data/fight_modes.json: reel_spin.name
+msgid "Reel Spin"
+msgstr "หมุนรอก"
+
+#. data/fight_modes.json: reel_spin.hint
+msgid "Slide your finger clockwise around the disc to reel. When the fish runs, ease off or the line snaps. When it swims at you, crank fast!"
+msgstr "ลากนิ้วตามเข็มนาฬิการอบจานเพื่อม้วนสาย เวลาปลาวิ่งให้ผ่อน ไม่งั้นสายขาด เวลามันว่ายเข้าหาคุณ หมุนเร็ว ๆ!"
+
+#. data/fight_modes.json: beat_notes.name
+msgid "Beat Notes"
+msgstr "โน้ตตามจังหวะ"
+
+#. data/fight_modes.json: beat_notes.hint
+msgid "Tap each circle as its ring closes, in number order. Drag circles: hold and follow the ball."
+msgstr "แตะวงกลมแต่ละวงเมื่อวงนอกหดเข้ามา ตามลำดับตัวเลข วงลาก: กดค้างแล้วตามลูกบอล"
+
+#. data/fight_modes.json: twin_drift.name
+msgid "Twin Drift"
+msgstr "ลอยคู่"
+
+#. data/fight_modes.json: twin_drift.hint
+msgid "Index and middle finger: keep one on each square. They drift at different speeds."
+msgstr "นิ้วชี้กับนิ้วกลาง: วางนิ้วละช่อง ช่องจะลอยด้วยความเร็วต่างกัน"
+
+#. data/fight_modes.json: leap_hold.name
+msgid "Leap Run"
+msgstr "วิ่งกระโดด"
+
+#. data/fight_modes.json: leap_hold.hint
+msgid "A wave of current flows in. Hold anywhere to swim up, let go to sink: keep the fish inside the wave."
+msgstr "คลื่นกระแสน้ำไหลเข้ามา กดค้างตรงไหนก็ได้เพื่อว่ายขึ้น ปล่อยเพื่อจม: รักษาปลาไว้ในคลื่น"
+
+#. data/fight_modes.json: river_run.name
+msgid "River Run"
+msgstr "วิ่งตามแม่น้ำ"
+
+#. data/fight_modes.json: river_run.hint
+msgid "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log, down to drop it under a branch. Grab the bubbles."
+msgstr "ปลาพุ่งลงไปตามน้ำ ปัดซ้ายขวาเพื่อเปลี่ยนเลนหลบก้อนหิน ปัดขึ้นเพื่อยกสายข้ามท่อนไม้ ปัดลงเพื่อลดสายลอดใต้กิ่งไม้ เก็บฟองอากาศด้วย"
+
+#. data/fight_modes.json: current_crossing.name
+msgid "Current Crossing"
+msgstr "ข้ามกระแสน้ำ"
+
+#. data/fight_modes.json: current_crossing.hint
+msgid "Get the fish across the currents. Tap to hop forward a row, swipe left or right to sidestep, swipe down to hop back. Don't wait too long: the current pulls."
+msgstr "พาปลาข้ามกระแสน้ำ แตะเพื่อกระโดดไปข้างหน้าหนึ่งแถว ปัดซ้ายขวาเพื่อหลบ ปัดลงเพื่อถอยกลับ อย่ารอนาน: กระแสน้ำดึง"
+
+#. data/fight_modes.json: deep_drop.name
+msgid "Deep Drop"
+msgstr "ดิ่งลึก"
+
+#. data/fight_modes.json: deep_drop.hint
+msgid "The lure sinks. Slide your finger left and right to steer it around the fish and jellies coming up. The deeper without a bump, the better."
+msgstr "เหยื่อกำลังจม เลื่อนนิ้วซ้ายขวาบังคับให้หลบปลาและแมงกะพรุนที่ลอยขึ้นมา ยิ่งลึกโดยไม่ชนยิ่งดี"
+
+#. data/fight_modes.json: coral_spiral.name
+msgid "Coral Spiral"
+msgstr "เกลียวปะการัง"
+
+#. data/fight_modes.json: coral_spiral.hint
+msgid "Drag sideways to turn the coral rings so the lure drops through each gap. Stay off the red coral. Three gaps in a row and it dives through the next ring."
+msgstr "ลากไปด้านข้างเพื่อหมุนวงปะการังให้เหยื่อตกลงผ่านช่องแต่ละช่อง เลี่ยงปะการังสีแดง ผ่านสามช่องติดกันแล้วมันจะทะลุวงถัดไป"
+
+#. data/fight_modes.json: reef_slide.name
+msgid "Reef Slide"
+msgstr "สไลด์บนแนวปะการัง"
+
+#. data/fight_modes.json: reef_slide.hint
+msgid "Swipe and the fish slides until it hits the coral. Pick up pearls and reach the hook before the tide wears you down."
+msgstr "ปัดแล้วปลาจะไถลไปจนชนปะการัง เก็บเพิร์ลและไปถึงตะขอก่อนที่น้ำขึ้นน้ำลงจะทำให้คุณหมดแรง"
+
+#. data/fight_modes.json: line_guard.name
+msgid "Line Guard"
+msgstr "เฝ้าสาย"
+
+#. data/fight_modes.json: line_guard.hint
+msgid "The line rises on its own. Drag the net to push driftwood and ice away from the bobber. Shove too hard and they go spinning."
+msgstr "สายลอยขึ้นเอง ลากสวิงเพื่อดันไม้ลอยน้ำและน้ำแข็งออกจากทุ่น ดันแรงเกินไปพวกมันจะหมุนติ้ว"
+
+#. data/fight_modes.json: wave_ride.name
+msgid "Wave Ride"
+msgstr "โต้คลื่น"
+
+#. data/fight_modes.json: wave_ride.hint
+msgid "A storm swell. Hold on the way down a wave to dive and pick up speed; let go to fly off the crest. Land on the far side's downslope."
+msgstr "คลื่นพายุ กดค้างตอนลงจากคลื่นเพื่อดำลงและเพิ่มความเร็ว ปล่อยเพื่อบินออกจากยอดคลื่น ลงจอดบนทางลาดฝั่งตรงข้าม"
+
+#. data/fight_modes.json: cast_length.name
+msgid "Cast Length"
+msgstr "ระยะเหวี่ยง"
+
+#. data/fight_modes.json: cast_length.hint
+msgid "Hold to pay out line, let go to cast. Land the lure inside the ripple: the middle is best."
+msgstr "กดค้างเพื่อผ่อนสาย ปล่อยเพื่อเหวี่ยง ให้เหยื่อตกในวงระลอก: ตรงกลางดีที่สุด"
+
+#. data/fight_modes.json: slingshot_cast.name
+msgid "Slingshot Cast"
+msgstr "เหวี่ยงหนังสติ๊ก"
+
+#. data/fight_modes.json: slingshot_cast.hint
+msgid "Press, drag back and let go: the lure flies the other way. Mind the wind arrow at the top."
+msgstr "กด ลากถอยหลัง แล้วปล่อย: เหยื่อจะบินไปทางตรงข้าม ระวังลูกศรลมด้านบน"
+
+#. data/fight_modes.json: harpoon_swing.name
+msgid "Harpoon Swing"
+msgstr "แกว่งฉมวก"
+
+#. data/fight_modes.json: harpoon_swing.hint
+msgid "The aim sways over the fish below. Tap to throw when it's over the fish's middle."
+msgstr "เป้าแกว่งอยู่เหนือปลาข้างล่าง แตะเพื่อพุ่งเมื่อมันอยู่เหนือกลางตัวปลา"
+
+#. data/fight_modes.json: spinning_snag.name
+msgid "Spinning Snag"
+msgstr "ตะขอหมุน"
+
+#. data/fight_modes.json: spinning_snag.hint
+msgid "Tap to throw a hook into the spinning kelp. Never into a hook that's already there."
+msgstr "แตะเพื่อขว้างตะขอเข้าไปในสาหร่ายที่หมุนอยู่ ห้ามขว้างใส่ตะขอที่มีอยู่แล้ว"
+
+#. data/fight_modes.json: scale_colours.name
+msgid "Scale Colours"
+msgstr "สีเกล็ด"
+
+#. data/fight_modes.json: scale_colours.hint
+msgid "Tap to kick the lure up. It only passes the part of each ring in its own colour; a glowing fish changes its colour."
+msgstr "แตะเพื่อเตะเหยื่อขึ้น มันผ่านได้เฉพาะส่วนของแต่ละวงที่เป็นสีเดียวกับมัน ปลาเรืองแสงจะเปลี่ยนสีมัน"
+
+#. data/fight_modes.json: shadow_taps.name
+msgid "Shadow Taps"
+msgstr "แตะเงา"
+
+#. data/fight_modes.json: shadow_taps.hint
+msgid "Tap the dark fish shadows as they scroll down. Never the ripples, and don't let a shadow slip past."
+msgstr "แตะเงาปลาสีเข้มขณะเลื่อนลงมา ห้ามแตะระลอกน้ำ และอย่าปล่อยให้เงาไหนหลุดไป"
+
+#. data/fight_modes.json: depth_lane.name
+msgid "Depth Lane"
+msgstr "เลนความลึก"
+
+#. data/fight_modes.json: depth_lane.hint
+msgid "Drag up and down to keep the lure inside the fish's depth lane as it scrolls in."
+msgstr "ลากขึ้นลงเพื่อรักษาเหยื่อไว้ในเลนความลึกของปลาขณะที่มันเลื่อนเข้ามา"
+
+#. data/fight_modes.json: net_sweep.name
+msgid "Net Sweep"
+msgstr "กวาดสวิง"
+
+#. data/fight_modes.json: net_sweep.hint
+msgid "Swipe through the leaping fish to scoop them up; three in one swipe is a combo. Lift your finger before it touches a spiny one."
+msgstr "ปัดผ่านปลาที่กระโดดเพื่อตักมัน สามตัวในปัดเดียวคือคอมโบ ยกนิ้วขึ้นก่อนจะโดนตัวที่มีหนาม"
+
+#. data/fight_modes.json: weed_cut.name
+msgid "Weed Cut"
+msgstr "ตัดสาหร่าย"
+
+#. data/fight_modes.json: weed_cut.hint
+msgid "Swipe across a weed strand to cut it. Cut the last one when the swing will drop the fish into the net."
+msgstr "ปัดผ่านเส้นสาหร่ายเพื่อตัด ตัดเส้นสุดท้ายตอนที่การแกว่งจะทำให้ปลาตกลงในสวิง"
+
+#. data/fight_modes.json: ice_jig.name
+msgid "Ice Jig"
+msgstr "ตกปลาน้ำแข็ง"
+
+#. data/fight_modes.json: ice_jig.hint
+msgid "Move your finger up and down to jig, as the track on the right shows. When the rod tip flashes, flick up hard. Then hold to reel and let go to ease off: the track says Slow or Faster."
+msgstr "ขยับนิ้วขึ้นลงเพื่อกระตุกเหยื่อ ตามที่รางด้านขวาแสดง เมื่อปลายคันเบ็ดกะพริบ สะบัดขึ้นแรง ๆ แล้วกดค้างเพื่อม้วนสายและปล่อยเพื่อผ่อน: รางจะบอกว่า ช้า หรือ เร็วขึ้น"
+
+#. data/fight_modes.json: knot_tying.name
+msgid "Knot Tying"
+msgstr "ผูกปม"
+
+#. data/fight_modes.json: knot_tying.hint
+msgid "Trace the knot from the green dot to the end without slipping off. It spins and squiggles: take it steady."
+msgstr "ลากตามปมจากจุดสีเขียวไปจนสุดโดยไม่หลุด มันหมุนและบิดไปมา: ค่อย ๆ ทำ"
+
+#. data/fight_modes.json: crab_thieves.name
+msgid "Crab Thieves"
+msgstr "ปูขโมย"
+
+#. data/fight_modes.json: crab_thieves.hint
+msgid "Tap the crabs as they pop out of their holes, before they take a bite of your fish."
+msgstr "แตะปูตอนที่มันโผล่ออกจากรู ก่อนที่มันจะงับปลาของคุณ"
+
+#. data/fight_modes.json: tire_it_out.name
+msgid "Tire It Out"
+msgstr "ทำให้มันหมดแรง"
+
+#. data/fight_modes.json: tire_it_out.hint
+msgid "The fish runs for open water at the top. Tap ahead of it to throw a pebble: a close splash turns it back. Throws cost stamina."
+msgstr "ปลาจะวิ่งหนีไปน้ำโล่งด้านบน แตะข้างหน้ามันเพื่อขว้างก้อนกรวด: น้ำกระเซ็นใกล้ ๆ จะทำให้มันหันกลับ การขว้างใช้ความอึด"
+
+#. data/places.json: Sanbi.water
+msgid "Sea, harbour"
+msgstr "ทะเล, ท่าเรือ"
+
+#. data/places.json: Forway.name
+msgid "Forway"
+msgstr "ฟอร์เวย์"
+
+#. data/places.json: Forway.water
+#. data/places.json: Tastyleaf.water
+#. data/places.json: Ganyrami.water
+msgid "Coast"
+msgstr "ชายฝั่ง"
+
+#. data/places.json: Waterfall.name
+msgid "Waterfall"
+msgstr "วอเตอร์ฟอลล์"
+
+#. data/places.json: Waterfall.water
+msgid "Falls, river"
+msgstr "น้ำตก, แม่น้ำ"
+
+#. data/places.json: Cruro.name
+msgid "Cruro"
+msgstr "ครูโร"
+
+#. data/places.json: Cruro.water
+msgid "Swamp, channels"
+msgstr "หนองน้ำ, ลำคลอง"
+
+#. data/places.json: Aldemeri.name
+msgid "Aldemeri"
+msgstr "อัลเดเมรี"
+
+#. data/places.json: Aldemeri.water
+msgid "None (the fallen plains)"
+msgstr "ไม่มี (ที่ราบที่ล่มสลาย)"
+
+#. data/places.json: Tastyleaf.name
+msgid "Tastyleaf"
+msgstr "เทสตีลีฟ"
+
+#. data/places.json: Hifuna.name
+msgid "Hifuna"
+msgstr "ฮิฟูนา"
+
+#. data/places.json: Hifuna.water
+msgid "None (the irradiated north)"
+msgstr "ไม่มี (ทิศเหนือที่มีกัมมันตรังสี)"
+
+#. data/places.json: Tolerideme.name
+msgid "Tolerideme"
+msgstr "โทเลอริดีม"
+
+#. data/places.json: Tolerideme.water
+#. data/places.json: Wingarest.water
+msgid "Lakes"
+msgstr "ทะเลสาบ"
+
+#. data/places.json: Wingarest.name
+msgid "Wingarest"
+msgstr "วิงกาเรสต์"
+
+#. data/places.json: Bahyum.name
+msgid "Bahyum"
+msgstr "บาฮยุม"
+
+#. data/places.json: Bahyum.water
+msgid "None (fish from Tolerideme)"
+msgstr "ไม่มี (ปลามาจากโทเลอริดีม)"
+
+#. data/places.json: Flatland.name
+msgid "Flatland"
+msgstr "แฟลตแลนด์"
+
+#. data/places.json: Fuhrair.name
+msgid "Fuhrair"
+msgstr "ฟูแรร์"
+
+#. data/places.json: Fuhrair.water
+msgid "Big lake (north end)"
+msgstr "ทะเลสาบใหญ่ (ปลายด้านเหนือ)"
+
+#. data/places.json: Old Fuhrair.name
+msgid "Old Fuhrair"
+msgstr "โอลด์ฟูแรร์"
+
+#. data/places.json: Old Fuhrair.water
+#. data/places.json: Freeish.water
+msgid "Rivers"
+msgstr "แม่น้ำ"
+
+#. data/places.json: Gandew.name
+msgid "Gandew"
+msgstr "แกนดิว"
+
+#. data/places.json: Gandew.water
+msgid "None (desert)"
+msgstr "ไม่มี (ทะเลทราย)"
+
+#. data/places.json: Sundeath.name
+msgid "Sundeath"
+msgstr "ซันเดธ"
+
+#. data/places.json: Sundeath.water
+msgid "None (desert edge)"
+msgstr "ไม่มี (ขอบทะเลทราย)"
+
+#. data/places.json: SweetLake.name
+msgid "SweetLake"
+msgstr "สวีตเลก"
+
+#. data/places.json: Blood.name
+msgid "Blood"
+msgstr "บลัด"
+
+#. data/places.json: Blood.water
+msgid "Rivers, mountain lakes"
+msgstr "แม่น้ำ, ทะเลสาบบนภูเขา"
+
+#. data/places.json: Freeish.name
+msgid "Freeish"
+msgstr "ฟรีอิช"
+
+#. data/places.json: Ganyrami.name
+msgid "Ganyrami"
+msgstr "แกนีรามี"
+
+#. data/places.json: Deltacross.water
+msgid "River delta"
+msgstr "สามเหลี่ยมปากแม่น้ำ"
+
+#. data/places.json: Triangle.name
+msgid "Triangle"
+msgstr "ไทรแองเกิล"
+
+#. data/places.json: Triangle.water
+msgid "Stormy coast"
+msgstr "ชายฝั่งพายุ"
+
+#. data/places.json: Endlessfog.name
+#. data/spots.json: endlessfog.name
+msgid "Endlessfog"
+msgstr "เอนด์เลสฟอก"
+
+#. data/places.json: Endlessfog.water
+msgid "Open sea, island"
+msgstr "ทะเลเปิด, เกาะ"
+
+#. data/places.json: Endlessboil.name
+msgid "Endlessboil"
+msgstr "เอนด์เลสบอยล์"
+
+#. data/places.json: Endlessboil.water
+msgid "A boiling lake"
+msgstr "ทะเลสาบที่เดือด"
+
+#. data/spots.json: sanbi_docks.name
+msgid "Sanbi docks"
+msgstr "ท่าเรือซันบี"
+
+#. data/spots.json: sanbi_bay.name
+msgid "Sanbi bay"
+msgstr "อ่าวซันบี"
+
+#. data/spots.json: boats.shore.name
+msgid "From the shore"
+msgstr "จากชายฝั่ง"
+
+#. data/spots.json: boats.rowboat.name
+msgid "Rowboat"
+msgstr "เรือพาย"
+
+#. data/spots.json: boats.skiff.name
+msgid "Sail skiff"
+msgstr "เรือใบลำเล็ก"
+
+#. data/spots.json: boats.sanbi_boat.name
+msgid "Sanbi fishing boat"
+msgstr "เรือประมงซันบี"
+
+#. data/balls.json: sapphire (count)
+#, c-format
+msgid "%d sapphire"
+msgid_plural "%d sapphires"
+msgstr[0] "%d แซฟไฟร์"
+
+#. data/balls.json: aquamarine (count)
+#, c-format
+msgid "%d aquamarine"
+msgid_plural "%d aquamarines"
+msgstr[0] "%d อความารีน"
+
+#. data/balls.json: amethyst (count)
+#, c-format
+msgid "%d amethyst"
+msgid_plural "%d amethysts"
+msgstr[0] "%d อเมทิสต์"
+
+#. data/inns.json: pearl.name
+msgid "Pearl inn"
+msgstr "โรงเตี๊ยมเพิร์ล"
+
+#. data/inns.json: pearl.about
+msgid "A straw bed and bread."
+msgstr "เตียงฟางกับขนมปัง"
+
+#. data/inns.json: amethyst.name
+msgid "Amethyst inn"
+msgstr "โรงเตี๊ยมอเมทิสต์"
+
+#. data/inns.json: amethyst.about
+msgid "A real bed and a hot meal."
+msgstr "เตียงจริง ๆ กับอาหารร้อน ๆ"
+
+#. data/inns.json: amethyst.buff.name
+msgid "Well fed"
+msgstr "อิ่มท้อง"
+
+#. data/inns.json: aquamarine.name
+msgid "Aquamarine inn"
+msgstr "โรงเตี๊ยมอความารีน"
+
+#. data/inns.json: aquamarine.about
+msgid "A private room and a feast."
+msgstr "ห้องส่วนตัวกับงานเลี้ยง"
+
+#. data/inns.json: aquamarine.buff.name
+msgid "Well rested"
+msgstr "พักผ่อนเต็มที่"
+
+#. data/inns.json: sapphire.name
+msgid "Sapphire inn"
+msgstr "โรงเตี๊ยมแซฟไฟร์"
+
+#. data/inns.json: sapphire.about
+msgid "The finest suite and a royal banquet."
+msgstr "ห้องสวีตที่ดีที่สุดและงานเลี้ยงแบบราชวงศ์"
+
+#. data/inns.json: sapphire.buff.name
+msgid "Pampered"
+msgstr "ได้รับการปรนนิบัติ"
+
+#. data/calendar.json: month (a name: written by sound)
+msgid "Asa"
+msgstr "อาซา"
+
+#. data/calendar.json: season
+msgid "Spring"
+msgstr "ฤดูใบไม้ผลิ"
+
+#. data/calendar.json: month (a name: written by sound)
+msgid "Paulin"
+msgstr "เปาลิน"
+
+#. data/calendar.json: season
+msgid "Summer"
+msgstr "ฤดูร้อน"
+
+#. data/calendar.json: month (a name: written by sound)
+msgid "Moacir"
+msgstr "โมอาซีร์"
+
+#. data/calendar.json: season
+msgid "Fall"
+msgstr "ฤดูใบไม้ร่วง"
+
+#. data/calendar.json: month (a name: written by sound)
+msgid "Adrian"
+msgstr "เอเดรียน"
+
+#. data/calendar.json: season
+msgid "Winter"
+msgstr "ฤดูหนาว"
+
+#. data/calendar.json: weekday (a name: written by sound)
+msgid "Freeday"
+msgstr "ฟรีเดย์"
+
+#. data/calendar.json: weekday (a name: written by sound)
+msgid "Tollday"
+msgstr "ทอลเดย์"
+
+#. data/calendar.json: weekday (a name: written by sound)
+msgid "Sannday"
+msgstr "แซนเดย์"
+
+#. data/calendar.json: weekday (a name: written by sound)
+msgid "Gannday"
+msgstr "แกนเดย์"
+
+#. data/calendar.json: weekday (a name: written by sound)
+msgid "Forrday"
+msgstr "ฟอร์เดย์"
+
+#. data/calendar.json: era (After Ganyrami)
+msgid "A.G."
+msgstr "A.G."
+
+#. data/weather.json: weather clear
+msgid "Clear"
+msgstr "แจ่มใส"
+
+#. data/weather.json: weather cloudy
+msgid "Cloudy"
+msgstr "มีเมฆมาก"
+
+#. data/weather.json: weather rain
+msgid "Rain"
+msgstr "ฝน"
+
+#. data/weather.json: weather storm
+msgid "Storm"
+msgstr "พายุ"
+
+#. data/weather.json: weather fog
+msgid "Fog"
+msgstr "หมอก"
+
+#. data/weather.json: weather snow
+msgid "Snow"
+msgstr "หิมะ"
+
+#. data/roundies.json: cocona_shell.name
+msgid "Cocona shell"
+msgstr "เปลือกโคโคนา"
+
+#. data/roundies.json: cocona_shell.about
+msgid "Drinks in the cities come in these; when you're done, you let it float away downstream."
+msgstr "เครื่องดื่มในเมืองใส่มาในนี้ ดื่มเสร็จก็ปล่อยให้ลอยไปตามน้ำ"
+
+#. data/roundies.json: steen_stick.name
+msgid "Steen stick"
+msgstr "ก้านสตีน"
+
+#. data/roundies.json: steen_stick.about
+msgid "Sanbi folk chew the stems to pass the time. This one is barely chewed."
+msgstr "ชาวซันบีเคี้ยวก้านเพื่อฆ่าเวลา อันนี้แทบไม่ได้ถูกเคี้ยวเลย"
+
+#. data/roundies.json: winga_feather.name
+msgid "Winga feather"
+msgstr "ขนวิงกา"
+
+#. data/roundies.json: winga_feather.about
+msgid "From a Winga, the birds that carry Forway's mail."
+msgstr "จากวิงกา นกที่ส่งจดหมายของฟอร์เวย์"
+
+#. data/roundies.json: roundie_hair.name
+msgid "White Roundie hair strand"
+msgstr "ขนไวต์ราวนดีหนึ่งเส้น"
+
+#. data/roundies.json: roundie_hair.about
+msgid "From its own neck. Nari Gel is made with these."
+msgstr "จากคอของมันเอง เจลนาริทำจากสิ่งนี้"
+
+#. data/roundies.json: old_sigil.name
+msgid "Old sigil"
+msgstr "ตราประทับเก่า"
+
+#. data/roundies.json: old_sigil.about
+msgid "Its logograms say it was made before 987 A.G. Some people collect these."
+msgstr "โลโกแกรมบนนั้นบอกว่าทำขึ้นก่อน 987 A.G. บางคนก็สะสมของพวกนี้"
+
+#. data/backpack.json: bags.woven.name
+msgid "Woven backpack"
+msgstr "เป้สาน"
+
+#. data/backpack.json: bags.woven.about
+msgid "Holds 4 Sanbi."
+msgstr "ใส่ซันบีได้ 4 ตัว"
+
+#. data/backpack.json: bags.canvas.name
+msgid "Canvas backpack"
+msgstr "เป้ผ้าใบ"
+
+#. data/backpack.json: bags.canvas.about
+msgid "Holds 6 Sanbi."
+msgstr "ใส่ซันบีได้ 6 ตัว"
+
+#. data/backpack.json: bags.leather.name
+msgid "Leather backpack"
+msgstr "เป้หนัง"
+
+#. data/backpack.json: bags.leather.about
+msgid "Holds 8 Sanbi."
+msgstr "ใส่ซันบีได้ 8 ตัว"
+
+#. data/backpack.json: bags.oilskin.name
+msgid "Oilskin backpack"
+msgstr "เป้ผ้าน้ำมัน"
+
+#. data/backpack.json: bags.oilskin.about
+msgid "Holds 12 Sanbi."
+msgstr "ใส่ซันบีได้ 12 ตัว"
+
+#. data/backpack.json: bags.voyager.name
+msgid "Voyager's backpack"
+msgstr "เป้ของนักเดินทาง"
+
+#. data/backpack.json: bags.voyager.about
+msgid "Holds 13 Sanbi, the most a fisher can carry."
+msgstr "ใส่ซันบีได้ 13 ตัว มากที่สุดที่ชาวประมงจะแบกไหว"
+
+#. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Out you go. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ou’ya’go’"
+msgstr "ไป’ซะ’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Go on, bite. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "G’on’—bi’e’"
+msgstr "เอ้า’—กิน’ซะ’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Let's see what bites. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Le’s’se’wha’bi’es’"
+msgstr "ดู’ซิ’อะไร’กิน’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (cast). It means: (coughs) Casting. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "*cough* …ca’in’"
+msgstr "*ไอ* …เหวี่ยง’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (wait). It means: (chews his stick) Mm. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "*chew* …mm’"
+msgstr "*เคี้ยว* …อืม’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (wait). It means: The fish are sleeping too. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Fis’ar’slee’pin’too’"
+msgstr "ปลา’ก็’หลับ’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (wait). It means: Waiting... waiting... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Wa’in’…wa’in’…"
+msgstr "รอ’…รอ’…"
+
+#. data/sinoi_lines.json: Sinoi mumbles (wait). It means: Should have stayed in bed. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Shou’ve’stay’d’in’bed’"
+msgstr "น่า’จะ’นอน’ต่อ’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (wait). It means: (spits) Take your time. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "*spits* …tak’yer’tim’"
+msgstr "*ถ่มน้ำลาย* …ไม่’ต้อง’รีบ’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (wait). It means: My back aches. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ma’back’ache’"
+msgstr "ปวด’หลัง’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Got you! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "GOT’CHA’!"
+msgstr "ได้’แล้ว’!"
+
+#. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Hah! Hooked! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Hah’! Hoo’d’!"
+msgstr "ฮ่ะ’! ติด’แล้ว’!"
+
+#. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Come here! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "C’mere’!"
+msgstr "มา’นี่’!"
+
+#. data/sinoi_lines.json: Sinoi mumbles (strain). It means: Ugh, a strong one. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ugh’—stron’un’"
+msgstr "อึ๊’—ตัว’แรง’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (strain). It means: Don't you dare... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Do’n’yo’DAR’…"
+msgstr "อย่า’นะ’…"
+
+#. data/sinoi_lines.json: Sinoi mumbles (strain). It means: My arms... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ma’ar’s’…"
+msgstr "แขน’ข้า’…"
+
+#. data/sinoi_lines.json: Sinoi mumbles (strain). It means: Stay put! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "STA’PUT’!"
+msgstr "อยู่’นิ่ง’ๆ’!"
+
+#. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Good fish. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Goo’fis’"
+msgstr "ปลา’ดี’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (catch). It means: That'll sell. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Tha’ll’sell’"
+msgstr "ขาย’ได้’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Dinner. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Din’er’"
+msgstr "มื้อ’เย็น’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Not bad. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "No’bad’"
+msgstr "ไม่’เลว’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Into the bag with you. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "In’th’bag’wi’ya’"
+msgstr "ลง’ถุง’ไป’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (big). It means: Whoa, a big one! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "WHOA’—bi’un’!"
+msgstr "โอ้’โห’—ตัว’เบ้อ’เริ่ม’!"
+
+#. data/sinoi_lines.json: Sinoi mumbles (big). It means: Worth more than a single ball. (He said 'I'm not paying a single ball' the same way in Vol. 2.) Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Wor’mor’n’a’sin’bal’"
+msgstr "ค่า’มาก’กว่า’บอล’เดียว’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (lost). It means: Ugh, it slipped. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ugh’—slip’d’"
+msgstr "อึ๊’—หลุด’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (lost). It means: Fine. Go on, then. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "FIN’. G’on’ then’"
+msgstr "ก็’ด้าย’ ไป’ซะ’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (lost). It means: (spits) Next time. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "*spits* …ne’time’"
+msgstr "*ถ่มน้ำลาย* …คราว’หน้า’"
+
+#. data/achievements.json: first_bite.name
+msgid "First Bite"
+msgstr "เบ็ดแรก"
+
+#. data/achievements.json: first_bite.about
+msgid "Catch your first fish."
+msgstr "จับปลาตัวแรกของคุณ"
+
+#. data/achievements.json: full_net.name
+msgid "Full Net"
+msgstr "อวนเต็ม"
+
+#. data/achievements.json: full_net.about
+msgid "Catch 50 fish."
+msgstr "จับปลา 50 ตัว"
+
+#. data/achievements.json: old_hand.name
+msgid "Old Hand"
+msgstr "มือเก๋า"
+
+#. data/achievements.json: old_hand.about
+msgid "Catch 500 fish."
+msgstr "จับปลา 500 ตัว"
+
+#. data/achievements.json: night_shift.name
+msgid "Night Shift"
+msgstr "กะกลางคืน"
+
+#. data/achievements.json: night_shift.about
+msgid "Catch a fish at night."
+msgstr "จับปลาตอนกลางคืน"
+
+#. data/achievements.json: hash_hunter.name
+msgid "Hash Hunter"
+msgstr "นักล่าแฮช"
+
+#. data/achievements.json: hash_hunter.about
+msgid "Catch a Hash fish."
+msgstr "จับปลาแฮช"
+
+#. data/achievements.json: trophy_wall.name
+msgid "Trophy Wall"
+msgstr "กำแพงถ้วยรางวัล"
+
+#. data/achievements.json: trophy_wall.about
+msgid "Catch 10 Hash fish."
+msgstr "จับปลาแฮช 10 ตัว"
+
+#. data/achievements.json: namesake.name
+msgid "Namesake"
+msgstr "ชื่อเดียวกัน"
+
+#. data/achievements.json: namesake.about
+msgid "Catch a Sanbi."
+msgstr "จับซันบี"
+
+#. data/achievements.json: lukewarm_catch.name
+msgid "Lukewarm Catch"
+msgstr "ของจับอุ่นๆ"
+
+#. data/achievements.json: lukewarm_catch.about
+msgid "Catch a Fihi."
+msgstr "จับฟีฮี"
+
+#. data/achievements.json: every_fin.name
+msgid "Every Fin"
+msgstr "ครบทุกครีบ"
+
+#. data/achievements.json: every_fin.about
+msgid "Catch every kind of fish."
+msgstr "จับปลาให้ครบทุกชนิด"
+
+#. data/achievements.json: first_sale.name
+msgid "First Sale"
+msgstr "ขายครั้งแรก"
+
+#. data/achievements.json: first_sale.about
+msgid "Sell a fish at a market."
+msgstr "ขายปลาที่ตลาด"
+
+#. data/achievements.json: amethyst_purse.name
+msgid "Amethyst Purse"
+msgstr "กระเป๋าอเมทิสต์"
+
+#. data/achievements.json: amethyst_purse.about
+msgid "Hold an amethyst's worth: 50 pearls."
+msgstr "มีเงินเท่าอเมทิสต์หนึ่งเม็ด: 50 เพิร์ล"
+
+#. data/achievements.json: aquamarine_purse.name
+msgid "Aquamarine Purse"
+msgstr "กระเป๋าอความารีน"
+
+#. data/achievements.json: aquamarine_purse.about
+msgid "Hold an aquamarine's worth: 500 pearls."
+msgstr "มีเงินเท่าอความารีนหนึ่งเม็ด: 500 เพิร์ล"
+
+#. data/achievements.json: sapphire_purse.name
+msgid "Sapphire Purse"
+msgstr "กระเป๋าแซฟไฟร์"
+
+#. data/achievements.json: sapphire_purse.about
+msgid "Hold a sapphire's worth: 5,000 pearls."
+msgstr "มีเงินเท่าแซฟไฟร์หนึ่งเม็ด: 5,000 เพิร์ล"
+
+#. data/achievements.json: wanderer.name
+msgid "Wanderer"
+msgstr "นักพเนจร"
+
+#. data/achievements.json: wanderer.about
+msgid "Visit 5 places."
+msgstr "ไปเยือน 5 แห่ง"
+
+#. data/achievements.json: every_port.name
+msgid "Every Port"
+msgstr "ทุกท่า"
+
+#. data/achievements.json: every_port.about
+msgid "Visit every place Sinoi can go."
+msgstr "ไปเยือนทุกที่ที่ซีนอยไปได้"
+
+#. data/achievements.json: long_haul.name
+msgid "Long Haul"
+msgstr "ทางไกล"
+
+#. data/achievements.json: long_haul.about
+msgid "Travel 100 circles."
+msgstr "เดินทาง 100 วง"
+
+#. data/achievements.json: seasoned.name
+msgid "Seasoned"
+msgstr "ช่ำชอง"
+
+#. data/achievements.json: seasoned.about
+msgid "Reach level 5."
+msgstr "ถึงเลเวล 5"
+
+#. data/achievements.json: master_fisher.name
+msgid "Master Fisher"
+msgstr "ปรมาจารย์นักตกปลา"
+
+#. data/achievements.json: master_fisher.about
+msgid "Reach level 10."
+msgstr "ถึงเลเวล 10"
+
+#. data/achievements.json: bounty_paid.name
+msgid "Bounty Paid"
+msgstr "รับค่าหัว"
+
+#. data/achievements.json: bounty_paid.about
+msgid "Hand in a Hash bounty at a Forway embassy."
+msgstr "ส่งค่าหัวปลาแฮชที่สถานทูตฟอร์เวย์"
+
+#. data/achievements.json: debt_free.name
+msgid "Debt Free"
+msgstr "ปลอดหนี้"
+
+#. data/achievements.json: debt_free.about
+msgid "Pay back a Forway loan."
+msgstr "ใช้คืนเงินกู้ของฟอร์เวย์"
+
+#. data/achievements.json: close_call.name
+msgid "Close Call"
+msgstr "รอดหวุดหวิด"
+
+#. data/achievements.json: close_call.about
+msgid "Pay back a loan shark."
+msgstr "ใช้คืนเจ้าหนี้นอกระบบ"
+
+#. data/achievements.json: royal_treatment.name
+msgid "Royal Treatment"
+msgstr "ต้อนรับแบบราชวงศ์"
+
+#. data/achievements.json: royal_treatment.about
+msgid "Stay at a sapphire inn."
+msgstr "พักที่โรงเตี๊ยมแซฟไฟร์"
+
+#. data/achievements.json: under_the_stars.name
+msgid "Under the Stars"
+msgstr "ใต้แสงดาว"
+
+#. data/achievements.json: under_the_stars.about
+msgid "Sleep outside."
+msgstr "นอนข้างนอก"
+
+#. data/achievements.json: first_week.name
+msgid "First Week"
+msgstr "สัปดาห์แรก"
+
+#. data/achievements.json: first_week.about
+msgid "Reach day 7."
+msgstr "ถึงวันที่ 7"
+
+#. data/achievements.json: a_month_out.name
+msgid "A Month Out"
+msgstr "ออกเดินทางหนึ่งเดือน"
+
+#. data/achievements.json: a_month_out.about
+msgid "Reach day 30."
+msgstr "ถึงวันที่ 30"
+
+#. data/achievements.json: roundie_friend.name
+msgid "Roundie Friend"
+msgstr "เพื่อนราวนดี"
+
+#. data/achievements.json: roundie_friend.about
+msgid "Give a White Roundie a fish."
+msgstr "ให้ปลาไวต์ราวนดีหนึ่งตัว"
+
+#. data/achievements.json: festival_friend.name
+msgid "Festival Friend"
+msgstr "เพื่อนงานเทศกาล"
+
+#. data/achievements.json: festival_friend.about
+msgid "Give a White Roundie a fish at the festival in Freeish."
+msgstr "ให้ปลาไวต์ราวนดีหนึ่งตัวในงานเทศกาลที่ฟรีอิช"
+
+#. data/achievements.json: trinket_collector.name
+msgid "Trinket Collector"
+msgstr "นักสะสมของกระจุกกระจิก"
+
+#. data/achievements.json: trinket_collector.about
+msgid "Get every kind of trinket from the White Roundies."
+msgstr "ได้ของกระจุกกระจิกครบทุกชนิดจากไวต์ราวนดี"
+
+#. data/credits.json: tagline (the text the main menu's Share sends)
+msgid "An active, touch-first pixel-art fishing game set in the world of #HusbandOutWorld."
+msgstr "เกมตกปลาพิกเซลอาร์ตแบบแอ็กทีฟ ออกแบบมาเพื่อจอสัมผัสเป็นหลัก ในโลกของ #HusbandOutWorld"
+
+#. data/credits.json: support_text
+msgid "Brought to you by Deovandski, author of the #HusbandOutWorld series and CEO/Founder of Wizard Deo Solutions. Have fun! If you want to support me, buy the eBooks on Amazon, or host a West March D&D campaign using the World Lore."
+msgstr "นำเสนอโดย Deovandski ผู้เขียนซีรีส์ #HusbandOutWorld และ CEO/ผู้ก่อตั้ง Wizard Deo Solutions ขอให้สนุก! ถ้าอยากสนับสนุนผม ซื้ออีบุ๊กบน Amazon หรือจัดแคมเปญ D&D แบบเวสต์มาร์ชโดยใช้ข้อมูลโลกก็ได้"
+
+#. data/credits.json: support_screen.maker
+msgid "Brought to you by Deovandski, CEO/Founder of Wizard Deo Solutions, and Author of #HusbandOutWorld series!"
+msgstr "นำเสนอโดย Deovandski CEO/ผู้ก่อตั้ง Wizard Deo Solutions และผู้เขียนซีรีส์ #HusbandOutWorld!"
+
+#. data/credits.json: support_screen.series
+msgid "You can read everything for free on the official website! If you want to support the series, buy the eBooks on Amazon! Also spreading the word around is greatly appreciated! That's all we ask :)"
+msgstr "อ่านทุกอย่างได้ฟรีบนเว็บไซต์ทางการ! ถ้าอยากสนับสนุนซีรีส์ ซื้ออีบุ๊กบน Amazon ได้เลย! การช่วยบอกต่อก็ขอบคุณมาก! เราขอแค่นั้น :)"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Made by people"
+msgstr "สร้างโดยมนุษย์"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The #HusbandOutWorld world: its lore, places, characters and names (Deovandski)."
+msgstr "โลกของ #HusbandOutWorld: ข้อมูลโลก สถานที่ ตัวละคร และชื่อ (Deovandski)"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The series art (Mitsukiven and Feiourm)."
+msgstr "ภาพประกอบของซีรีส์ (Mitsukiven และ Feiourm)"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The game's idea, its rules and every design decision (Deovandski)."
+msgstr "ไอเดียของเกม กติกา และทุกการตัดสินใจด้านการออกแบบ (Deovandski)"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The final art, drawn by the illustrator over the placeholders."
+msgstr "ภาพสุดท้าย ที่นักวาดวาดทับภาพชั่วคราว"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Directing, playtesting and approving every change (Deovandski)."
+msgstr "การกำกับ ทดสอบเล่น และอนุมัติทุกการเปลี่ยนแปลง (Deovandski)"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Made with AI (Claude)"
+msgstr "สร้างด้วย AI (Claude)"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The game's code and tests, the website and the build."
+msgstr "โค้ดและการทดสอบของเกม เว็บไซต์ และการบิลด์"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The research, and the drafts of the white paper and the illustrator brief."
+msgstr "การค้นคว้า และฉบับร่างของไวต์เปเปอร์และบรีฟสำหรับนักวาด"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The placeholder art and sound effects, made in code until the final versions arrive."
+msgstr "ภาพและเสียงประกอบชั่วคราว ที่สร้างด้วยโค้ดจนกว่าเวอร์ชันสุดท้ายจะมาถึง"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The website's translations, marked as AI-translated."
+msgstr "คำแปลของเว็บไซต์ ซึ่งระบุว่าแปลด้วย AI"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Made with AI by Deovandski"
+msgstr "สร้างด้วย AI โดย Deovandski"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The music: his own tracks, made with Suno, an AI music generator."
+msgstr "เพลง: เพลงของเขาเอง ทำด้วย Suno เครื่องมือสร้างเพลงด้วย AI"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "AI Disclosure"
+msgstr "การเปิดเผยการใช้ AI"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "This project is built with an AI assistant, Claude (by Anthropic), working under the direction of Deovandski Skibinski Junior. This page says plainly which parts are human work, which parts the AI wrote, and how the two fit together. It follows the same approach as the Vraki West March Campaign's disclosure."
+msgstr "โปรเจกต์นี้สร้างขึ้นด้วยผู้ช่วย AI ชื่อ Claude (โดย Anthropic) ภายใต้การกำกับของ Deovandski Skibinski Junior หน้านี้บอกอย่างตรงไปตรงมาว่าส่วนไหนเป็นงานของมนุษย์ ส่วนไหน AI เขียน และทั้งสองทำงานร่วมกันอย่างไร โดยใช้แนวทางเดียวกับการเปิดเผยของ Vraki West March Campaign"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "At a glance"
+msgstr "ภาพรวม"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "In more detail"
+msgstr "รายละเอียดเพิ่มเติม"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The world is human-made. The #HusbandOutWorld world, its lore, kingdoms, characters and names come from Deovandski Skibinski Junior. The series illustrations are by Mitsukiven and Feiourm."
+msgstr "โลกสร้างโดยมนุษย์ โลก ข้อมูลโลก อาณาจักร ตัวละคร และชื่อของ #HusbandOutWorld มาจาก Deovandski Skibinski Junior ภาพประกอบของซีรีส์วาดโดย Mitsukiven และ Feiourm"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The game concept and design decisions are human. Deovandski set the concept (an active, touch-first fishing game in the world of Vraki), the rules (no seasons, day and night only as play time, no idle play, free with no ads or purchases, the fish-naming method) and every design decision recorded in the white paper (the fight box, one-to-two-finger play, the shadow pad and then the one box with an offset cursor, forgiveness settings, bait and tackle as the intended counter, the main loop, markets, loans and Hash fish)."
+msgstr "แนวคิดของเกมและการตัดสินใจด้านการออกแบบมาจากมนุษย์ Deovandski กำหนดแนวคิด (เกมตกปลาแบบแอ็กทีฟที่ออกแบบเพื่อจอสัมผัสเป็นหลักในโลกวรากี) กติกา (ไม่มีฤดูกาล กลางวันกลางคืนเป็นเพียงเวลาในการเล่น ไม่มีการเล่นแบบปล่อยทิ้งไว้ ฟรีโดยไม่มีโฆษณาหรือการซื้อ วิธีตั้งชื่อปลา) และทุกการตัดสินใจด้านการออกแบบที่บันทึกไว้ในไวต์เปเปอร์ (กล่องต่อสู้ การเล่นด้วยหนึ่งถึงสองนิ้ว แผ่นเงา แล้วต่อมาเป็นกล่องเดียวที่มีเคอร์เซอร์เยื้อง การตั้งค่าความผ่อนปรน เหยื่อและอุปกรณ์ในฐานะวิธีรับมือที่ตั้งใจไว้ ลูปหลัก ตลาด เงินกู้ และปลาแฮช)"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Much of the code and writing is AI-assisted. The research, the white paper drafts, the illustrator brief, the Godot code, the website and the build workflows were written by Claude following Deovandski's direction."
+msgstr "โค้ดและงานเขียนส่วนใหญ่ได้รับความช่วยเหลือจาก AI การค้นคว้า ฉบับร่างไวต์เปเปอร์ บรีฟสำหรับนักวาด โค้ด Godot เว็บไซต์ และเวิร์กโฟลว์การบิลด์ เขียนโดย Claude ตามการกำกับของ Deovandski"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Placeholder art and sound are made by the AI; final art is human. During pre-production, Claude draws the placeholder sprites, backgrounds and the intro webcomic in code (tools/mock_art.py, tools/world_map.py) and makes the placeholder sound effects in code too (tools/sound_gen.py; it made placeholder music as well, until Deovandski's tracks replaced it). The money icons are the series' own ball art, scaled down by code (tools/ball_icons.py). The project's illustrator draws the final art over those templates. In the game, Debug › Assets and Debug › Sounds show a light for every piece: AI (a placeholder), Illustrator WIP or Done!"
+msgstr "ภาพและเสียงชั่วคราวสร้างโดย AI ส่วนภาพสุดท้ายเป็นของมนุษย์ ระหว่างพรีโปรดักชัน Claude วาดสไปรต์ ฉากหลัง และเว็บคอมิกเปิดเรื่องแบบชั่วคราวด้วยโค้ด (tools/mock_art.py, tools/world_map.py) และสร้างเสียงประกอบชั่วคราวด้วยโค้ดเช่นกัน (tools/sound_gen.py; เคยทำเพลงชั่วคราวด้วย จนกระทั่งเพลงของ Deovandski มาแทน) ไอคอนเงินคือภาพบอลของซีรีส์เอง ย่อขนาดด้วยโค้ด (tools/ball_icons.py) นักวาดของโปรเจกต์วาดภาพสุดท้ายทับเทมเพลตเหล่านั้น ในเกม ดีบัก › แอสเซต และ ดีบัก › เสียง จะแสดงไฟให้ทุกชิ้น: AI (ชั่วคราว), นักวาดกำลังทำ หรือ เสร็จ!"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The soundtrack is AI-generated, by Deovandski. He makes all of the game's music with Suno, an AI music generator, and picks where each track plays."
+msgstr "ซาวด์แทร็กสร้างด้วย AI โดย Deovandski เขาทำเพลงทั้งหมดของเกมด้วย Suno เครื่องมือสร้างเพลงด้วย AI และเลือกว่าแต่ละเพลงจะเล่นที่ไหน"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The photos and series art on the game's Support us screen are Deovandski's own photo and the series' illustration, not AI."
+msgstr "ภาพถ่ายและภาพของซีรีส์ในหน้า สนับสนุนเรา ของเกม คือภาพถ่ายของ Deovandski เองและภาพประกอบของซีรีส์ ไม่ใช่ AI"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Translations are AI-written. The website's translations are written by Claude ahead of time, and every translated page says so in a banner."
+msgstr "คำแปลเขียนโดย AI คำแปลของเว็บไซต์เขียนโดย Claude ล่วงหน้า และทุกหน้าที่แปลจะบอกไว้ในแบนเนอร์"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "A human decides. Deovandski directs the work, reviews it and chooses what is committed. If something here contradicts the #HusbandOutWorld series, the series wins: please open an issue."
+msgstr "มนุษย์เป็นผู้ตัดสินใจ Deovandski กำกับงาน ตรวจทาน และเลือกสิ่งที่จะคอมมิต หากสิ่งใดในนี้ขัดกับซีรีส์ #HusbandOutWorld ให้ถือซีรีส์เป็นหลัก: โปรดเปิด issue"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Attribution statement"
+msgstr "คำแถลงการระบุที่มา"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "AI system: Claude, a large language model by Anthropic, used as an assistant with access to this repository and the #HusbandOutWorld repositories (from November 2026)."
+msgstr "ระบบ AI: Claude โมเดลภาษาขนาดใหญ่โดย Anthropic ใช้เป็นผู้ช่วยที่เข้าถึงรีโพนี้และรีโพของ #HusbandOutWorld ได้ (ตั้งแต่พฤศจิกายน 2026)"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Human contribution: the world, lore and characters; the series art; the game concept, requirements and design decisions; direction, playtesting and approval of the work; final art (illustrator)."
+msgstr "ส่วนของมนุษย์: โลก ข้อมูลโลก และตัวละคร; ภาพของซีรีส์; แนวคิด ข้อกำหนด และการตัดสินใจด้านการออกแบบของเกม; การกำกับ ทดสอบเล่น และอนุมัติงาน; ภาพสุดท้าย (นักวาด)"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "AI contribution: market and technical research; drafting the white paper and the illustrator brief; writing the Godot project, tests, website and workflows; placeholder art, sounds and music; the website's translations."
+msgstr "ส่วนของ AI: การค้นคว้าด้านตลาดและเทคนิค; ร่างไวต์เปเปอร์และบรีฟสำหรับนักวาด; เขียนโปรเจกต์ Godot การทดสอบ เว็บไซต์ และเวิร์กโฟลว์; ภาพ เสียง และเพลงชั่วคราว; คำแปลของเว็บไซต์"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "AI system (music): Suno, an AI music generator, used by Deovandski to make the soundtrack (from December 2026)."
+msgstr "ระบบ AI (เพลง): Suno เครื่องมือสร้างเพลงด้วย AI ที่ Deovandski ใช้ทำซาวด์แทร็ก (ตั้งแต่ธันวาคม 2026)"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Accountability: Deovandski Skibinski Junior."
+msgstr "ผู้รับผิดชอบ: Deovandski Skibinski Junior"

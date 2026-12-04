@@ -1,0 +1,3415 @@
+# Sinoi the Fisherman: the game's strings in हिन्दी.
+# Written with tools/game_i18n.py from messages.pot (#212); see CLAUDE.md, "Translations".
+msgid ""
+msgstr ""
+"Project-Id-Version: Sinoi the Fisherman\n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: scripts/achievements_screen.gd
+#: scripts/ai_info_screen.gd
+#: scripts/play_map.gd
+#: scripts/support_screen.gd
+msgid "< Home"
+msgstr "< होम"
+
+#: scripts/achievements_screen.gd
+#: scripts/main.gd
+msgid "Achievements"
+msgstr "उपलब्धियाँ"
+
+#: scripts/achievements_screen.gd
+#, c-format
+msgid "%d of %d"
+msgstr "%d / %d"
+
+#: scripts/achievements_screen.gd
+#, c-format
+msgid "Unlocked %s"
+msgstr "खुली: %s"
+
+#: scripts/ai_disclosure_screen.gd
+msgid "< AI info"
+msgstr "< AI जानकारी"
+
+#: scripts/ai_disclosure_screen.gd
+msgid "Open it on the website"
+msgstr "वेबसाइट पर खोलें"
+
+#: scripts/ai_info_screen.gd
+#: scripts/main.gd
+msgid "AI info"
+msgstr "AI जानकारी"
+
+#: scripts/ai_info_screen.gd
+msgid "This game is made by people, with help from an AI assistant, Claude (by Anthropic). In short:"
+msgstr "यह गेम इंसानों ने बनाया है, एक AI सहायक, Claude (Anthropic का), की मदद से। संक्षेप में:"
+
+#: scripts/ai_info_screen.gd
+msgid "Read the full AI disclosure"
+msgstr "AI के बारे में पूरा खुलासा पढ़ें"
+
+#: scripts/assets_screen.gd
+#: scripts/debug_menu.gd
+#: scripts/journal_screen.gd
+#: scripts/sounds_screen.gd
+#: scripts/ui/ui_parts.gd
+#: scripts/world_map.gd
+msgid "< Back"
+msgstr "< वापस"
+
+#: scripts/assets_screen.gd
+msgid "Assets"
+msgstr "एसेट"
+
+#: scripts/assets_screen.gd
+#, c-format
+msgid "AI %d · WIP %d · Done %d"
+msgstr "AI %d · चल रहा %d · पूरा %d"
+
+#: scripts/assets_screen.gd
+#, c-format
+msgid "%s (%d)"
+msgstr "%s (%d)"
+
+#: scripts/assets_screen.gd
+#: scripts/play_map.gd
+#: scripts/trip_screen.gd
+msgid "Night"
+msgstr "रात"
+
+#: scripts/assets_screen.gd
+#: scripts/play_map.gd
+#: scripts/trip_screen.gd
+msgid "Day"
+msgstr "दिन"
+
+#: scripts/assets_screen.gd
+msgid "No art here yet"
+msgstr "यहाँ अभी कोई चित्र नहीं"
+
+#: scripts/assets_screen.gd
+#, c-format
+msgid "%d frame"
+msgid_plural "%d frames"
+msgstr[0] "%d फ़्रेम"
+msgstr[1] "%d फ़्रेम"
+
+#: scripts/autoload/achievement_toasts.gd
+msgid "Achievement unlocked"
+msgstr "उपलब्धि खुली"
+
+#: scripts/autoload/save_manager.gd
+msgid "That file is too big to be a save."
+msgstr "यह फ़ाइल सेव होने के लिए बहुत बड़ी है।"
+
+#: scripts/autoload/save_manager.gd
+msgid "That file isn't valid save data (not JSON)."
+msgstr "यह फ़ाइल मान्य सेव डेटा नहीं है (JSON नहीं)।"
+
+#: scripts/autoload/save_manager.gd
+msgid "That JSON isn't a Sinoi the Fisherman save."
+msgstr "यह JSON Sinoi the Fisherman का सेव नहीं है।"
+
+#: scripts/autoload/save_manager.gd
+msgid "That save has no version number."
+msgstr "इस सेव में कोई वर्शन नंबर नहीं है।"
+
+#: scripts/autoload/save_manager.gd
+msgid "That save comes from a newer version of the game. Update the game first."
+msgstr "यह सेव गेम के नए वर्शन का है। पहले गेम अपडेट करें।"
+
+#: scripts/autoload/save_manager.gd
+msgid "Save loaded."
+msgstr "सेव लोड हो गया।"
+
+#: scripts/autoload/save_manager.gd
+#, c-format
+msgid "Save downloaded as %s."
+msgstr "सेव %s के रूप में डाउनलोड हुआ।"
+
+#: scripts/autoload/save_manager.gd
+#: scripts/debug_menu.gd
+msgid "Export save"
+msgstr "सेव एक्सपोर्ट करें"
+
+#: scripts/autoload/save_manager.gd
+msgid "JSON save"
+msgstr "JSON सेव"
+
+#: scripts/autoload/save_manager.gd
+msgid "Export cancelled."
+msgstr "एक्सपोर्ट रद्द हुआ।"
+
+#: scripts/autoload/save_manager.gd
+msgid "Save exported."
+msgstr "सेव एक्सपोर्ट हो गया।"
+
+#: scripts/autoload/save_manager.gd
+msgid "Save copied to the clipboard. Paste it into a .json file to keep it."
+msgstr "सेव क्लिपबोर्ड पर कॉपी हो गया। इसे रखने के लिए किसी .json फ़ाइल में पेस्ट करें।"
+
+#: scripts/autoload/save_manager.gd
+#: scripts/debug_menu.gd
+msgid "Import save"
+msgstr "सेव इंपोर्ट करें"
+
+#: scripts/autoload/save_manager.gd
+msgid "Import cancelled."
+msgstr "इंपोर्ट रद्द हुआ।"
+
+#: scripts/autoload/save_manager.gd
+msgid "Couldn't open that file. Try copying the save text and using Paste save."
+msgstr "वह फ़ाइल नहीं खुली। सेव का टेक्स्ट कॉपी करके 'सेव पेस्ट करें' आज़माएँ।"
+
+#: scripts/backpack/backpack_view.gd
+msgid "No room to turn it here"
+msgstr "यहाँ घुमाने की जगह नहीं"
+
+#: scripts/backpack/backpack_view.gd
+msgid "It doesn't fit there"
+msgstr "वहाँ नहीं समाता"
+
+#: scripts/backpack/backpack_view.gd
+msgid "Nothing in hand"
+msgstr "हाथ में कुछ नहीं"
+
+#: scripts/backpack/backpack_view.gd
+#, c-format
+msgid "+%d more"
+msgstr "+%d और"
+
+#: scripts/backpack/pack_overlay.gd
+#: scripts/backpack_test.gd
+msgid "Turn"
+msgstr "घुमाएँ"
+
+#: scripts/backpack/pack_overlay.gd
+#: scripts/backpack_test.gd
+#: scripts/trip_screen.gd
+msgid "Throw back"
+msgstr "वापस छोड़ें"
+
+#: scripts/backpack/pack_overlay.gd
+#: scripts/barter_screen.gd
+#: scripts/ui/settings_panel.gd
+msgid "Done"
+msgstr "हो गया"
+
+#: scripts/backpack/pack_overlay.gd
+#, c-format
+msgid "Backpack %d/%d cells"
+msgstr "बैकपैक %d/%d खाने"
+
+#: scripts/backpack/pack_overlay.gd
+msgid "Drag the fish into the backpack, or throw it back."
+msgstr "मछली को बैकपैक में खींचें, या वापस छोड़ दें।"
+
+#: scripts/backpack_test.gd
+#, c-format
+msgid "Backpack %d x %d"
+msgstr "बैकपैक %d × %d"
+
+#: scripts/backpack_test.gd
+#, c-format
+msgid "Add %s"
+msgstr "%s जोड़ें"
+
+#: scripts/backpack_test.gd
+msgid "Empty"
+msgstr "खाली करें"
+
+#: scripts/backpack_test.gd
+msgid "Drag it into the backpack"
+msgstr "बैकपैक में खींचें"
+
+#: scripts/backpack_test.gd
+#, c-format
+msgid "%d/%d cells, about"
+msgstr "%d/%d खाने, लगभग"
+
+#: scripts/backpack_test.gd
+#: scripts/fish_test.gd
+#: scripts/touch_test.gd
+msgid "Results copied"
+msgstr "नतीजे कॉपी हुए"
+
+#: scripts/balls.gd
+#, c-format
+msgid "%.1f pearls"
+msgstr "%.1f पर्ल"
+
+#: scripts/balls.gd
+#, c-format
+msgid "%d pearl"
+msgid_plural "%d pearls"
+msgstr[0] "%d पर्ल"
+msgstr[1] "%d पर्ल"
+
+#: scripts/barter_screen.gd
+#: scripts/calendar_screen.gd
+#: scripts/embassy_screen.gd
+#: scripts/inn_screen.gd
+#: scripts/market_screen.gd
+#: scripts/roundie_screen.gd
+#: scripts/shark_screen.gd
+#: scripts/sinoi_screen.gd
+#: scripts/trip_screen.gd
+msgid "< Map"
+msgstr "< नक्शा"
+
+#: scripts/barter_screen.gd
+#: scripts/play_map.gd
+msgid "Barter with a Cruro"
+msgstr "क्रूरो से अदला-बदली"
+
+#: scripts/barter_screen.gd
+msgid "*grunt*"
+msgstr "*घुर्र*"
+
+#: scripts/barter_screen.gd
+msgid "Cruros can't talk, but this one writes. Today's trades, from his journal:"
+msgstr "क्रूरो बोल नहीं सकते, पर यह लिखता है। आज के सौदे, इसकी कॉपी से:"
+
+#: scripts/barter_screen.gd
+msgid "A Hash fish counts as half: not every Cruro wants to eat one. Fish he gives go in your backpack."
+msgstr "हैश मछली आधी गिनी जाती है: हर क्रूरो उसे खाना नहीं चाहता। वह जो मछली देता है, वो आपके बैकपैक में जाती है।"
+
+#: scripts/barter_screen.gd
+#, c-format
+msgid "%d %s for %s"
+msgstr "%d %s के बदले %s"
+
+#: scripts/barter_screen.gd
+msgid "Trade"
+msgstr "अदला-बदली"
+
+#: scripts/barter_screen.gd
+#, c-format
+msgid "Have %s/%d"
+msgstr "पास %s/%d"
+
+#: scripts/barter_screen.gd
+#, c-format
+msgid "a %s %s"
+msgstr "एक %s %s"
+
+#: scripts/barter_screen.gd
+#, c-format
+msgid "Traded. The %s is in your backpack's hand: pack it on the map."
+msgstr "सौदा हो गया। %s आपके बैकपैक के हाथ में है: नक्शे पर उसे जमा लें।"
+
+#: scripts/barter_screen.gd
+#, c-format
+msgid "Traded for the %s. %s Any market buys it."
+msgstr "%s के बदले सौदा हुआ। %s कोई भी बाज़ार इसे ख़रीदता है।"
+
+#: scripts/bedtime.gd
+#, c-format
+msgid "Home in %s"
+msgstr "%s में घर"
+
+#: scripts/bedtime.gd
+msgid "Under the stars"
+msgstr "तारों के नीचे"
+
+#: scripts/bedtime.gd
+msgid "*ptoo*"
+msgstr "*थू*"
+
+#: scripts/bedtime.gd
+#: scripts/intro.gd
+msgid "z"
+msgstr "z"
+
+#: scripts/bedtime.gd
+#: scripts/intro.gd
+msgid "Z"
+msgstr "Z"
+
+#: scripts/bedtime.gd
+msgid "Tap to wake up"
+msgstr "जागने के लिए टैप करें"
+
+#: scripts/calendar_screen.gd
+#: scripts/play_map.gd
+msgid "Calendar"
+msgstr "कैलेंडर"
+
+#: scripts/calendar_screen.gd
+msgid "Month before"
+msgstr "पिछला महीना"
+
+#: scripts/calendar_screen.gd
+msgid "Month after"
+msgstr "अगला महीना"
+
+#: scripts/calendar_screen.gd
+#, c-format
+msgid "%s, %d %s"
+msgstr "%s, %d %s"
+
+#: scripts/calendar_screen.gd
+#, c-format
+msgid "%d fish on %d days this month"
+msgstr "इस महीने %d मछलियाँ, %d दिनों में"
+
+#: scripts/calendar_screen.gd
+msgid "No fish caught this month yet"
+msgstr "इस महीने अभी कोई मछली नहीं पकड़ी"
+
+#: scripts/debug_menu.gd
+#: scripts/main.gd
+msgid "Debug"
+msgstr "डिबग"
+
+#: scripts/debug_menu.gd
+msgid "Test screens"
+msgstr "टेस्ट स्क्रीन"
+
+#: scripts/debug_menu.gd
+msgid "Fish test"
+msgstr "मछली टेस्ट"
+
+#: scripts/debug_menu.gd
+msgid "Fight box: try the modes"
+msgstr "फ़ाइट बॉक्स: मोड आज़माएँ"
+
+#: scripts/debug_menu.gd
+msgid "Backpack test"
+msgstr "बैकपैक टेस्ट"
+
+#: scripts/debug_menu.gd
+msgid "World map"
+msgstr "दुनिया का नक्शा"
+
+#: scripts/debug_menu.gd
+#: scripts/journal_screen.gd
+#: scripts/sinoi_screen.gd
+msgid "Journal"
+msgstr "डायरी"
+
+#: scripts/debug_menu.gd
+msgid "Assets: all the art"
+msgstr "एसेट: सारे चित्र"
+
+#: scripts/debug_menu.gd
+msgid "Intro (webcomic)"
+msgstr "इंट्रो (वेबकॉमिक)"
+
+#: scripts/debug_menu.gd
+msgid "Sounds: music and effects"
+msgstr "आवाज़ें: संगीत और इफ़ेक्ट"
+
+#: scripts/debug_menu.gd
+msgid "Save"
+msgstr "सेव"
+
+#: scripts/debug_menu.gd
+msgid "Reset save"
+msgstr "सेव रीसेट करें"
+
+#: scripts/debug_menu.gd
+msgid "Paste save"
+msgstr "सेव पेस्ट करें"
+
+#: scripts/debug_menu.gd
+msgid "Save reset."
+msgstr "सेव रीसेट हो गया।"
+
+#: scripts/embassy_screen.gd
+#: scripts/play_map.gd
+msgid "Forway embassy"
+msgstr "फ़ॉरवे दूतावास"
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "%s embassy. Forway lends, and pays bounties on Hash fish."
+msgstr "%s दूतावास। फ़ॉरवे क़र्ज़ देता है, और हैश मछलियों पर इनाम देता है।"
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "Closed: it's Forrday, the rest day. The embassy opens again tomorrow: %s"
+msgstr "बंद: आज फ़ॉरडे है, आराम का दिन। दूतावास कल फिर खुलेगा: %s"
+
+#: scripts/embassy_screen.gd
+msgid "Forway loan"
+msgstr "फ़ॉरवे क़र्ज़"
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "You owe Forway %s"
+msgstr "आप पर फ़ॉरवे का %s बकाया है"
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "It grows %d%% a day. %d%% of everything you sell or hand in goes to Forway until it's paid."
+msgstr "यह हर दिन %d%% बढ़ता है। चुकाने तक, आप जो कुछ बेचें या सौंपें उसका %d%% फ़ॉरवे को जाता है।"
+
+#: scripts/embassy_screen.gd
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Pay it all: %s"
+msgstr "पूरा चुकाएँ: %s"
+
+#: scripts/embassy_screen.gd
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Pay what you have: %s"
+msgstr "जितना है उतना चुकाएँ: %s"
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "One loan at a time, %d%% a day. Until it's paid, %d%% of everything you sell or hand in goes to Forway."
+msgstr "एक बार में एक क़र्ज़, %d%% रोज़। चुकाने तक, आप जो कुछ बेचें या सौंपें उसका %d%% फ़ॉरवे को जाता है।"
+
+#: scripts/embassy_screen.gd
+msgid "The guard has heard about Itanema. Forway can lend you what you're short of paying the loan sharks."
+msgstr "पहरेदार ने इटानेमा के बारे में सुना है। सूदख़ोरों को चुकाने में जो कम पड़े, फ़ॉरवे उधार दे सकता है।"
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "Borrow the ransom: %s"
+msgstr "फिरौती उधार लें: %s"
+
+#: scripts/embassy_screen.gd
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Borrow %s"
+msgstr "%s उधार लें"
+
+#: scripts/embassy_screen.gd
+msgid "Today's Hash bounties"
+msgstr "आज के हैश इनाम"
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "Reward: %s"
+msgstr "इनाम: %s"
+
+#: scripts/embassy_screen.gd
+msgid "Paid"
+msgstr "चुकाया"
+
+#: scripts/embassy_screen.gd
+msgid "Hand in"
+msgstr "सौंपें"
+
+#: scripts/embassy_screen.gd
+msgid "Bring one"
+msgstr "एक लेकर आएँ"
+
+#: scripts/embassy_screen.gd
+msgid "New bounties every day, and every embassy posts its own."
+msgstr "हर दिन नए इनाम, और हर दूतावास के अपने।"
+
+#: scripts/fight/fight_stage.gd
+msgid "Finger right on the box"
+msgstr "उंगली ठीक बॉक्स पर"
+
+#: scripts/fight/fight_stage.gd
+msgid "Finger under the box"
+msgstr "उंगली बॉक्स के नीचे"
+
+#: scripts/fight/fight_stage.gd
+msgid "Touch under the box to start"
+msgstr "शुरू करने के लिए बॉक्स के नीचे छुएँ"
+
+#: scripts/fight/fight_stage.gd
+msgid "Touch the box to start"
+msgstr "शुरू करने के लिए बॉक्स छुएँ"
+
+#: scripts/fight/fight_stage.gd
+#, c-format
+msgid "Starting in %d..."
+msgstr "%d में शुरू..."
+
+#: scripts/fight/modes/beat_notes.gd
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Miss"
+msgstr "चूक"
+
+#: scripts/fight/modes/beat_notes.gd
+msgid "Follow the ball"
+msgstr "गेंद के पीछे चलें"
+
+#: scripts/fight/modes/beat_notes.gd
+msgid "Break"
+msgstr "टूट गया"
+
+#: scripts/fight/modes/beat_notes.gd
+#: scripts/fish_test.gd
+#: scripts/touch_test.gd
+msgid "OK"
+msgstr "ठीक"
+
+#: scripts/fight/modes/beat_notes.gd
+msgid "Early"
+msgstr "जल्दी"
+
+#: scripts/fight/modes/beat_notes.gd
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Perfect"
+msgstr "परफ़ेक्ट"
+
+#: scripts/fight/modes/beat_notes.gd
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Good"
+msgstr "अच्छा"
+
+#: scripts/fight/modes/cast_length.gd
+#: scripts/fight/modes/slingshot_cast.gd
+msgid "Perfect!"
+msgstr "परफ़ेक्ट!"
+
+#: scripts/fight/modes/cast_length.gd
+#: scripts/fight/modes/slingshot_cast.gd
+msgid "In!"
+msgstr "अंदर!"
+
+#: scripts/fight/modes/cast_length.gd
+msgid "Too short"
+msgstr "बहुत छोटा"
+
+#: scripts/fight/modes/cast_length.gd
+msgid "Too long"
+msgstr "बहुत लंबा"
+
+#: scripts/fight/modes/cast_length.gd
+#: scripts/fight/modes/slingshot_cast.gd
+msgid "It swam off"
+msgstr "वह तैर कर चली गई"
+
+#: scripts/fight/modes/coral_spiral.gd
+msgid "Dive!"
+msgstr "गोता!"
+
+#: scripts/fight/modes/coral_spiral.gd
+msgid "Ouch!"
+msgstr "आह!"
+
+#: scripts/fight/modes/coral_spiral.gd
+msgid "Turn the coral!"
+msgstr "मूंगा घुमाएँ!"
+
+#: scripts/fight/modes/crab_thieves.gd
+msgid "A bite out of your fish!"
+msgstr "आपकी मछली का एक टुकड़ा काट लिया!"
+
+#: scripts/fight/modes/crab_thieves.gd
+msgid "Bonk!"
+msgstr "धप!"
+
+#: scripts/fight/modes/current_crossing.gd
+msgid "Across!"
+msgstr "पार!"
+
+#: scripts/fight/modes/current_crossing.gd
+#: scripts/fight/modes/deep_drop.gd
+msgid "Bump!"
+msgstr "टक्कर!"
+
+#: scripts/fight/modes/current_crossing.gd
+msgid "The current pulls: keep going!"
+msgstr "धारा खींच रही है: बढ़ते रहें!"
+
+#: scripts/fight/modes/deep_drop.gd
+#, c-format
+msgid "%d m"
+msgstr "%d मी"
+
+#: scripts/fight/modes/depth_lane.gd
+msgid "Follow the lane"
+msgstr "लेन के साथ चलें"
+
+#: scripts/fight/modes/harpoon_swing.gd
+msgid "Bullseye!"
+msgstr "बिल्कुल निशाने पर!"
+
+#: scripts/fight/modes/harpoon_swing.gd
+msgid "Hit!"
+msgstr "निशाना!"
+
+#: scripts/fight/modes/harpoon_swing.gd
+#: scripts/fight/modes/shadow_taps.gd
+#: scripts/fight/modes/slingshot_cast.gd
+msgid "Missed"
+msgstr "चूक गए"
+
+#: scripts/fight/modes/harpoon_swing.gd
+msgid "It dove!"
+msgstr "वह गोता लगा गई!"
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Nothing's interested"
+msgstr "किसी को दिलचस्पी नहीं"
+
+#: scripts/fight/modes/ice_jig.gd
+#: scripts/fight/modes/reef_slide.gd
+msgid "Hooked!"
+msgstr "फँस गई!"
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Snap!"
+msgstr "चट!"
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Up through the ice!"
+msgstr "बर्फ़ के पार ऊपर!"
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Spooked it"
+msgstr "डरा दिया"
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Flick!"
+msgstr "झटका!"
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Slow"
+msgstr "धीरे"
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Faster"
+msgstr "तेज़"
+
+#: scripts/fight/modes/knot_tying.gd
+msgid "A neat knot!"
+msgstr "बढ़िया गाँठ!"
+
+#: scripts/fight/modes/knot_tying.gd
+msgid "Too slow"
+msgstr "बहुत धीमा"
+
+#: scripts/fight/modes/knot_tying.gd
+msgid "Slipped"
+msgstr "फिसल गया"
+
+#: scripts/fight/modes/knot_tying.gd
+msgid "Trace the knot"
+msgstr "गाँठ पर चलें"
+
+#: scripts/fight/modes/leap_hold.gd
+msgid "Back into the wave!"
+msgstr "लहर में वापस!"
+
+#: scripts/fight/modes/line_guard.gd
+#: scripts/fight/modes/river_run.gd
+msgid "Snag!"
+msgstr "अटक गया!"
+
+#: scripts/fight/modes/net_sweep.gd
+msgid "Ouch! Spiny!"
+msgstr "आह! काँटे!"
+
+#: scripts/fight/modes/net_sweep.gd
+msgid "Combo!"
+msgstr "कॉम्बो!"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "CRANK IT!"
+msgstr "घुमाओ!"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "RUN!"
+msgstr "भागो!"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "SNAP!"
+msgstr "चट!"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Cranking!"
+msgstr "घुमा रहे हैं!"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Onto the disc!"
+msgstr "डिस्क पर!"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Faster!"
+msgstr "और तेज़!"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Ease off!"
+msgstr "ढीला छोड़ें!"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Let it run..."
+msgstr "उसे भागने दें..."
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Reeling"
+msgstr "रील कर रहे हैं"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Spin clockwise"
+msgstr "घड़ी की दिशा में घुमाएँ"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Other way!"
+msgstr "उल्टी तरफ़!"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Too fast!"
+msgstr "बहुत तेज़!"
+
+#: scripts/fight/modes/river_run.gd
+msgid "Nice!"
+msgstr "शाबाश!"
+
+#: scripts/fight/modes/scale_colours.gd
+msgid "Wrong colour!"
+msgstr "ग़लत रंग!"
+
+#: scripts/fight/modes/scale_colours.gd
+msgid "Dropped!"
+msgstr "गिर गई!"
+
+#: scripts/fight/modes/shadow_taps.gd
+#: scripts/ui/festival_notice.gd
+msgid "Got it"
+msgstr "मिल गई"
+
+#: scripts/fight/modes/shadow_taps.gd
+msgid "Just a ripple"
+msgstr "बस एक लहर"
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Shake!"
+msgstr "हिलाएँ!"
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Rub back and forth!"
+msgstr "आगे-पीछे रगड़ें!"
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Great shaking!"
+msgstr "बढ़िया हिलाया!"
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Harder fills faster!"
+msgstr "जितना ज़ोर, उतनी जल्दी भरे!"
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Harder!"
+msgstr "और ज़ोर से!"
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Shake the phone"
+msgstr "फ़ोन हिलाएँ"
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Rub back and forth"
+msgstr "आगे-पीछे रगड़ें"
+
+#: scripts/fight/modes/slide_guide.gd
+msgid "Back on the ring!"
+msgstr "छल्ले पर वापस!"
+
+#: scripts/fight/modes/spinning_snag.gd
+msgid "Clash!"
+msgstr "भिड़ंत!"
+
+#: scripts/fight/modes/spinning_snag.gd
+msgid "Tied!"
+msgstr "बंध गई!"
+
+#: scripts/fight/modes/spinning_snag.gd
+msgid "It's loosening"
+msgstr "ढीली हो रही है"
+
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Half"
+msgstr "आधा"
+
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Drumroll! Tap fast!"
+msgstr "ढोल की थाप! जल्दी टैप करें!"
+
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Centre and edge at once!"
+msgstr "बीच और किनारा एक साथ!"
+
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Wrong"
+msgstr "ग़लत"
+
+#: scripts/fight/modes/tire_it_out.gd
+msgid "It ran for open water!"
+msgstr "वह खुले पानी की ओर भागी!"
+
+#: scripts/fight/modes/tire_it_out.gd
+msgid "Turned back!"
+msgstr "मुड़ गई!"
+
+#: scripts/fight/modes/tire_it_out.gd
+msgid "Too tired"
+msgstr "बहुत थकी"
+
+#: scripts/fight/modes/twin_drift.gd
+msgid "Both squares!"
+msgstr "दोनों खाने!"
+
+#: scripts/fight/modes/twin_drift.gd
+msgid "Index + middle finger"
+msgstr "तर्जनी + मध्यमा"
+
+#: scripts/fight/modes/twin_drift.gd
+msgid "Find the squares"
+msgstr "खाने ढूँढें"
+
+#: scripts/fight/modes/wake_trail.gd
+msgid "Follow the wake"
+msgstr "लहर के निशान पर चलें"
+
+#: scripts/fight/modes/wake_trail.gd
+msgid "Back in the wake!"
+msgstr "निशान पर वापस!"
+
+#: scripts/fight/modes/wake_trail.gd
+msgid "Wrong way!"
+msgstr "ग़लत दिशा!"
+
+#: scripts/fight/modes/wake_trail.gd
+msgid "Keep up!"
+msgstr "साथ बने रहें!"
+
+#: scripts/fight/modes/wave_ride.gd
+msgid "Smooth!"
+msgstr "सहज!"
+
+#: scripts/fight/modes/wave_ride.gd
+msgid "Splash!"
+msgstr "छपाक!"
+
+#: scripts/fight/modes/wave_ride.gd
+msgid "Too slow! Dive down the waves."
+msgstr "बहुत धीमे! लहरों के साथ गोता लगाएँ।"
+
+#: scripts/fight/modes/weed_cut.gd
+msgid "In the net!"
+msgstr "जाल में!"
+
+#: scripts/fight/modes/weed_cut.gd
+msgid "Missed the net"
+msgstr "जाल चूका"
+
+#: scripts/fight/modes/weed_cut.gd
+msgid "The weed dragged it off"
+msgstr "घास उसे खींच ले गई"
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "%d section"
+msgid_plural "%d sections"
+msgstr[0] "%d हिस्सा"
+msgstr[1] "%d हिस्से"
+
+#: scripts/fish_test.gd
+#: scripts/trip_screen.gd
+#, c-format
+msgid "Section %d/%d: %s"
+msgstr "हिस्सा %d/%d: %s"
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "\nStrong finish! Head start +%d%%"
+msgstr "\nशानदार अंत! बढ़त +%d%%"
+
+#: scripts/fish_test.gd
+#: scripts/trip_screen.gd
+#, c-format
+msgid "Caught %s!"
+msgstr "%s पकड़ी!"
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "+%s"
+msgstr "+%s"
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "Streak %d (best %d)"
+msgstr "लगातार %d (सबसे अच्छा %d)"
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "\nStreak of %d lost"
+msgstr "\n%d की लड़ी टूटी"
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "%s got away%s"
+msgstr "%s भाग गई%s"
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "Won %d Lost %d Streak %d Lv %.1f"
+msgstr "जीत %d हार %d लगातार %d स्तर %.1f"
+
+#: scripts/game_over.gd
+msgid "Game over"
+msgstr "खेल ख़त्म"
+
+#: scripts/game_over.gd
+msgid "The days ran out. Sinoi couldn't pay the loan sharks, and he never saw Itanema again."
+msgstr "दिन ख़त्म हो गए। सिनोई सूदख़ोरों को चुका नहीं सका, और फिर कभी इटानेमा को नहीं देख पाया।"
+
+#: scripts/game_over.gd
+#, c-format
+msgid "He fished for %d day."
+msgid_plural "He fished for %d days."
+msgstr[0] "उसने %d दिन मछली पकड़ी।"
+msgstr[1] "उसने %d दिन मछली पकड़ी।"
+
+#: scripts/game_over.gd
+msgid "Start again from zero"
+msgstr "शून्य से फिर शुरू करें"
+
+#: scripts/inn_screen.gd
+#: scripts/market_screen.gd
+#: scripts/play_map.gd
+#: scripts/trip_screen.gd
+msgid "Sleep"
+msgstr "सोएँ"
+
+#: scripts/inn_screen.gd
+#, c-format
+msgid "A bed for the night in %s. Energy now: %d of %d."
+msgstr "%s में एक रात का बिस्तर। अभी ऊर्जा: %d / %d।"
+
+#: scripts/inn_screen.gd
+#, c-format
+msgid "%s lasts until he sleeps again."
+msgstr "%s तब तक रहता है जब तक वह फिर से न सोए।"
+
+#: scripts/inn_screen.gd
+#: scripts/play_map.gd
+msgid "Sleep at home (free)"
+msgstr "घर पर सोएँ (मुफ़्त)"
+
+#: scripts/inn_screen.gd
+#, c-format
+msgid "Back home in %s, Sinoi sleeps for free and wakes with full energy."
+msgstr "%s में घर लौटकर सिनोई मुफ़्त सोता है और पूरी ऊर्जा के साथ जागता है।"
+
+#: scripts/inn_screen.gd
+#, c-format
+msgid "Wake with %d energy."
+msgstr "%d ऊर्जा के साथ जागें।"
+
+#: scripts/inn_screen.gd
+#, c-format
+msgid "Stay: %s"
+msgstr "ठहरना: %s"
+
+#: scripts/inn_screen.gd
+msgid "Sleep outside"
+msgstr "बाहर सोएँ"
+
+#: scripts/inn_screen.gd
+#, c-format
+msgid "Free, cold and hungry. Wake with %d energy."
+msgstr "मुफ़्त, ठंडा और भूखा। %d ऊर्जा के साथ जागें।"
+
+#: scripts/intro.gd
+#: scripts/itanema.gd
+msgid "Skip"
+msgstr "छोड़ें"
+
+#: scripts/intro.gd
+msgid "*yawn*"
+msgstr "*जम्हाई*"
+
+#: scripts/intro.gd
+msgid "*chew*"
+msgstr "*चबाना*"
+
+#: scripts/intro.gd
+msgid "Time to fish."
+msgstr "मछली पकड़ने का वक़्त।"
+
+#: scripts/itanema.gd
+msgid "Go on"
+msgstr "आगे"
+
+#: scripts/itanema.gd
+msgid "Sinoi. You were late, so we came by your house. Your girl is with us now."
+msgstr "सिनोई। तुम देर से आए, तो हम तुम्हारे घर चले गए। तुम्हारी बेटी अब हमारे पास है।"
+
+#: scripts/itanema.gd
+msgid "The loan sharks have Itanema."
+msgstr "सूदख़ोरों ने इटानेमा को उठा लिया है।"
+
+#: scripts/itanema.gd
+#, c-format
+msgid "Pay them everything you owe within %d day, by %s, or you'll never see her again."
+msgid_plural "Pay them everything you owe within %d days, by %s, or you'll never see her again."
+msgstr[0] "%d दिन के अंदर, %s तक, जो कुछ बकाया है सब चुका दो, वरना उसे फिर कभी नहीं देख पाओगे।"
+msgstr[1] "%d दिनों के अंदर, %s तक, जो कुछ बकाया है सब चुका दो, वरना उसे फिर कभी नहीं देख पाओगे।"
+
+#: scripts/itanema.gd
+msgid "Short of pearls? A Forway embassy can lend you the rest."
+msgstr "पर्ल कम हैं? फ़ॉरवे दूतावास बाक़ी उधार दे सकता है।"
+
+#: scripts/itanema.gd
+msgid "Winga mail for Sinoi"
+msgstr "सिनोई के लिए विंगा डाक"
+
+#: scripts/itanema.gd
+msgid "*crack*"
+msgstr "*चटाक*"
+
+#: scripts/itanema.gd
+msgid "Papa?"
+msgstr "पापा?"
+
+#: scripts/itanema.gd
+msgid "PAPA!"
+msgstr "पापा!"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "%d of %d fish found - %d caught in all"
+msgstr "%d / %d मछलियाँ मिलीं - कुल %d पकड़ीं"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Fish sense: %s"
+msgstr "मछली की समझ: %s"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Seen around %s. Not caught yet."
+msgstr "%s के आसपास दिखी। अभी पकड़ी नहीं।"
+
+#: scripts/journal_screen.gd
+msgid "Not caught yet."
+msgstr "अभी पकड़ी नहीं।"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Caught: %d   Best: %s"
+msgstr "पकड़ीं: %d   सबसे अच्छी: %s"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Biggest: %.1f cm (%s)"
+msgstr "सबसे बड़ी: %.1f सेमी (%s)"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Average payoff: %s"
+msgstr "औसत कमाई: %s"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "First caught: %s"
+msgstr "पहली बार पकड़ी: %s"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Region: %s"
+msgstr "इलाक़ा: %s"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Read more on %s"
+msgstr "%s पर और पढ़ें"
+
+#: scripts/main.gd
+msgid "A Husband Out of This World"
+msgstr "A Husband Out of This World"
+
+#: scripts/main.gd
+msgid "Sinoi the Fisherman"
+msgstr "Sinoi the Fisherman"
+
+#: scripts/main.gd
+#, c-format
+msgid "Pre-production build %s"
+msgstr "प्री-प्रोडक्शन बिल्ड %s"
+
+#: scripts/main.gd
+msgid "New version ready: tap to update"
+msgstr "नया वर्शन तैयार: अपडेट के लिए टैप करें"
+
+#: scripts/main.gd
+msgid "Play"
+msgstr "खेलें"
+
+#: scripts/main.gd
+#: scripts/support_screen.gd
+msgid "Support us"
+msgstr "हमारा साथ दें"
+
+#: scripts/main.gd
+msgid "Share"
+msgstr "शेयर करें"
+
+#: scripts/main.gd
+msgid "GitHub"
+msgstr "GitHub"
+
+#: scripts/main.gd
+msgid "Website"
+msgstr "वेबसाइट"
+
+#: scripts/main.gd
+#, c-format
+msgid "%s   Catches: %d"
+msgstr "%s   पकड़: %d"
+
+#: scripts/main.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "At %s"
+msgstr "%s में"
+
+#: scripts/main.gd
+#, c-format
+msgid "Sinoi the Fisherman: %s"
+msgstr "Sinoi the Fisherman: %s"
+
+#: scripts/map/inn.gd
+#, c-format
+msgid "+%d XP a fish"
+msgstr "हर मछली पर +%d XP"
+
+#: scripts/map/inn.gd
+#, c-format
+msgid "+%d fish sense"
+msgstr "+%d मछली की समझ"
+
+#: scripts/map/inn.gd
+#, c-format
+msgid "+%d%% market prices"
+msgstr "बाज़ार भाव +%d%%"
+
+#: scripts/map/seasons.gd
+#: scripts/map/weather.gd
+#, c-format
+msgid "More %s."
+msgstr "ज़्यादा %s।"
+
+#: scripts/map/seasons.gd
+#: scripts/map/weather.gd
+#, c-format
+msgid "Fewer %s."
+msgstr "कम %s।"
+
+#: scripts/map/seasons.gd
+#: scripts/map/weather.gd
+#, c-format
+msgid "No %s."
+msgstr "कोई %s नहीं।"
+
+#: scripts/map/travel.gd
+msgid "Too cold for Sinoi. He'll never go there."
+msgstr "सिनोई के लिए बहुत ठंडा। वह वहाँ कभी नहीं जाएगा।"
+
+#: scripts/map/travel.gd
+msgid "Too hot for Sinoi. He'll never go there."
+msgstr "सिनोई के लिए बहुत गर्म। वह वहाँ कभी नहीं जाएगा।"
+
+#: scripts/map/travel.gd
+msgid "Too dangerous for Sinoi. He'll never go there."
+msgstr "सिनोई के लिए बहुत ख़तरनाक। वह वहाँ कभी नहीं जाएगा।"
+
+#: scripts/map/travel.gd
+msgid "Shore"
+msgstr "किनारा"
+
+#. data/places.json: SweetLake.water
+#: scripts/map/travel.gd
+msgid "Lake"
+msgstr "झील"
+
+#: scripts/map/travel.gd
+msgid "River"
+msgstr "नदी"
+
+#: scripts/map/travel.gd
+msgid "Ocean"
+msgstr "समुद्र"
+
+#: scripts/map/vraki_date.gd
+#, c-format
+msgid "%dth"
+msgstr "%d"
+
+#: scripts/map/vraki_date.gd
+#, c-format
+msgid "%dst"
+msgstr "%d"
+
+#: scripts/map/vraki_date.gd
+#, c-format
+msgid "%dnd"
+msgstr "%d"
+
+#: scripts/map/vraki_date.gd
+#, c-format
+msgid "%drd"
+msgstr "%d"
+
+#: scripts/map/vraki_date.gd
+#, c-format
+msgid "%s %s, %d %s"
+msgstr "%s %s, %d %s"
+
+#: scripts/map/weather.gd
+msgid "Harder fights."
+msgstr "कठिन लड़ाइयाँ।"
+
+#: scripts/map/weather.gd
+msgid "Easier fights."
+msgstr "आसान लड़ाइयाँ।"
+
+#: scripts/map/weather.gd
+msgid "Hash fish"
+msgstr "हैश मछलियाँ"
+
+#: scripts/map/weather.gd
+msgid "Fish bite as usual."
+msgstr "मछलियाँ हमेशा की तरह काटती हैं।"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "%s market"
+msgstr "%s बाज़ार"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "%s. Prices change every day, and every market pays its own. Tap a fish to keep it."
+msgstr "%s। दाम हर दिन बदलते हैं, और हर बाज़ार अपना देता है। मछली रखने के लिए उस पर टैप करें।"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sell: %s"
+msgstr "बेचें: %s"
+
+#: scripts/market_screen.gd
+msgid "trophy"
+msgstr "ट्रॉफ़ी"
+
+#: scripts/market_screen.gd
+msgid "not wanted"
+msgstr "नहीं चाहिए"
+
+#: scripts/market_screen.gd
+msgid "Nothing to sell: the backpack is empty."
+msgstr "बेचने को कुछ नहीं: बैकपैक ख़ाली है।"
+
+#: scripts/market_screen.gd
+#: scripts/sinoi_screen.gd
+msgid "Trinkets"
+msgstr "छोटी चीज़ें"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sell 1 %s (%d left): %s"
+msgstr "1 %s बेचें (%d बची): %s"
+
+#: scripts/market_screen.gd
+msgid "Backpacks"
+msgstr "बैकपैक"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Yours: %s, %d x %d. %s"
+msgstr "आपका: %s, %d × %d। %s"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "%s, %d x %d. %s"
+msgstr "%s, %d × %d। %s"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Buy: %s"
+msgstr "ख़रीदें: %s"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sinoi now carries the %s."
+msgstr "सिनोई अब %s उठाए है।"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sold for %s."
+msgstr "%s में बिकी।"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sell %d fish: %s"
+msgid_plural "Sell %d fish: %s"
+msgstr[0] "%d मछली बेचें: %s"
+msgstr[1] "%d मछलियाँ बेचें: %s"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sold for %s; Forway took %s."
+msgstr "%s में बिकी; फ़ॉरवे ने %s लिए।"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Level %d: a skill point to spend"
+msgstr "स्तर %d: एक स्किल पॉइंट ख़र्च करने को"
+
+#: scripts/play_map.gd
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "Level %d"
+msgstr "स्तर %d"
+
+#: scripts/play_map.gd
+msgid "Today's weather here"
+msgstr "आज यहाँ का मौसम"
+
+#: scripts/play_map.gd
+msgid "Close"
+msgstr "बंद करें"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%s today. %s"
+msgstr "आज %s। %s"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%s: %s"
+msgstr "%s: %s"
+
+#: scripts/play_map.gd
+msgid "Sensed ahead:"
+msgstr "आगे का अंदाज़ा:"
+
+#: scripts/play_map.gd
+msgid "Its market buys Hash fish, and pays extra."
+msgstr "यहाँ का बाज़ार हैश मछलियाँ ख़रीदता है, और ज़्यादा देता है।"
+
+#: scripts/play_map.gd
+msgid "The White Roundie festival is on!"
+msgstr "व्हाइट राउंडी मेला शुरू हो गया!"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "The White Roundie festival starts in %d day."
+msgid_plural "The White Roundie festival starts in %d days."
+msgstr[0] "व्हाइट राउंडी मेला %d दिन में शुरू होगा।"
+msgstr[1] "व्हाइट राउंडी मेला %d दिनों में शुरू होगा।"
+
+#: scripts/play_map.gd
+msgid "A White Roundie is on the shore!"
+msgstr "किनारे पर एक व्हाइट राउंडी है!"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%s: %s, until he sleeps again."
+msgstr "%s: %s, जब तक वह फिर से न सोए।"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%s, until he sleeps again."
+msgstr "%s, जब तक वह फिर से न सोए।"
+
+#: scripts/play_map.gd
+msgid "Nothing to fish here yet."
+msgstr "यहाँ अभी पकड़ने को कुछ नहीं।"
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "Water: %s"
+msgstr "पानी: %s"
+
+#: scripts/play_map.gd
+msgid "Go fishing nearby"
+msgstr "पास में मछली पकड़ें"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Go fishing: %s"
+msgstr "मछली पकड़ने जाएँ: %s"
+
+#: scripts/play_map.gd
+msgid "Fish sense:"
+msgstr "मछली की समझ:"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Owe Forway %s"
+msgstr "फ़ॉरवे का बकाया %s"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Owe this region's shark %s"
+msgstr "इस इलाक़े के सूदख़ोर का बकाया %s"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Due in %d day."
+msgid_plural "Due in %d days."
+msgstr[0] "%d दिन में देय।"
+msgstr[1] "%d दिनों में देय।"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%d day late."
+msgid_plural "%d days late."
+msgstr[0] "%d दिन देर।"
+msgstr[1] "%d दिन देर।"
+
+#: scripts/play_map.gd
+msgid "Market"
+msgstr "बाज़ार"
+
+#: scripts/play_map.gd
+msgid "Market: buys Hash fish, and pays extra"
+msgstr "बाज़ार: हैश मछलियाँ ख़रीदता है, और ज़्यादा देता है"
+
+#: scripts/play_map.gd
+msgid "Inn"
+msgstr "सराय"
+
+#: scripts/play_map.gd
+msgid "Forway embassy: closed on Forrday"
+msgstr "फ़ॉरवे दूतावास: फ़ॉरडे को बंद"
+
+#: scripts/play_map.gd
+#: scripts/shark_screen.gd
+msgid "Loan shark"
+msgstr "सूदख़ोर"
+
+#: scripts/play_map.gd
+msgid "No way there from here."
+msgstr "यहाँ से वहाँ कोई रास्ता नहीं।"
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "%d circle"
+msgid_plural "%d circles"
+msgstr[0] "%d घेरा"
+msgstr[1] "%d घेरे"
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "Fishing: %s"
+msgstr "मछली: %s"
+
+#: scripts/play_map.gd
+msgid "Nothing to fish there yet."
+msgstr "वहाँ अभी पकड़ने को कुछ नहीं।"
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "Travel: %s"
+msgstr "सफ़र: %s"
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "Need %s (you have %s)"
+msgstr "%s चाहिए (आपके पास %s)"
+
+#: scripts/play_map.gd
+msgid "Sinoi is out of energy. Sleep first."
+msgstr "सिनोई की ऊर्जा ख़त्म है। पहले सोएँ।"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "A trip costs %s; you have %s."
+msgstr "एक फेरे का ख़र्च %s; आपके पास %s।"
+
+#: scripts/play_map.gd
+msgid "Short on pearls? The Forway embassy lends."
+msgstr "पर्ल कम हैं? फ़ॉरवे दूतावास उधार देता है।"
+
+#: scripts/play_map.gd
+#: scripts/sinoi_screen.gd
+msgid "Energy"
+msgstr "ऊर्जा"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Backpack: %d fish"
+msgid_plural "Backpack: %d fish"
+msgstr[0] "बैकपैक: %d मछली"
+msgstr[1] "बैकपैक: %d मछलियाँ"
+
+#: scripts/roundie_screen.gd
+msgid "White Roundie"
+msgstr "व्हाइट राउंडी"
+
+#: scripts/roundie_screen.gd
+msgid "Rub its belly"
+msgstr "इसका पेट सहलाएँ"
+
+#: scripts/roundie_screen.gd
+msgid "Rrrrmmmm..."
+msgstr "र्र्र्र्म्म्म..."
+
+#: scripts/roundie_screen.gd
+msgid "The shore is empty. White Roundies come up from Whiteland in winter."
+msgstr "किनारा ख़ाली है। व्हाइट राउंडीज़ सर्दियों में व्हाइटलैंड से ऊपर आते हैं।"
+
+#: scripts/roundie_screen.gd
+msgid "A White Roundie hauled itself onto the shore, all the way from Whiteland. It can't speak Vraki, but it eyes your backpack and points its snout at the sea."
+msgstr "एक व्हाइट राउंडी दूर व्हाइटलैंड से घिसटता हुआ किनारे पर आ गया है। वह व्राकी नहीं बोल सकता, पर आपके बैकपैक को घूरता है और थूथन से समुद्र की ओर इशारा करता है।"
+
+#: scripts/roundie_screen.gd
+msgid "It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."
+msgstr "उसका पेट भर गया है। वह पेट सहलवाने के लिए पीठ के बल लोट जाता है। शायद कल फिर खाए।"
+
+#: scripts/roundie_screen.gd
+#, c-format
+msgid "It will eat %d more fish today. The better the fish, the likelier it pays you back."
+msgid_plural "It will eat %d more fish today. The better the fish, the likelier it pays you back."
+msgstr[0] "आज वह %d और मछली खाएगा। मछली जितनी अच्छी, बदले में कुछ देने की उतनी ज़्यादा संभावना।"
+msgstr[1] "आज वह %d और मछलियाँ खाएगा। मछली जितनी अच्छी, बदले में कुछ देने की उतनी ज़्यादा संभावना।"
+
+#: scripts/roundie_screen.gd
+#, c-format
+msgid "Give: %s"
+msgstr "दें: %s"
+
+#: scripts/roundie_screen.gd
+msgid "Your backpack is empty. Go fishing and come back with something for it."
+msgstr "आपका बैकपैक ख़ाली है। मछली पकड़ने जाएँ और उसके लिए कुछ लेकर आएँ।"
+
+#: scripts/roundie_screen.gd
+msgid "Tap it to rub its belly."
+msgstr "उसका पेट सहलाने के लिए टैप करें।"
+
+#: scripts/roundie_screen.gd
+#, c-format
+msgid "It gulps the fish down, then nudges something across the sand to you: %s!"
+msgstr "वह मछली निगल जाता है, फिर रेत पर कुछ आपकी ओर सरका देता है: %s!"
+
+#: scripts/roundie_screen.gd
+msgid "It gulps the fish down and rumbles happily."
+msgstr "वह मछली निगल जाता है और ख़ुशी से घुरघुराता है।"
+
+#: scripts/shark_screen.gd
+msgid "Paid in full. \"A pleasure doing business.\" By nightfall Itanema is home, safe."
+msgstr "पूरा चुका दिया। \"आपसे धंधा करके मज़ा आया।\" रात होने से पहले इटानेमा सुरक्षित घर पहुँच गई।"
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "\"Your girl's fine. For now. Pay us everything by %s, or you won't see her again.\""
+msgstr "\"तुम्हारी बेटी ठीक है। अभी के लिए। %s तक सब चुका दो, वरना उसे फिर नहीं देख पाओगे।\""
+
+#: scripts/shark_screen.gd
+#: scripts/ui/danger_bar.gd
+msgid "Today is the last day."
+msgstr "आज आख़िरी दिन है।"
+
+#: scripts/shark_screen.gd
+#: scripts/ui/danger_bar.gd
+#, c-format
+msgid "%d day left."
+msgid_plural "%d days left."
+msgstr[0] "%d दिन बाक़ी।"
+msgstr[1] "%d दिन बाक़ी।"
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "You owe him %s"
+msgstr "आप पर उसका %s बकाया है"
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Grows %d%% a day. All of it is due in %d day."
+msgid_plural "Grows %d%% a day. All of it is due in %d days."
+msgstr[0] "रोज़ %d%% बढ़ता है। पूरा %d दिन में देय।"
+msgstr[1] "रोज़ %d%% बढ़ता है। पूरा %d दिनों में देय।"
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Grows %d%% a day. It's %d day late."
+msgid_plural "Grows %d%% a day. It's %d days late."
+msgstr[0] "रोज़ %d%% बढ़ता है। %d दिन देर हो चुकी है।"
+msgstr[1] "रोज़ %d%% बढ़ता है। %d दिन देर हो चुकी है।"
+
+#: scripts/shark_screen.gd
+msgid "\"Need pearls? No questions, no shares. Just one signature, in blood.\""
+msgstr "\"पर्ल चाहिए? कोई सवाल नहीं, कोई हिस्सा नहीं। बस एक दस्तख़त, ख़ून से।\""
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "One loan in this region, %d%% a day, signed in blood. Nothing is taken from your sales: pay it all back here within %d days."
+msgstr "इस इलाक़े में एक क़र्ज़, रोज़ %d%%, ख़ून से दस्तख़त। आपकी बिक्री से कुछ नहीं कटता: %d दिनों में यहीं सब चुका दें।"
+
+#: scripts/shark_screen.gd
+msgid "Nari Gel"
+msgstr "नरी जेल"
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Fakes Sinoi's looks for %d night: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
+msgid_plural "Fakes Sinoi's looks for %d nights: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
+msgstr[0] "%d रात के लिए सिनोई का रूप बदल देता है: देर के दिन गिने जाने बंद हो जाते हैं। हर जेल सूदख़ोरों को और नाराज़ करता है, और जब ख़तरा ज़्यादा हो तो वे उसे फिर भी ढूँढ लेते हैं।"
+msgstr[1] "%d रातों के लिए सिनोई का रूप बदल देता है: देर के दिन गिने जाने बंद हो जाते हैं। हर जेल सूदख़ोरों को और नाराज़ करता है, और जब ख़तरा ज़्यादा हो तो वे उसे फिर भी ढूँढ लेते हैं।"
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Buy Nari Gel: %s"
+msgstr "नरी जेल ख़रीदें: %s"
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Other regions' sharks are owed %s."
+msgstr "दूसरे इलाक़ों के सूदख़ोरों का बकाया %s।"
+
+#: scripts/sinoi_screen.gd
+msgid "Sinoi"
+msgstr "सिनोई"
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "%d / %d XP to level %d. A fish is %d XP, a Hash fish %d."
+msgstr "%d / %d XP, स्तर %d तक। एक मछली %d XP, एक हैश मछली %d।"
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "%d skill point to spend"
+msgid_plural "%d skill points to spend"
+msgstr[0] "ख़र्च करने को %d स्किल पॉइंट"
+msgstr[1] "ख़र्च करने को %d स्किल पॉइंट"
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "%d energy bars after a night's sleep (+%d a point)."
+msgstr "रात की नींद के बाद %d ऊर्जा बार (हर पॉइंट पर +%d)।"
+
+#: scripts/sinoi_screen.gd
+msgid "Bartering"
+msgstr "मोल-भाव"
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "Markets pay %d%% more; loan rates %d%% lower (a point: +%d%%, -%d%%)."
+msgstr "बाज़ार %d%% ज़्यादा देते हैं; क़र्ज़ की दर %d%% कम (हर पॉइंट: +%d%%, -%d%%)।"
+
+#: scripts/sinoi_screen.gd
+msgid "A sense for where and when one more fish bites, and the weather one more day ahead, a point."
+msgstr "हर पॉइंट पर: एक और मछली कहाँ और कब काटती है इसकी समझ, और एक दिन आगे का मौसम।"
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "Known: %s."
+msgstr "पता है: %s।"
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "Weather: %d day ahead."
+msgid_plural "Weather: %d days ahead."
+msgstr[0] "मौसम: %d दिन आगे तक।"
+msgstr[1] "मौसम: %d दिन आगे तक।"
+
+#: scripts/sinoi_screen.gd
+msgid "Fish sense"
+msgstr "मछली की समझ"
+
+#: scripts/sinoi_screen.gd
+msgid "Gifts from the White Roundies and trades with the Cruros. Any market buys them."
+msgstr "व्हाइट राउंडीज़ के तोहफ़े और क्रूरो से अदला-बदली की चीज़ें। कोई भी बाज़ार इन्हें ख़रीदता है।"
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "%s ×%d: %s"
+msgstr "%s ×%d: %s"
+
+#: scripts/skills.gd
+msgid "day and night"
+msgstr "दिन और रात"
+
+#: scripts/skills.gd
+msgid "by day"
+msgstr "दिन में"
+
+#: scripts/skills.gd
+msgid "at night"
+msgstr "रात में"
+
+#: scripts/skills.gd
+#, c-format
+msgid "only at %s"
+msgstr "सिर्फ़ %s में"
+
+#: scripts/sounds_screen.gd
+msgid "Sounds"
+msgstr "आवाज़ें"
+
+#: scripts/sounds_screen.gd
+msgid "Music (loops)"
+msgstr "संगीत (दोहराव)"
+
+#: scripts/sounds_screen.gd
+#: scripts/ui/settings_panel.gd
+msgid "Sound effects"
+msgstr "साउंड इफ़ेक्ट"
+
+#: scripts/sounds_screen.gd
+msgid "Fight box (made in code)"
+msgstr "फ़ाइट बॉक्स (कोड से बने)"
+
+#: scripts/sounds_screen.gd
+#, c-format
+msgid "Tap to listen. AI %d · WIP %d · Done %d"
+msgstr "सुनने के लिए टैप करें। AI %d · चल रहा %d · पूरा %d"
+
+#: scripts/sounds_screen.gd
+msgid "Stopped."
+msgstr "रुक गया।"
+
+#: scripts/sounds_screen.gd
+#, c-format
+msgid "Playing %s (loops)"
+msgstr "%s बज रहा है (दोहराव)"
+
+#: scripts/sounds_screen.gd
+#, c-format
+msgid "Played %s"
+msgstr "%s बजाया"
+
+#: scripts/support_screen.gd
+msgid "The cast of A Husband Out of This World, bowing under the title"
+msgstr "शीर्षक के नीचे झुकते A Husband Out of This World के किरदार"
+
+#: scripts/support_screen.gd
+msgid "Read it free"
+msgstr "मुफ़्त पढ़ें"
+
+#: scripts/support_screen.gd
+msgid "eBooks on Amazon"
+msgstr "Amazon पर ई-बुक"
+
+#: scripts/support_screen.gd
+msgid "Deovandski on a throne, in a yellow dragon robe, between two attendants in blue"
+msgstr "सिंहासन पर Deovandski, पीले ड्रैगन चोगे में, नीले कपड़ों में दो सेवकों के बीच"
+
+#: scripts/support_screen.gd
+msgid "deovandski.com"
+msgstr "deovandski.com"
+
+#: scripts/support_screen.gd
+msgid "Wizard Deo Solutions"
+msgstr "Wizard Deo Solutions"
+
+#: scripts/touch_test.gd
+msgid "Demo"
+msgstr "डेमो"
+
+#: scripts/touch_test.gd
+#, c-format
+msgid "%d finger"
+msgid_plural "%d fingers"
+msgstr[0] "%d उंगली"
+msgstr[1] "%d उंगलियाँ"
+
+#: scripts/touch_test.gd
+#, c-format
+msgid "Difficulty %d/10 - %s"
+msgstr "कठिनाई %d/10 - %s"
+
+#: scripts/touch_test.gd
+msgid "No demo for this mode yet"
+msgstr "इस मोड का अभी कोई डेमो नहीं"
+
+#: scripts/touch_test.gd
+#, c-format
+msgid "Caught in %.1f s"
+msgstr "%.1f सेकंड में पकड़ी"
+
+#: scripts/touch_test.gd
+#, c-format
+msgid "Accuracy %d%%"
+msgstr "सटीकता %d%%"
+
+#: scripts/touch_test.gd
+msgid "Caught!"
+msgstr "पकड़ ली!"
+
+#: scripts/touch_test.gd
+#: scripts/trip_screen.gd
+msgid "It got away"
+msgstr "वह भाग गई"
+
+#: scripts/touch_test.gd
+#, c-format
+msgid "Caught %d  Lost %d"
+msgstr "पकड़ीं %d  छूटीं %d"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "Bag %d/%d"
+msgstr "थैला %d/%d"
+
+#: scripts/trip_screen.gd
+msgid "Something's biting!"
+msgstr "कुछ काट रहा है!"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "%d energy bar left"
+msgid_plural "%d energy bars left"
+msgstr[0] "%d ऊर्जा बार बचा"
+msgstr[1] "%d ऊर्जा बार बचे"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "+%d XP. Level up! Level %d"
+msgstr "+%d XP. लेवल अप! स्तर %d"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "+%d XP"
+msgstr "+%d XP"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "Worth about %s"
+msgstr "क़ीमत लगभग %s"
+
+#: scripts/trip_screen.gd
+msgid "Keep"
+msgstr "रखें"
+
+#: scripts/trip_screen.gd
+msgid "Out of energy"
+msgstr "ऊर्जा ख़त्म"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "%d fish caught this trip"
+msgid_plural "%d fish caught this trip"
+msgstr[0] "इस फेरे में %d मछली पकड़ी"
+msgstr[1] "इस फेरे में %d मछलियाँ पकड़ीं"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "Backpack: %d/%d cells"
+msgstr "बैकपैक: %d/%d खाने"
+
+#: scripts/trip_screen.gd
+msgid "To the market"
+msgstr "बाज़ार चलें"
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "%s, the rest day"
+msgstr "%s, आराम का दिन"
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "Today. %s"
+msgstr "आज। %s"
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "The White Roundie festival in %s."
+msgstr "व्हाइट राउंडी मेला %s में।"
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "%s at %s"
+msgstr "%s, %s में"
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "Fish sense: %s at %s. %s"
+msgstr "मछली की समझ: %s, %s में। %s"
+
+#: scripts/ui/calendar_day_panel.gd
+msgid "Still ahead. More Fish sense lets Sinoi feel the weather further ahead."
+msgstr "अभी आगे है। ज़्यादा मछली की समझ से सिनोई और आगे का मौसम भाँप लेता है।"
+
+#: scripts/ui/calendar_day_panel.gd
+msgid "No fish caught."
+msgstr "कोई मछली नहीं पकड़ी।"
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "%d fish caught:"
+msgid_plural "%d fish caught:"
+msgstr[0] "%d मछली पकड़ी:"
+msgstr[1] "%d मछलियाँ पकड़ीं:"
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "%s, %s, %.1f cm"
+msgstr "%s, %s, %.1f सेमी"
+
+#: scripts/ui/calendar_day_panel.gd
+msgid "(night)"
+msgstr "(रात)"
+
+#: scripts/ui/danger_bar.gd
+msgid "The loan sharks hold Itanema."
+msgstr "सूदख़ोरों ने इटानेमा को पकड़ रखा है।"
+
+#: scripts/ui/danger_bar.gd
+#, c-format
+msgid "Pay them everything you owe by %s, or you'll never see her again."
+msgstr "%s तक जो कुछ बकाया है सब चुका दें, वरना उसे फिर कभी नहीं देख पाएँगे।"
+
+#: scripts/ui/danger_bar.gd
+#, c-format
+msgid "Loan sharks: danger %s."
+msgstr "सूदख़ोर: ख़तरा %s।"
+
+#: scripts/ui/danger_bar.gd
+#, c-format
+msgid "Nothing yet: the first loan is due in %d day."
+msgid_plural "Nothing yet: the first loan is due in %d days."
+msgstr[0] "अभी कुछ नहीं: पहला क़र्ज़ %d दिन में देय है।"
+msgstr[1] "अभी कुछ नहीं: पहला क़र्ज़ %d दिनों में देय है।"
+
+#: scripts/ui/danger_bar.gd
+#, c-format
+msgid "Tonight's chance they go for Itanema: %d%%."
+msgstr "आज रात उनके इटानेमा के पीछे जाने की संभावना: %d%%।"
+
+#: scripts/ui/danger_bar.gd
+#, c-format
+msgid "Nari Gel hides him %d more night."
+msgid_plural "Nari Gel hides him %d more nights."
+msgstr[0] "नरी जेल उसे %d रात और छिपाएगा।"
+msgstr[1] "नरी जेल उसे %d रातें और छिपाएगा।"
+
+#: scripts/ui/danger_bar.gd
+msgid "low"
+msgstr "कम"
+
+#: scripts/ui/danger_bar.gd
+msgid "medium"
+msgstr "मध्यम"
+
+#: scripts/ui/danger_bar.gd
+msgid "high"
+msgstr "ज़्यादा"
+
+#: scripts/ui/danger_bar.gd
+msgid "none yet"
+msgstr "अभी कोई नहीं"
+
+#: scripts/ui/difficulty_slider.gd
+msgid "Easy"
+msgstr "आसान"
+
+#: scripts/ui/difficulty_slider.gd
+msgid "Hard"
+msgstr "कठिन"
+
+#: scripts/ui/festival_notice.gd
+#, c-format
+msgid "Word from %s"
+msgstr "%s से ख़बर"
+
+#: scripts/ui/festival_notice.gd
+#, c-format
+msgid "The White Roundies are coming up from Whiteland, and %s holds a festival for their arrival."
+msgstr "व्हाइट राउंडीज़ व्हाइटलैंड से ऊपर आ रहे हैं, और %s उनके आने पर मेला लगाता है।"
+
+#: scripts/ui/festival_notice.gd
+#, c-format
+msgid "From %s, for %d days."
+msgstr "%s से, %d दिनों के लिए।"
+
+#: scripts/ui/festival_notice.gd
+#, c-format
+msgid "%d day to go."
+msgid_plural "%d days to go."
+msgstr[0] "%d दिन बाक़ी।"
+msgstr[1] "%d दिन बाक़ी।"
+
+#: scripts/ui/festival_notice.gd
+msgid "During the festival a White Roundie is always on the shore there, eats more fish, and pays you back more often."
+msgstr "मेले के दौरान वहाँ के किनारे पर हमेशा एक व्हाइट राउंडी रहता है, वह ज़्यादा मछलियाँ खाता है और ज़्यादा बार बदले में कुछ देता है।"
+
+#: scripts/ui/money.gd
+msgid "Pearl"
+msgstr "पर्ल"
+
+#: scripts/ui/money.gd
+msgid "Amethyst"
+msgstr "एमेथिस्ट"
+
+#: scripts/ui/money.gd
+msgid "Aquamarine"
+msgstr "एक्वामरीन"
+
+#: scripts/ui/money.gd
+msgid "Sapphire"
+msgstr "सफ़ायर"
+
+#: scripts/ui/money_info.gd
+#, c-format
+msgid "%d pearl in all"
+msgid_plural "%d pearls in all"
+msgstr[0] "कुल %d पर्ल"
+msgstr[1] "कुल %d पर्ल"
+
+#: scripts/ui/money_info.gd
+msgid "Exchange rates"
+msgstr "विनिमय दरें"
+
+#: scripts/ui/money_info.gd
+msgid "Tap to close"
+msgstr "बंद करने के लिए टैप करें"
+
+#: scripts/ui/settings_gear.gd
+#: scripts/ui/settings_panel.gd
+msgid "Settings"
+msgstr "सेटिंग्स"
+
+#: scripts/ui/settings_panel.gd
+msgid "Music"
+msgstr "संगीत"
+
+#: scripts/ui/settings_panel.gd
+msgid "Language"
+msgstr "भाषा"
+
+#: scripts/ui/settings_panel.gd
+msgid "Device language"
+msgstr "डिवाइस की भाषा"
+
+#: scripts/ui/settings_panel.gd
+msgid "Off"
+msgstr "बंद"
+
+#: scripts/ui/share_link.gd
+msgid "Link copied. Paste it in a message or a post."
+msgstr "लिंक कॉपी हुआ। इसे किसी संदेश या पोस्ट में पेस्ट करें।"
+
+#: scripts/ui/status_lights.gd
+msgid "Illustrator WIP"
+msgstr "चित्रकार का काम चल रहा"
+
+#: scripts/ui/status_lights.gd
+msgid "Done!"
+msgstr "पूरा!"
+
+#: scripts/ui/status_lights.gd
+msgid "AI"
+msgstr "AI"
+
+#: scripts/ui/ui_parts.gd
+msgid "Copy"
+msgstr "कॉपी"
+
+#: scripts/world_map.gd
+#, c-format
+msgid "+%s (test)"
+msgstr "+%s (टेस्ट)"
+
+#: scripts/world_map.gd
+msgid "Tap a place to see the way there."
+msgstr "वहाँ का रास्ता देखने के लिए किसी जगह पर टैप करें।"
+
+#: scripts/world_map.gd
+msgid "You are here"
+msgstr "आप यहाँ हैं"
+
+#: scripts/world_map.gd
+msgid "Can't go there"
+msgstr "वहाँ नहीं जा सकते"
+
+#: scripts/world_map.gd
+msgid "No road or sea lane leads there."
+msgstr "वहाँ कोई सड़क या समुद्री रास्ता नहीं जाता।"
+
+#: scripts/world_map.gd
+msgid "No fishing spot here yet"
+msgstr "यहाँ अभी मछली पकड़ने की जगह नहीं"
+
+#. data/fish.json: karkoi.name
+msgid "Karkoi"
+msgstr "कारकोई"
+
+#. data/fish.json: karkoi.region
+#. data/fish.json: hash_karkoi.region
+#. data/places.json: Deltacross.name
+#. data/spots.json: deltacross.name
+msgid "Deltacross"
+msgstr "डेल्टाक्रॉस"
+
+#. data/fish.json: karkoi.description
+msgid "A lazy pond fish. It drifts about and gives up quickly."
+msgstr "आलसी तालाब की मछली। इधर-उधर बहती है और जल्दी हार मान लेती है।"
+
+#. data/fish.json: karkoi.lore
+msgid "Thick around the Deltacross ferry, where a crossing costs 2 pearls and drinks float by in cocona shells."
+msgstr "डेल्टाक्रॉस घाट के आसपास बहुत, जहाँ पार जाना 2 पर्ल का है और पेय कोकोना के खोल में बहते जाते हैं।"
+
+#. data/fish.json: bagnazu.name
+msgid "Bagnazu"
+msgstr "बागनाज़ु"
+
+#. data/fish.json: bagnazu.region
+#. data/fish.json: hash_bagnazu.region
+msgid "Sanbi swamps"
+msgstr "सनबी के दलदल"
+
+#. data/fish.json: bagnazu.description
+msgid "A heavy bottom-feeder. Reel it up, then keep up as it wanders."
+msgstr "भारी तलछट की मछली। उसे ऊपर खींचें, फिर उसके भटकने के साथ बने रहें।"
+
+#. data/fish.json: bagnazu.lore
+msgid "Lurks in Sanbi's swamps, where Cruros harvest the very pearls in your pocket. Mind the Crocus."
+msgstr "सनबी के दलदलों में छिपी रहती है, जहाँ क्रूरो वही पर्ल बटोरते हैं जो आपकी जेब में हैं। क्रोकस से सावधान।"
+
+#. data/fish.json: magatum.name
+msgid "Magatum"
+msgstr "मागाटुम"
+
+#. data/fish.json: magatum.region
+#. data/fish.json: hash_magatum.region
+msgid "Fostwater"
+msgstr "फ़ॉस्टवॉटर"
+
+#. data/fish.json: magatum.description
+msgid "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Follow its wake, survive its runs, then match its tail beat."
+msgstr "तेज़ और ताक़तवर, पर थक जाती है: लड़ाई का हर चरण बीच में चरम पर होता है। उसके निशान पर चलें, उसकी दौड़ झेलें, फिर उसकी पूँछ की ताल मिलाएँ।"
+
+#. data/fish.json: magatum.lore
+msgid "Runs where Fostwater's harbor glows, right where salt water meets fresh."
+msgstr "वहाँ तैरती है जहाँ फ़ॉस्टवॉटर का बंदरगाह चमकता है, ठीक जहाँ खारा पानी मीठे से मिलता है।"
+
+#. data/fish.json: sanbi.name
+#. data/places.json: Sanbi.name
+msgid "Sanbi"
+msgstr "सनबी"
+
+#. data/fish.json: sanbi.region
+#. data/fish.json: hash_sanbi.region
+msgid "Sanbi Dockyard"
+msgstr "सनबी गोदी"
+
+#. data/fish.json: sanbi.description
+msgid "Placeholder fight for the canon fish. Chase its wake, keep its beat, catch your breath shaking it loose, then hold it with two fingers."
+msgstr "कहानी की मछली के लिए अस्थायी लड़ाई। उसके निशान का पीछा करें, उसकी ताल बनाए रखें, उसे झटकते हुए साँस लें, फिर दो उंगलियों से पकड़ें।"
+
+#. data/fish.json: sanbi.lore
+msgid "It takes a strong fisher to land two a day, unless you're from the one family the True Sanbi King blessed. Ask the docks about their daily prayer dance."
+msgstr "दिन में दो पकड़ने के लिए ताक़तवर मछुआरा चाहिए, जब तक आप उस अकेले परिवार से न हों जिसे ट्रू सनबी किंग ने आशीर्वाद दिया। घाट पर उनके रोज़ के प्रार्थना-नृत्य के बारे में पूछें।"
+
+#. data/fish.json: fihi.name
+msgid "Fihi"
+msgstr "फ़ीही"
+
+#. data/fish.json: fihi.region
+#. data/fish.json: hash_fihi.region
+#. data/places.json: Flatland.water
+#. data/spots.json: flatland_lake.name
+msgid "Lukewarm Lake"
+msgstr "ल्यूकवॉर्म झील"
+
+#. data/fish.json: fihi.description
+msgid "A platypus-eel that stores elemental energy and lets it out in shocks. Follow its wake, ride out the shocks, then reel it in before it bites back."
+msgstr "एक प्लैटिपस-ईल जो तत्व-ऊर्जा जमा करती है और झटकों में छोड़ती है। उसके निशान पर चलें, झटके झेलें, फिर पलटकर काटने से पहले उसे खींच लें।"
+
+#. data/fish.json: fihi.lore
+msgid "The big ones in Lukewarm Lake learned to eat people. Freeish grills the small ones in Rakuja sauce."
+msgstr "ल्यूकवॉर्म झील की बड़ी मछलियों ने इंसान खाना सीख लिया है। फ़्रीइश में छोटी मछलियाँ राकूजा सॉस में भूनी जाती हैं।"
+
+#. data/fish.json: hash_karkoi.name
+msgid "Hash Karkoi"
+msgstr "हैश कारकोई"
+
+#. data/fish.json: hash_karkoi.description
+msgid "A pond fish gone wrong. It still drifts, but it bites back now."
+msgstr "बिगड़ गई तालाब की मछली। अब भी बहती है, पर अब पलटकर काटती है।"
+
+#. data/fish.json: hash_karkoi.lore
+msgid "Lived too long in the Hifuna's poison: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof."
+msgstr "हिफ़ूना के ज़हर में बहुत देर रही: बड़ी, टेढ़ी और ख़ूँख़ार। कोई इसे नहीं खाता; इनाम-बोर्ड सबूत के पैसे देते हैं।"
+
+#. data/fish.json: hash_bagnazu.name
+msgid "Hash Bagnazu"
+msgstr "हैश बागनाज़ु"
+
+#. data/fish.json: hash_bagnazu.description
+msgid "A swamp catfish twice its size. Reel it up, keep up as it wanders, then chase it down."
+msgstr "दुगुने आकार की दलदली कैटफ़िश। ऊपर खींचें, भटकने के साथ बने रहें, फिर उसका पीछा करें।"
+
+#. data/fish.json: hash_bagnazu.lore
+msgid "Its meat smells rotten and metallic. Bring a piece back and the bounty board pays anyway."
+msgstr "इसके मांस से सड़ी और धातु जैसी गंध आती है। एक टुकड़ा ले आएँ, इनाम-बोर्ड फिर भी पैसे देता है।"
+
+#. data/fish.json: hash_magatum.name
+msgid "Hash Magatum"
+msgstr "हैश मागाटुम"
+
+#. data/fish.json: hash_magatum.description
+msgid "A Magatum that only comes out at night. Its fight peaks in the middle, and the peak is high."
+msgstr "एक मागाटुम जो सिर्फ़ रात में निकलती है। इसकी लड़ाई बीच में चरम पर होती है, और चरम ऊँचा है।"
+
+#. data/fish.json: hash_magatum.lore
+msgid "Bigger, patchier and far angrier than any harbor tuna. Not for eating; for the bounty."
+msgstr "किसी भी बंदरगाह की टूना से बड़ी, ज़्यादा धब्बेदार और कहीं ज़्यादा ग़ुस्सैल। खाने के लिए नहीं; इनाम के लिए।"
+
+#. data/fish.json: hash_sanbi.name
+msgid "Hash Sanbi"
+msgstr "हैश सनबी"
+
+#. data/fish.json: hash_sanbi.description
+msgid "The canon fish, warped by the Hifuna. Every section of the Sanbi's fight, harder."
+msgstr "हिफ़ूना से बिगड़ी कहानी की मछली। सनबी की लड़ाई का हर हिस्सा, और कठिन।"
+
+#. data/fish.json: hash_sanbi.lore
+msgid "Its radio waves hurt far worse than a Sanbi's. The docks pay to see one gone."
+msgstr "इसकी रेडियो तरंगें सनबी से कहीं ज़्यादा चुभती हैं। घाट इसे मिटा देखने के पैसे देता है।"
+
+#. data/fish.json: hash_fihi.name
+msgid "Hash Fihi"
+msgstr "हैश फ़ीही"
+
+#. data/fish.json: hash_fihi.description
+msgid "The worst thing in Lukewarm Lake, at night. Its shocks come faster, and it never tires."
+msgstr "रात में ल्यूकवॉर्म झील की सबसे बुरी चीज़। इसके झटके तेज़ आते हैं, और यह कभी नहीं थकती।"
+
+#. data/fish.json: hash_fihi.lore
+msgid "If the Fihi of Lukewarm Lake eat people, the Hash ones eat boats. A bounty for the bold."
+msgstr "अगर ल्यूकवॉर्म झील की फ़ीही इंसान खाती है, तो हैश वाली नावें खाती है। हिम्मतवालों के लिए इनाम।"
+
+#. data/fish.json: rewards.quality_names
+msgid "Normal"
+msgstr "सामान्य"
+
+#. data/fish.json: rewards.quality_names
+msgid "Fine"
+msgstr "अच्छी"
+
+#. data/fish.json: rewards.quality_names
+msgid "Great"
+msgstr "बढ़िया"
+
+#. data/fish.json: rewards.quality_names
+msgid "Prime"
+msgstr "उत्तम"
+
+#. data/fight_modes.json: slide_guide.name
+msgid "Slide Guide"
+msgstr "स्लाइड गाइड"
+
+#. data/fight_modes.json: slide_guide.hint
+msgid "Keep your finger on the moving ring. Rest your finger under the box: the touch counts at the cursor just above it."
+msgstr "चलते छल्ले पर उंगली टिकाए रखें। उंगली बॉक्स के नीचे रखें: छुअन ठीक ऊपर वाले कर्सर पर गिनी जाती है।"
+
+#. data/fight_modes.json: wake_trail.name
+msgid "Wake Trail"
+msgstr "लहर का निशान"
+
+#. data/fight_modes.json: wake_trail.hint
+msgid "The fish swims ahead and leaves a wake. Keep your finger inside the wake and follow it the way the fish went, before its tail fades under you."
+msgstr "मछली आगे तैरती है और निशान छोड़ती है। उंगली निशान के अंदर रखें और उसी दिशा में चलें जिधर मछली गई, इससे पहले कि उसकी पूँछ आपके नीचे मिट जाए।"
+
+#. data/fight_modes.json: shake_rub.name
+msgid "Shake"
+msgstr "हिलाना"
+
+#. data/fight_modes.json: shake_rub.hint
+msgid "Shake the phone to fill the meter: the harder you shake, the faster it fills. No motion sensor? Rub back and forth under the box instead."
+msgstr "मीटर भरने के लिए फ़ोन हिलाएँ: जितना ज़ोर से, उतनी जल्दी भरता है। मोशन सेंसर नहीं? बॉक्स के नीचे आगे-पीछे रगड़ें।"
+
+#. data/fight_modes.json: tap_tempo.name
+msgid "Tap Tempo"
+msgstr "टैप ताल"
+
+#. data/fight_modes.json: tap_tempo.hint
+msgid "Hit the drum as each note reaches the circle: cyan notes on the cyan centre, black notes on the black edge, big notes on both at once. Yellow: drum as fast as you can."
+msgstr "हर सुर के गोले तक पहुँचने पर ढोल बजाएँ: आसमानी सुर आसमानी बीच पर, काले सुर काले किनारे पर, बड़े सुर दोनों पर एक साथ। पीला: जितनी तेज़ हो सके बजाएँ।"
+
+#. data/fight_modes.json: reel_spin.name
+msgid "Reel Spin"
+msgstr "रील घुमाना"
+
+#. data/fight_modes.json: reel_spin.hint
+msgid "Slide your finger clockwise around the disc to reel. When the fish runs, ease off or the line snaps. When it swims at you, crank fast!"
+msgstr "रील करने के लिए डिस्क के चारों ओर घड़ी की दिशा में उंगली घुमाएँ। जब मछली भागे, ढीला छोड़ें वरना डोरी टूट जाएगी। जब वह आपकी ओर तैरे, तेज़ घुमाएँ!"
+
+#. data/fight_modes.json: beat_notes.name
+msgid "Beat Notes"
+msgstr "ताल के सुर"
+
+#. data/fight_modes.json: beat_notes.hint
+msgid "Tap each circle as its ring closes, in number order. Drag circles: hold and follow the ball."
+msgstr "हर गोले को तब टैप करें जब उसका छल्ला सिकुड़कर बंद हो, नंबर के क्रम में। खींचने वाले गोले: दबाए रखें और गेंद के पीछे चलें।"
+
+#. data/fight_modes.json: twin_drift.name
+msgid "Twin Drift"
+msgstr "जुड़वाँ बहाव"
+
+#. data/fight_modes.json: twin_drift.hint
+msgid "Index and middle finger: keep one on each square. They drift at different speeds."
+msgstr "तर्जनी और मध्यमा: हर खाने पर एक उंगली। वे अलग-अलग रफ़्तार से बहते हैं।"
+
+#. data/fight_modes.json: leap_hold.name
+msgid "Leap Run"
+msgstr "छलाँग दौड़"
+
+#. data/fight_modes.json: leap_hold.hint
+msgid "A wave of current flows in. Hold anywhere to swim up, let go to sink: keep the fish inside the wave."
+msgstr "धारा की एक लहर आती है। ऊपर तैरने के लिए कहीं भी दबाए रखें, डूबने के लिए छोड़ें: मछली को लहर के अंदर रखें।"
+
+#. data/fight_modes.json: river_run.name
+msgid "River Run"
+msgstr "नदी दौड़"
+
+#. data/fight_modes.json: river_run.hint
+msgid "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log, down to drop it under a branch. Grab the bubbles."
+msgstr "मछली नदी में नीचे की ओर भागती है। चट्टानों से बचकर लेन बदलने के लिए बाएँ या दाएँ स्वाइप करें, लट्ठे के ऊपर डोरी उठाने के लिए ऊपर, डाली के नीचे से निकालने के लिए नीचे। बुलबुले पकड़ें।"
+
+#. data/fight_modes.json: current_crossing.name
+msgid "Current Crossing"
+msgstr "धारा पार"
+
+#. data/fight_modes.json: current_crossing.hint
+msgid "Get the fish across the currents. Tap to hop forward a row, swipe left or right to sidestep, swipe down to hop back. Don't wait too long: the current pulls."
+msgstr "मछली को धाराओं के पार ले जाएँ। एक पंक्ति आगे कूदने के लिए टैप करें, बगल हटने के लिए बाएँ या दाएँ स्वाइप करें, वापस कूदने के लिए नीचे स्वाइप करें। ज़्यादा इंतज़ार न करें: धारा खींचती है।"
+
+#. data/fight_modes.json: deep_drop.name
+msgid "Deep Drop"
+msgstr "गहरा गोता"
+
+#. data/fight_modes.json: deep_drop.hint
+msgid "The lure sinks. Slide your finger left and right to steer it around the fish and jellies coming up. The deeper without a bump, the better."
+msgstr "चारा डूब रहा है। ऊपर आती मछलियों और जेलीफ़िश से बचाने के लिए उंगली बाएँ-दाएँ सरकाएँ। बिना टकराए जितना गहरा, उतना अच्छा।"
+
+#. data/fight_modes.json: coral_spiral.name
+msgid "Coral Spiral"
+msgstr "मूंगा भँवर"
+
+#. data/fight_modes.json: coral_spiral.hint
+msgid "Drag sideways to turn the coral rings so the lure drops through each gap. Stay off the red coral. Three gaps in a row and it dives through the next ring."
+msgstr "मूंगे के छल्ले घुमाने के लिए बगल में खींचें, ताकि चारा हर दरार से गिरे। लाल मूंगे से दूर रहें। लगातार तीन दरारें, और वह अगले छल्ले के पार गोता लगा देता है।"
+
+#. data/fight_modes.json: reef_slide.name
+msgid "Reef Slide"
+msgstr "चट्टान पर फिसलन"
+
+#. data/fight_modes.json: reef_slide.hint
+msgid "Swipe and the fish slides until it hits the coral. Pick up pearls and reach the hook before the tide wears you down."
+msgstr "स्वाइप करें और मछली मूंगे से टकराने तक फिसलती है। पर्ल बटोरें और ज्वार के थकाने से पहले काँटे तक पहुँचें।"
+
+#. data/fight_modes.json: line_guard.name
+msgid "Line Guard"
+msgstr "डोरी की रखवाली"
+
+#. data/fight_modes.json: line_guard.hint
+msgid "The line rises on its own. Drag the net to push driftwood and ice away from the bobber. Shove too hard and they go spinning."
+msgstr "डोरी अपने आप ऊपर उठती है। बहती लकड़ी और बर्फ़ को तैरनी से दूर धकेलने के लिए जाल खींचें। बहुत ज़ोर से धकेलेंगे तो वे घूमने लगेंगे।"
+
+#. data/fight_modes.json: wave_ride.name
+msgid "Wave Ride"
+msgstr "लहर की सवारी"
+
+#. data/fight_modes.json: wave_ride.hint
+msgid "A storm swell. Hold on the way down a wave to dive and pick up speed; let go to fly off the crest. Land on the far side's downslope."
+msgstr "तूफ़ानी लहरें। लहर से नीचे जाते समय दबाए रखें ताकि गोता लगे और रफ़्तार बढ़े; शिखर से उड़ने के लिए छोड़ें। उस पार की ढलान पर उतरें।"
+
+#. data/fight_modes.json: cast_length.name
+msgid "Cast Length"
+msgstr "फेंकने की दूरी"
+
+#. data/fight_modes.json: cast_length.hint
+msgid "Hold to pay out line, let go to cast. Land the lure inside the ripple: the middle is best."
+msgstr "डोरी छोड़ने के लिए दबाए रखें, फेंकने के लिए छोड़ें। चारा लहर के घेरे के अंदर गिराएँ: बीच सबसे अच्छा।"
+
+#. data/fight_modes.json: slingshot_cast.name
+msgid "Slingshot Cast"
+msgstr "गुलेल फेंक"
+
+#. data/fight_modes.json: slingshot_cast.hint
+msgid "Press, drag back and let go: the lure flies the other way. Mind the wind arrow at the top."
+msgstr "दबाएँ, पीछे खींचें और छोड़ें: चारा उल्टी दिशा में उड़ता है। ऊपर हवा के तीर का ध्यान रखें।"
+
+#. data/fight_modes.json: harpoon_swing.name
+msgid "Harpoon Swing"
+msgstr "भाले का झूला"
+
+#. data/fight_modes.json: harpoon_swing.hint
+msgid "The aim sways over the fish below. Tap to throw when it's over the fish's middle."
+msgstr "निशाना नीचे की मछली के ऊपर झूलता है। जब वह मछली के बीच के ऊपर हो, फेंकने के लिए टैप करें।"
+
+#. data/fight_modes.json: spinning_snag.name
+msgid "Spinning Snag"
+msgstr "घूमता काँटा"
+
+#. data/fight_modes.json: spinning_snag.hint
+msgid "Tap to throw a hook into the spinning kelp. Never into a hook that's already there."
+msgstr "घूमती समुद्री घास में काँटा फेंकने के लिए टैप करें। कभी वहाँ नहीं जहाँ पहले से काँटा हो।"
+
+#. data/fight_modes.json: scale_colours.name
+msgid "Scale Colours"
+msgstr "शल्क के रंग"
+
+#. data/fight_modes.json: scale_colours.hint
+msgid "Tap to kick the lure up. It only passes the part of each ring in its own colour; a glowing fish changes its colour."
+msgstr "चारे को ऊपर उछालने के लिए टैप करें। वह हर छल्ले का सिर्फ़ अपने रंग वाला हिस्सा पार करता है; चमकती मछली उसका रंग बदल देती है।"
+
+#. data/fight_modes.json: shadow_taps.name
+msgid "Shadow Taps"
+msgstr "परछाईं टैप"
+
+#. data/fight_modes.json: shadow_taps.hint
+msgid "Tap the dark fish shadows as they scroll down. Never the ripples, and don't let a shadow slip past."
+msgstr "नीचे सरकती गहरी मछली-परछाइयों पर टैप करें। लहरों पर कभी नहीं, और कोई परछाईं निकलने न दें।"
+
+#. data/fight_modes.json: depth_lane.name
+msgid "Depth Lane"
+msgstr "गहराई की लेन"
+
+#. data/fight_modes.json: depth_lane.hint
+msgid "Drag up and down to keep the lure inside the fish's depth lane as it scrolls in."
+msgstr "चारे को मछली की गहराई वाली लेन के अंदर रखने के लिए ऊपर-नीचे खींचें, जब वह अंदर सरकती है।"
+
+#. data/fight_modes.json: net_sweep.name
+msgid "Net Sweep"
+msgstr "जाल का झाड़ू"
+
+#. data/fight_modes.json: net_sweep.hint
+msgid "Swipe through the leaping fish to scoop them up; three in one swipe is a combo. Lift your finger before it touches a spiny one."
+msgstr "उछलती मछलियों के आर-पार स्वाइप करके उन्हें बटोरें; एक स्वाइप में तीन कॉम्बो है। काँटेदार मछली छूने से पहले उंगली उठा लें।"
+
+#. data/fight_modes.json: weed_cut.name
+msgid "Weed Cut"
+msgstr "घास कटाई"
+
+#. data/fight_modes.json: weed_cut.hint
+msgid "Swipe across a weed strand to cut it. Cut the last one when the swing will drop the fish into the net."
+msgstr "किसी घास के रेशे के आर-पार स्वाइप करके उसे काटें। आख़िरी तब काटें जब झूला मछली को जाल में गिरा दे।"
+
+#. data/fight_modes.json: ice_jig.name
+msgid "Ice Jig"
+msgstr "बर्फ़ में मछली"
+
+#. data/fight_modes.json: ice_jig.hint
+msgid "Move your finger up and down to jig, as the track on the right shows. When the rod tip flashes, flick up hard. Then hold to reel and let go to ease off: the track says Slow or Faster."
+msgstr "दाईं ओर की पटरी के मुताबिक़ उंगली ऊपर-नीचे करके झटके दें। जब छड़ी की नोक चमके, ज़ोर से ऊपर झटकें। फिर रील के लिए दबाए रखें और ढील के लिए छोड़ें: पटरी 'धीरे' या 'तेज़' बताती है।"
+
+#. data/fight_modes.json: knot_tying.name
+msgid "Knot Tying"
+msgstr "गाँठ बाँधना"
+
+#. data/fight_modes.json: knot_tying.hint
+msgid "Trace the knot from the green dot to the end without slipping off. It spins and squiggles: take it steady."
+msgstr "हरे बिंदु से अंत तक बिना फिसले गाँठ पर चलें। वह घूमती और बल खाती है: आराम से।"
+
+#. data/fight_modes.json: crab_thieves.name
+msgid "Crab Thieves"
+msgstr "चोर केकड़े"
+
+#. data/fight_modes.json: crab_thieves.hint
+msgid "Tap the crabs as they pop out of their holes, before they take a bite of your fish."
+msgstr "केकड़ों को टैप करें जब वे अपने बिलों से निकलें, इससे पहले कि आपकी मछली काट लें।"
+
+#. data/fight_modes.json: tire_it_out.name
+msgid "Tire It Out"
+msgstr "उसे थका दें"
+
+#. data/fight_modes.json: tire_it_out.hint
+msgid "The fish runs for open water at the top. Tap ahead of it to throw a pebble: a close splash turns it back. Throws cost stamina."
+msgstr "मछली ऊपर खुले पानी की ओर भागती है। उसके आगे टैप करके कंकड़ फेंकें: पास में छपाक उसे वापस मोड़ देता है। फेंकने में दम लगता है।"
+
+#. data/places.json: Sanbi.water
+msgid "Sea, harbour"
+msgstr "समुद्र, बंदरगाह"
+
+#. data/places.json: Forway.name
+msgid "Forway"
+msgstr "फ़ॉरवे"
+
+#. data/places.json: Forway.water
+#. data/places.json: Tastyleaf.water
+#. data/places.json: Ganyrami.water
+msgid "Coast"
+msgstr "तट"
+
+#. data/places.json: Waterfall.name
+msgid "Waterfall"
+msgstr "वॉटरफ़ॉल"
+
+#. data/places.json: Waterfall.water
+msgid "Falls, river"
+msgstr "झरने, नदी"
+
+#. data/places.json: Cruro.name
+msgid "Cruro"
+msgstr "क्रूरो"
+
+#. data/places.json: Cruro.water
+msgid "Swamp, channels"
+msgstr "दलदल, नहरें"
+
+#. data/places.json: Aldemeri.name
+msgid "Aldemeri"
+msgstr "अल्डेमेरी"
+
+#. data/places.json: Aldemeri.water
+msgid "None (the fallen plains)"
+msgstr "कुछ नहीं (गिरे हुए मैदान)"
+
+#. data/places.json: Tastyleaf.name
+msgid "Tastyleaf"
+msgstr "टेस्टीलीफ़"
+
+#. data/places.json: Hifuna.name
+msgid "Hifuna"
+msgstr "हिफ़ूना"
+
+#. data/places.json: Hifuna.water
+msgid "None (the irradiated north)"
+msgstr "कुछ नहीं (विकिरण वाला उत्तर)"
+
+#. data/places.json: Tolerideme.name
+msgid "Tolerideme"
+msgstr "टॉलरिडीम"
+
+#. data/places.json: Tolerideme.water
+#. data/places.json: Wingarest.water
+msgid "Lakes"
+msgstr "झीलें"
+
+#. data/places.json: Wingarest.name
+msgid "Wingarest"
+msgstr "विंगारेस्ट"
+
+#. data/places.json: Bahyum.name
+msgid "Bahyum"
+msgstr "बाह्युम"
+
+#. data/places.json: Bahyum.water
+msgid "None (fish from Tolerideme)"
+msgstr "कुछ नहीं (मछली टॉलरिडीम से)"
+
+#. data/places.json: Flatland.name
+msgid "Flatland"
+msgstr "फ़्लैटलैंड"
+
+#. data/places.json: Fuhrair.name
+msgid "Fuhrair"
+msgstr "फ़ुरेयर"
+
+#. data/places.json: Fuhrair.water
+msgid "Big lake (north end)"
+msgstr "बड़ी झील (उत्तरी छोर)"
+
+#. data/places.json: Old Fuhrair.name
+msgid "Old Fuhrair"
+msgstr "ओल्ड फ़ुरेयर"
+
+#. data/places.json: Old Fuhrair.water
+#. data/places.json: Freeish.water
+msgid "Rivers"
+msgstr "नदियाँ"
+
+#. data/places.json: Gandew.name
+msgid "Gandew"
+msgstr "गैंड्यू"
+
+#. data/places.json: Gandew.water
+msgid "None (desert)"
+msgstr "कुछ नहीं (रेगिस्तान)"
+
+#. data/places.json: Sundeath.name
+msgid "Sundeath"
+msgstr "सनडेथ"
+
+#. data/places.json: Sundeath.water
+msgid "None (desert edge)"
+msgstr "कुछ नहीं (रेगिस्तान का किनारा)"
+
+#. data/places.json: SweetLake.name
+msgid "SweetLake"
+msgstr "स्वीटलेक"
+
+#. data/places.json: Blood.name
+msgid "Blood"
+msgstr "ब्लड"
+
+#. data/places.json: Blood.water
+msgid "Rivers, mountain lakes"
+msgstr "नदियाँ, पहाड़ी झीलें"
+
+#. data/places.json: Freeish.name
+msgid "Freeish"
+msgstr "फ़्रीइश"
+
+#. data/places.json: Ganyrami.name
+msgid "Ganyrami"
+msgstr "गैनीरामी"
+
+#. data/places.json: Deltacross.water
+msgid "River delta"
+msgstr "नदी का डेल्टा"
+
+#. data/places.json: Triangle.name
+msgid "Triangle"
+msgstr "ट्राइएंगल"
+
+#. data/places.json: Triangle.water
+msgid "Stormy coast"
+msgstr "तूफ़ानी तट"
+
+#. data/places.json: Endlessfog.name
+#. data/spots.json: endlessfog.name
+msgid "Endlessfog"
+msgstr "एंडलेसफ़ॉग"
+
+#. data/places.json: Endlessfog.water
+msgid "Open sea, island"
+msgstr "खुला समुद्र, द्वीप"
+
+#. data/places.json: Endlessboil.name
+msgid "Endlessboil"
+msgstr "एंडलेसबॉइल"
+
+#. data/places.json: Endlessboil.water
+msgid "A boiling lake"
+msgstr "उबलती झील"
+
+#. data/spots.json: sanbi_docks.name
+msgid "Sanbi docks"
+msgstr "सनबी घाट"
+
+#. data/spots.json: sanbi_bay.name
+msgid "Sanbi bay"
+msgstr "सनबी खाड़ी"
+
+#. data/spots.json: boats.shore.name
+msgid "From the shore"
+msgstr "किनारे से"
+
+#. data/spots.json: boats.rowboat.name
+msgid "Rowboat"
+msgstr "चप्पू वाली नाव"
+
+#. data/spots.json: boats.skiff.name
+msgid "Sail skiff"
+msgstr "छोटी पाल-नाव"
+
+#. data/spots.json: boats.sanbi_boat.name
+msgid "Sanbi fishing boat"
+msgstr "सनबी मछली-नाव"
+
+#. data/balls.json: sapphire (count)
+#, c-format
+msgid "%d sapphire"
+msgid_plural "%d sapphires"
+msgstr[0] "%d सफ़ायर"
+msgstr[1] "%d सफ़ायर"
+
+#. data/balls.json: aquamarine (count)
+#, c-format
+msgid "%d aquamarine"
+msgid_plural "%d aquamarines"
+msgstr[0] "%d एक्वामरीन"
+msgstr[1] "%d एक्वामरीन"
+
+#. data/balls.json: amethyst (count)
+#, c-format
+msgid "%d amethyst"
+msgid_plural "%d amethysts"
+msgstr[0] "%d एमेथिस्ट"
+msgstr[1] "%d एमेथिस्ट"
+
+#. data/inns.json: pearl.name
+msgid "Pearl inn"
+msgstr "पर्ल सराय"
+
+#. data/inns.json: pearl.about
+msgid "A straw bed and bread."
+msgstr "भूसे का बिस्तर और रोटी।"
+
+#. data/inns.json: amethyst.name
+msgid "Amethyst inn"
+msgstr "एमेथिस्ट सराय"
+
+#. data/inns.json: amethyst.about
+msgid "A real bed and a hot meal."
+msgstr "असली बिस्तर और गरम खाना।"
+
+#. data/inns.json: amethyst.buff.name
+msgid "Well fed"
+msgstr "पेट भरा"
+
+#. data/inns.json: aquamarine.name
+msgid "Aquamarine inn"
+msgstr "एक्वामरीन सराय"
+
+#. data/inns.json: aquamarine.about
+msgid "A private room and a feast."
+msgstr "निजी कमरा और दावत।"
+
+#. data/inns.json: aquamarine.buff.name
+msgid "Well rested"
+msgstr "अच्छी तरह आराम किया"
+
+#. data/inns.json: sapphire.name
+msgid "Sapphire inn"
+msgstr "सफ़ायर सराय"
+
+#. data/inns.json: sapphire.about
+msgid "The finest suite and a royal banquet."
+msgstr "सबसे बढ़िया सुइट और एक शाही दावत।"
+
+#. data/inns.json: sapphire.buff.name
+msgid "Pampered"
+msgstr "लाड़-प्यार"
+
+#. data/calendar.json: month (a name: written by sound)
+msgid "Asa"
+msgstr "आसा"
+
+#. data/calendar.json: season
+msgid "Spring"
+msgstr "वसंत"
+
+#. data/calendar.json: month (a name: written by sound)
+msgid "Paulin"
+msgstr "पॉलिन"
+
+#. data/calendar.json: season
+msgid "Summer"
+msgstr "गर्मी"
+
+#. data/calendar.json: month (a name: written by sound)
+msgid "Moacir"
+msgstr "मोआसीर"
+
+#. data/calendar.json: season
+msgid "Fall"
+msgstr "पतझड़"
+
+#. data/calendar.json: month (a name: written by sound)
+msgid "Adrian"
+msgstr "एड्रियन"
+
+#. data/calendar.json: season
+msgid "Winter"
+msgstr "सर्दी"
+
+#. data/calendar.json: weekday (a name: written by sound)
+msgid "Freeday"
+msgstr "फ़्रीडे"
+
+#. data/calendar.json: weekday (a name: written by sound)
+msgid "Tollday"
+msgstr "टॉलडे"
+
+#. data/calendar.json: weekday (a name: written by sound)
+msgid "Sannday"
+msgstr "सैनडे"
+
+#. data/calendar.json: weekday (a name: written by sound)
+msgid "Gannday"
+msgstr "गैनडे"
+
+#. data/calendar.json: weekday (a name: written by sound)
+msgid "Forrday"
+msgstr "फ़ॉरडे"
+
+#. data/calendar.json: era (After Ganyrami)
+msgid "A.G."
+msgstr "A.G."
+
+#. data/weather.json: weather clear
+msgid "Clear"
+msgstr "साफ़"
+
+#. data/weather.json: weather cloudy
+msgid "Cloudy"
+msgstr "बादल"
+
+#. data/weather.json: weather rain
+msgid "Rain"
+msgstr "बारिश"
+
+#. data/weather.json: weather storm
+msgid "Storm"
+msgstr "तूफ़ान"
+
+#. data/weather.json: weather fog
+msgid "Fog"
+msgstr "कोहरा"
+
+#. data/weather.json: weather snow
+msgid "Snow"
+msgstr "बर्फ़"
+
+#. data/roundies.json: cocona_shell.name
+msgid "Cocona shell"
+msgstr "कोकोना खोल"
+
+#. data/roundies.json: cocona_shell.about
+msgid "Drinks in the cities come in these; when you're done, you let it float away downstream."
+msgstr "शहरों में पेय इन्हीं में आते हैं; पी लेने के बाद इसे धारा के साथ बह जाने देते हैं।"
+
+#. data/roundies.json: steen_stick.name
+msgid "Steen stick"
+msgstr "स्टीन की डंडी"
+
+#. data/roundies.json: steen_stick.about
+msgid "Sanbi folk chew the stems to pass the time. This one is barely chewed."
+msgstr "सनबी के लोग समय काटने के लिए इसकी डंडियाँ चबाते हैं। यह मुश्किल से चबाई गई है।"
+
+#. data/roundies.json: winga_feather.name
+msgid "Winga feather"
+msgstr "विंगा का पंख"
+
+#. data/roundies.json: winga_feather.about
+msgid "From a Winga, the birds that carry Forway's mail."
+msgstr "विंगा से, वे पक्षी जो फ़ॉरवे की डाक ले जाते हैं।"
+
+#. data/roundies.json: roundie_hair.name
+msgid "White Roundie hair strand"
+msgstr "व्हाइट राउंडी के बालों की लट"
+
+#. data/roundies.json: roundie_hair.about
+msgid "From its own neck. Nari Gel is made with these."
+msgstr "उसकी अपनी गर्दन से। नरी जेल इन्हीं से बनता है।"
+
+#. data/roundies.json: old_sigil.name
+msgid "Old sigil"
+msgstr "पुरानी मुहर"
+
+#. data/roundies.json: old_sigil.about
+msgid "Its logograms say it was made before 987 A.G. Some people collect these."
+msgstr "इसके लोगोग्राम कहते हैं कि यह 987 A.G. से पहले बनी थी। कुछ लोग इन्हें इकट्ठा करते हैं।"
+
+#. data/backpack.json: bags.woven.name
+msgid "Woven backpack"
+msgstr "बुना हुआ बैकपैक"
+
+#. data/backpack.json: bags.woven.about
+msgid "Holds 4 Sanbi."
+msgstr "इसमें 4 सनबी आती हैं।"
+
+#. data/backpack.json: bags.canvas.name
+msgid "Canvas backpack"
+msgstr "कैनवस बैकपैक"
+
+#. data/backpack.json: bags.canvas.about
+msgid "Holds 6 Sanbi."
+msgstr "इसमें 6 सनबी आती हैं।"
+
+#. data/backpack.json: bags.leather.name
+msgid "Leather backpack"
+msgstr "चमड़े का बैकपैक"
+
+#. data/backpack.json: bags.leather.about
+msgid "Holds 8 Sanbi."
+msgstr "इसमें 8 सनबी आती हैं।"
+
+#. data/backpack.json: bags.oilskin.name
+msgid "Oilskin backpack"
+msgstr "मोमजामे का बैकपैक"
+
+#. data/backpack.json: bags.oilskin.about
+msgid "Holds 12 Sanbi."
+msgstr "इसमें 12 सनबी आती हैं।"
+
+#. data/backpack.json: bags.voyager.name
+msgid "Voyager's backpack"
+msgstr "यात्री का बैकपैक"
+
+#. data/backpack.json: bags.voyager.about
+msgid "Holds 13 Sanbi, the most a fisher can carry."
+msgstr "इसमें 13 सनबी आती हैं, एक मछुआरा इससे ज़्यादा नहीं उठा सकता।"
+
+#. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Out you go. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ou’ya’go’"
+msgstr "चल’निक’ल’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Go on, bite. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "G’on’—bi’e’"
+msgstr "चल’—काट’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Let's see what bites. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Le’s’se’wha’bi’es’"
+msgstr "दे’खें’क्या’फँस’ता’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (cast). It means: (coughs) Casting. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "*cough* …ca’in’"
+msgstr "*खाँसता है* …फें’क’रहा’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (wait). It means: (chews his stick) Mm. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "*chew* …mm’"
+msgstr "*चबाता है* …हम्म’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (wait). It means: The fish are sleeping too. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Fis’ar’slee’pin’too’"
+msgstr "मछ’लि’याँ’भी’सो’रहीं’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (wait). It means: Waiting... waiting... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Wa’in’…wa’in’…"
+msgstr "इंत’ज़ार’…इंत’ज़ार’…"
+
+#. data/sinoi_lines.json: Sinoi mumbles (wait). It means: Should have stayed in bed. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Shou’ve’stay’d’in’bed’"
+msgstr "बिस्’तर’में’रह’ना’था’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (wait). It means: (spits) Take your time. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "*spits* …tak’yer’tim’"
+msgstr "*थूकता है* …आराम’से’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (wait). It means: My back aches. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ma’back’ache’"
+msgstr "कमर’दुख’ती’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Got you! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "GOT’CHA’!"
+msgstr "पक’ड़’लि’या’!"
+
+#. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Hah! Hooked! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Hah’! Hoo’d’!"
+msgstr "हा’! फँस’गई’!"
+
+#. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Come here! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "C’mere’!"
+msgstr "इध’र’आ’!"
+
+#. data/sinoi_lines.json: Sinoi mumbles (strain). It means: Ugh, a strong one. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ugh’—stron’un’"
+msgstr "उफ़’—तग’ड़ी’है’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (strain). It means: Don't you dare... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Do’n’yo’DAR’…"
+msgstr "हिम्’मत’मत’कर’ना’…"
+
+#. data/sinoi_lines.json: Sinoi mumbles (strain). It means: My arms... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ma’ar’s’…"
+msgstr "मे’री’बाँ’हें’…"
+
+#. data/sinoi_lines.json: Sinoi mumbles (strain). It means: Stay put! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "STA’PUT’!"
+msgstr "वहीं’रुक’!"
+
+#. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Good fish. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Goo’fis’"
+msgstr "बढ़’िया’मछ’ली’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (catch). It means: That'll sell. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Tha’ll’sell’"
+msgstr "ये’बि’केगी’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Dinner. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Din’er’"
+msgstr "रात’का’खा’ना’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Not bad. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "No’bad’"
+msgstr "बु’री’नहीं’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Into the bag with you. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "In’th’bag’wi’ya’"
+msgstr "चल’थै’ले’में’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (big). It means: Whoa, a big one! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "WHOA’—bi’un’!"
+msgstr "वाह’—बड़ी’वाली’!"
+
+#. data/sinoi_lines.json: Sinoi mumbles (big). It means: Worth more than a single ball. (He said 'I'm not paying a single ball' the same way in Vol. 2.) Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Wor’mor’n’a’sin’bal’"
+msgstr "एक’गेंद’से’ज़्या’दा’की’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (lost). It means: Ugh, it slipped. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ugh’—slip’d’"
+msgstr "उफ़’—फिसल’गई’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (lost). It means: Fine. Go on, then. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "FIN’. G’on’ then’"
+msgstr "ठीक’। जा’फिर’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (lost). It means: (spits) Next time. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "*spits* …ne’time’"
+msgstr "*थूकता है* …अगली’बार’"
+
+#. data/achievements.json: first_bite.name
+msgid "First Bite"
+msgstr "पहला काँटा"
+
+#. data/achievements.json: first_bite.about
+msgid "Catch your first fish."
+msgstr "अपनी पहली मछली पकड़ें।"
+
+#. data/achievements.json: full_net.name
+msgid "Full Net"
+msgstr "भरा जाल"
+
+#. data/achievements.json: full_net.about
+msgid "Catch 50 fish."
+msgstr "50 मछलियाँ पकड़ें।"
+
+#. data/achievements.json: old_hand.name
+msgid "Old Hand"
+msgstr "पुराना उस्ताद"
+
+#. data/achievements.json: old_hand.about
+msgid "Catch 500 fish."
+msgstr "500 मछलियाँ पकड़ें।"
+
+#. data/achievements.json: night_shift.name
+msgid "Night Shift"
+msgstr "रात की पाली"
+
+#. data/achievements.json: night_shift.about
+msgid "Catch a fish at night."
+msgstr "रात में एक मछली पकड़ें।"
+
+#. data/achievements.json: hash_hunter.name
+msgid "Hash Hunter"
+msgstr "हैश शिकारी"
+
+#. data/achievements.json: hash_hunter.about
+msgid "Catch a Hash fish."
+msgstr "एक हैश मछली पकड़ें।"
+
+#. data/achievements.json: trophy_wall.name
+msgid "Trophy Wall"
+msgstr "ट्रॉफ़ी की दीवार"
+
+#. data/achievements.json: trophy_wall.about
+msgid "Catch 10 Hash fish."
+msgstr "10 हैश मछलियाँ पकड़ें।"
+
+#. data/achievements.json: namesake.name
+msgid "Namesake"
+msgstr "हमनाम"
+
+#. data/achievements.json: namesake.about
+msgid "Catch a Sanbi."
+msgstr "एक सनबी पकड़ें।"
+
+#. data/achievements.json: lukewarm_catch.name
+msgid "Lukewarm Catch"
+msgstr "गुनगुनी पकड़"
+
+#. data/achievements.json: lukewarm_catch.about
+msgid "Catch a Fihi."
+msgstr "एक फ़ीही पकड़ें।"
+
+#. data/achievements.json: every_fin.name
+msgid "Every Fin"
+msgstr "हर पंख"
+
+#. data/achievements.json: every_fin.about
+msgid "Catch every kind of fish."
+msgstr "हर तरह की मछली पकड़ें।"
+
+#. data/achievements.json: first_sale.name
+msgid "First Sale"
+msgstr "पहली बिक्री"
+
+#. data/achievements.json: first_sale.about
+msgid "Sell a fish at a market."
+msgstr "बाज़ार में एक मछली बेचें।"
+
+#. data/achievements.json: amethyst_purse.name
+msgid "Amethyst Purse"
+msgstr "एमेथिस्ट बटुआ"
+
+#. data/achievements.json: amethyst_purse.about
+msgid "Hold an amethyst's worth: 50 pearls."
+msgstr "एक एमेथिस्ट जितना रखें: 50 पर्ल।"
+
+#. data/achievements.json: aquamarine_purse.name
+msgid "Aquamarine Purse"
+msgstr "एक्वामरीन बटुआ"
+
+#. data/achievements.json: aquamarine_purse.about
+msgid "Hold an aquamarine's worth: 500 pearls."
+msgstr "एक एक्वामरीन जितना रखें: 500 पर्ल।"
+
+#. data/achievements.json: sapphire_purse.name
+msgid "Sapphire Purse"
+msgstr "सफ़ायर बटुआ"
+
+#. data/achievements.json: sapphire_purse.about
+msgid "Hold a sapphire's worth: 5,000 pearls."
+msgstr "एक सफ़ायर जितना रखें: 5,000 पर्ल।"
+
+#. data/achievements.json: wanderer.name
+msgid "Wanderer"
+msgstr "घुमक्कड़"
+
+#. data/achievements.json: wanderer.about
+msgid "Visit 5 places."
+msgstr "5 जगहों पर जाएँ।"
+
+#. data/achievements.json: every_port.name
+msgid "Every Port"
+msgstr "हर बंदरगाह"
+
+#. data/achievements.json: every_port.about
+msgid "Visit every place Sinoi can go."
+msgstr "हर उस जगह जाएँ जहाँ सिनोई जा सकता है।"
+
+#. data/achievements.json: long_haul.name
+msgid "Long Haul"
+msgstr "लंबा सफ़र"
+
+#. data/achievements.json: long_haul.about
+msgid "Travel 100 circles."
+msgstr "100 घेरे सफ़र करें।"
+
+#. data/achievements.json: seasoned.name
+msgid "Seasoned"
+msgstr "मँजा हुआ"
+
+#. data/achievements.json: seasoned.about
+msgid "Reach level 5."
+msgstr "स्तर 5 तक पहुँचें।"
+
+#. data/achievements.json: master_fisher.name
+msgid "Master Fisher"
+msgstr "उस्ताद मछुआरा"
+
+#. data/achievements.json: master_fisher.about
+msgid "Reach level 10."
+msgstr "स्तर 10 तक पहुँचें।"
+
+#. data/achievements.json: bounty_paid.name
+msgid "Bounty Paid"
+msgstr "इनाम मिला"
+
+#. data/achievements.json: bounty_paid.about
+msgid "Hand in a Hash bounty at a Forway embassy."
+msgstr "फ़ॉरवे दूतावास में एक हैश इनाम जमा करें।"
+
+#. data/achievements.json: debt_free.name
+msgid "Debt Free"
+msgstr "क़र्ज़ से मुक्त"
+
+#. data/achievements.json: debt_free.about
+msgid "Pay back a Forway loan."
+msgstr "फ़ॉरवे का एक क़र्ज़ चुकाएँ।"
+
+#. data/achievements.json: close_call.name
+msgid "Close Call"
+msgstr "बाल-बाल बचे"
+
+#. data/achievements.json: close_call.about
+msgid "Pay back a loan shark."
+msgstr "एक सूदख़ोर का क़र्ज़ चुकाएँ।"
+
+#. data/achievements.json: royal_treatment.name
+msgid "Royal Treatment"
+msgstr "शाही ठाठ"
+
+#. data/achievements.json: royal_treatment.about
+msgid "Stay at a sapphire inn."
+msgstr "सफ़ायर सराय में ठहरें।"
+
+#. data/achievements.json: under_the_stars.name
+msgid "Under the Stars"
+msgstr "तारों के नीचे"
+
+#. data/achievements.json: under_the_stars.about
+msgid "Sleep outside."
+msgstr "बाहर सोएँ।"
+
+#. data/achievements.json: first_week.name
+msgid "First Week"
+msgstr "पहला हफ़्ता"
+
+#. data/achievements.json: first_week.about
+msgid "Reach day 7."
+msgstr "दिन 7 तक पहुँचें।"
+
+#. data/achievements.json: a_month_out.name
+msgid "A Month Out"
+msgstr "एक महीना बाहर"
+
+#. data/achievements.json: a_month_out.about
+msgid "Reach day 30."
+msgstr "दिन 30 तक पहुँचें।"
+
+#. data/achievements.json: roundie_friend.name
+msgid "Roundie Friend"
+msgstr "राउंडी का दोस्त"
+
+#. data/achievements.json: roundie_friend.about
+msgid "Give a White Roundie a fish."
+msgstr "किसी व्हाइट राउंडी को एक मछली दें।"
+
+#. data/achievements.json: festival_friend.name
+msgid "Festival Friend"
+msgstr "मेले का दोस्त"
+
+#. data/achievements.json: festival_friend.about
+msgid "Give a White Roundie a fish at the festival in Freeish."
+msgstr "फ़्रीइश के मेले में किसी व्हाइट राउंडी को एक मछली दें।"
+
+#. data/achievements.json: trinket_collector.name
+msgid "Trinket Collector"
+msgstr "छोटी चीज़ों का संग्रहकर्ता"
+
+#. data/achievements.json: trinket_collector.about
+msgid "Get every kind of trinket from the White Roundies."
+msgstr "व्हाइट राउंडियों से हर तरह की छोटी चीज़ पाएँ।"
+
+#. data/credits.json: tagline (the text the main menu's Share sends)
+msgid "An active, touch-first pixel-art fishing game set in the world of #HusbandOutWorld."
+msgstr "#HusbandOutWorld की दुनिया में बसा एक सक्रिय, टच-फ़र्स्ट पिक्सेल-आर्ट मछली पकड़ने का गेम।"
+
+#. data/credits.json: support_text
+msgid "Brought to you by Deovandski, author of the #HusbandOutWorld series and CEO/Founder of Wizard Deo Solutions. Have fun! If you want to support me, buy the eBooks on Amazon, or host a West March D&D campaign using the World Lore."
+msgstr "आपके लिए लाए हैं Deovandski, #HusbandOutWorld सीरीज़ के लेखक और Wizard Deo Solutions के CEO/संस्थापक। मज़े करें! अगर आप मेरा साथ देना चाहते हैं, तो Amazon पर ई-बुक्स ख़रीदें, या World Lore का इस्तेमाल करके एक West March D&D कैंपेन चलाएँ।"
+
+#. data/credits.json: support_screen.maker
+msgid "Brought to you by Deovandski, CEO/Founder of Wizard Deo Solutions, and Author of #HusbandOutWorld series!"
+msgstr "आपके लिए लाए हैं Deovandski, Wizard Deo Solutions के CEO/संस्थापक, और #HusbandOutWorld सीरीज़ के लेखक!"
+
+#. data/credits.json: support_screen.series
+msgid "You can read everything for free on the official website! If you want to support the series, buy the eBooks on Amazon! Also spreading the word around is greatly appreciated! That's all we ask :)"
+msgstr "आप आधिकारिक वेबसाइट पर सब कुछ मुफ़्त में पढ़ सकते हैं! अगर आप सीरीज़ का साथ देना चाहते हैं, तो Amazon पर ई-बुक्स ख़रीदें! बात फैलाने में मदद करें तो भी बहुत अच्छा लगेगा! हम बस इतना ही चाहते हैं :)"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Made by people"
+msgstr "इंसानों का बनाया"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The #HusbandOutWorld world: its lore, places, characters and names (Deovandski)."
+msgstr "#HusbandOutWorld की दुनिया: उसकी कथा, जगहें, किरदार और नाम (Deovandski)।"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The series art (Mitsukiven and Feiourm)."
+msgstr "सीरीज़ की कला (Mitsukiven और Feiourm)।"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The game's idea, its rules and every design decision (Deovandski)."
+msgstr "गेम का विचार, उसके नियम और हर डिज़ाइन फ़ैसला (Deovandski)।"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The final art, drawn by the illustrator over the placeholders."
+msgstr "प्लेसहोल्डर के ऊपर चित्रकार के हाथ से बनी अंतिम कला।"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Directing, playtesting and approving every change (Deovandski)."
+msgstr "हर बदलाव का निर्देशन, प्लेटेस्टिंग और मंज़ूरी (Deovandski)।"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Made with AI (Claude)"
+msgstr "AI (Claude) से बनाया"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The game's code and tests, the website and the build."
+msgstr "गेम का कोड और टेस्ट, वेबसाइट और बिल्ड।"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The research, and the drafts of the white paper and the illustrator brief."
+msgstr "शोध, और व्हाइट पेपर और चित्रकार ब्रीफ़ के मसौदे।"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The placeholder art and sound effects, made in code until the final versions arrive."
+msgstr "प्लेसहोल्डर कला और साउंड इफ़ेक्ट, जो अंतिम संस्करण आने तक कोड से बनाए गए हैं।"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The website's translations, marked as AI-translated."
+msgstr "वेबसाइट के अनुवाद, जिन पर AI-अनुवादित लिखा है।"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Made with AI by Deovandski"
+msgstr "Deovandski द्वारा AI से बनाया"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The music: his own tracks, made with Suno, an AI music generator."
+msgstr "संगीत: उनकी अपनी धुनें, जो AI संगीत जनरेटर Suno से बनाई गईं।"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "AI Disclosure"
+msgstr "AI प्रकटीकरण"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "This project is built with an AI assistant, Claude (by Anthropic), working under the direction of Deovandski Skibinski Junior. This page says plainly which parts are human work, which parts the AI wrote, and how the two fit together. It follows the same approach as the Vraki West March Campaign's disclosure."
+msgstr "यह प्रोजेक्ट एक AI सहायक, Claude (Anthropic का), के साथ बनाया जा रहा है, जो Deovandski Skibinski Junior के निर्देशन में काम करता है। यह पेज साफ़-साफ़ बताता है कि कौन-से हिस्से इंसानों का काम हैं, कौन-से AI ने लिखे, और दोनों कैसे मिलते हैं। यह Vraki West March Campaign के प्रकटीकरण वाले तरीक़े पर ही चलता है।"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "At a glance"
+msgstr "एक नज़र में"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "In more detail"
+msgstr "विस्तार से"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The world is human-made. The #HusbandOutWorld world, its lore, kingdoms, characters and names come from Deovandski Skibinski Junior. The series illustrations are by Mitsukiven and Feiourm."
+msgstr "दुनिया इंसान की बनाई है। #HusbandOutWorld की दुनिया, उसकी कथा, राज्य, किरदार और नाम Deovandski Skibinski Junior के हैं। सीरीज़ के चित्र Mitsukiven और Feiourm के हैं।"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The game concept and design decisions are human. Deovandski set the concept (an active, touch-first fishing game in the world of Vraki), the rules (no seasons, day and night only as play time, no idle play, free with no ads or purchases, the fish-naming method) and every design decision recorded in the white paper (the fight box, one-to-two-finger play, the shadow pad and then the one box with an offset cursor, forgiveness settings, bait and tackle as the intended counter, the main loop, markets, loans and Hash fish)."
+msgstr "गेम की अवधारणा और डिज़ाइन फ़ैसले इंसान के हैं। Deovandski ने अवधारणा तय की (व्राकी की दुनिया में एक सक्रिय, टच-फ़र्स्ट मछली पकड़ने का गेम), नियम तय किए (कोई मौसम नहीं, दिन और रात सिर्फ़ खेल के समय के रूप में, कोई आइडल खेल नहीं, बिना विज्ञापन या ख़रीदारी के मुफ़्त, मछलियों के नाम रखने का तरीक़ा), और व्हाइट पेपर में दर्ज हर डिज़ाइन फ़ैसला लिया (फ़ाइट बॉक्स, एक-से-दो उँगलियों का खेल, शैडो पैड और फिर ऑफ़सेट कर्सर वाला एक बॉक्स, रियायत की सेटिंग्स, इच्छित जवाब के रूप में चारा और साज़-सामान, मुख्य लूप, बाज़ार, क़र्ज़ और हैश मछलियाँ)।"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Much of the code and writing is AI-assisted. The research, the white paper drafts, the illustrator brief, the Godot code, the website and the build workflows were written by Claude following Deovandski's direction."
+msgstr "कोड और लेखन का बड़ा हिस्सा AI की मदद से है। शोध, व्हाइट पेपर के मसौदे, चित्रकार ब्रीफ़, Godot कोड, वेबसाइट और बिल्ड वर्कफ़्लो Claude ने Deovandski के निर्देशन पर लिखे।"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Placeholder art and sound are made by the AI; final art is human. During pre-production, Claude draws the placeholder sprites, backgrounds and the intro webcomic in code (tools/mock_art.py, tools/world_map.py) and makes the placeholder sound effects in code too (tools/sound_gen.py; it made placeholder music as well, until Deovandski's tracks replaced it). The money icons are the series' own ball art, scaled down by code (tools/ball_icons.py). The project's illustrator draws the final art over those templates. In the game, Debug › Assets and Debug › Sounds show a light for every piece: AI (a placeholder), Illustrator WIP or Done!"
+msgstr "प्लेसहोल्डर कला और आवाज़ें AI बनाता है; अंतिम कला इंसान की है। प्री-प्रोडक्शन के दौरान Claude प्लेसहोल्डर स्प्राइट, बैकग्राउंड और शुरुआती वेबकॉमिक कोड से बनाता है (tools/mock_art.py, tools/world_map.py) और प्लेसहोल्डर साउंड इफ़ेक्ट भी कोड से बनाता है (tools/sound_gen.py; इसने प्लेसहोल्डर संगीत भी बनाया था, जब तक Deovandski की धुनों ने उसकी जगह नहीं ली)। पैसों के आइकन सीरीज़ की अपनी गेंदों की कला हैं, जिन्हें कोड से छोटा किया गया है (tools/ball_icons.py)। प्रोजेक्ट का चित्रकार उन टेम्पलेट के ऊपर अंतिम कला बनाता है। गेम में, डिबग › एसेट और डिबग › आवाज़ें हर हिस्से के लिए एक बत्ती दिखाते हैं: AI (प्लेसहोल्डर), चित्रकार का काम चल रहा, या पूरा!"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The soundtrack is AI-generated, by Deovandski. He makes all of the game's music with Suno, an AI music generator, and picks where each track plays."
+msgstr "साउंडट्रैक AI से बना है, Deovandski का। वे गेम का सारा संगीत AI संगीत जनरेटर Suno से बनाते हैं, और चुनते हैं कि कौन-सी धुन कहाँ बजेगी।"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The photos and series art on the game's Support us screen are Deovandski's own photo and the series' illustration, not AI."
+msgstr "गेम की “हमारा साथ दें” स्क्रीन पर तस्वीरें और सीरीज़ की कला Deovandski की अपनी तस्वीर और सीरीज़ का चित्र हैं, AI नहीं।"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Translations are AI-written. The website's translations are written by Claude ahead of time, and every translated page says so in a banner."
+msgstr "अनुवाद AI ने लिखे हैं। वेबसाइट के अनुवाद Claude पहले से लिखता है, और हर अनुवादित पेज एक बैनर में यह बताता है।"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "A human decides. Deovandski directs the work, reviews it and chooses what is committed. If something here contradicts the #HusbandOutWorld series, the series wins: please open an issue."
+msgstr "फ़ैसला इंसान करता है। Deovandski काम का निर्देशन करते हैं, उसकी समीक्षा करते हैं और चुनते हैं कि क्या कमिट होगा। अगर यहाँ कुछ #HusbandOutWorld सीरीज़ से टकराता है, तो सीरीज़ सही मानी जाएगी: कृपया एक issue खोलें।"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Attribution statement"
+msgstr "श्रेय वक्तव्य"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "AI system: Claude, a large language model by Anthropic, used as an assistant with access to this repository and the #HusbandOutWorld repositories (from November 2026)."
+msgstr "AI सिस्टम: Claude, Anthropic का एक बड़ा भाषा मॉडल, जिसे एक सहायक के रूप में इस्तेमाल किया गया, इस रिपॉज़िटरी और #HusbandOutWorld रिपॉज़िटरी तक पहुँच के साथ (नवंबर 2026 से)।"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Human contribution: the world, lore and characters; the series art; the game concept, requirements and design decisions; direction, playtesting and approval of the work; final art (illustrator)."
+msgstr "इंसानी योगदान: दुनिया, कथा और किरदार; सीरीज़ की कला; गेम की अवधारणा, ज़रूरतें और डिज़ाइन फ़ैसले; काम का निर्देशन, प्लेटेस्टिंग और मंज़ूरी; अंतिम कला (चित्रकार)।"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "AI contribution: market and technical research; drafting the white paper and the illustrator brief; writing the Godot project, tests, website and workflows; placeholder art, sounds and music; the website's translations."
+msgstr "AI योगदान: बाज़ार और तकनीकी शोध; व्हाइट पेपर और चित्रकार ब्रीफ़ का मसौदा; Godot प्रोजेक्ट, टेस्ट, वेबसाइट और वर्कफ़्लो लिखना; प्लेसहोल्डर कला, आवाज़ें और संगीत; वेबसाइट के अनुवाद।"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "AI system (music): Suno, an AI music generator, used by Deovandski to make the soundtrack (from December 2026)."
+msgstr "AI सिस्टम (संगीत): Suno, एक AI संगीत जनरेटर, जिसे Deovandski ने साउंडट्रैक बनाने में इस्तेमाल किया (दिसंबर 2026 से)।"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Accountability: Deovandski Skibinski Junior."
+msgstr "जवाबदेही: Deovandski Skibinski Junior।"

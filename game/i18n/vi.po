@@ -1,0 +1,3386 @@
+# Sinoi the Fisherman: the game's strings in Tiếng Việt.
+# Written with tools/game_i18n.py from messages.pot (#212); see CLAUDE.md, "Translations".
+msgid ""
+msgstr ""
+"Project-Id-Version: Sinoi the Fisherman\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: scripts/achievements_screen.gd
+#: scripts/ai_info_screen.gd
+#: scripts/play_map.gd
+#: scripts/support_screen.gd
+msgid "< Home"
+msgstr "< Trang chủ"
+
+#: scripts/achievements_screen.gd
+#: scripts/main.gd
+msgid "Achievements"
+msgstr "Thành tựu"
+
+#: scripts/achievements_screen.gd
+#, c-format
+msgid "%d of %d"
+msgstr "%d / %d"
+
+#: scripts/achievements_screen.gd
+#, c-format
+msgid "Unlocked %s"
+msgstr "Đã mở khóa: %s"
+
+#: scripts/ai_disclosure_screen.gd
+msgid "< AI info"
+msgstr "< Thông tin AI"
+
+#: scripts/ai_disclosure_screen.gd
+msgid "Open it on the website"
+msgstr "Mở trên trang web"
+
+#: scripts/ai_info_screen.gd
+#: scripts/main.gd
+msgid "AI info"
+msgstr "Thông tin AI"
+
+#: scripts/ai_info_screen.gd
+msgid "This game is made by people, with help from an AI assistant, Claude (by Anthropic). In short:"
+msgstr "Trò chơi này do con người làm, với sự giúp đỡ của trợ lý AI Claude (của Anthropic). Tóm lại:"
+
+#: scripts/ai_info_screen.gd
+msgid "Read the full AI disclosure"
+msgstr "Đọc toàn bộ bản công bố về AI"
+
+#: scripts/assets_screen.gd
+#: scripts/debug_menu.gd
+#: scripts/journal_screen.gd
+#: scripts/sounds_screen.gd
+#: scripts/ui/ui_parts.gd
+#: scripts/world_map.gd
+msgid "< Back"
+msgstr "< Quay lại"
+
+#: scripts/assets_screen.gd
+msgid "Assets"
+msgstr "Tài nguyên"
+
+#: scripts/assets_screen.gd
+#, c-format
+msgid "AI %d · WIP %d · Done %d"
+msgstr "AI %d · Đang làm %d · Xong %d"
+
+#: scripts/assets_screen.gd
+#, c-format
+msgid "%s (%d)"
+msgstr "%s (%d)"
+
+#: scripts/assets_screen.gd
+#: scripts/play_map.gd
+#: scripts/trip_screen.gd
+msgid "Night"
+msgstr "Đêm"
+
+#: scripts/assets_screen.gd
+#: scripts/play_map.gd
+#: scripts/trip_screen.gd
+msgid "Day"
+msgstr "Ngày"
+
+#: scripts/assets_screen.gd
+msgid "No art here yet"
+msgstr "Chưa có hình ở đây"
+
+#: scripts/assets_screen.gd
+#, c-format
+msgid "%d frame"
+msgid_plural "%d frames"
+msgstr[0] "%d khung hình"
+
+#: scripts/autoload/achievement_toasts.gd
+msgid "Achievement unlocked"
+msgstr "Đã mở khóa thành tựu"
+
+#: scripts/autoload/save_manager.gd
+msgid "That file is too big to be a save."
+msgstr "Tệp đó quá lớn, không thể là bản lưu."
+
+#: scripts/autoload/save_manager.gd
+msgid "That file isn't valid save data (not JSON)."
+msgstr "Tệp đó không phải dữ liệu lưu hợp lệ (không phải JSON)."
+
+#: scripts/autoload/save_manager.gd
+msgid "That JSON isn't a Sinoi the Fisherman save."
+msgstr "JSON đó không phải bản lưu của Sinoi the Fisherman."
+
+#: scripts/autoload/save_manager.gd
+msgid "That save has no version number."
+msgstr "Bản lưu đó không có số phiên bản."
+
+#: scripts/autoload/save_manager.gd
+msgid "That save comes from a newer version of the game. Update the game first."
+msgstr "Bản lưu đó đến từ phiên bản mới hơn. Hãy cập nhật trò chơi trước."
+
+#: scripts/autoload/save_manager.gd
+msgid "Save loaded."
+msgstr "Đã tải bản lưu."
+
+#: scripts/autoload/save_manager.gd
+#, c-format
+msgid "Save downloaded as %s."
+msgstr "Đã tải bản lưu xuống thành %s."
+
+#: scripts/autoload/save_manager.gd
+#: scripts/debug_menu.gd
+msgid "Export save"
+msgstr "Xuất bản lưu"
+
+#: scripts/autoload/save_manager.gd
+msgid "JSON save"
+msgstr "Bản lưu JSON"
+
+#: scripts/autoload/save_manager.gd
+msgid "Export cancelled."
+msgstr "Đã hủy xuất."
+
+#: scripts/autoload/save_manager.gd
+msgid "Save exported."
+msgstr "Đã xuất bản lưu."
+
+#: scripts/autoload/save_manager.gd
+msgid "Save copied to the clipboard. Paste it into a .json file to keep it."
+msgstr "Đã chép bản lưu vào bộ nhớ tạm. Dán vào một tệp .json để giữ lại."
+
+#: scripts/autoload/save_manager.gd
+#: scripts/debug_menu.gd
+msgid "Import save"
+msgstr "Nhập bản lưu"
+
+#: scripts/autoload/save_manager.gd
+msgid "Import cancelled."
+msgstr "Đã hủy nhập."
+
+#: scripts/autoload/save_manager.gd
+msgid "Couldn't open that file. Try copying the save text and using Paste save."
+msgstr "Không mở được tệp đó. Thử chép văn bản bản lưu rồi dùng Dán bản lưu."
+
+#: scripts/backpack/backpack_view.gd
+msgid "No room to turn it here"
+msgstr "Không có chỗ để xoay ở đây"
+
+#: scripts/backpack/backpack_view.gd
+msgid "It doesn't fit there"
+msgstr "Chỗ đó không vừa"
+
+#: scripts/backpack/backpack_view.gd
+msgid "Nothing in hand"
+msgstr "Tay không cầm gì"
+
+#: scripts/backpack/backpack_view.gd
+#, c-format
+msgid "+%d more"
+msgstr "+%d nữa"
+
+#: scripts/backpack/pack_overlay.gd
+#: scripts/backpack_test.gd
+msgid "Turn"
+msgstr "Xoay"
+
+#: scripts/backpack/pack_overlay.gd
+#: scripts/backpack_test.gd
+#: scripts/trip_screen.gd
+msgid "Throw back"
+msgstr "Thả đi"
+
+#: scripts/backpack/pack_overlay.gd
+#: scripts/barter_screen.gd
+#: scripts/ui/settings_panel.gd
+msgid "Done"
+msgstr "Xong"
+
+#: scripts/backpack/pack_overlay.gd
+#, c-format
+msgid "Backpack %d/%d cells"
+msgstr "Ba lô %d/%d ô"
+
+#: scripts/backpack/pack_overlay.gd
+msgid "Drag the fish into the backpack, or throw it back."
+msgstr "Kéo cá vào ba lô, hoặc thả nó đi."
+
+#: scripts/backpack_test.gd
+#, c-format
+msgid "Backpack %d x %d"
+msgstr "Ba lô %d × %d"
+
+#: scripts/backpack_test.gd
+#, c-format
+msgid "Add %s"
+msgstr "Thêm %s"
+
+#: scripts/backpack_test.gd
+msgid "Empty"
+msgstr "Làm trống"
+
+#: scripts/backpack_test.gd
+msgid "Drag it into the backpack"
+msgstr "Kéo vào ba lô"
+
+#: scripts/backpack_test.gd
+#, c-format
+msgid "%d/%d cells, about"
+msgstr "%d/%d ô, khoảng"
+
+#: scripts/backpack_test.gd
+#: scripts/fish_test.gd
+#: scripts/touch_test.gd
+msgid "Results copied"
+msgstr "Đã chép kết quả"
+
+#: scripts/balls.gd
+#, c-format
+msgid "%.1f pearls"
+msgstr "%.1f bi Pearl"
+
+#: scripts/balls.gd
+#, c-format
+msgid "%d pearl"
+msgid_plural "%d pearls"
+msgstr[0] "%d bi Pearl"
+
+#: scripts/barter_screen.gd
+#: scripts/calendar_screen.gd
+#: scripts/embassy_screen.gd
+#: scripts/inn_screen.gd
+#: scripts/market_screen.gd
+#: scripts/roundie_screen.gd
+#: scripts/shark_screen.gd
+#: scripts/sinoi_screen.gd
+#: scripts/trip_screen.gd
+msgid "< Map"
+msgstr "< Bản đồ"
+
+#: scripts/barter_screen.gd
+#: scripts/play_map.gd
+msgid "Barter with a Cruro"
+msgstr "Đổi chác với một Cruro"
+
+#: scripts/barter_screen.gd
+msgid "*grunt*"
+msgstr "*ừ hự*"
+
+#: scripts/barter_screen.gd
+msgid "Cruros can't talk, but this one writes. Today's trades, from his journal:"
+msgstr "Cruro không biết nói, nhưng con này biết viết. Các vụ đổi hôm nay, chép từ sổ của nó:"
+
+#: scripts/barter_screen.gd
+msgid "A Hash fish counts as half: not every Cruro wants to eat one. Fish he gives go in your backpack."
+msgstr "Cá Hash chỉ tính nửa con: không phải Cruro nào cũng muốn ăn. Cá nó đưa sẽ vào ba lô của bạn."
+
+#: scripts/barter_screen.gd
+#, c-format
+msgid "%d %s for %s"
+msgstr "%d con %s lấy %s"
+
+#: scripts/barter_screen.gd
+msgid "Trade"
+msgstr "Đổi"
+
+#: scripts/barter_screen.gd
+#, c-format
+msgid "Have %s/%d"
+msgstr "Có %s/%d"
+
+#: scripts/barter_screen.gd
+#, c-format
+msgid "a %s %s"
+msgstr "một con %s %s"
+
+#: scripts/barter_screen.gd
+#, c-format
+msgid "Traded. The %s is in your backpack's hand: pack it on the map."
+msgstr "Đã đổi. %s đang ở tay ba lô: xếp nó trên bản đồ."
+
+#: scripts/barter_screen.gd
+#, c-format
+msgid "Traded for the %s. %s Any market buys it."
+msgstr "Đã đổi lấy %s. %s Chợ nào cũng mua."
+
+#: scripts/bedtime.gd
+#, c-format
+msgid "Home in %s"
+msgstr "Nhà ở %s"
+
+#: scripts/bedtime.gd
+msgid "Under the stars"
+msgstr "Dưới trời sao"
+
+#: scripts/bedtime.gd
+msgid "*ptoo*"
+msgstr "*phì*"
+
+#: scripts/bedtime.gd
+#: scripts/intro.gd
+msgid "z"
+msgstr "z"
+
+#: scripts/bedtime.gd
+#: scripts/intro.gd
+msgid "Z"
+msgstr "Z"
+
+#: scripts/bedtime.gd
+msgid "Tap to wake up"
+msgstr "Chạm để thức dậy"
+
+#: scripts/calendar_screen.gd
+#: scripts/play_map.gd
+msgid "Calendar"
+msgstr "Lịch"
+
+#: scripts/calendar_screen.gd
+msgid "Month before"
+msgstr "Tháng trước"
+
+#: scripts/calendar_screen.gd
+msgid "Month after"
+msgstr "Tháng sau"
+
+#: scripts/calendar_screen.gd
+#, c-format
+msgid "%s, %d %s"
+msgstr "%s, %d %s"
+
+#: scripts/calendar_screen.gd
+#, c-format
+msgid "%d fish on %d days this month"
+msgstr "%d con cá trong %d ngày tháng này"
+
+#: scripts/calendar_screen.gd
+msgid "No fish caught this month yet"
+msgstr "Tháng này chưa câu được con nào"
+
+#: scripts/debug_menu.gd
+#: scripts/main.gd
+msgid "Debug"
+msgstr "Gỡ lỗi"
+
+#: scripts/debug_menu.gd
+msgid "Test screens"
+msgstr "Màn hình thử"
+
+#: scripts/debug_menu.gd
+msgid "Fish test"
+msgstr "Thử cá"
+
+#: scripts/debug_menu.gd
+msgid "Fight box: try the modes"
+msgstr "Ô vật lộn: thử các chế độ"
+
+#: scripts/debug_menu.gd
+msgid "Backpack test"
+msgstr "Thử ba lô"
+
+#: scripts/debug_menu.gd
+msgid "World map"
+msgstr "Bản đồ thế giới"
+
+#: scripts/debug_menu.gd
+#: scripts/journal_screen.gd
+#: scripts/sinoi_screen.gd
+msgid "Journal"
+msgstr "Nhật ký"
+
+#: scripts/debug_menu.gd
+msgid "Assets: all the art"
+msgstr "Tài nguyên: toàn bộ hình"
+
+#: scripts/debug_menu.gd
+msgid "Intro (webcomic)"
+msgstr "Mở đầu (truyện tranh web)"
+
+#: scripts/debug_menu.gd
+msgid "Sounds: music and effects"
+msgstr "Âm thanh: nhạc và hiệu ứng"
+
+#: scripts/debug_menu.gd
+msgid "Save"
+msgstr "Bản lưu"
+
+#: scripts/debug_menu.gd
+msgid "Reset save"
+msgstr "Đặt lại bản lưu"
+
+#: scripts/debug_menu.gd
+msgid "Paste save"
+msgstr "Dán bản lưu"
+
+#: scripts/debug_menu.gd
+msgid "Save reset."
+msgstr "Đã đặt lại bản lưu."
+
+#: scripts/embassy_screen.gd
+#: scripts/play_map.gd
+msgid "Forway embassy"
+msgstr "Đại sứ quán Forway"
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "%s embassy. Forway lends, and pays bounties on Hash fish."
+msgstr "Đại sứ quán %s. Forway cho vay, và trả tiền thưởng cho cá Hash."
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "Closed: it's Forrday, the rest day. The embassy opens again tomorrow: %s"
+msgstr "Đóng cửa: hôm nay là Forrday, ngày nghỉ. Đại sứ quán mở lại ngày mai: %s"
+
+#: scripts/embassy_screen.gd
+msgid "Forway loan"
+msgstr "Khoản vay Forway"
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "You owe Forway %s"
+msgstr "Bạn nợ Forway %s"
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "It grows %d%% a day. %d%% of everything you sell or hand in goes to Forway until it's paid."
+msgstr "Nó tăng %d%% mỗi ngày. Đến khi trả xong, %d%% mọi thứ bạn bán hay nộp sẽ về Forway."
+
+#: scripts/embassy_screen.gd
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Pay it all: %s"
+msgstr "Trả hết: %s"
+
+#: scripts/embassy_screen.gd
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Pay what you have: %s"
+msgstr "Trả số đang có: %s"
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "One loan at a time, %d%% a day. Until it's paid, %d%% of everything you sell or hand in goes to Forway."
+msgstr "Mỗi lần một khoản vay, %d%% mỗi ngày. Đến khi trả xong, %d%% mọi thứ bạn bán hay nộp sẽ về Forway."
+
+#: scripts/embassy_screen.gd
+msgid "The guard has heard about Itanema. Forway can lend you what you're short of paying the loan sharks."
+msgstr "Lính gác đã nghe chuyện Itanema. Forway có thể cho bạn vay phần còn thiếu để trả bọn cho vay nặng lãi."
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "Borrow the ransom: %s"
+msgstr "Vay tiền chuộc: %s"
+
+#: scripts/embassy_screen.gd
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Borrow %s"
+msgstr "Vay %s"
+
+#: scripts/embassy_screen.gd
+msgid "Today's Hash bounties"
+msgstr "Tiền thưởng Hash hôm nay"
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "Reward: %s"
+msgstr "Phần thưởng: %s"
+
+#: scripts/embassy_screen.gd
+msgid "Paid"
+msgstr "Đã trả"
+
+#: scripts/embassy_screen.gd
+msgid "Hand in"
+msgstr "Nộp"
+
+#: scripts/embassy_screen.gd
+msgid "Bring one"
+msgstr "Mang một con tới"
+
+#: scripts/embassy_screen.gd
+msgid "New bounties every day, and every embassy posts its own."
+msgstr "Tiền thưởng mới mỗi ngày, mỗi đại sứ quán có phần riêng."
+
+#: scripts/fight/fight_stage.gd
+msgid "Finger right on the box"
+msgstr "Ngón tay ngay trên ô"
+
+#: scripts/fight/fight_stage.gd
+msgid "Finger under the box"
+msgstr "Ngón tay dưới ô"
+
+#: scripts/fight/fight_stage.gd
+msgid "Touch under the box to start"
+msgstr "Chạm dưới ô để bắt đầu"
+
+#: scripts/fight/fight_stage.gd
+msgid "Touch the box to start"
+msgstr "Chạm vào ô để bắt đầu"
+
+#: scripts/fight/fight_stage.gd
+#, c-format
+msgid "Starting in %d..."
+msgstr "Bắt đầu sau %d..."
+
+#: scripts/fight/modes/beat_notes.gd
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Miss"
+msgstr "Trượt"
+
+#: scripts/fight/modes/beat_notes.gd
+msgid "Follow the ball"
+msgstr "Theo quả bóng"
+
+#: scripts/fight/modes/beat_notes.gd
+msgid "Break"
+msgstr "Đứt"
+
+#: scripts/fight/modes/beat_notes.gd
+#: scripts/fish_test.gd
+#: scripts/touch_test.gd
+msgid "OK"
+msgstr "Ổn"
+
+#: scripts/fight/modes/beat_notes.gd
+msgid "Early"
+msgstr "Sớm"
+
+#: scripts/fight/modes/beat_notes.gd
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Perfect"
+msgstr "Hoàn hảo"
+
+#: scripts/fight/modes/beat_notes.gd
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Good"
+msgstr "Tốt"
+
+#: scripts/fight/modes/cast_length.gd
+#: scripts/fight/modes/slingshot_cast.gd
+msgid "Perfect!"
+msgstr "Hoàn hảo!"
+
+#: scripts/fight/modes/cast_length.gd
+#: scripts/fight/modes/slingshot_cast.gd
+msgid "In!"
+msgstr "Vào!"
+
+#: scripts/fight/modes/cast_length.gd
+msgid "Too short"
+msgstr "Quá ngắn"
+
+#: scripts/fight/modes/cast_length.gd
+msgid "Too long"
+msgstr "Quá dài"
+
+#: scripts/fight/modes/cast_length.gd
+#: scripts/fight/modes/slingshot_cast.gd
+msgid "It swam off"
+msgstr "Nó bơi mất rồi"
+
+#: scripts/fight/modes/coral_spiral.gd
+msgid "Dive!"
+msgstr "Lặn!"
+
+#: scripts/fight/modes/coral_spiral.gd
+msgid "Ouch!"
+msgstr "Úi!"
+
+#: scripts/fight/modes/coral_spiral.gd
+msgid "Turn the coral!"
+msgstr "Xoay san hô!"
+
+#: scripts/fight/modes/crab_thieves.gd
+msgid "A bite out of your fish!"
+msgstr "Cá của bạn bị cắn một miếng!"
+
+#: scripts/fight/modes/crab_thieves.gd
+msgid "Bonk!"
+msgstr "Cốp!"
+
+#: scripts/fight/modes/current_crossing.gd
+msgid "Across!"
+msgstr "Qua rồi!"
+
+#: scripts/fight/modes/current_crossing.gd
+#: scripts/fight/modes/deep_drop.gd
+msgid "Bump!"
+msgstr "Va!"
+
+#: scripts/fight/modes/current_crossing.gd
+msgid "The current pulls: keep going!"
+msgstr "Dòng nước kéo: cứ tiếp tục!"
+
+#: scripts/fight/modes/deep_drop.gd
+#, c-format
+msgid "%d m"
+msgstr "%d m"
+
+#: scripts/fight/modes/depth_lane.gd
+msgid "Follow the lane"
+msgstr "Theo làn"
+
+#: scripts/fight/modes/harpoon_swing.gd
+msgid "Bullseye!"
+msgstr "Trúng hồng tâm!"
+
+#: scripts/fight/modes/harpoon_swing.gd
+msgid "Hit!"
+msgstr "Trúng!"
+
+#: scripts/fight/modes/harpoon_swing.gd
+#: scripts/fight/modes/shadow_taps.gd
+#: scripts/fight/modes/slingshot_cast.gd
+msgid "Missed"
+msgstr "Hụt"
+
+#: scripts/fight/modes/harpoon_swing.gd
+msgid "It dove!"
+msgstr "Nó lặn rồi!"
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Nothing's interested"
+msgstr "Chẳng con nào để ý"
+
+#: scripts/fight/modes/ice_jig.gd
+#: scripts/fight/modes/reef_slide.gd
+msgid "Hooked!"
+msgstr "Dính câu!"
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Snap!"
+msgstr "Phựt!"
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Up through the ice!"
+msgstr "Lên xuyên qua lớp băng!"
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Spooked it"
+msgstr "Làm nó sợ chạy"
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Flick!"
+msgstr "Hất!"
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Slow"
+msgstr "Chậm"
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Faster"
+msgstr "Nhanh hơn"
+
+#: scripts/fight/modes/knot_tying.gd
+msgid "A neat knot!"
+msgstr "Nút thắt gọn gàng!"
+
+#: scripts/fight/modes/knot_tying.gd
+msgid "Too slow"
+msgstr "Quá chậm"
+
+#: scripts/fight/modes/knot_tying.gd
+msgid "Slipped"
+msgstr "Tuột"
+
+#: scripts/fight/modes/knot_tying.gd
+msgid "Trace the knot"
+msgstr "Vẽ theo nút thắt"
+
+#: scripts/fight/modes/leap_hold.gd
+msgid "Back into the wave!"
+msgstr "Quay lại con sóng!"
+
+#: scripts/fight/modes/line_guard.gd
+#: scripts/fight/modes/river_run.gd
+msgid "Snag!"
+msgstr "Mắc rồi!"
+
+#: scripts/fight/modes/net_sweep.gd
+msgid "Ouch! Spiny!"
+msgstr "Úi! Gai!"
+
+#: scripts/fight/modes/net_sweep.gd
+msgid "Combo!"
+msgstr "Combo!"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "CRANK IT!"
+msgstr "QUAY MẠNH!"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "RUN!"
+msgstr "CHẠY!"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "SNAP!"
+msgstr "PHỰT!"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Cranking!"
+msgstr "Đang quay!"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Onto the disc!"
+msgstr "Lên đĩa!"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Faster!"
+msgstr "Nhanh nữa!"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Ease off!"
+msgstr "Nhẹ tay!"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Let it run..."
+msgstr "Để nó chạy..."
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Reeling"
+msgstr "Đang thu dây"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Spin clockwise"
+msgstr "Xoay theo chiều kim đồng hồ"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Other way!"
+msgstr "Chiều kia!"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Too fast!"
+msgstr "Quá nhanh!"
+
+#: scripts/fight/modes/river_run.gd
+msgid "Nice!"
+msgstr "Hay lắm!"
+
+#: scripts/fight/modes/scale_colours.gd
+msgid "Wrong colour!"
+msgstr "Sai màu!"
+
+#: scripts/fight/modes/scale_colours.gd
+msgid "Dropped!"
+msgstr "Rơi rồi!"
+
+#: scripts/fight/modes/shadow_taps.gd
+#: scripts/ui/festival_notice.gd
+msgid "Got it"
+msgstr "Được rồi"
+
+#: scripts/fight/modes/shadow_taps.gd
+msgid "Just a ripple"
+msgstr "Chỉ là gợn nước"
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Shake!"
+msgstr "Lắc!"
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Rub back and forth!"
+msgstr "Chà qua chà lại!"
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Great shaking!"
+msgstr "Lắc hay lắm!"
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Harder fills faster!"
+msgstr "Càng mạnh càng đầy nhanh!"
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Harder!"
+msgstr "Mạnh hơn!"
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Shake the phone"
+msgstr "Lắc điện thoại"
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Rub back and forth"
+msgstr "Chà qua chà lại"
+
+#: scripts/fight/modes/slide_guide.gd
+msgid "Back on the ring!"
+msgstr "Quay lại vòng!"
+
+#: scripts/fight/modes/spinning_snag.gd
+msgid "Clash!"
+msgstr "Va chạm!"
+
+#: scripts/fight/modes/spinning_snag.gd
+msgid "Tied!"
+msgstr "Thắt xong!"
+
+#: scripts/fight/modes/spinning_snag.gd
+msgid "It's loosening"
+msgstr "Nó đang lỏng ra"
+
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Half"
+msgstr "Một nửa"
+
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Drumroll! Tap fast!"
+msgstr "Gõ trống! Chạm thật nhanh!"
+
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Centre and edge at once!"
+msgstr "Giữa và mép cùng lúc!"
+
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Wrong"
+msgstr "Sai"
+
+#: scripts/fight/modes/tire_it_out.gd
+msgid "It ran for open water!"
+msgstr "Nó lao ra vùng nước rộng!"
+
+#: scripts/fight/modes/tire_it_out.gd
+msgid "Turned back!"
+msgstr "Quay lại rồi!"
+
+#: scripts/fight/modes/tire_it_out.gd
+msgid "Too tired"
+msgstr "Mệt quá"
+
+#: scripts/fight/modes/twin_drift.gd
+msgid "Both squares!"
+msgstr "Cả hai ô!"
+
+#: scripts/fight/modes/twin_drift.gd
+msgid "Index + middle finger"
+msgstr "Ngón trỏ + ngón giữa"
+
+#: scripts/fight/modes/twin_drift.gd
+msgid "Find the squares"
+msgstr "Tìm các ô"
+
+#: scripts/fight/modes/wake_trail.gd
+msgid "Follow the wake"
+msgstr "Theo vệt nước"
+
+#: scripts/fight/modes/wake_trail.gd
+msgid "Back in the wake!"
+msgstr "Quay lại vệt nước!"
+
+#: scripts/fight/modes/wake_trail.gd
+msgid "Wrong way!"
+msgstr "Sai hướng!"
+
+#: scripts/fight/modes/wake_trail.gd
+msgid "Keep up!"
+msgstr "Theo kịp!"
+
+#: scripts/fight/modes/wave_ride.gd
+msgid "Smooth!"
+msgstr "Mượt!"
+
+#: scripts/fight/modes/wave_ride.gd
+msgid "Splash!"
+msgstr "Tõm!"
+
+#: scripts/fight/modes/wave_ride.gd
+msgid "Too slow! Dive down the waves."
+msgstr "Chậm quá! Lặn theo sóng."
+
+#: scripts/fight/modes/weed_cut.gd
+msgid "In the net!"
+msgstr "Vào vợt!"
+
+#: scripts/fight/modes/weed_cut.gd
+msgid "Missed the net"
+msgstr "Trượt vợt"
+
+#: scripts/fight/modes/weed_cut.gd
+msgid "The weed dragged it off"
+msgstr "Rong kéo nó đi mất"
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "%d section"
+msgid_plural "%d sections"
+msgstr[0] "%d đoạn"
+
+#: scripts/fish_test.gd
+#: scripts/trip_screen.gd
+#, c-format
+msgid "Section %d/%d: %s"
+msgstr "Đoạn %d/%d: %s"
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "\nStrong finish! Head start +%d%%"
+msgstr "\nKết thúc đẹp! Đi trước +%d%%"
+
+#: scripts/fish_test.gd
+#: scripts/trip_screen.gd
+#, c-format
+msgid "Caught %s!"
+msgstr "Câu được %s!"
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "+%s"
+msgstr "+%s"
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "Streak %d (best %d)"
+msgstr "Chuỗi %d (cao nhất %d)"
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "\nStreak of %d lost"
+msgstr "\nMất chuỗi %d"
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "%s got away%s"
+msgstr "%s đã thoát%s"
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "Won %d Lost %d Streak %d Lv %.1f"
+msgstr "Thắng %d Thua %d Chuỗi %d Cấp %.1f"
+
+#: scripts/game_over.gd
+msgid "Game over"
+msgstr "Hết trò chơi"
+
+#: scripts/game_over.gd
+msgid "The days ran out. Sinoi couldn't pay the loan sharks, and he never saw Itanema again."
+msgstr "Hết ngày rồi. Sinoi không trả nổi bọn cho vay nặng lãi, và ông không bao giờ gặp lại Itanema."
+
+#: scripts/game_over.gd
+#, c-format
+msgid "He fished for %d day."
+msgid_plural "He fished for %d days."
+msgstr[0] "Ông đã câu cá %d ngày."
+
+#: scripts/game_over.gd
+msgid "Start again from zero"
+msgstr "Bắt đầu lại từ đầu"
+
+#: scripts/inn_screen.gd
+#: scripts/market_screen.gd
+#: scripts/play_map.gd
+#: scripts/trip_screen.gd
+msgid "Sleep"
+msgstr "Ngủ"
+
+#: scripts/inn_screen.gd
+#, c-format
+msgid "A bed for the night in %s. Energy now: %d of %d."
+msgstr "Một giường qua đêm ở %s. Năng lượng: %d / %d."
+
+#: scripts/inn_screen.gd
+#, c-format
+msgid "%s lasts until he sleeps again."
+msgstr "%s kéo dài đến khi ông ngủ lại."
+
+#: scripts/inn_screen.gd
+#: scripts/play_map.gd
+msgid "Sleep at home (free)"
+msgstr "Ngủ ở nhà (miễn phí)"
+
+#: scripts/inn_screen.gd
+#, c-format
+msgid "Back home in %s, Sinoi sleeps for free and wakes with full energy."
+msgstr "Về nhà ở %s, Sinoi ngủ miễn phí và thức dậy đầy năng lượng."
+
+#: scripts/inn_screen.gd
+#, c-format
+msgid "Wake with %d energy."
+msgstr "Thức dậy với %d năng lượng."
+
+#: scripts/inn_screen.gd
+#, c-format
+msgid "Stay: %s"
+msgstr "Lưu trú: %s"
+
+#: scripts/inn_screen.gd
+msgid "Sleep outside"
+msgstr "Ngủ ngoài trời"
+
+#: scripts/inn_screen.gd
+#, c-format
+msgid "Free, cold and hungry. Wake with %d energy."
+msgstr "Miễn phí, lạnh và đói. Thức dậy với %d năng lượng."
+
+#: scripts/intro.gd
+#: scripts/itanema.gd
+msgid "Skip"
+msgstr "Bỏ qua"
+
+#: scripts/intro.gd
+msgid "*yawn*"
+msgstr "*ngáp*"
+
+#: scripts/intro.gd
+msgid "*chew*"
+msgstr "*nhai*"
+
+#: scripts/intro.gd
+msgid "Time to fish."
+msgstr "Đến giờ câu cá rồi."
+
+#: scripts/itanema.gd
+msgid "Go on"
+msgstr "Tiếp"
+
+#: scripts/itanema.gd
+msgid "Sinoi. You were late, so we came by your house. Your girl is with us now."
+msgstr "Sinoi. Ông đến muộn, nên bọn tôi ghé nhà ông. Con gái ông giờ ở với bọn tôi."
+
+#: scripts/itanema.gd
+msgid "The loan sharks have Itanema."
+msgstr "Bọn cho vay nặng lãi đã bắt Itanema."
+
+#: scripts/itanema.gd
+#, c-format
+msgid "Pay them everything you owe within %d day, by %s, or you'll never see her again."
+msgid_plural "Pay them everything you owe within %d days, by %s, or you'll never see her again."
+msgstr[0] "Trả hết những gì ông nợ trong %d ngày, trước %s, nếu không ông sẽ không bao giờ gặp lại con bé."
+
+#: scripts/itanema.gd
+msgid "Short of pearls? A Forway embassy can lend you the rest."
+msgstr "Thiếu bi Pearl? Đại sứ quán Forway có thể cho vay phần còn lại."
+
+#: scripts/itanema.gd
+msgid "Winga mail for Sinoi"
+msgstr "Thư Winga gửi Sinoi"
+
+#: scripts/itanema.gd
+msgid "*crack*"
+msgstr "*rắc*"
+
+#: scripts/itanema.gd
+msgid "Papa?"
+msgstr "Bố ơi?"
+
+#: scripts/itanema.gd
+msgid "PAPA!"
+msgstr "BỐ ƠI!"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "%d of %d fish found - %d caught in all"
+msgstr "Đã tìm thấy %d / %d loài cá - tổng cộng câu được %d con"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Fish sense: %s"
+msgstr "Giác quan câu cá: %s"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Seen around %s. Not caught yet."
+msgstr "Thấy quanh %s. Chưa câu được."
+
+#: scripts/journal_screen.gd
+msgid "Not caught yet."
+msgstr "Chưa câu được."
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Caught: %d   Best: %s"
+msgstr "Đã câu: %d   Tốt nhất: %s"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Biggest: %.1f cm (%s)"
+msgstr "Lớn nhất: %.1f cm (%s)"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Average payoff: %s"
+msgstr "Thu nhập trung bình: %s"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "First caught: %s"
+msgstr "Lần đầu câu được: %s"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Region: %s"
+msgstr "Vùng: %s"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Read more on %s"
+msgstr "Đọc thêm trên %s"
+
+#: scripts/main.gd
+msgid "A Husband Out of This World"
+msgstr "A Husband Out of This World"
+
+#: scripts/main.gd
+msgid "Sinoi the Fisherman"
+msgstr "Sinoi the Fisherman"
+
+#: scripts/main.gd
+#, c-format
+msgid "Pre-production build %s"
+msgstr "Bản tiền sản xuất %s"
+
+#: scripts/main.gd
+msgid "New version ready: tap to update"
+msgstr "Có phiên bản mới: chạm để cập nhật"
+
+#: scripts/main.gd
+msgid "Play"
+msgstr "Chơi"
+
+#: scripts/main.gd
+#: scripts/support_screen.gd
+msgid "Support us"
+msgstr "Ủng hộ"
+
+#: scripts/main.gd
+msgid "Share"
+msgstr "Chia sẻ"
+
+#: scripts/main.gd
+msgid "GitHub"
+msgstr "GitHub"
+
+#: scripts/main.gd
+msgid "Website"
+msgstr "Trang web"
+
+#: scripts/main.gd
+#, c-format
+msgid "%s   Catches: %d"
+msgstr "%s   Cá câu được: %d"
+
+#: scripts/main.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "At %s"
+msgstr "Ở %s"
+
+#: scripts/main.gd
+#, c-format
+msgid "Sinoi the Fisherman: %s"
+msgstr "Sinoi the Fisherman: %s"
+
+#: scripts/map/inn.gd
+#, c-format
+msgid "+%d XP a fish"
+msgstr "+%d XP mỗi con cá"
+
+#: scripts/map/inn.gd
+#, c-format
+msgid "+%d fish sense"
+msgstr "+%d giác quan câu cá"
+
+#: scripts/map/inn.gd
+#, c-format
+msgid "+%d%% market prices"
+msgstr "+%d%% giá chợ"
+
+#: scripts/map/seasons.gd
+#: scripts/map/weather.gd
+#, c-format
+msgid "More %s."
+msgstr "Thêm %s."
+
+#: scripts/map/seasons.gd
+#: scripts/map/weather.gd
+#, c-format
+msgid "Fewer %s."
+msgstr "Ít %s hơn."
+
+#: scripts/map/seasons.gd
+#: scripts/map/weather.gd
+#, c-format
+msgid "No %s."
+msgstr "Không có %s."
+
+#: scripts/map/travel.gd
+msgid "Too cold for Sinoi. He'll never go there."
+msgstr "Quá lạnh với Sinoi. Ông sẽ không bao giờ đến đó."
+
+#: scripts/map/travel.gd
+msgid "Too hot for Sinoi. He'll never go there."
+msgstr "Quá nóng với Sinoi. Ông sẽ không bao giờ đến đó."
+
+#: scripts/map/travel.gd
+msgid "Too dangerous for Sinoi. He'll never go there."
+msgstr "Quá nguy hiểm với Sinoi. Ông sẽ không bao giờ đến đó."
+
+#: scripts/map/travel.gd
+msgid "Shore"
+msgstr "Bờ"
+
+#. data/places.json: SweetLake.water
+#: scripts/map/travel.gd
+msgid "Lake"
+msgstr "Hồ"
+
+#: scripts/map/travel.gd
+msgid "River"
+msgstr "Sông"
+
+#: scripts/map/travel.gd
+msgid "Ocean"
+msgstr "Biển"
+
+#: scripts/map/vraki_date.gd
+#, c-format
+msgid "%dth"
+msgstr "%d"
+
+#: scripts/map/vraki_date.gd
+#, c-format
+msgid "%dst"
+msgstr "%d"
+
+#: scripts/map/vraki_date.gd
+#, c-format
+msgid "%dnd"
+msgstr "%d"
+
+#: scripts/map/vraki_date.gd
+#, c-format
+msgid "%drd"
+msgstr "%d"
+
+#: scripts/map/vraki_date.gd
+#, c-format
+msgid "%s %s, %d %s"
+msgstr "%s %s, %d %s"
+
+#: scripts/map/weather.gd
+msgid "Harder fights."
+msgstr "Trận vật lộn khó hơn."
+
+#: scripts/map/weather.gd
+msgid "Easier fights."
+msgstr "Trận vật lộn dễ hơn."
+
+#: scripts/map/weather.gd
+msgid "Hash fish"
+msgstr "Cá Hash"
+
+#: scripts/map/weather.gd
+msgid "Fish bite as usual."
+msgstr "Cá cắn câu như thường."
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "%s market"
+msgstr "Chợ %s"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "%s. Prices change every day, and every market pays its own. Tap a fish to keep it."
+msgstr "%s. Giá đổi mỗi ngày, và mỗi chợ trả giá riêng. Chạm vào một con cá để giữ lại."
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sell: %s"
+msgstr "Bán: %s"
+
+#: scripts/market_screen.gd
+msgid "trophy"
+msgstr "chiến lợi phẩm"
+
+#: scripts/market_screen.gd
+msgid "not wanted"
+msgstr "không mua"
+
+#: scripts/market_screen.gd
+msgid "Nothing to sell: the backpack is empty."
+msgstr "Không có gì để bán: ba lô trống."
+
+#: scripts/market_screen.gd
+#: scripts/sinoi_screen.gd
+msgid "Trinkets"
+msgstr "Đồ lặt vặt"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sell 1 %s (%d left): %s"
+msgstr "Bán 1 %s (còn %d): %s"
+
+#: scripts/market_screen.gd
+msgid "Backpacks"
+msgstr "Ba lô"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Yours: %s, %d x %d. %s"
+msgstr "Của bạn: %s, %d × %d. %s"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "%s, %d x %d. %s"
+msgstr "%s, %d × %d. %s"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Buy: %s"
+msgstr "Mua: %s"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sinoi now carries the %s."
+msgstr "Giờ Sinoi đeo %s."
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sold for %s."
+msgstr "Đã bán được %s."
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sell %d fish: %s"
+msgid_plural "Sell %d fish: %s"
+msgstr[0] "Bán %d con cá: %s"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sold for %s; Forway took %s."
+msgstr "Đã bán được %s; Forway lấy %s."
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Level %d: a skill point to spend"
+msgstr "Cấp %d: có một điểm kỹ năng để dùng"
+
+#: scripts/play_map.gd
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "Level %d"
+msgstr "Cấp %d"
+
+#: scripts/play_map.gd
+msgid "Today's weather here"
+msgstr "Thời tiết hôm nay ở đây"
+
+#: scripts/play_map.gd
+msgid "Close"
+msgstr "Đóng"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%s today. %s"
+msgstr "Hôm nay %s. %s"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%s: %s"
+msgstr "%s: %s"
+
+#: scripts/play_map.gd
+msgid "Sensed ahead:"
+msgstr "Cảm nhận trước:"
+
+#: scripts/play_map.gd
+msgid "Its market buys Hash fish, and pays extra."
+msgstr "Chợ ở đây mua cá Hash, và trả thêm."
+
+#: scripts/play_map.gd
+msgid "The White Roundie festival is on!"
+msgstr "Lễ hội White Roundie đã bắt đầu!"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "The White Roundie festival starts in %d day."
+msgid_plural "The White Roundie festival starts in %d days."
+msgstr[0] "Lễ hội White Roundie bắt đầu sau %d ngày."
+
+#: scripts/play_map.gd
+msgid "A White Roundie is on the shore!"
+msgstr "Có một con White Roundie trên bờ!"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%s: %s, until he sleeps again."
+msgstr "%s: %s, cho đến khi ông ngủ lại."
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%s, until he sleeps again."
+msgstr "%s, cho đến khi ông ngủ lại."
+
+#: scripts/play_map.gd
+msgid "Nothing to fish here yet."
+msgstr "Ở đây chưa có gì để câu."
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "Water: %s"
+msgstr "Nước: %s"
+
+#: scripts/play_map.gd
+msgid "Go fishing nearby"
+msgstr "Đi câu gần đây"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Go fishing: %s"
+msgstr "Đi câu: %s"
+
+#: scripts/play_map.gd
+msgid "Fish sense:"
+msgstr "Giác quan câu cá:"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Owe Forway %s"
+msgstr "Nợ Forway %s"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Owe this region's shark %s"
+msgstr "Nợ kẻ cho vay vùng này %s"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Due in %d day."
+msgid_plural "Due in %d days."
+msgstr[0] "Đến hạn sau %d ngày."
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%d day late."
+msgid_plural "%d days late."
+msgstr[0] "Trễ %d ngày."
+
+#: scripts/play_map.gd
+msgid "Market"
+msgstr "Chợ"
+
+#: scripts/play_map.gd
+msgid "Market: buys Hash fish, and pays extra"
+msgstr "Chợ: mua cá Hash, và trả thêm"
+
+#: scripts/play_map.gd
+msgid "Inn"
+msgstr "Quán trọ"
+
+#: scripts/play_map.gd
+msgid "Forway embassy: closed on Forrday"
+msgstr "Đại sứ quán Forway: đóng cửa ngày Forrday"
+
+#: scripts/play_map.gd
+#: scripts/shark_screen.gd
+msgid "Loan shark"
+msgstr "Kẻ cho vay nặng lãi"
+
+#: scripts/play_map.gd
+msgid "No way there from here."
+msgstr "Không có đường từ đây đến đó."
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "%d circle"
+msgid_plural "%d circles"
+msgstr[0] "%d vòng"
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "Fishing: %s"
+msgstr "Câu cá: %s"
+
+#: scripts/play_map.gd
+msgid "Nothing to fish there yet."
+msgstr "Ở đó chưa có gì để câu."
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "Travel: %s"
+msgstr "Đi: %s"
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "Need %s (you have %s)"
+msgstr "Cần %s (bạn có %s)"
+
+#: scripts/play_map.gd
+msgid "Sinoi is out of energy. Sleep first."
+msgstr "Sinoi hết năng lượng rồi. Ngủ trước đã."
+
+#: scripts/play_map.gd
+#, c-format
+msgid "A trip costs %s; you have %s."
+msgstr "Một chuyến câu tốn %s; bạn có %s."
+
+#: scripts/play_map.gd
+msgid "Short on pearls? The Forway embassy lends."
+msgstr "Thiếu bi Pearl? Đại sứ quán Forway cho vay."
+
+#: scripts/play_map.gd
+#: scripts/sinoi_screen.gd
+msgid "Energy"
+msgstr "Năng lượng"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Backpack: %d fish"
+msgid_plural "Backpack: %d fish"
+msgstr[0] "Ba lô: %d con cá"
+
+#: scripts/roundie_screen.gd
+msgid "White Roundie"
+msgstr "White Roundie"
+
+#: scripts/roundie_screen.gd
+msgid "Rub its belly"
+msgstr "Gãi bụng nó"
+
+#: scripts/roundie_screen.gd
+msgid "Rrrrmmmm..."
+msgstr "Rrrrmmmm..."
+
+#: scripts/roundie_screen.gd
+msgid "The shore is empty. White Roundies come up from Whiteland in winter."
+msgstr "Bờ biển vắng tanh. White Roundie từ Whiteland lên đây vào mùa đông."
+
+#: scripts/roundie_screen.gd
+msgid "A White Roundie hauled itself onto the shore, all the way from Whiteland. It can't speak Vraki, but it eyes your backpack and points its snout at the sea."
+msgstr "Một con White Roundie lết lên bờ, từ tận Whiteland. Nó không biết nói tiếng Vraki, nhưng cứ nhìn ba lô của bạn và chĩa mõm ra biển."
+
+#: scripts/roundie_screen.gd
+msgid "It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."
+msgstr "Nó no rồi. Nó lăn ngửa ra đòi gãi bụng. Có lẽ mai nó lại ăn."
+
+#: scripts/roundie_screen.gd
+#, c-format
+msgid "It will eat %d more fish today. The better the fish, the likelier it pays you back."
+msgid_plural "It will eat %d more fish today. The better the fish, the likelier it pays you back."
+msgstr[0] "Hôm nay nó còn ăn thêm %d con cá. Cá càng ngon, nó càng dễ trả ơn."
+
+#: scripts/roundie_screen.gd
+#, c-format
+msgid "Give: %s"
+msgstr "Cho: %s"
+
+#: scripts/roundie_screen.gd
+msgid "Your backpack is empty. Go fishing and come back with something for it."
+msgstr "Ba lô trống. Đi câu rồi mang gì đó về cho nó."
+
+#: scripts/roundie_screen.gd
+msgid "Tap it to rub its belly."
+msgstr "Chạm vào nó để gãi bụng."
+
+#: scripts/roundie_screen.gd
+#, c-format
+msgid "It gulps the fish down, then nudges something across the sand to you: %s!"
+msgstr "Nó nuốt chửng con cá, rồi đẩy một thứ qua cát về phía bạn: %s!"
+
+#: scripts/roundie_screen.gd
+msgid "It gulps the fish down and rumbles happily."
+msgstr "Nó nuốt chửng con cá và gừ gừ vui vẻ."
+
+#: scripts/shark_screen.gd
+msgid "Paid in full. \"A pleasure doing business.\" By nightfall Itanema is home, safe."
+msgstr "Đã trả đủ. \"Rất vui được làm ăn.\" Trước khi trời tối, Itanema đã về nhà an toàn."
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "\"Your girl's fine. For now. Pay us everything by %s, or you won't see her again.\""
+msgstr "\"Con gái ông vẫn ổn. Tạm thời. Trả hết trước %s, không thì đừng hòng gặp lại nó.\""
+
+#: scripts/shark_screen.gd
+#: scripts/ui/danger_bar.gd
+msgid "Today is the last day."
+msgstr "Hôm nay là ngày cuối."
+
+#: scripts/shark_screen.gd
+#: scripts/ui/danger_bar.gd
+#, c-format
+msgid "%d day left."
+msgid_plural "%d days left."
+msgstr[0] "Còn %d ngày."
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "You owe him %s"
+msgstr "Bạn nợ hắn %s"
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Grows %d%% a day. All of it is due in %d day."
+msgid_plural "Grows %d%% a day. All of it is due in %d days."
+msgstr[0] "Tăng %d%% mỗi ngày. Tất cả đến hạn sau %d ngày."
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Grows %d%% a day. It's %d day late."
+msgid_plural "Grows %d%% a day. It's %d days late."
+msgstr[0] "Tăng %d%% mỗi ngày. Đã trễ %d ngày."
+
+#: scripts/shark_screen.gd
+msgid "\"Need pearls? No questions, no shares. Just one signature, in blood.\""
+msgstr "\"Cần bi Pearl? Không hỏi han, không ăn chia. Chỉ một chữ ký, bằng máu.\""
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "One loan in this region, %d%% a day, signed in blood. Nothing is taken from your sales: pay it all back here within %d days."
+msgstr "Mỗi vùng một khoản vay, %d%% mỗi ngày, ký bằng máu. Không trích gì từ tiền bán của bạn: trả hết ở đây trong %d ngày."
+
+#: scripts/shark_screen.gd
+msgid "Nari Gel"
+msgstr "Nari Gel"
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Fakes Sinoi's looks for %d night: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
+msgid_plural "Fakes Sinoi's looks for %d nights: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
+msgstr[0] "Đổi dạng vẻ ngoài của Sinoi trong %d đêm: số ngày trễ ngừng đếm. Mỗi lọ gel làm bọn cho vay càng tức, và khi nguy hiểm cao chúng vẫn tìm ra ông."
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Buy Nari Gel: %s"
+msgstr "Mua Nari Gel: %s"
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Other regions' sharks are owed %s."
+msgstr "Bọn cho vay ở vùng khác còn đòi %s."
+
+#: scripts/sinoi_screen.gd
+msgid "Sinoi"
+msgstr "Sinoi"
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "%d / %d XP to level %d. A fish is %d XP, a Hash fish %d."
+msgstr "%d / %d XP để lên cấp %d. Một con cá %d XP, một con cá Hash %d."
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "%d skill point to spend"
+msgid_plural "%d skill points to spend"
+msgstr[0] "%d điểm kỹ năng để dùng"
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "%d energy bars after a night's sleep (+%d a point)."
+msgstr "%d vạch năng lượng sau một đêm ngủ (+%d mỗi điểm)."
+
+#: scripts/sinoi_screen.gd
+msgid "Bartering"
+msgstr "Mặc cả"
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "Markets pay %d%% more; loan rates %d%% lower (a point: +%d%%, -%d%%)."
+msgstr "Chợ trả thêm %d%%; lãi vay thấp hơn %d%% (mỗi điểm: +%d%%, -%d%%)."
+
+#: scripts/sinoi_screen.gd
+msgid "A sense for where and when one more fish bites, and the weather one more day ahead, a point."
+msgstr "Mỗi điểm: cảm nhận nơi và lúc một loài cá nữa cắn câu, và thời tiết thêm một ngày tới."
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "Known: %s."
+msgstr "Đã biết: %s."
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "Weather: %d day ahead."
+msgid_plural "Weather: %d days ahead."
+msgstr[0] "Thời tiết: trước %d ngày."
+
+#: scripts/sinoi_screen.gd
+msgid "Fish sense"
+msgstr "Giác quan câu cá"
+
+#: scripts/sinoi_screen.gd
+msgid "Gifts from the White Roundies and trades with the Cruros. Any market buys them."
+msgstr "Quà của White Roundie và đồ đổi với Cruro. Chợ nào cũng mua."
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "%s ×%d: %s"
+msgstr "%s ×%d: %s"
+
+#: scripts/skills.gd
+msgid "day and night"
+msgstr "ngày và đêm"
+
+#: scripts/skills.gd
+msgid "by day"
+msgstr "ban ngày"
+
+#: scripts/skills.gd
+msgid "at night"
+msgstr "ban đêm"
+
+#: scripts/skills.gd
+#, c-format
+msgid "only at %s"
+msgstr "chỉ ở %s"
+
+#: scripts/sounds_screen.gd
+msgid "Sounds"
+msgstr "Âm thanh"
+
+#: scripts/sounds_screen.gd
+msgid "Music (loops)"
+msgstr "Nhạc (lặp)"
+
+#: scripts/sounds_screen.gd
+#: scripts/ui/settings_panel.gd
+msgid "Sound effects"
+msgstr "Hiệu ứng âm thanh"
+
+#: scripts/sounds_screen.gd
+msgid "Fight box (made in code)"
+msgstr "Ô vật lộn (tạo bằng mã)"
+
+#: scripts/sounds_screen.gd
+#, c-format
+msgid "Tap to listen. AI %d · WIP %d · Done %d"
+msgstr "Chạm để nghe. AI %d · Đang làm %d · Xong %d"
+
+#: scripts/sounds_screen.gd
+msgid "Stopped."
+msgstr "Đã dừng."
+
+#: scripts/sounds_screen.gd
+#, c-format
+msgid "Playing %s (loops)"
+msgstr "Đang phát %s (lặp)"
+
+#: scripts/sounds_screen.gd
+#, c-format
+msgid "Played %s"
+msgstr "Đã phát %s"
+
+#: scripts/support_screen.gd
+msgid "The cast of A Husband Out of This World, bowing under the title"
+msgstr "Dàn nhân vật A Husband Out of This World cúi chào dưới tiêu đề"
+
+#: scripts/support_screen.gd
+msgid "Read it free"
+msgstr "Đọc miễn phí"
+
+#: scripts/support_screen.gd
+msgid "eBooks on Amazon"
+msgstr "Sách điện tử trên Amazon"
+
+#: scripts/support_screen.gd
+msgid "Deovandski on a throne, in a yellow dragon robe, between two attendants in blue"
+msgstr "Deovandski trên ngai vàng, mặc long bào vàng, giữa hai người hầu áo xanh"
+
+#: scripts/support_screen.gd
+msgid "deovandski.com"
+msgstr "deovandski.com"
+
+#: scripts/support_screen.gd
+msgid "Wizard Deo Solutions"
+msgstr "Wizard Deo Solutions"
+
+#: scripts/touch_test.gd
+msgid "Demo"
+msgstr "Minh họa"
+
+#: scripts/touch_test.gd
+#, c-format
+msgid "%d finger"
+msgid_plural "%d fingers"
+msgstr[0] "%d ngón tay"
+
+#: scripts/touch_test.gd
+#, c-format
+msgid "Difficulty %d/10 - %s"
+msgstr "Độ khó %d/10 - %s"
+
+#: scripts/touch_test.gd
+msgid "No demo for this mode yet"
+msgstr "Chế độ này chưa có minh họa"
+
+#: scripts/touch_test.gd
+#, c-format
+msgid "Caught in %.1f s"
+msgstr "Câu được trong %.1f giây"
+
+#: scripts/touch_test.gd
+#, c-format
+msgid "Accuracy %d%%"
+msgstr "Độ chính xác %d%%"
+
+#: scripts/touch_test.gd
+msgid "Caught!"
+msgstr "Câu được rồi!"
+
+#: scripts/touch_test.gd
+#: scripts/trip_screen.gd
+msgid "It got away"
+msgstr "Nó thoát rồi"
+
+#: scripts/touch_test.gd
+#, c-format
+msgid "Caught %d  Lost %d"
+msgstr "Câu được %d  Mất %d"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "Bag %d/%d"
+msgstr "Túi %d/%d"
+
+#: scripts/trip_screen.gd
+msgid "Something's biting!"
+msgstr "Có gì đó cắn câu!"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "%d energy bar left"
+msgid_plural "%d energy bars left"
+msgstr[0] "Còn %d vạch năng lượng"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "+%d XP. Level up! Level %d"
+msgstr "+%d XP. Lên cấp! Cấp %d"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "+%d XP"
+msgstr "+%d XP"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "Worth about %s"
+msgstr "Đáng khoảng %s"
+
+#: scripts/trip_screen.gd
+msgid "Keep"
+msgstr "Giữ"
+
+#: scripts/trip_screen.gd
+msgid "Out of energy"
+msgstr "Hết năng lượng"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "%d fish caught this trip"
+msgid_plural "%d fish caught this trip"
+msgstr[0] "Câu được %d con cá chuyến này"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "Backpack: %d/%d cells"
+msgstr "Ba lô: %d/%d ô"
+
+#: scripts/trip_screen.gd
+msgid "To the market"
+msgstr "Đến chợ"
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "%s, the rest day"
+msgstr "%s, ngày nghỉ"
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "Today. %s"
+msgstr "Hôm nay. %s"
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "The White Roundie festival in %s."
+msgstr "Lễ hội White Roundie ở %s."
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "%s at %s"
+msgstr "%s ở %s"
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "Fish sense: %s at %s. %s"
+msgstr "Giác quan câu cá: %s ở %s. %s"
+
+#: scripts/ui/calendar_day_panel.gd
+msgid "Still ahead. More Fish sense lets Sinoi feel the weather further ahead."
+msgstr "Còn ở phía trước. Giác quan câu cá càng cao, Sinoi càng cảm nhận thời tiết xa hơn."
+
+#: scripts/ui/calendar_day_panel.gd
+msgid "No fish caught."
+msgstr "Chưa câu được cá nào."
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "%d fish caught:"
+msgid_plural "%d fish caught:"
+msgstr[0] "Câu được %d con cá:"
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "%s, %s, %.1f cm"
+msgstr "%s, %s, %.1f cm"
+
+#: scripts/ui/calendar_day_panel.gd
+msgid "(night)"
+msgstr "(đêm)"
+
+#: scripts/ui/danger_bar.gd
+msgid "The loan sharks hold Itanema."
+msgstr "Bọn cho vay nặng lãi đang giữ Itanema."
+
+#: scripts/ui/danger_bar.gd
+#, c-format
+msgid "Pay them everything you owe by %s, or you'll never see her again."
+msgstr "Trả hết những gì bạn nợ trước %s, nếu không bạn sẽ không bao giờ gặp lại con bé."
+
+#: scripts/ui/danger_bar.gd
+#, c-format
+msgid "Loan sharks: danger %s."
+msgstr "Kẻ cho vay nặng lãi: nguy hiểm %s."
+
+#: scripts/ui/danger_bar.gd
+#, c-format
+msgid "Nothing yet: the first loan is due in %d day."
+msgid_plural "Nothing yet: the first loan is due in %d days."
+msgstr[0] "Chưa có gì: khoản vay đầu đến hạn sau %d ngày."
+
+#: scripts/ui/danger_bar.gd
+#, c-format
+msgid "Tonight's chance they go for Itanema: %d%%."
+msgstr "Khả năng tối nay chúng đến bắt Itanema: %d%%."
+
+#: scripts/ui/danger_bar.gd
+#, c-format
+msgid "Nari Gel hides him %d more night."
+msgid_plural "Nari Gel hides him %d more nights."
+msgstr[0] "Nari Gel còn giấu ông thêm %d đêm."
+
+#: scripts/ui/danger_bar.gd
+msgid "low"
+msgstr "thấp"
+
+#: scripts/ui/danger_bar.gd
+msgid "medium"
+msgstr "vừa"
+
+#: scripts/ui/danger_bar.gd
+msgid "high"
+msgstr "cao"
+
+#: scripts/ui/danger_bar.gd
+msgid "none yet"
+msgstr "chưa có"
+
+#: scripts/ui/difficulty_slider.gd
+msgid "Easy"
+msgstr "Dễ"
+
+#: scripts/ui/difficulty_slider.gd
+msgid "Hard"
+msgstr "Khó"
+
+#: scripts/ui/festival_notice.gd
+#, c-format
+msgid "Word from %s"
+msgstr "Tin từ %s"
+
+#: scripts/ui/festival_notice.gd
+#, c-format
+msgid "The White Roundies are coming up from Whiteland, and %s holds a festival for their arrival."
+msgstr "White Roundie đang từ Whiteland lên, và %s mở lễ hội đón chúng."
+
+#: scripts/ui/festival_notice.gd
+#, c-format
+msgid "From %s, for %d days."
+msgstr "Từ %s, trong %d ngày."
+
+#: scripts/ui/festival_notice.gd
+#, c-format
+msgid "%d day to go."
+msgid_plural "%d days to go."
+msgstr[0] "Còn %d ngày."
+
+#: scripts/ui/festival_notice.gd
+msgid "During the festival a White Roundie is always on the shore there, eats more fish, and pays you back more often."
+msgstr "Trong lễ hội, bờ biển ở đó luôn có một con White Roundie, nó ăn nhiều cá hơn và trả ơn thường xuyên hơn."
+
+#: scripts/ui/money.gd
+msgid "Pearl"
+msgstr "Pearl"
+
+#: scripts/ui/money.gd
+msgid "Amethyst"
+msgstr "Amethyst"
+
+#: scripts/ui/money.gd
+msgid "Aquamarine"
+msgstr "Aquamarine"
+
+#: scripts/ui/money.gd
+msgid "Sapphire"
+msgstr "Sapphire"
+
+#: scripts/ui/money_info.gd
+#, c-format
+msgid "%d pearl in all"
+msgid_plural "%d pearls in all"
+msgstr[0] "Tổng cộng %d bi Pearl"
+
+#: scripts/ui/money_info.gd
+msgid "Exchange rates"
+msgstr "Tỷ giá"
+
+#: scripts/ui/money_info.gd
+msgid "Tap to close"
+msgstr "Chạm để đóng"
+
+#: scripts/ui/settings_gear.gd
+#: scripts/ui/settings_panel.gd
+msgid "Settings"
+msgstr "Cài đặt"
+
+#: scripts/ui/settings_panel.gd
+msgid "Music"
+msgstr "Nhạc"
+
+#: scripts/ui/settings_panel.gd
+msgid "Language"
+msgstr "Ngôn ngữ"
+
+#: scripts/ui/settings_panel.gd
+msgid "Device language"
+msgstr "Ngôn ngữ của thiết bị"
+
+#: scripts/ui/settings_panel.gd
+msgid "Off"
+msgstr "Tắt"
+
+#: scripts/ui/share_link.gd
+msgid "Link copied. Paste it in a message or a post."
+msgstr "Đã chép liên kết. Dán vào tin nhắn hoặc bài đăng."
+
+#: scripts/ui/status_lights.gd
+msgid "Illustrator WIP"
+msgstr "Họa sĩ đang làm"
+
+#: scripts/ui/status_lights.gd
+msgid "Done!"
+msgstr "Xong!"
+
+#: scripts/ui/status_lights.gd
+msgid "AI"
+msgstr "AI"
+
+#: scripts/ui/ui_parts.gd
+msgid "Copy"
+msgstr "Chép"
+
+#: scripts/world_map.gd
+#, c-format
+msgid "+%s (test)"
+msgstr "+%s (thử)"
+
+#: scripts/world_map.gd
+msgid "Tap a place to see the way there."
+msgstr "Chạm vào một nơi để xem đường đi."
+
+#: scripts/world_map.gd
+msgid "You are here"
+msgstr "Bạn đang ở đây"
+
+#: scripts/world_map.gd
+msgid "Can't go there"
+msgstr "Không đi được"
+
+#: scripts/world_map.gd
+msgid "No road or sea lane leads there."
+msgstr "Không có đường bộ hay đường biển nào tới đó."
+
+#: scripts/world_map.gd
+msgid "No fishing spot here yet"
+msgstr "Ở đây chưa có điểm câu"
+
+#. data/fish.json: karkoi.name
+msgid "Karkoi"
+msgstr "Karkoi"
+
+#. data/fish.json: karkoi.region
+#. data/fish.json: hash_karkoi.region
+#. data/places.json: Deltacross.name
+#. data/spots.json: deltacross.name
+msgid "Deltacross"
+msgstr "Deltacross"
+
+#. data/fish.json: karkoi.description
+msgid "A lazy pond fish. It drifts about and gives up quickly."
+msgstr "Một loài cá ao lười biếng. Nó trôi lờ đờ và bỏ cuộc rất nhanh."
+
+#. data/fish.json: karkoi.lore
+msgid "Thick around the Deltacross ferry, where a crossing costs 2 pearls and drinks float by in cocona shells."
+msgstr "Nhiều quanh bến phà Deltacross, nơi qua sông tốn 2 bi Pearl và đồ uống trôi lềnh bềnh trong vỏ cocona."
+
+#. data/fish.json: bagnazu.name
+msgid "Bagnazu"
+msgstr "Bagnazu"
+
+#. data/fish.json: bagnazu.region
+#. data/fish.json: hash_bagnazu.region
+msgid "Sanbi swamps"
+msgstr "Đầm lầy Sanbi"
+
+#. data/fish.json: bagnazu.description
+msgid "A heavy bottom-feeder. Reel it up, then keep up as it wanders."
+msgstr "Một loài cá đáy nặng nề. Kéo nó lên, rồi bám theo khi nó lang thang."
+
+#. data/fish.json: bagnazu.lore
+msgid "Lurks in Sanbi's swamps, where Cruros harvest the very pearls in your pocket. Mind the Crocus."
+msgstr "Ẩn trong đầm lầy Sanbi, nơi người Cruro thu hoạch chính những bi Pearl trong túi bạn. Coi chừng Crocus."
+
+#. data/fish.json: magatum.name
+msgid "Magatum"
+msgstr "Magatum"
+
+#. data/fish.json: magatum.region
+#. data/fish.json: hash_magatum.region
+msgid "Fostwater"
+msgstr "Fostwater"
+
+#. data/fish.json: magatum.description
+msgid "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Follow its wake, survive its runs, then match its tail beat."
+msgstr "Nhanh và khỏe, nhưng mau đuối: mỗi chặng vật lộn lên đỉnh ở giữa. Theo vệt nước, chịu những cú lao, rồi bắt nhịp đuôi của nó."
+
+#. data/fish.json: magatum.lore
+msgid "Runs where Fostwater's harbor glows, right where salt water meets fresh."
+msgstr "Bơi nơi cảng Fostwater phát sáng, ngay chỗ nước mặn gặp nước ngọt."
+
+#. data/fish.json: sanbi.name
+#. data/places.json: Sanbi.name
+msgid "Sanbi"
+msgstr "Sanbi"
+
+#. data/fish.json: sanbi.region
+#. data/fish.json: hash_sanbi.region
+msgid "Sanbi Dockyard"
+msgstr "Xưởng tàu Sanbi"
+
+#. data/fish.json: sanbi.description
+msgid "Placeholder fight for the canon fish. Chase its wake, keep its beat, catch your breath shaking it loose, then hold it with two fingers."
+msgstr "Trận vật lộn tạm cho loài cá chính truyện. Đuổi theo vệt nước, giữ nhịp, lấy hơi khi lắc nó ra, rồi giữ nó bằng hai ngón tay."
+
+#. data/fish.json: sanbi.lore
+msgid "It takes a strong fisher to land two a day, unless you're from the one family the True Sanbi King blessed. Ask the docks about their daily prayer dance."
+msgstr "Phải là người câu khỏe mới kéo được hai con một ngày, trừ khi bạn thuộc gia đình duy nhất được True Sanbi King ban phước. Hỏi bến tàu về điệu múa cầu nguyện hằng ngày của họ."
+
+#. data/fish.json: fihi.name
+msgid "Fihi"
+msgstr "Fihi"
+
+#. data/fish.json: fihi.region
+#. data/fish.json: hash_fihi.region
+#. data/places.json: Flatland.water
+#. data/spots.json: flatland_lake.name
+msgid "Lukewarm Lake"
+msgstr "Lukewarm Lake"
+
+#. data/fish.json: fihi.description
+msgid "A platypus-eel that stores elemental energy and lets it out in shocks. Follow its wake, ride out the shocks, then reel it in before it bites back."
+msgstr "Một loài lươn-thú mỏ vịt tích năng lượng nguyên tố rồi phóng ra thành những cú giật. Theo vệt nước, chịu những cú giật, rồi kéo nó vào trước khi nó cắn lại."
+
+#. data/fish.json: fihi.lore
+msgid "The big ones in Lukewarm Lake learned to eat people. Freeish grills the small ones in Rakuja sauce."
+msgstr "Những con lớn ở Lukewarm Lake đã học cách ăn thịt người. Ở Freeish người ta nướng con nhỏ với sốt Rakuja."
+
+#. data/fish.json: hash_karkoi.name
+msgid "Hash Karkoi"
+msgstr "Hash Karkoi"
+
+#. data/fish.json: hash_karkoi.description
+msgid "A pond fish gone wrong. It still drifts, but it bites back now."
+msgstr "Một con cá ao đã biến dạng. Nó vẫn trôi lờ đờ, nhưng giờ biết cắn lại."
+
+#. data/fish.json: hash_karkoi.lore
+msgid "Lived too long in the Hifuna's poison: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof."
+msgstr "Sống quá lâu trong chất độc của Hifuna: to hơn, lệch lạc và hung dữ. Không ai ăn nó; bảng tiền thưởng trả tiền cho bằng chứng."
+
+#. data/fish.json: hash_bagnazu.name
+msgid "Hash Bagnazu"
+msgstr "Hash Bagnazu"
+
+#. data/fish.json: hash_bagnazu.description
+msgid "A swamp catfish twice its size. Reel it up, keep up as it wanders, then chase it down."
+msgstr "Một con cá trê đầm lầy to gấp đôi. Kéo nó lên, bám theo khi nó lang thang, rồi đuổi bắt."
+
+#. data/fish.json: hash_bagnazu.lore
+msgid "Its meat smells rotten and metallic. Bring a piece back and the bounty board pays anyway."
+msgstr "Thịt nó có mùi thối và mùi kim loại. Mang về một miếng, bảng tiền thưởng vẫn trả."
+
+#. data/fish.json: hash_magatum.name
+msgid "Hash Magatum"
+msgstr "Hash Magatum"
+
+#. data/fish.json: hash_magatum.description
+msgid "A Magatum that only comes out at night. Its fight peaks in the middle, and the peak is high."
+msgstr "Một con Magatum chỉ ra ngoài ban đêm. Trận vật lộn lên đỉnh ở giữa, và đỉnh ấy rất cao."
+
+#. data/fish.json: hash_magatum.lore
+msgid "Bigger, patchier and far angrier than any harbor tuna. Not for eating; for the bounty."
+msgstr "To hơn, loang lổ hơn và dữ hơn nhiều so với bất kỳ con cá ngừ cảng nào. Không để ăn; để lấy tiền thưởng."
+
+#. data/fish.json: hash_sanbi.name
+msgid "Hash Sanbi"
+msgstr "Hash Sanbi"
+
+#. data/fish.json: hash_sanbi.description
+msgid "The canon fish, warped by the Hifuna. Every section of the Sanbi's fight, harder."
+msgstr "Loài cá chính truyện, bị Hifuna làm biến dạng. Mọi đoạn trong trận của Sanbi, khó hơn."
+
+#. data/fish.json: hash_sanbi.lore
+msgid "Its radio waves hurt far worse than a Sanbi's. The docks pay to see one gone."
+msgstr "Sóng vô tuyến của nó gây đau hơn Sanbi nhiều. Bến tàu trả tiền để thấy nó biến mất."
+
+#. data/fish.json: hash_fihi.name
+msgid "Hash Fihi"
+msgstr "Hash Fihi"
+
+#. data/fish.json: hash_fihi.description
+msgid "The worst thing in Lukewarm Lake, at night. Its shocks come faster, and it never tires."
+msgstr "Thứ tệ nhất ở Lukewarm Lake, về đêm. Những cú giật đến nhanh hơn, và nó không bao giờ mệt."
+
+#. data/fish.json: hash_fihi.lore
+msgid "If the Fihi of Lukewarm Lake eat people, the Hash ones eat boats. A bounty for the bold."
+msgstr "Nếu Fihi ở Lukewarm Lake ăn thịt người, thì Fihi Hash ăn cả thuyền. Tiền thưởng cho kẻ gan dạ."
+
+#. data/fish.json: rewards.quality_names
+msgid "Normal"
+msgstr "Thường"
+
+#. data/fish.json: rewards.quality_names
+msgid "Fine"
+msgstr "Khá"
+
+#. data/fish.json: rewards.quality_names
+msgid "Great"
+msgstr "Tốt"
+
+#. data/fish.json: rewards.quality_names
+msgid "Prime"
+msgstr "Thượng hạng"
+
+#. data/fight_modes.json: slide_guide.name
+msgid "Slide Guide"
+msgstr "Dẫn trượt"
+
+#. data/fight_modes.json: slide_guide.hint
+msgid "Keep your finger on the moving ring. Rest your finger under the box: the touch counts at the cursor just above it."
+msgstr "Giữ ngón tay trên vòng đang di chuyển. Đặt ngón tay dưới ô: chạm được tính ở con trỏ ngay phía trên."
+
+#. data/fight_modes.json: wake_trail.name
+msgid "Wake Trail"
+msgstr "Vệt nước"
+
+#. data/fight_modes.json: wake_trail.hint
+msgid "The fish swims ahead and leaves a wake. Keep your finger inside the wake and follow it the way the fish went, before its tail fades under you."
+msgstr "Cá bơi phía trước và để lại vệt nước. Giữ ngón tay trong vệt và đi theo hướng cá đã bơi, trước khi đuôi nó mờ đi dưới ngón tay bạn."
+
+#. data/fight_modes.json: shake_rub.name
+msgid "Shake"
+msgstr "Lắc"
+
+#. data/fight_modes.json: shake_rub.hint
+msgid "Shake the phone to fill the meter: the harder you shake, the faster it fills. No motion sensor? Rub back and forth under the box instead."
+msgstr "Lắc điện thoại để làm đầy thanh: lắc càng mạnh càng đầy nhanh. Không có cảm biến chuyển động? Chà qua chà lại dưới ô."
+
+#. data/fight_modes.json: tap_tempo.name
+msgid "Tap Tempo"
+msgstr "Nhịp chạm"
+
+#. data/fight_modes.json: tap_tempo.hint
+msgid "Hit the drum as each note reaches the circle: cyan notes on the cyan centre, black notes on the black edge, big notes on both at once. Yellow: drum as fast as you can."
+msgstr "Gõ trống khi mỗi nốt tới vòng tròn: nốt xanh lơ vào tâm xanh lơ, nốt đen vào viền đen, nốt lớn vào cả hai cùng lúc. Vàng: gõ nhanh hết mức."
+
+#. data/fight_modes.json: reel_spin.name
+msgid "Reel Spin"
+msgstr "Quay máy"
+
+#. data/fight_modes.json: reel_spin.hint
+msgid "Slide your finger clockwise around the disc to reel. When the fish runs, ease off or the line snaps. When it swims at you, crank fast!"
+msgstr "Trượt ngón tay theo chiều kim đồng hồ quanh đĩa để thu dây. Khi cá chạy, nới tay kẻo đứt dây. Khi nó bơi về phía bạn, quay thật nhanh!"
+
+#. data/fight_modes.json: beat_notes.name
+msgid "Beat Notes"
+msgstr "Nốt theo nhịp"
+
+#. data/fight_modes.json: beat_notes.hint
+msgid "Tap each circle as its ring closes, in number order. Drag circles: hold and follow the ball."
+msgstr "Chạm từng vòng tròn khi vòng ngoài khép lại, theo thứ tự số. Vòng kéo: giữ và đi theo quả bóng."
+
+#. data/fight_modes.json: twin_drift.name
+msgid "Twin Drift"
+msgstr "Trôi đôi"
+
+#. data/fight_modes.json: twin_drift.hint
+msgid "Index and middle finger: keep one on each square. They drift at different speeds."
+msgstr "Ngón trỏ và ngón giữa: mỗi ngón giữ một ô. Chúng trôi với tốc độ khác nhau."
+
+#. data/fight_modes.json: leap_hold.name
+msgid "Leap Run"
+msgstr "Chạy nhảy"
+
+#. data/fight_modes.json: leap_hold.hint
+msgid "A wave of current flows in. Hold anywhere to swim up, let go to sink: keep the fish inside the wave."
+msgstr "Một con sóng dòng chảy tràn vào. Giữ ở đâu cũng được để bơi lên, thả ra để chìm: giữ cá trong con sóng."
+
+#. data/fight_modes.json: river_run.name
+msgid "River Run"
+msgstr "Chạy trên sông"
+
+#. data/fight_modes.json: river_run.hint
+msgid "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log, down to drop it under a branch. Grab the bubbles."
+msgstr "Cá lao xuống hạ lưu. Vuốt trái phải để đổi làn tránh đá, vuốt lên để nhấc dây qua khúc gỗ, vuốt xuống để luồn dưới cành cây. Nhặt bong bóng."
+
+#. data/fight_modes.json: current_crossing.name
+msgid "Current Crossing"
+msgstr "Băng qua dòng chảy"
+
+#. data/fight_modes.json: current_crossing.hint
+msgid "Get the fish across the currents. Tap to hop forward a row, swipe left or right to sidestep, swipe down to hop back. Don't wait too long: the current pulls."
+msgstr "Đưa cá băng qua các dòng chảy. Chạm để nhảy lên một hàng, vuốt trái phải để né sang bên, vuốt xuống để nhảy lùi. Đừng chờ lâu: dòng nước kéo."
+
+#. data/fight_modes.json: deep_drop.name
+msgid "Deep Drop"
+msgstr "Thả sâu"
+
+#. data/fight_modes.json: deep_drop.hint
+msgid "The lure sinks. Slide your finger left and right to steer it around the fish and jellies coming up. The deeper without a bump, the better."
+msgstr "Mồi đang chìm. Trượt ngón tay trái phải để lái nó tránh cá và sứa đang trồi lên. Càng sâu mà không va càng tốt."
+
+#. data/fight_modes.json: coral_spiral.name
+msgid "Coral Spiral"
+msgstr "Xoắn san hô"
+
+#. data/fight_modes.json: coral_spiral.hint
+msgid "Drag sideways to turn the coral rings so the lure drops through each gap. Stay off the red coral. Three gaps in a row and it dives through the next ring."
+msgstr "Kéo ngang để xoay các vòng san hô cho mồi rơi qua từng khe. Tránh san hô đỏ. Qua ba khe liên tiếp thì nó xuyên qua vòng tiếp theo."
+
+#. data/fight_modes.json: reef_slide.name
+msgid "Reef Slide"
+msgstr "Trượt rạn san hô"
+
+#. data/fight_modes.json: reef_slide.hint
+msgid "Swipe and the fish slides until it hits the coral. Pick up pearls and reach the hook before the tide wears you down."
+msgstr "Vuốt và cá sẽ trượt cho đến khi đụng san hô. Nhặt bi Pearl và tới lưỡi câu trước khi thủy triều bào mòn bạn."
+
+#. data/fight_modes.json: line_guard.name
+msgid "Line Guard"
+msgstr "Canh dây"
+
+#. data/fight_modes.json: line_guard.hint
+msgid "The line rises on its own. Drag the net to push driftwood and ice away from the bobber. Shove too hard and they go spinning."
+msgstr "Dây tự kéo lên. Kéo vợt để đẩy gỗ trôi và băng ra xa phao. Đẩy quá mạnh là chúng quay tít."
+
+#. data/fight_modes.json: wave_ride.name
+msgid "Wave Ride"
+msgstr "Cưỡi sóng"
+
+#. data/fight_modes.json: wave_ride.hint
+msgid "A storm swell. Hold on the way down a wave to dive and pick up speed; let go to fly off the crest. Land on the far side's downslope."
+msgstr "Sóng lừng bão. Giữ khi xuống sườn sóng để lặn và lấy đà; thả ra để bay khỏi đỉnh sóng. Đáp xuống sườn bên kia."
+
+#. data/fight_modes.json: cast_length.name
+msgid "Cast Length"
+msgstr "Độ xa cú quăng"
+
+#. data/fight_modes.json: cast_length.hint
+msgid "Hold to pay out line, let go to cast. Land the lure inside the ripple: the middle is best."
+msgstr "Giữ để nhả dây, thả ra để quăng. Thả mồi vào trong vòng gợn: chính giữa là tốt nhất."
+
+#. data/fight_modes.json: slingshot_cast.name
+msgid "Slingshot Cast"
+msgstr "Quăng ná"
+
+#. data/fight_modes.json: slingshot_cast.hint
+msgid "Press, drag back and let go: the lure flies the other way. Mind the wind arrow at the top."
+msgstr "Nhấn, kéo về sau rồi thả: mồi bay về hướng ngược lại. Để ý mũi tên gió ở trên."
+
+#. data/fight_modes.json: harpoon_swing.name
+msgid "Harpoon Swing"
+msgstr "Lao móc"
+
+#. data/fight_modes.json: harpoon_swing.hint
+msgid "The aim sways over the fish below. Tap to throw when it's over the fish's middle."
+msgstr "Tâm ngắm lắc lư trên con cá bên dưới. Chạm để phóng khi nó ở trên chính giữa con cá."
+
+#. data/fight_modes.json: spinning_snag.name
+msgid "Spinning Snag"
+msgstr "Móc vòng xoay"
+
+#. data/fight_modes.json: spinning_snag.hint
+msgid "Tap to throw a hook into the spinning kelp. Never into a hook that's already there."
+msgstr "Chạm để ném lưỡi câu vào đám tảo đang xoay. Đừng bao giờ ném vào chỗ đã có lưỡi câu."
+
+#. data/fight_modes.json: scale_colours.name
+msgid "Scale Colours"
+msgstr "Màu vảy"
+
+#. data/fight_modes.json: scale_colours.hint
+msgid "Tap to kick the lure up. It only passes the part of each ring in its own colour; a glowing fish changes its colour."
+msgstr "Chạm để đá mồi lên. Nó chỉ qua được phần cùng màu trên mỗi vòng; cá phát sáng sẽ đổi màu mồi."
+
+#. data/fight_modes.json: shadow_taps.name
+msgid "Shadow Taps"
+msgstr "Chạm bóng cá"
+
+#. data/fight_modes.json: shadow_taps.hint
+msgid "Tap the dark fish shadows as they scroll down. Never the ripples, and don't let a shadow slip past."
+msgstr "Chạm vào bóng cá tối màu khi chúng trôi xuống. Đừng chạm vòng gợn, và đừng để bóng nào lọt qua."
+
+#. data/fight_modes.json: depth_lane.name
+msgid "Depth Lane"
+msgstr "Làn độ sâu"
+
+#. data/fight_modes.json: depth_lane.hint
+msgid "Drag up and down to keep the lure inside the fish's depth lane as it scrolls in."
+msgstr "Kéo lên xuống để giữ mồi trong làn độ sâu của cá khi nó trôi vào."
+
+#. data/fight_modes.json: net_sweep.name
+msgid "Net Sweep"
+msgstr "Vớt bằng vợt"
+
+#. data/fight_modes.json: net_sweep.hint
+msgid "Swipe through the leaping fish to scoop them up; three in one swipe is a combo. Lift your finger before it touches a spiny one."
+msgstr "Vuốt qua những con cá đang nhảy để vớt chúng; ba con một lần vuốt là combo. Nhấc ngón tay lên trước khi chạm con có gai."
+
+#. data/fight_modes.json: weed_cut.name
+msgid "Weed Cut"
+msgstr "Cắt rong"
+
+#. data/fight_modes.json: weed_cut.hint
+msgid "Swipe across a weed strand to cut it. Cut the last one when the swing will drop the fish into the net."
+msgstr "Vuốt ngang một sợi rong để cắt. Cắt sợi cuối khi cú đung đưa sẽ thả cá vào vợt."
+
+#. data/fight_modes.json: ice_jig.name
+msgid "Ice Jig"
+msgstr "Câu băng"
+
+#. data/fight_modes.json: ice_jig.hint
+msgid "Move your finger up and down to jig, as the track on the right shows. When the rod tip flashes, flick up hard. Then hold to reel and let go to ease off: the track says Slow or Faster."
+msgstr "Di chuyển ngón tay lên xuống để giật mồi, như đường ray bên phải chỉ. Khi đầu cần lóe sáng, hất mạnh lên. Rồi giữ để thu dây và thả để nới: đường ray ghi Chậm hoặc Nhanh hơn."
+
+#. data/fight_modes.json: knot_tying.name
+msgid "Knot Tying"
+msgstr "Thắt nút"
+
+#. data/fight_modes.json: knot_tying.hint
+msgid "Trace the knot from the green dot to the end without slipping off. It spins and squiggles: take it steady."
+msgstr "Vẽ theo nút từ chấm xanh tới cuối mà không trượt ra. Nó xoay và uốn lượn: cứ từ từ."
+
+#. data/fight_modes.json: crab_thieves.name
+msgid "Crab Thieves"
+msgstr "Cua trộm"
+
+#. data/fight_modes.json: crab_thieves.hint
+msgid "Tap the crabs as they pop out of their holes, before they take a bite of your fish."
+msgstr "Chạm vào lũ cua khi chúng ló ra khỏi hang, trước khi chúng cắn cá của bạn."
+
+#. data/fight_modes.json: tire_it_out.name
+msgid "Tire It Out"
+msgstr "Làm nó kiệt sức"
+
+#. data/fight_modes.json: tire_it_out.hint
+msgid "The fish runs for open water at the top. Tap ahead of it to throw a pebble: a close splash turns it back. Throws cost stamina."
+msgstr "Cá lao ra vùng nước rộng ở phía trên. Chạm phía trước nó để ném hòn sỏi: nước bắn gần sẽ khiến nó quay lại. Mỗi lần ném tốn sức."
+
+#. data/places.json: Sanbi.water
+msgid "Sea, harbour"
+msgstr "Biển, cảng"
+
+#. data/places.json: Forway.name
+msgid "Forway"
+msgstr "Forway"
+
+#. data/places.json: Forway.water
+#. data/places.json: Tastyleaf.water
+#. data/places.json: Ganyrami.water
+msgid "Coast"
+msgstr "Bờ biển"
+
+#. data/places.json: Waterfall.name
+msgid "Waterfall"
+msgstr "Waterfall"
+
+#. data/places.json: Waterfall.water
+msgid "Falls, river"
+msgstr "Thác, sông"
+
+#. data/places.json: Cruro.name
+msgid "Cruro"
+msgstr "Cruro"
+
+#. data/places.json: Cruro.water
+msgid "Swamp, channels"
+msgstr "Đầm lầy, kênh"
+
+#. data/places.json: Aldemeri.name
+msgid "Aldemeri"
+msgstr "Aldemeri"
+
+#. data/places.json: Aldemeri.water
+msgid "None (the fallen plains)"
+msgstr "Không có (đồng bằng sụp đổ)"
+
+#. data/places.json: Tastyleaf.name
+msgid "Tastyleaf"
+msgstr "Tastyleaf"
+
+#. data/places.json: Hifuna.name
+msgid "Hifuna"
+msgstr "Hifuna"
+
+#. data/places.json: Hifuna.water
+msgid "None (the irradiated north)"
+msgstr "Không có (phương bắc nhiễm xạ)"
+
+#. data/places.json: Tolerideme.name
+msgid "Tolerideme"
+msgstr "Tolerideme"
+
+#. data/places.json: Tolerideme.water
+#. data/places.json: Wingarest.water
+msgid "Lakes"
+msgstr "Hồ"
+
+#. data/places.json: Wingarest.name
+msgid "Wingarest"
+msgstr "Wingarest"
+
+#. data/places.json: Bahyum.name
+msgid "Bahyum"
+msgstr "Bahyum"
+
+#. data/places.json: Bahyum.water
+msgid "None (fish from Tolerideme)"
+msgstr "Không có (cá từ Tolerideme)"
+
+#. data/places.json: Flatland.name
+msgid "Flatland"
+msgstr "Flatland"
+
+#. data/places.json: Fuhrair.name
+msgid "Fuhrair"
+msgstr "Fuhrair"
+
+#. data/places.json: Fuhrair.water
+msgid "Big lake (north end)"
+msgstr "Hồ lớn (đầu phía bắc)"
+
+#. data/places.json: Old Fuhrair.name
+msgid "Old Fuhrair"
+msgstr "Old Fuhrair"
+
+#. data/places.json: Old Fuhrair.water
+#. data/places.json: Freeish.water
+msgid "Rivers"
+msgstr "Sông"
+
+#. data/places.json: Gandew.name
+msgid "Gandew"
+msgstr "Gandew"
+
+#. data/places.json: Gandew.water
+msgid "None (desert)"
+msgstr "Không có (sa mạc)"
+
+#. data/places.json: Sundeath.name
+msgid "Sundeath"
+msgstr "Sundeath"
+
+#. data/places.json: Sundeath.water
+msgid "None (desert edge)"
+msgstr "Không có (rìa sa mạc)"
+
+#. data/places.json: SweetLake.name
+msgid "SweetLake"
+msgstr "SweetLake"
+
+#. data/places.json: Blood.name
+msgid "Blood"
+msgstr "Blood"
+
+#. data/places.json: Blood.water
+msgid "Rivers, mountain lakes"
+msgstr "Sông, hồ trên núi"
+
+#. data/places.json: Freeish.name
+msgid "Freeish"
+msgstr "Freeish"
+
+#. data/places.json: Ganyrami.name
+msgid "Ganyrami"
+msgstr "Ganyrami"
+
+#. data/places.json: Deltacross.water
+msgid "River delta"
+msgstr "Châu thổ"
+
+#. data/places.json: Triangle.name
+msgid "Triangle"
+msgstr "Triangle"
+
+#. data/places.json: Triangle.water
+msgid "Stormy coast"
+msgstr "Bờ biển bão tố"
+
+#. data/places.json: Endlessfog.name
+#. data/spots.json: endlessfog.name
+msgid "Endlessfog"
+msgstr "Endlessfog"
+
+#. data/places.json: Endlessfog.water
+msgid "Open sea, island"
+msgstr "Biển khơi, đảo"
+
+#. data/places.json: Endlessboil.name
+msgid "Endlessboil"
+msgstr "Endlessboil"
+
+#. data/places.json: Endlessboil.water
+msgid "A boiling lake"
+msgstr "Một hồ nước sôi"
+
+#. data/spots.json: sanbi_docks.name
+msgid "Sanbi docks"
+msgstr "Bến Sanbi"
+
+#. data/spots.json: sanbi_bay.name
+msgid "Sanbi bay"
+msgstr "Vịnh Sanbi"
+
+#. data/spots.json: boats.shore.name
+msgid "From the shore"
+msgstr "Từ trên bờ"
+
+#. data/spots.json: boats.rowboat.name
+msgid "Rowboat"
+msgstr "Thuyền chèo"
+
+#. data/spots.json: boats.skiff.name
+msgid "Sail skiff"
+msgstr "Thuyền buồm nhỏ"
+
+#. data/spots.json: boats.sanbi_boat.name
+msgid "Sanbi fishing boat"
+msgstr "Tàu cá Sanbi"
+
+#. data/balls.json: sapphire (count)
+#, c-format
+msgid "%d sapphire"
+msgid_plural "%d sapphires"
+msgstr[0] "%d bi Sapphire"
+
+#. data/balls.json: aquamarine (count)
+#, c-format
+msgid "%d aquamarine"
+msgid_plural "%d aquamarines"
+msgstr[0] "%d bi Aquamarine"
+
+#. data/balls.json: amethyst (count)
+#, c-format
+msgid "%d amethyst"
+msgid_plural "%d amethysts"
+msgstr[0] "%d bi Amethyst"
+
+#. data/inns.json: pearl.name
+msgid "Pearl inn"
+msgstr "Quán trọ Pearl"
+
+#. data/inns.json: pearl.about
+msgid "A straw bed and bread."
+msgstr "Một giường rơm và bánh mì."
+
+#. data/inns.json: amethyst.name
+msgid "Amethyst inn"
+msgstr "Quán trọ Amethyst"
+
+#. data/inns.json: amethyst.about
+msgid "A real bed and a hot meal."
+msgstr "Một chiếc giường thật và bữa ăn nóng."
+
+#. data/inns.json: amethyst.buff.name
+msgid "Well fed"
+msgstr "No nê"
+
+#. data/inns.json: aquamarine.name
+msgid "Aquamarine inn"
+msgstr "Quán trọ Aquamarine"
+
+#. data/inns.json: aquamarine.about
+msgid "A private room and a feast."
+msgstr "Một phòng riêng và một bữa tiệc."
+
+#. data/inns.json: aquamarine.buff.name
+msgid "Well rested"
+msgstr "Nghỉ ngơi đầy đủ"
+
+#. data/inns.json: sapphire.name
+msgid "Sapphire inn"
+msgstr "Quán trọ Sapphire"
+
+#. data/inns.json: sapphire.about
+msgid "The finest suite and a royal banquet."
+msgstr "Phòng thượng hạng tốt nhất và một bữa tiệc hoàng gia."
+
+#. data/inns.json: sapphire.buff.name
+msgid "Pampered"
+msgstr "Được chiều chuộng"
+
+#. data/calendar.json: month (a name: written by sound)
+msgid "Asa"
+msgstr "Asa"
+
+#. data/calendar.json: season
+msgid "Spring"
+msgstr "Mùa xuân"
+
+#. data/calendar.json: month (a name: written by sound)
+msgid "Paulin"
+msgstr "Paulin"
+
+#. data/calendar.json: season
+msgid "Summer"
+msgstr "Mùa hạ"
+
+#. data/calendar.json: month (a name: written by sound)
+msgid "Moacir"
+msgstr "Moacir"
+
+#. data/calendar.json: season
+msgid "Fall"
+msgstr "Mùa thu"
+
+#. data/calendar.json: month (a name: written by sound)
+msgid "Adrian"
+msgstr "Adrian"
+
+#. data/calendar.json: season
+msgid "Winter"
+msgstr "Mùa đông"
+
+#. data/calendar.json: weekday (a name: written by sound)
+msgid "Freeday"
+msgstr "Freeday"
+
+#. data/calendar.json: weekday (a name: written by sound)
+msgid "Tollday"
+msgstr "Tollday"
+
+#. data/calendar.json: weekday (a name: written by sound)
+msgid "Sannday"
+msgstr "Sannday"
+
+#. data/calendar.json: weekday (a name: written by sound)
+msgid "Gannday"
+msgstr "Gannday"
+
+#. data/calendar.json: weekday (a name: written by sound)
+msgid "Forrday"
+msgstr "Forrday"
+
+#. data/calendar.json: era (After Ganyrami)
+msgid "A.G."
+msgstr "A.G."
+
+#. data/weather.json: weather clear
+msgid "Clear"
+msgstr "Quang đãng"
+
+#. data/weather.json: weather cloudy
+msgid "Cloudy"
+msgstr "Nhiều mây"
+
+#. data/weather.json: weather rain
+msgid "Rain"
+msgstr "Mưa"
+
+#. data/weather.json: weather storm
+msgid "Storm"
+msgstr "Bão"
+
+#. data/weather.json: weather fog
+msgid "Fog"
+msgstr "Sương mù"
+
+#. data/weather.json: weather snow
+msgid "Snow"
+msgstr "Tuyết"
+
+#. data/roundies.json: cocona_shell.name
+msgid "Cocona shell"
+msgstr "Vỏ Cocona"
+
+#. data/roundies.json: cocona_shell.about
+msgid "Drinks in the cities come in these; when you're done, you let it float away downstream."
+msgstr "Đồ uống ở thành phố được đựng trong cái này; uống xong thì cứ thả cho nó trôi xuôi dòng."
+
+#. data/roundies.json: steen_stick.name
+msgid "Steen stick"
+msgstr "Cọng Steen"
+
+#. data/roundies.json: steen_stick.about
+msgid "Sanbi folk chew the stems to pass the time. This one is barely chewed."
+msgstr "Người Sanbi nhai cọng để giết thời gian. Cọng này gần như chưa bị nhai."
+
+#. data/roundies.json: winga_feather.name
+msgid "Winga feather"
+msgstr "Lông vũ Winga"
+
+#. data/roundies.json: winga_feather.about
+msgid "From a Winga, the birds that carry Forway's mail."
+msgstr "Từ một con Winga, loài chim chở thư cho Forway."
+
+#. data/roundies.json: roundie_hair.name
+msgid "White Roundie hair strand"
+msgstr "Sợi lông White Roundie"
+
+#. data/roundies.json: roundie_hair.about
+msgid "From its own neck. Nari Gel is made with these."
+msgstr "Từ chính cổ của nó. Nari Gel được làm từ thứ này."
+
+#. data/roundies.json: old_sigil.name
+msgid "Old sigil"
+msgstr "Ấn cổ"
+
+#. data/roundies.json: old_sigil.about
+msgid "Its logograms say it was made before 987 A.G. Some people collect these."
+msgstr "Các ký tự trên nó cho biết nó được làm trước năm 987 A.G. Có người sưu tầm những thứ này."
+
+#. data/backpack.json: bags.woven.name
+msgid "Woven backpack"
+msgstr "Ba lô đan"
+
+#. data/backpack.json: bags.woven.about
+msgid "Holds 4 Sanbi."
+msgstr "Chứa được 4 Sanbi."
+
+#. data/backpack.json: bags.canvas.name
+msgid "Canvas backpack"
+msgstr "Ba lô vải bạt"
+
+#. data/backpack.json: bags.canvas.about
+msgid "Holds 6 Sanbi."
+msgstr "Chứa được 6 Sanbi."
+
+#. data/backpack.json: bags.leather.name
+msgid "Leather backpack"
+msgstr "Ba lô da"
+
+#. data/backpack.json: bags.leather.about
+msgid "Holds 8 Sanbi."
+msgstr "Chứa được 8 Sanbi."
+
+#. data/backpack.json: bags.oilskin.name
+msgid "Oilskin backpack"
+msgstr "Ba lô vải dầu"
+
+#. data/backpack.json: bags.oilskin.about
+msgid "Holds 12 Sanbi."
+msgstr "Chứa được 12 Sanbi."
+
+#. data/backpack.json: bags.voyager.name
+msgid "Voyager's backpack"
+msgstr "Ba lô của lữ khách"
+
+#. data/backpack.json: bags.voyager.about
+msgid "Holds 13 Sanbi, the most a fisher can carry."
+msgstr "Chứa được 13 Sanbi, nhiều nhất một ngư dân mang nổi."
+
+#. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Out you go. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ou’ya’go’"
+msgstr "Đi’ra’đi’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Go on, bite. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "G’on’—bi’e’"
+msgstr "Nào’—cắn’đi’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Let's see what bites. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Le’s’se’wha’bi’es’"
+msgstr "Xem’cái’gì’cắn’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (cast). It means: (coughs) Casting. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "*cough* …ca’in’"
+msgstr "*ho* …quăg’cầ’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (wait). It means: (chews his stick) Mm. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "*chew* …mm’"
+msgstr "*nhai* …ừm’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (wait). It means: The fish are sleeping too. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Fis’ar’slee’pin’too’"
+msgstr "Cá’cũg’ngủ’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (wait). It means: Waiting... waiting... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Wa’in’…wa’in’…"
+msgstr "Chờ’…chờ’…"
+
+#. data/sinoi_lines.json: Sinoi mumbles (wait). It means: Should have stayed in bed. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Shou’ve’stay’d’in’bed’"
+msgstr "Lẽ’ra’nằm’giườg’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (wait). It means: (spits) Take your time. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "*spits* …tak’yer’tim’"
+msgstr "*nhổ* …cứ’từ’từ’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (wait). It means: My back aches. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ma’back’ache’"
+msgstr "Đau’lưg’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Got you! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "GOT’CHA’!"
+msgstr "BẮT’ĐƯỢ’RỒI’!"
+
+#. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Hah! Hooked! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Hah’! Hoo’d’!"
+msgstr "Ha’! Dí’nh’rồi’!"
+
+#. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Come here! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "C’mere’!"
+msgstr "Lại’đây’!"
+
+#. data/sinoi_lines.json: Sinoi mumbles (strain). It means: Ugh, a strong one. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ugh’—stron’un’"
+msgstr "Ư’—con’này’khỏe’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (strain). It means: Don't you dare... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Do’n’yo’DAR’…"
+msgstr "Mày’dám’…"
+
+#. data/sinoi_lines.json: Sinoi mumbles (strain). It means: My arms... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ma’ar’s’…"
+msgstr "Tay’tôi’…"
+
+#. data/sinoi_lines.json: Sinoi mumbles (strain). It means: Stay put! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "STA’PUT’!"
+msgstr "NẰM’YÊ’ĐÓ’!"
+
+#. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Good fish. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Goo’fis’"
+msgstr "Cá’ngon’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (catch). It means: That'll sell. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Tha’ll’sell’"
+msgstr "Con’này’bán’được’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Dinner. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Din’er’"
+msgstr "Bữa’tối’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Not bad. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "No’bad’"
+msgstr "Khôg’tệ’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Into the bag with you. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "In’th’bag’wi’ya’"
+msgstr "Vào’túi’đi’mày’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (big). It means: Whoa, a big one! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "WHOA’—bi’un’!"
+msgstr "ÔI’—con’bự’!"
+
+#. data/sinoi_lines.json: Sinoi mumbles (big). It means: Worth more than a single ball. (He said 'I'm not paying a single ball' the same way in Vol. 2.) Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Wor’mor’n’a’sin’bal’"
+msgstr "Đáng’hơn’một’viê’bi’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (lost). It means: Ugh, it slipped. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ugh’—slip’d’"
+msgstr "Ư’—tuột’rồi’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (lost). It means: Fine. Go on, then. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "FIN’. G’on’ then’"
+msgstr "ĐƯỢC’. Đi’đi’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (lost). It means: (spits) Next time. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "*spits* …ne’time’"
+msgstr "*nhổ* …lần’sau’"
+
+#. data/achievements.json: first_bite.name
+msgid "First Bite"
+msgstr "Cú cắn đầu tiên"
+
+#. data/achievements.json: first_bite.about
+msgid "Catch your first fish."
+msgstr "Câu con cá đầu tiên."
+
+#. data/achievements.json: full_net.name
+msgid "Full Net"
+msgstr "Lưới đầy"
+
+#. data/achievements.json: full_net.about
+msgid "Catch 50 fish."
+msgstr "Câu 50 con cá."
+
+#. data/achievements.json: old_hand.name
+msgid "Old Hand"
+msgstr "Tay lão luyện"
+
+#. data/achievements.json: old_hand.about
+msgid "Catch 500 fish."
+msgstr "Câu 500 con cá."
+
+#. data/achievements.json: night_shift.name
+msgid "Night Shift"
+msgstr "Ca đêm"
+
+#. data/achievements.json: night_shift.about
+msgid "Catch a fish at night."
+msgstr "Câu một con cá vào ban đêm."
+
+#. data/achievements.json: hash_hunter.name
+msgid "Hash Hunter"
+msgstr "Thợ săn Hash"
+
+#. data/achievements.json: hash_hunter.about
+msgid "Catch a Hash fish."
+msgstr "Câu một con cá Hash."
+
+#. data/achievements.json: trophy_wall.name
+msgid "Trophy Wall"
+msgstr "Bức tường chiến lợi phẩm"
+
+#. data/achievements.json: trophy_wall.about
+msgid "Catch 10 Hash fish."
+msgstr "Câu 10 con cá Hash."
+
+#. data/achievements.json: namesake.name
+msgid "Namesake"
+msgstr "Trùng tên"
+
+#. data/achievements.json: namesake.about
+msgid "Catch a Sanbi."
+msgstr "Câu một con Sanbi."
+
+#. data/achievements.json: lukewarm_catch.name
+msgid "Lukewarm Catch"
+msgstr "Mẻ cá âm ấm"
+
+#. data/achievements.json: lukewarm_catch.about
+msgid "Catch a Fihi."
+msgstr "Câu một con Fihi."
+
+#. data/achievements.json: every_fin.name
+msgid "Every Fin"
+msgstr "Đủ mọi vây"
+
+#. data/achievements.json: every_fin.about
+msgid "Catch every kind of fish."
+msgstr "Câu mọi loại cá."
+
+#. data/achievements.json: first_sale.name
+msgid "First Sale"
+msgstr "Lần bán đầu tiên"
+
+#. data/achievements.json: first_sale.about
+msgid "Sell a fish at a market."
+msgstr "Bán một con cá ở chợ."
+
+#. data/achievements.json: amethyst_purse.name
+msgid "Amethyst Purse"
+msgstr "Túi tiền Amethyst"
+
+#. data/achievements.json: amethyst_purse.about
+msgid "Hold an amethyst's worth: 50 pearls."
+msgstr "Giữ số tiền bằng một bi Amethyst: 50 bi Pearl."
+
+#. data/achievements.json: aquamarine_purse.name
+msgid "Aquamarine Purse"
+msgstr "Túi tiền Aquamarine"
+
+#. data/achievements.json: aquamarine_purse.about
+msgid "Hold an aquamarine's worth: 500 pearls."
+msgstr "Giữ số tiền bằng một bi Aquamarine: 500 bi Pearl."
+
+#. data/achievements.json: sapphire_purse.name
+msgid "Sapphire Purse"
+msgstr "Túi tiền Sapphire"
+
+#. data/achievements.json: sapphire_purse.about
+msgid "Hold a sapphire's worth: 5,000 pearls."
+msgstr "Giữ số tiền bằng một bi Sapphire: 5.000 bi Pearl."
+
+#. data/achievements.json: wanderer.name
+msgid "Wanderer"
+msgstr "Kẻ lang thang"
+
+#. data/achievements.json: wanderer.about
+msgid "Visit 5 places."
+msgstr "Ghé thăm 5 nơi."
+
+#. data/achievements.json: every_port.name
+msgid "Every Port"
+msgstr "Mọi bến cảng"
+
+#. data/achievements.json: every_port.about
+msgid "Visit every place Sinoi can go."
+msgstr "Ghé thăm mọi nơi Sinoi có thể đến."
+
+#. data/achievements.json: long_haul.name
+msgid "Long Haul"
+msgstr "Đường xa"
+
+#. data/achievements.json: long_haul.about
+msgid "Travel 100 circles."
+msgstr "Đi 100 vòng."
+
+#. data/achievements.json: seasoned.name
+msgid "Seasoned"
+msgstr "Dày dạn"
+
+#. data/achievements.json: seasoned.about
+msgid "Reach level 5."
+msgstr "Đạt cấp 5."
+
+#. data/achievements.json: master_fisher.name
+msgid "Master Fisher"
+msgstr "Bậc thầy câu cá"
+
+#. data/achievements.json: master_fisher.about
+msgid "Reach level 10."
+msgstr "Đạt cấp 10."
+
+#. data/achievements.json: bounty_paid.name
+msgid "Bounty Paid"
+msgstr "Đã nhận thưởng"
+
+#. data/achievements.json: bounty_paid.about
+msgid "Hand in a Hash bounty at a Forway embassy."
+msgstr "Nộp một tiền thưởng Hash tại đại sứ quán Forway."
+
+#. data/achievements.json: debt_free.name
+msgid "Debt Free"
+msgstr "Hết nợ"
+
+#. data/achievements.json: debt_free.about
+msgid "Pay back a Forway loan."
+msgstr "Trả hết một khoản vay của Forway."
+
+#. data/achievements.json: close_call.name
+msgid "Close Call"
+msgstr "Thoát hiểm trong gang tấc"
+
+#. data/achievements.json: close_call.about
+msgid "Pay back a loan shark."
+msgstr "Trả hết nợ cho kẻ cho vay nặng lãi."
+
+#. data/achievements.json: royal_treatment.name
+msgid "Royal Treatment"
+msgstr "Đãi ngộ hoàng gia"
+
+#. data/achievements.json: royal_treatment.about
+msgid "Stay at a sapphire inn."
+msgstr "Ở lại một Quán trọ Sapphire."
+
+#. data/achievements.json: under_the_stars.name
+msgid "Under the Stars"
+msgstr "Dưới bầu trời sao"
+
+#. data/achievements.json: under_the_stars.about
+msgid "Sleep outside."
+msgstr "Ngủ ngoài trời."
+
+#. data/achievements.json: first_week.name
+msgid "First Week"
+msgstr "Tuần đầu tiên"
+
+#. data/achievements.json: first_week.about
+msgid "Reach day 7."
+msgstr "Đến ngày 7."
+
+#. data/achievements.json: a_month_out.name
+msgid "A Month Out"
+msgstr "Một tháng xa nhà"
+
+#. data/achievements.json: a_month_out.about
+msgid "Reach day 30."
+msgstr "Đến ngày 30."
+
+#. data/achievements.json: roundie_friend.name
+msgid "Roundie Friend"
+msgstr "Bạn của Roundie"
+
+#. data/achievements.json: roundie_friend.about
+msgid "Give a White Roundie a fish."
+msgstr "Cho một White Roundie một con cá."
+
+#. data/achievements.json: festival_friend.name
+msgid "Festival Friend"
+msgstr "Bạn lễ hội"
+
+#. data/achievements.json: festival_friend.about
+msgid "Give a White Roundie a fish at the festival in Freeish."
+msgstr "Cho một White Roundie một con cá tại lễ hội ở Freeish."
+
+#. data/achievements.json: trinket_collector.name
+msgid "Trinket Collector"
+msgstr "Nhà sưu tầm đồ lặt vặt"
+
+#. data/achievements.json: trinket_collector.about
+msgid "Get every kind of trinket from the White Roundies."
+msgstr "Nhận đủ mọi loại đồ lặt vặt từ các White Roundie."
+
+#. data/credits.json: tagline (the text the main menu's Share sends)
+msgid "An active, touch-first pixel-art fishing game set in the world of #HusbandOutWorld."
+msgstr "Một trò chơi câu cá pixel art năng động, ưu tiên cảm ứng, lấy bối cảnh thế giới #HusbandOutWorld."
+
+#. data/credits.json: support_text
+msgid "Brought to you by Deovandski, author of the #HusbandOutWorld series and CEO/Founder of Wizard Deo Solutions. Have fun! If you want to support me, buy the eBooks on Amazon, or host a West March D&D campaign using the World Lore."
+msgstr "Mang đến cho bạn bởi Deovandski, tác giả bộ truyện #HusbandOutWorld và CEO/Nhà sáng lập Wizard Deo Solutions. Chơi vui nhé! Nếu bạn muốn ủng hộ tôi, hãy mua eBook trên Amazon, hoặc tổ chức một chiến dịch D&D kiểu West March dùng World Lore."
+
+#. data/credits.json: support_screen.maker
+msgid "Brought to you by Deovandski, CEO/Founder of Wizard Deo Solutions, and Author of #HusbandOutWorld series!"
+msgstr "Mang đến cho bạn bởi Deovandski, CEO/Nhà sáng lập Wizard Deo Solutions, và tác giả bộ truyện #HusbandOutWorld!"
+
+#. data/credits.json: support_screen.series
+msgid "You can read everything for free on the official website! If you want to support the series, buy the eBooks on Amazon! Also spreading the word around is greatly appreciated! That's all we ask :)"
+msgstr "Bạn có thể đọc mọi thứ miễn phí trên trang web chính thức! Nếu bạn muốn ủng hộ bộ truyện, hãy mua eBook trên Amazon! Giúp lan truyền cũng rất đáng quý! Chúng tôi chỉ mong có vậy :)"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Made by people"
+msgstr "Do con người làm"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The #HusbandOutWorld world: its lore, places, characters and names (Deovandski)."
+msgstr "Thế giới #HusbandOutWorld: bối cảnh, địa danh, nhân vật và tên gọi (Deovandski)."
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The series art (Mitsukiven and Feiourm)."
+msgstr "Tranh của bộ truyện (Mitsukiven và Feiourm)."
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The game's idea, its rules and every design decision (Deovandski)."
+msgstr "Ý tưởng của trò chơi, luật chơi và mọi quyết định thiết kế (Deovandski)."
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The final art, drawn by the illustrator over the placeholders."
+msgstr "Tranh hoàn chỉnh, do họa sĩ vẽ đè lên các bản tạm."
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Directing, playtesting and approving every change (Deovandski)."
+msgstr "Chỉ đạo, chơi thử và duyệt mọi thay đổi (Deovandski)."
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Made with AI (Claude)"
+msgstr "Làm với AI (Claude)"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The game's code and tests, the website and the build."
+msgstr "Mã và kiểm thử của trò chơi, trang web và bản dựng."
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The research, and the drafts of the white paper and the illustrator brief."
+msgstr "Phần nghiên cứu, cùng bản nháp sách trắng và bản mô tả cho họa sĩ."
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The placeholder art and sound effects, made in code until the final versions arrive."
+msgstr "Tranh và hiệu ứng âm thanh tạm, làm bằng mã cho đến khi có bản hoàn chỉnh."
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The website's translations, marked as AI-translated."
+msgstr "Bản dịch của trang web, có ghi là dịch bằng AI."
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Made with AI by Deovandski"
+msgstr "Deovandski làm với AI"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The music: his own tracks, made with Suno, an AI music generator."
+msgstr "Âm nhạc: các bản nhạc của chính anh ấy, làm bằng Suno, một công cụ tạo nhạc bằng AI."
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "AI Disclosure"
+msgstr "Công bố về AI"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "This project is built with an AI assistant, Claude (by Anthropic), working under the direction of Deovandski Skibinski Junior. This page says plainly which parts are human work, which parts the AI wrote, and how the two fit together. It follows the same approach as the Vraki West March Campaign's disclosure."
+msgstr "Dự án này được xây dựng với một trợ lý AI, Claude (của Anthropic), làm việc theo chỉ đạo của Deovandski Skibinski Junior. Trang này nói rõ phần nào là công sức con người, phần nào do AI viết, và hai bên kết hợp ra sao. Trang này theo cùng cách làm với bản công bố của Vraki West March Campaign."
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "At a glance"
+msgstr "Tóm tắt"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "In more detail"
+msgstr "Chi tiết hơn"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The world is human-made. The #HusbandOutWorld world, its lore, kingdoms, characters and names come from Deovandski Skibinski Junior. The series illustrations are by Mitsukiven and Feiourm."
+msgstr "Thế giới là do con người tạo ra. Thế giới #HusbandOutWorld, bối cảnh, các vương quốc, nhân vật và tên gọi đều đến từ Deovandski Skibinski Junior. Tranh minh họa của bộ truyện là của Mitsukiven và Feiourm."
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The game concept and design decisions are human. Deovandski set the concept (an active, touch-first fishing game in the world of Vraki), the rules (no seasons, day and night only as play time, no idle play, free with no ads or purchases, the fish-naming method) and every design decision recorded in the white paper (the fight box, one-to-two-finger play, the shadow pad and then the one box with an offset cursor, forgiveness settings, bait and tackle as the intended counter, the main loop, markets, loans and Hash fish)."
+msgstr "Ý tưởng trò chơi và các quyết định thiết kế là của con người. Deovandski đặt ra ý tưởng (một trò chơi câu cá năng động, ưu tiên cảm ứng, trong thế giới Vraki), luật chơi (không có mùa, ngày và đêm chỉ là thời gian chơi, không có lối chơi treo máy, miễn phí, không quảng cáo hay mua hàng, cách đặt tên cá) và mọi quyết định thiết kế ghi trong sách trắng (hộp giằng co, chơi bằng một đến hai ngón, tấm đệm bóng rồi sau đó là một hộp duy nhất với con trỏ lệch, các tùy chọn khoan dung, mồi và đồ nghề là cách đối phó được dự tính, vòng lặp chính, chợ, khoản vay và cá Hash)."
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Much of the code and writing is AI-assisted. The research, the white paper drafts, the illustrator brief, the Godot code, the website and the build workflows were written by Claude following Deovandski's direction."
+msgstr "Phần lớn mã và chữ viết có AI hỗ trợ. Phần nghiên cứu, bản nháp sách trắng, bản mô tả cho họa sĩ, mã Godot, trang web và quy trình dựng do Claude viết theo chỉ đạo của Deovandski."
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Placeholder art and sound are made by the AI; final art is human. During pre-production, Claude draws the placeholder sprites, backgrounds and the intro webcomic in code (tools/mock_art.py, tools/world_map.py) and makes the placeholder sound effects in code too (tools/sound_gen.py; it made placeholder music as well, until Deovandski's tracks replaced it). The money icons are the series' own ball art, scaled down by code (tools/ball_icons.py). The project's illustrator draws the final art over those templates. In the game, Debug › Assets and Debug › Sounds show a light for every piece: AI (a placeholder), Illustrator WIP or Done!"
+msgstr "Tranh và âm thanh tạm do AI làm; tranh hoàn chỉnh là của con người. Trong giai đoạn tiền sản xuất, Claude vẽ sprite tạm, phông nền và truyện tranh web mở đầu bằng mã (tools/mock_art.py, tools/world_map.py) và cũng làm hiệu ứng âm thanh tạm bằng mã (tools/sound_gen.py; nó cũng từng làm nhạc tạm, cho đến khi các bản nhạc của Deovandski thay thế). Biểu tượng tiền là tranh viên bi của chính bộ truyện, được thu nhỏ bằng mã (tools/ball_icons.py). Họa sĩ của dự án vẽ tranh hoàn chỉnh đè lên các mẫu đó. Trong trò chơi, Gỡ lỗi › Tài nguyên và Gỡ lỗi › Âm thanh hiện một đèn cho mỗi phần: AI (bản tạm), Họa sĩ đang làm hoặc Xong!"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The soundtrack is AI-generated, by Deovandski. He makes all of the game's music with Suno, an AI music generator, and picks where each track plays."
+msgstr "Nhạc nền được tạo bằng AI, bởi Deovandski. Anh ấy làm toàn bộ nhạc của trò chơi bằng Suno, một công cụ tạo nhạc bằng AI, và chọn nơi phát từng bản."
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The photos and series art on the game's Support us screen are Deovandski's own photo and the series' illustration, not AI."
+msgstr "Ảnh và tranh của bộ truyện trên màn hình Ủng hộ của trò chơi là ảnh của chính Deovandski và tranh minh họa của bộ truyện, không phải AI."
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Translations are AI-written. The website's translations are written by Claude ahead of time, and every translated page says so in a banner."
+msgstr "Bản dịch do AI viết. Bản dịch của trang web do Claude viết trước, và mọi trang được dịch đều ghi rõ điều đó trên một biểu ngữ."
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "A human decides. Deovandski directs the work, reviews it and chooses what is committed. If something here contradicts the #HusbandOutWorld series, the series wins: please open an issue."
+msgstr "Con người quyết định. Deovandski chỉ đạo công việc, xem xét và chọn những gì được commit. Nếu điều gì ở đây mâu thuẫn với bộ truyện #HusbandOutWorld, bộ truyện được ưu tiên: vui lòng mở một issue."
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Attribution statement"
+msgstr "Tuyên bố ghi công"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "AI system: Claude, a large language model by Anthropic, used as an assistant with access to this repository and the #HusbandOutWorld repositories (from November 2026)."
+msgstr "Hệ thống AI: Claude, một mô hình ngôn ngữ lớn của Anthropic, được dùng làm trợ lý có quyền truy cập kho mã này và các kho mã #HusbandOutWorld (từ tháng 11 năm 2026)."
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Human contribution: the world, lore and characters; the series art; the game concept, requirements and design decisions; direction, playtesting and approval of the work; final art (illustrator)."
+msgstr "Đóng góp của con người: thế giới, bối cảnh và nhân vật; tranh của bộ truyện; ý tưởng, yêu cầu và quyết định thiết kế của trò chơi; chỉ đạo, chơi thử và duyệt công việc; tranh hoàn chỉnh (họa sĩ)."
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "AI contribution: market and technical research; drafting the white paper and the illustrator brief; writing the Godot project, tests, website and workflows; placeholder art, sounds and music; the website's translations."
+msgstr "Đóng góp của AI: nghiên cứu thị trường và kỹ thuật; soạn sách trắng và bản mô tả cho họa sĩ; viết dự án Godot, kiểm thử, trang web và quy trình; tranh, âm thanh và nhạc tạm; bản dịch của trang web."
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "AI system (music): Suno, an AI music generator, used by Deovandski to make the soundtrack (from December 2026)."
+msgstr "Hệ thống AI (âm nhạc): Suno, một công cụ tạo nhạc bằng AI, được Deovandski dùng để làm nhạc nền (từ tháng 12 năm 2026)."
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Accountability: Deovandski Skibinski Junior."
+msgstr "Chịu trách nhiệm: Deovandski Skibinski Junior."

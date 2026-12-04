@@ -1,0 +1,3386 @@
+# Sinoi the Fisherman: the game's strings in 日本語.
+# Written with tools/game_i18n.py from messages.pot (#212); see CLAUDE.md, "Translations".
+msgid ""
+msgstr ""
+"Project-Id-Version: Sinoi the Fisherman\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: scripts/achievements_screen.gd
+#: scripts/ai_info_screen.gd
+#: scripts/play_map.gd
+#: scripts/support_screen.gd
+msgid "< Home"
+msgstr "< ホーム"
+
+#: scripts/achievements_screen.gd
+#: scripts/main.gd
+msgid "Achievements"
+msgstr "実績"
+
+#: scripts/achievements_screen.gd
+#, c-format
+msgid "%d of %d"
+msgstr "%d / %d"
+
+#: scripts/achievements_screen.gd
+#, c-format
+msgid "Unlocked %s"
+msgstr "%s を解除"
+
+#: scripts/ai_disclosure_screen.gd
+msgid "< AI info"
+msgstr "< AI について"
+
+#: scripts/ai_disclosure_screen.gd
+msgid "Open it on the website"
+msgstr "ウェブサイトで開く"
+
+#: scripts/ai_info_screen.gd
+#: scripts/main.gd
+msgid "AI info"
+msgstr "AI について"
+
+#: scripts/ai_info_screen.gd
+msgid "This game is made by people, with help from an AI assistant, Claude (by Anthropic). In short:"
+msgstr "このゲームは人の手で作られ、AI アシスタントの Claude（Anthropic 製）が手伝っています。要するに："
+
+#: scripts/ai_info_screen.gd
+msgid "Read the full AI disclosure"
+msgstr "AI に関する説明を全部読む"
+
+#: scripts/assets_screen.gd
+#: scripts/debug_menu.gd
+#: scripts/journal_screen.gd
+#: scripts/sounds_screen.gd
+#: scripts/ui/ui_parts.gd
+#: scripts/world_map.gd
+msgid "< Back"
+msgstr "< 戻る"
+
+#: scripts/assets_screen.gd
+msgid "Assets"
+msgstr "素材"
+
+#: scripts/assets_screen.gd
+#, c-format
+msgid "AI %d · WIP %d · Done %d"
+msgstr "AI %d · 制作中 %d · 完成 %d"
+
+#: scripts/assets_screen.gd
+#, c-format
+msgid "%s (%d)"
+msgstr "%s（%d）"
+
+#: scripts/assets_screen.gd
+#: scripts/play_map.gd
+#: scripts/trip_screen.gd
+msgid "Night"
+msgstr "夜"
+
+#: scripts/assets_screen.gd
+#: scripts/play_map.gd
+#: scripts/trip_screen.gd
+msgid "Day"
+msgstr "昼"
+
+#: scripts/assets_screen.gd
+msgid "No art here yet"
+msgstr "まだアートがありません"
+
+#: scripts/assets_screen.gd
+#, c-format
+msgid "%d frame"
+msgid_plural "%d frames"
+msgstr[0] "%d フレーム"
+
+#: scripts/autoload/achievement_toasts.gd
+msgid "Achievement unlocked"
+msgstr "実績解除"
+
+#: scripts/autoload/save_manager.gd
+msgid "That file is too big to be a save."
+msgstr "ファイルが大きすぎます。セーブではありません。"
+
+#: scripts/autoload/save_manager.gd
+msgid "That file isn't valid save data (not JSON)."
+msgstr "有効なセーブデータではありません（JSON ではありません）。"
+
+#: scripts/autoload/save_manager.gd
+msgid "That JSON isn't a Sinoi the Fisherman save."
+msgstr "この JSON は Sinoi the Fisherman のセーブではありません。"
+
+#: scripts/autoload/save_manager.gd
+msgid "That save has no version number."
+msgstr "このセーブにはバージョン番号がありません。"
+
+#: scripts/autoload/save_manager.gd
+msgid "That save comes from a newer version of the game. Update the game first."
+msgstr "このセーブは新しいバージョンのものです。先にゲームを更新してください。"
+
+#: scripts/autoload/save_manager.gd
+msgid "Save loaded."
+msgstr "セーブを読み込みました。"
+
+#: scripts/autoload/save_manager.gd
+#, c-format
+msgid "Save downloaded as %s."
+msgstr "セーブを %s としてダウンロードしました。"
+
+#: scripts/autoload/save_manager.gd
+#: scripts/debug_menu.gd
+msgid "Export save"
+msgstr "セーブを書き出す"
+
+#: scripts/autoload/save_manager.gd
+msgid "JSON save"
+msgstr "JSON セーブ"
+
+#: scripts/autoload/save_manager.gd
+msgid "Export cancelled."
+msgstr "書き出しをキャンセルしました。"
+
+#: scripts/autoload/save_manager.gd
+msgid "Save exported."
+msgstr "セーブを書き出しました。"
+
+#: scripts/autoload/save_manager.gd
+msgid "Save copied to the clipboard. Paste it into a .json file to keep it."
+msgstr "セーブをクリップボードにコピーしました。.json ファイルに貼り付けて保存してください。"
+
+#: scripts/autoload/save_manager.gd
+#: scripts/debug_menu.gd
+msgid "Import save"
+msgstr "セーブを読み込む"
+
+#: scripts/autoload/save_manager.gd
+msgid "Import cancelled."
+msgstr "読み込みをキャンセルしました。"
+
+#: scripts/autoload/save_manager.gd
+msgid "Couldn't open that file. Try copying the save text and using Paste save."
+msgstr "そのファイルを開けませんでした。セーブのテキストをコピーして「セーブを貼り付け」を使ってください。"
+
+#: scripts/backpack/backpack_view.gd
+msgid "No room to turn it here"
+msgstr "ここでは回せない"
+
+#: scripts/backpack/backpack_view.gd
+msgid "It doesn't fit there"
+msgstr "そこには入らない"
+
+#: scripts/backpack/backpack_view.gd
+msgid "Nothing in hand"
+msgstr "手に何もない"
+
+#: scripts/backpack/backpack_view.gd
+#, c-format
+msgid "+%d more"
+msgstr "あと %d"
+
+#: scripts/backpack/pack_overlay.gd
+#: scripts/backpack_test.gd
+msgid "Turn"
+msgstr "回す"
+
+#: scripts/backpack/pack_overlay.gd
+#: scripts/backpack_test.gd
+#: scripts/trip_screen.gd
+msgid "Throw back"
+msgstr "逃がす"
+
+#: scripts/backpack/pack_overlay.gd
+#: scripts/barter_screen.gd
+#: scripts/ui/settings_panel.gd
+msgid "Done"
+msgstr "完了"
+
+#: scripts/backpack/pack_overlay.gd
+#, c-format
+msgid "Backpack %d/%d cells"
+msgstr "バックパック %d/%d マス"
+
+#: scripts/backpack/pack_overlay.gd
+msgid "Drag the fish into the backpack, or throw it back."
+msgstr "魚をバックパックに入れるか、逃がしてください。"
+
+#: scripts/backpack_test.gd
+#, c-format
+msgid "Backpack %d x %d"
+msgstr "バックパック %d × %d"
+
+#: scripts/backpack_test.gd
+#, c-format
+msgid "Add %s"
+msgstr "%sを追加"
+
+#: scripts/backpack_test.gd
+msgid "Empty"
+msgstr "空にする"
+
+#: scripts/backpack_test.gd
+msgid "Drag it into the backpack"
+msgstr "バックパックにドラッグ"
+
+#: scripts/backpack_test.gd
+#, c-format
+msgid "%d/%d cells, about"
+msgstr "%d/%d マス、約"
+
+#: scripts/backpack_test.gd
+#: scripts/fish_test.gd
+#: scripts/touch_test.gd
+msgid "Results copied"
+msgstr "結果をコピーしました"
+
+#: scripts/balls.gd
+#, c-format
+msgid "%.1f pearls"
+msgstr "%.1f パール"
+
+#: scripts/balls.gd
+#, c-format
+msgid "%d pearl"
+msgid_plural "%d pearls"
+msgstr[0] "%d パール"
+
+#: scripts/barter_screen.gd
+#: scripts/calendar_screen.gd
+#: scripts/embassy_screen.gd
+#: scripts/inn_screen.gd
+#: scripts/market_screen.gd
+#: scripts/roundie_screen.gd
+#: scripts/shark_screen.gd
+#: scripts/sinoi_screen.gd
+#: scripts/trip_screen.gd
+msgid "< Map"
+msgstr "< 地図"
+
+#: scripts/barter_screen.gd
+#: scripts/play_map.gd
+msgid "Barter with a Cruro"
+msgstr "クルロと物々交換"
+
+#: scripts/barter_screen.gd
+msgid "*grunt*"
+msgstr "*グルル*"
+
+#: scripts/barter_screen.gd
+msgid "Cruros can't talk, but this one writes. Today's trades, from his journal:"
+msgstr "クルロは話せないが、この一匹は字が書ける。今日の取引は彼の帳面から："
+
+#: scripts/barter_screen.gd
+msgid "A Hash fish counts as half: not every Cruro wants to eat one. Fish he gives go in your backpack."
+msgstr "ハッシュの魚は半分扱い：クルロがみんな食べたがるわけじゃない。もらった魚はバックパックに入る。"
+
+#: scripts/barter_screen.gd
+#, c-format
+msgid "%d %s for %s"
+msgstr "%d 匹の%s → %s"
+
+#: scripts/barter_screen.gd
+msgid "Trade"
+msgstr "交換"
+
+#: scripts/barter_screen.gd
+#, c-format
+msgid "Have %s/%d"
+msgstr "%s/%d 所持"
+
+#: scripts/barter_screen.gd
+#, c-format
+msgid "a %s %s"
+msgstr "%sの%s"
+
+#: scripts/barter_screen.gd
+#, c-format
+msgid "Traded. The %s is in your backpack's hand: pack it on the map."
+msgstr "交換成立。%s はバックパックの手元にある：地図で詰めよう。"
+
+#: scripts/barter_screen.gd
+#, c-format
+msgid "Traded for the %s. %s Any market buys it."
+msgstr "%s と交換した。%s どの市場でも買い取ってくれる。"
+
+#: scripts/bedtime.gd
+#, c-format
+msgid "Home in %s"
+msgstr "%s の自宅"
+
+#: scripts/bedtime.gd
+msgid "Under the stars"
+msgstr "星空の下"
+
+#: scripts/bedtime.gd
+msgid "*ptoo*"
+msgstr "*ペッ*"
+
+#: scripts/bedtime.gd
+#: scripts/intro.gd
+msgid "z"
+msgstr "z"
+
+#: scripts/bedtime.gd
+#: scripts/intro.gd
+msgid "Z"
+msgstr "Z"
+
+#: scripts/bedtime.gd
+msgid "Tap to wake up"
+msgstr "タップで起きる"
+
+#: scripts/calendar_screen.gd
+#: scripts/play_map.gd
+msgid "Calendar"
+msgstr "カレンダー"
+
+#: scripts/calendar_screen.gd
+msgid "Month before"
+msgstr "前の月"
+
+#: scripts/calendar_screen.gd
+msgid "Month after"
+msgstr "次の月"
+
+#: scripts/calendar_screen.gd
+#, c-format
+msgid "%s, %d %s"
+msgstr "%s、%d %s"
+
+#: scripts/calendar_screen.gd
+#, c-format
+msgid "%d fish on %d days this month"
+msgstr "今月は %d 匹、%d 日釣った"
+
+#: scripts/calendar_screen.gd
+msgid "No fish caught this month yet"
+msgstr "今月はまだ一匹も釣れていない"
+
+#: scripts/debug_menu.gd
+#: scripts/main.gd
+msgid "Debug"
+msgstr "デバッグ"
+
+#: scripts/debug_menu.gd
+msgid "Test screens"
+msgstr "テスト画面"
+
+#: scripts/debug_menu.gd
+msgid "Fish test"
+msgstr "魚テスト"
+
+#: scripts/debug_menu.gd
+msgid "Fight box: try the modes"
+msgstr "ファイトボックス：モードを試す"
+
+#: scripts/debug_menu.gd
+msgid "Backpack test"
+msgstr "バックパックテスト"
+
+#: scripts/debug_menu.gd
+msgid "World map"
+msgstr "世界地図"
+
+#: scripts/debug_menu.gd
+#: scripts/journal_screen.gd
+#: scripts/sinoi_screen.gd
+msgid "Journal"
+msgstr "日誌"
+
+#: scripts/debug_menu.gd
+msgid "Assets: all the art"
+msgstr "素材：すべてのアート"
+
+#: scripts/debug_menu.gd
+msgid "Intro (webcomic)"
+msgstr "イントロ（ウェブコミック）"
+
+#: scripts/debug_menu.gd
+msgid "Sounds: music and effects"
+msgstr "サウンド：音楽と効果音"
+
+#: scripts/debug_menu.gd
+msgid "Save"
+msgstr "セーブ"
+
+#: scripts/debug_menu.gd
+msgid "Reset save"
+msgstr "セーブをリセット"
+
+#: scripts/debug_menu.gd
+msgid "Paste save"
+msgstr "セーブを貼り付け"
+
+#: scripts/debug_menu.gd
+msgid "Save reset."
+msgstr "セーブをリセットしました。"
+
+#: scripts/embassy_screen.gd
+#: scripts/play_map.gd
+msgid "Forway embassy"
+msgstr "フォーウェイ大使館"
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "%s embassy. Forway lends, and pays bounties on Hash fish."
+msgstr "%s 大使館。フォーウェイはお金を貸し、ハッシュの魚に懸賞金を払う。"
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "Closed: it's Forrday, the rest day. The embassy opens again tomorrow: %s"
+msgstr "閉館：今日はフォーデイ、休みの日。大使館は明日また開く：%s"
+
+#: scripts/embassy_screen.gd
+msgid "Forway loan"
+msgstr "フォーウェイのローン"
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "You owe Forway %s"
+msgstr "フォーウェイへの借金 %s"
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "It grows %d%% a day. %d%% of everything you sell or hand in goes to Forway until it's paid."
+msgstr "毎日 %d%% 増える。返すまで、売ったり納めたりしたものの %d%% がフォーウェイに行く。"
+
+#: scripts/embassy_screen.gd
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Pay it all: %s"
+msgstr "全部返す：%s"
+
+#: scripts/embassy_screen.gd
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Pay what you have: %s"
+msgstr "あるだけ返す：%s"
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "One loan at a time, %d%% a day. Until it's paid, %d%% of everything you sell or hand in goes to Forway."
+msgstr "ローンは一度にひとつ、1日 %d%%。返すまで、売ったり納めたりしたものの %d%% がフォーウェイに行く。"
+
+#: scripts/embassy_screen.gd
+msgid "The guard has heard about Itanema. Forway can lend you what you're short of paying the loan sharks."
+msgstr "衛兵はイタネマのことを聞いている。高利貸しへの支払いに足りない分をフォーウェイが貸してくれる。"
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "Borrow the ransom: %s"
+msgstr "身代金を借りる：%s"
+
+#: scripts/embassy_screen.gd
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Borrow %s"
+msgstr "%s 借りる"
+
+#: scripts/embassy_screen.gd
+msgid "Today's Hash bounties"
+msgstr "今日のハッシュ懸賞"
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "Reward: %s"
+msgstr "報酬：%s"
+
+#: scripts/embassy_screen.gd
+msgid "Paid"
+msgstr "支払い済み"
+
+#: scripts/embassy_screen.gd
+msgid "Hand in"
+msgstr "納める"
+
+#: scripts/embassy_screen.gd
+msgid "Bring one"
+msgstr "一匹持ってくる"
+
+#: scripts/embassy_screen.gd
+msgid "New bounties every day, and every embassy posts its own."
+msgstr "懸賞は毎日新しくなり、大使館ごとに違う。"
+
+#: scripts/fight/fight_stage.gd
+msgid "Finger right on the box"
+msgstr "指をボックスの上に"
+
+#: scripts/fight/fight_stage.gd
+msgid "Finger under the box"
+msgstr "指をボックスの下に"
+
+#: scripts/fight/fight_stage.gd
+msgid "Touch under the box to start"
+msgstr "ボックスの下に触れて開始"
+
+#: scripts/fight/fight_stage.gd
+msgid "Touch the box to start"
+msgstr "ボックスに触れて開始"
+
+#: scripts/fight/fight_stage.gd
+#, c-format
+msgid "Starting in %d..."
+msgstr "%d 秒後に開始…"
+
+#: scripts/fight/modes/beat_notes.gd
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Miss"
+msgstr "ミス"
+
+#: scripts/fight/modes/beat_notes.gd
+msgid "Follow the ball"
+msgstr "ボールを追って"
+
+#: scripts/fight/modes/beat_notes.gd
+msgid "Break"
+msgstr "切れた"
+
+#: scripts/fight/modes/beat_notes.gd
+#: scripts/fish_test.gd
+#: scripts/touch_test.gd
+msgid "OK"
+msgstr "OK"
+
+#: scripts/fight/modes/beat_notes.gd
+msgid "Early"
+msgstr "早い"
+
+#: scripts/fight/modes/beat_notes.gd
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Perfect"
+msgstr "パーフェクト"
+
+#: scripts/fight/modes/beat_notes.gd
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Good"
+msgstr "グッド"
+
+#: scripts/fight/modes/cast_length.gd
+#: scripts/fight/modes/slingshot_cast.gd
+msgid "Perfect!"
+msgstr "パーフェクト！"
+
+#: scripts/fight/modes/cast_length.gd
+#: scripts/fight/modes/slingshot_cast.gd
+msgid "In!"
+msgstr "入った！"
+
+#: scripts/fight/modes/cast_length.gd
+msgid "Too short"
+msgstr "短すぎ"
+
+#: scripts/fight/modes/cast_length.gd
+msgid "Too long"
+msgstr "長すぎ"
+
+#: scripts/fight/modes/cast_length.gd
+#: scripts/fight/modes/slingshot_cast.gd
+msgid "It swam off"
+msgstr "泳いで行った"
+
+#: scripts/fight/modes/coral_spiral.gd
+msgid "Dive!"
+msgstr "潜れ！"
+
+#: scripts/fight/modes/coral_spiral.gd
+msgid "Ouch!"
+msgstr "痛っ！"
+
+#: scripts/fight/modes/coral_spiral.gd
+msgid "Turn the coral!"
+msgstr "サンゴを回せ！"
+
+#: scripts/fight/modes/crab_thieves.gd
+msgid "A bite out of your fish!"
+msgstr "魚をかじられた！"
+
+#: scripts/fight/modes/crab_thieves.gd
+msgid "Bonk!"
+msgstr "ゴツン！"
+
+#: scripts/fight/modes/current_crossing.gd
+msgid "Across!"
+msgstr "渡った！"
+
+#: scripts/fight/modes/current_crossing.gd
+#: scripts/fight/modes/deep_drop.gd
+msgid "Bump!"
+msgstr "ぶつかった！"
+
+#: scripts/fight/modes/current_crossing.gd
+msgid "The current pulls: keep going!"
+msgstr "流れに引かれる：進み続けろ！"
+
+#: scripts/fight/modes/deep_drop.gd
+#, c-format
+msgid "%d m"
+msgstr "%d m"
+
+#: scripts/fight/modes/depth_lane.gd
+msgid "Follow the lane"
+msgstr "レーンを追って"
+
+#: scripts/fight/modes/harpoon_swing.gd
+msgid "Bullseye!"
+msgstr "ど真ん中！"
+
+#: scripts/fight/modes/harpoon_swing.gd
+msgid "Hit!"
+msgstr "命中！"
+
+#: scripts/fight/modes/harpoon_swing.gd
+#: scripts/fight/modes/shadow_taps.gd
+#: scripts/fight/modes/slingshot_cast.gd
+msgid "Missed"
+msgstr "外れ"
+
+#: scripts/fight/modes/harpoon_swing.gd
+msgid "It dove!"
+msgstr "潜った！"
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Nothing's interested"
+msgstr "何も食いつかない"
+
+#: scripts/fight/modes/ice_jig.gd
+#: scripts/fight/modes/reef_slide.gd
+msgid "Hooked!"
+msgstr "かかった！"
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Snap!"
+msgstr "プツン！"
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Up through the ice!"
+msgstr "氷を抜けて上へ！"
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Spooked it"
+msgstr "驚かせた"
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Flick!"
+msgstr "はじけ！"
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Slow"
+msgstr "ゆっくり"
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Faster"
+msgstr "速く"
+
+#: scripts/fight/modes/knot_tying.gd
+msgid "A neat knot!"
+msgstr "きれいな結び目！"
+
+#: scripts/fight/modes/knot_tying.gd
+msgid "Too slow"
+msgstr "遅すぎ"
+
+#: scripts/fight/modes/knot_tying.gd
+msgid "Slipped"
+msgstr "滑った"
+
+#: scripts/fight/modes/knot_tying.gd
+msgid "Trace the knot"
+msgstr "結び目をなぞれ"
+
+#: scripts/fight/modes/leap_hold.gd
+msgid "Back into the wave!"
+msgstr "波に戻れ！"
+
+#: scripts/fight/modes/line_guard.gd
+#: scripts/fight/modes/river_run.gd
+msgid "Snag!"
+msgstr "引っかかった！"
+
+#: scripts/fight/modes/net_sweep.gd
+msgid "Ouch! Spiny!"
+msgstr "痛っ！トゲだ！"
+
+#: scripts/fight/modes/net_sweep.gd
+msgid "Combo!"
+msgstr "コンボ！"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "CRANK IT!"
+msgstr "巻け！"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "RUN!"
+msgstr "走れ！"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "SNAP!"
+msgstr "プツン！"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Cranking!"
+msgstr "巻いてる！"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Onto the disc!"
+msgstr "ディスクに乗れ！"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Faster!"
+msgstr "もっと速く！"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Ease off!"
+msgstr "ゆるめて！"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Let it run..."
+msgstr "走らせておけ…"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Reeling"
+msgstr "巻き取り中"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Spin clockwise"
+msgstr "時計回りに回せ"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Other way!"
+msgstr "逆だ！"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Too fast!"
+msgstr "速すぎ！"
+
+#: scripts/fight/modes/river_run.gd
+msgid "Nice!"
+msgstr "ナイス！"
+
+#: scripts/fight/modes/scale_colours.gd
+msgid "Wrong colour!"
+msgstr "色が違う！"
+
+#: scripts/fight/modes/scale_colours.gd
+msgid "Dropped!"
+msgstr "落とした！"
+
+#: scripts/fight/modes/shadow_taps.gd
+#: scripts/ui/festival_notice.gd
+msgid "Got it"
+msgstr "取った"
+
+#: scripts/fight/modes/shadow_taps.gd
+msgid "Just a ripple"
+msgstr "ただの波紋"
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Shake!"
+msgstr "振れ！"
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Rub back and forth!"
+msgstr "前後にこすれ！"
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Great shaking!"
+msgstr "いい振りだ！"
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Harder fills faster!"
+msgstr "強いほど早くたまる！"
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Harder!"
+msgstr "もっと強く！"
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Shake the phone"
+msgstr "スマホを振る"
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Rub back and forth"
+msgstr "前後にこする"
+
+#: scripts/fight/modes/slide_guide.gd
+msgid "Back on the ring!"
+msgstr "輪に戻れ！"
+
+#: scripts/fight/modes/spinning_snag.gd
+msgid "Clash!"
+msgstr "ぶつかった！"
+
+#: scripts/fight/modes/spinning_snag.gd
+msgid "Tied!"
+msgstr "結べた！"
+
+#: scripts/fight/modes/spinning_snag.gd
+msgid "It's loosening"
+msgstr "ゆるんできた"
+
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Half"
+msgstr "半分"
+
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Drumroll! Tap fast!"
+msgstr "ドラムロール！連打！"
+
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Centre and edge at once!"
+msgstr "中心と縁を同時に！"
+
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Wrong"
+msgstr "違う"
+
+#: scripts/fight/modes/tire_it_out.gd
+msgid "It ran for open water!"
+msgstr "広い水域へ逃げた！"
+
+#: scripts/fight/modes/tire_it_out.gd
+msgid "Turned back!"
+msgstr "引き返した！"
+
+#: scripts/fight/modes/tire_it_out.gd
+msgid "Too tired"
+msgstr "疲れすぎ"
+
+#: scripts/fight/modes/twin_drift.gd
+msgid "Both squares!"
+msgstr "両方のマス！"
+
+#: scripts/fight/modes/twin_drift.gd
+msgid "Index + middle finger"
+msgstr "人差し指 + 中指"
+
+#: scripts/fight/modes/twin_drift.gd
+msgid "Find the squares"
+msgstr "マスを見つけて"
+
+#: scripts/fight/modes/wake_trail.gd
+msgid "Follow the wake"
+msgstr "航跡を追え"
+
+#: scripts/fight/modes/wake_trail.gd
+msgid "Back in the wake!"
+msgstr "航跡に戻れ！"
+
+#: scripts/fight/modes/wake_trail.gd
+msgid "Wrong way!"
+msgstr "逆だ！"
+
+#: scripts/fight/modes/wake_trail.gd
+msgid "Keep up!"
+msgstr "ついて行け！"
+
+#: scripts/fight/modes/wave_ride.gd
+msgid "Smooth!"
+msgstr "なめらか！"
+
+#: scripts/fight/modes/wave_ride.gd
+msgid "Splash!"
+msgstr "バシャッ！"
+
+#: scripts/fight/modes/wave_ride.gd
+msgid "Too slow! Dive down the waves."
+msgstr "遅すぎ！波に沿って潜れ。"
+
+#: scripts/fight/modes/weed_cut.gd
+msgid "In the net!"
+msgstr "網に入った！"
+
+#: scripts/fight/modes/weed_cut.gd
+msgid "Missed the net"
+msgstr "網を外した"
+
+#: scripts/fight/modes/weed_cut.gd
+msgid "The weed dragged it off"
+msgstr "水草に持っていかれた"
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "%d section"
+msgid_plural "%d sections"
+msgstr[0] "%d 区間"
+
+#: scripts/fish_test.gd
+#: scripts/trip_screen.gd
+#, c-format
+msgid "Section %d/%d: %s"
+msgstr "区間 %d/%d：%s"
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "\nStrong finish! Head start +%d%%"
+msgstr "\n見事なフィニッシュ！先行 +%d%%"
+
+#: scripts/fish_test.gd
+#: scripts/trip_screen.gd
+#, c-format
+msgid "Caught %s!"
+msgstr "%s を釣った！"
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "+%s"
+msgstr "+%s"
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "Streak %d (best %d)"
+msgstr "連続 %d（最高 %d）"
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "\nStreak of %d lost"
+msgstr "\n%d 連続が途切れた"
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "%s got away%s"
+msgstr "%s に逃げられた%s"
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "Won %d Lost %d Streak %d Lv %.1f"
+msgstr "勝 %d 負 %d 連続 %d Lv %.1f"
+
+#: scripts/game_over.gd
+msgid "Game over"
+msgstr "ゲームオーバー"
+
+#: scripts/game_over.gd
+msgid "The days ran out. Sinoi couldn't pay the loan sharks, and he never saw Itanema again."
+msgstr "日が尽きた。シノイは高利貸しに払えず、二度とイタネマに会えなかった。"
+
+#: scripts/game_over.gd
+#, c-format
+msgid "He fished for %d day."
+msgid_plural "He fished for %d days."
+msgstr[0] "彼は %d 日釣りをした。"
+
+#: scripts/game_over.gd
+msgid "Start again from zero"
+msgstr "ゼロからやり直す"
+
+#: scripts/inn_screen.gd
+#: scripts/market_screen.gd
+#: scripts/play_map.gd
+#: scripts/trip_screen.gd
+msgid "Sleep"
+msgstr "寝る"
+
+#: scripts/inn_screen.gd
+#, c-format
+msgid "A bed for the night in %s. Energy now: %d of %d."
+msgstr "%s で一晩のベッド。今の体力：%d / %d。"
+
+#: scripts/inn_screen.gd
+#, c-format
+msgid "%s lasts until he sleeps again."
+msgstr "%s は次に寝るまで続く。"
+
+#: scripts/inn_screen.gd
+#: scripts/play_map.gd
+msgid "Sleep at home (free)"
+msgstr "家で寝る（無料）"
+
+#: scripts/inn_screen.gd
+#, c-format
+msgid "Back home in %s, Sinoi sleeps for free and wakes with full energy."
+msgstr "%s の家に帰って、シノイはただで眠り、体力満タンで目覚める。"
+
+#: scripts/inn_screen.gd
+#, c-format
+msgid "Wake with %d energy."
+msgstr "体力 %d で目覚める。"
+
+#: scripts/inn_screen.gd
+#, c-format
+msgid "Stay: %s"
+msgstr "泊まる：%s"
+
+#: scripts/inn_screen.gd
+msgid "Sleep outside"
+msgstr "外で寝る"
+
+#: scripts/inn_screen.gd
+#, c-format
+msgid "Free, cold and hungry. Wake with %d energy."
+msgstr "無料、寒くて腹ぺこ。体力 %d で目覚める。"
+
+#: scripts/intro.gd
+#: scripts/itanema.gd
+msgid "Skip"
+msgstr "スキップ"
+
+#: scripts/intro.gd
+msgid "*yawn*"
+msgstr "*あくび*"
+
+#: scripts/intro.gd
+msgid "*chew*"
+msgstr "*もぐもぐ*"
+
+#: scripts/intro.gd
+msgid "Time to fish."
+msgstr "釣りの時間だ。"
+
+#: scripts/itanema.gd
+msgid "Go on"
+msgstr "続ける"
+
+#: scripts/itanema.gd
+msgid "Sinoi. You were late, so we came by your house. Your girl is with us now."
+msgstr "シノイ。遅れたから、お前の家まで来てやった。お前の娘はもう俺たちのところだ。"
+
+#: scripts/itanema.gd
+msgid "The loan sharks have Itanema."
+msgstr "高利貸しがイタネマを連れ去った。"
+
+#: scripts/itanema.gd
+#, c-format
+msgid "Pay them everything you owe within %d day, by %s, or you'll never see her again."
+msgid_plural "Pay them everything you owe within %d days, by %s, or you'll never see her again."
+msgstr[0] "%d 日以内、%s までに借りた分を全部払え。さもないと二度と会えないぞ。"
+
+#: scripts/itanema.gd
+msgid "Short of pearls? A Forway embassy can lend you the rest."
+msgstr "パールが足りない？フォーウェイ大使館が残りを貸してくれる。"
+
+#: scripts/itanema.gd
+msgid "Winga mail for Sinoi"
+msgstr "シノイ宛てのウィンガ便"
+
+#: scripts/itanema.gd
+msgid "*crack*"
+msgstr "*パキッ*"
+
+#: scripts/itanema.gd
+msgid "Papa?"
+msgstr "パパ？"
+
+#: scripts/itanema.gd
+msgid "PAPA!"
+msgstr "パパ！"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "%d of %d fish found - %d caught in all"
+msgstr "%d / %d 種の魚を発見 - 合計 %d 匹"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Fish sense: %s"
+msgstr "魚の勘：%s"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Seen around %s. Not caught yet."
+msgstr "%s のあたりで目撃。まだ釣れていない。"
+
+#: scripts/journal_screen.gd
+msgid "Not caught yet."
+msgstr "まだ釣れていない。"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Caught: %d   Best: %s"
+msgstr "釣った数：%d   最高：%s"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Biggest: %.1f cm (%s)"
+msgstr "最大：%.1f cm（%s）"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Average payoff: %s"
+msgstr "平均の稼ぎ：%s"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "First caught: %s"
+msgstr "初めて釣った日：%s"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Region: %s"
+msgstr "地域：%s"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Read more on %s"
+msgstr "%s でもっと読む"
+
+#: scripts/main.gd
+msgid "A Husband Out of This World"
+msgstr "A Husband Out of This World"
+
+#: scripts/main.gd
+msgid "Sinoi the Fisherman"
+msgstr "Sinoi the Fisherman"
+
+#: scripts/main.gd
+#, c-format
+msgid "Pre-production build %s"
+msgstr "プリプロダクション版 %s"
+
+#: scripts/main.gd
+msgid "New version ready: tap to update"
+msgstr "新しいバージョンがあります：タップで更新"
+
+#: scripts/main.gd
+msgid "Play"
+msgstr "プレイ"
+
+#: scripts/main.gd
+#: scripts/support_screen.gd
+msgid "Support us"
+msgstr "応援する"
+
+#: scripts/main.gd
+msgid "Share"
+msgstr "シェア"
+
+#: scripts/main.gd
+msgid "GitHub"
+msgstr "GitHub"
+
+#: scripts/main.gd
+msgid "Website"
+msgstr "ウェブサイト"
+
+#: scripts/main.gd
+#, c-format
+msgid "%s   Catches: %d"
+msgstr "%s   釣果：%d"
+
+#: scripts/main.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "At %s"
+msgstr "現在地：%s"
+
+#: scripts/main.gd
+#, c-format
+msgid "Sinoi the Fisherman: %s"
+msgstr "Sinoi the Fisherman：%s"
+
+#: scripts/map/inn.gd
+#, c-format
+msgid "+%d XP a fish"
+msgstr "1匹ごとに +%d XP"
+
+#: scripts/map/inn.gd
+#, c-format
+msgid "+%d fish sense"
+msgstr "魚の勘 +%d"
+
+#: scripts/map/inn.gd
+#, c-format
+msgid "+%d%% market prices"
+msgstr "市場価格 +%d%%"
+
+#: scripts/map/seasons.gd
+#: scripts/map/weather.gd
+#, c-format
+msgid "More %s."
+msgstr "%s が増える。"
+
+#: scripts/map/seasons.gd
+#: scripts/map/weather.gd
+#, c-format
+msgid "Fewer %s."
+msgstr "%s が減る。"
+
+#: scripts/map/seasons.gd
+#: scripts/map/weather.gd
+#, c-format
+msgid "No %s."
+msgstr "%s はいない。"
+
+#: scripts/map/travel.gd
+msgid "Too cold for Sinoi. He'll never go there."
+msgstr "シノイには寒すぎる。彼は決してそこへ行かない。"
+
+#: scripts/map/travel.gd
+msgid "Too hot for Sinoi. He'll never go there."
+msgstr "シノイには暑すぎる。彼は決してそこへ行かない。"
+
+#: scripts/map/travel.gd
+msgid "Too dangerous for Sinoi. He'll never go there."
+msgstr "シノイには危なすぎる。彼は決してそこへ行かない。"
+
+#: scripts/map/travel.gd
+msgid "Shore"
+msgstr "岸"
+
+#. data/places.json: SweetLake.water
+#: scripts/map/travel.gd
+msgid "Lake"
+msgstr "湖"
+
+#: scripts/map/travel.gd
+msgid "River"
+msgstr "川"
+
+#: scripts/map/travel.gd
+msgid "Ocean"
+msgstr "海"
+
+#: scripts/map/vraki_date.gd
+#, c-format
+msgid "%dth"
+msgstr "%d日"
+
+#: scripts/map/vraki_date.gd
+#, c-format
+msgid "%dst"
+msgstr "%d日"
+
+#: scripts/map/vraki_date.gd
+#, c-format
+msgid "%dnd"
+msgstr "%d日"
+
+#: scripts/map/vraki_date.gd
+#, c-format
+msgid "%drd"
+msgstr "%d日"
+
+#: scripts/map/vraki_date.gd
+#, c-format
+msgid "%s %s, %d %s"
+msgstr "%s %s、%d %s"
+
+#: scripts/map/weather.gd
+msgid "Harder fights."
+msgstr "戦いが難しくなる。"
+
+#: scripts/map/weather.gd
+msgid "Easier fights."
+msgstr "戦いがやさしくなる。"
+
+#: scripts/map/weather.gd
+msgid "Hash fish"
+msgstr "ハッシュの魚"
+
+#: scripts/map/weather.gd
+msgid "Fish bite as usual."
+msgstr "魚はいつも通りかかる。"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "%s market"
+msgstr "%s の市場"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "%s. Prices change every day, and every market pays its own. Tap a fish to keep it."
+msgstr "%s。値段は毎日変わり、市場ごとに違う。魚をタップすると手元に残せる。"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sell: %s"
+msgstr "売る：%s"
+
+#: scripts/market_screen.gd
+msgid "trophy"
+msgstr "トロフィー"
+
+#: scripts/market_screen.gd
+msgid "not wanted"
+msgstr "いらない"
+
+#: scripts/market_screen.gd
+msgid "Nothing to sell: the backpack is empty."
+msgstr "売るものがない：バックパックは空っぽ。"
+
+#: scripts/market_screen.gd
+#: scripts/sinoi_screen.gd
+msgid "Trinkets"
+msgstr "小物"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sell 1 %s (%d left): %s"
+msgstr "%s を1つ売る（残り %d）：%s"
+
+#: scripts/market_screen.gd
+msgid "Backpacks"
+msgstr "バックパック"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Yours: %s, %d x %d. %s"
+msgstr "今のもの：%s、%d × %d。%s"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "%s, %d x %d. %s"
+msgstr "%s、%d × %d。%s"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Buy: %s"
+msgstr "買う：%s"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sinoi now carries the %s."
+msgstr "シノイは今 %s を背負っている。"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sold for %s."
+msgstr "%s で売れた。"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sell %d fish: %s"
+msgid_plural "Sell %d fish: %s"
+msgstr[0] "魚 %d 匹を売る：%s"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sold for %s; Forway took %s."
+msgstr "%s で売れた。フォーウェイが %s 取った。"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Level %d: a skill point to spend"
+msgstr "レベル %d：使えるスキルポイントがある"
+
+#: scripts/play_map.gd
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "Level %d"
+msgstr "レベル %d"
+
+#: scripts/play_map.gd
+msgid "Today's weather here"
+msgstr "ここの今日の天気"
+
+#: scripts/play_map.gd
+msgid "Close"
+msgstr "閉じる"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%s today. %s"
+msgstr "今日は%s。%s"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%s: %s"
+msgstr "%s：%s"
+
+#: scripts/play_map.gd
+msgid "Sensed ahead:"
+msgstr "先の予感："
+
+#: scripts/play_map.gd
+msgid "Its market buys Hash fish, and pays extra."
+msgstr "ここの市場はハッシュの魚を買い取り、上乗せしてくれる。"
+
+#: scripts/play_map.gd
+msgid "The White Roundie festival is on!"
+msgstr "ホワイトラウンディー祭りが始まった！"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "The White Roundie festival starts in %d day."
+msgid_plural "The White Roundie festival starts in %d days."
+msgstr[0] "ホワイトラウンディー祭りまであと %d 日。"
+
+#: scripts/play_map.gd
+msgid "A White Roundie is on the shore!"
+msgstr "岸にホワイトラウンディーがいる！"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%s: %s, until he sleeps again."
+msgstr "%s：%s、次に寝るまで。"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%s, until he sleeps again."
+msgstr "%s、次に寝るまで。"
+
+#: scripts/play_map.gd
+msgid "Nothing to fish here yet."
+msgstr "ここではまだ釣れるものがない。"
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "Water: %s"
+msgstr "水場：%s"
+
+#: scripts/play_map.gd
+msgid "Go fishing nearby"
+msgstr "近くで釣りをする"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Go fishing: %s"
+msgstr "釣りに行く：%s"
+
+#: scripts/play_map.gd
+msgid "Fish sense:"
+msgstr "魚の勘："
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Owe Forway %s"
+msgstr "フォーウェイへの借金 %s"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Owe this region's shark %s"
+msgstr "この地域の高利貸しへの借金 %s"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Due in %d day."
+msgid_plural "Due in %d days."
+msgstr[0] "期限まであと %d 日。"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%d day late."
+msgid_plural "%d days late."
+msgstr[0] "%d 日の遅れ。"
+
+#: scripts/play_map.gd
+msgid "Market"
+msgstr "市場"
+
+#: scripts/play_map.gd
+msgid "Market: buys Hash fish, and pays extra"
+msgstr "市場：ハッシュの魚を買い取り、上乗せしてくれる"
+
+#: scripts/play_map.gd
+msgid "Inn"
+msgstr "宿屋"
+
+#: scripts/play_map.gd
+msgid "Forway embassy: closed on Forrday"
+msgstr "フォーウェイ大使館：フォーデイは休館"
+
+#: scripts/play_map.gd
+#: scripts/shark_screen.gd
+msgid "Loan shark"
+msgstr "高利貸し"
+
+#: scripts/play_map.gd
+msgid "No way there from here."
+msgstr "ここからは行けない。"
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "%d circle"
+msgid_plural "%d circles"
+msgstr[0] "%d マス"
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "Fishing: %s"
+msgstr "釣り：%s"
+
+#: scripts/play_map.gd
+msgid "Nothing to fish there yet."
+msgstr "そこではまだ釣れるものがない。"
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "Travel: %s"
+msgstr "旅に出る：%s"
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "Need %s (you have %s)"
+msgstr "%s 必要（所持 %s）"
+
+#: scripts/play_map.gd
+msgid "Sinoi is out of energy. Sleep first."
+msgstr "シノイは体力切れ。先に寝よう。"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "A trip costs %s; you have %s."
+msgstr "釣りの旅は %s かかる。所持金は %s。"
+
+#: scripts/play_map.gd
+msgid "Short on pearls? The Forway embassy lends."
+msgstr "パールが足りない？フォーウェイ大使館が貸してくれる。"
+
+#: scripts/play_map.gd
+#: scripts/sinoi_screen.gd
+msgid "Energy"
+msgstr "体力"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Backpack: %d fish"
+msgid_plural "Backpack: %d fish"
+msgstr[0] "バックパック：魚 %d 匹"
+
+#: scripts/roundie_screen.gd
+msgid "White Roundie"
+msgstr "ホワイトラウンディー"
+
+#: scripts/roundie_screen.gd
+msgid "Rub its belly"
+msgstr "おなかをなでる"
+
+#: scripts/roundie_screen.gd
+msgid "Rrrrmmmm..."
+msgstr "ンルルルル…"
+
+#: scripts/roundie_screen.gd
+msgid "The shore is empty. White Roundies come up from Whiteland in winter."
+msgstr "岸には誰もいない。ホワイトラウンディーは冬にホワイトランドからやって来る。"
+
+#: scripts/roundie_screen.gd
+msgid "A White Roundie hauled itself onto the shore, all the way from Whiteland. It can't speak Vraki, but it eyes your backpack and points its snout at the sea."
+msgstr "ホワイトラウンディーがはるばるホワイトランドから岸に上がってきた。ヴラキ語は話せないが、バックパックを見つめ、鼻先を海に向ける。"
+
+#: scripts/roundie_screen.gd
+msgid "It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."
+msgstr "おなかいっぱいだ。ひっくり返っておなかをなでてほしがっている。明日また食べるかもしれない。"
+
+#: scripts/roundie_screen.gd
+#, c-format
+msgid "It will eat %d more fish today. The better the fish, the likelier it pays you back."
+msgid_plural "It will eat %d more fish today. The better the fish, the likelier it pays you back."
+msgstr[0] "今日はあと %d 匹食べる。いい魚ほど、お返しをくれやすい。"
+
+#: scripts/roundie_screen.gd
+#, c-format
+msgid "Give: %s"
+msgstr "あげる：%s"
+
+#: scripts/roundie_screen.gd
+msgid "Your backpack is empty. Go fishing and come back with something for it."
+msgstr "バックパックが空っぽ。釣りに行って、何か持って帰ろう。"
+
+#: scripts/roundie_screen.gd
+msgid "Tap it to rub its belly."
+msgstr "タップしておなかをなでる。"
+
+#: scripts/roundie_screen.gd
+#, c-format
+msgid "It gulps the fish down, then nudges something across the sand to you: %s!"
+msgstr "魚をごくりと飲み込み、砂の上で何かを押してよこした：%s！"
+
+#: scripts/roundie_screen.gd
+msgid "It gulps the fish down and rumbles happily."
+msgstr "魚をごくりと飲み込み、うれしそうに喉を鳴らす。"
+
+#: scripts/shark_screen.gd
+msgid "Paid in full. \"A pleasure doing business.\" By nightfall Itanema is home, safe."
+msgstr "完済。「いい取引だった。」日が暮れる前に、イタネマは無事に家へ帰った。"
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "\"Your girl's fine. For now. Pay us everything by %s, or you won't see her again.\""
+msgstr "「娘は無事だ。今のところはな。%s までに全部払え。さもなきゃ二度と会えないぞ。」"
+
+#: scripts/shark_screen.gd
+#: scripts/ui/danger_bar.gd
+msgid "Today is the last day."
+msgstr "今日が最後の日。"
+
+#: scripts/shark_screen.gd
+#: scripts/ui/danger_bar.gd
+#, c-format
+msgid "%d day left."
+msgid_plural "%d days left."
+msgstr[0] "残り %d 日。"
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "You owe him %s"
+msgstr "彼への借金 %s"
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Grows %d%% a day. All of it is due in %d day."
+msgid_plural "Grows %d%% a day. All of it is due in %d days."
+msgstr[0] "1日 %d%% 増える。全額の期限まであと %d 日。"
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Grows %d%% a day. It's %d day late."
+msgid_plural "Grows %d%% a day. It's %d days late."
+msgstr[0] "1日 %d%% 増える。%d 日遅れている。"
+
+#: scripts/shark_screen.gd
+msgid "\"Need pearls? No questions, no shares. Just one signature, in blood.\""
+msgstr "「パールが要るのか？詮索なし、取り分なし。署名ひとつでいい、血でな。」"
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "One loan in this region, %d%% a day, signed in blood. Nothing is taken from your sales: pay it all back here within %d days."
+msgstr "この地域で借りられるのは1件だけ、1日 %d%%、血で署名。売り上げからは取らない：%d 日以内にここで全額返すこと。"
+
+#: scripts/shark_screen.gd
+msgid "Nari Gel"
+msgstr "ナリジェル"
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Fakes Sinoi's looks for %d night: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
+msgid_plural "Fakes Sinoi's looks for %d nights: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
+msgstr[0] "%d 晩、シノイの見た目を偽る：遅れた日数が数えられなくなる。ジェルを使うたびに高利貸しは怒り、危険が高まれば結局見つかる。"
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Buy Nari Gel: %s"
+msgstr "ナリジェルを買う：%s"
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Other regions' sharks are owed %s."
+msgstr "他の地域の高利貸しへの借金は %s。"
+
+#: scripts/sinoi_screen.gd
+msgid "Sinoi"
+msgstr "シノイ"
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "%d / %d XP to level %d. A fish is %d XP, a Hash fish %d."
+msgstr "%d / %d XP でレベル %d。魚1匹 %d XP、ハッシュの魚 %d。"
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "%d skill point to spend"
+msgid_plural "%d skill points to spend"
+msgstr[0] "使えるスキルポイント %d"
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "%d energy bars after a night's sleep (+%d a point)."
+msgstr "一晩寝ると体力 %d 本（1ポイントで +%d）。"
+
+#: scripts/sinoi_screen.gd
+msgid "Bartering"
+msgstr "値切り"
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "Markets pay %d%% more; loan rates %d%% lower (a point: +%d%%, -%d%%)."
+msgstr "市場が %d%% 多く払い、ローン金利が %d%% 下がる（1ポイント：+%d%%、-%d%%）。"
+
+#: scripts/sinoi_screen.gd
+msgid "A sense for where and when one more fish bites, and the weather one more day ahead, a point."
+msgstr "1ポイントごとに、もう1種の魚がどこでいつかかるかの勘と、1日先の天気がわかる。"
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "Known: %s."
+msgstr "わかっている：%s。"
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "Weather: %d day ahead."
+msgid_plural "Weather: %d days ahead."
+msgstr[0] "天気：%d 日先まで。"
+
+#: scripts/sinoi_screen.gd
+msgid "Fish sense"
+msgstr "魚の勘"
+
+#: scripts/sinoi_screen.gd
+msgid "Gifts from the White Roundies and trades with the Cruros. Any market buys them."
+msgstr "ホワイトラウンディーからの贈り物と、クルロとの交換品。どの市場でも買い取る。"
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "%s ×%d: %s"
+msgstr "%s ×%d：%s"
+
+#: scripts/skills.gd
+msgid "day and night"
+msgstr "昼も夜も"
+
+#: scripts/skills.gd
+msgid "by day"
+msgstr "昼"
+
+#: scripts/skills.gd
+msgid "at night"
+msgstr "夜"
+
+#: scripts/skills.gd
+#, c-format
+msgid "only at %s"
+msgstr "%s だけ"
+
+#: scripts/sounds_screen.gd
+msgid "Sounds"
+msgstr "サウンド"
+
+#: scripts/sounds_screen.gd
+msgid "Music (loops)"
+msgstr "音楽（ループ）"
+
+#: scripts/sounds_screen.gd
+#: scripts/ui/settings_panel.gd
+msgid "Sound effects"
+msgstr "効果音"
+
+#: scripts/sounds_screen.gd
+msgid "Fight box (made in code)"
+msgstr "ファイトボックス（コードで生成）"
+
+#: scripts/sounds_screen.gd
+#, c-format
+msgid "Tap to listen. AI %d · WIP %d · Done %d"
+msgstr "タップで再生。AI %d · 制作中 %d · 完成 %d"
+
+#: scripts/sounds_screen.gd
+msgid "Stopped."
+msgstr "停止しました。"
+
+#: scripts/sounds_screen.gd
+#, c-format
+msgid "Playing %s (loops)"
+msgstr "%s を再生中（ループ）"
+
+#: scripts/sounds_screen.gd
+#, c-format
+msgid "Played %s"
+msgstr "%s を再生しました"
+
+#: scripts/support_screen.gd
+msgid "The cast of A Husband Out of This World, bowing under the title"
+msgstr "タイトルの下でお辞儀する A Husband Out of This World の登場人物たち"
+
+#: scripts/support_screen.gd
+msgid "Read it free"
+msgstr "無料で読む"
+
+#: scripts/support_screen.gd
+msgid "eBooks on Amazon"
+msgstr "Amazon の電子書籍"
+
+#: scripts/support_screen.gd
+msgid "Deovandski on a throne, in a yellow dragon robe, between two attendants in blue"
+msgstr "王座に座る Deovandski。黄色い龍の衣をまとい、青い服の従者2人に挟まれている"
+
+#: scripts/support_screen.gd
+msgid "deovandski.com"
+msgstr "deovandski.com"
+
+#: scripts/support_screen.gd
+msgid "Wizard Deo Solutions"
+msgstr "Wizard Deo Solutions"
+
+#: scripts/touch_test.gd
+msgid "Demo"
+msgstr "デモ"
+
+#: scripts/touch_test.gd
+#, c-format
+msgid "%d finger"
+msgid_plural "%d fingers"
+msgstr[0] "指 %d 本"
+
+#: scripts/touch_test.gd
+#, c-format
+msgid "Difficulty %d/10 - %s"
+msgstr "難易度 %d/10 - %s"
+
+#: scripts/touch_test.gd
+msgid "No demo for this mode yet"
+msgstr "このモードのデモはまだない"
+
+#: scripts/touch_test.gd
+#, c-format
+msgid "Caught in %.1f s"
+msgstr "%.1f 秒で釣った"
+
+#: scripts/touch_test.gd
+#, c-format
+msgid "Accuracy %d%%"
+msgstr "正確さ %d%%"
+
+#: scripts/touch_test.gd
+msgid "Caught!"
+msgstr "釣れた！"
+
+#: scripts/touch_test.gd
+#: scripts/trip_screen.gd
+msgid "It got away"
+msgstr "逃げられた"
+
+#: scripts/touch_test.gd
+#, c-format
+msgid "Caught %d  Lost %d"
+msgstr "釣った %d  逃げた %d"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "Bag %d/%d"
+msgstr "バッグ %d/%d"
+
+#: scripts/trip_screen.gd
+msgid "Something's biting!"
+msgstr "何かかかった！"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "%d energy bar left"
+msgid_plural "%d energy bars left"
+msgstr[0] "残り体力 %d 本"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "+%d XP. Level up! Level %d"
+msgstr "+%d XP。レベルアップ！レベル %d"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "+%d XP"
+msgstr "+%d XP"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "Worth about %s"
+msgstr "だいたい %s の価値"
+
+#: scripts/trip_screen.gd
+msgid "Keep"
+msgstr "残す"
+
+#: scripts/trip_screen.gd
+msgid "Out of energy"
+msgstr "体力切れ"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "%d fish caught this trip"
+msgid_plural "%d fish caught this trip"
+msgstr[0] "今回の釣りで %d 匹"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "Backpack: %d/%d cells"
+msgstr "バックパック：%d/%d マス"
+
+#: scripts/trip_screen.gd
+msgid "To the market"
+msgstr "市場へ"
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "%s, the rest day"
+msgstr "%s、休みの日"
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "Today. %s"
+msgstr "今日。%s"
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "The White Roundie festival in %s."
+msgstr "ホワイトラウンディー祭りは %s で。"
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "%s at %s"
+msgstr "%s、%s にて"
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "Fish sense: %s at %s. %s"
+msgstr "魚の勘：%s、%s にて。%s"
+
+#: scripts/ui/calendar_day_panel.gd
+msgid "Still ahead. More Fish sense lets Sinoi feel the weather further ahead."
+msgstr "まだ先のこと。魚の勘が強いほど、シノイはもっと先の天気を感じ取れる。"
+
+#: scripts/ui/calendar_day_panel.gd
+msgid "No fish caught."
+msgstr "魚は釣れなかった。"
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "%d fish caught:"
+msgid_plural "%d fish caught:"
+msgstr[0] "釣った魚 %d 匹："
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "%s, %s, %.1f cm"
+msgstr "%s、%s、%.1f cm"
+
+#: scripts/ui/calendar_day_panel.gd
+msgid "(night)"
+msgstr "（夜）"
+
+#: scripts/ui/danger_bar.gd
+msgid "The loan sharks hold Itanema."
+msgstr "高利貸しがイタネマを捕まえている。"
+
+#: scripts/ui/danger_bar.gd
+#, c-format
+msgid "Pay them everything you owe by %s, or you'll never see her again."
+msgstr "%s までに借りた分を全部払え。さもないと二度と会えない。"
+
+#: scripts/ui/danger_bar.gd
+#, c-format
+msgid "Loan sharks: danger %s."
+msgstr "高利貸し：危険度 %s。"
+
+#: scripts/ui/danger_bar.gd
+#, c-format
+msgid "Nothing yet: the first loan is due in %d day."
+msgid_plural "Nothing yet: the first loan is due in %d days."
+msgstr[0] "まだ大丈夫：最初の返済期限まであと %d 日。"
+
+#: scripts/ui/danger_bar.gd
+#, c-format
+msgid "Tonight's chance they go for Itanema: %d%%."
+msgstr "今夜、奴らがイタネマを狙う確率：%d%%。"
+
+#: scripts/ui/danger_bar.gd
+#, c-format
+msgid "Nari Gel hides him %d more night."
+msgid_plural "Nari Gel hides him %d more nights."
+msgstr[0] "ナリジェルがあと %d 晩、彼を隠す。"
+
+#: scripts/ui/danger_bar.gd
+msgid "low"
+msgstr "低"
+
+#: scripts/ui/danger_bar.gd
+msgid "medium"
+msgstr "中"
+
+#: scripts/ui/danger_bar.gd
+msgid "high"
+msgstr "高"
+
+#: scripts/ui/danger_bar.gd
+msgid "none yet"
+msgstr "まだない"
+
+#: scripts/ui/difficulty_slider.gd
+msgid "Easy"
+msgstr "やさしい"
+
+#: scripts/ui/difficulty_slider.gd
+msgid "Hard"
+msgstr "むずかしい"
+
+#: scripts/ui/festival_notice.gd
+#, c-format
+msgid "Word from %s"
+msgstr "%s からの知らせ"
+
+#: scripts/ui/festival_notice.gd
+#, c-format
+msgid "The White Roundies are coming up from Whiteland, and %s holds a festival for their arrival."
+msgstr "ホワイトラウンディーがホワイトランドからやって来る。%s では彼らの到来を祝う祭りが開かれる。"
+
+#: scripts/ui/festival_notice.gd
+#, c-format
+msgid "From %s, for %d days."
+msgstr "%s から %d 日間。"
+
+#: scripts/ui/festival_notice.gd
+#, c-format
+msgid "%d day to go."
+msgid_plural "%d days to go."
+msgstr[0] "あと %d 日。"
+
+#: scripts/ui/festival_notice.gd
+msgid "During the festival a White Roundie is always on the shore there, eats more fish, and pays you back more often."
+msgstr "祭りの間、そこの岸にはいつもホワイトラウンディーがいて、魚をたくさん食べ、お返しもよくくれる。"
+
+#: scripts/ui/money.gd
+msgid "Pearl"
+msgstr "パール"
+
+#: scripts/ui/money.gd
+msgid "Amethyst"
+msgstr "アメジスト"
+
+#: scripts/ui/money.gd
+msgid "Aquamarine"
+msgstr "アクアマリン"
+
+#: scripts/ui/money.gd
+msgid "Sapphire"
+msgstr "サファイア"
+
+#: scripts/ui/money_info.gd
+#, c-format
+msgid "%d pearl in all"
+msgid_plural "%d pearls in all"
+msgstr[0] "合計 %d パール"
+
+#: scripts/ui/money_info.gd
+msgid "Exchange rates"
+msgstr "為替レート"
+
+#: scripts/ui/money_info.gd
+msgid "Tap to close"
+msgstr "タップで閉じる"
+
+#: scripts/ui/settings_gear.gd
+#: scripts/ui/settings_panel.gd
+msgid "Settings"
+msgstr "設定"
+
+#: scripts/ui/settings_panel.gd
+msgid "Music"
+msgstr "音楽"
+
+#: scripts/ui/settings_panel.gd
+msgid "Language"
+msgstr "言語"
+
+#: scripts/ui/settings_panel.gd
+msgid "Device language"
+msgstr "端末の言語"
+
+#: scripts/ui/settings_panel.gd
+msgid "Off"
+msgstr "オフ"
+
+#: scripts/ui/share_link.gd
+msgid "Link copied. Paste it in a message or a post."
+msgstr "リンクをコピーした。メッセージや投稿に貼り付けてね。"
+
+#: scripts/ui/status_lights.gd
+msgid "Illustrator WIP"
+msgstr "イラストレーター制作中"
+
+#: scripts/ui/status_lights.gd
+msgid "Done!"
+msgstr "完成！"
+
+#: scripts/ui/status_lights.gd
+msgid "AI"
+msgstr "AI"
+
+#: scripts/ui/ui_parts.gd
+msgid "Copy"
+msgstr "コピー"
+
+#: scripts/world_map.gd
+#, c-format
+msgid "+%s (test)"
+msgstr "+%s（テスト）"
+
+#: scripts/world_map.gd
+msgid "Tap a place to see the way there."
+msgstr "場所をタップすると、行き方が見られる。"
+
+#: scripts/world_map.gd
+msgid "You are here"
+msgstr "現在地"
+
+#: scripts/world_map.gd
+msgid "Can't go there"
+msgstr "行けない"
+
+#: scripts/world_map.gd
+msgid "No road or sea lane leads there."
+msgstr "道も航路もない。"
+
+#: scripts/world_map.gd
+msgid "No fishing spot here yet"
+msgstr "ここにはまだ釣り場がない"
+
+#. data/fish.json: karkoi.name
+msgid "Karkoi"
+msgstr "カルコイ"
+
+#. data/fish.json: karkoi.region
+#. data/fish.json: hash_karkoi.region
+#. data/places.json: Deltacross.name
+#. data/spots.json: deltacross.name
+msgid "Deltacross"
+msgstr "デルタクロス"
+
+#. data/fish.json: karkoi.description
+msgid "A lazy pond fish. It drifts about and gives up quickly."
+msgstr "のんびりした池の魚。ふらふら漂って、すぐあきらめる。"
+
+#. data/fish.json: karkoi.lore
+msgid "Thick around the Deltacross ferry, where a crossing costs 2 pearls and drinks float by in cocona shells."
+msgstr "デルタクロスの渡し場あたりにたくさんいる。渡しは 2 パールで、ココナの殻に入った飲み物が流れていく。"
+
+#. data/fish.json: bagnazu.name
+msgid "Bagnazu"
+msgstr "バグナズ"
+
+#. data/fish.json: bagnazu.region
+#. data/fish.json: hash_bagnazu.region
+msgid "Sanbi swamps"
+msgstr "サンビの沼"
+
+#. data/fish.json: bagnazu.description
+msgid "A heavy bottom-feeder. Reel it up, then keep up as it wanders."
+msgstr "重たい底魚。巻き上げたら、うろつく動きについていけ。"
+
+#. data/fish.json: bagnazu.lore
+msgid "Lurks in Sanbi's swamps, where Cruros harvest the very pearls in your pocket. Mind the Crocus."
+msgstr "サンビの沼に潜む。そこではクルロが、君のポケットのパールそのものを採っている。クロッカスに気をつけて。"
+
+#. data/fish.json: magatum.name
+msgid "Magatum"
+msgstr "マガトゥム"
+
+#. data/fish.json: magatum.region
+#. data/fish.json: hash_magatum.region
+msgid "Fostwater"
+msgstr "フォストウォーター"
+
+#. data/fish.json: magatum.description
+msgid "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Follow its wake, survive its runs, then match its tail beat."
+msgstr "速くて強いが、ばてる：どの区間も真ん中が山場。航跡を追い、突進を耐え、尾の拍子に合わせろ。"
+
+#. data/fish.json: magatum.lore
+msgid "Runs where Fostwater's harbor glows, right where salt water meets fresh."
+msgstr "フォストウォーターの港が光るあたり、ちょうど海水と淡水が混じるところを泳ぐ。"
+
+#. data/fish.json: sanbi.name
+#. data/places.json: Sanbi.name
+msgid "Sanbi"
+msgstr "サンビ"
+
+#. data/fish.json: sanbi.region
+#. data/fish.json: hash_sanbi.region
+msgid "Sanbi Dockyard"
+msgstr "サンビ造船所"
+
+#. data/fish.json: sanbi.description
+msgid "Placeholder fight for the canon fish. Chase its wake, keep its beat, catch your breath shaking it loose, then hold it with two fingers."
+msgstr "正典の魚の仮の戦い。航跡を追い、拍子を合わせ、振りほどく間に息を整え、指2本で押さえろ。"
+
+#. data/fish.json: sanbi.lore
+msgid "It takes a strong fisher to land two a day, unless you're from the one family the True Sanbi King blessed. Ask the docks about their daily prayer dance."
+msgstr "1日に2匹揚げるには強い釣り人でなければ無理だ。トゥルー・サンビ・キングに祝福されたあの一族の出でもない限り。港で毎日の祈りの踊りのことを聞いてみるといい。"
+
+#. data/fish.json: fihi.name
+msgid "Fihi"
+msgstr "フィヒ"
+
+#. data/fish.json: fihi.region
+#. data/fish.json: hash_fihi.region
+#. data/places.json: Flatland.water
+#. data/spots.json: flatland_lake.name
+msgid "Lukewarm Lake"
+msgstr "ルークウォーム湖"
+
+#. data/fish.json: fihi.description
+msgid "A platypus-eel that stores elemental energy and lets it out in shocks. Follow its wake, ride out the shocks, then reel it in before it bites back."
+msgstr "元素のエネルギーをため、電撃で放つカモノハシウナギ。航跡を追い、電撃を耐え、噛み返される前に巻き上げろ。"
+
+#. data/fish.json: fihi.lore
+msgid "The big ones in Lukewarm Lake learned to eat people. Freeish grills the small ones in Rakuja sauce."
+msgstr "ルークウォーム湖の大物は人を食うことを覚えた。フリーイッシュでは小さいのをラクジャソースで焼く。"
+
+#. data/fish.json: hash_karkoi.name
+msgid "Hash Karkoi"
+msgstr "ハッシュ・カルコイ"
+
+#. data/fish.json: hash_karkoi.description
+msgid "A pond fish gone wrong. It still drifts, but it bites back now."
+msgstr "おかしくなった池の魚。今も漂うが、もう噛み返してくる。"
+
+#. data/fish.json: hash_karkoi.lore
+msgid "Lived too long in the Hifuna's poison: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof."
+msgstr "ヒフナの毒の中で長く生きすぎた：大きく、いびつで、凶暴。誰も食べない。懸賞の掲示板は証拠に金を払う。"
+
+#. data/fish.json: hash_bagnazu.name
+msgid "Hash Bagnazu"
+msgstr "ハッシュ・バグナズ"
+
+#. data/fish.json: hash_bagnazu.description
+msgid "A swamp catfish twice its size. Reel it up, keep up as it wanders, then chase it down."
+msgstr "倍の大きさの沼のナマズ。巻き上げ、うろつく動きについていき、追い詰めろ。"
+
+#. data/fish.json: hash_bagnazu.lore
+msgid "Its meat smells rotten and metallic. Bring a piece back and the bounty board pays anyway."
+msgstr "その肉は腐った金属のようなにおいがする。ひと切れ持ち帰れば、それでも懸賞は払われる。"
+
+#. data/fish.json: hash_magatum.name
+msgid "Hash Magatum"
+msgstr "ハッシュ・マガトゥム"
+
+#. data/fish.json: hash_magatum.description
+msgid "A Magatum that only comes out at night. Its fight peaks in the middle, and the peak is high."
+msgstr "夜にしか出てこないマガトゥム。戦いは真ん中が山場で、その山がとても高い。"
+
+#. data/fish.json: hash_magatum.lore
+msgid "Bigger, patchier and far angrier than any harbor tuna. Not for eating; for the bounty."
+msgstr "どの港のマグロより大きく、まだらで、はるかに怒りっぽい。食べるためじゃない。懸賞のためだ。"
+
+#. data/fish.json: hash_sanbi.name
+msgid "Hash Sanbi"
+msgstr "ハッシュ・サンビ"
+
+#. data/fish.json: hash_sanbi.description
+msgid "The canon fish, warped by the Hifuna. Every section of the Sanbi's fight, harder."
+msgstr "ヒフナにゆがめられた正典の魚。サンビの戦いのどの区間も、より難しい。"
+
+#. data/fish.json: hash_sanbi.lore
+msgid "Its radio waves hurt far worse than a Sanbi's. The docks pay to see one gone."
+msgstr "その電波はサンビのものよりはるかに痛い。港は消えてほしくて金を払う。"
+
+#. data/fish.json: hash_fihi.name
+msgid "Hash Fihi"
+msgstr "ハッシュ・フィヒ"
+
+#. data/fish.json: hash_fihi.description
+msgid "The worst thing in Lukewarm Lake, at night. Its shocks come faster, and it never tires."
+msgstr "夜のルークウォーム湖でいちばん恐ろしいもの。電撃はより速く、決して疲れない。"
+
+#. data/fish.json: hash_fihi.lore
+msgid "If the Fihi of Lukewarm Lake eat people, the Hash ones eat boats. A bounty for the bold."
+msgstr "ルークウォーム湖のフィヒが人を食うなら、ハッシュのほうは船を食う。勇者への懸賞だ。"
+
+#. data/fish.json: rewards.quality_names
+msgid "Normal"
+msgstr "ふつう"
+
+#. data/fish.json: rewards.quality_names
+msgid "Fine"
+msgstr "良"
+
+#. data/fish.json: rewards.quality_names
+msgid "Great"
+msgstr "上"
+
+#. data/fish.json: rewards.quality_names
+msgid "Prime"
+msgstr "極上"
+
+#. data/fight_modes.json: slide_guide.name
+msgid "Slide Guide"
+msgstr "スライドガイド"
+
+#. data/fight_modes.json: slide_guide.hint
+msgid "Keep your finger on the moving ring. Rest your finger under the box: the touch counts at the cursor just above it."
+msgstr "動く輪に指を乗せ続けよう。指はボックスの下に置いてOK：タッチはそのすぐ上のカーソルで判定される。"
+
+#. data/fight_modes.json: wake_trail.name
+msgid "Wake Trail"
+msgstr "ウェイクトレイル"
+
+#. data/fight_modes.json: wake_trail.hint
+msgid "The fish swims ahead and leaves a wake. Keep your finger inside the wake and follow it the way the fish went, before its tail fades under you."
+msgstr "魚が先を泳いで航跡を残す。指を航跡の中に保ち、魚が進んだ方向へ追いかけよう。尾が指の下で消える前に。"
+
+#. data/fight_modes.json: shake_rub.name
+msgid "Shake"
+msgstr "シェイク"
+
+#. data/fight_modes.json: shake_rub.hint
+msgid "Shake the phone to fill the meter: the harder you shake, the faster it fills. No motion sensor? Rub back and forth under the box instead."
+msgstr "スマホを振ってメーターをためる：強く振るほど早くたまる。モーションセンサーがない？ボックスの下で前後にこすろう。"
+
+#. data/fight_modes.json: tap_tempo.name
+msgid "Tap Tempo"
+msgstr "タップテンポ"
+
+#. data/fight_modes.json: tap_tempo.hint
+msgid "Hit the drum as each note reaches the circle: cyan notes on the cyan centre, black notes on the black edge, big notes on both at once. Yellow: drum as fast as you can."
+msgstr "音符が円に届いたら太鼓を叩く：水色の音符は水色の中心、黒い音符は黒い縁、大きな音符は両方同時に。黄色：できるだけ速く連打。"
+
+#. data/fight_modes.json: reel_spin.name
+msgid "Reel Spin"
+msgstr "リールスピン"
+
+#. data/fight_modes.json: reel_spin.hint
+msgid "Slide your finger clockwise around the disc to reel. When the fish runs, ease off or the line snaps. When it swims at you, crank fast!"
+msgstr "指を円盤に沿って時計回りに滑らせて巻く。魚が走ったらゆるめないと糸が切れる。こっちへ泳いできたら、急いで巻け！"
+
+#. data/fight_modes.json: beat_notes.name
+msgid "Beat Notes"
+msgstr "ビートノーツ"
+
+#. data/fight_modes.json: beat_notes.hint
+msgid "Tap each circle as its ring closes, in number order. Drag circles: hold and follow the ball."
+msgstr "輪が閉じるタイミングで、番号順に円をタップ。ドラッグの円：押さえたままボールを追う。"
+
+#. data/fight_modes.json: twin_drift.name
+msgid "Twin Drift"
+msgstr "ツインドリフト"
+
+#. data/fight_modes.json: twin_drift.hint
+msgid "Index and middle finger: keep one on each square. They drift at different speeds."
+msgstr "人差し指と中指：それぞれのマスに1本ずつ乗せ続けよう。マスは違う速さで漂う。"
+
+#. data/fight_modes.json: leap_hold.name
+msgid "Leap Run"
+msgstr "リープラン"
+
+#. data/fight_modes.json: leap_hold.hint
+msgid "A wave of current flows in. Hold anywhere to swim up, let go to sink: keep the fish inside the wave."
+msgstr "流れの波が入ってくる。どこかを押さえると上へ泳ぎ、離すと沈む：魚を波の中に保とう。"
+
+#. data/fight_modes.json: river_run.name
+msgid "River Run"
+msgstr "リバーラン"
+
+#. data/fight_modes.json: river_run.hint
+msgid "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log, down to drop it under a branch. Grab the bubbles."
+msgstr "魚が川下へ突っ走る。左右にスワイプして岩をよけて車線を変え、上で丸太の上に糸を上げ、下で枝の下に通す。泡を取ろう。"
+
+#. data/fight_modes.json: current_crossing.name
+msgid "Current Crossing"
+msgstr "カレントクロッシング"
+
+#. data/fight_modes.json: current_crossing.hint
+msgid "Get the fish across the currents. Tap to hop forward a row, swipe left or right to sidestep, swipe down to hop back. Don't wait too long: the current pulls."
+msgstr "魚を流れの向こうへ渡そう。タップで1列前へ、左右スワイプで横へ、下スワイプで1列戻る。待ちすぎないで：流れに引かれる。"
+
+#. data/fight_modes.json: deep_drop.name
+msgid "Deep Drop"
+msgstr "ディープドロップ"
+
+#. data/fight_modes.json: deep_drop.hint
+msgid "The lure sinks. Slide your finger left and right to steer it around the fish and jellies coming up. The deeper without a bump, the better."
+msgstr "ルアーが沈んでいく。指を左右に滑らせて、上がってくる魚やクラゲをよけよう。ぶつからずに深いほど良い。"
+
+#. data/fight_modes.json: coral_spiral.name
+msgid "Coral Spiral"
+msgstr "コーラルスパイラル"
+
+#. data/fight_modes.json: coral_spiral.hint
+msgid "Drag sideways to turn the coral rings so the lure drops through each gap. Stay off the red coral. Three gaps in a row and it dives through the next ring."
+msgstr "横にドラッグしてサンゴの輪を回し、ルアーが各すき間から落ちるようにしよう。赤いサンゴは避けて。3つ続けてすき間を抜けると、次の輪を突き抜ける。"
+
+#. data/fight_modes.json: reef_slide.name
+msgid "Reef Slide"
+msgstr "リーフスライド"
+
+#. data/fight_modes.json: reef_slide.hint
+msgid "Swipe and the fish slides until it hits the coral. Pick up pearls and reach the hook before the tide wears you down."
+msgstr "スワイプすると魚はサンゴにぶつかるまで滑る。パールを拾い、潮に削られる前に釣り針まで行こう。"
+
+#. data/fight_modes.json: line_guard.name
+msgid "Line Guard"
+msgstr "ラインガード"
+
+#. data/fight_modes.json: line_guard.hint
+msgid "The line rises on its own. Drag the net to push driftwood and ice away from the bobber. Shove too hard and they go spinning."
+msgstr "糸はひとりでに上がっていく。網をドラッグして流木や氷をウキから押しのけよう。強く押しすぎると回り出す。"
+
+#. data/fight_modes.json: wave_ride.name
+msgid "Wave Ride"
+msgstr "ウェーブライド"
+
+#. data/fight_modes.json: wave_ride.hint
+msgid "A storm swell. Hold on the way down a wave to dive and pick up speed; let go to fly off the crest. Land on the far side's downslope."
+msgstr "嵐のうねり。波を下るときに押さえて潜り、スピードを上げる。離すと波頭から飛び出す。向こう側の下り坂に着地しよう。"
+
+#. data/fight_modes.json: cast_length.name
+msgid "Cast Length"
+msgstr "キャストレングス"
+
+#. data/fight_modes.json: cast_length.hint
+msgid "Hold to pay out line, let go to cast. Land the lure inside the ripple: the middle is best."
+msgstr "押さえて糸を出し、離して投げる。ルアーを波紋の中に落とそう：真ん中がいちばん。"
+
+#. data/fight_modes.json: slingshot_cast.name
+msgid "Slingshot Cast"
+msgstr "スリングショット"
+
+#. data/fight_modes.json: slingshot_cast.hint
+msgid "Press, drag back and let go: the lure flies the other way. Mind the wind arrow at the top."
+msgstr "押して、後ろへ引いて、離す：ルアーは反対へ飛ぶ。上の風の矢印に注意。"
+
+#. data/fight_modes.json: harpoon_swing.name
+msgid "Harpoon Swing"
+msgstr "ハープーンスイング"
+
+#. data/fight_modes.json: harpoon_swing.hint
+msgid "The aim sways over the fish below. Tap to throw when it's over the fish's middle."
+msgstr "照準が下の魚の上で揺れる。魚の真ん中の上に来たらタップして投げよう。"
+
+#. data/fight_modes.json: spinning_snag.name
+msgid "Spinning Snag"
+msgstr "スピニングスナッグ"
+
+#. data/fight_modes.json: spinning_snag.hint
+msgid "Tap to throw a hook into the spinning kelp. Never into a hook that's already there."
+msgstr "タップして回る昆布に針を投げ込む。すでに針がある所には絶対に投げないこと。"
+
+#. data/fight_modes.json: scale_colours.name
+msgid "Scale Colours"
+msgstr "スケールカラー"
+
+#. data/fight_modes.json: scale_colours.hint
+msgid "Tap to kick the lure up. It only passes the part of each ring in its own colour; a glowing fish changes its colour."
+msgstr "タップしてルアーを上へ蹴り上げる。ルアーは各輪のうち自分と同じ色の部分しか通れない。光る魚がルアーの色を変える。"
+
+#. data/fight_modes.json: shadow_taps.name
+msgid "Shadow Taps"
+msgstr "シャドウタップ"
+
+#. data/fight_modes.json: shadow_taps.hint
+msgid "Tap the dark fish shadows as they scroll down. Never the ripples, and don't let a shadow slip past."
+msgstr "流れてくる黒い魚影をタップしよう。波紋は絶対にタップしないで、影を見逃さないこと。"
+
+#. data/fight_modes.json: depth_lane.name
+msgid "Depth Lane"
+msgstr "デプスレーン"
+
+#. data/fight_modes.json: depth_lane.hint
+msgid "Drag up and down to keep the lure inside the fish's depth lane as it scrolls in."
+msgstr "上下にドラッグして、流れてくる魚の深さのレーンの中にルアーを保とう。"
+
+#. data/fight_modes.json: net_sweep.name
+msgid "Net Sweep"
+msgstr "ネットスイープ"
+
+#. data/fight_modes.json: net_sweep.hint
+msgid "Swipe through the leaping fish to scoop them up; three in one swipe is a combo. Lift your finger before it touches a spiny one."
+msgstr "跳ねる魚をスワイプですくい取ろう。1回で3匹ならコンボ。トゲのある魚に触れる前に指を離して。"
+
+#. data/fight_modes.json: weed_cut.name
+msgid "Weed Cut"
+msgstr "ウィードカット"
+
+#. data/fight_modes.json: weed_cut.hint
+msgid "Swipe across a weed strand to cut it. Cut the last one when the swing will drop the fish into the net."
+msgstr "水草をスワイプして切る。揺れで魚が網に落ちるタイミングで最後の1本を切ろう。"
+
+#. data/fight_modes.json: ice_jig.name
+msgid "Ice Jig"
+msgstr "アイスジグ"
+
+#. data/fight_modes.json: ice_jig.hint
+msgid "Move your finger up and down to jig, as the track on the right shows. When the rod tip flashes, flick up hard. Then hold to reel and let go to ease off: the track says Slow or Faster."
+msgstr "右のトラックに合わせて指を上下に動かしてしゃくろう。竿先が光ったら、強く上へはじく。それから押さえて巻き、離してゆるめる：トラックに「ゆっくり」か「速く」が出る。"
+
+#. data/fight_modes.json: knot_tying.name
+msgid "Knot Tying"
+msgstr "ノットタイイング"
+
+#. data/fight_modes.json: knot_tying.hint
+msgid "Trace the knot from the green dot to the end without slipping off. It spins and squiggles: take it steady."
+msgstr "緑の点から終わりまで、はみ出さずに結び目をなぞろう。回ったりくねったりするので、落ち着いて。"
+
+#. data/fight_modes.json: crab_thieves.name
+msgid "Crab Thieves"
+msgstr "カニ泥棒"
+
+#. data/fight_modes.json: crab_thieves.hint
+msgid "Tap the crabs as they pop out of their holes, before they take a bite of your fish."
+msgstr "カニが穴から顔を出したらタップしよう。魚をかじられる前に。"
+
+#. data/fight_modes.json: tire_it_out.name
+msgid "Tire It Out"
+msgstr "疲れさせろ"
+
+#. data/fight_modes.json: tire_it_out.hint
+msgid "The fish runs for open water at the top. Tap ahead of it to throw a pebble: a close splash turns it back. Throws cost stamina."
+msgstr "魚は上の広い水域へ逃げようとする。前方をタップして小石を投げよう：近くで水しぶきが上がると引き返す。投げるたびにスタミナを使う。"
+
+#. data/places.json: Sanbi.water
+msgid "Sea, harbour"
+msgstr "海、港"
+
+#. data/places.json: Forway.name
+msgid "Forway"
+msgstr "フォーウェイ"
+
+#. data/places.json: Forway.water
+#. data/places.json: Tastyleaf.water
+#. data/places.json: Ganyrami.water
+msgid "Coast"
+msgstr "海岸"
+
+#. data/places.json: Waterfall.name
+msgid "Waterfall"
+msgstr "ウォーターフォール"
+
+#. data/places.json: Waterfall.water
+msgid "Falls, river"
+msgstr "滝、川"
+
+#. data/places.json: Cruro.name
+msgid "Cruro"
+msgstr "クルロ"
+
+#. data/places.json: Cruro.water
+msgid "Swamp, channels"
+msgstr "沼、水路"
+
+#. data/places.json: Aldemeri.name
+msgid "Aldemeri"
+msgstr "アルデメリ"
+
+#. data/places.json: Aldemeri.water
+msgid "None (the fallen plains)"
+msgstr "なし（滅びた平原）"
+
+#. data/places.json: Tastyleaf.name
+msgid "Tastyleaf"
+msgstr "テイスティリーフ"
+
+#. data/places.json: Hifuna.name
+msgid "Hifuna"
+msgstr "ヒフナ"
+
+#. data/places.json: Hifuna.water
+msgid "None (the irradiated north)"
+msgstr "なし（放射能に汚れた北）"
+
+#. data/places.json: Tolerideme.name
+msgid "Tolerideme"
+msgstr "トレリデメ"
+
+#. data/places.json: Tolerideme.water
+#. data/places.json: Wingarest.water
+msgid "Lakes"
+msgstr "湖"
+
+#. data/places.json: Wingarest.name
+msgid "Wingarest"
+msgstr "ウィンガレスト"
+
+#. data/places.json: Bahyum.name
+msgid "Bahyum"
+msgstr "バヒュム"
+
+#. data/places.json: Bahyum.water
+msgid "None (fish from Tolerideme)"
+msgstr "なし（魚はトレリデメから）"
+
+#. data/places.json: Flatland.name
+msgid "Flatland"
+msgstr "フラットランド"
+
+#. data/places.json: Fuhrair.name
+msgid "Fuhrair"
+msgstr "フライア"
+
+#. data/places.json: Fuhrair.water
+msgid "Big lake (north end)"
+msgstr "大きな湖（北の端）"
+
+#. data/places.json: Old Fuhrair.name
+msgid "Old Fuhrair"
+msgstr "オールド・フライア"
+
+#. data/places.json: Old Fuhrair.water
+#. data/places.json: Freeish.water
+msgid "Rivers"
+msgstr "川"
+
+#. data/places.json: Gandew.name
+msgid "Gandew"
+msgstr "ガンデュー"
+
+#. data/places.json: Gandew.water
+msgid "None (desert)"
+msgstr "なし（砂漠）"
+
+#. data/places.json: Sundeath.name
+msgid "Sundeath"
+msgstr "サンデス"
+
+#. data/places.json: Sundeath.water
+msgid "None (desert edge)"
+msgstr "なし（砂漠のはずれ）"
+
+#. data/places.json: SweetLake.name
+msgid "SweetLake"
+msgstr "スイートレイク"
+
+#. data/places.json: Blood.name
+msgid "Blood"
+msgstr "ブラッド"
+
+#. data/places.json: Blood.water
+msgid "Rivers, mountain lakes"
+msgstr "川、山の湖"
+
+#. data/places.json: Freeish.name
+msgid "Freeish"
+msgstr "フリーイッシュ"
+
+#. data/places.json: Ganyrami.name
+msgid "Ganyrami"
+msgstr "ガニラミ"
+
+#. data/places.json: Deltacross.water
+msgid "River delta"
+msgstr "川の三角州"
+
+#. data/places.json: Triangle.name
+msgid "Triangle"
+msgstr "トライアングル"
+
+#. data/places.json: Triangle.water
+msgid "Stormy coast"
+msgstr "嵐の海岸"
+
+#. data/places.json: Endlessfog.name
+#. data/spots.json: endlessfog.name
+msgid "Endlessfog"
+msgstr "エンドレスフォグ"
+
+#. data/places.json: Endlessfog.water
+msgid "Open sea, island"
+msgstr "外海、島"
+
+#. data/places.json: Endlessboil.name
+msgid "Endlessboil"
+msgstr "エンドレスボイル"
+
+#. data/places.json: Endlessboil.water
+msgid "A boiling lake"
+msgstr "煮えたぎる湖"
+
+#. data/spots.json: sanbi_docks.name
+msgid "Sanbi docks"
+msgstr "サンビの波止場"
+
+#. data/spots.json: sanbi_bay.name
+msgid "Sanbi bay"
+msgstr "サンビ湾"
+
+#. data/spots.json: boats.shore.name
+msgid "From the shore"
+msgstr "岸から"
+
+#. data/spots.json: boats.rowboat.name
+msgid "Rowboat"
+msgstr "手漕ぎボート"
+
+#. data/spots.json: boats.skiff.name
+msgid "Sail skiff"
+msgstr "帆の小舟"
+
+#. data/spots.json: boats.sanbi_boat.name
+msgid "Sanbi fishing boat"
+msgstr "サンビの漁船"
+
+#. data/balls.json: sapphire (count)
+#, c-format
+msgid "%d sapphire"
+msgid_plural "%d sapphires"
+msgstr[0] "%d サファイア"
+
+#. data/balls.json: aquamarine (count)
+#, c-format
+msgid "%d aquamarine"
+msgid_plural "%d aquamarines"
+msgstr[0] "%d アクアマリン"
+
+#. data/balls.json: amethyst (count)
+#, c-format
+msgid "%d amethyst"
+msgid_plural "%d amethysts"
+msgstr[0] "%d アメジスト"
+
+#. data/inns.json: pearl.name
+msgid "Pearl inn"
+msgstr "パールの宿"
+
+#. data/inns.json: pearl.about
+msgid "A straw bed and bread."
+msgstr "わらのベッドとパン。"
+
+#. data/inns.json: amethyst.name
+msgid "Amethyst inn"
+msgstr "アメジストの宿"
+
+#. data/inns.json: amethyst.about
+msgid "A real bed and a hot meal."
+msgstr "ちゃんとしたベッドと温かい食事。"
+
+#. data/inns.json: amethyst.buff.name
+msgid "Well fed"
+msgstr "満腹"
+
+#. data/inns.json: aquamarine.name
+msgid "Aquamarine inn"
+msgstr "アクアマリンの宿"
+
+#. data/inns.json: aquamarine.about
+msgid "A private room and a feast."
+msgstr "個室とごちそう。"
+
+#. data/inns.json: aquamarine.buff.name
+msgid "Well rested"
+msgstr "ぐっすり休めた"
+
+#. data/inns.json: sapphire.name
+msgid "Sapphire inn"
+msgstr "サファイアの宿"
+
+#. data/inns.json: sapphire.about
+msgid "The finest suite and a royal banquet."
+msgstr "最高のスイートと王室の宴。"
+
+#. data/inns.json: sapphire.buff.name
+msgid "Pampered"
+msgstr "至れり尽くせり"
+
+#. data/calendar.json: month (a name: written by sound)
+msgid "Asa"
+msgstr "アサ"
+
+#. data/calendar.json: season
+msgid "Spring"
+msgstr "春"
+
+#. data/calendar.json: month (a name: written by sound)
+msgid "Paulin"
+msgstr "パウリン"
+
+#. data/calendar.json: season
+msgid "Summer"
+msgstr "夏"
+
+#. data/calendar.json: month (a name: written by sound)
+msgid "Moacir"
+msgstr "モアシル"
+
+#. data/calendar.json: season
+msgid "Fall"
+msgstr "秋"
+
+#. data/calendar.json: month (a name: written by sound)
+msgid "Adrian"
+msgstr "アドリアン"
+
+#. data/calendar.json: season
+msgid "Winter"
+msgstr "冬"
+
+#. data/calendar.json: weekday (a name: written by sound)
+msgid "Freeday"
+msgstr "フリーデイ"
+
+#. data/calendar.json: weekday (a name: written by sound)
+msgid "Tollday"
+msgstr "トールデイ"
+
+#. data/calendar.json: weekday (a name: written by sound)
+msgid "Sannday"
+msgstr "サンデイ"
+
+#. data/calendar.json: weekday (a name: written by sound)
+msgid "Gannday"
+msgstr "ガンデイ"
+
+#. data/calendar.json: weekday (a name: written by sound)
+msgid "Forrday"
+msgstr "フォーデイ"
+
+#. data/calendar.json: era (After Ganyrami)
+msgid "A.G."
+msgstr "A.G."
+
+#. data/weather.json: weather clear
+msgid "Clear"
+msgstr "晴れ"
+
+#. data/weather.json: weather cloudy
+msgid "Cloudy"
+msgstr "くもり"
+
+#. data/weather.json: weather rain
+msgid "Rain"
+msgstr "雨"
+
+#. data/weather.json: weather storm
+msgid "Storm"
+msgstr "嵐"
+
+#. data/weather.json: weather fog
+msgid "Fog"
+msgstr "霧"
+
+#. data/weather.json: weather snow
+msgid "Snow"
+msgstr "雪"
+
+#. data/roundies.json: cocona_shell.name
+msgid "Cocona shell"
+msgstr "ココナの殻"
+
+#. data/roundies.json: cocona_shell.about
+msgid "Drinks in the cities come in these; when you're done, you let it float away downstream."
+msgstr "街の飲み物はこれに入って出てくる。飲み終わったら、下流へ流してしまう。"
+
+#. data/roundies.json: steen_stick.name
+msgid "Steen stick"
+msgstr "スティーンの茎"
+
+#. data/roundies.json: steen_stick.about
+msgid "Sanbi folk chew the stems to pass the time. This one is barely chewed."
+msgstr "サンビの人々は暇つぶしに茎をかむ。これはほとんどかまれていない。"
+
+#. data/roundies.json: winga_feather.name
+msgid "Winga feather"
+msgstr "ウィンガの羽根"
+
+#. data/roundies.json: winga_feather.about
+msgid "From a Winga, the birds that carry Forway's mail."
+msgstr "フォーウェイの郵便を運ぶ鳥、ウィンガのもの。"
+
+#. data/roundies.json: roundie_hair.name
+msgid "White Roundie hair strand"
+msgstr "ホワイトラウンディーの毛"
+
+#. data/roundies.json: roundie_hair.about
+msgid "From its own neck. Nari Gel is made with these."
+msgstr "その首から抜けたもの。ナリジェルはこれで作られる。"
+
+#. data/roundies.json: old_sigil.name
+msgid "Old sigil"
+msgstr "古い印章"
+
+#. data/roundies.json: old_sigil.about
+msgid "Its logograms say it was made before 987 A.G. Some people collect these."
+msgstr "表語文字によると、987 A.G. より前に作られたらしい。集める人もいる。"
+
+#. data/backpack.json: bags.woven.name
+msgid "Woven backpack"
+msgstr "編みのリュック"
+
+#. data/backpack.json: bags.woven.about
+msgid "Holds 4 Sanbi."
+msgstr "サンビが4匹入る。"
+
+#. data/backpack.json: bags.canvas.name
+msgid "Canvas backpack"
+msgstr "帆布のリュック"
+
+#. data/backpack.json: bags.canvas.about
+msgid "Holds 6 Sanbi."
+msgstr "サンビが6匹入る。"
+
+#. data/backpack.json: bags.leather.name
+msgid "Leather backpack"
+msgstr "革のリュック"
+
+#. data/backpack.json: bags.leather.about
+msgid "Holds 8 Sanbi."
+msgstr "サンビが8匹入る。"
+
+#. data/backpack.json: bags.oilskin.name
+msgid "Oilskin backpack"
+msgstr "油布のリュック"
+
+#. data/backpack.json: bags.oilskin.about
+msgid "Holds 12 Sanbi."
+msgstr "サンビが12匹入る。"
+
+#. data/backpack.json: bags.voyager.name
+msgid "Voyager's backpack"
+msgstr "旅人のリュック"
+
+#. data/backpack.json: bags.voyager.about
+msgid "Holds 13 Sanbi, the most a fisher can carry."
+msgstr "サンビが13匹入る。漁師が背負える最大だ。"
+
+#. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Out you go. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ou’ya’go’"
+msgstr "い’って’こ’い’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Go on, bite. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "G’on’—bi’e’"
+msgstr "ほ’れ’—く’え’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Let's see what bites. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Le’s’se’wha’bi’es’"
+msgstr "な’に’が’か’か’る’か’な’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (cast). It means: (coughs) Casting. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "*cough* …ca’in’"
+msgstr "*せき* …な’げ’る’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (wait). It means: (chews his stick) Mm. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "*chew* …mm’"
+msgstr "*かみかみ* …ん’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (wait). It means: The fish are sleeping too. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Fis’ar’slee’pin’too’"
+msgstr "さ’か’な’も’ね’て’ら’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (wait). It means: Waiting... waiting... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Wa’in’…wa’in’…"
+msgstr "ま’つ’…ま’つ’…"
+
+#. data/sinoi_lines.json: Sinoi mumbles (wait). It means: Should have stayed in bed. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Shou’ve’stay’d’in’bed’"
+msgstr "ね’て’りゃ’よ’かっ’た’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (wait). It means: (spits) Take your time. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "*spits* …tak’yer’tim’"
+msgstr "*ぺっ* …ゆっ’く’り’で’い’い’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (wait). It means: My back aches. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ma’back’ache’"
+msgstr "こ’し’が’い’て’ぇ’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Got you! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "GOT’CHA’!"
+msgstr "か’かっ’た’ぁ’！！"
+
+#. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Hah! Hooked! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Hah’! Hoo’d’!"
+msgstr "は’っ！か’かっ’た’！"
+
+#. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Come here! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "C’mere’!"
+msgstr "こっ’ち’こ’い’！"
+
+#. data/sinoi_lines.json: Sinoi mumbles (strain). It means: Ugh, a strong one. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ugh’—stron’un’"
+msgstr "う’—つ’え’ぇ’や’つ’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (strain). It means: Don't you dare... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Do’n’yo’DAR’…"
+msgstr "や’る’ん’じゃ’ね’ぇ’ぞ’…"
+
+#. data/sinoi_lines.json: Sinoi mumbles (strain). It means: My arms... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ma’ar’s’…"
+msgstr "う’で’が’…"
+
+#. data/sinoi_lines.json: Sinoi mumbles (strain). It means: Stay put! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "STA’PUT’!"
+msgstr "じっ’と’し’て’ろ’！"
+
+#. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Good fish. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Goo’fis’"
+msgstr "い’い’さ’か’な’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (catch). It means: That'll sell. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Tha’ll’sell’"
+msgstr "こ’い’つ’ぁ’う’れ’る’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Dinner. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Din’er’"
+msgstr "ば’ん’め’し’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Not bad. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "No’bad’"
+msgstr "わ’る’く’ね’ぇ’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Into the bag with you. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "In’th’bag’wi’ya’"
+msgstr "ふ’く’ろ’に’は’い’れ’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (big). It means: Whoa, a big one! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "WHOA’—bi’un’!"
+msgstr "う’お’っ’—で’け’ぇ’！"
+
+#. data/sinoi_lines.json: Sinoi mumbles (big). It means: Worth more than a single ball. (He said 'I'm not paying a single ball' the same way in Vol. 2.) Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Wor’mor’n’a’sin’bal’"
+msgstr "ボ’ー’ル’いっ’こ’じゃ’き’か’ね’ぇ’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (lost). It means: Ugh, it slipped. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ugh’—slip’d’"
+msgstr "う’—に’げ’た’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (lost). It means: Fine. Go on, then. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "FIN’. G’on’ then’"
+msgstr "わーっ’た’よ’。い’け’よ’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (lost). It means: (spits) Next time. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "*spits* …ne’time’"
+msgstr "*ぺっ* …つ’ぎ’だ’"
+
+#. data/achievements.json: first_bite.name
+msgid "First Bite"
+msgstr "初ヒット"
+
+#. data/achievements.json: first_bite.about
+msgid "Catch your first fish."
+msgstr "初めて魚を釣る。"
+
+#. data/achievements.json: full_net.name
+msgid "Full Net"
+msgstr "大漁"
+
+#. data/achievements.json: full_net.about
+msgid "Catch 50 fish."
+msgstr "魚を50匹釣る。"
+
+#. data/achievements.json: old_hand.name
+msgid "Old Hand"
+msgstr "ベテラン"
+
+#. data/achievements.json: old_hand.about
+msgid "Catch 500 fish."
+msgstr "魚を500匹釣る。"
+
+#. data/achievements.json: night_shift.name
+msgid "Night Shift"
+msgstr "夜勤"
+
+#. data/achievements.json: night_shift.about
+msgid "Catch a fish at night."
+msgstr "夜に魚を釣る。"
+
+#. data/achievements.json: hash_hunter.name
+msgid "Hash Hunter"
+msgstr "ハッシュハンター"
+
+#. data/achievements.json: hash_hunter.about
+msgid "Catch a Hash fish."
+msgstr "ハッシュの魚を釣る。"
+
+#. data/achievements.json: trophy_wall.name
+msgid "Trophy Wall"
+msgstr "トロフィーの壁"
+
+#. data/achievements.json: trophy_wall.about
+msgid "Catch 10 Hash fish."
+msgstr "ハッシュの魚を10匹釣る。"
+
+#. data/achievements.json: namesake.name
+msgid "Namesake"
+msgstr "名の由来"
+
+#. data/achievements.json: namesake.about
+msgid "Catch a Sanbi."
+msgstr "サンビを釣る。"
+
+#. data/achievements.json: lukewarm_catch.name
+msgid "Lukewarm Catch"
+msgstr "ぬるい釣果"
+
+#. data/achievements.json: lukewarm_catch.about
+msgid "Catch a Fihi."
+msgstr "フィヒを釣る。"
+
+#. data/achievements.json: every_fin.name
+msgid "Every Fin"
+msgstr "全ヒレ制覇"
+
+#. data/achievements.json: every_fin.about
+msgid "Catch every kind of fish."
+msgstr "すべての種類の魚を釣る。"
+
+#. data/achievements.json: first_sale.name
+msgid "First Sale"
+msgstr "初売り"
+
+#. data/achievements.json: first_sale.about
+msgid "Sell a fish at a market."
+msgstr "市場で魚を売る。"
+
+#. data/achievements.json: amethyst_purse.name
+msgid "Amethyst Purse"
+msgstr "アメジストの財布"
+
+#. data/achievements.json: amethyst_purse.about
+msgid "Hold an amethyst's worth: 50 pearls."
+msgstr "アメジスト1つ分を持つ：50 パール。"
+
+#. data/achievements.json: aquamarine_purse.name
+msgid "Aquamarine Purse"
+msgstr "アクアマリンの財布"
+
+#. data/achievements.json: aquamarine_purse.about
+msgid "Hold an aquamarine's worth: 500 pearls."
+msgstr "アクアマリン1つ分を持つ：500 パール。"
+
+#. data/achievements.json: sapphire_purse.name
+msgid "Sapphire Purse"
+msgstr "サファイアの財布"
+
+#. data/achievements.json: sapphire_purse.about
+msgid "Hold a sapphire's worth: 5,000 pearls."
+msgstr "サファイア1つ分を持つ：5,000 パール。"
+
+#. data/achievements.json: wanderer.name
+msgid "Wanderer"
+msgstr "さすらい人"
+
+#. data/achievements.json: wanderer.about
+msgid "Visit 5 places."
+msgstr "5か所を訪れる。"
+
+#. data/achievements.json: every_port.name
+msgid "Every Port"
+msgstr "全港制覇"
+
+#. data/achievements.json: every_port.about
+msgid "Visit every place Sinoi can go."
+msgstr "シノイが行けるすべての場所を訪れる。"
+
+#. data/achievements.json: long_haul.name
+msgid "Long Haul"
+msgstr "長旅"
+
+#. data/achievements.json: long_haul.about
+msgid "Travel 100 circles."
+msgstr "100マス旅する。"
+
+#. data/achievements.json: seasoned.name
+msgid "Seasoned"
+msgstr "熟練"
+
+#. data/achievements.json: seasoned.about
+msgid "Reach level 5."
+msgstr "レベル5に到達する。"
+
+#. data/achievements.json: master_fisher.name
+msgid "Master Fisher"
+msgstr "名人漁師"
+
+#. data/achievements.json: master_fisher.about
+msgid "Reach level 10."
+msgstr "レベル10に到達する。"
+
+#. data/achievements.json: bounty_paid.name
+msgid "Bounty Paid"
+msgstr "懸賞金受け取り"
+
+#. data/achievements.json: bounty_paid.about
+msgid "Hand in a Hash bounty at a Forway embassy."
+msgstr "フォーウェイ大使館でハッシュの懸賞を届ける。"
+
+#. data/achievements.json: debt_free.name
+msgid "Debt Free"
+msgstr "借金ゼロ"
+
+#. data/achievements.json: debt_free.about
+msgid "Pay back a Forway loan."
+msgstr "フォーウェイの借金を返す。"
+
+#. data/achievements.json: close_call.name
+msgid "Close Call"
+msgstr "危機一髪"
+
+#. data/achievements.json: close_call.about
+msgid "Pay back a loan shark."
+msgstr "高利貸しに返済する。"
+
+#. data/achievements.json: royal_treatment.name
+msgid "Royal Treatment"
+msgstr "王族待遇"
+
+#. data/achievements.json: royal_treatment.about
+msgid "Stay at a sapphire inn."
+msgstr "サファイアの宿に泊まる。"
+
+#. data/achievements.json: under_the_stars.name
+msgid "Under the Stars"
+msgstr "星空の下"
+
+#. data/achievements.json: under_the_stars.about
+msgid "Sleep outside."
+msgstr "外で寝る。"
+
+#. data/achievements.json: first_week.name
+msgid "First Week"
+msgstr "最初の一週間"
+
+#. data/achievements.json: first_week.about
+msgid "Reach day 7."
+msgstr "7日目を迎える。"
+
+#. data/achievements.json: a_month_out.name
+msgid "A Month Out"
+msgstr "一か月の旅"
+
+#. data/achievements.json: a_month_out.about
+msgid "Reach day 30."
+msgstr "30日目を迎える。"
+
+#. data/achievements.json: roundie_friend.name
+msgid "Roundie Friend"
+msgstr "ラウンディーの友"
+
+#. data/achievements.json: roundie_friend.about
+msgid "Give a White Roundie a fish."
+msgstr "ホワイトラウンディーに魚をあげる。"
+
+#. data/achievements.json: festival_friend.name
+msgid "Festival Friend"
+msgstr "祭りの友"
+
+#. data/achievements.json: festival_friend.about
+msgid "Give a White Roundie a fish at the festival in Freeish."
+msgstr "フリーイッシュの祭りでホワイトラウンディーに魚をあげる。"
+
+#. data/achievements.json: trinket_collector.name
+msgid "Trinket Collector"
+msgstr "小物コレクター"
+
+#. data/achievements.json: trinket_collector.about
+msgid "Get every kind of trinket from the White Roundies."
+msgstr "ホワイトラウンディーから小物を全種類もらう。"
+
+#. data/credits.json: tagline (the text the main menu's Share sends)
+msgid "An active, touch-first pixel-art fishing game set in the world of #HusbandOutWorld."
+msgstr "#HusbandOutWorld の世界を舞台にした、アクティブでタッチ操作重視のドット絵釣りゲーム。"
+
+#. data/credits.json: support_text
+msgid "Brought to you by Deovandski, author of the #HusbandOutWorld series and CEO/Founder of Wizard Deo Solutions. Have fun! If you want to support me, buy the eBooks on Amazon, or host a West March D&D campaign using the World Lore."
+msgstr "提供：Deovandski（#HusbandOutWorld シリーズの作者、Wizard Deo Solutions の CEO／創業者）。楽しんでください！応援してくださる方は、Amazon で電子書籍を購入するか、世界観を使ってウエストマーチ形式の D&D キャンペーンを主催してください。"
+
+#. data/credits.json: support_screen.maker
+msgid "Brought to you by Deovandski, CEO/Founder of Wizard Deo Solutions, and Author of #HusbandOutWorld series!"
+msgstr "提供：Wizard Deo Solutions の CEO／創業者で、#HusbandOutWorld シリーズの作者、Deovandski！"
+
+#. data/credits.json: support_screen.series
+msgid "You can read everything for free on the official website! If you want to support the series, buy the eBooks on Amazon! Also spreading the word around is greatly appreciated! That's all we ask :)"
+msgstr "公式サイトですべて無料で読めます！シリーズを応援したい方は、Amazon で電子書籍を買ってください！広めていただけるのもとてもうれしいです！お願いはそれだけです :)"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Made by people"
+msgstr "人の手によるもの"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The #HusbandOutWorld world: its lore, places, characters and names (Deovandski)."
+msgstr "#HusbandOutWorld の世界：その設定、場所、キャラクター、名前（Deovandski）。"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The series art (Mitsukiven and Feiourm)."
+msgstr "シリーズのイラスト（Mitsukiven と Feiourm）。"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The game's idea, its rules and every design decision (Deovandski)."
+msgstr "ゲームのアイデア、ルール、そしてすべての設計判断（Deovandski）。"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The final art, drawn by the illustrator over the placeholders."
+msgstr "仮素材の上にイラストレーターが描く最終アート。"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Directing, playtesting and approving every change (Deovandski)."
+msgstr "すべての変更の指示、テストプレイ、承認（Deovandski）。"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Made with AI (Claude)"
+msgstr "AI（Claude）によるもの"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The game's code and tests, the website and the build."
+msgstr "ゲームのコードとテスト、ウェブサイト、ビルド。"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The research, and the drafts of the white paper and the illustrator brief."
+msgstr "調査、そしてホワイトペーパーとイラストレーター向け資料の草稿。"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The placeholder art and sound effects, made in code until the final versions arrive."
+msgstr "最終版が届くまでコードで作った仮のアートと効果音。"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The website's translations, marked as AI-translated."
+msgstr "ウェブサイトの翻訳（AI 翻訳と明記）。"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Made with AI by Deovandski"
+msgstr "Deovandski が AI で作ったもの"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The music: his own tracks, made with Suno, an AI music generator."
+msgstr "音楽：AI 音楽生成ツール Suno で作った彼自身の曲。"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "AI Disclosure"
+msgstr "AI に関する開示"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "This project is built with an AI assistant, Claude (by Anthropic), working under the direction of Deovandski Skibinski Junior. This page says plainly which parts are human work, which parts the AI wrote, and how the two fit together. It follows the same approach as the Vraki West March Campaign's disclosure."
+msgstr "このプロジェクトは、Deovandski Skibinski Junior の指揮のもと、AI アシスタントの Claude（Anthropic 製）とともに作られています。このページでは、どの部分が人の仕事で、どの部分を AI が書いたのか、そして両者がどう組み合わさっているのかをはっきり示します。Vraki West March Campaign の開示と同じやり方に従っています。"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "At a glance"
+msgstr "ひと目でわかる概要"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "In more detail"
+msgstr "詳しく"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The world is human-made. The #HusbandOutWorld world, its lore, kingdoms, characters and names come from Deovandski Skibinski Junior. The series illustrations are by Mitsukiven and Feiourm."
+msgstr "世界は人の手によるもの。#HusbandOutWorld の世界、設定、王国、キャラクター、名前は Deovandski Skibinski Junior によるものです。シリーズのイラストは Mitsukiven と Feiourm によるものです。"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The game concept and design decisions are human. Deovandski set the concept (an active, touch-first fishing game in the world of Vraki), the rules (no seasons, day and night only as play time, no idle play, free with no ads or purchases, the fish-naming method) and every design decision recorded in the white paper (the fight box, one-to-two-finger play, the shadow pad and then the one box with an offset cursor, forgiveness settings, bait and tackle as the intended counter, the main loop, markets, loans and Hash fish)."
+msgstr "ゲームのコンセプトと設計判断は人によるもの。Deovandski がコンセプト（ヴラキの世界を舞台にした、アクティブでタッチ操作重視の釣りゲーム）、ルール（季節なし、昼と夜はプレイ時間としてのみ、放置プレイなし、広告も課金もない無料、魚の命名方法）、そしてホワイトペーパーに記録されたすべての設計判断（ファイトボックス、1〜2本指の操作、シャドウパッド、その後のオフセットカーソル付きの一つのボックス、許容度の設定、想定される対抗手段としてのエサと仕掛け、メインループ、市場、借金、ハッシュの魚）を決めました。"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Much of the code and writing is AI-assisted. The research, the white paper drafts, the illustrator brief, the Godot code, the website and the build workflows were written by Claude following Deovandski's direction."
+msgstr "コードと文章の多くは AI の支援によるもの。調査、ホワイトペーパーの草稿、イラストレーター向け資料、Godot のコード、ウェブサイト、ビルドのワークフローは、Deovandski の指示に従って Claude が書きました。"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Placeholder art and sound are made by the AI; final art is human. During pre-production, Claude draws the placeholder sprites, backgrounds and the intro webcomic in code (tools/mock_art.py, tools/world_map.py) and makes the placeholder sound effects in code too (tools/sound_gen.py; it made placeholder music as well, until Deovandski's tracks replaced it). The money icons are the series' own ball art, scaled down by code (tools/ball_icons.py). The project's illustrator draws the final art over those templates. In the game, Debug › Assets and Debug › Sounds show a light for every piece: AI (a placeholder), Illustrator WIP or Done!"
+msgstr "仮のアートと音は AI が作り、最終アートは人が描きます。プリプロダクションの間、Claude は仮のスプライト、背景、イントロのウェブコミックをコードで描き（tools/mock_art.py、tools/world_map.py）、仮の効果音もコードで作っています（tools/sound_gen.py。Deovandski の曲に置き換わるまでは仮の音楽も作っていました）。お金のアイコンはシリーズ自身のボールのアートを、コードで縮小したものです（tools/ball_icons.py）。プロジェクトのイラストレーターが、それらのテンプレートの上に最終アートを描きます。ゲーム内の デバッグ › 素材 と デバッグ › サウンド では、すべての素材にランプが表示されます：AI（仮素材）、イラストレーター制作中、完成！"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The soundtrack is AI-generated, by Deovandski. He makes all of the game's music with Suno, an AI music generator, and picks where each track plays."
+msgstr "サウンドトラックは AI 生成で、作ったのは Deovandski です。彼はゲームの音楽をすべて AI 音楽生成ツール Suno で作り、どの曲をどこで流すかを選んでいます。"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The photos and series art on the game's Support us screen are Deovandski's own photo and the series' illustration, not AI."
+msgstr "ゲームの「応援する」画面にある写真とシリーズのアートは、Deovandski 本人の写真とシリーズのイラストで、AI ではありません。"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Translations are AI-written. The website's translations are written by Claude ahead of time, and every translated page says so in a banner."
+msgstr "翻訳は AI が書いています。ウェブサイトの翻訳は Claude が事前に書いたもので、翻訳されたページにはすべてバナーでそう表示されています。"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "A human decides. Deovandski directs the work, reviews it and chooses what is committed. If something here contradicts the #HusbandOutWorld series, the series wins: please open an issue."
+msgstr "決めるのは人です。Deovandski が作業を指揮し、確認し、何をコミットするかを選びます。ここに書かれていることが #HusbandOutWorld シリーズと食い違う場合はシリーズが優先です：issue を立ててください。"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Attribution statement"
+msgstr "帰属表示"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "AI system: Claude, a large language model by Anthropic, used as an assistant with access to this repository and the #HusbandOutWorld repositories (from November 2026)."
+msgstr "AI システム：Claude。Anthropic の大規模言語モデルで、このリポジトリと #HusbandOutWorld のリポジトリにアクセスできるアシスタントとして使用（2026年11月から）。"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Human contribution: the world, lore and characters; the series art; the game concept, requirements and design decisions; direction, playtesting and approval of the work; final art (illustrator)."
+msgstr "人の貢献：世界、設定、キャラクター、シリーズのアート、ゲームのコンセプト・要件・設計判断、作業の指示・テストプレイ・承認、最終アート（イラストレーター）。"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "AI contribution: market and technical research; drafting the white paper and the illustrator brief; writing the Godot project, tests, website and workflows; placeholder art, sounds and music; the website's translations."
+msgstr "AI の貢献：市場と技術の調査、ホワイトペーパーとイラストレーター向け資料の草稿、Godot プロジェクト・テスト・ウェブサイト・ワークフローの作成、仮のアート・音・音楽、ウェブサイトの翻訳。"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "AI system (music): Suno, an AI music generator, used by Deovandski to make the soundtrack (from December 2026)."
+msgstr "AI システム（音楽）：Suno。AI 音楽生成ツールで、Deovandski がサウンドトラック制作に使用（2026年12月から）。"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Accountability: Deovandski Skibinski Junior."
+msgstr "責任者：Deovandski Skibinski Junior。"

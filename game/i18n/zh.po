@@ -1,0 +1,3386 @@
+# Sinoi the Fisherman: the game's strings in 中文（简体）.
+# Written with tools/game_i18n.py from messages.pot (#212); see CLAUDE.md, "Translations".
+msgid ""
+msgstr ""
+"Project-Id-Version: Sinoi the Fisherman\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: scripts/achievements_screen.gd
+#: scripts/ai_info_screen.gd
+#: scripts/play_map.gd
+#: scripts/support_screen.gd
+msgid "< Home"
+msgstr "< 主页"
+
+#: scripts/achievements_screen.gd
+#: scripts/main.gd
+msgid "Achievements"
+msgstr "成就"
+
+#: scripts/achievements_screen.gd
+#, c-format
+msgid "%d of %d"
+msgstr "%d / %d"
+
+#: scripts/achievements_screen.gd
+#, c-format
+msgid "Unlocked %s"
+msgstr "已解锁 %s"
+
+#: scripts/ai_disclosure_screen.gd
+msgid "< AI info"
+msgstr "< AI 信息"
+
+#: scripts/ai_disclosure_screen.gd
+msgid "Open it on the website"
+msgstr "在网站上打开"
+
+#: scripts/ai_info_screen.gd
+#: scripts/main.gd
+msgid "AI info"
+msgstr "AI 信息"
+
+#: scripts/ai_info_screen.gd
+msgid "This game is made by people, with help from an AI assistant, Claude (by Anthropic). In short:"
+msgstr "这款游戏由人制作，并得到了 AI 助手 Claude（Anthropic 出品）的帮助。简单来说："
+
+#: scripts/ai_info_screen.gd
+msgid "Read the full AI disclosure"
+msgstr "阅读完整的 AI 声明"
+
+#: scripts/assets_screen.gd
+#: scripts/debug_menu.gd
+#: scripts/journal_screen.gd
+#: scripts/sounds_screen.gd
+#: scripts/ui/ui_parts.gd
+#: scripts/world_map.gd
+msgid "< Back"
+msgstr "< 返回"
+
+#: scripts/assets_screen.gd
+msgid "Assets"
+msgstr "素材"
+
+#: scripts/assets_screen.gd
+#, c-format
+msgid "AI %d · WIP %d · Done %d"
+msgstr "AI %d · 制作中 %d · 完成 %d"
+
+#: scripts/assets_screen.gd
+#, c-format
+msgid "%s (%d)"
+msgstr "%s（%d）"
+
+#: scripts/assets_screen.gd
+#: scripts/play_map.gd
+#: scripts/trip_screen.gd
+msgid "Night"
+msgstr "夜晚"
+
+#: scripts/assets_screen.gd
+#: scripts/play_map.gd
+#: scripts/trip_screen.gd
+msgid "Day"
+msgstr "白天"
+
+#: scripts/assets_screen.gd
+msgid "No art here yet"
+msgstr "这里还没有美术"
+
+#: scripts/assets_screen.gd
+#, c-format
+msgid "%d frame"
+msgid_plural "%d frames"
+msgstr[0] "%d 帧"
+
+#: scripts/autoload/achievement_toasts.gd
+msgid "Achievement unlocked"
+msgstr "成就解锁"
+
+#: scripts/autoload/save_manager.gd
+msgid "That file is too big to be a save."
+msgstr "这个文件太大，不可能是存档。"
+
+#: scripts/autoload/save_manager.gd
+msgid "That file isn't valid save data (not JSON)."
+msgstr "这个文件不是有效的存档数据（不是 JSON）。"
+
+#: scripts/autoload/save_manager.gd
+msgid "That JSON isn't a Sinoi the Fisherman save."
+msgstr "这个 JSON 不是《Sinoi the Fisherman》的存档。"
+
+#: scripts/autoload/save_manager.gd
+msgid "That save has no version number."
+msgstr "这个存档没有版本号。"
+
+#: scripts/autoload/save_manager.gd
+msgid "That save comes from a newer version of the game. Update the game first."
+msgstr "这个存档来自更新的游戏版本。请先更新游戏。"
+
+#: scripts/autoload/save_manager.gd
+msgid "Save loaded."
+msgstr "存档已读取。"
+
+#: scripts/autoload/save_manager.gd
+#, c-format
+msgid "Save downloaded as %s."
+msgstr "存档已下载为 %s。"
+
+#: scripts/autoload/save_manager.gd
+#: scripts/debug_menu.gd
+msgid "Export save"
+msgstr "导出存档"
+
+#: scripts/autoload/save_manager.gd
+msgid "JSON save"
+msgstr "JSON 存档"
+
+#: scripts/autoload/save_manager.gd
+msgid "Export cancelled."
+msgstr "已取消导出。"
+
+#: scripts/autoload/save_manager.gd
+msgid "Save exported."
+msgstr "存档已导出。"
+
+#: scripts/autoload/save_manager.gd
+msgid "Save copied to the clipboard. Paste it into a .json file to keep it."
+msgstr "存档已复制到剪贴板。粘贴到 .json 文件里保存。"
+
+#: scripts/autoload/save_manager.gd
+#: scripts/debug_menu.gd
+msgid "Import save"
+msgstr "导入存档"
+
+#: scripts/autoload/save_manager.gd
+msgid "Import cancelled."
+msgstr "已取消导入。"
+
+#: scripts/autoload/save_manager.gd
+msgid "Couldn't open that file. Try copying the save text and using Paste save."
+msgstr "无法打开那个文件。试试复制存档文本，然后用“粘贴存档”。"
+
+#: scripts/backpack/backpack_view.gd
+msgid "No room to turn it here"
+msgstr "这里没地方转"
+
+#: scripts/backpack/backpack_view.gd
+msgid "It doesn't fit there"
+msgstr "放不下"
+
+#: scripts/backpack/backpack_view.gd
+msgid "Nothing in hand"
+msgstr "手上没东西"
+
+#: scripts/backpack/backpack_view.gd
+#, c-format
+msgid "+%d more"
+msgstr "还有 %d 个"
+
+#: scripts/backpack/pack_overlay.gd
+#: scripts/backpack_test.gd
+msgid "Turn"
+msgstr "转向"
+
+#: scripts/backpack/pack_overlay.gd
+#: scripts/backpack_test.gd
+#: scripts/trip_screen.gd
+msgid "Throw back"
+msgstr "放生"
+
+#: scripts/backpack/pack_overlay.gd
+#: scripts/barter_screen.gd
+#: scripts/ui/settings_panel.gd
+msgid "Done"
+msgstr "完成"
+
+#: scripts/backpack/pack_overlay.gd
+#, c-format
+msgid "Backpack %d/%d cells"
+msgstr "背包 %d/%d 格"
+
+#: scripts/backpack/pack_overlay.gd
+msgid "Drag the fish into the backpack, or throw it back."
+msgstr "把鱼拖进背包，或者放生。"
+
+#: scripts/backpack_test.gd
+#, c-format
+msgid "Backpack %d x %d"
+msgstr "背包 %d × %d"
+
+#: scripts/backpack_test.gd
+#, c-format
+msgid "Add %s"
+msgstr "加入%s"
+
+#: scripts/backpack_test.gd
+msgid "Empty"
+msgstr "清空"
+
+#: scripts/backpack_test.gd
+msgid "Drag it into the backpack"
+msgstr "拖进背包"
+
+#: scripts/backpack_test.gd
+#, c-format
+msgid "%d/%d cells, about"
+msgstr "%d/%d 格，约"
+
+#: scripts/backpack_test.gd
+#: scripts/fish_test.gd
+#: scripts/touch_test.gd
+msgid "Results copied"
+msgstr "结果已复制"
+
+#: scripts/balls.gd
+#, c-format
+msgid "%.1f pearls"
+msgstr "%.1f 珀尔"
+
+#: scripts/balls.gd
+#, c-format
+msgid "%d pearl"
+msgid_plural "%d pearls"
+msgstr[0] "%d 珀尔"
+
+#: scripts/barter_screen.gd
+#: scripts/calendar_screen.gd
+#: scripts/embassy_screen.gd
+#: scripts/inn_screen.gd
+#: scripts/market_screen.gd
+#: scripts/roundie_screen.gd
+#: scripts/shark_screen.gd
+#: scripts/sinoi_screen.gd
+#: scripts/trip_screen.gd
+msgid "< Map"
+msgstr "< 地图"
+
+#: scripts/barter_screen.gd
+#: scripts/play_map.gd
+msgid "Barter with a Cruro"
+msgstr "和克鲁罗以物易物"
+
+#: scripts/barter_screen.gd
+msgid "*grunt*"
+msgstr "*咕噜*"
+
+#: scripts/barter_screen.gd
+msgid "Cruros can't talk, but this one writes. Today's trades, from his journal:"
+msgstr "克鲁罗不会说话，但这一位会写字。今天的交易，抄自他的本子："
+
+#: scripts/barter_screen.gd
+msgid "A Hash fish counts as half: not every Cruro wants to eat one. Fish he gives go in your backpack."
+msgstr "哈什鱼只算半条：不是每个克鲁罗都愿意吃。他给的鱼会放进你的背包。"
+
+#: scripts/barter_screen.gd
+#, c-format
+msgid "%d %s for %s"
+msgstr "%d 条%s 换 %s"
+
+#: scripts/barter_screen.gd
+msgid "Trade"
+msgstr "交易"
+
+#: scripts/barter_screen.gd
+#, c-format
+msgid "Have %s/%d"
+msgstr "有 %s/%d"
+
+#: scripts/barter_screen.gd
+#, c-format
+msgid "a %s %s"
+msgstr "一条%s%s"
+
+#: scripts/barter_screen.gd
+#, c-format
+msgid "Traded. The %s is in your backpack's hand: pack it on the map."
+msgstr "成交。%s 在你背包的手上：去地图上把它装好。"
+
+#: scripts/barter_screen.gd
+#, c-format
+msgid "Traded for the %s. %s Any market buys it."
+msgstr "换到了%s。%s 任何市场都收。"
+
+#: scripts/bedtime.gd
+#, c-format
+msgid "Home in %s"
+msgstr "%s 的家"
+
+#: scripts/bedtime.gd
+msgid "Under the stars"
+msgstr "星空下"
+
+#: scripts/bedtime.gd
+msgid "*ptoo*"
+msgstr "*呸*"
+
+#: scripts/bedtime.gd
+#: scripts/intro.gd
+msgid "z"
+msgstr "z"
+
+#: scripts/bedtime.gd
+#: scripts/intro.gd
+msgid "Z"
+msgstr "Z"
+
+#: scripts/bedtime.gd
+msgid "Tap to wake up"
+msgstr "点一下醒来"
+
+#: scripts/calendar_screen.gd
+#: scripts/play_map.gd
+msgid "Calendar"
+msgstr "日历"
+
+#: scripts/calendar_screen.gd
+msgid "Month before"
+msgstr "上个月"
+
+#: scripts/calendar_screen.gd
+msgid "Month after"
+msgstr "下个月"
+
+#: scripts/calendar_screen.gd
+#, c-format
+msgid "%s, %d %s"
+msgstr "%s，%d %s"
+
+#: scripts/calendar_screen.gd
+#, c-format
+msgid "%d fish on %d days this month"
+msgstr "本月 %d 条鱼，钓了 %d 天"
+
+#: scripts/calendar_screen.gd
+msgid "No fish caught this month yet"
+msgstr "本月还没钓到鱼"
+
+#: scripts/debug_menu.gd
+#: scripts/main.gd
+msgid "Debug"
+msgstr "调试"
+
+#: scripts/debug_menu.gd
+msgid "Test screens"
+msgstr "测试画面"
+
+#: scripts/debug_menu.gd
+msgid "Fish test"
+msgstr "鱼测试"
+
+#: scripts/debug_menu.gd
+msgid "Fight box: try the modes"
+msgstr "搏斗框：试试各种模式"
+
+#: scripts/debug_menu.gd
+msgid "Backpack test"
+msgstr "背包测试"
+
+#: scripts/debug_menu.gd
+msgid "World map"
+msgstr "世界地图"
+
+#: scripts/debug_menu.gd
+#: scripts/journal_screen.gd
+#: scripts/sinoi_screen.gd
+msgid "Journal"
+msgstr "日志"
+
+#: scripts/debug_menu.gd
+msgid "Assets: all the art"
+msgstr "素材：所有美术"
+
+#: scripts/debug_menu.gd
+msgid "Intro (webcomic)"
+msgstr "开场（网络漫画）"
+
+#: scripts/debug_menu.gd
+msgid "Sounds: music and effects"
+msgstr "声音：音乐和音效"
+
+#: scripts/debug_menu.gd
+msgid "Save"
+msgstr "存档"
+
+#: scripts/debug_menu.gd
+msgid "Reset save"
+msgstr "重置存档"
+
+#: scripts/debug_menu.gd
+msgid "Paste save"
+msgstr "粘贴存档"
+
+#: scripts/debug_menu.gd
+msgid "Save reset."
+msgstr "存档已重置。"
+
+#: scripts/embassy_screen.gd
+#: scripts/play_map.gd
+msgid "Forway embassy"
+msgstr "福威大使馆"
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "%s embassy. Forway lends, and pays bounties on Hash fish."
+msgstr "%s 大使馆。福威放贷，也为哈什鱼支付悬赏。"
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "Closed: it's Forrday, the rest day. The embassy opens again tomorrow: %s"
+msgstr "关门：今天是福日，休息日。大使馆明天再开：%s"
+
+#: scripts/embassy_screen.gd
+msgid "Forway loan"
+msgstr "福威贷款"
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "You owe Forway %s"
+msgstr "你欠福威 %s"
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "It grows %d%% a day. %d%% of everything you sell or hand in goes to Forway until it's paid."
+msgstr "每天涨 %d%%。还清之前，你卖出或上交的一切的 %d%% 归福威。"
+
+#: scripts/embassy_screen.gd
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Pay it all: %s"
+msgstr "全部还清：%s"
+
+#: scripts/embassy_screen.gd
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Pay what you have: %s"
+msgstr "能还多少还多少：%s"
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "One loan at a time, %d%% a day. Until it's paid, %d%% of everything you sell or hand in goes to Forway."
+msgstr "一次只能借一笔，每天 %d%%。还清之前，你卖出或上交的一切的 %d%% 归福威。"
+
+#: scripts/embassy_screen.gd
+msgid "The guard has heard about Itanema. Forway can lend you what you're short of paying the loan sharks."
+msgstr "卫兵听说了伊塔内玛的事。福威可以借你付给高利贷的差额。"
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "Borrow the ransom: %s"
+msgstr "借赎金：%s"
+
+#: scripts/embassy_screen.gd
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Borrow %s"
+msgstr "借 %s"
+
+#: scripts/embassy_screen.gd
+msgid "Today's Hash bounties"
+msgstr "今天的哈什悬赏"
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "Reward: %s"
+msgstr "奖励：%s"
+
+#: scripts/embassy_screen.gd
+msgid "Paid"
+msgstr "已付"
+
+#: scripts/embassy_screen.gd
+msgid "Hand in"
+msgstr "上交"
+
+#: scripts/embassy_screen.gd
+msgid "Bring one"
+msgstr "带一条来"
+
+#: scripts/embassy_screen.gd
+msgid "New bounties every day, and every embassy posts its own."
+msgstr "悬赏每天更新，每个大使馆都有自己的。"
+
+#: scripts/fight/fight_stage.gd
+msgid "Finger right on the box"
+msgstr "手指放在框上"
+
+#: scripts/fight/fight_stage.gd
+msgid "Finger under the box"
+msgstr "手指放在框下面"
+
+#: scripts/fight/fight_stage.gd
+msgid "Touch under the box to start"
+msgstr "按住框下面开始"
+
+#: scripts/fight/fight_stage.gd
+msgid "Touch the box to start"
+msgstr "按住框开始"
+
+#: scripts/fight/fight_stage.gd
+#, c-format
+msgid "Starting in %d..."
+msgstr "%d 秒后开始……"
+
+#: scripts/fight/modes/beat_notes.gd
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Miss"
+msgstr "失误"
+
+#: scripts/fight/modes/beat_notes.gd
+msgid "Follow the ball"
+msgstr "跟着球走"
+
+#: scripts/fight/modes/beat_notes.gd
+msgid "Break"
+msgstr "断了"
+
+#: scripts/fight/modes/beat_notes.gd
+#: scripts/fish_test.gd
+#: scripts/touch_test.gd
+msgid "OK"
+msgstr "还行"
+
+#: scripts/fight/modes/beat_notes.gd
+msgid "Early"
+msgstr "太早"
+
+#: scripts/fight/modes/beat_notes.gd
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Perfect"
+msgstr "完美"
+
+#: scripts/fight/modes/beat_notes.gd
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Good"
+msgstr "不错"
+
+#: scripts/fight/modes/cast_length.gd
+#: scripts/fight/modes/slingshot_cast.gd
+msgid "Perfect!"
+msgstr "完美！"
+
+#: scripts/fight/modes/cast_length.gd
+#: scripts/fight/modes/slingshot_cast.gd
+msgid "In!"
+msgstr "进了！"
+
+#: scripts/fight/modes/cast_length.gd
+msgid "Too short"
+msgstr "太短"
+
+#: scripts/fight/modes/cast_length.gd
+msgid "Too long"
+msgstr "太长"
+
+#: scripts/fight/modes/cast_length.gd
+#: scripts/fight/modes/slingshot_cast.gd
+msgid "It swam off"
+msgstr "它游走了"
+
+#: scripts/fight/modes/coral_spiral.gd
+msgid "Dive!"
+msgstr "下潜！"
+
+#: scripts/fight/modes/coral_spiral.gd
+msgid "Ouch!"
+msgstr "哎哟！"
+
+#: scripts/fight/modes/coral_spiral.gd
+msgid "Turn the coral!"
+msgstr "转动珊瑚！"
+
+#: scripts/fight/modes/crab_thieves.gd
+msgid "A bite out of your fish!"
+msgstr "你的鱼被咬了一口！"
+
+#: scripts/fight/modes/crab_thieves.gd
+msgid "Bonk!"
+msgstr "咚！"
+
+#: scripts/fight/modes/current_crossing.gd
+msgid "Across!"
+msgstr "过去了！"
+
+#: scripts/fight/modes/current_crossing.gd
+#: scripts/fight/modes/deep_drop.gd
+msgid "Bump!"
+msgstr "撞了！"
+
+#: scripts/fight/modes/current_crossing.gd
+msgid "The current pulls: keep going!"
+msgstr "水流在拉：坚持住！"
+
+#: scripts/fight/modes/deep_drop.gd
+#, c-format
+msgid "%d m"
+msgstr "%d 米"
+
+#: scripts/fight/modes/depth_lane.gd
+msgid "Follow the lane"
+msgstr "沿着航道走"
+
+#: scripts/fight/modes/harpoon_swing.gd
+msgid "Bullseye!"
+msgstr "正中靶心！"
+
+#: scripts/fight/modes/harpoon_swing.gd
+msgid "Hit!"
+msgstr "命中！"
+
+#: scripts/fight/modes/harpoon_swing.gd
+#: scripts/fight/modes/shadow_taps.gd
+#: scripts/fight/modes/slingshot_cast.gd
+msgid "Missed"
+msgstr "没中"
+
+#: scripts/fight/modes/harpoon_swing.gd
+msgid "It dove!"
+msgstr "它潜下去了！"
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Nothing's interested"
+msgstr "没有鱼感兴趣"
+
+#: scripts/fight/modes/ice_jig.gd
+#: scripts/fight/modes/reef_slide.gd
+msgid "Hooked!"
+msgstr "上钩了！"
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Snap!"
+msgstr "啪！"
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Up through the ice!"
+msgstr "破冰而出！"
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Spooked it"
+msgstr "把它吓跑了"
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Flick!"
+msgstr "甩！"
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Slow"
+msgstr "慢"
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Faster"
+msgstr "更快"
+
+#: scripts/fight/modes/knot_tying.gd
+msgid "A neat knot!"
+msgstr "好结！"
+
+#: scripts/fight/modes/knot_tying.gd
+msgid "Too slow"
+msgstr "太慢"
+
+#: scripts/fight/modes/knot_tying.gd
+msgid "Slipped"
+msgstr "滑脱了"
+
+#: scripts/fight/modes/knot_tying.gd
+msgid "Trace the knot"
+msgstr "描出绳结"
+
+#: scripts/fight/modes/leap_hold.gd
+msgid "Back into the wave!"
+msgstr "回到浪里！"
+
+#: scripts/fight/modes/line_guard.gd
+#: scripts/fight/modes/river_run.gd
+msgid "Snag!"
+msgstr "挂住了！"
+
+#: scripts/fight/modes/net_sweep.gd
+msgid "Ouch! Spiny!"
+msgstr "哎哟！有刺！"
+
+#: scripts/fight/modes/net_sweep.gd
+msgid "Combo!"
+msgstr "连击！"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "CRANK IT!"
+msgstr "快摇！"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "RUN!"
+msgstr "快跑！"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "SNAP!"
+msgstr "啪！"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Cranking!"
+msgstr "摇线中！"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Onto the disc!"
+msgstr "到盘上去！"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Faster!"
+msgstr "再快点！"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Ease off!"
+msgstr "放松点！"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Let it run..."
+msgstr "让它跑一会儿……"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Reeling"
+msgstr "收线中"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Spin clockwise"
+msgstr "顺时针转"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Other way!"
+msgstr "反方向！"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Too fast!"
+msgstr "太快了！"
+
+#: scripts/fight/modes/river_run.gd
+msgid "Nice!"
+msgstr "漂亮！"
+
+#: scripts/fight/modes/scale_colours.gd
+msgid "Wrong colour!"
+msgstr "颜色不对！"
+
+#: scripts/fight/modes/scale_colours.gd
+msgid "Dropped!"
+msgstr "掉了！"
+
+#: scripts/fight/modes/shadow_taps.gd
+#: scripts/ui/festival_notice.gd
+msgid "Got it"
+msgstr "抓到了"
+
+#: scripts/fight/modes/shadow_taps.gd
+msgid "Just a ripple"
+msgstr "只是一圈涟漪"
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Shake!"
+msgstr "摇！"
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Rub back and forth!"
+msgstr "来回搓！"
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Great shaking!"
+msgstr "摇得好！"
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Harder fills faster!"
+msgstr "越用力填得越快！"
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Harder!"
+msgstr "再用力！"
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Shake the phone"
+msgstr "摇晃手机"
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Rub back and forth"
+msgstr "来回搓"
+
+#: scripts/fight/modes/slide_guide.gd
+msgid "Back on the ring!"
+msgstr "回到圈上！"
+
+#: scripts/fight/modes/spinning_snag.gd
+msgid "Clash!"
+msgstr "相撞！"
+
+#: scripts/fight/modes/spinning_snag.gd
+msgid "Tied!"
+msgstr "系好了！"
+
+#: scripts/fight/modes/spinning_snag.gd
+msgid "It's loosening"
+msgstr "松了"
+
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Half"
+msgstr "一半"
+
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Drumroll! Tap fast!"
+msgstr "鼓点！快速点击！"
+
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Centre and edge at once!"
+msgstr "中心和边缘同时按！"
+
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Wrong"
+msgstr "错了"
+
+#: scripts/fight/modes/tire_it_out.gd
+msgid "It ran for open water!"
+msgstr "它冲向开阔水域了！"
+
+#: scripts/fight/modes/tire_it_out.gd
+msgid "Turned back!"
+msgstr "掉头了！"
+
+#: scripts/fight/modes/tire_it_out.gd
+msgid "Too tired"
+msgstr "太累了"
+
+#: scripts/fight/modes/twin_drift.gd
+msgid "Both squares!"
+msgstr "两个方块！"
+
+#: scripts/fight/modes/twin_drift.gd
+msgid "Index + middle finger"
+msgstr "食指 + 中指"
+
+#: scripts/fight/modes/twin_drift.gd
+msgid "Find the squares"
+msgstr "找到方块"
+
+#: scripts/fight/modes/wake_trail.gd
+msgid "Follow the wake"
+msgstr "沿着尾迹走"
+
+#: scripts/fight/modes/wake_trail.gd
+msgid "Back in the wake!"
+msgstr "回到尾迹里！"
+
+#: scripts/fight/modes/wake_trail.gd
+msgid "Wrong way!"
+msgstr "方向错了！"
+
+#: scripts/fight/modes/wake_trail.gd
+msgid "Keep up!"
+msgstr "跟上！"
+
+#: scripts/fight/modes/wave_ride.gd
+msgid "Smooth!"
+msgstr "顺滑！"
+
+#: scripts/fight/modes/wave_ride.gd
+msgid "Splash!"
+msgstr "水花！"
+
+#: scripts/fight/modes/wave_ride.gd
+msgid "Too slow! Dive down the waves."
+msgstr "太慢了！顺着浪潜下去。"
+
+#: scripts/fight/modes/weed_cut.gd
+msgid "In the net!"
+msgstr "进网了！"
+
+#: scripts/fight/modes/weed_cut.gd
+msgid "Missed the net"
+msgstr "没网住"
+
+#: scripts/fight/modes/weed_cut.gd
+msgid "The weed dragged it off"
+msgstr "水草把它拖走了"
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "%d section"
+msgid_plural "%d sections"
+msgstr[0] "%d 段"
+
+#: scripts/fish_test.gd
+#: scripts/trip_screen.gd
+#, c-format
+msgid "Section %d/%d: %s"
+msgstr "第 %d/%d 段：%s"
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "\nStrong finish! Head start +%d%%"
+msgstr "\n漂亮收尾！领先 +%d%%"
+
+#: scripts/fish_test.gd
+#: scripts/trip_screen.gd
+#, c-format
+msgid "Caught %s!"
+msgstr "钓到了%s！"
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "+%s"
+msgstr "+%s"
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "Streak %d (best %d)"
+msgstr "连胜 %d（最佳 %d）"
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "\nStreak of %d lost"
+msgstr "\n%d 连胜中断"
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "%s got away%s"
+msgstr "%s 跑了%s"
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "Won %d Lost %d Streak %d Lv %.1f"
+msgstr "胜 %d 负 %d 连胜 %d 级 %.1f"
+
+#: scripts/game_over.gd
+msgid "Game over"
+msgstr "游戏结束"
+
+#: scripts/game_over.gd
+msgid "The days ran out. Sinoi couldn't pay the loan sharks, and he never saw Itanema again."
+msgstr "日子用完了。西诺伊没能还上高利贷，再也没见到伊塔内玛。"
+
+#: scripts/game_over.gd
+#, c-format
+msgid "He fished for %d day."
+msgid_plural "He fished for %d days."
+msgstr[0] "他钓了 %d 天鱼。"
+
+#: scripts/game_over.gd
+msgid "Start again from zero"
+msgstr "从零开始"
+
+#: scripts/inn_screen.gd
+#: scripts/market_screen.gd
+#: scripts/play_map.gd
+#: scripts/trip_screen.gd
+msgid "Sleep"
+msgstr "睡觉"
+
+#: scripts/inn_screen.gd
+#, c-format
+msgid "A bed for the night in %s. Energy now: %d of %d."
+msgstr "在 %s 过夜的一张床。现在体力：%d / %d。"
+
+#: scripts/inn_screen.gd
+#, c-format
+msgid "%s lasts until he sleeps again."
+msgstr "%s 持续到他再次睡觉。"
+
+#: scripts/inn_screen.gd
+#: scripts/play_map.gd
+msgid "Sleep at home (free)"
+msgstr "在家睡（免费）"
+
+#: scripts/inn_screen.gd
+#, c-format
+msgid "Back home in %s, Sinoi sleeps for free and wakes with full energy."
+msgstr "回到 %s 的家，西诺伊免费睡觉，醒来体力全满。"
+
+#: scripts/inn_screen.gd
+#, c-format
+msgid "Wake with %d energy."
+msgstr "醒来时有 %d 点体力。"
+
+#: scripts/inn_screen.gd
+#, c-format
+msgid "Stay: %s"
+msgstr "住宿：%s"
+
+#: scripts/inn_screen.gd
+msgid "Sleep outside"
+msgstr "睡在外面"
+
+#: scripts/inn_screen.gd
+#, c-format
+msgid "Free, cold and hungry. Wake with %d energy."
+msgstr "免费，又冷又饿。醒来时有 %d 点体力。"
+
+#: scripts/intro.gd
+#: scripts/itanema.gd
+msgid "Skip"
+msgstr "跳过"
+
+#: scripts/intro.gd
+msgid "*yawn*"
+msgstr "*哈欠*"
+
+#: scripts/intro.gd
+msgid "*chew*"
+msgstr "*嚼*"
+
+#: scripts/intro.gd
+msgid "Time to fish."
+msgstr "该去钓鱼了。"
+
+#: scripts/itanema.gd
+msgid "Go on"
+msgstr "继续"
+
+#: scripts/itanema.gd
+msgid "Sinoi. You were late, so we came by your house. Your girl is with us now."
+msgstr "西诺伊。你迟到了，所以我们去了你家。你的姑娘现在在我们手上。"
+
+#: scripts/itanema.gd
+msgid "The loan sharks have Itanema."
+msgstr "高利贷绑走了伊塔内玛。"
+
+#: scripts/itanema.gd
+#, c-format
+msgid "Pay them everything you owe within %d day, by %s, or you'll never see her again."
+msgid_plural "Pay them everything you owe within %d days, by %s, or you'll never see her again."
+msgstr[0] "在 %d 天内、%s 之前把欠的都还清，不然你再也见不到她。"
+
+#: scripts/itanema.gd
+msgid "Short of pearls? A Forway embassy can lend you the rest."
+msgstr "珀尔不够？福威大使馆可以借你剩下的。"
+
+#: scripts/itanema.gd
+msgid "Winga mail for Sinoi"
+msgstr "给西诺伊的温加信件"
+
+#: scripts/itanema.gd
+msgid "*crack*"
+msgstr "*咔嚓*"
+
+#: scripts/itanema.gd
+msgid "Papa?"
+msgstr "爸爸？"
+
+#: scripts/itanema.gd
+msgid "PAPA!"
+msgstr "爸爸！"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "%d of %d fish found - %d caught in all"
+msgstr "已发现 %d/%d 种鱼 - 共钓到 %d 条"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Fish sense: %s"
+msgstr "鱼感：%s"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Seen around %s. Not caught yet."
+msgstr "在 %s 一带出没。还没钓到。"
+
+#: scripts/journal_screen.gd
+msgid "Not caught yet."
+msgstr "还没钓到。"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Caught: %d   Best: %s"
+msgstr "钓到：%d   最好：%s"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Biggest: %.1f cm (%s)"
+msgstr "最大：%.1f 厘米（%s）"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Average payoff: %s"
+msgstr "平均收入：%s"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "First caught: %s"
+msgstr "第一次钓到：%s"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Region: %s"
+msgstr "地区：%s"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Read more on %s"
+msgstr "在 %s 上了解更多"
+
+#: scripts/main.gd
+msgid "A Husband Out of This World"
+msgstr "A Husband Out of This World"
+
+#: scripts/main.gd
+msgid "Sinoi the Fisherman"
+msgstr "Sinoi the Fisherman"
+
+#: scripts/main.gd
+#, c-format
+msgid "Pre-production build %s"
+msgstr "前期制作版 %s"
+
+#: scripts/main.gd
+msgid "New version ready: tap to update"
+msgstr "新版本已就绪：点击更新"
+
+#: scripts/main.gd
+msgid "Play"
+msgstr "开始"
+
+#: scripts/main.gd
+#: scripts/support_screen.gd
+msgid "Support us"
+msgstr "支持我们"
+
+#: scripts/main.gd
+msgid "Share"
+msgstr "分享"
+
+#: scripts/main.gd
+msgid "GitHub"
+msgstr "GitHub"
+
+#: scripts/main.gd
+msgid "Website"
+msgstr "网站"
+
+#: scripts/main.gd
+#, c-format
+msgid "%s   Catches: %d"
+msgstr "%s   渔获：%d"
+
+#: scripts/main.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "At %s"
+msgstr "在 %s"
+
+#: scripts/main.gd
+#, c-format
+msgid "Sinoi the Fisherman: %s"
+msgstr "Sinoi the Fisherman：%s"
+
+#: scripts/map/inn.gd
+#, c-format
+msgid "+%d XP a fish"
+msgstr "每条鱼 +%d 经验"
+
+#: scripts/map/inn.gd
+#, c-format
+msgid "+%d fish sense"
+msgstr "+%d 鱼感"
+
+#: scripts/map/inn.gd
+#, c-format
+msgid "+%d%% market prices"
+msgstr "市场价格 +%d%%"
+
+#: scripts/map/seasons.gd
+#: scripts/map/weather.gd
+#, c-format
+msgid "More %s."
+msgstr "更多%s。"
+
+#: scripts/map/seasons.gd
+#: scripts/map/weather.gd
+#, c-format
+msgid "Fewer %s."
+msgstr "更少%s。"
+
+#: scripts/map/seasons.gd
+#: scripts/map/weather.gd
+#, c-format
+msgid "No %s."
+msgstr "没有%s。"
+
+#: scripts/map/travel.gd
+msgid "Too cold for Sinoi. He'll never go there."
+msgstr "对西诺伊来说太冷了。他绝不会去那里。"
+
+#: scripts/map/travel.gd
+msgid "Too hot for Sinoi. He'll never go there."
+msgstr "对西诺伊来说太热了。他绝不会去那里。"
+
+#: scripts/map/travel.gd
+msgid "Too dangerous for Sinoi. He'll never go there."
+msgstr "对西诺伊来说太危险了。他绝不会去那里。"
+
+#: scripts/map/travel.gd
+msgid "Shore"
+msgstr "岸边"
+
+#. data/places.json: SweetLake.water
+#: scripts/map/travel.gd
+msgid "Lake"
+msgstr "湖"
+
+#: scripts/map/travel.gd
+msgid "River"
+msgstr "河"
+
+#: scripts/map/travel.gd
+msgid "Ocean"
+msgstr "海"
+
+#: scripts/map/vraki_date.gd
+#, c-format
+msgid "%dth"
+msgstr "%d日"
+
+#: scripts/map/vraki_date.gd
+#, c-format
+msgid "%dst"
+msgstr "%d日"
+
+#: scripts/map/vraki_date.gd
+#, c-format
+msgid "%dnd"
+msgstr "%d日"
+
+#: scripts/map/vraki_date.gd
+#, c-format
+msgid "%drd"
+msgstr "%d日"
+
+#: scripts/map/vraki_date.gd
+#, c-format
+msgid "%s %s, %d %s"
+msgstr "%s %s，%d %s"
+
+#: scripts/map/weather.gd
+msgid "Harder fights."
+msgstr "搏斗更难。"
+
+#: scripts/map/weather.gd
+msgid "Easier fights."
+msgstr "搏斗更容易。"
+
+#: scripts/map/weather.gd
+msgid "Hash fish"
+msgstr "哈什鱼"
+
+#: scripts/map/weather.gd
+msgid "Fish bite as usual."
+msgstr "鱼照常咬钩。"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "%s market"
+msgstr "%s 市场"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "%s. Prices change every day, and every market pays its own. Tap a fish to keep it."
+msgstr "%s。价格每天都变，每个市场出价不同。点一条鱼把它留下。"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sell: %s"
+msgstr "卖出：%s"
+
+#: scripts/market_screen.gd
+msgid "trophy"
+msgstr "战利品"
+
+#: scripts/market_screen.gd
+msgid "not wanted"
+msgstr "不收"
+
+#: scripts/market_screen.gd
+msgid "Nothing to sell: the backpack is empty."
+msgstr "没东西可卖：背包是空的。"
+
+#: scripts/market_screen.gd
+#: scripts/sinoi_screen.gd
+msgid "Trinkets"
+msgstr "小玩意"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sell 1 %s (%d left): %s"
+msgstr "卖 1 个%s（剩 %d）：%s"
+
+#: scripts/market_screen.gd
+msgid "Backpacks"
+msgstr "背包"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Yours: %s, %d x %d. %s"
+msgstr "你的：%s，%d × %d。%s"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "%s, %d x %d. %s"
+msgstr "%s，%d × %d。%s"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Buy: %s"
+msgstr "购买：%s"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sinoi now carries the %s."
+msgstr "西诺伊现在背着%s。"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sold for %s."
+msgstr "卖了 %s。"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sell %d fish: %s"
+msgid_plural "Sell %d fish: %s"
+msgstr[0] "卖 %d 条鱼：%s"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sold for %s; Forway took %s."
+msgstr "卖了 %s；福威拿走了 %s。"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Level %d: a skill point to spend"
+msgstr "%d 级：有一个技能点可用"
+
+#: scripts/play_map.gd
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "Level %d"
+msgstr "%d 级"
+
+#: scripts/play_map.gd
+msgid "Today's weather here"
+msgstr "这里今天的天气"
+
+#: scripts/play_map.gd
+msgid "Close"
+msgstr "关闭"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%s today. %s"
+msgstr "今天%s。%s"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%s: %s"
+msgstr "%s：%s"
+
+#: scripts/play_map.gd
+msgid "Sensed ahead:"
+msgstr "预感到："
+
+#: scripts/play_map.gd
+msgid "Its market buys Hash fish, and pays extra."
+msgstr "这里的市场收哈什鱼，还会多给钱。"
+
+#: scripts/play_map.gd
+msgid "The White Roundie festival is on!"
+msgstr "怀特朗迪节开始了！"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "The White Roundie festival starts in %d day."
+msgid_plural "The White Roundie festival starts in %d days."
+msgstr[0] "怀特朗迪节还有 %d 天开始。"
+
+#: scripts/play_map.gd
+msgid "A White Roundie is on the shore!"
+msgstr "岸边有一只怀特朗迪！"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%s: %s, until he sleeps again."
+msgstr "%s：%s，直到他再次睡觉。"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%s, until he sleeps again."
+msgstr "%s，直到他再次睡觉。"
+
+#: scripts/play_map.gd
+msgid "Nothing to fish here yet."
+msgstr "这里还没有可钓的。"
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "Water: %s"
+msgstr "水域：%s"
+
+#: scripts/play_map.gd
+msgid "Go fishing nearby"
+msgstr "去附近钓鱼"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Go fishing: %s"
+msgstr "去钓鱼：%s"
+
+#: scripts/play_map.gd
+msgid "Fish sense:"
+msgstr "鱼感："
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Owe Forway %s"
+msgstr "欠福威 %s"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Owe this region's shark %s"
+msgstr "欠本地区高利贷 %s"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Due in %d day."
+msgid_plural "Due in %d days."
+msgstr[0] "%d 天后到期。"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%d day late."
+msgid_plural "%d days late."
+msgstr[0] "逾期 %d 天。"
+
+#: scripts/play_map.gd
+msgid "Market"
+msgstr "市场"
+
+#: scripts/play_map.gd
+msgid "Market: buys Hash fish, and pays extra"
+msgstr "市场：收哈什鱼，还会多给钱"
+
+#: scripts/play_map.gd
+msgid "Inn"
+msgstr "旅店"
+
+#: scripts/play_map.gd
+msgid "Forway embassy: closed on Forrday"
+msgstr "福威大使馆：福日闭馆"
+
+#: scripts/play_map.gd
+#: scripts/shark_screen.gd
+msgid "Loan shark"
+msgstr "高利贷"
+
+#: scripts/play_map.gd
+msgid "No way there from here."
+msgstr "从这里去不了。"
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "%d circle"
+msgid_plural "%d circles"
+msgstr[0] "%d 圈"
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "Fishing: %s"
+msgstr "钓鱼：%s"
+
+#: scripts/play_map.gd
+msgid "Nothing to fish there yet."
+msgstr "那里还没有可钓的。"
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "Travel: %s"
+msgstr "出发：%s"
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "Need %s (you have %s)"
+msgstr "需要 %s（你有 %s）"
+
+#: scripts/play_map.gd
+msgid "Sinoi is out of energy. Sleep first."
+msgstr "西诺伊没体力了。先睡觉。"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "A trip costs %s; you have %s."
+msgstr "出一趟要 %s；你有 %s。"
+
+#: scripts/play_map.gd
+msgid "Short on pearls? The Forway embassy lends."
+msgstr "珀尔不够？福威大使馆会借给你。"
+
+#: scripts/play_map.gd
+#: scripts/sinoi_screen.gd
+msgid "Energy"
+msgstr "体力"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Backpack: %d fish"
+msgid_plural "Backpack: %d fish"
+msgstr[0] "背包：%d 条鱼"
+
+#: scripts/roundie_screen.gd
+msgid "White Roundie"
+msgstr "怀特朗迪"
+
+#: scripts/roundie_screen.gd
+msgid "Rub its belly"
+msgstr "揉揉它的肚子"
+
+#: scripts/roundie_screen.gd
+msgid "Rrrrmmmm..."
+msgstr "咕噜噜噜……"
+
+#: scripts/roundie_screen.gd
+msgid "The shore is empty. White Roundies come up from Whiteland in winter."
+msgstr "岸边空荡荡的。怀特朗迪冬天才会从怀特兰上来。"
+
+#: scripts/roundie_screen.gd
+msgid "A White Roundie hauled itself onto the shore, all the way from Whiteland. It can't speak Vraki, but it eyes your backpack and points its snout at the sea."
+msgstr "一只怀特朗迪从遥远的怀特兰爬上了岸。它不会说弗拉基语，但盯着你的背包，用鼻子指向大海。"
+
+#: scripts/roundie_screen.gd
+msgid "It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."
+msgstr "它吃饱了，翻过身来要你揉肚子。也许明天还会再吃。"
+
+#: scripts/roundie_screen.gd
+#, c-format
+msgid "It will eat %d more fish today. The better the fish, the likelier it pays you back."
+msgid_plural "It will eat %d more fish today. The better the fish, the likelier it pays you back."
+msgstr[0] "它今天还会再吃 %d 条鱼。鱼越好，它越可能回礼。"
+
+#: scripts/roundie_screen.gd
+#, c-format
+msgid "Give: %s"
+msgstr "给：%s"
+
+#: scripts/roundie_screen.gd
+msgid "Your backpack is empty. Go fishing and come back with something for it."
+msgstr "背包是空的。去钓点鱼，带点东西给它。"
+
+#: scripts/roundie_screen.gd
+msgid "Tap it to rub its belly."
+msgstr "点它来揉揉肚子。"
+
+#: scripts/roundie_screen.gd
+#, c-format
+msgid "It gulps the fish down, then nudges something across the sand to you: %s!"
+msgstr "它一口吞下鱼，然后在沙子上推过来一样东西：%s！"
+
+#: scripts/roundie_screen.gd
+msgid "It gulps the fish down and rumbles happily."
+msgstr "它一口吞下鱼，开心地咕噜着。"
+
+#: scripts/shark_screen.gd
+msgid "Paid in full. \"A pleasure doing business.\" By nightfall Itanema is home, safe."
+msgstr "全部还清。“合作愉快。”天黑前伊塔内玛平安回家了。"
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "\"Your girl's fine. For now. Pay us everything by %s, or you won't see her again.\""
+msgstr "“你的姑娘没事。暂时没事。%s 之前把钱全还上，不然你再也见不到她。”"
+
+#: scripts/shark_screen.gd
+#: scripts/ui/danger_bar.gd
+msgid "Today is the last day."
+msgstr "今天是最后一天。"
+
+#: scripts/shark_screen.gd
+#: scripts/ui/danger_bar.gd
+#, c-format
+msgid "%d day left."
+msgid_plural "%d days left."
+msgstr[0] "还剩 %d 天。"
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "You owe him %s"
+msgstr "你欠他 %s"
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Grows %d%% a day. All of it is due in %d day."
+msgid_plural "Grows %d%% a day. All of it is due in %d days."
+msgstr[0] "每天涨 %d%%。全部在 %d 天后到期。"
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Grows %d%% a day. It's %d day late."
+msgid_plural "Grows %d%% a day. It's %d days late."
+msgstr[0] "每天涨 %d%%。已经逾期 %d 天。"
+
+#: scripts/shark_screen.gd
+msgid "\"Need pearls? No questions, no shares. Just one signature, in blood.\""
+msgstr "“缺珀尔？不问问题，不分成。只要一个签名，用血签。”"
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "One loan in this region, %d%% a day, signed in blood. Nothing is taken from your sales: pay it all back here within %d days."
+msgstr "本地区只能借一笔，每天 %d%%，用血签名。不从你的买卖里抽成：%d 天内在这里全部还清。"
+
+#: scripts/shark_screen.gd
+msgid "Nari Gel"
+msgstr "纳里凝胶"
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Fakes Sinoi's looks for %d night: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
+msgid_plural "Fakes Sinoi's looks for %d nights: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
+msgstr[0] "让西诺伊换副模样 %d 晚：逾期天数暂停计算。每用一次凝胶，高利贷都更恼火，危险一高，他们照样能找到他。"
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Buy Nari Gel: %s"
+msgstr "买纳里凝胶：%s"
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Other regions' sharks are owed %s."
+msgstr "其他地区的高利贷还欠着 %s。"
+
+#: scripts/sinoi_screen.gd
+msgid "Sinoi"
+msgstr "西诺伊"
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "%d / %d XP to level %d. A fish is %d XP, a Hash fish %d."
+msgstr "%d / %d 经验升到 %d 级。一条鱼 %d 经验，一条哈什鱼 %d。"
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "%d skill point to spend"
+msgid_plural "%d skill points to spend"
+msgstr[0] "%d 个技能点可用"
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "%d energy bars after a night's sleep (+%d a point)."
+msgstr "睡一晚后有 %d 格体力（每点 +%d）。"
+
+#: scripts/sinoi_screen.gd
+msgid "Bartering"
+msgstr "讨价还价"
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "Markets pay %d%% more; loan rates %d%% lower (a point: +%d%%, -%d%%)."
+msgstr "市场多付 %d%%；贷款利率低 %d%%（每点：+%d%%，-%d%%）。"
+
+#: scripts/sinoi_screen.gd
+msgid "A sense for where and when one more fish bites, and the weather one more day ahead, a point."
+msgstr "每点多一种鱼在哪里、何时咬钩的感觉，以及多预知一天的天气。"
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "Known: %s."
+msgstr "已知：%s。"
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "Weather: %d day ahead."
+msgid_plural "Weather: %d days ahead."
+msgstr[0] "天气：提前 %d 天。"
+
+#: scripts/sinoi_screen.gd
+msgid "Fish sense"
+msgstr "鱼感"
+
+#: scripts/sinoi_screen.gd
+msgid "Gifts from the White Roundies and trades with the Cruros. Any market buys them."
+msgstr "来自怀特朗迪的礼物，以及和克鲁罗交换来的东西。任何市场都收。"
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "%s ×%d: %s"
+msgstr "%s ×%d：%s"
+
+#: scripts/skills.gd
+msgid "day and night"
+msgstr "白天和夜晚"
+
+#: scripts/skills.gd
+msgid "by day"
+msgstr "白天"
+
+#: scripts/skills.gd
+msgid "at night"
+msgstr "夜晚"
+
+#: scripts/skills.gd
+#, c-format
+msgid "only at %s"
+msgstr "只在 %s"
+
+#: scripts/sounds_screen.gd
+msgid "Sounds"
+msgstr "声音"
+
+#: scripts/sounds_screen.gd
+msgid "Music (loops)"
+msgstr "音乐（循环）"
+
+#: scripts/sounds_screen.gd
+#: scripts/ui/settings_panel.gd
+msgid "Sound effects"
+msgstr "音效"
+
+#: scripts/sounds_screen.gd
+msgid "Fight box (made in code)"
+msgstr "搏斗框（代码生成）"
+
+#: scripts/sounds_screen.gd
+#, c-format
+msgid "Tap to listen. AI %d · WIP %d · Done %d"
+msgstr "点击试听。AI %d · 制作中 %d · 完成 %d"
+
+#: scripts/sounds_screen.gd
+msgid "Stopped."
+msgstr "已停止。"
+
+#: scripts/sounds_screen.gd
+#, c-format
+msgid "Playing %s (loops)"
+msgstr "正在播放 %s（循环）"
+
+#: scripts/sounds_screen.gd
+#, c-format
+msgid "Played %s"
+msgstr "已播放 %s"
+
+#: scripts/support_screen.gd
+msgid "The cast of A Husband Out of This World, bowing under the title"
+msgstr "《A Husband Out of This World》的角色们在标题下鞠躬"
+
+#: scripts/support_screen.gd
+msgid "Read it free"
+msgstr "免费阅读"
+
+#: scripts/support_screen.gd
+msgid "eBooks on Amazon"
+msgstr "亚马逊电子书"
+
+#: scripts/support_screen.gd
+msgid "Deovandski on a throne, in a yellow dragon robe, between two attendants in blue"
+msgstr "Deovandski 坐在王座上，穿着黄色龙袍，两旁是穿蓝衣的侍从"
+
+#: scripts/support_screen.gd
+msgid "deovandski.com"
+msgstr "deovandski.com"
+
+#: scripts/support_screen.gd
+msgid "Wizard Deo Solutions"
+msgstr "Wizard Deo Solutions"
+
+#: scripts/touch_test.gd
+msgid "Demo"
+msgstr "演示"
+
+#: scripts/touch_test.gd
+#, c-format
+msgid "%d finger"
+msgid_plural "%d fingers"
+msgstr[0] "%d 根手指"
+
+#: scripts/touch_test.gd
+#, c-format
+msgid "Difficulty %d/10 - %s"
+msgstr "难度 %d/10 - %s"
+
+#: scripts/touch_test.gd
+msgid "No demo for this mode yet"
+msgstr "这个模式还没有演示"
+
+#: scripts/touch_test.gd
+#, c-format
+msgid "Caught in %.1f s"
+msgstr "用时 %.1f 秒钓到"
+
+#: scripts/touch_test.gd
+#, c-format
+msgid "Accuracy %d%%"
+msgstr "准确率 %d%%"
+
+#: scripts/touch_test.gd
+msgid "Caught!"
+msgstr "钓到了！"
+
+#: scripts/touch_test.gd
+#: scripts/trip_screen.gd
+msgid "It got away"
+msgstr "它跑了"
+
+#: scripts/touch_test.gd
+#, c-format
+msgid "Caught %d  Lost %d"
+msgstr "钓到 %d  跑掉 %d"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "Bag %d/%d"
+msgstr "背包 %d/%d"
+
+#: scripts/trip_screen.gd
+msgid "Something's biting!"
+msgstr "有东西咬钩了！"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "%d energy bar left"
+msgid_plural "%d energy bars left"
+msgstr[0] "还剩 %d 格体力"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "+%d XP. Level up! Level %d"
+msgstr "+%d 经验。升级了！%d 级"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "+%d XP"
+msgstr "+%d 经验"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "Worth about %s"
+msgstr "约值 %s"
+
+#: scripts/trip_screen.gd
+msgid "Keep"
+msgstr "留下"
+
+#: scripts/trip_screen.gd
+msgid "Out of energy"
+msgstr "没体力了"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "%d fish caught this trip"
+msgid_plural "%d fish caught this trip"
+msgstr[0] "这趟钓到 %d 条鱼"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "Backpack: %d/%d cells"
+msgstr "背包：%d/%d 格"
+
+#: scripts/trip_screen.gd
+msgid "To the market"
+msgstr "去市场"
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "%s, the rest day"
+msgstr "%s，休息日"
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "Today. %s"
+msgstr "今天。%s"
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "The White Roundie festival in %s."
+msgstr "怀特朗迪节在 %s 举行。"
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "%s at %s"
+msgstr "%s 在 %s"
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "Fish sense: %s at %s. %s"
+msgstr "鱼感：%s 在 %s。%s"
+
+#: scripts/ui/calendar_day_panel.gd
+msgid "Still ahead. More Fish sense lets Sinoi feel the weather further ahead."
+msgstr "还在后面。鱼感越强，西诺伊能感觉到越远的天气。"
+
+#: scripts/ui/calendar_day_panel.gd
+msgid "No fish caught."
+msgstr "没钓到鱼。"
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "%d fish caught:"
+msgid_plural "%d fish caught:"
+msgstr[0] "钓到 %d 条鱼："
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "%s, %s, %.1f cm"
+msgstr "%s，%s，%.1f 厘米"
+
+#: scripts/ui/calendar_day_panel.gd
+msgid "(night)"
+msgstr "（夜晚）"
+
+#: scripts/ui/danger_bar.gd
+msgid "The loan sharks hold Itanema."
+msgstr "高利贷扣着伊塔内玛。"
+
+#: scripts/ui/danger_bar.gd
+#, c-format
+msgid "Pay them everything you owe by %s, or you'll never see her again."
+msgstr "在 %s 之前把欠的全部还清，不然你再也见不到她。"
+
+#: scripts/ui/danger_bar.gd
+#, c-format
+msgid "Loan sharks: danger %s."
+msgstr "高利贷：危险%s。"
+
+#: scripts/ui/danger_bar.gd
+#, c-format
+msgid "Nothing yet: the first loan is due in %d day."
+msgid_plural "Nothing yet: the first loan is due in %d days."
+msgstr[0] "还没事：第一笔贷款 %d 天后到期。"
+
+#: scripts/ui/danger_bar.gd
+#, c-format
+msgid "Tonight's chance they go for Itanema: %d%%."
+msgstr "今晚他们去找伊塔内玛的几率：%d%%。"
+
+#: scripts/ui/danger_bar.gd
+#, c-format
+msgid "Nari Gel hides him %d more night."
+msgid_plural "Nari Gel hides him %d more nights."
+msgstr[0] "纳里凝胶还能再藏他 %d 晚。"
+
+#: scripts/ui/danger_bar.gd
+msgid "low"
+msgstr "低"
+
+#: scripts/ui/danger_bar.gd
+msgid "medium"
+msgstr "中"
+
+#: scripts/ui/danger_bar.gd
+msgid "high"
+msgstr "高"
+
+#: scripts/ui/danger_bar.gd
+msgid "none yet"
+msgstr "还没有"
+
+#: scripts/ui/difficulty_slider.gd
+msgid "Easy"
+msgstr "简单"
+
+#: scripts/ui/difficulty_slider.gd
+msgid "Hard"
+msgstr "困难"
+
+#: scripts/ui/festival_notice.gd
+#, c-format
+msgid "Word from %s"
+msgstr "来自 %s 的消息"
+
+#: scripts/ui/festival_notice.gd
+#, c-format
+msgid "The White Roundies are coming up from Whiteland, and %s holds a festival for their arrival."
+msgstr "怀特朗迪正从怀特兰上来，%s 为它们的到来举办节日。"
+
+#: scripts/ui/festival_notice.gd
+#, c-format
+msgid "From %s, for %d days."
+msgstr "从 %s 开始，持续 %d 天。"
+
+#: scripts/ui/festival_notice.gd
+#, c-format
+msgid "%d day to go."
+msgid_plural "%d days to go."
+msgstr[0] "还有 %d 天。"
+
+#: scripts/ui/festival_notice.gd
+msgid "During the festival a White Roundie is always on the shore there, eats more fish, and pays you back more often."
+msgstr "节日期间，那里的岸边总有一只怀特朗迪，它吃得更多，也更常回礼。"
+
+#: scripts/ui/money.gd
+msgid "Pearl"
+msgstr "珀尔"
+
+#: scripts/ui/money.gd
+msgid "Amethyst"
+msgstr "阿米西斯特"
+
+#: scripts/ui/money.gd
+msgid "Aquamarine"
+msgstr "阿夸马林"
+
+#: scripts/ui/money.gd
+msgid "Sapphire"
+msgstr "萨菲尔"
+
+#: scripts/ui/money_info.gd
+#, c-format
+msgid "%d pearl in all"
+msgid_plural "%d pearls in all"
+msgstr[0] "共 %d 珀尔"
+
+#: scripts/ui/money_info.gd
+msgid "Exchange rates"
+msgstr "汇率"
+
+#: scripts/ui/money_info.gd
+msgid "Tap to close"
+msgstr "点击关闭"
+
+#: scripts/ui/settings_gear.gd
+#: scripts/ui/settings_panel.gd
+msgid "Settings"
+msgstr "设置"
+
+#: scripts/ui/settings_panel.gd
+msgid "Music"
+msgstr "音乐"
+
+#: scripts/ui/settings_panel.gd
+msgid "Language"
+msgstr "语言"
+
+#: scripts/ui/settings_panel.gd
+msgid "Device language"
+msgstr "跟随设备语言"
+
+#: scripts/ui/settings_panel.gd
+msgid "Off"
+msgstr "关"
+
+#: scripts/ui/share_link.gd
+msgid "Link copied. Paste it in a message or a post."
+msgstr "链接已复制。粘贴到消息或帖子里。"
+
+#: scripts/ui/status_lights.gd
+msgid "Illustrator WIP"
+msgstr "画师制作中"
+
+#: scripts/ui/status_lights.gd
+msgid "Done!"
+msgstr "完成！"
+
+#: scripts/ui/status_lights.gd
+msgid "AI"
+msgstr "AI"
+
+#: scripts/ui/ui_parts.gd
+msgid "Copy"
+msgstr "复制"
+
+#: scripts/world_map.gd
+#, c-format
+msgid "+%s (test)"
+msgstr "+%s（测试）"
+
+#: scripts/world_map.gd
+msgid "Tap a place to see the way there."
+msgstr "点一个地方，看看怎么去。"
+
+#: scripts/world_map.gd
+msgid "You are here"
+msgstr "你在这里"
+
+#: scripts/world_map.gd
+msgid "Can't go there"
+msgstr "去不了"
+
+#: scripts/world_map.gd
+msgid "No road or sea lane leads there."
+msgstr "没有道路或航线通往那里。"
+
+#: scripts/world_map.gd
+msgid "No fishing spot here yet"
+msgstr "这里还没有钓点"
+
+#. data/fish.json: karkoi.name
+msgid "Karkoi"
+msgstr "卡尔科伊"
+
+#. data/fish.json: karkoi.region
+#. data/fish.json: hash_karkoi.region
+#. data/places.json: Deltacross.name
+#. data/spots.json: deltacross.name
+msgid "Deltacross"
+msgstr "德尔塔克罗斯"
+
+#. data/fish.json: karkoi.description
+msgid "A lazy pond fish. It drifts about and gives up quickly."
+msgstr "懒洋洋的池塘鱼。到处漂，很快就放弃。"
+
+#. data/fish.json: karkoi.lore
+msgid "Thick around the Deltacross ferry, where a crossing costs 2 pearls and drinks float by in cocona shells."
+msgstr "在德尔塔克罗斯渡口一带很多，那里过渡要 2 珀尔，饮料装在科科纳壳里漂过。"
+
+#. data/fish.json: bagnazu.name
+msgid "Bagnazu"
+msgstr "巴格纳祖"
+
+#. data/fish.json: bagnazu.region
+#. data/fish.json: hash_bagnazu.region
+msgid "Sanbi swamps"
+msgstr "桑比沼泽"
+
+#. data/fish.json: bagnazu.description
+msgid "A heavy bottom-feeder. Reel it up, then keep up as it wanders."
+msgstr "沉甸甸的底栖鱼。先把它拉上来，再跟上它乱逛。"
+
+#. data/fish.json: bagnazu.lore
+msgid "Lurks in Sanbi's swamps, where Cruros harvest the very pearls in your pocket. Mind the Crocus."
+msgstr "潜伏在桑比的沼泽里，克鲁罗正是在那里采集你口袋里的珀尔。小心克罗卡斯。"
+
+#. data/fish.json: magatum.name
+msgid "Magatum"
+msgstr "马加图姆"
+
+#. data/fish.json: magatum.region
+#. data/fish.json: hash_magatum.region
+msgid "Fostwater"
+msgstr "福斯特沃特"
+
+#. data/fish.json: magatum.description
+msgid "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Follow its wake, survive its runs, then match its tail beat."
+msgstr "又快又猛，但会力竭：每一段搏斗都在中间达到顶峰。跟着它的尾迹，熬过它的冲刺，再对上它摆尾的节奏。"
+
+#. data/fish.json: magatum.lore
+msgid "Runs where Fostwater's harbor glows, right where salt water meets fresh."
+msgstr "在福斯特沃特港口发光的地方游弋，正好是咸水与淡水交汇处。"
+
+#. data/fish.json: sanbi.name
+#. data/places.json: Sanbi.name
+msgid "Sanbi"
+msgstr "桑比"
+
+#. data/fish.json: sanbi.region
+#. data/fish.json: hash_sanbi.region
+msgid "Sanbi Dockyard"
+msgstr "桑比船坞"
+
+#. data/fish.json: sanbi.description
+msgid "Placeholder fight for the canon fish. Chase its wake, keep its beat, catch your breath shaking it loose, then hold it with two fingers."
+msgstr "正典鱼的临时搏斗。追它的尾迹，跟上它的节拍，甩开它时喘口气，然后用两根手指按住它。"
+
+#. data/fish.json: sanbi.lore
+msgid "It takes a strong fisher to land two a day, unless you're from the one family the True Sanbi King blessed. Ask the docks about their daily prayer dance."
+msgstr "要一天钓上两条，得是个强壮的渔夫，除非你出自真·桑比王祝福过的那个家族。去码头问问他们每天的祈祷舞。"
+
+#. data/fish.json: fihi.name
+msgid "Fihi"
+msgstr "菲希"
+
+#. data/fish.json: fihi.region
+#. data/fish.json: hash_fihi.region
+#. data/places.json: Flatland.water
+#. data/spots.json: flatland_lake.name
+msgid "Lukewarm Lake"
+msgstr "卢克沃姆湖"
+
+#. data/fish.json: fihi.description
+msgid "A platypus-eel that stores elemental energy and lets it out in shocks. Follow its wake, ride out the shocks, then reel it in before it bites back."
+msgstr "一种储存元素能量、再用电击释放出来的鸭嘴兽鳗。跟着它的尾迹，熬过电击，在它反咬之前把它收上来。"
+
+#. data/fish.json: fihi.lore
+msgid "The big ones in Lukewarm Lake learned to eat people. Freeish grills the small ones in Rakuja sauce."
+msgstr "卢克沃姆湖里的大家伙学会了吃人。弗里伊什用拉库贾酱烤小的。"
+
+#. data/fish.json: hash_karkoi.name
+msgid "Hash Karkoi"
+msgstr "哈什卡尔科伊"
+
+#. data/fish.json: hash_karkoi.description
+msgid "A pond fish gone wrong. It still drifts, but it bites back now."
+msgstr "变了样的池塘鱼。它还是到处漂，可现在会反咬了。"
+
+#. data/fish.json: hash_karkoi.lore
+msgid "Lived too long in the Hifuna's poison: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof."
+msgstr "在希富纳的毒里活得太久：更大、歪斜又凶。没人吃它；悬赏板为证据付钱。"
+
+#. data/fish.json: hash_bagnazu.name
+msgid "Hash Bagnazu"
+msgstr "哈什巴格纳祖"
+
+#. data/fish.json: hash_bagnazu.description
+msgid "A swamp catfish twice its size. Reel it up, keep up as it wanders, then chase it down."
+msgstr "大了一倍的沼泽鲶鱼。拉上来，跟上它乱逛，再追上它。"
+
+#. data/fish.json: hash_bagnazu.lore
+msgid "Its meat smells rotten and metallic. Bring a piece back and the bounty board pays anyway."
+msgstr "它的肉有股腐烂的金属味。带一块回去，悬赏板照样付钱。"
+
+#. data/fish.json: hash_magatum.name
+msgid "Hash Magatum"
+msgstr "哈什马加图姆"
+
+#. data/fish.json: hash_magatum.description
+msgid "A Magatum that only comes out at night. Its fight peaks in the middle, and the peak is high."
+msgstr "只在夜里出没的马加图姆。它的搏斗在中间达到顶峰，而且顶峰很高。"
+
+#. data/fish.json: hash_magatum.lore
+msgid "Bigger, patchier and far angrier than any harbor tuna. Not for eating; for the bounty."
+msgstr "比任何港口金枪鱼都更大、更斑驳、更暴躁。不是用来吃的；是为了悬赏。"
+
+#. data/fish.json: hash_sanbi.name
+msgid "Hash Sanbi"
+msgstr "哈什桑比"
+
+#. data/fish.json: hash_sanbi.description
+msgid "The canon fish, warped by the Hifuna. Every section of the Sanbi's fight, harder."
+msgstr "被希富纳扭曲的正典鱼。桑比搏斗的每一段都更难。"
+
+#. data/fish.json: hash_sanbi.lore
+msgid "Its radio waves hurt far worse than a Sanbi's. The docks pay to see one gone."
+msgstr "它的无线电波比桑比的伤人得多。码头花钱要它消失。"
+
+#. data/fish.json: hash_fihi.name
+msgid "Hash Fihi"
+msgstr "哈什菲希"
+
+#. data/fish.json: hash_fihi.description
+msgid "The worst thing in Lukewarm Lake, at night. Its shocks come faster, and it never tires."
+msgstr "夜里卢克沃姆湖最可怕的东西。它的电击来得更快，而且永不疲倦。"
+
+#. data/fish.json: hash_fihi.lore
+msgid "If the Fihi of Lukewarm Lake eat people, the Hash ones eat boats. A bounty for the bold."
+msgstr "要是卢克沃姆湖的菲希会吃人，那哈什的就会吃船。给胆大者的悬赏。"
+
+#. data/fish.json: rewards.quality_names
+msgid "Normal"
+msgstr "普通"
+
+#. data/fish.json: rewards.quality_names
+msgid "Fine"
+msgstr "良好"
+
+#. data/fish.json: rewards.quality_names
+msgid "Great"
+msgstr "优秀"
+
+#. data/fish.json: rewards.quality_names
+msgid "Prime"
+msgstr "极品"
+
+#. data/fight_modes.json: slide_guide.name
+msgid "Slide Guide"
+msgstr "滑动引导"
+
+#. data/fight_modes.json: slide_guide.hint
+msgid "Keep your finger on the moving ring. Rest your finger under the box: the touch counts at the cursor just above it."
+msgstr "手指放在移动的圆环上。把手指放在框下面：触点算在它正上方的光标处。"
+
+#. data/fight_modes.json: wake_trail.name
+msgid "Wake Trail"
+msgstr "尾迹追踪"
+
+#. data/fight_modes.json: wake_trail.hint
+msgid "The fish swims ahead and leaves a wake. Keep your finger inside the wake and follow it the way the fish went, before its tail fades under you."
+msgstr "鱼游在前面，留下一道尾迹。手指保持在尾迹里，顺着鱼游过的方向跟上，别等它的尾巴在你指下消失。"
+
+#. data/fight_modes.json: shake_rub.name
+msgid "Shake"
+msgstr "摇晃"
+
+#. data/fight_modes.json: shake_rub.hint
+msgid "Shake the phone to fill the meter: the harder you shake, the faster it fills. No motion sensor? Rub back and forth under the box instead."
+msgstr "摇晃手机来填满计量条：摇得越用力，填得越快。没有动作感应器？就在框下面来回搓。"
+
+#. data/fight_modes.json: tap_tempo.name
+msgid "Tap Tempo"
+msgstr "敲击节奏"
+
+#. data/fight_modes.json: tap_tempo.hint
+msgid "Hit the drum as each note reaches the circle: cyan notes on the cyan centre, black notes on the black edge, big notes on both at once. Yellow: drum as fast as you can."
+msgstr "每个音符到达圆圈时敲鼓：青色音符敲青色中心，黑色音符敲黑色边缘，大音符两处同时敲。黄色：尽快连打。"
+
+#. data/fight_modes.json: reel_spin.name
+msgid "Reel Spin"
+msgstr "旋转收线"
+
+#. data/fight_modes.json: reel_spin.hint
+msgid "Slide your finger clockwise around the disc to reel. When the fish runs, ease off or the line snaps. When it swims at you, crank fast!"
+msgstr "手指沿圆盘顺时针滑动来收线。鱼冲的时候放松，不然线会断。鱼朝你游过来时，赶快摇！"
+
+#. data/fight_modes.json: beat_notes.name
+msgid "Beat Notes"
+msgstr "节拍音符"
+
+#. data/fight_modes.json: beat_notes.hint
+msgid "Tap each circle as its ring closes, in number order. Drag circles: hold and follow the ball."
+msgstr "在每个圆圈的外环收拢时按顺序点击它。拖拽圆圈：按住并跟着球走。"
+
+#. data/fight_modes.json: twin_drift.name
+msgid "Twin Drift"
+msgstr "双指漂移"
+
+#. data/fight_modes.json: twin_drift.hint
+msgid "Index and middle finger: keep one on each square. They drift at different speeds."
+msgstr "食指和中指：各按住一个方块。它们漂移的速度不同。"
+
+#. data/fight_modes.json: leap_hold.name
+msgid "Leap Run"
+msgstr "跃浪冲刺"
+
+#. data/fight_modes.json: leap_hold.hint
+msgid "A wave of current flows in. Hold anywhere to swim up, let go to sink: keep the fish inside the wave."
+msgstr "一道水流涌进来。按住任意处向上游，松开就下沉：让鱼保持在浪里。"
+
+#. data/fight_modes.json: river_run.name
+msgid "River Run"
+msgstr "激流冲刺"
+
+#. data/fight_modes.json: river_run.hint
+msgid "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log, down to drop it under a branch. Grab the bubbles."
+msgstr "鱼往下游猛冲。左右滑动换道绕开石头，向上滑把线提过木头，向下滑让线从树枝下穿过。抓住气泡。"
+
+#. data/fight_modes.json: current_crossing.name
+msgid "Current Crossing"
+msgstr "横渡水流"
+
+#. data/fight_modes.json: current_crossing.hint
+msgid "Get the fish across the currents. Tap to hop forward a row, swipe left or right to sidestep, swipe down to hop back. Don't wait too long: the current pulls."
+msgstr "带鱼穿过一道道水流。点击向前跳一行，左右滑动横移，向下滑往回跳。别等太久：水流会拉走它。"
+
+#. data/fight_modes.json: deep_drop.name
+msgid "Deep Drop"
+msgstr "深潜下坠"
+
+#. data/fight_modes.json: deep_drop.hint
+msgid "The lure sinks. Slide your finger left and right to steer it around the fish and jellies coming up. The deeper without a bump, the better."
+msgstr "鱼饵在下沉。左右滑动手指，让它绕开往上来的鱼和水母。越深越没碰撞越好。"
+
+#. data/fight_modes.json: coral_spiral.name
+msgid "Coral Spiral"
+msgstr "珊瑚螺旋"
+
+#. data/fight_modes.json: coral_spiral.hint
+msgid "Drag sideways to turn the coral rings so the lure drops through each gap. Stay off the red coral. Three gaps in a row and it dives through the next ring."
+msgstr "横向拖动来转动珊瑚环，让鱼饵从每个缺口落下。别碰红珊瑚。连续三个缺口，它就会直接穿过下一个环。"
+
+#. data/fight_modes.json: reef_slide.name
+msgid "Reef Slide"
+msgstr "礁石滑行"
+
+#. data/fight_modes.json: reef_slide.hint
+msgid "Swipe and the fish slides until it hits the coral. Pick up pearls and reach the hook before the tide wears you down."
+msgstr "一滑，鱼就一直滑到撞上珊瑚。捡起珀尔，在潮水把你耗尽之前到达鱼钩。"
+
+#. data/fight_modes.json: line_guard.name
+msgid "Line Guard"
+msgstr "护线"
+
+#. data/fight_modes.json: line_guard.hint
+msgid "The line rises on its own. Drag the net to push driftwood and ice away from the bobber. Shove too hard and they go spinning."
+msgstr "线自己往上升。拖动网把漂木和冰块推离浮标。推太猛它们会打转。"
+
+#. data/fight_modes.json: wave_ride.name
+msgid "Wave Ride"
+msgstr "冲浪"
+
+#. data/fight_modes.json: wave_ride.hint
+msgid "A storm swell. Hold on the way down a wave to dive and pick up speed; let go to fly off the crest. Land on the far side's downslope."
+msgstr "一场风暴涌浪。在浪往下时按住，潜下去加速；松开就从浪尖飞出去。落在对面的下坡上。"
+
+#. data/fight_modes.json: cast_length.name
+msgid "Cast Length"
+msgstr "抛竿距离"
+
+#. data/fight_modes.json: cast_length.hint
+msgid "Hold to pay out line, let go to cast. Land the lure inside the ripple: the middle is best."
+msgstr "按住放线，松开抛竿。把鱼饵落在涟漪里：正中最好。"
+
+#. data/fight_modes.json: slingshot_cast.name
+msgid "Slingshot Cast"
+msgstr "弹弓抛竿"
+
+#. data/fight_modes.json: slingshot_cast.hint
+msgid "Press, drag back and let go: the lure flies the other way. Mind the wind arrow at the top."
+msgstr "按下、往后拉再松开：鱼饵会飞向反方向。注意顶部的风向箭头。"
+
+#. data/fight_modes.json: harpoon_swing.name
+msgid "Harpoon Swing"
+msgstr "鱼叉摆荡"
+
+#. data/fight_modes.json: harpoon_swing.hint
+msgid "The aim sways over the fish below. Tap to throw when it's over the fish's middle."
+msgstr "准星在下面的鱼上方摆动。当它在鱼身正中时点击投掷。"
+
+#. data/fight_modes.json: spinning_snag.name
+msgid "Spinning Snag"
+msgstr "旋转挂钩"
+
+#. data/fight_modes.json: spinning_snag.hint
+msgid "Tap to throw a hook into the spinning kelp. Never into a hook that's already there."
+msgstr "点击把鱼钩扔进旋转的海藻里。千万别扔到已经有钩的地方。"
+
+#. data/fight_modes.json: scale_colours.name
+msgid "Scale Colours"
+msgstr "鳞片颜色"
+
+#. data/fight_modes.json: scale_colours.hint
+msgid "Tap to kick the lure up. It only passes the part of each ring in its own colour; a glowing fish changes its colour."
+msgstr "点击把鱼饵往上踢。它只能穿过每个环上和它同色的部分；发光的鱼会改变它的颜色。"
+
+#. data/fight_modes.json: shadow_taps.name
+msgid "Shadow Taps"
+msgstr "影子点击"
+
+#. data/fight_modes.json: shadow_taps.hint
+msgid "Tap the dark fish shadows as they scroll down. Never the ripples, and don't let a shadow slip past."
+msgstr "黑色鱼影往下滚动时点击它们。千万别点涟漪，也别让影子溜过去。"
+
+#. data/fight_modes.json: depth_lane.name
+msgid "Depth Lane"
+msgstr "深度水道"
+
+#. data/fight_modes.json: depth_lane.hint
+msgid "Drag up and down to keep the lure inside the fish's depth lane as it scrolls in."
+msgstr "上下拖动，让鱼饵在滚动进来时保持在鱼的深度水道里。"
+
+#. data/fight_modes.json: net_sweep.name
+msgid "Net Sweep"
+msgstr "网捞"
+
+#. data/fight_modes.json: net_sweep.hint
+msgid "Swipe through the leaping fish to scoop them up; three in one swipe is a combo. Lift your finger before it touches a spiny one."
+msgstr "划过跃起的鱼把它们捞起；一划捞三条算连击。在碰到带刺的鱼之前抬起手指。"
+
+#. data/fight_modes.json: weed_cut.name
+msgid "Weed Cut"
+msgstr "割草"
+
+#. data/fight_modes.json: weed_cut.hint
+msgid "Swipe across a weed strand to cut it. Cut the last one when the swing will drop the fish into the net."
+msgstr "划过一根水草把它割断。等摆动会把鱼甩进网里时，再割最后一根。"
+
+#. data/fight_modes.json: ice_jig.name
+msgid "Ice Jig"
+msgstr "冰钓抖竿"
+
+#. data/fight_modes.json: ice_jig.hint
+msgid "Move your finger up and down to jig, as the track on the right shows. When the rod tip flashes, flick up hard. Then hold to reel and let go to ease off: the track says Slow or Faster."
+msgstr "按右边轨道所示上下移动手指来抖竿。竿梢闪光时，用力往上一甩。然后按住收线，松开放松：轨道会显示“慢”或“更快”。"
+
+#. data/fight_modes.json: knot_tying.name
+msgid "Knot Tying"
+msgstr "打结"
+
+#. data/fight_modes.json: knot_tying.hint
+msgid "Trace the knot from the green dot to the end without slipping off. It spins and squiggles: take it steady."
+msgstr "从绿点开始沿着绳结描到尽头，别滑出去。它会旋转扭动：稳着来。"
+
+#. data/fight_modes.json: crab_thieves.name
+msgid "Crab Thieves"
+msgstr "偷鱼蟹"
+
+#. data/fight_modes.json: crab_thieves.hint
+msgid "Tap the crabs as they pop out of their holes, before they take a bite of your fish."
+msgstr "螃蟹从洞里冒出来时点击它们，别让它们咬到你的鱼。"
+
+#. data/fight_modes.json: tire_it_out.name
+msgid "Tire It Out"
+msgstr "耗尽它"
+
+#. data/fight_modes.json: tire_it_out.hint
+msgid "The fish runs for open water at the top. Tap ahead of it to throw a pebble: a close splash turns it back. Throws cost stamina."
+msgstr "鱼会冲向顶部的开阔水域。在它前面点击扔一颗石子：溅起的水花离得近，它就会掉头。扔石子会消耗体力。"
+
+#. data/places.json: Sanbi.water
+msgid "Sea, harbour"
+msgstr "海，港口"
+
+#. data/places.json: Forway.name
+msgid "Forway"
+msgstr "福威"
+
+#. data/places.json: Forway.water
+#. data/places.json: Tastyleaf.water
+#. data/places.json: Ganyrami.water
+msgid "Coast"
+msgstr "海岸"
+
+#. data/places.json: Waterfall.name
+msgid "Waterfall"
+msgstr "沃特福尔"
+
+#. data/places.json: Waterfall.water
+msgid "Falls, river"
+msgstr "瀑布，河流"
+
+#. data/places.json: Cruro.name
+msgid "Cruro"
+msgstr "克鲁罗"
+
+#. data/places.json: Cruro.water
+msgid "Swamp, channels"
+msgstr "沼泽，水道"
+
+#. data/places.json: Aldemeri.name
+msgid "Aldemeri"
+msgstr "阿尔德梅里"
+
+#. data/places.json: Aldemeri.water
+msgid "None (the fallen plains)"
+msgstr "无（荒废的平原）"
+
+#. data/places.json: Tastyleaf.name
+msgid "Tastyleaf"
+msgstr "泰斯蒂利夫"
+
+#. data/places.json: Hifuna.name
+msgid "Hifuna"
+msgstr "希富纳"
+
+#. data/places.json: Hifuna.water
+msgid "None (the irradiated north)"
+msgstr "无（受辐射的北方）"
+
+#. data/places.json: Tolerideme.name
+msgid "Tolerideme"
+msgstr "托勒里德梅"
+
+#. data/places.json: Tolerideme.water
+#. data/places.json: Wingarest.water
+msgid "Lakes"
+msgstr "湖泊"
+
+#. data/places.json: Wingarest.name
+msgid "Wingarest"
+msgstr "温加雷斯特"
+
+#. data/places.json: Bahyum.name
+msgid "Bahyum"
+msgstr "巴休姆"
+
+#. data/places.json: Bahyum.water
+msgid "None (fish from Tolerideme)"
+msgstr "无（鱼来自托勒里德梅）"
+
+#. data/places.json: Flatland.name
+msgid "Flatland"
+msgstr "弗拉特兰"
+
+#. data/places.json: Fuhrair.name
+msgid "Fuhrair"
+msgstr "弗莱尔"
+
+#. data/places.json: Fuhrair.water
+msgid "Big lake (north end)"
+msgstr "大湖（北端）"
+
+#. data/places.json: Old Fuhrair.name
+msgid "Old Fuhrair"
+msgstr "旧弗莱尔"
+
+#. data/places.json: Old Fuhrair.water
+#. data/places.json: Freeish.water
+msgid "Rivers"
+msgstr "河流"
+
+#. data/places.json: Gandew.name
+msgid "Gandew"
+msgstr "甘杜"
+
+#. data/places.json: Gandew.water
+msgid "None (desert)"
+msgstr "无（沙漠）"
+
+#. data/places.json: Sundeath.name
+msgid "Sundeath"
+msgstr "桑德斯"
+
+#. data/places.json: Sundeath.water
+msgid "None (desert edge)"
+msgstr "无（沙漠边缘）"
+
+#. data/places.json: SweetLake.name
+msgid "SweetLake"
+msgstr "斯威特莱克"
+
+#. data/places.json: Blood.name
+msgid "Blood"
+msgstr "布拉德"
+
+#. data/places.json: Blood.water
+msgid "Rivers, mountain lakes"
+msgstr "河流，山湖"
+
+#. data/places.json: Freeish.name
+msgid "Freeish"
+msgstr "弗里伊什"
+
+#. data/places.json: Ganyrami.name
+msgid "Ganyrami"
+msgstr "加尼拉米"
+
+#. data/places.json: Deltacross.water
+msgid "River delta"
+msgstr "河口三角洲"
+
+#. data/places.json: Triangle.name
+msgid "Triangle"
+msgstr "特赖安格尔"
+
+#. data/places.json: Triangle.water
+msgid "Stormy coast"
+msgstr "风暴海岸"
+
+#. data/places.json: Endlessfog.name
+#. data/spots.json: endlessfog.name
+msgid "Endlessfog"
+msgstr "恩德莱斯福格"
+
+#. data/places.json: Endlessfog.water
+msgid "Open sea, island"
+msgstr "开阔海域，岛屿"
+
+#. data/places.json: Endlessboil.name
+msgid "Endlessboil"
+msgstr "恩德莱斯博伊尔"
+
+#. data/places.json: Endlessboil.water
+msgid "A boiling lake"
+msgstr "沸腾的湖"
+
+#. data/spots.json: sanbi_docks.name
+msgid "Sanbi docks"
+msgstr "桑比码头"
+
+#. data/spots.json: sanbi_bay.name
+msgid "Sanbi bay"
+msgstr "桑比湾"
+
+#. data/spots.json: boats.shore.name
+msgid "From the shore"
+msgstr "在岸边"
+
+#. data/spots.json: boats.rowboat.name
+msgid "Rowboat"
+msgstr "划艇"
+
+#. data/spots.json: boats.skiff.name
+msgid "Sail skiff"
+msgstr "帆船"
+
+#. data/spots.json: boats.sanbi_boat.name
+msgid "Sanbi fishing boat"
+msgstr "桑比渔船"
+
+#. data/balls.json: sapphire (count)
+#, c-format
+msgid "%d sapphire"
+msgid_plural "%d sapphires"
+msgstr[0] "%d 萨菲尔"
+
+#. data/balls.json: aquamarine (count)
+#, c-format
+msgid "%d aquamarine"
+msgid_plural "%d aquamarines"
+msgstr[0] "%d 阿夸马林"
+
+#. data/balls.json: amethyst (count)
+#, c-format
+msgid "%d amethyst"
+msgid_plural "%d amethysts"
+msgstr[0] "%d 阿米西斯特"
+
+#. data/inns.json: pearl.name
+msgid "Pearl inn"
+msgstr "珀尔旅店"
+
+#. data/inns.json: pearl.about
+msgid "A straw bed and bread."
+msgstr "一张草床和面包。"
+
+#. data/inns.json: amethyst.name
+msgid "Amethyst inn"
+msgstr "阿米西斯特旅店"
+
+#. data/inns.json: amethyst.about
+msgid "A real bed and a hot meal."
+msgstr "一张真正的床和一顿热饭。"
+
+#. data/inns.json: amethyst.buff.name
+msgid "Well fed"
+msgstr "吃饱了"
+
+#. data/inns.json: aquamarine.name
+msgid "Aquamarine inn"
+msgstr "阿夸马林旅店"
+
+#. data/inns.json: aquamarine.about
+msgid "A private room and a feast."
+msgstr "一间单人房和一桌大餐。"
+
+#. data/inns.json: aquamarine.buff.name
+msgid "Well rested"
+msgstr "休息充足"
+
+#. data/inns.json: sapphire.name
+msgid "Sapphire inn"
+msgstr "萨菲尔旅店"
+
+#. data/inns.json: sapphire.about
+msgid "The finest suite and a royal banquet."
+msgstr "最好的套房，外加一场皇家盛宴。"
+
+#. data/inns.json: sapphire.buff.name
+msgid "Pampered"
+msgstr "备受宠爱"
+
+#. data/calendar.json: month (a name: written by sound)
+msgid "Asa"
+msgstr "阿萨"
+
+#. data/calendar.json: season
+msgid "Spring"
+msgstr "春"
+
+#. data/calendar.json: month (a name: written by sound)
+msgid "Paulin"
+msgstr "保林"
+
+#. data/calendar.json: season
+msgid "Summer"
+msgstr "夏"
+
+#. data/calendar.json: month (a name: written by sound)
+msgid "Moacir"
+msgstr "莫阿西尔"
+
+#. data/calendar.json: season
+msgid "Fall"
+msgstr "秋"
+
+#. data/calendar.json: month (a name: written by sound)
+msgid "Adrian"
+msgstr "阿德里安"
+
+#. data/calendar.json: season
+msgid "Winter"
+msgstr "冬"
+
+#. data/calendar.json: weekday (a name: written by sound)
+msgid "Freeday"
+msgstr "弗里日"
+
+#. data/calendar.json: weekday (a name: written by sound)
+msgid "Tollday"
+msgstr "托尔日"
+
+#. data/calendar.json: weekday (a name: written by sound)
+msgid "Sannday"
+msgstr "桑日"
+
+#. data/calendar.json: weekday (a name: written by sound)
+msgid "Gannday"
+msgstr "甘日"
+
+#. data/calendar.json: weekday (a name: written by sound)
+msgid "Forrday"
+msgstr "福日"
+
+#. data/calendar.json: era (After Ganyrami)
+msgid "A.G."
+msgstr "A.G."
+
+#. data/weather.json: weather clear
+msgid "Clear"
+msgstr "晴"
+
+#. data/weather.json: weather cloudy
+msgid "Cloudy"
+msgstr "多云"
+
+#. data/weather.json: weather rain
+msgid "Rain"
+msgstr "雨"
+
+#. data/weather.json: weather storm
+msgid "Storm"
+msgstr "风暴"
+
+#. data/weather.json: weather fog
+msgid "Fog"
+msgstr "雾"
+
+#. data/weather.json: weather snow
+msgid "Snow"
+msgstr "雪"
+
+#. data/roundies.json: cocona_shell.name
+msgid "Cocona shell"
+msgstr "科科纳壳"
+
+#. data/roundies.json: cocona_shell.about
+msgid "Drinks in the cities come in these; when you're done, you let it float away downstream."
+msgstr "城里的饮料就装在这里面；喝完了，就让它顺流漂走。"
+
+#. data/roundies.json: steen_stick.name
+msgid "Steen stick"
+msgstr "斯廷茎"
+
+#. data/roundies.json: steen_stick.about
+msgid "Sanbi folk chew the stems to pass the time. This one is barely chewed."
+msgstr "桑比人嚼它的茎来打发时间。这根几乎没被嚼过。"
+
+#. data/roundies.json: winga_feather.name
+msgid "Winga feather"
+msgstr "温加羽毛"
+
+#. data/roundies.json: winga_feather.about
+msgid "From a Winga, the birds that carry Forway's mail."
+msgstr "来自温加，就是替福威送信的鸟。"
+
+#. data/roundies.json: roundie_hair.name
+msgid "White Roundie hair strand"
+msgstr "一缕怀特朗迪毛"
+
+#. data/roundies.json: roundie_hair.about
+msgid "From its own neck. Nari Gel is made with these."
+msgstr "来自它自己的脖子。纳里凝胶就是用这个做的。"
+
+#. data/roundies.json: old_sigil.name
+msgid "Old sigil"
+msgstr "古老印章"
+
+#. data/roundies.json: old_sigil.about
+msgid "Its logograms say it was made before 987 A.G. Some people collect these."
+msgstr "上面的语标文字说它是在 987 A.G. 之前制成的。有人专门收藏这种东西。"
+
+#. data/backpack.json: bags.woven.name
+msgid "Woven backpack"
+msgstr "编织背包"
+
+#. data/backpack.json: bags.woven.about
+msgid "Holds 4 Sanbi."
+msgstr "能装 4 条桑比。"
+
+#. data/backpack.json: bags.canvas.name
+msgid "Canvas backpack"
+msgstr "帆布背包"
+
+#. data/backpack.json: bags.canvas.about
+msgid "Holds 6 Sanbi."
+msgstr "能装 6 条桑比。"
+
+#. data/backpack.json: bags.leather.name
+msgid "Leather backpack"
+msgstr "皮背包"
+
+#. data/backpack.json: bags.leather.about
+msgid "Holds 8 Sanbi."
+msgstr "能装 8 条桑比。"
+
+#. data/backpack.json: bags.oilskin.name
+msgid "Oilskin backpack"
+msgstr "油布背包"
+
+#. data/backpack.json: bags.oilskin.about
+msgid "Holds 12 Sanbi."
+msgstr "能装 12 条桑比。"
+
+#. data/backpack.json: bags.voyager.name
+msgid "Voyager's backpack"
+msgstr "旅行者背包"
+
+#. data/backpack.json: bags.voyager.about
+msgid "Holds 13 Sanbi, the most a fisher can carry."
+msgstr "能装 13 条桑比，渔夫最多也就背得了这么多。"
+
+#. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Out you go. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ou’ya’go’"
+msgstr "去’吧’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Go on, bite. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "G’on’—bi’e’"
+msgstr "快’—咬’啊’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Let's see what bites. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Le’s’se’wha’bi’es’"
+msgstr "瞧’瞧’啥’咬’钩’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (cast). It means: (coughs) Casting. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "*cough* …ca’in’"
+msgstr "*咳嗽* …甩’竿’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (wait). It means: (chews his stick) Mm. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "*chew* …mm’"
+msgstr "*嚼* …嗯’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (wait). It means: The fish are sleeping too. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Fis’ar’slee’pin’too’"
+msgstr "鱼’也’在’睡’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (wait). It means: Waiting... waiting... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Wa’in’…wa’in’…"
+msgstr "等’着’…等’着’…"
+
+#. data/sinoi_lines.json: Sinoi mumbles (wait). It means: Should have stayed in bed. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Shou’ve’stay’d’in’bed’"
+msgstr "该’躺’床’上’的’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (wait). It means: (spits) Take your time. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "*spits* …tak’yer’tim’"
+msgstr "*啐* …慢’慢’来’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (wait). It means: My back aches. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ma’back’ache’"
+msgstr "俺’腰’疼’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Got you! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "GOT’CHA’!"
+msgstr "逮’住’了’！"
+
+#. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Hah! Hooked! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Hah’! Hoo’d’!"
+msgstr "哈’！上’钩’了’！"
+
+#. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Come here! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "C’mere’!"
+msgstr "过’来’！"
+
+#. data/sinoi_lines.json: Sinoi mumbles (strain). It means: Ugh, a strong one. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ugh’—stron’un’"
+msgstr "呃’—劲’儿’真’大’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (strain). It means: Don't you dare... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Do’n’yo’DAR’…"
+msgstr "你’敢’…"
+
+#. data/sinoi_lines.json: Sinoi mumbles (strain). It means: My arms... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ma’ar’s’…"
+msgstr "俺’胳’膊’…"
+
+#. data/sinoi_lines.json: Sinoi mumbles (strain). It means: Stay put! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "STA’PUT’!"
+msgstr "别’动’！"
+
+#. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Good fish. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Goo’fis’"
+msgstr "好’鱼’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (catch). It means: That'll sell. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Tha’ll’sell’"
+msgstr "能’卖’钱’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Dinner. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Din’er’"
+msgstr "晚’饭’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Not bad. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "No’bad’"
+msgstr "不’赖’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Into the bag with you. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "In’th’bag’wi’ya’"
+msgstr "进’袋’子’去’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (big). It means: Whoa, a big one! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "WHOA’—bi’un’!"
+msgstr "哇’—大’家’伙’！"
+
+#. data/sinoi_lines.json: Sinoi mumbles (big). It means: Worth more than a single ball. (He said 'I'm not paying a single ball' the same way in Vol. 2.) Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Wor’mor’n’a’sin’bal’"
+msgstr "值’不’止’一’个’球’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (lost). It means: Ugh, it slipped. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ugh’—slip’d’"
+msgstr "呃’—溜’了’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (lost). It means: Fine. Go on, then. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "FIN’. G’on’ then’"
+msgstr "行’。走’吧’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (lost). It means: (spits) Next time. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "*spits* …ne’time’"
+msgstr "*啐* …下’回’"
+
+#. data/achievements.json: first_bite.name
+msgid "First Bite"
+msgstr "初次咬钩"
+
+#. data/achievements.json: first_bite.about
+msgid "Catch your first fish."
+msgstr "钓到你的第一条鱼。"
+
+#. data/achievements.json: full_net.name
+msgid "Full Net"
+msgstr "满网"
+
+#. data/achievements.json: full_net.about
+msgid "Catch 50 fish."
+msgstr "钓到 50 条鱼。"
+
+#. data/achievements.json: old_hand.name
+msgid "Old Hand"
+msgstr "老手"
+
+#. data/achievements.json: old_hand.about
+msgid "Catch 500 fish."
+msgstr "钓到 500 条鱼。"
+
+#. data/achievements.json: night_shift.name
+msgid "Night Shift"
+msgstr "夜班"
+
+#. data/achievements.json: night_shift.about
+msgid "Catch a fish at night."
+msgstr "在夜里钓到一条鱼。"
+
+#. data/achievements.json: hash_hunter.name
+msgid "Hash Hunter"
+msgstr "哈什猎手"
+
+#. data/achievements.json: hash_hunter.about
+msgid "Catch a Hash fish."
+msgstr "钓到一条哈什鱼。"
+
+#. data/achievements.json: trophy_wall.name
+msgid "Trophy Wall"
+msgstr "战利品墙"
+
+#. data/achievements.json: trophy_wall.about
+msgid "Catch 10 Hash fish."
+msgstr "钓到 10 条哈什鱼。"
+
+#. data/achievements.json: namesake.name
+msgid "Namesake"
+msgstr "同名之鱼"
+
+#. data/achievements.json: namesake.about
+msgid "Catch a Sanbi."
+msgstr "钓到一条桑比。"
+
+#. data/achievements.json: lukewarm_catch.name
+msgid "Lukewarm Catch"
+msgstr "温吞的收获"
+
+#. data/achievements.json: lukewarm_catch.about
+msgid "Catch a Fihi."
+msgstr "钓到一条菲希。"
+
+#. data/achievements.json: every_fin.name
+msgid "Every Fin"
+msgstr "一鳍不落"
+
+#. data/achievements.json: every_fin.about
+msgid "Catch every kind of fish."
+msgstr "钓到每一种鱼。"
+
+#. data/achievements.json: first_sale.name
+msgid "First Sale"
+msgstr "第一笔买卖"
+
+#. data/achievements.json: first_sale.about
+msgid "Sell a fish at a market."
+msgstr "在市场卖出一条鱼。"
+
+#. data/achievements.json: amethyst_purse.name
+msgid "Amethyst Purse"
+msgstr "阿米西斯特钱袋"
+
+#. data/achievements.json: amethyst_purse.about
+msgid "Hold an amethyst's worth: 50 pearls."
+msgstr "攒够一个阿米西斯特的钱：50 珀尔。"
+
+#. data/achievements.json: aquamarine_purse.name
+msgid "Aquamarine Purse"
+msgstr "阿夸马林钱袋"
+
+#. data/achievements.json: aquamarine_purse.about
+msgid "Hold an aquamarine's worth: 500 pearls."
+msgstr "攒够一个阿夸马林的钱：500 珀尔。"
+
+#. data/achievements.json: sapphire_purse.name
+msgid "Sapphire Purse"
+msgstr "萨菲尔钱袋"
+
+#. data/achievements.json: sapphire_purse.about
+msgid "Hold a sapphire's worth: 5,000 pearls."
+msgstr "攒够一个萨菲尔的钱：5,000 珀尔。"
+
+#. data/achievements.json: wanderer.name
+msgid "Wanderer"
+msgstr "漫游者"
+
+#. data/achievements.json: wanderer.about
+msgid "Visit 5 places."
+msgstr "去过 5 个地方。"
+
+#. data/achievements.json: every_port.name
+msgid "Every Port"
+msgstr "遍访各港"
+
+#. data/achievements.json: every_port.about
+msgid "Visit every place Sinoi can go."
+msgstr "去过西诺伊能去的每一个地方。"
+
+#. data/achievements.json: long_haul.name
+msgid "Long Haul"
+msgstr "长途跋涉"
+
+#. data/achievements.json: long_haul.about
+msgid "Travel 100 circles."
+msgstr "旅行 100 圈。"
+
+#. data/achievements.json: seasoned.name
+msgid "Seasoned"
+msgstr "老练"
+
+#. data/achievements.json: seasoned.about
+msgid "Reach level 5."
+msgstr "达到 5 级。"
+
+#. data/achievements.json: master_fisher.name
+msgid "Master Fisher"
+msgstr "渔夫大师"
+
+#. data/achievements.json: master_fisher.about
+msgid "Reach level 10."
+msgstr "达到 10 级。"
+
+#. data/achievements.json: bounty_paid.name
+msgid "Bounty Paid"
+msgstr "赏金到手"
+
+#. data/achievements.json: bounty_paid.about
+msgid "Hand in a Hash bounty at a Forway embassy."
+msgstr "在福威大使馆交一次哈什悬赏。"
+
+#. data/achievements.json: debt_free.name
+msgid "Debt Free"
+msgstr "无债一身轻"
+
+#. data/achievements.json: debt_free.about
+msgid "Pay back a Forway loan."
+msgstr "还清一笔福威贷款。"
+
+#. data/achievements.json: close_call.name
+msgid "Close Call"
+msgstr "死里逃生"
+
+#. data/achievements.json: close_call.about
+msgid "Pay back a loan shark."
+msgstr "还清一笔高利贷。"
+
+#. data/achievements.json: royal_treatment.name
+msgid "Royal Treatment"
+msgstr "皇家待遇"
+
+#. data/achievements.json: royal_treatment.about
+msgid "Stay at a sapphire inn."
+msgstr "入住一次萨菲尔旅店。"
+
+#. data/achievements.json: under_the_stars.name
+msgid "Under the Stars"
+msgstr "星空之下"
+
+#. data/achievements.json: under_the_stars.about
+msgid "Sleep outside."
+msgstr "睡在外面。"
+
+#. data/achievements.json: first_week.name
+msgid "First Week"
+msgstr "第一周"
+
+#. data/achievements.json: first_week.about
+msgid "Reach day 7."
+msgstr "到达第 7 天。"
+
+#. data/achievements.json: a_month_out.name
+msgid "A Month Out"
+msgstr "出门一个月"
+
+#. data/achievements.json: a_month_out.about
+msgid "Reach day 30."
+msgstr "到达第 30 天。"
+
+#. data/achievements.json: roundie_friend.name
+msgid "Roundie Friend"
+msgstr "朗迪之友"
+
+#. data/achievements.json: roundie_friend.about
+msgid "Give a White Roundie a fish."
+msgstr "给怀特朗迪一条鱼。"
+
+#. data/achievements.json: festival_friend.name
+msgid "Festival Friend"
+msgstr "节日之友"
+
+#. data/achievements.json: festival_friend.about
+msgid "Give a White Roundie a fish at the festival in Freeish."
+msgstr "在弗里伊什的节日上给怀特朗迪一条鱼。"
+
+#. data/achievements.json: trinket_collector.name
+msgid "Trinket Collector"
+msgstr "小玩意收藏家"
+
+#. data/achievements.json: trinket_collector.about
+msgid "Get every kind of trinket from the White Roundies."
+msgstr "从怀特朗迪那里集齐每一种小玩意。"
+
+#. data/credits.json: tagline (the text the main menu's Share sends)
+msgid "An active, touch-first pixel-art fishing game set in the world of #HusbandOutWorld."
+msgstr "一款以动作为主、为触屏打造的像素风钓鱼游戏，故事发生在 #HusbandOutWorld 的世界里。"
+
+#. data/credits.json: support_text
+msgid "Brought to you by Deovandski, author of the #HusbandOutWorld series and CEO/Founder of Wizard Deo Solutions. Have fun! If you want to support me, buy the eBooks on Amazon, or host a West March D&D campaign using the World Lore."
+msgstr "由 Deovandski 为你呈现，他是 #HusbandOutWorld 系列的作者，也是 Wizard Deo Solutions 的 CEO 兼创始人。玩得开心！如果你想支持我，请在 Amazon 购买电子书，或者使用世界观主持一场韦斯特马奇式的 D&D 战役。"
+
+#. data/credits.json: support_screen.maker
+msgid "Brought to you by Deovandski, CEO/Founder of Wizard Deo Solutions, and Author of #HusbandOutWorld series!"
+msgstr "由 Wizard Deo Solutions 的 CEO 兼创始人、#HusbandOutWorld 系列作者 Deovandski 为你呈现！"
+
+#. data/credits.json: support_screen.series
+msgid "You can read everything for free on the official website! If you want to support the series, buy the eBooks on Amazon! Also spreading the word around is greatly appreciated! That's all we ask :)"
+msgstr "你可以在官方网站上免费阅读全部内容！如果你想支持这个系列，请在 Amazon 购买电子书！帮忙宣传也非常感谢！我们只求这些 :)"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Made by people"
+msgstr "由人创作"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The #HusbandOutWorld world: its lore, places, characters and names (Deovandski)."
+msgstr "#HusbandOutWorld 的世界：它的设定、地点、角色和名字（Deovandski）。"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The series art (Mitsukiven and Feiourm)."
+msgstr "系列插画（Mitsukiven 和 Feiourm）。"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The game's idea, its rules and every design decision (Deovandski)."
+msgstr "游戏的创意、规则和每一个设计决定（Deovandski）。"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The final art, drawn by the illustrator over the placeholders."
+msgstr "最终美术，由画师在占位图上绘制。"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Directing, playtesting and approving every change (Deovandski)."
+msgstr "指导、试玩并批准每一处改动（Deovandski）。"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Made with AI (Claude)"
+msgstr "借助 AI 制作（Claude）"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The game's code and tests, the website and the build."
+msgstr "游戏的代码和测试、网站以及构建流程。"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The research, and the drafts of the white paper and the illustrator brief."
+msgstr "调研，以及白皮书和画师简报的草稿。"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The placeholder art and sound effects, made in code until the final versions arrive."
+msgstr "占位美术和音效，在正式版本到来前用代码制作。"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The website's translations, marked as AI-translated."
+msgstr "网站的翻译，标注为 AI 翻译。"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Made with AI by Deovandski"
+msgstr "由 Deovandski 借助 AI 制作"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The music: his own tracks, made with Suno, an AI music generator."
+msgstr "音乐：他自己的曲子，用 AI 音乐生成器 Suno 制作。"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "AI Disclosure"
+msgstr "AI 声明"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "This project is built with an AI assistant, Claude (by Anthropic), working under the direction of Deovandski Skibinski Junior. This page says plainly which parts are human work, which parts the AI wrote, and how the two fit together. It follows the same approach as the Vraki West March Campaign's disclosure."
+msgstr "本项目由 AI 助手 Claude（Anthropic 出品）在 Deovandski Skibinski Junior 的指导下构建。本页清楚说明哪些部分是人的作品、哪些部分由 AI 编写，以及两者如何结合。它沿用了 Vraki West March Campaign 声明的做法。"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "At a glance"
+msgstr "一览"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "In more detail"
+msgstr "详细说明"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The world is human-made. The #HusbandOutWorld world, its lore, kingdoms, characters and names come from Deovandski Skibinski Junior. The series illustrations are by Mitsukiven and Feiourm."
+msgstr "世界是人创造的。#HusbandOutWorld 的世界、设定、王国、角色和名字都出自 Deovandski Skibinski Junior。系列插画由 Mitsukiven 和 Feiourm 绘制。"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The game concept and design decisions are human. Deovandski set the concept (an active, touch-first fishing game in the world of Vraki), the rules (no seasons, day and night only as play time, no idle play, free with no ads or purchases, the fish-naming method) and every design decision recorded in the white paper (the fight box, one-to-two-finger play, the shadow pad and then the one box with an offset cursor, forgiveness settings, bait and tackle as the intended counter, the main loop, markets, loans and Hash fish)."
+msgstr "游戏概念和设计决定出自人。Deovandski 确定了概念（一款在弗拉基世界里、以动作为主、为触屏打造的钓鱼游戏）、规则（没有季节、昼夜只作为游戏时间、没有放置玩法、免费且没有广告或内购、鱼的命名方法），以及白皮书中记录的每一个设计决定（搏斗框、一到两根手指操作、影子触控板以及后来带偏移光标的单一框、宽容设置、以鱼饵和钓具作为预期的应对手段、主循环、市场、贷款和哈什鱼）。"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Much of the code and writing is AI-assisted. The research, the white paper drafts, the illustrator brief, the Godot code, the website and the build workflows were written by Claude following Deovandski's direction."
+msgstr "大部分代码和文字由 AI 协助完成。调研、白皮书草稿、画师简报、Godot 代码、网站和构建工作流都是 Claude 按照 Deovandski 的指导编写的。"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Placeholder art and sound are made by the AI; final art is human. During pre-production, Claude draws the placeholder sprites, backgrounds and the intro webcomic in code (tools/mock_art.py, tools/world_map.py) and makes the placeholder sound effects in code too (tools/sound_gen.py; it made placeholder music as well, until Deovandski's tracks replaced it). The money icons are the series' own ball art, scaled down by code (tools/ball_icons.py). The project's illustrator draws the final art over those templates. In the game, Debug › Assets and Debug › Sounds show a light for every piece: AI (a placeholder), Illustrator WIP or Done!"
+msgstr "占位美术和声音由 AI 制作；最终美术由人完成。在前期制作阶段，Claude 用代码绘制占位精灵、背景和开场网络漫画（tools/mock_art.py、tools/world_map.py），也用代码制作占位音效（tools/sound_gen.py；它也做过占位音乐，直到被 Deovandski 的曲子取代）。货币图标是系列自己的球的美术，由代码缩小而成（tools/ball_icons.py）。项目的画师在这些模板上绘制最终美术。在游戏里，调试 › 素材 和 调试 › 声音 会为每一件作品显示一盏灯：AI（占位）、画师制作中 或 完成！"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The soundtrack is AI-generated, by Deovandski. He makes all of the game's music with Suno, an AI music generator, and picks where each track plays."
+msgstr "配乐由 AI 生成，出自 Deovandski 之手。他用 AI 音乐生成器 Suno 制作游戏的全部音乐，并挑选每首曲子在哪里播放。"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The photos and series art on the game's Support us screen are Deovandski's own photo and the series' illustration, not AI."
+msgstr "游戏“支持我们”页面上的照片和系列美术，是 Deovandski 本人的照片和系列插画，不是 AI 生成的。"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Translations are AI-written. The website's translations are written by Claude ahead of time, and every translated page says so in a banner."
+msgstr "翻译由 AI 撰写。网站的翻译由 Claude 提前写好，每个翻译页面都在横幅中注明了这一点。"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "A human decides. Deovandski directs the work, reviews it and chooses what is committed. If something here contradicts the #HusbandOutWorld series, the series wins: please open an issue."
+msgstr "由人做决定。Deovandski 指导工作、审阅成果，并选择提交哪些内容。如果这里的内容与 #HusbandOutWorld 系列相矛盾，以系列为准：请提交一个 issue。"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Attribution statement"
+msgstr "署名声明"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "AI system: Claude, a large language model by Anthropic, used as an assistant with access to this repository and the #HusbandOutWorld repositories (from November 2026)."
+msgstr "AI 系统：Claude，Anthropic 开发的大型语言模型，作为助手使用，可访问本仓库和 #HusbandOutWorld 的仓库（自 2026 年 11 月起）。"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Human contribution: the world, lore and characters; the series art; the game concept, requirements and design decisions; direction, playtesting and approval of the work; final art (illustrator)."
+msgstr "人的贡献：世界、设定和角色；系列美术；游戏概念、需求和设计决定；对工作的指导、试玩和批准；最终美术（画师）。"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "AI contribution: market and technical research; drafting the white paper and the illustrator brief; writing the Godot project, tests, website and workflows; placeholder art, sounds and music; the website's translations."
+msgstr "AI 的贡献：市场和技术调研；起草白皮书和画师简报；编写 Godot 项目、测试、网站和工作流；占位美术、声音和音乐；网站的翻译。"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "AI system (music): Suno, an AI music generator, used by Deovandski to make the soundtrack (from December 2026)."
+msgstr "AI 系统（音乐）：Suno，一款 AI 音乐生成器，Deovandski 用它制作配乐（自 2026 年 12 月起）。"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Accountability: Deovandski Skibinski Junior."
+msgstr "责任人：Deovandski Skibinski Junior。"

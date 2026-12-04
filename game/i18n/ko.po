@@ -1,0 +1,3386 @@
+# Sinoi the Fisherman: the game's strings in 한국어.
+# Written with tools/game_i18n.py from messages.pot (#212); see CLAUDE.md, "Translations".
+msgid ""
+msgstr ""
+"Project-Id-Version: Sinoi the Fisherman\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: scripts/achievements_screen.gd
+#: scripts/ai_info_screen.gd
+#: scripts/play_map.gd
+#: scripts/support_screen.gd
+msgid "< Home"
+msgstr "< 홈"
+
+#: scripts/achievements_screen.gd
+#: scripts/main.gd
+msgid "Achievements"
+msgstr "업적"
+
+#: scripts/achievements_screen.gd
+#, c-format
+msgid "%d of %d"
+msgstr "%d / %d"
+
+#: scripts/achievements_screen.gd
+#, c-format
+msgid "Unlocked %s"
+msgstr "%s 달성"
+
+#: scripts/ai_disclosure_screen.gd
+msgid "< AI info"
+msgstr "< AI 정보"
+
+#: scripts/ai_disclosure_screen.gd
+msgid "Open it on the website"
+msgstr "웹사이트에서 열기"
+
+#: scripts/ai_info_screen.gd
+#: scripts/main.gd
+msgid "AI info"
+msgstr "AI 정보"
+
+#: scripts/ai_info_screen.gd
+msgid "This game is made by people, with help from an AI assistant, Claude (by Anthropic). In short:"
+msgstr "이 게임은 사람이 만들었고, AI 어시스턴트 Claude(Anthropic 제작)가 도왔습니다. 요약하면:"
+
+#: scripts/ai_info_screen.gd
+msgid "Read the full AI disclosure"
+msgstr "AI 고지 전문 읽기"
+
+#: scripts/assets_screen.gd
+#: scripts/debug_menu.gd
+#: scripts/journal_screen.gd
+#: scripts/sounds_screen.gd
+#: scripts/ui/ui_parts.gd
+#: scripts/world_map.gd
+msgid "< Back"
+msgstr "< 뒤로"
+
+#: scripts/assets_screen.gd
+msgid "Assets"
+msgstr "에셋"
+
+#: scripts/assets_screen.gd
+#, c-format
+msgid "AI %d · WIP %d · Done %d"
+msgstr "AI %d · 작업 중 %d · 완료 %d"
+
+#: scripts/assets_screen.gd
+#, c-format
+msgid "%s (%d)"
+msgstr "%s (%d)"
+
+#: scripts/assets_screen.gd
+#: scripts/play_map.gd
+#: scripts/trip_screen.gd
+msgid "Night"
+msgstr "밤"
+
+#: scripts/assets_screen.gd
+#: scripts/play_map.gd
+#: scripts/trip_screen.gd
+msgid "Day"
+msgstr "낮"
+
+#: scripts/assets_screen.gd
+msgid "No art here yet"
+msgstr "아직 아트가 없습니다"
+
+#: scripts/assets_screen.gd
+#, c-format
+msgid "%d frame"
+msgid_plural "%d frames"
+msgstr[0] "%d 프레임"
+
+#: scripts/autoload/achievement_toasts.gd
+msgid "Achievement unlocked"
+msgstr "업적 달성"
+
+#: scripts/autoload/save_manager.gd
+msgid "That file is too big to be a save."
+msgstr "파일이 너무 커서 세이브일 수 없습니다."
+
+#: scripts/autoload/save_manager.gd
+msgid "That file isn't valid save data (not JSON)."
+msgstr "올바른 세이브 데이터가 아닙니다(JSON이 아님)."
+
+#: scripts/autoload/save_manager.gd
+msgid "That JSON isn't a Sinoi the Fisherman save."
+msgstr "이 JSON은 Sinoi the Fisherman 세이브가 아닙니다."
+
+#: scripts/autoload/save_manager.gd
+msgid "That save has no version number."
+msgstr "이 세이브에는 버전 번호가 없습니다."
+
+#: scripts/autoload/save_manager.gd
+msgid "That save comes from a newer version of the game. Update the game first."
+msgstr "더 새로운 버전의 세이브입니다. 먼저 게임을 업데이트하세요."
+
+#: scripts/autoload/save_manager.gd
+msgid "Save loaded."
+msgstr "세이브를 불러왔습니다."
+
+#: scripts/autoload/save_manager.gd
+#, c-format
+msgid "Save downloaded as %s."
+msgstr "세이브를 %s(으)로 내려받았습니다."
+
+#: scripts/autoload/save_manager.gd
+#: scripts/debug_menu.gd
+msgid "Export save"
+msgstr "세이브 내보내기"
+
+#: scripts/autoload/save_manager.gd
+msgid "JSON save"
+msgstr "JSON 세이브"
+
+#: scripts/autoload/save_manager.gd
+msgid "Export cancelled."
+msgstr "내보내기를 취소했습니다."
+
+#: scripts/autoload/save_manager.gd
+msgid "Save exported."
+msgstr "세이브를 내보냈습니다."
+
+#: scripts/autoload/save_manager.gd
+msgid "Save copied to the clipboard. Paste it into a .json file to keep it."
+msgstr "세이브를 클립보드에 복사했습니다. .json 파일에 붙여 넣어 보관하세요."
+
+#: scripts/autoload/save_manager.gd
+#: scripts/debug_menu.gd
+msgid "Import save"
+msgstr "세이브 가져오기"
+
+#: scripts/autoload/save_manager.gd
+msgid "Import cancelled."
+msgstr "가져오기를 취소했습니다."
+
+#: scripts/autoload/save_manager.gd
+msgid "Couldn't open that file. Try copying the save text and using Paste save."
+msgstr "그 파일을 열 수 없습니다. 세이브 텍스트를 복사해서 '세이브 붙여넣기'를 써 보세요."
+
+#: scripts/backpack/backpack_view.gd
+msgid "No room to turn it here"
+msgstr "여기서는 돌릴 자리가 없어요"
+
+#: scripts/backpack/backpack_view.gd
+msgid "It doesn't fit there"
+msgstr "거기엔 안 들어가요"
+
+#: scripts/backpack/backpack_view.gd
+msgid "Nothing in hand"
+msgstr "손에 든 게 없음"
+
+#: scripts/backpack/backpack_view.gd
+#, c-format
+msgid "+%d more"
+msgstr "+%d개 더"
+
+#: scripts/backpack/pack_overlay.gd
+#: scripts/backpack_test.gd
+msgid "Turn"
+msgstr "돌리기"
+
+#: scripts/backpack/pack_overlay.gd
+#: scripts/backpack_test.gd
+#: scripts/trip_screen.gd
+msgid "Throw back"
+msgstr "놓아주기"
+
+#: scripts/backpack/pack_overlay.gd
+#: scripts/barter_screen.gd
+#: scripts/ui/settings_panel.gd
+msgid "Done"
+msgstr "완료"
+
+#: scripts/backpack/pack_overlay.gd
+#, c-format
+msgid "Backpack %d/%d cells"
+msgstr "배낭 %d/%d칸"
+
+#: scripts/backpack/pack_overlay.gd
+msgid "Drag the fish into the backpack, or throw it back."
+msgstr "물고기를 배낭에 넣거나 놓아주세요."
+
+#: scripts/backpack_test.gd
+#, c-format
+msgid "Backpack %d x %d"
+msgstr "배낭 %d × %d"
+
+#: scripts/backpack_test.gd
+#, c-format
+msgid "Add %s"
+msgstr "%s 추가"
+
+#: scripts/backpack_test.gd
+msgid "Empty"
+msgstr "비우기"
+
+#: scripts/backpack_test.gd
+msgid "Drag it into the backpack"
+msgstr "배낭으로 끌어다 놓으세요"
+
+#: scripts/backpack_test.gd
+#, c-format
+msgid "%d/%d cells, about"
+msgstr "%d/%d칸, 약"
+
+#: scripts/backpack_test.gd
+#: scripts/fish_test.gd
+#: scripts/touch_test.gd
+msgid "Results copied"
+msgstr "결과 복사됨"
+
+#: scripts/balls.gd
+#, c-format
+msgid "%.1f pearls"
+msgstr "%.1f 펄"
+
+#: scripts/balls.gd
+#, c-format
+msgid "%d pearl"
+msgid_plural "%d pearls"
+msgstr[0] "%d 펄"
+
+#: scripts/barter_screen.gd
+#: scripts/calendar_screen.gd
+#: scripts/embassy_screen.gd
+#: scripts/inn_screen.gd
+#: scripts/market_screen.gd
+#: scripts/roundie_screen.gd
+#: scripts/shark_screen.gd
+#: scripts/sinoi_screen.gd
+#: scripts/trip_screen.gd
+msgid "< Map"
+msgstr "< 지도"
+
+#: scripts/barter_screen.gd
+#: scripts/play_map.gd
+msgid "Barter with a Cruro"
+msgstr "크루로와 물물교환"
+
+#: scripts/barter_screen.gd
+msgid "*grunt*"
+msgstr "*끄응*"
+
+#: scripts/barter_screen.gd
+msgid "Cruros can't talk, but this one writes. Today's trades, from his journal:"
+msgstr "크루로는 말을 못 하지만 이 녀석은 글을 쓴다. 오늘의 거래, 그의 수첩에서:"
+
+#: scripts/barter_screen.gd
+msgid "A Hash fish counts as half: not every Cruro wants to eat one. Fish he gives go in your backpack."
+msgstr "해시 물고기는 반 마리로 쳐요: 크루로가 다 먹고 싶어 하는 건 아니거든요. 그가 주는 물고기는 배낭에 들어가요."
+
+#: scripts/barter_screen.gd
+#, c-format
+msgid "%d %s for %s"
+msgstr "%d마리 %s → %s"
+
+#: scripts/barter_screen.gd
+msgid "Trade"
+msgstr "교환"
+
+#: scripts/barter_screen.gd
+#, c-format
+msgid "Have %s/%d"
+msgstr "%s/%d 보유"
+
+#: scripts/barter_screen.gd
+#, c-format
+msgid "a %s %s"
+msgstr "%s %s"
+
+#: scripts/barter_screen.gd
+#, c-format
+msgid "Traded. The %s is in your backpack's hand: pack it on the map."
+msgstr "교환 완료. %s은(는) 배낭의 손에 있어요: 지도에서 넣어 두세요."
+
+#: scripts/barter_screen.gd
+#, c-format
+msgid "Traded for the %s. %s Any market buys it."
+msgstr "%s(으)로 교환했어요. %s 어느 시장이든 사 줘요."
+
+#: scripts/bedtime.gd
+#, c-format
+msgid "Home in %s"
+msgstr "%s의 집"
+
+#: scripts/bedtime.gd
+msgid "Under the stars"
+msgstr "별빛 아래"
+
+#: scripts/bedtime.gd
+msgid "*ptoo*"
+msgstr "*퉤*"
+
+#: scripts/bedtime.gd
+#: scripts/intro.gd
+msgid "z"
+msgstr "z"
+
+#: scripts/bedtime.gd
+#: scripts/intro.gd
+msgid "Z"
+msgstr "Z"
+
+#: scripts/bedtime.gd
+msgid "Tap to wake up"
+msgstr "탭해서 일어나기"
+
+#: scripts/calendar_screen.gd
+#: scripts/play_map.gd
+msgid "Calendar"
+msgstr "달력"
+
+#: scripts/calendar_screen.gd
+msgid "Month before"
+msgstr "지난달"
+
+#: scripts/calendar_screen.gd
+msgid "Month after"
+msgstr "다음 달"
+
+#: scripts/calendar_screen.gd
+#, c-format
+msgid "%s, %d %s"
+msgstr "%s, %d %s"
+
+#: scripts/calendar_screen.gd
+#, c-format
+msgid "%d fish on %d days this month"
+msgstr "이번 달 물고기 %d마리, %d일"
+
+#: scripts/calendar_screen.gd
+msgid "No fish caught this month yet"
+msgstr "이번 달은 아직 잡은 물고기가 없어요"
+
+#: scripts/debug_menu.gd
+#: scripts/main.gd
+msgid "Debug"
+msgstr "디버그"
+
+#: scripts/debug_menu.gd
+msgid "Test screens"
+msgstr "테스트 화면"
+
+#: scripts/debug_menu.gd
+msgid "Fish test"
+msgstr "물고기 테스트"
+
+#: scripts/debug_menu.gd
+msgid "Fight box: try the modes"
+msgstr "파이트 박스: 모드 체험"
+
+#: scripts/debug_menu.gd
+msgid "Backpack test"
+msgstr "배낭 테스트"
+
+#: scripts/debug_menu.gd
+msgid "World map"
+msgstr "세계 지도"
+
+#: scripts/debug_menu.gd
+#: scripts/journal_screen.gd
+#: scripts/sinoi_screen.gd
+msgid "Journal"
+msgstr "일지"
+
+#: scripts/debug_menu.gd
+msgid "Assets: all the art"
+msgstr "에셋: 모든 아트"
+
+#: scripts/debug_menu.gd
+msgid "Intro (webcomic)"
+msgstr "인트로(웹툰)"
+
+#: scripts/debug_menu.gd
+msgid "Sounds: music and effects"
+msgstr "사운드: 음악과 효과음"
+
+#: scripts/debug_menu.gd
+msgid "Save"
+msgstr "세이브"
+
+#: scripts/debug_menu.gd
+msgid "Reset save"
+msgstr "세이브 초기화"
+
+#: scripts/debug_menu.gd
+msgid "Paste save"
+msgstr "세이브 붙여넣기"
+
+#: scripts/debug_menu.gd
+msgid "Save reset."
+msgstr "세이브를 초기화했어요."
+
+#: scripts/embassy_screen.gd
+#: scripts/play_map.gd
+msgid "Forway embassy"
+msgstr "포웨이 대사관"
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "%s embassy. Forway lends, and pays bounties on Hash fish."
+msgstr "%s 대사관. 포웨이는 돈을 빌려주고, 해시 물고기에 현상금을 줘요."
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "Closed: it's Forrday, the rest day. The embassy opens again tomorrow: %s"
+msgstr "휴관: 오늘은 포데이, 쉬는 날이에요. 대사관은 내일 다시 열어요: %s"
+
+#: scripts/embassy_screen.gd
+msgid "Forway loan"
+msgstr "포웨이 대출"
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "You owe Forway %s"
+msgstr "포웨이에 갚을 돈 %s"
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "It grows %d%% a day. %d%% of everything you sell or hand in goes to Forway until it's paid."
+msgstr "하루에 %d%%씩 늘어요. 다 갚을 때까지 팔거나 납품하는 모든 것의 %d%%가 포웨이로 가요."
+
+#: scripts/embassy_screen.gd
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Pay it all: %s"
+msgstr "전부 갚기: %s"
+
+#: scripts/embassy_screen.gd
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Pay what you have: %s"
+msgstr "있는 만큼 갚기: %s"
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "One loan at a time, %d%% a day. Until it's paid, %d%% of everything you sell or hand in goes to Forway."
+msgstr "대출은 한 번에 하나, 하루 %d%%. 다 갚을 때까지 팔거나 납품하는 모든 것의 %d%%가 포웨이로 가요."
+
+#: scripts/embassy_screen.gd
+msgid "The guard has heard about Itanema. Forway can lend you what you're short of paying the loan sharks."
+msgstr "경비병이 이타네마 소식을 들었어요. 사채업자에게 갚기에 모자란 만큼 포웨이가 빌려줄 수 있어요."
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "Borrow the ransom: %s"
+msgstr "몸값 빌리기: %s"
+
+#: scripts/embassy_screen.gd
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Borrow %s"
+msgstr "%s 빌리기"
+
+#: scripts/embassy_screen.gd
+msgid "Today's Hash bounties"
+msgstr "오늘의 해시 현상금"
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "Reward: %s"
+msgstr "보상: %s"
+
+#: scripts/embassy_screen.gd
+msgid "Paid"
+msgstr "지급 완료"
+
+#: scripts/embassy_screen.gd
+msgid "Hand in"
+msgstr "납품"
+
+#: scripts/embassy_screen.gd
+msgid "Bring one"
+msgstr "한 마리 가져오기"
+
+#: scripts/embassy_screen.gd
+msgid "New bounties every day, and every embassy posts its own."
+msgstr "현상금은 매일 바뀌고, 대사관마다 달라요."
+
+#: scripts/fight/fight_stage.gd
+msgid "Finger right on the box"
+msgstr "손가락을 박스 바로 위에"
+
+#: scripts/fight/fight_stage.gd
+msgid "Finger under the box"
+msgstr "손가락을 박스 아래에"
+
+#: scripts/fight/fight_stage.gd
+msgid "Touch under the box to start"
+msgstr "박스 아래를 눌러 시작"
+
+#: scripts/fight/fight_stage.gd
+msgid "Touch the box to start"
+msgstr "박스를 눌러 시작"
+
+#: scripts/fight/fight_stage.gd
+#, c-format
+msgid "Starting in %d..."
+msgstr "%d초 후 시작..."
+
+#: scripts/fight/modes/beat_notes.gd
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Miss"
+msgstr "놓침"
+
+#: scripts/fight/modes/beat_notes.gd
+msgid "Follow the ball"
+msgstr "공을 따라가요"
+
+#: scripts/fight/modes/beat_notes.gd
+msgid "Break"
+msgstr "끊김"
+
+#: scripts/fight/modes/beat_notes.gd
+#: scripts/fish_test.gd
+#: scripts/touch_test.gd
+msgid "OK"
+msgstr "괜찮음"
+
+#: scripts/fight/modes/beat_notes.gd
+msgid "Early"
+msgstr "빠름"
+
+#: scripts/fight/modes/beat_notes.gd
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Perfect"
+msgstr "퍼펙트"
+
+#: scripts/fight/modes/beat_notes.gd
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Good"
+msgstr "좋음"
+
+#: scripts/fight/modes/cast_length.gd
+#: scripts/fight/modes/slingshot_cast.gd
+msgid "Perfect!"
+msgstr "퍼펙트!"
+
+#: scripts/fight/modes/cast_length.gd
+#: scripts/fight/modes/slingshot_cast.gd
+msgid "In!"
+msgstr "들어갔다!"
+
+#: scripts/fight/modes/cast_length.gd
+msgid "Too short"
+msgstr "너무 짧아요"
+
+#: scripts/fight/modes/cast_length.gd
+msgid "Too long"
+msgstr "너무 길어요"
+
+#: scripts/fight/modes/cast_length.gd
+#: scripts/fight/modes/slingshot_cast.gd
+msgid "It swam off"
+msgstr "헤엄쳐 가 버렸어요"
+
+#: scripts/fight/modes/coral_spiral.gd
+msgid "Dive!"
+msgstr "잠수!"
+
+#: scripts/fight/modes/coral_spiral.gd
+msgid "Ouch!"
+msgstr "아야!"
+
+#: scripts/fight/modes/coral_spiral.gd
+msgid "Turn the coral!"
+msgstr "산호를 돌려요!"
+
+#: scripts/fight/modes/crab_thieves.gd
+msgid "A bite out of your fish!"
+msgstr "물고기를 한입 뜯겼어요!"
+
+#: scripts/fight/modes/crab_thieves.gd
+msgid "Bonk!"
+msgstr "쿵!"
+
+#: scripts/fight/modes/current_crossing.gd
+msgid "Across!"
+msgstr "건넜다!"
+
+#: scripts/fight/modes/current_crossing.gd
+#: scripts/fight/modes/deep_drop.gd
+msgid "Bump!"
+msgstr "쾅!"
+
+#: scripts/fight/modes/current_crossing.gd
+msgid "The current pulls: keep going!"
+msgstr "물살이 당겨요: 계속 가요!"
+
+#: scripts/fight/modes/deep_drop.gd
+#, c-format
+msgid "%d m"
+msgstr "%d m"
+
+#: scripts/fight/modes/depth_lane.gd
+msgid "Follow the lane"
+msgstr "레인을 따라가요"
+
+#: scripts/fight/modes/harpoon_swing.gd
+msgid "Bullseye!"
+msgstr "정중앙!"
+
+#: scripts/fight/modes/harpoon_swing.gd
+msgid "Hit!"
+msgstr "명중!"
+
+#: scripts/fight/modes/harpoon_swing.gd
+#: scripts/fight/modes/shadow_taps.gd
+#: scripts/fight/modes/slingshot_cast.gd
+msgid "Missed"
+msgstr "빗나감"
+
+#: scripts/fight/modes/harpoon_swing.gd
+msgid "It dove!"
+msgstr "잠수했다!"
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Nothing's interested"
+msgstr "아무도 관심이 없어요"
+
+#: scripts/fight/modes/ice_jig.gd
+#: scripts/fight/modes/reef_slide.gd
+msgid "Hooked!"
+msgstr "걸렸다!"
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Snap!"
+msgstr "툭!"
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Up through the ice!"
+msgstr "얼음을 뚫고 위로!"
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Spooked it"
+msgstr "놀라서 도망갔어요"
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Flick!"
+msgstr "튕겨!"
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Slow"
+msgstr "느리게"
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Faster"
+msgstr "더 빠르게"
+
+#: scripts/fight/modes/knot_tying.gd
+msgid "A neat knot!"
+msgstr "깔끔한 매듭!"
+
+#: scripts/fight/modes/knot_tying.gd
+msgid "Too slow"
+msgstr "너무 느려요"
+
+#: scripts/fight/modes/knot_tying.gd
+msgid "Slipped"
+msgstr "미끄러졌다"
+
+#: scripts/fight/modes/knot_tying.gd
+msgid "Trace the knot"
+msgstr "매듭을 따라 그려요"
+
+#: scripts/fight/modes/leap_hold.gd
+msgid "Back into the wave!"
+msgstr "파도로 돌아가요!"
+
+#: scripts/fight/modes/line_guard.gd
+#: scripts/fight/modes/river_run.gd
+msgid "Snag!"
+msgstr "걸렸다!"
+
+#: scripts/fight/modes/net_sweep.gd
+msgid "Ouch! Spiny!"
+msgstr "아야! 가시!"
+
+#: scripts/fight/modes/net_sweep.gd
+msgid "Combo!"
+msgstr "콤보!"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "CRANK IT!"
+msgstr "감아!"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "RUN!"
+msgstr "뛰어!"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "SNAP!"
+msgstr "툭!"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Cranking!"
+msgstr "감는 중!"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Onto the disc!"
+msgstr "원판 위로!"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Faster!"
+msgstr "더 빨리!"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Ease off!"
+msgstr "살살!"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Let it run..."
+msgstr "달리게 둬요..."
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Reeling"
+msgstr "감는 중"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Spin clockwise"
+msgstr "시계 방향으로 돌려요"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Other way!"
+msgstr "반대쪽!"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Too fast!"
+msgstr "너무 빨라요!"
+
+#: scripts/fight/modes/river_run.gd
+msgid "Nice!"
+msgstr "좋아!"
+
+#: scripts/fight/modes/scale_colours.gd
+msgid "Wrong colour!"
+msgstr "색이 틀려요!"
+
+#: scripts/fight/modes/scale_colours.gd
+msgid "Dropped!"
+msgstr "떨어뜨렸다!"
+
+#: scripts/fight/modes/shadow_taps.gd
+#: scripts/ui/festival_notice.gd
+msgid "Got it"
+msgstr "잡았다"
+
+#: scripts/fight/modes/shadow_taps.gd
+msgid "Just a ripple"
+msgstr "그냥 물결이에요"
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Shake!"
+msgstr "흔들어!"
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Rub back and forth!"
+msgstr "앞뒤로 문질러!"
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Great shaking!"
+msgstr "잘 흔들었어요!"
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Harder fills faster!"
+msgstr "세게 할수록 빨리 차요!"
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Harder!"
+msgstr "더 세게!"
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Shake the phone"
+msgstr "폰을 흔들어요"
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Rub back and forth"
+msgstr "앞뒤로 문질러요"
+
+#: scripts/fight/modes/slide_guide.gd
+msgid "Back on the ring!"
+msgstr "고리로 돌아가요!"
+
+#: scripts/fight/modes/spinning_snag.gd
+msgid "Clash!"
+msgstr "충돌!"
+
+#: scripts/fight/modes/spinning_snag.gd
+msgid "Tied!"
+msgstr "묶었다!"
+
+#: scripts/fight/modes/spinning_snag.gd
+msgid "It's loosening"
+msgstr "느슨해지고 있어요"
+
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Half"
+msgstr "반"
+
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Drumroll! Tap fast!"
+msgstr "드럼롤! 빠르게 탭!"
+
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Centre and edge at once!"
+msgstr "가운데와 가장자리를 동시에!"
+
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Wrong"
+msgstr "틀림"
+
+#: scripts/fight/modes/tire_it_out.gd
+msgid "It ran for open water!"
+msgstr "넓은 물로 도망쳤어요!"
+
+#: scripts/fight/modes/tire_it_out.gd
+msgid "Turned back!"
+msgstr "돌아왔다!"
+
+#: scripts/fight/modes/tire_it_out.gd
+msgid "Too tired"
+msgstr "너무 지쳤어요"
+
+#: scripts/fight/modes/twin_drift.gd
+msgid "Both squares!"
+msgstr "두 칸 모두!"
+
+#: scripts/fight/modes/twin_drift.gd
+msgid "Index + middle finger"
+msgstr "검지 + 중지"
+
+#: scripts/fight/modes/twin_drift.gd
+msgid "Find the squares"
+msgstr "칸을 찾아요"
+
+#: scripts/fight/modes/wake_trail.gd
+msgid "Follow the wake"
+msgstr "물살 자국을 따라가요"
+
+#: scripts/fight/modes/wake_trail.gd
+msgid "Back in the wake!"
+msgstr "물살 자국으로 돌아가요!"
+
+#: scripts/fight/modes/wake_trail.gd
+msgid "Wrong way!"
+msgstr "반대 방향!"
+
+#: scripts/fight/modes/wake_trail.gd
+msgid "Keep up!"
+msgstr "따라가요!"
+
+#: scripts/fight/modes/wave_ride.gd
+msgid "Smooth!"
+msgstr "부드럽게!"
+
+#: scripts/fight/modes/wave_ride.gd
+msgid "Splash!"
+msgstr "첨벙!"
+
+#: scripts/fight/modes/wave_ride.gd
+msgid "Too slow! Dive down the waves."
+msgstr "너무 느려요! 파도를 따라 잠수하세요."
+
+#: scripts/fight/modes/weed_cut.gd
+msgid "In the net!"
+msgstr "그물에 들어왔다!"
+
+#: scripts/fight/modes/weed_cut.gd
+msgid "Missed the net"
+msgstr "그물을 놓쳤어요"
+
+#: scripts/fight/modes/weed_cut.gd
+msgid "The weed dragged it off"
+msgstr "수초가 끌고 가 버렸어요"
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "%d section"
+msgid_plural "%d sections"
+msgstr[0] "%d 구간"
+
+#: scripts/fish_test.gd
+#: scripts/trip_screen.gd
+#, c-format
+msgid "Section %d/%d: %s"
+msgstr "구간 %d/%d: %s"
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "\nStrong finish! Head start +%d%%"
+msgstr "\n멋진 마무리! 앞서 시작 +%d%%"
+
+#: scripts/fish_test.gd
+#: scripts/trip_screen.gd
+#, c-format
+msgid "Caught %s!"
+msgstr "%s 잡았다!"
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "+%s"
+msgstr "+%s"
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "Streak %d (best %d)"
+msgstr "연속 %d (최고 %d)"
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "\nStreak of %d lost"
+msgstr "\n%d 연속 기록이 끊겼어요"
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "%s got away%s"
+msgstr "%s이(가) 도망갔어요%s"
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "Won %d Lost %d Streak %d Lv %.1f"
+msgstr "승 %d 패 %d 연속 %d Lv %.1f"
+
+#: scripts/game_over.gd
+msgid "Game over"
+msgstr "게임 오버"
+
+#: scripts/game_over.gd
+msgid "The days ran out. Sinoi couldn't pay the loan sharks, and he never saw Itanema again."
+msgstr "날이 다 지났어요. 시노이는 사채업자에게 갚지 못했고, 다시는 이타네마를 보지 못했어요."
+
+#: scripts/game_over.gd
+#, c-format
+msgid "He fished for %d day."
+msgid_plural "He fished for %d days."
+msgstr[0] "그는 %d일 동안 낚시를 했어요."
+
+#: scripts/game_over.gd
+msgid "Start again from zero"
+msgstr "처음부터 다시"
+
+#: scripts/inn_screen.gd
+#: scripts/market_screen.gd
+#: scripts/play_map.gd
+#: scripts/trip_screen.gd
+msgid "Sleep"
+msgstr "잠자기"
+
+#: scripts/inn_screen.gd
+#, c-format
+msgid "A bed for the night in %s. Energy now: %d of %d."
+msgstr "%s에서 하룻밤 침대. 지금 기력: %d / %d."
+
+#: scripts/inn_screen.gd
+#, c-format
+msgid "%s lasts until he sleeps again."
+msgstr "%s 효과는 다시 잘 때까지 계속돼요."
+
+#: scripts/inn_screen.gd
+#: scripts/play_map.gd
+msgid "Sleep at home (free)"
+msgstr "집에서 자기 (무료)"
+
+#: scripts/inn_screen.gd
+#, c-format
+msgid "Back home in %s, Sinoi sleeps for free and wakes with full energy."
+msgstr "%s의 집으로 돌아온 시노이는 공짜로 자고, 기력이 가득 찬 채 일어나요."
+
+#: scripts/inn_screen.gd
+#, c-format
+msgid "Wake with %d energy."
+msgstr "기력 %d로 일어나요."
+
+#: scripts/inn_screen.gd
+#, c-format
+msgid "Stay: %s"
+msgstr "숙박: %s"
+
+#: scripts/inn_screen.gd
+msgid "Sleep outside"
+msgstr "밖에서 자기"
+
+#: scripts/inn_screen.gd
+#, c-format
+msgid "Free, cold and hungry. Wake with %d energy."
+msgstr "무료지만 춥고 배고파요. 기력 %d로 일어나요."
+
+#: scripts/intro.gd
+#: scripts/itanema.gd
+msgid "Skip"
+msgstr "건너뛰기"
+
+#: scripts/intro.gd
+msgid "*yawn*"
+msgstr "*하품*"
+
+#: scripts/intro.gd
+msgid "*chew*"
+msgstr "*질겅*"
+
+#: scripts/intro.gd
+msgid "Time to fish."
+msgstr "낚시할 시간이야."
+
+#: scripts/itanema.gd
+msgid "Go on"
+msgstr "계속"
+
+#: scripts/itanema.gd
+msgid "Sinoi. You were late, so we came by your house. Your girl is with us now."
+msgstr "시노이. 네가 늦어서 우리가 네 집에 들렀지. 네 딸은 이제 우리랑 있어."
+
+#: scripts/itanema.gd
+msgid "The loan sharks have Itanema."
+msgstr "사채업자들이 이타네마를 데려갔어요."
+
+#: scripts/itanema.gd
+#, c-format
+msgid "Pay them everything you owe within %d day, by %s, or you'll never see her again."
+msgid_plural "Pay them everything you owe within %d days, by %s, or you'll never see her again."
+msgstr[0] "%d일 안에, %s까지 빚을 전부 갚아. 아니면 다시는 그녀를 못 볼 거다."
+
+#: scripts/itanema.gd
+msgid "Short of pearls? A Forway embassy can lend you the rest."
+msgstr "펄이 모자라요? 포웨이 대사관이 나머지를 빌려줄 수 있어요."
+
+#: scripts/itanema.gd
+msgid "Winga mail for Sinoi"
+msgstr "시노이에게 온 윙가 편지"
+
+#: scripts/itanema.gd
+msgid "*crack*"
+msgstr "*뚝*"
+
+#: scripts/itanema.gd
+msgid "Papa?"
+msgstr "아빠?"
+
+#: scripts/itanema.gd
+msgid "PAPA!"
+msgstr "아빠!"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "%d of %d fish found - %d caught in all"
+msgstr "물고기 %d / %d종 발견 - 총 %d마리 잡음"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Fish sense: %s"
+msgstr "물고기 감각: %s"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Seen around %s. Not caught yet."
+msgstr "%s 근처에서 목격. 아직 못 잡았어요."
+
+#: scripts/journal_screen.gd
+msgid "Not caught yet."
+msgstr "아직 못 잡았어요."
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Caught: %d   Best: %s"
+msgstr "잡은 수: %d   최고: %s"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Biggest: %.1f cm (%s)"
+msgstr "가장 큰: %.1f cm (%s)"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Average payoff: %s"
+msgstr "평균 수입: %s"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "First caught: %s"
+msgstr "처음 잡은 날: %s"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Region: %s"
+msgstr "지역: %s"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Read more on %s"
+msgstr "%s에서 더 읽기"
+
+#: scripts/main.gd
+msgid "A Husband Out of This World"
+msgstr "A Husband Out of This World"
+
+#: scripts/main.gd
+msgid "Sinoi the Fisherman"
+msgstr "Sinoi the Fisherman"
+
+#: scripts/main.gd
+#, c-format
+msgid "Pre-production build %s"
+msgstr "프리프로덕션 빌드 %s"
+
+#: scripts/main.gd
+msgid "New version ready: tap to update"
+msgstr "새 버전 준비 완료: 탭해서 업데이트"
+
+#: scripts/main.gd
+msgid "Play"
+msgstr "플레이"
+
+#: scripts/main.gd
+#: scripts/support_screen.gd
+msgid "Support us"
+msgstr "후원하기"
+
+#: scripts/main.gd
+msgid "Share"
+msgstr "공유"
+
+#: scripts/main.gd
+msgid "GitHub"
+msgstr "GitHub"
+
+#: scripts/main.gd
+msgid "Website"
+msgstr "웹사이트"
+
+#: scripts/main.gd
+#, c-format
+msgid "%s   Catches: %d"
+msgstr "%s   잡은 수: %d"
+
+#: scripts/main.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "At %s"
+msgstr "현재 위치: %s"
+
+#: scripts/main.gd
+#, c-format
+msgid "Sinoi the Fisherman: %s"
+msgstr "Sinoi the Fisherman: %s"
+
+#: scripts/map/inn.gd
+#, c-format
+msgid "+%d XP a fish"
+msgstr "물고기 한 마리당 +%d XP"
+
+#: scripts/map/inn.gd
+#, c-format
+msgid "+%d fish sense"
+msgstr "물고기 감각 +%d"
+
+#: scripts/map/inn.gd
+#, c-format
+msgid "+%d%% market prices"
+msgstr "시장 가격 +%d%%"
+
+#: scripts/map/seasons.gd
+#: scripts/map/weather.gd
+#, c-format
+msgid "More %s."
+msgstr "%s 증가."
+
+#: scripts/map/seasons.gd
+#: scripts/map/weather.gd
+#, c-format
+msgid "Fewer %s."
+msgstr "%s 감소."
+
+#: scripts/map/seasons.gd
+#: scripts/map/weather.gd
+#, c-format
+msgid "No %s."
+msgstr "%s 없음."
+
+#: scripts/map/travel.gd
+msgid "Too cold for Sinoi. He'll never go there."
+msgstr "시노이에게는 너무 추워요. 그는 절대 그곳에 가지 않아요."
+
+#: scripts/map/travel.gd
+msgid "Too hot for Sinoi. He'll never go there."
+msgstr "시노이에게는 너무 더워요. 그는 절대 그곳에 가지 않아요."
+
+#: scripts/map/travel.gd
+msgid "Too dangerous for Sinoi. He'll never go there."
+msgstr "시노이에게는 너무 위험해요. 그는 절대 그곳에 가지 않아요."
+
+#: scripts/map/travel.gd
+msgid "Shore"
+msgstr "물가"
+
+#. data/places.json: SweetLake.water
+#: scripts/map/travel.gd
+msgid "Lake"
+msgstr "호수"
+
+#: scripts/map/travel.gd
+msgid "River"
+msgstr "강"
+
+#: scripts/map/travel.gd
+msgid "Ocean"
+msgstr "바다"
+
+#: scripts/map/vraki_date.gd
+#, c-format
+msgid "%dth"
+msgstr "%d일"
+
+#: scripts/map/vraki_date.gd
+#, c-format
+msgid "%dst"
+msgstr "%d일"
+
+#: scripts/map/vraki_date.gd
+#, c-format
+msgid "%dnd"
+msgstr "%d일"
+
+#: scripts/map/vraki_date.gd
+#, c-format
+msgid "%drd"
+msgstr "%d일"
+
+#: scripts/map/vraki_date.gd
+#, c-format
+msgid "%s %s, %d %s"
+msgstr "%s %s, %d %s"
+
+#: scripts/map/weather.gd
+msgid "Harder fights."
+msgstr "싸움이 더 어려워요."
+
+#: scripts/map/weather.gd
+msgid "Easier fights."
+msgstr "싸움이 더 쉬워요."
+
+#: scripts/map/weather.gd
+msgid "Hash fish"
+msgstr "해시 물고기"
+
+#: scripts/map/weather.gd
+msgid "Fish bite as usual."
+msgstr "물고기가 평소대로 물어요."
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "%s market"
+msgstr "%s 시장"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "%s. Prices change every day, and every market pays its own. Tap a fish to keep it."
+msgstr "%s. 가격은 매일 바뀌고, 시장마다 따로 매겨요. 물고기를 탭하면 남겨 둬요."
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sell: %s"
+msgstr "판매: %s"
+
+#: scripts/market_screen.gd
+msgid "trophy"
+msgstr "트로피"
+
+#: scripts/market_screen.gd
+msgid "not wanted"
+msgstr "안 사요"
+
+#: scripts/market_screen.gd
+msgid "Nothing to sell: the backpack is empty."
+msgstr "팔 게 없어요: 배낭이 비었어요."
+
+#: scripts/market_screen.gd
+#: scripts/sinoi_screen.gd
+msgid "Trinkets"
+msgstr "장신구"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sell 1 %s (%d left): %s"
+msgstr "%s 1개 판매 (%d개 남음): %s"
+
+#: scripts/market_screen.gd
+msgid "Backpacks"
+msgstr "배낭"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Yours: %s, %d x %d. %s"
+msgstr "지금 배낭: %s, %d × %d. %s"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "%s, %d x %d. %s"
+msgstr "%s, %d × %d. %s"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Buy: %s"
+msgstr "구매: %s"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sinoi now carries the %s."
+msgstr "시노이가 이제 %s을(를) 메고 있어요."
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sold for %s."
+msgstr "%s에 팔았어요."
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sell %d fish: %s"
+msgid_plural "Sell %d fish: %s"
+msgstr[0] "물고기 %d마리 판매: %s"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sold for %s; Forway took %s."
+msgstr "%s에 팔았어요. 포웨이가 %s 가져갔어요."
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Level %d: a skill point to spend"
+msgstr "레벨 %d: 쓸 수 있는 스킬 포인트"
+
+#: scripts/play_map.gd
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "Level %d"
+msgstr "레벨 %d"
+
+#: scripts/play_map.gd
+msgid "Today's weather here"
+msgstr "오늘 이곳 날씨"
+
+#: scripts/play_map.gd
+msgid "Close"
+msgstr "닫기"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%s today. %s"
+msgstr "오늘은 %s. %s"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%s: %s"
+msgstr "%s: %s"
+
+#: scripts/play_map.gd
+msgid "Sensed ahead:"
+msgstr "앞으로의 예감:"
+
+#: scripts/play_map.gd
+msgid "Its market buys Hash fish, and pays extra."
+msgstr "이곳 시장은 해시 물고기를 사고, 웃돈을 줘요."
+
+#: scripts/play_map.gd
+msgid "The White Roundie festival is on!"
+msgstr "화이트 라운디 축제가 열렸어요!"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "The White Roundie festival starts in %d day."
+msgid_plural "The White Roundie festival starts in %d days."
+msgstr[0] "화이트 라운디 축제까지 %d일 남았어요."
+
+#: scripts/play_map.gd
+msgid "A White Roundie is on the shore!"
+msgstr "물가에 화이트 라운디가 있어요!"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%s: %s, until he sleeps again."
+msgstr "%s: %s, 다시 잘 때까지."
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%s, until he sleeps again."
+msgstr "%s, 다시 잘 때까지."
+
+#: scripts/play_map.gd
+msgid "Nothing to fish here yet."
+msgstr "여기선 아직 낚을 게 없어요."
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "Water: %s"
+msgstr "물: %s"
+
+#: scripts/play_map.gd
+msgid "Go fishing nearby"
+msgstr "근처에서 낚시하기"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Go fishing: %s"
+msgstr "낚시하러 가기: %s"
+
+#: scripts/play_map.gd
+msgid "Fish sense:"
+msgstr "물고기 감각:"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Owe Forway %s"
+msgstr "포웨이에 갚을 돈 %s"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Owe this region's shark %s"
+msgstr "이 지역 사채업자에게 갚을 돈 %s"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Due in %d day."
+msgid_plural "Due in %d days."
+msgstr[0] "%d일 뒤 만기."
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%d day late."
+msgid_plural "%d days late."
+msgstr[0] "%d일 연체."
+
+#: scripts/play_map.gd
+msgid "Market"
+msgstr "시장"
+
+#: scripts/play_map.gd
+msgid "Market: buys Hash fish, and pays extra"
+msgstr "시장: 해시 물고기를 사고, 웃돈을 줘요"
+
+#: scripts/play_map.gd
+msgid "Inn"
+msgstr "여관"
+
+#: scripts/play_map.gd
+msgid "Forway embassy: closed on Forrday"
+msgstr "포웨이 대사관: 포데이는 휴관"
+
+#: scripts/play_map.gd
+#: scripts/shark_screen.gd
+msgid "Loan shark"
+msgstr "사채업자"
+
+#: scripts/play_map.gd
+msgid "No way there from here."
+msgstr "여기선 갈 길이 없어요."
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "%d circle"
+msgid_plural "%d circles"
+msgstr[0] "%d칸"
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "Fishing: %s"
+msgstr "낚시: %s"
+
+#: scripts/play_map.gd
+msgid "Nothing to fish there yet."
+msgstr "거기선 아직 낚을 게 없어요."
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "Travel: %s"
+msgstr "여행: %s"
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "Need %s (you have %s)"
+msgstr "%s 필요 (가진 돈 %s)"
+
+#: scripts/play_map.gd
+msgid "Sinoi is out of energy. Sleep first."
+msgstr "시노이 기력이 다 떨어졌어요. 먼저 자요."
+
+#: scripts/play_map.gd
+#, c-format
+msgid "A trip costs %s; you have %s."
+msgstr "낚시 여행은 %s 들어요. 가진 돈은 %s."
+
+#: scripts/play_map.gd
+msgid "Short on pearls? The Forway embassy lends."
+msgstr "펄이 모자라요? 포웨이 대사관이 빌려줘요."
+
+#: scripts/play_map.gd
+#: scripts/sinoi_screen.gd
+msgid "Energy"
+msgstr "기력"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Backpack: %d fish"
+msgid_plural "Backpack: %d fish"
+msgstr[0] "배낭: 물고기 %d마리"
+
+#: scripts/roundie_screen.gd
+msgid "White Roundie"
+msgstr "화이트 라운디"
+
+#: scripts/roundie_screen.gd
+msgid "Rub its belly"
+msgstr "배를 문질러 주기"
+
+#: scripts/roundie_screen.gd
+msgid "Rrrrmmmm..."
+msgstr "르르르르음..."
+
+#: scripts/roundie_screen.gd
+msgid "The shore is empty. White Roundies come up from Whiteland in winter."
+msgstr "물가가 텅 비었어요. 화이트 라운디는 겨울에 화이트랜드에서 올라와요."
+
+#: scripts/roundie_screen.gd
+msgid "A White Roundie hauled itself onto the shore, all the way from Whiteland. It can't speak Vraki, but it eyes your backpack and points its snout at the sea."
+msgstr "화이트 라운디가 멀리 화이트랜드에서 물가로 기어 올라왔어요. 브라키 말은 못 하지만, 배낭을 쳐다보며 주둥이로 바다를 가리켜요."
+
+#: scripts/roundie_screen.gd
+msgid "It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."
+msgstr "배가 불렀어요. 배를 문질러 달라고 벌러덩 누워요. 내일 또 먹을지도 몰라요."
+
+#: scripts/roundie_screen.gd
+#, c-format
+msgid "It will eat %d more fish today. The better the fish, the likelier it pays you back."
+msgid_plural "It will eat %d more fish today. The better the fish, the likelier it pays you back."
+msgstr[0] "오늘 물고기를 %d마리 더 먹어요. 좋은 물고기일수록 보답할 가능성이 커요."
+
+#: scripts/roundie_screen.gd
+#, c-format
+msgid "Give: %s"
+msgstr "주기: %s"
+
+#: scripts/roundie_screen.gd
+msgid "Your backpack is empty. Go fishing and come back with something for it."
+msgstr "배낭이 비었어요. 낚시하러 가서 뭔가 가져와요."
+
+#: scripts/roundie_screen.gd
+msgid "Tap it to rub its belly."
+msgstr "탭해서 배를 문질러 줘요."
+
+#: scripts/roundie_screen.gd
+#, c-format
+msgid "It gulps the fish down, then nudges something across the sand to you: %s!"
+msgstr "물고기를 꿀꺽 삼키더니, 모래 위로 뭔가를 밀어 줘요: %s!"
+
+#: scripts/roundie_screen.gd
+msgid "It gulps the fish down and rumbles happily."
+msgstr "물고기를 꿀꺽 삼키고 기분 좋게 그르렁거려요."
+
+#: scripts/shark_screen.gd
+msgid "Paid in full. \"A pleasure doing business.\" By nightfall Itanema is home, safe."
+msgstr "전부 갚았어요. \"거래 즐거웠어.\" 해가 지기 전에 이타네마는 무사히 집에 돌아왔어요."
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "\"Your girl's fine. For now. Pay us everything by %s, or you won't see her again.\""
+msgstr "\"네 딸은 괜찮아. 아직은. %s까지 전부 갚아. 아니면 다시는 못 볼 거다.\""
+
+#: scripts/shark_screen.gd
+#: scripts/ui/danger_bar.gd
+msgid "Today is the last day."
+msgstr "오늘이 마지막 날이에요."
+
+#: scripts/shark_screen.gd
+#: scripts/ui/danger_bar.gd
+#, c-format
+msgid "%d day left."
+msgid_plural "%d days left."
+msgstr[0] "%d일 남았어요."
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "You owe him %s"
+msgstr "그에게 갚을 돈 %s"
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Grows %d%% a day. All of it is due in %d day."
+msgid_plural "Grows %d%% a day. All of it is due in %d days."
+msgstr[0] "하루에 %d%%씩 늘어요. %d일 뒤에 전액 만기예요."
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Grows %d%% a day. It's %d day late."
+msgid_plural "Grows %d%% a day. It's %d days late."
+msgstr[0] "하루에 %d%%씩 늘어요. %d일 연체됐어요."
+
+#: scripts/shark_screen.gd
+msgid "\"Need pearls? No questions, no shares. Just one signature, in blood.\""
+msgstr "\"펄이 필요해? 묻지도 않고, 떼어 가지도 않아. 서명 하나면 돼. 피로.\""
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "One loan in this region, %d%% a day, signed in blood. Nothing is taken from your sales: pay it all back here within %d days."
+msgstr "이 지역에선 대출 하나, 하루 %d%%, 피로 서명. 판매 대금은 안 떼어 가요: %d일 안에 여기서 전부 갚으세요."
+
+#: scripts/shark_screen.gd
+msgid "Nari Gel"
+msgstr "나리 젤"
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Fakes Sinoi's looks for %d night: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
+msgid_plural "Fakes Sinoi's looks for %d nights: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
+msgstr[0] "%d밤 동안 시노이의 모습을 바꿔요: 연체일이 더 늘지 않아요. 젤을 쓸 때마다 사채업자들이 더 화가 나고, 위험이 높아지면 결국 그를 찾아내요."
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Buy Nari Gel: %s"
+msgstr "나리 젤 사기: %s"
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Other regions' sharks are owed %s."
+msgstr "다른 지역 사채업자에게 갚을 돈 %s."
+
+#: scripts/sinoi_screen.gd
+msgid "Sinoi"
+msgstr "시노이"
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "%d / %d XP to level %d. A fish is %d XP, a Hash fish %d."
+msgstr "%d / %d XP, 레벨 %d까지. 물고기 한 마리 %d XP, 해시 물고기 %d."
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "%d skill point to spend"
+msgid_plural "%d skill points to spend"
+msgstr[0] "쓸 수 있는 스킬 포인트 %d"
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "%d energy bars after a night's sleep (+%d a point)."
+msgstr "하룻밤 자면 기력 %d칸 (포인트당 +%d)."
+
+#: scripts/sinoi_screen.gd
+msgid "Bartering"
+msgstr "흥정"
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "Markets pay %d%% more; loan rates %d%% lower (a point: +%d%%, -%d%%)."
+msgstr "시장 가격 %d%% 더, 대출 이자 %d%% 덜 (포인트당: +%d%%, -%d%%)."
+
+#: scripts/sinoi_screen.gd
+msgid "A sense for where and when one more fish bites, and the weather one more day ahead, a point."
+msgstr "포인트마다 물고기 한 종이 어디서 언제 무는지 감이 오고, 날씨를 하루 더 미리 알아요."
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "Known: %s."
+msgstr "알고 있는 것: %s."
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "Weather: %d day ahead."
+msgid_plural "Weather: %d days ahead."
+msgstr[0] "날씨: %d일 앞까지."
+
+#: scripts/sinoi_screen.gd
+msgid "Fish sense"
+msgstr "물고기 감각"
+
+#: scripts/sinoi_screen.gd
+msgid "Gifts from the White Roundies and trades with the Cruros. Any market buys them."
+msgstr "화이트 라운디의 선물과 크루로와 교환한 물건. 어느 시장이든 사 줘요."
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "%s ×%d: %s"
+msgstr "%s ×%d: %s"
+
+#: scripts/skills.gd
+msgid "day and night"
+msgstr "낮과 밤"
+
+#: scripts/skills.gd
+msgid "by day"
+msgstr "낮"
+
+#: scripts/skills.gd
+msgid "at night"
+msgstr "밤"
+
+#: scripts/skills.gd
+#, c-format
+msgid "only at %s"
+msgstr "%s에서만"
+
+#: scripts/sounds_screen.gd
+msgid "Sounds"
+msgstr "사운드"
+
+#: scripts/sounds_screen.gd
+msgid "Music (loops)"
+msgstr "음악 (반복)"
+
+#: scripts/sounds_screen.gd
+#: scripts/ui/settings_panel.gd
+msgid "Sound effects"
+msgstr "효과음"
+
+#: scripts/sounds_screen.gd
+msgid "Fight box (made in code)"
+msgstr "파이트 박스 (코드로 만든 소리)"
+
+#: scripts/sounds_screen.gd
+#, c-format
+msgid "Tap to listen. AI %d · WIP %d · Done %d"
+msgstr "탭해서 들어 보세요. AI %d · 작업 중 %d · 완료 %d"
+
+#: scripts/sounds_screen.gd
+msgid "Stopped."
+msgstr "멈췄어요."
+
+#: scripts/sounds_screen.gd
+#, c-format
+msgid "Playing %s (loops)"
+msgstr "%s 재생 중 (반복)"
+
+#: scripts/sounds_screen.gd
+#, c-format
+msgid "Played %s"
+msgstr "%s 재생함"
+
+#: scripts/support_screen.gd
+msgid "The cast of A Husband Out of This World, bowing under the title"
+msgstr "제목 아래에서 인사하는 A Husband Out of This World 등장인물들"
+
+#: scripts/support_screen.gd
+msgid "Read it free"
+msgstr "무료로 읽기"
+
+#: scripts/support_screen.gd
+msgid "eBooks on Amazon"
+msgstr "아마존 전자책"
+
+#: scripts/support_screen.gd
+msgid "Deovandski on a throne, in a yellow dragon robe, between two attendants in blue"
+msgstr "왕좌에 앉은 Deovandski, 노란 용포를 입고 파란 옷의 시종 둘 사이에"
+
+#: scripts/support_screen.gd
+msgid "deovandski.com"
+msgstr "deovandski.com"
+
+#: scripts/support_screen.gd
+msgid "Wizard Deo Solutions"
+msgstr "Wizard Deo Solutions"
+
+#: scripts/touch_test.gd
+msgid "Demo"
+msgstr "데모"
+
+#: scripts/touch_test.gd
+#, c-format
+msgid "%d finger"
+msgid_plural "%d fingers"
+msgstr[0] "손가락 %d개"
+
+#: scripts/touch_test.gd
+#, c-format
+msgid "Difficulty %d/10 - %s"
+msgstr "난이도 %d/10 - %s"
+
+#: scripts/touch_test.gd
+msgid "No demo for this mode yet"
+msgstr "이 모드는 아직 데모가 없어요"
+
+#: scripts/touch_test.gd
+#, c-format
+msgid "Caught in %.1f s"
+msgstr "%.1f초 만에 잡음"
+
+#: scripts/touch_test.gd
+#, c-format
+msgid "Accuracy %d%%"
+msgstr "정확도 %d%%"
+
+#: scripts/touch_test.gd
+msgid "Caught!"
+msgstr "잡았다!"
+
+#: scripts/touch_test.gd
+#: scripts/trip_screen.gd
+msgid "It got away"
+msgstr "도망갔어요"
+
+#: scripts/touch_test.gd
+#, c-format
+msgid "Caught %d  Lost %d"
+msgstr "잡음 %d  놓침 %d"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "Bag %d/%d"
+msgstr "가방 %d/%d"
+
+#: scripts/trip_screen.gd
+msgid "Something's biting!"
+msgstr "뭔가 물었어요!"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "%d energy bar left"
+msgid_plural "%d energy bars left"
+msgstr[0] "남은 기력 %d칸"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "+%d XP. Level up! Level %d"
+msgstr "+%d XP. 레벨 업! 레벨 %d"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "+%d XP"
+msgstr "+%d XP"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "Worth about %s"
+msgstr "대략 %s의 가치"
+
+#: scripts/trip_screen.gd
+msgid "Keep"
+msgstr "남기기"
+
+#: scripts/trip_screen.gd
+msgid "Out of energy"
+msgstr "기력 없음"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "%d fish caught this trip"
+msgid_plural "%d fish caught this trip"
+msgstr[0] "이번 낚시에서 %d마리"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "Backpack: %d/%d cells"
+msgstr "배낭: %d/%d칸"
+
+#: scripts/trip_screen.gd
+msgid "To the market"
+msgstr "시장으로"
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "%s, the rest day"
+msgstr "%s, 쉬는 날"
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "Today. %s"
+msgstr "오늘. %s"
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "The White Roundie festival in %s."
+msgstr "화이트 라운디 축제는 %s에서."
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "%s at %s"
+msgstr "%s, %s"
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "Fish sense: %s at %s. %s"
+msgstr "물고기 감각: %s, %s. %s"
+
+#: scripts/ui/calendar_day_panel.gd
+msgid "Still ahead. More Fish sense lets Sinoi feel the weather further ahead."
+msgstr "아직 먼 이야기예요. 물고기 감각이 클수록 시노이는 더 먼 날씨까지 느껴요."
+
+#: scripts/ui/calendar_day_panel.gd
+msgid "No fish caught."
+msgstr "잡은 물고기 없음."
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "%d fish caught:"
+msgid_plural "%d fish caught:"
+msgstr[0] "잡은 물고기 %d마리:"
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "%s, %s, %.1f cm"
+msgstr "%s, %s, %.1f cm"
+
+#: scripts/ui/calendar_day_panel.gd
+msgid "(night)"
+msgstr "(밤)"
+
+#: scripts/ui/danger_bar.gd
+msgid "The loan sharks hold Itanema."
+msgstr "사채업자들이 이타네마를 붙잡고 있어요."
+
+#: scripts/ui/danger_bar.gd
+#, c-format
+msgid "Pay them everything you owe by %s, or you'll never see her again."
+msgstr "%s까지 빚을 전부 갚아요. 아니면 다시는 그녀를 못 봐요."
+
+#: scripts/ui/danger_bar.gd
+#, c-format
+msgid "Loan sharks: danger %s."
+msgstr "사채업자: 위험 %s."
+
+#: scripts/ui/danger_bar.gd
+#, c-format
+msgid "Nothing yet: the first loan is due in %d day."
+msgid_plural "Nothing yet: the first loan is due in %d days."
+msgstr[0] "아직 괜찮아요: 첫 대출 만기까지 %d일."
+
+#: scripts/ui/danger_bar.gd
+#, c-format
+msgid "Tonight's chance they go for Itanema: %d%%."
+msgstr "오늘 밤 그들이 이타네마를 노릴 확률: %d%%."
+
+#: scripts/ui/danger_bar.gd
+#, c-format
+msgid "Nari Gel hides him %d more night."
+msgid_plural "Nari Gel hides him %d more nights."
+msgstr[0] "나리 젤이 그를 %d밤 더 숨겨 줘요."
+
+#: scripts/ui/danger_bar.gd
+msgid "low"
+msgstr "낮음"
+
+#: scripts/ui/danger_bar.gd
+msgid "medium"
+msgstr "보통"
+
+#: scripts/ui/danger_bar.gd
+msgid "high"
+msgstr "높음"
+
+#: scripts/ui/danger_bar.gd
+msgid "none yet"
+msgstr "아직 없음"
+
+#: scripts/ui/difficulty_slider.gd
+msgid "Easy"
+msgstr "쉬움"
+
+#: scripts/ui/difficulty_slider.gd
+msgid "Hard"
+msgstr "어려움"
+
+#: scripts/ui/festival_notice.gd
+#, c-format
+msgid "Word from %s"
+msgstr "%s에서 온 소식"
+
+#: scripts/ui/festival_notice.gd
+#, c-format
+msgid "The White Roundies are coming up from Whiteland, and %s holds a festival for their arrival."
+msgstr "화이트 라운디들이 화이트랜드에서 올라오고 있어요. %s에서는 그들의 도착을 맞는 축제를 열어요."
+
+#: scripts/ui/festival_notice.gd
+#, c-format
+msgid "From %s, for %d days."
+msgstr "%s부터 %d일간."
+
+#: scripts/ui/festival_notice.gd
+#, c-format
+msgid "%d day to go."
+msgid_plural "%d days to go."
+msgstr[0] "%d일 남음."
+
+#: scripts/ui/festival_notice.gd
+msgid "During the festival a White Roundie is always on the shore there, eats more fish, and pays you back more often."
+msgstr "축제 동안 그곳 물가에는 늘 화이트 라운디가 있고, 물고기를 더 먹고, 보답도 더 자주 해요."
+
+#: scripts/ui/money.gd
+msgid "Pearl"
+msgstr "펄"
+
+#: scripts/ui/money.gd
+msgid "Amethyst"
+msgstr "애머시스트"
+
+#: scripts/ui/money.gd
+msgid "Aquamarine"
+msgstr "아쿠아마린"
+
+#: scripts/ui/money.gd
+msgid "Sapphire"
+msgstr "사파이어"
+
+#: scripts/ui/money_info.gd
+#, c-format
+msgid "%d pearl in all"
+msgid_plural "%d pearls in all"
+msgstr[0] "모두 %d 펄"
+
+#: scripts/ui/money_info.gd
+msgid "Exchange rates"
+msgstr "환율"
+
+#: scripts/ui/money_info.gd
+msgid "Tap to close"
+msgstr "탭해서 닫기"
+
+#: scripts/ui/settings_gear.gd
+#: scripts/ui/settings_panel.gd
+msgid "Settings"
+msgstr "설정"
+
+#: scripts/ui/settings_panel.gd
+msgid "Music"
+msgstr "음악"
+
+#: scripts/ui/settings_panel.gd
+msgid "Language"
+msgstr "언어"
+
+#: scripts/ui/settings_panel.gd
+msgid "Device language"
+msgstr "기기 언어"
+
+#: scripts/ui/settings_panel.gd
+msgid "Off"
+msgstr "끔"
+
+#: scripts/ui/share_link.gd
+msgid "Link copied. Paste it in a message or a post."
+msgstr "링크를 복사했어요. 메시지나 게시물에 붙여 넣으세요."
+
+#: scripts/ui/status_lights.gd
+msgid "Illustrator WIP"
+msgstr "일러스트레이터 작업 중"
+
+#: scripts/ui/status_lights.gd
+msgid "Done!"
+msgstr "완료!"
+
+#: scripts/ui/status_lights.gd
+msgid "AI"
+msgstr "AI"
+
+#: scripts/ui/ui_parts.gd
+msgid "Copy"
+msgstr "복사"
+
+#: scripts/world_map.gd
+#, c-format
+msgid "+%s (test)"
+msgstr "+%s (테스트)"
+
+#: scripts/world_map.gd
+msgid "Tap a place to see the way there."
+msgstr "장소를 탭하면 가는 길을 볼 수 있어요."
+
+#: scripts/world_map.gd
+msgid "You are here"
+msgstr "현재 위치"
+
+#: scripts/world_map.gd
+msgid "Can't go there"
+msgstr "갈 수 없어요"
+
+#: scripts/world_map.gd
+msgid "No road or sea lane leads there."
+msgstr "그곳으로 가는 길도 뱃길도 없어요."
+
+#: scripts/world_map.gd
+msgid "No fishing spot here yet"
+msgstr "여긴 아직 낚시터가 없어요"
+
+#. data/fish.json: karkoi.name
+msgid "Karkoi"
+msgstr "카르코이"
+
+#. data/fish.json: karkoi.region
+#. data/fish.json: hash_karkoi.region
+#. data/places.json: Deltacross.name
+#. data/spots.json: deltacross.name
+msgid "Deltacross"
+msgstr "델타크로스"
+
+#. data/fish.json: karkoi.description
+msgid "A lazy pond fish. It drifts about and gives up quickly."
+msgstr "느긋한 연못 물고기. 이리저리 떠다니다 금방 포기해요."
+
+#. data/fish.json: karkoi.lore
+msgid "Thick around the Deltacross ferry, where a crossing costs 2 pearls and drinks float by in cocona shells."
+msgstr "델타크로스 나루터 주변에 많아요. 그곳 뱃삯은 2 펄이고, 코코나 껍데기에 담긴 음료가 떠내려가요."
+
+#. data/fish.json: bagnazu.name
+msgid "Bagnazu"
+msgstr "바그나주"
+
+#. data/fish.json: bagnazu.region
+#. data/fish.json: hash_bagnazu.region
+msgid "Sanbi swamps"
+msgstr "산비 늪"
+
+#. data/fish.json: bagnazu.description
+msgid "A heavy bottom-feeder. Reel it up, then keep up as it wanders."
+msgstr "묵직한 바닥 물고기. 끌어올린 다음, 어슬렁거리는 걸 따라가요."
+
+#. data/fish.json: bagnazu.lore
+msgid "Lurks in Sanbi's swamps, where Cruros harvest the very pearls in your pocket. Mind the Crocus."
+msgstr "산비의 늪에 숨어 살아요. 바로 그곳에서 크루로가 당신 주머니 속 펄을 거둬요. 크로커스를 조심하세요."
+
+#. data/fish.json: magatum.name
+msgid "Magatum"
+msgstr "마가툼"
+
+#. data/fish.json: magatum.region
+#. data/fish.json: hash_magatum.region
+msgid "Fostwater"
+msgstr "포스트워터"
+
+#. data/fish.json: magatum.description
+msgid "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Follow its wake, survive its runs, then match its tail beat."
+msgstr "빠르고 힘세지만 금방 지쳐요: 싸움의 각 단계는 한가운데서 절정에 달해요. 물살 자국을 따라가고, 돌진을 버티고, 꼬리 박자를 맞추세요."
+
+#. data/fish.json: magatum.lore
+msgid "Runs where Fostwater's harbor glows, right where salt water meets fresh."
+msgstr "포스트워터 항구가 빛나는 곳, 바닷물과 민물이 만나는 바로 그곳을 누벼요."
+
+#. data/fish.json: sanbi.name
+#. data/places.json: Sanbi.name
+msgid "Sanbi"
+msgstr "산비"
+
+#. data/fish.json: sanbi.region
+#. data/fish.json: hash_sanbi.region
+msgid "Sanbi Dockyard"
+msgstr "산비 조선소"
+
+#. data/fish.json: sanbi.description
+msgid "Placeholder fight for the canon fish. Chase its wake, keep its beat, catch your breath shaking it loose, then hold it with two fingers."
+msgstr "정사(正史) 물고기의 임시 싸움. 물살 자국을 쫓고, 박자를 맞추고, 떨쳐 내는 동안 숨을 고르고, 두 손가락으로 붙잡아요."
+
+#. data/fish.json: sanbi.lore
+msgid "It takes a strong fisher to land two a day, unless you're from the one family the True Sanbi King blessed. Ask the docks about their daily prayer dance."
+msgstr "하루에 두 마리를 낚으려면 힘센 낚시꾼이어야 해요. 진정한 산비 왕이 축복한 그 가문 출신이 아니라면요. 부두에 매일 추는 기도의 춤에 대해 물어보세요."
+
+#. data/fish.json: fihi.name
+msgid "Fihi"
+msgstr "피히"
+
+#. data/fish.json: fihi.region
+#. data/fish.json: hash_fihi.region
+#. data/places.json: Flatland.water
+#. data/spots.json: flatland_lake.name
+msgid "Lukewarm Lake"
+msgstr "루크웜 호수"
+
+#. data/fish.json: fihi.description
+msgid "A platypus-eel that stores elemental energy and lets it out in shocks. Follow its wake, ride out the shocks, then reel it in before it bites back."
+msgstr "원소 에너지를 모았다가 전기 충격으로 내보내는 오리너구리장어. 물살 자국을 따라가고, 충격을 버티고, 되물리기 전에 감아올려요."
+
+#. data/fish.json: fihi.lore
+msgid "The big ones in Lukewarm Lake learned to eat people. Freeish grills the small ones in Rakuja sauce."
+msgstr "루크웜 호수의 큰 놈들은 사람을 먹는 법을 배웠어요. 프리이시에서는 작은 놈을 라쿠자 소스에 구워요."
+
+#. data/fish.json: hash_karkoi.name
+msgid "Hash Karkoi"
+msgstr "해시 카르코이"
+
+#. data/fish.json: hash_karkoi.description
+msgid "A pond fish gone wrong. It still drifts, but it bites back now."
+msgstr "변해 버린 연못 물고기. 여전히 떠다니지만, 이젠 되물어요."
+
+#. data/fish.json: hash_karkoi.lore
+msgid "Lived too long in the Hifuna's poison: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof."
+msgstr "히푸나의 독 속에서 너무 오래 살았어요: 더 크고, 비뚤어지고, 사나워요. 아무도 먹지 않아요. 현상금 게시판은 증거에 돈을 줘요."
+
+#. data/fish.json: hash_bagnazu.name
+msgid "Hash Bagnazu"
+msgstr "해시 바그나주"
+
+#. data/fish.json: hash_bagnazu.description
+msgid "A swamp catfish twice its size. Reel it up, keep up as it wanders, then chase it down."
+msgstr "두 배 크기의 늪 메기. 끌어올리고, 어슬렁거리는 걸 따라가고, 끝까지 쫓아가요."
+
+#. data/fish.json: hash_bagnazu.lore
+msgid "Its meat smells rotten and metallic. Bring a piece back and the bounty board pays anyway."
+msgstr "고기에서 썩은 쇠 냄새가 나요. 한 토막 가져가면 현상금 게시판은 그래도 돈을 줘요."
+
+#. data/fish.json: hash_magatum.name
+msgid "Hash Magatum"
+msgstr "해시 마가툼"
+
+#. data/fish.json: hash_magatum.description
+msgid "A Magatum that only comes out at night. Its fight peaks in the middle, and the peak is high."
+msgstr "밤에만 나오는 마가툼. 싸움은 한가운데서 절정인데, 그 절정이 높아요."
+
+#. data/fish.json: hash_magatum.lore
+msgid "Bigger, patchier and far angrier than any harbor tuna. Not for eating; for the bounty."
+msgstr "어느 항구의 참치보다 크고, 얼룩덜룩하고, 훨씬 사나워요. 먹으려는 게 아니라 현상금 때문이에요."
+
+#. data/fish.json: hash_sanbi.name
+msgid "Hash Sanbi"
+msgstr "해시 산비"
+
+#. data/fish.json: hash_sanbi.description
+msgid "The canon fish, warped by the Hifuna. Every section of the Sanbi's fight, harder."
+msgstr "히푸나에 뒤틀린 정사 물고기. 산비 싸움의 모든 구간이 더 어려워요."
+
+#. data/fish.json: hash_sanbi.lore
+msgid "Its radio waves hurt far worse than a Sanbi's. The docks pay to see one gone."
+msgstr "그 전파는 산비의 것보다 훨씬 아파요. 부두는 그게 사라지는 걸 보려고 돈을 내요."
+
+#. data/fish.json: hash_fihi.name
+msgid "Hash Fihi"
+msgstr "해시 피히"
+
+#. data/fish.json: hash_fihi.description
+msgid "The worst thing in Lukewarm Lake, at night. Its shocks come faster, and it never tires."
+msgstr "밤의 루크웜 호수에서 가장 무서운 것. 충격은 더 빨리 오고, 결코 지치지 않아요."
+
+#. data/fish.json: hash_fihi.lore
+msgid "If the Fihi of Lukewarm Lake eat people, the Hash ones eat boats. A bounty for the bold."
+msgstr "루크웜 호수의 피히가 사람을 먹는다면, 해시 피히는 배를 먹어요. 대담한 자를 위한 현상금."
+
+#. data/fish.json: rewards.quality_names
+msgid "Normal"
+msgstr "보통"
+
+#. data/fish.json: rewards.quality_names
+msgid "Fine"
+msgstr "양호"
+
+#. data/fish.json: rewards.quality_names
+msgid "Great"
+msgstr "우수"
+
+#. data/fish.json: rewards.quality_names
+msgid "Prime"
+msgstr "최상"
+
+#. data/fight_modes.json: slide_guide.name
+msgid "Slide Guide"
+msgstr "슬라이드 가이드"
+
+#. data/fight_modes.json: slide_guide.hint
+msgid "Keep your finger on the moving ring. Rest your finger under the box: the touch counts at the cursor just above it."
+msgstr "움직이는 고리 위에 손가락을 계속 올려 두세요. 손가락은 박스 아래에 두어도 돼요: 터치는 바로 위 커서에서 판정돼요."
+
+#. data/fight_modes.json: wake_trail.name
+msgid "Wake Trail"
+msgstr "물살 자국"
+
+#. data/fight_modes.json: wake_trail.hint
+msgid "The fish swims ahead and leaves a wake. Keep your finger inside the wake and follow it the way the fish went, before its tail fades under you."
+msgstr "물고기가 앞서 헤엄치며 물살 자국을 남겨요. 손가락을 자국 안에 두고, 꼬리가 손가락 밑에서 사라지기 전에 물고기가 간 쪽으로 따라가세요."
+
+#. data/fight_modes.json: shake_rub.name
+msgid "Shake"
+msgstr "흔들기"
+
+#. data/fight_modes.json: shake_rub.hint
+msgid "Shake the phone to fill the meter: the harder you shake, the faster it fills. No motion sensor? Rub back and forth under the box instead."
+msgstr "폰을 흔들어 게이지를 채워요: 세게 흔들수록 빨리 차요. 모션 센서가 없나요? 박스 아래를 앞뒤로 문지르세요."
+
+#. data/fight_modes.json: tap_tempo.name
+msgid "Tap Tempo"
+msgstr "탭 템포"
+
+#. data/fight_modes.json: tap_tempo.hint
+msgid "Hit the drum as each note reaches the circle: cyan notes on the cyan centre, black notes on the black edge, big notes on both at once. Yellow: drum as fast as you can."
+msgstr "음표가 원에 닿을 때 북을 쳐요: 하늘색 음표는 하늘색 가운데, 검은 음표는 검은 테두리, 큰 음표는 둘 다 동시에. 노란색: 최대한 빠르게 연타."
+
+#. data/fight_modes.json: reel_spin.name
+msgid "Reel Spin"
+msgstr "릴 스핀"
+
+#. data/fight_modes.json: reel_spin.hint
+msgid "Slide your finger clockwise around the disc to reel. When the fish runs, ease off or the line snaps. When it swims at you, crank fast!"
+msgstr "원판을 따라 손가락을 시계 방향으로 돌려 감아요. 물고기가 달아나면 늦추세요, 안 그러면 줄이 끊어져요. 다가오면 빨리 감아요!"
+
+#. data/fight_modes.json: beat_notes.name
+msgid "Beat Notes"
+msgstr "비트 노트"
+
+#. data/fight_modes.json: beat_notes.hint
+msgid "Tap each circle as its ring closes, in number order. Drag circles: hold and follow the ball."
+msgstr "고리가 좁혀질 때 번호 순서대로 원을 탭해요. 드래그 원: 누른 채 공을 따라가요."
+
+#. data/fight_modes.json: twin_drift.name
+msgid "Twin Drift"
+msgstr "트윈 드리프트"
+
+#. data/fight_modes.json: twin_drift.hint
+msgid "Index and middle finger: keep one on each square. They drift at different speeds."
+msgstr "검지와 중지: 각 칸에 하나씩 올려 두세요. 두 칸은 다른 속도로 흘러가요."
+
+#. data/fight_modes.json: leap_hold.name
+msgid "Leap Run"
+msgstr "도약 질주"
+
+#. data/fight_modes.json: leap_hold.hint
+msgid "A wave of current flows in. Hold anywhere to swim up, let go to sink: keep the fish inside the wave."
+msgstr "물살의 파도가 밀려와요. 아무 데나 누르면 위로 헤엄치고, 떼면 가라앉아요: 물고기를 파도 안에 두세요."
+
+#. data/fight_modes.json: river_run.name
+msgid "River Run"
+msgstr "강물 질주"
+
+#. data/fight_modes.json: river_run.hint
+msgid "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log, down to drop it under a branch. Grab the bubbles."
+msgstr "물고기가 하류로 내달려요. 좌우로 밀어 바위를 피해 차선을 바꾸고, 위로 밀어 통나무 위로 줄을 올리고, 아래로 밀어 나뭇가지 밑으로 내려요. 거품을 잡으세요."
+
+#. data/fight_modes.json: current_crossing.name
+msgid "Current Crossing"
+msgstr "물살 건너기"
+
+#. data/fight_modes.json: current_crossing.hint
+msgid "Get the fish across the currents. Tap to hop forward a row, swipe left or right to sidestep, swipe down to hop back. Don't wait too long: the current pulls."
+msgstr "물고기를 물살 건너편으로 데려가요. 탭하면 한 줄 앞으로, 좌우로 밀면 옆으로, 아래로 밀면 뒤로 뛰어요. 너무 오래 기다리지 마세요: 물살이 당겨요."
+
+#. data/fight_modes.json: deep_drop.name
+msgid "Deep Drop"
+msgstr "딥 드롭"
+
+#. data/fight_modes.json: deep_drop.hint
+msgid "The lure sinks. Slide your finger left and right to steer it around the fish and jellies coming up. The deeper without a bump, the better."
+msgstr "루어가 가라앉아요. 손가락을 좌우로 밀어 올라오는 물고기와 해파리를 피하세요. 부딪치지 않고 깊이 갈수록 좋아요."
+
+#. data/fight_modes.json: coral_spiral.name
+msgid "Coral Spiral"
+msgstr "산호 나선"
+
+#. data/fight_modes.json: coral_spiral.hint
+msgid "Drag sideways to turn the coral rings so the lure drops through each gap. Stay off the red coral. Three gaps in a row and it dives through the next ring."
+msgstr "옆으로 끌어 산호 고리를 돌려, 루어가 틈마다 떨어지게 해요. 빨간 산호는 피하세요. 연달아 세 틈을 지나면 다음 고리를 뚫고 내려가요."
+
+#. data/fight_modes.json: reef_slide.name
+msgid "Reef Slide"
+msgstr "리프 슬라이드"
+
+#. data/fight_modes.json: reef_slide.hint
+msgid "Swipe and the fish slides until it hits the coral. Pick up pearls and reach the hook before the tide wears you down."
+msgstr "밀면 물고기가 산호에 부딪힐 때까지 미끄러져요. 펄을 줍고, 물때에 지치기 전에 바늘에 닿으세요."
+
+#. data/fight_modes.json: line_guard.name
+msgid "Line Guard"
+msgstr "라인 가드"
+
+#. data/fight_modes.json: line_guard.hint
+msgid "The line rises on its own. Drag the net to push driftwood and ice away from the bobber. Shove too hard and they go spinning."
+msgstr "줄이 저절로 올라와요. 그물을 끌어 유목과 얼음을 찌에서 밀어내세요. 너무 세게 밀면 빙글빙글 돌아요."
+
+#. data/fight_modes.json: wave_ride.name
+msgid "Wave Ride"
+msgstr "파도 타기"
+
+#. data/fight_modes.json: wave_ride.hint
+msgid "A storm swell. Hold on the way down a wave to dive and pick up speed; let go to fly off the crest. Land on the far side's downslope."
+msgstr "폭풍 너울. 파도를 내려갈 때 눌러서 잠수하며 속도를 붙이고, 떼면 물마루에서 날아올라요. 건너편 내리막에 착지하세요."
+
+#. data/fight_modes.json: cast_length.name
+msgid "Cast Length"
+msgstr "캐스팅 거리"
+
+#. data/fight_modes.json: cast_length.hint
+msgid "Hold to pay out line, let go to cast. Land the lure inside the ripple: the middle is best."
+msgstr "누르고 있으면 줄이 풀리고, 떼면 던져요. 루어를 물결 안에 떨어뜨리세요: 한가운데가 최고예요."
+
+#. data/fight_modes.json: slingshot_cast.name
+msgid "Slingshot Cast"
+msgstr "새총 캐스팅"
+
+#. data/fight_modes.json: slingshot_cast.hint
+msgid "Press, drag back and let go: the lure flies the other way. Mind the wind arrow at the top."
+msgstr "누르고, 뒤로 당겼다 놓아요: 루어는 반대쪽으로 날아가요. 위쪽 바람 화살표를 조심하세요."
+
+#. data/fight_modes.json: harpoon_swing.name
+msgid "Harpoon Swing"
+msgstr "작살 스윙"
+
+#. data/fight_modes.json: harpoon_swing.hint
+msgid "The aim sways over the fish below. Tap to throw when it's over the fish's middle."
+msgstr "조준점이 아래 물고기 위에서 흔들려요. 물고기 한가운데 위에 왔을 때 탭해서 던지세요."
+
+#. data/fight_modes.json: spinning_snag.name
+msgid "Spinning Snag"
+msgstr "빙글 걸이"
+
+#. data/fight_modes.json: spinning_snag.hint
+msgid "Tap to throw a hook into the spinning kelp. Never into a hook that's already there."
+msgstr "탭해서 돌아가는 다시마에 바늘을 던져요. 이미 바늘이 있는 곳엔 절대 던지지 마세요."
+
+#. data/fight_modes.json: scale_colours.name
+msgid "Scale Colours"
+msgstr "비늘 색깔"
+
+#. data/fight_modes.json: scale_colours.hint
+msgid "Tap to kick the lure up. It only passes the part of each ring in its own colour; a glowing fish changes its colour."
+msgstr "탭해서 루어를 위로 차올려요. 루어는 각 고리에서 자기와 같은 색 부분만 지나갈 수 있어요. 빛나는 물고기가 색을 바꿔요."
+
+#. data/fight_modes.json: shadow_taps.name
+msgid "Shadow Taps"
+msgstr "그림자 탭"
+
+#. data/fight_modes.json: shadow_taps.hint
+msgid "Tap the dark fish shadows as they scroll down. Never the ripples, and don't let a shadow slip past."
+msgstr "아래로 흘러오는 어두운 물고기 그림자를 탭해요. 물결은 절대 누르지 말고, 그림자를 놓치지 마세요."
+
+#. data/fight_modes.json: depth_lane.name
+msgid "Depth Lane"
+msgstr "수심 레인"
+
+#. data/fight_modes.json: depth_lane.hint
+msgid "Drag up and down to keep the lure inside the fish's depth lane as it scrolls in."
+msgstr "위아래로 끌어, 흘러 들어오는 물고기의 수심 레인 안에 루어를 두세요."
+
+#. data/fight_modes.json: net_sweep.name
+msgid "Net Sweep"
+msgstr "그물 훑기"
+
+#. data/fight_modes.json: net_sweep.hint
+msgid "Swipe through the leaping fish to scoop them up; three in one swipe is a combo. Lift your finger before it touches a spiny one."
+msgstr "뛰어오르는 물고기를 훑어 건져요. 한 번에 세 마리면 콤보. 가시 있는 물고기에 닿기 전에 손가락을 떼세요."
+
+#. data/fight_modes.json: weed_cut.name
+msgid "Weed Cut"
+msgstr "수초 자르기"
+
+#. data/fight_modes.json: weed_cut.hint
+msgid "Swipe across a weed strand to cut it. Cut the last one when the swing will drop the fish into the net."
+msgstr "수초 가닥을 가로질러 밀어 잘라요. 흔들림에 물고기가 그물로 떨어질 때 마지막 가닥을 자르세요."
+
+#. data/fight_modes.json: ice_jig.name
+msgid "Ice Jig"
+msgstr "얼음 지깅"
+
+#. data/fight_modes.json: ice_jig.hint
+msgid "Move your finger up and down to jig, as the track on the right shows. When the rod tip flashes, flick up hard. Then hold to reel and let go to ease off: the track says Slow or Faster."
+msgstr "오른쪽 트랙이 보여 주는 대로 손가락을 위아래로 움직여 지깅해요. 초릿대가 번쩍이면 위로 세게 튕기세요. 그다음 누르면 감고, 떼면 늦춰요: 트랙에 '느리게' 또는 '더 빠르게'가 나와요."
+
+#. data/fight_modes.json: knot_tying.name
+msgid "Knot Tying"
+msgstr "매듭 묶기"
+
+#. data/fight_modes.json: knot_tying.hint
+msgid "Trace the knot from the green dot to the end without slipping off. It spins and squiggles: take it steady."
+msgstr "초록 점부터 끝까지 벗어나지 않고 매듭을 따라 그려요. 돌고 꼬불거려요: 차분하게."
+
+#. data/fight_modes.json: crab_thieves.name
+msgid "Crab Thieves"
+msgstr "게 도둑"
+
+#. data/fight_modes.json: crab_thieves.hint
+msgid "Tap the crabs as they pop out of their holes, before they take a bite of your fish."
+msgstr "구멍에서 튀어나오는 게를 탭하세요. 물고기를 한입 뜯기 전에."
+
+#. data/fight_modes.json: tire_it_out.name
+msgid "Tire It Out"
+msgstr "지치게 하기"
+
+#. data/fight_modes.json: tire_it_out.hint
+msgid "The fish runs for open water at the top. Tap ahead of it to throw a pebble: a close splash turns it back. Throws cost stamina."
+msgstr "물고기는 위쪽 넓은 물로 달아나요. 앞쪽을 탭해서 조약돌을 던지세요: 가까이서 물보라가 튀면 되돌아가요. 던질 때마다 체력을 써요."
+
+#. data/places.json: Sanbi.water
+msgid "Sea, harbour"
+msgstr "바다, 항구"
+
+#. data/places.json: Forway.name
+msgid "Forway"
+msgstr "포웨이"
+
+#. data/places.json: Forway.water
+#. data/places.json: Tastyleaf.water
+#. data/places.json: Ganyrami.water
+msgid "Coast"
+msgstr "해안"
+
+#. data/places.json: Waterfall.name
+msgid "Waterfall"
+msgstr "워터폴"
+
+#. data/places.json: Waterfall.water
+msgid "Falls, river"
+msgstr "폭포, 강"
+
+#. data/places.json: Cruro.name
+msgid "Cruro"
+msgstr "크루로"
+
+#. data/places.json: Cruro.water
+msgid "Swamp, channels"
+msgstr "늪, 수로"
+
+#. data/places.json: Aldemeri.name
+msgid "Aldemeri"
+msgstr "알데메리"
+
+#. data/places.json: Aldemeri.water
+msgid "None (the fallen plains)"
+msgstr "없음 (무너진 평원)"
+
+#. data/places.json: Tastyleaf.name
+msgid "Tastyleaf"
+msgstr "테이스티리프"
+
+#. data/places.json: Hifuna.name
+msgid "Hifuna"
+msgstr "히푸나"
+
+#. data/places.json: Hifuna.water
+msgid "None (the irradiated north)"
+msgstr "없음 (방사능에 오염된 북쪽)"
+
+#. data/places.json: Tolerideme.name
+msgid "Tolerideme"
+msgstr "톨레리데메"
+
+#. data/places.json: Tolerideme.water
+#. data/places.json: Wingarest.water
+msgid "Lakes"
+msgstr "호수"
+
+#. data/places.json: Wingarest.name
+msgid "Wingarest"
+msgstr "윙가레스트"
+
+#. data/places.json: Bahyum.name
+msgid "Bahyum"
+msgstr "바혐"
+
+#. data/places.json: Bahyum.water
+msgid "None (fish from Tolerideme)"
+msgstr "없음 (물고기는 톨레리데메에서)"
+
+#. data/places.json: Flatland.name
+msgid "Flatland"
+msgstr "플랫랜드"
+
+#. data/places.json: Fuhrair.name
+msgid "Fuhrair"
+msgstr "푸레어"
+
+#. data/places.json: Fuhrair.water
+msgid "Big lake (north end)"
+msgstr "큰 호수 (북쪽 끝)"
+
+#. data/places.json: Old Fuhrair.name
+msgid "Old Fuhrair"
+msgstr "옛 푸레어"
+
+#. data/places.json: Old Fuhrair.water
+#. data/places.json: Freeish.water
+msgid "Rivers"
+msgstr "강"
+
+#. data/places.json: Gandew.name
+msgid "Gandew"
+msgstr "간듀"
+
+#. data/places.json: Gandew.water
+msgid "None (desert)"
+msgstr "없음 (사막)"
+
+#. data/places.json: Sundeath.name
+msgid "Sundeath"
+msgstr "선데스"
+
+#. data/places.json: Sundeath.water
+msgid "None (desert edge)"
+msgstr "없음 (사막 가장자리)"
+
+#. data/places.json: SweetLake.name
+msgid "SweetLake"
+msgstr "스위트레이크"
+
+#. data/places.json: Blood.name
+msgid "Blood"
+msgstr "블러드"
+
+#. data/places.json: Blood.water
+msgid "Rivers, mountain lakes"
+msgstr "강, 산속 호수"
+
+#. data/places.json: Freeish.name
+msgid "Freeish"
+msgstr "프리이시"
+
+#. data/places.json: Ganyrami.name
+msgid "Ganyrami"
+msgstr "가니라미"
+
+#. data/places.json: Deltacross.water
+msgid "River delta"
+msgstr "강 삼각주"
+
+#. data/places.json: Triangle.name
+msgid "Triangle"
+msgstr "트라이앵글"
+
+#. data/places.json: Triangle.water
+msgid "Stormy coast"
+msgstr "폭풍 해안"
+
+#. data/places.json: Endlessfog.name
+#. data/spots.json: endlessfog.name
+msgid "Endlessfog"
+msgstr "엔들리스포그"
+
+#. data/places.json: Endlessfog.water
+msgid "Open sea, island"
+msgstr "먼바다, 섬"
+
+#. data/places.json: Endlessboil.name
+msgid "Endlessboil"
+msgstr "엔들리스보일"
+
+#. data/places.json: Endlessboil.water
+msgid "A boiling lake"
+msgstr "끓는 호수"
+
+#. data/spots.json: sanbi_docks.name
+msgid "Sanbi docks"
+msgstr "산비 부두"
+
+#. data/spots.json: sanbi_bay.name
+msgid "Sanbi bay"
+msgstr "산비 만"
+
+#. data/spots.json: boats.shore.name
+msgid "From the shore"
+msgstr "물가에서"
+
+#. data/spots.json: boats.rowboat.name
+msgid "Rowboat"
+msgstr "노 젓는 배"
+
+#. data/spots.json: boats.skiff.name
+msgid "Sail skiff"
+msgstr "돛단 작은 배"
+
+#. data/spots.json: boats.sanbi_boat.name
+msgid "Sanbi fishing boat"
+msgstr "산비 어선"
+
+#. data/balls.json: sapphire (count)
+#, c-format
+msgid "%d sapphire"
+msgid_plural "%d sapphires"
+msgstr[0] "%d 사파이어"
+
+#. data/balls.json: aquamarine (count)
+#, c-format
+msgid "%d aquamarine"
+msgid_plural "%d aquamarines"
+msgstr[0] "%d 아쿠아마린"
+
+#. data/balls.json: amethyst (count)
+#, c-format
+msgid "%d amethyst"
+msgid_plural "%d amethysts"
+msgstr[0] "%d 애머시스트"
+
+#. data/inns.json: pearl.name
+msgid "Pearl inn"
+msgstr "펄 여관"
+
+#. data/inns.json: pearl.about
+msgid "A straw bed and bread."
+msgstr "짚 침대와 빵."
+
+#. data/inns.json: amethyst.name
+msgid "Amethyst inn"
+msgstr "애머시스트 여관"
+
+#. data/inns.json: amethyst.about
+msgid "A real bed and a hot meal."
+msgstr "제대로 된 침대와 따뜻한 식사."
+
+#. data/inns.json: amethyst.buff.name
+msgid "Well fed"
+msgstr "배부름"
+
+#. data/inns.json: aquamarine.name
+msgid "Aquamarine inn"
+msgstr "아쿠아마린 여관"
+
+#. data/inns.json: aquamarine.about
+msgid "A private room and a feast."
+msgstr "개인실과 잔치."
+
+#. data/inns.json: aquamarine.buff.name
+msgid "Well rested"
+msgstr "푹 쉼"
+
+#. data/inns.json: sapphire.name
+msgid "Sapphire inn"
+msgstr "사파이어 여관"
+
+#. data/inns.json: sapphire.about
+msgid "The finest suite and a royal banquet."
+msgstr "최고의 스위트룸과 왕실 연회."
+
+#. data/inns.json: sapphire.buff.name
+msgid "Pampered"
+msgstr "극진한 대접"
+
+#. data/calendar.json: month (a name: written by sound)
+msgid "Asa"
+msgstr "아사"
+
+#. data/calendar.json: season
+msgid "Spring"
+msgstr "봄"
+
+#. data/calendar.json: month (a name: written by sound)
+msgid "Paulin"
+msgstr "파울린"
+
+#. data/calendar.json: season
+msgid "Summer"
+msgstr "여름"
+
+#. data/calendar.json: month (a name: written by sound)
+msgid "Moacir"
+msgstr "모아시르"
+
+#. data/calendar.json: season
+msgid "Fall"
+msgstr "가을"
+
+#. data/calendar.json: month (a name: written by sound)
+msgid "Adrian"
+msgstr "아드리안"
+
+#. data/calendar.json: season
+msgid "Winter"
+msgstr "겨울"
+
+#. data/calendar.json: weekday (a name: written by sound)
+msgid "Freeday"
+msgstr "프리데이"
+
+#. data/calendar.json: weekday (a name: written by sound)
+msgid "Tollday"
+msgstr "톨데이"
+
+#. data/calendar.json: weekday (a name: written by sound)
+msgid "Sannday"
+msgstr "산데이"
+
+#. data/calendar.json: weekday (a name: written by sound)
+msgid "Gannday"
+msgstr "간데이"
+
+#. data/calendar.json: weekday (a name: written by sound)
+msgid "Forrday"
+msgstr "포데이"
+
+#. data/calendar.json: era (After Ganyrami)
+msgid "A.G."
+msgstr "A.G."
+
+#. data/weather.json: weather clear
+msgid "Clear"
+msgstr "맑음"
+
+#. data/weather.json: weather cloudy
+msgid "Cloudy"
+msgstr "흐림"
+
+#. data/weather.json: weather rain
+msgid "Rain"
+msgstr "비"
+
+#. data/weather.json: weather storm
+msgid "Storm"
+msgstr "폭풍"
+
+#. data/weather.json: weather fog
+msgid "Fog"
+msgstr "안개"
+
+#. data/weather.json: weather snow
+msgid "Snow"
+msgstr "눈"
+
+#. data/roundies.json: cocona_shell.name
+msgid "Cocona shell"
+msgstr "코코나 껍데기"
+
+#. data/roundies.json: cocona_shell.about
+msgid "Drinks in the cities come in these; when you're done, you let it float away downstream."
+msgstr "도시의 음료는 여기에 담겨 나온다. 다 마시면 하류로 흘려보낸다."
+
+#. data/roundies.json: steen_stick.name
+msgid "Steen stick"
+msgstr "스틴 줄기"
+
+#. data/roundies.json: steen_stick.about
+msgid "Sanbi folk chew the stems to pass the time. This one is barely chewed."
+msgstr "산비 사람들은 시간을 보내려고 줄기를 씹는다. 이건 거의 씹히지 않았다."
+
+#. data/roundies.json: winga_feather.name
+msgid "Winga feather"
+msgstr "윙가 깃털"
+
+#. data/roundies.json: winga_feather.about
+msgid "From a Winga, the birds that carry Forway's mail."
+msgstr "포웨이의 우편을 나르는 새, 윙가의 것."
+
+#. data/roundies.json: roundie_hair.name
+msgid "White Roundie hair strand"
+msgstr "화이트 라운디 털 한 가닥"
+
+#. data/roundies.json: roundie_hair.about
+msgid "From its own neck. Nari Gel is made with these."
+msgstr "그 목에서 빠진 것. 나리 젤은 이것으로 만든다."
+
+#. data/roundies.json: old_sigil.name
+msgid "Old sigil"
+msgstr "오래된 인장"
+
+#. data/roundies.json: old_sigil.about
+msgid "Its logograms say it was made before 987 A.G. Some people collect these."
+msgstr "표어 문자를 보면 987 A.G. 이전에 만들어졌다. 이런 걸 모으는 사람들도 있다."
+
+#. data/backpack.json: bags.woven.name
+msgid "Woven backpack"
+msgstr "엮은 배낭"
+
+#. data/backpack.json: bags.woven.about
+msgid "Holds 4 Sanbi."
+msgstr "산비 4마리가 들어간다."
+
+#. data/backpack.json: bags.canvas.name
+msgid "Canvas backpack"
+msgstr "캔버스 배낭"
+
+#. data/backpack.json: bags.canvas.about
+msgid "Holds 6 Sanbi."
+msgstr "산비 6마리가 들어간다."
+
+#. data/backpack.json: bags.leather.name
+msgid "Leather backpack"
+msgstr "가죽 배낭"
+
+#. data/backpack.json: bags.leather.about
+msgid "Holds 8 Sanbi."
+msgstr "산비 8마리가 들어간다."
+
+#. data/backpack.json: bags.oilskin.name
+msgid "Oilskin backpack"
+msgstr "방수포 배낭"
+
+#. data/backpack.json: bags.oilskin.about
+msgid "Holds 12 Sanbi."
+msgstr "산비 12마리가 들어간다."
+
+#. data/backpack.json: bags.voyager.name
+msgid "Voyager's backpack"
+msgstr "여행자의 배낭"
+
+#. data/backpack.json: bags.voyager.about
+msgid "Holds 13 Sanbi, the most a fisher can carry."
+msgstr "산비 13마리가 들어간다. 어부가 질 수 있는 최대다."
+
+#. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Out you go. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ou’ya’go’"
+msgstr "나’가’라’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Go on, bite. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "G’on’—bi’e’"
+msgstr "어’서’—물’어’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Let's see what bites. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Le’s’se’wha’bi’es’"
+msgstr "뭐’가’무’나’보’자’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (cast). It means: (coughs) Casting. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "*cough* …ca’in’"
+msgstr "*콜록* …던’진’다’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (wait). It means: (chews his stick) Mm. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "*chew* …mm’"
+msgstr "*질겅* …음’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (wait). It means: The fish are sleeping too. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Fis’ar’slee’pin’too’"
+msgstr "물’고’기’도’자’네’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (wait). It means: Waiting... waiting... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Wa’in’…wa’in’…"
+msgstr "기’다’려’…기’다’려’…"
+
+#. data/sinoi_lines.json: Sinoi mumbles (wait). It means: Should have stayed in bed. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Shou’ve’stay’d’in’bed’"
+msgstr "걍’누’워’있’을’걸’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (wait). It means: (spits) Take your time. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "*spits* …tak’yer’tim’"
+msgstr "*퉤* …천’천’히’해’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (wait). It means: My back aches. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ma’back’ache’"
+msgstr "허’리’야’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Got you! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "GOT’CHA’!"
+msgstr "잡’았’다’!"
+
+#. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Hah! Hooked! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Hah’! Hoo’d’!"
+msgstr "하’! 걸’렸’다’!"
+
+#. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Come here! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "C’mere’!"
+msgstr "이’리’와’!"
+
+#. data/sinoi_lines.json: Sinoi mumbles (strain). It means: Ugh, a strong one. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ugh’—stron’un’"
+msgstr "으’—힘’쎈’놈’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (strain). It means: Don't you dare... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Do’n’yo’DAR’…"
+msgstr "감’히’…"
+
+#. data/sinoi_lines.json: Sinoi mumbles (strain). It means: My arms... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ma’ar’s’…"
+msgstr "팔’이’…"
+
+#. data/sinoi_lines.json: Sinoi mumbles (strain). It means: Stay put! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "STA’PUT’!"
+msgstr "가’만’있’어’!"
+
+#. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Good fish. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Goo’fis’"
+msgstr "좋’은’고’기’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (catch). It means: That'll sell. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Tha’ll’sell’"
+msgstr "팔’리’겠’네’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Dinner. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Din’er’"
+msgstr "저’녁’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Not bad. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "No’bad’"
+msgstr "나’쁘’진’않’네’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Into the bag with you. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "In’th’bag’wi’ya’"
+msgstr "가’방’으’로’들’어’가’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (big). It means: Whoa, a big one! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "WHOA’—bi’un’!"
+msgstr "우’와’—큰’놈’!"
+
+#. data/sinoi_lines.json: Sinoi mumbles (big). It means: Worth more than a single ball. (He said 'I'm not paying a single ball' the same way in Vol. 2.) Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Wor’mor’n’a’sin’bal’"
+msgstr "볼’한’푼’보’다’낫’지’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (lost). It means: Ugh, it slipped. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ugh’—slip’d’"
+msgstr "으’—놓’쳤’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (lost). It means: Fine. Go on, then. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "FIN’. G’on’ then’"
+msgstr "알’써’. 가’라’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (lost). It means: (spits) Next time. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "*spits* …ne’time’"
+msgstr "*퉤* …담’에’"
+
+#. data/achievements.json: first_bite.name
+msgid "First Bite"
+msgstr "첫 입질"
+
+#. data/achievements.json: first_bite.about
+msgid "Catch your first fish."
+msgstr "첫 물고기를 낚으세요."
+
+#. data/achievements.json: full_net.name
+msgid "Full Net"
+msgstr "가득 찬 그물"
+
+#. data/achievements.json: full_net.about
+msgid "Catch 50 fish."
+msgstr "물고기 50마리를 낚으세요."
+
+#. data/achievements.json: old_hand.name
+msgid "Old Hand"
+msgstr "베테랑"
+
+#. data/achievements.json: old_hand.about
+msgid "Catch 500 fish."
+msgstr "물고기 500마리를 낚으세요."
+
+#. data/achievements.json: night_shift.name
+msgid "Night Shift"
+msgstr "야간 근무"
+
+#. data/achievements.json: night_shift.about
+msgid "Catch a fish at night."
+msgstr "밤에 물고기를 낚으세요."
+
+#. data/achievements.json: hash_hunter.name
+msgid "Hash Hunter"
+msgstr "해시 사냥꾼"
+
+#. data/achievements.json: hash_hunter.about
+msgid "Catch a Hash fish."
+msgstr "해시 물고기를 낚으세요."
+
+#. data/achievements.json: trophy_wall.name
+msgid "Trophy Wall"
+msgstr "트로피 벽"
+
+#. data/achievements.json: trophy_wall.about
+msgid "Catch 10 Hash fish."
+msgstr "해시 물고기 10마리를 낚으세요."
+
+#. data/achievements.json: namesake.name
+msgid "Namesake"
+msgstr "이름의 주인"
+
+#. data/achievements.json: namesake.about
+msgid "Catch a Sanbi."
+msgstr "산비를 낚으세요."
+
+#. data/achievements.json: lukewarm_catch.name
+msgid "Lukewarm Catch"
+msgstr "미지근한 어획"
+
+#. data/achievements.json: lukewarm_catch.about
+msgid "Catch a Fihi."
+msgstr "피히를 낚으세요."
+
+#. data/achievements.json: every_fin.name
+msgid "Every Fin"
+msgstr "모든 지느러미"
+
+#. data/achievements.json: every_fin.about
+msgid "Catch every kind of fish."
+msgstr "모든 종류의 물고기를 낚으세요."
+
+#. data/achievements.json: first_sale.name
+msgid "First Sale"
+msgstr "첫 판매"
+
+#. data/achievements.json: first_sale.about
+msgid "Sell a fish at a market."
+msgstr "시장에서 물고기를 파세요."
+
+#. data/achievements.json: amethyst_purse.name
+msgid "Amethyst Purse"
+msgstr "애머시스트 지갑"
+
+#. data/achievements.json: amethyst_purse.about
+msgid "Hold an amethyst's worth: 50 pearls."
+msgstr "애머시스트 하나만큼 모으세요: 50 펄."
+
+#. data/achievements.json: aquamarine_purse.name
+msgid "Aquamarine Purse"
+msgstr "아쿠아마린 지갑"
+
+#. data/achievements.json: aquamarine_purse.about
+msgid "Hold an aquamarine's worth: 500 pearls."
+msgstr "아쿠아마린 하나만큼 모으세요: 500 펄."
+
+#. data/achievements.json: sapphire_purse.name
+msgid "Sapphire Purse"
+msgstr "사파이어 지갑"
+
+#. data/achievements.json: sapphire_purse.about
+msgid "Hold a sapphire's worth: 5,000 pearls."
+msgstr "사파이어 하나만큼 모으세요: 5,000 펄."
+
+#. data/achievements.json: wanderer.name
+msgid "Wanderer"
+msgstr "방랑자"
+
+#. data/achievements.json: wanderer.about
+msgid "Visit 5 places."
+msgstr "5곳을 방문하세요."
+
+#. data/achievements.json: every_port.name
+msgid "Every Port"
+msgstr "모든 항구"
+
+#. data/achievements.json: every_port.about
+msgid "Visit every place Sinoi can go."
+msgstr "시노이가 갈 수 있는 모든 곳을 방문하세요."
+
+#. data/achievements.json: long_haul.name
+msgid "Long Haul"
+msgstr "먼 길"
+
+#. data/achievements.json: long_haul.about
+msgid "Travel 100 circles."
+msgstr "100칸을 여행하세요."
+
+#. data/achievements.json: seasoned.name
+msgid "Seasoned"
+msgstr "노련함"
+
+#. data/achievements.json: seasoned.about
+msgid "Reach level 5."
+msgstr "레벨 5에 도달하세요."
+
+#. data/achievements.json: master_fisher.name
+msgid "Master Fisher"
+msgstr "낚시 명인"
+
+#. data/achievements.json: master_fisher.about
+msgid "Reach level 10."
+msgstr "레벨 10에 도달하세요."
+
+#. data/achievements.json: bounty_paid.name
+msgid "Bounty Paid"
+msgstr "현상금 수령"
+
+#. data/achievements.json: bounty_paid.about
+msgid "Hand in a Hash bounty at a Forway embassy."
+msgstr "포웨이 대사관에 해시 현상금을 넘기세요."
+
+#. data/achievements.json: debt_free.name
+msgid "Debt Free"
+msgstr "빚 청산"
+
+#. data/achievements.json: debt_free.about
+msgid "Pay back a Forway loan."
+msgstr "포웨이 대출을 갚으세요."
+
+#. data/achievements.json: close_call.name
+msgid "Close Call"
+msgstr "아슬아슬"
+
+#. data/achievements.json: close_call.about
+msgid "Pay back a loan shark."
+msgstr "사채업자에게 빚을 갚으세요."
+
+#. data/achievements.json: royal_treatment.name
+msgid "Royal Treatment"
+msgstr "왕족 대우"
+
+#. data/achievements.json: royal_treatment.about
+msgid "Stay at a sapphire inn."
+msgstr "사파이어 여관에 묵으세요."
+
+#. data/achievements.json: under_the_stars.name
+msgid "Under the Stars"
+msgstr "별빛 아래"
+
+#. data/achievements.json: under_the_stars.about
+msgid "Sleep outside."
+msgstr "밖에서 자세요."
+
+#. data/achievements.json: first_week.name
+msgid "First Week"
+msgstr "첫 주"
+
+#. data/achievements.json: first_week.about
+msgid "Reach day 7."
+msgstr "7일째에 도달하세요."
+
+#. data/achievements.json: a_month_out.name
+msgid "A Month Out"
+msgstr "한 달째 여정"
+
+#. data/achievements.json: a_month_out.about
+msgid "Reach day 30."
+msgstr "30일째에 도달하세요."
+
+#. data/achievements.json: roundie_friend.name
+msgid "Roundie Friend"
+msgstr "라운디 친구"
+
+#. data/achievements.json: roundie_friend.about
+msgid "Give a White Roundie a fish."
+msgstr "화이트 라운디에게 물고기를 주세요."
+
+#. data/achievements.json: festival_friend.name
+msgid "Festival Friend"
+msgstr "축제 친구"
+
+#. data/achievements.json: festival_friend.about
+msgid "Give a White Roundie a fish at the festival in Freeish."
+msgstr "프리이시 축제에서 화이트 라운디에게 물고기를 주세요."
+
+#. data/achievements.json: trinket_collector.name
+msgid "Trinket Collector"
+msgstr "장신구 수집가"
+
+#. data/achievements.json: trinket_collector.about
+msgid "Get every kind of trinket from the White Roundies."
+msgstr "화이트 라운디에게서 모든 종류의 장신구를 받으세요."
+
+#. data/credits.json: tagline (the text the main menu's Share sends)
+msgid "An active, touch-first pixel-art fishing game set in the world of #HusbandOutWorld."
+msgstr "#HusbandOutWorld 세계를 배경으로 한, 액티브하고 터치 중심인 픽셀 아트 낚시 게임."
+
+#. data/credits.json: support_text
+msgid "Brought to you by Deovandski, author of the #HusbandOutWorld series and CEO/Founder of Wizard Deo Solutions. Have fun! If you want to support me, buy the eBooks on Amazon, or host a West March D&D campaign using the World Lore."
+msgstr "#HusbandOutWorld 시리즈의 작가이자 Wizard Deo Solutions의 CEO/창업자인 Deovandski가 선보입니다. 즐겁게 플레이하세요! 응원하고 싶다면 Amazon에서 전자책을 사거나, 세계관을 활용해 웨스트 마치 D&D 캠페인을 열어 주세요."
+
+#. data/credits.json: support_screen.maker
+msgid "Brought to you by Deovandski, CEO/Founder of Wizard Deo Solutions, and Author of #HusbandOutWorld series!"
+msgstr "Wizard Deo Solutions의 CEO/창업자이자 #HusbandOutWorld 시리즈의 작가, Deovandski가 선보입니다!"
+
+#. data/credits.json: support_screen.series
+msgid "You can read everything for free on the official website! If you want to support the series, buy the eBooks on Amazon! Also spreading the word around is greatly appreciated! That's all we ask :)"
+msgstr "공식 웹사이트에서 모든 내용을 무료로 읽을 수 있어요! 시리즈를 응원하고 싶다면 Amazon에서 전자책을 사 주세요! 널리 알려 주시는 것도 정말 감사해요! 저희가 바라는 건 그게 전부예요 :)"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Made by people"
+msgstr "사람이 만든 것"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The #HusbandOutWorld world: its lore, places, characters and names (Deovandski)."
+msgstr "#HusbandOutWorld 세계: 그 설정, 장소, 캐릭터, 이름 (Deovandski)."
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The series art (Mitsukiven and Feiourm)."
+msgstr "시리즈 일러스트 (Mitsukiven, Feiourm)."
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The game's idea, its rules and every design decision (Deovandski)."
+msgstr "게임의 아이디어, 규칙, 그리고 모든 디자인 결정 (Deovandski)."
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The final art, drawn by the illustrator over the placeholders."
+msgstr "임시 그림 위에 일러스트레이터가 그린 최종 아트."
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Directing, playtesting and approving every change (Deovandski)."
+msgstr "모든 변경의 지휘, 플레이테스트, 승인 (Deovandski)."
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Made with AI (Claude)"
+msgstr "AI(Claude)로 만든 것"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The game's code and tests, the website and the build."
+msgstr "게임의 코드와 테스트, 웹사이트, 빌드."
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The research, and the drafts of the white paper and the illustrator brief."
+msgstr "조사, 그리고 백서와 일러스트레이터 브리프의 초안."
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The placeholder art and sound effects, made in code until the final versions arrive."
+msgstr "최종본이 오기 전까지 코드로 만든 임시 아트와 효과음."
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The website's translations, marked as AI-translated."
+msgstr "웹사이트 번역 (AI 번역으로 표시)."
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Made with AI by Deovandski"
+msgstr "Deovandski가 AI로 만든 것"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The music: his own tracks, made with Suno, an AI music generator."
+msgstr "음악: AI 음악 생성기 Suno로 만든 그의 곡."
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "AI Disclosure"
+msgstr "AI 공개"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "This project is built with an AI assistant, Claude (by Anthropic), working under the direction of Deovandski Skibinski Junior. This page says plainly which parts are human work, which parts the AI wrote, and how the two fit together. It follows the same approach as the Vraki West March Campaign's disclosure."
+msgstr "이 프로젝트는 Deovandski Skibinski Junior의 지휘 아래, AI 어시스턴트 Claude(Anthropic 제작)와 함께 만들어집니다. 이 페이지는 어떤 부분이 사람의 작업이고 어떤 부분을 AI가 썼는지, 그리고 둘이 어떻게 어우러지는지 분명히 밝힙니다. Vraki West March Campaign의 공개와 같은 방식을 따릅니다."
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "At a glance"
+msgstr "한눈에 보기"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "In more detail"
+msgstr "자세히"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The world is human-made. The #HusbandOutWorld world, its lore, kingdoms, characters and names come from Deovandski Skibinski Junior. The series illustrations are by Mitsukiven and Feiourm."
+msgstr "세계는 사람이 만들었습니다. #HusbandOutWorld의 세계, 설정, 왕국, 캐릭터, 이름은 Deovandski Skibinski Junior가 만들었습니다. 시리즈 일러스트는 Mitsukiven과 Feiourm이 그렸습니다."
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The game concept and design decisions are human. Deovandski set the concept (an active, touch-first fishing game in the world of Vraki), the rules (no seasons, day and night only as play time, no idle play, free with no ads or purchases, the fish-naming method) and every design decision recorded in the white paper (the fight box, one-to-two-finger play, the shadow pad and then the one box with an offset cursor, forgiveness settings, bait and tackle as the intended counter, the main loop, markets, loans and Hash fish)."
+msgstr "게임 콘셉트와 디자인 결정은 사람이 했습니다. Deovandski가 콘셉트(브라키 세계를 배경으로 한 액티브하고 터치 중심인 낚시 게임), 규칙(계절 없음, 낮과 밤은 플레이 시간으로만, 방치형 플레이 없음, 광고나 구매 없는 무료, 물고기 이름 짓는 방법), 그리고 백서에 기록된 모든 디자인 결정(파이트 박스, 한두 손가락 플레이, 섀도 패드와 그 뒤의 오프셋 커서가 있는 하나의 박스, 관대함 설정, 의도된 대응책으로서의 미끼와 채비, 메인 루프, 시장, 대출, 해시 물고기)을 정했습니다."
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Much of the code and writing is AI-assisted. The research, the white paper drafts, the illustrator brief, the Godot code, the website and the build workflows were written by Claude following Deovandski's direction."
+msgstr "코드와 글의 대부분은 AI의 도움을 받았습니다. 조사, 백서 초안, 일러스트레이터 브리프, Godot 코드, 웹사이트, 빌드 워크플로는 Deovandski의 지시에 따라 Claude가 썼습니다."
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Placeholder art and sound are made by the AI; final art is human. During pre-production, Claude draws the placeholder sprites, backgrounds and the intro webcomic in code (tools/mock_art.py, tools/world_map.py) and makes the placeholder sound effects in code too (tools/sound_gen.py; it made placeholder music as well, until Deovandski's tracks replaced it). The money icons are the series' own ball art, scaled down by code (tools/ball_icons.py). The project's illustrator draws the final art over those templates. In the game, Debug › Assets and Debug › Sounds show a light for every piece: AI (a placeholder), Illustrator WIP or Done!"
+msgstr "임시 아트와 소리는 AI가 만들고, 최종 아트는 사람이 그립니다. 프리프로덕션 동안 Claude는 임시 스프라이트, 배경, 인트로 웹툰을 코드로 그리고(tools/mock_art.py, tools/world_map.py), 임시 효과음도 코드로 만듭니다(tools/sound_gen.py; Deovandski의 곡으로 바뀌기 전까지는 임시 음악도 만들었습니다). 돈 아이콘은 시리즈의 볼 그림을 코드로 줄인 것입니다(tools/ball_icons.py). 프로젝트의 일러스트레이터가 그 템플릿 위에 최종 아트를 그립니다. 게임의 디버그 › 에셋과 디버그 › 사운드에서 모든 작품에 불빛이 표시됩니다: AI(임시), 일러스트레이터 작업 중, 완료!"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The soundtrack is AI-generated, by Deovandski. He makes all of the game's music with Suno, an AI music generator, and picks where each track plays."
+msgstr "사운드트랙은 AI로 생성했으며, Deovandski가 만들었습니다. 그는 게임의 모든 음악을 AI 음악 생성기 Suno로 만들고, 각 곡이 어디서 나올지 고릅니다."
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The photos and series art on the game's Support us screen are Deovandski's own photo and the series' illustration, not AI."
+msgstr "게임의 후원하기 화면에 있는 사진과 시리즈 아트는 Deovandski 본인의 사진과 시리즈 일러스트이며, AI가 아닙니다."
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Translations are AI-written. The website's translations are written by Claude ahead of time, and every translated page says so in a banner."
+msgstr "번역은 AI가 썼습니다. 웹사이트 번역은 Claude가 미리 썼고, 번역된 모든 페이지의 배너에 그렇게 표시되어 있습니다."
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "A human decides. Deovandski directs the work, reviews it and chooses what is committed. If something here contradicts the #HusbandOutWorld series, the series wins: please open an issue."
+msgstr "결정은 사람이 합니다. Deovandski가 작업을 지휘하고 검토하며 무엇을 커밋할지 고릅니다. 여기 내용이 #HusbandOutWorld 시리즈와 어긋난다면 시리즈가 우선입니다: issue를 열어 주세요."
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Attribution statement"
+msgstr "귀속 표시"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "AI system: Claude, a large language model by Anthropic, used as an assistant with access to this repository and the #HusbandOutWorld repositories (from November 2026)."
+msgstr "AI 시스템: Claude, Anthropic의 대규모 언어 모델로, 이 저장소와 #HusbandOutWorld 저장소에 접근할 수 있는 어시스턴트로 사용 (2026년 11월부터)."
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Human contribution: the world, lore and characters; the series art; the game concept, requirements and design decisions; direction, playtesting and approval of the work; final art (illustrator)."
+msgstr "사람의 기여: 세계, 설정, 캐릭터; 시리즈 아트; 게임 콘셉트, 요구 사항, 디자인 결정; 작업의 지휘, 플레이테스트, 승인; 최종 아트 (일러스트레이터)."
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "AI contribution: market and technical research; drafting the white paper and the illustrator brief; writing the Godot project, tests, website and workflows; placeholder art, sounds and music; the website's translations."
+msgstr "AI의 기여: 시장 및 기술 조사; 백서와 일러스트레이터 브리프 초안 작성; Godot 프로젝트, 테스트, 웹사이트, 워크플로 작성; 임시 아트, 소리, 음악; 웹사이트 번역."
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "AI system (music): Suno, an AI music generator, used by Deovandski to make the soundtrack (from December 2026)."
+msgstr "AI 시스템(음악): Suno, AI 음악 생성기로, Deovandski가 사운드트랙 제작에 사용 (2026년 12월부터)."
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Accountability: Deovandski Skibinski Junior."
+msgstr "책임자: Deovandski Skibinski Junior."

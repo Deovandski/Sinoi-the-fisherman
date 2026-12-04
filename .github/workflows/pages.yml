@@ -84,6 +84,7 @@ jobs:
           ~/godot/godot --headless --path game -s res://tests/test_calendar.gd
           ~/godot/godot --headless --path game -s res://tests/test_weather.gd
           ~/godot/godot --headless --path game -s res://tests/test_roundies.gd
+          ~/godot/godot --headless --path game -s res://tests/test_languages.gd
           # Every screen, opened with the autoloads running: fails on any script error.
           ~/godot/godot --headless --path game res://tests/smoke_scenes.tscn 2>&1 | tee /tmp/smoke.log
           ! grep -q "SCRIPT ERROR" /tmp/smoke.log
@@ -103,10 +104,14 @@ jobs:
 
       - name: Shared site pieces match their one source; game strings match messages.pot
         run: |
-          pip install --quiet lxml
+          pip install --quiet lxml fonttools
           python3 tools/sync_site.py --check
           python3 tools/game_pot.py --check
           python3 tools/ideas_log.py --check
+          # The game's 14 translations follow messages.pot, and their fonts have every character (issue #212).
+          python3 tools/game_i18n.py build --check
+          python3 tools/game_i18n.py status
+          python3 tools/game_fonts.py --check
 
       - name: Version is MAJOR.MINOR in the repo; the build adds the patch (issue #97)
         run: |

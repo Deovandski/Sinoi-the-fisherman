@@ -18,12 +18,12 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 - **Heading from alpha into beta:** prepare to **lock the save format for 1.0**: review every key, remove placeholders and write the final version of this page.
 - **From 1.0 on:** the format is locked; changes must be additive and always migrate (`_migrate()` comes back then, with tests from the 1.0 format on).
 
-## Version 27 (current)
+## Version 28 (current)
 
 ```json
 {
   "format": "sinoi-save",
-  "version": 27,
+  "version": 28,
   "game_version": "0.2",
   "created_at": "2026-11-08T13:00:00",
   "updated_at": "2026-11-08T13:05:12",
@@ -60,7 +60,8 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
     "timing_forgiveness": 0,
     "left_handed": false,
     "music_volume": 1.0,
-    "sounds_volume": 0.6
+    "sounds_volume": 0.6,
+    "language": ""
   },
   "playtest": {
     "fight_modes": {
@@ -119,6 +120,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | `settings.timing_forgiveness` | int | Accessibility timing window (0 = default). |
 | `settings.left_handed` | bool | Mirror the fight box. |
 | `settings.music_volume`, `settings.sounds_volume` | float | Music and sound effects volume, 0 to 1 (0 = off; the home screen's gear; issue #91). |
+| `settings.language` | string | The game's language: `""` follows the device's language (English when the game doesn't have it), or `zh`, `ja`, `pt`, `es`, `ar`, `ko`, `ms`, `th`, `de`, `vi`, `it`, `fr`, `hi`, `id`, `en` (Settings; issue #212). |
 | `playtest.fight_modes` | object | Fight-box test results, keyed by mode id (`game/data/fight_modes.json`). Only modes that were played or rated appear. |
 | `….fight_modes.<id>.difficulty` | int | The mode's difficulty slider level, 0 (easy) to 10 (hard); 5 is the middle. |
 | `….fight_modes.<id>.levels` | object | Results per difficulty level, keyed by the level as a string (`"0"` to `"10"`). |
@@ -160,10 +162,11 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | 25 | `play` gains `news_seen`: the festival heads-ups already shown (issue #164). |
 | 26 | `play` gains `bag`: the backpack Sinoi has (issue #192). The play backpack's size now comes from it (the first is 6 x 4), so an older save's 9 x 9 backpack loads at 6 x 4 and fish that don't fit wait in the hand. |
 | 27 | `play` gains `barter_done`: the Cruro trades taken (issue #206). `play.trinkets` also holds the Cruros' treasures. |
+| 28 | `settings` gains `language`: "" (the device's language) or a language code (issue #212). |
 
 ## Import rules
 
-- Must parse as a JSON object, under 32 MB (imports only, issue #134: the game's own local save has no size limit, so a long game is never thrown away; 32 MB is about 200,000 catches), with `format` = `sinoi-save` and a `version` from 1 to the current version (27).
+- Must parse as a JSON object, under 32 MB (imports only, issue #134: the game's own local save has no size limit, so a long game is never thrown away; 32 MB is about 200,000 catches), with `format` = `sinoi-save` and a `version` from 1 to the current version (28).
 - Missing keys are filled with defaults. Values of the wrong type fall back to the default. Unknown keys are kept, so newer fields survive a round trip through an older build of the same version.
 - A rejected import leaves the current save untouched.
 - A local save the game can't read (damaged, or from a newer version) is copied to `user://save.unreadable.json` before a fresh game starts, so the fresh game's first save doesn't destroy it.

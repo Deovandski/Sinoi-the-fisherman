@@ -1,0 +1,3386 @@
+# Sinoi the Fisherman: the game's strings in Bahasa Indonesia.
+# Written with tools/game_i18n.py from messages.pot (#212); see CLAUDE.md, "Translations".
+msgid ""
+msgstr ""
+"Project-Id-Version: Sinoi the Fisherman\n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: scripts/achievements_screen.gd
+#: scripts/ai_info_screen.gd
+#: scripts/play_map.gd
+#: scripts/support_screen.gd
+msgid "< Home"
+msgstr "< Beranda"
+
+#: scripts/achievements_screen.gd
+#: scripts/main.gd
+msgid "Achievements"
+msgstr "Pencapaian"
+
+#: scripts/achievements_screen.gd
+#, c-format
+msgid "%d of %d"
+msgstr "%d dari %d"
+
+#: scripts/achievements_screen.gd
+#, c-format
+msgid "Unlocked %s"
+msgstr "Terbuka: %s"
+
+#: scripts/ai_disclosure_screen.gd
+msgid "< AI info"
+msgstr "< Info AI"
+
+#: scripts/ai_disclosure_screen.gd
+msgid "Open it on the website"
+msgstr "Buka di situs"
+
+#: scripts/ai_info_screen.gd
+#: scripts/main.gd
+msgid "AI info"
+msgstr "Info AI"
+
+#: scripts/ai_info_screen.gd
+msgid "This game is made by people, with help from an AI assistant, Claude (by Anthropic). In short:"
+msgstr "Game ini dibuat oleh manusia, dibantu asisten AI, Claude (buatan Anthropic). Singkatnya:"
+
+#: scripts/ai_info_screen.gd
+msgid "Read the full AI disclosure"
+msgstr "Baca pengungkapan AI selengkapnya"
+
+#: scripts/assets_screen.gd
+#: scripts/debug_menu.gd
+#: scripts/journal_screen.gd
+#: scripts/sounds_screen.gd
+#: scripts/ui/ui_parts.gd
+#: scripts/world_map.gd
+msgid "< Back"
+msgstr "< Kembali"
+
+#: scripts/assets_screen.gd
+msgid "Assets"
+msgstr "Aset"
+
+#: scripts/assets_screen.gd
+#, c-format
+msgid "AI %d · WIP %d · Done %d"
+msgstr "AI %d · Dikerjakan %d · Selesai %d"
+
+#: scripts/assets_screen.gd
+#, c-format
+msgid "%s (%d)"
+msgstr "%s (%d)"
+
+#: scripts/assets_screen.gd
+#: scripts/play_map.gd
+#: scripts/trip_screen.gd
+msgid "Night"
+msgstr "Malam"
+
+#: scripts/assets_screen.gd
+#: scripts/play_map.gd
+#: scripts/trip_screen.gd
+msgid "Day"
+msgstr "Siang"
+
+#: scripts/assets_screen.gd
+msgid "No art here yet"
+msgstr "Belum ada gambar di sini"
+
+#: scripts/assets_screen.gd
+#, c-format
+msgid "%d frame"
+msgid_plural "%d frames"
+msgstr[0] "%d bingkai"
+
+#: scripts/autoload/achievement_toasts.gd
+msgid "Achievement unlocked"
+msgstr "Pencapaian terbuka"
+
+#: scripts/autoload/save_manager.gd
+msgid "That file is too big to be a save."
+msgstr "File itu terlalu besar untuk jadi simpanan."
+
+#: scripts/autoload/save_manager.gd
+msgid "That file isn't valid save data (not JSON)."
+msgstr "File itu bukan data simpanan yang sah (bukan JSON)."
+
+#: scripts/autoload/save_manager.gd
+msgid "That JSON isn't a Sinoi the Fisherman save."
+msgstr "JSON itu bukan simpanan Sinoi the Fisherman."
+
+#: scripts/autoload/save_manager.gd
+msgid "That save has no version number."
+msgstr "Simpanan itu tidak punya nomor versi."
+
+#: scripts/autoload/save_manager.gd
+msgid "That save comes from a newer version of the game. Update the game first."
+msgstr "Simpanan itu dari versi game yang lebih baru. Perbarui game dulu."
+
+#: scripts/autoload/save_manager.gd
+msgid "Save loaded."
+msgstr "Simpanan dimuat."
+
+#: scripts/autoload/save_manager.gd
+#, c-format
+msgid "Save downloaded as %s."
+msgstr "Simpanan diunduh sebagai %s."
+
+#: scripts/autoload/save_manager.gd
+#: scripts/debug_menu.gd
+msgid "Export save"
+msgstr "Ekspor simpanan"
+
+#: scripts/autoload/save_manager.gd
+msgid "JSON save"
+msgstr "Simpanan JSON"
+
+#: scripts/autoload/save_manager.gd
+msgid "Export cancelled."
+msgstr "Ekspor dibatalkan."
+
+#: scripts/autoload/save_manager.gd
+msgid "Save exported."
+msgstr "Simpanan diekspor."
+
+#: scripts/autoload/save_manager.gd
+msgid "Save copied to the clipboard. Paste it into a .json file to keep it."
+msgstr "Simpanan disalin ke papan klip. Tempel ke file .json untuk menyimpannya."
+
+#: scripts/autoload/save_manager.gd
+#: scripts/debug_menu.gd
+msgid "Import save"
+msgstr "Impor simpanan"
+
+#: scripts/autoload/save_manager.gd
+msgid "Import cancelled."
+msgstr "Impor dibatalkan."
+
+#: scripts/autoload/save_manager.gd
+msgid "Couldn't open that file. Try copying the save text and using Paste save."
+msgstr "Tidak bisa membuka file itu. Coba salin teks simpanan lalu pakai Tempel simpanan."
+
+#: scripts/backpack/backpack_view.gd
+msgid "No room to turn it here"
+msgstr "Tidak ada ruang untuk memutarnya di sini"
+
+#: scripts/backpack/backpack_view.gd
+msgid "It doesn't fit there"
+msgstr "Tidak muat di situ"
+
+#: scripts/backpack/backpack_view.gd
+msgid "Nothing in hand"
+msgstr "Tangan kosong"
+
+#: scripts/backpack/backpack_view.gd
+#, c-format
+msgid "+%d more"
+msgstr "+%d lagi"
+
+#: scripts/backpack/pack_overlay.gd
+#: scripts/backpack_test.gd
+msgid "Turn"
+msgstr "Putar"
+
+#: scripts/backpack/pack_overlay.gd
+#: scripts/backpack_test.gd
+#: scripts/trip_screen.gd
+msgid "Throw back"
+msgstr "Lepaskan"
+
+#: scripts/backpack/pack_overlay.gd
+#: scripts/barter_screen.gd
+#: scripts/ui/settings_panel.gd
+msgid "Done"
+msgstr "Selesai"
+
+#: scripts/backpack/pack_overlay.gd
+#, c-format
+msgid "Backpack %d/%d cells"
+msgstr "Ransel %d/%d petak"
+
+#: scripts/backpack/pack_overlay.gd
+msgid "Drag the fish into the backpack, or throw it back."
+msgstr "Seret ikan ke ransel, atau lepaskan."
+
+#: scripts/backpack_test.gd
+#, c-format
+msgid "Backpack %d x %d"
+msgstr "Ransel %d × %d"
+
+#: scripts/backpack_test.gd
+#, c-format
+msgid "Add %s"
+msgstr "Tambah %s"
+
+#: scripts/backpack_test.gd
+msgid "Empty"
+msgstr "Kosongkan"
+
+#: scripts/backpack_test.gd
+msgid "Drag it into the backpack"
+msgstr "Seret ke ransel"
+
+#: scripts/backpack_test.gd
+#, c-format
+msgid "%d/%d cells, about"
+msgstr "%d/%d petak, sekitar"
+
+#: scripts/backpack_test.gd
+#: scripts/fish_test.gd
+#: scripts/touch_test.gd
+msgid "Results copied"
+msgstr "Hasil disalin"
+
+#: scripts/balls.gd
+#, c-format
+msgid "%.1f pearls"
+msgstr "%.1f Pearl"
+
+#: scripts/balls.gd
+#, c-format
+msgid "%d pearl"
+msgid_plural "%d pearls"
+msgstr[0] "%d Pearl"
+
+#: scripts/barter_screen.gd
+#: scripts/calendar_screen.gd
+#: scripts/embassy_screen.gd
+#: scripts/inn_screen.gd
+#: scripts/market_screen.gd
+#: scripts/roundie_screen.gd
+#: scripts/shark_screen.gd
+#: scripts/sinoi_screen.gd
+#: scripts/trip_screen.gd
+msgid "< Map"
+msgstr "< Peta"
+
+#: scripts/barter_screen.gd
+#: scripts/play_map.gd
+msgid "Barter with a Cruro"
+msgstr "Barter dengan Cruro"
+
+#: scripts/barter_screen.gd
+msgid "*grunt*"
+msgstr "*dengus*"
+
+#: scripts/barter_screen.gd
+msgid "Cruros can't talk, but this one writes. Today's trades, from his journal:"
+msgstr "Cruro tidak bisa bicara, tapi yang ini bisa menulis. Penawaran hari ini, dari bukunya:"
+
+#: scripts/barter_screen.gd
+msgid "A Hash fish counts as half: not every Cruro wants to eat one. Fish he gives go in your backpack."
+msgstr "Ikan Hash dihitung setengah: tidak semua Cruro mau memakannya. Ikan yang dia berikan masuk ke ranselmu."
+
+#: scripts/barter_screen.gd
+#, c-format
+msgid "%d %s for %s"
+msgstr "%d %s untuk %s"
+
+#: scripts/barter_screen.gd
+msgid "Trade"
+msgstr "Tukar"
+
+#: scripts/barter_screen.gd
+#, c-format
+msgid "Have %s/%d"
+msgstr "Punya %s/%d"
+
+#: scripts/barter_screen.gd
+#, c-format
+msgid "a %s %s"
+msgstr "seekor %s %s"
+
+#: scripts/barter_screen.gd
+#, c-format
+msgid "Traded. The %s is in your backpack's hand: pack it on the map."
+msgstr "Sudah ditukar. %s ada di tangan ranselmu: susun di peta."
+
+#: scripts/barter_screen.gd
+#, c-format
+msgid "Traded for the %s. %s Any market buys it."
+msgstr "Ditukar dengan %s. %s Pasar mana pun membelinya."
+
+#: scripts/bedtime.gd
+#, c-format
+msgid "Home in %s"
+msgstr "Rumah di %s"
+
+#: scripts/bedtime.gd
+msgid "Under the stars"
+msgstr "Di bawah bintang"
+
+#: scripts/bedtime.gd
+msgid "*ptoo*"
+msgstr "*cuih*"
+
+#: scripts/bedtime.gd
+#: scripts/intro.gd
+msgid "z"
+msgstr "z"
+
+#: scripts/bedtime.gd
+#: scripts/intro.gd
+msgid "Z"
+msgstr "Z"
+
+#: scripts/bedtime.gd
+msgid "Tap to wake up"
+msgstr "Ketuk untuk bangun"
+
+#: scripts/calendar_screen.gd
+#: scripts/play_map.gd
+msgid "Calendar"
+msgstr "Kalender"
+
+#: scripts/calendar_screen.gd
+msgid "Month before"
+msgstr "Bulan sebelumnya"
+
+#: scripts/calendar_screen.gd
+msgid "Month after"
+msgstr "Bulan berikutnya"
+
+#: scripts/calendar_screen.gd
+#, c-format
+msgid "%s, %d %s"
+msgstr "%s, %d %s"
+
+#: scripts/calendar_screen.gd
+#, c-format
+msgid "%d fish on %d days this month"
+msgstr "%d ikan dalam %d hari bulan ini"
+
+#: scripts/calendar_screen.gd
+msgid "No fish caught this month yet"
+msgstr "Belum ada ikan bulan ini"
+
+#: scripts/debug_menu.gd
+#: scripts/main.gd
+msgid "Debug"
+msgstr "Debug"
+
+#: scripts/debug_menu.gd
+msgid "Test screens"
+msgstr "Layar uji"
+
+#: scripts/debug_menu.gd
+msgid "Fish test"
+msgstr "Uji ikan"
+
+#: scripts/debug_menu.gd
+msgid "Fight box: try the modes"
+msgstr "Kotak tarung: coba mode-modenya"
+
+#: scripts/debug_menu.gd
+msgid "Backpack test"
+msgstr "Uji ransel"
+
+#: scripts/debug_menu.gd
+msgid "World map"
+msgstr "Peta dunia"
+
+#: scripts/debug_menu.gd
+#: scripts/journal_screen.gd
+#: scripts/sinoi_screen.gd
+msgid "Journal"
+msgstr "Jurnal"
+
+#: scripts/debug_menu.gd
+msgid "Assets: all the art"
+msgstr "Aset: semua gambar"
+
+#: scripts/debug_menu.gd
+msgid "Intro (webcomic)"
+msgstr "Intro (komik web)"
+
+#: scripts/debug_menu.gd
+msgid "Sounds: music and effects"
+msgstr "Suara: musik dan efek"
+
+#: scripts/debug_menu.gd
+msgid "Save"
+msgstr "Simpanan"
+
+#: scripts/debug_menu.gd
+msgid "Reset save"
+msgstr "Atur ulang simpanan"
+
+#: scripts/debug_menu.gd
+msgid "Paste save"
+msgstr "Tempel simpanan"
+
+#: scripts/debug_menu.gd
+msgid "Save reset."
+msgstr "Simpanan diatur ulang."
+
+#: scripts/embassy_screen.gd
+#: scripts/play_map.gd
+msgid "Forway embassy"
+msgstr "Kedutaan Forway"
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "%s embassy. Forway lends, and pays bounties on Hash fish."
+msgstr "Kedutaan %s. Forway meminjamkan uang, dan membayar hadiah untuk ikan Hash."
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "Closed: it's Forrday, the rest day. The embassy opens again tomorrow: %s"
+msgstr "Tutup: hari ini Forrday, hari istirahat. Kedutaan buka lagi besok: %s"
+
+#: scripts/embassy_screen.gd
+msgid "Forway loan"
+msgstr "Pinjaman Forway"
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "You owe Forway %s"
+msgstr "Kamu berutang %s pada Forway"
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "It grows %d%% a day. %d%% of everything you sell or hand in goes to Forway until it's paid."
+msgstr "Bertambah %d%% sehari. Sampai lunas, %d%% dari semua yang kamu jual atau serahkan masuk ke Forway."
+
+#: scripts/embassy_screen.gd
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Pay it all: %s"
+msgstr "Bayar semua: %s"
+
+#: scripts/embassy_screen.gd
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Pay what you have: %s"
+msgstr "Bayar yang kamu punya: %s"
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "One loan at a time, %d%% a day. Until it's paid, %d%% of everything you sell or hand in goes to Forway."
+msgstr "Satu pinjaman sekaligus, %d%% sehari. Sampai lunas, %d%% dari semua yang kamu jual atau serahkan masuk ke Forway."
+
+#: scripts/embassy_screen.gd
+msgid "The guard has heard about Itanema. Forway can lend you what you're short of paying the loan sharks."
+msgstr "Penjaga sudah dengar soal Itanema. Forway bisa meminjamkan kekuranganmu untuk membayar rentenir."
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "Borrow the ransom: %s"
+msgstr "Pinjam uang tebusan: %s"
+
+#: scripts/embassy_screen.gd
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Borrow %s"
+msgstr "Pinjam %s"
+
+#: scripts/embassy_screen.gd
+msgid "Today's Hash bounties"
+msgstr "Hadiah Hash hari ini"
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "Reward: %s"
+msgstr "Hadiah: %s"
+
+#: scripts/embassy_screen.gd
+msgid "Paid"
+msgstr "Dibayar"
+
+#: scripts/embassy_screen.gd
+msgid "Hand in"
+msgstr "Serahkan"
+
+#: scripts/embassy_screen.gd
+msgid "Bring one"
+msgstr "Bawa satu"
+
+#: scripts/embassy_screen.gd
+msgid "New bounties every day, and every embassy posts its own."
+msgstr "Hadiah baru setiap hari, dan tiap kedutaan punya sendiri."
+
+#: scripts/fight/fight_stage.gd
+msgid "Finger right on the box"
+msgstr "Jari tepat di atas kotak"
+
+#: scripts/fight/fight_stage.gd
+msgid "Finger under the box"
+msgstr "Jari di bawah kotak"
+
+#: scripts/fight/fight_stage.gd
+msgid "Touch under the box to start"
+msgstr "Sentuh di bawah kotak untuk mulai"
+
+#: scripts/fight/fight_stage.gd
+msgid "Touch the box to start"
+msgstr "Sentuh kotak untuk mulai"
+
+#: scripts/fight/fight_stage.gd
+#, c-format
+msgid "Starting in %d..."
+msgstr "Mulai dalam %d..."
+
+#: scripts/fight/modes/beat_notes.gd
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Miss"
+msgstr "Meleset"
+
+#: scripts/fight/modes/beat_notes.gd
+msgid "Follow the ball"
+msgstr "Ikuti bola"
+
+#: scripts/fight/modes/beat_notes.gd
+msgid "Break"
+msgstr "Putus"
+
+#: scripts/fight/modes/beat_notes.gd
+#: scripts/fish_test.gd
+#: scripts/touch_test.gd
+msgid "OK"
+msgstr "Oke"
+
+#: scripts/fight/modes/beat_notes.gd
+msgid "Early"
+msgstr "Terlalu awal"
+
+#: scripts/fight/modes/beat_notes.gd
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Perfect"
+msgstr "Sempurna"
+
+#: scripts/fight/modes/beat_notes.gd
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Good"
+msgstr "Bagus"
+
+#: scripts/fight/modes/cast_length.gd
+#: scripts/fight/modes/slingshot_cast.gd
+msgid "Perfect!"
+msgstr "Sempurna!"
+
+#: scripts/fight/modes/cast_length.gd
+#: scripts/fight/modes/slingshot_cast.gd
+msgid "In!"
+msgstr "Masuk!"
+
+#: scripts/fight/modes/cast_length.gd
+msgid "Too short"
+msgstr "Terlalu pendek"
+
+#: scripts/fight/modes/cast_length.gd
+msgid "Too long"
+msgstr "Terlalu panjang"
+
+#: scripts/fight/modes/cast_length.gd
+#: scripts/fight/modes/slingshot_cast.gd
+msgid "It swam off"
+msgstr "Dia berenang pergi"
+
+#: scripts/fight/modes/coral_spiral.gd
+msgid "Dive!"
+msgstr "Menyelam!"
+
+#: scripts/fight/modes/coral_spiral.gd
+msgid "Ouch!"
+msgstr "Aduh!"
+
+#: scripts/fight/modes/coral_spiral.gd
+msgid "Turn the coral!"
+msgstr "Putar karangnya!"
+
+#: scripts/fight/modes/crab_thieves.gd
+msgid "A bite out of your fish!"
+msgstr "Ikanmu digigit!"
+
+#: scripts/fight/modes/crab_thieves.gd
+msgid "Bonk!"
+msgstr "Bonk!"
+
+#: scripts/fight/modes/current_crossing.gd
+msgid "Across!"
+msgstr "Menyeberang!"
+
+#: scripts/fight/modes/current_crossing.gd
+#: scripts/fight/modes/deep_drop.gd
+msgid "Bump!"
+msgstr "Tabrak!"
+
+#: scripts/fight/modes/current_crossing.gd
+msgid "The current pulls: keep going!"
+msgstr "Arus menarik: terus!"
+
+#: scripts/fight/modes/deep_drop.gd
+#, c-format
+msgid "%d m"
+msgstr "%d m"
+
+#: scripts/fight/modes/depth_lane.gd
+msgid "Follow the lane"
+msgstr "Ikuti jalurnya"
+
+#: scripts/fight/modes/harpoon_swing.gd
+msgid "Bullseye!"
+msgstr "Tepat sasaran!"
+
+#: scripts/fight/modes/harpoon_swing.gd
+msgid "Hit!"
+msgstr "Kena!"
+
+#: scripts/fight/modes/harpoon_swing.gd
+#: scripts/fight/modes/shadow_taps.gd
+#: scripts/fight/modes/slingshot_cast.gd
+msgid "Missed"
+msgstr "Meleset"
+
+#: scripts/fight/modes/harpoon_swing.gd
+msgid "It dove!"
+msgstr "Dia menyelam!"
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Nothing's interested"
+msgstr "Tidak ada yang tertarik"
+
+#: scripts/fight/modes/ice_jig.gd
+#: scripts/fight/modes/reef_slide.gd
+msgid "Hooked!"
+msgstr "Kena!"
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Snap!"
+msgstr "Tas!"
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Up through the ice!"
+msgstr "Naik menembus es!"
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Spooked it"
+msgstr "Dia kaget"
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Flick!"
+msgstr "Sentak!"
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Slow"
+msgstr "Pelan"
+
+#: scripts/fight/modes/ice_jig.gd
+msgid "Faster"
+msgstr "Lebih cepat"
+
+#: scripts/fight/modes/knot_tying.gd
+msgid "A neat knot!"
+msgstr "Simpul yang rapi!"
+
+#: scripts/fight/modes/knot_tying.gd
+msgid "Too slow"
+msgstr "Terlalu lambat"
+
+#: scripts/fight/modes/knot_tying.gd
+msgid "Slipped"
+msgstr "Tergelincir"
+
+#: scripts/fight/modes/knot_tying.gd
+msgid "Trace the knot"
+msgstr "Telusuri simpulnya"
+
+#: scripts/fight/modes/leap_hold.gd
+msgid "Back into the wave!"
+msgstr "Kembali ke ombak!"
+
+#: scripts/fight/modes/line_guard.gd
+#: scripts/fight/modes/river_run.gd
+msgid "Snag!"
+msgstr "Tersangkut!"
+
+#: scripts/fight/modes/net_sweep.gd
+msgid "Ouch! Spiny!"
+msgstr "Aduh! Berduri!"
+
+#: scripts/fight/modes/net_sweep.gd
+msgid "Combo!"
+msgstr "Kombo!"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "CRANK IT!"
+msgstr "PUTAR!"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "RUN!"
+msgstr "LARI!"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "SNAP!"
+msgstr "TAS!"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Cranking!"
+msgstr "Memutar!"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Onto the disc!"
+msgstr "Ke atas cakram!"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Faster!"
+msgstr "Lebih cepat!"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Ease off!"
+msgstr "Pelan-pelan!"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Let it run..."
+msgstr "Biarkan dia lari..."
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Reeling"
+msgstr "Menggulung"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Spin clockwise"
+msgstr "Putar searah jarum jam"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Other way!"
+msgstr "Arah sebaliknya!"
+
+#: scripts/fight/modes/reel_spin.gd
+msgid "Too fast!"
+msgstr "Terlalu cepat!"
+
+#: scripts/fight/modes/river_run.gd
+msgid "Nice!"
+msgstr "Mantap!"
+
+#: scripts/fight/modes/scale_colours.gd
+msgid "Wrong colour!"
+msgstr "Warna salah!"
+
+#: scripts/fight/modes/scale_colours.gd
+msgid "Dropped!"
+msgstr "Jatuh!"
+
+#: scripts/fight/modes/shadow_taps.gd
+#: scripts/ui/festival_notice.gd
+msgid "Got it"
+msgstr "Dapat"
+
+#: scripts/fight/modes/shadow_taps.gd
+msgid "Just a ripple"
+msgstr "Cuma riak"
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Shake!"
+msgstr "Kocok!"
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Rub back and forth!"
+msgstr "Gosok maju mundur!"
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Great shaking!"
+msgstr "Kocokan mantap!"
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Harder fills faster!"
+msgstr "Makin kuat, makin cepat penuh!"
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Harder!"
+msgstr "Lebih kuat!"
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Shake the phone"
+msgstr "Kocok ponsel"
+
+#: scripts/fight/modes/shake_rub.gd
+msgid "Rub back and forth"
+msgstr "Gosok maju mundur"
+
+#: scripts/fight/modes/slide_guide.gd
+msgid "Back on the ring!"
+msgstr "Kembali ke cincin!"
+
+#: scripts/fight/modes/spinning_snag.gd
+msgid "Clash!"
+msgstr "Bentrok!"
+
+#: scripts/fight/modes/spinning_snag.gd
+msgid "Tied!"
+msgstr "Terikat!"
+
+#: scripts/fight/modes/spinning_snag.gd
+msgid "It's loosening"
+msgstr "Mulai longgar"
+
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Half"
+msgstr "Setengah"
+
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Drumroll! Tap fast!"
+msgstr "Tabuh genderang! Ketuk cepat!"
+
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Centre and edge at once!"
+msgstr "Tengah dan tepi sekaligus!"
+
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Wrong"
+msgstr "Salah"
+
+#: scripts/fight/modes/tire_it_out.gd
+msgid "It ran for open water!"
+msgstr "Dia kabur ke perairan lepas!"
+
+#: scripts/fight/modes/tire_it_out.gd
+msgid "Turned back!"
+msgstr "Berbalik!"
+
+#: scripts/fight/modes/tire_it_out.gd
+msgid "Too tired"
+msgstr "Terlalu lelah"
+
+#: scripts/fight/modes/twin_drift.gd
+msgid "Both squares!"
+msgstr "Kedua kotak!"
+
+#: scripts/fight/modes/twin_drift.gd
+msgid "Index + middle finger"
+msgstr "Telunjuk + jari tengah"
+
+#: scripts/fight/modes/twin_drift.gd
+msgid "Find the squares"
+msgstr "Temukan kotaknya"
+
+#: scripts/fight/modes/wake_trail.gd
+msgid "Follow the wake"
+msgstr "Ikuti jejak airnya"
+
+#: scripts/fight/modes/wake_trail.gd
+msgid "Back in the wake!"
+msgstr "Kembali ke jejak!"
+
+#: scripts/fight/modes/wake_trail.gd
+msgid "Wrong way!"
+msgstr "Arah salah!"
+
+#: scripts/fight/modes/wake_trail.gd
+msgid "Keep up!"
+msgstr "Ikuti terus!"
+
+#: scripts/fight/modes/wave_ride.gd
+msgid "Smooth!"
+msgstr "Mulus!"
+
+#: scripts/fight/modes/wave_ride.gd
+msgid "Splash!"
+msgstr "Byur!"
+
+#: scripts/fight/modes/wave_ride.gd
+msgid "Too slow! Dive down the waves."
+msgstr "Terlalu lambat! Menyelam ikut ombak."
+
+#: scripts/fight/modes/weed_cut.gd
+msgid "In the net!"
+msgstr "Masuk jaring!"
+
+#: scripts/fight/modes/weed_cut.gd
+msgid "Missed the net"
+msgstr "Jaring meleset"
+
+#: scripts/fight/modes/weed_cut.gd
+msgid "The weed dragged it off"
+msgstr "Rumput air menyeretnya pergi"
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "%d section"
+msgid_plural "%d sections"
+msgstr[0] "%d bagian"
+
+#: scripts/fish_test.gd
+#: scripts/trip_screen.gd
+#, c-format
+msgid "Section %d/%d: %s"
+msgstr "Bagian %d/%d: %s"
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "\nStrong finish! Head start +%d%%"
+msgstr "\nPenutup hebat! Start duluan +%d%%"
+
+#: scripts/fish_test.gd
+#: scripts/trip_screen.gd
+#, c-format
+msgid "Caught %s!"
+msgstr "Dapat %s!"
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "+%s"
+msgstr "+%s"
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "Streak %d (best %d)"
+msgstr "Beruntun %d (terbaik %d)"
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "\nStreak of %d lost"
+msgstr "\nRentetan %d putus"
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "%s got away%s"
+msgstr "%s lolos%s"
+
+#: scripts/fish_test.gd
+#, c-format
+msgid "Won %d Lost %d Streak %d Lv %.1f"
+msgstr "Menang %d Kalah %d Beruntun %d Lv %.1f"
+
+#: scripts/game_over.gd
+msgid "Game over"
+msgstr "Permainan berakhir"
+
+#: scripts/game_over.gd
+msgid "The days ran out. Sinoi couldn't pay the loan sharks, and he never saw Itanema again."
+msgstr "Hari-harinya habis. Sinoi tak sanggup membayar rentenir, dan dia tak pernah bertemu Itanema lagi."
+
+#: scripts/game_over.gd
+#, c-format
+msgid "He fished for %d day."
+msgid_plural "He fished for %d days."
+msgstr[0] "Dia memancing selama %d hari."
+
+#: scripts/game_over.gd
+msgid "Start again from zero"
+msgstr "Mulai lagi dari nol"
+
+#: scripts/inn_screen.gd
+#: scripts/market_screen.gd
+#: scripts/play_map.gd
+#: scripts/trip_screen.gd
+msgid "Sleep"
+msgstr "Tidur"
+
+#: scripts/inn_screen.gd
+#, c-format
+msgid "A bed for the night in %s. Energy now: %d of %d."
+msgstr "Ranjang untuk semalam di %s. Energi sekarang: %d dari %d."
+
+#: scripts/inn_screen.gd
+#, c-format
+msgid "%s lasts until he sleeps again."
+msgstr "%s berlaku sampai dia tidur lagi."
+
+#: scripts/inn_screen.gd
+#: scripts/play_map.gd
+msgid "Sleep at home (free)"
+msgstr "Tidur di rumah (gratis)"
+
+#: scripts/inn_screen.gd
+#, c-format
+msgid "Back home in %s, Sinoi sleeps for free and wakes with full energy."
+msgstr "Pulang ke rumah di %s, Sinoi tidur gratis dan bangun dengan energi penuh."
+
+#: scripts/inn_screen.gd
+#, c-format
+msgid "Wake with %d energy."
+msgstr "Bangun dengan %d energi."
+
+#: scripts/inn_screen.gd
+#, c-format
+msgid "Stay: %s"
+msgstr "Menginap: %s"
+
+#: scripts/inn_screen.gd
+msgid "Sleep outside"
+msgstr "Tidur di luar"
+
+#: scripts/inn_screen.gd
+#, c-format
+msgid "Free, cold and hungry. Wake with %d energy."
+msgstr "Gratis, dingin dan lapar. Bangun dengan %d energi."
+
+#: scripts/intro.gd
+#: scripts/itanema.gd
+msgid "Skip"
+msgstr "Lewati"
+
+#: scripts/intro.gd
+msgid "*yawn*"
+msgstr "*menguap*"
+
+#: scripts/intro.gd
+msgid "*chew*"
+msgstr "*kunyah*"
+
+#: scripts/intro.gd
+msgid "Time to fish."
+msgstr "Waktunya memancing."
+
+#: scripts/itanema.gd
+msgid "Go on"
+msgstr "Lanjut"
+
+#: scripts/itanema.gd
+msgid "Sinoi. You were late, so we came by your house. Your girl is with us now."
+msgstr "Sinoi. Kamu telat, jadi kami mampir ke rumahmu. Gadismu sekarang bersama kami."
+
+#: scripts/itanema.gd
+msgid "The loan sharks have Itanema."
+msgstr "Rentenir membawa Itanema."
+
+#: scripts/itanema.gd
+#, c-format
+msgid "Pay them everything you owe within %d day, by %s, or you'll never see her again."
+msgid_plural "Pay them everything you owe within %d days, by %s, or you'll never see her again."
+msgstr[0] "Bayar semua utangmu dalam %d hari, sebelum %s, atau kamu tak akan pernah melihatnya lagi."
+
+#: scripts/itanema.gd
+msgid "Short of pearls? A Forway embassy can lend you the rest."
+msgstr "Kurang Pearl? Kedutaan Forway bisa meminjamkan sisanya."
+
+#: scripts/itanema.gd
+msgid "Winga mail for Sinoi"
+msgstr "Surat Winga untuk Sinoi"
+
+#: scripts/itanema.gd
+msgid "*crack*"
+msgstr "*krek*"
+
+#: scripts/itanema.gd
+msgid "Papa?"
+msgstr "Ayah?"
+
+#: scripts/itanema.gd
+msgid "PAPA!"
+msgstr "AYAH!"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "%d of %d fish found - %d caught in all"
+msgstr "%d dari %d ikan ditemukan - %d ditangkap semuanya"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Fish sense: %s"
+msgstr "Insting ikan: %s"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Seen around %s. Not caught yet."
+msgstr "Terlihat di sekitar %s. Belum tertangkap."
+
+#: scripts/journal_screen.gd
+msgid "Not caught yet."
+msgstr "Belum tertangkap."
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Caught: %d   Best: %s"
+msgstr "Ditangkap: %d   Terbaik: %s"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Biggest: %.1f cm (%s)"
+msgstr "Terbesar: %.1f cm (%s)"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Average payoff: %s"
+msgstr "Rata-rata hasil: %s"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "First caught: %s"
+msgstr "Pertama ditangkap: %s"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Region: %s"
+msgstr "Wilayah: %s"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Read more on %s"
+msgstr "Baca selengkapnya di %s"
+
+#: scripts/main.gd
+msgid "A Husband Out of This World"
+msgstr "A Husband Out of This World"
+
+#: scripts/main.gd
+msgid "Sinoi the Fisherman"
+msgstr "Sinoi the Fisherman"
+
+#: scripts/main.gd
+#, c-format
+msgid "Pre-production build %s"
+msgstr "Build praproduksi %s"
+
+#: scripts/main.gd
+msgid "New version ready: tap to update"
+msgstr "Versi baru siap: ketuk untuk memperbarui"
+
+#: scripts/main.gd
+msgid "Play"
+msgstr "Main"
+
+#: scripts/main.gd
+#: scripts/support_screen.gd
+msgid "Support us"
+msgstr "Dukung kami"
+
+#: scripts/main.gd
+msgid "Share"
+msgstr "Bagikan"
+
+#: scripts/main.gd
+msgid "GitHub"
+msgstr "GitHub"
+
+#: scripts/main.gd
+msgid "Website"
+msgstr "Situs"
+
+#: scripts/main.gd
+#, c-format
+msgid "%s   Catches: %d"
+msgstr "%s   Tangkapan: %d"
+
+#: scripts/main.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "At %s"
+msgstr "Di %s"
+
+#: scripts/main.gd
+#, c-format
+msgid "Sinoi the Fisherman: %s"
+msgstr "Sinoi the Fisherman: %s"
+
+#: scripts/map/inn.gd
+#, c-format
+msgid "+%d XP a fish"
+msgstr "+%d XP per ikan"
+
+#: scripts/map/inn.gd
+#, c-format
+msgid "+%d fish sense"
+msgstr "+%d insting ikan"
+
+#: scripts/map/inn.gd
+#, c-format
+msgid "+%d%% market prices"
+msgstr "+%d%% harga pasar"
+
+#: scripts/map/seasons.gd
+#: scripts/map/weather.gd
+#, c-format
+msgid "More %s."
+msgstr "Lebih banyak %s."
+
+#: scripts/map/seasons.gd
+#: scripts/map/weather.gd
+#, c-format
+msgid "Fewer %s."
+msgstr "Lebih sedikit %s."
+
+#: scripts/map/seasons.gd
+#: scripts/map/weather.gd
+#, c-format
+msgid "No %s."
+msgstr "Tidak ada %s."
+
+#: scripts/map/travel.gd
+msgid "Too cold for Sinoi. He'll never go there."
+msgstr "Terlalu dingin untuk Sinoi. Dia tak akan pernah ke sana."
+
+#: scripts/map/travel.gd
+msgid "Too hot for Sinoi. He'll never go there."
+msgstr "Terlalu panas untuk Sinoi. Dia tak akan pernah ke sana."
+
+#: scripts/map/travel.gd
+msgid "Too dangerous for Sinoi. He'll never go there."
+msgstr "Terlalu berbahaya untuk Sinoi. Dia tak akan pernah ke sana."
+
+#: scripts/map/travel.gd
+msgid "Shore"
+msgstr "Pantai"
+
+#. data/places.json: SweetLake.water
+#: scripts/map/travel.gd
+msgid "Lake"
+msgstr "Danau"
+
+#: scripts/map/travel.gd
+msgid "River"
+msgstr "Sungai"
+
+#: scripts/map/travel.gd
+msgid "Ocean"
+msgstr "Lautan"
+
+#: scripts/map/vraki_date.gd
+#, c-format
+msgid "%dth"
+msgstr "%d"
+
+#: scripts/map/vraki_date.gd
+#, c-format
+msgid "%dst"
+msgstr "%d"
+
+#: scripts/map/vraki_date.gd
+#, c-format
+msgid "%dnd"
+msgstr "%d"
+
+#: scripts/map/vraki_date.gd
+#, c-format
+msgid "%drd"
+msgstr "%d"
+
+#: scripts/map/vraki_date.gd
+#, c-format
+msgid "%s %s, %d %s"
+msgstr "%s %s, %d %s"
+
+#: scripts/map/weather.gd
+msgid "Harder fights."
+msgstr "Pertarungan lebih sulit."
+
+#: scripts/map/weather.gd
+msgid "Easier fights."
+msgstr "Pertarungan lebih mudah."
+
+#: scripts/map/weather.gd
+msgid "Hash fish"
+msgstr "Ikan Hash"
+
+#: scripts/map/weather.gd
+msgid "Fish bite as usual."
+msgstr "Ikan menggigit seperti biasa."
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "%s market"
+msgstr "Pasar %s"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "%s. Prices change every day, and every market pays its own. Tap a fish to keep it."
+msgstr "%s. Harga berubah setiap hari, dan tiap pasar punya harga sendiri. Ketuk ikan untuk menyimpannya."
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sell: %s"
+msgstr "Jual: %s"
+
+#: scripts/market_screen.gd
+msgid "trophy"
+msgstr "trofi"
+
+#: scripts/market_screen.gd
+msgid "not wanted"
+msgstr "tidak dicari"
+
+#: scripts/market_screen.gd
+msgid "Nothing to sell: the backpack is empty."
+msgstr "Tidak ada yang bisa dijual: ransel kosong."
+
+#: scripts/market_screen.gd
+#: scripts/sinoi_screen.gd
+msgid "Trinkets"
+msgstr "Pernak-pernik"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sell 1 %s (%d left): %s"
+msgstr "Jual 1 %s (sisa %d): %s"
+
+#: scripts/market_screen.gd
+msgid "Backpacks"
+msgstr "Ransel"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Yours: %s, %d x %d. %s"
+msgstr "Milikmu: %s, %d × %d. %s"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "%s, %d x %d. %s"
+msgstr "%s, %d × %d. %s"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Buy: %s"
+msgstr "Beli: %s"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sinoi now carries the %s."
+msgstr "Sinoi sekarang memakai %s."
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sold for %s."
+msgstr "Terjual seharga %s."
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sell %d fish: %s"
+msgid_plural "Sell %d fish: %s"
+msgstr[0] "Jual %d ikan: %s"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sold for %s; Forway took %s."
+msgstr "Terjual seharga %s; Forway mengambil %s."
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Level %d: a skill point to spend"
+msgstr "Level %d: ada poin keahlian untuk dipakai"
+
+#: scripts/play_map.gd
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "Level %d"
+msgstr "Level %d"
+
+#: scripts/play_map.gd
+msgid "Today's weather here"
+msgstr "Cuaca hari ini di sini"
+
+#: scripts/play_map.gd
+msgid "Close"
+msgstr "Tutup"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%s today. %s"
+msgstr "%s hari ini. %s"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%s: %s"
+msgstr "%s: %s"
+
+#: scripts/play_map.gd
+msgid "Sensed ahead:"
+msgstr "Firasat ke depan:"
+
+#: scripts/play_map.gd
+msgid "Its market buys Hash fish, and pays extra."
+msgstr "Pasarnya membeli ikan Hash, dan membayar lebih."
+
+#: scripts/play_map.gd
+msgid "The White Roundie festival is on!"
+msgstr "Festival White Roundie sudah dimulai!"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "The White Roundie festival starts in %d day."
+msgid_plural "The White Roundie festival starts in %d days."
+msgstr[0] "Festival White Roundie dimulai dalam %d hari."
+
+#: scripts/play_map.gd
+msgid "A White Roundie is on the shore!"
+msgstr "Ada White Roundie di pantai!"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%s: %s, until he sleeps again."
+msgstr "%s: %s, sampai dia tidur lagi."
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%s, until he sleeps again."
+msgstr "%s, sampai dia tidur lagi."
+
+#: scripts/play_map.gd
+msgid "Nothing to fish here yet."
+msgstr "Belum ada yang bisa dipancing di sini."
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "Water: %s"
+msgstr "Perairan: %s"
+
+#: scripts/play_map.gd
+msgid "Go fishing nearby"
+msgstr "Memancing di dekat sini"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Go fishing: %s"
+msgstr "Pergi memancing: %s"
+
+#: scripts/play_map.gd
+msgid "Fish sense:"
+msgstr "Insting ikan:"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Owe Forway %s"
+msgstr "Utang ke Forway %s"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Owe this region's shark %s"
+msgstr "Utang ke rentenir wilayah ini %s"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Due in %d day."
+msgid_plural "Due in %d days."
+msgstr[0] "Jatuh tempo dalam %d hari."
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%d day late."
+msgid_plural "%d days late."
+msgstr[0] "Terlambat %d hari."
+
+#: scripts/play_map.gd
+msgid "Market"
+msgstr "Pasar"
+
+#: scripts/play_map.gd
+msgid "Market: buys Hash fish, and pays extra"
+msgstr "Pasar: membeli ikan Hash, dan membayar lebih"
+
+#: scripts/play_map.gd
+msgid "Inn"
+msgstr "Penginapan"
+
+#: scripts/play_map.gd
+msgid "Forway embassy: closed on Forrday"
+msgstr "Kedutaan Forway: tutup pada Forrday"
+
+#: scripts/play_map.gd
+#: scripts/shark_screen.gd
+msgid "Loan shark"
+msgstr "Rentenir"
+
+#: scripts/play_map.gd
+msgid "No way there from here."
+msgstr "Tidak ada jalan ke sana dari sini."
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "%d circle"
+msgid_plural "%d circles"
+msgstr[0] "%d lingkaran"
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "Fishing: %s"
+msgstr "Memancing: %s"
+
+#: scripts/play_map.gd
+msgid "Nothing to fish there yet."
+msgstr "Belum ada yang bisa dipancing di sana."
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "Travel: %s"
+msgstr "Bepergian: %s"
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "Need %s (you have %s)"
+msgstr "Perlu %s (kamu punya %s)"
+
+#: scripts/play_map.gd
+msgid "Sinoi is out of energy. Sleep first."
+msgstr "Energi Sinoi habis. Tidur dulu."
+
+#: scripts/play_map.gd
+#, c-format
+msgid "A trip costs %s; you have %s."
+msgstr "Satu perjalanan memancing %s; kamu punya %s."
+
+#: scripts/play_map.gd
+msgid "Short on pearls? The Forway embassy lends."
+msgstr "Kurang Pearl? Kedutaan Forway meminjamkan."
+
+#: scripts/play_map.gd
+#: scripts/sinoi_screen.gd
+msgid "Energy"
+msgstr "Energi"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Backpack: %d fish"
+msgid_plural "Backpack: %d fish"
+msgstr[0] "Ransel: %d ikan"
+
+#: scripts/roundie_screen.gd
+msgid "White Roundie"
+msgstr "White Roundie"
+
+#: scripts/roundie_screen.gd
+msgid "Rub its belly"
+msgstr "Gosok perutnya"
+
+#: scripts/roundie_screen.gd
+msgid "Rrrrmmmm..."
+msgstr "Rrrrmmmm..."
+
+#: scripts/roundie_screen.gd
+msgid "The shore is empty. White Roundies come up from Whiteland in winter."
+msgstr "Pantainya kosong. White Roundie naik dari Whiteland saat musim dingin."
+
+#: scripts/roundie_screen.gd
+msgid "A White Roundie hauled itself onto the shore, all the way from Whiteland. It can't speak Vraki, but it eyes your backpack and points its snout at the sea."
+msgstr "Seekor White Roundie menyeret dirinya ke pantai, jauh-jauh dari Whiteland. Dia tidak bisa bahasa Vraki, tapi dia melirik ranselmu dan mengarahkan moncongnya ke laut."
+
+#: scripts/roundie_screen.gd
+msgid "It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."
+msgstr "Dia sudah kenyang. Dia berguling telentang minta digosok perutnya. Mungkin besok dia makan lagi."
+
+#: scripts/roundie_screen.gd
+#, c-format
+msgid "It will eat %d more fish today. The better the fish, the likelier it pays you back."
+msgid_plural "It will eat %d more fish today. The better the fish, the likelier it pays you back."
+msgstr[0] "Hari ini dia masih mau makan %d ikan lagi. Makin bagus ikannya, makin mungkin dia membalas."
+
+#: scripts/roundie_screen.gd
+#, c-format
+msgid "Give: %s"
+msgstr "Beri: %s"
+
+#: scripts/roundie_screen.gd
+msgid "Your backpack is empty. Go fishing and come back with something for it."
+msgstr "Ranselmu kosong. Pergi memancing dan bawakan sesuatu untuknya."
+
+#: scripts/roundie_screen.gd
+msgid "Tap it to rub its belly."
+msgstr "Ketuk untuk menggosok perutnya."
+
+#: scripts/roundie_screen.gd
+#, c-format
+msgid "It gulps the fish down, then nudges something across the sand to you: %s!"
+msgstr "Dia menelan ikannya, lalu mendorong sesuatu di pasir ke arahmu: %s!"
+
+#: scripts/roundie_screen.gd
+msgid "It gulps the fish down and rumbles happily."
+msgstr "Dia menelan ikannya dan mendengkur senang."
+
+#: scripts/shark_screen.gd
+msgid "Paid in full. \"A pleasure doing business.\" By nightfall Itanema is home, safe."
+msgstr "Lunas. \"Senang berbisnis denganmu.\" Sebelum malam, Itanema sudah pulang dengan selamat."
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "\"Your girl's fine. For now. Pay us everything by %s, or you won't see her again.\""
+msgstr "\"Gadismu baik-baik saja. Untuk sekarang. Bayar semuanya sebelum %s, atau kamu tak akan melihatnya lagi.\""
+
+#: scripts/shark_screen.gd
+#: scripts/ui/danger_bar.gd
+msgid "Today is the last day."
+msgstr "Hari ini hari terakhir."
+
+#: scripts/shark_screen.gd
+#: scripts/ui/danger_bar.gd
+#, c-format
+msgid "%d day left."
+msgid_plural "%d days left."
+msgstr[0] "Sisa %d hari."
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "You owe him %s"
+msgstr "Kamu berutang %s padanya"
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Grows %d%% a day. All of it is due in %d day."
+msgid_plural "Grows %d%% a day. All of it is due in %d days."
+msgstr[0] "Bertambah %d%% sehari. Semuanya jatuh tempo dalam %d hari."
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Grows %d%% a day. It's %d day late."
+msgid_plural "Grows %d%% a day. It's %d days late."
+msgstr[0] "Bertambah %d%% sehari. Sudah telat %d hari."
+
+#: scripts/shark_screen.gd
+msgid "\"Need pearls? No questions, no shares. Just one signature, in blood.\""
+msgstr "\"Butuh Pearl? Tanpa pertanyaan, tanpa potongan. Cukup satu tanda tangan, dengan darah.\""
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "One loan in this region, %d%% a day, signed in blood. Nothing is taken from your sales: pay it all back here within %d days."
+msgstr "Satu pinjaman per wilayah, %d%% sehari, ditandatangani dengan darah. Tidak ada yang dipotong dari penjualanmu: lunasi semuanya di sini dalam %d hari."
+
+#: scripts/shark_screen.gd
+msgid "Nari Gel"
+msgstr "Nari Gel"
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Fakes Sinoi's looks for %d night: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
+msgid_plural "Fakes Sinoi's looks for %d nights: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
+msgstr[0] "Menyamarkan wajah Sinoi selama %d malam: hari keterlambatan berhenti dihitung. Tiap gel membuat rentenir makin marah, dan saat bahaya tinggi mereka tetap menemukannya."
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Buy Nari Gel: %s"
+msgstr "Beli Nari Gel: %s"
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Other regions' sharks are owed %s."
+msgstr "Rentenir wilayah lain masih ditagih %s."
+
+#: scripts/sinoi_screen.gd
+msgid "Sinoi"
+msgstr "Sinoi"
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "%d / %d XP to level %d. A fish is %d XP, a Hash fish %d."
+msgstr "%d / %d XP ke level %d. Seekor ikan %d XP, ikan Hash %d."
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "%d skill point to spend"
+msgid_plural "%d skill points to spend"
+msgstr[0] "%d poin keahlian untuk dipakai"
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "%d energy bars after a night's sleep (+%d a point)."
+msgstr "%d batang energi setelah tidur semalam (+%d per poin)."
+
+#: scripts/sinoi_screen.gd
+msgid "Bartering"
+msgstr "Tawar-menawar"
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "Markets pay %d%% more; loan rates %d%% lower (a point: +%d%%, -%d%%)."
+msgstr "Pasar membayar %d%% lebih; bunga pinjaman %d%% lebih rendah (per poin: +%d%%, -%d%%)."
+
+#: scripts/sinoi_screen.gd
+msgid "A sense for where and when one more fish bites, and the weather one more day ahead, a point."
+msgstr "Tiap poin: firasat di mana dan kapan satu ikan lagi menggigit, dan cuaca satu hari lebih jauh."
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "Known: %s."
+msgstr "Diketahui: %s."
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "Weather: %d day ahead."
+msgid_plural "Weather: %d days ahead."
+msgstr[0] "Cuaca: %d hari ke depan."
+
+#: scripts/sinoi_screen.gd
+msgid "Fish sense"
+msgstr "Insting ikan"
+
+#: scripts/sinoi_screen.gd
+msgid "Gifts from the White Roundies and trades with the Cruros. Any market buys them."
+msgstr "Hadiah dari White Roundie dan barter dengan Cruro. Pasar mana pun membelinya."
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "%s ×%d: %s"
+msgstr "%s ×%d: %s"
+
+#: scripts/skills.gd
+msgid "day and night"
+msgstr "siang dan malam"
+
+#: scripts/skills.gd
+msgid "by day"
+msgstr "siang hari"
+
+#: scripts/skills.gd
+msgid "at night"
+msgstr "malam hari"
+
+#: scripts/skills.gd
+#, c-format
+msgid "only at %s"
+msgstr "hanya di %s"
+
+#: scripts/sounds_screen.gd
+msgid "Sounds"
+msgstr "Suara"
+
+#: scripts/sounds_screen.gd
+msgid "Music (loops)"
+msgstr "Musik (diulang)"
+
+#: scripts/sounds_screen.gd
+#: scripts/ui/settings_panel.gd
+msgid "Sound effects"
+msgstr "Efek suara"
+
+#: scripts/sounds_screen.gd
+msgid "Fight box (made in code)"
+msgstr "Kotak tarung (dibuat dengan kode)"
+
+#: scripts/sounds_screen.gd
+#, c-format
+msgid "Tap to listen. AI %d · WIP %d · Done %d"
+msgstr "Ketuk untuk mendengar. AI %d · Dikerjakan %d · Selesai %d"
+
+#: scripts/sounds_screen.gd
+msgid "Stopped."
+msgstr "Dihentikan."
+
+#: scripts/sounds_screen.gd
+#, c-format
+msgid "Playing %s (loops)"
+msgstr "Memutar %s (diulang)"
+
+#: scripts/sounds_screen.gd
+#, c-format
+msgid "Played %s"
+msgstr "Diputar %s"
+
+#: scripts/support_screen.gd
+msgid "The cast of A Husband Out of This World, bowing under the title"
+msgstr "Para tokoh A Husband Out of This World membungkuk di bawah judul"
+
+#: scripts/support_screen.gd
+msgid "Read it free"
+msgstr "Baca gratis"
+
+#: scripts/support_screen.gd
+msgid "eBooks on Amazon"
+msgstr "eBook di Amazon"
+
+#: scripts/support_screen.gd
+msgid "Deovandski on a throne, in a yellow dragon robe, between two attendants in blue"
+msgstr "Deovandski di atas takhta, berjubah naga kuning, di antara dua pelayan berbaju biru"
+
+#: scripts/support_screen.gd
+msgid "deovandski.com"
+msgstr "deovandski.com"
+
+#: scripts/support_screen.gd
+msgid "Wizard Deo Solutions"
+msgstr "Wizard Deo Solutions"
+
+#: scripts/touch_test.gd
+msgid "Demo"
+msgstr "Demo"
+
+#: scripts/touch_test.gd
+#, c-format
+msgid "%d finger"
+msgid_plural "%d fingers"
+msgstr[0] "%d jari"
+
+#: scripts/touch_test.gd
+#, c-format
+msgid "Difficulty %d/10 - %s"
+msgstr "Kesulitan %d/10 - %s"
+
+#: scripts/touch_test.gd
+msgid "No demo for this mode yet"
+msgstr "Belum ada demo untuk mode ini"
+
+#: scripts/touch_test.gd
+#, c-format
+msgid "Caught in %.1f s"
+msgstr "Ditangkap dalam %.1f d"
+
+#: scripts/touch_test.gd
+#, c-format
+msgid "Accuracy %d%%"
+msgstr "Akurasi %d%%"
+
+#: scripts/touch_test.gd
+msgid "Caught!"
+msgstr "Dapat!"
+
+#: scripts/touch_test.gd
+#: scripts/trip_screen.gd
+msgid "It got away"
+msgstr "Dia lolos"
+
+#: scripts/touch_test.gd
+#, c-format
+msgid "Caught %d  Lost %d"
+msgstr "Dapat %d  Lolos %d"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "Bag %d/%d"
+msgstr "Tas %d/%d"
+
+#: scripts/trip_screen.gd
+msgid "Something's biting!"
+msgstr "Ada yang menggigit!"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "%d energy bar left"
+msgid_plural "%d energy bars left"
+msgstr[0] "Sisa %d batang energi"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "+%d XP. Level up! Level %d"
+msgstr "+%d XP. Naik level! Level %d"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "+%d XP"
+msgstr "+%d XP"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "Worth about %s"
+msgstr "Bernilai sekitar %s"
+
+#: scripts/trip_screen.gd
+msgid "Keep"
+msgstr "Simpan"
+
+#: scripts/trip_screen.gd
+msgid "Out of energy"
+msgstr "Energi habis"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "%d fish caught this trip"
+msgid_plural "%d fish caught this trip"
+msgstr[0] "%d ikan ditangkap di perjalanan ini"
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "Backpack: %d/%d cells"
+msgstr "Ransel: %d/%d petak"
+
+#: scripts/trip_screen.gd
+msgid "To the market"
+msgstr "Ke pasar"
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "%s, the rest day"
+msgstr "%s, hari istirahat"
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "Today. %s"
+msgstr "Hari ini. %s"
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "The White Roundie festival in %s."
+msgstr "Festival White Roundie di %s."
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "%s at %s"
+msgstr "%s di %s"
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "Fish sense: %s at %s. %s"
+msgstr "Insting ikan: %s di %s. %s"
+
+#: scripts/ui/calendar_day_panel.gd
+msgid "Still ahead. More Fish sense lets Sinoi feel the weather further ahead."
+msgstr "Masih di depan. Insting ikan yang lebih tinggi membuat Sinoi merasakan cuaca lebih jauh."
+
+#: scripts/ui/calendar_day_panel.gd
+msgid "No fish caught."
+msgstr "Tidak ada ikan tertangkap."
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "%d fish caught:"
+msgid_plural "%d fish caught:"
+msgstr[0] "%d ikan tertangkap:"
+
+#: scripts/ui/calendar_day_panel.gd
+#, c-format
+msgid "%s, %s, %.1f cm"
+msgstr "%s, %s, %.1f cm"
+
+#: scripts/ui/calendar_day_panel.gd
+msgid "(night)"
+msgstr "(malam)"
+
+#: scripts/ui/danger_bar.gd
+msgid "The loan sharks hold Itanema."
+msgstr "Rentenir menahan Itanema."
+
+#: scripts/ui/danger_bar.gd
+#, c-format
+msgid "Pay them everything you owe by %s, or you'll never see her again."
+msgstr "Bayar semua utangmu sebelum %s, atau kamu tak akan pernah melihatnya lagi."
+
+#: scripts/ui/danger_bar.gd
+#, c-format
+msgid "Loan sharks: danger %s."
+msgstr "Rentenir: bahaya %s."
+
+#: scripts/ui/danger_bar.gd
+#, c-format
+msgid "Nothing yet: the first loan is due in %d day."
+msgid_plural "Nothing yet: the first loan is due in %d days."
+msgstr[0] "Belum ada apa-apa: pinjaman pertama jatuh tempo dalam %d hari."
+
+#: scripts/ui/danger_bar.gd
+#, c-format
+msgid "Tonight's chance they go for Itanema: %d%%."
+msgstr "Peluang mereka mendatangi Itanema malam ini: %d%%."
+
+#: scripts/ui/danger_bar.gd
+#, c-format
+msgid "Nari Gel hides him %d more night."
+msgid_plural "Nari Gel hides him %d more nights."
+msgstr[0] "Nari Gel menyembunyikannya %d malam lagi."
+
+#: scripts/ui/danger_bar.gd
+msgid "low"
+msgstr "rendah"
+
+#: scripts/ui/danger_bar.gd
+msgid "medium"
+msgstr "sedang"
+
+#: scripts/ui/danger_bar.gd
+msgid "high"
+msgstr "tinggi"
+
+#: scripts/ui/danger_bar.gd
+msgid "none yet"
+msgstr "belum ada"
+
+#: scripts/ui/difficulty_slider.gd
+msgid "Easy"
+msgstr "Mudah"
+
+#: scripts/ui/difficulty_slider.gd
+msgid "Hard"
+msgstr "Sulit"
+
+#: scripts/ui/festival_notice.gd
+#, c-format
+msgid "Word from %s"
+msgstr "Kabar dari %s"
+
+#: scripts/ui/festival_notice.gd
+#, c-format
+msgid "The White Roundies are coming up from Whiteland, and %s holds a festival for their arrival."
+msgstr "White Roundie sedang naik dari Whiteland, dan %s mengadakan festival menyambut kedatangan mereka."
+
+#: scripts/ui/festival_notice.gd
+#, c-format
+msgid "From %s, for %d days."
+msgstr "Mulai %s, selama %d hari."
+
+#: scripts/ui/festival_notice.gd
+#, c-format
+msgid "%d day to go."
+msgid_plural "%d days to go."
+msgstr[0] "%d hari lagi."
+
+#: scripts/ui/festival_notice.gd
+msgid "During the festival a White Roundie is always on the shore there, eats more fish, and pays you back more often."
+msgstr "Selama festival selalu ada White Roundie di pantai sana, dia makan lebih banyak ikan dan lebih sering membalas."
+
+#: scripts/ui/money.gd
+msgid "Pearl"
+msgstr "Pearl"
+
+#: scripts/ui/money.gd
+msgid "Amethyst"
+msgstr "Amethyst"
+
+#: scripts/ui/money.gd
+msgid "Aquamarine"
+msgstr "Aquamarine"
+
+#: scripts/ui/money.gd
+msgid "Sapphire"
+msgstr "Sapphire"
+
+#: scripts/ui/money_info.gd
+#, c-format
+msgid "%d pearl in all"
+msgid_plural "%d pearls in all"
+msgstr[0] "Total %d Pearl"
+
+#: scripts/ui/money_info.gd
+msgid "Exchange rates"
+msgstr "Kurs tukar"
+
+#: scripts/ui/money_info.gd
+msgid "Tap to close"
+msgstr "Ketuk untuk menutup"
+
+#: scripts/ui/settings_gear.gd
+#: scripts/ui/settings_panel.gd
+msgid "Settings"
+msgstr "Pengaturan"
+
+#: scripts/ui/settings_panel.gd
+msgid "Music"
+msgstr "Musik"
+
+#: scripts/ui/settings_panel.gd
+msgid "Language"
+msgstr "Bahasa"
+
+#: scripts/ui/settings_panel.gd
+msgid "Device language"
+msgstr "Bahasa perangkat"
+
+#: scripts/ui/settings_panel.gd
+msgid "Off"
+msgstr "Mati"
+
+#: scripts/ui/share_link.gd
+msgid "Link copied. Paste it in a message or a post."
+msgstr "Tautan disalin. Tempel di pesan atau unggahan."
+
+#: scripts/ui/status_lights.gd
+msgid "Illustrator WIP"
+msgstr "Sedang digarap ilustrator"
+
+#: scripts/ui/status_lights.gd
+msgid "Done!"
+msgstr "Selesai!"
+
+#: scripts/ui/status_lights.gd
+msgid "AI"
+msgstr "AI"
+
+#: scripts/ui/ui_parts.gd
+msgid "Copy"
+msgstr "Salin"
+
+#: scripts/world_map.gd
+#, c-format
+msgid "+%s (test)"
+msgstr "+%s (uji)"
+
+#: scripts/world_map.gd
+msgid "Tap a place to see the way there."
+msgstr "Ketuk tempat untuk melihat jalannya."
+
+#: scripts/world_map.gd
+msgid "You are here"
+msgstr "Kamu di sini"
+
+#: scripts/world_map.gd
+msgid "Can't go there"
+msgstr "Tidak bisa ke sana"
+
+#: scripts/world_map.gd
+msgid "No road or sea lane leads there."
+msgstr "Tidak ada jalan atau jalur laut ke sana."
+
+#: scripts/world_map.gd
+msgid "No fishing spot here yet"
+msgstr "Belum ada tempat memancing di sini"
+
+#. data/fish.json: karkoi.name
+msgid "Karkoi"
+msgstr "Karkoi"
+
+#. data/fish.json: karkoi.region
+#. data/fish.json: hash_karkoi.region
+#. data/places.json: Deltacross.name
+#. data/spots.json: deltacross.name
+msgid "Deltacross"
+msgstr "Deltacross"
+
+#. data/fish.json: karkoi.description
+msgid "A lazy pond fish. It drifts about and gives up quickly."
+msgstr "Ikan kolam pemalas. Hanyut ke sana kemari dan cepat menyerah."
+
+#. data/fish.json: karkoi.lore
+msgid "Thick around the Deltacross ferry, where a crossing costs 2 pearls and drinks float by in cocona shells."
+msgstr "Banyak di sekitar feri Deltacross, tempat menyeberang seharga 2 Pearl dan minuman mengapung dalam batok cocona."
+
+#. data/fish.json: bagnazu.name
+msgid "Bagnazu"
+msgstr "Bagnazu"
+
+#. data/fish.json: bagnazu.region
+#. data/fish.json: hash_bagnazu.region
+msgid "Sanbi swamps"
+msgstr "Rawa Sanbi"
+
+#. data/fish.json: bagnazu.description
+msgid "A heavy bottom-feeder. Reel it up, then keep up as it wanders."
+msgstr "Ikan dasar yang berat. Tarik ke atas, lalu ikuti saat dia berkeliaran."
+
+#. data/fish.json: bagnazu.lore
+msgid "Lurks in Sanbi's swamps, where Cruros harvest the very pearls in your pocket. Mind the Crocus."
+msgstr "Bersembunyi di rawa Sanbi, tempat para Cruro memanen Pearl yang ada di sakumu. Awas Crocus."
+
+#. data/fish.json: magatum.name
+msgid "Magatum"
+msgstr "Magatum"
+
+#. data/fish.json: magatum.region
+#. data/fish.json: hash_magatum.region
+msgid "Fostwater"
+msgstr "Fostwater"
+
+#. data/fish.json: magatum.description
+msgid "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Follow its wake, survive its runs, then match its tail beat."
+msgstr "Cepat dan kuat, tapi cepat lelah: tiap tahap pertarungan memuncak di tengah. Ikuti jejaknya, tahan larinya, lalu cocokkan ketukan ekornya."
+
+#. data/fish.json: magatum.lore
+msgid "Runs where Fostwater's harbor glows, right where salt water meets fresh."
+msgstr "Berenang di tempat pelabuhan Fostwater berpendar, tepat di mana air asin bertemu air tawar."
+
+#. data/fish.json: sanbi.name
+#. data/places.json: Sanbi.name
+msgid "Sanbi"
+msgstr "Sanbi"
+
+#. data/fish.json: sanbi.region
+#. data/fish.json: hash_sanbi.region
+msgid "Sanbi Dockyard"
+msgstr "Galangan Sanbi"
+
+#. data/fish.json: sanbi.description
+msgid "Placeholder fight for the canon fish. Chase its wake, keep its beat, catch your breath shaking it loose, then hold it with two fingers."
+msgstr "Pertarungan sementara untuk ikan kanon. Kejar jejaknya, ikuti iramanya, tarik napas sambil mengguncangnya, lalu tahan dengan dua jari."
+
+#. data/fish.json: sanbi.lore
+msgid "It takes a strong fisher to land two a day, unless you're from the one family the True Sanbi King blessed. Ask the docks about their daily prayer dance."
+msgstr "Butuh pemancing kuat untuk menaikkan dua ekor sehari, kecuali kamu dari satu-satunya keluarga yang diberkati True Sanbi King. Tanyakan di dermaga soal tarian doa harian mereka."
+
+#. data/fish.json: fihi.name
+msgid "Fihi"
+msgstr "Fihi"
+
+#. data/fish.json: fihi.region
+#. data/fish.json: hash_fihi.region
+#. data/places.json: Flatland.water
+#. data/spots.json: flatland_lake.name
+msgid "Lukewarm Lake"
+msgstr "Lukewarm Lake"
+
+#. data/fish.json: fihi.description
+msgid "A platypus-eel that stores elemental energy and lets it out in shocks. Follow its wake, ride out the shocks, then reel it in before it bites back."
+msgstr "Belut-platipus yang menyimpan energi elemen lalu melepaskannya sebagai sengatan. Ikuti jejaknya, tahan sengatannya, lalu gulung sebelum dia menggigit balik."
+
+#. data/fish.json: fihi.lore
+msgid "The big ones in Lukewarm Lake learned to eat people. Freeish grills the small ones in Rakuja sauce."
+msgstr "Yang besar di Lukewarm Lake sudah belajar makan orang. Di Freeish yang kecil dipanggang dengan saus Rakuja."
+
+#. data/fish.json: hash_karkoi.name
+msgid "Hash Karkoi"
+msgstr "Hash Karkoi"
+
+#. data/fish.json: hash_karkoi.description
+msgid "A pond fish gone wrong. It still drifts, but it bites back now."
+msgstr "Ikan kolam yang jadi aneh. Masih hanyut, tapi sekarang menggigit balik."
+
+#. data/fish.json: hash_karkoi.lore
+msgid "Lived too long in the Hifuna's poison: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof."
+msgstr "Terlalu lama hidup dalam racun Hifuna: lebih besar, miring, dan ganas. Tak ada yang memakannya; papan hadiah membayar untuk buktinya."
+
+#. data/fish.json: hash_bagnazu.name
+msgid "Hash Bagnazu"
+msgstr "Hash Bagnazu"
+
+#. data/fish.json: hash_bagnazu.description
+msgid "A swamp catfish twice its size. Reel it up, keep up as it wanders, then chase it down."
+msgstr "Ikan lele rawa dua kali ukurannya. Tarik ke atas, ikuti saat dia berkeliaran, lalu kejar."
+
+#. data/fish.json: hash_bagnazu.lore
+msgid "Its meat smells rotten and metallic. Bring a piece back and the bounty board pays anyway."
+msgstr "Dagingnya berbau busuk dan logam. Bawa sepotong, papan hadiah tetap membayar."
+
+#. data/fish.json: hash_magatum.name
+msgid "Hash Magatum"
+msgstr "Hash Magatum"
+
+#. data/fish.json: hash_magatum.description
+msgid "A Magatum that only comes out at night. Its fight peaks in the middle, and the peak is high."
+msgstr "Magatum yang hanya keluar malam hari. Pertarungannya memuncak di tengah, dan puncaknya tinggi."
+
+#. data/fish.json: hash_magatum.lore
+msgid "Bigger, patchier and far angrier than any harbor tuna. Not for eating; for the bounty."
+msgstr "Lebih besar, lebih belang, dan jauh lebih galak dari tuna pelabuhan mana pun. Bukan untuk dimakan; untuk hadiah."
+
+#. data/fish.json: hash_sanbi.name
+msgid "Hash Sanbi"
+msgstr "Hash Sanbi"
+
+#. data/fish.json: hash_sanbi.description
+msgid "The canon fish, warped by the Hifuna. Every section of the Sanbi's fight, harder."
+msgstr "Ikan kanon, dibengkokkan oleh Hifuna. Setiap bagian pertarungan Sanbi, lebih sulit."
+
+#. data/fish.json: hash_sanbi.lore
+msgid "Its radio waves hurt far worse than a Sanbi's. The docks pay to see one gone."
+msgstr "Gelombang radionya jauh lebih menyakitkan daripada Sanbi. Dermaga membayar untuk melihatnya lenyap."
+
+#. data/fish.json: hash_fihi.name
+msgid "Hash Fihi"
+msgstr "Hash Fihi"
+
+#. data/fish.json: hash_fihi.description
+msgid "The worst thing in Lukewarm Lake, at night. Its shocks come faster, and it never tires."
+msgstr "Hal terburuk di Lukewarm Lake, pada malam hari. Sengatannya datang lebih cepat, dan dia tak pernah lelah."
+
+#. data/fish.json: hash_fihi.lore
+msgid "If the Fihi of Lukewarm Lake eat people, the Hash ones eat boats. A bounty for the bold."
+msgstr "Kalau Fihi Lukewarm Lake makan orang, yang Hash makan perahu. Hadiah bagi yang berani."
+
+#. data/fish.json: rewards.quality_names
+msgid "Normal"
+msgstr "Biasa"
+
+#. data/fish.json: rewards.quality_names
+msgid "Fine"
+msgstr "Bagus"
+
+#. data/fish.json: rewards.quality_names
+msgid "Great"
+msgstr "Hebat"
+
+#. data/fish.json: rewards.quality_names
+msgid "Prime"
+msgstr "Prima"
+
+#. data/fight_modes.json: slide_guide.name
+msgid "Slide Guide"
+msgstr "Panduan Geser"
+
+#. data/fight_modes.json: slide_guide.hint
+msgid "Keep your finger on the moving ring. Rest your finger under the box: the touch counts at the cursor just above it."
+msgstr "Tahan jarimu di cincin yang bergerak. Taruh jari di bawah kotak: sentuhan dihitung di kursor tepat di atasnya."
+
+#. data/fight_modes.json: wake_trail.name
+msgid "Wake Trail"
+msgstr "Jejak Air"
+
+#. data/fight_modes.json: wake_trail.hint
+msgid "The fish swims ahead and leaves a wake. Keep your finger inside the wake and follow it the way the fish went, before its tail fades under you."
+msgstr "Ikan berenang di depan dan meninggalkan jejak. Jaga jarimu di dalam jejak dan ikuti arah ikan pergi, sebelum ekornya memudar di bawah jarimu."
+
+#. data/fight_modes.json: shake_rub.name
+msgid "Shake"
+msgstr "Kocok"
+
+#. data/fight_modes.json: shake_rub.hint
+msgid "Shake the phone to fill the meter: the harder you shake, the faster it fills. No motion sensor? Rub back and forth under the box instead."
+msgstr "Kocok ponsel untuk mengisi meteran: makin keras dikocok, makin cepat penuh. Tidak ada sensor gerak? Gosok maju mundur di bawah kotak."
+
+#. data/fight_modes.json: tap_tempo.name
+msgid "Tap Tempo"
+msgstr "Tempo Ketuk"
+
+#. data/fight_modes.json: tap_tempo.hint
+msgid "Hit the drum as each note reaches the circle: cyan notes on the cyan centre, black notes on the black edge, big notes on both at once. Yellow: drum as fast as you can."
+msgstr "Pukul gendang saat tiap not sampai di lingkaran: not sian di tengah sian, not hitam di tepi hitam, not besar di keduanya sekaligus. Kuning: pukul secepat mungkin."
+
+#. data/fight_modes.json: reel_spin.name
+msgid "Reel Spin"
+msgstr "Putar Gulungan"
+
+#. data/fight_modes.json: reel_spin.hint
+msgid "Slide your finger clockwise around the disc to reel. When the fish runs, ease off or the line snaps. When it swims at you, crank fast!"
+msgstr "Geser jari searah jarum jam mengelilingi cakram untuk menggulung. Saat ikan lari, kendurkan atau senarnya putus. Saat dia berenang ke arahmu, putar cepat!"
+
+#. data/fight_modes.json: beat_notes.name
+msgid "Beat Notes"
+msgstr "Not Irama"
+
+#. data/fight_modes.json: beat_notes.hint
+msgid "Tap each circle as its ring closes, in number order. Drag circles: hold and follow the ball."
+msgstr "Ketuk tiap lingkaran saat cincinnya menutup, sesuai urutan angka. Lingkaran seret: tahan dan ikuti bolanya."
+
+#. data/fight_modes.json: twin_drift.name
+msgid "Twin Drift"
+msgstr "Hanyut Kembar"
+
+#. data/fight_modes.json: twin_drift.hint
+msgid "Index and middle finger: keep one on each square. They drift at different speeds."
+msgstr "Telunjuk dan jari tengah: satu di tiap kotak. Mereka hanyut dengan kecepatan berbeda."
+
+#. data/fight_modes.json: leap_hold.name
+msgid "Leap Run"
+msgstr "Lari Lompat"
+
+#. data/fight_modes.json: leap_hold.hint
+msgid "A wave of current flows in. Hold anywhere to swim up, let go to sink: keep the fish inside the wave."
+msgstr "Gelombang arus masuk. Tahan di mana saja untuk berenang naik, lepas untuk tenggelam: jaga ikan tetap di dalam gelombang."
+
+#. data/fight_modes.json: river_run.name
+msgid "River Run"
+msgstr "Lari Sungai"
+
+#. data/fight_modes.json: river_run.hint
+msgid "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log, down to drop it under a branch. Grab the bubbles."
+msgstr "Ikan melesat ke hilir. Usap kiri atau kanan untuk pindah jalur menghindari batu, ke atas untuk mengangkat senar di atas batang kayu, ke bawah untuk melewatkannya di bawah dahan. Ambil gelembungnya."
+
+#. data/fight_modes.json: current_crossing.name
+msgid "Current Crossing"
+msgstr "Menyeberangi Arus"
+
+#. data/fight_modes.json: current_crossing.hint
+msgid "Get the fish across the currents. Tap to hop forward a row, swipe left or right to sidestep, swipe down to hop back. Don't wait too long: the current pulls."
+msgstr "Bawa ikan menyeberangi arus. Ketuk untuk melompat maju satu baris, usap kiri atau kanan untuk menghindar, usap ke bawah untuk mundur. Jangan menunggu lama: arus menarik."
+
+#. data/fight_modes.json: deep_drop.name
+msgid "Deep Drop"
+msgstr "Turun Dalam"
+
+#. data/fight_modes.json: deep_drop.hint
+msgid "The lure sinks. Slide your finger left and right to steer it around the fish and jellies coming up. The deeper without a bump, the better."
+msgstr "Umpan tenggelam. Geser jari ke kiri dan kanan untuk menghindarkannya dari ikan dan ubur-ubur yang naik. Makin dalam tanpa tabrakan, makin baik."
+
+#. data/fight_modes.json: coral_spiral.name
+msgid "Coral Spiral"
+msgstr "Spiral Karang"
+
+#. data/fight_modes.json: coral_spiral.hint
+msgid "Drag sideways to turn the coral rings so the lure drops through each gap. Stay off the red coral. Three gaps in a row and it dives through the next ring."
+msgstr "Seret ke samping untuk memutar cincin karang agar umpan jatuh lewat tiap celah. Jauhi karang merah. Tiga celah berturut-turut dan dia menembus cincin berikutnya."
+
+#. data/fight_modes.json: reef_slide.name
+msgid "Reef Slide"
+msgstr "Luncur Terumbu"
+
+#. data/fight_modes.json: reef_slide.hint
+msgid "Swipe and the fish slides until it hits the coral. Pick up pearls and reach the hook before the tide wears you down."
+msgstr "Usap dan ikan meluncur sampai menabrak karang. Ambil Pearl dan capai kail sebelum pasang surut membuatmu kelelahan."
+
+#. data/fight_modes.json: line_guard.name
+msgid "Line Guard"
+msgstr "Penjaga Senar"
+
+#. data/fight_modes.json: line_guard.hint
+msgid "The line rises on its own. Drag the net to push driftwood and ice away from the bobber. Shove too hard and they go spinning."
+msgstr "Senar naik sendiri. Seret jaring untuk mendorong kayu hanyut dan es menjauh dari pelampung. Dorong terlalu keras dan mereka berputar."
+
+#. data/fight_modes.json: wave_ride.name
+msgid "Wave Ride"
+msgstr "Menunggang Ombak"
+
+#. data/fight_modes.json: wave_ride.hint
+msgid "A storm swell. Hold on the way down a wave to dive and pick up speed; let go to fly off the crest. Land on the far side's downslope."
+msgstr "Gelombang badai. Tahan saat menuruni ombak untuk menyelam dan menambah kecepatan; lepas untuk terbang dari puncaknya. Mendarat di turunan sisi seberang."
+
+#. data/fight_modes.json: cast_length.name
+msgid "Cast Length"
+msgstr "Jarak Lempar"
+
+#. data/fight_modes.json: cast_length.hint
+msgid "Hold to pay out line, let go to cast. Land the lure inside the ripple: the middle is best."
+msgstr "Tahan untuk mengulur senar, lepas untuk melempar. Jatuhkan umpan di dalam riak: tengah yang terbaik."
+
+#. data/fight_modes.json: slingshot_cast.name
+msgid "Slingshot Cast"
+msgstr "Lempar Ketapel"
+
+#. data/fight_modes.json: slingshot_cast.hint
+msgid "Press, drag back and let go: the lure flies the other way. Mind the wind arrow at the top."
+msgstr "Tekan, tarik ke belakang, lalu lepas: umpan terbang ke arah sebaliknya. Perhatikan panah angin di atas."
+
+#. data/fight_modes.json: harpoon_swing.name
+msgid "Harpoon Swing"
+msgstr "Ayunan Tombak"
+
+#. data/fight_modes.json: harpoon_swing.hint
+msgid "The aim sways over the fish below. Tap to throw when it's over the fish's middle."
+msgstr "Bidikan berayun di atas ikan di bawah. Ketuk untuk melempar saat tepat di atas tengah ikan."
+
+#. data/fight_modes.json: spinning_snag.name
+msgid "Spinning Snag"
+msgstr "Kail Berputar"
+
+#. data/fight_modes.json: spinning_snag.hint
+msgid "Tap to throw a hook into the spinning kelp. Never into a hook that's already there."
+msgstr "Ketuk untuk melempar kail ke rumput laut yang berputar. Jangan pernah ke kail yang sudah ada."
+
+#. data/fight_modes.json: scale_colours.name
+msgid "Scale Colours"
+msgstr "Warna Sisik"
+
+#. data/fight_modes.json: scale_colours.hint
+msgid "Tap to kick the lure up. It only passes the part of each ring in its own colour; a glowing fish changes its colour."
+msgstr "Ketuk untuk menendang umpan ke atas. Dia hanya bisa melewati bagian tiap cincin yang warnanya sama; ikan bercahaya mengubah warnanya."
+
+#. data/fight_modes.json: shadow_taps.name
+msgid "Shadow Taps"
+msgstr "Ketuk Bayangan"
+
+#. data/fight_modes.json: shadow_taps.hint
+msgid "Tap the dark fish shadows as they scroll down. Never the ripples, and don't let a shadow slip past."
+msgstr "Ketuk bayangan ikan gelap saat bergulir turun. Jangan riaknya, dan jangan biarkan bayangan lolos."
+
+#. data/fight_modes.json: depth_lane.name
+msgid "Depth Lane"
+msgstr "Jalur Kedalaman"
+
+#. data/fight_modes.json: depth_lane.hint
+msgid "Drag up and down to keep the lure inside the fish's depth lane as it scrolls in."
+msgstr "Seret naik turun untuk menjaga umpan di jalur kedalaman ikan saat bergulir masuk."
+
+#. data/fight_modes.json: net_sweep.name
+msgid "Net Sweep"
+msgstr "Sapuan Jaring"
+
+#. data/fight_modes.json: net_sweep.hint
+msgid "Swipe through the leaping fish to scoop them up; three in one swipe is a combo. Lift your finger before it touches a spiny one."
+msgstr "Usap melewati ikan yang melompat untuk menyerok mereka; tiga dalam satu usapan adalah kombo. Angkat jari sebelum menyentuh yang berduri."
+
+#. data/fight_modes.json: weed_cut.name
+msgid "Weed Cut"
+msgstr "Potong Rumput"
+
+#. data/fight_modes.json: weed_cut.hint
+msgid "Swipe across a weed strand to cut it. Cut the last one when the swing will drop the fish into the net."
+msgstr "Usap melintasi helai rumput air untuk memotongnya. Potong yang terakhir saat ayunannya akan menjatuhkan ikan ke jaring."
+
+#. data/fight_modes.json: ice_jig.name
+msgid "Ice Jig"
+msgstr "Pancing Es"
+
+#. data/fight_modes.json: ice_jig.hint
+msgid "Move your finger up and down to jig, as the track on the right shows. When the rod tip flashes, flick up hard. Then hold to reel and let go to ease off: the track says Slow or Faster."
+msgstr "Gerakkan jari naik turun untuk menyentak, seperti jalur di kanan. Saat ujung joran berkedip, sentak ke atas dengan keras. Lalu tahan untuk menggulung dan lepas untuk mengendurkan: jalurnya bilang Pelan atau Lebih cepat."
+
+#. data/fight_modes.json: knot_tying.name
+msgid "Knot Tying"
+msgstr "Ikat Simpul"
+
+#. data/fight_modes.json: knot_tying.hint
+msgid "Trace the knot from the green dot to the end without slipping off. It spins and squiggles: take it steady."
+msgstr "Telusuri simpul dari titik hijau sampai ujung tanpa tergelincir. Dia berputar dan meliuk: pelan-pelan saja."
+
+#. data/fight_modes.json: crab_thieves.name
+msgid "Crab Thieves"
+msgstr "Kepiting Pencuri"
+
+#. data/fight_modes.json: crab_thieves.hint
+msgid "Tap the crabs as they pop out of their holes, before they take a bite of your fish."
+msgstr "Ketuk kepiting saat mereka muncul dari lubang, sebelum menggigit ikanmu."
+
+#. data/fight_modes.json: tire_it_out.name
+msgid "Tire It Out"
+msgstr "Buat Dia Lelah"
+
+#. data/fight_modes.json: tire_it_out.hint
+msgid "The fish runs for open water at the top. Tap ahead of it to throw a pebble: a close splash turns it back. Throws cost stamina."
+msgstr "Ikan lari ke perairan lepas di atas. Ketuk di depannya untuk melempar kerikil: cipratan di dekatnya membuatnya berbalik. Melempar memakan stamina."
+
+#. data/places.json: Sanbi.water
+msgid "Sea, harbour"
+msgstr "Laut, pelabuhan"
+
+#. data/places.json: Forway.name
+msgid "Forway"
+msgstr "Forway"
+
+#. data/places.json: Forway.water
+#. data/places.json: Tastyleaf.water
+#. data/places.json: Ganyrami.water
+msgid "Coast"
+msgstr "Pesisir"
+
+#. data/places.json: Waterfall.name
+msgid "Waterfall"
+msgstr "Waterfall"
+
+#. data/places.json: Waterfall.water
+msgid "Falls, river"
+msgstr "Air terjun, sungai"
+
+#. data/places.json: Cruro.name
+msgid "Cruro"
+msgstr "Cruro"
+
+#. data/places.json: Cruro.water
+msgid "Swamp, channels"
+msgstr "Rawa, kanal"
+
+#. data/places.json: Aldemeri.name
+msgid "Aldemeri"
+msgstr "Aldemeri"
+
+#. data/places.json: Aldemeri.water
+msgid "None (the fallen plains)"
+msgstr "Tidak ada (dataran yang runtuh)"
+
+#. data/places.json: Tastyleaf.name
+msgid "Tastyleaf"
+msgstr "Tastyleaf"
+
+#. data/places.json: Hifuna.name
+msgid "Hifuna"
+msgstr "Hifuna"
+
+#. data/places.json: Hifuna.water
+msgid "None (the irradiated north)"
+msgstr "Tidak ada (utara yang teradiasi)"
+
+#. data/places.json: Tolerideme.name
+msgid "Tolerideme"
+msgstr "Tolerideme"
+
+#. data/places.json: Tolerideme.water
+#. data/places.json: Wingarest.water
+msgid "Lakes"
+msgstr "Danau"
+
+#. data/places.json: Wingarest.name
+msgid "Wingarest"
+msgstr "Wingarest"
+
+#. data/places.json: Bahyum.name
+msgid "Bahyum"
+msgstr "Bahyum"
+
+#. data/places.json: Bahyum.water
+msgid "None (fish from Tolerideme)"
+msgstr "Tidak ada (ikan dari Tolerideme)"
+
+#. data/places.json: Flatland.name
+msgid "Flatland"
+msgstr "Flatland"
+
+#. data/places.json: Fuhrair.name
+msgid "Fuhrair"
+msgstr "Fuhrair"
+
+#. data/places.json: Fuhrair.water
+msgid "Big lake (north end)"
+msgstr "Danau besar (ujung utara)"
+
+#. data/places.json: Old Fuhrair.name
+msgid "Old Fuhrair"
+msgstr "Old Fuhrair"
+
+#. data/places.json: Old Fuhrair.water
+#. data/places.json: Freeish.water
+msgid "Rivers"
+msgstr "Sungai"
+
+#. data/places.json: Gandew.name
+msgid "Gandew"
+msgstr "Gandew"
+
+#. data/places.json: Gandew.water
+msgid "None (desert)"
+msgstr "Tidak ada (gurun)"
+
+#. data/places.json: Sundeath.name
+msgid "Sundeath"
+msgstr "Sundeath"
+
+#. data/places.json: Sundeath.water
+msgid "None (desert edge)"
+msgstr "Tidak ada (tepi gurun)"
+
+#. data/places.json: SweetLake.name
+msgid "SweetLake"
+msgstr "SweetLake"
+
+#. data/places.json: Blood.name
+msgid "Blood"
+msgstr "Blood"
+
+#. data/places.json: Blood.water
+msgid "Rivers, mountain lakes"
+msgstr "Sungai, danau pegunungan"
+
+#. data/places.json: Freeish.name
+msgid "Freeish"
+msgstr "Freeish"
+
+#. data/places.json: Ganyrami.name
+msgid "Ganyrami"
+msgstr "Ganyrami"
+
+#. data/places.json: Deltacross.water
+msgid "River delta"
+msgstr "Delta sungai"
+
+#. data/places.json: Triangle.name
+msgid "Triangle"
+msgstr "Triangle"
+
+#. data/places.json: Triangle.water
+msgid "Stormy coast"
+msgstr "Pesisir berbadai"
+
+#. data/places.json: Endlessfog.name
+#. data/spots.json: endlessfog.name
+msgid "Endlessfog"
+msgstr "Endlessfog"
+
+#. data/places.json: Endlessfog.water
+msgid "Open sea, island"
+msgstr "Laut lepas, pulau"
+
+#. data/places.json: Endlessboil.name
+msgid "Endlessboil"
+msgstr "Endlessboil"
+
+#. data/places.json: Endlessboil.water
+msgid "A boiling lake"
+msgstr "Danau yang mendidih"
+
+#. data/spots.json: sanbi_docks.name
+msgid "Sanbi docks"
+msgstr "Dermaga Sanbi"
+
+#. data/spots.json: sanbi_bay.name
+msgid "Sanbi bay"
+msgstr "Teluk Sanbi"
+
+#. data/spots.json: boats.shore.name
+msgid "From the shore"
+msgstr "Dari tepi"
+
+#. data/spots.json: boats.rowboat.name
+msgid "Rowboat"
+msgstr "Perahu dayung"
+
+#. data/spots.json: boats.skiff.name
+msgid "Sail skiff"
+msgstr "Perahu layar kecil"
+
+#. data/spots.json: boats.sanbi_boat.name
+msgid "Sanbi fishing boat"
+msgstr "Kapal ikan Sanbi"
+
+#. data/balls.json: sapphire (count)
+#, c-format
+msgid "%d sapphire"
+msgid_plural "%d sapphires"
+msgstr[0] "%d Sapphire"
+
+#. data/balls.json: aquamarine (count)
+#, c-format
+msgid "%d aquamarine"
+msgid_plural "%d aquamarines"
+msgstr[0] "%d Aquamarine"
+
+#. data/balls.json: amethyst (count)
+#, c-format
+msgid "%d amethyst"
+msgid_plural "%d amethysts"
+msgstr[0] "%d Amethyst"
+
+#. data/inns.json: pearl.name
+msgid "Pearl inn"
+msgstr "Penginapan Pearl"
+
+#. data/inns.json: pearl.about
+msgid "A straw bed and bread."
+msgstr "Kasur jerami dan roti."
+
+#. data/inns.json: amethyst.name
+msgid "Amethyst inn"
+msgstr "Penginapan Amethyst"
+
+#. data/inns.json: amethyst.about
+msgid "A real bed and a hot meal."
+msgstr "Kasur sungguhan dan makanan hangat."
+
+#. data/inns.json: amethyst.buff.name
+msgid "Well fed"
+msgstr "Kenyang"
+
+#. data/inns.json: aquamarine.name
+msgid "Aquamarine inn"
+msgstr "Penginapan Aquamarine"
+
+#. data/inns.json: aquamarine.about
+msgid "A private room and a feast."
+msgstr "Kamar pribadi dan pesta makan."
+
+#. data/inns.json: aquamarine.buff.name
+msgid "Well rested"
+msgstr "Cukup istirahat"
+
+#. data/inns.json: sapphire.name
+msgid "Sapphire inn"
+msgstr "Penginapan Sapphire"
+
+#. data/inns.json: sapphire.about
+msgid "The finest suite and a royal banquet."
+msgstr "Suite terbaik dan perjamuan kerajaan."
+
+#. data/inns.json: sapphire.buff.name
+msgid "Pampered"
+msgstr "Dimanja"
+
+#. data/calendar.json: month (a name: written by sound)
+msgid "Asa"
+msgstr "Asa"
+
+#. data/calendar.json: season
+msgid "Spring"
+msgstr "Musim semi"
+
+#. data/calendar.json: month (a name: written by sound)
+msgid "Paulin"
+msgstr "Paulin"
+
+#. data/calendar.json: season
+msgid "Summer"
+msgstr "Musim panas"
+
+#. data/calendar.json: month (a name: written by sound)
+msgid "Moacir"
+msgstr "Moacir"
+
+#. data/calendar.json: season
+msgid "Fall"
+msgstr "Musim gugur"
+
+#. data/calendar.json: month (a name: written by sound)
+msgid "Adrian"
+msgstr "Adrian"
+
+#. data/calendar.json: season
+msgid "Winter"
+msgstr "Musim dingin"
+
+#. data/calendar.json: weekday (a name: written by sound)
+msgid "Freeday"
+msgstr "Freeday"
+
+#. data/calendar.json: weekday (a name: written by sound)
+msgid "Tollday"
+msgstr "Tollday"
+
+#. data/calendar.json: weekday (a name: written by sound)
+msgid "Sannday"
+msgstr "Sannday"
+
+#. data/calendar.json: weekday (a name: written by sound)
+msgid "Gannday"
+msgstr "Gannday"
+
+#. data/calendar.json: weekday (a name: written by sound)
+msgid "Forrday"
+msgstr "Forrday"
+
+#. data/calendar.json: era (After Ganyrami)
+msgid "A.G."
+msgstr "A.G."
+
+#. data/weather.json: weather clear
+msgid "Clear"
+msgstr "Cerah"
+
+#. data/weather.json: weather cloudy
+msgid "Cloudy"
+msgstr "Berawan"
+
+#. data/weather.json: weather rain
+msgid "Rain"
+msgstr "Hujan"
+
+#. data/weather.json: weather storm
+msgid "Storm"
+msgstr "Badai"
+
+#. data/weather.json: weather fog
+msgid "Fog"
+msgstr "Kabut"
+
+#. data/weather.json: weather snow
+msgid "Snow"
+msgstr "Salju"
+
+#. data/roundies.json: cocona_shell.name
+msgid "Cocona shell"
+msgstr "Cangkang Cocona"
+
+#. data/roundies.json: cocona_shell.about
+msgid "Drinks in the cities come in these; when you're done, you let it float away downstream."
+msgstr "Minuman di kota disajikan dalam ini; kalau sudah habis, biarkan hanyut ke hilir."
+
+#. data/roundies.json: steen_stick.name
+msgid "Steen stick"
+msgstr "Batang Steen"
+
+#. data/roundies.json: steen_stick.about
+msgid "Sanbi folk chew the stems to pass the time. This one is barely chewed."
+msgstr "Orang Sanbi mengunyah batangnya untuk mengisi waktu. Yang ini hampir belum dikunyah."
+
+#. data/roundies.json: winga_feather.name
+msgid "Winga feather"
+msgstr "Bulu Winga"
+
+#. data/roundies.json: winga_feather.about
+msgid "From a Winga, the birds that carry Forway's mail."
+msgstr "Dari Winga, burung yang mengantar surat Forway."
+
+#. data/roundies.json: roundie_hair.name
+msgid "White Roundie hair strand"
+msgstr "Sehelai rambut White Roundie"
+
+#. data/roundies.json: roundie_hair.about
+msgid "From its own neck. Nari Gel is made with these."
+msgstr "Dari lehernya sendiri. Nari Gel dibuat dari ini."
+
+#. data/roundies.json: old_sigil.name
+msgid "Old sigil"
+msgstr "Segel tua"
+
+#. data/roundies.json: old_sigil.about
+msgid "Its logograms say it was made before 987 A.G. Some people collect these."
+msgstr "Logogramnya bilang segel ini dibuat sebelum 987 A.G. Ada orang yang mengoleksinya."
+
+#. data/backpack.json: bags.woven.name
+msgid "Woven backpack"
+msgstr "Ransel anyaman"
+
+#. data/backpack.json: bags.woven.about
+msgid "Holds 4 Sanbi."
+msgstr "Muat 4 Sanbi."
+
+#. data/backpack.json: bags.canvas.name
+msgid "Canvas backpack"
+msgstr "Ransel kanvas"
+
+#. data/backpack.json: bags.canvas.about
+msgid "Holds 6 Sanbi."
+msgstr "Muat 6 Sanbi."
+
+#. data/backpack.json: bags.leather.name
+msgid "Leather backpack"
+msgstr "Ransel kulit"
+
+#. data/backpack.json: bags.leather.about
+msgid "Holds 8 Sanbi."
+msgstr "Muat 8 Sanbi."
+
+#. data/backpack.json: bags.oilskin.name
+msgid "Oilskin backpack"
+msgstr "Ransel kain minyak"
+
+#. data/backpack.json: bags.oilskin.about
+msgid "Holds 12 Sanbi."
+msgstr "Muat 12 Sanbi."
+
+#. data/backpack.json: bags.voyager.name
+msgid "Voyager's backpack"
+msgstr "Ransel pengembara"
+
+#. data/backpack.json: bags.voyager.about
+msgid "Holds 13 Sanbi, the most a fisher can carry."
+msgstr "Muat 13 Sanbi, paling banyak yang bisa dibawa nelayan."
+
+#. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Out you go. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ou’ya’go’"
+msgstr "Per’gi’sa’na’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Go on, bite. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "G’on’—bi’e’"
+msgstr "A’yo’—ma’kan’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Let's see what bites. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Le’s’se’wha’bi’es’"
+msgstr "Li’at’apa’yang’gi’git’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (cast). It means: (coughs) Casting. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "*cough* …ca’in’"
+msgstr "*batuk* …lem’par’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (wait). It means: (chews his stick) Mm. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "*chew* …mm’"
+msgstr "*kunyah* …mm’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (wait). It means: The fish are sleeping too. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Fis’ar’slee’pin’too’"
+msgstr "I’kan’ju’ga’ti’dur’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (wait). It means: Waiting... waiting... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Wa’in’…wa’in’…"
+msgstr "Nung’gu’…nung’gu’…"
+
+#. data/sinoi_lines.json: Sinoi mumbles (wait). It means: Should have stayed in bed. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Shou’ve’stay’d’in’bed’"
+msgstr "Mes’ti’nya’ti’dur’aja’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (wait). It means: (spits) Take your time. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "*spits* …tak’yer’tim’"
+msgstr "*meludah* …san’tai’aja’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (wait). It means: My back aches. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ma’back’ache’"
+msgstr "Pung’gung’pe’gel’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Got you! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "GOT’CHA’!"
+msgstr "KE’NA’!"
+
+#. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Hah! Hooked! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Hah’! Hoo’d’!"
+msgstr "Ha’! Ke’na’!"
+
+#. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Come here! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "C’mere’!"
+msgstr "Si’ni’kau’!"
+
+#. data/sinoi_lines.json: Sinoi mumbles (strain). It means: Ugh, a strong one. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ugh’—stron’un’"
+msgstr "Ugh’—kuat’ni’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (strain). It means: Don't you dare... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Do’n’yo’DAR’…"
+msgstr "Ja’ngan’be’ra’ni’…"
+
+#. data/sinoi_lines.json: Sinoi mumbles (strain). It means: My arms... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ma’ar’s’…"
+msgstr "Ta’ngan’ku’…"
+
+#. data/sinoi_lines.json: Sinoi mumbles (strain). It means: Stay put! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "STA’PUT’!"
+msgstr "DI’AM’DI’SI’TU’!"
+
+#. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Good fish. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Goo’fis’"
+msgstr "I’kan’ba’gus’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (catch). It means: That'll sell. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Tha’ll’sell’"
+msgstr "Ni’la’ku’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Dinner. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Din’er’"
+msgstr "Ma’kan’ma’lam’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Not bad. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "No’bad’"
+msgstr "Lu’ma’yan’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Into the bag with you. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "In’th’bag’wi’ya’"
+msgstr "Ma’suk’ran’sel’sa’na’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (big). It means: Whoa, a big one! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "WHOA’—bi’un’!"
+msgstr "WAH’—ge’de’!"
+
+#. data/sinoi_lines.json: Sinoi mumbles (big). It means: Worth more than a single ball. (He said 'I'm not paying a single ball' the same way in Vol. 2.) Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Wor’mor’n’a’sin’bal’"
+msgstr "Le’bih’dari’se’bi’ji’bo’la’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (lost). It means: Ugh, it slipped. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ugh’—slip’d’"
+msgstr "Ugh’—le’pas’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (lost). It means: Fine. Go on, then. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "FIN’. G’on’ then’"
+msgstr "YA’UDA’. Per’gi’sa’na’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (lost). It means: (spits) Next time. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "*spits* …ne’time’"
+msgstr "*meludah* …lain’ka’li’"
+
+#. data/achievements.json: first_bite.name
+msgid "First Bite"
+msgstr "Gigitan pertama"
+
+#. data/achievements.json: first_bite.about
+msgid "Catch your first fish."
+msgstr "Tangkap ikan pertamamu."
+
+#. data/achievements.json: full_net.name
+msgid "Full Net"
+msgstr "Jaring penuh"
+
+#. data/achievements.json: full_net.about
+msgid "Catch 50 fish."
+msgstr "Tangkap 50 ikan."
+
+#. data/achievements.json: old_hand.name
+msgid "Old Hand"
+msgstr "Kawakan"
+
+#. data/achievements.json: old_hand.about
+msgid "Catch 500 fish."
+msgstr "Tangkap 500 ikan."
+
+#. data/achievements.json: night_shift.name
+msgid "Night Shift"
+msgstr "Sif malam"
+
+#. data/achievements.json: night_shift.about
+msgid "Catch a fish at night."
+msgstr "Tangkap ikan di malam hari."
+
+#. data/achievements.json: hash_hunter.name
+msgid "Hash Hunter"
+msgstr "Pemburu Hash"
+
+#. data/achievements.json: hash_hunter.about
+msgid "Catch a Hash fish."
+msgstr "Tangkap ikan Hash."
+
+#. data/achievements.json: trophy_wall.name
+msgid "Trophy Wall"
+msgstr "Dinding trofi"
+
+#. data/achievements.json: trophy_wall.about
+msgid "Catch 10 Hash fish."
+msgstr "Tangkap 10 ikan Hash."
+
+#. data/achievements.json: namesake.name
+msgid "Namesake"
+msgstr "Senama"
+
+#. data/achievements.json: namesake.about
+msgid "Catch a Sanbi."
+msgstr "Tangkap seekor Sanbi."
+
+#. data/achievements.json: lukewarm_catch.name
+msgid "Lukewarm Catch"
+msgstr "Tangkapan suam-suam kuku"
+
+#. data/achievements.json: lukewarm_catch.about
+msgid "Catch a Fihi."
+msgstr "Tangkap seekor Fihi."
+
+#. data/achievements.json: every_fin.name
+msgid "Every Fin"
+msgstr "Semua sirip"
+
+#. data/achievements.json: every_fin.about
+msgid "Catch every kind of fish."
+msgstr "Tangkap semua jenis ikan."
+
+#. data/achievements.json: first_sale.name
+msgid "First Sale"
+msgstr "Penjualan pertama"
+
+#. data/achievements.json: first_sale.about
+msgid "Sell a fish at a market."
+msgstr "Jual ikan di pasar."
+
+#. data/achievements.json: amethyst_purse.name
+msgid "Amethyst Purse"
+msgstr "Dompet Amethyst"
+
+#. data/achievements.json: amethyst_purse.about
+msgid "Hold an amethyst's worth: 50 pearls."
+msgstr "Simpan senilai satu Amethyst: 50 Pearl."
+
+#. data/achievements.json: aquamarine_purse.name
+msgid "Aquamarine Purse"
+msgstr "Dompet Aquamarine"
+
+#. data/achievements.json: aquamarine_purse.about
+msgid "Hold an aquamarine's worth: 500 pearls."
+msgstr "Simpan senilai satu Aquamarine: 500 Pearl."
+
+#. data/achievements.json: sapphire_purse.name
+msgid "Sapphire Purse"
+msgstr "Dompet Sapphire"
+
+#. data/achievements.json: sapphire_purse.about
+msgid "Hold a sapphire's worth: 5,000 pearls."
+msgstr "Simpan senilai satu Sapphire: 5.000 Pearl."
+
+#. data/achievements.json: wanderer.name
+msgid "Wanderer"
+msgstr "Pengembara"
+
+#. data/achievements.json: wanderer.about
+msgid "Visit 5 places."
+msgstr "Kunjungi 5 tempat."
+
+#. data/achievements.json: every_port.name
+msgid "Every Port"
+msgstr "Semua pelabuhan"
+
+#. data/achievements.json: every_port.about
+msgid "Visit every place Sinoi can go."
+msgstr "Kunjungi semua tempat yang bisa didatangi Sinoi."
+
+#. data/achievements.json: long_haul.name
+msgid "Long Haul"
+msgstr "Perjalanan jauh"
+
+#. data/achievements.json: long_haul.about
+msgid "Travel 100 circles."
+msgstr "Tempuh 100 lingkaran."
+
+#. data/achievements.json: seasoned.name
+msgid "Seasoned"
+msgstr "Berpengalaman"
+
+#. data/achievements.json: seasoned.about
+msgid "Reach level 5."
+msgstr "Capai level 5."
+
+#. data/achievements.json: master_fisher.name
+msgid "Master Fisher"
+msgstr "Ahli memancing"
+
+#. data/achievements.json: master_fisher.about
+msgid "Reach level 10."
+msgstr "Capai level 10."
+
+#. data/achievements.json: bounty_paid.name
+msgid "Bounty Paid"
+msgstr "Hadiah diterima"
+
+#. data/achievements.json: bounty_paid.about
+msgid "Hand in a Hash bounty at a Forway embassy."
+msgstr "Serahkan hadiah Hash di kedutaan Forway."
+
+#. data/achievements.json: debt_free.name
+msgid "Debt Free"
+msgstr "Bebas utang"
+
+#. data/achievements.json: debt_free.about
+msgid "Pay back a Forway loan."
+msgstr "Lunasi pinjaman Forway."
+
+#. data/achievements.json: close_call.name
+msgid "Close Call"
+msgstr "Nyaris saja"
+
+#. data/achievements.json: close_call.about
+msgid "Pay back a loan shark."
+msgstr "Lunasi utang ke rentenir."
+
+#. data/achievements.json: royal_treatment.name
+msgid "Royal Treatment"
+msgstr "Perlakuan raja"
+
+#. data/achievements.json: royal_treatment.about
+msgid "Stay at a sapphire inn."
+msgstr "Menginap di Penginapan Sapphire."
+
+#. data/achievements.json: under_the_stars.name
+msgid "Under the Stars"
+msgstr "Di bawah bintang"
+
+#. data/achievements.json: under_the_stars.about
+msgid "Sleep outside."
+msgstr "Tidur di luar."
+
+#. data/achievements.json: first_week.name
+msgid "First Week"
+msgstr "Minggu pertama"
+
+#. data/achievements.json: first_week.about
+msgid "Reach day 7."
+msgstr "Capai hari ke-7."
+
+#. data/achievements.json: a_month_out.name
+msgid "A Month Out"
+msgstr "Sebulan di luar"
+
+#. data/achievements.json: a_month_out.about
+msgid "Reach day 30."
+msgstr "Capai hari ke-30."
+
+#. data/achievements.json: roundie_friend.name
+msgid "Roundie Friend"
+msgstr "Teman Roundie"
+
+#. data/achievements.json: roundie_friend.about
+msgid "Give a White Roundie a fish."
+msgstr "Beri seekor ikan kepada White Roundie."
+
+#. data/achievements.json: festival_friend.name
+msgid "Festival Friend"
+msgstr "Teman festival"
+
+#. data/achievements.json: festival_friend.about
+msgid "Give a White Roundie a fish at the festival in Freeish."
+msgstr "Beri seekor ikan kepada White Roundie saat festival di Freeish."
+
+#. data/achievements.json: trinket_collector.name
+msgid "Trinket Collector"
+msgstr "Kolektor pernak-pernik"
+
+#. data/achievements.json: trinket_collector.about
+msgid "Get every kind of trinket from the White Roundies."
+msgstr "Dapatkan semua jenis pernak-pernik dari para White Roundie."
+
+#. data/credits.json: tagline (the text the main menu's Share sends)
+msgid "An active, touch-first pixel-art fishing game set in the world of #HusbandOutWorld."
+msgstr "Game memancing pixel art yang aktif dan mengutamakan layar sentuh, berlatar dunia #HusbandOutWorld."
+
+#. data/credits.json: support_text
+msgid "Brought to you by Deovandski, author of the #HusbandOutWorld series and CEO/Founder of Wizard Deo Solutions. Have fun! If you want to support me, buy the eBooks on Amazon, or host a West March D&D campaign using the World Lore."
+msgstr "Dipersembahkan oleh Deovandski, penulis seri #HusbandOutWorld dan CEO/Pendiri Wizard Deo Solutions. Selamat bersenang-senang! Kalau mau mendukung saya, beli eBook-nya di Amazon, atau adakan kampanye D&D West March memakai World Lore."
+
+#. data/credits.json: support_screen.maker
+msgid "Brought to you by Deovandski, CEO/Founder of Wizard Deo Solutions, and Author of #HusbandOutWorld series!"
+msgstr "Dipersembahkan oleh Deovandski, CEO/Pendiri Wizard Deo Solutions, dan penulis seri #HusbandOutWorld!"
+
+#. data/credits.json: support_screen.series
+msgid "You can read everything for free on the official website! If you want to support the series, buy the eBooks on Amazon! Also spreading the word around is greatly appreciated! That's all we ask :)"
+msgstr "Kamu bisa membaca semuanya gratis di situs resmi! Kalau mau mendukung serinya, beli eBook-nya di Amazon! Ikut menyebarkan kabarnya juga sangat kami hargai! Hanya itu yang kami minta :)"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Made by people"
+msgstr "Dibuat oleh manusia"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The #HusbandOutWorld world: its lore, places, characters and names (Deovandski)."
+msgstr "Dunia #HusbandOutWorld: lore, tempat, tokoh, dan namanya (Deovandski)."
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The series art (Mitsukiven and Feiourm)."
+msgstr "Seni seri ini (Mitsukiven dan Feiourm)."
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The game's idea, its rules and every design decision (Deovandski)."
+msgstr "Ide game, aturannya, dan setiap keputusan desain (Deovandski)."
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The final art, drawn by the illustrator over the placeholders."
+msgstr "Seni final, digambar oleh ilustrator di atas placeholder."
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Directing, playtesting and approving every change (Deovandski)."
+msgstr "Mengarahkan, menguji main, dan menyetujui setiap perubahan (Deovandski)."
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Made with AI (Claude)"
+msgstr "Dibuat dengan AI (Claude)"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The game's code and tests, the website and the build."
+msgstr "Kode dan tes game, situs web, dan build."
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The research, and the drafts of the white paper and the illustrator brief."
+msgstr "Riset, serta draf white paper dan brief untuk ilustrator."
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The placeholder art and sound effects, made in code until the final versions arrive."
+msgstr "Seni dan efek suara sementara, dibuat dengan kode sampai versi finalnya tiba."
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The website's translations, marked as AI-translated."
+msgstr "Terjemahan situs web, ditandai sebagai terjemahan AI."
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Made with AI by Deovandski"
+msgstr "Dibuat dengan AI oleh Deovandski"
+
+#. data/ai_info.json (from AI-DISCLOSURE.md)
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The music: his own tracks, made with Suno, an AI music generator."
+msgstr "Musik: lagu-lagunya sendiri, dibuat dengan Suno, pembuat musik AI."
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "AI Disclosure"
+msgstr "Pengungkapan AI"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "This project is built with an AI assistant, Claude (by Anthropic), working under the direction of Deovandski Skibinski Junior. This page says plainly which parts are human work, which parts the AI wrote, and how the two fit together. It follows the same approach as the Vraki West March Campaign's disclosure."
+msgstr "Proyek ini dibuat dengan asisten AI, Claude (buatan Anthropic), yang bekerja di bawah arahan Deovandski Skibinski Junior. Halaman ini menyebutkan dengan jelas bagian mana yang karya manusia, bagian mana yang ditulis AI, dan bagaimana keduanya menyatu. Pendekatannya sama dengan pengungkapan Vraki West March Campaign."
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "At a glance"
+msgstr "Sekilas"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "In more detail"
+msgstr "Lebih rinci"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The world is human-made. The #HusbandOutWorld world, its lore, kingdoms, characters and names come from Deovandski Skibinski Junior. The series illustrations are by Mitsukiven and Feiourm."
+msgstr "Dunianya buatan manusia. Dunia #HusbandOutWorld, lore, kerajaan, tokoh, dan namanya berasal dari Deovandski Skibinski Junior. Ilustrasi seri ini karya Mitsukiven dan Feiourm."
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The game concept and design decisions are human. Deovandski set the concept (an active, touch-first fishing game in the world of Vraki), the rules (no seasons, day and night only as play time, no idle play, free with no ads or purchases, the fish-naming method) and every design decision recorded in the white paper (the fight box, one-to-two-finger play, the shadow pad and then the one box with an offset cursor, forgiveness settings, bait and tackle as the intended counter, the main loop, markets, loans and Hash fish)."
+msgstr "Konsep game dan keputusan desainnya dari manusia. Deovandski menetapkan konsepnya (game memancing yang aktif dan mengutamakan layar sentuh di dunia Vraki), aturannya (tanpa musim, siang dan malam hanya sebagai waktu bermain, tanpa permainan idle, gratis tanpa iklan atau pembelian, cara memberi nama ikan), dan setiap keputusan desain yang dicatat di white paper (kotak pertarungan, bermain dengan satu sampai dua jari, pad bayangan lalu satu kotak dengan kursor bergeser, pengaturan toleransi, umpan dan perlengkapan sebagai penangkal yang dimaksud, loop utama, pasar, pinjaman, dan ikan Hash)."
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Much of the code and writing is AI-assisted. The research, the white paper drafts, the illustrator brief, the Godot code, the website and the build workflows were written by Claude following Deovandski's direction."
+msgstr "Sebagian besar kode dan tulisan dibantu AI. Riset, draf white paper, brief untuk ilustrator, kode Godot, situs web, dan workflow build ditulis oleh Claude mengikuti arahan Deovandski."
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Placeholder art and sound are made by the AI; final art is human. During pre-production, Claude draws the placeholder sprites, backgrounds and the intro webcomic in code (tools/mock_art.py, tools/world_map.py) and makes the placeholder sound effects in code too (tools/sound_gen.py; it made placeholder music as well, until Deovandski's tracks replaced it). The money icons are the series' own ball art, scaled down by code (tools/ball_icons.py). The project's illustrator draws the final art over those templates. In the game, Debug › Assets and Debug › Sounds show a light for every piece: AI (a placeholder), Illustrator WIP or Done!"
+msgstr "Seni dan suara sementara dibuat oleh AI; seni finalnya karya manusia. Selama praproduksi, Claude menggambar sprite sementara, latar, dan komik web pembuka dengan kode (tools/mock_art.py, tools/world_map.py) dan membuat efek suara sementara dengan kode juga (tools/sound_gen.py; ia juga sempat membuat musik sementara, sampai lagu-lagu Deovandski menggantikannya). Ikon uang adalah seni bola milik seri ini sendiri, diperkecil dengan kode (tools/ball_icons.py). Ilustrator proyek menggambar seni final di atas templat itu. Di dalam game, Debug › Aset dan Debug › Suara menampilkan lampu untuk setiap bagian: AI (sementara), Sedang digarap ilustrator, atau Selesai!"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The soundtrack is AI-generated, by Deovandski. He makes all of the game's music with Suno, an AI music generator, and picks where each track plays."
+msgstr "Soundtrack-nya dibuat dengan AI, oleh Deovandski. Ia membuat semua musik game dengan Suno, pembuat musik AI, dan memilih di mana setiap lagu diputar."
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "The photos and series art on the game's Support us screen are Deovandski's own photo and the series' illustration, not AI."
+msgstr "Foto dan seni seri di layar Dukung kami dalam game adalah foto Deovandski sendiri dan ilustrasi seri, bukan AI."
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Translations are AI-written. The website's translations are written by Claude ahead of time, and every translated page says so in a banner."
+msgstr "Terjemahan ditulis oleh AI. Terjemahan situs web ditulis Claude sebelumnya, dan setiap halaman terjemahan menyebutkannya di sebuah banner."
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "A human decides. Deovandski directs the work, reviews it and chooses what is committed. If something here contradicts the #HusbandOutWorld series, the series wins: please open an issue."
+msgstr "Manusia yang memutuskan. Deovandski mengarahkan pekerjaan, meninjaunya, dan memilih apa yang di-commit. Jika ada yang di sini bertentangan dengan seri #HusbandOutWorld, seri itulah yang berlaku: silakan buka issue."
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Attribution statement"
+msgstr "Pernyataan atribusi"
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "AI system: Claude, a large language model by Anthropic, used as an assistant with access to this repository and the #HusbandOutWorld repositories (from November 2026)."
+msgstr "Sistem AI: Claude, model bahasa besar buatan Anthropic, dipakai sebagai asisten dengan akses ke repositori ini dan repositori #HusbandOutWorld (sejak November 2026)."
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Human contribution: the world, lore and characters; the series art; the game concept, requirements and design decisions; direction, playtesting and approval of the work; final art (illustrator)."
+msgstr "Kontribusi manusia: dunia, lore, dan tokoh; seni seri; konsep, kebutuhan, dan keputusan desain game; arahan, uji main, dan persetujuan pekerjaan; seni final (ilustrator)."
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "AI contribution: market and technical research; drafting the white paper and the illustrator brief; writing the Godot project, tests, website and workflows; placeholder art, sounds and music; the website's translations."
+msgstr "Kontribusi AI: riset pasar dan teknis; menyusun draf white paper dan brief ilustrator; menulis proyek Godot, tes, situs web, dan workflow; seni, suara, dan musik sementara; terjemahan situs web."
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "AI system (music): Suno, an AI music generator, used by Deovandski to make the soundtrack (from December 2026)."
+msgstr "Sistem AI (musik): Suno, pembuat musik AI, dipakai Deovandski untuk membuat soundtrack (sejak Desember 2026)."
+
+#. data/ai_info.json, full (from AI-DISCLOSURE.md)
+msgid "Accountability: Deovandski Skibinski Junior."
+msgstr "Penanggung jawab: Deovandski Skibinski Junior."
