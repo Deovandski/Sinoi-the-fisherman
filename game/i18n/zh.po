@@ -907,6 +907,11 @@ msgid_plural "%d sections"
 msgstr[0] "%d 段"
 
 #: scripts/fish_test.gd
+#, c-format
+msgid "Out of time! %s got away%s"
+msgstr "时间到！%s 跑了%s"
+
+#: scripts/fish_test.gd
 #: scripts/trip_screen.gd
 #, c-format
 msgid "Section %d/%d: %s"
@@ -935,13 +940,13 @@ msgstr "连胜 %d（最佳 %d）"
 
 #: scripts/fish_test.gd
 #, c-format
-msgid "\nStreak of %d lost"
-msgstr "\n%d 连胜中断"
+msgid "%s got away%s"
+msgstr "%s 跑了%s"
 
 #: scripts/fish_test.gd
 #, c-format
-msgid "%s got away%s"
-msgstr "%s 跑了%s"
+msgid "\nStreak of %d lost"
+msgstr "\n%d 连胜中断"
 
 #: scripts/fish_test.gd
 #, c-format
@@ -1844,6 +1849,10 @@ msgstr "有东西咬钩了！"
 msgid "%d energy bar left"
 msgid_plural "%d energy bars left"
 msgstr[0] "还剩 %d 格体力"
+
+#: scripts/trip_screen.gd
+msgid "Out of time! It got away"
+msgstr "时间到！它跑了"
 
 #: scripts/trip_screen.gd
 #, c-format

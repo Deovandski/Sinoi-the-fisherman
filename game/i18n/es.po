@@ -910,6 +910,11 @@ msgstr[0] "%d tramo"
 msgstr[1] "%d tramos"
 
 #: scripts/fish_test.gd
+#, c-format
+msgid "Out of time! %s got away%s"
+msgstr "¡Se acabó el tiempo! %s se escapó%s"
+
+#: scripts/fish_test.gd
 #: scripts/trip_screen.gd
 #, c-format
 msgid "Section %d/%d: %s"
@@ -938,13 +943,13 @@ msgstr "Racha %d (mejor %d)"
 
 #: scripts/fish_test.gd
 #, c-format
-msgid "\nStreak of %d lost"
-msgstr "\nRacha de %d perdida"
+msgid "%s got away%s"
+msgstr "%s se escapó%s"
 
 #: scripts/fish_test.gd
 #, c-format
-msgid "%s got away%s"
-msgstr "%s se escapó%s"
+msgid "\nStreak of %d lost"
+msgstr "\nRacha de %d perdida"
 
 #: scripts/fish_test.gd
 #, c-format
@@ -1864,6 +1869,10 @@ msgid "%d energy bar left"
 msgid_plural "%d energy bars left"
 msgstr[0] "Queda %d barra de energía"
 msgstr[1] "Quedan %d barras de energía"
+
+#: scripts/trip_screen.gd
+msgid "Out of time! It got away"
+msgstr "¡Se acabó el tiempo! Se escapó"
 
 #: scripts/trip_screen.gd
 #, c-format

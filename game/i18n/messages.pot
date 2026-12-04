@@ -909,6 +909,11 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: scripts/fish_test.gd
+#, c-format
+msgid "Out of time! %s got away%s"
+msgstr ""
+
+#: scripts/fish_test.gd
 #: scripts/trip_screen.gd
 #, c-format
 msgid "Section %d/%d: %s"
@@ -937,12 +942,12 @@ msgstr ""
 
 #: scripts/fish_test.gd
 #, c-format
-msgid "\nStreak of %d lost"
+msgid "%s got away%s"
 msgstr ""
 
 #: scripts/fish_test.gd
 #, c-format
-msgid "%s got away%s"
+msgid "\nStreak of %d lost"
 msgstr ""
 
 #: scripts/fish_test.gd
@@ -1863,6 +1868,10 @@ msgid "%d energy bar left"
 msgid_plural "%d energy bars left"
 msgstr[0] ""
 msgstr[1] ""
+
+#: scripts/trip_screen.gd
+msgid "Out of time! It got away"
+msgstr ""
 
 #: scripts/trip_screen.gd
 #, c-format

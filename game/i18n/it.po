@@ -910,6 +910,11 @@ msgstr[0] "%d sezione"
 msgstr[1] "%d sezioni"
 
 #: scripts/fish_test.gd
+#, c-format
+msgid "Out of time! %s got away%s"
+msgstr "Tempo scaduto! %s è scappato%s"
+
+#: scripts/fish_test.gd
 #: scripts/trip_screen.gd
 #, c-format
 msgid "Section %d/%d: %s"
@@ -938,13 +943,13 @@ msgstr "Serie %d (migliore %d)"
 
 #: scripts/fish_test.gd
 #, c-format
-msgid "\nStreak of %d lost"
-msgstr "\nSerie di %d persa"
+msgid "%s got away%s"
+msgstr "%s è scappato%s"
 
 #: scripts/fish_test.gd
 #, c-format
-msgid "%s got away%s"
-msgstr "%s è scappato%s"
+msgid "\nStreak of %d lost"
+msgstr "\nSerie di %d persa"
 
 #: scripts/fish_test.gd
 #, c-format
@@ -1864,6 +1869,10 @@ msgid "%d energy bar left"
 msgid_plural "%d energy bars left"
 msgstr[0] "Resta %d barra di energia"
 msgstr[1] "Restano %d barre di energia"
+
+#: scripts/trip_screen.gd
+msgid "Out of time! It got away"
+msgstr "Tempo scaduto! È scappato"
 
 #: scripts/trip_screen.gd
 #, c-format

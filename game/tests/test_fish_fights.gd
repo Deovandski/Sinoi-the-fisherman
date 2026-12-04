@@ -14,6 +14,7 @@ func _init() -> void:
 	_test_sections()
 	_test_difficulty_climbs()
 	_test_escape()
+	_test_time_limit()
 	_test_bell_curve()
 	_test_carry_over()
 	_test_rewards()
@@ -210,6 +211,33 @@ func _test_every_fish_plays() -> void:
 			if i < fight.section_count() - 1:
 				fight.add(1.0)
 		_check(sections_seen == f.sections.size(), "%s plays every section" % f.id)
+
+
+## 30 seconds a section, or the fish gets away (issue #218).
+func _test_time_limit() -> void:
+	var fish: Array = FishCatalog.entries()
+	var two: Dictionary = {}
+	for f in fish:
+		if f.sections.size() >= 2:
+			two = f
+			break
+	var fight := FishFight.new(two, 120.0)
+	_check(is_equal_approx(fight.time_limit, 30.0) and is_equal_approx(fight.time_left, 30.0), "a section gets 30 seconds")
+	var result := FishFight.Result.NONE
+	for i in 29 * 60:
+		result = fight.tick(1.0 / 60.0)
+	_check(result == FishFight.Result.NONE and fight.time_left > 0.5, "still on after 29 seconds")
+	fight.add(1.0)   # the section is won: the clock starts again
+	_check(fight.section == 1 and is_equal_approx(fight.time_left, 30.0), "a new section starts a new 30 seconds")
+	for i in 31:
+		result = fight.tick(1.0)
+		if result != FishFight.Result.NONE:
+			break
+	_check(result == FishFight.Result.ESCAPED and fight.timed_out(), "it gets away when the time runs out")
+	fight.restart()
+	_check(is_equal_approx(fight.time_left, 30.0), "a new fight starts with the full time")
+	fight.time_limit = 0.0
+	_check(fight.tick(100.0) == FishFight.Result.NONE, "no limit when time_limit is 0")
 
 
 func _check(condition: bool, label: String) -> void:

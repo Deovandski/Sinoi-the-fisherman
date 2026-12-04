@@ -922,6 +922,11 @@ msgstr[4] "%d قسمًا"
 msgstr[5] "%d قسم"
 
 #: scripts/fish_test.gd
+#, c-format
+msgid "Out of time! %s got away%s"
+msgstr "انتهى الوقت! هربت %s%s"
+
+#: scripts/fish_test.gd
 #: scripts/trip_screen.gd
 #, c-format
 msgid "Section %d/%d: %s"
@@ -950,13 +955,13 @@ msgstr "سلسلة %d (الأفضل %d)"
 
 #: scripts/fish_test.gd
 #, c-format
-msgid "\nStreak of %d lost"
-msgstr "\nضاعت سلسلة من %d"
+msgid "%s got away%s"
+msgstr "هربت %s%s"
 
 #: scripts/fish_test.gd
 #, c-format
-msgid "%s got away%s"
-msgstr "هربت %s%s"
+msgid "\nStreak of %d lost"
+msgstr "\nضاعت سلسلة من %d"
 
 #: scripts/fish_test.gd
 #, c-format
@@ -1944,6 +1949,10 @@ msgstr[2] "بقي شريطا طاقة (%d)"
 msgstr[3] "بقيت %d أشرطة طاقة"
 msgstr[4] "بقي %d شريط طاقة"
 msgstr[5] "بقي %d شريط طاقة"
+
+#: scripts/trip_screen.gd
+msgid "Out of time! It got away"
+msgstr "انتهى الوقت! هربت"
 
 #: scripts/trip_screen.gd
 #, c-format

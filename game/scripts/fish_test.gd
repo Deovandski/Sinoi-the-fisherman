@@ -109,6 +109,11 @@ func _on_ticked(delta: float, judgement: Vector2) -> void:
 	# Difficulty follows the fish's curve as the segment fills.
 	if _stage.mode != null:
 		_stage.mode.difficulty = _fight.difficulty()
+	# 30 seconds a section, or it gets away (issue #218).
+	if _fight.tick(delta) == FishFight.Result.ESCAPED:
+		_lost(tr("Out of time! %s got away%s"))
+		return
+	_stage.time_left = _fight.time_left
 
 
 func _on_changed(amount: float) -> void:
@@ -127,6 +132,7 @@ func _on_changed(amount: float) -> void:
 			_streak += 1
 			_best_streak = maxi(_best_streak, _streak)
 			var bonus := " (+%d%%)" % roundi(reward.bonus * 100.0) if reward.bonus > 0.0 else ""
+			_stage.time_left = -1.0
 			_stage.play_sound("catch")
 			# Sinoi holds the fish up and the catch dialog opens; the next fight
 			# starts when it closes (OK here; Keep / Throw back in the game).
@@ -140,13 +146,21 @@ func _on_changed(amount: float) -> void:
 				tr("Streak %d (best %d)") % [_streak, _best_streak],
 			], [tr("OK")], _box_centre())
 		FishFight.Result.ESCAPED:
-			_session().record_escape()
-			var lost := tr("\nStreak of %d lost") % _streak if _streak > 1 else ""
-			_streak = 0
-			_stage.show_banner(tr("%s got away%s") % [tr(_fight.fish.name), lost])
-			_stage.play_sound("miss")
-			_scene.escaped()
-			_restart()
+			_lost(tr("%s got away%s"))
+			return
+	_refresh_meter()
+
+
+## The fish is gone (an empty meter, or the section's time ran out).
+## `banner` takes the fish's name and the lost streak.
+func _lost(banner: String) -> void:
+	_session().record_escape()
+	var lost := tr("\nStreak of %d lost") % _streak if _streak > 1 else ""
+	_streak = 0
+	_stage.show_banner(banner % [tr(_fight.fish.name), lost])
+	_stage.play_sound("miss")
+	_scene.escaped()
+	_restart()
 	_refresh_meter()
 
 
@@ -194,6 +208,8 @@ func _refresh_meter() -> void:
 	_stage.meter = _fight.fills.duplicate()
 	_stage.meter_current = _fight.section
 	_stage.meter_start = FishFight.START if _fight.section == 0 else 0.0
+	_stage.time_limit = _fight.time_limit
+	_stage.time_left = _fight.time_left
 
 
 func _process(_delta: float) -> void:

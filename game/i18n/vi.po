@@ -907,6 +907,11 @@ msgid_plural "%d sections"
 msgstr[0] "%d đoạn"
 
 #: scripts/fish_test.gd
+#, c-format
+msgid "Out of time! %s got away%s"
+msgstr "Hết giờ! %s đã thoát%s"
+
+#: scripts/fish_test.gd
 #: scripts/trip_screen.gd
 #, c-format
 msgid "Section %d/%d: %s"
@@ -935,13 +940,13 @@ msgstr "Chuỗi %d (cao nhất %d)"
 
 #: scripts/fish_test.gd
 #, c-format
-msgid "\nStreak of %d lost"
-msgstr "\nMất chuỗi %d"
+msgid "%s got away%s"
+msgstr "%s đã thoát%s"
 
 #: scripts/fish_test.gd
 #, c-format
-msgid "%s got away%s"
-msgstr "%s đã thoát%s"
+msgid "\nStreak of %d lost"
+msgstr "\nMất chuỗi %d"
 
 #: scripts/fish_test.gd
 #, c-format
@@ -1844,6 +1849,10 @@ msgstr "Có gì đó cắn câu!"
 msgid "%d energy bar left"
 msgid_plural "%d energy bars left"
 msgstr[0] "Còn %d vạch năng lượng"
+
+#: scripts/trip_screen.gd
+msgid "Out of time! It got away"
+msgstr "Hết giờ! Nó thoát rồi"
 
 #: scripts/trip_screen.gd
 #, c-format

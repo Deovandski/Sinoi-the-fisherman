@@ -15,6 +15,10 @@ extends RefCounted
 ##   start of up to `carry_max`, scaled by the accuracy of the section just
 ##   finished (above `carry_threshold`). Good play is rewarded right away,
 ##   and catch streaks are easier to keep while chasing harder fish.
+##
+## Deovandski (2026-12-04, issue #218): each section (one minigame) has a
+## time limit, `time_limit` seconds of play (30). tick() counts it down and
+## returns ESCAPED when it runs out: the fish gets away.
 
 enum Result { NONE, SECTION_DONE, CAUGHT, ESCAPED }
 
@@ -30,6 +34,9 @@ var start := START
 var difficulty_bonus := 0.0
 var carry_max := 0.25
 var carry_threshold := 0.5
+## Seconds to win a section (0 = no limit), and what's left of the current one.
+var time_limit := 30.0
+var time_left := 30.0
 var _side := 120.0
 var _overrides := {}
 var _good := 0.0
@@ -47,6 +54,7 @@ func _init(p_fish: Dictionary, side: float, overrides := {}) -> void:
 	start = float(rules.get("start", START))
 	carry_max = float(rules.get("carry_max", 0.25))
 	carry_threshold = float(rules.get("carry_threshold", 0.5))
+	time_limit = float(rules.get("time_limit", 30.0))
 	restart()
 
 
@@ -58,6 +66,7 @@ func restart() -> void:
 	fills.clear()
 	for i in section_count():
 		fills.append(start if i == 0 else 0.0)
+	time_left = time_limit
 	_begin_section()
 
 
@@ -145,6 +154,20 @@ func add(amount: float) -> Result:
 func _begin_section() -> void:
 	_good = 0.0
 	_judged = 0.0
+	time_left = time_limit
+
+
+## One frame of play (real seconds): ESCAPED when the section's time runs out.
+func tick(delta: float) -> Result:
+	if time_limit <= 0.0:
+		return Result.NONE
+	time_left = maxf(time_left - delta, 0.0)
+	return Result.ESCAPED if time_left <= 0.0 else Result.NONE
+
+
+## Whether the section is lost to the clock (rather than an empty meter).
+func timed_out() -> bool:
+	return time_limit > 0.0 and time_left <= 0.0
 
 
 ## "Slide Guide 1-3, Reel Spin 2-4" (levels on the 0..10 scale).

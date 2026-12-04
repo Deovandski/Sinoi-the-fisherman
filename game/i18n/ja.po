@@ -907,6 +907,11 @@ msgid_plural "%d sections"
 msgstr[0] "%d 区間"
 
 #: scripts/fish_test.gd
+#, c-format
+msgid "Out of time! %s got away%s"
+msgstr "時間切れ！%s に逃げられた%s"
+
+#: scripts/fish_test.gd
 #: scripts/trip_screen.gd
 #, c-format
 msgid "Section %d/%d: %s"
@@ -935,13 +940,13 @@ msgstr "連続 %d（最高 %d）"
 
 #: scripts/fish_test.gd
 #, c-format
-msgid "\nStreak of %d lost"
-msgstr "\n%d 連続が途切れた"
+msgid "%s got away%s"
+msgstr "%s に逃げられた%s"
 
 #: scripts/fish_test.gd
 #, c-format
-msgid "%s got away%s"
-msgstr "%s に逃げられた%s"
+msgid "\nStreak of %d lost"
+msgstr "\n%d 連続が途切れた"
 
 #: scripts/fish_test.gd
 #, c-format
@@ -1844,6 +1849,10 @@ msgstr "何かかかった！"
 msgid "%d energy bar left"
 msgid_plural "%d energy bars left"
 msgstr[0] "残り体力 %d 本"
+
+#: scripts/trip_screen.gd
+msgid "Out of time! It got away"
+msgstr "時間切れ！逃げられた"
 
 #: scripts/trip_screen.gd
 #, c-format

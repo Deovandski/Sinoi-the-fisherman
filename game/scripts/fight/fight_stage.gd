@@ -45,6 +45,10 @@ var meter: Array[float] = [0.25]
 var meter_current := 0
 ## Marks where a segment starts filling (drawn as a faint tick).
 var meter_start := 0.25
+## The section's clock (issue #218), set by the screen that owns the stage:
+## seconds left of `time_limit`. A negative time_left hides it.
+var time_left := -1.0
+var time_limit := 30.0
 ## Paused: nothing is judged and touches are ignored (the catch dialog is
 ## open). The screen that owns the stage sets it.
 var held := false:
@@ -397,8 +401,35 @@ func _draw() -> void:
 		if i == meter_current and meter_start > 0.0:
 			draw_rect(Rect2(seg.position + Vector2(roundf(seg.size.x * meter_start), 0), Vector2(1, seg.size.y)), Color(1, 1, 1, 0.3))
 		draw_rect(seg, Color("ffd166") if count > 1 and i == meter_current else Color("6fa3c0"), false, 1.0)
+	_draw_clock(bar)
 	if mode != null and _intro_left <= 0.0 and not switching():
 		FightMode.text(self, Vector2(size.x / 2.0, bar.end.y + 7.0), mode.cue, Color("f3e3b3"), 8)
+
+
+## The section's clock (issue #218): a thin line under the meter that runs
+## out, and the seconds left past the meter's end; red for the last 10,
+## blinking for the last 5.
+func _draw_clock(bar: Rect2) -> void:
+	if time_left < 0.0 or time_limit <= 0.0 or mode == null:
+		return
+	var part := clampf(time_left / time_limit, 0.0, 1.0)
+	var late := time_left <= 10.0
+	var color := Color("e43b44") if late else Color("c0cbdc")
+	if time_left <= 5.0 and int(Time.get_ticks_msec() / 250) % 2 == 0:
+		color = Color("ffd166")
+	var line := Rect2(bar.position.x, bar.end.y + 1.0, bar.size.x, 2.0)
+	draw_rect(line, Color(0.14, 0.25, 0.35, 0.8))
+	var w := roundf(line.size.x * part)
+	if is_layout_rtl():
+		draw_rect(Rect2(line.end.x - w, line.position.y, w, line.size.y), color)
+	else:
+		draw_rect(Rect2(line.position, Vector2(w, line.size.y)), color)
+	# The seconds, at the meter's end edge on the cue's row ("0:23").
+	var label := "0:%02d" % ceili(time_left)
+	var font := ThemeDB.fallback_font
+	var tw := font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 7).x
+	var x := bar.position.x if is_layout_rtl() else bar.end.x - tw
+	draw_string(font, Vector2(roundf(x), roundf(bar.end.y + 7.0 + 2.5)), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 7, color)
 
 
 ## The box: the mode's picture, a ring where each finger plays, and the
