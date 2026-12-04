@@ -70,7 +70,7 @@ Sinoi is only 32 pixels tall on a 400-pixel-tall screen, so every detail has to 
 
 ## Where each piece stands: the status lights
 
-Every picture and sound has three lights in Debug › Assets and Debug › Sounds: **AI** (Claude's placeholder), **Illustrator WIP** and **Done!**, with one lit (Deovandski, 2026-12-02, [#75](https://github.com/Deovandski/Sinoi-the-fisherman/issues/75)). Tiles and rows have a small light of the lit state's colour (amber AI, cyan WIP, green Done), and the header counts them. Everything starts as AI.
+Every picture and sound has three lights, with one lit (Deovandski, 2026-12-02, [#75](https://github.com/Deovandski/Sinoi-the-fisherman/issues/75)). In Debug › Assets they read **AI** (Claude's placeholder), **Illustrator WIP** and **Done!**. Music and sound effects have their own views, Debug › Music and Debug › Sound effects, whose lights read **AI**, **Deo Review** and **Suno (AI)** for music, and **AI**, **Deo Review** and **TBD** for sound effects ([#249](https://github.com/Deovandski/Sinoi-the-fisherman/issues/249)). Tiles and rows have a small light of the lit state's colour (amber AI, cyan WIP, green Done), and the header counts them. Everything starts as AI.
 
 The state lives in `game/data/asset_status.json`: one line per asset (`"characters/sinoi": "ai"`), keyed by its path under `game/assets/placeholder/` without the extension (fish and ball icons by group: `fish/fish_karkoi` covers its three sizes; `blip/<name>` for the fight box's code-made sounds). To flip a light, change `"ai"` to `"wip"` or `"done"` in the commit that brings the work in; the commit message says what changed and who made it. A test fails if an asset has no line, so new art and sounds can't slip in untracked.
 

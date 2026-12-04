@@ -438,8 +438,16 @@ msgid "Intro (webcomic)"
 msgstr "المقدمة (القصة المصورة)"
 
 #: scripts/debug_menu.gd
-msgid "Sounds: music and effects"
-msgstr "الأصوات: الموسيقى والمؤثرات"
+#: scripts/sounds_screen.gd
+#: scripts/ui/settings_panel.gd
+msgid "Music"
+msgstr "الموسيقى"
+
+#: scripts/debug_menu.gd
+#: scripts/sounds_screen.gd
+#: scripts/ui/settings_panel.gd
+msgid "Sound effects"
+msgstr "المؤثرات الصوتية"
 
 #: scripts/debug_menu.gd
 msgid "Save"
@@ -1991,17 +1999,8 @@ msgid "only at %s"
 msgstr "في %s فقط"
 
 #: scripts/sounds_screen.gd
-msgid "Sounds"
-msgstr "الأصوات"
-
-#: scripts/sounds_screen.gd
 msgid "Music (loops)"
 msgstr "الموسيقى (تكرار)"
-
-#: scripts/sounds_screen.gd
-#: scripts/ui/settings_panel.gd
-msgid "Sound effects"
-msgstr "المؤثرات الصوتية"
 
 #: scripts/sounds_screen.gd
 msgid "Fight box (made in code)"
@@ -2009,8 +2008,8 @@ msgstr "صندوق القتال (مصنوعة بالكود)"
 
 #: scripts/sounds_screen.gd
 #, c-format
-msgid "Tap to listen. AI %d · WIP %d · Done %d"
-msgstr "المس لتستمع. ذكاء اصطناعي %d · قيد العمل %d · جاهز %d"
+msgid "Tap to listen. %s %d · %s %d · %s %d"
+msgstr "اضغط للاستماع. %s %d · %s %d · %s %d"
 
 #: scripts/sounds_screen.gd
 msgid "Stopped."
@@ -2608,10 +2607,6 @@ msgid "Settings"
 msgstr "الإعدادات"
 
 #: scripts/ui/settings_panel.gd
-msgid "Music"
-msgstr "الموسيقى"
-
-#: scripts/ui/settings_panel.gd
 msgid "Language"
 msgstr "اللغة"
 
@@ -2632,16 +2627,28 @@ msgid "Link copied. Paste it in a message or a post."
 msgstr "نُسخ الرابط. الصقه في رسالة أو منشور."
 
 #: scripts/ui/status_lights.gd
+msgid "AI"
+msgstr "ذكاء اصطناعي"
+
+#: scripts/ui/status_lights.gd
+msgid "Deo Review"
+msgstr "مراجعة Deo"
+
+#: scripts/ui/status_lights.gd
+msgid "Suno (AI)"
+msgstr "Suno (ذكاء اصطناعي)"
+
+#: scripts/ui/status_lights.gd
+msgid "TBD"
+msgstr "لم يُحدَّد"
+
+#: scripts/ui/status_lights.gd
 msgid "Illustrator WIP"
 msgstr "قيد عمل الرسّامة"
 
 #: scripts/ui/status_lights.gd
 msgid "Done!"
 msgstr "جاهز!"
-
-#: scripts/ui/status_lights.gd
-msgid "AI"
-msgstr "ذكاء اصطناعي"
 
 #: scripts/ui/ui_parts.gd
 msgid "Copy"
@@ -4051,8 +4058,8 @@ msgid "Much of the code and writing is AI-assisted. The research, the white pape
 msgstr "كثير من الشيفرة والكتابة بمساعدة الذكاء الاصطناعي. البحث ومسودّات الورقة البيضاء وموجز الرسّامة وشيفرة Godot والموقع ومسارات البناء كتبها Claude باتّباع توجيهات Deovandski."
 
 #. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "Placeholder art and sound are made by the AI; final art is human. During pre-production, Claude draws the placeholder sprites, backgrounds and the intro webcomic in code (tools/mock_art.py, tools/world_map.py) and makes the placeholder sound effects in code too (tools/sound_gen.py; it made placeholder music as well, until Deovandski's tracks replaced it). The money icons are the series' own ball art, scaled down by code (tools/ball_icons.py). The project's illustrator draws the final art over those templates. In the game, Debug › Assets and Debug › Sounds show a light for every piece: AI (a placeholder), Illustrator WIP or Done!"
-msgstr "الرسوم والأصوات المؤقتة يصنعها الذكاء الاصطناعي؛ والرسوم النهائية بشرية. خلال مرحلة ما قبل الإنتاج، يرسم Claude الرسوم المتحرّكة المؤقتة والخلفيات وقصة الويب المصوّرة الافتتاحية بالشيفرة (tools/mock_art.py، tools/world_map.py)، ويصنع المؤثرات الصوتية المؤقتة بالشيفرة أيضًا (tools/sound_gen.py؛ وقد صنع موسيقى مؤقتة كذلك، حتى حلّت محلّها مقطوعات Deovandski). أيقونات المال هي رسوم الكرات الخاصة بالسلسلة، مصغّرة بالشيفرة (tools/ball_icons.py). وترسم رسّامة المشروع الرسوم النهائية فوق تلك القوالب. في اللعبة، تُظهر التصحيح › الموارد والتصحيح › الأصوات ضوءًا لكل قطعة: ذكاء اصطناعي (مؤقت)، قيد عمل الرسّامة، أو جاهز!"
+msgid "Placeholder art and sound are made by the AI; final art is human. During pre-production, Claude draws the placeholder sprites, backgrounds and the intro webcomic in code (tools/mock_art.py, tools/world_map.py) and makes the placeholder sound effects in code too (tools/sound_gen.py; it made placeholder music as well, until Deovandski's tracks replaced it). The money icons are the series' own ball art, scaled down by code (tools/ball_icons.py). The project's illustrator draws the final art over those templates. In the game, Debug › Assets shows a light for every picture: AI (a placeholder), Illustrator WIP or Done!; Debug › Music shows AI, Deo Review or Suno (AI) for each track, and Debug › Sound effects AI, Deo Review or TBD for each sound."
+msgstr "الرسوم والأصوات المؤقتة يصنعها الذكاء الاصطناعي؛ والرسوم النهائية بشرية. خلال مرحلة ما قبل الإنتاج، يرسم Claude الرسوم المتحرّكة المؤقتة والخلفيات وقصة الويب المصوّرة الافتتاحية بالشيفرة (tools/mock_art.py، tools/world_map.py)، ويصنع المؤثرات الصوتية المؤقتة بالشيفرة أيضًا (tools/sound_gen.py؛ وقد صنع موسيقى مؤقتة كذلك، حتى حلّت محلّها مقطوعات Deovandski). أيقونات المال هي رسوم الكرات الخاصة بالسلسلة، مصغّرة بالشيفرة (tools/ball_icons.py). وترسم رسّامة المشروع الرسوم النهائية فوق تلك القوالب. في اللعبة، يُظهر التصحيح › الموارد ضوءًا لكل صورة: ذكاء اصطناعي (مؤقت)، قيد عمل الرسّامة، أو جاهز!؛ ويُظهر التصحيح › الموسيقى لكل مقطوعة: ذكاء اصطناعي، مراجعة Deo، أو Suno (ذكاء اصطناعي)، والتصحيح › المؤثرات الصوتية لكل صوت: ذكاء اصطناعي، مراجعة Deo، أو لم يُحدَّد."
 
 #. data/ai_info.json, full (from AI-DISCLOSURE.md)
 msgid "The soundtrack is AI-generated, by Deovandski. He makes all of the game's music with Suno, an AI music generator, and picks where each track plays."

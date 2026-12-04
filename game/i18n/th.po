@@ -428,8 +428,16 @@ msgid "Intro (webcomic)"
 msgstr "อินโทร (เว็บคอมิก)"
 
 #: scripts/debug_menu.gd
-msgid "Sounds: music and effects"
-msgstr "เสียง: เพลงและเอฟเฟกต์"
+#: scripts/sounds_screen.gd
+#: scripts/ui/settings_panel.gd
+msgid "Music"
+msgstr "เพลง"
+
+#: scripts/debug_menu.gd
+#: scripts/sounds_screen.gd
+#: scripts/ui/settings_panel.gd
+msgid "Sound effects"
+msgstr "เสียงเอฟเฟกต์"
 
 #: scripts/debug_menu.gd
 msgid "Save"
@@ -1901,17 +1909,8 @@ msgid "only at %s"
 msgstr "เฉพาะที่ %s"
 
 #: scripts/sounds_screen.gd
-msgid "Sounds"
-msgstr "เสียง"
-
-#: scripts/sounds_screen.gd
 msgid "Music (loops)"
 msgstr "เพลง (วนซ้ำ)"
-
-#: scripts/sounds_screen.gd
-#: scripts/ui/settings_panel.gd
-msgid "Sound effects"
-msgstr "เสียงเอฟเฟกต์"
 
 #: scripts/sounds_screen.gd
 msgid "Fight box (made in code)"
@@ -1919,8 +1918,8 @@ msgstr "กล่องต่อสู้ (สร้างด้วยโค้�
 
 #: scripts/sounds_screen.gd
 #, c-format
-msgid "Tap to listen. AI %d · WIP %d · Done %d"
-msgstr "แตะเพื่อฟัง AI %d · กำลังทำ %d · เสร็จ %d"
+msgid "Tap to listen. %s %d · %s %d · %s %d"
+msgstr "แตะเพื่อฟัง %s %d · %s %d · %s %d"
 
 #: scripts/sounds_screen.gd
 msgid "Stopped."
@@ -2478,10 +2477,6 @@ msgid "Settings"
 msgstr "การตั้งค่า"
 
 #: scripts/ui/settings_panel.gd
-msgid "Music"
-msgstr "เพลง"
-
-#: scripts/ui/settings_panel.gd
 msgid "Language"
 msgstr "ภาษา"
 
@@ -2502,16 +2497,28 @@ msgid "Link copied. Paste it in a message or a post."
 msgstr "คัดลอกลิงก์แล้ว วางในข้อความหรือโพสต์ได้เลย"
 
 #: scripts/ui/status_lights.gd
+msgid "AI"
+msgstr "AI"
+
+#: scripts/ui/status_lights.gd
+msgid "Deo Review"
+msgstr "Deo ตรวจ"
+
+#: scripts/ui/status_lights.gd
+msgid "Suno (AI)"
+msgstr "Suno (AI)"
+
+#: scripts/ui/status_lights.gd
+msgid "TBD"
+msgstr "ยังไม่กำหนด"
+
+#: scripts/ui/status_lights.gd
 msgid "Illustrator WIP"
 msgstr "นักวาดกำลังทำ"
 
 #: scripts/ui/status_lights.gd
 msgid "Done!"
 msgstr "เสร็จ!"
-
-#: scripts/ui/status_lights.gd
-msgid "AI"
-msgstr "AI"
 
 #: scripts/ui/ui_parts.gd
 msgid "Copy"
@@ -3906,8 +3913,8 @@ msgid "Much of the code and writing is AI-assisted. The research, the white pape
 msgstr "โค้ดและงานเขียนส่วนใหญ่ได้รับความช่วยเหลือจาก AI การค้นคว้า ฉบับร่างไวต์เปเปอร์ บรีฟสำหรับนักวาด โค้ด Godot เว็บไซต์ และเวิร์กโฟลว์การบิลด์ เขียนโดย Claude ตามการกำกับของ Deovandski"
 
 #. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "Placeholder art and sound are made by the AI; final art is human. During pre-production, Claude draws the placeholder sprites, backgrounds and the intro webcomic in code (tools/mock_art.py, tools/world_map.py) and makes the placeholder sound effects in code too (tools/sound_gen.py; it made placeholder music as well, until Deovandski's tracks replaced it). The money icons are the series' own ball art, scaled down by code (tools/ball_icons.py). The project's illustrator draws the final art over those templates. In the game, Debug › Assets and Debug › Sounds show a light for every piece: AI (a placeholder), Illustrator WIP or Done!"
-msgstr "ภาพและเสียงชั่วคราวสร้างโดย AI ส่วนภาพสุดท้ายเป็นของมนุษย์ ระหว่างพรีโปรดักชัน Claude วาดสไปรต์ ฉากหลัง และเว็บคอมิกเปิดเรื่องแบบชั่วคราวด้วยโค้ด (tools/mock_art.py, tools/world_map.py) และสร้างเสียงประกอบชั่วคราวด้วยโค้ดเช่นกัน (tools/sound_gen.py; เคยทำเพลงชั่วคราวด้วย จนกระทั่งเพลงของ Deovandski มาแทน) ไอคอนเงินคือภาพบอลของซีรีส์เอง ย่อขนาดด้วยโค้ด (tools/ball_icons.py) นักวาดของโปรเจกต์วาดภาพสุดท้ายทับเทมเพลตเหล่านั้น ในเกม ดีบัก › แอสเซต และ ดีบัก › เสียง จะแสดงไฟให้ทุกชิ้น: AI (ชั่วคราว), นักวาดกำลังทำ หรือ เสร็จ!"
+msgid "Placeholder art and sound are made by the AI; final art is human. During pre-production, Claude draws the placeholder sprites, backgrounds and the intro webcomic in code (tools/mock_art.py, tools/world_map.py) and makes the placeholder sound effects in code too (tools/sound_gen.py; it made placeholder music as well, until Deovandski's tracks replaced it). The money icons are the series' own ball art, scaled down by code (tools/ball_icons.py). The project's illustrator draws the final art over those templates. In the game, Debug › Assets shows a light for every picture: AI (a placeholder), Illustrator WIP or Done!; Debug › Music shows AI, Deo Review or Suno (AI) for each track, and Debug › Sound effects AI, Deo Review or TBD for each sound."
+msgstr "ภาพและเสียงชั่วคราวสร้างโดย AI ส่วนภาพสุดท้ายเป็นของมนุษย์ ระหว่างพรีโปรดักชัน Claude วาดสไปรต์ ฉากหลัง และเว็บคอมิกเปิดเรื่องแบบชั่วคราวด้วยโค้ด (tools/mock_art.py, tools/world_map.py) และสร้างเสียงประกอบชั่วคราวด้วยโค้ดเช่นกัน (tools/sound_gen.py; เคยทำเพลงชั่วคราวด้วย จนกระทั่งเพลงของ Deovandski มาแทน) ไอคอนเงินคือภาพบอลของซีรีส์เอง ย่อขนาดด้วยโค้ด (tools/ball_icons.py) นักวาดของโปรเจกต์วาดภาพสุดท้ายทับเทมเพลตเหล่านั้น ในเกม ดีบัก › แอสเซต จะแสดงไฟให้ทุกภาพ: AI (ชั่วคราว), นักวาดกำลังทำ หรือ เสร็จ! ดีบัก › เพลง แสดง AI, Deo ตรวจ หรือ Suno (AI) ให้ทุกเพลง และ ดีบัก › เสียงเอฟเฟกต์ แสดง AI, Deo ตรวจ หรือ ยังไม่กำหนด ให้ทุกเสียง"
 
 #. data/ai_info.json, full (from AI-DISCLOSURE.md)
 msgid "The soundtrack is AI-generated, by Deovandski. He makes all of the game's music with Suno, an AI music generator, and picks where each track plays."

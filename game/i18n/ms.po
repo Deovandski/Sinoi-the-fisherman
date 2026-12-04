@@ -428,8 +428,16 @@ msgid "Intro (webcomic)"
 msgstr "Pengenalan (komik web)"
 
 #: scripts/debug_menu.gd
-msgid "Sounds: music and effects"
-msgstr "Bunyi: muzik dan kesan"
+#: scripts/sounds_screen.gd
+#: scripts/ui/settings_panel.gd
+msgid "Music"
+msgstr "Muzik"
+
+#: scripts/debug_menu.gd
+#: scripts/sounds_screen.gd
+#: scripts/ui/settings_panel.gd
+msgid "Sound effects"
+msgstr "Kesan bunyi"
 
 #: scripts/debug_menu.gd
 msgid "Save"
@@ -1901,17 +1909,8 @@ msgid "only at %s"
 msgstr "hanya di %s"
 
 #: scripts/sounds_screen.gd
-msgid "Sounds"
-msgstr "Bunyi"
-
-#: scripts/sounds_screen.gd
 msgid "Music (loops)"
 msgstr "Muzik (berulang)"
-
-#: scripts/sounds_screen.gd
-#: scripts/ui/settings_panel.gd
-msgid "Sound effects"
-msgstr "Kesan bunyi"
 
 #: scripts/sounds_screen.gd
 msgid "Fight box (made in code)"
@@ -1919,8 +1918,8 @@ msgstr "Kotak lawan (dibuat dengan kod)"
 
 #: scripts/sounds_screen.gd
 #, c-format
-msgid "Tap to listen. AI %d · WIP %d · Done %d"
-msgstr "Ketik untuk dengar. AI %d · Dalam kerja %d · Siap %d"
+msgid "Tap to listen. %s %d · %s %d · %s %d"
+msgstr "Ketik untuk dengar. %s %d · %s %d · %s %d"
 
 #: scripts/sounds_screen.gd
 msgid "Stopped."
@@ -2478,10 +2477,6 @@ msgid "Settings"
 msgstr "Tetapan"
 
 #: scripts/ui/settings_panel.gd
-msgid "Music"
-msgstr "Muzik"
-
-#: scripts/ui/settings_panel.gd
 msgid "Language"
 msgstr "Bahasa"
 
@@ -2502,16 +2497,28 @@ msgid "Link copied. Paste it in a message or a post."
 msgstr "Pautan disalin. Tampal dalam mesej atau hantaran."
 
 #: scripts/ui/status_lights.gd
+msgid "AI"
+msgstr "AI"
+
+#: scripts/ui/status_lights.gd
+msgid "Deo Review"
+msgstr "Semakan Deo"
+
+#: scripts/ui/status_lights.gd
+msgid "Suno (AI)"
+msgstr "Suno (AI)"
+
+#: scripts/ui/status_lights.gd
+msgid "TBD"
+msgstr "Belum pasti"
+
+#: scripts/ui/status_lights.gd
 msgid "Illustrator WIP"
 msgstr "Dalam kerja pelukis"
 
 #: scripts/ui/status_lights.gd
 msgid "Done!"
 msgstr "Siap!"
-
-#: scripts/ui/status_lights.gd
-msgid "AI"
-msgstr "AI"
 
 #: scripts/ui/ui_parts.gd
 msgid "Copy"
@@ -3906,8 +3913,8 @@ msgid "Much of the code and writing is AI-assisted. The research, the white pape
 msgstr "Banyak kod dan penulisan dibantu oleh AI. Penyelidikan, draf kertas putih, taklimat pelukis, kod Godot, laman web dan aliran kerja binaan ditulis oleh Claude mengikut arahan Deovandski."
 
 #. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "Placeholder art and sound are made by the AI; final art is human. During pre-production, Claude draws the placeholder sprites, backgrounds and the intro webcomic in code (tools/mock_art.py, tools/world_map.py) and makes the placeholder sound effects in code too (tools/sound_gen.py; it made placeholder music as well, until Deovandski's tracks replaced it). The money icons are the series' own ball art, scaled down by code (tools/ball_icons.py). The project's illustrator draws the final art over those templates. In the game, Debug › Assets and Debug › Sounds show a light for every piece: AI (a placeholder), Illustrator WIP or Done!"
-msgstr "Seni dan bunyi sementara dibuat oleh AI; seni akhir oleh manusia. Semasa praproduksi, Claude melukis sprite sementara, latar belakang dan komik web pengenalan dengan kod (tools/mock_art.py, tools/world_map.py) dan membuat kesan bunyi sementara dengan kod juga (tools/sound_gen.py; ia juga membuat muzik sementara, sehingga lagu-lagu Deovandski menggantikannya). Ikon wang ialah seni bola siri ini sendiri, dikecilkan dengan kod (tools/ball_icons.py). Pelukis projek melukis seni akhir di atas templat itu. Dalam permainan, Nyahpepijat › Aset dan Nyahpepijat › Bunyi menunjukkan lampu untuk setiap bahagian: AI (sementara), Dalam kerja pelukis atau Siap!"
+msgid "Placeholder art and sound are made by the AI; final art is human. During pre-production, Claude draws the placeholder sprites, backgrounds and the intro webcomic in code (tools/mock_art.py, tools/world_map.py) and makes the placeholder sound effects in code too (tools/sound_gen.py; it made placeholder music as well, until Deovandski's tracks replaced it). The money icons are the series' own ball art, scaled down by code (tools/ball_icons.py). The project's illustrator draws the final art over those templates. In the game, Debug › Assets shows a light for every picture: AI (a placeholder), Illustrator WIP or Done!; Debug › Music shows AI, Deo Review or Suno (AI) for each track, and Debug › Sound effects AI, Deo Review or TBD for each sound."
+msgstr "Seni dan bunyi sementara dibuat oleh AI; seni akhir oleh manusia. Semasa praproduksi, Claude melukis sprite sementara, latar belakang dan komik web pengenalan dengan kod (tools/mock_art.py, tools/world_map.py) dan membuat kesan bunyi sementara dengan kod juga (tools/sound_gen.py; ia juga membuat muzik sementara, sehingga lagu-lagu Deovandski menggantikannya). Ikon wang ialah seni bola siri ini sendiri, dikecilkan dengan kod (tools/ball_icons.py). Pelukis projek melukis seni akhir di atas templat itu. Dalam permainan, Nyahpepijat › Aset menunjukkan lampu untuk setiap gambar: AI (sementara), Dalam kerja pelukis atau Siap!; Nyahpepijat › Muzik menunjukkan AI, Semakan Deo atau Suno (AI) untuk setiap lagu, dan Nyahpepijat › Kesan bunyi AI, Semakan Deo atau Belum pasti untuk setiap bunyi."
 
 #. data/ai_info.json, full (from AI-DISCLOSURE.md)
 msgid "The soundtrack is AI-generated, by Deovandski. He makes all of the game's music with Suno, an AI music generator, and picks where each track plays."

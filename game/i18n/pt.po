@@ -430,8 +430,16 @@ msgid "Intro (webcomic)"
 msgstr "Introdução (webcomic)"
 
 #: scripts/debug_menu.gd
-msgid "Sounds: music and effects"
-msgstr "Sons: música e efeitos"
+#: scripts/sounds_screen.gd
+#: scripts/ui/settings_panel.gd
+msgid "Music"
+msgstr "Música"
+
+#: scripts/debug_menu.gd
+#: scripts/sounds_screen.gd
+#: scripts/ui/settings_panel.gd
+msgid "Sound effects"
+msgstr "Efeitos sonoros"
 
 #: scripts/debug_menu.gd
 msgid "Save"
@@ -1919,17 +1927,8 @@ msgid "only at %s"
 msgstr "só em %s"
 
 #: scripts/sounds_screen.gd
-msgid "Sounds"
-msgstr "Sons"
-
-#: scripts/sounds_screen.gd
 msgid "Music (loops)"
 msgstr "Música (em loop)"
-
-#: scripts/sounds_screen.gd
-#: scripts/ui/settings_panel.gd
-msgid "Sound effects"
-msgstr "Efeitos sonoros"
 
 #: scripts/sounds_screen.gd
 msgid "Fight box (made in code)"
@@ -1937,8 +1936,8 @@ msgstr "Caixa de luta (feitos em código)"
 
 #: scripts/sounds_screen.gd
 #, c-format
-msgid "Tap to listen. AI %d · WIP %d · Done %d"
-msgstr "Toque para ouvir. IA %d · Em produção %d · Prontos %d"
+msgid "Tap to listen. %s %d · %s %d · %s %d"
+msgstr "Toque para ouvir. %s %d · %s %d · %s %d"
 
 #: scripts/sounds_screen.gd
 msgid "Stopped."
@@ -2504,10 +2503,6 @@ msgid "Settings"
 msgstr "Configurações"
 
 #: scripts/ui/settings_panel.gd
-msgid "Music"
-msgstr "Música"
-
-#: scripts/ui/settings_panel.gd
 msgid "Language"
 msgstr "Idioma"
 
@@ -2528,16 +2523,28 @@ msgid "Link copied. Paste it in a message or a post."
 msgstr "Link copiado. Cole numa mensagem ou num post."
 
 #: scripts/ui/status_lights.gd
+msgid "AI"
+msgstr "IA"
+
+#: scripts/ui/status_lights.gd
+msgid "Deo Review"
+msgstr "Revisão do Deo"
+
+#: scripts/ui/status_lights.gd
+msgid "Suno (AI)"
+msgstr "Suno (IA)"
+
+#: scripts/ui/status_lights.gd
+msgid "TBD"
+msgstr "A definir"
+
+#: scripts/ui/status_lights.gd
 msgid "Illustrator WIP"
 msgstr "Em produção pela ilustradora"
 
 #: scripts/ui/status_lights.gd
 msgid "Done!"
 msgstr "Pronto!"
-
-#: scripts/ui/status_lights.gd
-msgid "AI"
-msgstr "IA"
 
 #: scripts/ui/ui_parts.gd
 msgid "Copy"
@@ -3935,8 +3942,8 @@ msgid "Much of the code and writing is AI-assisted. The research, the white pape
 msgstr "Boa parte do código e dos textos tem ajuda de IA. A pesquisa, os rascunhos do white paper, o briefing da ilustradora, o código Godot, o site e os workflows de build foram escritos pelo Claude seguindo a direção de Deovandski."
 
 #. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "Placeholder art and sound are made by the AI; final art is human. During pre-production, Claude draws the placeholder sprites, backgrounds and the intro webcomic in code (tools/mock_art.py, tools/world_map.py) and makes the placeholder sound effects in code too (tools/sound_gen.py; it made placeholder music as well, until Deovandski's tracks replaced it). The money icons are the series' own ball art, scaled down by code (tools/ball_icons.py). The project's illustrator draws the final art over those templates. In the game, Debug › Assets and Debug › Sounds show a light for every piece: AI (a placeholder), Illustrator WIP or Done!"
-msgstr "A arte e o som provisórios são feitos pela IA; a arte final é humana. Durante a pré-produção, o Claude desenha em código os sprites provisórios, os cenários e o webcomic de abertura (tools/mock_art.py, tools/world_map.py) e também faz em código os efeitos sonoros provisórios (tools/sound_gen.py; ele fez música provisória também, até as faixas de Deovandski a substituírem). Os ícones de dinheiro são a própria arte das bolas da série, reduzida por código (tools/ball_icons.py). A ilustradora do projeto desenha a arte final sobre esses modelos. No jogo, Debug › Recursos e Debug › Sons mostram uma luz para cada peça: IA (provisório), Em produção pela ilustradora ou Pronto!"
+msgid "Placeholder art and sound are made by the AI; final art is human. During pre-production, Claude draws the placeholder sprites, backgrounds and the intro webcomic in code (tools/mock_art.py, tools/world_map.py) and makes the placeholder sound effects in code too (tools/sound_gen.py; it made placeholder music as well, until Deovandski's tracks replaced it). The money icons are the series' own ball art, scaled down by code (tools/ball_icons.py). The project's illustrator draws the final art over those templates. In the game, Debug › Assets shows a light for every picture: AI (a placeholder), Illustrator WIP or Done!; Debug › Music shows AI, Deo Review or Suno (AI) for each track, and Debug › Sound effects AI, Deo Review or TBD for each sound."
+msgstr "A arte e o som provisórios são feitos pela IA; a arte final é humana. Durante a pré-produção, o Claude desenha em código os sprites provisórios, os cenários e o webcomic de abertura (tools/mock_art.py, tools/world_map.py) e também faz em código os efeitos sonoros provisórios (tools/sound_gen.py; ele fez música provisória também, até as faixas de Deovandski a substituírem). Os ícones de dinheiro são a própria arte das bolas da série, reduzida por código (tools/ball_icons.py). A ilustradora do projeto desenha a arte final sobre esses modelos. No jogo, Debug › Recursos mostra uma luz para cada imagem: IA (provisório), Em produção pela ilustradora ou Pronto!; Debug › Música mostra IA, Revisão do Deo ou Suno (IA) para cada faixa, e Debug › Efeitos sonoros IA, Revisão do Deo ou A definir para cada som."
 
 #. data/ai_info.json, full (from AI-DISCLOSURE.md)
 msgid "The soundtrack is AI-generated, by Deovandski. He makes all of the game's music with Suno, an AI music generator, and picks where each track plays."

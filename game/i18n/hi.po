@@ -430,8 +430,16 @@ msgid "Intro (webcomic)"
 msgstr "इंट्रो (वेबकॉमिक)"
 
 #: scripts/debug_menu.gd
-msgid "Sounds: music and effects"
-msgstr "आवाज़ें: संगीत और इफ़ेक्ट"
+#: scripts/sounds_screen.gd
+#: scripts/ui/settings_panel.gd
+msgid "Music"
+msgstr "संगीत"
+
+#: scripts/debug_menu.gd
+#: scripts/sounds_screen.gd
+#: scripts/ui/settings_panel.gd
+msgid "Sound effects"
+msgstr "साउंड इफ़ेक्ट"
 
 #: scripts/debug_menu.gd
 msgid "Save"
@@ -1919,17 +1927,8 @@ msgid "only at %s"
 msgstr "सिर्फ़ %s में"
 
 #: scripts/sounds_screen.gd
-msgid "Sounds"
-msgstr "आवाज़ें"
-
-#: scripts/sounds_screen.gd
 msgid "Music (loops)"
 msgstr "संगीत (दोहराव)"
-
-#: scripts/sounds_screen.gd
-#: scripts/ui/settings_panel.gd
-msgid "Sound effects"
-msgstr "साउंड इफ़ेक्ट"
 
 #: scripts/sounds_screen.gd
 msgid "Fight box (made in code)"
@@ -1937,8 +1936,8 @@ msgstr "फ़ाइट बॉक्स (कोड से बने)"
 
 #: scripts/sounds_screen.gd
 #, c-format
-msgid "Tap to listen. AI %d · WIP %d · Done %d"
-msgstr "सुनने के लिए टैप करें। AI %d · चल रहा %d · पूरा %d"
+msgid "Tap to listen. %s %d · %s %d · %s %d"
+msgstr "सुनने के लिए छुएँ। %s %d · %s %d · %s %d"
 
 #: scripts/sounds_screen.gd
 msgid "Stopped."
@@ -2504,10 +2503,6 @@ msgid "Settings"
 msgstr "सेटिंग्स"
 
 #: scripts/ui/settings_panel.gd
-msgid "Music"
-msgstr "संगीत"
-
-#: scripts/ui/settings_panel.gd
 msgid "Language"
 msgstr "भाषा"
 
@@ -2528,16 +2523,28 @@ msgid "Link copied. Paste it in a message or a post."
 msgstr "लिंक कॉपी हुआ। इसे किसी संदेश या पोस्ट में पेस्ट करें।"
 
 #: scripts/ui/status_lights.gd
+msgid "AI"
+msgstr "AI"
+
+#: scripts/ui/status_lights.gd
+msgid "Deo Review"
+msgstr "Deo की जाँच"
+
+#: scripts/ui/status_lights.gd
+msgid "Suno (AI)"
+msgstr "Suno (AI)"
+
+#: scripts/ui/status_lights.gd
+msgid "TBD"
+msgstr "तय नहीं"
+
+#: scripts/ui/status_lights.gd
 msgid "Illustrator WIP"
 msgstr "चित्रकार का काम चल रहा"
 
 #: scripts/ui/status_lights.gd
 msgid "Done!"
 msgstr "पूरा!"
-
-#: scripts/ui/status_lights.gd
-msgid "AI"
-msgstr "AI"
 
 #: scripts/ui/ui_parts.gd
 msgid "Copy"
@@ -3935,8 +3942,8 @@ msgid "Much of the code and writing is AI-assisted. The research, the white pape
 msgstr "कोड और लेखन का बड़ा हिस्सा AI की मदद से है। शोध, व्हाइट पेपर के मसौदे, चित्रकार ब्रीफ़, Godot कोड, वेबसाइट और बिल्ड वर्कफ़्लो Claude ने Deovandski के निर्देशन पर लिखे।"
 
 #. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "Placeholder art and sound are made by the AI; final art is human. During pre-production, Claude draws the placeholder sprites, backgrounds and the intro webcomic in code (tools/mock_art.py, tools/world_map.py) and makes the placeholder sound effects in code too (tools/sound_gen.py; it made placeholder music as well, until Deovandski's tracks replaced it). The money icons are the series' own ball art, scaled down by code (tools/ball_icons.py). The project's illustrator draws the final art over those templates. In the game, Debug › Assets and Debug › Sounds show a light for every piece: AI (a placeholder), Illustrator WIP or Done!"
-msgstr "प्लेसहोल्डर कला और आवाज़ें AI बनाता है; अंतिम कला इंसान की है। प्री-प्रोडक्शन के दौरान Claude प्लेसहोल्डर स्प्राइट, बैकग्राउंड और शुरुआती वेबकॉमिक कोड से बनाता है (tools/mock_art.py, tools/world_map.py) और प्लेसहोल्डर साउंड इफ़ेक्ट भी कोड से बनाता है (tools/sound_gen.py; इसने प्लेसहोल्डर संगीत भी बनाया था, जब तक Deovandski की धुनों ने उसकी जगह नहीं ली)। पैसों के आइकन सीरीज़ की अपनी गेंदों की कला हैं, जिन्हें कोड से छोटा किया गया है (tools/ball_icons.py)। प्रोजेक्ट का चित्रकार उन टेम्पलेट के ऊपर अंतिम कला बनाता है। गेम में, डिबग › एसेट और डिबग › आवाज़ें हर हिस्से के लिए एक बत्ती दिखाते हैं: AI (प्लेसहोल्डर), चित्रकार का काम चल रहा, या पूरा!"
+msgid "Placeholder art and sound are made by the AI; final art is human. During pre-production, Claude draws the placeholder sprites, backgrounds and the intro webcomic in code (tools/mock_art.py, tools/world_map.py) and makes the placeholder sound effects in code too (tools/sound_gen.py; it made placeholder music as well, until Deovandski's tracks replaced it). The money icons are the series' own ball art, scaled down by code (tools/ball_icons.py). The project's illustrator draws the final art over those templates. In the game, Debug › Assets shows a light for every picture: AI (a placeholder), Illustrator WIP or Done!; Debug › Music shows AI, Deo Review or Suno (AI) for each track, and Debug › Sound effects AI, Deo Review or TBD for each sound."
+msgstr "प्लेसहोल्डर कला और आवाज़ें AI बनाता है; अंतिम कला इंसान की है। प्री-प्रोडक्शन के दौरान Claude प्लेसहोल्डर स्प्राइट, बैकग्राउंड और शुरुआती वेबकॉमिक कोड से बनाता है (tools/mock_art.py, tools/world_map.py) और प्लेसहोल्डर साउंड इफ़ेक्ट भी कोड से बनाता है (tools/sound_gen.py; इसने प्लेसहोल्डर संगीत भी बनाया था, जब तक Deovandski की धुनों ने उसकी जगह नहीं ली)। पैसों के आइकन सीरीज़ की अपनी गेंदों की कला हैं, जिन्हें कोड से छोटा किया गया है (tools/ball_icons.py)। प्रोजेक्ट का चित्रकार उन टेम्पलेट के ऊपर अंतिम कला बनाता है। गेम में, डिबग › एसेट हर चित्र के लिए एक बत्ती दिखाता है: AI (प्लेसहोल्डर), चित्रकार का काम चल रहा, या पूरा!; डिबग › संगीत हर धुन के लिए AI, Deo की जाँच या Suno (AI) दिखाता है, और डिबग › साउंड इफ़ेक्ट हर आवाज़ के लिए AI, Deo की जाँच या तय नहीं।"
 
 #. data/ai_info.json, full (from AI-DISCLOSURE.md)
 msgid "The soundtrack is AI-generated, by Deovandski. He makes all of the game's music with Suno, an AI music generator, and picks where each track plays."

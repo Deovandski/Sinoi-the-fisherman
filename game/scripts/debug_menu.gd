@@ -50,7 +50,9 @@ func _ready() -> void:
 	column.add_child(_go(tr("Journal"), "res://scenes/journal.tscn"))
 	column.add_child(_go(tr("Assets: all the art"), "res://scenes/assets.tscn"))
 	column.add_child(_go(tr("Intro (webcomic)"), "res://scenes/intro.tscn"))
-	column.add_child(_go(tr("Sounds: music and effects"), "res://scenes/sounds.tscn"))
+	# Music and sound effects, each in its own view (issue #249).
+	column.add_child(_button(tr("Music"), func(): SoundsScreen.open(self, "music")))
+	column.add_child(_button(tr("Sound effects"), func(): SoundsScreen.open(self, "sfx")))
 
 	column.add_child(_heading(tr("Save")))
 	column.add_child(_row([

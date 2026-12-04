@@ -29,6 +29,19 @@ func _init() -> void:
 	_check(lights.state == "ai", "an unknown state shows as AI")
 	lights.free()
 	_check(StatusLights.label_of("ai") == "AI" and StatusLights.label_of("wip") == "Illustrator WIP" and StatusLights.label_of("done") == "Done!", "the rows say AI, Illustrator WIP and Done!")
+	# Music and sound effects name the rows their own way (issue #249).
+	var music := StatusLights.new("done")
+	music.labels = StatusLights.music_labels()
+	_check(music.name_of("ai") == "AI" and music.name_of("wip") == "Deo Review" and music.name_of("done") == "Suno (AI)", "music's rows say AI, Deo Review and Suno (AI)")
+	music.labels = StatusLights.sfx_labels()
+	_check(music.name_of("wip") == "Deo Review" and music.name_of("done") == "TBD", "sound effects' say AI, Deo Review and TBD")
+	music.labels = {}
+	_check(music.name_of("wip") == "Illustrator WIP", "the art keeps its own")
+	music.free()
+	var music_rows := SoundsScreen.sounds_of("music", Blip.SOUNDS.keys())
+	var sfx_rows := SoundsScreen.sounds_of("sfx", Blip.SOUNDS.keys())
+	_check(not music_rows.is_empty() and music_rows.all(func(r): return r[0] == "music"), "the music view lists only the tracks")
+	_check(not sfx_rows.is_empty() and sfx_rows.all(func(r): return r[0] != "music") and sfx_rows.any(func(r): return r[0] == "blip"), "the sound effects view lists the effects and the fight box's blips")
 	if _failures == 0:
 		print("All status light tests passed.")
 	quit(1 if _failures > 0 else 0)
