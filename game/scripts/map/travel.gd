@@ -58,10 +58,30 @@ static func pearls_per_circle() -> int:
 	return int(_travel.get("pearls_per_circle", 5))
 
 
-## Places Sinoi never goes to or through (issue #131: Hifuna, too dangerous).
+## Places Sinoi never goes to or through: Hifuna, too dangerous (issue
+## #131); Fuhrair and Old Fuhrair, too cold; Gandew and Sundeath, too hot
+## (issue #200).
 static func off_limits(id: String) -> bool:
+	return off_limits_why(id) != ""
+
+
+## Why Sinoi won't go to `id`: "danger", "cold" or "hot"; "" if he will.
+static func off_limits_why(id: String) -> String:
 	_load()
-	return (_travel.get("off_limits", []) as Array).has(id)
+	var all: Variant = _travel.get("off_limits", {})
+	if typeof(all) == TYPE_ARRAY:
+		return "danger" if (all as Array).has(id) else ""
+	return str((all as Dictionary).get(id, ""))
+
+
+## The line that says why, for the map.
+static func off_limits_text(id: String) -> String:
+	match off_limits_why(id):
+		"cold":
+			return TranslationServer.translate("Too cold for Sinoi. He'll never go there.")
+		"hot":
+			return TranslationServer.translate("Too hot for Sinoi. He'll never go there.")
+	return TranslationServer.translate("Too dangerous for Sinoi. He'll never go there.")
 
 
 ## The fewest circles from `from` to `to`: {"from", "to", "circles",

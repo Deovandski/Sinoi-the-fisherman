@@ -8,7 +8,7 @@ This folder is the foundation the game is built on. Deovandski Skibinski Junior 
 | [02 — Design direction](02-design-direction.md): active play, the fight box, bait and tackle | Decisions, Nov 8, 2026 |
 | [03 — Plan and roles](03-plan-and-roles.md): timeline, who does what, art pipeline, playtesting | Plan, Nov 8, 2026 |
 | [04 — Fight-box modes](04-fight-box-modes.md): research on similar games, nine prototype modes, predicted ranking, how to playtest | Prototypes, Nov 21, 2026 |
-| [05 — Ideas log](05-ideas-log.md): every idea so far, kept or cut, and why | Kept up to date |
+| [05 — Ideas log](05-ideas-log.md) and [ideas/](ideas/) (one file per issue from 2026-12-03): every idea so far, kept or cut, and why | Kept up to date |
 | [06 — Fish fights](06-fish-fights.md): fish sections (a mode and a difficulty range each), the fish data, the fish test | Prototype, Nov 22, 2026 |
 | [07 — The fishing scene](07-fishing-scene.md): the space above the fight box, Sinoi's animations, shore and boats, backgrounds from the world map, fish art, the catch dialog, mock art for the illustrator | Proposal, Dec 2, 2026 |
 | [08 — The backpack](08-backpack.md): Dredge's cargo hold, fish shapes, packing by touch, the backpack test screen | Prototype, Dec 2, 2026 |

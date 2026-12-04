@@ -2,6 +2,7 @@
 	"_about": "Where each piece of the game's art and sound stands (issue #75; Deovandski, 2026-12-02): 'ai' = Claude's placeholder (made by tools/mock_art.py, ball_icons.py, sound_gen.py, world_map.py or in code), 'wip' = the illustrator (or composer) is working on it, 'done' = their final version is in. The soundtrack is Deovandski's, made with Suno (issue #182): his tracks go in game/assets/music/ and are 'done'. Shown as three lights (AI / Illustrator WIP / Done!) in Debug \u203a Assets and Debug \u203a Sounds. Keys: the file's path under game/assets/placeholder/ (or game/assets/), without extension; fish and ball icons by their group (fish/fish_karkoi covers its three sizes); blip/<name> for the fight box's code-made sounds. Only the state lives here: the commit that flips a light says what changed and who made it. test_status_lights.gd fails when an asset has no entry.",
 	"assets": {
 		"characters/sinoi": "ai",
+		"characters/sinoi_react": "ai",
 		"characters/sinoi_rod": "ai",
 		"characters/white_roundie": "ai",
 		"characters/loan_shark": "ai",

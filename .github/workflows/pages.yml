@@ -106,6 +106,7 @@ jobs:
           pip install --quiet lxml
           python3 tools/sync_site.py --check
           python3 tools/game_pot.py --check
+          python3 tools/ideas_log.py --check
 
       - name: Version is MAJOR.MINOR in the repo; the build adds the patch (issue #97)
         run: |

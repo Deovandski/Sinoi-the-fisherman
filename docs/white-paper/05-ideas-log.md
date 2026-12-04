@@ -4,6 +4,8 @@ Every idea raised during the research phase, whether it made the cut, and **why*
 
 Status: **Kept** (in the design), **Cut** (rejected), **Testing** (prototype exists, waiting for playtests), **Open** (not decided), **Replaced** (superseded by another row).
 
+**New rows don't go in this file any more** (Deo, 2026-12-03, [#200](https://github.com/Deovandski/Sinoi-the-fisherman/issues/200)): every PR used to add its row at the bottom of the same table, so any two open PRs conflicted there. Each issue now gets its own small file in [ideas/](ideas/) (`YYYY-MM-DD-<issue>-<slug>.md`, same columns; see [ideas/README.md](ideas/README.md)), so PRs never touch the same lines. The table below is the log up to 2026-12-03 and stays as it is; changing an old row's status here is still fine. `python3 tools/ideas_log.py` prints the whole log, this table and the folder together, in date order.
+
 | Date | Idea | From | Status | Why | Where |
 | --- | --- | --- | --- | --- | --- |
 | 2026-11-07 | Base the fishing on Stardew Valley's minigame, taken further | Deo | Kept | The loop centres on the catch, and some fish are truly hard to land | [02](02-design-direction.md) |

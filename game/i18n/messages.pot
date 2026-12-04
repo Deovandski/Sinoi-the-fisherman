@@ -8,2087 +8,2075 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: scripts/achievements_screen.gd:24
-#: scripts/ai_info_screen.gd:27
-#: scripts/play_map.gd:61
-#: scripts/support_screen.gd:32
+#: scripts/achievements_screen.gd
+#: scripts/ai_info_screen.gd
+#: scripts/play_map.gd
+#: scripts/support_screen.gd
 msgid "< Home"
 msgstr ""
 
-#: scripts/achievements_screen.gd:26
+#: scripts/achievements_screen.gd
 msgid "Achievements"
 msgstr ""
 
-#: scripts/achievements_screen.gd:32
+#: scripts/achievements_screen.gd
 #, c-format
 msgid "%d of %d"
 msgstr ""
 
-#: scripts/achievements_screen.gd:74
+#: scripts/achievements_screen.gd
 #, c-format
 msgid "Unlocked %s"
 msgstr ""
 
-#: scripts/ai_disclosure_screen.gd:34
+#: scripts/ai_disclosure_screen.gd
 msgid "< AI info"
 msgstr ""
 
-#: scripts/ai_disclosure_screen.gd:56
+#: scripts/ai_disclosure_screen.gd
 msgid "Open it on the website"
 msgstr ""
 
-#: scripts/ai_info_screen.gd:29
-#: scripts/main.gd:119
+#: scripts/ai_info_screen.gd
+#: scripts/main.gd
 msgid "AI info"
 msgstr ""
 
-#: scripts/ai_info_screen.gd:47
+#: scripts/ai_info_screen.gd
 msgid "This game is made by people, with help from an AI assistant, Claude (by Anthropic). In short:"
 msgstr ""
 
-#: scripts/ai_info_screen.gd:57
+#: scripts/ai_info_screen.gd
 msgid "Read the full AI disclosure"
 msgstr ""
 
-#: scripts/assets_screen.gd:41
-#: scripts/debug_menu.gd:25
-#: scripts/journal_screen.gd:27
-#: scripts/sounds_screen.gd:30
-#: scripts/ui/ui_parts.gd:71
-#: scripts/world_map.gd:35
+#: scripts/assets_screen.gd
+#: scripts/debug_menu.gd
+#: scripts/journal_screen.gd
+#: scripts/sounds_screen.gd
+#: scripts/ui/ui_parts.gd
+#: scripts/world_map.gd
 msgid "< Back"
 msgstr ""
 
-#: scripts/assets_screen.gd:43
+#: scripts/assets_screen.gd
 msgid "Assets"
 msgstr ""
 
-#: scripts/assets_screen.gd:55
+#: scripts/assets_screen.gd
 #, c-format
 msgid "AI %d · WIP %d · Done %d"
 msgstr ""
 
-#: scripts/assets_screen.gd:68
+#: scripts/assets_screen.gd
 #, c-format
 msgid "%s (%d)"
 msgstr ""
 
-#: scripts/assets_screen.gd:95
-#: scripts/play_map.gd:343
-#: scripts/play_map.gd:363
-#: scripts/trip_screen.gd:146
+#: scripts/assets_screen.gd
+#: scripts/play_map.gd
+#: scripts/trip_screen.gd
 msgid "Night"
 msgstr ""
 
-#: scripts/assets_screen.gd:95
-#: scripts/play_map.gd:341
-#: scripts/play_map.gd:363
-#: scripts/trip_screen.gd:146
+#: scripts/assets_screen.gd
+#: scripts/play_map.gd
+#: scripts/trip_screen.gd
 msgid "Day"
 msgstr ""
 
-#: scripts/assets_screen.gd:217
+#: scripts/assets_screen.gd
 msgid "No art here yet"
 msgstr ""
 
-#: scripts/assets_screen.gd:241
+#: scripts/assets_screen.gd
 #, c-format
 msgid "%d frame"
 msgid_plural "%d frames"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/autoload/achievement_toasts.gd:33
+#: scripts/autoload/achievement_toasts.gd
 msgid "Achievement unlocked"
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:91
+#: scripts/autoload/save_manager.gd
 msgid "That file is too big to be a save."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:94
-#: scripts/autoload/save_manager.gd:97
+#: scripts/autoload/save_manager.gd
 msgid "That file isn't valid save data (not JSON)."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:99
+#: scripts/autoload/save_manager.gd
 msgid "That JSON isn't a Sinoi the Fisherman save."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:102
+#: scripts/autoload/save_manager.gd
 msgid "That save has no version number."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:104
+#: scripts/autoload/save_manager.gd
 msgid "That save comes from a newer version of the game. Update the game first."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:112
+#: scripts/autoload/save_manager.gd
 msgid "Save loaded."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:196
+#: scripts/autoload/save_manager.gd
 #, c-format
 msgid "Save downloaded as %s."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:198
-#: scripts/debug_menu.gd:57
+#: scripts/autoload/save_manager.gd
+#: scripts/debug_menu.gd
 msgid "Export save"
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:200
-#: scripts/autoload/save_manager.gd:234
+#: scripts/autoload/save_manager.gd
 msgid "JSON save"
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:207
+#: scripts/autoload/save_manager.gd
 msgid "Export cancelled."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:215
+#: scripts/autoload/save_manager.gd
 msgid "Save exported."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:220
+#: scripts/autoload/save_manager.gd
 msgid "Save copied to the clipboard. Paste it into a .json file to keep it."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:232
-#: scripts/debug_menu.gd:58
+#: scripts/autoload/save_manager.gd
+#: scripts/debug_menu.gd
 msgid "Import save"
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:241
+#: scripts/autoload/save_manager.gd
 msgid "Import cancelled."
 msgstr ""
 
-#: scripts/autoload/save_manager.gd:245
+#: scripts/autoload/save_manager.gd
 msgid "Couldn't open that file. Try copying the save text and using Paste save."
 msgstr ""
 
-#: scripts/backpack/backpack_view.gd:131
+#: scripts/backpack/backpack_view.gd
 msgid "No room to turn it here"
 msgstr ""
 
-#: scripts/backpack/backpack_view.gd:211
+#: scripts/backpack/backpack_view.gd
 msgid "It doesn't fit there"
 msgstr ""
 
-#: scripts/backpack/backpack_view.gd:298
+#: scripts/backpack/backpack_view.gd
 msgid "Nothing in hand"
 msgstr ""
 
-#: scripts/backpack/backpack_view.gd:303
+#: scripts/backpack/backpack_view.gd
 #, c-format
 msgid "+%d more"
 msgstr ""
 
-#: scripts/backpack/pack_overlay.gd:66
-#: scripts/backpack_test.gd:62
+#: scripts/backpack/pack_overlay.gd
+#: scripts/backpack_test.gd
 msgid "Turn"
 msgstr ""
 
-#: scripts/backpack/pack_overlay.gd:66
-#: scripts/backpack_test.gd:63
-#: scripts/trip_screen.gd:244
+#: scripts/backpack/pack_overlay.gd
+#: scripts/backpack_test.gd
+#: scripts/trip_screen.gd
 msgid "Throw back"
 msgstr ""
 
-#: scripts/backpack/pack_overlay.gd:69
-#: scripts/ui/settings_panel.gd:21
+#: scripts/backpack/pack_overlay.gd
+#: scripts/ui/settings_panel.gd
 msgid "Done"
 msgstr ""
 
-#: scripts/backpack/pack_overlay.gd:94
+#: scripts/backpack/pack_overlay.gd
 #, c-format
 msgid "Backpack %d/%d cells"
 msgstr ""
 
-#: scripts/backpack/pack_overlay.gd:98
+#: scripts/backpack/pack_overlay.gd
 msgid "Drag the fish into the backpack, or throw it back."
 msgstr ""
 
-#: scripts/backpack_test.gd:31
+#: scripts/backpack_test.gd
 #, c-format
 msgid "Backpack %d x %d"
 msgstr ""
 
-#: scripts/backpack_test.gd:60
+#: scripts/backpack_test.gd
 #, c-format
 msgid "Add %s"
 msgstr ""
 
-#: scripts/backpack_test.gd:64
+#: scripts/backpack_test.gd
 msgid "Empty"
 msgstr ""
 
-#: scripts/backpack_test.gd:107
+#: scripts/backpack_test.gd
 msgid "Drag it into the backpack"
 msgstr ""
 
-#: scripts/backpack_test.gd:139
+#: scripts/backpack_test.gd
 #, c-format
 msgid "%d/%d cells, about"
 msgstr ""
 
-#: scripts/backpack_test.gd:159
-#: scripts/fish_test.gd:255
-#: scripts/touch_test.gd:256
+#: scripts/backpack_test.gd
+#: scripts/fish_test.gd
+#: scripts/touch_test.gd
 msgid "Results copied"
 msgstr ""
 
-#: scripts/balls.gd:34
+#: scripts/balls.gd
 #, c-format
 msgid "%.1f pearls"
 msgstr ""
 
-#: scripts/balls.gd:34
+#: scripts/balls.gd
 #, c-format
 msgid "%d pearl"
 msgid_plural "%d pearls"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/bedtime.gd:51
+#: scripts/bedtime.gd
 #, c-format
 msgid "Home in %s"
 msgstr ""
 
-#: scripts/bedtime.gd:53
+#: scripts/bedtime.gd
 msgid "Under the stars"
 msgstr ""
 
-#: scripts/bedtime.gd:143
+#: scripts/bedtime.gd
 msgid "*ptoo*"
 msgstr ""
 
-#: scripts/bedtime.gd:151
-#: scripts/intro.gd:135
+#: scripts/bedtime.gd
+#: scripts/intro.gd
 msgid "z"
 msgstr ""
 
-#: scripts/bedtime.gd:151
-#: scripts/intro.gd:135
+#: scripts/bedtime.gd
+#: scripts/intro.gd
 msgid "Z"
 msgstr ""
 
-#: scripts/bedtime.gd:154
+#: scripts/bedtime.gd
 msgid "Tap to wake up"
 msgstr ""
 
-#: scripts/calendar_screen.gd:42
-#: scripts/embassy_screen.gd:36
-#: scripts/inn_screen.gd:54
-#: scripts/market_screen.gd:41
-#: scripts/roundie_screen.gd:42
-#: scripts/shark_screen.gd:43
-#: scripts/sinoi_screen.gd:26
-#: scripts/trip_screen.gd:82
+#: scripts/calendar_screen.gd
+#: scripts/embassy_screen.gd
+#: scripts/inn_screen.gd
+#: scripts/market_screen.gd
+#: scripts/roundie_screen.gd
+#: scripts/shark_screen.gd
+#: scripts/sinoi_screen.gd
+#: scripts/trip_screen.gd
 msgid "< Map"
 msgstr ""
 
-#: scripts/calendar_screen.gd:44
-#: scripts/play_map.gd:124
-#: scripts/play_map.gd:127
+#: scripts/calendar_screen.gd
+#: scripts/play_map.gd
 msgid "Calendar"
 msgstr ""
 
-#: scripts/calendar_screen.gd:58
+#: scripts/calendar_screen.gd
 msgid "Month before"
 msgstr ""
 
-#: scripts/calendar_screen.gd:68
+#: scripts/calendar_screen.gd
 msgid "Month after"
 msgstr ""
 
-#: scripts/calendar_screen.gd:156
+#: scripts/calendar_screen.gd
 #, c-format
 msgid "%s, %d %s"
 msgstr ""
 
-#: scripts/calendar_screen.gd:196
+#: scripts/calendar_screen.gd
 #, c-format
 msgid "%d fish on %d days this month"
 msgstr ""
 
-#: scripts/calendar_screen.gd:196
+#: scripts/calendar_screen.gd
 msgid "No fish caught this month yet"
 msgstr ""
 
-#: scripts/debug_menu.gd:27
-#: scripts/main.gd:84
+#: scripts/debug_menu.gd
+#: scripts/main.gd
 msgid "Debug"
 msgstr ""
 
-#: scripts/debug_menu.gd:45
+#: scripts/debug_menu.gd
 msgid "Test screens"
 msgstr ""
 
-#: scripts/debug_menu.gd:46
+#: scripts/debug_menu.gd
 msgid "Fish test"
 msgstr ""
 
-#: scripts/debug_menu.gd:47
+#: scripts/debug_menu.gd
 msgid "Fight box: try the modes"
 msgstr ""
 
-#: scripts/debug_menu.gd:48
+#: scripts/debug_menu.gd
 msgid "Backpack test"
 msgstr ""
 
-#: scripts/debug_menu.gd:49
+#: scripts/debug_menu.gd
 msgid "World map"
 msgstr ""
 
-#: scripts/debug_menu.gd:50
-#: scripts/journal_screen.gd:29
-#: scripts/sinoi_screen.gd:33
+#: scripts/debug_menu.gd
+#: scripts/journal_screen.gd
+#: scripts/sinoi_screen.gd
 msgid "Journal"
 msgstr ""
 
-#: scripts/debug_menu.gd:51
+#: scripts/debug_menu.gd
 msgid "Assets: all the art"
 msgstr ""
 
-#: scripts/debug_menu.gd:52
+#: scripts/debug_menu.gd
 msgid "Intro (webcomic)"
 msgstr ""
 
-#: scripts/debug_menu.gd:53
+#: scripts/debug_menu.gd
 msgid "Sounds: music and effects"
 msgstr ""
 
-#: scripts/debug_menu.gd:55
+#: scripts/debug_menu.gd
 msgid "Save"
 msgstr ""
 
-#: scripts/debug_menu.gd:60
+#: scripts/debug_menu.gd
 msgid "Reset save"
 msgstr ""
 
-#: scripts/debug_menu.gd:62
+#: scripts/debug_menu.gd
 msgid "Paste save"
 msgstr ""
 
-#: scripts/debug_menu.gd:106
+#: scripts/debug_menu.gd
 msgid "Save reset."
 msgstr ""
 
-#: scripts/embassy_screen.gd:38
-#: scripts/play_map.gd:413
+#: scripts/embassy_screen.gd
+#: scripts/play_map.gd
 msgid "Forway embassy"
 msgstr ""
 
-#: scripts/embassy_screen.gd:87
+#: scripts/embassy_screen.gd
 #, c-format
 msgid "%s embassy. Forway lends, and pays bounties on Hash fish."
 msgstr ""
 
-#: scripts/embassy_screen.gd:92
+#: scripts/embassy_screen.gd
 #, c-format
 msgid "Closed: it's Forrday, the rest day. The embassy opens again tomorrow: %s"
 msgstr ""
 
-#: scripts/embassy_screen.gd:96
+#: scripts/embassy_screen.gd
 msgid "Forway loan"
 msgstr ""
 
-#: scripts/embassy_screen.gd:101
+#: scripts/embassy_screen.gd
 #, c-format
 msgid "You owe Forway %s"
 msgstr ""
 
-#: scripts/embassy_screen.gd:104
+#: scripts/embassy_screen.gd
 #, c-format
 msgid "It grows %d%% a day. %d%% of everything you sell or hand in goes to Forway until it's paid."
 msgstr ""
 
-#: scripts/embassy_screen.gd:107
-#: scripts/shark_screen.gd:116
+#: scripts/embassy_screen.gd
+#: scripts/shark_screen.gd
 #, c-format
 msgid "Pay it all: %s"
 msgstr ""
 
-#: scripts/embassy_screen.gd:109
-#: scripts/shark_screen.gd:118
+#: scripts/embassy_screen.gd
+#: scripts/shark_screen.gd
 #, c-format
 msgid "Pay what you have: %s"
 msgstr ""
 
-#: scripts/embassy_screen.gd:111
+#: scripts/embassy_screen.gd
 #, c-format
 msgid "One loan at a time, %d%% a day. Until it's paid, %d%% of everything you sell or hand in goes to Forway."
 msgstr ""
 
-#: scripts/embassy_screen.gd:115
+#: scripts/embassy_screen.gd
 msgid "The guard has heard about Itanema. Forway can lend you what you're short of paying the loan sharks."
 msgstr ""
 
-#: scripts/embassy_screen.gd:116
+#: scripts/embassy_screen.gd
 #, c-format
 msgid "Borrow the ransom: %s"
 msgstr ""
 
-#: scripts/embassy_screen.gd:120
-#: scripts/shark_screen.gd:125
+#: scripts/embassy_screen.gd
+#: scripts/shark_screen.gd
 #, c-format
 msgid "Borrow %s"
 msgstr ""
 
-#: scripts/embassy_screen.gd:126
+#: scripts/embassy_screen.gd
 msgid "Today's Hash bounties"
 msgstr ""
 
-#: scripts/embassy_screen.gd:151
+#: scripts/embassy_screen.gd
 #, c-format
 msgid "Reward: %s"
 msgstr ""
 
-#: scripts/embassy_screen.gd:156
+#: scripts/embassy_screen.gd
 msgid "Paid"
 msgstr ""
 
-#: scripts/embassy_screen.gd:158
+#: scripts/embassy_screen.gd
 msgid "Hand in"
 msgstr ""
 
-#: scripts/embassy_screen.gd:162
+#: scripts/embassy_screen.gd
 msgid "Bring one"
 msgstr ""
 
-#: scripts/embassy_screen.gd:164
+#: scripts/embassy_screen.gd
 msgid "New bounties every day, and every embassy posts its own."
 msgstr ""
 
-#: scripts/fight/fight_stage.gd:143
+#: scripts/fight/fight_stage.gd
 msgid "Finger right on the box"
 msgstr ""
 
-#: scripts/fight/fight_stage.gd:143
+#: scripts/fight/fight_stage.gd
 msgid "Finger under the box"
 msgstr ""
 
-#: scripts/fight/fight_stage.gd:468
+#: scripts/fight/fight_stage.gd
 msgid "Touch under the box to start"
 msgstr ""
 
-#: scripts/fight/fight_stage.gd:468
+#: scripts/fight/fight_stage.gd
 msgid "Touch the box to start"
 msgstr ""
 
-#: scripts/fight/fight_stage.gd:469
+#: scripts/fight/fight_stage.gd
 #, c-format
 msgid "Starting in %d..."
 msgstr ""
 
-#: scripts/fight/modes/beat_notes.gd:67
-#: scripts/fight/modes/tap_tempo.gd:138
+#: scripts/fight/modes/beat_notes.gd
+#: scripts/fight/modes/tap_tempo.gd
 msgid "Miss"
 msgstr ""
 
-#: scripts/fight/modes/beat_notes.gd:74
+#: scripts/fight/modes/beat_notes.gd
 msgid "Follow the ball"
 msgstr ""
 
-#: scripts/fight/modes/beat_notes.gd:88
-#: scripts/fight/modes/beat_notes.gd:114
+#: scripts/fight/modes/beat_notes.gd
 msgid "Break"
 msgstr ""
 
-#: scripts/fight/modes/beat_notes.gd:100
-#: scripts/fight/modes/beat_notes.gd:116
-#: scripts/fight/modes/beat_notes.gd:133
-#: scripts/fish_test.gd:141
-#: scripts/touch_test.gd:174
+#: scripts/fight/modes/beat_notes.gd
+#: scripts/fish_test.gd
+#: scripts/touch_test.gd
 msgid "OK"
 msgstr ""
 
-#: scripts/fight/modes/beat_notes.gd:128
+#: scripts/fight/modes/beat_notes.gd
 msgid "Early"
 msgstr ""
 
-#: scripts/fight/modes/beat_notes.gd:130
-#: scripts/fight/modes/tap_tempo.gd:205
+#: scripts/fight/modes/beat_notes.gd
+#: scripts/fight/modes/tap_tempo.gd
 msgid "Perfect"
 msgstr ""
 
-#: scripts/fight/modes/beat_notes.gd:136
-#: scripts/fight/modes/tap_tempo.gd:208
+#: scripts/fight/modes/beat_notes.gd
+#: scripts/fight/modes/tap_tempo.gd
 msgid "Good"
 msgstr ""
 
-#: scripts/fight/modes/cast_length.gd:70
-#: scripts/fight/modes/slingshot_cast.gd:104
+#: scripts/fight/modes/cast_length.gd
+#: scripts/fight/modes/slingshot_cast.gd
 msgid "Perfect!"
 msgstr ""
 
-#: scripts/fight/modes/cast_length.gd:70
-#: scripts/fight/modes/slingshot_cast.gd:104
+#: scripts/fight/modes/cast_length.gd
+#: scripts/fight/modes/slingshot_cast.gd
 msgid "In!"
 msgstr ""
 
-#: scripts/fight/modes/cast_length.gd:75
+#: scripts/fight/modes/cast_length.gd
 msgid "Too short"
 msgstr ""
 
-#: scripts/fight/modes/cast_length.gd:75
+#: scripts/fight/modes/cast_length.gd
 msgid "Too long"
 msgstr ""
 
-#: scripts/fight/modes/cast_length.gd:92
-#: scripts/fight/modes/slingshot_cast.gd:89
+#: scripts/fight/modes/cast_length.gd
+#: scripts/fight/modes/slingshot_cast.gd
 msgid "It swam off"
 msgstr ""
 
-#: scripts/fight/modes/coral_spiral.gd:78
+#: scripts/fight/modes/coral_spiral.gd
 msgid "Dive!"
 msgstr ""
 
-#: scripts/fight/modes/coral_spiral.gd:92
+#: scripts/fight/modes/coral_spiral.gd
 msgid "Ouch!"
 msgstr ""
 
-#: scripts/fight/modes/coral_spiral.gd:102
+#: scripts/fight/modes/coral_spiral.gd
 msgid "Turn the coral!"
 msgstr ""
 
-#: scripts/fight/modes/crab_thieves.gd:47
+#: scripts/fight/modes/crab_thieves.gd
 msgid "A bite out of your fish!"
 msgstr ""
 
-#: scripts/fight/modes/crab_thieves.gd:61
+#: scripts/fight/modes/crab_thieves.gd
 msgid "Bonk!"
 msgstr ""
 
-#: scripts/fight/modes/current_crossing.gd:105
+#: scripts/fight/modes/current_crossing.gd
 msgid "Across!"
 msgstr ""
 
-#: scripts/fight/modes/current_crossing.gd:119
-#: scripts/fight/modes/deep_drop.gd:52
+#: scripts/fight/modes/current_crossing.gd
+#: scripts/fight/modes/deep_drop.gd
 msgid "Bump!"
 msgstr ""
 
-#: scripts/fight/modes/current_crossing.gd:125
+#: scripts/fight/modes/current_crossing.gd
 msgid "The current pulls: keep going!"
 msgstr ""
 
-#: scripts/fight/modes/deep_drop.gd:60
-#: scripts/fight/modes/deep_drop.gd:112
+#: scripts/fight/modes/deep_drop.gd
 #, c-format
 msgid "%d m"
 msgstr ""
 
-#: scripts/fight/modes/depth_lane.gd:40
+#: scripts/fight/modes/depth_lane.gd
 msgid "Follow the lane"
 msgstr ""
 
-#: scripts/fight/modes/harpoon_swing.gd:46
+#: scripts/fight/modes/harpoon_swing.gd
 msgid "Bullseye!"
 msgstr ""
 
-#: scripts/fight/modes/harpoon_swing.gd:46
+#: scripts/fight/modes/harpoon_swing.gd
 msgid "Hit!"
 msgstr ""
 
-#: scripts/fight/modes/harpoon_swing.gd:50
-#: scripts/fight/modes/shadow_taps.gd:46
-#: scripts/fight/modes/slingshot_cast.gd:109
+#: scripts/fight/modes/harpoon_swing.gd
+#: scripts/fight/modes/shadow_taps.gd
+#: scripts/fight/modes/slingshot_cast.gd
 msgid "Missed"
 msgstr ""
 
-#: scripts/fight/modes/harpoon_swing.gd:63
+#: scripts/fight/modes/harpoon_swing.gd
 msgid "It dove!"
 msgstr ""
 
-#: scripts/fight/modes/ice_jig.gd:83
+#: scripts/fight/modes/ice_jig.gd
 msgid "Nothing's interested"
 msgstr ""
 
-#: scripts/fight/modes/ice_jig.gd:99
-#: scripts/fight/modes/reef_slide.gd:113
+#: scripts/fight/modes/ice_jig.gd
+#: scripts/fight/modes/reef_slide.gd
 msgid "Hooked!"
 msgstr ""
 
-#: scripts/fight/modes/ice_jig.gd:122
+#: scripts/fight/modes/ice_jig.gd
 msgid "Snap!"
 msgstr ""
 
-#: scripts/fight/modes/ice_jig.gd:128
+#: scripts/fight/modes/ice_jig.gd
 msgid "Up through the ice!"
 msgstr ""
 
-#: scripts/fight/modes/ice_jig.gd:138
+#: scripts/fight/modes/ice_jig.gd
 msgid "Spooked it"
 msgstr ""
 
-#: scripts/fight/modes/ice_jig.gd:191
+#: scripts/fight/modes/ice_jig.gd
 msgid "Flick!"
 msgstr ""
 
-#: scripts/fight/modes/ice_jig.gd:214
+#: scripts/fight/modes/ice_jig.gd
 msgid "Slow"
 msgstr ""
 
-#: scripts/fight/modes/ice_jig.gd:216
+#: scripts/fight/modes/ice_jig.gd
 msgid "Faster"
 msgstr ""
 
-#: scripts/fight/modes/knot_tying.gd:61
+#: scripts/fight/modes/knot_tying.gd
 msgid "A neat knot!"
 msgstr ""
 
-#: scripts/fight/modes/knot_tying.gd:73
+#: scripts/fight/modes/knot_tying.gd
 msgid "Too slow"
 msgstr ""
 
-#: scripts/fight/modes/knot_tying.gd:84
+#: scripts/fight/modes/knot_tying.gd
 msgid "Slipped"
 msgstr ""
 
-#: scripts/fight/modes/knot_tying.gd:108
+#: scripts/fight/modes/knot_tying.gd
 msgid "Trace the knot"
 msgstr ""
 
-#: scripts/fight/modes/leap_hold.gd:71
+#: scripts/fight/modes/leap_hold.gd
 msgid "Back into the wave!"
 msgstr ""
 
-#: scripts/fight/modes/line_guard.gd:56
-#: scripts/fight/modes/river_run.gd:99
+#: scripts/fight/modes/line_guard.gd
+#: scripts/fight/modes/river_run.gd
 msgid "Snag!"
 msgstr ""
 
-#: scripts/fight/modes/net_sweep.gd:71
+#: scripts/fight/modes/net_sweep.gd
 msgid "Ouch! Spiny!"
 msgstr ""
 
-#: scripts/fight/modes/net_sweep.gd:81
+#: scripts/fight/modes/net_sweep.gd
 msgid "Combo!"
 msgstr ""
 
-#: scripts/fight/modes/reel_spin.gd:44
+#: scripts/fight/modes/reel_spin.gd
 msgid "CRANK IT!"
 msgstr ""
 
-#: scripts/fight/modes/reel_spin.gd:49
+#: scripts/fight/modes/reel_spin.gd
 msgid "RUN!"
 msgstr ""
 
-#: scripts/fight/modes/reel_spin.gd:69
+#: scripts/fight/modes/reel_spin.gd
 msgid "SNAP!"
 msgstr ""
 
-#: scripts/fight/modes/reel_spin.gd:75
+#: scripts/fight/modes/reel_spin.gd
 msgid "Cranking!"
 msgstr ""
 
-#: scripts/fight/modes/reel_spin.gd:79
-#: scripts/fight/modes/reel_spin.gd:93
+#: scripts/fight/modes/reel_spin.gd
 msgid "Onto the disc!"
 msgstr ""
 
-#: scripts/fight/modes/reel_spin.gd:79
+#: scripts/fight/modes/reel_spin.gd
 msgid "Faster!"
 msgstr ""
 
-#: scripts/fight/modes/reel_spin.gd:83
+#: scripts/fight/modes/reel_spin.gd
 msgid "Ease off!"
 msgstr ""
 
-#: scripts/fight/modes/reel_spin.gd:83
+#: scripts/fight/modes/reel_spin.gd
 msgid "Let it run..."
 msgstr ""
 
-#: scripts/fight/modes/reel_spin.gd:88
+#: scripts/fight/modes/reel_spin.gd
 msgid "Reeling"
 msgstr ""
 
-#: scripts/fight/modes/reel_spin.gd:95
+#: scripts/fight/modes/reel_spin.gd
 msgid "Spin clockwise"
 msgstr ""
 
-#: scripts/fight/modes/reel_spin.gd:95
+#: scripts/fight/modes/reel_spin.gd
 msgid "Other way!"
 msgstr ""
 
-#: scripts/fight/modes/reel_spin.gd:99
+#: scripts/fight/modes/reel_spin.gd
 msgid "Too fast!"
 msgstr ""
 
-#: scripts/fight/modes/river_run.gd:93
+#: scripts/fight/modes/river_run.gd
 msgid "Nice!"
 msgstr ""
 
-#: scripts/fight/modes/scale_colours.gd:83
+#: scripts/fight/modes/scale_colours.gd
 msgid "Wrong colour!"
 msgstr ""
 
-#: scripts/fight/modes/scale_colours.gd:108
+#: scripts/fight/modes/scale_colours.gd
 msgid "Dropped!"
 msgstr ""
 
-#: scripts/fight/modes/shadow_taps.gd:62
-#: scripts/ui/festival_notice.gd:30
+#: scripts/fight/modes/shadow_taps.gd
+#: scripts/ui/festival_notice.gd
 msgid "Got it"
 msgstr ""
 
-#: scripts/fight/modes/shadow_taps.gd:66
+#: scripts/fight/modes/shadow_taps.gd
 msgid "Just a ripple"
 msgstr ""
 
-#: scripts/fight/modes/shake_rub.gd:49
+#: scripts/fight/modes/shake_rub.gd
 msgid "Shake!"
 msgstr ""
 
-#: scripts/fight/modes/shake_rub.gd:49
+#: scripts/fight/modes/shake_rub.gd
 msgid "Rub back and forth!"
 msgstr ""
 
-#: scripts/fight/modes/shake_rub.gd:55
+#: scripts/fight/modes/shake_rub.gd
 msgid "Great shaking!"
 msgstr ""
 
-#: scripts/fight/modes/shake_rub.gd:57
+#: scripts/fight/modes/shake_rub.gd
 msgid "Harder fills faster!"
 msgstr ""
 
-#: scripts/fight/modes/shake_rub.gd:59
+#: scripts/fight/modes/shake_rub.gd
 msgid "Harder!"
 msgstr ""
 
-#: scripts/fight/modes/shake_rub.gd:109
+#: scripts/fight/modes/shake_rub.gd
 msgid "Shake the phone"
 msgstr ""
 
-#: scripts/fight/modes/shake_rub.gd:109
+#: scripts/fight/modes/shake_rub.gd
 msgid "Rub back and forth"
 msgstr ""
 
-#: scripts/fight/modes/slide_guide.gd:24
+#: scripts/fight/modes/slide_guide.gd
 msgid "Back on the ring!"
 msgstr ""
 
-#: scripts/fight/modes/spinning_snag.gd:84
+#: scripts/fight/modes/spinning_snag.gd
 msgid "Clash!"
 msgstr ""
 
-#: scripts/fight/modes/spinning_snag.gd:94
+#: scripts/fight/modes/spinning_snag.gd
 msgid "Tied!"
 msgstr ""
 
-#: scripts/fight/modes/spinning_snag.gd:101
+#: scripts/fight/modes/spinning_snag.gd
 msgid "It's loosening"
 msgstr ""
 
-#: scripts/fight/modes/tap_tempo.gd:134
+#: scripts/fight/modes/tap_tempo.gd
 msgid "Half"
 msgstr ""
 
-#: scripts/fight/modes/tap_tempo.gd:144
+#: scripts/fight/modes/tap_tempo.gd
 msgid "Drumroll! Tap fast!"
 msgstr ""
 
-#: scripts/fight/modes/tap_tempo.gd:148
+#: scripts/fight/modes/tap_tempo.gd
 msgid "Centre and edge at once!"
 msgstr ""
 
-#: scripts/fight/modes/tap_tempo.gd:195
+#: scripts/fight/modes/tap_tempo.gd
 msgid "Wrong"
 msgstr ""
 
-#: scripts/fight/modes/tire_it_out.gd:46
+#: scripts/fight/modes/tire_it_out.gd
 msgid "It ran for open water!"
 msgstr ""
 
-#: scripts/fight/modes/tire_it_out.gd:61
+#: scripts/fight/modes/tire_it_out.gd
 msgid "Turned back!"
 msgstr ""
 
-#: scripts/fight/modes/tire_it_out.gd:78
+#: scripts/fight/modes/tire_it_out.gd
 msgid "Too tired"
 msgstr ""
 
-#: scripts/fight/modes/twin_drift.gd:40
+#: scripts/fight/modes/twin_drift.gd
 msgid "Both squares!"
 msgstr ""
 
-#: scripts/fight/modes/twin_drift.gd:43
+#: scripts/fight/modes/twin_drift.gd
 msgid "Index + middle finger"
 msgstr ""
 
-#: scripts/fight/modes/twin_drift.gd:43
+#: scripts/fight/modes/twin_drift.gd
 msgid "Find the squares"
 msgstr ""
 
-#: scripts/fight/modes/wake_trail.gd:71
+#: scripts/fight/modes/wake_trail.gd
 msgid "Follow the wake"
 msgstr ""
 
-#: scripts/fight/modes/wake_trail.gd:71
+#: scripts/fight/modes/wake_trail.gd
 msgid "Back in the wake!"
 msgstr ""
 
-#: scripts/fight/modes/wake_trail.gd:75
+#: scripts/fight/modes/wake_trail.gd
 msgid "Wrong way!"
 msgstr ""
 
-#: scripts/fight/modes/wake_trail.gd:78
+#: scripts/fight/modes/wake_trail.gd
 msgid "Keep up!"
 msgstr ""
 
-#: scripts/fight/modes/wave_ride.gd:107
+#: scripts/fight/modes/wave_ride.gd
 msgid "Smooth!"
 msgstr ""
 
-#: scripts/fight/modes/wave_ride.gd:113
+#: scripts/fight/modes/wave_ride.gd
 msgid "Splash!"
 msgstr ""
 
-#: scripts/fight/modes/wave_ride.gd:120
+#: scripts/fight/modes/wave_ride.gd
 msgid "Too slow! Dive down the waves."
 msgstr ""
 
-#: scripts/fight/modes/weed_cut.gd:81
+#: scripts/fight/modes/weed_cut.gd
 msgid "In the net!"
 msgstr ""
 
-#: scripts/fight/modes/weed_cut.gd:86
+#: scripts/fight/modes/weed_cut.gd
 msgid "Missed the net"
 msgstr ""
 
-#: scripts/fight/modes/weed_cut.gd:97
+#: scripts/fight/modes/weed_cut.gd
 msgid "The weed dragged it off"
 msgstr ""
 
-#: scripts/fish_test.gd:58
-#: scripts/fish_test.gd:96
+#: scripts/fish_test.gd
 #, c-format
 msgid "%d section"
 msgid_plural "%d sections"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/fish_test.gd:119
-#: scripts/trip_screen.gd:189
+#: scripts/fish_test.gd
+#: scripts/trip_screen.gd
 #, c-format
 msgid "Section %d/%d: %s"
 msgstr ""
 
-#: scripts/fish_test.gd:121
+#: scripts/fish_test.gd
 #, c-format
 msgid "\nStrong finish! Head start +%d%%"
 msgstr ""
 
-#: scripts/fish_test.gd:137
-#: scripts/trip_screen.gd:242
+#: scripts/fish_test.gd
+#: scripts/trip_screen.gd
 #, c-format
 msgid "Caught %s!"
 msgstr ""
 
-#: scripts/fish_test.gd:139
+#: scripts/fish_test.gd
 #, c-format
 msgid "+%s"
 msgstr ""
 
-#: scripts/fish_test.gd:140
+#: scripts/fish_test.gd
 #, c-format
 msgid "Streak %d (best %d)"
 msgstr ""
 
-#: scripts/fish_test.gd:144
+#: scripts/fish_test.gd
 #, c-format
 msgid "\nStreak of %d lost"
 msgstr ""
 
-#: scripts/fish_test.gd:146
+#: scripts/fish_test.gd
 #, c-format
 msgid "%s got away%s"
 msgstr ""
 
-#: scripts/fish_test.gd:203
+#: scripts/fish_test.gd
 #, c-format
 msgid "Won %d Lost %d Streak %d Lv %.1f"
 msgstr ""
 
-#: scripts/game_over.gd:25
+#: scripts/game_over.gd
 msgid "Game over"
 msgstr ""
 
-#: scripts/game_over.gd:26
+#: scripts/game_over.gd
 msgid "The days ran out. Sinoi couldn't pay the loan sharks, and he never saw Itanema again."
 msgstr ""
 
-#: scripts/game_over.gd:27
+#: scripts/game_over.gd
 #, c-format
 msgid "He fished for %d day."
 msgid_plural "He fished for %d days."
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/game_over.gd:29
+#: scripts/game_over.gd
 msgid "Start again from zero"
 msgstr ""
 
-#: scripts/inn_screen.gd:56
-#: scripts/market_screen.gd:94
-#: scripts/play_map.gd:515
-#: scripts/trip_screen.gd:304
+#: scripts/inn_screen.gd
+#: scripts/market_screen.gd
+#: scripts/play_map.gd
+#: scripts/trip_screen.gd
 msgid "Sleep"
 msgstr ""
 
-#: scripts/inn_screen.gd:83
+#: scripts/inn_screen.gd
 #, c-format
 msgid "A bed for the night in %s. Energy now: %d of %d."
 msgstr ""
 
-#: scripts/inn_screen.gd:86
+#: scripts/inn_screen.gd
 #, c-format
 msgid "%s lasts until he sleeps again."
 msgstr ""
 
-#: scripts/inn_screen.gd:90
-#: scripts/play_map.gd:411
+#: scripts/inn_screen.gd
+#: scripts/play_map.gd
 msgid "Sleep at home (free)"
 msgstr ""
 
-#: scripts/inn_screen.gd:97
+#: scripts/inn_screen.gd
 #, c-format
 msgid "Back home in %s, Sinoi sleeps for free and wakes with full energy."
 msgstr ""
 
-#: scripts/inn_screen.gd:119
+#: scripts/inn_screen.gd
 #, c-format
 msgid "Wake with %d energy."
 msgstr ""
 
-#: scripts/inn_screen.gd:124
+#: scripts/inn_screen.gd
 #, c-format
 msgid "Stay: %s"
 msgstr ""
 
-#: scripts/inn_screen.gd:135
-#: scripts/inn_screen.gd:138
+#: scripts/inn_screen.gd
 msgid "Sleep outside"
 msgstr ""
 
-#: scripts/inn_screen.gd:136
+#: scripts/inn_screen.gd
 #, c-format
 msgid "Free, cold and hungry. Wake with %d energy."
 msgstr ""
 
-#: scripts/intro.gd:36
-#: scripts/itanema.gd:54
+#: scripts/intro.gd
+#: scripts/itanema.gd
 msgid "Skip"
 msgstr ""
 
-#: scripts/intro.gd:138
+#: scripts/intro.gd
 msgid "*yawn*"
 msgstr ""
 
-#: scripts/intro.gd:141
+#: scripts/intro.gd
 msgid "*chew*"
 msgstr ""
 
-#: scripts/intro.gd:144
+#: scripts/intro.gd
 msgid "Time to fish."
 msgstr ""
 
-#: scripts/itanema.gd:62
+#: scripts/itanema.gd
 msgid "Go on"
 msgstr ""
 
-#: scripts/itanema.gd:68
+#: scripts/itanema.gd
 msgid "Sinoi. You were late, so we came by your house. Your girl is with us now."
 msgstr ""
 
-#: scripts/itanema.gd:88
+#: scripts/itanema.gd
 msgid "The loan sharks have Itanema."
 msgstr ""
 
-#: scripts/itanema.gd:89
+#: scripts/itanema.gd
 #, c-format
 msgid "Pay them everything you owe within %d day, by %s, or you'll never see her again."
 msgid_plural "Pay them everything you owe within %d days, by %s, or you'll never see her again."
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/itanema.gd:90
+#: scripts/itanema.gd
 msgid "Short of pearls? A Forway embassy can lend you the rest."
 msgstr ""
 
-#: scripts/itanema.gd:196
+#: scripts/itanema.gd
 msgid "Winga mail for Sinoi"
 msgstr ""
 
-#: scripts/itanema.gd:256
+#: scripts/itanema.gd
 msgid "*crack*"
 msgstr ""
 
-#: scripts/itanema.gd:259
+#: scripts/itanema.gd
 msgid "Papa?"
 msgstr ""
 
-#: scripts/itanema.gd:262
+#: scripts/itanema.gd
 msgid "PAPA!"
 msgstr ""
 
-#: scripts/journal_screen.gd:68
+#: scripts/journal_screen.gd
 #, c-format
 msgid "%d of %d fish found - %d caught in all"
 msgstr ""
 
-#: scripts/journal_screen.gd:87
+#: scripts/journal_screen.gd
 #, c-format
 msgid "Fish sense: %s"
 msgstr ""
 
-#: scripts/journal_screen.gd:94
+#: scripts/journal_screen.gd
 #, c-format
 msgid "Seen around %s. Not caught yet."
 msgstr ""
 
-#: scripts/journal_screen.gd:94
+#: scripts/journal_screen.gd
 msgid "Not caught yet."
 msgstr ""
 
-#: scripts/journal_screen.gd:101
+#: scripts/journal_screen.gd
 #, c-format
 msgid "Caught: %d   Best: %s"
 msgstr ""
 
-#: scripts/journal_screen.gd:102
+#: scripts/journal_screen.gd
 #, c-format
 msgid "Biggest: %.1f cm (%s)"
 msgstr ""
 
-#: scripts/journal_screen.gd:103
+#: scripts/journal_screen.gd
 #, c-format
 msgid "Average payoff: %s"
 msgstr ""
 
-#: scripts/journal_screen.gd:106
+#: scripts/journal_screen.gd
 #, c-format
 msgid "First caught: %s"
 msgstr ""
 
-#: scripts/journal_screen.gd:108
+#: scripts/journal_screen.gd
 #, c-format
 msgid "Region: %s"
 msgstr ""
 
-#: scripts/journal_screen.gd:117
+#: scripts/journal_screen.gd
 #, c-format
 msgid "Read more on %s"
 msgstr ""
 
-#: scripts/main.gd:67
+#: scripts/main.gd
 msgid "New version ready: tap to update"
 msgstr ""
 
-#: scripts/main.gd:70
-#: scripts/main.gd:247
+#: scripts/main.gd
 msgid "Sinoi the Fisherman"
 msgstr ""
 
-#: scripts/main.gd:71
+#: scripts/main.gd
 #, c-format
 msgid "Pre-production build %s"
 msgstr ""
 
-#: scripts/main.gd:72
+#: scripts/main.gd
 msgid "Made for touch screens. A mouse works for testing."
 msgstr ""
 
-#: scripts/main.gd:81
+#: scripts/main.gd
 msgid "Play"
 msgstr ""
 
-#: scripts/main.gd:90
+#: scripts/main.gd
 #, c-format
 msgid "Achievements: %d of %d"
 msgstr ""
 
-#: scripts/main.gd:103
-#: scripts/support_screen.gd:34
+#: scripts/main.gd
+#: scripts/support_screen.gd
 msgid "Support us"
 msgstr ""
 
-#: scripts/main.gd:109
+#: scripts/main.gd
 msgid "Share"
 msgstr ""
 
-#: scripts/main.gd:117
+#: scripts/main.gd
 msgid "GitHub"
 msgstr ""
 
-#: scripts/main.gd:118
+#: scripts/main.gd
 msgid "Website"
 msgstr ""
 
-#: scripts/main.gd:164
+#: scripts/main.gd
 #, c-format
 msgid "%s   Catches: %d"
 msgstr ""
 
-#: scripts/main.gd:165
-#: scripts/world_map.gd:93
+#: scripts/main.gd
+#: scripts/world_map.gd
 #, c-format
 msgid "At %s"
 msgstr ""
 
-#: scripts/main.gd:247
+#: scripts/main.gd
 #, c-format
 msgid "Sinoi the Fisherman: %s"
 msgstr ""
 
-#: scripts/map/inn.gd:142
+#: scripts/map/inn.gd
 #, c-format
 msgid "+%d XP a fish"
 msgstr ""
 
-#: scripts/map/inn.gd:144
+#: scripts/map/inn.gd
 #, c-format
 msgid "+%d fish sense"
 msgstr ""
 
-#: scripts/map/inn.gd:146
+#: scripts/map/inn.gd
 #, c-format
 msgid "+%d%% market prices"
 msgstr ""
 
-#: scripts/map/seasons.gd:65
-#: scripts/map/weather.gd:128
+#: scripts/map/seasons.gd
+#: scripts/map/weather.gd
 #, c-format
 msgid "More %s."
 msgstr ""
 
-#: scripts/map/seasons.gd:67
-#: scripts/map/weather.gd:130
+#: scripts/map/seasons.gd
+#: scripts/map/weather.gd
 #, c-format
 msgid "Fewer %s."
 msgstr ""
 
-#: scripts/map/seasons.gd:69
-#: scripts/map/weather.gd:135
+#: scripts/map/seasons.gd
+#: scripts/map/weather.gd
 #, c-format
 msgid "No %s."
 msgstr ""
 
-#: scripts/map/travel.gd:149
+#: scripts/map/travel.gd
+msgid "Too cold for Sinoi. He'll never go there."
+msgstr ""
+
+#: scripts/map/travel.gd
+msgid "Too hot for Sinoi. He'll never go there."
+msgstr ""
+
+#: scripts/map/travel.gd
+msgid "Too dangerous for Sinoi. He'll never go there."
+msgstr ""
+
+#: scripts/map/travel.gd
 msgid "Shore"
 msgstr ""
 
 #. data/places.json: SweetLake.water
-#: scripts/map/travel.gd:151
+#: scripts/map/travel.gd
 msgid "Lake"
 msgstr ""
 
-#: scripts/map/travel.gd:153
+#: scripts/map/travel.gd
 msgid "River"
 msgstr ""
 
-#: scripts/map/travel.gd:155
+#: scripts/map/travel.gd
 msgid "Ocean"
 msgstr ""
 
-#: scripts/map/vraki_date.gd:84
-#: scripts/map/vraki_date.gd:92
+#: scripts/map/vraki_date.gd
 #, c-format
 msgid "%dth"
 msgstr ""
 
-#: scripts/map/vraki_date.gd:87
+#: scripts/map/vraki_date.gd
 #, c-format
 msgid "%dst"
 msgstr ""
 
-#: scripts/map/vraki_date.gd:89
+#: scripts/map/vraki_date.gd
 #, c-format
 msgid "%dnd"
 msgstr ""
 
-#: scripts/map/vraki_date.gd:91
+#: scripts/map/vraki_date.gd
 #, c-format
 msgid "%drd"
 msgstr ""
 
-#: scripts/map/vraki_date.gd:98
+#: scripts/map/vraki_date.gd
 #, c-format
 msgid "%s %s, %d %s"
 msgstr ""
 
-#: scripts/map/weather.gd:116
+#: scripts/map/weather.gd
 msgid "Harder fights."
 msgstr ""
 
-#: scripts/map/weather.gd:118
+#: scripts/map/weather.gd
 msgid "Easier fights."
 msgstr ""
 
-#: scripts/map/weather.gd:122
+#: scripts/map/weather.gd
 msgid "Hash fish"
 msgstr ""
 
-#: scripts/map/weather.gd:136
+#: scripts/map/weather.gd
 msgid "Fish bite as usual."
 msgstr ""
 
-#: scripts/market_screen.gd:43
+#: scripts/market_screen.gd
 #, c-format
 msgid "%s market"
 msgstr ""
 
-#: scripts/market_screen.gd:58
+#: scripts/market_screen.gd
 #, c-format
 msgid "%s. Prices change every day, and every market pays its own. Tap a fish to keep it."
 msgstr ""
 
-#: scripts/market_screen.gd:89
+#: scripts/market_screen.gd
 #, c-format
 msgid "Sell: %s"
 msgstr ""
 
-#: scripts/market_screen.gd:146
+#: scripts/market_screen.gd
 msgid "trophy"
 msgstr ""
 
-#: scripts/market_screen.gd:146
+#: scripts/market_screen.gd
 msgid "not wanted"
 msgstr ""
 
-#: scripts/market_screen.gd:156
+#: scripts/market_screen.gd
 msgid "Nothing to sell: the backpack is empty."
 msgstr ""
 
-#: scripts/market_screen.gd:162
-#: scripts/sinoi_screen.gd:95
+#: scripts/market_screen.gd
+#: scripts/sinoi_screen.gd
 msgid "Trinkets"
 msgstr ""
 
-#: scripts/market_screen.gd:168
+#: scripts/market_screen.gd
 #, c-format
 msgid "Sell 1 %s (%d left): %s"
 msgstr ""
 
-#: scripts/market_screen.gd:177
+#: scripts/market_screen.gd
 msgid "Backpacks"
 msgstr ""
 
-#: scripts/market_screen.gd:183
+#: scripts/market_screen.gd
 #, c-format
 msgid "Yours: %s, %d x %d. %s"
 msgstr ""
 
-#: scripts/market_screen.gd:192
+#: scripts/market_screen.gd
 #, c-format
 msgid "%s, %d x %d. %s"
 msgstr ""
 
-#: scripts/market_screen.gd:197
+#: scripts/market_screen.gd
 #, c-format
 msgid "Buy: %s"
 msgstr ""
 
-#: scripts/market_screen.gd:214
+#: scripts/market_screen.gd
 #, c-format
 msgid "Sinoi now carries the %s."
 msgstr ""
 
-#: scripts/market_screen.gd:228
-#: scripts/market_screen.gd:265
+#: scripts/market_screen.gd
 #, c-format
 msgid "Sold for %s."
 msgstr ""
 
-#: scripts/market_screen.gd:247
+#: scripts/market_screen.gd
 #, c-format
 msgid "Sell %d fish: %s"
 msgid_plural "Sell %d fish: %s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/market_screen.gd:263
+#: scripts/market_screen.gd
 #, c-format
 msgid "Sold for %s; Forway took %s."
 msgstr ""
 
-#: scripts/play_map.gd:78
+#: scripts/play_map.gd
 #, c-format
 msgid "Level %d: a skill point to spend"
 msgstr ""
 
-#: scripts/play_map.gd:78
-#: scripts/sinoi_screen.gd:58
+#: scripts/play_map.gd
+#: scripts/sinoi_screen.gd
 #, c-format
 msgid "Level %d"
 msgstr ""
 
-#: scripts/play_map.gd:133
+#: scripts/play_map.gd
 msgid "Today's weather here"
 msgstr ""
 
-#: scripts/play_map.gd:232
+#: scripts/play_map.gd
 msgid "Close"
 msgstr ""
 
-#: scripts/play_map.gd:248
+#: scripts/play_map.gd
 #, c-format
 msgid "%s today. %s"
 msgstr ""
 
-#: scripts/play_map.gd:264
+#: scripts/play_map.gd
 #, c-format
 msgid "%s: %s"
 msgstr ""
 
-#: scripts/play_map.gd:277
+#: scripts/play_map.gd
 msgid "Sensed ahead:"
 msgstr ""
 
-#: scripts/play_map.gd:294
+#: scripts/play_map.gd
 msgid "Its market buys Hash fish, and pays extra."
 msgstr ""
 
-#: scripts/play_map.gd:308
+#: scripts/play_map.gd
 msgid "The White Roundie festival is on!"
 msgstr ""
 
-#: scripts/play_map.gd:310
+#: scripts/play_map.gd
 #, c-format
 msgid "The White Roundie festival starts in %d day."
 msgid_plural "The White Roundie festival starts in %d days."
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/play_map.gd:314
+#: scripts/play_map.gd
 msgid "A White Roundie is on the shore!"
 msgstr ""
 
-#: scripts/play_map.gd:323
+#: scripts/play_map.gd
 #, c-format
 msgid "%s: %s, until he sleeps again."
 msgstr ""
 
-#: scripts/play_map.gd:323
+#: scripts/play_map.gd
 #, c-format
 msgid "%s, until he sleeps again."
 msgstr ""
 
-#: scripts/play_map.gd:326
+#: scripts/play_map.gd
 msgid "Nothing to fish here yet."
 msgstr ""
 
-#: scripts/play_map.gd:327
-#: scripts/world_map.gd:140
+#: scripts/play_map.gd
+#: scripts/world_map.gd
 #, c-format
 msgid "Water: %s"
 msgstr ""
 
-#: scripts/play_map.gd:332
+#: scripts/play_map.gd
 msgid "Go fishing nearby"
 msgstr ""
 
-#: scripts/play_map.gd:346
+#: scripts/play_map.gd
 #, c-format
 msgid "Go fishing: %s"
 msgstr ""
 
-#: scripts/play_map.gd:356
+#: scripts/play_map.gd
 msgid "Fish sense:"
 msgstr ""
 
-#: scripts/play_map.gd:379
+#: scripts/play_map.gd
 #, c-format
 msgid "Owe Forway %s"
 msgstr ""
 
-#: scripts/play_map.gd:384
+#: scripts/play_map.gd
 #, c-format
 msgid "Owe this region's shark %s"
 msgstr ""
 
-#: scripts/play_map.gd:385
+#: scripts/play_map.gd
 #, c-format
 msgid "Due in %d day."
 msgid_plural "Due in %d days."
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/play_map.gd:385
+#: scripts/play_map.gd
 #, c-format
 msgid "%d day late."
 msgid_plural "%d days late."
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/play_map.gd:396
+#: scripts/play_map.gd
 msgid "Market"
 msgstr ""
 
-#: scripts/play_map.gd:407
+#: scripts/play_map.gd
 msgid "Market: buys Hash fish, and pays extra"
 msgstr ""
 
-#: scripts/play_map.gd:411
+#: scripts/play_map.gd
 msgid "Inn"
 msgstr ""
 
-#: scripts/play_map.gd:417
+#: scripts/play_map.gd
 msgid "Forway embassy: closed on Forrday"
 msgstr ""
 
-#: scripts/play_map.gd:422
-#: scripts/shark_screen.gd:45
+#: scripts/play_map.gd
+#: scripts/shark_screen.gd
 msgid "Loan shark"
 msgstr ""
 
-#: scripts/play_map.gd:464
-#: scripts/world_map.gd:112
-msgid "Too dangerous for Sinoi. He'll never go there."
-msgstr ""
-
-#: scripts/play_map.gd:468
+#: scripts/play_map.gd
 msgid "No way there from here."
 msgstr ""
 
-#: scripts/play_map.gd:473
-#: scripts/world_map.gd:128
+#: scripts/play_map.gd
+#: scripts/world_map.gd
 #, c-format
 msgid "%d circle"
 msgid_plural "%d circles"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/play_map.gd:477
-#: scripts/world_map.gd:147
+#: scripts/play_map.gd
+#: scripts/world_map.gd
 #, c-format
 msgid "Fishing: %s"
 msgstr ""
 
-#: scripts/play_map.gd:477
+#: scripts/play_map.gd
 msgid "Nothing to fish there yet."
 msgstr ""
 
-#: scripts/play_map.gd:482
-#: scripts/world_map.gd:133
+#: scripts/play_map.gd
+#: scripts/world_map.gd
 #, c-format
 msgid "Travel: %s"
 msgstr ""
 
-#: scripts/play_map.gd:484
-#: scripts/world_map.gd:135
+#: scripts/play_map.gd
+#: scripts/world_map.gd
 #, c-format
 msgid "Need %s (you have %s)"
 msgstr ""
 
-#: scripts/play_map.gd:513
+#: scripts/play_map.gd
 msgid "Sinoi is out of energy. Sleep first."
 msgstr ""
 
-#: scripts/play_map.gd:519
+#: scripts/play_map.gd
 #, c-format
 msgid "A trip costs %s; you have %s."
 msgstr ""
 
-#: scripts/play_map.gd:521
+#: scripts/play_map.gd
 msgid "Short on pearls? The Forway embassy lends."
 msgstr ""
 
-#: scripts/play_map.gd:582
-#: scripts/sinoi_screen.gd:75
+#: scripts/play_map.gd
+#: scripts/sinoi_screen.gd
 msgid "Energy"
 msgstr ""
 
-#: scripts/play_map.gd:612
+#: scripts/play_map.gd
 #, c-format
 msgid "Backpack: %d fish"
 msgid_plural "Backpack: %d fish"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/roundie_screen.gd:44
+#: scripts/roundie_screen.gd
 msgid "White Roundie"
 msgstr ""
 
-#: scripts/roundie_screen.gd:58
+#: scripts/roundie_screen.gd
 msgid "Rub its belly"
 msgstr ""
 
-#: scripts/roundie_screen.gd:110
+#: scripts/roundie_screen.gd
 msgid "Rrrrmmmm..."
 msgstr ""
 
-#: scripts/roundie_screen.gd:132
+#: scripts/roundie_screen.gd
 msgid "The shore is empty. White Roundies come up from Whiteland in winter."
 msgstr ""
 
-#: scripts/roundie_screen.gd:135
+#: scripts/roundie_screen.gd
 msgid "A White Roundie hauled itself onto the shore, all the way from Whiteland. It can't speak Vraki, but it eyes your backpack and points its snout at the sea."
 msgstr ""
 
-#: scripts/roundie_screen.gd:137
+#: scripts/roundie_screen.gd
 msgid "It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."
 msgstr ""
 
-#: scripts/roundie_screen.gd:139
+#: scripts/roundie_screen.gd
 #, c-format
 msgid "It will eat %d more fish today. The better the fish, the likelier it pays you back."
 msgid_plural "It will eat %d more fish today. The better the fish, the likelier it pays you back."
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/roundie_screen.gd:163
+#: scripts/roundie_screen.gd
 #, c-format
 msgid "Give: %s"
 msgstr ""
 
-#: scripts/roundie_screen.gd:170
+#: scripts/roundie_screen.gd
 msgid "Your backpack is empty. Go fishing and come back with something for it."
 msgstr ""
 
-#: scripts/roundie_screen.gd:171
+#: scripts/roundie_screen.gd
 msgid "Tap it to rub its belly."
 msgstr ""
 
-#: scripts/roundie_screen.gd:185
+#: scripts/roundie_screen.gd
 #, c-format
 msgid "It gulps the fish down, then nudges something across the sand to you: %s!"
 msgstr ""
 
-#: scripts/roundie_screen.gd:188
+#: scripts/roundie_screen.gd
 msgid "It gulps the fish down and rumbles happily."
 msgstr ""
 
-#: scripts/shark_screen.gd:97
+#: scripts/shark_screen.gd
 msgid "Paid in full. \"A pleasure doing business.\" By nightfall Itanema is home, safe."
 msgstr ""
 
-#: scripts/shark_screen.gd:101
+#: scripts/shark_screen.gd
 #, c-format
 msgid "\"Your girl's fine. For now. Pay us everything by %s, or you won't see her again.\""
 msgstr ""
 
-#: scripts/shark_screen.gd:102
-#: scripts/ui/danger_bar.gd:63
+#: scripts/shark_screen.gd
+#: scripts/ui/danger_bar.gd
 msgid "Today is the last day."
 msgstr ""
 
-#: scripts/shark_screen.gd:102
-#: scripts/ui/danger_bar.gd:63
+#: scripts/shark_screen.gd
+#: scripts/ui/danger_bar.gd
 #, c-format
 msgid "%d day left."
 msgid_plural "%d days left."
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/shark_screen.gd:106
+#: scripts/shark_screen.gd
 #, c-format
 msgid "You owe him %s"
 msgstr ""
 
-#: scripts/shark_screen.gd:111
+#: scripts/shark_screen.gd
 #, c-format
 msgid "Grows %d%% a day. All of it is due in %d day."
 msgid_plural "Grows %d%% a day. All of it is due in %d days."
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/shark_screen.gd:113
+#: scripts/shark_screen.gd
 #, c-format
 msgid "Grows %d%% a day. It's %d day late."
 msgid_plural "Grows %d%% a day. It's %d days late."
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/shark_screen.gd:120
+#: scripts/shark_screen.gd
 msgid "\"Need pearls? No questions, no shares. Just one signature, in blood.\""
 msgstr ""
 
-#: scripts/shark_screen.gd:121
+#: scripts/shark_screen.gd
 #, c-format
 msgid "One loan in this region, %d%% a day, signed in blood. Nothing is taken from your sales: pay it all back here within %d days."
 msgstr ""
 
-#: scripts/shark_screen.gd:133
+#: scripts/shark_screen.gd
 msgid "Nari Gel"
 msgstr ""
 
-#: scripts/shark_screen.gd:134
+#: scripts/shark_screen.gd
 #, c-format
 msgid "Fakes Sinoi's looks for %d night: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
 msgid_plural "Fakes Sinoi's looks for %d nights: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/shark_screen.gd:135
+#: scripts/shark_screen.gd
 #, c-format
 msgid "Buy Nari Gel: %s"
 msgstr ""
 
-#: scripts/shark_screen.gd:140
+#: scripts/shark_screen.gd
 #, c-format
 msgid "Other regions' sharks are owed %s."
 msgstr ""
 
-#: scripts/sinoi_screen.gd:28
+#: scripts/sinoi_screen.gd
 msgid "Sinoi"
 msgstr ""
 
-#: scripts/sinoi_screen.gd:72
+#: scripts/sinoi_screen.gd
 #, c-format
 msgid "%d / %d XP to level %d. A fish is %d XP, a Hash fish %d."
 msgstr ""
 
-#: scripts/sinoi_screen.gd:74
+#: scripts/sinoi_screen.gd
 #, c-format
 msgid "%d skill point to spend"
 msgid_plural "%d skill points to spend"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/sinoi_screen.gd:75
+#: scripts/sinoi_screen.gd
 #, c-format
 msgid "%d energy bars after a night's sleep (+%d a point)."
 msgstr ""
 
-#: scripts/sinoi_screen.gd:80
+#: scripts/sinoi_screen.gd
 msgid "Bartering"
 msgstr ""
 
-#: scripts/sinoi_screen.gd:80
+#: scripts/sinoi_screen.gd
 #, c-format
 msgid "Markets pay %d%% more; loan rates %d%% lower (a point: +%d%%, -%d%%)."
 msgstr ""
 
-#: scripts/sinoi_screen.gd:85
+#: scripts/sinoi_screen.gd
 msgid "A sense for where and when one more fish bites, and the weather one more day ahead, a point."
 msgstr ""
 
-#: scripts/sinoi_screen.gd:87
+#: scripts/sinoi_screen.gd
 #, c-format
 msgid "Known: %s."
 msgstr ""
 
-#: scripts/sinoi_screen.gd:90
+#: scripts/sinoi_screen.gd
 #, c-format
 msgid "Weather: %d day ahead."
 msgid_plural "Weather: %d days ahead."
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/sinoi_screen.gd:91
+#: scripts/sinoi_screen.gd
 msgid "Fish sense"
 msgstr ""
 
-#: scripts/sinoi_screen.gd:96
+#: scripts/sinoi_screen.gd
 msgid "Gifts from the White Roundies. Any market buys them."
 msgstr ""
 
-#: scripts/sinoi_screen.gd:100
+#: scripts/sinoi_screen.gd
 #, c-format
 msgid "%s ×%d: %s"
 msgstr ""
 
-#: scripts/skills.gd:170
+#: scripts/skills.gd
 msgid "day and night"
 msgstr ""
 
-#: scripts/skills.gd:170
+#: scripts/skills.gd
 msgid "by day"
 msgstr ""
 
-#: scripts/skills.gd:170
+#: scripts/skills.gd
 msgid "at night"
 msgstr ""
 
-#: scripts/skills.gd:177
+#: scripts/skills.gd
 #, c-format
 msgid "only at %s"
 msgstr ""
 
-#: scripts/sounds_screen.gd:32
+#: scripts/sounds_screen.gd
 msgid "Sounds"
 msgstr ""
 
-#: scripts/sounds_screen.gd:72
+#: scripts/sounds_screen.gd
 msgid "Music (loops)"
 msgstr ""
 
-#: scripts/sounds_screen.gd:75
-#: scripts/ui/settings_panel.gd:19
+#: scripts/sounds_screen.gd
+#: scripts/ui/settings_panel.gd
 msgid "Sound effects"
 msgstr ""
 
-#: scripts/sounds_screen.gd:78
+#: scripts/sounds_screen.gd
 msgid "Fight box (made in code)"
 msgstr ""
 
-#: scripts/sounds_screen.gd:89
+#: scripts/sounds_screen.gd
 #, c-format
 msgid "Tap to listen. AI %d · WIP %d · Done %d"
 msgstr ""
 
-#: scripts/sounds_screen.gd:131
+#: scripts/sounds_screen.gd
 msgid "Stopped."
 msgstr ""
 
-#: scripts/sounds_screen.gd:135
+#: scripts/sounds_screen.gd
 #, c-format
 msgid "Playing %s (loops)"
 msgstr ""
 
-#: scripts/sounds_screen.gd:138
-#: scripts/sounds_screen.gd:142
+#: scripts/sounds_screen.gd
 #, c-format
 msgid "Played %s"
 msgstr ""
 
-#: scripts/support_screen.gd:53
+#: scripts/support_screen.gd
 msgid "The cast of A Husband Out of This World, bowing under the title"
 msgstr ""
 
-#: scripts/support_screen.gd:55
+#: scripts/support_screen.gd
 msgid "Read it free"
 msgstr ""
 
-#: scripts/support_screen.gd:55
+#: scripts/support_screen.gd
 msgid "eBooks on Amazon"
 msgstr ""
 
-#: scripts/support_screen.gd:58
+#: scripts/support_screen.gd
 msgid "Deovandski on a throne, in a yellow dragon robe, between two attendants in blue"
 msgstr ""
 
-#: scripts/support_screen.gd:60
+#: scripts/support_screen.gd
 msgid "deovandski.com"
 msgstr ""
 
-#: scripts/support_screen.gd:60
+#: scripts/support_screen.gd
 msgid "Wizard Deo Solutions"
 msgstr ""
 
-#: scripts/touch_test.gd:66
+#: scripts/touch_test.gd
 msgid "Demo"
 msgstr ""
 
-#: scripts/touch_test.gd:115
+#: scripts/touch_test.gd
 #, c-format
 msgid "%d finger"
 msgid_plural "%d fingers"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/touch_test.gd:117
+#: scripts/touch_test.gd
 #, c-format
 msgid "Difficulty %d/10 - %s"
 msgstr ""
 
-#: scripts/touch_test.gd:134
+#: scripts/touch_test.gd
 msgid "No demo for this mode yet"
 msgstr ""
 
-#: scripts/touch_test.gd:171
+#: scripts/touch_test.gd
 #, c-format
 msgid "Caught in %.1f s"
 msgstr ""
 
-#: scripts/touch_test.gd:173
+#: scripts/touch_test.gd
 #, c-format
 msgid "Accuracy %d%%"
 msgstr ""
 
-#: scripts/touch_test.gd:174
+#: scripts/touch_test.gd
 msgid "Caught!"
 msgstr ""
 
-#: scripts/touch_test.gd:176
-#: scripts/trip_screen.gd:196
+#: scripts/touch_test.gd
+#: scripts/trip_screen.gd
 msgid "It got away"
 msgstr ""
 
-#: scripts/touch_test.gd:198
+#: scripts/touch_test.gd
 #, c-format
 msgid "Caught %d  Lost %d"
 msgstr ""
 
-#: scripts/trip_screen.gd:147
+#: scripts/trip_screen.gd
 #, c-format
 msgid "Bag %d/%d"
 msgstr ""
 
-#: scripts/trip_screen.gd:168
+#: scripts/trip_screen.gd
 msgid "Something's biting!"
 msgstr ""
 
-#: scripts/trip_screen.gd:170
+#: scripts/trip_screen.gd
 #, c-format
 msgid "%d energy bar left"
 msgid_plural "%d energy bars left"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/trip_screen.gd:238
+#: scripts/trip_screen.gd
 #, c-format
 msgid "+%d XP. Level up! Level %d"
 msgstr ""
 
-#: scripts/trip_screen.gd:241
+#: scripts/trip_screen.gd
 #, c-format
 msgid "+%d XP"
 msgstr ""
 
-#: scripts/trip_screen.gd:243
+#: scripts/trip_screen.gd
 #, c-format
 msgid "Worth about %s"
 msgstr ""
 
-#: scripts/trip_screen.gd:244
+#: scripts/trip_screen.gd
 msgid "Keep"
 msgstr ""
 
-#: scripts/trip_screen.gd:301
+#: scripts/trip_screen.gd
 msgid "Out of energy"
 msgstr ""
 
-#: scripts/trip_screen.gd:302
+#: scripts/trip_screen.gd
 #, c-format
 msgid "%d fish caught this trip"
 msgid_plural "%d fish caught this trip"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/trip_screen.gd:303
+#: scripts/trip_screen.gd
 #, c-format
 msgid "Backpack: %d/%d cells"
 msgstr ""
 
-#: scripts/trip_screen.gd:304
+#: scripts/trip_screen.gd
 msgid "To the market"
 msgstr ""
 
-#: scripts/ui/calendar_day_panel.gd:27
+#: scripts/ui/calendar_day_panel.gd
 #, c-format
 msgid "%s, the rest day"
 msgstr ""
 
-#: scripts/ui/calendar_day_panel.gd:29
+#: scripts/ui/calendar_day_panel.gd
 #, c-format
 msgid "Today. %s"
 msgstr ""
 
-#: scripts/ui/calendar_day_panel.gd:32
+#: scripts/ui/calendar_day_panel.gd
 #, c-format
 msgid "The White Roundie festival in %s."
 msgstr ""
 
-#: scripts/ui/calendar_day_panel.gd:44
+#: scripts/ui/calendar_day_panel.gd
 #, c-format
 msgid "%s at %s"
 msgstr ""
 
-#: scripts/ui/calendar_day_panel.gd:61
+#: scripts/ui/calendar_day_panel.gd
 #, c-format
 msgid "Fish sense: %s at %s. %s"
 msgstr ""
 
-#: scripts/ui/calendar_day_panel.gd:66
+#: scripts/ui/calendar_day_panel.gd
 msgid "Still ahead. More Fish sense lets Sinoi feel the weather further ahead."
 msgstr ""
 
-#: scripts/ui/calendar_day_panel.gd:69
+#: scripts/ui/calendar_day_panel.gd
 msgid "No fish caught."
 msgstr ""
 
-#: scripts/ui/calendar_day_panel.gd:71
+#: scripts/ui/calendar_day_panel.gd
 #, c-format
 msgid "%d fish caught:"
 msgid_plural "%d fish caught:"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/ui/calendar_day_panel.gd:85
+#: scripts/ui/calendar_day_panel.gd
 #, c-format
 msgid "%s, %s, %.1f cm"
 msgstr ""
 
-#: scripts/ui/calendar_day_panel.gd:87
+#: scripts/ui/calendar_day_panel.gd
 msgid "(night)"
 msgstr ""
 
-#: scripts/ui/danger_bar.gd:61
+#: scripts/ui/danger_bar.gd
 msgid "The loan sharks hold Itanema."
 msgstr ""
 
-#: scripts/ui/danger_bar.gd:62
+#: scripts/ui/danger_bar.gd
 #, c-format
 msgid "Pay them everything you owe by %s, or you'll never see her again."
 msgstr ""
 
-#: scripts/ui/danger_bar.gd:69
+#: scripts/ui/danger_bar.gd
 #, c-format
 msgid "Loan sharks: danger %s."
 msgstr ""
 
-#: scripts/ui/danger_bar.gd:74
+#: scripts/ui/danger_bar.gd
 #, c-format
 msgid "Nothing yet: the first loan is due in %d day."
 msgid_plural "Nothing yet: the first loan is due in %d days."
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/ui/danger_bar.gd:76
+#: scripts/ui/danger_bar.gd
 #, c-format
 msgid "Tonight's chance they go for Itanema: %d%%."
 msgstr ""
 
-#: scripts/ui/danger_bar.gd:79
+#: scripts/ui/danger_bar.gd
 #, c-format
 msgid "Nari Gel hides him %d more night."
 msgid_plural "Nari Gel hides him %d more nights."
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/ui/danger_bar.gd:88
+#: scripts/ui/danger_bar.gd
 msgid "low"
 msgstr ""
 
-#: scripts/ui/danger_bar.gd:90
+#: scripts/ui/danger_bar.gd
 msgid "medium"
 msgstr ""
 
-#: scripts/ui/danger_bar.gd:92
+#: scripts/ui/danger_bar.gd
 msgid "high"
 msgstr ""
 
-#: scripts/ui/danger_bar.gd:93
+#: scripts/ui/danger_bar.gd
 msgid "none yet"
 msgstr ""
 
-#: scripts/ui/difficulty_slider.gd:51
-#: scripts/ui/difficulty_slider.gd:61
+#: scripts/ui/difficulty_slider.gd
 msgid "Easy"
 msgstr ""
 
-#: scripts/ui/difficulty_slider.gd:52
-#: scripts/ui/difficulty_slider.gd:64
+#: scripts/ui/difficulty_slider.gd
 msgid "Hard"
 msgstr ""
 
-#: scripts/ui/festival_notice.gd:24
+#: scripts/ui/festival_notice.gd
 #, c-format
 msgid "Word from %s"
 msgstr ""
 
-#: scripts/ui/festival_notice.gd:25
+#: scripts/ui/festival_notice.gd
 #, c-format
 msgid "The White Roundies are coming up from Whiteland, and %s holds a festival for their arrival."
 msgstr ""
 
-#: scripts/ui/festival_notice.gd:26
+#: scripts/ui/festival_notice.gd
 #, c-format
 msgid "From %s, for %d days."
 msgstr ""
 
-#: scripts/ui/festival_notice.gd:27
+#: scripts/ui/festival_notice.gd
 #, c-format
 msgid "%d day to go."
 msgid_plural "%d days to go."
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/ui/festival_notice.gd:28
+#: scripts/ui/festival_notice.gd
 msgid "During the festival a White Roundie is always on the shore there, eats more fish, and pays you back more often."
 msgstr ""
 
-#: scripts/ui/money.gd:84
+#: scripts/ui/money.gd
 msgid "Pearl"
 msgstr ""
 
-#: scripts/ui/money.gd:86
+#: scripts/ui/money.gd
 msgid "Amethyst"
 msgstr ""
 
-#: scripts/ui/money.gd:88
+#: scripts/ui/money.gd
 msgid "Aquamarine"
 msgstr ""
 
-#: scripts/ui/money.gd:90
+#: scripts/ui/money.gd
 msgid "Sapphire"
 msgstr ""
 
-#: scripts/ui/money_info.gd:90
+#: scripts/ui/money_info.gd
 #, c-format
 msgid "%d pearl in all"
 msgid_plural "%d pearls in all"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/ui/money_info.gd:91
+#: scripts/ui/money_info.gd
 msgid "Exchange rates"
 msgstr ""
 
-#: scripts/ui/money_info.gd:105
+#: scripts/ui/money_info.gd
 msgid "Tap to close"
 msgstr ""
 
-#: scripts/ui/settings_gear.gd:17
-#: scripts/ui/settings_panel.gd:17
+#: scripts/ui/settings_gear.gd
+#: scripts/ui/settings_panel.gd
 msgid "Settings"
 msgstr ""
 
-#: scripts/ui/settings_panel.gd:18
+#: scripts/ui/settings_panel.gd
 msgid "Music"
 msgstr ""
 
-#: scripts/ui/settings_panel.gd:59
+#: scripts/ui/settings_panel.gd
 msgid "Off"
 msgstr ""
 
-#: scripts/ui/share_link.gd:55
+#: scripts/ui/share_link.gd
 msgid "Link copied. Paste it in a message or a post."
 msgstr ""
 
-#: scripts/ui/status_lights.gd:36
+#: scripts/ui/status_lights.gd
 msgid "Illustrator WIP"
 msgstr ""
 
-#: scripts/ui/status_lights.gd:38
+#: scripts/ui/status_lights.gd
 msgid "Done!"
 msgstr ""
 
-#: scripts/ui/status_lights.gd:39
+#: scripts/ui/status_lights.gd
 msgid "AI"
 msgstr ""
 
-#: scripts/ui/ui_parts.gd:76
+#: scripts/ui/ui_parts.gd
 msgid "Copy"
 msgstr ""
 
-#: scripts/world_map.gd:44
+#: scripts/world_map.gd
 #, c-format
 msgid "+%s (test)"
 msgstr ""
 
-#: scripts/world_map.gd:98
+#: scripts/world_map.gd
 msgid "Tap a place to see the way there."
 msgstr ""
 
-#: scripts/world_map.gd:107
+#: scripts/world_map.gd
 msgid "You are here"
 msgstr ""
 
-#: scripts/world_map.gd:113
-#: scripts/world_map.gd:120
+#: scripts/world_map.gd
 msgid "Can't go there"
 msgstr ""
 
-#: scripts/world_map.gd:119
+#: scripts/world_map.gd
 msgid "No road or sea lane leads there."
 msgstr ""
 
-#: scripts/world_map.gd:147
+#: scripts/world_map.gd
 msgid "No fishing spot here yet"
 msgstr ""
 

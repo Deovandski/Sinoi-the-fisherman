@@ -46,7 +46,9 @@ def collect() -> dict:
 
     def add(msgid, plural, ref):
         if msgid:
-            found.setdefault((msgid, plural), []).append(ref)
+            refs = found.setdefault((msgid, plural), [])
+            if ref not in refs:
+                refs.append(ref)
 
     for path in sorted((GAME / "scripts").rglob("*.gd")):
         rel = path.relative_to(GAME).as_posix()
@@ -56,7 +58,10 @@ def collect() -> dict:
             for pattern, plural in CALLS:
                 for m in pattern.finditer(line):
                     # GDScript and gettext escape strings the same way (\n, \", \\), so the literal is the msgid.
-                    add(m.group(1), m.group(2) if plural else None, f"#: {rel}:{number}")
+                    # The file only, no line number (issue #200): a line number
+                    # changes whenever code above it moves, so every PR rewrote
+                    # the POT and two open PRs always conflicted in it.
+                    add(m.group(1), m.group(2) if plural else None, f"#: {rel}")
 
     def data(name):
         return json.loads((GAME / "data" / name).read_text(encoding="utf-8"))
