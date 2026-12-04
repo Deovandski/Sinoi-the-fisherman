@@ -70,6 +70,7 @@ func go_back() -> bool:
 	for c in get_children():
 		if c is RoadEventCard or c is LandGameRun:
 			c.queue_free()
+			Sound.unscratch()
 			return true
 	return false
 
@@ -117,7 +118,10 @@ func _play() -> void:
 	var e := RoadEvents.event(id)
 	var choices: Array = (e.get("choices", []) as Array).duplicate()
 	choices.append({"slip": true})
+	if not RoadEvents.is_good(e):
+		Sound.scratch()   # as on the road (issue #255)
 	card.show_event(e, choices)
+	card.done.connect(Sound.unscratch, CONNECT_ONE_SHOT)
 	card.chosen.connect(func(choice: Dictionary): _on_choice(card, e, choice), CONNECT_ONE_SHOT)
 
 

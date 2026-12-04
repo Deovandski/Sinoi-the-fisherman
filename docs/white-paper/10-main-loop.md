@@ -106,8 +106,16 @@ Placeholder chiptune sound, made by `tools/sound_gen.py` (square, triangle and n
   - `world`: the map, the market, the loan sharks, the inn and every other menu outside fishing and the main menu (other screens keep the map's music playing).
   - `day` and `night`: day and night fishing.
   - `inn`: the inn, for the tracks Deo labelled "night/inn".
+  - `road`: the journey between towns and its land games ([#257](https://github.com/Deovandski/Sinoi-the-fisherman/issues/257): "yes"). Until Deo tags tracks `road`, it plays the `any` ones, like `world`.
   - `any`: anywhere but the main menu (Deo: "The ones I did not label night can go anywhere randomly"). "Blue Scales (slow)", "Fishing for a Future" and "Pequenos e Grandes Peixes" are `any`; "Sincera" is `night`; "Sway do Banjo" and "Sincera Too" are `night` and `inn`.
   - A vibe plays its tracks and the `any` ones in a random order, each fading into the next, never the same one twice in a row. A vibe can be narrowed to a place or season (`world_winter`, `night_sanbi_summer`): `Sound.music_for()` uses the closest that has tracks. Deo is making more for each vibe; the sound effects stay placeholders for now.
+
+- **Between screens** ([#255](https://github.com/Deovandski/Sinoi-the-fisherman/issues/255); Deovandski, 2026-12-04, answering on #259):
+  - **The song keeps going** when the new screen's vibe has the track that's playing: the map, a trip, the market and the road share the `any` tracks. "Fair."
+  - **A real crossfade:** a new track fades in over 1.5 s while the old one fades out, on two players with an equal-power curve (cos and sin), so there's no dip and no silence between them. Within a vibe, the next track starts 1.5 s before the last one ends. "Yes."
+  - **Coming back to a vibe** starts a track over; it doesn't pick up where it left off. "I agree."
+  - **Trouble on the road** (Deo: "When 'bad' random events on the road happens have the sound effect of music scratch to a halt and fade out. When the event is done, fade in and continue"): a record scratch (a placeholder `scratch` effect), and the track slows and fades to a stop. After the event, the same track fades back in where it stopped. Good events (`good` in `road_events.json`) don't stop it. Debug › Road events does the same.
+  - Code: `scripts/autoload/audio.gd` (`scratch()`, `unscratch()`), `Sound.scratch()`; tests in `test_sounds.gd`.
 
 ![Debug with the Music and Sound switches, and Debug › Sounds.](img/2026-12-02-sounds.png)
 

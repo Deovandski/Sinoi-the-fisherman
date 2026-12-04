@@ -48,6 +48,31 @@ func _init() -> void:
 	audio.stop_music()
 	await create_timer(AudioScript.FADE + 0.4).timeout
 	_check(not audio._music.playing and audio.current_track() == "", "stopping the music mid cross-fade keeps it stopped")
+	# Issue #255: keep the song, cross-fade, scratch.
+	audio.music("title")
+	await create_timer(AudioScript.FADE + 0.3).timeout
+	var song: String = audio.now_playing()
+	var player: AudioStreamPlayer = audio._music
+	audio.music("world")
+	await process_frame
+	_check(song == "blue-scales-slow" and audio.now_playing() == song and audio._music == player and player.playing, "the map keeps the main menu's song: the world shares it (%s)" % song)
+	audio.music("sincera")
+	await process_frame
+	_check(audio._music != player and audio._music.playing and player.playing, "a new track cross-fades in while the old one fades out")
+	await create_timer(AudioScript.FADE + 0.3).timeout
+	_check(not player.playing and audio.now_playing() == "sincera" and is_equal_approx(audio._music.volume_db, AudioScript.LEVEL_DB), "then the old one stops and the new one is at full level")
+	_check(is_equal_approx(db_to_linear(AudioScript._level(sin(PI / 4))) ** 2 + db_to_linear(AudioScript._level(cos(PI / 4))) ** 2, db_to_linear(AudioScript.LEVEL_DB) ** 2), "equal power: half way through, the two together are as loud as one")
+	audio.scratch()
+	await create_timer(0.7).timeout
+	_check(audio.is_scratched() and audio._music.stream_paused, "trouble on the road scratches the music to a stop")
+	var where: float = audio._music.get_playback_position()
+	audio.unscratch()
+	await create_timer(AudioScript.FADE + 0.3).timeout
+	_check(not audio.is_scratched() and audio._music.playing and not audio._music.stream_paused and is_equal_approx(audio._music.pitch_scale, 1.0) and audio.now_playing() == "sincera", "after it, the same track fades back in where it stopped (at %.1f s)" % where)
+	audio.scratch()
+	audio.music("night")
+	_check(not audio.is_scratched() and not audio._music.stream_paused, "a new screen's music ends a scratch at once")
+	audio.stop_music()
 	# Deo's soundtrack (issue #182): every track in music.json exists in
 	# assets/music, every file there is in music.json, and the vibes pick
 	# the right ones.
