@@ -1,16 +1,15 @@
 extends FightMode
 ## Wave Ride (issue #168, Tiny Wings style; chapter 11): in a storm Sinoi's
-## skiff rides the swell while the fish pulls. Two boxes on the left, one
-## above the other (Deo's playtest, #177): follow the wave with a finger
-## there. The bottom box dives (heavy: faster down the slopes, and it keeps
-## the skiff on the water); the top box eases off (light: slower down the
-## slopes, easier up them, and it floats in the air). The box to use next
-## glows. Fly off a crest and land along the far side's downslope to fill
-## the meter; landing against a wave, or slowing to a crawl, drains it.
+## skiff rides the swell while the fish pulls. Press the dive box at the
+## bottom left (Deo's playtests, #177 and #180) to dive: the skiff gets
+## heavy, faster down the slopes, and stays on the water. Let go to fly off
+## a crest. The box glows when it's time to dive. Land along the far side's
+## downslope to fill the meter; landing against a wave, or slowing to a
+## crawl, drains it.
 
 const SKIFF_X := 0.45
 const BOX_W := 26.0
-enum { EASE = -1, NONE = 0, DIVE = 1 }
+enum { NONE = 0, DIVE = 1 }
 
 var x := 0.0          # world position of the skiff
 var vx := 60.0
@@ -42,17 +41,15 @@ func _start() -> void:
 	y = h(x)
 
 
-## The two boxes on the left: ease off (top) and dive (bottom).
-func box(which: int) -> Rect2:
+## The dive box, bottom left (the ease-off box above it was removed, #180).
+func box() -> Rect2:
 	var half := side / 2.0
-	return Rect2(1.0, 1.0 if which == EASE else half + 1.0, BOX_W, half - 2.0)
+	return Rect2(1.0, half + 1.0, BOX_W, half - 2.0)
 
 
-## Which box a finger is in (a little past the boxes still counts).
+## Whether a finger is on the dive box (a little round it still counts).
 func control_at(at: Vector2) -> int:
-	if at.x > BOX_W + 8.0:
-		return NONE
-	return EASE if at.y < side / 2.0 else DIVE
+	return DIVE if box().grow(8.0).has_point(at) else NONE
 
 
 ## How heavy the skiff is for a control, on the water or in the air.
@@ -60,8 +57,6 @@ static func weight(ctrl: int, in_air: bool) -> float:
 	match ctrl:
 		DIVE:
 			return 2.5 if in_air else 2.4
-		EASE:
-			return 0.6 if in_air else 0.55
 	return 1.0
 
 
@@ -133,25 +128,18 @@ func has_autoplay() -> bool:
 	return true
 
 
-## The box to use now: dive going downhill, ease off going up; in the air,
-## try the rest of the flight both ways and keep whichever lands smoother;
+## Whether to dive now: going downhill, yes; in the air, try the rest of
+## the flight both ways and keep whichever lands smoother;
 ## at a crest that would end in a bad landing, dive to stay down.
 func advice() -> int:
 	if air:
-		var best := NONE
-		var best_err := _landing_error(NONE)
-		for c in [DIVE, EASE]:
-			var err := _landing_error(c)
-			if err < best_err - 0.02:
-				best = c
-				best_err = err
-		return best
+		return DIVE if _landing_error(DIVE) < _landing_error(NONE) - 0.02 else NONE
 	if slope(x) > 0.02:
 		return DIVE
 	if vy_needed(x) > num("gravity", 220.0) and absf(slope(x)) < 0.2:
 		var x1 := x + vx / 60.0
 		var v1 := (h(x1) - h(x)) * 60.0
-		var err := minf(minf(_landing_error(DIVE, 0.0, x1, h(x1), v1), _landing_error(EASE, 0.0, x1, h(x1), v1)), _landing_error(NONE, 0.0, x1, h(x1), v1))
+		var err := minf(_landing_error(DIVE, 0.0, x1, h(x1), v1), _landing_error(NONE, 0.0, x1, h(x1), v1))
 		if err > num("landing", 0.35) * 0.8:
 			return DIVE
 	return NONE
@@ -159,7 +147,7 @@ func advice() -> int:
 
 func autoplay(_delta: float) -> Dictionary:
 	var c := advice()
-	return {"fingers": {0: box(c).get_center()} if c != NONE else {}}
+	return {"fingers": {0: box().get_center()} if c != NONE else {}}
 
 
 ## How far off the wave's angle the skiff lands if it holds (or not) from now on.
@@ -194,19 +182,16 @@ func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
 	canvas.draw_colored_polygon(PackedVector2Array([p - d * 7.0 - n * 2.0, p + d * 7.0 - n * 2.0, p + d * 4.0 - n * 5.0, p - d * 5.0 - n * 5.0]), Color("8f563b"))
 	canvas.draw_line(p - n * 5.0, p - n * 12.0, WHITE, 1.0)
 	FightMode.text(canvas, Vector2(side - 16.0, 6.0), "%d" % int(vx), WHITE if vx >= num("crawl", 40.0) else RED)
-	# The two boxes: ease off (top) and dive (bottom). The one to use glows.
-	var next := advice()
-	for which in [EASE, DIVE]:
-		var r := box(which)
-		var on: bool = control == which
-		var hint: bool = which == next
-		canvas.draw_rect(r, Color(0, 0, 0, 0.35 if not on else 0.15))
-		var glow := 0.35 + (0.35 + sin(time * 8.0) * 0.25 if hint else 0.0)
-		canvas.draw_rect(r, Color(GOLD if hint else WHITE, 1.0 if on else glow), false, 1.0)
-		var c := r.get_center()
-		var dir := -1.0 if which == EASE else 1.0
-		var col := Color(GOLD if hint else WHITE, 0.9 if on or hint else 0.5)
-		for k in 2:
-			var tip := c + Vector2(0, dir * (2.0 + k * 5.0))
-			canvas.draw_line(tip, tip - Vector2(4, dir * 4.0), col, 1.0)
-			canvas.draw_line(tip, tip - Vector2(-4, dir * 4.0), col, 1.0)
+	# The dive box, bottom left: it glows when it's time to dive.
+	var r := box()
+	var on: bool = control == DIVE
+	var hint: bool = advice() == DIVE
+	canvas.draw_rect(r, Color(0, 0, 0, 0.35 if not on else 0.15))
+	var glow := 0.35 + (0.35 + sin(time * 8.0) * 0.25 if hint else 0.0)
+	canvas.draw_rect(r, Color(GOLD if hint else WHITE, 1.0 if on else glow), false, 1.0)
+	var c := r.get_center()
+	var col := Color(GOLD if hint else WHITE, 0.9 if on or hint else 0.5)
+	for k in 2:
+		var tip := c + Vector2(0, 2.0 + k * 5.0)
+		canvas.draw_line(tip, tip - Vector2(4, 4.0), col, 1.0)
+		canvas.draw_line(tip, tip - Vector2(-4, 4.0), col, 1.0)

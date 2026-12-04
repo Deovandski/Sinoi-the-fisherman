@@ -3,8 +3,13 @@ extends FightMode
 ## through the ice. Move your finger up and down to jig: the flasher's
 ## fish mark creeps in towards the lure. When the rod tip flashes, flick up
 ## hard to set the hook (a flick at any other time spooks it). Then hold to
-## reel and let go to ease off, keeping the line gauge in the green until
-## the fish is up. Too much tension snaps the line.
+## reel and let go to ease off until the fish is up; too much tension snaps
+## the line.
+##
+## A vinyl track on the right shows what to do (Deo's playtest, #180, in
+## place of the fixed line gauge): its grooves slide up and down in the jig's
+## rhythm, only up when the flick is coming, and with the reel; and it says
+## "Slow" or "Faster" when your jig or your reeling needs it.
 
 enum Phase { JIG, FLASH, REEL }
 
@@ -19,6 +24,9 @@ var _last_dir := 0.0
 var _speed := 0.0         # the finger's up/down speed (px/s, up is negative)
 var _pull := 0.0
 var _idle := 0.0
+var advice := ""          # "slower", "faster" or "" (shown on the track)
+var _groove := 0.0        # how far the track's grooves have slid
+var _since_jig := 0.0
 var _bot_t := 0.0
 var _bot_y := 60.0
 
@@ -46,12 +54,22 @@ func _step(delta: float, fingers: Dictionary) -> float:
 		_last = Vector2.INF
 		_speed = 0.0
 	var flick := _speed < -num("flick", 320.0)
+	advice = ""
 	match phase:
 		Phase.JIG:
+			_groove += sin(time * 6.0) * 30.0 * delta
 			interest = maxf(interest - num("fade", 0.08) * delta, 0.0)
+			_since_jig += delta
+			var too_fast := absf(_speed) > num("jig_max", 260.0) and not flick
 			if jigged > 0.0:
-				interest = minf(interest + num("jig", 0.09), 1.0)
+				_since_jig = 0.0
+				if not too_fast:
+					interest = minf(interest + num("jig", 0.09), 1.0)
 				_idle = 0.0
+			if too_fast:
+				advice = "slower"
+			elif _since_jig > 0.7:
+				advice = "faster"
 			if flick and interest > 0.05:
 				out += _spooked()
 			elif interest >= 1.0:
@@ -66,6 +84,7 @@ func _step(delta: float, fingers: Dictionary) -> float:
 				sfx("miss")
 				out -= num("drain", 0.08) * 0.5
 		Phase.FLASH:
+			_groove -= 40.0 * delta
 			if _flash_in > 0.0:
 				_flash_in -= delta
 				if flick:
@@ -89,6 +108,11 @@ func _step(delta: float, fingers: Dictionary) -> float:
 			tension = clampf(tension, 0.0, 1.0)
 			var g := green()
 			var inside := tension >= g.x and tension <= g.y
+			_groove -= (60.0 if reeling else 10.0) * delta
+			if tension > g.y:
+				advice = "slower"
+			elif tension < g.x:
+				advice = "faster"
 			judge(1.0 if inside else 0.0, delta)
 			if inside and reeling:
 				landed += delta / num("reel_time", 3.0)
@@ -165,14 +189,35 @@ func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
 	if flashing():
 		canvas.draw_circle(tip, 4.0, GOLD)
 		text(canvas, Vector2(side * 0.71, side * 0.3), tr("Flick!"), GOLD, 8)
-	# The line gauge, right: the green band, and the tension.
-	var gx := side - 10.0
-	var top := side * 0.25
-	var h := side * 0.65
-	canvas.draw_rect(Rect2(gx, top, 5, h), Color(0, 0, 0, 0.45))
-	var g := green()
-	canvas.draw_rect(Rect2(gx, top + h * (1.0 - g.y), 5, h * (g.y - g.x)), Color(GREEN, 0.5))
+	# The vinyl track, right: grooves sliding the way to move, and advice.
+	var tr_rect := track()
+	canvas.draw_rect(tr_rect, Color("181425"))
+	var y0 := fposmod(_groove, 4.0)
+	var gy := tr_rect.position.y + y0
+	while gy < tr_rect.end.y:
+		canvas.draw_line(Vector2(tr_rect.position.x + 1.0, gy), Vector2(tr_rect.end.x - 1.0, gy), Color(1, 1, 1, 0.12), 1.0)
+		gy += 4.0
+	# A sheen down the middle, like light on a record.
+	canvas.draw_line(Vector2(tr_rect.get_center().x - 2.0, tr_rect.position.y), Vector2(tr_rect.get_center().x - 2.0, tr_rect.end.y), Color(1, 1, 1, 0.1), 2.0)
+	var up_only := phase == Phase.FLASH
+	var going_up := up_only or (phase == Phase.REEL) or sin(time * 6.0) > 0.0
+	var mid := tr_rect.get_center()
+	var col := GOLD if up_only else Color(WHITE, 0.8)
+	for k in 3:
+		var chev := mid + Vector2(0, (k - 1) * 12.0 + (-3.0 if going_up else 3.0))
+		var d := -1.0 if going_up else 1.0
+		canvas.draw_line(chev, chev - Vector2(4, d * 4.0), col, 1.0)
+		canvas.draw_line(chev, chev - Vector2(-4, d * 4.0), col, 1.0)
+	var border := GOLD if up_only else (GREEN if advice == "" else RED)
+	canvas.draw_rect(tr_rect, Color(border, 0.7), false, 1.0)
+	if advice == "slower":
+		text(canvas, Vector2(mid.x - 2.0, tr_rect.end.y - 4.0), tr("Slow"), RED, 7)
+	elif advice == "faster":
+		text(canvas, Vector2(mid.x - 2.0, tr_rect.end.y - 4.0), tr("Faster"), GOLD, 7)
 	if phase == Phase.REEL:
-		var ty := top + h * (1.0 - tension)
-		canvas.draw_line(Vector2(gx - 3, ty), Vector2(gx + 8, ty), WHITE, 2.0)
 		progress_arc(canvas, c, r + 4.0, landed, GOLD, 2.0)
+
+
+## The vinyl track down the right side.
+func track() -> Rect2:
+	return Rect2(side - 22.0, side * 0.18, 18.0, side * 0.78)

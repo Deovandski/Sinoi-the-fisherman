@@ -518,12 +518,12 @@ msgid "Good"
 msgstr ""
 
 #: scripts/fight/modes/cast_length.gd:70
-#: scripts/fight/modes/slingshot_cast.gd:94
+#: scripts/fight/modes/slingshot_cast.gd:104
 msgid "Perfect!"
 msgstr ""
 
 #: scripts/fight/modes/cast_length.gd:70
-#: scripts/fight/modes/slingshot_cast.gd:94
+#: scripts/fight/modes/slingshot_cast.gd:104
 msgid "In!"
 msgstr ""
 
@@ -536,7 +536,7 @@ msgid "Too long"
 msgstr ""
 
 #: scripts/fight/modes/cast_length.gd:92
-#: scripts/fight/modes/slingshot_cast.gd:79
+#: scripts/fight/modes/slingshot_cast.gd:89
 msgid "It swam off"
 msgstr ""
 
@@ -553,7 +553,7 @@ msgid "Turn the coral!"
 msgstr ""
 
 #: scripts/fight/modes/crab_thieves.gd:47
-msgid "Bait stolen!"
+msgid "A bite out of your fish!"
 msgstr ""
 
 #: scripts/fight/modes/crab_thieves.gd:61
@@ -593,7 +593,7 @@ msgstr ""
 
 #: scripts/fight/modes/harpoon_swing.gd:50
 #: scripts/fight/modes/shadow_taps.gd:46
-#: scripts/fight/modes/slingshot_cast.gd:99
+#: scripts/fight/modes/slingshot_cast.gd:109
 msgid "Missed"
 msgstr ""
 
@@ -601,74 +601,57 @@ msgstr ""
 msgid "It dove!"
 msgstr ""
 
-#: scripts/fight/modes/ice_jig.gd:65
+#: scripts/fight/modes/ice_jig.gd:83
 msgid "Nothing's interested"
 msgstr ""
 
-#: scripts/fight/modes/ice_jig.gd:80
+#: scripts/fight/modes/ice_jig.gd:99
 #: scripts/fight/modes/reef_slide.gd:113
 msgid "Hooked!"
 msgstr ""
 
-#: scripts/fight/modes/ice_jig.gd:98
+#: scripts/fight/modes/ice_jig.gd:122
 msgid "Snap!"
 msgstr ""
 
-#: scripts/fight/modes/ice_jig.gd:104
+#: scripts/fight/modes/ice_jig.gd:128
 msgid "Up through the ice!"
 msgstr ""
 
-#: scripts/fight/modes/ice_jig.gd:114
+#: scripts/fight/modes/ice_jig.gd:138
 msgid "Spooked it"
 msgstr ""
 
-#: scripts/fight/modes/ice_jig.gd:167
+#: scripts/fight/modes/ice_jig.gd:191
 msgid "Flick!"
 msgstr ""
 
-#: scripts/fight/modes/knot_tying.gd:52
-msgid "One wrap too many"
+#: scripts/fight/modes/ice_jig.gd:214
+msgid "Slow"
 msgstr ""
 
-#: scripts/fight/modes/knot_tying.gd:60
+#: scripts/fight/modes/ice_jig.gd:216
+msgid "Faster"
+msgstr ""
+
+#: scripts/fight/modes/knot_tying.gd:61
 msgid "A neat knot!"
 msgstr ""
 
-#: scripts/fight/modes/knot_tying.gd:72
+#: scripts/fight/modes/knot_tying.gd:73
 msgid "Too slow"
 msgstr ""
 
-#: scripts/fight/modes/knot_tying.gd:85
+#: scripts/fight/modes/knot_tying.gd:84
 msgid "Slipped"
 msgstr ""
 
-#: scripts/fight/modes/knot_tying.gd:97
-msgid "Not enough wraps"
-msgstr ""
-
-#: scripts/fight/modes/knot_tying.gd:125
+#: scripts/fight/modes/knot_tying.gd:108
 msgid "Trace the knot"
-msgstr ""
-
-#: scripts/fight/modes/knot_tying.gd:133
-#, c-format
-msgid "Wrap it %d times"
 msgstr ""
 
 #: scripts/fight/modes/leap_hold.gd:71
 msgid "Back into the wave!"
-msgstr ""
-
-#: scripts/fight/modes/leaping_catch.gd:39
-msgid "Splash! It got back in"
-msgstr ""
-
-#: scripts/fight/modes/leaping_catch.gd:55
-msgid "Perfect grab!"
-msgstr ""
-
-#: scripts/fight/modes/leaping_catch.gd:55
-msgid "Grabbed"
 msgstr ""
 
 #: scripts/fight/modes/line_guard.gd:56
@@ -737,32 +720,11 @@ msgstr ""
 msgid "Nice!"
 msgstr ""
 
-#: scripts/fight/modes/sand_sift.gd:93
-msgid "Washed out!"
-msgstr ""
-
-#: scripts/fight/modes/sand_sift.gd:99
-#, c-format
-msgid "%d of %d kept"
-msgstr ""
-
-#: scripts/fight/modes/sand_sift.gd:104
-msgid "The tide came in"
-msgstr ""
-
-#: scripts/fight/modes/sand_sift.gd:108
-msgid "Shake to settle!"
-msgstr ""
-
-#: scripts/fight/modes/sand_sift.gd:108
-msgid "Rub up and down to settle!"
-msgstr ""
-
-#: scripts/fight/modes/scale_colours.gd:78
+#: scripts/fight/modes/scale_colours.gd:83
 msgid "Wrong colour!"
 msgstr ""
 
-#: scripts/fight/modes/scale_colours.gd:103
+#: scripts/fight/modes/scale_colours.gd:108
 msgid "Dropped!"
 msgstr ""
 
@@ -807,15 +769,15 @@ msgstr ""
 msgid "Back on the ring!"
 msgstr ""
 
-#: scripts/fight/modes/spinning_snag.gd:79
+#: scripts/fight/modes/spinning_snag.gd:84
 msgid "Clash!"
 msgstr ""
 
-#: scripts/fight/modes/spinning_snag.gd:89
+#: scripts/fight/modes/spinning_snag.gd:94
 msgid "Tied!"
 msgstr ""
 
-#: scripts/fight/modes/spinning_snag.gd:96
+#: scripts/fight/modes/spinning_snag.gd:101
 msgid "It's loosening"
 msgstr ""
 
@@ -875,27 +837,27 @@ msgstr ""
 msgid "Keep up!"
 msgstr ""
 
-#: scripts/fight/modes/wave_ride.gd:112
+#: scripts/fight/modes/wave_ride.gd:107
 msgid "Smooth!"
 msgstr ""
 
-#: scripts/fight/modes/wave_ride.gd:118
+#: scripts/fight/modes/wave_ride.gd:113
 msgid "Splash!"
 msgstr ""
 
-#: scripts/fight/modes/wave_ride.gd:125
+#: scripts/fight/modes/wave_ride.gd:120
 msgid "Too slow! Dive down the waves."
 msgstr ""
 
-#: scripts/fight/modes/weed_cut.gd:80
+#: scripts/fight/modes/weed_cut.gd:81
 msgid "In the net!"
 msgstr ""
 
-#: scripts/fight/modes/weed_cut.gd:85
+#: scripts/fight/modes/weed_cut.gd:86
 msgid "Missed the net"
 msgstr ""
 
-#: scripts/fight/modes/weed_cut.gd:96
+#: scripts/fight/modes/weed_cut.gd:97
 msgid "The weed dragged it off"
 msgstr ""
 
@@ -2439,14 +2401,6 @@ msgstr ""
 msgid "Swipe through the leaping fish to scoop them up; three in one swipe is a combo. Lift your finger before it touches a spiny one."
 msgstr ""
 
-#. data/fight_modes.json: leaping_catch.name
-msgid "Leaping Catch"
-msgstr ""
-
-#. data/fight_modes.json: leaping_catch.hint
-msgid "Tap the fish at the very top of its jump to grab it."
-msgstr ""
-
 #. data/fight_modes.json: weed_cut.name
 msgid "Weed Cut"
 msgstr ""
@@ -2460,7 +2414,7 @@ msgid "Ice Jig"
 msgstr ""
 
 #. data/fight_modes.json: ice_jig.hint
-msgid "Move your finger up and down to jig. When the rod tip flashes, flick up hard. Then hold to reel, let go to ease off: keep the gauge in the green."
+msgid "Move your finger up and down to jig, as the track on the right shows. When the rod tip flashes, flick up hard. Then hold to reel and let go to ease off: the track says Slow or Faster."
 msgstr ""
 
 #. data/fight_modes.json: knot_tying.name
@@ -2468,15 +2422,7 @@ msgid "Knot Tying"
 msgstr ""
 
 #. data/fight_modes.json: knot_tying.hint
-msgid "Trace the knot from the green dot to the end without slipping off, then tap exactly the number of wraps it asks for."
-msgstr ""
-
-#. data/fight_modes.json: sand_sift.name
-msgid "Sand Sift"
-msgstr ""
-
-#. data/fight_modes.json: sand_sift.hint
-msgid "Shake the phone (or rub up and down) to settle the treasures, then tilt the pan (hold a finger to one side, or tilt the phone) to wash the sand out. Not too steep."
+msgid "Trace the knot from the green dot to the end without slipping off. It spins and squiggles: take it steady."
 msgstr ""
 
 #. data/fight_modes.json: crab_thieves.name
@@ -2484,7 +2430,7 @@ msgid "Crab Thieves"
 msgstr ""
 
 #. data/fight_modes.json: crab_thieves.hint
-msgid "Tap the crabs as they pop out of their holes, before they grab the bait."
+msgid "Tap the crabs as they pop out of their holes, before they take a bite of your fish."
 msgstr ""
 
 #. data/fight_modes.json: tire_it_out.name

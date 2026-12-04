@@ -6,7 +6,8 @@ extends FightMode
 ## anywhere else drains it. Take too long and the weed drags it away.
 
 const FISH_R := 5.0
-const NET_W := 26.0
+const NET_W := 32.5   # 25% bigger after Deo's playtest (#180)
+const NET_H := 12.5
 
 var fish := Vector2(60, 50)
 var _prev := Vector2(60, 50)
@@ -38,7 +39,7 @@ func _new_puzzle() -> void:
 
 
 func net_rect() -> Rect2:
-	return Rect2(net_x - NET_W / 2.0, side - 10.0, NET_W, 10.0)
+	return Rect2(net_x - NET_W / 2.0, side - NET_H, NET_W, NET_H)
 
 
 ## One physics step (Verlet with the strands as ropes). Used by the bot too.
@@ -73,8 +74,8 @@ func _step(delta: float, fingers: Dictionary) -> float:
 		_finger = Vector2.INF
 	if not falling and strands.all(func(r): return r.cut):
 		falling = true
-	if falling and fish.y > side - 6.0:
-		if net_rect().grow(2.0).has_point(Vector2(fish.x, side - 5.0)):
+	if falling and fish.y > side - NET_H * 0.6:
+		if net_rect().grow(2.0).has_point(Vector2(fish.x, side - NET_H / 2.0)):
 			out += num("fill", 0.15)
 			judge(1.0)
 			pop(Vector2(net_x, side - 18.0), tr("In the net!"), GREEN)
@@ -158,7 +159,7 @@ func _lands_in_net(p := fish, prev := _prev, ropes: Array = strands) -> bool:
 		var m: Array = physics(p, prev, [], num("gravity", 260.0), dt)
 		p = m[0]
 		prev = m[1]
-		if p.y > side - 6.0:
+		if p.y > side - NET_H * 0.6:
 			return absf(p.x - net_x) < NET_W / 2.0 - 3.0
 	return false
 

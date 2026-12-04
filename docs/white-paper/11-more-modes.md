@@ -61,20 +61,20 @@ Twenty-four ideas, in four groups. The two Deo asked for come first. "Meter" say
 
 | # | Working title | What the player does | Fingers | Meter | Difficulty 0 → 10 | Where it fits |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | **Leap Run** (was Leap Run: Hold; id `leap_hold`) | Built (batch 1), then changed after Deo's playtest (#177): no longer gaps between rocks but a wave of current to follow. Hold anywhere to swim up, let go to sink, and keep the fish inside the wave (Wave Trail turned round). No finger gap. The tap version (Leap Run) is cut |
-| 2 | River Run | Built (batch 1): 3 lanes when easy, 4 from the middle level up. No finger gap (#177) |
+| 1 | **Leap Run** (Flappy Bird style) | The hooked fish swims upstream; tap anywhere in the box to make it kick up, let go and it sinks. Rocks and falls come from the right with a gap to slip through. A **hold-to-rise** variant (Jetpack-style) swaps taps for holding. | 1 | Each gap passed fills; touching a rock drains and the fish wobbles for a moment (no game over) | Gap 46 → 26 px, scroll ×0.7 → ×1.3, stronger gravity and kick, gaps vary more in height | Salmon-style runs up rivers and falls (Waterfall, Freeish's rivers); a natural "it's escaping upstream" section |
+| 2 | **River Run** (lane runner) | Seen from behind the fleeing fish as the river rushes at you: **swipe left or right** to change lane (3 lanes, 4 on hard), **swipe up** to lift the line over a log, **swipe down** to drop it under a branch. Swipes count mid-jump. Bubbles in a lane are slack: grab them. | 1 | Bubbles and clean dodges fill; a snag drains and costs a lane change cooldown | Speed ×0.7 → ×1.5, more obstacles per second, logs and branches mixed in sooner, a fourth lane, shorter warning | River and delta spots (Deltacross); the "it's running downstream" section |
 
 ### Movement and dodging
 
 | # | Working title | What the player does | Fingers | Meter | Where it fits |
 | --- | --- | --- | --- | --- | --- |
 | 3 | **Current Crossing** (Crossy Road) | Tap to make the fish hop forward one row across currents, swipe sideways to sidestep, and back-hop to dodge drifting logs and boats. The current pushes you on if you wait too long. | 1 | Each row crossed fills; a hit drains | Busy harbours (Sanbi's docks), the Triangle's currents |
-| 4 | Deep Drop | Built (batch 2): steer the sinking lure around the fish and jellies coming up with the slider at the bottom of the box (#177: only the slider steers, so it's clear where the finger goes; no finger gap); every few metres without a bump fills the meter |
-| 5 | Coral Spiral | Built (batch 2): slide along the strip at the top of the box to turn the coral (#177: only the strip turns it; no finger gap); three gaps in a row make a dive through the next ring; four bounces on the same coral drain a little |
+| 4 | **Deep Drop** (Ridiculous Fishing's dive) | The lure sinks through the box; drag it left and right to **dodge** fish and jellies on the way down. Deeper = a better fish. | 1 | Depth reached fills; every bump drains | The start of a deep-sea fight, before the hook is set |
+| 5 | **Coral Spiral** (Helix Jump) | The lure falls down a coral column; drag sideways to turn the rings and drop through the gaps. Red (stinging) segments drain; three gaps in a row make a "dive" that breaks the next ring. | 1 | Rings passed fill | Reefs and the islands |
 | 6 | **Reef Slide** (Tomb of the Mask) | Swipe a direction and the fish slides until it hits a wall in a little reef maze; queue the next swipe early. Reach the open water (the hook) before the tide timer. | 1 | Pearls collected and reaching the exit fill | A puzzle-ish breather between fast sections |
-| 7 | ~~Twin Lures~~ | Built (batch 2), cut after Deo's playtest (#177): "it seemed boring. Too much waiting around to take action" |
-| 8 | Line Guard | Built (batch 2): drag the net to push driftwood and ice away from the bobber. The net grows with the difficulty, and waves slide past for a sense of motion (#177) |
-| 9 | Wave Ride | Built (batch 2), controls changed after Deo's playtest (#177): two boxes on the left, one above the other, and the finger follows the wave there. Bottom dives (faster down the slopes, keeps the skiff on the water); top eases off (slower down, lighter up, floats in the air); no box is neutral. The box to use next glows. No finger gap. Land along the downslope after a crest to fill |
+| 7 | **Twin Lures** (Duet) | Two lures on one ring at the bottom of the box: press the left half to turn it one way, the right half the other; neither lure may touch the falling debris. | 1–2 | Debris passed fills; a hit drains | Two-hook rigs; a hard section for legendary fish |
+| 8 | **Line Guard** (Rise Up) | The line rises to the surface on its own; drag a hand (Sinoi's net) to push driftwood and ice away from it. Pushing too hard sends debris spinning. | 1 | Height fills; a cut line drains a lot | Storms and the White Roundies' winter ice |
+| 9 | **Wave Ride** (Tiny Wings) | In a storm, Sinoi's skiff rides the swell while the fish pulls: **hold** on the way down a wave, **release** to lift off the crest. | 1 | Clean launches fill; a bad landing drains | Storm weather (#145), the Triangle |
 
 ### Timing and aim
 
@@ -116,32 +116,32 @@ Every new mode is in `game/data/fight_modes.json`, can be picked on the fight-bo
 
 | # | Mode | Status |
 | --- | --- | --- |
-| 1 | Leap Run (tap) and **Leap Run: Hold** (its hold-to-rise variant) | Built (batch 1). One kick lifts the fish less than the gap, so the hardest level stays fair. |
-| 2 | River Run | Built (batch 1): 3 lanes when easy, 4 from the middle level up |
+| 1 | **Leap Run** (was Leap Run: Hold; id `leap_hold`) | Built (batch 1), then changed after Deo's playtest (#177): no longer gaps between rocks but a wave of current to follow. Hold anywhere to swim up, let go to sink, and keep the fish inside the wave (Wave Trail turned round). No finger gap. The tap version (Leap Run) is cut |
+| 2 | River Run | Built (batch 1): 3 lanes when easy, 4 from the middle level up. No finger gap (#177) |
 | 3 | Current Crossing | Built (batch 2): tap to hop a row, swipe to sidestep or hop back; dawdling lets the current drag at the line. No finger gap (#177) |
-| 4 | Deep Drop | Built (batch 2): steer the sinking lure with one finger around the fish and jellies coming up; every few metres without a bump fills the meter |
-| 5 | Coral Spiral | Built (batch 2): drag sideways to turn the coral; three gaps in a row make a dive through the next ring; four bounces on the same coral drain a little |
+| 4 | Deep Drop | Built (batch 2): steer the sinking lure around the fish and jellies coming up with the slider at the bottom of the box (#177: only the slider steers, so it's clear where the finger goes; no finger gap); every few metres without a bump fills the meter |
+| 5 | Coral Spiral | Built (batch 2): slide along the strip at the top of the box to turn the coral (#177: only the strip turns it; no finger gap); three gaps in a row make a dive through the next ring; four bounces on the same coral drain a little |
 | 6 | Reef Slide | Built (batch 2): swipe and slide to the wall, pick up pearls, reach the hook while the tide drains the meter. No finger gap (#177) |
-| 7 | Twin Lures | Built (batch 2): two fingers (left half, right half) or one finger switching sides |
-| 8 | Line Guard | Built (batch 2): drag the net to push driftwood and ice away from the bobber |
-| 9 | Wave Ride | Built (batch 2): holding keeps the skiff on the water (and makes it dive); let go at a crest to fly; a landing along the downslope fills, a splash drains |
+| 7 | ~~Twin Lures~~ | Built (batch 2), cut after Deo's playtest (#177): "it seemed boring. Too much waiting around to take action" |
+| 8 | Line Guard | Built (batch 2): drag the net to push driftwood and ice away from the bobber. The net grows with the difficulty, and waves slide past for a sense of motion (#177) |
+| 9 | Wave Ride | Built (batch 2). After Deo's playtests: a dive box at the bottom left (#177 added two boxes; #180 took the top one away). Press it to dive (faster down the slopes, keeps the skiff on the water), let go to fly off a crest; it glows when it's time to dive. No finger gap. Land along the downslope after a crest to fill |
 | 10 | Cast Length | Built (batch 3): hold to pay out line, let go to cast into the ripple; the middle fills more; the ripple drifts at higher levels |
-| 11 | Slingshot Cast | Built (batch 3): press, drag back, let go; the wind arrow pushes the lure sideways. The wind is random for each cast for now; tying it to the day's weather is a follow-up |
+| 11 | Slingshot Cast | Built (batch 3): press, drag back, let go; the wind arrow pushes the lure sideways. The wind is random for each cast for now; tying it to the day's weather is a follow-up. #180: targets are only where a full pull can reach, wind included (corner targets had been out of reach, so the lure fell short) |
 | 12 | Harpoon Swing | Built (batch 3): the aim swings side to side across the fish's line (and bobs off it at higher levels); tap when it's over the fish |
-| 13 | Spinning Snag | Built (batch 3): tap to throw hooks into the spinning kelp; set enough and the knot is tied; it reverses now and then at higher levels |
-| 14 | Scale Colours | Built (batch 3): tap to kick; get in through the bottom of a ring in your colour, hover inside until the top comes round to it, kick out. Glowing fish between rings change the colour. The four colours are the fight's signal colours, so they look the same in every season |
-| 15 | Shadow Taps | Built (batch 3): four lanes, up to two fingers, touched right where the finger is (no gap) |
-| 16 | Depth Lane | Built (batch 3): drag up and down to stay in the lane |
+| 13 | Spinning Snag | Built (batch 3): tap to throw hooks into the spinning kelp; set enough and the knot is tied; it reverses now and then at higher levels. #180: the difficulty sets how many hooks are already in the knot (none when easy, up to 4), and they count towards the hooks a knot needs |
+| 14 | Scale Colours | Built (batch 3): tap to kick; get in through the bottom of a ring in your colour, hover inside until the top comes round to it, kick out. Glowing fish between rings change the colour. The four colours are the fight's signal colours, so they look the same in every season. #180: the rings shrink and the kick gets bouncier with the difficulty, and rings and the room between them are 5% bigger all round |
+| 15 | Shadow Taps | Built (batch 3): four lanes, up to two fingers, touched right where the finger is (no gap). #180: 25% faster |
+| 16 | Depth Lane | Built (batch 3): drag up and down to stay in the lane. #180: no finger gap |
 | 17 | Net Sweep | Built (batch 4): swipe through leaping fish, up to two fingers, touched right under the finger; three in one swipe is a combo; lift before a spiny one |
-| 18 | Leaping Catch | Built (batch 4): tap the fish at the top of its jump; the closer to the top, the more it fills |
-| 19 | Weed Cut | Built (batch 4): swipe across strands to cut them; the fish swings on the rest (real rope physics); cut the last so it drops into the net |
-| 20 | Ice Jig | Built (batch 4): jig by moving the finger up and down, flick up hard on the flash, then hold and let go to keep the gauge in the green. Not yet tied to winter: a fish or a place can pick it like any mode |
-| 21 | Knot Tying | Built (batch 4) as a fight section for now: trace the knot, then tap the exact number of wraps. Whether it becomes a step before legendary fish that sets the line's strength is still an open question below |
-| 22 | Sand Sift | Built (batch 4): shake (or rub up and down) to settle, tilt (finger left or right of the middle, or the phone) to wash the sand out; too steep, or too soon, loses treasures. A fight section for now, like Knot Tying |
-| 23 | Crab Thieves | Built (batch 4): six holes round the bait box, up to two fingers |
+| 18 | ~~Leaping Catch~~ | Built (batch 4), cut after Deo's playtest (#180): Net Sweep has most of it and is more fun |
+| 19 | Weed Cut | Built (batch 4): swipe across strands to cut them; the fish swings on the rest (real rope physics); cut the last so it drops into the net. #180: the net is 25% bigger |
+| 20 | Ice Jig | Built (batch 4): jig by moving the finger up and down, flick up hard on the flash, then hold and let go to keep the gauge in the green. Not yet tied to winter: a fish or a place can pick it like any mode. #180: the fixed line gauge on the right is gone; a vinyl track there shows what to do (grooves sliding up and down with the jig, only up as the flick comes, and with the reel) and says Slow or Faster; no finger gap |
+| 21 | Knot Tying | Built (batch 4) as a fight section for now: trace the knot, then tap the exact number of wraps. Whether it becomes a step before legendary fish that sets the line's strength is still an open question below. #180: the wraps step (counting coils on the hook's shank) is gone, and the paths spin and squiggle more: a spiral, a figure of eight or a row of loops |
+| 22 | ~~Sand Sift~~ | Built (batch 4), cut after Deo's playtest (#180): the sifting, and what to keep, isn't easy to notice |
+| 23 | Crab Thieves | Built (batch 4): six holes round the bait box, up to two fingers. #180: the bait box in the middle is now the fish on the hook, and the crabs take bites of it |
 | 24 | Tire It Out | Built (batch 4): tap ahead of the fish to throw a pebble; a close splash turns it back to the net; throws cost stamina |
 
-Every chapter 11 mode is now playable on the fight-box test screen, with a Demo. None is in a fish's sections yet: which ones stay, and for which fish, comes from the playtests.
+Every chapter 11 mode still in (four were cut after playtests: Twin Lures, Leaping Catch, Sand Sift and the tap Leap Run) is playable on the fight-box test screen, with a Demo. None is in a fish's sections yet: which ones stay, and for which fish, comes from the playtests.
 
 ## Open questions for Deovandski
 

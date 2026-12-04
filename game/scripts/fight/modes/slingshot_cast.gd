@@ -26,7 +26,7 @@ func anchor() -> Vector2:
 
 
 func max_pull() -> float:
-	return side * 0.36
+	return side * 0.4
 
 
 ## Where a pull lands (before the wind): straight out the other way.
@@ -38,10 +38,20 @@ func _start() -> void:
 	_new_target()
 
 
+## The farthest a full pull throws.
+func max_reach() -> float:
+	return max_pull() * num("reach", 1.6)
+
+
 func _new_target() -> void:
-	target = Vector2(rng.randf_range(side * 0.15, side * 0.85), rng.randf_range(side * 0.08, side * 0.4))
 	var w := num("wind", 10.0)
 	wind = rng.randf_range(-w, w)
+	# Only where a pull can reach, wind included (#180: corner targets were
+	# out of reach, so the lure fell short "still on its way").
+	for k in 30:
+		target = Vector2(rng.randf_range(side * 0.15, side * 0.85), rng.randf_range(side * 0.08, side * 0.4))
+		if (target - Vector2(wind, 0)).distance_to(anchor()) <= max_reach() * 0.85:
+			break
 	_wait = 0.0
 
 

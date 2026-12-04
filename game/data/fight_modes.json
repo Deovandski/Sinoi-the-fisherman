@@ -168,7 +168,7 @@
 			"script": "res://scripts/fight/modes/spinning_snag.gd",
 			"fingers": 1,
 			"hint": "Tap to throw a hook into the spinning kelp. Never into a hook that's already there.",
-			"tuning": {"spin": [1.8, 3.2], "reverse": [0.0, 0.5], "space": [0.3, 0.4], "stuck": [1, 3], "needed": [5, 7], "patience": [4.0, 3.0], "fill": [0.06, 0.045], "drain": [0.08, 0.12]}
+			"tuning": {"spin": [1.8, 3.2], "reverse": [0.0, 0.5], "space": [0.3, 0.32], "stuck": [0, 4], "needed": [6, 8], "patience": [4.0, 3.0], "fill": [0.06, 0.045], "drain": [0.08, 0.12]}
 		},
 		{
 			"id": "scale_colours",
@@ -176,7 +176,7 @@
 			"script": "res://scripts/fight/modes/scale_colours.gd",
 			"fingers": 1,
 			"hint": "Tap to kick the lure up. It only passes the part of each ring in its own colour; a glowing fish changes its colour.",
-			"tuning": {"kick": [140, 150], "gravity": [340, 400], "spin": [1.6, 2.4], "fill": [0.08, 0.06], "drain": [0.06, 0.09]}
+			"tuning": {"ring": [25.4, 20.8], "kick": [135, 165], "gravity": [340, 420], "spin": [1.6, 2.4], "fill": [0.08, 0.06], "drain": [0.06, 0.09]}
 		},
 		{
 			"id": "shadow_taps",
@@ -185,7 +185,7 @@
 			"fingers": 2,
 			"hint": "Tap the dark fish shadows as they scroll down. Never the ripples, and don't let a shadow slip past.",
 			"gap": 0,
-			"tuning": {"speed": [50, 95], "spacing": [0.7, 0.4], "length": [22, 18], "ripples": [0.15, 0.4], "fill": [0.05, 0.035], "drain": [0.06, 0.09]}
+			"tuning": {"speed": [62.5, 118.8], "spacing": [0.7, 0.4], "length": [22, 18], "ripples": [0.15, 0.4], "fill": [0.05, 0.035], "drain": [0.06, 0.09]}
 		},
 		{
 			"id": "depth_lane",
@@ -193,6 +193,7 @@
 			"script": "res://scripts/fight/modes/depth_lane.gd",
 			"fingers": 1,
 			"hint": "Drag up and down to keep the lure inside the fish's depth lane as it scrolls in.",
+			"gap": 0,
 			"tuning": {"speed": [30, 55], "width": [24, 13], "wiggle": [0.5, 1.0], "follow": 220, "fill": [0.07, 0.05], "drain": [0.05, 0.08]}
 		},
 		{
@@ -203,15 +204,6 @@
 			"hint": "Swipe through the leaping fish to scoop them up; three in one swipe is a combo. Lift your finger before it touches a spiny one.",
 			"gap": 0,
 			"tuning": {"gravity": [150, 190], "spacing": [0.9, 0.55], "pairs": [0.2, 0.5], "spiny": [0.15, 0.35], "fill": [0.06, 0.045], "drain": [0.06, 0.09]}
-		},
-		{
-			"id": "leaping_catch",
-			"name": "Leaping Catch",
-			"script": "res://scripts/fight/modes/leaping_catch.gd",
-			"fingers": 1,
-			"hint": "Tap the fish at the very top of its jump to grab it.",
-			"gap": 0,
-			"tuning": {"gravity": [180, 260], "drift": [10, 30], "reach": [8, 4], "spacing": [0.8, 0.5], "fill": [0.12, 0.09], "drain": [0.07, 0.1]}
 		},
 		{
 			"id": "weed_cut",
@@ -227,32 +219,25 @@
 			"name": "Ice Jig",
 			"script": "res://scripts/fight/modes/ice_jig.gd",
 			"fingers": 1,
-			"hint": "Move your finger up and down to jig. When the rod tip flashes, flick up hard. Then hold to reel, let go to ease off: keep the gauge in the green.",
-			"tuning": {"jig": [0.12, 0.1], "fade": [0.05, 0.08], "flick": 320, "window": [0.6, 0.35], "rise": [0.6, 0.8], "ease": [0.6, 0.7], "pull": [0.2, 0.45], "green_low": [0.3, 0.4], "green_high": [0.75, 0.65], "reel_time": [2.5, 3.5], "patience": [7.0, 5.0], "fill": [0.09, 0.07], "drain": [0.07, 0.1]}
+			"hint": "Move your finger up and down to jig, as the track on the right shows. When the rod tip flashes, flick up hard. Then hold to reel and let go to ease off: the track says Slow or Faster.",
+			"gap": 0,
+			"tuning": {"jig": [0.12, 0.1], "fade": [0.05, 0.08], "flick": 320, "window": [0.6, 0.35], "rise": [0.6, 0.8], "ease": [0.6, 0.7], "pull": [0.2, 0.45], "green_low": [0.3, 0.4], "green_high": [0.75, 0.65], "reel_time": [2.5, 3.5], "patience": [7.0, 5.0], "fill": [0.09, 0.07], "drain": [0.07, 0.1], "jig_max": [280, 240]}
 		},
 		{
 			"id": "knot_tying",
 			"name": "Knot Tying",
 			"script": "res://scripts/fight/modes/knot_tying.gd",
 			"fingers": 1,
-			"hint": "Trace the knot from the green dot to the end without slipping off, then tap exactly the number of wraps it asks for.",
+			"hint": "Trace the knot from the green dot to the end without slipping off. It spins and squiggles: take it steady.",
 			"gap": 0,
-			"tuning": {"loops": [1, 2], "tolerance": [9, 6], "wraps_min": [3, 4], "wraps_max": [4, 7], "settle": 0.9, "time": [14.0, 10.0], "fill": [0.2, 0.15], "drain": [0.08, 0.12]}
-		},
-		{
-			"id": "sand_sift",
-			"name": "Sand Sift",
-			"script": "res://scripts/fight/modes/sand_sift.gd",
-			"fingers": 1,
-			"hint": "Shake the phone (or rub up and down) to settle the treasures, then tilt the pan (hold a finger to one side, or tilt the phone) to wash the sand out. Not too steep.",
-			"tuning": {"shake": [5.0, 7.0], "rub_speed": [100, 160], "settle_rate": [0.6, 0.45], "unsettle": [0.06, 0.08], "wash": [0.35, 0.32], "steep": [0.85, 0.75], "patience": [16.0, 14.0], "fill": [0.1, 0.08], "drain": [0.06, 0.09]}
+			"tuning": {"turns": [2, 3.5], "squiggle": [2.0, 3.0], "tolerance": [9, 6], "time": [14.0, 10.0], "fill": [0.2, 0.15], "drain": [0.08, 0.12]}
 		},
 		{
 			"id": "crab_thieves",
 			"name": "Crab Thieves",
 			"script": "res://scripts/fight/modes/crab_thieves.gd",
 			"fingers": 2,
-			"hint": "Tap the crabs as they pop out of their holes, before they grab the bait.",
+			"hint": "Tap the crabs as they pop out of their holes, before they take a bite of your fish.",
 			"gap": 0,
 			"tuning": {"spacing": [1.0, 0.5], "up": [1.4, 0.8], "reach": [12, 9], "fill": [0.07, 0.05], "drain": [0.07, 0.1]}
 		},
