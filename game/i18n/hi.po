@@ -399,7 +399,7 @@ msgstr "डिबग"
 
 #: scripts/debug_menu.gd
 msgid "Games"
-msgstr ""
+msgstr "खेल"
 
 #: scripts/debug_menu.gd
 msgid "Fish test"
@@ -407,19 +407,19 @@ msgstr "मछली टेस्ट"
 
 #: scripts/debug_menu.gd
 msgid "Fish games: try the modes"
-msgstr ""
+msgstr "मछली के खेल: मोड आज़माएँ"
 
 #: scripts/debug_menu.gd
 msgid "Land games: try them"
-msgstr ""
+msgstr "ज़मीन के खेल: आज़माएँ"
 
 #: scripts/debug_menu.gd
 msgid "Road events: try them"
-msgstr ""
+msgstr "रास्ते की घटनाएँ: आज़माएँ"
 
 #: scripts/debug_menu.gd
 msgid "World"
-msgstr ""
+msgstr "दुनिया"
 
 #: scripts/debug_menu.gd
 msgid "World map"
@@ -428,7 +428,7 @@ msgstr "दुनिया का नक्शा"
 #: scripts/debug_menu.gd
 #: scripts/inns_test.gd
 msgid "Inns: where they are"
-msgstr ""
+msgstr "सराय: कहाँ हैं"
 
 #: scripts/debug_menu.gd
 msgid "Backpack test"
@@ -442,7 +442,7 @@ msgstr "डायरी"
 
 #: scripts/debug_menu.gd
 msgid "Art and sound"
-msgstr ""
+msgstr "चित्र और आवाज़"
 
 #: scripts/debug_menu.gd
 msgid "Assets: all the art"
@@ -489,7 +489,7 @@ msgstr "फ़ॉरवे दूतावास"
 #: scripts/embassy_screen.gd
 #, c-format
 msgid "%s embassy. Forway lends, and pays bounties on Hash fish to keep the waters safe for fishers and hunters."
-msgstr ""
+msgstr "%s दूतावास। फ़ॉरवे उधार देता है, और हैश मछलियों पर इनाम देता है ताकि मछुआरों और शिकारियों के लिए पानी सुरक्षित रहे।"
 
 #: scripts/embassy_screen.gd
 #, c-format
@@ -525,16 +525,16 @@ msgstr "जितना है उतना चुकाएँ: %s"
 #: scripts/embassy_screen.gd
 #, c-format
 msgid "One loan at a time, %d%% a day, signed in blood like every contract. Until it's paid, %d%% of everything you sell or hand in goes to Forway."
-msgstr ""
+msgstr "एक बार में एक ही क़र्ज़, रोज़ %d%%, हर अनुबंध की तरह ख़ून से दस्तख़त। चुकाने तक, जो भी आप बेचते या जमा करते हैं उसका %d%% फ़ॉरवे को जाता है।"
 
 #: scripts/embassy_screen.gd
 msgid "The guard has heard about the loan sharks' threat. Forway can lend you what you're short of paying them."
-msgstr ""
+msgstr "पहरेदार ने सूदख़ोरों की धमकी के बारे में सुना है। फ़ॉरवे उन्हें चुकाने के लिए कम पड़ रही रक़म उधार दे सकता है।"
 
 #: scripts/embassy_screen.gd
 #, c-format
 msgid "Borrow what you're short: %s"
-msgstr ""
+msgstr "जितना कम है, उधार लें: %s"
 
 #: scripts/embassy_screen.gd
 #: scripts/shark_screen.gd
@@ -1041,15 +1041,15 @@ msgstr "खेल ख़त्म"
 
 #: scripts/game_over.gd
 msgid "The days ran out, and Sinoi couldn't pay the loan sharks. The debts kept growing, and closer to 1025 A.G. they took Itanema."
-msgstr ""
+msgstr "दिन ख़त्म हो गए, और सिनोई सूदख़ोरों को नहीं चुका पाया। क़र्ज़ बढ़ता गया, और 1025 A.G. के आसपास वे इटानेमा को ले गए।"
 
 #: scripts/game_over.gd
 msgid "What happened next is told in the #HusbandOutWorld series."
-msgstr ""
+msgstr "आगे क्या हुआ, यह #HusbandOutWorld सीरीज़ में बताया गया है।"
 
 #: scripts/game_over.gd
 msgid "Read the series"
-msgstr ""
+msgstr "सीरीज़ पढ़ें"
 
 #: scripts/game_over.gd
 #, c-format
@@ -1110,25 +1110,25 @@ msgstr "मुफ़्त, ठंडा और भूखा। %d ऊर्ज�
 
 #: scripts/inns_test.gd
 msgid "Press an inn to see it on the map."
-msgstr ""
+msgstr "नक़्शे पर देखने के लिए किसी सराय को दबाएँ।"
 
 #: scripts/inns_test.gd
 msgid "In town"
-msgstr ""
+msgstr "शहर में"
 
 #: scripts/inns_test.gd
 #: scripts/ui/explainers.gd
 msgid "On the road"
-msgstr ""
+msgstr "रास्ते में"
 
 #: scripts/inns_test.gd
 #, c-format
 msgid "%s, circle %d: %s"
-msgstr ""
+msgstr "%s, घेरा %d: %s"
 
 #: scripts/inns_test.gd
 msgid "main road"
-msgstr ""
+msgstr "मुख्य सड़क"
 
 #: scripts/intro.gd
 #: scripts/itanema.gd
@@ -1154,19 +1154,19 @@ msgstr "आगे"
 
 #: scripts/itanema.gd
 msgid "Sinoi can't read, but the drawing is plain: they know where Itanema sleeps."
-msgstr ""
+msgstr "सिनोई पढ़ नहीं सकता, पर चित्र साफ़ है: उन्हें पता है कि इटानेमा कहाँ सोती है।"
 
 #: scripts/itanema.gd
 #: scripts/ui/danger_bar.gd
 msgid "The loan sharks threatened Itanema."
-msgstr ""
+msgstr "सूदख़ोरों ने इटानेमा को धमकी दी।"
 
 #: scripts/itanema.gd
 #, c-format
 msgid "Pay them everything you owe within %d day, by %s, or they'll take her."
 msgid_plural "Pay them everything you owe within %d days, by %s, or they'll take her."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d दिन के भीतर, %s तक, उनका सारा क़र्ज़ चुका दें, वरना वे उसे ले जाएँगे।"
+msgstr[1] "%d दिनों के भीतर, %s तक, उनका सारा क़र्ज़ चुका दें, वरना वे उसे ले जाएँगे।"
 
 #: scripts/itanema.gd
 msgid "Short of pearls? A Forway embassy can lend you the rest."
@@ -1235,7 +1235,7 @@ msgstr "इलाक़ा: %s"
 #: scripts/journal_screen.gd
 #, c-format
 msgid "Also called: %s"
-msgstr ""
+msgstr "दूसरा नाम: %s"
 
 #: scripts/journal_screen.gd
 #, c-format
@@ -1244,138 +1244,138 @@ msgstr "%s पर और पढ़ें"
 
 #: scripts/journey_screen.gd
 msgid "Hurry"
-msgstr ""
+msgstr "जल्दी"
 
 #: scripts/journey_screen.gd
 msgid "Sinoi is on the road. Press Turn back to head home."
-msgstr ""
+msgstr "सिनोई रास्ते में है। घर लौटने के लिए वापस मुड़ें दबाएँ।"
 
 #: scripts/journey_screen.gd
 #, c-format
 msgid "Heading back to %s"
-msgstr ""
+msgstr "%s वापस जा रहा है"
 
 #: scripts/journey_screen.gd
 #, c-format
 msgid "On the road to %s"
-msgstr ""
+msgstr "%s की ओर"
 
 #: scripts/journey_screen.gd
 #, c-format
 msgid "Circle %d of %d · %s"
-msgstr ""
+msgstr "घेरा %d / %d · %s"
 
 #: scripts/journey_screen.gd
 #, c-format
 msgid "Go on to %s"
-msgstr ""
+msgstr "%s की ओर आगे बढ़ें"
 
 #: scripts/journey_screen.gd
 msgid "Turn back"
-msgstr ""
+msgstr "वापस मुड़ें"
 
 #: scripts/journey_screen.gd
 msgid "Sinoi turns back."
-msgstr ""
+msgstr "सिनोई वापस मुड़ता है।"
 
 #: scripts/journey_screen.gd
 #, c-format
 msgid "Sinoi heads on to %s."
-msgstr ""
+msgstr "सिनोई %s की ओर आगे बढ़ता है।"
 
 #: scripts/journey_screen.gd
 #: scripts/road_test.gd
 msgid "Night falls"
-msgstr ""
+msgstr "रात हो गई"
 
 #: scripts/journey_screen.gd
 #: scripts/road_test.gd
 msgid "Where does Sinoi sleep tonight?"
-msgstr ""
+msgstr "आज रात सिनोई कहाँ सोएगा?"
 
 #: scripts/journey_screen.gd
 msgid "The merchants' campfire (free)"
-msgstr ""
+msgstr "व्यापारियों का अलाव (मुफ़्त)"
 
 #: scripts/journey_screen.gd
 msgid "Campfire (free)"
-msgstr ""
+msgstr "अलाव (मुफ़्त)"
 
 #: scripts/journey_screen.gd
 msgid "Sleep rough (free)"
-msgstr ""
+msgstr "खुले में सोएँ (मुफ़्त)"
 
 #: scripts/journey_screen.gd
 msgid "A bunk in the wagon (free)"
-msgstr ""
+msgstr "गाड़ी में एक बिस्तर (मुफ़्त)"
 
 #: scripts/journey_screen.gd
 #, c-format
 msgid "Pitch the %s (free)"
-msgstr ""
+msgstr "%s लगाएँ (मुफ़्त)"
 
 #: scripts/journey_screen.gd
 msgid "by the campfire"
-msgstr ""
+msgstr "अलाव के पास"
 
 #: scripts/journey_screen.gd
 msgid "A night of stew and songs with the merchants."
-msgstr ""
+msgstr "व्यापारियों के साथ शोरबे और गानों की एक रात।"
 
 #: scripts/journey_screen.gd
 msgid "A night by the campfire."
-msgstr ""
+msgstr "अलाव के पास एक रात।"
 
 #: scripts/journey_screen.gd
 msgid "A night on the road under the stars."
-msgstr ""
+msgstr "तारों के नीचे रास्ते पर एक रात।"
 
 #: scripts/journey_screen.gd
 msgid "A night in the wagon, rocking gently."
-msgstr ""
+msgstr "धीरे-धीरे हिलती गाड़ी में एक रात।"
 
 #: scripts/journey_screen.gd
 msgid "A night in his own camp."
-msgstr ""
+msgstr "अपने डेरे में एक रात।"
 
 #: scripts/journey_screen.gd
 msgid "A night at the road inn."
-msgstr ""
+msgstr "रास्ते की सराय में एक रात।"
 
 #: scripts/journey_screen.gd
 #, c-format
 msgid "Sinoi is back in %s."
-msgstr ""
+msgstr "सिनोई %s लौट आया।"
 
 #: scripts/journey_screen.gd
 #, c-format
 msgid "Sinoi made it to %s."
-msgstr ""
+msgstr "सिनोई %s पहुँच गया।"
 
 #: scripts/journey_screen.gd
 #: scripts/road_test.gd
 msgid "Sinoi slipped past."
-msgstr ""
+msgstr "सिनोई चुपके से निकल गया।"
 
 #: scripts/journey_screen.gd
 msgid "The escort handled it. Nothing lost."
-msgstr ""
+msgstr "रक्षकों ने संभाल लिया। कुछ नहीं खोया।"
 
 #: scripts/journey_screen.gd
 #: scripts/land_test.gd
 #: scripts/road_test.gd
 msgid "Made it!"
-msgstr ""
+msgstr "कर दिखाया!"
 
 #: scripts/journey_screen.gd
 #: scripts/land_test.gd
 #: scripts/road_test.gd
 msgid "Didn't make it."
-msgstr ""
+msgstr "नहीं हो पाया।"
 
 #: scripts/land/land_game_run.gd
 msgid "Fill the meter before time runs out!"
-msgstr ""
+msgstr "समय ख़त्म होने से पहले मीटर भर दें!"
 
 #: scripts/land_test.gd
 #: scripts/main.gd
@@ -1400,16 +1400,16 @@ msgstr[1] "%d उंगलियाँ"
 #: scripts/land_test.gd
 #, c-format
 msgid "On the road: %s"
-msgstr ""
+msgstr "रास्ते में: %s"
 
 #: scripts/land_test.gd
 #, c-format
 msgid "Won %d, lost %d"
-msgstr ""
+msgstr "%d जीते, %d हारे"
 
 #: scripts/land_test.gd
 msgid "Copied"
-msgstr ""
+msgstr "कॉपी हो गया"
 
 #: scripts/main.gd
 #, c-format
@@ -1512,7 +1512,7 @@ msgstr "यहाँ नहीं बिकता"
 
 #: scripts/map/market_counter.gd
 msgid "Take things out of the saddlebags first"
-msgstr ""
+msgstr "पहले काठी के थैलों से सामान निकालें"
 
 #: scripts/map/market_counter.gd
 msgid "Take things out of the new room first"
@@ -1652,7 +1652,7 @@ msgstr "काँटा-डोरी"
 #: scripts/market_screen.gd
 #: scripts/ui/explainers.gd
 msgid "Camps"
-msgstr ""
+msgstr "डेरे"
 
 #: scripts/market_screen.gd
 #: scripts/ui/explainers.gd
@@ -1662,7 +1662,7 @@ msgstr "बैकपैक"
 #: scripts/market_screen.gd
 #: scripts/ui/explainers.gd
 msgid "Eguas"
-msgstr ""
+msgstr "एगुआ"
 
 #: scripts/market_screen.gd
 #: scripts/sinoi_screen.gd
@@ -1706,27 +1706,27 @@ msgstr "इससे बड़ा बैकपैक नहीं है।"
 
 #: scripts/market_screen.gd
 msgid "Sell"
-msgstr ""
+msgstr "बेचें"
 
 #: scripts/market_screen.gd
 msgid "Sold back at half the usual price."
-msgstr ""
+msgstr "सामान्य दाम के आधे पर वापस बेचा।"
 
 #: scripts/market_screen.gd
 msgid "Stable"
-msgstr ""
+msgstr "अस्तबल"
 
 #: scripts/market_screen.gd
 msgid "A new Egua takes his old one in part payment."
-msgstr ""
+msgstr "नई एगुआ लेने पर पुरानी एगुआ दाम के एक हिस्से में ले ली जाती है।"
 
 #: scripts/market_screen.gd
 msgid "A stable: Eguas at the usual price. Keeping one costs a pearl a night."
-msgstr ""
+msgstr "अस्तबल: एगुआ सामान्य दाम पर। एक रखने का ख़र्च हर रात एक पर्ल।"
 
 #: scripts/market_screen.gd
 msgid "Eguas cost more away from the stables of Forway and the kingdoms. Keeping one costs a pearl a night."
-msgstr ""
+msgstr "फ़ॉरवे और राज्यों के अस्तबलों से दूर एगुआ महँगी होती हैं। एक रखने का ख़र्च हर रात एक पर्ल।"
 
 #: scripts/market_screen.gd
 msgid "Nothing on the counter"
@@ -1933,19 +1933,19 @@ msgstr[1] "%d घेरे"
 #, c-format
 msgid "%d night on the road"
 msgid_plural "%d nights on the road"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "रास्ते में %d रात"
+msgstr[1] "रास्ते में %d रातें"
 
 #: scripts/play_map.gd
 msgid "Danger sense: the road looks quiet."
-msgstr ""
+msgstr "ख़तरे की भनक: रास्ता शांत लगता है।"
 
 #: scripts/play_map.gd
 #, c-format
 msgid "Danger sense: %d encounter on the way."
 msgid_plural "Danger sense: %d encounters on the way."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "ख़तरे की भनक: रास्ते में %d मुठभेड़।"
+msgstr[1] "ख़तरे की भनक: रास्ते में %d मुठभेड़ें।"
 
 #: scripts/play_map.gd
 #: scripts/world_map.gd
@@ -1959,11 +1959,11 @@ msgstr "वहाँ अभी पकड़ने को कुछ नहीं�
 
 #: scripts/play_map.gd
 msgid "His Egua halves the fare."
-msgstr ""
+msgstr "उसकी एगुआ किराया आधा कर देती है।"
 
 #: scripts/play_map.gd
 msgid "His Egua carries him for free."
-msgstr ""
+msgstr "उसकी एगुआ उसे मुफ़्त ले जाती है।"
 
 #: scripts/play_map.gd
 #: scripts/world_map.gd
@@ -1980,25 +1980,25 @@ msgstr "%s चाहिए (आपके पास %s)"
 #: scripts/play_map.gd
 #: scripts/ui/explainers.gd
 msgid "Wagon"
-msgstr ""
+msgstr "गाड़ी"
 
 #: scripts/play_map.gd
 #: scripts/ui/explainers.gd
 msgid "Escort"
-msgstr ""
+msgstr "रक्षक"
 
 #: scripts/play_map.gd
 #: scripts/ui/explainers.gd
 msgid "Walk"
-msgstr ""
+msgstr "पैदल"
 
 #: scripts/play_map.gd
 msgid "A merchant wagon: dearer, a bunk every night, and its guards keep some trouble off."
-msgstr ""
+msgstr "व्यापारी की गाड़ी: महँगी, हर रात बिस्तर, और उसके पहरेदार कुछ मुसीबतें दूर रखते हैं।"
 
 #: scripts/play_map.gd
 msgid "Hired adventurers: they handle any trouble for him, for a fee each circle."
-msgstr ""
+msgstr "किराये के रोमांचकारी: हर घेरे का शुल्क लेकर उसके लिए हर मुसीबत संभालते हैं।"
 
 #: scripts/play_map.gd
 msgid "Sinoi is out of energy. Sleep first."
@@ -2028,48 +2028,48 @@ msgstr[1] "बैकपैक: %d मछलियाँ"
 
 #: scripts/road_test.gd
 msgid "A night on a main road"
-msgstr ""
+msgstr "मुख्य सड़क पर एक रात"
 
 #: scripts/road_test.gd
 msgid "Nothing here touches your real save."
-msgstr ""
+msgstr "यहाँ कुछ भी आपके असली सेव को नहीं छूता।"
 
 #: scripts/road_test.gd
 msgid "The card Sinoi gets at every circle: a road inn, a campfire on a main road, or sleeping rough."
-msgstr ""
+msgstr "वह कार्ड जो सिनोई को हर घेरे पर मिलता है: रास्ते की सराय, मुख्य सड़क पर अलाव, या खुले में सोना।"
 
 #: scripts/road_test.gd
 #, c-format
 msgid "Where: %s"
-msgstr ""
+msgstr "कहाँ: %s"
 
 #: scripts/road_test.gd
 #, c-format
 msgid "Kind: %s"
-msgstr ""
+msgstr "प्रकार: %s"
 
 #: scripts/road_test.gd
 msgid "good"
-msgstr ""
+msgstr "अच्छा"
 
 #: scripts/road_test.gd
 msgid "trouble"
-msgstr ""
+msgstr "मुसीबत"
 
 #: scripts/road_test.gd
 #, c-format
 msgid "Likelier in: %s"
-msgstr ""
+msgstr "ज़्यादा संभावना: %s"
 
 #: scripts/road_test.gd
 #, c-format
 msgid "From: %s"
-msgstr ""
+msgstr "स्रोत: %s"
 
 #: scripts/road_test.gd
 #, c-format
 msgid "Picked: %s"
-msgstr ""
+msgstr "चुना: %s"
 
 #: scripts/roundie_screen.gd
 msgid "White Roundie"
@@ -2093,7 +2093,7 @@ msgstr "एक व्हाइट राउंडी दूर व्हाइ�
 
 #: scripts/roundie_screen.gd
 msgid "The locals keep well back from it. Sinoi doesn't."
-msgstr ""
+msgstr "स्थानीय लोग इससे दूर रहते हैं। सिनोई नहीं।"
 
 #: scripts/roundie_screen.gd
 msgid "It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."
@@ -2130,12 +2130,12 @@ msgstr "वह मछली निगल जाता है और ख़ुश
 
 #: scripts/shark_screen.gd
 msgid "Paid in full. \"A pleasure doing business. Give your girl our best.\" The threat is over."
-msgstr ""
+msgstr "पूरा चुका दिया। \"आपके साथ सौदा करके मज़ा आया। अपनी बिटिया को हमारी ओर से नमस्ते कहना।\" धमकी ख़त्म।"
 
 #: scripts/shark_screen.gd
 #, c-format
 msgid "\"Sweet girl you have. Sleeps like a stone. Pay us everything by %s, or next time we take her.\""
-msgstr ""
+msgstr "\"प्यारी बिटिया है तुम्हारी। पत्थर जैसी गहरी नींद सोती है। %s तक सब चुका दो, वरना अगली बार हम उसे ले जाएँगे।\""
 
 #: scripts/shark_screen.gd
 #: scripts/ui/danger_bar.gd
@@ -2171,7 +2171,7 @@ msgstr[1] "रोज़ %d%% बढ़ता है। %d दिन देर �
 
 #: scripts/shark_screen.gd
 msgid "\"Need pearls? No questions, no shares. Sign in blood and they're yours.\""
-msgstr ""
+msgstr "\"पर्ल चाहिए? कोई सवाल नहीं, कोई हिस्सा नहीं। ख़ून से दस्तख़त करो और ये तुम्हारे।\""
 
 #: scripts/shark_screen.gd
 #, c-format
@@ -2180,19 +2180,19 @@ msgstr "इस इलाक़े में एक क़र्ज़, रोज
 
 #: scripts/shark_screen.gd
 msgid "Fake Skin (nari gel)"
-msgstr ""
+msgstr "फ़ेक स्किन (नरी जेल)"
 
 #: scripts/shark_screen.gd
 #, c-format
 msgid "A nari gel that gives Sinoi someone else's face for %d night: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
 msgid_plural "A nari gel that gives Sinoi someone else's face for %d nights: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "एक नरी जेल जो सिनोई को %d रात के लिए किसी और का चेहरा देता है: देरी के दिन गिने जाने बंद हो जाते हैं। हर जेल सूदख़ोरों को और ग़ुस्सा दिलाता है, और जब ख़तरा ज़्यादा हो तो वे उसे फिर भी ढूँढ़ लेते हैं।"
+msgstr[1] "एक नरी जेल जो सिनोई को %d रातों के लिए किसी और का चेहरा देता है: देरी के दिन गिने जाने बंद हो जाते हैं। हर जेल सूदख़ोरों को और ग़ुस्सा दिलाता है, और जब ख़तरा ज़्यादा हो तो वे उसे फिर भी ढूँढ़ लेते हैं।"
 
 #: scripts/shark_screen.gd
 #, c-format
 msgid "Buy Fake Skin: %s"
-msgstr ""
+msgstr "फ़ेक स्किन ख़रीदें: %s"
 
 #: scripts/shark_screen.gd
 #, c-format
@@ -2251,26 +2251,26 @@ msgstr "मछली की समझ"
 
 #: scripts/sinoi_screen.gd
 msgid "A sense for trouble on the road: first how much is waiting, then what it is, then how to slip past it."
-msgstr ""
+msgstr "रास्ते की मुसीबतों की भनक: पहले कितनी इंतज़ार कर रही हैं, फिर वे क्या हैं, फिर उनसे कैसे बच निकलें।"
 
 #: scripts/sinoi_screen.gd
 #, c-format
 msgid "Slips past %d encounter a trip."
 msgid_plural "Slips past %d encounters a trip."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "हर यात्रा में %d मुठभेड़ से चुपके से निकल जाता है।"
+msgstr[1] "हर यात्रा में %d मुठभेड़ों से चुपके से निकल जाता है।"
 
 #: scripts/sinoi_screen.gd
 msgid "Knows what waits on the way."
-msgstr ""
+msgstr "जानता है कि रास्ते में क्या इंतज़ार कर रहा है।"
 
 #: scripts/sinoi_screen.gd
 msgid "Knows how much waits on the way."
-msgstr ""
+msgstr "जानता है कि रास्ते में कितना इंतज़ार कर रहा है।"
 
 #: scripts/sinoi_screen.gd
 msgid "Danger sense"
-msgstr ""
+msgstr "ख़तरे की भनक"
 
 #: scripts/sinoi_screen.gd
 msgid "Gifts from the White Roundies and trades with the Cruros. Any market buys them."
@@ -2480,7 +2480,7 @@ msgstr "बाज़ार चलें"
 #: scripts/ui/buff_chips.gd
 #, c-format
 msgid "Sinoi wakes with at least %d%% energy after a night in it."
-msgstr ""
+msgstr "इसमें एक रात सोने के बाद सिनोई कम से कम %d%% ऊर्जा के साथ जागता है।"
 
 #: scripts/ui/calendar_day_panel.gd
 #, c-format
@@ -2534,7 +2534,7 @@ msgstr "(रात)"
 #: scripts/ui/danger_bar.gd
 #, c-format
 msgid "Pay them everything you owe by %s, or they'll take her."
-msgstr ""
+msgstr "%s तक उनका सारा क़र्ज़ चुका दें, वरना वे उसे ले जाएँगे।"
 
 #: scripts/ui/danger_bar.gd
 #, c-format
@@ -2557,8 +2557,8 @@ msgstr "आज रात उनके इटानेमा के पीछे 
 #, c-format
 msgid "Fake Skin hides him %d more night."
 msgid_plural "Fake Skin hides him %d more nights."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "फ़ेक स्किन उसे %d और रात छिपाता है।"
+msgstr[1] "फ़ेक स्किन उसे %d और रातें छिपाता है।"
 
 #: scripts/ui/danger_bar.gd
 msgid "low"
@@ -2595,11 +2595,11 @@ msgstr "सूदख़ोर"
 
 #: scripts/ui/explainers.gd
 msgid "The loan sharks threatened Itanema. Pay back everything you owe before the last day, or they'll take her. The bar shows how many days are left."
-msgstr ""
+msgstr "सूदख़ोरों ने इटानेमा को धमकी दी। आख़िरी दिन से पहले सारा क़र्ज़ चुका दें, वरना वे उसे ले जाएँगे। बार दिखाता है कि कितने दिन बचे हैं।"
 
 #: scripts/ui/explainers.gd
 msgid "You borrowed from a loan shark. Pay it back at a loan shark in the same region before it's due. Once a loan is late, the bar fills: green, then amber, then red. The fuller it is, the likelier the sharks threaten Itanema at night. Fake Skin, a nari gel, hides Sinoi for a few nights, but it makes them angrier. Tap the card for today's numbers."
-msgstr ""
+msgstr "आपने एक सूदख़ोर से उधार लिया। तय तारीख़ से पहले उसी इलाक़े के किसी सूदख़ोर को चुका दें। क़र्ज़ में देर होते ही बार भरने लगता है: हरा, फिर पीला-नारंगी, फिर लाल। जितना भरा, उतनी ज़्यादा संभावना कि रात में वे इटानेमा को धमकाएँ। फ़ेक स्किन, एक नरी जेल, सिनोई को कुछ रातें छिपाता है, पर उन्हें और ग़ुस्सा दिलाता है। आज के आँकड़ों के लिए कार्ड दबाएँ।"
 
 #: scripts/ui/explainers.gd
 msgid "Backpack"
@@ -2699,19 +2699,19 @@ msgstr "इस जगह जाएँ। रास्ते के हर घे
 
 #: scripts/ui/explainers.gd
 msgid "Ride a merchant wagon. The fare is higher, but Sinoi sleeps in a bunk every night, and the wagon's guards keep some trouble away."
-msgstr ""
+msgstr "व्यापारी की गाड़ी में जाएँ। किराया ज़्यादा है, पर सिनोई हर रात बिस्तर पर सोता है, और गाड़ी के पहरेदार कुछ मुसीबतें दूर रखते हैं।"
 
 #: scripts/ui/explainers.gd
 msgid "Hire adventurers to travel with Sinoi. They cost a few pearls each circle, and when trouble comes they can handle it, so nothing is lost."
-msgstr ""
+msgstr "सिनोई के साथ चलने के लिए रोमांचकारी किराये पर लें। हर घेरे के कुछ पर्ल लगते हैं, और मुसीबत आने पर वे संभाल लेते हैं, तो कुछ नहीं खोता।"
 
 #: scripts/ui/explainers.gd
 msgid "Sinoi walks the road himself and pays the plain fare. With an Egua, the fare is lower and trouble is rarer."
-msgstr ""
+msgstr "सिनोई ख़ुद पैदल चलता है और सामान्य किराया देता है। एगुआ हो तो किराया कम और मुसीबतें कम।"
 
 #: scripts/ui/explainers.gd
 msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind; Hurry goes faster."
-msgstr ""
+msgstr "हर घेरा रास्ते का एक दिन और एक रात है: अलाव के पास, रास्ते की सराय में या तारों के नीचे। राज्यों के बीच की मुख्य सड़कें सस्ती हैं और उन पर ज़्यादा सराय हैं। रास्ते में अच्छी-बुरी बातें होती हैं। ख़तरे की भनक पहले से चेताती है। मन बदले तो वापस मुड़ें; जल्दी से तेज़ चलते हैं।"
 
 #: scripts/ui/explainers.gd
 msgid "Move fish up onto the buyer's crate to sell them. The chips show today's prices here. Fish left in your backpack are kept."
@@ -2735,11 +2735,11 @@ msgstr "बड़ा बैकपैक ज़्यादा मछलिया
 
 #: scripts/ui/explainers.gd
 msgid "What Sinoi sleeps in on the road. Move one down to buy it; a better camp means more energy in the morning. Move one of yours up to sell it back for half."
-msgstr ""
+msgstr "रास्ते में सिनोई किसमें सोता है। ख़रीदने के लिए एक को नीचे ले जाएँ; बेहतर डेरा मतलब सुबह ज़्यादा ऊर्जा। अपना कोई ऊपर ले जाएँ तो आधे दाम पर वापस बिकता है।"
 
 #: scripts/ui/explainers.gd
 msgid "An Egua carries Sinoi and his things: cheaper trips, saddlebags for the backpack, and less trouble on the road. Keeping one costs a pearl a night."
-msgstr ""
+msgstr "एगुआ सिनोई और उसका सामान ढोती है: सस्ती यात्राएँ, बैकपैक के लिए काठी के थैले, और रास्ते में कम मुसीबत। एक रखने का ख़र्च हर रात एक पर्ल।"
 
 #: scripts/ui/explainers.gd
 msgid "Gifts and treasures you've found. Tap one to add it to the sale."
@@ -2896,78 +2896,78 @@ msgstr "बंद करने के लिए टैप करें"
 
 #: scripts/ui/road_event_card.gd
 msgid "Slip past (Danger sense)"
-msgstr ""
+msgstr "चुपके से निकलें (ख़तरे की भनक)"
 
 #: scripts/ui/road_event_card.gd
 msgid "Leave it to the escort"
-msgstr ""
+msgstr "रक्षकों पर छोड़ दें"
 
 #: scripts/ui/road_event_card.gd
 msgid "Sinoi carries on."
-msgstr ""
+msgstr "सिनोई आगे बढ़ता है।"
 
 #: scripts/ui/road_event_card.gd
 #, c-format
 msgid "Lost %s."
-msgstr ""
+msgstr "%s खो दिया।"
 
 #: scripts/ui/road_event_card.gd
 #, c-format
 msgid "Got %s."
-msgstr ""
+msgstr "%s मिला।"
 
 #: scripts/ui/road_event_card.gd
 #, c-format
 msgid "Lost the %s."
-msgstr ""
+msgstr "%s खो दिया।"
 
 #: scripts/ui/road_event_card.gd
 #, c-format
 msgid "Lost %d XP."
-msgstr ""
+msgstr "%d XP खोए।"
 
 #: scripts/ui/road_event_card.gd
 #, c-format
 msgid "Gained %d XP."
-msgstr ""
+msgstr "%d XP मिले।"
 
 #: scripts/ui/road_event_card.gd
 #, c-format
 msgid "Lost %d energy bar."
 msgid_plural "Lost %d energy bars."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d ऊर्जा बार खोया।"
+msgstr[1] "%d ऊर्जा बार खोए।"
 
 #: scripts/ui/road_event_card.gd
 #, c-format
 msgid "Gained %d energy bar."
 msgid_plural "Gained %d energy bars."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d ऊर्जा बार मिला।"
+msgstr[1] "%d ऊर्जा बार मिले।"
 
 #: scripts/ui/road_event_card.gd
 #, c-format
 msgid "Lost %d day on the road."
 msgid_plural "Lost %d days on the road."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "रास्ते में %d दिन खोया।"
+msgstr[1] "रास्ते में %d दिन खोए।"
 
 #: scripts/ui/road_event_card.gd
 #, c-format
 msgid "Got a %s."
-msgstr ""
+msgstr "एक %s मिला।"
 
 #: scripts/ui/road_event_card.gd
 msgid "Sinoi will sleep at the merchants' campfire tonight."
-msgstr ""
+msgstr "आज रात सिनोई व्यापारियों के अलाव पर सोएगा।"
 
 #: scripts/ui/road_event_card.gd
 msgid "A tamed Egua was tied behind the cart. It's Sinoi's now!"
-msgstr ""
+msgstr "गाड़ी के पीछे एक पालतू एगुआ बँधी थी। अब वह सिनोई की है!"
 
 #: scripts/ui/road_event_card.gd
 msgid "Nothing to take."
-msgstr ""
+msgstr "लेने को कुछ नहीं।"
 
 #: scripts/ui/settings_gear.gd
 #: scripts/ui/settings_panel.gd
@@ -3069,7 +3069,7 @@ msgstr "घाट सनबी"
 
 #. data/fish.json: dock_sanbi.aka
 msgid "Rock Sanbi"
-msgstr ""
+msgstr "चट्टान सनबी"
 
 #. data/fish.json: dock_sanbi.region
 #. data/fish.json: sanbi.region
@@ -3079,11 +3079,11 @@ msgstr "सनबी गोदी"
 
 #. data/fish.json: dock_sanbi.description
 msgid "A small, plain offshoot of the Sanbi that lives off the docks: the same big lips and eyes, half the fight, and hardly worth selling."
-msgstr ""
+msgstr "घाटों पर रहने वाली सनबी की एक छोटी, साधारण शाखा: वही बड़े होंठ और आँखें, आधी लड़ाई, और बेचने लायक़ भी मुश्किल से।"
 
 #. data/fish.json: dock_sanbi.lore
 msgid "A Sanbi that stayed small and lost its shine. It eats whatever the city tips into the water, and tastes like it: food for the poor."
-msgstr ""
+msgstr "एक सनबी जो छोटी रह गई और अपनी चमक खो बैठी। शहर पानी में जो भी फेंके, वह खा लेती है, और स्वाद भी वैसा ही: ग़रीबों का खाना।"
 
 #. data/fish.json: karkoi.name
 msgid "Karkoi"
@@ -3674,27 +3674,27 @@ msgstr[1] "%d एमेथिस्ट"
 
 #. data/inns.json: names.Forway.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Broken Knuckle"
-msgstr ""
+msgstr "ब्रोकन नकल"
 
 #. data/inns.json: names.Waterfall.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Longing for Sun Hotel"
-msgstr ""
+msgstr "लॉन्गिंग फ़ॉर सन होटल"
 
 #. data/inns.json: names.Waterfall.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Halfway Inn"
-msgstr ""
+msgstr "हाफ़वे इन"
 
 #. data/inns.json: names.Waterfall.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Above the Clouds Hotel"
-msgstr ""
+msgstr "अबव द क्लाउड्स होटल"
 
 #. data/inns.json: names.Wingarest.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Sleepy Jona's beds"
-msgstr ""
+msgstr "स्लीपी जोना के बिस्तर"
 
 #. data/inns.json: names.Old Fuhrair.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Falling Rock Tavern"
-msgstr ""
+msgstr "फ़ॉलिंग रॉक टैवर्न"
 
 #. data/inns.json: pearl.name
 msgid "Pearl inn"
@@ -4002,51 +4002,51 @@ msgstr "दुर्लभ मछलियाँ ज़्यादा बार
 
 #. data/gear.json: camp_bedroll.name
 msgid "Bedroll"
-msgstr ""
+msgstr "बिस्तरबंद"
 
 #. data/gear.json: camp_bedroll.about
 msgid "A rolled blanket and a fost stone to see by. Better than the bare ground."
-msgstr ""
+msgstr "एक लपेटा हुआ कंबल और रोशनी के लिए एक फ़ॉस्ट पत्थर। नंगी ज़मीन से बेहतर।"
 
 #. data/gear.json: camp_patched_tent.name
 msgid "Patched tent"
-msgstr ""
+msgstr "पैबंद लगा तंबू"
 
 #. data/gear.json: camp_patched_tent.about
 msgid "Old canvas, more patch than tent, but it keeps the wind off."
-msgstr ""
+msgstr "पुराना कैनवास, तंबू कम पैबंद ज़्यादा, पर हवा रोक लेता है।"
 
 #. data/gear.json: camp_oiled_tent.name
 msgid "Oiled canvas tent"
-msgstr ""
+msgstr "तेल लगे कैनवास का तंबू"
 
 #. data/gear.json: camp_oiled_tent.about
 msgid "Rain runs right off it. Sinoi wakes up dry and rested."
-msgstr ""
+msgstr "बारिश सीधे फिसल जाती है। सिनोई सूखा और तरोताज़ा जागता है।"
 
 #. data/gear.json: camp_fost_pavilion.name
 msgid "Fost-lit pavilion"
-msgstr ""
+msgstr "फ़ॉस्ट-रोशन मंडप"
 
 #. data/gear.json: camp_fost_pavilion.about
 msgid "A merchant's travelling tent, with a cot and fost stone lamps. Almost an inn."
-msgstr ""
+msgstr "एक व्यापारी का सफ़री तंबू, खाट और फ़ॉस्ट पत्थर के लैंपों के साथ। लगभग एक सराय।"
 
 #. data/eguas.json: child.name (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Child Egua"
-msgstr ""
+msgstr "बच्ची एगुआ"
 
 #. data/eguas.json: child.about (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Half the fare on every trip, and saddlebags: one more row in the backpack."
-msgstr ""
+msgstr "हर यात्रा पर आधा किराया, और काठी के थैले: बैकपैक में एक पंक्ति और।"
 
 #. data/eguas.json: adult.name (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Adult Egua"
-msgstr ""
+msgstr "वयस्क एगुआ"
 
 #. data/eguas.json: adult.about (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Sinoi rides for free on every trip, and big saddlebags: two more rows in the backpack."
-msgstr ""
+msgstr "सिनोई हर यात्रा मुफ़्त करता है, और बड़े काठी के थैले: बैकपैक में दो पंक्तियाँ और।"
 
 #. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Out you go. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ou’ya’go’"
@@ -4382,440 +4382,440 @@ msgstr "व्हाइट राउंडियों से हर तरह �
 
 #. data/land_games.json: run_for_it.name (a land game: Sinoi off the line)
 msgid "Run for It"
-msgstr ""
+msgstr "भागो!"
 
 #. data/land_games.json: run_for_it.hint (how to play it)
 msgid "Sinoi runs along a winding trail. Hold anywhere to climb, let go to drop: keep him on the trail."
-msgstr ""
+msgstr "सिनोई एक घुमावदार पगडंडी पर दौड़ता है। ऊपर चढ़ने के लिए कहीं भी दबाए रखें, नीचे आने के लिए छोड़ें: उसे पगडंडी पर रखें।"
 
 #. data/land_games.json: dodge_the_herd.name (a land game: Sinoi off the line)
 msgid "Dodge the Herd"
-msgstr ""
+msgstr "झुंड से बचो"
 
 #. data/land_games.json: dodge_the_herd.hint (how to play it)
 msgid "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log, down to duck under a branch. Grab the bubbles for a boost."
-msgstr ""
+msgstr "सिनोई तेज़ी से निकलता है। लेन बदलने के लिए बाएँ या दाएँ स्वाइप करें, लट्ठा कूदने के लिए ऊपर, डाल के नीचे झुकने के लिए नीचे। तेज़ी के लिए बुलबुले पकड़ें।"
 
 #. data/land_games.json: sneak_across.name (a land game: Sinoi off the line)
 msgid "Sneak Across"
-msgstr ""
+msgstr "चुपके से पार करो"
 
 #. data/land_games.json: sneak_across.hint (how to play it)
 msgid "Get across without being caught. Tap to step forward a row, swipe left or right to sidestep, swipe down to step back. Don't wait too long: the danger closes in."
-msgstr ""
+msgstr "पकड़े बिना पार करें। एक पंक्ति आगे जाने के लिए टैप करें, बगल हटने के लिए बाएँ या दाएँ स्वाइप करें, पीछे हटने के लिए नीचे स्वाइप करें। ज़्यादा देर न रुकें: ख़तरा पास आ रहा है।"
 
 #. data/land_games.json: scare_them_off.name (a land game: Sinoi off the line)
 msgid "Scare Them Off"
-msgstr ""
+msgstr "उन्हें भगाओ"
 
 #. data/land_games.json: scare_them_off.hint (how to play it)
 msgid "Something creeps toward the top. Tap ahead of it to throw a pebble: a close one turns it back. Throws cost stamina."
-msgstr ""
+msgstr "कुछ ऊपर की ओर रेंग रहा है। उसके आगे टैप करके कंकड़ फेंकें: पास का निशाना उसे वापस मोड़ देता है। फेंकने में ताक़त लगती है।"
 
 #. data/land_games.json: duck_and_dodge.name (a land game: Sinoi off the line)
 msgid "Duck and Dodge"
-msgstr ""
+msgstr "झुको और बचो"
 
 #. data/land_games.json: duck_and_dodge.hint (how to play it)
 msgid "Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better."
-msgstr ""
+msgstr "चीज़ें सिनोई की ओर आ रही हैं। उनसे बचने के लिए उँगली बाएँ-दाएँ सरकाएँ। जितनी देर बिना टकराए, उतना अच्छा।"
 
 #. data/land_games.json: ride_the_swell.name (a land game: Sinoi off the line)
 msgid "Ride the Swell"
-msgstr ""
+msgstr "लहरों की सवारी"
 
 #. data/land_games.json: ride_the_swell.hint (how to play it)
 msgid "The boat rides a swell. Hold on the way down a wave to pick up speed; let go to fly off the crest. Land on the far side's downslope."
-msgstr ""
+msgstr "नाव लहरों पर सवार है। लहर से नीचे उतरते समय रफ़्तार के लिए दबाए रखें; चोटी से उड़ने के लिए छोड़ें। दूसरी ओर की ढलान पर उतरें।"
 
 #. data/road_events.json: bandit_leftovers.title (an event on the road; kid friendly, plain words)
 msgid "A bandit camp, left behind"
-msgstr ""
+msgstr "छोड़ा हुआ डाकुओं का डेरा"
 
 #. data/road_events.json: bandit_leftovers.text (an event on the road; kid friendly, plain words)
 msgid "An overturned cart, a cold fire, sacks torn open: bandits left in a hurry. Something big shifts behind the cart. It could be a trap."
-msgstr ""
+msgstr "उलटी गाड़ी, ठंडी आग, फटी बोरियाँ: डाकू जल्दी में भागे हैं। गाड़ी के पीछे कुछ बड़ा हिल रहा है। यह जाल हो सकता है।"
 
 #. data/road_events.json: bandit_leftovers: a choice (a button)
 msgid "Go through it all"
-msgstr ""
+msgstr "सब छान मारो"
 
 #. data/road_events.json: bandit_leftovers: a choice (a button)
 msgid "Push on: it's a trap"
-msgstr ""
+msgstr "आगे बढ़ो: यह जाल है"
 
 #. data/road_events.json: merchants_camp.title (an event on the road; kid friendly, plain words)
 msgid "Travelling merchants"
-msgstr ""
+msgstr "घुमंतू व्यापारी"
 
 #. data/road_events.json: merchants_camp.text (an event on the road; kid friendly, plain words)
 msgid "A caravan of travelling merchants has a big campfire going. They wave Sinoi over: there's stew, songs and room by the fire."
-msgstr ""
+msgstr "घुमंतू व्यापारियों के कारवाँ ने एक बड़ा अलाव जला रखा है। वे सिनोई को बुलाते हैं: शोरबा है, गाने हैं और आग के पास जगह है।"
 
 #. data/road_events.json: merchants_camp: a choice (a button)
 msgid "Stay at their campfire tonight"
-msgstr ""
+msgstr "आज रात उनके अलाव पर रुकें"
 
 #. data/road_events.json: merchants_camp: a choice (a button)
 msgid "Thank them and walk on"
-msgstr ""
+msgstr "शुक्रिया कहें और आगे बढ़ें"
 
 #. data/road_events.json: bagarisa_herd.title (an event on the road; kid friendly, plain words)
 msgid "A Bagarisa herd"
-msgstr ""
+msgstr "बागरीसा का झुंड"
 
 #. data/road_events.json: bagarisa_herd.text (an event on the road; kid friendly, plain words)
 msgid "A herd of Bagarisa blocks the road. They smell terrible and don't want to move."
-msgstr ""
+msgstr "बागरीसा का एक झुंड सड़क रोके खड़ा है। उनसे भयानक बदबू आती है और वे हटना नहीं चाहते।"
 
 #. data/road_events.json: bagarisa_herd: a choice (a button)
 msgid "Wait for them to pass"
-msgstr ""
+msgstr "उनके गुज़रने का इंतज़ार करें"
 
 #. data/road_events.json: bagarisa_herd: a choice (a button)
 msgid "Run past them!"
-msgstr ""
+msgstr "उनके पास से दौड़ जाएँ!"
 
 #. data/road_events.json: blue_wozens.title (an event on the road; kid friendly, plain words)
 msgid "The Blue Wozens"
-msgstr ""
+msgstr "ब्लू वोज़ेन्स"
 
 #. data/road_events.json: blue_wozens.text (an event on the road; kid friendly, plain words)
 msgid "Bandits in blue hats ask for a \"donation\". They'd rather take your balls than fight."
-msgstr ""
+msgstr "नीली टोपियों वाले डाकू \"दान\" माँगते हैं। वे लड़ने के बजाय आपकी गेंदें लेना पसंद करते हैं।"
 
 #. data/road_events.json: blue_wozens: a choice (a button)
 #. data/road_events.json: smugglers: a choice (a button)
 msgid "Pay them"
-msgstr ""
+msgstr "उन्हें दे दें"
 
 #. data/road_events.json: blue_wozens: a choice (a button)
 #. data/road_events.json: walking_skin: a choice (a button)
 #. data/road_events.json: aldemeri_bandits: a choice (a button)
 msgid "Run for it!"
-msgstr ""
+msgstr "भागो!"
 
 #. data/road_events.json: forway_patrol.title (an event on the road; kid friendly, plain words)
 msgid "A Forway patrol"
-msgstr ""
+msgstr "फ़ॉरवे का गश्ती दल"
 
 #. data/road_events.json: forway_patrol.text (an event on the road; kid friendly, plain words)
 msgid "Forway guards stop Sinoi and ask to see his badge. It takes a long time."
-msgstr ""
+msgstr "फ़ॉरवे के पहरेदार सिनोई को रोककर उसका बिल्ला देखना चाहते हैं। बहुत समय लगता है।"
 
 #. data/road_events.json: forway_patrol: a choice (a button)
 msgid "Wait for them"
-msgstr ""
+msgstr "उनका इंतज़ार करें"
 
 #. data/road_events.json: forway_patrol: a choice (a button)
 msgid "Give them a fish to hurry up"
-msgstr ""
+msgstr "जल्दी के लिए उन्हें एक मछली दें"
 
 #. data/road_events.json: stray_egua.title (an event on the road; kid friendly, plain words)
 msgid "A stray Egua"
-msgstr ""
+msgstr "भटकी हुई एगुआ"
 
 #. data/road_events.json: stray_egua.text (an event on the road; kid friendly, plain words)
 msgid "A friendly Egua trots up and carries Sinoi's pack for a while."
-msgstr ""
+msgstr "एक दोस्ताना एगुआ दुलकी चाल से आती है और कुछ देर सिनोई का सामान ढोती है।"
 
 #. data/road_events.json: stray_egua: a choice (a button)
 msgid "Pat it"
-msgstr ""
+msgstr "उसे थपथपाएँ"
 
 #. data/road_events.json: wozen_pack.title (an event on the road; kid friendly, plain words)
 msgid "A Wozen pack"
-msgstr ""
+msgstr "वोज़ेन का झुंड"
 
 #. data/road_events.json: wozen_pack.text (an event on the road; kid friendly, plain words)
 msgid "Wozens circle Sinoi's camp, sniffing at the fish in his backpack."
-msgstr ""
+msgstr "वोज़ेन सिनोई के डेरे के चक्कर लगाते हैं, उसके बैकपैक की मछलियाँ सूँघते हुए।"
 
 #. data/road_events.json: wozen_pack: a choice (a button)
 #. data/road_events.json: pink_winga: a choice (a button)
 #. data/road_events.json: crocus: a choice (a button)
 msgid "Throw them a fish"
-msgstr ""
+msgstr "उन्हें एक मछली फेंकें"
 
 #. data/road_events.json: wozen_pack: a choice (a button)
 msgid "Scare them off!"
-msgstr ""
+msgstr "उन्हें भगाओ!"
 
 #. data/road_events.json: falling_greenbread.title (an event on the road; kid friendly, plain words)
 msgid "Falling Greenbread"
-msgstr ""
+msgstr "गिरता ग्रीनब्रेड"
 
 #. data/road_events.json: falling_greenbread.text (an event on the road; kid friendly, plain words)
 msgid "A huge Greenbread fruit drops from high up. Look out!"
-msgstr ""
+msgstr "ऊपर से एक विशाल ग्रीनब्रेड फल गिरता है। सावधान!"
 
 #. data/road_events.json: falling_greenbread: a choice (a button)
 msgid "Dodge it!"
-msgstr ""
+msgstr "बचो!"
 
 #. data/road_events.json: village_festival.title (an event on the road; kid friendly, plain words)
 msgid "A village festival"
-msgstr ""
+msgstr "गाँव का मेला"
 
 #. data/road_events.json: village_festival.text (an event on the road; kid friendly, plain words)
 msgid "A village throws a party: free food, loud music and lots of dancing."
-msgstr ""
+msgstr "एक गाँव में जश्न है: मुफ़्त खाना, तेज़ संगीत और ख़ूब नाच।"
 
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Join in"
-msgstr ""
+msgstr "शामिल हों"
 
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Keep going"
-msgstr ""
+msgstr "आगे बढ़ें"
 
 #. data/road_events.json: walking_skin.title (an event on the road; kid friendly, plain words)
 msgid "Walking Skin"
-msgstr ""
+msgstr "वॉकिंग स्किन"
 
 #. data/road_events.json: walking_skin.text (an event on the road; kid friendly, plain words)
 msgid "A swarm of Walking Skin drifts out of Bahyum, right across the path."
-msgstr ""
+msgstr "वॉकिंग स्किन का एक झुंड बाह्युम से बहकर निकलता है, ठीक रास्ते के आर-पार।"
 
 #. data/road_events.json: walking_skin: a choice (a button)
 msgid "Hide until they pass"
-msgstr ""
+msgstr "उनके गुज़रने तक छिपें"
 
 #. data/road_events.json: pink_winga.title (an event on the road; kid friendly, plain words)
 msgid "Pink Winga"
-msgstr ""
+msgstr "गुलाबी विंगा"
 
 #. data/road_events.json: pink_winga.text (an event on the road; kid friendly, plain words)
 msgid "A flock of pink Winga circles overhead. They're beautiful, and they don't like visitors."
-msgstr ""
+msgstr "गुलाबी विंगा का एक झुंड ऊपर चक्कर लगा रहा है। वे सुंदर हैं, और उन्हें मेहमान पसंद नहीं।"
 
 #. data/road_events.json: pink_winga: a choice (a button)
 msgid "Keep low and walk on"
-msgstr ""
+msgstr "झुककर चलते रहें"
 
 #. data/road_events.json: waterfall_queue.title (an event on the road; kid friendly, plain words)
 msgid "The elevator queue"
-msgstr ""
+msgstr "लिफ़्ट की क़तार"
 
 #. data/road_events.json: waterfall_queue.text (an event on the road; kid friendly, plain words)
 msgid "The Waterfall elevator has a long line, and Sanbians go first."
-msgstr ""
+msgstr "वॉटरफ़ॉल की लिफ़्ट पर लंबी क़तार है, और सनबियन पहले जाते हैं।"
 
 #. data/road_events.json: waterfall_queue: a choice (a button)
 msgid "Wait in line"
-msgstr ""
+msgstr "क़तार में रुकें"
 
 #. data/road_events.json: waterfall_queue: a choice (a button)
 msgid "Pay to skip the line"
-msgstr ""
+msgstr "क़तार तोड़ने के लिए पैसे दें"
 
 #. data/road_events.json: crocus.title (an event on the road; kid friendly, plain words)
 msgid "Crocus in the reeds"
-msgstr ""
+msgstr "सरकंडों में क्रोकस"
 
 #. data/road_events.json: crocus.text (an event on the road; kid friendly, plain words)
 msgid "Two Crocus hide in the reeds, waiting for a snack."
-msgstr ""
+msgstr "दो क्रोकस सरकंडों में छिपे हैं, किसी नाश्ते के इंतज़ार में।"
 
 #. data/road_events.json: crocus: a choice (a button)
 msgid "Sneak across!"
-msgstr ""
+msgstr "चुपके से पार करो!"
 
 #. data/road_events.json: cruro_hunters.title (an event on the road; kid friendly, plain words)
 msgid "Cruro hunters"
-msgstr ""
+msgstr "क्रूरो शिकारी"
 
 #. data/road_events.json: cruro_hunters.text (an event on the road; kid friendly, plain words)
 msgid "Cruro hunters block the path and grunt at Sinoi's backpack."
-msgstr ""
+msgstr "क्रूरो शिकारी रास्ता रोकते हैं और सिनोई के बैकपैक पर घुरघुराते हैं।"
 
 #. data/road_events.json: cruro_hunters: a choice (a button)
 msgid "Trade them a fish"
-msgstr ""
+msgstr "उनसे एक मछली का सौदा करें"
 
 #. data/road_events.json: cruro_hunters: a choice (a button)
 msgid "Walk the long way round"
-msgstr ""
+msgstr "लंबा घुमावदार रास्ता लें"
 
 #. data/road_events.json: guards_fishing.title (an event on the road; kid friendly, plain words)
 msgid "Guards gone fishing"
-msgstr ""
+msgstr "मछली पकड़ते पहरेदार"
 
 #. data/road_events.json: guards_fishing.text (an event on the road; kid friendly, plain words)
 msgid "Off-duty Sanbi guards are fishing by the road and share their tricks."
-msgstr ""
+msgstr "छुट्टी पर सनबी के पहरेदार सड़क किनारे मछली पकड़ रहे हैं और अपनी तरकीबें बताते हैं।"
 
 #. data/road_events.json: guards_fishing: a choice (a button)
 msgid "Fish with them"
-msgstr ""
+msgstr "उनके साथ मछली पकड़ें"
 
 #. data/road_events.json: guards_fishing: a choice (a button)
 msgid "Wave and keep going"
-msgstr ""
+msgstr "हाथ हिलाकर आगे बढ़ें"
 
 #. data/road_events.json: aldemeri_bandits.title (an event on the road; kid friendly, plain words)
 msgid "Aldemeri bandits"
-msgstr ""
+msgstr "अल्डेमेरी के डाकू"
 
 #. data/road_events.json: aldemeri_bandits.text (an event on the road; kid friendly, plain words)
 msgid "Bandits climb out of the Aldemeri ruins. They want Sinoi's tackle."
-msgstr ""
+msgstr "अल्डेमेरी के खंडहरों से डाकू निकलते हैं। उन्हें सिनोई का मछली का सामान चाहिए।"
 
 #. data/road_events.json: aldemeri_bandits: a choice (a button)
 msgid "Hand it over"
-msgstr ""
+msgstr "सौंप दें"
 
 #. data/road_events.json: sandstorm.title (an event on the road; kid friendly, plain words)
 msgid "Sandstorm"
-msgstr ""
+msgstr "रेतीला तूफ़ान"
 
 #. data/road_events.json: sandstorm.text (an event on the road; kid friendly, plain words)
 msgid "A sandstorm hides the road. Sinoi can't see a thing."
-msgstr ""
+msgstr "रेतीले तूफ़ान ने सड़क ढक दी है। सिनोई को कुछ नहीं दिखता।"
 
 #. data/road_events.json: sandstorm: a choice (a button)
 msgid "Wait it out"
-msgstr ""
+msgstr "थमने का इंतज़ार करें"
 
 #. data/road_events.json: sandstorm: a choice (a button)
 msgid "Push on through!"
-msgstr ""
+msgstr "सीधे पार निकलें!"
 
 #. data/road_events.json: saynas.title (an event on the road; kid friendly, plain words)
 msgid "Playful Saynas"
-msgstr ""
+msgstr "चंचल सायना"
 
 #. data/road_events.json: saynas.text (an event on the road; kid friendly, plain words)
 msgid "Saynas play in the sand: \"Pohw-pohhhww!\" One tags along for a while."
-msgstr ""
+msgstr "सायना रेत में खेल रही हैं: \"पोह-पोहहहह!\" एक कुछ देर साथ चलती है।"
 
 #. data/road_events.json: saynas: a choice (a button)
 msgid "Play with them"
-msgstr ""
+msgstr "उनके साथ खेलें"
 
 #. data/road_events.json: sundeath_patrol.title (an event on the road; kid friendly, plain words)
 msgid "A Sundeath patrol"
-msgstr ""
+msgstr "सनडेथ का गश्ती दल"
 
 #. data/road_events.json: sundeath_patrol.text (an event on the road; kid friendly, plain words)
 msgid "A Sundeath patrol is looking for someone guilty, and they check every bag."
-msgstr ""
+msgstr "सनडेथ का गश्ती दल किसी दोषी को ढूँढ़ रहा है, और हर थैला जाँचता है।"
 
 #. data/road_events.json: sundeath_patrol: a choice (a button)
 msgid "Let them look"
-msgstr ""
+msgstr "उन्हें देखने दें"
 
 #. data/road_events.json: sundeath_patrol: a choice (a button)
 msgid "Pay a \"fine\""
-msgstr ""
+msgstr "\"जुर्माना\" भरें"
 
 #. data/road_events.json: ptaina.title (an event on the road; kid friendly, plain words)
 msgid "A Ptaina"
-msgstr ""
+msgstr "एक प्टाइना"
 
 #. data/road_events.json: ptaina.text (an event on the road; kid friendly, plain words)
 msgid "A Ptaina stuns the fish around the boat, and the helmsman too."
-msgstr ""
+msgstr "एक प्टाइना नाव के आसपास की मछलियों को सुन्न कर देती है, और पतवार वाले को भी।"
 
 #. data/road_events.json: ptaina: a choice (a button)
 msgid "Hold on tight"
-msgstr ""
+msgstr "कसकर पकड़ें"
 
 #. data/road_events.json: ptaina: a choice (a button)
 msgid "Take the wheel!"
-msgstr ""
+msgstr "पतवार संभालो!"
 
 #. data/road_events.json: white_roundies.title (an event on the road; kid friendly, plain words)
 msgid "White Roundies"
-msgstr ""
+msgstr "व्हाइट राउंडी"
 
 #. data/road_events.json: white_roundies.text (an event on the road; kid friendly, plain words)
 msgid "White Roundies swim alongside the boat. They'll trade a treasure for some food."
-msgstr ""
+msgstr "व्हाइट राउंडी नाव के साथ-साथ तैर रहे हैं। थोड़े खाने के बदले वे एक ख़ज़ाना देंगे।"
 
 #. data/road_events.json: white_roundies: a choice (a button)
 msgid "Give them a fish"
-msgstr ""
+msgstr "उन्हें एक मछली दें"
 
 #. data/road_events.json: white_roundies: a choice (a button)
 msgid "Wave goodbye"
-msgstr ""
+msgstr "हाथ हिलाकर अलविदा कहें"
 
 #. data/road_events.json: sea_fog.title (an event on the road; kid friendly, plain words)
 msgid "Sea fog"
-msgstr ""
+msgstr "समुद्री धुंध"
 
 #. data/road_events.json: sea_fog.text (an event on the road; kid friendly, plain words)
 msgid "Thick fog rolls in, and the boat slows to a crawl."
-msgstr ""
+msgstr "घनी धुंध छा जाती है, और नाव रेंगने लगती है।"
 
 #. data/road_events.json: sea_fog: a choice (a button)
 msgid "Wait for it to clear"
-msgstr ""
+msgstr "छँटने का इंतज़ार करें"
 
 #. data/road_events.json: sea_fog: a choice (a button)
 msgid "Steer through it!"
-msgstr ""
+msgstr "उसमें से निकाल ले चलो!"
 
 #. data/road_events.json: smugglers.title (an event on the road; kid friendly, plain words)
 msgid "Smugglers"
-msgstr ""
+msgstr "तस्कर"
 
 #. data/road_events.json: smugglers.text (an event on the road; kid friendly, plain words)
 msgid "Smugglers want some balls to make sure Sinoi forgets he saw them."
-msgstr ""
+msgstr "तस्करों को कुछ गेंदें चाहिए ताकि सिनोई भूल जाए कि उसने उन्हें देखा।"
 
 #. data/road_events.json: smugglers: a choice (a button)
 msgid "Row away fast!"
-msgstr ""
+msgstr "जल्दी से चप्पू चलाकर भागो!"
 
 #. data/road_events.json: giant_sanbi.title (an event on the road; kid friendly, plain words)
 msgid "A giant Sanbi"
-msgstr ""
+msgstr "एक विशाल सनबी"
 
 #. data/road_events.json: giant_sanbi.text (an event on the road; kid friendly, plain words)
 msgid "A giant Sanbi rises next to the boat and stares right at Sinoi."
-msgstr ""
+msgstr "एक विशाल सनबी नाव के पास उभरती है और सीधे सिनोई को घूरती है।"
 
 #. data/road_events.json: giant_sanbi: a choice (a button)
 msgid "Stare back"
-msgstr ""
+msgstr "वापस घूरें"
 
 #. data/road_events.json: omens.tracks (a sign or a rumour on the road)
 msgid "Fresh tracks cross the road. Something big came this way."
-msgstr ""
+msgstr "ताज़ा पैरों के निशान सड़क पार करते हैं। कुछ बड़ा यहाँ से गुज़रा है।"
 
 #. data/road_events.json: omens.smoke (a sign or a rumour on the road)
 msgid "Smoke rises far away. Someone's cooking, or something's burning."
-msgstr ""
+msgstr "दूर धुआँ उठ रहा है। कोई खाना पका रहा है, या कुछ जल रहा है।"
 
 #. data/road_events.json: omens.travellers (a sign or a rumour on the road)
 msgid "Travellers going the other way swap gossip with Sinoi."
-msgstr ""
+msgstr "उलटी दिशा में जा रहे यात्री सिनोई से गपशप करते हैं।"
 
 #. data/road_events.json: omens.bahyum_mood (a sign or a rumour on the road)
 msgid "A rumour: \"Bahyum's mood tracker hit 5 last week.\""
-msgstr ""
+msgstr "एक अफ़वाह: \"पिछले हफ़्ते बाह्युम का मूड-मीटर 5 पर पहुँच गया।\""
 
 #. data/road_events.json: omens.fuhraies (a sign or a rumour on the road)
 msgid "A rumour: \"A Fuhraies was seen near Fuhrair.\""
-msgstr ""
+msgstr "एक अफ़वाह: \"फ़ुरेयर के पास एक फ़ुरेज़ देखा गया।\""
 
 #. data/road_events.json: omens.blue_wozens_den (a sign or a rumour on the road)
 msgid "A rumour: \"The Blue Wozens' den is near Fiera's Hut.\""
-msgstr ""
+msgstr "एक अफ़वाह: \"ब्लू वोज़ेन्स का अड्डा फ़िएरा की झोपड़ी के पास है।\""
 
 #. data/road_events.json: omens.flingas (a sign or a rumour on the road)
 msgid "A rumour: \"Flingas in winter again. Something's coming.\""
-msgstr ""
+msgstr "एक अफ़वाह: \"सर्दियों में फिर से फ़्लिंगा। कुछ आने वाला है।\""
 
 #. data/road_events.json: omens.walking_hearts (a sign or a rumour on the road)
 msgid "A rumour: \"Someone is selling Walking Hearts in Ganyrami.\""
-msgstr ""
+msgstr "एक अफ़वाह: \"गैनीरामी में कोई वॉकिंग हार्ट्स बेच रहा है।\""
 
 #. data/road_events.json: omens.stinger (a sign or a rumour on the road)
 msgid "A rumour: \"The Stinger beat a Sand Worm with his bare hands.\""
-msgstr ""
+msgstr "एक अफ़वाह: \"द स्टिंगर ने नंगे हाथों से एक सैंड वर्म को हरा दिया।\""
 
 #. data/credits.json: tagline (the text the main menu's Share sends)
 msgid "An active, touch-first pixel-art fishing game set in the world of #HusbandOutWorld."
