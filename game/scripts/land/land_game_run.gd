@@ -41,10 +41,11 @@ func go_back() -> bool:
 ## rules' difficulty, or `difficulty` (0..1) when that's 0 or more. `footer`
 ## replaces the card's last line; `note` goes under the hint; `hero` replaces
 ## the game's marker (issue #262).
-func start(id: String, title := "", difficulty := -1.0, footer := "", note := "", hero := "") -> void:
+## `head_start` is added to the meter's start (an Egua's, issue #279).
+func start(id: String, title := "", difficulty := -1.0, footer := "", note := "", hero := "", head_start := 0.0) -> void:
 	var rules := LandGames.rules(id)
 	var e := LandGames.entry(id)
-	_meter = float(rules.start)
+	_meter = clampf(float(rules.start) + head_start, 0.05, 0.95)
 	_left = float(rules.time)
 	_over = false
 	if _stage != null:

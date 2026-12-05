@@ -67,16 +67,24 @@ static func price(id: String) -> int:
 
 
 ## Tonight's choices after circle `i` of `trip`, best first: [{"id", "price"}].
-## `camp` is "merchants" when that event invited him tonight.
-static func options(trip: Dictionary, i: int, camp := "") -> Array:
+## `camp` is "merchants" when that event invited him tonight. `save` adds his
+## best camp from the backpack and, on a wagon, its bunk (issue #279).
+static func options(trip: Dictionary, i: int, camp := "", save := {}, way_id := "walk") -> Array:
 	var out := []
 	if camp == MERCHANTS:
 		out.append({"id": MERCHANTS, "price": 0})
+	if way_id == "wagon":
+		out.append({"id": Inn.WAGON, "price": 0})
 	var inn := inn_at(trip, i)
 	if inn != "":
 		out.append({"id": inn, "price": price(inn)})
 	var leg := RoadEvents.leg_at(trip, i)
-	if not leg.is_empty() and Travel.is_main_road(str(leg.from), str(leg.to)):
+	var fire := not leg.is_empty() and Travel.is_main_road(str(leg.from), str(leg.to))
+	if not save.is_empty():
+		var best := Gear.best_camp(Bags.backpack(save.play))
+		if not best.is_empty():
+			out.append({"id": Inn.CAMP + str(best.id) + (Inn.FIRE if fire else ""), "price": 0})
+	if fire:
 		out.append({"id": CAMPFIRE, "price": 0})
 	out.append({"id": ROUGH, "price": 0})
 	return out

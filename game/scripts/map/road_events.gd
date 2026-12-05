@@ -46,7 +46,7 @@ static func encounter_chance(season: String) -> float:
 
 ## How likely event `e` is to be the one met in `season` (its kind's weight).
 static func weight(e: Dictionary, season: String) -> float:
-	return float(season_odds(season).kinds.get(str(e.get("kind", "")), 1.0))
+	return float(season_odds(season).kinds.get(str(e.get("kind", "")), 1.0)) * float(e.get("weight", 1.0))
 
 
 ## True for an event that's no trouble (the music plays on).
@@ -94,14 +94,15 @@ static func _region(a: String, b: String) -> String:
 
 ## What circle `i` of `trip` holds on game day `day`: {} (nothing),
 ## {"kind": "encounter", "id"} or {"kind": "omen", "id"}.
-static func roll(day: int, trip: Dictionary, i: int) -> Dictionary:
+## `cut` comes off the encounter chance (an Egua, a wagon: issue #279).
+static func roll(day: int, trip: Dictionary, i: int, cut := 0.0) -> Dictionary:
 	var leg := leg_at(trip, i)
 	if leg.is_empty():
 		return {}
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash("road|%d|%s|%s|%d" % [day, leg.from, leg.to, int(leg.k)])
 	var season := Seasons.of(day)
-	var chance := encounter_chance(season)
+	var chance := maxf(encounter_chance(season) - cut, 0.0)
 	var r := rng.randf()
 	var pool := events_in(str(leg.region))
 	if r < chance and not pool.is_empty():
@@ -122,10 +123,10 @@ static func roll(day: int, trip: Dictionary, i: int) -> Dictionary:
 
 ## Every circle that holds something on a trip set out on `start_day` (circle
 ## i is reached on day start_day + i): [{"i", "kind", "id"}].
-static func plan(start_day: int, trip: Dictionary) -> Array:
+static func plan(start_day: int, trip: Dictionary, cut := 0.0) -> Array:
 	var out := []
 	for i in int(trip.get("circles", 0)):
-		var r := roll(start_day + i, trip, i)
+		var r := roll(start_day + i, trip, i, cut)
 		if not r.is_empty():
 			r["i"] = i
 			out.append(r)
@@ -133,15 +134,15 @@ static func plan(start_day: int, trip: Dictionary) -> Array:
 
 
 ## The encounters only.
-static func encounters(start_day: int, trip: Dictionary) -> Array:
-	return plan(start_day, trip).filter(func(r): return r.kind == "encounter")
+static func encounters(start_day: int, trip: Dictionary, cut := 0.0) -> Array:
+	return plan(start_day, trip, cut).filter(func(r): return r.kind == "encounter")
 
 
 # --- Effects ---------------------------------------------------------------------------------
 
 ## Applies an event's effects to the save; returns what happened, for the
 ## screen to say: [{"what": "pearls" | "fish" | "tackle" | "xp" | "energy" |
-## "days" | "trinket" | "camp" | "nothing", "amount": int, "name": String}].
+## "days" | "trinket" | "camp" | "egua" | "nothing", "amount": int, "name": String}].
 ## A night lost ("days") and tonight's camp ("camp") are only reported: the
 ## journey screen sleeps them.
 static func apply(save: Dictionary, effects: Dictionary, rng: RandomNumberGenerator) -> Array:
@@ -199,6 +200,10 @@ static func apply(save: Dictionary, effects: Dictionary, rng: RandomNumberGenera
 		out.append({"what": "energy", "amount": int(play.energy) - before})
 	if int(effects.get("days", 0)) > 0:
 		out.append({"what": "days", "amount": int(effects.days)})
+	# A tamed Egua left behind (issue #279): his if he has none.
+	if str(effects.get("egua", "")) != "" and not Egua.owns(save) and not Egua.entry(str(effects.egua)).is_empty():
+		Egua.give(save, str(effects.egua))
+		out.append({"what": "egua", "name": str(Egua.entry(str(effects.egua)).name)})
 	if str(effects.get("camp", "")) != "":
 		out.append({"what": "camp", "name": str(effects.camp)})
 	if int(effects.get("trinket", 0)) > 0:

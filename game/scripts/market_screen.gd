@@ -12,7 +12,8 @@ extends Control
 ## backpack" explains whatever is dragged into it: a fish's stats and price,
 ## or gear compared with what Sinoi carries (Explainers in ui/explainers.gd).
 
-const TABS := ["fish", "rods", "reels", "tackle", "bags", "trinkets"]
+const CARD_TABS := ["bags", "eguas", "trinkets"]
+const TABS := ["fish", "rods", "reels", "tackle", "camps", "bags", "eguas", "trinkets"]
 const FIXED_H := 142.0   # everything on screen but the two grids, at most
 
 var _save: Dictionary
@@ -72,7 +73,7 @@ func _ready() -> void:
 
 	# The stalls, as icons (like the place pop-up's buttons).
 	var tabs := HBoxContainer.new()
-	tabs.add_theme_constant_override("separation", 2)
+	tabs.add_theme_constant_override("separation", 1)
 	column.add_child(tabs)
 	var group := ButtonGroup.new()
 	for id in TABS:
@@ -87,6 +88,9 @@ func _ready() -> void:
 		b.custom_minimum_size = Vector2(0, 20)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		# Eight stalls side by side at 180 wide: thin side margins (issue #279),
+		# once the button has the game's theme.
+		b.tree_entered.connect(_slim_tab.bind(b), CONNECT_ONE_SHOT)
 		b.button_pressed = id == _tab
 		b.pressed.connect(_pick_tab.bind(id))
 		tabs.add_child(b)
@@ -235,6 +239,16 @@ func _fit_cells() -> void:
 	_cards_scroll.custom_minimum_size = Vector2(0, MarketCounter.ROWS * c + 4)
 
 
+func _slim_tab(b: Button) -> void:
+	for state in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
+		var box := b.get_theme_stylebox(state)
+		if box != null:
+			box = box.duplicate()
+			box.content_margin_left = 1
+			box.content_margin_right = 1
+			b.add_theme_stylebox_override(state, box)
+
+
 func _tab_name(id: String) -> String:
 	match id:
 		"fish":
@@ -245,8 +259,12 @@ func _tab_name(id: String) -> String:
 			return tr("Reels")
 		"tackle":
 			return tr("Tackle")
+		"camps":
+			return tr("Camps")
 		"bags":
 			return tr("Backpacks")
+		"eguas":
+			return tr("Eguas")
 	return tr("Trinkets")
 
 
@@ -265,8 +283,12 @@ static func _tab_icon(id: String) -> Texture2D:
 			return Gear.icon("reel_pearl")
 		"tackle":
 			return Gear.icon("tackle_gilded_hook")
+		"camps":
+			return Gear.icon("camp_patched_tent")
 		"bags":
 			return HudIcons.icon("backpack")
+		"eguas":
+			return Egua.icon("child")
 	return HudIcons.icon("trinket")
 
 
@@ -275,7 +297,7 @@ func _pick_tab(id: String) -> void:
 	if _tabs.has(id):
 		_tabs[id].button_pressed = true
 	_shown = {}
-	var cards := id == "bags" or id == "trinkets"
+	var cards := id in CARD_TABS
 	_stall_view.visible = not cards
 	_cards_scroll.visible = cards
 	_all.visible = id == "fish"
@@ -449,6 +471,8 @@ func _build_cards() -> void:
 			var done := UiParts.small_label(Color("c0cbdc"))
 			done.text = tr("The biggest backpack there is.")
 			_cards.add_child(done)
+	elif _tab == "eguas":
+		_build_egua_cards()
 	elif _tab == "trinkets":
 		var mine := Roundies.owned(_save)
 		for t in Roundies.keepsakes():
@@ -462,6 +486,39 @@ func _build_cards() -> void:
 				Sound.play("ui_tap")
 				_build_cards()
 				_refresh()))
+
+
+## The Eguas stall (issue #279): his own (tap to sell it back), then the
+## kinds this market sells, at the lore's price in Forway and the kingdoms.
+func _build_egua_cards() -> void:
+	var on_pick := func(id: String, about: String):
+		var why := _counter.pick_egua(id)
+		if why != "":
+			_say(why, Color("e43b44"))
+		else:
+			Sound.play("ui_tap")
+			_say(about)
+		_mine_view.bag = _counter.mine
+		_fit_cells()
+		_build_cards()
+		_refresh()
+	var have := Egua.kind(_save)
+	if have != "":
+		var selling := _counter.egua == "sell"
+		_cards.add_child(_card(Egua.icon(have), tr(str(Egua.entry(have).name)), Egua.sell_price(_save) if selling else -1, tr("Sell") if selling else tr("Yours"), selling, on_pick.bind("sell", tr("Sold back at half the usual price."))))
+	for k in Egua.offers(_save):
+		var id := str(k.id)
+		var note := tr("Stable") if Egua.is_stable(_place) else ""
+		_cards.add_child(_card(Egua.icon(id), tr(str(k.name)), Egua.price_at(_place, _counter.day, id), note, _counter.egua == id, on_pick.bind(id, tr(str(k.get("about", ""))))))
+	var line := UiParts.small_label(Color("c0cbdc"))
+	line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	if have != "":
+		line.text = tr("A new Egua takes his old one in part payment.")
+	elif Egua.is_stable(_place):
+		line.text = tr("A stable: Eguas at the usual price. Keeping one costs a pearl a night.")
+	else:
+		line.text = tr("Eguas cost more away from the stables of Forway and the kingdoms. Keeping one costs a pearl a night.")
+	_cards.add_child(line)
 
 
 func _card(pic: Texture2D, words: String, price: int, note: String, picked: bool, on_press: Callable) -> Button:

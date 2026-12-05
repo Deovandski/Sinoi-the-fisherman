@@ -72,6 +72,7 @@ jobs:
           ~/godot/godot --headless --path game -s res://tests/test_world_map.gd
           ~/godot/godot --headless --path game -s res://tests/test_road_events.gd
           ~/godot/godot --headless --path game -s res://tests/test_land_games.gd
+          ~/godot/godot --headless --path game -s res://tests/test_camps_eguas.gd
           ~/godot/godot --headless --path game -s res://tests/test_assets.gd
           ~/godot/godot --headless --path game -s res://tests/test_intro.gd
           ~/godot/godot --headless --path game -s res://tests/test_trips.gd

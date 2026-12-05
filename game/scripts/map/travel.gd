@@ -155,6 +155,31 @@ static func price(trip: Dictionary) -> int:
 	return total
 
 
+## The ways to travel (issue #279): "walk", "wagon", "escort".
+const WAYS := ["walk", "wagon", "escort"]
+
+
+## A way's numbers (places.json travel.ways): {fare, per_circle, encounter_cut, night}.
+static func way(id: String) -> Dictionary:
+	_load()
+	return _travel.get("ways", {}).get(id, {"fare": 1.0})
+
+
+## What the trip costs Sinoi going `way_id`: the fare times his Egua's cut
+## (eguas.json) times the way's, plus the way's per-circle extra (an escort's
+## pay). Issue #279.
+static func price_for(save: Dictionary, trip: Dictionary, way_id := "walk") -> int:
+	var w := way(way_id)
+	var fare := price(trip) * Egua.fare_factor(save) * float(w.get("fare", 1.0))
+	return roundi(fare) + int(w.get("per_circle", 0)) * int(trip.get("circles", 0))
+
+
+## The chance of an encounter is cut by this much on this way (the wagon's
+## guards) and with an Egua (it's faster).
+static func encounter_cut(save: Dictionary, way_id := "walk") -> float:
+	return float(way(way_id).get("encounter_cut", 0.0)) + Egua.encounter_cut(save)
+
+
 ## True for the roads between the kingdoms ("main_roads" in places.json):
 ## cheaper, with a campfire and a road inn at every circle.
 static func is_main_road(a: String, b: String) -> bool:
@@ -181,7 +206,7 @@ static func _read(path: String) -> Dictionary:
 ## pearls: {"ok": true, "trip": ...} or {"ok": false, "reason": "no_route" |
 ## "here" | "pearls" | "off_limits", "trip": ...}. Changes `save`
 ## (SaveManager.data) only when ok.
-static func go(save: Dictionary, to: String) -> Dictionary:
+static func go(save: Dictionary, to: String, way_id := "walk") -> Dictionary:
 	var here := str(save.get("location", start()))
 	if here == to:
 		return {"ok": false, "reason": "here", "trip": {}}
@@ -190,7 +215,7 @@ static func go(save: Dictionary, to: String) -> Dictionary:
 	var trip := find(here, to)
 	if trip.is_empty():
 		return {"ok": false, "reason": "no_route", "trip": {}}
-	var cost := price(trip)
+	var cost := price_for(save, trip, way_id)
 	if int(save.get("pearls", 0)) < cost:
 		return {"ok": false, "reason": "pearls", "trip": trip}
 	save["pearls"] = int(save.get("pearls", 0)) - cost

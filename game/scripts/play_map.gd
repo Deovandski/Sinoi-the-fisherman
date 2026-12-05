@@ -28,6 +28,7 @@ var _danger: DangerBar
 var _popup: PanelContainer
 var _box: VBoxContainer
 var _selected := ""
+var _way := "walk"   # how he travels: walk, wagon or escort (issue #279)
 var _kind := 0
 var _night := false
 var _zoom_t := 0.0
@@ -540,7 +541,7 @@ func _build_away(place: Dictionary) -> void:
 	_box.add_child(_small(tr_n("%d night on the road", "%d nights on the road", nights) % nights))
 	var danger := Skills.senses_danger(SaveManager.data)
 	if danger.count:
-		var ahead := RoadEvents.encounters(int(SaveManager.data.play.get("day", 1)), trip)
+		var ahead := RoadEvents.encounters(int(SaveManager.data.play.get("day", 1)), trip, Travel.encounter_cut(SaveManager.data, _way))
 		var line := tr("Danger sense: the road looks quiet.") if ahead.is_empty() else tr_n("Danger sense: %d encounter on the way.", "Danger sense: %d encounters on the way.", ahead.size()) % ahead.size()
 		if danger.names and not ahead.is_empty():
 			var names := []
@@ -554,7 +555,33 @@ func _build_away(place: Dictionary) -> void:
 	for f in Travel.fishing(_selected):
 		kinds.append(Travel.kind_name(str(f.kind)))
 	_box.add_child(_small(tr("Fishing: %s") % ", ".join(kinds) if not kinds.is_empty() else tr("Nothing to fish there yet.")))
-	var cost := Travel.price(trip)
+	# How he travels (issue #279): walking, a merchant wagon, or with hired
+	# adventurers; and his Egua's cut, if he has one.
+	var ways := HBoxContainer.new()
+	ways.add_theme_constant_override("separation", 2)
+	for w in Travel.WAYS:
+		var b := Button.new()
+		b.text = way_name(w)
+		b.toggle_mode = true
+		b.button_pressed = w == _way
+		b.focus_mode = Control.FOCUS_NONE
+		b.add_theme_font_size_override("font_size", 7)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.pressed.connect(func():
+			_way = w
+			Sound.play("ui_tap")
+			_build_popup())
+		ways.add_child(b)
+		Explain.attach(b, func() -> Dictionary: return Explainers.way(w))
+	_box.add_child(ways)
+	var note := way_note(_way)
+	if Egua.owns(SaveManager.data):
+		note += (" " if note != "" else "") + (tr("His Egua halves the fare.") if Egua.fare_factor(SaveManager.data) > 0.0 else tr("His Egua carries him for free."))
+	if note != "":
+		var n := _small(note)
+		n.add_theme_color_override("font_color", Color("9fc3d6"))
+		_box.add_child(n)
+	var cost := Travel.price_for(SaveManager.data, trip, _way)
 	var pearls := int(SaveManager.data.get("pearls", 0))
 	var go: Button
 	if pearls >= cost:
@@ -567,12 +594,32 @@ func _build_away(place: Dictionary) -> void:
 
 
 func _travel() -> void:
-	var result := Travel.go(SaveManager.data, _selected)
+	var result := Travel.go(SaveManager.data, _selected, _way)
 	if not result.ok:
 		return
 	Sound.play("travel")
 	# The road takes days and things happen on it (issue #253).
-	JourneyScreen.begin(self, result.trip)
+	JourneyScreen.begin(self, result.trip, _way)
+
+
+## "Walk", "Wagon", "Escort".
+static func way_name(id: String) -> String:
+	match id:
+		"wagon":
+			return TranslationServer.translate("Wagon")
+		"escort":
+			return TranslationServer.translate("Escort")
+	return TranslationServer.translate("Walk")
+
+
+## A line on what a way gives (issue #279).
+static func way_note(id: String) -> String:
+	match id:
+		"wagon":
+			return TranslationServer.translate("A merchant wagon: dearer, a bunk every night, and its guards keep some trouble off.")
+		"escort":
+			return TranslationServer.translate("Hired adventurers: they handle any trouble for him, for a fee each circle.")
+	return ""
 
 
 ## Sets out (pays the fee) and opens the trip, or says why not.

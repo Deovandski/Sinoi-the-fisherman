@@ -37,9 +37,10 @@ var _rng := RandomNumberGenerator.new()
 
 ## Starts the journey: Travel.go() has paid and moved him; this records the
 ## trip and opens the road.
-static func begin(from: Node, trip: Dictionary) -> void:
+## `way` is how he travels: "walk", "wagon" or "escort" (issue #279).
+static func begin(from: Node, trip: Dictionary, way := "walk") -> void:
 	var save: Dictionary = from.get_node("/root/SaveManager").data
-	save.play.journey = {"from": str(trip.from), "to": str(trip.to), "day": int(save.play.get("day", 1)), "at": 0, "slips": 0, "nights": 0, "back": false, "walked": 0, "sleep": "", "camp": ""}
+	save.play.journey = {"from": str(trip.from), "to": str(trip.to), "day": int(save.play.get("day", 1)), "at": 0, "slips": 0, "nights": 0, "back": false, "walked": 0, "sleep": "", "camp": "", "way": way}
 	from.get_node("/root/SaveManager").save_local()
 	from.get_tree().change_scene_to_file(SCENE)
 
@@ -225,7 +226,7 @@ func _reach_stop() -> void:
 	var day := int(j.get("day", 1)) + int(j.get("walked", 0))
 	j.walked = int(j.get("walked", 0)) + 1
 	j.at = _at
-	var roll := RoadEvents.roll(day, _trip, i)
+	var roll := RoadEvents.roll(day, _trip, i, Travel.encounter_cut(_save, _way()))
 	_rng.seed = hash("road-outcome|%d|%d|%s" % [day, i, str(_trip.to)])
 	if str(roll.get("kind", "")) == "encounter":
 		_busy = true
@@ -270,7 +271,7 @@ func _after_circle(i: int, extra_nights := 0) -> void:
 ## chose last night if it's here and he can pay.
 func _night(i: int, extra: int) -> void:
 	var j: Dictionary = _save.play.journey
-	var options := RoadNights.options(_trip, i, str(j.get("camp", "")))
+	var options := RoadNights.options(_trip, i, str(j.get("camp", "")), _save, _way())
 	var auto := _auto_pick(options)
 	if not auto.is_empty():
 		_sleep(auto, i, extra)
@@ -289,32 +290,50 @@ func _night(i: int, extra: int) -> void:
 		_sleep(choice, i, extra), CONNECT_ONE_SHOT)
 
 
+## How he travels: "walk", "wagon" or "escort" (issue #279).
+func _way() -> String:
+	return str(_save.play.journey.get("way", "walk"))
+
+
 func _option_name(id: String) -> String:
+	return option_name(id)
+
+
+## A night's choice in words (also Debug › Road events').
+static func option_name(id: String) -> String:
 	match id:
 		RoadNights.MERCHANTS:
-			return tr("The merchants' campfire (free)")
+			return TranslationServer.translate("The merchants' campfire (free)")
 		RoadNights.CAMPFIRE:
-			return tr("Campfire (free)")
+			return TranslationServer.translate("Campfire (free)")
 		RoadNights.ROUGH:
-			return tr("Sleep rough (free)")
-	return tr(str(Inn.tier(id).get("name", id)))
+			return TranslationServer.translate("Sleep rough (free)")
+		Inn.WAGON:
+			return TranslationServer.translate("A bunk in the wagon (free)")
+	if id.begins_with(Inn.CAMP):
+		var gear := Gear.entry(id.trim_prefix(Inn.CAMP).trim_suffix(Inn.FIRE))
+		var words := TranslationServer.translate("Pitch the %s (free)") % TranslationServer.translate(str(gear.get("name", "")))
+		return words + (" " + TranslationServer.translate("by the campfire") if id.ends_with(Inn.FIRE) else "")
+	return TranslationServer.translate(str(Inn.tier(id).get("name", id)))
 
 
 ## What kind of night an option is, for remembering it.
 static func _kind(id: String) -> String:
-	return id if id in [RoadNights.MERCHANTS, RoadNights.CAMPFIRE, RoadNights.ROUGH] else "inn"
+	if id.begins_with(Inn.CAMP):
+		return "tent"
+	return id if id in [RoadNights.MERCHANTS, RoadNights.CAMPFIRE, RoadNights.ROUGH, Inn.WAGON] else "inn"
 
 
 func _auto_pick(options: Array) -> Dictionary:
 	if not _hurry.button_pressed:
 		return {}
-	for o in options:   # the merchants' campfire is always the pick
-		if str(o.id) == RoadNights.MERCHANTS:
+	for o in options:   # the merchants' campfire is always the pick, then the wagon's bunk
+		if str(o.id) == RoadNights.MERCHANTS or str(o.id) == Inn.WAGON:
 			return o
 	var last := str(_save.play.journey.get("sleep", ""))
 	if last == "":
 		return {}
-	var order: Array = {"inn": ["inn", RoadNights.CAMPFIRE, RoadNights.ROUGH], RoadNights.CAMPFIRE: [RoadNights.CAMPFIRE, RoadNights.ROUGH]}.get(last, [RoadNights.ROUGH])
+	var order: Array = {"inn": ["inn", "tent", RoadNights.CAMPFIRE, RoadNights.ROUGH], "tent": ["tent", RoadNights.CAMPFIRE, RoadNights.ROUGH], RoadNights.CAMPFIRE: [RoadNights.CAMPFIRE, RoadNights.ROUGH]}.get(last, [RoadNights.ROUGH])
 	for want in order:
 		for o in options:
 			if _kind(str(o.id)) == want and int(o.price) <= int(_save.get("pearls", 0)):
@@ -359,6 +378,10 @@ func _night_words(id: String) -> String:
 			return tr("A night by the campfire.")
 		RoadNights.ROUGH:
 			return tr("A night on the road under the stars.")
+		Inn.WAGON:
+			return tr("A night in the wagon, rocking gently.")
+	if id.begins_with(Inn.CAMP):
+		return tr("A night in his own camp.")
 	return tr("A night at the road inn.")
 
 
@@ -408,6 +431,9 @@ func _show_event(e: Dictionary, i: int) -> void:
 	var j: Dictionary = _save.play.journey
 	if int(j.get("slips", 0)) < int(Skills.senses_danger(_save).slips):
 		choices.append({"slip": true})
+	# Hired adventurers deal with trouble for him (issue #279).
+	if _way() == "escort" and not RoadEvents.is_good(e):
+		choices.append({"escort": true})
 	card.show_event(e, choices)
 	card.chosen.connect(func(choice: Dictionary): _on_choice(card, e, choice, i))
 
@@ -418,11 +444,15 @@ func _on_choice(card: RoadEventCard, e: Dictionary, choice: Dictionary, i: int) 
 		card.show_result(tr("Sinoi slipped past."), [])
 		card.done.connect(func(): _after_circle(i), CONNECT_ONE_SHOT)
 		return
+	if choice.get("escort", false):
+		card.show_result(tr("The escort handled it. Nothing lost."), [])
+		card.done.connect(func(): _after_circle(i), CONNECT_ONE_SHOT)
+		return
 	if choice.has("play"):
 		card.visible = false
 		var escape := LandGameRun.new()
 		add_child(escape)
-		escape.start(str(choice.play), tr(str(e.title)), -1.0, "", "", str(choice.get("hero", "")))
+		escape.start(str(choice.play), tr(str(e.title)), -1.0, "", "", str(choice.get("hero", "")), Egua.escape_bonus(_save))
 		escape.finished.connect(func(won: bool):
 			escape.queue_free()
 			card.visible = true

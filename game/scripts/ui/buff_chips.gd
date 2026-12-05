@@ -16,6 +16,8 @@ static func of(e: Dictionary) -> Array:
 		var ease := roundi(float(e.get("ease", 0.0)) * 100.0)
 		if ease > 0:
 			out.append({"icon": HudIcons.icon("ease"), "text": "%d%%" % ease, "about": TranslationServer.translate("Fights %d%% easier.") % ease})
+	if e.has("energy"):
+		out.append({"icon": HudIcons.icon("energy"), "text": "%d%%" % roundi(float(e.energy) * 100.0), "about": TranslationServer.translate("Sinoi wakes with at least %d%% energy after a night in it.") % roundi(float(e.energy) * 100.0)})
 	if e.has("head_start"):
 		out.append({"icon": HudIcons.icon("head_start"), "text": "+%d%%" % roundi(float(e.head_start) * 100.0), "about": Gear.about(e)})
 	var said := TranslationServer.translate(str(e.get("about", "")))
