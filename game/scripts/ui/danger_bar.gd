@@ -15,9 +15,9 @@ extends Control
 ##   bar.refresh(SaveManager.data)      # after anything that changes the loans
 ##   bar.place_at(STAGE_TOP + 20)        # optional: where its top goes (default 19, under the top bar)
 ##
-## It hides itself when there's no shark loan. While the sharks hold Itanema
-## (issue #152) the meter is a red countdown instead: it empties as the days
-## to pay run out, and its note says what he owes and by when.
+## It hides itself when there's no shark loan. While the sharks threaten
+## Itanema (issue #274) the meter is a red countdown instead: it empties as
+## the days to pay run out, and its note says what he owes and by when.
 
 const W := 40.0                     # the card
 const H := 48.0
@@ -26,7 +26,7 @@ const SHARK := "res://assets/placeholder/characters/loan_shark"
 const SHARK_BOX := Rect2(12, 11, 22, 37)   # where he is in his 48 x 48 frame
 const BG := Color(0.05, 0.1, 0.16, 0.94)   # the map pop-up's dark blue
 const EDGE := Color("ffd166")
-const COLORS := {"": Color("63c74d"), "low": Color("63c74d"), "medium": Color("feae34"), "high": Color("e43b44"), "taken": Color("e43b44")}
+const COLORS := {"": Color("63c74d"), "low": Color("63c74d"), "medium": Color("feae34"), "high": Color("e43b44"), "threat": Color("e43b44")}
 
 var _fill := 0.0
 var _level := ""
@@ -79,13 +79,13 @@ func place_at(y: float) -> void:
 func refresh(save: Dictionary) -> void:
 	visible = Loans.shark_total(save) > 0
 	var lines: Array[String] = []
-	if Loans.itanema_taken(save):
-		# The countdown (issue #152): full when they take her, empty on the last day.
-		var left := Loans.ransom_days_left(save)
-		_level = "taken"
-		_fill = clampf(float(left + 1) / float(Loans.ransom_days() + 1), 0.05, 1.0)
-		lines.append(tr("The loan sharks hold Itanema."))
-		lines.append(tr("Pay them everything you owe by %s, or you'll never see her again.") % VrakiDate.text(Loans.ransom_due(save)))
+	if Loans.threatened(save):
+		# The countdown (issue #274): full when they threaten, empty on the last day.
+		var left := Loans.threat_days_left(save)
+		_level = "threat"
+		_fill = clampf(float(left + 1) / float(Loans.threat_days() + 1), 0.05, 1.0)
+		lines.append(tr("The loan sharks threatened Itanema."))
+		lines.append(tr("Pay them everything you owe by %s, or they'll take her.") % VrakiDate.text(Loans.threat_due(save)))
 		lines.append(tr_n("%d day left.", "%d days left.", left) % left if left > 0 else tr("Today is the last day."))
 		_text.text = "\n".join(lines)
 		queue_redraw()
@@ -156,7 +156,7 @@ func _draw_meter(r: Rect2) -> void:
 			a = na
 		draw_rect(Rect2(a, r.position.y + 1, b - a, r.size.y - 2), color)
 	draw_rect(r, Color("1a0a10"))
-	if _level == "taken":
+	if _level == "threat":
 		var pulse := 0.75 + 0.25 * sin(Time.get_ticks_msec() / 250.0)
 		fill_rect.call(0.0, _fill, Color(0.9, 0.23, 0.27, pulse))
 		draw_rect(r, Color("181425"), false, 1.0)

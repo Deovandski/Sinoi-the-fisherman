@@ -334,7 +334,7 @@ func _sleep(option: Dictionary, i: int, extra: int) -> void:
 	j.nights = int(j.get("nights", 0)) + 1
 	# A night lost to the road (waiting out a sandstorm) is slept rough.
 	for n in extra:
-		if outcome == "taken" or outcome == "lost":
+		if outcome == "threat" or outcome == "lost":
 			break
 		outcome = RoadNights.sleep(_save, RoadNights.ROUGH, 0)
 		j.nights = int(j.nights) + 1
@@ -342,7 +342,7 @@ func _sleep(option: Dictionary, i: int, extra: int) -> void:
 	_refresh()
 	_say(_night_words(id), Color("ffd166"), true)
 	Sound.play("sleep")
-	if outcome == "taken" or outcome == "lost":
+	if outcome == "threat" or outcome == "lost":
 		_save.play.journey = {}
 		SaveManager.save_local()
 		get_tree().change_scene_to_file(Trip.scene_after_sleep(outcome))

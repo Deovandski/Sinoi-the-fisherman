@@ -18,12 +18,12 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 - **Heading from alpha into beta:** prepare to **lock the save format for 1.0**: review every key, remove placeholders and write the final version of this page.
 - **From 1.0 on:** the format is locked; changes must be additive and always migrate (`_migrate()` comes back then, with tests from the 1.0 format on).
 
-## Version 32 (current)
+## Version 33 (current)
 
 ```json
 {
   "format": "sinoi-save",
-  "version": 32,
+  "version": 33,
   "game_version": "0.2",
   "created_at": "2026-11-08T13:00:00",
   "updated_at": "2026-11-08T13:05:12",
@@ -34,7 +34,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
     "day": 3,
     "energy": 6,
     "trip": { "place": "Sanbi", "kind": "shore", "spot": "sanbi_docks", "night": false },
-    "loans": { "forway": { "owed": 72.4, "since_day": 2 }, "sharks": { "west": { "owed": 267.5, "due_day": 12, "late": 0 } }, "hidden_until": 0, "evasion": 0, "itanema_taken": 0, "bounties_done": ["3|Sanbi|0"] },
+    "loans": { "forway": { "owed": 72.4, "since_day": 2 }, "sharks": { "gandew": { "owed": 267.5, "due_day": 12, "late": 0 } }, "hidden_until": 0, "evasion": 0, "threatened": 0, "bounties_done": ["3|Sanbi|0"] },
     "game_over": false,
     "buff": "amethyst",
     "trinkets": { "winga_feather": 2, "cocona_shell": 1 },
@@ -102,7 +102,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | `play.day` | int | The game's own day, from 1. Sleeping starts the next (issue #59). |
 | `play.energy` | int | Energy bars left, from 0 up to his full energy: 10 (`data/trips.json`) plus the Energy skill, less grief; a better inn wakes him with a few more (`data/inns.json`). Each fish hooked uses one; sleeping refills them. |
 | `play.trip` | object | The trip in progress (`{}` when none): `place`, `kind` (shore, lake, river, ocean), `spot` (the background, from `spots.json`) and `night`. |
-| `play.loans` | object | `forway`: the Forway loan (`{}` when none): `owed` (pearls, grows by the daily rate each night) and `since_day` (and `ransom`: true when it was lent to pay the sharks while they held Itanema, issue #152). `sharks`: loan shark loans by economic region (the World Lore's: `sanbi`, `tolerideme`, `freeish`, `gandew`, since version 32), each `owed` (grows each night), `due_day` (the final deadline) and `late` (nights late Sinoi wasn't hidden). `hidden_until`: the last day a Fake Skin gel hides him (0: never). `evasion`: Fake Skin gels used since the sharks were last paid off. `itanema_taken`: the day the loan sharks took Itanema (0: she's home); Sinoi has `ransom.days` (10) days from it to pay every shark loan, and paying them all brings her home (issue #152). Issue #85. `bounties_done`: the bounty keys already handed in (`day|place|n`). Issue #84, `data/loans.json`. |
+| `play.loans` | object | `forway`: the Forway loan (`{}` when none): `owed` (pearls, grows by the daily rate each night) and `since_day` (and `to_pay_sharks`: true when it was lent to pay the sharks while they threatened Itanema, issues #152, #274). `sharks`: loan shark loans by economic region (the World Lore's: `sanbi`, `tolerideme`, `freeish`, `gandew`, since version 32), each `owed` (grows each night), `due_day` (the final deadline) and `late` (nights late Sinoi wasn't hidden). `hidden_until`: the last day a Fake Skin gel hides him (0: never). `evasion`: Fake Skin gels used since the sharks were last paid off. `threatened`: the day the loan sharks threatened Itanema (0: no threat); Sinoi has `threat.days` (10) days from it to pay every shark loan: paying them all ends the threat, and running out is game over (issues #152, #274). Issue #85. `bounties_done`: the bounty keys already handed in (`day|place|n`). Issue #84, `data/loans.json`. |
 | `play.buff` | string | The inn whose buff Sinoi has (`amethyst`, `aquamarine`, `sapphire`; `data/inns.json`), or `""`. It lasts until he sleeps again (the next bed sets it, or clears it). Issues #126, #132. |
 | `play.trinkets` | object | Trinkets the White Roundies gave Sinoi, by id (`data/roundies.json`), and treasures from Cruro trades (`treasures` in `data/barter.json`, issue #206): how many he has. Markets buy them. Issue #161. |
 | `play.barter_done` | array | The Cruro trades already taken: `day\|place\|n` (each offer once a day). Issue #206. |
@@ -169,11 +169,12 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | 29 | `play.backpack` can hold gear (rods, reels, tackle from `data/gear.json`), and a new game's backpack starts with the starter rod in it (issue #45). An older save with no rod fishes with the starter. Fish come young or adult: a young one's backpack piece is `<id>_young`, and its catch-log entry and piece `data` have `"young": true` (missing means adult). |
 | 30 | `play` gains `journey`: a trip between towns takes days and rolls events on the road, and is resumed if the game closes mid-way; `play.progress.skills` gains `danger` (Danger sense). Issue #253. |
 | 31 | `play.journey` gains `back`, `walked`, `sleep` and `camp`: a night at every circle (campfires, road inns, the merchants' campfire) and turning back. Issue #260. |
+| 33 | `play.loans.itanema_taken` becomes `threatened`: in 1015 A.G. the sharks only threaten Itanema, and the taking is the game over's ending, as the World Lore has it closer to 1025 (issue #274, option B). A Forway loan lent to pay the sharks has `to_pay_sharks` instead of `ransom`. |
 | 32 | `play.loans.sharks` is keyed by the World Lore's economic regions (`sanbi`, `tolerideme`, `freeish`, `gandew`) instead of the game's old price regions; a loan from a region that's gone is dropped. Issue #268. |
 
 ## Import rules
 
-- Must parse as a JSON object, under 32 MB (imports only, issue #134: the game's own local save has no size limit, so a long game is never thrown away; 32 MB is about 200,000 catches), with `format` = `sinoi-save` and a `version` from 1 to the current version (32).
+- Must parse as a JSON object, under 32 MB (imports only, issue #134: the game's own local save has no size limit, so a long game is never thrown away; 32 MB is about 200,000 catches), with `format` = `sinoi-save` and a `version` from 1 to the current version (33).
 - Missing keys are filled with defaults. Values of the wrong type fall back to the default. Unknown keys are kept, so newer fields survive a round trip through an older build of the same version.
 - A rejected import leaves the current save untouched.
 - A local save the game can't read (damaged, or from a newer version) is copied to `user://save.unreadable.json` before a fresh game starts, so the fresh game's first save doesn't destroy it.

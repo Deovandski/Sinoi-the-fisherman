@@ -60,14 +60,13 @@ static func start_over(save: Dictionary) -> void:
 	begin_game(save)
 
 
-## Where to go after sleeping: the Winga mail if the sharks took Itanema in
-## the night, the game over screen if the days to pay ran out (issue #152).
+## Where to go after sleeping: the sharks' Winga mail if they threatened
+## Itanema in the night, or, if the days to pay ran out, the ending (they take
+## her, as the World Lore tells it) and then game over (issues #152, #274).
 static func scene_after_sleep(result: String) -> String:
 	match result:
-		"taken":
+		"threat", "lost":
 			return "res://scenes/itanema.tscn"
-		"lost":
-			return "res://scenes/game_over.tscn"
 	return "res://scenes/play_map.tscn"
 
 

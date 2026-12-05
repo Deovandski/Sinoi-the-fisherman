@@ -1,24 +1,30 @@
 extends Control
-## The morning after the sharks' roll went bad (issues #85, #152; Deovandski,
-## 2026-12-03): the loan sharks took Sinoi's daughter Itanema (3 in 1015 A.G.)
-## and he has 10 days to pay them everything, or it's game over.
+## The loan sharks and Itanema (issues #85, #152, #274; Deovandski). Two ways
+## in, by the World Lore's timeline (Sinoi fishes in 1015 A.G.; the sharks
+## took Itanema closer to 1025; Neferteri paid them off around 1030):
 ##
+## The threat (the morning after the sharks' roll went bad; option B of
+## issue #274, Deovandski, 2026-12-04: "Love the B"):
 ## 1. A Winga flies in with a blue Winga mail (World Lore: Forway's courier
 ##    birds; blue envelope, black Forway seal) and drops it. It opens, and
-##    the letter unfolds: a charcoal drawing of the shark carrying Itanema
-##    off, since Sinoi can't read (World Lore, Characters › Sinoi;
-##    Deovandski, 2026-12-04, issues #268 and #276).
-## 2. Three panels, like the intro: the loan shark at Sinoi's door in Sanbi
-##    at night; Itanema in bed as his shadow fills the doorway; the shark
-##    walking off with her under his arm.
-## 3. The warning: what to pay, by when, and that a Forway embassy can lend
-##    what he's short. Then "Go on" to the map.
+##    the letter unfolds: a charcoal drawing of the loan shark standing over
+##    Itanema's bed while she sleeps, since Sinoi can't read (World Lore,
+##    Characters › Sinoi; #268).
+## 2. The warning: pay every shark loan within 10 days, by when, or they'll
+##    take her, and that a Forway embassy can lend what he's short. Then
+##    "Go on" to the map.
 ##
-## Tap to hurry it along; Skip and back jump to the warning, then the map.
-## The words are drawn here, not in the art, so they translate. The art is
-## in assets/placeholder/taken/ (tools/mock_art.py, build_taken()).
+## The ending (the days to pay ran out: game over): three panels, like the
+## intro: the loan shark at Sinoi's door in Sanbi at night; Itanema in bed as
+## his shadow fills the doorway; the shark walking off with her under his
+## arm. Then the game over screen tells the rest as the lore does.
+##
+## Tap to hurry it along; Skip and back jump to the end of it. The words are
+## drawn here, not in the art, so they translate. The art is in
+## assets/placeholder/taken/ (tools/mock_art.py, build_taken()).
 
 const NEXT_SCENE := "res://scenes/play_map.tscn"
+const GAME_OVER := "res://scenes/game_over.tscn"
 const ART := "res://assets/placeholder/taken/"
 const PAGE := Vector2(180, 292)
 ## The Winga mail: arrive, drop, fly off; the envelope opens; the letter.
@@ -30,7 +36,8 @@ const PANELS := 6.0
 ## Panels come in after PANELS, at these offsets; the door opens in panel 1.
 const TIMES := [0.0, 2.3, 4.4]
 const DOOR_OPENS := 1.2
-const WARNING := 6.8
+const WARNING := 6.8           # after the panels: the ending's "Go on"
+const THREAT_WARNING := 2.2    # after the letter: the threat's warning
 const FADE := 0.45
 
 ## [sheet, tag, top-left on the page]
@@ -46,15 +53,20 @@ var _go: Button
 var _skip: Button
 var _cued := {}
 var _letter: Label
-var _sketch: Texture2D   # the sharks' drawing (taken/letter_drawing)
+var _sketch: Texture2D   # the sharks' drawing (taken/letter_threat)
+var _ending := false     # the days ran out: the taking, then game over (issue #274)
 var _warning: PanelContainer
 
 
 func _ready() -> void:
 	theme = UiTheme.build()
 	_font = get_theme_default_font()
-	if ResourceLoader.exists(ART + "letter_drawing.png"):
-		_sketch = load(ART + "letter_drawing.png")
+	var manager := get_node_or_null("/root/SaveManager")
+	_ending = manager != null and bool(manager.data.get("play", {}).get("game_over", false))
+	if _ending:
+		_shift = PANELS   # straight to the panels: no Winga mail
+	elif ResourceLoader.exists(ART + "letter_threat.png"):
+		_sketch = load(ART + "letter_threat.png")
 	Sound.stop_music()
 	_skip = UiParts.small_button(tr("Skip"), skip)
 	_skip.set_anchors_preset(Control.PRESET_TOP_RIGHT)
@@ -73,7 +85,7 @@ func _ready() -> void:
 	_go.pressed.connect(finish)
 	# Words are Labels (they wrap in every language); _process places and fades them.
 	# Under the drawing: what Sinoi makes of it (the game's words, so they translate).
-	_letter = _label(tr("Sinoi can't read, but the drawing is plain: they came to his house, and they have Itanema."), 7, Color("eef6fa"))
+	_letter = _label(tr("Sinoi can't read, but the drawing is plain: they know where Itanema sleeps."), 7, Color("eef6fa"))
 	_letter.custom_minimum_size = Vector2(150, 0)
 	_letter.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(_letter)
@@ -92,10 +104,10 @@ func _ready() -> void:
 	_warning.add_child(column)
 	var save := get_node_or_null("/root/SaveManager")
 	var data: Dictionary = save.data if save != null else {}
-	var days := Loans.ransom_days()
-	var due := Loans.ransom_due(data) if not data.is_empty() and Loans.itanema_taken(data) else int(data.get("play", {}).get("day", 1)) + days
-	column.add_child(_label(tr("The loan sharks have Itanema."), 9, Color("e43b44")))
-	column.add_child(_label(tr_n("Pay them everything you owe within %d day, by %s, or you'll never see her again.", "Pay them everything you owe within %d days, by %s, or you'll never see her again.", days) % [days, VrakiDate.text(due)], 7, Color("eef6fa")))
+	var days := Loans.threat_days()
+	var due := Loans.threat_due(data) if not data.is_empty() and Loans.threatened(data) else int(data.get("play", {}).get("day", 1)) + days
+	column.add_child(_label(tr("The loan sharks threatened Itanema."), 9, Color("e43b44")))
+	column.add_child(_label(tr_n("Pay them everything you owe within %d day, by %s, or they'll take her.", "Pay them everything you owe within %d days, by %s, or they'll take her.", days) % [days, VrakiDate.text(due)], 7, Color("eef6fa")))
 	column.add_child(_label(tr("Short of pearls? A Forway embassy can lend you the rest."), 7, Color("c0cbdc")))
 	add_child(_go)   # over the warning
 	_place_words()
@@ -116,13 +128,15 @@ func _place_words() -> void:
 	var t := now()
 	var mid := origin + PAGE / 2.0
 	_letter.position = (mid + Vector2(-75, 60)).round()
-	_letter.modulate.a = clampf((t - LETTER - 0.4) / 0.3, 0.0, 1.0) * (1.0 - clampf((t - PANELS) / FADE, 0.0, 1.0))
+	_letter.modulate.a = 0.0 if _ending else clampf((t - LETTER - 0.4) / 0.3, 0.0, 1.0) * (1.0 - clampf((t - _warning_at()) / FADE, 0.0, 1.0))
 	_letter.visible = _letter.modulate.a > 0.0
-	_warning.position = origin + Vector2(2, 196)
+	_warning.position = origin + Vector2(2, 206)
 	_warning.reset_size()
 	_go.position = Vector2(roundf(size.x / 2.0 - _go.size.x / 2.0), minf(_warning.position.y + _warning.size.y + 6.0, size.y - _go.size.y - 4.0))
-	_warning.modulate.a = clampf((t - _warning_at()) / FADE, 0.0, 1.0)
+	_warning.modulate.a = 0.0 if _ending else clampf((t - _warning_at()) / FADE, 0.0, 1.0)
 	_warning.visible = _warning.modulate.a > 0.0
+	if _ending:
+		_go.position.y = size.y - _go.size.y - 8.0
 
 
 ## The cutscene's clock, taps included.
@@ -131,7 +145,7 @@ func now() -> float:
 
 
 func _warning_at() -> float:
-	return PANELS + WARNING
+	return PANELS + WARNING if _ending else LETTER + THREAT_WARNING
 
 
 func _gui_input(event: InputEvent) -> void:
@@ -142,14 +156,15 @@ func _gui_input(event: InputEvent) -> void:
 
 ## A tap: on to the next beat (the letter, each panel, the warning).
 func advance() -> void:
-	var beats := [OPEN, LETTER, PANELS] + TIMES.map(func(t): return PANELS + t) + [_warning_at()]
+	var beats: Array = TIMES.map(func(t): return PANELS + t) + [_warning_at()] if _ending else [OPEN, LETTER, _warning_at()]
 	for b in beats:
 		if now() < b - 0.05:
 			_shift += b - now()
 			return
 
 
-## Skip, or back: straight to the warning; once it's up, on to the map.
+## Skip, or back: straight to the warning (the ending's "Go on"); once it's
+## up, on to the map (or game over).
 func skip() -> void:
 	if now() < _warning_at():
 		_shift += _warning_at() - now()
@@ -164,11 +179,12 @@ func go_back() -> bool:
 
 func finish() -> void:
 	if is_inside_tree():
-		get_tree().change_scene_to_file(NEXT_SCENE)
+		get_tree().change_scene_to_file(GAME_OVER if _ending else NEXT_SCENE)
 
 
 func _cue() -> void:
-	for beat in [["travel", 0.1], ["coin", DROP], ["pack", OPEN], ["snap", PANELS + DOOR_OPENS], ["escape", PANELS + TIMES[2]]]:
+	var beats: Array = [["snap", PANELS + DOOR_OPENS], ["escape", PANELS + TIMES[2]]] if _ending else [["travel", 0.1], ["coin", DROP], ["pack", OPEN]]
+	for beat in beats:
 		if now() >= float(beat[1]) and not _cued.has(beat[0]):
 			_cued[beat[0]] = true
 			Sound.play(str(beat[0]))
@@ -178,8 +194,9 @@ func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color("181425"))
 	var origin := ((size - PAGE) / 2.0).floor()
 	var t := now()
-	if t < PANELS + FADE:
-		_draw_mail(origin, t, 1.0 - clampf((t - PANELS) / FADE, 0.0, 1.0))
+	if not _ending:
+		_draw_mail(origin, t, 1.0)
+		return
 	if t >= PANELS:
 		for i in _panels.size():
 			var since: float = t - PANELS - TIMES[i]
@@ -240,10 +257,10 @@ func _draw_mail(origin: Vector2, t: float, alpha: float) -> void:
 			draw_circle(paper.end - Vector2(9, 9), 4, Color("181425", alpha))   # their mark
 
 
-## The letter is the sharks' drawing (issue #276; Deovandski, 2026-12-04: "a
-## drawing which is basically a black and white of the guy stealing the
-## daughter"): the shark carrying Itanema off from Sinoi's house, in
-## charcoal. Sinoi can't read. Art: taken/letter_drawing (tools/mock_art.py).
+## The letter is the sharks' drawing: the loan shark standing over Itanema's
+## bed while she sleeps, in charcoal (issue #274; it was the taking, #276,
+## which is now the game over screen's). Sinoi can't read.
+## Art: taken/letter_threat (tools/mock_art.py).
 func _drawing(paper: Rect2, alpha: float) -> void:
 	var tex := _sketch
 	if tex == null:
