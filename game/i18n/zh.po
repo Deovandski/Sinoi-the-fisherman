@@ -397,7 +397,7 @@ msgstr "调试"
 
 #: scripts/debug_menu.gd
 msgid "Games"
-msgstr ""
+msgstr "游戏"
 
 #: scripts/debug_menu.gd
 msgid "Fish test"
@@ -405,19 +405,19 @@ msgstr "鱼测试"
 
 #: scripts/debug_menu.gd
 msgid "Fish games: try the modes"
-msgstr ""
+msgstr "钓鱼游戏：试玩各模式"
 
 #: scripts/debug_menu.gd
 msgid "Land games: try them"
-msgstr ""
+msgstr "陆地游戏：试玩"
 
 #: scripts/debug_menu.gd
 msgid "Road events: try them"
-msgstr ""
+msgstr "路上事件：试玩"
 
 #: scripts/debug_menu.gd
 msgid "World"
-msgstr ""
+msgstr "世界"
 
 #: scripts/debug_menu.gd
 msgid "World map"
@@ -426,7 +426,7 @@ msgstr "世界地图"
 #: scripts/debug_menu.gd
 #: scripts/inns_test.gd
 msgid "Inns: where they are"
-msgstr ""
+msgstr "旅店：在哪里"
 
 #: scripts/debug_menu.gd
 msgid "Backpack test"
@@ -440,7 +440,7 @@ msgstr "日志"
 
 #: scripts/debug_menu.gd
 msgid "Art and sound"
-msgstr ""
+msgstr "美术和音效"
 
 #: scripts/debug_menu.gd
 msgid "Assets: all the art"
@@ -487,7 +487,7 @@ msgstr "福威大使馆"
 #: scripts/embassy_screen.gd
 #, c-format
 msgid "%s embassy. Forway lends, and pays bounties on Hash fish to keep the waters safe for fishers and hunters."
-msgstr ""
+msgstr "%s大使馆。福威放贷，并为哈什鱼支付悬赏，好让水域对渔夫和猎人都安全。"
 
 #: scripts/embassy_screen.gd
 #, c-format
@@ -523,16 +523,16 @@ msgstr "能还多少还多少：%s"
 #: scripts/embassy_screen.gd
 #, c-format
 msgid "One loan at a time, %d%% a day, signed in blood like every contract. Until it's paid, %d%% of everything you sell or hand in goes to Forway."
-msgstr ""
+msgstr "一次只能借一笔，每天 %d%%，和所有契约一样用血签字。还清之前，你卖出或上交的一切都有 %d%% 归福威。"
 
 #: scripts/embassy_screen.gd
 msgid "The guard has heard about the loan sharks' threat. Forway can lend you what you're short of paying them."
-msgstr ""
+msgstr "守卫听说了高利贷的威胁。福威可以借给你还他们还差的钱。"
 
 #: scripts/embassy_screen.gd
 #, c-format
 msgid "Borrow what you're short: %s"
-msgstr ""
+msgstr "借上差的部分：%s"
 
 #: scripts/embassy_screen.gd
 #: scripts/shark_screen.gd
@@ -1038,15 +1038,15 @@ msgstr "游戏结束"
 
 #: scripts/game_over.gd
 msgid "The days ran out, and Sinoi couldn't pay the loan sharks. The debts kept growing, and closer to 1025 A.G. they took Itanema."
-msgstr ""
+msgstr "期限到了，西诺伊还不上高利贷。债越滚越多，到 1025 A.G. 前后，他们带走了伊塔内玛。"
 
 #: scripts/game_over.gd
 msgid "What happened next is told in the #HusbandOutWorld series."
-msgstr ""
+msgstr "后来发生的事，写在 #HusbandOutWorld 系列里。"
 
 #: scripts/game_over.gd
 msgid "Read the series"
-msgstr ""
+msgstr "阅读系列"
 
 #: scripts/game_over.gd
 #, c-format
@@ -1106,25 +1106,25 @@ msgstr "免费，又冷又饿。醒来时有 %d 点体力。"
 
 #: scripts/inns_test.gd
 msgid "Press an inn to see it on the map."
-msgstr ""
+msgstr "点一家旅店，在地图上查看。"
 
 #: scripts/inns_test.gd
 msgid "In town"
-msgstr ""
+msgstr "城里"
 
 #: scripts/inns_test.gd
 #: scripts/ui/explainers.gd
 msgid "On the road"
-msgstr ""
+msgstr "路上"
 
 #: scripts/inns_test.gd
 #, c-format
 msgid "%s, circle %d: %s"
-msgstr ""
+msgstr "%s，第 %d 个圆圈：%s"
 
 #: scripts/inns_test.gd
 msgid "main road"
-msgstr ""
+msgstr "主路"
 
 #: scripts/intro.gd
 #: scripts/itanema.gd
@@ -1150,18 +1150,18 @@ msgstr "继续"
 
 #: scripts/itanema.gd
 msgid "Sinoi can't read, but the drawing is plain: they know where Itanema sleeps."
-msgstr ""
+msgstr "西诺伊不识字，但画得很明白：他们知道伊塔内玛睡在哪里。"
 
 #: scripts/itanema.gd
 #: scripts/ui/danger_bar.gd
 msgid "The loan sharks threatened Itanema."
-msgstr ""
+msgstr "高利贷威胁了伊塔内玛。"
 
 #: scripts/itanema.gd
 #, c-format
 msgid "Pay them everything you owe within %d day, by %s, or they'll take her."
 msgid_plural "Pay them everything you owe within %d days, by %s, or they'll take her."
-msgstr[0] ""
+msgstr[0] "在 %d 天内、%s 之前还清欠他们的全部，否则他们就把她带走。"
 
 #: scripts/itanema.gd
 msgid "Short of pearls? A Forway embassy can lend you the rest."
@@ -1230,7 +1230,7 @@ msgstr "地区：%s"
 #: scripts/journal_screen.gd
 #, c-format
 msgid "Also called: %s"
-msgstr ""
+msgstr "又名：%s"
 
 #: scripts/journal_screen.gd
 #, c-format
@@ -1239,138 +1239,138 @@ msgstr "在 %s 上了解更多"
 
 #: scripts/journey_screen.gd
 msgid "Hurry"
-msgstr ""
+msgstr "加快"
 
 #: scripts/journey_screen.gd
 msgid "Sinoi is on the road. Press Turn back to head home."
-msgstr ""
+msgstr "西诺伊在路上。按“掉头”回家。"
 
 #: scripts/journey_screen.gd
 #, c-format
 msgid "Heading back to %s"
-msgstr ""
+msgstr "返回%s"
 
 #: scripts/journey_screen.gd
 #, c-format
 msgid "On the road to %s"
-msgstr ""
+msgstr "前往%s"
 
 #: scripts/journey_screen.gd
 #, c-format
 msgid "Circle %d of %d · %s"
-msgstr ""
+msgstr "第 %d / %d 个圆圈 · %s"
 
 #: scripts/journey_screen.gd
 #, c-format
 msgid "Go on to %s"
-msgstr ""
+msgstr "继续前往%s"
 
 #: scripts/journey_screen.gd
 msgid "Turn back"
-msgstr ""
+msgstr "掉头"
 
 #: scripts/journey_screen.gd
 msgid "Sinoi turns back."
-msgstr ""
+msgstr "西诺伊掉头了。"
 
 #: scripts/journey_screen.gd
 #, c-format
 msgid "Sinoi heads on to %s."
-msgstr ""
+msgstr "西诺伊继续前往%s。"
 
 #: scripts/journey_screen.gd
 #: scripts/road_test.gd
 msgid "Night falls"
-msgstr ""
+msgstr "夜幕降临"
 
 #: scripts/journey_screen.gd
 #: scripts/road_test.gd
 msgid "Where does Sinoi sleep tonight?"
-msgstr ""
+msgstr "西诺伊今晚睡在哪里？"
 
 #: scripts/journey_screen.gd
 msgid "The merchants' campfire (free)"
-msgstr ""
+msgstr "商人的篝火（免费）"
 
 #: scripts/journey_screen.gd
 msgid "Campfire (free)"
-msgstr ""
+msgstr "篝火（免费）"
 
 #: scripts/journey_screen.gd
 msgid "Sleep rough (free)"
-msgstr ""
+msgstr "露宿（免费）"
 
 #: scripts/journey_screen.gd
 msgid "A bunk in the wagon (free)"
-msgstr ""
+msgstr "马车里的铺位（免费）"
 
 #: scripts/journey_screen.gd
 #, c-format
 msgid "Pitch the %s (free)"
-msgstr ""
+msgstr "搭起%s（免费）"
 
 #: scripts/journey_screen.gd
 msgid "by the campfire"
-msgstr ""
+msgstr "在篝火旁"
 
 #: scripts/journey_screen.gd
 msgid "A night of stew and songs with the merchants."
-msgstr ""
+msgstr "和商人们一起吃炖菜、唱歌的一夜。"
 
 #: scripts/journey_screen.gd
 msgid "A night by the campfire."
-msgstr ""
+msgstr "篝火旁的一夜。"
 
 #: scripts/journey_screen.gd
 msgid "A night on the road under the stars."
-msgstr ""
+msgstr "路上星空下的一夜。"
 
 #: scripts/journey_screen.gd
 msgid "A night in the wagon, rocking gently."
-msgstr ""
+msgstr "马车里轻轻摇晃的一夜。"
 
 #: scripts/journey_screen.gd
 msgid "A night in his own camp."
-msgstr ""
+msgstr "在自己营地里的一夜。"
 
 #: scripts/journey_screen.gd
 msgid "A night at the road inn."
-msgstr ""
+msgstr "路边旅店的一夜。"
 
 #: scripts/journey_screen.gd
 #, c-format
 msgid "Sinoi is back in %s."
-msgstr ""
+msgstr "西诺伊回到了%s。"
 
 #: scripts/journey_screen.gd
 #, c-format
 msgid "Sinoi made it to %s."
-msgstr ""
+msgstr "西诺伊到达了%s。"
 
 #: scripts/journey_screen.gd
 #: scripts/road_test.gd
 msgid "Sinoi slipped past."
-msgstr ""
+msgstr "西诺伊悄悄溜过去了。"
 
 #: scripts/journey_screen.gd
 msgid "The escort handled it. Nothing lost."
-msgstr ""
+msgstr "护卫搞定了。什么也没丢。"
 
 #: scripts/journey_screen.gd
 #: scripts/land_test.gd
 #: scripts/road_test.gd
 msgid "Made it!"
-msgstr ""
+msgstr "成功了！"
 
 #: scripts/journey_screen.gd
 #: scripts/land_test.gd
 #: scripts/road_test.gd
 msgid "Didn't make it."
-msgstr ""
+msgstr "没成功。"
 
 #: scripts/land/land_game_run.gd
 msgid "Fill the meter before time runs out!"
-msgstr ""
+msgstr "在时间用完前把计量条填满！"
 
 #: scripts/land_test.gd
 #: scripts/main.gd
@@ -1394,16 +1394,16 @@ msgstr[0] "%d 根手指"
 #: scripts/land_test.gd
 #, c-format
 msgid "On the road: %s"
-msgstr ""
+msgstr "路上：%s"
 
 #: scripts/land_test.gd
 #, c-format
 msgid "Won %d, lost %d"
-msgstr ""
+msgstr "赢 %d，输 %d"
 
 #: scripts/land_test.gd
 msgid "Copied"
-msgstr ""
+msgstr "已复制"
 
 #: scripts/main.gd
 #, c-format
@@ -1506,7 +1506,7 @@ msgstr "这里不卖"
 
 #: scripts/map/market_counter.gd
 msgid "Take things out of the saddlebags first"
-msgstr ""
+msgstr "先把鞍袋里的东西拿出来"
 
 #: scripts/map/market_counter.gd
 msgid "Take things out of the new room first"
@@ -1646,7 +1646,7 @@ msgstr "钓具"
 #: scripts/market_screen.gd
 #: scripts/ui/explainers.gd
 msgid "Camps"
-msgstr ""
+msgstr "营地"
 
 #: scripts/market_screen.gd
 #: scripts/ui/explainers.gd
@@ -1656,7 +1656,7 @@ msgstr "背包"
 #: scripts/market_screen.gd
 #: scripts/ui/explainers.gd
 msgid "Eguas"
-msgstr ""
+msgstr "埃瓜"
 
 #: scripts/market_screen.gd
 #: scripts/sinoi_screen.gd
@@ -1700,27 +1700,27 @@ msgstr "这是最大的背包了。"
 
 #: scripts/market_screen.gd
 msgid "Sell"
-msgstr ""
+msgstr "卖出"
 
 #: scripts/market_screen.gd
 msgid "Sold back at half the usual price."
-msgstr ""
+msgstr "以平常价格的一半卖回。"
 
 #: scripts/market_screen.gd
 msgid "Stable"
-msgstr ""
+msgstr "马厩"
 
 #: scripts/market_screen.gd
 msgid "A new Egua takes his old one in part payment."
-msgstr ""
+msgstr "买新的埃瓜时，旧的可以抵一部分钱。"
 
 #: scripts/market_screen.gd
 msgid "A stable: Eguas at the usual price. Keeping one costs a pearl a night."
-msgstr ""
+msgstr "马厩：埃瓜按平常价格卖。养一匹每晚要一个珀尔。"
 
 #: scripts/market_screen.gd
 msgid "Eguas cost more away from the stables of Forway and the kingdoms. Keeping one costs a pearl a night."
-msgstr ""
+msgstr "离福威和各王国的马厩越远，埃瓜越贵。养一匹每晚要一个珀尔。"
 
 #: scripts/market_screen.gd
 msgid "Nothing on the counter"
@@ -1922,17 +1922,17 @@ msgstr[0] "%d 圈"
 #, c-format
 msgid "%d night on the road"
 msgid_plural "%d nights on the road"
-msgstr[0] ""
+msgstr[0] "路上 %d 晚"
 
 #: scripts/play_map.gd
 msgid "Danger sense: the road looks quiet."
-msgstr ""
+msgstr "危险感知：路上看起来很平静。"
 
 #: scripts/play_map.gd
 #, c-format
 msgid "Danger sense: %d encounter on the way."
 msgid_plural "Danger sense: %d encounters on the way."
-msgstr[0] ""
+msgstr[0] "危险感知：路上有 %d 次遭遇。"
 
 #: scripts/play_map.gd
 #: scripts/world_map.gd
@@ -1946,11 +1946,11 @@ msgstr "那里还没有可钓的。"
 
 #: scripts/play_map.gd
 msgid "His Egua halves the fare."
-msgstr ""
+msgstr "他的埃瓜让路费减半。"
 
 #: scripts/play_map.gd
 msgid "His Egua carries him for free."
-msgstr ""
+msgstr "他的埃瓜免费驮着他走。"
 
 #: scripts/play_map.gd
 #: scripts/world_map.gd
@@ -1967,25 +1967,25 @@ msgstr "需要 %s（你有 %s）"
 #: scripts/play_map.gd
 #: scripts/ui/explainers.gd
 msgid "Wagon"
-msgstr ""
+msgstr "马车"
 
 #: scripts/play_map.gd
 #: scripts/ui/explainers.gd
 msgid "Escort"
-msgstr ""
+msgstr "护卫"
 
 #: scripts/play_map.gd
 #: scripts/ui/explainers.gd
 msgid "Walk"
-msgstr ""
+msgstr "步行"
 
 #: scripts/play_map.gd
 msgid "A merchant wagon: dearer, a bunk every night, and its guards keep some trouble off."
-msgstr ""
+msgstr "商人的马车：更贵，每晚有铺位，车上的守卫能挡掉一些麻烦。"
 
 #: scripts/play_map.gd
 msgid "Hired adventurers: they handle any trouble for him, for a fee each circle."
-msgstr ""
+msgstr "雇来的冒险者：每个圆圈收一笔钱，替他处理任何麻烦。"
 
 #: scripts/play_map.gd
 msgid "Sinoi is out of energy. Sleep first."
@@ -2014,48 +2014,48 @@ msgstr[0] "背包：%d 条鱼"
 
 #: scripts/road_test.gd
 msgid "A night on a main road"
-msgstr ""
+msgstr "主路上的一夜"
 
 #: scripts/road_test.gd
 msgid "Nothing here touches your real save."
-msgstr ""
+msgstr "这里的一切都不会动到你真正的存档。"
 
 #: scripts/road_test.gd
 msgid "The card Sinoi gets at every circle: a road inn, a campfire on a main road, or sleeping rough."
-msgstr ""
+msgstr "西诺伊在每个圆圈拿到的卡片：路边旅店、主路上的篝火，或者露宿。"
 
 #: scripts/road_test.gd
 #, c-format
 msgid "Where: %s"
-msgstr ""
+msgstr "地点：%s"
 
 #: scripts/road_test.gd
 #, c-format
 msgid "Kind: %s"
-msgstr ""
+msgstr "类型：%s"
 
 #: scripts/road_test.gd
 msgid "good"
-msgstr ""
+msgstr "好事"
 
 #: scripts/road_test.gd
 msgid "trouble"
-msgstr ""
+msgstr "麻烦"
 
 #: scripts/road_test.gd
 #, c-format
 msgid "Likelier in: %s"
-msgstr ""
+msgstr "更常见于：%s"
 
 #: scripts/road_test.gd
 #, c-format
 msgid "From: %s"
-msgstr ""
+msgstr "出处：%s"
 
 #: scripts/road_test.gd
 #, c-format
 msgid "Picked: %s"
-msgstr ""
+msgstr "已选：%s"
 
 #: scripts/roundie_screen.gd
 msgid "White Roundie"
@@ -2079,7 +2079,7 @@ msgstr "一只怀特朗迪从遥远的怀特兰爬上了岸。它不会说弗拉
 
 #: scripts/roundie_screen.gd
 msgid "The locals keep well back from it. Sinoi doesn't."
-msgstr ""
+msgstr "当地人都离它远远的。西诺伊不会。"
 
 #: scripts/roundie_screen.gd
 msgid "It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."
@@ -2115,12 +2115,12 @@ msgstr "它一口吞下鱼，开心地咕噜着。"
 
 #: scripts/shark_screen.gd
 msgid "Paid in full. \"A pleasure doing business. Give your girl our best.\" The threat is over."
-msgstr ""
+msgstr "全部还清。“合作愉快。替我们问候你家姑娘。”威胁结束了。"
 
 #: scripts/shark_screen.gd
 #, c-format
 msgid "\"Sweet girl you have. Sleeps like a stone. Pay us everything by %s, or next time we take her.\""
-msgstr ""
+msgstr "“你家姑娘真可爱。睡得像块石头。%s之前把钱全还上，不然下次我们就把她带走。”"
 
 #: scripts/shark_screen.gd
 #: scripts/ui/danger_bar.gd
@@ -2153,7 +2153,7 @@ msgstr[0] "每天涨 %d%%。已经逾期 %d 天。"
 
 #: scripts/shark_screen.gd
 msgid "\"Need pearls? No questions, no shares. Sign in blood and they're yours.\""
-msgstr ""
+msgstr "“缺珀尔？不问问题，不抽成。用血签字，钱就是你的。”"
 
 #: scripts/shark_screen.gd
 #, c-format
@@ -2162,18 +2162,18 @@ msgstr "本地区只能借一笔，每天 %d%%，用血签名。不从你的买�
 
 #: scripts/shark_screen.gd
 msgid "Fake Skin (nari gel)"
-msgstr ""
+msgstr "费克斯金（纳里凝胶）"
 
 #: scripts/shark_screen.gd
 #, c-format
 msgid "A nari gel that gives Sinoi someone else's face for %d night: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
 msgid_plural "A nari gel that gives Sinoi someone else's face for %d nights: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
-msgstr[0] ""
+msgstr[0] "一种纳里凝胶，让西诺伊换上别人的脸 %d 晚：逾期的天数不再累计。每用一次凝胶，高利贷就更生气，危险很高时他们照样能找到他。"
 
 #: scripts/shark_screen.gd
 #, c-format
 msgid "Buy Fake Skin: %s"
-msgstr ""
+msgstr "买费克斯金：%s"
 
 #: scripts/shark_screen.gd
 #, c-format
@@ -2230,25 +2230,25 @@ msgstr "鱼感"
 
 #: scripts/sinoi_screen.gd
 msgid "A sense for trouble on the road: first how much is waiting, then what it is, then how to slip past it."
-msgstr ""
+msgstr "对路上麻烦的直觉：先知道有多少，再知道是什么，最后知道怎么溜过去。"
 
 #: scripts/sinoi_screen.gd
 #, c-format
 msgid "Slips past %d encounter a trip."
 msgid_plural "Slips past %d encounters a trip."
-msgstr[0] ""
+msgstr[0] "每趟旅程能溜过 %d 次遭遇。"
 
 #: scripts/sinoi_screen.gd
 msgid "Knows what waits on the way."
-msgstr ""
+msgstr "知道路上有什么在等着。"
 
 #: scripts/sinoi_screen.gd
 msgid "Knows how much waits on the way."
-msgstr ""
+msgstr "知道路上有多少在等着。"
 
 #: scripts/sinoi_screen.gd
 msgid "Danger sense"
-msgstr ""
+msgstr "危险感知"
 
 #: scripts/sinoi_screen.gd
 msgid "Gifts from the White Roundies and trades with the Cruros. Any market buys them."
@@ -2456,7 +2456,7 @@ msgstr "去市场"
 #: scripts/ui/buff_chips.gd
 #, c-format
 msgid "Sinoi wakes with at least %d%% energy after a night in it."
-msgstr ""
+msgstr "在里面睡一晚后，西诺伊醒来时至少有 %d%% 的体力。"
 
 #: scripts/ui/calendar_day_panel.gd
 #, c-format
@@ -2509,7 +2509,7 @@ msgstr "（夜晚）"
 #: scripts/ui/danger_bar.gd
 #, c-format
 msgid "Pay them everything you owe by %s, or they'll take her."
-msgstr ""
+msgstr "%s之前还清欠他们的全部，否则他们就把她带走。"
 
 #: scripts/ui/danger_bar.gd
 #, c-format
@@ -2531,7 +2531,7 @@ msgstr "今晚他们去找伊塔内玛的几率：%d%%。"
 #, c-format
 msgid "Fake Skin hides him %d more night."
 msgid_plural "Fake Skin hides him %d more nights."
-msgstr[0] ""
+msgstr[0] "费克斯金还能再藏他 %d 晚。"
 
 #: scripts/ui/danger_bar.gd
 msgid "low"
@@ -2568,11 +2568,11 @@ msgstr "高利贷"
 
 #: scripts/ui/explainers.gd
 msgid "The loan sharks threatened Itanema. Pay back everything you owe before the last day, or they'll take her. The bar shows how many days are left."
-msgstr ""
+msgstr "高利贷威胁了伊塔内玛。在最后一天之前还清你欠的全部，否则他们就把她带走。计量条显示还剩几天。"
 
 #: scripts/ui/explainers.gd
 msgid "You borrowed from a loan shark. Pay it back at a loan shark in the same region before it's due. Once a loan is late, the bar fills: green, then amber, then red. The fuller it is, the likelier the sharks threaten Itanema at night. Fake Skin, a nari gel, hides Sinoi for a few nights, but it makes them angrier. Tap the card for today's numbers."
-msgstr ""
+msgstr "你向高利贷借了钱。到期前在同一地区的高利贷那里还清。贷款一逾期，计量条就开始变满：绿色、琥珀色、然后红色。越满，高利贷夜里越可能威胁伊塔内玛。费克斯金是一种纳里凝胶，能把西诺伊藏几晚，但会让他们更生气。点卡片看今天的数字。"
 
 #: scripts/ui/explainers.gd
 msgid "Backpack"
@@ -2672,19 +2672,19 @@ msgstr "去这个地方。路上每一个圆圈都要花钱。"
 
 #: scripts/ui/explainers.gd
 msgid "Ride a merchant wagon. The fare is higher, but Sinoi sleeps in a bunk every night, and the wagon's guards keep some trouble away."
-msgstr ""
+msgstr "搭商人的马车。路费更高，但西诺伊每晚都睡铺位，车上的守卫能挡掉一些麻烦。"
 
 #: scripts/ui/explainers.gd
 msgid "Hire adventurers to travel with Sinoi. They cost a few pearls each circle, and when trouble comes they can handle it, so nothing is lost."
-msgstr ""
+msgstr "雇冒险者和西诺伊同行。每个圆圈要几个珀尔，遇到麻烦时他们能搞定，什么也不会丢。"
 
 #: scripts/ui/explainers.gd
 msgid "Sinoi walks the road himself and pays the plain fare. With an Egua, the fare is lower and trouble is rarer."
-msgstr ""
+msgstr "西诺伊自己走路，付普通路费。有埃瓜的话，路费更低，麻烦也更少。"
 
 #: scripts/ui/explainers.gd
 msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind; Hurry goes faster."
-msgstr ""
+msgstr "每个圆圈是路上的一天加一夜：在篝火旁、路边旅店或星空下。各王国之间的主路更便宜，旅店也更多。路上会发生各种事，有好有坏。危险感知会提前警告你。改变主意就掉头；“加快”走得更快。"
 
 #: scripts/ui/explainers.gd
 msgid "Move fish up onto the buyer's crate to sell them. The chips show today's prices here. Fish left in your backpack are kept."
@@ -2708,11 +2708,11 @@ msgstr "更大的背包能装更多鱼。选一个，你的背包就变大。"
 
 #: scripts/ui/explainers.gd
 msgid "What Sinoi sleeps in on the road. Move one down to buy it; a better camp means more energy in the morning. Move one of yours up to sell it back for half."
-msgstr ""
+msgstr "西诺伊在路上睡觉用的东西。往下拖一个就买下；营地越好，早上体力越多。把自己的往上拖，就能半价卖回。"
 
 #: scripts/ui/explainers.gd
 msgid "An Egua carries Sinoi and his things: cheaper trips, saddlebags for the backpack, and less trouble on the road. Keeping one costs a pearl a night."
-msgstr ""
+msgstr "埃瓜驮着西诺伊和他的东西：路费更便宜，背包多了鞍袋，路上麻烦也更少。养一匹每晚要一个珀尔。"
 
 #: scripts/ui/explainers.gd
 msgid "Gifts and treasures you've found. Tap one to add it to the sale."
@@ -2867,75 +2867,75 @@ msgstr "点击关闭"
 
 #: scripts/ui/road_event_card.gd
 msgid "Slip past (Danger sense)"
-msgstr ""
+msgstr "溜过去（危险感知）"
 
 #: scripts/ui/road_event_card.gd
 msgid "Leave it to the escort"
-msgstr ""
+msgstr "交给护卫"
 
 #: scripts/ui/road_event_card.gd
 msgid "Sinoi carries on."
-msgstr ""
+msgstr "西诺伊继续上路。"
 
 #: scripts/ui/road_event_card.gd
 #, c-format
 msgid "Lost %s."
-msgstr ""
+msgstr "失去了%s。"
 
 #: scripts/ui/road_event_card.gd
 #, c-format
 msgid "Got %s."
-msgstr ""
+msgstr "得到了%s。"
 
 #: scripts/ui/road_event_card.gd
 #, c-format
 msgid "Lost the %s."
-msgstr ""
+msgstr "失去了%s。"
 
 #: scripts/ui/road_event_card.gd
 #, c-format
 msgid "Lost %d XP."
-msgstr ""
+msgstr "失去了 %d 经验。"
 
 #: scripts/ui/road_event_card.gd
 #, c-format
 msgid "Gained %d XP."
-msgstr ""
+msgstr "获得了 %d 经验。"
 
 #: scripts/ui/road_event_card.gd
 #, c-format
 msgid "Lost %d energy bar."
 msgid_plural "Lost %d energy bars."
-msgstr[0] ""
+msgstr[0] "失去了 %d 格体力。"
 
 #: scripts/ui/road_event_card.gd
 #, c-format
 msgid "Gained %d energy bar."
 msgid_plural "Gained %d energy bars."
-msgstr[0] ""
+msgstr[0] "获得了 %d 格体力。"
 
 #: scripts/ui/road_event_card.gd
 #, c-format
 msgid "Lost %d day on the road."
 msgid_plural "Lost %d days on the road."
-msgstr[0] ""
+msgstr[0] "在路上耽误了 %d 天。"
 
 #: scripts/ui/road_event_card.gd
 #, c-format
 msgid "Got a %s."
-msgstr ""
+msgstr "得到了一个%s。"
 
 #: scripts/ui/road_event_card.gd
 msgid "Sinoi will sleep at the merchants' campfire tonight."
-msgstr ""
+msgstr "西诺伊今晚会睡在商人的篝火旁。"
 
 #: scripts/ui/road_event_card.gd
 msgid "A tamed Egua was tied behind the cart. It's Sinoi's now!"
-msgstr ""
+msgstr "马车后面拴着一匹驯服的埃瓜。现在它是西诺伊的了！"
 
 #: scripts/ui/road_event_card.gd
 msgid "Nothing to take."
-msgstr ""
+msgstr "没什么可拿的。"
 
 #: scripts/ui/settings_gear.gd
 #: scripts/ui/settings_panel.gd
@@ -3037,7 +3037,7 @@ msgstr "码头桑比"
 
 #. data/fish.json: dock_sanbi.aka
 msgid "Rock Sanbi"
-msgstr ""
+msgstr "岩石桑比"
 
 #. data/fish.json: dock_sanbi.region
 #. data/fish.json: sanbi.region
@@ -3047,11 +3047,11 @@ msgstr "桑比船坞"
 
 #. data/fish.json: dock_sanbi.description
 msgid "A small, plain offshoot of the Sanbi that lives off the docks: the same big lips and eyes, half the fight, and hardly worth selling."
-msgstr ""
+msgstr "桑比的一个小而普通的分支，住在码头边：一样的大嘴唇和大眼睛，只有一半的劲，几乎不值得卖。"
 
 #. data/fish.json: dock_sanbi.lore
 msgid "A Sanbi that stayed small and lost its shine. It eats whatever the city tips into the water, and tastes like it: food for the poor."
-msgstr ""
+msgstr "一条长不大、失去光泽的桑比。城里往水里倒什么它就吃什么，味道也一样：穷人的食物。"
 
 #. data/fish.json: karkoi.name
 msgid "Karkoi"
@@ -3639,27 +3639,27 @@ msgstr[0] "%d 阿米西斯特"
 
 #. data/inns.json: names.Forway.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Broken Knuckle"
-msgstr ""
+msgstr "布罗肯纳克尔"
 
 #. data/inns.json: names.Waterfall.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Longing for Sun Hotel"
-msgstr ""
+msgstr "朗金福桑酒店"
 
 #. data/inns.json: names.Waterfall.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Halfway Inn"
-msgstr ""
+msgstr "哈夫韦旅店"
 
 #. data/inns.json: names.Waterfall.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Above the Clouds Hotel"
-msgstr ""
+msgstr "阿博夫泽克劳兹酒店"
 
 #. data/inns.json: names.Wingarest.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Sleepy Jona's beds"
-msgstr ""
+msgstr "斯利皮乔娜的床铺"
 
 #. data/inns.json: names.Old Fuhrair.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Falling Rock Tavern"
-msgstr ""
+msgstr "福林罗克酒馆"
 
 #. data/inns.json: pearl.name
 msgid "Pearl inn"
@@ -3967,51 +3967,51 @@ msgstr "稀有鱼更常咬钩。"
 
 #. data/gear.json: camp_bedroll.name
 msgid "Bedroll"
-msgstr ""
+msgstr "铺盖卷"
 
 #. data/gear.json: camp_bedroll.about
 msgid "A rolled blanket and a fost stone to see by. Better than the bare ground."
-msgstr ""
+msgstr "一条卷起来的毯子，加一块照明用的福斯特石。总比光秃秃的地面强。"
 
 #. data/gear.json: camp_patched_tent.name
 msgid "Patched tent"
-msgstr ""
+msgstr "打补丁的帐篷"
 
 #. data/gear.json: camp_patched_tent.about
 msgid "Old canvas, more patch than tent, but it keeps the wind off."
-msgstr ""
+msgstr "旧帆布，补丁比帐篷还多，但能挡风。"
 
 #. data/gear.json: camp_oiled_tent.name
 msgid "Oiled canvas tent"
-msgstr ""
+msgstr "油布帐篷"
 
 #. data/gear.json: camp_oiled_tent.about
 msgid "Rain runs right off it. Sinoi wakes up dry and rested."
-msgstr ""
+msgstr "雨水直接流下去。西诺伊醒来时又干爽又精神。"
 
 #. data/gear.json: camp_fost_pavilion.name
 msgid "Fost-lit pavilion"
-msgstr ""
+msgstr "福斯特灯大帐"
 
 #. data/gear.json: camp_fost_pavilion.about
 msgid "A merchant's travelling tent, with a cot and fost stone lamps. Almost an inn."
-msgstr ""
+msgstr "商人的旅行帐篷，有行军床和福斯特石灯。差不多算一家旅店了。"
 
 #. data/eguas.json: child.name (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Child Egua"
-msgstr ""
+msgstr "幼年埃瓜"
 
 #. data/eguas.json: child.about (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Half the fare on every trip, and saddlebags: one more row in the backpack."
-msgstr ""
+msgstr "每趟旅程路费减半，还有鞍袋：背包多一排。"
 
 #. data/eguas.json: adult.name (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Adult Egua"
-msgstr ""
+msgstr "成年埃瓜"
 
 #. data/eguas.json: adult.about (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Sinoi rides for free on every trip, and big saddlebags: two more rows in the backpack."
-msgstr ""
+msgstr "西诺伊每趟旅程都免费，还有大鞍袋：背包多两排。"
 
 #. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Out you go. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ou’ya’go’"
@@ -4347,440 +4347,440 @@ msgstr "从怀特朗迪那里集齐每一种小玩意。"
 
 #. data/land_games.json: run_for_it.name (a land game: Sinoi off the line)
 msgid "Run for It"
-msgstr ""
+msgstr "快跑"
 
 #. data/land_games.json: run_for_it.hint (how to play it)
 msgid "Sinoi runs along a winding trail. Hold anywhere to climb, let go to drop: keep him on the trail."
-msgstr ""
+msgstr "西诺伊沿着弯弯曲曲的小路跑。按住任意位置往上爬，松开就往下落：让他待在小路上。"
 
 #. data/land_games.json: dodge_the_herd.name (a land game: Sinoi off the line)
 msgid "Dodge the Herd"
-msgstr ""
+msgstr "躲开兽群"
 
 #. data/land_games.json: dodge_the_herd.hint (how to play it)
 msgid "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log, down to duck under a branch. Grab the bubbles for a boost."
-msgstr ""
+msgstr "西诺伊冲过去。左右滑动换道，上滑跳过木头，下滑钻到树枝下面。抓住泡泡可以加速。"
 
 #. data/land_games.json: sneak_across.name (a land game: Sinoi off the line)
 msgid "Sneak Across"
-msgstr ""
+msgstr "悄悄穿过"
 
 #. data/land_games.json: sneak_across.hint (how to play it)
 msgid "Get across without being caught. Tap to step forward a row, swipe left or right to sidestep, swipe down to step back. Don't wait too long: the danger closes in."
-msgstr ""
+msgstr "穿过去别被抓到。点一下往前走一排，左右滑动闪到旁边，下滑往后退。别等太久：危险越来越近。"
 
 #. data/land_games.json: scare_them_off.name (a land game: Sinoi off the line)
 msgid "Scare Them Off"
-msgstr ""
+msgstr "把它们吓跑"
 
 #. data/land_games.json: scare_them_off.hint (how to play it)
 msgid "Something creeps toward the top. Tap ahead of it to throw a pebble: a close one turns it back. Throws cost stamina."
-msgstr ""
+msgstr "有东西朝上面爬过来。点它前面扔一颗石子：扔得近就能把它赶回去。扔石子要消耗体力。"
 
 #. data/land_games.json: duck_and_dodge.name (a land game: Sinoi off the line)
 msgid "Duck and Dodge"
-msgstr ""
+msgstr "低头闪避"
 
 #. data/land_games.json: duck_and_dodge.hint (how to play it)
 msgid "Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better."
-msgstr ""
+msgstr "东西朝西诺伊飞过来。手指左右滑动绕开它们。越久不撞上越好。"
 
 #. data/land_games.json: ride_the_swell.name (a land game: Sinoi off the line)
 msgid "Ride the Swell"
-msgstr ""
+msgstr "乘浪而行"
 
 #. data/land_games.json: ride_the_swell.hint (how to play it)
 msgid "The boat rides a swell. Hold on the way down a wave to pick up speed; let go to fly off the crest. Land on the far side's downslope."
-msgstr ""
+msgstr "船随着涌浪起伏。顺着浪往下时按住来加速；松开就从浪尖飞出去。落在另一边的下坡上。"
 
 #. data/road_events.json: bandit_leftovers.title (an event on the road; kid friendly, plain words)
 msgid "A bandit camp, left behind"
-msgstr ""
+msgstr "被丢下的强盗营地"
 
 #. data/road_events.json: bandit_leftovers.text (an event on the road; kid friendly, plain words)
 msgid "An overturned cart, a cold fire, sacks torn open: bandits left in a hurry. Something big shifts behind the cart. It could be a trap."
-msgstr ""
+msgstr "一辆翻倒的车，一堆冷掉的火，被撕开的麻袋：强盗走得很匆忙。车后面有个大家伙在动。可能是个陷阱。"
 
 #. data/road_events.json: bandit_leftovers: a choice (a button)
 msgid "Go through it all"
-msgstr ""
+msgstr "全部翻一遍"
 
 #. data/road_events.json: bandit_leftovers: a choice (a button)
 msgid "Push on: it's a trap"
-msgstr ""
+msgstr "继续走：这是陷阱"
 
 #. data/road_events.json: merchants_camp.title (an event on the road; kid friendly, plain words)
 msgid "Travelling merchants"
-msgstr ""
+msgstr "行商"
 
 #. data/road_events.json: merchants_camp.text (an event on the road; kid friendly, plain words)
 msgid "A caravan of travelling merchants has a big campfire going. They wave Sinoi over: there's stew, songs and room by the fire."
-msgstr ""
+msgstr "一支行商车队生起了一大堆篝火。他们招手叫西诺伊过去：有炖菜、有歌，火边还有位置。"
 
 #. data/road_events.json: merchants_camp: a choice (a button)
 msgid "Stay at their campfire tonight"
-msgstr ""
+msgstr "今晚留在他们的篝火旁"
 
 #. data/road_events.json: merchants_camp: a choice (a button)
 msgid "Thank them and walk on"
-msgstr ""
+msgstr "道谢后继续走"
 
 #. data/road_events.json: bagarisa_herd.title (an event on the road; kid friendly, plain words)
 msgid "A Bagarisa herd"
-msgstr ""
+msgstr "一群巴加里萨"
 
 #. data/road_events.json: bagarisa_herd.text (an event on the road; kid friendly, plain words)
 msgid "A herd of Bagarisa blocks the road. They smell terrible and don't want to move."
-msgstr ""
+msgstr "一群巴加里萨挡住了路。它们臭得要命，还不肯挪窝。"
 
 #. data/road_events.json: bagarisa_herd: a choice (a button)
 msgid "Wait for them to pass"
-msgstr ""
+msgstr "等它们过去"
 
 #. data/road_events.json: bagarisa_herd: a choice (a button)
 msgid "Run past them!"
-msgstr ""
+msgstr "从它们旁边冲过去！"
 
 #. data/road_events.json: blue_wozens.title (an event on the road; kid friendly, plain words)
 msgid "The Blue Wozens"
-msgstr ""
+msgstr "布卢沃增斯"
 
 #. data/road_events.json: blue_wozens.text (an event on the road; kid friendly, plain words)
 msgid "Bandits in blue hats ask for a \"donation\". They'd rather take your balls than fight."
-msgstr ""
+msgstr "戴蓝帽子的强盗要一笔“捐款”。比起打架，他们更想拿走你的球。"
 
 #. data/road_events.json: blue_wozens: a choice (a button)
 #. data/road_events.json: smugglers: a choice (a button)
 msgid "Pay them"
-msgstr ""
+msgstr "给他们钱"
 
 #. data/road_events.json: blue_wozens: a choice (a button)
 #. data/road_events.json: walking_skin: a choice (a button)
 #. data/road_events.json: aldemeri_bandits: a choice (a button)
 msgid "Run for it!"
-msgstr ""
+msgstr "快跑！"
 
 #. data/road_events.json: forway_patrol.title (an event on the road; kid friendly, plain words)
 msgid "A Forway patrol"
-msgstr ""
+msgstr "福威巡逻队"
 
 #. data/road_events.json: forway_patrol.text (an event on the road; kid friendly, plain words)
 msgid "Forway guards stop Sinoi and ask to see his badge. It takes a long time."
-msgstr ""
+msgstr "福威守卫拦下西诺伊，要看他的徽章。要花好长时间。"
 
 #. data/road_events.json: forway_patrol: a choice (a button)
 msgid "Wait for them"
-msgstr ""
+msgstr "等他们"
 
 #. data/road_events.json: forway_patrol: a choice (a button)
 msgid "Give them a fish to hurry up"
-msgstr ""
+msgstr "给他们一条鱼让他们快点"
 
 #. data/road_events.json: stray_egua.title (an event on the road; kid friendly, plain words)
 msgid "A stray Egua"
-msgstr ""
+msgstr "一匹走失的埃瓜"
 
 #. data/road_events.json: stray_egua.text (an event on the road; kid friendly, plain words)
 msgid "A friendly Egua trots up and carries Sinoi's pack for a while."
-msgstr ""
+msgstr "一匹友好的埃瓜小跑过来，帮西诺伊驮了一阵行李。"
 
 #. data/road_events.json: stray_egua: a choice (a button)
 msgid "Pat it"
-msgstr ""
+msgstr "摸摸它"
 
 #. data/road_events.json: wozen_pack.title (an event on the road; kid friendly, plain words)
 msgid "A Wozen pack"
-msgstr ""
+msgstr "一群沃增"
 
 #. data/road_events.json: wozen_pack.text (an event on the road; kid friendly, plain words)
 msgid "Wozens circle Sinoi's camp, sniffing at the fish in his backpack."
-msgstr ""
+msgstr "沃增围着西诺伊的营地转，嗅着他背包里的鱼。"
 
 #. data/road_events.json: wozen_pack: a choice (a button)
 #. data/road_events.json: pink_winga: a choice (a button)
 #. data/road_events.json: crocus: a choice (a button)
 msgid "Throw them a fish"
-msgstr ""
+msgstr "扔给它们一条鱼"
 
 #. data/road_events.json: wozen_pack: a choice (a button)
 msgid "Scare them off!"
-msgstr ""
+msgstr "把它们吓跑！"
 
 #. data/road_events.json: falling_greenbread.title (an event on the road; kid friendly, plain words)
 msgid "Falling Greenbread"
-msgstr ""
+msgstr "掉落的格林布雷德"
 
 #. data/road_events.json: falling_greenbread.text (an event on the road; kid friendly, plain words)
 msgid "A huge Greenbread fruit drops from high up. Look out!"
-msgstr ""
+msgstr "一个巨大的格林布雷德果从高处掉下来。小心！"
 
 #. data/road_events.json: falling_greenbread: a choice (a button)
 msgid "Dodge it!"
-msgstr ""
+msgstr "躲开！"
 
 #. data/road_events.json: village_festival.title (an event on the road; kid friendly, plain words)
 msgid "A village festival"
-msgstr ""
+msgstr "村子的节日"
 
 #. data/road_events.json: village_festival.text (an event on the road; kid friendly, plain words)
 msgid "A village throws a party: free food, loud music and lots of dancing."
-msgstr ""
+msgstr "一个村子在办派对：免费的食物、响亮的音乐，还有很多舞蹈。"
 
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Join in"
-msgstr ""
+msgstr "加入"
 
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Keep going"
-msgstr ""
+msgstr "继续走"
 
 #. data/road_events.json: walking_skin.title (an event on the road; kid friendly, plain words)
 msgid "Walking Skin"
-msgstr ""
+msgstr "沃金斯金"
 
 #. data/road_events.json: walking_skin.text (an event on the road; kid friendly, plain words)
 msgid "A swarm of Walking Skin drifts out of Bahyum, right across the path."
-msgstr ""
+msgstr "一群沃金斯金从巴休姆飘出来，正好横穿小路。"
 
 #. data/road_events.json: walking_skin: a choice (a button)
 msgid "Hide until they pass"
-msgstr ""
+msgstr "躲到它们过去"
 
 #. data/road_events.json: pink_winga.title (an event on the road; kid friendly, plain words)
 msgid "Pink Winga"
-msgstr ""
+msgstr "粉色温加"
 
 #. data/road_events.json: pink_winga.text (an event on the road; kid friendly, plain words)
 msgid "A flock of pink Winga circles overhead. They're beautiful, and they don't like visitors."
-msgstr ""
+msgstr "一群粉色温加在头顶盘旋。它们很漂亮，但不喜欢来客。"
 
 #. data/road_events.json: pink_winga: a choice (a button)
 msgid "Keep low and walk on"
-msgstr ""
+msgstr "压低身子继续走"
 
 #. data/road_events.json: waterfall_queue.title (an event on the road; kid friendly, plain words)
 msgid "The elevator queue"
-msgstr ""
+msgstr "电梯排队"
 
 #. data/road_events.json: waterfall_queue.text (an event on the road; kid friendly, plain words)
 msgid "The Waterfall elevator has a long line, and Sanbians go first."
-msgstr ""
+msgstr "沃特福尔的电梯排着长队，桑比人先上。"
 
 #. data/road_events.json: waterfall_queue: a choice (a button)
 msgid "Wait in line"
-msgstr ""
+msgstr "排队"
 
 #. data/road_events.json: waterfall_queue: a choice (a button)
 msgid "Pay to skip the line"
-msgstr ""
+msgstr "付钱插队"
 
 #. data/road_events.json: crocus.title (an event on the road; kid friendly, plain words)
 msgid "Crocus in the reeds"
-msgstr ""
+msgstr "芦苇里的克罗卡斯"
 
 #. data/road_events.json: crocus.text (an event on the road; kid friendly, plain words)
 msgid "Two Crocus hide in the reeds, waiting for a snack."
-msgstr ""
+msgstr "两只克罗卡斯藏在芦苇里，等着零食上门。"
 
 #. data/road_events.json: crocus: a choice (a button)
 msgid "Sneak across!"
-msgstr ""
+msgstr "悄悄穿过！"
 
 #. data/road_events.json: cruro_hunters.title (an event on the road; kid friendly, plain words)
 msgid "Cruro hunters"
-msgstr ""
+msgstr "克鲁罗猎人"
 
 #. data/road_events.json: cruro_hunters.text (an event on the road; kid friendly, plain words)
 msgid "Cruro hunters block the path and grunt at Sinoi's backpack."
-msgstr ""
+msgstr "克鲁罗猎人挡住小路，对着西诺伊的背包哼哼。"
 
 #. data/road_events.json: cruro_hunters: a choice (a button)
 msgid "Trade them a fish"
-msgstr ""
+msgstr "用一条鱼和他们交换"
 
 #. data/road_events.json: cruro_hunters: a choice (a button)
 msgid "Walk the long way round"
-msgstr ""
+msgstr "绕远路走"
 
 #. data/road_events.json: guards_fishing.title (an event on the road; kid friendly, plain words)
 msgid "Guards gone fishing"
-msgstr ""
+msgstr "守卫去钓鱼"
 
 #. data/road_events.json: guards_fishing.text (an event on the road; kid friendly, plain words)
 msgid "Off-duty Sanbi guards are fishing by the road and share their tricks."
-msgstr ""
+msgstr "休班的桑比守卫在路边钓鱼，还分享他们的诀窍。"
 
 #. data/road_events.json: guards_fishing: a choice (a button)
 msgid "Fish with them"
-msgstr ""
+msgstr "和他们一起钓"
 
 #. data/road_events.json: guards_fishing: a choice (a button)
 msgid "Wave and keep going"
-msgstr ""
+msgstr "挥挥手继续走"
 
 #. data/road_events.json: aldemeri_bandits.title (an event on the road; kid friendly, plain words)
 msgid "Aldemeri bandits"
-msgstr ""
+msgstr "阿尔德梅里强盗"
 
 #. data/road_events.json: aldemeri_bandits.text (an event on the road; kid friendly, plain words)
 msgid "Bandits climb out of the Aldemeri ruins. They want Sinoi's tackle."
-msgstr ""
+msgstr "强盗从阿尔德梅里的废墟里爬出来。他们想要西诺伊的渔具。"
 
 #. data/road_events.json: aldemeri_bandits: a choice (a button)
 msgid "Hand it over"
-msgstr ""
+msgstr "交出去"
 
 #. data/road_events.json: sandstorm.title (an event on the road; kid friendly, plain words)
 msgid "Sandstorm"
-msgstr ""
+msgstr "沙尘暴"
 
 #. data/road_events.json: sandstorm.text (an event on the road; kid friendly, plain words)
 msgid "A sandstorm hides the road. Sinoi can't see a thing."
-msgstr ""
+msgstr "沙尘暴遮住了路。西诺伊什么也看不见。"
 
 #. data/road_events.json: sandstorm: a choice (a button)
 msgid "Wait it out"
-msgstr ""
+msgstr "等它过去"
 
 #. data/road_events.json: sandstorm: a choice (a button)
 msgid "Push on through!"
-msgstr ""
+msgstr "硬闯过去！"
 
 #. data/road_events.json: saynas.title (an event on the road; kid friendly, plain words)
 msgid "Playful Saynas"
-msgstr ""
+msgstr "爱玩的赛纳"
 
 #. data/road_events.json: saynas.text (an event on the road; kid friendly, plain words)
 msgid "Saynas play in the sand: \"Pohw-pohhhww!\" One tags along for a while."
-msgstr ""
+msgstr "赛纳在沙子里玩：“Pohw-pohhhww！”有一只跟了他一阵。"
 
 #. data/road_events.json: saynas: a choice (a button)
 msgid "Play with them"
-msgstr ""
+msgstr "和它们一起玩"
 
 #. data/road_events.json: sundeath_patrol.title (an event on the road; kid friendly, plain words)
 msgid "A Sundeath patrol"
-msgstr ""
+msgstr "桑德斯巡逻队"
 
 #. data/road_events.json: sundeath_patrol.text (an event on the road; kid friendly, plain words)
 msgid "A Sundeath patrol is looking for someone guilty, and they check every bag."
-msgstr ""
+msgstr "桑德斯巡逻队在找有罪的人，每个包都要查。"
 
 #. data/road_events.json: sundeath_patrol: a choice (a button)
 msgid "Let them look"
-msgstr ""
+msgstr "让他们查"
 
 #. data/road_events.json: sundeath_patrol: a choice (a button)
 msgid "Pay a \"fine\""
-msgstr ""
+msgstr "交一笔“罚款”"
 
 #. data/road_events.json: ptaina.title (an event on the road; kid friendly, plain words)
 msgid "A Ptaina"
-msgstr ""
+msgstr "一条普泰纳"
 
 #. data/road_events.json: ptaina.text (an event on the road; kid friendly, plain words)
 msgid "A Ptaina stuns the fish around the boat, and the helmsman too."
-msgstr ""
+msgstr "一条普泰纳把船周围的鱼电晕了，连舵手也晕了。"
 
 #. data/road_events.json: ptaina: a choice (a button)
 msgid "Hold on tight"
-msgstr ""
+msgstr "抓紧了"
 
 #. data/road_events.json: ptaina: a choice (a button)
 msgid "Take the wheel!"
-msgstr ""
+msgstr "去掌舵！"
 
 #. data/road_events.json: white_roundies.title (an event on the road; kid friendly, plain words)
 msgid "White Roundies"
-msgstr ""
+msgstr "怀特朗迪"
 
 #. data/road_events.json: white_roundies.text (an event on the road; kid friendly, plain words)
 msgid "White Roundies swim alongside the boat. They'll trade a treasure for some food."
-msgstr ""
+msgstr "怀特朗迪在船边游。给点吃的，它们就拿宝贝来换。"
 
 #. data/road_events.json: white_roundies: a choice (a button)
 msgid "Give them a fish"
-msgstr ""
+msgstr "给它们一条鱼"
 
 #. data/road_events.json: white_roundies: a choice (a button)
 msgid "Wave goodbye"
-msgstr ""
+msgstr "挥手告别"
 
 #. data/road_events.json: sea_fog.title (an event on the road; kid friendly, plain words)
 msgid "Sea fog"
-msgstr ""
+msgstr "海雾"
 
 #. data/road_events.json: sea_fog.text (an event on the road; kid friendly, plain words)
 msgid "Thick fog rolls in, and the boat slows to a crawl."
-msgstr ""
+msgstr "浓雾涌来，船慢得像在爬。"
 
 #. data/road_events.json: sea_fog: a choice (a button)
 msgid "Wait for it to clear"
-msgstr ""
+msgstr "等雾散"
 
 #. data/road_events.json: sea_fog: a choice (a button)
 msgid "Steer through it!"
-msgstr ""
+msgstr "开过去！"
 
 #. data/road_events.json: smugglers.title (an event on the road; kid friendly, plain words)
 msgid "Smugglers"
-msgstr ""
+msgstr "走私犯"
 
 #. data/road_events.json: smugglers.text (an event on the road; kid friendly, plain words)
 msgid "Smugglers want some balls to make sure Sinoi forgets he saw them."
-msgstr ""
+msgstr "走私犯想要几个球，好让西诺伊忘了见过他们。"
 
 #. data/road_events.json: smugglers: a choice (a button)
 msgid "Row away fast!"
-msgstr ""
+msgstr "赶紧划走！"
 
 #. data/road_events.json: giant_sanbi.title (an event on the road; kid friendly, plain words)
 msgid "A giant Sanbi"
-msgstr ""
+msgstr "一条巨大的桑比"
 
 #. data/road_events.json: giant_sanbi.text (an event on the road; kid friendly, plain words)
 msgid "A giant Sanbi rises next to the boat and stares right at Sinoi."
-msgstr ""
+msgstr "一条巨大的桑比在船边浮上来，直直盯着西诺伊。"
 
 #. data/road_events.json: giant_sanbi: a choice (a button)
 msgid "Stare back"
-msgstr ""
+msgstr "盯回去"
 
 #. data/road_events.json: omens.tracks (a sign or a rumour on the road)
 msgid "Fresh tracks cross the road. Something big came this way."
-msgstr ""
+msgstr "新鲜的足迹横穿道路。有个大家伙从这里经过。"
 
 #. data/road_events.json: omens.smoke (a sign or a rumour on the road)
 msgid "Smoke rises far away. Someone's cooking, or something's burning."
-msgstr ""
+msgstr "远处冒起了烟。有人在做饭，或者有东西着火了。"
 
 #. data/road_events.json: omens.travellers (a sign or a rumour on the road)
 msgid "Travellers going the other way swap gossip with Sinoi."
-msgstr ""
+msgstr "反方向的旅人和西诺伊交换了些八卦。"
 
 #. data/road_events.json: omens.bahyum_mood (a sign or a rumour on the road)
 msgid "A rumour: \"Bahyum's mood tracker hit 5 last week.\""
-msgstr ""
+msgstr "传闻：“巴休姆的情绪计上周到了 5。”"
 
 #. data/road_events.json: omens.fuhraies (a sign or a rumour on the road)
 msgid "A rumour: \"A Fuhraies was seen near Fuhrair.\""
-msgstr ""
+msgstr "传闻：“有人在弗莱尔附近看到了一只弗莱斯。”"
 
 #. data/road_events.json: omens.blue_wozens_den (a sign or a rumour on the road)
 msgid "A rumour: \"The Blue Wozens' den is near Fiera's Hut.\""
-msgstr ""
+msgstr "传闻：“布卢沃增斯的老巢在菲耶拉小屋附近。”"
 
 #. data/road_events.json: omens.flingas (a sign or a rumour on the road)
 msgid "A rumour: \"Flingas in winter again. Something's coming.\""
-msgstr ""
+msgstr "传闻：“冬天又出现弗林加了。要出事了。”"
 
 #. data/road_events.json: omens.walking_hearts (a sign or a rumour on the road)
 msgid "A rumour: \"Someone is selling Walking Hearts in Ganyrami.\""
-msgstr ""
+msgstr "传闻：“有人在加尼拉米卖沃金哈特。”"
 
 #. data/road_events.json: omens.stinger (a sign or a rumour on the road)
 msgid "A rumour: \"The Stinger beat a Sand Worm with his bare hands.\""
-msgstr ""
+msgstr "传闻：“斯廷格赤手空拳打败了一条桑德沃姆。”"
 
 #. data/credits.json: tagline (the text the main menu's Share sends)
 msgid "An active, touch-first pixel-art fishing game set in the world of #HusbandOutWorld."

@@ -397,7 +397,7 @@ msgstr "디버그"
 
 #: scripts/debug_menu.gd
 msgid "Games"
-msgstr ""
+msgstr "게임"
 
 #: scripts/debug_menu.gd
 msgid "Fish test"
@@ -405,19 +405,19 @@ msgstr "물고기 테스트"
 
 #: scripts/debug_menu.gd
 msgid "Fish games: try the modes"
-msgstr ""
+msgstr "낚시 게임: 모드 해 보기"
 
 #: scripts/debug_menu.gd
 msgid "Land games: try them"
-msgstr ""
+msgstr "땅 게임: 해 보기"
 
 #: scripts/debug_menu.gd
 msgid "Road events: try them"
-msgstr ""
+msgstr "길 위의 사건: 해 보기"
 
 #: scripts/debug_menu.gd
 msgid "World"
-msgstr ""
+msgstr "세계"
 
 #: scripts/debug_menu.gd
 msgid "World map"
@@ -426,7 +426,7 @@ msgstr "세계 지도"
 #: scripts/debug_menu.gd
 #: scripts/inns_test.gd
 msgid "Inns: where they are"
-msgstr ""
+msgstr "여관: 어디에 있나"
 
 #: scripts/debug_menu.gd
 msgid "Backpack test"
@@ -440,7 +440,7 @@ msgstr "일지"
 
 #: scripts/debug_menu.gd
 msgid "Art and sound"
-msgstr ""
+msgstr "그림과 소리"
 
 #: scripts/debug_menu.gd
 msgid "Assets: all the art"
@@ -487,7 +487,7 @@ msgstr "포웨이 대사관"
 #: scripts/embassy_screen.gd
 #, c-format
 msgid "%s embassy. Forway lends, and pays bounties on Hash fish to keep the waters safe for fishers and hunters."
-msgstr ""
+msgstr "%s 대사관. 포웨이는 돈을 빌려주고, 해시 물고기에 현상금을 걸어 어부와 사냥꾼을 위해 물가를 안전하게 지켜요."
 
 #: scripts/embassy_screen.gd
 #, c-format
@@ -523,16 +523,16 @@ msgstr "있는 만큼 갚기: %s"
 #: scripts/embassy_screen.gd
 #, c-format
 msgid "One loan at a time, %d%% a day, signed in blood like every contract. Until it's paid, %d%% of everything you sell or hand in goes to Forway."
-msgstr ""
+msgstr "대출은 한 번에 하나, 하루 %d%%, 모든 계약처럼 피로 서명해요. 다 갚을 때까지 팔거나 넘기는 모든 것의 %d%%는 포웨이로 가요."
 
 #: scripts/embassy_screen.gd
 msgid "The guard has heard about the loan sharks' threat. Forway can lend you what you're short of paying them."
-msgstr ""
+msgstr "경비병이 사채업자의 협박 소식을 들었어요. 포웨이가 그들에게 갚을 부족한 돈을 빌려줄 수 있어요."
 
 #: scripts/embassy_screen.gd
 #, c-format
 msgid "Borrow what you're short: %s"
-msgstr ""
+msgstr "부족한 만큼 빌리기: %s"
 
 #: scripts/embassy_screen.gd
 #: scripts/shark_screen.gd
@@ -1038,15 +1038,15 @@ msgstr "게임 오버"
 
 #: scripts/game_over.gd
 msgid "The days ran out, and Sinoi couldn't pay the loan sharks. The debts kept growing, and closer to 1025 A.G. they took Itanema."
-msgstr ""
+msgstr "기한이 지났고, 시노이는 사채업자에게 돈을 갚지 못했어요. 빚은 계속 불어났고, 1025 A.G. 무렵 그들은 이타네마를 데려갔어요."
 
 #: scripts/game_over.gd
 msgid "What happened next is told in the #HusbandOutWorld series."
-msgstr ""
+msgstr "그다음 이야기는 #HusbandOutWorld 시리즈에 나와요."
 
 #: scripts/game_over.gd
 msgid "Read the series"
-msgstr ""
+msgstr "시리즈 읽기"
 
 #: scripts/game_over.gd
 #, c-format
@@ -1106,25 +1106,25 @@ msgstr "무료지만 춥고 배고파요. 기력 %d로 일어나요."
 
 #: scripts/inns_test.gd
 msgid "Press an inn to see it on the map."
-msgstr ""
+msgstr "여관을 누르면 지도에서 볼 수 있어요."
 
 #: scripts/inns_test.gd
 msgid "In town"
-msgstr ""
+msgstr "마을 안"
 
 #: scripts/inns_test.gd
 #: scripts/ui/explainers.gd
 msgid "On the road"
-msgstr ""
+msgstr "길 위"
 
 #: scripts/inns_test.gd
 #, c-format
 msgid "%s, circle %d: %s"
-msgstr ""
+msgstr "%s, 원 %d: %s"
 
 #: scripts/inns_test.gd
 msgid "main road"
-msgstr ""
+msgstr "큰길"
 
 #: scripts/intro.gd
 #: scripts/itanema.gd
@@ -1150,18 +1150,18 @@ msgstr "계속"
 
 #: scripts/itanema.gd
 msgid "Sinoi can't read, but the drawing is plain: they know where Itanema sleeps."
-msgstr ""
+msgstr "시노이는 글을 못 읽지만, 그림은 분명해요: 그들은 이타네마가 어디서 자는지 알아요."
 
 #: scripts/itanema.gd
 #: scripts/ui/danger_bar.gd
 msgid "The loan sharks threatened Itanema."
-msgstr ""
+msgstr "사채업자들이 이타네마를 협박했어요."
 
 #: scripts/itanema.gd
 #, c-format
 msgid "Pay them everything you owe within %d day, by %s, or they'll take her."
 msgid_plural "Pay them everything you owe within %d days, by %s, or they'll take her."
-msgstr[0] ""
+msgstr[0] "%d일 안에, %s까지 빚진 것을 모두 갚아요. 아니면 그들이 그녀를 데려가요."
 
 #: scripts/itanema.gd
 msgid "Short of pearls? A Forway embassy can lend you the rest."
@@ -1230,7 +1230,7 @@ msgstr "지역: %s"
 #: scripts/journal_screen.gd
 #, c-format
 msgid "Also called: %s"
-msgstr ""
+msgstr "다른 이름: %s"
 
 #: scripts/journal_screen.gd
 #, c-format
@@ -1239,138 +1239,138 @@ msgstr "%s에서 더 읽기"
 
 #: scripts/journey_screen.gd
 msgid "Hurry"
-msgstr ""
+msgstr "서두르기"
 
 #: scripts/journey_screen.gd
 msgid "Sinoi is on the road. Press Turn back to head home."
-msgstr ""
+msgstr "시노이는 길 위에 있어요. 집으로 가려면 되돌아가기를 눌러요."
 
 #: scripts/journey_screen.gd
 #, c-format
 msgid "Heading back to %s"
-msgstr ""
+msgstr "%s(으)로 돌아가는 중"
 
 #: scripts/journey_screen.gd
 #, c-format
 msgid "On the road to %s"
-msgstr ""
+msgstr "%s(으)로 가는 길"
 
 #: scripts/journey_screen.gd
 #, c-format
 msgid "Circle %d of %d · %s"
-msgstr ""
+msgstr "원 %d / %d · %s"
 
 #: scripts/journey_screen.gd
 #, c-format
 msgid "Go on to %s"
-msgstr ""
+msgstr "%s(으)로 계속 가기"
 
 #: scripts/journey_screen.gd
 msgid "Turn back"
-msgstr ""
+msgstr "되돌아가기"
 
 #: scripts/journey_screen.gd
 msgid "Sinoi turns back."
-msgstr ""
+msgstr "시노이가 되돌아가요."
 
 #: scripts/journey_screen.gd
 #, c-format
 msgid "Sinoi heads on to %s."
-msgstr ""
+msgstr "시노이가 %s(으)로 계속 가요."
 
 #: scripts/journey_screen.gd
 #: scripts/road_test.gd
 msgid "Night falls"
-msgstr ""
+msgstr "밤이 왔어요"
 
 #: scripts/journey_screen.gd
 #: scripts/road_test.gd
 msgid "Where does Sinoi sleep tonight?"
-msgstr ""
+msgstr "오늘 밤 시노이는 어디서 잘까요?"
 
 #: scripts/journey_screen.gd
 msgid "The merchants' campfire (free)"
-msgstr ""
+msgstr "상인들의 모닥불 (무료)"
 
 #: scripts/journey_screen.gd
 msgid "Campfire (free)"
-msgstr ""
+msgstr "모닥불 (무료)"
 
 #: scripts/journey_screen.gd
 msgid "Sleep rough (free)"
-msgstr ""
+msgstr "노숙 (무료)"
 
 #: scripts/journey_screen.gd
 msgid "A bunk in the wagon (free)"
-msgstr ""
+msgstr "마차 침대 (무료)"
 
 #: scripts/journey_screen.gd
 #, c-format
 msgid "Pitch the %s (free)"
-msgstr ""
+msgstr "%s 치기 (무료)"
 
 #: scripts/journey_screen.gd
 msgid "by the campfire"
-msgstr ""
+msgstr "모닥불 옆에서"
 
 #: scripts/journey_screen.gd
 msgid "A night of stew and songs with the merchants."
-msgstr ""
+msgstr "상인들과 스튜와 노래로 보낸 밤."
 
 #: scripts/journey_screen.gd
 msgid "A night by the campfire."
-msgstr ""
+msgstr "모닥불 옆에서 보낸 밤."
 
 #: scripts/journey_screen.gd
 msgid "A night on the road under the stars."
-msgstr ""
+msgstr "별 아래 길 위에서 보낸 밤."
 
 #: scripts/journey_screen.gd
 msgid "A night in the wagon, rocking gently."
-msgstr ""
+msgstr "살살 흔들리는 마차에서 보낸 밤."
 
 #: scripts/journey_screen.gd
 msgid "A night in his own camp."
-msgstr ""
+msgstr "자기 야영지에서 보낸 밤."
 
 #: scripts/journey_screen.gd
 msgid "A night at the road inn."
-msgstr ""
+msgstr "길가 여관에서 보낸 밤."
 
 #: scripts/journey_screen.gd
 #, c-format
 msgid "Sinoi is back in %s."
-msgstr ""
+msgstr "시노이가 %s에 돌아왔어요."
 
 #: scripts/journey_screen.gd
 #, c-format
 msgid "Sinoi made it to %s."
-msgstr ""
+msgstr "시노이가 %s에 도착했어요."
 
 #: scripts/journey_screen.gd
 #: scripts/road_test.gd
 msgid "Sinoi slipped past."
-msgstr ""
+msgstr "시노이가 몰래 지나갔어요."
 
 #: scripts/journey_screen.gd
 msgid "The escort handled it. Nothing lost."
-msgstr ""
+msgstr "호위가 처리했어요. 잃은 건 없어요."
 
 #: scripts/journey_screen.gd
 #: scripts/land_test.gd
 #: scripts/road_test.gd
 msgid "Made it!"
-msgstr ""
+msgstr "해냈다!"
 
 #: scripts/journey_screen.gd
 #: scripts/land_test.gd
 #: scripts/road_test.gd
 msgid "Didn't make it."
-msgstr ""
+msgstr "못 해냈어요."
 
 #: scripts/land/land_game_run.gd
 msgid "Fill the meter before time runs out!"
-msgstr ""
+msgstr "시간이 끝나기 전에 게이지를 채워요!"
 
 #: scripts/land_test.gd
 #: scripts/main.gd
@@ -1394,16 +1394,16 @@ msgstr[0] "손가락 %d개"
 #: scripts/land_test.gd
 #, c-format
 msgid "On the road: %s"
-msgstr ""
+msgstr "길 위: %s"
 
 #: scripts/land_test.gd
 #, c-format
 msgid "Won %d, lost %d"
-msgstr ""
+msgstr "%d승 %d패"
 
 #: scripts/land_test.gd
 msgid "Copied"
-msgstr ""
+msgstr "복사됨"
 
 #: scripts/main.gd
 #, c-format
@@ -1506,7 +1506,7 @@ msgstr "여기서는 안 팔아요"
 
 #: scripts/map/market_counter.gd
 msgid "Take things out of the saddlebags first"
-msgstr ""
+msgstr "먼저 안장 주머니에서 물건을 빼요"
 
 #: scripts/map/market_counter.gd
 msgid "Take things out of the new room first"
@@ -1646,7 +1646,7 @@ msgstr "채비"
 #: scripts/market_screen.gd
 #: scripts/ui/explainers.gd
 msgid "Camps"
-msgstr ""
+msgstr "야영 도구"
 
 #: scripts/market_screen.gd
 #: scripts/ui/explainers.gd
@@ -1656,7 +1656,7 @@ msgstr "배낭"
 #: scripts/market_screen.gd
 #: scripts/ui/explainers.gd
 msgid "Eguas"
-msgstr ""
+msgstr "에구아"
 
 #: scripts/market_screen.gd
 #: scripts/sinoi_screen.gd
@@ -1700,27 +1700,27 @@ msgstr "더 큰 배낭은 없어요."
 
 #: scripts/market_screen.gd
 msgid "Sell"
-msgstr ""
+msgstr "팔기"
 
 #: scripts/market_screen.gd
 msgid "Sold back at half the usual price."
-msgstr ""
+msgstr "평소 값의 반에 되팔았어요."
 
 #: scripts/market_screen.gd
 msgid "Stable"
-msgstr ""
+msgstr "마구간"
 
 #: scripts/market_screen.gd
 msgid "A new Egua takes his old one in part payment."
-msgstr ""
+msgstr "새 에구아를 사면 지금 에구아를 값의 일부로 받아줘요."
 
 #: scripts/market_screen.gd
 msgid "A stable: Eguas at the usual price. Keeping one costs a pearl a night."
-msgstr ""
+msgstr "마구간: 에구아를 평소 값에 팔아요. 한 마리 기르는 데 하룻밤 펄 하나가 들어요."
 
 #: scripts/market_screen.gd
 msgid "Eguas cost more away from the stables of Forway and the kingdoms. Keeping one costs a pearl a night."
-msgstr ""
+msgstr "포웨이와 왕국들의 마구간에서 멀어질수록 에구아가 비싸요. 한 마리 기르는 데 하룻밤 펄 하나가 들어요."
 
 #: scripts/market_screen.gd
 msgid "Nothing on the counter"
@@ -1922,17 +1922,17 @@ msgstr[0] "%d칸"
 #, c-format
 msgid "%d night on the road"
 msgid_plural "%d nights on the road"
-msgstr[0] ""
+msgstr[0] "길 위에서 %d박"
 
 #: scripts/play_map.gd
 msgid "Danger sense: the road looks quiet."
-msgstr ""
+msgstr "위험 감지: 길이 조용해 보여요."
 
 #: scripts/play_map.gd
 #, c-format
 msgid "Danger sense: %d encounter on the way."
 msgid_plural "Danger sense: %d encounters on the way."
-msgstr[0] ""
+msgstr[0] "위험 감지: 가는 길에 %d번 마주쳐요."
 
 #: scripts/play_map.gd
 #: scripts/world_map.gd
@@ -1946,11 +1946,11 @@ msgstr "거기선 아직 낚을 게 없어요."
 
 #: scripts/play_map.gd
 msgid "His Egua halves the fare."
-msgstr ""
+msgstr "그의 에구아가 요금을 반으로 줄여요."
 
 #: scripts/play_map.gd
 msgid "His Egua carries him for free."
-msgstr ""
+msgstr "그의 에구아가 그를 공짜로 태워 줘요."
 
 #: scripts/play_map.gd
 #: scripts/world_map.gd
@@ -1967,25 +1967,25 @@ msgstr "%s 필요 (가진 돈 %s)"
 #: scripts/play_map.gd
 #: scripts/ui/explainers.gd
 msgid "Wagon"
-msgstr ""
+msgstr "마차"
 
 #: scripts/play_map.gd
 #: scripts/ui/explainers.gd
 msgid "Escort"
-msgstr ""
+msgstr "호위"
 
 #: scripts/play_map.gd
 #: scripts/ui/explainers.gd
 msgid "Walk"
-msgstr ""
+msgstr "걷기"
 
 #: scripts/play_map.gd
 msgid "A merchant wagon: dearer, a bunk every night, and its guards keep some trouble off."
-msgstr ""
+msgstr "상인의 마차: 더 비싸지만, 매일 밤 침대가 있고, 경비병이 말썽을 조금 막아 줘요."
 
 #: scripts/play_map.gd
 msgid "Hired adventurers: they handle any trouble for him, for a fee each circle."
-msgstr ""
+msgstr "고용한 모험가: 원마다 요금을 받고 그를 위해 어떤 말썽이든 처리해요."
 
 #: scripts/play_map.gd
 msgid "Sinoi is out of energy. Sleep first."
@@ -2014,48 +2014,48 @@ msgstr[0] "배낭: 물고기 %d마리"
 
 #: scripts/road_test.gd
 msgid "A night on a main road"
-msgstr ""
+msgstr "큰길에서의 하룻밤"
 
 #: scripts/road_test.gd
 msgid "Nothing here touches your real save."
-msgstr ""
+msgstr "여기서 하는 건 진짜 세이브에 영향을 주지 않아요."
 
 #: scripts/road_test.gd
 msgid "The card Sinoi gets at every circle: a road inn, a campfire on a main road, or sleeping rough."
-msgstr ""
+msgstr "시노이가 원마다 받는 카드: 길가 여관, 큰길의 모닥불, 또는 노숙."
 
 #: scripts/road_test.gd
 #, c-format
 msgid "Where: %s"
-msgstr ""
+msgstr "장소: %s"
 
 #: scripts/road_test.gd
 #, c-format
 msgid "Kind: %s"
-msgstr ""
+msgstr "종류: %s"
 
 #: scripts/road_test.gd
 msgid "good"
-msgstr ""
+msgstr "좋은 일"
 
 #: scripts/road_test.gd
 msgid "trouble"
-msgstr ""
+msgstr "말썽"
 
 #: scripts/road_test.gd
 #, c-format
 msgid "Likelier in: %s"
-msgstr ""
+msgstr "자주 생기는 때: %s"
 
 #: scripts/road_test.gd
 #, c-format
 msgid "From: %s"
-msgstr ""
+msgstr "출처: %s"
 
 #: scripts/road_test.gd
 #, c-format
 msgid "Picked: %s"
-msgstr ""
+msgstr "고른 것: %s"
 
 #: scripts/roundie_screen.gd
 msgid "White Roundie"
@@ -2079,7 +2079,7 @@ msgstr "화이트 라운디가 멀리 화이트랜드에서 물가로 기어 올
 
 #: scripts/roundie_screen.gd
 msgid "The locals keep well back from it. Sinoi doesn't."
-msgstr ""
+msgstr "동네 사람들은 멀찍이 떨어져 있어요. 시노이는 안 그래요."
 
 #: scripts/roundie_screen.gd
 msgid "It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."
@@ -2115,12 +2115,12 @@ msgstr "물고기를 꿀꺽 삼키고 기분 좋게 그르렁거려요."
 
 #: scripts/shark_screen.gd
 msgid "Paid in full. \"A pleasure doing business. Give your girl our best.\" The threat is over."
-msgstr ""
+msgstr "다 갚았어요. \"거래 즐거웠어. 따님한테 안부 전해.\" 협박은 끝났어요."
 
 #: scripts/shark_screen.gd
 #, c-format
 msgid "\"Sweet girl you have. Sleeps like a stone. Pay us everything by %s, or next time we take her.\""
-msgstr ""
+msgstr "\"딸이 참 귀엽더군. 돌처럼 푹 자던데. %s까지 다 갚아. 아니면 다음엔 데려간다.\""
 
 #: scripts/shark_screen.gd
 #: scripts/ui/danger_bar.gd
@@ -2153,7 +2153,7 @@ msgstr[0] "하루에 %d%%씩 늘어요. %d일 연체됐어요."
 
 #: scripts/shark_screen.gd
 msgid "\"Need pearls? No questions, no shares. Sign in blood and they're yours.\""
-msgstr ""
+msgstr "\"펄이 필요해? 묻지도 않고, 떼지도 않아. 피로 서명하면 네 거야.\""
 
 #: scripts/shark_screen.gd
 #, c-format
@@ -2162,18 +2162,18 @@ msgstr "이 지역에선 대출 하나, 하루 %d%%, 피로 서명. 판매 대�
 
 #: scripts/shark_screen.gd
 msgid "Fake Skin (nari gel)"
-msgstr ""
+msgstr "페이크 스킨 (나리 젤)"
 
 #: scripts/shark_screen.gd
 #, c-format
 msgid "A nari gel that gives Sinoi someone else's face for %d night: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
 msgid_plural "A nari gel that gives Sinoi someone else's face for %d nights: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
-msgstr[0] ""
+msgstr[0] "시노이에게 %d일 밤 동안 다른 사람의 얼굴을 주는 나리 젤: 늦은 날짜가 더 이상 세어지지 않아요. 젤을 쓸 때마다 사채업자들은 더 화가 나고, 위험이 높으면 그래도 그를 찾아내요."
 
 #: scripts/shark_screen.gd
 #, c-format
 msgid "Buy Fake Skin: %s"
-msgstr ""
+msgstr "페이크 스킨 사기: %s"
 
 #: scripts/shark_screen.gd
 #, c-format
@@ -2230,25 +2230,25 @@ msgstr "물고기 감각"
 
 #: scripts/sinoi_screen.gd
 msgid "A sense for trouble on the road: first how much is waiting, then what it is, then how to slip past it."
-msgstr ""
+msgstr "길 위의 말썽을 알아채는 감각: 먼저 얼마나 기다리는지, 다음엔 무엇인지, 그다음엔 어떻게 빠져나가는지."
 
 #: scripts/sinoi_screen.gd
 #, c-format
 msgid "Slips past %d encounter a trip."
 msgid_plural "Slips past %d encounters a trip."
-msgstr[0] ""
+msgstr[0] "여행마다 %d번 마주침을 몰래 지나가요."
 
 #: scripts/sinoi_screen.gd
 msgid "Knows what waits on the way."
-msgstr ""
+msgstr "가는 길에 무엇이 기다리는지 알아요."
 
 #: scripts/sinoi_screen.gd
 msgid "Knows how much waits on the way."
-msgstr ""
+msgstr "가는 길에 얼마나 기다리는지 알아요."
 
 #: scripts/sinoi_screen.gd
 msgid "Danger sense"
-msgstr ""
+msgstr "위험 감지"
 
 #: scripts/sinoi_screen.gd
 msgid "Gifts from the White Roundies and trades with the Cruros. Any market buys them."
@@ -2456,7 +2456,7 @@ msgstr "시장으로"
 #: scripts/ui/buff_chips.gd
 #, c-format
 msgid "Sinoi wakes with at least %d%% energy after a night in it."
-msgstr ""
+msgstr "여기서 하룻밤 자면 시노이는 적어도 기력 %d%%로 일어나요."
 
 #: scripts/ui/calendar_day_panel.gd
 #, c-format
@@ -2509,7 +2509,7 @@ msgstr "(밤)"
 #: scripts/ui/danger_bar.gd
 #, c-format
 msgid "Pay them everything you owe by %s, or they'll take her."
-msgstr ""
+msgstr "%s까지 빚진 것을 모두 갚아요. 아니면 그들이 그녀를 데려가요."
 
 #: scripts/ui/danger_bar.gd
 #, c-format
@@ -2531,7 +2531,7 @@ msgstr "오늘 밤 그들이 이타네마를 노릴 확률: %d%%."
 #, c-format
 msgid "Fake Skin hides him %d more night."
 msgid_plural "Fake Skin hides him %d more nights."
-msgstr[0] ""
+msgstr[0] "페이크 스킨이 그를 %d밤 더 숨겨 줘요."
 
 #: scripts/ui/danger_bar.gd
 msgid "low"
@@ -2568,11 +2568,11 @@ msgstr "사채업자들"
 
 #: scripts/ui/explainers.gd
 msgid "The loan sharks threatened Itanema. Pay back everything you owe before the last day, or they'll take her. The bar shows how many days are left."
-msgstr ""
+msgstr "사채업자들이 이타네마를 협박했어요. 마지막 날 전에 빚진 것을 모두 갚아요. 아니면 그들이 그녀를 데려가요. 막대가 남은 날짜를 보여 줘요."
 
 #: scripts/ui/explainers.gd
 msgid "You borrowed from a loan shark. Pay it back at a loan shark in the same region before it's due. Once a loan is late, the bar fills: green, then amber, then red. The fuller it is, the likelier the sharks threaten Itanema at night. Fake Skin, a nari gel, hides Sinoi for a few nights, but it makes them angrier. Tap the card for today's numbers."
-msgstr ""
+msgstr "사채업자에게 돈을 빌렸어요. 기한 전에 같은 지역의 사채업자에게 갚아요. 대출이 늦어지면 막대가 차요: 초록, 주황, 그리고 빨강. 많이 찰수록 밤에 그들이 이타네마를 협박할 확률이 올라가요. 나리 젤인 페이크 스킨은 시노이를 며칠 밤 숨겨 주지만, 그들을 더 화나게 해요. 오늘 숫자를 보려면 카드를 눌러요."
 
 #: scripts/ui/explainers.gd
 msgid "Backpack"
@@ -2672,19 +2672,19 @@ msgstr "이곳으로 가요. 가는 길의 원 하나마다 돈이 들어요."
 
 #: scripts/ui/explainers.gd
 msgid "Ride a merchant wagon. The fare is higher, but Sinoi sleeps in a bunk every night, and the wagon's guards keep some trouble away."
-msgstr ""
+msgstr "상인의 마차를 타요. 요금은 더 비싸지만, 시노이는 매일 밤 침대에서 자고, 마차 경비병이 말썽을 조금 막아 줘요."
 
 #: scripts/ui/explainers.gd
 msgid "Hire adventurers to travel with Sinoi. They cost a few pearls each circle, and when trouble comes they can handle it, so nothing is lost."
-msgstr ""
+msgstr "모험가를 고용해 시노이와 함께 다니게 해요. 원마다 펄 몇 개가 들고, 말썽이 생기면 그들이 처리해서 잃는 게 없어요."
 
 #: scripts/ui/explainers.gd
 msgid "Sinoi walks the road himself and pays the plain fare. With an Egua, the fare is lower and trouble is rarer."
-msgstr ""
+msgstr "시노이가 직접 걷고 보통 요금을 내요. 에구아가 있으면 요금이 싸고 말썽도 적어요."
 
 #: scripts/ui/explainers.gd
 msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind; Hurry goes faster."
-msgstr ""
+msgstr "원 하나는 길 위의 하루와 하룻밤이에요: 모닥불 옆, 길가 여관, 또는 별 아래에서. 왕국 사이의 큰길은 더 싸고 여관도 많아요. 길에서는 좋은 일도 나쁜 일도 생겨요. 위험 감지가 미리 알려 줘요. 마음이 바뀌면 되돌아가요. 서두르기로 더 빨리 가요."
 
 #: scripts/ui/explainers.gd
 msgid "Move fish up onto the buyer's crate to sell them. The chips show today's prices here. Fish left in your backpack are kept."
@@ -2708,11 +2708,11 @@ msgstr "큰 배낭일수록 물고기가 더 많이 들어가요. 하나 고르�
 
 #: scripts/ui/explainers.gd
 msgid "What Sinoi sleeps in on the road. Move one down to buy it; a better camp means more energy in the morning. Move one of yours up to sell it back for half."
-msgstr ""
+msgstr "시노이가 길에서 잘 때 쓰는 것. 아래로 옮기면 사요. 좋은 야영 도구일수록 아침 기력이 많아요. 내 것을 위로 옮기면 반값에 되팔아요."
 
 #: scripts/ui/explainers.gd
 msgid "An Egua carries Sinoi and his things: cheaper trips, saddlebags for the backpack, and less trouble on the road. Keeping one costs a pearl a night."
-msgstr ""
+msgstr "에구아가 시노이와 짐을 실어 날라요: 여행이 싸지고, 배낭에 안장 주머니가 생기고, 길 위의 말썽도 줄어요. 한 마리 기르는 데 하룻밤 펄 하나가 들어요."
 
 #: scripts/ui/explainers.gd
 msgid "Gifts and treasures you've found. Tap one to add it to the sale."
@@ -2867,75 +2867,75 @@ msgstr "탭해서 닫기"
 
 #: scripts/ui/road_event_card.gd
 msgid "Slip past (Danger sense)"
-msgstr ""
+msgstr "몰래 지나가기 (위험 감지)"
 
 #: scripts/ui/road_event_card.gd
 msgid "Leave it to the escort"
-msgstr ""
+msgstr "호위에게 맡기기"
 
 #: scripts/ui/road_event_card.gd
 msgid "Sinoi carries on."
-msgstr ""
+msgstr "시노이는 계속 가요."
 
 #: scripts/ui/road_event_card.gd
 #, c-format
 msgid "Lost %s."
-msgstr ""
+msgstr "%s을(를) 잃었어요."
 
 #: scripts/ui/road_event_card.gd
 #, c-format
 msgid "Got %s."
-msgstr ""
+msgstr "%s을(를) 얻었어요."
 
 #: scripts/ui/road_event_card.gd
 #, c-format
 msgid "Lost the %s."
-msgstr ""
+msgstr "%s을(를) 잃었어요."
 
 #: scripts/ui/road_event_card.gd
 #, c-format
 msgid "Lost %d XP."
-msgstr ""
+msgstr "XP %d을(를) 잃었어요."
 
 #: scripts/ui/road_event_card.gd
 #, c-format
 msgid "Gained %d XP."
-msgstr ""
+msgstr "XP %d을(를) 얻었어요."
 
 #: scripts/ui/road_event_card.gd
 #, c-format
 msgid "Lost %d energy bar."
 msgid_plural "Lost %d energy bars."
-msgstr[0] ""
+msgstr[0] "기력 %d칸을 잃었어요."
 
 #: scripts/ui/road_event_card.gd
 #, c-format
 msgid "Gained %d energy bar."
 msgid_plural "Gained %d energy bars."
-msgstr[0] ""
+msgstr[0] "기력 %d칸을 얻었어요."
 
 #: scripts/ui/road_event_card.gd
 #, c-format
 msgid "Lost %d day on the road."
 msgid_plural "Lost %d days on the road."
-msgstr[0] ""
+msgstr[0] "길 위에서 %d일을 잃었어요."
 
 #: scripts/ui/road_event_card.gd
 #, c-format
 msgid "Got a %s."
-msgstr ""
+msgstr "%s을(를) 얻었어요."
 
 #: scripts/ui/road_event_card.gd
 msgid "Sinoi will sleep at the merchants' campfire tonight."
-msgstr ""
+msgstr "시노이는 오늘 밤 상인들의 모닥불에서 자요."
 
 #: scripts/ui/road_event_card.gd
 msgid "A tamed Egua was tied behind the cart. It's Sinoi's now!"
-msgstr ""
+msgstr "수레 뒤에 길들여진 에구아가 묶여 있었어요. 이제 시노이 거예요!"
 
 #: scripts/ui/road_event_card.gd
 msgid "Nothing to take."
-msgstr ""
+msgstr "가져갈 게 없어요."
 
 #: scripts/ui/settings_gear.gd
 #: scripts/ui/settings_panel.gd
@@ -3037,7 +3037,7 @@ msgstr "부두 산비"
 
 #. data/fish.json: dock_sanbi.aka
 msgid "Rock Sanbi"
-msgstr ""
+msgstr "바위 산비"
 
 #. data/fish.json: dock_sanbi.region
 #. data/fish.json: sanbi.region
@@ -3047,11 +3047,11 @@ msgstr "산비 조선소"
 
 #. data/fish.json: dock_sanbi.description
 msgid "A small, plain offshoot of the Sanbi that lives off the docks: the same big lips and eyes, half the fight, and hardly worth selling."
-msgstr ""
+msgstr "부두에 사는 작고 수수한 산비의 한 갈래: 똑같이 큰 입술과 눈, 힘은 반, 팔아도 거의 값이 안 나가요."
 
 #. data/fish.json: dock_sanbi.lore
 msgid "A Sanbi that stayed small and lost its shine. It eats whatever the city tips into the water, and tastes like it: food for the poor."
-msgstr ""
+msgstr "작게 자라 빛을 잃은 산비. 도시가 물에 버리는 건 뭐든 먹고, 맛도 그래요: 가난한 사람들의 음식."
 
 #. data/fish.json: karkoi.name
 msgid "Karkoi"
@@ -3639,27 +3639,27 @@ msgstr[0] "%d 애머시스트"
 
 #. data/inns.json: names.Forway.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Broken Knuckle"
-msgstr ""
+msgstr "브로큰 너클"
 
 #. data/inns.json: names.Waterfall.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Longing for Sun Hotel"
-msgstr ""
+msgstr "롱잉 포 선 호텔"
 
 #. data/inns.json: names.Waterfall.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Halfway Inn"
-msgstr ""
+msgstr "하프웨이 인"
 
 #. data/inns.json: names.Waterfall.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Above the Clouds Hotel"
-msgstr ""
+msgstr "어보브 더 클라우즈 호텔"
 
 #. data/inns.json: names.Wingarest.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Sleepy Jona's beds"
-msgstr ""
+msgstr "슬리피 조나의 침대"
 
 #. data/inns.json: names.Old Fuhrair.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Falling Rock Tavern"
-msgstr ""
+msgstr "폴링 록 태번"
 
 #. data/inns.json: pearl.name
 msgid "Pearl inn"
@@ -3967,51 +3967,51 @@ msgstr "희귀한 물고기가 더 자주 물어요."
 
 #. data/gear.json: camp_bedroll.name
 msgid "Bedroll"
-msgstr ""
+msgstr "침낭"
 
 #. data/gear.json: camp_bedroll.about
 msgid "A rolled blanket and a fost stone to see by. Better than the bare ground."
-msgstr ""
+msgstr "돌돌 만 담요와 불빛용 포스트석. 맨땅보다 나아요."
 
 #. data/gear.json: camp_patched_tent.name
 msgid "Patched tent"
-msgstr ""
+msgstr "기운 텐트"
 
 #. data/gear.json: camp_patched_tent.about
 msgid "Old canvas, more patch than tent, but it keeps the wind off."
-msgstr ""
+msgstr "낡은 천막, 텐트라기보다 기운 자국투성이지만, 바람은 막아 줘요."
 
 #. data/gear.json: camp_oiled_tent.name
 msgid "Oiled canvas tent"
-msgstr ""
+msgstr "기름 먹인 천막 텐트"
 
 #. data/gear.json: camp_oiled_tent.about
 msgid "Rain runs right off it. Sinoi wakes up dry and rested."
-msgstr ""
+msgstr "비가 그대로 흘러내려요. 시노이는 뽀송하게 푹 쉬고 일어나요."
 
 #. data/gear.json: camp_fost_pavilion.name
 msgid "Fost-lit pavilion"
-msgstr ""
+msgstr "포스트 등불 대형 천막"
 
 #. data/gear.json: camp_fost_pavilion.about
 msgid "A merchant's travelling tent, with a cot and fost stone lamps. Almost an inn."
-msgstr ""
+msgstr "상인의 여행용 천막, 간이침대와 포스트석 등불이 있어요. 거의 여관이에요."
 
 #. data/eguas.json: child.name (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Child Egua"
-msgstr ""
+msgstr "아기 에구아"
 
 #. data/eguas.json: child.about (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Half the fare on every trip, and saddlebags: one more row in the backpack."
-msgstr ""
+msgstr "모든 여행 요금이 반값, 그리고 안장 주머니: 배낭에 한 줄 더."
 
 #. data/eguas.json: adult.name (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Adult Egua"
-msgstr ""
+msgstr "어른 에구아"
 
 #. data/eguas.json: adult.about (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Sinoi rides for free on every trip, and big saddlebags: two more rows in the backpack."
-msgstr ""
+msgstr "시노이는 모든 여행을 공짜로, 그리고 큰 안장 주머니: 배낭에 두 줄 더."
 
 #. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Out you go. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ou’ya’go’"
@@ -4347,440 +4347,440 @@ msgstr "화이트 라운디에게서 모든 종류의 장신구를 받으세요.
 
 #. data/land_games.json: run_for_it.name (a land game: Sinoi off the line)
 msgid "Run for It"
-msgstr ""
+msgstr "냅다 뛰어"
 
 #. data/land_games.json: run_for_it.hint (how to play it)
 msgid "Sinoi runs along a winding trail. Hold anywhere to climb, let go to drop: keep him on the trail."
-msgstr ""
+msgstr "시노이가 구불구불한 오솔길을 달려요. 아무 데나 누르고 있으면 올라가고, 떼면 내려가요: 오솔길을 벗어나지 않게 해요."
 
 #. data/land_games.json: dodge_the_herd.name (a land game: Sinoi off the line)
 msgid "Dodge the Herd"
-msgstr ""
+msgstr "무리 피하기"
 
 #. data/land_games.json: dodge_the_herd.hint (how to play it)
 msgid "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log, down to duck under a branch. Grab the bubbles for a boost."
-msgstr ""
+msgstr "시노이가 달려 나가요. 왼쪽이나 오른쪽으로 밀어 길을 바꾸고, 위로 밀어 통나무를 넘고, 아래로 밀어 나뭇가지 밑으로 숙여요. 거품을 잡으면 빨라져요."
 
 #. data/land_games.json: sneak_across.name (a land game: Sinoi off the line)
 msgid "Sneak Across"
-msgstr ""
+msgstr "몰래 건너기"
 
 #. data/land_games.json: sneak_across.hint (how to play it)
 msgid "Get across without being caught. Tap to step forward a row, swipe left or right to sidestep, swipe down to step back. Don't wait too long: the danger closes in."
-msgstr ""
+msgstr "들키지 않고 건너요. 톡 눌러 한 줄 앞으로, 왼쪽이나 오른쪽으로 밀어 옆으로 비키고, 아래로 밀어 한 걸음 물러나요. 너무 오래 기다리지 마요: 위험이 다가와요."
 
 #. data/land_games.json: scare_them_off.name (a land game: Sinoi off the line)
 msgid "Scare Them Off"
-msgstr ""
+msgstr "쫓아 버리기"
 
 #. data/land_games.json: scare_them_off.hint (how to play it)
 msgid "Something creeps toward the top. Tap ahead of it to throw a pebble: a close one turns it back. Throws cost stamina."
-msgstr ""
+msgstr "뭔가 위쪽으로 기어 와요. 그 앞을 눌러 조약돌을 던져요: 가까이 던지면 돌아가요. 던질 때마다 체력이 들어요."
 
 #. data/land_games.json: duck_and_dodge.name (a land game: Sinoi off the line)
 msgid "Duck and Dodge"
-msgstr ""
+msgstr "숙이고 피하기"
 
 #. data/land_games.json: duck_and_dodge.hint (how to play it)
 msgid "Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better."
-msgstr ""
+msgstr "이것저것 시노이에게 날아와요. 손가락을 왼쪽 오른쪽으로 움직여 피해요. 오래 안 부딪힐수록 좋아요."
 
 #. data/land_games.json: ride_the_swell.name (a land game: Sinoi off the line)
 msgid "Ride the Swell"
-msgstr ""
+msgstr "너울 타기"
 
 #. data/land_games.json: ride_the_swell.hint (how to play it)
 msgid "The boat rides a swell. Hold on the way down a wave to pick up speed; let go to fly off the crest. Land on the far side's downslope."
-msgstr ""
+msgstr "배가 너울을 타요. 파도를 내려갈 때 누르고 있으면 빨라지고, 떼면 물마루에서 날아올라요. 건너편 내리막에 내려앉아요."
 
 #. data/road_events.json: bandit_leftovers.title (an event on the road; kid friendly, plain words)
 msgid "A bandit camp, left behind"
-msgstr ""
+msgstr "버려진 산적 야영지"
 
 #. data/road_events.json: bandit_leftovers.text (an event on the road; kid friendly, plain words)
 msgid "An overturned cart, a cold fire, sacks torn open: bandits left in a hurry. Something big shifts behind the cart. It could be a trap."
-msgstr ""
+msgstr "뒤집힌 수레, 식은 불, 찢긴 자루: 산적들이 서둘러 떠났어요. 수레 뒤에서 뭔가 큰 게 움직여요. 함정일지도 몰라요."
 
 #. data/road_events.json: bandit_leftovers: a choice (a button)
 msgid "Go through it all"
-msgstr ""
+msgstr "전부 뒤져 보기"
 
 #. data/road_events.json: bandit_leftovers: a choice (a button)
 msgid "Push on: it's a trap"
-msgstr ""
+msgstr "계속 가기: 함정이야"
 
 #. data/road_events.json: merchants_camp.title (an event on the road; kid friendly, plain words)
 msgid "Travelling merchants"
-msgstr ""
+msgstr "떠돌이 상인들"
 
 #. data/road_events.json: merchants_camp.text (an event on the road; kid friendly, plain words)
 msgid "A caravan of travelling merchants has a big campfire going. They wave Sinoi over: there's stew, songs and room by the fire."
-msgstr ""
+msgstr "떠돌이 상인 행렬이 큰 모닥불을 피웠어요. 시노이에게 손짓해요: 스튜도 있고, 노래도 있고, 불가에 자리도 있어요."
 
 #. data/road_events.json: merchants_camp: a choice (a button)
 msgid "Stay at their campfire tonight"
-msgstr ""
+msgstr "오늘 밤 그들의 모닥불에서 묵기"
 
 #. data/road_events.json: merchants_camp: a choice (a button)
 msgid "Thank them and walk on"
-msgstr ""
+msgstr "고맙다고 하고 계속 가기"
 
 #. data/road_events.json: bagarisa_herd.title (an event on the road; kid friendly, plain words)
 msgid "A Bagarisa herd"
-msgstr ""
+msgstr "바가리사 떼"
 
 #. data/road_events.json: bagarisa_herd.text (an event on the road; kid friendly, plain words)
 msgid "A herd of Bagarisa blocks the road. They smell terrible and don't want to move."
-msgstr ""
+msgstr "바가리사 떼가 길을 막고 있어요. 냄새가 지독하고 비킬 생각이 없어요."
 
 #. data/road_events.json: bagarisa_herd: a choice (a button)
 msgid "Wait for them to pass"
-msgstr ""
+msgstr "지나갈 때까지 기다리기"
 
 #. data/road_events.json: bagarisa_herd: a choice (a button)
 msgid "Run past them!"
-msgstr ""
+msgstr "옆으로 뛰어 지나가기!"
 
 #. data/road_events.json: blue_wozens.title (an event on the road; kid friendly, plain words)
 msgid "The Blue Wozens"
-msgstr ""
+msgstr "블루 워젠스"
 
 #. data/road_events.json: blue_wozens.text (an event on the road; kid friendly, plain words)
 msgid "Bandits in blue hats ask for a \"donation\". They'd rather take your balls than fight."
-msgstr ""
+msgstr "파란 모자를 쓴 산적들이 \"기부\"를 달래요. 싸우기보다 네 공을 가져가는 게 좋대요."
 
 #. data/road_events.json: blue_wozens: a choice (a button)
 #. data/road_events.json: smugglers: a choice (a button)
 msgid "Pay them"
-msgstr ""
+msgstr "돈 내기"
 
 #. data/road_events.json: blue_wozens: a choice (a button)
 #. data/road_events.json: walking_skin: a choice (a button)
 #. data/road_events.json: aldemeri_bandits: a choice (a button)
 msgid "Run for it!"
-msgstr ""
+msgstr "도망쳐!"
 
 #. data/road_events.json: forway_patrol.title (an event on the road; kid friendly, plain words)
 msgid "A Forway patrol"
-msgstr ""
+msgstr "포웨이 순찰대"
 
 #. data/road_events.json: forway_patrol.text (an event on the road; kid friendly, plain words)
 msgid "Forway guards stop Sinoi and ask to see his badge. It takes a long time."
-msgstr ""
+msgstr "포웨이 경비병이 시노이를 세우고 배지를 보여 달래요. 시간이 오래 걸려요."
 
 #. data/road_events.json: forway_patrol: a choice (a button)
 msgid "Wait for them"
-msgstr ""
+msgstr "기다리기"
 
 #. data/road_events.json: forway_patrol: a choice (a button)
 msgid "Give them a fish to hurry up"
-msgstr ""
+msgstr "서두르라고 물고기 주기"
 
 #. data/road_events.json: stray_egua.title (an event on the road; kid friendly, plain words)
 msgid "A stray Egua"
-msgstr ""
+msgstr "길 잃은 에구아"
 
 #. data/road_events.json: stray_egua.text (an event on the road; kid friendly, plain words)
 msgid "A friendly Egua trots up and carries Sinoi's pack for a while."
-msgstr ""
+msgstr "다정한 에구아가 종종걸음으로 와서 한동안 시노이의 짐을 들어 줘요."
 
 #. data/road_events.json: stray_egua: a choice (a button)
 msgid "Pat it"
-msgstr ""
+msgstr "쓰다듬기"
 
 #. data/road_events.json: wozen_pack.title (an event on the road; kid friendly, plain words)
 msgid "A Wozen pack"
-msgstr ""
+msgstr "워젠 무리"
 
 #. data/road_events.json: wozen_pack.text (an event on the road; kid friendly, plain words)
 msgid "Wozens circle Sinoi's camp, sniffing at the fish in his backpack."
-msgstr ""
+msgstr "워젠들이 시노이의 야영지를 맴돌며 배낭 속 물고기 냄새를 맡아요."
 
 #. data/road_events.json: wozen_pack: a choice (a button)
 #. data/road_events.json: pink_winga: a choice (a button)
 #. data/road_events.json: crocus: a choice (a button)
 msgid "Throw them a fish"
-msgstr ""
+msgstr "물고기 던져 주기"
 
 #. data/road_events.json: wozen_pack: a choice (a button)
 msgid "Scare them off!"
-msgstr ""
+msgstr "쫓아 버려!"
 
 #. data/road_events.json: falling_greenbread.title (an event on the road; kid friendly, plain words)
 msgid "Falling Greenbread"
-msgstr ""
+msgstr "떨어지는 그린브레드"
 
 #. data/road_events.json: falling_greenbread.text (an event on the road; kid friendly, plain words)
 msgid "A huge Greenbread fruit drops from high up. Look out!"
-msgstr ""
+msgstr "커다란 그린브레드 열매가 높은 데서 떨어져요. 조심해요!"
 
 #. data/road_events.json: falling_greenbread: a choice (a button)
 msgid "Dodge it!"
-msgstr ""
+msgstr "피해!"
 
 #. data/road_events.json: village_festival.title (an event on the road; kid friendly, plain words)
 msgid "A village festival"
-msgstr ""
+msgstr "마을 축제"
 
 #. data/road_events.json: village_festival.text (an event on the road; kid friendly, plain words)
 msgid "A village throws a party: free food, loud music and lots of dancing."
-msgstr ""
+msgstr "마을이 잔치를 열었어요: 공짜 음식, 시끌벅적한 음악, 춤도 잔뜩."
 
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Join in"
-msgstr ""
+msgstr "함께하기"
 
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Keep going"
-msgstr ""
+msgstr "계속 가기"
 
 #. data/road_events.json: walking_skin.title (an event on the road; kid friendly, plain words)
 msgid "Walking Skin"
-msgstr ""
+msgstr "워킹 스킨"
 
 #. data/road_events.json: walking_skin.text (an event on the road; kid friendly, plain words)
 msgid "A swarm of Walking Skin drifts out of Bahyum, right across the path."
-msgstr ""
+msgstr "워킹 스킨 떼가 바혐에서 흘러나와 길을 가로질러요."
 
 #. data/road_events.json: walking_skin: a choice (a button)
 msgid "Hide until they pass"
-msgstr ""
+msgstr "지나갈 때까지 숨기"
 
 #. data/road_events.json: pink_winga.title (an event on the road; kid friendly, plain words)
 msgid "Pink Winga"
-msgstr ""
+msgstr "분홍 윙가"
 
 #. data/road_events.json: pink_winga.text (an event on the road; kid friendly, plain words)
 msgid "A flock of pink Winga circles overhead. They're beautiful, and they don't like visitors."
-msgstr ""
+msgstr "분홍 윙가 떼가 머리 위를 빙빙 돌아요. 아름답지만, 손님을 싫어해요."
 
 #. data/road_events.json: pink_winga: a choice (a button)
 msgid "Keep low and walk on"
-msgstr ""
+msgstr "몸을 낮추고 계속 걷기"
 
 #. data/road_events.json: waterfall_queue.title (an event on the road; kid friendly, plain words)
 msgid "The elevator queue"
-msgstr ""
+msgstr "승강기 줄"
 
 #. data/road_events.json: waterfall_queue.text (an event on the road; kid friendly, plain words)
 msgid "The Waterfall elevator has a long line, and Sanbians go first."
-msgstr ""
+msgstr "워터폴 승강기에 줄이 길고, 산비 사람들이 먼저 타요."
 
 #. data/road_events.json: waterfall_queue: a choice (a button)
 msgid "Wait in line"
-msgstr ""
+msgstr "줄 서서 기다리기"
 
 #. data/road_events.json: waterfall_queue: a choice (a button)
 msgid "Pay to skip the line"
-msgstr ""
+msgstr "돈 내고 새치기하기"
 
 #. data/road_events.json: crocus.title (an event on the road; kid friendly, plain words)
 msgid "Crocus in the reeds"
-msgstr ""
+msgstr "갈대 속 크로커스"
 
 #. data/road_events.json: crocus.text (an event on the road; kid friendly, plain words)
 msgid "Two Crocus hide in the reeds, waiting for a snack."
-msgstr ""
+msgstr "크로커스 두 마리가 갈대에 숨어 간식을 기다려요."
 
 #. data/road_events.json: crocus: a choice (a button)
 msgid "Sneak across!"
-msgstr ""
+msgstr "몰래 건너가!"
 
 #. data/road_events.json: cruro_hunters.title (an event on the road; kid friendly, plain words)
 msgid "Cruro hunters"
-msgstr ""
+msgstr "크루로 사냥꾼"
 
 #. data/road_events.json: cruro_hunters.text (an event on the road; kid friendly, plain words)
 msgid "Cruro hunters block the path and grunt at Sinoi's backpack."
-msgstr ""
+msgstr "크루로 사냥꾼들이 길을 막고 시노이의 배낭에 대고 끙끙거려요."
 
 #. data/road_events.json: cruro_hunters: a choice (a button)
 msgid "Trade them a fish"
-msgstr ""
+msgstr "물고기 하나랑 바꾸기"
 
 #. data/road_events.json: cruro_hunters: a choice (a button)
 msgid "Walk the long way round"
-msgstr ""
+msgstr "멀리 돌아가기"
 
 #. data/road_events.json: guards_fishing.title (an event on the road; kid friendly, plain words)
 msgid "Guards gone fishing"
-msgstr ""
+msgstr "낚시하는 경비병"
 
 #. data/road_events.json: guards_fishing.text (an event on the road; kid friendly, plain words)
 msgid "Off-duty Sanbi guards are fishing by the road and share their tricks."
-msgstr ""
+msgstr "비번인 산비 경비병들이 길가에서 낚시하며 요령을 알려 줘요."
 
 #. data/road_events.json: guards_fishing: a choice (a button)
 msgid "Fish with them"
-msgstr ""
+msgstr "같이 낚시하기"
 
 #. data/road_events.json: guards_fishing: a choice (a button)
 msgid "Wave and keep going"
-msgstr ""
+msgstr "손 흔들고 계속 가기"
 
 #. data/road_events.json: aldemeri_bandits.title (an event on the road; kid friendly, plain words)
 msgid "Aldemeri bandits"
-msgstr ""
+msgstr "알데메리 산적"
 
 #. data/road_events.json: aldemeri_bandits.text (an event on the road; kid friendly, plain words)
 msgid "Bandits climb out of the Aldemeri ruins. They want Sinoi's tackle."
-msgstr ""
+msgstr "알데메리 폐허에서 산적들이 기어 나와요. 시노이의 낚시 도구를 원해요."
 
 #. data/road_events.json: aldemeri_bandits: a choice (a button)
 msgid "Hand it over"
-msgstr ""
+msgstr "넘겨주기"
 
 #. data/road_events.json: sandstorm.title (an event on the road; kid friendly, plain words)
 msgid "Sandstorm"
-msgstr ""
+msgstr "모래 폭풍"
 
 #. data/road_events.json: sandstorm.text (an event on the road; kid friendly, plain words)
 msgid "A sandstorm hides the road. Sinoi can't see a thing."
-msgstr ""
+msgstr "모래 폭풍에 길이 가려져요. 시노이는 아무것도 안 보여요."
 
 #. data/road_events.json: sandstorm: a choice (a button)
 msgid "Wait it out"
-msgstr ""
+msgstr "멎을 때까지 기다리기"
 
 #. data/road_events.json: sandstorm: a choice (a button)
 msgid "Push on through!"
-msgstr ""
+msgstr "뚫고 지나가!"
 
 #. data/road_events.json: saynas.title (an event on the road; kid friendly, plain words)
 msgid "Playful Saynas"
-msgstr ""
+msgstr "장난꾸러기 사이나"
 
 #. data/road_events.json: saynas.text (an event on the road; kid friendly, plain words)
 msgid "Saynas play in the sand: \"Pohw-pohhhww!\" One tags along for a while."
-msgstr ""
+msgstr "사이나들이 모래에서 놀아요: \"포우-포우우우!\" 한 마리가 한동안 따라와요."
 
 #. data/road_events.json: saynas: a choice (a button)
 msgid "Play with them"
-msgstr ""
+msgstr "같이 놀기"
 
 #. data/road_events.json: sundeath_patrol.title (an event on the road; kid friendly, plain words)
 msgid "A Sundeath patrol"
-msgstr ""
+msgstr "선데스 순찰대"
 
 #. data/road_events.json: sundeath_patrol.text (an event on the road; kid friendly, plain words)
 msgid "A Sundeath patrol is looking for someone guilty, and they check every bag."
-msgstr ""
+msgstr "선데스 순찰대가 죄인을 찾으며 가방마다 뒤져요."
 
 #. data/road_events.json: sundeath_patrol: a choice (a button)
 msgid "Let them look"
-msgstr ""
+msgstr "뒤지게 두기"
 
 #. data/road_events.json: sundeath_patrol: a choice (a button)
 msgid "Pay a \"fine\""
-msgstr ""
+msgstr "\"벌금\" 내기"
 
 #. data/road_events.json: ptaina.title (an event on the road; kid friendly, plain words)
 msgid "A Ptaina"
-msgstr ""
+msgstr "프타이나"
 
 #. data/road_events.json: ptaina.text (an event on the road; kid friendly, plain words)
 msgid "A Ptaina stuns the fish around the boat, and the helmsman too."
-msgstr ""
+msgstr "프타이나가 배 주변 물고기를 기절시키고, 키잡이까지 기절시켰어요."
 
 #. data/road_events.json: ptaina: a choice (a button)
 msgid "Hold on tight"
-msgstr ""
+msgstr "꽉 잡기"
 
 #. data/road_events.json: ptaina: a choice (a button)
 msgid "Take the wheel!"
-msgstr ""
+msgstr "키를 잡아!"
 
 #. data/road_events.json: white_roundies.title (an event on the road; kid friendly, plain words)
 msgid "White Roundies"
-msgstr ""
+msgstr "화이트 라운디"
 
 #. data/road_events.json: white_roundies.text (an event on the road; kid friendly, plain words)
 msgid "White Roundies swim alongside the boat. They'll trade a treasure for some food."
-msgstr ""
+msgstr "화이트 라운디가 배 옆에서 헤엄쳐요. 먹을 걸 주면 보물을 바꿔 줘요."
 
 #. data/road_events.json: white_roundies: a choice (a button)
 msgid "Give them a fish"
-msgstr ""
+msgstr "물고기 주기"
 
 #. data/road_events.json: white_roundies: a choice (a button)
 msgid "Wave goodbye"
-msgstr ""
+msgstr "손 흔들어 작별하기"
 
 #. data/road_events.json: sea_fog.title (an event on the road; kid friendly, plain words)
 msgid "Sea fog"
-msgstr ""
+msgstr "바다 안개"
 
 #. data/road_events.json: sea_fog.text (an event on the road; kid friendly, plain words)
 msgid "Thick fog rolls in, and the boat slows to a crawl."
-msgstr ""
+msgstr "짙은 안개가 밀려와 배가 기어가듯 느려져요."
 
 #. data/road_events.json: sea_fog: a choice (a button)
 msgid "Wait for it to clear"
-msgstr ""
+msgstr "걷힐 때까지 기다리기"
 
 #. data/road_events.json: sea_fog: a choice (a button)
 msgid "Steer through it!"
-msgstr ""
+msgstr "뚫고 나아가!"
 
 #. data/road_events.json: smugglers.title (an event on the road; kid friendly, plain words)
 msgid "Smugglers"
-msgstr ""
+msgstr "밀수꾼"
 
 #. data/road_events.json: smugglers.text (an event on the road; kid friendly, plain words)
 msgid "Smugglers want some balls to make sure Sinoi forgets he saw them."
-msgstr ""
+msgstr "밀수꾼들이 시노이가 자기들을 본 걸 잊도록 공을 몇 개 달래요."
 
 #. data/road_events.json: smugglers: a choice (a button)
 msgid "Row away fast!"
-msgstr ""
+msgstr "빨리 노 저어 도망쳐!"
 
 #. data/road_events.json: giant_sanbi.title (an event on the road; kid friendly, plain words)
 msgid "A giant Sanbi"
-msgstr ""
+msgstr "거대한 산비"
 
 #. data/road_events.json: giant_sanbi.text (an event on the road; kid friendly, plain words)
 msgid "A giant Sanbi rises next to the boat and stares right at Sinoi."
-msgstr ""
+msgstr "거대한 산비가 배 옆에 떠올라 시노이를 똑바로 쳐다봐요."
 
 #. data/road_events.json: giant_sanbi: a choice (a button)
 msgid "Stare back"
-msgstr ""
+msgstr "마주 쳐다보기"
 
 #. data/road_events.json: omens.tracks (a sign or a rumour on the road)
 msgid "Fresh tracks cross the road. Something big came this way."
-msgstr ""
+msgstr "새 발자국이 길을 가로질러요. 뭔가 큰 게 여기를 지나갔어요."
 
 #. data/road_events.json: omens.smoke (a sign or a rumour on the road)
 msgid "Smoke rises far away. Someone's cooking, or something's burning."
-msgstr ""
+msgstr "멀리서 연기가 피어올라요. 누가 요리하는 건지, 뭐가 타는 건지."
 
 #. data/road_events.json: omens.travellers (a sign or a rumour on the road)
 msgid "Travellers going the other way swap gossip with Sinoi."
-msgstr ""
+msgstr "반대쪽으로 가는 여행자들이 시노이와 소문을 나눠요."
 
 #. data/road_events.json: omens.bahyum_mood (a sign or a rumour on the road)
 msgid "A rumour: \"Bahyum's mood tracker hit 5 last week.\""
-msgstr ""
+msgstr "소문: \"바혐의 기분 측정기가 지난주에 5를 찍었대.\""
 
 #. data/road_events.json: omens.fuhraies (a sign or a rumour on the road)
 msgid "A rumour: \"A Fuhraies was seen near Fuhrair.\""
-msgstr ""
+msgstr "소문: \"푸레어 근처에서 푸라이에스를 봤대.\""
 
 #. data/road_events.json: omens.blue_wozens_den (a sign or a rumour on the road)
 msgid "A rumour: \"The Blue Wozens' den is near Fiera's Hut.\""
-msgstr ""
+msgstr "소문: \"블루 워젠스 소굴은 피에라의 오두막 근처래.\""
 
 #. data/road_events.json: omens.flingas (a sign or a rumour on the road)
 msgid "A rumour: \"Flingas in winter again. Something's coming.\""
-msgstr ""
+msgstr "소문: \"겨울에 또 플링가가 나왔대. 뭔가 온다.\""
 
 #. data/road_events.json: omens.walking_hearts (a sign or a rumour on the road)
 msgid "A rumour: \"Someone is selling Walking Hearts in Ganyrami.\""
-msgstr ""
+msgstr "소문: \"가니라미에서 누가 워킹 하트를 팔고 있대.\""
 
 #. data/road_events.json: omens.stinger (a sign or a rumour on the road)
 msgid "A rumour: \"The Stinger beat a Sand Worm with his bare hands.\""
-msgstr ""
+msgstr "소문: \"스팅어가 맨손으로 샌드 웜을 이겼대.\""
 
 #. data/credits.json: tagline (the text the main menu's Share sends)
 msgid "An active, touch-first pixel-art fishing game set in the world of #HusbandOutWorld."

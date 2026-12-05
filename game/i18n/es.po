@@ -399,7 +399,7 @@ msgstr "Depuración"
 
 #: scripts/debug_menu.gd
 msgid "Games"
-msgstr ""
+msgstr "Juegos"
 
 #: scripts/debug_menu.gd
 msgid "Fish test"
@@ -407,19 +407,19 @@ msgstr "Prueba de peces"
 
 #: scripts/debug_menu.gd
 msgid "Fish games: try the modes"
-msgstr ""
+msgstr "Juegos de pesca: probar los modos"
 
 #: scripts/debug_menu.gd
 msgid "Land games: try them"
-msgstr ""
+msgstr "Juegos en tierra: probarlos"
 
 #: scripts/debug_menu.gd
 msgid "Road events: try them"
-msgstr ""
+msgstr "Sucesos en el camino: probarlos"
 
 #: scripts/debug_menu.gd
 msgid "World"
-msgstr ""
+msgstr "Mundo"
 
 #: scripts/debug_menu.gd
 msgid "World map"
@@ -428,7 +428,7 @@ msgstr "Mapa del mundo"
 #: scripts/debug_menu.gd
 #: scripts/inns_test.gd
 msgid "Inns: where they are"
-msgstr ""
+msgstr "Posadas: dónde están"
 
 #: scripts/debug_menu.gd
 msgid "Backpack test"
@@ -442,7 +442,7 @@ msgstr "Diario"
 
 #: scripts/debug_menu.gd
 msgid "Art and sound"
-msgstr ""
+msgstr "Arte y sonido"
 
 #: scripts/debug_menu.gd
 msgid "Assets: all the art"
@@ -489,7 +489,7 @@ msgstr "Embajada de Forway"
 #: scripts/embassy_screen.gd
 #, c-format
 msgid "%s embassy. Forway lends, and pays bounties on Hash fish to keep the waters safe for fishers and hunters."
-msgstr ""
+msgstr "Embajada de %s. Forway presta dinero y paga recompensas por peces Hash para que las aguas sigan siendo seguras para pescadores y cazadores."
 
 #: scripts/embassy_screen.gd
 #, c-format
@@ -525,16 +525,16 @@ msgstr "Pagar lo que tienes: %s"
 #: scripts/embassy_screen.gd
 #, c-format
 msgid "One loan at a time, %d%% a day, signed in blood like every contract. Until it's paid, %d%% of everything you sell or hand in goes to Forway."
-msgstr ""
+msgstr "Un préstamo cada vez, al %d%% diario, firmado con sangre como todo contrato. Hasta que lo pagues, el %d%% de todo lo que vendas o entregues va para Forway."
 
 #: scripts/embassy_screen.gd
 msgid "The guard has heard about the loan sharks' threat. Forway can lend you what you're short of paying them."
-msgstr ""
+msgstr "El guardia se ha enterado de la amenaza de los usureros. Forway puede prestarte lo que te falta para pagarles."
 
 #: scripts/embassy_screen.gd
 #, c-format
 msgid "Borrow what you're short: %s"
-msgstr ""
+msgstr "Pedir prestado lo que falta: %s"
 
 #: scripts/embassy_screen.gd
 #: scripts/shark_screen.gd
@@ -1041,15 +1041,15 @@ msgstr "Fin de la partida"
 
 #: scripts/game_over.gd
 msgid "The days ran out, and Sinoi couldn't pay the loan sharks. The debts kept growing, and closer to 1025 A.G. they took Itanema."
-msgstr ""
+msgstr "Se acabaron los días y Sinoi no pudo pagar a los usureros. Las deudas siguieron creciendo y, hacia el 1025 A.G., se llevaron a Itanema."
 
 #: scripts/game_over.gd
 msgid "What happened next is told in the #HusbandOutWorld series."
-msgstr ""
+msgstr "Lo que pasó después se cuenta en la serie #HusbandOutWorld."
 
 #: scripts/game_over.gd
 msgid "Read the series"
-msgstr ""
+msgstr "Leer la serie"
 
 #: scripts/game_over.gd
 #, c-format
@@ -1110,25 +1110,25 @@ msgstr "Gratis, con frío y hambre. Despierta con %d de energía."
 
 #: scripts/inns_test.gd
 msgid "Press an inn to see it on the map."
-msgstr ""
+msgstr "Pulsa una posada para verla en el mapa."
 
 #: scripts/inns_test.gd
 msgid "In town"
-msgstr ""
+msgstr "En la ciudad"
 
 #: scripts/inns_test.gd
 #: scripts/ui/explainers.gd
 msgid "On the road"
-msgstr ""
+msgstr "En el camino"
 
 #: scripts/inns_test.gd
 #, c-format
 msgid "%s, circle %d: %s"
-msgstr ""
+msgstr "%s, círculo %d: %s"
 
 #: scripts/inns_test.gd
 msgid "main road"
-msgstr ""
+msgstr "camino principal"
 
 #: scripts/intro.gd
 #: scripts/itanema.gd
@@ -1154,19 +1154,19 @@ msgstr "Seguir"
 
 #: scripts/itanema.gd
 msgid "Sinoi can't read, but the drawing is plain: they know where Itanema sleeps."
-msgstr ""
+msgstr "Sinoi no sabe leer, pero el dibujo está claro: saben dónde duerme Itanema."
 
 #: scripts/itanema.gd
 #: scripts/ui/danger_bar.gd
 msgid "The loan sharks threatened Itanema."
-msgstr ""
+msgstr "Los usureros han amenazado a Itanema."
 
 #: scripts/itanema.gd
 #, c-format
 msgid "Pay them everything you owe within %d day, by %s, or they'll take her."
 msgid_plural "Pay them everything you owe within %d days, by %s, or they'll take her."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Págales todo lo que debes en %d día, antes del %s, o se la llevarán."
+msgstr[1] "Págales todo lo que debes en %d días, antes del %s, o se la llevarán."
 
 #: scripts/itanema.gd
 msgid "Short of pearls? A Forway embassy can lend you the rest."
@@ -1235,7 +1235,7 @@ msgstr "Región: %s"
 #: scripts/journal_screen.gd
 #, c-format
 msgid "Also called: %s"
-msgstr ""
+msgstr "También llamado: %s"
 
 #: scripts/journal_screen.gd
 #, c-format
@@ -1244,138 +1244,138 @@ msgstr "Lee más en %s"
 
 #: scripts/journey_screen.gd
 msgid "Hurry"
-msgstr ""
+msgstr "Darse prisa"
 
 #: scripts/journey_screen.gd
 msgid "Sinoi is on the road. Press Turn back to head home."
-msgstr ""
+msgstr "Sinoi está en el camino. Pulsa Dar la vuelta para volver a casa."
 
 #: scripts/journey_screen.gd
 #, c-format
 msgid "Heading back to %s"
-msgstr ""
+msgstr "Volviendo a %s"
 
 #: scripts/journey_screen.gd
 #, c-format
 msgid "On the road to %s"
-msgstr ""
+msgstr "De camino a %s"
 
 #: scripts/journey_screen.gd
 #, c-format
 msgid "Circle %d of %d · %s"
-msgstr ""
+msgstr "Círculo %d de %d · %s"
 
 #: scripts/journey_screen.gd
 #, c-format
 msgid "Go on to %s"
-msgstr ""
+msgstr "Seguir hacia %s"
 
 #: scripts/journey_screen.gd
 msgid "Turn back"
-msgstr ""
+msgstr "Dar la vuelta"
 
 #: scripts/journey_screen.gd
 msgid "Sinoi turns back."
-msgstr ""
+msgstr "Sinoi da la vuelta."
 
 #: scripts/journey_screen.gd
 #, c-format
 msgid "Sinoi heads on to %s."
-msgstr ""
+msgstr "Sinoi sigue hacia %s."
 
 #: scripts/journey_screen.gd
 #: scripts/road_test.gd
 msgid "Night falls"
-msgstr ""
+msgstr "Cae la noche"
 
 #: scripts/journey_screen.gd
 #: scripts/road_test.gd
 msgid "Where does Sinoi sleep tonight?"
-msgstr ""
+msgstr "¿Dónde duerme Sinoi esta noche?"
 
 #: scripts/journey_screen.gd
 msgid "The merchants' campfire (free)"
-msgstr ""
+msgstr "La hoguera de los mercaderes (gratis)"
 
 #: scripts/journey_screen.gd
 msgid "Campfire (free)"
-msgstr ""
+msgstr "Hoguera (gratis)"
 
 #: scripts/journey_screen.gd
 msgid "Sleep rough (free)"
-msgstr ""
+msgstr "Dormir al raso (gratis)"
 
 #: scripts/journey_screen.gd
 msgid "A bunk in the wagon (free)"
-msgstr ""
+msgstr "Una litera en el carro (gratis)"
 
 #: scripts/journey_screen.gd
 #, c-format
 msgid "Pitch the %s (free)"
-msgstr ""
+msgstr "Montar el %s (gratis)"
 
 #: scripts/journey_screen.gd
 msgid "by the campfire"
-msgstr ""
+msgstr "junto a la hoguera"
 
 #: scripts/journey_screen.gd
 msgid "A night of stew and songs with the merchants."
-msgstr ""
+msgstr "Una noche de guiso y canciones con los mercaderes."
 
 #: scripts/journey_screen.gd
 msgid "A night by the campfire."
-msgstr ""
+msgstr "Una noche junto a la hoguera."
 
 #: scripts/journey_screen.gd
 msgid "A night on the road under the stars."
-msgstr ""
+msgstr "Una noche en el camino bajo las estrellas."
 
 #: scripts/journey_screen.gd
 msgid "A night in the wagon, rocking gently."
-msgstr ""
+msgstr "Una noche en el carro, con un suave vaivén."
 
 #: scripts/journey_screen.gd
 msgid "A night in his own camp."
-msgstr ""
+msgstr "Una noche en su propio campamento."
 
 #: scripts/journey_screen.gd
 msgid "A night at the road inn."
-msgstr ""
+msgstr "Una noche en la posada del camino."
 
 #: scripts/journey_screen.gd
 #, c-format
 msgid "Sinoi is back in %s."
-msgstr ""
+msgstr "Sinoi ha vuelto a %s."
 
 #: scripts/journey_screen.gd
 #, c-format
 msgid "Sinoi made it to %s."
-msgstr ""
+msgstr "Sinoi ha llegado a %s."
 
 #: scripts/journey_screen.gd
 #: scripts/road_test.gd
 msgid "Sinoi slipped past."
-msgstr ""
+msgstr "Sinoi se ha escabullido."
 
 #: scripts/journey_screen.gd
 msgid "The escort handled it. Nothing lost."
-msgstr ""
+msgstr "La escolta se ha encargado. No se ha perdido nada."
 
 #: scripts/journey_screen.gd
 #: scripts/land_test.gd
 #: scripts/road_test.gd
 msgid "Made it!"
-msgstr ""
+msgstr "¡Lo ha conseguido!"
 
 #: scripts/journey_screen.gd
 #: scripts/land_test.gd
 #: scripts/road_test.gd
 msgid "Didn't make it."
-msgstr ""
+msgstr "No lo ha conseguido."
 
 #: scripts/land/land_game_run.gd
 msgid "Fill the meter before time runs out!"
-msgstr ""
+msgstr "¡Llena la barra antes de que se acabe el tiempo!"
 
 #: scripts/land_test.gd
 #: scripts/main.gd
@@ -1400,16 +1400,16 @@ msgstr[1] "%d dedos"
 #: scripts/land_test.gd
 #, c-format
 msgid "On the road: %s"
-msgstr ""
+msgstr "En el camino: %s"
 
 #: scripts/land_test.gd
 #, c-format
 msgid "Won %d, lost %d"
-msgstr ""
+msgstr "%d ganados, %d perdidos"
 
 #: scripts/land_test.gd
 msgid "Copied"
-msgstr ""
+msgstr "Copiado"
 
 #: scripts/main.gd
 #, c-format
@@ -1512,7 +1512,7 @@ msgstr "No se vende aquí"
 
 #: scripts/map/market_counter.gd
 msgid "Take things out of the saddlebags first"
-msgstr ""
+msgstr "Saca antes las cosas de las alforjas"
 
 #: scripts/map/market_counter.gd
 msgid "Take things out of the new room first"
@@ -1652,7 +1652,7 @@ msgstr "Aparejos"
 #: scripts/market_screen.gd
 #: scripts/ui/explainers.gd
 msgid "Camps"
-msgstr ""
+msgstr "Campamentos"
 
 #: scripts/market_screen.gd
 #: scripts/ui/explainers.gd
@@ -1662,7 +1662,7 @@ msgstr "Mochilas"
 #: scripts/market_screen.gd
 #: scripts/ui/explainers.gd
 msgid "Eguas"
-msgstr ""
+msgstr "Eguas"
 
 #: scripts/market_screen.gd
 #: scripts/sinoi_screen.gd
@@ -1706,27 +1706,27 @@ msgstr "La mochila más grande que hay."
 
 #: scripts/market_screen.gd
 msgid "Sell"
-msgstr ""
+msgstr "Vender"
 
 #: scripts/market_screen.gd
 msgid "Sold back at half the usual price."
-msgstr ""
+msgstr "Vendida a la mitad del precio habitual."
 
 #: scripts/market_screen.gd
 msgid "Stable"
-msgstr ""
+msgstr "Establo"
 
 #: scripts/market_screen.gd
 msgid "A new Egua takes his old one in part payment."
-msgstr ""
+msgstr "Una Egua nueva se paga en parte con la antigua."
 
 #: scripts/market_screen.gd
 msgid "A stable: Eguas at the usual price. Keeping one costs a pearl a night."
-msgstr ""
+msgstr "Un establo: Eguas al precio habitual. Mantener una cuesta una Pearl por noche."
 
 #: scripts/market_screen.gd
 msgid "Eguas cost more away from the stables of Forway and the kingdoms. Keeping one costs a pearl a night."
-msgstr ""
+msgstr "Lejos de los establos de Forway y de los reinos, las Eguas cuestan más. Mantener una cuesta una Pearl por noche."
 
 #: scripts/market_screen.gd
 msgid "Nothing on the counter"
@@ -1933,19 +1933,19 @@ msgstr[1] "%d círculos"
 #, c-format
 msgid "%d night on the road"
 msgid_plural "%d nights on the road"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d noche en el camino"
+msgstr[1] "%d noches en el camino"
 
 #: scripts/play_map.gd
 msgid "Danger sense: the road looks quiet."
-msgstr ""
+msgstr "Sentido del peligro: el camino parece tranquilo."
 
 #: scripts/play_map.gd
 #, c-format
 msgid "Danger sense: %d encounter on the way."
 msgid_plural "Danger sense: %d encounters on the way."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Sentido del peligro: %d encuentro por el camino."
+msgstr[1] "Sentido del peligro: %d encuentros por el camino."
 
 #: scripts/play_map.gd
 #: scripts/world_map.gd
@@ -1959,11 +1959,11 @@ msgstr "Allí aún no hay nada que pescar."
 
 #: scripts/play_map.gd
 msgid "His Egua halves the fare."
-msgstr ""
+msgstr "Su Egua reduce el pasaje a la mitad."
 
 #: scripts/play_map.gd
 msgid "His Egua carries him for free."
-msgstr ""
+msgstr "Su Egua lo lleva gratis."
 
 #: scripts/play_map.gd
 #: scripts/world_map.gd
@@ -1980,25 +1980,25 @@ msgstr "Necesitas %s (tienes %s)"
 #: scripts/play_map.gd
 #: scripts/ui/explainers.gd
 msgid "Wagon"
-msgstr ""
+msgstr "Carro"
 
 #: scripts/play_map.gd
 #: scripts/ui/explainers.gd
 msgid "Escort"
-msgstr ""
+msgstr "Escolta"
 
 #: scripts/play_map.gd
 #: scripts/ui/explainers.gd
 msgid "Walk"
-msgstr ""
+msgstr "A pie"
 
 #: scripts/play_map.gd
 msgid "A merchant wagon: dearer, a bunk every night, and its guards keep some trouble off."
-msgstr ""
+msgstr "Un carro de mercaderes: más caro, una litera cada noche, y sus guardias mantienen a raya algunos problemas."
 
 #: scripts/play_map.gd
 msgid "Hired adventurers: they handle any trouble for him, for a fee each circle."
-msgstr ""
+msgstr "Aventureros a sueldo: se ocupan de cualquier problema por él, a cambio de una tarifa por círculo."
 
 #: scripts/play_map.gd
 msgid "Sinoi is out of energy. Sleep first."
@@ -2028,48 +2028,48 @@ msgstr[1] "Mochila: %d peces"
 
 #: scripts/road_test.gd
 msgid "A night on a main road"
-msgstr ""
+msgstr "Una noche en un camino principal"
 
 #: scripts/road_test.gd
 msgid "Nothing here touches your real save."
-msgstr ""
+msgstr "Nada de aquí toca tu partida real."
 
 #: scripts/road_test.gd
 msgid "The card Sinoi gets at every circle: a road inn, a campfire on a main road, or sleeping rough."
-msgstr ""
+msgstr "La carta que recibe Sinoi en cada círculo: una posada del camino, una hoguera en un camino principal o dormir al raso."
 
 #: scripts/road_test.gd
 #, c-format
 msgid "Where: %s"
-msgstr ""
+msgstr "Dónde: %s"
 
 #: scripts/road_test.gd
 #, c-format
 msgid "Kind: %s"
-msgstr ""
+msgstr "Tipo: %s"
 
 #: scripts/road_test.gd
 msgid "good"
-msgstr ""
+msgstr "bueno"
 
 #: scripts/road_test.gd
 msgid "trouble"
-msgstr ""
+msgstr "problema"
 
 #: scripts/road_test.gd
 #, c-format
 msgid "Likelier in: %s"
-msgstr ""
+msgstr "Más probable en: %s"
 
 #: scripts/road_test.gd
 #, c-format
 msgid "From: %s"
-msgstr ""
+msgstr "Origen: %s"
 
 #: scripts/road_test.gd
 #, c-format
 msgid "Picked: %s"
-msgstr ""
+msgstr "Elegido: %s"
 
 #: scripts/roundie_screen.gd
 msgid "White Roundie"
@@ -2093,7 +2093,7 @@ msgstr "Un White Roundie se ha arrastrado hasta la orilla, desde la lejana White
 
 #: scripts/roundie_screen.gd
 msgid "The locals keep well back from it. Sinoi doesn't."
-msgstr ""
+msgstr "La gente del lugar se mantiene lejos. Sinoi, no."
 
 #: scripts/roundie_screen.gd
 msgid "It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."
@@ -2130,12 +2130,12 @@ msgstr "Se traga el pez y ronronea contento."
 
 #: scripts/shark_screen.gd
 msgid "Paid in full. \"A pleasure doing business. Give your girl our best.\" The threat is over."
-msgstr ""
+msgstr "Pagado del todo. «Un placer hacer negocios. Saludos a tu niña.» La amenaza ha terminado."
 
 #: scripts/shark_screen.gd
 #, c-format
 msgid "\"Sweet girl you have. Sleeps like a stone. Pay us everything by %s, or next time we take her.\""
-msgstr ""
+msgstr "«Qué niña tan dulce tienes. Duerme como un tronco. Págalo todo antes del %s, o la próxima vez nos la llevamos.»"
 
 #: scripts/shark_screen.gd
 #: scripts/ui/danger_bar.gd
@@ -2171,7 +2171,7 @@ msgstr[1] "Crece un %d%% al día. Lleva %d días de retraso."
 
 #: scripts/shark_screen.gd
 msgid "\"Need pearls? No questions, no shares. Sign in blood and they're yours.\""
-msgstr ""
+msgstr "«¿Necesitas Pearls? Sin preguntas, sin comisiones. Firma con sangre y son tuyas.»"
 
 #: scripts/shark_screen.gd
 #, c-format
@@ -2180,19 +2180,19 @@ msgstr "Un préstamo por región, %d%% al día, firmado con sangre. No se lleva 
 
 #: scripts/shark_screen.gd
 msgid "Fake Skin (nari gel)"
-msgstr ""
+msgstr "Fake Skin (nari gel)"
 
 #: scripts/shark_screen.gd
 #, c-format
 msgid "A nari gel that gives Sinoi someone else's face for %d night: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
 msgid_plural "A nari gel that gives Sinoi someone else's face for %d nights: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Una nari gel que le da a Sinoi la cara de otra persona durante %d noche: los días de retraso dejan de contar. Cada gel enfada más a los usureros, y cuando el peligro es alto lo encuentran igualmente."
+msgstr[1] "Una nari gel que le da a Sinoi la cara de otra persona durante %d noches: los días de retraso dejan de contar. Cada gel enfada más a los usureros, y cuando el peligro es alto lo encuentran igualmente."
 
 #: scripts/shark_screen.gd
 #, c-format
 msgid "Buy Fake Skin: %s"
-msgstr ""
+msgstr "Comprar Fake Skin: %s"
 
 #: scripts/shark_screen.gd
 #, c-format
@@ -2251,26 +2251,26 @@ msgstr "Olfato de pescador"
 
 #: scripts/sinoi_screen.gd
 msgid "A sense for trouble on the road: first how much is waiting, then what it is, then how to slip past it."
-msgstr ""
+msgstr "Olfato para los problemas del camino: primero cuántos esperan, luego qué son, luego cómo escabullirse."
 
 #: scripts/sinoi_screen.gd
 #, c-format
 msgid "Slips past %d encounter a trip."
 msgid_plural "Slips past %d encounters a trip."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Se escabulle de %d encuentro por viaje."
+msgstr[1] "Se escabulle de %d encuentros por viaje."
 
 #: scripts/sinoi_screen.gd
 msgid "Knows what waits on the way."
-msgstr ""
+msgstr "Sabe qué le espera en el camino."
 
 #: scripts/sinoi_screen.gd
 msgid "Knows how much waits on the way."
-msgstr ""
+msgstr "Sabe cuánto le espera en el camino."
 
 #: scripts/sinoi_screen.gd
 msgid "Danger sense"
-msgstr ""
+msgstr "Sentido del peligro"
 
 #: scripts/sinoi_screen.gd
 msgid "Gifts from the White Roundies and trades with the Cruros. Any market buys them."
@@ -2480,7 +2480,7 @@ msgstr "Al mercado"
 #: scripts/ui/buff_chips.gd
 #, c-format
 msgid "Sinoi wakes with at least %d%% energy after a night in it."
-msgstr ""
+msgstr "Sinoi se despierta con al menos un %d%% de energía tras pasar la noche en él."
 
 #: scripts/ui/calendar_day_panel.gd
 #, c-format
@@ -2534,7 +2534,7 @@ msgstr "(noche)"
 #: scripts/ui/danger_bar.gd
 #, c-format
 msgid "Pay them everything you owe by %s, or they'll take her."
-msgstr ""
+msgstr "Págales todo lo que debes antes del %s, o se la llevarán."
 
 #: scripts/ui/danger_bar.gd
 #, c-format
@@ -2557,8 +2557,8 @@ msgstr "Probabilidad de que vayan a por Itanema esta noche: %d%%."
 #, c-format
 msgid "Fake Skin hides him %d more night."
 msgid_plural "Fake Skin hides him %d more nights."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Fake Skin lo oculta %d noche más."
+msgstr[1] "Fake Skin lo oculta %d noches más."
 
 #: scripts/ui/danger_bar.gd
 msgid "low"
@@ -2595,11 +2595,11 @@ msgstr "Los prestamistas"
 
 #: scripts/ui/explainers.gd
 msgid "The loan sharks threatened Itanema. Pay back everything you owe before the last day, or they'll take her. The bar shows how many days are left."
-msgstr ""
+msgstr "Los usureros han amenazado a Itanema. Devuelve todo lo que debes antes del último día, o se la llevarán. La barra muestra cuántos días quedan."
 
 #: scripts/ui/explainers.gd
 msgid "You borrowed from a loan shark. Pay it back at a loan shark in the same region before it's due. Once a loan is late, the bar fills: green, then amber, then red. The fuller it is, the likelier the sharks threaten Itanema at night. Fake Skin, a nari gel, hides Sinoi for a few nights, but it makes them angrier. Tap the card for today's numbers."
-msgstr ""
+msgstr "Has pedido dinero a un usurero. Devuélvelo a un usurero de la misma región antes del plazo. Cuando un préstamo se retrasa, la barra se llena: verde, luego ámbar, luego rojo. Cuanto más llena, más probable es que amenacen a Itanema por la noche. Fake Skin, una nari gel, oculta a Sinoi unas noches, pero los enfada más. Pulsa la carta para ver los números de hoy."
 
 #: scripts/ui/explainers.gd
 msgid "Backpack"
@@ -2699,19 +2699,19 @@ msgstr "Ve a este lugar. Cada círculo del camino cuesta dinero."
 
 #: scripts/ui/explainers.gd
 msgid "Ride a merchant wagon. The fare is higher, but Sinoi sleeps in a bunk every night, and the wagon's guards keep some trouble away."
-msgstr ""
+msgstr "Viaja en un carro de mercaderes. El pasaje es más caro, pero Sinoi duerme en una litera cada noche y los guardias del carro mantienen a raya algunos problemas."
 
 #: scripts/ui/explainers.gd
 msgid "Hire adventurers to travel with Sinoi. They cost a few pearls each circle, and when trouble comes they can handle it, so nothing is lost."
-msgstr ""
+msgstr "Contrata aventureros para que viajen con Sinoi. Cuestan unas Pearls por círculo y, cuando surgen problemas, se encargan ellos, así que no se pierde nada."
 
 #: scripts/ui/explainers.gd
 msgid "Sinoi walks the road himself and pays the plain fare. With an Egua, the fare is lower and trouble is rarer."
-msgstr ""
+msgstr "Sinoi recorre el camino por su cuenta y paga el pasaje normal. Con una Egua, el pasaje es más barato y los problemas son más raros."
 
 #: scripts/ui/explainers.gd
 msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind; Hurry goes faster."
-msgstr ""
+msgstr "Cada círculo es un día de camino y una noche: junto a una hoguera, en una posada del camino o bajo las estrellas. Los caminos principales entre los reinos son más baratos y tienen más posadas. En el camino pasan cosas, buenas y malas. El sentido del peligro te avisa antes. Da la vuelta si cambias de idea; Darse prisa va más rápido."
 
 #: scripts/ui/explainers.gd
 msgid "Move fish up onto the buyer's crate to sell them. The chips show today's prices here. Fish left in your backpack are kept."
@@ -2735,11 +2735,11 @@ msgstr "Una mochila más grande lleva más peces. Elige una y tu mochila crece."
 
 #: scripts/ui/explainers.gd
 msgid "What Sinoi sleeps in on the road. Move one down to buy it; a better camp means more energy in the morning. Move one of yours up to sell it back for half."
-msgstr ""
+msgstr "Dónde duerme Sinoi en el camino. Arrastra uno hacia abajo para comprarlo; un campamento mejor da más energía por la mañana. Sube uno de los tuyos para venderlo a mitad de precio."
 
 #: scripts/ui/explainers.gd
 msgid "An Egua carries Sinoi and his things: cheaper trips, saddlebags for the backpack, and less trouble on the road. Keeping one costs a pearl a night."
-msgstr ""
+msgstr "Una Egua lleva a Sinoi y sus cosas: viajes más baratos, alforjas para la mochila y menos problemas en el camino. Mantener una cuesta una Pearl por noche."
 
 #: scripts/ui/explainers.gd
 msgid "Gifts and treasures you've found. Tap one to add it to the sale."
@@ -2896,78 +2896,78 @@ msgstr "Toca para cerrar"
 
 #: scripts/ui/road_event_card.gd
 msgid "Slip past (Danger sense)"
-msgstr ""
+msgstr "Escabullirse (sentido del peligro)"
 
 #: scripts/ui/road_event_card.gd
 msgid "Leave it to the escort"
-msgstr ""
+msgstr "Dejárselo a la escolta"
 
 #: scripts/ui/road_event_card.gd
 msgid "Sinoi carries on."
-msgstr ""
+msgstr "Sinoi sigue adelante."
 
 #: scripts/ui/road_event_card.gd
 #, c-format
 msgid "Lost %s."
-msgstr ""
+msgstr "Ha perdido %s."
 
 #: scripts/ui/road_event_card.gd
 #, c-format
 msgid "Got %s."
-msgstr ""
+msgstr "Ha conseguido %s."
 
 #: scripts/ui/road_event_card.gd
 #, c-format
 msgid "Lost the %s."
-msgstr ""
+msgstr "Ha perdido el %s."
 
 #: scripts/ui/road_event_card.gd
 #, c-format
 msgid "Lost %d XP."
-msgstr ""
+msgstr "Ha perdido %d XP."
 
 #: scripts/ui/road_event_card.gd
 #, c-format
 msgid "Gained %d XP."
-msgstr ""
+msgstr "Ha ganado %d XP."
 
 #: scripts/ui/road_event_card.gd
 #, c-format
 msgid "Lost %d energy bar."
 msgid_plural "Lost %d energy bars."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Ha perdido %d barra de energía."
+msgstr[1] "Ha perdido %d barras de energía."
 
 #: scripts/ui/road_event_card.gd
 #, c-format
 msgid "Gained %d energy bar."
 msgid_plural "Gained %d energy bars."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Ha ganado %d barra de energía."
+msgstr[1] "Ha ganado %d barras de energía."
 
 #: scripts/ui/road_event_card.gd
 #, c-format
 msgid "Lost %d day on the road."
 msgid_plural "Lost %d days on the road."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Ha perdido %d día en el camino."
+msgstr[1] "Ha perdido %d días en el camino."
 
 #: scripts/ui/road_event_card.gd
 #, c-format
 msgid "Got a %s."
-msgstr ""
+msgstr "Ha conseguido un %s."
 
 #: scripts/ui/road_event_card.gd
 msgid "Sinoi will sleep at the merchants' campfire tonight."
-msgstr ""
+msgstr "Sinoi dormirá esta noche en la hoguera de los mercaderes."
 
 #: scripts/ui/road_event_card.gd
 msgid "A tamed Egua was tied behind the cart. It's Sinoi's now!"
-msgstr ""
+msgstr "Detrás del carro había una Egua mansa atada. ¡Ahora es de Sinoi!"
 
 #: scripts/ui/road_event_card.gd
 msgid "Nothing to take."
-msgstr ""
+msgstr "No hay nada que llevarse."
 
 #: scripts/ui/settings_gear.gd
 #: scripts/ui/settings_panel.gd
@@ -3069,7 +3069,7 @@ msgstr "Sanbi del muelle"
 
 #. data/fish.json: dock_sanbi.aka
 msgid "Rock Sanbi"
-msgstr ""
+msgstr "Sanbi de roca"
 
 #. data/fish.json: dock_sanbi.region
 #. data/fish.json: sanbi.region
@@ -3079,11 +3079,11 @@ msgstr "Astillero de Sanbi"
 
 #. data/fish.json: dock_sanbi.description
 msgid "A small, plain offshoot of the Sanbi that lives off the docks: the same big lips and eyes, half the fight, and hardly worth selling."
-msgstr ""
+msgstr "Un pariente pequeño y sencillo del Sanbi que vive junto a los muelles: los mismos labios gruesos y ojos, la mitad de pelea, y casi no vale la pena venderlo."
 
 #. data/fish.json: dock_sanbi.lore
 msgid "A Sanbi that stayed small and lost its shine. It eats whatever the city tips into the water, and tastes like it: food for the poor."
-msgstr ""
+msgstr "Un Sanbi que se quedó pequeño y perdió el brillo. Come todo lo que la ciudad echa al agua, y sabe a eso: comida para los pobres."
 
 #. data/fish.json: karkoi.name
 msgid "Karkoi"
@@ -3674,27 +3674,27 @@ msgstr[1] "%d Amethysts"
 
 #. data/inns.json: names.Forway.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Broken Knuckle"
-msgstr ""
+msgstr "Broken Knuckle"
 
 #. data/inns.json: names.Waterfall.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Longing for Sun Hotel"
-msgstr ""
+msgstr "Longing for Sun Hotel"
 
 #. data/inns.json: names.Waterfall.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Halfway Inn"
-msgstr ""
+msgstr "Halfway Inn"
 
 #. data/inns.json: names.Waterfall.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Above the Clouds Hotel"
-msgstr ""
+msgstr "Above the Clouds Hotel"
 
 #. data/inns.json: names.Wingarest.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Sleepy Jona's beds"
-msgstr ""
+msgstr "The Sleepy Jona's beds"
 
 #. data/inns.json: names.Old Fuhrair.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Falling Rock Tavern"
-msgstr ""
+msgstr "Falling Rock Tavern"
 
 #. data/inns.json: pearl.name
 msgid "Pearl inn"
@@ -4002,51 +4002,51 @@ msgstr "Los peces raros pican más a menudo."
 
 #. data/gear.json: camp_bedroll.name
 msgid "Bedroll"
-msgstr ""
+msgstr "Petate"
 
 #. data/gear.json: camp_bedroll.about
 msgid "A rolled blanket and a fost stone to see by. Better than the bare ground."
-msgstr ""
+msgstr "Una manta enrollada y una piedra fost para alumbrarse. Mejor que el suelo pelado."
 
 #. data/gear.json: camp_patched_tent.name
 msgid "Patched tent"
-msgstr ""
+msgstr "Tienda remendada"
 
 #. data/gear.json: camp_patched_tent.about
 msgid "Old canvas, more patch than tent, but it keeps the wind off."
-msgstr ""
+msgstr "Lona vieja, más remiendo que tienda, pero para el viento."
 
 #. data/gear.json: camp_oiled_tent.name
 msgid "Oiled canvas tent"
-msgstr ""
+msgstr "Tienda de lona encerada"
 
 #. data/gear.json: camp_oiled_tent.about
 msgid "Rain runs right off it. Sinoi wakes up dry and rested."
-msgstr ""
+msgstr "La lluvia resbala sin más. Sinoi se despierta seco y descansado."
 
 #. data/gear.json: camp_fost_pavilion.name
 msgid "Fost-lit pavilion"
-msgstr ""
+msgstr "Pabellón con luz de fost"
 
 #. data/gear.json: camp_fost_pavilion.about
 msgid "A merchant's travelling tent, with a cot and fost stone lamps. Almost an inn."
-msgstr ""
+msgstr "La tienda de viaje de un mercader, con catre y faroles de piedra fost. Casi una posada."
 
 #. data/eguas.json: child.name (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Child Egua"
-msgstr ""
+msgstr "Egua cría"
 
 #. data/eguas.json: child.about (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Half the fare on every trip, and saddlebags: one more row in the backpack."
-msgstr ""
+msgstr "La mitad del pasaje en cada viaje, y alforjas: una fila más en la mochila."
 
 #. data/eguas.json: adult.name (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Adult Egua"
-msgstr ""
+msgstr "Egua adulta"
 
 #. data/eguas.json: adult.about (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Sinoi rides for free on every trip, and big saddlebags: two more rows in the backpack."
-msgstr ""
+msgstr "Sinoi viaja gratis en cada viaje, y alforjas grandes: dos filas más en la mochila."
 
 #. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Out you go. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ou’ya’go’"
@@ -4382,440 +4382,440 @@ msgstr "Consigue todas las clases de baratijas de los White Roundies."
 
 #. data/land_games.json: run_for_it.name (a land game: Sinoi off the line)
 msgid "Run for It"
-msgstr ""
+msgstr "¡A correr!"
 
 #. data/land_games.json: run_for_it.hint (how to play it)
 msgid "Sinoi runs along a winding trail. Hold anywhere to climb, let go to drop: keep him on the trail."
-msgstr ""
+msgstr "Sinoi corre por un sendero sinuoso. Mantén pulsado en cualquier sitio para subir, suelta para bajar: mantenlo en el sendero."
 
 #. data/land_games.json: dodge_the_herd.name (a land game: Sinoi off the line)
 msgid "Dodge the Herd"
-msgstr ""
+msgstr "Esquiva la manada"
 
 #. data/land_games.json: dodge_the_herd.hint (how to play it)
 msgid "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log, down to duck under a branch. Grab the bubbles for a boost."
-msgstr ""
+msgstr "Sinoi pasa corriendo. Desliza a izquierda o derecha para cambiar de carril, hacia arriba para saltar un tronco, hacia abajo para agacharse bajo una rama. Coge las burbujas para un impulso."
 
 #. data/land_games.json: sneak_across.name (a land game: Sinoi off the line)
 msgid "Sneak Across"
-msgstr ""
+msgstr "Cruzar a escondidas"
 
 #. data/land_games.json: sneak_across.hint (how to play it)
 msgid "Get across without being caught. Tap to step forward a row, swipe left or right to sidestep, swipe down to step back. Don't wait too long: the danger closes in."
-msgstr ""
+msgstr "Cruza sin que te pillen. Pulsa para avanzar una fila, desliza a izquierda o derecha para apartarte, hacia abajo para retroceder. No esperes demasiado: el peligro se acerca."
 
 #. data/land_games.json: scare_them_off.name (a land game: Sinoi off the line)
 msgid "Scare Them Off"
-msgstr ""
+msgstr "Ahuyéntalos"
 
 #. data/land_games.json: scare_them_off.hint (how to play it)
 msgid "Something creeps toward the top. Tap ahead of it to throw a pebble: a close one turns it back. Throws cost stamina."
-msgstr ""
+msgstr "Algo se arrastra hacia arriba. Pulsa delante de él para lanzar una piedrecita: una cercana lo hace retroceder. Los lanzamientos gastan aguante."
 
 #. data/land_games.json: duck_and_dodge.name (a land game: Sinoi off the line)
 msgid "Duck and Dodge"
-msgstr ""
+msgstr "Agáchate y esquiva"
 
 #. data/land_games.json: duck_and_dodge.hint (how to play it)
 msgid "Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better."
-msgstr ""
+msgstr "Le vienen cosas a Sinoi. Desliza el dedo a izquierda y derecha para esquivarlas. Cuanto más tiempo sin chocar, mejor."
 
 #. data/land_games.json: ride_the_swell.name (a land game: Sinoi off the line)
 msgid "Ride the Swell"
-msgstr ""
+msgstr "Surfea el oleaje"
 
 #. data/land_games.json: ride_the_swell.hint (how to play it)
 msgid "The boat rides a swell. Hold on the way down a wave to pick up speed; let go to fly off the crest. Land on the far side's downslope."
-msgstr ""
+msgstr "El barco cabalga el oleaje. Mantén pulsado al bajar una ola para coger velocidad; suelta para salir volando de la cresta. Aterriza en la bajada del otro lado."
 
 #. data/road_events.json: bandit_leftovers.title (an event on the road; kid friendly, plain words)
 msgid "A bandit camp, left behind"
-msgstr ""
+msgstr "Un campamento de bandidos abandonado"
 
 #. data/road_events.json: bandit_leftovers.text (an event on the road; kid friendly, plain words)
 msgid "An overturned cart, a cold fire, sacks torn open: bandits left in a hurry. Something big shifts behind the cart. It could be a trap."
-msgstr ""
+msgstr "Un carro volcado, una hoguera fría, sacos rotos: los bandidos se fueron con prisa. Algo grande se mueve detrás del carro. Podría ser una trampa."
 
 #. data/road_events.json: bandit_leftovers: a choice (a button)
 msgid "Go through it all"
-msgstr ""
+msgstr "Registrarlo todo"
 
 #. data/road_events.json: bandit_leftovers: a choice (a button)
 msgid "Push on: it's a trap"
-msgstr ""
+msgstr "Seguir: es una trampa"
 
 #. data/road_events.json: merchants_camp.title (an event on the road; kid friendly, plain words)
 msgid "Travelling merchants"
-msgstr ""
+msgstr "Mercaderes ambulantes"
 
 #. data/road_events.json: merchants_camp.text (an event on the road; kid friendly, plain words)
 msgid "A caravan of travelling merchants has a big campfire going. They wave Sinoi over: there's stew, songs and room by the fire."
-msgstr ""
+msgstr "Una caravana de mercaderes ambulantes tiene una gran hoguera encendida. Le hacen señas a Sinoi: hay guiso, canciones y sitio junto al fuego."
 
 #. data/road_events.json: merchants_camp: a choice (a button)
 msgid "Stay at their campfire tonight"
-msgstr ""
+msgstr "Quedarse en su hoguera esta noche"
 
 #. data/road_events.json: merchants_camp: a choice (a button)
 msgid "Thank them and walk on"
-msgstr ""
+msgstr "Darles las gracias y seguir"
 
 #. data/road_events.json: bagarisa_herd.title (an event on the road; kid friendly, plain words)
 msgid "A Bagarisa herd"
-msgstr ""
+msgstr "Una manada de Bagarisa"
 
 #. data/road_events.json: bagarisa_herd.text (an event on the road; kid friendly, plain words)
 msgid "A herd of Bagarisa blocks the road. They smell terrible and don't want to move."
-msgstr ""
+msgstr "Una manada de Bagarisa corta el camino. Huelen fatal y no quieren moverse."
 
 #. data/road_events.json: bagarisa_herd: a choice (a button)
 msgid "Wait for them to pass"
-msgstr ""
+msgstr "Esperar a que pasen"
 
 #. data/road_events.json: bagarisa_herd: a choice (a button)
 msgid "Run past them!"
-msgstr ""
+msgstr "¡Pasar corriendo!"
 
 #. data/road_events.json: blue_wozens.title (an event on the road; kid friendly, plain words)
 msgid "The Blue Wozens"
-msgstr ""
+msgstr "Los Blue Wozens"
 
 #. data/road_events.json: blue_wozens.text (an event on the road; kid friendly, plain words)
 msgid "Bandits in blue hats ask for a \"donation\". They'd rather take your balls than fight."
-msgstr ""
+msgstr "Unos bandidos con sombreros azules piden un «donativo». Prefieren quedarse con tus bolas a pelear."
 
 #. data/road_events.json: blue_wozens: a choice (a button)
 #. data/road_events.json: smugglers: a choice (a button)
 msgid "Pay them"
-msgstr ""
+msgstr "Pagarles"
 
 #. data/road_events.json: blue_wozens: a choice (a button)
 #. data/road_events.json: walking_skin: a choice (a button)
 #. data/road_events.json: aldemeri_bandits: a choice (a button)
 msgid "Run for it!"
-msgstr ""
+msgstr "¡A correr!"
 
 #. data/road_events.json: forway_patrol.title (an event on the road; kid friendly, plain words)
 msgid "A Forway patrol"
-msgstr ""
+msgstr "Una patrulla de Forway"
 
 #. data/road_events.json: forway_patrol.text (an event on the road; kid friendly, plain words)
 msgid "Forway guards stop Sinoi and ask to see his badge. It takes a long time."
-msgstr ""
+msgstr "Unos guardias de Forway paran a Sinoi y le piden la placa. Tardan un buen rato."
 
 #. data/road_events.json: forway_patrol: a choice (a button)
 msgid "Wait for them"
-msgstr ""
+msgstr "Esperarlos"
 
 #. data/road_events.json: forway_patrol: a choice (a button)
 msgid "Give them a fish to hurry up"
-msgstr ""
+msgstr "Darles un pez para que se den prisa"
 
 #. data/road_events.json: stray_egua.title (an event on the road; kid friendly, plain words)
 msgid "A stray Egua"
-msgstr ""
+msgstr "Una Egua perdida"
 
 #. data/road_events.json: stray_egua.text (an event on the road; kid friendly, plain words)
 msgid "A friendly Egua trots up and carries Sinoi's pack for a while."
-msgstr ""
+msgstr "Una Egua simpática se acerca al trote y lleva la carga de Sinoi un rato."
 
 #. data/road_events.json: stray_egua: a choice (a button)
 msgid "Pat it"
-msgstr ""
+msgstr "Acariciarla"
 
 #. data/road_events.json: wozen_pack.title (an event on the road; kid friendly, plain words)
 msgid "A Wozen pack"
-msgstr ""
+msgstr "Una manada de Wozens"
 
 #. data/road_events.json: wozen_pack.text (an event on the road; kid friendly, plain words)
 msgid "Wozens circle Sinoi's camp, sniffing at the fish in his backpack."
-msgstr ""
+msgstr "Unos Wozens rodean el campamento de Sinoi y olfatean los peces de su mochila."
 
 #. data/road_events.json: wozen_pack: a choice (a button)
 #. data/road_events.json: pink_winga: a choice (a button)
 #. data/road_events.json: crocus: a choice (a button)
 msgid "Throw them a fish"
-msgstr ""
+msgstr "Echarles un pez"
 
 #. data/road_events.json: wozen_pack: a choice (a button)
 msgid "Scare them off!"
-msgstr ""
+msgstr "¡Ahuyéntalos!"
 
 #. data/road_events.json: falling_greenbread.title (an event on the road; kid friendly, plain words)
 msgid "Falling Greenbread"
-msgstr ""
+msgstr "Greenbread que cae"
 
 #. data/road_events.json: falling_greenbread.text (an event on the road; kid friendly, plain words)
 msgid "A huge Greenbread fruit drops from high up. Look out!"
-msgstr ""
+msgstr "Una fruta de Greenbread enorme cae desde muy arriba. ¡Cuidado!"
 
 #. data/road_events.json: falling_greenbread: a choice (a button)
 msgid "Dodge it!"
-msgstr ""
+msgstr "¡Esquívala!"
 
 #. data/road_events.json: village_festival.title (an event on the road; kid friendly, plain words)
 msgid "A village festival"
-msgstr ""
+msgstr "Una fiesta en el pueblo"
 
 #. data/road_events.json: village_festival.text (an event on the road; kid friendly, plain words)
 msgid "A village throws a party: free food, loud music and lots of dancing."
-msgstr ""
+msgstr "Un pueblo está de fiesta: comida gratis, música alta y mucho baile."
 
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Join in"
-msgstr ""
+msgstr "Unirse"
 
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Keep going"
-msgstr ""
+msgstr "Seguir"
 
 #. data/road_events.json: walking_skin.title (an event on the road; kid friendly, plain words)
 msgid "Walking Skin"
-msgstr ""
+msgstr "Walking Skin"
 
 #. data/road_events.json: walking_skin.text (an event on the road; kid friendly, plain words)
 msgid "A swarm of Walking Skin drifts out of Bahyum, right across the path."
-msgstr ""
+msgstr "Un enjambre de Walking Skin sale de Bahyum y cruza justo el camino."
 
 #. data/road_events.json: walking_skin: a choice (a button)
 msgid "Hide until they pass"
-msgstr ""
+msgstr "Esconderse hasta que pasen"
 
 #. data/road_events.json: pink_winga.title (an event on the road; kid friendly, plain words)
 msgid "Pink Winga"
-msgstr ""
+msgstr "Winga rosas"
 
 #. data/road_events.json: pink_winga.text (an event on the road; kid friendly, plain words)
 msgid "A flock of pink Winga circles overhead. They're beautiful, and they don't like visitors."
-msgstr ""
+msgstr "Una bandada de Winga rosas vuela en círculos por encima. Son preciosas, y no les gustan las visitas."
 
 #. data/road_events.json: pink_winga: a choice (a button)
 msgid "Keep low and walk on"
-msgstr ""
+msgstr "Agacharse y seguir andando"
 
 #. data/road_events.json: waterfall_queue.title (an event on the road; kid friendly, plain words)
 msgid "The elevator queue"
-msgstr ""
+msgstr "La cola del ascensor"
 
 #. data/road_events.json: waterfall_queue.text (an event on the road; kid friendly, plain words)
 msgid "The Waterfall elevator has a long line, and Sanbians go first."
-msgstr ""
+msgstr "El ascensor de Waterfall tiene una cola larga, y los sanbianos van primero."
 
 #. data/road_events.json: waterfall_queue: a choice (a button)
 msgid "Wait in line"
-msgstr ""
+msgstr "Hacer cola"
 
 #. data/road_events.json: waterfall_queue: a choice (a button)
 msgid "Pay to skip the line"
-msgstr ""
+msgstr "Pagar para colarse"
 
 #. data/road_events.json: crocus.title (an event on the road; kid friendly, plain words)
 msgid "Crocus in the reeds"
-msgstr ""
+msgstr "Crocus entre los juncos"
 
 #. data/road_events.json: crocus.text (an event on the road; kid friendly, plain words)
 msgid "Two Crocus hide in the reeds, waiting for a snack."
-msgstr ""
+msgstr "Dos Crocus se esconden entre los juncos, esperando un bocado."
 
 #. data/road_events.json: crocus: a choice (a button)
 msgid "Sneak across!"
-msgstr ""
+msgstr "¡Cruzar a escondidas!"
 
 #. data/road_events.json: cruro_hunters.title (an event on the road; kid friendly, plain words)
 msgid "Cruro hunters"
-msgstr ""
+msgstr "Cazadores cruros"
 
 #. data/road_events.json: cruro_hunters.text (an event on the road; kid friendly, plain words)
 msgid "Cruro hunters block the path and grunt at Sinoi's backpack."
-msgstr ""
+msgstr "Unos cazadores cruros cortan el paso y le gruñen a la mochila de Sinoi."
 
 #. data/road_events.json: cruro_hunters: a choice (a button)
 msgid "Trade them a fish"
-msgstr ""
+msgstr "Cambiarles un pez"
 
 #. data/road_events.json: cruro_hunters: a choice (a button)
 msgid "Walk the long way round"
-msgstr ""
+msgstr "Dar el rodeo largo"
 
 #. data/road_events.json: guards_fishing.title (an event on the road; kid friendly, plain words)
 msgid "Guards gone fishing"
-msgstr ""
+msgstr "Guardias de pesca"
 
 #. data/road_events.json: guards_fishing.text (an event on the road; kid friendly, plain words)
 msgid "Off-duty Sanbi guards are fishing by the road and share their tricks."
-msgstr ""
+msgstr "Unos guardias de Sanbi fuera de servicio pescan junto al camino y comparten sus trucos."
 
 #. data/road_events.json: guards_fishing: a choice (a button)
 msgid "Fish with them"
-msgstr ""
+msgstr "Pescar con ellos"
 
 #. data/road_events.json: guards_fishing: a choice (a button)
 msgid "Wave and keep going"
-msgstr ""
+msgstr "Saludar y seguir"
 
 #. data/road_events.json: aldemeri_bandits.title (an event on the road; kid friendly, plain words)
 msgid "Aldemeri bandits"
-msgstr ""
+msgstr "Bandidos de Aldemeri"
 
 #. data/road_events.json: aldemeri_bandits.text (an event on the road; kid friendly, plain words)
 msgid "Bandits climb out of the Aldemeri ruins. They want Sinoi's tackle."
-msgstr ""
+msgstr "Unos bandidos salen de las ruinas de Aldemeri. Quieren los aparejos de Sinoi."
 
 #. data/road_events.json: aldemeri_bandits: a choice (a button)
 msgid "Hand it over"
-msgstr ""
+msgstr "Dárselos"
 
 #. data/road_events.json: sandstorm.title (an event on the road; kid friendly, plain words)
 msgid "Sandstorm"
-msgstr ""
+msgstr "Tormenta de arena"
 
 #. data/road_events.json: sandstorm.text (an event on the road; kid friendly, plain words)
 msgid "A sandstorm hides the road. Sinoi can't see a thing."
-msgstr ""
+msgstr "Una tormenta de arena tapa el camino. Sinoi no ve nada."
 
 #. data/road_events.json: sandstorm: a choice (a button)
 msgid "Wait it out"
-msgstr ""
+msgstr "Esperar a que pase"
 
 #. data/road_events.json: sandstorm: a choice (a button)
 msgid "Push on through!"
-msgstr ""
+msgstr "¡Atravesarla!"
 
 #. data/road_events.json: saynas.title (an event on the road; kid friendly, plain words)
 msgid "Playful Saynas"
-msgstr ""
+msgstr "Saynas juguetonas"
 
 #. data/road_events.json: saynas.text (an event on the road; kid friendly, plain words)
 msgid "Saynas play in the sand: \"Pohw-pohhhww!\" One tags along for a while."
-msgstr ""
+msgstr "Unas Saynas juegan en la arena: «¡Pohw-pohhhww!». Una lo acompaña un rato."
 
 #. data/road_events.json: saynas: a choice (a button)
 msgid "Play with them"
-msgstr ""
+msgstr "Jugar con ellas"
 
 #. data/road_events.json: sundeath_patrol.title (an event on the road; kid friendly, plain words)
 msgid "A Sundeath patrol"
-msgstr ""
+msgstr "Una patrulla de Sundeath"
 
 #. data/road_events.json: sundeath_patrol.text (an event on the road; kid friendly, plain words)
 msgid "A Sundeath patrol is looking for someone guilty, and they check every bag."
-msgstr ""
+msgstr "Una patrulla de Sundeath busca a un culpable y registra todas las bolsas."
 
 #. data/road_events.json: sundeath_patrol: a choice (a button)
 msgid "Let them look"
-msgstr ""
+msgstr "Dejar que miren"
 
 #. data/road_events.json: sundeath_patrol: a choice (a button)
 msgid "Pay a \"fine\""
-msgstr ""
+msgstr "Pagar una «multa»"
 
 #. data/road_events.json: ptaina.title (an event on the road; kid friendly, plain words)
 msgid "A Ptaina"
-msgstr ""
+msgstr "Una Ptaina"
 
 #. data/road_events.json: ptaina.text (an event on the road; kid friendly, plain words)
 msgid "A Ptaina stuns the fish around the boat, and the helmsman too."
-msgstr ""
+msgstr "Una Ptaina aturde a los peces alrededor del barco, y al timonel también."
 
 #. data/road_events.json: ptaina: a choice (a button)
 msgid "Hold on tight"
-msgstr ""
+msgstr "Agarrarse fuerte"
 
 #. data/road_events.json: ptaina: a choice (a button)
 msgid "Take the wheel!"
-msgstr ""
+msgstr "¡Coger el timón!"
 
 #. data/road_events.json: white_roundies.title (an event on the road; kid friendly, plain words)
 msgid "White Roundies"
-msgstr ""
+msgstr "White Roundies"
 
 #. data/road_events.json: white_roundies.text (an event on the road; kid friendly, plain words)
 msgid "White Roundies swim alongside the boat. They'll trade a treasure for some food."
-msgstr ""
+msgstr "Unos White Roundies nadan junto al barco. Cambian un tesoro por un poco de comida."
 
 #. data/road_events.json: white_roundies: a choice (a button)
 msgid "Give them a fish"
-msgstr ""
+msgstr "Darles un pez"
 
 #. data/road_events.json: white_roundies: a choice (a button)
 msgid "Wave goodbye"
-msgstr ""
+msgstr "Decir adiós con la mano"
 
 #. data/road_events.json: sea_fog.title (an event on the road; kid friendly, plain words)
 msgid "Sea fog"
-msgstr ""
+msgstr "Niebla marina"
 
 #. data/road_events.json: sea_fog.text (an event on the road; kid friendly, plain words)
 msgid "Thick fog rolls in, and the boat slows to a crawl."
-msgstr ""
+msgstr "Llega una niebla espesa y el barco avanza a paso de tortuga."
 
 #. data/road_events.json: sea_fog: a choice (a button)
 msgid "Wait for it to clear"
-msgstr ""
+msgstr "Esperar a que se despeje"
 
 #. data/road_events.json: sea_fog: a choice (a button)
 msgid "Steer through it!"
-msgstr ""
+msgstr "¡Atravesarla!"
 
 #. data/road_events.json: smugglers.title (an event on the road; kid friendly, plain words)
 msgid "Smugglers"
-msgstr ""
+msgstr "Contrabandistas"
 
 #. data/road_events.json: smugglers.text (an event on the road; kid friendly, plain words)
 msgid "Smugglers want some balls to make sure Sinoi forgets he saw them."
-msgstr ""
+msgstr "Unos contrabandistas quieren algunas bolas para que Sinoi olvide que los ha visto."
 
 #. data/road_events.json: smugglers: a choice (a button)
 msgid "Row away fast!"
-msgstr ""
+msgstr "¡Remar lejos rápido!"
 
 #. data/road_events.json: giant_sanbi.title (an event on the road; kid friendly, plain words)
 msgid "A giant Sanbi"
-msgstr ""
+msgstr "Un Sanbi gigante"
 
 #. data/road_events.json: giant_sanbi.text (an event on the road; kid friendly, plain words)
 msgid "A giant Sanbi rises next to the boat and stares right at Sinoi."
-msgstr ""
+msgstr "Un Sanbi gigante emerge junto al barco y mira fijamente a Sinoi."
 
 #. data/road_events.json: giant_sanbi: a choice (a button)
 msgid "Stare back"
-msgstr ""
+msgstr "Devolverle la mirada"
 
 #. data/road_events.json: omens.tracks (a sign or a rumour on the road)
 msgid "Fresh tracks cross the road. Something big came this way."
-msgstr ""
+msgstr "Huellas frescas cruzan el camino. Algo grande ha pasado por aquí."
 
 #. data/road_events.json: omens.smoke (a sign or a rumour on the road)
 msgid "Smoke rises far away. Someone's cooking, or something's burning."
-msgstr ""
+msgstr "A lo lejos sube humo. Alguien está cocinando, o algo se está quemando."
 
 #. data/road_events.json: omens.travellers (a sign or a rumour on the road)
 msgid "Travellers going the other way swap gossip with Sinoi."
-msgstr ""
+msgstr "Unos viajeros que van en sentido contrario intercambian chismes con Sinoi."
 
 #. data/road_events.json: omens.bahyum_mood (a sign or a rumour on the road)
 msgid "A rumour: \"Bahyum's mood tracker hit 5 last week.\""
-msgstr ""
+msgstr "Un rumor: «El medidor de humor de Bahyum llegó a 5 la semana pasada.»"
 
 #. data/road_events.json: omens.fuhraies (a sign or a rumour on the road)
 msgid "A rumour: \"A Fuhraies was seen near Fuhrair.\""
-msgstr ""
+msgstr "Un rumor: «Han visto un Fuhraies cerca de Fuhrair.»"
 
 #. data/road_events.json: omens.blue_wozens_den (a sign or a rumour on the road)
 msgid "A rumour: \"The Blue Wozens' den is near Fiera's Hut.\""
-msgstr ""
+msgstr "Un rumor: «La guarida de los Blue Wozens está cerca de Fiera's Hut.»"
 
 #. data/road_events.json: omens.flingas (a sign or a rumour on the road)
 msgid "A rumour: \"Flingas in winter again. Something's coming.\""
-msgstr ""
+msgstr "Un rumor: «Otra vez Flingas en invierno. Algo se avecina.»"
 
 #. data/road_events.json: omens.walking_hearts (a sign or a rumour on the road)
 msgid "A rumour: \"Someone is selling Walking Hearts in Ganyrami.\""
-msgstr ""
+msgstr "Un rumor: «Alguien vende Walking Hearts en Ganyrami.»"
 
 #. data/road_events.json: omens.stinger (a sign or a rumour on the road)
 msgid "A rumour: \"The Stinger beat a Sand Worm with his bare hands.\""
-msgstr ""
+msgstr "Un rumor: «The Stinger venció a un Sand Worm con sus propias manos.»"
 
 #. data/credits.json: tagline (the text the main menu's Share sends)
 msgid "An active, touch-first pixel-art fishing game set in the world of #HusbandOutWorld."
