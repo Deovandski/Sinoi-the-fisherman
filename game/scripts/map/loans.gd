@@ -14,11 +14,14 @@ extends RefCounted
 ## days late stop counting for a while, but every gel adds to his evasion.
 ## Once a loan is late, a danger level (low, medium, high) grows with the
 ## debt, the days late and the evasion, and each night a dice roll at that
-## level's chance may send the sharks after his daughter Itanema. They take
-## her (issue #152; Deovandski, 2026-12-03: "the threat of having the 3 year
-## old child alive and kidnapped until Sinoi pays is stronger than just
-## killing her"): he has 10 days to pay every shark loan, or it's game over.
-## While they hold her, a Forway embassy lends him what he's short.
+## level's chance may send the sharks after his daughter Itanema. In 1015
+## A.G. they only threaten (issue #274, option B; Deovandski, 2026-12-04:
+## "Love the B"): a Winga mail with a drawing of the shark at her bedside,
+## and he has 10 days to pay every shark loan. Paid, the threat is over. Not
+## paid, it's game over, and the ending tells the World Lore's story: the
+## debts kept growing, and closer to 1025 A.G. the sharks took her (the
+## series has the rest; issue #152's taking moved there). While they
+## threaten, a Forway embassy lends him what he's short.
 ##
 ##   Loans.borrow_forway(save, 100)
 ##   var kept := Loans.garnish(save, 40)     # Forway takes its share first
@@ -38,7 +41,7 @@ static func config() -> Dictionary:
 
 
 static func new_loans() -> Dictionary:
-	return {"forway": {}, "sharks": {}, "hidden_until": 0, "evasion": 0, "itanema_taken": 0}
+	return {"forway": {}, "sharks": {}, "hidden_until": 0, "evasion": 0, "threatened": 0}
 
 
 static func loans(save: Dictionary) -> Dictionary:
@@ -163,7 +166,7 @@ static func shark_total(save: Dictionary) -> int:
 
 
 static func can_borrow_shark(save: Dictionary, region: String) -> bool:
-	return region != "" and shark_owed(save, region) == 0 and not itanema_taken(save)
+	return region != "" and shark_owed(save, region) == 0 and not threatened(save)
 
 
 static func borrow_shark(save: Dictionary, region: String, amount: int) -> bool:
@@ -189,8 +192,8 @@ static func pay_shark(save: Dictionary, region: String, amount := -1) -> int:
 		loans(save).sharks.erase(region)
 		if loans(save).sharks.is_empty():
 			loans(save).evasion = 0
-			# Every shark paid: they bring Itanema home (issue #152).
-			loans(save).itanema_taken = 0
+			# Every shark paid: the threat is over (issue #274).
+			loans(save).threatened = 0
 		Achievements.count(save, "shark_repaid")
 	return pay
 
@@ -222,7 +225,7 @@ static func hidden(save: Dictionary) -> bool:
 
 ## A gel is worth buying only while he owes a shark.
 static func can_buy_gel(save: Dictionary) -> bool:
-	return shark_total(save) > 0 and not itanema_taken(save) and int(save.get("pearls", 0)) >= gel_price()
+	return shark_total(save) > 0 and not threatened(save) and int(save.get("pearls", 0)) >= gel_price()
 
 
 ## Buys a Fake Skin gel: hidden for the next few days (on top of any left), one
@@ -261,7 +264,7 @@ static func danger_score(save: Dictionary) -> float:
 
 ## "" (no late loan), "low", "medium" or "high".
 static func danger(save: Dictionary) -> String:
-	if itanema_taken(save):
+	if threatened(save):
 		return ""
 	var score := danger_score(save)
 	if score <= 0.0:
@@ -287,47 +290,47 @@ static func roll_chance(save: Dictionary) -> float:
 	return float(_danger().get("roll", {}).get(level, 0.0))
 
 
-# --- Itanema taken (issue #152) -------------------------------------------------
+# --- The sharks' threat (issue #274, option B; was issue #152's taking) ------------
 
-## Do the loan sharks hold Itanema?
-static func itanema_taken(save: Dictionary) -> bool:
-	return int(loans(save).get("itanema_taken", 0)) > 0
-
-
-## How many days Sinoi has to pay every shark loan once they take her (10).
-static func ransom_days() -> int:
-	return int(config().get("ransom", {}).get("days", 10))
+## Have the loan sharks threatened Itanema (and not been paid yet)?
+static func threatened(save: Dictionary) -> bool:
+	return int(loans(save).get("threatened", 0)) > 0
 
 
-## The last day he can pay (0 if she isn't held).
-static func ransom_due(save: Dictionary) -> int:
-	if not itanema_taken(save):
+## How many days Sinoi has to pay every shark loan once they threaten (10).
+static func threat_days() -> int:
+	return int(config().get("threat", {}).get("days", 10))
+
+
+## The last day he can pay (0 with no threat).
+static func threat_due(save: Dictionary) -> int:
+	if not threatened(save):
 		return 0
-	return int(loans(save).itanema_taken) + ransom_days()
+	return int(loans(save).threatened) + threat_days()
 
 
 ## Days left to pay (0 on the last day).
-static func ransom_days_left(save: Dictionary) -> int:
-	return ransom_due(save) - int(save.get("play", {}).get("day", 1))
+static func threat_days_left(save: Dictionary) -> int:
+	return threat_due(save) - int(save.get("play", {}).get("day", 1))
 
 
 ## What he's short of paying every shark today (0: he can pay it all).
-static func ransom_short(save: Dictionary) -> int:
+static func threat_short(save: Dictionary) -> int:
 	return maxi(shark_total(save) - int(save.get("pearls", 0)), 0)
 
 
-## While they hold her, a Forway embassy lends him what he's short, if he
+## While they threaten, a Forway embassy lends him what he's short, if he
 ## has no Forway loan yet (Deovandski, issue #152).
-static func can_borrow_ransom(save: Dictionary) -> bool:
-	return itanema_taken(save) and can_borrow_forway(save) and ransom_short(save) > 0
+static func can_borrow_to_pay(save: Dictionary) -> bool:
+	return threatened(save) and can_borrow_forway(save) and threat_short(save) > 0
 
 
-static func borrow_ransom(save: Dictionary) -> int:
-	if not can_borrow_ransom(save):
+static func borrow_to_pay(save: Dictionary) -> int:
+	if not can_borrow_to_pay(save):
 		return 0
-	var amount := ransom_short(save)
+	var amount := threat_short(save)
 	save.pearls = int(save.get("pearls", 0)) + amount
-	loans(save).forway = {"owed": float(amount), "since_day": int(save.play.get("day", 1)), "ransom": true}
+	loans(save).forway = {"owed": float(amount), "since_day": int(save.play.get("day", 1)), "to_pay_sharks": true}
 	return amount
 
 
@@ -335,8 +338,8 @@ static func borrow_ransom(save: Dictionary) -> int:
 
 ## Each night (Trip.sleep, after the day has moved on): interest on what's
 ## owed, the days late, and the sharks' roll. Returns "" for a quiet night,
-## "taken" if the sharks took Itanema tonight, or "lost" if the days to pay
-## ran out (game over). `roll` is the dice (0..1); tests pass their own.
+## "threat" if the sharks threatened Itanema tonight, or "lost" if the days to
+## pay ran out (game over). `roll` is the dice (0..1); tests pass their own.
 static func overnight(save: Dictionary, roll := -1.0) -> String:
 	var l := loans(save)
 	var f: Dictionary = l.forway
@@ -347,14 +350,14 @@ static func overnight(save: Dictionary, roll := -1.0) -> String:
 		loan.owed = float(loan.owed) * (1.0 + shark_rate(save, str(region)))
 		if is_late(save, str(region)) and not hidden(save):
 			loan.late = int(loan.get("late", 0)) + 1
-	if itanema_taken(save):
-		return "lost" if ransom_days_left(save) < 0 else ""
+	if threatened(save):
+		return "lost" if threat_days_left(save) < 0 else ""
 	var chance := roll_chance(save)
 	if chance > 0.0:
 		var dice := roll if roll >= 0.0 else randf()
 		if dice < chance:
-			l.itanema_taken = int(save.play.get("day", 1))
-			return "taken"
+			l.threatened = int(save.play.get("day", 1))
+			return "threat"
 	return ""
 
 

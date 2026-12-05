@@ -528,13 +528,13 @@ msgid "One loan at a time, %d%% a day, signed in blood like every contract. Unti
 msgstr ""
 
 #: scripts/embassy_screen.gd
-msgid "The guard has heard about Itanema. Forway can lend you what you're short of paying the loan sharks."
-msgstr "O guarda soube de Itanema. Forway pode emprestar o que falta para pagar os agiotas."
+msgid "The guard has heard about the loan sharks' threat. Forway can lend you what you're short of paying them."
+msgstr ""
 
 #: scripts/embassy_screen.gd
 #, c-format
-msgid "Borrow the ransom: %s"
-msgstr "Pegar o resgate emprestado: %s"
+msgid "Borrow what you're short: %s"
+msgstr ""
 
 #: scripts/embassy_screen.gd
 #: scripts/shark_screen.gd
@@ -1040,8 +1040,16 @@ msgid "Game over"
 msgstr "Fim de jogo"
 
 #: scripts/game_over.gd
-msgid "The days ran out. Sinoi couldn't pay the loan sharks, and he never saw Itanema again."
-msgstr "Os dias acabaram. Sinoi não conseguiu pagar os agiotas e nunca mais viu Itanema."
+msgid "The days ran out, and Sinoi couldn't pay the loan sharks. The debts kept growing, and closer to 1025 A.G. they took Itanema."
+msgstr ""
+
+#: scripts/game_over.gd
+msgid "What happened next is told in the #HusbandOutWorld series."
+msgstr ""
+
+#: scripts/game_over.gd
+msgid "Read the series"
+msgstr ""
 
 #: scripts/game_over.gd
 #, c-format
@@ -1145,19 +1153,20 @@ msgid "Go on"
 msgstr "Continuar"
 
 #: scripts/itanema.gd
-msgid "Sinoi can't read, but the drawing is plain: they came to his house, and they have Itanema."
+msgid "Sinoi can't read, but the drawing is plain: they know where Itanema sleeps."
 msgstr ""
 
 #: scripts/itanema.gd
-msgid "The loan sharks have Itanema."
-msgstr "Os agiotas levaram Itanema."
+#: scripts/ui/danger_bar.gd
+msgid "The loan sharks threatened Itanema."
+msgstr ""
 
 #: scripts/itanema.gd
 #, c-format
-msgid "Pay them everything you owe within %d day, by %s, or you'll never see her again."
-msgid_plural "Pay them everything you owe within %d days, by %s, or you'll never see her again."
-msgstr[0] "Pague tudo o que deve em %d dia, até %s, ou nunca mais vai vê-la."
-msgstr[1] "Pague tudo o que deve em %d dias, até %s, ou nunca mais vai vê-la."
+msgid "Pay them everything you owe within %d day, by %s, or they'll take her."
+msgid_plural "Pay them everything you owe within %d days, by %s, or they'll take her."
+msgstr[0] ""
+msgstr[1] ""
 
 #: scripts/itanema.gd
 msgid "Short of pearls? A Forway embassy can lend you the rest."
@@ -2029,13 +2038,13 @@ msgid "It gulps the fish down and rumbles happily."
 msgstr "Ele engole o peixe e ronrona feliz."
 
 #: scripts/shark_screen.gd
-msgid "Paid in full. \"A pleasure doing business.\" By nightfall Itanema is home, safe."
-msgstr "Tudo pago. \"Foi um prazer fazer negócio.\" Ao anoitecer, Itanema está em casa, a salvo."
+msgid "Paid in full. \"A pleasure doing business. Give your girl our best.\" The threat is over."
+msgstr ""
 
 #: scripts/shark_screen.gd
 #, c-format
-msgid "\"Your girl's fine. For now. Pay us everything by %s, or you won't see her again.\""
-msgstr "\"Sua menina está bem. Por enquanto. Pague tudo até %s, ou não vai vê-la de novo.\""
+msgid "\"Sweet girl you have. Sleeps like a stone. Pay us everything by %s, or next time we take her.\""
+msgstr ""
 
 #: scripts/shark_screen.gd
 #: scripts/ui/danger_bar.gd
@@ -2427,13 +2436,9 @@ msgid "(night)"
 msgstr "(noite)"
 
 #: scripts/ui/danger_bar.gd
-msgid "The loan sharks hold Itanema."
-msgstr "Os agiotas estão com Itanema."
-
-#: scripts/ui/danger_bar.gd
 #, c-format
-msgid "Pay them everything you owe by %s, or you'll never see her again."
-msgstr "Pague tudo o que deve até %s, ou nunca mais vai vê-la."
+msgid "Pay them everything you owe by %s, or they'll take her."
+msgstr ""
 
 #: scripts/ui/danger_bar.gd
 #, c-format
@@ -2493,11 +2498,11 @@ msgid "The loan sharks"
 msgstr "Os agiotas"
 
 #: scripts/ui/explainers.gd
-msgid "The loan sharks took Itanema. Pay back everything you owe before the last day to get her back. The bar shows how many days are left."
-msgstr "Os agiotas levaram Itanema. Pague tudo o que deve antes do último dia para tê-la de volta. A barra mostra quantos dias faltam."
+msgid "The loan sharks threatened Itanema. Pay back everything you owe before the last day, or they'll take her. The bar shows how many days are left."
+msgstr ""
 
 #: scripts/ui/explainers.gd
-msgid "You borrowed from a loan shark. Pay it back at a loan shark in the same region before it's due. Once a loan is late, the bar fills: green, then amber, then red. The fuller it is, the likelier the sharks come for Itanema at night. Fake Skin, a nari gel, hides Sinoi for a few nights, but it makes them angrier. Tap the card for today's numbers."
+msgid "You borrowed from a loan shark. Pay it back at a loan shark in the same region before it's due. Once a loan is late, the bar fills: green, then amber, then red. The fuller it is, the likelier the sharks threaten Itanema at night. Fake Skin, a nari gel, hides Sinoi for a few nights, but it makes them angrier. Tap the card for today's numbers."
 msgstr ""
 
 #: scripts/ui/explainers.gd

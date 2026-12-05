@@ -21,7 +21,7 @@ var _danger: DangerBar
 var _sprite: Sheet
 var _art: Control
 var _t := 0.0
-var _home_again := false   # every shark just paid: Itanema is back (issue #152)
+var _called_off := false   # every shark just paid: the threat is over (issue #274)
 
 
 func _ready() -> void:
@@ -95,12 +95,12 @@ func _build() -> void:
 		child.queue_free()
 	_purse.amount = int(_save.get("pearls", 0))
 	_danger.refresh(_save)
-	if _home_again:
-		_box.add_child(_label(tr("Paid in full. \"A pleasure doing business.\" By nightfall Itanema is home, safe."), 8, Color("63c74d")))
-	elif Loans.itanema_taken(_save):
-		# They hold Itanema (issue #152): the ransom is every shark loan.
-		var left := Loans.ransom_days_left(_save)
-		_box.add_child(_label(tr("\"Your girl's fine. For now. Pay us everything by %s, or you won't see her again.\"") % VrakiDate.text(Loans.ransom_due(_save)), 8, Color("e43b44")))
+	if _called_off:
+		_box.add_child(_label(tr("Paid in full. \"A pleasure doing business. Give your girl our best.\" The threat is over."), 8, Color("63c74d")))
+	elif Loans.threatened(_save):
+		# They threaten Itanema (issue #274): every shark loan is due.
+		var left := Loans.threat_days_left(_save)
+		_box.add_child(_label(tr("\"Sweet girl you have. Sleeps like a stone. Pay us everything by %s, or next time we take her.\"") % VrakiDate.text(Loans.threat_due(_save)), 8, Color("e43b44")))
 		_box.add_child(_label(tr_n("%d day left.", "%d days left.", left) % left if left > 0 else tr("Today is the last day."), 7, Color("c0cbdc")))
 	var rate := roundi(Loans.shark_rate(_save, _region) * 100.0)
 	var owed := Loans.shark_owed(_save, _region)
@@ -118,7 +118,7 @@ func _build() -> void:
 			_box.add_child(Money.button(tr("Pay it all: %s"), [owed], _pay))
 		elif pearls > 0:
 			_box.add_child(Money.button(tr("Pay what you have: %s"), [pearls], _pay))
-	elif not Loans.itanema_taken(_save):
+	elif not Loans.threatened(_save):
 		_box.add_child(_label(tr("\"Need pearls? No questions, no shares. Sign in blood and they're yours.\""), 8, Color("eef6fa")))
 		_box.add_child(_label(tr("One loan in this region, %d%% a day, signed in blood. Nothing is taken from your sales: pay it all back here within %d days.") % [rate, int(Loans.config().get("sharks", {}).get("days", 10))], 7, Color("c0cbdc")))
 		var row := HBoxContainer.new()
@@ -130,8 +130,8 @@ func _build() -> void:
 		_box.add_child(row)
 
 	# Fake Skin (the World Lore's nari gel, issue #268): only worth it while he
-	# owes a shark somewhere (and no use once they hold Itanema).
-	if Loans.shark_total(_save) > 0 and not Loans.itanema_taken(_save):
+	# owes a shark somewhere (and no use once they've threatened Itanema).
+	if Loans.shark_total(_save) > 0 and not Loans.threatened(_save):
 		_box.add_child(_label(tr("Fake Skin (nari gel)"), 9, Color("b55088")))
 		_box.add_child(_label(tr_n("A nari gel that gives Sinoi someone else's face for %d night: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway.", "A nari gel that gives Sinoi someone else's face for %d nights: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway.", Loans.gel_days()) % Loans.gel_days(), 7, Color("c0cbdc")))
 		var gel := Money.button(tr("Buy Fake Skin: %s"), [Loans.gel_price()], _buy_gel)
@@ -152,9 +152,9 @@ func _borrow(amount: int) -> void:
 
 
 func _pay() -> void:
-	var held := Loans.itanema_taken(_save)
+	var was_threatened := Loans.threatened(_save)
 	if Loans.pay_shark(_save, _region) > 0:
-		_home_again = held and not Loans.itanema_taken(_save)
+		_called_off = was_threatened and not Loans.threatened(_save)
 		get_node("/root/SaveManager").save_local()
 		Sound.play("coin")
 		_build()

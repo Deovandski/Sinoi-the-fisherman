@@ -1,8 +1,10 @@
 extends Control
-## Game over (issues #85, #152; Deovandski, 2026-12-03): the loan sharks
-## took his daughter Itanema and Sinoi couldn't pay them in time. The only
-## way on is to start again from zero: a new purse, day 1, an empty
-## backpack, no catches.
+## Game over (issues #85, #152, #274; Deovandski): the days to pay the loan
+## sharks ran out. It ends as the World Lore tells it: the debts kept growing,
+## and closer to 1025 A.G. the sharks took Itanema (the sharks' charcoal
+## drawing of it, taken/letter_drawing); the series has the rest, a button
+## away. The only way on is to start again from zero: a new purse, day 1, an
+## empty backpack, no catches.
 
 func _ready() -> void:
 	theme = UiTheme.build()
@@ -23,7 +25,29 @@ func _ready() -> void:
 	var data: Dictionary = save.data if save != null else {}
 	var play: Dictionary = data.get("play", {})
 	column.add_child(_label(tr("Game over"), 16, Color("e43b44")))
-	column.add_child(_label(tr("The days ran out. Sinoi couldn't pay the loan sharks, and he never saw Itanema again."), 8, Color("eef6fa")))
+	var art := "res://assets/placeholder/taken/letter_drawing.png"
+	if ResourceLoader.exists(art):
+		var paper := PanelContainer.new()
+		var style := StyleBoxFlat.new()
+		style.bg_color = Color(0.92, 0.83, 0.67)
+		style.border_color = Color("733e39")
+		style.set_border_width_all(1)
+		style.set_content_margin_all(3)
+		paper.add_theme_stylebox_override("panel", style)
+		paper.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		var pic := TextureRect.new()
+		pic.texture = load(art)
+		pic.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		paper.add_child(pic)
+		column.add_child(paper)
+	column.add_child(_label(tr("The days ran out, and Sinoi couldn't pay the loan sharks. The debts kept growing, and closer to 1025 A.G. they took Itanema."), 8, Color("eef6fa")))
+	column.add_child(_label(tr("What happened next is told in the #HusbandOutWorld series."), 7, Color("c0cbdc")))
+	var series := Button.new()
+	series.text = tr("Read the series")
+	series.add_theme_font_size_override("font_size", 8)
+	series.pressed.connect(func(): OS.shell_open(Credits.link("series")))
+	column.add_child(series)
 	column.add_child(_label(tr_n("He fished for %d day.", "He fished for %d days.", int(play.get("day", 1))) % int(play.get("day", 1)), 8, Color("c0cbdc")))
 	var again := Button.new()
 	again.text = tr("Start again from zero")

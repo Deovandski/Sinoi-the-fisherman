@@ -99,25 +99,25 @@ func _sharks() -> void:
 	for i in 6:
 		Loans.buy_gel(save)
 	_check(Loans.danger(save) == "high" and Loans.roll_chance(save) > 0.0, "high danger: they find him anyway")
-	# A bad roll: the sharks take Itanema (issue #152).
-	_check(Loans.overnight(save, 0.0) == "taken" and Loans.itanema_taken(save), "a bad roll: the sharks take Itanema")
+	# A bad roll: in 1015 A.G. the sharks only threaten Itanema (issue #274, option B).
+	_check(Loans.overnight(save, 0.0) == "threat" and Loans.threatened(save), "a bad roll: the sharks threaten Itanema")
 	var taken_day := int(save.play.day)
-	_check(Loans.ransom_due(save) == taken_day + 10 and Loans.ransom_days_left(save) == 10, "ten days to pay")
-	_check(Loans.danger(save) == "" and Loans.roll_chance(save) == 0.0, "no more rolls while they hold her")
-	_check(not Loans.can_borrow_shark(save, "tolerideme") and not Loans.can_buy_gel(save), "no shark loans, no Nari Gel")
+	_check(Loans.threat_due(save) == taken_day + 10 and Loans.threat_days_left(save) == 10, "ten days to pay")
+	_check(Loans.danger(save) == "" and Loans.roll_chance(save) == 0.0, "no more rolls while they threaten")
+	_check(not Loans.can_borrow_shark(save, "tolerideme") and not Loans.can_buy_gel(save), "no shark loans, no Fake Skin")
 	var full := Skills.max_energy(save)
 	save.play.day = int(save.play.day) + 3
 	_check(Skills.max_energy(save) == full, "no grief: energy stays")
 	save.play.day = taken_day
-	# The Forway ransom loan: what he's short, only with no Forway loan.
+	# Forway lends what he's short of paying them, only with no Forway loan.
 	save.pearls = 0
-	var short := Loans.ransom_short(save)
-	_check(short == Loans.shark_total(save) and Loans.can_borrow_ransom(save), "Forway offers the ransom he's short (%d)" % short)
+	var short := Loans.threat_short(save)
+	_check(short == Loans.shark_total(save) and Loans.can_borrow_to_pay(save), "Forway offers what he's short (%d)" % short)
 	var held := save.duplicate(true)
-	_check(Loans.borrow_ransom(save) == short and int(save.pearls) == short and Loans.forway_owed(save) == short and not Loans.can_borrow_ransom(save), "the ransom loan: pearls in hand, owed to Forway, once")
+	_check(Loans.borrow_to_pay(save) == short and int(save.pearls) == short and Loans.forway_owed(save) == short and not Loans.can_borrow_to_pay(save), "the Forway loan: pearls in hand, owed to Forway, once")
 	for region in Loans.loans(save).sharks.keys():
 		Loans.pay_shark(save, str(region))
-	_check(not Loans.itanema_taken(save) and Loans.shark_total(save) == 0, "every shark paid: Itanema comes home")
+	_check(not Loans.threatened(save) and Loans.shark_total(save) == 0, "every shark paid: the threat is over")
 	# The other way: the days run out.
 	var outcome := ""
 	for i in 20:
@@ -127,8 +127,10 @@ func _sharks() -> void:
 	_check(outcome == "lost" and bool(held.play.game_over) and int(held.play.day) == taken_day + 11, "ten days unpaid: game over (day %d)" % int(held.play.day))
 	var one := held.duplicate(true)
 	Loans.loans(one).forway = {"owed": 50.0, "since_day": 1}
-	_check(not Loans.can_borrow_ransom(one), "no ransom loan with a Forway loan already owed")
-	_check(Trip.scene_after_sleep("taken").ends_with("itanema.tscn") and Trip.scene_after_sleep("lost").ends_with("game_over.tscn") and Trip.scene_after_sleep("").ends_with("play_map.tscn"), "where each night leads")
+	_check(not Loans.can_borrow_to_pay(one), "no such loan with a Forway loan already owed")
+	# The threat's Winga mail, and the ending (the taking, then game over), share one scene.
+	_check(Trip.scene_after_sleep("threat").ends_with("itanema.tscn") and Trip.scene_after_sleep("lost").ends_with("itanema.tscn") and Trip.scene_after_sleep("").ends_with("play_map.tscn"), "where each night leads")
+	_check(not Loans.new_loans().has("itanema_taken") and Loans.new_loans().has("threatened"), "the save keeps a threat, not a taking")
 	# A loan from a region the game no longer has (issue #268) is dropped.
 	var old: Dictionary = SaveManagerScript.default_data()
 	Loans.loans(old).sharks["sanbi_coast"] = {"owed": 120.0, "due_day": 5, "late": 0}

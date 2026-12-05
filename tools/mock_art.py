@@ -2469,23 +2469,16 @@ def panel_away(step, night=True):
     return img
 
 
-def letter_drawing():
-    """The sharks' message (issue #276; Deovandski, 2026-12-04: "a drawing which
-    is basically a black and white of the guy stealing the daughter"): panel 3
-    without the night, redrawn in charcoal for the paper. Sinoi can't read,
-    so the message is a picture. Outlines and dark parts in ink, mid tones
-    hatched, light parts left as paper (transparent), a scribbled ground
-    line, the whole thing a little shaky like a quick sketch."""
-    # The house's door and the two of them, twice the size: a drawing
-    # fills the paper (140 x 104).
-    src = panel_away(0, night=False).crop((8, 28, 78, 80))
-    src = src.resize((src.width * 2, src.height * 2), Image.NEAREST)
+def _sketch(src, seed):
+    """Redraws `src` in charcoal for a sheet of paper: outlines, inner lines
+    and dark parts in ink, mid tones hatched, light parts left as paper
+    (transparent), and a scribbled ground line, a little uneven."""
     w, h = src.size
     px = src.load()
     img = new(w, h)
     ink = (24, 20, 37, 255)
     grey = (24, 20, 37, 150)
-    rng = random.Random(276)
+    rng = random.Random(seed)
 
     def lum(c):
         return (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) / 255.0
@@ -2507,7 +2500,6 @@ def letter_drawing():
                 img.putpixel((x, y), ink)
             elif l < 0.78 and (x + y) % 3 == 0:          # hatching
                 img.putpixel((x, y), grey)
-    # A scribbled ground line under them, a little uneven.
     y = h - 6
     for x in range(2, w - 2):
         if rng.random() < 0.85:
@@ -2515,9 +2507,56 @@ def letter_drawing():
     return img
 
 
+def letter_drawing():
+    """The taking (issue #276; Deovandski, 2026-12-04: "a drawing which is
+    basically a black and white of the guy stealing the daughter"): panel 3
+    without the night, in charcoal. Since issue #274 it's the ending's
+    picture (game over: closer to 1025 A.G. the sharks took her)."""
+    # The house's door and the two of them, twice the size (140 x 104).
+    src = panel_away(0, night=False).crop((8, 28, 78, 80))
+    return _sketch(src.resize((src.width * 2, src.height * 2), Image.NEAREST), 276)
+
+
+def letter_threat():
+    """The sharks' threat (issue #274, option B; Deovandski, 2026-12-04: "Love
+    the B"): the Winga mail Sinoi gets in 1015 A.G. is a charcoal drawing of
+    the loan shark standing over Itanema's bed while she sleeps, grinning.
+    Sinoi can't read, so the message is a picture: we know where she sleeps."""
+    w, h = 70, 52
+    src = new(w, h)
+    # Her little bed: a tall headboard, the frame on short legs, a pillow.
+    rect(src, 1, 20, 5, 47, "wood")
+    rect(src, 2, 21, 4, 24, "wood_dk")
+    rect(src, 5, 37, 42, 43, "wood_dk")
+    rect(src, 6, 44, 7, 47, "wood_dk")
+    rect(src, 40, 44, 41, 47, "wood_dk")
+    rect(src, 6, 33, 42, 37, "white")                      # the mattress
+    ellipse(src, 11, 31, 5, 3, "white")                    # the pillow
+    # Itanema asleep: black hair with bangs on the pillow, her face, eyes shut.
+    ellipse(src, 11, 28, 5, 5, "ink")
+    ellipse(src, 12, 29, 4, 4, "skin_lt")
+    rect(src, 8, 25, 15, 26, "ink")
+    put(src, 11, 29, "ink")
+    put(src, 14, 29, "ink")
+    # The blanket over her, with the bump of her knees.
+    ellipse(src, 26, 32, 14, 4, "blue_dk")
+    rect(src, 16, 32, 41, 36, "blue_dk")
+    for x in range(17, 41, 3):
+        put(src, x, 34, "blue")
+    # Her fish toy, held by the blanket's edge.
+    ellipse(src, 18, 30, 2, 1, "blue")
+    put(src, 15, 30, "blue")
+    # The loan shark at the foot of the bed, leaning in, grinning.
+    shark = draw_loan_shark(25, grin=1).transpose(Image.FLIP_LEFT_RIGHT)
+    src.alpha_composite(shark, (24, h - 48))
+    outline(src, "ink")
+    return _sketch(src.resize((w * 2, h * 2), Image.NEAREST), 274)
+
+
 def build_taken():
     out = os.path.join(OUT, "taken")
     save(letter_drawing(), os.path.join(out, "letter_drawing.png"))
+    save(letter_threat(), os.path.join(out, "letter_threat.png"))
     write_sheet(os.path.join(out, "winga_mail.png"), [("fly", [draw_winga(i) for i in range(4)], [110, 90, 110, 90])])
     panels = [
         ("taken_1_door", [("shut", [panel_door(False)], [500]), ("open", [panel_door(True)], [500])]),
