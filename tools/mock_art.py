@@ -303,6 +303,62 @@ def gear_tackle_icon(kind):
     return outline(img, "ink")
 
 
+def gear_camp_icon(kind):
+    """What Sinoi sleeps in on the road (issue #279), 16 x 16."""
+    img = new(16, 16)
+    if kind == "bedroll":
+        ellipse(img, 7.5, 10, 6.5, 3.2, "red_dk")
+        ellipse(img, 7.5, 9.5, 5.5, 2.3, "red")
+        for x in (5, 10):
+            line(img, x, 7, x, 13, "wood_dk")    # the straps
+        disc(img, 13, 4, 1.6, "cyan")            # a fost stone
+        put(img, 12, 3, "white")
+    elif kind == "patched_tent":
+        poly(img, [(1, 14), (8, 3), (15, 14)], "tan")
+        poly(img, [(6, 14), (8, 9), (10, 14)], "wood_dk")
+        rect(img, 3, 10, 5, 12, "grey")          # patches
+        rect(img, 10, 6, 11, 7, "wood")
+        put(img, 4, 11, "grey_dk")
+    elif kind == "oiled_tent":
+        poly(img, [(0, 14), (8, 2), (16, 14)], "green_dk")
+        poly(img, [(3, 14), (8, 5), (13, 14)], "pine")
+        poly(img, [(6, 14), (8, 9), (10, 14)], "teal_dk")
+        line(img, 8, 2, 4, 7, "green")           # the oil's shine
+        for x, y in [(13, 4), (14, 6), (12, 7)]:
+            put(img, x, y, "blue")               # rain running off
+    elif kind == "fost_pavilion":
+        rect(img, 1, 7, 14, 14, "sand")
+        poly(img, [(0, 8), (7.5, 1), (15, 8)], "purple")
+        rect(img, 1, 8, 14, 8, "gold")           # the trim
+        rect(img, 6, 10, 9, 14, "wood_dk")
+        line(img, 7.5, 1, 7.5, 0, "gold")
+        for x in (3, 12):
+            disc(img, x, 11, 1.2, "cyan")        # fost lamps
+    return outline(img, "ink")
+
+
+def egua_icon(kind):
+    """An Egua (issue #279; World Lore Fauna.md: a heavy horse with a hippo's
+    head), side on, facing right, 16 x 16. The child is smaller and lighter."""
+    img = new(16, 16)
+    child = kind == "child"
+    body, dark = ("grey_lt", "grey") if child else ("grey", "grey_dk")
+    s = 0.8 if child else 1.0
+    oy = 2 if child else 0
+    ellipse(img, 6.5, 8.5 + oy, 5 * s, 3 * s, body)              # the barrel
+    for x in (3, 5, 8, 10) if not child else (4, 6, 8, 9):
+        rect(img, x, 10 + oy, x, 14, dark)                        # legs
+    ellipse(img, 12.5 - (1 if child else 0), 6 + oy, 3 * s, 2.4 * s, body)   # a hippo's head
+    rect(img, 10 - (1 if child else 0), 6 + oy, 11 - (1 if child else 0), 9 + oy, body)
+    put(img, 12 - (1 if child else 0), 5 + oy, "ink")            # the eye
+    put(img, 15 - (2 if child else 0), 7 + oy, dark)             # nostril
+    put(img, 11 - (1 if child else 0), 3 + oy, dark)             # an ear
+    if not child:
+        rect(img, 4, 5, 8, 6, "wood")                             # saddlebags
+        rect(img, 5, 7, 7, 9, "wood_dk")
+    return outline(img, "ink")
+
+
 def build_gear():
     with open(os.path.join(ROOT, "game", "data", "gear.json")) as f:
         gear = json.load(f)
@@ -314,6 +370,11 @@ def build_gear():
         icons.append((r["id"], gear_reel_icon(r["ball"])))
     for t in gear["tackle"]:
         icons.append((t["id"], gear_tackle_icon(t["id"][len("tackle_"):])))
+    for c in gear.get("camps", []):
+        icons.append((c["id"], gear_camp_icon(c["id"][len("camp_"):])))
+    with open(os.path.join(ROOT, "game", "data", "eguas.json")) as f:
+        for k in json.load(f)["kinds"]:
+            icons.append(("egua_" + k["id"], egua_icon(k["id"])))
     for gid, img in icons:
         save(img, os.path.join(out, "%s_icon16.png" % gid))
     sheet = new(18 * len(icons), 18, RGB["navy_dk"])

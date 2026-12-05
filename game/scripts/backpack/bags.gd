@@ -41,13 +41,14 @@ static func size_of(bag: Dictionary) -> Vector2i:
 	return Vector2i(int(s[0]), int(s[1]))
 
 
+## His backpack's size: the bag, plus his Egua's saddlebag rows (issue #279).
 static func size(play: Dictionary) -> Vector2i:
-	return size_of(current(play))
+	return size_of(current(play)) + Vector2i(0, Egua.rows(play))
 
 
 ## The bags bigger than Sinoi's, cheapest first (what a market offers).
 static func better(play: Dictionary) -> Array:
-	var have := size(play)
+	var have := size_of(current(play))
 	var out := []
 	for b in all():
 		var s := size_of(b)
@@ -80,7 +81,7 @@ static func buy(save: Dictionary, id: String) -> bool:
 	save.pearls = int(save.get("pearls", 0)) - price
 	play.bag = id
 	var d := bag.to_dict()
-	var s := size_of(b)
+	var s := size_of(b) + Vector2i(0, Egua.rows(play))
 	d["size"] = [s.x, s.y]
 	play.backpack = Backpack.from_dict(d, s).to_dict()
 	return true

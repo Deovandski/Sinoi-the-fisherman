@@ -55,6 +55,7 @@ How Dredge (Black Salt Games, 2023) does it, the parts that matter here:
 | Oilskin | 9 x 8 | 12 | 600 |
 | Voyager's | 9 x 9 | 13 | 1000 |
 
+  **Saddlebags** ([#279](https://github.com/Deovandski/Sinoi-the-fisherman/issues/279)): an Egua adds rows under whatever backpack he has, one for a child and two for an adult (Deo: "add backpack slot too. Makes sense for the price"); selling it takes them away, so the counter asks him to empty them first. **Camps** are gear pieces too (2 x 1 to 3 x 3), and he can carry more than one ([chapter 09](09-world-map.md#camps-eguas-and-ways-to-travel)).
   Which one he has is `play.bag` in the save (version 26). An older save's 9 x 9 backpack loads at 7 x 4, and the fish that don't fit wait in the hand. `scripts/backpack/bags.gd`.
 
 ### In the game (proposal)

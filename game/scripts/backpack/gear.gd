@@ -5,7 +5,9 @@ extends RefCounted
 ## play backpack, and what's in the backpack is what he fishes with: one rod
 ## (the starter when a save has none), at most one reel, and each kind of
 ## tackle once. Gear takes cells like a fish, but is never sold, bartered,
-## given away or thrown back.
+## given away or thrown back. Camps (issue #279) are gear for the nights on
+## the road: he can carry as many as he likes, the best one is pitched, and
+## one he doesn't want goes back on the market's camp stall for half price.
 ##
 ##   var bag := Bags.backpack(SaveManager.data.play)
 ##   var fx := Gear.effects(bag)          # {weight, ease, head_start, quality, pearls_bonus, rarity}
@@ -43,12 +45,17 @@ static func tackle() -> Array:
 	return data().get("tackle", [])
 
 
+## Tents and bedrolls for the nights on the road (issue #279).
+static func camps() -> Array:
+	return data().get("camps", [])
+
+
 ## Every piece of gear, rods first.
 static func all() -> Array:
-	return rods() + reels() + tackle()
+	return rods() + reels() + tackle() + camps()
 
 
-## "rod", "reel", "tackle", or "" for anything else (a fish).
+## "rod", "reel", "tackle", "camp", or "" for anything else (a fish).
 static func kind_of(id: String) -> String:
 	if id.begins_with("rod_") and not entry_in(rods(), id).is_empty():
 		return "rod"
@@ -56,6 +63,8 @@ static func kind_of(id: String) -> String:
 		return "reel"
 	if id.begins_with("tackle_") and not entry_in(tackle(), id).is_empty():
 		return "tackle"
+	if id.begins_with("camp_") and not entry_in(camps(), id).is_empty():
+		return "camp"
 	return ""
 
 
@@ -143,6 +152,17 @@ static func carried(bag: Backpack) -> Dictionary:
 	return out
 
 
+## The best camp in `bag` (the one that rests him most), or {} with none.
+static func best_camp(bag: Backpack) -> Dictionary:
+	var best := {}
+	if bag != null:
+		for p in bag.pieces:
+			var e := entry(str(p.item))
+			if kind_of(str(p.item)) == "camp" and float(e.get("energy", 0.0)) > float(best.get("energy", -1.0)):
+				best = e
+	return best
+
+
 ## What the carried gear does, added up.
 static func effects(bag: Backpack) -> Dictionary:
 	var c := carried(bag)
@@ -183,6 +203,7 @@ static func offers(bag: Backpack, max_rods := 6) -> Dictionary:
 		"rods": out_rods.slice(0, max_rods),
 		"reels": reels().filter(func(r): return ball_rank(str(r.ball)) > rb),
 		"tackle": tackle().filter(func(t): return not (c.tackle as Array).has(t)),
+		"camps": camps(),   # every one, as often as he likes (issue #279)
 	}
 
 
@@ -197,7 +218,7 @@ static func buy(save: Dictionary, id: String) -> String:
 	var play: Dictionary = save.play
 	var bag := Bags.backpack(play)
 	for p in bag.pieces:
-		if str(p.item) == id:
+		if str(p.item) == id and kind != "camp":
 			return "owned"
 	var price := int(e.get("pearls", 0))
 	if int(save.get("pearls", 0)) < price:

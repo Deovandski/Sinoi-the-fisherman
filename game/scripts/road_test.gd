@@ -106,7 +106,7 @@ func _play() -> void:
 	if id == "night":
 		var trip := Travel.find("Sanbi", "Forway")
 		var choices := []
-		for o in RoadNights.options(trip, 0, "merchants"):
+		for o in RoadNights.options(trip, 0, "merchants", SaveManager.data, "wagon"):
 			var c: Dictionary = o.duplicate()
 			c["text"] = _night_name(str(o.id))
 			choices.append(c)
@@ -126,14 +126,7 @@ func _play() -> void:
 
 
 func _night_name(id: String) -> String:
-	match id:
-		RoadNights.MERCHANTS:
-			return tr("The merchants' campfire (free)")
-		RoadNights.CAMPFIRE:
-			return tr("Campfire (free)")
-		RoadNights.ROUGH:
-			return tr("Sleep rough (free)")
-	return tr(str(Inn.tier(id).get("name", id)))
+	return JourneyScreen.option_name(id)
 
 
 func _on_choice(card: RoadEventCard, e: Dictionary, choice: Dictionary) -> void:

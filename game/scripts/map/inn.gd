@@ -18,6 +18,10 @@ const HOME := "home"
 const ROUGH := "rough"
 const CAMPFIRE := "campfire"     # on a main road (issue #260)
 const MERCHANTS := "merchants"   # the travelling merchants' campfire (a road event)
+const WAGON := "wagon"           # a bunk in the merchant wagon (issue #279)
+const CAMP := "camp:"            # + a camp's gear id: his own tent or bedroll (issue #279)
+const FIRE := "+fire"            # ... pitched by a main road's campfire
+const CAMP_FIRE_BONUS := 0.1
 
 static var _config: Dictionary
 
@@ -105,6 +109,14 @@ static func wake_energy(id: String, full: int, before: int) -> int:
 			return maxi(ceili(full * float(road().get("campfire", {}).get("energy", 0.4))), kept)
 		MERCHANTS:
 			id = merchants_tier()
+		WAGON:
+			return maxi(ceili(full * float(Travel.way("wagon").get("night", 0.55))), kept)
+	# A camp from his backpack (issue #279): "camp:<gear id>", "+fire" by a
+	# main road's campfire.
+	if id.begins_with(CAMP):
+		var gear := id.trim_prefix(CAMP).trim_suffix(FIRE)
+		var share := float(Gear.entry(gear).get("energy", 0.3)) + (CAMP_FIRE_BONUS if id.ends_with(FIRE) else 0.0)
+		return maxi(ceili(full * minf(share, 1.0)), kept)
 	var t := tier(id)
 	var share := float(t.get("energy", 1.0))
 	if share >= 1.0:
@@ -143,7 +155,7 @@ static func sleep_as(save: Dictionary, id: String, cost: int) -> String:
 		save.play.energy = wake_energy(id, Skills.max_energy(save), before)
 	if id == "sapphire":
 		Achievements.count(save, "sapphire_inn")
-	elif id == ROUGH or id == CAMPFIRE:
+	elif id == ROUGH or id == CAMPFIRE or id.begins_with(CAMP):
 		Achievements.count(save, "slept_outside")
 	return outcome
 

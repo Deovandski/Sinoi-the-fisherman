@@ -119,11 +119,14 @@ def collect() -> dict:
     gear = data("gear.json")
     for w in gear.get("weights", []):
         add(po_escape(w["name"]), None, f"#. data/gear.json: weights.{w['id']}.name")
-    for group in ("rods", "reels", "tackle"):
+    for group in ("rods", "reels", "tackle", "camps"):
         for g in gear.get(group, []):
             for key in ("name", "about"):
                 if g.get(key):
                     add(po_escape(g[key]), None, f"#. data/gear.json: {g['id']}.{key}")
+    for k in data("eguas.json").get("kinds", []):   # issue #279
+        for key in ("name", "about"):
+            add(po_escape(k[key]), None, f"#. data/eguas.json: {k['id']}.{key} (an Egua: a heavy horse with a hippo's head; the name is written by sound)")
     lines = data("sinoi_lines.json").get("lines", {})
     for moment, said in lines.items():
         for line in said:

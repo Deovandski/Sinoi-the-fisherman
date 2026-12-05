@@ -59,6 +59,41 @@ The Vraki campaign's [route table](https://github.com/Deovandski/Vraki-West-Marc
 
 ![Road v2, Sanbi to Forway: the place's pop-up, the road with Turn back and Hurry, the first night's card (a road inn, the campfire, rough), heading back to Sanbi, the travelling merchants, and the night card and heading back in Arabic.](img/2026-12-04-road-v2.png)
 
+## Camps, Eguas and ways to travel
+
+[#279](https://github.com/Deovandski/Sinoi-the-fisherman/issues/279); the idea came from **a friend of Deovandski's, while playtesting in a bar**. Deo's answers, 2026-12-05: "use lore prices. Let's also offer Sinoi the option to travel by wagon, have an adventurer scort", "add backpack slot too. Makes sense for the price", "egua often also travels on boat with people", "Let have overall maintenance cost per day of one pearl … If the user has an egua reduce the random events by 5%", "the user could buy multiple times if they want … I do want you to implement different types of camps", "on Forway and kingdoms … the ones from the lore everywhere else you can increase a bit and add some random Factor on the price".
+
+- **Three ways to travel**, picked in the place's pop-up under the trip (`places.json` › `travel.ways`):
+  - **Walk**: the plain fare.
+  - **Wagon**: a merchant wagon, 1.6 times the fare. A free bunk every night (wakes him with at least 55% energy), and its guards take 3% off the chance of trouble at every circle.
+  - **Escort**: hired adventurers, 8 pearls a circle on top of the fare. When trouble comes, the card has one more choice, **Leave it to the escort**: nothing is lost (the event's good side isn't won either). The forecast still shows what's ahead.
+- **Eguas** (World Lore, Fauna.md and Economy.md: a heavy horse with a hippo's head, the foundation of trade across the four kingdoms; they walk on water and travel on boats with people, the series' Vol. 4, so sea routes count too). Every market has an **Eguas** stall; Sinoi has one at a time (`eguas.json`, `Egua` in `scripts/map/egua.gd`):
+
+  | | Price (the lore's) | Fare | Saddlebags | |
+  | --- | --- | --- | --- | --- |
+  | Child Egua | 500 pearls (an aquamarine) | half | +1 backpack row | |
+  | Adult Egua | 5,000 pearls (a sapphire) | free | +2 backpack rows | |
+
+  - The lore's price at the stables of **Forway, Tolerideme, Sanbi, Freeish and Gandew** (the card says *Stable*); every other market asks 10% to 40% more, a price that changes with the day and the place.
+  - With an Egua, trouble on the road is **5% less likely** at every circle (10% becomes 5%; "sinoi is traveling faster"), and a land game on the road starts with a head start (+10% on the meter).
+  - **A pearl a night** to keep it, whatever night it is (no hay). Never below zero pearls.
+  - A market buys his back for half the lore's price; buying the other kind takes his in part payment. No road event ever takes or hurts an Egua (all ages, and the lore's respect for them).
+  - The fare cut comes first, then the way's: a child Egua on a wagon pays 0.5 x 1.6 of the fare; an escort's pay isn't cut.
+- **Camps** are gear in the backpack, on a **Camps** stall at every market, as many as he likes (`gear.json` › `camps`):
+
+  | Camp | Size | Wakes him with at least | Pearls |
+  | --- | --- | --- | --- |
+  | Bedroll | 2 x 1 | 45% | 40 |
+  | Patched tent | 2 x 2 | 60% | 120 |
+  | Oiled canvas tent | 3 x 2 | 75% | 300 |
+  | Fost-lit pavilion | 3 x 3 | 90% | 900 |
+
+  Each night on the road offers his best camp after the road inn: **Pitch the … (free)**, and by a main road's campfire **… by the campfire**, 10% better. One he doesn't want goes up on the Camps stall and sells back for half.
+- **Bandits' leftovers**, a new road event (a friend of Deovandski's and Deovandski, #279; a quarter of the usual odds, on every land road): an abandoned bandit camp, maybe a trap. **Go through it all** plays Sneak Across; won, there are 15 pearls and, tied behind the cart, a tamed child Egua, his if he has none; lost, it was a trap (10% of his pearls, at least 10). **Push on: it's a trap** leaves it. The same event was proposed for the Vraki West March campaign ([Vraki-West-March-Campaign-D-D#43](https://github.com/Deovandski/Vraki-West-March-Campaign-D-D/issues/43)).
+- Every number but the Egua prices, the 5% and the pearl a night is Claude's first guess, to tune by playing. Save version 34: `play.egua`, and `play.journey.way`.
+
+![Camps and Eguas: the place's pop-up walking and on a wagon (with a child Egua, so half the fare), the Camps stall, the Eguas stall at Sanbi's stable, and at Cruro, dearer.](img/2026-12-05-tents-eguas.png)
+
 ## Where places sit (map scan)
 
 The Vraki code stores routes, not positions, so each place's icon was found by eye on the 2400 x 1200 travel map and stored as a fraction of its width and height (`game/data/places.json`), so a bigger or redrawn map still lines up. Checked by drawing the dots back onto the map.
@@ -98,7 +133,7 @@ The Vraki code stores routes, not positions, so each place's icon was found by e
 
 ## Save
 
-`location` (a place id, `Sanbi` in a new game), save version 11 ([save format](../SAVE_FORMAT.md)). A trip under way is `play.journey` (where from and to, the day it set out, the circle reached, slips used and nights slept), and Danger sense is `danger` in the skills, both from save version 30.
+`location` (a place id, `Sanbi` in a new game), save version 11 ([save format](../SAVE_FORMAT.md)). A trip under way is `play.journey` (where from and to, the day it set out, the circle reached, slips used and nights slept), and Danger sense is `danger` in the skills, both from save version 30. His Egua is `play.egua` and the way he travels `play.journey.way`, from version 34.
 
 ## Still open
 

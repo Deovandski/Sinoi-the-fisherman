@@ -1294,18 +1294,28 @@ msgid "Where does Sinoi sleep tonight?"
 msgstr ""
 
 #: scripts/journey_screen.gd
-#: scripts/road_test.gd
 msgid "The merchants' campfire (free)"
 msgstr ""
 
 #: scripts/journey_screen.gd
-#: scripts/road_test.gd
 msgid "Campfire (free)"
 msgstr ""
 
 #: scripts/journey_screen.gd
-#: scripts/road_test.gd
 msgid "Sleep rough (free)"
+msgstr ""
+
+#: scripts/journey_screen.gd
+msgid "A bunk in the wagon (free)"
+msgstr ""
+
+#: scripts/journey_screen.gd
+#, c-format
+msgid "Pitch the %s (free)"
+msgstr ""
+
+#: scripts/journey_screen.gd
+msgid "by the campfire"
 msgstr ""
 
 #: scripts/journey_screen.gd
@@ -1318,6 +1328,14 @@ msgstr ""
 
 #: scripts/journey_screen.gd
 msgid "A night on the road under the stars."
+msgstr ""
+
+#: scripts/journey_screen.gd
+msgid "A night in the wagon, rocking gently."
+msgstr ""
+
+#: scripts/journey_screen.gd
+msgid "A night in his own camp."
 msgstr ""
 
 #: scripts/journey_screen.gd
@@ -1337,6 +1355,10 @@ msgstr ""
 #: scripts/journey_screen.gd
 #: scripts/road_test.gd
 msgid "Sinoi slipped past."
+msgstr ""
+
+#: scripts/journey_screen.gd
+msgid "The escort handled it. Nothing lost."
 msgstr ""
 
 #: scripts/journey_screen.gd
@@ -1455,6 +1477,10 @@ msgid "+%d%% market prices"
 msgstr "+%d%% sur les prix du marché"
 
 #: scripts/map/market_counter.gd
+msgid "No room on the counter"
+msgstr "Plus de place sur le comptoir"
+
+#: scripts/map/market_counter.gd
 msgid "Fish go to the fish buyer"
 msgstr "Les poissons vont au poissonnier"
 
@@ -1477,16 +1503,16 @@ msgid "Not enough money for it yet"
 msgstr "Pas encore assez d'argent"
 
 #: scripts/map/market_counter.gd
-msgid "No room on the counter"
-msgstr "Plus de place sur le comptoir"
-
-#: scripts/map/market_counter.gd
 msgid "No room to put his old one back"
 msgstr "Pas de place pour remettre l'ancien"
 
 #: scripts/map/market_counter.gd
 msgid "Not sold here"
 msgstr "Pas vendu ici"
+
+#: scripts/map/market_counter.gd
+msgid "Take things out of the saddlebags first"
+msgstr ""
 
 #: scripts/map/market_counter.gd
 msgid "Take things out of the new room first"
@@ -1625,8 +1651,18 @@ msgstr "Accessoires"
 
 #: scripts/market_screen.gd
 #: scripts/ui/explainers.gd
+msgid "Camps"
+msgstr ""
+
+#: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
 msgid "Backpacks"
 msgstr "Sacs à dos"
+
+#: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
+msgid "Eguas"
+msgstr ""
 
 #: scripts/market_screen.gd
 #: scripts/sinoi_screen.gd
@@ -1667,6 +1703,30 @@ msgstr "À toi"
 #: scripts/market_screen.gd
 msgid "The biggest backpack there is."
 msgstr "Le plus grand sac à dos qui existe."
+
+#: scripts/market_screen.gd
+msgid "Sell"
+msgstr ""
+
+#: scripts/market_screen.gd
+msgid "Sold back at half the usual price."
+msgstr ""
+
+#: scripts/market_screen.gd
+msgid "Stable"
+msgstr ""
+
+#: scripts/market_screen.gd
+msgid "A new Egua takes his old one in part payment."
+msgstr ""
+
+#: scripts/market_screen.gd
+msgid "A stable: Eguas at the usual price. Keeping one costs a pearl a night."
+msgstr ""
+
+#: scripts/market_screen.gd
+msgid "Eguas cost more away from the stables of Forway and the kingdoms. Keeping one costs a pearl a night."
+msgstr ""
 
 #: scripts/market_screen.gd
 msgid "Nothing on the counter"
@@ -1898,6 +1958,14 @@ msgid "Nothing to fish there yet."
 msgstr "Rien à pêcher là-bas pour l'instant."
 
 #: scripts/play_map.gd
+msgid "His Egua halves the fare."
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "His Egua carries him for free."
+msgstr ""
+
+#: scripts/play_map.gd
 #: scripts/world_map.gd
 #, c-format
 msgid "Travel: %s"
@@ -1908,6 +1976,29 @@ msgstr "Voyager : %s"
 #, c-format
 msgid "Need %s (you have %s)"
 msgstr "Il faut %s (tu as %s)"
+
+#: scripts/play_map.gd
+#: scripts/ui/explainers.gd
+msgid "Wagon"
+msgstr ""
+
+#: scripts/play_map.gd
+#: scripts/ui/explainers.gd
+msgid "Escort"
+msgstr ""
+
+#: scripts/play_map.gd
+#: scripts/ui/explainers.gd
+msgid "Walk"
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "A merchant wagon: dearer, a bunk every night, and its guards keep some trouble off."
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Hired adventurers: they handle any trouble for him, for a fee each circle."
+msgstr ""
 
 #: scripts/play_map.gd
 msgid "Sinoi is out of energy. Sleep first."
@@ -2386,6 +2477,11 @@ msgstr "Sac à dos : %d/%d cases"
 msgid "To the market"
 msgstr "Au marché"
 
+#: scripts/ui/buff_chips.gd
+#, c-format
+msgid "Sinoi wakes with at least %d%% energy after a night in it."
+msgstr ""
+
 #: scripts/ui/calendar_day_panel.gd
 #, c-format
 msgid "%s, the rest day"
@@ -2602,6 +2698,18 @@ msgid "Go to this place. It costs money for every circle on the way."
 msgstr "Va à cet endroit. Chaque cercle du trajet coûte de l'argent."
 
 #: scripts/ui/explainers.gd
+msgid "Ride a merchant wagon. The fare is higher, but Sinoi sleeps in a bunk every night, and the wagon's guards keep some trouble away."
+msgstr ""
+
+#: scripts/ui/explainers.gd
+msgid "Hire adventurers to travel with Sinoi. They cost a few pearls each circle, and when trouble comes they can handle it, so nothing is lost."
+msgstr ""
+
+#: scripts/ui/explainers.gd
+msgid "Sinoi walks the road himself and pays the plain fare. With an Egua, the fare is lower and trouble is rarer."
+msgstr ""
+
+#: scripts/ui/explainers.gd
 msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind; Hurry goes faster."
 msgstr ""
 
@@ -2624,6 +2732,14 @@ msgstr "Petits extras : meilleurs poissons, plus d'argent, poissons plus rares. 
 #: scripts/ui/explainers.gd
 msgid "A bigger backpack holds more fish. Pick one and your backpack grows."
 msgstr "Un sac plus grand contient plus de poissons. Choisis-en un et ton sac grandit."
+
+#: scripts/ui/explainers.gd
+msgid "What Sinoi sleeps in on the road. Move one down to buy it; a better camp means more energy in the morning. Move one of yours up to sell it back for half."
+msgstr ""
+
+#: scripts/ui/explainers.gd
+msgid "An Egua carries Sinoi and his things: cheaper trips, saddlebags for the backpack, and less trouble on the road. Keeping one costs a pearl a night."
+msgstr ""
 
 #: scripts/ui/explainers.gd
 msgid "Gifts and treasures you've found. Tap one to add it to the sale."
@@ -2783,6 +2899,10 @@ msgid "Slip past (Danger sense)"
 msgstr ""
 
 #: scripts/ui/road_event_card.gd
+msgid "Leave it to the escort"
+msgstr ""
+
+#: scripts/ui/road_event_card.gd
 msgid "Sinoi carries on."
 msgstr ""
 
@@ -2839,6 +2959,10 @@ msgstr ""
 
 #: scripts/ui/road_event_card.gd
 msgid "Sinoi will sleep at the merchants' campfire tonight."
+msgstr ""
+
+#: scripts/ui/road_event_card.gd
+msgid "A tamed Egua was tied behind the cart. It's Sinoi's now!"
 msgstr ""
 
 #: scripts/ui/road_event_card.gd
@@ -3876,6 +4000,54 @@ msgstr "Leurre de curiosité"
 msgid "Rare fish bite more often."
 msgstr "Les poissons rares mordent plus souvent."
 
+#. data/gear.json: camp_bedroll.name
+msgid "Bedroll"
+msgstr ""
+
+#. data/gear.json: camp_bedroll.about
+msgid "A rolled blanket and a fost stone to see by. Better than the bare ground."
+msgstr ""
+
+#. data/gear.json: camp_patched_tent.name
+msgid "Patched tent"
+msgstr ""
+
+#. data/gear.json: camp_patched_tent.about
+msgid "Old canvas, more patch than tent, but it keeps the wind off."
+msgstr ""
+
+#. data/gear.json: camp_oiled_tent.name
+msgid "Oiled canvas tent"
+msgstr ""
+
+#. data/gear.json: camp_oiled_tent.about
+msgid "Rain runs right off it. Sinoi wakes up dry and rested."
+msgstr ""
+
+#. data/gear.json: camp_fost_pavilion.name
+msgid "Fost-lit pavilion"
+msgstr ""
+
+#. data/gear.json: camp_fost_pavilion.about
+msgid "A merchant's travelling tent, with a cot and fost stone lamps. Almost an inn."
+msgstr ""
+
+#. data/eguas.json: child.name (an Egua: a heavy horse with a hippo's head; the name is written by sound)
+msgid "Child Egua"
+msgstr ""
+
+#. data/eguas.json: child.about (an Egua: a heavy horse with a hippo's head; the name is written by sound)
+msgid "Half the fare on every trip, and saddlebags: one more row in the backpack."
+msgstr ""
+
+#. data/eguas.json: adult.name (an Egua: a heavy horse with a hippo's head; the name is written by sound)
+msgid "Adult Egua"
+msgstr ""
+
+#. data/eguas.json: adult.about (an Egua: a heavy horse with a hippo's head; the name is written by sound)
+msgid "Sinoi rides for free on every trip, and big saddlebags: two more rows in the backpack."
+msgstr ""
+
 #. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Out you go. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ou’ya’go’"
 msgstr "Allez’ouste’"
@@ -4254,6 +4426,22 @@ msgstr ""
 
 #. data/land_games.json: ride_the_swell.hint (how to play it)
 msgid "The boat rides a swell. Hold on the way down a wave to pick up speed; let go to fly off the crest. Land on the far side's downslope."
+msgstr ""
+
+#. data/road_events.json: bandit_leftovers.title (an event on the road; kid friendly, plain words)
+msgid "A bandit camp, left behind"
+msgstr ""
+
+#. data/road_events.json: bandit_leftovers.text (an event on the road; kid friendly, plain words)
+msgid "An overturned cart, a cold fire, sacks torn open: bandits left in a hurry. Something big shifts behind the cart. It could be a trap."
+msgstr ""
+
+#. data/road_events.json: bandit_leftovers: a choice (a button)
+msgid "Go through it all"
+msgstr ""
+
+#. data/road_events.json: bandit_leftovers: a choice (a button)
+msgid "Push on: it's a trap"
 msgstr ""
 
 #. data/road_events.json: merchants_camp.title (an event on the road; kid friendly, plain words)

@@ -89,6 +89,16 @@ static func travel() -> Dictionary:
 
 
 ## The road (issue #253): the journey screen's Hurry button and the trip's days.
+## A way to travel (issue #279).
+static func way(id: String) -> Dictionary:
+	match id:
+		"wagon":
+			return _card(TranslationServer.translate("Wagon"), TranslationServer.translate("Ride a merchant wagon. The fare is higher, but Sinoi sleeps in a bunk every night, and the wagon's guards keep some trouble away."))
+		"escort":
+			return _card(TranslationServer.translate("Escort"), TranslationServer.translate("Hire adventurers to travel with Sinoi. They cost a few pearls each circle, and when trouble comes they can handle it, so nothing is lost."))
+	return _card(TranslationServer.translate("Walk"), TranslationServer.translate("Sinoi walks the road himself and pays the plain fare. With an Egua, the fare is lower and trouble is rarer."))
+
+
 static func road() -> Dictionary:
 	return _card(TranslationServer.translate("On the road"), TranslationServer.translate("Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind; Hurry goes faster."))
 
@@ -107,6 +117,10 @@ static func stall(tab: String) -> Dictionary:
 			return _card(TranslationServer.translate("Tackle"), TranslationServer.translate("Small extras: better fish, more money, rarer fish. Sinoi can carry one of each."))
 		"bags":
 			return _card(TranslationServer.translate("Backpacks"), TranslationServer.translate("A bigger backpack holds more fish. Pick one and your backpack grows."))
+		"camps":
+			return _card(TranslationServer.translate("Camps"), TranslationServer.translate("What Sinoi sleeps in on the road. Move one down to buy it; a better camp means more energy in the morning. Move one of yours up to sell it back for half."))
+		"eguas":
+			return _card(TranslationServer.translate("Eguas"), TranslationServer.translate("An Egua carries Sinoi and his things: cheaper trips, saddlebags for the backpack, and less trouble on the road. Keeping one costs a pearl a night."))
 		"trinkets":
 			return _card(TranslationServer.translate("Trinkets"), TranslationServer.translate("Gifts and treasures you've found. Tap one to add it to the sale."))
 	return {}

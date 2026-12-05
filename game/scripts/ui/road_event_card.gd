@@ -70,7 +70,7 @@ func show_event(e: Dictionary, choices: Array) -> void:
 	_box.add_child(_label(tr(str(e.get("title", ""))), 9, Color("ffd166")))
 	_box.add_child(_label(tr(str(e.get("text", ""))), 7, Color("eef6fa")))
 	for choice in choices:
-		var words := tr("Slip past (Danger sense)") if choice.get("slip", false) else tr(str(choice.get("text", "")))
+		var words := tr("Slip past (Danger sense)") if choice.get("slip", false) else (tr("Leave it to the escort") if choice.get("escort", false) else tr(str(choice.get("text", ""))))
 		var b: Button
 		if int(choice.get("price", 0)) > 0:   # a night at a road inn (issue #260)
 			b = Money.button(words + ": %s", [int(choice.price)], func(): chosen.emit(choice), 8)
@@ -129,6 +129,8 @@ func _line(l: Dictionary) -> Control:
 			return _label(tr("Got a %s.") % str(l.get("name", "")), 7, good)
 		"camp":
 			return _label(tr("Sinoi will sleep at the merchants' campfire tonight."), 7, good)
+		"egua":
+			return _label(tr("A tamed Egua was tied behind the cart. It's Sinoi's now!"), 7, good)
 	return _label(tr("Nothing to take."), 7, Color("c0cbdc"))
 
 

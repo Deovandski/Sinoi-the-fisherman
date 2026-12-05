@@ -12,13 +12,17 @@ extends RefCounted
 ## - A bigger backpack is picked from cards (it can't go in a backpack): the
 ##   backpack below grows at once, and it's paid for at the deal.
 ## - Trinkets are picked from cards too, one more per tap.
+## - Camps (issue #279) lie on their own stall; he can buy the same one
+##   again, and one of his moved up onto the stall is sold back for half.
+## - An Egua is picked from cards (issue #279): buying one grows the
+##   backpack below by its saddlebag rows; selling his shrinks it.
 ##
 ##   var counter := MarketCounter.new(SaveManager.data, "Sanbi")
 ##   counter.move_up(piece, "fish")       # "" when it moved, or why not
 ##   counter.deal()                       # sells, buys, saves into the save
 
 const ROWS := 4
-const GEAR_TABS := ["rods", "reels", "tackle"]
+const GEAR_TABS := ["rods", "reels", "tackle", "camps"]
 
 var save: Dictionary
 var place := ""
@@ -31,6 +35,8 @@ var stalls := {}
 var bag_id := ""
 ## Trinkets picked to sell: id -> how many.
 var trinkets := {}
+## The Egua picked to buy ("" for none), or "sell" to sell his.
+var egua := ""
 
 var _start_size := Vector2i(9, 9)
 
@@ -72,6 +78,8 @@ static func tab_of(item: String) -> String:
 			return "reels"
 		"tackle":
 			return "tackle"
+		"camp":
+			return "camps"
 	return "fish"
 
 
@@ -120,6 +128,31 @@ static func gear_price(item: String) -> int:
 	return int(Gear.entry(item).get("pearls", 0))
 
 
+## What a camp of his fetches back on the stall: half its price.
+static func camp_refund(item: String) -> int:
+	return gear_price(item) / 2
+
+
+## His camps put up on the stall to sell back, at half price.
+func camps_back() -> int:
+	var total := 0
+	for p in stalls.get("camps", Backpack.new(Vector2i(1, 1))).pieces:
+		if p.get("selling", false):
+			total += camp_refund(str(p.item))
+	return total
+
+
+## What the picked Egua costs here (negative: what his fetches).
+func egua_cost() -> int:
+	if egua == "sell":
+		return -Egua.sell_price(save)
+	if egua == "":
+		return 0
+	# Swapping Eguas: his own goes in part payment, at the selling price.
+	var trade_in := Egua.sell_price(save) if Egua.owns(save) else 0
+	return Egua.price_at(place, day, egua) - trade_in
+
+
 ## The fish on the crate, at today's prices.
 func fish_total() -> int:
 	var total := 0
@@ -143,6 +176,7 @@ func cost() -> int:
 			total += gear_price(str(p.item))
 	if bag_id != "":
 		total += int(Bags.entry(bag_id).get("pearls", 0))
+	total += maxi(egua_cost(), 0)
 	return total
 
 
@@ -152,7 +186,7 @@ func kept() -> int:
 	var owed := Loans.forway_owed(save)
 	var share := Loans.garnish_share()
 	var out := 0
-	var chunks := [fish_total()]
+	var chunks := [fish_total(), camps_back(), maxi(-egua_cost(), 0)]
 	for id in trinkets:
 		for i in int(trinkets[id]):
 			chunks.append(int(Roundies.trinket(id).get("pearls", 0)))
@@ -174,7 +208,7 @@ func can_afford(extra := 0) -> bool:
 
 
 func pending() -> bool:
-	return not stalls.fish.pieces.is_empty() or cost() > 0 or trinket_total() > 0
+	return not stalls.fish.pieces.is_empty() or cost() > 0 or trinket_total() > 0 or camps_back() > 0 or egua != ""
 
 
 func fish_count() -> int:
@@ -189,6 +223,12 @@ func move_up(piece: Dictionary, tab: String, cell := Vector2i(-1, -1), rot := -1
 	var item := str(piece.item)
 	if piece.get("for_sale", false):   # changed his mind: it goes back on its stall
 		return _return_gear(piece, cell if tab == tab_of(item) else Vector2i(-1, -1), rot)
+	if Gear.kind_of(item) == "camp":   # sold back for half at the deal (issue #279)
+		var up := carry(mine, piece, stalls.camps, cell if tab == "camps" else Vector2i(-1, -1), rot)
+		if up.is_empty():
+			return TranslationServer.translate("No room on the counter")
+		up["selling"] = true
+		return ""
 	if Gear.is_gear(item):
 		return TranslationServer.translate("Sinoi keeps his gear")
 	if tab != "fish":
@@ -206,6 +246,12 @@ func move_down(piece: Dictionary, tab: String, cell := Vector2i(-1, -1), rot := 
 	var stall: Backpack = stalls[tab]
 	if tab == "fish":
 		return "" if not carry(stall, piece, mine, cell, rot).is_empty() else TranslationServer.translate("No room in the backpack for it.")
+	if piece.get("selling", false):   # his own camp: he keeps it after all
+		var back := carry(stall, piece, mine, cell, rot)
+		if back.is_empty():
+			return TranslationServer.translate("No room in the backpack for it.")
+		back.erase("selling")
+		return ""
 	if piece.get("left", false):   # his old one: taking it back undoes the swap
 		for p in mine.pieces:
 			if p.get("for_sale", false) and tab_of(str(p.item)) == tab and p.has("replaced"):
@@ -295,7 +341,36 @@ func pick_bag(id: String) -> String:
 	var was := int(Bags.entry(bag_id).get("pearls", 0)) if bag_id != "" else 0
 	if not can_afford(int(b.get("pearls", 0)) - was):
 		return TranslationServer.translate("Not enough money for it yet")
-	return _resize(Bags.size_of(b), id)
+	return _resize(Bags.size_of(b) + Vector2i(0, _rows_after()), id)
+
+
+## The saddlebag rows he'll have after the deal (issue #279).
+func _rows_after() -> int:
+	if egua == "sell":
+		return 0
+	if egua != "":
+		return int(Egua.entry(egua).get("rows", 0))
+	return Egua.rows(save.play)
+
+
+## Picks an Egua to buy, "sell" to sell his, or the same again to put it
+## back. The backpack below grows or shrinks by the saddlebag rows at once.
+func pick_egua(id: String) -> String:
+	var was := egua
+	var bag_size := Bags.size_of(Bags.entry(bag_id) if bag_id != "" else Bags.current(save.play))
+	egua = "" if id == was else id
+	if egua != "" and egua != "sell":
+		if Egua.entry(egua).is_empty() or Egua.kind(save) == egua:
+			egua = was
+			return TranslationServer.translate("Not sold here")
+		if not can_afford():
+			egua = was
+			return TranslationServer.translate("Not enough money for it yet")
+	var why := _resize(bag_size + Vector2i(0, _rows_after()), bag_id)
+	if why != "":
+		egua = was
+		return TranslationServer.translate("Take things out of the saddlebags first")
+	return ""
 
 
 func _resize(to: Vector2i, id: String) -> String:
@@ -347,6 +422,18 @@ func deal() -> Dictionary:
 	save.pearls = int(save.get("pearls", 0)) - paid
 	if bag_id != "":
 		save.play.bag = bag_id
+	# Camps sold back, and his Egua sold (issue #279): paid like a sale.
+	for back in [camps_back(), maxi(-egua_cost(), 0)]:
+		if back > 0:
+			var split := Loans.garnish(save, back)
+			save.pearls = int(save.get("pearls", 0)) + int(split.kept)
+			out.earned = int(out.earned) + back
+			out.kept = int(out.kept) + int(split.kept)
+			out.forway = int(out.forway) + int(split.forway)
+	if egua == "sell":
+		save.play.egua = {}
+	elif egua != "":
+		save.play.egua = {"kind": egua}
 	for p in mine.pieces:
 		p.erase("for_sale")
 		p.erase("replaced")
@@ -355,6 +442,7 @@ func deal() -> Dictionary:
 		Achievements.purse(save)
 	bag_id = ""
 	trinkets = {}
+	egua = ""
 	_start_size = mine.size
 	_stock()
 	return out
