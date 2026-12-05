@@ -106,6 +106,9 @@ func _card(fish: Dictionary, e: Dictionary, names: Array) -> Control:
 	column.add_child(_line(tr("First caught: %s") % str(e.get("first_caught_at", "")).left(10)))
 	if region != "":
 		column.add_child(_line(tr("Region: %s") % tr(region)))
+	# Another name people use for it (the Dock Sanbi's "Rock Sanbi", issue #268).
+	if str(fish.get("aka", "")) != "":
+		column.add_child(_line(tr("Also called: %s") % tr(str(fish.aka))))
 	if sense != "":
 		column.add_child(_line(sense, Color("63c74d"), true))
 	var lore := str(fish.get("lore", ""))

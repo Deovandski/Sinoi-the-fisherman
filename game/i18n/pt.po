@@ -488,8 +488,8 @@ msgstr "Embaixada de Forway"
 
 #: scripts/embassy_screen.gd
 #, c-format
-msgid "%s embassy. Forway lends, and pays bounties on Hash fish."
-msgstr "Embaixada de %s. Forway empresta e paga recompensas por peixes Hash."
+msgid "%s embassy. Forway lends, and pays bounties on Hash fish to keep the waters safe for fishers and hunters."
+msgstr ""
 
 #: scripts/embassy_screen.gd
 #, c-format
@@ -524,8 +524,8 @@ msgstr "Pagar o que tem: %s"
 
 #: scripts/embassy_screen.gd
 #, c-format
-msgid "One loan at a time, %d%% a day. Until it's paid, %d%% of everything you sell or hand in goes to Forway."
-msgstr "Um empréstimo por vez, %d%% ao dia. Até quitar, %d%% de tudo o que você vende ou entrega vai para Forway."
+msgid "One loan at a time, %d%% a day, signed in blood like every contract. Until it's paid, %d%% of everything you sell or hand in goes to Forway."
+msgstr ""
 
 #: scripts/embassy_screen.gd
 msgid "The guard has heard about Itanema. Forway can lend you what you're short of paying the loan sharks."
@@ -1145,8 +1145,8 @@ msgid "Go on"
 msgstr "Continuar"
 
 #: scripts/itanema.gd
-msgid "Sinoi. You were late, so we came by your house. Your girl is with us now."
-msgstr "Sinoi. Você se atrasou, então passamos na sua casa. Sua menina está com a gente agora."
+msgid "Sinoi can't read, but the drawing is plain: they came to his house, and they have Itanema."
+msgstr ""
 
 #: scripts/itanema.gd
 msgid "The loan sharks have Itanema."
@@ -1222,6 +1222,11 @@ msgstr "Primeira pesca: %s"
 #, c-format
 msgid "Region: %s"
 msgstr "Região: %s"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Also called: %s"
+msgstr ""
 
 #: scripts/journal_screen.gd
 #, c-format
@@ -1987,6 +1992,10 @@ msgid "A White Roundie hauled itself onto the shore, all the way from Whiteland.
 msgstr "Um White Roundie se arrastou até a praia, vindo lá de Whiteland. Ele não fala vraki, mas olha para a sua mochila e aponta o focinho para o mar."
 
 #: scripts/roundie_screen.gd
+msgid "The locals keep well back from it. Sinoi doesn't."
+msgstr ""
+
+#: scripts/roundie_screen.gd
 msgid "It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."
 msgstr "Está cheio. Rola de barriga para cima para ganhar um cafuné. Talvez coma de novo amanhã."
 
@@ -2061,8 +2070,8 @@ msgstr[0] "Cresce %d%% ao dia. Está %d dia atrasado."
 msgstr[1] "Cresce %d%% ao dia. Está %d dias atrasado."
 
 #: scripts/shark_screen.gd
-msgid "\"Need pearls? No questions, no shares. Just one signature, in blood.\""
-msgstr "\"Precisa de Pearls? Sem perguntas, sem comissão. Só uma assinatura, com sangue.\""
+msgid "\"Need pearls? No questions, no shares. Sign in blood and they're yours.\""
+msgstr ""
 
 #: scripts/shark_screen.gd
 #, c-format
@@ -2070,20 +2079,20 @@ msgid "One loan in this region, %d%% a day, signed in blood. Nothing is taken fr
 msgstr "Um empréstimo por região, %d%% ao dia, assinado com sangue. Nada sai das suas vendas: devolva tudo aqui em até %d dias."
 
 #: scripts/shark_screen.gd
-msgid "Nari Gel"
-msgstr "Nari Gel"
+msgid "Fake Skin (nari gel)"
+msgstr ""
 
 #: scripts/shark_screen.gd
 #, c-format
-msgid "Fakes Sinoi's looks for %d night: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
-msgid_plural "Fakes Sinoi's looks for %d nights: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
-msgstr[0] "Disfarça a aparência de Sinoi por %d noite: os dias de atraso param de contar. Cada gel deixa os agiotas mais bravos, e quando o perigo é alto eles o acham assim mesmo."
-msgstr[1] "Disfarça a aparência de Sinoi por %d noites: os dias de atraso param de contar. Cada gel deixa os agiotas mais bravos, e quando o perigo é alto eles o acham assim mesmo."
+msgid "A nari gel that gives Sinoi someone else's face for %d night: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
+msgid_plural "A nari gel that gives Sinoi someone else's face for %d nights: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
+msgstr[0] ""
+msgstr[1] ""
 
 #: scripts/shark_screen.gd
 #, c-format
-msgid "Buy Nari Gel: %s"
-msgstr "Comprar Nari Gel: %s"
+msgid "Buy Fake Skin: %s"
+msgstr ""
 
 #: scripts/shark_screen.gd
 #, c-format
@@ -2445,10 +2454,10 @@ msgstr "Chance de irem atrás de Itanema esta noite: %d%%."
 
 #: scripts/ui/danger_bar.gd
 #, c-format
-msgid "Nari Gel hides him %d more night."
-msgid_plural "Nari Gel hides him %d more nights."
-msgstr[0] "O Nari Gel o esconde por mais %d noite."
-msgstr[1] "O Nari Gel o esconde por mais %d noites."
+msgid "Fake Skin hides him %d more night."
+msgid_plural "Fake Skin hides him %d more nights."
+msgstr[0] ""
+msgstr[1] ""
 
 #: scripts/ui/danger_bar.gd
 msgid "low"
@@ -2488,8 +2497,8 @@ msgid "The loan sharks took Itanema. Pay back everything you owe before the last
 msgstr "Os agiotas levaram Itanema. Pague tudo o que deve antes do último dia para tê-la de volta. A barra mostra quantos dias faltam."
 
 #: scripts/ui/explainers.gd
-msgid "You borrowed from a loan shark. Pay it back at a loan shark in the same region before it's due. Once a loan is late, the bar fills: green, then amber, then red. The fuller it is, the likelier the sharks come for Itanema at night. Nari Gel hides Sinoi for a few nights, but it makes them angrier. Tap the card for today's numbers."
-msgstr "Você pegou dinheiro com um agiota. Pague de volta a um agiota da mesma região antes do prazo. Quando um empréstimo atrasa, a barra enche: verde, depois âmbar, depois vermelho. Quanto mais cheia, mais provável que os agiotas venham buscar Itanema à noite. O Nari Gel esconde Sinoi por algumas noites, mas deixa eles mais bravos. Toque no cartão para ver os números de hoje."
+msgid "You borrowed from a loan shark. Pay it back at a loan shark in the same region before it's due. Once a loan is late, the bar fills: green, then amber, then red. The fuller it is, the likelier the sharks come for Itanema at night. Fake Skin, a nari gel, hides Sinoi for a few nights, but it makes them angrier. Tap the card for today's numbers."
+msgstr ""
 
 #: scripts/ui/explainers.gd
 msgid "Backpack"
@@ -2929,6 +2938,10 @@ msgstr "Cardumes passam pelas docas de Sanbi toda manhã: o primeiro peixe que q
 msgid "Dock Sanbi"
 msgstr "Sanbi-do-cais"
 
+#. data/fish.json: dock_sanbi.aka
+msgid "Rock Sanbi"
+msgstr ""
+
 #. data/fish.json: dock_sanbi.region
 #. data/fish.json: sanbi.region
 #. data/fish.json: hash_sanbi.region
@@ -2936,12 +2949,12 @@ msgid "Sanbi Dockyard"
 msgstr "Estaleiro de Sanbi"
 
 #. data/fish.json: dock_sanbi.description
-msgid "A small Sanbi of the docks: the same big lips and eyes, half the fight."
-msgstr "Um Sanbi pequeno das docas: os mesmos lábios grandes e olhos, metade da luta."
+msgid "A small, plain offshoot of the Sanbi that lives off the docks: the same big lips and eyes, half the fight, and hardly worth selling."
+msgstr ""
 
 #. data/fish.json: dock_sanbi.lore
-msgid "Small enough to slip through the Dockyard's nets, and cheeky enough to steal the bait from them."
-msgstr "Pequeno o bastante para escapar das redes do Estaleiro, e atrevido o bastante para roubar a isca delas."
+msgid "A Sanbi that stayed small and lost its shine. It eats whatever the city tips into the water, and tastes like it: food for the poor."
+msgstr ""
 
 #. data/fish.json: karkoi.name
 msgid "Karkoi"

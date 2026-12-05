@@ -486,8 +486,8 @@ msgstr "福威大使馆"
 
 #: scripts/embassy_screen.gd
 #, c-format
-msgid "%s embassy. Forway lends, and pays bounties on Hash fish."
-msgstr "%s 大使馆。福威放贷，也为哈什鱼支付悬赏。"
+msgid "%s embassy. Forway lends, and pays bounties on Hash fish to keep the waters safe for fishers and hunters."
+msgstr ""
 
 #: scripts/embassy_screen.gd
 #, c-format
@@ -522,8 +522,8 @@ msgstr "能还多少还多少：%s"
 
 #: scripts/embassy_screen.gd
 #, c-format
-msgid "One loan at a time, %d%% a day. Until it's paid, %d%% of everything you sell or hand in goes to Forway."
-msgstr "一次只能借一笔，每天 %d%%。还清之前，你卖出或上交的一切的 %d%% 归福威。"
+msgid "One loan at a time, %d%% a day, signed in blood like every contract. Until it's paid, %d%% of everything you sell or hand in goes to Forway."
+msgstr ""
 
 #: scripts/embassy_screen.gd
 msgid "The guard has heard about Itanema. Forway can lend you what you're short of paying the loan sharks."
@@ -1141,8 +1141,8 @@ msgid "Go on"
 msgstr "继续"
 
 #: scripts/itanema.gd
-msgid "Sinoi. You were late, so we came by your house. Your girl is with us now."
-msgstr "西诺伊。你迟到了，所以我们去了你家。你的姑娘现在在我们手上。"
+msgid "Sinoi can't read, but the drawing is plain: they came to his house, and they have Itanema."
+msgstr ""
 
 #: scripts/itanema.gd
 msgid "The loan sharks have Itanema."
@@ -1217,6 +1217,11 @@ msgstr "第一次钓到：%s"
 #, c-format
 msgid "Region: %s"
 msgstr "地区：%s"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Also called: %s"
+msgstr ""
 
 #: scripts/journal_screen.gd
 #, c-format
@@ -1973,6 +1978,10 @@ msgid "A White Roundie hauled itself onto the shore, all the way from Whiteland.
 msgstr "一只怀特朗迪从遥远的怀特兰爬上了岸。它不会说弗拉基语，但盯着你的背包，用鼻子指向大海。"
 
 #: scripts/roundie_screen.gd
+msgid "The locals keep well back from it. Sinoi doesn't."
+msgstr ""
+
+#: scripts/roundie_screen.gd
 msgid "It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."
 msgstr "它吃饱了，翻过身来要你揉肚子。也许明天还会再吃。"
 
@@ -2043,8 +2052,8 @@ msgid_plural "Grows %d%% a day. It's %d days late."
 msgstr[0] "每天涨 %d%%。已经逾期 %d 天。"
 
 #: scripts/shark_screen.gd
-msgid "\"Need pearls? No questions, no shares. Just one signature, in blood.\""
-msgstr "“缺珀尔？不问问题，不分成。只要一个签名，用血签。”"
+msgid "\"Need pearls? No questions, no shares. Sign in blood and they're yours.\""
+msgstr ""
 
 #: scripts/shark_screen.gd
 #, c-format
@@ -2052,19 +2061,19 @@ msgid "One loan in this region, %d%% a day, signed in blood. Nothing is taken fr
 msgstr "本地区只能借一笔，每天 %d%%，用血签名。不从你的买卖里抽成：%d 天内在这里全部还清。"
 
 #: scripts/shark_screen.gd
-msgid "Nari Gel"
-msgstr "纳里凝胶"
+msgid "Fake Skin (nari gel)"
+msgstr ""
 
 #: scripts/shark_screen.gd
 #, c-format
-msgid "Fakes Sinoi's looks for %d night: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
-msgid_plural "Fakes Sinoi's looks for %d nights: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
-msgstr[0] "让西诺伊换副模样 %d 晚：逾期天数暂停计算。每用一次凝胶，高利贷都更恼火，危险一高，他们照样能找到他。"
+msgid "A nari gel that gives Sinoi someone else's face for %d night: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
+msgid_plural "A nari gel that gives Sinoi someone else's face for %d nights: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
+msgstr[0] ""
 
 #: scripts/shark_screen.gd
 #, c-format
-msgid "Buy Nari Gel: %s"
-msgstr "买纳里凝胶：%s"
+msgid "Buy Fake Skin: %s"
+msgstr ""
 
 #: scripts/shark_screen.gd
 #, c-format
@@ -2419,9 +2428,9 @@ msgstr "今晚他们去找伊塔内玛的几率：%d%%。"
 
 #: scripts/ui/danger_bar.gd
 #, c-format
-msgid "Nari Gel hides him %d more night."
-msgid_plural "Nari Gel hides him %d more nights."
-msgstr[0] "纳里凝胶还能再藏他 %d 晚。"
+msgid "Fake Skin hides him %d more night."
+msgid_plural "Fake Skin hides him %d more nights."
+msgstr[0] ""
 
 #: scripts/ui/danger_bar.gd
 msgid "low"
@@ -2461,8 +2470,8 @@ msgid "The loan sharks took Itanema. Pay back everything you owe before the last
 msgstr "高利贷绑走了伊塔内玛。在最后一天之前还清你欠的所有钱，才能把她接回来。横条显示还剩几天。"
 
 #: scripts/ui/explainers.gd
-msgid "You borrowed from a loan shark. Pay it back at a loan shark in the same region before it's due. Once a loan is late, the bar fills: green, then amber, then red. The fuller it is, the likelier the sharks come for Itanema at night. Nari Gel hides Sinoi for a few nights, but it makes them angrier. Tap the card for today's numbers."
-msgstr "你向高利贷借了钱。在到期前，到同一地区的高利贷那里还钱。一旦逾期，横条就会变满：先绿，再橙，再红。越满，他们越可能在夜里来抓伊塔内玛。纳里凝胶能把西诺伊藏几个晚上，但会让他们更生气。点一下卡片看今天的数字。"
+msgid "You borrowed from a loan shark. Pay it back at a loan shark in the same region before it's due. Once a loan is late, the bar fills: green, then amber, then red. The fuller it is, the likelier the sharks come for Itanema at night. Fake Skin, a nari gel, hides Sinoi for a few nights, but it makes them angrier. Tap the card for today's numbers."
+msgstr ""
 
 #: scripts/ui/explainers.gd
 msgid "Backpack"
@@ -2897,6 +2906,10 @@ msgstr "每天早上鱼群都会掠过桑比码头：几乎每个桑比渔夫钓
 msgid "Dock Sanbi"
 msgstr "码头桑比"
 
+#. data/fish.json: dock_sanbi.aka
+msgid "Rock Sanbi"
+msgstr ""
+
 #. data/fish.json: dock_sanbi.region
 #. data/fish.json: sanbi.region
 #. data/fish.json: hash_sanbi.region
@@ -2904,12 +2917,12 @@ msgid "Sanbi Dockyard"
 msgstr "桑比船坞"
 
 #. data/fish.json: dock_sanbi.description
-msgid "A small Sanbi of the docks: the same big lips and eyes, half the fight."
-msgstr "码头上的小桑比：一样的大嘴唇和大眼睛，搏斗只有一半难。"
+msgid "A small, plain offshoot of the Sanbi that lives off the docks: the same big lips and eyes, half the fight, and hardly worth selling."
+msgstr ""
 
 #. data/fish.json: dock_sanbi.lore
-msgid "Small enough to slip through the Dockyard's nets, and cheeky enough to steal the bait from them."
-msgstr "小到能从船坞的网里溜走，也胆大到敢偷网上的饵。"
+msgid "A Sanbi that stayed small and lost its shine. It eats whatever the city tips into the water, and tastes like it: food for the poor."
+msgstr ""
 
 #. data/fish.json: karkoi.name
 msgid "Karkoi"

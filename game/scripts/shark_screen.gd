@@ -1,10 +1,12 @@
 extends Control
 ## The loan shark (issue #85; Deovandski, 2026-12-03). One works every
-## region, unnamed (his sprite is drawn after Maicon from the series). He
-## lends one loan per region at 7% a day or more, takes nothing
+## region, unnamed: a private lender, or someone from one of the factions,
+## not a faction of his own (issue #268; his placeholder sprite isn't tied to
+## anyone). He lends one loan per region at 7% a day or more, takes nothing
 ## automatically, and wants it all back by a final day. Less paperwork than
-## Forway, but not none: Sinoi signs in blood (Deovandski, 2026-12-03). He also sells Nari
-## Gel, which fakes Sinoi's looks for a few nights so the days late stop
+## Forway, but signed in blood like every contract in the world, Forway's
+## too (Deovandski, 2026-12-04). He also sells Fake Skin, the nari gel that
+## gives Sinoi someone else's face for a few nights so the days late stop
 ## counting, though every gel makes the sharks angrier. Late loans fill the
 ## danger bar, and the sharks may go for Sinoi's daughter Itanema.
 
@@ -117,7 +119,7 @@ func _build() -> void:
 		elif pearls > 0:
 			_box.add_child(Money.button(tr("Pay what you have: %s"), [pearls], _pay))
 	elif not Loans.itanema_taken(_save):
-		_box.add_child(_label(tr("\"Need pearls? No questions, no shares. Just one signature, in blood.\""), 8, Color("eef6fa")))
+		_box.add_child(_label(tr("\"Need pearls? No questions, no shares. Sign in blood and they're yours.\""), 8, Color("eef6fa")))
 		_box.add_child(_label(tr("One loan in this region, %d%% a day, signed in blood. Nothing is taken from your sales: pay it all back here within %d days.") % [rate, int(Loans.config().get("sharks", {}).get("days", 10))], 7, Color("c0cbdc")))
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 3)
@@ -127,12 +129,12 @@ func _build() -> void:
 			row.add_child(b)
 		_box.add_child(row)
 
-	# Nari Gel: only worth it while he owes a shark somewhere (and no use once
-	# they hold Itanema).
+	# Fake Skin (the World Lore's nari gel, issue #268): only worth it while he
+	# owes a shark somewhere (and no use once they hold Itanema).
 	if Loans.shark_total(_save) > 0 and not Loans.itanema_taken(_save):
-		_box.add_child(_label(tr("Nari Gel"), 9, Color("b55088")))
-		_box.add_child(_label(tr_n("Fakes Sinoi's looks for %d night: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway.", "Fakes Sinoi's looks for %d nights: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway.", Loans.gel_days()) % Loans.gel_days(), 7, Color("c0cbdc")))
-		var gel := Money.button(tr("Buy Nari Gel: %s"), [Loans.gel_price()], _buy_gel)
+		_box.add_child(_label(tr("Fake Skin (nari gel)"), 9, Color("b55088")))
+		_box.add_child(_label(tr_n("A nari gel that gives Sinoi someone else's face for %d night: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway.", "A nari gel that gives Sinoi someone else's face for %d nights: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway.", Loans.gel_days()) % Loans.gel_days(), 7, Color("c0cbdc")))
+		var gel := Money.button(tr("Buy Fake Skin: %s"), [Loans.gel_price()], _buy_gel)
 		gel.disabled = not Loans.can_buy_gel(_save)
 		_box.add_child(gel)
 	var elsewhere := Loans.shark_total(_save) - owed

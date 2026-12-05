@@ -133,6 +133,9 @@ func _build() -> void:
 		return
 	var left := Roundies.gifts_left(_save, _place)
 	_box.add_child(_label(tr("A White Roundie hauled itself onto the shore, all the way from Whiteland. It can't speak Vraki, but it eyes your backpack and points its snout at the sea."), 7, Color("c0cbdc")))
+	# The World Lore: Triangle's people keep them at a distance (issue #268).
+	if (Roundies.config().get("wary", []) as Array).has(_place):
+		_box.add_child(_label(tr("The locals keep well back from it. Sinoi doesn't."), 7, Color("8b9bb4")))
 	if left <= 0:
 		_box.add_child(_label(tr("It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."), 8, Color("eef6fa")))
 	else:

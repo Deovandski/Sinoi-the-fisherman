@@ -487,7 +487,7 @@ msgstr ""
 
 #: scripts/embassy_screen.gd
 #, c-format
-msgid "%s embassy. Forway lends, and pays bounties on Hash fish."
+msgid "%s embassy. Forway lends, and pays bounties on Hash fish to keep the waters safe for fishers and hunters."
 msgstr ""
 
 #: scripts/embassy_screen.gd
@@ -523,7 +523,7 @@ msgstr ""
 
 #: scripts/embassy_screen.gd
 #, c-format
-msgid "One loan at a time, %d%% a day. Until it's paid, %d%% of everything you sell or hand in goes to Forway."
+msgid "One loan at a time, %d%% a day, signed in blood like every contract. Until it's paid, %d%% of everything you sell or hand in goes to Forway."
 msgstr ""
 
 #: scripts/embassy_screen.gd
@@ -1144,7 +1144,7 @@ msgid "Go on"
 msgstr ""
 
 #: scripts/itanema.gd
-msgid "Sinoi. You were late, so we came by your house. Your girl is with us now."
+msgid "Sinoi can't read, but the drawing is plain: they came to his house, and they have Itanema."
 msgstr ""
 
 #: scripts/itanema.gd
@@ -1220,6 +1220,11 @@ msgstr ""
 #: scripts/journal_screen.gd
 #, c-format
 msgid "Region: %s"
+msgstr ""
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Also called: %s"
 msgstr ""
 
 #: scripts/journal_screen.gd
@@ -1986,6 +1991,10 @@ msgid "A White Roundie hauled itself onto the shore, all the way from Whiteland.
 msgstr ""
 
 #: scripts/roundie_screen.gd
+msgid "The locals keep well back from it. Sinoi doesn't."
+msgstr ""
+
+#: scripts/roundie_screen.gd
 msgid "It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."
 msgstr ""
 
@@ -2060,7 +2069,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: scripts/shark_screen.gd
-msgid "\"Need pearls? No questions, no shares. Just one signature, in blood.\""
+msgid "\"Need pearls? No questions, no shares. Sign in blood and they're yours.\""
 msgstr ""
 
 #: scripts/shark_screen.gd
@@ -2069,19 +2078,19 @@ msgid "One loan in this region, %d%% a day, signed in blood. Nothing is taken fr
 msgstr ""
 
 #: scripts/shark_screen.gd
-msgid "Nari Gel"
+msgid "Fake Skin (nari gel)"
 msgstr ""
 
 #: scripts/shark_screen.gd
 #, c-format
-msgid "Fakes Sinoi's looks for %d night: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
-msgid_plural "Fakes Sinoi's looks for %d nights: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
+msgid "A nari gel that gives Sinoi someone else's face for %d night: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
+msgid_plural "A nari gel that gives Sinoi someone else's face for %d nights: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
 msgstr[0] ""
 msgstr[1] ""
 
 #: scripts/shark_screen.gd
 #, c-format
-msgid "Buy Nari Gel: %s"
+msgid "Buy Fake Skin: %s"
 msgstr ""
 
 #: scripts/shark_screen.gd
@@ -2444,8 +2453,8 @@ msgstr ""
 
 #: scripts/ui/danger_bar.gd
 #, c-format
-msgid "Nari Gel hides him %d more night."
-msgid_plural "Nari Gel hides him %d more nights."
+msgid "Fake Skin hides him %d more night."
+msgid_plural "Fake Skin hides him %d more nights."
 msgstr[0] ""
 msgstr[1] ""
 
@@ -2487,7 +2496,7 @@ msgid "The loan sharks took Itanema. Pay back everything you owe before the last
 msgstr ""
 
 #: scripts/ui/explainers.gd
-msgid "You borrowed from a loan shark. Pay it back at a loan shark in the same region before it's due. Once a loan is late, the bar fills: green, then amber, then red. The fuller it is, the likelier the sharks come for Itanema at night. Nari Gel hides Sinoi for a few nights, but it makes them angrier. Tap the card for today's numbers."
+msgid "You borrowed from a loan shark. Pay it back at a loan shark in the same region before it's due. Once a loan is late, the bar fills: green, then amber, then red. The fuller it is, the likelier the sharks come for Itanema at night. Fake Skin, a nari gel, hides Sinoi for a few nights, but it makes them angrier. Tap the card for today's numbers."
 msgstr ""
 
 #: scripts/ui/explainers.gd
@@ -2928,6 +2937,10 @@ msgstr ""
 msgid "Dock Sanbi"
 msgstr ""
 
+#. data/fish.json: dock_sanbi.aka
+msgid "Rock Sanbi"
+msgstr ""
+
 #. data/fish.json: dock_sanbi.region
 #. data/fish.json: sanbi.region
 #. data/fish.json: hash_sanbi.region
@@ -2935,11 +2948,11 @@ msgid "Sanbi Dockyard"
 msgstr ""
 
 #. data/fish.json: dock_sanbi.description
-msgid "A small Sanbi of the docks: the same big lips and eyes, half the fight."
+msgid "A small, plain offshoot of the Sanbi that lives off the docks: the same big lips and eyes, half the fight, and hardly worth selling."
 msgstr ""
 
 #. data/fish.json: dock_sanbi.lore
-msgid "Small enough to slip through the Dockyard's nets, and cheeky enough to steal the bait from them."
+msgid "A Sanbi that stayed small and lost its shine. It eats whatever the city tips into the water, and tastes like it: food for the poor."
 msgstr ""
 
 #. data/fish.json: karkoi.name

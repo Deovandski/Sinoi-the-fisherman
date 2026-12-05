@@ -51,11 +51,11 @@ func _init() -> void:
 	var got_magatum := false
 	var ocean := {}
 	for i in 400:
-		var f := Trip.pick("ocean", false, rng, "", "storm")
+		var f := Trip.pick("ocean", false, rng, "Sanbi", "storm")
 		ocean[str(f.get("id", ""))] = true
 		if str(Trip.pick("lake", false, rng, "", "storm").get("id", "")) == "karkoi":
 			got_magatum = true
-	_check(not ocean.has("magatum") and ocean.has("sanbi"), "no Magatum in a stormy ocean, only Sanbi (%s)" % [ocean.keys()])
+	_check(not ocean.has("magatum") and ocean.has("sanbi"), "no Magatum in a stormy ocean off Sanbi (%s)" % [ocean.keys()])
 	_check(not got_magatum, "no Karkoi in a stormy lake")
 	var clear_ocean := {}
 	for i in 400:
@@ -90,7 +90,7 @@ func _init() -> void:
 		var r := RandomNumberGenerator.new()
 		r.seed = 5
 		for i in 2000:
-			if str(Trip.pick("ocean", false, r, "", "", season).get("id", "")) == "magatum":
+			if str(Trip.pick("ocean", false, r, "Sanbi", "", season).get("id", "")) == "magatum":
 				counts[season] += 1
 	_check(counts.winter * 2 < counts.summer, "a winter trip brings far fewer Magatum than a summer one (%d vs %d)" % [counts.winter, counts.summer])
 	if _failures == 0:

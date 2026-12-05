@@ -65,21 +65,21 @@ func _init() -> void:
 func _sharks() -> void:
 	var save: Dictionary = SaveManagerScript.default_data()
 	save.location = "Sanbi"
-	_check(Loans.has_shark("Sanbi") and Loans.has_shark("Sundeath") and Market.region("Sundeath") == "west", "a shark in every region with a market")
+	_check(Loans.has_shark("Sanbi") and Loans.has_shark("Sundeath") and Market.region("Sundeath") == "gandew" and Market.regions("Forway").size() == 4 and Market.region("Forway") == "sanbi", "a shark in every region with a market; Forway, in all four of the lore's regions, has Sanbi's (issue #268)")
 	_check(not Loans.has_shark("Cruro"), "no loan shark in Cruro: Cruros barter, there's no market (Deovandski, 2026-12-04)")
-	_check(Loans.shark_rate(save, "sanbi_coast") >= 0.07 and Loans.shark_rate(save, "west") > Loans.shark_rate(save, "sanbi_coast"), "7%% or more, more far from Sanbi")
-	_check(Loans.borrow_shark(save, "sanbi_coast", 100) and int(save.pearls) == 125, "borrow 100 from the Sanbi coast shark")
-	_check(not Loans.borrow_shark(save, "sanbi_coast", 100), "one loan per region")
-	_check(Loans.borrow_shark(save, "west", 250) and Loans.shark_total(save) == 350, "and another in the west")
+	_check(Loans.shark_rate(save, "sanbi") >= 0.07 and Loans.shark_rate(save, "gandew") > Loans.shark_rate(save, "sanbi"), "7%% or more, more far from Sanbi")
+	_check(Loans.borrow_shark(save, "sanbi", 100) and int(save.pearls) == 125, "borrow 100 from the Sanbi region's shark")
+	_check(not Loans.borrow_shark(save, "sanbi", 100), "one loan per region")
+	_check(Loans.borrow_shark(save, "gandew", 250) and Loans.shark_total(save) == 350, "and another in Gandew's region")
 	_check(int(Loans.garnish(save, 40).kept) == 40, "sharks take nothing from sales")
 	_check(Loans.danger(save) == "" and Loans.roll_chance(save) == 0.0, "no danger before the deadline")
 	Trip.sleep(save)
-	_check(Loans.shark_owed(save, "sanbi_coast") == 107, "daily interest (%d)" % Loans.shark_owed(save, "sanbi_coast"))
+	_check(Loans.shark_owed(save, "sanbi") == 107, "daily interest (%d)" % Loans.shark_owed(save, "sanbi"))
 	# Past the deadline: the danger starts to count.
-	save.play.day = int(Loans.shark_loan(save, "sanbi_coast").due_day)
+	save.play.day = int(Loans.shark_loan(save, "sanbi").due_day)
 	_check(Loans.overnight(save, 1.0) == "" , "a roll of 1.0 never hits")
 	save.play.day = int(save.play.day) + 1
-	_check(Loans.is_late(save, "sanbi_coast") and Loans.danger(save) != "", "late: danger %s (%.1f)" % [Loans.danger(save), Loans.danger_score(save)])
+	_check(Loans.is_late(save, "sanbi") and Loans.danger(save) != "", "late: danger %s (%.1f)" % [Loans.danger(save), Loans.danger_score(save)])
 	var before := Loans.danger_score(save)
 	for i in 4:
 		Loans.overnight(save, 1.0)
@@ -87,11 +87,12 @@ func _sharks() -> void:
 	# Nari Gel: hides him (no roll unless it's high), but adds evasion.
 	save.pearls = 1000
 	var score := Loans.danger_score(save)
-	_check(Loans.buy_gel(save) and Loans.hidden(save) and int(save.pearls) == 1000 - Loans.gel_price(), "buy a Nari Gel")
+	_check(Loans.buy_gel(save) and Loans.hidden(save) and int(save.pearls) == 1000 - Loans.gel_price(), "buy a Fake Skin gel")
+	_check(Loans.gel_price() >= 25 and Loans.gel_price() <= 350, "Fake Skin costs what the World Lore says: 25 to 350+ pearls (%d)" % Loans.gel_price())
 	_check(Loans.danger_score(save) > score, "every gel adds to the evasion")
-	var late := int(Loans.shark_loan(save, "sanbi_coast").late)
+	var late := int(Loans.shark_loan(save, "sanbi").late)
 	Loans.overnight(save, 1.0)
-	_check(int(Loans.shark_loan(save, "sanbi_coast").late) == late, "hidden: the days late stop counting")
+	_check(int(Loans.shark_loan(save, "sanbi").late) == late, "hidden: the days late stop counting")
 	if Loans.danger(save) != "high":
 		_check(Loans.roll_chance(save) == 0.0, "hidden: no roll below high")
 	# Pile up evasion until it's high: the gel stops working.
@@ -103,7 +104,7 @@ func _sharks() -> void:
 	var taken_day := int(save.play.day)
 	_check(Loans.ransom_due(save) == taken_day + 10 and Loans.ransom_days_left(save) == 10, "ten days to pay")
 	_check(Loans.danger(save) == "" and Loans.roll_chance(save) == 0.0, "no more rolls while they hold her")
-	_check(not Loans.can_borrow_shark(save, "islands") and not Loans.can_buy_gel(save), "no shark loans, no Nari Gel")
+	_check(not Loans.can_borrow_shark(save, "tolerideme") and not Loans.can_buy_gel(save), "no shark loans, no Nari Gel")
 	var full := Skills.max_energy(save)
 	save.play.day = int(save.play.day) + 3
 	_check(Skills.max_energy(save) == full, "no grief: energy stays")
@@ -128,12 +129,16 @@ func _sharks() -> void:
 	Loans.loans(one).forway = {"owed": 50.0, "since_day": 1}
 	_check(not Loans.can_borrow_ransom(one), "no ransom loan with a Forway loan already owed")
 	_check(Trip.scene_after_sleep("taken").ends_with("itanema.tscn") and Trip.scene_after_sleep("lost").ends_with("game_over.tscn") and Trip.scene_after_sleep("").ends_with("play_map.tscn"), "where each night leads")
+	# A loan from a region the game no longer has (issue #268) is dropped.
+	var old: Dictionary = SaveManagerScript.default_data()
+	Loans.loans(old).sharks["sanbi_coast"] = {"owed": 120.0, "due_day": 5, "late": 0}
+	_check(Loans.shark_total(old) == 0 and not Loans.loans(old).sharks.has("sanbi_coast"), "an older save's loan from a region that's gone is dropped")
 	# Paying off.
 	var paid: Dictionary = SaveManagerScript.default_data()
-	Loans.borrow_shark(paid, "islands", 100)
+	Loans.borrow_shark(paid, "tolerideme", 100)
 	Loans.buy_gel(paid)
 	paid.pearls = 500
-	_check(Loans.pay_shark(paid, "islands") == 100 and Loans.shark_total(paid) == 0 and int(Loans.loans(paid).evasion) == 0, "pay it all: the slate is clean")
+	_check(Loans.pay_shark(paid, "tolerideme") == 100 and Loans.shark_total(paid) == 0 and int(Loans.loans(paid).evasion) == 0, "pay it all: the slate is clean")
 
 
 func _check(condition: bool, label: String) -> void:

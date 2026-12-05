@@ -19,7 +19,7 @@ static func _card(title: String, text: String, icon: Texture2D = null) -> Dictio
 static func danger(save: Dictionary) -> Dictionary:
 	if Loans.itanema_taken(save):
 		return _card(TranslationServer.translate("The loan sharks"), TranslationServer.translate("The loan sharks took Itanema. Pay back everything you owe before the last day to get her back. The bar shows how many days are left."))
-	return _card(TranslationServer.translate("The loan sharks"), TranslationServer.translate("You borrowed from a loan shark. Pay it back at a loan shark in the same region before it's due. Once a loan is late, the bar fills: green, then amber, then red. The fuller it is, the likelier the sharks come for Itanema at night. Nari Gel hides Sinoi for a few nights, but it makes them angrier. Tap the card for today's numbers."))
+	return _card(TranslationServer.translate("The loan sharks"), TranslationServer.translate("You borrowed from a loan shark. Pay it back at a loan shark in the same region before it's due. Once a loan is late, the bar fills: green, then amber, then red. The fuller it is, the likelier the sharks come for Itanema at night. Fake Skin, a nari gel, hides Sinoi for a few nights, but it makes them angrier. Tap the card for today's numbers."))
 
 
 static func backpack() -> Dictionary:

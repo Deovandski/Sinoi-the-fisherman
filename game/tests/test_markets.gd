@@ -12,6 +12,12 @@ func _init() -> void:
 	_check(Market.factor("Flatland", "magatum") > Market.factor("Sanbi", "magatum"), "Magatum pays more by the northern lakes than in Sanbi")
 	_check(Market.factor("Deltacross", "karkoi") < 1.0, "Karkoi is cheap where it's caught")
 	_check(Market.factor("Nowhere", "magatum") == 1.0, "unknown places pay the base price")
+	# The lore's economic regions (issue #268).
+	_check(Market.regions("Sanbi") == ["sanbi"] and Market.regions("Wingarest") == ["tolerideme"] and Market.regions("Blood") == ["freeish"] and Market.regions("Flatland") == ["gandew"], "places sit in the World Lore's regions")
+	_check(Market.regions("Forway").size() == 4 and Market.regions("Waterfall") == ["sanbi", "tolerideme"] and Market.regions("Sundeath") == ["freeish", "gandew"], "some sit in two or more (Forway in all four)")
+	_check(is_equal_approx(Market.factor("Waterfall", "magatum"), (Market.factor("Sanbi", "magatum") + Market.factor("Wingarest", "magatum")) / 2.0), "a place in two regions averages their prices")
+	var wanted: Array = Market.config().get("hash", {}).get("interested", [])
+	_check(not wanted.has("Cruro") and not wanted.has("Fuhrair") and not wanted.has("Gandew"), "no Hash trophies wanted where there's no market or where Sinoi never goes")
 	# The day's swing: within the variance, the same all day, different on other days.
 	var swings := []
 	for day in range(1, 31):
@@ -67,6 +73,8 @@ func _test_barter() -> void:
 	save.play.day = 5
 	var offers := Barter.offers(save, "Cruro")
 	_check(offers.size() == 3, "three offers a day")
+	var treasures: Array = (Barter.config().get("treasures", []) as Array).map(func(t): return str(t.id))
+	_check(treasures.has("fost_stone") and treasures.has("gold_nugget") and treasures.has("iron_ore") and treasures.has("river_glass"), "Deo's treasures: fost stone, river glass, a gold nugget, ore (issue #268)")
 	_check(JSON.stringify(offers) == JSON.stringify(Barter.offers(save, "Cruro")), "the same offers all day")
 	save.play.day = 6
 	_check(JSON.stringify(offers) != JSON.stringify(Barter.offers(save, "Cruro")), "new offers the next day")

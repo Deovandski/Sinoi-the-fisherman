@@ -58,6 +58,12 @@ static func entry(id: String) -> Dictionary:
 const YOUNG_SUFFIX := "_young"
 
 
+## The age a fish always has in water of `kind` ("young", "adult"), or ""
+## when the day's school decides (fish.json "age_by_water", issue #268).
+static func age_in(fish: Dictionary, kind: String) -> String:
+	return str(fish.get("age_by_water", {}).get(kind, ""))
+
+
 ## The young version of a fish: rules.young.scale (0.5) of everything the
 ## adult has: size, pearls, fight difficulty and backpack cells, and a weight
 ## class lighter. It keeps the adult's id (journal, art, achievements) and

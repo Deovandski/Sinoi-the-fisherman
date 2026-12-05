@@ -17,7 +17,7 @@ signal changed
 signal message(text: String)
 
 const FORMAT := "sinoi-save"
-const VERSION := 31
+const VERSION := 32
 ## Imports only (the game's own save has no limit). 32 MB is about 200,000
 ## catches, far beyond any real game, and still keeps a wrong file (a video,
 ## say) from being read in whole (issue #134; it was 1 MB).

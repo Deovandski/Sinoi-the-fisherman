@@ -1,5 +1,5 @@
 {
-	"_about": "Cruro barter (issue #206; Deovandski, 2026-12-03: 'Cruro has no market. They just barter items for items so Sinoi could trade fish for other fish or even items/treasures'). From the series' World Lore: Cruros can't speak, only grunt; the smarter ones write. So the Cruro at each 'places' writes 'offers_per_day' offers in his journal each game day, the same all day (drawn from the day and the place, so reloading doesn't change them): he wants 'want_count' of one fish (any quality) and gives one thing worth about 'generosity' times as much: another fish ('gives' weights: fish), a White Roundie trinket (trinket) or a treasure below (treasure). Each offer can be taken once a day. A Hash fish counts as 'hash_counts' of its plain fish (Deovandski: 'Accept it but lower the rate. Not every Cruro wants to eat it'). Treasures are kept with the trinkets and markets buy them for 'pearls'. Gear comes later (#45). The numbers and the treasures are Claude's first guess; the treasure names and blurbs wait for Deovandski's OK.",
+	"_about": "Cruro barter (issue #206; Deovandski, 2026-12-03: 'Cruro has no market. They just barter items for items so Sinoi could trade fish for other fish or even items/treasures'). From the series' World Lore: Cruros can't speak, only grunt; the smarter ones write. So the Cruro at each 'places' writes 'offers_per_day' offers in his journal each game day, the same all day (drawn from the day and the place, so reloading doesn't change them): he wants 'want_count' of one fish (any quality) and gives one thing worth about 'generosity' times as much: another fish ('gives' weights: fish), a White Roundie trinket (trinket) or a treasure below (treasure). Each offer can be taken once a day. A Hash fish counts as 'hash_counts' of its plain fish (Deovandski: 'Accept it but lower the rate. Not every Cruro wants to eat it'). Treasures are kept with the trinkets and markets buy them for 'pearls'. Gear comes later (#45). The numbers are Claude's first guess. The treasures are Deovandski's OK'd list (2026-12-04, issue #268: 'fost stone alongside river glass. Gold nugget, ores, and more. Yes.'): river glass, a Cruro tooth, a bone hook, a fost stone (World Lore: found in river and lake beds from Waterfall to the Sanbi Kingdom; it glows in salt water), iron ore and a gold nugget; the blurbs are Claude's.",
 	"places": ["Cruro"],
 	"offers_per_day": 3,
 	"want_count": [1, 3],
@@ -28,6 +28,24 @@
 			"name": "Bone hook",
 			"about": "Carved by a patient Cruro claw. Too pretty to fish with.",
 			"pearls": 28
+		},
+		{
+			"id": "fost_stone",
+			"name": "Fost stone",
+			"about": "Wet it with salt water and it glows. The swamp bed is full of them.",
+			"pearls": 12
+		},
+		{
+			"id": "iron_ore",
+			"name": "Iron ore",
+			"about": "A heavy lump dug out of the riverbank. He tapped it twice, proudly.",
+			"pearls": 20
+		},
+		{
+			"id": "gold_nugget",
+			"name": "Gold nugget",
+			"about": "Found in the mud, he grunts. He won't say where.",
+			"pearls": 60
 		}
 	]
 }

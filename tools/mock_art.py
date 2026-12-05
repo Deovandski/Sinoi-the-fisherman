@@ -507,9 +507,9 @@ def build_sinoi():
 
 
 # --- The loan shark ------------------------------------------------------------------------
-# Issue #85: drawn after Maicon from the series (the character art in
-# Deovandski/HusbandOutWorld, Legacy/Behind The Scenes/Illustrations/
-# Characters/Maicon Crossroads Black-Dove.png), but never named in the game.
+# Issue #85: placeholder art, not tied to any character (Deovandski,
+# 2026-12-04, issue #268: "Not tied to anyone specifically to make it
+# easier"; more sharks: #273). Never named in the game.
 # Short and stout: long grey hair, a wide grin, a long tan vest with a purple
 # wavy trim, dark sleeves with purple cuffs, a wide belt of blue and gold
 # jewels, dark boots; one hand on his hip. A 48 x 48 frame like Sinoi's, feet at the
@@ -1998,7 +1998,8 @@ def bedroom(place, fire=0):
             line(img, x, y, x + 2, y + 9, "ink")       # cracks
         rect(img, 0, floor, w - 1, h - 1, "plum_dk")
         dither(img, 0, floor, w - 1, h - 1, "plum_dk", "wood_dk", 0.3)
-        # A candle stub on a crate.
+        # A fost stone lamp on a crate (Vraki has no candles: World Lore,
+        # Natural and Crafted Resources › Fost Stone).
         rect(img, 146, 66, 166, 88, "wood")
         line(img, 146, 77, 166, 77, "wood_dk")
         rect(img, 154, 59, 156, 65, "sand")
@@ -2056,7 +2057,7 @@ def bedroom(place, fire=0):
         _window(img, 128, 6, 160, 50, "gold", "navy_dk")
         poly(img, [(122, 4), (130, 4), (128, 56), (120, 58)], "purple")
         poly(img, [(158, 4), (166, 4), (168, 58), (160, 56)], "purple")
-        # A candelabra.
+        # A stand of fost stone lamps.
         rect(img, 102, 76, 104, 89, "gold")
         line(img, 98, 76, 108, 76, "gold")
         for cx in (98, 103, 108):
