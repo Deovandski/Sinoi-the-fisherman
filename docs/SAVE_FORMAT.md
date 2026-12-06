@@ -18,12 +18,12 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 - **Heading from alpha into beta:** prepare to **lock the save format for 1.0**: review every key, remove placeholders and write the final version of this page.
 - **From 1.0 on:** the format is locked; changes must be additive and always migrate (`_migrate()` comes back then, with tests from the 1.0 format on).
 
-## Version 36 (current)
+## Version 37 (current)
 
 ```json
 {
   "format": "sinoi-save",
-  "version": 36,
+  "version": 37,
   "game_version": "0.2",
   "created_at": "2026-11-08T13:00:00",
   "updated_at": "2026-11-08T13:05:12",
@@ -36,6 +36,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
     "trip": { "place": "Sanbi", "kind": "shore", "spot": "sanbi_docks", "night": false },
     "loans": { "forway": { "owed": 72.4, "since_day": 2 }, "sharks": { "gandew": { "owed": 267.5, "due_day": 12, "late": 0 } }, "hidden_until": 0, "evasion": 0, "threatened": 0, "bounties_done": ["3|Sanbi|0"] },
     "game_over": false,
+    "made_it": 0,
     "buff": "amethyst",
     "trinkets": { "winga_feather": 2, "cocona_shell": 1 },
     "roundie": { "day": 9, "place": "Sanbi", "given": 1 },
@@ -117,6 +118,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | `play.news_seen` | array | Heads-ups already shown, so each shows once: `festival|<first day>|<days before>` for the White Roundie festival (20 and 10 days before). Issue #164. |
 | `achievements` | object | Achievements (issue #136, `data/achievements.json`): `stats` (counts such as `fish_caught`, `night_caught`, `hash_caught`, `fish_sold`, `bounties`, `circles`, `forway_repaid`, `shark_repaid`, `sapphire_inn`, `slept_outside`; highest values `pearls_held`, `level`, `day`; and the lists `species` and `places`) and `unlocked` (achievement id: the date it was unlocked). A game over keeps it. |
 | `play.game_over` | bool | The loan sharks came: Play shows the game over screen until the player starts again from zero. |
+| `play.made_it` | int | The day the good ending was shown (0: not yet): Sinoi made it to the date in `data/calendar.json` `good_ending` (Asa 1st, 1025 A.G.) without a game over, and the Play map showed it once. Issue #321. |
 | `play.progress` | object | Sinoi's `xp` (toward the next level), `level`, unspent skill `points` and `skills` (`energy`, `barter`, `sense` and `danger` points; Danger sense since issue #253). Issue #82, `data/skills.json`. |
 | `play.journey` | object | A trip between towns under way (issue #253, `{}` when none): `from`, `to`, `day` (the day he set out, which fixes every circle's roll, `data/road_events.json`), `at` (the stop he's at: 0 the start, 1 to N the circles), `slips` (encounters slipped past with Danger sense), `nights` (nights slept on the road), `back` (true while he's heading back, issue #260), `walked` (circles walked so far, either way: the next circle's roll is on day `day` + `walked`), `sleep` (the kind of night he picked last: `inn`, `campfire`, `rough`, `deck` (on deck at sea, issue #282), `wagon` (a bunk on a private or merchant's wagon or boat) or `camp:<camp id>` (his own camp, `+fire` by a campfire), which Hurry picks again), `camp` (`merchants` when the travelling merchants invited him tonight) and `way` (how he travels, `places.json` `ways`: `shared`, `walk`, `private`, `ride`, `ride_escort` or `merchant`; missing means `shared`; issues #279, #282). `location` becomes where he ends up when he arrives; the Play map resumes the journey until it's done. |
 | `play.hearts` | object | Points with each town's merchants (issue #282, `data/merchants.json`): one per pearl of fish sold at its market; every 100 make a heart, up to 10. They never drop. |
@@ -186,10 +188,11 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | 34 | `play` gains `egua` (Sinoi's Egua, which adds saddlebag rows to the backpack); `play.journey` gains `way` (walk, wagon or escort) and `sleep` can be `wagon` or `camp:<id>`; the backpack can carry camps (`camp_…`). Issue #279. |
 | 35 | `play` gains `hearts`, `offer` and `offer_rolled` (merchant friendship and free rides); `play.journey.way` is now `shared`, `walk`, `private`, `ride`, `ride_escort` or `merchant`, and `sleep` can be `deck`. Issue #282. |
 | 36 | The backpack is in tabs (issue #307): every tab is 7 x 4, a bag has 1 to 5 tabs and an Egua adds 1 or 2 (they were rows); `play.backpack` gains `page` (a tab's rows) and its `size` is the tabs stacked; `play` gains `tab_colors` (the colour Sinoi painted each tab: an index into the palette, -1 for the plain one). An older save's pieces load into the tabs where they fit; the rest wait in the hand. |
+| 37 | `play` gains `made_it` (the day the good ending was shown, issue #321). |
 
 ## Import rules
 
-- Must parse as a JSON object, under 32 MB (imports only, issue #134: the game's own local save has no size limit, so a long game is never thrown away; 32 MB is about 200,000 catches), with `format` = `sinoi-save` and a `version` from 1 to the current version (36).
+- Must parse as a JSON object, under 32 MB (imports only, issue #134: the game's own local save has no size limit, so a long game is never thrown away; 32 MB is about 200,000 catches), with `format` = `sinoi-save` and a `version` from 1 to the current version (37).
 - Missing keys are filled with defaults. Values of the wrong type fall back to the default. Unknown keys are kept, so newer fields survive a round trip through an older build of the same version.
 - A rejected import leaves the current save untouched.
 - A local save the game can't read (damaged, or from a newer version) is copied to `user://save.unreadable.json` before a fresh game starts, so the fresh game's first save doesn't destroy it.

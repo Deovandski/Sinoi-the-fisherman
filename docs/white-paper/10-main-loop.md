@@ -189,6 +189,13 @@ Deovandski (2026-12-03): "They can get a bunch of loans at the start for mass am
 
     ![The threat: the Winga mail's drawing of the shark over Itanema's bed and the warning; the ending's three panels; game over with the drawing of the taking; the warning in Arabic.](img/2026-12-04-threat-and-ending.png)
   - Art: `assets/placeholder/taken/` (`tools/mock_art.py`, `build_taken()`); the page as laid out is `docs/art/mock/taken_page.png`. Screen: `itanema.gd`.
+  - **The good ending: making it to 1025 A.G.** ([#321](https://github.com/Deovandski/Sinoi-the-fisherman/issues/321); Deo, 2026-12-06): the World Lore has Sinoi deep in debt by then and the sharks taking Itanema, so a player still going on Asa 1st, 1025 A.G. (`good_ending` in `data/calendar.json`) did better than Sinoi. The Play map shows it once (`play.made_it`), then the game goes on.
+    - The cast of the series bows to the player (the Support us picture), and the game congratulates them on doing a much better job than Sinoi did in the books.
+    - What really happened, in Deo's words: Sinoi was deep in debt; it got so bad that the loan sharks took Itanema, his own daughter, and even Forway stopped helping him; he got lucky that Queen Neferteri helped him.
+    - **Keep playing** (or back) goes on with the game; **Share** and **Read the series** sit under it, with "We truly appreciate it all. Spread the word!"
+
+    ![The good ending: the cast bowing under the title, the congratulations, what happened in the books, and Keep playing.](img/2026-12-06-good-ending.png)
+  - Screen: `good_ending.gd`.
 
 The numbers (amounts, 10 days, gel price and nights, the danger weights, the roll chances) are Claude's first guesses, in `game/data/loans.json`, to tune in playtests.
 

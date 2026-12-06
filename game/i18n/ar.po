@@ -1094,6 +1094,60 @@ msgstr[5] "اصطاد %d يوم."
 msgid "Start again from zero"
 msgstr "ابدأ من الصفر"
 
+#: scripts/good_ending.gd
+msgid "You made it to 1025 A.G.!"
+msgstr ""
+
+#: scripts/good_ending.gd
+#: scripts/support_screen.gd
+msgid "The cast of A Husband Out of This World, bowing under the title"
+msgstr "شخصيات A Husband Out of This World تنحني تحت العنوان"
+
+#: scripts/good_ending.gd
+msgid "The whole cast bows to you. You did a much better job than Sinoi did in the #HusbandOutWorld series."
+msgstr ""
+
+#: scripts/good_ending.gd
+msgid "In the books, Sinoi was deep in debt. It got so bad that the loan sharks took Itanema, his own daughter, and even Forway stopped helping him. He got lucky: Queen Neferteri helped him."
+msgstr ""
+
+#: scripts/good_ending.gd
+#, c-format
+msgid "You kept him fishing for %d day."
+msgid_plural "You kept him fishing for %d days."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
+msgstr[5] ""
+
+#: scripts/good_ending.gd
+msgid "Keep playing as long as you like. We truly appreciate it all. Spread the word!"
+msgstr ""
+
+#: scripts/good_ending.gd
+msgid "Keep playing"
+msgstr ""
+
+#: scripts/good_ending.gd
+#: scripts/main.gd
+msgid "Share"
+msgstr "شارك"
+
+#: scripts/good_ending.gd
+msgid "Read the series"
+msgstr ""
+
+#: scripts/good_ending.gd
+#: scripts/main.gd
+msgid "Sinoi the Fisherman"
+msgstr "Sinoi the Fisherman"
+
+#: scripts/good_ending.gd
+msgid "I kept Sinoi out of the loan sharks' hands all the way to 1025 A.G. Can you?"
+msgstr ""
+
 #: scripts/inn_screen.gd
 #: scripts/market_screen.gd
 #: scripts/play_map.gd
@@ -1578,17 +1632,9 @@ msgid "A Husband Out of This World"
 msgstr "A Husband Out of This World"
 
 #: scripts/main.gd
-msgid "Sinoi the Fisherman"
-msgstr "Sinoi the Fisherman"
-
-#: scripts/main.gd
 #: scripts/support_screen.gd
 msgid "Support us"
 msgstr "ادعمنا"
-
-#: scripts/main.gd
-msgid "Share"
-msgstr "شارك"
 
 #: scripts/main.gd
 msgid "GitHub"
@@ -2675,10 +2721,6 @@ msgstr "يُشغَّل %s (تكرار)"
 #, c-format
 msgid "Played %s"
 msgstr "شُغِّل %s"
-
-#: scripts/support_screen.gd
-msgid "The cast of A Husband Out of This World, bowing under the title"
-msgstr "شخصيات A Husband Out of This World تنحني تحت العنوان"
 
 #: scripts/support_screen.gd
 msgid "Read it free"

@@ -86,5 +86,31 @@ func _ready() -> void:
 	print("SMOKE trip pauses under a panel")
 	trip.queue_free()
 	await get_tree().process_frame
+	# Made it to 1025 A.G. (issue #321): the map opens the good ending, once.
+	save.data.play.trip = {}
+	save.data.play.day = GoodEnding.day()
+	save.data.play.made_it = 0
+	await _open_map_and_see("good_ending.tscn", "the map on Asa 1st, 1025 A.G. opens the good ending")
+	if int(save.data.play.made_it) != GoodEnding.day():
+		print("SCRIPT ERROR: the good ending must be marked as shown")
+	await _open_map_and_see("play_map.tscn", "after that the map stays the map")
+	print("SMOKE good ending once")
 	print("SMOKE OK %d screens" % scenes.size())
 	get_tree().quit()
+
+
+func _open_map_and_see(wanted: String, label: String) -> void:
+	var cur := get_tree().current_scene
+	if cur != null and cur != self and is_instance_valid(cur):
+		cur.queue_free()
+	var m: Node = load("res://scenes/play_map.tscn").instantiate()
+	get_tree().root.add_child(m)
+	get_tree().current_scene = m
+	for i in FRAMES:
+		await get_tree().process_frame
+	var now := get_tree().current_scene
+	if now == null or not now.scene_file_path.ends_with(wanted):
+		print("SCRIPT ERROR: %s (got %s)" % [label, now.scene_file_path if now != null else "nothing"])
+	if now != null and is_instance_valid(now):
+		now.queue_free()
+	await get_tree().process_frame
