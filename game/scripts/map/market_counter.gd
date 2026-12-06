@@ -93,14 +93,19 @@ static func _fit_anywhere(bag: Backpack, piece: Dictionary, turns: Array) -> boo
 
 
 ## Moves `piece` from `from` into `to`: at `cell` turned `rot` when given and
-## it fits there, else wherever it first fits. Returns the piece as it is in
-## `to`, or {} (and nothing moved) if there's no room.
+## it fits there, else (a backpack in tabs) wherever it first fits in that
+## cell's tab, else wherever it first fits. Returns the piece as it is in
+## `to`, or {} (and nothing moved) if there's no room. A tab's top-left cell
+## works as "into this tab" (issues #307, #309).
 static func carry(from: Backpack, piece: Dictionary, to: Backpack, cell := Vector2i(-1, -1), rot := -1) -> Dictionary:
 	var moved := to.add_to_hand(str(piece.item), int(piece.rot) if rot < 0 else rot, piece.get("data", {}))
 	for k in piece:
 		if not ["id", "item", "rot", "cell", "data"].has(k):
 			moved[k] = piece[k]
 	var placed := cell.x >= 0 and to.place(moved, cell)
+	if not placed and cell.x >= 0 and to.page_rows > 0:
+		var spot := to.first_fit_in(moved, to.page_of(cell))
+		placed = spot.x >= 0 and to.place(moved, spot)
 	if not placed:
 		var turns := [int(moved.rot)]
 		for t in 4:
@@ -120,7 +125,7 @@ static func carry(from: Backpack, piece: Dictionary, to: Backpack, cell := Vecto
 func fish_price(piece: Dictionary) -> int:
 	var data: Dictionary = (piece.get("data", {}) as Dictionary).duplicate()
 	data["fish"] = str(data.get("fish", piece.item))
-	return Market.price(data, place, day, Skills.market_bonus(save))
+	return Market.price_today(save, data, place)
 
 
 ## What a piece of gear costs.
@@ -334,7 +339,9 @@ func all_fish_up() -> int:
 ## Picks a bigger backpack (or puts it back when it's the one picked).
 func pick_bag(id: String) -> String:
 	if id == bag_id:
-		return _resize(_start_size, "")
+		# Back to his own bag, with the saddlebags as the Egua stands now
+		# (bought or sold since the bag was picked: issue #309).
+		return _resize(Bags.size_of(Bags.current(save.play)) + Vector2i(0, _rows_after()), "")
 	var b := Bags.entry(id)
 	if b.is_empty() or not Bags.better(save.play).has(b):
 		return TranslationServer.translate("Not sold here")

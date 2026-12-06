@@ -64,5 +64,27 @@ func _ready() -> void:
 	print("SMOKE map pop-ups %d" % opened)
 	map.queue_free()
 	await get_tree().process_frame
+	# A panel over the fishing screen (a fish chip's pop-up, an explainer)
+	# pauses the fight, and closing it lets it go on (issue #309).
+	save.data.location = "Sanbi"
+	Trip.start(save.data, "Sanbi", {"kind": "shore", "spot": "sanbi_docks"}, false)
+	var trip: Node = load("res://scenes/trip.tscn").instantiate()
+	get_tree().root.add_child(trip)
+	get_tree().current_scene = trip
+	for i in FRAMES:
+		await get_tree().process_frame
+	trip._stage.held = false
+	var panel := ExplainDialog.show_for(trip, {"title": "test"})
+	await get_tree().process_frame
+	if not trip._stage.held:
+		print("SCRIPT ERROR: a panel over the fight must pause it")
+	panel.close()
+	for i in 3:
+		await get_tree().process_frame
+	if trip._stage.held:
+		print("SCRIPT ERROR: closing the panel must let the fight go on")
+	print("SMOKE trip pauses under a panel")
+	trip.queue_free()
+	await get_tree().process_frame
 	print("SMOKE OK %d screens" % scenes.size())
 	get_tree().quit()

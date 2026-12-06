@@ -338,9 +338,17 @@ func _test_tabs() -> void:
 	var b := view.bag.add_to_hand("sabala")
 	view.bag.place(b, Vector2i(0, 4))
 	_check(view.piece_under(view.grid_rect().position + Vector2(8, 8)) == b, "the open tab's pieces are under the finger")
-	# Drag a piece onto tab 3: it goes in that tab's first free spot.
+	# A top-row piece slid sideways stays in its tab, though it floats over
+	# the tab bar (issue #309).
+	var slide_from := view.piece_origin(b) + Vector2(8, 8)
+	_mouse(view, slide_from, true)
+	for i in range(1, 9):
+		_motion(view, slide_from + Vector2(16.0 * i / 8.0, 0))
+	_mouse(view, slide_from + Vector2(16, 0), false)
+	_check(view.bag.page_of(b.cell) == 1 and b.cell == Vector2i(1, 4), "a top-row piece slid one cell stays in its tab (got %s)" % str(b.cell))
+	# Drag a piece onto tab 3 (the finger on the tab): it goes in that tab's first free spot.
 	var from := view.piece_origin(b) + Vector2(8, 8)
-	var to := view.tab_rect(2).get_center() - BackpackView.LIFT
+	var to := view.tab_rect(2).get_center()
 	_mouse(view, from, true)
 	for i in range(1, 9):
 		_motion(view, from.lerp(to, i / 8.0))
@@ -350,7 +358,7 @@ func _test_tabs() -> void:
 	view.page = 0
 	var c := view.bag.add_to_hand("sabala")
 	from = view.piece_origin(c) + Vector2(8, 8)
-	to = view.tab_rect(1).get_center() - BackpackView.LIFT
+	to = view.tab_rect(1).get_center()
 	_mouse(view, from, true)
 	for i in range(1, 9):
 		_motion(view, from.lerp(to, i / 8.0))

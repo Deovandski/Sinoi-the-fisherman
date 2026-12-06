@@ -96,12 +96,18 @@ static func price(catch_data: Dictionary, place: String, day: int, barter := 1.0
 	return maxi(1, roundi(value * factor(place, fish) * swing(day, place, fish) * barter))
 
 
+## What a catch sells for at `place` today, with Sinoi's Bartering and his
+## inn's market buff (one source for the market, its counter, the
+## explainers and the fish pop-up; issue #309).
+static func price_today(save: Dictionary, catch_data: Dictionary, place: String) -> int:
+	return price(catch_data, place, int(save.get("play", {}).get("day", 1)), Skills.market_bonus(save))
+
+
 ## Sells `pieces` of `bag` at `place`: pearls into the save (less Forway's
 ## share while Sinoi owes Forway, issue #84), the fish out of the bag, and
 ## each sale's pearls into its catch log entry and the journal. Returns
 ## {"earned": the sale, "kept": what he got, "forway": what Forway took}.
 static func sell(save: Dictionary, bag: Backpack, pieces: Array, place: String) -> Dictionary:
-	var day := int(save.get("play", {}).get("day", 1))
 	var total := 0
 	var sold := 0
 	for piece in pieces:
@@ -115,7 +121,7 @@ static func sell(save: Dictionary, bag: Backpack, pieces: Array, place: String) 
 		if not data.has("fish"):
 			data = data.duplicate()
 			data["fish"] = fish
-		var p := price(data, place, day, Skills.market_bonus(save))
+		var p := price_today(save, data, place)
 		total += p
 		bag.remove(piece)
 		for c in save.get("catches", []):

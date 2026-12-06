@@ -160,7 +160,7 @@ static func fish(save: Dictionary, place: String, p: Dictionary) -> Dictionary:
 	if Market.has_market(place):
 		var d := data.duplicate()
 		d["fish"] = id
-		var price := Market.price(d, place, int(save.get("play", {}).get("day", 1)), Skills.market_bonus(save))
+		var price := Market.price_today(save, d, place)
 		if price <= 0:
 			rows.append([TranslationServer.translate("Here"), TranslationServer.translate("not wanted")])
 		else:
