@@ -17,6 +17,7 @@ This folder is the foundation the game is built on. Deovandski Skibinski Junior 
 | [11 — More fight-box modes](11-more-modes.md): research on 18 mobile games and Deovandski's own mini-games, 24 proposed modes (a Flappy Bird style run and a lane runner first), the order to prototype | Proposal, Dec 3, 2026 |
 | [12 — Inspired by](12-inspired-by.md): every game and work the ideas come from, and what we took from each | Kept up to date |
 | [13 — Land games and fish games](13-land-games.md): the two kinds of minigames, land games built on fish games' code, the first six, the debug screens | Proposal and prototype, Dec 4, 2026 |
+| [14 — One touch language](14-touch-standard.md): no help text on the intro card, six kinds of touch with the same feedback in every mode, a CPU player for the preview, the Debug playtest and stress tests; [the options page](research/2026-12-06-333-touch-standard/index.html) | Decisions, Dec 6, 2026 |
 
 Related: [illustrator brief](../art/illustrator-brief.md), [building](../BUILDING.md), [save format](../SAVE_FORMAT.md).
 

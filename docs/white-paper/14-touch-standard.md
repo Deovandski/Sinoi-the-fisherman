@@ -1,0 +1,68 @@
+# 14 — One touch language for every mini-game
+
+Decided December 6, 2026 ([#333](https://github.com/Deovandski/Sinoi-the-fisherman/issues/333)). Research by Deovandski and Claude.
+
+**The options page**, with the captures and the looping previews rendered by the game, is kept in this repo for anyone researching it later: [research/2026-12-06-333-touch-standard/](research/2026-12-06-333-touch-standard/index.html) ([open it rendered](https://htmlpreview.github.io/?https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/docs/white-paper/research/2026-12-06-333-touch-standard/index.html), or open `index.html` from a clone). Its `capture.gd` is the script that made the pictures.
+
+![The four touch-feedback states in the fight box: a gap mode off target (red ring with an arrow) and on target (green with a tick), a no-gap slide off target (a big red ring under the finger), and a tap mode's corner arrows round the next note](research/2026-12-06-333-touch-standard/fb_follow_off.png)
+
+## The problem
+
+Every fight-box mode (and every land game, [chapter 13](13-land-games.md)) opened with a card of help text. Deovandski: "Nobody reads that shit. We need to come up with an universal explainer... Also an universal ux methodology." Players should learn a mode by seeing it, and every mode should tell the finger where to go the same way.
+
+## The decision
+
+**No help text on the intro card.** Only the mode's name stays. The card shows, from left to right:
+1. **The touch helper:** a small looping picture of the mode's kind of touch, the same picture for every mode of that kind.
+2. **A divider.**
+3. **The CPU playing the mode:** the real mode, played by its own CPU player on a seeded loop of about 2.5 seconds, on its own small pad drawn at 1x, with no sound and no score.
+
+Under the box, a pulsing finger shows where to touch to start; "Touch under the box to start" goes. When a fish's fight moves to its next section, the red banner shows the helper instead of "Finger under the box". The hint text stays in `fight_modes.json` for screen readers (Godot's support is still experimental) and for the Debug touch test.
+
+**The finger is drawn in code, for good** (Deovandski: no art for it, so art and code-drawn pictures never mix and every tweak stays in one place). It isn't in the illustrator brief.
+
+## Six kinds of touch
+
+Each mode names its `kind` in `fight_modes.json` and reports where fingers should be (`targets()`; Slide Guide already had a `target()`). The fight box draws the feedback from that, the same for every mode:
+
+| Kind | What the player does | What the box shows | Modes |
+| --- | --- | --- | --- |
+| **Follow** (gap) | Drags a cursor that sits 40 px above the finger onto a moving target | A thick line from the finger to the cursor. Off target: red, with an arrow in the ring pointing at the target. On target: green, with a tick | Slide Guide, Wake Trail, Twin Drift, Line Guard |
+| **Slide** (no gap) | Drags right under the finger: a slider, a disc, a lane, a trace | A bigger ring under the finger: red with an arrow when off, nothing extra when right | Reel Spin, Deep Drop, Coral Spiral, Depth Lane, Ice Jig, Knot Tying, Slingshot Cast |
+| **Tap** a spot | Taps where something is | No red or green: four arrows at the corners of each spot to tap, pointing at its centre | Beat Notes, Tap Tempo, Shadow Taps, Crab Thieves, Tire It Out |
+| **Timing** | Taps or holds anywhere; only *when* counts | The helper only; the mode's own picture (the aim, the ring) already says when. These modes drop their unused gap | Harpoon Swing, Spinning Snag, Scale Colours, Cast Length, Leap Run, Wave Ride |
+| **Swipe** | Flicks in a direction | A short fading trail behind the finger | River Run, Current Crossing, Reef Slide, Net Sweep, Weed Cut |
+| **Shake** | Shakes the phone (or rubs, with no motion sensor) | A shaking-phone helper; the rub fallback follows the Slide rule | Shake |
+
+The first three are Deovandski's rules. The other three came out of reading every mode's code: six modes ignore where the finger lands, though four of them still had the 40 px gap.
+
+**Not colour alone:** about 1 in 12 men can't tell red from green, so off target always has an arrow and on target a tick. The rings used to be gold for the left finger and green for the right (#242). Now they mean right or wrong, and which finger is which shows on the targets (as Twin Drift's squares already do).
+
+## One CPU player, three uses
+
+`CpuPlayer` wraps a mode's `autoplay()` (#168) with one skill dial from 0 to 10: reaction delay, aim wobble and the chance of a slip, scaled together.
+1. **The intro preview:** full skill, seeded, looping.
+2. **Debug playtest:** the touch test's Demo with a skill slider, to watch a clumsy player or a good one.
+3. **Stress test:** headless, every mode × difficulty 0, 5 and 10 × skill, giving catch rate and time to catch, as a table in Debug and a check in CI.
+
+21 of the 28 modes had an autoplay. Seven still needed one: Slide Guide, Wake Trail, Twin Drift, Reel Spin, Beat Notes, Tap Tempo and Shake.
+
+## Godot
+
+Nothing here comes near an engine limit. A second copy of a mode beside the fight costs next to nothing (modes are plain objects drawing lines and circles), and the `canvas_items` stretch draws everything at the phone's own resolution. The preview needs its own clipped area, mutes its sounds and restarts from a seed so the loop is the same every time.
+
+## The plan
+
+| PR | What |
+| --- | --- |
+| 1 · Touch standard | `kind` and `targets()` for every mode; the box draws red, green, arrows, corner arrows and swipe trails; Timing modes lose their gap |
+| 2 · CPU player | `CpuPlayer` with its skill dial; the seven missing autoplays; the tests play all 28 modes |
+| 3 · Intro card | Helper, divider and preview; the help text and "touch to start" words go; the section banner shows the helper |
+| 4 · Debug bots | A skill slider on the Demo; the stress-test screen and its headless run |
+
+## Where the ideas come from
+
+- **FLO** (mobile): a tick or a cross by the line, and a tapping hand when you're on the wrong side.
+- **WarioWare**: microgames of a few seconds taught by one word and the picture.
+- **Roblox's onboarding guide**: highlighting where to look beats describing it in text.
+- **The game accessibility guidelines**: no essential information by colour alone.

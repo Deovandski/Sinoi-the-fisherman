@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sinoi touch standard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a design proposal Deo decides from
+   IDEA the fight box itself: the page is the game's dark water, gold frame, green/red signals
+   PICTURE the four touch-feedback states captured from the game, then the six intro cards looping
+   COLOUR fight-box water #10202c ground, ink #eef6fa, gold #ffd166, green #06d6a0, red #ef476f
+   TYPE Pixelify Sans (the game's pixel look) + Inter
+   LAYOUT title and ask across the top, the four states in a full-width strip under it; phone: stacked 2x2 */
+:root{color-scheme:dark;--bg:#10202c;--deep:#0a1620;--panel:#16303f;--line:#3d6680;--ink:#eef6fa;--soft:#9fc3d6;--gold:#ffd166;--green:#06d6a0;--red:#ef476f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Pixelify Sans",Inter,sans-serif;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,50px);color:var(--gold)}
+h2{font-size:clamp(24px,3vw,32px);color:var(--gold);margin-bottom:10px}
+h3{font-size:20px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:var(--gold)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+img{max-width:100%;display:block;image-rendering:pixelated}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--deep);border-bottom:2px solid var(--gold)}
+.ask{font-size:18px;color:var(--ink);max-width:62ch;margin-top:14px}
+.ask b{color:var(--gold)}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
+.strip figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.strip figcaption{padding:10px 12px 12px;font-size:14px;color:var(--soft)}
+.strip figcaption b{display:block;color:var(--ink);font-size:15px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 7px;border-radius:3px;margin-inline-end:6px}
+.tag.r{background:var(--red);color:#1a0610}.tag.g{background:var(--green);color:#03231a}.tag.y{background:var(--gold);color:#2a1d00}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+@media(max-width:760px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="band top"><div class="wrap">
+  <h1>One touch language for every mini-game</h1>
+  <p class="ask">No more help text on the intro card. Every mode says <b>where your finger goes</b> the same way while you play, and its intro card <b>shows</b> the game: a touch helper on the left, the CPU playing it on the right. It all works in Godot today.</p>
+  <p class="ask"><b>Decided</b> by Deovandski on 2026-12-06 (<a href="https://github.com/Deovandski/Sinoi-the-fisherman/issues/333">#333</a>): every pick below, and the finger is drawn in code for good, never art.</p>
+  <div class="strip">
+    <figure><img src="fb_follow_off.png" alt="Slide Guide with a red cursor ring off the gold target, a thick red line down to the finger, and an arrow in the ring pointing at the target"><figcaption><b><span class="tag r">Off</span>Gap mode</b>Thick line to the finger. Red ring with an arrow pointing where to go.</figcaption></figure>
+    <figure><img src="fb_follow_on.png" alt="Slide Guide with the cursor ring on the target, the line and ring green with a tick"><figcaption><b><span class="tag g">On</span>Gap mode</b>On the target: line and ring turn green, with a tick.</figcaption></figure>
+    <figure><img src="fb_slide_off.png" alt="Deep Drop with a big red ring under the finger on the slider and an arrow pointing toward the safe spot"><figcaption><b><span class="tag r">Off</span>No gap</b>A bigger ring right under the finger, red only. Nothing extra when right.</figcaption></figure>
+    <figure><img src="fb_tap.png" alt="Beat Notes with numbered circles; four small gold arrows at the corners of circle 1 point at its centre, fainter ones round circle 2"><figcaption><b><span class="tag y">Tap</span>Tap mode</b>No red or green. Four corner arrows point into each spot to tap.</figcaption></figure>
+  </div>
+  <p class="note">Captured from the game at commit 703d09c with <code>capture.gd</code> (in this folder). The finger is drawn in code. The arrows are smaller than they'd ship.</p>
+</div></header>
+
+<style>
+.kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.kind{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:14px 16px}
+.kind.new{border-style:dashed}
+.kind h3{color:var(--gold)}
+.kind .rule{font-size:15px;margin-bottom:8px}
+.kind .modes{font-size:14px;color:var(--soft);margin:0}
+.kind .who{font-size:13px;color:var(--soft);margin-top:8px}
+@media(max-width:900px){.kinds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.kinds{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="wrap">
+  <h2>Six kinds of touch cover all 28 modes</h2>
+  <p>Your three rules cover the modes where <i>where</i> you touch matters. Going through every mode's code turned up three more kinds. Six modes ignore where the finger lands: only <i>when</i> you tap or let go counts, even though four of them still use the 40 px gap.</p>
+  <div class="kinds" id="kinds"></div>
+</div></section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.cards figure{margin:0;background:var(--deep);border:1px solid var(--line);border-radius:4px;padding:8px}
+.cards img{width:100%;height:auto;image-rendering:auto}
+.cards figcaption{font-size:14px;color:var(--soft);padding:8px 4px 2px}
+.cards figcaption b{color:var(--ink)}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.use{border-top:3px solid var(--gold);background:var(--panel);padding:12px 14px;border-radius:0 0 4px 4px}
+.use h3{font-size:18px}
+.use p{font-size:15px;margin:0}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" style="background:var(--deep)"><div class="wrap">
+  <h2>The intro card: helper | divider | the CPU playing</h2>
+  <p>The help text goes. The left side loops the touch helper for the mode's kind, the same picture everywhere. The right side is the real mode, played by its own CPU player on a seeded loop of about 2.5 seconds. Under the box, a pulsing finger shows where to touch to start. These loops were rendered by the game itself.</p>
+  <div class="cards" id="cards"></div>
+  <p class="note">Beat Notes and Slide Guide have no CPU player yet, so the test script used stand-ins (tap each note on time, sit on the ring). In the spike, the "touch to start" finger sits over the preview. The real card would put it in the band under the box.</p>
+  <div class="flow">
+    <div class="use"><h3>1 · Intro preview</h3><p>The CPU player at full skill, seeded, looping. No sound, no score.</p></div>
+    <div class="use"><h3>2 · Debug playtest</h3><p>Today's Demo button (#168), plus a skill slider: watch a clumsy player, a good one, or race them.</p></div>
+    <div class="use"><h3>3 · Stress test</h3><p>Headless: every mode × difficulty 0/5/10 × CPU skill. Catch rate and time to catch, as a table in Debug and a check in CI.</p></div>
+  </div>
+</div></section>
+
+<style>
+.decs{display:grid;gap:16px;margin-top:18px}
+.dec{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:16px 18px}
+.dec h3{color:var(--gold)}
+.dec .q{font-size:15px;color:var(--soft);margin-bottom:10px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.opt{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:10px 12px;font-size:15px}
+.opt.rec{border:2px solid var(--green)}
+.opt b{display:block;margin-bottom:3px}
+.opt .pick{font-size:13px;color:var(--green);font-weight:700}
+.opt .con{color:var(--soft);font-size:14px;margin-top:4px}
+</style>
+<section class="band"><div class="wrap">
+  <h2>Seven choices, as decided</h2>
+  <p>Nothing here hits a Godot limit. The choices are about feel, effort and how much each mode has to say about itself.</p>
+  <div class="decs" id="decs"></div>
+</div></section>
+
+<style>
+.plan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:12px 14px}
+.step h3{font-size:17px;color:var(--gold)}
+.step p{font-size:14px;margin:0;color:var(--ink)}
+.limits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.limits ul{margin:0;padding-inline-start:20px;font-size:15px}
+.limits li{margin-bottom:6px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:10px}
+th,td{text-align:start;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--gold);font-weight:600}
+td.c{text-align:center}
+.yes{color:var(--green)}.no{color:var(--red)}
+.scroll{overflow-x:auto}
+@media(max-width:900px){.plan{grid-template-columns:repeat(2,minmax(0,1fr))}.limits{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:5px 4px}}
+</style>
+<section class="band" style="background:var(--deep)"><div class="wrap">
+  <h2>Four PRs, in order</h2>
+  <div class="plan">
+    <div class="step"><h3>1 · Touch standard</h3><p>Each mode names its kind in <code>fight_modes.json</code> and reports where fingers should be (<code>targets()</code>). The fight box draws red, green or corner arrows from that, the same for all 28 modes and the 6 land games.</p></div>
+    <div class="step"><h3>2 · CPU player</h3><p>One <code>CpuPlayer</code> wraps a mode's autoplay with a skill level (reaction delay, aim wobble, slips). Write the 7 missing autoplays. The tests cover all 28.</p></div>
+    <div class="step"><h3>3 · Intro card</h3><p>Helper, divider, preview. The hint text and "Touch under the box" go. The red "next section" banner shows the helper instead of "Finger under the box".</p></div>
+    <div class="step"><h3>4 · Debug bots</h3><p>A skill slider on the Demo, and a stress-test screen with its table, plus a headless run for CI.</p></div>
+  </div>
+  <div class="limits">
+    <div>
+      <h3>Godot: no wall in sight</h3>
+      <ul>
+        <li>A second copy of a mode runs beside the fight. Modes are plain objects that draw with a few lines and circles, so it costs next to nothing.</li>
+        <li>With the <code>canvas_items</code> stretch the game already uses, everything is drawn at the phone's own resolution. A small or scaled preview stays sharp.</li>
+        <li>The preview needs its own clipped area: Leap Run's wave spilled outside it in the spike. It also mutes the preview's sounds and resets on a seed, so the loop is the same every time.</li>
+        <li>Godot's screen reader support is still experimental. Keeping the hint text as the card's accessibility description costs nothing and is ready when it matures.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Where the ideas come from</h3>
+      <ul>
+        <li><b>FLO</b> (mobile): a tick or a cross by the line, and a tapping hand when you're on the wrong side. That's your red/green, already shipped.</li>
+        <li><b>WarioWare</b>: microgames of a few seconds that teach with a word and the picture.</li>
+        <li><b>Roblox's onboarding guide</b>: highlighting where to look beats describing it in text.</li>
+        <li><b>Game accessibility guidelines</b>: no essential information by colour alone, hence the arrow and the tick.</li>
+      </ul>
+    </div>
+  </div>
+  <h3 style="margin-top:26px">All 28 modes, by kind</h3>
+  <div class="scroll"><table id="modes"><thead><tr><th>Mode</th><th>Kind</th><th>Gap</th><th>Fingers</th><th>CPU player</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<footer class="band" style="padding-block:22px"><div class="wrap"><p class="note" style="margin:0">Research by Deovandski and Claude, 2026-12-06. Sinoi the Fisherman, <a href="https://github.com/Deovandski/Sinoi-the-fisherman/issues/333">#333</a>. The white paper's summary: <a href="../../14-touch-standard.md">chapter 14</a>.</p></div></footer>
+
+<script>
+{
+const K={
+ follow:["Follow (gap)","Drag a cursor that sits 40 px above the finger onto a moving target.","Thick line to the finger. Red with an arrow toward the target, green with a tick on it.","Your rule"],
+ slide:["Slide (no gap)","Drag right under the finger: a slider, a disc, a lane, a trace.","A bigger ring under the finger, red with an arrow only when off. Nothing when right.","Your rule"],
+ tap:["Tap a spot","Tap where something is: notes, shadows, crabs, the drum.","No red or green. Four corner arrows point into each spot to tap.","Your rule"],
+ timing:["Timing","Tap or hold anywhere; only when counts.","The helper only (a finger pressing, a ring filling). No target to point at, and the gap can go.","New"],
+ swipe:["Swipe","Flick in a direction: change lane, scoop, cut, slide.","A short fading trail behind the finger, and an arrow on the helper.","New"],
+ shake:["Shake","Shake the phone (or rub, with no motion sensor).","A shaking-phone helper. The rub fallback uses the Slide rule.","New"]
+};
+const M=[["Slide Guide","follow",40,1,0],["Wake Trail","follow",40,1,0],["Twin Drift","follow",40,2,0],["Line Guard","follow",40,1,1],
+["Reel Spin","slide",0,1,0],["Deep Drop","slide",0,1,1],["Coral Spiral","slide",0,1,1],["Depth Lane","slide",0,1,1],["Ice Jig","slide",0,1,1],["Knot Tying","slide",0,1,1],["Slingshot Cast","slide",40,1,1],
+["Beat Notes","tap",0,2,0],["Tap Tempo","tap",0,2,0],["Shadow Taps","tap",0,2,1],["Crab Thieves","tap",0,2,1],["Tire It Out","tap",0,1,1],
+["Harpoon Swing","timing",40,1,1],["Spinning Snag","timing",40,1,1],["Scale Colours","timing",40,1,1],["Cast Length","timing",40,1,1],["Leap Run","timing",0,1,1],["Wave Ride","timing",0,1,1],
+["River Run","swipe",0,1,1],["Current Crossing","swipe",0,1,1],["Reef Slide","swipe",0,1,1],["Net Sweep","swipe",0,2,1],["Weed Cut","swipe",0,1,1],
+["Shake","shake",40,1,0]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("kinds").innerHTML=Object.entries(K).map(([k,v])=>{const ms=M.filter(m=>m[1]===k).map(m=>m[0]);return `<div class="kind${v[3]==="New"?" new":""}"><h3>${esc(v[0])}</h3><p class="rule">${esc(v[1])}</p><p class="rule"><b>Shows:</b> ${esc(v[2])}</p><p class="modes">${ms.length} ${ms.length===1?"mode":"modes"}: ${esc(ms.join(", "))}</p><p class="who">${v[3]==="New"?"New kind, proposed: see choice 5":"Your rule"}</p></div>`}).join("");
+document.querySelector("#modes tbody").innerHTML=M.map(m=>`<tr><td>${esc(m[0])}</td><td>${esc(K[m[1]][0])}</td><td>${m[2]?"40 px":"none"}</td><td class="c">${m[3]}</td><td class="${m[4]?"yes":"no"}">${m[4]?"has one":"needs one"}</td></tr>`).join("");
+const C=[["beat_notes","Beat Notes","Tap: corner arrows round a circle, the finger tapping"],["shadow_taps","Shadow Taps","Tap: the same helper, a different game"],["deep_drop","Deep Drop","Slide: the finger sliding with its ring"],["slide_guide","Slide Guide","Follow: the green line from finger to cursor"],["river_run","River Run","Swipe: a trail and an arrow"],["leap_hold","Leap Run","Timing: a hold ring filling"]];
+document.getElementById("cards").innerHTML=C.map(c=>`<figure><img src="${c[0]}.gif" alt="${esc(c[1])} intro card, looping: ${esc(c[2])} on the left, the CPU playing ${esc(c[1])} on the right" loading="lazy"><figcaption><b>${esc(c[1])}</b>: ${esc(c[2])}</figcaption></figure>`).join("");
+const D=[
+ ["1 · Where does “where it should be” come from?","The red arrow and the corner arrows need each mode to say where fingers belong.",[
+  ["A · Each mode says it: targets()",1,"Slide Guide already has a target(). Every mode adds one small function. It's exact, and it also gives the tests something to check.","28 small additions, done in PR 1."],
+  ["B · Borrow the CPU player's finger","Free for the 21 modes with autoplay.","The CPU picks one good spot, but a player may have several. The arrow would push them toward the CPU's choice."],
+  ["C · A, falling back to B","Fastest to ship.","Two sources of truth, and the arrows sometimes disagree with the rules."]]],
+ ["2 · How the preview is drawn","The card's right side is about 110 px; the real box is about 185 px.",[
+  ["A · Its own small pad at 1x",1,"What the spike did: the mode runs on a 110 px pad. Sharp, simple, and sprites stay true size.","Tuned in pixels, so it plays a touch faster or tighter than the real box."],
+  ["B · The real pad, drawn smaller","The exact game, shrunk by about 0.6.","Sharp lines thanks to the stretch mode, but fish and hero sprites shrink by an odd amount."],
+  ["C · The real box plays, behind a slim strip","Biggest and exact: the demo runs in the box itself, with the helper in a band.","Loses the left | divider | right banner you described."]]],
+ ["3 · The finger","Every helper and preview draws a finger.",[
+  ["A · Drawn in code, for good",1,"A pixel finger made of rectangles (as on this page). Deo: no art for it, so art and code-drawn pictures never mix, and every tweak stays in one place.","It looks like code art, on purpose."],
+  ["B · Illustrator art","What was first proposed alongside A: a sprite later.","Turned down: two kinds of picture to keep in step."]]],
+ ["4 · Red/green and the finger colours","About 1 in 12 men can't tell red from green, and today's rings are gold for the left finger and green for the right (#242).",[
+  ["A · Shape too: arrow when off, tick when on; finger identity moves to the targets",1,"Twin Drift's squares already carry gold and green, so the rings are free to mean right or wrong.","The rings stop telling the two fingers apart."],
+  ["B · Keep finger colours; only the line shows right or wrong","The least change.","A thin line is a weak signal, and still colour only."]]],
+ ["5 · The three new kinds","Timing (6 modes), Swipe (5) and Shake (1) aren't covered by your rules.",[
+  ["A · Helper only, plus a swipe trail",1,"Each gets its helper on the card. Swipes leave a short trail in play. Timing modes drop their unused gap.","Timing modes show nothing extra in play: their own picture (the aim, the ring) already says when."],
+  ["B · Treat them as Tap","Fewer pictures to learn.","There's no spot to point at, so the corner arrows would point at nothing."]]],
+ ["6 · What text stays","You said nobody reads it.",[
+  ["A · Only the mode's name stays",1,"The name is the title; the hint stays in the data for screen readers and the Debug touch test. \"Touch under the box to start\" becomes the pulsing finger.","The help is gone for players who did read it."],
+  ["B · No text at all","Purest.","Players can no longer name a mode (\"the crab one\")."],
+  ["C · Name, plus a ? that opens the hint","For the curious few.","One more button on a small card."]]],
+ ["7 · The CPU player's skill","For the Debug playtest and the stress test.",[
+  ["A · One skill dial, 0 to 10",1,"Reaction delay, aim wobble and slip chance scale together. Easy to read: \"skill 3 catches 40% at difficulty 7\".","Coarse: it can't model a player who's quick but sloppy."],
+  ["B · Three separate dials","Finer tuning.","Much more to read and to balance against."]]]
+];
+document.getElementById("decs").innerHTML=D.map(d=>`<div class="dec"><h3>${esc(d[0])}</h3><p class="q">${esc(d[1])}</p><div class="opts">${d[2].map(o=>o[1]===1?`<div class="opt rec"><span class="pick">Decided</span><b>${esc(o[0])}</b>${esc(o[2])}<div class="con">${esc(o[3])}</div></div>`:`<div class="opt"><b>${esc(o[0])}</b>${esc(o[1])}<div class="con">${esc(o[2])}</div></div>`).join("")}</div></div>`).join("");
+}
+</script>
+</body>
+</html>
