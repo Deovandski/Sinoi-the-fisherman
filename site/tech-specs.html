@@ -1,0 +1,773 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Languages: which translations are ready (lang.js reads it), and language links for search engines. -->
+  <!-- one-source:languages (tools/sync_site.py; from tools/i18n.py and i18n/) -->
+  <meta name="site-langs" content="">
+  <!-- /one-source:languages -->
+  <!-- First and not deferred: opens a translated page before this one paints (lang.js). -->
+  <script src="lang.js"></script>
+  <title>Tech Specs — Sinoi the Fisherman</title>
+  <meta name="description" content="How Sinoi the Fisherman works, and why: the build, the stack, one source, a game made of data, saves, translations, the offline app, pixels, tests, versions and the workflow, with flowcharts.">
+  <link rel="canonical" href="https://deovandski.github.io/Sinoi-the-fisherman/tech-specs.html">
+  <link rel="alternate" type="text/markdown" href="llms.txt" title="llms.txt">
+  <link rel="sitemap" type="application/xml" href="sitemap.xml">
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#10243a">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="nav-menu.css">
+  <link rel="stylesheet" href="pixel-loader.css">
+  <link rel="stylesheet" href="install-app.css">
+  <link rel="stylesheet" href="share-page.css">
+  <link rel="stylesheet" href="photo-viewer.css">
+  <link rel="stylesheet" href="flow-chart.css">
+  <link rel="stylesheet" href="tech-specs.css">
+  <!-- Not deferred: it keeps the browser's install offer even if it comes early (install-app.js). -->
+  <script src="install-app.js"></script>
+  <script src="settings.js" defer></script>
+  <script src="share-page.js" defer></script>
+  <script src="nav-menu.js" defer></script>
+</head>
+<body>
+  <!-- one-source:loader (tools/sync_site.py; edit tools/site_parts/loader.html and loader.json) -->
+  <!-- Loading screen (#32): covers the page until its scripts have laid it out. pixel-loader.css; sprite and words in tools/site_parts/loader.json. -->
+  <div class="pixel-loader" role="status" aria-label="Loading" data-pixel-loader>
+    <div class="pixel-loader__stage">
+      <p class="pixel-loader__bubble">Please wait a sec<span class="pixel-loader__dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></p>
+      <svg class="pixel-loader__sprite" viewBox="6 4 21 27" width="21" height="27" shape-rendering="crispEdges" aria-hidden="true"><rect x="10" y="4" width="1" height="1" fill="#111111"/><rect x="21" y="4" width="1" height="1" fill="#111111"/><rect x="9" y="5" width="1" height="1" fill="#111111"/><rect x="10" y="5" width="1" height="1" fill="#2b2b30"/><rect x="11" y="5" width="1" height="1" fill="#111111"/><rect x="20" y="5" width="1" height="1" fill="#111111"/><rect x="21" y="5" width="1" height="1" fill="#2b2b30"/><rect x="22" y="5" width="1" height="1" fill="#111111"/><rect x="8" y="6" width="1" height="1" fill="#111111"/><rect x="9" y="6" width="3" height="1" fill="#2b2b30"/><rect x="12" y="6" width="1" height="1" fill="#111111"/><rect x="19" y="6" width="1" height="1" fill="#111111"/><rect x="20" y="6" width="3" height="1" fill="#2b2b30"/><rect x="23" y="6" width="1" height="1" fill="#111111"/><rect x="8" y="7" width="1" height="1" fill="#111111"/><rect x="9" y="7" width="1" height="1" fill="#2b2b30"/><rect x="10" y="7" width="1" height="1" fill="#e88aa8"/><rect x="11" y="7" width="2" height="1" fill="#2b2b30"/><rect x="13" y="7" width="6" height="1" fill="#111111"/><rect x="19" y="7" width="3" height="1" fill="#2b2b30"/><rect x="22" y="7" width="1" height="1" fill="#e88aa8"/><rect x="23" y="7" width="1" height="1" fill="#111111"/><rect x="8" y="8" width="1" height="1" fill="#111111"/><rect x="9" y="8" width="1" height="1" fill="#2b2b30"/><rect x="10" y="8" width="1" height="1" fill="#e88aa8"/><rect x="11" y="8" width="11" height="1" fill="#2b2b30"/><rect x="22" y="8" width="1" height="1" fill="#e88aa8"/><rect x="23" y="8" width="1" height="1" fill="#111111"/><rect x="7" y="9" width="1" height="1" fill="#111111"/><rect x="8" y="9" width="16" height="1" fill="#2b2b30"/><rect x="24" y="9" width="1" height="1" fill="#111111"/><rect x="7" y="10" width="1" height="1" fill="#111111"/><rect x="8" y="10" width="1" height="1" fill="#2b2b30"/><rect x="9" y="10" width="2" height="1" fill="#111111"/><rect x="11" y="10" width="13" height="1" fill="#2b2b30"/><rect x="24" y="10" width="1" height="1" fill="#111111"/><rect x="8" y="11" width="2" height="1" fill="#111111"/><rect x="10" y="11" width="13" height="1" fill="#2b2b30"/><rect x="23" y="11" width="1" height="1" fill="#111111"/><rect x="8" y="12" width="1" height="1" fill="#111111"/><rect x="9" y="12" width="15" height="1" fill="#2b2b30"/><rect x="24" y="12" width="1" height="1" fill="#111111"/><rect x="8" y="13" width="1" height="1" fill="#111111"/><rect x="9" y="13" width="3" height="1" fill="#2b2b30"/><rect x="12" y="13" width="1" height="1" fill="#b6e04a"/><rect x="13" y="13" width="1" height="1" fill="#111111"/><rect x="14" y="13" width="4" height="1" fill="#2b2b30"/><rect x="18" y="13" width="1" height="1" fill="#b6e04a"/><rect x="19" y="13" width="1" height="1" fill="#111111"/><rect x="20" y="13" width="4" height="1" fill="#2b2b30"/><rect x="24" y="13" width="2" height="1" fill="#111111"/><rect x="8" y="14" width="1" height="1" fill="#111111"/><rect x="9" y="14" width="3" height="1" fill="#2b2b30"/><rect x="12" y="14" width="1" height="1" fill="#b6e04a"/><rect x="13" y="14" width="1" height="1" fill="#111111"/><rect x="14" y="14" width="4" height="1" fill="#2b2b30"/><rect x="18" y="14" width="1" height="1" fill="#b6e04a"/><rect x="19" y="14" width="1" height="1" fill="#111111"/><rect x="20" y="14" width="6" height="1" fill="#2b2b30"/><rect x="26" y="14" width="1" height="1" fill="#111111"/><rect x="8" y="15" width="1" height="1" fill="#111111"/><rect x="9" y="15" width="5" height="1" fill="#2b2b30"/><rect x="14" y="15" width="5" height="1" fill="#f4f4f4"/><rect x="19" y="15" width="7" height="1" fill="#2b2b30"/><rect x="26" y="15" width="1" height="1" fill="#111111"/><rect x="7" y="16" width="2" height="1" fill="#111111"/><rect x="9" y="16" width="4" height="1" fill="#2b2b30"/><rect x="13" y="16" width="3" height="1" fill="#f4f4f4"/><rect x="16" y="16" width="1" height="1" fill="#e88aa8"/><rect x="17" y="16" width="3" height="1" fill="#f4f4f4"/><rect x="20" y="16" width="6" height="1" fill="#2b2b30"/><rect x="26" y="16" width="1" height="1" fill="#111111"/><rect x="6" y="17" width="1" height="1" fill="#111111"/><rect x="7" y="17" width="3" height="1" fill="#bdbdbd"/><rect x="10" y="17" width="3" height="1" fill="#2b2b30"/><rect x="13" y="17" width="7" height="1" fill="#f4f4f4"/><rect x="20" y="17" width="3" height="1" fill="#2b2b30"/><rect x="23" y="17" width="3" height="1" fill="#bdbdbd"/><rect x="26" y="17" width="1" height="1" fill="#111111"/><rect x="7" y="18" width="4" height="1" fill="#111111"/><rect x="11" y="18" width="2" height="1" fill="#2b2b30"/><rect x="13" y="18" width="7" height="1" fill="#f4f4f4"/><rect x="20" y="18" width="2" height="1" fill="#2b2b30"/><rect x="22" y="18" width="1" height="1" fill="#111111"/><rect x="23" y="18" width="2" height="1" fill="#2b2b30"/><rect x="25" y="18" width="1" height="1" fill="#111111"/><rect x="7" y="19" width="1" height="1" fill="#111111"/><rect x="8" y="19" width="1" height="1" fill="#bdbdbd"/><rect x="9" y="19" width="2" height="1" fill="#111111"/><rect x="11" y="19" width="3" height="1" fill="#2b2b30"/><rect x="14" y="19" width="5" height="1" fill="#f4f4f4"/><rect x="19" y="19" width="3" height="1" fill="#2b2b30"/><rect x="22" y="19" width="1" height="1" fill="#111111"/><rect x="23" y="19" width="1" height="1" fill="#2b2b30"/><rect x="24" y="19" width="1" height="1" fill="#bdbdbd"/><rect x="25" y="19" width="1" height="1" fill="#111111"/><rect x="8" y="20" width="2" height="1" fill="#111111"/><rect x="10" y="20" width="15" height="1" fill="#2b2b30"/><rect x="25" y="20" width="1" height="1" fill="#111111"/><rect x="8" y="21" width="1" height="1" fill="#111111"/><rect x="9" y="21" width="4" height="1" fill="#2b2b30"/><rect x="13" y="21" width="7" height="1" fill="#f4f4f4"/><rect x="20" y="21" width="5" height="1" fill="#2b2b30"/><rect x="25" y="21" width="1" height="1" fill="#111111"/><rect x="8" y="22" width="1" height="1" fill="#111111"/><rect x="9" y="22" width="4" height="1" fill="#2b2b30"/><rect x="13" y="22" width="7" height="1" fill="#f4f4f4"/><rect x="20" y="22" width="5" height="1" fill="#2b2b30"/><rect x="25" y="22" width="1" height="1" fill="#111111"/><rect x="8" y="23" width="1" height="1" fill="#111111"/><rect x="9" y="23" width="4" height="1" fill="#2b2b30"/><rect x="13" y="23" width="7" height="1" fill="#f4f4f4"/><rect x="20" y="23" width="5" height="1" fill="#2b2b30"/><rect x="25" y="23" width="1" height="1" fill="#111111"/><rect x="8" y="24" width="1" height="1" fill="#111111"/><rect x="9" y="24" width="4" height="1" fill="#2b2b30"/><rect x="13" y="24" width="7" height="1" fill="#f4f4f4"/><rect x="20" y="24" width="5" height="1" fill="#2b2b30"/><rect x="25" y="24" width="1" height="1" fill="#111111"/><rect x="8" y="25" width="1" height="1" fill="#111111"/><rect x="9" y="25" width="4" height="1" fill="#2b2b30"/><rect x="13" y="25" width="7" height="1" fill="#f4f4f4"/><rect x="20" y="25" width="5" height="1" fill="#2b2b30"/><rect x="25" y="25" width="1" height="1" fill="#111111"/><rect x="9" y="26" width="1" height="1" fill="#111111"/><rect x="10" y="26" width="4" height="1" fill="#2b2b30"/><rect x="14" y="26" width="5" height="1" fill="#f4f4f4"/><rect x="19" y="26" width="4" height="1" fill="#2b2b30"/><rect x="23" y="26" width="2" height="1" fill="#111111"/><rect x="10" y="27" width="1" height="1" fill="#111111"/><rect x="11" y="27" width="4" height="1" fill="#2b2b30"/><rect x="15" y="27" width="3" height="1" fill="#f4f4f4"/><rect x="18" y="27" width="4" height="1" fill="#2b2b30"/><rect x="22" y="27" width="1" height="1" fill="#111111"/><rect x="10" y="28" width="1" height="1" fill="#111111"/><rect x="11" y="28" width="3" height="1" fill="#f4f4f4"/><rect x="14" y="28" width="4" height="1" fill="#2b2b30"/><rect x="18" y="28" width="3" height="1" fill="#f4f4f4"/><rect x="21" y="28" width="1" height="1" fill="#111111"/><rect x="10" y="29" width="1" height="1" fill="#111111"/><rect x="11" y="29" width="3" height="1" fill="#f4f4f4"/><rect x="14" y="29" width="4" height="1" fill="#2b2b30"/><rect x="18" y="29" width="3" height="1" fill="#f4f4f4"/><rect x="21" y="29" width="1" height="1" fill="#111111"/><rect x="11" y="30" width="10" height="1" fill="#111111"/></svg>
+      <span class="pixel-loader__shadow" aria-hidden="true"></span>
+    </div>
+  </div>
+  <script>
+    /* PixelLoader: lifts the cover once the page has laid out and its fonts are in (at most 1.5 s for fonts, 8 s in all),
+       and at once on a Back-button return. From Deovandski/Deovandski src/components/reusable/PixelLoader.astro. */
+    (function () {
+      var el = document.querySelector('[data-pixel-loader]');
+      if (!el) return;
+      var done = false;
+      function lift() {
+        if (done) return;
+        done = true;
+        el.classList.add('is-done');
+        el.removeAttribute('role');
+        setTimeout(function () { el.remove(); }, 400);
+      }
+      function ready() {
+        var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+        Promise.race([fonts, new Promise(function (r) { setTimeout(r, 1500); })]).then(function () {
+          // Two frames: the page's own scripts have laid it out and it has painted once.
+          requestAnimationFrame(function () { requestAnimationFrame(lift); });
+        });
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready);
+      else ready();
+      setTimeout(lift, 8000);
+      addEventListener('pageshow', function (e) { if (e.persisted) lift(); });
+    })();
+  </script>
+  <noscript><style>[data-pixel-loader]{display:none!important}</style></noscript>
+  <!-- /one-source:loader -->
+  <div class="wrap">
+    <!-- one-source:header (tools/sync_site.py; edit tools/site_parts/header.html) -->
+    <header class="top">
+      <a class="brand" href="./"><img src="./icon.png" alt=""><span class="brand__name" translate="no">Sinoi the Fisherman</span></a>
+      <!-- Main menu: a row of links, a drop-down on phones (nav-menu.css/.js; the list is tools/site_parts/nav.json). -->
+      <nav class="navmenu navmenu--end" aria-label="Main" data-navmenu>
+        <ul class="navmenu__row">
+          <li><a href="./play/">Play</a></li>
+          <li><a href="./#about">About</a></li>
+          <li><a href="./#install">Install</a></li>
+          <li><a href="./#saves">Saves</a></li>
+          <li><a href="./#docs">Docs</a></li>
+          <li><a href="./tech-specs.html" aria-current="page">Tech Specs</a></li>
+          <li><a href="./privacy.html">Privacy</a></li>
+          <li><a href="https://github.com/Deovandski/Sinoi-the-fisherman">GitHub</a></li>
+        </ul>
+        <details class="navmenu__drop">
+          <summary><span class="navmenu__here">Tech Specs</span><span class="navmenu__caret" aria-hidden="true">▾</span></summary>
+          <ul class="navmenu__list">
+            <li><a href="./play/">Play</a></li>
+            <li><a href="./#about">About</a></li>
+            <li><a href="./#install">Install</a></li>
+            <li><a href="./#saves">Saves</a></li>
+            <li><a href="./#docs">Docs</a></li>
+            <li><a href="./tech-specs.html" aria-current="page">Tech Specs</a></li>
+            <li><a href="./privacy.html">Privacy</a></li>
+            <li><a href="https://github.com/Deovandski/Sinoi-the-fisherman">GitHub</a></li>
+          </ul>
+        </details>
+      </nav>
+      <!-- The gear opens Settings (settings.js). Gear.astro in Deovandski/Deovandski-repo-template. -->
+      <button class="gear" id="gear" type="button" aria-haspopup="dialog" aria-controls="site-settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6a.5.5 0 0 0 .1-.6l-2-3.5a.5.5 0 0 0-.6-.2l-2.5 1a7.5 7.5 0 0 0-1.7-1l-.4-2.6a.5.5 0 0 0-.5-.5h-4a.5.5 0 0 0-.5.4l-.4 2.7c-.6.2-1.2.6-1.7 1l-2.5-1a.5.5 0 0 0-.6.2l-2 3.5a.5.5 0 0 0 .1.6L4.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6a.5.5 0 0 0-.1.6l2 3.5c.1.2.4.3.6.2l2.5-1c.5.4 1.1.8 1.7 1l.4 2.6c0 .3.2.5.5.5h4c.3 0 .5-.2.5-.4l.4-2.7c.6-.2 1.2-.6 1.7-1l2.5 1c.2.1.5 0 .6-.2l2-3.5a.5.5 0 0 0-.1-.6L19.4 13ZM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"/></svg></button>
+    </header>
+    <!-- Settings: the × (top right) or Esc closes it. Language names come from i18n/<lang>/meta.json. SettingsDialog.astro in Deovandski/Deovandski-repo-template. -->
+    <dialog id="site-settings" class="site-settings" aria-labelledby="site-settings-title">
+      <form method="dialog">
+        <div class="settings-head">
+          <h2 id="site-settings-title">Settings</h2>
+          <button class="settings-close" value="close" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4 6.4 5Z"/></svg></button>
+        </div>
+        <label class="setting"><span>Language</span>
+          <select data-setting="lang" translate="no">
+            <option value="en" lang="en">English</option>
+            <option value="zh" lang="zh-Hans">中文（简体）</option>
+            <option value="ja" lang="ja">日本語</option>
+            <option value="pt" lang="pt-BR">Português (Brasil)</option>
+            <option value="es" lang="es-ES">Español (España)</option>
+            <option value="ar" lang="ar">العربية</option>
+            <option value="ko" lang="ko">한국어</option>
+            <option value="ms" lang="ms-MY">Bahasa Melayu</option>
+            <option value="th" lang="th">ไทย</option>
+            <option value="de" lang="de-DE">Deutsch</option>
+            <option value="vi" lang="vi">Tiếng Việt</option>
+            <option value="it" lang="it">Italiano</option>
+            <option value="fr" lang="fr">Français</option>
+            <option value="hi" lang="hi">हिन्दी</option>
+            <option value="id" lang="id">Bahasa Indonesia</option>
+          </select>
+        </label>
+        <p class="setting-link"><a href="https://github.com/Deovandski/Sinoi-the-fisherman/issues/2">Want a language added?</a></p>
+        <div class="setting setting-app"><span>App</span>
+          <div class="settings-app">
+            <div class="install-app" data-install-app>
+              <span class="install-app__strings" hidden>
+                <span data-k="installed">You’re using the installed app.</span>
+                <span data-k="done">Installed! Open it from your home screen or app list.</span>
+                <span data-k="android">No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.</span>
+                <span data-k="ios">On iPhone or iPad: tap Share, then Add to Home Screen.</span>
+                <span data-k="other">To install it, open this page in Chrome, Edge or Samsung Internet. On iPhone or iPad: Share, then Add to Home Screen.</span>
+              </span>
+              <button type="button" class="install-app__btn" hidden>
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M11 3h2v9.6l3.3-3.3 1.4 1.4L12 16.4l-5.7-5.7 1.4-1.4 3.3 3.3V3Zm-6 15h14v2H5v-2Z"/></svg>
+                <span>Install app</span>
+              </button>
+              <a class="install-app__btn install-app__play" href="./play/" hidden>
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l12.5-7.5L7 4.5Z"/></svg>
+                <span>Play</span>
+              </a>
+              <p class="install-app__note" aria-live="polite"></p>
+            </div>
+            <!-- Share this page: only inside the installed app (share-page.js, #36). -->
+            <div class="share-page" data-share-page data-when="installed" hidden>
+              <span class="share-page__strings" hidden>
+                <span data-k="copied">Link copied. Paste it anywhere.</span>
+                <span data-k="failed">Couldn’t share it here. The address is {url}</span>
+              </span>
+              <button type="button" class="share-page__btn">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M18 16.1c-.8 0-1.5.3-2 .8l-7.1-4.2c.1-.2.1-.5.1-.7s0-.5-.1-.7L16 7.2c.5.5 1.2.8 2 .8 1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3c0 .2 0 .5.1.7L8 9.8C7.5 9.3 6.8 9 6 9c-1.7 0-3 1.3-3 3s1.3 3 3 3c.8 0 1.5-.3 2-.8l7.1 4.2c-.1.2-.1.4-.1.6 0 1.6 1.3 2.9 3 2.9s3-1.3 3-2.9-1.3-2.9-3-2.9Z"/></svg>
+                <span>Share this page</span>
+              </button>
+              <p class="share-page__note" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+        <div class="setting setting-debug"><span>Stats for nerds</span><a class="debug-btn" href="./debug/" translate="no">DEBUG</a></div>
+      </form>
+    </dialog>
+    <!-- /one-source:header -->
+    <!-- The Tech Specs page (issue #314): tools/site_parts/tech_specs.json, FlowCharts by tools/flow_chart.py. -->
+    <div class="specs">
+      <!-- one-source:tech-specs (tools/sync_site.py; edit tools/site_parts/tech_specs.json) -->
+      <header class="specs__head">
+        <p class="specs__kicker">Under the hood</p>
+        <h1>Tech Specs</h1>
+        <p class="specs__lede">You found the engine room. This is how Sinoi the Fisherman is put together: what builds it, what stays on your phone, how fourteen languages keep up, and why each piece is there. Flowcharts first, words second.</p>
+        <p>Want the live numbers for this exact build (commit, test count, translation progress, your browser's specs)? That's <a href="./debug/">Stats for nerds</a>. This page is the why. That one is the what.</p>
+        <ul class="specs__stats">
+          <li><b translate="no">15</b><span>languages</span></li>
+          <li><b translate="no">10</b><span>fish</span></li>
+          <li><b translate="no">28</b><span>fight-box modes</span></li>
+          <li><b translate="no">23</b><span>places on the map</span></li>
+          <li><b translate="no">24</b><span>test scripts</span></li>
+          <li><b translate="no">1,203</b><span>game strings to translate</span></li>
+          <li><b translate="no">36</b><span>save format version</span></li>
+          <li><b translate="no">0</b><span>servers, ads and in-app purchases</span></li>
+        </ul>
+        <nav class="specs__toc" aria-labelledby="specs-toc-h">
+          <h2 id="specs-toc-h">Specs sheet</h2>
+          <ol>
+            <li><a href="#big-picture">The big picture</a></li>
+            <li><a href="#stack">Stack, and why</a></li>
+            <li><a href="#one-source">One source</a></li>
+            <li><a href="#data">A game made of data</a></li>
+            <li><a href="#saves">Saves</a></li>
+            <li><a href="#translations">Translations</a></li>
+            <li><a href="#offline">The offline app</a></li>
+            <li><a href="#pixels">Touch and pixels</a></li>
+            <li><a href="#tests">Tests and checks</a></li>
+            <li><a href="#versions">Versions and history</a></li>
+            <li><a href="#ai-readers">AI readers and search engines</a></li>
+            <li><a href="#workflow">How the work gets done</a></li>
+          </ol>
+        </nav>
+      </header>
+      <section class="spec" id="big-picture" aria-labelledby="big-picture-h">
+        <p class="spec__n" aria-hidden="true" translate="no">SPEC 01</p>
+        <h2 id="big-picture-h">The big picture</h2>
+        <figure class="fc" data-across="">
+          <figcaption class="fc__title">From an idea to your phone</figcaption>
+          <div class="fc__box">
+            <ol class="fc__chain">
+              <li class="fc__item fc__item--start">
+                <div class="fc__node fc__node--start"><span class="fc__icon" aria-hidden="true">💡</span><b class="fc__t">Deo decides</b><span class="fc__x">an issue on GitHub, with the why</span></div>
+              </li>
+              <li class="fc__item fc__item--step">
+                <span class="fc__arrow" aria-hidden="true"></span>
+                <div class="fc__node fc__node--step"><span class="fc__icon" aria-hidden="true">🤖</span><b class="fc__t">Claude builds it</b><span class="fc__x">on its own branch, with tests</span></div>
+              </li>
+              <li class="fc__item fc__item--step">
+                <span class="fc__arrow" aria-hidden="true"></span>
+                <div class="fc__node fc__node--step"><span class="fc__icon" aria-hidden="true">🔍</span><b class="fc__t">Pull request</b><span class="fc__x">every test and check runs</span></div>
+              </li>
+              <li class="fc__item fc__item--step">
+                <span class="fc__arrow" aria-hidden="true"></span>
+                <div class="fc__node fc__node--step"><span class="fc__icon" aria-hidden="true">🎣</span><b class="fc__t">Deo plays it and merges</b></div>
+              </li>
+              <li class="fc__item fc__item--store">
+                <span class="fc__arrow" aria-hidden="true"></span>
+                <div class="fc__node fc__node--store"><span class="fc__sr">Saved to: </span><span class="fc__icon" aria-hidden="true">🌐</span><b class="fc__t">GitHub Pages</b><span class="fc__x">this website and the web game</span></div>
+              </li>
+              <li class="fc__item fc__item--end">
+                <span class="fc__arrow" aria-hidden="true"></span>
+                <div class="fc__node fc__node--start"><span class="fc__icon" aria-hidden="true">📱</span><b class="fc__t">You</b><span class="fc__x">in a browser, or installed</span></div>
+              </li>
+            </ol>
+          </div>
+        </figure>
+        <p>It's a game that runs entirely on your device, plus a <strong>static website</strong>. No server, no database, no accounts, no ads, no analytics. Your save stays on your phone or in your browser. GitHub hosts the website and the web game for free, and every change has a pull request that says why.</p>
+        <figure class="fc">
+          <figcaption class="fc__title">What happens on every push to main</figcaption>
+          <div class="fc__box">
+            <ol class="fc__chain">
+              <li class="fc__item fc__item--start">
+                <div class="fc__node fc__node--start"><b class="fc__t">Push to main</b><span class="fc__x">or a pull request: the same steps, without the deploy</span></div>
+              </li>
+              <li class="fc__item fc__item--step">
+                <span class="fc__arrow" aria-hidden="true"></span>
+                <div class="fc__node fc__node--step"><span class="fc__icon" aria-hidden="true">📦</span><b class="fc__t">Download Godot</b><span class="fc__x">kept in a cache between runs</span></div>
+              </li>
+              <li class="fc__item fc__item--step">
+                <span class="fc__arrow" aria-hidden="true"></span>
+                <div class="fc__node fc__node--step"><span class="fc__icon" aria-hidden="true">🧪</span><b class="fc__t">Run every test</b><span class="fc__x">the test scripts, then whole scenes: every screen opens, back goes back, going to the background saves, a new game starts right</span><code class="fc__c" translate="no">game/tests/</code></div>
+              </li>
+              <li class="fc__item fc__item--step">
+                <span class="fc__arrow" aria-hidden="true"></span>
+                <div class="fc__node fc__node--step"><span class="fc__icon" aria-hidden="true">🔁</span><b class="fc__t">Check every copy against its source</b><span class="fc__x">shared page parts, game strings, translations, the ideas log</span><code class="fc__c" translate="no">sync_site.py --check</code></div>
+              </li>
+              <li class="fc__item fc__item--step">
+                <span class="fc__arrow" aria-hidden="true"></span>
+                <div class="fc__node fc__node--step"><span class="fc__icon" aria-hidden="true">🔢</span><b class="fc__t">Work out the version</b><span class="fc__x">MAJOR.MINOR plus the pull requests merged since</span><code class="fc__c" translate="no">tools/version.py --stamp</code></div>
+              </li>
+              <li class="fc__item fc__item--step">
+                <span class="fc__arrow" aria-hidden="true"></span>
+                <div class="fc__node fc__node--step"><span class="fc__icon" aria-hidden="true">🎮</span><b class="fc__t">Export the web game</b><span class="fc__x">an installable app at /play/</span><code class="fc__c" translate="no">godot --export-release Web</code></div>
+              </li>
+              <li class="fc__item fc__item--step">
+                <span class="fc__arrow" aria-hidden="true"></span>
+                <div class="fc__node fc__node--step"><span class="fc__icon" aria-hidden="true">📴</span><b class="fc__t">Fake deploy</b><span class="fc__x">a new page on the first visit, and offline still works</span><code class="fc__c" translate="no">check_fresh_deploy.py</code></div>
+              </li>
+              <li class="fc__item fc__item--step">
+                <span class="fc__arrow" aria-hidden="true"></span>
+                <div class="fc__node fc__node--step"><span class="fc__icon" aria-hidden="true">📜</span><b class="fc__t">History numbers</b><span class="fc__x">for the version being built now</span><code class="fc__c" translate="no">site_history.py</code></div>
+              </li>
+              <li class="fc__item fc__item--step">
+                <span class="fc__arrow" aria-hidden="true"></span>
+                <div class="fc__node fc__node--step"><span class="fc__icon" aria-hidden="true">🤖</span><b class="fc__t">Text for AI readers</b><code class="fc__c" translate="no">build_llms_full.py</code></div>
+              </li>
+              <li class="fc__item fc__item--step">
+                <span class="fc__arrow" aria-hidden="true"></span>
+                <div class="fc__node fc__node--step"><span class="fc__icon" aria-hidden="true">🌐</span><b class="fc__t">The translated sites</b><code class="fc__c" translate="no">i18n.py build site</code></div>
+              </li>
+              <li class="fc__item fc__item--store">
+                <span class="fc__arrow" aria-hidden="true"></span>
+                <div class="fc__node fc__node--store"><span class="fc__sr">Saved to: </span><span class="fc__icon" aria-hidden="true">📊</span><b class="fc__t">stats.json</b><span class="fc__x">facts about this build, for Stats for nerds</span><code class="fc__c" translate="no">build_stats.py</code></div>
+              </li>
+              <li class="fc__item fc__item--decision">
+                <span class="fc__arrow" aria-hidden="true"></span>
+                <div class="fc__node fc__node--decision"><span class="fc__sr">Choice: </span><b class="fc__t">Main, and all green?</b></div>
+                <ul class="fc__branches" style="--fc-n: 2">
+                  <li class="fc__branch">
+                    <span class="fc__arrow" aria-hidden="true"></span>
+                    <span class="fc__label">Yes</span>
+                    <ol class="fc__chain">
+                      <li class="fc__item fc__item--end">
+                        <div class="fc__node fc__node--start"><b class="fc__t">Deployed</b><span class="fc__x">live on GitHub Pages</span></div>
+                      </li>
+                    </ol>
+                  </li>
+                  <li class="fc__branch">
+                    <span class="fc__arrow" aria-hidden="true"></span>
+                    <span class="fc__label">No</span>
+                    <ol class="fc__chain">
+                      <li class="fc__item fc__item--warn">
+                        <div class="fc__node fc__node--warn"><b class="fc__t">Nothing changes</b><span class="fc__x">the last good site stays up</span></div>
+                      </li>
+                    </ol>
+                  </li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+        </figure>
+        <p>The Android app has its own workflow: a debug APK for test phones on every change to the game, signed with a throwaway key made on the spot. No keystore, password or other secret is ever in the repository, and release builds are never made in CI.</p>
+      </section>
+      <section class="spec" id="stack" aria-labelledby="stack-h">
+        <p class="spec__n" aria-hidden="true" translate="no">SPEC 02</p>
+        <h2 id="stack-h">Stack, and why</h2>
+        <figure class="fc" data-across="">
+          <figcaption class="fc__title">What's under the hood</figcaption>
+          <div class="fc__box">
+            <ol class="fc__chain">
+              <li class="fc__item fc__item--step">
+                <div class="fc__node fc__node--step"><span class="fc__icon" aria-hidden="true">🎮</span><b class="fc__t">Godot 4.7</b><span class="fc__x">GDScript, the Compatibility renderer</span></div>
+              </li>
+              <li class="fc__item fc__item--step">
+                <span class="fc__arrow" aria-hidden="true"></span>
+                <div class="fc__node fc__node--step"><span class="fc__icon" aria-hidden="true">📋</span><b class="fc__t">Data files</b><span class="fc__x">JSON, one file per kind of thing</span></div>
+              </li>
+              <li class="fc__item fc__item--step">
+                <span class="fc__arrow" aria-hidden="true"></span>
+                <div class="fc__node fc__node--step"><span class="fc__icon" aria-hidden="true">🐍</span><b class="fc__t">Python tools</b><span class="fc__x">checks, translations, page parts, placeholder art</span></div>
+              </li>
+              <li class="fc__item fc__item--step">
+                <span class="fc__arrow" aria-hidden="true"></span>
+                <div class="fc__node fc__node--step"><span class="fc__icon" aria-hidden="true">📄</span><b class="fc__t">Plain HTML website</b><span class="fc__x">shared parts written in by a script</span></div>
+              </li>
+              <li class="fc__item fc__item--end">
+                <span class="fc__arrow" aria-hidden="true"></span>
+                <div class="fc__node fc__node--start"><span class="fc__icon" aria-hidden="true">⚙️</span><b class="fc__t">GitHub Actions and Pages</b></div>
+              </li>
+            </ol>
+          </div>
+        </figure>
+        <dl class="specs__why">
+          <dt>Godot 4.7 and GDScript</dt>
+          <dd>Free, no royalties, built for 2D pixel games, and its scenes and scripts are plain text, so every change reads well in a pull request. One project makes both the Android app and the web game. Godot 4.7's single-threaded web export runs on GitHub Pages without special headers.</dd>
+          <dt>What else was on the table</dt>
+          <dd>Unity (heavier, with more of the project in binary files), Defold (a small community), Flutter with Flame (app-like) and native Kotlin with libGDX (the most hand-written code). The comparison is in <a href="https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/docs/white-paper/01-research-analysis.md#engine-and-tech-stack">chapter 1 of the white paper</a>.</dd>
+          <dt>The Compatibility renderer</dt>
+          <dd>It's the one Godot's web export runs on, and it keeps older Android phones in the game too (Android 7.0 and up).</dd>
+          <dt>Data, not code</dt>
+          <dd>Fish, gear, places, fares, weather, markets and events live in <code translate="no">game/data/*.json</code>. Balancing the game means editing a number, not a script, and the website and the translations read the same files.</dd>
+          <dt>A plain HTML website</dt>
+          <dd>No framework and nothing to build for the pages themselves. The parts every page shares (header, footer, loading screen, Install app) live once in <code translate="no">tools/site_parts/</code>, and a script writes them into each page.</dd>
+          <dt>Open source</dt>
+          <dd>Decided at the start: the whole game, its tools and its design notes are in the open, under the MIT license. The world and its characters stay the series'.</dd>
+        </dl>
+      </section>
+      <section class="spec" id="one-source" aria-labelledby="one-source-h">
+        <p class="spec__n" aria-hidden="true" translate="no">SPEC 03</p>
+        <h2 id="one-source-h">One source</h2>
+        <figure class="fc">
+          <figcaption class="fc__title">Changing something that shows up in two places</figcaption>
+          <div class="fc__box">
+            <ol class="fc__chain">
+              <li class="fc__item fc__item--start">
+                <div class="fc__node fc__node--start"><span class="fc__icon" aria-hidden="true">✏️</span><b class="fc__t">Edit the one source</b><code class="fc__c" translate="no">credits.json, PRIVACY.md, AI-DISCLOSURE.md, tools/site_parts/</code></div>
+              </li>
+              <li class="fc__item fc__item--step">
+                <span class="fc__arrow" aria-hidden="true"></span>
+                <div class="fc__node fc__node--step"><span class="fc__icon" aria-hidden="true">🔁</span><b class="fc__t">Run the script</b><span class="fc__x">it writes every copy: pages, the game's data, the app's manifest</span><code class="fc__c" translate="no">python3 tools/sync_site.py</code></div>
+              </li>
+              <li class="fc__item fc__item--decision">
+                <span class="fc__arrow" aria-hidden="true"></span>
+                <div class="fc__node fc__node--decision"><span class="fc__sr">Choice: </span><b class="fc__t">CI: does every copy match?</b></div>
+                <ul class="fc__branches" style="--fc-n: 2">
+                  <li class="fc__branch">
+                    <span class="fc__arrow" aria-hidden="true"></span>
+                    <span class="fc__label">Yes</span>
+                    <ol class="fc__chain">
+                      <li class="fc__item fc__item--end">
+                        <div class="fc__node fc__node--start"><b class="fc__t">Ready to merge</b></div>
+                      </li>
+                    </ol>
+                  </li>
+                  <li class="fc__branch">
+                    <span class="fc__arrow" aria-hidden="true"></span>
+                    <span class="fc__label">No</span>
+                    <ol class="fc__chain">
+                      <li class="fc__item fc__item--warn">
+                        <div class="fc__node fc__node--warn"><b class="fc__t">The check fails</b><span class="fc__x">until the script is run and the result committed</span></div>
+                      </li>
+                    </ol>
+                  </li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+        </figure>
+        <p>Anything shown in two places comes from one source, never a pasted copy. The credits and the support text live in one file that the game, the home page and the app's description all read. The privacy policy and the AI disclosure are Markdown files that become pages. Every page's header, footer and loading screen are written in from one piece each. A copy that drifts is a bug waiting to happen, so CI refuses one.</p>
+      </section>
+      <section class="spec" id="data" aria-labelledby="data-h">
+        <p class="spec__n" aria-hidden="true" translate="no">SPEC 04</p>
+        <h2 id="data-h">A game made of data</h2>
+        <figure class="fc" data-across="">
+          <figcaption class="fc__title">Where a fish comes from</figcaption>
+          <div class="fc__box">
+            <ol class="fc__chain">
+              <li class="fc__item fc__item--start">
+                <div class="fc__node fc__node--start"><span class="fc__icon" aria-hidden="true">📚</span><b class="fc__t">The World Lore</b><span class="fc__x">a new fish is written into the series first</span></div>
+              </li>
+              <li class="fc__item fc__item--store">
+                <span class="fc__arrow" aria-hidden="true"></span>
+                <div class="fc__node fc__node--store"><span class="fc__sr">Saved to: </span><span class="fc__icon" aria-hidden="true">🐟</span><b class="fc__t">fish.json</b><span class="fc__x">its name, places, seasons, time of day and fight</span></div>
+              </li>
+              <li class="fc__item fc__item--step">
+                <span class="fc__arrow" aria-hidden="true"></span>
+                <div class="fc__node fc__node--step"><span class="fc__icon" aria-hidden="true">🌍</span><b class="fc__t">game_pot.py</b><span class="fc__x">pulls every name players see into the translations</span></div>
+              </li>
+              <li class="fc__item fc__item--end">
+                <span class="fc__arrow" aria-hidden="true"></span>
+                <div class="fc__node fc__node--start"><span class="fc__icon" aria-hidden="true">🎣</span><b class="fc__t">On the line</b><span class="fc__x">in every language</span></div>
+              </li>
+            </ol>
+          </div>
+        </figure>
+        <p>The game is a loop: better gear, better fish, more balls, more gear. Everything that loop runs on is data. A fish says where and when it bites (place, season, day or night) and how it fights; a place says what it costs to reach and what its market pays. Fish come from the #HusbandOutWorld World Lore, with Deo as their creator, and the series wins over anything written here.</p>
+        <p>The game keeps its own calendar and clock, moved by playing (fishing and travelling), never by the real clock. There's no idle progress, no offline earnings and no energy that comes back by waiting: energy is spent and restored by playing.</p>
+      </section>
+      <section class="spec" id="saves" aria-labelledby="saves-h">
+        <p class="spec__n" aria-hidden="true" translate="no">SPEC 05</p>
+        <h2 id="saves-h">Saves</h2>
+        <figure class="fc">
+          <figcaption class="fc__title">Opening a save</figcaption>
+          <div class="fc__box">
+            <ol class="fc__chain">
+              <li class="fc__item fc__item--start">
+                <div class="fc__node fc__node--start"><span class="fc__icon" aria-hidden="true">▶️</span><b class="fc__t">Open the game</b></div>
+              </li>
+              <li class="fc__item fc__item--store">
+                <span class="fc__arrow" aria-hidden="true"></span>
+                <div class="fc__node fc__node--store"><span class="fc__sr">Saved to: </span><span class="fc__icon" aria-hidden="true">💾</span><b class="fc__t">save.json</b><span class="fc__x">on your device: private app storage on Android, the browser's storage on the web</span><code class="fc__c" translate="no">user://save.json</code></div>
+              </li>
+              <li class="fc__item fc__item--decision">
+                <span class="fc__arrow" aria-hidden="true"></span>
+                <div class="fc__node fc__node--decision"><span class="fc__sr">Choice: </span><b class="fc__t">Which version is it?</b></div>
+                <ul class="fc__branches" style="--fc-n: 3">
+                  <li class="fc__branch">
+                    <span class="fc__arrow" aria-hidden="true"></span>
+                    <span class="fc__label">This one</span>
+                    <ol class="fc__chain">
+                      <li class="fc__item fc__item--end">
+                        <div class="fc__node fc__node--start"><b class="fc__t">Carry on</b></div>
+                      </li>
+                    </ol>
+                  </li>
+                  <li class="fc__branch">
+                    <span class="fc__arrow" aria-hidden="true"></span>
+                    <span class="fc__label">Older</span>
+                    <ol class="fc__chain">
+                      <li class="fc__item fc__item--step">
+                        <div class="fc__node fc__node--step"><b class="fc__t">Keep what still fits</b><span class="fc__x">pearls, catches, journal, settings</span></div>
+                      </li>
+                    </ol>
+                  </li>
+                  <li class="fc__branch">
+                    <span class="fc__arrow" aria-hidden="true"></span>
+                    <span class="fc__label">Damaged or newer</span>
+                    <ol class="fc__chain">
+                      <li class="fc__item fc__item--warn">
+                        <div class="fc__node fc__node--warn"><b class="fc__t">Put aside, not lost</b><span class="fc__x">copied to save.unreadable.json, then a fresh game</span></div>
+                      </li>
+                    </ol>
+                  </li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+        </figure>
+        <p>Saves are one JSON file on your device. Nothing is uploaded. <em>Export save</em> and <em>Import save</em> in Settings move it between phones and browsers, and an import that doesn't check out leaves your current save alone. The format is written down in <a href="https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/docs/SAVE_FORMAT.md">SAVE_FORMAT.md</a>.</p>
+        <dl class="specs__why">
+          <dt>No migrations until 1.0</dt>
+          <dd>Deo, 2026-12-02: "We can completely blow up the save mode and not have to worry about migrations and such until we hit V1 and launch." Every change to the format bumps its version; an older save keeps what still fits.</dd>
+          <dt>Locked at 1.0</dt>
+          <dd>From the launch on, the format only grows, and every change comes with a step that upgrades older saves.</dd>
+        </dl>
+      </section>
+      <section class="spec" id="translations" aria-labelledby="translations-h">
+        <p class="spec__n" aria-hidden="true" translate="no">SPEC 06</p>
+        <h2 id="translations-h">Translations</h2>
+        <figure class="fc">
+          <figcaption class="fc__title">One English sentence, fourteen more languages</figcaption>
+          <div class="fc__box">
+            <ol class="fc__chain">
+              <li class="fc__item fc__item--start">
+                <div class="fc__node fc__node--start"><span class="fc__icon" aria-hidden="true">🇬🇧</span><b class="fc__t">English</b><span class="fc__x">the only text anyone edits by hand</span></div>
+              </li>
+              <li class="fc__item fc__item--decision">
+                <span class="fc__arrow" aria-hidden="true"></span>
+                <div class="fc__node fc__node--decision"><span class="fc__sr">Choice: </span><b class="fc__t">Where is it?</b></div>
+                <ul class="fc__branches" style="--fc-n: 2">
+                  <li class="fc__branch">
+                    <span class="fc__arrow" aria-hidden="true"></span>
+                    <span class="fc__label">In the game</span>
+                    <ol class="fc__chain">
+                      <li class="fc__item fc__item--step">
+                        <div class="fc__node fc__node--step"><b class="fc__t">tr()</b><span class="fc__x">every string players see</span><code class="fc__c" translate="no">game_pot.py</code></div>
+                      </li>
+                      <li class="fc__item fc__item--store">
+                        <span class="fc__arrow" aria-hidden="true"></span>
+                        <div class="fc__node fc__node--store"><span class="fc__sr">Saved to: </span><b class="fc__t">messages.pot, then one .po per language</b><code class="fc__c" translate="no">game/i18n/</code></div>
+                      </li>
+                      <li class="fc__item fc__item--step">
+                        <span class="fc__arrow" aria-hidden="true"></span>
+                        <div class="fc__node fc__node--step"><b class="fc__t">Fonts cut to fit</b><span class="fc__x">only the characters the translations use</span><code class="fc__c" translate="no">game_fonts.py</code></div>
+                      </li>
+                    </ol>
+                  </li>
+                  <li class="fc__branch">
+                    <span class="fc__arrow" aria-hidden="true"></span>
+                    <span class="fc__label">On the website</span>
+                    <ol class="fc__chain">
+                      <li class="fc__item fc__item--step">
+                        <div class="fc__node fc__node--step"><b class="fc__t">Segments</b><span class="fc__x">each paragraph, keyed by its English</span></div>
+                      </li>
+                      <li class="fc__item fc__item--store">
+                        <span class="fc__arrow" aria-hidden="true"></span>
+                        <div class="fc__node fc__node--store"><span class="fc__sr">Saved to: </span><b class="fc__t">One store per language</b><code class="fc__c" translate="no">i18n/&lt;lang&gt;/</code></div>
+                      </li>
+                      <li class="fc__item fc__item--step">
+                        <span class="fc__arrow" aria-hidden="true"></span>
+                        <div class="fc__node fc__node--step"><b class="fc__t">Built at deploy</b><code class="fc__c" translate="no">site/&lt;lang&gt;/</code></div>
+                      </li>
+                    </ol>
+                  </li>
+                </ul>
+              </li>
+              <li class="fc__item fc__item--end">
+                <span class="fc__arrow" aria-hidden="true"></span>
+                <div class="fc__node fc__node--start"><b class="fc__t">Fifteen languages</b><span class="fc__x">as on husbandoutworld.com</span></div>
+              </li>
+            </ol>
+          </div>
+        </figure>
+        <p>The game and this website speak the series' languages: Chinese, Japanese, Portuguese, Spanish, Arabic, Korean, Malay, Thai, German, Vietnamese, Italian, French, Hindi and Indonesian, plus English. Claude translates them ahead of time, in batches; a sentence that changed shows in English until the next batch, so an English change never waits.</p>
+        <p>Names, places, coins and canon fish are written by sound where the script differs (Chinese, Japanese, Korean, Arabic, Thai, Hindi) and kept as in English elsewhere, spelled the way the series' glossaries spell them. Arabic runs right to left, so every screen is checked mirrored, and German, the longest, is the one that shows where text gets clipped.</p>
+      </section>
+      <section class="spec" id="offline" aria-labelledby="offline-h">
+        <p class="spec__n" aria-hidden="true" translate="no">SPEC 07</p>
+        <h2 id="offline-h">The offline app</h2>
+        <figure class="fc">
+          <figcaption class="fc__title">Opening the installed game</figcaption>
+          <div class="fc__box">
+            <ol class="fc__chain">
+              <li class="fc__item fc__item--start">
+                <div class="fc__node fc__node--start"><span class="fc__icon" aria-hidden="true">📱</span><b class="fc__t">Tap the icon</b></div>
+              </li>
+              <li class="fc__item fc__item--decision">
+                <span class="fc__arrow" aria-hidden="true"></span>
+                <div class="fc__node fc__node--decision"><span class="fc__sr">Choice: </span><b class="fc__t">Online?</b></div>
+                <ul class="fc__branches" style="--fc-n: 2">
+                  <li class="fc__branch">
+                    <span class="fc__arrow" aria-hidden="true"></span>
+                    <span class="fc__label">Yes</span>
+                    <ol class="fc__chain">
+                      <li class="fc__item fc__item--step">
+                        <div class="fc__node fc__node--step"><b class="fc__t">Ask the network first</b><span class="fc__x">a quick "not modified" when nothing changed</span></div>
+                      </li>
+                      <li class="fc__item fc__item--store">
+                        <span class="fc__arrow" aria-hidden="true"></span>
+                        <div class="fc__node fc__node--store"><span class="fc__sr">Saved to: </span><b class="fc__t">Saved copy refreshed</b></div>
+                      </li>
+                    </ol>
+                  </li>
+                  <li class="fc__branch">
+                    <span class="fc__arrow" aria-hidden="true"></span>
+                    <span class="fc__label">No</span>
+                    <ol class="fc__chain">
+                      <li class="fc__item fc__item--store">
+                        <div class="fc__node fc__node--store"><span class="fc__sr">Saved to: </span><b class="fc__t">Play from the saved copy</b><span class="fc__x">the whole game is saved on the first visit</span></div>
+                      </li>
+                    </ol>
+                  </li>
+                </ul>
+              </li>
+              <li class="fc__item fc__item--end">
+                <span class="fc__arrow" aria-hidden="true"></span>
+                <div class="fc__node fc__node--start"><b class="fc__t">Always the newest game</b><span class="fc__x">no "update ready" prompt</span></div>
+              </li>
+            </ol>
+          </div>
+        </figure>
+        <p>The web game installs like an app (from the home page or the game itself; both give the same app). Its offline helper asks the network first and uses its saved copy only when there's no connection, so after a deploy you get the new game straight away instead of last week's (issue #18). The fake-deploy check in CI proves it every time: it installs the game, fakes a deploy, and checks that the next visit gets the new game and that offline still works.</p>
+      </section>
+      <section class="spec" id="pixels" aria-labelledby="pixels-h">
+        <p class="spec__n" aria-hidden="true" translate="no">SPEC 08</p>
+        <h2 id="pixels-h">Touch and pixels</h2>
+        <figure class="fc" data-across="">
+          <figcaption class="fc__title">From 180 pixels wide to your screen</figcaption>
+          <div class="fc__box">
+            <ol class="fc__chain">
+              <li class="fc__item fc__item--start">
+                <div class="fc__node fc__node--start"><span class="fc__icon" aria-hidden="true">🖼️</span><b class="fc__t">180 × 320</b><span class="fc__x">the game is drawn at this size, portrait</span></div>
+              </li>
+              <li class="fc__item fc__item--step">
+                <span class="fc__arrow" aria-hidden="true"></span>
+                <div class="fc__node fc__node--step"><span class="fc__icon" aria-hidden="true">✖️</span><b class="fc__t">Whole-number scale</b><span class="fc__x">every pixel 3×, 4×, 5×: sharp, never blurry</span></div>
+              </li>
+              <li class="fc__item fc__item--step">
+                <span class="fc__arrow" aria-hidden="true"></span>
+                <div class="fc__node fc__node--step"><span class="fc__icon" aria-hidden="true">📐</span><b class="fc__t">ScreenFitter</b><span class="fc__x">grows the view to fill the rest of the screen</span></div>
+              </li>
+              <li class="fc__item fc__item--end">
+                <span class="fc__arrow" aria-hidden="true"></span>
+                <div class="fc__node fc__node--start"><span class="fc__icon" aria-hidden="true">👆</span><b class="fc__t">Laid out with anchors</b><span class="fc__x">nothing assumes exactly 180 wide</span></div>
+              </li>
+            </ol>
+          </div>
+        </figure>
+        <p>Pixel art only looks right when every pixel is the same size, so the game scales in whole steps with no smoothing, then grows the view to use the whole screen instead of leaving bars (issue #90).</p>
+        <p>It's touch first. The fight box needs at most two fingers of one hand (index and middle), and starts out playable with one. Android's back button and the browser's back go back a screen everywhere (issue #108).</p>
+      </section>
+      <section class="spec" id="tests" aria-labelledby="tests-h">
+        <p class="spec__n" aria-hidden="true" translate="no">SPEC 09</p>
+        <h2 id="tests-h">Tests and checks</h2>
+        <figure class="fc">
+          <figcaption class="fc__title">What has to pass before Deo sees a pull request as ready</figcaption>
+          <div class="fc__box">
+            <ol class="fc__chain">
+              <li class="fc__item fc__item--start">
+                <div class="fc__node fc__node--start"><b class="fc__t">Pull request opened</b></div>
+              </li>
+              <li class="fc__item fc__item--step">
+                <span class="fc__arrow" aria-hidden="true"></span>
+                <div class="fc__node fc__node--step"><span class="fc__icon" aria-hidden="true">🧪</span><b class="fc__t">Test scripts</b><span class="fc__x">saves, fights, the backpack, markets, loans, weather, translations and more</span><code class="fc__c" translate="no">godot -s res://tests/test_*.gd</code></div>
+              </li>
+              <li class="fc__item fc__item--step">
+                <span class="fc__arrow" aria-hidden="true"></span>
+                <div class="fc__node fc__node--step"><span class="fc__icon" aria-hidden="true">🎬</span><b class="fc__t">Scene checks</b><span class="fc__x">every screen opens with no script error; back goes back; the background saves and mutes; a new game starts with 25 pearls</span></div>
+              </li>
+              <li class="fc__item fc__item--step">
+                <span class="fc__arrow" aria-hidden="true"></span>
+                <div class="fc__node fc__node--step"><span class="fc__icon" aria-hidden="true">🔁</span><b class="fc__t">Copy checks</b><span class="fc__x">every generated file matches its source</span></div>
+              </li>
+              <li class="fc__item fc__item--decision">
+                <span class="fc__arrow" aria-hidden="true"></span>
+                <div class="fc__node fc__node--decision"><span class="fc__sr">Choice: </span><b class="fc__t">All green?</b></div>
+                <ul class="fc__branches" style="--fc-n: 2">
+                  <li class="fc__branch">
+                    <span class="fc__arrow" aria-hidden="true"></span>
+                    <span class="fc__label">Yes</span>
+                    <ol class="fc__chain">
+                      <li class="fc__item fc__item--end">
+                        <div class="fc__node fc__node--start"><b class="fc__t">Deo plays it</b></div>
+                      </li>
+                    </ol>
+                  </li>
+                  <li class="fc__branch">
+                    <span class="fc__arrow" aria-hidden="true"></span>
+                    <span class="fc__label">No</span>
+                    <ol class="fc__chain">
+                      <li class="fc__item fc__item--warn">
+                        <div class="fc__node fc__node--warn"><b class="fc__t">Fixed first</b></div>
+                      </li>
+                    </ol>
+                  </li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+        </figure>
+        <p>Claude writes most of the code, so the checks are there to catch Claude's mistakes before a player does. A change to how the game behaves comes with a test, and a bug found in review gets a test that would have caught it.</p>
+      </section>
+      <section class="spec" id="versions" aria-labelledby="versions-h">
+        <p class="spec__n" aria-hidden="true" translate="no">SPEC 10</p>
+        <h2 id="versions-h">Versions and history</h2>
+        <figure class="fc" data-across="">
+          <figcaption class="fc__title">Where a version number comes from</figcaption>
+          <div class="fc__box">
+            <ol class="fc__chain">
+              <li class="fc__item fc__item--start">
+                <div class="fc__node fc__node--start"><b class="fc__t">MAJOR.MINOR</b><span class="fc__x">set by hand, only when Deo asks</span></div>
+              </li>
+              <li class="fc__item fc__item--step">
+                <span class="fc__arrow" aria-hidden="true"></span>
+                <div class="fc__node fc__node--step"><b class="fc__t">+ merged pull requests</b><span class="fc__x">counted by the build since MAJOR.MINOR last changed</span></div>
+              </li>
+              <li class="fc__item fc__item--end">
+                <span class="fc__arrow" aria-hidden="true"></span>
+                <div class="fc__node fc__node--start"><b class="fc__t">The full version</b><span class="fc__x">stamped into the build, never written in the repository</span></div>
+              </li>
+            </ol>
+          </div>
+        </figure>
+        <p>Every version keeps its record on the <a href="./history.html">History page</a>: its dates, what was in it, its numbers and its screenshots. Deo, issue #232: "This is history in the making so I want to preserve the progress." A finished version's screenshots come from the game as it was then, checked out and run again, never retaken from today's code.</p>
+      </section>
+      <section class="spec" id="ai-readers" aria-labelledby="ai-readers-h">
+        <p class="spec__n" aria-hidden="true" translate="no">SPEC 11</p>
+        <h2 id="ai-readers-h">AI readers and search engines</h2>
+        <figure class="fc" data-across="">
+          <figcaption class="fc__title">What a crawler finds</figcaption>
+          <div class="fc__box">
+            <ol class="fc__chain">
+              <li class="fc__item fc__item--start">
+                <div class="fc__node fc__node--start"><span class="fc__icon" aria-hidden="true">🕷️</span><b class="fc__t">A crawler or an AI</b></div>
+              </li>
+              <li class="fc__item fc__item--store">
+                <span class="fc__arrow" aria-hidden="true"></span>
+                <div class="fc__node fc__node--store"><span class="fc__sr">Saved to: </span><b class="fc__t">sitemap.xml</b><span class="fc__x">every page and its translations</span></div>
+              </li>
+              <li class="fc__item fc__item--store">
+                <span class="fc__arrow" aria-hidden="true"></span>
+                <div class="fc__node fc__node--store"><span class="fc__sr">Saved to: </span><b class="fc__t">llms.txt</b><span class="fc__x">a short map of the site, written by hand</span></div>
+              </li>
+              <li class="fc__item fc__item--store">
+                <span class="fc__arrow" aria-hidden="true"></span>
+                <div class="fc__node fc__node--store"><span class="fc__sr">Saved to: </span><b class="fc__t">llms-full.txt</b><span class="fc__x">the text of every page, built at deploy</span></div>
+              </li>
+            </ol>
+          </div>
+        </figure>
+        <p>Every page has a description, a canonical link and a link to <code translate="no">llms.txt</code>, and each translation is listed for search engines once it's 90% done. Stats for nerds is the one page kept out of all of it on purpose.</p>
+      </section>
+      <section class="spec" id="workflow" aria-labelledby="workflow-h">
+        <p class="spec__n" aria-hidden="true" translate="no">SPEC 12</p>
+        <h2 id="workflow-h">How the work gets done</h2>
+        <figure class="fc">
+          <figcaption class="fc__title">Who does what</figcaption>
+          <div class="fc__box">
+            <ol class="fc__chain">
+              <li class="fc__item fc__item--start">
+                <div class="fc__node fc__node--start"><span class="fc__icon" aria-hidden="true">🧭</span><b class="fc__t">Deo</b><span class="fc__x">the idea, the design calls, and the architecture and system design: how the game, the website, saves, translations and the build fit together</span></div>
+              </li>
+              <li class="fc__item fc__item--step">
+                <span class="fc__arrow" aria-hidden="true"></span>
+                <div class="fc__node fc__node--step"><span class="fc__icon" aria-hidden="true">🔬</span><b class="fc__t">Research by Deovandski and Claude</b><span class="fc__x">Deo brings the games and what he wants from them; Claude looks them up</span><code class="fc__c" translate="no">docs/white-paper/</code></div>
+              </li>
+              <li class="fc__item fc__item--step">
+                <span class="fc__arrow" aria-hidden="true"></span>
+                <div class="fc__node fc__node--step"><span class="fc__icon" aria-hidden="true">🤖</span><b class="fc__t">Claude writes the code</b><span class="fc__x">under Deo's direction, one issue and one pull request at a time</span></div>
+              </li>
+              <li class="fc__item fc__item--end">
+                <span class="fc__arrow" aria-hidden="true"></span>
+                <div class="fc__node fc__node--start"><span class="fc__icon" aria-hidden="true">🎣</span><b class="fc__t">Deo plays it and merges</b><span class="fc__x">or sends it back</span></div>
+              </li>
+            </ol>
+          </div>
+        </figure>
+        <p>Every idea goes into the <a href="https://github.com/Deovandski/Sinoi-the-fisherman/tree/main/docs/white-paper">white paper</a>'s ideas log, including the ones that didn't make the cut, with the reason why. The music is Deo's, made with Suno; the art is placeholder until the illustrator draws over it. What's AI and what isn't is all in the <a href="./ai.html">AI disclosure</a>.</p>
+      </section>
+      <!-- /one-source:tech-specs -->
+      <p class="specs__foot"><a href="./">Back to the home page</a></p>
+    </div>
+    <!-- one-source:footer (tools/sync_site.py; edit tools/site_parts/footer.html) -->
+    <footer>
+      <p>No cookies, no analytics, no ads. <a href="./privacy.html">Privacy</a> · <a href="https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/LICENSE">License</a> · <a href="./ai.html">AI disclosure</a> · <a href="./llms.txt">llms.txt</a> · <a href="./llms-full.txt">llms-full.txt</a></p>
+      <p>Game code © Deovandski Skibinski Junior, MIT license. #HusbandOutWorld, its world and characters © Deovandski Skibinski Junior. A Husband Out of This World and #HusbandOutWorld are trademarks of Deovandski Skibinski Junior.</p>
+    </footer>
+    <!-- /one-source:footer -->
+  </div>
+  <!-- Every picture opens bigger here ("Pictures are clickable" in CLAUDE.md; photo-viewer.js). -->
+  <dialog id="photo-viewer" class="photo-viewer" aria-label="Picture">
+    <span class="pv-enlarge" hidden>Enlarge</span>
+    <button type="button" class="pv-close" aria-label="Close">×</button>
+    <button type="button" class="pv-prev" aria-label="Previous picture" hidden>‹</button>
+    <figure class="pv-fig"><img alt=""><figcaption class="pv-cap"><span class="pv-text"></span><time class="pv-date" hidden></time></figcaption></figure>
+    <button type="button" class="pv-next" aria-label="Next picture" hidden>›</button>
+  </dialog>
+  <script src="photo-viewer.js" defer></script>
+</body>
+</html>

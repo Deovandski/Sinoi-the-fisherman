@@ -35,6 +35,9 @@ and is rebuilt from:
     history      the same file: every version, newest first, with what was in
                  it, its numbers (tools/site_history.py) and its screenshots
                  (history.html)
+    tech-specs   tools/site_parts/tech_specs.json: the Tech Specs page, its
+                 flowcharts drawn by tools/flow_chart.py and its stats counted
+                 from the repo (tech-specs.html, issue #314)
 Outside the pages it also writes "description" into the summary line of
 site/llms.txt (the "> " line under the title), "tagline" into
 config/description in game/project.godot. (The game's AI info button opens
@@ -52,10 +55,14 @@ import pathlib
 import re
 import sys
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import flow_chart  # noqa: E402  (tools/flow_chart.py, the reusable FlowChart)
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 # Every page with shared pieces, and its {root}: the way back to site/.
-PAGES = {"index.html": "./", "privacy.html": "./", "ai.html": "./", "history.html": "./", "debug/index.html": "../"}
+PAGES = {"index.html": "./", "privacy.html": "./", "ai.html": "./", "history.html": "./", "tech-specs.html": "./",
+         "debug/index.html": "../"}
 PARTS = ROOT / "tools/site_parts"
 
 
@@ -342,9 +349,57 @@ def piece_ai() -> str:
     return markdown_html((ROOT / "AI-DISCLOSURE.md").read_text(encoding="utf-8"))
 
 
+def tech_specs_stats() -> dict:
+    """The Tech Specs page's numbers, counted, never typed (issue #314). Most come from the newest version's stats in
+    history.json, which CI counts again before every deploy; the rest are read from the files themselves."""
+    st = dict(history()[-1].get("stats", {}))
+    pot = (ROOT / "game/i18n/messages.pot").read_text(encoding="utf-8")
+    st["strings"] = len(re.findall(r"^msgid ", pot, re.M)) - 1   # every msgid but the empty header
+    m = re.search(r"const VERSION := (\d+)", (ROOT / "game/scripts/autoload/save_manager.gd").read_text(encoding="utf-8"))
+    st["save_version"] = int(m.group(1)) if m else 0
+    st["zero"] = 0
+    return st
+
+
+def piece_tech_specs() -> str:
+    """The Tech Specs page (issue #314): tools/site_parts/tech_specs.json, with FlowCharts (tools/flow_chart.py)."""
+    data = json.loads((PARTS / "tech_specs.json").read_text(encoding="utf-8"))
+    st = tech_specs_stats()
+    e = lambda t: html.escape(t, quote=False)
+    out = ['<header class="specs__head">',
+           f'  <p class="specs__kicker">{e(data["kicker"])}</p>',
+           f'  <h1>{e(data["title"])}</h1>',
+           f'  <p class="specs__lede">{e(data["lede"])}</p>',
+           f'  <p>{data["intro"]}</p>',
+           '  <ul class="specs__stats">']
+    for key, label in data["stats"]:
+        if key in st:
+            out.append(f'    <li><b translate="no">{st[key]:,}</b><span>{e(label)}</span></li>')
+    out += ["  </ul>", '  <nav class="specs__toc" aria-labelledby="specs-toc-h">',
+            f'    <h2 id="specs-toc-h">{e(data["toc_title"])}</h2>', "    <ol>"]
+    out += [f'      <li><a href="#{s["id"]}">{e(s["title"])}</a></li>' for s in data["specs"]]
+    out += ["    </ol>", "  </nav>", "</header>"]
+    for n, spec in enumerate(data["specs"], 1):
+        out += [f'<section class="spec" id="{spec["id"]}" aria-labelledby="{spec["id"]}-h">',
+                f'  <p class="spec__n" aria-hidden="true" translate="no">SPEC {n:02d}</p>',
+                f'  <h2 id="{spec["id"]}-h">{e(spec["title"])}</h2>']
+        for block in spec["body"]:
+            if "chart" in block:
+                out.append(indent(flow_chart.render(block["chart"]), "  "))
+            elif "p" in block:
+                out.append(f'  <p>{block["p"]}</p>')
+            elif "why" in block:
+                out.append('  <dl class="specs__why">')
+                for term, why in block["why"]:
+                    out += [f"    <dt>{e(term)}</dt>", f"    <dd>{why}</dd>"]
+                out.append("  </dl>")
+        out.append("</section>")
+    return "\n".join(out)
+
+
 PIECES = {"loader": piece_loader, "header": piece_header, "footer": piece_footer, "install-app": piece_install_app, "support": piece_support,
           "privacy": piece_privacy, "ai": piece_ai, "description": piece_description, "hero": piece_hero, "screens": piece_screens,
-          "history": piece_history, "languages": None}
+          "history": piece_history, "tech-specs": piece_tech_specs, "languages": None}
 # The languages piece counts translated text on the pages as written, so it goes in a second pass.
 PASSES = [[n for n in PIECES if n != "languages"], ["languages"]]
 

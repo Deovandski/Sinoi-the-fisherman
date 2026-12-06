@@ -24,6 +24,7 @@ PAGES = [
     ("privacy.html", "privacy.html"),
     ("ai.html", "ai.html"),
     ("history.html", "history.html"),
+    ("tech-specs.html", "tech-specs.html"),
 ]
 
 SKIP_TAGS = {"script", "style", "nav", "dialog", "canvas", "svg", "template", "button"}

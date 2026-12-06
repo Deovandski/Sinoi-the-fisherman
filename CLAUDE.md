@@ -115,6 +115,14 @@ Every website page opens behind a full-screen cover: a pixel-art sprite under a 
 - To change the sprite or the words, edit `loader.json` and run `python3 tools/sync_site.py`. A new drawing comes from Deo's art or his say-so. New words are page text: translate them (see Translations).
 - A new page in `site/` gets it with the empty `<!-- one-source:loader -->` markers first in `<body>`, the `pixel-loader.css` link, and its path in `PAGES` of `tools/sync_site.py`.
 
+## Tech Specs page
+
+`site/tech-specs.html` (issue #314, modelled on Deovandski/Deovandski's `/tech-specs/`) explains how the game and the website work, and why, one spec per topic, each opening with a flowchart.
+- One source: `tools/site_parts/tech_specs.json` (the text, the charts and which stats to show), written into the page by `python3 tools/sync_site.py` (the `tech-specs` piece). Edit the JSON, never the page. The stats are counted (`tech_specs_stats()` in `tools/sync_site.py`: the newest version's numbers in `history.json`, recounted before every deploy, plus the game strings and the save version), never typed.
+- **When something a spec describes changes** (the CI steps, the stack, saves, translations, the offline worker, versions, the workflow), change the spec in the same PR.
+- Reasons only from the record (white paper, CLAUDE.md, the issues, `AI-DISCLOSURE.md`); one worked out by us is marked as such, or asked. Keep changing numbers out of the text (they'd make the translations stale): the stats show them.
+- The flowcharts are the reusable FlowChart: `tools/flow_chart.py` writes the HTML, `site/flow-chart.css` styles it (ported from Deovandski/Deovandski's `FlowChart.astro`). Plain HTML, so translations, search engines and screen readers read it, and it mirrors in Arabic by itself. The page's blueprint look is `site/tech-specs.css`.
+
 ## Stats for nerds (debug page)
 
 Settings (the gear, top right of every page) › **DEBUG** opens `site/debug/`: a terminal that types out build, game, browser, network and page-speed facts. Nothing is saved or sent; it only asks the site for `stats.json` (privacy paragraph in `PRIVACY.md`, which also feeds `site/privacy.html`).

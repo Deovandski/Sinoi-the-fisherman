@@ -54,6 +54,7 @@ cd site && python3 -m http.server 8000                             # open http:/
 ### Shared pieces (one source)
 
 - The landing page's support block, every page's header (top bar, gear, Settings dialog) and footer, and the Install app block are rebuilt from one source by `python3 tools/sync_site.py`: the support text and links from `game/data/credits.json` (the same file the game's title screen reads), the game's description (landing page meta description, link preview, hero paragraph, the summary line of `llms.txt`, and `config/description` in `project.godot`) from `credits.json` too, the privacy page's text from `PRIVACY.md`, the rest from `tools/site_parts/`. A new page gets the header and footer by adding empty markers and listing it in `PAGES` with its way back to the site root. The pieces sit between `<!-- one-source:NAME -->` markers; don't edit them in the page. CI fails if they're out of date (`--check`).
+- The Tech Specs page (`tech-specs.html`, issue #314) is a piece too: its text and flowcharts come from `tools/site_parts/tech_specs.json`, drawn by `tools/flow_chart.py` (the reusable FlowChart, styled by `site/flow-chart.css`).
 
 ### Pages for AI readers and search engines
 

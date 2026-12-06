@@ -1,0 +1,281 @@
+{
+ "_about": "The Tech Specs page (issue #314, modelled on Deovandski/Deovandski's /tech-specs/): how the game and this website work, and why. tools/sync_site.py writes it into site/tech-specs.html (the 'tech-specs' piece); edit it here, never in the page. Each spec has an id, a title and a body of blocks: {'chart': …} (a FlowChart, tools/flow_chart.py), {'p': '…'} (a paragraph, HTML allowed; {root} is the site root), {'why': [[term, '…'], …]} (a list of reasons). The stats over the specs are counted, never typed: see tech_specs_stats() in tools/sync_site.py. Keep numbers that change out of the text (they'd make the translations stale); the stats show them. When something a spec describes changes, change the spec in the same pull request. The reasons come from the white paper, CLAUDE.md, the issues named and AI-DISCLOSURE.md; one we worked out ourselves says so.",
+ "kicker": "Under the hood",
+ "title": "Tech Specs",
+ "lede": "You found the engine room. This is how Sinoi the Fisherman is put together: what builds it, what stays on your phone, how fourteen languages keep up, and why each piece is there. Flowcharts first, words second.",
+ "intro": "Want the live numbers for this exact build (commit, test count, translation progress, your browser's specs)? That's <a href=\"{root}debug/\">Stats for nerds</a>. This page is the why. That one is the what.",
+ "toc_title": "Specs sheet",
+ "stats": [
+  ["site_languages", "languages"],
+  ["fish", "fish"],
+  ["modes", "fight-box modes"],
+  ["places", "places on the map"],
+  ["tests", "test scripts"],
+  ["strings", "game strings to translate"],
+  ["save_version", "save format version"],
+  ["zero", "servers, ads and in-app purchases"]
+ ],
+ "specs": [
+  {
+   "id": "big-picture",
+   "title": "The big picture",
+   "body": [
+    {"chart": {
+     "title": "From an idea to your phone",
+     "across": true,
+     "steps": [
+      {"kind": "start", "icon": "💡", "title": "Deo decides", "text": "an issue on GitHub, with the why"},
+      {"icon": "🤖", "title": "Claude builds it", "text": "on its own branch, with tests"},
+      {"icon": "🔍", "title": "Pull request", "text": "every test and check runs"},
+      {"icon": "🎣", "title": "Deo plays it and merges"},
+      {"kind": "store", "icon": "🌐", "title": "GitHub Pages", "text": "this website and the web game"},
+      {"kind": "end", "icon": "📱", "title": "You", "text": "in a browser, or installed"}
+     ]
+    }},
+    {"p": "It's a game that runs entirely on your device, plus a <strong>static website</strong>. No server, no database, no accounts, no ads, no analytics. Your save stays on your phone or in your browser. GitHub hosts the website and the web game for free, and every change has a pull request that says why."},
+    {"chart": {
+     "title": "What happens on every push to main",
+     "steps": [
+      {"kind": "start", "title": "Push to main", "text": "or a pull request: the same steps, without the deploy"},
+      {"icon": "📦", "title": "Download Godot", "text": "kept in a cache between runs"},
+      {"icon": "🧪", "title": "Run every test", "text": "the test scripts, then whole scenes: every screen opens, back goes back, going to the background saves, a new game starts right", "code": "game/tests/"},
+      {"icon": "🔁", "title": "Check every copy against its source", "text": "shared page parts, game strings, translations, the ideas log", "code": "sync_site.py --check"},
+      {"icon": "🔢", "title": "Work out the version", "text": "MAJOR.MINOR plus the pull requests merged since", "code": "tools/version.py --stamp"},
+      {"icon": "🎮", "title": "Export the web game", "text": "an installable app at /play/", "code": "godot --export-release Web"},
+      {"icon": "📴", "title": "Fake deploy", "text": "a new page on the first visit, and offline still works", "code": "check_fresh_deploy.py"},
+      {"icon": "📜", "title": "History numbers", "text": "for the version being built now", "code": "site_history.py"},
+      {"icon": "🤖", "title": "Text for AI readers", "code": "build_llms_full.py"},
+      {"icon": "🌐", "title": "The translated sites", "code": "i18n.py build site"},
+      {"kind": "store", "icon": "📊", "title": "stats.json", "text": "facts about this build, for Stats for nerds", "code": "build_stats.py"},
+      {"kind": "decision", "title": "Main, and all green?", "branches": [
+       {"label": "Yes", "steps": [{"kind": "end", "title": "Deployed", "text": "live on GitHub Pages"}]},
+       {"label": "No", "steps": [{"kind": "warn", "title": "Nothing changes", "text": "the last good site stays up"}]}
+      ]}
+     ]
+    }},
+    {"p": "The Android app has its own workflow: a debug APK for test phones on every change to the game, signed with a throwaway key made on the spot. No keystore, password or other secret is ever in the repository, and release builds are never made in CI."}
+   ]
+  },
+  {
+   "id": "stack",
+   "title": "Stack, and why",
+   "body": [
+    {"chart": {
+     "title": "What's under the hood",
+     "across": true,
+     "steps": [
+      {"icon": "🎮", "title": "Godot 4.7", "text": "GDScript, the Compatibility renderer"},
+      {"icon": "📋", "title": "Data files", "text": "JSON, one file per kind of thing"},
+      {"icon": "🐍", "title": "Python tools", "text": "checks, translations, page parts, placeholder art"},
+      {"icon": "📄", "title": "Plain HTML website", "text": "shared parts written in by a script"},
+      {"kind": "end", "icon": "⚙️", "title": "GitHub Actions and Pages"}
+     ]
+    }},
+    {"why": [
+     ["Godot 4.7 and GDScript", "Free, no royalties, built for 2D pixel games, and its scenes and scripts are plain text, so every change reads well in a pull request. One project makes both the Android app and the web game. Godot 4.7's single-threaded web export runs on GitHub Pages without special headers."],
+     ["What else was on the table", "Unity (heavier, with more of the project in binary files), Defold (a small community), Flutter with Flame (app-like) and native Kotlin with libGDX (the most hand-written code). The comparison is in <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/docs/white-paper/01-research-analysis.md#engine-and-tech-stack\">chapter 1 of the white paper</a>."],
+     ["The Compatibility renderer", "It's the one Godot's web export runs on, and it keeps older Android phones in the game too (Android 7.0 and up)."],
+     ["Data, not code", "Fish, gear, places, fares, weather, markets and events live in <code translate=\"no\">game/data/*.json</code>. Balancing the game means editing a number, not a script, and the website and the translations read the same files."],
+     ["A plain HTML website", "No framework and nothing to build for the pages themselves. The parts every page shares (header, footer, loading screen, Install app) live once in <code translate=\"no\">tools/site_parts/</code>, and a script writes them into each page."],
+     ["Open source", "Decided at the start: the whole game, its tools and its design notes are in the open, under the MIT license. The world and its characters stay the series'."]
+    ]}
+   ]
+  },
+  {
+   "id": "one-source",
+   "title": "One source",
+   "body": [
+    {"chart": {
+     "title": "Changing something that shows up in two places",
+     "steps": [
+      {"kind": "start", "icon": "✏️", "title": "Edit the one source", "code": "credits.json, PRIVACY.md, AI-DISCLOSURE.md, tools/site_parts/"},
+      {"icon": "🔁", "title": "Run the script", "text": "it writes every copy: pages, the game's data, the app's manifest", "code": "python3 tools/sync_site.py"},
+      {"kind": "decision", "title": "CI: does every copy match?", "branches": [
+       {"label": "Yes", "steps": [{"kind": "end", "title": "Ready to merge"}]},
+       {"label": "No", "steps": [{"kind": "warn", "title": "The check fails", "text": "until the script is run and the result committed"}]}
+      ]}
+     ]
+    }},
+    {"p": "Anything shown in two places comes from one source, never a pasted copy. The credits and the support text live in one file that the game, the home page and the app's description all read. The privacy policy and the AI disclosure are Markdown files that become pages. Every page's header, footer and loading screen are written in from one piece each. A copy that drifts is a bug waiting to happen, so CI refuses one."}
+   ]
+  },
+  {
+   "id": "data",
+   "title": "A game made of data",
+   "body": [
+    {"chart": {
+     "title": "Where a fish comes from",
+     "across": true,
+     "steps": [
+      {"kind": "start", "icon": "📚", "title": "The World Lore", "text": "a new fish is written into the series first"},
+      {"kind": "store", "icon": "🐟", "title": "fish.json", "text": "its name, places, seasons, time of day and fight"},
+      {"icon": "🌍", "title": "game_pot.py", "text": "pulls every name players see into the translations"},
+      {"kind": "end", "icon": "🎣", "title": "On the line", "text": "in every language"}
+     ]
+    }},
+    {"p": "The game is a loop: better gear, better fish, more balls, more gear. Everything that loop runs on is data. A fish says where and when it bites (place, season, day or night) and how it fights; a place says what it costs to reach and what its market pays. Fish come from the #HusbandOutWorld World Lore, with Deo as their creator, and the series wins over anything written here."},
+    {"p": "The game keeps its own calendar and clock, moved by playing (fishing and travelling), never by the real clock. There's no idle progress, no offline earnings and no energy that comes back by waiting: energy is spent and restored by playing."}
+   ]
+  },
+  {
+   "id": "saves",
+   "title": "Saves",
+   "body": [
+    {"chart": {
+     "title": "Opening a save",
+     "steps": [
+      {"kind": "start", "icon": "▶️", "title": "Open the game"},
+      {"kind": "store", "icon": "💾", "title": "save.json", "text": "on your device: private app storage on Android, the browser's storage on the web", "code": "user://save.json"},
+      {"kind": "decision", "title": "Which version is it?", "branches": [
+       {"label": "This one", "steps": [{"kind": "end", "title": "Carry on"}]},
+       {"label": "Older", "steps": [{"title": "Keep what still fits", "text": "pearls, catches, journal, settings"}]},
+       {"label": "Damaged or newer", "steps": [{"kind": "warn", "title": "Put aside, not lost", "text": "copied to save.unreadable.json, then a fresh game"}]}
+      ]}
+     ]
+    }},
+    {"p": "Saves are one JSON file on your device. Nothing is uploaded. <em>Export save</em> and <em>Import save</em> in Settings move it between phones and browsers, and an import that doesn't check out leaves your current save alone. The format is written down in <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/docs/SAVE_FORMAT.md\">SAVE_FORMAT.md</a>."},
+    {"why": [
+     ["No migrations until 1.0", "Deo, 2026-12-02: \"We can completely blow up the save mode and not have to worry about migrations and such until we hit V1 and launch.\" Every change to the format bumps its version; an older save keeps what still fits."],
+     ["Locked at 1.0", "From the launch on, the format only grows, and every change comes with a step that upgrades older saves."]
+    ]}
+   ]
+  },
+  {
+   "id": "translations",
+   "title": "Translations",
+   "body": [
+    {"chart": {
+     "title": "One English sentence, fourteen more languages",
+     "steps": [
+      {"kind": "start", "icon": "🇬🇧", "title": "English", "text": "the only text anyone edits by hand"},
+      {"title": "Where is it?", "kind": "decision", "branches": [
+       {"label": "In the game", "steps": [
+        {"title": "tr()", "text": "every string players see", "code": "game_pot.py"},
+        {"kind": "store", "title": "messages.pot, then one .po per language", "code": "game/i18n/"},
+        {"title": "Fonts cut to fit", "text": "only the characters the translations use", "code": "game_fonts.py"}
+       ]},
+       {"label": "On the website", "steps": [
+        {"title": "Segments", "text": "each paragraph, keyed by its English"},
+        {"kind": "store", "title": "One store per language", "code": "i18n/<lang>/"},
+        {"title": "Built at deploy", "code": "site/<lang>/"}
+       ]}
+      ]},
+      {"kind": "end", "title": "Fifteen languages", "text": "as on husbandoutworld.com"}
+     ]
+    }},
+    {"p": "The game and this website speak the series' languages: Chinese, Japanese, Portuguese, Spanish, Arabic, Korean, Malay, Thai, German, Vietnamese, Italian, French, Hindi and Indonesian, plus English. Claude translates them ahead of time, in batches; a sentence that changed shows in English until the next batch, so an English change never waits."},
+    {"p": "Names, places, coins and canon fish are written by sound where the script differs (Chinese, Japanese, Korean, Arabic, Thai, Hindi) and kept as in English elsewhere, spelled the way the series' glossaries spell them. Arabic runs right to left, so every screen is checked mirrored, and German, the longest, is the one that shows where text gets clipped."}
+   ]
+  },
+  {
+   "id": "offline",
+   "title": "The offline app",
+   "body": [
+    {"chart": {
+     "title": "Opening the installed game",
+     "steps": [
+      {"kind": "start", "icon": "📱", "title": "Tap the icon"},
+      {"kind": "decision", "title": "Online?", "branches": [
+       {"label": "Yes", "steps": [
+        {"title": "Ask the network first", "text": "a quick \"not modified\" when nothing changed"},
+        {"kind": "store", "title": "Saved copy refreshed"}
+       ]},
+       {"label": "No", "steps": [
+        {"kind": "store", "title": "Play from the saved copy", "text": "the whole game is saved on the first visit"}
+       ]}
+      ]},
+      {"kind": "end", "title": "Always the newest game", "text": "no \"update ready\" prompt"}
+     ]
+    }},
+    {"p": "The web game installs like an app (from the home page or the game itself; both give the same app). Its offline helper asks the network first and uses its saved copy only when there's no connection, so after a deploy you get the new game straight away instead of last week's (issue #18). The fake-deploy check in CI proves it every time: it installs the game, fakes a deploy, and checks that the next visit gets the new game and that offline still works."}
+   ]
+  },
+  {
+   "id": "pixels",
+   "title": "Touch and pixels",
+   "body": [
+    {"chart": {
+     "title": "From 180 pixels wide to your screen",
+     "across": true,
+     "steps": [
+      {"kind": "start", "icon": "🖼️", "title": "180 × 320", "text": "the game is drawn at this size, portrait"},
+      {"icon": "✖️", "title": "Whole-number scale", "text": "every pixel 3×, 4×, 5×: sharp, never blurry"},
+      {"icon": "📐", "title": "ScreenFitter", "text": "grows the view to fill the rest of the screen"},
+      {"kind": "end", "icon": "👆", "title": "Laid out with anchors", "text": "nothing assumes exactly 180 wide"}
+     ]
+    }},
+    {"p": "Pixel art only looks right when every pixel is the same size, so the game scales in whole steps with no smoothing, then grows the view to use the whole screen instead of leaving bars (issue #90)."},
+    {"p": "It's touch first. The fight box needs at most two fingers of one hand (index and middle), and starts out playable with one. Android's back button and the browser's back go back a screen everywhere (issue #108)."}
+   ]
+  },
+  {
+   "id": "tests",
+   "title": "Tests and checks",
+   "body": [
+    {"chart": {
+     "title": "What has to pass before Deo sees a pull request as ready",
+     "steps": [
+      {"kind": "start", "title": "Pull request opened"},
+      {"icon": "🧪", "title": "Test scripts", "text": "saves, fights, the backpack, markets, loans, weather, translations and more", "code": "godot -s res://tests/test_*.gd"},
+      {"icon": "🎬", "title": "Scene checks", "text": "every screen opens with no script error; back goes back; the background saves and mutes; a new game starts with 25 pearls"},
+      {"icon": "🔁", "title": "Copy checks", "text": "every generated file matches its source"},
+      {"kind": "decision", "title": "All green?", "branches": [
+       {"label": "Yes", "steps": [{"kind": "end", "title": "Deo plays it"}]},
+       {"label": "No", "steps": [{"kind": "warn", "title": "Fixed first"}]}
+      ]}
+     ]
+    }},
+    {"p": "Claude writes most of the code, so the checks are there to catch Claude's mistakes before a player does. A change to how the game behaves comes with a test, and a bug found in review gets a test that would have caught it."}
+   ]
+  },
+  {
+   "id": "versions",
+   "title": "Versions and history",
+   "body": [
+    {"chart": {
+     "title": "Where a version number comes from",
+     "across": true,
+     "steps": [
+      {"kind": "start", "title": "MAJOR.MINOR", "text": "set by hand, only when Deo asks"},
+      {"title": "+ merged pull requests", "text": "counted by the build since MAJOR.MINOR last changed"},
+      {"kind": "end", "title": "The full version", "text": "stamped into the build, never written in the repository"}
+     ]
+    }},
+    {"p": "Every version keeps its record on the <a href=\"{root}history.html\">History page</a>: its dates, what was in it, its numbers and its screenshots. Deo, issue #232: \"This is history in the making so I want to preserve the progress.\" A finished version's screenshots come from the game as it was then, checked out and run again, never retaken from today's code."}
+   ]
+  },
+  {
+   "id": "ai-readers",
+   "title": "AI readers and search engines",
+   "body": [
+    {"chart": {
+     "title": "What a crawler finds",
+     "across": true,
+     "steps": [
+      {"kind": "start", "icon": "🕷️", "title": "A crawler or an AI"},
+      {"kind": "store", "title": "sitemap.xml", "text": "every page and its translations"},
+      {"kind": "store", "title": "llms.txt", "text": "a short map of the site, written by hand"},
+      {"kind": "store", "title": "llms-full.txt", "text": "the text of every page, built at deploy"}
+     ]
+    }},
+    {"p": "Every page has a description, a canonical link and a link to <code translate=\"no\">llms.txt</code>, and each translation is listed for search engines once it's 90% done. Stats for nerds is the one page kept out of all of it on purpose."}
+   ]
+  },
+  {
+   "id": "workflow",
+   "title": "How the work gets done",
+   "body": [
+    {"chart": {
+     "title": "Who does what",
+     "steps": [
+      {"kind": "start", "icon": "🧭", "title": "Deo", "text": "the idea, the design calls, and the architecture and system design: how the game, the website, saves, translations and the build fit together"},
+      {"icon": "🔬", "title": "Research by Deovandski and Claude", "text": "Deo brings the games and what he wants from them; Claude looks them up", "code": "docs/white-paper/"},
+      {"icon": "🤖", "title": "Claude writes the code", "text": "under Deo's direction, one issue and one pull request at a time"},
+      {"kind": "end", "icon": "🎣", "title": "Deo plays it and merges", "text": "or sends it back"}
+     ]
+    }},
+    {"p": "Every idea goes into the <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/tree/main/docs/white-paper\">white paper</a>'s ideas log, including the ones that didn't make the cut, with the reason why. The music is Deo's, made with Suno; the art is placeholder until the illustrator draws over it. What's AI and what isn't is all in the <a href=\"{root}ai.html\">AI disclosure</a>."}
+   ]
+  }
+ ]
+}
