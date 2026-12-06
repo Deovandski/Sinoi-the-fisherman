@@ -34,6 +34,12 @@ static func all() -> Array[String]:
 	return out
 
 
+## Whether a track may also play as its alt from halfway (issue #342): yes
+## unless its line says "alt": false. Audio decides by its length.
+static func alt_allowed(track: String) -> bool:
+	return data().get("tracks", {}).get(track, {}).get("alt", true) != false
+
+
 static func title_of(track: String) -> String:
 	return str(data().get("tracks", {}).get(track, {}).get("title", track))
 
