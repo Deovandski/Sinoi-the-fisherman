@@ -45,6 +45,20 @@ static func bite(season: String, fish: Dictionary) -> float:
 	return float(fish.get("seasons", {}).get(season, 1.0))
 
 
+## What the season does, for FishChips (issue #284): {"more", "fewer",
+## "none": [fish ids], "fight": 0}.
+static func changes(season: String) -> Dictionary:
+	var out := {"more": [], "fewer": [], "none": [], "fight": 0}
+	for f in FishCatalog.entries():
+		var b := bite(season, f)
+		if b <= 0.0:
+			out.none.append(str(f.id))
+		elif b > 1.0:
+			out.more.append(str(f.id))
+		elif b < 1.0:
+			out.fewer.append(str(f.id))
+	return out
+
 ## What the season does to the fishing: "More Sanbi. Fewer Magatum,
 ## Karkoi." ("" when it changes nothing).
 static func describe(season: String) -> String:

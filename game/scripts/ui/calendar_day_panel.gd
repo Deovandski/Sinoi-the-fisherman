@@ -51,17 +51,11 @@ func build() -> void:
 		var here := str(save.get("location", ""))
 		if _day - _today <= Skills.forecast_days(save):
 			var kind := Weather.at(_day, here)
-			var row := HBoxContainer.new()
-			row.add_theme_constant_override("separation", 3)
-			var icon := TextureRect.new()
-			icon.texture = Weather.icon(kind)
-			icon.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
-			icon.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-			row.add_child(icon)
-			var w := label(tr("Fish sense: %s at %s. %s") % [Weather.label(kind), tr(here), Weather.describe(kind)], 7, Color("d7e6ec"), true)
-			w.custom_minimum_size.x = WIDTH - 24
-			row.add_child(w)
-			box.add_child(row)
+			box.add_child(label(tr("Fish sense: %s at %s.") % [Weather.label(kind), tr(here)], 7, Color("d7e6ec"), true))
+			# What it does to the fish, as chips (issue #284); hold for the sentence.
+			var chips := FishChips.new(Weather.icon(kind), Weather.changes(kind), save, Weather.label(kind), Weather.describe(kind))
+			chips.custom_minimum_size.x = WIDTH - 8
+			box.add_child(chips)
 		else:
 			box.add_child(label(tr("Still ahead. More Fish sense lets Sinoi feel the weather further ahead."), 7, Color("c9dbe4"), true))
 		return

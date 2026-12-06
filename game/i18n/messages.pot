@@ -1902,13 +1902,9 @@ msgid "Close"
 msgstr ""
 
 #: scripts/play_map.gd
+#: scripts/trip_screen.gd
 #, c-format
-msgid "%s today. %s"
-msgstr ""
-
-#: scripts/play_map.gd
-#, c-format
-msgid "%s: %s"
+msgid "%s today"
 msgstr ""
 
 #: scripts/play_map.gd
@@ -2670,7 +2666,7 @@ msgstr ""
 
 #: scripts/ui/calendar_day_panel.gd
 #, c-format
-msgid "Fish sense: %s at %s. %s"
+msgid "Fish sense: %s at %s."
 msgstr ""
 
 #: scripts/ui/calendar_day_panel.gd

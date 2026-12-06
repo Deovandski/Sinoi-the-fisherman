@@ -98,6 +98,7 @@ func _ready() -> void:
 	Explain.attach(_bag_button, func() -> Dictionary: return Explainers.backpack())
 
 	_add_sense_badges()
+	_add_chips()
 	_dialog = CatchDialog.new()
 	add_child(_dialog)
 	_dialog.chosen.connect(_on_dialog)
@@ -107,6 +108,29 @@ func _ready() -> void:
 	_pack.closed.connect(_after_pack)
 	_refresh()
 	_next_fish.call_deferred()
+
+
+## Today's weather and the season, and what they do to the fish, as chips
+## at the top left of the scene (issue #284); hold one for the sentence.
+func _add_chips() -> void:
+	var box := VBoxContainer.new()
+	box.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	box.offset_left = 3
+	box.offset_top = STAGE_TOP + 3
+	box.custom_minimum_size = Vector2(84, 0)
+	box.add_theme_constant_override("separation", 1)
+	var kind := _weather()
+	var w := Weather.changes(kind)
+	if not (w.more.is_empty() and w.fewer.is_empty() and w.none.is_empty() and int(w.fight) == 0):
+		box.add_child(FishChips.new(Weather.icon(kind), w, _save, tr("%s today") % Weather.label(kind), Weather.describe(kind)))
+	var season := Seasons.now(_save)
+	var sc := Seasons.changes(season)
+	if not (sc.more.is_empty() and sc.fewer.is_empty() and sc.none.is_empty()):
+		box.add_child(FishChips.new(Seasons.icon(season), sc, _save, Seasons.label(season), Seasons.describe(season)))
+	if box.get_child_count() > 0:
+		add_child(box)
+	else:
+		box.free()
 
 
 ## Fish sense (issue #82): what Sinoi senses can bite here, now, as badges

@@ -111,6 +111,23 @@ static func bite(kind: String, fish: Dictionary) -> float:
 	return m
 
 
+## What the weather does, for FishChips (issue #284): {"more", "fewer",
+## "none": [fish ids, or "hash" for every Hash fish], "fight": 1 harder, -1
+## easier, 0 as usual}.
+static func changes(kind: String) -> Dictionary:
+	var e := effects(kind)
+	var out := {"more": [], "fewer": [], "none": [], "fight": 0}
+	var d := difficulty(kind)
+	out.fight = 1 if d > 0.001 else (-1 if d < -0.001 else 0)
+	for id in e.get("bite", {}):
+		if float(e.bite[id]) > 1.0:
+			out.more.append(str(id))
+		elif float(e.bite[id]) < 1.0:
+			out.fewer.append(str(id))
+	for id in e.get("absent", []):
+		out.none.append(str(id))
+	return out
+
 ## What the weather does, in a line: "Harder fights. More Sanbi, Hash fish. No Magatum."
 static func describe(kind: String) -> String:
 	var e := effects(kind)
