@@ -12,6 +12,9 @@ signal fishing_chosen(place: String, fishing: Dictionary, night: bool)
 const FOOTER_MIN := 17.0
 const ZOOM_TIME := 1.4
 const POPUP_W := 136.0
+const SCROLLBAR_W := 10.0                    # room left for the pop-up's scroll bar
+const INNER_W := POPUP_W - 8.0 - SCROLLBAR_W # the column's least width, so the scroll bar never widens the pop-up (issue #291)
+const SIDE_SLACK := 8.0                      # how far the pop-up must not fit before it changes side
 
 var _season: Button
 var _date: Button
@@ -28,6 +31,7 @@ var _danger: DangerBar
 var _popup: PanelContainer
 var _box: VBoxContainer
 var _selected := ""
+var _side := ""   # the pop-up opened "above" or "below" its place, and stays there (issue #291)
 var _way := Travel.DEFAULT_WAY   # how he travels (Travel.WAYS; issues #279, #282)
 var _trip_shown := {}            # the trip in the open pop-up
 var _nights_label: Label
@@ -116,7 +120,7 @@ func _ready() -> void:
 	# Always the pop-up's full inside width: the chip rows (#284) are narrow,
 	# so the column used to shrink to its widest row and the divider, the X
 	# and the buttons stopped short (issue #286).
-	_box.custom_minimum_size.x = POPUP_W - 8
+	_box.custom_minimum_size.x = INNER_W
 	_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_scroll.add_child(_box)
 
@@ -262,6 +266,7 @@ func _on_picked(id: String) -> void:
 		close_popup()
 		return
 	_selected = tapped
+	_side = ""
 	_map.selected = "" if _selected == _map.here else _selected
 	_map.trip = Travel.find(_map.here, _selected) if _selected != _map.here else {}
 	_build_popup()
@@ -313,7 +318,7 @@ func _build_popup() -> void:
 		var row := HFlowContainer.new()
 		row.add_theme_constant_override("h_separation", 2)
 		row.add_theme_constant_override("v_separation", 1)
-		row.custom_minimum_size.x = POPUP_W - 8
+		row.custom_minimum_size.x = INNER_W
 		var label := UiParts.small_label(Color("9fc3d6"))
 		label.text = tr("Sensed ahead:")
 		row.add_child(label)
@@ -575,11 +580,25 @@ func _build_away(place: Dictionary) -> void:
 	var route := HFlowContainer.new()
 	route.add_theme_constant_override("h_separation", 2)
 	route.add_theme_constant_override("v_separation", 1)
-	route.custom_minimum_size.x = POPUP_W - 8
+	route.custom_minimum_size.x = INNER_W
+	# A longer way counts the places between (Deovandski, issue #292: "have
+	# Cruro >>>> X places >>>> Sweet lake to keep the UX compact"); hold the
+	# line for every stop.
 	route.add_child(_stop_name(_map.here))
+	var between: int = trip.legs.size() - 1
+	var lane := 26.0 if between == 0 else 15.0   # shorter lanes when there's a count
+	if between > 0:
+		route.add_child(RouteChevrons.new(lane))
+		var count := UiParts.small_label(Color("9fc3d6"))
+		count.text = tr_n("%d place", "%d places", between) % between
+		route.add_child(count)
+	route.add_child(RouteChevrons.new(lane))
+	route.add_child(_stop_name(_selected))
+	var stops := [tr(str(Travel.place(_map.here).get("name", _map.here)))]
 	for leg in trip.legs:
-		route.add_child(RouteChevrons.new())
-		route.add_child(_stop_name(str(leg.to)))
+		stops.append(tr(str(Travel.place(str(leg.to)).get("name", leg.to))))
+	route.mouse_filter = Control.MOUSE_FILTER_STOP
+	Explain.attach(route, tr("The way there"), " › ".join(stops))
 	_box.add_child(route)
 	# A night at every circle (issue #260); more on foot (issue #282).
 	_nights_label = _small("")
@@ -598,7 +617,7 @@ func _build_away(place: Dictionary) -> void:
 	_box.add_child(_divider(tr("Travel here")))
 	var reel := ReelPicker.new()
 	reel.card_height = 60
-	reel.custom_minimum_size = Vector2(POPUP_W - 8, 0)
+	reel.custom_minimum_size = Vector2(INNER_W, 0)
 	var cards := []
 	for w in ways:
 		cards.append(_way_card(str(w), trip))
@@ -655,7 +674,9 @@ func _refresh_way() -> void:
 			go.focus_mode = Control.FOCUS_NONE
 			go.pressed.connect(_travel)
 	else:
-		go = Money.button(tr("Need %s (you have %s)"), [cost, pearls], func(): pass, 8)
+		# Just what it costs: his purse is in the top bar, and the longer
+		# line made the pop-up wider than the screen allows (issue #291).
+		go = Money.button(tr("Need %s"), [cost], func(): pass, 8)
 		go.disabled = true
 	_go_box.add_child(go)
 	Explain.attach(go, func() -> Dictionary: return Explainers.travel())
@@ -791,12 +812,23 @@ func _place_popup() -> void:
 	var room := size.y - footer_height() - _map.position.y - 4.0 - 10.0
 	_scroll.custom_minimum_size = Vector2(0, minf(_box.get_combined_minimum_size().y, maxf(room, 40.0)))
 	var s := _popup.get_combined_minimum_size()
-	var pos := Vector2(at.x - s.x / 2.0, at.y - s.y - 12.0)
-	if pos.y < _map.position.y + 2.0:
-		pos.y = at.y + 20.0
+	# Above the place if it fits, else below; once open it stays on its side
+	# unless that side truly stops fitting (a few pixels of change used to
+	# flip it every frame, issue #291).
+	var top := _map.position.y + 2.0
+	var bottom := size.y - footer_height() - 2.0
+	var above := at.y - s.y - 12.0
+	var below := at.y + 20.0
+	if _side == "":
+		_side = "above" if above >= top else "below"
+	elif _side == "above" and above < top - SIDE_SLACK and below + s.y <= bottom:
+		_side = "below"
+	elif _side == "below" and below + s.y > bottom + SIDE_SLACK and above >= top:
+		_side = "above"
+	var pos := Vector2(at.x - s.x / 2.0, above if _side == "above" else below)
 	pos.x = clampf(pos.x, 2.0, size.x - s.x - 2.0)
 	# Never over the footer (issue #188).
-	pos.y = clampf(pos.y, _map.position.y + 2.0, maxf(_map.position.y + 2.0, size.y - footer_height() - s.y - 2.0))
+	pos.y = clampf(pos.y, top, maxf(top, bottom - s.y))
 	_popup.position = pos.round()
 	_popup.size = s
 
@@ -867,7 +899,7 @@ func _small(text: String) -> Label:
 	var label := UiParts.small_label(Color("d7e6ec"))
 	label.text = text
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.custom_minimum_size = Vector2(POPUP_W - 8, 0)
+	label.custom_minimum_size = Vector2(INNER_W, 0)
 	return label
 
 

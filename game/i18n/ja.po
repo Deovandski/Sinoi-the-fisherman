@@ -2033,6 +2033,16 @@ msgid "No way there from here."
 msgstr "ここからは行けない。"
 
 #: scripts/play_map.gd
+#, c-format
+msgid "%d place"
+msgid_plural "%d places"
+msgstr[0] ""
+
+#: scripts/play_map.gd
+msgid "The way there"
+msgstr ""
+
+#: scripts/play_map.gd
 #: scripts/world_map.gd
 #, c-format
 msgid "Fishing: %s"
@@ -2080,10 +2090,9 @@ msgid "Travel: free"
 msgstr ""
 
 #: scripts/play_map.gd
-#: scripts/world_map.gd
 #, c-format
-msgid "Need %s (you have %s)"
-msgstr "%s 必要（所持 %s）"
+msgid "Need %s"
+msgstr ""
 
 #: scripts/play_map.gd
 msgid "Free"
@@ -3178,6 +3187,11 @@ msgstr "行けない"
 #: scripts/world_map.gd
 msgid "No road or sea lane leads there."
 msgstr "道も航路もない。"
+
+#: scripts/world_map.gd
+#, c-format
+msgid "Need %s (you have %s)"
+msgstr "%s 必要（所持 %s）"
 
 #: scripts/world_map.gd
 msgid "No fishing spot here yet"
