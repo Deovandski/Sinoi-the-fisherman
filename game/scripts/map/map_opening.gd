@@ -5,8 +5,8 @@ extends RefCounted
 ## how, and the map takes it once:
 ##
 ##   MapOpening.from_home()                     # Home (and the intro): the whole world, zooming in
-##   MapOpening.arrive(2.0, place_on_screen)    # the road: start zoomed in where the road left
-##                                              # the place, then ease out to the usual view
+##   MapOpening.arrive(1.0, place_on_screen)    # the road: start at the road's framing, drift
+##                                              # to the usual view as the pop-up zooms up (#299)
 ##   var how := MapOpening.take()               # the Play map; anything else opens in place
 ##
 ## "In place" is the usual view at once, with the pop-up open: back from the
