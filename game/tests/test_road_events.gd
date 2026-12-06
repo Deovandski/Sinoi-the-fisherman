@@ -154,7 +154,7 @@ func _test_seasons() -> void:
 ## Nights on the road (issue #260): campfires and road inns.
 func _test_nights() -> void:
 	var main := Travel.find("Sanbi", "Forway")
-	var other := Travel.find("Sanbi", "Endlessfog")
+	var other := Travel.find("Sanbi", "Cruro")   # a land road off the main roads (sea lanes have no inns, #282)
 	var every := true
 	for i in int(main.circles):
 		every = every and RoadNights.inn_at(main, i) != ""
@@ -164,6 +164,8 @@ func _test_nights() -> void:
 		if RoadNights.inn_at(other, i) != "":
 			count += 1
 	_check(count == int(other.circles) / 2, "other roads have one every other circle (%d of %d)" % [count, other.circles])
+	var sea := Travel.find("Sanbi", "Endlessfog")
+	_check(range(int(sea.circles)).all(func(k): return RoadNights.inn_at(sea, k) == ""), "sea lanes have none (issue #282)")
 	var back := Travel.find("Forway", "Sanbi")
 	var same := true
 	for i in int(main.circles):

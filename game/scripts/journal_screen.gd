@@ -4,9 +4,12 @@ extends Control
 ## average payoff (in balls), the first catch date, the region and a short
 ## lore teaser with a "Read more" link to the series' website (see CLAUDE.md,
 ## "Nudge the lore"). Fish not caught yet show "???" and where they're seen.
+## The Merchants page (issue #282) is the overview of Sinoi's hearts with
+## every town's merchants and the free-ride odds there.
 
 var _list: VBoxContainer
 var _summary: Label
+var _page := 0   # 0 fish, 1 merchants
 
 
 func _ready() -> void:
@@ -31,16 +34,30 @@ func _ready() -> void:
 	title.add_theme_color_override("font_color", Color("f3e3b3"))
 	top.add_child(title)
 
+	var pages := SegmentSwitch.new([
+		{"text": tr("Fish"), "icon": HudIcons.icon("hook")},
+		{"text": tr("Merchants"), "icon": HudIcons.icon("heart")},
+	], _page)
+	pages.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	pages.offset_left = 4
+	pages.offset_right = -4
+	pages.offset_top = 17
+	pages.offset_bottom = 32
+	pages.changed.connect(func(i: int):
+		_page = i
+		_fill())
+	add_child(pages)
+
 	_summary = UiParts.small_label(Color("9fc3d6"))
 	_summary.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	_summary.offset_left = 4
-	_summary.offset_top = 17
-	_summary.offset_bottom = 27
+	_summary.offset_top = 34
+	_summary.offset_bottom = 44
 	add_child(_summary)
 
 	var scroll := ScrollContainer.new()
 	scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
-	scroll.offset_top = 29
+	scroll.offset_top = 46
 	scroll.offset_left = 4
 	scroll.offset_right = -4
 	scroll.offset_bottom = -4
@@ -54,6 +71,11 @@ func _ready() -> void:
 
 
 func _fill() -> void:
+	for c in _list.get_children():
+		c.queue_free()
+	if _page == 1:
+		_fill_merchants()
+		return
 	var journal: Dictionary = SaveManager.data.get("journal", {})
 	var names: Array = FishCatalog.rewards().get("quality_names", ["Normal"])
 	var species := 0
@@ -66,6 +88,40 @@ func _fill() -> void:
 			total += caught
 		_list.add_child(_card(fish, e, names))
 	_summary.text = tr("%d of %d fish found - %d caught in all") % [species, FishCatalog.entries().size(), total]
+
+
+## Every town's merchants: Sinoi's hearts with them, how far to the next, and
+## the chance of a free ride there each day.
+func _fill_merchants() -> void:
+	var save: Dictionary = SaveManager.data
+	var total := 0
+	var places := Merchants.places()
+	for id in places:
+		total += Merchants.hearts(save, id)
+	_summary.text = tr("%d hearts with merchants in %d towns") % [total, places.size()]
+	var about := _line(tr("Selling fish in a town makes friends with its merchants: every %d pearls fill a heart. More hearts, more free rides offered at the tavern.") % Merchants.points_per_heart(), Color("c0cbdc"), true)
+	_list.add_child(about)
+	for id in places:
+		var card := PanelContainer.new()
+		var box := VBoxContainer.new()
+		box.add_theme_constant_override("separation", 1)
+		card.add_child(box)
+		var head := HBoxContainer.new()
+		var name := _line(tr(str(Travel.place(id).get("name", id))), Color("ffd166"))
+		name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		head.add_child(name)
+		if id == str(save.get("location", "")):
+			head.add_child(_line(tr("Here"), Color("7fe0a0")))
+		box.add_child(head)
+		var hearts := Merchants.hearts(save, id)
+		box.add_child(HeartRow.new(hearts, Merchants.max_hearts()))
+		var next := ""
+		if hearts < Merchants.max_hearts():
+			next = tr("%d of %d pearls to the next heart.") % [Merchants.points(save, id) % Merchants.points_per_heart(), Merchants.points_per_heart()]
+		else:
+			next = tr("Every heart filled.")
+		box.add_child(_line(next + " " + tr("Free ride offered: %d%% a day.") % roundi(Merchants.town_chance(save, id) * 100.0), Color("9fc3d6"), true))
+		_list.add_child(card)
 
 
 func _card(fish: Dictionary, e: Dictionary, names: Array) -> Control:

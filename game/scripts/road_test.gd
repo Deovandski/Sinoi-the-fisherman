@@ -106,7 +106,7 @@ func _play() -> void:
 	if id == "night":
 		var trip := Travel.find("Sanbi", "Forway")
 		var choices := []
-		for o in RoadNights.options(trip, 0, "merchants", SaveManager.data, "wagon"):
+		for o in RoadNights.options(trip, 0, "merchants", SaveManager.data, "private"):
 			var c: Dictionary = o.duplicate()
 			c["text"] = _night_name(str(o.id))
 			choices.append(c)

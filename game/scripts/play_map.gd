@@ -28,7 +28,12 @@ var _danger: DangerBar
 var _popup: PanelContainer
 var _box: VBoxContainer
 var _selected := ""
-var _way := "walk"   # how he travels: walk, wagon or escort (issue #279)
+var _way := Travel.DEFAULT_WAY   # how he travels (Travel.WAYS; issues #279, #282)
+var _trip_shown := {}            # the trip in the open pop-up
+var _nights_label: Label
+var _sense_label: Label
+var _way_note: Label
+var _go_box: VBoxContainer
 var _kind := 0
 var _night := false
 var _zoom_t := 0.0
@@ -170,6 +175,31 @@ func _ready() -> void:
 		Roundies.mark_seen(SaveManager.data, str(due.key))
 		SaveManager.save_local()
 		OverlayPanel.open(FestivalNotice.new(due), self)
+		return
+	# Overheard at the tavern: merchants with room on their wagon (issue #282).
+	var offer := Merchants.roll_town(SaveManager.data)
+	SaveManager.save_local()
+	if not offer.is_empty():
+		_show_offer(offer)
+
+
+## The merchants' offer, heard at the tavern: take it (the reel opens on
+## their wagon) or not now (it stays on the reel for today).
+func _show_offer(offer: Dictionary) -> void:
+	var card := RoadEventCard.new()
+	add_child(card)
+	Sound.play("bite")
+	var to := str(offer.to)
+	var hearts := Merchants.hearts(SaveManager.data, str(offer.at))
+	var text := tr("At the tavern, Sinoi overhears merchants heading to %s. They have room on their wagon, and they'd take him along for free.") % tr(str(Travel.place(to).get("name", to)))
+	if hearts > 0:
+		text += " " + tr_n("(%d heart with the merchants here.)", "(%d hearts with the merchants here.)", hearts) % hearts
+	card.show_event({"title": tr("Overheard at the tavern"), "text": text}, [{"text": tr("Ride along"), "ride": true}, {"text": tr("Not now")}])
+	card.chosen.connect(func(choice: Dictionary):
+		card.queue_free()
+		if choice.get("ride", false):
+			_way = "merchant"
+			_on_picked(to), CONNECT_ONE_SHOT)
 
 
 func _process(delta: float) -> void:
@@ -447,7 +477,7 @@ func _build_places() -> void:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 3)
 	if Market.has_market(_selected):
-		var market := _place_button("market", tr("Market"), func():
+		var market := _place_button("market", tr("Market"), tr("Market"), func():
 			Market.after_trip = false
 			get_tree().change_scene_to_file("res://scenes/market.tscn"))
 		if Market.wants_hash(_selected):
@@ -462,12 +492,12 @@ func _build_places() -> void:
 		row.add_child(market)
 	# No market at Cruro: a Cruro barters instead (issue #206).
 	if Barter.at(_selected):
-		row.add_child(_place_button("barter", tr("Barter with a Cruro"), func(): get_tree().change_scene_to_file("res://scenes/barter.tscn")))
+		row.add_child(_place_button("barter", tr("Barter with a Cruro"), tr("Trader"), func(): get_tree().change_scene_to_file("res://scenes/barter.tscn")))
 	# Sleep (issue #126): free at home in Sanbi, an inn anywhere else.
 	var home := Inn.at_home(SaveManager.data)
-	row.add_child(_place_button("home" if home else "inn", tr("Sleep at home (free)") if home else tr("Inn"), func(): InnScreen.go_to_bed(self)))
+	row.add_child(_place_button("home" if home else "inn", tr("Sleep at home (free)") if home else tr("Inn"), tr("Sleep"), func(): InnScreen.go_to_bed(self)))
 	if Loans.has_embassy(_selected):
-		var embassy := _place_button("embassy", tr("Forway embassy"), func(): get_tree().change_scene_to_file("res://scenes/embassy.tscn"))
+		var embassy := _place_button("embassy", tr("Forway embassy"), tr("Embassy"), func(): get_tree().change_scene_to_file("res://scenes/embassy.tscn"))
 		# Forrday, the rest day: embassies are closed to the public (issue #144).
 		if VrakiDate.is_rest_day(int(SaveManager.data.play.get("day", 1))):
 			embassy.disabled = true
@@ -476,15 +506,33 @@ func _build_places() -> void:
 		row.add_child(embassy)
 	# The loan shark (issue #85): one in every region with a market.
 	if Loans.has_shark(_selected):
-		row.add_child(_place_button("shark", tr("Loan shark"), func(): get_tree().change_scene_to_file("res://scenes/shark.tscn")))
+		row.add_child(_place_button("shark", tr("Loan shark"), tr("Loans"), func(): get_tree().change_scene_to_file("res://scenes/shark.tscn")))
 	_box.add_child(row)
 
 
-func _place_button(icon_name: String, name: String, action: Callable) -> Button:
+## A place's button: its icon with a word under it ("Trader", "Sleep";
+## Deovandski, 2026-12-05, issue #282).
+func _place_button(icon_name: String, name: String, caption: String, action: Callable) -> Button:
 	var b := Button.new()
-	b.icon = HudIcons.icon(icon_name)
-	b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	b.custom_minimum_size = Vector2(24, 20)
+	b.custom_minimum_size = Vector2(24, 26)
+	var inside := VBoxContainer.new()
+	inside.set_anchors_preset(Control.PRESET_FULL_RECT)
+	inside.alignment = BoxContainer.ALIGNMENT_CENTER
+	inside.add_theme_constant_override("separation", 0)
+	inside.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var pic := TextureRect.new()
+	pic.texture = HudIcons.icon(icon_name)
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	inside.add_child(pic)
+	var word := Label.new()
+	word.text = caption
+	word.add_theme_font_size_override("font_size", 6)
+	word.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	word.clip_text = true
+	word.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	inside.add_child(word)
+	b.add_child(inside)
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b.focus_mode = Control.FOCUS_NONE
 	b.tooltip_text = name
@@ -531,15 +579,67 @@ func _build_away(place: Dictionary) -> void:
 	if trip.is_empty():
 		_box.add_child(_small(tr("No way there from here.")))
 		return
-	var stops := [tr(str(Travel.place(_map.here).get("name", _map.here)))]
+	_trip_shown = trip
+	var ways := Travel.ways_for(SaveManager.data, trip)
+	if not ways.has(_way):
+		_way = "merchant" if ways.has("merchant") else str(ways[0])
+	# The way there, with the map's marching chevrons between the stops:
+	# "Cruro ›››› Tastyleaf" (Deovandski, 2026-12-05, issue #282).
+	var route := HFlowContainer.new()
+	route.add_theme_constant_override("h_separation", 2)
+	route.add_theme_constant_override("v_separation", 1)
+	route.custom_minimum_size.x = POPUP_W - 8
+	route.add_child(_stop_name(_map.here))
 	for leg in trip.legs:
-		stops.append(tr(str(Travel.place(str(leg.to)).get("name", leg.to))))
-	_box.add_child(_small(tr_n("%d circle", "%d circles", int(trip.circles)) % int(trip.circles) + "  " + " > ".join(stops)))
-	# A night at every circle (issue #260), and Danger sense sees what waits
-	# on the road (issue #253).
-	var nights := RoadEvents.nights_for(int(trip.circles))
-	_box.add_child(_small(tr_n("%d night on the road", "%d nights on the road", nights) % nights))
+		route.add_child(RouteChevrons.new())
+		route.add_child(_stop_name(str(leg.to)))
+	_box.add_child(route)
+	# A night at every circle (issue #260); more on foot (issue #282).
+	_nights_label = _small("")
+	_box.add_child(_nights_label)
+	# Danger sense sees what waits on the road (issue #253).
+	_sense_label = _small("")
+	_sense_label.add_theme_color_override("font_color", Color("ffd166"))
+	_box.add_child(_sense_label)
+	var kinds := []
+	for f in Travel.fishing(_selected):
+		kinds.append(Travel.kind_name(str(f.kind)))
+	_box.add_child(_small(tr("Fishing: %s") % ", ".join(kinds) if not kinds.is_empty() else tr("Nothing to fish there yet.")))
+	# How he travels (issues #279, #282), on a reel of cards: the Shared Wagon
+	# (or Boat), walking, the Private Wagon with its escort, riding his Egua,
+	# a merchant's free ride.
+	_box.add_child(_divider(tr("Travel here")))
+	var reel := ReelPicker.new()
+	reel.card_height = 60
+	reel.custom_minimum_size = Vector2(POPUP_W - 8, 0)
+	var cards := []
+	for w in ways:
+		cards.append(_way_card(str(w), trip))
+	reel.set_cards(cards, ways.find(_way))
+	reel.picked.connect(func(i: int):
+		_way = str(ways[i])
+		Sound.play("ui_tap")
+		_refresh_way())
+	_box.add_child(reel)
+	_way_note = _small("")
+	_way_note.add_theme_color_override("font_color", Color("9fc3d6"))
+	_box.add_child(_way_note)
+	_go_box = VBoxContainer.new()
+	_box.add_child(_go_box)
+	_refresh_way()
+
+
+## The parts of the pop-up that follow the picked way: the nights, Danger
+## sense, the way's line and the Travel button.
+func _refresh_way() -> void:
+	var trip := _trip_shown
+	if trip.is_empty() or _go_box == null:
+		return
+	var every := Travel.extra_night_every(_way)
+	var nights := RoadEvents.nights_for(int(trip.circles)) + (int(trip.circles) / every if every > 0 else 0)
+	_nights_label.text = tr_n("%d circle", "%d circles", int(trip.circles)) % int(trip.circles) + " · " + tr_n("%d night on the road", "%d nights on the road", nights) % nights
 	var danger := Skills.senses_danger(SaveManager.data)
+	_sense_label.visible = bool(danger.count)
 	if danger.count:
 		var ahead := RoadEvents.encounters(int(SaveManager.data.play.get("day", 1)), trip, Travel.encounter_cut(SaveManager.data, _way))
 		var line := tr("Danger sense: the road looks quiet.") if ahead.is_empty() else tr_n("Danger sense: %d encounter on the way.", "Danger sense: %d encounters on the way.", ahead.size()) % ahead.size()
@@ -548,49 +648,61 @@ func _build_away(place: Dictionary) -> void:
 			for r in ahead:
 				names.append(tr(str(RoadEvents.event(str(r.id)).get("title", ""))))
 			line += " " + ", ".join(names) + "."
-		var sense := _small(line)
-		sense.add_theme_color_override("font_color", Color("ffd166"))
-		_box.add_child(sense)
-	var kinds := []
-	for f in Travel.fishing(_selected):
-		kinds.append(Travel.kind_name(str(f.kind)))
-	_box.add_child(_small(tr("Fishing: %s") % ", ".join(kinds) if not kinds.is_empty() else tr("Nothing to fish there yet.")))
-	# How he travels (issue #279): walking, a merchant wagon, or with hired
-	# adventurers; and his Egua's cut, if he has one.
-	var ways := HBoxContainer.new()
-	ways.add_theme_constant_override("separation", 2)
-	for w in Travel.WAYS:
-		var b := Button.new()
-		b.text = way_name(w)
-		b.toggle_mode = true
-		b.button_pressed = w == _way
-		b.focus_mode = Control.FOCUS_NONE
-		b.add_theme_font_size_override("font_size", 7)
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.pressed.connect(func():
-			_way = w
-			Sound.play("ui_tap")
-			_build_popup())
-		ways.add_child(b)
-		Explain.attach(b, func() -> Dictionary: return Explainers.way(w))
-	_box.add_child(ways)
-	var note := way_note(_way)
-	if Egua.owns(SaveManager.data):
-		note += (" " if note != "" else "") + (tr("His Egua halves the fare.") if Egua.fare_factor(SaveManager.data) > 0.0 else tr("His Egua carries him for free."))
-	if note != "":
-		var n := _small(note)
-		n.add_theme_color_override("font_color", Color("9fc3d6"))
-		_box.add_child(n)
+		_sense_label.text = line
+	_way_note.text = way_note(_way, trip, SaveManager.data)
+	for c in _go_box.get_children():
+		c.queue_free()
 	var cost := Travel.price_for(SaveManager.data, trip, _way)
 	var pearls := int(SaveManager.data.get("pearls", 0))
 	var go: Button
 	if pearls >= cost:
-		go = Money.button(tr("Travel: %s"), [cost], _travel, 9)
+		if cost > 0:
+			go = Money.button(tr("Travel: %s"), [cost], _travel, 9)
+		else:
+			go = Button.new()
+			go.text = tr("Travel: free")
+			go.add_theme_font_size_override("font_size", 9)
+			go.focus_mode = Control.FOCUS_NONE
+			go.pressed.connect(_travel)
 	else:
 		go = Money.button(tr("Need %s (you have %s)"), [cost, pearls], func(): pass, 8)
 		go.disabled = true
-	_box.add_child(go)
+	_go_box.add_child(go)
 	Explain.attach(go, func() -> Dictionary: return Explainers.travel())
+	_popup.reset_size()
+	_place_popup.call_deferred()
+
+
+## A card on the reel: the way's little scene, its name, its price and what
+## it gives.
+func _way_card(id: String, trip: Dictionary) -> Control:
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 0)
+	var scene := TravelScene.new()
+	scene.way = id
+	scene.water = Travel.water(trip) == "all"
+	scene.egua = Egua.kind(SaveManager.data) if Egua.owns(SaveManager.data) else "adult"
+	scene.custom_minimum_size = Vector2(0, 19)
+	box.add_child(scene)
+	var name := Label.new()
+	name.text = Travel.way_name(id, trip)
+	name.add_theme_font_size_override("font_size", 7)
+	name.add_theme_color_override("font_color", Color("ffd166") if id == "merchant" else Color("eef6fa"))
+	name.clip_text = true
+	box.add_child(name)
+	var cost := Travel.price_for(SaveManager.data, trip, id)
+	if cost > 0:
+		box.add_child(Money.new(cost, 6, Color("ffd166")))
+	else:
+		var free := UiParts.small_label(Color("7fe0a0"))
+		free.text = tr("Free")
+		box.add_child(free)
+	var perks := UiParts.small_label(Color("c0cbdc"))
+	perks.text = way_perks(id, trip)
+	perks.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	perks.add_theme_font_size_override("font_size", 6)
+	box.add_child(perks)
+	return box
 
 
 func _travel() -> void:
@@ -600,25 +712,42 @@ func _travel() -> void:
 	Sound.play("travel")
 	# The road takes days and things happen on it (issue #253).
 	JourneyScreen.begin(self, result.trip, _way)
+	_way = Travel.DEFAULT_WAY
 
 
-## "Walk", "Wagon", "Escort".
-static func way_name(id: String) -> String:
+## What a way gives, in a few words (the reel's cards).
+static func way_perks(id: String, trip: Dictionary) -> String:
+	var wet := Travel.water(trip)
 	match id:
-		"wagon":
-			return TranslationServer.translate("Wagon")
-		"escort":
-			return TranslationServer.translate("Escort")
-	return TranslationServer.translate("Walk")
+		"walk":
+			return TranslationServer.translate("Free, but slower, and more trouble.")
+		"shared":
+			return TranslationServer.translate("Sleep on deck.") if wet == "all" else TranslationServer.translate("Inns, campfires or his camp.")
+		"private":
+			return TranslationServer.translate("A bunk every night. An escort.")
+		"ride":
+			return TranslationServer.translate("Faster: less trouble.")
+		"ride_escort":
+			return TranslationServer.translate("Less trouble. An escort.")
+		"merchant":
+			return TranslationServer.translate("An escort. Road inns at half price.")
+	return ""
 
 
-## A line on what a way gives (issue #279).
-static func way_note(id: String) -> String:
+## A line on the picked way, under the reel (issues #279, #282).
+static func way_note(id: String, trip := {}, save := {}) -> String:
 	match id:
-		"wagon":
-			return TranslationServer.translate("A merchant wagon: dearer, a bunk every night, and its guards keep some trouble off.")
-		"escort":
-			return TranslationServer.translate("Hired adventurers: they handle any trouble for him, for a fee each circle.")
+		"walk":
+			return TranslationServer.translate("On foot: no fare, but every other circle takes an extra night, and trouble finds him more often.")
+		"shared":
+			return TranslationServer.translate("The kingdom's Shared Boat: the plain fare. There are no inns out at sea.") if Travel.water(trip) == "all" else TranslationServer.translate("The kingdom's Shared Wagon: the plain fare, and he sleeps where it stops.")
+		"private":
+			return TranslationServer.translate("Dearer, with a bunk every night, guards, and an escort who handles any trouble.")
+		"ride", "ride_escort":
+			var cut := TranslationServer.translate("His Egua halves the fare.") if Egua.fare_factor(save) > 0.0 else TranslationServer.translate("His Egua carries him for free.")
+			return cut + (" " + TranslationServer.translate("The escort handles any trouble.") if id == "ride_escort" else "")
+		"merchant":
+			return TranslationServer.translate("The merchants take him for free, with their escort, and road inns cost half.")
 	return ""
 
 
@@ -735,6 +864,13 @@ func _refresh_pack_count() -> void:
 	var count := bag.fish().size()   # gear doesn't count (issue #45)
 	_pack_button.text = str(count)
 	_pack_button.tooltip_text = tr_n("Backpack: %d fish", "Backpack: %d fish", count) % count
+
+
+## A stop's name on the route line (no wrapping).
+func _stop_name(id: String) -> Label:
+	var label := UiParts.small_label(Color("d7e6ec"))
+	label.text = tr(str(Travel.place(id).get("name", id)))
+	return label
 
 
 func _small(text: String) -> Label:

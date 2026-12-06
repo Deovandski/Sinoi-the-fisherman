@@ -127,7 +127,8 @@ static func sell(save: Dictionary, bag: Backpack, pieces: Array, place: String) 
 			entry.pearls_total = int(entry.get("pearls_total", 0)) + p
 	var split := Loans.garnish(save, total)
 	save.pearls = int(save.get("pearls", 0)) + int(split.kept)
+	var hearts := Merchants.add_sale(save, place, total)   # friendship with its merchants (issue #282)
 	if total > 0:
 		Achievements.count(save, "fish_sold", sold)
 		Achievements.purse(save)
-	return {"earned": total, "kept": int(split.kept), "forway": int(split.forway)}
+	return {"earned": total, "kept": int(split.kept), "forway": int(split.forway), "hearts": hearts}

@@ -1,0 +1,187 @@
+extends SceneTree
+## Ways to travel v2 (issue #282): the Shared Wagon or Boat, walking (free,
+## slower, more trouble, land only), the Private Wagon with its escort,
+## Ride and Ride with Escort, a merchant's free ride; no inns at sea;
+## merchant hearts and the offers they make likelier; the reel.
+
+const SaveManagerScript = preload("res://scripts/autoload/save_manager.gd")
+
+var _failures := 0
+
+
+func _init() -> void:
+	_test_water()
+	_test_ways_offered()
+	_test_walk()
+	_test_nights_at_sea()
+	_test_hearts()
+	_test_town_offer()
+	_test_merchant_ride()
+	_test_campfire_offer()
+	_test_reel()
+	if _failures == 0:
+		print("All ways-to-travel tests passed.")
+	quit(1 if _failures > 0 else 0)
+
+
+func _test_water() -> void:
+	_check(Travel.is_water("Forway", "Triangle"), "the lane to Triangle is out at sea")
+	_check(not Travel.is_water("Forway", "Sanbi"), "the road from Forway to Sanbi isn't")
+	_check(Travel.water(Travel.find("Forway", "Triangle")) == "all", "Forway to Triangle is all water")
+	_check(Travel.water(Travel.find("Sanbi", "Tolerideme")) == "none", "Sanbi to Tolerideme is all land")
+	var t := Travel.find("Forway", "Triangle")
+	_check(Travel.way_name("shared", t) == "Shared Boat" and Travel.way_name("shared", Travel.find("Sanbi", "Forway")) == "Shared Wagon", "the Shared Wagon is a Shared Boat on the water")
+	for k in int(t.circles):
+		_check(RoadNights.inn_at(t, k) == "", "no road inn at sea (circle %d)" % k)
+
+
+func _test_ways_offered() -> void:
+	var save: Dictionary = SaveManagerScript.default_data()
+	var land := Travel.find("Sanbi", "Tolerideme")
+	var sea := Travel.find("Forway", "Triangle")
+	_check(Travel.ways_for(save, land) == ["shared", "walk", "private"], "without an Egua on land: shared, walk, private (%s)" % [Travel.ways_for(save, land)])
+	_check(Travel.ways_for(save, sea) == ["shared", "private"], "no walking on the water")
+	Egua.give(save, "child")
+	_check(Travel.ways_for(save, land) == ["ride", "ride_escort"], "with an Egua: Ride and Ride with Escort")
+	_check(Travel.has_escort("private") and Travel.has_escort("ride_escort") and Travel.has_escort("merchant") and not Travel.has_escort("shared") and not Travel.has_escort("ride"), "who has an escort")
+
+
+func _test_walk() -> void:
+	var save: Dictionary = SaveManagerScript.default_data()
+	var trip := Travel.find("Sanbi", "Tolerideme")
+	_check(Travel.price_for(save, trip, "walk") == 0, "walking is free")
+	_check(Travel.encounter_cut(save, "walk") < 0.0, "trouble is likelier on foot")
+	_check(Travel.extra_night_every("walk") == 2 and Travel.extra_night_every("shared") == 0, "on foot, every other circle takes an extra night")
+	var on_foot := 0
+	var riding := 0
+	for day in range(1, 300):
+		on_foot += RoadEvents.encounters(day, trip, Travel.encounter_cut(save, "walk")).size()
+		riding += RoadEvents.encounters(day, trip, Travel.encounter_cut(save, "shared")).size()
+	_check(on_foot > riding, "more trouble on foot (%d > %d)" % [on_foot, riding])
+	save.pearls = 0
+	var gone := Travel.go(save, "Tolerideme", "walk")
+	_check(gone.ok and int(save.pearls) == 0, "a broke Sinoi can still walk")
+
+
+func _test_nights_at_sea() -> void:
+	var save: Dictionary = SaveManagerScript.default_data()
+	save.pearls = 1000
+	Gear.buy(save, "camp_patched_tent")
+	var sea := Travel.find("Forway", "Triangle")
+	var ids := RoadNights.options(sea, 0, "", save, "shared").map(func(o): return str(o.id))
+	_check(ids == [Inn.DECK], "on the shared boat, only the deck (%s)" % [ids])
+	ids = RoadNights.options(sea, 0, RoadNights.MERCHANTS, save, "private").map(func(o): return str(o.id))
+	_check(ids == [Inn.WAGON, Inn.DECK], "on a private boat, a bunk or the deck (%s)" % [ids])
+	_check(Inn.wake_energy(Inn.DECK, 10, 0) == 4, "the deck wakes him with 35% (rounded up)")
+
+
+func _test_hearts() -> void:
+	var save: Dictionary = SaveManagerScript.default_data()
+	_check(Merchants.hearts(save, "Sanbi") == 0, "no hearts at first")
+	_check(Merchants.add_sale(save, "Sanbi", 60) == 0 and Merchants.add_sale(save, "Sanbi", 60) == 1, "a heart every 100 pearls of fish")
+	_check(Merchants.hearts(save, "Sanbi") == 1 and is_equal_approx(Merchants.progress(save, "Sanbi"), 0.2), "1 heart and a fifth")
+	_check(Merchants.hearts(save, "Forway") == 0, "hearts are per town")
+	Merchants.add_sale(save, "Sanbi", 5000)
+	_check(Merchants.hearts(save, "Sanbi") == 10, "at most 10 hearts")
+	_check(is_equal_approx(Merchants.town_chance(save, "Sanbi"), 0.35), "35% a day at 10 hearts")
+	_check(Merchants.places().has("Sanbi") and not Merchants.places().has("Cruro") and not Merchants.places().has("Aldemeri"), "every market town, no others")
+	# Selling at the market counts.
+	var s2: Dictionary = SaveManagerScript.default_data()
+	var bag := Backpack.new(Vector2i(10, 10))
+	bag.add_to_hand("sanbi", 0, {"fish": "sanbi", "quality": 0, "size": 1.0})
+	var sale := Market.sell(s2, bag, bag.pieces.duplicate(), "Sanbi")
+	_check(int(sale.earned) > 0 and Merchants.points(s2, "Sanbi") == int(sale.earned), "a sale's pearls are points with the merchants")
+
+
+func _test_town_offer() -> void:
+	var save: Dictionary = SaveManagerScript.default_data()
+	save.location = "Sanbi"
+	# Some day in the first 200 has an offer, and it is the same when rolled again.
+	var found := -1
+	for day in range(1, 200):
+		if Merchants.town_offer(save, "Sanbi", day) != "":
+			found = day
+			break
+	_check(found > 0, "some day brings an offer")
+	save.play.day = found
+	var offer := Merchants.roll_town(save)
+	_check(not offer.is_empty() and Merchants.destinations("Sanbi").has(str(offer.to)), "the offer goes to a neighbour (%s)" % [offer])
+	_check(Merchants.roll_town(save).is_empty(), "rolled once a day")
+	_check(Merchants.offer_for(save, str(offer.to)), "the offer stands today")
+	var trip := Travel.find("Sanbi", str(offer.to))
+	_check(Travel.ways_for(save, trip).has("merchant"), "and is on the reel")
+	save.play.day = found + 1
+	_check(not Merchants.offer_for(save, str(offer.to)), "but not tomorrow")
+	# More hearts, more offers.
+	var plain := 0
+	var friendly := 0
+	var fan: Dictionary = SaveManagerScript.default_data()
+	Merchants.add_sale(fan, "Sanbi", 1000)
+	for day in range(1, 400):
+		plain += 1 if Merchants.town_offer(save, "Sanbi", day) != "" else 0
+		friendly += 1 if Merchants.town_offer(fan, "Sanbi", day) != "" else 0
+	_check(friendly > plain * 3, "hearts make offers likelier (%d > %d)" % [friendly, plain])
+	_check(Merchants.destinations("Forway").all(func(p): return not Travel.off_limits(str(p))), "never off-limits places")
+
+
+func _test_merchant_ride() -> void:
+	var save: Dictionary = SaveManagerScript.default_data()
+	save.location = "Sanbi"
+	save.play.day = 5
+	save.play.offer = {"at": "Sanbi", "day": 5, "to": "Forway"}
+	var trip := Travel.find("Sanbi", "Forway")
+	_check(Travel.price_for(save, trip, "merchant") == 0, "the merchant's ride is free")
+	_check(Travel.has_bunk(save, "merchant"), "with a bunk, without an Egua")
+	var inn_k := -1
+	for k in int(trip.circles):
+		if RoadNights.inn_at(trip, k) != "":
+			inn_k = k
+			break
+	if inn_k >= 0:
+		var full := 0
+		var half := 0
+		for o in RoadNights.options(trip, inn_k, "", save, "shared"):
+			if Inn.tier(str(o.id)).size() > 0:
+				full = int(o.price)
+		for o in RoadNights.options(trip, inn_k, "", save, "merchant"):
+			if Inn.tier(str(o.id)).size() > 0:
+				half = int(o.price)
+		_check(half == roundi(full * 0.5), "road inns at half price (%d of %d)" % [half, full])
+	save.pearls = 0
+	var gone := Travel.go(save, "Forway", "merchant")
+	_check(gone.ok and save.play.offer.is_empty(), "the ride uses the offer up")
+	var rider: Dictionary = SaveManagerScript.default_data()
+	Egua.give(rider, "child")
+	_check(not Travel.has_bunk(rider, "merchant"), "with an Egua, a free ride with escort, no bunk")
+
+
+func _test_campfire_offer() -> void:
+	var save: Dictionary = SaveManagerScript.default_data()
+	var yes := 0
+	for day in range(1, 200):
+		yes += 1 if Merchants.campfire_offer(save, "Forway", day, 0) else 0
+	_check(yes > 20 and yes < 80, "the merchants' campfire offers a ride about a fifth of the time (%d of 199)" % yes)
+	_check(Merchants.campfire_offer(save, "Forway", 7, 1) == Merchants.campfire_offer(save, "Forway", 7, 1), "the same each time")
+
+
+func _test_reel() -> void:
+	var reel := ReelPicker.new()
+	reel.size = Vector2(130, 60)
+	var cards := []
+	for i in 3:
+		cards.append(Label.new())
+	reel.set_cards(cards, 1)
+	_check(reel.index == 1 and reel.card_count() == 3, "the reel starts on the asked card")
+	var seen := []
+	reel.picked.connect(func(i): seen.append(i))
+	reel.go_to(5, false)
+	_check(reel.index == 2 and seen == [2], "turning past the end stops on the last card")
+	reel.go_to(2, false)
+	_check(seen == [2], "no signal when it doesn't move")
+	reel.free()
+
+
+func _check(ok: bool, what: String) -> void:
+	if not ok:
+		_failures += 1
+		print("FAIL: ", what)

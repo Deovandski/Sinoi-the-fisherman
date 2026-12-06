@@ -37,8 +37,8 @@ var _rng := RandomNumberGenerator.new()
 
 ## Starts the journey: Travel.go() has paid and moved him; this records the
 ## trip and opens the road.
-## `way` is how he travels: "walk", "wagon" or "escort" (issue #279).
-static func begin(from: Node, trip: Dictionary, way := "walk") -> void:
+## `way` is how he travels (Travel.WAYS; issues #279, #282).
+static func begin(from: Node, trip: Dictionary, way := Travel.DEFAULT_WAY) -> void:
 	var save: Dictionary = from.get_node("/root/SaveManager").data
 	save.play.journey = {"from": str(trip.from), "to": str(trip.to), "day": int(save.play.get("day", 1)), "at": 0, "slips": 0, "nights": 0, "back": false, "walked": 0, "sleep": "", "camp": "", "way": way}
 	from.get_node("/root/SaveManager").save_local()
@@ -199,7 +199,7 @@ func _refresh() -> void:
 	var day := int(_save.play.get("day", 1))
 	var n := int(_trip.circles)
 	_title.text = (tr("Heading back to %s") if _back() else tr("On the road to %s")) % _name(_goal())
-	_status.text = tr("Circle %d of %d · %s") % [clampi(_at, 1, n), n, VrakiDate.short(day)] if _at >= 1 else VrakiDate.short(day)
+	_status.text = (tr("Circle %d of %d · %s") % [clampi(_at, 1, n), n, VrakiDate.short(day)] if _at >= 1 else VrakiDate.short(day)) + " · " + Travel.way_name(_way(), _trip)
 	_turn.text = tr("Go on to %s") % _name(str(_trip.to)) if _back() else tr("Turn back")
 
 
@@ -257,24 +257,26 @@ func _turn_round() -> void:
 
 
 ## After the circle: the night (or nights, when the road held him up).
+## Walking, every few circles takes one more night where he is (issue #282).
 func _after_circle(i: int, extra_nights := 0) -> void:
 	Sound.unscratch()
 	SaveManager.save_local()
 	_refresh()
 	_busy = true
-	_night(i, extra_nights)
+	var every := Travel.extra_night_every(_way())
+	_night(i, extra_nights, 1 if every > 0 and (i + 1) % every == 0 else 0)
 
 
 # --- Nights ------------------------------------------------------------------------------------
 
 ## Tonight's choice after circle `i`: asks, or with Hurry on picks what he
 ## chose last night if it's here and he can pay.
-func _night(i: int, extra: int) -> void:
+func _night(i: int, extra: int, slow := 0) -> void:
 	var j: Dictionary = _save.play.journey
 	var options := RoadNights.options(_trip, i, str(j.get("camp", "")), _save, _way())
 	var auto := _auto_pick(options)
 	if not auto.is_empty():
-		_sleep(auto, i, extra)
+		_sleep(auto, i, extra, slow)
 		return
 	var card := RoadEventCard.new()
 	add_child(card)
@@ -284,15 +286,18 @@ func _night(i: int, extra: int) -> void:
 		c["text"] = _option_name(str(o.id))
 		c["poor"] = int(o.price) > int(_save.get("pearls", 0))
 		choices.append(c)
-	card.show_event({"title": tr("Night falls"), "text": tr("Where does Sinoi sleep tonight?")}, choices)
+	var ask := tr("Where does Sinoi sleep tonight?")
+	if slow > 0:
+		ask += " " + tr("On foot, he stays two nights here.")
+	card.show_event({"title": tr("Night falls"), "text": ask}, choices)
 	card.chosen.connect(func(choice: Dictionary):
 		card.queue_free()
-		_sleep(choice, i, extra), CONNECT_ONE_SHOT)
+		_sleep(choice, i, extra, slow), CONNECT_ONE_SHOT)
 
 
-## How he travels: "walk", "wagon" or "escort" (issue #279).
+## How he travels (Travel.WAYS; issues #279, #282).
 func _way() -> String:
-	return str(_save.play.journey.get("way", "walk"))
+	return str(_save.play.journey.get("way", Travel.DEFAULT_WAY))
 
 
 func _option_name(id: String) -> String:
@@ -309,7 +314,9 @@ static func option_name(id: String) -> String:
 		RoadNights.ROUGH:
 			return TranslationServer.translate("Sleep rough (free)")
 		Inn.WAGON:
-			return TranslationServer.translate("A bunk in the wagon (free)")
+			return TranslationServer.translate("A bunk on board (free)")
+		Inn.DECK:
+			return TranslationServer.translate("Sleep on deck (free)")
 	if id.begins_with(Inn.CAMP):
 		var gear := Gear.entry(id.trim_prefix(Inn.CAMP).trim_suffix(Inn.FIRE))
 		var words := TranslationServer.translate("Pitch the %s (free)") % TranslationServer.translate(str(gear.get("name", "")))
@@ -321,7 +328,7 @@ static func option_name(id: String) -> String:
 static func _kind(id: String) -> String:
 	if id.begins_with(Inn.CAMP):
 		return "tent"
-	return id if id in [RoadNights.MERCHANTS, RoadNights.CAMPFIRE, RoadNights.ROUGH, Inn.WAGON] else "inn"
+	return id if id in [RoadNights.MERCHANTS, RoadNights.CAMPFIRE, RoadNights.ROUGH, Inn.WAGON, Inn.DECK] else "inn"
 
 
 func _auto_pick(options: Array) -> Dictionary:
@@ -333,7 +340,7 @@ func _auto_pick(options: Array) -> Dictionary:
 	var last := str(_save.play.journey.get("sleep", ""))
 	if last == "":
 		return {}
-	var order: Array = {"inn": ["inn", "tent", RoadNights.CAMPFIRE, RoadNights.ROUGH], "tent": ["tent", RoadNights.CAMPFIRE, RoadNights.ROUGH], RoadNights.CAMPFIRE: [RoadNights.CAMPFIRE, RoadNights.ROUGH]}.get(last, [RoadNights.ROUGH])
+	var order: Array = {"inn": ["inn", "tent", RoadNights.CAMPFIRE, RoadNights.ROUGH, Inn.DECK], "tent": ["tent", RoadNights.CAMPFIRE, RoadNights.ROUGH, Inn.DECK], RoadNights.CAMPFIRE: [RoadNights.CAMPFIRE, RoadNights.ROUGH, Inn.DECK]}.get(last, [RoadNights.ROUGH, Inn.DECK])
 	for want in order:
 		for o in options:
 			if _kind(str(o.id)) == want and int(o.price) <= int(_save.get("pearls", 0)):
@@ -341,7 +348,7 @@ func _auto_pick(options: Array) -> Dictionary:
 	return {}
 
 
-func _sleep(option: Dictionary, i: int, extra: int) -> void:
+func _sleep(option: Dictionary, i: int, extra: int, slow := 0) -> void:
 	var j: Dictionary = _save.play.journey
 	var id := str(option.id)
 	if _kind(id) != RoadNights.MERCHANTS:
@@ -351,11 +358,18 @@ func _sleep(option: Dictionary, i: int, extra: int) -> void:
 	if outcome == "poor":
 		outcome = RoadNights.sleep(_save, RoadNights.ROUGH, 0)
 	j.nights = int(j.get("nights", 0)) + 1
+	# On foot, a second night the same way if he can still pay (issue #282).
+	for n in slow:
+		if outcome == "threat" or outcome == "lost":
+			break
+		var again := RoadNights.sleep(_save, id, int(option.price)) if id != RoadNights.MERCHANTS else "poor"
+		outcome = again if again != "poor" else RoadNights.sleep(_save, _rough_here(i), 0)
+		j.nights = int(j.nights) + 1
 	# A night lost to the road (waiting out a sandstorm) is slept rough.
 	for n in extra:
 		if outcome == "threat" or outcome == "lost":
 			break
-		outcome = RoadNights.sleep(_save, RoadNights.ROUGH, 0)
+		outcome = RoadNights.sleep(_save, _rough_here(i), 0)
 		j.nights = int(j.nights) + 1
 	SaveManager.save_local()
 	_refresh()
@@ -367,7 +381,34 @@ func _sleep(option: Dictionary, i: int, extra: int) -> void:
 		get_tree().change_scene_to_file(Trip.scene_after_sleep(outcome))
 		return
 	await get_tree().create_timer(0.3 if _hurry.button_pressed else 0.9).timeout
+	if id == RoadNights.MERCHANTS and _way() != "merchant" \
+			and Merchants.campfire_offer(_save, _goal(), int(j.get("day", 1)), i):
+		_merchants_offer()
+		return
 	_busy = false
+
+
+## Rough on land, on deck at sea.
+func _rough_here(i: int) -> String:
+	var leg := RoadEvents.leg_at(_trip, i)
+	return Inn.DECK if not leg.is_empty() and Travel.is_water(str(leg.from), str(leg.to)) else RoadNights.ROUGH
+
+
+## The travelling merchants are heading his way: the rest of the trip on
+## their wagon, for free (issue #282).
+func _merchants_offer() -> void:
+	var card := RoadEventCard.new()
+	add_child(card)
+	Sound.play("bite")
+	card.show_event({"title": tr("The merchants' offer"), "text": tr("Over breakfast, the merchants say they're heading to %s too. There's room on their wagon for the rest of the way.") % _name(_goal())}, [{"text": tr("Ride along"), "ride": true}, {"text": tr("Thanks, but no")}])
+	card.chosen.connect(func(choice: Dictionary):
+		card.queue_free()
+		if choice.get("ride", false):
+			_save.play.journey.way = "merchant"
+			SaveManager.save_local()
+			_refresh()
+			_say(tr("Sinoi rides the rest of the way with the merchants."), Color("ffd166"))
+		_busy = false, CONNECT_ONE_SHOT)
 
 
 func _night_words(id: String) -> String:
@@ -379,7 +420,9 @@ func _night_words(id: String) -> String:
 		RoadNights.ROUGH:
 			return tr("A night on the road under the stars.")
 		Inn.WAGON:
-			return tr("A night in the wagon, rocking gently.")
+			return tr("A night in a bunk, rocking gently.")
+		Inn.DECK:
+			return tr("A night on deck under the stars.")
 	if id.begins_with(Inn.CAMP):
 		return tr("A night in his own camp.")
 	return tr("A night at the road inn.")
@@ -431,8 +474,8 @@ func _show_event(e: Dictionary, i: int) -> void:
 	var j: Dictionary = _save.play.journey
 	if int(j.get("slips", 0)) < int(Skills.senses_danger(_save).slips):
 		choices.append({"slip": true})
-	# Hired adventurers deal with trouble for him (issue #279).
-	if _way() == "escort" and not RoadEvents.is_good(e):
+	# Hired adventurers deal with trouble for him (issues #279, #282).
+	if Travel.has_escort(_way()) and not RoadEvents.is_good(e):
 		choices.append({"escort": true})
 	card.show_event(e, choices)
 	card.chosen.connect(func(choice: Dictionary): _on_choice(card, e, choice, i))
