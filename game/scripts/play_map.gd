@@ -113,6 +113,11 @@ func _ready() -> void:
 	_popup.add_child(_scroll)
 	_box = VBoxContainer.new()
 	_box.add_theme_constant_override("separation", 2)
+	# Always the pop-up's full inside width: the chip rows (#284) are narrow,
+	# so the column used to shrink to its widest row and the divider, the X
+	# and the buttons stopped short (issue #286).
+	_box.custom_minimum_size.x = POPUP_W - 8
+	_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_scroll.add_child(_box)
 
 	# The season, the day and the weather, side by side in the middle of the
