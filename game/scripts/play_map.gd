@@ -273,7 +273,10 @@ func _on_picked(id: String) -> void:
 
 
 func _build_popup() -> void:
+	# Out at once (as in _refresh_way): the old place's rows left for a frame
+	# made the pop-up pick its side with twice the content.
 	for child in _box.get_children():
+		_box.remove_child(child)
 		child.queue_free()
 	var place := Travel.place(_selected)
 	# The place's name, with an X at the top right that closes the pop-up
@@ -664,7 +667,11 @@ func _refresh_way() -> void:
 			line += " " + ", ".join(names) + "."
 		_sense_label.text = line
 	_way_note.text = way_note(_way, trip, SaveManager.data)
+	# Out of the box at once: a button only queued to go stayed for a frame
+	# beside the new one, so every turn of the reel made the pop-up 20 px
+	# taller for a frame and it jumped (issue #291, Deo's swipe on SweetLake).
 	for c in _go_box.get_children():
+		_go_box.remove_child(c)
 		c.queue_free()
 	var cost := Travel.price_for(SaveManager.data, trip, _way)
 	var pearls := int(SaveManager.data.get("pearls", 0))
