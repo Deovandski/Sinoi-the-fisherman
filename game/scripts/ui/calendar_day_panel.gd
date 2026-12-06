@@ -29,7 +29,11 @@ func build() -> void:
 		sub = tr("Today. %s") % sub
 	box.add_child(label(sub, 7, Color("9fc3d6"), true))
 	if Roundies.festival_on(_day):
-		box.add_child(label(tr("The White Roundie festival in %s.") % tr(Roundies.festival_place()), 7, Color("ffd166"), true))
+		# As a chip, like the map's (issue #305): tap or hold for the sentence.
+		var fest := NoticeChips.new(HudIcons.icon("pin"))
+		fest.chip(HudIcons.icon("pennant"), {"mark": "dot", "tone": "gold"},
+			{"title": tr("White Roundie festival"), "text": tr("The White Roundie festival in %s.") % tr(Roundies.festival_place())})
+		box.add_child(fest)
 	var place := DayLog.place_on(save, _day)
 	if _day == _today and place == "":
 		place = str(save.get("location", ""))
@@ -51,11 +55,21 @@ func build() -> void:
 		var here := str(save.get("location", ""))
 		if _day - _today <= Skills.forecast_days(save):
 			var kind := Weather.at(_day, here)
-			box.add_child(label(tr("Fish sense: %s at %s.") % [Weather.label(kind), tr(here)], 7, Color("d7e6ec"), true))
-			# What it does to the fish, as chips (issue #284); hold for the sentence.
-			var chips := FishChips.new(Weather.icon(kind), Weather.changes(kind), save, Weather.label(kind), Weather.describe(kind))
-			chips.custom_minimum_size.x = WIDTH - 8
-			box.add_child(chips)
+			# The sense's eye, then what the weather does to the fish, as chips
+			# (issues #284, #305); hold for "Fish sense: Cloudy at Sanbi."
+			var sensed := HBoxContainer.new()
+			sensed.add_theme_constant_override("separation", 1)
+			var eye := TextureRect.new()
+			eye.texture = HudIcons.icon("eye")
+			eye.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+			eye.custom_minimum_size = Vector2(10, 14)
+			eye.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+			sensed.add_child(eye)
+			var chips := FishChips.new(Weather.icon(kind), Weather.changes(kind), save, tr("Fish sense: %s at %s.") % [Weather.label(kind), tr(here)], Weather.describe(kind))
+			chips.custom_minimum_size.x = WIDTH - 19
+			chips.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			sensed.add_child(chips)
+			box.add_child(sensed)
 		else:
 			box.add_child(label(tr("Still ahead. More Fish sense lets Sinoi feel the weather further ahead."), 7, Color("c9dbe4"), true))
 		return

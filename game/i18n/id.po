@@ -1230,6 +1230,7 @@ msgid "Free ride offered: %d%% a day."
 msgstr ""
 
 #: scripts/journal_screen.gd
+#: scripts/play_map.gd
 #: scripts/ui/fish_popup.gd
 #, c-format
 msgid "Fish sense: %s"
@@ -1905,48 +1906,6 @@ msgid "%s today"
 msgstr ""
 
 #: scripts/play_map.gd
-msgid "Sensed ahead:"
-msgstr "Firasat ke depan:"
-
-#: scripts/play_map.gd
-msgid "Its market buys Hash fish, and pays extra."
-msgstr "Pasarnya membeli ikan Hash, dan membayar lebih."
-
-#: scripts/play_map.gd
-msgid "The White Roundie festival is on!"
-msgstr "Festival White Roundie sudah dimulai!"
-
-#: scripts/play_map.gd
-#, c-format
-msgid "The White Roundie festival starts in %d day."
-msgid_plural "The White Roundie festival starts in %d days."
-msgstr[0] "Festival White Roundie dimulai dalam %d hari."
-
-#: scripts/play_map.gd
-msgid "A White Roundie is on the shore!"
-msgstr "Ada White Roundie di pantai!"
-
-#: scripts/play_map.gd
-#, c-format
-msgid "%s: %s, until he sleeps again."
-msgstr "%s: %s, sampai dia tidur lagi."
-
-#: scripts/play_map.gd
-#, c-format
-msgid "%s, until he sleeps again."
-msgstr "%s, sampai dia tidur lagi."
-
-#: scripts/play_map.gd
-msgid "Nothing to fish here yet."
-msgstr "Belum ada yang bisa dipancing di sini."
-
-#: scripts/play_map.gd
-#: scripts/world_map.gd
-#, c-format
-msgid "Water: %s"
-msgstr "Perairan: %s"
-
-#: scripts/play_map.gd
 msgid "Go fishing nearby"
 msgstr "Memancing di dekat sini"
 
@@ -1971,18 +1930,71 @@ msgid "Go fishing: %s"
 msgstr "Pergi memancing: %s"
 
 #: scripts/play_map.gd
-msgid "Fish sense:"
-msgstr "Insting ikan:"
+#: scripts/ui/explainers.gd
+msgid "Market"
+msgstr "Pasar"
+
+#: scripts/play_map.gd
+msgid "Its market buys Hash fish, and pays extra."
+msgstr "Pasarnya membeli ikan Hash, dan membayar lebih."
+
+#: scripts/play_map.gd
+#: scripts/ui/calendar_day_panel.gd
+msgid "White Roundie festival"
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "The White Roundie festival is on!"
+msgstr "Festival White Roundie sudah dimulai!"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "The White Roundie festival starts in %d day."
+msgid_plural "The White Roundie festival starts in %d days."
+msgstr[0] "Festival White Roundie dimulai dalam %d hari."
+
+#: scripts/play_map.gd
+msgid "A White Roundie is on the shore!"
+msgstr "Ada White Roundie di pantai!"
+
+#: scripts/play_map.gd
+msgid "Tap to visit it."
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Nothing to fish here yet."
+msgstr "Belum ada yang bisa dipancing di sini."
+
+#: scripts/play_map.gd
+msgid "Nothing to fish there yet."
+msgstr "Belum ada yang bisa dipancing di sana."
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "Water: %s"
+msgstr "Perairan: %s"
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "Fishing: %s"
+msgstr "Memancing: %s"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%s: %s, until he sleeps again."
+msgstr "%s: %s, sampai dia tidur lagi."
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%s, until he sleeps again."
+msgstr "%s, sampai dia tidur lagi."
 
 #: scripts/play_map.gd
 #, c-format
 msgid "Owe Forway %s"
 msgstr "Utang ke Forway %s"
-
-#: scripts/play_map.gd
-#, c-format
-msgid "Owe this region's shark %s"
-msgstr "Utang ke rentenir wilayah ini %s"
 
 #: scripts/play_map.gd
 #, c-format
@@ -1997,9 +2009,47 @@ msgid_plural "%d days late."
 msgstr[0] "Terlambat %d hari."
 
 #: scripts/play_map.gd
+#: scripts/shark_screen.gd
 #: scripts/ui/explainers.gd
-msgid "Market"
-msgstr "Pasar"
+msgid "Loan shark"
+msgstr "Rentenir"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Owe this region's shark %s"
+msgstr "Utang ke rentenir wilayah ini %s"
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "%d circle"
+msgid_plural "%d circles"
+msgstr[0] "%d lingkaran"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%d night on the road"
+msgid_plural "%d nights on the road"
+msgstr[0] "%d malam di jalan"
+
+#: scripts/play_map.gd
+msgid "The way there"
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Danger sense: the road looks quiet."
+msgstr "Indra bahaya: jalannya terlihat tenang."
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Danger sense: %d encounter on the way."
+msgid_plural "Danger sense: %d encounters on the way."
+msgstr[0] "Indra bahaya: %d pertemuan di perjalanan."
+
+#: scripts/play_map.gd
+#: scripts/sinoi_screen.gd
+msgid "Danger sense"
+msgstr "Indra bahaya"
 
 #: scripts/play_map.gd
 msgid "Market: buys Hash fish, and pays extra"
@@ -2023,12 +2073,6 @@ msgid "Forway embassy: closed on Forrday"
 msgstr "Kedutaan Forway: tutup pada Forrday"
 
 #: scripts/play_map.gd
-#: scripts/shark_screen.gd
-#: scripts/ui/explainers.gd
-msgid "Loan shark"
-msgstr "Rentenir"
-
-#: scripts/play_map.gd
 msgid "Loans"
 msgstr ""
 
@@ -2043,45 +2087,8 @@ msgid_plural "%d places"
 msgstr[0] ""
 
 #: scripts/play_map.gd
-msgid "The way there"
-msgstr ""
-
-#: scripts/play_map.gd
-#: scripts/world_map.gd
-#, c-format
-msgid "Fishing: %s"
-msgstr "Memancing: %s"
-
-#: scripts/play_map.gd
-msgid "Nothing to fish there yet."
-msgstr "Belum ada yang bisa dipancing di sana."
-
-#: scripts/play_map.gd
 msgid "Travel here"
 msgstr ""
-
-#: scripts/play_map.gd
-#: scripts/world_map.gd
-#, c-format
-msgid "%d circle"
-msgid_plural "%d circles"
-msgstr[0] "%d lingkaran"
-
-#: scripts/play_map.gd
-#, c-format
-msgid "%d night on the road"
-msgid_plural "%d nights on the road"
-msgstr[0] "%d malam di jalan"
-
-#: scripts/play_map.gd
-msgid "Danger sense: the road looks quiet."
-msgstr "Indra bahaya: jalannya terlihat tenang."
-
-#: scripts/play_map.gd
-#, c-format
-msgid "Danger sense: %d encounter on the way."
-msgid_plural "Danger sense: %d encounters on the way."
-msgstr[0] "Indra bahaya: %d pertemuan di perjalanan."
 
 #: scripts/play_map.gd
 #: scripts/world_map.gd
@@ -2420,10 +2427,6 @@ msgstr "Tahu apa yang menunggu di perjalanan."
 #: scripts/sinoi_screen.gd
 msgid "Knows how much waits on the way."
 msgstr "Tahu seberapa banyak yang menunggu di perjalanan."
-
-#: scripts/sinoi_screen.gd
-msgid "Danger sense"
-msgstr "Indra bahaya"
 
 #: scripts/sinoi_screen.gd
 msgid "Gifts from the White Roundies and trades with the Cruros. Any market buys them."

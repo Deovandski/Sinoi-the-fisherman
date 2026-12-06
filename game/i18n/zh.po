@@ -1230,6 +1230,7 @@ msgid "Free ride offered: %d%% a day."
 msgstr ""
 
 #: scripts/journal_screen.gd
+#: scripts/play_map.gd
 #: scripts/ui/fish_popup.gd
 #, c-format
 msgid "Fish sense: %s"
@@ -1905,48 +1906,6 @@ msgid "%s today"
 msgstr ""
 
 #: scripts/play_map.gd
-msgid "Sensed ahead:"
-msgstr "预感到："
-
-#: scripts/play_map.gd
-msgid "Its market buys Hash fish, and pays extra."
-msgstr "这里的市场收哈什鱼，还会多给钱。"
-
-#: scripts/play_map.gd
-msgid "The White Roundie festival is on!"
-msgstr "怀特朗迪节开始了！"
-
-#: scripts/play_map.gd
-#, c-format
-msgid "The White Roundie festival starts in %d day."
-msgid_plural "The White Roundie festival starts in %d days."
-msgstr[0] "怀特朗迪节还有 %d 天开始。"
-
-#: scripts/play_map.gd
-msgid "A White Roundie is on the shore!"
-msgstr "岸边有一只怀特朗迪！"
-
-#: scripts/play_map.gd
-#, c-format
-msgid "%s: %s, until he sleeps again."
-msgstr "%s：%s，直到他再次睡觉。"
-
-#: scripts/play_map.gd
-#, c-format
-msgid "%s, until he sleeps again."
-msgstr "%s，直到他再次睡觉。"
-
-#: scripts/play_map.gd
-msgid "Nothing to fish here yet."
-msgstr "这里还没有可钓的。"
-
-#: scripts/play_map.gd
-#: scripts/world_map.gd
-#, c-format
-msgid "Water: %s"
-msgstr "水域：%s"
-
-#: scripts/play_map.gd
 msgid "Go fishing nearby"
 msgstr "去附近钓鱼"
 
@@ -1971,18 +1930,71 @@ msgid "Go fishing: %s"
 msgstr "去钓鱼：%s"
 
 #: scripts/play_map.gd
-msgid "Fish sense:"
-msgstr "鱼感："
+#: scripts/ui/explainers.gd
+msgid "Market"
+msgstr "市场"
+
+#: scripts/play_map.gd
+msgid "Its market buys Hash fish, and pays extra."
+msgstr "这里的市场收哈什鱼，还会多给钱。"
+
+#: scripts/play_map.gd
+#: scripts/ui/calendar_day_panel.gd
+msgid "White Roundie festival"
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "The White Roundie festival is on!"
+msgstr "怀特朗迪节开始了！"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "The White Roundie festival starts in %d day."
+msgid_plural "The White Roundie festival starts in %d days."
+msgstr[0] "怀特朗迪节还有 %d 天开始。"
+
+#: scripts/play_map.gd
+msgid "A White Roundie is on the shore!"
+msgstr "岸边有一只怀特朗迪！"
+
+#: scripts/play_map.gd
+msgid "Tap to visit it."
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Nothing to fish here yet."
+msgstr "这里还没有可钓的。"
+
+#: scripts/play_map.gd
+msgid "Nothing to fish there yet."
+msgstr "那里还没有可钓的。"
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "Water: %s"
+msgstr "水域：%s"
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "Fishing: %s"
+msgstr "钓鱼：%s"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%s: %s, until he sleeps again."
+msgstr "%s：%s，直到他再次睡觉。"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%s, until he sleeps again."
+msgstr "%s，直到他再次睡觉。"
 
 #: scripts/play_map.gd
 #, c-format
 msgid "Owe Forway %s"
 msgstr "欠福威 %s"
-
-#: scripts/play_map.gd
-#, c-format
-msgid "Owe this region's shark %s"
-msgstr "欠本地区高利贷 %s"
 
 #: scripts/play_map.gd
 #, c-format
@@ -1997,9 +2009,47 @@ msgid_plural "%d days late."
 msgstr[0] "逾期 %d 天。"
 
 #: scripts/play_map.gd
+#: scripts/shark_screen.gd
 #: scripts/ui/explainers.gd
-msgid "Market"
-msgstr "市场"
+msgid "Loan shark"
+msgstr "高利贷"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Owe this region's shark %s"
+msgstr "欠本地区高利贷 %s"
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "%d circle"
+msgid_plural "%d circles"
+msgstr[0] "%d 圈"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%d night on the road"
+msgid_plural "%d nights on the road"
+msgstr[0] "路上 %d 晚"
+
+#: scripts/play_map.gd
+msgid "The way there"
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Danger sense: the road looks quiet."
+msgstr "危险感知：路上看起来很平静。"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Danger sense: %d encounter on the way."
+msgid_plural "Danger sense: %d encounters on the way."
+msgstr[0] "危险感知：路上有 %d 次遭遇。"
+
+#: scripts/play_map.gd
+#: scripts/sinoi_screen.gd
+msgid "Danger sense"
+msgstr "危险感知"
 
 #: scripts/play_map.gd
 msgid "Market: buys Hash fish, and pays extra"
@@ -2023,12 +2073,6 @@ msgid "Forway embassy: closed on Forrday"
 msgstr "福威大使馆：福日闭馆"
 
 #: scripts/play_map.gd
-#: scripts/shark_screen.gd
-#: scripts/ui/explainers.gd
-msgid "Loan shark"
-msgstr "高利贷"
-
-#: scripts/play_map.gd
 msgid "Loans"
 msgstr ""
 
@@ -2043,45 +2087,8 @@ msgid_plural "%d places"
 msgstr[0] ""
 
 #: scripts/play_map.gd
-msgid "The way there"
-msgstr ""
-
-#: scripts/play_map.gd
-#: scripts/world_map.gd
-#, c-format
-msgid "Fishing: %s"
-msgstr "钓鱼：%s"
-
-#: scripts/play_map.gd
-msgid "Nothing to fish there yet."
-msgstr "那里还没有可钓的。"
-
-#: scripts/play_map.gd
 msgid "Travel here"
 msgstr ""
-
-#: scripts/play_map.gd
-#: scripts/world_map.gd
-#, c-format
-msgid "%d circle"
-msgid_plural "%d circles"
-msgstr[0] "%d 圈"
-
-#: scripts/play_map.gd
-#, c-format
-msgid "%d night on the road"
-msgid_plural "%d nights on the road"
-msgstr[0] "路上 %d 晚"
-
-#: scripts/play_map.gd
-msgid "Danger sense: the road looks quiet."
-msgstr "危险感知：路上看起来很平静。"
-
-#: scripts/play_map.gd
-#, c-format
-msgid "Danger sense: %d encounter on the way."
-msgid_plural "Danger sense: %d encounters on the way."
-msgstr[0] "危险感知：路上有 %d 次遭遇。"
 
 #: scripts/play_map.gd
 #: scripts/world_map.gd
@@ -2420,10 +2427,6 @@ msgstr "知道路上有什么在等着。"
 #: scripts/sinoi_screen.gd
 msgid "Knows how much waits on the way."
 msgstr "知道路上有多少在等着。"
-
-#: scripts/sinoi_screen.gd
-msgid "Danger sense"
-msgstr "危险感知"
 
 #: scripts/sinoi_screen.gd
 msgid "Gifts from the White Roundies and trades with the Cruros. Any market buys them."

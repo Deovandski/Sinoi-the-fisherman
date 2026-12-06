@@ -1255,6 +1255,7 @@ msgid "Free ride offered: %d%% a day."
 msgstr ""
 
 #: scripts/journal_screen.gd
+#: scripts/play_map.gd
 #: scripts/ui/fish_popup.gd
 #, c-format
 msgid "Fish sense: %s"
@@ -1945,53 +1946,6 @@ msgid "%s today"
 msgstr ""
 
 #: scripts/play_map.gd
-msgid "Sensed ahead:"
-msgstr "ما تحسّه قادمًا:"
-
-#: scripts/play_map.gd
-msgid "Its market buys Hash fish, and pays extra."
-msgstr "سوقها يشتري أسماك الهاش، ويدفع زيادة."
-
-#: scripts/play_map.gd
-msgid "The White Roundie festival is on!"
-msgstr "مهرجان الوايت راوندي بدأ!"
-
-#: scripts/play_map.gd
-#, c-format
-msgid "The White Roundie festival starts in %d day."
-msgid_plural "The White Roundie festival starts in %d days."
-msgstr[0] "يبدأ مهرجان الوايت راوندي بعد %d يوم."
-msgstr[1] "يبدأ مهرجان الوايت راوندي بعد يوم (%d)."
-msgstr[2] "يبدأ مهرجان الوايت راوندي بعد يومين (%d)."
-msgstr[3] "يبدأ مهرجان الوايت راوندي بعد %d أيام."
-msgstr[4] "يبدأ مهرجان الوايت راوندي بعد %d يومًا."
-msgstr[5] "يبدأ مهرجان الوايت راوندي بعد %d يوم."
-
-#: scripts/play_map.gd
-msgid "A White Roundie is on the shore!"
-msgstr "وايت راوندي على الشاطئ!"
-
-#: scripts/play_map.gd
-#, c-format
-msgid "%s: %s, until he sleeps again."
-msgstr "%s: %s، حتى ينام مجددًا."
-
-#: scripts/play_map.gd
-#, c-format
-msgid "%s, until he sleeps again."
-msgstr "%s، حتى ينام مجددًا."
-
-#: scripts/play_map.gd
-msgid "Nothing to fish here yet."
-msgstr "لا شيء لصيده هنا بعد."
-
-#: scripts/play_map.gd
-#: scripts/world_map.gd
-#, c-format
-msgid "Water: %s"
-msgstr "المياه: %s"
-
-#: scripts/play_map.gd
 msgid "Go fishing nearby"
 msgstr "اذهب للصيد قريبًا"
 
@@ -2016,18 +1970,76 @@ msgid "Go fishing: %s"
 msgstr "اذهب للصيد: %s"
 
 #: scripts/play_map.gd
-msgid "Fish sense:"
-msgstr "حاسة الصيد:"
+#: scripts/ui/explainers.gd
+msgid "Market"
+msgstr "السوق"
+
+#: scripts/play_map.gd
+msgid "Its market buys Hash fish, and pays extra."
+msgstr "سوقها يشتري أسماك الهاش، ويدفع زيادة."
+
+#: scripts/play_map.gd
+#: scripts/ui/calendar_day_panel.gd
+msgid "White Roundie festival"
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "The White Roundie festival is on!"
+msgstr "مهرجان الوايت راوندي بدأ!"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "The White Roundie festival starts in %d day."
+msgid_plural "The White Roundie festival starts in %d days."
+msgstr[0] "يبدأ مهرجان الوايت راوندي بعد %d يوم."
+msgstr[1] "يبدأ مهرجان الوايت راوندي بعد يوم (%d)."
+msgstr[2] "يبدأ مهرجان الوايت راوندي بعد يومين (%d)."
+msgstr[3] "يبدأ مهرجان الوايت راوندي بعد %d أيام."
+msgstr[4] "يبدأ مهرجان الوايت راوندي بعد %d يومًا."
+msgstr[5] "يبدأ مهرجان الوايت راوندي بعد %d يوم."
+
+#: scripts/play_map.gd
+msgid "A White Roundie is on the shore!"
+msgstr "وايت راوندي على الشاطئ!"
+
+#: scripts/play_map.gd
+msgid "Tap to visit it."
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Nothing to fish here yet."
+msgstr "لا شيء لصيده هنا بعد."
+
+#: scripts/play_map.gd
+msgid "Nothing to fish there yet."
+msgstr "لا شيء لصيده هناك بعد."
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "Water: %s"
+msgstr "المياه: %s"
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "Fishing: %s"
+msgstr "الصيد: %s"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%s: %s, until he sleeps again."
+msgstr "%s: %s، حتى ينام مجددًا."
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%s, until he sleeps again."
+msgstr "%s، حتى ينام مجددًا."
 
 #: scripts/play_map.gd
 #, c-format
 msgid "Owe Forway %s"
 msgstr "عليك لفورواي %s"
-
-#: scripts/play_map.gd
-#, c-format
-msgid "Owe this region's shark %s"
-msgstr "عليك لمرابي هذه المنطقة %s"
 
 #: scripts/play_map.gd
 #, c-format
@@ -2052,73 +2064,15 @@ msgstr[4] "متأخر %d يومًا."
 msgstr[5] "متأخر %d يوم."
 
 #: scripts/play_map.gd
-#: scripts/ui/explainers.gd
-msgid "Market"
-msgstr "السوق"
-
-#: scripts/play_map.gd
-msgid "Market: buys Hash fish, and pays extra"
-msgstr "السوق: يشتري أسماك الهاش، ويدفع زيادة"
-
-#: scripts/play_map.gd
-msgid "Trader"
-msgstr ""
-
-#: scripts/play_map.gd
-#: scripts/ui/explainers.gd
-msgid "Inn"
-msgstr "النُّزُل"
-
-#: scripts/play_map.gd
-msgid "Embassy"
-msgstr ""
-
-#: scripts/play_map.gd
-msgid "Forway embassy: closed on Forrday"
-msgstr "سفارة فورواي: مغلقة يوم فورداي"
-
-#: scripts/play_map.gd
 #: scripts/shark_screen.gd
 #: scripts/ui/explainers.gd
 msgid "Loan shark"
 msgstr "مرابي القروض"
 
 #: scripts/play_map.gd
-msgid "Loans"
-msgstr ""
-
-#: scripts/play_map.gd
-msgid "No way there from here."
-msgstr "لا طريق إلى هناك من هنا."
-
-#: scripts/play_map.gd
 #, c-format
-msgid "%d place"
-msgid_plural "%d places"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-msgstr[4] ""
-msgstr[5] ""
-
-#: scripts/play_map.gd
-msgid "The way there"
-msgstr ""
-
-#: scripts/play_map.gd
-#: scripts/world_map.gd
-#, c-format
-msgid "Fishing: %s"
-msgstr "الصيد: %s"
-
-#: scripts/play_map.gd
-msgid "Nothing to fish there yet."
-msgstr "لا شيء لصيده هناك بعد."
-
-#: scripts/play_map.gd
-msgid "Travel here"
-msgstr ""
+msgid "Owe this region's shark %s"
+msgstr "عليك لمرابي هذه المنطقة %s"
 
 #: scripts/play_map.gd
 #: scripts/world_map.gd
@@ -2144,6 +2098,10 @@ msgstr[4] "%d ليلة على الطريق"
 msgstr[5] "%d ليلة على الطريق"
 
 #: scripts/play_map.gd
+msgid "The way there"
+msgstr ""
+
+#: scripts/play_map.gd
 msgid "Danger sense: the road looks quiet."
 msgstr "حاسة الخطر: يبدو الطريق هادئًا."
 
@@ -2157,6 +2115,55 @@ msgstr[2] "حاسة الخطر: مواجهتان (%d) في الطريق."
 msgstr[3] "حاسة الخطر: %d مواجهات في الطريق."
 msgstr[4] "حاسة الخطر: %d مواجهة في الطريق."
 msgstr[5] "حاسة الخطر: %d مواجهة في الطريق."
+
+#: scripts/play_map.gd
+#: scripts/sinoi_screen.gd
+msgid "Danger sense"
+msgstr "حاسة الخطر"
+
+#: scripts/play_map.gd
+msgid "Market: buys Hash fish, and pays extra"
+msgstr "السوق: يشتري أسماك الهاش، ويدفع زيادة"
+
+#: scripts/play_map.gd
+msgid "Trader"
+msgstr ""
+
+#: scripts/play_map.gd
+#: scripts/ui/explainers.gd
+msgid "Inn"
+msgstr "النُّزُل"
+
+#: scripts/play_map.gd
+msgid "Embassy"
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Forway embassy: closed on Forrday"
+msgstr "سفارة فورواي: مغلقة يوم فورداي"
+
+#: scripts/play_map.gd
+msgid "Loans"
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "No way there from here."
+msgstr "لا طريق إلى هناك من هنا."
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%d place"
+msgid_plural "%d places"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
+msgstr[5] ""
+
+#: scripts/play_map.gd
+msgid "Travel here"
+msgstr ""
 
 #: scripts/play_map.gd
 #: scripts/world_map.gd
@@ -2540,10 +2547,6 @@ msgstr "يعرف ما ينتظره في الطريق."
 #: scripts/sinoi_screen.gd
 msgid "Knows how much waits on the way."
 msgstr "يعرف كم ينتظره في الطريق."
-
-#: scripts/sinoi_screen.gd
-msgid "Danger sense"
-msgstr "حاسة الخطر"
 
 #: scripts/sinoi_screen.gd
 msgid "Gifts from the White Roundies and trades with the Cruros. Any market buys them."

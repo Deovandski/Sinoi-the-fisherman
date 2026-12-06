@@ -357,6 +357,29 @@ Deo, 2026-12-05: "there's too much text on the more magtun, more Sanbi. Fewer Sa
 
 ![Chips: Cruro's pop-up (cloudy and winter rows), Tastyleaf's (rain with the hook, winter), a sensed clear day in the calendar, and the fishing screen.](img/2026-12-05-fish-chips.png)
 
+### Notices as chips (built, [#305](https://github.com/Deovandski/Sinoi-the-fisherman/issues/305))
+
+Deo, 2026-12-05: "For the 'market buys hash fish....' And any other place that would cause a similar notification, let's have it be the same chip style and below the season." Then he picked B (grouped rows), the Hash chip at Sinoi's place too ("for consistency"), money owed as chips with an "orange/red call-out", and option 3 for the trip's numbers.
+
+- **The rows** (`NoticeChips`, `scripts/ui/notice_chips.gd`). They sit under the weather and season rows in a place's pop-up. Each row is led by a group icon, and shows only when it has something.
+  - **The place** (a pin):
+    - A Hash market (the Hash marker with a gold ▲).
+    - The White Roundie festival (a gold pennant with a dot while it's on, or **13d** to go).
+    - A White Roundie on the shore. A tap opens its screen, in place of the old wide button.
+    - At another place, the waters it has. A place with none shows a hook with a grey ✕, at his own place too.
+  - **Sinoi** (his face; at his place):
+    - The inn's buff (a gold steaming bowl).
+    - What he owes, as call-outs: Forway in orange (**100**), and the region's loan shark in red (**55**) with the days left (**3d**, red on the last day or when late).
+  - **The senses** (the eye): the weather ahead, then the fish he senses by day and at night (after the day and night icons), with whether the school is mostly young or adult. A sensed fish opens its fish pop-up (#290).
+  - **The road** (the map's chevrons), under the way there: the circles and nights as an icon and a plain number each (the nights turn gold when walking adds some), and Danger sense as a chip (the number of encounters in red, or a green ✓).
+- **A tile** is a 9 px icon in a framed box, with a corner mark (▲ ▼ ✕ ✓ or a dot) or a short number in 3 x 5 pixel digits beside it. Its tone (gold, orange or red) colours the frame and the number.
+- **Tap or hold** a tile for the sentence it replaced: the same words, one source. A money call-out shows the amount in balls.
+- **Elsewhere:** the calendar's festival line is a pennant chip. Its "Fish sense: Cloudy at Sanbi." became the eye before the weather chips, with that sentence on hold. The inn's buff line is the bowl chip.
+- **Kept as words:** the warnings by a button (out of energy, a trip costs more than he has, the embassy lends), "No way there from here", why Sinoi won't go somewhere, the way's line under the travel reel, and the other screens' own story text.
+- Tests: `test_notice_chips.gd`.
+
+![Notice chips: Freeish at the festival (Hash market, festival, a White Roundie, the buff, Forway and a loan shark), Freeish from Forway (13 days to the festival, the road's 12 circles, 12 nights and an encounter), the same in Arabic and in German.](img/2026-12-05-notice-chips.png)
+
 ### The fish pop-up: Sinoi says it (built, [#290](https://github.com/Deovandski/Sinoi-the-fisherman/issues/290))
 
 Deo, 2026-12-05: "Now when the user presses on a fish show a popup explaining about the fish in question." Of the three proposals he picked C: "Sinoi says it!"
