@@ -17,7 +17,8 @@ extends Control
 const SCENE := "res://scenes/journey.tscn"
 const STEP_TIME := 0.55     # seconds from one circle to the next
 const FAST_TIME := 0.15     # with Hurry on
-const ARRIVE_HOLD := 1.2    # "Sinoi made it": how long it shows before the map
+const ARRIVE_HOLD := 1.0    # "Sinoi made it": how long it shows before the map
+const ARRIVE_FADE := 0.2    # then a short fade to dark (issue #301)
 
 var _save: Dictionary
 var _trip := {}
@@ -446,6 +447,9 @@ func _arrive() -> void:
 	# the destination opens").
 	await get_tree().create_timer(ARRIVE_HOLD).timeout
 	MapOpening.arrive(_map.zoom, _map.global_position + _map.screen_pos(goal))
+	# A short dark fade hides the hand-over (issue #301; Deo: "put up a dark
+	# fade to handle it"): the map lifts it once it's in place.
+	await ScreenFade.to_dark(self, ARRIVE_FADE)
 	get_tree().change_scene_to_file("res://scenes/play_map.tscn")
 
 
