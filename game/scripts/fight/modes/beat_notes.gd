@@ -9,6 +9,15 @@ extends FightMode
 ##
 ## Timing windows follow osu!'s shape (perfect / good / ok, misses outside),
 ## sized wider than osu! defaults because phone touch latency varies.
+##
+## Groups (issue #364): the numbers start again at 1 with each bar, as osu!'s
+## "new combo" and Elite Beat Agents' marker groups do. Each group has its own
+## colour, and dots lead from one circle to the next in it, so "1, 2, 3"
+## reads as an order. The number that keeps going up is the hits-in-a-row
+## counter in the pad's corner, which a miss resets.
+
+## The groups' colours, in turn (osu!'s combo colours): pink, orange, purple, green.
+const GROUP_COLORS := [Color(0.94, 0.28, 0.44), Color(0.95, 0.55, 0.16), Color(0.55, 0.36, 0.86), Color(0.2, 0.68, 0.38)]
 
 const PATTERNS := {
 	"sparse": [[0.0, "tap"], [2.0, "tap"]],
@@ -25,6 +34,9 @@ var _generated_until := 0.0
 var _last_pos := Vector2.ZERO
 var _last_dir := 0.0
 var _last_beat_index := -1000
+var _group := 0
+## Hits in a row (osu!'s combo): up with every hit, back to 0 on a miss.
+var streak := 0
 
 
 func _start() -> void:
@@ -139,6 +151,7 @@ func touch(index: int, at: Vector2, pressed: bool) -> float:
 			grade = 0.66
 			label = tr("Good")
 		judge(grade)
+		streak += 1
 		pop(n.pos, label, GREEN if grade == 1.0 else GOLD)
 		sfx("hit")
 		if n.kind == "drag":
@@ -152,6 +165,7 @@ func touch(index: int, at: Vector2, pressed: bool) -> float:
 
 func _miss(at: Vector2, label: String, cost := -1.0) -> float:
 	judge(0.0)
+	streak = 0
 	pop(at, label, RED)
 	sfx("miss")
 	return num("miss", 0.08) if cost < 0.0 else cost
@@ -169,6 +183,7 @@ func _generate() -> void:
 			choices += ["eighths"]
 		var pattern: Array = PATTERNS[choices[rng.randi() % choices.size()]]
 		var number := 1
+		_group += 1
 		var last_t := _generated_until - _beat
 		for item in pattern:
 			var t: float = _generated_until + float(item[0]) * _beat
@@ -190,7 +205,7 @@ func _make_note(t: float, gap: float, item: Array, number: int) -> Dictionary:
 		_last_dir += PI
 	pos = clamp_in_pad(pos, margin)
 	var note := {"t": t, "kind": item[1], "pos": pos, "end": pos, "ctrl": pos, "dur": 0.0,
-		"number": number, "state": "wait", "finger": -1, "ticks": 0, "off": 0.0}
+		"number": number, "group": _group, "state": "wait", "finger": -1, "ticks": 0, "off": 0.0}
 	if item[1] == "drag":
 		note.dur = float(item[2]) * _beat
 		var length := rng.randf_range(30.0, 50.0) * (1.0 + 0.3 * (float(item[2]) - 1.0))
@@ -227,6 +242,9 @@ func _draw_pad(canvas: CanvasItem, shadow: bool) -> void:
 		if n.state == "done" or now < n.t - preempt:
 			continue
 		var fade := clampf((now - (n.t - preempt)) / (preempt / 3.0), 0.0, 1.0)
+		var tint: Color = GROUP_COLORS[int(n.group) % GROUP_COLORS.size()]
+		if shadow and i + 1 < notes.size():
+			_draw_dots(canvas, n, notes[i + 1], now, preempt, r)
 		if not shadow:
 			if n.t - now < 0.6:
 				ring(canvas, n.pos, r, Color(FAINT, FAINT.a * fade))
@@ -235,7 +253,7 @@ func _draw_pad(canvas: CanvasItem, shadow: bool) -> void:
 			var points := PackedVector2Array()
 			for k in 13:
 				points.append(_path(n, k / 12.0))
-			canvas.draw_polyline(points, Color(0.07, 0.54, 0.7, 0.45 * fade), r * 1.6)
+			canvas.draw_polyline(points, Color(tint, 0.4 * fade), r * 1.6)
 			ring(canvas, n.end, r, Color(1, 1, 1, 0.5 * fade))
 		var held: bool = n.state == "held"
 		if held:
@@ -243,11 +261,38 @@ func _draw_pad(canvas: CanvasItem, shadow: bool) -> void:
 			canvas.draw_circle(ball, r * 0.7, GOLD)
 			ring(canvas, ball, num("follow", 16.0), Color(1, 1, 1, 0.5))
 		else:
-			canvas.draw_circle(n.pos, r, Color(0.94, 0.28, 0.44, 0.75 * fade) if n.kind == "tap" else Color(0.07, 0.54, 0.7, 0.85 * fade))
+			canvas.draw_circle(n.pos, r, Color(tint, 0.8 * fade))
 			ring(canvas, n.pos, r, Color(1, 1, 1, fade))
 			text(canvas, n.pos, str(n.number), Color(1, 1, 1, fade))
 			if now < n.t:
 				ring(canvas, n.pos, r * (1.0 + 2.2 * (n.t - now) / preempt), Color(1, 1, 1, 0.8 * fade))
+	if shadow:
+		_draw_streak(canvas)
+
+
+## Dots from a circle to the next one in its group (osu!'s follow points),
+## shown once the next one is on the pad, gone once this one is hit.
+func _draw_dots(canvas: CanvasItem, a: Dictionary, b: Dictionary, now: float, preempt: float, r: float) -> void:
+	if a.group != b.group or a.state == "done" or now < b.t - preempt:
+		return
+	var from: Vector2 = a.end if a.kind == "drag" else a.pos
+	var to: Vector2 = b.pos
+	var length := from.distance_to(to)
+	if length <= r * 2.0 + 4.0:
+		return
+	var dir := (to - from) / length
+	var fade := clampf((now - (b.t - preempt)) / (preempt / 3.0), 0.0, 1.0)
+	var d := r + 3.0
+	while d < length - r - 2.0:
+		canvas.draw_rect(Rect2((from + dir * d).floor(), Vector2.ONE), Color(1, 1, 1, 0.95 * fade))
+		d += 4.0
+
+
+## The hits-in-a-row counter, in the pad's top corner once there are two.
+func _draw_streak(canvas: CanvasItem) -> void:
+	if streak < 2:
+		return
+	text(canvas, Vector2(14.0, 8.0), "×%d" % streak, Color(GOLD, 0.95))
 
 
 ## The touch standard (#333): the circles coming due, soonest first, and the
