@@ -49,7 +49,9 @@ The first three are Deovandski's rules. The other three came out of reading ever
 2. **Debug playtest:** the touch test's Demo with a skill slider, to watch a clumsy player or a good one.
 3. **Stress test:** headless, every mode × difficulty 0, 5 and 10 × skill, giving catch rate and time to catch, as a table in Debug and a check in CI.
 
-21 of the 28 modes had an autoplay. Seven still needed one: Slide Guide, Wake Trail, Twin Drift, Reel Spin, Beat Notes, Tap Tempo and Shake.
+21 of the 28 modes had an autoplay. Seven needed one, and now have it: Slide Guide, Wake Trail, Twin Drift, Reel Spin, Beat Notes, Tap Tempo and Shake (its rub, for phones and previews without a motion sensor).
+
+**As built** (`scripts/fight/cpu_player.gd`): at skill 0 the player reacts 0.25 s late (about an average person's reaction time), its aim wobbles up to 8 px, and it slips (lets go for 0.3 s) about once every 2.5 seconds; all three shrink to nothing at skill 10. A late player doesn't tap the same spot twice for one note. Over all 28 modes at difficulty 5, skill 0 slowly loses the fish, 5 lands in the middle and 10 plays well (`tests/test_cpu_player.gd`, which also checks that skill 10 beats doing nothing in every mode at difficulty 0, 5 and 10). The Debug Demo already plays through it.
 
 ## Godot
 
@@ -60,7 +62,7 @@ Nothing here comes near an engine limit. A second copy of a mode beside the figh
 | PR | What |
 | --- | --- |
 | 1 · Touch standard (built: `tests/test_touch_standard.gd` checks every mode's kind, that a good player is mostly where the mode says, and that Tap modes point at spots in the pad) | `kind` and `targets()` for every mode; the box draws red, green, arrows, corner arrows and swipe trails; Timing modes lose their gap |
-| 2 · CPU player | `CpuPlayer` with its skill dial; the seven missing autoplays; the tests play all 28 modes |
+| 2 · CPU player (built) | `CpuPlayer` with its skill dial; the seven missing autoplays; the tests play all 28 modes |
 | 3 · Intro card | Helper, divider and preview; the help text and "touch to start" words go; the section banner shows the helper |
 | 4 · Debug bots | A skill slider on the Demo; the stress-test screen and its headless run |
 

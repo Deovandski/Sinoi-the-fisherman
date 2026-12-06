@@ -64,27 +64,15 @@ func _test_good_play_is_ok() -> void:
 		var said := 0
 		var ok := 0
 		while mode.time < 20.0:
-			if mode.has_autoplay():
-				var input: Dictionary = mode.autoplay(DT)
-				for t in input.get("touches", []):
-					if t[2]:
-						fingers[t[0]] = t[1]
-					else:
-						fingers.erase(t[0])
-					mode.touch(t[0], t[1], t[2])
-				if input.has("fingers"):
-					fingers = (input.fingers as Dictionary).duplicate()
-			else:
-				# No autoplay yet (it comes with the CPU player): put each finger
-				# where the mode wants it.
-				fingers = {}
-				var targets := mode.targets()
-				for i in targets.size():
-					fingers[i] = targets[i].at
-				if targets.is_empty():
-					var aim := mode.finger_aim(Vector2(-50, -50))
-					if not aim.is_empty():
-						fingers = {0: aim.to}
+			var input: Dictionary = mode.autoplay(DT)
+			for t in input.get("touches", []):
+				if t[2]:
+					fingers[t[0]] = t[1]
+				else:
+					fingers.erase(t[0])
+				mode.touch(t[0], t[1], t[2])
+			if input.has("fingers"):
+				fingers = (input.fingers as Dictionary).duplicate()
 			mode.step(DT, fingers)
 			var keys := fingers.keys()
 			keys.sort_custom(func(a, b): return (fingers[a] as Vector2).x < (fingers[b] as Vector2).x)

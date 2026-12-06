@@ -37,3 +37,16 @@ func _draw_pad(canvas: CanvasItem, shadow: bool) -> void:
 ## The touch standard (#333): the ring.
 func targets() -> Array:
 	return [{"at": target(), "radius": num("radius", 12.0)}]
+
+
+## A good player (issue #333): stays on the ring.
+var _bot := Vector2(-1, -1)
+
+
+func has_autoplay() -> bool:
+	return true
+
+
+func autoplay(delta: float) -> Dictionary:
+	_bot = target() if _bot.x < 0.0 else _bot.move_toward(target(), 400.0 * delta)
+	return {"fingers": {0: _bot}}

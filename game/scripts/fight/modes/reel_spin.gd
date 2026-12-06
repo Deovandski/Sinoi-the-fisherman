@@ -201,3 +201,22 @@ func finger_aim(at: Vector2, _order := 0, _count := 1) -> Dictionary:
 	var c := center()
 	var dir := (at - c).normalized() if at != c else Vector2.UP
 	return {"ok": on_track(at), "to": c + dir * (inner_radius() + outer_radius()) / 2.0}
+
+
+## A good player (issue #333): reels in the band, lets the fish run, and
+## cranks when it swims at the boat.
+var _bot_angle := -PI / 2.0
+
+
+func has_autoplay() -> bool:
+	return true
+
+
+func autoplay(delta: float) -> Dictionary:
+	var rate := (num("band_low", 0.8) + num("band_high", 2.2)) / 2.0
+	if cranking:
+		rate = num("crank_low", 2.0) * 1.4
+	elif running:
+		rate = 0.0
+	_bot_angle += rate * TAU * delta
+	return {"fingers": {0: center() + Vector2.from_angle(_bot_angle) * (inner_radius() + outer_radius()) / 2.0}}

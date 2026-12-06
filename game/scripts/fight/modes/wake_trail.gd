@@ -173,3 +173,22 @@ func finger_aim(at: Vector2, _order := 0, _count := 1) -> Dictionary:
 		return {}
 	var near := _nearest(at)
 	return {"ok": float(near[0]) <= num("width", 9.0), "to": near[2]}
+
+
+## A good player (issue #333): rides the wake a little behind the fish,
+## going its way.
+var _bot := Vector2(-1, -1)
+
+
+func has_autoplay() -> bool:
+	return true
+
+
+func autoplay(delta: float) -> Dictionary:
+	var want := head
+	for p in trail:
+		if p.z >= time - num("length", 2.0) * 0.25:
+			want = Vector2(p.x, p.y)
+			break
+	_bot = want if _bot.x < 0.0 else _bot.move_toward(want, 300.0 * delta)
+	return {"fingers": {0: _bot}}
