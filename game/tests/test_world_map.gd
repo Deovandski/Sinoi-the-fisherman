@@ -43,6 +43,14 @@ func _initialize() -> void:
 		for leg in t.get("legs", []):
 			_check(not Travel.off_limits(str(leg.to)), "the way to %s doesn't pass through Hifuna" % id)
 	_test_top_bar()
+	# How the Play map opens (issue #297): once, then in place again.
+	_check(str(MapOpening.take().mode) == MapOpening.IN_PLACE, "the map opens in place by default")
+	MapOpening.from_home()
+	_check(str(MapOpening.take().mode) == MapOpening.WORLD, "from Home: the whole world, zooming in")
+	_check(str(MapOpening.take().mode) == MapOpening.IN_PLACE, "only once")
+	MapOpening.arrive(2.0, Vector2(100, 200))
+	var how := MapOpening.take()
+	_check(str(how.mode) == MapOpening.ARRIVE and float(how.zoom) == 2.0 and Vector2(how.at) == Vector2(100, 200), "after a trip: zoomed in where the road left the place")
 	if _failures == 0:
 		print("All world map tests passed.")
 	quit(1 if _failures > 0 else 0)

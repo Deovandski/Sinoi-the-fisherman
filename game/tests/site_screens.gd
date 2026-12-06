@@ -40,7 +40,10 @@ func _ready() -> void:
 			Journal.record(save.journal, entry)
 
 	await _shot("home", "res://scenes/main.tscn")
-	await _shot("map", "res://scenes/play_map.tscn", func(s): s._on_picked("Sanbi"))
+	# The map opens in place with Sanbi's pop-up (issue #297); open it if not.
+	await _shot("map", "res://scenes/play_map.tscn", func(s):
+		if not s._popup.visible:
+			s._on_picked("Sanbi"))
 	# A fishing trip in winter, mid-fight.
 	Trip.start(save, "Sanbi", {"kind": "shore", "spot": "sanbi_docks"}, false)
 	await _shot("fight", "res://scenes/trip.tscn", func(s): s._stage._intro_left = 0.0, 40)
