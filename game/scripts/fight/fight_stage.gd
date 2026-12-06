@@ -16,6 +16,13 @@ extends Control
 ## - Every fight runs at the box's `speed` (80%) for leeway.
 ## - The meter (one segment per section) and the mode's live cue sit above
 ##   the box.
+## - The touch standard (issue #333, white paper chapter 14): each mode's
+##   kind (data/fight_modes.json) decides what the box shows. Follow: a
+##   thick line from the finger to the cursor, red with an arrow when the
+##   cursor is off its target, green with a tick when it's on. Slide: a ring
+##   under the finger, bigger and red with an arrow when it's off. Tap: four
+##   corner arrows pointing into each spot to tap. Swipe: a short trail.
+##   The mode says where fingers belong (FightMode.targets() and finger_aim()).
 ## - When a fish's fight moves to its next section (switch_to), the box pulses
 ##   red for a moment while the next mode is named, then flashes yellow as
 ##   play starts: the warning Lost Ref used, kept when that mode was removed.
@@ -36,7 +43,15 @@ const BANNER_TIME := 1.2
 const WARN_TIME := 1.4
 const FLASH_TIME := 0.5
 const MIDDLE := 22.0
-const FINGER_COLORS := [Color("ffd166"), Color("06d6a0"), Color("ef476f"), Color("118ab2"), Color("ffffff")]
+## The touch standard's colours (issue #333): a finger with nothing to say,
+## right, off, and the corner arrows of a spot to tap. The rings no longer
+## tell the fingers apart (#242): the targets do that (Twin Drift's squares).
+const FINGER := Color("eef6fa")
+const RIGHT := Color("06d6a0")
+const OFF := Color("ef476f")
+const TAP := Color("ffd166")
+## How long a swipe's trail lasts behind the finger (seconds).
+const TRAIL_TIME := 0.25
 
 var mode: FightMode
 ## Fill of each meter segment, 0..1. The screen that owns the stage sets it.
@@ -92,6 +107,7 @@ var season := "":
 		season = value
 		_apply_season()
 var _overlay: Control
+var _trails := {}         # touch index -> [[pad position, msec], ...] (Swipe modes)
 
 
 func _ready() -> void:
@@ -312,6 +328,7 @@ func _process(delta: float) -> void:
 				fingers[i] = _to_pad(_touches[i])
 		if demo:
 			fingers = _demo_input(delta * speed())
+		_keep_trails(fingers)
 		var playing := mode
 		# The fight's own clock runs at the box's speed; the session's times
 		# (ticked) stay in real seconds.
@@ -455,15 +472,8 @@ func _draw_box() -> void:
 	_view.draw_rect(rect, BOX_WATER)
 	if mode != null:
 		mode.draw_pad(_view, true)
-	var i := 0
-	for index in fingers_left_to_right():
-		var color: Color = FINGER_COLORS[mini(i, FINGER_COLORS.size() - 1)]
-		var at := _to_pad(_touches[index])
-		# Right under the finger (no gap), a wider ring shows round the
-		# fingertip, so the player sees where the touch counts (issue #255).
-		FightMode.ring(_view, at, 5.0 if _gap > 0.0 else 9.0, color, 2.0)
-		_view.draw_circle(at, 1.5, color)
-		i += 1
+	if mode != null:
+		_draw_touch_standard()
 	var border := Color("6fa3c0")
 	var line := 1.0
 	if switching():
@@ -478,9 +488,8 @@ func _draw_box() -> void:
 	_view.draw_rect(rect.grow(-(line - 1.0) / 2.0), border, false, line)
 
 
-## The fingers on the pad, left to right. Their rings take FINGER_COLORS in
-## this order, so the left finger is always gold and the right one green,
-## like Twin Drift's squares, whichever touched first (issue #242).
+## The fingers on the pad, left to right, whichever touched first (issue
+## #242): a two-finger mode aims the left one at its left target.
 func fingers_left_to_right() -> Array:
 	var out := _pad_touches.keys().filter(func(index): return _touches.has(index))
 	out.sort_custom(func(a, b): return (_touches[a] as Vector2).x < (_touches[b] as Vector2).x)
@@ -498,13 +507,127 @@ func _draw_finger_band() -> void:
 		_overlay.draw_rect(strip, Color("3d6680") if _gap > 0.0 else Color(0.24, 0.4, 0.5, 0.4), false, 1.0)
 	if _gap <= 0.0:
 		return
-	var i := 0
-	for index in fingers_left_to_right():
-		var color: Color = FINGER_COLORS[mini(i, FINGER_COLORS.size() - 1)]
-		var finger: Vector2 = _touches[index]
+	# The line from each finger up to its cursor: thick, and red or green in a
+	# Follow mode (issue #333).
+	for mark in finger_marks():
+		var finger: Vector2 = mark.finger
 		var cursor := finger - Vector2(0.0, _gap)
-		_overlay.draw_line(cursor + Vector2(0, 5), finger, Color(color, 0.45), 1.0)
-		i += 1
+		_overlay.draw_line(cursor + Vector2(0, 6), finger, Color(mark.color, 0.9), 3.0)
+
+
+# --- The touch standard (issue #333) -----------------------------------------------
+
+## Each finger on the pad, left to right: {"index", "finger" (stage
+## position), "at" (pad position), "state" ("" nothing to say, "ok", "off"),
+## "to" (where it should go), "color"}. Only Follow and Slide modes judge
+## where a finger is; the rest leave it plain.
+func finger_marks() -> Array:
+	var out := []
+	if mode == null:
+		return out
+	var kind := FightCatalog.kind(mode.id)
+	var order := fingers_left_to_right()
+	for i in order.size():
+		var index: int = order[i]
+		var at := _to_pad(_touches[index])
+		var aim: Dictionary = mode.finger_aim(at, i, order.size()) if kind in ["follow", "slide"] else {}
+		var state := "" if aim.is_empty() else ("ok" if aim.ok else "off")
+		var color := FINGER
+		if state == "off":
+			color = OFF
+		elif state == "ok" and kind == "follow":
+			color = RIGHT
+		out.append({"index": index, "finger": _touches[index], "at": at, "state": state, "to": aim.get("to", at), "color": color})
+	return out
+
+
+func _draw_touch_standard() -> void:
+	var kind := FightCatalog.kind(mode.id)
+	if kind == "tap" and _intro_left <= 0.0 and not switching():
+		for t in mode.targets():
+			corner_arrows(_view, t.at, float(t.radius), TAP)
+	if kind == "swipe":
+		_draw_trails()
+	for mark in finger_marks():
+		var at: Vector2 = mark.at
+		var to: Vector2 = mark.to
+		match [kind, mark.state]:
+			["follow", "off"]:
+				FightMode.ring(_view, at, 7.0, OFF, 2.0)
+				pointer(_view, at, to - at, 5.0, OFF, true)
+			["follow", "ok"]:
+				FightMode.ring(_view, at, 5.0, RIGHT, 2.0)
+				tick(_view, at, RIGHT)
+			["slide", "off"]:
+				FightMode.ring(_view, at, 13.0, OFF, 2.0)
+				pointer(_view, at, to - at, 13.0, OFF, false)
+			_:
+				# Right under the finger (no gap), a wider ring shows round the
+				# fingertip, so the player sees where the touch counts (issue #255).
+				FightMode.ring(_view, at, 5.0 if _gap > 0.0 else 9.0, FINGER, 2.0)
+				_view.draw_circle(at, 1.5, FINGER)
+
+
+## Remembers where each finger of a Swipe mode has just been.
+func _keep_trails(fingers: Dictionary) -> void:
+	if mode == null or FightCatalog.kind(mode.id) != "swipe":
+		_trails.clear()
+		return
+	var now := Time.get_ticks_msec()
+	for index in fingers:
+		if not _trails.has(index):
+			_trails[index] = []
+		(_trails[index] as Array).append([fingers[index], now])
+	for index in _trails.keys():
+		var kept: Array = (_trails[index] as Array).filter(func(p): return now - int(p[1]) <= TRAIL_TIME * 1000.0)
+		if kept.is_empty():
+			_trails.erase(index)
+		else:
+			_trails[index] = kept
+
+
+func _draw_trails() -> void:
+	var now := Time.get_ticks_msec()
+	for index in _trails:
+		var points: Array = _trails[index]
+		for k in range(1, points.size()):
+			var fade := 1.0 - clampf((now - int(points[k][1])) / (TRAIL_TIME * 1000.0), 0.0, 1.0)
+			_view.draw_line(points[k - 1][0], points[k][0], Color(TAP, 0.7 * fade), 1.0 + 3.0 * fade)
+
+
+## Four arrows at the corners of a spot to tap, pointing in at its centre.
+static func corner_arrows(canvas: CanvasItem, at: Vector2, radius: float, color: Color) -> void:
+	for d in [Vector2(1, 1), Vector2(-1, 1), Vector2(1, -1), Vector2(-1, -1)]:
+		var inward: Vector2 = -(d as Vector2).normalized()
+		var tip: Vector2 = at - inward * (radius + 2.0)
+		canvas.draw_line(tip - inward * 5.0, tip, color, 1.0)
+		arrow_head(canvas, tip, inward, color)
+
+
+## A small filled arrow head with its tip at `tip`, pointing along `dir`.
+static func arrow_head(canvas: CanvasItem, tip: Vector2, dir: Vector2, color: Color, size := 3.0) -> void:
+	var d := dir.normalized()
+	var side_v := d.orthogonal() * size * 0.8
+	canvas.draw_colored_polygon(PackedVector2Array([tip + d, tip - d * size + side_v, tip - d * size - side_v]), color)
+
+
+## The arrow that says where a finger should go: inside the cursor's ring
+## (a gap mode, where the ring is in plain view), or on the edge of the ring
+## round the fingertip pointing out (no gap: the finger covers the middle).
+static func pointer(canvas: CanvasItem, at: Vector2, dir: Vector2, radius: float, color: Color, inside: bool) -> void:
+	if dir.length() < 0.5:
+		return
+	var d := dir.normalized()
+	if inside:
+		arrow_head(canvas, at + d * (radius - 2.0), d, color, 3.5)
+	else:
+		arrow_head(canvas, at + d * (radius + 6.0), d, color, 4.5)
+
+
+## A tick in the middle of a ring: right where it should be.
+static func tick(canvas: CanvasItem, at: Vector2, color: Color) -> void:
+	canvas.draw_line(at + Vector2(-2.5, 0.0), at + Vector2(-0.5, 2.0), color, 1.0)
+	canvas.draw_line(at + Vector2(-0.5, 2.0), at + Vector2(2.5, -2.0), color, 1.0)
 
 
 func _draw_overlay() -> void:

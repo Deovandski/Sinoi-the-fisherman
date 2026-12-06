@@ -101,20 +101,28 @@ func _find(finger: Variant) -> void:
 	inside = false
 	if finger == null or trail.size() < 2:
 		return
+	var near := _nearest(finger)
+	if float(near[0]) <= num("width", 9.0):
+		inside = true
+		along = near[1]
+
+
+## The part of the wake nearest `p`: [distance, when it was laid, the point].
+func _nearest(p: Vector2) -> Array:
 	var best := INF
 	var best_t := 0.0
+	var best_p := p
 	for i in range(1, trail.size()):
 		var a := Vector2(trail[i - 1].x, trail[i - 1].y)
 		var b := Vector2(trail[i].x, trail[i].y)
 		var ab := b - a
-		var u := 0.0 if ab.length_squared() < 0.0001 else clampf((finger - a).dot(ab) / ab.length_squared(), 0.0, 1.0)
-		var d: float = finger.distance_to(a + ab * u)
+		var u := 0.0 if ab.length_squared() < 0.0001 else clampf((p - a).dot(ab) / ab.length_squared(), 0.0, 1.0)
+		var d: float = p.distance_to(a + ab * u)
 		if d < best:
 			best = d
 			best_t = lerpf(trail[i - 1].z, trail[i].z, u)
-	if best <= num("width", 9.0):
-		inside = true
-		along = best_t
+			best_p = a + ab * u
+	return [best, best_t, best_p]
 
 
 func _draw_pad(canvas: CanvasItem, shadow: bool) -> void:
@@ -156,3 +164,12 @@ func _draw_pad(canvas: CanvasItem, shadow: bool) -> void:
 	var face := Vector2.from_angle(heading)
 	canvas.draw_circle(head, width * 0.7, GOLD)
 	canvas.draw_colored_polygon(PackedVector2Array([head - face * width * 0.5, head - face * width * 1.2 + face.orthogonal() * width * 0.5, head - face * width * 1.2 - face.orthogonal() * width * 0.5]), GOLD)
+
+
+## The touch standard (#333): anywhere in the wake is right; off it, the
+## arrow points at the nearest part of it.
+func finger_aim(at: Vector2, _order := 0, _count := 1) -> Dictionary:
+	if trail.size() < 2:
+		return {}
+	var near := _nearest(at)
+	return {"ok": float(near[0]) <= num("width", 9.0), "to": near[2]}

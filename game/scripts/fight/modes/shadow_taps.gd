@@ -106,3 +106,10 @@ func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
 			ring(canvas, rect.get_center(), 5.0, Color(WHITE, 0.35 if not s.done else 0.1))
 			ring(canvas, rect.get_center(), 9.0, Color(WHITE, 0.2 if not s.done else 0.05))
 	canvas.draw_line(Vector2(0, side - 1), Vector2(side, side - 1), Color(RED, 0.4), 1.0)
+
+
+## The touch standard (#333): the fish shadows in reach, lowest first.
+func targets() -> Array:
+	var fish := shadows.filter(func(s): return not s.done and s.kind == "fish" and s.y > side * 0.25 and s.y + tile_h() / 2.0 < side - 2.0)
+	fish.sort_custom(func(a, b): return a.y > b.y)
+	return fish.slice(0, 2).map(func(s): return {"at": Vector2((s.lane + 0.5) * lane_w(), s.y + tile_h() / 2.0), "radius": lane_w() / 2.0 - 3.0})

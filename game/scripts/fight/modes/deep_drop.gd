@@ -68,21 +68,7 @@ func has_autoplay() -> bool:
 
 ## Steer to the x farthest from anything about to reach the lure.
 func autoplay(_delta: float) -> Dictionary:
-	var ly := side * LURE_Y
-	var best := lure_x
-	var best_score := -INF
-	for i in 17:
-		var x := 6.0 + (side - 12.0) * i / 16.0
-		var score := -absf(x - lure_x) * 0.05
-		for t in things:
-			if t.y > ly - 6.0 and t.y < ly + 40.0:
-				var eta: float = (t.y - ly) / maxf(num("sink", 30.0), 1.0)
-				var tx: float = t.x + t.vx * eta
-				score -= 30.0 / maxf(absf(x - tx) - t.r, 1.0)
-		if score > best_score:
-			best_score = score
-			best = x
-	var at := slider.point(best)
+	var at := slider.point(_safest_x())
 	if slider.grabbed < 0:
 		return {"touches": [[0, at, true]]}
 	return {"fingers": {0: at}}
@@ -113,3 +99,44 @@ func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
 		canvas.draw_arc(lp + Vector2(0, 3), 2.0, 0.0, PI, 6, WHITE, 1.0)
 	FightMode.text(canvas, Vector2(side - 14.0, 6.0), tr("%d m") % int(depth), WHITE)
 	slider.draw(canvas, GOLD)
+
+
+## The touch standard (#333): first onto the slider; then, while something
+## is about to hit the lure, towards the safest spot.
+func finger_aim(at: Vector2, _order := 0, _count := 1) -> Dictionary:
+	if slider.grabbed < 0:
+		return aim_rect(at, slider.rect)
+	if not _threatened():
+		return {"ok": true, "to": at}
+	var to := slider.point(_safest_x())
+	return {"ok": absf(at.x - to.x) <= 8.0, "to": to}
+
+
+## True when something will reach the lure where it is now.
+func _threatened() -> bool:
+	var ly := side * LURE_Y
+	for t in things:
+		if t.y > ly - 6.0 and t.y < ly + 40.0:
+			var eta: float = (t.y - ly) / maxf(num("sink", 30.0), 1.0)
+			if absf(t.x + t.vx * eta - lure_x) < t.r + 6.0:
+				return true
+	return false
+
+
+## The x farthest from anything about to reach the lure.
+func _safest_x() -> float:
+	var ly := side * LURE_Y
+	var best := lure_x
+	var best_score := -INF
+	for i in 17:
+		var x := 6.0 + (side - 12.0) * i / 16.0
+		var score := -absf(x - lure_x) * 0.05
+		for t in things:
+			if t.y > ly - 6.0 and t.y < ly + 40.0:
+				var eta: float = (t.y - ly) / maxf(num("sink", 30.0), 1.0)
+				var tx: float = t.x + t.vx * eta
+				score -= 30.0 / maxf(absf(x - tx) - t.r, 1.0)
+		if score > best_score:
+			best_score = score
+			best = x
+	return best

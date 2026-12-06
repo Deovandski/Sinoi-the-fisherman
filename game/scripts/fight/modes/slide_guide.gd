@@ -32,3 +32,8 @@ func _draw_pad(canvas: CanvasItem, shadow: bool) -> void:
 		ring(canvas, target(), r, GOLD)
 	else:
 		ring(canvas, target(), r, FAINT)
+
+
+## The touch standard (#333): the ring.
+func targets() -> Array:
+	return [{"at": target(), "radius": num("radius", 12.0)}]

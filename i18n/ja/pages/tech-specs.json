@@ -471,6 +471,10 @@
   "en": "Work out the version",
   "t": "バージョンを算出"
  },
+ "a992c019b59f": {
+  "en": "Every mini-game says where the finger goes the same way (issue #333): each one names its kind of touch, and the box draws a red ring with an arrow when a finger is off its target, green with a tick when it's on, and arrows pointing into each spot to tap. Red and green never work alone: colour-blind players get the arrow and the tick.",
+  "t": "どのミニゲームも、指をどこに置けばいいかを同じやり方で示す（issue #333）。各ゲームは自分のタッチの種類を名乗り、指が目標から外れると矢印付きの赤い輪、合っているとチェック付きの緑、タップする場所には中心を指す矢印が出る。赤と緑だけには頼らない。色覚に違いのあるプレイヤーにも矢印とチェックが見える。"
+ },
  "a9c2a90f43b8": {
   "en": "live on GitHub Pages",
   "t": "GitHub Pages で公開"

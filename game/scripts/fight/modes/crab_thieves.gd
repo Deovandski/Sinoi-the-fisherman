@@ -109,3 +109,10 @@ func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
 			canvas.draw_line(body + Vector2(3.0 * s, -3.0), body + Vector2(2.0 * s, -6.0), WHITE, 1.0)
 		# How long until it takes a bite.
 		progress_arc(canvas, h, 9.0, crab.up / num("up", 1.2), FAINT, 1.0)
+
+
+## The touch standard (#333): every crab that's out, the one about to bite first.
+func targets() -> Array:
+	var out := crabs.filter(func(c): return not c.done)
+	out.sort_custom(func(a, b): return a.up < b.up)
+	return out.map(func(c): return {"at": hole(c.hole), "radius": num("reach", 12.0) - 2.0})

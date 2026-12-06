@@ -145,6 +145,7 @@ godot --headless --path game -s res://tests/test_fight_modes.gd
 godot --headless --path game -s res://tests/test_more_modes.gd
 godot --headless --path game -s res://tests/test_fish_fights.gd
 godot --headless --path game -s res://tests/test_fight_box.gd
+godot --headless --path game -s res://tests/test_touch_standard.gd
 godot --headless --path game -s res://tests/test_fishing_scene.gd
 godot --headless --path game -s res://tests/test_backpack.gd
 godot --headless --path game -s res://tests/test_world_map.gd

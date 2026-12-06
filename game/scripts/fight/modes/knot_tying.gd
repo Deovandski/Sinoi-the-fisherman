@@ -107,3 +107,12 @@ func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
 		ring(canvas, path[reached], 4.0, GOLD)
 	text(canvas, Vector2(side / 2.0, side - 6.0), tr("Trace the knot"), WHITE)
 	progress_arc(canvas, Vector2(side - 8.0, 8.0), 5.0, _time_left / num("time", 12.0), FAINT, 2.0)
+
+
+## The touch standard (#333): on the knot near the next point to trace.
+func finger_aim(at: Vector2, _order := 0, _count := 1) -> Dictionary:
+	if path.is_empty() or reached >= path.size():
+		return {}
+	var tol := num("tolerance", 8.0) * 2.0
+	var ok := at.distance_to(path[reached]) <= tol or (reached > 0 and at.distance_to(path[reached - 1]) <= tol)
+	return {"ok": ok, "to": path[reached]}

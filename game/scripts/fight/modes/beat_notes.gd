@@ -248,3 +248,19 @@ func _draw_pad(canvas: CanvasItem, shadow: bool) -> void:
 			text(canvas, n.pos, str(n.number), Color(1, 1, 1, fade))
 			if now < n.t:
 				ring(canvas, n.pos, r * (1.0 + 2.2 * (n.t - now) / preempt), Color(1, 1, 1, 0.8 * fade))
+
+
+## The touch standard (#333): the circles coming due, soonest first, and the
+## ball of a drag being followed.
+func targets() -> Array:
+	var now := _now()
+	var r := num("radius", 10.0)
+	var out := []
+	var due := notes.filter(func(n): return n.state == "wait" and now >= n.t - num("preempt", 1.2))
+	due.sort_custom(func(a, b): return a.t < b.t)
+	for n in due.slice(0, 2):
+		out.append({"at": n.pos, "radius": r})
+	for n in notes:
+		if n.state == "held":
+			out.push_front({"at": _path(n, clampf((now - n.t) / n.dur, 0.0, 1.0)), "radius": num("follow", 16.0)})
+	return out

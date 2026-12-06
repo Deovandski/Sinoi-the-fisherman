@@ -1,5 +1,5 @@
 {
-	"_about": "Fish games (issue #257: what Sinoi plays on the line; the land games, off the line, are in land_games.json and run on these modes' code): the fight-box modes. Every mode can be played easy or hard: a tuning value written as [easy, hard] is blended by the difficulty (0 = easiest, 1 = hardest; the fight-box test's slider shows it as 0-10, default 5). A plain number stays the same at every difficulty. Meter changes are fractions of the catch meter (start 0.25, catch at 1.0, escape at 0). 'box' is the one fight box (Deovandski, 2026-12-02): a touch counts 'gap' game pixels ABOVE the finger, so the finger rests under what it plays and never covers it (40 px is about 13 mm on a typical phone), and every fight runs at 'speed' (0.8 = 80%) for leeway. A mode with its own 'gap' overrides it: 0 means the touch counts right under the finger (Reel Spin's disc, Tap Tempo's drum, Beat Notes). A chance below 0 in a tuning pair (Tap Tempo's 'sixteenth' and 'both') means it doesn't happen until the difficulty is high enough. See docs/white-paper/04-fight-box-modes.md.",
+	"_about": "Fish games (issue #257: what Sinoi plays on the line; the land games, off the line, are in land_games.json and run on these modes' code): the fight-box modes. Every mode can be played easy or hard: a tuning value written as [easy, hard] is blended by the difficulty (0 = easiest, 1 = hardest; the fight-box test's slider shows it as 0-10, default 5). A plain number stays the same at every difficulty. Meter changes are fractions of the catch meter (start 0.25, catch at 1.0, escape at 0). 'box' is the one fight box (Deovandski, 2026-12-02): a touch counts 'gap' game pixels ABOVE the finger, so the finger rests under what it plays and never covers it (40 px is about 13 mm on a typical phone), and every fight runs at 'speed' (0.8 = 80%) for leeway. A mode with its own 'gap' overrides it: 0 means the touch counts right under the finger (Reel Spin's disc, Tap Tempo's drum, Beat Notes). A chance below 0 in a tuning pair (Tap Tempo's 'sixteenth' and 'both') means it doesn't happen until the difficulty is high enough. 'kind' is the touch standard (issue #333, white paper chapter 14): follow (a cursor above the finger onto a target), slide (right under the finger), tap (tap a spot), timing (anywhere; only when counts, so no gap), swipe or shake; the fight box shows where fingers go the same way for every mode of a kind. See docs/white-paper/04-fight-box-modes.md.",
 	"box": {"gap": 40, "speed": 0.8, "seasons": {
 		"_about": "The fight box in the season's colours (issue #173; Deovandski, 2026-12-03: 'add season palette coloring to the minigames'), like the fishing backgrounds (#154). 'green_to' is what leafy greens turn into ('green_amount' 0 to 1 how far), 'saturation' below 1 fades colours, 'tint' goes lightly over everything ('tint_amount'), 'water' replaces the box's water colour. The signal colours (good, bad, the target, touches) never change. Colours are the art palette's.",
 		"spring": {"water": "193c3e", "green_to": "63c74d", "green_amount": 0.35, "saturation": 1.1, "tint": "f6757a", "tint_amount": 0.08},
@@ -13,6 +13,7 @@
 			"name": "Slide Guide",
 			"script": "res://scripts/fight/modes/slide_guide.gd",
 			"fingers": 1,
+			"kind": "follow",
 			"hint": "Keep your finger on the moving ring. Rest your finger under the box: the touch counts at the cursor just above it.",
 			"tuning": {"radius": [16, 9], "speed": [0.7, 1.4], "speed_wobble": [0.25, 0.45], "fill": [0.15, 0.1], "drain": [0.06, 0.14]}
 		},
@@ -21,6 +22,7 @@
 			"name": "Wake Trail",
 			"script": "res://scripts/fight/modes/wake_trail.gd",
 			"fingers": 1,
+			"kind": "follow",
 			"hint": "The fish swims ahead and leaves a wake. Keep your finger inside the wake and follow it the way the fish went, before its tail fades under you.",
 			"tuning": {"width": [14, 7], "speed": [0.26, 0.48], "length": [2.6, 1.6], "turn": [1.4, 2.4], "fill": [0.12, 0.09], "back_drain": [0.04, 0.07], "drain": [0.07, 0.13]}
 		},
@@ -29,6 +31,7 @@
 			"name": "Shake",
 			"script": "res://scripts/fight/modes/shake_rub.gd",
 			"fingers": 1,
+			"kind": "shake",
 			"hint": "Shake the phone to fill the meter: the harder you shake, the faster it fills. No motion sensor? Rub back and forth under the box instead.",
 			"tuning": {"shake_threshold": [5.0, 8.0], "rub_speed": [140, 240], "start": 0.3, "bonus_max": 2.5, "fill": [0.16, 0.11], "drain": [0.03, 0.06]}
 		},
@@ -37,6 +40,7 @@
 			"name": "Tap Tempo",
 			"script": "res://scripts/fight/modes/tap_tempo.gd",
 			"fingers": 2,
+			"kind": "tap",
 			"hint": "Hit the drum as each note reaches the circle: cyan notes on the cyan centre, black notes on the black edge, big notes on both at once. Yellow: drum as fast as you can.",
 			"tuning": {"bpm": [90, 130], "preempt": [1.8, 1.1], "perfect": [0.07, 0.045], "good": [0.14, 0.09], "eighth": [0.15, 0.7], "sixteenth": [-0.15, 0.3], "edge": [0.3, 0.5], "both": [-0.2, 0.3], "roll": [0.1, 0.15], "rest": [0.4, 0.1], "gain": [0.06, 0.045], "roll_gain": 0.012, "miss": [0.04, 0.08]},
 			"gap": 0
@@ -46,6 +50,7 @@
 			"name": "Reel Spin",
 			"script": "res://scripts/fight/modes/reel_spin.gd",
 			"fingers": 1,
+			"kind": "slide",
 			"hint": "Slide your finger clockwise around the disc to reel. When the fish runs, ease off or the line snaps. When it swims at you, crank fast!",
 			"tuning": {"disc_inner": 0.12, "disc_outer": 0.42, "band_low": [0.6, 1.0], "band_high": [2.6, 1.9], "run_max": [0.5, 0.25], "fill": 0.11, "drain": [0.03, 0.05], "tension_up": [0.8, 1.6], "tension_down": [0.8, 0.5], "snap": [0.18, 0.3], "reel_min": 3.0, "reel_max": 5.0, "run_min": [1.2, 1.8], "run_max_time": [2.0, 3.0], "run_grace": [0.6, 0.45], "crank_chance": [0.3, 0.4], "crank_low": [2.0, 2.5], "crank_fill": 1.5, "crank_min": 1.5, "crank_max_time": 2.2},
 			"gap": 0
@@ -55,6 +60,7 @@
 			"name": "Beat Notes",
 			"script": "res://scripts/fight/modes/beat_notes.gd",
 			"fingers": 2,
+			"kind": "tap",
 			"hint": "Tap each circle as its ring closes, in number order. Drag circles: hold and follow the ball.",
 			"tuning": {"bpm": [80, 120], "preempt": [1.8, 1.1], "radius": [15, 10], "follow": [22, 15], "perfect": [0.1, 0.06], "good": [0.19, 0.12], "ok": [0.3, 0.2], "early": 0.35, "gain": 0.05, "tick": 0.01, "miss": [0.06, 0.1], "break": 0.06, "offset_ms": 0, "ramp_time": [30.0, 12.0]},
 			"gap": 0
@@ -64,6 +70,7 @@
 			"name": "Twin Drift",
 			"script": "res://scripts/fight/modes/twin_drift.gd",
 			"fingers": 2,
+			"kind": "follow",
 			"hint": "Index and middle finger: keep one on each square. They drift at different speeds.",
 			"tuning": {"half": [12, 8], "speed": [0.7, 1.4], "max_dy": [20, 34], "min_gap": 46, "fill": [0.12, 0.09], "one_drain": [0.02, 0.05], "drain": [0.07, 0.13]}
 		},
@@ -72,6 +79,7 @@
 			"name": "Leap Run",
 			"script": "res://scripts/fight/modes/leap_hold.gd",
 			"fingers": 1,
+			"kind": "timing",
 			"hint": "A wave of current flows in. Hold anywhere to swim up, let go to sink: keep the fish inside the wave.",
 			"gap": 0,
 			"tuning": {"speed": [34, 56], "width": [28, 16], "height": [0.24, 0.36], "bends": [0.8, 1.3], "gravity": [180, 230], "thrust": [360, 440], "top_speed": [80, 100], "fill": [0.07, 0.05], "drain": [0.05, 0.08]}
@@ -81,6 +89,7 @@
 			"name": "River Run",
 			"script": "res://scripts/fight/modes/river_run.gd",
 			"fingers": 1,
+			"kind": "swipe",
 			"hint": "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log, down to drop it under a branch. Grab the bubbles.",
 			"gap": 0,
 			"tuning": {"lanes": [3, 4], "speed": [55, 95], "spacing": [1.0, 0.6], "mixed": [0.15, 0.4], "fill": [0.07, 0.05], "bubble_fill": [0.03, 0.02], "drain": [0.08, 0.12]}
@@ -90,6 +99,7 @@
 			"name": "Current Crossing",
 			"script": "res://scripts/fight/modes/current_crossing.gd",
 			"fingers": 1,
+			"kind": "swipe",
 			"hint": "Get the fish across the currents. Tap to hop forward a row, swipe left or right to sidestep, swipe down to hop back. Don't wait too long: the current pulls.",
 			"gap": 0,
 			"tuning": {"speed": [18, 36], "space": [3.0, 1.8], "patience": [4.0, 2.2], "fill": [0.06, 0.045], "drain": [0.08, 0.12]}
@@ -99,6 +109,7 @@
 			"name": "Deep Drop",
 			"script": "res://scripts/fight/modes/deep_drop.gd",
 			"fingers": 1,
+			"kind": "slide",
 			"hint": "The lure sinks. Slide your finger left and right to steer it around the fish and jellies coming up. The deeper without a bump, the better.",
 			"gap": 0,
 			"tuning": {"sink": [24, 40], "swim": [20, 40], "spacing": [0.8, 0.45], "steer": [160, 120], "mark": [3.0, 4.0], "fill": [0.07, 0.05], "drain": [0.08, 0.12]}
@@ -108,6 +119,7 @@
 			"name": "Coral Spiral",
 			"script": "res://scripts/fight/modes/coral_spiral.gd",
 			"fingers": 1,
+			"kind": "slide",
 			"hint": "Drag sideways to turn the coral rings so the lure drops through each gap. Stay off the red coral. Three gaps in a row and it dives through the next ring.",
 			"gap": 0,
 			"tuning": {"gap": [36, 22], "red": [0.3, 0.8], "red_w": [14, 24], "gravity": [220, 300], "bounce": [110, 130], "turn": 1.0, "fill": [0.06, 0.045], "drain": [0.08, 0.12]}
@@ -117,6 +129,7 @@
 			"name": "Reef Slide",
 			"script": "res://scripts/fight/modes/reef_slide.gd",
 			"fingers": 1,
+			"kind": "swipe",
 			"hint": "Swipe and the fish slides until it hits the coral. Pick up pearls and reach the hook before the tide wears you down.",
 			"gap": 0,
 			"tuning": {"walls": [0.22, 0.34], "slide": [14, 18], "tide": [0.015, 0.03], "pearl": [0.04, 0.03], "fill": [0.18, 0.14]}
@@ -126,6 +139,7 @@
 			"name": "Line Guard",
 			"script": "res://scripts/fight/modes/line_guard.gd",
 			"fingers": 1,
+			"kind": "follow",
 			"hint": "The line rises on its own. Drag the net to push driftwood and ice away from the bobber. Shove too hard and they go spinning.",
 			"tuning": {"speed": [30, 50], "spacing": [1.2, 0.7], "net": [9, 14], "fill": [0.06, 0.045], "drain": [0.08, 0.12]}
 		},
@@ -134,6 +148,7 @@
 			"name": "Wave Ride",
 			"script": "res://scripts/fight/modes/wave_ride.gd",
 			"fingers": 1,
+			"kind": "timing",
 			"hint": "A storm swell. Hold on the way down a wave to dive and pick up speed; let go to fly off the crest. Land on the far side's downslope.",
 			"gap": 0,
 			"tuning": {"swell": [14, 18], "gravity": [220, 240], "top": [170, 160], "landing": [0.45, 0.4], "crawl": [34, 46], "drag": [0.2, 0.3], "fill": [0.08, 0.06], "drain": [0.06, 0.1]}
@@ -143,6 +158,8 @@
 			"name": "Cast Length",
 			"script": "res://scripts/fight/modes/cast_length.gd",
 			"fingers": 1,
+			"kind": "timing",
+			"gap": 0,
 			"hint": "Hold to pay out line, let go to cast. Land the lure inside the ripple: the middle is best.",
 			"tuning": {"speed": [70, 110], "radius": [12, 7], "drift": [0, 10], "patience": [5.0, 3.0], "fill": [0.12, 0.09], "drain": [0.07, 0.1]}
 		},
@@ -151,6 +168,7 @@
 			"name": "Slingshot Cast",
 			"script": "res://scripts/fight/modes/slingshot_cast.gd",
 			"fingers": 1,
+			"kind": "slide",
 			"hint": "Press, drag back and let go: the lure flies the other way. Mind the wind arrow at the top.",
 			"tuning": {"reach": 1.6, "radius": [14, 8], "wind": [4, 16], "patience": [6.0, 4.0], "fill": [0.14, 0.1], "drain": [0.07, 0.1]}
 		},
@@ -159,6 +177,8 @@
 			"name": "Harpoon Swing",
 			"script": "res://scripts/fight/modes/harpoon_swing.gd",
 			"fingers": 1,
+			"kind": "timing",
+			"gap": 0,
 			"hint": "The aim sways over the fish below. Tap to throw when it's over the fish's middle.",
 			"tuning": {"sway": [1.4, 2.6], "bob": [0.0, 0.8], "circle": [0.5, 0.9], "fish": [12, 7], "reload": [0.5, 0.7], "patience": [5.0, 3.5], "fill": [0.12, 0.09], "drain": [0.07, 0.1]}
 		},
@@ -167,6 +187,8 @@
 			"name": "Spinning Snag",
 			"script": "res://scripts/fight/modes/spinning_snag.gd",
 			"fingers": 1,
+			"kind": "timing",
+			"gap": 0,
 			"hint": "Tap to throw a hook into the spinning kelp. Never into a hook that's already there.",
 			"tuning": {"spin": [1.8, 3.2], "reverse": [0.0, 0.5], "space": [0.3, 0.32], "stuck": [0, 4], "needed": [6, 8], "patience": [4.0, 3.0], "fill": [0.06, 0.045], "drain": [0.08, 0.12]}
 		},
@@ -175,6 +197,8 @@
 			"name": "Scale Colours",
 			"script": "res://scripts/fight/modes/scale_colours.gd",
 			"fingers": 1,
+			"kind": "timing",
+			"gap": 0,
 			"hint": "Tap to kick the lure up. It only passes the part of each ring in its own colour; a glowing fish changes its colour.",
 			"tuning": {"ring": [25.4, 20.8], "kick": [135, 165], "gravity": [340, 420], "spin": [1.6, 2.4], "fill": [0.08, 0.06], "drain": [0.06, 0.09]}
 		},
@@ -183,6 +207,7 @@
 			"name": "Shadow Taps",
 			"script": "res://scripts/fight/modes/shadow_taps.gd",
 			"fingers": 2,
+			"kind": "tap",
 			"hint": "Tap the dark fish shadows as they scroll down. Never the ripples, and don't let a shadow slip past.",
 			"gap": 0,
 			"tuning": {"speed": [62.5, 118.8], "spacing": [0.7, 0.4], "length": [22, 18], "ripples": [0.15, 0.4], "fill": [0.05, 0.035], "drain": [0.06, 0.09]}
@@ -192,6 +217,7 @@
 			"name": "Depth Lane",
 			"script": "res://scripts/fight/modes/depth_lane.gd",
 			"fingers": 1,
+			"kind": "slide",
 			"hint": "Drag up and down to keep the lure inside the fish's depth lane as it scrolls in.",
 			"gap": 0,
 			"tuning": {"speed": [30, 55], "width": [24, 13], "wiggle": [0.5, 1.0], "follow": 220, "fill": [0.07, 0.05], "drain": [0.05, 0.08]}
@@ -201,6 +227,7 @@
 			"name": "Net Sweep",
 			"script": "res://scripts/fight/modes/net_sweep.gd",
 			"fingers": 2,
+			"kind": "swipe",
 			"hint": "Swipe through the leaping fish to scoop them up; three in one swipe is a combo. Lift your finger before it touches a spiny one.",
 			"gap": 0,
 			"tuning": {"gravity": [150, 190], "spacing": [0.9, 0.55], "pairs": [0.2, 0.5], "spiny": [0.15, 0.35], "fill": [0.06, 0.045], "drain": [0.06, 0.09]}
@@ -210,6 +237,7 @@
 			"name": "Weed Cut",
 			"script": "res://scripts/fight/modes/weed_cut.gd",
 			"fingers": 1,
+			"kind": "swipe",
 			"hint": "Swipe across a weed strand to cut it. Cut the last one when the swing will drop the fish into the net.",
 			"gap": 0,
 			"tuning": {"strands": [2, 3], "gravity": 260, "patience": [10.0, 7.0], "fill": [0.16, 0.12], "drain": [0.08, 0.12]}
@@ -219,6 +247,7 @@
 			"name": "Ice Jig",
 			"script": "res://scripts/fight/modes/ice_jig.gd",
 			"fingers": 1,
+			"kind": "slide",
 			"hint": "Move your finger up and down to jig, as the track on the right shows. When the rod tip flashes, flick up hard. Then hold to reel and let go to ease off: the track says Slow or Faster.",
 			"gap": 0,
 			"tuning": {"jig": [0.12, 0.1], "fade": [0.05, 0.08], "flick": 320, "window": [0.6, 0.35], "rise": [0.6, 0.8], "ease": [0.6, 0.7], "pull": [0.2, 0.45], "green_low": [0.3, 0.4], "green_high": [0.75, 0.65], "reel_time": [2.5, 3.5], "patience": [7.0, 5.0], "fill": [0.09, 0.07], "drain": [0.07, 0.1], "jig_max": [280, 240]}
@@ -228,6 +257,7 @@
 			"name": "Knot Tying",
 			"script": "res://scripts/fight/modes/knot_tying.gd",
 			"fingers": 1,
+			"kind": "slide",
 			"hint": "Trace the knot from the green dot to the end without slipping off. It spins and squiggles: take it steady.",
 			"gap": 0,
 			"tuning": {"turns": [2, 3.5], "squiggle": [2.0, 3.0], "tolerance": [9, 6], "time": [14.0, 10.0], "fill": [0.2, 0.15], "drain": [0.08, 0.12]}
@@ -237,6 +267,7 @@
 			"name": "Crab Thieves",
 			"script": "res://scripts/fight/modes/crab_thieves.gd",
 			"fingers": 2,
+			"kind": "tap",
 			"hint": "Tap the crabs as they pop out of their holes, before they take a bite of your fish.",
 			"gap": 0,
 			"tuning": {"spacing": [1.0, 0.5], "up": [1.4, 0.8], "reach": [12, 9], "fill": [0.07, 0.05], "drain": [0.07, 0.1]}
@@ -246,6 +277,7 @@
 			"name": "Tire It Out",
 			"script": "res://scripts/fight/modes/tire_it_out.gd",
 			"fingers": 1,
+			"kind": "tap",
 			"hint": "The fish runs for open water at the top. Tap ahead of it to throw a pebble: a close splash turns it back. Throws cost stamina.",
 			"gap": 0,
 			"tuning": {"speed": [26, 38], "weave": [0.5, 0.75], "scare": [20, 16], "cost": [0.25, 0.3], "regen": [0.3, 0.26], "fill": [0.09, 0.07], "drain": [0.07, 0.1]}

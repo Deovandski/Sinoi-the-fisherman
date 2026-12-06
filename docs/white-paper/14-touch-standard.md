@@ -23,7 +23,7 @@ Under the box, a pulsing finger shows where to touch to start; "Touch under the 
 
 ## Six kinds of touch
 
-Each mode names its `kind` in `fight_modes.json` and reports where fingers should be (`targets()`; Slide Guide already had a `target()`). The fight box draws the feedback from that, the same for every mode:
+Each mode names its `kind` in `fight_modes.json` and reports where fingers should be: `targets()` gives circles (one per finger, or the spots to tap), and `finger_aim()` says whether a finger is right and where it should go, for targets that aren't circles (a wake, a disc, a slider). Slide Guide already had a `target()`. The fight box (`FightStage`) draws the feedback from them, the same for every mode, land games included:
 
 | Kind | What the player does | What the box shows | Modes |
 | --- | --- | --- | --- |
@@ -34,7 +34,11 @@ Each mode names its `kind` in `fight_modes.json` and reports where fingers shoul
 | **Swipe** | Flicks in a direction | A short fading trail behind the finger | River Run, Current Crossing, Reef Slide, Net Sweep, Weed Cut |
 | **Shake** | Shakes the phone (or rubs, with no motion sensor) | A shaking-phone helper; the rub fallback follows the Slide rule | Shake |
 
+Ice Jig and Slingshot Cast are Slide modes with no one spot to point at (a jig, a pull), so they keep the plain ring. Line Guard only points while a piece is heading for the bobber, and Deep Drop first at its slider, then, while something is about to hit the lure, at the safest spot.
+
 The first three are Deovandski's rules. The other three came out of reading every mode's code: six modes ignore where the finger lands, though four of them still had the 40 px gap.
+
+![The touch standard as built, in the fight box with touches fed in: Slide Guide off its ring (red line and ring with an arrow) and on it (green with a tick); Twin Drift with the left finger on its square and the right one off (red, its arrow pointing at the green square); Deep Drop touched off the slider (a big red ring, its arrow pointing down at the slider); Reel Spin on its disc (the plain ring); Beat Notes and Crab Thieves with corner arrows; River Run with a swipe's trail](img/2026-12-06-touch-standard-built.png)
 
 **Not colour alone:** about 1 in 12 men can't tell red from green, so off target always has an arrow and on target a tick. The rings used to be gold for the left finger and green for the right (#242). Now they mean right or wrong, and which finger is which shows on the targets (as Twin Drift's squares already do).
 
@@ -55,7 +59,7 @@ Nothing here comes near an engine limit. A second copy of a mode beside the figh
 
 | PR | What |
 | --- | --- |
-| 1 · Touch standard | `kind` and `targets()` for every mode; the box draws red, green, arrows, corner arrows and swipe trails; Timing modes lose their gap |
+| 1 · Touch standard (built: `tests/test_touch_standard.gd` checks every mode's kind, that a good player is mostly where the mode says, and that Tap modes point at spots in the pad) | `kind` and `targets()` for every mode; the box draws red, green, arrows, corner arrows and swipe trails; Timing modes lose their gap |
 | 2 · CPU player | `CpuPlayer` with its skill dial; the seven missing autoplays; the tests play all 28 modes |
 | 3 · Intro card | Helper, divider and preview; the help text and "touch to start" words go; the section banner shows the helper |
 | 4 · Debug bots | A skill slider on the Demo; the stress-test screen and its headless run |

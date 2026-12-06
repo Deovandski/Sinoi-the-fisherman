@@ -271,3 +271,28 @@ static func _draw_note(canvas: CanvasItem, at: Vector2, kind: int) -> void:
 			canvas.draw_circle(at, NOTE_RADIUS + 3.0, Color("0a0d12"))
 			canvas.draw_circle(at, NOTE_RADIUS - 1.0, CYAN)
 			ring(canvas, at, NOTE_RADIUS + 3.0, WHITE, 1.0)
+
+
+## The touch standard (#333): where on the drum the next note is hit, as it
+## comes near: the centre, a spot on the rim, or both.
+func targets() -> Array:
+	var next := _next_note()
+	var rolling := false
+	for n in notes:
+		if not n.done and n.kind == Kind.ROLL and time >= n.t - num("good", 0.12):
+			rolling = true
+	if rolling:
+		return [{"at": drum_center(), "radius": inner_radius()}]
+	if next.is_empty() or next.t - time > num("preempt", 1.4) * 0.5:
+		return []
+	var c := drum_center()
+	var rim := {"at": c + Vector2((inner_radius() + outer_radius()) / 2.0, 0.0), "radius": (outer_radius() - inner_radius()) / 2.0}
+	var middle := {"at": c, "radius": inner_radius() * 0.7}
+	match next.kind:
+		Kind.CENTER:
+			return [middle]
+		Kind.EDGE:
+			return [rim]
+		Kind.BOTH:
+			return [middle, rim]
+	return []

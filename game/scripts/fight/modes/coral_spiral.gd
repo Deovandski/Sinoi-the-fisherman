@@ -152,3 +152,8 @@ func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
 	canvas.draw_circle(bp, 3.0, GOLD if streak < 3 else Color("fe5b59"))
 	if streak >= 3:
 		ring(canvas, bp, 5.0 + sin(time * 20.0), Color("feae34"))
+
+
+## The touch standard (#333): the finger belongs on the slider.
+func finger_aim(at: Vector2, _order := 0, _count := 1) -> Dictionary:
+	return aim_rect(at, slider.rect)
