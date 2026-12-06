@@ -164,7 +164,7 @@ def main() -> None:
         v["stats"] = new
         v.pop("refresh", None)
         before = v["to"]
-    DATA.write_text(json.dumps(data, indent="\t", ensure_ascii=False) + "\n", encoding="utf-8")
+    DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")   # as committed
     print(f"wrote {DATA.relative_to(ROOT)}: " + ", ".join(f"{v['id']} ({v['stats']['commits']} commits)" for v in versions))
 
 
