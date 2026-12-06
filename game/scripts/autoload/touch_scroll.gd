@@ -10,6 +10,16 @@ extends Node
 ## ScrollContainer and isn't something you press or type in, its mouse
 ## filter goes from STOP to PASS: it still gets the touch, and the drag
 ## carries on to the list. Every screen gets this without doing anything.
+##
+## A finger doesn't hover (issue #325): Godot keeps the last tap's spot as
+## where the mouse rests, so whatever is under it on the next screen counts as
+## hovered and shows its tooltip (Back on Achievements sits right where the
+## home screen's trophy is). When a finger lifts, the resting mouse is moved
+## off the screen. A real mouse (and the mouse's own pretend finger, for
+## testing on a PC) keeps its hover.
+
+## Where the resting mouse goes when a finger lifts: off the screen.
+const NOWHERE := Vector2(-4096, -4096)
 
 ## What keeps STOP: things you press, drag or type in themselves.
 const INTERACTIVE := ["BaseButton", "LineEdit", "TextEdit", "Range", "ScrollBar", "ItemList", "Tree", "TabBar", "GraphEdit", "SpinBox"]
@@ -18,6 +28,19 @@ const INTERACTIVE := ["BaseButton", "LineEdit", "TextEdit", "Range", "ScrollBar"
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	get_tree().node_added.connect(_on_node_added)
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventScreenTouch and not event.pressed and event.device != InputEvent.DEVICE_ID_EMULATION:
+		lift.call_deferred()
+
+
+## Moves the resting mouse off the screen: nothing stays hovered after a tap.
+func lift() -> void:
+	var away := InputEventMouseMotion.new()
+	away.position = NOWHERE
+	away.global_position = NOWHERE
+	Input.parse_input_event(away)
 
 
 func _on_node_added(node: Node) -> void:
