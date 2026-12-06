@@ -692,6 +692,7 @@
           </div>
         </figure>
         <p>Claude writes most of the code, so the checks are there to catch Claude's mistakes before a player does. A change to how the game behaves comes with a test, and a bug found in review gets a test that would have caught it.</p>
+        <p>A CPU player tests the mini-games (issue #333): it plays every one at three difficulties and three skill levels, as real fights against the clock, on every change. It fails the build if more skill ever catches less, and it shows which games even a good player can't win in time, so balancing starts from numbers, not guesses. The same player plays the preview on each mini-game's intro card.</p>
       </section>
       <section class="spec" id="versions" aria-labelledby="versions-h">
         <p class="spec__n" aria-hidden="true" translate="no">SPEC 10</p>

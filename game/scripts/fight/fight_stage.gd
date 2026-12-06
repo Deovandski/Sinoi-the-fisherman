@@ -494,6 +494,10 @@ func _draw_box() -> void:
 		mode.draw_pad(_view, true)
 	if mode != null:
 		_draw_touch_standard()
+		# The Demo's CPU player: a ring where each of its fingers plays.
+		if demo and _cpu != null:
+			for index in _cpu.fingers:
+				FightMode.ring(_view, _cpu.fingers[index], 5.0 if _gap > 0.0 else 9.0, FINGER, 2.0)
 	var border := Color("6fa3c0")
 	var line := 1.0
 	if switching():
@@ -639,6 +643,14 @@ func _draw_overlay() -> void:
 	if mode == null:
 		return
 	_draw_finger_band()
+	# The Demo's CPU fingers, drawn as a person's would be (issue #333).
+	if demo and _cpu != null:
+		var box := box_rect()
+		for index in _cpu.fingers:
+			var cursor: Vector2 = box.position + _cpu.fingers[index]
+			if _gap > 0.0:
+				_overlay.draw_line(cursor + Vector2(0, 6), cursor + Vector2(0, _gap), Color(FINGER, 0.9), 3.0)
+			TouchHelper.finger(_overlay, cursor + Vector2(0, _gap), _gap <= 0.0, 0.85)
 	var card := box_rect().grow(-6.0)
 	var now := Time.get_ticks_msec() / 1000.0
 	if _intro_left > 0.0:

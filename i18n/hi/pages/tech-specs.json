@@ -111,6 +111,10 @@
   "en": "Deo",
   "t": "Deo"
  },
+ "288dbfd8844f": {
+  "en": "A CPU player tests the mini-games (issue #333): it plays every one at three difficulties and three skill levels, as real fights against the clock, on every change. It fails the build if more skill ever catches less, and it shows which games even a good player can't win in time, so balancing starts from numbers, not guesses. The same player plays the preview on each mini-game's intro card.",
+  "t": "एक CPU खिलाड़ी मिनी-गेम्स की जाँच करता है (issue #333): हर बदलाव पर वह हर गेम को तीन कठिनाइयों और तीन कौशल स्तरों पर, समय के ख़िलाफ़ असली लड़ाइयों की तरह खेलता है। अगर ज़्यादा कौशल कम पकड़े तो बिल्ड फ़ेल होता है, और वह दिखाता है कि कौन से गेम अच्छा खिलाड़ी भी समय पर नहीं जीत सकता, ताकि संतुलन अंदाज़े से नहीं, संख्याओं से शुरू हो। वही खिलाड़ी हर मिनी-गेम के परिचय कार्ड पर प्रीव्यू भी खेलता है।"
+ },
  "2b1468fb41eb": {
   "en": "Fifteen languages",
   "t": "पंद्रह भाषाएँ"
@@ -346,6 +350,10 @@
  "7bca67676ac3": {
   "en": "AI readers and search engines",
   "t": "AI पाठक और सर्च इंजन"
+ },
+ "7e4b0fa0498e": {
+  "en": "Links from the game (the website, the series, the eBooks) open in a real browser tab, never a browser inside the game, and the game keeps no copy of pages the website already has (issue #313).",
+  "t": "गेम के लिंक (वेबसाइट, सीरीज़, ई-बुक्स) असली ब्राउज़र टैब में खुलते हैं, कभी गेम के अंदर के ब्राउज़र में नहीं, और गेम उन पन्नों की कॉपी नहीं रखता जो वेबसाइट पर पहले से हैं (issue #313)।"
  },
  "804780401ab6": {
   "en": "on your device: private app storage on Android, the browser's storage on the web",
@@ -810,10 +818,6 @@
  "faf9c7fbdac6": {
   "en": "On the line",
   "t": "काँटे पर"
- },
- "fd30f68e2be5": {
-  "en": "Links from the game (the website, GitHub, the series, the AI disclosure) open in a real browser tab, never a browser inside the game, and the game keeps no copy of pages the website already has (issue #313).",
-  "t": "गेम के लिंक (वेबसाइट, GitHub, सीरीज़, AI प्रकटीकरण) असली ब्राउज़र टैब में खुलते हैं, गेम के अंदर के ब्राउज़र में कभी नहीं, और जो पेज वेबसाइट पर पहले से हैं, गेम उनकी कॉपी नहीं रखता (issue #313)।"
  },
  "fd3ffd4eccca": {
   "en": "Online?",

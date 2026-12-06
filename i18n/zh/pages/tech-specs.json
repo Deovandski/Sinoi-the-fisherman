@@ -111,6 +111,10 @@
   "en": "Deo",
   "t": "Deo"
  },
+ "288dbfd8844f": {
+  "en": "A CPU player tests the mini-games (issue #333): it plays every one at three difficulties and three skill levels, as real fights against the clock, on every change. It fails the build if more skill ever catches less, and it shows which games even a good player can't win in time, so balancing starts from numbers, not guesses. The same player plays the preview on each mini-game's intro card.",
+  "t": "一个 CPU 玩家测试小游戏（issue #333）：每次改动时，它都会以三种难度和三种技巧水平把每个小游戏当作限时的真实对局玩一遍。如果技巧更高反而钓到更少，构建就会失败；它还会指出哪些游戏连好玩家都无法及时赢下，让平衡调整从数字出发，而不是靠猜。同一个玩家也在每个小游戏的介绍卡上玩预览。"
+ },
  "2b1468fb41eb": {
   "en": "Fifteen languages",
   "t": "十五种语言"
@@ -346,6 +350,10 @@
  "7bca67676ac3": {
   "en": "AI readers and search engines",
   "t": "AI 读者与搜索引擎"
+ },
+ "7e4b0fa0498e": {
+  "en": "Links from the game (the website, the series, the eBooks) open in a real browser tab, never a browser inside the game, and the game keeps no copy of pages the website already has (issue #313).",
+  "t": "游戏里的链接（网站、系列作品、电子书）会在真正的浏览器标签页中打开，绝不在游戏内的浏览器里打开；游戏也不保留网站上已有页面的副本（issue #313）。"
  },
  "804780401ab6": {
   "en": "on your device: private app storage on Android, the browser's storage on the web",
@@ -810,10 +818,6 @@
  "faf9c7fbdac6": {
   "en": "On the line",
   "t": "上钩"
- },
- "fd30f68e2be5": {
-  "en": "Links from the game (the website, GitHub, the series, the AI disclosure) open in a real browser tab, never a browser inside the game, and the game keeps no copy of pages the website already has (issue #313).",
-  "t": "游戏里的链接（网站、GitHub、系列、AI 声明）会在真正的浏览器标签页里打开，从不在游戏内置浏览器里打开；网站上已有的页面，游戏不另存副本（issue #313）。"
  },
  "fd3ffd4eccca": {
   "en": "Online?",

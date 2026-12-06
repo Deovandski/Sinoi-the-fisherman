@@ -111,6 +111,10 @@
   "en": "Deo",
   "t": "Deo"
  },
+ "288dbfd8844f": {
+  "en": "A CPU player tests the mini-games (issue #333): it plays every one at three difficulties and three skill levels, as real fights against the clock, on every change. It fails the build if more skill ever catches less, and it shows which games even a good player can't win in time, so balancing starts from numbers, not guesses. The same player plays the preview on each mini-game's intro card.",
+  "t": "Un joueur CPU teste les mini-jeux (issue #333) : à chaque changement, il joue chacun à trois difficultés et trois niveaux, en vrais combats contre la montre. Le build échoue si plus de niveau attrape moins, et il montre quels jeux même un bon joueur ne peut pas gagner à temps, pour que l'équilibrage parte de chiffres, pas de suppositions. Le même joueur joue l'aperçu sur la carte d'intro de chaque mini-jeu."
+ },
  "2b1468fb41eb": {
   "en": "Fifteen languages",
   "t": "Quinze langues"
@@ -346,6 +350,10 @@
  "7bca67676ac3": {
   "en": "AI readers and search engines",
   "t": "Lecteurs IA et moteurs de recherche"
+ },
+ "7e4b0fa0498e": {
+  "en": "Links from the game (the website, the series, the eBooks) open in a real browser tab, never a browser inside the game, and the game keeps no copy of pages the website already has (issue #313).",
+  "t": "Les liens du jeu (le site, la série, les ebooks) s'ouvrent dans un vrai onglet du navigateur, jamais dans un navigateur intégré au jeu, et le jeu ne garde aucune copie des pages que le site a déjà (issue #313)."
  },
  "804780401ab6": {
   "en": "on your device: private app storage on Android, the browser's storage on the web",
@@ -810,10 +818,6 @@
  "faf9c7fbdac6": {
   "en": "On the line",
   "t": "Au bout de la ligne"
- },
- "fd30f68e2be5": {
-  "en": "Links from the game (the website, GitHub, the series, the AI disclosure) open in a real browser tab, never a browser inside the game, and the game keeps no copy of pages the website already has (issue #313).",
-  "t": "Les liens du jeu (le site, GitHub, la série, la transparence sur l’IA) s’ouvrent dans un vrai onglet du navigateur, jamais dans un navigateur intégré au jeu, et le jeu ne garde aucune copie des pages que le site a déjà (issue #313)."
  },
  "fd3ffd4eccca": {
   "en": "Online?",

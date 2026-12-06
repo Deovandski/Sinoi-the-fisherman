@@ -111,6 +111,10 @@
   "en": "Deo",
   "t": "Deo"
  },
+ "288dbfd8844f": {
+  "en": "A CPU player tests the mini-games (issue #333): it plays every one at three difficulties and three skill levels, as real fights against the clock, on every change. It fails the build if more skill ever catches less, and it shows which games even a good player can't win in time, so balancing starts from numbers, not guesses. The same player plays the preview on each mini-game's intro card.",
+  "t": "Một người chơi CPU kiểm tra các trò chơi nhỏ (issue #333): mỗi lần thay đổi, nó chơi từng trò ở ba độ khó và ba mức kỹ năng, như những trận thật có giới hạn thời gian. Bản dựng thất bại nếu kỹ năng cao hơn lại bắt được ít hơn, và nó chỉ ra trò nào ngay cả người chơi giỏi cũng không thắng kịp, để việc cân bằng bắt đầu từ con số chứ không phải đoán. Cũng người chơi đó chơi phần xem trước trên thẻ giới thiệu của mỗi trò chơi nhỏ."
+ },
  "2b1468fb41eb": {
   "en": "Fifteen languages",
   "t": "Mười lăm ngôn ngữ"
@@ -346,6 +350,10 @@
  "7bca67676ac3": {
   "en": "AI readers and search engines",
   "t": "Người đọc AI và công cụ tìm kiếm"
+ },
+ "7e4b0fa0498e": {
+  "en": "Links from the game (the website, the series, the eBooks) open in a real browser tab, never a browser inside the game, and the game keeps no copy of pages the website already has (issue #313).",
+  "t": "Các liên kết từ trò chơi (trang web, bộ truyện, sách điện tử) mở trong một thẻ trình duyệt thật, không bao giờ trong trình duyệt bên trong trò chơi, và trò chơi không giữ bản sao của những trang mà trang web đã có (issue #313)."
  },
  "804780401ab6": {
   "en": "on your device: private app storage on Android, the browser's storage on the web",
@@ -810,10 +818,6 @@
  "faf9c7fbdac6": {
   "en": "On the line",
   "t": "Trên dây câu"
- },
- "fd30f68e2be5": {
-  "en": "Links from the game (the website, GitHub, the series, the AI disclosure) open in a real browser tab, never a browser inside the game, and the game keeps no copy of pages the website already has (issue #313).",
-  "t": "Các liên kết từ trò chơi (trang web, GitHub, bộ truyện, công bố về AI) mở trong một thẻ trình duyệt thật, không bao giờ trong trình duyệt bên trong trò chơi, và trò chơi không giữ bản sao của những trang mà trang web đã có (issue #313)."
  },
  "fd3ffd4eccca": {
   "en": "Online?",

@@ -111,6 +111,10 @@
   "en": "Deo",
   "t": "Deo"
  },
+ "288dbfd8844f": {
+  "en": "A CPU player tests the mini-games (issue #333): it plays every one at three difficulties and three skill levels, as real fights against the clock, on every change. It fails the build if more skill ever catches less, and it shows which games even a good player can't win in time, so balancing starts from numbers, not guesses. The same player plays the preview on each mini-game's intro card.",
+  "t": "Ein CPU-Spieler testet die Minispiele (Issue #333): Bei jeder Änderung spielt er jedes davon auf drei Schwierigkeiten und drei Könnensstufen, als echte Kämpfe gegen die Uhr. Der Build schlägt fehl, wenn mehr Können je weniger fängt, und er zeigt, welche Spiele selbst ein guter Spieler nicht rechtzeitig gewinnt, damit das Ausbalancieren mit Zahlen beginnt statt mit Raten. Derselbe Spieler spielt auch die Vorschau auf der Einführungskarte jedes Minispiels."
+ },
  "2b1468fb41eb": {
   "en": "Fifteen languages",
   "t": "Fünfzehn Sprachen"
@@ -346,6 +350,10 @@
  "7bca67676ac3": {
   "en": "AI readers and search engines",
   "t": "KI-Leser und Suchmaschinen"
+ },
+ "7e4b0fa0498e": {
+  "en": "Links from the game (the website, the series, the eBooks) open in a real browser tab, never a browser inside the game, and the game keeps no copy of pages the website already has (issue #313).",
+  "t": "Links aus dem Spiel (die Website, die Reihe, die E-Books) öffnen sich in einem echten Browser-Tab, nie in einem Browser im Spiel, und das Spiel behält keine Kopie von Seiten, die die Website schon hat (Issue #313)."
  },
  "804780401ab6": {
   "en": "on your device: private app storage on Android, the browser's storage on the web",
@@ -810,10 +818,6 @@
  "faf9c7fbdac6": {
   "en": "On the line",
   "t": "An der Leine"
- },
- "fd30f68e2be5": {
-  "en": "Links from the game (the website, GitHub, the series, the AI disclosure) open in a real browser tab, never a browser inside the game, and the game keeps no copy of pages the website already has (issue #313).",
-  "t": "Links aus dem Spiel (die Website, GitHub, die Reihe, die KI-Offenlegung) öffnen sich in einem echten Browser-Tab, nie in einem Browser im Spiel, und das Spiel hält keine Kopie von Seiten, die die Website schon hat (Issue #313)."
  },
  "fd3ffd4eccca": {
   "en": "Online?",

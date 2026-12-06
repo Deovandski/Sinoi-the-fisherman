@@ -59,6 +59,18 @@ The first three are Deovandski's rules. The other three came out of reading ever
 
 **As built** (`scripts/fight/cpu_player.gd`): at skill 0 the player reacts 0.25 s late (about an average person's reaction time), its aim wobbles up to 8 px, and it slips (lets go for 0.3 s) about once every 2.5 seconds; all three shrink to nothing at skill 10. A late player doesn't tap the same spot twice for one note. Over all 28 modes at difficulty 5, skill 0 slowly loses the fish, 5 lands in the middle and 10 plays well (`tests/test_cpu_player.gd`, which also checks that skill 10 beats doing nothing in every mode at difficulty 0, 5 and 10). The Debug Demo already plays through it.
 
+## The stress test
+
+**As built** (PR 4): Debug › **CPU stress test** plays every fish game and land game at difficulty 0, 5 and 10 and skill 0, 5 and 10, three real fights each: the meter starts where a fight starts it, the box runs at its 80% speed, and the clock is the section's (30 s, or the land game's own). The table shows the fights caught out of three; pressing a square gives its numbers (with the average time to catch). It plays a little each frame, so the screen stays live (about half a minute for the 918 fights). `tests/test_stress.gd` plays the same grid once in CI, prints the table, and fails if more skill ever catches less. The Debug touch test's **Demo** has a skill dial (Clumsy to Expert), and the CPU's finger shows in the box.
+
+![Debug › CPU stress test after a run: a row per fish game and land game, three squares per difficulty (CPU skill 0, 5 and 10), green when all three fights were caught, gold for some, red for none; and the Debug touch test's Demo at skill 4, its finger off Slide Guide's ring](img/2026-12-06-cpu-stress-test.png)
+
+**First findings** (2026-12-06), for balancing:
+- **Wave Ride, Scale Colours, Ice Jig and Ride the Swell** (a land game on Wave Ride) aren't caught inside their clocks by the CPU even at full skill and difficulty 0. Either they fill too slowly for the 30-second section (#218 came after them) or their autoplay plays them worse than a person would. Each needs a look.
+- **Harpoon Swing and Run for It** aren't caught at difficulty 10 even at full skill.
+- Followed up in [#338](https://github.com/Deovandski/Sinoi-the-fisherman/issues/338).
+- Over all the games, skill 0 / 5 / 10 catch 31 / 48 / 87 of 102 single fights: the dial does what it says.
+
 ## Godot
 
 Nothing here comes near an engine limit. A second copy of a mode beside the fight costs next to nothing (modes are plain objects drawing lines and circles), and the `canvas_items` stretch draws everything at the phone's own resolution. The preview needs its own clipped area, mutes its sounds and restarts from a seed so the loop is the same every time.
@@ -70,7 +82,7 @@ Nothing here comes near an engine limit. A second copy of a mode beside the figh
 | 1 · Touch standard (built: `tests/test_touch_standard.gd` checks every mode's kind, that a good player is mostly where the mode says, and that Tap modes point at spots in the pad) | `kind` and `targets()` for every mode; the box draws red, green, arrows, corner arrows and swipe trails; Timing modes lose their gap |
 | 2 · CPU player (built) | `CpuPlayer` with its skill dial; the seven missing autoplays; the tests play all 28 modes |
 | 3 · Intro card (built) | Helper, divider and preview; the help text and "touch to start" words go; the section banner shows the helper |
-| 4 · Debug bots | A skill slider on the Demo; the stress-test screen and its headless run |
+| 4 · Debug bots (built) | A skill slider on the Demo; the stress-test screen and its headless run |
 
 ## Where the ideas come from
 

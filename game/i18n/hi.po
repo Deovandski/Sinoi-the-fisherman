@@ -31,6 +31,7 @@ msgid "Unlocked %s"
 msgstr "खुली: %s"
 
 #: scripts/assets_screen.gd
+#: scripts/bot_test.gd
 #: scripts/debug_menu.gd
 #: scripts/inns_test.gd
 #: scripts/journal_screen.gd
@@ -379,6 +380,52 @@ msgstr "Z"
 #: scripts/bedtime.gd
 msgid "Tap to wake up"
 msgstr "जागने के लिए टैप करें"
+
+#: scripts/bot_test.gd
+#: scripts/debug_menu.gd
+msgid "CPU stress test"
+msgstr "CPU स्ट्रेस टेस्ट"
+
+#: scripts/bot_test.gd
+msgid "Run"
+msgstr "चलाएँ"
+
+#: scripts/bot_test.gd
+#, c-format
+msgid "Each square: fights the CPU caught out of %d, at skill 0, 5 and 10, for each difficulty. Press one for its numbers."
+msgstr "हर खाना: %d में से CPU ने कितनी लड़ाइयाँ जीतीं, कौशल 0, 5 और 10 पर, हर कठिनाई के लिए। संख्याएँ देखने के लिए किसी को दबाएँ।"
+
+#: scripts/bot_test.gd
+msgid "Press Run to start."
+msgstr "शुरू करने के लिए चलाएँ दबाएँ।"
+
+#: scripts/bot_test.gd
+#, c-format
+msgid "Done: %d fights in %d s."
+msgstr "हो गया: %d लड़ाइयाँ %d सेकंड में।"
+
+#: scripts/bot_test.gd
+#, c-format
+msgid "Playing... %d of %d"
+msgstr "खेल रहा है... %d में से %d"
+
+#: scripts/bot_test.gd
+msgid "Difficulty"
+msgstr "कठिनाई"
+
+#: scripts/bot_test.gd
+msgid "CPU skill"
+msgstr "CPU कौशल"
+
+#: scripts/bot_test.gd
+#, c-format
+msgid "%s at difficulty %d, CPU skill %d: caught %d of %d."
+msgstr "%s, कठिनाई %d, CPU कौशल %d: %d में से %d पकड़ी।"
+
+#: scripts/bot_test.gd
+#, c-format
+msgid "Caught in %d s on average."
+msgstr "औसतन %d सेकंड में पकड़ी।"
 
 #: scripts/calendar_screen.gd
 #: scripts/play_map.gd
@@ -2712,6 +2759,14 @@ msgstr "Wizard Deo Solutions"
 #: scripts/touch_test.gd
 msgid "Demo"
 msgstr "डेमो"
+
+#: scripts/touch_test.gd
+msgid "Clumsy"
+msgstr "अनाड़ी"
+
+#: scripts/touch_test.gd
+msgid "Expert"
+msgstr "माहिर"
 
 #: scripts/touch_test.gd
 msgid "No demo for this mode yet"

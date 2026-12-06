@@ -147,6 +147,7 @@ godot --headless --path game -s res://tests/test_fish_fights.gd
 godot --headless --path game -s res://tests/test_fight_box.gd
 godot --headless --path game -s res://tests/test_touch_standard.gd
 godot --headless --path game -s res://tests/test_cpu_player.gd
+godot --headless --path game -s res://tests/test_stress.gd                 # the CPU plays every game at difficulty 0/5/10 and skill 0/5/10; prints the table (Debug › CPU stress test plays it on screen)
 godot --headless --path game -s res://tests/test_fishing_scene.gd
 godot --headless --path game -s res://tests/test_backpack.gd
 godot --headless --path game -s res://tests/test_world_map.gd
