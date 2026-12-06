@@ -17,7 +17,7 @@ signal changed
 signal message(text: String)
 
 const FORMAT := "sinoi-save"
-const VERSION := 37
+const VERSION := 38
 ## Imports only (the game's own save has no limit). 32 MB is about 200,000
 ## catches, far beyond any real game, and still keeps a wrong file (a video,
 ## say) from being read in whole (issue #134; it was 1 MB).
@@ -63,6 +63,10 @@ static func default_data() -> Dictionary:
 		"location": Travel.start(),
 		# Play mode (the main loop, docs/white-paper/10-main-loop.md).
 		"play": Trip.new_play(),
+		# The mini-games the player has met (issue #347): a fight mode's id,
+		# or "land:<id>" for a land game. The first time, its card holds 3 s.
+		# A game over keeps it.
+		"seen_modes": [],
 		# Achievements (issue #136): the stats behind them and when each was
 		# unlocked. A game over keeps them.
 		"achievements": Achievements.new_record(),

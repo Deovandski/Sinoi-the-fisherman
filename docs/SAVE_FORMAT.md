@@ -18,12 +18,12 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 - **Heading from alpha into beta:** prepare to **lock the save format for 1.0**: review every key, remove placeholders and write the final version of this page.
 - **From 1.0 on:** the format is locked; changes must be additive and always migrate (`_migrate()` comes back then, with tests from the 1.0 format on).
 
-## Version 37 (current)
+## Version 38 (current)
 
 ```json
 {
   "format": "sinoi-save",
-  "version": 37,
+  "version": 38,
   "game_version": "0.2",
   "created_at": "2026-11-08T13:00:00",
   "updated_at": "2026-11-08T13:05:12",
@@ -66,6 +66,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
   "journal": {
     "magatum": { "caught": 1, "pearls_total": 14, "biggest_cm": 142.0, "biggest_quality": 2, "best_quality": 2, "first_caught_at": "2026-11-08T13:04:50", "last_caught_at": "2026-11-08T13:04:50" }
   },
+  "seen_modes": ["reel_spin", "land:run_for_it"],
   "settings": {
     "timing_forgiveness": 0,
     "left_handed": false,
@@ -116,6 +117,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | `play.barter_done` | array | The Cruro trades already taken: `day\|place\|n` (each offer once a day). Issue #206. |
 | `play.roundie` | object | Today's White Roundie visit: `day`, `place` and `given` (fish it has eaten today; it takes `gifts_per_visit`). A new day or place starts it again. Issue #161. |
 | `play.news_seen` | array | Heads-ups already shown, so each shows once: `festival|<first day>|<days before>` for the White Roundie festival (20 and 10 days before). Issue #164. |
+| `seen_modes` | array | The mini-games the player has met (issue #347): a fight mode's id (`reel_spin`), or `land:<id>` for a land game. The first time one shows, its intro card holds 3 s whatever the player touches. A game over keeps it. |
 | `achievements` | object | Achievements (issue #136, `data/achievements.json`): `stats` (counts such as `fish_caught`, `night_caught`, `hash_caught`, `fish_sold`, `bounties`, `circles`, `forway_repaid`, `shark_repaid`, `sapphire_inn`, `slept_outside`; highest values `pearls_held`, `level`, `day`; and the lists `species` and `places`) and `unlocked` (achievement id: the date it was unlocked). A game over keeps it. |
 | `play.game_over` | bool | The loan sharks came: Play shows the game over screen until the player starts again from zero. |
 | `play.made_it` | int | The day the good ending was shown (0: not yet): Sinoi made it to the date in `data/calendar.json` `good_ending` (Asa 1st, 1025 A.G.) without a game over, and the Play map showed it once. Issue #321. |
@@ -189,10 +191,11 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | 35 | `play` gains `hearts`, `offer` and `offer_rolled` (merchant friendship and free rides); `play.journey.way` is now `shared`, `walk`, `private`, `ride`, `ride_escort` or `merchant`, and `sleep` can be `deck`. Issue #282. |
 | 36 | The backpack is in tabs (issue #307): every tab is 7 x 4, a bag has 1 to 5 tabs and an Egua adds 1 or 2 (they were rows); `play.backpack` gains `page` (a tab's rows) and its `size` is the tabs stacked; `play` gains `tab_colors` (the colour Sinoi painted each tab: an index into the palette, -1 for the plain one). An older save's pieces load into the tabs where they fit; the rest wait in the hand. |
 | 37 | `play` gains `made_it` (the day the good ending was shown, issue #321). |
+| 38 | `seen_modes`: the mini-games the player has met, so each one's intro card holds 3 s only the first time (issue #347). |
 
 ## Import rules
 
-- Must parse as a JSON object, under 32 MB (imports only, issue #134: the game's own local save has no size limit, so a long game is never thrown away; 32 MB is about 200,000 catches), with `format` = `sinoi-save` and a `version` from 1 to the current version (37).
+- Must parse as a JSON object, under 32 MB (imports only, issue #134: the game's own local save has no size limit, so a long game is never thrown away; 32 MB is about 200,000 catches), with `format` = `sinoi-save` and a `version` from 1 to the current version (38).
 - Missing keys are filled with defaults. Values of the wrong type fall back to the default. Unknown keys are kept, so newer fields survive a round trip through an older build of the same version.
 - A rejected import leaves the current save untouched.
 - A local save the game can't read (damaged, or from a newer version) is copied to `user://save.unreadable.json` before a fresh game starts, so the fresh game's first save doesn't destroy it.

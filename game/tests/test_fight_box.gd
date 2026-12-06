@@ -39,6 +39,14 @@ func _press(stage: FightStage, at: Vector2, index := 0) -> void:
 	stage._input(press)
 
 
+func _release(stage: FightStage, at: Vector2, index := 0) -> void:
+	var lift := InputEventScreenTouch.new()
+	lift.index = index
+	lift.pressed = false
+	lift.position = at
+	stage._input(lift)
+
+
 func _test_gap() -> void:
 	var stage := _stage()
 	var box := stage.box_rect()
@@ -125,6 +133,27 @@ func _test_intro() -> void:
 	waiting._process(0.2)
 	_check(not waiting.intro_showing() and FightStage.INTRO_TIME == 7.0, "after 7 s it starts by itself")
 	waiting.queue_free()
+
+	# The first time a mini-game shows, its card holds 3 s (issue #347).
+	var save := {}
+	_check(FightStage.first_time_hold(save, "slide_guide") == FightStage.FIRST_HOLD and FightStage.FIRST_HOLD == 3.0, "the first time, the card holds 3 s")
+	_check(FightStage.first_time_hold(save, "slide_guide") == 0.0 and (save.seen_modes as Array).has("slide_guide"), "after that it doesn't: the save remembers")
+	_check(FightStage.first_time_hold(save, "land:run_for_it") == FightStage.FIRST_HOLD, "each mini-game holds once, land games too")
+	var held := _stage()
+	var first := card.duplicate()
+	first["hold"] = FightStage.FIRST_HOLD
+	held.play(FightCatalog.create("slide_guide", held.pad_side(), {"seed": 1}, 0.5), first)
+	var under := Vector2(held.box_rect().get_center().x, held.box_rect().end.y + 20.0)
+	_press(held, under)
+	_check(held.holding() and held.intro_showing() and held._pad_touches.is_empty(), "during the hold a touch doesn't start the fight")
+	_release(held, under)
+	held._process(2.9)
+	_check(held.holding(), "it still holds at 2.9 s")
+	held._process(0.2)
+	_check(not held.holding() and held.intro_showing(), "after 3 s it lets go, and the card waits for a touch")
+	_press(held, under)
+	_check(not held.intro_showing() and held._pad_touches.has(0), "then a touch starts the fight")
+	held.queue_free()
 
 
 ## The box takes the season's colours (issue #173), summer included.
