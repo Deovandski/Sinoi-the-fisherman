@@ -598,6 +598,9 @@ func _build_away(place: Dictionary) -> void:
 	for w in ways:
 		cards.append(_way_card(str(w), trip))
 	reel.set_cards(cards, ways.find(_way))
+	# The reel grows when a card needs more room (issue #288): keep the
+	# pop-up on screen.
+	reel.resized.connect(func(): _place_popup.call_deferred())
 	reel.picked.connect(func(i: int):
 		_way = str(ways[i])
 		Sound.play("ui_tap")
@@ -702,7 +705,7 @@ static func way_perks(id: String, trip: Dictionary) -> String:
 	var wet := Travel.water(trip)
 	match id:
 		"walk":
-			return TranslationServer.translate("Free, but slower, and more trouble.")
+			return TranslationServer.translate("Slower, and more trouble.")
 		"shared":
 			return TranslationServer.translate("Sleep on deck.") if wet == "all" else TranslationServer.translate("Inns, campfires or his camp.")
 		"private":
