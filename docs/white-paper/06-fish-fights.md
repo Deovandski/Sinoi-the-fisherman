@@ -82,6 +82,7 @@ All four existed before as the Cast button's placeholder catches. Their sections
 | Magatum | tuna (maguro + atum) | Fostwater | Wake Trail 3–5, Reel Spin 4–6, Tap Tempo 4–6 | bell | 3–8 | 60–200 |
 | Sanbi (canon) | #HusbandOutWorld | Sanbi Kingdom: young by the shore, adult in the ocean | Wake Trail 5–7, Beat Notes 5–7, Shake 3–5, Twin Drift 6–8 | climb | 10–25 | 40–90 (placeholder) |
 | Fihi (canon) | #HusbandOutWorld (a platypus-eel) | Lukewarm Lake | Wake Trail 4.5–7, Tap Tempo 5.5–8, Reel Spin 6.5–9 | climb | 8–20 | 80–300 |
+| Ptaina (canon) | #HusbandOutWorld (a black drum) | the ocean, anywhere | Shake 4–6, Depth Lane 4–6, Reel Spin 5–7 | climb | 4–80 | 50–120 |
 | Sabala | mackerel (saba + cavala) | Sanbi Kingdom | Slide Guide 0.5–2 | climb | 2–6 | 20–45 |
 | Dock Sanbi ("Rock Sanbi") | an offshoot of the Sanbi (World Lore Q&A Q9) | Sanbi Dockyard | Wake Trail 1–2.5, Shake 1–2.5 | climb | 1–4 | 25–45 |
 
@@ -102,6 +103,10 @@ All four existed before as the Cast button's placeholder catches. Their sections
 **The Fihi** (added 2026-12-02, [#70](https://github.com/Deovandski/Sinoi-the-fisherman/issues/70), Deovandski's go-ahead). The World Lore (Fauna) calls it a platypus-eel fish that absorbs and releases elemental energy and shocks things; the huge ones in Lukewarm Lake (the lake by Flatland) eat people, and Freeish grills the small ones in Rakuja sauce. Its fight is Claude's reading: follow it as it swims (Wake Trail), ride out its shocks (Tap Tempo's drum), then haul it in (Reel Spin). It bites only at Lukewarm Lake, by day or night, half as often as the common fish there (`places` and `bite` in `fish.json`). Its backpack shape is a long eel (6 + 3 cells). Mock art: a wavy green eel, a flat grey bill, a ribbon fin and sparks.
 
 ![The Fihi's mock art next to the Sanbi: 32, 16 and 12 px.](img/2026-12-02-fihi.png)
+
+**Ptaina** (added 2026-12-06, [#271](https://github.com/Deovandski/Sinoi-the-fisherman/issues/271); Deovandski, 2026-12-04: "check world lore. I'm pretty sure it already exist."). The World Lore (Fauna › Ptaina) has it from the deeper oceans, mostly near deltas: a black drum that tastes like tuna, with a gelatinous thing in its head whose purplish rays send ultrasonic vibrations that can tear your insides in the water, mess with a compass and your sense of direction, and give you a headache; poor folk stew it, rich folk call it a delicacy. Its fight is Claude's reading of that: ride out its hum (Shake), keep to its depth while your sense of direction swims (Depth Lane), then haul it in (Reel Spin). It bites in the ocean, day and night, a little less often than the common fish (`bite` 0.6). Its size (50–120 cm, a black drum's) and price (4–80 pearls: the Economy sheet's 2–2.7 pearls a kilo of a 2–30 kg drum) are Claude's first guess, for Deovandski to cross-check like the other fish (Deovandski/HusbandOutWorld#177). The game has no water near a delta at sea yet, so it bites wherever there's ocean; the water regions (#254) may narrow it. Mock art: a deep dark drum with chin barbels (the lore's interface is the hair on its head and chin) and a glowing purple jelly with rays. Fish sense gains a 13th point for it.
+
+![Ptaina's mock art: 32, 16 and 12 px.](img/2026-12-06-ptaina.png)
 
 **Hash variants** (2026-12-02, [#48](https://github.com/Deovandski/Sinoi-the-fisherman/issues/48)): one per fish, night only, a bounty instead of a market price ([chapter 10](10-main-loop.md#day-or-night)). They come from Hifuna's radiation spreading through the ecosystem, so they bite more the nearer the place is to Hifuna and most on the sea east of it (#254).
 
@@ -159,4 +164,4 @@ Magatum | Wake Trail 3-5, Reel Spin 4-6, Tap Tempo 4-6 (bell) | 1 | 3 | 41.2 | 5
 ## Open questions
 
 - Which fish live in which region (waits for the West March travel map)?
-- Fish beyond these four (canon Fihi, Ptaina, True Sanbi King, and new two-language fish) wait for the region and fish lists.
+- Fish beyond these four (canon Fihi, Ptaina, True Sanbi King, and new two-language fish) wait for the region and fish lists. (The Fihi came in #70 and Ptaina in #271.)
