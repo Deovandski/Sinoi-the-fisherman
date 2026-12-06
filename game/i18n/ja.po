@@ -155,7 +155,7 @@ msgstr "シノイは道具を手放さない"
 
 #: scripts/backpack/backpack_view.gd
 msgid "No room in that tab"
-msgstr ""
+msgstr "そのタブには空きがない"
 
 #: scripts/backpack/backpack_view.gd
 msgid "It doesn't fit there"
@@ -164,12 +164,12 @@ msgstr "そこには入らない"
 #: scripts/backpack/backpack_view.gd
 #, c-format
 msgid "Tab %d"
-msgstr ""
+msgstr "タブ %d"
 
 #: scripts/backpack/backpack_view.gd
 #, c-format
 msgid "%d of %d cells used. Tap a tab to open it, and the open one to paint it. Drag something onto a tab to move it there."
-msgstr ""
+msgstr "%d / %d マス使用中。タブをタップで開き、開いているタブをタップで色を塗る。物をタブへドラッグするとそこへ移せる。"
 
 #: scripts/backpack/backpack_view.gd
 msgid "Nothing in hand"
@@ -223,7 +223,7 @@ msgstr "完了"
 #: scripts/backpack/pack_overlay.gd
 #, c-format
 msgid "Backpack: tab %d of %d, %d/%d cells"
-msgstr ""
+msgstr "バックパック：タブ %d / %d、%d/%d マス"
 
 #: scripts/backpack/pack_overlay.gd
 #, c-format
@@ -232,7 +232,7 @@ msgstr "バックパック %d/%d マス"
 
 #: scripts/backpack/pack_overlay.gd
 msgid "Pack the fish first"
-msgstr ""
+msgstr "先に魚を詰めて"
 
 #: scripts/backpack/pack_overlay.gd
 msgid "Drag the fish into the backpack, or throw it back."
@@ -241,16 +241,16 @@ msgstr "魚をバックパックに入れるか、逃がしてください。"
 #: scripts/backpack/tab_palette.gd
 #, c-format
 msgid "Paint tab %d"
-msgstr ""
+msgstr "タブ %d を塗る"
 
 #: scripts/backpack/tab_palette.gd
 msgid "Plain"
-msgstr ""
+msgstr "無地"
 
 #: scripts/backpack/tab_palette.gd
 #, c-format
 msgid "Colour %d"
-msgstr ""
+msgstr "色 %d"
 
 #: scripts/backpack_test.gd
 #, c-format
@@ -476,7 +476,7 @@ msgstr "効果音"
 
 #: scripts/debug_menu.gd
 msgid "Story"
-msgstr ""
+msgstr "ストーリー"
 
 #: scripts/debug_menu.gd
 msgid "Intro (webcomic)"
@@ -484,7 +484,7 @@ msgstr "イントロ（ウェブコミック）"
 
 #: scripts/debug_menu.gd
 msgid "Bedtime:"
-msgstr ""
+msgstr "寝る場所："
 
 #: scripts/debug_menu.gd
 #: scripts/ui/explainers.gd
@@ -494,15 +494,15 @@ msgstr "家"
 #: scripts/debug_menu.gd
 #: scripts/journey_screen.gd
 msgid "Rough"
-msgstr ""
+msgstr "野宿"
 
 #: scripts/debug_menu.gd
 msgid "The sharks' threat (Winga mail)"
-msgstr ""
+msgstr "高利貸しの脅し（ウィンガ便）"
 
 #: scripts/debug_menu.gd
 msgid "The taking at night, then game over"
-msgstr ""
+msgstr "夜の連れ去り、そしてゲームオーバー"
 
 #: scripts/debug_menu.gd
 #: scripts/game_over.gd
@@ -511,19 +511,19 @@ msgstr "ゲームオーバー"
 
 #: scripts/debug_menu.gd
 msgid "Good ending"
-msgstr ""
+msgstr "グッドエンディング"
 
 #: scripts/debug_menu.gd
 msgid "Ready-made saves"
-msgstr ""
+msgstr "用意済みのセーブ"
 
 #: scripts/debug_menu.gd
 msgid "Loading one replaces your game; your own save is kept for Restore. Hold one to see what it is."
-msgstr ""
+msgstr "読み込むと今のゲームが置き換わる。自分のセーブは「元に戻す」用に残る。長押しで中身を確認。"
 
 #: scripts/debug_menu.gd
 msgid "Restore my save"
-msgstr ""
+msgstr "自分のセーブに戻す"
 
 #: scripts/debug_menu.gd
 msgid "Save"
@@ -540,11 +540,11 @@ msgstr "セーブを貼り付け"
 #: scripts/debug_menu.gd
 #, c-format
 msgid "Loaded: %s. Press Back, then Play."
-msgstr ""
+msgstr "読み込んだ：%s。戻るを押してからプレイ。"
 
 #: scripts/debug_menu.gd
 msgid "Your own save is back."
-msgstr ""
+msgstr "自分のセーブが戻った。"
 
 #: scripts/debug_menu.gd
 msgid "Save reset."
@@ -552,59 +552,59 @@ msgstr "セーブをリセットしました。"
 
 #: scripts/debug_saves.gd
 msgid "3 days before the good ending"
-msgstr ""
+msgstr "グッドエンディングの3日前"
 
 #: scripts/debug_saves.gd
 msgid "Asa 1st, 1025 A.G. is three nights away, with no debts and a full purse. Sleep three times."
-msgstr ""
+msgstr "A.G.1025年アサ1日まであと三晩。借金なし、財布は満タン。三回寝よう。"
 
 #: scripts/debug_saves.gd
 msgid "Before the sharks' threat"
-msgstr ""
+msgstr "高利貸しの脅しの前"
 
 #: scripts/debug_saves.gd
 msgid "A shark loan is long overdue and the danger is high: each night the sharks may threaten Itanema."
-msgstr ""
+msgstr "高利貸しの借金がとっくに期限切れで、危険度は高い。毎晩、高利貸しがイタネマを脅すかもしれない。"
 
 #: scripts/debug_saves.gd
 msgid "3 days before game over"
-msgstr ""
+msgstr "ゲームオーバーの3日前"
 
 #: scripts/debug_saves.gd
 msgid "The sharks threatened Itanema 8 days ago and he can't pay: three nights left before they take her."
-msgstr ""
+msgstr "高利貸しが8日前にイタネマを脅し、彼は払えない。連れ去られるまであと三晩。"
 
 #: scripts/debug_saves.gd
 msgid "3 days before a shark loan is due"
-msgstr ""
+msgstr "高利貸しの返済期限の3日前"
 
 #: scripts/debug_saves.gd
 msgid "A 500 pearl shark loan at Sanbi falls due in three days."
-msgstr ""
+msgstr "サンビでの500パールの高利貸しの借金が三日後に期限を迎える。"
 
 #: scripts/debug_saves.gd
 msgid "3 days before the White Roundie festival"
-msgstr ""
+msgstr "ホワイトラウンディー祭りの3日前"
 
 #: scripts/debug_saves.gd
 msgid "At Freeish, three days before the festival starts there."
-msgstr ""
+msgstr "フリーイッシュにいて、そこで祭りが始まる三日前。"
 
 #: scripts/debug_saves.gd
 msgid "Tons of money"
-msgstr ""
+msgstr "大金持ち"
 
 #: scripts/debug_saves.gd
 msgid "A million pearls and no debts."
-msgstr ""
+msgstr "百万パール、借金なし。"
 
 #: scripts/debug_saves.gd
 msgid "Tons of debt"
-msgstr ""
+msgstr "借金まみれ"
 
 #: scripts/debug_saves.gd
 msgid "A big Forway loan and a shark loan in every region, with an empty purse."
-msgstr ""
+msgstr "フォーウェイの大きな借金と、全地域に高利貸しの借金。財布は空っぽ。"
 
 #: scripts/embassy_screen.gd
 #: scripts/play_map.gd
@@ -1162,15 +1162,15 @@ msgstr "上昇"
 
 #: scripts/game_over.gd
 msgid "The loan sharks took Itanema away, and Sinoi kept fumbling things until not even Forway would help him."
-msgstr ""
+msgstr "高利貸しがイタネマを連れ去り、シノイはしくじり続け、ついにはフォーウェイさえ助けてくれなくなった。"
 
 #: scripts/game_over.gd
 msgid "Find out what happens next on the #HusbandOutWorld website. Or play again!"
-msgstr ""
+msgstr "この先どうなるかは #HusbandOutWorld のウェブサイトで。それとも、もう一度遊ぶ？"
 
 #: scripts/game_over.gd
 msgid "What happens next"
-msgstr ""
+msgstr "この先どうなる？"
 
 #: scripts/game_over.gd
 #, c-format
@@ -1184,7 +1184,7 @@ msgstr "ゼロからやり直す"
 
 #: scripts/good_ending.gd
 msgid "You made it to 1025 A.G.!"
-msgstr ""
+msgstr "A.G.1025年までたどり着いた！"
 
 #: scripts/good_ending.gd
 #: scripts/support_screen.gd
@@ -1193,25 +1193,25 @@ msgstr "タイトルの下でお辞儀する A Husband Out of This World の登�
 
 #: scripts/good_ending.gd
 msgid "The whole cast bows to you. You did a much better job than Sinoi did in the #HusbandOutWorld series."
-msgstr ""
+msgstr "キャスト全員があなたにお辞儀をしている。#HusbandOutWorld シリーズのシノイよりずっと上手くやった。"
 
 #: scripts/good_ending.gd
 msgid "In the books, Sinoi was deep in debt. It got so bad that the loan sharks took Itanema, his own daughter, and even Forway stopped helping him. He got lucky: Queen Neferteri helped him."
-msgstr ""
+msgstr "本の中のシノイは借金まみれだった。事態は悪化し、高利貸しは実の娘イタネマを連れ去り、フォーウェイさえ助けるのをやめた。彼は運が良かった。ネフェルテリ女王が助けてくれたのだ。"
 
 #: scripts/good_ending.gd
 #, c-format
 msgid "You kept him fishing for %d day."
 msgid_plural "You kept him fishing for %d days."
-msgstr[0] ""
+msgstr[0] "あなたは彼を %d 日間、釣りに出し続けた。"
 
 #: scripts/good_ending.gd
 msgid "Keep playing as long as you like. We truly appreciate it all. Spread the word!"
-msgstr ""
+msgstr "好きなだけ遊び続けて。本当に感謝している。ぜひ広めてね！"
 
 #: scripts/good_ending.gd
 msgid "Keep playing"
-msgstr ""
+msgstr "遊び続ける"
 
 #: scripts/good_ending.gd
 #: scripts/main.gd
@@ -1220,7 +1220,7 @@ msgstr "シェア"
 
 #: scripts/good_ending.gd
 msgid "Read the series"
-msgstr ""
+msgstr "シリーズを読む"
 
 #: scripts/good_ending.gd
 #: scripts/main.gd
@@ -1229,7 +1229,7 @@ msgstr "Sinoi the Fisherman"
 
 #: scripts/good_ending.gd
 msgid "I kept Sinoi out of the loan sharks' hands all the way to 1025 A.G. Can you?"
-msgstr ""
+msgstr "A.G.1025年まで、シノイを高利貸しの手から守り抜いた。あなたにできる？"
 
 #: scripts/inn_screen.gd
 #: scripts/market_screen.gd
@@ -1367,7 +1367,7 @@ msgstr "魚"
 #: scripts/journey_screen.gd
 #: scripts/market_screen.gd
 msgid "Merchants"
-msgstr ""
+msgstr "商人たち"
 
 #: scripts/journal_screen.gd
 #, c-format
@@ -1377,12 +1377,12 @@ msgstr "%d / %d 種の魚を発見 - 合計 %d 匹"
 #: scripts/journal_screen.gd
 #, c-format
 msgid "%d hearts with merchants in %d towns"
-msgstr ""
+msgstr "%d つの町の商人とのハート %d 個"
 
 #: scripts/journal_screen.gd
 #, c-format
 msgid "Selling fish in a town makes friends with its merchants: every %d pearls fill a heart. More hearts, more free rides offered at the tavern."
-msgstr ""
+msgstr "町で魚を売るとその町の商人と仲良くなれる。%d パールごとにハートが1つ満ちる。ハートが多いほど、酒場でただ乗りを持ちかけられやすい。"
 
 #: scripts/journal_screen.gd
 #: scripts/ui/explainers.gd
@@ -1392,16 +1392,16 @@ msgstr "ここでは"
 #: scripts/journal_screen.gd
 #, c-format
 msgid "%d of %d pearls to the next heart."
-msgstr ""
+msgstr "次のハートまで %d / %d パール。"
 
 #: scripts/journal_screen.gd
 msgid "Every heart filled."
-msgstr ""
+msgstr "ハートは全部満ちた。"
 
 #: scripts/journal_screen.gd
 #, c-format
 msgid "Free ride offered: %d%% a day."
-msgstr ""
+msgstr "ただ乗りの誘い：1日 %d%%。"
 
 #: scripts/journal_screen.gd
 #: scripts/play_map.gd
@@ -1502,7 +1502,7 @@ msgstr "今夜シノイはどこで寝る？"
 
 #: scripts/journey_screen.gd
 msgid "On foot, he stays two nights here."
-msgstr ""
+msgstr "徒歩なので、ここで二晩泊まる。"
 
 #: scripts/journey_screen.gd
 #: scripts/road_test.gd
@@ -1523,11 +1523,11 @@ msgstr "野宿（無料）"
 
 #: scripts/journey_screen.gd
 msgid "A bunk on board (free)"
-msgstr ""
+msgstr "船内の寝台（無料）"
 
 #: scripts/journey_screen.gd
 msgid "Sleep on deck (free)"
-msgstr ""
+msgstr "甲板で寝る（無料）"
 
 #: scripts/journey_screen.gd
 #, c-format
@@ -1540,15 +1540,15 @@ msgstr "たき火のそばで"
 
 #: scripts/journey_screen.gd
 msgid "Campfire"
-msgstr ""
+msgstr "焚き火"
 
 #: scripts/journey_screen.gd
 msgid "Bunk"
-msgstr ""
+msgstr "寝台"
 
 #: scripts/journey_screen.gd
 msgid "Deck"
-msgstr ""
+msgstr "甲板"
 
 #. data/gear.json: camp_bedroll.name
 #: scripts/journey_screen.gd
@@ -1557,11 +1557,11 @@ msgstr "寝袋"
 
 #: scripts/journey_screen.gd
 msgid "Pavilion"
-msgstr ""
+msgstr "パビリオン"
 
 #: scripts/journey_screen.gd
 msgid "Tent"
-msgstr ""
+msgstr "テント"
 
 #: scripts/journey_screen.gd
 #: scripts/play_map.gd
@@ -1571,25 +1571,25 @@ msgstr "宿屋"
 
 #: scripts/journey_screen.gd
 msgid "The merchants' offer"
-msgstr ""
+msgstr "商人たちの誘い"
 
 #: scripts/journey_screen.gd
 #, c-format
 msgid "Over breakfast, the merchants say they're heading to %s too. There's room on their wagon for the rest of the way."
-msgstr ""
+msgstr "朝食のとき、商人たちも %s へ向かうと言う。残りの道のり、荷馬車に乗る余裕がある。"
 
 #: scripts/journey_screen.gd
 #: scripts/play_map.gd
 msgid "Ride along"
-msgstr ""
+msgstr "乗せてもらう"
 
 #: scripts/journey_screen.gd
 msgid "Thanks, but no"
-msgstr ""
+msgstr "ありがたいが、遠慮する"
 
 #: scripts/journey_screen.gd
 msgid "Sinoi rides the rest of the way with the merchants."
-msgstr ""
+msgstr "シノイは残りの道のりを商人たちと一緒に行く。"
 
 #: scripts/journey_screen.gd
 msgid "A night of stew and songs with the merchants."
@@ -1605,11 +1605,11 @@ msgstr "星空の下、道中の一夜。"
 
 #: scripts/journey_screen.gd
 msgid "A night in a bunk, rocking gently."
-msgstr ""
+msgstr "寝台で、やさしく揺られる一夜。"
 
 #: scripts/journey_screen.gd
 msgid "A night on deck under the stars."
-msgstr ""
+msgstr "星空の下、甲板での一夜。"
 
 #: scripts/journey_screen.gd
 msgid "A night in his own camp."
@@ -1826,19 +1826,19 @@ msgstr "歩き"
 
 #: scripts/map/travel.gd
 msgid "Ride"
-msgstr ""
+msgstr "騎乗"
 
 #: scripts/map/travel.gd
 msgid "Ride with Escort"
-msgstr ""
+msgstr "護衛付きで騎乗"
 
 #: scripts/map/travel.gd
 msgid "Merchant's Boat"
-msgstr ""
+msgstr "商人の船"
 
 #: scripts/map/travel.gd
 msgid "Merchant's Wagon"
-msgstr ""
+msgstr "商人の荷馬車"
 
 #: scripts/map/travel.gd
 msgid "Shore"
@@ -1962,7 +1962,7 @@ msgstr "小物"
 #, c-format
 msgid "%d tab"
 msgid_plural "%d tabs"
-msgstr[0] ""
+msgstr[0] "%d タブ"
 
 #: scripts/market_screen.gd
 #, c-format
@@ -2050,7 +2050,7 @@ msgstr[0] "魚 %d 匹を売る：%s"
 #: scripts/market_screen.gd
 #, c-format
 msgid "+♥ The merchants here like Sinoi more: %d of %d hearts."
-msgstr ""
+msgstr "+♥ ここの商人たちはシノイをもっと気に入った：ハート %d / %d。"
 
 #: scripts/market_screen.gd
 #, c-format
@@ -2085,21 +2085,21 @@ msgstr "ここの今日の天気"
 #: scripts/play_map.gd
 #, c-format
 msgid "At the tavern, Sinoi overhears merchants heading to %s. They have room on their wagon, and they'd take him along for free."
-msgstr ""
+msgstr "酒場で、シノイは %s へ向かう商人たちの話を耳にする。荷馬車に空きがあり、ただで乗せてくれるという。"
 
 #: scripts/play_map.gd
 #, c-format
 msgid "(%d heart with the merchants here.)"
 msgid_plural "(%d hearts with the merchants here.)"
-msgstr[0] ""
+msgstr[0] "（ここの商人とのハート %d 個。）"
 
 #: scripts/play_map.gd
 msgid "Overheard at the tavern"
-msgstr ""
+msgstr "酒場での立ち聞き"
 
 #: scripts/play_map.gd
 msgid "Not now"
-msgstr ""
+msgstr "今はいい"
 
 #: scripts/play_map.gd
 #: scripts/ui/fish_popup.gd
@@ -2110,7 +2110,7 @@ msgstr "閉じる"
 #: scripts/trip_screen.gd
 #, c-format
 msgid "%s today"
-msgstr ""
+msgstr "今日は %s"
 
 #: scripts/play_map.gd
 msgid "Go fishing nearby"
@@ -2148,7 +2148,7 @@ msgstr "ここの市場はハッシュの魚を買い取り、上乗せしてく
 #: scripts/play_map.gd
 #: scripts/ui/calendar_day_panel.gd
 msgid "White Roundie festival"
-msgstr ""
+msgstr "ホワイトラウンディー祭り"
 
 #: scripts/play_map.gd
 msgid "The White Roundie festival is on!"
@@ -2166,7 +2166,7 @@ msgstr "岸にホワイトラウンディーがいる！"
 
 #: scripts/play_map.gd
 msgid "Tap to visit it."
-msgstr ""
+msgstr "タップして訪ねる。"
 
 #: scripts/play_map.gd
 msgid "Nothing to fish here yet."
@@ -2241,7 +2241,7 @@ msgstr[0] "道中 %d 泊"
 
 #: scripts/play_map.gd
 msgid "The way there"
-msgstr ""
+msgstr "そこへの道"
 
 #: scripts/play_map.gd
 msgid "Danger sense: the road looks quiet."
@@ -2264,11 +2264,11 @@ msgstr "市場：ハッシュの魚を買い取り、上乗せしてくれる"
 
 #: scripts/play_map.gd
 msgid "Trader"
-msgstr ""
+msgstr "交易人"
 
 #: scripts/play_map.gd
 msgid "Embassy"
-msgstr ""
+msgstr "大使館"
 
 #: scripts/play_map.gd
 msgid "Forway embassy: closed on Forrday"
@@ -2276,7 +2276,7 @@ msgstr "フォーウェイ大使館：フォーデイは休館"
 
 #: scripts/play_map.gd
 msgid "Loans"
-msgstr ""
+msgstr "借金"
 
 #: scripts/play_map.gd
 msgid "No way there from here."
@@ -2286,11 +2286,11 @@ msgstr "ここからは行けない。"
 #, c-format
 msgid "%d place"
 msgid_plural "%d places"
-msgstr[0] ""
+msgstr[0] "%d か所"
 
 #: scripts/play_map.gd
 msgid "Travel here"
-msgstr ""
+msgstr "ここへ旅する"
 
 #: scripts/play_map.gd
 #: scripts/world_map.gd
@@ -2300,61 +2300,61 @@ msgstr "旅に出る：%s"
 
 #: scripts/play_map.gd
 msgid "Travel: free"
-msgstr ""
+msgstr "旅：無料"
 
 #: scripts/play_map.gd
 #, c-format
 msgid "Need %s"
-msgstr ""
+msgstr "%s が必要"
 
 #: scripts/play_map.gd
 #: scripts/ui/road_event_card.gd
 msgid "Free"
-msgstr ""
+msgstr "無料"
 
 #: scripts/play_map.gd
 msgid "Slower, and more trouble."
-msgstr ""
+msgstr "遅く、トラブルも多い。"
 
 #: scripts/play_map.gd
 msgid "Sleep on deck."
-msgstr ""
+msgstr "甲板で寝る。"
 
 #: scripts/play_map.gd
 msgid "Inns, campfires or his camp."
-msgstr ""
+msgstr "宿屋、焚き火、または自分の野営。"
 
 #: scripts/play_map.gd
 msgid "A bunk every night. An escort."
-msgstr ""
+msgstr "毎晩寝台つき。護衛つき。"
 
 #: scripts/play_map.gd
 msgid "Faster: less trouble."
-msgstr ""
+msgstr "速い：トラブルが少ない。"
 
 #: scripts/play_map.gd
 msgid "Less trouble. An escort."
-msgstr ""
+msgstr "トラブルが少ない。護衛つき。"
 
 #: scripts/play_map.gd
 msgid "An escort. Road inns at half price."
-msgstr ""
+msgstr "護衛つき。街道の宿屋は半額。"
 
 #: scripts/play_map.gd
 msgid "On foot: no fare, but every other circle takes an extra night, and trouble finds him more often."
-msgstr ""
+msgstr "徒歩：運賃なし。ただし二つ進むごとに一泊増え、トラブルにも遭いやすい。"
 
 #: scripts/play_map.gd
 msgid "The kingdom's Shared Boat: the plain fare. There are no inns out at sea."
-msgstr ""
+msgstr "王国の乗合船：普通の運賃。海の上に宿屋はない。"
 
 #: scripts/play_map.gd
 msgid "The kingdom's Shared Wagon: the plain fare, and he sleeps where it stops."
-msgstr ""
+msgstr "王国の乗合馬車：普通の運賃。止まった所で寝る。"
 
 #: scripts/play_map.gd
 msgid "Dearer, with a bunk every night, guards, and an escort who handles any trouble."
-msgstr ""
+msgstr "割高だが、毎晩寝台つき、見張り、そしてどんなトラブルも片づける護衛つき。"
 
 #: scripts/play_map.gd
 msgid "His Egua halves the fare."
@@ -2366,11 +2366,11 @@ msgstr "彼のエグアがただで運んでくれる。"
 
 #: scripts/play_map.gd
 msgid "The escort handles any trouble."
-msgstr ""
+msgstr "トラブルは護衛が片づける。"
 
 #: scripts/play_map.gd
 msgid "The merchants take him for free, with their escort, and road inns cost half."
-msgstr ""
+msgstr "商人たちが護衛つきでただで乗せてくれ、街道の宿屋は半額。"
 
 #: scripts/play_map.gd
 msgid "Sinoi is out of energy. Sleep first."
@@ -2858,7 +2858,7 @@ msgstr "%s、%s にて"
 #: scripts/ui/calendar_day_panel.gd
 #, c-format
 msgid "Fish sense: %s at %s."
-msgstr ""
+msgstr "魚の勘：%s は %s。"
 
 #: scripts/ui/calendar_day_panel.gd
 msgid "Still ahead. More Fish sense lets Sinoi feel the weather further ahead."
@@ -2957,7 +2957,7 @@ msgstr "バックパック"
 
 #: scripts/ui/explainers.gd
 msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Tap to open it and move things around; a better backpack has more tabs."
-msgstr ""
+msgstr "シノイが持ち歩くものすべて：魚と道具。数字は中の魚の数。タップで開いて物を動かせる。良いバックパックほどタブが多い。"
 
 #: scripts/ui/explainers.gd
 msgid "Sinoi's level"
@@ -3041,16 +3041,16 @@ msgstr "旅に出る"
 
 #: scripts/ui/explainers.gd
 msgid "Go to this place. Turn the reel to pick how: the kingdom's Shared Wagon (or Shared Boat at sea) for the plain fare, walking for free but slower, a Private Wagon with a bunk and an escort, or, with an Egua, riding it. Sometimes merchants offer a free ride. The fare counts every circle on the way."
-msgstr ""
+msgstr "この場所へ行く。リールを回して行き方を選ぶ：普通の運賃なら王国の乗合馬車（海なら乗合船）、ただだが遅い徒歩、寝台と護衛つきの貸切馬車、エグアがいれば騎乗。商人がただで乗せてくれることもある。運賃は道中の丸すべてで数える。"
 
 #: scripts/ui/explainers.gd
 msgid "Merchant hearts"
-msgstr ""
+msgstr "商人のハート"
 
 #: scripts/ui/explainers.gd
 #, c-format
 msgid "Every pearl of fish Sinoi sells here makes friends with %s's merchants, and every 100 pearls fill a heart, up to 10. Hearts never go away. The more hearts, the likelier the merchants offer him a free ride in town: %d%% a day here now."
-msgstr ""
+msgstr "ここでシノイが魚を1パール売るごとに %s の商人と仲良くなり、100パールごとにハートが1つ満ちる（最大10）。ハートは決して減らない。ハートが多いほど、町で商人がただ乗りを持ちかけやすい：今ここでは1日 %d%%。"
 
 #: scripts/ui/explainers.gd
 msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind; Hurry goes faster."
@@ -3074,7 +3074,7 @@ msgstr "ちょっとしたおまけ：いい魚、多めのお金、めずらし
 
 #: scripts/ui/explainers.gd
 msgid "A better backpack has more tabs, each the same size: more room for fish. Pick one and your backpack gets its tabs."
-msgstr ""
+msgstr "良いバックパックほどタブが多く、どのタブも同じ大きさ：魚を入れる場所が増える。一つ選ぶとバックパックにそのタブが付く。"
 
 #: scripts/ui/explainers.gd
 msgid "What Sinoi sleeps in on the road. Move one down to buy it; a better camp means more energy in the morning. Move one of yours up to sell it back for half."
@@ -3204,45 +3204,45 @@ msgstr "祭りの間、そこの岸にはいつもホワイトラウンディー
 #: scripts/ui/fish_popup.gd
 #, c-format
 msgid "Found around %s"
-msgstr ""
+msgstr "%s のあたりで見つかる"
 
 #: scripts/ui/fish_popup.gd
 msgid "Catch it, or grow Fish sense, to learn more."
-msgstr ""
+msgstr "釣り上げるか、魚の勘を磨けばもっと分かる。"
 
 #: scripts/ui/fish_popup.gd
 msgid "Harder fish that bite at night. Some markets pay extra for them."
-msgstr ""
+msgstr "夜に食いつく手ごわい魚。高く買ってくれる市場もある。"
 
 #: scripts/ui/fish_popup.gd
 #, c-format
 msgid "Sells here today: %s"
-msgstr ""
+msgstr "今日ここでの売値：%s"
 
 #: scripts/ui/fish_popup.gd
 #, c-format
 msgid "Sells here today: %s to %s"
-msgstr ""
+msgstr "今日ここでの売値：%s～%s"
 
 #: scripts/ui/fish_popup.gd
 #, c-format
 msgid "%s: more bite"
-msgstr ""
+msgstr "%s：よく食いつく"
 
 #: scripts/ui/fish_popup.gd
 #, c-format
 msgid "%s: fewer bite"
-msgstr ""
+msgstr "%s：あまり食いつかない"
 
 #: scripts/ui/fish_popup.gd
 #, c-format
 msgid "%s: none bite"
-msgstr ""
+msgstr "%s：まったく食いつかない"
 
 #: scripts/ui/heart_row.gd
 #, c-format
 msgid "%d of %d hearts"
-msgstr ""
+msgstr "ハート %d / %d"
 
 #: scripts/ui/money.gd
 msgid "Pearl"
@@ -3276,11 +3276,11 @@ msgstr "タップで閉じる"
 
 #: scripts/ui/reel_picker.gd
 msgid "Previous"
-msgstr ""
+msgstr "前へ"
 
 #: scripts/ui/reel_picker.gd
 msgid "Next"
-msgstr ""
+msgstr "次へ"
 
 #: scripts/ui/road_event_card.gd
 msgid "Slip past (Danger sense)"
@@ -4261,7 +4261,7 @@ msgstr "帆布のリュック"
 
 #. data/backpack.json: bags.canvas.about
 msgid "Two tabs: room for 8 Sanbi."
-msgstr ""
+msgstr "タブ2つ：サンビ8匹分。"
 
 #. data/backpack.json: bags.leather.name
 msgid "Leather backpack"
@@ -4269,7 +4269,7 @@ msgstr "革のリュック"
 
 #. data/backpack.json: bags.leather.about
 msgid "Three tabs: room for 12 Sanbi."
-msgstr ""
+msgstr "タブ3つ：サンビ12匹分。"
 
 #. data/backpack.json: bags.oilskin.name
 msgid "Oilskin backpack"
@@ -4277,7 +4277,7 @@ msgstr "油布のリュック"
 
 #. data/backpack.json: bags.oilskin.about
 msgid "Four tabs: room for 16 Sanbi."
-msgstr ""
+msgstr "タブ4つ：サンビ16匹分。"
 
 #. data/backpack.json: bags.voyager.name
 msgid "Voyager's backpack"
@@ -4285,7 +4285,7 @@ msgstr "旅人のリュック"
 
 #. data/backpack.json: bags.voyager.about
 msgid "Five tabs, the most a fisher can carry."
-msgstr ""
+msgstr "タブ5つ。漁師が持てる最大。"
 
 #. data/gear.json: weights.light.name
 msgid "Light"
@@ -4421,7 +4421,7 @@ msgstr "子どものエグア"
 
 #. data/eguas.json: child.about (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Half the fare on every trip, and saddlebags: one more tab in the backpack."
-msgstr ""
+msgstr "どの旅も運賃半額、それに鞍袋：バックパックのタブが1つ増える。"
 
 #. data/eguas.json: adult.name (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Adult Egua"
@@ -4429,7 +4429,7 @@ msgstr "大人のエグア"
 
 #. data/eguas.json: adult.about (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Sinoi rides for free on every trip, and big saddlebags: two more tabs in the backpack."
-msgstr ""
+msgstr "どの旅もシノイはただで乗れ、大きな鞍袋：バックパックのタブが2つ増える。"
 
 #. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Out you go. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ou’ya’go’"
@@ -4541,51 +4541,51 @@ msgstr "*ぺっ* …つ’ぎ’だ’"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_more). It means: They're biting today. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Dey’re’bi’in’ today’"
-msgstr ""
+msgstr "き’ょう’は’食’い’つ’き’い’い’"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_more). It means: A good day for them. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Goo’day’fer’em’"
-msgstr ""
+msgstr "い’い’日’だ’な’"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_more). It means: (chews his stick) Lots of them out there. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*chew* …lo’s’o’em’ou’dere’"
-msgstr ""
+msgstr "*かみかみ* …う’じゃ’う’じゃ’い’る’"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_fewer). It means: Few and far between. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Few’n’far’tween’"
-msgstr ""
+msgstr "ちょ’ぼ’ちょ’ぼ’だ’"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_fewer). It means: They're hiding today. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Hidin’ today’, dey’are’"
-msgstr ""
+msgstr "き’ょう’は’隠’れ’て’る’"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_fewer). It means: (spits) A slow day for them. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*spits* …slo’day’fer’em’"
-msgstr ""
+msgstr "*ぺっ* …し’ずか’な’日’だ’"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: None of those today. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Non’o’dem’ today’"
-msgstr ""
+msgstr "き’ょう’は’い’ね’え’"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: Forget it. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Fergi’it’"
-msgstr ""
+msgstr "や’め’と’け’"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: Wrong day for that one. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Wro’day’fer’da’un’"
-msgstr ""
+msgstr "日’が’わ’り’い’"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_unknown). It means: Never seen that one. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Nev’seen’da’un’"
-msgstr ""
+msgstr "見’た’こ’と’ね’え’"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_unknown). It means: What's that? Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Wa’s’da’?"
-msgstr ""
+msgstr "な’ん’だ’そ’りゃ’"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_unknown). It means: Catch it and we'll see. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ca’ch’it’ ’n’we’see’"
-msgstr ""
+msgstr "釣’って’み’りゃ’わ’か’る’"
 
 #. data/achievements.json: first_bite.name
 msgid "First Bite"

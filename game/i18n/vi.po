@@ -155,7 +155,7 @@ msgstr "Sinoi giữ đồ nghề của mình"
 
 #: scripts/backpack/backpack_view.gd
 msgid "No room in that tab"
-msgstr ""
+msgstr "Thẻ đó hết chỗ"
 
 #: scripts/backpack/backpack_view.gd
 msgid "It doesn't fit there"
@@ -164,12 +164,12 @@ msgstr "Chỗ đó không vừa"
 #: scripts/backpack/backpack_view.gd
 #, c-format
 msgid "Tab %d"
-msgstr ""
+msgstr "Thẻ %d"
 
 #: scripts/backpack/backpack_view.gd
 #, c-format
 msgid "%d of %d cells used. Tap a tab to open it, and the open one to paint it. Drag something onto a tab to move it there."
-msgstr ""
+msgstr "Đã dùng %d trên %d ô. Chạm vào một thẻ để mở, chạm vào thẻ đang mở để tô màu. Kéo một món lên thẻ để chuyển nó sang đó."
 
 #: scripts/backpack/backpack_view.gd
 msgid "Nothing in hand"
@@ -223,7 +223,7 @@ msgstr "Xong"
 #: scripts/backpack/pack_overlay.gd
 #, c-format
 msgid "Backpack: tab %d of %d, %d/%d cells"
-msgstr ""
+msgstr "Ba lô: thẻ %d trên %d, %d/%d ô"
 
 #: scripts/backpack/pack_overlay.gd
 #, c-format
@@ -232,7 +232,7 @@ msgstr "Ba lô %d/%d ô"
 
 #: scripts/backpack/pack_overlay.gd
 msgid "Pack the fish first"
-msgstr ""
+msgstr "Xếp cá vào trước đã"
 
 #: scripts/backpack/pack_overlay.gd
 msgid "Drag the fish into the backpack, or throw it back."
@@ -241,16 +241,16 @@ msgstr "Kéo cá vào ba lô, hoặc thả nó đi."
 #: scripts/backpack/tab_palette.gd
 #, c-format
 msgid "Paint tab %d"
-msgstr ""
+msgstr "Tô màu thẻ %d"
 
 #: scripts/backpack/tab_palette.gd
 msgid "Plain"
-msgstr ""
+msgstr "Trơn"
 
 #: scripts/backpack/tab_palette.gd
 #, c-format
 msgid "Colour %d"
-msgstr ""
+msgstr "Màu %d"
 
 #: scripts/backpack_test.gd
 #, c-format
@@ -476,7 +476,7 @@ msgstr "Hiệu ứng âm thanh"
 
 #: scripts/debug_menu.gd
 msgid "Story"
-msgstr ""
+msgstr "Cốt truyện"
 
 #: scripts/debug_menu.gd
 msgid "Intro (webcomic)"
@@ -484,7 +484,7 @@ msgstr "Mở đầu (truyện tranh web)"
 
 #: scripts/debug_menu.gd
 msgid "Bedtime:"
-msgstr ""
+msgstr "Giờ ngủ:"
 
 #: scripts/debug_menu.gd
 #: scripts/ui/explainers.gd
@@ -494,15 +494,15 @@ msgstr "Nhà"
 #: scripts/debug_menu.gd
 #: scripts/journey_screen.gd
 msgid "Rough"
-msgstr ""
+msgstr "Ngủ ngoài trời"
 
 #: scripts/debug_menu.gd
 msgid "The sharks' threat (Winga mail)"
-msgstr ""
+msgstr "Lời đe dọa của bọn cho vay nặng lãi (thư Winga)"
 
 #: scripts/debug_menu.gd
 msgid "The taking at night, then game over"
-msgstr ""
+msgstr "Vụ bắt cóc lúc nửa đêm, rồi hết trò chơi"
 
 #: scripts/debug_menu.gd
 #: scripts/game_over.gd
@@ -511,19 +511,19 @@ msgstr "Hết trò chơi"
 
 #: scripts/debug_menu.gd
 msgid "Good ending"
-msgstr ""
+msgstr "Kết thúc có hậu"
 
 #: scripts/debug_menu.gd
 msgid "Ready-made saves"
-msgstr ""
+msgstr "Bản lưu dựng sẵn"
 
 #: scripts/debug_menu.gd
 msgid "Loading one replaces your game; your own save is kept for Restore. Hold one to see what it is."
-msgstr ""
+msgstr "Tải một bản sẽ thay trò chơi của bạn; bản lưu của chính bạn được giữ lại để Khôi phục. Nhấn giữ một bản để xem đó là gì."
 
 #: scripts/debug_menu.gd
 msgid "Restore my save"
-msgstr ""
+msgstr "Khôi phục bản lưu của tôi"
 
 #: scripts/debug_menu.gd
 msgid "Save"
@@ -540,11 +540,11 @@ msgstr "Dán bản lưu"
 #: scripts/debug_menu.gd
 #, c-format
 msgid "Loaded: %s. Press Back, then Play."
-msgstr ""
+msgstr "Đã tải: %s. Nhấn Quay lại, rồi Chơi."
 
 #: scripts/debug_menu.gd
 msgid "Your own save is back."
-msgstr ""
+msgstr "Bản lưu của bạn đã trở lại."
 
 #: scripts/debug_menu.gd
 msgid "Save reset."
@@ -552,59 +552,59 @@ msgstr "Đã đặt lại bản lưu."
 
 #: scripts/debug_saves.gd
 msgid "3 days before the good ending"
-msgstr ""
+msgstr "3 ngày trước kết thúc có hậu"
 
 #: scripts/debug_saves.gd
 msgid "Asa 1st, 1025 A.G. is three nights away, with no debts and a full purse. Sleep three times."
-msgstr ""
+msgstr "Còn ba đêm nữa là đến ngày 1 tháng Asa năm 1025 A.G., không nợ nần và túi tiền đầy. Hãy ngủ ba lần."
 
 #: scripts/debug_saves.gd
 msgid "Before the sharks' threat"
-msgstr ""
+msgstr "Trước lời đe dọa của bọn cho vay nặng lãi"
 
 #: scripts/debug_saves.gd
 msgid "A shark loan is long overdue and the danger is high: each night the sharks may threaten Itanema."
-msgstr ""
+msgstr "Một khoản vay nặng lãi đã quá hạn từ lâu và nguy hiểm đang cao: mỗi đêm bọn chúng có thể đe dọa Itanema."
 
 #: scripts/debug_saves.gd
 msgid "3 days before game over"
-msgstr ""
+msgstr "3 ngày trước khi hết trò chơi"
 
 #: scripts/debug_saves.gd
 msgid "The sharks threatened Itanema 8 days ago and he can't pay: three nights left before they take her."
-msgstr ""
+msgstr "Bọn cho vay nặng lãi đã đe dọa Itanema 8 ngày trước và ông không trả nổi: còn ba đêm trước khi chúng bắt cô bé đi."
 
 #: scripts/debug_saves.gd
 msgid "3 days before a shark loan is due"
-msgstr ""
+msgstr "3 ngày trước khi khoản vay nặng lãi đến hạn"
 
 #: scripts/debug_saves.gd
 msgid "A 500 pearl shark loan at Sanbi falls due in three days."
-msgstr ""
+msgstr "Một khoản vay nặng lãi 500 bi Pearl ở Sanbi đến hạn sau ba ngày."
 
 #: scripts/debug_saves.gd
 msgid "3 days before the White Roundie festival"
-msgstr ""
+msgstr "3 ngày trước lễ hội White Roundie"
 
 #: scripts/debug_saves.gd
 msgid "At Freeish, three days before the festival starts there."
-msgstr ""
+msgstr "Ở Freeish, ba ngày trước khi lễ hội ở đó bắt đầu."
 
 #: scripts/debug_saves.gd
 msgid "Tons of money"
-msgstr ""
+msgstr "Tiền nhiều vô kể"
 
 #: scripts/debug_saves.gd
 msgid "A million pearls and no debts."
-msgstr ""
+msgstr "Một triệu bi Pearl và không nợ nần."
 
 #: scripts/debug_saves.gd
 msgid "Tons of debt"
-msgstr ""
+msgstr "Nợ chồng chất"
 
 #: scripts/debug_saves.gd
 msgid "A big Forway loan and a shark loan in every region, with an empty purse."
-msgstr ""
+msgstr "Một khoản vay lớn của Forway và một khoản vay nặng lãi ở mọi vùng, túi tiền trống rỗng."
 
 #: scripts/embassy_screen.gd
 #: scripts/play_map.gd
@@ -1162,15 +1162,15 @@ msgstr "tăng dần"
 
 #: scripts/game_over.gd
 msgid "The loan sharks took Itanema away, and Sinoi kept fumbling things until not even Forway would help him."
-msgstr ""
+msgstr "Bọn cho vay nặng lãi đã bắt Itanema đi, và Sinoi cứ hỏng việc mãi đến mức ngay cả Forway cũng không chịu giúp ông nữa."
 
 #: scripts/game_over.gd
 msgid "Find out what happens next on the #HusbandOutWorld website. Or play again!"
-msgstr ""
+msgstr "Xem chuyện gì xảy ra tiếp theo trên trang web #HusbandOutWorld. Hoặc chơi lại!"
 
 #: scripts/game_over.gd
 msgid "What happens next"
-msgstr ""
+msgstr "Chuyện gì xảy ra tiếp theo"
 
 #: scripts/game_over.gd
 #, c-format
@@ -1184,7 +1184,7 @@ msgstr "Bắt đầu lại từ đầu"
 
 #: scripts/good_ending.gd
 msgid "You made it to 1025 A.G.!"
-msgstr ""
+msgstr "Bạn đã trụ được đến năm 1025 A.G.!"
 
 #: scripts/good_ending.gd
 #: scripts/support_screen.gd
@@ -1193,25 +1193,25 @@ msgstr "Dàn nhân vật A Husband Out of This World cúi chào dưới tiêu đ
 
 #: scripts/good_ending.gd
 msgid "The whole cast bows to you. You did a much better job than Sinoi did in the #HusbandOutWorld series."
-msgstr ""
+msgstr "Cả dàn nhân vật cúi chào bạn. Bạn đã làm tốt hơn Sinoi trong bộ truyện #HusbandOutWorld rất nhiều."
 
 #: scripts/good_ending.gd
 msgid "In the books, Sinoi was deep in debt. It got so bad that the loan sharks took Itanema, his own daughter, and even Forway stopped helping him. He got lucky: Queen Neferteri helped him."
-msgstr ""
+msgstr "Trong sách, Sinoi nợ ngập đầu. Mọi chuyện tệ đến mức bọn cho vay nặng lãi bắt Itanema, con gái ruột của ông, và ngay cả Forway cũng thôi giúp ông. Ông gặp may: Nữ hoàng Neferteri đã giúp ông."
 
 #: scripts/good_ending.gd
 #, c-format
 msgid "You kept him fishing for %d day."
 msgid_plural "You kept him fishing for %d days."
-msgstr[0] ""
+msgstr[0] "Bạn đã giữ ông câu cá suốt %d ngày."
 
 #: scripts/good_ending.gd
 msgid "Keep playing as long as you like. We truly appreciate it all. Spread the word!"
-msgstr ""
+msgstr "Cứ chơi tiếp bao lâu tùy thích. Chúng tôi thật lòng trân trọng tất cả. Hãy lan truyền nhé!"
 
 #: scripts/good_ending.gd
 msgid "Keep playing"
-msgstr ""
+msgstr "Chơi tiếp"
 
 #: scripts/good_ending.gd
 #: scripts/main.gd
@@ -1220,7 +1220,7 @@ msgstr "Chia sẻ"
 
 #: scripts/good_ending.gd
 msgid "Read the series"
-msgstr ""
+msgstr "Đọc bộ truyện"
 
 #: scripts/good_ending.gd
 #: scripts/main.gd
@@ -1229,7 +1229,7 @@ msgstr "Sinoi the Fisherman"
 
 #: scripts/good_ending.gd
 msgid "I kept Sinoi out of the loan sharks' hands all the way to 1025 A.G. Can you?"
-msgstr ""
+msgstr "Tôi đã giữ Sinoi khỏi tay bọn cho vay nặng lãi đến tận năm 1025 A.G. Bạn làm được không?"
 
 #: scripts/inn_screen.gd
 #: scripts/market_screen.gd
@@ -1367,7 +1367,7 @@ msgstr "Cá"
 #: scripts/journey_screen.gd
 #: scripts/market_screen.gd
 msgid "Merchants"
-msgstr ""
+msgstr "Thương nhân"
 
 #: scripts/journal_screen.gd
 #, c-format
@@ -1377,12 +1377,12 @@ msgstr "Đã tìm thấy %d / %d loài cá - tổng cộng câu được %d con"
 #: scripts/journal_screen.gd
 #, c-format
 msgid "%d hearts with merchants in %d towns"
-msgstr ""
+msgstr "%d trái tim với thương nhân ở %d thị trấn"
 
 #: scripts/journal_screen.gd
 #, c-format
 msgid "Selling fish in a town makes friends with its merchants: every %d pearls fill a heart. More hearts, more free rides offered at the tavern."
-msgstr ""
+msgstr "Bán cá ở một thị trấn giúp kết bạn với thương nhân ở đó: cứ %d bi Pearl lại lấp đầy một trái tim. Càng nhiều tim, càng hay được mời đi nhờ miễn phí ở quán rượu."
 
 #: scripts/journal_screen.gd
 #: scripts/ui/explainers.gd
@@ -1392,16 +1392,16 @@ msgstr "Ở đây"
 #: scripts/journal_screen.gd
 #, c-format
 msgid "%d of %d pearls to the next heart."
-msgstr ""
+msgstr "Còn %d trên %d bi Pearl đến trái tim tiếp theo."
 
 #: scripts/journal_screen.gd
 msgid "Every heart filled."
-msgstr ""
+msgstr "Mọi trái tim đều đầy."
 
 #: scripts/journal_screen.gd
 #, c-format
 msgid "Free ride offered: %d%% a day."
-msgstr ""
+msgstr "Lời mời đi nhờ miễn phí: %d%% mỗi ngày."
 
 #: scripts/journal_screen.gd
 #: scripts/play_map.gd
@@ -1502,7 +1502,7 @@ msgstr "Tối nay Sinoi ngủ ở đâu?"
 
 #: scripts/journey_screen.gd
 msgid "On foot, he stays two nights here."
-msgstr ""
+msgstr "Đi bộ thì ông ở lại đây hai đêm."
 
 #: scripts/journey_screen.gd
 #: scripts/road_test.gd
@@ -1523,11 +1523,11 @@ msgstr "Ngủ ngoài trời (miễn phí)"
 
 #: scripts/journey_screen.gd
 msgid "A bunk on board (free)"
-msgstr ""
+msgstr "Giường trên tàu (miễn phí)"
 
 #: scripts/journey_screen.gd
 msgid "Sleep on deck (free)"
-msgstr ""
+msgstr "Ngủ trên boong (miễn phí)"
 
 #: scripts/journey_screen.gd
 #, c-format
@@ -1540,15 +1540,15 @@ msgstr "cạnh đống lửa trại"
 
 #: scripts/journey_screen.gd
 msgid "Campfire"
-msgstr ""
+msgstr "Lửa trại"
 
 #: scripts/journey_screen.gd
 msgid "Bunk"
-msgstr ""
+msgstr "Giường"
 
 #: scripts/journey_screen.gd
 msgid "Deck"
-msgstr ""
+msgstr "Boong"
 
 #. data/gear.json: camp_bedroll.name
 #: scripts/journey_screen.gd
@@ -1557,11 +1557,11 @@ msgstr "Chăn cuộn"
 
 #: scripts/journey_screen.gd
 msgid "Pavilion"
-msgstr ""
+msgstr "Lều lớn"
 
 #: scripts/journey_screen.gd
 msgid "Tent"
-msgstr ""
+msgstr "Lều"
 
 #: scripts/journey_screen.gd
 #: scripts/play_map.gd
@@ -1571,25 +1571,25 @@ msgstr "Quán trọ"
 
 #: scripts/journey_screen.gd
 msgid "The merchants' offer"
-msgstr ""
+msgstr "Lời mời của thương nhân"
 
 #: scripts/journey_screen.gd
 #, c-format
 msgid "Over breakfast, the merchants say they're heading to %s too. There's room on their wagon for the rest of the way."
-msgstr ""
+msgstr "Trong bữa sáng, các thương nhân nói họ cũng đi %s. Xe của họ còn chỗ cho quãng đường còn lại."
 
 #: scripts/journey_screen.gd
 #: scripts/play_map.gd
 msgid "Ride along"
-msgstr ""
+msgstr "Đi cùng"
 
 #: scripts/journey_screen.gd
 msgid "Thanks, but no"
-msgstr ""
+msgstr "Cảm ơn, nhưng thôi"
 
 #: scripts/journey_screen.gd
 msgid "Sinoi rides the rest of the way with the merchants."
-msgstr ""
+msgstr "Sinoi đi nốt quãng đường còn lại cùng các thương nhân."
 
 #: scripts/journey_screen.gd
 msgid "A night of stew and songs with the merchants."
@@ -1605,11 +1605,11 @@ msgstr "Một đêm trên đường dưới bầu trời sao."
 
 #: scripts/journey_screen.gd
 msgid "A night in a bunk, rocking gently."
-msgstr ""
+msgstr "Một đêm trên chiếc giường đung đưa nhè nhẹ."
 
 #: scripts/journey_screen.gd
 msgid "A night on deck under the stars."
-msgstr ""
+msgstr "Một đêm trên boong dưới bầu trời sao."
 
 #: scripts/journey_screen.gd
 msgid "A night in his own camp."
@@ -1826,19 +1826,19 @@ msgstr "Đi bộ"
 
 #: scripts/map/travel.gd
 msgid "Ride"
-msgstr ""
+msgstr "Cưỡi"
 
 #: scripts/map/travel.gd
 msgid "Ride with Escort"
-msgstr ""
+msgstr "Cưỡi có hộ tống"
 
 #: scripts/map/travel.gd
 msgid "Merchant's Boat"
-msgstr ""
+msgstr "Thuyền của thương nhân"
 
 #: scripts/map/travel.gd
 msgid "Merchant's Wagon"
-msgstr ""
+msgstr "Xe của thương nhân"
 
 #: scripts/map/travel.gd
 msgid "Shore"
@@ -1962,7 +1962,7 @@ msgstr "Đồ lặt vặt"
 #, c-format
 msgid "%d tab"
 msgid_plural "%d tabs"
-msgstr[0] ""
+msgstr[0] "%d thẻ"
 
 #: scripts/market_screen.gd
 #, c-format
@@ -2050,7 +2050,7 @@ msgstr[0] "Bán %d con cá: %s"
 #: scripts/market_screen.gd
 #, c-format
 msgid "+♥ The merchants here like Sinoi more: %d of %d hearts."
-msgstr ""
+msgstr "+♥ Thương nhân ở đây quý Sinoi hơn: %d trên %d trái tim."
 
 #: scripts/market_screen.gd
 #, c-format
@@ -2085,21 +2085,21 @@ msgstr "Thời tiết hôm nay ở đây"
 #: scripts/play_map.gd
 #, c-format
 msgid "At the tavern, Sinoi overhears merchants heading to %s. They have room on their wagon, and they'd take him along for free."
-msgstr ""
+msgstr "Ở quán rượu, Sinoi nghe lỏm các thương nhân sắp đi %s. Xe của họ còn chỗ, và họ sẽ cho ông đi nhờ miễn phí."
 
 #: scripts/play_map.gd
 #, c-format
 msgid "(%d heart with the merchants here.)"
 msgid_plural "(%d hearts with the merchants here.)"
-msgstr[0] ""
+msgstr[0] "(%d trái tim với thương nhân ở đây.)"
 
 #: scripts/play_map.gd
 msgid "Overheard at the tavern"
-msgstr ""
+msgstr "Nghe lỏm ở quán rượu"
 
 #: scripts/play_map.gd
 msgid "Not now"
-msgstr ""
+msgstr "Để sau"
 
 #: scripts/play_map.gd
 #: scripts/ui/fish_popup.gd
@@ -2110,7 +2110,7 @@ msgstr "Đóng"
 #: scripts/trip_screen.gd
 #, c-format
 msgid "%s today"
-msgstr ""
+msgstr "%s hôm nay"
 
 #: scripts/play_map.gd
 msgid "Go fishing nearby"
@@ -2148,7 +2148,7 @@ msgstr "Chợ ở đây mua cá Hash, và trả thêm."
 #: scripts/play_map.gd
 #: scripts/ui/calendar_day_panel.gd
 msgid "White Roundie festival"
-msgstr ""
+msgstr "Lễ hội White Roundie"
 
 #: scripts/play_map.gd
 msgid "The White Roundie festival is on!"
@@ -2166,7 +2166,7 @@ msgstr "Có một con White Roundie trên bờ!"
 
 #: scripts/play_map.gd
 msgid "Tap to visit it."
-msgstr ""
+msgstr "Chạm để ghé thăm."
 
 #: scripts/play_map.gd
 msgid "Nothing to fish here yet."
@@ -2241,7 +2241,7 @@ msgstr[0] "%d đêm trên đường"
 
 #: scripts/play_map.gd
 msgid "The way there"
-msgstr ""
+msgstr "Đường đến đó"
 
 #: scripts/play_map.gd
 msgid "Danger sense: the road looks quiet."
@@ -2264,11 +2264,11 @@ msgstr "Chợ: mua cá Hash, và trả thêm"
 
 #: scripts/play_map.gd
 msgid "Trader"
-msgstr ""
+msgstr "Đổi chác"
 
 #: scripts/play_map.gd
 msgid "Embassy"
-msgstr ""
+msgstr "Đại sứ quán"
 
 #: scripts/play_map.gd
 msgid "Forway embassy: closed on Forrday"
@@ -2276,7 +2276,7 @@ msgstr "Đại sứ quán Forway: đóng cửa ngày Forrday"
 
 #: scripts/play_map.gd
 msgid "Loans"
-msgstr ""
+msgstr "Khoản vay"
 
 #: scripts/play_map.gd
 msgid "No way there from here."
@@ -2286,11 +2286,11 @@ msgstr "Không có đường từ đây đến đó."
 #, c-format
 msgid "%d place"
 msgid_plural "%d places"
-msgstr[0] ""
+msgstr[0] "%d nơi"
 
 #: scripts/play_map.gd
 msgid "Travel here"
-msgstr ""
+msgstr "Đi đến đây"
 
 #: scripts/play_map.gd
 #: scripts/world_map.gd
@@ -2300,61 +2300,61 @@ msgstr "Đi: %s"
 
 #: scripts/play_map.gd
 msgid "Travel: free"
-msgstr ""
+msgstr "Đi lại: miễn phí"
 
 #: scripts/play_map.gd
 #, c-format
 msgid "Need %s"
-msgstr ""
+msgstr "Cần %s"
 
 #: scripts/play_map.gd
 #: scripts/ui/road_event_card.gd
 msgid "Free"
-msgstr ""
+msgstr "Miễn phí"
 
 #: scripts/play_map.gd
 msgid "Slower, and more trouble."
-msgstr ""
+msgstr "Chậm hơn, và nhiều rắc rối hơn."
 
 #: scripts/play_map.gd
 msgid "Sleep on deck."
-msgstr ""
+msgstr "Ngủ trên boong."
 
 #: scripts/play_map.gd
 msgid "Inns, campfires or his camp."
-msgstr ""
+msgstr "Quán trọ, lửa trại hoặc chỗ cắm trại của ông."
 
 #: scripts/play_map.gd
 msgid "A bunk every night. An escort."
-msgstr ""
+msgstr "Có giường mỗi đêm. Có hộ tống."
 
 #: scripts/play_map.gd
 msgid "Faster: less trouble."
-msgstr ""
+msgstr "Nhanh hơn: ít rắc rối hơn."
 
 #: scripts/play_map.gd
 msgid "Less trouble. An escort."
-msgstr ""
+msgstr "Ít rắc rối hơn. Có hộ tống."
 
 #: scripts/play_map.gd
 msgid "An escort. Road inns at half price."
-msgstr ""
+msgstr "Có hộ tống. Quán trọ ven đường nửa giá."
 
 #: scripts/play_map.gd
 msgid "On foot: no fare, but every other circle takes an extra night, and trouble finds him more often."
-msgstr ""
+msgstr "Đi bộ: không mất tiền vé, nhưng cứ hai vòng lại thêm một đêm, và rắc rối tìm đến ông thường hơn."
 
 #: scripts/play_map.gd
 msgid "The kingdom's Shared Boat: the plain fare. There are no inns out at sea."
-msgstr ""
+msgstr "Thuyền Chung của vương quốc: giá vé thường. Ngoài biển không có quán trọ."
 
 #: scripts/play_map.gd
 msgid "The kingdom's Shared Wagon: the plain fare, and he sleeps where it stops."
-msgstr ""
+msgstr "Xe Chung của vương quốc: giá vé thường, và ông ngủ ở nơi xe dừng."
 
 #: scripts/play_map.gd
 msgid "Dearer, with a bunk every night, guards, and an escort who handles any trouble."
-msgstr ""
+msgstr "Đắt hơn, có giường mỗi đêm, lính gác và người hộ tống lo mọi rắc rối."
 
 #: scripts/play_map.gd
 msgid "His Egua halves the fare."
@@ -2366,11 +2366,11 @@ msgstr "Egua của ông chở ông miễn phí."
 
 #: scripts/play_map.gd
 msgid "The escort handles any trouble."
-msgstr ""
+msgstr "Người hộ tống lo mọi rắc rối."
 
 #: scripts/play_map.gd
 msgid "The merchants take him for free, with their escort, and road inns cost half."
-msgstr ""
+msgstr "Các thương nhân cho ông đi miễn phí cùng người hộ tống của họ, và quán trọ ven đường chỉ còn nửa giá."
 
 #: scripts/play_map.gd
 msgid "Sinoi is out of energy. Sleep first."
@@ -2858,7 +2858,7 @@ msgstr "%s ở %s"
 #: scripts/ui/calendar_day_panel.gd
 #, c-format
 msgid "Fish sense: %s at %s."
-msgstr ""
+msgstr "Giác quan câu cá: %s ở %s."
 
 #: scripts/ui/calendar_day_panel.gd
 msgid "Still ahead. More Fish sense lets Sinoi feel the weather further ahead."
@@ -2957,7 +2957,7 @@ msgstr "Ba lô"
 
 #: scripts/ui/explainers.gd
 msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Tap to open it and move things around; a better backpack has more tabs."
-msgstr ""
+msgstr "Mọi thứ Sinoi mang theo: cá và đồ nghề của ông. Con số là số cá bên trong. Chạm để mở và sắp xếp lại; ba lô tốt hơn có nhiều thẻ hơn."
 
 #: scripts/ui/explainers.gd
 msgid "Sinoi's level"
@@ -3041,16 +3041,16 @@ msgstr "Đi đến"
 
 #: scripts/ui/explainers.gd
 msgid "Go to this place. Turn the reel to pick how: the kingdom's Shared Wagon (or Shared Boat at sea) for the plain fare, walking for free but slower, a Private Wagon with a bunk and an escort, or, with an Egua, riding it. Sometimes merchants offer a free ride. The fare counts every circle on the way."
-msgstr ""
+msgstr "Đi đến nơi này. Xoay guồng để chọn cách đi: Xe Chung của vương quốc (hoặc Thuyền Chung trên biển) với giá vé thường, đi bộ miễn phí nhưng chậm hơn, Xe Riêng có giường và hộ tống, hoặc nếu có Egua thì cưỡi nó. Đôi khi thương nhân mời đi nhờ miễn phí. Giá vé tính mọi vòng trên đường."
 
 #: scripts/ui/explainers.gd
 msgid "Merchant hearts"
-msgstr ""
+msgstr "Trái tim thương nhân"
 
 #: scripts/ui/explainers.gd
 #, c-format
 msgid "Every pearl of fish Sinoi sells here makes friends with %s's merchants, and every 100 pearls fill a heart, up to 10. Hearts never go away. The more hearts, the likelier the merchants offer him a free ride in town: %d%% a day here now."
-msgstr ""
+msgstr "Mỗi bi Pearl cá Sinoi bán ở đây giúp ông thân hơn với thương nhân ở %s, và cứ 100 bi Pearl lại lấp đầy một trái tim, tối đa 10. Trái tim không bao giờ mất. Càng nhiều tim, thương nhân càng dễ mời ông đi nhờ miễn phí trong thị trấn: hiện ở đây là %d%% mỗi ngày."
 
 #: scripts/ui/explainers.gd
 msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind; Hurry goes faster."
@@ -3074,7 +3074,7 @@ msgstr "Đồ thêm nho nhỏ: cá tốt hơn, nhiều tiền hơn, cá hiếm h
 
 #: scripts/ui/explainers.gd
 msgid "A better backpack has more tabs, each the same size: more room for fish. Pick one and your backpack gets its tabs."
-msgstr ""
+msgstr "Ba lô tốt hơn có nhiều thẻ hơn, thẻ nào cũng cùng cỡ: thêm chỗ cho cá. Chọn một chiếc và ba lô của bạn sẽ có các thẻ của nó."
 
 #: scripts/ui/explainers.gd
 msgid "What Sinoi sleeps in on the road. Move one down to buy it; a better camp means more energy in the morning. Move one of yours up to sell it back for half."
@@ -3204,45 +3204,45 @@ msgstr "Trong lễ hội, bờ biển ở đó luôn có một con White Roundie
 #: scripts/ui/fish_popup.gd
 #, c-format
 msgid "Found around %s"
-msgstr ""
+msgstr "Tìm thấy quanh %s"
 
 #: scripts/ui/fish_popup.gd
 msgid "Catch it, or grow Fish sense, to learn more."
-msgstr ""
+msgstr "Câu được nó, hoặc nâng giác quan câu cá, để biết thêm."
 
 #: scripts/ui/fish_popup.gd
 msgid "Harder fish that bite at night. Some markets pay extra for them."
-msgstr ""
+msgstr "Những con cá khó hơn, cắn câu vào ban đêm. Vài chợ trả thêm tiền cho chúng."
 
 #: scripts/ui/fish_popup.gd
 #, c-format
 msgid "Sells here today: %s"
-msgstr ""
+msgstr "Giá bán ở đây hôm nay: %s"
 
 #: scripts/ui/fish_popup.gd
 #, c-format
 msgid "Sells here today: %s to %s"
-msgstr ""
+msgstr "Giá bán ở đây hôm nay: %s đến %s"
 
 #: scripts/ui/fish_popup.gd
 #, c-format
 msgid "%s: more bite"
-msgstr ""
+msgstr "%s: cắn câu nhiều hơn"
 
 #: scripts/ui/fish_popup.gd
 #, c-format
 msgid "%s: fewer bite"
-msgstr ""
+msgstr "%s: cắn câu ít hơn"
 
 #: scripts/ui/fish_popup.gd
 #, c-format
 msgid "%s: none bite"
-msgstr ""
+msgstr "%s: không con nào cắn câu"
 
 #: scripts/ui/heart_row.gd
 #, c-format
 msgid "%d of %d hearts"
-msgstr ""
+msgstr "%d trên %d trái tim"
 
 #: scripts/ui/money.gd
 msgid "Pearl"
@@ -3276,11 +3276,11 @@ msgstr "Chạm để đóng"
 
 #: scripts/ui/reel_picker.gd
 msgid "Previous"
-msgstr ""
+msgstr "Trước"
 
 #: scripts/ui/reel_picker.gd
 msgid "Next"
-msgstr ""
+msgstr "Tiếp"
 
 #: scripts/ui/road_event_card.gd
 msgid "Slip past (Danger sense)"
@@ -4261,7 +4261,7 @@ msgstr "Ba lô vải bạt"
 
 #. data/backpack.json: bags.canvas.about
 msgid "Two tabs: room for 8 Sanbi."
-msgstr ""
+msgstr "Hai thẻ: chứa được 8 con Sanbi."
 
 #. data/backpack.json: bags.leather.name
 msgid "Leather backpack"
@@ -4269,7 +4269,7 @@ msgstr "Ba lô da"
 
 #. data/backpack.json: bags.leather.about
 msgid "Three tabs: room for 12 Sanbi."
-msgstr ""
+msgstr "Ba thẻ: chứa được 12 con Sanbi."
 
 #. data/backpack.json: bags.oilskin.name
 msgid "Oilskin backpack"
@@ -4277,7 +4277,7 @@ msgstr "Ba lô vải dầu"
 
 #. data/backpack.json: bags.oilskin.about
 msgid "Four tabs: room for 16 Sanbi."
-msgstr ""
+msgstr "Bốn thẻ: chứa được 16 con Sanbi."
 
 #. data/backpack.json: bags.voyager.name
 msgid "Voyager's backpack"
@@ -4285,7 +4285,7 @@ msgstr "Ba lô của lữ khách"
 
 #. data/backpack.json: bags.voyager.about
 msgid "Five tabs, the most a fisher can carry."
-msgstr ""
+msgstr "Năm thẻ, nhiều nhất một ngư dân có thể mang."
 
 #. data/gear.json: weights.light.name
 msgid "Light"
@@ -4421,7 +4421,7 @@ msgstr "Egua con"
 
 #. data/eguas.json: child.about (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Half the fare on every trip, and saddlebags: one more tab in the backpack."
-msgstr ""
+msgstr "Nửa giá vé mỗi chuyến, và túi yên: thêm một thẻ trong ba lô."
 
 #. data/eguas.json: adult.name (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Adult Egua"
@@ -4429,7 +4429,7 @@ msgstr "Egua trưởng thành"
 
 #. data/eguas.json: adult.about (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Sinoi rides for free on every trip, and big saddlebags: two more tabs in the backpack."
-msgstr ""
+msgstr "Sinoi cưỡi miễn phí mỗi chuyến, và túi yên lớn: thêm hai thẻ trong ba lô."
 
 #. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Out you go. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ou’ya’go’"
@@ -4541,51 +4541,51 @@ msgstr "*nhổ* …lần’sau’"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_more). It means: They're biting today. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Dey’re’bi’in’ today’"
-msgstr ""
+msgstr "Nay’cắn’dữ’"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_more). It means: A good day for them. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Goo’day’fer’em’"
-msgstr ""
+msgstr "Ngày’tốt’cho’tụi’nó’"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_more). It means: (chews his stick) Lots of them out there. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*chew* …lo’s’o’em’ou’dere’"
-msgstr ""
+msgstr "*nhai* …ngoài’đó’cả’đống’"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_fewer). It means: Few and far between. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Few’n’far’tween’"
-msgstr ""
+msgstr "Lưa’thưa’lắm’"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_fewer). It means: They're hiding today. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Hidin’ today’, dey’are’"
-msgstr ""
+msgstr "Nay’tụi’nó’trốn’"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_fewer). It means: (spits) A slow day for them. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*spits* …slo’day’fer’em’"
-msgstr ""
+msgstr "*nhổ* …ngày’chậm’cho’tụi’nó’"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: None of those today. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Non’o’dem’ today’"
-msgstr ""
+msgstr "Nay’hổng’có’con’nào’"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: Forget it. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Fergi’it’"
-msgstr ""
+msgstr "Quên’đi’"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: Wrong day for that one. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Wro’day’fer’da’un’"
-msgstr ""
+msgstr "Sai’ngày’rồi’"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_unknown). It means: Never seen that one. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Nev’seen’da’un’"
-msgstr ""
+msgstr "Chưa’thấy’bao’giờ’"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_unknown). It means: What's that? Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Wa’s’da’?"
-msgstr ""
+msgstr "Cái’gì’dzậy’?"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_unknown). It means: Catch it and we'll see. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ca’ch’it’ ’n’we’see’"
-msgstr ""
+msgstr "Câu’lên’rồi’coi’"
 
 #. data/achievements.json: first_bite.name
 msgid "First Bite"

@@ -153,6 +153,8 @@ func _go(text: String, scene: String) -> Button:
 func _button(text: String, on_press: Callable) -> Button:
 	var button := Button.new()
 	button.text = text
+	# Long words wrap instead of pushing the column off the screen (German: "Die Entführung bei Nacht, dann Spiel vorbei").
+	button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	button.pressed.connect(on_press)
 	return button
 

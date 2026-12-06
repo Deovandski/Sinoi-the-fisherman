@@ -1,0 +1,834 @@
+{
+ "013648905089": {
+  "en": "Godot 4.7 and GDScript",
+  "t": "Godot 4.7과 GDScript"
+ },
+ "0265a28be8ae": {
+  "en": "languages",
+  "t": "언어"
+ },
+ "03bb61f40656": {
+  "en": "Deo decides",
+  "t": "Deo가 결정"
+ },
+ "0403870a3faf": {
+  "en": "Data files",
+  "t": "데이터 파일"
+ },
+ "046ab6709b7f": {
+  "en": "only the characters the translations use",
+  "t": "번역에 쓰인 글자만"
+ },
+ "0591cbba8d97": {
+  "en": "the idea, the design calls, and the architecture and system design: how the game, the website, saves, translations and the build fit together",
+  "t": "아이디어, 설계 결정, 그리고 아키텍처와 시스템 설계: 게임, 웹사이트, 저장, 번역, 빌드가 어떻게 맞물리는지"
+ },
+ "06b3487b2772": {
+  "en": "From the launch on, the format only grows, and every change comes with a step that upgrades older saves.",
+  "t": "출시 이후에는 형식이 늘어나기만 하고, 모든 변경에는 오래된 저장 데이터를 업그레이드하는 단계가 따라와요."
+ },
+ "0841a777afa1": {
+  "en": "the whole game is saved on the first visit",
+  "t": "첫 방문 때 게임 전체를 저장"
+ },
+ "094090718404": {
+  "en": "Choice: ",
+  "t": "선택:"
+ },
+ "0a7c6f15bd1e": {
+  "en": "fish.json",
+  "t": "fish.json"
+ },
+ "1158d3505258": {
+  "en": "a quick \"not modified\" when nothing changed",
+  "t": "바뀐 게 없으면 바로 '변경 없음'"
+ },
+ "11e1722f6459": {
+  "en": "Copy checks",
+  "t": "사본 검사"
+ },
+ "1355418343be": {
+  "en": "A crawler or an AI",
+  "t": "크롤러나 AI"
+ },
+ "1511430b6026": {
+  "en": "Pull request opened",
+  "t": "풀 리퀘스트 열림"
+ },
+ "152c96910d0a": {
+  "en": "it writes every copy: pages, the game's data, the app's manifest",
+  "t": "모든 사본을 써 냄: 페이지, 게임 데이터, 앱 매니페스트"
+ },
+ "17ef2e9c904b": {
+  "en": "on its own branch, with tests",
+  "t": "자기 브랜치에서, 테스트와 함께"
+ },
+ "18d805151f42": {
+  "en": "No migrations until 1.0",
+  "t": "1.0까지는 마이그레이션 없음"
+ },
+ "1a038435cc3c": {
+  "en": "Locked at 1.0",
+  "t": "1.0에서 고정"
+ },
+ "1ad79604bc37": {
+  "en": "How the work gets done",
+  "t": "작업은 이렇게 해요"
+ },
+ "1bc96d236963": {
+  "en": "Put aside, not lost",
+  "t": "잃지 않고 옆으로"
+ },
+ "1d567c249756": {
+  "en": "What else was on the table",
+  "t": "다른 후보들"
+ },
+ "1d77a64d83fb": {
+  "en": "Claude builds it",
+  "t": "Claude가 만듦"
+ },
+ "218f37ac7c7d": {
+  "en": "Under the hood",
+  "t": "보닛 아래"
+ },
+ "2314cd9ab36a": {
+  "en": "Open the game",
+  "t": "게임 열기"
+ },
+ "25766278292c": {
+  "en": "Want the live numbers for this exact build (commit, test count, translation progress, your browser's specs)? That's <a href=\"~/debug/\">Stats for nerds</a>. This page is the why. That one is the what.",
+  "t": "이 빌드의 실시간 숫자(커밋, 테스트 수, 번역 진행률, 브라우저 사양)가 궁금하세요? 그건 <a href=\"~/debug/\">전문가용 통계</a>에 있어요. 이 페이지는 '왜', 그쪽은 '무엇'이에요."
+ },
+ "25c7c007e441": {
+  "en": "set by hand, only when Deo asks",
+  "t": "손으로 설정, Deo가 요청할 때만"
+ },
+ "26375677c9cc": {
+  "en": "copied to save.unreadable.json, then a fresh game",
+  "t": "save.unreadable.json으로 복사한 뒤 새 게임"
+ },
+ "27ff191d72e4": {
+  "en": "Deo",
+  "t": "Deo"
+ },
+ "2b1468fb41eb": {
+  "en": "Fifteen languages",
+  "t": "열다섯 개 언어"
+ },
+ "30d7e58d235b": {
+  "en": "Test scripts",
+  "t": "테스트 스크립트"
+ },
+ "31a14db32a64": {
+  "en": "Opening the installed game",
+  "t": "설치한 게임 열기"
+ },
+ "338da59948f9": {
+  "en": "Fake deploy",
+  "t": "가짜 배포"
+ },
+ "33f53dc222fa": {
+  "en": "shared parts written in by a script",
+  "t": "공유 부품은 스크립트가 써 넣음"
+ },
+ "3438837d8155": {
+  "en": "It's the one Godot's web export runs on, and it keeps older Android phones in the game too (Android 7.0 and up).",
+  "t": "Godot의 웹 내보내기가 돌아가는 렌더러이고, 오래된 안드로이드 폰(안드로이드 7.0 이상)도 게임을 할 수 있게 해 줘요."
+ },
+ "34c611923066": {
+  "en": "Every page has a description, a canonical link and a link to <code translate=\"no\">llms.txt</code>, and each translation is listed for search engines once it's 90% done. Stats for nerds is the one page kept out of all of it on purpose.",
+  "t": "모든 페이지에는 설명, 정식 링크, <code translate=\"no\">llms.txt</code> 링크가 있고, 각 번역은 90%가 되면 검색 엔진에 올라가요. 전문가용 통계만 일부러 이 모든 것에서 빼 두었어요."
+ },
+ "36a63854345c": {
+  "en": "MAJOR.MINOR",
+  "t": "MAJOR.MINOR"
+ },
+ "372391392a69": {
+  "en": "in a browser, or installed",
+  "t": "브라우저에서, 또는 설치해서"
+ },
+ "3734bd5a105c": {
+  "en": "saves, fights, the backpack, markets, loans, weather, translations and more",
+  "t": "저장, 파이트, 배낭, 시장, 대출, 날씨, 번역 등"
+ },
+ "3768524b43b2": {
+  "en": "A plain HTML website",
+  "t": "순수 HTML 웹사이트"
+ },
+ "38ec1a751134": {
+  "en": "Play from the saved copy",
+  "t": "저장된 사본으로 플레이"
+ },
+ "38efd2acf825": {
+  "en": "Saved to: ",
+  "t": "저장 위치:"
+ },
+ "3b1e9cfa9bd1": {
+  "en": "A game made of data",
+  "t": "데이터로 만든 게임"
+ },
+ "3b50aad9dd12": {
+  "en": "GitHub Pages",
+  "t": "GitHub Pages"
+ },
+ "3e8a8c816959": {
+  "en": "every test and check runs",
+  "t": "모든 테스트와 검사가 실행됨"
+ },
+ "3ff25edb85f3": {
+  "en": "CI: does every copy match?",
+  "t": "CI: 모든 사본이 일치?"
+ },
+ "43aa18425628": {
+  "en": "Unity (heavier, with more of the project in binary files), Defold (a small community), Flutter with Flame (app-like) and native Kotlin with libGDX (the most hand-written code). The comparison is in <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/docs/white-paper/01-research-analysis.md#engine-and-tech-stack\">chapter 1 of the white paper</a>.",
+  "t": "Unity(더 무겁고, 프로젝트의 더 많은 부분이 바이너리 파일), Defold(작은 커뮤니티), Flutter와 Flame(앱에 가까움), 네이티브 Kotlin과 libGDX(직접 쓰는 코드가 가장 많음). 비교는 <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/docs/white-paper/01-research-analysis.md#engine-and-tech-stack\">백서 1장</a>에 있어요."
+ },
+ "455fc7c2cb16": {
+  "en": "counted by the build since MAJOR.MINOR last changed",
+  "t": "MAJOR.MINOR가 마지막으로 바뀐 뒤로 빌드가 셈"
+ },
+ "48590e314df5": {
+  "en": "Export the web game",
+  "t": "웹 게임 내보내기"
+ },
+ "4f7d0fb2d6d3": {
+  "en": "This one",
+  "t": "지금 버전"
+ },
+ "513a304a2788": {
+  "en": "no \"update ready\" prompt",
+  "t": "'업데이트 있음' 알림 없음"
+ },
+ "516b9485656b": {
+  "en": "The Android app has its own workflow: a debug APK for test phones on every change to the game, signed with a throwaway key made on the spot. No keystore, password or other secret is ever in the repository, and release builds are never made in CI.",
+  "t": "안드로이드 앱은 따로 워크플로가 있어요. 게임이 바뀔 때마다 테스트 폰용 디버그 APK를 그 자리에서 만든 일회용 키로 서명해서 만들어요. 키스토어나 비밀번호 같은 비밀은 절대 저장소에 들어가지 않고, 출시용 빌드는 CI에서 절대 만들지 않아요."
+ },
+ "51c48e6f10c2": {
+  "en": "kept in a cache between runs",
+  "t": "실행 사이에 캐시에 보관"
+ },
+ "524cc297fb47": {
+  "en": "Download Godot",
+  "t": "Godot 내려받기"
+ },
+ "5397e0583f14": {
+  "en": "Yes",
+  "t": "예"
+ },
+ "53cfcc2264b0": {
+  "en": "Every idea goes into the <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/tree/main/docs/white-paper\">white paper</a>'s ideas log, including the ones that didn't make the cut, with the reason why. The music is Deo's, made with Suno; the art is placeholder until the illustrator draws over it. What's AI and what isn't is all in the <a href=\"~/ai.html\">AI disclosure</a>.",
+  "t": "모든 아이디어는 채택되지 않은 것까지 이유와 함께 <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/tree/main/docs/white-paper\">백서</a>의 아이디어 기록에 들어가요. 음악은 Deo의 것으로 Suno로 만들었고, 아트는 일러스트레이터가 다시 그릴 때까지 임시예요. 무엇이 AI이고 무엇이 아닌지는 모두 <a href=\"~/ai.html\">AI 공개</a>에 있어요."
+ },
+ "56095437ef03": {
+  "en": "On the website",
+  "t": "웹사이트"
+ },
+ "58b03b4ad817": {
+  "en": "The translated sites",
+  "t": "번역된 사이트"
+ },
+ "5d11e9cb9aab": {
+  "en": "under Deo's direction, one issue and one pull request at a time",
+  "t": "Deo의 지휘 아래, 이슈 하나에 풀 리퀘스트 하나씩"
+ },
+ "5ef669455d31": {
+  "en": "Fixed first",
+  "t": "먼저 고침"
+ },
+ "61b77829acc8": {
+  "en": "test scripts",
+  "t": "테스트 스크립트"
+ },
+ "62bc44bbe061": {
+  "en": "Deo, 2026-12-02: \"We can completely blow up the save mode and not have to worry about migrations and such until we hit V1 and launch.\" Every change to the format bumps its version; an older save keeps what still fits.",
+  "t": "Deo, 2026-12-02: \"V1으로 출시하기 전까지는 저장 방식을 완전히 갈아엎어도 마이그레이션 같은 걸 걱정할 필요가 없어요.\" 형식을 바꿀 때마다 버전을 올리고, 오래된 저장 데이터는 아직 맞는 부분을 유지해요."
+ },
+ "63f34dd21172": {
+  "en": "Older",
+  "t": "더 오래됨"
+ },
+ "63fce01a2c9b": {
+  "en": "One store per language",
+  "t": "언어마다 저장소 하나"
+ },
+ "64875fcccaac": {
+  "en": "fish",
+  "t": "물고기"
+ },
+ "648edd6e6099": {
+  "en": "From an idea to your phone",
+  "t": "아이디어에서 여러분의 휴대폰까지"
+ },
+ "649df08a448e": {
+  "en": "English",
+  "t": "영어"
+ },
+ "6616d226d65a": {
+  "en": "llms-full.txt",
+  "t": "llms-full.txt"
+ },
+ "6648f8ac667d": {
+  "en": "Segments",
+  "t": "세그먼트"
+ },
+ "66f5957df734": {
+  "en": "Push to main",
+  "t": "main에 푸시"
+ },
+ "6767988958b2": {
+  "en": "Opening a save",
+  "t": "저장 데이터 열기"
+ },
+ "686b2bbcf8be": {
+  "en": "It's a game that runs entirely on your device, plus a <strong>static website</strong>. No server, no database, no accounts, no ads, no analytics. Your save stays on your phone or in your browser. GitHub hosts the website and the web game for free, and every change has a pull request that says why.",
+  "t": "이건 기기 안에서만 돌아가는 게임과 <strong>정적 웹사이트</strong>예요. 서버도, 데이터베이스도, 계정도, 광고도, 분석도 없어요. 저장 데이터는 휴대폰이나 브라우저에 남아요. GitHub가 웹사이트와 웹 게임을 무료로 호스팅하고, 모든 변경에는 이유를 적은 풀 리퀘스트가 있어요."
+ },
+ "6ad8e61d8a45": {
+  "en": "What happens on every push to main",
+  "t": "main에 푸시할 때마다 일어나는 일"
+ },
+ "6cc3364a242c": {
+  "en": "Open source",
+  "t": "오픈 소스"
+ },
+ "6eeb110102fe": {
+  "en": "every page and its translations",
+  "t": "모든 페이지와 그 번역"
+ },
+ "70c183d76cb7": {
+  "en": "pearls, catches, journal, settings",
+  "t": "펄, 잡은 물고기, 일지, 설정"
+ },
+ "7112d783fcec": {
+  "en": "You found the engine room. This is how Sinoi the Fisherman is put together: what builds it, what stays on your phone, how fourteen languages keep up, and why each piece is there. Flowcharts first, words second.",
+  "t": "기관실을 찾으셨네요. 여기서는 Sinoi the Fisherman이 어떻게 조립돼 있는지 보여 드려요. 무엇이 빌드하는지, 무엇이 휴대폰에 남는지, 열네 개 언어가 어떻게 따라오는지, 그리고 각 부품이 왜 거기 있는지. 순서도가 먼저, 글은 그다음이에요."
+ },
+ "71dc7b23213c": {
+  "en": "game_pot.py",
+  "t": "game_pot.py"
+ },
+ "7265b5de7476": {
+  "en": "fight-box modes",
+  "t": "파이트 박스 모드"
+ },
+ "735a8a3b1352": {
+  "en": "an issue on GitHub, with the why",
+  "t": "GitHub 이슈로, 이유와 함께"
+ },
+ "73d4221b8d42": {
+  "en": "From 180 pixels wide to your screen",
+  "t": "폭 180픽셀에서 여러분의 화면까지"
+ },
+ "74868e51645f": {
+  "en": "Where is it?",
+  "t": "어디에 있나?"
+ },
+ "75d25d2abda5": {
+  "en": "Claude writes the code",
+  "t": "Claude가 코드를 씀"
+ },
+ "76789fe1b925": {
+  "en": "every string players see",
+  "t": "플레이어가 보는 모든 문구"
+ },
+ "78c897d17abc": {
+  "en": "grows the view to fill the rest of the screen",
+  "t": "나머지 화면을 채우도록 화면을 넓힘"
+ },
+ "79546b429dbb": {
+  "en": "the test scripts, then whole scenes: every screen opens, back goes back, going to the background saves, a new game starts right",
+  "t": "테스트 스크립트, 그다음 장면 전체: 모든 화면이 열리고, 뒤로 가기가 되고, 백그라운드로 가면 저장되고, 새 게임이 제대로 시작됨"
+ },
+ "7b249d4276bb": {
+  "en": "tr()",
+  "t": "tr()"
+ },
+ "7bca67676ac3": {
+  "en": "AI readers and search engines",
+  "t": "AI 독자와 검색 엔진"
+ },
+ "804780401ab6": {
+  "en": "on your device: private app storage on Android, the browser's storage on the web",
+  "t": "기기 안에: 안드로이드에서는 앱 전용 저장소, 웹에서는 브라우저 저장소"
+ },
+ "816c52fd2bdd": {
+  "en": "No",
+  "t": "아니요"
+ },
+ "81e038fb22a6": {
+  "en": "+ merged pull requests",
+  "t": "+ 병합된 풀 리퀘스트"
+ },
+ "868370906a7d": {
+  "en": "a new fish is written into the series first",
+  "t": "새 물고기는 먼저 시리즈에 기록돼요"
+ },
+ "881e7431f916": {
+  "en": "Pull request",
+  "t": "풀 리퀘스트"
+ },
+ "8908ec9e391e": {
+  "en": "Touch and pixels",
+  "t": "터치와 픽셀"
+ },
+ "89a58a1b5750": {
+  "en": "Carry on",
+  "t": "계속"
+ },
+ "8a72657011e1": {
+  "en": "Stack, and why",
+  "t": "기술 스택과 그 이유"
+ },
+ "8a98d314cbaa": {
+  "en": "The big picture",
+  "t": "큰 그림"
+ },
+ "8ad8302d110b": {
+  "en": "Translations",
+  "t": "번역"
+ },
+ "8c85201d6e96": {
+  "en": "The game keeps its own calendar and clock, moved by playing (fishing and travelling), never by the real clock. There's no idle progress, no offline earnings and no energy that comes back by waiting: energy is spent and restored by playing.",
+  "t": "게임에는 자체 달력과 시계가 있고, 실제 시계가 아니라 플레이(낚시와 이동)로 흘러가요. 방치 진행도, 오프라인 수익도, 기다리면 차는 에너지도 없어요. 에너지는 플레이로 쓰고 플레이로 회복해요."
+ },
+ "8f25e5b184e1": {
+  "en": "Laid out with anchors",
+  "t": "앵커로 배치"
+ },
+ "8f272b54acf2": {
+  "en": "Saved copy refreshed",
+  "t": "저장된 사본 갱신"
+ },
+ "900722335a39": {
+  "en": "History numbers",
+  "t": "기록 숫자"
+ },
+ "905cb326c779": {
+  "en": "You",
+  "t": "여러분"
+ },
+ "9238090bacff": {
+  "en": "Pixel art only looks right when every pixel is the same size, so the game scales in whole steps with no smoothing, then grows the view to use the whole screen instead of leaving bars (issue #90).",
+  "t": "픽셀 아트는 모든 픽셀의 크기가 같아야 제대로 보여서, 게임은 부드럽게 처리하지 않고 정수배로 확대한 뒤 검은 띠를 남기는 대신 화면 전체를 쓰도록 넓혀요(이슈 #90)."
+ },
+ "943d149d6fdb": {
+  "en": "One English sentence, fourteen more languages",
+  "t": "영어 문장 하나, 언어 열네 개 더"
+ },
+ "94de69f905a8": {
+  "en": "Whole-number scale",
+  "t": "정수배 확대"
+ },
+ "9670c5b7d732": {
+  "en": "game strings to translate",
+  "t": "번역할 게임 문구"
+ },
+ "96c6bf2635e4": {
+  "en": "save format version",
+  "t": "저장 형식 버전"
+ },
+ "977ce5203cea": {
+  "en": "this website and the web game",
+  "t": "이 웹사이트와 웹 게임"
+ },
+ "9832d26903cf": {
+  "en": "Godot 4.7",
+  "t": "Godot 4.7"
+ },
+ "983653760c3e": {
+  "en": "for the version being built now",
+  "t": "지금 만들고 있는 버전의"
+ },
+ "98a150aea23a": {
+  "en": "Saves are one JSON file on your device. Nothing is uploaded. <em>Export save</em> and <em>Import save</em> in Settings move it between phones and browsers, and an import that doesn't check out leaves your current save alone. The format is written down in <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/docs/SAVE_FORMAT.md\">SAVE_FORMAT.md</a>.",
+  "t": "저장 데이터는 기기 안의 JSON 파일 하나예요. 아무것도 업로드되지 않아요. 설정의 <em>저장 내보내기</em>와 <em>저장 가져오기</em>로 휴대폰과 브라우저 사이를 옮길 수 있고, 검사를 통과하지 못한 가져오기는 지금 저장 데이터를 건드리지 않아요. 형식은 <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/docs/SAVE_FORMAT.md\">SAVE_FORMAT.md</a>에 적혀 있어요."
+ },
+ "991b411cc600": {
+  "en": "sitemap.xml",
+  "t": "sitemap.xml"
+ },
+ "9a362e734181": {
+  "en": "Where a version number comes from",
+  "t": "버전 번호는 어디서 오나"
+ },
+ "9b2c16a0893b": {
+  "en": "Data, not code",
+  "t": "코드가 아니라 데이터"
+ },
+ "9bb44aa2c263": {
+  "en": "One source",
+  "t": "하나의 원본"
+ },
+ "a071715225c9": {
+  "en": "Ready to merge",
+  "t": "병합 준비 완료"
+ },
+ "a2555f9323d2": {
+  "en": "Anything shown in two places comes from one source, never a pasted copy. The credits and the support text live in one file that the game, the home page and the app's description all read. The privacy policy and the AI disclosure are Markdown files that become pages. Every page's header, footer and loading screen are written in from one piece each. A copy that drifts is a bug waiting to happen, so CI refuses one.",
+  "t": "두 곳에 보이는 것은 모두 하나의 원본에서 오고, 붙여 넣은 사본은 절대 쓰지 않아요. 크레딧과 후원 문구는 파일 하나에 있고, 게임과 홈페이지와 앱 설명이 모두 그걸 읽어요. 개인정보 처리방침과 AI 공개는 페이지가 되는 Markdown 파일이에요. 모든 페이지의 머리글, 바닥글, 로딩 화면은 각각 부품 하나에서 써 넣어요. 어긋나는 사본은 언젠가 버그가 되니까 CI가 받아 주지 않아요."
+ },
+ "a51db20b066f": {
+  "en": "Work out the version",
+  "t": "버전 계산"
+ },
+ "a9c2a90f43b8": {
+  "en": "live on GitHub Pages",
+  "t": "GitHub Pages에 공개"
+ },
+ "abd41d2fa5fb": {
+  "en": "Scene checks",
+  "t": "장면 검사"
+ },
+ "ac9309e78131": {
+  "en": "the game is drawn at this size, portrait",
+  "t": "게임은 이 크기의 세로 화면으로 그려져요"
+ },
+ "acebba727d40": {
+  "en": "servers, ads and in-app purchases",
+  "t": "서버, 광고, 인앱 결제"
+ },
+ "ad665a4d8c53": {
+  "en": "JSON, one file per kind of thing",
+  "t": "JSON, 종류마다 파일 하나"
+ },
+ "af9a719818a0": {
+  "en": "It's touch first. The fight box needs at most two fingers of one hand (index and middle), and starts out playable with one. Android's back button and the browser's back go back a screen everywhere (issue #108).",
+  "t": "터치가 우선이에요. 파이트 박스는 한 손의 손가락 두 개(검지와 중지)까지만 쓰고, 처음에는 한 손가락으로도 할 수 있어요. 안드로이드의 뒤로 버튼과 브라우저의 뒤로 가기는 어디서든 한 화면 뒤로 가요(이슈 #108)."
+ },
+ "b0823d7eb4e6": {
+  "en": "pulls every name players see into the translations",
+  "t": "플레이어가 보는 모든 이름을 번역으로 보냄"
+ },
+ "b149eabaf973": {
+  "en": "Built at deploy",
+  "t": "배포할 때 빌드"
+ },
+ "b25de8082c15": {
+  "en": "What has to pass before Deo sees a pull request as ready",
+  "t": "Deo가 풀 리퀘스트를 준비됐다고 보기 전에 통과해야 하는 것"
+ },
+ "b27e47ff2436": {
+  "en": "Always the newest game",
+  "t": "언제나 최신 게임"
+ },
+ "b27fdf8708cc": {
+  "en": "the text of every page, built at deploy",
+  "t": "모든 페이지의 본문, 배포할 때 생성"
+ },
+ "b39c8d29d2ea": {
+  "en": "every generated file matches its source",
+  "t": "생성된 모든 파일이 원본과 일치"
+ },
+ "bb1b67fda113": {
+  "en": "The World Lore",
+  "t": "세계관 설정"
+ },
+ "bc424b5a6f03": {
+  "en": "The check fails",
+  "t": "검사 실패"
+ },
+ "bd83f96edee7": {
+  "en": "Fish, gear, places, fares, weather, markets and events live in <code translate=\"no\">game/data/*.json</code>. Balancing the game means editing a number, not a script, and the website and the translations read the same files.",
+  "t": "물고기, 장비, 장소, 요금, 날씨, 시장, 이벤트는 <code translate=\"no\">game/data/*.json</code>에 있어요. 게임 밸런스를 맞추는 건 스크립트가 아니라 숫자를 고치는 일이고, 웹사이트와 번역도 같은 파일을 읽어요."
+ },
+ "be283fa334eb": {
+  "en": "Deo plays it",
+  "t": "Deo가 플레이"
+ },
+ "be8899b3eb1a": {
+  "en": "Deo plays it and merges",
+  "t": "Deo가 플레이하고 병합"
+ },
+ "be93aa3cad4c": {
+  "en": "Text for AI readers",
+  "t": "AI 독자용 텍스트"
+ },
+ "befa62ab7843": {
+  "en": "stamped into the build, never written in the repository",
+  "t": "빌드에 새겨지고, 저장소에는 절대 적지 않음"
+ },
+ "bfd74951d763": {
+  "en": "llms.txt",
+  "t": "llms.txt"
+ },
+ "c08d08ebcfd3": {
+  "en": "Fonts cut to fit",
+  "t": "글꼴은 필요한 만큼만"
+ },
+ "c264df20f962": {
+  "en": "The offline app",
+  "t": "오프라인 앱"
+ },
+ "c391cb9d3b2f": {
+  "en": "Claude writes most of the code, so the checks are there to catch Claude's mistakes before a player does. A change to how the game behaves comes with a test, and a bug found in review gets a test that would have caught it.",
+  "t": "코드 대부분은 Claude가 쓰기 때문에, 검사는 플레이어보다 먼저 Claude의 실수를 잡으려고 있어요. 게임 동작을 바꾸는 변경에는 테스트가 따라오고, 리뷰에서 찾은 버그에는 그걸 잡을 수 있었던 테스트가 붙어요."
+ },
+ "c4683ff14857": {
+  "en": "Changing something that shows up in two places",
+  "t": "두 곳에 나오는 것을 바꿀 때"
+ },
+ "c606f48648b6": {
+  "en": "Specs sheet",
+  "t": "사양 목록"
+ },
+ "c76fbcdf5c0d": {
+  "en": "an installable app at /play/",
+  "t": "/play/의 설치 가능한 앱"
+ },
+ "c78f269bf61d": {
+  "en": "Check every copy against its source",
+  "t": "모든 사본을 원본과 대조"
+ },
+ "c9a87a2a1f32": {
+  "en": "in every language",
+  "t": "모든 언어로"
+ },
+ "cab161b4a4b4": {
+  "en": "Versions and history",
+  "t": "버전과 기록"
+ },
+ "ceeeeffb8d1d": {
+  "en": "Deployed",
+  "t": "배포됨"
+ },
+ "cf39d429c531": {
+  "en": "save.json",
+  "t": "save.json"
+ },
+ "d03745399237": {
+  "en": "Tech Specs — Sinoi the Fisherman",
+  "t": "기술 사양 — Sinoi the Fisherman"
+ },
+ "d156fc499e86": {
+  "en": "messages.pot, then one .po per language",
+  "t": "messages.pot, 그다음 언어마다 .po 하나"
+ },
+ "d15fcc207132": {
+  "en": "the last good site stays up",
+  "t": "마지막 정상 사이트가 그대로 유지"
+ },
+ "d17792149340": {
+  "en": "Which version is it?",
+  "t": "어떤 버전?"
+ },
+ "d24b2b141ae4": {
+  "en": "Keep what still fits",
+  "t": "아직 맞는 건 유지"
+ },
+ "d277e42b1b8f": {
+  "en": "Run every test",
+  "t": "모든 테스트 실행"
+ },
+ "d30a1d22e006": {
+  "en": "facts about this build, for Stats for nerds",
+  "t": "이 빌드에 관한 사실, 전문가용 통계용"
+ },
+ "d3291a24bb99": {
+  "en": "Python tools",
+  "t": "Python 도구"
+ },
+ "d44240b87091": {
+  "en": "Free, no royalties, built for 2D pixel games, and its scenes and scripts are plain text, so every change reads well in a pull request. One project makes both the Android app and the web game. Godot 4.7's single-threaded web export runs on GitHub Pages without special headers.",
+  "t": "무료이고 로열티가 없으며, 2D 픽셀 게임용으로 만들어졌고, 장면과 스크립트가 일반 텍스트라 모든 변경이 풀 리퀘스트에서 잘 읽혀요. 프로젝트 하나로 안드로이드 앱과 웹 게임을 모두 만들어요. Godot 4.7의 싱글 스레드 웹 내보내기는 특별한 헤더 없이 GitHub Pages에서 돌아가요."
+ },
+ "d512f90e06c8": {
+  "en": "GitHub Actions and Pages",
+  "t": "GitHub Actions와 Pages"
+ },
+ "d64275717792": {
+  "en": "until the script is run and the result committed",
+  "t": "스크립트를 실행하고 결과를 커밋할 때까지"
+ },
+ "d69ce3705d70": {
+  "en": "The game and this website speak the series' languages: Chinese, Japanese, Portuguese, Spanish, Arabic, Korean, Malay, Thai, German, Vietnamese, Italian, French, Hindi and Indonesian, plus English. Claude translates them ahead of time, in batches; a sentence that changed shows in English until the next batch, so an English change never waits.",
+  "t": "이 게임과 웹사이트는 시리즈의 언어로 말해요. 중국어, 일본어, 포르투갈어, 스페인어, 아랍어, 한국어, 말레이어, 태국어, 독일어, 베트남어, 이탈리아어, 프랑스어, 힌디어, 인도네시아어, 그리고 영어. Claude가 미리 묶어서 번역해요. 바뀐 문장은 다음 묶음까지 영어로 보이니, 영어 변경이 기다릴 일은 없어요."
+ },
+ "d69e30fc20f3": {
+  "en": "Ask the network first",
+  "t": "먼저 네트워크에 묻기"
+ },
+ "d6c7e1b2965f": {
+  "en": "Nothing changes",
+  "t": "아무것도 안 바뀜"
+ },
+ "d9c32acb1fe7": {
+  "en": "every pixel 3×, 4×, 5×: sharp, never blurry",
+  "t": "픽셀마다 3배, 4배, 5배: 선명하고, 절대 흐리지 않게"
+ },
+ "daaf4d31b78e": {
+  "en": "Decided at the start: the whole game, its tools and its design notes are in the open, under the MIT license. The world and its characters stay the series'.",
+  "t": "처음부터 정한 것: 게임 전체, 도구, 설계 메모를 모두 MIT 라이선스로 공개해요. 세계와 캐릭터는 시리즈의 것이에요."
+ },
+ "db8567d82cd9": {
+  "en": "ScreenFitter",
+  "t": "ScreenFitter"
+ },
+ "dc794a3ae45d": {
+  "en": "Where a fish comes from",
+  "t": "물고기는 어디서 오나"
+ },
+ "dca0b7e67531": {
+  "en": "the only text anyone edits by hand",
+  "t": "사람이 직접 편집하는 유일한 글"
+ },
+ "de0094b728ce": {
+  "en": "every screen opens with no script error; back goes back; the background saves and mutes; a new game starts with 25 pearls",
+  "t": "모든 화면이 스크립트 오류 없이 열림. 뒤로 가기가 됨. 백그라운드에서 저장하고 음소거. 새 게임은 25펄로 시작"
+ },
+ "dfedc748a2db": {
+  "en": "All green?",
+  "t": "모두 통과?"
+ },
+ "e034dc871097": {
+  "en": "shared page parts, game strings, translations, the ideas log",
+  "t": "공유 페이지 부품, 게임 문구, 번역, 아이디어 기록"
+ },
+ "e0a41283f97b": {
+  "en": "What's under the hood",
+  "t": "보닛 아래에는"
+ },
+ "e0afbe595900": {
+  "en": "What a crawler finds",
+  "t": "크롤러가 찾는 것"
+ },
+ "e16d9ae187d5": {
+  "en": "Tests and checks",
+  "t": "테스트와 검사"
+ },
+ "e3054fc25e01": {
+  "en": "Names, places, coins and canon fish are written by sound where the script differs (Chinese, Japanese, Korean, Arabic, Thai, Hindi) and kept as in English elsewhere, spelled the way the series' glossaries spell them. Arabic runs right to left, so every screen is checked mirrored, and German, the longest, is the one that shows where text gets clipped.",
+  "t": "이름, 장소, 화폐, 정사 속 물고기는 글자가 다른 언어(중국어, 일본어, 한국어, 아랍어, 태국어, 힌디어)에서는 소리대로 쓰고, 나머지 언어에서는 영어 그대로 두며, 철자는 시리즈 용어집을 따라요. 아랍어는 오른쪽에서 왼쪽으로 쓰니 모든 화면을 좌우 반전으로 확인하고, 가장 긴 독일어로 글자가 잘리는 곳을 찾아요."
+ },
+ "e336e2415cd5": {
+  "en": "No framework and nothing to build for the pages themselves. The parts every page shares (header, footer, loading screen, Install app) live once in <code translate=\"no\">tools/site_parts/</code>, and a script writes them into each page.",
+  "t": "프레임워크도 없고, 페이지 자체를 빌드할 것도 없어요. 모든 페이지가 공유하는 부분(머리글, 바닥글, 로딩 화면, 앱 설치)은 <code translate=\"no\">tools/site_parts/</code>에 한 번만 두고, 스크립트가 각 페이지에 써 넣어요."
+ },
+ "e3f361951a4e": {
+  "en": "The full version",
+  "t": "전체 버전"
+ },
+ "e52c6bf62448": {
+  "en": "Deo brings the games and what he wants from them; Claude looks them up",
+  "t": "Deo가 게임과 거기서 원하는 것을 가져오고, Claude가 찾아봐요"
+ },
+ "e707244068e1": {
+  "en": "Edit the one source",
+  "t": "하나의 원본을 편집"
+ },
+ "e8e478014a50": {
+  "en": "a short map of the site, written by hand",
+  "t": "사이트의 짧은 지도, 손으로 씀"
+ },
+ "eaa1cc8a9ae3": {
+  "en": "Research by Deovandski and Claude",
+  "t": "조사: Deovandski와 Claude"
+ },
+ "ec4f1f4c529e": {
+  "en": "a new page on the first visit, and offline still works",
+  "t": "첫 방문에 새 페이지, 오프라인에서도 동작"
+ },
+ "ed576cb23877": {
+  "en": "or sends it back",
+  "t": "또는 되돌려 보냄"
+ },
+ "edb70bb0e364": {
+  "en": "places on the map",
+  "t": "지도 위 장소"
+ },
+ "edbb8354eba7": {
+  "en": "How Sinoi the Fisherman works, and why: the build, the stack, one source, a game made of data, saves, translations, the offline app, pixels, tests, versions and the workflow, with flowcharts.",
+  "t": "Sinoi the Fisherman이 어떻게, 왜 이렇게 돌아가는지: 빌드, 기술 스택, 하나의 원본, 데이터로 만든 게임, 저장, 번역, 오프라인 앱, 픽셀, 테스트, 버전, 작업 방식을 순서도와 함께."
+ },
+ "edd9fcccea7f": {
+  "en": "MAJOR.MINOR plus the pull requests merged since",
+  "t": "MAJOR.MINOR에 그 뒤로 병합된 풀 리퀘스트 수를 더함"
+ },
+ "f00c48646f3b": {
+  "en": "The Compatibility renderer",
+  "t": "Compatibility 렌더러"
+ },
+ "f0f6735b432d": {
+  "en": "Plain HTML website",
+  "t": "순수 HTML 웹사이트"
+ },
+ "f1405a1d655f": {
+  "en": "or a pull request: the same steps, without the deploy",
+  "t": "또는 풀 리퀘스트: 같은 단계, 배포만 빼고"
+ },
+ "f2437f8aff65": {
+  "en": "its name, places, seasons, time of day and fight",
+  "t": "이름, 장소, 계절, 시간대, 파이트"
+ },
+ "f3422cec271f": {
+  "en": "GDScript, the Compatibility renderer",
+  "t": "GDScript, Compatibility 렌더러"
+ },
+ "f34727eb7beb": {
+  "en": "Every version keeps its record on the <a href=\"~/history.html\">History page</a>: its dates, what was in it, its numbers and its screenshots. Deo, issue #232: \"This is history in the making so I want to preserve the progress.\" A finished version's screenshots come from the game as it was then, checked out and run again, never retaken from today's code.",
+  "t": "모든 버전은 <a href=\"~/history.html\">기록 페이지</a>에 기록이 남아요. 날짜, 들어 있던 것, 숫자, 스크린샷. Deo, 이슈 #232: \"이건 만들어지고 있는 역사라서 진행 과정을 남기고 싶어요.\" 끝난 버전의 스크린샷은 그때의 게임을 다시 체크아웃해서 돌린 것이고, 오늘의 코드로 다시 찍지 않아요."
+ },
+ "f3de3f0de134": {
+  "en": "each paragraph, keyed by its English",
+  "t": "문단마다, 영어를 키로"
+ },
+ "f4d998ab3cb1": {
+  "en": "The web game installs like an app (from the home page or the game itself; both give the same app). Its offline helper asks the network first and uses its saved copy only when there's no connection, so after a deploy you get the new game straight away instead of last week's (issue #18). The fake-deploy check in CI proves it every time: it installs the game, fakes a deploy, and checks that the next visit gets the new game and that offline still works.",
+  "t": "웹 게임은 앱처럼 설치돼요(홈페이지에서든 게임에서든 같은 앱). 오프라인 도우미는 먼저 네트워크에 묻고, 연결이 없을 때만 저장된 사본을 쓰기 때문에, 배포 뒤에는 지난주 것이 아니라 새 게임을 바로 받아요(이슈 #18). CI의 가짜 배포 검사가 매번 이걸 증명해요. 게임을 설치하고, 배포하는 척한 뒤, 다음 방문에 새 게임이 오는지와 오프라인에서도 되는지를 확인해요."
+ },
+ "f4ee80c5060e": {
+  "en": "as on husbandoutworld.com",
+  "t": "husbandoutworld.com과 같아요"
+ },
+ "f569568fcf0b": {
+  "en": "Main, and all green?",
+  "t": "main이고, 모두 통과?"
+ },
+ "f601400209a6": {
+  "en": "In the game",
+  "t": "게임 안"
+ },
+ "f6994993f011": {
+  "en": "nothing assumes exactly 180 wide",
+  "t": "폭이 정확히 180이라고 가정하지 않음"
+ },
+ "f92a1d22336a": {
+  "en": "Run the script",
+  "t": "스크립트 실행"
+ },
+ "f992b28febf8": {
+  "en": "checks, translations, page parts, placeholder art",
+  "t": "검사, 번역, 페이지 부품, 임시 아트"
+ },
+ "fa14fc65af4f": {
+  "en": "The game is a loop: better gear, better fish, more balls, more gear. Everything that loop runs on is data. A fish says where and when it bites (place, season, day or night) and how it fights; a place says what it costs to reach and what its market pays. Fish come from the #HusbandOutWorld World Lore, with Deo as their creator, and the series wins over anything written here.",
+  "t": "게임은 루프예요. 더 좋은 장비, 더 좋은 물고기, 더 많은 볼, 더 많은 장비. 그 루프가 돌아가는 바탕은 모두 데이터예요. 물고기는 어디서 언제 무는지(장소, 계절, 낮이나 밤)와 어떻게 싸우는지를 갖고, 장소는 가는 비용과 시장이 쳐 주는 값을 가져요. 물고기는 #HusbandOutWorld 세계관 설정에서 오고, Deo가 만든 이이며, 여기 쓴 무엇보다 시리즈가 우선해요."
+ },
+ "faf9c7fbdac6": {
+  "en": "On the line",
+  "t": "줄 끝에"
+ },
+ "fd30f68e2be5": {
+  "en": "Links from the game (the website, GitHub, the series, the AI disclosure) open in a real browser tab, never a browser inside the game, and the game keeps no copy of pages the website already has (issue #313).",
+  "t": "게임의 링크(웹사이트, GitHub, 시리즈, AI 공개)는 게임 안 브라우저가 아니라 진짜 브라우저 탭에서 열리고, 웹사이트에 이미 있는 페이지의 사본을 게임이 따로 갖지 않아요(이슈 #313)."
+ },
+ "fd3ffd4eccca": {
+  "en": "Online?",
+  "t": "온라인?"
+ },
+ "fe3660a5fed5": {
+  "en": "Who does what",
+  "t": "누가 무엇을 하나"
+ },
+ "fe820eeaac36": {
+  "en": "Tap the icon",
+  "t": "아이콘 누르기"
+ },
+ "fea41e7b6976": {
+  "en": "stats.json",
+  "t": "stats.json"
+ },
+ "ffb38a8ab4bb": {
+  "en": "Damaged or newer",
+  "t": "손상됐거나 더 새로움"
+ }
+}

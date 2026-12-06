@@ -1,0 +1,834 @@
+{
+ "013648905089": {
+  "en": "Godot 4.7 and GDScript",
+  "t": "Godot 4.7 和 GDScript"
+ },
+ "0265a28be8ae": {
+  "en": "languages",
+  "t": "种语言"
+ },
+ "03bb61f40656": {
+  "en": "Deo decides",
+  "t": "Deo 做决定"
+ },
+ "0403870a3faf": {
+  "en": "Data files",
+  "t": "数据文件"
+ },
+ "046ab6709b7f": {
+  "en": "only the characters the translations use",
+  "t": "只保留翻译用到的字符"
+ },
+ "0591cbba8d97": {
+  "en": "the idea, the design calls, and the architecture and system design: how the game, the website, saves, translations and the build fit together",
+  "t": "点子、设计决定，以及架构与系统设计：游戏、网站、存档、翻译和构建如何组合在一起"
+ },
+ "06b3487b2772": {
+  "en": "From the launch on, the format only grows, and every change comes with a step that upgrades older saves.",
+  "t": "从上线起，格式只增不减，每次改动都附带一个升级旧存档的步骤。"
+ },
+ "0841a777afa1": {
+  "en": "the whole game is saved on the first visit",
+  "t": "首次访问时整个游戏都会保存"
+ },
+ "094090718404": {
+  "en": "Choice: ",
+  "t": "选择："
+ },
+ "0a7c6f15bd1e": {
+  "en": "fish.json",
+  "t": "fish.json"
+ },
+ "1158d3505258": {
+  "en": "a quick \"not modified\" when nothing changed",
+  "t": "什么都没变时，很快回一句“未修改”"
+ },
+ "11e1722f6459": {
+  "en": "Copy checks",
+  "t": "副本检查"
+ },
+ "1355418343be": {
+  "en": "A crawler or an AI",
+  "t": "爬虫或 AI"
+ },
+ "1511430b6026": {
+  "en": "Pull request opened",
+  "t": "开出拉取请求"
+ },
+ "152c96910d0a": {
+  "en": "it writes every copy: pages, the game's data, the app's manifest",
+  "t": "它写出每一份副本：页面、游戏数据、应用清单"
+ },
+ "17ef2e9c904b": {
+  "en": "on its own branch, with tests",
+  "t": "在自己的分支上，带测试"
+ },
+ "18d805151f42": {
+  "en": "No migrations until 1.0",
+  "t": "1.0 之前不做迁移"
+ },
+ "1a038435cc3c": {
+  "en": "Locked at 1.0",
+  "t": "1.0 时锁定"
+ },
+ "1ad79604bc37": {
+  "en": "How the work gets done",
+  "t": "工作如何完成"
+ },
+ "1bc96d236963": {
+  "en": "Put aside, not lost",
+  "t": "放到一边，不会丢"
+ },
+ "1d567c249756": {
+  "en": "What else was on the table",
+  "t": "还考虑过什么"
+ },
+ "1d77a64d83fb": {
+  "en": "Claude builds it",
+  "t": "Claude 来做"
+ },
+ "218f37ac7c7d": {
+  "en": "Under the hood",
+  "t": "引擎盖下"
+ },
+ "2314cd9ab36a": {
+  "en": "Open the game",
+  "t": "打开游戏"
+ },
+ "25766278292c": {
+  "en": "Want the live numbers for this exact build (commit, test count, translation progress, your browser's specs)? That's <a href=\"~/debug/\">Stats for nerds</a>. This page is the why. That one is the what.",
+  "t": "想看这次构建的实时数字（提交、测试数量、翻译进度、你浏览器的规格）？那是<a href=\"~/debug/\">详细统计信息</a>。这一页讲“为什么”，那一页讲“是什么”。"
+ },
+ "25c7c007e441": {
+  "en": "set by hand, only when Deo asks",
+  "t": "手动设定，只在 Deo 要求时"
+ },
+ "26375677c9cc": {
+  "en": "copied to save.unreadable.json, then a fresh game",
+  "t": "复制为 save.unreadable.json，然后开始新游戏"
+ },
+ "27ff191d72e4": {
+  "en": "Deo",
+  "t": "Deo"
+ },
+ "2b1468fb41eb": {
+  "en": "Fifteen languages",
+  "t": "十五种语言"
+ },
+ "30d7e58d235b": {
+  "en": "Test scripts",
+  "t": "测试脚本"
+ },
+ "31a14db32a64": {
+  "en": "Opening the installed game",
+  "t": "打开已安装的游戏"
+ },
+ "338da59948f9": {
+  "en": "Fake deploy",
+  "t": "模拟部署"
+ },
+ "33f53dc222fa": {
+  "en": "shared parts written in by a script",
+  "t": "共享部件由脚本写入"
+ },
+ "3438837d8155": {
+  "en": "It's the one Godot's web export runs on, and it keeps older Android phones in the game too (Android 7.0 and up).",
+  "t": "Godot 的网页导出就靠它运行，它也让较旧的安卓手机（安卓 7.0 及以上）能玩这款游戏。"
+ },
+ "34c611923066": {
+  "en": "Every page has a description, a canonical link and a link to <code translate=\"no\">llms.txt</code>, and each translation is listed for search engines once it's 90% done. Stats for nerds is the one page kept out of all of it on purpose.",
+  "t": "每个页面都有描述、规范链接和指向 <code translate=\"no\">llms.txt</code> 的链接，每种翻译完成 90% 后才会列给搜索引擎。只有详细统计信息页面被刻意排除在这一切之外。"
+ },
+ "36a63854345c": {
+  "en": "MAJOR.MINOR",
+  "t": "MAJOR.MINOR"
+ },
+ "372391392a69": {
+  "en": "in a browser, or installed",
+  "t": "在浏览器里，或安装后"
+ },
+ "3734bd5a105c": {
+  "en": "saves, fights, the backpack, markets, loans, weather, translations and more",
+  "t": "存档、搏斗、背包、市场、贷款、天气、翻译等等"
+ },
+ "3768524b43b2": {
+  "en": "A plain HTML website",
+  "t": "纯 HTML 网站"
+ },
+ "38ec1a751134": {
+  "en": "Play from the saved copy",
+  "t": "用已保存的副本玩"
+ },
+ "38efd2acf825": {
+  "en": "Saved to: ",
+  "t": "保存到："
+ },
+ "3b1e9cfa9bd1": {
+  "en": "A game made of data",
+  "t": "由数据构成的游戏"
+ },
+ "3b50aad9dd12": {
+  "en": "GitHub Pages",
+  "t": "GitHub Pages"
+ },
+ "3e8a8c816959": {
+  "en": "every test and check runs",
+  "t": "每项测试和检查都会运行"
+ },
+ "3ff25edb85f3": {
+  "en": "CI: does every copy match?",
+  "t": "CI：每份副本都一致吗？"
+ },
+ "43aa18425628": {
+  "en": "Unity (heavier, with more of the project in binary files), Defold (a small community), Flutter with Flame (app-like) and native Kotlin with libGDX (the most hand-written code). The comparison is in <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/docs/white-paper/01-research-analysis.md#engine-and-tech-stack\">chapter 1 of the white paper</a>.",
+  "t": "Unity（更重，项目中更多是二进制文件）、Defold（社区小）、Flutter 加 Flame（更像应用）以及原生 Kotlin 加 libGDX（手写代码最多）。比较见<a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/docs/white-paper/01-research-analysis.md#engine-and-tech-stack\">白皮书第 1 章</a>。"
+ },
+ "455fc7c2cb16": {
+  "en": "counted by the build since MAJOR.MINOR last changed",
+  "t": "从 MAJOR.MINOR 上次改变起，由构建来数"
+ },
+ "48590e314df5": {
+  "en": "Export the web game",
+  "t": "导出网页版游戏"
+ },
+ "4f7d0fb2d6d3": {
+  "en": "This one",
+  "t": "当前版本"
+ },
+ "513a304a2788": {
+  "en": "no \"update ready\" prompt",
+  "t": "不会出现“有更新”的提示"
+ },
+ "516b9485656b": {
+  "en": "The Android app has its own workflow: a debug APK for test phones on every change to the game, signed with a throwaway key made on the spot. No keystore, password or other secret is ever in the repository, and release builds are never made in CI.",
+  "t": "安卓应用有自己的工作流：游戏每次改动都会为测试手机生成一个调试版 APK，用当场生成的一次性密钥签名。密钥库、密码或其他机密从不进入仓库，正式版也从不在 CI 中构建。"
+ },
+ "51c48e6f10c2": {
+  "en": "kept in a cache between runs",
+  "t": "在两次运行之间保存在缓存里"
+ },
+ "524cc297fb47": {
+  "en": "Download Godot",
+  "t": "下载 Godot"
+ },
+ "5397e0583f14": {
+  "en": "Yes",
+  "t": "是"
+ },
+ "53cfcc2264b0": {
+  "en": "Every idea goes into the <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/tree/main/docs/white-paper\">white paper</a>'s ideas log, including the ones that didn't make the cut, with the reason why. The music is Deo's, made with Suno; the art is placeholder until the illustrator draws over it. What's AI and what isn't is all in the <a href=\"~/ai.html\">AI disclosure</a>.",
+  "t": "每个点子都会进入<a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/tree/main/docs/white-paper\">白皮书</a>的点子记录，包括没被采用的，并写明原因。音乐是 Deo 的，用 Suno 制作；美术在插画师重绘之前都是占位的。哪些是 AI、哪些不是，全都写在<a href=\"~/ai.html\">AI 声明</a>里。"
+ },
+ "56095437ef03": {
+  "en": "On the website",
+  "t": "在网站上"
+ },
+ "58b03b4ad817": {
+  "en": "The translated sites",
+  "t": "各语言版网站"
+ },
+ "5d11e9cb9aab": {
+  "en": "under Deo's direction, one issue and one pull request at a time",
+  "t": "在 Deo 的指导下，一个 issue 一个拉取请求地做"
+ },
+ "5ef669455d31": {
+  "en": "Fixed first",
+  "t": "先修好"
+ },
+ "61b77829acc8": {
+  "en": "test scripts",
+  "t": "个测试脚本"
+ },
+ "62bc44bbe061": {
+  "en": "Deo, 2026-12-02: \"We can completely blow up the save mode and not have to worry about migrations and such until we hit V1 and launch.\" Every change to the format bumps its version; an older save keeps what still fits.",
+  "t": "Deo，2026-12-02：“在 V1 上线之前，我们可以把存档模式彻底推翻，不用操心迁移之类的事。”格式每改一次就升一次版本；旧存档保留仍然适用的部分。"
+ },
+ "63f34dd21172": {
+  "en": "Older",
+  "t": "更旧"
+ },
+ "63fce01a2c9b": {
+  "en": "One store per language",
+  "t": "每种语言一个存储"
+ },
+ "64875fcccaac": {
+  "en": "fish",
+  "t": "种鱼"
+ },
+ "648edd6e6099": {
+  "en": "From an idea to your phone",
+  "t": "从一个点子到你的手机"
+ },
+ "649df08a448e": {
+  "en": "English",
+  "t": "英语"
+ },
+ "6616d226d65a": {
+  "en": "llms-full.txt",
+  "t": "llms-full.txt"
+ },
+ "6648f8ac667d": {
+  "en": "Segments",
+  "t": "片段"
+ },
+ "66f5957df734": {
+  "en": "Push to main",
+  "t": "推送到 main"
+ },
+ "6767988958b2": {
+  "en": "Opening a save",
+  "t": "打开存档"
+ },
+ "686b2bbcf8be": {
+  "en": "It's a game that runs entirely on your device, plus a <strong>static website</strong>. No server, no database, no accounts, no ads, no analytics. Your save stays on your phone or in your browser. GitHub hosts the website and the web game for free, and every change has a pull request that says why.",
+  "t": "这是一款完全在你设备上运行的游戏，加上一个<strong>静态网站</strong>。没有服务器、没有数据库、没有账号、没有广告、没有统计分析。你的存档留在你的手机或浏览器里。GitHub 免费托管网站和网页版游戏，每一次改动都有一个写明原因的拉取请求。"
+ },
+ "6ad8e61d8a45": {
+  "en": "What happens on every push to main",
+  "t": "每次推送到 main 时会发生什么"
+ },
+ "6cc3364a242c": {
+  "en": "Open source",
+  "t": "开源"
+ },
+ "6eeb110102fe": {
+  "en": "every page and its translations",
+  "t": "每个页面及其翻译"
+ },
+ "70c183d76cb7": {
+  "en": "pearls, catches, journal, settings",
+  "t": "珀尔、渔获、日志、设置"
+ },
+ "7112d783fcec": {
+  "en": "You found the engine room. This is how Sinoi the Fisherman is put together: what builds it, what stays on your phone, how fourteen languages keep up, and why each piece is there. Flowcharts first, words second.",
+  "t": "你找到了机房。这里讲的是 Sinoi the Fisherman 是怎么搭起来的：谁来构建它、什么留在你的手机上、十四种语言如何跟上，以及每个部件为什么在那里。先看流程图，再看文字。"
+ },
+ "71dc7b23213c": {
+  "en": "game_pot.py",
+  "t": "game_pot.py"
+ },
+ "7265b5de7476": {
+  "en": "fight-box modes",
+  "t": "种搏斗框模式"
+ },
+ "735a8a3b1352": {
+  "en": "an issue on GitHub, with the why",
+  "t": "在 GitHub 上开一个 issue，写明原因"
+ },
+ "73d4221b8d42": {
+  "en": "From 180 pixels wide to your screen",
+  "t": "从 180 像素宽到你的屏幕"
+ },
+ "74868e51645f": {
+  "en": "Where is it?",
+  "t": "它在哪里？"
+ },
+ "75d25d2abda5": {
+  "en": "Claude writes the code",
+  "t": "Claude 编写代码"
+ },
+ "76789fe1b925": {
+  "en": "every string players see",
+  "t": "玩家看到的每一条文本"
+ },
+ "78c897d17abc": {
+  "en": "grows the view to fill the rest of the screen",
+  "t": "把画面扩展到填满屏幕的剩余部分"
+ },
+ "79546b429dbb": {
+  "en": "the test scripts, then whole scenes: every screen opens, back goes back, going to the background saves, a new game starts right",
+  "t": "先是测试脚本，然后是完整场景：每个界面都能打开、返回能返回、切到后台会存档、新游戏正确开始"
+ },
+ "7b249d4276bb": {
+  "en": "tr()",
+  "t": "tr()"
+ },
+ "7bca67676ac3": {
+  "en": "AI readers and search engines",
+  "t": "AI 读者与搜索引擎"
+ },
+ "804780401ab6": {
+  "en": "on your device: private app storage on Android, the browser's storage on the web",
+  "t": "在你的设备上：安卓上是应用私有存储，网页上是浏览器的存储"
+ },
+ "816c52fd2bdd": {
+  "en": "No",
+  "t": "否"
+ },
+ "81e038fb22a6": {
+  "en": "+ merged pull requests",
+  "t": "+ 已合并的拉取请求"
+ },
+ "868370906a7d": {
+  "en": "a new fish is written into the series first",
+  "t": "新鱼先写进系列里"
+ },
+ "881e7431f916": {
+  "en": "Pull request",
+  "t": "拉取请求"
+ },
+ "8908ec9e391e": {
+  "en": "Touch and pixels",
+  "t": "触屏与像素"
+ },
+ "89a58a1b5750": {
+  "en": "Carry on",
+  "t": "继续"
+ },
+ "8a72657011e1": {
+  "en": "Stack, and why",
+  "t": "技术栈及其原因"
+ },
+ "8a98d314cbaa": {
+  "en": "The big picture",
+  "t": "全局"
+ },
+ "8ad8302d110b": {
+  "en": "Translations",
+  "t": "翻译"
+ },
+ "8c85201d6e96": {
+  "en": "The game keeps its own calendar and clock, moved by playing (fishing and travelling), never by the real clock. There's no idle progress, no offline earnings and no energy that comes back by waiting: energy is spent and restored by playing.",
+  "t": "游戏有自己的日历和时钟，随游玩（钓鱼和旅行）推进，从不跟随现实时钟。没有挂机进度、没有离线收益，也没有等着就会回来的体力：体力靠玩来消耗，也靠玩来恢复。"
+ },
+ "8f25e5b184e1": {
+  "en": "Laid out with anchors",
+  "t": "用锚点布局"
+ },
+ "8f272b54acf2": {
+  "en": "Saved copy refreshed",
+  "t": "已保存的副本被刷新"
+ },
+ "900722335a39": {
+  "en": "History numbers",
+  "t": "历史数字"
+ },
+ "905cb326c779": {
+  "en": "You",
+  "t": "你"
+ },
+ "9238090bacff": {
+  "en": "Pixel art only looks right when every pixel is the same size, so the game scales in whole steps with no smoothing, then grows the view to use the whole screen instead of leaving bars (issue #90).",
+  "t": "像素画只有在每个像素大小相同时才好看，所以游戏按整数倍缩放、不做平滑，然后把画面扩展到整个屏幕，而不是留下黑边（issue #90）。"
+ },
+ "943d149d6fdb": {
+  "en": "One English sentence, fourteen more languages",
+  "t": "一句英文，再加十四种语言"
+ },
+ "94de69f905a8": {
+  "en": "Whole-number scale",
+  "t": "整数倍缩放"
+ },
+ "9670c5b7d732": {
+  "en": "game strings to translate",
+  "t": "条待翻译的游戏文本"
+ },
+ "96c6bf2635e4": {
+  "en": "save format version",
+  "t": "存档格式版本"
+ },
+ "977ce5203cea": {
+  "en": "this website and the web game",
+  "t": "本网站和网页版游戏"
+ },
+ "9832d26903cf": {
+  "en": "Godot 4.7",
+  "t": "Godot 4.7"
+ },
+ "983653760c3e": {
+  "en": "for the version being built now",
+  "t": "正在构建的这个版本的"
+ },
+ "98a150aea23a": {
+  "en": "Saves are one JSON file on your device. Nothing is uploaded. <em>Export save</em> and <em>Import save</em> in Settings move it between phones and browsers, and an import that doesn't check out leaves your current save alone. The format is written down in <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/docs/SAVE_FORMAT.md\">SAVE_FORMAT.md</a>.",
+  "t": "存档是你设备上的一个 JSON 文件。什么都不上传。设置里的<em>导出存档</em>和<em>导入存档</em>可以在手机和浏览器之间转移它，通不过检查的导入不会动你当前的存档。格式写在 <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/docs/SAVE_FORMAT.md\">SAVE_FORMAT.md</a> 里。"
+ },
+ "991b411cc600": {
+  "en": "sitemap.xml",
+  "t": "sitemap.xml"
+ },
+ "9a362e734181": {
+  "en": "Where a version number comes from",
+  "t": "版本号从哪里来"
+ },
+ "9b2c16a0893b": {
+  "en": "Data, not code",
+  "t": "是数据，不是代码"
+ },
+ "9bb44aa2c263": {
+  "en": "One source",
+  "t": "单一来源"
+ },
+ "a071715225c9": {
+  "en": "Ready to merge",
+  "t": "可以合并"
+ },
+ "a2555f9323d2": {
+  "en": "Anything shown in two places comes from one source, never a pasted copy. The credits and the support text live in one file that the game, the home page and the app's description all read. The privacy policy and the AI disclosure are Markdown files that become pages. Every page's header, footer and loading screen are written in from one piece each. A copy that drifts is a bug waiting to happen, so CI refuses one.",
+  "t": "凡是显示在两处的东西都来自一个来源，绝不用粘贴的副本。致谢和支持文字放在一个文件里，游戏、首页和应用描述都读它。隐私政策和 AI 声明是变成页面的 Markdown 文件。每个页面的页头、页脚和加载画面各自从一个部件写入。会走样的副本迟早出问题，所以 CI 不放行。"
+ },
+ "a51db20b066f": {
+  "en": "Work out the version",
+  "t": "算出版本号"
+ },
+ "a9c2a90f43b8": {
+  "en": "live on GitHub Pages",
+  "t": "在 GitHub Pages 上线"
+ },
+ "abd41d2fa5fb": {
+  "en": "Scene checks",
+  "t": "场景检查"
+ },
+ "ac9309e78131": {
+  "en": "the game is drawn at this size, portrait",
+  "t": "游戏以这个尺寸竖屏绘制"
+ },
+ "acebba727d40": {
+  "en": "servers, ads and in-app purchases",
+  "t": "服务器、广告和内购"
+ },
+ "ad665a4d8c53": {
+  "en": "JSON, one file per kind of thing",
+  "t": "JSON，每类东西一个文件"
+ },
+ "af9a719818a0": {
+  "en": "It's touch first. The fight box needs at most two fingers of one hand (index and middle), and starts out playable with one. Android's back button and the browser's back go back a screen everywhere (issue #108).",
+  "t": "触屏优先。搏斗框最多只需一只手的两根手指（食指和中指），一开始用一根手指也能玩。安卓的返回键和浏览器的返回在任何地方都会回到上一个界面（issue #108）。"
+ },
+ "b0823d7eb4e6": {
+  "en": "pulls every name players see into the translations",
+  "t": "把玩家看到的每个名字都送去翻译"
+ },
+ "b149eabaf973": {
+  "en": "Built at deploy",
+  "t": "部署时构建"
+ },
+ "b25de8082c15": {
+  "en": "What has to pass before Deo sees a pull request as ready",
+  "t": "在 Deo 认为拉取请求可以看之前必须通过的"
+ },
+ "b27e47ff2436": {
+  "en": "Always the newest game",
+  "t": "永远是最新的游戏"
+ },
+ "b27fdf8708cc": {
+  "en": "the text of every page, built at deploy",
+  "t": "每个页面的文本，部署时生成"
+ },
+ "b39c8d29d2ea": {
+  "en": "every generated file matches its source",
+  "t": "每个生成的文件都与来源一致"
+ },
+ "bb1b67fda113": {
+  "en": "The World Lore",
+  "t": "世界观设定"
+ },
+ "bc424b5a6f03": {
+  "en": "The check fails",
+  "t": "检查失败"
+ },
+ "bd83f96edee7": {
+  "en": "Fish, gear, places, fares, weather, markets and events live in <code translate=\"no\">game/data/*.json</code>. Balancing the game means editing a number, not a script, and the website and the translations read the same files.",
+  "t": "鱼、装备、地点、车费、天气、市场和事件都在 <code translate=\"no\">game/data/*.json</code> 里。平衡游戏就是改一个数字，而不是改脚本，网站和翻译读的也是同样的文件。"
+ },
+ "be283fa334eb": {
+  "en": "Deo plays it",
+  "t": "Deo 试玩"
+ },
+ "be8899b3eb1a": {
+  "en": "Deo plays it and merges",
+  "t": "Deo 试玩后合并"
+ },
+ "be93aa3cad4c": {
+  "en": "Text for AI readers",
+  "t": "给 AI 读者的文本"
+ },
+ "befa62ab7843": {
+  "en": "stamped into the build, never written in the repository",
+  "t": "写进构建里，从不写进仓库"
+ },
+ "bfd74951d763": {
+  "en": "llms.txt",
+  "t": "llms.txt"
+ },
+ "c08d08ebcfd3": {
+  "en": "Fonts cut to fit",
+  "t": "字体按需裁剪"
+ },
+ "c264df20f962": {
+  "en": "The offline app",
+  "t": "离线应用"
+ },
+ "c391cb9d3b2f": {
+  "en": "Claude writes most of the code, so the checks are there to catch Claude's mistakes before a player does. A change to how the game behaves comes with a test, and a bug found in review gets a test that would have caught it.",
+  "t": "大部分代码是 Claude 写的，所以这些检查是为了在玩家之前抓住 Claude 的错误。改变游戏行为的改动要带测试，审查中发现的 bug 要补上一个本来能抓住它的测试。"
+ },
+ "c4683ff14857": {
+  "en": "Changing something that shows up in two places",
+  "t": "修改出现在两处的东西"
+ },
+ "c606f48648b6": {
+  "en": "Specs sheet",
+  "t": "规格清单"
+ },
+ "c76fbcdf5c0d": {
+  "en": "an installable app at /play/",
+  "t": "/play/ 上可安装的应用"
+ },
+ "c78f269bf61d": {
+  "en": "Check every copy against its source",
+  "t": "把每份副本与来源核对"
+ },
+ "c9a87a2a1f32": {
+  "en": "in every language",
+  "t": "每种语言都有"
+ },
+ "cab161b4a4b4": {
+  "en": "Versions and history",
+  "t": "版本与历史"
+ },
+ "ceeeeffb8d1d": {
+  "en": "Deployed",
+  "t": "已部署"
+ },
+ "cf39d429c531": {
+  "en": "save.json",
+  "t": "save.json"
+ },
+ "d03745399237": {
+  "en": "Tech Specs — Sinoi the Fisherman",
+  "t": "技术规格 — Sinoi the Fisherman"
+ },
+ "d156fc499e86": {
+  "en": "messages.pot, then one .po per language",
+  "t": "messages.pot，然后每种语言一个 .po"
+ },
+ "d15fcc207132": {
+  "en": "the last good site stays up",
+  "t": "上一个正常的网站继续在线"
+ },
+ "d17792149340": {
+  "en": "Which version is it?",
+  "t": "是哪个版本？"
+ },
+ "d24b2b141ae4": {
+  "en": "Keep what still fits",
+  "t": "保留仍然适用的部分"
+ },
+ "d277e42b1b8f": {
+  "en": "Run every test",
+  "t": "运行所有测试"
+ },
+ "d30a1d22e006": {
+  "en": "facts about this build, for Stats for nerds",
+  "t": "关于本次构建的事实，供详细统计信息使用"
+ },
+ "d3291a24bb99": {
+  "en": "Python tools",
+  "t": "Python 工具"
+ },
+ "d44240b87091": {
+  "en": "Free, no royalties, built for 2D pixel games, and its scenes and scripts are plain text, so every change reads well in a pull request. One project makes both the Android app and the web game. Godot 4.7's single-threaded web export runs on GitHub Pages without special headers.",
+  "t": "免费、无版税，专为 2D 像素游戏打造，场景和脚本都是纯文本，所以每次改动在拉取请求里都很好读。一个项目就能做出安卓应用和网页版游戏。Godot 4.7 的单线程网页导出无需特殊请求头就能在 GitHub Pages 上运行。"
+ },
+ "d512f90e06c8": {
+  "en": "GitHub Actions and Pages",
+  "t": "GitHub Actions 和 Pages"
+ },
+ "d64275717792": {
+  "en": "until the script is run and the result committed",
+  "t": "直到运行脚本并提交结果"
+ },
+ "d69ce3705d70": {
+  "en": "The game and this website speak the series' languages: Chinese, Japanese, Portuguese, Spanish, Arabic, Korean, Malay, Thai, German, Vietnamese, Italian, French, Hindi and Indonesian, plus English. Claude translates them ahead of time, in batches; a sentence that changed shows in English until the next batch, so an English change never waits.",
+  "t": "这款游戏和本网站说系列的语言：中文、日语、葡萄牙语、西班牙语、阿拉伯语、韩语、马来语、泰语、德语、越南语、意大利语、法语、印地语和印尼语，外加英语。Claude 提前分批翻译；改动过的句子在下一批之前以英文显示，所以英文的改动从不需要等待。"
+ },
+ "d69e30fc20f3": {
+  "en": "Ask the network first",
+  "t": "先问网络"
+ },
+ "d6c7e1b2965f": {
+  "en": "Nothing changes",
+  "t": "什么都不变"
+ },
+ "d9c32acb1fe7": {
+  "en": "every pixel 3×, 4×, 5×: sharp, never blurry",
+  "t": "每个像素放大 3 倍、4 倍、5 倍：清晰，从不模糊"
+ },
+ "daaf4d31b78e": {
+  "en": "Decided at the start: the whole game, its tools and its design notes are in the open, under the MIT license. The world and its characters stay the series'.",
+  "t": "一开始就定下：整个游戏、它的工具和设计笔记全部公开，采用 MIT 许可证。世界和角色仍归系列所有。"
+ },
+ "db8567d82cd9": {
+  "en": "ScreenFitter",
+  "t": "ScreenFitter"
+ },
+ "dc794a3ae45d": {
+  "en": "Where a fish comes from",
+  "t": "一条鱼从哪里来"
+ },
+ "dca0b7e67531": {
+  "en": "the only text anyone edits by hand",
+  "t": "唯一由人手编辑的文本"
+ },
+ "de0094b728ce": {
+  "en": "every screen opens with no script error; back goes back; the background saves and mutes; a new game starts with 25 pearls",
+  "t": "每个界面打开时都没有脚本错误；返回能返回；切到后台会存档并静音；新游戏以 25 珀尔开始"
+ },
+ "dfedc748a2db": {
+  "en": "All green?",
+  "t": "全部通过？"
+ },
+ "e034dc871097": {
+  "en": "shared page parts, game strings, translations, the ideas log",
+  "t": "共享的页面部件、游戏文本、翻译、点子记录"
+ },
+ "e0a41283f97b": {
+  "en": "What's under the hood",
+  "t": "引擎盖下有什么"
+ },
+ "e0afbe595900": {
+  "en": "What a crawler finds",
+  "t": "爬虫会找到什么"
+ },
+ "e16d9ae187d5": {
+  "en": "Tests and checks",
+  "t": "测试与检查"
+ },
+ "e3054fc25e01": {
+  "en": "Names, places, coins and canon fish are written by sound where the script differs (Chinese, Japanese, Korean, Arabic, Thai, Hindi) and kept as in English elsewhere, spelled the way the series' glossaries spell them. Arabic runs right to left, so every screen is checked mirrored, and German, the longest, is the one that shows where text gets clipped.",
+  "t": "在文字不同的语言（中文、日语、韩语、阿拉伯语、泰语、印地语）里，名字、地名、货币和正典中的鱼按读音书写，在其他语言里保持英文，拼法都按系列的词汇表。阿拉伯语从右向左书写，所以每个界面都要镜像检查；德语最长，最能看出哪里文字会被截断。"
+ },
+ "e336e2415cd5": {
+  "en": "No framework and nothing to build for the pages themselves. The parts every page shares (header, footer, loading screen, Install app) live once in <code translate=\"no\">tools/site_parts/</code>, and a script writes them into each page.",
+  "t": "没有框架，页面本身也无需构建。每个页面共享的部分（页头、页脚、加载画面、安装应用）只在 <code translate=\"no\">tools/site_parts/</code> 里放一份，由脚本写进每个页面。"
+ },
+ "e3f361951a4e": {
+  "en": "The full version",
+  "t": "完整版本号"
+ },
+ "e52c6bf62448": {
+  "en": "Deo brings the games and what he wants from them; Claude looks them up",
+  "t": "Deo 带来游戏以及他想从中得到什么；Claude 负责查资料"
+ },
+ "e707244068e1": {
+  "en": "Edit the one source",
+  "t": "编辑唯一的来源"
+ },
+ "e8e478014a50": {
+  "en": "a short map of the site, written by hand",
+  "t": "网站的简短地图，手写"
+ },
+ "eaa1cc8a9ae3": {
+  "en": "Research by Deovandski and Claude",
+  "t": "调研：Deovandski 和 Claude"
+ },
+ "ec4f1f4c529e": {
+  "en": "a new page on the first visit, and offline still works",
+  "t": "首次访问就是新页面，离线依然可用"
+ },
+ "ed576cb23877": {
+  "en": "or sends it back",
+  "t": "或者打回去"
+ },
+ "edb70bb0e364": {
+  "en": "places on the map",
+  "t": "个地图地点"
+ },
+ "edbb8354eba7": {
+  "en": "How Sinoi the Fisherman works, and why: the build, the stack, one source, a game made of data, saves, translations, the offline app, pixels, tests, versions and the workflow, with flowcharts.",
+  "t": "Sinoi the Fisherman 如何运作以及为什么：构建、技术栈、单一来源、由数据构成的游戏、存档、翻译、离线应用、像素、测试、版本和工作流程，配有流程图。"
+ },
+ "edd9fcccea7f": {
+  "en": "MAJOR.MINOR plus the pull requests merged since",
+  "t": "MAJOR.MINOR 加上之后合并的拉取请求数"
+ },
+ "f00c48646f3b": {
+  "en": "The Compatibility renderer",
+  "t": "Compatibility 渲染器"
+ },
+ "f0f6735b432d": {
+  "en": "Plain HTML website",
+  "t": "纯 HTML 网站"
+ },
+ "f1405a1d655f": {
+  "en": "or a pull request: the same steps, without the deploy",
+  "t": "或者一个拉取请求：同样的步骤，只是不部署"
+ },
+ "f2437f8aff65": {
+  "en": "its name, places, seasons, time of day and fight",
+  "t": "它的名字、地点、季节、时段和搏斗方式"
+ },
+ "f3422cec271f": {
+  "en": "GDScript, the Compatibility renderer",
+  "t": "GDScript，Compatibility 渲染器"
+ },
+ "f34727eb7beb": {
+  "en": "Every version keeps its record on the <a href=\"~/history.html\">History page</a>: its dates, what was in it, its numbers and its screenshots. Deo, issue #232: \"This is history in the making so I want to preserve the progress.\" A finished version's screenshots come from the game as it was then, checked out and run again, never retaken from today's code.",
+  "t": "每个版本都在<a href=\"~/history.html\">历史页面</a>上留有记录：日期、内容、数字和截图。Deo，issue #232：“这是正在创造的历史，所以我想把进展保存下来。”已完成版本的截图来自当时的游戏，重新检出并运行，从不用今天的代码重拍。"
+ },
+ "f3de3f0de134": {
+  "en": "each paragraph, keyed by its English",
+  "t": "每个段落，以它的英文为键"
+ },
+ "f4d998ab3cb1": {
+  "en": "The web game installs like an app (from the home page or the game itself; both give the same app). Its offline helper asks the network first and uses its saved copy only when there's no connection, so after a deploy you get the new game straight away instead of last week's (issue #18). The fake-deploy check in CI proves it every time: it installs the game, fakes a deploy, and checks that the next visit gets the new game and that offline still works.",
+  "t": "网页版游戏可以像应用一样安装（从首页或游戏本身安装，都是同一个应用）。它的离线助手先问网络，只有没有网络时才用保存的副本，所以部署之后你马上就能玩到新游戏，而不是上周的版本（issue #18）。CI 里的模拟部署检查每次都会证明这一点：它安装游戏、假装部署，然后检查下一次访问拿到的是新游戏，并且离线依然可用。"
+ },
+ "f4ee80c5060e": {
+  "en": "as on husbandoutworld.com",
+  "t": "和 husbandoutworld.com 一样"
+ },
+ "f569568fcf0b": {
+  "en": "Main, and all green?",
+  "t": "是 main，并且全部通过？"
+ },
+ "f601400209a6": {
+  "en": "In the game",
+  "t": "在游戏里"
+ },
+ "f6994993f011": {
+  "en": "nothing assumes exactly 180 wide",
+  "t": "不假设宽度正好是 180"
+ },
+ "f92a1d22336a": {
+  "en": "Run the script",
+  "t": "运行脚本"
+ },
+ "f992b28febf8": {
+  "en": "checks, translations, page parts, placeholder art",
+  "t": "检查、翻译、页面部件、占位美术"
+ },
+ "fa14fc65af4f": {
+  "en": "The game is a loop: better gear, better fish, more balls, more gear. Everything that loop runs on is data. A fish says where and when it bites (place, season, day or night) and how it fights; a place says what it costs to reach and what its market pays. Fish come from the #HusbandOutWorld World Lore, with Deo as their creator, and the series wins over anything written here.",
+  "t": "游戏是一个循环：更好的装备、更好的鱼、更多的球、更多的装备。这个循环所依赖的一切都是数据。一条鱼写明它在哪里、什么时候咬钩（地点、季节、白天或夜晚）以及怎么搏斗；一个地点写明去那里要花多少、它的市场付多少。鱼来自 #HusbandOutWorld 的世界观设定，由 Deo 创作，系列的说法优先于这里写的任何内容。"
+ },
+ "faf9c7fbdac6": {
+  "en": "On the line",
+  "t": "上钩"
+ },
+ "fd30f68e2be5": {
+  "en": "Links from the game (the website, GitHub, the series, the AI disclosure) open in a real browser tab, never a browser inside the game, and the game keeps no copy of pages the website already has (issue #313).",
+  "t": "游戏里的链接（网站、GitHub、系列、AI 声明）会在真正的浏览器标签页里打开，从不在游戏内置浏览器里打开；网站上已有的页面，游戏不另存副本（issue #313）。"
+ },
+ "fd3ffd4eccca": {
+  "en": "Online?",
+  "t": "在线吗？"
+ },
+ "fe3660a5fed5": {
+  "en": "Who does what",
+  "t": "谁做什么"
+ },
+ "fe820eeaac36": {
+  "en": "Tap the icon",
+  "t": "点图标"
+ },
+ "fea41e7b6976": {
+  "en": "stats.json",
+  "t": "stats.json"
+ },
+ "ffb38a8ab4bb": {
+  "en": "Damaged or newer",
+  "t": "损坏或更新"
+ }
+}

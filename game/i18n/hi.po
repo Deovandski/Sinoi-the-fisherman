@@ -156,7 +156,7 @@ msgstr "सिनोई अपना सामान रखता है"
 
 #: scripts/backpack/backpack_view.gd
 msgid "No room in that tab"
-msgstr ""
+msgstr "उस टैब में जगह नहीं है"
 
 #: scripts/backpack/backpack_view.gd
 msgid "It doesn't fit there"
@@ -165,12 +165,12 @@ msgstr "वहाँ नहीं समाता"
 #: scripts/backpack/backpack_view.gd
 #, c-format
 msgid "Tab %d"
-msgstr ""
+msgstr "टैब %d"
 
 #: scripts/backpack/backpack_view.gd
 #, c-format
 msgid "%d of %d cells used. Tap a tab to open it, and the open one to paint it. Drag something onto a tab to move it there."
-msgstr ""
+msgstr "%d/%d खाने इस्तेमाल में। टैब खोलने के लिए उस पर टैप करें, और खुले टैब पर टैप करके उसे रंगें। किसी चीज़ को टैब पर खींचकर वहाँ ले जाएँ।"
 
 #: scripts/backpack/backpack_view.gd
 msgid "Nothing in hand"
@@ -224,7 +224,7 @@ msgstr "हो गया"
 #: scripts/backpack/pack_overlay.gd
 #, c-format
 msgid "Backpack: tab %d of %d, %d/%d cells"
-msgstr ""
+msgstr "बस्ता: टैब %d / %d, %d/%d खाने"
 
 #: scripts/backpack/pack_overlay.gd
 #, c-format
@@ -233,7 +233,7 @@ msgstr "बैकपैक %d/%d खाने"
 
 #: scripts/backpack/pack_overlay.gd
 msgid "Pack the fish first"
-msgstr ""
+msgstr "पहले मछलियाँ भरें"
 
 #: scripts/backpack/pack_overlay.gd
 msgid "Drag the fish into the backpack, or throw it back."
@@ -242,16 +242,16 @@ msgstr "मछली को बैकपैक में खींचें, य
 #: scripts/backpack/tab_palette.gd
 #, c-format
 msgid "Paint tab %d"
-msgstr ""
+msgstr "टैब %d रंगें"
 
 #: scripts/backpack/tab_palette.gd
 msgid "Plain"
-msgstr ""
+msgstr "सादा"
 
 #: scripts/backpack/tab_palette.gd
 #, c-format
 msgid "Colour %d"
-msgstr ""
+msgstr "रंग %d"
 
 #: scripts/backpack_test.gd
 #, c-format
@@ -478,7 +478,7 @@ msgstr "साउंड इफ़ेक्ट"
 
 #: scripts/debug_menu.gd
 msgid "Story"
-msgstr ""
+msgstr "कहानी"
 
 #: scripts/debug_menu.gd
 msgid "Intro (webcomic)"
@@ -486,7 +486,7 @@ msgstr "इंट्रो (वेबकॉमिक)"
 
 #: scripts/debug_menu.gd
 msgid "Bedtime:"
-msgstr ""
+msgstr "सोने का समय:"
 
 #: scripts/debug_menu.gd
 #: scripts/ui/explainers.gd
@@ -496,15 +496,15 @@ msgstr "घर"
 #: scripts/debug_menu.gd
 #: scripts/journey_screen.gd
 msgid "Rough"
-msgstr ""
+msgstr "खुले में"
 
 #: scripts/debug_menu.gd
 msgid "The sharks' threat (Winga mail)"
-msgstr ""
+msgstr "सूदख़ोरों की धमकी (विंगा डाक)"
 
 #: scripts/debug_menu.gd
 msgid "The taking at night, then game over"
-msgstr ""
+msgstr "रात में अपहरण, फिर खेल ख़त्म"
 
 #: scripts/debug_menu.gd
 #: scripts/game_over.gd
@@ -513,19 +513,19 @@ msgstr "खेल ख़त्म"
 
 #: scripts/debug_menu.gd
 msgid "Good ending"
-msgstr ""
+msgstr "अच्छा अंत"
 
 #: scripts/debug_menu.gd
 msgid "Ready-made saves"
-msgstr ""
+msgstr "तैयार सेव"
 
 #: scripts/debug_menu.gd
 msgid "Loading one replaces your game; your own save is kept for Restore. Hold one to see what it is."
-msgstr ""
+msgstr "इनमें से एक लोड करने पर आपका खेल बदल जाएगा; आपका अपना सेव 'वापस लाएँ' के लिए रखा रहता है। देखने के लिए किसी एक को दबाकर रखें।"
 
 #: scripts/debug_menu.gd
 msgid "Restore my save"
-msgstr ""
+msgstr "मेरा सेव वापस लाएँ"
 
 #: scripts/debug_menu.gd
 msgid "Save"
@@ -542,11 +542,11 @@ msgstr "सेव पेस्ट करें"
 #: scripts/debug_menu.gd
 #, c-format
 msgid "Loaded: %s. Press Back, then Play."
-msgstr ""
+msgstr "लोड हुआ: %s। वापस दबाएँ, फिर खेलें।"
 
 #: scripts/debug_menu.gd
 msgid "Your own save is back."
-msgstr ""
+msgstr "आपका अपना सेव वापस आ गया।"
 
 #: scripts/debug_menu.gd
 msgid "Save reset."
@@ -554,59 +554,59 @@ msgstr "सेव रीसेट हो गया।"
 
 #: scripts/debug_saves.gd
 msgid "3 days before the good ending"
-msgstr ""
+msgstr "अच्छे अंत से 3 दिन पहले"
 
 #: scripts/debug_saves.gd
 msgid "Asa 1st, 1025 A.G. is three nights away, with no debts and a full purse. Sleep three times."
-msgstr ""
+msgstr "आसा 1, 1025 A.G. तीन रातें दूर है, कोई क़र्ज़ नहीं और बटुआ भरा हुआ। तीन बार सोएँ।"
 
 #: scripts/debug_saves.gd
 msgid "Before the sharks' threat"
-msgstr ""
+msgstr "सूदख़ोरों की धमकी से पहले"
 
 #: scripts/debug_saves.gd
 msgid "A shark loan is long overdue and the danger is high: each night the sharks may threaten Itanema."
-msgstr ""
+msgstr "एक सूदख़ोर का क़र्ज़ बहुत पहले बकाया हो चुका है और ख़तरा ज़्यादा है: हर रात सूदख़ोर इटानेमा को धमका सकते हैं।"
 
 #: scripts/debug_saves.gd
 msgid "3 days before game over"
-msgstr ""
+msgstr "खेल ख़त्म होने से 3 दिन पहले"
 
 #: scripts/debug_saves.gd
 msgid "The sharks threatened Itanema 8 days ago and he can't pay: three nights left before they take her."
-msgstr ""
+msgstr "सूदख़ोरों ने 8 दिन पहले इटानेमा को धमकाया था और वह चुका नहीं सकता: उसे ले जाने से पहले तीन रातें बाक़ी हैं।"
 
 #: scripts/debug_saves.gd
 msgid "3 days before a shark loan is due"
-msgstr ""
+msgstr "सूदख़ोर का क़र्ज़ चुकाने की तारीख़ से 3 दिन पहले"
 
 #: scripts/debug_saves.gd
 msgid "A 500 pearl shark loan at Sanbi falls due in three days."
-msgstr ""
+msgstr "सनबी में 500 पर्ल का सूदख़ोर का क़र्ज़ तीन दिन में चुकाना है।"
 
 #: scripts/debug_saves.gd
 msgid "3 days before the White Roundie festival"
-msgstr ""
+msgstr "व्हाइट राउंडी मेले से 3 दिन पहले"
 
 #: scripts/debug_saves.gd
 msgid "At Freeish, three days before the festival starts there."
-msgstr ""
+msgstr "फ़्रीइश में, वहाँ मेला शुरू होने से तीन दिन पहले।"
 
 #: scripts/debug_saves.gd
 msgid "Tons of money"
-msgstr ""
+msgstr "ढेर सारा पैसा"
 
 #: scripts/debug_saves.gd
 msgid "A million pearls and no debts."
-msgstr ""
+msgstr "दस लाख पर्ल और कोई क़र्ज़ नहीं।"
 
 #: scripts/debug_saves.gd
 msgid "Tons of debt"
-msgstr ""
+msgstr "ढेर सारा क़र्ज़"
 
 #: scripts/debug_saves.gd
 msgid "A big Forway loan and a shark loan in every region, with an empty purse."
-msgstr ""
+msgstr "फ़ॉरवे का बड़ा क़र्ज़ और हर इलाक़े में एक सूदख़ोर का क़र्ज़, ख़ाली बटुए के साथ।"
 
 #: scripts/embassy_screen.gd
 #: scripts/play_map.gd
@@ -1165,15 +1165,15 @@ msgstr "बढ़ती"
 
 #: scripts/game_over.gd
 msgid "The loan sharks took Itanema away, and Sinoi kept fumbling things until not even Forway would help him."
-msgstr ""
+msgstr "सूदख़ोर इटानेमा को ले गए, और सिनोई गड़बड़ करता रहा, यहाँ तक कि फ़ॉरवे ने भी उसकी मदद करना छोड़ दिया।"
 
 #: scripts/game_over.gd
 msgid "Find out what happens next on the #HusbandOutWorld website. Or play again!"
-msgstr ""
+msgstr "आगे क्या हुआ, यह #HusbandOutWorld वेबसाइट पर जानें। या फिर से खेलें!"
 
 #: scripts/game_over.gd
 msgid "What happens next"
-msgstr ""
+msgstr "आगे क्या हुआ"
 
 #: scripts/game_over.gd
 #, c-format
@@ -1188,7 +1188,7 @@ msgstr "शून्य से फिर शुरू करें"
 
 #: scripts/good_ending.gd
 msgid "You made it to 1025 A.G.!"
-msgstr ""
+msgstr "आप 1025 A.G. तक पहुँच गए!"
 
 #: scripts/good_ending.gd
 #: scripts/support_screen.gd
@@ -1197,26 +1197,26 @@ msgstr "शीर्षक के नीचे झुकते A Husband Out of 
 
 #: scripts/good_ending.gd
 msgid "The whole cast bows to you. You did a much better job than Sinoi did in the #HusbandOutWorld series."
-msgstr ""
+msgstr "पूरी कास्ट आपके आगे झुकती है। आपने #HusbandOutWorld सीरीज़ के सिनोई से कहीं बेहतर किया।"
 
 #: scripts/good_ending.gd
 msgid "In the books, Sinoi was deep in debt. It got so bad that the loan sharks took Itanema, his own daughter, and even Forway stopped helping him. He got lucky: Queen Neferteri helped him."
-msgstr ""
+msgstr "किताबों में, सिनोई क़र्ज़ में डूबा हुआ था। हालात इतने बिगड़ गए कि सूदख़ोर उसकी अपनी बेटी इटानेमा को ले गए, और फ़ॉरवे ने भी उसकी मदद करना बंद कर दिया। उसकी क़िस्मत अच्छी थी: रानी नेफ़रटेरी ने उसकी मदद की।"
 
 #: scripts/good_ending.gd
 #, c-format
 msgid "You kept him fishing for %d day."
 msgid_plural "You kept him fishing for %d days."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "आपने उसे %d दिन मछली पकड़ने दी।"
+msgstr[1] "आपने उसे %d दिन मछली पकड़ने दी।"
 
 #: scripts/good_ending.gd
 msgid "Keep playing as long as you like. We truly appreciate it all. Spread the word!"
-msgstr ""
+msgstr "जितना चाहें खेलते रहें। हम सचमुच हर चीज़ की क़द्र करते हैं। बात फैलाएँ!"
 
 #: scripts/good_ending.gd
 msgid "Keep playing"
-msgstr ""
+msgstr "खेलते रहें"
 
 #: scripts/good_ending.gd
 #: scripts/main.gd
@@ -1225,7 +1225,7 @@ msgstr "शेयर करें"
 
 #: scripts/good_ending.gd
 msgid "Read the series"
-msgstr ""
+msgstr "सीरीज़ पढ़ें"
 
 #: scripts/good_ending.gd
 #: scripts/main.gd
@@ -1234,7 +1234,7 @@ msgstr "Sinoi the Fisherman"
 
 #: scripts/good_ending.gd
 msgid "I kept Sinoi out of the loan sharks' hands all the way to 1025 A.G. Can you?"
-msgstr ""
+msgstr "मैंने सिनोई को 1025 A.G. तक सूदख़ोरों के हाथ से बचाए रखा। क्या आप कर सकते हैं?"
 
 #: scripts/inn_screen.gd
 #: scripts/market_screen.gd
@@ -1373,7 +1373,7 @@ msgstr "मछलियाँ"
 #: scripts/journey_screen.gd
 #: scripts/market_screen.gd
 msgid "Merchants"
-msgstr ""
+msgstr "व्यापारी"
 
 #: scripts/journal_screen.gd
 #, c-format
@@ -1383,12 +1383,12 @@ msgstr "%d / %d मछलियाँ मिलीं - कुल %d पकड�
 #: scripts/journal_screen.gd
 #, c-format
 msgid "%d hearts with merchants in %d towns"
-msgstr ""
+msgstr "%d दिल, %d क़स्बों के व्यापारियों के साथ"
 
 #: scripts/journal_screen.gd
 #, c-format
 msgid "Selling fish in a town makes friends with its merchants: every %d pearls fill a heart. More hearts, more free rides offered at the tavern."
-msgstr ""
+msgstr "किसी क़स्बे में मछली बेचने से वहाँ के व्यापारियों से दोस्ती होती है: हर %d पर्ल से एक दिल भरता है। जितने ज़्यादा दिल, सराय में मुफ़्त सवारी की पेशकश उतनी ज़्यादा।"
 
 #: scripts/journal_screen.gd
 #: scripts/ui/explainers.gd
@@ -1398,16 +1398,16 @@ msgstr "यहाँ"
 #: scripts/journal_screen.gd
 #, c-format
 msgid "%d of %d pearls to the next heart."
-msgstr ""
+msgstr "अगले दिल तक %d / %d पर्ल।"
 
 #: scripts/journal_screen.gd
 msgid "Every heart filled."
-msgstr ""
+msgstr "हर दिल भर गया।"
 
 #: scripts/journal_screen.gd
 #, c-format
 msgid "Free ride offered: %d%% a day."
-msgstr ""
+msgstr "मुफ़्त सवारी की पेशकश: रोज़ %d%%।"
 
 #: scripts/journal_screen.gd
 #: scripts/play_map.gd
@@ -1508,7 +1508,7 @@ msgstr "आज रात सिनोई कहाँ सोएगा?"
 
 #: scripts/journey_screen.gd
 msgid "On foot, he stays two nights here."
-msgstr ""
+msgstr "पैदल होने से वह यहाँ दो रातें रुकता है।"
 
 #: scripts/journey_screen.gd
 #: scripts/road_test.gd
@@ -1529,11 +1529,11 @@ msgstr "खुले में सोएँ (मुफ़्त)"
 
 #: scripts/journey_screen.gd
 msgid "A bunk on board (free)"
-msgstr ""
+msgstr "जहाज़ पर बर्थ (मुफ़्त)"
 
 #: scripts/journey_screen.gd
 msgid "Sleep on deck (free)"
-msgstr ""
+msgstr "डेक पर सोएँ (मुफ़्त)"
 
 #: scripts/journey_screen.gd
 #, c-format
@@ -1546,15 +1546,15 @@ msgstr "अलाव के पास"
 
 #: scripts/journey_screen.gd
 msgid "Campfire"
-msgstr ""
+msgstr "अलाव"
 
 #: scripts/journey_screen.gd
 msgid "Bunk"
-msgstr ""
+msgstr "बर्थ"
 
 #: scripts/journey_screen.gd
 msgid "Deck"
-msgstr ""
+msgstr "डेक"
 
 #. data/gear.json: camp_bedroll.name
 #: scripts/journey_screen.gd
@@ -1563,11 +1563,11 @@ msgstr "बिस्तरबंद"
 
 #: scripts/journey_screen.gd
 msgid "Pavilion"
-msgstr ""
+msgstr "शामियाना"
 
 #: scripts/journey_screen.gd
 msgid "Tent"
-msgstr ""
+msgstr "तंबू"
 
 #: scripts/journey_screen.gd
 #: scripts/play_map.gd
@@ -1577,25 +1577,25 @@ msgstr "सराय"
 
 #: scripts/journey_screen.gd
 msgid "The merchants' offer"
-msgstr ""
+msgstr "व्यापारियों की पेशकश"
 
 #: scripts/journey_screen.gd
 #, c-format
 msgid "Over breakfast, the merchants say they're heading to %s too. There's room on their wagon for the rest of the way."
-msgstr ""
+msgstr "नाश्ते पर व्यापारी बताते हैं कि वे भी %s जा रहे हैं। बाक़ी रास्ते के लिए उनकी गाड़ी में जगह है।"
 
 #: scripts/journey_screen.gd
 #: scripts/play_map.gd
 msgid "Ride along"
-msgstr ""
+msgstr "साथ चलें"
 
 #: scripts/journey_screen.gd
 msgid "Thanks, but no"
-msgstr ""
+msgstr "शुक्रिया, पर नहीं"
 
 #: scripts/journey_screen.gd
 msgid "Sinoi rides the rest of the way with the merchants."
-msgstr ""
+msgstr "सिनोई बाक़ी रास्ता व्यापारियों के साथ जाता है।"
 
 #: scripts/journey_screen.gd
 msgid "A night of stew and songs with the merchants."
@@ -1611,11 +1611,11 @@ msgstr "तारों के नीचे रास्ते पर एक र
 
 #: scripts/journey_screen.gd
 msgid "A night in a bunk, rocking gently."
-msgstr ""
+msgstr "बर्थ पर धीरे-धीरे झूलते हुए एक रात।"
 
 #: scripts/journey_screen.gd
 msgid "A night on deck under the stars."
-msgstr ""
+msgstr "तारों के नीचे डेक पर एक रात।"
 
 #: scripts/journey_screen.gd
 msgid "A night in his own camp."
@@ -1833,19 +1833,19 @@ msgstr "पैदल"
 
 #: scripts/map/travel.gd
 msgid "Ride"
-msgstr ""
+msgstr "सवारी"
 
 #: scripts/map/travel.gd
 msgid "Ride with Escort"
-msgstr ""
+msgstr "रक्षक के साथ सवारी"
 
 #: scripts/map/travel.gd
 msgid "Merchant's Boat"
-msgstr ""
+msgstr "व्यापारी की नाव"
 
 #: scripts/map/travel.gd
 msgid "Merchant's Wagon"
-msgstr ""
+msgstr "व्यापारी की गाड़ी"
 
 #: scripts/map/travel.gd
 msgid "Shore"
@@ -1969,8 +1969,8 @@ msgstr "छोटी चीज़ें"
 #, c-format
 msgid "%d tab"
 msgid_plural "%d tabs"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d टैब"
+msgstr[1] "%d टैब"
 
 #: scripts/market_screen.gd
 #, c-format
@@ -2059,7 +2059,7 @@ msgstr[1] "%d मछलियाँ बेचें: %s"
 #: scripts/market_screen.gd
 #, c-format
 msgid "+♥ The merchants here like Sinoi more: %d of %d hearts."
-msgstr ""
+msgstr "+♥ यहाँ के व्यापारी सिनोई को और पसंद करते हैं: %d / %d दिल।"
 
 #: scripts/market_screen.gd
 #, c-format
@@ -2094,22 +2094,22 @@ msgstr "आज यहाँ का मौसम"
 #: scripts/play_map.gd
 #, c-format
 msgid "At the tavern, Sinoi overhears merchants heading to %s. They have room on their wagon, and they'd take him along for free."
-msgstr ""
+msgstr "सराय में सिनोई %s जा रहे व्यापारियों की बात सुनता है। उनकी गाड़ी में जगह है, और वे उसे मुफ़्त ले जाएँगे।"
 
 #: scripts/play_map.gd
 #, c-format
 msgid "(%d heart with the merchants here.)"
 msgid_plural "(%d hearts with the merchants here.)"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "(यहाँ के व्यापारियों के साथ %d दिल।)"
+msgstr[1] "(यहाँ के व्यापारियों के साथ %d दिल।)"
 
 #: scripts/play_map.gd
 msgid "Overheard at the tavern"
-msgstr ""
+msgstr "सराय में सुनी बात"
 
 #: scripts/play_map.gd
 msgid "Not now"
-msgstr ""
+msgstr "अभी नहीं"
 
 #: scripts/play_map.gd
 #: scripts/ui/fish_popup.gd
@@ -2120,7 +2120,7 @@ msgstr "बंद करें"
 #: scripts/trip_screen.gd
 #, c-format
 msgid "%s today"
-msgstr ""
+msgstr "आज %s"
 
 #: scripts/play_map.gd
 msgid "Go fishing nearby"
@@ -2158,7 +2158,7 @@ msgstr "यहाँ का बाज़ार हैश मछलियाँ �
 #: scripts/play_map.gd
 #: scripts/ui/calendar_day_panel.gd
 msgid "White Roundie festival"
-msgstr ""
+msgstr "व्हाइट राउंडी मेला"
 
 #: scripts/play_map.gd
 msgid "The White Roundie festival is on!"
@@ -2177,7 +2177,7 @@ msgstr "किनारे पर एक व्हाइट राउंडी �
 
 #: scripts/play_map.gd
 msgid "Tap to visit it."
-msgstr ""
+msgstr "देखने के लिए टैप करें।"
 
 #: scripts/play_map.gd
 msgid "Nothing to fish here yet."
@@ -2256,7 +2256,7 @@ msgstr[1] "रास्ते में %d रातें"
 
 #: scripts/play_map.gd
 msgid "The way there"
-msgstr ""
+msgstr "वहाँ का रास्ता"
 
 #: scripts/play_map.gd
 msgid "Danger sense: the road looks quiet."
@@ -2280,11 +2280,11 @@ msgstr "बाज़ार: हैश मछलियाँ ख़रीदत�
 
 #: scripts/play_map.gd
 msgid "Trader"
-msgstr ""
+msgstr "अदला-बदली"
 
 #: scripts/play_map.gd
 msgid "Embassy"
-msgstr ""
+msgstr "दूतावास"
 
 #: scripts/play_map.gd
 msgid "Forway embassy: closed on Forrday"
@@ -2292,7 +2292,7 @@ msgstr "फ़ॉरवे दूतावास: फ़ॉरडे को ब�
 
 #: scripts/play_map.gd
 msgid "Loans"
-msgstr ""
+msgstr "क़र्ज़"
 
 #: scripts/play_map.gd
 msgid "No way there from here."
@@ -2302,12 +2302,12 @@ msgstr "यहाँ से वहाँ कोई रास्ता नही�
 #, c-format
 msgid "%d place"
 msgid_plural "%d places"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d जगह"
+msgstr[1] "%d जगहें"
 
 #: scripts/play_map.gd
 msgid "Travel here"
-msgstr ""
+msgstr "यहाँ जाएँ"
 
 #: scripts/play_map.gd
 #: scripts/world_map.gd
@@ -2317,61 +2317,61 @@ msgstr "सफ़र: %s"
 
 #: scripts/play_map.gd
 msgid "Travel: free"
-msgstr ""
+msgstr "यात्रा: मुफ़्त"
 
 #: scripts/play_map.gd
 #, c-format
 msgid "Need %s"
-msgstr ""
+msgstr "%s चाहिए"
 
 #: scripts/play_map.gd
 #: scripts/ui/road_event_card.gd
 msgid "Free"
-msgstr ""
+msgstr "मुफ़्त"
 
 #: scripts/play_map.gd
 msgid "Slower, and more trouble."
-msgstr ""
+msgstr "धीमा, और मुसीबत ज़्यादा।"
 
 #: scripts/play_map.gd
 msgid "Sleep on deck."
-msgstr ""
+msgstr "डेक पर सोना।"
 
 #: scripts/play_map.gd
 msgid "Inns, campfires or his camp."
-msgstr ""
+msgstr "सराय, अलाव या उसका अपना डेरा।"
 
 #: scripts/play_map.gd
 msgid "A bunk every night. An escort."
-msgstr ""
+msgstr "हर रात बर्थ। एक रक्षक।"
 
 #: scripts/play_map.gd
 msgid "Faster: less trouble."
-msgstr ""
+msgstr "तेज़: मुसीबत कम।"
 
 #: scripts/play_map.gd
 msgid "Less trouble. An escort."
-msgstr ""
+msgstr "मुसीबत कम। एक रक्षक।"
 
 #: scripts/play_map.gd
 msgid "An escort. Road inns at half price."
-msgstr ""
+msgstr "एक रक्षक। रास्ते की सराय आधे दाम पर।"
 
 #: scripts/play_map.gd
 msgid "On foot: no fare, but every other circle takes an extra night, and trouble finds him more often."
-msgstr ""
+msgstr "पैदल: कोई किराया नहीं, पर हर दूसरा घेरा एक रात ज़्यादा लेता है, और मुसीबत उसे ज़्यादा मिलती है।"
 
 #: scripts/play_map.gd
 msgid "The kingdom's Shared Boat: the plain fare. There are no inns out at sea."
-msgstr ""
+msgstr "राज्य की साझा नाव: सामान्य किराया। समंदर में कोई सराय नहीं।"
 
 #: scripts/play_map.gd
 msgid "The kingdom's Shared Wagon: the plain fare, and he sleeps where it stops."
-msgstr ""
+msgstr "राज्य की साझा गाड़ी: सामान्य किराया, और वह वहीं सोता है जहाँ गाड़ी रुकती है।"
 
 #: scripts/play_map.gd
 msgid "Dearer, with a bunk every night, guards, and an escort who handles any trouble."
-msgstr ""
+msgstr "महँगा, पर हर रात बर्थ, पहरेदार, और एक रक्षक जो हर मुसीबत सँभाल लेता है।"
 
 #: scripts/play_map.gd
 msgid "His Egua halves the fare."
@@ -2383,11 +2383,11 @@ msgstr "उसकी एगुआ उसे मुफ़्त ले जात�
 
 #: scripts/play_map.gd
 msgid "The escort handles any trouble."
-msgstr ""
+msgstr "रक्षक हर मुसीबत सँभाल लेता है।"
 
 #: scripts/play_map.gd
 msgid "The merchants take him for free, with their escort, and road inns cost half."
-msgstr ""
+msgstr "व्यापारी उसे अपने रक्षक के साथ मुफ़्त ले जाते हैं, और रास्ते की सराय आधे दाम पर।"
 
 #: scripts/play_map.gd
 msgid "Sinoi is out of energy. Sleep first."
@@ -2886,7 +2886,7 @@ msgstr "%s, %s में"
 #: scripts/ui/calendar_day_panel.gd
 #, c-format
 msgid "Fish sense: %s at %s."
-msgstr ""
+msgstr "मछली की समझ: %s, %s में।"
 
 #: scripts/ui/calendar_day_panel.gd
 msgid "Still ahead. More Fish sense lets Sinoi feel the weather further ahead."
@@ -2988,7 +2988,7 @@ msgstr "बैकपैक"
 
 #: scripts/ui/explainers.gd
 msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Tap to open it and move things around; a better backpack has more tabs."
-msgstr ""
+msgstr "सिनोई जो कुछ साथ रखता है: उसकी मछलियाँ और उसका सामान। संख्या बताती है कि अंदर कितनी मछलियाँ हैं। खोलने और चीज़ें हिलाने के लिए टैप करें; बेहतर बस्ते में ज़्यादा टैब होते हैं।"
 
 #: scripts/ui/explainers.gd
 msgid "Sinoi's level"
@@ -3072,16 +3072,16 @@ msgstr "यात्रा"
 
 #: scripts/ui/explainers.gd
 msgid "Go to this place. Turn the reel to pick how: the kingdom's Shared Wagon (or Shared Boat at sea) for the plain fare, walking for free but slower, a Private Wagon with a bunk and an escort, or, with an Egua, riding it. Sometimes merchants offer a free ride. The fare counts every circle on the way."
-msgstr ""
+msgstr "इस जगह जाएँ। तरीक़ा चुनने के लिए रील घुमाएँ: सामान्य किराए पर राज्य की साझा गाड़ी (समंदर में साझा नाव), मुफ़्त पर धीमा पैदल, बर्थ और रक्षक वाली निजी गाड़ी, या एगुआ हो तो उस पर सवारी। कभी-कभी व्यापारी मुफ़्त सवारी देते हैं। किराया रास्ते के हर घेरे को गिनता है।"
 
 #: scripts/ui/explainers.gd
 msgid "Merchant hearts"
-msgstr ""
+msgstr "व्यापारियों के दिल"
 
 #: scripts/ui/explainers.gd
 #, c-format
 msgid "Every pearl of fish Sinoi sells here makes friends with %s's merchants, and every 100 pearls fill a heart, up to 10. Hearts never go away. The more hearts, the likelier the merchants offer him a free ride in town: %d%% a day here now."
-msgstr ""
+msgstr "सिनोई यहाँ जितने पर्ल की मछली बेचता है, हर पर्ल से %s के व्यापारियों से दोस्ती बढ़ती है, और हर 100 पर्ल से एक दिल भरता है, 10 तक। दिल कभी नहीं जाते। जितने ज़्यादा दिल, उतनी ज़्यादा संभावना कि व्यापारी क़स्बे में उसे मुफ़्त सवारी दें: अभी यहाँ रोज़ %d%%।"
 
 #: scripts/ui/explainers.gd
 msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind; Hurry goes faster."
@@ -3105,7 +3105,7 @@ msgstr "छोटे फ़ायदे: बेहतर मछलियाँ, 
 
 #: scripts/ui/explainers.gd
 msgid "A better backpack has more tabs, each the same size: more room for fish. Pick one and your backpack gets its tabs."
-msgstr ""
+msgstr "बेहतर बस्ते में ज़्यादा टैब होते हैं, सब एक ही आकार के: मछलियों के लिए ज़्यादा जगह। एक चुनें और आपके बस्ते को उसके टैब मिल जाएँगे।"
 
 #: scripts/ui/explainers.gd
 msgid "What Sinoi sleeps in on the road. Move one down to buy it; a better camp means more energy in the morning. Move one of yours up to sell it back for half."
@@ -3236,45 +3236,45 @@ msgstr "मेले के दौरान वहाँ के किनार�
 #: scripts/ui/fish_popup.gd
 #, c-format
 msgid "Found around %s"
-msgstr ""
+msgstr "%s के आसपास मिलती है"
 
 #: scripts/ui/fish_popup.gd
 msgid "Catch it, or grow Fish sense, to learn more."
-msgstr ""
+msgstr "इसे पकड़ें, या मछली की समझ बढ़ाएँ, और जानने के लिए।"
 
 #: scripts/ui/fish_popup.gd
 msgid "Harder fish that bite at night. Some markets pay extra for them."
-msgstr ""
+msgstr "रात में चारा पकड़ने वाली कठिन मछलियाँ। कुछ बाज़ार उनके ज़्यादा दाम देते हैं।"
 
 #: scripts/ui/fish_popup.gd
 #, c-format
 msgid "Sells here today: %s"
-msgstr ""
+msgstr "आज यहाँ बिकती है: %s"
 
 #: scripts/ui/fish_popup.gd
 #, c-format
 msgid "Sells here today: %s to %s"
-msgstr ""
+msgstr "आज यहाँ बिकती है: %s से %s"
 
 #: scripts/ui/fish_popup.gd
 #, c-format
 msgid "%s: more bite"
-msgstr ""
+msgstr "%s: ज़्यादा चारा पकड़ती हैं"
 
 #: scripts/ui/fish_popup.gd
 #, c-format
 msgid "%s: fewer bite"
-msgstr ""
+msgstr "%s: कम चारा पकड़ती हैं"
 
 #: scripts/ui/fish_popup.gd
 #, c-format
 msgid "%s: none bite"
-msgstr ""
+msgstr "%s: बिल्कुल नहीं पकड़तीं"
 
 #: scripts/ui/heart_row.gd
 #, c-format
 msgid "%d of %d hearts"
-msgstr ""
+msgstr "%d / %d दिल"
 
 #: scripts/ui/money.gd
 msgid "Pearl"
@@ -3309,11 +3309,11 @@ msgstr "बंद करने के लिए टैप करें"
 
 #: scripts/ui/reel_picker.gd
 msgid "Previous"
-msgstr ""
+msgstr "पिछला"
 
 #: scripts/ui/reel_picker.gd
 msgid "Next"
-msgstr ""
+msgstr "अगला"
 
 #: scripts/ui/road_event_card.gd
 msgid "Slip past (Danger sense)"
@@ -4300,7 +4300,7 @@ msgstr "कैनवस बैकपैक"
 
 #. data/backpack.json: bags.canvas.about
 msgid "Two tabs: room for 8 Sanbi."
-msgstr ""
+msgstr "दो टैब: 8 सनबी की जगह।"
 
 #. data/backpack.json: bags.leather.name
 msgid "Leather backpack"
@@ -4308,7 +4308,7 @@ msgstr "चमड़े का बैकपैक"
 
 #. data/backpack.json: bags.leather.about
 msgid "Three tabs: room for 12 Sanbi."
-msgstr ""
+msgstr "तीन टैब: 12 सनबी की जगह।"
 
 #. data/backpack.json: bags.oilskin.name
 msgid "Oilskin backpack"
@@ -4316,7 +4316,7 @@ msgstr "मोमजामे का बैकपैक"
 
 #. data/backpack.json: bags.oilskin.about
 msgid "Four tabs: room for 16 Sanbi."
-msgstr ""
+msgstr "चार टैब: 16 सनबी की जगह।"
 
 #. data/backpack.json: bags.voyager.name
 msgid "Voyager's backpack"
@@ -4324,7 +4324,7 @@ msgstr "यात्री का बैकपैक"
 
 #. data/backpack.json: bags.voyager.about
 msgid "Five tabs, the most a fisher can carry."
-msgstr ""
+msgstr "पाँच टैब, एक मछुआरा जितना उठा सकता है उतने।"
 
 #. data/gear.json: weights.light.name
 msgid "Light"
@@ -4460,7 +4460,7 @@ msgstr "बच्ची एगुआ"
 
 #. data/eguas.json: child.about (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Half the fare on every trip, and saddlebags: one more tab in the backpack."
-msgstr ""
+msgstr "हर यात्रा पर आधा किराया, और ज़ीन के थैले: बस्ते में एक टैब और।"
 
 #. data/eguas.json: adult.name (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Adult Egua"
@@ -4468,7 +4468,7 @@ msgstr "वयस्क एगुआ"
 
 #. data/eguas.json: adult.about (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Sinoi rides for free on every trip, and big saddlebags: two more tabs in the backpack."
-msgstr ""
+msgstr "सिनोई हर यात्रा पर मुफ़्त सवारी करता है, और बड़े ज़ीन के थैले: बस्ते में दो टैब और।"
 
 #. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Out you go. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ou’ya’go’"
@@ -4580,51 +4580,51 @@ msgstr "*थूकता है* …अगली’बार’"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_more). It means: They're biting today. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Dey’re’bi’in’ today’"
-msgstr ""
+msgstr "आज’ख़ू’ब’का’ट’र’ही’"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_more). It means: A good day for them. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Goo’day’fer’em’"
-msgstr ""
+msgstr "इन’का’अ’च्छा’दिन’"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_more). It means: (chews his stick) Lots of them out there. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*chew* …lo’s’o’em’ou’dere’"
-msgstr ""
+msgstr "*चबाता है* …वहाँ’ढे’र’सा’री’"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_fewer). It means: Few and far between. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Few’n’far’tween’"
-msgstr ""
+msgstr "इक्का’दु’क्का’"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_fewer). It means: They're hiding today. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Hidin’ today’, dey’are’"
-msgstr ""
+msgstr "आज’छु’पी’हैं’"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_fewer). It means: (spits) A slow day for them. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*spits* …slo’day’fer’em’"
-msgstr ""
+msgstr "*थूकता है* …सु’स्त’दिन’"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: None of those today. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Non’o’dem’ today’"
-msgstr ""
+msgstr "आज’एक’भी’न’हीं’"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: Forget it. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Fergi’it’"
-msgstr ""
+msgstr "भू’ल’जा’"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: Wrong day for that one. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Wro’day’fer’da’un’"
-msgstr ""
+msgstr "ग़’ल’त’दिन’"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_unknown). It means: Never seen that one. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Nev’seen’da’un’"
-msgstr ""
+msgstr "कभी’न’हीं’दे’खी’"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_unknown). It means: What's that? Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Wa’s’da’?"
-msgstr ""
+msgstr "ये’क्या’है’?"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_unknown). It means: Catch it and we'll see. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ca’ch’it’ ’n’we’see’"
-msgstr ""
+msgstr "पक’ड़’फिर’दे’खें’गे’"
 
 #. data/achievements.json: first_bite.name
 msgid "First Bite"

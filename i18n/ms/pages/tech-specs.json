@@ -1,0 +1,834 @@
+{
+ "013648905089": {
+  "en": "Godot 4.7 and GDScript",
+  "t": "Godot 4.7 dan GDScript"
+ },
+ "0265a28be8ae": {
+  "en": "languages",
+  "t": "bahasa"
+ },
+ "03bb61f40656": {
+  "en": "Deo decides",
+  "t": "Deo memutuskan"
+ },
+ "0403870a3faf": {
+  "en": "Data files",
+  "t": "Fail data"
+ },
+ "046ab6709b7f": {
+  "en": "only the characters the translations use",
+  "t": "hanya aksara yang digunakan terjemahan"
+ },
+ "0591cbba8d97": {
+  "en": "the idea, the design calls, and the architecture and system design: how the game, the website, saves, translations and the build fit together",
+  "t": "idea, keputusan reka bentuk, serta seni bina dan reka bentuk sistem: cara permainan, laman web, simpanan, terjemahan dan binaan bergabung"
+ },
+ "06b3487b2772": {
+  "en": "From the launch on, the format only grows, and every change comes with a step that upgrades older saves.",
+  "t": "Sejak pelancaran, format hanya bertambah, dan setiap perubahan datang dengan langkah yang menaik taraf simpanan lama."
+ },
+ "0841a777afa1": {
+  "en": "the whole game is saved on the first visit",
+  "t": "seluruh permainan disimpan pada lawatan pertama"
+ },
+ "094090718404": {
+  "en": "Choice: ",
+  "t": "Pilihan:"
+ },
+ "0a7c6f15bd1e": {
+  "en": "fish.json",
+  "t": "fish.json"
+ },
+ "1158d3505258": {
+  "en": "a quick \"not modified\" when nothing changed",
+  "t": "\"tidak berubah\" yang pantas apabila tiada apa yang berubah"
+ },
+ "11e1722f6459": {
+  "en": "Copy checks",
+  "t": "Semakan salinan"
+ },
+ "1355418343be": {
+  "en": "A crawler or an AI",
+  "t": "Perayap atau AI"
+ },
+ "1511430b6026": {
+  "en": "Pull request opened",
+  "t": "Permintaan tarik dibuka"
+ },
+ "152c96910d0a": {
+  "en": "it writes every copy: pages, the game's data, the app's manifest",
+  "t": "ia menulis setiap salinan: halaman, data permainan, manifes aplikasi"
+ },
+ "17ef2e9c904b": {
+  "en": "on its own branch, with tests",
+  "t": "di cabangnya sendiri, dengan ujian"
+ },
+ "18d805151f42": {
+  "en": "No migrations until 1.0",
+  "t": "Tiada migrasi sehingga 1.0"
+ },
+ "1a038435cc3c": {
+  "en": "Locked at 1.0",
+  "t": "Dikunci pada 1.0"
+ },
+ "1ad79604bc37": {
+  "en": "How the work gets done",
+  "t": "Cara kerja dilakukan"
+ },
+ "1bc96d236963": {
+  "en": "Put aside, not lost",
+  "t": "Diketepikan, tidak hilang"
+ },
+ "1d567c249756": {
+  "en": "What else was on the table",
+  "t": "Pilihan lain yang dipertimbangkan"
+ },
+ "1d77a64d83fb": {
+  "en": "Claude builds it",
+  "t": "Claude membinanya"
+ },
+ "218f37ac7c7d": {
+  "en": "Under the hood",
+  "t": "Di bawah hud"
+ },
+ "2314cd9ab36a": {
+  "en": "Open the game",
+  "t": "Buka permainan"
+ },
+ "25766278292c": {
+  "en": "Want the live numbers for this exact build (commit, test count, translation progress, your browser's specs)? That's <a href=\"~/debug/\">Stats for nerds</a>. This page is the why. That one is the what.",
+  "t": "Mahu nombor langsung untuk binaan ini (komit, bilangan ujian, kemajuan terjemahan, spesifikasi pelayar anda)? Itu ada di <a href=\"~/debug/\">Statistik untuk nerd</a>. Halaman ini ialah mengapa. Yang itu ialah apa."
+ },
+ "25c7c007e441": {
+  "en": "set by hand, only when Deo asks",
+  "t": "ditetapkan dengan tangan, hanya apabila Deo meminta"
+ },
+ "26375677c9cc": {
+  "en": "copied to save.unreadable.json, then a fresh game",
+  "t": "disalin ke save.unreadable.json, kemudian permainan baharu"
+ },
+ "27ff191d72e4": {
+  "en": "Deo",
+  "t": "Deo"
+ },
+ "2b1468fb41eb": {
+  "en": "Fifteen languages",
+  "t": "Lima belas bahasa"
+ },
+ "30d7e58d235b": {
+  "en": "Test scripts",
+  "t": "Skrip ujian"
+ },
+ "31a14db32a64": {
+  "en": "Opening the installed game",
+  "t": "Membuka permainan yang dipasang"
+ },
+ "338da59948f9": {
+  "en": "Fake deploy",
+  "t": "Pelancaran olok-olok"
+ },
+ "33f53dc222fa": {
+  "en": "shared parts written in by a script",
+  "t": "bahagian dikongsi ditulis oleh skrip"
+ },
+ "3438837d8155": {
+  "en": "It's the one Godot's web export runs on, and it keeps older Android phones in the game too (Android 7.0 and up).",
+  "t": "Inilah yang digunakan oleh eksport web Godot, dan ia juga membolehkan telefon Android lama terus bermain (Android 7.0 ke atas)."
+ },
+ "34c611923066": {
+  "en": "Every page has a description, a canonical link and a link to <code translate=\"no\">llms.txt</code>, and each translation is listed for search engines once it's 90% done. Stats for nerds is the one page kept out of all of it on purpose.",
+  "t": "Setiap halaman ada perihalan, pautan kanonik dan pautan ke <code translate=\"no\">llms.txt</code>, dan setiap terjemahan disenaraikan untuk enjin carian apabila ia 90% siap. Statistik untuk nerd ialah satu-satunya halaman yang sengaja diketepikan daripada semua itu."
+ },
+ "36a63854345c": {
+  "en": "MAJOR.MINOR",
+  "t": "MAJOR.MINOR"
+ },
+ "372391392a69": {
+  "en": "in a browser, or installed",
+  "t": "dalam pelayar, atau dipasang"
+ },
+ "3734bd5a105c": {
+  "en": "saves, fights, the backpack, markets, loans, weather, translations and more",
+  "t": "simpanan, lawan, beg galas, pasar, pinjaman, cuaca, terjemahan dan banyak lagi"
+ },
+ "3768524b43b2": {
+  "en": "A plain HTML website",
+  "t": "Laman web HTML ringkas"
+ },
+ "38ec1a751134": {
+  "en": "Play from the saved copy",
+  "t": "Main daripada salinan simpanan"
+ },
+ "38efd2acf825": {
+  "en": "Saved to: ",
+  "t": "Disimpan ke:"
+ },
+ "3b1e9cfa9bd1": {
+  "en": "A game made of data",
+  "t": "Permainan yang dibuat daripada data"
+ },
+ "3b50aad9dd12": {
+  "en": "GitHub Pages",
+  "t": "GitHub Pages"
+ },
+ "3e8a8c816959": {
+  "en": "every test and check runs",
+  "t": "setiap ujian dan semakan dijalankan"
+ },
+ "3ff25edb85f3": {
+  "en": "CI: does every copy match?",
+  "t": "CI: setiap salinan sepadan?"
+ },
+ "43aa18425628": {
+  "en": "Unity (heavier, with more of the project in binary files), Defold (a small community), Flutter with Flame (app-like) and native Kotlin with libGDX (the most hand-written code). The comparison is in <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/docs/white-paper/01-research-analysis.md#engine-and-tech-stack\">chapter 1 of the white paper</a>.",
+  "t": "Unity (lebih berat, dengan lebih banyak bahagian projek dalam fail binari), Defold (komuniti kecil), Flutter dengan Flame (lebih seperti aplikasi) dan Kotlin asli dengan libGDX (paling banyak kod ditulis tangan). Perbandingannya ada dalam <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/docs/white-paper/01-research-analysis.md#engine-and-tech-stack\">bab 1 kertas putih</a>."
+ },
+ "455fc7c2cb16": {
+  "en": "counted by the build since MAJOR.MINOR last changed",
+  "t": "dikira oleh binaan sejak MAJOR.MINOR terakhir berubah"
+ },
+ "48590e314df5": {
+  "en": "Export the web game",
+  "t": "Eksport permainan web"
+ },
+ "4f7d0fb2d6d3": {
+  "en": "This one",
+  "t": "Yang ini"
+ },
+ "513a304a2788": {
+  "en": "no \"update ready\" prompt",
+  "t": "tiada gesaan \"kemas kini sedia\""
+ },
+ "516b9485656b": {
+  "en": "The Android app has its own workflow: a debug APK for test phones on every change to the game, signed with a throwaway key made on the spot. No keystore, password or other secret is ever in the repository, and release builds are never made in CI.",
+  "t": "Aplikasi Android ada aliran kerjanya sendiri: APK nyahpepijat untuk telefon ujian pada setiap perubahan permainan, ditandatangani dengan kunci pakai buang yang dibuat di situ juga. Tiada stor kunci, kata laluan atau rahsia lain pernah berada dalam repositori, dan binaan keluaran tidak pernah dibuat dalam CI."
+ },
+ "51c48e6f10c2": {
+  "en": "kept in a cache between runs",
+  "t": "disimpan dalam cache antara larian"
+ },
+ "524cc297fb47": {
+  "en": "Download Godot",
+  "t": "Muat turun Godot"
+ },
+ "5397e0583f14": {
+  "en": "Yes",
+  "t": "Ya"
+ },
+ "53cfcc2264b0": {
+  "en": "Every idea goes into the <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/tree/main/docs/white-paper\">white paper</a>'s ideas log, including the ones that didn't make the cut, with the reason why. The music is Deo's, made with Suno; the art is placeholder until the illustrator draws over it. What's AI and what isn't is all in the <a href=\"~/ai.html\">AI disclosure</a>.",
+  "t": "Setiap idea masuk ke dalam log idea <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/tree/main/docs/white-paper\">kertas putih</a>, termasuk yang tidak terpilih, dengan sebabnya. Muzik milik Deo, dibuat dengan Suno; seni adalah sementara sehingga ilustrator melukis di atasnya. Apa yang AI dan apa yang bukan, semuanya ada dalam <a href=\"~/ai.html\">Pendedahan AI</a>."
+ },
+ "56095437ef03": {
+  "en": "On the website",
+  "t": "Di laman web"
+ },
+ "58b03b4ad817": {
+  "en": "The translated sites",
+  "t": "Laman yang diterjemah"
+ },
+ "5d11e9cb9aab": {
+  "en": "under Deo's direction, one issue and one pull request at a time",
+  "t": "di bawah arahan Deo, satu isu dan satu permintaan tarik pada satu masa"
+ },
+ "5ef669455d31": {
+  "en": "Fixed first",
+  "t": "Dibaiki dahulu"
+ },
+ "61b77829acc8": {
+  "en": "test scripts",
+  "t": "skrip ujian"
+ },
+ "62bc44bbe061": {
+  "en": "Deo, 2026-12-02: \"We can completely blow up the save mode and not have to worry about migrations and such until we hit V1 and launch.\" Every change to the format bumps its version; an older save keeps what still fits.",
+  "t": "Deo, 2026-12-02: \"Kita boleh rombak sepenuhnya mod simpanan dan tak perlu risau tentang migrasi dan sebagainya sehingga kita capai V1 dan melancarkannya.\" Setiap perubahan pada format menaikkan versinya; simpanan lama mengekalkan yang masih sesuai."
+ },
+ "63f34dd21172": {
+  "en": "Older",
+  "t": "Lebih lama"
+ },
+ "63fce01a2c9b": {
+  "en": "One store per language",
+  "t": "Satu stor bagi setiap bahasa"
+ },
+ "64875fcccaac": {
+  "en": "fish",
+  "t": "ikan"
+ },
+ "648edd6e6099": {
+  "en": "From an idea to your phone",
+  "t": "Daripada idea ke telefon anda"
+ },
+ "649df08a448e": {
+  "en": "English",
+  "t": "Bahasa Inggeris"
+ },
+ "6616d226d65a": {
+  "en": "llms-full.txt",
+  "t": "llms-full.txt"
+ },
+ "6648f8ac667d": {
+  "en": "Segments",
+  "t": "Segmen"
+ },
+ "66f5957df734": {
+  "en": "Push to main",
+  "t": "Tolak ke main"
+ },
+ "6767988958b2": {
+  "en": "Opening a save",
+  "t": "Membuka simpanan"
+ },
+ "686b2bbcf8be": {
+  "en": "It's a game that runs entirely on your device, plus a <strong>static website</strong>. No server, no database, no accounts, no ads, no analytics. Your save stays on your phone or in your browser. GitHub hosts the website and the web game for free, and every change has a pull request that says why.",
+  "t": "Ini permainan yang berjalan sepenuhnya pada peranti anda, ditambah <strong>laman web statik</strong>. Tiada pelayan, tiada pangkalan data, tiada akaun, tiada iklan, tiada analitik. Simpanan anda kekal pada telefon atau dalam pelayar anda. GitHub mengehos laman web dan permainan web secara percuma, dan setiap perubahan ada permintaan tarik yang menyatakan sebabnya."
+ },
+ "6ad8e61d8a45": {
+  "en": "What happens on every push to main",
+  "t": "Apa yang berlaku pada setiap tolakan ke main"
+ },
+ "6cc3364a242c": {
+  "en": "Open source",
+  "t": "Sumber terbuka"
+ },
+ "6eeb110102fe": {
+  "en": "every page and its translations",
+  "t": "setiap halaman dan terjemahannya"
+ },
+ "70c183d76cb7": {
+  "en": "pearls, catches, journal, settings",
+  "t": "pearl, tangkapan, jurnal, tetapan"
+ },
+ "7112d783fcec": {
+  "en": "You found the engine room. This is how Sinoi the Fisherman is put together: what builds it, what stays on your phone, how fourteen languages keep up, and why each piece is there. Flowcharts first, words second.",
+  "t": "Anda telah menemui bilik enjin. Beginilah Sinoi the Fisherman dipasang: apa yang membinanya, apa yang kekal pada telefon anda, cara empat belas bahasa terus seiring, dan mengapa setiap bahagian ada di situ. Carta alir dahulu, kata-kata kemudian."
+ },
+ "71dc7b23213c": {
+  "en": "game_pot.py",
+  "t": "game_pot.py"
+ },
+ "7265b5de7476": {
+  "en": "fight-box modes",
+  "t": "mod kotak lawan"
+ },
+ "735a8a3b1352": {
+  "en": "an issue on GitHub, with the why",
+  "t": "isu di GitHub, berserta sebabnya"
+ },
+ "73d4221b8d42": {
+  "en": "From 180 pixels wide to your screen",
+  "t": "Daripada lebar 180 piksel ke skrin anda"
+ },
+ "74868e51645f": {
+  "en": "Where is it?",
+  "t": "Di mana ia?"
+ },
+ "75d25d2abda5": {
+  "en": "Claude writes the code",
+  "t": "Claude menulis kod"
+ },
+ "76789fe1b925": {
+  "en": "every string players see",
+  "t": "setiap teks yang dilihat pemain"
+ },
+ "78c897d17abc": {
+  "en": "grows the view to fill the rest of the screen",
+  "t": "membesarkan paparan untuk memenuhi baki skrin"
+ },
+ "79546b429dbb": {
+  "en": "the test scripts, then whole scenes: every screen opens, back goes back, going to the background saves, a new game starts right",
+  "t": "skrip ujian, kemudian adegan penuh: setiap skrin dibuka, kembali berfungsi, pergi ke latar belakang menyimpan, permainan baharu bermula dengan betul"
+ },
+ "7b249d4276bb": {
+  "en": "tr()",
+  "t": "tr()"
+ },
+ "7bca67676ac3": {
+  "en": "AI readers and search engines",
+  "t": "Pembaca AI dan enjin carian"
+ },
+ "804780401ab6": {
+  "en": "on your device: private app storage on Android, the browser's storage on the web",
+  "t": "pada peranti anda: storan peribadi aplikasi di Android, storan pelayar di web"
+ },
+ "816c52fd2bdd": {
+  "en": "No",
+  "t": "Tidak"
+ },
+ "81e038fb22a6": {
+  "en": "+ merged pull requests",
+  "t": "+ permintaan tarik yang digabungkan"
+ },
+ "868370906a7d": {
+  "en": "a new fish is written into the series first",
+  "t": "ikan baharu ditulis dalam siri dahulu"
+ },
+ "881e7431f916": {
+  "en": "Pull request",
+  "t": "Permintaan tarik"
+ },
+ "8908ec9e391e": {
+  "en": "Touch and pixels",
+  "t": "Sentuhan dan piksel"
+ },
+ "89a58a1b5750": {
+  "en": "Carry on",
+  "t": "Teruskan"
+ },
+ "8a72657011e1": {
+  "en": "Stack, and why",
+  "t": "Teknologi, dan mengapa"
+ },
+ "8a98d314cbaa": {
+  "en": "The big picture",
+  "t": "Gambaran besar"
+ },
+ "8ad8302d110b": {
+  "en": "Translations",
+  "t": "Terjemahan"
+ },
+ "8c85201d6e96": {
+  "en": "The game keeps its own calendar and clock, moved by playing (fishing and travelling), never by the real clock. There's no idle progress, no offline earnings and no energy that comes back by waiting: energy is spent and restored by playing.",
+  "t": "Permainan ada kalendar dan jamnya sendiri, digerakkan oleh permainan (memancing dan mengembara), tidak sekali-kali oleh jam sebenar. Tiada kemajuan melahu, tiada pendapatan luar talian dan tiada tenaga yang kembali dengan menunggu: tenaga digunakan dan dipulihkan dengan bermain."
+ },
+ "8f25e5b184e1": {
+  "en": "Laid out with anchors",
+  "t": "Dibentang dengan sauh"
+ },
+ "8f272b54acf2": {
+  "en": "Saved copy refreshed",
+  "t": "Salinan simpanan disegarkan"
+ },
+ "900722335a39": {
+  "en": "History numbers",
+  "t": "Nombor sejarah"
+ },
+ "905cb326c779": {
+  "en": "You",
+  "t": "Anda"
+ },
+ "9238090bacff": {
+  "en": "Pixel art only looks right when every pixel is the same size, so the game scales in whole steps with no smoothing, then grows the view to use the whole screen instead of leaving bars (issue #90).",
+  "t": "Seni piksel hanya kelihatan betul apabila setiap piksel sama saiz, jadi permainan berskala dalam langkah bulat tanpa pelicinan, kemudian membesarkan paparan untuk menggunakan seluruh skrin dan bukan meninggalkan jalur (isu #90)."
+ },
+ "943d149d6fdb": {
+  "en": "One English sentence, fourteen more languages",
+  "t": "Satu ayat Inggeris, empat belas bahasa lagi"
+ },
+ "94de69f905a8": {
+  "en": "Whole-number scale",
+  "t": "Skala nombor bulat"
+ },
+ "9670c5b7d732": {
+  "en": "game strings to translate",
+  "t": "teks permainan untuk diterjemah"
+ },
+ "96c6bf2635e4": {
+  "en": "save format version",
+  "t": "versi format simpanan"
+ },
+ "977ce5203cea": {
+  "en": "this website and the web game",
+  "t": "laman web ini dan permainan web"
+ },
+ "9832d26903cf": {
+  "en": "Godot 4.7",
+  "t": "Godot 4.7"
+ },
+ "983653760c3e": {
+  "en": "for the version being built now",
+  "t": "untuk versi yang sedang dibina"
+ },
+ "98a150aea23a": {
+  "en": "Saves are one JSON file on your device. Nothing is uploaded. <em>Export save</em> and <em>Import save</em> in Settings move it between phones and browsers, and an import that doesn't check out leaves your current save alone. The format is written down in <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/docs/SAVE_FORMAT.md\">SAVE_FORMAT.md</a>.",
+  "t": "Simpanan ialah satu fail JSON pada peranti anda. Tiada apa yang dimuat naik. <em>Eksport simpanan</em> dan <em>Import simpanan</em> dalam Tetapan memindahkannya antara telefon dan pelayar, dan import yang tidak lulus semakan tidak menyentuh simpanan semasa anda. Formatnya ditulis dalam <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/docs/SAVE_FORMAT.md\">SAVE_FORMAT.md</a>."
+ },
+ "991b411cc600": {
+  "en": "sitemap.xml",
+  "t": "sitemap.xml"
+ },
+ "9a362e734181": {
+  "en": "Where a version number comes from",
+  "t": "Dari mana datangnya nombor versi"
+ },
+ "9b2c16a0893b": {
+  "en": "Data, not code",
+  "t": "Data, bukan kod"
+ },
+ "9bb44aa2c263": {
+  "en": "One source",
+  "t": "Satu sumber"
+ },
+ "a071715225c9": {
+  "en": "Ready to merge",
+  "t": "Sedia untuk digabung"
+ },
+ "a2555f9323d2": {
+  "en": "Anything shown in two places comes from one source, never a pasted copy. The credits and the support text live in one file that the game, the home page and the app's description all read. The privacy policy and the AI disclosure are Markdown files that become pages. Every page's header, footer and loading screen are written in from one piece each. A copy that drifts is a bug waiting to happen, so CI refuses one.",
+  "t": "Apa sahaja yang dipaparkan di dua tempat datang daripada satu sumber, bukan salinan yang ditampal. Kredit dan teks sokongan berada dalam satu fail yang dibaca oleh permainan, halaman utama dan perihalan aplikasi. Dasar privasi dan pendedahan AI ialah fail Markdown yang menjadi halaman. Pengepala, pengaki dan skrin muat setiap halaman ditulis daripada satu kepingan masing-masing. Salinan yang menyimpang ialah pepijat yang menunggu masa, jadi CI menolaknya."
+ },
+ "a51db20b066f": {
+  "en": "Work out the version",
+  "t": "Kira versi"
+ },
+ "a9c2a90f43b8": {
+  "en": "live on GitHub Pages",
+  "t": "siaran langsung di GitHub Pages"
+ },
+ "abd41d2fa5fb": {
+  "en": "Scene checks",
+  "t": "Semakan adegan"
+ },
+ "ac9309e78131": {
+  "en": "the game is drawn at this size, portrait",
+  "t": "permainan dilukis pada saiz ini, potret"
+ },
+ "acebba727d40": {
+  "en": "servers, ads and in-app purchases",
+  "t": "pelayan, iklan dan pembelian dalam aplikasi"
+ },
+ "ad665a4d8c53": {
+  "en": "JSON, one file per kind of thing",
+  "t": "JSON, satu fail bagi setiap jenis benda"
+ },
+ "af9a719818a0": {
+  "en": "It's touch first. The fight box needs at most two fingers of one hand (index and middle), and starts out playable with one. Android's back button and the browser's back go back a screen everywhere (issue #108).",
+  "t": "Sentuhan diutamakan. Kotak lawan memerlukan paling banyak dua jari sebelah tangan (telunjuk dan jari tengah), dan boleh dimainkan dengan satu jari pada mulanya. Butang kembali Android dan butang kembali pelayar kembali satu skrin di mana-mana sahaja (isu #108)."
+ },
+ "b0823d7eb4e6": {
+  "en": "pulls every name players see into the translations",
+  "t": "menarik setiap nama yang dilihat pemain ke dalam terjemahan"
+ },
+ "b149eabaf973": {
+  "en": "Built at deploy",
+  "t": "Dibina semasa pelancaran"
+ },
+ "b25de8082c15": {
+  "en": "What has to pass before Deo sees a pull request as ready",
+  "t": "Apa yang mesti lulus sebelum Deo melihat permintaan tarik sebagai sedia"
+ },
+ "b27e47ff2436": {
+  "en": "Always the newest game",
+  "t": "Sentiasa permainan terbaharu"
+ },
+ "b27fdf8708cc": {
+  "en": "the text of every page, built at deploy",
+  "t": "teks setiap halaman, dibina semasa pelancaran"
+ },
+ "b39c8d29d2ea": {
+  "en": "every generated file matches its source",
+  "t": "setiap fail yang dijana sepadan dengan sumbernya"
+ },
+ "bb1b67fda113": {
+  "en": "The World Lore",
+  "t": "World Lore"
+ },
+ "bc424b5a6f03": {
+  "en": "The check fails",
+  "t": "Semakan gagal"
+ },
+ "bd83f96edee7": {
+  "en": "Fish, gear, places, fares, weather, markets and events live in <code translate=\"no\">game/data/*.json</code>. Balancing the game means editing a number, not a script, and the website and the translations read the same files.",
+  "t": "Ikan, kelengkapan, tempat, tambang, cuaca, pasar dan peristiwa berada dalam <code translate=\"no\">game/data/*.json</code>. Mengimbangkan permainan bermakna menukar nombor, bukan skrip, dan laman web serta terjemahan membaca fail yang sama."
+ },
+ "be283fa334eb": {
+  "en": "Deo plays it",
+  "t": "Deo mencubanya"
+ },
+ "be8899b3eb1a": {
+  "en": "Deo plays it and merges",
+  "t": "Deo mencubanya dan menggabungkannya"
+ },
+ "be93aa3cad4c": {
+  "en": "Text for AI readers",
+  "t": "Teks untuk pembaca AI"
+ },
+ "befa62ab7843": {
+  "en": "stamped into the build, never written in the repository",
+  "t": "dicop ke dalam binaan, tidak pernah ditulis dalam repositori"
+ },
+ "bfd74951d763": {
+  "en": "llms.txt",
+  "t": "llms.txt"
+ },
+ "c08d08ebcfd3": {
+  "en": "Fonts cut to fit",
+  "t": "Fon dipotong mengikut keperluan"
+ },
+ "c264df20f962": {
+  "en": "The offline app",
+  "t": "Aplikasi luar talian"
+ },
+ "c391cb9d3b2f": {
+  "en": "Claude writes most of the code, so the checks are there to catch Claude's mistakes before a player does. A change to how the game behaves comes with a test, and a bug found in review gets a test that would have caught it.",
+  "t": "Claude menulis kebanyakan kod, jadi semakan ini ada untuk menangkap kesilapan Claude sebelum pemain menemuinya. Perubahan pada tingkah laku permainan datang dengan ujian, dan pepijat yang ditemui semasa semakan mendapat ujian yang sepatutnya menangkapnya."
+ },
+ "c4683ff14857": {
+  "en": "Changing something that shows up in two places",
+  "t": "Menukar sesuatu yang muncul di dua tempat"
+ },
+ "c606f48648b6": {
+  "en": "Specs sheet",
+  "t": "Senarai spesifikasi"
+ },
+ "c76fbcdf5c0d": {
+  "en": "an installable app at /play/",
+  "t": "aplikasi yang boleh dipasang di /play/"
+ },
+ "c78f269bf61d": {
+  "en": "Check every copy against its source",
+  "t": "Semak setiap salinan dengan sumbernya"
+ },
+ "c9a87a2a1f32": {
+  "en": "in every language",
+  "t": "dalam setiap bahasa"
+ },
+ "cab161b4a4b4": {
+  "en": "Versions and history",
+  "t": "Versi dan sejarah"
+ },
+ "ceeeeffb8d1d": {
+  "en": "Deployed",
+  "t": "Dilancarkan"
+ },
+ "cf39d429c531": {
+  "en": "save.json",
+  "t": "save.json"
+ },
+ "d03745399237": {
+  "en": "Tech Specs — Sinoi the Fisherman",
+  "t": "Spesifikasi Teknikal — Sinoi the Fisherman"
+ },
+ "d156fc499e86": {
+  "en": "messages.pot, then one .po per language",
+  "t": "messages.pot, kemudian satu .po bagi setiap bahasa"
+ },
+ "d15fcc207132": {
+  "en": "the last good site stays up",
+  "t": "laman baik yang terakhir kekal"
+ },
+ "d17792149340": {
+  "en": "Which version is it?",
+  "t": "Versi yang mana?"
+ },
+ "d24b2b141ae4": {
+  "en": "Keep what still fits",
+  "t": "Kekalkan yang masih sesuai"
+ },
+ "d277e42b1b8f": {
+  "en": "Run every test",
+  "t": "Jalankan setiap ujian"
+ },
+ "d30a1d22e006": {
+  "en": "facts about this build, for Stats for nerds",
+  "t": "fakta tentang binaan ini, untuk Statistik untuk nerd"
+ },
+ "d3291a24bb99": {
+  "en": "Python tools",
+  "t": "Alat Python"
+ },
+ "d44240b87091": {
+  "en": "Free, no royalties, built for 2D pixel games, and its scenes and scripts are plain text, so every change reads well in a pull request. One project makes both the Android app and the web game. Godot 4.7's single-threaded web export runs on GitHub Pages without special headers.",
+  "t": "Percuma, tiada royalti, dibina untuk permainan piksel 2D, dan adegan serta skripnya teks biasa, jadi setiap perubahan mudah dibaca dalam permintaan tarik. Satu projek menghasilkan kedua-dua aplikasi Android dan permainan web. Eksport web satu urutan Godot 4.7 berjalan di GitHub Pages tanpa pengepala khas."
+ },
+ "d512f90e06c8": {
+  "en": "GitHub Actions and Pages",
+  "t": "GitHub Actions dan Pages"
+ },
+ "d64275717792": {
+  "en": "until the script is run and the result committed",
+  "t": "sehingga skrip dijalankan dan hasilnya dikomit"
+ },
+ "d69ce3705d70": {
+  "en": "The game and this website speak the series' languages: Chinese, Japanese, Portuguese, Spanish, Arabic, Korean, Malay, Thai, German, Vietnamese, Italian, French, Hindi and Indonesian, plus English. Claude translates them ahead of time, in batches; a sentence that changed shows in English until the next batch, so an English change never waits.",
+  "t": "Permainan dan laman web ini menuturkan bahasa siri: Cina, Jepun, Portugis, Sepanyol, Arab, Korea, Melayu, Thai, Jerman, Vietnam, Itali, Perancis, Hindi dan Indonesia, serta Inggeris. Claude menterjemahnya lebih awal, secara berkelompok; ayat yang berubah dipaparkan dalam bahasa Inggeris sehingga kelompok seterusnya, jadi perubahan bahasa Inggeris tidak pernah menunggu."
+ },
+ "d69e30fc20f3": {
+  "en": "Ask the network first",
+  "t": "Tanya rangkaian dahulu"
+ },
+ "d6c7e1b2965f": {
+  "en": "Nothing changes",
+  "t": "Tiada yang berubah"
+ },
+ "d9c32acb1fe7": {
+  "en": "every pixel 3×, 4×, 5×: sharp, never blurry",
+  "t": "setiap piksel 3×, 4×, 5×: tajam, tidak pernah kabur"
+ },
+ "daaf4d31b78e": {
+  "en": "Decided at the start: the whole game, its tools and its design notes are in the open, under the MIT license. The world and its characters stay the series'.",
+  "t": "Diputuskan sejak awal: seluruh permainan, alatnya dan nota reka bentuknya terbuka, di bawah lesen MIT. Dunia dan wataknya kekal milik siri."
+ },
+ "db8567d82cd9": {
+  "en": "ScreenFitter",
+  "t": "ScreenFitter"
+ },
+ "dc794a3ae45d": {
+  "en": "Where a fish comes from",
+  "t": "Dari mana datangnya ikan"
+ },
+ "dca0b7e67531": {
+  "en": "the only text anyone edits by hand",
+  "t": "satu-satunya teks yang disunting dengan tangan"
+ },
+ "de0094b728ce": {
+  "en": "every screen opens with no script error; back goes back; the background saves and mutes; a new game starts with 25 pearls",
+  "t": "setiap skrin dibuka tanpa ralat skrip; kembali berfungsi; latar belakang menyimpan dan membisukan; permainan baharu bermula dengan 25 pearl"
+ },
+ "dfedc748a2db": {
+  "en": "All green?",
+  "t": "Semua hijau?"
+ },
+ "e034dc871097": {
+  "en": "shared page parts, game strings, translations, the ideas log",
+  "t": "bahagian halaman yang dikongsi, teks permainan, terjemahan, log idea"
+ },
+ "e0a41283f97b": {
+  "en": "What's under the hood",
+  "t": "Apa yang ada di bawah hud"
+ },
+ "e0afbe595900": {
+  "en": "What a crawler finds",
+  "t": "Apa yang ditemui perayap"
+ },
+ "e16d9ae187d5": {
+  "en": "Tests and checks",
+  "t": "Ujian dan semakan"
+ },
+ "e3054fc25e01": {
+  "en": "Names, places, coins and canon fish are written by sound where the script differs (Chinese, Japanese, Korean, Arabic, Thai, Hindi) and kept as in English elsewhere, spelled the way the series' glossaries spell them. Arabic runs right to left, so every screen is checked mirrored, and German, the longest, is the one that shows where text gets clipped.",
+  "t": "Nama, tempat, syiling dan ikan kanon ditulis mengikut bunyi apabila tulisannya berbeza (Cina, Jepun, Korea, Arab, Thai, Hindi) dan dikekalkan seperti dalam bahasa Inggeris di tempat lain, dieja seperti dalam glosari siri. Bahasa Arab ditulis dari kanan ke kiri, jadi setiap skrin disemak secara cermin, dan bahasa Jerman, yang paling panjang, menunjukkan di mana teks terpotong."
+ },
+ "e336e2415cd5": {
+  "en": "No framework and nothing to build for the pages themselves. The parts every page shares (header, footer, loading screen, Install app) live once in <code translate=\"no\">tools/site_parts/</code>, and a script writes them into each page.",
+  "t": "Tiada rangka kerja dan tiada apa yang perlu dibina untuk halaman itu sendiri. Bahagian yang dikongsi setiap halaman (pengepala, pengaki, skrin muat, Pasang aplikasi) berada sekali sahaja dalam <code translate=\"no\">tools/site_parts/</code>, dan skrip menulisnya ke dalam setiap halaman."
+ },
+ "e3f361951a4e": {
+  "en": "The full version",
+  "t": "Versi penuh"
+ },
+ "e52c6bf62448": {
+  "en": "Deo brings the games and what he wants from them; Claude looks them up",
+  "t": "Deo membawa permainan dan apa yang dia mahu daripadanya; Claude mencarinya"
+ },
+ "e707244068e1": {
+  "en": "Edit the one source",
+  "t": "Sunting satu sumber"
+ },
+ "e8e478014a50": {
+  "en": "a short map of the site, written by hand",
+  "t": "peta ringkas laman, ditulis dengan tangan"
+ },
+ "eaa1cc8a9ae3": {
+  "en": "Research by Deovandski and Claude",
+  "t": "Penyelidikan oleh Deovandski dan Claude"
+ },
+ "ec4f1f4c529e": {
+  "en": "a new page on the first visit, and offline still works",
+  "t": "halaman baharu sejak lawatan pertama, dan luar talian masih berfungsi"
+ },
+ "ed576cb23877": {
+  "en": "or sends it back",
+  "t": "atau menghantarnya balik"
+ },
+ "edb70bb0e364": {
+  "en": "places on the map",
+  "t": "tempat di peta"
+ },
+ "edbb8354eba7": {
+  "en": "How Sinoi the Fisherman works, and why: the build, the stack, one source, a game made of data, saves, translations, the offline app, pixels, tests, versions and the workflow, with flowcharts.",
+  "t": "Cara Sinoi the Fisherman berfungsi, dan mengapa: binaan, teknologi, satu sumber, permainan yang dibuat daripada data, simpanan, terjemahan, aplikasi luar talian, piksel, ujian, versi dan cara bekerja, dengan carta alir."
+ },
+ "edd9fcccea7f": {
+  "en": "MAJOR.MINOR plus the pull requests merged since",
+  "t": "MAJOR.MINOR ditambah permintaan tarik yang digabungkan sejak itu"
+ },
+ "f00c48646f3b": {
+  "en": "The Compatibility renderer",
+  "t": "Pemapar Compatibility"
+ },
+ "f0f6735b432d": {
+  "en": "Plain HTML website",
+  "t": "Laman web HTML ringkas"
+ },
+ "f1405a1d655f": {
+  "en": "or a pull request: the same steps, without the deploy",
+  "t": "atau permintaan tarik: langkah yang sama, tanpa pelancaran"
+ },
+ "f2437f8aff65": {
+  "en": "its name, places, seasons, time of day and fight",
+  "t": "nama, tempat, musim, waktu hari dan cara lawannya"
+ },
+ "f3422cec271f": {
+  "en": "GDScript, the Compatibility renderer",
+  "t": "GDScript, pemapar Compatibility"
+ },
+ "f34727eb7beb": {
+  "en": "Every version keeps its record on the <a href=\"~/history.html\">History page</a>: its dates, what was in it, its numbers and its screenshots. Deo, issue #232: \"This is history in the making so I want to preserve the progress.\" A finished version's screenshots come from the game as it was then, checked out and run again, never retaken from today's code.",
+  "t": "Setiap versi menyimpan rekodnya di <a href=\"~/history.html\">halaman Sejarah</a>: tarikhnya, isinya, nombornya dan tangkapan skrinnya. Deo, isu #232: \"Ini sejarah yang sedang dicipta, jadi saya mahu memelihara kemajuannya.\" Tangkapan skrin versi yang sudah siap datang daripada permainan seperti pada masa itu, diambil semula dan dijalankan semula, tidak pernah diambil semula daripada kod hari ini."
+ },
+ "f3de3f0de134": {
+  "en": "each paragraph, keyed by its English",
+  "t": "setiap perenggan, dengan bahasa Inggerisnya sebagai kunci"
+ },
+ "f4d998ab3cb1": {
+  "en": "The web game installs like an app (from the home page or the game itself; both give the same app). Its offline helper asks the network first and uses its saved copy only when there's no connection, so after a deploy you get the new game straight away instead of last week's (issue #18). The fake-deploy check in CI proves it every time: it installs the game, fakes a deploy, and checks that the next visit gets the new game and that offline still works.",
+  "t": "Permainan web dipasang seperti aplikasi (dari halaman utama atau dari permainan itu sendiri; kedua-duanya memberi aplikasi yang sama). Pembantu luar taliannya bertanya kepada rangkaian dahulu dan hanya menggunakan salinan simpanannya apabila tiada sambungan, jadi selepas pelancaran anda terus mendapat permainan baharu dan bukan yang minggu lepas (isu #18). Semakan pelancaran olok-olok dalam CI membuktikannya setiap kali: ia memasang permainan, berpura-pura melancarkan, dan memastikan lawatan seterusnya mendapat permainan baharu dan luar talian masih berfungsi."
+ },
+ "f4ee80c5060e": {
+  "en": "as on husbandoutworld.com",
+  "t": "seperti di husbandoutworld.com"
+ },
+ "f569568fcf0b": {
+  "en": "Main, and all green?",
+  "t": "Main, dan semua hijau?"
+ },
+ "f601400209a6": {
+  "en": "In the game",
+  "t": "Dalam permainan"
+ },
+ "f6994993f011": {
+  "en": "nothing assumes exactly 180 wide",
+  "t": "tiada apa yang menganggap lebar tepat 180"
+ },
+ "f92a1d22336a": {
+  "en": "Run the script",
+  "t": "Jalankan skrip"
+ },
+ "f992b28febf8": {
+  "en": "checks, translations, page parts, placeholder art",
+  "t": "semakan, terjemahan, bahagian halaman, seni sementara"
+ },
+ "fa14fc65af4f": {
+  "en": "The game is a loop: better gear, better fish, more balls, more gear. Everything that loop runs on is data. A fish says where and when it bites (place, season, day or night) and how it fights; a place says what it costs to reach and what its market pays. Fish come from the #HusbandOutWorld World Lore, with Deo as their creator, and the series wins over anything written here.",
+  "t": "Permainan ini satu gelung: kelengkapan lebih baik, ikan lebih baik, lebih banyak bola, lebih banyak kelengkapan. Segala yang menggerakkan gelung itu ialah data. Ikan menyatakan di mana dan bila ia makan umpan (tempat, musim, siang atau malam) dan cara ia melawan; tempat menyatakan kos untuk sampai dan bayaran pasarnya. Ikan datang daripada World Lore #HusbandOutWorld, dengan Deo sebagai penciptanya, dan siri itu mengatasi apa sahaja yang ditulis di sini."
+ },
+ "faf9c7fbdac6": {
+  "en": "On the line",
+  "t": "Di hujung tali"
+ },
+ "fd30f68e2be5": {
+  "en": "Links from the game (the website, GitHub, the series, the AI disclosure) open in a real browser tab, never a browser inside the game, and the game keeps no copy of pages the website already has (issue #313).",
+  "t": "Pautan daripada permainan (laman web, GitHub, siri, pendedahan AI) dibuka dalam tab pelayar sebenar, tidak sekali-kali dalam pelayar di dalam permainan, dan permainan tidak menyimpan salinan halaman yang sudah ada di laman web (isu #313)."
+ },
+ "fd3ffd4eccca": {
+  "en": "Online?",
+  "t": "Dalam talian?"
+ },
+ "fe3660a5fed5": {
+  "en": "Who does what",
+  "t": "Siapa buat apa"
+ },
+ "fe820eeaac36": {
+  "en": "Tap the icon",
+  "t": "Ketik ikon"
+ },
+ "fea41e7b6976": {
+  "en": "stats.json",
+  "t": "stats.json"
+ },
+ "ffb38a8ab4bb": {
+  "en": "Damaged or newer",
+  "t": "Rosak atau lebih baharu"
+ }
+}

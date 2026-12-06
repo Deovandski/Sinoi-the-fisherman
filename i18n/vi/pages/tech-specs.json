@@ -1,0 +1,834 @@
+{
+ "013648905089": {
+  "en": "Godot 4.7 and GDScript",
+  "t": "Godot 4.7 và GDScript"
+ },
+ "0265a28be8ae": {
+  "en": "languages",
+  "t": "ngôn ngữ"
+ },
+ "03bb61f40656": {
+  "en": "Deo decides",
+  "t": "Deo quyết định"
+ },
+ "0403870a3faf": {
+  "en": "Data files",
+  "t": "Tệp dữ liệu"
+ },
+ "046ab6709b7f": {
+  "en": "only the characters the translations use",
+  "t": "chỉ những ký tự bản dịch dùng đến"
+ },
+ "0591cbba8d97": {
+  "en": "the idea, the design calls, and the architecture and system design: how the game, the website, saves, translations and the build fit together",
+  "t": "ý tưởng, các quyết định thiết kế, cùng kiến trúc và thiết kế hệ thống: trò chơi, trang web, bản lưu, bản dịch và bản dựng khớp với nhau thế nào"
+ },
+ "06b3487b2772": {
+  "en": "From the launch on, the format only grows, and every change comes with a step that upgrades older saves.",
+  "t": "Kể từ khi phát hành, định dạng chỉ mở rộng thêm, và mỗi thay đổi đi kèm một bước nâng cấp các bản lưu cũ."
+ },
+ "0841a777afa1": {
+  "en": "the whole game is saved on the first visit",
+  "t": "toàn bộ trò chơi được lưu ngay lần ghé đầu tiên"
+ },
+ "094090718404": {
+  "en": "Choice: ",
+  "t": "Lựa chọn:"
+ },
+ "0a7c6f15bd1e": {
+  "en": "fish.json",
+  "t": "fish.json"
+ },
+ "1158d3505258": {
+  "en": "a quick \"not modified\" when nothing changed",
+  "t": "trả lời \"không đổi\" thật nhanh khi chẳng có gì thay đổi"
+ },
+ "11e1722f6459": {
+  "en": "Copy checks",
+  "t": "Kiểm tra bản sao"
+ },
+ "1355418343be": {
+  "en": "A crawler or an AI",
+  "t": "Một trình thu thập hoặc một AI"
+ },
+ "1511430b6026": {
+  "en": "Pull request opened",
+  "t": "Mở pull request"
+ },
+ "152c96910d0a": {
+  "en": "it writes every copy: pages, the game's data, the app's manifest",
+  "t": "nó ghi mọi bản sao: các trang, dữ liệu trò chơi, tệp kê khai của ứng dụng"
+ },
+ "17ef2e9c904b": {
+  "en": "on its own branch, with tests",
+  "t": "trên nhánh riêng, có kiểm thử"
+ },
+ "18d805151f42": {
+  "en": "No migrations until 1.0",
+  "t": "Không chuyển đổi cho đến 1.0"
+ },
+ "1a038435cc3c": {
+  "en": "Locked at 1.0",
+  "t": "Khóa ở 1.0"
+ },
+ "1ad79604bc37": {
+  "en": "How the work gets done",
+  "t": "Công việc được làm thế nào"
+ },
+ "1bc96d236963": {
+  "en": "Put aside, not lost",
+  "t": "Để sang một bên, không mất"
+ },
+ "1d567c249756": {
+  "en": "What else was on the table",
+  "t": "Còn những lựa chọn nào khác"
+ },
+ "1d77a64d83fb": {
+  "en": "Claude builds it",
+  "t": "Claude xây dựng"
+ },
+ "218f37ac7c7d": {
+  "en": "Under the hood",
+  "t": "Dưới nắp capo"
+ },
+ "2314cd9ab36a": {
+  "en": "Open the game",
+  "t": "Mở trò chơi"
+ },
+ "25766278292c": {
+  "en": "Want the live numbers for this exact build (commit, test count, translation progress, your browser's specs)? That's <a href=\"~/debug/\">Stats for nerds</a>. This page is the why. That one is the what.",
+  "t": "Muốn xem các con số trực tiếp của chính bản dựng này (commit, số bài kiểm thử, tiến độ dịch, thông số trình duyệt của bạn)? Chúng ở <a href=\"~/debug/\">Thống kê cho dân mê kỹ thuật</a>. Trang này là vì sao. Trang kia là cái gì."
+ },
+ "25c7c007e441": {
+  "en": "set by hand, only when Deo asks",
+  "t": "đặt bằng tay, chỉ khi Deo yêu cầu"
+ },
+ "26375677c9cc": {
+  "en": "copied to save.unreadable.json, then a fresh game",
+  "t": "chép sang save.unreadable.json, rồi một trò chơi mới"
+ },
+ "27ff191d72e4": {
+  "en": "Deo",
+  "t": "Deo"
+ },
+ "2b1468fb41eb": {
+  "en": "Fifteen languages",
+  "t": "Mười lăm ngôn ngữ"
+ },
+ "30d7e58d235b": {
+  "en": "Test scripts",
+  "t": "Kịch bản kiểm thử"
+ },
+ "31a14db32a64": {
+  "en": "Opening the installed game",
+  "t": "Mở trò chơi đã cài"
+ },
+ "338da59948f9": {
+  "en": "Fake deploy",
+  "t": "Triển khai giả"
+ },
+ "33f53dc222fa": {
+  "en": "shared parts written in by a script",
+  "t": "phần dùng chung do một kịch bản ghi vào"
+ },
+ "3438837d8155": {
+  "en": "It's the one Godot's web export runs on, and it keeps older Android phones in the game too (Android 7.0 and up).",
+  "t": "Đây là trình kết xuất mà bản xuất web của Godot dùng, và nó cũng giữ cho điện thoại Android cũ hơn chơi được (Android 7.0 trở lên)."
+ },
+ "34c611923066": {
+  "en": "Every page has a description, a canonical link and a link to <code translate=\"no\">llms.txt</code>, and each translation is listed for search engines once it's 90% done. Stats for nerds is the one page kept out of all of it on purpose.",
+  "t": "Mỗi trang đều có mô tả, liên kết chuẩn và liên kết tới <code translate=\"no\">llms.txt</code>, và mỗi bản dịch được đưa vào công cụ tìm kiếm khi xong 90%. Thống kê cho dân mê kỹ thuật là trang duy nhất được cố ý để ngoài tất cả những điều đó."
+ },
+ "36a63854345c": {
+  "en": "MAJOR.MINOR",
+  "t": "MAJOR.MINOR"
+ },
+ "372391392a69": {
+  "en": "in a browser, or installed",
+  "t": "trong trình duyệt, hoặc đã cài đặt"
+ },
+ "3734bd5a105c": {
+  "en": "saves, fights, the backpack, markets, loans, weather, translations and more",
+  "t": "bản lưu, giằng co, ba lô, chợ, khoản vay, thời tiết, bản dịch và hơn nữa"
+ },
+ "3768524b43b2": {
+  "en": "A plain HTML website",
+  "t": "Một trang web HTML thuần"
+ },
+ "38ec1a751134": {
+  "en": "Play from the saved copy",
+  "t": "Chơi từ bản sao đã lưu"
+ },
+ "38efd2acf825": {
+  "en": "Saved to: ",
+  "t": "Lưu vào:"
+ },
+ "3b1e9cfa9bd1": {
+  "en": "A game made of data",
+  "t": "Trò chơi làm từ dữ liệu"
+ },
+ "3b50aad9dd12": {
+  "en": "GitHub Pages",
+  "t": "GitHub Pages"
+ },
+ "3e8a8c816959": {
+  "en": "every test and check runs",
+  "t": "mọi bài kiểm thử và kiểm tra đều chạy"
+ },
+ "3ff25edb85f3": {
+  "en": "CI: does every copy match?",
+  "t": "CI: mọi bản sao có khớp không?"
+ },
+ "43aa18425628": {
+  "en": "Unity (heavier, with more of the project in binary files), Defold (a small community), Flutter with Flame (app-like) and native Kotlin with libGDX (the most hand-written code). The comparison is in <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/docs/white-paper/01-research-analysis.md#engine-and-tech-stack\">chapter 1 of the white paper</a>.",
+  "t": "Unity (nặng hơn, nhiều phần dự án nằm trong tệp nhị phân hơn), Defold (cộng đồng nhỏ), Flutter với Flame (giống ứng dụng hơn) và Kotlin gốc với libGDX (nhiều mã viết tay nhất). Phần so sánh nằm trong <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/docs/white-paper/01-research-analysis.md#engine-and-tech-stack\">chương 1 của sách trắng</a>."
+ },
+ "455fc7c2cb16": {
+  "en": "counted by the build since MAJOR.MINOR last changed",
+  "t": "bản dựng đếm từ lần cuối MAJOR.MINOR thay đổi"
+ },
+ "48590e314df5": {
+  "en": "Export the web game",
+  "t": "Xuất trò chơi web"
+ },
+ "4f7d0fb2d6d3": {
+  "en": "This one",
+  "t": "Bản này"
+ },
+ "513a304a2788": {
+  "en": "no \"update ready\" prompt",
+  "t": "không có lời nhắc \"có bản cập nhật\""
+ },
+ "516b9485656b": {
+  "en": "The Android app has its own workflow: a debug APK for test phones on every change to the game, signed with a throwaway key made on the spot. No keystore, password or other secret is ever in the repository, and release builds are never made in CI.",
+  "t": "Ứng dụng Android có quy trình riêng: một APK gỡ lỗi cho điện thoại thử nghiệm sau mỗi thay đổi của trò chơi, được ký bằng một khóa dùng một lần tạo ngay tại chỗ. Không kho khóa, mật khẩu hay bí mật nào khác từng nằm trong kho mã, và bản phát hành không bao giờ được dựng trong CI."
+ },
+ "51c48e6f10c2": {
+  "en": "kept in a cache between runs",
+  "t": "giữ trong bộ nhớ đệm giữa các lần chạy"
+ },
+ "524cc297fb47": {
+  "en": "Download Godot",
+  "t": "Tải Godot"
+ },
+ "5397e0583f14": {
+  "en": "Yes",
+  "t": "Có"
+ },
+ "53cfcc2264b0": {
+  "en": "Every idea goes into the <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/tree/main/docs/white-paper\">white paper</a>'s ideas log, including the ones that didn't make the cut, with the reason why. The music is Deo's, made with Suno; the art is placeholder until the illustrator draws over it. What's AI and what isn't is all in the <a href=\"~/ai.html\">AI disclosure</a>.",
+  "t": "Mọi ý tưởng đều vào nhật ký ý tưởng của <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/tree/main/docs/white-paper\">sách trắng</a>, kể cả những cái không được chọn, kèm lý do. Nhạc là của Deo, làm bằng Suno; tranh là tạm thời cho đến khi họa sĩ minh họa vẽ đè lên. Cái gì là AI và cái gì không đều nằm cả trong <a href=\"~/ai.html\">Công bố về AI</a>."
+ },
+ "56095437ef03": {
+  "en": "On the website",
+  "t": "Trên trang web"
+ },
+ "58b03b4ad817": {
+  "en": "The translated sites",
+  "t": "Các trang đã dịch"
+ },
+ "5d11e9cb9aab": {
+  "en": "under Deo's direction, one issue and one pull request at a time",
+  "t": "dưới sự chỉ đạo của Deo, mỗi lần một issue và một pull request"
+ },
+ "5ef669455d31": {
+  "en": "Fixed first",
+  "t": "Sửa trước đã"
+ },
+ "61b77829acc8": {
+  "en": "test scripts",
+  "t": "kịch bản kiểm thử"
+ },
+ "62bc44bbe061": {
+  "en": "Deo, 2026-12-02: \"We can completely blow up the save mode and not have to worry about migrations and such until we hit V1 and launch.\" Every change to the format bumps its version; an older save keeps what still fits.",
+  "t": "Deo, 2026-12-02: \"Chúng ta có thể đập đi xây lại hoàn toàn chế độ lưu mà không phải lo chuyện chuyển đổi gì cả cho đến khi đạt V1 và phát hành.\" Mỗi thay đổi định dạng đều tăng phiên bản; bản lưu cũ giữ những gì còn hợp."
+ },
+ "63f34dd21172": {
+  "en": "Older",
+  "t": "Cũ hơn"
+ },
+ "63fce01a2c9b": {
+  "en": "One store per language",
+  "t": "Mỗi ngôn ngữ một kho"
+ },
+ "64875fcccaac": {
+  "en": "fish",
+  "t": "loài cá"
+ },
+ "648edd6e6099": {
+  "en": "From an idea to your phone",
+  "t": "Từ một ý tưởng đến điện thoại của bạn"
+ },
+ "649df08a448e": {
+  "en": "English",
+  "t": "Tiếng Anh"
+ },
+ "6616d226d65a": {
+  "en": "llms-full.txt",
+  "t": "llms-full.txt"
+ },
+ "6648f8ac667d": {
+  "en": "Segments",
+  "t": "Đoạn"
+ },
+ "66f5957df734": {
+  "en": "Push to main",
+  "t": "Đẩy lên main"
+ },
+ "6767988958b2": {
+  "en": "Opening a save",
+  "t": "Mở một bản lưu"
+ },
+ "686b2bbcf8be": {
+  "en": "It's a game that runs entirely on your device, plus a <strong>static website</strong>. No server, no database, no accounts, no ads, no analytics. Your save stays on your phone or in your browser. GitHub hosts the website and the web game for free, and every change has a pull request that says why.",
+  "t": "Đây là một trò chơi chạy hoàn toàn trên thiết bị của bạn, cộng với một <strong>trang web tĩnh</strong>. Không máy chủ, không cơ sở dữ liệu, không tài khoản, không quảng cáo, không phân tích. Bản lưu của bạn ở lại trên điện thoại hoặc trong trình duyệt. GitHub lưu trữ trang web và trò chơi web miễn phí, và mỗi thay đổi đều có một pull request nói rõ lý do."
+ },
+ "6ad8e61d8a45": {
+  "en": "What happens on every push to main",
+  "t": "Điều gì xảy ra mỗi lần đẩy lên main"
+ },
+ "6cc3364a242c": {
+  "en": "Open source",
+  "t": "Mã nguồn mở"
+ },
+ "6eeb110102fe": {
+  "en": "every page and its translations",
+  "t": "mọi trang và bản dịch của chúng"
+ },
+ "70c183d76cb7": {
+  "en": "pearls, catches, journal, settings",
+  "t": "bi Pearl, cá bắt được, nhật ký, cài đặt"
+ },
+ "7112d783fcec": {
+  "en": "You found the engine room. This is how Sinoi the Fisherman is put together: what builds it, what stays on your phone, how fourteen languages keep up, and why each piece is there. Flowcharts first, words second.",
+  "t": "Bạn đã tìm thấy phòng máy. Đây là cách Sinoi the Fisherman được lắp ráp: cái gì dựng nó, cái gì ở lại trên điện thoại của bạn, mười bốn ngôn ngữ theo kịp ra sao, và vì sao mỗi bộ phận nằm ở đó. Sơ đồ trước, lời sau."
+ },
+ "71dc7b23213c": {
+  "en": "game_pot.py",
+  "t": "game_pot.py"
+ },
+ "7265b5de7476": {
+  "en": "fight-box modes",
+  "t": "chế độ hộp giằng co"
+ },
+ "735a8a3b1352": {
+  "en": "an issue on GitHub, with the why",
+  "t": "một issue trên GitHub, kèm lý do"
+ },
+ "73d4221b8d42": {
+  "en": "From 180 pixels wide to your screen",
+  "t": "Từ rộng 180 điểm ảnh đến màn hình của bạn"
+ },
+ "74868e51645f": {
+  "en": "Where is it?",
+  "t": "Nó ở đâu?"
+ },
+ "75d25d2abda5": {
+  "en": "Claude writes the code",
+  "t": "Claude viết mã"
+ },
+ "76789fe1b925": {
+  "en": "every string players see",
+  "t": "mọi chuỗi người chơi thấy"
+ },
+ "78c897d17abc": {
+  "en": "grows the view to fill the rest of the screen",
+  "t": "mở rộng khung nhìn để lấp đầy phần còn lại của màn hình"
+ },
+ "79546b429dbb": {
+  "en": "the test scripts, then whole scenes: every screen opens, back goes back, going to the background saves, a new game starts right",
+  "t": "các kịch bản kiểm thử, rồi cả cảnh: mọi màn hình đều mở được, quay lại thì quay lại, chuyển xuống nền thì lưu, trò chơi mới bắt đầu đúng"
+ },
+ "7b249d4276bb": {
+  "en": "tr()",
+  "t": "tr()"
+ },
+ "7bca67676ac3": {
+  "en": "AI readers and search engines",
+  "t": "Người đọc AI và công cụ tìm kiếm"
+ },
+ "804780401ab6": {
+  "en": "on your device: private app storage on Android, the browser's storage on the web",
+  "t": "trên thiết bị của bạn: bộ nhớ riêng của ứng dụng trên Android, bộ nhớ của trình duyệt trên web"
+ },
+ "816c52fd2bdd": {
+  "en": "No",
+  "t": "Không"
+ },
+ "81e038fb22a6": {
+  "en": "+ merged pull requests",
+  "t": "+ các pull request đã hợp nhất"
+ },
+ "868370906a7d": {
+  "en": "a new fish is written into the series first",
+  "t": "cá mới được viết vào bộ truyện trước"
+ },
+ "881e7431f916": {
+  "en": "Pull request",
+  "t": "Pull request"
+ },
+ "8908ec9e391e": {
+  "en": "Touch and pixels",
+  "t": "Cảm ứng và điểm ảnh"
+ },
+ "89a58a1b5750": {
+  "en": "Carry on",
+  "t": "Tiếp tục"
+ },
+ "8a72657011e1": {
+  "en": "Stack, and why",
+  "t": "Công nghệ, và vì sao"
+ },
+ "8a98d314cbaa": {
+  "en": "The big picture",
+  "t": "Bức tranh toàn cảnh"
+ },
+ "8ad8302d110b": {
+  "en": "Translations",
+  "t": "Bản dịch"
+ },
+ "8c85201d6e96": {
+  "en": "The game keeps its own calendar and clock, moved by playing (fishing and travelling), never by the real clock. There's no idle progress, no offline earnings and no energy that comes back by waiting: energy is spent and restored by playing.",
+  "t": "Trò chơi có lịch và đồng hồ riêng, trôi theo việc chơi (câu cá và đi lại), không bao giờ theo đồng hồ thật. Không có tiến triển treo máy, không có thu nhập ngoại tuyến, và không có năng lượng tự hồi khi chờ: năng lượng được tiêu và hồi lại bằng cách chơi."
+ },
+ "8f25e5b184e1": {
+  "en": "Laid out with anchors",
+  "t": "Bố cục bằng neo"
+ },
+ "8f272b54acf2": {
+  "en": "Saved copy refreshed",
+  "t": "Bản sao đã lưu được làm mới"
+ },
+ "900722335a39": {
+  "en": "History numbers",
+  "t": "Số liệu lịch sử"
+ },
+ "905cb326c779": {
+  "en": "You",
+  "t": "Bạn"
+ },
+ "9238090bacff": {
+  "en": "Pixel art only looks right when every pixel is the same size, so the game scales in whole steps with no smoothing, then grows the view to use the whole screen instead of leaving bars (issue #90).",
+  "t": "Đồ họa điểm ảnh chỉ trông đúng khi mọi điểm ảnh có cùng kích thước, nên trò chơi phóng to theo bước nguyên mà không làm mịn, rồi mở rộng khung nhìn để dùng cả màn hình thay vì để lại dải trống (issue #90)."
+ },
+ "943d149d6fdb": {
+  "en": "One English sentence, fourteen more languages",
+  "t": "Một câu tiếng Anh, thêm mười bốn ngôn ngữ"
+ },
+ "94de69f905a8": {
+  "en": "Whole-number scale",
+  "t": "Phóng to theo bội số nguyên"
+ },
+ "9670c5b7d732": {
+  "en": "game strings to translate",
+  "t": "chuỗi văn bản trò chơi cần dịch"
+ },
+ "96c6bf2635e4": {
+  "en": "save format version",
+  "t": "phiên bản định dạng bản lưu"
+ },
+ "977ce5203cea": {
+  "en": "this website and the web game",
+  "t": "trang web này và trò chơi web"
+ },
+ "9832d26903cf": {
+  "en": "Godot 4.7",
+  "t": "Godot 4.7"
+ },
+ "983653760c3e": {
+  "en": "for the version being built now",
+  "t": "cho phiên bản đang được làm"
+ },
+ "98a150aea23a": {
+  "en": "Saves are one JSON file on your device. Nothing is uploaded. <em>Export save</em> and <em>Import save</em> in Settings move it between phones and browsers, and an import that doesn't check out leaves your current save alone. The format is written down in <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/docs/SAVE_FORMAT.md\">SAVE_FORMAT.md</a>.",
+  "t": "Bản lưu là một tệp JSON trên thiết bị của bạn. Không có gì được tải lên. <em>Xuất bản lưu</em> và <em>Nhập bản lưu</em> trong Cài đặt chuyển nó giữa các điện thoại và trình duyệt, và một lần nhập không qua được kiểm tra sẽ không đụng đến bản lưu hiện tại của bạn. Định dạng được ghi trong <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/docs/SAVE_FORMAT.md\">SAVE_FORMAT.md</a>."
+ },
+ "991b411cc600": {
+  "en": "sitemap.xml",
+  "t": "sitemap.xml"
+ },
+ "9a362e734181": {
+  "en": "Where a version number comes from",
+  "t": "Số phiên bản đến từ đâu"
+ },
+ "9b2c16a0893b": {
+  "en": "Data, not code",
+  "t": "Dữ liệu, không phải mã"
+ },
+ "9bb44aa2c263": {
+  "en": "One source",
+  "t": "Một nguồn duy nhất"
+ },
+ "a071715225c9": {
+  "en": "Ready to merge",
+  "t": "Sẵn sàng hợp nhất"
+ },
+ "a2555f9323d2": {
+  "en": "Anything shown in two places comes from one source, never a pasted copy. The credits and the support text live in one file that the game, the home page and the app's description all read. The privacy policy and the AI disclosure are Markdown files that become pages. Every page's header, footer and loading screen are written in from one piece each. A copy that drifts is a bug waiting to happen, so CI refuses one.",
+  "t": "Mọi thứ hiển thị ở hai nơi đều đến từ một nguồn, không bao giờ là bản sao dán vào. Phần ghi công và lời kêu gọi ủng hộ nằm trong một tệp mà trò chơi, trang chủ và mô tả ứng dụng cùng đọc. Chính sách quyền riêng tư và công bố về AI là các tệp Markdown được biến thành trang. Đầu trang, chân trang và màn hình tải của mọi trang đều được ghi từ một phần riêng. Một bản sao lệch đi là lỗi chờ xảy ra, nên CI từ chối nó."
+ },
+ "a51db20b066f": {
+  "en": "Work out the version",
+  "t": "Tính phiên bản"
+ },
+ "a9c2a90f43b8": {
+  "en": "live on GitHub Pages",
+  "t": "đang chạy trên GitHub Pages"
+ },
+ "abd41d2fa5fb": {
+  "en": "Scene checks",
+  "t": "Kiểm tra cảnh"
+ },
+ "ac9309e78131": {
+  "en": "the game is drawn at this size, portrait",
+  "t": "trò chơi được vẽ ở kích thước này, theo chiều dọc"
+ },
+ "acebba727d40": {
+  "en": "servers, ads and in-app purchases",
+  "t": "máy chủ, quảng cáo và mua trong ứng dụng"
+ },
+ "ad665a4d8c53": {
+  "en": "JSON, one file per kind of thing",
+  "t": "JSON, mỗi loại một tệp"
+ },
+ "af9a719818a0": {
+  "en": "It's touch first. The fight box needs at most two fingers of one hand (index and middle), and starts out playable with one. Android's back button and the browser's back go back a screen everywhere (issue #108).",
+  "t": "Cảm ứng là trên hết. Hộp giằng co chỉ cần tối đa hai ngón của một bàn tay (ngón trỏ và ngón giữa), và lúc đầu có thể chơi bằng một ngón. Nút quay lại của Android và nút quay lại của trình duyệt đều lùi một màn hình ở mọi nơi (issue #108)."
+ },
+ "b0823d7eb4e6": {
+  "en": "pulls every name players see into the translations",
+  "t": "đưa mọi cái tên người chơi thấy vào bản dịch"
+ },
+ "b149eabaf973": {
+  "en": "Built at deploy",
+  "t": "Dựng khi triển khai"
+ },
+ "b25de8082c15": {
+  "en": "What has to pass before Deo sees a pull request as ready",
+  "t": "Những gì phải qua trước khi Deo xem một pull request là sẵn sàng"
+ },
+ "b27e47ff2436": {
+  "en": "Always the newest game",
+  "t": "Luôn là trò chơi mới nhất"
+ },
+ "b27fdf8708cc": {
+  "en": "the text of every page, built at deploy",
+  "t": "văn bản của mọi trang, dựng khi triển khai"
+ },
+ "b39c8d29d2ea": {
+  "en": "every generated file matches its source",
+  "t": "mọi tệp được tạo ra đều khớp với nguồn"
+ },
+ "bb1b67fda113": {
+  "en": "The World Lore",
+  "t": "World Lore"
+ },
+ "bc424b5a6f03": {
+  "en": "The check fails",
+  "t": "Kiểm tra thất bại"
+ },
+ "bd83f96edee7": {
+  "en": "Fish, gear, places, fares, weather, markets and events live in <code translate=\"no\">game/data/*.json</code>. Balancing the game means editing a number, not a script, and the website and the translations read the same files.",
+  "t": "Cá, đồ nghề, địa điểm, giá vé, thời tiết, chợ và sự kiện nằm trong <code translate=\"no\">game/data/*.json</code>. Cân bằng trò chơi nghĩa là sửa một con số, không phải một kịch bản, và trang web cùng bản dịch đọc chung các tệp đó."
+ },
+ "be283fa334eb": {
+  "en": "Deo plays it",
+  "t": "Deo chơi thử"
+ },
+ "be8899b3eb1a": {
+  "en": "Deo plays it and merges",
+  "t": "Deo chơi thử rồi hợp nhất"
+ },
+ "be93aa3cad4c": {
+  "en": "Text for AI readers",
+  "t": "Văn bản cho người đọc AI"
+ },
+ "befa62ab7843": {
+  "en": "stamped into the build, never written in the repository",
+  "t": "đóng dấu vào bản dựng, không bao giờ ghi vào kho mã"
+ },
+ "bfd74951d763": {
+  "en": "llms.txt",
+  "t": "llms.txt"
+ },
+ "c08d08ebcfd3": {
+  "en": "Fonts cut to fit",
+  "t": "Phông chữ cắt vừa đủ"
+ },
+ "c264df20f962": {
+  "en": "The offline app",
+  "t": "Ứng dụng ngoại tuyến"
+ },
+ "c391cb9d3b2f": {
+  "en": "Claude writes most of the code, so the checks are there to catch Claude's mistakes before a player does. A change to how the game behaves comes with a test, and a bug found in review gets a test that would have caught it.",
+  "t": "Claude viết phần lớn mã, nên các bước kiểm tra có mặt để bắt lỗi của Claude trước khi người chơi gặp phải. Một thay đổi về cách trò chơi hoạt động luôn đi kèm bài kiểm thử, và một lỗi tìm thấy khi duyệt sẽ có một bài kiểm thử lẽ ra đã bắt được nó."
+ },
+ "c4683ff14857": {
+  "en": "Changing something that shows up in two places",
+  "t": "Thay đổi thứ xuất hiện ở hai nơi"
+ },
+ "c606f48648b6": {
+  "en": "Specs sheet",
+  "t": "Bảng thông số"
+ },
+ "c76fbcdf5c0d": {
+  "en": "an installable app at /play/",
+  "t": "một ứng dụng cài được tại /play/"
+ },
+ "c78f269bf61d": {
+  "en": "Check every copy against its source",
+  "t": "Đối chiếu mọi bản sao với nguồn"
+ },
+ "c9a87a2a1f32": {
+  "en": "in every language",
+  "t": "bằng mọi ngôn ngữ"
+ },
+ "cab161b4a4b4": {
+  "en": "Versions and history",
+  "t": "Phiên bản và lịch sử"
+ },
+ "ceeeeffb8d1d": {
+  "en": "Deployed",
+  "t": "Đã triển khai"
+ },
+ "cf39d429c531": {
+  "en": "save.json",
+  "t": "save.json"
+ },
+ "d03745399237": {
+  "en": "Tech Specs — Sinoi the Fisherman",
+  "t": "Thông số kỹ thuật — Sinoi the Fisherman"
+ },
+ "d156fc499e86": {
+  "en": "messages.pot, then one .po per language",
+  "t": "messages.pot, rồi mỗi ngôn ngữ một tệp .po"
+ },
+ "d15fcc207132": {
+  "en": "the last good site stays up",
+  "t": "trang tốt gần nhất vẫn ở đó"
+ },
+ "d17792149340": {
+  "en": "Which version is it?",
+  "t": "Phiên bản nào?"
+ },
+ "d24b2b141ae4": {
+  "en": "Keep what still fits",
+  "t": "Giữ những gì còn hợp"
+ },
+ "d277e42b1b8f": {
+  "en": "Run every test",
+  "t": "Chạy mọi bài kiểm thử"
+ },
+ "d30a1d22e006": {
+  "en": "facts about this build, for Stats for nerds",
+  "t": "dữ kiện về bản dựng này, cho Thống kê cho dân mê kỹ thuật"
+ },
+ "d3291a24bb99": {
+  "en": "Python tools",
+  "t": "Công cụ Python"
+ },
+ "d44240b87091": {
+  "en": "Free, no royalties, built for 2D pixel games, and its scenes and scripts are plain text, so every change reads well in a pull request. One project makes both the Android app and the web game. Godot 4.7's single-threaded web export runs on GitHub Pages without special headers.",
+  "t": "Miễn phí, không tiền bản quyền, làm cho trò chơi điểm ảnh 2D, và cảnh cùng kịch bản đều là văn bản thuần, nên mọi thay đổi đều dễ đọc trong pull request. Một dự án làm ra cả ứng dụng Android lẫn trò chơi web. Bản xuất web đơn luồng của Godot 4.7 chạy trên GitHub Pages mà không cần header đặc biệt."
+ },
+ "d512f90e06c8": {
+  "en": "GitHub Actions and Pages",
+  "t": "GitHub Actions và Pages"
+ },
+ "d64275717792": {
+  "en": "until the script is run and the result committed",
+  "t": "cho đến khi chạy kịch bản và commit kết quả"
+ },
+ "d69ce3705d70": {
+  "en": "The game and this website speak the series' languages: Chinese, Japanese, Portuguese, Spanish, Arabic, Korean, Malay, Thai, German, Vietnamese, Italian, French, Hindi and Indonesian, plus English. Claude translates them ahead of time, in batches; a sentence that changed shows in English until the next batch, so an English change never waits.",
+  "t": "Trò chơi và trang web này nói các ngôn ngữ của bộ truyện: tiếng Trung, Nhật, Bồ Đào Nha, Tây Ban Nha, Ả Rập, Hàn, Mã Lai, Thái, Đức, Việt, Ý, Pháp, Hindi và Indonesia, cộng thêm tiếng Anh. Claude dịch trước, theo từng đợt; câu nào đã thay đổi sẽ hiện bằng tiếng Anh cho đến đợt sau, nên thay đổi tiếng Anh không bao giờ phải chờ."
+ },
+ "d69e30fc20f3": {
+  "en": "Ask the network first",
+  "t": "Hỏi mạng trước"
+ },
+ "d6c7e1b2965f": {
+  "en": "Nothing changes",
+  "t": "Không có gì thay đổi"
+ },
+ "d9c32acb1fe7": {
+  "en": "every pixel 3×, 4×, 5×: sharp, never blurry",
+  "t": "mỗi điểm ảnh ×3, ×4, ×5: sắc nét, không bao giờ mờ"
+ },
+ "daaf4d31b78e": {
+  "en": "Decided at the start: the whole game, its tools and its design notes are in the open, under the MIT license. The world and its characters stay the series'.",
+  "t": "Quyết định ngay từ đầu: toàn bộ trò chơi, công cụ và ghi chú thiết kế đều công khai, theo giấy phép MIT. Thế giới và nhân vật vẫn thuộc về bộ truyện."
+ },
+ "db8567d82cd9": {
+  "en": "ScreenFitter",
+  "t": "ScreenFitter"
+ },
+ "dc794a3ae45d": {
+  "en": "Where a fish comes from",
+  "t": "Một con cá đến từ đâu"
+ },
+ "dca0b7e67531": {
+  "en": "the only text anyone edits by hand",
+  "t": "văn bản duy nhất được sửa bằng tay"
+ },
+ "de0094b728ce": {
+  "en": "every screen opens with no script error; back goes back; the background saves and mutes; a new game starts with 25 pearls",
+  "t": "mọi màn hình mở mà không lỗi kịch bản; quay lại thì quay lại; xuống nền thì lưu và tắt tiếng; trò chơi mới bắt đầu với 25 bi Pearl"
+ },
+ "dfedc748a2db": {
+  "en": "All green?",
+  "t": "Tất cả đều xanh?"
+ },
+ "e034dc871097": {
+  "en": "shared page parts, game strings, translations, the ideas log",
+  "t": "các phần trang dùng chung, văn bản trò chơi, bản dịch, nhật ký ý tưởng"
+ },
+ "e0a41283f97b": {
+  "en": "What's under the hood",
+  "t": "Dưới nắp capo có gì"
+ },
+ "e0afbe595900": {
+  "en": "What a crawler finds",
+  "t": "Trình thu thập tìm thấy gì"
+ },
+ "e16d9ae187d5": {
+  "en": "Tests and checks",
+  "t": "Kiểm thử và kiểm tra"
+ },
+ "e3054fc25e01": {
+  "en": "Names, places, coins and canon fish are written by sound where the script differs (Chinese, Japanese, Korean, Arabic, Thai, Hindi) and kept as in English elsewhere, spelled the way the series' glossaries spell them. Arabic runs right to left, so every screen is checked mirrored, and German, the longest, is the one that shows where text gets clipped.",
+  "t": "Tên, địa danh, tiền xu và cá trong nguyên tác được viết theo âm ở những ngôn ngữ dùng chữ viết khác (Trung, Nhật, Hàn, Ả Rập, Thái, Hindi) và giữ như tiếng Anh ở các ngôn ngữ còn lại, theo cách viết trong bảng thuật ngữ của bộ truyện. Tiếng Ả Rập viết từ phải sang trái, nên mọi màn hình đều được kiểm tra ở dạng lật gương, và tiếng Đức, dài nhất, là ngôn ngữ cho thấy chữ bị cắt ở đâu."
+ },
+ "e336e2415cd5": {
+  "en": "No framework and nothing to build for the pages themselves. The parts every page shares (header, footer, loading screen, Install app) live once in <code translate=\"no\">tools/site_parts/</code>, and a script writes them into each page.",
+  "t": "Không framework và không có gì phải dựng cho chính các trang. Những phần mọi trang dùng chung (đầu trang, chân trang, màn hình tải, Cài ứng dụng) chỉ nằm một lần trong <code translate=\"no\">tools/site_parts/</code>, và một kịch bản ghi chúng vào từng trang."
+ },
+ "e3f361951a4e": {
+  "en": "The full version",
+  "t": "Phiên bản đầy đủ"
+ },
+ "e52c6bf62448": {
+  "en": "Deo brings the games and what he wants from them; Claude looks them up",
+  "t": "Deo mang các trò chơi đến cùng điều anh muốn ở chúng; Claude đi tra cứu"
+ },
+ "e707244068e1": {
+  "en": "Edit the one source",
+  "t": "Sửa nguồn duy nhất"
+ },
+ "e8e478014a50": {
+  "en": "a short map of the site, written by hand",
+  "t": "một bản đồ ngắn của trang, viết tay"
+ },
+ "eaa1cc8a9ae3": {
+  "en": "Research by Deovandski and Claude",
+  "t": "Nghiên cứu của Deovandski và Claude"
+ },
+ "ec4f1f4c529e": {
+  "en": "a new page on the first visit, and offline still works",
+  "t": "trang mới ngay lần ghé đầu tiên, và ngoại tuyến vẫn chạy"
+ },
+ "ed576cb23877": {
+  "en": "or sends it back",
+  "t": "hoặc trả lại"
+ },
+ "edb70bb0e364": {
+  "en": "places on the map",
+  "t": "địa điểm trên bản đồ"
+ },
+ "edbb8354eba7": {
+  "en": "How Sinoi the Fisherman works, and why: the build, the stack, one source, a game made of data, saves, translations, the offline app, pixels, tests, versions and the workflow, with flowcharts.",
+  "t": "Sinoi the Fisherman hoạt động thế nào, và vì sao: bản dựng, công nghệ, một nguồn duy nhất, trò chơi làm từ dữ liệu, bản lưu, bản dịch, ứng dụng ngoại tuyến, điểm ảnh, kiểm thử, phiên bản và cách làm việc, kèm sơ đồ."
+ },
+ "edd9fcccea7f": {
+  "en": "MAJOR.MINOR plus the pull requests merged since",
+  "t": "MAJOR.MINOR cộng các pull request đã hợp nhất từ đó"
+ },
+ "f00c48646f3b": {
+  "en": "The Compatibility renderer",
+  "t": "Trình kết xuất Compatibility"
+ },
+ "f0f6735b432d": {
+  "en": "Plain HTML website",
+  "t": "Trang web HTML thuần"
+ },
+ "f1405a1d655f": {
+  "en": "or a pull request: the same steps, without the deploy",
+  "t": "hoặc một pull request: các bước y hệt, chỉ không triển khai"
+ },
+ "f2437f8aff65": {
+  "en": "its name, places, seasons, time of day and fight",
+  "t": "tên, địa điểm, mùa, thời điểm trong ngày và cách giằng co"
+ },
+ "f3422cec271f": {
+  "en": "GDScript, the Compatibility renderer",
+  "t": "GDScript, trình kết xuất Compatibility"
+ },
+ "f34727eb7beb": {
+  "en": "Every version keeps its record on the <a href=\"~/history.html\">History page</a>: its dates, what was in it, its numbers and its screenshots. Deo, issue #232: \"This is history in the making so I want to preserve the progress.\" A finished version's screenshots come from the game as it was then, checked out and run again, never retaken from today's code.",
+  "t": "Mỗi phiên bản đều lưu hồ sơ trên <a href=\"~/history.html\">trang Lịch sử</a>: ngày tháng, nội dung, số liệu và ảnh chụp màn hình. Deo, issue #232: \"Đây là lịch sử đang được viết nên, nên tôi muốn giữ lại tiến trình.\" Ảnh chụp của một phiên bản đã xong lấy từ trò chơi đúng như lúc đó, được lấy lại và chạy lại, không bao giờ chụp lại bằng mã của hôm nay."
+ },
+ "f3de3f0de134": {
+  "en": "each paragraph, keyed by its English",
+  "t": "mỗi đoạn văn, lấy tiếng Anh của nó làm khóa"
+ },
+ "f4d998ab3cb1": {
+  "en": "The web game installs like an app (from the home page or the game itself; both give the same app). Its offline helper asks the network first and uses its saved copy only when there's no connection, so after a deploy you get the new game straight away instead of last week's (issue #18). The fake-deploy check in CI proves it every time: it installs the game, fakes a deploy, and checks that the next visit gets the new game and that offline still works.",
+  "t": "Trò chơi web cài được như ứng dụng (từ trang chủ hoặc từ chính trò chơi; cả hai đều ra cùng một ứng dụng). Trợ thủ ngoại tuyến của nó hỏi mạng trước và chỉ dùng bản sao đã lưu khi không có kết nối, nên sau khi triển khai bạn nhận được trò chơi mới ngay chứ không phải bản tuần trước (issue #18). Bước kiểm tra triển khai giả trong CI chứng minh điều đó mỗi lần: nó cài trò chơi, giả vờ triển khai, rồi kiểm tra rằng lần ghé tiếp theo nhận được trò chơi mới và ngoại tuyến vẫn chạy."
+ },
+ "f4ee80c5060e": {
+  "en": "as on husbandoutworld.com",
+  "t": "như trên husbandoutworld.com"
+ },
+ "f569568fcf0b": {
+  "en": "Main, and all green?",
+  "t": "Là main, và tất cả đều xanh?"
+ },
+ "f601400209a6": {
+  "en": "In the game",
+  "t": "Trong trò chơi"
+ },
+ "f6994993f011": {
+  "en": "nothing assumes exactly 180 wide",
+  "t": "không gì mặc định chiều rộng đúng 180"
+ },
+ "f92a1d22336a": {
+  "en": "Run the script",
+  "t": "Chạy kịch bản"
+ },
+ "f992b28febf8": {
+  "en": "checks, translations, page parts, placeholder art",
+  "t": "kiểm tra, bản dịch, các phần trang, tranh tạm"
+ },
+ "fa14fc65af4f": {
+  "en": "The game is a loop: better gear, better fish, more balls, more gear. Everything that loop runs on is data. A fish says where and when it bites (place, season, day or night) and how it fights; a place says what it costs to reach and what its market pays. Fish come from the #HusbandOutWorld World Lore, with Deo as their creator, and the series wins over anything written here.",
+  "t": "Trò chơi là một vòng lặp: đồ nghề tốt hơn, cá tốt hơn, nhiều bi hơn, thêm đồ nghề. Mọi thứ vòng lặp đó dựa vào đều là dữ liệu. Một con cá cho biết nó cắn câu ở đâu và khi nào (địa điểm, mùa, ngày hay đêm) và giằng co ra sao; một địa điểm cho biết đến đó tốn bao nhiêu và chợ ở đó trả bao nhiêu. Cá đến từ World Lore của #HusbandOutWorld, do Deo sáng tạo, và bộ truyện được ưu tiên hơn mọi điều viết ở đây."
+ },
+ "faf9c7fbdac6": {
+  "en": "On the line",
+  "t": "Trên dây câu"
+ },
+ "fd30f68e2be5": {
+  "en": "Links from the game (the website, GitHub, the series, the AI disclosure) open in a real browser tab, never a browser inside the game, and the game keeps no copy of pages the website already has (issue #313).",
+  "t": "Các liên kết từ trò chơi (trang web, GitHub, bộ truyện, công bố về AI) mở trong một thẻ trình duyệt thật, không bao giờ trong trình duyệt bên trong trò chơi, và trò chơi không giữ bản sao của những trang mà trang web đã có (issue #313)."
+ },
+ "fd3ffd4eccca": {
+  "en": "Online?",
+  "t": "Có mạng không?"
+ },
+ "fe3660a5fed5": {
+  "en": "Who does what",
+  "t": "Ai làm gì"
+ },
+ "fe820eeaac36": {
+  "en": "Tap the icon",
+  "t": "Chạm vào biểu tượng"
+ },
+ "fea41e7b6976": {
+  "en": "stats.json",
+  "t": "stats.json"
+ },
+ "ffb38a8ab4bb": {
+  "en": "Damaged or newer",
+  "t": "Hỏng hoặc mới hơn"
+ }
+}
