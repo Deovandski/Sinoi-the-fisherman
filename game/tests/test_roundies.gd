@@ -80,9 +80,9 @@ func _init() -> void:
 	kept = Roundies.sell(save, "old_sigil")
 	_check(kept < 90 and kept > 0, "Forway takes its share of a trinket sale (kept %d of 90)" % kept)
 	_check(Roundies.sell(save, "old_sigil") == -1, "can't sell what you don't have")
-	# The festival (issue #164): Adrian 1st to 5th at Freeish, heads-ups 20 and 10 days before.
-	var start := VrakiDate.day_of(1016, "Adrian", 1)
-	_check(Roundies.next_festival(1) == start and start == 328, "the first festival is Adrian 1st, 1016 A.G. (day %d)" % start)
+	# The festival (issue #164): from the first Forrday of Adrian (issue #272), five days at Freeish, heads-ups 20 and 10 days before.
+	var start := Roundies.festival_start(1016)
+	_check(Roundies.next_festival(1) == start and start == 332 and VrakiDate.is_rest_day(start), "the first festival starts on Adrian's first Forrday, the 5th, 1016 A.G. (day %d)" % start)
 	_check(not Roundies.festival_on(1) and Roundies.festival_on(start) and Roundies.festival_on(start + 4) and not Roundies.festival_on(start + 5), "it lasts five days")
 	var fest: Dictionary = SaveManagerScript.default_data()
 	fest.location = "Freeish"
@@ -110,7 +110,7 @@ func _init() -> void:
 	_check(Roundies.payback_chance(4, true) > Roundies.payback_chance(4), "it pays back more often at the festival")
 	Roundies.give(fest, {"fish": "sanbi", "value": 10}, rng)
 	_check(Achievements.is_unlocked(fest, "festival_friend"), "Festival Friend unlocks")
-	_check(Roundies.next_festival(start + 10) == VrakiDate.day_of(1017, "Adrian", 1), "then it's next year's")
+	_check(Roundies.next_festival(start + 10) == Roundies.festival_start(1017) and VrakiDate.is_rest_day(Roundies.festival_start(1017)), "then it's next year's, on a Forrday too")
 	if _failures == 0:
 		print("All roundie tests passed.")
 	quit(1 if _failures > 0 else 0)
