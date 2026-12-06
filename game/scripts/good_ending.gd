@@ -94,7 +94,7 @@ func _ready() -> void:
 	series.text = tr("Read the series")
 	series.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	series.custom_minimum_size = Vector2(0, 20)
-	series.pressed.connect(func(): OS.shell_open(Credits.link("series")))
+	series.pressed.connect(func(): Credits.open("series"))   # a real browser tab (issue #313)
 	row.add_child(series)
 	box.add_child(row)
 	_note = UiParts.small_label(Color("ffe08a"))
