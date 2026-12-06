@@ -350,13 +350,10 @@ def piece_ai() -> str:
 
 
 def tech_specs_stats() -> dict:
-    """The Tech Specs page's numbers, counted, never typed (issue #314). Most come from the newest version's stats in
-    history.json, which CI counts again before every deploy; the rest are read from the files themselves."""
+    """The Tech Specs page's numbers, counted, never typed (issue #314): the newest version's stats in history.json
+    (tools/site_history.py counts them again before every deploy, game strings and the save version included), so a
+    pull request that changes them never leaves this page out of date."""
     st = dict(history()[-1].get("stats", {}))
-    pot = (ROOT / "game/i18n/messages.pot").read_text(encoding="utf-8")
-    st["strings"] = len(re.findall(r"^msgid ", pot, re.M)) - 1   # every msgid but the empty header
-    m = re.search(r"const VERSION := (\d+)", (ROOT / "game/scripts/autoload/save_manager.gd").read_text(encoding="utf-8"))
-    st["save_version"] = int(m.group(1)) if m else 0
     st["zero"] = 0
     return st
 

@@ -1,5 +1,5 @@
 {
- "_about": "The Tech Specs page (issue #314, modelled on Deovandski/Deovandski's /tech-specs/): how the game and this website work, and why. tools/sync_site.py writes it into site/tech-specs.html (the 'tech-specs' piece); edit it here, never in the page. Each spec has an id, a title and a body of blocks: {'chart': …} (a FlowChart, tools/flow_chart.py), {'p': '…'} (a paragraph, HTML allowed; {root} is the site root), {'why': [[term, '…'], …]} (a list of reasons). The stats over the specs are counted, never typed: see tech_specs_stats() in tools/sync_site.py. Keep numbers that change out of the text (they'd make the translations stale); the stats show them. When something a spec describes changes, change the spec in the same pull request. The reasons come from the white paper, CLAUDE.md, the issues named and AI-DISCLOSURE.md; one we worked out ourselves says so.",
+ "_about": "The Tech Specs page (issue #314, modelled on Deovandski/Deovandski's /tech-specs/): how the game and this website work, and why. tools/sync_site.py writes it into site/tech-specs.html (the 'tech-specs' piece); edit it here, never in the page. Each spec has an id, a title and a body of blocks: {'chart': …} (a FlowChart, tools/flow_chart.py), {'p': '…'} (a paragraph, HTML allowed; {root} is the site root), {'why': [[term, '…'], …]} (a list of reasons). The stats over the specs are counted, never typed: see tech_specs_stats() in tools/sync_site.py (from history.json's newest version, counted by tools/site_history.py). Keep numbers that change out of the text (they'd make the translations stale); the stats show them. When something a spec describes changes, change the spec in the same pull request. The reasons come from the white paper, CLAUDE.md, the issues named and AI-DISCLOSURE.md; one we worked out ourselves says so.",
  "kicker": "Under the hood",
  "title": "Tech Specs",
  "lede": "You found the engine room. This is how Sinoi the Fisherman is put together: what builds it, what stays on your phone, how fourteen languages keep up, and why each piece is there. Flowcharts first, words second.",
@@ -11,7 +11,7 @@
   ["modes", "fight-box modes"],
   ["places", "places on the map"],
   ["tests", "test scripts"],
-  ["strings", "game strings to translate"],
+  ["game_strings", "game strings to translate"],
   ["save_version", "save format version"],
   ["zero", "servers, ads and in-app purchases"]
  ],
