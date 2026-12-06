@@ -2088,6 +2088,21 @@ msgid "No way there from here."
 msgstr "لا طريق إلى هناك من هنا."
 
 #: scripts/play_map.gd
+#, c-format
+msgid "%d place"
+msgid_plural "%d places"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
+msgstr[5] ""
+
+#: scripts/play_map.gd
+msgid "The way there"
+msgstr ""
+
+#: scripts/play_map.gd
 #: scripts/world_map.gd
 #, c-format
 msgid "Fishing: %s"
@@ -2150,10 +2165,9 @@ msgid "Travel: free"
 msgstr ""
 
 #: scripts/play_map.gd
-#: scripts/world_map.gd
 #, c-format
-msgid "Need %s (you have %s)"
-msgstr "تحتاج %s (معك %s)"
+msgid "Need %s"
+msgstr ""
 
 #: scripts/play_map.gd
 msgid "Free"
@@ -3343,6 +3357,11 @@ msgstr "لا يمكن الذهاب إلى هناك"
 #: scripts/world_map.gd
 msgid "No road or sea lane leads there."
 msgstr "لا طريق ولا ممر بحري يؤدي إلى هناك."
+
+#: scripts/world_map.gd
+#, c-format
+msgid "Need %s (you have %s)"
+msgstr "تحتاج %s (معك %s)"
 
 #: scripts/world_map.gd
 msgid "No fishing spot here yet"

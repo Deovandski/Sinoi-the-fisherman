@@ -2033,6 +2033,16 @@ msgid "No way there from here."
 msgstr "여기선 갈 길이 없어요."
 
 #: scripts/play_map.gd
+#, c-format
+msgid "%d place"
+msgid_plural "%d places"
+msgstr[0] ""
+
+#: scripts/play_map.gd
+msgid "The way there"
+msgstr ""
+
+#: scripts/play_map.gd
 #: scripts/world_map.gd
 #, c-format
 msgid "Fishing: %s"
@@ -2080,10 +2090,9 @@ msgid "Travel: free"
 msgstr ""
 
 #: scripts/play_map.gd
-#: scripts/world_map.gd
 #, c-format
-msgid "Need %s (you have %s)"
-msgstr "%s 필요 (가진 돈 %s)"
+msgid "Need %s"
+msgstr ""
 
 #: scripts/play_map.gd
 msgid "Free"
@@ -3178,6 +3187,11 @@ msgstr "갈 수 없어요"
 #: scripts/world_map.gd
 msgid "No road or sea lane leads there."
 msgstr "그곳으로 가는 길도 뱃길도 없어요."
+
+#: scripts/world_map.gd
+#, c-format
+msgid "Need %s (you have %s)"
+msgstr "%s 필요 (가진 돈 %s)"
 
 #: scripts/world_map.gd
 msgid "No fishing spot here yet"
