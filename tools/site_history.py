@@ -22,6 +22,7 @@ the GitHub API through the gh command (GH_TOKEN in CI) and are left as they
 were if it can't be reached.
 """
 import json
+import re
 import subprocess
 import sys
 from datetime import datetime
@@ -61,6 +62,22 @@ def lines(rev: str, patterns: list) -> int:
 def files(rev: str, prefix: str, suffix: str) -> int:
     return sum(1 for p in git("ls-tree", "-r", "--name-only", rev).splitlines()
                if p.startswith(prefix) and p.endswith(suffix))
+
+
+def game_strings(rev: str) -> int:
+    """The game's strings to translate at `rev`: every msgid in messages.pot but the empty header."""
+    try:
+        return max(git("show", f"{rev}:game/i18n/messages.pot").count("\nmsgid ") - 1, 0)
+    except subprocess.CalledProcessError:
+        return 0
+
+
+def save_version(rev: str) -> int:
+    try:
+        m = re.search(r"const VERSION := (\d+)", git("show", f"{rev}:game/scripts/autoload/save_manager.gd"))
+    except subprocess.CalledProcessError:
+        return 0
+    return int(m.group(1)) if m else 0
 
 
 def issues() -> list:
@@ -107,6 +124,10 @@ def stats(start: str, end: str, before: str, all_issues) -> dict:
         "tracks": len(music.get("tracks", {})),
         "game_languages": 1 + files(end, "game/i18n/", ".po"),
         "site_languages": 1 + files(end, "i18n/", "/meta.json"),
+        # For the Tech Specs page (issue #314): counted here, before each deploy, so a pull request that adds a
+        # game string doesn't leave the page out of date.
+        "game_strings": game_strings(end),
+        "save_version": save_version(end),
     }
     if all_issues is not None:
         def inside(stamp):
@@ -143,7 +164,7 @@ def main() -> None:
         v["stats"] = new
         v.pop("refresh", None)
         before = v["to"]
-    DATA.write_text(json.dumps(data, indent="\t", ensure_ascii=False) + "\n", encoding="utf-8")
+    DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")   # as committed
     print(f"wrote {DATA.relative_to(ROOT)}: " + ", ".join(f"{v['id']} ({v['stats']['commits']} commits)" for v in versions))
 
 
