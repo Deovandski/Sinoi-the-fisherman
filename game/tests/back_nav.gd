@@ -31,6 +31,7 @@ func _ready() -> void:
 		["roundie", "play_map", "screen"],
 		["barter", "play_map", "screen"],
 		["intro", "play_map", "screen"],
+		["good_ending", "play_map", "screen"],   # back keeps playing (issue #321)
 		["main", "main", "leave"],
 		["game_over", "game_over", "none"],
 	]

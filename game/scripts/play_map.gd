@@ -60,6 +60,12 @@ func _ready() -> void:
 	if not (SaveManager.data.play.get("journey", {}) as Dictionary).is_empty():
 		get_tree().change_scene_to_file.call_deferred(JourneyScreen.SCENE)
 		return
+	# Made it to 1025 A.G. (issue #321): the good ending, once; then the game goes on.
+	if GoodEnding.due(SaveManager.data):
+		GoodEnding.mark(SaveManager.data)
+		SaveManager.save_local()
+		get_tree().change_scene_to_file.call_deferred(GoodEnding.SCENE)
+		return
 	# Its first frame is drawn before it knows where to look (issue #301): it
 	# showed the map's top left corner for a frame. After a trip a dark cover
 	# hides it and lifts once the map is in place; otherwise the map stays

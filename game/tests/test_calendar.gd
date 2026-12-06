@@ -21,6 +21,16 @@ func _init() -> void:
 	_check(VrakiDate.ordinal(1) == "1st" and VrakiDate.ordinal(2) == "2nd" and VrakiDate.ordinal(3) == "3rd" and VrakiDate.ordinal(11) == "11th" and VrakiDate.ordinal(22) == "22nd" and VrakiDate.ordinal(39) == "39th", "ordinals")
 	# The series' birthdays: in 1015 A.G. Itanema (1012 A.G.) is 3 and Sinoi (965 A.G.) is 50.
 	_check(int(VrakiDate.of(1).year) - 1012 == 3 and int(VrakiDate.of(1).year) - 965 == 50, "Itanema is 3 and Sinoi 50 at the start")
+	# The good ending (issue #321): Asa 1st, 1025 A.G.; shown once, never after a game over.
+	var end := GoodEnding.day()
+	_check(VrakiDate.of(end).year == 1025 and VrakiDate.of(end).month == "Asa" and int(VrakiDate.of(end).day) == 1 and end == 47 + 9 * 365 + 1, "the good ending is on Asa 1st, 1025 A.G. (day %d)" % end)
+	var player := {"play": {"day": end - 1, "made_it": 0, "game_over": false}}
+	_check(not GoodEnding.due(player), "not the day before")
+	player.play.day = end
+	_check(GoodEnding.due(player), "due on the day")
+	GoodEnding.mark(player)
+	_check(int(player.play.made_it) == end and not GoodEnding.due(player), "shown once")
+	_check(not GoodEnding.due({"play": {"day": end + 5, "made_it": 0, "game_over": true}}), "never after a game over")
 	# The calendar's catch log (issue #146): only catches with a game day.
 	var save := {"catches": [
 		{"fish": "magatum", "quality": 0, "size_cm": 90.0, "caught_at": "x"},
