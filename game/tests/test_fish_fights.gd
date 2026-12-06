@@ -149,6 +149,14 @@ func _test_rewards() -> void:
 	_check(totals[8].x > totals[0].x + 0.5, "rewards: a streak raises quality")
 	_check(totals[8].y > totals[0].y + 10.0, "rewards: a streak raises size")
 	_check(totals[8].z > totals[0].z * 1.5, "rewards: a streak earns bonus pearls")
+	# The price follows the size (issue #268): the biggest Magatum of a few
+	# rolls pays more than the smallest.
+	var magatum := FishCatalog.entry("magatum")
+	var rolls := []
+	for i in 40:
+		rolls.append(CatchReward.roll(magatum, 0, 0.5, rng))
+	rolls.sort_custom(func(a, b): return float(a.size_cm) < float(b.size_cm))
+	_check(int(rolls.back().base_pearls) > int(rolls.front().base_pearls) and int(rolls.front().base_pearls) >= 10 and int(rolls.back().base_pearls) <= 400, "a bigger Magatum pays more (%d to %d)" % [int(rolls.front().base_pearls), int(rolls.back().base_pearls)])
 	var no_streak := CatchReward.roll(fish, 0, 0.0, rng)
 	_check(no_streak.bonus == 0.0 and no_streak.pearls >= int(fish.pearls[0]), "rewards: no streak, no bonus")
 	var capped := CatchReward.roll(fish, 50, 1.0, rng)

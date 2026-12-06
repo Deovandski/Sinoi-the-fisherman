@@ -27,8 +27,11 @@ static func roll(fish: Dictionary, streak: int, accuracy: float, rng: RandomNumb
 	var t := 1.0 - pow(1.0 - rng.randf(), push)
 	var size_cm := snappedf(lerpf(float(size_range[0]), float(size_range[1]), t), 0.1)
 
+	# The price follows the size (issue #268): the World Lore prices a fish by
+	# its weight, so a 60 cm Magatum pays near 10 pearls and a 200 cm one near
+	# 400, not any price in between at random.
 	var pearl_range: Array = fish.get("pearls", [1, 1])
-	var base := rng.randi_range(int(pearl_range[0]), int(pearl_range[1]))
+	var base := roundi(lerpf(float(pearl_range[0]), float(pearl_range[1]), t))
 	var multiplier := float(multipliers[mini(quality, multipliers.size() - 1)])
 	var bonus := minf(streak * float(rewards.get("pearls_per_streak", 0.1)), float(rewards.get("pearls_streak_cap", 1.0)))
 	var pearls := roundi(base * multiplier * (1.0 + bonus) * (1.0 + float(rewards.get("pearls_bonus", 0.0))))

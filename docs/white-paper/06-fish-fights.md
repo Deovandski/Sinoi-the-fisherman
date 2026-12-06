@@ -28,7 +28,7 @@ Decided by Deovandski (2026-11-22): **a streak earns higher quality, bigger fish
 
 - **Quality** has four tiers, Normal, Fine, Great and Prime (names in `quality_names`). The roll is a random 0–1, plus 0.25 per streak catch, plus up to 0.5 for accuracy above 50% over the whole fight; the whole number picks the tier. With no streak, a catch is usually Normal (sometimes Fine with very clean play); a streak of 4 guarantees at least Fine; 12 reaches Prime.
 - **Size** is rolled in the fish's `size_cm` range. Each streak catch pushes the roll toward the top of the range (`size_per_streak`), so long streaks bring in the big ones.
-- **Pearls** are rolled in the fish's pearl range, multiplied by the tier (×1, ×1.25, ×1.5, ×2) and by a streak bonus of +10% per streak catch, capped at +100%.
+- **Pearls** follow the size: the bigger the fish within its `size_cm` range, the nearer the top of its pearl range (since 2026-12-06, #268: the World Lore prices a fish by its weight, and Magatum runs 10 to 400 pearls; before, the price was rolled anywhere in the range), multiplied by the tier (×1, ×1.25, ×1.5, ×2) and by a streak bonus of +10% per streak catch, capped at +100%.
 - The catch banner shows it all ("Caught Magatum! / Great, 142.0 cm, +14 pearls (+40%) / Streak 5 (best 5)"). Each catch in the save records its quality, size and streak, and each fish keeps its best size and quality.
 - A catch adds the fish and a random reward from its pearl range to the save (what the old Cast button did), so the title screen's Pearls and Catches keep counting.
 
@@ -54,7 +54,7 @@ Every fish is in [`game/data/fish.json`](../../game/data/fish.json), easiest fir
   "id": "magatum",
   "name": "Magatum",
   "based_on": "tuna (Japanese maguro + Portuguese atum)",
-  "pearls": [3, 8],
+  "pearls": [10, 400],
   "size_cm": [60, 200],
   "curve": "bell",
   "description": "Fast and strong, but it burns out: ...",
@@ -96,6 +96,8 @@ All four existed before as the Cast button's placeholder catches. Their sections
 - **The Dock Sanbi** is "an offshot from Sanbi fish that grew smaller and lost most of its Sanbi quality and became kinda of a meh fish, now basically food for the poor because the fish kinda tastes like shit, partly because it literally eats a lot of human shit". The game says it for all ages: it "eats whatever the city tips into the water, and tastes like it". Its price fell to 1–4 pearls.
 - **"Rock Sanbi"** is another way of saying Dock Sanbi (Deo: "Like cultural lingo evolution"). The journal shows it as "Also called: Rock Sanbi" (`aka`).
 - **New fish come from the World Lore now:** Deo is documenting 30 new fish there, and the game takes them from there (CLAUDE.md). The five game fish get full lore entries too.
+
+**Prices and sizes from the World Lore** (Deovandski, 2026-12-06, #268 and Deovandski/HusbandOutWorld#177, #183). He approved the game's fish list as lore, then set four numbers after a price check against his Economy sheet (2 to 2.7 pearls a kilo of whole fish): **Sabala 1–2 pearls**, **Dock Sanbi 1–4**, **Magatum 10–400**, and an adult **Sanbi 40–110 cm** (a 25 kg Sanbi body pays 50 pearls in his sheet). Karkoi (2–5) and Bagnazu (2–6) stay as they were and are now lore too. Legends (150–200% of an adult) are #269.
 
 **Young and adult** (Deovandski, 2026-12-04, #45: "for all fish, we should have two sizes, young and adult. Young version put it at 50% everything compared to the adult"). Every bite is young or adult. A young fish is half the adult in everything: size, pearls, fight difficulty and backpack cells (`FishCatalog.young()` cuts the shape's rows or columns, whichever lands nearer half), and a weight class lighter, so the starter rod lands a young Magatum. It's "Young Sanbi" wherever it's named, half the XP (at least 1), counts half in a Cruro barter, and doesn't claim a Hash bounty. How much of the school is young is set by place and day, and differs between day and night (15–85%, `rules.young` in `fish.json`); Fish sense reads it ([chapter 10](10-main-loop.md)). A young piece in the backpack is `<id>_young`; its catch has `"young": true` (save version 29).
 
