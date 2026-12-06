@@ -51,6 +51,8 @@ func _ready() -> void:
 	column.add_child(_go(tr("Fish games: try the modes"), "res://scenes/touch_test.tscn"))
 	column.add_child(_go(tr("Land games: try them"), "res://scenes/land_test.tscn"))
 	column.add_child(_go(tr("Road events: try them"), "res://scenes/road_test.tscn"))
+	# The CPU player plays every game at every skill (issue #333).
+	column.add_child(_go(tr("CPU stress test"), "res://scenes/bot_test.tscn"))
 
 	column.add_child(_heading(tr("World")))
 	column.add_child(_go(tr("World map"), "res://scenes/world_map.tscn"))

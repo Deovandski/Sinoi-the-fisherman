@@ -111,6 +111,10 @@
   "en": "Deo",
   "t": "Deo"
  },
+ "288dbfd8844f": {
+  "en": "A CPU player tests the mini-games (issue #333): it plays every one at three difficulties and three skill levels, as real fights against the clock, on every change. It fails the build if more skill ever catches less, and it shows which games even a good player can't win in time, so balancing starts from numbers, not guesses. The same player plays the preview on each mini-game's intro card.",
+  "t": "CPU プレイヤーがミニゲームをテストする（issue #333）。変更のたびに、すべてのミニゲームを 3 つの難易度と 3 つの腕前で、時間制限のある本物の勝負として遊ぶ。腕前が上がって釣れる数が減ればビルドは失敗し、上手な人でも時間内に勝てないゲームを示すので、調整は勘ではなく数字から始まる。同じプレイヤーが各ミニゲームの紹介カードのプレビューも遊ぶ。"
+ },
  "2b1468fb41eb": {
   "en": "Fifteen languages",
   "t": "15の言語"
@@ -346,6 +350,10 @@
  "7bca67676ac3": {
   "en": "AI readers and search engines",
   "t": "AI の読み手と検索エンジン"
+ },
+ "7e4b0fa0498e": {
+  "en": "Links from the game (the website, the series, the eBooks) open in a real browser tab, never a browser inside the game, and the game keeps no copy of pages the website already has (issue #313).",
+  "t": "ゲームからのリンク（ウェブサイト、シリーズ、電子書籍）は、ゲーム内のブラウザではなく本物のブラウザのタブで開く。ゲームはウェブサイトにあるページのコピーを持たない（issue #313）。"
  },
  "804780401ab6": {
   "en": "on your device: private app storage on Android, the browser's storage on the web",
@@ -810,10 +818,6 @@
  "faf9c7fbdac6": {
   "en": "On the line",
   "t": "糸の先に"
- },
- "fd30f68e2be5": {
-  "en": "Links from the game (the website, GitHub, the series, the AI disclosure) open in a real browser tab, never a browser inside the game, and the game keeps no copy of pages the website already has (issue #313).",
-  "t": "ゲームからのリンク（ウェブサイト、GitHub、シリーズ、AI の開示）はゲーム内のブラウザではなく本物のブラウザのタブで開き、ウェブサイトにすでにあるページのコピーをゲームは持ちません（issue #313）。"
  },
  "fd3ffd4eccca": {
   "en": "Online?",

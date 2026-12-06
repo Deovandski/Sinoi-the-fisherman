@@ -111,6 +111,10 @@
   "en": "Deo",
   "t": "Deo"
  },
+ "288dbfd8844f": {
+  "en": "A CPU player tests the mini-games (issue #333): it plays every one at three difficulties and three skill levels, as real fights against the clock, on every change. It fails the build if more skill ever catches less, and it shows which games even a good player can't win in time, so balancing starts from numbers, not guesses. The same player plays the preview on each mini-game's intro card.",
+  "t": "CPU 플레이어가 미니게임을 테스트해요(issue #333). 변경이 있을 때마다 모든 미니게임을 세 가지 난이도와 세 가지 실력으로, 시간 제한이 있는 실제 대결처럼 플레이해요. 실력이 높을수록 덜 잡으면 빌드가 실패하고, 잘하는 사람도 시간 안에 못 이기는 게임을 보여 줘서, 밸런스 조정이 짐작이 아니라 숫자에서 시작해요. 같은 플레이어가 각 미니게임 소개 카드의 미리보기도 플레이해요."
+ },
  "2b1468fb41eb": {
   "en": "Fifteen languages",
   "t": "열다섯 개 언어"
@@ -346,6 +350,10 @@
  "7bca67676ac3": {
   "en": "AI readers and search engines",
   "t": "AI 독자와 검색 엔진"
+ },
+ "7e4b0fa0498e": {
+  "en": "Links from the game (the website, the series, the eBooks) open in a real browser tab, never a browser inside the game, and the game keeps no copy of pages the website already has (issue #313).",
+  "t": "게임의 링크(웹사이트, 시리즈, 전자책)는 게임 안의 브라우저가 아니라 진짜 브라우저 탭에서 열려요. 게임은 웹사이트에 이미 있는 페이지를 따로 두지 않아요(issue #313)."
  },
  "804780401ab6": {
   "en": "on your device: private app storage on Android, the browser's storage on the web",
@@ -810,10 +818,6 @@
  "faf9c7fbdac6": {
   "en": "On the line",
   "t": "줄 끝에"
- },
- "fd30f68e2be5": {
-  "en": "Links from the game (the website, GitHub, the series, the AI disclosure) open in a real browser tab, never a browser inside the game, and the game keeps no copy of pages the website already has (issue #313).",
-  "t": "게임의 링크(웹사이트, GitHub, 시리즈, AI 공개)는 게임 안 브라우저가 아니라 진짜 브라우저 탭에서 열리고, 웹사이트에 이미 있는 페이지의 사본을 게임이 따로 갖지 않아요(이슈 #313)."
  },
  "fd3ffd4eccca": {
   "en": "Online?",

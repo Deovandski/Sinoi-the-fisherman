@@ -30,6 +30,7 @@ msgid "Unlocked %s"
 msgstr ""
 
 #: scripts/assets_screen.gd
+#: scripts/bot_test.gd
 #: scripts/debug_menu.gd
 #: scripts/inns_test.gd
 #: scripts/journal_screen.gd
@@ -377,6 +378,52 @@ msgstr ""
 
 #: scripts/bedtime.gd
 msgid "Tap to wake up"
+msgstr ""
+
+#: scripts/bot_test.gd
+#: scripts/debug_menu.gd
+msgid "CPU stress test"
+msgstr ""
+
+#: scripts/bot_test.gd
+msgid "Run"
+msgstr ""
+
+#: scripts/bot_test.gd
+#, c-format
+msgid "Each square: fights the CPU caught out of %d, at skill 0, 5 and 10, for each difficulty. Press one for its numbers."
+msgstr ""
+
+#: scripts/bot_test.gd
+msgid "Press Run to start."
+msgstr ""
+
+#: scripts/bot_test.gd
+#, c-format
+msgid "Done: %d fights in %d s."
+msgstr ""
+
+#: scripts/bot_test.gd
+#, c-format
+msgid "Playing... %d of %d"
+msgstr ""
+
+#: scripts/bot_test.gd
+msgid "Difficulty"
+msgstr ""
+
+#: scripts/bot_test.gd
+msgid "CPU skill"
+msgstr ""
+
+#: scripts/bot_test.gd
+#, c-format
+msgid "%s at difficulty %d, CPU skill %d: caught %d of %d."
+msgstr ""
+
+#: scripts/bot_test.gd
+#, c-format
+msgid "Caught in %d s on average."
 msgstr ""
 
 #: scripts/calendar_screen.gd
@@ -2710,6 +2757,14 @@ msgstr ""
 
 #: scripts/touch_test.gd
 msgid "Demo"
+msgstr ""
+
+#: scripts/touch_test.gd
+msgid "Clumsy"
+msgstr ""
+
+#: scripts/touch_test.gd
+msgid "Expert"
 msgstr ""
 
 #: scripts/touch_test.gd

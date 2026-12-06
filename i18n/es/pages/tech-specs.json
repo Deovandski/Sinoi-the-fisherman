@@ -111,6 +111,10 @@
   "en": "Deo",
   "t": "Deo"
  },
+ "288dbfd8844f": {
+  "en": "A CPU player tests the mini-games (issue #333): it plays every one at three difficulties and three skill levels, as real fights against the clock, on every change. It fails the build if more skill ever catches less, and it shows which games even a good player can't win in time, so balancing starts from numbers, not guesses. The same player plays the preview on each mini-game's intro card.",
+  "t": "Un jugador CPU prueba los minijuegos (issue #333): en cada cambio juega cada uno a tres dificultades y tres niveles de habilidad, como peleas reales contra el reloj. La compilación falla si más habilidad atrapa menos, y muestra qué juegos ni un buen jugador puede ganar a tiempo, para que el equilibrio empiece con números y no con suposiciones. El mismo jugador juega la vista previa en la tarjeta de presentación de cada minijuego."
+ },
  "2b1468fb41eb": {
   "en": "Fifteen languages",
   "t": "Quince idiomas"
@@ -346,6 +350,10 @@
  "7bca67676ac3": {
   "en": "AI readers and search engines",
   "t": "Lectores de IA y buscadores"
+ },
+ "7e4b0fa0498e": {
+  "en": "Links from the game (the website, the series, the eBooks) open in a real browser tab, never a browser inside the game, and the game keeps no copy of pages the website already has (issue #313).",
+  "t": "Los enlaces del juego (la web, la serie, los ebooks) se abren en una pestaña real del navegador, nunca en un navegador dentro del juego, y el juego no guarda copia de páginas que la web ya tiene (issue #313)."
  },
  "804780401ab6": {
   "en": "on your device: private app storage on Android, the browser's storage on the web",
@@ -810,10 +818,6 @@
  "faf9c7fbdac6": {
   "en": "On the line",
   "t": "En el sedal"
- },
- "fd30f68e2be5": {
-  "en": "Links from the game (the website, GitHub, the series, the AI disclosure) open in a real browser tab, never a browser inside the game, and the game keeps no copy of pages the website already has (issue #313).",
-  "t": "Los enlaces del juego (la web, GitHub, la serie, la declaración sobre IA) se abren en una pestaña real del navegador, nunca en un navegador dentro del juego, y el juego no guarda copia de páginas que la web ya tiene (issue #313)."
  },
  "fd3ffd4eccca": {
   "en": "Online?",

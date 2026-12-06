@@ -111,6 +111,10 @@
   "en": "Deo",
   "t": "Deo"
  },
+ "288dbfd8844f": {
+  "en": "A CPU player tests the mini-games (issue #333): it plays every one at three difficulties and three skill levels, as real fights against the clock, on every change. It fails the build if more skill ever catches less, and it shows which games even a good player can't win in time, so balancing starts from numbers, not guesses. The same player plays the preview on each mini-game's intro card.",
+  "t": "ผู้เล่น CPU ทดสอบมินิเกม (issue #333): ทุกครั้งที่มีการเปลี่ยนแปลง มันจะเล่นทุกเกมที่ความยากสามระดับและฝีมือสามระดับ เป็นการต่อสู้จริงที่มีเวลาจำกัด บิลด์จะล้มเหลวถ้าฝีมือสูงกว่ากลับจับได้น้อยกว่า และมันจะบอกว่าเกมไหนที่แม้แต่ผู้เล่นเก่งก็ชนะไม่ทันเวลา การปรับสมดุลจึงเริ่มจากตัวเลข ไม่ใช่การเดา ผู้เล่นคนเดียวกันนี้ยังเล่นตัวอย่างบนการ์ดแนะนำของแต่ละมินิเกมด้วย"
+ },
  "2b1468fb41eb": {
   "en": "Fifteen languages",
   "t": "สิบห้าภาษา"
@@ -346,6 +350,10 @@
  "7bca67676ac3": {
   "en": "AI readers and search engines",
   "t": "ผู้อ่าน AI และเครื่องมือค้นหา"
+ },
+ "7e4b0fa0498e": {
+  "en": "Links from the game (the website, the series, the eBooks) open in a real browser tab, never a browser inside the game, and the game keeps no copy of pages the website already has (issue #313).",
+  "t": "ลิงก์จากเกม (เว็บไซต์ ซีรีส์ และอีบุ๊ก) เปิดในแท็บเบราว์เซอร์จริง ไม่เคยเปิดในเบราว์เซอร์ภายในเกม และเกมไม่เก็บสำเนาของหน้าที่เว็บไซต์มีอยู่แล้ว (issue #313)"
  },
  "804780401ab6": {
   "en": "on your device: private app storage on Android, the browser's storage on the web",
@@ -810,10 +818,6 @@
  "faf9c7fbdac6": {
   "en": "On the line",
   "t": "ติดเบ็ด"
- },
- "fd30f68e2be5": {
-  "en": "Links from the game (the website, GitHub, the series, the AI disclosure) open in a real browser tab, never a browser inside the game, and the game keeps no copy of pages the website already has (issue #313).",
-  "t": "ลิงก์จากเกม (เว็บไซต์ GitHub ซีรีส์ การเปิดเผยการใช้ AI) เปิดในแท็บเบราว์เซอร์จริง ไม่ใช่เบราว์เซอร์ในเกม และเกมไม่เก็บสำเนาของหน้าที่เว็บไซต์มีอยู่แล้ว (issue #313)"
  },
  "fd3ffd4eccca": {
   "en": "Online?",

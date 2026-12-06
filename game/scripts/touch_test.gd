@@ -23,6 +23,7 @@ var _levels := {}         # mode id -> difficulty level (0..10)
 
 var _picker: OptionButton
 var _slider: DifficultySlider
+var _skill: DifficultySlider   # the Demo's CPU skill (issue #333)
 var _stats: Label
 var _stage: FightStage
 var _scene: FishingScene
@@ -95,6 +96,22 @@ func _ready() -> void:
 	season.offset_bottom = 60
 	add_child(season)
 	_set_season(Seasons.now(SaveManager.data))
+	# The Demo's CPU player: how well it plays, 0 (clumsy) to 10 (expert),
+	# shown while the Demo is on (issue #333).
+	_skill = DifficultySlider.new()
+	_skill.low_word = tr("Clumsy")
+	_skill.high_word = tr("Expert")
+	_skill.good_high = true
+	_skill.backing = Color(0.05, 0.11, 0.16, 0.9)
+	_skill.set_level(10)
+	_skill.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	_skill.offset_left = 2
+	_skill.offset_right = -54
+	_skill.offset_top = 48
+	_skill.offset_bottom = 60
+	_skill.visible = false
+	_skill.changed.connect(func(level: int): _stage.demo_skill = float(level))
+	add_child(_skill)
 	_dialog = CatchDialog.new()
 	add_child(_dialog)
 	_dialog.chosen.connect(_on_dialog_closed)
@@ -130,6 +147,7 @@ func _session() -> FightSession:
 func _on_demo(on: bool) -> void:
 	_demo_session = FightSession.new()
 	_stage.demo = on and _has_autoplay()
+	_skill.visible = _stage.demo
 	if on and not _stage.demo:
 		_demo.button_pressed = false
 		_stage.show_banner(tr("No demo for this mode yet"))
