@@ -693,27 +693,6 @@ msgstr "一匹持ってくる"
 msgid "New bounties every day, and every embassy posts its own."
 msgstr "懸賞は毎日新しくなり、大使館ごとに違う。"
 
-#: scripts/fight/fight_stage.gd
-msgid "Finger right on the box"
-msgstr "指をボックスの上に"
-
-#: scripts/fight/fight_stage.gd
-msgid "Finger under the box"
-msgstr "指をボックスの下に"
-
-#: scripts/fight/fight_stage.gd
-msgid "Touch under the box to start"
-msgstr "ボックスの下に触れて開始"
-
-#: scripts/fight/fight_stage.gd
-msgid "Touch the box to start"
-msgstr "ボックスに触れて開始"
-
-#: scripts/fight/fight_stage.gd
-#, c-format
-msgid "Starting in %d..."
-msgstr "%d 秒後に開始…"
-
 #: scripts/fight/fish_catalog.gd
 #, c-format
 msgid "Young %s"
@@ -1645,10 +1624,6 @@ msgstr "やった！"
 #: scripts/road_test.gd
 msgid "Didn't make it."
 msgstr "だめだった。"
-
-#: scripts/land/land_game_run.gd
-msgid "Fill the meter before time runs out!"
-msgstr "時間切れになる前にメーターを満たそう！"
 
 #: scripts/land_test.gd
 #: scripts/main.gd

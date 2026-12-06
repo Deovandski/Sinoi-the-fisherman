@@ -693,27 +693,6 @@ msgstr "带一条来"
 msgid "New bounties every day, and every embassy posts its own."
 msgstr "悬赏每天更新，每个大使馆都有自己的。"
 
-#: scripts/fight/fight_stage.gd
-msgid "Finger right on the box"
-msgstr "手指放在框上"
-
-#: scripts/fight/fight_stage.gd
-msgid "Finger under the box"
-msgstr "手指放在框下面"
-
-#: scripts/fight/fight_stage.gd
-msgid "Touch under the box to start"
-msgstr "按住框下面开始"
-
-#: scripts/fight/fight_stage.gd
-msgid "Touch the box to start"
-msgstr "按住框开始"
-
-#: scripts/fight/fight_stage.gd
-#, c-format
-msgid "Starting in %d..."
-msgstr "%d 秒后开始……"
-
 #: scripts/fight/fish_catalog.gd
 #, c-format
 msgid "Young %s"
@@ -1645,10 +1624,6 @@ msgstr "成功了！"
 #: scripts/road_test.gd
 msgid "Didn't make it."
 msgstr "没成功。"
-
-#: scripts/land/land_game_run.gd
-msgid "Fill the meter before time runs out!"
-msgstr "在时间用完前把计量条填满！"
 
 #: scripts/land_test.gd
 #: scripts/main.gd

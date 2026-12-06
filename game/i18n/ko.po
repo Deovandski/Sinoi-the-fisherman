@@ -693,27 +693,6 @@ msgstr "한 마리 가져오기"
 msgid "New bounties every day, and every embassy posts its own."
 msgstr "현상금은 매일 바뀌고, 대사관마다 달라요."
 
-#: scripts/fight/fight_stage.gd
-msgid "Finger right on the box"
-msgstr "손가락을 박스 바로 위에"
-
-#: scripts/fight/fight_stage.gd
-msgid "Finger under the box"
-msgstr "손가락을 박스 아래에"
-
-#: scripts/fight/fight_stage.gd
-msgid "Touch under the box to start"
-msgstr "박스 아래를 눌러 시작"
-
-#: scripts/fight/fight_stage.gd
-msgid "Touch the box to start"
-msgstr "박스를 눌러 시작"
-
-#: scripts/fight/fight_stage.gd
-#, c-format
-msgid "Starting in %d..."
-msgstr "%d초 후 시작..."
-
 #: scripts/fight/fish_catalog.gd
 #, c-format
 msgid "Young %s"
@@ -1645,10 +1624,6 @@ msgstr "해냈다!"
 #: scripts/road_test.gd
 msgid "Didn't make it."
 msgstr "못 해냈어요."
-
-#: scripts/land/land_game_run.gd
-msgid "Fill the meter before time runs out!"
-msgstr "시간이 끝나기 전에 게이지를 채워요!"
 
 #: scripts/land_test.gd
 #: scripts/main.gd

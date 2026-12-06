@@ -82,7 +82,7 @@ func _test_transition() -> void:
 	stage.switch_to(FightCatalog.create("reel_spin", stage.pad_side(), {"seed": 1}, 0.5), "Section 2/3: Reel Spin")
 	_check(stage.switching(), "a new section starts with the warning")
 	_check(stage._pad_touches.is_empty(), "fingers stop counting when the mode changes")
-	_check(stage._banner.contains("Reel Spin") and stage._banner.contains("\n"), "the warning names the mode, and says where the finger goes when the gap changes")
+	_check(stage._banner.contains("Reel Spin") and stage._banner_kind == "slide", "the warning names the mode and shows its touch helper (issue #333)")
 	var judged := [0]
 	stage.ticked.connect(func(_d: float, _j: Vector2) -> void: judged[0] += 1)
 	stage._process(0.5)
@@ -94,13 +94,13 @@ func _test_transition() -> void:
 	stage._process(0.1)
 	_check(stage.mode.time > 0.0 and judged[0] == 1, "the new mode is playing")
 	stage.switch_to(FightCatalog.create("beat_notes", stage.pad_side(), {"seed": 1}, 0.5), "Section 3/3: Beat Notes")
-	_check(stage._banner.ends_with("\n" + TranslationServer.translate("Finger right on the box")), "every section says where the finger goes, even when it stays the same (issue #255)")
+	_check(stage._banner_kind == "tap" and not stage._banner.contains("\n"), "every section shows how it's played, with the helper and no words (issues #255, #333)")
 	# A press under the box in a mode played right on it says where to play.
 	stage._process(FightStage.WARN_TIME + 0.1)
 	stage._banner = ""
 	stage._wrong_spot_at = -10000
 	_press(stage, Vector2(box.get_center().x, box.end.y + 10.0))
-	_check(stage._pad_touches.is_empty() and stage._banner == TranslationServer.translate("Finger right on the box"), "tapping under the box in Beat Notes says: finger right on the box")
+	_check(stage._pad_touches.is_empty() and stage._banner == "" and stage._banner_kind == "tap", "tapping under the box in Beat Notes shows its touch helper: the finger goes on the box (issue #333)")
 	stage.queue_free()
 
 

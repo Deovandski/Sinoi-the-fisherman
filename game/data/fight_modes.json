@@ -1,5 +1,5 @@
 {
-	"_about": "Fish games (issue #257: what Sinoi plays on the line; the land games, off the line, are in land_games.json and run on these modes' code): the fight-box modes. Every mode can be played easy or hard: a tuning value written as [easy, hard] is blended by the difficulty (0 = easiest, 1 = hardest; the fight-box test's slider shows it as 0-10, default 5). A plain number stays the same at every difficulty. Meter changes are fractions of the catch meter (start 0.25, catch at 1.0, escape at 0). 'box' is the one fight box (Deovandski, 2026-12-02): a touch counts 'gap' game pixels ABOVE the finger, so the finger rests under what it plays and never covers it (40 px is about 13 mm on a typical phone), and every fight runs at 'speed' (0.8 = 80%) for leeway. A mode with its own 'gap' overrides it: 0 means the touch counts right under the finger (Reel Spin's disc, Tap Tempo's drum, Beat Notes). A chance below 0 in a tuning pair (Tap Tempo's 'sixteenth' and 'both') means it doesn't happen until the difficulty is high enough. 'kind' is the touch standard (issue #333, white paper chapter 14): follow (a cursor above the finger onto a target), slide (right under the finger), tap (tap a spot), timing (anywhere; only when counts, so no gap), swipe or shake; the fight box shows where fingers go the same way for every mode of a kind. See docs/white-paper/04-fight-box-modes.md.",
+	"_about": "Fish games (issue #257: what Sinoi plays on the line; the land games, off the line, are in land_games.json and run on these modes' code): the fight-box modes. Every mode can be played easy or hard: a tuning value written as [easy, hard] is blended by the difficulty (0 = easiest, 1 = hardest; the fight-box test's slider shows it as 0-10, default 5). A plain number stays the same at every difficulty. Meter changes are fractions of the catch meter (start 0.25, catch at 1.0, escape at 0). 'box' is the one fight box (Deovandski, 2026-12-02): a touch counts 'gap' game pixels ABOVE the finger, so the finger rests under what it plays and never covers it (40 px is about 13 mm on a typical phone), and every fight runs at 'speed' (0.8 = 80%) for leeway. A mode with its own 'gap' overrides it: 0 means the touch counts right under the finger (Reel Spin's disc, Tap Tempo's drum, Beat Notes). A chance below 0 in a tuning pair (Tap Tempo's 'sixteenth' and 'both') means it doesn't happen until the difficulty is high enough. 'kind' is the touch standard (issue #333, white paper chapter 14): follow (a cursor above the finger onto a target), slide (right under the finger), tap (tap a spot), timing (anywhere; only when counts, so no gap), swipe or shake; the fight box shows where fingers go the same way for every mode of a kind. 'preview': {'warm': seconds} lets the intro card's preview (the mode played by the CPU) play that long before its clip starts, for a mode slow to get going. See docs/white-paper/04-fight-box-modes.md.",
 	"box": {"gap": 40, "speed": 0.8, "seasons": {
 		"_about": "The fight box in the season's colours (issue #173; Deovandski, 2026-12-03: 'add season palette coloring to the minigames'), like the fishing backgrounds (#154). 'green_to' is what leafy greens turn into ('green_amount' 0 to 1 how far), 'saturation' below 1 fades colours, 'tint' goes lightly over everything ('tint_amount'), 'water' replaces the box's water colour. The signal colours (good, bad, the target, touches) never change. Colours are the art palette's.",
 		"spring": {"water": "193c3e", "green_to": "63c74d", "green_amount": 0.35, "saturation": 1.1, "tint": "f6757a", "tint_amount": 0.08},
@@ -61,6 +61,7 @@
 			"script": "res://scripts/fight/modes/beat_notes.gd",
 			"fingers": 2,
 			"kind": "tap",
+			"preview": {"warm": 1.6},
 			"hint": "Tap each circle as its ring closes, in number order. Drag circles: hold and follow the ball.",
 			"tuning": {"bpm": [80, 120], "preempt": [1.8, 1.1], "radius": [15, 10], "follow": [22, 15], "perfect": [0.1, 0.06], "good": [0.19, 0.12], "ok": [0.3, 0.2], "early": 0.35, "gain": 0.05, "tick": 0.01, "miss": [0.06, 0.1], "break": 0.06, "offset_ms": 0, "ramp_time": [30.0, 12.0]},
 			"gap": 0
@@ -228,6 +229,7 @@
 			"script": "res://scripts/fight/modes/net_sweep.gd",
 			"fingers": 2,
 			"kind": "swipe",
+			"preview": {"warm": 3.0},
 			"hint": "Swipe through the leaping fish to scoop them up; three in one swipe is a combo. Lift your finger before it touches a spiny one.",
 			"gap": 0,
 			"tuning": {"gravity": [150, 190], "spacing": [0.9, 0.55], "pairs": [0.2, 0.5], "spiny": [0.15, 0.35], "fill": [0.06, 0.045], "drain": [0.06, 0.09]}
@@ -278,6 +280,7 @@
 			"script": "res://scripts/fight/modes/tire_it_out.gd",
 			"fingers": 1,
 			"kind": "tap",
+			"preview": {"warm": 2.5},
 			"hint": "The fish runs for open water at the top. Tap ahead of it to throw a pebble: a close splash turns it back. Throws cost stamina.",
 			"gap": 0,
 			"tuning": {"speed": [26, 38], "weave": [0.5, 0.75], "scare": [20, 16], "cost": [0.25, 0.3], "regen": [0.3, 0.26], "fill": [0.09, 0.07], "drain": [0.07, 0.1]}

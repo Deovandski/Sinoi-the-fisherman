@@ -21,6 +21,12 @@ Under the box, a pulsing finger shows where to touch to start; "Touch under the 
 
 **The finger is drawn in code, for good** (Deovandski: no art for it, so art and code-drawn pictures never mix and every tweak stays in one place). It isn't in the illustrator brief.
 
+**As built** (PR 3): `TouchHelper` (`scripts/fight/touch_helper.gd`) draws the finger, the six helpers and the marks in one place, and `ModePreview` (`scripts/fight/mode_preview.gd`) plays a copy of the mode the box is about to play: its own pad at 1x, the CPU at full skill, seed 7, a 3-second loop after a second of warm-up (longer for Beat Notes, Net Sweep and Tire It Out: `"preview": {"warm"}` in `fight_modes.json`). Between taps, the CPU's finger rests faintly where it last touched, so a tap mode's clip is never empty. In Arabic the card mirrors, the helper on the reading side. A caller's footer stays when it's news, not help: the energy left on a trip, the difficulty in the Debug tests. The land games lost their "Fill the meter before time runs out!" line. A tap under the box in a no-gap mode shows the helper alone, without "Finger right on the box".
+
+![Every mode's intro card as built, in the fight box: the title, the touch helper on the left, the divider, the CPU playing the mode on the right, and the pulsing finger under the box (or on it); first, a fish's section banner with the Tap helper beside "Section 2/3: Crab Thieves"](img/2026-12-06-intro-cards.png)
+
+![Wake Trail's intro card, looping: the CPU rides the wake with the green line from its finger up to the cursor](img/2026-12-06-intro-card-wake-trail.gif) ![Beat Notes' intro card, looping: corner arrows round the circles coming due and the CPU's finger tapping them](img/2026-12-06-intro-card-beat-notes.gif) ![River Run's intro card, looping: the swipe helper and the CPU swiping between lanes](img/2026-12-06-intro-card-river-run.gif)
+
 ## Six kinds of touch
 
 Each mode names its `kind` in `fight_modes.json` and reports where fingers should be: `targets()` gives circles (one per finger, or the spots to tap), and `finger_aim()` says whether a finger is right and where it should go, for targets that aren't circles (a wake, a disc, a slider). Slide Guide already had a `target()`. The fight box (`FightStage`) draws the feedback from them, the same for every mode, land games included:
@@ -63,7 +69,7 @@ Nothing here comes near an engine limit. A second copy of a mode beside the figh
 | --- | --- |
 | 1 · Touch standard (built: `tests/test_touch_standard.gd` checks every mode's kind, that a good player is mostly where the mode says, and that Tap modes point at spots in the pad) | `kind` and `targets()` for every mode; the box draws red, green, arrows, corner arrows and swipe trails; Timing modes lose their gap |
 | 2 · CPU player (built) | `CpuPlayer` with its skill dial; the seven missing autoplays; the tests play all 28 modes |
-| 3 · Intro card | Helper, divider and preview; the help text and "touch to start" words go; the section banner shows the helper |
+| 3 · Intro card (built) | Helper, divider and preview; the help text and "touch to start" words go; the section banner shows the helper |
 | 4 · Debug bots | A skill slider on the Demo; the stress-test screen and its headless run |
 
 ## Where the ideas come from

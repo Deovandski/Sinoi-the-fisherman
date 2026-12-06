@@ -693,27 +693,6 @@ msgstr "Bawa seekor"
 msgid "New bounties every day, and every embassy posts its own."
 msgstr "Ganjaran baharu setiap hari, dan setiap kedutaan ada sendiri."
 
-#: scripts/fight/fight_stage.gd
-msgid "Finger right on the box"
-msgstr "Jari tepat di atas kotak"
-
-#: scripts/fight/fight_stage.gd
-msgid "Finger under the box"
-msgstr "Jari di bawah kotak"
-
-#: scripts/fight/fight_stage.gd
-msgid "Touch under the box to start"
-msgstr "Sentuh bawah kotak untuk mula"
-
-#: scripts/fight/fight_stage.gd
-msgid "Touch the box to start"
-msgstr "Sentuh kotak untuk mula"
-
-#: scripts/fight/fight_stage.gd
-#, c-format
-msgid "Starting in %d..."
-msgstr "Mula dalam %d..."
-
 #: scripts/fight/fish_catalog.gd
 #, c-format
 msgid "Young %s"
@@ -1645,10 +1624,6 @@ msgstr "Berjaya!"
 #: scripts/road_test.gd
 msgid "Didn't make it."
 msgstr "Tak berjaya."
-
-#: scripts/land/land_game_run.gd
-msgid "Fill the meter before time runs out!"
-msgstr "Penuhkan meter sebelum masa habis!"
 
 #: scripts/land_test.gd
 #: scripts/main.gd

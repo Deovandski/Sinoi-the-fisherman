@@ -109,6 +109,8 @@ var season := "":
 		season = value
 		_apply_season()
 var _overlay: Control
+var _preview: ModePreview
+var _banner_kind := ""    # the section banner's touch helper (issue #333)
 var _trails := {}         # touch index -> [[pad position, msec], ...] (Swipe modes)
 
 
@@ -132,6 +134,10 @@ func _ready() -> void:
 	_overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_overlay.draw.connect(_draw_overlay)
 	add_child(_overlay)
+	# The intro card's preview: the mode played by the CPU (issue #333).
+	_preview = ModePreview.new()
+	_preview.visible = false
+	add_child(_preview)
 	resized.connect(_layout)
 	_layout()
 
@@ -147,6 +153,13 @@ func play(new_mode: FightMode, intro := {}) -> void:
 	_flash_left = 0.0
 	_intro = intro
 	_intro_left = INTRO_TIME if not intro.is_empty() else 0.0
+	# No help text on the card (issue #333): the preview and the touch helper
+	# show the mode; the hint stays as the card's description for screen readers.
+	accessibility_name = str(intro.get("title", ""))
+	accessibility_description = str(intro.get("body", ""))
+	if not intro.is_empty():
+		_layout()
+		_preview.show_mode(new_mode, _side)
 	if not intro.is_empty():
 		_banner_left = 0.0
 
@@ -161,10 +174,11 @@ func switch_to(new_mode: FightMode, title: String) -> void:
 	_intro_left = 0.0
 	_warn_left = WARN_TIME
 	_flash_left = 0.0
-	# Tell the player where the finger goes, at every section (issue #255:
-	# players kept playing under the box in Beat Notes, which has no gap).
-	title += "\n" + (tr("Finger right on the box") if _gap <= 0.0 else tr("Finger under the box"))
+	# Show the player how this section is played, at every section (issue
+	# #255: players kept playing under the box in Beat Notes, which has no
+	# gap): the touch helper for its kind, not words (issue #333).
 	_banner = title
+	_banner_kind = FightCatalog.kind(new_mode.id)
 	_banner_left = WARN_TIME
 
 
@@ -234,15 +248,19 @@ func _nudge_wrong_spot(at: Vector2) -> void:
 	var band := Rect2(Vector2(box.position.x, box.end.y), Vector2(box.size.x, FightCatalog.box_gap() + 8.0))
 	if band.has_point(at):
 		_wrong_spot_at = Time.get_ticks_msec()
-		show_banner(tr("Finger right on the box"))
+		# The touch helper alone: the finger goes right on the box (issue #333).
+		show_banner("", FightCatalog.kind(mode.id))
 
 
 func pad_side() -> float:
 	return _side
 
 
-func show_banner(text: String) -> void:
+## Shows `text` over the box for a moment; with a `kind`, its touch helper
+## beside it (or alone, with no text).
+func show_banner(text: String, kind := "") -> void:
 	_banner = text
+	_banner_kind = kind
 	_banner_left = BANNER_TIME
 
 
@@ -287,6 +305,10 @@ func _layout() -> void:
 		mode.side = _side
 	_view.position = box_rect().position
 	_view.size = box_rect().size
+	if _preview != null:
+		var spot: Rect2 = _card_layout().preview
+		_preview.position = spot.position
+		_preview.size = spot.size
 
 
 ## The box: low on the screen (closer to the thumb), with the meter above it
@@ -307,6 +329,7 @@ func _touch_zone() -> Rect2:
 func _process(delta: float) -> void:
 	if mode == null:
 		return
+	_preview.visible = _intro_left > 0.0
 	if held:
 		_banner_left -= delta
 		queue_redraw()
@@ -542,7 +565,7 @@ func _draw_touch_standard() -> void:
 	var kind := FightCatalog.kind(mode.id)
 	if kind == "tap" and _intro_left <= 0.0 and not switching():
 		for t in mode.targets():
-			corner_arrows(_view, t.at, float(t.radius), TAP)
+			TouchHelper.corner_arrows(_view, t.at, float(t.radius), TAP)
 	if kind == "swipe":
 		_draw_trails()
 	for mark in finger_marks():
@@ -551,13 +574,13 @@ func _draw_touch_standard() -> void:
 		match [kind, mark.state]:
 			["follow", "off"]:
 				FightMode.ring(_view, at, 7.0, OFF, 2.0)
-				pointer(_view, at, to - at, 5.0, OFF, true)
+				TouchHelper.pointer(_view, at, to - at, 5.0, OFF, true)
 			["follow", "ok"]:
 				FightMode.ring(_view, at, 5.0, RIGHT, 2.0)
-				tick(_view, at, RIGHT)
+				TouchHelper.tick(_view, at, RIGHT)
 			["slide", "off"]:
 				FightMode.ring(_view, at, 13.0, OFF, 2.0)
-				pointer(_view, at, to - at, 13.0, OFF, false)
+				TouchHelper.pointer(_view, at, to - at, 13.0, OFF, false)
 			_:
 				# Right under the finger (no gap), a wider ring shows round the
 				# fingertip, so the player sees where the touch counts (issue #255).
@@ -592,39 +615,24 @@ func _draw_trails() -> void:
 			_view.draw_line(points[k - 1][0], points[k][0], Color(TAP, 0.7 * fade), 1.0 + 3.0 * fade)
 
 
-## Four arrows at the corners of a spot to tap, pointing in at its centre.
-static func corner_arrows(canvas: CanvasItem, at: Vector2, radius: float, color: Color) -> void:
-	for d in [Vector2(1, 1), Vector2(-1, 1), Vector2(1, -1), Vector2(-1, -1)]:
-		var inward: Vector2 = -(d as Vector2).normalized()
-		var tip: Vector2 = at - inward * (radius + 2.0)
-		canvas.draw_line(tip - inward * 5.0, tip, color, 1.0)
-		arrow_head(canvas, tip, inward, color)
-
-
-## A small filled arrow head with its tip at `tip`, pointing along `dir`.
-static func arrow_head(canvas: CanvasItem, tip: Vector2, dir: Vector2, color: Color, size := 3.0) -> void:
-	var d := dir.normalized()
-	var side_v := d.orthogonal() * size * 0.8
-	canvas.draw_colored_polygon(PackedVector2Array([tip + d, tip - d * size + side_v, tip - d * size - side_v]), color)
-
-
-## The arrow that says where a finger should go: inside the cursor's ring
-## (a gap mode, where the ring is in plain view), or on the edge of the ring
-## round the fingertip pointing out (no gap: the finger covers the middle).
-static func pointer(canvas: CanvasItem, at: Vector2, dir: Vector2, radius: float, color: Color, inside: bool) -> void:
-	if dir.length() < 0.5:
-		return
-	var d := dir.normalized()
-	if inside:
-		arrow_head(canvas, at + d * (radius - 2.0), d, color, 3.5)
-	else:
-		arrow_head(canvas, at + d * (radius + 6.0), d, color, 4.5)
-
-
-## A tick in the middle of a ring: right where it should be.
-static func tick(canvas: CanvasItem, at: Vector2, color: Color) -> void:
-	canvas.draw_line(at + Vector2(-2.5, 0.0), at + Vector2(-0.5, 2.0), color, 1.0)
-	canvas.draw_line(at + Vector2(-0.5, 2.0), at + Vector2(2.5, -2.0), color, 1.0)
+## Where the intro card's parts go (issue #333): the title along the top,
+## the touch helper in a narrow column, a divider, the preview square, and a
+## caller's footer (energy left, a difficulty) above the start bar. The helper
+## is on the reading side: the left, or the right in Arabic.
+func _card_layout() -> Dictionary:
+	var card := box_rect().grow(-6.0)
+	var has_footer := str(_intro.get("footer", "")) != ""
+	var top := card.position.y + 18.0
+	var bottom := card.end.y - (24.0 if has_footer else 12.0)
+	var column := 40.0
+	var room := card.size.x - column - 12.0
+	var side := floorf(maxf(minf(room, bottom - top), 8.0))
+	var rtl := is_layout_rtl()
+	var helper := Rect2(card.end.x - 2.0 - column if rtl else card.position.x + 2.0, top, column, bottom - top)
+	var divider := helper.position.x - 3.0 if rtl else helper.end.x + 3.0
+	var px := card.position.x + 4.0 + (room - side) / 2.0 if rtl else divider + 4.0 + (room - side) / 2.0
+	var preview := Rect2(Vector2(floorf(px), floorf(top + (bottom - top - side) / 2.0)), Vector2(side, side))
+	return {"card": card, "helper": helper, "divider": divider, "top": top, "bottom": bottom, "preview": preview, "footer_y": card.end.y - 15.0}
 
 
 func _draw_overlay() -> void:
@@ -632,27 +640,50 @@ func _draw_overlay() -> void:
 		return
 	_draw_finger_band()
 	var card := box_rect().grow(-6.0)
+	var now := Time.get_ticks_msec() / 1000.0
 	if _intro_left > 0.0:
-		_overlay.draw_rect(card, Color(0.04, 0.09, 0.14, 0.92))
+		var lay := _card_layout()
+		_overlay.draw_rect(card, Color(0.04, 0.09, 0.14, 0.95))
 		_overlay.draw_rect(card, Color("ffd166"), false, 1.0)
-		var font := ThemeDB.fallback_font
 		FightMode.text(_overlay, Vector2(card.get_center().x, card.position.y + 10.0), str(_intro.get("title", "")), Color("ffd166"), 10)
-		_overlay.draw_multiline_string(font, card.position + Vector2(6, 26), str(_intro.get("body", "")), HORIZONTAL_ALIGNMENT_CENTER, card.size.x - 12.0, 7, -1, Color("eef6fa"))
-		FightMode.text(_overlay, Vector2(card.get_center().x, card.end.y - 26.0), str(_intro.get("footer", "")), Color("9fc3d6"))
-		var touch_to_start := tr("Touch under the box to start") if _gap > 0.0 else tr("Touch the box to start")
-		var start := touch_to_start if not mode.uses_motion() else tr("Starting in %d...") % ceili(_intro_left)
-		FightMode.text(_overlay, Vector2(card.get_center().x, card.end.y - 14.0), start, Color("f3e3b3"))
+		# No help text (issue #333): how it's touched on one side, the CPU
+		# playing it on the other (the preview, a child drawn over this).
+		TouchHelper.draw(_overlay, lay.helper, FightCatalog.kind(mode.id), now)
+		_overlay.draw_line(Vector2(lay.divider, lay.top + 4.0), Vector2(lay.divider, lay.bottom - 4.0), Color("3d6680"), 1.0)
+		var footer := str(_intro.get("footer", ""))
+		if footer != "":
+			FightMode.text(_overlay, Vector2(card.get_center().x, lay.footer_y), footer, Color("9fc3d6"))
 		# The bar fills as the card waits; full, the fight starts by itself.
 		var bar := Rect2(card.position.x + 8.0, card.end.y - 7.0, card.size.x - 16.0, 3.0)
 		_overlay.draw_rect(bar, Color("243447"))
 		_overlay.draw_rect(Rect2(bar.position, Vector2(bar.size.x * intro_progress(), bar.size.y)), Color("feae34"))
 		_overlay.draw_rect(bar, Color("5a6988"), false, 1.0)
+		# Where to touch to start: a finger pressing, under the box (a gap)
+		# or on it. A motion mode starts by itself.
+		if not mode.uses_motion():
+			var box := box_rect()
+			var tip := Vector2(box.get_center().x, box.end.y + 6.0 if _gap > 0.0 else box.end.y - 3.0)
+			TouchHelper.finger(_overlay, tip, fmod(now, 1.0) < 0.5)
 	elif _banner_left > 0.0:
-		# First line large, any further lines (after "\n") smaller.
+		# The banner: a large first line, any further lines (after "\n")
+		# smaller, and at a section change the touch helper beside it.
 		var lines := _banner.split("\n")
-		var height := 18.0 + 11.0 * (lines.size() - 1)
+		var helper := 34.0 if _banner_kind != "" else 0.0
+		var height := maxf(18.0 + 11.0 * (lines.size() - 1), 44.0 if helper > 0.0 else 0.0)
 		var strip := Rect2(card.position.x, card.get_center().y - height / 2.0, card.size.x, height)
+		if helper > 0.0 and _banner == "":
+			strip = Rect2(card.get_center().x - helper / 2.0 - 4.0, strip.position.y, helper + 8.0, strip.size.y)
+			_overlay.draw_rect(strip, Color(0.04, 0.09, 0.14, 0.85))
+			TouchHelper.draw(_overlay, strip.grow(-2.0), _banner_kind, now)
+			return
 		_overlay.draw_rect(strip, Color(0.04, 0.09, 0.14, 0.85))
-		FightMode.text(_overlay, Vector2(strip.get_center().x, strip.position.y + 9.0), lines[0], Color("ffd166"), 10)
+		var text_x := strip.get_center().x
+		if helper > 0.0:
+			var rtl := is_layout_rtl()
+			var spot := Rect2(strip.end.x - helper - 2.0 if rtl else strip.position.x + 2.0, strip.position.y + 2.0, helper, strip.size.y - 4.0)
+			TouchHelper.draw(_overlay, spot, _banner_kind, now)
+			text_x += -helper / 2.0 if rtl else helper / 2.0
+		var y0 := strip.get_center().y - 11.0 * (lines.size() - 1) / 2.0
+		FightMode.text(_overlay, Vector2(text_x, y0), lines[0], Color("ffd166"), 10)
 		for i in range(1, lines.size()):
-			FightMode.text(_overlay, Vector2(strip.get_center().x, strip.position.y + 9.0 + 11.0 * i), lines[i], Color("c9dbe4"), 7)
+			FightMode.text(_overlay, Vector2(text_x, y0 + 11.0 * i), lines[i], Color("c9dbe4"), 7)
