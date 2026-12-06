@@ -72,7 +72,7 @@ Deo, 2026-12-05, on the pack's buttons sitting at the bottom of the screen: "Mak
   - **Tap** a tab to open it.
   - **Tap the open tab** to paint it, from 8 colours of the game's palette or plain (`TabPalette`). The colours are saved as `play.tab_colors`.
   - **Hold** a tab for what's in it.
-  - **Drag** a piece onto a tab and it drops into that tab's first free spot (trying each turn). Hold it over the tab a moment and the tab opens, so you can place it exactly. Sorting is the player's: nothing sorts itself.
+  - **Drag** a piece onto a tab (the finger on the tab, not the piece floating above it: a top-row piece slid sideways used to land in another tab, [#309](https://github.com/Deovandski/Sinoi-the-fisherman/issues/309)) and it drops into that tab's first free spot (trying each turn). In the market, a piece dragged from the stall onto one of your tabs goes into that tab, and the view opens the tab where a piece lands. Hold it over the tab a moment and the tab opens, so you can place it exactly. Sorting is the player's: nothing sorts itself.
 - **The fishing pack is one sheet in the middle of the screen** (`PackOverlay`). It holds the title (which tab, and its cells), the tab bar and one tab, the hand, then Turn | Throw back and Done right under them. The dimmed fishing scene shows above and below, and the sheet is the same size for every backpack.
   - Throw back and Turn are greyed out until there's something to throw or turn.
   - Done says "Pack the fish first" while a fish waits in the hand.

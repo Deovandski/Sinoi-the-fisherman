@@ -106,8 +106,29 @@ func _ready() -> void:
 	add_child(_pack)
 	_pack.changed.connect(_store_bag)
 	_pack.closed.connect(_after_pack)
+	# A panel over the screen (a fish chip's pop-up, a hold's explainer)
+	# pauses the fight while it's open, so a fish can't get away behind it
+	# (issue #309).
+	child_entered_tree.connect(_on_child_entered)
 	_refresh()
 	_next_fish.call_deferred()
+
+
+var _panels_open := 0
+var _held_before := false
+
+
+func _on_child_entered(node: Node) -> void:
+	if not node is OverlayPanel or _stage == null:
+		return
+	if _panels_open == 0:
+		_held_before = _stage.held
+		_stage.held = true
+	_panels_open += 1
+	node.tree_exiting.connect(func():
+		_panels_open -= 1
+		if _panels_open == 0 and is_instance_valid(_stage):
+			_stage.held = _held_before, CONNECT_ONE_SHOT)
 
 
 ## Today's weather and the season, and what they do to the fish, as chips

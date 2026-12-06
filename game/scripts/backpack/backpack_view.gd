@@ -189,7 +189,8 @@ func tab_at(at: Vector2) -> int:
 
 ## Tab `i`'s colour (painted, or plain).
 func colour_of(i: int) -> Color:
-	return tab_colour(int(tab_colors[i]) if i < tab_colors.size() else -1)
+	var v: Variant = tab_colors[i] if i < tab_colors.size() else -1
+	return tab_colour(int(v) if typeof(v) == TYPE_INT or typeof(v) == TYPE_FLOAT else -1)
 
 
 static func tab_colour(index: int) -> Color:
@@ -392,14 +393,15 @@ func _release(at: Vector2) -> void:
 	queue_redraw()
 
 
-## The tab the dragged piece's middle is over (with the finger at `at`), or -1.
+## The tab the finger is on while dragging (at `at`), or -1. Judged by the
+## finger, not the floating piece: a top-row piece slid sideways floats over
+## the tab bar, and used to land in another tab (issue #309). The open tab
+## isn't a target: a drop there is a normal drop, with the usual snapping.
 func _tab_under_piece(at: Vector2) -> int:
 	if _drag.is_empty() or not shows_tabs():
 		return -1
-	var b := Vector2(Backpack.box(bag.cells_of(_drag)) * cell_px())
-	var mid := at + LIFT - _grab + b / 2.0
-	var t := tab_at(mid)
-	return t if t >= 0 else tab_at(at + LIFT)
+	var t := tab_at(at)
+	return t if t != page else -1
 
 
 ## Opens the palette for tab `i` (tapping the open tab).

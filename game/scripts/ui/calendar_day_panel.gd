@@ -65,7 +65,9 @@ func build() -> void:
 			eye.custom_minimum_size = Vector2(10, 14)
 			eye.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 			sensed.add_child(eye)
-			var chips := FishChips.new(Weather.icon(kind), Weather.changes(kind), save, tr("Fish sense: %s at %s.") % [Weather.label(kind), tr(here)], Weather.describe(kind))
+			# The row's title is the weather's name (the fish pop-up says
+			# "Cloudy: more bite" with it); the hold says where (issue #309).
+			var chips := FishChips.new(Weather.icon(kind), Weather.changes(kind), save, Weather.label(kind), tr("Fish sense: %s at %s.") % [Weather.label(kind), tr(here)] + " " + Weather.describe(kind))
 			chips.custom_minimum_size.x = WIDTH - 19
 			chips.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			sensed.add_child(chips)

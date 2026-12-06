@@ -162,13 +162,15 @@ static func _fit(target: Variant) -> void:
 	if not is_instance_valid(target) or not target is Button:
 		return
 	var b := target as Button
-	var row: Variant = b.get_meta("money_row", null)
+	# has_meta first: Godot reads get_meta(name, null) as "no default" and
+	# prints an error when it's missing (issue #309).
+	var row: Variant = b.get_meta("money_row") if b.has_meta("money_row") else null
 	if row is Control and is_instance_valid(row) and (row as Control).is_inside_tree():
 		b.custom_minimum_size.x = (row as Control).get_combined_minimum_size().x + 10.0
 
 
 static func _fade(b: Button) -> void:
-	var row: Variant = b.get_meta("money_row", null)
+	var row: Variant = b.get_meta("money_row") if b.has_meta("money_row") else null
 	if row is Control and is_instance_valid(row):
 		(row as Control).modulate.a = 0.45 if b.disabled else 1.0
 

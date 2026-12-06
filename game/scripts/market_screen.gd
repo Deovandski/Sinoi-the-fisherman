@@ -177,7 +177,6 @@ func _ready() -> void:
 		_save.play["tab_colors"] = []
 	_mine_view.tab_colors = _save.play.tab_colors
 	_mine_view.painted.connect(func(): SaveManager.save_local())
-	_mine_view.page_changed.connect(func(_p: int): _fit_cells())
 
 	_info = HBoxContainer.new()
 	_info.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -210,7 +209,7 @@ func _ready() -> void:
 		if _over_help(_stall_view, p, at):
 			_explain(p)
 		else:
-			_down(p, _mine_view.landing_for(str(p.item), int(p.rot), at), int(p.rot)))
+			_down(p, _drop_cell_mine(p, at), int(p.rot)))
 	_stall_view.dragging.connect(func(p, at):
 		_mine_view.show_ghost(str(p.item), int(p.rot), at)
 		_light_help(_over_help(_stall_view, p, at)))
@@ -366,15 +365,33 @@ func _up(piece: Dictionary, cell := Vector2i(-1, -1), rot := -1) -> void:
 
 func _down(piece: Dictionary, cell := Vector2i(-1, -1), rot := -1) -> void:
 	_mine_view.show_ghost("", 0, Vector2.ZERO)
-	# A tap: into the tab he's looking at first (issue #307).
-	if cell.x < 0 and _counter.mine.page_rows > 0:
-		var probe := {"id": -1, "item": str(piece.item), "rot": int(piece.rot), "cell": Vector2i(-1, -1)}
-		var spot := _counter.mine.first_fit_in(probe, _mine_view.page)
-		if spot.x >= 0:
-			cell = spot
-			rot = int(probe.rot)
+	var mine := _counter.mine
+	# A tap: into the tab he's looking at first (its top-left cell means "this
+	# tab" to MarketCounter.carry; issues #307, #309).
+	if cell.x < 0 and mine.page_rows > 0:
+		cell = Vector2i(0, _mine_view.page * mine.rows_per_page())
+	var before := mine.pieces.size()
 	var why := _counter.move_down(piece, _tab, cell, rot)
+	# Show the tab it landed in.
+	if why == "" and mine.pieces.size() > before and mine.page_rows > 0:
+		var arrived: Dictionary = mine.pieces[mine.pieces.size() - 1]
+		if mine.in_grid(arrived):
+			_mine_view.page = mine.page_of(arrived.cell)
 	_moved(why, piece)
+
+
+## Where a piece dragged from the stall, drawn at `top_left` (global), goes
+## in his backpack: the cell it's over, or, let go over one of his tabs, that
+## tab (its top-left cell; issue #309), or (-1, -1).
+func _drop_cell_mine(piece: Dictionary, top_left: Vector2) -> Vector2i:
+	var mine := _counter.mine
+	if mine.page_rows > 0 and _mine_view.shows_tabs():
+		var box := Vector2(Backpack.box(mine.cells_of(piece)) * _mine_view.cell_px())
+		var local := _mine_view.get_global_transform().affine_inverse() * (top_left + box / 2.0)
+		var t := _mine_view.tab_at(local)
+		if t >= 0:
+			return Vector2i(0, t * mine.rows_per_page())
+	return _mine_view.landing_for(str(piece.item), int(piece.rot), top_left)
 
 
 func _moved(why: String, piece: Dictionary) -> void:

@@ -56,6 +56,14 @@ func _initialize() -> void:
 		popup.close()
 		await process_frame
 
+	# Today's price counts his Bartering, as the market does (issue #309).
+	var barter := save.duplicate(true)
+	barter.play.progress.skills["barter"] = 3
+	var plain_price := Market.price({"fish": "sanbi", "value": 20}, "Sanbi", 11)
+	var with_bonus := Market.price_today(barter, {"fish": "sanbi", "value": 20}, "Sanbi")
+	_check(with_bonus == Market.price({"fish": "sanbi", "value": 20}, "Sanbi", 11, Skills.market_bonus(barter)), "price_today is the market's price with his bonus")
+	_check(Skills.market_bonus(barter) <= 1.0 or with_bonus > plain_price, "and Bartering raises it (%d > %d)" % [with_bonus, plain_price])
+
 	# An uncaught fish: "???", no price.
 	var dark := FishChips.new(null, {"more": [], "fewer": [], "none": ["fihi"]}, save, "Storm", "")
 	dark.journal = false

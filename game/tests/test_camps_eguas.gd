@@ -133,8 +133,29 @@ func _test_egua_market() -> void:
 	sell.deal()
 	_check(not Egua.owns(save) and int(save.pearls) == 350, "for half (250)")
 	_check(Bags.backpack(save.play).size.y == Bags.size_of(Bags.current(save.play)).y, "and the saddlebags go with it")
+	# Un-picking a backpack counts the Egua as picked since (issue #309).
+	save.pearls = 5000
+	Egua.give(save, "child")
+	var back := MarketCounter.new(save, "Sanbi")
+	var one_tab := Bags.tab_size().y
+	_check(back.pick_bag("canvas") == "" and back.mine.pages() == 3, "Canvas with a child Egua: 3 tabs")
+	_check(back.pick_egua("sell") == "" and back.mine.pages() == 2, "selling the Egua: 2")
+	_check(back.pick_bag("canvas") == "" and back.mine.pages() == 1, "un-picking Canvas: back to 1, the Egua sold (got %d)" % back.mine.pages())
+	save.play.egua = {}
+	var buy := MarketCounter.new(save, "Sanbi")
+	_check(buy.pick_bag("canvas") == "" and buy.pick_egua("child") == "" and buy.mine.pages() == 3, "Canvas and a child Egua: 3 tabs")
+	_check(buy.pick_bag("canvas") == "" and buy.mine.pages() == 2, "un-picking Canvas keeps the Egua's tab (got %d)" % buy.mine.pages())
+	# A tab's top-left cell means "into this tab" (a drop on a tab, issue #309).
+	var into := MarketCounter.new(save, "Sanbi")
+	into.pick_bag("canvas")
+	var stall: Backpack = into.stalls.fish
+	var fish := stall.add_to_hand("sabala")
+	stall.place(fish, Vector2i(0, 0))
+	var moved := MarketCounter.carry(stall, fish, into.mine, Vector2i(0, one_tab))
+	_check(not moved.is_empty() and into.mine.page_of(moved.cell) == 1, "carried into the tab asked (got %s)" % str(moved.get("cell")))
 	# Swapping: the old one goes in part payment.
 	save.pearls = 5000
+	save.play.egua = {}
 	Egua.give(save, "child")
 	var swap := MarketCounter.new(save, "Forway")
 	_check(swap.egua_cost() == 0, "nothing picked, nothing to pay")

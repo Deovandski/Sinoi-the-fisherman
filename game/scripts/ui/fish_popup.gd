@@ -139,10 +139,9 @@ func build() -> void:
 	# Today's price at the market there.
 	var place := str(opts.get("place", save.get("location", "")))
 	if known and not hash_kind and not fish.is_empty() and Market.buys(place, fish_id):
-		var day := int(save.get("play", {}).get("day", 1))
 		var range: Array = fish.get("pearls", [1, 1])
-		var lo := Market.price({"fish": fish_id, "value": range[0]}, place, day)
-		var hi := Market.price({"fish": fish_id, "value": range[range.size() - 1]}, place, day)
+		var lo := Market.price_today(save, {"fish": fish_id, "value": range[0]}, place)
+		var hi := Market.price_today(save, {"fish": fish_id, "value": range[range.size() - 1]}, place)
 		var line: Control
 		if lo == hi:
 			line = Money.text(tr("Sells here today: %s"), [lo], 7, Color("ffd166"), false)
