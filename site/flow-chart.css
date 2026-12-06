@@ -98,6 +98,9 @@
   font-size: 0.78rem;
   color: var(--_accent);
   overflow-wrap: anywhere;
+  /* Paths and commands read left to right in Arabic too ("game/tests/" must not become "/game/tests"). */
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 .fc .fc__sr {
   position: absolute;
