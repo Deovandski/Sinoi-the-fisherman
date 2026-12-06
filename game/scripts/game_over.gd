@@ -1,9 +1,9 @@
 extends Control
 ## Game over (issues #85, #152, #274; Deovandski): the days to pay the loan
-## sharks ran out. It ends as the World Lore tells it: the debts kept growing,
-## and closer to 1025 A.G. the sharks took Itanema (the sharks' charcoal
-## drawing of it, taken/letter_drawing); the series has the rest, a button
-## away. The only way on is to start again from zero: a new purse, day 1, an
+## sharks ran out. The sharks took Itanema (their charcoal drawing of it,
+## taken/letter_drawing), and Sinoi kept fumbling until not even Forway would
+## help him (wording: Deo, issue #318). The series' website has what happens
+## next, a button away; or start again from zero: a new purse, day 1, an
 ## empty backpack, no catches.
 
 func _ready() -> void:
@@ -41,10 +41,10 @@ func _ready() -> void:
 		pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		paper.add_child(pic)
 		column.add_child(paper)
-	column.add_child(_label(tr("The days ran out, and Sinoi couldn't pay the loan sharks. The debts kept growing, and closer to 1025 A.G. they took Itanema."), 8, Color("eef6fa")))
-	column.add_child(_label(tr("What happened next is told in the #HusbandOutWorld series."), 7, Color("c0cbdc")))
+	column.add_child(_label(tr("The loan sharks took Itanema away, and Sinoi kept fumbling things until not even Forway would help him."), 8, Color("eef6fa")))
+	column.add_child(_label(tr("Find out what happens next on the #HusbandOutWorld website. Or play again!"), 7, Color("c0cbdc")))
 	var series := Button.new()
-	series.text = tr("Read the series")
+	series.text = tr("What happens next")
 	series.add_theme_font_size_override("font_size", 8)
 	series.pressed.connect(func(): Credits.open("series"))
 	column.add_child(series)

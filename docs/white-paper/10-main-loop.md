@@ -184,8 +184,8 @@ Deovandski (2026-12-03): "They can get a bunch of loans at the start for mass am
   - **Paying every shark ends the threat** ("A pleasure doing business. Give your girl our best.").
   - **If the 10 days run out, the ending:**
     - Three panels, like the intro: the loan shark at Sinoi's door in Sanbi at night; little Itanema in bed as his shadow fills the doorway ("Papa?"); the shark walking off with her under his arm ("PAPA!").
-    - Then **game over**, told as the lore tells it: the sharks' charcoal drawing of the taking (`taken/letter_drawing`, [#276](https://github.com/Deovandski/Sinoi-the-fisherman/issues/276): "basically a black and white of the guy stealing the daughter") and "The days ran out, and Sinoi couldn't pay the loan sharks. The debts kept growing, and closer to 1025 A.G. they took Itanema."
-    - "What happened next is told in the #HusbandOutWorld series", with a **Read the series** button. Then the game starts again from zero.
+    - Then **game over**, told as the lore tells it: the sharks' charcoal drawing of the taking (`taken/letter_drawing`, [#276](https://github.com/Deovandski/Sinoi-the-fisherman/issues/276): "basically a black and white of the guy stealing the daughter") and "The loan sharks took Itanema away, and Sinoi kept fumbling things until not even Forway would help him." (Deo's wording, [#318](https://github.com/Deovandski/Sinoi-the-fisherman/issues/318); it was "The days ran out… closer to 1025 A.G. they took Itanema.")
+    - "Find out what happens next on the #HusbandOutWorld website. Or play again!", with a **What happens next** button (the series' website) and **Start again from zero** ([#318](https://github.com/Deovandski/Sinoi-the-fisherman/issues/318)).
 
     ![The threat: the Winga mail's drawing of the shark over Itanema's bed and the warning; the ending's three panels; game over with the drawing of the taking; the warning in Arabic.](img/2026-12-04-threat-and-ending.png)
   - Art: `assets/placeholder/taken/` (`tools/mock_art.py`, `build_taken()`); the page as laid out is `docs/art/mock/taken_page.png`. Screen: `itanema.gd`.
