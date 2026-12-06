@@ -182,7 +182,7 @@
           <li><b translate="no">28</b><span>fight-box modes</span></li>
           <li><b translate="no">23</b><span>places on the map</span></li>
           <li><b translate="no">24</b><span>test scripts</span></li>
-          <li><b translate="no">1,203</b><span>game strings to translate</span></li>
+          <li><b translate="no">1,168</b><span>game strings to translate</span></li>
           <li><b translate="no">36</b><span>save format version</span></li>
           <li><b translate="no">0</b><span>servers, ads and in-app purchases</span></li>
         </ul>
@@ -593,6 +593,7 @@
           </div>
         </figure>
         <p>The web game installs like an app (from the home page or the game itself; both give the same app). Its offline helper asks the network first and uses its saved copy only when there's no connection, so after a deploy you get the new game straight away instead of last week's (issue #18). The fake-deploy check in CI proves it every time: it installs the game, fakes a deploy, and checks that the next visit gets the new game and that offline still works.</p>
+        <p>Links from the game (the website, GitHub, the series, the AI disclosure) open in a real browser tab, never a browser inside the game, and the game keeps no copy of pages the website already has (issue #313).</p>
       </section>
       <section class="spec" id="pixels" aria-labelledby="pixels-h">
         <p class="spec__n" aria-hidden="true" translate="no">SPEC 08</p>
