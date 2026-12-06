@@ -10,7 +10,9 @@
  *     viewer with no install option, so: "Open this page in Chrome ... Install app";
  *   - iPhone/iPad: "Share, then Add to Home Screen";
  *   - anywhere else: which browsers can install it.
- * Inside the installed app it says so; right after installing, where to find it.
+ * Inside the installed app it says so, with a Play button that opens the game
+ * (the app can land on this page too, from a link or the home page; Sinoi the
+ * Fisherman #311); right after installing, where to find it, and Play.
  *
  * Usage (load this script in <head>, not deferred, so it catches an early offer):
  *   <link rel="stylesheet" href="install-app.css">
@@ -25,6 +27,7 @@
  *       <span data-k="other">To install it, open this page in Chrome, Edge or Samsung Internet. On iPhone or iPad: Share, then Add to Home Screen.</span>
  *     </span>
  *     <button type="button" class="install-app__btn" hidden>Install app</button>
+ *     <a class="install-app__btn install-app__play" href="play/" hidden>Play</a>   (optional)
  *     <p class="install-app__note" aria-live="polite"></p>
  *   </div>
  *
@@ -59,9 +62,11 @@
   function setup(root) {
     if (root.__installApp) return;
     root.__installApp = true;
-    var btn = root.querySelector('.install-app__btn');
+    var btn = root.querySelector('button.install-app__btn');
     var note = root.querySelector('.install-app__note');
+    var play = root.querySelector('.install-app__play');   // optional
     if (!btn || !note) return;
+    function playing(on) { if (play) play.hidden = !on; }
     function msg(k) {
       var el = root.querySelector('.install-app__strings [data-k="' + k + '"]');
       return el ? el.textContent : '';
@@ -70,12 +75,15 @@
     function show() {
       if (standalone()) {
         btn.hidden = true;
+        playing(true);
         note.textContent = msg('installed');
       } else if (window.__installAppPrompt.event) {
         btn.hidden = false;
+        playing(false);
         note.textContent = '';
       } else {
         btn.hidden = true;
+        playing(false);
         note.textContent = msg(ios ? 'ios' : android ? 'android' : 'other');
       }
     }
@@ -87,6 +95,7 @@
       e.userChoice.then(function (choice) {
         if (choice && choice.outcome === 'accepted') {
           btn.hidden = true;
+          playing(true);
           note.textContent = msg('done');
         } else {
           show();
@@ -96,6 +105,7 @@
     document.addEventListener('install-app:ready', show);
     window.addEventListener('appinstalled', function () {
       btn.hidden = true;
+      playing(true);
       note.textContent = msg('done');
     });
     show();
