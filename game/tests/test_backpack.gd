@@ -15,6 +15,7 @@ func _initialize() -> void:
 	await _test_view()
 	await _test_drop_guess()
 	_test_bags()
+	await _test_tabs()
 	if _failures == 0:
 		print("All backpack tests passed.")
 	quit(1 if _failures > 0 else 0)
@@ -267,6 +268,9 @@ func _test_bags() -> void:
 		_check(s.x <= 9, "%s fits the screen (9 cells wide at most)" % b.id)
 	for i in range(1, sizes.size()):
 		_check(sizes[i] > sizes[i - 1] and prices[i] > prices[i - 1], "each backpack is bigger and dearer than the last")
+	# Each new tab costs more than the last (Deo, issue #307: "A bit more than a flat curve increase").
+	for i in range(2, prices.size()):
+		_check(prices[i] - prices[i - 1] > prices[i - 1] - prices[i - 2], "tab %d costs more than tab %d did" % [i + 1, i])
 	# Buying: the fish keep their cells, the pearls go.
 	var packed := Bags.backpack(play)
 	var fish := packed.add_to_hand("sanbi", 0, {"value": 20})
@@ -276,9 +280,22 @@ func _test_bags() -> void:
 	_check(not Bags.buy(save, "canvas"), "can't buy a backpack without the pearls")
 	save.pearls = 500
 	_check(not Bags.buy(save, "woven"), "can't buy the one he has")
-	_check(Bags.buy(save, "canvas") and int(save.pearls) == 380 and play.bag == "canvas", "buying the canvas backpack pays 120 and swaps it")
+	_check(Bags.buy(save, "canvas") and int(save.pearls) == 350 and play.bag == "canvas", "buying the canvas backpack pays 150 and swaps it")
 	var bigger := Bags.backpack(play)
-	_check(bigger.size == Vector2i(6, 6) and bigger.placed().size() == 1 and bigger.placed()[0].cell == Vector2i(3, 2), "the fish stay where they were in the bigger backpack")
+	_check(bigger.size == Vector2i(7, 8) and bigger.pages() == 2 and bigger.placed().size() == 1 and bigger.placed()[0].cell == Vector2i(3, 2), "two tabs now, and the fish stay where they were")
+	# Tabs (issue #307): every tab 7 x 4, a piece inside one tab.
+	_check(bigger.page_rows == 4 and bigger.rows_per_page() == 4 and bigger.cells_per_page() == 28, "a tab is 7 x 4")
+	var across := bigger.add_to_hand("sanbi", 1)   # 2 wide, 3 tall standing
+	_check(not bigger.fits(across, Vector2i(0, 2)), "a piece can't sit across two tabs")
+	_check(bigger.fits(across, Vector2i(0, 4)), "it fits at the top of the second tab")
+	var spot := bigger.first_fit_in(across, 1)
+	_check(spot.x >= 0 and bigger.page_of(spot) == 1, "first_fit_in finds room in the tab asked")
+	bigger.place(across, spot)
+	_check(bigger.used_in_page(1) == 6 and bigger.used_in_page(0) == 6 + 0, "cells used per tab")
+	var round := Backpack.from_dict(bigger.to_dict())
+	_check(round.page_rows == 4 and round.placed().size() == 2, "tabs survive a save")
+	var older := Backpack.from_dict({"size": [7, 8], "page": 4, "pieces": [{"item": "sanbi", "rot": 1, "x": 0, "y": 2}]})
+	_check(older.hand().size() == 1, "a piece across two tabs (an older save) waits in the hand")
 	_check(not Bags.buy(save, "woven") and Bags.better(play).size() == Bags.all().size() - 2, "markets only sell bigger ones than his")
 	# An older save's 9 x 9 backpack shrinks to his bag; what doesn't fit waits in the hand.
 	var old := Backpack.new(Vector2i(9, 9))
@@ -292,3 +309,84 @@ func _check(ok: bool, what: String) -> void:
 	if not ok:
 		_failures += 1
 		print("FAIL: " + what)
+
+
+## Tabs in the view (issue #307): one tab at a time, the tab bar, moving a
+## piece onto a tab, painting, and a hold explaining a tab.
+func _test_tabs() -> void:
+	var view := BackpackView.new()
+	view.size = Vector2(190, 260)
+	root.add_child(view)
+	var colours := []
+	view.tab_colors = colours
+	view.bag = Backpack.new(Vector2i(7, 12), 4)
+	_check(view.shows_tabs() and view.bag.pages() == 3, "three tabs show a tab bar")
+	_check(view.grid_rect().size == Vector2(112, 64) and view.grid_rect().position.y == BackpackView.TAB_H, "one 7 x 4 tab shows, under the tab bar")
+	var no_tabs := BackpackView.new()
+	no_tabs.size = Vector2(190, 260)
+	no_tabs.bag = Backpack.new(Vector2i(7, 4), 4)
+	_check(not no_tabs.shows_tabs() and no_tabs.grid_rect().position.y == 0.0, "one tab: no tab bar")
+	no_tabs.free()
+	# Tapping a tab opens it.
+	var t2 := view.tab_rect(1).get_center()
+	_mouse(view, t2, true)
+	_mouse(view, t2, false)
+	_check(view.page == 1, "a tap opens tab 2")
+	# A piece in tab 2 shows; one in tab 1 doesn't.
+	var a := view.bag.add_to_hand("sabala")
+	view.bag.place(a, Vector2i(0, 0))
+	var b := view.bag.add_to_hand("sabala")
+	view.bag.place(b, Vector2i(0, 4))
+	_check(view.piece_under(view.grid_rect().position + Vector2(8, 8)) == b, "the open tab's pieces are under the finger")
+	# Drag a piece onto tab 3: it goes in that tab's first free spot.
+	var from := view.piece_origin(b) + Vector2(8, 8)
+	var to := view.tab_rect(2).get_center() - BackpackView.LIFT
+	_mouse(view, from, true)
+	for i in range(1, 9):
+		_motion(view, from.lerp(to, i / 8.0))
+	_mouse(view, to, false)
+	_check(view.bag.page_of(b.cell) == 2 and view.bag.in_grid(b), "dropped on tab 3, it lands in tab 3 (got %s)" % str(b.cell))
+	# Held over a tab, the tab opens.
+	view.page = 0
+	var c := view.bag.add_to_hand("sabala")
+	from = view.piece_origin(c) + Vector2(8, 8)
+	to = view.tab_rect(1).get_center() - BackpackView.LIFT
+	_mouse(view, from, true)
+	for i in range(1, 9):
+		_motion(view, from.lerp(to, i / 8.0))
+	view._tab_hover_ms -= BackpackView.TAB_HOVER_MS + 50
+	view._process(0.0)
+	_check(view.page == 1, "a piece held over tab 2 opens it")
+	_mouse(view, view.grid_rect().get_center() - BackpackView.LIFT, false)
+	_check(view.bag.page_of(c.cell) == 1 or not view.bag.in_grid(c), "and lets go in tab 2")
+	# Tapping the open tab paints it.
+	var painted := [0]
+	view.painted.connect(func(): painted[0] += 1)
+	var open := view.tab_rect(view.page).get_center()
+	_mouse(view, open, true)
+	_mouse(view, open, false)
+	await process_frame
+	var palette: TabPalette = null
+	for n in root.get_children():
+		if n is TabPalette:
+			palette = n
+	_check(palette != null and palette.tab == view.page, "tapping the open tab opens the palette")
+	if palette != null:
+		palette._on_pick.call(3)
+		palette.close()
+	_check(colours.size() > view.page and int(colours[view.page]) == 3 and painted[0] == 1, "painting writes the save's colours (%s)" % str(colours))
+	_check(view.colour_of(view.page) == BackpackView.TAB_COLOURS[3], "and the tab shows it")
+	# A hold on a tab explains it.
+	_mouse(view, open, true)
+	view._press_ms -= int(Explain.HOLD * 1000.0) + 50
+	view._process(0.0)
+	await process_frame
+	var explained := false
+	for n in root.get_children():
+		if n is ExplainDialog:
+			explained = true
+			n.close()
+	_mouse(view, open, false)
+	_check(explained, "holding a tab explains it")
+	view.queue_free()
+	await process_frame

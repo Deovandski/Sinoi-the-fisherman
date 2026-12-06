@@ -344,12 +344,13 @@ func pick_bag(id: String) -> String:
 	return _resize(Bags.size_of(b) + Vector2i(0, _rows_after()), id)
 
 
-## The saddlebag rows he'll have after the deal (issue #279).
+## The saddlebag rows (tabs x a tab's rows) he'll have after the deal
+## (issues #279, #307).
 func _rows_after() -> int:
 	if egua == "sell":
 		return 0
 	if egua != "":
-		return int(Egua.entry(egua).get("rows", 0))
+		return int(Egua.entry(egua).get("tabs", 0)) * Bags.tab_size().y
 	return Egua.rows(save.play)
 
 

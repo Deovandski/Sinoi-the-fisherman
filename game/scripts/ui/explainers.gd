@@ -23,7 +23,7 @@ static func danger(save: Dictionary) -> Dictionary:
 
 
 static func backpack() -> Dictionary:
-	return _card(TranslationServer.translate("Backpack"), TranslationServer.translate("Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Tap to open it and move things around."), HudIcons.backpack())
+	return _card(TranslationServer.translate("Backpack"), TranslationServer.translate("Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Tap to open it and move things around; a better backpack has more tabs."), HudIcons.backpack())
 
 
 static func level(save: Dictionary) -> Dictionary:
@@ -111,7 +111,7 @@ static func stall(tab: String) -> Dictionary:
 		"tackle":
 			return _card(TranslationServer.translate("Tackle"), TranslationServer.translate("Small extras: better fish, more money, rarer fish. Sinoi can carry one of each."))
 		"bags":
-			return _card(TranslationServer.translate("Backpacks"), TranslationServer.translate("A bigger backpack holds more fish. Pick one and your backpack grows."))
+			return _card(TranslationServer.translate("Backpacks"), TranslationServer.translate("A better backpack has more tabs, each the same size: more room for fish. Pick one and your backpack gets its tabs."))
 		"camps":
 			return _card(TranslationServer.translate("Camps"), TranslationServer.translate("What Sinoi sleeps in on the road. Move one down to buy it; a better camp means more energy in the morning. Move one of yours up to sell it back for half."))
 		"eguas":

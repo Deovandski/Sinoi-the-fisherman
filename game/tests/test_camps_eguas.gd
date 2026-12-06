@@ -91,10 +91,10 @@ func _test_egua() -> void:
 	var rows_before := Bags.backpack(save.play).size.y
 	Egua.give(save, "child")
 	_check(Egua.kind(save) == "child" and Egua.fare_factor(save) == 0.5, "a child Egua halves the fare")
-	_check(Bags.backpack(save.play).size.y == rows_before + 1, "and adds a saddlebag row")
+	_check(Bags.backpack(save.play).size.y == rows_before + 4 and Bags.backpack(save.play).pages() == 2, "and adds a saddlebag tab")
 	_check(is_equal_approx(Egua.encounter_cut(save), 0.05), "and cuts trouble by 5%")
 	Egua.give(save, "adult")
-	_check(Egua.fare_factor(save) == 0.0 and Bags.backpack(save.play).size.y == rows_before + 2, "an adult rides free, two rows")
+	_check(Egua.fare_factor(save) == 0.0 and Bags.backpack(save.play).size.y == rows_before + 8, "an adult rides free, two tabs")
 	_check(Egua.price_at("Forway", 7, "child") == 500 and Egua.price_at("Sanbi", 7, "adult") == 5000, "the lore's price at the stables")
 	for place in ["Cruro", "Winga"]:
 		for day in [1, 2, 3]:
@@ -124,10 +124,10 @@ func _test_egua_market() -> void:
 	var counter := MarketCounter.new(save, "Sanbi")
 	_check(counter.pick_egua("adult") != "", "can't afford an adult")
 	_check(counter.pick_egua("child") == "", "a child Egua is picked")
-	_check(counter.mine.size.y == Bags.backpack(save.play).size.y + 1, "the counter shows the saddlebag row")
+	_check(counter.mine.size.y == Bags.backpack(save.play).size.y + 4, "the counter shows the saddlebag tab")
 	counter.deal()
 	_check(Egua.kind(save) == "child" and int(save.pearls) == 100, "bought for 500 at Sanbi's stable")
-	_check(Bags.backpack(save.play).size.y == Bags.size_of(Bags.current(save.play)).y + 1, "the backpack keeps the row")
+	_check(Bags.backpack(save.play).size.y == Bags.size_of(Bags.current(save.play)).y + 4, "the backpack keeps the tab")
 	var sell := MarketCounter.new(save, "Sanbi")
 	_check(sell.pick_egua("sell") == "", "selling it back")
 	sell.deal()
