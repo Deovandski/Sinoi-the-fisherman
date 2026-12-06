@@ -1106,6 +1106,7 @@ msgid "Back home in %s, Sinoi sleeps for free and wakes with full energy."
 msgstr "%s में घर लौटकर सिनोई मुफ़्त सोता है और पूरी ऊर्जा के साथ जागता है।"
 
 #: scripts/inn_screen.gd
+#: scripts/journey_screen.gd
 #, c-format
 msgid "Wake with %d energy."
 msgstr "%d ऊर्जा के साथ जागें।"
@@ -1211,6 +1212,7 @@ msgid "Fish"
 msgstr "मछलियाँ"
 
 #: scripts/journal_screen.gd
+#: scripts/journey_screen.gd
 #: scripts/market_screen.gd
 msgid "Merchants"
 msgstr ""
@@ -1383,6 +1385,41 @@ msgstr "%s लगाएँ (मुफ़्त)"
 #: scripts/journey_screen.gd
 msgid "by the campfire"
 msgstr "अलाव के पास"
+
+#: scripts/journey_screen.gd
+msgid "Campfire"
+msgstr ""
+
+#: scripts/journey_screen.gd
+msgid "Rough"
+msgstr ""
+
+#: scripts/journey_screen.gd
+msgid "Bunk"
+msgstr ""
+
+#: scripts/journey_screen.gd
+msgid "Deck"
+msgstr ""
+
+#. data/gear.json: camp_bedroll.name
+#: scripts/journey_screen.gd
+msgid "Bedroll"
+msgstr "बिस्तरबंद"
+
+#: scripts/journey_screen.gd
+msgid "Pavilion"
+msgstr ""
+
+#: scripts/journey_screen.gd
+msgid "Tent"
+msgstr ""
+
+#: scripts/journey_screen.gd
+#: scripts/play_map.gd
+#: scripts/ui/explainers.gd
+msgid "Inn"
+msgstr "सराय"
 
 #: scripts/journey_screen.gd
 msgid "The merchants' offer"
@@ -2100,11 +2137,6 @@ msgid "Trader"
 msgstr ""
 
 #: scripts/play_map.gd
-#: scripts/ui/explainers.gd
-msgid "Inn"
-msgstr "सराय"
-
-#: scripts/play_map.gd
 msgid "Embassy"
 msgstr ""
 
@@ -2147,6 +2179,7 @@ msgid "Need %s"
 msgstr ""
 
 #: scripts/play_map.gd
+#: scripts/ui/road_event_card.gd
 msgid "Free"
 msgstr ""
 
@@ -4254,10 +4287,6 @@ msgstr "जिज्ञासा चारा"
 #. data/gear.json: tackle_curiosity_lure.about
 msgid "Rare fish bite more often."
 msgstr "दुर्लभ मछलियाँ ज़्यादा बार फँसती हैं।"
-
-#. data/gear.json: camp_bedroll.name
-msgid "Bedroll"
-msgstr "बिस्तरबंद"
 
 #. data/gear.json: camp_bedroll.about
 msgid "A rolled blanket and a fost stone to see by. Better than the bare ground."

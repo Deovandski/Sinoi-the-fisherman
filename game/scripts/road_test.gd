@@ -107,9 +107,7 @@ func _play() -> void:
 		var trip := Travel.find("Sanbi", "Forway")
 		var choices := []
 		for o in RoadNights.options(trip, 0, "merchants", SaveManager.data, "private"):
-			var c: Dictionary = o.duplicate()
-			c["text"] = _night_name(str(o.id))
-			choices.append(c)
+			choices.append(JourneyScreen.night_choice(o, SaveManager.data))
 		card.show_event({"title": tr("Night falls"), "text": tr("Where does Sinoi sleep tonight?")}, choices)
 		card.chosen.connect(func(choice: Dictionary):
 			card.queue_free()
@@ -123,10 +121,6 @@ func _play() -> void:
 	card.show_event(e, choices)
 	card.done.connect(Sound.unscratch, CONNECT_ONE_SHOT)
 	card.chosen.connect(func(choice: Dictionary): _on_choice(card, e, choice), CONNECT_ONE_SHOT)
-
-
-func _night_name(id: String) -> String:
-	return JourneyScreen.option_name(id)
 
 
 func _on_choice(card: RoadEventCard, e: Dictionary, choice: Dictionary) -> void:

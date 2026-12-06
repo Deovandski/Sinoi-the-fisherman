@@ -284,10 +284,7 @@ func _night(i: int, extra: int, slow := 0) -> void:
 	add_child(card)
 	var choices := []
 	for o in options:
-		var c: Dictionary = o.duplicate()
-		c["text"] = _option_name(str(o.id))
-		c["poor"] = int(o.price) > int(_save.get("pearls", 0))
-		choices.append(c)
+		choices.append(night_choice(o, _save))
 	var ask := tr("Where does Sinoi sleep tonight?")
 	if slow > 0:
 		ask += " " + tr("On foot, he stays two nights here.")
@@ -300,10 +297,6 @@ func _night(i: int, extra: int, slow := 0) -> void:
 ## How he travels (Travel.WAYS; issues #279, #282).
 func _way() -> String:
 	return str(_save.play.journey.get("way", Travel.DEFAULT_WAY))
-
-
-func _option_name(id: String) -> String:
-	return option_name(id)
 
 
 ## A night's choice in words (also Debug › Road events').
@@ -324,6 +317,50 @@ static func option_name(id: String) -> String:
 		var words := TranslationServer.translate("Pitch the %s (free)") % TranslationServer.translate(str(gear.get("name", "")))
 		return words + (" " + TranslationServer.translate("by the campfire") if id.ends_with(Inn.FIRE) else "")
 	return TranslationServer.translate(str(Inn.tier(id).get("name", id)))
+
+
+## A night's option as a choice for the card (issue #316): its words, and
+## the icon, short word and what it does for the tile, like the map's place
+## buttons. Also Debug › Road events'.
+static func night_choice(o: Dictionary, save: Dictionary) -> Dictionary:
+	var id := str(o.id)
+	var c: Dictionary = o.duplicate()
+	c["text"] = option_name(id)
+	c["poor"] = int(o.price) > int(save.get("pearls", 0))
+	var look: Array = night_look(id)
+	c["icon"] = HudIcons.icon(look[0])
+	c["caption"] = look[1]
+	var about := ""
+	if _kind(id) == "inn":
+		about = TranslationServer.translate(str(Inn.tier(id).get("about", ""))) + " "
+	var play: Dictionary = save.get("play", {})
+	var wake := Inn.wake_energy(id, Skills.max_energy(save) if not save.is_empty() else 10, int(play.get("energy", 0)))
+	c["about"] = about + TranslationServer.translate("Wake with %d energy.") % wake
+	return c
+
+
+## A night's icon (HudIcons) and its short word on the tile.
+static func night_look(id: String) -> Array:
+	match id:
+		RoadNights.MERCHANTS:
+			return ["campfire", TranslationServer.translate("Merchants")]
+		RoadNights.CAMPFIRE:
+			return ["campfire", TranslationServer.translate("Campfire")]
+		RoadNights.ROUGH:
+			return ["rough", TranslationServer.translate("Rough")]
+		Inn.WAGON:
+			return ["wagon", TranslationServer.translate("Bunk")]
+		Inn.DECK:
+			return ["deck", TranslationServer.translate("Deck")]
+	if id.begins_with(Inn.CAMP):
+		var gear := id.trim_prefix(Inn.CAMP).trim_suffix(Inn.FIRE)
+		match gear:
+			"camp_bedroll":
+				return ["bedroll", TranslationServer.translate("Bedroll")]
+			"camp_fost_pavilion":
+				return ["tent", TranslationServer.translate("Pavilion")]
+		return ["tent", TranslationServer.translate("Tent")]
+	return ["inn", TranslationServer.translate("Inn")]
 
 
 ## What kind of night an option is, for remembering it.

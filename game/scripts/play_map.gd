@@ -650,33 +650,11 @@ func _build_places() -> void:
 
 
 ## A place's button: its icon with a word under it ("Trader", "Sleep";
-## Deovandski, 2026-12-05, issue #282).
+## Deovandski, 2026-12-05, issue #282). The tile is UiParts.icon_tile, the
+## same as the road's night choices (issue #316).
 func _place_button(icon_name: String, name: String, caption: String, action: Callable) -> Button:
-	var b := Button.new()
-	b.custom_minimum_size = Vector2(24, 26)
-	var inside := VBoxContainer.new()
-	inside.set_anchors_preset(Control.PRESET_FULL_RECT)
-	inside.alignment = BoxContainer.ALIGNMENT_CENTER
-	inside.add_theme_constant_override("separation", 0)
-	inside.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var pic := TextureRect.new()
-	pic.texture = HudIcons.icon(icon_name)
-	pic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
-	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	inside.add_child(pic)
-	var word := Label.new()
-	word.text = caption
-	word.add_theme_font_size_override("font_size", 6)
-	word.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	word.clip_text = true
-	word.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	inside.add_child(word)
-	b.add_child(inside)
-	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	b.focus_mode = Control.FOCUS_NONE
-	b.tooltip_text = name
+	var b := UiParts.icon_tile(HudIcons.icon(icon_name), caption, name, action)
 	b.set_meta("place", icon_name)
-	b.pressed.connect(action)
 	Explain.attach(b, func() -> Dictionary: return Explainers.place(icon_name))
 	return b
 
