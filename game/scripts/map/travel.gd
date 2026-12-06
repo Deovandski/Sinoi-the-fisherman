@@ -155,28 +155,117 @@ static func price(trip: Dictionary) -> int:
 	return total
 
 
-## The ways to travel (issue #279): "walk", "wagon", "escort".
-const WAYS := ["walk", "wagon", "escort"]
+## The ways to travel (issue #279, reworked in #282): the Shared Wagon (or
+## Boat), walking, the Private Wagon with its escort, riding his Egua with or
+## without an escort, and a merchant's free ride. places.json travel.ways.
+const WAYS := ["walk", "shared", "private", "ride", "ride_escort", "merchant"]
+const DEFAULT_WAY := "shared"
 
 
-## A way's numbers (places.json travel.ways): {fare, per_circle, encounter_cut, night}.
+## A way's numbers (places.json travel.ways): {fare, per_circle,
+## encounter_cut, escort, bunk, night, inn_discount, extra_night_every,
+## land_only, egua}.
 static func way(id: String) -> Dictionary:
 	_load()
 	return _travel.get("ways", {}).get(id, {"fare": 1.0})
 
 
-## What the trip costs Sinoi going `way_id`: the fare times his Egua's cut
-## (eguas.json) times the way's, plus the way's per-circle extra (an escort's
-## pay). Issue #279.
-static func price_for(save: Dictionary, trip: Dictionary, way_id := "walk") -> int:
+## True for a road or lane out at sea ("water_regions" in places.json): no
+## road inns, campfires or camps there, and the Shared Boat runs it.
+static func is_water(a: String, b: String) -> bool:
+	_load()
+	var regions: Array = _travel.get("water_regions", [])
+	for r in routes():
+		if (str(r.from) == a and str(r.to) == b) or (str(r.from) == b and str(r.to) == a):
+			return regions.has(str(r.get("region", "")))
+	return false
+
+
+## How much of the trip is on the water: "none", "some" or "all".
+static func water(trip: Dictionary) -> String:
+	var wet := 0
+	var legs: Array = trip.get("legs", [])
+	for leg in legs:
+		if is_water(str(leg.from), str(leg.to)):
+			wet += 1
+	return "none" if wet == 0 else ("all" if wet == legs.size() else "some")
+
+
+## The ways Sinoi can pick for `trip`, in the reel's order: without an Egua
+## the Shared Wagon, walking (land only) and the Private Wagon; with one,
+## Ride and Ride with Escort; and a merchant's free ride when one is on offer
+## for this trip (Merchants.offer_for).
+static func ways_for(save: Dictionary, trip: Dictionary) -> Array:
+	var out := []
+	if Egua.owns(save):
+		out.append_array(["ride", "ride_escort"])
+	else:
+		out.append("shared")
+		if water(trip) == "none":
+			out.append("walk")
+		out.append("private")
+	if Merchants.offer_for(save, str(trip.get("to", ""))):
+		out.append("merchant")
+	return out
+
+
+## A way's name for `trip`: wagons become boats on the water.
+static func way_name(id: String, trip := {}) -> String:
+	var wet := water(trip)
+	match id:
+		"walk":
+			return TranslationServer.translate("Walk")
+		"shared":
+			return TranslationServer.translate({"none": "Shared Wagon", "some": "Shared Wagon and Boat", "all": "Shared Boat"}[wet])
+		"private":
+			return TranslationServer.translate({"none": "Private Wagon", "some": "Private Wagon and Boat", "all": "Private Boat"}[wet])
+		"ride":
+			return TranslationServer.translate("Ride")
+		"ride_escort":
+			return TranslationServer.translate("Ride with Escort")
+		"merchant":
+			return TranslationServer.translate("Merchant's Boat") if wet == "all" else TranslationServer.translate("Merchant's Wagon")
+	return id
+
+
+## True when hired adventurers travel with him on this way: trouble can be
+## left to them.
+static func has_escort(id: String) -> bool:
+	return bool(way(id).get("escort", false))
+
+
+## True when he sleeps in a bunk on the way's wagon or boat every night (a
+## merchant's ride with his own Egua has none).
+static func has_bunk(save: Dictionary, id: String) -> bool:
+	if id == "merchant" and Egua.owns(save):
+		return false
+	return bool(way(id).get("bunk", false))
+
+
+## What a road inn costs on this way, as a share of its price.
+static func inn_share(id: String) -> float:
+	return float(way(id).get("inn_discount", 1.0))
+
+
+## Every how many circles walking takes one more night (0: never).
+static func extra_night_every(id: String) -> int:
+	return int(way(id).get("extra_night_every", 0))
+
+
+## What the trip costs Sinoi going `way_id`: the fare times the way's (and,
+## riding, his Egua's cut: eguas.json), plus the way's per-circle extra (an
+## escort's pay). Issues #279 and #282.
+static func price_for(save: Dictionary, trip: Dictionary, way_id := DEFAULT_WAY) -> int:
 	var w := way(way_id)
-	var fare := price(trip) * Egua.fare_factor(save) * float(w.get("fare", 1.0))
+	var fare := price(trip) * float(w.get("fare", 1.0))
+	if bool(w.get("egua", false)):
+		fare *= Egua.fare_factor(save)
 	return roundi(fare) + int(w.get("per_circle", 0)) * int(trip.get("circles", 0))
 
 
-## The chance of an encounter is cut by this much on this way (the wagon's
-## guards) and with an Egua (it's faster).
-static func encounter_cut(save: Dictionary, way_id := "walk") -> float:
+## The chance of an encounter is cut by this much on this way (the guards;
+## below 0 on foot, which adds to it) and with an Egua (it's faster).
+static func encounter_cut(save: Dictionary, way_id := DEFAULT_WAY) -> float:
 	return float(way(way_id).get("encounter_cut", 0.0)) + Egua.encounter_cut(save)
 
 
@@ -206,7 +295,7 @@ static func _read(path: String) -> Dictionary:
 ## pearls: {"ok": true, "trip": ...} or {"ok": false, "reason": "no_route" |
 ## "here" | "pearls" | "off_limits", "trip": ...}. Changes `save`
 ## (SaveManager.data) only when ok.
-static func go(save: Dictionary, to: String, way_id := "walk") -> Dictionary:
+static func go(save: Dictionary, to: String, way_id := DEFAULT_WAY) -> Dictionary:
 	var here := str(save.get("location", start()))
 	if here == to:
 		return {"ok": false, "reason": "here", "trip": {}}
@@ -219,6 +308,8 @@ static func go(save: Dictionary, to: String, way_id := "walk") -> Dictionary:
 	if int(save.get("pearls", 0)) < cost:
 		return {"ok": false, "reason": "pearls", "trip": trip}
 	save["pearls"] = int(save.get("pearls", 0)) - cost
+	if way_id == "merchant":
+		Merchants.use_offer(save)
 	save["location"] = to
 	Achievements.count(save, "circles", int(trip.circles))
 	Achievements.add_to_set(save, "places", to)

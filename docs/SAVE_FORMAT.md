@@ -18,12 +18,12 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 - **Heading from alpha into beta:** prepare to **lock the save format for 1.0**: review every key, remove placeholders and write the final version of this page.
 - **From 1.0 on:** the format is locked; changes must be additive and always migrate (`_migrate()` comes back then, with tests from the 1.0 format on).
 
-## Version 34 (current)
+## Version 35 (current)
 
 ```json
 {
   "format": "sinoi-save",
-  "version": 34,
+  "version": 35,
   "game_version": "0.2",
   "created_at": "2026-11-08T13:00:00",
   "updated_at": "2026-11-08T13:05:12",
@@ -44,6 +44,9 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
     "progress": { "xp": 3, "level": 2, "points": 1, "skills": { "energy": 0, "barter": 0, "sense": 0, "danger": 0 } },
     "journey": {},
     "egua": { "kind": "child" },
+    "hearts": { "Sanbi": 340, "Forway": 120 },
+    "offer": { "at": "Sanbi", "day": 11, "to": "Forway" },
+    "offer_rolled": "Sanbi|11",
     "bag": "canvas",
     "backpack": {
       "size": [6, 7],
@@ -113,7 +116,10 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | `achievements` | object | Achievements (issue #136, `data/achievements.json`): `stats` (counts such as `fish_caught`, `night_caught`, `hash_caught`, `fish_sold`, `bounties`, `circles`, `forway_repaid`, `shark_repaid`, `sapphire_inn`, `slept_outside`; highest values `pearls_held`, `level`, `day`; and the lists `species` and `places`) and `unlocked` (achievement id: the date it was unlocked). A game over keeps it. |
 | `play.game_over` | bool | The loan sharks came: Play shows the game over screen until the player starts again from zero. |
 | `play.progress` | object | Sinoi's `xp` (toward the next level), `level`, unspent skill `points` and `skills` (`energy`, `barter`, `sense` and `danger` points; Danger sense since issue #253). Issue #82, `data/skills.json`. |
-| `play.journey` | object | A trip between towns under way (issue #253, `{}` when none): `from`, `to`, `day` (the day he set out, which fixes every circle's roll, `data/road_events.json`), `at` (the stop he's at: 0 the start, 1 to N the circles), `slips` (encounters slipped past with Danger sense), `nights` (nights slept on the road), `back` (true while he's heading back, issue #260), `walked` (circles walked so far, either way: the next circle's roll is on day `day` + `walked`), `sleep` (the kind of night he picked last: `inn`, `campfire`, `rough`, `wagon` (a bunk in the wagon) or `camp:<camp id>` (his own camp, `+fire` by a campfire), which Hurry picks again), `camp` (`merchants` when the travelling merchants invited him tonight) and `way` (how he travels: `walk`, `wagon` or `escort`, `places.json` `ways`; missing means `walk`, issue #279). `location` becomes where he ends up when he arrives; the Play map resumes the journey until it's done. |
+| `play.journey` | object | A trip between towns under way (issue #253, `{}` when none): `from`, `to`, `day` (the day he set out, which fixes every circle's roll, `data/road_events.json`), `at` (the stop he's at: 0 the start, 1 to N the circles), `slips` (encounters slipped past with Danger sense), `nights` (nights slept on the road), `back` (true while he's heading back, issue #260), `walked` (circles walked so far, either way: the next circle's roll is on day `day` + `walked`), `sleep` (the kind of night he picked last: `inn`, `campfire`, `rough`, `deck` (on deck at sea, issue #282), `wagon` (a bunk on a private or merchant's wagon or boat) or `camp:<camp id>` (his own camp, `+fire` by a campfire), which Hurry picks again), `camp` (`merchants` when the travelling merchants invited him tonight) and `way` (how he travels, `places.json` `ways`: `shared`, `walk`, `private`, `ride`, `ride_escort` or `merchant`; missing means `shared`; issues #279, #282). `location` becomes where he ends up when he arrives; the Play map resumes the journey until it's done. |
+| `play.hearts` | object | Points with each town's merchants (issue #282, `data/merchants.json`): one per pearl of fish sold at its market; every 100 make a heart, up to 10. They never drop. |
+| `play.offer` | object | A free ride merchants offered today (issue #282; `{}` when none): `at` (the town), `day` and `to` (where they're heading). It stands while Sinoi is in that town on that day, and is used up when he takes it. |
+| `play.offer_rolled` | string | The town and day the tavern's offer was last rolled (`"Sanbi|11"`), so it's rolled once a day. |
 | `play.egua` | object | Sinoi's Egua (issue #279, `data/eguas.json`; `{}` when none): `kind`, `child` or `adult`. It cuts every fare, adds its saddlebag rows to the backpack (child 1, adult 2), makes trouble on the road rarer, and costs a pearl each night. Markets sell and buy them back. |
 | `play.bag` | string | The backpack Sinoi has: an id from `bags` in `data/backpack.json` (`woven`, `canvas`, `leather`, `oilskin`, `voyager`). `""` or an unknown id means the first, `woven` (6 x 4). Markets sell the bigger ones. Issue #192. |
 | `play.backpack` | object | The play backpack, as `playtest.backpack` (its `size` always follows `play.bag`, plus the Egua's saddlebag rows); each piece also keeps its catch in `data`: `fish`, `quality`, `size_cm`, `value` (pearls before the market's price), `night`, `place`, `caught_at`. A piece's `item` can also be gear from `data/gear.json` (`rod_…`, `reel_…`, `tackle_…`, `camp_…`, no `data`): what Sinoi carries is what he fishes with, one rod, at most one reel, each tackle once (issue #45); camps (issue #279) can be carried more than once. A new game's backpack starts with the starter rod (`rod_light_pearl`); a save with no rod fishes with it. A young fish's piece is `<fish id>_young` (half the adult's cells) and its `data` has `"young": true`. |
@@ -172,6 +178,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | 29 | `play.backpack` can hold gear (rods, reels, tackle from `data/gear.json`), and a new game's backpack starts with the starter rod in it (issue #45). An older save with no rod fishes with the starter. Fish come young or adult: a young one's backpack piece is `<id>_young`, and its catch-log entry and piece `data` have `"young": true` (missing means adult). |
 | 30 | `play` gains `journey`: a trip between towns takes days and rolls events on the road, and is resumed if the game closes mid-way; `play.progress.skills` gains `danger` (Danger sense). Issue #253. |
 | 31 | `play.journey` gains `back`, `walked`, `sleep` and `camp`: a night at every circle (campfires, road inns, the merchants' campfire) and turning back. Issue #260. |
+| 35 | `play` gains `hearts`, `offer` and `offer_rolled` (merchant friendship and free rides); `play.journey.way` is now `shared`, `walk`, `private`, `ride`, `ride_escort` or `merchant`, and `sleep` can be `deck`. Issue #282. |
 | 34 | `play` gains `egua` (Sinoi's Egua, which adds saddlebag rows to the backpack); `play.journey` gains `way` (walk, wagon or escort) and `sleep` can be `wagon` or `camp:<id>`; the backpack can carry camps (`camp_…`). Issue #279. |
 | 33 | `play.loans.itanema_taken` becomes `threatened`: in 1015 A.G. the sharks only threaten Itanema, and the taking is the game over's ending, as the World Lore has it closer to 1025 (issue #274, option B). A Forway loan lent to pay the sharks has `to_pay_sharks` instead of `ransom`. |
 | 32 | `play.loans.sharks` is keyed by the World Lore's economic regions (`sanbi`, `tolerideme`, `freeish`, `gandew`) instead of the game's old price regions; a loan from a region that's gone is dropped. Issue #268. |

@@ -85,18 +85,13 @@ static func go_fishing() -> Dictionary:
 
 
 static func travel() -> Dictionary:
-	return _card(TranslationServer.translate("Travel"), TranslationServer.translate("Go to this place. It costs money for every circle on the way."))
+	return _card(TranslationServer.translate("Travel"), TranslationServer.translate("Go to this place. Turn the reel to pick how: the kingdom's Shared Wagon (or Shared Boat at sea) for the plain fare, walking for free but slower, a Private Wagon with a bunk and an escort, or, with an Egua, riding it. Sometimes merchants offer a free ride. The fare counts every circle on the way."))
 
 
 ## The road (issue #253): the journey screen's Hurry button and the trip's days.
-## A way to travel (issue #279).
-static func way(id: String) -> Dictionary:
-	match id:
-		"wagon":
-			return _card(TranslationServer.translate("Wagon"), TranslationServer.translate("Ride a merchant wagon. The fare is higher, but Sinoi sleeps in a bunk every night, and the wagon's guards keep some trouble away."))
-		"escort":
-			return _card(TranslationServer.translate("Escort"), TranslationServer.translate("Hire adventurers to travel with Sinoi. They cost a few pearls each circle, and when trouble comes they can handle it, so nothing is lost."))
-	return _card(TranslationServer.translate("Walk"), TranslationServer.translate("Sinoi walks the road himself and pays the plain fare. With an Egua, the fare is lower and trouble is rarer."))
+## Merchant hearts (issue #282).
+static func hearts(place_name: String, hearts: int, chance: float) -> Dictionary:
+	return _card(TranslationServer.translate("Merchant hearts"), TranslationServer.translate("Every pearl of fish Sinoi sells here makes friends with %s's merchants, and every 100 pearls fill a heart, up to 10. Hearts never go away. The more hearts, the likelier the merchants offer him a free ride in town: %d%% a day here now.") % [place_name, roundi(chance * 100.0)])
 
 
 static func road() -> Dictionary:
