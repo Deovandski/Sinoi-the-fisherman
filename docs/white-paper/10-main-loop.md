@@ -357,6 +357,25 @@ Deo, 2026-12-05: "there's too much text on the more magtun, more Sanbi. Fewer Sa
 
 ![Chips: Cruro's pop-up (cloudy and winter rows), Tastyleaf's (rain with the hook, winter), a sensed clear day in the calendar, and the fishing screen.](img/2026-12-05-fish-chips.png)
 
+### The fish pop-up: Sinoi says it (built, [#290](https://github.com/Deovandski/Sinoi-the-fisherman/issues/290))
+
+Deo, 2026-12-05: "Now when the user presses on a fish show a popup explaining about the fish in question." Of the three proposals he picked C: "Sinoi says it!"
+
+- **Tap a fish chip** to open its pop-up (`FishPopup`, `scripts/ui/fish_popup.gd`). A quick press is a tap. A press held past the hold time, or a finger that slides, isn't a tap, so **holding the row** still explains the whole row. Tapping the **hook** chip explains the row too.
+- **Sinoi** stands at the top (his fishing sprite's idle loop) with a speech bubble. He mumbles a line in his Vol. 2 voice that fits the chip: `fish_more`, `fish_fewer`, `fish_none` or `fish_unknown` in `sinoi_lines.json`. His slur is only flavour: every fact is in the card under him.
+- **The card** has:
+  - The fish's 32 px art, its name and where it's found.
+  - Once caught, the Journal's lore teaser.
+  - For a fish only Fish sense covers, the Fish sense line.
+  - One coloured line for every chip row beside it that names the fish ("Winter: fewer bite", "Cloudy today: more bite").
+  - Today's price at that place's market ("Sells here today: 7 to 18"), when the market buys it.
+- **A dark fish** (not caught, and Fish sense doesn't cover it) stays "???" with its silhouette and no price: "Catch it, or grow Fish sense, to learn more."
+- **Journal** opens the Journal scrolled to that fish, with its card ringed in gold, and the Journal's Back comes back. On the fishing screen there's no Journal button, because leaving would end the trip. **Close**, a tap outside, or Back (#108) shuts the pop-up.
+- **Where:** a place's pop-up on the map (priced at that place), the fishing screen and the calendar, which are everywhere the chips are. Other fish pictures (the market, the backpack) don't open it yet.
+- Tests: `test_fish_popup.gd`.
+
+![The fish pop-up: a caught Sanbi on Sanbi's map pop-up, an uncaught Fihi ("???"), a Magatum on the fishing screen (no Journal button), and the Sanbi in Arabic (mirrored; the new words are still English).](img/2026-12-05-fish-popup.png)
+
 ### Sensing the weather ahead (built, #147)
 
 - Fish sense now also senses the weather: each point (and an inn's sense bonus) adds one more day ahead, up to 10 (`forecast_days` and `forecast_max` in `skills.json`). With no points Sinoi only knows today's weather.

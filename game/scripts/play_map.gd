@@ -273,7 +273,10 @@ func _on_picked(id: String) -> void:
 
 
 func _build_popup() -> void:
+	# Out at once (as in _refresh_way): the old place's rows left for a frame
+	# made the pop-up pick its side with twice the content.
 	for child in _box.get_children():
+		_box.remove_child(child)
 		child.queue_free()
 	var place := Travel.place(_selected)
 	# The place's name, with an X at the top right that closes the pop-up
@@ -307,11 +310,16 @@ func _build_popup() -> void:
 	# hold a row for the sentence.
 	var save: Dictionary = SaveManager.data
 	var kind := Weather.at(int(save.play.get("day", 1)), _selected)
-	_box.add_child(FishChips.new(Weather.icon(kind), Weather.changes(kind), save, tr("%s today") % Weather.label(kind), Weather.describe(kind)))
+	# Tap a fish for its pop-up, priced at this place's market (issue #290).
+	var weather_chips := FishChips.new(Weather.icon(kind), Weather.changes(kind), save, tr("%s today") % Weather.label(kind), Weather.describe(kind))
+	weather_chips.place = _selected
+	_box.add_child(weather_chips)
 	var season := Seasons.now(save)
 	var season_changes := Seasons.changes(season)
 	if not (season_changes.more.is_empty() and season_changes.fewer.is_empty() and season_changes.none.is_empty()):
-		_box.add_child(FishChips.new(Seasons.icon(season), season_changes, save, Seasons.label(season), Seasons.describe(season)))
+		var season_chips := FishChips.new(Seasons.icon(season), season_changes, save, Seasons.label(season), Seasons.describe(season))
+		season_chips.place = _selected
+		_box.add_child(season_chips)
 	# Fish sense: the weather of the days ahead (issue #147).
 	var ahead := Skills.forecast(SaveManager.data, _selected)
 	if not ahead.is_empty():
@@ -659,7 +667,11 @@ func _refresh_way() -> void:
 			line += " " + ", ".join(names) + "."
 		_sense_label.text = line
 	_way_note.text = way_note(_way, trip, SaveManager.data)
+	# Out of the box at once: a button only queued to go stayed for a frame
+	# beside the new one, so every turn of the reel made the pop-up 20 px
+	# taller for a frame and it jumped (issue #291, Deo's swipe on SweetLake).
 	for c in _go_box.get_children():
+		_go_box.remove_child(c)
 		c.queue_free()
 	var cost := Travel.price_for(SaveManager.data, trip, _way)
 	var pearls := int(SaveManager.data.get("pearls", 0))

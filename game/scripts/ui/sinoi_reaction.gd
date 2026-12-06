@@ -6,10 +6,20 @@ extends Control
 ## same feet as sinoi.png), drawn at 1x so it stays crisp.
 ##
 ##   box.add_child(SinoiReaction.for_place("Fuhrair"))
+##
+## `sheet` picks another sheet with the same frames, such as the fishing
+## sprite's idle loop for the fish pop-up (issue #290):
+##
+##   var s := SinoiReaction.new(); s.sheet = SinoiReaction.FISHING; s.tag = "idle"
 
 const SHEET := "res://assets/placeholder/characters/sinoi_react"
+const FISHING := "res://assets/placeholder/characters/sinoi"
 
+var sheet := SHEET
 var tag := "scared"
+## When set, the control is this size and the frame stands on its bottom
+## edge (the frames have empty space above his head).
+var fit := Vector2.ZERO
 var _sheet: Sheet
 var _time := 0.0
 
@@ -28,8 +38,8 @@ static func for_place(id: String) -> SinoiReaction:
 
 
 func _ready() -> void:
-	_sheet = Sheet.open(SHEET)
-	custom_minimum_size = _sheet.size if _sheet != null else Vector2(48, 48)
+	_sheet = Sheet.open(sheet)
+	custom_minimum_size = fit if fit != Vector2.ZERO else (_sheet.size if _sheet != null else Vector2(48, 48))
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 
@@ -43,4 +53,6 @@ func _draw() -> void:
 	if _sheet == null or not _sheet.has_tag(tag):
 		return
 	var at := ((size - _sheet.size) / 2.0).floor()
+	if fit != Vector2.ZERO:
+		at.y = size.y - _sheet.size.y
 	_sheet.draw(self, _sheet.frame_at(tag, _time), at)
