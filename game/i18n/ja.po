@@ -1895,14 +1895,10 @@ msgid "Close"
 msgstr "閉じる"
 
 #: scripts/play_map.gd
+#: scripts/trip_screen.gd
 #, c-format
-msgid "%s today. %s"
-msgstr "今日は%s。%s"
-
-#: scripts/play_map.gd
-#, c-format
-msgid "%s: %s"
-msgstr "%s：%s"
+msgid "%s today"
+msgstr ""
 
 #: scripts/play_map.gd
 msgid "Sensed ahead:"
@@ -2646,8 +2642,8 @@ msgstr "%s、%s にて"
 
 #: scripts/ui/calendar_day_panel.gd
 #, c-format
-msgid "Fish sense: %s at %s. %s"
-msgstr "魚の勘：%s、%s にて。%s"
+msgid "Fish sense: %s at %s."
+msgstr ""
 
 #: scripts/ui/calendar_day_panel.gd
 msgid "Still ahead. More Fish sense lets Sinoi feel the weather further ahead."

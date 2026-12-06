@@ -93,9 +93,43 @@ func _init() -> void:
 			if str(Trip.pick("ocean", false, r, "Sanbi", "", season).get("id", "")) == "magatum":
 				counts[season] += 1
 	_check(counts.winter * 2 < counts.summer, "a winter trip brings far fewer Magatum than a summer one (%d vs %d)" % [counts.winter, counts.summer])
+	_test_chips()
+
 	if _failures == 0:
 		print("All weather tests passed.")
 	quit(1 if _failures > 0 else 0)
+
+
+## Weather and seasons as chips (issue #284).
+func _test_chips() -> void:
+	var rain := Weather.changes("rain")
+	var e := Weather.effects("rain")
+	_check(int(rain.fight) == (1 if Weather.difficulty("rain") > 0.001 else (-1 if Weather.difficulty("rain") < -0.001 else 0)), "the weather's fights")
+	for id in rain.more:
+		_check(float(e.bite[id]) > 1.0, "%s bites more in the rain" % id)
+	for id in rain.fewer:
+		_check(float(e.bite[id]) < 1.0, "%s bites less in the rain" % id)
+	var clear := Weather.changes("clear")
+	_check(clear.more.is_empty() and clear.fewer.is_empty() and int(clear.fight) == 0, "clear weather changes nothing")
+	var winter := Seasons.changes("winter")
+	_check(not winter.more.is_empty() and not winter.fewer.is_empty(), "winter changes some fish")
+	for f in FishCatalog.entries():
+		var b := Seasons.bite("winter", f)
+		var where := "more" if b > 1.0 else ("fewer" if b < 1.0 and b > 0.0 else ("none" if b <= 0.0 else ""))
+		_check(where == "" or (winter[where] as Array).has(f.id), "%s is under %s in winter" % [f.id, where])
+	# Dark until caught, or sensed.
+	var save := {"journal": {"sanbi": {"caught": 1}}, "play": {"progress": {"level": 1, "xp": 0, "points": 0, "skills": {"sense": 0}}}}
+	_check(FishChips._known(save, "sanbi") and not FishChips._known(save, "fihi"), "a caught fish shows; an uncaught one is dark")
+	var order: Array = Skills.config().skills.sense.order
+	save.play.progress.skills.sense = 1
+	_check(FishChips._known(save, str(order[0])), "Fish sense shows the fish it covers")
+	_check(not FishChips._known(save, "hash"), "Hash fish stay dark until one's caught or sensed")
+	save.journal["hash_sanbi"] = {"caught": 1}
+	_check(FishChips._known(save, "hash"), "then they show")
+	var row := FishChips.new(Weather.icon("rain"), rain, save, "Rain", Weather.describe("rain"))
+	var chips := row.get_children().filter(func(c): return c is FishChips.Chip).size()
+	_check(chips == rain.more.size() + rain.fewer.size() + rain.none.size() + (1 if int(rain.fight) != 0 else 0), "a chip per change (%d)" % chips)
+	row.free()
 
 
 func _check(ok: bool, label: String) -> void:

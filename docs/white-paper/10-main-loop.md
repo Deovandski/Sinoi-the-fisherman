@@ -334,9 +334,28 @@ Deovandski (2026-12-03): weather changes fishing; some fish are easier, some har
 | Fog | easier (-0.05) | Hash fish, Fihi | | Magatum |
 
 - "Harder" adds to every fight's difficulty, the same way night does. If the weather keeps every fish of that water away, the trip falls back to the usual fish.
-- **Where it shows:** the map's top bar has today's weather icon for where Sinoi is; a place's pop-up says "Storm today. Harder fights. More Sanbi, Hash fish. No Magatum, Karkoi."; the trip's title names it, and the scene shows it (rain streaks, a darker storm with the odd lightning flash, drifting fog, a grey cloudy tint), stopping above the fight box.
+- **Where it shows:** the map's top bar has today's weather icon for where Sinoi is; a place's pop-up shows it as chips (#284; held, it says "Storm today. Harder fights. More Sanbi, Hash fish. No Magatum, Karkoi."); the trip's title names it, and the scene shows it (rain streaks, a darker storm with the odd lightning flash, drifting fog, a grey cloudy tint), stopping above the fight box.
 - The weather follows the seasons (issue #160): see Seasons above.
 - Data: `game/data/weather.json`. Rules: `game/scripts/map/weather.gd`. Drawing: `game/scripts/ui/weather_overlay.gd`. Tests: `test_weather.gd`.
+
+### Weather and season chips (built, [#284](https://github.com/Deovandski/Sinoi-the-fisherman/issues/284))
+
+Deo, 2026-12-05: "there's too much text on the more magtun, more Sanbi. Fewer Sabala. Also, winter info already exists on the bottom so we don't have to say winter again, just have the icon and The icon of a green arrow up or red arrow down and the icon of the fish." He picked option C, chips ("Perfect idea!"), and asked for fish not caught yet to stay dark "unless sinoi sense is high enough", and for the same rows on the other screens.
+
+- **A chip row** (`FishChips`, `scripts/ui/fish_chips.gd`) is the weather or season icon with no word (the bottom bar names them), then a small tile per fish: its 12 px marker with a badge in the corner.
+  - A **green ▲** means more of it, a **red ▼** fewer, and a **grey ✕** none.
+  - A **hook** chip means the weather changes the fights: a red ▲ for harder, a green ▼ for easier.
+  - The "Hash fish" group uses the Hash Sanbi's marker.
+- **Dark until known:** a fish Sinoi hasn't caught is a dark silhouette, unless his Fish sense covers it (`Skills.sensed`, the same order as Fish sense's fish).
+- **Hold a row** (hold to explain, #247) for the full sentence ("Storm today. Harder fights. More Sanbi, Hash fish. No Magatum, Karkoi."). When nothing changes, the row just says "Fish bite as usual." beside the icon.
+- **Where:**
+  - A place's pop-up: today's weather row and the season row, replacing the two sentences.
+  - The fishing screen: both rows at the top left of the scene, across from Fish sense's badges.
+  - The calendar: a day Fish sense reaches shows that day's weather chips.
+  - "Sensed ahead": each day's icon explains itself when held.
+- Rules: `Weather.changes()` and `Seasons.changes()`. Tests: `test_weather.gd`.
+
+![Chips: Cruro's pop-up (cloudy and winter rows), Tastyleaf's (rain with the hook, winter), a sensed clear day in the calendar, and the fishing screen.](img/2026-12-05-fish-chips.png)
 
 ### Sensing the weather ahead (built, #147)
 

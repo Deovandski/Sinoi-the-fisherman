@@ -292,36 +292,16 @@ func _build_popup() -> void:
 		_popup.reset_size()
 		_place_popup.call_deferred()
 		return
-	# Today's weather there, and what it does to the fishing (issue #145).
-	var kind := Weather.at(int(SaveManager.data.play.get("day", 1)), _selected)
-	var sky := HBoxContainer.new()
-	sky.add_theme_constant_override("separation", 3)
-	var pic := TextureRect.new()
-	pic.texture = Weather.icon(kind)
-	pic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
-	pic.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	sky.add_child(pic)
-	var says := _small(tr("%s today. %s") % [Weather.label(kind), Weather.describe(kind)])
-	says.custom_minimum_size.x = POPUP_W - 20
-	says.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	sky.add_child(says)
-	_box.add_child(sky)
-	# The season's fish (issue #160).
-	var season := Seasons.now(SaveManager.data)
-	var season_says := Seasons.describe(season)
-	if season_says != "":
-		var srow := HBoxContainer.new()
-		srow.add_theme_constant_override("separation", 3)
-		var sicon := TextureRect.new()
-		sicon.texture = Seasons.icon(season)
-		sicon.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
-		sicon.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-		srow.add_child(sicon)
-		var stext := _small(tr("%s: %s") % [Seasons.label(season), season_says])
-		stext.custom_minimum_size.x = POPUP_W - 20
-		stext.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		srow.add_child(stext)
-		_box.add_child(srow)
+	# Today's weather there and the season, and what they do to the fishing,
+	# as chips (issues #145, #160, #284): no words, the bottom bar names them;
+	# hold a row for the sentence.
+	var save: Dictionary = SaveManager.data
+	var kind := Weather.at(int(save.play.get("day", 1)), _selected)
+	_box.add_child(FishChips.new(Weather.icon(kind), Weather.changes(kind), save, tr("%s today") % Weather.label(kind), Weather.describe(kind)))
+	var season := Seasons.now(save)
+	var season_changes := Seasons.changes(season)
+	if not (season_changes.more.is_empty() and season_changes.fewer.is_empty() and season_changes.none.is_empty()):
+		_box.add_child(FishChips.new(Seasons.icon(season), season_changes, save, Seasons.label(season), Seasons.describe(season)))
 	# Fish sense: the weather of the days ahead (issue #147).
 	var ahead := Skills.forecast(SaveManager.data, _selected)
 	if not ahead.is_empty():
@@ -339,6 +319,8 @@ func _build_popup() -> void:
 			icon.custom_minimum_size = Vector2(9, 9)
 			icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			icon.tooltip_text = "%s: %s" % [VrakiDate.short(int(f.day)), Weather.label(str(f.kind))]
+			icon.mouse_filter = Control.MOUSE_FILTER_STOP
+			Explain.attach(icon, icon.tooltip_text, Weather.describe(str(f.kind)), Weather.icon(str(f.kind)))
 			row.add_child(icon)
 		_box.add_child(row)
 	if _selected == _map.here:
