@@ -119,3 +119,11 @@ func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
 	# Stamina, bottom left.
 	canvas.draw_rect(Rect2(4, side - 6, 30, 3), Color(0, 0, 0, 0.4))
 	canvas.draw_rect(Rect2(4, side - 6, 30 * stamina, 3), GOLD if stamina >= num("cost", 0.3) else RED)
+
+
+## The touch standard (#333): ahead of the fish while it heads for open water
+## and there's stamina for a throw.
+func targets() -> Array:
+	if not pebbles.is_empty() or stamina < num("cost", 0.3) or heading.y > -0.2 or fish.y > side * 0.55:
+		return []
+	return [{"at": clamp_in_pad(fish + heading * num("speed", 30.0) * FLIGHT, 6.0), "radius": 10.0}]

@@ -106,6 +106,48 @@ func has_autoplay() -> bool:
 	return false
 
 
+## The touch standard (issue #333, white paper chapter 14). A mode's kind
+## comes from data/fight_modes.json; these two say where fingers belong, so
+## the fight box shows it the same way in every mode: red with an arrow
+## when a finger is off, green with a tick when it's on (Follow), a red
+## ring under the finger when it's off (Slide), four corner arrows round
+## each spot to tap (Tap).
+##
+## Where fingers belong right now, in pad space: [{"at": Vector2,
+## "radius": float}]. Follow and Slide modes: one circle per finger they
+## want, left to right. Tap modes: every spot to tap now, the most urgent
+## first. Empty: nothing to point at.
+func targets() -> Array:
+	return []
+
+
+## Whether a finger at `at` is where it should be, and where it should go:
+## {"ok": bool, "to": Vector2}, or {} when the mode has nothing to say.
+## `order` is the finger's place left to right among `count` fingers. By
+## default: its own target when there's one per finger, else the nearest.
+## A mode whose targets aren't circles (a wake, a disc, a slider) overrides it.
+func finger_aim(at: Vector2, order := 0, count := 1) -> Dictionary:
+	return aim_circles(at, targets(), order, count)
+
+
+static func aim_circles(at: Vector2, circles: Array, order := 0, count := 1) -> Dictionary:
+	if circles.is_empty():
+		return {}
+	var pick: Dictionary = circles[order] if count == circles.size() and order < circles.size() else {}
+	if pick.is_empty():
+		for c in circles:
+			if pick.is_empty() or at.distance_to(c.at) < at.distance_to(pick.at):
+				pick = c
+	return {"ok": at.distance_to(pick.at) <= float(pick.radius), "to": pick.at}
+
+
+## Where a finger should go to land on a rectangle (a slider strip): ok when
+## it's on it (with a little slack), else the nearest point of it.
+static func aim_rect(at: Vector2, rect: Rect2, slack := 4.0) -> Dictionary:
+	var to := Vector2(clampf(at.x, rect.position.x, rect.end.x), clampf(at.y, rect.position.y, rect.end.y))
+	return {"ok": rect.grow(slack).has_point(at), "to": to}
+
+
 ## Draw the mode in the box. `shadow` is always true now (the full
 ## picture): it's left from the two-box layout, where the box under the
 ## fingers only showed light outlines.

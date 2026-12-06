@@ -193,3 +193,11 @@ func _draw_pad(canvas: CanvasItem, shadow: bool) -> void:
 	canvas.draw_rect(t_meter, Color(1, 1, 1, 0.12))
 	canvas.draw_rect(Rect2(t_meter.position.x, t_meter.end.y - t_meter.size.y * tension, t_meter.size.x, t_meter.size.y * tension), RED.lerp(GOLD, 1.0 - tension))
 	text(canvas, Vector2(side - 6, 4), "T", Color(1, 1, 1, 0.6), 6)
+
+
+## The touch standard (#333): anywhere on the disc's track; off it, the
+## arrow points at the middle of the track.
+func finger_aim(at: Vector2, _order := 0, _count := 1) -> Dictionary:
+	var c := center()
+	var dir := (at - c).normalized() if at != c else Vector2.UP
+	return {"ok": on_track(at), "to": c + dir * (inner_radius() + outer_radius()) / 2.0}

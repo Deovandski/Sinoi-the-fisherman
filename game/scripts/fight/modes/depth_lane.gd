@@ -73,3 +73,9 @@ func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
 	var p := Vector2(side * LURE_X, lure_y)
 	canvas.draw_line(Vector2(p.x, 0), p, Color(1, 1, 1, 0.25), 1.0)
 	canvas.draw_circle(p, 3.0, GREEN if _on else GOLD)
+
+
+## The touch standard (#333): the finger's height belongs on the lane.
+func finger_aim(at: Vector2, _order := 0, _count := 1) -> Dictionary:
+	var want := lane_y(world_x(side * LURE_X))
+	return {"ok": absf(at.y - want) <= width() / 2.0, "to": Vector2(at.x, want)}

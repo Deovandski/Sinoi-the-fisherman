@@ -101,3 +101,15 @@ func _draw_pad(canvas: CanvasItem, shadow: bool) -> void:
 			canvas.draw_rect(rect, color, false, 1.0)
 		else:
 			canvas.draw_rect(rect, Color(color, 0.5), false, 1.0)
+
+
+## The touch standard (#333): one square per finger, left to right; a lone
+## finger is aimed at the nearer square.
+func targets() -> Array:
+	var reach := num("half", 10.0) + 3.0
+	return [{"at": boxes[0], "radius": reach}, {"at": boxes[1], "radius": reach}]
+
+
+func finger_aim(at: Vector2, order := 0, count := 1) -> Dictionary:
+	var i := order if count == 2 else (0 if at.distance_to(boxes[0]) <= at.distance_to(boxes[1]) else 1)
+	return {"ok": _inside(at, i), "to": boxes[i]}

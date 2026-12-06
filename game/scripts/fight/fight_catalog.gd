@@ -51,6 +51,15 @@ static func gap(id: String) -> float:
 	return clampf(float(e.get("gap", box_gap())), 0.0, box_gap()) if not e.is_empty() else box_gap()
 
 
+## The kind of touch mode `id` is (issue #333, white paper chapter 14):
+## "follow", "slide", "tap", "timing", "swipe" or "shake" ("" if unknown).
+static func kind(id: String) -> String:
+	return str(entry(id).get("kind", ""))
+
+
+const KINDS := ["follow", "slide", "tap", "timing", "swipe", "shake"]
+
+
 static func entry(id: String) -> Dictionary:
 	for e in entries():
 		if e.id == id:

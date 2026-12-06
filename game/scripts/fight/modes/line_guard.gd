@@ -71,17 +71,8 @@ func has_autoplay() -> bool:
 
 ## Puts the net between the bobber and the nearest piece heading for it.
 func autoplay(delta: float) -> Dictionary:
-	var b := bobber()
-	var target := b + Vector2(0, -30)
-	var nearest := INF
-	for pc in pieces:
-		if pc.hit or pc.p.y > b.y:
-			continue
-		var d: float = pc.p.distance_to(b)
-		if d < nearest and absf(pc.p.x - b.x) < 30.0:
-			nearest = d
-			var side_dir := -1.0 if pc.p.x > b.x else 1.0
-			target = pc.p + Vector2(side_dir * (pc.r + net_r() - 2.0), 4.0)
+	var spot: Variant = _guard_spot()
+	var target: Vector2 = spot if spot != null else bobber() + Vector2(0, -30)
 	_bot_target = _bot_target.move_toward(target, delta * 220.0)
 	return {"fingers": {0: _bot_target}}
 
@@ -106,3 +97,48 @@ func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
 	var c := net_r() * 0.6
 	canvas.draw_line(hand + Vector2(-c, -c), hand + Vector2(c, c), Color(GOLD, 0.5), 1.0)
 	canvas.draw_line(hand + Vector2(c, -c), hand + Vector2(-c, c), Color(GOLD, 0.5), 1.0)
+
+
+## The touch standard (#333): only while a piece is heading for the bobber,
+## the net belongs between them: right anywhere across its way down.
+func targets() -> Array:
+	var spot: Variant = _guard_spot()
+	if spot == null:
+		return []
+	return [{"at": spot, "radius": net_r() + 4.0}]
+
+
+func finger_aim(at: Vector2, _order := 0, _count := 1) -> Dictionary:
+	var pc: Variant = _threat()
+	if pc == null:
+		return {}
+	var b := bobber()
+	var way: Vector2 = b - pc.p
+	var u := clampf((at - pc.p).dot(way) / maxf(way.length_squared(), 0.001), 0.0, 1.0)
+	var blocks: bool = at.distance_to(pc.p + way * u) <= net_r() + float(pc.r) + 2.0 or at.distance_to(pc.p) <= net_r() + float(pc.r) + 4.0
+	return {"ok": blocks, "to": _guard_spot()}
+
+
+## The nearest piece heading for the bobber, or null.
+func _threat() -> Variant:
+	var b := bobber()
+	var found: Variant = null
+	var nearest := INF
+	for pc in pieces:
+		if pc.hit or pc.p.y > b.y:
+			continue
+		var d: float = pc.p.distance_to(b)
+		if d < nearest and absf(pc.p.x - b.x) < 30.0:
+			nearest = d
+			found = pc
+	return found
+
+
+## Where the net should be: beside the nearest piece heading for the
+## bobber, on the bobber's side; null when nothing is.
+func _guard_spot() -> Variant:
+	var pc: Variant = _threat()
+	if pc == null:
+		return null
+	var side_dir := -1.0 if pc.p.x > bobber().x else 1.0
+	return pc.p + Vector2(side_dir * (pc.r + net_r() - 2.0), 4.0)

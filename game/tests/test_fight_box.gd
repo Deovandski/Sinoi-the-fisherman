@@ -147,8 +147,8 @@ func _test_seasons() -> void:
 	stage.queue_free()
 
 
-## Two fingers take their colours left to right, whichever touched first, so
-## Twin Drift's gold square on the left always has the gold ring (issue #242).
+## Two fingers are ordered left to right, whichever touched first, so Twin
+## Drift aims the left finger at its left (gold) square (issues #242, #333).
 func _test_finger_colours() -> void:
 	var stage := _stage("twin_drift")
 	var box := stage.box_rect()
@@ -157,7 +157,7 @@ func _test_finger_colours() -> void:
 	_press(stage, Vector2(box.end.x - 20.0, y), 0)    # the right finger first
 	_press(stage, Vector2(box.position.x + 20.0, y), 1)
 	var order := stage.fingers_left_to_right()
-	_check(order.size() == 2 and int(order[0]) == 1 and int(order[1]) == 0, "the left finger comes first, and so takes gold (got %s)" % str(order))
+	_check(order.size() == 2 and int(order[0]) == 1 and int(order[1]) == 0, "the left finger comes first, and so is aimed at the gold square (got %s)" % str(order))
 	stage.queue_free()
 
 
