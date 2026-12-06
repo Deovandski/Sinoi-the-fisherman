@@ -63,10 +63,7 @@ The Vraki campaign's [route table](https://github.com/Deovandski/Vraki-West-Marc
 
 [#279](https://github.com/Deovandski/Sinoi-the-fisherman/issues/279); the idea came from **a friend of Deovandski's, while playtesting in a bar**. Deo's answers, 2026-12-05: "use lore prices. Let's also offer Sinoi the option to travel by wagon, have an adventurer scort", "add backpack slot too. Makes sense for the price", "egua often also travels on boat with people", "Let have overall maintenance cost per day of one pearl … If the user has an egua reduce the random events by 5%", "the user could buy multiple times if they want … I do want you to implement different types of camps", "on Forway and kingdoms … the ones from the lore everywhere else you can increase a bit and add some random Factor on the price".
 
-- **Three ways to travel**, picked in the place's pop-up under the trip (`places.json` › `travel.ways`):
-  - **Walk**: the plain fare.
-  - **Wagon**: a merchant wagon, 1.6 times the fare. A free bunk every night (wakes him with at least 55% energy), and its guards take 3% off the chance of trouble at every circle.
-  - **Escort**: hired adventurers, 8 pearls a circle on top of the fare. When trouble comes, the card has one more choice, **Leave it to the escort**: nothing is lost (the event's good side isn't won either). The forecast still shows what's ahead.
+- **Three ways to travel** (#279), reworked in [#282](https://github.com/Deovandski/Sinoi-the-fisherman/issues/282): see [Ways to travel v2](#ways-to-travel-v2-shared-wagons-merchant-hearts-and-free-rides) below. #279 had **Walk** (the plain fare), **Wagon** (1.6 times the fare, a bunk every night, 3% less trouble) and **Escort** (8 pearls a circle; **Leave it to the escort** on any trouble, nothing lost, the event's good side not won either).
 - **Eguas** (World Lore, Fauna.md and Economy.md: a heavy horse with a hippo's head, the foundation of trade across the four kingdoms; they walk on water and travel on boats with people, the series' Vol. 4, so sea routes count too). Every market has an **Eguas** stall; Sinoi has one at a time (`eguas.json`, `Egua` in `scripts/map/egua.gd`):
 
   | | Price (the lore's) | Fare | Saddlebags | |
@@ -93,6 +90,44 @@ The Vraki campaign's [route table](https://github.com/Deovandski/Vraki-West-Marc
 - Every number but the Egua prices, the 5% and the pearl a night is Claude's first guess, to tune by playing. Save version 34: `play.egua`, and `play.journey.way`.
 
 ![Camps and Eguas: the place's pop-up walking and on a wagon (with a child Egua, so half the fare), the Camps stall, the Eguas stall at Sanbi's stable, and at Cruro, dearer.](img/2026-12-05-tents-eguas.png)
+
+## Ways to travel v2: Shared Wagons, merchant hearts and free rides
+
+[#282](https://github.com/Deovandski/Sinoi-the-fisherman/issues/282). These are Deo's words, 2026-12-05:
+
+> Instead of walk, have "Public Wagon" or whatever the name for the public transport the kingdom offers. See Vol 2. Then there's private Wagon that comes with escort. Have on city rolls random events where Sinoi would get a free ride to X place as he overhears a merchants travelling to X on bar. And he can also get free rides by selling more to merchants and build friendships … Like Star few Valley by having the heart system … Then if Sinoi buys his Egua, then the options became "Ride" and "Ride with Escort" and the merchant option would basically offer free "ride with escort" plus cheaper stays.
+
+His answers on the issue added more. Use "Shared Boat" on the water, and the water paths (like Triangle's) have no inns. Add a free but slower Walk with more trouble. Hearts stay generic, tied to each city, with an overview in the Journal and the hearts shown on the merchant store. The merchants' campfire on the road offers rides too. The picker is option A, the reel.
+
+- **The lore.** The series' Vol. 2 (*Lab Soreno*) calls it a **Shared Wagon**: kingdom-funded stops, a company's name on the side (*Pamto's Shared Wagon*), one passing every day. Out at sea it's the **Shared Boat**.
+- **The ways** (`places.json` › `travel.ways`; `Travel.ways_for`):
+
+  | Sinoi has | Way | Fare | What he gets |
+  | --- | --- | --- | --- |
+  | no Egua | **Shared Wagon / Boat** | the plain fare | Nights at road inns, campfires, his camp or rough; on deck at sea |
+  | no Egua, land only | **Walk** | free | Every other circle takes an extra night (paid again, or slept rough), and 5% more trouble at every circle |
+  | no Egua | **Private Wagon / Boat** | 1.6× the fare + 8 pearls a circle | A bunk every night (≥55% energy), guards (3% less trouble) and an escort (*Leave it to the escort*) |
+  | an Egua | **Ride** | the Egua's fare (child half, adult free) | 5% less trouble, a head start in land games |
+  | an Egua | **Ride with Escort** | the Egua's fare + 8 pearls a circle | The above, plus the escort |
+  | an offer | **Merchant's Wagon** | free | The escort, guards and road inns at half price; a bunk too, without an Egua |
+
+- **Out at sea** (`water_regions`: the Sea & Islands lanes) there are no road inns, campfires or room to pitch a camp. Sinoi sleeps **on deck** (≥35% energy), or in his bunk on a private or merchant's boat. A trip that's all water calls the ways boats, and a mixed one says "Shared Wagon and Boat".
+- **Merchant hearts** (`merchants.json`, `Merchants` in `scripts/map/merchants.gd`), as in Stardew Valley:
+  - Every pearl of fish sold at a town's market is a point with its merchants. 100 points make a heart, up to 10, and hearts never drop.
+  - **Where they show:** a row under the market's title (hold it for the explainer), "+♥" after a deal that fills one, and the Journal's new **Merchants** page. That page lists every market town with its hearts, the pearls to the next one and the free-ride odds there.
+- **Overheard at the tavern.**
+  - Each new day Sinoi starts in a town, there's a **5% + 3% per heart** chance (35% at 10 hearts) that he overhears merchants heading to a neighbouring place, never an off-limits one. It's rolled from the place and the day, like the weather.
+  - A card offers **Ride along**, which opens the reel on the Merchant's Wagon, or **Not now**, which keeps the offer on the reel for the rest of the day.
+- **At the merchants' campfire.** After a night at the travelling merchants' campfire (a road event), there's a **20% + 3% per heart** chance (hearts with the place he's heading to) that they offer him the rest of the way. Taking it makes the trip a Merchant's Wagon from then on.
+- **The picker** is a **reel**, ported from Deovandski/Deovandski's ReelPicker laid flat (as its ThemeGallery does on the Photographer tab): `scripts/ui/reel_picker.gd`, a reusable component.
+  - One card is in view with slivers of its neighbours. Drag, swipe or tap ‹ › and it snaps.
+  - Each card has a little looping pixel scene (`TravelScene`): wheels turning, the Egua trotting, the escort walking, Sinoi walking with his rod, the boat bobbing, hearts floating up from the merchants' wagon. Then come the name, the fare and what the way gives.
+  - It sits under a yellow separator titled **Travel here**, as "Go fishing nearby" does, and the nights, the Danger sense line and the Travel button follow the picked card.
+- **The town's buttons** have a word under each icon: Market, Trader, Sleep, Embassy, Loans.
+- **The way there** reads **Cruro ›››› Tastyleaf**, with the map's own marching chevrons on a dark lane between the stops (`RouteChevrons`). The count moves to the next line: "5 circles · 5 nights on the road".
+- Save version 35: `play.hearts`, `play.offer`, `play.offer_rolled`. Every number but Deo's is Claude's first guess, to tune by playing.
+
+![Ways to travel v2: Cruro's buttons with their words; the reel at Cruro (Shared Wagon, Private Wagon); walking to Waterfall; the Shared Boat to Endlessfog; a Merchant's Wagon to Forway; the tavern's offer; riding a child Egua; the market's hearts; the Journal's Merchants page.](img/2026-12-05-ways-v2.png)
 
 ## Where places sit (map scan)
 

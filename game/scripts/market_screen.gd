@@ -32,6 +32,7 @@ var _all: Button
 var _deal: Button
 var _shown := {}              # the piece the chips are about (a gear stall)
 var _help: Button             # the ? box
+var _hearts_box: HBoxContainer  # Sinoi's hearts with this town's merchants (issue #282)
 
 
 func _ready() -> void:
@@ -70,6 +71,16 @@ func _ready() -> void:
 	top.add_child(title)
 	_purse = Money.new(0, 8, Color("ffd166"))
 	top.add_child(_purse)
+
+	# His hearts with this town's merchants (issue #282): hold for how they
+	# fill and what they're for.
+	_hearts_box = HBoxContainer.new()
+	_hearts_box.add_theme_constant_override("separation", 3)
+	_hearts_box.mouse_filter = Control.MOUSE_FILTER_STOP
+	column.add_child(_hearts_box)
+	_show_hearts()
+	Explain.attach(_hearts_box, func() -> Dictionary:
+		return Explainers.hearts(tr(str(Travel.place(_place).get("name", _place))), Merchants.hearts(_save, _place), Merchants.town_chance(_save, _place)))
 
 	# The stalls, as icons (like the place pop-up's buttons).
 	var tabs := HBoxContainer.new()
@@ -621,8 +632,23 @@ func _on_deal() -> void:
 	_shown_after_deal(out, had, bought)
 
 
+## The merchants' hearts row.
+func _show_hearts() -> void:
+	for c in _hearts_box.get_children():
+		c.queue_free()
+	var label := UiParts.small_label(Color("c0cbdc"))
+	label.text = tr("Merchants")
+	_hearts_box.add_child(label)
+	_hearts_box.add_child(HeartRow.new(Merchants.hearts(_save, _place), Merchants.max_hearts()))
+
+
 ## What the deal did, on the line under the backpack.
 func _shown_after_deal(out: Dictionary, had: Dictionary, bought: Array) -> void:
+	_show_hearts()
+	if int(out.get("hearts", 0)) > 0:
+		Sound.play("fanfare")
+		_say(tr("+♥ The merchants here like Sinoi more: %d of %d hearts.") % [Merchants.hearts(_save, _place), Merchants.max_hearts()], Color("ff8fa8"))
+		return
 	if int(out.forway) > 0:
 		_clear_info()
 		_info.add_child(Money.text(tr("Sold for %s; Forway took %s."), [int(out.earned), int(out.forway)], 7, Color("ffd166"), false))

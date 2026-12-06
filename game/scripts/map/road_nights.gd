@@ -11,7 +11,10 @@ extends RefCounted
 ##   mostly pearl inns, a few amethyst or aquamarine at a markup;
 ## - the travelling merchants' campfire, when that event invited him: free,
 ##   as good as an amethyst inn;
-## - rough, anywhere.
+## - rough, anywhere on land;
+## - on deck, out at sea (issue #282: no inns, campfires or camps there).
+## A private or merchant's wagon (or boat) gives him a bunk every night, and
+## on a merchant's ride road inns cost less (Travel.inn_share).
 ## Where the road inns stand never changes, whichever way he walks the road.
 ## Numbers: inns.json "road".
 ##
@@ -21,13 +24,14 @@ extends RefCounted
 const ROUGH := Inn.ROUGH
 const CAMPFIRE := Inn.CAMPFIRE
 const MERCHANTS := Inn.MERCHANTS
+const DECK := Inn.DECK
 
 
 ## The road inn at circle `k` (0-based, counted from `a`) of the road from
 ## `a` to `b`: an inn tier id, or "" for none.
 static func inn_on(a: String, b: String, k: int) -> String:
 	var r := _route(a, b)
-	if r.is_empty():
+	if r.is_empty() or Travel.is_water(a, b):   # no inns out at sea (issue #282)
 		return ""
 	var n := int(r.circles)
 	var ck := k if str(r.from) == a else n - 1 - k   # counted the way routes.json lists the road
@@ -68,17 +72,22 @@ static func price(id: String) -> int:
 
 ## Tonight's choices after circle `i` of `trip`, best first: [{"id", "price"}].
 ## `camp` is "merchants" when that event invited him tonight. `save` adds his
-## best camp from the backpack and, on a wagon, its bunk (issue #279).
-static func options(trip: Dictionary, i: int, camp := "", save := {}, way_id := "walk") -> Array:
+## best camp from the backpack (issue #279) and the way's bunk (issue #282);
+## out at sea there's only the bunk or the deck.
+static func options(trip: Dictionary, i: int, camp := "", save := {}, way_id := Travel.DEFAULT_WAY) -> Array:
 	var out := []
-	if camp == MERCHANTS:
+	var leg := RoadEvents.leg_at(trip, i)
+	var at_sea := not leg.is_empty() and Travel.is_water(str(leg.from), str(leg.to))
+	if camp == MERCHANTS and not at_sea:
 		out.append({"id": MERCHANTS, "price": 0})
-	if way_id == "wagon":
+	if Travel.has_bunk(save, way_id):
 		out.append({"id": Inn.WAGON, "price": 0})
+	if at_sea:
+		out.append({"id": DECK, "price": 0})
+		return out
 	var inn := inn_at(trip, i)
 	if inn != "":
-		out.append({"id": inn, "price": price(inn)})
-	var leg := RoadEvents.leg_at(trip, i)
+		out.append({"id": inn, "price": roundi(price(inn) * Travel.inn_share(way_id))})
 	var fire := not leg.is_empty() and Travel.is_main_road(str(leg.from), str(leg.to))
 	if not save.is_empty():
 		var best := Gear.best_camp(Bags.backpack(save.play))

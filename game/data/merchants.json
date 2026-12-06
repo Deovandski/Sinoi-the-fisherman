@@ -1,0 +1,7 @@
+{
+	"_about": "Merchant friendship and free rides (issue #282; Deovandski, 2026-12-05: 'Have on city rolls random events where Sinoi would get a free ride to X place as he overhears a merchants travelling to X on bar. And he can also get free rides by selling more to merchants and build friendships (build the system to show that. Like Star few Valley by having the heart system.) it increases the odds for free ride'; 'Keep generic. Hearts are tied to each city/kingdom. Add all info to the Journal so the player can see an overview there. Also add the hearts on the merchant store'; the travelling merchants' campfire on the road can offer a ride too, 'yes! That's a nice random event'). Every pearl of fish Sinoi sells at a place's market is a point with that place's merchants; 'points_per_heart' points make a heart, up to 'max_hearts' (Stardew Valley's friendship hearts; they never drop: active play only). 'town': each new day he starts in a town, the chance that he overhears merchants heading to a neighbouring place and offering him a free ride: 'chance' plus 'per_heart' for each heart with that town's merchants. 'campfire': the travelling merchants' campfire on the road (a road event) can offer him the rest of the way: 'chance' plus 'per_heart' for each heart with the merchants of the place he's heading to. A ride is the 'merchant' way (places.json travel.ways). Every number is Claude's first guess.",
+	"points_per_heart": 100,
+	"max_hearts": 10,
+	"town": {"chance": 0.05, "per_heart": 0.03},
+	"campfire": {"chance": 0.2, "per_heart": 0.03}
+}

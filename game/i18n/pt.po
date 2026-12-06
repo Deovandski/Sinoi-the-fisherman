@@ -1189,9 +1189,49 @@ msgid "PAPA!"
 msgstr "PAPAI!"
 
 #: scripts/journal_screen.gd
+#: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
+msgid "Fish"
+msgstr "Peixes"
+
+#: scripts/journal_screen.gd
+#: scripts/market_screen.gd
+msgid "Merchants"
+msgstr ""
+
+#: scripts/journal_screen.gd
 #, c-format
 msgid "%d of %d fish found - %d caught in all"
 msgstr "%d de %d peixes descobertos - %d pescados no total"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "%d hearts with merchants in %d towns"
+msgstr ""
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Selling fish in a town makes friends with its merchants: every %d pearls fill a heart. More hearts, more free rides offered at the tavern."
+msgstr ""
+
+#: scripts/journal_screen.gd
+#: scripts/ui/explainers.gd
+msgid "Here"
+msgstr "Aqui"
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "%d of %d pearls to the next heart."
+msgstr ""
+
+#: scripts/journal_screen.gd
+msgid "Every heart filled."
+msgstr ""
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Free ride offered: %d%% a day."
+msgstr ""
 
 #: scripts/journal_screen.gd
 #, c-format
@@ -1285,13 +1325,17 @@ msgstr "Sinoi segue para %s."
 
 #: scripts/journey_screen.gd
 #: scripts/road_test.gd
-msgid "Night falls"
-msgstr "A noite cai"
+msgid "Where does Sinoi sleep tonight?"
+msgstr "Onde Sinoi dorme esta noite?"
+
+#: scripts/journey_screen.gd
+msgid "On foot, he stays two nights here."
+msgstr ""
 
 #: scripts/journey_screen.gd
 #: scripts/road_test.gd
-msgid "Where does Sinoi sleep tonight?"
-msgstr "Onde Sinoi dorme esta noite?"
+msgid "Night falls"
+msgstr "A noite cai"
 
 #: scripts/journey_screen.gd
 msgid "The merchants' campfire (free)"
@@ -1306,8 +1350,12 @@ msgid "Sleep rough (free)"
 msgstr "Dormir ao relento (grátis)"
 
 #: scripts/journey_screen.gd
-msgid "A bunk in the wagon (free)"
-msgstr "Um beliche na carroça (grátis)"
+msgid "A bunk on board (free)"
+msgstr ""
+
+#: scripts/journey_screen.gd
+msgid "Sleep on deck (free)"
+msgstr ""
 
 #: scripts/journey_screen.gd
 #, c-format
@@ -1317,6 +1365,28 @@ msgstr "Armar o %s (grátis)"
 #: scripts/journey_screen.gd
 msgid "by the campfire"
 msgstr "perto da fogueira"
+
+#: scripts/journey_screen.gd
+msgid "The merchants' offer"
+msgstr ""
+
+#: scripts/journey_screen.gd
+#, c-format
+msgid "Over breakfast, the merchants say they're heading to %s too. There's room on their wagon for the rest of the way."
+msgstr ""
+
+#: scripts/journey_screen.gd
+#: scripts/play_map.gd
+msgid "Ride along"
+msgstr ""
+
+#: scripts/journey_screen.gd
+msgid "Thanks, but no"
+msgstr ""
+
+#: scripts/journey_screen.gd
+msgid "Sinoi rides the rest of the way with the merchants."
+msgstr ""
 
 #: scripts/journey_screen.gd
 msgid "A night of stew and songs with the merchants."
@@ -1331,8 +1401,12 @@ msgid "A night on the road under the stars."
 msgstr "Uma noite na estrada sob as estrelas."
 
 #: scripts/journey_screen.gd
-msgid "A night in the wagon, rocking gently."
-msgstr "Uma noite na carroça, balançando de leve."
+msgid "A night in a bunk, rocking gently."
+msgstr ""
+
+#: scripts/journey_screen.gd
+msgid "A night on deck under the stars."
+msgstr ""
 
 #: scripts/journey_screen.gd
 msgid "A night in his own camp."
@@ -1549,6 +1623,26 @@ msgid "Too dangerous for Sinoi. He'll never go there."
 msgstr "Perigoso demais para Sinoi. Ele nunca vai lá."
 
 #: scripts/map/travel.gd
+msgid "Walk"
+msgstr "A pé"
+
+#: scripts/map/travel.gd
+msgid "Ride"
+msgstr ""
+
+#: scripts/map/travel.gd
+msgid "Ride with Escort"
+msgstr ""
+
+#: scripts/map/travel.gd
+msgid "Merchant's Boat"
+msgstr ""
+
+#: scripts/map/travel.gd
+msgid "Merchant's Wagon"
+msgstr ""
+
+#: scripts/map/travel.gd
 msgid "Shore"
 msgstr "Margem"
 
@@ -1628,11 +1722,6 @@ msgstr "Todos os peixes"
 #, c-format
 msgid "Sell: %s"
 msgstr "Vender: %s"
-
-#: scripts/market_screen.gd
-#: scripts/ui/explainers.gd
-msgid "Fish"
-msgstr "Peixes"
 
 #: scripts/market_screen.gd
 #: scripts/ui/explainers.gd
@@ -1756,6 +1845,11 @@ msgstr[1] "Vender %d peixes: %s"
 
 #: scripts/market_screen.gd
 #, c-format
+msgid "+♥ The merchants here like Sinoi more: %d of %d hearts."
+msgstr ""
+
+#: scripts/market_screen.gd
+#, c-format
 msgid "Sold for %s; Forway took %s."
 msgstr "Vendido por %s; Forway ficou com %s."
 
@@ -1783,6 +1877,26 @@ msgstr "Nível %d"
 #: scripts/play_map.gd
 msgid "Today's weather here"
 msgstr "O tempo aqui hoje"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "At the tavern, Sinoi overhears merchants heading to %s. They have room on their wagon, and they'd take him along for free."
+msgstr ""
+
+#: scripts/play_map.gd
+#, c-format
+msgid "(%d heart with the merchants here.)"
+msgid_plural "(%d hearts with the merchants here.)"
+msgstr[0] ""
+msgstr[1] ""
+
+#: scripts/play_map.gd
+msgid "Overheard at the tavern"
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Not now"
+msgstr ""
 
 #: scripts/play_map.gd
 msgid "Close"
@@ -1903,9 +2017,17 @@ msgid "Market: buys Hash fish, and pays extra"
 msgstr "Mercado: compra peixes Hash, e paga a mais"
 
 #: scripts/play_map.gd
+msgid "Trader"
+msgstr ""
+
+#: scripts/play_map.gd
 #: scripts/ui/explainers.gd
 msgid "Inn"
 msgstr "Pousada"
+
+#: scripts/play_map.gd
+msgid "Embassy"
+msgstr ""
 
 #: scripts/play_map.gd
 msgid "Forway embassy: closed on Forrday"
@@ -1918,8 +2040,26 @@ msgid "Loan shark"
 msgstr "Agiota"
 
 #: scripts/play_map.gd
+msgid "Loans"
+msgstr ""
+
+#: scripts/play_map.gd
 msgid "No way there from here."
 msgstr "Não há caminho daqui até lá."
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "Fishing: %s"
+msgstr "Pesca: %s"
+
+#: scripts/play_map.gd
+msgid "Nothing to fish there yet."
+msgstr "Ainda não há o que pescar lá."
+
+#: scripts/play_map.gd
+msgid "Travel here"
+msgstr ""
 
 #: scripts/play_map.gd
 #: scripts/world_map.gd
@@ -1950,12 +2090,66 @@ msgstr[1] "Sentido de perigo: %d encontros no caminho."
 #: scripts/play_map.gd
 #: scripts/world_map.gd
 #, c-format
-msgid "Fishing: %s"
-msgstr "Pesca: %s"
+msgid "Travel: %s"
+msgstr "Viajar: %s"
 
 #: scripts/play_map.gd
-msgid "Nothing to fish there yet."
-msgstr "Ainda não há o que pescar lá."
+msgid "Travel: free"
+msgstr ""
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "Need %s (you have %s)"
+msgstr "Precisa de %s (você tem %s)"
+
+#: scripts/play_map.gd
+msgid "Free"
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Free, but slower, and more trouble."
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Sleep on deck."
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Inns, campfires or his camp."
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "A bunk every night. An escort."
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Faster: less trouble."
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Less trouble. An escort."
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "An escort. Road inns at half price."
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "On foot: no fare, but every other circle takes an extra night, and trouble finds him more often."
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "The kingdom's Shared Boat: the plain fare. There are no inns out at sea."
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "The kingdom's Shared Wagon: the plain fare, and he sleeps where it stops."
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Dearer, with a bunk every night, guards, and an escort who handles any trouble."
+msgstr ""
 
 #: scripts/play_map.gd
 msgid "His Egua halves the fare."
@@ -1966,39 +2160,12 @@ msgid "His Egua carries him for free."
 msgstr "A Egua dele o leva de graça."
 
 #: scripts/play_map.gd
-#: scripts/world_map.gd
-#, c-format
-msgid "Travel: %s"
-msgstr "Viajar: %s"
+msgid "The escort handles any trouble."
+msgstr ""
 
 #: scripts/play_map.gd
-#: scripts/world_map.gd
-#, c-format
-msgid "Need %s (you have %s)"
-msgstr "Precisa de %s (você tem %s)"
-
-#: scripts/play_map.gd
-#: scripts/ui/explainers.gd
-msgid "Wagon"
-msgstr "Carroça"
-
-#: scripts/play_map.gd
-#: scripts/ui/explainers.gd
-msgid "Escort"
-msgstr "Escolta"
-
-#: scripts/play_map.gd
-#: scripts/ui/explainers.gd
-msgid "Walk"
-msgstr "A pé"
-
-#: scripts/play_map.gd
-msgid "A merchant wagon: dearer, a bunk every night, and its guards keep some trouble off."
-msgstr "Uma carroça de mercadores: mais cara, um beliche toda noite, e os guardas afastam alguns problemas."
-
-#: scripts/play_map.gd
-msgid "Hired adventurers: they handle any trouble for him, for a fee each circle."
-msgstr "Aventureiros contratados: resolvem qualquer problema para ele, por uma taxa a cada círculo."
+msgid "The merchants take him for free, with their escort, and road inns cost half."
+msgstr ""
 
 #: scripts/play_map.gd
 msgid "Sinoi is out of energy. Sleep first."
@@ -2694,20 +2861,17 @@ msgid "Travel"
 msgstr "Viajar"
 
 #: scripts/ui/explainers.gd
-msgid "Go to this place. It costs money for every circle on the way."
-msgstr "Vá para este lugar. Cada círculo do caminho custa dinheiro."
+msgid "Go to this place. Turn the reel to pick how: the kingdom's Shared Wagon (or Shared Boat at sea) for the plain fare, walking for free but slower, a Private Wagon with a bunk and an escort, or, with an Egua, riding it. Sometimes merchants offer a free ride. The fare counts every circle on the way."
+msgstr ""
 
 #: scripts/ui/explainers.gd
-msgid "Ride a merchant wagon. The fare is higher, but Sinoi sleeps in a bunk every night, and the wagon's guards keep some trouble away."
-msgstr "Viaje numa carroça de mercadores. A passagem é mais cara, mas Sinoi dorme num beliche toda noite, e os guardas da carroça afastam alguns problemas."
+msgid "Merchant hearts"
+msgstr ""
 
 #: scripts/ui/explainers.gd
-msgid "Hire adventurers to travel with Sinoi. They cost a few pearls each circle, and when trouble comes they can handle it, so nothing is lost."
-msgstr "Contrate aventureiros para viajar com Sinoi. Eles custam algumas Pearls por círculo e, quando surge um problema, resolvem, então nada é perdido."
-
-#: scripts/ui/explainers.gd
-msgid "Sinoi walks the road himself and pays the plain fare. With an Egua, the fare is lower and trouble is rarer."
-msgstr "Sinoi anda pela estrada sozinho e paga a passagem normal. Com uma Egua, a passagem é menor e os problemas são mais raros."
+#, c-format
+msgid "Every pearl of fish Sinoi sells here makes friends with %s's merchants, and every 100 pearls fill a heart, up to 10. Hearts never go away. The more hearts, the likelier the merchants offer him a free ride in town: %d%% a day here now."
+msgstr ""
 
 #: scripts/ui/explainers.gd
 msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind; Hurry goes faster."
@@ -2786,10 +2950,6 @@ msgid "too heavy"
 msgstr "pesado demais"
 
 #: scripts/ui/explainers.gd
-msgid "Here"
-msgstr "Aqui"
-
-#: scripts/ui/explainers.gd
 msgid "Today here"
 msgstr "Hoje aqui"
 
@@ -2863,6 +3023,11 @@ msgstr[1] "Faltam %d dias."
 msgid "During the festival a White Roundie is always on the shore there, eats more fish, and pays you back more often."
 msgstr "Durante o festival há sempre um White Roundie na praia de lá, ele come mais peixes e retribui com mais frequência."
 
+#: scripts/ui/heart_row.gd
+#, c-format
+msgid "%d of %d hearts"
+msgstr ""
+
 #: scripts/ui/money.gd
 msgid "Pearl"
 msgstr "Pearl"
@@ -2893,6 +3058,14 @@ msgstr "Câmbio"
 #: scripts/ui/money_info.gd
 msgid "Tap to close"
 msgstr "Toque para fechar"
+
+#: scripts/ui/reel_picker.gd
+msgid "Previous"
+msgstr ""
+
+#: scripts/ui/reel_picker.gd
+msgid "Next"
+msgstr ""
 
 #: scripts/ui/road_event_card.gd
 msgid "Slip past (Danger sense)"

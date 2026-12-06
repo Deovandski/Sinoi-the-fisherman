@@ -403,14 +403,14 @@ func deal() -> Dictionary:
 	if not pending() or not can_afford():
 		return {}
 	var paid := cost()
-	var out := {"earned": 0, "kept": 0, "forway": 0, "paid": paid}
+	var out := {"earned": 0, "kept": 0, "forway": 0, "paid": paid, "hearts": 0}
 	if not stalls.fish.pieces.is_empty():
 		var sold := Backpack.new(Vector2i(30, 30))
 		for p in stalls.fish.pieces:
 			sold.add_to_hand(str(p.item), int(p.rot), p.get("data", {}))
 		var sale := Market.sell(save, sold, sold.pieces.duplicate(), place)
-		for k in ["earned", "kept", "forway"]:
-			out[k] = int(out[k]) + int(sale[k])
+		for k in ["earned", "kept", "forway", "hearts"]:
+			out[k] = int(out[k]) + int(sale.get(k, 0))
 	for id in trinkets:
 		var price := int(Roundies.trinket(id).get("pearls", 0))
 		for i in int(trinkets[id]):

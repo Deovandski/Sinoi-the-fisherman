@@ -409,6 +409,23 @@ const PLACES := {
 		"...ZpZ...",
 		"....Z....",
 	],
+	# A merchant heart, full and empty (issue #282), 7 x 6.
+	"heart": [
+		".ZZ.ZZ.",
+		"ZppZppZ",
+		"ZpWpppZ",
+		".ZpppZ.",
+		"..ZpZ..",
+		"...Z...",
+	],
+	"heart_empty": [
+		".ZZ.ZZ.",
+		"ZDDZDDZ",
+		"ZDDDDDZ",
+		".ZDDDZ.",
+		"..ZDZ..",
+		"...Z...",
+	],
 	# The notice on the market's button when it buys Hash fish.
 	"notice": [
 		".OOO.",
