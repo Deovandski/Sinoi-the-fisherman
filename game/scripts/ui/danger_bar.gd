@@ -22,7 +22,6 @@ extends Control
 const W := 40.0                     # the card
 const H := 48.0
 const BAR := Rect2(4, 4, 32, 4)     # the meter, inside the card
-const SHARK := "res://assets/placeholder/characters/loan_shark"
 const SHARK_BOX := Rect2(12, 11, 22, 37)   # where he is in his 48 x 48 frame
 const BG := Color(0.05, 0.1, 0.16, 0.94)   # the map pop-up's dark blue
 const EDGE := Color("ffd166")
@@ -33,6 +32,7 @@ var _level := ""
 var _note: PanelContainer
 var _text: Label
 var _shark: Sheet
+var _shark_path := ""
 var _t := 0.0
 
 
@@ -67,7 +67,9 @@ func _init() -> void:
 
 
 func _ready() -> void:
-	_shark = Sheet.open(SHARK)
+	if _shark == null:
+		_shark_path = Loans.shark_sprite("")
+		_shark = Sheet.open(_shark_path)
 
 
 ## Puts the card's top `y` pixels down from the top of the screen.
@@ -78,6 +80,12 @@ func place_at(y: float) -> void:
 
 func refresh(save: Dictionary) -> void:
 	visible = Loans.shark_total(save) > 0
+	# The shark Sinoi owes most (each region has its own, issue #273).
+	var path := Loans.shark_sprite(Loans.biggest_shark(save))
+	if visible and path != _shark_path:
+		_shark_path = path
+		_shark = Sheet.open(path)
+		queue_redraw()
 	var lines: Array[String] = []
 	if Loans.threatened(save):
 		# The countdown (issue #274): full when they threaten, empty on the last day.
