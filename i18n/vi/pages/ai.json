@@ -31,6 +31,10 @@
   "en": "What in Sinoi the Fisherman is made by people and what is made with AI (Claude): the world, art and design are human; much of the code, the placeholders and the translations are AI-assisted.",
   "t": "Những gì trong Sinoi the Fisherman do con người làm và những gì làm với AI (Claude): thế giới, tranh và thiết kế là của con người; phần lớn mã, các bản tạm và bản dịch có AI hỗ trợ."
  },
+ "4cc62697f6bc": {
+  "en": "<strong>AI system:</strong> Claude, a large language model by Anthropic, used as an assistant with access to this repository and the #HusbandOutWorld repositories (from November 2026).<br>\n      <strong>Human contribution:</strong> the world, lore and characters; the series art; the game concept, requirements and design decisions; the repository's architecture and system design; direction, playtesting and approval of the work; final art (illustrator).<br>\n      <strong>AI contribution:</strong> market and technical research; drafting the white paper and the illustrator brief; writing the Godot project, tests, website and workflows; placeholder art, sounds and music; the website's translations.<br>\n      <strong>AI system (music):</strong> Suno, an AI music generator, used by Deovandski to make the soundtrack (from December 2026).<br>\n      <strong>Accountability:</strong> Deovandski Skibinski Junior.",
+  "t": "<strong>Hệ thống AI:</strong> Claude, một mô hình ngôn ngữ lớn của Anthropic, được dùng làm trợ lý có quyền truy cập kho mã này và các kho mã #HusbandOutWorld (từ tháng 11 năm 2026).<br>\n      <strong>Đóng góp của con người:</strong> thế giới, bối cảnh và nhân vật; tranh vẽ của bộ truyện; ý tưởng, yêu cầu và quyết định thiết kế của trò chơi; kiến trúc và thiết kế hệ thống của kho mã; định hướng, chơi thử và duyệt công việc; tranh vẽ hoàn thiện (họa sĩ minh họa).<br>\n      <strong>Đóng góp của AI:</strong> nghiên cứu thị trường và kỹ thuật; soạn nháp sách trắng và bản hướng dẫn cho họa sĩ; viết dự án Godot, bài kiểm thử, trang web và quy trình tự động; tranh, âm thanh và nhạc tạm thời; bản dịch của trang web.<br>\n      <strong>Hệ thống AI (âm nhạc):</strong> Suno, một công cụ tạo nhạc bằng AI, được Deovandski dùng để làm nhạc nền (từ tháng 12 năm 2026).<br>\n      <strong>Người chịu trách nhiệm:</strong> Deovandski Skibinski Junior."
+ },
  "57f5bd067927": {
   "en": "<strong>The world is human-made.</strong> The #HusbandOutWorld world, its lore, kingdoms, characters and names come from Deovandski Skibinski Junior. The series illustrations are by <strong>Mitsukiven</strong> and <strong>Feiourm</strong>.",
   "t": "<strong>Thế giới là do con người tạo ra.</strong> Thế giới #HusbandOutWorld, bối cảnh, các vương quốc, nhân vật và tên gọi đều đến từ Deovandski Skibinski Junior. Tranh minh họa của bộ truyện là của <strong>Mitsukiven</strong> và <strong>Feiourm</strong>."
@@ -38,6 +42,14 @@
  "5df12fb5d697": {
   "en": "The series art (Mitsukiven and Feiourm).",
   "t": "Tranh của bộ truyện (Mitsukiven và Feiourm)."
+ },
+ "770e85431ba8": {
+  "en": "<strong>Every decision, and why, is in the <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/tree/main/docs/white-paper\">white paper</a>.</strong> Its ideas log keeps every idea that was proposed, with who raised it, whether it was kept or cut, and the reason. Its research is credited to Deovandski and Claude: he brings the games and what he wants from them, and Claude looks them up.",
+  "t": "<strong>Mọi quyết định, và lý do của nó, đều có trong <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/tree/main/docs/white-paper\">sách trắng</a>.</strong> Nhật ký ý tưởng của nó giữ mọi ý tưởng từng được đề xuất: ai đưa ra, được giữ hay bị bỏ, và vì sao. Phần nghiên cứu ghi công cho Deovandski và Claude: anh mang các trò chơi đến cùng điều anh muốn ở chúng, còn Claude đi tra cứu."
+ },
+ "7d382eda0c83": {
+  "en": "<strong>The architecture and system design are human.</strong> Deovandski is the project's technical architect. He designed how the repository is organised and how the parts work together: the game, the website, the save format and its versions, the translations, the build and the deploy. He also set the rules they follow, such as one source for anything shown twice. Claude writes the code inside that design.",
+  "t": "<strong>Kiến trúc và thiết kế hệ thống là của con người.</strong> Deovandski là kiến trúc sư kỹ thuật của dự án. Anh thiết kế cách kho mã được tổ chức và cách các phần làm việc cùng nhau: trò chơi, trang web, định dạng bản lưu và các phiên bản của nó, bản dịch, bản dựng và triển khai. Anh cũng đặt ra các quy tắc mà chúng tuân theo, chẳng hạn một nguồn duy nhất cho mọi thứ xuất hiện ở hai nơi. Claude viết mã bên trong thiết kế đó."
  },
  "806d28bc3ac1": {
   "en": "The website's translations, marked as AI-translated.",
@@ -51,6 +63,10 @@
   "en": "The research, and the drafts of the white paper and the illustrator brief.",
   "t": "Phần nghiên cứu, cùng bản nháp sách trắng và bản mô tả cho họa sĩ."
  },
+ "9493bd34e2c4": {
+  "en": "The architecture and system design: how the game, website, saves, translations and build fit together (Deovandski).",
+  "t": "Kiến trúc và thiết kế hệ thống: trò chơi, trang web, bản lưu, bản dịch và bản dựng khớp với nhau thế nào (Deovandski)."
+ },
  "975bed97af00": {
   "en": "AI Disclosure",
   "t": "Công bố về AI"
@@ -58,6 +74,10 @@
  "aff9c732ee00": {
   "en": "Attribution statement",
   "t": "Tuyên bố ghi công"
+ },
+ "b843dc87be29": {
+  "en": "<strong>The game concept and design decisions are human.</strong> Deovandski set the concept (an active, touch-first fishing game in the world of Vraki), the rules (the Vraki months as the seasons and the time of day both changing which fish bite, moved by playing and never by the real clock; no idle play; free with no ads or purchases; the fish-naming method, and new fish written into the World Lore first) and every design decision recorded in the white paper (the fight box, one-to-two-finger play, the shadow pad and then the one box with an offset cursor, forgiveness settings, bait and tackle as the intended counter, the main loop, markets, loans, Hash fish, travel and the road, the backpack's tabs).",
+  "t": "<strong>Ý tưởng trò chơi và các quyết định thiết kế là của con người.</strong> Deovandski đặt ra ý tưởng (một trò chơi câu cá chủ động, ưu tiên cảm ứng, trong thế giới Vraki), các quy tắc (các tháng của Vraki là các mùa, và cả mùa lẫn thời điểm trong ngày đều thay đổi loài cá cắn câu, cả hai trôi theo việc chơi chứ không bao giờ theo đồng hồ thật; không có lối chơi treo máy; miễn phí, không quảng cáo hay mua hàng; cách đặt tên cá, và cá mới phải được viết vào World Lore trước) cùng mọi quyết định thiết kế được ghi trong sách trắng (hộp giằng co, chơi bằng một đến hai ngón, bàn bóng mờ rồi sau đó là một hộp duy nhất với con trỏ lệch, các cài đặt khoan dung, mồi và đồ câu như cách đối phó đã định, vòng lặp chính, chợ, khoản vay, cá Hash, đi lại và đường xá, các thẻ của ba lô)."
  },
  "b893b1ce5369": {
   "en": "<strong>The photos and series art on the game's Support us screen</strong> are Deovandski's own photo and the series' illustration, not AI.",
@@ -74,14 +94,6 @@
  "cb99ca5e41cd": {
   "en": "The placeholder art and sound effects, made in code until the final versions arrive.",
   "t": "Tranh và hiệu ứng âm thanh tạm, làm bằng mã cho đến khi có bản hoàn chỉnh."
- },
- "d37db3552352": {
-  "en": "<strong>The game concept and design decisions are human.</strong> Deovandski set the concept (an active, touch-first fishing game in the world of Vraki), the rules (no seasons, day and night only as play time, no idle play, free with no ads or purchases, the fish-naming method) and every design decision recorded in the white paper (the fight box, one-to-two-finger play, the shadow pad and then the one box with an offset cursor, forgiveness settings, bait and tackle as the intended counter, the main loop, markets, loans and Hash fish).",
-  "t": "<strong>Ý tưởng trò chơi và các quyết định thiết kế là của con người.</strong> Deovandski đặt ra ý tưởng (một trò chơi câu cá năng động, ưu tiên cảm ứng, trong thế giới Vraki), luật chơi (không có mùa, ngày và đêm chỉ là thời gian chơi, không có lối chơi treo máy, miễn phí, không quảng cáo hay mua hàng, cách đặt tên cá) và mọi quyết định thiết kế ghi trong sách trắng (hộp giằng co, chơi bằng một đến hai ngón, tấm đệm bóng rồi sau đó là một hộp duy nhất với con trỏ lệch, các tùy chọn khoan dung, mồi và đồ nghề là cách đối phó được dự tính, vòng lặp chính, chợ, khoản vay và cá Hash)."
- },
- "d6df2a72a6a3": {
-  "en": "<strong>AI system:</strong> Claude, a large language model by Anthropic, used as an assistant with access to this repository and the #HusbandOutWorld repositories (from November 2026).<br>\n      <strong>Human contribution:</strong> the world, lore and characters; the series art; the game concept, requirements and design decisions; direction, playtesting and approval of the work; final art (illustrator).<br>\n      <strong>AI contribution:</strong> market and technical research; drafting the white paper and the illustrator brief; writing the Godot project, tests, website and workflows; placeholder art, sounds and music; the website's translations.<br>\n      <strong>AI system (music):</strong> Suno, an AI music generator, used by Deovandski to make the soundtrack (from December 2026).<br>\n      <strong>Accountability:</strong> Deovandski Skibinski Junior.",
-  "t": "<strong>Hệ thống AI:</strong> Claude, một mô hình ngôn ngữ lớn của Anthropic, được dùng làm trợ lý có quyền truy cập kho mã này và các kho mã #HusbandOutWorld (từ tháng 11 năm 2026).<br>\n      <strong>Đóng góp của con người:</strong> thế giới, bối cảnh và nhân vật; tranh của bộ truyện; ý tưởng, yêu cầu và quyết định thiết kế của trò chơi; chỉ đạo, chơi thử và duyệt công việc; tranh hoàn chỉnh (họa sĩ).<br>\n      <strong>Đóng góp của AI:</strong> nghiên cứu thị trường và kỹ thuật; soạn sách trắng và bản mô tả cho họa sĩ; viết dự án Godot, kiểm thử, trang web và quy trình; tranh, âm thanh và nhạc tạm; bản dịch của trang web.<br>\n      <strong>Hệ thống AI (âm nhạc):</strong> Suno, một công cụ tạo nhạc bằng AI, được Deovandski dùng để làm nhạc nền (từ tháng 12 năm 2026).<br>\n      <strong>Chịu trách nhiệm:</strong> Deovandski Skibinski Junior."
  },
  "e6ae9dd5217d": {
   "en": "<strong>Placeholder art and sound are made by the AI; final art is human.</strong> During pre-production, Claude draws the placeholder sprites, backgrounds and the intro webcomic in code (<code>tools/mock_art.py</code>, <code>tools/world_map.py</code>) and makes the placeholder sound effects in code too (<code>tools/sound_gen.py</code>; it made placeholder music as well, until Deovandski's tracks replaced it). The money icons are the series' own ball art, scaled down by code (<code>tools/ball_icons.py</code>). The project's illustrator draws the final art over those templates. In the game, Debug › Assets shows a light for every picture: <strong>AI</strong> (a placeholder), <strong>Illustrator WIP</strong> or <strong>Done!</strong>; Debug › Music shows <strong>AI</strong>, <strong>Deo Review</strong> or <strong>Suno (AI)</strong> for each track, and Debug › Sound effects <strong>AI</strong>, <strong>Deo Review</strong> or <strong>TBD</strong> for each sound.",

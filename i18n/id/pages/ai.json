@@ -31,6 +31,10 @@
   "en": "What in Sinoi the Fisherman is made by people and what is made with AI (Claude): the world, art and design are human; much of the code, the placeholders and the translations are AI-assisted.",
   "t": "Apa di Sinoi the Fisherman yang dibuat manusia dan apa yang dibuat dengan AI (Claude): dunia, seni, dan desain buatan manusia; sebagian besar kode, placeholder, dan terjemahan dibantu AI."
  },
+ "4cc62697f6bc": {
+  "en": "<strong>AI system:</strong> Claude, a large language model by Anthropic, used as an assistant with access to this repository and the #HusbandOutWorld repositories (from November 2026).<br>\n      <strong>Human contribution:</strong> the world, lore and characters; the series art; the game concept, requirements and design decisions; the repository's architecture and system design; direction, playtesting and approval of the work; final art (illustrator).<br>\n      <strong>AI contribution:</strong> market and technical research; drafting the white paper and the illustrator brief; writing the Godot project, tests, website and workflows; placeholder art, sounds and music; the website's translations.<br>\n      <strong>AI system (music):</strong> Suno, an AI music generator, used by Deovandski to make the soundtrack (from December 2026).<br>\n      <strong>Accountability:</strong> Deovandski Skibinski Junior.",
+  "t": "<strong>Sistem AI:</strong> Claude, model bahasa besar buatan Anthropic, dipakai sebagai asisten dengan akses ke repositori ini dan repositori #HusbandOutWorld (sejak November 2026).<br>\n      <strong>Kontribusi manusia:</strong> dunia, lore, dan karakter; seni seri; konsep, kebutuhan, dan keputusan desain game; arsitektur dan desain sistem repositori; arahan, uji main, dan persetujuan pekerjaan; seni final (ilustrator).<br>\n      <strong>Kontribusi AI:</strong> riset pasar dan teknis; draf white paper dan brief ilustrator; menulis proyek Godot, tes, situs, dan workflow; seni, suara, dan musik sementara; terjemahan situs.<br>\n      <strong>Sistem AI (musik):</strong> Suno, generator musik AI, dipakai oleh Deovandski untuk membuat soundtrack (sejak Desember 2026).<br>\n      <strong>Penanggung jawab:</strong> Deovandski Skibinski Junior."
+ },
  "57f5bd067927": {
   "en": "<strong>The world is human-made.</strong> The #HusbandOutWorld world, its lore, kingdoms, characters and names come from Deovandski Skibinski Junior. The series illustrations are by <strong>Mitsukiven</strong> and <strong>Feiourm</strong>.",
   "t": "<strong>Dunianya buatan manusia.</strong> Dunia #HusbandOutWorld, lore, kerajaan, tokoh, dan namanya berasal dari Deovandski Skibinski Junior. Ilustrasi seri ini karya <strong>Mitsukiven</strong> dan <strong>Feiourm</strong>."
@@ -38,6 +42,14 @@
  "5df12fb5d697": {
   "en": "The series art (Mitsukiven and Feiourm).",
   "t": "Seni seri ini (Mitsukiven dan Feiourm)."
+ },
+ "770e85431ba8": {
+  "en": "<strong>Every decision, and why, is in the <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/tree/main/docs/white-paper\">white paper</a>.</strong> Its ideas log keeps every idea that was proposed, with who raised it, whether it was kept or cut, and the reason. Its research is credited to Deovandski and Claude: he brings the games and what he wants from them, and Claude looks them up.",
+  "t": "<strong>Setiap keputusan, dan alasannya, ada di <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/tree/main/docs/white-paper\">white paper</a>.</strong> Log idenya menyimpan setiap ide yang pernah diusulkan: siapa yang mengajukan, dipertahankan atau dibuang, dan alasannya. Risetnya dikreditkan kepada Deovandski dan Claude: dia membawa game dan apa yang dia inginkan darinya, lalu Claude mencari tahu."
+ },
+ "7d382eda0c83": {
+  "en": "<strong>The architecture and system design are human.</strong> Deovandski is the project's technical architect. He designed how the repository is organised and how the parts work together: the game, the website, the save format and its versions, the translations, the build and the deploy. He also set the rules they follow, such as one source for anything shown twice. Claude writes the code inside that design.",
+  "t": "<strong>Arsitektur dan desain sistemnya buatan manusia.</strong> Deovandski adalah arsitek teknis proyek ini. Dia merancang cara repositori diatur dan cara bagian-bagiannya bekerja sama: game, situs, format simpanan dan versinya, terjemahan, build, dan deploy. Dia juga menetapkan aturan yang diikuti semuanya, seperti satu sumber untuk apa pun yang tampil di dua tempat. Claude menulis kode di dalam rancangan itu."
  },
  "806d28bc3ac1": {
   "en": "The website's translations, marked as AI-translated.",
@@ -51,6 +63,10 @@
   "en": "The research, and the drafts of the white paper and the illustrator brief.",
   "t": "Riset, serta draf white paper dan brief untuk ilustrator."
  },
+ "9493bd34e2c4": {
+  "en": "The architecture and system design: how the game, website, saves, translations and build fit together (Deovandski).",
+  "t": "Arsitektur dan desain sistem: bagaimana game, situs, simpanan, terjemahan, dan build saling terhubung (Deovandski)."
+ },
  "975bed97af00": {
   "en": "AI Disclosure",
   "t": "Pengungkapan AI"
@@ -58,6 +74,10 @@
  "aff9c732ee00": {
   "en": "Attribution statement",
   "t": "Pernyataan atribusi"
+ },
+ "b843dc87be29": {
+  "en": "<strong>The game concept and design decisions are human.</strong> Deovandski set the concept (an active, touch-first fishing game in the world of Vraki), the rules (the Vraki months as the seasons and the time of day both changing which fish bite, moved by playing and never by the real clock; no idle play; free with no ads or purchases; the fish-naming method, and new fish written into the World Lore first) and every design decision recorded in the white paper (the fight box, one-to-two-finger play, the shadow pad and then the one box with an offset cursor, forgiveness settings, bait and tackle as the intended counter, the main loop, markets, loans, Hash fish, travel and the road, the backpack's tabs).",
+  "t": "<strong>Konsep game dan keputusan desainnya buatan manusia.</strong> Deovandski menetapkan konsepnya (game memancing yang aktif dan mengutamakan sentuhan di dunia Vraki), aturannya (bulan-bulan Vraki adalah musim, dan musim maupun waktu dalam sehari sama-sama mengubah ikan mana yang menyambar, keduanya maju lewat bermain dan tidak pernah lewat jam sungguhan; tanpa main idle; gratis tanpa iklan atau pembelian; cara menamai ikan, dan ikan baru ditulis di World Lore lebih dulu) serta setiap keputusan desain yang tercatat di white paper (kotak duel, bermain dengan satu sampai dua jari, pad bayangan lalu satu kotak dengan kursor bergeser, pengaturan toleransi, umpan dan perlengkapan sebagai penangkal yang dimaksud, putaran utama, pasar, pinjaman, ikan Hash, perjalanan dan jalanan, tab ransel)."
  },
  "b893b1ce5369": {
   "en": "<strong>The photos and series art on the game's Support us screen</strong> are Deovandski's own photo and the series' illustration, not AI.",
@@ -74,14 +94,6 @@
  "cb99ca5e41cd": {
   "en": "The placeholder art and sound effects, made in code until the final versions arrive.",
   "t": "Seni dan efek suara sementara, dibuat dengan kode sampai versi finalnya tiba."
- },
- "d37db3552352": {
-  "en": "<strong>The game concept and design decisions are human.</strong> Deovandski set the concept (an active, touch-first fishing game in the world of Vraki), the rules (no seasons, day and night only as play time, no idle play, free with no ads or purchases, the fish-naming method) and every design decision recorded in the white paper (the fight box, one-to-two-finger play, the shadow pad and then the one box with an offset cursor, forgiveness settings, bait and tackle as the intended counter, the main loop, markets, loans and Hash fish).",
-  "t": "<strong>Konsep game dan keputusan desainnya dari manusia.</strong> Deovandski menetapkan konsepnya (game memancing yang aktif dan mengutamakan layar sentuh di dunia Vraki), aturannya (tanpa musim, siang dan malam hanya sebagai waktu bermain, tanpa permainan idle, gratis tanpa iklan atau pembelian, cara memberi nama ikan), dan setiap keputusan desain yang dicatat di white paper (kotak pertarungan, bermain dengan satu sampai dua jari, pad bayangan lalu satu kotak dengan kursor bergeser, pengaturan toleransi, umpan dan perlengkapan sebagai penangkal yang dimaksud, loop utama, pasar, pinjaman, dan ikan Hash)."
- },
- "d6df2a72a6a3": {
-  "en": "<strong>AI system:</strong> Claude, a large language model by Anthropic, used as an assistant with access to this repository and the #HusbandOutWorld repositories (from November 2026).<br>\n      <strong>Human contribution:</strong> the world, lore and characters; the series art; the game concept, requirements and design decisions; direction, playtesting and approval of the work; final art (illustrator).<br>\n      <strong>AI contribution:</strong> market and technical research; drafting the white paper and the illustrator brief; writing the Godot project, tests, website and workflows; placeholder art, sounds and music; the website's translations.<br>\n      <strong>AI system (music):</strong> Suno, an AI music generator, used by Deovandski to make the soundtrack (from December 2026).<br>\n      <strong>Accountability:</strong> Deovandski Skibinski Junior.",
-  "t": "<strong>Sistem AI:</strong> Claude, model bahasa besar buatan Anthropic, dipakai sebagai asisten dengan akses ke repositori ini dan repositori #HusbandOutWorld (sejak November 2026).<br>\n      <strong>Kontribusi manusia:</strong> dunia, lore, dan tokoh; seni seri; konsep, kebutuhan, dan keputusan desain game; arahan, uji main, dan persetujuan pekerjaan; seni final (ilustrator).<br>\n      <strong>Kontribusi AI:</strong> riset pasar dan teknis; menyusun draf white paper dan brief ilustrator; menulis proyek Godot, tes, situs web, dan workflow; seni, suara, dan musik sementara; terjemahan situs web.<br>\n      <strong>Sistem AI (musik):</strong> Suno, pembuat musik AI, dipakai Deovandski untuk membuat soundtrack (sejak Desember 2026).<br>\n      <strong>Penanggung jawab:</strong> Deovandski Skibinski Junior."
  },
  "e6ae9dd5217d": {
   "en": "<strong>Placeholder art and sound are made by the AI; final art is human.</strong> During pre-production, Claude draws the placeholder sprites, backgrounds and the intro webcomic in code (<code>tools/mock_art.py</code>, <code>tools/world_map.py</code>) and makes the placeholder sound effects in code too (<code>tools/sound_gen.py</code>; it made placeholder music as well, until Deovandski's tracks replaced it). The money icons are the series' own ball art, scaled down by code (<code>tools/ball_icons.py</code>). The project's illustrator draws the final art over those templates. In the game, Debug › Assets shows a light for every picture: <strong>AI</strong> (a placeholder), <strong>Illustrator WIP</strong> or <strong>Done!</strong>; Debug › Music shows <strong>AI</strong>, <strong>Deo Review</strong> or <strong>Suno (AI)</strong> for each track, and Debug › Sound effects <strong>AI</strong>, <strong>Deo Review</strong> or <strong>TBD</strong> for each sound.",
