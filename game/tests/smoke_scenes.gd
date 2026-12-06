@@ -122,6 +122,36 @@ func _ready() -> void:
 	if before != after:
 		print("SCRIPT ERROR: Debug › Story must leave the save as it was")
 	print("SMOKE story previews")
+	# A finger doesn't hover (issue #325): after a tap nothing stays hovered,
+	# so no tooltip turns up on the next screen.
+	var probe := Button.new()
+	probe.text = "probe"
+	probe.tooltip_text = "probe"
+	probe.position = Vector2(10, 10)
+	probe.size = Vector2(60, 20)
+	get_tree().root.add_child(probe)
+	await get_tree().process_frame
+	var over := InputEventMouseMotion.new()
+	over.position = Vector2(20, 20)
+	over.global_position = over.position
+	Input.parse_input_event(over)
+	for i in 3:
+		await get_tree().process_frame
+	var hovered_by_mouse := probe.is_hovered()
+	var tap := InputEventScreenTouch.new()
+	tap.position = Vector2(20, 20)
+	tap.pressed = true
+	Input.parse_input_event(tap)
+	await get_tree().process_frame
+	tap = tap.duplicate()
+	tap.pressed = false
+	Input.parse_input_event(tap)
+	for i in 4:
+		await get_tree().process_frame
+	if not hovered_by_mouse or probe.is_hovered():
+		print("SCRIPT ERROR: after a tap nothing may stay hovered (mouse hover %s, after the tap %s)" % [hovered_by_mouse, probe.is_hovered()])
+	probe.queue_free()
+	print("SMOKE a tap leaves no hover")
 	print("SMOKE OK %d screens" % scenes.size())
 	get_tree().quit()
 
