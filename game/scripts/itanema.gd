@@ -52,7 +52,6 @@ var _font: Font
 var _go: Button
 var _skip: Button
 var _cued := {}
-var _letter: Label
 var _sketch: Texture2D   # the sharks' drawing (taken/letter_threat)
 var _ending := false     # the days ran out: the taking, then game over (issue #274)
 var _warning: PanelContainer
@@ -86,11 +85,7 @@ func _ready() -> void:
 	_go.visible = false
 	_go.pressed.connect(finish)
 	# Words are Labels (they wrap in every language); _process places and fades them.
-	# Under the drawing: what Sinoi makes of it (the game's words, so they translate).
-	_letter = _label(tr("Sinoi can't read, but the drawing is plain: they know where Itanema sleeps."), 7, Color("eef6fa"))
-	_letter.custom_minimum_size = Vector2(150, 0)
-	_letter.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	add_child(_letter)
+	# The drawing has no caption: it speaks for itself (Deo, issue #329).
 	_warning = PanelContainer.new()
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color(0.1, 0.04, 0.06, 0.95)
@@ -128,10 +123,6 @@ func _process(delta: float) -> void:
 func _place_words() -> void:
 	var origin := ((size - PAGE) / 2.0).floor()
 	var t := now()
-	var mid := origin + PAGE / 2.0
-	_letter.position = (mid + Vector2(-75, 60)).round()
-	_letter.modulate.a = 0.0 if _ending else clampf((t - LETTER - 0.4) / 0.3, 0.0, 1.0) * (1.0 - clampf((t - _warning_at()) / FADE, 0.0, 1.0))
-	_letter.visible = _letter.modulate.a > 0.0
 	_warning.position = origin + Vector2(2, 206)
 	_warning.reset_size()
 	_go.position = Vector2(roundf(size.x / 2.0 - _go.size.x / 2.0), minf(_warning.position.y + _warning.size.y + 6.0, size.y - _go.size.y - 4.0))
