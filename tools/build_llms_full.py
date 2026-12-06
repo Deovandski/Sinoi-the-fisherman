@@ -107,7 +107,9 @@ class PageText(html.parser.HTMLParser):
         if tag == "a" and self._link is not None:
             text = " ".join("".join(self._link_text).split())
             link, self._link = self._link, None
-            if text:
+            if text and link.rstrip("/").endswith("/debug"):
+                self._buf.append(text)   # Stats for nerds stays unlisted: its name, never its URL (CI checks)
+            elif text:
                 self._buf.append(f"[{text}]({link})")
         elif tag in BLOCK_TAGS:
             self._flush()
