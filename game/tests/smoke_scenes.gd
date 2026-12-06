@@ -45,5 +45,24 @@ func _ready() -> void:
 		if cur != null and cur != self and is_instance_valid(cur):
 			cur.queue_free()
 			await get_tree().process_frame
+	# Every place's pop-up on the map, from Tastyleaf (the sea lane to
+	# Endlessfog once froze the game: the travel reel and the scroll bar
+	# refitted each other forever in one frame).
+	save.data.location = "Tastyleaf"
+	var map: Node = load("res://scenes/play_map.tscn").instantiate()
+	get_tree().root.add_child(map)
+	get_tree().current_scene = map
+	for i in FRAMES:
+		await get_tree().process_frame
+	map.finish_zoom()
+	var opened := 0
+	for p in Travel.places():
+		map._on_picked(str(p.id))
+		for i in 3:
+			await get_tree().process_frame
+		opened += 1
+	print("SMOKE map pop-ups %d" % opened)
+	map.queue_free()
+	await get_tree().process_frame
 	print("SMOKE OK %d screens" % scenes.size())
 	get_tree().quit()
