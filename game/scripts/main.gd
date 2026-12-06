@@ -125,8 +125,9 @@ func _build() -> void:
 	_status = _label("", 7, Color("ffe08a"), 2)
 	top.add_child(_status)
 
-	# The bottom, over the sea: Support us and Share, then GitHub, Website
-	# and AI info. Between the two, Sinoi sleeps.
+	# The bottom, over the sea: Support us and Share. Between the two, Sinoi
+	# sleeps. GitHub, Website and AI info moved into Support us, as a section
+	# about the game's website (Deovandski, 2026-12-06, issue #331).
 	var bottom := VBoxContainer.new()
 	bottom.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
 	bottom.offset_left = 8
@@ -149,15 +150,6 @@ func _build() -> void:
 	var support_row := _row([support, share])
 	support.size_flags_stretch_ratio = 1.6
 	bottom.add_child(support_row)
-	# GitHub, the website and AI info open in a new browser tab (issue #313).
-	bottom.add_child(_row([
-		_button(tr("GitHub"), func(): Credits.open("github")),
-		_button(tr("Website"), func(): Credits.open("website")),
-		# Straight to the website's AI disclosure, in a new tab (Deovandski,
-		# 2026-12-05, issue #313: "It should send people directly to the
-		# website since there's a page for it there").
-		_button(tr("AI info"), func(): Credits.open("ai")),
-	]))
 
 
 func _row(children: Array) -> HBoxContainer:

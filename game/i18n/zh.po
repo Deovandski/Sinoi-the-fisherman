@@ -1702,18 +1702,6 @@ msgid "Support us"
 msgstr "支持我们"
 
 #: scripts/main.gd
-msgid "GitHub"
-msgstr "GitHub"
-
-#: scripts/main.gd
-msgid "Website"
-msgstr "网站"
-
-#: scripts/main.gd
-msgid "AI info"
-msgstr "AI 信息"
-
-#: scripts/main.gd
 #, c-format
 msgid "%s   Catches: %d"
 msgstr "%s   渔获：%d"
@@ -2699,6 +2687,14 @@ msgstr "免费阅读"
 #: scripts/support_screen.gd
 msgid "eBooks on Amazon"
 msgstr "亚马逊电子书"
+
+#: scripts/support_screen.gd
+msgid "The game's main menu: the A Husband Out of This World logo over a sunset sky, and the title Sinoi the Fisherman"
+msgstr "游戏的主菜单：日落天空下的 A Husband Out of This World 标志，以及标题 Sinoi the Fisherman"
+
+#: scripts/support_screen.gd
+msgid "Visit the website"
+msgstr "访问网站"
 
 #: scripts/support_screen.gd
 msgid "Deovandski on a throne, in a yellow dragon robe, between two attendants in blue"
@@ -5251,6 +5247,10 @@ msgstr "一款以动作为主、为触屏打造的像素风钓鱼游戏，故事
 #. data/credits.json: support_text
 msgid "Brought to you by Deovandski, author of the #HusbandOutWorld series and CEO/Founder of Wizard Deo Solutions. Have fun! If you want to support me, buy the eBooks on Amazon, or host a West March D&D campaign using the World Lore."
 msgstr "由 Deovandski 为你呈现，他是 #HusbandOutWorld 系列的作者，也是 Wizard Deo Solutions 的 CEO 兼创始人。玩得开心！如果你想支持我，请在 Amazon 购买电子书，或者使用世界观主持一场韦斯特马奇式的 D&D 战役。"
+
+#. data/credits.json: support_screen.website
+msgid "Sinoi the Fisherman has an official website: technical information, the open-source code, and a detailed AI disclosure of what's AI and what's human art and engineering."
+msgstr "Sinoi the Fisherman 有官方网站：技术信息、开源代码，以及详细的 AI 声明，说明哪些是 AI、哪些是人类的美术和工程。"
 
 #. data/credits.json: support_screen.maker
 msgid "Brought to you by Deovandski, CEO/Founder of Wizard Deo Solutions, and Author of #HusbandOutWorld series!"

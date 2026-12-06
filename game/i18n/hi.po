@@ -1709,18 +1709,6 @@ msgid "Support us"
 msgstr "हमारा साथ दें"
 
 #: scripts/main.gd
-msgid "GitHub"
-msgstr "GitHub"
-
-#: scripts/main.gd
-msgid "Website"
-msgstr "वेबसाइट"
-
-#: scripts/main.gd
-msgid "AI info"
-msgstr "AI जानकारी"
-
-#: scripts/main.gd
 #, c-format
 msgid "%s   Catches: %d"
 msgstr "%s   पकड़: %d"
@@ -2725,6 +2713,14 @@ msgstr "मुफ़्त पढ़ें"
 #: scripts/support_screen.gd
 msgid "eBooks on Amazon"
 msgstr "Amazon पर ई-बुक"
+
+#: scripts/support_screen.gd
+msgid "The game's main menu: the A Husband Out of This World logo over a sunset sky, and the title Sinoi the Fisherman"
+msgstr "गेम का मुख्य मेनू: डूबते सूरज के आसमान पर A Husband Out of This World का लोगो, और शीर्षक Sinoi the Fisherman"
+
+#: scripts/support_screen.gd
+msgid "Visit the website"
+msgstr "वेबसाइट देखें"
 
 #: scripts/support_screen.gd
 msgid "Deovandski on a throne, in a yellow dragon robe, between two attendants in blue"
@@ -5290,6 +5286,10 @@ msgstr "#HusbandOutWorld की दुनिया में बसा एक �
 #. data/credits.json: support_text
 msgid "Brought to you by Deovandski, author of the #HusbandOutWorld series and CEO/Founder of Wizard Deo Solutions. Have fun! If you want to support me, buy the eBooks on Amazon, or host a West March D&D campaign using the World Lore."
 msgstr "आपके लिए लाए हैं Deovandski, #HusbandOutWorld सीरीज़ के लेखक और Wizard Deo Solutions के CEO/संस्थापक। मज़े करें! अगर आप मेरा साथ देना चाहते हैं, तो Amazon पर ई-बुक्स ख़रीदें, या World Lore का इस्तेमाल करके एक West March D&D कैंपेन चलाएँ।"
+
+#. data/credits.json: support_screen.website
+msgid "Sinoi the Fisherman has an official website: technical information, the open-source code, and a detailed AI disclosure of what's AI and what's human art and engineering."
+msgstr "Sinoi the Fisherman की एक आधिकारिक वेबसाइट है: तकनीकी जानकारी, ओपन-सोर्स कोड, और विस्तृत AI प्रकटीकरण कि क्या AI है और क्या इंसानी कला और इंजीनियरिंग।"
 
 #. data/credits.json: support_screen.maker
 msgid "Brought to you by Deovandski, CEO/Founder of Wizard Deo Solutions, and Author of #HusbandOutWorld series!"
