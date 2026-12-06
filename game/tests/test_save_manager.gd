@@ -66,6 +66,8 @@ func _init() -> void:
 	_check(int(v36.play.backpack.get("page", 0)) == 4, "and its backpack is in 4-row tabs")
 	# Version 37 (issue #321): the good ending, shown once.
 	_check(int(v36.play.get("made_it", -1)) == 0, "a new save hasn't seen the good ending")
+	# Version 38 (issue #347): the mini-games met, so a first card holds.
+	_check(typeof(v36.get("seen_modes")) == TYPE_ARRAY and (v36.seen_modes as Array).is_empty(), "a new save hasn't met any mini-game")
 
 	_check(typeof(SaveManagerScript.new().default_data().playtest.get("backpack")) == TYPE_DICTIONARY, "the backpack test has a place in the save")
 	# Playtest results survive a round trip.

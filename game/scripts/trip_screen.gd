@@ -252,6 +252,8 @@ func _next_fish() -> void:
 		"title": tr("Something's biting!"),
 		"body": tr(FightCatalog.entry(_fight.section_mode_id()).get("hint", "")),
 		"footer": tr_n("%d energy bar left", "%d energy bars left", left) % left,
+		# The first time this mini-game shows, the card holds (issue #347).
+		"hold": FightStage.first_time_hold(_save, _fight.section_mode_id()),
 	})
 	_refresh_meter()
 

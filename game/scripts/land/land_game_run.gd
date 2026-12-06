@@ -43,6 +43,10 @@ func go_back() -> bool:
 ## `note` goes under the hint (read by screen readers); `hero` replaces
 ## the game's marker (issue #262).
 ## `head_start` is added to the meter's start (an Egua's, issue #279).
+## Set `hold` before start() to hold the card (the first time, issue #347).
+## Seconds the card holds before a touch starts the game (0: none).
+var hold := 0.0
+
 func start(id: String, title := "", difficulty := -1.0, footer := "", note := "", hero := "", head_start := 0.0) -> void:
 	var rules := LandGames.rules(id)
 	var e := LandGames.entry(id)
@@ -66,6 +70,7 @@ func start(id: String, title := "", difficulty := -1.0, footer := "", note := ""
 		"title": title if title != "" else tr(str(e.get("name", id))),
 		"body": tr(str(e.get("hint", ""))) + ("\n\n" + note if note != "" else ""),
 		"footer": footer,
+		"hold": hold,
 	})
 
 

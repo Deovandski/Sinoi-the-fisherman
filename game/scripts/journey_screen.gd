@@ -542,6 +542,7 @@ func _on_choice(card: RoadEventCard, e: Dictionary, choice: Dictionary, i: int) 
 		card.visible = false
 		var escape := LandGameRun.new()
 		add_child(escape)
+		escape.hold = FightStage.first_time_hold(_save, "land:" + str(choice.play))
 		escape.start(str(choice.play), tr(str(e.title)), -1.0, "", "", str(choice.get("hero", "")), Egua.escape_bonus(_save))
 		escape.finished.connect(func(won: bool):
 			escape.queue_free()

@@ -27,6 +27,10 @@ Under the box, a pulsing finger shows where to touch to start; "Touch under the 
 
 ![Wake Trail's intro card, looping: the CPU rides the wake with the green line from its finger up to the cursor](img/2026-12-06-intro-card-wake-trail.gif) ![Beat Notes' intro card, looping: corner arrows round the circles coming due and the CPU's finger tapping them](img/2026-12-06-intro-card-beat-notes.gif) ![River Run's intro card, looping: the swipe helper and the CPU swiping between lanes](img/2026-12-06-intro-card-river-run.gif)
 
+**The first time, the card holds** (Deovandski, 2026-12-06, [#347](https://github.com/Deovandski/Sinoi-the-fisherman/issues/347): "to prevent mindless tapping away and not reading the clear intuitive"). The first time a player meets a mini-game (a fish fight's mode, or a land game on the road), its card stays up for 3 seconds whatever they touch. A thick yellow border runs down around it until it lets go; then the finger shows where to touch, as usual. The save remembers which mini-games the player has met (`seen_modes`, save version 38), so it happens once per mini-game, and a game over doesn't reset it. The Debug test screens never hold.
+
+![The first-time hold on a trip's card: the yellow border runs down clockwise at 0.3, 1.5 and 2.6 seconds; at 3.4 seconds it's gone and the finger under the box shows where to touch](img/2026-12-06-first-hold.png)
+
 ## Six kinds of touch
 
 Each mode names its `kind` in `fight_modes.json` and reports where fingers should be: `targets()` gives circles (one per finger, or the spots to tap), and `finger_aim()` says whether a finger is right and where it should go, for targets that aren't circles (a wake, a disc, a slider). Slide Guide already had a `target()`. The fight box (`FightStage`) draws the feedback from them, the same for every mode, land games included:

@@ -38,6 +38,11 @@ signal ticked(delta: float, judgement: Vector2)
 ## How long the intro card waits before the fight starts by itself (issue
 ## #133; a touch on the box starts it sooner). A bar on the card fills meanwhile.
 const INTRO_TIME := 7.0
+## The first time a player meets a mini-game, its card holds this long
+## whatever they touch, with a yellow border running down (Deovandski,
+## 2026-12-06, issue #347: "to prevent mindless tapping away").
+const FIRST_HOLD := 3.0
+const HOLD_COLOR := Color("feae34")
 const BANNER_TIME := 1.2
 ## Section transition: the warning pulse, then the yellow flash (seconds).
 const WARN_TIME := 1.4
@@ -86,6 +91,8 @@ var demo := false:
 
 var _intro := {}
 var _intro_left := 0.0
+var _hold := 0.0        # how long this card holds (FIRST_HOLD the first time)
+var _hold_left := 0.0
 var demo_skill := 10.0
 var _cpu: CpuPlayer = null   # plays the Demo
 var _warn_left := 0.0
@@ -144,8 +151,9 @@ func _ready() -> void:
 
 ## Starts `new_mode`. With an intro ({"title", "body", "footer"}) the card
 ## shows first; play starts at the first touch on the box, or by itself after
-## INTRO_TIME (a bar on the card fills to show when). Without one, play
-## continues straight away.
+## INTRO_TIME (a bar on the card fills to show when). With "hold" (seconds;
+## FIRST_HOLD the first time, see first_time_hold()), touches don't start it
+## until the hold is over. Without an intro, play continues straight away.
 func play(new_mode: FightMode, intro := {}) -> void:
 	_cpu = null
 	_set_mode(new_mode)
@@ -153,6 +161,8 @@ func play(new_mode: FightMode, intro := {}) -> void:
 	_flash_left = 0.0
 	_intro = intro
 	_intro_left = INTRO_TIME if not intro.is_empty() else 0.0
+	_hold = clampf(float(intro.get("hold", 0.0)), 0.0, INTRO_TIME)
+	_hold_left = _hold
 	# No help text on the card (issue #333): the preview and the touch helper
 	# show the mode; the hint stays as the card's description for screen readers.
 	accessibility_name = str(intro.get("title", ""))
@@ -190,6 +200,23 @@ func switching() -> bool:
 ## True while the mode's intro card waits for the first touch.
 func intro_showing() -> bool:
 	return _intro_left > 0.0
+
+
+## True while a first-time card holds (touches don't start the fight).
+func holding() -> bool:
+	return _intro_left > 0.0 and _hold_left > 0.0
+
+
+## How long the card for `key` (a mode id, or "land:<id>") should hold: the
+## first time, FIRST_HOLD, and the save remembers it was seen ("seen_modes";
+## a game over keeps it); after that, 0.
+static func first_time_hold(save: Dictionary, key: String) -> float:
+	var seen: Array = save.get("seen_modes", [])
+	if seen.has(key):
+		return 0.0
+	seen.append(key)
+	save["seen_modes"] = seen
+	return FIRST_HOLD
 
 
 ## How far the intro card's wait has gone, 0..1 (1: the fight starts).
@@ -340,6 +367,7 @@ func _process(delta: float) -> void:
 		mode.motion(_sensor.read(), _sensor.available())
 	if _intro_left > 0.0:
 		_intro_left -= delta
+		_hold_left = maxf(_hold_left - delta, 0.0)
 	elif _warn_left > 0.0:
 		_warn_left -= delta
 		if _warn_left <= 0.0:
@@ -396,6 +424,9 @@ func _input(event: InputEvent) -> void:
 		var at: Vector2 = (make_input_local(event) as InputEventScreenTouch).position
 		if event.pressed:
 			_touches[event.index] = at
+			if holding():
+				# The first time, the card holds: the touch waits (issue #347).
+				return
 			if not switching() and _touch_zone().grow(4.0).has_point(at) and _pad_touches.size() < mode.max_fingers():
 				_pad_touches[event.index] = true
 				_intro_left = 0.0
@@ -639,6 +670,26 @@ func _card_layout() -> Dictionary:
 	return {"card": card, "helper": helper, "divider": divider, "top": top, "bottom": bottom, "preview": preview, "footer_y": card.end.y - 15.0}
 
 
+## The hold's border: a thick yellow line round `rect`, `left` (0..1) of it
+## still there, shrinking clockwise from the top middle.
+func _draw_hold_border(rect: Rect2, left: float) -> void:
+	var corners := [Vector2(rect.get_center().x, rect.position.y), Vector2(rect.end.x, rect.position.y), rect.end, Vector2(rect.position.x, rect.end.y), rect.position, Vector2(rect.get_center().x, rect.position.y)]
+	var total := rect.size.x * 2.0 + rect.size.y * 2.0
+	var want := total * clampf(left, 0.0, 1.0)
+	var points := PackedVector2Array([corners[0]])
+	for i in range(1, corners.size()):
+		var a: Vector2 = corners[i - 1]
+		var b: Vector2 = corners[i]
+		var length := a.distance_to(b)
+		if want <= length:
+			points.append(a.lerp(b, want / maxf(length, 0.001)))
+			break
+		points.append(b)
+		want -= length
+	if points.size() > 1:
+		_overlay.draw_polyline(points, HOLD_COLOR, 3.0)
+
+
 func _draw_overlay() -> void:
 	if mode == null:
 		return
@@ -670,9 +721,13 @@ func _draw_overlay() -> void:
 		_overlay.draw_rect(bar, Color("243447"))
 		_overlay.draw_rect(Rect2(bar.position, Vector2(bar.size.x * intro_progress(), bar.size.y)), Color("feae34"))
 		_overlay.draw_rect(bar, Color("5a6988"), false, 1.0)
+		# The first time, a thick yellow border runs down around the card
+		# while it holds (issue #347); the finger shows once it lets go.
+		if holding():
+			_draw_hold_border(card.grow(1.0), _hold_left / maxf(_hold, 0.001))
 		# Where to touch to start: a finger pressing, under the box (a gap)
 		# or on it. A motion mode starts by itself.
-		if not mode.uses_motion():
+		elif not mode.uses_motion():
 			var box := box_rect()
 			var tip := Vector2(box.get_center().x, box.end.y + 6.0 if _gap > 0.0 else box.end.y - 3.0)
 			TouchHelper.finger(_overlay, tip, fmod(now, 1.0) < 0.5)
