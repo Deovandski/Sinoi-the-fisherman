@@ -77,7 +77,7 @@ func build() -> void:
 	if info.has("money"):
 		var m: Array = info.money
 		var line := Money.text(str(m[0]), m[1], 7, Color("ffd166"), false)
-		line.alignment = BoxContainer.ALIGNMENT_BEGIN
+		line.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		box.add_child(line)
 	if info.has("price"):
 		box.add_child(Money.text(tr("Price: %s"), [int(info.price)], 7, Color("ffd166"), false))

@@ -93,7 +93,7 @@ func _ready() -> void:
 	series.pressed.connect(func(): Credits.open("series"))   # a real browser tab (issue #313)
 	row.add_child(series)
 	box.add_child(row)
-	_note = UiParts.small_label(Color("ffe08a"))
+	_note = UiParts.paragraph("", 7, Color("ffe08a"))
 	_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_note.custom_minimum_size = Vector2(120, 0)

@@ -39,11 +39,7 @@ func _ready() -> void:
 	top.add_theme_constant_override("separation", 6)
 	add_child(top)
 	top.add_child(UiParts.back_button(tr("< Back"), func(): get_tree().change_scene_to_file("res://scenes/debug.tscn")))
-	var title := Label.new()
-	title.text = tr("CPU stress test")
-	title.add_theme_font_size_override("font_size", 9)
-	title.add_theme_color_override("font_color", Color("f3e3b3"))
-	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var title := UiParts.line(tr("CPU stress test"), 9, Color("f3e3b3"))
 	top.add_child(title)
 	_run = UiParts.small_button(tr("Run"), _start)
 	top.add_child(_run)
@@ -56,14 +52,14 @@ func _ready() -> void:
 	column.offset_bottom = -2
 	column.add_theme_constant_override("separation", 2)
 	add_child(column)
-	var about := UiParts.small_label(Color("c0cbdc"))
+	var about := UiParts.paragraph("", 7, Color("c0cbdc"))
 	about.text = tr("Each square: fights the CPU caught out of %d, at skill 0, 5 and 10, for each difficulty. Press one for its numbers.") % BotStress.TRIES
 	about.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	column.add_child(about)
 	_status = UiParts.small_label(Color("ffe08a"))
 	_status.text = tr("Press Run to start.")
 	column.add_child(_status)
-	_detail = UiParts.small_label(Color("eef6fa"))
+	_detail = UiParts.paragraph("", 7, Color("eef6fa"))
 	_detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	column.add_child(_detail)
 

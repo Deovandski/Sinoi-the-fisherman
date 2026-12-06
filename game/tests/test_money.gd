@@ -26,15 +26,18 @@ func _init() -> void:
 	_check(m.get_child_count() == 2 and (m.get_child(0) as Label).text == "7", "changing the amount redraws it")
 	m.free()
 
+	# One rich text label that wraps between words (issue #346).
 	var row := Money.text("Need %s (you have %s)", [25, 4])
-	var kinds := []
-	for c in row.get_children():
-		kinds.append("money" if c is Money else (c as Label).text)
-	_check(kinds == ["Need", "money", "(you have", "money", ")"], "words and amounts in order: %s" % [kinds])
+	var words := row.get_parsed_text().replace(MoneyText.JOIN, "")
+	_check(row is MoneyText and row.autowrap_mode != TextServer.AUTOWRAP_OFF, "words with money wrap like any text")
+	_check(words.begins_with("Need 25") and words.contains("(you have 4") and words.ends_with(")"), "words and amounts in order: %s" % words)
 	row.free()
+	var alone := Money.text("%s", [130])
+	_check(alone.autowrap_mode == TextServer.AUTOWRAP_OFF and alone.get_parsed_text().replace(MoneyText.JOIN, "").begins_with("2"), "money on its own stays on one line")
+	alone.free()
 
 	var b := Money.button("Travel: %s", [55], func(): pass)
-	_check(b.text == "" and b.get_meta("money_row") is HBoxContainer, "a money button shows its amount as pictures")
+	_check(b.text == "" and b.get_meta("money_row") is MoneyText, "a money button shows its amount as pictures")
 	Money.plain(b, "You are here")
 	_check(b.text == "You are here" and not b.has_meta("money_row"), "and can go back to plain words")
 	b.free()

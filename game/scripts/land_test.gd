@@ -49,6 +49,7 @@ func _ready() -> void:
 	again.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	again.offset_left = -34
 	again.offset_right = -2
+	again.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	again.offset_top = 2
 	again.offset_bottom = 16
 	again.pressed.connect(func(): _select(_index))

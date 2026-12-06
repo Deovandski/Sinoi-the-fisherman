@@ -68,14 +68,12 @@ func _build() -> void:
 	version_row.add_theme_constant_override("separation", 2)
 	version_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(version_row)
-	var version := _label(tr("Pre-production build %s") % str(ProjectSettings.get_setting("application/config/version")), 7, Color("e3eef4"), 2)
-	version.autowrap_mode = TextServer.AUTOWRAP_OFF
-	version.custom_minimum_size = Vector2.ZERO
-	version.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	# A Line (issue #346): it shrinks, then wraps, and never hides the number.
+	var version := UiParts.line(tr("Pre-production build %s") % str(ProjectSettings.get_setting("application/config/version")), 7, Color("e3eef4"))
+	version.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	version.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	version.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	version.clip_text = true
-	version.tooltip_text = version.text
+	version.add_theme_constant_override("outline_size", 2)
+	version.add_theme_color_override("font_outline_color", Color("181425"))
 	version_row.add_child(version)
 	_update_button = Button.new()
 	_update_button.icon = HudIcons.icon("update")
@@ -195,9 +193,8 @@ func _refresh() -> void:
 		_stats.remove_child(child)
 		child.queue_free()
 	var purse := Money.text(tr("%s   Catches: %d") % ["%s", catches.size()], [int(SaveManager.data.get("pearls", 0))], 9, Color("ffffff"))
-	for l in purse.find_children("*", "Label", true, false):
-		l.add_theme_constant_override("outline_size", 2)
-		l.add_theme_color_override("font_outline_color", Color("181425"))
+	purse.add_theme_constant_override("outline_size", 2)
+	purse.add_theme_color_override("font_outline_color", Color("181425"))
 	_stats.add_child(purse)
 	_stats.add_child(_label(tr("At %s") % tr(str(SaveManager.data.get("location", Travel.start()))), 9, Color("ffffff"), 2))
 

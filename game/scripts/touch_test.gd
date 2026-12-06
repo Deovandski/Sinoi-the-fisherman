@@ -54,28 +54,26 @@ func _ready() -> void:
 	var names := PackedStringArray()
 	for e in _entries:
 		names.append(tr(e.name))
+	# The picker and the Demo share the top row: a longer word for Demo
+	# takes room from the picker, never runs off the screen (issue #346).
+	var head := HBoxContainer.new()
+	head.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	head.offset_left = 2
+	head.offset_right = -2
+	head.offset_top = 2
+	head.offset_bottom = 16
+	head.add_theme_constant_override("separation", 2)
+	add_child(head)
 	_picker = UiParts.picker(names, _select)
-	_picker.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	_picker.offset_left = 2
-	_picker.offset_right = -36
-	_picker.offset_top = 2
-	_picker.offset_bottom = 16
-	add_child(_picker)
+	_picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(_picker)
 
 	# Demo (issue #168): the mode plays itself, to see how it's meant to go.
 	# Its catches aren't counted in the results.
-	_demo = Button.new()
-	_demo.text = tr("Demo")
+	_demo = FitButton.new(tr("Demo"), 7)
 	_demo.toggle_mode = true
-	_demo.focus_mode = Control.FOCUS_NONE
-	_demo.add_theme_font_size_override("font_size", 7)
-	_demo.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	_demo.offset_left = -34
-	_demo.offset_right = -2
-	_demo.offset_top = 2
-	_demo.offset_bottom = 16
 	_demo.toggled.connect(_on_demo)
-	add_child(_demo)
+	head.add_child(_demo)
 
 	_slider = DifficultySlider.new()
 	_slider.set_anchors_preset(Control.PRESET_TOP_WIDE)
@@ -92,6 +90,7 @@ func _ready() -> void:
 	season.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	season.offset_left = -50
 	season.offset_right = -2
+	season.grow_horizontal = Control.GROW_DIRECTION_BEGIN   # a longer season name grows left
 	season.offset_top = 48
 	season.offset_bottom = 60
 	add_child(season)

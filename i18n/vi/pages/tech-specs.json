@@ -167,6 +167,10 @@
   "en": "Saved to: ",
   "t": "Lưu vào:"
  },
+ "3988f3289e2e": {
+  "en": "Names, places, coins and canon fish are written by sound where the script differs (Chinese, Japanese, Korean, Arabic, Thai, Hindi) and kept as in English elsewhere, spelled the way the series' glossaries spell them. Arabic runs right to left, so every screen is checked mirrored.",
+  "t": "Tên, địa danh, tiền xu và cá trong nguyên tác được viết theo âm ở những ngôn ngữ dùng chữ viết khác (Trung, Nhật, Hàn, Ả Rập, Thái, Hindi) và giữ như tiếng Anh ở các ngôn ngữ còn lại, theo cách viết trong bảng thuật ngữ của bộ truyện. Tiếng Ả Rập viết từ phải sang trái, nên mọi màn hình đều được kiểm tra ở dạng lật gương."
+ },
  "3b1e9cfa9bd1": {
   "en": "A game made of data",
   "t": "Trò chơi làm từ dữ liệu"
@@ -234,6 +238,10 @@
  "5d11e9cb9aab": {
   "en": "under Deo's direction, one issue and one pull request at a time",
   "t": "dưới sự chỉ đạo của Deo, mỗi lần một issue và một pull request"
+ },
+ "5de5ccbb4729": {
+  "en": "Every piece of text fits the narrowest phone in every language. A paragraph wraps; a title or a status line shrinks a size, then wraps; a button's words wrap and the button grows taller; a row of buttons flows onto a second line; and money in a sentence wraps with its coins. Nothing is cut short and nothing ends in \"...\". A test opens every screen and its pop-ups in every language at the narrowest width and fails the build when text runs off the screen or is cut. Why: on phones in Portuguese, Deo and his dad found text cut off and running past the edge, and leaving room for text 30% longer than English wasn't enough.",
+  "t": "Mọi đoạn chữ đều vừa với chiếc điện thoại hẹp nhất, trong mọi ngôn ngữ. Đoạn văn tự xuống dòng; tiêu đề hay dòng trạng thái nhỏ đi một cỡ rồi mới xuống dòng; chữ trên nút xuống dòng và nút cao lên; một hàng nút tràn xuống dòng thứ hai; và tiền trong câu xuống dòng cùng với đồng xu của nó. Không gì bị cắt và không gì kết thúc bằng \"...\". Một bài kiểm thử mở mọi màn hình và các cửa sổ bật lên của nó bằng mọi ngôn ngữ ở độ rộng hẹp nhất, và làm bản dựng thất bại khi chữ tràn ra ngoài màn hình hoặc bị cắt. Lý do: trên điện thoại dùng tiếng Bồ Đào Nha, Deo và bố anh thấy chữ bị cắt và tràn qua mép, và chừa chỗ cho chữ dài hơn tiếng Anh 30% là không đủ."
  },
  "5ef669455d31": {
   "en": "Fixed first",
@@ -338,10 +346,6 @@
  "78c897d17abc": {
   "en": "grows the view to fill the rest of the screen",
   "t": "mở rộng khung nhìn để lấp đầy phần còn lại của màn hình"
- },
- "79546b429dbb": {
-  "en": "the test scripts, then whole scenes: every screen opens, back goes back, going to the background saves, a new game starts right",
-  "t": "các kịch bản kiểm thử, rồi cả cảnh: mọi màn hình đều mở được, quay lại thì quay lại, chuyển xuống nền thì lưu, trò chơi mới bắt đầu đúng"
  },
  "7b249d4276bb": {
   "en": "tr()",
@@ -567,6 +571,10 @@
   "en": "Fonts cut to fit",
   "t": "Phông chữ cắt vừa đủ"
  },
+ "c257a7afdd70": {
+  "en": "the test scripts, then whole scenes: every screen opens, back goes back, going to the background saves, a new game starts right, text fits in every language",
+  "t": "các kịch bản kiểm thử, rồi cả cảnh: mọi màn hình đều mở được, quay lại thì quay lại, chuyển xuống nền thì lưu, trò chơi mới bắt đầu đúng, chữ vừa trong mọi ngôn ngữ"
+ },
  "c264df20f962": {
   "en": "The offline app",
   "t": "Ứng dụng ngoại tuyến"
@@ -683,10 +691,6 @@
   "en": "the only text anyone edits by hand",
   "t": "văn bản duy nhất được sửa bằng tay"
  },
- "de0094b728ce": {
-  "en": "every screen opens with no script error; back goes back; the background saves and mutes; a new game starts with 25 pearls",
-  "t": "mọi màn hình mở mà không lỗi kịch bản; quay lại thì quay lại; xuống nền thì lưu và tắt tiếng; trò chơi mới bắt đầu với 25 bi Pearl"
- },
  "dfedc748a2db": {
   "en": "All green?",
   "t": "Tất cả đều xanh?"
@@ -707,10 +711,6 @@
   "en": "Tests and checks",
   "t": "Kiểm thử và kiểm tra"
  },
- "e3054fc25e01": {
-  "en": "Names, places, coins and canon fish are written by sound where the script differs (Chinese, Japanese, Korean, Arabic, Thai, Hindi) and kept as in English elsewhere, spelled the way the series' glossaries spell them. Arabic runs right to left, so every screen is checked mirrored, and German, the longest, is the one that shows where text gets clipped.",
-  "t": "Tên, địa danh, tiền xu và cá trong nguyên tác được viết theo âm ở những ngôn ngữ dùng chữ viết khác (Trung, Nhật, Hàn, Ả Rập, Thái, Hindi) và giữ như tiếng Anh ở các ngôn ngữ còn lại, theo cách viết trong bảng thuật ngữ của bộ truyện. Tiếng Ả Rập viết từ phải sang trái, nên mọi màn hình đều được kiểm tra ở dạng lật gương, và tiếng Đức, dài nhất, là ngôn ngữ cho thấy chữ bị cắt ở đâu."
- },
  "e336e2415cd5": {
   "en": "No framework and nothing to build for the pages themselves. The parts every page shares (header, footer, loading screen, Install app) live once in <code translate=\"no\">tools/site_parts/</code>, and a script writes them into each page.",
   "t": "Không framework và không có gì phải dựng cho chính các trang. Những phần mọi trang dùng chung (đầu trang, chân trang, màn hình tải, Cài ứng dụng) chỉ nằm một lần trong <code translate=\"no\">tools/site_parts/</code>, và một kịch bản ghi chúng vào từng trang."
@@ -730,6 +730,10 @@
  "e8e478014a50": {
   "en": "a short map of the site, written by hand",
   "t": "một bản đồ ngắn của trang, viết tay"
+ },
+ "ea416cb05377": {
+  "en": "every screen opens with no script error; back goes back; the background saves and mutes; a new game starts with 25 pearls; text fits the narrowest phone in every language",
+  "t": "mọi màn hình mở mà không lỗi kịch bản; quay lại thì quay lại; xuống nền thì lưu và tắt tiếng; trò chơi mới bắt đầu với 25 bi Pearl; chữ vừa với điện thoại hẹp nhất trong mọi ngôn ngữ"
  },
  "eaa1cc8a9ae3": {
   "en": "Research by Deovandski and Claude",

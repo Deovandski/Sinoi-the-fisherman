@@ -34,11 +34,7 @@ func _ready() -> void:
 	top.add_theme_constant_override("separation", 4)
 	add_child(top)
 	top.add_child(UiParts.back_button(tr("< Map"), func(): get_tree().change_scene_to_file("res://scenes/play_map.tscn")))
-	var title := Label.new()
-	title.text = tr("Forway embassy")
-	title.add_theme_font_size_override("font_size", 9)
-	title.add_theme_color_override("font_color", Color("8fd3ff"))
-	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var title := UiParts.line(tr("Forway embassy"), 9, Color("8fd3ff"))
 	top.add_child(title)
 	_purse = Money.new(0, 8, Color("ffd166"))
 	top.add_child(_purse)
@@ -99,7 +95,7 @@ func _build() -> void:
 	var owed := Loans.forway_owed(_save)
 	if owed > 0:
 		var debt := Money.text(tr("You owe Forway %s"), [owed], 8, Color("ffd166"))
-		debt.alignment = BoxContainer.ALIGNMENT_BEGIN
+		debt.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		_box.add_child(debt)
 		_box.add_child(_label(tr("It grows %d%% a day. %d%% of everything you sell or hand in goes to Forway until it's paid.") % [rate, share], 7, Color("c0cbdc")))
 		var pearls := int(_save.get("pearls", 0))
@@ -114,8 +110,7 @@ func _build() -> void:
 		if Loans.can_borrow_to_pay(_save):
 			_box.add_child(_label(tr("The guard has heard about the loan sharks' threat. Forway can lend you what you're short of paying them."), 7, Color("e43b44")))
 			_box.add_child(Money.button(tr("Borrow what you're short: %s"), [Loans.threat_short(_save)], _borrow_to_pay))
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 3)
+		var row := UiParts.flow_row(3, true)
 		for amount in Loans.forway_amounts():
 			var b := Money.button(tr("Borrow %s"), [amount], _borrow.bind(amount), 7)
 			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -149,7 +144,7 @@ func _build() -> void:
 		col.add_theme_constant_override("separation", 0)
 		col.add_child(_label(tr(str(fish.get("name", bounty.fish))), 8, Color("eef6fa")))
 		var reward := Money.text(tr("Reward: %s"), [int(bounty.reward)], 7, Color("ffd166"))
-		reward.alignment = BoxContainer.ALIGNMENT_BEGIN
+		reward.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		col.add_child(reward)
 		line.add_child(col)
 		if bool(bounty.done):
@@ -204,10 +199,7 @@ func _claim(bounty: Dictionary) -> void:
 
 ## A short word on the right of a bounty (no wrapping).
 func _tag(text: String, color: Color) -> Label:
-	var l := Label.new()
-	l.text = text
-	l.add_theme_font_size_override("font_size", 7)
-	l.add_theme_color_override("font_color", color)
+	var l := UiParts.line(text, 7, color)
 	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	return l
 

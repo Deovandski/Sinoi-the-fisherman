@@ -1,0 +1,218 @@
+extends Node
+## Text fits, in every language (issue #346). Opens every screen, and the
+## pop-ups on them, at the narrowest phone width (180 wide, the game's base
+## size) in each language, and fails if any text:
+## - runs past the screen's edge (OFFSCREEN);
+## - is a one-line label wider than its box (CUT);
+## - is cut on purpose (CLIP: clip_text) or ends in "..." (ELLIPSIS).
+## Each problem names the language, the screen and the text. Headless:
+##   godot --headless --path game res://tests/text_fit.tscn               # all 15
+##   godot --headless --path game res://tests/text_fit.tscn -- pt de ar   # some
+## Prints TEXT FIT OK and exits 0, or lists the problems and exits 1.
+## The kinds of text that pass are in UiParts (Paragraph, Line, Button).
+
+const FRAMES := 4
+
+var _problems := 0
+var _seen := {}
+
+
+func _ready() -> void:
+	# The narrowest phone: exactly the base size, 180 wide (ScreenFitter only
+	# ever makes the view wider).
+	var fitter := get_node_or_null("/root/ScreenFitter")
+	if fitter != null:
+		fitter.process_mode = Node.PROCESS_MODE_DISABLED
+		if get_tree().root.size_changed.is_connected(fitter.fit):
+			get_tree().root.size_changed.disconnect(fitter.fit)
+	get_tree().root.content_scale_size = ScreenFit.BASE
+	get_tree().root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP
+	await get_tree().process_frame
+	var codes: Array = Array(OS.get_cmdline_user_args())
+	if codes.is_empty():
+		codes = Languages.LIST.keys()
+	var sm := get_node("/root/SaveManager")
+	sm.save_path = "user://text_fit_save.json"   # never touch a real save
+	var scenes: Array[String] = []
+	for f in ResourceLoader.list_directory("res://scenes"):
+		if f.ends_with(".tscn"):
+			scenes.append(f.get_basename())
+	scenes.sort()
+	var view := get_viewport().get_visible_rect().size
+	print("TEXT FIT at %d x %d, %d screens, languages %s" % [view.x, view.y, scenes.size(), " ".join(codes)])
+	for code in codes:
+		_made_up_save(sm, str(code))
+		for name in scenes:
+			await _screen(str(code), name)
+	if _problems > 0:
+		print("TEXT FIT FAILED: %d problems" % _problems)
+		get_tree().quit(1)
+	else:
+		print("TEXT FIT OK %d languages" % codes.size())
+		get_tree().quit(0)
+
+
+## A save with a bit of everything, so lists aren't empty (never written).
+func _made_up_save(sm: Node, code: String) -> void:
+	sm.data = sm.default_data()
+	var save: Dictionary = sm.data
+	save.settings["language"] = code
+	Languages.apply()
+	save.play.intro_seen = true
+	save.pearls = 182
+	save.location = "Sanbi"
+	save.play.day = 11
+	save.play.energy = 7
+	var fish := ["magatum", "sanbi", "karkoi", "bagnazu", "sanbi", "hash_sanbi"]
+	var n := 0
+	for d in [1, 2, 4, 5, 7, 8, 10]:
+		for i in (d % 3) + 1:
+			var id: String = fish[n % fish.size()]
+			n += 1
+			var entry := {"fish": id, "pearls": 6 + (n * 7) % 20, "quality": n % 3, "size_cm": 30.0 + n * 3.0, "streak": 0, "caught_at": "2026-12-%02dT%02d:%02d:00" % [1 + d / 4, 9 + i, (n * 13) % 60], "day": d, "place": "Sanbi", "night": id.begins_with("hash_")}
+			save.catches.append(entry)
+			Journal.record(save.journal, entry)
+	Trip.start(save, "Sanbi", {"kind": "shore", "spot": "sanbi_docks"}, false)
+
+
+func _screen(code: String, name: String) -> void:
+	var s: Node = load("res://scenes/%s.tscn" % name).instantiate()
+	get_tree().root.add_child(s)
+	get_tree().current_scene = s
+	await _frames()
+	var target: Node = s if is_instance_valid(s) else get_tree().current_scene
+	if target != null and is_instance_valid(target):
+		_check(code, name, target)
+		await _popups(code, name, target)
+	for n in get_tree().root.get_children():
+		if n != self and n.get_parent() == get_tree().root and not _is_autoload(n):
+			n.queue_free()
+	await get_tree().process_frame
+
+
+## The pop-ups each screen opens.
+func _popups(code: String, name: String, screen: Node) -> void:
+	var save: Dictionary = SaveManager.data
+	match name:
+		"main":
+			await _popup(code, "main › Settings", SettingsPanel.show_for(screen))
+			await _popup(code, "main › Money", MoneyInfo.show_for(screen, 18273))
+			var cards := {
+				"money": Explainers.money(), "energy": Explainers.energy(), "backpack": Explainers.backpack(),
+				"date": Explainers.date(), "where": Explainers.where(), "when": Explainers.when(),
+				"go fishing": Explainers.go_fishing(), "travel": Explainers.travel(), "road": Explainers.road(),
+				"all fish": Explainers.all_fish(), "deal": Explainers.deal(), "help box": Explainers.help_box(),
+				"danger": Explainers.danger(save), "level": Explainers.level(save),
+				"season": Explainers.season(save), "weather": Explainers.weather(save),
+			}
+			for card in cards:
+				await _popup(code, "explain › " + card, ExplainDialog.show_for(screen, cards[card]))
+			for e in FishCatalog.entries():
+				await _popup(code, "fish › " + str(e.get("id", "")), FishPopup.show_for(screen, str(e.get("id", "")), {"save": save, "place": "Sanbi"}))
+		"play_map":
+			# Each place's pop-up, where Sinoi is and away.
+			for p in Travel.places():
+				var id := str(p.get("id", ""))
+				if id == "" or not screen.has_method("_on_picked"):
+					continue
+				screen.call("_on_picked", id)
+				await _frames()
+				_check(code, "play_map › " + id, screen)
+
+
+func _popup(code: String, label: String, panel: Node) -> void:
+	await _frames()
+	if is_instance_valid(panel):
+		_check(code, label, panel)
+		panel.queue_free()
+	await get_tree().process_frame
+
+
+func _frames() -> void:
+	for i in FRAMES:
+		await get_tree().process_frame
+
+
+func _is_autoload(n: Node) -> bool:
+	return ProjectSettings.has_setting("autoload/" + n.name)
+
+
+func _check(code: String, screen: String, root: Node) -> void:
+	var view := get_viewport().get_visible_rect().size
+	for c in root.find_children("*", "Control", true, false):
+		var ctl := c as Control
+		if not ctl.is_visible_in_tree():
+			continue
+		var text := _text(ctl)
+		if text.strip_edges() == "":
+			continue
+		var r := ctl.get_global_rect()
+		var seen := _seen_rect(ctl, Rect2(Vector2.ZERO, view))
+		if seen.size.x <= 0.0 or seen.size.y <= 0.0 or not seen.intersects(r):
+			continue   # scrolled or slid out of sight (a reel, the map's labels)
+		var kind := ""
+		if r.position.x < seen.position.x - 1.0 or r.end.x > seen.end.x + 1.0:
+			kind = "OFFSCREEN"
+		elif _clips(ctl):
+			kind = "CLIP"
+		elif _ellipsis(ctl):
+			kind = "ELLIPSIS"
+		elif ctl is Label and (ctl as Label).autowrap_mode == TextServer.AUTOWRAP_OFF:
+			var font := ctl.get_theme_font("font")
+			var w := FitLabel.widest_line(text, font, ctl.get_theme_font_size("font_size"))
+			if w > r.size.x + 1.0:
+				kind = "CUT"
+		if kind == "":
+			continue
+		var line := "%s\t%s\t%s\t%s\t%s" % [code, screen, kind, ctl.get_class(), text.replace("\n", " ").left(50)]
+		if _seen.has(line):
+			continue
+		_seen[line] = true
+		_problems += 1
+		print("TEXT FIT\t" + line + "\t(x %d to %d, screen %d)" % [r.position.x, r.end.x, view.x])
+
+
+## The part of the screen a control can show in: the screen, cut down by every
+## scroll box above it that only scrolls up and down. Text inside something
+## that slides sideways on purpose (the travel reel, the map's labels) and
+## isn't wholly inside it is a card peeking in: skipped (an empty rect).
+static func _seen_rect(ctl: Control, screen: Rect2) -> Rect2:
+	var seen := screen
+	var r := ctl.get_global_rect()
+	var p := ctl.get_parent()
+	while p != null:
+		if p is Control and (p as Control).clip_contents:
+			var box := (p as Control).get_global_rect()
+			var up_down := p is ScrollContainer and (p as ScrollContainer).horizontal_scroll_mode == ScrollContainer.SCROLL_MODE_DISABLED
+			if up_down:
+				seen = seen.intersection(box)
+			elif not box.encloses(r.grow(-0.5)):
+				return Rect2()
+		p = p.get_parent()
+	return seen
+
+
+static func _text(ctl: Control) -> String:
+	if ctl is Label:
+		return (ctl as Label).text
+	if ctl is Button:
+		return (ctl as Button).text
+	if ctl is RichTextLabel:
+		return (ctl as RichTextLabel).get_parsed_text()
+	return ""
+
+
+static func _clips(ctl: Control) -> bool:
+	if ctl is Label:
+		return (ctl as Label).clip_text
+	if ctl is Button:
+		return (ctl as Button).clip_text
+	return false
+
+
+static func _ellipsis(ctl: Control) -> bool:
+	if ctl is Label:
+		return (ctl as Label).text_overrun_behavior != TextServer.OVERRUN_NO_TRIMMING
+	if ctl is Button:
+		return (ctl as Button).text_overrun_behavior != TextServer.OVERRUN_NO_TRIMMING
+	return false

@@ -38,7 +38,7 @@
      "steps": [
       {"kind": "start", "title": "Push to main", "text": "or a pull request: the same steps, without the deploy"},
       {"icon": "📦", "title": "Download Godot", "text": "kept in a cache between runs"},
-      {"icon": "🧪", "title": "Run every test", "text": "the test scripts, then whole scenes: every screen opens, back goes back, going to the background saves, a new game starts right", "code": "game/tests/"},
+      {"icon": "🧪", "title": "Run every test", "text": "the test scripts, then whole scenes: every screen opens, back goes back, going to the background saves, a new game starts right, text fits in every language", "code": "game/tests/"},
       {"icon": "🔁", "title": "Check every copy against its source", "text": "shared page parts, game strings, translations, the ideas log", "code": "sync_site.py --check"},
       {"icon": "🔢", "title": "Work out the version", "text": "MAJOR.MINOR plus the pull requests merged since", "code": "tools/version.py --stamp"},
       {"icon": "🎮", "title": "Export the web game", "text": "an installable app at /play/", "code": "godot --export-release Web"},
@@ -164,7 +164,8 @@
      ]
     }},
     {"p": "The game and this website speak the series' languages: Chinese, Japanese, Portuguese, Spanish, Arabic, Korean, Malay, Thai, German, Vietnamese, Italian, French, Hindi and Indonesian, plus English. Claude translates them ahead of time, in batches; a sentence that changed shows in English until the next batch, so an English change never waits."},
-    {"p": "Names, places, coins and canon fish are written by sound where the script differs (Chinese, Japanese, Korean, Arabic, Thai, Hindi) and kept as in English elsewhere, spelled the way the series' glossaries spell them. Arabic runs right to left, so every screen is checked mirrored, and German, the longest, is the one that shows where text gets clipped."}
+    {"p": "Names, places, coins and canon fish are written by sound where the script differs (Chinese, Japanese, Korean, Arabic, Thai, Hindi) and kept as in English elsewhere, spelled the way the series' glossaries spell them. Arabic runs right to left, so every screen is checked mirrored."},
+    {"p": "Every piece of text fits the narrowest phone in every language. A paragraph wraps; a title or a status line shrinks a size, then wraps; a button's words wrap and the button grows taller; a row of buttons flows onto a second line; and money in a sentence wraps with its coins. Nothing is cut short and nothing ends in \"...\". A test opens every screen and its pop-ups in every language at the narrowest width and fails the build when text runs off the screen or is cut. Why: on phones in Portuguese, Deo and his dad found text cut off and running past the edge, and leaving room for text 30% longer than English wasn't enough."}
    ]
   },
   {
@@ -219,7 +220,7 @@
      "steps": [
       {"kind": "start", "title": "Pull request opened"},
       {"icon": "🧪", "title": "Test scripts", "text": "saves, fights, the backpack, markets, loans, weather, translations and more", "code": "godot -s res://tests/test_*.gd"},
-      {"icon": "🎬", "title": "Scene checks", "text": "every screen opens with no script error; back goes back; the background saves and mutes; a new game starts with 25 pearls"},
+      {"icon": "🎬", "title": "Scene checks", "text": "every screen opens with no script error; back goes back; the background saves and mutes; a new game starts with 25 pearls; text fits the narrowest phone in every language"},
       {"icon": "🔁", "title": "Copy checks", "text": "every generated file matches its source"},
       {"kind": "decision", "title": "All green?", "branches": [
        {"label": "Yes", "steps": [{"kind": "end", "title": "Deo plays it"}]},

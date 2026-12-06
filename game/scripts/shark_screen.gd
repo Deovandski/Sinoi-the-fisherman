@@ -43,11 +43,7 @@ func _ready() -> void:
 	top.add_theme_constant_override("separation", 4)
 	add_child(top)
 	top.add_child(UiParts.back_button(tr("< Map"), func(): get_tree().change_scene_to_file("res://scenes/play_map.tscn")))
-	var title := Label.new()
-	title.text = tr("Loan shark")
-	title.add_theme_font_size_override("font_size", 9)
-	title.add_theme_color_override("font_color", Color("e43b44"))
-	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var title := UiParts.line(tr("Loan shark"), 9, Color("e43b44"))
 	top.add_child(title)
 	_purse = Money.new(0, 8, Color("ffd166"))
 	top.add_child(_purse)
@@ -106,7 +102,7 @@ func _build() -> void:
 	var owed := Loans.shark_owed(_save, _region)
 	if owed > 0:
 		var debt := Money.text(tr("You owe him %s"), [owed], 8, Color("ffd166"))
-		debt.alignment = BoxContainer.ALIGNMENT_BEGIN
+		debt.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		_box.add_child(debt)
 		var left := Loans.days_left(_save, _region)
 		if left >= 0:
@@ -121,8 +117,7 @@ func _build() -> void:
 	elif not Loans.threatened(_save):
 		_box.add_child(_label(tr("\"Need pearls? No questions, no shares. Sign in blood and they're yours.\""), 8, Color("eef6fa")))
 		_box.add_child(_label(tr("One loan in this region, %d%% a day, signed in blood. Nothing is taken from your sales: pay it all back here within %d days.") % [rate, int(Loans.config().get("sharks", {}).get("days", 10))], 7, Color("c0cbdc")))
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 3)
+		var row := UiParts.flow_row(3, true)
 		for amount in Loans.shark_amounts():
 			var b := Money.button(tr("Borrow %s"), [amount], _borrow.bind(amount), 7)
 			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -140,7 +135,7 @@ func _build() -> void:
 	var elsewhere := Loans.shark_total(_save) - owed
 	if elsewhere > 0:
 		var other := Money.text(tr("Other regions' sharks are owed %s."), [elsewhere], 7, Color("8b9bb4"))
-		other.alignment = BoxContainer.ALIGNMENT_BEGIN
+		other.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		_box.add_child(other)
 
 

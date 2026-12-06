@@ -38,11 +38,7 @@ func _ready() -> void:
 	top.add_theme_constant_override("separation", 4)
 	add_child(top)
 	top.add_child(UiParts.back_button(tr("< Map"), _to_map))
-	var title := Label.new()
-	title.text = tr("Barter with a Cruro")
-	title.add_theme_font_size_override("font_size", 9)
-	title.add_theme_color_override("font_color", Color("7ed89a"))
-	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var title := UiParts.line(tr("Barter with a Cruro"), 9, Color("7ed89a"))
 	top.add_child(title)
 	# The Cruro, at twice the size: writing, grunting, nodding.
 	_cruro = Sheet.open(ART)
@@ -130,7 +126,7 @@ func _offer_row(offer: Dictionary) -> Control:
 	panel.add_child(row)
 	row.add_child(_icon(FishCatalog.art(str(offer.want), 16)))
 	var want_name := tr(str(FishCatalog.entry(str(offer.want)).get("name", offer.want)))
-	var words := UiParts.small_label(Color("eef6fa"))
+	var words := UiParts.paragraph("", 7, Color("eef6fa"))
 	words.text = tr("%d %s for %s") % [int(offer.count), want_name, _give_name(offer)]
 	words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL

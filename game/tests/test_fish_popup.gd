@@ -150,6 +150,8 @@ func _texts(n: Node) -> Array:
 	var out := []
 	if n is Label:
 		out.append(n.text)
+	elif n is RichTextLabel:   # money in words (MoneyText, issue #346)
+		out.append((n as RichTextLabel).get_parsed_text())
 	for c in n.get_children():
 		out.append_array(_texts(c))
 	return out

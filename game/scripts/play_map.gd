@@ -24,7 +24,7 @@ const SIDE_SLACK := 8.0                      # how far the pop-up must not fit b
 var _season: Button
 var _date: Button
 var _weather: Button
-var _bottom: HBoxContainer
+var _bottom: HFlowContainer
 var _footer: ColorRect
 var _scroll: ScrollContainer
 var _map: MapView
@@ -86,17 +86,19 @@ func _ready() -> void:
 	fishing_chosen.connect(_on_fishing_chosen)
 	add_child(_map)
 
-	var top := HBoxContainer.new()
+	# A row that wraps onto a second line when a language runs long (#346);
+	# the map starts under it either way.
+	var top := UiParts.flow_row(4)
 	top.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	top.offset_left = 2
 	top.offset_right = -2
 	top.offset_top = 2
 	top.offset_bottom = 15
-	top.add_theme_constant_override("separation", 4)
 	add_child(top)
 	top.add_child(UiParts.back_button(tr("< Home"), func(): get_tree().change_scene_to_file("res://scenes/main.tscn")))
 	_status = HBoxContainer.new()
 	_status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_status.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_status.alignment = BoxContainer.ALIGNMENT_BEGIN
 	top.add_child(_status)
 	# Top right (issue #186): the backpack, with how many fish are in it
@@ -160,10 +162,10 @@ func _ready() -> void:
 	_footer.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
 	_footer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_footer)
-	_bottom = HBoxContainer.new()
+	# A row that wraps onto a second line when a language runs long (#346).
+	_bottom = UiParts.flow_row(4, true)
 	_bottom.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	_bottom.alignment = BoxContainer.ALIGNMENT_CENTER
-	_bottom.add_theme_constant_override("separation", 4)
+	_bottom.minimum_size_changed.connect(func(): _layout_footer.call_deferred())
 	_bottom.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_bottom)
 	var season := Seasons.now(SaveManager.data)
@@ -278,7 +280,8 @@ func _process(delta: float) -> void:
 ## The footer's height: the space the map leaves at its own size, at
 ## least FOOTER_MIN (issue #188).
 func footer_height() -> float:
-	return maxf(FOOTER_MIN, size.y - _map.offset_top - _map.map_size().y)
+	var row := _bottom.get_combined_minimum_size().y + 4.0 if _bottom != null else 0.0
+	return maxf(maxf(FOOTER_MIN, row), size.y - _map.offset_top - _map.map_size().y)
 
 
 ## The map stops at the footer, and the season, day and weather sit in the
@@ -288,7 +291,9 @@ func _layout_footer() -> void:
 	_map.offset_bottom = -h
 	_footer.offset_top = -h
 	_footer.offset_bottom = 0
-	_bottom.offset_top = -h
+	# Its buttons in the middle of it, on one line or two (issue #346).
+	var row := _bottom.get_combined_minimum_size().y
+	_bottom.offset_top = -h + floorf((h - row) / 2.0)
 	_bottom.offset_bottom = 0
 
 
@@ -370,11 +375,7 @@ func _build_popup() -> void:
 	# The place's name, with an X at the top right that closes the pop-up
 	# (issue #123).
 	var head := HBoxContainer.new()
-	var title := Label.new()
-	title.text = tr(str(place.get("name", _selected)))
-	title.add_theme_font_size_override("font_size", 9)
-	title.add_theme_color_override("font_color", Color("ffd166"))
-	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var title := UiParts.line(tr(str(place.get("name", _selected))), 9, Color("ffd166"))
 	head.add_child(title)
 	var x := Button.new()
 	x.text = "X"
@@ -810,11 +811,7 @@ func _way_card(id: String, trip: Dictionary) -> Control:
 	scene.egua = Egua.kind(SaveManager.data) if Egua.owns(SaveManager.data) else "adult"
 	scene.custom_minimum_size = Vector2(0, 19)
 	box.add_child(scene)
-	var name := Label.new()
-	name.text = Travel.way_name(id, trip)
-	name.add_theme_font_size_override("font_size", 7)
-	name.add_theme_color_override("font_color", Color("ffd166") if id == "merchant" else Color("eef6fa"))
-	name.clip_text = true
+	var name := UiParts.line(Travel.way_name(id, trip), 7, Color("ffd166") if id == "merchant" else Color("eef6fa"))
 	box.add_child(name)
 	var cost := Travel.price_for(SaveManager.data, trip, id)
 	if cost > 0:
@@ -823,7 +820,7 @@ func _way_card(id: String, trip: Dictionary) -> Control:
 		var free := UiParts.small_label(Color("7fe0a0"))
 		free.text = tr("Free")
 		box.add_child(free)
-	var perks := UiParts.small_label(Color("c0cbdc"))
+	var perks := UiParts.paragraph("", 7, Color("c0cbdc"))
 	perks.text = way_perks(id, trip)
 	perks.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	perks.add_theme_font_size_override("font_size", 6)
@@ -1012,7 +1009,7 @@ func _stop_name(id: String) -> Label:
 
 
 func _small(text: String) -> Label:
-	var label := UiParts.small_label(Color("d7e6ec"))
+	var label := UiParts.paragraph("", 7, Color("d7e6ec"))
 	label.text = text
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.custom_minimum_size = Vector2(INNER_W, 0)

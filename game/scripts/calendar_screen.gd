@@ -40,10 +40,7 @@ func _ready() -> void:
 	top.add_theme_constant_override("separation", 6)
 	add_child(top)
 	top.add_child(UiParts.back_button(tr("< Map"), go_back))
-	var heading := Label.new()
-	heading.text = tr("Calendar")
-	heading.add_theme_font_size_override("font_size", 10)
-	heading.add_theme_color_override("font_color", Color("f3e3b3"))
+	var heading := UiParts.line(tr("Calendar"), 10, Color("f3e3b3"))
 	top.add_child(heading)
 
 	var nav := HBoxContainer.new()
@@ -92,7 +89,6 @@ func _ready() -> void:
 		l.tooltip_text = tr(str(w))
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		l.clip_text = true
 		heads.add_child(l)
 
 	_scroll = ScrollContainer.new()

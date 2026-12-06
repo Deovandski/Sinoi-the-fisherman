@@ -69,7 +69,7 @@ func _ready() -> void:
 	_view.page_changed.connect(func(_p: int): _refresh())
 	_view.refused.connect(func(reason: String) -> void: _note.text = reason)
 
-	_note = UiParts.small_label(Color("ffd166"))
+	_note = UiParts.paragraph("", 7, Color("ffd166"))
 	_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(_note)

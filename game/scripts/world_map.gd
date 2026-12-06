@@ -35,7 +35,6 @@ func _ready() -> void:
 	top.add_child(UiParts.back_button(tr("< Back"), func(): get_tree().change_scene_to_file("res://scenes/debug.tscn")))
 	_status = UiParts.small_label()
 	_status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_status.clip_text = true
 	top.add_child(_status)
 	_purse = Money.new(0, 7)
 	top.add_child(_purse)
@@ -68,7 +67,7 @@ func _ready() -> void:
 	_title = UiParts.small_label(Color("ffd166"))
 	_title.add_theme_font_size_override("font_size", 9)
 	panel.add_child(_title)
-	_info = UiParts.small_label()
+	_info = UiParts.paragraph("", 7, Color("c9dbe4"))
 	_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	panel.add_child(_info)
 	_go = Button.new()

@@ -167,6 +167,10 @@
   "en": "Saved to: ",
   "t": "保存到："
  },
+ "3988f3289e2e": {
+  "en": "Names, places, coins and canon fish are written by sound where the script differs (Chinese, Japanese, Korean, Arabic, Thai, Hindi) and kept as in English elsewhere, spelled the way the series' glossaries spell them. Arabic runs right to left, so every screen is checked mirrored.",
+  "t": "在文字不同的语言（中文、日语、韩语、阿拉伯语、泰语、印地语）里，名字、地名、货币和正典中的鱼按读音书写，在其他语言里保持英文，拼法都按系列的词汇表。阿拉伯语从右向左书写，所以每个界面都要镜像检查。"
+ },
  "3b1e9cfa9bd1": {
   "en": "A game made of data",
   "t": "由数据构成的游戏"
@@ -234,6 +238,10 @@
  "5d11e9cb9aab": {
   "en": "under Deo's direction, one issue and one pull request at a time",
   "t": "在 Deo 的指导下，一个 issue 一个拉取请求地做"
+ },
+ "5de5ccbb4729": {
+  "en": "Every piece of text fits the narrowest phone in every language. A paragraph wraps; a title or a status line shrinks a size, then wraps; a button's words wrap and the button grows taller; a row of buttons flows onto a second line; and money in a sentence wraps with its coins. Nothing is cut short and nothing ends in \"...\". A test opens every screen and its pop-ups in every language at the narrowest width and fails the build when text runs off the screen or is cut. Why: on phones in Portuguese, Deo and his dad found text cut off and running past the edge, and leaving room for text 30% longer than English wasn't enough.",
+  "t": "每段文字在每种语言里都能放进最窄的手机。段落会换行；标题或状态行先缩小一号字，再换行；按钮的文字换行，按钮随之变高；一排按钮会排到第二行；句子里的钱连同硬币一起换行。没有文字被截断，也没有文字以“...”结尾。一个测试会在每种语言、最窄的宽度下打开每个界面和它的弹窗，只要有文字跑出屏幕或被截断，构建就失败。原因：Deo 和他父亲在手机上用葡萄牙语玩时，发现文字被截断、跑出屏幕边缘，而给比英语长 30% 的文字留空间并不够。"
  },
  "5ef669455d31": {
   "en": "Fixed first",
@@ -338,10 +346,6 @@
  "78c897d17abc": {
   "en": "grows the view to fill the rest of the screen",
   "t": "把画面扩展到填满屏幕的剩余部分"
- },
- "79546b429dbb": {
-  "en": "the test scripts, then whole scenes: every screen opens, back goes back, going to the background saves, a new game starts right",
-  "t": "先是测试脚本，然后是完整场景：每个界面都能打开、返回能返回、切到后台会存档、新游戏正确开始"
  },
  "7b249d4276bb": {
   "en": "tr()",
@@ -567,6 +571,10 @@
   "en": "Fonts cut to fit",
   "t": "字体按需裁剪"
  },
+ "c257a7afdd70": {
+  "en": "the test scripts, then whole scenes: every screen opens, back goes back, going to the background saves, a new game starts right, text fits in every language",
+  "t": "先是测试脚本，然后是完整场景：每个界面都能打开、返回能返回、切到后台会存档、新游戏正确开始、每种语言的文字都放得下"
+ },
  "c264df20f962": {
   "en": "The offline app",
   "t": "离线应用"
@@ -683,10 +691,6 @@
   "en": "the only text anyone edits by hand",
   "t": "唯一由人手编辑的文本"
  },
- "de0094b728ce": {
-  "en": "every screen opens with no script error; back goes back; the background saves and mutes; a new game starts with 25 pearls",
-  "t": "每个界面打开时都没有脚本错误；返回能返回；切到后台会存档并静音；新游戏以 25 珀尔开始"
- },
  "dfedc748a2db": {
   "en": "All green?",
   "t": "全部通过？"
@@ -707,10 +711,6 @@
   "en": "Tests and checks",
   "t": "测试与检查"
  },
- "e3054fc25e01": {
-  "en": "Names, places, coins and canon fish are written by sound where the script differs (Chinese, Japanese, Korean, Arabic, Thai, Hindi) and kept as in English elsewhere, spelled the way the series' glossaries spell them. Arabic runs right to left, so every screen is checked mirrored, and German, the longest, is the one that shows where text gets clipped.",
-  "t": "在文字不同的语言（中文、日语、韩语、阿拉伯语、泰语、印地语）里，名字、地名、货币和正典中的鱼按读音书写，在其他语言里保持英文，拼法都按系列的词汇表。阿拉伯语从右向左书写，所以每个界面都要镜像检查；德语最长，最能看出哪里文字会被截断。"
- },
  "e336e2415cd5": {
   "en": "No framework and nothing to build for the pages themselves. The parts every page shares (header, footer, loading screen, Install app) live once in <code translate=\"no\">tools/site_parts/</code>, and a script writes them into each page.",
   "t": "没有框架，页面本身也无需构建。每个页面共享的部分（页头、页脚、加载画面、安装应用）只在 <code translate=\"no\">tools/site_parts/</code> 里放一份，由脚本写进每个页面。"
@@ -730,6 +730,10 @@
  "e8e478014a50": {
   "en": "a short map of the site, written by hand",
   "t": "网站的简短地图，手写"
+ },
+ "ea416cb05377": {
+  "en": "every screen opens with no script error; back goes back; the background saves and mutes; a new game starts with 25 pearls; text fits the narrowest phone in every language",
+  "t": "每个界面打开时都没有脚本错误；返回能返回；切到后台会存档并静音；新游戏以 25 珀尔开始；每种语言的文字都能放进最窄的手机"
  },
  "eaa1cc8a9ae3": {
   "en": "Research by Deovandski and Claude",

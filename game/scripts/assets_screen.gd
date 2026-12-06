@@ -39,14 +39,12 @@ func _ready() -> void:
 	top.add_theme_constant_override("separation", 6)
 	add_child(top)
 	top.add_child(UiParts.back_button(tr("< Back"), func(): get_tree().change_scene_to_file("res://scenes/debug.tscn")))
-	var title := Label.new()
-	title.text = tr("Assets")
-	title.add_theme_font_size_override("font_size", 10)
-	title.add_theme_color_override("font_color", Color("f3e3b3"))
+	var title := UiParts.line(tr("Assets"), 10, Color("f3e3b3"))
 	top.add_child(title)
 	# How much of the art is still AI, in the illustrator's hands, or done.
 	_counts = UiParts.small_label(Color("9fc3d6"))
 	_counts.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_counts.size_flags_stretch_ratio = 2.0   # more of the row than the title
 	_counts.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	var all_keys := []
 	for item in AssetCatalog.items():
@@ -76,14 +74,14 @@ func _ready() -> void:
 	toggles.offset_right = -2
 	toggles.offset_top = 34
 	toggles.offset_bottom = 48
-	toggles.add_theme_constant_override("separation", 2)
+	toggles.add_theme_constant_override("separation", 1)
 	add_child(toggles)
 	var seasons := ButtonGroup.new()
 	for season in Seasons.ALL:
 		var b := _toggle("", Seasons.icon(season), seasons, season == _season, func(): _set_look(season, _night))
 		b.tooltip_text = Seasons.label(season)
 		b.size_flags_horizontal = Control.SIZE_FILL
-		b.custom_minimum_size = Vector2(18, 0)
+		b.custom_minimum_size = Vector2(16, 0)
 		toggles.add_child(b)
 	_season_name = UiParts.small_label(Color("ffd166"))
 	_season_name.text = Seasons.label(_season)
@@ -92,9 +90,11 @@ func _ready() -> void:
 	toggles.add_child(_season_name)
 	var times := ButtonGroup.new()
 	for night in [false, true]:
-		var t := _toggle(tr("Night") if night else tr("Day"), null, times, not night, func(): _set_look(_season, night))
+		# Icons, like the seasons (their names are the tooltips): the row
+		# fits the narrowest phone in every language (issue #346).
+		var t := _toggle("", HudIcons.icon("night" if night else "day"), times, not night, func(): _set_look(_season, night))
+		t.tooltip_text = tr("Night") if night else tr("Day")
 		t.size_flags_horizontal = Control.SIZE_FILL
-		t.custom_minimum_size = Vector2(30, 0)
 		toggles.add_child(t)
 
 	_preview = AssetPreview.new()
@@ -116,6 +116,8 @@ func _ready() -> void:
 	_lights.position = Vector2(6, 54)
 	_lights.size = _lights.get_combined_minimum_size()
 	add_child(_lights)
+	# The plate is as wide as the lights' longest row (issue #346).
+	plate.size.x = maxf(plate.size.x, _lights.size.x + 4.0)
 
 	var row := HBoxContainer.new()
 	row.set_anchors_preset(Control.PRESET_TOP_WIDE)
@@ -129,7 +131,6 @@ func _ready() -> void:
 	_info = UiParts.small_label(Color("d7e6ec"))
 	_info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_info.clip_text = true
 	row.add_child(_info)
 	row.add_child(UiParts.small_button("›", func(): _step(1)))
 
@@ -152,15 +153,13 @@ func _ready() -> void:
 
 
 func _toggle(text: String, icon: Texture2D, group: ButtonGroup, on: bool, action: Callable) -> Button:
-	var b := Button.new()
-	b.text = text
+	var b := FitButton.new(text, 6)
 	b.icon = icon
 	b.toggle_mode = true
 	b.button_group = group
 	b.button_pressed = on
 	b.focus_mode = Control.FOCUS_NONE
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	b.clip_text = true
 	b.add_theme_font_size_override("font_size", 6)
 	b.add_theme_constant_override("h_separation", 1)
 	b.add_theme_color_override("font_pressed_color", Color("ffd166"))
@@ -203,7 +202,6 @@ func _show_category(index: int) -> void:
 		name_label.text = tr(str(_items[i].name))
 		name_label.custom_minimum_size = Vector2(TILE.x, 0)
 		name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		name_label.clip_text = true
 		name_label.add_theme_font_size_override("font_size", 6)
 		cell.add_child(name_label)
 		_grid.add_child(cell)

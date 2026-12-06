@@ -22,16 +22,9 @@ func _ready() -> void:
 	top.add_theme_constant_override("separation", 4)
 	add_child(top)
 	top.add_child(UiParts.back_button(tr("< Home"), func(): get_tree().change_scene_to_file("res://scenes/main.tscn")))
-	var title := Label.new()
-	title.text = tr("Achievements")
-	title.add_theme_font_size_override("font_size", 9)
-	title.add_theme_color_override("font_color", Color("f3e3b3"))
-	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var title := UiParts.line(tr("Achievements"), 9, Color("f3e3b3"))
 	top.add_child(title)
-	var tally := Label.new()
-	tally.text = tr("%d of %d") % [Achievements.unlocked_count(_save), Achievements.all().size()]
-	tally.add_theme_font_size_override("font_size", 8)
-	tally.add_theme_color_override("font_color", Color("feae34"))
+	var tally := UiParts.line(tr("%d of %d") % [Achievements.unlocked_count(_save), Achievements.all().size()], 8, Color("feae34"))
 	top.add_child(tally)
 
 	var scroll := ScrollContainer.new()

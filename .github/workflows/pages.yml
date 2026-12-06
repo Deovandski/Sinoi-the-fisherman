@@ -112,6 +112,10 @@ jobs:
           ~/godot/godot --headless --path game res://tests/new_game.tscn 2>&1 | tee /tmp/newgame.log
           ! grep -q "SCRIPT ERROR" /tmp/newgame.log
           grep -q "NEW GAME OK" /tmp/newgame.log
+          # Text fits the narrowest phone in every language (issue #346).
+          ~/godot/godot --headless --path game res://tests/text_fit.tscn 2>&1 | tee /tmp/textfit.log
+          ! grep -q "SCRIPT ERROR" /tmp/textfit.log
+          grep -q "TEXT FIT OK" /tmp/textfit.log
 
       - name: Shared site pieces match their one source; game strings match messages.pot
         run: |
