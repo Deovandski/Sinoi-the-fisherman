@@ -85,7 +85,12 @@ func _init() -> void:
 	var world: Array[String] = audio.tracks_for("world")
 	_check(world.size() == 3 and not world.has("sincera"), "the world plays the tracks for anywhere, not the night ones")
 	var night: Array[String] = audio.tracks_for("night")
-	_check(night.has("sincera") and night.has("fishing-for-a-future") and night.size() == 6, "night fishing plays the night tracks and the ones for anywhere")
+	# Counted from music.json, so a new night track doesn't need this test changed.
+	var night_or_any := 0
+	for t in MusicCatalog.all():
+		var vibes: Array = MusicCatalog.data().get("tracks", {}).get(t, {}).get("vibes", [])
+		night_or_any += int(vibes.has("night") or vibes.has("any"))
+	_check(night.has("sincera") and night.has("sway-do-reggae-banjo") and night.has("fishing-for-a-future") and night.size() == night_or_any, "night fishing plays the night tracks and the ones for anywhere (%d of %d)" % [night.size(), night_or_any])
 	var inn: Array[String] = audio.tracks_for("inn")
 	_check(inn.has("sway-do-banjo") and inn.has("sincera-too") and not inn.has("sincera"), "the inn plays the tracks Deo labelled for it, and the ones for anywhere")
 	_check(Sound.has_track("world") and Sound.has_track("sincera") and not Sound.has_track("nowhere"), "has_track knows vibes and tracks, not anything else")
