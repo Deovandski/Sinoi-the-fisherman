@@ -63,6 +63,8 @@ func _ready() -> void:
 	_font = get_theme_default_font()
 	var manager := get_node_or_null("/root/SaveManager")
 	_ending = manager != null and bool(manager.data.get("play", {}).get("game_over", false))
+	if StoryPreview.active:   # Debug › Story (issue #322) picks which one plays
+		_ending = StoryPreview.mode == "ending"
 	if _ending:
 		_shift = PANELS   # straight to the panels: no Winga mail
 	elif ResourceLoader.exists(ART + "letter_threat.png"):
@@ -178,6 +180,9 @@ func go_back() -> bool:
 
 
 func finish() -> void:
+	if is_inside_tree() and StoryPreview.active and not _ending:
+		StoryPreview.done(get_tree())   # Debug › Story's threat: back to Debug
+		return
 	if is_inside_tree():
 		get_tree().change_scene_to_file(GAME_OVER if _ending else NEXT_SCENE)
 

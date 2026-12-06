@@ -95,6 +95,33 @@ func _ready() -> void:
 		print("SCRIPT ERROR: the good ending must be marked as shown")
 	await _open_map_and_see("play_map.tscn", "after that the map stays the map")
 	print("SMOKE good ending once")
+	# Debug › Story (issue #322): each scene comes back to Debug, and the save stays as it was.
+	var before := JSON.stringify(save.data)
+	for c in [["res://scenes/intro.tscn", "", "finish"], ["res://scenes/itanema.tscn", "threat", "finish"],
+			["res://scenes/itanema.tscn", "ending", "finish"], ["res://scenes/game_over.tscn", "", ""], [GoodEnding.SCENE, "", "go_on"]]:
+		StoryPreview.play(self, c[0], c[1])
+		for i in FRAMES:
+			await get_tree().process_frame
+		var scene := get_tree().current_scene
+		if c[2] != "":
+			scene.call(c[2])
+		for i in FRAMES:
+			await get_tree().process_frame
+		if c[1] == "ending":   # the taking goes on to game over
+			if not get_tree().current_scene.scene_file_path.ends_with("game_over.tscn"):
+				print("SCRIPT ERROR: Debug's taking must go on to game over")
+		if get_tree().current_scene.scene_file_path.ends_with("game_over.tscn"):
+			for b in get_tree().current_scene.find_children("*", "Button", true, false):
+				if b.text == "Start again from zero":
+					b.pressed.emit()
+			for i in FRAMES:
+				await get_tree().process_frame
+		if not get_tree().current_scene.scene_file_path.ends_with("debug.tscn"):
+			print("SCRIPT ERROR: Debug › Story %s %s must come back to Debug (got %s)" % [c[0], c[1], get_tree().current_scene.scene_file_path])
+	var after := JSON.stringify(save.data)
+	if before != after:
+		print("SCRIPT ERROR: Debug › Story must leave the save as it was")
+	print("SMOKE story previews")
 	print("SMOKE OK %d screens" % scenes.size())
 	get_tree().quit()
 
