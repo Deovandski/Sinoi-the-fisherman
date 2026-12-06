@@ -1230,6 +1230,7 @@ msgid "Free ride offered: %d%% a day."
 msgstr ""
 
 #: scripts/journal_screen.gd
+#: scripts/play_map.gd
 #: scripts/ui/fish_popup.gd
 #, c-format
 msgid "Fish sense: %s"
@@ -1905,48 +1906,6 @@ msgid "%s today"
 msgstr ""
 
 #: scripts/play_map.gd
-msgid "Sensed ahead:"
-msgstr "앞으로의 예감:"
-
-#: scripts/play_map.gd
-msgid "Its market buys Hash fish, and pays extra."
-msgstr "이곳 시장은 해시 물고기를 사고, 웃돈을 줘요."
-
-#: scripts/play_map.gd
-msgid "The White Roundie festival is on!"
-msgstr "화이트 라운디 축제가 열렸어요!"
-
-#: scripts/play_map.gd
-#, c-format
-msgid "The White Roundie festival starts in %d day."
-msgid_plural "The White Roundie festival starts in %d days."
-msgstr[0] "화이트 라운디 축제까지 %d일 남았어요."
-
-#: scripts/play_map.gd
-msgid "A White Roundie is on the shore!"
-msgstr "물가에 화이트 라운디가 있어요!"
-
-#: scripts/play_map.gd
-#, c-format
-msgid "%s: %s, until he sleeps again."
-msgstr "%s: %s, 다시 잘 때까지."
-
-#: scripts/play_map.gd
-#, c-format
-msgid "%s, until he sleeps again."
-msgstr "%s, 다시 잘 때까지."
-
-#: scripts/play_map.gd
-msgid "Nothing to fish here yet."
-msgstr "여기선 아직 낚을 게 없어요."
-
-#: scripts/play_map.gd
-#: scripts/world_map.gd
-#, c-format
-msgid "Water: %s"
-msgstr "물: %s"
-
-#: scripts/play_map.gd
 msgid "Go fishing nearby"
 msgstr "근처에서 낚시하기"
 
@@ -1971,18 +1930,71 @@ msgid "Go fishing: %s"
 msgstr "낚시하러 가기: %s"
 
 #: scripts/play_map.gd
-msgid "Fish sense:"
-msgstr "물고기 감각:"
+#: scripts/ui/explainers.gd
+msgid "Market"
+msgstr "시장"
+
+#: scripts/play_map.gd
+msgid "Its market buys Hash fish, and pays extra."
+msgstr "이곳 시장은 해시 물고기를 사고, 웃돈을 줘요."
+
+#: scripts/play_map.gd
+#: scripts/ui/calendar_day_panel.gd
+msgid "White Roundie festival"
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "The White Roundie festival is on!"
+msgstr "화이트 라운디 축제가 열렸어요!"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "The White Roundie festival starts in %d day."
+msgid_plural "The White Roundie festival starts in %d days."
+msgstr[0] "화이트 라운디 축제까지 %d일 남았어요."
+
+#: scripts/play_map.gd
+msgid "A White Roundie is on the shore!"
+msgstr "물가에 화이트 라운디가 있어요!"
+
+#: scripts/play_map.gd
+msgid "Tap to visit it."
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Nothing to fish here yet."
+msgstr "여기선 아직 낚을 게 없어요."
+
+#: scripts/play_map.gd
+msgid "Nothing to fish there yet."
+msgstr "거기선 아직 낚을 게 없어요."
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "Water: %s"
+msgstr "물: %s"
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "Fishing: %s"
+msgstr "낚시: %s"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%s: %s, until he sleeps again."
+msgstr "%s: %s, 다시 잘 때까지."
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%s, until he sleeps again."
+msgstr "%s, 다시 잘 때까지."
 
 #: scripts/play_map.gd
 #, c-format
 msgid "Owe Forway %s"
 msgstr "포웨이에 갚을 돈 %s"
-
-#: scripts/play_map.gd
-#, c-format
-msgid "Owe this region's shark %s"
-msgstr "이 지역 사채업자에게 갚을 돈 %s"
 
 #: scripts/play_map.gd
 #, c-format
@@ -1997,9 +2009,47 @@ msgid_plural "%d days late."
 msgstr[0] "%d일 연체."
 
 #: scripts/play_map.gd
+#: scripts/shark_screen.gd
 #: scripts/ui/explainers.gd
-msgid "Market"
-msgstr "시장"
+msgid "Loan shark"
+msgstr "사채업자"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Owe this region's shark %s"
+msgstr "이 지역 사채업자에게 갚을 돈 %s"
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "%d circle"
+msgid_plural "%d circles"
+msgstr[0] "%d칸"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%d night on the road"
+msgid_plural "%d nights on the road"
+msgstr[0] "길 위에서 %d박"
+
+#: scripts/play_map.gd
+msgid "The way there"
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Danger sense: the road looks quiet."
+msgstr "위험 감지: 길이 조용해 보여요."
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Danger sense: %d encounter on the way."
+msgid_plural "Danger sense: %d encounters on the way."
+msgstr[0] "위험 감지: 가는 길에 %d번 마주쳐요."
+
+#: scripts/play_map.gd
+#: scripts/sinoi_screen.gd
+msgid "Danger sense"
+msgstr "위험 감지"
 
 #: scripts/play_map.gd
 msgid "Market: buys Hash fish, and pays extra"
@@ -2023,12 +2073,6 @@ msgid "Forway embassy: closed on Forrday"
 msgstr "포웨이 대사관: 포데이는 휴관"
 
 #: scripts/play_map.gd
-#: scripts/shark_screen.gd
-#: scripts/ui/explainers.gd
-msgid "Loan shark"
-msgstr "사채업자"
-
-#: scripts/play_map.gd
 msgid "Loans"
 msgstr ""
 
@@ -2043,45 +2087,8 @@ msgid_plural "%d places"
 msgstr[0] ""
 
 #: scripts/play_map.gd
-msgid "The way there"
-msgstr ""
-
-#: scripts/play_map.gd
-#: scripts/world_map.gd
-#, c-format
-msgid "Fishing: %s"
-msgstr "낚시: %s"
-
-#: scripts/play_map.gd
-msgid "Nothing to fish there yet."
-msgstr "거기선 아직 낚을 게 없어요."
-
-#: scripts/play_map.gd
 msgid "Travel here"
 msgstr ""
-
-#: scripts/play_map.gd
-#: scripts/world_map.gd
-#, c-format
-msgid "%d circle"
-msgid_plural "%d circles"
-msgstr[0] "%d칸"
-
-#: scripts/play_map.gd
-#, c-format
-msgid "%d night on the road"
-msgid_plural "%d nights on the road"
-msgstr[0] "길 위에서 %d박"
-
-#: scripts/play_map.gd
-msgid "Danger sense: the road looks quiet."
-msgstr "위험 감지: 길이 조용해 보여요."
-
-#: scripts/play_map.gd
-#, c-format
-msgid "Danger sense: %d encounter on the way."
-msgid_plural "Danger sense: %d encounters on the way."
-msgstr[0] "위험 감지: 가는 길에 %d번 마주쳐요."
 
 #: scripts/play_map.gd
 #: scripts/world_map.gd
@@ -2420,10 +2427,6 @@ msgstr "가는 길에 무엇이 기다리는지 알아요."
 #: scripts/sinoi_screen.gd
 msgid "Knows how much waits on the way."
 msgstr "가는 길에 얼마나 기다리는지 알아요."
-
-#: scripts/sinoi_screen.gd
-msgid "Danger sense"
-msgstr "위험 감지"
 
 #: scripts/sinoi_screen.gd
 msgid "Gifts from the White Roundies and trades with the Cruros. Any market buys them."

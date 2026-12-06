@@ -1230,6 +1230,7 @@ msgid "Free ride offered: %d%% a day."
 msgstr ""
 
 #: scripts/journal_screen.gd
+#: scripts/play_map.gd
 #: scripts/ui/fish_popup.gd
 #, c-format
 msgid "Fish sense: %s"
@@ -1905,48 +1906,6 @@ msgid "%s today"
 msgstr ""
 
 #: scripts/play_map.gd
-msgid "Sensed ahead:"
-msgstr "Cảm nhận trước:"
-
-#: scripts/play_map.gd
-msgid "Its market buys Hash fish, and pays extra."
-msgstr "Chợ ở đây mua cá Hash, và trả thêm."
-
-#: scripts/play_map.gd
-msgid "The White Roundie festival is on!"
-msgstr "Lễ hội White Roundie đã bắt đầu!"
-
-#: scripts/play_map.gd
-#, c-format
-msgid "The White Roundie festival starts in %d day."
-msgid_plural "The White Roundie festival starts in %d days."
-msgstr[0] "Lễ hội White Roundie bắt đầu sau %d ngày."
-
-#: scripts/play_map.gd
-msgid "A White Roundie is on the shore!"
-msgstr "Có một con White Roundie trên bờ!"
-
-#: scripts/play_map.gd
-#, c-format
-msgid "%s: %s, until he sleeps again."
-msgstr "%s: %s, cho đến khi ông ngủ lại."
-
-#: scripts/play_map.gd
-#, c-format
-msgid "%s, until he sleeps again."
-msgstr "%s, cho đến khi ông ngủ lại."
-
-#: scripts/play_map.gd
-msgid "Nothing to fish here yet."
-msgstr "Ở đây chưa có gì để câu."
-
-#: scripts/play_map.gd
-#: scripts/world_map.gd
-#, c-format
-msgid "Water: %s"
-msgstr "Nước: %s"
-
-#: scripts/play_map.gd
 msgid "Go fishing nearby"
 msgstr "Đi câu gần đây"
 
@@ -1971,18 +1930,71 @@ msgid "Go fishing: %s"
 msgstr "Đi câu: %s"
 
 #: scripts/play_map.gd
-msgid "Fish sense:"
-msgstr "Giác quan câu cá:"
+#: scripts/ui/explainers.gd
+msgid "Market"
+msgstr "Chợ"
+
+#: scripts/play_map.gd
+msgid "Its market buys Hash fish, and pays extra."
+msgstr "Chợ ở đây mua cá Hash, và trả thêm."
+
+#: scripts/play_map.gd
+#: scripts/ui/calendar_day_panel.gd
+msgid "White Roundie festival"
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "The White Roundie festival is on!"
+msgstr "Lễ hội White Roundie đã bắt đầu!"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "The White Roundie festival starts in %d day."
+msgid_plural "The White Roundie festival starts in %d days."
+msgstr[0] "Lễ hội White Roundie bắt đầu sau %d ngày."
+
+#: scripts/play_map.gd
+msgid "A White Roundie is on the shore!"
+msgstr "Có một con White Roundie trên bờ!"
+
+#: scripts/play_map.gd
+msgid "Tap to visit it."
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Nothing to fish here yet."
+msgstr "Ở đây chưa có gì để câu."
+
+#: scripts/play_map.gd
+msgid "Nothing to fish there yet."
+msgstr "Ở đó chưa có gì để câu."
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "Water: %s"
+msgstr "Nước: %s"
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "Fishing: %s"
+msgstr "Câu cá: %s"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%s: %s, until he sleeps again."
+msgstr "%s: %s, cho đến khi ông ngủ lại."
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%s, until he sleeps again."
+msgstr "%s, cho đến khi ông ngủ lại."
 
 #: scripts/play_map.gd
 #, c-format
 msgid "Owe Forway %s"
 msgstr "Nợ Forway %s"
-
-#: scripts/play_map.gd
-#, c-format
-msgid "Owe this region's shark %s"
-msgstr "Nợ kẻ cho vay vùng này %s"
 
 #: scripts/play_map.gd
 #, c-format
@@ -1997,9 +2009,47 @@ msgid_plural "%d days late."
 msgstr[0] "Trễ %d ngày."
 
 #: scripts/play_map.gd
+#: scripts/shark_screen.gd
 #: scripts/ui/explainers.gd
-msgid "Market"
-msgstr "Chợ"
+msgid "Loan shark"
+msgstr "Kẻ cho vay nặng lãi"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Owe this region's shark %s"
+msgstr "Nợ kẻ cho vay vùng này %s"
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "%d circle"
+msgid_plural "%d circles"
+msgstr[0] "%d vòng"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%d night on the road"
+msgid_plural "%d nights on the road"
+msgstr[0] "%d đêm trên đường"
+
+#: scripts/play_map.gd
+msgid "The way there"
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Danger sense: the road looks quiet."
+msgstr "Giác quan nguy hiểm: con đường có vẻ yên tĩnh."
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Danger sense: %d encounter on the way."
+msgid_plural "Danger sense: %d encounters on the way."
+msgstr[0] "Giác quan nguy hiểm: %d cuộc chạm trán trên đường."
+
+#: scripts/play_map.gd
+#: scripts/sinoi_screen.gd
+msgid "Danger sense"
+msgstr "Giác quan nguy hiểm"
 
 #: scripts/play_map.gd
 msgid "Market: buys Hash fish, and pays extra"
@@ -2023,12 +2073,6 @@ msgid "Forway embassy: closed on Forrday"
 msgstr "Đại sứ quán Forway: đóng cửa ngày Forrday"
 
 #: scripts/play_map.gd
-#: scripts/shark_screen.gd
-#: scripts/ui/explainers.gd
-msgid "Loan shark"
-msgstr "Kẻ cho vay nặng lãi"
-
-#: scripts/play_map.gd
 msgid "Loans"
 msgstr ""
 
@@ -2043,45 +2087,8 @@ msgid_plural "%d places"
 msgstr[0] ""
 
 #: scripts/play_map.gd
-msgid "The way there"
-msgstr ""
-
-#: scripts/play_map.gd
-#: scripts/world_map.gd
-#, c-format
-msgid "Fishing: %s"
-msgstr "Câu cá: %s"
-
-#: scripts/play_map.gd
-msgid "Nothing to fish there yet."
-msgstr "Ở đó chưa có gì để câu."
-
-#: scripts/play_map.gd
 msgid "Travel here"
 msgstr ""
-
-#: scripts/play_map.gd
-#: scripts/world_map.gd
-#, c-format
-msgid "%d circle"
-msgid_plural "%d circles"
-msgstr[0] "%d vòng"
-
-#: scripts/play_map.gd
-#, c-format
-msgid "%d night on the road"
-msgid_plural "%d nights on the road"
-msgstr[0] "%d đêm trên đường"
-
-#: scripts/play_map.gd
-msgid "Danger sense: the road looks quiet."
-msgstr "Giác quan nguy hiểm: con đường có vẻ yên tĩnh."
-
-#: scripts/play_map.gd
-#, c-format
-msgid "Danger sense: %d encounter on the way."
-msgid_plural "Danger sense: %d encounters on the way."
-msgstr[0] "Giác quan nguy hiểm: %d cuộc chạm trán trên đường."
 
 #: scripts/play_map.gd
 #: scripts/world_map.gd
@@ -2420,10 +2427,6 @@ msgstr "Biết điều gì đang chờ trên đường."
 #: scripts/sinoi_screen.gd
 msgid "Knows how much waits on the way."
 msgstr "Biết có bao nhiêu điều đang chờ trên đường."
-
-#: scripts/sinoi_screen.gd
-msgid "Danger sense"
-msgstr "Giác quan nguy hiểm"
 
 #: scripts/sinoi_screen.gd
 msgid "Gifts from the White Roundies and trades with the Cruros. Any market buys them."

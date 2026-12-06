@@ -156,6 +156,7 @@ godot --headless --path game -s res://tests/test_land_games.gd
 godot --headless --path game -s res://tests/test_camps_eguas.gd
 godot --headless --path game -s res://tests/test_ways.gd
 godot --headless --path game -s res://tests/test_fish_popup.gd
+godot --headless --path game -s res://tests/test_notice_chips.gd
 godot --headless --path game res://tests/smoke_scenes.tscn                  # opens every screen with the autoloads on; look for SMOKE OK and no SCRIPT ERROR
 godot --headless --path game res://tests/back_nav.tscn                      # back (Android / browser) goes back a screen; look for BACK OK
 godot --headless --path game res://tests/lifecycle.tscn                     # going to the background saves and mutes; look for LIFECYCLE OK

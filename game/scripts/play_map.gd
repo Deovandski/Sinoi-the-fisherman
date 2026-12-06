@@ -39,8 +39,7 @@ var _selected := ""
 var _side := ""   # the pop-up opened "above" or "below" its place, and stays there (issue #291)
 var _way := Travel.DEFAULT_WAY   # how he travels (Travel.WAYS; issues #279, #282)
 var _trip_shown := {}            # the trip in the open pop-up
-var _nights_label: Label
-var _sense_label: Label
+var _road_box: VBoxContainer   # the road's notice row (issue #305)
 var _way_note: Label
 var _go_box: VBoxContainer
 var _kind := 0
@@ -403,68 +402,28 @@ func _build_popup() -> void:
 		var season_chips := FishChips.new(Seasons.icon(season), season_changes, save, Seasons.label(season), Seasons.describe(season))
 		season_chips.place = _selected
 		_box.add_child(season_chips)
-	# Fish sense: the weather of the days ahead (issue #147).
-	var ahead := Skills.forecast(SaveManager.data, _selected)
-	if not ahead.is_empty():
-		var row := HFlowContainer.new()
-		row.add_theme_constant_override("h_separation", 2)
-		row.add_theme_constant_override("v_separation", 1)
-		row.custom_minimum_size.x = INNER_W
-		var label := UiParts.small_label(Color("9fc3d6"))
-		label.text = tr("Sensed ahead:")
-		row.add_child(label)
-		for f in ahead:
-			var icon := TextureRect.new()
-			icon.texture = Weather.icon(str(f.kind))
-			icon.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
-			icon.custom_minimum_size = Vector2(9, 9)
-			icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-			icon.tooltip_text = "%s: %s" % [VrakiDate.short(int(f.day)), Weather.label(str(f.kind))]
-			icon.mouse_filter = Control.MOUSE_FILTER_STOP
-			Explain.attach(icon, icon.tooltip_text, Weather.describe(str(f.kind)), Weather.icon(str(f.kind)))
-			row.add_child(icon)
-		_box.add_child(row)
+	# Notices as chips under the season (issue #305; Deo picked B, grouped
+	# rows): the place, Sinoi, then the senses. The road's row sits under
+	# the way there.
+	_build_place_row()
+	if _selected == _map.here:
+		_build_sinoi_row()
+	_build_senses()
 	if _selected == _map.here:
 		_build_here(place)
 	else:
 		_build_away(place)
-	# At Sinoi's place the market's icon carries this (issue #186).
-	if Market.wants_hash(_selected) and _selected != _map.here:
-		_box.add_child(_small(tr("Its market buys Hash fish, and pays extra.")))
-	_build_sense()
 	_popup.visible = true
 	_popup.reset_size()
 	_place_popup.call_deferred()
 
 
 ## At Sinoi's place: where to fish, day or night, and go; the market.
-func _build_here(place: Dictionary) -> void:
-	# The White Roundie festival (issue #164).
-	if _selected == Roundies.festival_place():
-		var today := int(SaveManager.data.play.get("day", 1))
-		var left := Roundies.next_festival(today) - today
-		if Roundies.festival_on(today):
-			_box.add_child(_small(tr("The White Roundie festival is on!")))
-		elif left <= 20:
-			_box.add_child(_small(tr_n("The White Roundie festival starts in %d day.", "The White Roundie festival starts in %d days.", left) % left))
-	# A White Roundie on the shore, in winter (issue #161).
-	if Roundies.here(SaveManager.data, _selected):
-		var roundie := Button.new()
-		roundie.text = tr("A White Roundie is on the shore!")
-		roundie.add_theme_font_size_override("font_size", 8)
-		roundie.add_theme_color_override("font_color", Color("ffd166"))
-		roundie.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/roundie.tscn"))
-		_box.add_child(roundie)
-	_build_loan()
+func _build_here(_place: Dictionary) -> void:
 	_build_places()
-	var buff := Inn.buff_name(SaveManager.data)
-	if buff != "":
-		_box.add_child(_small(tr("%s: %s, until he sleeps again.") % [tr(buff), Inn.describe_buff(Inn.buff(SaveManager.data))] if Inn.describe_buff(Inn.buff(SaveManager.data)) != "" else tr("%s, until he sleeps again.") % tr(buff)))
 	var fishing := Travel.fishing(_selected)
 	if fishing.is_empty():
-		_box.add_child(_small(tr("Nothing to fish here yet.")))
-		_box.add_child(_small(tr("Water: %s") % tr(str(place.get("water", "")))))
-		return
+		return   # the place row's hook chip says so (issue #305)
 	_kind = clampi(_kind, 0, fishing.size() - 1)
 	# A clear line between the places and the fishing (issue #186); the
 	# energy is in the top bar now.
@@ -507,49 +466,146 @@ func _build_here(place: Dictionary) -> void:
 	Explain.attach(go, func() -> Dictionary: return Explainers.go_fishing())
 
 
-## Fish sense (issue #82): the fish Sinoi has a sense for that bite here,
-## by day and at night, as little badges.
-func _build_sense() -> void:
-	var sense := Skills.sense_at(SaveManager.data, _selected)
-	# And whether the school is mostly young or adult today (issue #45).
-	var school := Skills.senses_school(SaveManager.data) and not Travel.fishing(_selected).is_empty()
-	if sense.day.is_empty() and sense.night.is_empty() and not school:
-		return
-	_box.add_child(_small(tr("Fish sense:")))
-	var today := int(SaveManager.data.get("play", {}).get("day", 1))
+## The place's row (issue #305): what's special there, as chips. A Hash
+## market (gold ▲), the White Roundie festival (on, or days to go), a White
+## Roundie on the shore (tap: its screen), and at another place the waters
+## it has (or a hook with ✕ for none; at his own place, only for none).
+func _build_place_row() -> void:
+	var row := NoticeChips.new(HudIcons.icon("pin"))
+	var place := Travel.place(_selected)
+	if Market.wants_hash(_selected):
+		row.chip(FishCatalog.art("hash_sanbi", 12), {"mark": "up", "tone": "gold"},
+			{"title": tr("Market"), "text": tr("Its market buys Hash fish, and pays extra.")})
+	# The White Roundie festival (issue #164).
+	if _selected == Roundies.festival_place():
+		var today := int(SaveManager.data.play.get("day", 1))
+		var left := Roundies.next_festival(today) - today
+		if Roundies.festival_on(today):
+			row.chip(HudIcons.icon("pennant"), {"mark": "dot", "tone": "gold"},
+				{"title": tr("White Roundie festival"), "text": tr("The White Roundie festival is on!")})
+		elif left <= 20:
+			row.chip(HudIcons.icon("pennant"), {"text": "%dd" % left, "tone": "gold"},
+				{"title": tr("White Roundie festival"), "text": tr_n("The White Roundie festival starts in %d day.", "The White Roundie festival starts in %d days.", left) % left})
+	# A White Roundie on the shore, in winter (issue #161): a tap visits it.
+	if _selected == _map.here and Roundies.here(SaveManager.data, _selected):
+		row.chip(HudIcons.icon("roundie"), {"tone": "gold"},
+			{"title": tr("A White Roundie is on the shore!"), "text": tr("Tap to visit it.")},
+			func(): get_tree().change_scene_to_file("res://scenes/roundie.tscn"))
+	# The waters (at another place; his own has the Where switch).
+	var fishing := Travel.fishing(_selected)
+	if fishing.is_empty():
+		var why := tr("Nothing to fish here yet.") if _selected == _map.here else tr("Nothing to fish there yet.")
+		if str(place.get("water", "")) != "":
+			why += " " + tr("Water: %s") % tr(str(place.get("water", "")))
+		row.chip(HudIcons.icon("hook"), {"mark": "none"}, {"title": tr(str(place.get("name", _selected))), "text": why})
+	elif _selected != _map.here:
+		var kinds := []
+		for f in fishing:
+			kinds.append(Travel.kind_name(str(f.kind)))
+		for f in fishing:
+			row.chip(HudIcons.icon(str(f.kind)), {}, {"title": Travel.kind_name(str(f.kind)), "text": tr("Fishing: %s") % ", ".join(kinds)})
+	_add_row(row)
+
+
+## Sinoi's row at his place (issue #305): the inn's buff, and what he owes,
+## as call-outs (Deo: "chips too but have it orange/red call-out"): Forway
+## in orange, the region's loan shark in red with the days left.
+func _build_sinoi_row() -> void:
+	var row := NoticeChips.new(HudIcons.icon("face"))
+	var save: Dictionary = SaveManager.data
+	var buff := Inn.buff_name(save)
+	if buff != "":
+		var about := Inn.describe_buff(Inn.buff(save))
+		var text := tr("%s: %s, until he sleeps again.") % [tr(buff), about] if about != "" else tr("%s, until he sleeps again.") % tr(buff)
+		row.chip(HudIcons.icon("buff"), {"tone": "gold"}, {"title": tr(buff), "text": text})
+	var owed := Loans.forway_owed(save)
+	if owed > 0:
+		row.chip(HudIcons.icon("embassy"), {"text": _short(owed), "tone": "orange"},
+			{"title": tr("Forway embassy"), "money": [tr("Owe Forway %s"), [owed]]})
+	var region := Market.region(_selected)
+	var shark := Loans.shark_owed(save, region) if region != "" else 0
+	if shark > 0:
+		var left := Loans.days_left(save, region)
+		var due := tr_n("Due in %d day.", "Due in %d days.", left) % left if left >= 0 else tr_n("%d day late.", "%d days late.", -left) % -left
+		var explain := {"title": tr("Loan shark"), "money": [tr("Owe this region's shark %s"), [shark]], "text": due}
+		row.chip(HudIcons.icon("shark"), {"text": _short(shark), "tone": "red"}, explain)
+		row.chip(HudIcons.icon("night"), {"text": ("%dd" % left) if left >= 0 else ("-%dd" % -left), "tone": "red" if left <= 1 else "orange"}, explain)
+	_add_row(row)
+
+
+## The senses' rows (issue #305): the weather ahead after the eye (#147),
+## then the fish Sinoi has a sense for by day and at night (#82), with
+## whether the school is mostly young or adult (#45). A fish opens its
+## pop-up (#290).
+func _build_senses() -> void:
+	var save: Dictionary = SaveManager.data
+	var ahead := Skills.forecast(save, _selected)
+	if not ahead.is_empty():
+		var row := NoticeChips.new(HudIcons.icon("eye"))
+		for f in ahead:
+			var label := "%s: %s" % [VrakiDate.short(int(f.day)), Weather.label(str(f.kind))]
+			row.chip(Weather.icon(str(f.kind)), {}, {"title": label, "text": Weather.describe(str(f.kind))})
+		_add_row(row)
+	var sense := Skills.sense_at(save, _selected)
+	var school := Skills.senses_school(save) and not Travel.fishing(_selected).is_empty()
+	var today := int(save.get("play", {}).get("day", 1))
 	for t in ["day", "night"]:
 		if sense[t].is_empty() and not school:
 			continue
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 2)
-		var label := UiParts.small_label(Color("9fc3d6"))
-		label.text = tr("Day") if t == "day" else tr("Night")
-		label.custom_minimum_size = Vector2(26, 0)
-		row.add_child(label)
+		var row := NoticeChips.new(HudIcons.icon(t))
 		for fish in sense[t]:
-			var pic := TextureRect.new()
-			pic.texture = FishCatalog.art(str(fish.id), 12)
-			pic.custom_minimum_size = Vector2(12, 12)
-			pic.tooltip_text = tr(str(fish.name))
-			row.add_child(pic)
+			var id := str(fish.id)
+			row.chip(FishCatalog.art(id, 12), {}, {"title": tr(str(fish.name)), "text": tr("Fish sense: %s") % Skills.describe(fish)},
+				func(): FishPopup.show_for(self, id, {"save": save, "place": _selected, "mark": 1, "reasons": []}))
 		if school:
 			var age := UiParts.small_label(Color("ffe08a"))
 			age.text = Skills.school_text(FishCatalog.school(_selected, today, t == "night"))
 			row.add_child(age)
+		_add_row(row, true)
+
+
+## The road's row under the way there (issue #305): the circles and nights
+## as an icon and a plain number each (Deo: "go with option 3"; walking's
+## extra nights in gold), and Danger sense (#253) as a chip.
+func _build_road_row(trip: Dictionary) -> void:
+	for c in _road_box.get_children():
+		_road_box.remove_child(c)
+		c.queue_free()
+	var row := NoticeChips.new(HudIcons.icon("road"))
+	var circles := int(trip.circles)
+	var every := Travel.extra_night_every(_way)
+	var nights := RoadEvents.nights_for(circles) + (circles / every if every > 0 else 0)
+	var trip_text := tr_n("%d circle", "%d circles", circles) % circles + " · " + tr_n("%d night on the road", "%d nights on the road", nights) % nights
+	var trip_info := {"title": tr("The way there"), "text": trip_text}
+	row.stat(HudIcons.icon("circle"), str(circles), Color("eef6fa"), trip_info)
+	row.stat(HudIcons.icon("night"), str(nights), Color("ffd166") if every > 0 else Color("eef6fa"), trip_info)
+	var danger := Skills.senses_danger(SaveManager.data)
+	if danger.count:
+		var ahead := RoadEvents.encounters(int(SaveManager.data.play.get("day", 1)), trip, Travel.encounter_cut(SaveManager.data, _way))
+		var line := tr("Danger sense: the road looks quiet.") if ahead.is_empty() else tr_n("Danger sense: %d encounter on the way.", "Danger sense: %d encounters on the way.", ahead.size()) % ahead.size()
+		if danger.names and not ahead.is_empty():
+			var names := []
+			for r in ahead:
+				names.append(tr(str(RoadEvents.event(str(r.id)).get("title", ""))))
+			line += " " + ", ".join(names) + "."
+		var look := {"mark": "check"} if ahead.is_empty() else {"text": str(ahead.size()), "tone": "red"}
+		row.chip(HudIcons.icon("danger"), look, {"title": tr("Danger sense"), "text": line})
+	row.custom_minimum_size.x = INNER_W
+	_road_box.add_child(row)
+
+
+## Adds a notice row if it has chips (or, with `always`, a label).
+func _add_row(row: NoticeChips, always := false) -> void:
+	if row.has_chips() or (always and row.get_child_count() > 1):
+		row.custom_minimum_size.x = INNER_W
 		_box.add_child(row)
+	else:
+		row.free()
 
 
-## What Sinoi owes, and the embassy at his place (issues #84, #85).
-func _build_loan() -> void:
-	var owed := Loans.forway_owed(SaveManager.data)
-	if owed > 0:
-		_box.add_child(Money.text(tr("Owe Forway %s"), [owed], 7, Color("8fd3ff")))
-	var region := Market.region(_selected)
-	var shark := Loans.shark_owed(SaveManager.data, region) if region != "" else 0
-	if shark > 0:
-		var left := Loans.days_left(SaveManager.data, region)
-		_box.add_child(Money.text(tr("Owe this region's shark %s"), [shark], 7, Color("e43b44")))
-		_box.add_child(_small(tr_n("Due in %d day.", "Due in %d days.", left) % left if left >= 0 else tr_n("%d day late.", "%d days late.", -left) % -left))
+## A short number for a chip: 1234 as 1k (the sentence has the exact one).
+static func _short(n: int) -> String:
+	return str(n) if n < 1000 else "%dk" % (n / 1000)
 
 
 ## The places at Sinoi's spot as a row of icons (issue #186: the player
@@ -691,17 +747,10 @@ func _build_away(place: Dictionary) -> void:
 	route.mouse_filter = Control.MOUSE_FILTER_STOP
 	Explain.attach(route, tr("The way there"), " › ".join(stops))
 	_box.add_child(route)
-	# A night at every circle (issue #260); more on foot (issue #282).
-	_nights_label = _small("")
-	_box.add_child(_nights_label)
-	# Danger sense sees what waits on the road (issue #253).
-	_sense_label = _small("")
-	_sense_label.add_theme_color_override("font_color", Color("ffd166"))
-	_box.add_child(_sense_label)
-	var kinds := []
-	for f in Travel.fishing(_selected):
-		kinds.append(Travel.kind_name(str(f.kind)))
-	_box.add_child(_small(tr("Fishing: %s") % ", ".join(kinds) if not kinds.is_empty() else tr("Nothing to fish there yet.")))
+	# The road's row: circles, nights (more on foot) and Danger sense, as
+	# chips that follow the way picked (issues #260, #282, #253, #305).
+	_road_box = VBoxContainer.new()
+	_box.add_child(_road_box)
 	# How he travels (issues #279, #282), on a reel of cards: the Shared Wagon
 	# (or Boat), walking, the Private Wagon with its escort, riding his Egua,
 	# a merchant's free ride.
@@ -735,20 +784,7 @@ func _refresh_way() -> void:
 	var trip := _trip_shown
 	if trip.is_empty() or _go_box == null:
 		return
-	var every := Travel.extra_night_every(_way)
-	var nights := RoadEvents.nights_for(int(trip.circles)) + (int(trip.circles) / every if every > 0 else 0)
-	_nights_label.text = tr_n("%d circle", "%d circles", int(trip.circles)) % int(trip.circles) + " · " + tr_n("%d night on the road", "%d nights on the road", nights) % nights
-	var danger := Skills.senses_danger(SaveManager.data)
-	_sense_label.visible = bool(danger.count)
-	if danger.count:
-		var ahead := RoadEvents.encounters(int(SaveManager.data.play.get("day", 1)), trip, Travel.encounter_cut(SaveManager.data, _way))
-		var line := tr("Danger sense: the road looks quiet.") if ahead.is_empty() else tr_n("Danger sense: %d encounter on the way.", "Danger sense: %d encounters on the way.", ahead.size()) % ahead.size()
-		if danger.names and not ahead.is_empty():
-			var names := []
-			for r in ahead:
-				names.append(tr(str(RoadEvents.event(str(r.id)).get("title", ""))))
-			line += " " + ", ".join(names) + "."
-		_sense_label.text = line
+	_build_road_row(trip)
 	_way_note.text = way_note(_way, trip, SaveManager.data)
 	# Out of the box at once: a button only queued to go stayed for a frame
 	# beside the new one, so every turn of the reel made the pop-up 20 px

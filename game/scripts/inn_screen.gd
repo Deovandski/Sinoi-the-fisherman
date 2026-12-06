@@ -83,7 +83,10 @@ func _build() -> void:
 	_box.add_child(_label(tr("A bed for the night in %s. Energy now: %d of %d.") % [tr(place), now, full], 8, Color("d7e6ec")))
 	var buff := Inn.buff_name(_save)
 	if buff != "":
-		_box.add_child(_label(tr("%s lasts until he sleeps again.") % tr(buff), 7, Color("b55088")))
+		# As a chip, like the map's (issue #305): tap or hold for the sentence.
+		var row := NoticeChips.new(HudIcons.icon("face"))
+		row.chip(HudIcons.icon("buff"), {"tone": "gold"}, {"title": tr(buff), "text": tr("%s lasts until he sleeps again.") % tr(buff)})
+		_box.add_child(row)
 	for id in Inn.options(_save):
 		if id == Inn.HOME:
 			var home := Button.new()

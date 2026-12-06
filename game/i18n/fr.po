@@ -1235,6 +1235,7 @@ msgid "Free ride offered: %d%% a day."
 msgstr ""
 
 #: scripts/journal_screen.gd
+#: scripts/play_map.gd
 #: scripts/ui/fish_popup.gd
 #, c-format
 msgid "Fish sense: %s"
@@ -1913,49 +1914,6 @@ msgid "%s today"
 msgstr ""
 
 #: scripts/play_map.gd
-msgid "Sensed ahead:"
-msgstr "Pressenti :"
-
-#: scripts/play_map.gd
-msgid "Its market buys Hash fish, and pays extra."
-msgstr "Son marché achète les poissons Hash, et paie plus."
-
-#: scripts/play_map.gd
-msgid "The White Roundie festival is on!"
-msgstr "La fête des White Roundies a commencé !"
-
-#: scripts/play_map.gd
-#, c-format
-msgid "The White Roundie festival starts in %d day."
-msgid_plural "The White Roundie festival starts in %d days."
-msgstr[0] "La fête des White Roundies commence dans %d jour."
-msgstr[1] "La fête des White Roundies commence dans %d jours."
-
-#: scripts/play_map.gd
-msgid "A White Roundie is on the shore!"
-msgstr "Un White Roundie est sur le rivage !"
-
-#: scripts/play_map.gd
-#, c-format
-msgid "%s: %s, until he sleeps again."
-msgstr "%s : %s, jusqu'à ce qu'il se rendorme."
-
-#: scripts/play_map.gd
-#, c-format
-msgid "%s, until he sleeps again."
-msgstr "%s, jusqu'à ce qu'il se rendorme."
-
-#: scripts/play_map.gd
-msgid "Nothing to fish here yet."
-msgstr "Rien à pêcher ici pour l'instant."
-
-#: scripts/play_map.gd
-#: scripts/world_map.gd
-#, c-format
-msgid "Water: %s"
-msgstr "Eau : %s"
-
-#: scripts/play_map.gd
 msgid "Go fishing nearby"
 msgstr "Pêcher dans le coin"
 
@@ -1980,18 +1938,72 @@ msgid "Go fishing: %s"
 msgstr "Aller pêcher : %s"
 
 #: scripts/play_map.gd
-msgid "Fish sense:"
-msgstr "Flair de pêcheur :"
+#: scripts/ui/explainers.gd
+msgid "Market"
+msgstr "Marché"
+
+#: scripts/play_map.gd
+msgid "Its market buys Hash fish, and pays extra."
+msgstr "Son marché achète les poissons Hash, et paie plus."
+
+#: scripts/play_map.gd
+#: scripts/ui/calendar_day_panel.gd
+msgid "White Roundie festival"
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "The White Roundie festival is on!"
+msgstr "La fête des White Roundies a commencé !"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "The White Roundie festival starts in %d day."
+msgid_plural "The White Roundie festival starts in %d days."
+msgstr[0] "La fête des White Roundies commence dans %d jour."
+msgstr[1] "La fête des White Roundies commence dans %d jours."
+
+#: scripts/play_map.gd
+msgid "A White Roundie is on the shore!"
+msgstr "Un White Roundie est sur le rivage !"
+
+#: scripts/play_map.gd
+msgid "Tap to visit it."
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Nothing to fish here yet."
+msgstr "Rien à pêcher ici pour l'instant."
+
+#: scripts/play_map.gd
+msgid "Nothing to fish there yet."
+msgstr "Rien à pêcher là-bas pour l'instant."
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "Water: %s"
+msgstr "Eau : %s"
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "Fishing: %s"
+msgstr "Pêche : %s"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%s: %s, until he sleeps again."
+msgstr "%s : %s, jusqu'à ce qu'il se rendorme."
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%s, until he sleeps again."
+msgstr "%s, jusqu'à ce qu'il se rendorme."
 
 #: scripts/play_map.gd
 #, c-format
 msgid "Owe Forway %s"
 msgstr "Dette envers Forway %s"
-
-#: scripts/play_map.gd
-#, c-format
-msgid "Owe this region's shark %s"
-msgstr "Dette envers l'usurier de la région %s"
 
 #: scripts/play_map.gd
 #, c-format
@@ -2008,9 +2020,50 @@ msgstr[0] "%d jour de retard."
 msgstr[1] "%d jours de retard."
 
 #: scripts/play_map.gd
+#: scripts/shark_screen.gd
 #: scripts/ui/explainers.gd
-msgid "Market"
-msgstr "Marché"
+msgid "Loan shark"
+msgstr "Usurier"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Owe this region's shark %s"
+msgstr "Dette envers l'usurier de la région %s"
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "%d circle"
+msgid_plural "%d circles"
+msgstr[0] "%d cercle"
+msgstr[1] "%d cercles"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%d night on the road"
+msgid_plural "%d nights on the road"
+msgstr[0] "%d nuit sur la route"
+msgstr[1] "%d nuits sur la route"
+
+#: scripts/play_map.gd
+msgid "The way there"
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Danger sense: the road looks quiet."
+msgstr "Sens du danger : la route a l'air calme."
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Danger sense: %d encounter on the way."
+msgid_plural "Danger sense: %d encounters on the way."
+msgstr[0] "Sens du danger : %d rencontre sur le chemin."
+msgstr[1] "Sens du danger : %d rencontres sur le chemin."
+
+#: scripts/play_map.gd
+#: scripts/sinoi_screen.gd
+msgid "Danger sense"
+msgstr "Sens du danger"
 
 #: scripts/play_map.gd
 msgid "Market: buys Hash fish, and pays extra"
@@ -2034,12 +2087,6 @@ msgid "Forway embassy: closed on Forrday"
 msgstr "Ambassade de Forway : fermée le Forrday"
 
 #: scripts/play_map.gd
-#: scripts/shark_screen.gd
-#: scripts/ui/explainers.gd
-msgid "Loan shark"
-msgstr "Usurier"
-
-#: scripts/play_map.gd
 msgid "Loans"
 msgstr ""
 
@@ -2055,48 +2102,8 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: scripts/play_map.gd
-msgid "The way there"
-msgstr ""
-
-#: scripts/play_map.gd
-#: scripts/world_map.gd
-#, c-format
-msgid "Fishing: %s"
-msgstr "Pêche : %s"
-
-#: scripts/play_map.gd
-msgid "Nothing to fish there yet."
-msgstr "Rien à pêcher là-bas pour l'instant."
-
-#: scripts/play_map.gd
 msgid "Travel here"
 msgstr ""
-
-#: scripts/play_map.gd
-#: scripts/world_map.gd
-#, c-format
-msgid "%d circle"
-msgid_plural "%d circles"
-msgstr[0] "%d cercle"
-msgstr[1] "%d cercles"
-
-#: scripts/play_map.gd
-#, c-format
-msgid "%d night on the road"
-msgid_plural "%d nights on the road"
-msgstr[0] "%d nuit sur la route"
-msgstr[1] "%d nuits sur la route"
-
-#: scripts/play_map.gd
-msgid "Danger sense: the road looks quiet."
-msgstr "Sens du danger : la route a l'air calme."
-
-#: scripts/play_map.gd
-#, c-format
-msgid "Danger sense: %d encounter on the way."
-msgid_plural "Danger sense: %d encounters on the way."
-msgstr[0] "Sens du danger : %d rencontre sur le chemin."
-msgstr[1] "Sens du danger : %d rencontres sur le chemin."
 
 #: scripts/play_map.gd
 #: scripts/world_map.gd
@@ -2444,10 +2451,6 @@ msgstr "Sait ce qui l'attend en chemin."
 #: scripts/sinoi_screen.gd
 msgid "Knows how much waits on the way."
 msgstr "Sait combien de choses l'attendent en chemin."
-
-#: scripts/sinoi_screen.gd
-msgid "Danger sense"
-msgstr "Sens du danger"
 
 #: scripts/sinoi_screen.gd
 msgid "Gifts from the White Roundies and trades with the Cruros. Any market buys them."

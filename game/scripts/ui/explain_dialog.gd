@@ -11,6 +11,7 @@ extends OverlayPanel
 ##       "head": ["", "Yours", "This"],                 # optional column names
 ##       "rows": [["Fights easier", "0%", "5%", 1]],    # last: 1 better, -1 worse, 0 same
 ##       "price": 80,                                   # optional, shown as balls
+##       "money": ["Owe Forway %s", [120]],             # optional, a line with balls (issue #305)
 ##   })
 
 const GOOD := Color("63c74d")
@@ -73,6 +74,11 @@ func build() -> void:
 				else:
 					l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 				grid.add_child(l)
+	if info.has("money"):
+		var m: Array = info.money
+		var line := Money.text(str(m[0]), m[1], 7, Color("ffd166"), false)
+		line.alignment = BoxContainer.ALIGNMENT_BEGIN
+		box.add_child(line)
 	if info.has("price"):
 		box.add_child(Money.text(tr("Price: %s"), [int(info.price)], 7, Color("ffd166"), false))
 	var ok := Button.new()

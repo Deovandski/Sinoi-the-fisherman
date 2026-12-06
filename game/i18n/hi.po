@@ -1235,6 +1235,7 @@ msgid "Free ride offered: %d%% a day."
 msgstr ""
 
 #: scripts/journal_screen.gd
+#: scripts/play_map.gd
 #: scripts/ui/fish_popup.gd
 #, c-format
 msgid "Fish sense: %s"
@@ -1913,49 +1914,6 @@ msgid "%s today"
 msgstr ""
 
 #: scripts/play_map.gd
-msgid "Sensed ahead:"
-msgstr "आगे का अंदाज़ा:"
-
-#: scripts/play_map.gd
-msgid "Its market buys Hash fish, and pays extra."
-msgstr "यहाँ का बाज़ार हैश मछलियाँ ख़रीदता है, और ज़्यादा देता है।"
-
-#: scripts/play_map.gd
-msgid "The White Roundie festival is on!"
-msgstr "व्हाइट राउंडी मेला शुरू हो गया!"
-
-#: scripts/play_map.gd
-#, c-format
-msgid "The White Roundie festival starts in %d day."
-msgid_plural "The White Roundie festival starts in %d days."
-msgstr[0] "व्हाइट राउंडी मेला %d दिन में शुरू होगा।"
-msgstr[1] "व्हाइट राउंडी मेला %d दिनों में शुरू होगा।"
-
-#: scripts/play_map.gd
-msgid "A White Roundie is on the shore!"
-msgstr "किनारे पर एक व्हाइट राउंडी है!"
-
-#: scripts/play_map.gd
-#, c-format
-msgid "%s: %s, until he sleeps again."
-msgstr "%s: %s, जब तक वह फिर से न सोए।"
-
-#: scripts/play_map.gd
-#, c-format
-msgid "%s, until he sleeps again."
-msgstr "%s, जब तक वह फिर से न सोए।"
-
-#: scripts/play_map.gd
-msgid "Nothing to fish here yet."
-msgstr "यहाँ अभी पकड़ने को कुछ नहीं।"
-
-#: scripts/play_map.gd
-#: scripts/world_map.gd
-#, c-format
-msgid "Water: %s"
-msgstr "पानी: %s"
-
-#: scripts/play_map.gd
 msgid "Go fishing nearby"
 msgstr "पास में मछली पकड़ें"
 
@@ -1980,18 +1938,72 @@ msgid "Go fishing: %s"
 msgstr "मछली पकड़ने जाएँ: %s"
 
 #: scripts/play_map.gd
-msgid "Fish sense:"
-msgstr "मछली की समझ:"
+#: scripts/ui/explainers.gd
+msgid "Market"
+msgstr "बाज़ार"
+
+#: scripts/play_map.gd
+msgid "Its market buys Hash fish, and pays extra."
+msgstr "यहाँ का बाज़ार हैश मछलियाँ ख़रीदता है, और ज़्यादा देता है।"
+
+#: scripts/play_map.gd
+#: scripts/ui/calendar_day_panel.gd
+msgid "White Roundie festival"
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "The White Roundie festival is on!"
+msgstr "व्हाइट राउंडी मेला शुरू हो गया!"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "The White Roundie festival starts in %d day."
+msgid_plural "The White Roundie festival starts in %d days."
+msgstr[0] "व्हाइट राउंडी मेला %d दिन में शुरू होगा।"
+msgstr[1] "व्हाइट राउंडी मेला %d दिनों में शुरू होगा।"
+
+#: scripts/play_map.gd
+msgid "A White Roundie is on the shore!"
+msgstr "किनारे पर एक व्हाइट राउंडी है!"
+
+#: scripts/play_map.gd
+msgid "Tap to visit it."
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Nothing to fish here yet."
+msgstr "यहाँ अभी पकड़ने को कुछ नहीं।"
+
+#: scripts/play_map.gd
+msgid "Nothing to fish there yet."
+msgstr "वहाँ अभी पकड़ने को कुछ नहीं।"
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "Water: %s"
+msgstr "पानी: %s"
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "Fishing: %s"
+msgstr "मछली: %s"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%s: %s, until he sleeps again."
+msgstr "%s: %s, जब तक वह फिर से न सोए।"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%s, until he sleeps again."
+msgstr "%s, जब तक वह फिर से न सोए।"
 
 #: scripts/play_map.gd
 #, c-format
 msgid "Owe Forway %s"
 msgstr "फ़ॉरवे का बकाया %s"
-
-#: scripts/play_map.gd
-#, c-format
-msgid "Owe this region's shark %s"
-msgstr "इस इलाक़े के सूदख़ोर का बकाया %s"
 
 #: scripts/play_map.gd
 #, c-format
@@ -2008,9 +2020,50 @@ msgstr[0] "%d दिन देर।"
 msgstr[1] "%d दिन देर।"
 
 #: scripts/play_map.gd
+#: scripts/shark_screen.gd
 #: scripts/ui/explainers.gd
-msgid "Market"
-msgstr "बाज़ार"
+msgid "Loan shark"
+msgstr "सूदख़ोर"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Owe this region's shark %s"
+msgstr "इस इलाक़े के सूदख़ोर का बकाया %s"
+
+#: scripts/play_map.gd
+#: scripts/world_map.gd
+#, c-format
+msgid "%d circle"
+msgid_plural "%d circles"
+msgstr[0] "%d घेरा"
+msgstr[1] "%d घेरे"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "%d night on the road"
+msgid_plural "%d nights on the road"
+msgstr[0] "रास्ते में %d रात"
+msgstr[1] "रास्ते में %d रातें"
+
+#: scripts/play_map.gd
+msgid "The way there"
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Danger sense: the road looks quiet."
+msgstr "ख़तरे की भनक: रास्ता शांत लगता है।"
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Danger sense: %d encounter on the way."
+msgid_plural "Danger sense: %d encounters on the way."
+msgstr[0] "ख़तरे की भनक: रास्ते में %d मुठभेड़।"
+msgstr[1] "ख़तरे की भनक: रास्ते में %d मुठभेड़ें।"
+
+#: scripts/play_map.gd
+#: scripts/sinoi_screen.gd
+msgid "Danger sense"
+msgstr "ख़तरे की भनक"
 
 #: scripts/play_map.gd
 msgid "Market: buys Hash fish, and pays extra"
@@ -2034,12 +2087,6 @@ msgid "Forway embassy: closed on Forrday"
 msgstr "फ़ॉरवे दूतावास: फ़ॉरडे को बंद"
 
 #: scripts/play_map.gd
-#: scripts/shark_screen.gd
-#: scripts/ui/explainers.gd
-msgid "Loan shark"
-msgstr "सूदख़ोर"
-
-#: scripts/play_map.gd
 msgid "Loans"
 msgstr ""
 
@@ -2055,48 +2102,8 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: scripts/play_map.gd
-msgid "The way there"
-msgstr ""
-
-#: scripts/play_map.gd
-#: scripts/world_map.gd
-#, c-format
-msgid "Fishing: %s"
-msgstr "मछली: %s"
-
-#: scripts/play_map.gd
-msgid "Nothing to fish there yet."
-msgstr "वहाँ अभी पकड़ने को कुछ नहीं।"
-
-#: scripts/play_map.gd
 msgid "Travel here"
 msgstr ""
-
-#: scripts/play_map.gd
-#: scripts/world_map.gd
-#, c-format
-msgid "%d circle"
-msgid_plural "%d circles"
-msgstr[0] "%d घेरा"
-msgstr[1] "%d घेरे"
-
-#: scripts/play_map.gd
-#, c-format
-msgid "%d night on the road"
-msgid_plural "%d nights on the road"
-msgstr[0] "रास्ते में %d रात"
-msgstr[1] "रास्ते में %d रातें"
-
-#: scripts/play_map.gd
-msgid "Danger sense: the road looks quiet."
-msgstr "ख़तरे की भनक: रास्ता शांत लगता है।"
-
-#: scripts/play_map.gd
-#, c-format
-msgid "Danger sense: %d encounter on the way."
-msgid_plural "Danger sense: %d encounters on the way."
-msgstr[0] "ख़तरे की भनक: रास्ते में %d मुठभेड़।"
-msgstr[1] "ख़तरे की भनक: रास्ते में %d मुठभेड़ें।"
 
 #: scripts/play_map.gd
 #: scripts/world_map.gd
@@ -2444,10 +2451,6 @@ msgstr "जानता है कि रास्ते में क्या 
 #: scripts/sinoi_screen.gd
 msgid "Knows how much waits on the way."
 msgstr "जानता है कि रास्ते में कितना इंतज़ार कर रहा है।"
-
-#: scripts/sinoi_screen.gd
-msgid "Danger sense"
-msgstr "ख़तरे की भनक"
 
 #: scripts/sinoi_screen.gd
 msgid "Gifts from the White Roundies and trades with the Cruros. Any market buys them."
