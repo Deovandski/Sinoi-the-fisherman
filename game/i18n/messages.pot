@@ -1708,18 +1708,6 @@ msgid "Support us"
 msgstr ""
 
 #: scripts/main.gd
-msgid "GitHub"
-msgstr ""
-
-#: scripts/main.gd
-msgid "Website"
-msgstr ""
-
-#: scripts/main.gd
-msgid "AI info"
-msgstr ""
-
-#: scripts/main.gd
 #, c-format
 msgid "%s   Catches: %d"
 msgstr ""
@@ -2723,6 +2711,14 @@ msgstr ""
 
 #: scripts/support_screen.gd
 msgid "eBooks on Amazon"
+msgstr ""
+
+#: scripts/support_screen.gd
+msgid "The game's main menu: the A Husband Out of This World logo over a sunset sky, and the title Sinoi the Fisherman"
+msgstr ""
+
+#: scripts/support_screen.gd
+msgid "Visit the website"
 msgstr ""
 
 #: scripts/support_screen.gd
@@ -5288,6 +5284,10 @@ msgstr ""
 
 #. data/credits.json: support_text
 msgid "Brought to you by Deovandski, author of the #HusbandOutWorld series and CEO/Founder of Wizard Deo Solutions. Have fun! If you want to support me, buy the eBooks on Amazon, or host a West March D&D campaign using the World Lore."
+msgstr ""
+
+#. data/credits.json: support_screen.website
+msgid "Sinoi the Fisherman has an official website: technical information, the open-source code, and a detailed AI disclosure of what's AI and what's human art and engineering."
 msgstr ""
 
 #. data/credits.json: support_screen.maker

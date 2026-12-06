@@ -1709,18 +1709,6 @@ msgid "Support us"
 msgstr "Nous soutenir"
 
 #: scripts/main.gd
-msgid "GitHub"
-msgstr "GitHub"
-
-#: scripts/main.gd
-msgid "Website"
-msgstr "Site web"
-
-#: scripts/main.gd
-msgid "AI info"
-msgstr "Infos IA"
-
-#: scripts/main.gd
 #, c-format
 msgid "%s   Catches: %d"
 msgstr "%s   Prises : %d"
@@ -2725,6 +2713,14 @@ msgstr "Lire gratuitement"
 #: scripts/support_screen.gd
 msgid "eBooks on Amazon"
 msgstr "Livres numériques sur Amazon"
+
+#: scripts/support_screen.gd
+msgid "The game's main menu: the A Husband Out of This World logo over a sunset sky, and the title Sinoi the Fisherman"
+msgstr "Le menu principal du jeu : le logo A Husband Out of This World sur un ciel de coucher de soleil, et le titre Sinoi the Fisherman"
+
+#: scripts/support_screen.gd
+msgid "Visit the website"
+msgstr "Voir le site"
 
 #: scripts/support_screen.gd
 msgid "Deovandski on a throne, in a yellow dragon robe, between two attendants in blue"
@@ -5290,6 +5286,10 @@ msgstr "Un jeu de pêche actif en pixel art, pensé pour le tactile, dans le mon
 #. data/credits.json: support_text
 msgid "Brought to you by Deovandski, author of the #HusbandOutWorld series and CEO/Founder of Wizard Deo Solutions. Have fun! If you want to support me, buy the eBooks on Amazon, or host a West March D&D campaign using the World Lore."
 msgstr "Présenté par Deovandski, auteur de la série #HusbandOutWorld et PDG/fondateur de Wizard Deo Solutions. Amuse-toi bien ! Si tu veux me soutenir, achète les eBooks sur Amazon, ou mène une campagne D&D façon West March avec le World Lore."
+
+#. data/credits.json: support_screen.website
+msgid "Sinoi the Fisherman has an official website: technical information, the open-source code, and a detailed AI disclosure of what's AI and what's human art and engineering."
+msgstr "Sinoi the Fisherman a un site officiel : les infos techniques, le code open source et une transparence détaillée sur l’IA, ce qui est de l’IA et ce qui est de l’art et de l’ingénierie humains."
 
 #. data/credits.json: support_screen.maker
 msgid "Brought to you by Deovandski, CEO/Founder of Wizard Deo Solutions, and Author of #HusbandOutWorld series!"

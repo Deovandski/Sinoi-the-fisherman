@@ -1709,18 +1709,6 @@ msgid "Support us"
 msgstr "Apóyanos"
 
 #: scripts/main.gd
-msgid "GitHub"
-msgstr "GitHub"
-
-#: scripts/main.gd
-msgid "Website"
-msgstr "Web"
-
-#: scripts/main.gd
-msgid "AI info"
-msgstr "Sobre la IA"
-
-#: scripts/main.gd
 #, c-format
 msgid "%s   Catches: %d"
 msgstr "%s   Capturas: %d"
@@ -2725,6 +2713,14 @@ msgstr "Léelo gratis"
 #: scripts/support_screen.gd
 msgid "eBooks on Amazon"
 msgstr "eBooks en Amazon"
+
+#: scripts/support_screen.gd
+msgid "The game's main menu: the A Husband Out of This World logo over a sunset sky, and the title Sinoi the Fisherman"
+msgstr "El menú principal del juego: el logo de A Husband Out of This World sobre un cielo de atardecer, y el título Sinoi the Fisherman"
+
+#: scripts/support_screen.gd
+msgid "Visit the website"
+msgstr "Ir a la web"
 
 #: scripts/support_screen.gd
 msgid "Deovandski on a throne, in a yellow dragon robe, between two attendants in blue"
@@ -5290,6 +5286,10 @@ msgstr "Un juego de pesca activo en pixel art, pensado para pantallas táctiles,
 #. data/credits.json: support_text
 msgid "Brought to you by Deovandski, author of the #HusbandOutWorld series and CEO/Founder of Wizard Deo Solutions. Have fun! If you want to support me, buy the eBooks on Amazon, or host a West March D&D campaign using the World Lore."
 msgstr "Te lo trae Deovandski, autor de la serie #HusbandOutWorld y CEO/fundador de Wizard Deo Solutions. ¡Diviértete! Si quieres apoyarme, compra los eBooks en Amazon o dirige una campaña de D&D al estilo West March con la Lore del mundo."
+
+#. data/credits.json: support_screen.website
+msgid "Sinoi the Fisherman has an official website: technical information, the open-source code, and a detailed AI disclosure of what's AI and what's human art and engineering."
+msgstr "Sinoi the Fisherman tiene una web oficial: información técnica, el código abierto y una declaración detallada sobre IA, con lo que es IA y lo que es arte e ingeniería humanos."
 
 #. data/credits.json: support_screen.maker
 msgid "Brought to you by Deovandski, CEO/Founder of Wizard Deo Solutions, and Author of #HusbandOutWorld series!"

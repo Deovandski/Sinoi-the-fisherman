@@ -1737,18 +1737,6 @@ msgid "Support us"
 msgstr "ادعمنا"
 
 #: scripts/main.gd
-msgid "GitHub"
-msgstr "GitHub"
-
-#: scripts/main.gd
-msgid "Website"
-msgstr "الموقع"
-
-#: scripts/main.gd
-msgid "AI info"
-msgstr "معلومات الذكاء الاصطناعي"
-
-#: scripts/main.gd
 #, c-format
 msgid "%s   Catches: %d"
 msgstr "%s   الصيد: %d"
@@ -2829,6 +2817,14 @@ msgstr "اقرأها مجانًا"
 #: scripts/support_screen.gd
 msgid "eBooks on Amazon"
 msgstr "الكتب الإلكترونية على أمازون"
+
+#: scripts/support_screen.gd
+msgid "The game's main menu: the A Husband Out of This World logo over a sunset sky, and the title Sinoi the Fisherman"
+msgstr "القائمة الرئيسية للعبة: شعار A Husband Out of This World فوق سماء الغروب، والعنوان Sinoi the Fisherman"
+
+#: scripts/support_screen.gd
+msgid "Visit the website"
+msgstr "زيارة الموقع"
 
 #: scripts/support_screen.gd
 msgid "Deovandski on a throne, in a yellow dragon robe, between two attendants in blue"
@@ -5446,6 +5442,10 @@ msgstr "لعبة صيد نشطة بفن البكسل، مصمَّمة أولًا
 #. data/credits.json: support_text
 msgid "Brought to you by Deovandski, author of the #HusbandOutWorld series and CEO/Founder of Wizard Deo Solutions. Have fun! If you want to support me, buy the eBooks on Amazon, or host a West March D&D campaign using the World Lore."
 msgstr "يقدّمها لكم Deovandski، مؤلف سلسلة #HusbandOutWorld والرئيس التنفيذي ومؤسس Wizard Deo Solutions. استمتعوا! وإن أردتم دعمي، فاشتروا الكتب الإلكترونية على Amazon، أو أديروا حملة D&D بأسلوب ويست مارش باستخدام عالم القصة."
+
+#. data/credits.json: support_screen.website
+msgid "Sinoi the Fisherman has an official website: technical information, the open-source code, and a detailed AI disclosure of what's AI and what's human art and engineering."
+msgstr "للعبة Sinoi the Fisherman موقع رسمي: معلومات تقنية، والشيفرة المفتوحة المصدر، وإفصاح مفصّل عن الذكاء الاصطناعي يبيّن ما هو ذكاء اصطناعي وما هو فن وهندسة بشريان."
 
 #. data/credits.json: support_screen.maker
 msgid "Brought to you by Deovandski, CEO/Founder of Wizard Deo Solutions, and Author of #HusbandOutWorld series!"
