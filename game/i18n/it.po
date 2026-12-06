@@ -156,7 +156,7 @@ msgstr "Sinoi tiene la sua attrezzatura"
 
 #: scripts/backpack/backpack_view.gd
 msgid "No room in that tab"
-msgstr ""
+msgstr "Non c’è posto in quella scheda"
 
 #: scripts/backpack/backpack_view.gd
 msgid "It doesn't fit there"
@@ -165,12 +165,12 @@ msgstr "Lì non ci sta"
 #: scripts/backpack/backpack_view.gd
 #, c-format
 msgid "Tab %d"
-msgstr ""
+msgstr "Scheda %d"
 
 #: scripts/backpack/backpack_view.gd
 #, c-format
 msgid "%d of %d cells used. Tap a tab to open it, and the open one to paint it. Drag something onto a tab to move it there."
-msgstr ""
+msgstr "%d caselle usate su %d. Tocca una scheda per aprirla, e quella aperta per colorarla. Trascina qualcosa su una scheda per spostarlo lì."
 
 #: scripts/backpack/backpack_view.gd
 msgid "Nothing in hand"
@@ -224,7 +224,7 @@ msgstr "Fatto"
 #: scripts/backpack/pack_overlay.gd
 #, c-format
 msgid "Backpack: tab %d of %d, %d/%d cells"
-msgstr ""
+msgstr "Zaino: scheda %d di %d, %d/%d caselle"
 
 #: scripts/backpack/pack_overlay.gd
 #, c-format
@@ -233,7 +233,7 @@ msgstr "Zaino %d/%d caselle"
 
 #: scripts/backpack/pack_overlay.gd
 msgid "Pack the fish first"
-msgstr ""
+msgstr "Prima metti via i pesci"
 
 #: scripts/backpack/pack_overlay.gd
 msgid "Drag the fish into the backpack, or throw it back."
@@ -242,16 +242,16 @@ msgstr "Trascina il pesce nello zaino, o ributtalo in acqua."
 #: scripts/backpack/tab_palette.gd
 #, c-format
 msgid "Paint tab %d"
-msgstr ""
+msgstr "Colora la scheda %d"
 
 #: scripts/backpack/tab_palette.gd
 msgid "Plain"
-msgstr ""
+msgstr "Senza colore"
 
 #: scripts/backpack/tab_palette.gd
 #, c-format
 msgid "Colour %d"
-msgstr ""
+msgstr "Colore %d"
 
 #: scripts/backpack_test.gd
 #, c-format
@@ -478,7 +478,7 @@ msgstr "Effetti sonori"
 
 #: scripts/debug_menu.gd
 msgid "Story"
-msgstr ""
+msgstr "Storia"
 
 #: scripts/debug_menu.gd
 msgid "Intro (webcomic)"
@@ -486,7 +486,7 @@ msgstr "Intro (webcomic)"
 
 #: scripts/debug_menu.gd
 msgid "Bedtime:"
-msgstr ""
+msgstr "Ora di dormire:"
 
 #: scripts/debug_menu.gd
 #: scripts/ui/explainers.gd
@@ -496,15 +496,15 @@ msgstr "Casa"
 #: scripts/debug_menu.gd
 #: scripts/journey_screen.gd
 msgid "Rough"
-msgstr ""
+msgstr "All’aperto"
 
 #: scripts/debug_menu.gd
 msgid "The sharks' threat (Winga mail)"
-msgstr ""
+msgstr "La minaccia degli strozzini (posta Winga)"
 
 #: scripts/debug_menu.gd
 msgid "The taking at night, then game over"
-msgstr ""
+msgstr "Il rapimento di notte, poi partita finita"
 
 #: scripts/debug_menu.gd
 #: scripts/game_over.gd
@@ -513,19 +513,19 @@ msgstr "Partita finita"
 
 #: scripts/debug_menu.gd
 msgid "Good ending"
-msgstr ""
+msgstr "Finale buono"
 
 #: scripts/debug_menu.gd
 msgid "Ready-made saves"
-msgstr ""
+msgstr "Partite pronte"
 
 #: scripts/debug_menu.gd
 msgid "Loading one replaces your game; your own save is kept for Restore. Hold one to see what it is."
-msgstr ""
+msgstr "Caricarne una sostituisce la tua partita; il tuo salvataggio resta da parte per Ripristina. Tieni premuta una per vedere cos’è."
 
 #: scripts/debug_menu.gd
 msgid "Restore my save"
-msgstr ""
+msgstr "Ripristina il mio salvataggio"
 
 #: scripts/debug_menu.gd
 msgid "Save"
@@ -542,11 +542,11 @@ msgstr "Incolla salvataggio"
 #: scripts/debug_menu.gd
 #, c-format
 msgid "Loaded: %s. Press Back, then Play."
-msgstr ""
+msgstr "Caricata: %s. Premi Indietro, poi Gioca."
 
 #: scripts/debug_menu.gd
 msgid "Your own save is back."
-msgstr ""
+msgstr "Il tuo salvataggio è tornato."
 
 #: scripts/debug_menu.gd
 msgid "Save reset."
@@ -554,59 +554,59 @@ msgstr "Salvataggio azzerato."
 
 #: scripts/debug_saves.gd
 msgid "3 days before the good ending"
-msgstr ""
+msgstr "3 giorni prima del finale buono"
 
 #: scripts/debug_saves.gd
 msgid "Asa 1st, 1025 A.G. is three nights away, with no debts and a full purse. Sleep three times."
-msgstr ""
+msgstr "Mancano tre notti al 1° di Asa del 1025 A.G., senza debiti e con la borsa piena. Dormi tre volte."
 
 #: scripts/debug_saves.gd
 msgid "Before the sharks' threat"
-msgstr ""
+msgstr "Prima della minaccia degli strozzini"
 
 #: scripts/debug_saves.gd
 msgid "A shark loan is long overdue and the danger is high: each night the sharks may threaten Itanema."
-msgstr ""
+msgstr "Un prestito da strozzino è scaduto da tempo e il pericolo è alto: ogni notte gli strozzini possono minacciare Itanema."
 
 #: scripts/debug_saves.gd
 msgid "3 days before game over"
-msgstr ""
+msgstr "3 giorni prima della fine della partita"
 
 #: scripts/debug_saves.gd
 msgid "The sharks threatened Itanema 8 days ago and he can't pay: three nights left before they take her."
-msgstr ""
+msgstr "Gli strozzini hanno minacciato Itanema 8 giorni fa e lui non può pagare: mancano tre notti prima che la portino via."
 
 #: scripts/debug_saves.gd
 msgid "3 days before a shark loan is due"
-msgstr ""
+msgstr "3 giorni prima della scadenza di un prestito da strozzino"
 
 #: scripts/debug_saves.gd
 msgid "A 500 pearl shark loan at Sanbi falls due in three days."
-msgstr ""
+msgstr "Un prestito da strozzino di 500 Pearl a Sanbi scade tra tre giorni."
 
 #: scripts/debug_saves.gd
 msgid "3 days before the White Roundie festival"
-msgstr ""
+msgstr "3 giorni prima della festa dei White Roundie"
 
 #: scripts/debug_saves.gd
 msgid "At Freeish, three days before the festival starts there."
-msgstr ""
+msgstr "A Freeish, tre giorni prima che lì cominci la festa."
 
 #: scripts/debug_saves.gd
 msgid "Tons of money"
-msgstr ""
+msgstr "Un mucchio di soldi"
 
 #: scripts/debug_saves.gd
 msgid "A million pearls and no debts."
-msgstr ""
+msgstr "Un milione di Pearl e nessun debito."
 
 #: scripts/debug_saves.gd
 msgid "Tons of debt"
-msgstr ""
+msgstr "Un mucchio di debiti"
 
 #: scripts/debug_saves.gd
 msgid "A big Forway loan and a shark loan in every region, with an empty purse."
-msgstr ""
+msgstr "Un grosso prestito di Forway e un prestito da strozzino in ogni regione, con la borsa vuota."
 
 #: scripts/embassy_screen.gd
 #: scripts/play_map.gd
@@ -1165,15 +1165,15 @@ msgstr "in salita"
 
 #: scripts/game_over.gd
 msgid "The loan sharks took Itanema away, and Sinoi kept fumbling things until not even Forway would help him."
-msgstr ""
+msgstr "Gli strozzini hanno portato via Itanema, e Sinoi ha continuato a combinare guai finché nemmeno Forway ha voluto aiutarlo."
 
 #: scripts/game_over.gd
 msgid "Find out what happens next on the #HusbandOutWorld website. Or play again!"
-msgstr ""
+msgstr "Scopri cosa succede dopo sul sito di #HusbandOutWorld. Oppure gioca di nuovo!"
 
 #: scripts/game_over.gd
 msgid "What happens next"
-msgstr ""
+msgstr "Cosa succede dopo"
 
 #: scripts/game_over.gd
 #, c-format
@@ -1188,7 +1188,7 @@ msgstr "Ricomincia da zero"
 
 #: scripts/good_ending.gd
 msgid "You made it to 1025 A.G.!"
-msgstr ""
+msgstr "Sei arrivato al 1025 A.G.!"
 
 #: scripts/good_ending.gd
 #: scripts/support_screen.gd
@@ -1197,26 +1197,26 @@ msgstr "I personaggi di A Husband Out of This World si inchinano sotto il titolo
 
 #: scripts/good_ending.gd
 msgid "The whole cast bows to you. You did a much better job than Sinoi did in the #HusbandOutWorld series."
-msgstr ""
+msgstr "Tutto il cast si inchina davanti a te. Hai fatto molto meglio di Sinoi nella serie #HusbandOutWorld."
 
 #: scripts/good_ending.gd
 msgid "In the books, Sinoi was deep in debt. It got so bad that the loan sharks took Itanema, his own daughter, and even Forway stopped helping him. He got lucky: Queen Neferteri helped him."
-msgstr ""
+msgstr "Nei libri, Sinoi era sommerso dai debiti. Le cose andarono così male che gli strozzini portarono via Itanema, sua figlia, e persino Forway smise di aiutarlo. Fu fortunato: la regina Neferteri lo aiutò."
 
 #: scripts/good_ending.gd
 #, c-format
 msgid "You kept him fishing for %d day."
 msgid_plural "You kept him fishing for %d days."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Lo hai fatto pescare per %d giorno."
+msgstr[1] "Lo hai fatto pescare per %d giorni."
 
 #: scripts/good_ending.gd
 msgid "Keep playing as long as you like. We truly appreciate it all. Spread the word!"
-msgstr ""
+msgstr "Continua a giocare quanto vuoi. Ti siamo davvero grati per tutto. Passaparola!"
 
 #: scripts/good_ending.gd
 msgid "Keep playing"
-msgstr ""
+msgstr "Continua a giocare"
 
 #: scripts/good_ending.gd
 #: scripts/main.gd
@@ -1225,7 +1225,7 @@ msgstr "Condividi"
 
 #: scripts/good_ending.gd
 msgid "Read the series"
-msgstr ""
+msgstr "Leggi la serie"
 
 #: scripts/good_ending.gd
 #: scripts/main.gd
@@ -1234,7 +1234,7 @@ msgstr "Sinoi the Fisherman"
 
 #: scripts/good_ending.gd
 msgid "I kept Sinoi out of the loan sharks' hands all the way to 1025 A.G. Can you?"
-msgstr ""
+msgstr "Ho tenuto Sinoi lontano dalle grinfie degli strozzini fino al 1025 A.G. E tu ci riesci?"
 
 #: scripts/inn_screen.gd
 #: scripts/market_screen.gd
@@ -1373,7 +1373,7 @@ msgstr "Pesci"
 #: scripts/journey_screen.gd
 #: scripts/market_screen.gd
 msgid "Merchants"
-msgstr ""
+msgstr "Mercanti"
 
 #: scripts/journal_screen.gd
 #, c-format
@@ -1383,12 +1383,12 @@ msgstr "%d pesci su %d scoperti - %d pescati in tutto"
 #: scripts/journal_screen.gd
 #, c-format
 msgid "%d hearts with merchants in %d towns"
-msgstr ""
+msgstr "%d cuori con i mercanti di %d città"
 
 #: scripts/journal_screen.gd
 #, c-format
 msgid "Selling fish in a town makes friends with its merchants: every %d pearls fill a heart. More hearts, more free rides offered at the tavern."
-msgstr ""
+msgstr "Vendere pesce in una città ti fa diventare amico dei suoi mercanti: ogni %d Pearl riempiono un cuore. Più cuori, più offerte di passaggi gratis alla taverna."
 
 #: scripts/journal_screen.gd
 #: scripts/ui/explainers.gd
@@ -1398,16 +1398,16 @@ msgstr "Qui"
 #: scripts/journal_screen.gd
 #, c-format
 msgid "%d of %d pearls to the next heart."
-msgstr ""
+msgstr "%d Pearl su %d per il prossimo cuore."
 
 #: scripts/journal_screen.gd
 msgid "Every heart filled."
-msgstr ""
+msgstr "Tutti i cuori pieni."
 
 #: scripts/journal_screen.gd
 #, c-format
 msgid "Free ride offered: %d%% a day."
-msgstr ""
+msgstr "Offerta di passaggio gratis: %d%% al giorno."
 
 #: scripts/journal_screen.gd
 #: scripts/play_map.gd
@@ -1508,7 +1508,7 @@ msgstr "Dove dorme Sinoi stanotte?"
 
 #: scripts/journey_screen.gd
 msgid "On foot, he stays two nights here."
-msgstr ""
+msgstr "A piedi, passa qui due notti."
 
 #: scripts/journey_screen.gd
 #: scripts/road_test.gd
@@ -1529,11 +1529,11 @@ msgstr "Dormire all'aperto (gratis)"
 
 #: scripts/journey_screen.gd
 msgid "A bunk on board (free)"
-msgstr ""
+msgstr "Una cuccetta a bordo (gratis)"
 
 #: scripts/journey_screen.gd
 msgid "Sleep on deck (free)"
-msgstr ""
+msgstr "Dormire sul ponte (gratis)"
 
 #: scripts/journey_screen.gd
 #, c-format
@@ -1546,15 +1546,15 @@ msgstr "accanto al falò"
 
 #: scripts/journey_screen.gd
 msgid "Campfire"
-msgstr ""
+msgstr "Falò"
 
 #: scripts/journey_screen.gd
 msgid "Bunk"
-msgstr ""
+msgstr "Cuccetta"
 
 #: scripts/journey_screen.gd
 msgid "Deck"
-msgstr ""
+msgstr "Ponte"
 
 #. data/gear.json: camp_bedroll.name
 #: scripts/journey_screen.gd
@@ -1563,11 +1563,11 @@ msgstr "Giaciglio"
 
 #: scripts/journey_screen.gd
 msgid "Pavilion"
-msgstr ""
+msgstr "Padiglione"
 
 #: scripts/journey_screen.gd
 msgid "Tent"
-msgstr ""
+msgstr "Tenda"
 
 #: scripts/journey_screen.gd
 #: scripts/play_map.gd
@@ -1577,25 +1577,25 @@ msgstr "Locanda"
 
 #: scripts/journey_screen.gd
 msgid "The merchants' offer"
-msgstr ""
+msgstr "L’offerta dei mercanti"
 
 #: scripts/journey_screen.gd
 #, c-format
 msgid "Over breakfast, the merchants say they're heading to %s too. There's room on their wagon for the rest of the way."
-msgstr ""
+msgstr "A colazione, i mercanti dicono che vanno anche loro a %s. Sul loro carro c’è posto per il resto della strada."
 
 #: scripts/journey_screen.gd
 #: scripts/play_map.gd
 msgid "Ride along"
-msgstr ""
+msgstr "Vai con loro"
 
 #: scripts/journey_screen.gd
 msgid "Thanks, but no"
-msgstr ""
+msgstr "Grazie, ma no"
 
 #: scripts/journey_screen.gd
 msgid "Sinoi rides the rest of the way with the merchants."
-msgstr ""
+msgstr "Sinoi fa il resto della strada con i mercanti."
 
 #: scripts/journey_screen.gd
 msgid "A night of stew and songs with the merchants."
@@ -1611,11 +1611,11 @@ msgstr "Una notte in viaggio sotto le stelle."
 
 #: scripts/journey_screen.gd
 msgid "A night in a bunk, rocking gently."
-msgstr ""
+msgstr "Una notte in una cuccetta che dondola piano."
 
 #: scripts/journey_screen.gd
 msgid "A night on deck under the stars."
-msgstr ""
+msgstr "Una notte sul ponte sotto le stelle."
 
 #: scripts/journey_screen.gd
 msgid "A night in his own camp."
@@ -1833,19 +1833,19 @@ msgstr "A piedi"
 
 #: scripts/map/travel.gd
 msgid "Ride"
-msgstr ""
+msgstr "A cavallo"
 
 #: scripts/map/travel.gd
 msgid "Ride with Escort"
-msgstr ""
+msgstr "A cavallo con scorta"
 
 #: scripts/map/travel.gd
 msgid "Merchant's Boat"
-msgstr ""
+msgstr "Barca del mercante"
 
 #: scripts/map/travel.gd
 msgid "Merchant's Wagon"
-msgstr ""
+msgstr "Carro del mercante"
 
 #: scripts/map/travel.gd
 msgid "Shore"
@@ -1969,8 +1969,8 @@ msgstr "Ninnoli"
 #, c-format
 msgid "%d tab"
 msgid_plural "%d tabs"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d scheda"
+msgstr[1] "%d schede"
 
 #: scripts/market_screen.gd
 #, c-format
@@ -2059,7 +2059,7 @@ msgstr[1] "Vendi %d pesci: %s"
 #: scripts/market_screen.gd
 #, c-format
 msgid "+♥ The merchants here like Sinoi more: %d of %d hearts."
-msgstr ""
+msgstr "+♥ I mercanti di qui apprezzano di più Sinoi: %d cuori su %d."
 
 #: scripts/market_screen.gd
 #, c-format
@@ -2094,22 +2094,22 @@ msgstr "Il meteo di oggi qui"
 #: scripts/play_map.gd
 #, c-format
 msgid "At the tavern, Sinoi overhears merchants heading to %s. They have room on their wagon, and they'd take him along for free."
-msgstr ""
+msgstr "Alla taverna, Sinoi sente dei mercanti diretti a %s. Hanno posto sul carro e lo porterebbero gratis."
 
 #: scripts/play_map.gd
 #, c-format
 msgid "(%d heart with the merchants here.)"
 msgid_plural "(%d hearts with the merchants here.)"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "(%d cuore con i mercanti di qui.)"
+msgstr[1] "(%d cuori con i mercanti di qui.)"
 
 #: scripts/play_map.gd
 msgid "Overheard at the tavern"
-msgstr ""
+msgstr "Sentito alla taverna"
 
 #: scripts/play_map.gd
 msgid "Not now"
-msgstr ""
+msgstr "Non ora"
 
 #: scripts/play_map.gd
 #: scripts/ui/fish_popup.gd
@@ -2120,7 +2120,7 @@ msgstr "Chiudi"
 #: scripts/trip_screen.gd
 #, c-format
 msgid "%s today"
-msgstr ""
+msgstr "%s oggi"
 
 #: scripts/play_map.gd
 msgid "Go fishing nearby"
@@ -2158,7 +2158,7 @@ msgstr "Il suo mercato compra pesci Hash, e paga di più."
 #: scripts/play_map.gd
 #: scripts/ui/calendar_day_panel.gd
 msgid "White Roundie festival"
-msgstr ""
+msgstr "Festa dei White Roundie"
 
 #: scripts/play_map.gd
 msgid "The White Roundie festival is on!"
@@ -2177,7 +2177,7 @@ msgstr "C'è un White Roundie sulla riva!"
 
 #: scripts/play_map.gd
 msgid "Tap to visit it."
-msgstr ""
+msgstr "Tocca per visitarla."
 
 #: scripts/play_map.gd
 msgid "Nothing to fish here yet."
@@ -2256,7 +2256,7 @@ msgstr[1] "%d notti in viaggio"
 
 #: scripts/play_map.gd
 msgid "The way there"
-msgstr ""
+msgstr "La strada"
 
 #: scripts/play_map.gd
 msgid "Danger sense: the road looks quiet."
@@ -2280,11 +2280,11 @@ msgstr "Mercato: compra pesci Hash, e paga di più"
 
 #: scripts/play_map.gd
 msgid "Trader"
-msgstr ""
+msgstr "Baratto"
 
 #: scripts/play_map.gd
 msgid "Embassy"
-msgstr ""
+msgstr "Ambasciata"
 
 #: scripts/play_map.gd
 msgid "Forway embassy: closed on Forrday"
@@ -2292,7 +2292,7 @@ msgstr "Ambasciata di Forway: chiusa il Forrday"
 
 #: scripts/play_map.gd
 msgid "Loans"
-msgstr ""
+msgstr "Prestiti"
 
 #: scripts/play_map.gd
 msgid "No way there from here."
@@ -2302,12 +2302,12 @@ msgstr "Da qui non c'è strada per arrivarci."
 #, c-format
 msgid "%d place"
 msgid_plural "%d places"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d luogo"
+msgstr[1] "%d luoghi"
 
 #: scripts/play_map.gd
 msgid "Travel here"
-msgstr ""
+msgstr "Viaggia qui"
 
 #: scripts/play_map.gd
 #: scripts/world_map.gd
@@ -2317,61 +2317,61 @@ msgstr "Viaggia: %s"
 
 #: scripts/play_map.gd
 msgid "Travel: free"
-msgstr ""
+msgstr "Viaggio: gratis"
 
 #: scripts/play_map.gd
 #, c-format
 msgid "Need %s"
-msgstr ""
+msgstr "Serve %s"
 
 #: scripts/play_map.gd
 #: scripts/ui/road_event_card.gd
 msgid "Free"
-msgstr ""
+msgstr "Gratis"
 
 #: scripts/play_map.gd
 msgid "Slower, and more trouble."
-msgstr ""
+msgstr "Più lento, e più guai."
 
 #: scripts/play_map.gd
 msgid "Sleep on deck."
-msgstr ""
+msgstr "Dormire sul ponte."
 
 #: scripts/play_map.gd
 msgid "Inns, campfires or his camp."
-msgstr ""
+msgstr "Locande, falò o il suo accampamento."
 
 #: scripts/play_map.gd
 msgid "A bunk every night. An escort."
-msgstr ""
+msgstr "Una cuccetta ogni notte. Una scorta."
 
 #: scripts/play_map.gd
 msgid "Faster: less trouble."
-msgstr ""
+msgstr "Più veloce: meno guai."
 
 #: scripts/play_map.gd
 msgid "Less trouble. An escort."
-msgstr ""
+msgstr "Meno guai. Una scorta."
 
 #: scripts/play_map.gd
 msgid "An escort. Road inns at half price."
-msgstr ""
+msgstr "Una scorta. Locande lungo la strada a metà prezzo."
 
 #: scripts/play_map.gd
 msgid "On foot: no fare, but every other circle takes an extra night, and trouble finds him more often."
-msgstr ""
+msgstr "A piedi: nessun biglietto, ma ogni due cerchi c’è una notte in più, e i guai lo trovano più spesso."
 
 #: scripts/play_map.gd
 msgid "The kingdom's Shared Boat: the plain fare. There are no inns out at sea."
-msgstr ""
+msgstr "La barca comune del regno: il biglietto normale. In mare non ci sono locande."
 
 #: scripts/play_map.gd
 msgid "The kingdom's Shared Wagon: the plain fare, and he sleeps where it stops."
-msgstr ""
+msgstr "Il carro comune del regno: il biglietto normale, e dorme dove si ferma."
 
 #: scripts/play_map.gd
 msgid "Dearer, with a bunk every night, guards, and an escort who handles any trouble."
-msgstr ""
+msgstr "Più caro, con una cuccetta ogni notte, guardie e una scorta che si occupa di ogni guaio."
 
 #: scripts/play_map.gd
 msgid "His Egua halves the fare."
@@ -2383,11 +2383,11 @@ msgstr "La sua Egua lo porta gratis."
 
 #: scripts/play_map.gd
 msgid "The escort handles any trouble."
-msgstr ""
+msgstr "La scorta si occupa di ogni guaio."
 
 #: scripts/play_map.gd
 msgid "The merchants take him for free, with their escort, and road inns cost half."
-msgstr ""
+msgstr "I mercanti lo portano gratis, con la loro scorta, e le locande lungo la strada costano la metà."
 
 #: scripts/play_map.gd
 msgid "Sinoi is out of energy. Sleep first."
@@ -2886,7 +2886,7 @@ msgstr "%s a %s"
 #: scripts/ui/calendar_day_panel.gd
 #, c-format
 msgid "Fish sense: %s at %s."
-msgstr ""
+msgstr "Fiuto da pescatore: %s a %s."
 
 #: scripts/ui/calendar_day_panel.gd
 msgid "Still ahead. More Fish sense lets Sinoi feel the weather further ahead."
@@ -2988,7 +2988,7 @@ msgstr "Zaino"
 
 #: scripts/ui/explainers.gd
 msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Tap to open it and move things around; a better backpack has more tabs."
-msgstr ""
+msgstr "Tutto ciò che Sinoi porta con sé: i pesci e l’attrezzatura. Il numero è quanti pesci ci sono dentro. Tocca per aprirlo e spostare le cose; uno zaino migliore ha più schede."
 
 #: scripts/ui/explainers.gd
 msgid "Sinoi's level"
@@ -3072,16 +3072,16 @@ msgstr "Viaggia"
 
 #: scripts/ui/explainers.gd
 msgid "Go to this place. Turn the reel to pick how: the kingdom's Shared Wagon (or Shared Boat at sea) for the plain fare, walking for free but slower, a Private Wagon with a bunk and an escort, or, with an Egua, riding it. Sometimes merchants offer a free ride. The fare counts every circle on the way."
-msgstr ""
+msgstr "Vai in questo posto. Gira il mulinello per scegliere come: il carro comune del regno (o la barca comune in mare) al prezzo normale, a piedi gratis ma più lento, un carro privato con cuccetta e scorta oppure, con un Egua, in groppa. A volte i mercanti offrono un passaggio gratis. Il biglietto conta ogni cerchio del percorso."
 
 #: scripts/ui/explainers.gd
 msgid "Merchant hearts"
-msgstr ""
+msgstr "Cuori dei mercanti"
 
 #: scripts/ui/explainers.gd
 #, c-format
 msgid "Every pearl of fish Sinoi sells here makes friends with %s's merchants, and every 100 pearls fill a heart, up to 10. Hearts never go away. The more hearts, the likelier the merchants offer him a free ride in town: %d%% a day here now."
-msgstr ""
+msgstr "Ogni Pearl di pesce che Sinoi vende qui lo fa diventare più amico dei mercanti di %s, e ogni 100 Pearl riempiono un cuore, fino a 10. I cuori non spariscono mai. Più cuori, più è probabile che i mercanti gli offrano un passaggio gratis in città: qui ora il %d%% al giorno."
 
 #: scripts/ui/explainers.gd
 msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind; Hurry goes faster."
@@ -3105,7 +3105,7 @@ msgstr "Piccoli extra: pesci migliori, più soldi, pesci più rari. Sinoi può p
 
 #: scripts/ui/explainers.gd
 msgid "A better backpack has more tabs, each the same size: more room for fish. Pick one and your backpack gets its tabs."
-msgstr ""
+msgstr "Uno zaino migliore ha più schede, tutte della stessa misura: più posto per il pesce. Scegline uno e il tuo zaino avrà le sue schede."
 
 #: scripts/ui/explainers.gd
 msgid "What Sinoi sleeps in on the road. Move one down to buy it; a better camp means more energy in the morning. Move one of yours up to sell it back for half."
@@ -3236,45 +3236,45 @@ msgstr "Durante la festa c'è sempre un White Roundie su quella riva: mangia pi�
 #: scripts/ui/fish_popup.gd
 #, c-format
 msgid "Found around %s"
-msgstr ""
+msgstr "Si trova intorno a %s"
 
 #: scripts/ui/fish_popup.gd
 msgid "Catch it, or grow Fish sense, to learn more."
-msgstr ""
+msgstr "Pescalo, o migliora il fiuto da pescatore, per saperne di più."
 
 #: scripts/ui/fish_popup.gd
 msgid "Harder fish that bite at night. Some markets pay extra for them."
-msgstr ""
+msgstr "Pesci più difficili che abboccano di notte. Alcuni mercati li pagano di più."
 
 #: scripts/ui/fish_popup.gd
 #, c-format
 msgid "Sells here today: %s"
-msgstr ""
+msgstr "Si vende qui oggi: %s"
 
 #: scripts/ui/fish_popup.gd
 #, c-format
 msgid "Sells here today: %s to %s"
-msgstr ""
+msgstr "Si vende qui oggi: da %s a %s"
 
 #: scripts/ui/fish_popup.gd
 #, c-format
 msgid "%s: more bite"
-msgstr ""
+msgstr "%s: abboccano di più"
 
 #: scripts/ui/fish_popup.gd
 #, c-format
 msgid "%s: fewer bite"
-msgstr ""
+msgstr "%s: abboccano di meno"
 
 #: scripts/ui/fish_popup.gd
 #, c-format
 msgid "%s: none bite"
-msgstr ""
+msgstr "%s: non abbocca nessuno"
 
 #: scripts/ui/heart_row.gd
 #, c-format
 msgid "%d of %d hearts"
-msgstr ""
+msgstr "%d cuori su %d"
 
 #: scripts/ui/money.gd
 msgid "Pearl"
@@ -3309,11 +3309,11 @@ msgstr "Tocca per chiudere"
 
 #: scripts/ui/reel_picker.gd
 msgid "Previous"
-msgstr ""
+msgstr "Precedente"
 
 #: scripts/ui/reel_picker.gd
 msgid "Next"
-msgstr ""
+msgstr "Successivo"
 
 #: scripts/ui/road_event_card.gd
 msgid "Slip past (Danger sense)"
@@ -4300,7 +4300,7 @@ msgstr "Zaino di tela"
 
 #. data/backpack.json: bags.canvas.about
 msgid "Two tabs: room for 8 Sanbi."
-msgstr ""
+msgstr "Due schede: posto per 8 Sanbi."
 
 #. data/backpack.json: bags.leather.name
 msgid "Leather backpack"
@@ -4308,7 +4308,7 @@ msgstr "Zaino di cuoio"
 
 #. data/backpack.json: bags.leather.about
 msgid "Three tabs: room for 12 Sanbi."
-msgstr ""
+msgstr "Tre schede: posto per 12 Sanbi."
 
 #. data/backpack.json: bags.oilskin.name
 msgid "Oilskin backpack"
@@ -4316,7 +4316,7 @@ msgstr "Zaino cerato"
 
 #. data/backpack.json: bags.oilskin.about
 msgid "Four tabs: room for 16 Sanbi."
-msgstr ""
+msgstr "Quattro schede: posto per 16 Sanbi."
 
 #. data/backpack.json: bags.voyager.name
 msgid "Voyager's backpack"
@@ -4324,7 +4324,7 @@ msgstr "Zaino del viaggiatore"
 
 #. data/backpack.json: bags.voyager.about
 msgid "Five tabs, the most a fisher can carry."
-msgstr ""
+msgstr "Cinque schede, il massimo che un pescatore possa portare."
 
 #. data/gear.json: weights.light.name
 msgid "Light"
@@ -4460,7 +4460,7 @@ msgstr "Egua cucciolo"
 
 #. data/eguas.json: child.about (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Half the fare on every trip, and saddlebags: one more tab in the backpack."
-msgstr ""
+msgstr "Metà biglietto in ogni viaggio, e bisacce: una scheda in più nello zaino."
 
 #. data/eguas.json: adult.name (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Adult Egua"
@@ -4468,7 +4468,7 @@ msgstr "Egua adulta"
 
 #. data/eguas.json: adult.about (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Sinoi rides for free on every trip, and big saddlebags: two more tabs in the backpack."
-msgstr ""
+msgstr "Sinoi viaggia gratis in ogni viaggio, e grandi bisacce: due schede in più nello zaino."
 
 #. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Out you go. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ou’ya’go’"
@@ -4580,51 +4580,51 @@ msgstr "*sputa* …la’pros’si’ma’"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_more). It means: They're biting today. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Dey’re’bi’in’ today’"
-msgstr ""
+msgstr "Og’gi’ab’boc’ca’no’"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_more). It means: A good day for them. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Goo’day’fer’em’"
-msgstr ""
+msgstr "Bel’gior’no’per’lo’ro’"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_more). It means: (chews his stick) Lots of them out there. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*chew* …lo’s’o’em’ou’dere’"
-msgstr ""
+msgstr "*mastica* …ce’n’è’un’sac’co’là’fuo’ri’"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_fewer). It means: Few and far between. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Few’n’far’tween’"
-msgstr ""
+msgstr "Po’chi’e’lon’ta’ni’"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_fewer). It means: They're hiding today. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Hidin’ today’, dey’are’"
-msgstr ""
+msgstr "Og’gi’si’na’scon’do’no’"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_fewer). It means: (spits) A slow day for them. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*spits* …slo’day’fer’em’"
-msgstr ""
+msgstr "*sputa* …gior’na’ta’len’ta’per’lo’ro’"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: None of those today. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Non’o’dem’ today’"
-msgstr ""
+msgstr "Og’gi’nien’te’"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: Forget it. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Fergi’it’"
-msgstr ""
+msgstr "La’scia’per’de’re’"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: Wrong day for that one. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Wro’day’fer’da’un’"
-msgstr ""
+msgstr "Gior’no’sba’glia’to’per’quel’lo’"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_unknown). It means: Never seen that one. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Nev’seen’da’un’"
-msgstr ""
+msgstr "Mai’vi’sto’quel’lo’"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_unknown). It means: What's that? Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Wa’s’da’?"
-msgstr ""
+msgstr "Che’ro’b’è’?"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_unknown). It means: Catch it and we'll see. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ca’ch’it’ ’n’we’see’"
-msgstr ""
+msgstr "Pe’sca’lo’e’ve’dre’mo’"
 
 #. data/achievements.json: first_bite.name
 msgid "First Bite"
