@@ -103,7 +103,7 @@ All four existed before as the Cast button's placeholder catches. Their sections
 
 ![The Fihi's mock art next to the Sanbi: 32, 16 and 12 px.](img/2026-12-02-fihi.png)
 
-**Hash variants** (2026-12-02, [#48](https://github.com/Deovandski/Sinoi-the-fisherman/issues/48)): one per fish, night only, a bounty instead of a market price ([chapter 10](10-main-loop.md#day-or-night)).
+**Hash variants** (2026-12-02, [#48](https://github.com/Deovandski/Sinoi-the-fisherman/issues/48)): one per fish, night only, a bounty instead of a market price ([chapter 10](10-main-loop.md#day-or-night)). They come from Hifuna's radiation spreading through the ecosystem, so they bite more the nearer the place is to Hifuna and most on the sea east of it (#254).
 
 | Fish | Sections (difficulty 0–10) | Curve | Bounty | Size (cm) |
 | --- | --- | --- | --- | --- |

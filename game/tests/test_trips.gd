@@ -63,6 +63,20 @@ func _init() -> void:
 	_check(FishCatalog.entry("dock_sanbi").get("aka", "") == "Rock Sanbi" and int(FishCatalog.entry("dock_sanbi").pearls[1]) < int(FishCatalog.entry("sabala").pearls[1]), "the Dock Sanbi (Rock Sanbi) is a meh fish, cheaper than a Sabala")
 	_check(_ids(Trip.pool("lake", true, "Flatland")).has("hash_fihi") and not _ids(Trip.pool("lake", true, "Tolerideme")).has("hash_fihi"), "the Hash Fihi stays in Lukewarm Lake")
 	var rng := RandomNumberGenerator.new()
+	# Hash fish: rarer the farther from Hifuna, most on the sea east of it (issue #254).
+	_check(Trip.hash_spread("Tolerideme", "lake") > Trip.hash_spread("SweetLake", "lake"), "a Hash fish bites more near Hifuna than in the far south-west")
+	_check(Trip.hash_spread("Tastyleaf", "shore") > Trip.hash_spread("Freeish", "river") and Trip.hash_spread("Sanbi", "ocean") > Trip.hash_spread("Sanbi", "lake"), "and more on the sea east of it")
+	_check(Trip.hash_spread("", "ocean") == 1.0 and Trip.hash_spread("Nowhere", "ocean") == 1.0, "an unknown place changes nothing")
+	var near_hash := 0
+	var far_hash := 0
+	var hrng := RandomNumberGenerator.new()
+	hrng.seed = 254
+	for i in 400:
+		if FishCatalog.entry(str(Trip.pick("ocean", true, hrng, "Sanbi").id)).has("hash_of"):
+			near_hash += 1
+		if FishCatalog.entry(str(Trip.pick("ocean", true, hrng, "Triangle").id)).has("hash_of"):
+			far_hash += 1
+	_check(near_hash > far_hash, "night at sea: more Hash bites off Sanbi than off Triangle (%d vs %d of 400)" % [near_hash, far_hash])
 	rng.seed = 3
 	for i in 20:
 		_check(_ids(Trip.pool("ocean", false)).has(str(Trip.pick("ocean", false, rng).id)), "a pick comes from the pool")
