@@ -24,6 +24,11 @@ This repo is **Sinoi the Fisherman**: an open-source, active, touch-first pixel-
 - **Music is Deo's, made with Suno** (issue #182): his tracks go in `game/assets/music/<title>.ogg` as Ogg Vorbis (`ffmpeg -i <his file> -vn -c:a libvorbis -q:a 4 -ar 44100 -map_metadata -1 <title>.ogg`) with a line in `game/data/music.json` giving its title and vibes: `title` (main menu), `world` (map, market, loan sharks, inn, other menus), `day`, `night`, `inn`, or `any` (anywhere but the main menu), optionally narrowed to a place or season (`world_winter`, `night_sanbi_summer`). Set its light to `done` in `asset_status.json`. Never write or generate music to replace his.
 - Keep the support text and Amazon link (`https://www.amazon.com/dp/B0BT5XM4QC`) wherever the credits appear.
 
+## Debug › Story and ready-made saves
+
+Home › Debug plays every story scene without touching the save (issue #322): the intro, bedtime in each bed, the sharks' threat, the taking at night and game over, and the good ending. `StoryPreview.play(self, scene, mode)` starts one; the scene's way out checks `StoryPreview.active` and calls `StoryPreview.done(get_tree())` instead of saving or moving on. **A new story scene or ending gets a button there.**
+- Ready-made saves (`scripts/debug_saves.gd`) are built from a fresh game in code, not kept as files, so they always match the save format: a few days before each big moment and ending, plus tons of money and tons of debt. Loading one backs up the player's own save once (`user://save.before_debug.json`) for Restore. **A new big moment gets a ready-made save**, with a check in `tests/test_loans.gd` that it's that many nights away.
+
 ## One source
 
 Anything shown in two places (the same text, widget or game on two pages, or in the game and on the website) comes from one source, never a pasted copy. If a copy really has to stay, say why in the PR and get Deo's OK.

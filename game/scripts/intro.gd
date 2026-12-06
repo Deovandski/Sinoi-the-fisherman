@@ -90,6 +90,10 @@ func finish() -> void:
 	if _leaving:
 		return
 	_leaving = true
+	# Debug › Story (issue #322): back to Debug, and the save stays as it was.
+	if StoryPreview.active:
+		StoryPreview.done(get_tree())
+		return
 	# Looked up by path so the script loads in the headless tests too.
 	var save := get_node_or_null("/root/SaveManager")
 	if save != null:

@@ -57,6 +57,7 @@ func _init() -> void:
 	_check(Loans.bounties(save, "Sanbi")[0].done and Loans.claim_bounty(save, bag2, Loans.bounties(save, "Sanbi")[0]).is_empty(), "each bounty only once")
 
 	_sharks()
+	_ready_made()
 	if _failures == 0:
 		print("All loan tests passed.")
 	quit(1 if _failures > 0 else 0)
@@ -141,6 +142,37 @@ func _sharks() -> void:
 	Loans.buy_gel(paid)
 	paid.pearls = 500
 	_check(Loans.pay_shark(paid, "tolerideme") == 100 and Loans.shark_total(paid) == 0 and int(Loans.loans(paid).evasion) == 0, "pay it all: the slate is clean")
+
+
+## Debug's ready-made saves (issue #322): each is what it says, a few nights from its moment.
+func _ready_made() -> void:
+	var base: Dictionary = SaveManagerScript.default_data()
+	base.settings.language = "de"
+	for s in DebugSaves.list():
+		var save := DebugSaves.build(str(s.id), base)
+		_check(not save.is_empty() and save.settings.language == "de" and save.play.intro_seen, "%s: built, keeping the settings" % s.id)
+		var m: Node = SaveManagerScript.new()
+		var ok: bool = m.apply_json(JSON.stringify(save)).ok
+		m.free()
+		_check(ok, "%s: a valid save" % s.id)
+	_check(DebugSaves.build("nope", base).is_empty(), "an unknown one is nothing")
+	var good := DebugSaves.build("good_ending", base)
+	for i in 3:
+		_check(not GoodEnding.due(good), "good ending: not yet after %d nights" % i)
+		Trip.sleep(good)
+	_check(GoodEnding.due(good), "good ending: due after three nights")
+	var over := DebugSaves.build("game_over", base)
+	var outcomes := []
+	for i in 3:
+		outcomes.append(Trip.sleep(over))
+	_check(outcomes == ["", "", "lost"] and over.play.game_over, "game over: the third night they take her (%s)" % [outcomes])
+	_check(Loans.danger(DebugSaves.build("threat", base)) == "high", "before the threat: the danger is high")
+	_check(Loans.days_left(DebugSaves.build("shark_due", base), "sanbi") == 3, "a shark loan due in three days")
+	var fest := DebugSaves.build("festival", base)
+	_check(not Roundies.festival_on(int(fest.play.day)) and Roundies.festival_on(int(fest.play.day) + 3) and fest.location == Roundies.festival_place(), "the festival three days away, there")
+	_check(int(DebugSaves.build("rich", base).pearls) == 1000000, "tons of money")
+	var debt := DebugSaves.build("debt", base)
+	_check(Loans.forway_owed(debt) == 50000 and Loans.shark_total(debt) == 2000 and int(debt.pearls) == 0, "tons of debt")
 
 
 func _check(condition: bool, label: String) -> void:

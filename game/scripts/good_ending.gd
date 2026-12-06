@@ -19,10 +19,6 @@ const SCENE := "res://scenes/good_ending.tscn"
 const NEXT_SCENE := "res://scenes/play_map.tscn"
 const CAST := "res://assets/credits/husbandoutworld_cast.jpg"
 
-## Set by Debug (issue #322): Keep playing goes back there, and nothing is saved.
-static var back_to := ""
-
-
 ## The game day of the good ending (data/calendar.json "good_ending").
 static func day() -> int:
 	var d: Dictionary = VrakiDate.config().get("good_ending", {"year": 1025, "month": "Asa", "day": 1})
@@ -108,11 +104,12 @@ func _ready() -> void:
 var _note: Label
 
 
-## Keep playing: back to the map (or to Debug when it was opened from there).
+## Keep playing: back to the map (or to Debug when Debug › Story opened it, issue #322).
 func go_on() -> void:
-	var to := back_to if back_to != "" else NEXT_SCENE
-	back_to = ""
-	get_tree().change_scene_to_file(to)
+	if StoryPreview.active:
+		StoryPreview.done(get_tree())
+		return
+	get_tree().change_scene_to_file(NEXT_SCENE)
 
 
 ## Back (Android or the browser) keeps playing too (issue #108).

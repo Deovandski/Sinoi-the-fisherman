@@ -54,6 +54,10 @@ func _ready() -> void:
 	again.add_theme_font_size_override("font_size", 10)
 	again.custom_minimum_size = Vector2(0, 24)
 	again.pressed.connect(func():
+		# Debug › Story (issue #322): back to Debug; nothing is reset.
+		if StoryPreview.active:
+			StoryPreview.done(get_tree())
+			return
 		if save != null:
 			Trip.start_over(save.data)
 			save.save_local()
