@@ -113,3 +113,19 @@ func targets() -> Array:
 func finger_aim(at: Vector2, order := 0, count := 1) -> Dictionary:
 	var i := order if count == 2 else (0 if at.distance_to(boxes[0]) <= at.distance_to(boxes[1]) else 1)
 	return {"ok": _inside(at, i), "to": boxes[i]}
+
+
+## A good player (issue #333): index and middle finger, one on each square.
+var _bots: Array[Vector2] = []
+
+
+func has_autoplay() -> bool:
+	return true
+
+
+func autoplay(delta: float) -> Dictionary:
+	if _bots.is_empty():
+		_bots = [boxes[0], boxes[1]]
+	for i in 2:
+		_bots[i] = _bots[i].move_toward(boxes[i], 300.0 * delta)
+	return {"fingers": {0: _bots[0], 1: _bots[1]}}

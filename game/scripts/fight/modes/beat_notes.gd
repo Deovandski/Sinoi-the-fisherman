@@ -264,3 +264,36 @@ func targets() -> Array:
 		if n.state == "held":
 			out.push_front({"at": _path(n, clampf((now - n.t) / n.dur, 0.0, 1.0)), "radius": num("follow", 16.0)})
 	return out
+
+
+## A good player (issue #333): taps each circle on its beat and follows a
+## drag's ball to its end.
+var _bot_at := Vector2.INF
+var _bot_up := 0.0
+
+
+func has_autoplay() -> bool:
+	return true
+
+
+func autoplay(_delta: float) -> Dictionary:
+	var now := _now()
+	for n in notes:
+		if n.state == "held":
+			var u: float = (now - n.t) / n.dur
+			if u >= 1.0:
+				_bot_at = Vector2.INF
+				return {"touches": [[n.finger, n.end, false]]}
+			return {"fingers": {n.finger: _path(n, clampf(u, 0.0, 1.0))}}
+	if _bot_at != Vector2.INF:
+		if now >= _bot_up:
+			var at := _bot_at
+			_bot_at = Vector2.INF
+			return {"touches": [[0, at, false]]}
+		return {"fingers": {0: _bot_at}}
+	for n in notes:
+		if n.state == "wait" and now >= n.t - 0.01:
+			_bot_at = n.pos
+			_bot_up = now + (n.dur + 1.0 if n.kind == "drag" else 0.08)
+			return {"touches": [[0, n.pos, true]]}
+	return {}

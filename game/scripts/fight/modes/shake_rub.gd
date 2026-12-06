@@ -107,3 +107,13 @@ func _draw_pad(canvas: CanvasItem, shadow: bool) -> void:
 	canvas.draw_circle(fish, 10.0, Color(0.94, 0.28, 0.44, 0.7))
 	canvas.draw_colored_polygon(PackedVector2Array([fish + Vector2(8, 0), fish + Vector2(18, -7), fish + Vector2(18, 7)]), Color(0.94, 0.28, 0.44, 0.7))
 	text(canvas, Vector2(c.x + side * 0.1, side - 12), tr("Shake the phone") if has_sensor else tr("Rub back and forth"), Color(1, 1, 1, 0.7))
+
+
+## A good player (issue #333): with no motion sensor (a desktop, the intro
+## card's preview), rubs back and forth quickly.
+func has_autoplay() -> bool:
+	return true
+
+
+func autoplay(_delta: float) -> Dictionary:
+	return {"fingers": {0: center() + Vector2(sin(time * TAU * 2.5) * 22.0, 10.0)}}

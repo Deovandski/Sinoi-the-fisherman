@@ -73,11 +73,12 @@ var held := false:
 			_release_pad_touches(false)
 
 ## Demo (issue #168): the mode plays itself with its autoplay, to watch
-## how it's meant to be played. Touches are ignored meanwhile.
+## how it's meant to be played. Touches are ignored meanwhile. It plays
+## through the CPU player (issue #333) at `demo_skill` (0-10).
 var demo := false:
 	set(value):
 		demo = value
-		_demo_fingers.clear()
+		_cpu = null
 		if demo:
 			_intro_left = 0.0
 			if mode != null:
@@ -85,7 +86,8 @@ var demo := false:
 
 var _intro := {}
 var _intro_left := 0.0
-var _demo_fingers := {}   # demo touch index -> pad position
+var demo_skill := 10.0
+var _cpu: CpuPlayer = null   # plays the Demo
 var _warn_left := 0.0
 var _flash_left := 0.0
 var _banner := ""
@@ -139,7 +141,7 @@ func _ready() -> void:
 ## INTRO_TIME (a bar on the card fills to show when). Without one, play
 ## continues straight away.
 func play(new_mode: FightMode, intro := {}) -> void:
-	_demo_fingers.clear()
+	_cpu = null
 	_set_mode(new_mode)
 	_warn_left = 0.0
 	_flash_left = 0.0
@@ -344,19 +346,14 @@ func _process(delta: float) -> void:
 	_overlay.queue_redraw()
 
 
-## One frame of the mode's autoplay: its touches go to the mode, and the
-## fingers it holds are returned for step().
+## One frame of the Demo: the CPU player's touches go to the mode, and the
+## fingers it holds are returned for step(). A new mode (a fish's next
+## section) or a new skill gets a fresh player.
 func _demo_input(delta: float) -> Dictionary:
-	var input: Dictionary = mode.autoplay(delta)
-	for t in input.get("touches", []):
-		if t[2]:
-			_demo_fingers[t[0]] = t[1]
-		else:
-			_demo_fingers.erase(t[0])
-		_report(mode.touch(t[0], t[1], t[2]))
-	if input.has("fingers"):
-		_demo_fingers = (input.fingers as Dictionary).duplicate()
-	return _demo_fingers
+	if _cpu == null or _cpu.mode != mode or _cpu.skill != demo_skill:
+		_cpu = CpuPlayer.new(mode, demo_skill, Time.get_ticks_msec())
+	_report(_cpu.play(delta))
+	return _cpu.fingers
 
 
 func _report(amount: float) -> void:

@@ -296,3 +296,36 @@ func targets() -> Array:
 		Kind.BOTH:
 			return [middle, rim]
 	return []
+
+
+## A good player (issue #333): hits each note where it should be, on time,
+## and drums fast on a roll.
+var _bot_ups: Array = []   # [when, index, where]
+var _bot_roll := 0.0
+
+
+func has_autoplay() -> bool:
+	return true
+
+
+func autoplay(_delta: float) -> Dictionary:
+	var touches := []
+	for u in _bot_ups.duplicate():
+		if time >= float(u[0]):
+			touches.append([u[1], u[2], false])
+			_bot_ups.erase(u)
+	var c := drum_center()
+	var rim := c + Vector2((inner_radius() + outer_radius()) / 2.0, 0.0)
+	for n in notes:
+		if not n.done and n.kind == Kind.ROLL and time >= n.t and time <= n.end and time >= _bot_roll and _bot_ups.is_empty():
+			_bot_roll = time + 0.08
+			touches.append([0, c, true])
+			_bot_ups.append([time + 0.03, 0, c])
+	var next := _next_note()
+	if not next.is_empty() and time >= next.t - 0.005 and not next.has("bot"):
+		next["bot"] = true
+		var parts: Array = [c] if next.kind == Kind.CENTER else ([rim] if next.kind == Kind.EDGE else [c, rim])
+		for i in parts.size():
+			touches.append([i, parts[i], true])
+			_bot_ups.append([time + 0.06, i, parts[i]])
+	return {"touches": touches} if not touches.is_empty() else {}
