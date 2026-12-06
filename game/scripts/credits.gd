@@ -29,6 +29,22 @@ static func link(link_name: String) -> String:
 	return str(data().get("links", {}).get(link_name, ""))
 
 
+## Marks a link to the game's own website as opened from the game (issue
+## #354): the site then hides what offers the game (its hero, playing in the
+## browser, installing it; site/style.css, .from-app). Other links unchanged.
+const FROM_APP := "src=inAppInfo"
+
+
+static func from_app(url: String) -> String:
+	var site := link("website")
+	if site == "" or not url.begins_with(site) or url.contains(FROM_APP):
+		return url
+	var at := url.find("#")
+	var hash := url.substr(at) if at >= 0 else ""
+	var base := url.left(at) if at >= 0 else url
+	return base + ("&" if base.contains("?") else "?") + FROM_APP + hash
+
+
 ## Opens link `link_name` in a new browser tab (see open_url).
 static func open(link_name: String) -> void:
 	open_url(link(link_name))

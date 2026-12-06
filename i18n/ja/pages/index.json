@@ -19,6 +19,10 @@
   "en": "Open <a href=\"~/play/\">the game</a>, tap <em>Share</em> → <em>Add to Home Screen</em>.",
   "t": "<a href=\"~/play/\">ゲーム</a>を開き、<em>共有</em> → <em>ホーム画面に追加</em>をタップします。"
  },
+ "0df7556e2e7c": {
+  "en": "White paper",
+  "t": "ホワイトペーパー"
+ },
  "10422f4118cc": {
   "en": "The home screen: the version at the top, then the A Husband Out of This World logo and the game's name over a sunset where Sinoi sleeps in his boat, with Play and Debug under the name, the purse and catches below them, and a trophy for the achievements",
   "t": "ホーム画面：いちばん上にバージョン、その下に A Husband Out of This World のロゴとゲーム名。夕焼けの中でシノイがボートで眠り、名前の下にプレイとデバッグ、その下にお金と釣果、そして実績用のトロフィー"
@@ -31,13 +35,13 @@
   "en": "Docs and lore",
   "t": "ドキュメントと世界観"
  },
+ "1f87608e4ca1": {
+  "en": "The full series source files.",
+  "t": "シリーズ全体のソースファイル。"
+ },
  "2307fe74333f": {
   "en": "The game saves automatically in your browser (or on your phone). Saves never leave your device unless you export them.",
   "t": "ゲームはブラウザ（またはスマートフォン）に自動でセーブされます。エクスポートしない限り、セーブが端末の外に出ることはありません。"
- },
- "2993cfb10655": {
-  "en": "#HusbandOutWorld: the full series source files",
-  "t": "#HusbandOutWorld：シリーズ全体のソースファイル"
  },
  "2b7951154692": {
   "en": "The journal",
@@ -50,6 +54,10 @@
  "30b2f51e7e5d": {
   "en": "The world of Vraki",
   "t": "ヴラキの世界"
+ },
+ "352be34823df": {
+  "en": "The series' website: the novels, the webcomic and the World Lore.",
+  "t": "シリーズのウェブサイト：小説、ウェブコミック、世界観。"
  },
  "432a8cb71a48": {
   "en": "<strong>Made for touch screens.</strong> The game is designed first for phones and tablets, and later sections need up to two fingers at once. A mouse works for trying the prototype, but it can't do multi-finger moves.",
@@ -111,6 +119,10 @@
   "en": "The calendar",
   "t": "カレンダー"
  },
+ "5fd566a63bf4": {
+  "en": "Illustrator brief",
+  "t": "イラストレーター向け資料"
+ },
  "616b3a6fd860": {
   "en": "Sinoi the Fisherman",
   "t": "Sinoi the Fisherman"
@@ -167,9 +179,21 @@
   "en": "Active pre-production · production starts Q1 2027",
   "t": "プリプロダクション進行中 · 本制作は 2027 年第 1 四半期から"
  },
+ "86c18d0c9727": {
+  "en": "How the game and this website work, and why.",
+  "t": "このゲームとウェブサイトの仕組み、そしてその理由。"
+ },
+ "8991b34090fd": {
+  "en": "Vraki West March Campaign",
+  "t": "ヴラキ・ウエストマーチ・キャンペーン"
+ },
  "8a351444f67c": {
   "en": "Clearing your browser",
   "t": "ブラウザのデータ消去"
+ },
+ "8dc44e97635e": {
+  "en": "The web and Android versions.",
+  "t": "Web 版と Android 版。"
  },
  "90ccd6497400": {
   "en": "History",
@@ -178,6 +202,14 @@
  "9527d07616a1": {
   "en": "<strong>Q1 2027:</strong> prototype of the fishing fight on real phones, with placeholder art.",
   "t": "<strong>2027年第1四半期：</strong>仮のアートを使い、実機のスマートフォンで釣りバトルのプロトタイプ。"
+ },
+ "954231b300c6": {
+  "en": "Draft research and design direction.",
+  "t": "リサーチと設計方針の草案。"
+ },
+ "958ad16c8fac": {
+  "en": "What's made with AI and what's human: art, music, code and translations.",
+  "t": "何が AI で、何が人の手によるものか：アート、音楽、コード、翻訳。"
  },
  "97440666a6f7": {
   "en": "Inspired by Stardew Valley's tackle system: the right bait decides what bites, and the right tackle is how you beat the hardest fish.",
@@ -191,9 +223,9 @@
   "en": "Brought to you by Deovandski, author of the #HusbandOutWorld series and CEO/Founder of Wizard Deo Solutions. Have fun! If you want to support me, buy the eBooks on Amazon, or host a West March D&amp;D campaign using the World Lore.",
   "t": "提供：Deovandski（#HusbandOutWorld シリーズの作者、Wizard Deo Solutions の CEO／創業者）。楽しんでください！応援してくださる方は、Amazon で電子書籍を購入するか、世界観を使ってウエストマーチ形式の D&amp;D キャンペーンを主催してください。"
  },
- "a1b4ff974657": {
-  "en": "Tech Specs: how the game and this website work, and why",
-  "t": "技術仕様：このゲームとウェブサイトの仕組み、そしてその理由"
+ "9d914bfcf1c5": {
+  "en": "Building",
+  "t": "ビルド"
  },
  "a2d8fe8c39e5": {
   "en": "The fight box",
@@ -206,6 +238,10 @@
  "ab242ddb4fc6": {
   "en": "Clearing site data for this page deletes the browser save. Export first if you want to keep it.",
   "t": "このページのサイトデータを消去すると、ブラウザのセーブも消えます。残したい場合は先にエクスポートしてください。"
+ },
+ "adef4ecddc63": {
+  "en": "Sprite sizes, animation, Godot export rules.",
+  "t": "スプライトのサイズ、アニメーション、Godot への書き出しルール。"
  },
  "aebde37ff21d": {
   "en": "The Vraki calendar for Adrian 1015 A.G., with each day's weather and catches",
@@ -239,10 +275,6 @@
   "en": "Updates",
   "t": "アップデート"
  },
- "c9e9fccf836d": {
-  "en": "Illustrator brief: sprite sizes, animation, Godot export rules",
-  "t": "イラストレーター向け資料：スプライトのサイズ、アニメーション、Godot への書き出しルール"
- },
  "ca27e1b1ccd9": {
   "en": "The journal: every fish caught, with its biggest catch, where it lives and a line of lore",
   "t": "日誌：釣ったすべての魚と、その最大の一匹、住む場所、ひとことの伝承"
@@ -251,13 +283,13 @@
   "en": "Press <em>Export save</em> to download your save as a small <code>.json</code> file. Keep it as a backup or move it to another device.",
   "t": "<em>セーブを書き出す</em> を押すと、セーブを小さな <code>.json</code> ファイルとしてダウンロードできます。バックアップとして保管したり、別の端末に移したりできます。"
  },
+ "d3e5214e7928": {
+  "en": "#HusbandOutWorld",
+  "t": "#HusbandOutWorld"
+ },
  "d6fbc9d2bdd5": {
   "en": "Import",
   "t": "インポート"
- },
- "db9cb38ebdf6": {
-  "en": "Vraki West March Campaign: World Lore summaries",
-  "t": "ヴラキ・ウエストマーチ・キャンペーン：世界観のまとめ"
  },
  "deaa76beef76": {
   "en": "Fish are fought on a small trackpad-like box: follow the fish and its wake, tap on cue, shake, spin to reel. Your finger rests just under the box and plays a little above itself, so it never hides the fish.",
@@ -267,21 +299,17 @@
   "en": "A Forway embassy: the guard at his desk, Forway loans and today's Hash bounties",
   "t": "フォーウェイ大使館：机にいる衛兵、フォーウェイの貸付、今日のハッシュの懸賞金"
  },
- "df667f5f223b": {
-  "en": "Building the web and Android versions",
-  "t": "Web 版と Android 版のビルド方法"
- },
  "e00019ab34f3": {
   "en": "A fight in winter",
   "t": "冬の戦い"
  },
- "e35ed872ea07": {
-  "en": "White paper (draft research and design direction)",
-  "t": "ホワイトペーパー（リサーチと設計方針の草案）"
- },
  "e49d93359d7d": {
   "en": "The world map",
   "t": "世界地図"
+ },
+ "eed4a8f4dcde": {
+  "en": "World Lore summaries.",
+  "t": "世界観のまとめ。"
  },
  "efb30f79d2ea": {
   "en": "Bait and tackle",

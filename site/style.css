@@ -47,12 +47,13 @@ a { color: inherit; text-underline-offset: 3px; }
   --nav-accent: var(--sea); --nav-on-accent: var(--foam); --nav-text: var(--ink); --nav-muted: var(--ink-soft);
   --nav-hover: var(--paper-2); --nav-surface: var(--paper); --nav-line: var(--rule); }
 @media (prefers-color-scheme: dark) { .top .navmenu { --nav-accent: var(--sand); --nav-on-accent: #10202b; } }
+/* Ten links (History joined, issue #354): a little less space each, so the row still fits beside the logo at 1280. */
+.top .navmenu__row a { padding-inline: 0.6rem; }
 .page-terminal .top .navmenu { --nav-accent: #39ff14; --nav-on-accent: #000; }
 /* Tablets (641-1000px): logo and gear on top, the row of links underneath, so the gear never drops below the logo. */
 @media (min-width: 641px) and (max-width: 1000px) {
   .top { row-gap: 6px; }
   .top .navmenu { order: 3; flex-basis: 100%; margin-inline-start: -0.6rem; }
-  .top .navmenu__row a { padding-inline: 0.6rem; }
 }
 @media (max-width: 640px) {
   .top { flex-wrap: nowrap; gap: 8px; }
@@ -131,6 +132,17 @@ h3 { font-size: 18px; margin: 0 0 6px; }
 .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 .card { background: var(--paper-2); border: 1px solid var(--rule); border-radius: 14px; padding: 20px; }
 .card p { margin: 0; color: var(--ink-soft); font-size: 15.5px; }
+/* Small link cards (the Docs section, issue #354): the whole card is the link. */
+.link-cards { gap: 12px; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+.link-card { display: block; padding: 14px 16px; color: inherit; text-decoration: none; transition: border-color .15s, transform .15s; }
+.link-card h3 { margin: 0 0 4px; font-size: 16px; color: var(--ink); }
+.link-card p { font-size: 14px; line-height: 1.45; }
+.link-card:hover, .link-card:focus-visible { border-color: var(--focus); transform: translateY(-1px); }
+@media (prefers-reduced-motion: reduce) { .link-card { transition: none; } .link-card:hover { transform: none; } }
+
+/* Opened from the game (?src=inAppInfo, issue #354): the player has it already, so what offers the
+   game is hidden: the hero, playing in the browser, installing it, and the menu's Install link. */
+.from-app .hero, .from-app #browser, .from-app #install, .from-app a[href$="#install"] { display: none; }
 code { font-size: .9em; background: var(--paper-2); padding: 1px 6px; border-radius: 5px; }
 ul.plain { padding-inline-start: 20px; }
 ul.plain li { margin: 4px 0; }

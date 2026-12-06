@@ -41,6 +41,10 @@
   <meta name="theme-color" content="#10243a">
   <link rel="apple-touch-icon" href="play/index.180x180.png">
   <meta name="apple-mobile-web-app-title" content="Sinoi">
+  <!-- Opened from the game (issue #354: Support us › Visit the website adds ?src=inAppInfo, Credits.from_app):
+       the player already has the game, so the parts that offer it are hidden (style.css, .from-app). Set
+       before anything is drawn, so nothing flashes. -->
+  <script>if (/[?&]src=inAppInfo(&|$)/.test(location.search)) document.documentElement.classList.add('from-app');</script>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="nav-menu.css">
   <link rel="stylesheet" href="pixel-loader.css">
@@ -103,6 +107,7 @@
           <li><a href="#install">Install</a></li>
           <li><a href="#saves">Saves</a></li>
           <li><a href="#docs">Docs</a></li>
+          <li><a href="./history.html">History</a></li>
           <li><a href="./tech-specs.html">Tech Specs</a></li>
           <li><a href="./ai.html">AI disclosure</a></li>
           <li><a href="./privacy.html">Privacy</a></li>
@@ -116,6 +121,7 @@
             <li><a href="#install">Install</a></li>
             <li><a href="#saves">Saves</a></li>
             <li><a href="#docs">Docs</a></li>
+            <li><a href="./history.html">History</a></li>
             <li><a href="./tech-specs.html">Tech Specs</a></li>
             <li><a href="./ai.html">AI disclosure</a></li>
             <li><a href="./privacy.html">Privacy</a></li>
@@ -335,15 +341,17 @@
     <section id="docs">
       <h2>Docs and lore</h2>
       <p class="lede">This is an open-source project, built in the open with Claude agents under the direction of the author. Everything that shapes the game is in the repository.</p>
-      <ul class="plain">
-        <li><a href="tech-specs.html">Tech Specs: how the game and this website work, and why</a></li>
-        <li><a href="https://github.com/Deovandski/Sinoi-the-fisherman/tree/main/docs/white-paper">White paper (draft research and design direction)</a></li>
-        <li><a href="https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/docs/art/illustrator-brief.md">Illustrator brief: sprite sizes, animation, Godot export rules</a></li>
-        <li><a href="https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/docs/BUILDING.md">Building the web and Android versions</a></li>
-        <li><a href="https://github.com/Deovandski/Vraki-West-March-Campaign-D-D">Vraki West March Campaign: World Lore summaries</a></li>
-        <li><a href="https://github.com/Deovandski/HusbandOutWorld">#HusbandOutWorld: the full series source files</a></li>
-        <li><a href="https://husbandoutworld.com/">husbandoutworld.com</a></li>
-      </ul>
+      <!-- Small link cards (issue #354), the AI disclosure first. -->
+      <div class="grid link-cards">
+        <a class="card link-card" href="ai.html"><h3>AI disclosure</h3><p>What's made with AI and what's human: art, music, code and translations.</p></a>
+        <a class="card link-card" href="tech-specs.html"><h3>Tech Specs</h3><p>How the game and this website work, and why.</p></a>
+        <a class="card link-card" href="https://github.com/Deovandski/Sinoi-the-fisherman/tree/main/docs/white-paper"><h3>White paper</h3><p>Draft research and design direction.</p></a>
+        <a class="card link-card" href="https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/docs/art/illustrator-brief.md"><h3>Illustrator brief</h3><p>Sprite sizes, animation, Godot export rules.</p></a>
+        <a class="card link-card" href="https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/docs/BUILDING.md"><h3>Building</h3><p>The web and Android versions.</p></a>
+        <a class="card link-card" href="https://github.com/Deovandski/Vraki-West-March-Campaign-D-D"><h3>Vraki West March Campaign</h3><p>World Lore summaries.</p></a>
+        <a class="card link-card" href="https://github.com/Deovandski/HusbandOutWorld"><h3>#HusbandOutWorld</h3><p>The full series source files.</p></a>
+        <a class="card link-card" href="https://husbandoutworld.com/"><h3>husbandoutworld.com</h3><p>The series' website: the novels, the webcomic and the World Lore.</p></a>
+      </div>
     </section>
 
     <!-- one-source:support (tools/sync_site.py; edit game/data/credits.json) -->

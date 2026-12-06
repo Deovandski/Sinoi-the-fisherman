@@ -126,7 +126,7 @@ func _links(pairs: Array) -> HFlowContainer:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.custom_minimum_size = Vector2(0, 16)
 		b.add_theme_font_size_override("font_size", 7)
-		var url := Credits.link(str(pair[1]))
+		var url := Credits.from_app(Credits.link(str(pair[1])))   # the game's own site knows it's from the game (#354)
 		b.pressed.connect(func(): Credits.open_url(url))
 		row.add_child(b)
 	return row
