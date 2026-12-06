@@ -1,8 +1,8 @@
 extends Control
 ## Play's world map (issue #58). From Home it opens on the whole world and
-## zooms in to where Sinoi is; after a trip it starts zoomed in where the road
-## left him and eases out; from anywhere else it opens in place (MapOpening,
-## issue #297). A small pop-up above his place offers the fishing there
+## zooms in to where Sinoi is; after a trip it opens at the road's framing,
+## drifts to its usual spot and the pop-up zooms up softly; from anywhere else
+## it opens in place (MapOpening, issues #297, #299). A small pop-up above his place offers the fishing there
 ## (shore, lake, river or ocean, as the place has them) and day or night;
 ## tapping another place shows the way there and its fare instead. Places
 ## with no water can still be travelled to: there's just nothing to do there
@@ -13,7 +13,8 @@ signal fishing_chosen(place: String, fishing: Dictionary, night: bool)
 ## The footer's least height (the season, day and weather buttons).
 const FOOTER_MIN := 17.0
 const ZOOM_TIME := 1.4
-const ARRIVE_TIME := 0.9   # easing out after a trip (issue #297)
+const ARRIVE_TIME := 0.6   # the drift to the usual spot after a trip (issues #297, #299)
+const POP_TIME := 0.25     # the pop-up's soft zoom up after a trip (issue #299)
 const POPUP_W := 136.0
 const SCROLLBAR_W := 10.0                    # room left for the pop-up's scroll bar
 const INNER_W := POPUP_W - 8.0 - SCROLLBAR_W # the column's least width, so the scroll bar never widens the pop-up (issue #291)
@@ -192,7 +193,8 @@ func _ready() -> void:
 			_zoom_time = ZOOM_TIME
 		MapOpening.ARRIVE:
 			# Where the road screen left the place, at its zoom: the cut
-			# doesn't move, then it eases out (issue #297).
+			# doesn't move; it drifts to its usual spot while the pop-up
+			# zooms up softly (issues #297, #299).
 			_from_zoom = float(how.zoom)
 			_zoom_time = ARRIVE_TIME
 			_anchor_from = Vector2(how.at) - _map.global_position
@@ -204,6 +206,9 @@ func _ready() -> void:
 	_opened = true
 	if not _zooming:
 		_build_popup()
+	elif str(how.mode) == MapOpening.ARRIVE:
+		_build_popup()
+		_pop_in()
 	# A heads-up about the White Roundie festival, 20 and 10 days before (issue #164).
 	var due := Roundies.due_notice(SaveManager.data)
 	if not due.is_empty():
@@ -246,6 +251,8 @@ func _process(delta: float) -> void:
 		var t := clampf(_zoom_t / _zoom_time, 0.0, 1.0)
 		_map.zoom = lerpf(_from_zoom, 1.0, t * t * (3.0 - 2.0 * t))
 		_center(t * t * (3.0 - 2.0 * t))
+		if _popup.visible:
+			_place_popup()   # after a trip it's open already, and follows the place
 		if t >= 1.0:
 			finish_zoom()
 	elif _popup.visible:
@@ -275,9 +282,23 @@ func _center(k: float) -> void:
 	if _anchor_from.x < 0.0:
 		_map.center_on(_map.here)
 		return
-	var at := _anchor_from.lerp(_map.size / 2.0, k)
-	_map.offset = (at - _map.map_pos(_map.here) * _map.zoom).round()
-	_map._clamp()
+	# From exactly where the road screen had the map (even past the edge the
+	# map normally stops at, so the cut doesn't jump) to the usual view.
+	_map.center_on(_map.here)
+	var to := _map.offset
+	var from := _anchor_from - _map.map_pos(_map.here) * _map.zoom
+	_map.offset = from.lerp(to, k).round()
+	_map.queue_redraw()
+
+
+## The pop-up's soft zoom up after a trip (issue #299): it grows from a
+## little smaller and fades in, from its middle.
+func _pop_in() -> void:
+	_popup.modulate.a = 0.0
+	_popup.scale = Vector2(0.9, 0.9)
+	var tween := create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_property(_popup, "modulate:a", 1.0, POP_TIME)
+	tween.tween_property(_popup, "scale", Vector2.ONE, POP_TIME)
 
 
 ## Ends the zoom-in (a tap does this early) and shows the pop-up.
@@ -287,7 +308,8 @@ func finish_zoom() -> void:
 	_zooming = false
 	_map.zoom = 1.0
 	_map.center_on(_map.here)
-	_build_popup()
+	if not _popup.visible:   # after a trip it opened with the map (issue #299)
+		_build_popup()
 
 
 func _gui_input(event: InputEvent) -> void:
@@ -882,6 +904,7 @@ func _place_popup() -> void:
 	pos.y = clampf(pos.y, top, maxf(top, bottom - s.y))
 	_popup.position = pos.round()
 	_popup.size = s
+	_popup.pivot_offset = (s / 2.0).round()   # the soft zoom up grows from the middle
 
 
 func _refresh_status() -> void:
