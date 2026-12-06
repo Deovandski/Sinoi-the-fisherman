@@ -6,6 +6,10 @@ Thanks for your interest! The project is in pre-production, directed by Deovands
 - **Lore corrections:** if anything contradicts the #HusbandOutWorld series, the series wins. Open an issue.
 - **Pull requests:** small, focused changes are welcome. For anything bigger (new mechanics, art, new systems), open an issue first so it fits the white paper.
 
+## What happens to your issue or pull request
+
+Every issue, pull request or suggested code from anyone other than Deovandski is flagged (the `needs-deo-interview` label) for him to talk with you first. Nobody, human or agent, runs code from it until he has reviewed it himself and approved it. Please don't take the wait personally: it's a safety rule for a project where Claude agents write much of the code.
+
 ## Ground rules
 
 - Read [docs/white-paper](docs/white-paper/README.md) before proposing gameplay changes. Design decisions recorded there are settled unless the maintainer reopens them.
