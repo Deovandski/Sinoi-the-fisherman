@@ -17,6 +17,9 @@ extends Control
 const SCENE := "res://scenes/journey.tscn"
 const STEP_TIME := 0.55     # seconds from one circle to the next
 const FAST_TIME := 0.15     # with Hurry on
+const ARRIVE_HOLD := 0.5    # "Sinoi made it": a beat before the punch-in (issue #297)
+const ARRIVE_PUNCH := 0.7   # seconds of the punch-in
+const ARRIVE_ZOOM := 2.0    # a whole size, so it ends crisp
 
 var _save: Dictionary
 var _trip := {}
@@ -439,8 +442,22 @@ func _arrive() -> void:
 	_place_traveller()
 	_say((tr("Sinoi is back in %s.") if goal == str(_trip.from) else tr("Sinoi made it to %s.")) % _name(goal), Color("ffd166"))
 	Sound.play("travel")
-	await get_tree().create_timer(1.2).timeout
+	# "Made it": a beat, then the camera punches in on the place, and the Play
+	# map opens at that framing and eases out (issue #297; Deo picked C).
+	await get_tree().create_timer(ARRIVE_HOLD).timeout
+	var tween := create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	tween.tween_method(_punch.bind(goal), 1.0, ARRIVE_ZOOM, ARRIVE_PUNCH)
+	await tween.finished
+	MapOpening.arrive(ARRIVE_ZOOM, _map.global_position + _map.screen_pos(goal))
 	get_tree().change_scene_to_file("res://scenes/play_map.tscn")
+
+
+## The arrival's punch-in: `zoom` on Sinoi (at the place), kept in the
+## middle as the road screen had him. `place` is unused but names the stop.
+func _punch(zoom: float, _place: String) -> void:
+	_map.zoom = zoom
+	_map.offset = (_map.size / 2.0 - _map.traveller * _map.map_size() * zoom).round()
+	_map._clamp()
 
 
 func _say(text: String, color := Color("c0cbdc"), keep := false) -> void:

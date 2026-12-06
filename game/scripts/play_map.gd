@@ -1,6 +1,8 @@
 extends Control
-## Play's world map (issue #58). It opens on the whole world and zooms in to
-## where Sinoi is. A small pop-up above his place offers the fishing there
+## Play's world map (issue #58). From Home it opens on the whole world and
+## zooms in to where Sinoi is; after a trip it starts zoomed in where the road
+## left him and eases out; from anywhere else it opens in place (MapOpening,
+## issue #297). A small pop-up above his place offers the fishing there
 ## (shore, lake, river or ocean, as the place has them) and day or night;
 ## tapping another place shows the way there and its fare instead. Places
 ## with no water can still be travelled to: there's just nothing to do there
@@ -11,6 +13,7 @@ signal fishing_chosen(place: String, fishing: Dictionary, night: bool)
 ## The footer's least height (the season, day and weather buttons).
 const FOOTER_MIN := 17.0
 const ZOOM_TIME := 1.4
+const ARRIVE_TIME := 0.9   # easing out after a trip (issue #297)
 const POPUP_W := 136.0
 const SCROLLBAR_W := 10.0                    # room left for the pop-up's scroll bar
 const INNER_W := POPUP_W - 8.0 - SCROLLBAR_W # the column's least width, so the scroll bar never widens the pop-up (issue #291)
@@ -42,6 +45,9 @@ var _kind := 0
 var _night := false
 var _zoom_t := 0.0
 var _zooming := true
+var _zoom_time := ZOOM_TIME
+var _anchor_from := Vector2(-1, -1)   # after a trip: where the place starts (issue #297)
+var _opened := false   # the opening's chosen (first frame): no zooming before
 var _from_zoom := 0.25
 
 
@@ -179,9 +185,25 @@ func _ready() -> void:
 	_selected = _map.here
 	_refresh_status()
 	await get_tree().process_frame
-	_from_zoom = _map.fit_zoom()
+	var how := MapOpening.take()
+	match str(how.mode):
+		MapOpening.WORLD:
+			_from_zoom = _map.fit_zoom()
+			_zoom_time = ZOOM_TIME
+		MapOpening.ARRIVE:
+			# Where the road screen left the place, at its zoom: the cut
+			# doesn't move, then it eases out (issue #297).
+			_from_zoom = float(how.zoom)
+			_zoom_time = ARRIVE_TIME
+			_anchor_from = Vector2(how.at) - _map.global_position
+		_:
+			_from_zoom = 1.0
+			_zooming = false
 	_map.zoom = _from_zoom
-	_map.center_on(_map.here)
+	_center(0.0)
+	_opened = true
+	if not _zooming:
+		_build_popup()
 	# A heads-up about the White Roundie festival, 20 and 10 days before (issue #164).
 	var due := Roundies.due_notice(SaveManager.data)
 	if not due.is_empty():
@@ -217,11 +239,13 @@ func _show_offer(offer: Dictionary) -> void:
 
 func _process(delta: float) -> void:
 	_layout_footer()
-	if _zooming:
+	if _zooming and not _opened:
+		pass
+	elif _zooming:
 		_zoom_t += delta
-		var t := clampf(_zoom_t / ZOOM_TIME, 0.0, 1.0)
+		var t := clampf(_zoom_t / _zoom_time, 0.0, 1.0)
 		_map.zoom = lerpf(_from_zoom, 1.0, t * t * (3.0 - 2.0 * t))
-		_map.center_on(_map.here)
+		_center(t * t * (3.0 - 2.0 * t))
 		if t >= 1.0:
 			finish_zoom()
 	elif _popup.visible:
@@ -243,6 +267,17 @@ func _layout_footer() -> void:
 	_footer.offset_bottom = 0
 	_bottom.offset_top = -h
 	_bottom.offset_bottom = 0
+
+
+## Puts Sinoi's place in the middle of the map, or, while an arrival eases
+## out, on its way there from where the road screen left it (0 to 1).
+func _center(k: float) -> void:
+	if _anchor_from.x < 0.0:
+		_map.center_on(_map.here)
+		return
+	var at := _anchor_from.lerp(_map.size / 2.0, k)
+	_map.offset = (at - _map.map_pos(_map.here) * _map.zoom).round()
+	_map._clamp()
 
 
 ## Ends the zoom-in (a tap does this early) and shows the pop-up.

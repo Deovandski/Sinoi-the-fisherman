@@ -305,4 +305,5 @@ func _on_play() -> void:
 	if bool(SaveManager.data.get("play", {}).get("game_over", false)):
 		get_tree().change_scene_to_file("res://scenes/game_over.tscn")
 		return
+	MapOpening.from_home()   # the whole world, zooming in (issue #297); through the intro too
 	get_tree().change_scene_to_file("res://scenes/play_map.tscn" if seen else "res://scenes/intro.tscn")
