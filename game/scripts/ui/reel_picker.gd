@@ -14,6 +14,9 @@ extends Control
 ##   reel.set_cards([card_a, card_b, card_c], 1)   # start on the second
 ##   reel.picked.connect(func(i): print("picked ", i))
 ##
+## The reel grows taller than card_height when a card's content needs it
+## (a line that wraps, a longer language), so nothing clips (issue #288).
+##
 ## Options (set before set_cards): card_height, sliver (how much of each
 ## neighbour shows), gap, arrow_width, frame / frame_picked (the cards'
 ## border colours) and fill. Keyboard: left and right move it when it has
@@ -32,6 +35,7 @@ var fill := Color("16203a")
 var animate := true
 
 var index := 0
+var _asked_height := 0.0   # card_height as set; the reel never goes shorter
 var _cards: Array[Control] = []
 var _panels: Array[PanelContainer] = []
 var _window := Control.new()
@@ -93,6 +97,7 @@ func set_cards(controls: Array, start := 0) -> void:
 		dot.custom_minimum_size = Vector2(2, 2)
 		_dots.add_child(dot)
 	index = clampi(start, 0, maxi(controls.size() - 1, 0))
+	_asked_height = card_height
 	custom_minimum_size.y = card_height + 5
 	_layout()
 	_style()
@@ -141,9 +146,25 @@ func _layout() -> void:
 	var w := _card_width()
 	for i in _panels.size():
 		_panels[i].position = Vector2(i * (w + gap), 0)
+		_panels[i].custom_minimum_size = Vector2(w, 0)
 		_panels[i].size = Vector2(w, card_height)
-		_panels[i].custom_minimum_size = Vector2(w, card_height)
 	_snap(false)
+	_fit_height.call_deferred()
+
+
+## Once the cards are laid out at their width (so wrapped lines know how
+## many lines they take), the reel grows to the tallest card.
+func _fit_height() -> void:
+	if not is_inside_tree():
+		return
+	var need := _asked_height if _asked_height > 0.0 else card_height
+	for p in _panels:
+		need = maxf(need, ceilf(p.get_combined_minimum_size().y))
+	if absf(need - card_height) < 0.5:
+		return
+	card_height = need
+	custom_minimum_size.y = card_height + 5
+	_layout()
 
 
 func _snap(slide: bool) -> void:
