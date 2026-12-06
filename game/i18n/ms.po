@@ -10,7 +10,6 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: scripts/achievements_screen.gd
-#: scripts/ai_info_screen.gd
 #: scripts/play_map.gd
 #: scripts/support_screen.gd
 msgid "< Home"
@@ -30,27 +29,6 @@ msgstr "%d daripada %d"
 #, c-format
 msgid "Unlocked %s"
 msgstr "Dibuka: %s"
-
-#: scripts/ai_disclosure_screen.gd
-msgid "< AI info"
-msgstr "< Info AI"
-
-#: scripts/ai_disclosure_screen.gd
-msgid "Open it on the website"
-msgstr "Buka di laman web"
-
-#: scripts/ai_info_screen.gd
-#: scripts/main.gd
-msgid "AI info"
-msgstr "Info AI"
-
-#: scripts/ai_info_screen.gd
-msgid "This game is made by people, with help from an AI assistant, Claude (by Anthropic). In short:"
-msgstr "Permainan ini dibuat oleh manusia, dengan bantuan pembantu AI, Claude (oleh Anthropic). Ringkasnya:"
-
-#: scripts/ai_info_screen.gd
-msgid "Read the full AI disclosure"
-msgstr "Baca pendedahan AI penuh"
 
 #: scripts/assets_screen.gd
 #: scripts/debug_menu.gd
@@ -1552,6 +1530,10 @@ msgstr "GitHub"
 #: scripts/main.gd
 msgid "Website"
 msgstr "Laman web"
+
+#: scripts/main.gd
+msgid "AI info"
+msgstr "Info AI"
 
 #: scripts/main.gd
 #, c-format
@@ -5115,140 +5097,3 @@ msgstr "Dibawakan oleh Deovandski, CEO/Pengasas Wizard Deo Solutions, dan pengar
 #. data/credits.json: support_screen.series
 msgid "You can read everything for free on the official website! If you want to support the series, buy the eBooks on Amazon! Also spreading the word around is greatly appreciated! That's all we ask :)"
 msgstr "Anda boleh membaca semuanya secara percuma di laman web rasmi! Jika anda mahu menyokong siri ini, belilah eBook di Amazon! Menyebarkan berita juga amat dihargai! Itu sahaja yang kami minta :)"
-
-#. data/ai_info.json (from AI-DISCLOSURE.md)
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "Made by people"
-msgstr "Dibuat oleh manusia"
-
-#. data/ai_info.json (from AI-DISCLOSURE.md)
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The #HusbandOutWorld world: its lore, places, characters and names (Deovandski)."
-msgstr "Dunia #HusbandOutWorld: kisah latarnya, tempat, watak dan nama (Deovandski)."
-
-#. data/ai_info.json (from AI-DISCLOSURE.md)
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The series art (Mitsukiven and Feiourm)."
-msgstr "Seni siri ini (Mitsukiven dan Feiourm)."
-
-#. data/ai_info.json (from AI-DISCLOSURE.md)
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The game's idea, its rules and every design decision (Deovandski)."
-msgstr "Idea permainan, peraturannya dan setiap keputusan reka bentuk (Deovandski)."
-
-#. data/ai_info.json (from AI-DISCLOSURE.md)
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The final art, drawn by the illustrator over the placeholders."
-msgstr "Seni akhir, dilukis oleh pelukis di atas pemegang tempat."
-
-#. data/ai_info.json (from AI-DISCLOSURE.md)
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "Directing, playtesting and approving every change (Deovandski)."
-msgstr "Mengarah, menguji main dan meluluskan setiap perubahan (Deovandski)."
-
-#. data/ai_info.json (from AI-DISCLOSURE.md)
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "Made with AI (Claude)"
-msgstr "Dibuat dengan AI (Claude)"
-
-#. data/ai_info.json (from AI-DISCLOSURE.md)
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The game's code and tests, the website and the build."
-msgstr "Kod dan ujian permainan, laman web dan binaan."
-
-#. data/ai_info.json (from AI-DISCLOSURE.md)
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The research, and the drafts of the white paper and the illustrator brief."
-msgstr "Penyelidikan, serta draf kertas putih dan taklimat pelukis."
-
-#. data/ai_info.json (from AI-DISCLOSURE.md)
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The placeholder art and sound effects, made in code until the final versions arrive."
-msgstr "Seni dan kesan bunyi sementara, dibuat dengan kod sehingga versi akhir tiba."
-
-#. data/ai_info.json (from AI-DISCLOSURE.md)
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The website's translations, marked as AI-translated."
-msgstr "Terjemahan laman web, ditanda sebagai diterjemah oleh AI."
-
-#. data/ai_info.json (from AI-DISCLOSURE.md)
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "Made with AI by Deovandski"
-msgstr "Dibuat dengan AI oleh Deovandski"
-
-#. data/ai_info.json (from AI-DISCLOSURE.md)
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The music: his own tracks, made with Suno, an AI music generator."
-msgstr "Muzik: lagu-lagunya sendiri, dibuat dengan Suno, penjana muzik AI."
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "AI Disclosure"
-msgstr "Pendedahan AI"
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "This project is built with an AI assistant, Claude (by Anthropic), working under the direction of Deovandski Skibinski Junior. This page says plainly which parts are human work, which parts the AI wrote, and how the two fit together. It follows the same approach as the Vraki West March Campaign's disclosure."
-msgstr "Projek ini dibina dengan pembantu AI, Claude (oleh Anthropic), yang bekerja di bawah arahan Deovandski Skibinski Junior. Halaman ini menyatakan dengan jelas bahagian mana kerja manusia, bahagian mana ditulis oleh AI, dan bagaimana kedua-duanya bergabung. Ia mengikut pendekatan yang sama seperti pendedahan Vraki West March Campaign."
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "At a glance"
-msgstr "Sepintas lalu"
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "In more detail"
-msgstr "Dengan lebih terperinci"
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The world is human-made. The #HusbandOutWorld world, its lore, kingdoms, characters and names come from Deovandski Skibinski Junior. The series illustrations are by Mitsukiven and Feiourm."
-msgstr "Dunia ini buatan manusia. Dunia #HusbandOutWorld, kisah latarnya, kerajaan, watak dan nama datang daripada Deovandski Skibinski Junior. Ilustrasi siri ini oleh Mitsukiven dan Feiourm."
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The game concept and design decisions are human. Deovandski set the concept (an active, touch-first fishing game in the world of Vraki), the rules (no seasons, day and night only as play time, no idle play, free with no ads or purchases, the fish-naming method) and every design decision recorded in the white paper (the fight box, one-to-two-finger play, the shadow pad and then the one box with an offset cursor, forgiveness settings, bait and tackle as the intended counter, the main loop, markets, loans and Hash fish)."
-msgstr "Konsep permainan dan keputusan reka bentuk adalah daripada manusia. Deovandski menetapkan konsepnya (permainan memancing yang aktif dan mengutamakan sentuhan di dunia Vraki), peraturannya (tiada musim, siang dan malam hanya sebagai masa bermain, tiada permainan terbiar, percuma tanpa iklan atau pembelian, kaedah menamakan ikan) dan setiap keputusan reka bentuk yang direkodkan dalam kertas putih (kotak pertarungan, bermain dengan satu hingga dua jari, pad bayang dan kemudian satu kotak dengan kursor teranjak, tetapan kelonggaran, umpan dan kelengkapan sebagai penangkis yang dimaksudkan, gelung utama, pasar, pinjaman dan ikan Hash)."
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "Much of the code and writing is AI-assisted. The research, the white paper drafts, the illustrator brief, the Godot code, the website and the build workflows were written by Claude following Deovandski's direction."
-msgstr "Banyak kod dan penulisan dibantu oleh AI. Penyelidikan, draf kertas putih, taklimat pelukis, kod Godot, laman web dan aliran kerja binaan ditulis oleh Claude mengikut arahan Deovandski."
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "Placeholder art and sound are made by the AI; final art is human. During pre-production, Claude draws the placeholder sprites, backgrounds and the intro webcomic in code (tools/mock_art.py, tools/world_map.py) and makes the placeholder sound effects in code too (tools/sound_gen.py; it made placeholder music as well, until Deovandski's tracks replaced it). The money icons are the series' own ball art, scaled down by code (tools/ball_icons.py). The project's illustrator draws the final art over those templates. In the game, Debug › Assets shows a light for every picture: AI (a placeholder), Illustrator WIP or Done!; Debug › Music shows AI, Deo Review or Suno (AI) for each track, and Debug › Sound effects AI, Deo Review or TBD for each sound."
-msgstr "Seni dan bunyi sementara dibuat oleh AI; seni akhir oleh manusia. Semasa praproduksi, Claude melukis sprite sementara, latar belakang dan komik web pengenalan dengan kod (tools/mock_art.py, tools/world_map.py) dan membuat kesan bunyi sementara dengan kod juga (tools/sound_gen.py; ia juga membuat muzik sementara, sehingga lagu-lagu Deovandski menggantikannya). Ikon wang ialah seni bola siri ini sendiri, dikecilkan dengan kod (tools/ball_icons.py). Pelukis projek melukis seni akhir di atas templat itu. Dalam permainan, Nyahpepijat › Aset menunjukkan lampu untuk setiap gambar: AI (sementara), Dalam kerja pelukis atau Siap!; Nyahpepijat › Muzik menunjukkan AI, Semakan Deo atau Suno (AI) untuk setiap lagu, dan Nyahpepijat › Kesan bunyi AI, Semakan Deo atau Belum pasti untuk setiap bunyi."
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The soundtrack is AI-generated, by Deovandski. He makes all of the game's music with Suno, an AI music generator, and picks where each track plays."
-msgstr "Runut bunyi dijana oleh AI, oleh Deovandski. Dia membuat semua muzik permainan dengan Suno, penjana muzik AI, dan memilih di mana setiap lagu dimainkan."
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The photos and series art on the game's Support us screen are Deovandski's own photo and the series' illustration, not AI."
-msgstr "Foto dan seni siri pada skrin Sokong kami dalam permainan ialah foto Deovandski sendiri dan ilustrasi siri, bukan AI."
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "Translations are AI-written. The website's translations are written by Claude ahead of time, and every translated page says so in a banner."
-msgstr "Terjemahan ditulis oleh AI. Terjemahan laman web ditulis oleh Claude lebih awal, dan setiap halaman yang diterjemah menyatakannya dalam sepanduk."
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "A human decides. Deovandski directs the work, reviews it and chooses what is committed. If something here contradicts the #HusbandOutWorld series, the series wins: please open an issue."
-msgstr "Manusia yang membuat keputusan. Deovandski mengarah kerja, menyemaknya dan memilih apa yang di-commit. Jika ada apa-apa di sini yang bercanggah dengan siri #HusbandOutWorld, siri itu yang diguna pakai: sila buka satu issue."
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "Attribution statement"
-msgstr "Kenyataan atribusi"
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "AI system: Claude, a large language model by Anthropic, used as an assistant with access to this repository and the #HusbandOutWorld repositories (from November 2026)."
-msgstr "Sistem AI: Claude, model bahasa besar oleh Anthropic, digunakan sebagai pembantu dengan akses ke repositori ini dan repositori #HusbandOutWorld (sejak November 2026)."
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "Human contribution: the world, lore and characters; the series art; the game concept, requirements and design decisions; direction, playtesting and approval of the work; final art (illustrator)."
-msgstr "Sumbangan manusia: dunia, kisah latar dan watak; seni siri; konsep, keperluan dan keputusan reka bentuk permainan; arahan, ujian main dan kelulusan kerja; seni akhir (pelukis)."
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "AI contribution: market and technical research; drafting the white paper and the illustrator brief; writing the Godot project, tests, website and workflows; placeholder art, sounds and music; the website's translations."
-msgstr "Sumbangan AI: penyelidikan pasaran dan teknikal; menderaf kertas putih dan taklimat pelukis; menulis projek Godot, ujian, laman web dan aliran kerja; seni, bunyi dan muzik sementara; terjemahan laman web."
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "AI system (music): Suno, an AI music generator, used by Deovandski to make the soundtrack (from December 2026)."
-msgstr "Sistem AI (muzik): Suno, penjana muzik AI, digunakan oleh Deovandski untuk membuat runut bunyi (sejak Disember 2026)."
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "Accountability: Deovandski Skibinski Junior."
-msgstr "Kebertanggungjawaban: Deovandski Skibinski Junior."

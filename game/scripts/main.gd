@@ -149,13 +149,14 @@ func _build() -> void:
 	var support_row := _row([support, share])
 	support.size_flags_stretch_ratio = 1.6
 	bottom.add_child(support_row)
-	# AI info (issue #102): what's made by people and what's made with AI.
+	# GitHub, the website and AI info open in a new browser tab (issue #313).
 	bottom.add_child(_row([
-		_button(tr("GitHub"), func(): OS.shell_open(Credits.link("github"))),
-		_button(tr("Website"), func(): OS.shell_open(Credits.link("website"))),
-		_button(tr("AI info"), func():
-			Sound.play("ui_tap")
-			get_tree().change_scene_to_file("res://scenes/ai_info.tscn")),
+		_button(tr("GitHub"), func(): Credits.open("github")),
+		_button(tr("Website"), func(): Credits.open("website")),
+		# Straight to the website's AI disclosure, in a new tab (Deovandski,
+		# 2026-12-05, issue #313: "It should send people directly to the
+		# website since there's a page for it there").
+		_button(tr("AI info"), func(): Credits.open("ai")),
 	]))
 
 

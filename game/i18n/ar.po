@@ -10,7 +10,6 @@ msgstr ""
 "Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
 
 #: scripts/achievements_screen.gd
-#: scripts/ai_info_screen.gd
 #: scripts/play_map.gd
 #: scripts/support_screen.gd
 msgid "< Home"
@@ -30,27 +29,6 @@ msgstr "%d من %d"
 #, c-format
 msgid "Unlocked %s"
 msgstr "تم فتح %s"
-
-#: scripts/ai_disclosure_screen.gd
-msgid "< AI info"
-msgstr "< معلومات الذكاء الاصطناعي"
-
-#: scripts/ai_disclosure_screen.gd
-msgid "Open it on the website"
-msgstr "افتحها على الموقع"
-
-#: scripts/ai_info_screen.gd
-#: scripts/main.gd
-msgid "AI info"
-msgstr "معلومات الذكاء الاصطناعي"
-
-#: scripts/ai_info_screen.gd
-msgid "This game is made by people, with help from an AI assistant, Claude (by Anthropic). In short:"
-msgstr "صنع هذه اللعبة أشخاص، بمساعدة من مساعد ذكاء اصطناعي، Claude (من Anthropic). باختصار:"
-
-#: scripts/ai_info_screen.gd
-msgid "Read the full AI disclosure"
-msgstr "اقرأ إفصاح الذكاء الاصطناعي كاملًا"
 
 #: scripts/assets_screen.gd
 #: scripts/debug_menu.gd
@@ -1582,6 +1560,10 @@ msgstr "GitHub"
 #: scripts/main.gd
 msgid "Website"
 msgstr "الموقع"
+
+#: scripts/main.gd
+msgid "AI info"
+msgstr "معلومات الذكاء الاصطناعي"
 
 #: scripts/main.gd
 #, c-format
@@ -5305,140 +5287,3 @@ msgstr "يقدّمها لكم Deovandski، الرئيس التنفيذي ومؤ�
 #. data/credits.json: support_screen.series
 msgid "You can read everything for free on the official website! If you want to support the series, buy the eBooks on Amazon! Also spreading the word around is greatly appreciated! That's all we ask :)"
 msgstr "يمكنكم قراءة كل شيء مجانًا على الموقع الرسمي! وإن أردتم دعم السلسلة، فاشتروا الكتب الإلكترونية على Amazon! ونقدّر كثيرًا نشر الخبر أيضًا! هذا كل ما نطلبه :)"
-
-#. data/ai_info.json (from AI-DISCLOSURE.md)
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "Made by people"
-msgstr "من صنع البشر"
-
-#. data/ai_info.json (from AI-DISCLOSURE.md)
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The #HusbandOutWorld world: its lore, places, characters and names (Deovandski)."
-msgstr "عالم #HusbandOutWorld: قصته وأماكنه وشخصياته وأسماؤه (Deovandski)."
-
-#. data/ai_info.json (from AI-DISCLOSURE.md)
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The series art (Mitsukiven and Feiourm)."
-msgstr "رسوم السلسلة (Mitsukiven وFeiourm)."
-
-#. data/ai_info.json (from AI-DISCLOSURE.md)
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The game's idea, its rules and every design decision (Deovandski)."
-msgstr "فكرة اللعبة وقواعدها وكل قرار تصميم فيها (Deovandski)."
-
-#. data/ai_info.json (from AI-DISCLOSURE.md)
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The final art, drawn by the illustrator over the placeholders."
-msgstr "الرسوم النهائية، ترسمها الرسّامة فوق الرسوم المؤقتة."
-
-#. data/ai_info.json (from AI-DISCLOSURE.md)
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "Directing, playtesting and approving every change (Deovandski)."
-msgstr "توجيه كل تغيير وتجربته والموافقة عليه (Deovandski)."
-
-#. data/ai_info.json (from AI-DISCLOSURE.md)
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "Made with AI (Claude)"
-msgstr "صُنع بالذكاء الاصطناعي (Claude)"
-
-#. data/ai_info.json (from AI-DISCLOSURE.md)
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The game's code and tests, the website and the build."
-msgstr "شيفرة اللعبة واختباراتها، والموقع، والبناء."
-
-#. data/ai_info.json (from AI-DISCLOSURE.md)
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The research, and the drafts of the white paper and the illustrator brief."
-msgstr "البحث، ومسودّات الورقة البيضاء وموجز الرسّامة."
-
-#. data/ai_info.json (from AI-DISCLOSURE.md)
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The placeholder art and sound effects, made in code until the final versions arrive."
-msgstr "الرسوم والمؤثرات الصوتية المؤقتة، مصنوعة بالشيفرة حتى تصل النسخ النهائية."
-
-#. data/ai_info.json (from AI-DISCLOSURE.md)
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The website's translations, marked as AI-translated."
-msgstr "ترجمات الموقع، مع الإشارة إلى أنها مترجمة بالذكاء الاصطناعي."
-
-#. data/ai_info.json (from AI-DISCLOSURE.md)
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "Made with AI by Deovandski"
-msgstr "صنعه Deovandski بالذكاء الاصطناعي"
-
-#. data/ai_info.json (from AI-DISCLOSURE.md)
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The music: his own tracks, made with Suno, an AI music generator."
-msgstr "الموسيقى: مقطوعاته الخاصة، مصنوعة بـ Suno، وهو مولّد موسيقى بالذكاء الاصطناعي."
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "AI Disclosure"
-msgstr "الإفصاح عن الذكاء الاصطناعي"
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "This project is built with an AI assistant, Claude (by Anthropic), working under the direction of Deovandski Skibinski Junior. This page says plainly which parts are human work, which parts the AI wrote, and how the two fit together. It follows the same approach as the Vraki West March Campaign's disclosure."
-msgstr "يُبنى هذا المشروع بمساعدة مساعد ذكاء اصطناعي هو Claude (من Anthropic)، يعمل بتوجيه من Deovandski Skibinski Junior. توضّح هذه الصفحة بصراحة أيّ الأجزاء عمل بشري، وأيّها كتبه الذكاء الاصطناعي، وكيف يتكامل الاثنان. وهي تتبع نهج إفصاح Vraki West March Campaign نفسه."
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "At a glance"
-msgstr "لمحة سريعة"
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "In more detail"
-msgstr "بمزيد من التفصيل"
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The world is human-made. The #HusbandOutWorld world, its lore, kingdoms, characters and names come from Deovandski Skibinski Junior. The series illustrations are by Mitsukiven and Feiourm."
-msgstr "العالم من صنع البشر. عالم #HusbandOutWorld وقصته وممالكه وشخصياته وأسماؤه من Deovandski Skibinski Junior. ورسوم السلسلة من Mitsukiven وFeiourm."
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The game concept and design decisions are human. Deovandski set the concept (an active, touch-first fishing game in the world of Vraki), the rules (no seasons, day and night only as play time, no idle play, free with no ads or purchases, the fish-naming method) and every design decision recorded in the white paper (the fight box, one-to-two-finger play, the shadow pad and then the one box with an offset cursor, forgiveness settings, bait and tackle as the intended counter, the main loop, markets, loans and Hash fish)."
-msgstr "فكرة اللعبة وقرارات تصميمها بشرية. وضع Deovandski الفكرة (لعبة صيد نشطة مصمَّمة أولًا للّمس في عالم فراكي)، والقواعد (بلا فصول، والليل والنهار وقتًا للّعب فقط، بلا لعب خامل، مجانية بلا إعلانات ولا مشتريات، وطريقة تسمية الأسماك)، وكل قرار تصميم مسجّل في الورقة البيضاء (صندوق القتال، واللعب بإصبع أو إصبعين، ولوحة الظل ثم الصندوق الواحد بمؤشر مُزاح، وإعدادات التسامح، والطُّعم والعُدّة بوصفهما الحل المقصود، والحلقة الأساسية، والأسواق، والقروض، وأسماك الهاش)."
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "Much of the code and writing is AI-assisted. The research, the white paper drafts, the illustrator brief, the Godot code, the website and the build workflows were written by Claude following Deovandski's direction."
-msgstr "كثير من الشيفرة والكتابة بمساعدة الذكاء الاصطناعي. البحث ومسودّات الورقة البيضاء وموجز الرسّامة وشيفرة Godot والموقع ومسارات البناء كتبها Claude باتّباع توجيهات Deovandski."
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "Placeholder art and sound are made by the AI; final art is human. During pre-production, Claude draws the placeholder sprites, backgrounds and the intro webcomic in code (tools/mock_art.py, tools/world_map.py) and makes the placeholder sound effects in code too (tools/sound_gen.py; it made placeholder music as well, until Deovandski's tracks replaced it). The money icons are the series' own ball art, scaled down by code (tools/ball_icons.py). The project's illustrator draws the final art over those templates. In the game, Debug › Assets shows a light for every picture: AI (a placeholder), Illustrator WIP or Done!; Debug › Music shows AI, Deo Review or Suno (AI) for each track, and Debug › Sound effects AI, Deo Review or TBD for each sound."
-msgstr "الرسوم والأصوات المؤقتة يصنعها الذكاء الاصطناعي؛ والرسوم النهائية بشرية. خلال مرحلة ما قبل الإنتاج، يرسم Claude الرسوم المتحرّكة المؤقتة والخلفيات وقصة الويب المصوّرة الافتتاحية بالشيفرة (tools/mock_art.py، tools/world_map.py)، ويصنع المؤثرات الصوتية المؤقتة بالشيفرة أيضًا (tools/sound_gen.py؛ وقد صنع موسيقى مؤقتة كذلك، حتى حلّت محلّها مقطوعات Deovandski). أيقونات المال هي رسوم الكرات الخاصة بالسلسلة، مصغّرة بالشيفرة (tools/ball_icons.py). وترسم رسّامة المشروع الرسوم النهائية فوق تلك القوالب. في اللعبة، يُظهر التصحيح › الموارد ضوءًا لكل صورة: ذكاء اصطناعي (مؤقت)، قيد عمل الرسّامة، أو جاهز!؛ ويُظهر التصحيح › الموسيقى لكل مقطوعة: ذكاء اصطناعي، مراجعة Deo، أو Suno (ذكاء اصطناعي)، والتصحيح › المؤثرات الصوتية لكل صوت: ذكاء اصطناعي، مراجعة Deo، أو لم يُحدَّد."
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The soundtrack is AI-generated, by Deovandski. He makes all of the game's music with Suno, an AI music generator, and picks where each track plays."
-msgstr "الموسيقى التصويرية مولَّدة بالذكاء الاصطناعي، من صنع Deovandski. يصنع كل موسيقى اللعبة بـ Suno، وهو مولّد موسيقى بالذكاء الاصطناعي، ويختار أين تُعزف كل مقطوعة."
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The photos and series art on the game's Support us screen are Deovandski's own photo and the series' illustration, not AI."
-msgstr "الصور ورسوم السلسلة في شاشة «ادعمنا» في اللعبة هي صورة Deovandski الخاصة ورسم السلسلة، وليست من الذكاء الاصطناعي."
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "Translations are AI-written. The website's translations are written by Claude ahead of time, and every translated page says so in a banner."
-msgstr "الترجمات يكتبها الذكاء الاصطناعي. ترجمات الموقع يكتبها Claude مسبقًا، وكل صفحة مترجمة تذكر ذلك في شريط."
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "A human decides. Deovandski directs the work, reviews it and chooses what is committed. If something here contradicts the #HusbandOutWorld series, the series wins: please open an issue."
-msgstr "القرار للإنسان. يوجّه Deovandski العمل ويراجعه ويختار ما يُعتمد. وإن ناقض شيء هنا سلسلة #HusbandOutWorld، فالسلسلة هي المرجع: يُرجى فتح issue."
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "Attribution statement"
-msgstr "بيان النسبة"
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "AI system: Claude, a large language model by Anthropic, used as an assistant with access to this repository and the #HusbandOutWorld repositories (from November 2026)."
-msgstr "نظام الذكاء الاصطناعي: Claude، نموذج لغوي كبير من Anthropic، يُستخدم مساعدًا يصل إلى هذا المستودع ومستودعات #HusbandOutWorld (منذ نوفمبر 2026)."
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "Human contribution: the world, lore and characters; the series art; the game concept, requirements and design decisions; direction, playtesting and approval of the work; final art (illustrator)."
-msgstr "المساهمة البشرية: العالم والقصة والشخصيات؛ رسوم السلسلة؛ فكرة اللعبة ومتطلباتها وقرارات تصميمها؛ توجيه العمل وتجربته والموافقة عليه؛ الرسوم النهائية (الرسّامة)."
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "AI contribution: market and technical research; drafting the white paper and the illustrator brief; writing the Godot project, tests, website and workflows; placeholder art, sounds and music; the website's translations."
-msgstr "مساهمة الذكاء الاصطناعي: بحث السوق والبحث التقني؛ صياغة الورقة البيضاء وموجز الرسّامة؛ كتابة مشروع Godot والاختبارات والموقع ومسارات العمل؛ الرسوم والأصوات والموسيقى المؤقتة؛ ترجمات الموقع."
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "AI system (music): Suno, an AI music generator, used by Deovandski to make the soundtrack (from December 2026)."
-msgstr "نظام الذكاء الاصطناعي (الموسيقى): Suno، مولّد موسيقى بالذكاء الاصطناعي، استخدمه Deovandski لصنع الموسيقى التصويرية (منذ ديسمبر 2026)."
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "Accountability: Deovandski Skibinski Junior."
-msgstr "المسؤولية: Deovandski Skibinski Junior."

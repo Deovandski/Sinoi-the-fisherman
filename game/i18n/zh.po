@@ -10,7 +10,6 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: scripts/achievements_screen.gd
-#: scripts/ai_info_screen.gd
 #: scripts/play_map.gd
 #: scripts/support_screen.gd
 msgid "< Home"
@@ -30,27 +29,6 @@ msgstr "%d / %d"
 #, c-format
 msgid "Unlocked %s"
 msgstr "已解锁 %s"
-
-#: scripts/ai_disclosure_screen.gd
-msgid "< AI info"
-msgstr "< AI 信息"
-
-#: scripts/ai_disclosure_screen.gd
-msgid "Open it on the website"
-msgstr "在网站上打开"
-
-#: scripts/ai_info_screen.gd
-#: scripts/main.gd
-msgid "AI info"
-msgstr "AI 信息"
-
-#: scripts/ai_info_screen.gd
-msgid "This game is made by people, with help from an AI assistant, Claude (by Anthropic). In short:"
-msgstr "这款游戏由人制作，并得到了 AI 助手 Claude（Anthropic 出品）的帮助。简单来说："
-
-#: scripts/ai_info_screen.gd
-msgid "Read the full AI disclosure"
-msgstr "阅读完整的 AI 声明"
 
 #: scripts/assets_screen.gd
 #: scripts/debug_menu.gd
@@ -1552,6 +1530,10 @@ msgstr "GitHub"
 #: scripts/main.gd
 msgid "Website"
 msgstr "网站"
+
+#: scripts/main.gd
+msgid "AI info"
+msgstr "AI 信息"
 
 #: scripts/main.gd
 #, c-format
@@ -5115,140 +5097,3 @@ msgstr "由 Wizard Deo Solutions 的 CEO 兼创始人、#HusbandOutWorld 系列�
 #. data/credits.json: support_screen.series
 msgid "You can read everything for free on the official website! If you want to support the series, buy the eBooks on Amazon! Also spreading the word around is greatly appreciated! That's all we ask :)"
 msgstr "你可以在官方网站上免费阅读全部内容！如果你想支持这个系列，请在 Amazon 购买电子书！帮忙宣传也非常感谢！我们只求这些 :)"
-
-#. data/ai_info.json (from AI-DISCLOSURE.md)
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "Made by people"
-msgstr "由人创作"
-
-#. data/ai_info.json (from AI-DISCLOSURE.md)
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The #HusbandOutWorld world: its lore, places, characters and names (Deovandski)."
-msgstr "#HusbandOutWorld 的世界：它的设定、地点、角色和名字（Deovandski）。"
-
-#. data/ai_info.json (from AI-DISCLOSURE.md)
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The series art (Mitsukiven and Feiourm)."
-msgstr "系列插画（Mitsukiven 和 Feiourm）。"
-
-#. data/ai_info.json (from AI-DISCLOSURE.md)
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The game's idea, its rules and every design decision (Deovandski)."
-msgstr "游戏的创意、规则和每一个设计决定（Deovandski）。"
-
-#. data/ai_info.json (from AI-DISCLOSURE.md)
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The final art, drawn by the illustrator over the placeholders."
-msgstr "最终美术，由画师在占位图上绘制。"
-
-#. data/ai_info.json (from AI-DISCLOSURE.md)
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "Directing, playtesting and approving every change (Deovandski)."
-msgstr "指导、试玩并批准每一处改动（Deovandski）。"
-
-#. data/ai_info.json (from AI-DISCLOSURE.md)
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "Made with AI (Claude)"
-msgstr "借助 AI 制作（Claude）"
-
-#. data/ai_info.json (from AI-DISCLOSURE.md)
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The game's code and tests, the website and the build."
-msgstr "游戏的代码和测试、网站以及构建流程。"
-
-#. data/ai_info.json (from AI-DISCLOSURE.md)
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The research, and the drafts of the white paper and the illustrator brief."
-msgstr "调研，以及白皮书和画师简报的草稿。"
-
-#. data/ai_info.json (from AI-DISCLOSURE.md)
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The placeholder art and sound effects, made in code until the final versions arrive."
-msgstr "占位美术和音效，在正式版本到来前用代码制作。"
-
-#. data/ai_info.json (from AI-DISCLOSURE.md)
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The website's translations, marked as AI-translated."
-msgstr "网站的翻译，标注为 AI 翻译。"
-
-#. data/ai_info.json (from AI-DISCLOSURE.md)
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "Made with AI by Deovandski"
-msgstr "由 Deovandski 借助 AI 制作"
-
-#. data/ai_info.json (from AI-DISCLOSURE.md)
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The music: his own tracks, made with Suno, an AI music generator."
-msgstr "音乐：他自己的曲子，用 AI 音乐生成器 Suno 制作。"
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "AI Disclosure"
-msgstr "AI 声明"
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "This project is built with an AI assistant, Claude (by Anthropic), working under the direction of Deovandski Skibinski Junior. This page says plainly which parts are human work, which parts the AI wrote, and how the two fit together. It follows the same approach as the Vraki West March Campaign's disclosure."
-msgstr "本项目由 AI 助手 Claude（Anthropic 出品）在 Deovandski Skibinski Junior 的指导下构建。本页清楚说明哪些部分是人的作品、哪些部分由 AI 编写，以及两者如何结合。它沿用了 Vraki West March Campaign 声明的做法。"
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "At a glance"
-msgstr "一览"
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "In more detail"
-msgstr "详细说明"
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The world is human-made. The #HusbandOutWorld world, its lore, kingdoms, characters and names come from Deovandski Skibinski Junior. The series illustrations are by Mitsukiven and Feiourm."
-msgstr "世界是人创造的。#HusbandOutWorld 的世界、设定、王国、角色和名字都出自 Deovandski Skibinski Junior。系列插画由 Mitsukiven 和 Feiourm 绘制。"
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The game concept and design decisions are human. Deovandski set the concept (an active, touch-first fishing game in the world of Vraki), the rules (no seasons, day and night only as play time, no idle play, free with no ads or purchases, the fish-naming method) and every design decision recorded in the white paper (the fight box, one-to-two-finger play, the shadow pad and then the one box with an offset cursor, forgiveness settings, bait and tackle as the intended counter, the main loop, markets, loans and Hash fish)."
-msgstr "游戏概念和设计决定出自人。Deovandski 确定了概念（一款在弗拉基世界里、以动作为主、为触屏打造的钓鱼游戏）、规则（没有季节、昼夜只作为游戏时间、没有放置玩法、免费且没有广告或内购、鱼的命名方法），以及白皮书中记录的每一个设计决定（搏斗框、一到两根手指操作、影子触控板以及后来带偏移光标的单一框、宽容设置、以鱼饵和钓具作为预期的应对手段、主循环、市场、贷款和哈什鱼）。"
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "Much of the code and writing is AI-assisted. The research, the white paper drafts, the illustrator brief, the Godot code, the website and the build workflows were written by Claude following Deovandski's direction."
-msgstr "大部分代码和文字由 AI 协助完成。调研、白皮书草稿、画师简报、Godot 代码、网站和构建工作流都是 Claude 按照 Deovandski 的指导编写的。"
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "Placeholder art and sound are made by the AI; final art is human. During pre-production, Claude draws the placeholder sprites, backgrounds and the intro webcomic in code (tools/mock_art.py, tools/world_map.py) and makes the placeholder sound effects in code too (tools/sound_gen.py; it made placeholder music as well, until Deovandski's tracks replaced it). The money icons are the series' own ball art, scaled down by code (tools/ball_icons.py). The project's illustrator draws the final art over those templates. In the game, Debug › Assets shows a light for every picture: AI (a placeholder), Illustrator WIP or Done!; Debug › Music shows AI, Deo Review or Suno (AI) for each track, and Debug › Sound effects AI, Deo Review or TBD for each sound."
-msgstr "占位美术和声音由 AI 制作；最终美术由人完成。在前期制作阶段，Claude 用代码绘制占位精灵、背景和开场网络漫画（tools/mock_art.py、tools/world_map.py），也用代码制作占位音效（tools/sound_gen.py；它也做过占位音乐，直到被 Deovandski 的曲子取代）。货币图标是系列自己的球的美术，由代码缩小而成（tools/ball_icons.py）。项目的画师在这些模板上绘制最终美术。在游戏里，调试 › 素材 会为每张图显示一盏灯：AI（占位）、画师制作中 或 完成！；调试 › 音乐 为每首曲子显示 AI、Deo 审核 或 Suno（AI），调试 › 音效 为每个声音显示 AI、Deo 审核 或 待定。"
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The soundtrack is AI-generated, by Deovandski. He makes all of the game's music with Suno, an AI music generator, and picks where each track plays."
-msgstr "配乐由 AI 生成，出自 Deovandski 之手。他用 AI 音乐生成器 Suno 制作游戏的全部音乐，并挑选每首曲子在哪里播放。"
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The photos and series art on the game's Support us screen are Deovandski's own photo and the series' illustration, not AI."
-msgstr "游戏“支持我们”页面上的照片和系列美术，是 Deovandski 本人的照片和系列插画，不是 AI 生成的。"
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "Translations are AI-written. The website's translations are written by Claude ahead of time, and every translated page says so in a banner."
-msgstr "翻译由 AI 撰写。网站的翻译由 Claude 提前写好，每个翻译页面都在横幅中注明了这一点。"
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "A human decides. Deovandski directs the work, reviews it and chooses what is committed. If something here contradicts the #HusbandOutWorld series, the series wins: please open an issue."
-msgstr "由人做决定。Deovandski 指导工作、审阅成果，并选择提交哪些内容。如果这里的内容与 #HusbandOutWorld 系列相矛盾，以系列为准：请提交一个 issue。"
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "Attribution statement"
-msgstr "署名声明"
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "AI system: Claude, a large language model by Anthropic, used as an assistant with access to this repository and the #HusbandOutWorld repositories (from November 2026)."
-msgstr "AI 系统：Claude，Anthropic 开发的大型语言模型，作为助手使用，可访问本仓库和 #HusbandOutWorld 的仓库（自 2026 年 11 月起）。"
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "Human contribution: the world, lore and characters; the series art; the game concept, requirements and design decisions; direction, playtesting and approval of the work; final art (illustrator)."
-msgstr "人的贡献：世界、设定和角色；系列美术；游戏概念、需求和设计决定；对工作的指导、试玩和批准；最终美术（画师）。"
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "AI contribution: market and technical research; drafting the white paper and the illustrator brief; writing the Godot project, tests, website and workflows; placeholder art, sounds and music; the website's translations."
-msgstr "AI 的贡献：市场和技术调研；起草白皮书和画师简报；编写 Godot 项目、测试、网站和工作流；占位美术、声音和音乐；网站的翻译。"
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "AI system (music): Suno, an AI music generator, used by Deovandski to make the soundtrack (from December 2026)."
-msgstr "AI 系统（音乐）：Suno，一款 AI 音乐生成器，Deovandski 用它制作配乐（自 2026 年 12 月起）。"
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "Accountability: Deovandski Skibinski Junior."
-msgstr "责任人：Deovandski Skibinski Junior。"

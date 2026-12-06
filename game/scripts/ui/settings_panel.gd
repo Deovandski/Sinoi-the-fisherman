@@ -89,7 +89,7 @@ func _language_row() -> VBoxContainer:
 			langs.choose(code))
 	col.add_child(pick)
 	# Asking for another language (issue #28): the issue that collects them.
-	var ask := UiParts.small_button(tr("Want a language added?"), func(): OS.shell_open(Credits.link("languages")))
+	var ask := UiParts.small_button(tr("Want a language added?"), func(): Credits.open("languages"))
 	ask.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	col.add_child(ask)
 	return col

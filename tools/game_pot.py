@@ -153,12 +153,6 @@ def collect() -> dict:
         add(po_escape(support), None, "#. data/credits.json: support_text")
     for part, words in data("credits.json").get("support_screen", {}).items():
         add(po_escape(words), None, f"#. data/credits.json: support_screen.{part}")
-    for group in data("ai_info.json").get("groups", []):
-        add(po_escape(group["title"]), None, "#. data/ai_info.json (from AI-DISCLOSURE.md)")
-        for item in group.get("items", []):
-            add(po_escape(item), None, "#. data/ai_info.json (from AI-DISCLOSURE.md)")
-    for block in data("ai_info.json").get("full", []):
-        add(po_escape(block["s"]), None, "#. data/ai_info.json, full (from AI-DISCLOSURE.md)")
     return found
 
 
