@@ -10,7 +10,6 @@ extends Control
 ## counting, though every gel makes the sharks angrier. Late loans fill the
 ## danger bar, and the sharks may go for Sinoi's daughter Itanema.
 
-const SPRITE := "res://assets/placeholder/characters/loan_shark"
 
 var _save: Dictionary
 var _place := ""
@@ -29,7 +28,7 @@ func _ready() -> void:
 	_save = get_node("/root/SaveManager").data
 	_place = str(_save.get("location", Travel.start()))
 	_region = Market.region(_place)
-	_sprite = Sheet.open(SPRITE)
+	_sprite = Sheet.open(Loans.shark_sprite(_region))   # each region has its own shark (issue #273)
 	var bg := ColorRect.new()
 	bg.color = Color("1c1220")
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)

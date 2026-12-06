@@ -58,6 +58,18 @@ func _init() -> void:
 
 	_sharks()
 	_ready_made()
+	# Each region has its own loan shark (issue #273), and his sprite exists.
+	var sprites := {}
+	for region in ["sanbi", "tolerideme", "freeish", "gandew"]:
+		var path := Loans.shark_sprite(region)
+		sprites[path] = true
+		_check(ResourceLoader.exists(path + ".png") and FileAccess.file_exists(path + ".json"), "the %s shark's sprite is there (%s)" % [region, path])
+	_check(sprites.size() == 4, "four regions, four different sharks")
+	var owes: Dictionary = SaveManagerScript.default_data()
+	Loans.borrow_shark(owes, "freeish", 250)
+	Loans.borrow_shark(owes, "sanbi", 100)
+	_check(Loans.biggest_shark(owes) == "freeish", "the danger card shows the shark he owes most")
+
 	if _failures == 0:
 		print("All loan tests passed.")
 	quit(1 if _failures > 0 else 0)

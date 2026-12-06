@@ -148,6 +148,25 @@ static func shark_rate(save: Dictionary, region: String) -> float:
 	return maxf(Skills.loan_rate(save, base), float(_sharks().get("rate_floor", 0.05)))
 
 
+## The sprite of the loan shark who lends in a region (issue #273): each
+## region has its own, the same every visit ("res://…/loan_shark_2").
+static func shark_sprite(region: String) -> String:
+	var name := str(_sharks().get("sprite_by_region", {}).get(region, "loan_shark"))
+	return "res://assets/placeholder/characters/" + name
+
+
+## The region whose shark Sinoi owes most ("" if none): the danger card shows him.
+static func biggest_shark(save: Dictionary) -> String:
+	var best := ""
+	var most := 0
+	for region in _sharks().get("rate_by_region", {}):
+		var owed := shark_owed(save, str(region))
+		if owed > most:
+			most = owed
+			best = str(region)
+	return best
+
+
 ## The loan in a region ({} if none): {"owed", "due_day", "late"}.
 static func shark_loan(save: Dictionary, region: String) -> Dictionary:
 	return loans(save).sharks.get(region, {})
