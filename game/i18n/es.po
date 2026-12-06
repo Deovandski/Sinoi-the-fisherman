@@ -695,27 +695,6 @@ msgstr "Trae uno"
 msgid "New bounties every day, and every embassy posts its own."
 msgstr "Recompensas nuevas cada día, y cada embajada tiene las suyas."
 
-#: scripts/fight/fight_stage.gd
-msgid "Finger right on the box"
-msgstr "Dedo justo sobre la caja"
-
-#: scripts/fight/fight_stage.gd
-msgid "Finger under the box"
-msgstr "Dedo bajo la caja"
-
-#: scripts/fight/fight_stage.gd
-msgid "Touch under the box to start"
-msgstr "Toca bajo la caja para empezar"
-
-#: scripts/fight/fight_stage.gd
-msgid "Touch the box to start"
-msgstr "Toca la caja para empezar"
-
-#: scripts/fight/fight_stage.gd
-#, c-format
-msgid "Starting in %d..."
-msgstr "Empieza en %d..."
-
 #: scripts/fight/fish_catalog.gd
 #, c-format
 msgid "Young %s"
@@ -1651,10 +1630,6 @@ msgstr "¡Lo ha conseguido!"
 #: scripts/road_test.gd
 msgid "Didn't make it."
 msgstr "No lo ha conseguido."
-
-#: scripts/land/land_game_run.gd
-msgid "Fill the meter before time runs out!"
-msgstr "¡Llena la barra antes de que se acabe el tiempo!"
 
 #: scripts/land_test.gd
 #: scripts/main.gd

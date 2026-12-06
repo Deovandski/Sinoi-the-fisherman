@@ -703,27 +703,6 @@ msgstr "أحضر واحدة"
 msgid "New bounties every day, and every embassy posts its own."
 msgstr "مكافآت جديدة كل يوم، ولكل سفارة مكافآتها."
 
-#: scripts/fight/fight_stage.gd
-msgid "Finger right on the box"
-msgstr "الإصبع فوق الصندوق تمامًا"
-
-#: scripts/fight/fight_stage.gd
-msgid "Finger under the box"
-msgstr "الإصبع تحت الصندوق"
-
-#: scripts/fight/fight_stage.gd
-msgid "Touch under the box to start"
-msgstr "المس تحت الصندوق لتبدأ"
-
-#: scripts/fight/fight_stage.gd
-msgid "Touch the box to start"
-msgstr "المس الصندوق لتبدأ"
-
-#: scripts/fight/fight_stage.gd
-#, c-format
-msgid "Starting in %d..."
-msgstr "يبدأ خلال %d..."
-
 #: scripts/fight/fish_catalog.gd
 #, c-format
 msgid "Young %s"
@@ -1675,10 +1654,6 @@ msgstr "نجح!"
 #: scripts/road_test.gd
 msgid "Didn't make it."
 msgstr "لم ينجح."
-
-#: scripts/land/land_game_run.gd
-msgid "Fill the meter before time runs out!"
-msgstr "املأ المقياس قبل أن ينفد الوقت!"
 
 #: scripts/land_test.gd
 #: scripts/main.gd

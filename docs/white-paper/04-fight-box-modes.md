@@ -21,7 +21,7 @@ On the touch-test fight box, add a carousel at the very top to pick between figh
 ## How to test
 
 1. Open the game (website or APK) and tap Debug › **Fish games: try the modes** (it was "Fight box: try the modes"; the land games have their own screen since [#257](https://github.com/Deovandski/Sinoi-the-fisherman/issues/257), see [13 land games](13-land-games.md)).
-2. Pick a mode from the drop-down at the top. A card explains the mode; touch under the box to start (on Reel Spin, Tap Tempo and Beat Notes, touch the box itself; Shake starts by itself).
+2. Pick a mode from the drop-down at the top. Its card shows the mode without words (issue #333, [chapter 14](14-touch-standard.md)): the touch helper for its kind, and the CPU playing it. A pulsing finger shows where to touch to start: under the box, or on it in a mode with no gap; Shake starts by itself.
 3. Set the **difficulty slider** under it: 0 (easy) to 10 (hard), 5 to start. Each mode remembers its own level; moving the slider restarts the fight at the new level.
 4. Play a few fish. The meter starts a quarter full: fill it to catch the fish, let it empty and the fish gets away. The row under the slider shows catches, losses, average catch time and accuracy for that mode and level.
 5. Tap **Copy** and paste the results to Deovandski. They look like this:
@@ -111,9 +111,9 @@ Approximate values at the middle level (5); the easy and hard ends are in `fight
 - **Beat Notes.** No gap (2026-12-02): the finger taps the circle itself. 100 BPM, preview about 1.2 s, circle radius 10 px, drag follow radius 16 px. Perfect ±60 ms, good ±120 ms, OK ±180 ms; a tap on a circle earlier than that (within 350 ms) is an "Early" miss, like osu!'s. The chart is endless: sparse and quarter-note bars first, drags after about 20 s, half-beats after about 34 s. Dropping a drag costs 0.06.
   - **Easier from [#255](https://github.com/Deovandski/Sinoi-the-fisherman/issues/255)** (2026-12-04; players kept failing it in the Sanbi's fight, difficulty 5–7). At difficulty 6: circles about 12 px (radius 15 easy to 10 hard), the ring takes about 1.4 s (1.8 to 1.1), perfect about ±76 ms, good ±148 ms, OK ±240 ms. A tap hits the circle in reach that's due soonest, so a tap out of number order still counts on the circle it's on.
   - **Where the finger goes**, in every mode:
-    - Every section's banner says "Finger right on the box" or "Finger under the box" (it used to say so only when the gap changed).
+    - Every section's banner says "Finger right on the box" or "Finger under the box" (it used to say so only when the gap changed). Since #333 it shows the touch helper instead of the words ([chapter 14](14-touch-standard.md)).
     - In a no-gap mode, the ring round the finger is wider (9 px), so it shows round the fingertip.
-    - A tap under the box in a no-gap mode shows "Finger right on the box", at most every 3 s.
+    - A tap under the box in a no-gap mode shows "Finger right on the box", at most every 3 s. Since #333, the touch helper alone.
 
     ![Beat Notes at difficulty 6: the card, a finger on circle 1 with its wider ring, a section's banner with the finger note, and the nudge after a tap under the box.](img/2026-12-04-beat-notes-easier.png)
 - **Lost Ref** (Deovandski's design, 2026-11-22; replaces Flip; cut 2026-12-02 with the two boxes, its pulse-then-flash warning kept as the transition between a fish's sections, [chapter 06](06-fish-fights.md)). Wraps Slide Guide (`"inner"` can name another mode). After 6–9.5 s of normal play: (1) both boxes pulse for about 1.2 s; (2) the bottom box goes out, red with an arrow pointing up, and the player plays in the top box, the only one left, for 4.5–6 s; (3) the top box flashes yellow and the red bottom box shows an arrow pointing down: for 1 s the player is back in the bottom box with no reference; (4) the top box returns as the reference. Fingers in the old box stop counting when play moves; a finger slid into the new box starts counting without lifting. The challenge is losing the reference box, not reading a turned picture.

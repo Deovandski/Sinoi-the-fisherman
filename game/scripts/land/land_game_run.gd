@@ -39,7 +39,8 @@ func go_back() -> bool:
 
 ## Plays the land game `id` under `title` ("" shows the game's name), at its
 ## rules' difficulty, or `difficulty` (0..1) when that's 0 or more. `footer`
-## replaces the card's last line; `note` goes under the hint; `hero` replaces
+## is the card's last line (none by default: no help text, issue #333);
+## `note` goes under the hint (read by screen readers); `hero` replaces
 ## the game's marker (issue #262).
 ## `head_start` is added to the meter's start (an Egua's, issue #279).
 func start(id: String, title := "", difficulty := -1.0, footer := "", note := "", hero := "", head_start := 0.0) -> void:
@@ -64,7 +65,7 @@ func start(id: String, title := "", difficulty := -1.0, footer := "", note := ""
 	_stage.play(mode, {
 		"title": title if title != "" else tr(str(e.get("name", id))),
 		"body": tr(str(e.get("hint", ""))) + ("\n\n" + note if note != "" else ""),
-		"footer": footer if footer != "" else tr("Fill the meter before time runs out!"),
+		"footer": footer,
 	})
 
 
