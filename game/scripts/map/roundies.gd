@@ -163,9 +163,17 @@ static func festival_days() -> int:
 	return int(_festival().get("days", 5))
 
 
-## The festival's first game day in `year` (it can be before day 1).
+## The festival's first game day in `year` (it can be before day 1): the
+## first `on` weekday (Forrday) on or after the month's `from` day, when the
+## White Roundies have shown up (Deovandski, issue #272).
 static func festival_start(year: int) -> int:
-	return VrakiDate.day_of(year, str(_festival().get("month", "Adrian")), int(_festival().get("from", 1)))
+	var start := VrakiDate.day_of(year, str(_festival().get("month", "Adrian")), int(_festival().get("from", 1)))
+	var on := str(_festival().get("on", ""))
+	if on != "" and on in VrakiDate.weekdays():
+		for i in VrakiDate.weekdays().size():
+			if str(VrakiDate.of(start + i).weekday) == on:
+				return start + i
+	return start
 
 
 ## Is the festival on, on game day `day`?
