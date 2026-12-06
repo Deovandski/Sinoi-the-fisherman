@@ -14,7 +14,8 @@ signal fishing_chosen(place: String, fishing: Dictionary, night: bool)
 const FOOTER_MIN := 17.0
 const ZOOM_TIME := 1.4
 const ARRIVE_TIME := 0.6   # the drift to the usual spot after a trip (issues #297, #299)
-const POP_TIME := 0.25     # the pop-up's soft zoom up after a trip (issue #299)
+const POP_TIME := 0.3      # the pop-up's soft zoom up after a trip (issue #299)
+const FADE_TIME := 0.3     # the dark cover lifting after a trip (issue #301)
 const POPUP_W := 136.0
 const SCROLLBAR_W := 10.0                    # room left for the pop-up's scroll bar
 const INNER_W := POPUP_W - 8.0 - SCROLLBAR_W # the column's least width, so the scroll bar never widens the pop-up (issue #291)
@@ -49,6 +50,7 @@ var _zooming := true
 var _zoom_time := ZOOM_TIME
 var _anchor_from := Vector2(-1, -1)   # after a trip: where the place starts (issue #297)
 var _opened := false   # the opening's chosen (first frame): no zooming before
+var _fade: ScreenFade   # after a trip, the dark cover (issue #301)
 var _from_zoom := 0.25
 
 
@@ -59,12 +61,19 @@ func _ready() -> void:
 	if not (SaveManager.data.play.get("journey", {}) as Dictionary).is_empty():
 		get_tree().change_scene_to_file.call_deferred(JourneyScreen.SCENE)
 		return
+	# Its first frame is drawn before it knows where to look (issue #301): it
+	# showed the map's top left corner for a frame. After a trip a dark cover
+	# hides it and lifts once the map is in place; otherwise the map stays
+	# hidden for that frame.
+	if MapOpening.peek() == MapOpening.ARRIVE:
+		_fade = ScreenFade.cover(self)
 	var bg := ColorRect.new()
 	bg.color = Color("0d1b2a")
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 
 	_map = MapView.new()
+	_map.visible = false   # until the opening places it (issue #301)
 	_map.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_map.offset_top = 18
 	_map.align = 0.0   # the map right under the top bar, no gap (issue #186)
@@ -204,11 +213,13 @@ func _ready() -> void:
 	_map.zoom = _from_zoom
 	_center(0.0)
 	_opened = true
+	_map.visible = true
 	if not _zooming:
 		_build_popup()
 	elif str(how.mode) == MapOpening.ARRIVE:
 		_build_popup()
-		_pop_in()
+		_place_popup()
+		_lift_fade.call_deferred()
 	# A heads-up about the White Roundie festival, 20 and 10 days before (issue #164).
 	var due := Roundies.due_notice(SaveManager.data)
 	if not due.is_empty():
@@ -289,6 +300,17 @@ func _center(k: float) -> void:
 	var from := _anchor_from - _map.map_pos(_map.here) * _map.zoom
 	_map.offset = from.lerp(to, k).round()
 	_map.queue_redraw()
+
+
+## After a trip: once the map has drawn a frame in place, the dark cover
+## lifts as the map drifts and the pop-up zooms up (issues #299, #301).
+func _lift_fade() -> void:
+	await get_tree().process_frame
+	_zoom_t = 0.0   # the drift starts as the cover lifts
+	if _fade != null:
+		_fade.lift(FADE_TIME)
+		_fade = null
+	_pop_in()
 
 
 ## The pop-up's soft zoom up after a trip (issue #299): it grows from a

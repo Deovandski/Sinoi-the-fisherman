@@ -29,6 +29,12 @@ static func arrive(zoom: float, at: Vector2) -> void:
 	_how = {"mode": ARRIVE, "zoom": zoom, "at": at}
 
 
+## How the map will open, without taking it (for what must happen before the
+## first frame, such as the dark cover after a trip, issue #301).
+static func peek() -> String:
+	return str(_how.get("mode", IN_PLACE))
+
+
 ## How to open, once: {"mode": ..., and for ARRIVE "zoom" and "at"}.
 static func take() -> Dictionary:
 	var how := _how if not _how.is_empty() else {"mode": IN_PLACE}
