@@ -120,8 +120,12 @@ func _ready() -> void:
 	# Always the pop-up's full inside width: the chip rows (#284) are narrow,
 	# so the column used to shrink to its widest row and the divider, the X
 	# and the buttons stopped short (issue #286).
+	# Exactly that width, scroll bar or not (no EXPAND): when the bar came
+	# and went, the column changed width, the travel reel's cards rewrapped
+	# and changed height, which brought the bar back, and so on forever in
+	# one frame: the game froze (Deo, Tastyleaf to Endlessfog).
 	_box.custom_minimum_size.x = INNER_W
-	_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_box.size_flags_horizontal = Control.SIZE_FILL
 	_scroll.add_child(_box)
 
 	# The season, the day and the weather, side by side in the middle of the
