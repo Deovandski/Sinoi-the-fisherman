@@ -23,7 +23,7 @@ The research behind the game is done by both of us: Deovandski brings the games 
 
 | Source | What we took | Where |
 | --- | --- | --- |
-| **osu!** and **Osu! Tatakae! Ouendan / Elite Beat Agents** | Circles, sliders and spinners; approach timing; the feel of following under a finger | [02](02-design-direction.md), [04](04-fight-box-modes.md) |
+| **osu!** and **Osu! Tatakae! Ouendan / Elite Beat Agents** | Circles, sliders and spinners; approach timing; the feel of following under a finger; combo colours, follow points and the hits-in-a-row counter that make the numbers readable (#364) | [02](02-design-direction.md), [04](04-fight-box-modes.md) |
 | **Project Diva** | Hit grades and a forgiving gauge: the forgiveness settings | [02](02-design-direction.md), [04](04-fight-box-modes.md) |
 | **Taiko no Tatsujin** | Tap Tempo's drum: a note lane, a centre and an edge | [04](04-fight-box-modes.md) |
 | **Phigros**, **Rhythm Heaven**, **WarioWare: Touched!** | Timing windows for taps, holds, drags and flicks; touch microgames with one-word orders | [04](04-fight-box-modes.md) |

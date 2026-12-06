@@ -27,6 +27,12 @@ var _box_side := 120.0
 var _pad: Control      # the mode's picture, clipped to the pad
 var _hands: Control    # the fingers, over it (they may reach past the pad)
 var _rest := Vector2(-1, -1)   # where the last finger lifted, to rest it there
+## A tap mode's press, shown a little longer than the CPU's quick tap, with a
+## ring that spreads from it (issue #364: "press one, then two").
+const PRESS_SHOW := 0.22
+var _press_at := Vector2.INF
+var _press_left := 0.0
+var _was_down := false
 
 
 func _ready() -> void:
@@ -57,6 +63,8 @@ func _restart() -> void:
 	_mode = null
 	_cpu = null
 	_rest = Vector2(size.x / 2.0, size.y * 0.75)
+	_press_left = 0.0
+	_was_down = false
 	if _source == null or size.x < 8.0:
 		return
 	var tuning: Dictionary = _source.tuning.duplicate()
@@ -90,6 +98,7 @@ func _process(delta: float) -> void:
 			return
 	_t += delta
 	_play(delta * FightCatalog.speed())
+	_follow_hand(delta)
 	_pad.queue_redraw()
 	_hands.queue_redraw()
 
@@ -104,6 +113,27 @@ func _draw_pad() -> void:
 			TouchHelper.corner_arrows(_pad, t.at, float(t.radius), TouchHelper.GOLD)
 
 
+## In a tap mode, between taps the finger glides to the target that's due
+## next and waits over it, so the clip shows the order: to 1, press, to 2,
+## press (issue #364). A press stays on screen for PRESS_SHOW seconds.
+func _follow_hand(delta: float) -> void:
+	_press_left = maxf(_press_left - delta, 0.0)
+	var down := not _cpu.fingers.is_empty()
+	if down and not _was_down:
+		_press_at = _cpu.fingers.values()[0]
+		_press_left = PRESS_SHOW
+	_was_down = down
+	if down or FightCatalog.kind(_mode.id) != "tap" or _press_left > 0.0:
+		return
+	var next := _mode.targets()
+	if next.is_empty():
+		return
+	var to: Vector2 = next[0].at
+	if _rest.x < 0.0:
+		_rest = to
+	_rest = _rest.lerp(to, clampf(delta * 7.0, 0.0, 1.0))
+
+
 ## The CPU's fingers, the way the fight box shows a person's: a cursor and a
 ## line down to the finger in a gap mode, a ring round the fingertip without.
 func _draw_hands() -> void:
@@ -114,7 +144,13 @@ func _draw_hands() -> void:
 	var kind := FightCatalog.kind(_mode.id)
 	# Between taps the finger rests where it last was, just above the pad,
 	# so a tap mode's clip isn't empty between its taps.
-	if _cpu.fingers.is_empty():
+	if _press_left > 0.0 and _press_at != Vector2.INF:
+		# The press: a ring spreading from the fingertip.
+		var k := 1.0 - _press_left / PRESS_SHOW
+		FightMode.ring(_hands, _press_at, 3.0 + 9.0 * k, Color(TouchHelper.GOLD, 1.0 - k), 1.0)
+	if _cpu.fingers.is_empty() and _press_left > 0.0 and gap <= 0.0:
+		TouchHelper.finger(_hands, _press_at, true)
+	elif _cpu.fingers.is_empty():
 		TouchHelper.finger(_hands, _rest + Vector2(0.0, 6.0 + gap), false, 0.6)
 	for index in _cpu.fingers:
 		_rest = _cpu.fingers[index]

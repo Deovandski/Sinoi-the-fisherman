@@ -123,6 +123,25 @@ func _test_beat_notes() -> void:
 			hits += 1
 		total += mode.step(DT, {})
 	_check(hits >= 6, "beat notes: generated tap notes to hit")
+	# Issue #364: the numbers start at 1 with each group (each its own colour),
+	# and the hits-in-a-row counter counts the hits, then a miss resets it.
+	var by_group := {}
+	for n in mode.notes:
+		if not by_group.has(n.group):
+			by_group[n.group] = []
+		by_group[n.group].append(int(n.number))
+	var ok_groups := by_group.size() >= 2
+	for g in by_group:
+		var nums: Array = by_group[g]
+		ok_groups = ok_groups and nums[0] == 1 and nums == range(1, nums.size() + 1)
+	_check(ok_groups, "beat notes: each group counts 1, 2, 3… from 1 (%s)" % str(by_group.values().slice(0, 3)))
+	_check(mode.streak >= 2 and mode.streak <= hits, "beat notes: hits in a row counted (%d)" % mode.streak)
+	var missed := FightCatalog.create("beat_notes", SIDE, {"seed": 5})
+	missed.streak = 5
+	var first_due: Dictionary = missed.next_note()
+	while missed.time < first_due.t + 0.5:
+		missed.step(DT, {})
+	_check(missed.streak == 0, "beat notes: a miss resets the hits in a row")
 	var idle := FightCatalog.create("beat_notes", SIDE, {"seed": 5})
 	var idle_total := 0.0
 	while idle.time < 12.0:
