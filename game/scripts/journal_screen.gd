@@ -9,7 +9,9 @@ extends Control
 
 var _list: VBoxContainer
 var _summary: Label
+var _scroll: ScrollContainer
 var _page := 0   # 0 fish, 1 merchants
+var _cards := {}   # fish id -> its card, for opening at one (issue #290)
 
 
 func _ready() -> void:
@@ -67,12 +69,30 @@ func _ready() -> void:
 	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_list.add_theme_constant_override("separation", 3)
 	scroll.add_child(_list)
+	_scroll = scroll
 	_fill()
+	if JournalBack.fish != "":
+		_open_at.call_deferred(JournalBack.fish)
+		JournalBack.fish = ""
+
+
+## Scrolls to a fish's card and rings it in gold (the fish pop-up's Journal
+## button, issue #290).
+func _open_at(id: String) -> void:
+	var card: Control = _cards.get(id)
+	if card == null:
+		return
+	await get_tree().process_frame
+	_scroll.scroll_vertical = int(card.position.y) - 2
+	var style := (card.get_theme_stylebox("panel") as StyleBoxFlat).duplicate() as StyleBoxFlat
+	style.border_color = Color("ffd166")
+	card.add_theme_stylebox_override("panel", style)
 
 
 func _fill() -> void:
 	for c in _list.get_children():
 		c.queue_free()
+	_cards.clear()
 	if _page == 1:
 		_fill_merchants()
 		return
@@ -86,7 +106,8 @@ func _fill() -> void:
 		if caught > 0:
 			species += 1
 			total += caught
-		_list.add_child(_card(fish, e, names))
+		_cards[str(fish.id)] = _card(fish, e, names)
+		_list.add_child(_cards[str(fish.id)])
 	_summary.text = tr("%d of %d fish found - %d caught in all") % [species, FishCatalog.entries().size(), total]
 
 

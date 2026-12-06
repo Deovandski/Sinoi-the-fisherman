@@ -111,7 +111,8 @@ func _ready() -> void:
 
 
 ## Today's weather and the season, and what they do to the fish, as chips
-## at the top left of the scene (issue #284); hold one for the sentence.
+## at the top left of the scene (issue #284); hold one for the sentence, tap
+## a fish for its pop-up (issue #290).
 func _add_chips() -> void:
 	var box := VBoxContainer.new()
 	box.set_anchors_preset(Control.PRESET_TOP_LEFT)
@@ -127,6 +128,10 @@ func _add_chips() -> void:
 	var sc := Seasons.changes(season)
 	if not (sc.more.is_empty() and sc.fewer.is_empty() and sc.none.is_empty()):
 		box.add_child(FishChips.new(Seasons.icon(season), sc, _save, Seasons.label(season), Seasons.describe(season)))
+	# A tap opens the fish's pop-up (issue #290), with no Journal button:
+	# leaving would end the trip.
+	for chips in box.get_children():
+		chips.journal = false
 	if box.get_child_count() > 0:
 		add_child(box)
 	else:

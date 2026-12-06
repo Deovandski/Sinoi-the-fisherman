@@ -1,5 +1,5 @@
 {
-	"_about": "What Sinoi mumbles while he fishes (issue #210). Deovandski (2026-12-03): 'Read up on Vol 2 where Sinoi appears. You will see he has a very specific way to speak. Very mumbled. Have him say stuff while fishing.' In the series' A Husband Out of This World, Vol. 2 (Lab Soreno), Sinoi chews a stick, barely opens his eyes, coughs and spits, and talks in clipped, run-together words joined by apostrophes ('Get'in', 'I'wil'rop'y'off'fath'awa'—jus'lax'', 'Wa'?'), shouting in capitals when he's cross ('FIN'', 'I'NOT'PAYIN'A'SIN'BAL!'). These lines are Claude's, made up in that voice; 'means' is what each says in plain English, for translators (never shown). 'chance' is how often a moment gets a line, 'cooldown' the seconds between lines, 'show' how long a line stays up. Moments: cast, wait (said now and then while the bobber floats), hook, strain (a hard pull), catch, big (a Great or Prime catch), lost. Translating: see 'Sinoi's mumbles' in CLAUDE.md, Translations.",
+	"_about": "What Sinoi mumbles while he fishes (issue #210). Deovandski (2026-12-03): 'Read up on Vol 2 where Sinoi appears. You will see he has a very specific way to speak. Very mumbled. Have him say stuff while fishing.' In the series' A Husband Out of This World, Vol. 2 (Lab Soreno), Sinoi chews a stick, barely opens his eyes, coughs and spits, and talks in clipped, run-together words joined by apostrophes ('Get'in', 'I'wil'rop'y'off'fath'awa'—jus'lax'', 'Wa'?'), shouting in capitals when he's cross ('FIN'', 'I'NOT'PAYIN'A'SIN'BAL!'). These lines are Claude's, made up in that voice; 'means' is what each says in plain English, for translators (never shown). 'chance' is how often a moment gets a line, 'cooldown' the seconds between lines, 'show' how long a line stays up. Moments: cast, wait (said now and then while the bobber floats), hook, strain (a hard pull), catch, big (a Great or Prime catch), lost; and for the fish pop-up (issue #290), when a fish chip is tapped: fish_more (more of it bite today), fish_fewer (fewer), fish_none (none today) and fish_unknown (a fish he hasn't caught yet). Translating: see 'Sinoi's mumbles' in CLAUDE.md, Translations.",
 	"chance": 0.55,
 	"cooldown": 6.0,
 	"show": 2.6,
@@ -45,6 +45,26 @@
 			{"say": "Ugh’—slip’d’", "means": "Ugh, it slipped."},
 			{"say": "FIN’. G’on’ then’", "means": "Fine. Go on, then."},
 			{"say": "*spits* …ne’time’", "means": "(spits) Next time."}
+		],
+		"fish_more": [
+			{"say": "Dey’re’bi’in’ today’", "means": "They're biting today."},
+			{"say": "Goo’day’fer’em’", "means": "A good day for them."},
+			{"say": "*chew* …lo’s’o’em’ou’dere’", "means": "(chews his stick) Lots of them out there."}
+		],
+		"fish_fewer": [
+			{"say": "Few’n’far’tween’", "means": "Few and far between."},
+			{"say": "Hidin’ today’, dey’are’", "means": "They're hiding today."},
+			{"say": "*spits* …slo’day’fer’em’", "means": "(spits) A slow day for them."}
+		],
+		"fish_none": [
+			{"say": "Non’o’dem’ today’", "means": "None of those today."},
+			{"say": "Fergi’it’", "means": "Forget it."},
+			{"say": "Wro’day’fer’da’un’", "means": "Wrong day for that one."}
+		],
+		"fish_unknown": [
+			{"say": "Nev’seen’da’un’", "means": "Never seen that one."},
+			{"say": "Wa’s’da’?", "means": "What's that?"},
+			{"say": "Ca’ch’it’ ’n’we’see’", "means": "Catch it and we'll see."}
 		]
 	}
 }

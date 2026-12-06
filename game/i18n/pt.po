@@ -437,6 +437,7 @@ msgstr "Teste da mochila"
 #: scripts/debug_menu.gd
 #: scripts/journal_screen.gd
 #: scripts/sinoi_screen.gd
+#: scripts/ui/fish_popup.gd
 msgid "Journal"
 msgstr "Diário"
 
@@ -1234,6 +1235,7 @@ msgid "Free ride offered: %d%% a day."
 msgstr ""
 
 #: scripts/journal_screen.gd
+#: scripts/ui/fish_popup.gd
 #, c-format
 msgid "Fish sense: %s"
 msgstr "Faro de pesca: %s"
@@ -1693,6 +1695,7 @@ msgid "Easier fights."
 msgstr "Lutas mais fáceis."
 
 #: scripts/map/weather.gd
+#: scripts/ui/fish_popup.gd
 msgid "Hash fish"
 msgstr "Peixes Hash"
 
@@ -1899,6 +1902,7 @@ msgid "Not now"
 msgstr ""
 
 #: scripts/play_map.gd
+#: scripts/ui/fish_popup.gd
 msgid "Close"
 msgstr "Fechar"
 
@@ -3028,6 +3032,44 @@ msgstr[1] "Faltam %d dias."
 #: scripts/ui/festival_notice.gd
 msgid "During the festival a White Roundie is always on the shore there, eats more fish, and pays you back more often."
 msgstr "Durante o festival há sempre um White Roundie na praia de lá, ele come mais peixes e retribui com mais frequência."
+
+#: scripts/ui/fish_popup.gd
+#, c-format
+msgid "Found around %s"
+msgstr ""
+
+#: scripts/ui/fish_popup.gd
+msgid "Catch it, or grow Fish sense, to learn more."
+msgstr ""
+
+#: scripts/ui/fish_popup.gd
+msgid "Harder fish that bite at night. Some markets pay extra for them."
+msgstr ""
+
+#: scripts/ui/fish_popup.gd
+#, c-format
+msgid "Sells here today: %s"
+msgstr ""
+
+#: scripts/ui/fish_popup.gd
+#, c-format
+msgid "Sells here today: %s to %s"
+msgstr ""
+
+#: scripts/ui/fish_popup.gd
+#, c-format
+msgid "%s: more bite"
+msgstr ""
+
+#: scripts/ui/fish_popup.gd
+#, c-format
+msgid "%s: fewer bite"
+msgstr ""
+
+#: scripts/ui/fish_popup.gd
+#, c-format
+msgid "%s: none bite"
+msgstr ""
 
 #: scripts/ui/heart_row.gd
 #, c-format
@@ -4339,6 +4381,54 @@ msgstr "TÁ’. Vai’en’tão’"
 #. data/sinoi_lines.json: Sinoi mumbles (lost). It means: (spits) Next time. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*spits* …ne’time’"
 msgstr "*cospe* …da’pró’xi’ma’"
+
+#. data/sinoi_lines.json: Sinoi mumbles (fish_more). It means: They're biting today. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Dey’re’bi’in’ today’"
+msgstr ""
+
+#. data/sinoi_lines.json: Sinoi mumbles (fish_more). It means: A good day for them. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Goo’day’fer’em’"
+msgstr ""
+
+#. data/sinoi_lines.json: Sinoi mumbles (fish_more). It means: (chews his stick) Lots of them out there. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "*chew* …lo’s’o’em’ou’dere’"
+msgstr ""
+
+#. data/sinoi_lines.json: Sinoi mumbles (fish_fewer). It means: Few and far between. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Few’n’far’tween’"
+msgstr ""
+
+#. data/sinoi_lines.json: Sinoi mumbles (fish_fewer). It means: They're hiding today. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Hidin’ today’, dey’are’"
+msgstr ""
+
+#. data/sinoi_lines.json: Sinoi mumbles (fish_fewer). It means: (spits) A slow day for them. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "*spits* …slo’day’fer’em’"
+msgstr ""
+
+#. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: None of those today. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Non’o’dem’ today’"
+msgstr ""
+
+#. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: Forget it. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Fergi’it’"
+msgstr ""
+
+#. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: Wrong day for that one. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Wro’day’fer’da’un’"
+msgstr ""
+
+#. data/sinoi_lines.json: Sinoi mumbles (fish_unknown). It means: Never seen that one. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Nev’seen’da’un’"
+msgstr ""
+
+#. data/sinoi_lines.json: Sinoi mumbles (fish_unknown). It means: What's that? Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Wa’s’da’?"
+msgstr ""
+
+#. data/sinoi_lines.json: Sinoi mumbles (fish_unknown). It means: Catch it and we'll see. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ca’ch’it’ ’n’we’see’"
+msgstr ""
 
 #. data/achievements.json: first_bite.name
 msgid "First Bite"

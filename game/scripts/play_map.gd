@@ -307,11 +307,16 @@ func _build_popup() -> void:
 	# hold a row for the sentence.
 	var save: Dictionary = SaveManager.data
 	var kind := Weather.at(int(save.play.get("day", 1)), _selected)
-	_box.add_child(FishChips.new(Weather.icon(kind), Weather.changes(kind), save, tr("%s today") % Weather.label(kind), Weather.describe(kind)))
+	# Tap a fish for its pop-up, priced at this place's market (issue #290).
+	var weather_chips := FishChips.new(Weather.icon(kind), Weather.changes(kind), save, tr("%s today") % Weather.label(kind), Weather.describe(kind))
+	weather_chips.place = _selected
+	_box.add_child(weather_chips)
 	var season := Seasons.now(save)
 	var season_changes := Seasons.changes(season)
 	if not (season_changes.more.is_empty() and season_changes.fewer.is_empty() and season_changes.none.is_empty()):
-		_box.add_child(FishChips.new(Seasons.icon(season), season_changes, save, Seasons.label(season), Seasons.describe(season)))
+		var season_chips := FishChips.new(Seasons.icon(season), season_changes, save, Seasons.label(season), Seasons.describe(season))
+		season_chips.place = _selected
+		_box.add_child(season_chips)
 	# Fish sense: the weather of the days ahead (issue #147).
 	var ahead := Skills.forecast(SaveManager.data, _selected)
 	if not ahead.is_empty():
