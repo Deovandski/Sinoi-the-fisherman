@@ -1,0 +1,834 @@
+{
+ "013648905089": {
+  "en": "Godot 4.7 and GDScript",
+  "t": "Godot 4.7 y GDScript"
+ },
+ "0265a28be8ae": {
+  "en": "languages",
+  "t": "idiomas"
+ },
+ "03bb61f40656": {
+  "en": "Deo decides",
+  "t": "Deo decide"
+ },
+ "0403870a3faf": {
+  "en": "Data files",
+  "t": "Archivos de datos"
+ },
+ "046ab6709b7f": {
+  "en": "only the characters the translations use",
+  "t": "solo los caracteres que usan las traducciones"
+ },
+ "0591cbba8d97": {
+  "en": "the idea, the design calls, and the architecture and system design: how the game, the website, saves, translations and the build fit together",
+  "t": "la idea, las decisiones de diseño, y la arquitectura y el diseño del sistema: cómo encajan el juego, la web, las partidas guardadas, las traducciones y la compilación"
+ },
+ "06b3487b2772": {
+  "en": "From the launch on, the format only grows, and every change comes with a step that upgrades older saves.",
+  "t": "Desde el lanzamiento, el formato solo crece, y cada cambio llega con un paso que actualiza las partidas antiguas."
+ },
+ "0841a777afa1": {
+  "en": "the whole game is saved on the first visit",
+  "t": "todo el juego se guarda en la primera visita"
+ },
+ "094090718404": {
+  "en": "Choice: ",
+  "t": "Opción:"
+ },
+ "0a7c6f15bd1e": {
+  "en": "fish.json",
+  "t": "fish.json"
+ },
+ "1158d3505258": {
+  "en": "a quick \"not modified\" when nothing changed",
+  "t": "un «no ha cambiado» rápido cuando nada ha cambiado"
+ },
+ "11e1722f6459": {
+  "en": "Copy checks",
+  "t": "Comprobaciones de copias"
+ },
+ "1355418343be": {
+  "en": "A crawler or an AI",
+  "t": "Un rastreador o una IA"
+ },
+ "1511430b6026": {
+  "en": "Pull request opened",
+  "t": "Pull request abierto"
+ },
+ "152c96910d0a": {
+  "en": "it writes every copy: pages, the game's data, the app's manifest",
+  "t": "escribe todas las copias: las páginas, los datos del juego, el manifiesto de la app"
+ },
+ "17ef2e9c904b": {
+  "en": "on its own branch, with tests",
+  "t": "en su propia rama, con pruebas"
+ },
+ "18d805151f42": {
+  "en": "No migrations until 1.0",
+  "t": "Sin migraciones hasta la 1.0"
+ },
+ "1a038435cc3c": {
+  "en": "Locked at 1.0",
+  "t": "Fijado en la 1.0"
+ },
+ "1ad79604bc37": {
+  "en": "How the work gets done",
+  "t": "Cómo se hace el trabajo"
+ },
+ "1bc96d236963": {
+  "en": "Put aside, not lost",
+  "t": "Apartada, no perdida"
+ },
+ "1d567c249756": {
+  "en": "What else was on the table",
+  "t": "Qué más hubo sobre la mesa"
+ },
+ "1d77a64d83fb": {
+  "en": "Claude builds it",
+  "t": "Claude lo construye"
+ },
+ "218f37ac7c7d": {
+  "en": "Under the hood",
+  "t": "Bajo el capó"
+ },
+ "2314cd9ab36a": {
+  "en": "Open the game",
+  "t": "Abrir el juego"
+ },
+ "25766278292c": {
+  "en": "Want the live numbers for this exact build (commit, test count, translation progress, your browser's specs)? That's <a href=\"~/debug/\">Stats for nerds</a>. This page is the why. That one is the what.",
+  "t": "¿Quieres las cifras en directo de esta compilación (commit, número de pruebas, avance de las traducciones, los datos de tu navegador)? Están en <a href=\"~/debug/\">Estadísticas para nerds</a>. Esta página es el porqué. Aquella es el qué."
+ },
+ "25c7c007e441": {
+  "en": "set by hand, only when Deo asks",
+  "t": "se fija a mano, solo cuando Deo lo pide"
+ },
+ "26375677c9cc": {
+  "en": "copied to save.unreadable.json, then a fresh game",
+  "t": "copiada en save.unreadable.json y luego una partida nueva"
+ },
+ "27ff191d72e4": {
+  "en": "Deo",
+  "t": "Deo"
+ },
+ "2b1468fb41eb": {
+  "en": "Fifteen languages",
+  "t": "Quince idiomas"
+ },
+ "30d7e58d235b": {
+  "en": "Test scripts",
+  "t": "Scripts de prueba"
+ },
+ "31a14db32a64": {
+  "en": "Opening the installed game",
+  "t": "Abrir el juego instalado"
+ },
+ "338da59948f9": {
+  "en": "Fake deploy",
+  "t": "Despliegue de prueba"
+ },
+ "33f53dc222fa": {
+  "en": "shared parts written in by a script",
+  "t": "las partes compartidas las escribe un script"
+ },
+ "3438837d8155": {
+  "en": "It's the one Godot's web export runs on, and it keeps older Android phones in the game too (Android 7.0 and up).",
+  "t": "Es el que usa la exportación web de Godot, y además mantiene en el juego a los móviles Android más antiguos (Android 7.0 o superior)."
+ },
+ "34c611923066": {
+  "en": "Every page has a description, a canonical link and a link to <code translate=\"no\">llms.txt</code>, and each translation is listed for search engines once it's 90% done. Stats for nerds is the one page kept out of all of it on purpose.",
+  "t": "Cada página tiene una descripción, un enlace canónico y un enlace a <code translate=\"no\">llms.txt</code>, y cada traducción se ofrece a los buscadores cuando está hecha al 90 %. Estadísticas para nerds es la única página que se deja fuera de todo eso a propósito."
+ },
+ "36a63854345c": {
+  "en": "MAJOR.MINOR",
+  "t": "MAJOR.MINOR"
+ },
+ "372391392a69": {
+  "en": "in a browser, or installed",
+  "t": "en un navegador, o instalado"
+ },
+ "3734bd5a105c": {
+  "en": "saves, fights, the backpack, markets, loans, weather, translations and more",
+  "t": "partidas guardadas, combates, la mochila, mercados, préstamos, tiempo, traducciones y más"
+ },
+ "3768524b43b2": {
+  "en": "A plain HTML website",
+  "t": "Una web en HTML sencillo"
+ },
+ "38ec1a751134": {
+  "en": "Play from the saved copy",
+  "t": "Jugar con la copia guardada"
+ },
+ "38efd2acf825": {
+  "en": "Saved to: ",
+  "t": "Guardado en:"
+ },
+ "3b1e9cfa9bd1": {
+  "en": "A game made of data",
+  "t": "Un juego hecho de datos"
+ },
+ "3b50aad9dd12": {
+  "en": "GitHub Pages",
+  "t": "GitHub Pages"
+ },
+ "3e8a8c816959": {
+  "en": "every test and check runs",
+  "t": "se ejecutan todas las pruebas y comprobaciones"
+ },
+ "3ff25edb85f3": {
+  "en": "CI: does every copy match?",
+  "t": "CI: ¿coinciden todas las copias?"
+ },
+ "43aa18425628": {
+  "en": "Unity (heavier, with more of the project in binary files), Defold (a small community), Flutter with Flame (app-like) and native Kotlin with libGDX (the most hand-written code). The comparison is in <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/docs/white-paper/01-research-analysis.md#engine-and-tech-stack\">chapter 1 of the white paper</a>.",
+  "t": "Unity (más pesado, con más parte del proyecto en archivos binarios), Defold (una comunidad pequeña), Flutter con Flame (más de app) y Kotlin nativo con libGDX (el que más código escrito a mano exige). La comparación está en el <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/docs/white-paper/01-research-analysis.md#engine-and-tech-stack\">capítulo 1 del white paper</a>."
+ },
+ "455fc7c2cb16": {
+  "en": "counted by the build since MAJOR.MINOR last changed",
+  "t": "los cuenta la compilación desde el último cambio de MAJOR.MINOR"
+ },
+ "48590e314df5": {
+  "en": "Export the web game",
+  "t": "Exportar el juego web"
+ },
+ "4f7d0fb2d6d3": {
+  "en": "This one",
+  "t": "Esta"
+ },
+ "513a304a2788": {
+  "en": "no \"update ready\" prompt",
+  "t": "ningún aviso de «actualización lista»"
+ },
+ "516b9485656b": {
+  "en": "The Android app has its own workflow: a debug APK for test phones on every change to the game, signed with a throwaway key made on the spot. No keystore, password or other secret is ever in the repository, and release builds are never made in CI.",
+  "t": "La app de Android tiene su propio flujo de trabajo: un APK de depuración para los móviles de prueba con cada cambio del juego, firmado con una clave desechable creada en el momento. Ningún almacén de claves, contraseña ni otro secreto está nunca en el repositorio, y las versiones de publicación nunca se compilan en la CI."
+ },
+ "51c48e6f10c2": {
+  "en": "kept in a cache between runs",
+  "t": "guardado en caché entre ejecuciones"
+ },
+ "524cc297fb47": {
+  "en": "Download Godot",
+  "t": "Descargar Godot"
+ },
+ "5397e0583f14": {
+  "en": "Yes",
+  "t": "Sí"
+ },
+ "53cfcc2264b0": {
+  "en": "Every idea goes into the <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/tree/main/docs/white-paper\">white paper</a>'s ideas log, including the ones that didn't make the cut, with the reason why. The music is Deo's, made with Suno; the art is placeholder until the illustrator draws over it. What's AI and what isn't is all in the <a href=\"~/ai.html\">AI disclosure</a>.",
+  "t": "Cada idea entra en el registro de ideas del <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/tree/main/docs/white-paper\">white paper</a>, incluidas las que no salieron adelante, con el motivo. La música es de Deo, hecha con Suno; el arte es provisional hasta que la ilustradora dibuje encima. Lo que es IA y lo que no está todo en la <a href=\"~/ai.html\">declaración sobre IA</a>."
+ },
+ "56095437ef03": {
+  "en": "On the website",
+  "t": "En la web"
+ },
+ "58b03b4ad817": {
+  "en": "The translated sites",
+  "t": "Las webs traducidas"
+ },
+ "5d11e9cb9aab": {
+  "en": "under Deo's direction, one issue and one pull request at a time",
+  "t": "bajo la dirección de Deo, un issue y un pull request cada vez"
+ },
+ "5ef669455d31": {
+  "en": "Fixed first",
+  "t": "Se arregla antes"
+ },
+ "61b77829acc8": {
+  "en": "test scripts",
+  "t": "scripts de prueba"
+ },
+ "62bc44bbe061": {
+  "en": "Deo, 2026-12-02: \"We can completely blow up the save mode and not have to worry about migrations and such until we hit V1 and launch.\" Every change to the format bumps its version; an older save keeps what still fits.",
+  "t": "Deo, 2026-12-02: «Podemos cargarnos por completo el sistema de guardado sin preocuparnos por migraciones y demás hasta que lleguemos a la V1 y lancemos». Cada cambio del formato sube su versión; una partida más antigua conserva lo que aún encaja."
+ },
+ "63f34dd21172": {
+  "en": "Older",
+  "t": "Más antigua"
+ },
+ "63fce01a2c9b": {
+  "en": "One store per language",
+  "t": "Un almacén por idioma"
+ },
+ "64875fcccaac": {
+  "en": "fish",
+  "t": "peces"
+ },
+ "648edd6e6099": {
+  "en": "From an idea to your phone",
+  "t": "De una idea a tu móvil"
+ },
+ "649df08a448e": {
+  "en": "English",
+  "t": "Inglés"
+ },
+ "6616d226d65a": {
+  "en": "llms-full.txt",
+  "t": "llms-full.txt"
+ },
+ "6648f8ac667d": {
+  "en": "Segments",
+  "t": "Segmentos"
+ },
+ "66f5957df734": {
+  "en": "Push to main",
+  "t": "Push a main"
+ },
+ "6767988958b2": {
+  "en": "Opening a save",
+  "t": "Abrir una partida"
+ },
+ "686b2bbcf8be": {
+  "en": "It's a game that runs entirely on your device, plus a <strong>static website</strong>. No server, no database, no accounts, no ads, no analytics. Your save stays on your phone or in your browser. GitHub hosts the website and the web game for free, and every change has a pull request that says why.",
+  "t": "Es un juego que funciona por completo en tu dispositivo, más una <strong>web estática</strong>. Sin servidor, sin base de datos, sin cuentas, sin anuncios, sin analíticas. Tu partida se queda en tu móvil o en tu navegador. GitHub aloja gratis la web y el juego web, y cada cambio tiene un pull request que explica por qué."
+ },
+ "6ad8e61d8a45": {
+  "en": "What happens on every push to main",
+  "t": "Qué pasa con cada push a main"
+ },
+ "6cc3364a242c": {
+  "en": "Open source",
+  "t": "Código abierto"
+ },
+ "6eeb110102fe": {
+  "en": "every page and its translations",
+  "t": "cada página y sus traducciones"
+ },
+ "70c183d76cb7": {
+  "en": "pearls, catches, journal, settings",
+  "t": "Pearls, capturas, diario, ajustes"
+ },
+ "7112d783fcec": {
+  "en": "You found the engine room. This is how Sinoi the Fisherman is put together: what builds it, what stays on your phone, how fourteen languages keep up, and why each piece is there. Flowcharts first, words second.",
+  "t": "Has encontrado la sala de máquinas. Así está montado Sinoi the Fisherman: qué lo compila, qué se queda en tu móvil, cómo se mantienen al día catorce idiomas y por qué está ahí cada pieza. Primero los diagramas, luego las palabras."
+ },
+ "71dc7b23213c": {
+  "en": "game_pot.py",
+  "t": "game_pot.py"
+ },
+ "7265b5de7476": {
+  "en": "fight-box modes",
+  "t": "modos de la caja de combate"
+ },
+ "735a8a3b1352": {
+  "en": "an issue on GitHub, with the why",
+  "t": "un issue en GitHub, con el porqué"
+ },
+ "73d4221b8d42": {
+  "en": "From 180 pixels wide to your screen",
+  "t": "De 180 píxeles de ancho a tu pantalla"
+ },
+ "74868e51645f": {
+  "en": "Where is it?",
+  "t": "¿Dónde está?"
+ },
+ "75d25d2abda5": {
+  "en": "Claude writes the code",
+  "t": "Claude escribe el código"
+ },
+ "76789fe1b925": {
+  "en": "every string players see",
+  "t": "cada texto que ven los jugadores"
+ },
+ "78c897d17abc": {
+  "en": "grows the view to fill the rest of the screen",
+  "t": "amplía la vista hasta llenar el resto de la pantalla"
+ },
+ "79546b429dbb": {
+  "en": "the test scripts, then whole scenes: every screen opens, back goes back, going to the background saves, a new game starts right",
+  "t": "los scripts de prueba y luego escenas enteras: cada pantalla se abre, atrás vuelve atrás, pasar a segundo plano guarda, una partida nueva empieza bien"
+ },
+ "7b249d4276bb": {
+  "en": "tr()",
+  "t": "tr()"
+ },
+ "7bca67676ac3": {
+  "en": "AI readers and search engines",
+  "t": "Lectores de IA y buscadores"
+ },
+ "804780401ab6": {
+  "en": "on your device: private app storage on Android, the browser's storage on the web",
+  "t": "en tu dispositivo: el almacenamiento privado de la app en Android, el almacenamiento del navegador en la web"
+ },
+ "816c52fd2bdd": {
+  "en": "No",
+  "t": "No"
+ },
+ "81e038fb22a6": {
+  "en": "+ merged pull requests",
+  "t": "+ pull requests fusionados"
+ },
+ "868370906a7d": {
+  "en": "a new fish is written into the series first",
+  "t": "un pez nuevo se escribe primero en la serie"
+ },
+ "881e7431f916": {
+  "en": "Pull request",
+  "t": "Pull request"
+ },
+ "8908ec9e391e": {
+  "en": "Touch and pixels",
+  "t": "Táctil y píxeles"
+ },
+ "89a58a1b5750": {
+  "en": "Carry on",
+  "t": "Seguir"
+ },
+ "8a72657011e1": {
+  "en": "Stack, and why",
+  "t": "La tecnología, y por qué"
+ },
+ "8a98d314cbaa": {
+  "en": "The big picture",
+  "t": "La visión general"
+ },
+ "8ad8302d110b": {
+  "en": "Translations",
+  "t": "Traducciones"
+ },
+ "8c85201d6e96": {
+  "en": "The game keeps its own calendar and clock, moved by playing (fishing and travelling), never by the real clock. There's no idle progress, no offline earnings and no energy that comes back by waiting: energy is spent and restored by playing.",
+  "t": "El juego tiene su propio calendario y su propio reloj, que avanzan jugando (pescando y viajando), nunca con el reloj real. No hay progreso pasivo, ni ganancias sin conexión, ni energía que vuelva esperando: la energía se gasta y se recupera jugando."
+ },
+ "8f25e5b184e1": {
+  "en": "Laid out with anchors",
+  "t": "Colocado con anclas"
+ },
+ "8f272b54acf2": {
+  "en": "Saved copy refreshed",
+  "t": "Copia guardada actualizada"
+ },
+ "900722335a39": {
+  "en": "History numbers",
+  "t": "Cifras del historial"
+ },
+ "905cb326c779": {
+  "en": "You",
+  "t": "Tú"
+ },
+ "9238090bacff": {
+  "en": "Pixel art only looks right when every pixel is the same size, so the game scales in whole steps with no smoothing, then grows the view to use the whole screen instead of leaving bars (issue #90).",
+  "t": "El pixel art solo se ve bien cuando todos los píxeles tienen el mismo tamaño, así que el juego escala en pasos enteros sin suavizado y luego amplía la vista para usar toda la pantalla en lugar de dejar franjas (issue #90)."
+ },
+ "943d149d6fdb": {
+  "en": "One English sentence, fourteen more languages",
+  "t": "Una frase en inglés, catorce idiomas más"
+ },
+ "94de69f905a8": {
+  "en": "Whole-number scale",
+  "t": "Escalado entero"
+ },
+ "9670c5b7d732": {
+  "en": "game strings to translate",
+  "t": "textos del juego por traducir"
+ },
+ "96c6bf2635e4": {
+  "en": "save format version",
+  "t": "versión del formato de guardado"
+ },
+ "977ce5203cea": {
+  "en": "this website and the web game",
+  "t": "esta web y el juego web"
+ },
+ "9832d26903cf": {
+  "en": "Godot 4.7",
+  "t": "Godot 4.7"
+ },
+ "983653760c3e": {
+  "en": "for the version being built now",
+  "t": "de la versión que se está haciendo ahora"
+ },
+ "98a150aea23a": {
+  "en": "Saves are one JSON file on your device. Nothing is uploaded. <em>Export save</em> and <em>Import save</em> in Settings move it between phones and browsers, and an import that doesn't check out leaves your current save alone. The format is written down in <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/docs/SAVE_FORMAT.md\">SAVE_FORMAT.md</a>.",
+  "t": "Las partidas son un archivo JSON en tu dispositivo. No se sube nada. <em>Exportar partida</em> e <em>Importar partida</em> en Ajustes la llevan de un móvil o navegador a otro, y una importación que no supera la comprobación deja tu partida actual intacta. El formato está descrito en <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/docs/SAVE_FORMAT.md\">SAVE_FORMAT.md</a>."
+ },
+ "991b411cc600": {
+  "en": "sitemap.xml",
+  "t": "sitemap.xml"
+ },
+ "9a362e734181": {
+  "en": "Where a version number comes from",
+  "t": "De dónde sale un número de versión"
+ },
+ "9b2c16a0893b": {
+  "en": "Data, not code",
+  "t": "Datos, no código"
+ },
+ "9bb44aa2c263": {
+  "en": "One source",
+  "t": "Una sola fuente"
+ },
+ "a071715225c9": {
+  "en": "Ready to merge",
+  "t": "Listo para fusionar"
+ },
+ "a2555f9323d2": {
+  "en": "Anything shown in two places comes from one source, never a pasted copy. The credits and the support text live in one file that the game, the home page and the app's description all read. The privacy policy and the AI disclosure are Markdown files that become pages. Every page's header, footer and loading screen are written in from one piece each. A copy that drifts is a bug waiting to happen, so CI refuses one.",
+  "t": "Todo lo que aparece en dos sitios sale de una sola fuente, nunca de una copia pegada. Los créditos y el texto de apoyo están en un archivo que leen el juego, la página de inicio y la descripción de la app. La política de privacidad y la declaración sobre IA son archivos Markdown que se convierten en páginas. La cabecera, el pie y la pantalla de carga de cada página se escriben cada uno a partir de una pieza. Una copia que se desvía es un error esperando a ocurrir, así que la CI la rechaza."
+ },
+ "a51db20b066f": {
+  "en": "Work out the version",
+  "t": "Calcular la versión"
+ },
+ "a9c2a90f43b8": {
+  "en": "live on GitHub Pages",
+  "t": "en línea en GitHub Pages"
+ },
+ "abd41d2fa5fb": {
+  "en": "Scene checks",
+  "t": "Comprobaciones de escenas"
+ },
+ "ac9309e78131": {
+  "en": "the game is drawn at this size, portrait",
+  "t": "el juego se dibuja a este tamaño, en vertical"
+ },
+ "acebba727d40": {
+  "en": "servers, ads and in-app purchases",
+  "t": "servidores, anuncios y compras en la app"
+ },
+ "ad665a4d8c53": {
+  "en": "JSON, one file per kind of thing",
+  "t": "JSON, un archivo por tipo de cosa"
+ },
+ "af9a719818a0": {
+  "en": "It's touch first. The fight box needs at most two fingers of one hand (index and middle), and starts out playable with one. Android's back button and the browser's back go back a screen everywhere (issue #108).",
+  "t": "Lo táctil va primero. La caja de combate necesita como mucho dos dedos de una mano (índice y corazón), y al principio se puede jugar con uno. El botón atrás de Android y el atrás del navegador vuelven una pantalla atrás en todas partes (issue #108)."
+ },
+ "b0823d7eb4e6": {
+  "en": "pulls every name players see into the translations",
+  "t": "lleva cada nombre que ven los jugadores a las traducciones"
+ },
+ "b149eabaf973": {
+  "en": "Built at deploy",
+  "t": "Se compila al desplegar"
+ },
+ "b25de8082c15": {
+  "en": "What has to pass before Deo sees a pull request as ready",
+  "t": "Lo que tiene que pasar antes de que Deo vea un pull request como listo"
+ },
+ "b27e47ff2436": {
+  "en": "Always the newest game",
+  "t": "Siempre el juego más nuevo"
+ },
+ "b27fdf8708cc": {
+  "en": "the text of every page, built at deploy",
+  "t": "el texto de cada página, generado al desplegar"
+ },
+ "b39c8d29d2ea": {
+  "en": "every generated file matches its source",
+  "t": "cada archivo generado coincide con su fuente"
+ },
+ "bb1b67fda113": {
+  "en": "The World Lore",
+  "t": "El World Lore"
+ },
+ "bc424b5a6f03": {
+  "en": "The check fails",
+  "t": "La comprobación falla"
+ },
+ "bd83f96edee7": {
+  "en": "Fish, gear, places, fares, weather, markets and events live in <code translate=\"no\">game/data/*.json</code>. Balancing the game means editing a number, not a script, and the website and the translations read the same files.",
+  "t": "Peces, equipo, lugares, billetes, tiempo, mercados y eventos viven en <code translate=\"no\">game/data/*.json</code>. Equilibrar el juego es cambiar un número, no un script, y la web y las traducciones leen los mismos archivos."
+ },
+ "be283fa334eb": {
+  "en": "Deo plays it",
+  "t": "Deo lo juega"
+ },
+ "be8899b3eb1a": {
+  "en": "Deo plays it and merges",
+  "t": "Deo lo juega y lo fusiona"
+ },
+ "be93aa3cad4c": {
+  "en": "Text for AI readers",
+  "t": "Texto para lectores de IA"
+ },
+ "befa62ab7843": {
+  "en": "stamped into the build, never written in the repository",
+  "t": "estampada en la compilación, nunca escrita en el repositorio"
+ },
+ "bfd74951d763": {
+  "en": "llms.txt",
+  "t": "llms.txt"
+ },
+ "c08d08ebcfd3": {
+  "en": "Fonts cut to fit",
+  "t": "Fuentes recortadas a medida"
+ },
+ "c264df20f962": {
+  "en": "The offline app",
+  "t": "La app sin conexión"
+ },
+ "c391cb9d3b2f": {
+  "en": "Claude writes most of the code, so the checks are there to catch Claude's mistakes before a player does. A change to how the game behaves comes with a test, and a bug found in review gets a test that would have caught it.",
+  "t": "Claude escribe la mayor parte del código, así que las comprobaciones están para pillar los errores de Claude antes que un jugador. Un cambio en cómo se comporta el juego llega con una prueba, y un error encontrado en la revisión recibe una prueba que lo habría pillado."
+ },
+ "c4683ff14857": {
+  "en": "Changing something that shows up in two places",
+  "t": "Cambiar algo que aparece en dos sitios"
+ },
+ "c606f48648b6": {
+  "en": "Specs sheet",
+  "t": "Hoja de especificaciones"
+ },
+ "c76fbcdf5c0d": {
+  "en": "an installable app at /play/",
+  "t": "una app instalable en /play/"
+ },
+ "c78f269bf61d": {
+  "en": "Check every copy against its source",
+  "t": "Comprobar cada copia contra su fuente"
+ },
+ "c9a87a2a1f32": {
+  "en": "in every language",
+  "t": "en todos los idiomas"
+ },
+ "cab161b4a4b4": {
+  "en": "Versions and history",
+  "t": "Versiones e historial"
+ },
+ "ceeeeffb8d1d": {
+  "en": "Deployed",
+  "t": "Desplegado"
+ },
+ "cf39d429c531": {
+  "en": "save.json",
+  "t": "save.json"
+ },
+ "d03745399237": {
+  "en": "Tech Specs — Sinoi the Fisherman",
+  "t": "Ficha técnica — Sinoi the Fisherman"
+ },
+ "d156fc499e86": {
+  "en": "messages.pot, then one .po per language",
+  "t": "messages.pot, y luego un .po por idioma"
+ },
+ "d15fcc207132": {
+  "en": "the last good site stays up",
+  "t": "la última web buena sigue en línea"
+ },
+ "d17792149340": {
+  "en": "Which version is it?",
+  "t": "¿Qué versión es?"
+ },
+ "d24b2b141ae4": {
+  "en": "Keep what still fits",
+  "t": "Conservar lo que aún encaja"
+ },
+ "d277e42b1b8f": {
+  "en": "Run every test",
+  "t": "Ejecutar todas las pruebas"
+ },
+ "d30a1d22e006": {
+  "en": "facts about this build, for Stats for nerds",
+  "t": "datos de esta compilación, para Estadísticas para nerds"
+ },
+ "d3291a24bb99": {
+  "en": "Python tools",
+  "t": "Herramientas en Python"
+ },
+ "d44240b87091": {
+  "en": "Free, no royalties, built for 2D pixel games, and its scenes and scripts are plain text, so every change reads well in a pull request. One project makes both the Android app and the web game. Godot 4.7's single-threaded web export runs on GitHub Pages without special headers.",
+  "t": "Gratis, sin regalías, hecho para juegos de píxeles en 2D, y sus escenas y scripts son texto plano, así que cada cambio se lee bien en un pull request. Un solo proyecto da tanto la app de Android como el juego web. La exportación web de un solo hilo de Godot 4.7 funciona en GitHub Pages sin cabeceras especiales."
+ },
+ "d512f90e06c8": {
+  "en": "GitHub Actions and Pages",
+  "t": "GitHub Actions y Pages"
+ },
+ "d64275717792": {
+  "en": "until the script is run and the result committed",
+  "t": "hasta que se ejecuta el script y se hace commit del resultado"
+ },
+ "d69ce3705d70": {
+  "en": "The game and this website speak the series' languages: Chinese, Japanese, Portuguese, Spanish, Arabic, Korean, Malay, Thai, German, Vietnamese, Italian, French, Hindi and Indonesian, plus English. Claude translates them ahead of time, in batches; a sentence that changed shows in English until the next batch, so an English change never waits.",
+  "t": "El juego y esta web hablan los idiomas de la serie: chino, japonés, portugués, español, árabe, coreano, malayo, tailandés, alemán, vietnamita, italiano, francés, hindi e indonesio, además del inglés. Claude los traduce por adelantado, por tandas; una frase que ha cambiado se muestra en inglés hasta la siguiente tanda, así que un cambio en inglés nunca espera."
+ },
+ "d69e30fc20f3": {
+  "en": "Ask the network first",
+  "t": "Preguntar primero a la red"
+ },
+ "d6c7e1b2965f": {
+  "en": "Nothing changes",
+  "t": "No cambia nada"
+ },
+ "d9c32acb1fe7": {
+  "en": "every pixel 3×, 4×, 5×: sharp, never blurry",
+  "t": "cada píxel ×3, ×4, ×5: nítido, nunca borroso"
+ },
+ "daaf4d31b78e": {
+  "en": "Decided at the start: the whole game, its tools and its design notes are in the open, under the MIT license. The world and its characters stay the series'.",
+  "t": "Decidido desde el principio: todo el juego, sus herramientas y sus notas de diseño están a la vista, con licencia MIT. El mundo y sus personajes siguen siendo de la serie."
+ },
+ "db8567d82cd9": {
+  "en": "ScreenFitter",
+  "t": "ScreenFitter"
+ },
+ "dc794a3ae45d": {
+  "en": "Where a fish comes from",
+  "t": "De dónde sale un pez"
+ },
+ "dca0b7e67531": {
+  "en": "the only text anyone edits by hand",
+  "t": "el único texto que alguien edita a mano"
+ },
+ "de0094b728ce": {
+  "en": "every screen opens with no script error; back goes back; the background saves and mutes; a new game starts with 25 pearls",
+  "t": "cada pantalla se abre sin errores de script; atrás vuelve atrás; el segundo plano guarda y silencia; una partida nueva empieza con 25 Pearls"
+ },
+ "dfedc748a2db": {
+  "en": "All green?",
+  "t": "¿Todo en verde?"
+ },
+ "e034dc871097": {
+  "en": "shared page parts, game strings, translations, the ideas log",
+  "t": "partes de página compartidas, textos del juego, traducciones, el registro de ideas"
+ },
+ "e0a41283f97b": {
+  "en": "What's under the hood",
+  "t": "Qué hay bajo el capó"
+ },
+ "e0afbe595900": {
+  "en": "What a crawler finds",
+  "t": "Lo que encuentra un rastreador"
+ },
+ "e16d9ae187d5": {
+  "en": "Tests and checks",
+  "t": "Pruebas y comprobaciones"
+ },
+ "e3054fc25e01": {
+  "en": "Names, places, coins and canon fish are written by sound where the script differs (Chinese, Japanese, Korean, Arabic, Thai, Hindi) and kept as in English elsewhere, spelled the way the series' glossaries spell them. Arabic runs right to left, so every screen is checked mirrored, and German, the longest, is the one that shows where text gets clipped.",
+  "t": "Los nombres, lugares, monedas y peces canónicos se escriben según su sonido donde la escritura es distinta (chino, japonés, coreano, árabe, tailandés, hindi) y se quedan como en inglés en los demás, con la grafía de los glosarios de la serie. El árabe va de derecha a izquierda, así que cada pantalla se revisa en espejo, y el alemán, el más largo, es el que muestra dónde se corta el texto."
+ },
+ "e336e2415cd5": {
+  "en": "No framework and nothing to build for the pages themselves. The parts every page shares (header, footer, loading screen, Install app) live once in <code translate=\"no\">tools/site_parts/</code>, and a script writes them into each page.",
+  "t": "Sin framework y sin nada que compilar para las páginas en sí. Las partes que comparten todas las páginas (cabecera, pie, pantalla de carga, Instalar la app) están una sola vez en <code translate=\"no\">tools/site_parts/</code>, y un script las escribe en cada página."
+ },
+ "e3f361951a4e": {
+  "en": "The full version",
+  "t": "La versión completa"
+ },
+ "e52c6bf62448": {
+  "en": "Deo brings the games and what he wants from them; Claude looks them up",
+  "t": "Deo trae los juegos y lo que quiere de ellos; Claude los investiga"
+ },
+ "e707244068e1": {
+  "en": "Edit the one source",
+  "t": "Editar la única fuente"
+ },
+ "e8e478014a50": {
+  "en": "a short map of the site, written by hand",
+  "t": "un mapa breve de la web, escrito a mano"
+ },
+ "eaa1cc8a9ae3": {
+  "en": "Research by Deovandski and Claude",
+  "t": "Investigación de Deovandski y Claude"
+ },
+ "ec4f1f4c529e": {
+  "en": "a new page on the first visit, and offline still works",
+  "t": "una página nueva desde la primera visita, y sin conexión sigue funcionando"
+ },
+ "ed576cb23877": {
+  "en": "or sends it back",
+  "t": "o lo devuelve"
+ },
+ "edb70bb0e364": {
+  "en": "places on the map",
+  "t": "lugares en el mapa"
+ },
+ "edbb8354eba7": {
+  "en": "How Sinoi the Fisherman works, and why: the build, the stack, one source, a game made of data, saves, translations, the offline app, pixels, tests, versions and the workflow, with flowcharts.",
+  "t": "Cómo funciona Sinoi the Fisherman, y por qué: la compilación, la tecnología, una sola fuente, un juego hecho de datos, las partidas guardadas, las traducciones, la app sin conexión, los píxeles, las pruebas, las versiones y la forma de trabajar, con diagramas de flujo."
+ },
+ "edd9fcccea7f": {
+  "en": "MAJOR.MINOR plus the pull requests merged since",
+  "t": "MAJOR.MINOR más los pull requests fusionados desde entonces"
+ },
+ "f00c48646f3b": {
+  "en": "The Compatibility renderer",
+  "t": "El renderizador Compatibility"
+ },
+ "f0f6735b432d": {
+  "en": "Plain HTML website",
+  "t": "Web en HTML sencillo"
+ },
+ "f1405a1d655f": {
+  "en": "or a pull request: the same steps, without the deploy",
+  "t": "o un pull request: los mismos pasos, sin el despliegue"
+ },
+ "f2437f8aff65": {
+  "en": "its name, places, seasons, time of day and fight",
+  "t": "su nombre, sus lugares, estaciones, hora del día y su combate"
+ },
+ "f3422cec271f": {
+  "en": "GDScript, the Compatibility renderer",
+  "t": "GDScript, el renderizador Compatibility"
+ },
+ "f34727eb7beb": {
+  "en": "Every version keeps its record on the <a href=\"~/history.html\">History page</a>: its dates, what was in it, its numbers and its screenshots. Deo, issue #232: \"This is history in the making so I want to preserve the progress.\" A finished version's screenshots come from the game as it was then, checked out and run again, never retaken from today's code.",
+  "t": "Cada versión guarda su registro en la <a href=\"~/history.html\">página de historial</a>: sus fechas, lo que traía, sus cifras y sus capturas. Deo, issue #232: «Esto es historia en marcha, así que quiero conservar el progreso». Las capturas de una versión terminada salen del juego tal como era entonces, recuperado y ejecutado de nuevo, nunca rehechas con el código de hoy."
+ },
+ "f3de3f0de134": {
+  "en": "each paragraph, keyed by its English",
+  "t": "cada párrafo, con su inglés como clave"
+ },
+ "f4d998ab3cb1": {
+  "en": "The web game installs like an app (from the home page or the game itself; both give the same app). Its offline helper asks the network first and uses its saved copy only when there's no connection, so after a deploy you get the new game straight away instead of last week's (issue #18). The fake-deploy check in CI proves it every time: it installs the game, fakes a deploy, and checks that the next visit gets the new game and that offline still works.",
+  "t": "El juego web se instala como una app (desde la página de inicio o desde el propio juego; ambas dan la misma app). Su ayudante sin conexión pregunta primero a la red y usa su copia guardada solo cuando no hay conexión, así que después de un despliegue tienes el juego nuevo al momento en lugar del de la semana pasada (issue #18). La comprobación de despliegue de prueba de la CI lo demuestra cada vez: instala el juego, simula un despliegue y comprueba que la siguiente visita recibe el juego nuevo y que sin conexión sigue funcionando."
+ },
+ "f4ee80c5060e": {
+  "en": "as on husbandoutworld.com",
+  "t": "como en husbandoutworld.com"
+ },
+ "f569568fcf0b": {
+  "en": "Main, and all green?",
+  "t": "¿Es main y está todo en verde?"
+ },
+ "f601400209a6": {
+  "en": "In the game",
+  "t": "En el juego"
+ },
+ "f6994993f011": {
+  "en": "nothing assumes exactly 180 wide",
+  "t": "nada da por hecho exactamente 180 de ancho"
+ },
+ "f92a1d22336a": {
+  "en": "Run the script",
+  "t": "Ejecutar el script"
+ },
+ "f992b28febf8": {
+  "en": "checks, translations, page parts, placeholder art",
+  "t": "comprobaciones, traducciones, partes de página, arte provisional"
+ },
+ "fa14fc65af4f": {
+  "en": "The game is a loop: better gear, better fish, more balls, more gear. Everything that loop runs on is data. A fish says where and when it bites (place, season, day or night) and how it fights; a place says what it costs to reach and what its market pays. Fish come from the #HusbandOutWorld World Lore, with Deo as their creator, and the series wins over anything written here.",
+  "t": "El juego es un bucle: mejor equipo, mejores peces, más balls, más equipo. Todo aquello con lo que funciona ese bucle son datos. Un pez dice dónde y cuándo pica (lugar, estación, día o noche) y cómo pelea; un lugar dice cuánto cuesta llegar y qué paga su mercado. Los peces salen del World Lore de #HusbandOutWorld, con Deo como su creador, y la serie manda sobre cualquier cosa escrita aquí."
+ },
+ "faf9c7fbdac6": {
+  "en": "On the line",
+  "t": "En el sedal"
+ },
+ "fd30f68e2be5": {
+  "en": "Links from the game (the website, GitHub, the series, the AI disclosure) open in a real browser tab, never a browser inside the game, and the game keeps no copy of pages the website already has (issue #313).",
+  "t": "Los enlaces del juego (la web, GitHub, la serie, la declaración sobre IA) se abren en una pestaña real del navegador, nunca en un navegador dentro del juego, y el juego no guarda copia de páginas que la web ya tiene (issue #313)."
+ },
+ "fd3ffd4eccca": {
+  "en": "Online?",
+  "t": "¿Con conexión?"
+ },
+ "fe3660a5fed5": {
+  "en": "Who does what",
+  "t": "Quién hace qué"
+ },
+ "fe820eeaac36": {
+  "en": "Tap the icon",
+  "t": "Toca el icono"
+ },
+ "fea41e7b6976": {
+  "en": "stats.json",
+  "t": "stats.json"
+ },
+ "ffb38a8ab4bb": {
+  "en": "Damaged or newer",
+  "t": "Dañada o más nueva"
+ }
+}
