@@ -60,7 +60,12 @@ func _init() -> void:
 	_check(FishCatalog.age_in(sanbi, "shore") == "young" and FishCatalog.age_in(sanbi, "ocean") == "adult", "the Sanbi is young by the shore and adult in the ocean")
 	_check(not _ids(Trip.pool("shore", true, "Sanbi")).has("hash_sanbi") and _ids(Trip.pool("ocean", true, "Sanbi")).has("hash_sanbi"), "the Hash Sanbi is out in the ocean at night")
 	_check(_ids(Trip.pool("shore", false, "Sanbi")).has("sanbi") and not _ids(Trip.pool("shore", false, "Deltacross")).has("sanbi"), "the Sanbi keeps to the Sanbi Kingdom")
-	_check(FishCatalog.entry("dock_sanbi").get("aka", "") == "Rock Sanbi" and int(FishCatalog.entry("dock_sanbi").pearls[1]) < int(FishCatalog.entry("sabala").pearls[1]), "the Dock Sanbi (Rock Sanbi) is a meh fish, cheaper than a Sabala")
+	_check(FishCatalog.entry("dock_sanbi").get("aka", "") == "Rock Sanbi" and int(FishCatalog.entry("dock_sanbi").pearls[1]) < int(FishCatalog.entry("sanbi").pearls[0]), "the Dock Sanbi (Rock Sanbi) is a meh fish, cheaper than any Sanbi")
+	# The World Lore's prices and sizes (Deovandski, 2026-12-06, issue #268).
+	var lore := {"sabala": [1, 2], "dock_sanbi": [1, 4], "karkoi": [2, 5], "bagnazu": [2, 6], "magatum": [10, 400]}
+	for id in lore:
+		_check((FishCatalog.entry(id).pearls as Array).map(func(v): return int(v)) == lore[id], "%s pays %s pearls, as the World Lore says" % [id, lore[id]])
+	_check((FishCatalog.entry("sanbi").size_cm as Array).map(func(v): return int(v)) == [40, 110], "an adult Sanbi is 40 to 110 cm")
 	_check(_ids(Trip.pool("lake", true, "Flatland")).has("hash_fihi") and not _ids(Trip.pool("lake", true, "Tolerideme")).has("hash_fihi"), "the Hash Fihi stays in Lukewarm Lake")
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 3
