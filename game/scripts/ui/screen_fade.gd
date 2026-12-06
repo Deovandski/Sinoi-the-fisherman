@@ -3,14 +3,15 @@ extends CanvasLayer
 ## A dark cover over the whole screen, faded in or out (issue #301): it hides
 ## the frames where one screen hands over to the next (Godot draws one empty
 ## frame on a scene change, and the next screen's first frame is laid out
-## before it has placed itself). The colour is the game's dark blue, the
-## same as the boot splash and the clear colour, so the empty frame matches.
+## before it has placed itself). It's black (issue #303; Deo: "can we have a
+## black screen? Makes better sense"), the same as the clear colour, so the
+## empty frame matches.
 ##
 ##   await ScreenFade.to_dark(self, 0.2)      # the screen that leaves
 ##   var fade := ScreenFade.cover(self)       # the next screen, in _ready: dark at once
 ##   fade.lift(0.3)                           # once it's ready: fades out, then goes
 
-const COLOR := Color(0.0627451, 0.141176, 0.2)
+const COLOR := Color.BLACK
 
 var _rect := ColorRect.new()
 
