@@ -75,3 +75,41 @@ static func status_row(parent: Control, y: float, on_copy: Callable) -> Label:
 	row.add_child(stats)
 	row.add_child(small_button(TranslationServer.translate("Copy"), on_copy))
 	return stats
+
+
+## An icon with a word under it, as one button: the map's place buttons
+## (Market, Sleep, Embassy; issues #186, #282) and the road's night choices
+## (issue #316). `under` is an optional line below the word (a price). The
+## caller adds its own hold-to-explain.
+##
+##   row.add_child(UiParts.icon_tile(HudIcons.icon("inn"), tr("Sleep"), tr("Inn"), func(): ...))
+static func icon_tile(icon: Texture2D, caption: String, tooltip: String, action: Callable, under: Control = null) -> Button:
+	var b := Button.new()
+	b.custom_minimum_size = Vector2(24, 26 if under == null else 34)
+	var inside := VBoxContainer.new()
+	inside.set_anchors_preset(Control.PRESET_FULL_RECT)
+	inside.alignment = BoxContainer.ALIGNMENT_CENTER
+	inside.add_theme_constant_override("separation", 0)
+	inside.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var pic := TextureRect.new()
+	pic.texture = icon
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	inside.add_child(pic)
+	var word := Label.new()
+	word.text = caption
+	word.add_theme_font_size_override("font_size", 6)
+	word.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	word.clip_text = true
+	word.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	inside.add_child(word)
+	if under != null:
+		under.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		under.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		inside.add_child(under)
+	b.add_child(inside)
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.focus_mode = Control.FOCUS_NONE
+	b.tooltip_text = tooltip
+	b.pressed.connect(action)
+	return b

@@ -69,6 +69,10 @@ func show_event(e: Dictionary, choices: Array) -> void:
 	_clear()
 	_box.add_child(_label(tr(str(e.get("title", ""))), 9, Color("ffd166")))
 	_box.add_child(_label(tr(str(e.get("text", ""))), 7, Color("eef6fa")))
+	if not choices.is_empty() and choices.all(func(c): return c.has("icon")):
+		_box.add_child(_tiles(choices))
+		_center.call_deferred()
+		return
 	for choice in choices:
 		var words := tr("Slip past (Danger sense)") if choice.get("slip", false) else (tr("Leave it to the escort") if choice.get("escort", false) else tr(str(choice.get("text", ""))))
 		var b: Button
@@ -85,6 +89,36 @@ func show_event(e: Dictionary, choices: Array) -> void:
 		b.disabled = bool(choice.get("poor", false))
 		_box.add_child(b)
 	_center.call_deferred()
+
+
+## Choices with an icon (the night's, issue #316) as tiles like the map's
+## place buttons, three to a row: the icon, a short word, the price (or Free).
+## Hold one for its whole name and what it does.
+func _tiles(choices: Array) -> GridContainer:
+	var grid := GridContainer.new()
+	grid.columns = mini(choices.size(), 3)
+	grid.add_theme_constant_override("h_separation", 3)
+	grid.add_theme_constant_override("v_separation", 3)
+	grid.custom_minimum_size = Vector2(WIDTH - 12, 0)
+	for choice in choices:
+		var price := int(choice.get("price", 0))
+		var under: Control
+		if price > 0:
+			under = Money.text("%s", [price], 6, Color("eef6fa"), false)
+		else:
+			var free := Label.new()
+			free.text = tr("Free")
+			free.add_theme_font_size_override("font_size", 6)
+			free.add_theme_color_override("font_color", Color("63c74d"))
+			under = free
+		var words := str(choice.get("text", ""))
+		var b := UiParts.icon_tile(choice.icon, str(choice.get("caption", words)), words, func(): chosen.emit(choice), under)
+		b.disabled = bool(choice.get("poor", false))
+		if b.disabled:
+			b.modulate = Color(1, 1, 1, 0.45)
+		Explain.attach(b, words, str(choice.get("about", "")), choice.icon)
+		grid.add_child(b)
+	return grid
 
 
 ## What the choice did: an optional headline, then a line for each effect.
