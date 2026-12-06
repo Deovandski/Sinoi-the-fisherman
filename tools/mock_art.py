@@ -1158,6 +1158,10 @@ FISH = {
 FISH_PLAIN = {
     "sabala": {"back": "teal_dk", "side": "grey", "belly": "white", "fin": "grey_dk", "height": 0.8, "finlets": "yellow", "crescent": True},
     "dock_sanbi": {"back": "blue_dk", "side": "blue", "belly": "cyan", "fin": "navy", "height": 1.15, "lips": "navy", "whiskers": 1, "big_eye": True},
+    # Ptaina (canon, issue #271; World Lore, Fauna.md: a black drum from the
+    # deeper ocean; hair on its head and chin; a jelly in its head with rays
+    # of purplish light): a deep dark drum, chin barbels and a glowing jelly.
+    "ptaina": {"back": "navy_dk", "side": "grey_dk", "belly": "grey", "fin": "navy_dk", "height": 1.25, "whiskers": 3, "gel": True},
 }
 
 
@@ -1216,7 +1220,22 @@ def draw_fish(spec, n):
         rect(img, cx + rx - 1, cy - 1 * s, cx + rx + 2 * s, cy + 1 * s + 0.5, spec["lips"])
     for k in range(spec.get("whiskers", 0) if n >= 16 else 0):
         line(img, cx + rx - 1, cy + 1 + k * s, cx + rx + 3 * s, cy + 3 * s + k * 2 * s, "grey_lt" if k % 2 == 0 else "grey")
+    if spec.get("gel"):
+        # The jelly in its head, glowing purple (Ptaina).
+        gx, gy = cx + rx * 0.4, cy - ry * 0.55
+        disc(img, gx, gy, max(1.0, 2.6 * s), "purple")
+        if n >= 16:
+            disc(img, gx - 0.5 * s, gy - 0.6 * s, max(0.5, 0.9 * s), "pink")
     outline(img, "ink")
+    if spec.get("gel") and n >= 16:
+        # Its rays of purplish light, fanning up out of its head.
+        gx, gy = cx + rx * 0.4, cy - ry * 0.55
+        for ang in (-130, -90, -50):
+            a = math.radians(ang)
+            for r in range(int(3.5 * s), int(7.5 * s) + 1):
+                x, y = gx + math.cos(a) * r, gy + math.sin(a) * r
+                if 0 <= x < n and 0 <= y < n and not img.getpixel((int(x), int(y)))[3]:
+                    put(img, x, y, "pink" if (r % 2) else "purple")
     return img
 
 
