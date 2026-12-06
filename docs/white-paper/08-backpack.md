@@ -62,6 +62,29 @@ How Dredge (Black Salt Games, 2023) does it, the parts that matter here:
 
 After a catch, **Keep** (the catch dialog, [chapter 07](07-fishing-scene.md#the-catch-dialog)) opens the backpack with the fish in the hand. The player packs it, or makes room by throwing others back, or throws it back instead. The fishing clock (when it exists) waits while the backpack is open, as in Dredge. Back in town, the market buys what's in the backpack. Whether fish size changes a fish's shape (a 200 cm Magatum taking more cells than a 60 cm one) is open.
 
+## Tabs, and one sheet in the middle (built, [#307](https://github.com/Deovandski/Sinoi-the-fisherman/issues/307))
+
+Deo, 2026-12-05, on the pack's buttons sitting at the bottom of the screen: "Make a proposal for a better UX on this, and take into account the different backpack sizes". Then: "What if we handle the backpack sizes getting bigger by having a tabbed approach? Each backpack upgrade adds additional tabs. That way the backpack size is always constant and allow the user to sort between screens as well. They would be able to sort the backpack whichever way they chose, and paint the tabs to whatever color they want." He picked one more tab per backpack, each costing more than the last ("A bit more than a flat curve increase"), one saddlebag tab for a child Egua and two for an adult, and layout B, centred: "Go with B but can you add do gap in the bottom so the buttons are not so far down? Like center on screen?"
+
+- **Every tab is 7 x 4**, the Woven backpack's size. The longest piece (the Hash Fihi, 7 cells) fits lying down, and a piece always sits inside one tab. In code, the backpack is its tabs stacked (`Backpack.page_rows`: a 3-tab backpack is 7 x 12, rows 0-3 the first tab).
+- **Backpacks are tabs** (`data/backpack.json`: `tab`, and each bag's `tabs`): Woven 1, Canvas 2 (150), Leather 3 (350), Oilskin 4 (700), Voyager 5 (1,250). Each tab costs more than the last: +150, +200, +350, +550. **Egua saddlebags** are tabs too: +1 for a child, +2 for an adult (`data/eguas.json`: `tabs`).
+- **The tab bar** sits over the grid: a tab each, in its colour, with its number and a dot when it holds a fish. The open tab is raised and ringed in gold, and the grid's frame takes its colour.
+  - **Tap** a tab to open it.
+  - **Tap the open tab** to paint it, from 8 colours of the game's palette or plain (`TabPalette`). The colours are saved as `play.tab_colors`.
+  - **Hold** a tab for what's in it.
+  - **Drag** a piece onto a tab and it drops into that tab's first free spot (trying each turn). Hold it over the tab a moment and the tab opens, so you can place it exactly. Sorting is the player's: nothing sorts itself.
+- **The fishing pack is one sheet in the middle of the screen** (`PackOverlay`). It holds the title (which tab, and its cells), the tab bar and one tab, the hand, then Turn | Throw back and Done right under them. The dimmed fishing scene shows above and below, and the sheet is the same size for every backpack.
+  - Throw back and Turn are greyed out until there's something to throw or turn.
+  - Done says "Pack the fish first" while a fish waits in the hand.
+- **The market's sheet** has the stall tabs, the counter, your backpack (one tab, with its tab bar) and All fish | Deal, in the middle of the space under the title and hearts.
+  - A tap sends a piece into the tab you're looking at first.
+  - "All fish" takes fish from every tab.
+  - The Backpacks stall shows each bag's tabs as little pictures ("3 tabs").
+- **Saves:** version 36 (`docs/SAVE_FORMAT.md`). An older save's pieces load into the tabs where they fit, and the rest wait in the hand.
+- Tests: `test_backpack.gd` (tabs in the model and the view), `test_camps_eguas.gd` (saddlebag tabs), `test_save_manager.gd`.
+
+![The fishing pack and the market with a 4-tab backpack (Leather and a child Egua), in English, Arabic and German.](img/2026-12-05-backpack-tabs.png)
+
 ## The test screen
 
 ![The backpack test in the web build: a Magatum and a turned Karkoi packed in the 9 x 9 grid with a Karkoi waiting in the hand (left); a Karkoi dragged above the finger, its landing cells lit green (right).](img/2026-12-02-backpack.png)

@@ -176,8 +176,22 @@ msgid "Sinoi keeps his gear"
 msgstr "Sinoi menyimpan peralatannya"
 
 #: scripts/backpack/backpack_view.gd
+msgid "No room in that tab"
+msgstr ""
+
+#: scripts/backpack/backpack_view.gd
 msgid "It doesn't fit there"
 msgstr "Tak muat di situ"
+
+#: scripts/backpack/backpack_view.gd
+#, c-format
+msgid "Tab %d"
+msgstr ""
+
+#: scripts/backpack/backpack_view.gd
+#, c-format
+msgid "%d of %d cells used. Tap a tab to open it, and the open one to paint it. Drag something onto a tab to move it there."
+msgstr ""
 
 #: scripts/backpack/backpack_view.gd
 msgid "Nothing in hand"
@@ -230,12 +244,35 @@ msgstr "Selesai"
 
 #: scripts/backpack/pack_overlay.gd
 #, c-format
+msgid "Backpack: tab %d of %d, %d/%d cells"
+msgstr ""
+
+#: scripts/backpack/pack_overlay.gd
+#, c-format
 msgid "Backpack %d/%d cells"
 msgstr "Beg galas %d/%d petak"
 
 #: scripts/backpack/pack_overlay.gd
+msgid "Pack the fish first"
+msgstr ""
+
+#: scripts/backpack/pack_overlay.gd
 msgid "Drag the fish into the backpack, or throw it back."
 msgstr "Seret ikan ke dalam beg, atau lepaskannya."
+
+#: scripts/backpack/tab_palette.gd
+#, c-format
+msgid "Paint tab %d"
+msgstr ""
+
+#: scripts/backpack/tab_palette.gd
+msgid "Plain"
+msgstr ""
+
+#: scripts/backpack/tab_palette.gd
+#, c-format
+msgid "Colour %d"
+msgstr ""
 
 #: scripts/backpack_test.gd
 #, c-format
@@ -1759,6 +1796,12 @@ msgstr "Perhiasan kecil"
 
 #: scripts/market_screen.gd
 #, c-format
+msgid "%d tab"
+msgid_plural "%d tabs"
+msgstr[0] ""
+
+#: scripts/market_screen.gd
+#, c-format
 msgid "Left behind: %s"
 msgstr "Ditinggalkan: %s"
 
@@ -2757,8 +2800,8 @@ msgid "Backpack"
 msgstr "Beg galas"
 
 #: scripts/ui/explainers.gd
-msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Tap to open it and move things around."
-msgstr "Semua yang Sinoi bawa: ikan dan peralatannya. Nombor itu ialah bilangan ikan di dalamnya. Ketik untuk membukanya dan menyusun barang."
+msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Tap to open it and move things around; a better backpack has more tabs."
+msgstr ""
 
 #: scripts/ui/explainers.gd
 msgid "Sinoi's level"
@@ -2878,8 +2921,8 @@ msgid "Small extras: better fish, more money, rarer fish. Sinoi can carry one of
 msgstr "Tambahan kecil: ikan yang lebih baik, lebih banyak wang, ikan yang lebih jarang. Sinoi boleh membawa satu daripada setiap satu."
 
 #: scripts/ui/explainers.gd
-msgid "A bigger backpack holds more fish. Pick one and your backpack grows."
-msgstr "Beg galas yang lebih besar memuatkan lebih banyak ikan. Pilih satu dan beg galas anda membesar."
+msgid "A better backpack has more tabs, each the same size: more room for fish. Pick one and your backpack gets its tabs."
+msgstr ""
 
 #: scripts/ui/explainers.gd
 msgid "What Sinoi sleeps in on the road. Move one down to buy it; a better camp means more energy in the morning. Move one of yours up to sell it back for half."
@@ -4065,32 +4108,32 @@ msgid "Canvas backpack"
 msgstr "Beg galas kanvas"
 
 #. data/backpack.json: bags.canvas.about
-msgid "Holds 6 Sanbi."
-msgstr "Muat 6 Sanbi."
+msgid "Two tabs: room for 8 Sanbi."
+msgstr ""
 
 #. data/backpack.json: bags.leather.name
 msgid "Leather backpack"
 msgstr "Beg galas kulit"
 
 #. data/backpack.json: bags.leather.about
-msgid "Holds 8 Sanbi."
-msgstr "Muat 8 Sanbi."
+msgid "Three tabs: room for 12 Sanbi."
+msgstr ""
 
 #. data/backpack.json: bags.oilskin.name
 msgid "Oilskin backpack"
 msgstr "Beg galas kain minyak"
 
 #. data/backpack.json: bags.oilskin.about
-msgid "Holds 12 Sanbi."
-msgstr "Muat 12 Sanbi."
+msgid "Four tabs: room for 16 Sanbi."
+msgstr ""
 
 #. data/backpack.json: bags.voyager.name
 msgid "Voyager's backpack"
 msgstr "Beg galas pengembara"
 
 #. data/backpack.json: bags.voyager.about
-msgid "Holds 13 Sanbi, the most a fisher can carry."
-msgstr "Muat 13 Sanbi, paling banyak yang boleh dibawa nelayan."
+msgid "Five tabs, the most a fisher can carry."
+msgstr ""
 
 #. data/gear.json: weights.light.name
 msgid "Light"
@@ -4229,16 +4272,16 @@ msgid "Child Egua"
 msgstr "Egua anak"
 
 #. data/eguas.json: child.about (an Egua: a heavy horse with a hippo's head; the name is written by sound)
-msgid "Half the fare on every trip, and saddlebags: one more row in the backpack."
-msgstr "Separuh tambang untuk setiap perjalanan, dan beg pelana: satu baris lagi dalam beg galas."
+msgid "Half the fare on every trip, and saddlebags: one more tab in the backpack."
+msgstr ""
 
 #. data/eguas.json: adult.name (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Adult Egua"
 msgstr "Egua dewasa"
 
 #. data/eguas.json: adult.about (an Egua: a heavy horse with a hippo's head; the name is written by sound)
-msgid "Sinoi rides for free on every trip, and big saddlebags: two more rows in the backpack."
-msgstr "Sinoi menumpang percuma setiap perjalanan, dan beg pelana besar: dua baris lagi dalam beg galas."
+msgid "Sinoi rides for free on every trip, and big saddlebags: two more tabs in the backpack."
+msgstr ""
 
 #. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Out you go. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ou’ya’go’"

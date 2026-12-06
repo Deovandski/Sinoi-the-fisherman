@@ -177,8 +177,22 @@ msgid "Sinoi keeps his gear"
 msgstr "सिनोई अपना सामान रखता है"
 
 #: scripts/backpack/backpack_view.gd
+msgid "No room in that tab"
+msgstr ""
+
+#: scripts/backpack/backpack_view.gd
 msgid "It doesn't fit there"
 msgstr "वहाँ नहीं समाता"
+
+#: scripts/backpack/backpack_view.gd
+#, c-format
+msgid "Tab %d"
+msgstr ""
+
+#: scripts/backpack/backpack_view.gd
+#, c-format
+msgid "%d of %d cells used. Tap a tab to open it, and the open one to paint it. Drag something onto a tab to move it there."
+msgstr ""
 
 #: scripts/backpack/backpack_view.gd
 msgid "Nothing in hand"
@@ -231,12 +245,35 @@ msgstr "हो गया"
 
 #: scripts/backpack/pack_overlay.gd
 #, c-format
+msgid "Backpack: tab %d of %d, %d/%d cells"
+msgstr ""
+
+#: scripts/backpack/pack_overlay.gd
+#, c-format
 msgid "Backpack %d/%d cells"
 msgstr "बैकपैक %d/%d खाने"
 
 #: scripts/backpack/pack_overlay.gd
+msgid "Pack the fish first"
+msgstr ""
+
+#: scripts/backpack/pack_overlay.gd
 msgid "Drag the fish into the backpack, or throw it back."
 msgstr "मछली को बैकपैक में खींचें, या वापस छोड़ दें।"
+
+#: scripts/backpack/tab_palette.gd
+#, c-format
+msgid "Paint tab %d"
+msgstr ""
+
+#: scripts/backpack/tab_palette.gd
+msgid "Plain"
+msgstr ""
+
+#: scripts/backpack/tab_palette.gd
+#, c-format
+msgid "Colour %d"
+msgstr ""
 
 #: scripts/backpack_test.gd
 #, c-format
@@ -1765,6 +1802,13 @@ msgstr "छोटी चीज़ें"
 
 #: scripts/market_screen.gd
 #, c-format
+msgid "%d tab"
+msgid_plural "%d tabs"
+msgstr[0] ""
+msgstr[1] ""
+
+#: scripts/market_screen.gd
+#, c-format
 msgid "Left behind: %s"
 msgstr "छोड़ा गया: %s"
 
@@ -2786,8 +2830,8 @@ msgid "Backpack"
 msgstr "बैकपैक"
 
 #: scripts/ui/explainers.gd
-msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Tap to open it and move things around."
-msgstr "सिनोई के पास जो कुछ है: उसकी मछलियाँ और सामान। संख्या बताती है कि अंदर कितनी मछलियाँ हैं। खोलकर चीज़ें जमाने के लिए छुएँ।"
+msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Tap to open it and move things around; a better backpack has more tabs."
+msgstr ""
 
 #: scripts/ui/explainers.gd
 msgid "Sinoi's level"
@@ -2907,8 +2951,8 @@ msgid "Small extras: better fish, more money, rarer fish. Sinoi can carry one of
 msgstr "छोटे फ़ायदे: बेहतर मछलियाँ, ज़्यादा पैसे, दुर्लभ मछलियाँ। सिनोई हर एक का एक रख सकता है।"
 
 #: scripts/ui/explainers.gd
-msgid "A bigger backpack holds more fish. Pick one and your backpack grows."
-msgstr "बड़ा बैकपैक ज़्यादा मछलियाँ रखता है। एक चुनें और आपका बैकपैक बड़ा हो जाएगा।"
+msgid "A better backpack has more tabs, each the same size: more room for fish. Pick one and your backpack gets its tabs."
+msgstr ""
 
 #: scripts/ui/explainers.gd
 msgid "What Sinoi sleeps in on the road. Move one down to buy it; a better camp means more energy in the morning. Move one of yours up to sell it back for half."
@@ -4102,32 +4146,32 @@ msgid "Canvas backpack"
 msgstr "कैनवस बैकपैक"
 
 #. data/backpack.json: bags.canvas.about
-msgid "Holds 6 Sanbi."
-msgstr "इसमें 6 सनबी आती हैं।"
+msgid "Two tabs: room for 8 Sanbi."
+msgstr ""
 
 #. data/backpack.json: bags.leather.name
 msgid "Leather backpack"
 msgstr "चमड़े का बैकपैक"
 
 #. data/backpack.json: bags.leather.about
-msgid "Holds 8 Sanbi."
-msgstr "इसमें 8 सनबी आती हैं।"
+msgid "Three tabs: room for 12 Sanbi."
+msgstr ""
 
 #. data/backpack.json: bags.oilskin.name
 msgid "Oilskin backpack"
 msgstr "मोमजामे का बैकपैक"
 
 #. data/backpack.json: bags.oilskin.about
-msgid "Holds 12 Sanbi."
-msgstr "इसमें 12 सनबी आती हैं।"
+msgid "Four tabs: room for 16 Sanbi."
+msgstr ""
 
 #. data/backpack.json: bags.voyager.name
 msgid "Voyager's backpack"
 msgstr "यात्री का बैकपैक"
 
 #. data/backpack.json: bags.voyager.about
-msgid "Holds 13 Sanbi, the most a fisher can carry."
-msgstr "इसमें 13 सनबी आती हैं, एक मछुआरा इससे ज़्यादा नहीं उठा सकता।"
+msgid "Five tabs, the most a fisher can carry."
+msgstr ""
 
 #. data/gear.json: weights.light.name
 msgid "Light"
@@ -4266,16 +4310,16 @@ msgid "Child Egua"
 msgstr "बच्ची एगुआ"
 
 #. data/eguas.json: child.about (an Egua: a heavy horse with a hippo's head; the name is written by sound)
-msgid "Half the fare on every trip, and saddlebags: one more row in the backpack."
-msgstr "हर यात्रा पर आधा किराया, और काठी के थैले: बैकपैक में एक पंक्ति और।"
+msgid "Half the fare on every trip, and saddlebags: one more tab in the backpack."
+msgstr ""
 
 #. data/eguas.json: adult.name (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Adult Egua"
 msgstr "वयस्क एगुआ"
 
 #. data/eguas.json: adult.about (an Egua: a heavy horse with a hippo's head; the name is written by sound)
-msgid "Sinoi rides for free on every trip, and big saddlebags: two more rows in the backpack."
-msgstr "सिनोई हर यात्रा मुफ़्त करता है, और बड़े काठी के थैले: बैकपैक में दो पंक्तियाँ और।"
+msgid "Sinoi rides for free on every trip, and big saddlebags: two more tabs in the backpack."
+msgstr ""
 
 #. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Out you go. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ou’ya’go’"

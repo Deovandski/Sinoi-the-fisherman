@@ -18,12 +18,12 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 - **Heading from alpha into beta:** prepare to **lock the save format for 1.0**: review every key, remove placeholders and write the final version of this page.
 - **From 1.0 on:** the format is locked; changes must be additive and always migrate (`_migrate()` comes back then, with tests from the 1.0 format on).
 
-## Version 35 (current)
+## Version 36 (current)
 
 ```json
 {
   "format": "sinoi-save",
-  "version": 35,
+  "version": 36,
   "game_version": "0.2",
   "created_at": "2026-11-08T13:00:00",
   "updated_at": "2026-11-08T13:05:12",
@@ -47,12 +47,14 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
     "hearts": { "Sanbi": 340, "Forway": 120 },
     "offer": { "at": "Sanbi", "day": 11, "to": "Forway" },
     "offer_rolled": "Sanbi|11",
+    "tab_colors": [5, -1, 3],
     "bag": "canvas",
     "backpack": {
-      "size": [6, 7],
+      "size": [7, 12],
+      "page": 4,
       "pieces": [
-        { "item": "rod_light_pearl", "rot": 0, "x": 5, "y": 0 },
-        { "item": "camp_patched_tent", "rot": 0, "x": 3, "y": 5 },
+        { "item": "rod_light_pearl", "rot": 0, "x": 6, "y": 0 },
+        { "item": "camp_patched_tent", "rot": 0, "x": 3, "y": 9 },
         { "item": "sanbi", "rot": 0, "x": 0, "y": 0, "data": { "fish": "sanbi", "quality": 1, "size_cm": 73.2, "value": 20, "night": false, "place": "Sanbi", "caught_at": "2026-12-02T20:30:00" } }
       ]
     }
@@ -120,9 +122,10 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | `play.hearts` | object | Points with each town's merchants (issue #282, `data/merchants.json`): one per pearl of fish sold at its market; every 100 make a heart, up to 10. They never drop. |
 | `play.offer` | object | A free ride merchants offered today (issue #282; `{}` when none): `at` (the town), `day` and `to` (where they're heading). It stands while Sinoi is in that town on that day, and is used up when he takes it. |
 | `play.offer_rolled` | string | The town and day the tavern's offer was last rolled (`"Sanbi|11"`), so it's rolled once a day. |
-| `play.egua` | object | Sinoi's Egua (issue #279, `data/eguas.json`; `{}` when none): `kind`, `child` or `adult`. It cuts every fare, adds its saddlebag rows to the backpack (child 1, adult 2), makes trouble on the road rarer, and costs a pearl each night. Markets sell and buy them back. |
-| `play.bag` | string | The backpack Sinoi has: an id from `bags` in `data/backpack.json` (`woven`, `canvas`, `leather`, `oilskin`, `voyager`). `""` or an unknown id means the first, `woven` (6 x 4). Markets sell the bigger ones. Issue #192. |
-| `play.backpack` | object | The play backpack, as `playtest.backpack` (its `size` always follows `play.bag`, plus the Egua's saddlebag rows); each piece also keeps its catch in `data`: `fish`, `quality`, `size_cm`, `value` (pearls before the market's price), `night`, `place`, `caught_at`. A piece's `item` can also be gear from `data/gear.json` (`rod_…`, `reel_…`, `tackle_…`, `camp_…`, no `data`): what Sinoi carries is what he fishes with, one rod, at most one reel, each tackle once (issue #45); camps (issue #279) can be carried more than once. A new game's backpack starts with the starter rod (`rod_light_pearl`); a save with no rod fishes with it. A young fish's piece is `<fish id>_young` (half the adult's cells) and its `data` has `"young": true`. |
+| `play.egua` | object | Sinoi's Egua (issue #279, `data/eguas.json`; `{}` when none): `kind`, `child` or `adult`. It cuts every fare, adds its saddlebag tabs to the backpack (child 1, adult 2; issue #307), makes trouble on the road rarer, and costs a pearl each night. Markets sell and buy them back. |
+| `play.bag` | string | The backpack Sinoi has: an id from `bags` in `data/backpack.json` (`woven`, `canvas`, `leather`, `oilskin`, `voyager`). `""` or an unknown id means the first, `woven` (one tab). Markets sell the ones with more tabs. Issues #192, #307. |
+| `play.backpack` | object | The play backpack, as `playtest.backpack`, in tabs (issue #307): `page` is a tab's rows (4), and `size` is a tab's 7 columns by 4 rows per tab, the bag's tabs plus the Egua's saddlebag tabs, stacked (`y` 0-3 is the first tab, 4-7 the second…); a piece always sits inside one tab; each piece also keeps its catch in `data`: `fish`, `quality`, `size_cm`, `value` (pearls before the market's price), `night`, `place`, `caught_at`. A piece's `item` can also be gear from `data/gear.json` (`rod_…`, `reel_…`, `tackle_…`, `camp_…`, no `data`): what Sinoi carries is what he fishes with, one rod, at most one reel, each tackle once (issue #45); camps (issue #279) can be carried more than once. A new game's backpack starts with the starter rod (`rod_light_pearl`); a save with no rod fishes with it. A young fish's piece is `<fish id>_young` (half the adult's cells) and its `data` has `"young": true`. |
+| `play.tab_colors` | array | The colour of each backpack tab, in order (issue #307): an index into the tab palette (`BackpackView.TAB_COLOURS`, 0-7), or -1 for the plain one. Missing entries are plain. Painted from the tab bar. |
 | `catches` | array | Catch log, filled by fishing trips and the fish test. Each entry: `fish` (id), `pearls` earned (0 for a trip catch until it is sold), `quality` (tier index into `rewards.quality_names` in `fish.json`: 0 Normal … 3 Prime), `size_cm`, `streak` (catches already in a row when it was caught) and `caught_at` (the real time). A trip catch also has `day` (the game day, `play.day`: the calendar shows it on that day, issue #146), `place` and `night`, and `young: true` when the fish was young (issue #45); fish-test catches and catches from older saves have no `day` and stay off the calendar. |
 | `journal` | object | The fishing journal, one entry per fish id caught. Average payoff = `pearls_total` ÷ `caught`. |
 | `journal.<id>.caught`, `.pearls_total` | int | How many of that fish were caught, and the pearls they paid in total. |
@@ -178,6 +181,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | 29 | `play.backpack` can hold gear (rods, reels, tackle from `data/gear.json`), and a new game's backpack starts with the starter rod in it (issue #45). An older save with no rod fishes with the starter. Fish come young or adult: a young one's backpack piece is `<id>_young`, and its catch-log entry and piece `data` have `"young": true` (missing means adult). |
 | 30 | `play` gains `journey`: a trip between towns takes days and rolls events on the road, and is resumed if the game closes mid-way; `play.progress.skills` gains `danger` (Danger sense). Issue #253. |
 | 31 | `play.journey` gains `back`, `walked`, `sleep` and `camp`: a night at every circle (campfires, road inns, the merchants' campfire) and turning back. Issue #260. |
+| 36 | The backpack is in tabs (issue #307): every tab is 7 x 4, a bag has 1 to 5 tabs and an Egua adds 1 or 2 (they were rows); `play.backpack` gains `page` (a tab's rows) and its `size` is the tabs stacked; `play` gains `tab_colors` (the colour Sinoi painted each tab: an index into the palette, -1 for the plain one). An older save's pieces load into the tabs where they fit; the rest wait in the hand. |
 | 35 | `play` gains `hearts`, `offer` and `offer_rolled` (merchant friendship and free rides); `play.journey.way` is now `shared`, `walk`, `private`, `ride`, `ride_escort` or `merchant`, and `sleep` can be `deck`. Issue #282. |
 | 34 | `play` gains `egua` (Sinoi's Egua, which adds saddlebag rows to the backpack); `play.journey` gains `way` (walk, wagon or escort) and `sleep` can be `wagon` or `camp:<id>`; the backpack can carry camps (`camp_…`). Issue #279. |
 | 33 | `play.loans.itanema_taken` becomes `threatened`: in 1015 A.G. the sharks only threaten Itanema, and the taking is the game over's ending, as the World Lore has it closer to 1025 (issue #274, option B). A Forway loan lent to pay the sharks has `to_pay_sharks` instead of `ransom`. |
@@ -185,7 +189,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 
 ## Import rules
 
-- Must parse as a JSON object, under 32 MB (imports only, issue #134: the game's own local save has no size limit, so a long game is never thrown away; 32 MB is about 200,000 catches), with `format` = `sinoi-save` and a `version` from 1 to the current version (33).
+- Must parse as a JSON object, under 32 MB (imports only, issue #134: the game's own local save has no size limit, so a long game is never thrown away; 32 MB is about 200,000 catches), with `format` = `sinoi-save` and a `version` from 1 to the current version (36).
 - Missing keys are filled with defaults. Values of the wrong type fall back to the default. Unknown keys are kept, so newer fields survive a round trip through an older build of the same version.
 - A rejected import leaves the current save untouched.
 - A local save the game can't read (damaged, or from a newer version) is copied to `user://save.unreadable.json` before a fresh game starts, so the fresh game's first save doesn't destroy it.

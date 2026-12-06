@@ -30,6 +30,12 @@ extends Control
 ## piece goes back first, and the screen moves it if it can), `dragging`
 ## follows the drag so the other view can show where it would land
 ## (`show_ghost`), and `show_hand = false` hides the hand.
+##
+## A backpack in tabs (issue #307: Backpack.page_rows) shows one tab at a
+## time under a tab bar: tap a tab to open it, tap the open one to paint it
+## (`tab_colors`, the save's array: `painted` says it changed), hold one for
+## what's in it. Drag a piece onto a tab to drop it in that tab's first free
+## spot; hold it over the tab a moment and the tab opens to place it exactly.
 
 ## The backpack changed (something moved, turned, arrived or was thrown back).
 signal changed
@@ -47,6 +53,9 @@ signal dragging(piece: Dictionary, top_left: Vector2)
 signal dropped_away(piece: Dictionary, top_left: Vector2)
 ## A piece was held still for a moment (`explains` views: say what it is, issue #247).
 signal held(piece: Dictionary)
+## A tab was painted (save `tab_colors`), or another tab opened (issue #307).
+signal painted
+signal page_changed(page: int)
 
 const CELL := 16
 const LIFT := Vector2(0, -20)     # the dragged piece floats this far above the finger
@@ -60,13 +69,35 @@ const PIECE_EDGE := Color("8b9bb4")
 const PICKED := Color("ffd166")
 const GOOD := Color(0.02, 0.84, 0.63, 0.55)
 const BAD := Color(0.94, 0.28, 0.44, 0.55)
+## The tab bar (issue #307): its height over the grid, a tab's widest, and
+## how long a dragged piece hovers over a tab before it opens.
+const TAB_H := 13
+const TAB_W := 18
+const TAB_HOVER_MS := 450
+## The colours a tab can be painted (the game's palette), and the plain one.
+const TAB_COLOURS := [Color("e43b44"), Color("f77622"), Color("fee761"), Color("63c74d"), Color("2ce8f5"), Color("0099db"), Color("b55088"), Color("c0cbdc")]
+const TAB_PLAIN := Color("3a4466")
 
 var bag: Backpack:
 	set(value):
 		bag = value
 		selected = {}
 		_drag = {}
+		if bag != null:
+			page = clampi(page, 0, bag.pages() - 1)
 		queue_redraw()
+## The tab shown (issue #307).
+var page := 0:
+	set(value):
+		var to := clampi(value, 0, bag.pages() - 1) if bag != null else 0
+		if to != page:
+			page = to
+			selected = {}
+			page_changed.emit(page)
+		queue_redraw()
+## Each tab's colour, an index into TAB_COLOURS or -1 (the save's own
+## array: painting writes into it).
+var tab_colors: Array = []
 ## The piece the player tapped ({} if none).
 var selected: Dictionary = {}
 ## The biggest a cell may be (the market fits two grids on one screen).
@@ -91,6 +122,10 @@ var _finger := Vector2.ZERO
 var _hover := Vector2i(-1, -1)    # the last spot the dragged piece showed green
 var _hover_ms := 0
 var _press_ms := 0
+var _tab_press := -1               # the tab a press went down on
+var _tab_done := false             # its hold already explained it
+var _tab_hover := -1               # the tab a dragged piece hovers over
+var _tab_hover_ms := 0
 
 
 func _ready() -> void:
@@ -105,10 +140,60 @@ func cell_px() -> int:
 	return maxi(4, mini(max_cell, floori((size.x - 4.0) / bag.size.x)))
 
 
+## True when the backpack is in more than one tab: the tab bar shows.
+func shows_tabs() -> bool:
+	return bag != null and bag.page_rows > 0 and bag.pages() > 1
+
+
+## The first row of the tab shown, in the backpack's grid.
+func _top_row() -> int:
+	return page * bag.rows_per_page() if bag != null and bag.page_rows > 0 else 0
+
+
 func grid_rect() -> Rect2:
 	var c := cell_px()
 	var w := float(c * bag.size.x)
-	return Rect2(Vector2(floorf((size.x - w) / 2.0), 0.0), Vector2(w, c * bag.size.y))
+	var top := float(TAB_H) if shows_tabs() else 0.0
+	return Rect2(Vector2(floorf((size.x - w) / 2.0), top), Vector2(w, c * bag.rows_per_page()))
+
+
+## How tall the view needs to be: the tab bar, the grid and the hand.
+func content_height() -> float:
+	if bag == null:
+		return 0.0
+	var h := hand_rect()
+	return h.end.y if show_hand else grid_rect().end.y + 2.0
+
+
+## Tab `i`'s rect in the tab bar, starting at the grid's left edge.
+func tab_rect(i: int) -> Rect2:
+	var g := grid_rect()
+	var n := bag.pages()
+	var w := floorf(minf(TAB_W, (size.x - 8.0 - 2.0 * (n - 1)) / n))
+	var left := minf(g.position.x, floorf((size.x - n * (w + 2.0) + 2.0) / 2.0))
+	var tall := float(TAB_H - 1) if i == page else float(TAB_H - 4)
+	return Rect2(Vector2(left + i * (w + 2.0), TAB_H - 1 - tall), Vector2(w, tall))
+
+
+## The tab under `at`, or -1.
+func tab_at(at: Vector2) -> int:
+	if not shows_tabs() or at.y > TAB_H or at.y < -4.0:
+		return -1
+	for i in bag.pages():
+		var r := tab_rect(i)
+		r = Rect2(Vector2(r.position.x - 1.0, -4.0), Vector2(r.size.x + 2.0, TAB_H + 4.0))
+		if r.has_point(at):
+			return i
+	return -1
+
+
+## Tab `i`'s colour (painted, or plain).
+func colour_of(i: int) -> Color:
+	return tab_colour(int(tab_colors[i]) if i < tab_colors.size() else -1)
+
+
+static func tab_colour(index: int) -> Color:
+	return TAB_COLOURS[index] if index >= 0 and index < TAB_COLOURS.size() else TAB_PLAIN
 
 
 ## The hand: under the grid, tall enough for the longest piece standing up.
@@ -123,14 +208,14 @@ func hand_rect() -> Rect2:
 func cell_at(at: Vector2) -> Vector2i:
 	var g := grid_rect()
 	var c := float(cell_px())
-	return Vector2i(floori((at.x - g.position.x) / c), floori((at.y - g.position.y) / c))
+	return Vector2i(floori((at.x - g.position.x) / c), floori((at.y - g.position.y) / c) + _top_row())
 
 
 ## Where a piece's box is drawn: in the grid, or centred in the hand.
 func piece_origin(piece: Dictionary) -> Vector2:
 	var c := cell_px()
 	if bag.in_grid(piece):
-		return grid_rect().position + Vector2(piece.cell) * c
+		return grid_rect().position + Vector2(piece.cell - Vector2i(0, _top_row())) * c
 	var b := Backpack.box(bag.cells_of(piece)) * c
 	var h := hand_rect()
 	return (h.get_center() - Vector2(b) / 2.0).floor()
@@ -211,6 +296,11 @@ func _press(at: Vector2) -> void:
 	_press_at = at
 	_finger = at
 	_press_ms = Time.get_ticks_msec()
+	_tab_press = tab_at(at)
+	_tab_done = false
+	if _tab_press >= 0:
+		_pressing = {}
+		return
 	_pressing = piece_under(at)
 	if not _pressing.is_empty():
 		_grab = at - piece_origin(_pressing)
@@ -230,6 +320,11 @@ func _move(at: Vector2) -> void:
 	if not _drag.is_empty():
 		if trades:
 			dragging.emit(_drag, get_global_transform() * (at + LIFT - _grab))
+		# Over a tab: hold a moment and it opens (issue #307).
+		var over := _tab_under_piece(at)
+		if over != _tab_hover:
+			_tab_hover = over
+			_tab_hover_ms = Time.get_ticks_msec()
 		var spot := landing(at)
 		if spot.x >= 0:
 			_hover = spot
@@ -239,12 +334,37 @@ func _move(at: Vector2) -> void:
 
 func _release(at: Vector2) -> void:
 	_finger = at
+	if _tab_press >= 0:
+		var t := _tab_press
+		_tab_press = -1
+		if not _tab_done and tab_at(at) == t:
+			if t != page:
+				page = t
+			else:
+				paint(t)
+		queue_redraw()
+		return
 	if not _drag.is_empty():
 		var piece := _drag
 		var cell := landing(at)
 		var to_hand := over_hand(at)
+		var to_tab := _tab_under_piece(at)
+		_tab_hover = -1
 		_drag = {}
 		z_index = 0
+		# Let go over a tab: into that tab's first free spot (issue #307).
+		if to_tab >= 0:
+			var spot := bag.first_fit_in(piece, to_tab)
+			if spot.x >= 0:
+				bag.place(piece, spot)
+			else:
+				if _drag_from.x < 0 or not bag.place(piece, _drag_from):
+					bag.lift(piece)
+				refused.emit(tr("No room in that tab"))
+			changed.emit()
+			_pressing = {}
+			queue_redraw()
+			return
 		if trades and cell.x < 0 and not _over_grid(piece, at):
 			if _drag_from.x < 0 or not bag.place(piece, _drag_from):
 				bag.place(piece, bag.first_fit(piece))
@@ -272,6 +392,34 @@ func _release(at: Vector2) -> void:
 	queue_redraw()
 
 
+## The tab the dragged piece's middle is over (with the finger at `at`), or -1.
+func _tab_under_piece(at: Vector2) -> int:
+	if _drag.is_empty() or not shows_tabs():
+		return -1
+	var b := Vector2(Backpack.box(bag.cells_of(_drag)) * cell_px())
+	var mid := at + LIFT - _grab + b / 2.0
+	var t := tab_at(mid)
+	return t if t >= 0 else tab_at(at + LIFT)
+
+
+## Opens the palette for tab `i` (tapping the open tab).
+func paint(i: int) -> void:
+	TabPalette.show_for(self, i, func(colour: int):
+		while tab_colors.size() <= i:
+			tab_colors.append(-1)
+		tab_colors[i] = colour
+		painted.emit()
+		queue_redraw())
+
+
+## Says what's in tab `i` (a hold on it).
+func explain_tab(i: int) -> ExplainDialog:
+	return ExplainDialog.show_for(self, {
+		"title": tr("Tab %d") % (i + 1),
+		"text": tr("%d of %d cells used. Tap a tab to open it, and the open one to paint it. Drag something onto a tab to move it there.") % [bag.used_in_page(i), bag.cells_per_page()],
+	})
+
+
 ## True if the dragged piece's middle is over this grid (or just around it).
 func _over_grid(piece: Dictionary, at: Vector2) -> bool:
 	var b := Vector2(Backpack.box(bag.cells_of(piece)) * cell_px())
@@ -291,17 +439,18 @@ func landing_for(item: String, rot: int, top_left: Vector2) -> Vector2i:
 	var o := (get_global_transform().affine_inverse() * top_left - grid_rect().position) / c
 	var box := Backpack.box(bag.cells_of(probe))
 	var centre := o + Vector2(box) / 2.0
-	if centre.x < -0.5 or centre.y < -0.5 or centre.x > bag.size.x + 0.5 or centre.y > bag.size.y + 0.5:
+	if centre.x < -0.5 or centre.y < -0.5 or centre.x > bag.size.x + 0.5 or centre.y > bag.rows_per_page() + 0.5:
 		return Vector2i(-1, -1)
 	var best := Vector2i(-1, -1)
 	var best_d := SNAP + 0.5
 	var mid := Vector2i(o.round())
+	var top := Vector2i(0, _top_row())
 	for dy in range(-2, 3):
 		for dx in range(-2, 3):
 			var cand := mid + Vector2i(dx, dy)
 			var d := Vector2(cand).distance_to(o)
-			if d <= best_d and bag.fits(probe, cand):
-				best = cand
+			if d <= best_d and cand.y >= 0 and cand.y < bag.rows_per_page() and bag.fits(probe, cand + top):
+				best = cand + top
 				best_d = d
 	return best
 
@@ -319,7 +468,7 @@ func drop_cell(at: Vector2) -> Vector2i:
 	var origin := at + LIFT - _grab
 	var g := grid_rect()
 	var c := float(cell_px())
-	return Vector2i(roundi((origin.x - g.position.x) / c), roundi((origin.y - g.position.y) / c))
+	return Vector2i(roundi((origin.x - g.position.x) / c), roundi((origin.y - g.position.y) / c) + _top_row())
 
 
 ## True if the dragged piece, with the finger at `at`, is over the hand
@@ -337,18 +486,20 @@ func over_hand(at: Vector2) -> bool:
 ## Only pieces mostly over the grid snap, so dragging well off it still
 ## means "put it back".
 func landing(at: Vector2) -> Vector2i:
-	if _drag.is_empty() or over_hand(at):
+	if _drag.is_empty() or over_hand(at) or _tab_under_piece(at) >= 0:
 		return Vector2i(-1, -1)
 	var exact := drop_cell(at)
-	if bag.fits(_drag, exact):
+	var rows := bag.rows_per_page()
+	var top := Vector2i(0, _top_row())
+	if exact.y >= top.y and exact.y < top.y + rows and bag.fits(_drag, exact):
 		return exact
 	var c := float(cell_px())
 	var box := Backpack.box(bag.cells_of(_drag))
-	var o := (at + LIFT - _grab - grid_rect().position) / c   # the piece's top-left, in cells
+	var o := (at + LIFT - _grab - grid_rect().position) / c   # the piece's top-left, in cells of this tab
 	var centre := o + Vector2(box) / 2.0
-	if centre.x < -1.0 or centre.y < -1.0 or centre.x > bag.size.x + 1.0 or centre.y > bag.size.y + 1.0:
+	if centre.x < -1.0 or centre.y < -1.0 or centre.x > bag.size.x + 1.0 or centre.y > rows + 1.0:
 		return Vector2i(-1, -1)
-	o = Vector2(clampf(o.x, 0.0, maxf(0.0, bag.size.x - box.x)), clampf(o.y, 0.0, maxf(0.0, bag.size.y - box.y)))
+	o = Vector2(clampf(o.x, 0.0, maxf(0.0, bag.size.x - box.x)), clampf(o.y, 0.0, maxf(0.0, rows - box.y)))
 	var best := Vector2i(-1, -1)
 	var best_d := SNAP
 	var mid := Vector2i(o.round())
@@ -356,8 +507,8 @@ func landing(at: Vector2) -> Vector2i:
 		for dx in range(-2, 3):
 			var cand := mid + Vector2i(dx, dy)
 			var d := Vector2(cand).distance_to(o)
-			if d <= best_d and bag.fits(_drag, cand):
-				best = cand
+			if d <= best_d and cand.y >= 0 and cand.y < rows and bag.fits(_drag, cand + top):
+				best = cand + top
 				best_d = d
 	return best
 
@@ -365,6 +516,13 @@ func landing(at: Vector2) -> Vector2i:
 # --- Drawing -------------------------------------------------------------------------
 
 func _process(_delta: float) -> void:
+	if _tab_press >= 0 and not _tab_done and Time.get_ticks_msec() - _press_ms >= int(Explain.HOLD * 1000.0):
+		_tab_done = true
+		Input.vibrate_handheld(25)
+		explain_tab(_tab_press)
+	if not _drag.is_empty() and _tab_hover >= 0 and _tab_hover != page and Time.get_ticks_msec() - _tab_hover_ms >= TAB_HOVER_MS:
+		page = _tab_hover   # held over a tab: it opens, to place the piece exactly
+		_hover = Vector2i(-1, -1)
 	if not _drag.is_empty():
 		queue_redraw()
 	elif explains and not _pressing.is_empty() and Time.get_ticks_msec() - _press_ms >= int(Explain.HOLD * 1000.0):
@@ -379,33 +537,37 @@ func _draw() -> void:
 		return
 	var g := grid_rect()
 	var c := cell_px()
+	var top := Vector2i(0, _top_row())
+	if shows_tabs():
+		_draw_tabs()
 	draw_rect(g.grow(2.0), Color("0d1b2a"))
-	for y in bag.size.y:
+	for y in bag.rows_per_page():
 		for x in bag.size.x:
 			var r := Rect2(g.position + Vector2(x, y) * c, Vector2(c, c))
 			draw_rect(r, GRID_BG)
 			draw_rect(r, GRID_LINE, false, 1.0)
-	draw_rect(g.grow(2.0), PIECE_EDGE, false, 1.0)
+	draw_rect(g.grow(2.0), colour_of(page) if shows_tabs() else PIECE_EDGE, false, 1.0)
 	for p in bag.placed():
-		_draw_piece(p, piece_origin(p), p == selected, dimmed.call(p))
+		if bag.page_of(p.cell) == page:
+			_draw_piece(p, piece_origin(p), p == selected, dimmed.call(p))
 	if not _ghost.is_empty():
 		var probe := {"id": -1, "item": _ghost.item, "rot": _ghost.rot, "cell": Vector2i(-1, -1)}
 		var spot := landing_for(str(_ghost.item), int(_ghost.rot), _ghost.top_left)
 		var ok := spot.x >= 0
 		var o := (get_global_transform().affine_inverse() * Vector2(_ghost.top_left) - g.position) / float(c)
-		var cell := spot if ok else Vector2i(o.round())
-		var over := Rect2(Vector2(-0.5, -0.5), Vector2(bag.size) + Vector2.ONE).has_point(o + Vector2(Backpack.box(bag.cells_of(probe))) / 2.0)
+		var cell := (spot - top) if ok else Vector2i(o.round())
+		var over := Rect2(Vector2(-0.5, -0.5), Vector2(bag.size.x, bag.rows_per_page()) + Vector2.ONE).has_point(o + Vector2(Backpack.box(bag.cells_of(probe))) / 2.0)
 		if ok or over:
 			for off in bag.cells_of(probe):
 				var at: Vector2i = cell + off
-				if at.x >= 0 and at.y >= 0 and at.x < bag.size.x and at.y < bag.size.y:
+				if at.x >= 0 and at.y >= 0 and at.x < bag.size.x and at.y < bag.rows_per_page():
 					draw_rect(Rect2(g.position + Vector2(at) * c, Vector2(c, c)), GOOD if ok else BAD)
 	if not show_hand:
 		if not _drag.is_empty():
 			var spot := landing(_finger)
 			if spot.x >= 0:
 				for off in bag.cells_of(_drag):
-					draw_rect(Rect2(g.position + Vector2(spot + off) * c, Vector2(c, c)), GOOD)
+					draw_rect(Rect2(g.position + Vector2(spot - top + off) * c, Vector2(c, c)), GOOD)
 			_draw_piece(_drag, (_finger + LIFT - _grab).round(), true)
 		return
 	# The hand.
@@ -425,12 +587,42 @@ func _draw() -> void:
 	if not _drag.is_empty():
 		var spot := landing(_finger)
 		var ok := spot.x >= 0
-		var cell := spot if ok else drop_cell(_finger)
-		for off in bag.cells_of(_drag) if not over_hand(_finger) else []:
+		var cell := (spot if ok else drop_cell(_finger)) - top
+		for off in bag.cells_of(_drag) if not (over_hand(_finger) or _tab_under_piece(_finger) >= 0) else []:
 			var at: Vector2i = cell + off
-			if at.x >= 0 and at.y >= 0 and at.x < bag.size.x and at.y < bag.size.y:
+			if at.x >= 0 and at.y >= 0 and at.x < bag.size.x and at.y < bag.rows_per_page():
 				draw_rect(Rect2(g.position + Vector2(at) * c, Vector2(c, c)), GOOD if ok else BAD)
 		_draw_piece(_drag, (_finger + LIFT - _grab).round(), true)
+
+
+## The tab bar: a tab each in its colour, the open one raised and ringed in
+## gold, its number, and a dot when it holds a fish; a tab a dragged piece
+## hovers over glows.
+func _draw_tabs() -> void:
+	for i in bag.pages():
+		var r := tab_rect(i)
+		var colour := colour_of(i)
+		draw_rect(r, colour if i == page else colour.darkened(0.25))
+		if i == page:
+			draw_rect(r.grow(0.5), PICKED, false, 1.0)
+		elif i == _tab_hover and not _drag.is_empty():
+			draw_rect(r.grow(0.5), Color("eef6fa"), false, 1.0)
+		# Its number, in 3 x 5 digits, dark on the colour.
+		var ink := Color("181425") if colour.get_luminance() > 0.35 else Color("eef6fa")
+		var digit := str(i + 1)
+		var rows: Array = NoticeChips.GLYPHS.get(digit, [])
+		var at := Vector2(r.position.x + 2.0, r.position.y + 2.0)
+		for y in rows.size():
+			for x in (rows[y] as String).length():
+				if (rows[y] as String)[x] == "#":
+					draw_rect(Rect2(at + Vector2(x, y), Vector2.ONE), ink)
+		var has_fish := false
+		for p in bag.placed():
+			if bag.page_of(p.cell) == i and not Gear.is_gear(str(p.item)):
+				has_fish = true
+				break
+		if has_fish:
+			draw_rect(Rect2(r.end.x - 4.0, r.position.y + 2.0, 2, 2), ink)
 
 
 func _draw_piece(piece: Dictionary, origin: Vector2, picked: bool, dim := false) -> void:

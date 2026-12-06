@@ -18,12 +18,58 @@ extends RefCounted
 ## "cell": Vector2i (top-left of its box) or (-1, -1) in the hand,
 ## "data": Dictionary (the catch: quality, size, value; saved with it)}.
 var size := Vector2i(9, 9)
+## Tabs (issue #307): with page_rows > 0 the grid is tabs of that many rows
+## stacked, and a piece always sits inside one tab. 0: one plain grid.
+var page_rows := 0
 var pieces: Array[Dictionary] = []
 var _next_id := 1
 
 
-func _init(p_size := Vector2i(9, 9)) -> void:
+func _init(p_size := Vector2i(9, 9), p_page_rows := 0) -> void:
 	size = p_size
+	page_rows = p_page_rows
+
+
+## How many tabs (1 for a plain grid).
+func pages() -> int:
+	return maxi(1, ceili(float(size.y) / page_rows)) if page_rows > 0 else 1
+
+
+## The rows one tab shows (the whole grid when it isn't in tabs).
+func rows_per_page() -> int:
+	return page_rows if page_rows > 0 else size.y
+
+
+## The tab a cell is in (0 for a plain grid).
+func page_of(cell: Vector2i) -> int:
+	return cell.y / page_rows if page_rows > 0 and cell.y >= 0 else 0
+
+
+## Cells used in one tab, and its size in cells.
+func used_in_page(page: int) -> int:
+	var n := 0
+	for p in placed():
+		if page_of(p.cell) == page:
+			n += cells_of(p).size()
+	return n
+
+
+func cells_per_page() -> int:
+	return size.x * rows_per_page()
+
+
+## The first spot in tab `page` where `piece` fits, trying each turn from
+## the one it has; sets its turn and returns the cell, or (-1, -1).
+func first_fit_in(piece: Dictionary, page: int) -> Vector2i:
+	var start := int(piece.rot)
+	for t in 4:
+		var turns := posmod(start + t, 4)
+		for y in range(page * rows_per_page(), mini(size.y, (page + 1) * rows_per_page())):
+			for x in size.x:
+				if fits(piece, Vector2i(x, y), turns):
+					piece.rot = turns
+					return Vector2i(x, y)
+	return Vector2i(-1, -1)
 
 
 ## The cells a shape takes, from rows of text ("X" = a cell, anything else
@@ -78,12 +124,15 @@ func cells_of(piece: Dictionary) -> Array[Vector2i]:
 
 
 ## True if `piece` (turned `turns` times) fits with its box's top-left at
-## `cell`: inside the grid, and not on any other placed piece.
+## `cell`: inside the grid, inside one tab, and not on any other placed piece.
 func fits(piece: Dictionary, cell: Vector2i, turns := -1) -> bool:
 	var taken := _taken(int(piece.id))
+	var page := page_of(cell)
 	for c in turned(shape_of(str(piece.item)), int(piece.rot) if turns < 0 else turns):
 		var at: Vector2i = cell + c
 		if at.x < 0 or at.y < 0 or at.x >= size.x or at.y >= size.y or taken.has(at):
+			return false
+		if page_rows > 0 and at.y / page_rows != page:
 			return false
 	return true
 
@@ -191,14 +240,18 @@ func to_dict() -> Dictionary:
 		if not (p.get("data", {}) as Dictionary).is_empty():
 			d["data"] = p.data
 		out.append(d)
-	return {"size": [size.x, size.y], "pieces": out}
+	var d := {"size": [size.x, size.y], "pieces": out}
+	if page_rows > 0:
+		d["page"] = page_rows
+	return d
 
 
 ## Rebuilds a backpack from to_dict(). Pieces that no longer fit (a smaller
-## backpack, a changed shape) go back to the hand rather than vanish.
+## backpack, a changed shape, a piece across two tabs from before tabs) go
+## back to the hand rather than vanish.
 static func from_dict(data: Dictionary, fallback_size := Vector2i(9, 9)) -> Backpack:
 	var s: Array = data.get("size", [fallback_size.x, fallback_size.y]) if typeof(data.get("size")) == TYPE_ARRAY else [fallback_size.x, fallback_size.y]
-	var bag := Backpack.new(Vector2i(clampi(int(s[0]), 1, 30), clampi(int(s[1]), 1, 30)))
+	var bag := Backpack.new(Vector2i(clampi(int(s[0]), 1, 30), clampi(int(s[1]), 1, 60)), clampi(int(data.get("page", 0)), 0, 30))
 	var list: Variant = data.get("pieces", [])
 	if typeof(list) != TYPE_ARRAY:
 		return bag

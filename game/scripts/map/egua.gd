@@ -3,7 +3,7 @@ extends RefCounted
 ## Sinoi's Egua (issue #279; game/data/eguas.json): a child or an adult Egua,
 ## bought at a market (the lore's price at Forway's and the kingdoms'
 ## stables, a bit more elsewhere). It cuts every trip's fare, adds saddlebag
-## rows to his backpack, makes trouble on the road less likely, gives road
+## tabs to his backpack, makes trouble on the road less likely, gives road
 ## escapes a head start, and costs a pearl a night to keep. One at a time,
 ## in save.play.egua ({"kind": "child"} or {}).
 ##
@@ -46,12 +46,18 @@ static func owns(save: Dictionary) -> bool:
 	return kind(save) != ""
 
 
-## The saddlebag rows his Egua adds to the backpack (0 with none).
-static func rows(play: Dictionary) -> int:
+## The saddlebag tabs his Egua adds to the backpack (0 with none): one for
+## a child, two for an adult (issue #307).
+static func tabs(play: Dictionary) -> int:
 	var e: Variant = play.get("egua", {})
 	if typeof(e) != TYPE_DICTIONARY:
 		return 0
-	return int(entry(str((e as Dictionary).get("kind", ""))).get("rows", 0))
+	return int(entry(str((e as Dictionary).get("kind", ""))).get("tabs", 0))
+
+
+## Those tabs as rows of the backpack's grid (a tab is Bags.tab_size().y rows).
+static func rows(play: Dictionary) -> int:
+	return tabs(play) * Bags.tab_size().y
 
 
 ## What every trip's fare is multiplied by (1 with no Egua).
@@ -105,7 +111,7 @@ static func offers(save: Dictionary) -> Array:
 
 
 ## Gives him an Egua of `kind_id` (bought, or found on the road): his
-## backpack grows by its rows.
+## backpack grows by its tabs.
 static func give(save: Dictionary, kind_id: String) -> void:
 	save.play["egua"] = {"kind": kind_id}
 	var bag := Bags.backpack(save.play)   # sized with the new saddlebags

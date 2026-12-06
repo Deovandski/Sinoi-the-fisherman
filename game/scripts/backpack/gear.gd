@@ -252,7 +252,7 @@ static func fit_in(bag: Backpack, id: String) -> bool:
 ## It goes upright in the last column when it fits there, so the rest of the
 ## backpack stays one block for fish.
 static func starting_backpack(size: Vector2i) -> Dictionary:
-	var bag := Backpack.new(size)
+	var bag := Backpack.new(size, Bags.tab_size().y)
 	var id := str(starter().get("id", "rod_light_pearl"))
 	var piece := bag.add_to_hand(id)
 	if not bag.place(piece, Vector2i(size.x - 1, 0)):

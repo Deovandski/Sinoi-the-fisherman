@@ -60,6 +60,10 @@ func _init() -> void:
 	_check(str(other.data.location) == "Sanbi", "an older save starts at Sanbi")
 	_check(other.data.play.intro_seen == false, "an older save gets the play section")
 	_check(int(other.data.play.progress.level) == 1, "an older save starts at level 1")
+	# Version 36 (issue #307): the backpack in tabs, and the tabs' colours.
+	var v36: Dictionary = SaveManagerScript.new().default_data()
+	_check(typeof(v36.play.get("tab_colors")) == TYPE_ARRAY, "a new save has the tabs' colours")
+	_check(int(v36.play.backpack.get("page", 0)) == 4, "and its backpack is in 4-row tabs")
 
 	_check(typeof(SaveManagerScript.new().default_data().playtest.get("backpack")) == TYPE_DICTIONARY, "the backpack test has a place in the save")
 	# Playtest results survive a round trip.

@@ -1,14 +1,17 @@
 class_name Bags
 extends RefCounted
 ## The play backpacks (issue #192, docs/white-paper/08-backpack.md): Sinoi
-## starts with the first in game/data/backpack.json "bags" (7 x 4, room for 4
-## Sanbi and the starter rod), and every market sells the better ones. Which one he has is
-## play.bag in the save; its size is the play backpack's size.
+## starts with the first in game/data/backpack.json "bags" (one 7 x 4 tab, room
+## for 4 Sanbi and the starter rod), and every market sells the better ones.
+## Which one he has is play.bag in the save. A bag is a number of tabs (issue
+## #307), each always the same size ("tab"); the play backpack is the tabs
+## stacked (7 x 4 per tab), and a piece always sits inside one tab.
 ##
 ##   var bag := Bags.backpack(SaveManager.data.play)   # the Backpack, sized to his bag
 ##   Bags.buy(SaveManager.data, "canvas")          # pays and swaps, keeping every fish
 
 static var _bags: Array = []
+static var _tab := Vector2i(7, 4)
 
 
 static func all() -> Array:
@@ -18,9 +21,28 @@ static func all() -> Array:
 			var parsed: Variant = JSON.parse_string(f.get_as_text())
 			if typeof(parsed) == TYPE_DICTIONARY:
 				_bags = parsed.get("bags", [])
+				var t: Variant = parsed.get("tab", [7, 4])
+				if typeof(t) == TYPE_ARRAY and (t as Array).size() == 2:
+					_tab = Vector2i(int(t[0]), int(t[1]))
 		if _bags.is_empty():
-			_bags = [{"id": "woven", "name": "Woven backpack", "about": "", "size": [7, 4], "pearls": 0}]
+			_bags = [{"id": "woven", "name": "Woven backpack", "about": "", "tabs": 1, "pearls": 0}]
 	return _bags
+
+
+## One tab's size (columns x rows), the same for every bag (issue #307).
+static func tab_size() -> Vector2i:
+	all()
+	return _tab
+
+
+## How many tabs a bag has.
+static func tabs_of(bag: Dictionary) -> int:
+	return maxi(1, int(bag.get("tabs", 1)))
+
+
+## How many tabs Sinoi's backpack has: his bag's, plus his Egua's saddlebags.
+static func tabs(play: Dictionary) -> int:
+	return tabs_of(current(play)) + Egua.tabs(play)
 
 
 static func entry(id: String) -> Dictionary:
@@ -36,12 +58,14 @@ static func current(play: Dictionary) -> Dictionary:
 	return b if not b.is_empty() else all()[0]
 
 
+## A bag's size as one grid: its tabs stacked (issue #307).
 static func size_of(bag: Dictionary) -> Vector2i:
-	var s: Array = bag.get("size", [7, 4])
-	return Vector2i(int(s[0]), int(s[1]))
+	var t := tab_size()
+	return Vector2i(t.x, t.y * tabs_of(bag))
 
 
-## His backpack's size: the bag, plus his Egua's saddlebag rows (issue #279).
+## His backpack's size: the bag's tabs plus his Egua's saddlebag tabs
+## (issues #279, #307).
 static func size(play: Dictionary) -> Vector2i:
 	return size_of(current(play)) + Vector2i(0, Egua.rows(play))
 
@@ -64,6 +88,7 @@ static func backpack(play: Dictionary) -> Backpack:
 	var d: Dictionary = (saved as Dictionary).duplicate(true) if typeof(saved) == TYPE_DICTIONARY else {}
 	var s := size(play)
 	d["size"] = [s.x, s.y]
+	d["page"] = tab_size().y
 	return Backpack.from_dict(d, s)
 
 
@@ -83,5 +108,6 @@ static func buy(save: Dictionary, id: String) -> bool:
 	var d := bag.to_dict()
 	var s := size_of(b) + Vector2i(0, Egua.rows(play))
 	d["size"] = [s.x, s.y]
+	d["page"] = tab_size().y
 	play.backpack = Backpack.from_dict(d, s).to_dict()
 	return true

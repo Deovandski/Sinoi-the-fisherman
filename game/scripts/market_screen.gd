@@ -11,6 +11,11 @@ extends Control
 ## Holding anything explains it (issue #247), and the ? box next to "Your
 ## backpack" explains whatever is dragged into it: a fish's stats and price,
 ## or gear compared with what Sinoi carries (Explainers in ui/explainers.gd).
+##
+## The stalls, the counter, his backpack (one tab at a time, with its tab
+## bar: issue #307) and the Deal button are one sheet in the middle of the
+## screen, under the title and the hearts, the same as the fishing pack
+## (Deovandski, 2026-12-05: "Go with B … Like center on screen?").
 
 const CARD_TABS := ["bags", "eguas", "trinkets"]
 const TABS := ["fish", "rods", "reels", "tackle", "camps", "bags", "eguas", "trinkets"]
@@ -82,10 +87,34 @@ func _ready() -> void:
 	Explain.attach(_hearts_box, func() -> Dictionary:
 		return Explainers.hearts(tr(str(Travel.place(_place).get("name", _place))), Merchants.hearts(_save, _place), Merchants.town_chance(_save, _place)))
 
-	# The stalls, as icons (like the place pop-up's buttons).
+	# Space above the sheet, and as much below it: the sheet sits in the
+	# middle of what's left (issue #307).
+	var gap := Control.new()
+	gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	column.add_child(gap)
+	var sheet := PanelContainer.new()
+	var sheet_style := StyleBoxFlat.new()
+	sheet_style.bg_color = Color("1f1519")
+	sheet_style.border_color = Color("ffd166")
+	sheet_style.border_width_top = 1
+	sheet_style.border_width_bottom = 1
+	sheet_style.content_margin_top = 3
+	sheet_style.content_margin_bottom = 3
+	sheet.add_theme_stylebox_override("panel", sheet_style)
+	column.add_child(sheet)
+	var trade := VBoxContainer.new()
+	trade.add_theme_constant_override("separation", 3)
+	sheet.add_child(trade)
+	var gap_below := Control.new()
+	gap_below.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	gap_below.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	column.add_child(gap_below)
+
+	# The stalls, as icons (like the place pop-up's buttons), on the sheet.
 	var tabs := HBoxContainer.new()
 	tabs.add_theme_constant_override("separation", 1)
-	column.add_child(tabs)
+	trade.add_child(tabs)
 	var group := ButtonGroup.new()
 	for id in TABS:
 		if id == "trinkets" and Roundies.owned(_save).is_empty():
@@ -108,24 +137,17 @@ func _ready() -> void:
 		_tabs[id] = b
 		Explain.attach(b, func() -> Dictionary: return Explainers.stall(id))
 
-	# The space a small backpack leaves goes above the counter, so the grids
-	# and the Deal button sit near the thumbs.
-	var gap := Control.new()
-	gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	column.add_child(gap)
-
 	_head = HFlowContainer.new()
 	_head.add_theme_constant_override("h_separation", 3)
 	_head.add_theme_constant_override("v_separation", 2)
-	column.add_child(_head)
+	trade.add_child(_head)
 
 	_stall_view = _view()
-	column.add_child(_stall_view)
+	trade.add_child(_stall_view)
 	_cards_scroll = ScrollContainer.new()
 	_cards_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_cards_scroll.visible = false
-	column.add_child(_cards_scroll)
+	trade.add_child(_cards_scroll)
 	_cards = VBoxContainer.new()
 	_cards.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_cards.add_theme_constant_override("separation", 2)
@@ -133,7 +155,7 @@ func _ready() -> void:
 
 	var mid := HBoxContainer.new()
 	mid.add_theme_constant_override("separation", 3)
-	column.add_child(mid)
+	trade.add_child(mid)
 	var yours := UiParts.small_label(Color("9fc3d6"))
 	yours.text = tr("Your backpack")
 	yours.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -149,17 +171,23 @@ func _ready() -> void:
 	_help.pressed.connect(func(): ExplainDialog.show_for(self, Explainers.help_box()))
 	mid.add_child(_help)
 	_mine_view = _view()
-	column.add_child(_mine_view)
+	trade.add_child(_mine_view)
+	# His backpack's tabs (issue #307): their colours live in the save.
+	if typeof(_save.play.get("tab_colors")) != TYPE_ARRAY:
+		_save.play["tab_colors"] = []
+	_mine_view.tab_colors = _save.play.tab_colors
+	_mine_view.painted.connect(func(): SaveManager.save_local())
+	_mine_view.page_changed.connect(func(_p: int): _fit_cells())
 
 	_info = HBoxContainer.new()
 	_info.alignment = BoxContainer.ALIGNMENT_CENTER
 	_info.custom_minimum_size = Vector2(0, 11)
-	column.add_child(_info)
+	trade.add_child(_info)
 
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 3)
 	row.custom_minimum_size = Vector2(0, 22)
-	column.add_child(row)
+	trade.add_child(row)
 	_all = Button.new()
 	_all.text = tr("All fish")
 	_all.add_theme_font_size_override("font_size", 8)
@@ -237,16 +265,19 @@ func _explain(piece: Dictionary) -> void:
 ## Fits both grids on the screen: the biggest cell (16 px at most) that
 ## leaves room for everything else.
 func _fit_cells() -> void:
-	var rows := MarketCounter.ROWS + _counter.mine.size.y
+	# One tab of his backpack shows at a time (issue #307), under its tab bar.
+	var mine_rows := _counter.mine.rows_per_page()
+	var tab_bar := float(BackpackView.TAB_H) if _counter.mine.page_rows > 0 and _counter.mine.pages() > 1 else 0.0
+	var rows := MarketCounter.ROWS + mine_rows
 	var cols := maxi(_counter.mine.size.x, MarketCounter.ROWS)
 	var c := mini(BackpackView.CELL, floori((size.x - 10.0) / cols))
-	c = mini(c, floori((size.y - FIXED_H) / rows))
+	c = mini(c, floori((size.y - FIXED_H - tab_bar) / rows))
 	c = maxi(c, 8)
 	for v in [_stall_view, _mine_view]:
 		v.max_cell = c
 		v.queue_redraw()
 	_stall_view.custom_minimum_size = Vector2(0, MarketCounter.ROWS * c + 4)
-	_mine_view.custom_minimum_size = Vector2(0, _counter.mine.size.y * c + 4)
+	_mine_view.custom_minimum_size = Vector2(0, mine_rows * c + 4 + tab_bar)
 	_cards_scroll.custom_minimum_size = Vector2(0, MarketCounter.ROWS * c + 4)
 
 
@@ -280,8 +311,9 @@ func _tab_name(id: String) -> String:
 
 
 ## "9 x 8", kept in reading order in right-to-left languages.
-static func _size_text(s: Vector2i) -> String:
-	return "\u2066%d × %d\u2069" % [s.x, s.y]
+## "3 tabs" (issue #307: a backpack is its tabs, each 7 x 4).
+static func _tabs_text(n: int) -> String:
+	return TranslationServer.translate_plural("%d tab", "%d tabs", n) % n
 
 
 static func _tab_icon(id: String) -> Texture2D:
@@ -334,6 +366,13 @@ func _up(piece: Dictionary, cell := Vector2i(-1, -1), rot := -1) -> void:
 
 func _down(piece: Dictionary, cell := Vector2i(-1, -1), rot := -1) -> void:
 	_mine_view.show_ghost("", 0, Vector2.ZERO)
+	# A tap: into the tab he's looking at first (issue #307).
+	if cell.x < 0 and _counter.mine.page_rows > 0:
+		var probe := {"id": -1, "item": str(piece.item), "rot": int(piece.rot), "cell": Vector2i(-1, -1)}
+		var spot := _counter.mine.first_fit_in(probe, _mine_view.page)
+		if spot.x >= 0:
+			cell = spot
+			rot = int(probe.rot)
 	var why := _counter.move_down(piece, _tab, cell, rot)
 	_moved(why, piece)
 
@@ -463,11 +502,11 @@ func _build_cards() -> void:
 		child.queue_free()
 	if _tab == "bags":
 		var have := Bags.current(_save.play)
-		_cards.add_child(_card(_bag_pic(Bags.size_of(have)), "%s, %s" % [tr(str(have.name)), _size_text(Bags.size_of(have))], -1, tr("Yours"), false, Callable()))
+		_cards.add_child(_card(_bag_pic(Bags.tabs_of(have)), "%s, %s" % [tr(str(have.name)), _tabs_text(Bags.tabs_of(have))], -1, tr("Yours"), false, Callable()))
 		for b in Bags.better(_save.play):
-			var s := Bags.size_of(b)
+			var n := Bags.tabs_of(b)
 			var id := str(b.id)
-			_cards.add_child(_card(_bag_pic(s), "%s, %s" % [tr(str(b.name)), _size_text(s)], int(b.get("pearls", 0)), "", _counter.bag_id == id, func():
+			_cards.add_child(_card(_bag_pic(n), "%s, %s" % [tr(str(b.name)), _tabs_text(n)], int(b.get("pearls", 0)), "", _counter.bag_id == id, func():
 				var why := _counter.pick_bag(id)
 				if why != "":
 					_say(why, Color("e43b44"))
@@ -581,12 +620,17 @@ func _card(pic: Texture2D, words: String, price: int, note: String, picked: bool
 
 
 ## A backpack's grid, 2 px a cell, for its card.
-static func _bag_pic(s: Vector2i) -> Texture2D:
-	var img := Image.create(s.x * 3 + 1, s.y * 3 + 1, false, Image.FORMAT_RGBA8)
-	img.fill(Color("8b9bb4"))
-	for y in s.y:
-		for x in s.x:
-			img.fill_rect(Rect2i(x * 3 + 1, y * 3 + 1, 2, 2), Color("16324a"))
+## A backpack's picture: its tabs side by side, each a little 7 x 4 grid
+## of dots under a gold tab (issue #307).
+static func _bag_pic(tabs: int) -> Texture2D:
+	var t := Bags.tab_size()
+	var w := t.x + 2
+	var img := Image.create(tabs * (w + 1) - 1, t.y + 4, false, Image.FORMAT_RGBA8)
+	for i in tabs:
+		var x0 := i * (w + 1)
+		img.fill_rect(Rect2i(x0, 0, 4, 1), Color("ffd166"))   # its tab
+		img.fill_rect(Rect2i(x0, 1, w, t.y + 3), Color("8b9bb4"))
+		img.fill_rect(Rect2i(x0 + 1, 2, t.x, t.y + 1), Color("16324a"))
 	return ImageTexture.create_from_image(img)
 
 
