@@ -31,6 +31,10 @@
   "en": "What in Sinoi the Fisherman is made by people and what is made with AI (Claude): the world, art and design are human; much of the code, the placeholders and the translations are AI-assisted.",
   "t": "Sinoi the Fisherman में क्या इंसानों ने बनाया और क्या AI (Claude) से बना: दुनिया, कला और डिज़ाइन इंसानी हैं; कोड का बड़ा हिस्सा, प्लेसहोल्डर और अनुवाद AI की मदद से हैं।"
  },
+ "4cc62697f6bc": {
+  "en": "<strong>AI system:</strong> Claude, a large language model by Anthropic, used as an assistant with access to this repository and the #HusbandOutWorld repositories (from November 2026).<br>\n      <strong>Human contribution:</strong> the world, lore and characters; the series art; the game concept, requirements and design decisions; the repository's architecture and system design; direction, playtesting and approval of the work; final art (illustrator).<br>\n      <strong>AI contribution:</strong> market and technical research; drafting the white paper and the illustrator brief; writing the Godot project, tests, website and workflows; placeholder art, sounds and music; the website's translations.<br>\n      <strong>AI system (music):</strong> Suno, an AI music generator, used by Deovandski to make the soundtrack (from December 2026).<br>\n      <strong>Accountability:</strong> Deovandski Skibinski Junior.",
+  "t": "<strong>AI सिस्टम:</strong> Claude, Anthropic का एक बड़ा भाषा मॉडल, जिसे इस रिपॉज़िटरी और #HusbandOutWorld रिपॉज़िटरी तक पहुँच वाले सहायक के रूप में इस्तेमाल किया गया (नवंबर 2026 से)।<br>\n      <strong>इंसानी योगदान:</strong> दुनिया, लोर और किरदार; सीरीज़ की कला; गेम की परिकल्पना, ज़रूरतें और डिज़ाइन के फ़ैसले; रिपॉज़िटरी का आर्किटेक्चर और सिस्टम डिज़ाइन; काम की दिशा, प्लेटेस्टिंग और मंज़ूरी; अंतिम कला (चित्रकार)।<br>\n      <strong>AI का योगदान:</strong> बाज़ार और तकनीकी शोध; व्हाइट पेपर और चित्रकार ब्रीफ़ का मसौदा; Godot प्रोजेक्ट, टेस्ट, वेबसाइट और वर्कफ़्लो लिखना; अस्थायी कला, ध्वनियाँ और संगीत; वेबसाइट के अनुवाद।<br>\n      <strong>AI सिस्टम (संगीत):</strong> Suno, एक AI संगीत जनरेटर, जिसे Deovandski ने साउंडट्रैक बनाने के लिए इस्तेमाल किया (दिसंबर 2026 से)।<br>\n      <strong>जवाबदेही:</strong> Deovandski Skibinski Junior।"
+ },
  "57f5bd067927": {
   "en": "<strong>The world is human-made.</strong> The #HusbandOutWorld world, its lore, kingdoms, characters and names come from Deovandski Skibinski Junior. The series illustrations are by <strong>Mitsukiven</strong> and <strong>Feiourm</strong>.",
   "t": "<strong>दुनिया इंसान की बनाई है।</strong> #HusbandOutWorld की दुनिया, उसकी कथा, राज्य, किरदार और नाम Deovandski Skibinski Junior के हैं। सीरीज़ के चित्र <strong>Mitsukiven</strong> और <strong>Feiourm</strong> के हैं।"
@@ -38,6 +42,14 @@
  "5df12fb5d697": {
   "en": "The series art (Mitsukiven and Feiourm).",
   "t": "सीरीज़ की कला (Mitsukiven और Feiourm)।"
+ },
+ "770e85431ba8": {
+  "en": "<strong>Every decision, and why, is in the <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/tree/main/docs/white-paper\">white paper</a>.</strong> Its ideas log keeps every idea that was proposed, with who raised it, whether it was kept or cut, and the reason. Its research is credited to Deovandski and Claude: he brings the games and what he wants from them, and Claude looks them up.",
+  "t": "<strong>हर फ़ैसला, और क्यों, <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/tree/main/docs/white-paper\">व्हाइट पेपर</a> में है।</strong> इसका आइडिया लॉग हर प्रस्तावित आइडिया को रखता है: किसने दिया, रखा गया या हटाया गया, और क्यों। इसका शोध Deovandski और Claude के नाम है: वे गेम लाते हैं और बताते हैं कि उनसे क्या चाहिए, और Claude उन्हें खोजता है।"
+ },
+ "7d382eda0c83": {
+  "en": "<strong>The architecture and system design are human.</strong> Deovandski is the project's technical architect. He designed how the repository is organised and how the parts work together: the game, the website, the save format and its versions, the translations, the build and the deploy. He also set the rules they follow, such as one source for anything shown twice. Claude writes the code inside that design.",
+  "t": "<strong>आर्किटेक्चर और सिस्टम डिज़ाइन इंसानी हैं।</strong> Deovandski इस प्रोजेक्ट के तकनीकी आर्किटेक्ट हैं। उन्होंने तय किया कि रिपॉज़िटरी कैसे व्यवस्थित है और उसके हिस्से साथ कैसे काम करते हैं: गेम, वेबसाइट, सेव फ़ॉर्मेट और उसके संस्करण, अनुवाद, बिल्ड और डिप्लॉय। उन्होंने वे नियम भी तय किए जिन पर ये चलते हैं, जैसे दो जगह दिखने वाली हर चीज़ का एक ही स्रोत। Claude उसी डिज़ाइन के भीतर कोड लिखता है।"
  },
  "806d28bc3ac1": {
   "en": "The website's translations, marked as AI-translated.",
@@ -51,6 +63,10 @@
   "en": "The research, and the drafts of the white paper and the illustrator brief.",
   "t": "शोध, और व्हाइट पेपर और चित्रकार ब्रीफ़ के मसौदे।"
  },
+ "9493bd34e2c4": {
+  "en": "The architecture and system design: how the game, website, saves, translations and build fit together (Deovandski).",
+  "t": "आर्किटेक्चर और सिस्टम डिज़ाइन: गेम, वेबसाइट, सेव, अनुवाद और बिल्ड आपस में कैसे जुड़ते हैं (Deovandski)।"
+ },
  "975bed97af00": {
   "en": "AI Disclosure",
   "t": "AI प्रकटीकरण"
@@ -58,6 +74,10 @@
  "aff9c732ee00": {
   "en": "Attribution statement",
   "t": "श्रेय वक्तव्य"
+ },
+ "b843dc87be29": {
+  "en": "<strong>The game concept and design decisions are human.</strong> Deovandski set the concept (an active, touch-first fishing game in the world of Vraki), the rules (the Vraki months as the seasons and the time of day both changing which fish bite, moved by playing and never by the real clock; no idle play; free with no ads or purchases; the fish-naming method, and new fish written into the World Lore first) and every design decision recorded in the white paper (the fight box, one-to-two-finger play, the shadow pad and then the one box with an offset cursor, forgiveness settings, bait and tackle as the intended counter, the main loop, markets, loans, Hash fish, travel and the road, the backpack's tabs).",
+  "t": "<strong>गेम की परिकल्पना और डिज़ाइन के फ़ैसले इंसानी हैं।</strong> Deovandski ने परिकल्पना तय की (व्राकी की दुनिया में एक सक्रिय, टच-प्रथम मछली पकड़ने का गेम), नियम तय किए (व्राकी के महीने ही मौसम हैं, और मौसम व दिन का समय दोनों बदलते हैं कि कौन-सी मछली चारा पकड़ती है, दोनों खेलने से आगे बढ़ते हैं, असली घड़ी से कभी नहीं; कोई निष्क्रिय खेल नहीं; मुफ़्त, बिना विज्ञापन या ख़रीदारी के; मछलियों के नाम रखने का तरीक़ा, और नई मछलियाँ पहले वर्ल्ड लोर में लिखी जाएँ), और व्हाइट पेपर में दर्ज हर डिज़ाइन फ़ैसला (फ़ाइट बॉक्स, एक-से-दो उँगलियों से खेलना, शैडो पैड और फिर ऑफ़सेट कर्सर वाला एक बॉक्स, क्षमा सेटिंग्स, तय जवाब के रूप में चारा और टैकल, मुख्य लूप, बाज़ार, क़र्ज़, हैश मछलियाँ, यात्रा और रास्ता, बस्ते के टैब)।"
  },
  "b893b1ce5369": {
   "en": "<strong>The photos and series art on the game's Support us screen</strong> are Deovandski's own photo and the series' illustration, not AI.",
