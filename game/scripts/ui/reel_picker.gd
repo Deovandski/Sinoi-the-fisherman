@@ -49,6 +49,8 @@ var _dragged := false
 var _press_x := 0.0
 var _press_offset := 0.0
 var _tween: Tween
+var _fit_frame := -1   # the frame of the last fits, and how many (a loop guard)
+var _fits := 0
 
 
 func _init() -> void:
@@ -161,6 +163,17 @@ func _fit_height() -> void:
 	for p in _panels:
 		need = maxf(need, ceilf(p.get_combined_minimum_size().y))
 	if absf(need - card_height) < 0.5:
+		return
+	# A guard against a loop: if growing makes the reel narrower (a scroll
+	# bar appears) and shrinking makes it wider again, it would refit forever
+	# in one frame and freeze the game. After a few fits in a frame it only
+	# grows, which settles.
+	var now := Engine.get_process_frames()
+	if now != _fit_frame:
+		_fit_frame = now
+		_fits = 0
+	_fits += 1
+	if _fits > 3 and need < card_height:
 		return
 	card_height = need
 	custom_minimum_size.y = card_height + 5
