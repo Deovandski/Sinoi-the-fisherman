@@ -24,11 +24,7 @@ func _ready() -> void:
 	top.add_theme_constant_override("separation", 6)
 	add_child(top)
 	top.add_child(UiParts.back_button(tr("< Map"), func(): get_tree().change_scene_to_file("res://scenes/play_map.tscn")))
-	var title := Label.new()
-	title.text = tr("Sinoi")
-	title.add_theme_font_size_override("font_size", 10)
-	title.add_theme_color_override("font_color", Color("f3e3b3"))
-	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var title := UiParts.line(tr("Sinoi"), 10, Color("f3e3b3"))
 	top.add_child(title)
 	top.add_child(UiParts.small_button(tr("Journal"), func():
 		JournalBack.scene = "res://scenes/sinoi.tscn"

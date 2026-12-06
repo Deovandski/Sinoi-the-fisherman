@@ -167,6 +167,10 @@
   "en": "Saved to: ",
   "t": "保存先："
  },
+ "3988f3289e2e": {
+  "en": "Names, places, coins and canon fish are written by sound where the script differs (Chinese, Japanese, Korean, Arabic, Thai, Hindi) and kept as in English elsewhere, spelled the way the series' glossaries spell them. Arabic runs right to left, so every screen is checked mirrored.",
+  "t": "名前、場所、通貨、正典の魚は、文字が違う言語（中国語、日本語、韓国語、アラビア語、タイ語、ヒンディー語）では音で書き、それ以外では英語のままにし、シリーズの用語集どおりに綴ります。アラビア語は右から左なので、すべての画面を左右反転で確認します。"
+ },
  "3b1e9cfa9bd1": {
   "en": "A game made of data",
   "t": "データでできたゲーム"
@@ -234,6 +238,10 @@
  "5d11e9cb9aab": {
   "en": "under Deo's direction, one issue and one pull request at a time",
   "t": "Deo の指示のもと、issue 一つにプルリクエスト一つずつ"
+ },
+ "5de5ccbb4729": {
+  "en": "Every piece of text fits the narrowest phone in every language. A paragraph wraps; a title or a status line shrinks a size, then wraps; a button's words wrap and the button grows taller; a row of buttons flows onto a second line; and money in a sentence wraps with its coins. Nothing is cut short and nothing ends in \"...\". A test opens every screen and its pop-ups in every language at the narrowest width and fails the build when text runs off the screen or is cut. Why: on phones in Portuguese, Deo and his dad found text cut off and running past the edge, and leaving room for text 30% longer than English wasn't enough.",
+  "t": "どの言語でも、すべての文字がいちばん幅の狭いスマホに収まります。段落は折り返し、タイトルや状態の行は文字を一段ずつ小さくしてから折り返し、ボタンは文字が折り返して背が高くなり、並んだボタンは二段目に回り、文の中のお金はコインごと折り返します。途中で切れる文字も「...」で終わる文字もありません。テストがすべての言語で、いちばん狭い幅で、すべての画面とポップアップを開き、文字が画面からはみ出したり切れたりするとビルドを失敗させます。理由：ポルトガル語のスマホで、Deo と父親が、切れた文字や画面の端からはみ出す文字を見つけたからです。英語より 30% 長い文字のための余白を残すだけでは足りませんでした。"
  },
  "5ef669455d31": {
   "en": "Fixed first",
@@ -338,10 +346,6 @@
  "78c897d17abc": {
   "en": "grows the view to fill the rest of the screen",
   "t": "残りの画面いっぱいまで表示を広げる"
- },
- "79546b429dbb": {
-  "en": "the test scripts, then whole scenes: every screen opens, back goes back, going to the background saves, a new game starts right",
-  "t": "テストスクリプト、次にシーン全体：すべての画面が開く、戻るで戻れる、バックグラウンドへ行くと保存する、新しいゲームが正しく始まる"
  },
  "7b249d4276bb": {
   "en": "tr()",
@@ -567,6 +571,10 @@
   "en": "Fonts cut to fit",
   "t": "フォントを必要な分だけに"
  },
+ "c257a7afdd70": {
+  "en": "the test scripts, then whole scenes: every screen opens, back goes back, going to the background saves, a new game starts right, text fits in every language",
+  "t": "テストスクリプト、次にシーン全体：すべての画面が開く、戻るで戻れる、バックグラウンドへ行くと保存する、新しいゲームが正しく始まる、どの言語でも文字が収まる"
+ },
  "c264df20f962": {
   "en": "The offline app",
   "t": "オフラインアプリ"
@@ -683,10 +691,6 @@
   "en": "the only text anyone edits by hand",
   "t": "人の手で編集する唯一の文章"
  },
- "de0094b728ce": {
-  "en": "every screen opens with no script error; back goes back; the background saves and mutes; a new game starts with 25 pearls",
-  "t": "どの画面もスクリプトエラーなしで開く。戻るで戻れる。バックグラウンドで保存と消音。新しいゲームは25パールで始まる"
- },
  "dfedc748a2db": {
   "en": "All green?",
   "t": "全部グリーン？"
@@ -707,10 +711,6 @@
   "en": "Tests and checks",
   "t": "テストとチェック"
  },
- "e3054fc25e01": {
-  "en": "Names, places, coins and canon fish are written by sound where the script differs (Chinese, Japanese, Korean, Arabic, Thai, Hindi) and kept as in English elsewhere, spelled the way the series' glossaries spell them. Arabic runs right to left, so every screen is checked mirrored, and German, the longest, is the one that shows where text gets clipped.",
-  "t": "名前、場所、通貨、正典の魚は、文字が違う言語（中国語、日本語、韓国語、アラビア語、タイ語、ヒンディー語）では音で書き、それ以外では英語のままにし、シリーズの用語集どおりに綴ります。アラビア語は右から左なのですべての画面を左右反転で確認し、いちばん長くなるドイツ語で文字が切れる場所を見つけます。"
- },
  "e336e2415cd5": {
   "en": "No framework and nothing to build for the pages themselves. The parts every page shares (header, footer, loading screen, Install app) live once in <code translate=\"no\">tools/site_parts/</code>, and a script writes them into each page.",
   "t": "フレームワークなし、ページ自体のビルドもなし。すべてのページに共通の部品（ヘッダー、フッター、読み込み画面、アプリのインストール）は <code translate=\"no\">tools/site_parts/</code> に一度だけ置き、スクリプトが各ページに書き込みます。"
@@ -730,6 +730,10 @@
  "e8e478014a50": {
   "en": "a short map of the site, written by hand",
   "t": "サイトの短い地図、手書き"
+ },
+ "ea416cb05377": {
+  "en": "every screen opens with no script error; back goes back; the background saves and mutes; a new game starts with 25 pearls; text fits the narrowest phone in every language",
+  "t": "どの画面もスクリプトエラーなしで開く。戻るで戻れる。バックグラウンドで保存と消音。新しいゲームは25パールで始まる。どの言語でも文字がいちばん狭いスマホに収まる"
  },
  "eaa1cc8a9ae3": {
   "en": "Research by Deovandski and Claude",

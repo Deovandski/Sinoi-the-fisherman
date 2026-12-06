@@ -1,22 +1,63 @@
 class_name UiParts
 extends RefCounted
-## Small placeholder UI pieces shared by the test screens.
+## Small UI pieces shared by the screens.
+##
+## Text comes in three kinds (issue #346), each made here, so every language
+## fits on the narrowest phone (tests/text_fit.tscn checks it):
+## - Paragraph (`paragraph`): descriptions, hints, notices. Always wraps at the
+##   width it's given; never sets a width of its own.
+## - Line (`line`, a FitLabel): titles, headers, status lines. Shrinks a font
+##   size at a time (never below 6), then wraps to a second line.
+## - Button (`button`, `small_button`, `back_button`, a FitButton): one line
+##   when there's room; otherwise the caption wraps and the button grows taller.
+## Never cut text (clip_text) or end it in "...". Two or more buttons side by
+## side go in a `flow_row`, which wraps onto a second line when they don't fit.
+## Money in text: Money.text() and Money.button(), which wrap the same way.
 
-static func small_button(label: String, action: Callable) -> Button:
-	var b := Button.new()
-	b.text = label
-	b.add_theme_font_size_override("font_size", 7)
-	b.focus_mode = Control.FOCUS_NONE
+
+## Paragraph: wraps at the width its container gives it.
+static func paragraph(text: String, size := 7, color := Color("c9dbe4")) -> Label:
+	var l := Label.new()
+	l.text = text
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	l.add_theme_font_size_override("font_size", size)
+	l.add_theme_color_override("font_color", color)
+	return l
+
+
+## Line: shrinks, then wraps (FitLabel). Fills its row's spare width.
+static func line(text: String, size := 8, color := Color("eef6fa")) -> FitLabel:
+	return FitLabel.new(text, size, color)
+
+
+## Button: one line when there's room, wraps and grows taller when there isn't.
+static func button(label: String, action: Callable, size := 8) -> FitButton:
+	var b := FitButton.new(label, size)
 	b.pressed.connect(action)
 	return b
+
+
+static func small_button(label: String, action: Callable) -> FitButton:
+	return button(label, action, 7)
+
+
+## A row of buttons (or chips) that wraps onto a second line when they don't
+## fit, instead of pushing past the screen's edge.
+static func flow_row(gap := 3, centred := false) -> HFlowContainer:
+	var row := HFlowContainer.new()
+	row.add_theme_constant_override("h_separation", gap)
+	row.add_theme_constant_override("v_separation", 2)
+	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	if centred:
+		row.alignment = FlowContainer.ALIGNMENT_CENTER
+	return row
 
 
 ## A small button that steps through the seasons (Debug screens, issue
 ## #173): shows the season's icon and name, and calls `changed(season)`.
 static func season_button(start: String, changed: Callable) -> Button:
-	var b := Button.new()
-	b.add_theme_font_size_override("font_size", 7)
-	b.focus_mode = Control.FOCUS_NONE
+	var b := FitButton.new("", 7)
 	var show := func(season: String) -> void:
 		b.set_meta("season", season)
 		b.text = Seasons.label(season)
@@ -33,7 +74,7 @@ static func season_button(start: String, changed: Callable) -> Button:
 ## A screen's back button ("< Home", "< Map", "< Back"). It's in the
 ## "back_button" group, so Android's back and the browser's back press it
 ## (BackNav, issue #108).
-static func back_button(label: String, action: Callable) -> Button:
+static func back_button(label: String, action: Callable) -> FitButton:
 	var b := small_button(label, action)
 	b.add_to_group("back_button")
 	return b
@@ -44,18 +85,17 @@ static func picker(names: PackedStringArray, on_pick: Callable) -> OptionButton:
 	var p := OptionButton.new()
 	p.focus_mode = Control.FOCUS_NONE
 	p.fit_to_longest_item = false
-	p.clip_text = true
+	# A long name wraps onto two lines (issue #346), never cut.
+	p.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	for n in names:
 		p.add_item(n)
 	p.item_selected.connect(on_pick)
 	return p
 
 
-static func small_label(color := Color("c9dbe4")) -> Label:
-	var l := Label.new()
-	l.add_theme_font_size_override("font_size", 7)
-	l.add_theme_color_override("font_color", color)
-	return l
+## A small Line (7), filled in later: `l.text = ...`.
+static func small_label(color := Color("c9dbe4")) -> FitLabel:
+	return line("", 7, color)
 
 
 ## The row under the picker: Back, a stats label (returned) and Copy.
@@ -70,8 +110,6 @@ static func status_row(parent: Control, y: float, on_copy: Callable) -> Label:
 	parent.add_child(row)
 	row.add_child(back_button(TranslationServer.translate("< Back"), func(): parent.get_tree().change_scene_to_file("res://scenes/debug.tscn")))
 	var stats := small_label()
-	stats.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	stats.clip_text = true
 	row.add_child(stats)
 	row.add_child(small_button(TranslationServer.translate("Copy"), on_copy))
 	return stats
@@ -96,11 +134,10 @@ static func icon_tile(icon: Texture2D, caption: String, tooltip: String, action:
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
 	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	inside.add_child(pic)
-	var word := Label.new()
-	word.text = caption
-	word.add_theme_font_size_override("font_size", 6)
+	# The caption shrinks, then wraps to two lines (issue #346); the tile
+	# grows to fit it, and its row gives every tile the same height.
+	var word := line(caption, 6, Color("eef6fa"))
 	word.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	word.clip_text = true
 	word.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	inside.add_child(word)
 	if under != null:
@@ -108,6 +145,13 @@ static func icon_tile(icon: Texture2D, caption: String, tooltip: String, action:
 		under.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		inside.add_child(under)
 	b.add_child(inside)
+	var base := b.custom_minimum_size
+	var grow := func() -> void:
+		if is_instance_valid(b) and is_instance_valid(inside):
+			var need := inside.get_combined_minimum_size()
+			b.custom_minimum_size = Vector2(maxf(base.x, need.x + 2.0), maxf(base.y, need.y + 2.0))
+	inside.minimum_size_changed.connect(grow)
+	word.minimum_size_changed.connect(grow)
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b.focus_mode = Control.FOCUS_NONE
 	b.tooltip_text = tooltip

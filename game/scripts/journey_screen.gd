@@ -79,11 +79,7 @@ func _ready() -> void:
 	top.offset_top = 2
 	top.offset_bottom = 14
 	add_child(top)
-	_title = Label.new()
-	_title.add_theme_font_size_override("font_size", 9)
-	_title.add_theme_color_override("font_color", Color("f3e3b3"))
-	_title.clip_text = true
-	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_title = UiParts.line("", 9, Color("f3e3b3"))
 	top.add_child(_title)
 	top.add_child(Money.new(int(_save.get("pearls", 0)), 7, Color("ffd166")))
 
@@ -105,11 +101,8 @@ func _ready() -> void:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 3)
 	bottom.add_child(row)
-	_turn = Button.new()
-	_turn.focus_mode = Control.FOCUS_NONE
-	_turn.add_theme_font_size_override("font_size", 8)
+	_turn = FitButton.new("", 8)
 	_turn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_turn.clip_text = true
 	_turn.pressed.connect(_turn_round)
 	row.add_child(_turn)
 	_hurry = Button.new()
@@ -493,7 +486,7 @@ func _arrive() -> void:
 func _say(text: String, color := Color("c0cbdc"), keep := false) -> void:
 	if not keep:
 		_clear_note()
-	var l := UiParts.small_label(color)
+	var l := UiParts.paragraph("", 7, color)
 	l.text = text
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.custom_minimum_size = Vector2(size.x - 12, 0)

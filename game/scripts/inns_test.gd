@@ -25,10 +25,7 @@ func _ready() -> void:
 	top.add_theme_constant_override("separation", 6)
 	add_child(top)
 	top.add_child(UiParts.back_button(tr("< Back"), func(): get_tree().change_scene_to_file("res://scenes/debug.tscn")))
-	var title := Label.new()
-	title.text = tr("Inns: where they are")
-	title.add_theme_font_size_override("font_size", 9)
-	title.add_theme_color_override("font_color", Color("f3e3b3"))
+	var title := UiParts.line(tr("Inns: where they are"), 9, Color("f3e3b3"))
 	top.add_child(title)
 
 	_map = MapView.new()
@@ -47,7 +44,7 @@ func _ready() -> void:
 	_said.offset_right = -3
 	_said.offset_top = 1
 	_said.offset_bottom = 11
-	_said.clip_text = true
+	_said.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_said.text = tr("Press an inn to see it on the map.")
 	add_child(_said)
 
@@ -95,20 +92,13 @@ func _center_on_home() -> void:
 
 
 func _heading(text: String) -> Label:
-	var l := Label.new()
-	l.text = text
-	l.add_theme_font_size_override("font_size", 8)
-	l.add_theme_color_override("font_color", Color("9fc3d6"))
+	var l := UiParts.line(text, 8, Color("9fc3d6"))
 	return l
 
 
 func _entry(text: String, todo: bool, on_press: Callable) -> Button:
-	var b := Button.new()
-	b.text = text
+	var b := FitButton.new(text, 7)
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	b.clip_text = true
-	b.focus_mode = Control.FOCUS_NONE
-	b.add_theme_font_size_override("font_size", 7)
 	b.custom_minimum_size = Vector2(0, 13)
 	if todo:
 		b.add_theme_color_override("font_color", Color("e4a672"))

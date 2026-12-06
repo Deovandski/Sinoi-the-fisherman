@@ -7,7 +7,7 @@ extends HBoxContainer
 ##
 ##   var m := Money.new(130)                       # 2 amethyst, 30 pearl
 ##   row.add_child(m)
-##   row.add_child(Money.text(tr("Travel: %s"), [25]))          # words + money
+##   row.add_child(Money.text(tr("Travel: %s"), [25]))          # words + money (MoneyText)
 ##   box.add_child(Money.button(tr("Go fishing: %s"), [5], _go))  # a button
 ##
 ## Amounts are in pearls (the save counts pearls); data/balls.json says what
@@ -93,30 +93,16 @@ static func ball_name(ball: String) -> String:
 
 ## Words with money in them: each "%s" in `format` becomes the next amount.
 ## Format any other numbers first (tr("%s, catches: %d") % ["%s", n]).
-static func text(format: String, amounts: Array, p_font_size := 8, p_color := Color("eef6fa"), p_interactive := true) -> HBoxContainer:
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 2)
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.mouse_filter = Control.MOUSE_FILTER_IGNORE if not p_interactive else Control.MOUSE_FILTER_PASS
-	var parts := format.split("%s")
-	for i in parts.size():
-		if parts[i].strip_edges() != "":
-			var label := Label.new()
-			label.text = parts[i].strip_edges()
-			label.add_theme_font_size_override("font_size", p_font_size)
-			label.add_theme_color_override("font_color", p_color)
-			label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			row.add_child(label)
-		if i < parts.size() - 1:
-			var m := Money.new(int(amounts[i]) if i < amounts.size() else 0, p_font_size, p_color)
-			m.interactive = p_interactive
-			row.add_child(m)
-	return row
+## One rich text label that wraps between words (MoneyText, issue #346).
+static func text(format: String, amounts: Array, p_font_size := 8, p_color := Color("eef6fa"), p_interactive := true) -> MoneyText:
+	return MoneyText.new(format, amounts, p_font_size, p_color, p_interactive)
 
 
-## A button whose label has money in it ("Travel: %s"). It fades when disabled.
+## A button whose label has money in it ("Travel: %s"). It fades when
+## disabled. Like every button it's one line when there's room, and wraps
+## and grows taller when there isn't (issue #346).
 static func button(format: String, amounts: Array, on_press: Callable, p_font_size := 8) -> Button:
-	var b := Button.new()
+	var b := FitButton.new("", p_font_size)
 	b.custom_minimum_size = Vector2(0, 16)
 	b.pressed.connect(on_press)
 	b.set_meta("money_font", p_font_size)
@@ -132,13 +118,16 @@ static func relabel(b: Button, format: String, amounts: Array) -> void:
 		if is_instance_valid(old):
 			b.remove_child(old)
 			old.queue_free()
-	var row := text(format, amounts, int(b.get_meta("money_font", 8)), Color("eef6fa"), false)
-	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	b.add_child(row)
-	b.set_meta("money_row", row)
-	# Measured once it's on screen: before that the theme's font isn't known
-	# and the width comes out far too big.
-	row.minimum_size_changed.connect(_fit.bind(b))
+	var words := text(format, amounts, int(b.get_meta("money_font", 8)), Color("eef6fa"), false)
+	words.set_anchors_preset(Control.PRESET_HCENTER_WIDE)
+	words.offset_left = 4
+	words.offset_right = -4
+	b.add_child(words)
+	b.set_meta("money_row", words)
+	b.set_meta("money_format", [format, amounts])
+	words.minimum_size_changed.connect(_fit.bind(b))
+	words.resized.connect(_fit.bind(b))
+	b.resized.connect(_fit.bind(b))
 	_fit.call_deferred(b)
 	if not b.has_meta("money_fades"):
 		b.set_meta("money_fades", true)
@@ -153,20 +142,52 @@ static func plain(b: Button, words: String) -> void:
 			b.remove_child(old)
 			old.queue_free()
 		b.remove_meta("money_row")
+	b.custom_minimum_size.x = 0
 	b.text = words
 
 
-## Untyped on purpose: a deferred call can arrive after the button is freed
-## (a screen rebuilt in the same frame), and a typed argument errors then.
+## Sizes a money button around its words: one line when the screen has room,
+## never wider than the screen, taller when the words wrap. Untyped on
+## purpose: a deferred call can arrive after the button is freed (a screen
+## rebuilt in the same frame), and a typed argument errors then.
 static func _fit(target: Variant) -> void:
 	if not is_instance_valid(target) or not target is Button:
 		return
 	var b := target as Button
 	# has_meta first: Godot reads get_meta(name, null) as "no default" and
 	# prints an error when it's missing (issue #309).
-	var row: Variant = b.get_meta("money_row") if b.has_meta("money_row") else null
-	if row is Control and is_instance_valid(row) and (row as Control).is_inside_tree():
-		b.custom_minimum_size.x = (row as Control).get_combined_minimum_size().x + 10.0
+	var words: Variant = b.get_meta("money_row") if b.has_meta("money_row") else null
+	if not (words is MoneyText) or not is_instance_valid(words) or not (words as Control).is_inside_tree():
+		return
+	var rt := words as MoneyText
+	var room := b.get_viewport_rect().size.x - FitButton.MARGIN
+	var one_line := _one_line_width(rt) + 10.0
+	var want_w := minf(one_line, room)
+	if not is_equal_approx(b.custom_minimum_size.x, want_w):
+		b.custom_minimum_size.x = want_w
+	var h := maxf(16.0, rt.get_content_height() + 6.0)
+	if not is_equal_approx(b.custom_minimum_size.y, h):
+		b.custom_minimum_size.y = h
+	rt.offset_top = -rt.get_content_height() / 2.0
+	rt.offset_bottom = rt.get_content_height() / 2.0
+	rt.anchor_top = 0.5
+	rt.anchor_bottom = 0.5
+
+
+## How wide a MoneyText is on one line.
+static func _one_line_width(rt: MoneyText) -> float:
+	var font := rt.get_theme_font("normal_font")
+	var w := 0.0
+	var parts := rt.format.split("%s")
+	for i in parts.size():
+		w += font.get_string_size(parts[i], HORIZONTAL_ALIGNMENT_LEFT, -1, rt.font_size).x
+		if i < parts.size() - 1:
+			var pieces := split(int(rt.amounts[i]) if i < rt.amounts.size() else 0)
+			for p in pieces.size():
+				if p > 0:
+					w += font.get_string_size(" ", HORIZONTAL_ALIGNMENT_LEFT, -1, rt.font_size).x
+				w += font.get_string_size(str(pieces[p][0]), HORIZONTAL_ALIGNMENT_LEFT, -1, rt.font_size).x + ICON
+	return ceilf(w)
 
 
 static func _fade(b: Button) -> void:

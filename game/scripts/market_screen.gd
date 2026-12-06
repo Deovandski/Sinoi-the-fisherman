@@ -67,12 +67,7 @@ func _ready() -> void:
 	column.add_child(top)
 	if not Market.after_trip:
 		top.add_child(UiParts.back_button(tr("< Map"), _to_map))
-	var title := Label.new()
-	title.text = tr("%s market") % tr(str(Travel.place(_place).get("name", _place)))
-	title.add_theme_font_size_override("font_size", 10)
-	title.add_theme_color_override("font_color", Color("f3e3b3"))
-	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	title.clip_text = true
+	var title := UiParts.line(tr("%s market") % tr(str(Travel.place(_place).get("name", _place))), 10, Color("f3e3b3"))
 	top.add_child(title)
 	_purse = Money.new(0, 8, Color("ffd166"))
 	top.add_child(_purse)
@@ -455,7 +450,6 @@ func _say(text: String, color := Color("c0cbdc")) -> void:
 	_clear_info()
 	var label := UiParts.small_label(color)
 	label.text = text
-	label.clip_text = true
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_info.add_child(label)
@@ -577,7 +571,7 @@ func _build_egua_cards() -> void:
 		var id := str(k.id)
 		var note := tr("Stable") if Egua.is_stable(_place) else ""
 		_cards.add_child(_card(Egua.icon(id), tr(str(k.name)), Egua.price_at(_place, _counter.day, id), note, _counter.egua == id, on_pick.bind(id, tr(str(k.get("about", ""))))))
-	var line := UiParts.small_label(Color("c0cbdc"))
+	var line := UiParts.paragraph("", 7, Color("c0cbdc"))
 	line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	if have != "":
 		line.text = tr("A new Egua takes his old one in part payment.")
@@ -620,7 +614,6 @@ func _card(pic: Texture2D, words: String, price: int, note: String, picked: bool
 	row.add_child(icon)
 	var what := UiParts.small_label(Color("eef6fa"))
 	what.text = words
-	what.clip_text = true
 	what.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	what.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(what)

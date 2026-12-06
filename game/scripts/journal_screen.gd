@@ -30,10 +30,7 @@ func _ready() -> void:
 	top.add_theme_constant_override("separation", 6)
 	add_child(top)
 	top.add_child(UiParts.back_button(tr("< Back"), _back))
-	var title := Label.new()
-	title.text = tr("Journal")
-	title.add_theme_font_size_override("font_size", 10)
-	title.add_theme_color_override("font_color", Color("f3e3b3"))
+	var title := UiParts.line(tr("Journal"), 10, Color("f3e3b3"))
 	top.add_child(title)
 
 	var pages := SegmentSwitch.new([
@@ -178,7 +175,7 @@ func _card(fish: Dictionary, e: Dictionary, names: Array) -> Control:
 	column.add_child(_line(tr("Caught: %d   Best: %s") % [caught, quality.call("best_quality")]))
 	column.add_child(_line(tr("Biggest: %.1f cm (%s)") % [float(e.get("biggest_cm", 0.0)), quality.call("biggest_quality")]))
 	var payoff := Money.text(tr("Average payoff: %s"), [roundi(Journal.average_pearls(e))], 7, Color("c9dbe4"))
-	payoff.alignment = BoxContainer.ALIGNMENT_BEGIN
+	payoff.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	column.add_child(payoff)
 	column.add_child(_line(tr("First caught: %s") % str(e.get("first_caught_at", "")).left(10)))
 	if region != "":
@@ -200,12 +197,12 @@ func _card(fish: Dictionary, e: Dictionary, names: Array) -> Control:
 	return panel
 
 
+## A Line, or with `wrap` a Paragraph (the lore teaser), issue #346.
 func _line(text: String, color := Color("eef6fa"), wrap := false) -> Label:
+	if wrap:
+		return UiParts.paragraph(text, 7, color)
 	var l := UiParts.small_label(color)
 	l.text = text
-	if wrap:
-		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		l.custom_minimum_size = Vector2(150, 0)
 	return l
 
 

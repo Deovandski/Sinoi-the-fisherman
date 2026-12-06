@@ -106,10 +106,7 @@ func _tiles(choices: Array) -> GridContainer:
 		if price > 0:
 			under = Money.text("%s", [price], 6, Color("eef6fa"), false)
 		else:
-			var free := Label.new()
-			free.text = tr("Free")
-			free.add_theme_font_size_override("font_size", 6)
-			free.add_theme_color_override("font_color", Color("63c74d"))
+			var free := UiParts.line(tr("Free"), 6, Color("63c74d"))
 			under = free
 		var words := str(choice.get("text", ""))
 		var b := UiParts.icon_tile(choice.icon, str(choice.get("caption", words)), words, func(): chosen.emit(choice), under)

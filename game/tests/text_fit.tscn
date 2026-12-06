@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/text_fit.gd" id="1"]
+
+[node name="TextFit" type="Node"]
+script = ExtResource("1")

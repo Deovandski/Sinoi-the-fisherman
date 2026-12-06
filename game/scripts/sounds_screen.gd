@@ -57,10 +57,7 @@ func _ready() -> void:
 	top.add_theme_constant_override("separation", 6)
 	add_child(top)
 	top.add_child(UiParts.back_button(tr("< Back"), _back))
-	var title := Label.new()
-	title.text = tr("Music") if music else tr("Sound effects")
-	title.add_theme_font_size_override("font_size", 10)
-	title.add_theme_color_override("font_color", Color("f3e3b3"))
+	var title := UiParts.line(tr("Music") if music else tr("Sound effects"), 10, Color("f3e3b3"))
 	top.add_child(title)
 	# The note and the list share a column, so a note that wraps further in
 	# another language pushes the list down (issue #28); the note keeps clear
@@ -77,7 +74,7 @@ func _ready() -> void:
 	# The lights are on the right, or on the left in a right-to-left language.
 	note_box.add_theme_constant_override("margin_left" if is_layout_rtl() else "margin_right", 74)
 	column.add_child(note_box)
-	_note = UiParts.small_label(Color("9fc3d6"))
+	_note = UiParts.paragraph("", 7, Color("9fc3d6"))
 	_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	note_box.add_child(_note)
 	# The last sound played (issue #75), its rows named for this view.
@@ -119,10 +116,7 @@ func _ready() -> void:
 
 
 func _heading(text: String) -> void:
-	var l := Label.new()
-	l.text = text
-	l.add_theme_font_size_override("font_size", 8)
-	l.add_theme_color_override("font_color", Color("feae34"))
+	var l := UiParts.line(text, 8, Color("feae34"))
 	_list.add_child(l)
 
 

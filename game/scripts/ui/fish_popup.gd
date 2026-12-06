@@ -142,12 +142,12 @@ func build() -> void:
 		var range: Array = fish.get("pearls", [1, 1])
 		var lo := Market.price_today(save, {"fish": fish_id, "value": range[0]}, place)
 		var hi := Market.price_today(save, {"fish": fish_id, "value": range[range.size() - 1]}, place)
-		var line: Control
+		var line: MoneyText
 		if lo == hi:
 			line = Money.text(tr("Sells here today: %s"), [lo], 7, Color("ffd166"), false)
 		else:
 			line = Money.text(tr("Sells here today: %s to %s"), [lo, hi], 7, Color("ffd166"), false)
-		line.alignment = BoxContainer.ALIGNMENT_BEGIN
+		line.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		box.add_child(line)
 
 	# Journal and Close.
@@ -196,10 +196,7 @@ func _bubble(text: String) -> Control:
 	style.content_margin_bottom = 3
 	bubble.add_theme_stylebox_override("panel", style)
 	wrap.add_child(bubble)
-	var l := Label.new()
-	l.text = text
-	l.add_theme_font_size_override("font_size", 7)
-	l.add_theme_color_override("font_color", BUBBLE_TEXT)
+	var l := UiParts.paragraph(text, 7, BUBBLE_TEXT)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.custom_minimum_size = Vector2(W - 62, 0)
 	bubble.add_child(l)

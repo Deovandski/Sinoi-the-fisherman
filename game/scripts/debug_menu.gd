@@ -25,10 +25,7 @@ func _ready() -> void:
 	top.add_theme_constant_override("separation", 6)
 	add_child(top)
 	top.add_child(UiParts.back_button(tr("< Back"), func(): get_tree().change_scene_to_file("res://scenes/main.tscn")))
-	var title := Label.new()
-	title.text = tr("Debug")
-	title.add_theme_font_size_override("font_size", 10)
-	title.add_theme_color_override("font_color", Color("f3e3b3"))
+	var title := UiParts.line(tr("Debug"), 10, Color("f3e3b3"))
 	top.add_child(title)
 
 	var scroll := ScrollContainer.new()
@@ -101,7 +98,7 @@ func _ready() -> void:
 	if not OS.has_feature("web"):
 		tools.push_front(_button(tr("Paste save"), SaveManager.import_from_clipboard))
 	column.add_child(_row(tools))
-	_status = UiParts.small_label(Color("ffe08a"))
+	_status = UiParts.paragraph("", 7, Color("ffe08a"))
 	_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_status.custom_minimum_size = Vector2(164, 0)
@@ -110,10 +107,7 @@ func _ready() -> void:
 
 
 func _heading(text: String) -> Label:
-	var label := Label.new()
-	label.text = text
-	label.add_theme_font_size_override("font_size", 8)
-	label.add_theme_color_override("font_color", Color("9fc3d6"))
+	var label := UiParts.line(text, 8, Color("9fc3d6"))
 	return label
 
 
@@ -129,7 +123,7 @@ func _small(text: String, on_press: Callable) -> Button:
 
 
 func _label(text: String) -> Label:
-	var l := UiParts.small_label(Color("c0cbdc"))
+	var l := UiParts.paragraph("", 7, Color("c0cbdc"))
 	l.text = text
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.custom_minimum_size = Vector2(164, 0)

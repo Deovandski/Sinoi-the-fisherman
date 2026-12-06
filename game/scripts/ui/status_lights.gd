@@ -25,6 +25,7 @@ var state := "ai":
 var labels := {}:
 	set(value):
 		labels = value
+		update_minimum_size()
 		queue_redraw()
 var compact := false:
 	set(value):
@@ -64,8 +65,16 @@ static func label_of(s: String) -> String:
 	return TranslationServer.translate("AI")
 
 
+## Wide enough for its longest row at the smallest size (issue #346: text
+## is never cut or ended in "...").
 func _get_minimum_size() -> Vector2:
-	return Vector2(LED * 2 + 2, LED * 2 + 2) if compact else Vector2(70, ROW * 3 + 2)
+	if compact:
+		return Vector2(LED * 2 + 2, LED * 2 + 2)
+	var font := get_theme_default_font()
+	var widest := 0.0
+	for s in AssetStatus.STATES:
+		widest = maxf(widest, font.get_string_size(name_of(str(s)), HORIZONTAL_ALIGNMENT_LEFT, -1, FitLabel.MIN_SIZE).x)
+	return Vector2(maxf(70.0, ceilf(LED * 2 + 6 + widest + 1)), ROW * 3 + 2)
 
 
 func _draw() -> void:
@@ -79,11 +88,14 @@ func _draw() -> void:
 		var y := 1.0 + i * ROW + ROW / 2.0
 		_led(Vector2(LED + 2, y), COLORS[s], lit)
 		var c := Color("eef6fa") if lit else Color("5a6988")
-		# A label too long for the space ends in "…" (issue #28: German, Arabic).
+		# A label too long for the space shrinks a size (issue #346; German,
+		# Arabic, #28); the least width always fits it at the smallest.
+		var room := maxf(size.x - (LED * 2 + 6), 8.0)
+		var font_size := 7
+		if font.get_string_size(name_of(s), HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x > room:
+			font_size = FitLabel.MIN_SIZE
 		var line := TextLine.new()
-		line.add_string(name_of(s), font, 7)
-		line.width = maxf(size.x - (LED * 2 + 6), 8.0)
-		line.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		line.add_string(name_of(s), font, font_size)
 		line.draw(get_canvas_item(), Vector2(LED * 2 + 6, y - line.get_size().y / 2.0), c)
 
 

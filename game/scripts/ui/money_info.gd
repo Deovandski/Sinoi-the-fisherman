@@ -121,10 +121,7 @@ func _center(panel: Control) -> void:
 
 
 func _label(text: String, c: Color) -> Label:
-	var l := Label.new()
-	l.text = text
-	l.add_theme_font_size_override("font_size", 7)
-	l.add_theme_color_override("font_color", c)
+	var l := UiParts.line(text, 7, c)
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return l
 

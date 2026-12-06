@@ -167,6 +167,10 @@
   "en": "Saved to: ",
   "t": "Disimpan ke:"
  },
+ "3988f3289e2e": {
+  "en": "Names, places, coins and canon fish are written by sound where the script differs (Chinese, Japanese, Korean, Arabic, Thai, Hindi) and kept as in English elsewhere, spelled the way the series' glossaries spell them. Arabic runs right to left, so every screen is checked mirrored.",
+  "t": "Nama, tempat, koin, dan ikan kanon ditulis sesuai bunyinya bila aksaranya berbeda (Tionghoa, Jepang, Korea, Arab, Thai, Hindi) dan dibiarkan seperti dalam bahasa Inggris di bahasa lain, dieja seperti di glosarium seri. Bahasa Arab ditulis dari kanan ke kiri, jadi setiap layar diperiksa dalam bentuk cermin."
+ },
  "3b1e9cfa9bd1": {
   "en": "A game made of data",
   "t": "Game yang terbuat dari data"
@@ -234,6 +238,10 @@
  "5d11e9cb9aab": {
   "en": "under Deo's direction, one issue and one pull request at a time",
   "t": "di bawah arahan Deo, satu issue dan satu pull request setiap kali"
+ },
+ "5de5ccbb4729": {
+  "en": "Every piece of text fits the narrowest phone in every language. A paragraph wraps; a title or a status line shrinks a size, then wraps; a button's words wrap and the button grows taller; a row of buttons flows onto a second line; and money in a sentence wraps with its coins. Nothing is cut short and nothing ends in \"...\". A test opens every screen and its pop-ups in every language at the narrowest width and fails the build when text runs off the screen or is cut. Why: on phones in Portuguese, Deo and his dad found text cut off and running past the edge, and leaving room for text 30% longer than English wasn't enough.",
+  "t": "Setiap teks muat di ponsel paling sempit, dalam setiap bahasa. Paragraf pindah baris; judul atau baris status mengecil satu ukuran, lalu pindah baris; kata-kata pada tombol pindah baris dan tombolnya jadi lebih tinggi; sederet tombol turun ke baris kedua; dan uang dalam kalimat pindah baris bersama koinnya. Tidak ada yang terpotong dan tidak ada yang berakhir dengan \"...\". Sebuah tes membuka setiap layar dan pop-up-nya dalam setiap bahasa pada lebar paling sempit dan menggagalkan build bila teks keluar dari layar atau terpotong. Alasannya: di ponsel berbahasa Portugis, Deo dan ayahnya menemukan teks yang terpotong dan melewati tepi layar, dan menyisakan ruang untuk teks 30% lebih panjang dari bahasa Inggris tidak cukup."
  },
  "5ef669455d31": {
   "en": "Fixed first",
@@ -338,10 +346,6 @@
  "78c897d17abc": {
   "en": "grows the view to fill the rest of the screen",
   "t": "memperlebar tampilan hingga memenuhi sisa layar"
- },
- "79546b429dbb": {
-  "en": "the test scripts, then whole scenes: every screen opens, back goes back, going to the background saves, a new game starts right",
-  "t": "skrip tes, lalu adegan utuh: setiap layar terbuka, kembali berfungsi, masuk ke latar belakang menyimpan, game baru dimulai dengan benar"
  },
  "7b249d4276bb": {
   "en": "tr()",
@@ -567,6 +571,10 @@
   "en": "Fonts cut to fit",
   "t": "Font dipangkas sesuai kebutuhan"
  },
+ "c257a7afdd70": {
+  "en": "the test scripts, then whole scenes: every screen opens, back goes back, going to the background saves, a new game starts right, text fits in every language",
+  "t": "skrip tes, lalu adegan utuh: setiap layar terbuka, kembali berfungsi, masuk ke latar belakang menyimpan, game baru dimulai dengan benar, teks muat di setiap bahasa"
+ },
  "c264df20f962": {
   "en": "The offline app",
   "t": "Aplikasi offline"
@@ -683,10 +691,6 @@
   "en": "the only text anyone edits by hand",
   "t": "satu-satunya teks yang disunting dengan tangan"
  },
- "de0094b728ce": {
-  "en": "every screen opens with no script error; back goes back; the background saves and mutes; a new game starts with 25 pearls",
-  "t": "setiap layar terbuka tanpa galat skrip; kembali berfungsi; latar belakang menyimpan dan membisukan; game baru dimulai dengan 25 pearl"
- },
  "dfedc748a2db": {
   "en": "All green?",
   "t": "Semua hijau?"
@@ -707,10 +711,6 @@
   "en": "Tests and checks",
   "t": "Tes dan pemeriksaan"
  },
- "e3054fc25e01": {
-  "en": "Names, places, coins and canon fish are written by sound where the script differs (Chinese, Japanese, Korean, Arabic, Thai, Hindi) and kept as in English elsewhere, spelled the way the series' glossaries spell them. Arabic runs right to left, so every screen is checked mirrored, and German, the longest, is the one that shows where text gets clipped.",
-  "t": "Nama, tempat, koin, dan ikan kanon ditulis sesuai bunyinya bila aksaranya berbeda (Tionghoa, Jepang, Korea, Arab, Thai, Hindi) dan dibiarkan seperti dalam bahasa Inggris di bahasa lain, dieja seperti di glosarium seri. Bahasa Arab ditulis dari kanan ke kiri, jadi setiap layar diperiksa dalam bentuk cermin, dan bahasa Jerman, yang paling panjang, menunjukkan di mana teks terpotong."
- },
  "e336e2415cd5": {
   "en": "No framework and nothing to build for the pages themselves. The parts every page shares (header, footer, loading screen, Install app) live once in <code translate=\"no\">tools/site_parts/</code>, and a script writes them into each page.",
   "t": "Tanpa framework dan tanpa apa pun yang perlu di-build untuk halamannya sendiri. Bagian yang dipakai bersama setiap halaman (header, footer, layar muat, Pasang aplikasi) ada sekali saja di <code translate=\"no\">tools/site_parts/</code>, dan skrip menuliskannya ke setiap halaman."
@@ -730,6 +730,10 @@
  "e8e478014a50": {
   "en": "a short map of the site, written by hand",
   "t": "peta singkat situs, ditulis tangan"
+ },
+ "ea416cb05377": {
+  "en": "every screen opens with no script error; back goes back; the background saves and mutes; a new game starts with 25 pearls; text fits the narrowest phone in every language",
+  "t": "setiap layar terbuka tanpa galat skrip; kembali berfungsi; latar belakang menyimpan dan membisukan; game baru dimulai dengan 25 pearl; teks muat di ponsel paling sempit dalam setiap bahasa"
  },
  "eaa1cc8a9ae3": {
   "en": "Research by Deovandski and Claude",

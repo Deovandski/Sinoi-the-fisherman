@@ -167,6 +167,10 @@
   "en": "Saved to: ",
   "t": "Enregistré dans :"
  },
+ "3988f3289e2e": {
+  "en": "Names, places, coins and canon fish are written by sound where the script differs (Chinese, Japanese, Korean, Arabic, Thai, Hindi) and kept as in English elsewhere, spelled the way the series' glossaries spell them. Arabic runs right to left, so every screen is checked mirrored.",
+  "t": "Les noms, lieux, pièces et poissons canoniques s’écrivent selon leur son quand l’écriture diffère (chinois, japonais, coréen, arabe, thaï, hindi) et restent comme en anglais ailleurs, orthographiés comme dans les glossaires de la série. L’arabe s’écrit de droite à gauche, donc chaque écran est vérifié en miroir."
+ },
  "3b1e9cfa9bd1": {
   "en": "A game made of data",
   "t": "Un jeu fait de données"
@@ -234,6 +238,10 @@
  "5d11e9cb9aab": {
   "en": "under Deo's direction, one issue and one pull request at a time",
   "t": "sous la direction de Deo, une issue et une pull request à la fois"
+ },
+ "5de5ccbb4729": {
+  "en": "Every piece of text fits the narrowest phone in every language. A paragraph wraps; a title or a status line shrinks a size, then wraps; a button's words wrap and the button grows taller; a row of buttons flows onto a second line; and money in a sentence wraps with its coins. Nothing is cut short and nothing ends in \"...\". A test opens every screen and its pop-ups in every language at the narrowest width and fails the build when text runs off the screen or is cut. Why: on phones in Portuguese, Deo and his dad found text cut off and running past the edge, and leaving room for text 30% longer than English wasn't enough.",
+  "t": "Chaque texte tient sur le téléphone le plus étroit, dans chaque langue. Un paragraphe passe à la ligne ; un titre ou une ligne d’état rétrécit d’une taille, puis passe à la ligne ; les mots d’un bouton passent à la ligne et le bouton grandit en hauteur ; une rangée de boutons passe sur une deuxième ligne ; et l’argent dans une phrase passe à la ligne avec ses pièces. Rien n’est coupé et rien ne finit par « ... ». Un test ouvre chaque écran et ses fenêtres surgissantes dans chaque langue à la largeur la plus étroite, et fait échouer le build quand un texte sort de l’écran ou est coupé. Pourquoi : sur des téléphones en portugais, Deo et son père ont trouvé du texte coupé et du texte qui dépassait du bord, et laisser de la place pour un texte 30 % plus long que l’anglais ne suffisait pas."
  },
  "5ef669455d31": {
   "en": "Fixed first",
@@ -338,10 +346,6 @@
  "78c897d17abc": {
   "en": "grows the view to fill the rest of the screen",
   "t": "agrandit la vue pour remplir le reste de l’écran"
- },
- "79546b429dbb": {
-  "en": "the test scripts, then whole scenes: every screen opens, back goes back, going to the background saves, a new game starts right",
-  "t": "les scripts de test, puis des scènes entières : chaque écran s’ouvre, retour revient en arrière, passer en arrière-plan sauvegarde, une nouvelle partie démarre bien"
  },
  "7b249d4276bb": {
   "en": "tr()",
@@ -567,6 +571,10 @@
   "en": "Fonts cut to fit",
   "t": "Polices taillées sur mesure"
  },
+ "c257a7afdd70": {
+  "en": "the test scripts, then whole scenes: every screen opens, back goes back, going to the background saves, a new game starts right, text fits in every language",
+  "t": "les scripts de test, puis des scènes entières : chaque écran s’ouvre, retour revient en arrière, passer en arrière-plan sauvegarde, une nouvelle partie démarre bien, le texte tient dans chaque langue"
+ },
  "c264df20f962": {
   "en": "The offline app",
   "t": "L’appli hors ligne"
@@ -683,10 +691,6 @@
   "en": "the only text anyone edits by hand",
   "t": "le seul texte que quelqu’un modifie à la main"
  },
- "de0094b728ce": {
-  "en": "every screen opens with no script error; back goes back; the background saves and mutes; a new game starts with 25 pearls",
-  "t": "chaque écran s’ouvre sans erreur de script ; retour revient en arrière ; l’arrière-plan sauvegarde et coupe le son ; une nouvelle partie démarre avec 25 Pearls"
- },
  "dfedc748a2db": {
   "en": "All green?",
   "t": "Tout au vert ?"
@@ -707,10 +711,6 @@
   "en": "Tests and checks",
   "t": "Tests et vérifications"
  },
- "e3054fc25e01": {
-  "en": "Names, places, coins and canon fish are written by sound where the script differs (Chinese, Japanese, Korean, Arabic, Thai, Hindi) and kept as in English elsewhere, spelled the way the series' glossaries spell them. Arabic runs right to left, so every screen is checked mirrored, and German, the longest, is the one that shows where text gets clipped.",
-  "t": "Les noms, lieux, pièces et poissons canoniques s’écrivent selon leur son quand l’écriture diffère (chinois, japonais, coréen, arabe, thaï, hindi) et restent comme en anglais ailleurs, orthographiés comme dans les glossaires de la série. L’arabe s’écrit de droite à gauche, donc chaque écran est vérifié en miroir, et l’allemand, la langue la plus longue, montre où le texte se fait couper."
- },
  "e336e2415cd5": {
   "en": "No framework and nothing to build for the pages themselves. The parts every page shares (header, footer, loading screen, Install app) live once in <code translate=\"no\">tools/site_parts/</code>, and a script writes them into each page.",
   "t": "Pas de framework et rien à construire pour les pages elles-mêmes. Les parties que partagent toutes les pages (en-tête, pied de page, écran de chargement, Installer l’appli) existent une seule fois dans <code translate=\"no\">tools/site_parts/</code>, et un script les écrit dans chaque page."
@@ -730,6 +730,10 @@
  "e8e478014a50": {
   "en": "a short map of the site, written by hand",
   "t": "une petite carte du site, écrite à la main"
+ },
+ "ea416cb05377": {
+  "en": "every screen opens with no script error; back goes back; the background saves and mutes; a new game starts with 25 pearls; text fits the narrowest phone in every language",
+  "t": "chaque écran s’ouvre sans erreur de script ; retour revient en arrière ; l’arrière-plan sauvegarde et coupe le son ; une nouvelle partie démarre avec 25 Pearls ; le texte tient sur le téléphone le plus étroit dans chaque langue"
  },
  "eaa1cc8a9ae3": {
   "en": "Research by Deovandski and Claude",

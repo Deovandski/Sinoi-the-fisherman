@@ -9,6 +9,9 @@ extends Control
 ## The rules live in scripts/map/trip.gd; this screen only plays them.
 
 const STAGE_TOP := 18.0
+## Where the scene starts: STAGE_TOP, or lower when the top bar wraps.
+var _stage_top := STAGE_TOP
+var _below_top: Array[Control] = []   # what sits on the scene's top edge
 
 var _save: Dictionary
 var _trip: Dictionary
@@ -85,13 +88,13 @@ func _ready() -> void:
 	top.add_child(UiParts.back_button(tr("< Map"), _leave))
 	_title = UiParts.small_label(Color("d7e6ec"))
 	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_title.clip_text = true
 	top.add_child(_title)
 	# The loan sharks' danger, in the top right corner (issues #85, #216),
 	# under the fish sense badges.
 	var danger := DangerBar.new()
 	danger.place_at(STAGE_TOP + 20)
 	add_child(danger)
+	_below_top.append(danger)
 	danger.refresh(_save)
 	_bag_button = UiParts.small_button("", _open_bag)
 	top.add_child(_bag_button)
@@ -99,6 +102,9 @@ func _ready() -> void:
 
 	_add_sense_badges()
 	_add_chips()
+	# A title that wraps to a second line (a long place and weather in a
+	# long language, issue #346) moves the scene down under it.
+	top.resized.connect(func(): _fit_top(top))
 	_dialog = CatchDialog.new()
 	add_child(_dialog)
 	_dialog.chosen.connect(_on_dialog)
@@ -139,6 +145,7 @@ func _add_chips() -> void:
 	box.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	box.offset_left = 3
 	box.offset_top = STAGE_TOP + 3
+	_below_top.append(box)
 	box.custom_minimum_size = Vector2(84, 0)
 	box.add_theme_constant_override("separation", 1)
 	var kind := _weather()
@@ -174,6 +181,7 @@ func _add_sense_badges() -> void:
 	row.offset_right = -3
 	row.offset_top = STAGE_TOP + 3
 	row.offset_bottom = STAGE_TOP + 17
+	_below_top.append(row)
 	row.add_theme_constant_override("separation", 2)
 	row.alignment = BoxContainer.ALIGNMENT_END
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -491,3 +499,20 @@ func _water_name() -> String:
 		return tr(water)
 	return "%s, %s" % [tr(str(place.get("name", ""))), Travel.kind_name(str(_trip.get("kind", "")))]
 
+
+## Moves the scene, the fight box and what sits on them down (or back up)
+## to just under the top bar.
+func _fit_top(top: Control) -> void:
+	var want := maxf(STAGE_TOP, ceilf(top.position.y + top.size.y + 3.0))
+	var shift := want - _stage_top
+	if is_zero_approx(shift):
+		return
+	_stage_top = want
+	_scene.scene_top = want
+	_scene.queue_redraw()
+	_stage.offset_top = want
+	_sky.offset_top = want
+	for c in _below_top:
+		if is_instance_valid(c):
+			c.offset_top += shift
+			c.offset_bottom += shift

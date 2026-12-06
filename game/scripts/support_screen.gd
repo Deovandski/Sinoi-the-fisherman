@@ -41,10 +41,7 @@ func _ready() -> void:
 	top.add_theme_constant_override("separation", 4)
 	add_child(top)
 	top.add_child(UiParts.back_button(tr("< Home"), func(): get_tree().change_scene_to_file("res://scenes/main.tscn")))
-	var title := Label.new()
-	title.text = tr("Support us")
-	title.add_theme_font_size_override("font_size", 9)
-	title.add_theme_color_override("font_color", Color("f3e3b3"))
+	var title := UiParts.line(tr("Support us"), 9, Color("f3e3b3"))
 	top.add_child(title)
 
 	var scroll := ScrollContainer.new()

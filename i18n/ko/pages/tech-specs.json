@@ -167,6 +167,10 @@
   "en": "Saved to: ",
   "t": "저장 위치:"
  },
+ "3988f3289e2e": {
+  "en": "Names, places, coins and canon fish are written by sound where the script differs (Chinese, Japanese, Korean, Arabic, Thai, Hindi) and kept as in English elsewhere, spelled the way the series' glossaries spell them. Arabic runs right to left, so every screen is checked mirrored.",
+  "t": "이름, 장소, 화폐, 정사 속 물고기는 글자가 다른 언어(중국어, 일본어, 한국어, 아랍어, 태국어, 힌디어)에서는 소리대로 쓰고, 나머지 언어에서는 영어 그대로 두며, 철자는 시리즈 용어집을 따라요. 아랍어는 오른쪽에서 왼쪽으로 쓰니 모든 화면을 좌우 반전으로 확인해요."
+ },
  "3b1e9cfa9bd1": {
   "en": "A game made of data",
   "t": "데이터로 만든 게임"
@@ -234,6 +238,10 @@
  "5d11e9cb9aab": {
   "en": "under Deo's direction, one issue and one pull request at a time",
   "t": "Deo의 지휘 아래, 이슈 하나에 풀 리퀘스트 하나씩"
+ },
+ "5de5ccbb4729": {
+  "en": "Every piece of text fits the narrowest phone in every language. A paragraph wraps; a title or a status line shrinks a size, then wraps; a button's words wrap and the button grows taller; a row of buttons flows onto a second line; and money in a sentence wraps with its coins. Nothing is cut short and nothing ends in \"...\". A test opens every screen and its pop-ups in every language at the narrowest width and fails the build when text runs off the screen or is cut. Why: on phones in Portuguese, Deo and his dad found text cut off and running past the edge, and leaving room for text 30% longer than English wasn't enough.",
+  "t": "모든 글자는 모든 언어에서 가장 좁은 휴대폰에 들어맞아요. 문단은 줄을 바꾸고, 제목이나 상태 줄은 글자를 한 단계씩 줄인 다음 줄을 바꾸고, 버튼은 글자가 줄을 바꾸면서 버튼이 길어지고, 버튼 줄은 둘째 줄로 넘어가고, 문장 속 돈은 동전과 함께 줄을 바꿔요. 잘리는 글자도, \"...\"로 끝나는 글자도 없어요. 테스트가 모든 언어로, 가장 좁은 폭에서 모든 화면과 팝업을 열고, 글자가 화면 밖으로 나가거나 잘리면 빌드를 실패시켜요. 이유: 포르투갈어로 된 휴대폰에서 Deo와 그의 아버지가 잘린 글자와 화면 끝을 넘어가는 글자를 발견했고, 영어보다 30% 긴 글자를 위해 자리를 남겨 두는 것만으로는 부족했어요."
  },
  "5ef669455d31": {
   "en": "Fixed first",
@@ -338,10 +346,6 @@
  "78c897d17abc": {
   "en": "grows the view to fill the rest of the screen",
   "t": "나머지 화면을 채우도록 화면을 넓힘"
- },
- "79546b429dbb": {
-  "en": "the test scripts, then whole scenes: every screen opens, back goes back, going to the background saves, a new game starts right",
-  "t": "테스트 스크립트, 그다음 장면 전체: 모든 화면이 열리고, 뒤로 가기가 되고, 백그라운드로 가면 저장되고, 새 게임이 제대로 시작됨"
  },
  "7b249d4276bb": {
   "en": "tr()",
@@ -567,6 +571,10 @@
   "en": "Fonts cut to fit",
   "t": "글꼴은 필요한 만큼만"
  },
+ "c257a7afdd70": {
+  "en": "the test scripts, then whole scenes: every screen opens, back goes back, going to the background saves, a new game starts right, text fits in every language",
+  "t": "테스트 스크립트, 그다음 장면 전체: 모든 화면이 열리고, 뒤로 가기가 되고, 백그라운드로 가면 저장되고, 새 게임이 제대로 시작되고, 모든 언어에서 글자가 들어맞음"
+ },
  "c264df20f962": {
   "en": "The offline app",
   "t": "오프라인 앱"
@@ -683,10 +691,6 @@
   "en": "the only text anyone edits by hand",
   "t": "사람이 직접 편집하는 유일한 글"
  },
- "de0094b728ce": {
-  "en": "every screen opens with no script error; back goes back; the background saves and mutes; a new game starts with 25 pearls",
-  "t": "모든 화면이 스크립트 오류 없이 열림. 뒤로 가기가 됨. 백그라운드에서 저장하고 음소거. 새 게임은 25펄로 시작"
- },
  "dfedc748a2db": {
   "en": "All green?",
   "t": "모두 통과?"
@@ -707,10 +711,6 @@
   "en": "Tests and checks",
   "t": "테스트와 검사"
  },
- "e3054fc25e01": {
-  "en": "Names, places, coins and canon fish are written by sound where the script differs (Chinese, Japanese, Korean, Arabic, Thai, Hindi) and kept as in English elsewhere, spelled the way the series' glossaries spell them. Arabic runs right to left, so every screen is checked mirrored, and German, the longest, is the one that shows where text gets clipped.",
-  "t": "이름, 장소, 화폐, 정사 속 물고기는 글자가 다른 언어(중국어, 일본어, 한국어, 아랍어, 태국어, 힌디어)에서는 소리대로 쓰고, 나머지 언어에서는 영어 그대로 두며, 철자는 시리즈 용어집을 따라요. 아랍어는 오른쪽에서 왼쪽으로 쓰니 모든 화면을 좌우 반전으로 확인하고, 가장 긴 독일어로 글자가 잘리는 곳을 찾아요."
- },
  "e336e2415cd5": {
   "en": "No framework and nothing to build for the pages themselves. The parts every page shares (header, footer, loading screen, Install app) live once in <code translate=\"no\">tools/site_parts/</code>, and a script writes them into each page.",
   "t": "프레임워크도 없고, 페이지 자체를 빌드할 것도 없어요. 모든 페이지가 공유하는 부분(머리글, 바닥글, 로딩 화면, 앱 설치)은 <code translate=\"no\">tools/site_parts/</code>에 한 번만 두고, 스크립트가 각 페이지에 써 넣어요."
@@ -730,6 +730,10 @@
  "e8e478014a50": {
   "en": "a short map of the site, written by hand",
   "t": "사이트의 짧은 지도, 손으로 씀"
+ },
+ "ea416cb05377": {
+  "en": "every screen opens with no script error; back goes back; the background saves and mutes; a new game starts with 25 pearls; text fits the narrowest phone in every language",
+  "t": "모든 화면이 스크립트 오류 없이 열림. 뒤로 가기가 됨. 백그라운드에서 저장하고 음소거. 새 게임은 25펄로 시작. 모든 언어에서 글자가 가장 좁은 휴대폰에 들어맞음"
  },
  "eaa1cc8a9ae3": {
   "en": "Research by Deovandski and Claude",

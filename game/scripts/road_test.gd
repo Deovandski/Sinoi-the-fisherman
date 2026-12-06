@@ -46,14 +46,17 @@ func _ready() -> void:
 	play.pressed.connect(_play)
 	top.add_child(play)
 
-	_info = UiParts.small_label(Color("c0cbdc"))
+	_info = UiParts.paragraph("", 7, Color("c0cbdc"))
 	_info.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	_info.offset_left = 4
 	_info.offset_right = -4
 	_info.offset_top = 19
 	_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(_info)
-	_said = UiParts.small_label(Color("ffd166"))
+	# A long event name wraps the picker to two lines (issue #346): the
+	# description starts under it.
+	top.resized.connect(func(): _info.offset_top = maxf(19.0, top.position.y + top.size.y + 3.0))
+	_said = UiParts.paragraph("", 7, Color("ffd166"))
 	_said.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
 	_said.offset_left = 4
 	_said.offset_right = -4

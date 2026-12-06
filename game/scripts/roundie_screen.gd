@@ -40,11 +40,7 @@ func _ready() -> void:
 	top.add_theme_constant_override("separation", 4)
 	add_child(top)
 	top.add_child(UiParts.back_button(tr("< Map"), func(): get_tree().change_scene_to_file("res://scenes/play_map.tscn")))
-	var title := Label.new()
-	title.text = tr("White Roundie")
-	title.add_theme_font_size_override("font_size", 9)
-	title.add_theme_color_override("font_color", Color("eef6fa"))
-	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var title := UiParts.line(tr("White Roundie"), 9, Color("eef6fa"))
 	top.add_child(title)
 
 	# The shore in winter, and the Roundie at twice its size. Tap it to rub
@@ -165,7 +161,6 @@ func _build() -> void:
 			var quality: String = names[clampi(int(data.get("quality", 0)), 0, names.size() - 1)]
 			what.text = tr("Give: %s") % ("%s, %s, %.0f cm" % [FishCatalog.piece_name(piece), tr(quality), float(data.get("size_cm", 0))])
 			what.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			what.clip_text = true
 			what.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			line.add_child(what)
 			_box.add_child(row)

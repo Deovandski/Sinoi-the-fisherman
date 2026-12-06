@@ -167,6 +167,10 @@
   "en": "Saved to: ",
   "t": "यहाँ सहेजा:"
  },
+ "3988f3289e2e": {
+  "en": "Names, places, coins and canon fish are written by sound where the script differs (Chinese, Japanese, Korean, Arabic, Thai, Hindi) and kept as in English elsewhere, spelled the way the series' glossaries spell them. Arabic runs right to left, so every screen is checked mirrored.",
+  "t": "जहाँ लिपि अलग है (चीनी, जापानी, कोरियाई, अरबी, थाई, हिंदी) वहाँ नाम, जगहें, सिक्के और मूल कथा की मछलियाँ उच्चारण के हिसाब से लिखी जाती हैं, और बाक़ी जगह अंग्रेज़ी जैसी रहती हैं, वर्तनी सीरीज़ की शब्दावलियों के अनुसार। अरबी दाएँ से बाएँ चलती है, इसलिए हर स्क्रीन उलटकर जाँची जाती है।"
+ },
  "3b1e9cfa9bd1": {
   "en": "A game made of data",
   "t": "डेटा से बना गेम"
@@ -234,6 +238,10 @@
  "5d11e9cb9aab": {
   "en": "under Deo's direction, one issue and one pull request at a time",
   "t": "Deo के निर्देशन में, एक बार में एक issue और एक पुल रिक्वेस्ट"
+ },
+ "5de5ccbb4729": {
+  "en": "Every piece of text fits the narrowest phone in every language. A paragraph wraps; a title or a status line shrinks a size, then wraps; a button's words wrap and the button grows taller; a row of buttons flows onto a second line; and money in a sentence wraps with its coins. Nothing is cut short and nothing ends in \"...\". A test opens every screen and its pop-ups in every language at the narrowest width and fails the build when text runs off the screen or is cut. Why: on phones in Portuguese, Deo and his dad found text cut off and running past the edge, and leaving room for text 30% longer than English wasn't enough.",
+  "t": "हर भाषा में हर पाठ सबसे सँकरे फ़ोन में समा जाता है। अनुच्छेद अगली पंक्ति में चला जाता है; शीर्षक या स्टेटस लाइन पहले एक साइज़ छोटी होती है, फिर अगली पंक्ति में जाती है; बटन के शब्द अगली पंक्ति में जाते हैं और बटन लंबा हो जाता है; बटनों की कतार दूसरी पंक्ति में चली जाती है; और वाक्य में पैसा अपने सिक्कों के साथ अगली पंक्ति में जाता है। कुछ भी कटता नहीं और कुछ भी \"...\" पर ख़त्म नहीं होता। एक टेस्ट हर भाषा में, सबसे सँकरी चौड़ाई पर हर स्क्रीन और उसके पॉप-अप खोलता है, और जब कोई पाठ स्क्रीन से बाहर जाए या कट जाए तो बिल्ड फ़ेल कर देता है। क्यों: पुर्तगाली में चलते फ़ोनों पर Deo और उनके पिता को कटा हुआ पाठ और किनारे से बाहर जाता पाठ मिला, और अंग्रेज़ी से 30% लंबे पाठ के लिए जगह छोड़ना काफ़ी नहीं था।"
  },
  "5ef669455d31": {
   "en": "Fixed first",
@@ -338,10 +346,6 @@
  "78c897d17abc": {
   "en": "grows the view to fill the rest of the screen",
   "t": "बाक़ी स्क्रीन भरने तक दृश्य फैलाता है"
- },
- "79546b429dbb": {
-  "en": "the test scripts, then whole scenes: every screen opens, back goes back, going to the background saves, a new game starts right",
-  "t": "टेस्ट स्क्रिप्ट, फिर पूरे सीन: हर स्क्रीन खुलती है, वापस जाना काम करता है, बैकग्राउंड में जाने पर सेव होता है, नया गेम सही शुरू होता है"
  },
  "7b249d4276bb": {
   "en": "tr()",
@@ -567,6 +571,10 @@
   "en": "Fonts cut to fit",
   "t": "नाप के फ़ॉन्ट"
  },
+ "c257a7afdd70": {
+  "en": "the test scripts, then whole scenes: every screen opens, back goes back, going to the background saves, a new game starts right, text fits in every language",
+  "t": "टेस्ट स्क्रिप्ट, फिर पूरे सीन: हर स्क्रीन खुलती है, वापस जाना काम करता है, बैकग्राउंड में जाने पर सेव होता है, नया गेम सही शुरू होता है, हर भाषा में पाठ समा जाता है"
+ },
  "c264df20f962": {
   "en": "The offline app",
   "t": "ऑफ़लाइन ऐप"
@@ -683,10 +691,6 @@
   "en": "the only text anyone edits by hand",
   "t": "वह इकलौता पाठ जिसे कोई हाथ से बदलता है"
  },
- "de0094b728ce": {
-  "en": "every screen opens with no script error; back goes back; the background saves and mutes; a new game starts with 25 pearls",
-  "t": "हर स्क्रीन बिना स्क्रिप्ट त्रुटि के खुलती है; वापस जाना काम करता है; बैकग्राउंड में सेव और म्यूट; नया गेम 25 पर्ल से शुरू"
- },
  "dfedc748a2db": {
   "en": "All green?",
   "t": "सब हरा?"
@@ -707,10 +711,6 @@
   "en": "Tests and checks",
   "t": "टेस्ट और जाँच"
  },
- "e3054fc25e01": {
-  "en": "Names, places, coins and canon fish are written by sound where the script differs (Chinese, Japanese, Korean, Arabic, Thai, Hindi) and kept as in English elsewhere, spelled the way the series' glossaries spell them. Arabic runs right to left, so every screen is checked mirrored, and German, the longest, is the one that shows where text gets clipped.",
-  "t": "जहाँ लिपि अलग है (चीनी, जापानी, कोरियाई, अरबी, थाई, हिंदी) वहाँ नाम, जगहें, सिक्के और मूल कथा की मछलियाँ उच्चारण के हिसाब से लिखी जाती हैं, और बाक़ी जगह अंग्रेज़ी जैसी रहती हैं, वर्तनी सीरीज़ की शब्दावलियों के अनुसार। अरबी दाएँ से बाएँ चलती है, इसलिए हर स्क्रीन उलटकर जाँची जाती है, और सबसे लंबी जर्मन बताती है कि पाठ कहाँ कटता है।"
- },
  "e336e2415cd5": {
   "en": "No framework and nothing to build for the pages themselves. The parts every page shares (header, footer, loading screen, Install app) live once in <code translate=\"no\">tools/site_parts/</code>, and a script writes them into each page.",
   "t": "कोई फ़्रेमवर्क नहीं और पेजों के लिए ख़ुद कुछ बनाना नहीं। हर पेज के साझा हिस्से (हेडर, फ़ुटर, लोडिंग स्क्रीन, ऐप इंस्टॉल करें) <code translate=\"no\">tools/site_parts/</code> में एक ही बार रहते हैं, और एक स्क्रिप्ट उन्हें हर पेज में लिखती है।"
@@ -730,6 +730,10 @@
  "e8e478014a50": {
   "en": "a short map of the site, written by hand",
   "t": "साइट का छोटा नक़्शा, हाथ से लिखा"
+ },
+ "ea416cb05377": {
+  "en": "every screen opens with no script error; back goes back; the background saves and mutes; a new game starts with 25 pearls; text fits the narrowest phone in every language",
+  "t": "हर स्क्रीन बिना स्क्रिप्ट त्रुटि के खुलती है; वापस जाना काम करता है; बैकग्राउंड में सेव और म्यूट; नया गेम 25 पर्ल से शुरू; हर भाषा में पाठ सबसे सँकरे फ़ोन में समा जाता है"
  },
  "eaa1cc8a9ae3": {
   "en": "Research by Deovandski and Claude",

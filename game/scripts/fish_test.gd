@@ -73,6 +73,7 @@ func _ready() -> void:
 	season.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	season.offset_left = -50
 	season.offset_right = -2
+	season.grow_horizontal = Control.GROW_DIRECTION_BEGIN   # a longer season name grows left
 	season.offset_top = 48
 	season.offset_bottom = 60
 	add_child(season)
