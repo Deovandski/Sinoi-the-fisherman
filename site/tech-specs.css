@@ -74,7 +74,7 @@ html:is([lang|="ar"], [lang|="hi"], [lang|="th"]) .specs__kicker { letter-spacin
 .spec p { max-width: 52rem; }
 .spec a { color: var(--kelp, #06d6a0); }
 .spec a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-.spec code { color: var(--kelp, #06d6a0); background: rgba(6, 214, 160, 0.12); font-size: 0.9em; overflow-wrap: anywhere; }
+.spec code { color: var(--kelp, #06d6a0); background: rgba(6, 214, 160, 0.12); font-size: 0.9em; overflow-wrap: anywhere; direction: ltr; unicode-bidi: isolate; }
 .specs__why { margin: 16px 0; }
 .specs__why dt { font-weight: 700; color: #fff; margin-top: 13px; }
 .specs__why dd { margin: 3px 0 0; max-width: 52rem; }
