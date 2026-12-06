@@ -10,7 +10,6 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: scripts/achievements_screen.gd
-#: scripts/ai_info_screen.gd
 #: scripts/play_map.gd
 #: scripts/support_screen.gd
 msgid "< Home"
@@ -30,27 +29,6 @@ msgstr "%d / %d"
 #, c-format
 msgid "Unlocked %s"
 msgstr "खुली: %s"
-
-#: scripts/ai_disclosure_screen.gd
-msgid "< AI info"
-msgstr "< AI जानकारी"
-
-#: scripts/ai_disclosure_screen.gd
-msgid "Open it on the website"
-msgstr "वेबसाइट पर खोलें"
-
-#: scripts/ai_info_screen.gd
-#: scripts/main.gd
-msgid "AI info"
-msgstr "AI जानकारी"
-
-#: scripts/ai_info_screen.gd
-msgid "This game is made by people, with help from an AI assistant, Claude (by Anthropic). In short:"
-msgstr "यह गेम इंसानों ने बनाया है, एक AI सहायक, Claude (Anthropic का), की मदद से। संक्षेप में:"
-
-#: scripts/ai_info_screen.gd
-msgid "Read the full AI disclosure"
-msgstr "AI के बारे में पूरा खुलासा पढ़ें"
 
 #: scripts/assets_screen.gd
 #: scripts/debug_menu.gd
@@ -1558,6 +1536,10 @@ msgstr "GitHub"
 #: scripts/main.gd
 msgid "Website"
 msgstr "वेबसाइट"
+
+#: scripts/main.gd
+msgid "AI info"
+msgstr "AI जानकारी"
 
 #: scripts/main.gd
 #, c-format
@@ -5153,140 +5135,3 @@ msgstr "आपके लिए लाए हैं Deovandski, Wizard Deo Soluti
 #. data/credits.json: support_screen.series
 msgid "You can read everything for free on the official website! If you want to support the series, buy the eBooks on Amazon! Also spreading the word around is greatly appreciated! That's all we ask :)"
 msgstr "आप आधिकारिक वेबसाइट पर सब कुछ मुफ़्त में पढ़ सकते हैं! अगर आप सीरीज़ का साथ देना चाहते हैं, तो Amazon पर ई-बुक्स ख़रीदें! बात फैलाने में मदद करें तो भी बहुत अच्छा लगेगा! हम बस इतना ही चाहते हैं :)"
-
-#. data/ai_info.json (from AI-DISCLOSURE.md)
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "Made by people"
-msgstr "इंसानों का बनाया"
-
-#. data/ai_info.json (from AI-DISCLOSURE.md)
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The #HusbandOutWorld world: its lore, places, characters and names (Deovandski)."
-msgstr "#HusbandOutWorld की दुनिया: उसकी कथा, जगहें, किरदार और नाम (Deovandski)।"
-
-#. data/ai_info.json (from AI-DISCLOSURE.md)
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The series art (Mitsukiven and Feiourm)."
-msgstr "सीरीज़ की कला (Mitsukiven और Feiourm)।"
-
-#. data/ai_info.json (from AI-DISCLOSURE.md)
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The game's idea, its rules and every design decision (Deovandski)."
-msgstr "गेम का विचार, उसके नियम और हर डिज़ाइन फ़ैसला (Deovandski)।"
-
-#. data/ai_info.json (from AI-DISCLOSURE.md)
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The final art, drawn by the illustrator over the placeholders."
-msgstr "प्लेसहोल्डर के ऊपर चित्रकार के हाथ से बनी अंतिम कला।"
-
-#. data/ai_info.json (from AI-DISCLOSURE.md)
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "Directing, playtesting and approving every change (Deovandski)."
-msgstr "हर बदलाव का निर्देशन, प्लेटेस्टिंग और मंज़ूरी (Deovandski)।"
-
-#. data/ai_info.json (from AI-DISCLOSURE.md)
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "Made with AI (Claude)"
-msgstr "AI (Claude) से बनाया"
-
-#. data/ai_info.json (from AI-DISCLOSURE.md)
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The game's code and tests, the website and the build."
-msgstr "गेम का कोड और टेस्ट, वेबसाइट और बिल्ड।"
-
-#. data/ai_info.json (from AI-DISCLOSURE.md)
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The research, and the drafts of the white paper and the illustrator brief."
-msgstr "शोध, और व्हाइट पेपर और चित्रकार ब्रीफ़ के मसौदे।"
-
-#. data/ai_info.json (from AI-DISCLOSURE.md)
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The placeholder art and sound effects, made in code until the final versions arrive."
-msgstr "प्लेसहोल्डर कला और साउंड इफ़ेक्ट, जो अंतिम संस्करण आने तक कोड से बनाए गए हैं।"
-
-#. data/ai_info.json (from AI-DISCLOSURE.md)
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The website's translations, marked as AI-translated."
-msgstr "वेबसाइट के अनुवाद, जिन पर AI-अनुवादित लिखा है।"
-
-#. data/ai_info.json (from AI-DISCLOSURE.md)
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "Made with AI by Deovandski"
-msgstr "Deovandski द्वारा AI से बनाया"
-
-#. data/ai_info.json (from AI-DISCLOSURE.md)
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The music: his own tracks, made with Suno, an AI music generator."
-msgstr "संगीत: उनकी अपनी धुनें, जो AI संगीत जनरेटर Suno से बनाई गईं।"
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "AI Disclosure"
-msgstr "AI प्रकटीकरण"
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "This project is built with an AI assistant, Claude (by Anthropic), working under the direction of Deovandski Skibinski Junior. This page says plainly which parts are human work, which parts the AI wrote, and how the two fit together. It follows the same approach as the Vraki West March Campaign's disclosure."
-msgstr "यह प्रोजेक्ट एक AI सहायक, Claude (Anthropic का), के साथ बनाया जा रहा है, जो Deovandski Skibinski Junior के निर्देशन में काम करता है। यह पेज साफ़-साफ़ बताता है कि कौन-से हिस्से इंसानों का काम हैं, कौन-से AI ने लिखे, और दोनों कैसे मिलते हैं। यह Vraki West March Campaign के प्रकटीकरण वाले तरीक़े पर ही चलता है।"
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "At a glance"
-msgstr "एक नज़र में"
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "In more detail"
-msgstr "विस्तार से"
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The world is human-made. The #HusbandOutWorld world, its lore, kingdoms, characters and names come from Deovandski Skibinski Junior. The series illustrations are by Mitsukiven and Feiourm."
-msgstr "दुनिया इंसान की बनाई है। #HusbandOutWorld की दुनिया, उसकी कथा, राज्य, किरदार और नाम Deovandski Skibinski Junior के हैं। सीरीज़ के चित्र Mitsukiven और Feiourm के हैं।"
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The game concept and design decisions are human. Deovandski set the concept (an active, touch-first fishing game in the world of Vraki), the rules (no seasons, day and night only as play time, no idle play, free with no ads or purchases, the fish-naming method) and every design decision recorded in the white paper (the fight box, one-to-two-finger play, the shadow pad and then the one box with an offset cursor, forgiveness settings, bait and tackle as the intended counter, the main loop, markets, loans and Hash fish)."
-msgstr "गेम की अवधारणा और डिज़ाइन फ़ैसले इंसान के हैं। Deovandski ने अवधारणा तय की (व्राकी की दुनिया में एक सक्रिय, टच-फ़र्स्ट मछली पकड़ने का गेम), नियम तय किए (कोई मौसम नहीं, दिन और रात सिर्फ़ खेल के समय के रूप में, कोई आइडल खेल नहीं, बिना विज्ञापन या ख़रीदारी के मुफ़्त, मछलियों के नाम रखने का तरीक़ा), और व्हाइट पेपर में दर्ज हर डिज़ाइन फ़ैसला लिया (फ़ाइट बॉक्स, एक-से-दो उँगलियों का खेल, शैडो पैड और फिर ऑफ़सेट कर्सर वाला एक बॉक्स, रियायत की सेटिंग्स, इच्छित जवाब के रूप में चारा और साज़-सामान, मुख्य लूप, बाज़ार, क़र्ज़ और हैश मछलियाँ)।"
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "Much of the code and writing is AI-assisted. The research, the white paper drafts, the illustrator brief, the Godot code, the website and the build workflows were written by Claude following Deovandski's direction."
-msgstr "कोड और लेखन का बड़ा हिस्सा AI की मदद से है। शोध, व्हाइट पेपर के मसौदे, चित्रकार ब्रीफ़, Godot कोड, वेबसाइट और बिल्ड वर्कफ़्लो Claude ने Deovandski के निर्देशन पर लिखे।"
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "Placeholder art and sound are made by the AI; final art is human. During pre-production, Claude draws the placeholder sprites, backgrounds and the intro webcomic in code (tools/mock_art.py, tools/world_map.py) and makes the placeholder sound effects in code too (tools/sound_gen.py; it made placeholder music as well, until Deovandski's tracks replaced it). The money icons are the series' own ball art, scaled down by code (tools/ball_icons.py). The project's illustrator draws the final art over those templates. In the game, Debug › Assets shows a light for every picture: AI (a placeholder), Illustrator WIP or Done!; Debug › Music shows AI, Deo Review or Suno (AI) for each track, and Debug › Sound effects AI, Deo Review or TBD for each sound."
-msgstr "प्लेसहोल्डर कला और आवाज़ें AI बनाता है; अंतिम कला इंसान की है। प्री-प्रोडक्शन के दौरान Claude प्लेसहोल्डर स्प्राइट, बैकग्राउंड और शुरुआती वेबकॉमिक कोड से बनाता है (tools/mock_art.py, tools/world_map.py) और प्लेसहोल्डर साउंड इफ़ेक्ट भी कोड से बनाता है (tools/sound_gen.py; इसने प्लेसहोल्डर संगीत भी बनाया था, जब तक Deovandski की धुनों ने उसकी जगह नहीं ली)। पैसों के आइकन सीरीज़ की अपनी गेंदों की कला हैं, जिन्हें कोड से छोटा किया गया है (tools/ball_icons.py)। प्रोजेक्ट का चित्रकार उन टेम्पलेट के ऊपर अंतिम कला बनाता है। गेम में, डिबग › एसेट हर चित्र के लिए एक बत्ती दिखाता है: AI (प्लेसहोल्डर), चित्रकार का काम चल रहा, या पूरा!; डिबग › संगीत हर धुन के लिए AI, Deo की जाँच या Suno (AI) दिखाता है, और डिबग › साउंड इफ़ेक्ट हर आवाज़ के लिए AI, Deo की जाँच या तय नहीं।"
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The soundtrack is AI-generated, by Deovandski. He makes all of the game's music with Suno, an AI music generator, and picks where each track plays."
-msgstr "साउंडट्रैक AI से बना है, Deovandski का। वे गेम का सारा संगीत AI संगीत जनरेटर Suno से बनाते हैं, और चुनते हैं कि कौन-सी धुन कहाँ बजेगी।"
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "The photos and series art on the game's Support us screen are Deovandski's own photo and the series' illustration, not AI."
-msgstr "गेम की “हमारा साथ दें” स्क्रीन पर तस्वीरें और सीरीज़ की कला Deovandski की अपनी तस्वीर और सीरीज़ का चित्र हैं, AI नहीं।"
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "Translations are AI-written. The website's translations are written by Claude ahead of time, and every translated page says so in a banner."
-msgstr "अनुवाद AI ने लिखे हैं। वेबसाइट के अनुवाद Claude पहले से लिखता है, और हर अनुवादित पेज एक बैनर में यह बताता है।"
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "A human decides. Deovandski directs the work, reviews it and chooses what is committed. If something here contradicts the #HusbandOutWorld series, the series wins: please open an issue."
-msgstr "फ़ैसला इंसान करता है। Deovandski काम का निर्देशन करते हैं, उसकी समीक्षा करते हैं और चुनते हैं कि क्या कमिट होगा। अगर यहाँ कुछ #HusbandOutWorld सीरीज़ से टकराता है, तो सीरीज़ सही मानी जाएगी: कृपया एक issue खोलें।"
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "Attribution statement"
-msgstr "श्रेय वक्तव्य"
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "AI system: Claude, a large language model by Anthropic, used as an assistant with access to this repository and the #HusbandOutWorld repositories (from November 2026)."
-msgstr "AI सिस्टम: Claude, Anthropic का एक बड़ा भाषा मॉडल, जिसे एक सहायक के रूप में इस्तेमाल किया गया, इस रिपॉज़िटरी और #HusbandOutWorld रिपॉज़िटरी तक पहुँच के साथ (नवंबर 2026 से)।"
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "Human contribution: the world, lore and characters; the series art; the game concept, requirements and design decisions; direction, playtesting and approval of the work; final art (illustrator)."
-msgstr "इंसानी योगदान: दुनिया, कथा और किरदार; सीरीज़ की कला; गेम की अवधारणा, ज़रूरतें और डिज़ाइन फ़ैसले; काम का निर्देशन, प्लेटेस्टिंग और मंज़ूरी; अंतिम कला (चित्रकार)।"
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "AI contribution: market and technical research; drafting the white paper and the illustrator brief; writing the Godot project, tests, website and workflows; placeholder art, sounds and music; the website's translations."
-msgstr "AI योगदान: बाज़ार और तकनीकी शोध; व्हाइट पेपर और चित्रकार ब्रीफ़ का मसौदा; Godot प्रोजेक्ट, टेस्ट, वेबसाइट और वर्कफ़्लो लिखना; प्लेसहोल्डर कला, आवाज़ें और संगीत; वेबसाइट के अनुवाद।"
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "AI system (music): Suno, an AI music generator, used by Deovandski to make the soundtrack (from December 2026)."
-msgstr "AI सिस्टम (संगीत): Suno, एक AI संगीत जनरेटर, जिसे Deovandski ने साउंडट्रैक बनाने में इस्तेमाल किया (दिसंबर 2026 से)।"
-
-#. data/ai_info.json, full (from AI-DISCLOSURE.md)
-msgid "Accountability: Deovandski Skibinski Junior."
-msgstr "जवाबदेही: Deovandski Skibinski Junior।"

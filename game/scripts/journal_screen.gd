@@ -194,7 +194,7 @@ func _card(fish: Dictionary, e: Dictionary, names: Array) -> Control:
 		var link := FishCatalog.lore_link()
 		if link != "":
 			var host := link.trim_prefix("https://").trim_prefix("http://").trim_suffix("/")
-			var more := UiParts.small_button(tr("Read more on %s") % host, func(): OS.shell_open(link))
+			var more := UiParts.small_button(tr("Read more on %s") % host, func(): Credits.open_url(link))
 			more.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 			column.add_child(more)
 	return panel

@@ -106,7 +106,7 @@ func _links(pairs: Array) -> HFlowContainer:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.custom_minimum_size = Vector2(0, 20)
 		var url := Credits.link(str(pair[1]))
-		b.pressed.connect(func(): OS.shell_open(url))
+		b.pressed.connect(func(): Credits.open_url(url))
 		row.add_child(b)
 	return row
 

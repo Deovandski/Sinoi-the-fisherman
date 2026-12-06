@@ -24,9 +24,34 @@ static func support_text() -> String:
 
 
 ## A link by name: "amazon", "world_lore", "series", "github", "website",
-## "deovandski", "wizard_deo" or "ai".
+## "deovandski", "wizard_deo", "ai" or "languages".
 static func link(link_name: String) -> String:
 	return str(data().get("links", {}).get(link_name, ""))
+
+
+## Opens link `link_name` in a new browser tab (see open_url).
+static func open(link_name: String) -> void:
+	open_url(link(link_name))
+
+
+## Opens `url` in a new browser tab, never in a browser inside the game
+## (Deovandski, 2026-12-05, issue #313: "have it so that it opens a new tab
+## instead of a browser within the game"). On the web, a new tab; in the
+## installed app on Android, where a link would open in a browser view inside
+## the app, an intent hands it to Chrome itself (or, without Chrome, the
+## fallback opens the page); elsewhere the system browser.
+static func open_url(url: String) -> void:
+	if url == "":
+		return
+	if OS.has_feature("web"):
+		var in_app := bool(JavaScriptBridge.eval("/Android/.test(navigator.userAgent) && (window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: fullscreen)').matches)", true))
+		if in_app and url.begins_with("https://"):
+			var intent := "intent://%s#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=%s;end" % [url.trim_prefix("https://"), url.uri_encode()]
+			JavaScriptBridge.eval("window.location.href = %s;" % JSON.stringify(intent), true)
+		else:
+			JavaScriptBridge.eval("window.open(%s, '_blank', 'noopener');" % JSON.stringify(url), true)
+		return
+	OS.shell_open(url)
 
 
 ## The Support us screen's words (issue #96): "maker" or "series".

@@ -46,7 +46,7 @@ func _ready() -> void:
 	var series := Button.new()
 	series.text = tr("Read the series")
 	series.add_theme_font_size_override("font_size", 8)
-	series.pressed.connect(func(): OS.shell_open(Credits.link("series")))
+	series.pressed.connect(func(): Credits.open("series"))
 	column.add_child(series)
 	column.add_child(_label(tr_n("He fished for %d day.", "He fished for %d days.", int(play.get("day", 1))) % int(play.get("day", 1)), 8, Color("c0cbdc")))
 	var again := Button.new()

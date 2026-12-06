@@ -37,8 +37,8 @@ and is rebuilt from:
                  (history.html)
 Outside the pages it also writes "description" into the summary line of
 site/llms.txt (the "> " line under the title), "tagline" into
-config/description in game/project.godot, and the disclosure's "At a glance"
-section into game/data/ai_info.json (the game's AI info screen, issue #102).
+config/description in game/project.godot. (The game's AI info button opens
+the website's AI disclosure in a new tab, issue #313; the game keeps no copy.)
 Pieces are written without indentation; each one is indented like its
 opening marker. In a piece, {root} is the way back to the site root from that
 page ("./" or "../") and {home} the landing page before a #link ("" on the
@@ -342,63 +342,6 @@ def piece_ai() -> str:
     return markdown_html((ROOT / "AI-DISCLOSURE.md").read_text(encoding="utf-8"))
 
 
-AI_INFO = ROOT / "game/data/ai_info.json"
-
-
-def plain(text: str) -> str:
-    """Markdown inline to plain words: **bold**, `code` and [links](url) lose their marks."""
-    text = re.sub(r"\[([^\]]+)\]\([^)\s]+\)", r"\1", text)
-    return text.replace("**", "").replace("`", "")
-
-
-def full_blocks(text: str) -> list:
-    """The whole disclosure as plain-text blocks: {"t": "h1"|"h2"|"h3"|"p"|"li"|"quote", "s": words}."""
-    blocks, para = [], []
-
-    def flush():
-        if para:
-            blocks.append({"t": "p", "s": plain(" ".join(para))})
-            para.clear()
-
-    for line in text.split("\n"):
-        s = line.strip()
-        if not s:
-            flush()
-            continue
-        for mark, kind in (("### ", "h3"), ("## ", "h2"), ("# ", "h1"), ("- ", "li"), ("> ", "quote")):
-            if s.startswith(mark):
-                flush()
-                blocks.append({"t": kind, "s": plain(s[len(mark):])})
-                break
-        else:
-            if blocks and blocks[-1]["t"] == "li" and not para:
-                blocks[-1]["s"] += " " + plain(s)
-            else:
-                para.append(s)
-    flush()
-    return blocks
-
-
-def ai_info() -> str:
-    """The game's AI info screen (issue #102): AI-DISCLOSURE.md's "At a glance" section, as JSON."""
-    text = re.sub(r"<!--.*?-->", "", (ROOT / "AI-DISCLOSURE.md").read_text(encoding="utf-8"), flags=re.S)
-    m = re.search(r"^## At a glance\n(.*?)(?=^## )", text, re.S | re.M)
-    if not m:
-        sys.exit("AI-DISCLOSURE.md: no '## At a glance' section")
-    groups = []
-    for line in m.group(1).split("\n"):
-        s = line.strip()
-        if s.startswith("### "):
-            groups.append({"title": plain(s[4:]), "items": []})
-        elif s.startswith("- ") and groups:
-            groups[-1]["items"].append(plain(s[2:]))
-    data = {"_about": "Written by tools/sync_site.py from AI-DISCLOSURE.md (the one source); don't edit it here. "
-                      "'groups' is its 'At a glance' section, for the game's AI info screen (issue #102); 'full' is the "
-                      "whole disclosure as blocks (h1, h2, h3, p, li, quote), for the in-game full disclosure (issue #109).",
-            "groups": groups, "full": full_blocks(text)}
-    return json.dumps(data, indent="\t", ensure_ascii=False) + "\n"
-
-
 PIECES = {"loader": piece_loader, "header": piece_header, "footer": piece_footer, "install-app": piece_install_app, "support": piece_support,
           "privacy": piece_privacy, "ai": piece_ai, "description": piece_description, "hero": piece_hero, "screens": piece_screens,
           "history": piece_history, "languages": None}
@@ -453,11 +396,6 @@ def main() -> None:
             stale.append(f"{path.relative_to(ROOT)}: description")
             if not check:
                 path.write_text(text[:m.start()] + wanted + text[m.end():], encoding="utf-8")
-    wanted_info = ai_info()
-    if not AI_INFO.exists() or AI_INFO.read_text(encoding="utf-8") != wanted_info:
-        stale.append(f"{AI_INFO.relative_to(ROOT)}: At a glance")
-        if not check:
-            AI_INFO.write_text(wanted_info, encoding="utf-8")
     for item in stale:
         print(("out of date: " if check else "updated: ") + item)
     if check and stale:
