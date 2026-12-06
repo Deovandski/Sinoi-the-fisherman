@@ -55,7 +55,8 @@ func _init() -> void:
 	var player: AudioStreamPlayer = audio._music
 	audio.music("world")
 	await process_frame
-	_check(song == "blue-scales-slow" and audio.now_playing() == song and audio._music == player and player.playing, "the map keeps the main menu's song: the world shares it (%s)" % song)
+	# The main menu's song is Blue Scales or its halfway alt (issue #342): either way the world shares it.
+	_check(AudioScript.base_of(song) == "blue-scales-slow" and audio.now_playing() == song and audio._music == player and player.playing, "the map keeps the main menu's song: the world shares it (%s)" % song)
 	audio.music("sincera")
 	await process_frame
 	_check(audio._music != player and audio._music.playing and player.playing, "a new track cross-fades in while the old one fades out")
