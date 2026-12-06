@@ -19,6 +19,10 @@
   "en": "Open <a href=\"~/play/\">the game</a>, tap <em>Share</em> → <em>Add to Home Screen</em>.",
   "t": "Buka <a href=\"~/play/\">permainan</a>, ketik <em>Kongsi</em> → <em>Tambah ke Skrin Utama</em>."
  },
+ "0df7556e2e7c": {
+  "en": "White paper",
+  "t": "Kertas putih"
+ },
  "10422f4118cc": {
   "en": "The home screen: the version at the top, then the A Husband Out of This World logo and the game's name over a sunset where Sinoi sleeps in his boat, with Play and Debug under the name, the purse and catches below them, and a trophy for the achievements",
   "t": "Skrin utama: versi di bahagian atas, kemudian logo A Husband Out of This World dan nama permainan di atas matahari terbenam tempat Sinoi tidur dalam perahunya, dengan Main dan Nyahpepijat di bawah nama, wang dan tangkapan di bawahnya, serta trofi untuk pencapaian"
@@ -31,13 +35,13 @@
   "en": "Docs and lore",
   "t": "Dokumen dan kisah latar"
  },
+ "1f87608e4ca1": {
+  "en": "The full series source files.",
+  "t": "Semua fail sumber siri ini."
+ },
  "2307fe74333f": {
   "en": "The game saves automatically in your browser (or on your phone). Saves never leave your device unless you export them.",
   "t": "Permainan menyimpan secara automatik dalam pelayar anda (atau di telefon anda). Simpanan tidak pernah meninggalkan peranti anda melainkan anda mengeksportnya."
- },
- "2993cfb10655": {
-  "en": "#HusbandOutWorld: the full series source files",
-  "t": "#HusbandOutWorld: semua fail sumber siri ini"
  },
  "2b7951154692": {
   "en": "The journal",
@@ -50,6 +54,10 @@
  "30b2f51e7e5d": {
   "en": "The world of Vraki",
   "t": "Dunia Vraki"
+ },
+ "352be34823df": {
+  "en": "The series' website: the novels, the webcomic and the World Lore.",
+  "t": "Laman web siri ini: novel, komik web dan World Lore."
  },
  "432a8cb71a48": {
   "en": "<strong>Made for touch screens.</strong> The game is designed first for phones and tablets, and later sections need up to two fingers at once. A mouse works for trying the prototype, but it can't do multi-finger moves.",
@@ -111,6 +119,10 @@
   "en": "The calendar",
   "t": "Kalendar"
  },
+ "5fd566a63bf4": {
+  "en": "Illustrator brief",
+  "t": "Taklimat pelukis"
+ },
  "616b3a6fd860": {
   "en": "Sinoi the Fisherman",
   "t": "Sinoi the Fisherman"
@@ -167,9 +179,21 @@
   "en": "Active pre-production · production starts Q1 2027",
   "t": "Praproduksi aktif · produksi bermula S1 2027"
  },
+ "86c18d0c9727": {
+  "en": "How the game and this website work, and why.",
+  "t": "Cara permainan dan laman web ini berfungsi, dan mengapa."
+ },
+ "8991b34090fd": {
+  "en": "Vraki West March Campaign",
+  "t": "Vraki West March Campaign"
+ },
  "8a351444f67c": {
   "en": "Clearing your browser",
   "t": "Mengosongkan pelayar anda"
+ },
+ "8dc44e97635e": {
+  "en": "The web and Android versions.",
+  "t": "Versi web dan Android."
  },
  "90ccd6497400": {
   "en": "History",
@@ -178,6 +202,14 @@
  "9527d07616a1": {
   "en": "<strong>Q1 2027:</strong> prototype of the fishing fight on real phones, with placeholder art.",
   "t": "<strong>S1 2027:</strong> prototaip pertarungan memancing pada telefon sebenar, dengan seni sementara."
+ },
+ "954231b300c6": {
+  "en": "Draft research and design direction.",
+  "t": "Draf penyelidikan dan hala tuju reka bentuk."
+ },
+ "958ad16c8fac": {
+  "en": "What's made with AI and what's human: art, music, code and translations.",
+  "t": "Apa yang dibuat dengan AI dan apa yang buatan manusia: seni, muzik, kod dan terjemahan."
  },
  "97440666a6f7": {
   "en": "Inspired by Stardew Valley's tackle system: the right bait decides what bites, and the right tackle is how you beat the hardest fish.",
@@ -191,9 +223,9 @@
   "en": "Brought to you by Deovandski, author of the #HusbandOutWorld series and CEO/Founder of Wizard Deo Solutions. Have fun! If you want to support me, buy the eBooks on Amazon, or host a West March D&amp;D campaign using the World Lore.",
   "t": "Dibawakan oleh Deovandski, pengarang siri #HusbandOutWorld dan CEO/Pengasas Wizard Deo Solutions. Selamat berseronok! Jika anda mahu menyokong saya, belilah eBook di Amazon, atau anjurkan kempen D&amp;D West March menggunakan World Lore."
  },
- "a1b4ff974657": {
-  "en": "Tech Specs: how the game and this website work, and why",
-  "t": "Spesifikasi Teknikal: cara permainan dan laman web ini berfungsi, dan mengapa"
+ "9d914bfcf1c5": {
+  "en": "Building",
+  "t": "Membina"
  },
  "a2d8fe8c39e5": {
   "en": "The fight box",
@@ -206,6 +238,10 @@
  "ab242ddb4fc6": {
   "en": "Clearing site data for this page deletes the browser save. Export first if you want to keep it.",
   "t": "Mengosongkan data laman untuk halaman ini memadamkan simpanan pelayar. Eksport dahulu jika anda mahu menyimpannya."
+ },
+ "adef4ecddc63": {
+  "en": "Sprite sizes, animation, Godot export rules.",
+  "t": "Saiz sprite, animasi, peraturan eksport Godot."
  },
  "aebde37ff21d": {
   "en": "The Vraki calendar for Adrian 1015 A.G., with each day's weather and catches",
@@ -239,10 +275,6 @@
   "en": "Updates",
   "t": "Kemas kini"
  },
- "c9e9fccf836d": {
-  "en": "Illustrator brief: sprite sizes, animation, Godot export rules",
-  "t": "Taklimat pelukis: saiz sprite, animasi, peraturan eksport Godot"
- },
  "ca27e1b1ccd9": {
   "en": "The journal: every fish caught, with its biggest catch, where it lives and a line of lore",
   "t": "Jurnal: setiap ikan yang ditangkap, dengan tangkapan terbesarnya, tempat ia hidup dan sebaris kisah latar"
@@ -251,13 +283,13 @@
   "en": "Press <em>Export save</em> to download your save as a small <code>.json</code> file. Keep it as a backup or move it to another device.",
   "t": "Tekan <em>Eksport simpanan</em> untuk memuat turun simpanan anda sebagai fail <code>.json</code> yang kecil. Simpan sebagai sandaran atau pindahkan ke peranti lain."
  },
+ "d3e5214e7928": {
+  "en": "#HusbandOutWorld",
+  "t": "#HusbandOutWorld"
+ },
  "d6fbc9d2bdd5": {
   "en": "Import",
   "t": "Import"
- },
- "db9cb38ebdf6": {
-  "en": "Vraki West March Campaign: World Lore summaries",
-  "t": "Vraki West March Campaign: ringkasan World Lore"
  },
  "deaa76beef76": {
   "en": "Fish are fought on a small trackpad-like box: follow the fish and its wake, tap on cue, shake, spin to reel. Your finger rests just under the box and plays a little above itself, so it never hides the fish.",
@@ -267,21 +299,17 @@
   "en": "A Forway embassy: the guard at his desk, Forway loans and today's Hash bounties",
   "t": "Kedutaan Forway: pengawal di mejanya, pinjaman Forway dan ganjaran Hash hari ini"
  },
- "df667f5f223b": {
-  "en": "Building the web and Android versions",
-  "t": "Membina versi web dan Android"
- },
  "e00019ab34f3": {
   "en": "A fight in winter",
   "t": "Pertarungan musim sejuk"
  },
- "e35ed872ea07": {
-  "en": "White paper (draft research and design direction)",
-  "t": "Kertas putih (draf penyelidikan dan hala tuju reka bentuk)"
- },
  "e49d93359d7d": {
   "en": "The world map",
   "t": "Peta dunia"
+ },
+ "eed4a8f4dcde": {
+  "en": "World Lore summaries.",
+  "t": "Ringkasan World Lore."
  },
  "efb30f79d2ea": {
   "en": "Bait and tackle",

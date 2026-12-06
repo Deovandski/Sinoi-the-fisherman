@@ -38,6 +38,12 @@ func _init() -> void:
 	_check(preview.variant == 0, "cycling past the last wraps to the first")
 	preview.free()
 
+	# The game's website, opened from the game, says so (issue #354).
+	var site := Credits.link("website")
+	_check(Credits.from_app(site) == site + "?src=inAppInfo", "the website link says it's from the game")
+	_check(Credits.from_app(site + "#docs") == site + "?src=inAppInfo#docs", "before a #part")
+	_check(Credits.from_app("https://husbandoutworld.com/") == "https://husbandoutworld.com/", "other sites' links are left alone")
+
 	if _failures == 0:
 		print("All asset tests passed.")
 	quit(1 if _failures > 0 else 0)
