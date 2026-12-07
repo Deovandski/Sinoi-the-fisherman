@@ -1918,6 +1918,11 @@ msgid "%s market"
 msgstr "Mercado de %s"
 
 #: scripts/market_screen.gd
+#, c-format
+msgid "Forway takes %d%% of every sale until the loan is paid"
+msgstr "Forway se queda el %d%% de cada venta hasta pagar el préstamo"
+
+#: scripts/market_screen.gd
 msgid "Your backpack"
 msgstr "Tu mochila"
 
@@ -2979,6 +2984,16 @@ msgstr "alto"
 msgid "none yet"
 msgstr "ninguno aún"
 
+#: scripts/ui/debt_bar.gd
+#, c-format
+msgid "Paid %s of %s"
+msgstr "Pagado %s de %s"
+
+#: scripts/ui/debt_bar.gd
+#, c-format
+msgid "+%s if you sell"
+msgstr "+%s si vendes"
+
 #: scripts/ui/difficulty_slider.gd
 msgid "Easy"
 msgstr "Fácil"
@@ -3152,6 +3167,15 @@ msgstr "Trato"
 #: scripts/ui/explainers.gd
 msgid "Sells and buys everything on the counter at once. Nothing happens until you press it."
 msgstr "Vende y compra todo lo del mostrador de una vez. No pasa nada hasta que lo pulses."
+
+#: scripts/ui/explainers.gd
+msgid "Forway's cut"
+msgstr "La parte de Forway"
+
+#: scripts/ui/explainers.gd
+#, c-format
+msgid "While Sinoi owes Forway, Forway takes %d%% of everything he sells, and it pays off the loan. The bar shows how much is paid. With something on the counter, the green part is what selling it would pay off."
+msgstr "Mientras Sinoi le deba a Forway, Forway se queda el %d%% de todo lo que vende, y eso paga el préstamo. La barra muestra cuánto está pagado. Con algo en el mostrador, la parte verde es lo que pagaría venderlo."
 
 #: scripts/ui/explainers.gd
 msgid "Drag a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."

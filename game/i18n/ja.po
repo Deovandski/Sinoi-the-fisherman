@@ -1911,6 +1911,11 @@ msgid "%s market"
 msgstr "%s の市場"
 
 #: scripts/market_screen.gd
+#, c-format
+msgid "Forway takes %d%% of every sale until the loan is paid"
+msgstr "借金を返すまで、売上の %d%% をフォーウェイが取る"
+
+#: scripts/market_screen.gd
 msgid "Your backpack"
 msgstr "あなたのバックパック"
 
@@ -2948,6 +2953,16 @@ msgstr "高"
 msgid "none yet"
 msgstr "まだない"
 
+#: scripts/ui/debt_bar.gd
+#, c-format
+msgid "Paid %s of %s"
+msgstr "返済 %s / %s"
+
+#: scripts/ui/debt_bar.gd
+#, c-format
+msgid "+%s if you sell"
+msgstr "売れば +%s"
+
 #: scripts/ui/difficulty_slider.gd
 msgid "Easy"
 msgstr "やさしい"
@@ -3121,6 +3136,15 @@ msgstr "取引"
 #: scripts/ui/explainers.gd
 msgid "Sells and buys everything on the counter at once. Nothing happens until you press it."
 msgstr "カウンターの上のものを一度に売り買いする。押すまで何も起きない。"
+
+#: scripts/ui/explainers.gd
+msgid "Forway's cut"
+msgstr "フォーウェイの取り分"
+
+#: scripts/ui/explainers.gd
+#, c-format
+msgid "While Sinoi owes Forway, Forway takes %d%% of everything he sells, and it pays off the loan. The bar shows how much is paid. With something on the counter, the green part is what selling it would pay off."
+msgstr "シノイがフォーウェイに借金している間、売ったものの %d%% をフォーウェイが取り、それが返済になる。バーは返した分を示す。カウンターに何か載っていると、緑の部分はそれを売れば返せる額。"
 
 #: scripts/ui/explainers.gd
 msgid "Drag a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."

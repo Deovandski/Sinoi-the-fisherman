@@ -1911,6 +1911,11 @@ msgid "%s market"
 msgstr "%s 시장"
 
 #: scripts/market_screen.gd
+#, c-format
+msgid "Forway takes %d%% of every sale until the loan is paid"
+msgstr "대출을 다 갚을 때까지 포웨이가 판매액의 %d%%를 가져가요"
+
+#: scripts/market_screen.gd
 msgid "Your backpack"
 msgstr "내 배낭"
 
@@ -2948,6 +2953,16 @@ msgstr "높음"
 msgid "none yet"
 msgstr "아직 없음"
 
+#: scripts/ui/debt_bar.gd
+#, c-format
+msgid "Paid %s of %s"
+msgstr "%s / %s 갚음"
+
+#: scripts/ui/debt_bar.gd
+#, c-format
+msgid "+%s if you sell"
+msgstr "팔면 +%s"
+
 #: scripts/ui/difficulty_slider.gd
 msgid "Easy"
 msgstr "쉬움"
@@ -3121,6 +3136,15 @@ msgstr "거래"
 #: scripts/ui/explainers.gd
 msgid "Sells and buys everything on the counter at once. Nothing happens until you press it."
 msgstr "카운터 위의 모든 것을 한 번에 팔고 사요. 누르기 전엔 아무 일도 없어요."
+
+#: scripts/ui/explainers.gd
+msgid "Forway's cut"
+msgstr "포웨이의 몫"
+
+#: scripts/ui/explainers.gd
+#, c-format
+msgid "While Sinoi owes Forway, Forway takes %d%% of everything he sells, and it pays off the loan. The bar shows how much is paid. With something on the counter, the green part is what selling it would pay off."
+msgstr "시노이가 포웨이에 빚이 있는 동안, 포웨이는 그가 파는 모든 것의 %d%%를 가져가고, 그만큼 대출이 줄어요. 막대는 얼마나 갚았는지 보여 줘요. 계산대에 뭔가 올려 두면, 초록색 부분이 그걸 팔면 갚을 수 있는 만큼이에요."
 
 #: scripts/ui/explainers.gd
 msgid "Drag a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."

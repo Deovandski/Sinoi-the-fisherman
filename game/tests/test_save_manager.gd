@@ -68,6 +68,8 @@ func _init() -> void:
 	_check(int(v36.play.get("made_it", -1)) == 0, "a new save hasn't seen the good ending")
 	# Version 38 (issue #347): the mini-games met, so a first card holds.
 	_check(typeof(v36.get("seen_modes")) == TYPE_ARRAY and (v36.seen_modes as Array).is_empty(), "a new save hasn't met any mini-game")
+	# Version 39 (issue #373): a Forway loan counts what's been paid on it.
+	_check(SaveManagerScript.VERSION >= 39 and (v36.play.loans.forway as Dictionary).is_empty(), "a new save owes Forway nothing, so nothing paid yet")
 
 	_check(typeof(SaveManagerScript.new().default_data().playtest.get("backpack")) == TYPE_DICTIONARY, "the backpack test has a place in the save")
 	# Playtest results survive a round trip.

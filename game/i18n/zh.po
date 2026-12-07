@@ -1911,6 +1911,11 @@ msgid "%s market"
 msgstr "%s 市场"
 
 #: scripts/market_screen.gd
+#, c-format
+msgid "Forway takes %d%% of every sale until the loan is paid"
+msgstr "还清贷款前，福威拿走每笔买卖的 %d%%"
+
+#: scripts/market_screen.gd
 msgid "Your backpack"
 msgstr "你的背包"
 
@@ -2948,6 +2953,16 @@ msgstr "高"
 msgid "none yet"
 msgstr "还没有"
 
+#: scripts/ui/debt_bar.gd
+#, c-format
+msgid "Paid %s of %s"
+msgstr "已还 %s / %s"
+
+#: scripts/ui/debt_bar.gd
+#, c-format
+msgid "+%s if you sell"
+msgstr "卖掉可还 +%s"
+
 #: scripts/ui/difficulty_slider.gd
 msgid "Easy"
 msgstr "简单"
@@ -3121,6 +3136,15 @@ msgstr "成交"
 #: scripts/ui/explainers.gd
 msgid "Sells and buys everything on the counter at once. Nothing happens until you press it."
 msgstr "一次卖出并买下柜台上的所有东西。不按就什么都不会发生。"
+
+#: scripts/ui/explainers.gd
+msgid "Forway's cut"
+msgstr "福威的抽成"
+
+#: scripts/ui/explainers.gd
+#, c-format
+msgid "While Sinoi owes Forway, Forway takes %d%% of everything he sells, and it pays off the loan. The bar shows how much is paid. With something on the counter, the green part is what selling it would pay off."
+msgstr "Sinoi 欠福威钱的时候，他卖的所有东西福威都要拿走 %d%%，用来还贷款。进度条显示已经还了多少。柜台上有东西时，绿色部分就是卖掉它能还掉的钱。"
 
 #: scripts/ui/explainers.gd
 msgid "Drag a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."

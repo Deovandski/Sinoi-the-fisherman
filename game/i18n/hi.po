@@ -1918,6 +1918,11 @@ msgid "%s market"
 msgstr "%s बाज़ार"
 
 #: scripts/market_screen.gd
+#, c-format
+msgid "Forway takes %d%% of every sale until the loan is paid"
+msgstr "कर्ज़ चुकने तक फ़ॉरवे हर बिक्री का %d%% लेता है"
+
+#: scripts/market_screen.gd
 msgid "Your backpack"
 msgstr "आपका बैकपैक"
 
@@ -2979,6 +2984,16 @@ msgstr "ज़्यादा"
 msgid "none yet"
 msgstr "अभी कोई नहीं"
 
+#: scripts/ui/debt_bar.gd
+#, c-format
+msgid "Paid %s of %s"
+msgstr "%s चुकाए, कुल %s में से"
+
+#: scripts/ui/debt_bar.gd
+#, c-format
+msgid "+%s if you sell"
+msgstr "बेचने पर +%s"
+
 #: scripts/ui/difficulty_slider.gd
 msgid "Easy"
 msgstr "आसान"
@@ -3152,6 +3167,15 @@ msgstr "सौदा"
 #: scripts/ui/explainers.gd
 msgid "Sells and buys everything on the counter at once. Nothing happens until you press it."
 msgstr "काउंटर पर सब कुछ एक साथ बेचता और ख़रीदता है। दबाने तक कुछ नहीं होता।"
+
+#: scripts/ui/explainers.gd
+msgid "Forway's cut"
+msgstr "फ़ॉरवे का हिस्सा"
+
+#: scripts/ui/explainers.gd
+#, c-format
+msgid "While Sinoi owes Forway, Forway takes %d%% of everything he sells, and it pays off the loan. The bar shows how much is paid. With something on the counter, the green part is what selling it would pay off."
+msgstr "जब तक सिनोई पर फ़ॉरवे का कर्ज़ है, फ़ॉरवे उसकी हर बिक्री का %d%% लेता है, और उससे कर्ज़ चुकता है। पट्टी दिखाती है कितना चुक गया। काउंटर पर कुछ हो तो हरा हिस्सा बताता है कि उसे बेचने से कितना चुकेगा।"
 
 #: scripts/ui/explainers.gd
 msgid "Drag a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."

@@ -1911,6 +1911,11 @@ msgid "%s market"
 msgstr "Chợ %s"
 
 #: scripts/market_screen.gd
+#, c-format
+msgid "Forway takes %d%% of every sale until the loan is paid"
+msgstr "Forway lấy %d%% mỗi lần bán cho đến khi trả hết nợ"
+
+#: scripts/market_screen.gd
 msgid "Your backpack"
 msgstr "Ba lô của bạn"
 
@@ -2948,6 +2953,16 @@ msgstr "cao"
 msgid "none yet"
 msgstr "chưa có"
 
+#: scripts/ui/debt_bar.gd
+#, c-format
+msgid "Paid %s of %s"
+msgstr "Đã trả %s / %s"
+
+#: scripts/ui/debt_bar.gd
+#, c-format
+msgid "+%s if you sell"
+msgstr "+%s nếu bán"
+
 #: scripts/ui/difficulty_slider.gd
 msgid "Easy"
 msgstr "Dễ"
@@ -3121,6 +3136,15 @@ msgstr "Chốt"
 #: scripts/ui/explainers.gd
 msgid "Sells and buys everything on the counter at once. Nothing happens until you press it."
 msgstr "Bán và mua mọi thứ trên quầy cùng lúc. Không có gì xảy ra cho đến khi bạn bấm."
+
+#: scripts/ui/explainers.gd
+msgid "Forway's cut"
+msgstr "Phần của Forway"
+
+#: scripts/ui/explainers.gd
+#, c-format
+msgid "While Sinoi owes Forway, Forway takes %d%% of everything he sells, and it pays off the loan. The bar shows how much is paid. With something on the counter, the green part is what selling it would pay off."
+msgstr "Khi Sinoi còn nợ Forway, Forway lấy %d%% mọi thứ anh bán, và số đó trừ vào khoản vay. Thanh cho biết đã trả được bao nhiêu. Khi có thứ trên quầy, phần màu xanh là số tiền bán nó sẽ trả được."
 
 #: scripts/ui/explainers.gd
 msgid "Drag a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."

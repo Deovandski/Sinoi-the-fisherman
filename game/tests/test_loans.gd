@@ -8,6 +8,35 @@ const SaveManagerScript := preload("res://scripts/autoload/save_manager.gd")
 var _failures := 0
 
 
+## Issue #373: the market shows what's paid of the Forway loan, and in green
+## what the fish on the counter would pay off; the deal pays exactly that.
+func _market_debt_bar() -> void:
+	var save: Dictionary = SaveManagerScript.default_data()
+	save.pearls = 0
+	Loans.borrow_forway(save, 200)
+	var bag := Bags.backpack(save.play)
+	for i in 2:
+		var p := bag.add_to_hand("sanbi", 0, {"fish": "sanbi", "value": 30, "caught_at": "t%d" % i})
+		bag.place(p, bag.first_fit(p))
+	save.play.backpack = bag.to_dict()
+	var c := MarketCounter.new(save, "Sanbi")
+	_check(c.forway_share() == 0, "nothing on the counter: nothing would be paid off")
+	for p in c.mine.fish():
+		c.move_up(p, "fish")
+	var would := c.forway_share()
+	_check(would > 0 and would == roundi(c.fish_total() * Loans.garnish_share()) and c.kept() + would == c.fish_total(), "fish on the counter: Forway's 70%% would pay off %d" % would)
+	var owed := Loans.forway_owed(save)
+	var out := c.deal()
+	_check(int(out.forway) == would and Loans.forway_paid(save) == would and Loans.forway_owed(save) == owed - would, "the deal pays off what the green part showed")
+	var bar := DebtBar.new()
+	bar.show_debt(Loans.forway_paid(save), Loans.forway_owed(save), 0)
+	var s := bar.shares()
+	_check(is_equal_approx(s.x, float(would) / float(would + Loans.forway_owed(save))) and s.x == s.y, "the bar: paid of paid plus owed, nothing green")
+	bar.show_debt(10, 30, 50)
+	_check(is_equal_approx(bar.shares().y, 1.0), "green never goes past the whole debt")
+	bar.free()
+
+
 func _init() -> void:
 	var save: Dictionary = SaveManagerScript.default_data()
 	_check(Loans.has_embassy("Sanbi") and Loans.has_embassy("Sundeath") and not Loans.has_embassy("Hifuna"), "every named place has an embassy, except Hifuna")
@@ -29,6 +58,8 @@ func _init() -> void:
 	var sale := Market.sell(save, bag, [piece], "Sanbi")
 	_check(int(sale.forway) > 0 and int(sale.kept) + int(sale.forway) == int(sale.earned) and int(save.pearls) == before + int(sale.kept), "the market hands Forway its share")
 	_check(Loans.pay_forway(save, 10) == 10, "pay some back at the embassy")
+	# Issue #373: the loan remembers what's been paid on it (sales and the embassy).
+	_check(Loans.forway_paid(save) == 35 + int(sale.forway) + 10, "paid so far: Forway's cuts and the embassy (%d)" % Loans.forway_paid(save))
 	save.pearls = 500
 	var owed := Loans.forway_owed(save)
 	_check(Loans.pay_forway(save) == owed and Loans.forway_owed(save) == 0 and Loans.can_borrow_forway(save), "pay it all and borrow again")
@@ -69,6 +100,7 @@ func _init() -> void:
 	Loans.borrow_shark(owes, "freeish", 250)
 	Loans.borrow_shark(owes, "sanbi", 100)
 	_check(Loans.biggest_shark(owes) == "freeish", "the danger card shows the shark he owes most")
+	_market_debt_bar()
 
 	if _failures == 0:
 		print("All loan tests passed.")
