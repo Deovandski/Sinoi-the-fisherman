@@ -55,7 +55,7 @@ func _init() -> void:
 	var player: AudioStreamPlayer = audio._music
 	audio.music("day")
 	await process_frame
-	_check(song.begins_with("fish-for-life") and audio.now_playing() == song and audio._music == player and player.playing, "day fishing keeps the main menu's song: both have Fish for Life (#419) (%s)" % song)
+	_check(MusicCatalog.tagged("title").has(song) and audio.now_playing() == song and audio._music == player and player.playing, "day fishing keeps the main menu's song: every main menu track also plays there (#419) (%s)" % song)
 	audio.music("sincera")
 	await process_frame
 	_check(audio._music != player and audio._music.playing and player.playing, "a new track cross-fades in while the old one fades out")
@@ -82,7 +82,7 @@ func _init() -> void:
 		_check(MusicCatalog.all().has(f), "assets/music/%s.ogg has a line in music.json" % f)
 	var title_tracks: Array[String] = audio.tracks_for("title")
 	title_tracks.sort()
-	_check(title_tracks == ["fish-for-life", "fish-for-life-bossa-style"], "the main menu plays Fish for Life and its bossa style, not Blue Scales any more (#419) (%s)" % str(title_tracks))
+	_check(title_tracks == ["blue-scales-slow", "fish-for-life", "fish-for-life-bossa-style"], "the main menu plays Blue Scales (slow) and both Fish for Life tracks (#419, #426) (%s)" % str(title_tracks))
 	_check(audio.tracks_for("day").has("fish-for-life") and audio.tracks_for("day").has("fish-for-life-bossa-style"), "day fishing can play both Fish for Life tracks (#419)")
 	_check(audio.tracks_for("world").has("blue-scales-slow"), "Blue Scales (slow) still plays anywhere but the main menu")
 	var world: Array[String] = audio.tracks_for("world")
