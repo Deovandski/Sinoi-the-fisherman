@@ -116,7 +116,9 @@ func has_autoplay() -> bool:
 ## Where fingers belong right now, in pad space: [{"at": Vector2,
 ## "radius": float}]. Follow and Slide modes: one circle per finger they
 ## want, left to right. Tap modes: every spot to tap now, the most urgent
-## first. Empty: nothing to point at.
+## first. Empty: nothing to point at. A tap target may add "zone" (a circle,
+## ring or rect, TouchHelper.zone_light()): the fight box then lights that
+## area up instead of drawing corner arrows round it (issue #411).
 func targets() -> Array:
 	return []
 

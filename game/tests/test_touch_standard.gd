@@ -20,6 +20,7 @@ func _init() -> void:
 	_test_twin_drift()
 	_test_good_play_is_ok()
 	_test_tap_spots()
+	_test_zone_lights()
 	_test_preview_speed()
 	if _failures == 0:
 		print("All touch standard tests passed.")
@@ -119,6 +120,23 @@ func _test_tap_spots() -> void:
 				inside = inside and at.x >= -1.0 and at.y >= -1.0 and at.x <= SIDE + 1.0 and at.y <= SIDE + 1.0 and float(t.radius) > 0.0
 		_check(seen > 0, "%s points at spots to tap" % e.id)
 		_check(inside, "%s: its spots are inside the pad" % e.id)
+
+
+## Issue #411: Tap Tempo lights up the part of the drum to hit (a zone)
+## instead of corner arrows: the centre for a cyan note, the whole rim ring
+## for a black one.
+func _test_zone_lights() -> void:
+	var mode := FightCatalog.create("tap_tempo", SIDE, {"seed": 5}, 0.3)
+	var shapes := {}
+	var every := true
+	while mode.time < 20.0:
+		mode.step(DT, {})
+		for t in mode.targets():
+			every = every and t.has("zone")
+			if t.has("zone"):
+				shapes[(t.zone as Dictionary).keys()[0]] = true
+	_check(every, "every Tap Tempo target lights a zone")
+	_check(shapes.has("circle") and shapes.has("ring"), "the centre lights as a circle and the rim as a ring (%s)" % str(shapes.keys()))
 
 
 func _check(ok: bool, what: String) -> void:
