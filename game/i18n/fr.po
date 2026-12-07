@@ -410,6 +410,12 @@ msgstr "Une escorte. Les auberges de la route à moitié prix."
 msgid "An overturned cart, a cold fire, sacks torn open: bandits left in a hurry. Something big shifts behind the cart. It could be a trap."
 msgstr "Un chariot renversé, un feu éteint, des sacs éventrés : des bandits sont partis en vitesse. Quelque chose de gros bouge derrière le chariot. C'est peut-être un piège."
 
+msgid "Anywhere but the main menu"
+msgstr "Partout sauf le menu principal"
+
+msgid "(anywhere)"
+msgstr "(partout)"
+
 msgid "Aquamarine"
 msgstr "Aquamarine"
 
@@ -1097,6 +1103,9 @@ msgstr "Jour"
 
 msgid "day and night"
 msgstr "jour et nuit"
+
+msgid "Day fishing"
+msgstr "Pêche de jour"
 
 msgid "Deal"
 msgstr "Marché conclu"
@@ -2339,11 +2348,17 @@ msgstr "Réussi !"
 msgid "Magatum"
 msgstr "Magatum"
 
+msgid "Main menu"
+msgstr "Menu principal"
+
 msgid "main road"
 msgstr "route principale"
 
 msgid "< Map"
 msgstr "< Carte"
+
+msgid "Map and menus"
+msgstr "Carte et menus"
 
 msgid "Market"
 msgstr "Marché"
@@ -2462,6 +2477,9 @@ msgstr "Musique"
 msgid "Music (loops)"
 msgstr "Musique (en boucle)"
 
+msgid "Music groups"
+msgstr "Groupes de musique"
+
 #. data/achievements.json: namesake.name
 msgid "Namesake"
 msgstr "Homonyme"
@@ -2505,6 +2523,9 @@ msgstr "Nuit"
 
 msgid "Night falls"
 msgstr "La nuit tombe"
+
+msgid "Night fishing"
+msgstr "Pêche de nuit"
 
 #. data/achievements.json: night_shift.name
 msgid "Night Shift"
@@ -2581,6 +2602,9 @@ msgstr "Aucune (le nord irradié)"
 
 msgid "none yet"
 msgstr "aucun pour l'instant"
+
+msgid "(none)"
+msgstr "(aucun)"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: None of those today. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Non’o’dem’ today’"
@@ -3090,6 +3114,9 @@ msgstr "Rivières"
 #. data/places.json: Blood.water
 msgid "Rivers, mountain lakes"
 msgstr "Rivières, lacs de montagne"
+
+msgid "Road"
+msgstr "Route"
 
 msgid "Road events: try them"
 msgstr "Événements sur la route : les essayer"

@@ -408,6 +408,12 @@ msgstr "Ada pengiring. Rumah tumpangan tepi jalan separuh harga."
 msgid "An overturned cart, a cold fire, sacks torn open: bandits left in a hurry. Something big shifts behind the cart. It could be a trap."
 msgstr "Pedati terbalik, unggun api sejuk, guni terkoyak: penyamun pergi tergesa-gesa. Sesuatu yang besar bergerak di belakang pedati. Mungkin ini perangkap."
 
+msgid "Anywhere but the main menu"
+msgstr "Di mana-mana kecuali menu utama"
+
+msgid "(anywhere)"
+msgstr "(di mana-mana)"
+
 msgid "Aquamarine"
 msgstr "Aquamarine"
 
@@ -1072,6 +1078,9 @@ msgstr "Siang"
 
 msgid "day and night"
 msgstr "siang dan malam"
+
+msgid "Day fishing"
+msgstr "Memancing siang"
 
 msgid "Deal"
 msgstr "Urus niaga"
@@ -2305,11 +2314,17 @@ msgstr "Berjaya!"
 msgid "Magatum"
 msgstr "Magatum"
 
+msgid "Main menu"
+msgstr "Menu utama"
+
 msgid "main road"
 msgstr "jalan utama"
 
 msgid "< Map"
 msgstr "< Peta"
+
+msgid "Map and menus"
+msgstr "Peta dan menu"
 
 msgid "Market"
 msgstr "Pasar"
@@ -2428,6 +2443,9 @@ msgstr "Muzik"
 msgid "Music (loops)"
 msgstr "Muzik (berulang)"
 
+msgid "Music groups"
+msgstr "Kumpulan muzik"
+
 #. data/achievements.json: namesake.name
 msgid "Namesake"
 msgstr "Senama"
@@ -2471,6 +2489,9 @@ msgstr "Malam"
 
 msgid "Night falls"
 msgstr "Malam tiba"
+
+msgid "Night fishing"
+msgstr "Memancing malam"
 
 #. data/achievements.json: night_shift.name
 msgid "Night Shift"
@@ -2547,6 +2568,9 @@ msgstr "Tiada (utara yang tercemar radiasi)"
 
 msgid "none yet"
 msgstr "belum ada"
+
+msgid "(none)"
+msgstr "(tiada)"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: None of those today. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Non’o’dem’ today’"
@@ -3054,6 +3078,9 @@ msgstr "Sungai"
 #. data/places.json: Blood.water
 msgid "Rivers, mountain lakes"
 msgstr "Sungai, tasik gunung"
+
+msgid "Road"
+msgstr "Jalan"
 
 msgid "Road events: try them"
 msgstr "Peristiwa jalan: cuba"

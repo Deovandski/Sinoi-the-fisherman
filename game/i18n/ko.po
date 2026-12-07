@@ -408,6 +408,12 @@ msgstr "호위 동행. 길가 여관 반값."
 msgid "An overturned cart, a cold fire, sacks torn open: bandits left in a hurry. Something big shifts behind the cart. It could be a trap."
 msgstr "뒤집힌 수레, 식은 불, 찢긴 자루: 산적들이 서둘러 떠났어요. 수레 뒤에서 뭔가 큰 게 움직여요. 함정일지도 몰라요."
 
+msgid "Anywhere but the main menu"
+msgstr "메인 메뉴를 뺀 어디서나"
+
+msgid "(anywhere)"
+msgstr "(어디서나)"
+
 msgid "Aquamarine"
 msgstr "아쿠아마린"
 
@@ -1072,6 +1078,9 @@ msgstr "낮"
 
 msgid "day and night"
 msgstr "낮과 밤"
+
+msgid "Day fishing"
+msgstr "낮 낚시"
 
 msgid "Deal"
 msgstr "거래"
@@ -2305,11 +2314,17 @@ msgstr "해냈다!"
 msgid "Magatum"
 msgstr "마가툼"
 
+msgid "Main menu"
+msgstr "메인 메뉴"
+
 msgid "main road"
 msgstr "큰길"
 
 msgid "< Map"
 msgstr "< 지도"
+
+msgid "Map and menus"
+msgstr "지도와 메뉴"
 
 msgid "Market"
 msgstr "시장"
@@ -2428,6 +2443,9 @@ msgstr "음악"
 msgid "Music (loops)"
 msgstr "음악 (반복)"
 
+msgid "Music groups"
+msgstr "음악 그룹"
+
 #. data/achievements.json: namesake.name
 msgid "Namesake"
 msgstr "이름의 주인"
@@ -2471,6 +2489,9 @@ msgstr "밤"
 
 msgid "Night falls"
 msgstr "밤이 왔어요"
+
+msgid "Night fishing"
+msgstr "밤 낚시"
 
 #. data/achievements.json: night_shift.name
 msgid "Night Shift"
@@ -2547,6 +2568,9 @@ msgstr "없음 (방사능에 오염된 북쪽)"
 
 msgid "none yet"
 msgstr "아직 없음"
+
+msgid "(none)"
+msgstr "(없음)"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: None of those today. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Non’o’dem’ today’"
@@ -3054,6 +3078,9 @@ msgstr "강"
 #. data/places.json: Blood.water
 msgid "Rivers, mountain lakes"
 msgstr "강, 산속 호수"
+
+msgid "Road"
+msgstr "길"
 
 msgid "Road events: try them"
 msgstr "길 위의 사건: 해 보기"

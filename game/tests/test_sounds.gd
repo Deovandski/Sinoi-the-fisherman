@@ -53,9 +53,9 @@ func _init() -> void:
 	await create_timer(AudioScript.FADE + 0.3).timeout
 	var song: String = audio.now_playing()
 	var player: AudioStreamPlayer = audio._music
-	audio.music("world")
+	audio.music("day")
 	await process_frame
-	_check(song == "blue-scales-slow" and audio.now_playing() == song and audio._music == player and player.playing, "the map keeps the main menu's song: the world shares it (%s)" % song)
+	_check(song.begins_with("fish-for-life") and audio.now_playing() == song and audio._music == player and player.playing, "day fishing keeps the main menu's song: both have Fish for Life (#419) (%s)" % song)
 	audio.music("sincera")
 	await process_frame
 	_check(audio._music != player and audio._music.playing and player.playing, "a new track cross-fades in while the old one fades out")
@@ -82,8 +82,9 @@ func _init() -> void:
 		_check(MusicCatalog.all().has(f), "assets/music/%s.ogg has a line in music.json" % f)
 	var title_tracks: Array[String] = audio.tracks_for("title")
 	title_tracks.sort()
-	_check(title_tracks == ["blue-scales-slow", "fish-for-life"], "the main menu plays Deo's title tracks: Blue Scales (slow) and Fish for Life (#419) (%s)" % str(title_tracks))
-	_check(audio.tracks_for("day").has("fish-for-life"), "day fishing can play Fish for Life (#419)")
+	_check(title_tracks == ["fish-for-life", "fish-for-life-bossa-style"], "the main menu plays Fish for Life and its bossa style, not Blue Scales any more (#419) (%s)" % str(title_tracks))
+	_check(audio.tracks_for("day").has("fish-for-life") and audio.tracks_for("day").has("fish-for-life-bossa-style"), "day fishing can play both Fish for Life tracks (#419)")
+	_check(audio.tracks_for("world").has("blue-scales-slow"), "Blue Scales (slow) still plays anywhere but the main menu")
 	var world: Array[String] = audio.tracks_for("world")
 	_check(world.has("lifes-good") and world.has("blue-scales-slow") and not world.has("sincera") and world.size() == _expected(audio, "world"), "the world plays its own tracks and the ones for anywhere, not the night ones (%d)" % world.size())
 	var night: Array[String] = audio.tracks_for("night")

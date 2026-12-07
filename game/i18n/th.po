@@ -408,6 +408,12 @@ msgstr "มีผู้คุ้มกัน โรงเตี๊ยมริ�
 msgid "An overturned cart, a cold fire, sacks torn open: bandits left in a hurry. Something big shifts behind the cart. It could be a trap."
 msgstr "เกวียนพลิกคว่ำ กองไฟที่เย็นแล้ว กระสอบขาด: พวกโจรรีบหนีไป มีอะไรตัวใหญ่ขยับอยู่หลังเกวียน อาจเป็นกับดักก็ได้"
 
+msgid "Anywhere but the main menu"
+msgstr "ทุกที่ยกเว้นเมนูหลัก"
+
+msgid "(anywhere)"
+msgstr "(ทุกที่)"
+
 msgid "Aquamarine"
 msgstr "อความารีน"
 
@@ -1072,6 +1078,9 @@ msgstr "กลางวัน"
 
 msgid "day and night"
 msgstr "ทั้งกลางวันและกลางคืน"
+
+msgid "Day fishing"
+msgstr "ตกปลากลางวัน"
 
 msgid "Deal"
 msgstr "ตกลง"
@@ -2305,11 +2314,17 @@ msgstr "สำเร็จ!"
 msgid "Magatum"
 msgstr "มากาตุม"
 
+msgid "Main menu"
+msgstr "เมนูหลัก"
+
 msgid "main road"
 msgstr "ถนนสายหลัก"
 
 msgid "< Map"
 msgstr "< แผนที่"
+
+msgid "Map and menus"
+msgstr "แผนที่และเมนู"
 
 msgid "Market"
 msgstr "ตลาด"
@@ -2428,6 +2443,9 @@ msgstr "เพลง"
 msgid "Music (loops)"
 msgstr "เพลง (วนซ้ำ)"
 
+msgid "Music groups"
+msgstr "กลุ่มเพลง"
+
 #. data/achievements.json: namesake.name
 msgid "Namesake"
 msgstr "ชื่อเดียวกัน"
@@ -2471,6 +2489,9 @@ msgstr "กลางคืน"
 
 msgid "Night falls"
 msgstr "ค่ำแล้ว"
+
+msgid "Night fishing"
+msgstr "ตกปลากลางคืน"
 
 #. data/achievements.json: night_shift.name
 msgid "Night Shift"
@@ -2547,6 +2568,9 @@ msgstr "ไม่มี (ทิศเหนือที่มีกัมมั�
 
 msgid "none yet"
 msgstr "ยังไม่มี"
+
+msgid "(none)"
+msgstr "(ไม่มี)"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: None of those today. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Non’o’dem’ today’"
@@ -3054,6 +3078,9 @@ msgstr "แม่น้ำ"
 #. data/places.json: Blood.water
 msgid "Rivers, mountain lakes"
 msgstr "แม่น้ำ, ทะเลสาบบนภูเขา"
+
+msgid "Road"
+msgstr "ระหว่างทาง"
 
 msgid "Road events: try them"
 msgstr "เหตุการณ์ระหว่างทาง: ลองเล่น"

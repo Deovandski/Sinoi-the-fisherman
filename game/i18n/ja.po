@@ -408,6 +408,12 @@ msgstr "護衛つき。街道の宿屋は半額。"
 msgid "An overturned cart, a cold fire, sacks torn open: bandits left in a hurry. Something big shifts behind the cart. It could be a trap."
 msgstr "ひっくり返った荷車、冷えたたき火、破れた袋：山賊が慌てて逃げたあとだ。荷車の後ろで何か大きなものが動く。罠かもしれない。"
 
+msgid "Anywhere but the main menu"
+msgstr "メインメニュー以外のどこでも"
+
+msgid "(anywhere)"
+msgstr "（どこでも）"
+
 msgid "Aquamarine"
 msgstr "アクアマリン"
 
@@ -1072,6 +1078,9 @@ msgstr "昼"
 
 msgid "day and night"
 msgstr "昼も夜も"
+
+msgid "Day fishing"
+msgstr "昼の釣り"
 
 msgid "Deal"
 msgstr "取引"
@@ -2305,11 +2314,17 @@ msgstr "やった！"
 msgid "Magatum"
 msgstr "マガトゥム"
 
+msgid "Main menu"
+msgstr "メインメニュー"
+
 msgid "main road"
 msgstr "本街道"
 
 msgid "< Map"
 msgstr "< 地図"
+
+msgid "Map and menus"
+msgstr "マップとメニュー"
 
 msgid "Market"
 msgstr "市場"
@@ -2428,6 +2443,9 @@ msgstr "音楽"
 msgid "Music (loops)"
 msgstr "音楽（ループ）"
 
+msgid "Music groups"
+msgstr "音楽グループ"
+
 #. data/achievements.json: namesake.name
 msgid "Namesake"
 msgstr "名の由来"
@@ -2471,6 +2489,9 @@ msgstr "夜"
 
 msgid "Night falls"
 msgstr "夜になった"
+
+msgid "Night fishing"
+msgstr "夜の釣り"
 
 #. data/achievements.json: night_shift.name
 msgid "Night Shift"
@@ -2547,6 +2568,9 @@ msgstr "なし（放射能に汚れた北）"
 
 msgid "none yet"
 msgstr "まだない"
+
+msgid "(none)"
+msgstr "（なし）"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: None of those today. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Non’o’dem’ today’"
@@ -3054,6 +3078,9 @@ msgstr "川"
 #. data/places.json: Blood.water
 msgid "Rivers, mountain lakes"
 msgstr "川、山の湖"
+
+msgid "Road"
+msgstr "道中"
 
 msgid "Road events: try them"
 msgstr "道中のできごと：試す"
