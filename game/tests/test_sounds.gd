@@ -96,6 +96,7 @@ func _init() -> void:
 	_check(Sound.has_track("world") and Sound.has_track("sincera") and not Sound.has_track("nowhere"), "has_track knows vibes and tracks, not anything else")
 	_check(Sound.track_for("world", "no_such_city", "winter") == "world", "no city or season tracks: the plain vibe")
 	_check(Sound.track_for("night", "", "") == "night", "no place or season: the plain vibe")
+	_test_whistling_away(audio)
 	audio.stop_music()
 	await process_frame
 	audio.free()
@@ -106,6 +107,14 @@ func _init() -> void:
 
 ## How many songs a vibe should play: its tracks and the ones for anywhere,
 ## counted from music.json.
+## Issue #424: "Life's Good (Whistling Away)" plays only in day fishing.
+func _test_whistling_away(audio: Node) -> void:
+	_check(MusicCatalog.data().tracks["lifes-good-whistling-away"].vibes == ["day"], "Life's Good (Whistling Away) is tagged day only")
+	_check(audio.tracks_for("day").has("lifes-good-whistling-away"), "day fishing can play Life's Good (Whistling Away)")
+	for vibe in ["title", "world", "night", "inn", "road"]:
+		_check(not audio.tracks_for(vibe).has("lifes-good-whistling-away"), "Life's Good (Whistling Away) doesn't play in %s" % vibe)
+
+
 func _expected(audio: Node, vibe: String) -> int:
 	var n := 0
 	for t in MusicCatalog.all():
