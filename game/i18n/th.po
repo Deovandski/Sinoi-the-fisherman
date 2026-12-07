@@ -1911,6 +1911,11 @@ msgid "%s market"
 msgstr "ตลาด %s"
 
 #: scripts/market_screen.gd
+#, c-format
+msgid "Forway takes %d%% of every sale until the loan is paid"
+msgstr "ฟอร์เวย์หัก %d%% จากทุกการขายจนกว่าจะใช้หนี้หมด"
+
+#: scripts/market_screen.gd
 msgid "Your backpack"
 msgstr "กระเป๋าเป้ของคุณ"
 
@@ -2948,6 +2953,16 @@ msgstr "สูง"
 msgid "none yet"
 msgstr "ยังไม่มี"
 
+#: scripts/ui/debt_bar.gd
+#, c-format
+msgid "Paid %s of %s"
+msgstr "จ่ายแล้ว %s จาก %s"
+
+#: scripts/ui/debt_bar.gd
+#, c-format
+msgid "+%s if you sell"
+msgstr "+%s ถ้าขาย"
+
 #: scripts/ui/difficulty_slider.gd
 msgid "Easy"
 msgstr "ง่าย"
@@ -3121,6 +3136,15 @@ msgstr "ตกลง"
 #: scripts/ui/explainers.gd
 msgid "Sells and buys everything on the counter at once. Nothing happens until you press it."
 msgstr "ขายและซื้อทุกอย่างบนเคาน์เตอร์ในครั้งเดียว จะไม่มีอะไรเกิดขึ้นจนกว่าคุณจะกด"
+
+#: scripts/ui/explainers.gd
+msgid "Forway's cut"
+msgstr "ส่วนแบ่งของฟอร์เวย์"
+
+#: scripts/ui/explainers.gd
+#, c-format
+msgid "While Sinoi owes Forway, Forway takes %d%% of everything he sells, and it pays off the loan. The bar shows how much is paid. With something on the counter, the green part is what selling it would pay off."
+msgstr "ตราบใดที่ซิโนยยังติดหนี้ฟอร์เวย์ ฟอร์เวย์จะหัก %d%% จากทุกอย่างที่เขาขาย เพื่อใช้หนี้ แถบแสดงว่าจ่ายไปเท่าไรแล้ว ถ้ามีของอยู่บนเคาน์เตอร์ ส่วนสีเขียวคือจำนวนที่การขายจะใช้หนี้ได้"
 
 #: scripts/ui/explainers.gd
 msgid "Drag a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."

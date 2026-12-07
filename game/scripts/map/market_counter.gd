@@ -188,9 +188,19 @@ func cost() -> int:
 ## What Sinoi keeps of the sales (Forway takes its share while he owes it,
 ## issue #84), worked out the way deal() will pay it.
 func kept() -> int:
+	return int(_split().kept)
+
+
+## What Forway would take of the sales on the counter, paying off that much
+## of his loan (issue #373; 0 when he owes Forway nothing).
+func forway_share() -> int:
+	return int(_split().forway)
+
+
+func _split() -> Dictionary:
 	var owed := Loans.forway_owed(save)
 	var share := Loans.garnish_share()
-	var out := 0
+	var out := {"kept": 0, "forway": 0}
 	var chunks := [fish_total(), camps_back(), maxi(-egua_cost(), 0)]
 	for id in trinkets:
 		for i in int(trinkets[id]):
@@ -198,7 +208,8 @@ func kept() -> int:
 	for amount in chunks:
 		var cut := mini(owed, roundi(amount * share)) if owed > 0 and amount > 0 else 0
 		owed -= cut
-		out += amount - cut
+		out.kept = int(out.kept) + amount - cut
+		out.forway = int(out.forway) + cut
 	return out
 
 

@@ -105,9 +105,16 @@ static func pay_forway(save: Dictionary, amount := -1) -> int:
 
 static func _reduce_forway(save: Dictionary, pearls: int) -> void:
 	var f: Dictionary = loans(save).forway
+	f.paid = int(f.get("paid", 0)) + mini(pearls, ceili(float(f.get("owed", 0.0))))
 	f.owed = maxf(float(f.get("owed", 0.0)) - pearls, 0.0)
 	if f.owed < 0.5:
 		loans(save).forway = {}
+
+
+## What he has paid Forway on this loan so far, at the embassy and through
+## its share of his sales (issue #373; 0 with no loan).
+static func forway_paid(save: Dictionary) -> int:
+	return int(loans(save).forway.get("paid", 0))
 
 
 ## The share of money coming in that Forway takes while he owes it (0.7).

@@ -1917,6 +1917,11 @@ msgid "%s market"
 msgstr ""
 
 #: scripts/market_screen.gd
+#, c-format
+msgid "Forway takes %d%% of every sale until the loan is paid"
+msgstr ""
+
+#: scripts/market_screen.gd
 msgid "Your backpack"
 msgstr ""
 
@@ -2978,6 +2983,16 @@ msgstr ""
 msgid "none yet"
 msgstr ""
 
+#: scripts/ui/debt_bar.gd
+#, c-format
+msgid "Paid %s of %s"
+msgstr ""
+
+#: scripts/ui/debt_bar.gd
+#, c-format
+msgid "+%s if you sell"
+msgstr ""
+
 #: scripts/ui/difficulty_slider.gd
 msgid "Easy"
 msgstr ""
@@ -3150,6 +3165,15 @@ msgstr ""
 
 #: scripts/ui/explainers.gd
 msgid "Sells and buys everything on the counter at once. Nothing happens until you press it."
+msgstr ""
+
+#: scripts/ui/explainers.gd
+msgid "Forway's cut"
+msgstr ""
+
+#: scripts/ui/explainers.gd
+#, c-format
+msgid "While Sinoi owes Forway, Forway takes %d%% of everything he sells, and it pays off the loan. The bar shows how much is paid. With something on the counter, the green part is what selling it would pay off."
 msgstr ""
 
 #: scripts/ui/explainers.gd

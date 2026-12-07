@@ -20,6 +20,7 @@ extends Control
 const CARD_TABS := ["bags", "eguas", "trinkets"]
 const TABS := ["fish", "rods", "reels", "tackle", "camps", "bags", "eguas", "trinkets"]
 const FIXED_H := 142.0   # everything on screen but the two grids, at most
+const DEBT_H := 26.0     # the Forway line, when it shows (issue #373)
 
 var _save: Dictionary
 var _place := ""
@@ -38,6 +39,7 @@ var _deal: Button
 var _shown := {}              # the piece the chips are about (a gear stall)
 var _help: Button             # the ? box
 var _hearts_box: HBoxContainer  # Sinoi's hearts with this town's merchants (issue #282)
+var _debt: DebtBar              # Forway's cut and the loan paid so far (issue #373)
 
 
 func _ready() -> void:
@@ -81,6 +83,14 @@ func _ready() -> void:
 	_show_hearts()
 	Explain.attach(_hearts_box, func() -> Dictionary:
 		return Explainers.hearts(tr(str(Travel.place(_place).get("name", _place))), Merchants.hearts(_save, _place), Merchants.town_chance(_save, _place)))
+
+	# While he owes Forway (issue #373): Forway's cut of every sale, how much
+	# of the loan is paid, and in green what the counter would pay off.
+	_debt = DebtBar.new()
+	_debt.title = tr("Forway takes %d%% of every sale until the loan is paid") % roundi(Loans.garnish_share() * 100.0)
+	_debt.visible = false
+	column.add_child(_debt)
+	Explain.attach(_debt, func() -> Dictionary: return Explainers.forway_cut(Loans.garnish_share()))
 
 	# Space above the sheet, and as much below it: the sheet sits in the
 	# middle of what's left (issue #307).
@@ -265,7 +275,8 @@ func _fit_cells() -> void:
 	var rows := MarketCounter.ROWS + mine_rows
 	var cols := maxi(_counter.mine.size.x, MarketCounter.ROWS)
 	var c := mini(BackpackView.CELL, floori((size.x - 10.0) / cols))
-	c = mini(c, floori((size.y - FIXED_H - tab_bar) / rows))
+	var debt := DEBT_H if _debt != null and _debt.visible else 0.0
+	c = mini(c, floori((size.y - FIXED_H - tab_bar - debt) / rows))
 	c = maxi(c, 8)
 	for v in [_stall_view, _mine_view]:
 		v.max_cell = c
@@ -647,6 +658,7 @@ static func _bag_pic(tabs: int) -> Texture2D:
 ## The purse, the heading and the Deal button.
 func _refresh() -> void:
 	_purse.amount = int(_save.get("pearls", 0))
+	_show_debt()
 	_build_head()
 	var fish := _counter.fish_count()
 	var selling := fish > 0 or _counter.trinket_total() > 0
@@ -684,6 +696,18 @@ func _on_deal() -> void:
 	SaveManager.save_local()
 	_pick_tab(_tab)   # the stalls are restocked
 	_shown_after_deal(out, had, bought)
+
+
+## Forway's line (issue #373): only while he owes Forway; the green part is
+## what Forway's share of the counter would pay off if he deals now.
+func _show_debt() -> void:
+	var owed := Loans.forway_owed(_save)
+	var was := _debt.visible
+	_debt.visible = owed > 0
+	if owed > 0:
+		_debt.show_debt(Loans.forway_paid(_save), owed, _counter.forway_share())
+	if was != _debt.visible:
+		_fit_cells.call_deferred()
 
 
 ## The merchants' hearts row.

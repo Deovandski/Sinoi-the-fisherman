@@ -129,6 +129,11 @@ static func deal() -> Dictionary:
 	return _card(TranslationServer.translate("Deal"), TranslationServer.translate("Sells and buys everything on the counter at once. Nothing happens until you press it."))
 
 
+## Forway's line in the market (issue #373).
+static func forway_cut(share: float) -> Dictionary:
+	return _card(TranslationServer.translate("Forway's cut"), TranslationServer.translate("While Sinoi owes Forway, Forway takes %d%% of everything he sells, and it pays off the loan. The bar shows how much is paid. With something on the counter, the green part is what selling it would pay off.") % roundi(share * 100.0))
+
+
 static func help_box() -> Dictionary:
 	return _card("?", TranslationServer.translate("Drag a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."))
 

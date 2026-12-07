@@ -1911,6 +1911,11 @@ msgid "%s market"
 msgstr "Pasar %s"
 
 #: scripts/market_screen.gd
+#, c-format
+msgid "Forway takes %d%% of every sale until the loan is paid"
+msgstr "Forway ambil %d%% daripada setiap jualan sehingga pinjaman dibayar"
+
+#: scripts/market_screen.gd
 msgid "Your backpack"
 msgstr "Beg galas anda"
 
@@ -2948,6 +2953,16 @@ msgstr "tinggi"
 msgid "none yet"
 msgstr "belum ada"
 
+#: scripts/ui/debt_bar.gd
+#, c-format
+msgid "Paid %s of %s"
+msgstr "Dibayar %s daripada %s"
+
+#: scripts/ui/debt_bar.gd
+#, c-format
+msgid "+%s if you sell"
+msgstr "+%s jika anda jual"
+
 #: scripts/ui/difficulty_slider.gd
 msgid "Easy"
 msgstr "Mudah"
@@ -3121,6 +3136,15 @@ msgstr "Urus niaga"
 #: scripts/ui/explainers.gd
 msgid "Sells and buys everything on the counter at once. Nothing happens until you press it."
 msgstr "Menjual dan membeli semua yang ada di kaunter sekali gus. Tiada apa berlaku sehingga anda menekannya."
+
+#: scripts/ui/explainers.gd
+msgid "Forway's cut"
+msgstr "Bahagian Forway"
+
+#: scripts/ui/explainers.gd
+#, c-format
+msgid "While Sinoi owes Forway, Forway takes %d%% of everything he sells, and it pays off the loan. The bar shows how much is paid. With something on the counter, the green part is what selling it would pay off."
+msgstr "Selagi Sinoi berhutang dengan Forway, Forway ambil %d%% daripada semua yang dijualnya, dan itu membayar pinjaman. Bar menunjukkan berapa yang sudah dibayar. Jika ada sesuatu di kaunter, bahagian hijau ialah apa yang akan dibayar jika ia dijual."
 
 #: scripts/ui/explainers.gd
 msgid "Drag a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."

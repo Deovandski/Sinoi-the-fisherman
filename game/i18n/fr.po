@@ -1918,6 +1918,11 @@ msgid "%s market"
 msgstr "Marché de %s"
 
 #: scripts/market_screen.gd
+#, c-format
+msgid "Forway takes %d%% of every sale until the loan is paid"
+msgstr "Forway prend %d%% de chaque vente jusqu'au remboursement du prêt"
+
+#: scripts/market_screen.gd
 msgid "Your backpack"
 msgstr "Ton sac à dos"
 
@@ -2979,6 +2984,16 @@ msgstr "élevé"
 msgid "none yet"
 msgstr "aucun pour l'instant"
 
+#: scripts/ui/debt_bar.gd
+#, c-format
+msgid "Paid %s of %s"
+msgstr "Remboursé %s sur %s"
+
+#: scripts/ui/debt_bar.gd
+#, c-format
+msgid "+%s if you sell"
+msgstr "+%s si tu vends"
+
 #: scripts/ui/difficulty_slider.gd
 msgid "Easy"
 msgstr "Facile"
@@ -3152,6 +3167,15 @@ msgstr "Marché conclu"
 #: scripts/ui/explainers.gd
 msgid "Sells and buys everything on the counter at once. Nothing happens until you press it."
 msgstr "Vend et achète tout ce qui est sur le comptoir d'un coup. Rien ne se passe avant que tu appuies."
+
+#: scripts/ui/explainers.gd
+msgid "Forway's cut"
+msgstr "La part de Forway"
+
+#: scripts/ui/explainers.gd
+#, c-format
+msgid "While Sinoi owes Forway, Forway takes %d%% of everything he sells, and it pays off the loan. The bar shows how much is paid. With something on the counter, the green part is what selling it would pay off."
+msgstr "Tant que Sinoi doit de l'argent à Forway, Forway prend %d%% de tout ce qu'il vend, et cela rembourse le prêt. La barre montre combien est remboursé. Avec quelque chose sur le comptoir, la partie verte est ce que le vendre rembourserait."
 
 #: scripts/ui/explainers.gd
 msgid "Drag a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."
