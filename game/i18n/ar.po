@@ -905,6 +905,10 @@ msgstr "ببطء"
 msgid "Faster"
 msgstr "أسرع"
 
+#: scripts/fight/modes/ice_jig.gd
+msgid "Steady"
+msgstr "بثبات"
+
 #: scripts/fight/modes/knot_tying.gd
 msgid "A neat knot!"
 msgstr "عقدة متقنة!"
@@ -4101,8 +4105,8 @@ msgid "Ice Jig"
 msgstr "صيد الجليد"
 
 #. data/fight_modes.json: ice_jig.hint
-msgid "Move your finger up and down to jig, as the track on the right shows. When the rod tip flashes, flick up hard. Then hold to reel and let go to ease off: the track says Slow or Faster."
-msgstr "حرّك إصبعك للأعلى والأسفل كما يُظهر المسار على اليمين. حين يومض طرف الصنارة، انفض للأعلى بقوة. ثم اضغط لتلفّ وارفع لتخفّف: يقول المسار «ببطء» أو «أسرع»."
+msgid "Move your finger up and down to jig, in a steady rhythm, as the track on the right shows. When the rod tip flashes, flick up hard. Then hold to reel and let go to ease off: the track says Slow or Faster."
+msgstr "حرّك إصبعك صعودًا ونزولًا لتهزّ الطُّعم، بإيقاع ثابت، كما يُظهر الشريط في اليمين. حين يومض طرف القصبة، انتر إلى الأعلى بقوة. ثم اضغط مطولًا لتلفّ الخيط وارفع إصبعك لتخفّف: يقول الشريط أبطأ أو أسرع."
 
 #. data/fight_modes.json: knot_tying.name
 msgid "Knot Tying"

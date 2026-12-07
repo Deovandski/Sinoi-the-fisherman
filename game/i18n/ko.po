@@ -895,6 +895,10 @@ msgstr "느리게"
 msgid "Faster"
 msgstr "더 빠르게"
 
+#: scripts/fight/modes/ice_jig.gd
+msgid "Steady"
+msgstr "일정하게"
+
 #: scripts/fight/modes/knot_tying.gd
 msgid "A neat knot!"
 msgstr "깔끔한 매듭!"
@@ -3921,8 +3925,8 @@ msgid "Ice Jig"
 msgstr "얼음 지깅"
 
 #. data/fight_modes.json: ice_jig.hint
-msgid "Move your finger up and down to jig, as the track on the right shows. When the rod tip flashes, flick up hard. Then hold to reel and let go to ease off: the track says Slow or Faster."
-msgstr "오른쪽 트랙이 보여 주는 대로 손가락을 위아래로 움직여 지깅해요. 초릿대가 번쩍이면 위로 세게 튕기세요. 그다음 누르면 감고, 떼면 늦춰요: 트랙에 '느리게' 또는 '더 빠르게'가 나와요."
+msgid "Move your finger up and down to jig, in a steady rhythm, as the track on the right shows. When the rod tip flashes, flick up hard. Then hold to reel and let go to ease off: the track says Slow or Faster."
+msgstr "손가락을 위아래로 움직여 지깅하세요. 오른쪽 트랙처럼 일정한 리듬으로요. 낚싯대 끝이 번쩍이면 위로 세게 튕기세요. 그다음 눌러서 감고, 떼서 늦추세요: 트랙이 천천히 또는 더 빨리라고 알려 줘요."
 
 #. data/fight_modes.json: knot_tying.name
 msgid "Knot Tying"

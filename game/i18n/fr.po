@@ -897,6 +897,10 @@ msgstr "Lent"
 msgid "Faster"
 msgstr "Plus vite"
 
+#: scripts/fight/modes/ice_jig.gd
+msgid "Steady"
+msgstr "Régulier"
+
 #: scripts/fight/modes/knot_tying.gd
 msgid "A neat knot!"
 msgstr "Un joli nœud !"
@@ -3957,8 +3961,8 @@ msgid "Ice Jig"
 msgstr "Pêche sous la glace"
 
 #. data/fight_modes.json: ice_jig.hint
-msgid "Move your finger up and down to jig, as the track on the right shows. When the rod tip flashes, flick up hard. Then hold to reel and let go to ease off: the track says Slow or Faster."
-msgstr "Bouge le doigt de haut en bas pour faire danser le leurre, comme le montre la piste à droite. Quand le scion clignote, donne un coup sec vers le haut. Puis maintiens pour mouliner et relâche pour lâcher du lest : la piste indique Lent ou Plus vite."
+msgid "Move your finger up and down to jig, in a steady rhythm, as the track on the right shows. When the rod tip flashes, flick up hard. Then hold to reel and let go to ease off: the track says Slow or Faster."
+msgstr "Bouge ton doigt de haut en bas pour faire danser le leurre, d'un rythme régulier, comme le montre la bande de droite. Quand le bout de la canne clignote, donne un coup sec vers le haut. Puis maintiens pour mouliner et lâche pour relâcher : la bande dit Doucement ou Plus vite."
 
 #. data/fight_modes.json: knot_tying.name
 msgid "Knot Tying"

@@ -895,6 +895,10 @@ msgstr "慢"
 msgid "Faster"
 msgstr "更快"
 
+#: scripts/fight/modes/ice_jig.gd
+msgid "Steady"
+msgstr "稳住"
+
 #: scripts/fight/modes/knot_tying.gd
 msgid "A neat knot!"
 msgstr "好结！"
@@ -3921,8 +3925,8 @@ msgid "Ice Jig"
 msgstr "冰钓抖竿"
 
 #. data/fight_modes.json: ice_jig.hint
-msgid "Move your finger up and down to jig, as the track on the right shows. When the rod tip flashes, flick up hard. Then hold to reel and let go to ease off: the track says Slow or Faster."
-msgstr "按右边轨道所示上下移动手指来抖竿。竿梢闪光时，用力往上一甩。然后按住收线，松开放松：轨道会显示“慢”或“更快”。"
+msgid "Move your finger up and down to jig, in a steady rhythm, as the track on the right shows. When the rod tip flashes, flick up hard. Then hold to reel and let go to ease off: the track says Slow or Faster."
+msgstr "手指上下移动来抖竿，节奏要稳，照右边的轨道来。竿尖闪光时，用力往上一甩。然后按住收线，松手放松：轨道会提示慢点或快点。"
 
 #. data/fight_modes.json: knot_tying.name
 msgid "Knot Tying"
