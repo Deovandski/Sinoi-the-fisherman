@@ -57,6 +57,11 @@ const OFF := Color("ef476f")
 const TAP := Color("ffd166")
 ## How long a swipe's trail lasts behind the finger (seconds).
 const TRAIL_TIME := 0.25
+## Above this difficulty (7 of 10) the touch guides go (issue #384): no
+## corner arrows round the spots to tap, no arrow from a finger that's off
+## to where it should be, no tick. The rings under the fingers (red off,
+## green on) and the swipe trails stay. The intro card's demo keeps them.
+const GUIDES_UNTIL := 0.7
 
 var mode: FightMode
 ## Fill of each meter segment, 0..1. The screen that owns the stage sets it.
@@ -597,9 +602,15 @@ func finger_marks() -> Array:
 	return out
 
 
+## True while the touch guides show: up to difficulty 7 (issue #384).
+func guides_on() -> bool:
+	return mode == null or mode.difficulty <= GUIDES_UNTIL + 0.0001
+
+
 func _draw_touch_standard() -> void:
 	var kind := FightCatalog.kind(mode.id)
-	if kind == "tap" and _intro_left <= 0.0 and not switching():
+	var guides := guides_on()
+	if kind == "tap" and guides and _intro_left <= 0.0 and not switching():
 		for t in mode.targets():
 			TouchHelper.corner_arrows(_view, t.at, float(t.radius), TAP)
 	if kind == "swipe":
@@ -610,13 +621,16 @@ func _draw_touch_standard() -> void:
 		match [kind, mark.state]:
 			["follow", "off"]:
 				FightMode.ring(_view, at, 7.0, OFF, 2.0)
-				TouchHelper.pointer(_view, at, to - at, 5.0, OFF, true)
+				if guides:
+					TouchHelper.pointer(_view, at, to - at, 5.0, OFF, true)
 			["follow", "ok"]:
 				FightMode.ring(_view, at, 5.0, RIGHT, 2.0)
-				TouchHelper.tick(_view, at, RIGHT)
+				if guides:
+					TouchHelper.tick(_view, at, RIGHT)
 			["slide", "off"]:
 				FightMode.ring(_view, at, 13.0, OFF, 2.0)
-				TouchHelper.pointer(_view, at, to - at, 13.0, OFF, false)
+				if guides:
+					TouchHelper.pointer(_view, at, to - at, 13.0, OFF, false)
 			_:
 				# Right under the finger (no gap), a wider ring shows round the
 				# fingertip, so the player sees where the touch counts (issue #255).

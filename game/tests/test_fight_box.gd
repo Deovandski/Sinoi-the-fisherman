@@ -18,6 +18,7 @@ func _initialize() -> void:
 	_test_intro()
 	_test_seasons()
 	_test_finger_colours()
+	_test_guides_off()
 	if _failures == 0:
 		print("All fight box tests passed.")
 	quit(1 if _failures > 0 else 0)
@@ -45,6 +46,22 @@ func _release(stage: FightStage, at: Vector2, index := 0) -> void:
 	lift.pressed = false
 	lift.position = at
 	stage._input(lift)
+
+
+## Issue #384: above difficulty 7 the touch guides (corner arrows, pointers,
+## ticks) go; up to 7 they show.
+func _test_guides_off() -> void:
+	var stage := FightStage.new()
+	stage.size = Vector2(180, 300)
+	root.add_child(stage)
+	for d in [0.0, 0.7, 0.71, 1.0]:
+		stage.play(FightCatalog.create("crab_thieves", stage.pad_side(), {"seed": 1}, d))
+		_check(stage.guides_on() == (d <= 0.7), "difficulty %.0f: the guides %s" % [d * 10.0, "show" if d <= 0.7 else "are off"])
+	# The fight's difficulty can climb mid-fight: the guides follow it.
+	stage.play(FightCatalog.create("crab_thieves", stage.pad_side(), {"seed": 1}, 0.5))
+	stage.mode.difficulty = 0.9
+	_check(not stage.guides_on(), "a fight that gets harder turns them off")
+	stage.queue_free()
 
 
 func _test_gap() -> void:

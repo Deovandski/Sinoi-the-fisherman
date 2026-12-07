@@ -35,6 +35,8 @@ Under the box, a pulsing finger shows where to touch to start; "Touch under the 
 
 ![The intro card since #368, on a trip: Wake Trail, Beat Notes and Twin Drift, each with only the CPU's hand moving in the centred demo, the footer clear under it](img/2026-12-06-intro-one-callout.png)
 
+**Above difficulty 7 the guides go** (Deovandski, 2026-12-06, [#384](https://github.com/Deovandski/Sinoi-the-fisherman/issues/384): "make this universal change: Above difficulty 7, the 'guides' like the arrows are turned off"). In the fight box, above difficulty 7 (`FightStage.GUIDES_UNTIL`, 0.7), there are no corner arrows round the spots to tap, no arrow from a finger that's off to where it should be, and no tick. They follow the fight's difficulty as it climbs, so a section that gets harder turns them off. What stays: the rings under the fingers (red when off, green when on, white with no gap), the swipe trails, the section banner's helper and the wrong-spot nudge, and every guide in the intro card's demo, since it's teaching.
+
 ## Six kinds of touch
 
 Each mode names its `kind` in `fight_modes.json` and reports where fingers should be: `targets()` gives circles (one per finger, or the spots to tap), and `finger_aim()` says whether a finger is right and where it should go, for targets that aren't circles (a wake, a disc, a slider). Slide Guide already had a `target()`. The fight box (`FightStage`) draws the feedback from them, the same for every mode, land games included:
