@@ -46,6 +46,18 @@ const COLOURS := {
 }
 
 const ROWS := {
+	# The journal (issue #401): a blue book with a gold fish on its cover.
+	"journal": [
+		".NNNNNNZ.",
+		".NnnnnnZ.",
+		".NnnnnnZ.",
+		".NnYYnnZ.",
+		".NYYYYnZ.",
+		".NnYYnnZ.",
+		".NnnnnnZ.",
+		".NNNNNNZ.",
+		"..WWWWWZ.",
+	],
 	"backpack": [
 		"...KKK...",
 		"..K...K..",
@@ -638,6 +650,10 @@ const PLACES := {
 }
 
 static var _cache := {}
+
+
+static func journal() -> Texture2D:
+	return icon("journal")
 
 
 static func backpack() -> Texture2D:

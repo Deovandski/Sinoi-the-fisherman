@@ -17,13 +17,15 @@ const ARRIVE_TIME := 0.6   # the drift to the usual spot after a trip (issues #2
 const POP_TIME := 0.3      # the pop-up's soft zoom up after a trip (issue #299)
 const FADE_TIME := 0.3     # the dark cover lifting after a trip (issue #301)
 const POPUP_W := 136.0
-const SCROLLBAR_W := 10.0                    # room left for the pop-up's scroll bar
-const INNER_W := POPUP_W - 8.0 - SCROLLBAR_W # the column's least width, so the scroll bar never widens the pop-up (issue #291)
+## No room kept for a scroll bar (issue #401: it left a gap down the
+## pop-up's right side): the pop-up scrolls by dragging, with the bar hidden,
+## so its width never changes (issue #291).
+const SCROLLBAR_W := 0.0
+const INNER_W := POPUP_W - 8.0 - SCROLLBAR_W # the column's width
 const SIDE_SLACK := 8.0                      # how far the pop-up must not fit before it changes side
 
 var _season: Button
 var _date: Button
-var _weather: Button
 var _bottom: HFlowContainer
 var _footer: ColorRect
 var _scroll: ScrollContainer
@@ -106,24 +108,6 @@ func _ready() -> void:
 	_status.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_status.alignment = BoxContainer.ALIGNMENT_BEGIN
 	top.add_child(_status)
-	# Top right (issue #186): the backpack, with how many fish are in it
-	# (number then icon, like the money), which opens it; then Sinoi's level
-	# with its icon, gold when a skill point is waiting (issue #82).
-	_pack_button = UiParts.small_button("", _open_pack)
-	_pack_button.icon = HudIcons.backpack()
-	_pack_button.icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	top.add_child(_pack_button)
-	# Hold anything to have it explained (issue #247).
-	Explain.attach(_pack_button, func() -> Dictionary: return Explainers.backpack())
-	var p := Skills.progress(SaveManager.data)
-	var waiting := int(p.points) > 0
-	var sinoi := UiParts.small_button(str(int(p.level)), func(): get_tree().change_scene_to_file("res://scenes/sinoi.tscn"))
-	sinoi.icon = HudIcons.level(waiting)
-	sinoi.icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	sinoi.tooltip_text = tr("Level %d: a skill point to spend") % int(p.level) if waiting else tr("Level %d") % int(p.level)
-	top.add_child(sinoi)
-	Explain.attach(sinoi, func() -> Dictionary: return Explainers.level(SaveManager.data))
-	_refresh_pack_count()
 	_pack = PackOverlay.new()
 	add_child(_pack)
 	_pack.changed.connect(_store_bag)
@@ -142,6 +126,7 @@ func _ready() -> void:
 	# A pop-up taller than the space above the footer scrolls (issue #188).
 	_scroll = ScrollContainer.new()
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
 	_popup.add_child(_scroll)
 	_box = VBoxContainer.new()
 	_box.add_theme_constant_override("separation", 2)
@@ -181,17 +166,36 @@ func _ready() -> void:
 	_date = UiParts.small_button("", func(): get_tree().change_scene_to_file("res://scenes/calendar.tscn"))
 	_date.tooltip_text = tr("Calendar")
 	_bottom.add_child(_date)
-	# The weather where Sinoi is: pressing it opens his place's pop-up, which
-	# says what the weather does to the fishing (and, with fish sense, the
-	# days ahead), so it isn't said twice.
-	_weather = UiParts.small_button("", func(): _on_picked(""))
-	_weather.tooltip_text = tr("Today's weather here")
-	_bottom.add_child(_weather)
-	for b in [_season, _date, _weather]:
+	# The weather button went (issue #401): the place pop-up says what the
+	# weather does there. The backpack (with how many fish are in it), Sinoi's
+	# level and skills (gold when a skill point waits, issue #82) and the
+	# journal moved down here from the top bar (issue #401).
+	_pack_button = UiParts.small_button("", _open_pack)
+	_pack_button.icon = HudIcons.backpack()
+	_pack_button.icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_bottom.add_child(_pack_button)
+	# Hold anything to have it explained (issue #247).
+	Explain.attach(_pack_button, func() -> Dictionary: return Explainers.backpack())
+	var p := Skills.progress(SaveManager.data)
+	var waiting := int(p.points) > 0
+	var sinoi := UiParts.small_button(str(int(p.level)), func(): get_tree().change_scene_to_file("res://scenes/sinoi.tscn"))
+	sinoi.icon = HudIcons.level(waiting)
+	sinoi.icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	sinoi.tooltip_text = tr("Level %d: a skill point to spend") % int(p.level) if waiting else tr("Level %d") % int(p.level)
+	_bottom.add_child(sinoi)
+	Explain.attach(sinoi, func() -> Dictionary: return Explainers.level(SaveManager.data))
+	var journal := UiParts.small_button("", func():
+		JournalBack.scene = "res://scenes/play_map.tscn"
+		get_tree().change_scene_to_file("res://scenes/journal.tscn"))
+	journal.icon = HudIcons.journal()
+	journal.tooltip_text = tr("Journal")
+	_bottom.add_child(journal)
+	Explain.attach(journal, func() -> Dictionary: return Explainers.journal())
+	for b in [_season, _date, _pack_button, sinoi, journal]:
 		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	Explain.attach(_season, func() -> Dictionary: return Explainers.season(SaveManager.data))
 	Explain.attach(_date, func() -> Dictionary: return Explainers.date())
-	Explain.attach(_weather, func() -> Dictionary: return Explainers.weather(SaveManager.data))
+	_refresh_pack_count()
 
 	_danger = DangerBar.new()
 	add_child(_danger)
@@ -976,13 +980,6 @@ func _refresh_status() -> void:
 	energy.mouse_filter = Control.MOUSE_FILTER_PASS
 	_status.add_child(energy)
 	Explain.attach(energy, func() -> Dictionary: return Explainers.energy())
-	# Today's weather where Sinoi is (issue #145), at the bottom (issue #186).
-	if _weather != null:
-		var kind := Weather.at(int(play.get("day", 1)), str(SaveManager.data.get("location", "")))
-		_weather.icon = Weather.icon(kind)
-		# "Sanbi | Clear" (issue #188): where, and what the sky is doing.
-		var here := str(SaveManager.data.get("location", ""))
-		_weather.text = "%s | %s" % [tr(str(Travel.place(here).get("name", here))), Weather.label(kind)]
 	_danger.refresh(SaveManager.data)
 
 

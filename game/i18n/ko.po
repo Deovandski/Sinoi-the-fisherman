@@ -496,7 +496,8 @@ msgstr "배낭 테스트"
 
 #: scripts/debug_menu.gd
 #: scripts/journal_screen.gd
-#: scripts/sinoi_screen.gd
+#: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 #: scripts/ui/fish_popup.gd
 msgid "Journal"
 msgstr "일지"
@@ -2138,10 +2139,6 @@ msgid "Level %d"
 msgstr "레벨 %d"
 
 #: scripts/play_map.gd
-msgid "Today's weather here"
-msgstr "오늘 이곳 날씨"
-
-#: scripts/play_map.gd
 #, c-format
 msgid "At the tavern, Sinoi overhears merchants heading to %s. They have room on their wagon, and they'd take him along for free."
 msgstr "선술집에서 시노이는 %s(으)로 가는 상인들의 이야기를 엿들어요. 마차에 자리가 있어서 공짜로 태워 주겠대요."
@@ -3046,6 +3043,10 @@ msgstr "시간 부탁하기"
 #: scripts/ui/explainers.gd
 msgid "Sinoi can't write, so he draws a plea and sends it by Winga mail, from any Forway embassy. The farther the shark, the longer the answer takes. The sharks are patient at first, but each time they say yes the debt goes up more, and they say yes less often."
 msgstr "시노이는 글을 못 써서, 부탁하는 그림을 그려 아무 포웨이 대사관에서나 Winga 편지로 보내요. 사채업자가 멀수록 답장이 늦어요. 처음엔 너그럽지만, 좋다고 할 때마다 빚이 더 늘고, 좋다고 하는 일도 줄어요."
+
+#: scripts/ui/explainers.gd
+msgid "Every kind of fish Sinoi has caught: how many, the biggest, the best, and a line about each from the World Lore."
+msgstr "시노이가 잡은 모든 물고기: 몇 마리인지, 가장 큰 것, 가장 좋은 것, 그리고 월드 로어의 한 줄 소개."
 
 #: scripts/ui/explainers.gd
 msgid "Backpack"

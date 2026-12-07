@@ -496,7 +496,8 @@ msgstr "ทดสอบเป้"
 
 #: scripts/debug_menu.gd
 #: scripts/journal_screen.gd
-#: scripts/sinoi_screen.gd
+#: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 #: scripts/ui/fish_popup.gd
 msgid "Journal"
 msgstr "บันทึกการตกปลา"
@@ -2138,10 +2139,6 @@ msgid "Level %d"
 msgstr "เลเวล %d"
 
 #: scripts/play_map.gd
-msgid "Today's weather here"
-msgstr "อากาศวันนี้ที่นี่"
-
-#: scripts/play_map.gd
 #, c-format
 msgid "At the tavern, Sinoi overhears merchants heading to %s. They have room on their wagon, and they'd take him along for free."
 msgstr "ที่โรงเตี๊ยม ซีนอยได้ยินพ่อค้าที่จะไป %s เกวียนของพวกเขามีที่ว่าง และจะพาเขาไปด้วยฟรี"
@@ -3046,6 +3043,10 @@ msgstr "ขอผ่อนผัน"
 #: scripts/ui/explainers.gd
 msgid "Sinoi can't write, so he draws a plea and sends it by Winga mail, from any Forway embassy. The farther the shark, the longer the answer takes. The sharks are patient at first, but each time they say yes the debt goes up more, and they say yes less often."
 msgstr "ซิโนยเขียนหนังสือไม่เป็น เขาจึงวาดรูปขอร้องแล้วส่งทางจดหมายวิงก้า จากสถานทูตฟอร์เวย์แห่งใดก็ได้ เจ้าหนี้ยิ่งไกล คำตอบยิ่งช้า ตอนแรกพวกเขาใจดี แต่ทุกครั้งที่ตอบตกลง หนี้ก็เพิ่มขึ้นมากกว่าเดิม และตอบตกลงน้อยลง"
+
+#: scripts/ui/explainers.gd
+msgid "Every kind of fish Sinoi has caught: how many, the biggest, the best, and a line about each from the World Lore."
+msgstr "ปลาทุกชนิดที่ซิโนยเคยจับได้: กี่ตัว ตัวใหญ่ที่สุด ตัวที่ดีที่สุด และหนึ่งบรรทัดเกี่ยวกับแต่ละชนิดจาก World Lore"
 
 #: scripts/ui/explainers.gd
 msgid "Backpack"

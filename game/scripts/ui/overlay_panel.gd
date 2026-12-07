@@ -52,6 +52,10 @@ func build() -> void:
 	box = VBoxContainer.new()
 	box.add_theme_constant_override("separation", 4)
 	_panel.add_child(box)
+	# Fit the panel again whenever what's in it changes size (issue #401): a
+	# button that first measures itself narrow wraps its words into a tall
+	# column, then settles on one line, and the panel kept the tall height.
+	_panel.minimum_size_changed.connect(func(): _center.call_deferred())
 
 
 func close() -> void:

@@ -1,8 +1,8 @@
 extends Control
 ## Sinoi (issue #82): his level, XP and skills. Each level gives a skill
 ## point: Energy (+1 bar), Bartering (better market prices and loan rates)
-## or Fish sense (where and when one more fish bites). The Journal opens
-## from here too. Opened from the Play map's top bar.
+## or Fish sense (where and when one more fish bites). Opened from the Play
+## map's bottom bar, where the Journal is too (issue #401).
 
 var _save: Dictionary
 var _box: VBoxContainer
@@ -26,9 +26,6 @@ func _ready() -> void:
 	top.add_child(UiParts.back_button(tr("< Map"), func(): get_tree().change_scene_to_file("res://scenes/play_map.tscn")))
 	var title := UiParts.line(tr("Sinoi"), 10, Color("f3e3b3"))
 	top.add_child(title)
-	top.add_child(UiParts.small_button(tr("Journal"), func():
-		JournalBack.scene = "res://scenes/sinoi.tscn"
-		get_tree().change_scene_to_file("res://scenes/journal.tscn")))
 	var scroll := ScrollContainer.new()
 	scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
 	scroll.offset_left = 4

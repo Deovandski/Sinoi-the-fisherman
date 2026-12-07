@@ -64,6 +64,10 @@ func _init() -> void:
 	for b in [_prev, _next]:
 		b.focus_mode = Control.FOCUS_NONE
 		b.add_theme_font_size_override("font_size", 9)
+		# Thin side margins, so the arrow is really arrow_width wide: with the
+		# theme's margins it came out 16 wide and ran past the reel's edge
+		# (issue #401). Done once the button has the game's theme.
+		b.tree_entered.connect(_slim.bind(b), CONNECT_ONE_SHOT)
 		add_child(b)
 	_prev.text = "‹"
 	_next.text = "›"
@@ -125,6 +129,17 @@ func go_to(i: int, slide := true) -> void:
 	_style()
 	if changed:
 		picked.emit(index)
+
+
+func _slim(b: Button) -> void:
+	for state in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
+		var box := b.get_theme_stylebox(state)
+		if box != null:
+			box = box.duplicate()
+			box.content_margin_left = 0
+			box.content_margin_right = 0
+			b.add_theme_stylebox_override(state, box)
+	_layout()
 
 
 func _card_width() -> float:

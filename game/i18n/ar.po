@@ -506,7 +506,8 @@ msgstr "اختبار الحقيبة"
 
 #: scripts/debug_menu.gd
 #: scripts/journal_screen.gd
-#: scripts/sinoi_screen.gd
+#: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 #: scripts/ui/fish_popup.gd
 msgid "Journal"
 msgstr "اليوميات"
@@ -2183,10 +2184,6 @@ msgid "Level %d"
 msgstr "المستوى %d"
 
 #: scripts/play_map.gd
-msgid "Today's weather here"
-msgstr "طقس اليوم هنا"
-
-#: scripts/play_map.gd
 #, c-format
 msgid "At the tavern, Sinoi overhears merchants heading to %s. They have room on their wagon, and they'd take him along for free."
 msgstr "في الحانة، يسمع سينوي تجارًا متجهين إلى %s. في عربتهم متسع، وسيأخذونه معهم مجانًا."
@@ -3201,6 +3198,10 @@ msgstr "اطلب مهلة"
 #: scripts/ui/explainers.gd
 msgid "Sinoi can't write, so he draws a plea and sends it by Winga mail, from any Forway embassy. The farther the shark, the longer the answer takes. The sharks are patient at first, but each time they say yes the debt goes up more, and they say yes less often."
 msgstr "سينوي لا يعرف الكتابة، فيرسم رجاءً ويرسله ببريد وينغا من أي سفارة لفورواي. كلما بعُد المرابي تأخر الرد. المرابون صبورون في البداية، لكن كلما قالوا نعم زاد الدين أكثر، وقلّ قولهم نعم."
+
+#: scripts/ui/explainers.gd
+msgid "Every kind of fish Sinoi has caught: how many, the biggest, the best, and a line about each from the World Lore."
+msgstr "كل نوع من السمك اصطاده سينوي: كم منه، والأكبر، والأفضل، وسطر عن كل نوع من عالم القصة."
 
 #: scripts/ui/explainers.gd
 msgid "Backpack"
