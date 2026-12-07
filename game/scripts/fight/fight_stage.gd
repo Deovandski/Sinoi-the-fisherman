@@ -163,8 +163,9 @@ func play(new_mode: FightMode, intro := {}) -> void:
 	_intro_left = INTRO_TIME if not intro.is_empty() else 0.0
 	_hold = clampf(float(intro.get("hold", 0.0)), 0.0, INTRO_TIME)
 	_hold_left = _hold
-	# No help text on the card (issue #333): the preview and the touch helper
-	# show the mode; the hint stays as the card's description for screen readers.
+	# No help text on the card (issue #333): the preview shows the mode (one
+	# moving thing, #368); the hint stays as the card's description for screen
+	# readers.
 	accessibility_name = str(intro.get("title", ""))
 	accessibility_description = str(intro.get("body", ""))
 	if not intro.is_empty():
@@ -650,24 +651,23 @@ func _draw_trails() -> void:
 			_view.draw_line(points[k - 1][0], points[k][0], Color(TAP, 0.7 * fade), 1.0 + 3.0 * fade)
 
 
-## Where the intro card's parts go (issue #333): the title along the top,
-## the touch helper in a narrow column, a divider, the preview square, and a
-## caller's footer (energy left, a difficulty) above the start bar. The helper
-## is on the reading side: the left, or the right in Arabic.
+## Where the intro card's parts go (issues #333, #368): the title along the
+## top, the preview square in the middle, as big as the card allows, and a
+## caller's footer (energy left, a difficulty) above the start bar. The
+## preview is the card's one moving thing: its hand shows how the game is
+## touched, so there's no helper column beside it and no finger under the box.
 func _card_layout() -> Dictionary:
 	var card := box_rect().grow(-6.0)
 	var has_footer := str(_intro.get("footer", "")) != ""
 	var top := card.position.y + 18.0
 	var bottom := card.end.y - (24.0 if has_footer else 12.0)
-	var column := 40.0
-	var room := card.size.x - column - 12.0
-	var side := floorf(maxf(minf(room, bottom - top), 8.0))
-	var rtl := is_layout_rtl()
-	var helper := Rect2(card.end.x - 2.0 - column if rtl else card.position.x + 2.0, top, column, bottom - top)
-	var divider := helper.position.x - 3.0 if rtl else helper.end.x + 3.0
-	var px := card.position.x + 4.0 + (room - side) / 2.0 if rtl else divider + 4.0 + (room - side) / 2.0
-	var preview := Rect2(Vector2(floorf(px), floorf(top + (bottom - top - side) / 2.0)), Vector2(side, side))
-	return {"card": card, "helper": helper, "divider": divider, "top": top, "bottom": bottom, "preview": preview, "footer_y": card.end.y - 15.0}
+	# Room under the square for the demo's finger: its gap (scaled like the
+	# square) and the hand itself, so it never covers the footer.
+	var gap_share := FightCatalog.gap(mode.id) / maxf(box_rect().size.x, 1.0) if mode != null else 0.0
+	var hand := 12.0
+	var side := floorf(maxf(minf(card.size.x - 12.0, (bottom - top - hand) / (1.0 + gap_share)), 8.0))
+	var preview := Rect2(Vector2(floorf(card.get_center().x - side / 2.0), top), Vector2(side, side))
+	return {"card": card, "top": top, "bottom": bottom, "preview": preview, "footer_y": card.end.y - 15.0}
 
 
 ## The hold's border: a thick yellow line round `rect`, `left` (0..1) of it
@@ -709,10 +709,8 @@ func _draw_overlay() -> void:
 		_overlay.draw_rect(card, Color(0.04, 0.09, 0.14, 0.95))
 		_overlay.draw_rect(card, Color("ffd166"), false, 1.0)
 		FightMode.text(_overlay, Vector2(card.get_center().x, card.position.y + 10.0), str(_intro.get("title", "")), Color("ffd166"), 10)
-		# No help text (issue #333): how it's touched on one side, the CPU
-		# playing it on the other (the preview, a child drawn over this).
-		TouchHelper.draw(_overlay, lay.helper, FightCatalog.kind(mode.id), now)
-		_overlay.draw_line(Vector2(lay.divider, lay.top + 4.0), Vector2(lay.divider, lay.bottom - 4.0), Color("3d6680"), 1.0)
+		# No help text (issue #333) and one thing moving (issue #368): the
+		# CPU playing it in the preview, a child drawn over this.
 		var footer := str(_intro.get("footer", ""))
 		if footer != "":
 			FightMode.text(_overlay, Vector2(card.get_center().x, lay.footer_y), footer, Color("9fc3d6"))
@@ -722,15 +720,10 @@ func _draw_overlay() -> void:
 		_overlay.draw_rect(Rect2(bar.position, Vector2(bar.size.x * intro_progress(), bar.size.y)), Color("feae34"))
 		_overlay.draw_rect(bar, Color("5a6988"), false, 1.0)
 		# The first time, a thick yellow border runs down around the card
-		# while it holds (issue #347); the finger shows once it lets go.
+		# while it holds (issue #347). No finger under the box (issue #368):
+		# far below the demo, it read as a second hand playing.
 		if holding():
 			_draw_hold_border(card.grow(1.0), _hold_left / maxf(_hold, 0.001))
-		# Where to touch to start: a finger pressing, under the box (a gap)
-		# or on it. A motion mode starts by itself.
-		elif not mode.uses_motion():
-			var box := box_rect()
-			var tip := Vector2(box.get_center().x, box.end.y + 6.0 if _gap > 0.0 else box.end.y - 3.0)
-			TouchHelper.finger(_overlay, tip, fmod(now, 1.0) < 0.5)
 	elif _banner_left > 0.0:
 		# The banner: a large first line, any further lines (after "\n")
 		# smaller, and at a section change the touch helper beside it.

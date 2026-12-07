@@ -162,6 +162,41 @@ func _test_beat_notes() -> void:
 		late.step(DT, {})
 	_check(late.touch(0, due.pos, true) > 0.0, "beat notes: at difficulty 6 a tap 0.2 s late still counts")
 	_check(late.num("radius", 0.0) >= 11.5 and late.num("preempt", 0.0) >= 1.3, "beat notes: at difficulty 6 the circles are about 12 px and the ring takes about 1.4 s")
+	_test_beat_notes_apart()
+
+
+## Issue #369: a circle never spawns inside another one (or on a drag's path)
+## that is on the pad at the same time, on a small and a big pad, easy and hard.
+func _test_beat_notes_apart() -> void:
+	var worst := INF
+	var count := 0
+	for pad in [120.0, 185.0]:
+		for difficulty in [0.0, 1.0]:
+			for s in 6:
+				var mode := FightCatalog.create("beat_notes", pad, {"seed": s}, difficulty)
+				var r: float = mode.num("radius", 10.0)
+				var shown: float = mode.num("preempt", 1.2)
+				var late: float = mode.num("ok", 0.18)
+				var seen := {}
+				var chart: Array = []
+				while mode.time < 30.0:
+					mode.step(DT, {})
+					for n in mode.notes:
+						if not seen.has(n.t):
+							seen[n.t] = true
+							chart.append(n)
+				count += chart.size()
+				for i in chart.size():
+					for j in range(i + 1, chart.size()):
+						var a: Dictionary = chart[i]
+						var b: Dictionary = chart[j]
+						if b.t - shown > a.t + a.dur + late:
+							continue
+						var spots_a: PackedVector2Array = mode._path_points(a) if a.kind == "drag" else PackedVector2Array([a.pos])
+						var spots_b: PackedVector2Array = mode._path_points(b) if b.kind == "drag" else PackedVector2Array([b.pos])
+						worst = minf(worst, mode._clearance(spots_b, spots_a) / r)
+	_check(count > 200, "beat notes apart: charts generated (%d notes)" % count)
+	_check(worst >= 2.0, "beat notes: no circle spawns inside another one on the pad (closest %.2f radii apart)" % worst)
 
 
 ## Where to tap the drum for a note kind (the middle of each part).
