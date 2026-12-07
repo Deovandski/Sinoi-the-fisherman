@@ -162,7 +162,12 @@ func _test_beat_notes() -> void:
 	while late.time < due.t + 0.2:
 		late.step(DT, {})
 	_check(late.touch(0, due.pos, true) > 0.0, "beat notes: at difficulty 6 a tap 0.2 s late still counts")
-	_check(late.num("radius", 0.0) >= 11.5 and late.num("preempt", 0.0) >= 1.3, "beat notes: at difficulty 6 the circles are about 12 px and the ring takes about 1.4 s")
+	_check(late.num("radius", 0.0) >= 11.5 and late.num("preempt", 0.0) >= 1.1, "beat notes: at difficulty 6 the circles are about 12 px and the ring takes about 1.15 s (20% faster since #415)")
+	# Issue #415 (Deo: "Scale up beat notes speed by 20%. Too easy right now"):
+	# the beat and the closing ring are 20% faster at every difficulty.
+	for d in [0.0, 1.0]:
+		var fast := FightCatalog.create("beat_notes", SIDE, {"seed": 5}, d)
+		_check(is_equal_approx(fast.num("bpm", 0.0), [96.0, 144.0][int(d)]) and absf(fast.num("preempt", 0.0) - [1.5, 0.92][int(d)]) < 0.001, "beat notes: 20%% faster at difficulty %d" % int(d * 10))
 	_test_beat_notes_apart()
 
 
