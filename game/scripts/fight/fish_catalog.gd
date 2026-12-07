@@ -50,6 +50,12 @@ static func entry(id: String) -> Dictionary:
 		var adult := entry(id.trim_suffix(YOUNG_SUFFIX))
 		if not adult.is_empty():
 			return young(adult)
+	# "<id>_legend": a legend (issue #269), at the middle of its scale.
+	if id.ends_with(LEGEND_SUFFIX):
+		var adult := entry(id.trim_suffix(LEGEND_SUFFIX))
+		if not adult.is_empty():
+			var r: Array = legend_rules().get("scale", [1.5, 2.0])
+			return legend(adult, (float(r[0]) + float(r[1])) / 2.0)
 	return {}
 
 
@@ -88,6 +94,72 @@ static func young(fish: Dictionary) -> Dictionary:
 	return y
 
 
+# --- Legends (Deovandski, 2026-12-04, issue #269) --------------------------------------------
+
+const LEGEND_SUFFIX := "_legend"
+
+
+## fish.json rules.legend: "scale" [from, to] times the adult, "chance" a bite.
+static func legend_rules() -> Dictionary:
+	return rules().get("legend", {})
+
+
+## True if this fish can bite as a legend (fish.json "legend": true).
+static func can_be_legend(fish: Dictionary) -> bool:
+	return bool(fish.get("legend", false)) and not bool(fish.get("young", false)) and not fish.has("legend_scale")
+
+
+## How likely a bite of a fish that can be a legend is one: rules.legend.chance,
+## raised by tackle that draws rarer fish (1 + rarity: the Curiosity lure doubles it).
+static func legend_chance(rarity := 0.0) -> float:
+	return float(legend_rules().get("chance", 0.0)) * (1.0 + maxf(rarity, 0.0))
+
+
+## A legend of a fish (Deo: "150-200% size and difficulty. Only the top
+## rod/tackle can handle those legends"): `k` (rules.legend.scale) times the
+## adult's size, pearls and fight difficulty (the scale stops at 1), one more
+## section (its last again, at its hardest), a row more in the backpack (its
+## last again; it still fits a tab),
+## and only a rod marked "legend" in gear.json lands it. It keeps the adult's
+## id (journal, art, achievements); its backpack piece is "<id>_legend".
+static func legend(fish: Dictionary, k: float) -> Dictionary:
+	if fish.has("legend_scale"):
+		return fish
+	var l := fish.duplicate(true)
+	l["legend_scale"] = k
+	l["item"] = str(fish.id) + LEGEND_SUFFIX
+	var s: Array = fish.get("size_cm", [0, 0])
+	l["size_cm"] = [snappedf(float(s[0]) * k, 0.1), snappedf(float(s[1]) * k, 0.1)]
+	var p: Array = fish.get("pearls", [1, 1])
+	l["pearls"] = [roundi(float(p[0]) * k), roundi(float(p[1]) * k)]
+	var sections: Array = l.get("sections", [])
+	for sec in sections:
+		var d: Array = sec.get("difficulty", [0.0, 0.0])
+		sec["difficulty"] = [minf(float(d[0]) * k, 1.0), minf(float(d[1]) * k, 1.0)]
+	if not sections.is_empty():
+		var last: Dictionary = (sections[-1] as Dictionary).duplicate(true)
+		var top := float((last.difficulty as Array)[1])
+		last["difficulty"] = [top, top]
+		sections.append(last)
+	var rows: Array = (fish.get("shape", ["X"]) as Array).duplicate()
+	rows.append(rows[-1])
+	l["shape"] = rows
+	l["weight"] = "heavy"
+	return l
+
+
+## The backpack piece's suffix for a catch: "_young", "_legend" or "".
+static func age_suffix(catch: Dictionary) -> String:
+	if bool(catch.get("young", false)):
+		return YOUNG_SUFFIX
+	return LEGEND_SUFFIX if bool(catch.get("legend", false)) else ""
+
+
+## True for a legend (from legend()).
+static func is_legend(fish: Dictionary) -> bool:
+	return fish.has("legend_scale")
+
+
 ## A shape cut down to about `k` of its cells: its rows or its columns,
 ## whichever lands nearer, never empty.
 static func half_shape(rows: Array, k := 0.5) -> Array:
@@ -120,6 +192,8 @@ static func _count(rows: Array) -> int:
 ## The fish's name as shown: "Young Sanbi" for a young one.
 static func display_name(fish: Dictionary) -> String:
 	var name := TranslationServer.translate(str(fish.get("name", "")))
+	if is_legend(fish):
+		return TranslationServer.translate("Legendary %s") % name
 	return TranslationServer.translate("Young %s") % name if bool(fish.get("young", false)) else name
 
 
@@ -139,6 +213,8 @@ static func piece_name(piece: Dictionary) -> String:
 	var fish := entry(str(data.get("fish", piece.get("item", ""))))
 	if bool(data.get("young", false)) or str(piece.get("item", "")).ends_with(YOUNG_SUFFIX):
 		fish = young(fish)
+	elif bool(data.get("legend", false)) or str(piece.get("item", "")).ends_with(LEGEND_SUFFIX):
+		fish = entry(str(fish.get("id", "")) + LEGEND_SUFFIX)
 	return display_name(fish)
 
 
@@ -156,7 +232,7 @@ static func school(place: String, day: int, night: bool) -> String:
 ## journal) pixels: the illustrator's file when it exists, else the
 ## placeholder from tools/mock_art.py; null if neither does.
 static func art(id: String, px := 32) -> Texture2D:
-	id = id.trim_suffix(YOUNG_SUFFIX)   # a young one looks like its adult
+	id = id.trim_suffix(YOUNG_SUFFIX).trim_suffix(LEGEND_SUFFIX)   # a young one or a legend looks like its adult
 	var label: String = {12: "marker12", 16: "icon16", 32: "big32"}.get(px, "big32")
 	for folder in ["res://assets/fish/", "res://assets/placeholder/fish/"]:
 		var path := "%sfish_%s_%s.png" % [folder, id, label]

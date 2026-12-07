@@ -146,6 +146,28 @@ func _init() -> void:
 	_check(scene.energy == 7 and scene.energy_max == 10, "the scene shows energy bars")
 	scene.free()
 
+	# Legends (issue #269): an adult Hash Sanbi is a legend now and then; a
+	# young fish never; right after a snapped line, only on the top rod.
+	var lrng := RandomNumberGenerator.new()
+	lrng.seed = 269
+	var hs := FishCatalog.entry("hash_sanbi")
+	var at_sea := {"place": "Sanbi", "kind": "ocean"}
+	var legends := 0
+	for i in 2000:
+		var f := Trip.age_roll(hs, at_sea, 3, true, {"rarity": 0.0, "legend": true}, lrng)
+		if FishCatalog.is_legend(f):
+			legends += 1
+			var k := float(f.legend_scale)
+			if k < 1.5 or k > 2.0:
+				_check(false, "a legend is 1.5 to 2 times the adult (%.2f)" % k)
+	var want := FishCatalog.legend_chance() * 2000.0
+	_check(legends > want * 0.5 and legends < want * 1.6, "about %d in 2000 Hash Sanbi bites are legends (%d)" % [want, legends])
+	var none := true
+	for i in 500:
+		none = none and not FishCatalog.is_legend(Trip.age_roll(hs, at_sea, 3, true, {"rarity": 1.0, "legend": false}, lrng, true))
+		none = none and not FishCatalog.is_legend(Trip.age_roll(FishCatalog.entry("sanbi"), at_sea, 3, false, {"rarity": 1.0, "legend": true}, lrng))
+	_check(none, "no legend right after a snapped line without the top rod, and never a Sanbi")
+
 	if _failures == 0:
 		print("All trip tests passed.")
 	quit(1 if _failures > 0 else 0)

@@ -190,8 +190,12 @@ msgid "Lands light and medium fish."
 msgstr "軽い魚と中くらいの魚を釣り上げられる。"
 
 #: scripts/backpack/gear.gd
-msgid "Lands any fish."
-msgstr "どんな魚でも釣り上げられる。"
+msgid "Lands any fish but a legend."
+msgstr "伝説の魚以外なら、どんな魚でも釣り上げられる。"
+
+#: scripts/backpack/gear.gd
+msgid "Lands any fish, even a legend."
+msgstr "どんな魚でも釣り上げられる。伝説の魚さえも。"
 
 #: scripts/backpack/gear.gd
 #: scripts/ui/buff_chips.gd
@@ -752,6 +756,11 @@ msgstr "一匹持ってくる"
 #: scripts/embassy_screen.gd
 msgid "New bounties every day, and every embassy posts its own."
 msgstr "懸賞は毎日新しくなり、大使館ごとに違う。"
+
+#: scripts/fight/fish_catalog.gd
+#, c-format
+msgid "Legendary %s"
+msgstr "伝説の%s"
 
 #: scripts/fight/fish_catalog.gd
 #, c-format
@@ -2867,6 +2876,18 @@ msgid "Out of time! It got away"
 msgstr "時間切れ！逃げられた"
 
 #: scripts/trip_screen.gd
+msgid "It takes a heavy rod."
+msgstr "重い竿が要る。"
+
+#: scripts/trip_screen.gd
+msgid "It takes a medium or heavy rod."
+msgstr "中くらいか重い竿が要る。"
+
+#: scripts/trip_screen.gd
+msgid "Only a heavy sapphire rod can hold a legend."
+msgstr "伝説の魚に耐えられるのは重いサファイアの竿だけ。"
+
+#: scripts/trip_screen.gd
 msgid "Too heavy! The line snapped"
 msgstr "重すぎる！糸が切れた"
 
@@ -2874,14 +2895,6 @@ msgstr "重すぎる！糸が切れた"
 #, c-format
 msgid "A %s bit, too heavy for your rod."
 msgstr "%sがかかったが、竿には重すぎた。"
-
-#: scripts/trip_screen.gd
-msgid "It takes a heavy rod."
-msgstr "重い竿が要る。"
-
-#: scripts/trip_screen.gd
-msgid "It takes a medium or heavy rod."
-msgstr "中くらいか重い竿が要る。"
 
 #: scripts/trip_screen.gd
 msgid "Markets sell them."

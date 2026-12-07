@@ -17,6 +17,7 @@ func _init() -> void:
 	_test_trip_and_catch()
 	_test_young()
 	_test_sanbi_start()
+	_test_legend()
 	if _failures == 0:
 		print("All gear tests passed.")
 	quit(1 if _failures > 0 else 0)
@@ -229,6 +230,49 @@ func _test_sanbi_start() -> void:
 	# As they bite there: the Sanbi by the shore is a young one (issue #268).
 	var landable := Trip.pool("shore", false, "Sanbi").filter(func(f): return Gear.can_land(light, FishCatalog.young(f) if FishCatalog.age_in(f, "shore") == "young" else f))
 	_check(landable.size() >= 3, "most of Sanbi's daytime shore fish suit the starter rod (%d)" % landable.size())
+
+
+## Legends (issue #269): 150-200% of the adult, only the top rod holds one.
+func _test_legend() -> void:
+	var able := FishCatalog.entries().filter(func(f): return FishCatalog.can_be_legend(f)).map(func(f): return str(f.id))
+	_check(able == ["hash_magatum", "hash_sanbi", "hash_fihi"], "the Hash Magatum, Sanbi and Fihi can be legends (%s)" % str(able))
+	var r: Array = FishCatalog.legend_rules().scale
+	_check(is_equal_approx(float(r[0]), 1.5) and is_equal_approx(float(r[1]), 2.0), "a legend is 150-200%")
+	var adult := FishCatalog.entry("hash_sanbi")
+	var l := FishCatalog.legend(adult, 1.5)
+	_check(FishCatalog.is_legend(l) and not FishCatalog.is_legend(adult) and not FishCatalog.can_be_legend(l) and not FishCatalog.can_be_legend(FishCatalog.young(adult)), "a legend is marked; a legend or a young one can't become one")
+	_check(is_equal_approx(float(l.size_cm[1]), float(adult.size_cm[1]) * 1.5) and int(l.pearls[1]) == roundi(float(adult.pearls[1]) * 1.5), "1.5 times the size and pearls")
+	_check((l.sections as Array).size() == (adult.sections as Array).size() + 1, "one more section")
+	var harder := true
+	for i in (adult.sections as Array).size():
+		var a: Array = adult.sections[i].difficulty
+		var b: Array = l.sections[i].difficulty
+		harder = harder and float(b[0]) >= float(a[0]) and float(b[1]) <= 1.0 and is_equal_approx(float(b[1]), minf(float(a[1]) * 1.5, 1.0))
+	_check(harder, "harder in every section, never past the top of the scale")
+	_check(str(FishCatalog.entry("hash_sanbi_legend").item) == "hash_sanbi_legend" and FishCatalog.is_legend(FishCatalog.entry("hash_sanbi_legend")), "a legend's piece names it")
+	_check(FishCatalog.display_name(l) == "Legendary Hash Sanbi", "its name says so (%s)" % FishCatalog.display_name(l))
+	_check(FishCatalog.art("hash_sanbi_legend", 16) != null, "it looks like its adult")
+	_check(FishCatalog.age_suffix({"legend": true}) == "_legend" and FishCatalog.age_suffix({"young": true}) == "_young" and FishCatalog.age_suffix({}) == "", "the backpack suffix")
+	# Every legend fits a backpack tab, turned or not.
+	for id in able:
+		var bag := Backpack.new(Vector2i(7, 4))
+		bag.page_rows = 4
+		var piece := bag.add_to_hand(id + "_legend")
+		_check(bag.first_fit_in(piece, 0) != Vector2i(-1, -1), "a legend %s fits an empty tab" % id)
+		_check(Backpack.parse(FishCatalog.entry(id + "_legend").shape).size() > Backpack.parse(FishCatalog.entry(id).shape).size(), "a legend %s takes more room" % id)
+	# Only the top rod holds a legend.
+	var heavy := {"weight": Gear.weight_rank("heavy"), "legend": false}
+	var top := {"weight": Gear.weight_rank("heavy"), "legend": true}
+	_check(Gear.can_land(heavy, adult) and not Gear.can_land(heavy, l) and Gear.can_land(top, l), "a heavy rod lands the Hash Sanbi, not its legend; the top rod does")
+	_check(Gear.legend_rods().map(func(x): return str(x.id)) == ["rod_heavy_sapphire"], "the heavy sapphire rod is the top rod")
+	var bag2 := Backpack.new(Vector2i(7, 4))
+	Gear.fit_in(bag2, "rod_heavy_sapphire")
+	_check(bool(Gear.effects(bag2).legend), "carrying it lets Sinoi hold legends")
+	_check(Gear.about(Gear.entry("rod_heavy_sapphire")) != Gear.about(Gear.entry("rod_heavy_aquamarine")), "the top rod says it holds legends")
+	# How often: the chance, doubled by the Curiosity lure (rarity 1).
+	_check(FishCatalog.legend_chance() > 0.0 and is_equal_approx(FishCatalog.legend_chance(1.0), FishCatalog.legend_chance() * 2.0), "a legend is rare; rarer-fish tackle doubles it")
+	# XP: its scale times as much.
+	_check(Skills.xp_for(l) == ceili(Skills.xp_for(adult) * 1.5), "a legend gives more XP")
 
 
 func _check(ok: bool, what: String) -> void:

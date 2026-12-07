@@ -168,6 +168,8 @@ static func fish(save: Dictionary, place: String, p: Dictionary) -> Dictionary:
 	var f := FishCatalog.entry(id)
 	if bool(data.get("young", false)) or str(p.get("item", "")).ends_with(FishCatalog.YOUNG_SUFFIX):
 		f = FishCatalog.young(f)
+	elif bool(data.get("legend", false)) or str(p.get("item", "")).ends_with(FishCatalog.LEGEND_SUFFIX):
+		f = FishCatalog.entry(id + FishCatalog.LEGEND_SUFFIX)
 	var names: Array = FishCatalog.rewards().get("quality_names", ["Normal"])
 	var rows := []
 	rows.append([TranslationServer.translate("Quality"), _t(str(names[clampi(int(data.get("quality", 0)), 0, names.size() - 1)]))])

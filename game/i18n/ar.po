@@ -195,8 +195,12 @@ msgid "Lands light and medium fish."
 msgstr "تصطاد الأسماك الخفيفة والمتوسطة."
 
 #: scripts/backpack/gear.gd
-msgid "Lands any fish."
-msgstr "تصطاد أي سمكة."
+msgid "Lands any fish but a legend."
+msgstr "تصطاد أي سمكة إلا الأسطورية."
+
+#: scripts/backpack/gear.gd
+msgid "Lands any fish, even a legend."
+msgstr "تصطاد أي سمكة، حتى الأسطورية."
 
 #: scripts/backpack/gear.gd
 #: scripts/ui/buff_chips.gd
@@ -762,6 +766,11 @@ msgstr "أحضر واحدة"
 #: scripts/embassy_screen.gd
 msgid "New bounties every day, and every embassy posts its own."
 msgstr "مكافآت جديدة كل يوم، ولكل سفارة مكافآتها."
+
+#: scripts/fight/fish_catalog.gd
+#, c-format
+msgid "Legendary %s"
+msgstr "%s أسطوري"
 
 #: scripts/fight/fish_catalog.gd
 #, c-format
@@ -3002,6 +3011,18 @@ msgid "Out of time! It got away"
 msgstr "انتهى الوقت! هربت"
 
 #: scripts/trip_screen.gd
+msgid "It takes a heavy rod."
+msgstr "تحتاج صنارة ثقيلة."
+
+#: scripts/trip_screen.gd
+msgid "It takes a medium or heavy rod."
+msgstr "تحتاج صنارة متوسطة أو ثقيلة."
+
+#: scripts/trip_screen.gd
+msgid "Only a heavy sapphire rod can hold a legend."
+msgstr "لا تصمد أمام السمكة الأسطورية إلا صنارة سافاير ثقيلة."
+
+#: scripts/trip_screen.gd
 msgid "Too heavy! The line snapped"
 msgstr "ثقيلة جدًا! انقطع الخيط"
 
@@ -3009,14 +3030,6 @@ msgstr "ثقيلة جدًا! انقطع الخيط"
 #, c-format
 msgid "A %s bit, too heavy for your rod."
 msgstr "علقت %s، وهي أثقل من صنارتك."
-
-#: scripts/trip_screen.gd
-msgid "It takes a heavy rod."
-msgstr "تحتاج صنارة ثقيلة."
-
-#: scripts/trip_screen.gd
-msgid "It takes a medium or heavy rod."
-msgstr "تحتاج صنارة متوسطة أو ثقيلة."
 
 #: scripts/trip_screen.gd
 msgid "Markets sell them."

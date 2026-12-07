@@ -42,13 +42,15 @@ static func xp_to_next(level: int) -> int:
 	return int(levels[level - 1]) if level - 1 < levels.size() else int(config().get("cap", 35))
 
 
-## XP for catching this fish: double for a Hash fish, plus an inn's buff
+## XP for catching this fish: double for a Hash fish, more for a legend, plus an inn's buff
 ## (issue #126) when the save is given.
 static func xp_for(fish: Dictionary, save := {}) -> int:
 	var xp := int(config().get("xp_per_fish", 1))
 	xp = xp * int(config().get("hash_multiplier", 2)) if fish.has("hash_of") else xp
 	if bool(fish.get("young", false)):   # a young fish: half, at least 1 (issue #45)
 		xp = maxi(ceili(xp * float(FishCatalog.rules().get("young", {}).get("scale", 0.5))), 1)
+	if FishCatalog.is_legend(fish):   # a legend: its scale times as much (issue #269)
+		xp = ceili(xp * float(fish.legend_scale))
 	return xp + (Inn.xp_bonus(save) if not save.is_empty() else 0)
 
 

@@ -234,13 +234,10 @@ func _next_fish() -> void:
 	var landable := func(f: Dictionary) -> bool: return Gear.can_land(fx, f)
 	var fish := Trip.pick(str(_trip.get("kind", "shore")), _night, _rng, str(_trip.get("place", "")), weather, Seasons.now(_save),
 		float(fx.rarity), landable if _snapped_last else Callable())
+	var landable_only := _snapped_last
 	_snapped_last = false
-	# Young or adult (issue #45): today's school here decides the odds, unless
-	# the fish's age goes by the water (the Sanbi: young by the shore, adult
-	# in the ocean, issue #268).
-	var age := FishCatalog.age_in(fish, str(_trip.get("kind", "shore")))
-	if age == "young" or (age == "" and _rng.randf() < FishCatalog.young_share(str(_trip.get("place", "")), int(_save.play.get("day", 1)), _night)):
-		fish = FishCatalog.young(fish)
+	# Young, adult or a legend (issues #45, #269).
+	fish = Trip.age_roll(fish, _trip, int(_save.play.get("day", 1)), _night, fx, _rng, landable_only)
 	if not Gear.can_land(fx, fish):
 		_snap(fish)
 		return
@@ -309,9 +306,12 @@ func _snap(fish: Dictionary) -> void:
 	_stage.held = true
 	_scene.escaped()
 	var need := Gear.weight_rank(Gear.fish_weight(fish))
+	var takes := tr("It takes a heavy rod.") if need >= 2 else tr("It takes a medium or heavy rod.")
+	if FishCatalog.is_legend(fish):   # issue #269: only the top rod holds a legend
+		takes = tr("Only a heavy sapphire rod can hold a legend.")
 	_dialog.open(FishCatalog.art(str(fish.id), 32), tr("Too heavy! The line snapped"), [
 		tr("A %s bit, too heavy for your rod.") % FishCatalog.display_name(fish),
-		tr("It takes a heavy rod.") if need >= 2 else tr("It takes a medium or heavy rod."),
+		takes,
 		tr("Markets sell them."),
 	], [tr("Fish on")], _stage.position + _stage.box_rect().get_center())
 
@@ -351,11 +351,16 @@ func _on_caught() -> void:
 	var young := bool(fish.get("young", false))
 	if young:   # issue #45: half the fish, half the backpack room
 		_catch["young"] = true
+	var legend := FishCatalog.is_legend(fish)
+	if legend:   # issue #269: a legend, bigger in everything
+		_catch["legend"] = true
 	# The journal counts it now; its pearls come when it's sold (issue #60).
 	var entry := {"fish": _catch.fish, "pearls": 0, "quality": _catch.quality, "size_cm": _catch.size_cm, "streak": _streak - 1, "caught_at": _catch.caught_at,
 		"day": int(_save.play.get("day", 1)), "place": _catch.place, "night": _night}
 	if young:
 		entry["young"] = true
+	if legend:
+		entry["legend"] = true
 	_save.catches.append(entry)
 	Journal.record(_save.journal, entry)
 	# Achievements (issue #136): the catch, its kind, day or night.
@@ -395,7 +400,7 @@ func _on_dialog(choice: int) -> void:
 	_scene.locked = false
 	if choice == 0:
 		Sound.play("pack")
-		var item := str(_catch.fish) + (FishCatalog.YOUNG_SUFFIX if bool(_catch.get("young", false)) else "")
+		var item := str(_catch.fish) + FishCatalog.age_suffix(_catch)
 		_bag.add_to_hand(item, 0, _catch.duplicate())
 		_store_bag()
 		_pack.open(_bag)
