@@ -178,7 +178,7 @@ static func fish(save: Dictionary, place: String, p: Dictionary) -> Dictionary:
 	var rod := Gear.effects(Bags.backpack(save.play))
 	rows.append([TranslationServer.translate("Weight"), _t(Gear.weight_name(weight))])
 	rows.append([TranslationServer.translate("Your rod"), TranslationServer.translate("lands it") if Gear.can_land(rod, f) else TranslationServer.translate("too heavy")])
-	var out := {"title": FishCatalog.piece_name(p), "icon": FishCatalog.art(id, 16), "text": _t(str(f.get("lore", ""))), "rows": rows}
+	var out := {"title": FishCatalog.piece_name(p), "icon": FishCatalog.art(str(p.get("item", id)), 16), "text": _t(str(f.get("lore", ""))), "rows": rows}
 	if Market.has_market(place):
 		var d := data.duplicate()
 		d["fish"] = id

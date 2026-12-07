@@ -135,15 +135,15 @@ static func pick(kind: String, night: bool, rng: RandomNumberGenerator, place :=
 
 ## How old the fish on the line is (issues #45, #269): young or adult by
 ## today's school here, unless its age goes by the water (the Sanbi: young by
-## the shore, adult in the ocean, issue #268); an adult of a fish that can be
-## a legend is one FishCatalog.legend_chance() of the time (the tackle's
-## rarity raises it). Right after a snapped line (`landable_only`), a legend
+## the shore, adult in the ocean, issue #268); an adult is a legend one
+## FishCatalog.legend_chance() of the time (any fish, a Hash one more often;
+## the tackle's rarity raises it). Right after a snapped line (`landable_only`), a legend
 ## bites only if the rod (`fx`, Gear.effects) can hold it.
 static func age_roll(fish: Dictionary, trip: Dictionary, day: int, night: bool, fx: Dictionary, rng: RandomNumberGenerator, landable_only := false) -> Dictionary:
 	var age := FishCatalog.age_in(fish, str(trip.get("kind", "shore")))
 	if age == "young" or (age == "" and rng.randf() < FishCatalog.young_share(str(trip.get("place", "")), day, night)):
 		return FishCatalog.young(fish)
-	if FishCatalog.can_be_legend(fish) and rng.randf() < FishCatalog.legend_chance(float(fx.get("rarity", 0.0))) \
+	if FishCatalog.can_be_legend(fish) and rng.randf() < FishCatalog.legend_chance(fish, float(fx.get("rarity", 0.0))) \
 			and (not landable_only or bool(fx.get("legend", false))):
 		var r: Array = FishCatalog.legend_rules().get("scale", [1.5, 2.0])
 		return FishCatalog.legend(fish, rng.randf_range(float(r[0]), float(r[1])))

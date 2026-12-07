@@ -163,7 +163,7 @@ func _on_changed(amount: float) -> void:
 			_stage.play_sound("catch")
 			# Sinoi holds the fish up and the catch dialog opens; the next fight
 			# starts when it closes (OK here; Keep / Throw back in the game).
-			var id := str(_fight.fish.id)
+			var id := _key(_fight.fish)   # a legend wears its crown
 			_stage.held = true
 			_scene.locked = true
 			_scene.caught(FishCatalog.art(id, 16))

@@ -104,15 +104,19 @@ static func legend_rules() -> Dictionary:
 	return rules().get("legend", {})
 
 
-## True if this fish can bite as a legend (fish.json "legend": true).
+## True if this fish can bite as a legend: any adult (Deovandski, 2026-12-07:
+## "any of them can have a legend, but definitely more of the hash variety").
 static func can_be_legend(fish: Dictionary) -> bool:
-	return bool(fish.get("legend", false)) and not bool(fish.get("young", false)) and not fish.has("legend_scale")
+	return not fish.is_empty() and not bool(fish.get("young", false)) and not fish.has("legend_scale")
 
 
-## How likely a bite of a fish that can be a legend is one: rules.legend.chance,
-## raised by tackle that draws rarer fish (1 + rarity: the Curiosity lure doubles it).
-static func legend_chance(rarity := 0.0) -> float:
-	return float(legend_rules().get("chance", 0.0)) * (1.0 + maxf(rarity, 0.0))
+## How likely a bite of this adult is a legend: rules.legend.chance, "hash"
+## for a Hash fish and "plain" for the others, raised by tackle that draws
+## rarer fish (1 + rarity: the Curiosity lure doubles it).
+static func legend_chance(fish: Dictionary, rarity := 0.0) -> float:
+	var c: Variant = legend_rules().get("chance", 0.0)
+	var base := float(c.get("hash" if fish.has("hash_of") else "plain", 0.0)) if typeof(c) == TYPE_DICTIONARY else float(c)
+	return base * (1.0 + maxf(rarity, 0.0))
 
 
 ## A legend of a fish (Deo: "150-200% size and difficulty. Only the top
@@ -120,7 +124,8 @@ static func legend_chance(rarity := 0.0) -> float:
 ## adult's size, pearls and fight difficulty (the scale stops at 1), one more
 ## section (its last again, at its hardest), a row more in the backpack (its
 ## last again; it still fits a tab),
-## and only a rod marked "legend" in gear.json lands it. It keeps the adult's
+## and only a rod marked "legend" in gear.json lands it. It wears a sapphire
+## king's crown on its adult's art (art()). It keeps the adult's
 ## id (journal, art, achievements); its backpack piece is "<id>_legend".
 static func legend(fish: Dictionary, k: float) -> Dictionary:
 	if fish.has("legend_scale"):
@@ -153,6 +158,56 @@ static func age_suffix(catch: Dictionary) -> String:
 	if bool(catch.get("young", false)):
 		return YOUNG_SUFFIX
 	return LEGEND_SUFFIX if bool(catch.get("legend", false)) else ""
+
+
+# A sapphire king's crown, drawn on a legend's head in code (Deovandski,
+# 2026-12-07, #269: "re-use it but add a sapphire king crown to its head.
+# That way we have the variant display through code instead"). One per art
+# size; D outline, S sapphire, L light, W sparkle.
+const CROWNS := {
+	32: ["L..L..L", "S.SSS.S", "SSSSSSS", "SWSWSWS", "DDDDDDD"],
+	16: ["L.L.L", "SSSSS", "DDDDD"],
+	12: ["L.L", "SSS"],
+}
+const CROWN_COLORS := {"D": Color("1a2b6b"), "S": Color("2f5bd3"), "L": Color("7fb2ff"), "W": Color("eef6fa")}
+static var _crowned_art: Dictionary = {}
+
+
+## The fish's art with the crown sitting on its head. The fish face right, so
+## the head is the right quarter of the body; the crown sits on the top of
+## the head there, lower when the picture has no room above it.
+static func _crowned(id: String, px: int) -> Texture2D:
+	var key := "%s_%d" % [id, px]
+	if _crowned_art.has(key):
+		return _crowned_art[key]
+	var base := art(id, px)
+	if base == null:
+		return null
+	var img := base.get_image()
+	if img == null:
+		return base
+	img = img.duplicate()
+	img.decompress()
+	img.convert(Image.FORMAT_RGBA8)
+	var used := img.get_used_rect()
+	var crown: Array = CROWNS.get(px, CROWNS[32])
+	var w := str(crown[0]).length()
+	var h := crown.size()
+	var cx := clampi(used.end.x - maxi(used.size.x / 4, w / 2 + 1) - w / 2, 0, img.get_width() - w)
+	var top := img.get_height()
+	for y in img.get_height():   # the head's top, under the crown's middle
+		if img.get_pixel(cx + w / 2, y).a > 0.5:
+			top = y
+			break
+	var y0 := maxi(top - h + 1, 0)   # the crown's base sits on the head's top row
+	for row in h:
+		for col in w:
+			var c := str(crown[row])[col]
+			if CROWN_COLORS.has(c):
+				img.set_pixel(cx + col, y0 + row, CROWN_COLORS[c])
+	var tex := ImageTexture.create_from_image(img)
+	_crowned_art[key] = tex
+	return tex
 
 
 ## True for a legend (from legend()).
@@ -232,7 +287,9 @@ static func school(place: String, day: int, night: bool) -> String:
 ## journal) pixels: the illustrator's file when it exists, else the
 ## placeholder from tools/mock_art.py; null if neither does.
 static func art(id: String, px := 32) -> Texture2D:
-	id = id.trim_suffix(YOUNG_SUFFIX).trim_suffix(LEGEND_SUFFIX)   # a young one or a legend looks like its adult
+	id = id.trim_suffix(YOUNG_SUFFIX)   # a young one looks like its adult
+	if id.ends_with(LEGEND_SUFFIX):   # a legend too, with a sapphire king's crown (issue #269)
+		return _crowned(id.trim_suffix(LEGEND_SUFFIX), px)
 	var label: String = {12: "marker12", 16: "icon16", 32: "big32"}.get(px, "big32")
 	for folder in ["res://assets/fish/", "res://assets/placeholder/fish/"]:
 		var path := "%sfish_%s_%s.png" % [folder, id, label]

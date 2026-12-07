@@ -309,7 +309,7 @@ func _snap(fish: Dictionary) -> void:
 	var takes := tr("It takes a heavy rod.") if need >= 2 else tr("It takes a medium or heavy rod.")
 	if FishCatalog.is_legend(fish):   # issue #269: only the top rod holds a legend
 		takes = tr("Only a heavy sapphire rod can hold a legend.")
-	_dialog.open(FishCatalog.art(str(fish.id), 32), tr("Too heavy! The line snapped"), [
+	_dialog.open(FishCatalog.art(str(fish.get("item", fish.id)), 32), tr("Too heavy! The line snapped"), [
 		tr("A %s bit, too heavy for your rod.") % FishCatalog.display_name(fish),
 		takes,
 		tr("Markets sell them."),
@@ -375,14 +375,15 @@ func _on_caught() -> void:
 	Sound.play("splash")
 	_stage.held = true
 	_scene.locked = true
-	_scene.caught(FishCatalog.art(_catch.fish, 16), int(_catch.quality) >= 2)
+	var item := str(_catch.fish) + FishCatalog.age_suffix(_catch)   # a legend wears its crown
+	_scene.caught(FishCatalog.art(item, 16), int(_catch.quality) >= 2)
 	var lines: Array = ["%s, %.1f cm" % [tr(reward.quality_name), reward.size_cm]]
 	if levels > 0:
 		lines.append(tr("+%d XP. Level up! Level %d") % [xp, int(Skills.progress(_save).level)])
 		Sound.play("coins")
 	else:
 		lines.append(tr("+%d XP") % xp)
-	_dialog.open(FishCatalog.art(_catch.fish, 32), tr("Caught %s!") % FishCatalog.display_name(fish), lines + [
+	_dialog.open(FishCatalog.art(item, 32), tr("Caught %s!") % FishCatalog.display_name(fish), lines + [
 		Money.text(tr("Worth about %s"), [int(_catch.value)], 8, Color("c9dbe4")),
 	], [tr("Keep"), tr("Throw back")], _stage.position + _stage.box_rect().get_center())
 

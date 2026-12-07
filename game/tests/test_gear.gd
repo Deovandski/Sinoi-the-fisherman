@@ -235,7 +235,7 @@ func _test_sanbi_start() -> void:
 ## Legends (issue #269): 150-200% of the adult, only the top rod holds one.
 func _test_legend() -> void:
 	var able := FishCatalog.entries().filter(func(f): return FishCatalog.can_be_legend(f)).map(func(f): return str(f.id))
-	_check(able == ["hash_magatum", "hash_sanbi", "hash_fihi"], "the Hash Magatum, Sanbi and Fihi can be legends (%s)" % str(able))
+	_check(able.size() == FishCatalog.entries().size(), "any fish can be a legend (%s)" % str(able))
 	var r: Array = FishCatalog.legend_rules().scale
 	_check(is_equal_approx(float(r[0]), 1.5) and is_equal_approx(float(r[1]), 2.0), "a legend is 150-200%")
 	var adult := FishCatalog.entry("hash_sanbi")
@@ -270,7 +270,20 @@ func _test_legend() -> void:
 	_check(bool(Gear.effects(bag2).legend), "carrying it lets Sinoi hold legends")
 	_check(Gear.about(Gear.entry("rod_heavy_sapphire")) != Gear.about(Gear.entry("rod_heavy_aquamarine")), "the top rod says it holds legends")
 	# How often: the chance, doubled by the Curiosity lure (rarity 1).
-	_check(FishCatalog.legend_chance() > 0.0 and is_equal_approx(FishCatalog.legend_chance(1.0), FishCatalog.legend_chance() * 2.0), "a legend is rare; rarer-fish tackle doubles it")
+	var plain := FishCatalog.entry("sanbi")
+	_check(FishCatalog.legend_chance(plain) > 0.0 and FishCatalog.legend_chance(adult) > FishCatalog.legend_chance(plain), "any fish can be a legend, a Hash fish more often")
+	_check(is_equal_approx(FishCatalog.legend_chance(adult, 1.0), FishCatalog.legend_chance(adult) * 2.0), "rarer-fish tackle doubles it")
+	# The crown (#269): the adult's art with a sapphire crown on its head, drawn in code.
+	for px in [32, 16, 12]:
+		var a := FishCatalog.art("hash_sanbi", px).get_image()
+		var c := FishCatalog.art("hash_sanbi_legend", px).get_image()
+		var blue := 0
+		for y in c.get_height():
+			for x in c.get_width():
+				if c.get_pixel(x, y).is_equal_approx(FishCatalog.CROWN_COLORS.S) and not a.get_pixel(x, y).is_equal_approx(FishCatalog.CROWN_COLORS.S):
+					blue += 1
+		_check(c.get_size() == a.get_size() and blue > 0, "a legend wears a sapphire crown at %d px (%d px of it)" % [px, blue])
+	_check(FishCatalog.art("hash_sanbi_legend", 32) == FishCatalog.art("hash_sanbi_legend", 32), "the crowned art is made once")
 	# XP: its scale times as much.
 	_check(Skills.xp_for(l) == ceili(Skills.xp_for(adult) * 1.5), "a legend gives more XP")
 

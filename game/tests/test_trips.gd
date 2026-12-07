@@ -160,13 +160,18 @@ func _init() -> void:
 			var k := float(f.legend_scale)
 			if k < 1.5 or k > 2.0:
 				_check(false, "a legend is 1.5 to 2 times the adult (%.2f)" % k)
-	var want := FishCatalog.legend_chance() * 2000.0
+	var want := FishCatalog.legend_chance(hs) * 2000.0
 	_check(legends > want * 0.5 and legends < want * 1.6, "about %d in 2000 Hash Sanbi bites are legends (%d)" % [want, legends])
 	var none := true
 	for i in 500:
 		none = none and not FishCatalog.is_legend(Trip.age_roll(hs, at_sea, 3, true, {"rarity": 1.0, "legend": false}, lrng, true))
-		none = none and not FishCatalog.is_legend(Trip.age_roll(FishCatalog.entry("sanbi"), at_sea, 3, false, {"rarity": 1.0, "legend": true}, lrng))
-	_check(none, "no legend right after a snapped line without the top rod, and never a Sanbi")
+	_check(none, "no legend right after a snapped line without the top rod")
+	var plain_legends := 0
+	for i in 4000:
+		if FishCatalog.is_legend(Trip.age_roll(FishCatalog.entry("sanbi"), at_sea, 3, false, {"rarity": 0.0, "legend": true}, lrng)):
+			plain_legends += 1
+	var want_plain := FishCatalog.legend_chance(FishCatalog.entry("sanbi")) * 4000.0
+	_check(plain_legends > want_plain * 0.4 and plain_legends < want_plain * 1.8 and FishCatalog.legend_chance(FishCatalog.entry("sanbi")) < FishCatalog.legend_chance(hs), "a plain Sanbi is a legend now and then, rarer than a Hash one (%d of 4000)" % plain_legends)
 
 	if _failures == 0:
 		print("All trip tests passed.")

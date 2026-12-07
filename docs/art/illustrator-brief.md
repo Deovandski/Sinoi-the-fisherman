@@ -92,6 +92,7 @@ About 60 to 80 sprites and 15 animations. Priority 1 is the smallest set that ma
 | 1 | Fish: Sanbi + 3 common fish | 4 fish x 3 sizes | 16, 32, 12 px |
 | 2 | 8 more Sanbi-region fish | 8 fish x 3 sizes | 16, 32, 12 px |
 | 2 | Hash variants of every fish (night only): the same fish grown big and wrong in the Hifuna: patchy, lopsided, aggressive | 5 fish x 3 sizes | 16, 32, 12 px; mocks `fish_hash_*` (a recolour of the fish with a glowing eye) |
+| — | Legends and young fish need no art of their own: a young fish is its adult, and a legend is its adult with a sapphire king's crown drawn on its head in code (Deovandski, 2026-12-07, #269: "re-use it but add a sapphire king crown to its head. That way we have the variant display through code instead"). Leave a little room above the head in the 32, 16 and 12 px fish for the crown (5, 3 and 2 px) | — | — |
 | 2 | Fihi (canon, Lukewarm Lake): a platypus-eel, holds elemental charge; the big ones eat people | 1 fish x 3 sizes | 16, 32, 12 px; mock in `game/assets/placeholder/fish/fish_fihi_*` |
 | 2 | True Sanbi King (legendary) | 1 fish x 3 sizes | 16, 48, 12 px |
 | 2 | Fish shadow swimming in the water | 1 animation | 16 x 8 |
