@@ -1102,8 +1102,8 @@ msgid "Splash!"
 msgstr "Tõm!"
 
 #: scripts/fight/modes/wave_ride.gd
-msgid "Too slow! Dive down the waves."
-msgstr "Chậm quá! Lặn theo sóng."
+msgid "Too slow! Hold the top box to speed up."
+msgstr "Chậm quá! Giữ ô trên để tăng tốc."
 
 #: scripts/fight/modes/weed_cut.gd
 msgid "In the net!"
@@ -3841,8 +3841,8 @@ msgid "Wave Ride"
 msgstr "Cưỡi sóng"
 
 #. data/fight_modes.json: wave_ride.hint
-msgid "A storm swell. Hold on the way down a wave to dive and pick up speed; let go to fly off the crest. Land on the far side's downslope."
-msgstr "Sóng lừng bão. Giữ khi xuống sườn sóng để lặn và lấy đà; thả ra để bay khỏi đỉnh sóng. Đáp xuống sườn bên kia."
+msgid "A storm swell. Hold the bottom box on the way down a wave to dive; let go to fly off the crest. Hold the top box to speed up. Land on the far side's downslope."
+msgstr "Sóng bão. Giữ ô dưới khi xuống sóng để lao xuống; buông tay để bay khỏi đỉnh sóng. Giữ ô trên để tăng tốc. Đáp xuống dốc bên kia."
 
 #. data/fight_modes.json: cast_length.name
 msgid "Cast Length"
@@ -4936,8 +4936,8 @@ msgid "Ride the Swell"
 msgstr "Cưỡi sóng lừng"
 
 #. data/land_games.json: ride_the_swell.hint (how to play it)
-msgid "The boat rides a swell. Hold on the way down a wave to pick up speed; let go to fly off the crest. Land on the far side's downslope."
-msgstr "Con thuyền cưỡi trên sóng lừng. Giữ khi xuống dốc sóng để tăng tốc; thả ra để bay khỏi đỉnh sóng. Đáp xuống sườn dốc bên kia."
+msgid "The boat rides a swell. Hold the bottom box on the way down a wave to dive; let go to fly off the crest. Hold the top box to speed up. Land on the far side's downslope."
+msgstr "Thuyền cưỡi sóng. Giữ ô dưới khi xuống sóng để lao xuống; buông tay để bay khỏi đỉnh sóng. Giữ ô trên để tăng tốc. Đáp xuống dốc bên kia."
 
 #. data/land_games.json: into_the_school.name (a land game: Sinoi off the line)
 msgid "Into the School"

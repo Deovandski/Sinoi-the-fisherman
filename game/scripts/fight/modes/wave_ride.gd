@@ -6,10 +6,15 @@ extends FightMode
 ## a crest. The box glows when it's time to dive. Land along the far side's
 ## downslope to fill the meter; landing against a wave, or slowing to a
 ## crawl, drains it.
+##
+## The accelerator (Deovandski, play testing, issue #386: "the accelerator
+## button above the bottom button"): a second box above the dive box. Hold
+## it on the water to push the skiff faster ('accel', px/s²); it does
+## nothing in the air. It glows when the skiff is slow.
 
 const SKIFF_X := 0.45
 const BOX_W := 26.0
-enum { NONE = 0, DIVE = 1 }
+enum { NONE = 0, DIVE = 1, ACCEL = 2 }
 
 var x := 0.0          # world position of the skiff
 var vx := 60.0
@@ -47,9 +52,20 @@ func box() -> Rect2:
 	return Rect2(1.0, half + 1.0, BOX_W, half - 2.0)
 
 
-## Whether a finger is on the dive box (a little round it still counts).
+## The accelerator, above the dive box (issue #386).
+func accel_box() -> Rect2:
+	var half := side / 2.0
+	return Rect2(1.0, 1.0, BOX_W, half - 2.0)
+
+
+## Whether a finger is on the dive box or the accelerator (a little round
+## either still counts; they meet in the middle).
 func control_at(at: Vector2) -> int:
-	return DIVE if box().grow(8.0).has_point(at) else NONE
+	if box().grow(8.0).has_point(at) and at.y >= side / 2.0:
+		return DIVE
+	if accel_box().grow(8.0).has_point(at):
+		return ACCEL
+	return NONE
 
 
 ## How heavy the skiff is for a control, on the water or in the air.
@@ -77,6 +93,8 @@ func _step(delta: float, fingers: Dictionary) -> float:
 		var s := slope(x)
 		var pull := g * weight(control, false)
 		vx += pull * s / sqrt(1.0 + s * s) * delta
+		if control == ACCEL:
+			vx += num("accel", 90.0) * delta
 		vx -= num("drag", 0.25) * vx * delta
 		vx = clampf(vx, 18.0, num("top", 170.0))
 		var next_x := x + vx * delta
@@ -117,7 +135,7 @@ func _step(delta: float, fingers: Dictionary) -> float:
 			_crawling = true
 			judge(0.0)
 		out -= num("drain", 0.08) * 0.5 * delta
-		cue = tr("Too slow! Dive down the waves.")
+		cue = tr("Too slow! Hold the top box to speed up.")
 	else:
 		_crawling = false
 		cue = ""
@@ -147,7 +165,15 @@ func advice() -> int:
 
 func autoplay(_delta: float) -> Dictionary:
 	var c := advice()
+	if c == NONE and not air and slow():
+		return {"fingers": {0: accel_box().get_center()}}
 	return {"fingers": {0: box().get_center()} if c != NONE else {}}
+
+
+## True when the skiff could do with the accelerator: slower than half its
+## top speed (the accelerator box glows).
+func slow() -> bool:
+	return vx < maxf(num("crawl", 40.0) * 1.6, num("top", 170.0) * 0.5)
 
 
 ## How far off the wave's angle the skiff lands if it holds (or not) from now on.
@@ -195,3 +221,16 @@ func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
 		var tip := c + Vector2(0, 2.0 + k * 5.0)
 		canvas.draw_line(tip, tip - Vector2(4, 4.0), col, 1.0)
 		canvas.draw_line(tip, tip - Vector2(-4, 4.0), col, 1.0)
+	# The accelerator above it: two arrows pointing ahead; it glows when slow.
+	var ar := accel_box()
+	var pushing: bool = control == ACCEL
+	var want := not air and slow()
+	canvas.draw_rect(ar, Color(0, 0, 0, 0.35 if not pushing else 0.15))
+	var aglow := 0.35 + (0.35 + sin(time * 8.0) * 0.25 if want else 0.0)
+	canvas.draw_rect(ar, Color(GREEN if want else WHITE, 1.0 if pushing else aglow), false, 1.0)
+	var ac := ar.get_center()
+	var acol := Color(GREEN if want else WHITE, 0.9 if pushing or want else 0.5)
+	for k in 2:
+		var tip := ac + Vector2(-2.0 + k * 5.0, 0)
+		canvas.draw_line(tip, tip - Vector2(4.0, 4), acol, 1.0)
+		canvas.draw_line(tip, tip - Vector2(4.0, -4), acol, 1.0)

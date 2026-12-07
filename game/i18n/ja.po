@@ -1102,8 +1102,8 @@ msgid "Splash!"
 msgstr "バシャッ！"
 
 #: scripts/fight/modes/wave_ride.gd
-msgid "Too slow! Dive down the waves."
-msgstr "遅すぎ！波に沿って潜れ。"
+msgid "Too slow! Hold the top box to speed up."
+msgstr "遅すぎ！上の箱を押さえて加速。"
 
 #: scripts/fight/modes/weed_cut.gd
 msgid "In the net!"
@@ -3841,8 +3841,8 @@ msgid "Wave Ride"
 msgstr "ウェーブライド"
 
 #. data/fight_modes.json: wave_ride.hint
-msgid "A storm swell. Hold on the way down a wave to dive and pick up speed; let go to fly off the crest. Land on the far side's downslope."
-msgstr "嵐のうねり。波を下るときに押さえて潜り、スピードを上げる。離すと波頭から飛び出す。向こう側の下り坂に着地しよう。"
+msgid "A storm swell. Hold the bottom box on the way down a wave to dive; let go to fly off the crest. Hold the top box to speed up. Land on the far side's downslope."
+msgstr "嵐のうねり。波を下るとき下の箱を押さえてダイブ、波頭で離して飛び出す。上の箱を押さえると加速。向こう側の下り坂に着水しよう。"
 
 #. data/fight_modes.json: cast_length.name
 msgid "Cast Length"
@@ -4936,8 +4936,8 @@ msgid "Ride the Swell"
 msgstr "ライド・ザ・スウェル"
 
 #. data/land_games.json: ride_the_swell.hint (how to play it)
-msgid "The boat rides a swell. Hold on the way down a wave to pick up speed; let go to fly off the crest. Land on the far side's downslope."
-msgstr "舟がうねりに乗る。波を下るときに長押しで加速、離すと波頭から飛び出す。向こう側の下り斜面に着地しよう。"
+msgid "The boat rides a swell. Hold the bottom box on the way down a wave to dive; let go to fly off the crest. Hold the top box to speed up. Land on the far side's downslope."
+msgstr "船がうねりに乗る。波を下るとき下の箱を押さえてダイブ、波頭で離して飛び出す。上の箱を押さえると加速。向こう側の下り坂に着水しよう。"
 
 #. data/land_games.json: into_the_school.name (a land game: Sinoi off the line)
 msgid "Into the School"
