@@ -95,6 +95,39 @@ static func draw(canvas: CanvasItem, rect: Rect2, kind: String, t: float) -> voi
 				canvas.draw_arc(c, 14.0, PI / 2.0 - s * PI / 2.0 - 0.5, PI / 2.0 - s * PI / 2.0 + 0.5, 6, Color(GOLD, 0.7), 1.0)
 
 
+## A light turned on behind a part of the pad to touch (issue #411; Deo,
+## 2026-12-07: "a highlight of the actual section. Like a light turned on
+## behind it"): the whole area glows warm and pulses gently, with a bright
+## rim, in place of corner arrows. `zone` is one of
+##   {"circle": [centre, radius]}
+##   {"ring": [centre, inner radius, outer radius]}
+##   {"rect": Rect2}
+## A tap mode gives it in a target's "zone" (FightMode.targets()).
+const ZONE_LIGHT := Color(1.0, 0.97, 0.82)
+
+
+static func zone_light(canvas: CanvasItem, zone: Dictionary, time: float) -> void:
+	var a := 0.42 + 0.12 * sin(time * TAU * 1.5)
+	var fill := Color(ZONE_LIGHT, a)
+	var rim := Color(ZONE_LIGHT, 0.85)
+	if zone.has("circle"):
+		var c: Vector2 = zone.circle[0]
+		var r := float(zone.circle[1])
+		canvas.draw_circle(c, r, fill)
+		FightMode.ring(canvas, c, r, rim, 1.0)
+	elif zone.has("ring"):
+		var c: Vector2 = zone.ring[0]
+		var r0 := float(zone.ring[1])
+		var r1 := float(zone.ring[2])
+		FightMode.ring(canvas, c, (r0 + r1) / 2.0, fill, r1 - r0)
+		FightMode.ring(canvas, c, r0, rim, 1.0)
+		FightMode.ring(canvas, c, r1, rim, 1.0)
+	elif zone.has("rect"):
+		var box: Rect2 = zone.rect
+		canvas.draw_rect(box, fill)
+		canvas.draw_rect(box, rim, false, 1.0)
+
+
 ## Four arrows at the corners of a spot to tap, pointing in at its centre.
 static func corner_arrows(canvas: CanvasItem, at: Vector2, radius: float, color: Color) -> void:
 	for d in [Vector2(1, 1), Vector2(-1, 1), Vector2(1, -1), Vector2(-1, -1)]:

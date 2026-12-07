@@ -81,6 +81,19 @@ The first three are Deovandski's rules. The other three came out of reading ever
 - Followed up in [#338](https://github.com/Deovandski/Sinoi-the-fisherman/issues/338).
 - Over all the games, skill 0 / 5 / 10 catch 31 / 48 / 87 of 102 single fights: the dial does what it says.
 
+## Zone lights (#411)
+
+Deovandski, 2026-12-07, looking at Tap Tempo's corner arrows on the drum: "instead of using the arrow markers, let's have a highlight of the actual section. Like a light turned on behind it. This is a deviation, but it will become a new way to "guide" the player in some games where they touch in areas."
+
+- **What it looks like:** a tap target can name its whole area as a `zone`: `{"circle": [centre, r]}`, `{"ring": [centre, r0, r1]}` or `{"rect": Rect2}`. The fight box then lights that area in place of the four corner arrows (`TouchHelper.zone_light()`): a warm light that pulses gently over the whole section, with a bright rim.
+- **Tap Tempo** is the first to use it:
+  - a cyan note lights the centre;
+  - a black note lights the whole rim ring;
+  - a big note lights both;
+  - a drum roll lights the centre.
+- **Other games** keep their arrows until they give their targets a zone.
+- **Above difficulty 7** the light turns off with the other guides (#384).
+
 ## Godot
 
 Nothing here comes near an engine limit. A second copy of a mode beside the fight costs next to nothing (modes are plain objects drawing lines and circles), and the `canvas_items` stretch draws everything at the phone's own resolution. The preview needs its own clipped area, mutes its sounds and restarts from a seed so the loop is the same every time.

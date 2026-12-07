@@ -21,7 +21,8 @@ extends Control
 ##   thick line from the finger to the cursor, red with an arrow when the
 ##   cursor is off its target, green with a tick when it's on. Slide: a ring
 ##   under the finger, bigger and red with an arrow when it's off. Tap: four
-##   corner arrows pointing into each spot to tap. Swipe: a short trail.
+##   corner arrows pointing into each spot to tap, or a light behind the
+##   area to touch when the mode gives a zone (issue #411). Swipe: a short trail.
 ##   The mode says where fingers belong (FightMode.targets() and finger_aim()).
 ## - When a fish's fight moves to its next section (switch_to), the box pulses
 ##   red for a moment while the next mode is named, then flashes yellow as
@@ -612,7 +613,10 @@ func _draw_touch_standard() -> void:
 	var guides := guides_on()
 	if kind == "tap" and guides and _intro_left <= 0.0 and not switching():
 		for t in mode.targets():
-			TouchHelper.corner_arrows(_view, t.at, float(t.radius), TAP)
+			if t.has("zone"):   # a light behind the area to touch (issue #411)
+				TouchHelper.zone_light(_view, t.zone, mode.time)
+			else:
+				TouchHelper.corner_arrows(_view, t.at, float(t.radius), TAP)
 	if kind == "swipe":
 		_draw_trails()
 	for mark in finger_marks():

@@ -274,20 +274,24 @@ static func _draw_note(canvas: CanvasItem, at: Vector2, kind: int) -> void:
 
 
 ## The touch standard (#333): where on the drum the next note is hit, as it
-## comes near: the centre, a spot on the rim, or both.
+## comes near: the centre, a spot on the rim, or both; the fight box lights
+## up the centre or the whole rim (issue #411).
 func targets() -> Array:
 	var next := _next_note()
 	var rolling := false
 	for n in notes:
 		if not n.done and n.kind == Kind.ROLL and time >= n.t - num("good", 0.12):
 			rolling = true
+	# Each target lights its part of the drum (issue #411): the centre, or the
+	# whole rim ring, never corner arrows.
 	if rolling:
-		return [{"at": drum_center(), "radius": inner_radius()}]
+		return [{"at": drum_center(), "radius": inner_radius(), "zone": {"circle": [drum_center(), inner_radius()]}}]
 	if next.is_empty() or next.t - time > num("preempt", 1.4) * 0.5:
 		return []
 	var c := drum_center()
-	var rim := {"at": c + Vector2((inner_radius() + outer_radius()) / 2.0, 0.0), "radius": (outer_radius() - inner_radius()) / 2.0}
-	var middle := {"at": c, "radius": inner_radius() * 0.7}
+	var rim := {"at": c + Vector2((inner_radius() + outer_radius()) / 2.0, 0.0), "radius": (outer_radius() - inner_radius()) / 2.0,
+		"zone": {"ring": [c, inner_radius(), outer_radius()]}}
+	var middle := {"at": c, "radius": inner_radius() * 0.7, "zone": {"circle": [c, inner_radius()]}}
 	match next.kind:
 		Kind.CENTER:
 			return [middle]
