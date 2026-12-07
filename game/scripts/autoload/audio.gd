@@ -24,11 +24,6 @@ extends Node
 ##   back in where it stopped.
 
 const FADE := 1.5
-## A track longer than this (seconds) also plays as its alt: from halfway,
-## fading in, as a song of its own (issue #342). Its name in a playlist is
-## the track's with ALT after it ("sincera#alt").
-const ALT_LONGER_THAN := 60.0
-const ALT := "#alt"
 const VOICES := 6
 const LEVEL_DB := -8.0
 const SILENT_DB := -60.0
@@ -89,10 +84,8 @@ func _apply_volumes() -> void:
 	Sound.set_bus_volume(Sound.SFX_BUS, Sound.volume(_settings(), "sounds_volume"))
 
 
-## The file for a sound or track, or "" if there's none. A track's alt
-## ("sincera#alt") is the track's own file.
+## The file for a sound or track, or "" if there's none.
 func path_of(kind: String, name: String) -> String:
-	name = base_of(name)
 	for folder in ["res://assets/%s/" % kind, "res://assets/placeholder/%s/" % kind]:
 		for ext in [".ogg", ".wav"]:
 			if ResourceLoader.exists(folder + name + ext):
@@ -101,7 +94,6 @@ func path_of(kind: String, name: String) -> String:
 
 
 func stream(kind: String, name: String) -> AudioStream:
-	name = base_of(name)
 	var key := kind + "/" + name
 	if not _cache.has(key):
 		var path := path_of(kind, name)
@@ -124,59 +116,18 @@ func play(name: String) -> void:
 	p.play()
 
 
-## The tracks for a name: the file named exactly so (played whole, on a
-## loop), or else a vibe's tracks from music.json, each long one with its
-## alt (issue #342), shuffled so a track and its alt never come one after
-## the other (issue #182).
+## The tracks for a name: the file named exactly so, or else a vibe's
+## tracks from music.json, shuffled (issue #182).
 func tracks_for(name: String) -> Array[String]:
 	var out: Array[String] = []
-	if path_of("music", name) != "" and not name.ends_with(ALT):
+	if path_of("music", name) != "":
 		out.append(name)
 		return out
 	for t in MusicCatalog.tracks(name):
-		if path_of("music", t) == "":
-			continue
-		out.append(t)
-		if has_alt(t):
-			out.append(t + ALT)
+		if path_of("music", t) != "":
+			out.append(t)
 	out.shuffle()
-	_spread(out)
 	return out
-
-
-## True when a track also plays as its alt: longer than a minute, unless its
-## line in music.json says "alt": false.
-func has_alt(track: String) -> bool:
-	if not MusicCatalog.alt_allowed(track):
-		return false
-	var s := stream("music", track)
-	return s != null and s.get_length() > ALT_LONGER_THAN
-
-
-## The track a playlist name plays ("sincera#alt" -> "sincera").
-static func base_of(name: String) -> String:
-	return name.trim_suffix(ALT)
-
-
-## Where a playlist name starts: halfway for an alt, else the beginning.
-func start_of(name: String) -> float:
-	if not name.ends_with(ALT):
-		return 0.0
-	var s := stream("music", name)
-	return floorf(s.get_length() / 2.0) if s != null else 0.0
-
-
-## Reshuffles `list` until no two names in a row are the same track (a
-## track and its alt), trying a few times: with one track and its alt (the
-## main menu) it can't, and they simply take turns.
-static func _spread(list: Array[String]) -> void:
-	for attempt in 60:
-		var clash := false
-		for i in range(1, list.size()):
-			clash = clash or base_of(list[i]) == base_of(list[i - 1])
-		if not clash:
-			return
-		list.shuffle()
 
 
 ## Plays a name's music: its one track on a loop, or its tracks one after
@@ -206,7 +157,7 @@ func music(name: String) -> void:
 	_at = 0
 	var s := _stream_at(_at)
 	if s != null:
-		_cross_to(s, start_of(_playlist[_at]))
+		_cross_to(s)
 
 
 ## The playlist's track at `i`: looping when it's the only one.
@@ -227,13 +178,12 @@ func _next_track() -> void:
 	if _at >= _playlist.size():
 		var last := _playlist[-1]
 		_playlist.shuffle()
-		_spread(_playlist)
-		if base_of(_playlist[0]) == base_of(last):
+		if _playlist[0] == last:
 			_playlist.reverse()
 		_at = 0
 	var s := _stream_at(_at)
 	if s != null:
-		_cross_to(s, start_of(_playlist[_at]))
+		_cross_to(s)
 
 
 func _process(_delta: float) -> void:
