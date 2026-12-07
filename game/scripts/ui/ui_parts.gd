@@ -81,14 +81,17 @@ static func back_button(label: String, action: Callable) -> FitButton:
 
 
 ## A drop-down listing `names`; `on_pick` gets the chosen index.
-static func picker(names: PackedStringArray, on_pick: Callable) -> OptionButton:
+static func picker(names: PackedStringArray, on_pick: Callable, icons: Array = []) -> OptionButton:
 	var p := OptionButton.new()
 	p.focus_mode = Control.FOCUS_NONE
 	p.fit_to_longest_item = false
 	# A long name wraps onto two lines (issue #346), never cut.
 	p.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	for n in names:
-		p.add_item(n)
+	for i in names.size():
+		if i < icons.size() and icons[i] != null:   # a light in front of the name (issue #409)
+			p.add_icon_item(icons[i], names[i])
+		else:
+			p.add_item(names[i])
 	p.item_selected.connect(on_pick)
 	return p
 

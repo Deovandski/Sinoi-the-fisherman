@@ -52,8 +52,10 @@ func _ready() -> void:
 	_scene.stage = _stage
 
 	var names := PackedStringArray()
+	var lights := []   # Ready, Testing or Needs work (issue #409)
 	for e in _entries:
 		names.append(tr(e.name))
+		lights.append(GameStatus.icon(GameStatus.state(str(e.id))))
 	# The picker and the Demo share the top row: a longer word for Demo
 	# takes room from the picker, never runs off the screen (issue #346).
 	var head := HBoxContainer.new()
@@ -64,7 +66,7 @@ func _ready() -> void:
 	head.offset_bottom = 16
 	head.add_theme_constant_override("separation", 2)
 	add_child(head)
-	_picker = UiParts.picker(names, _select)
+	_picker = UiParts.picker(names, _select, lights)
 	_picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(_picker)
 
@@ -131,7 +133,7 @@ func _select(index: int) -> void:
 	_slider.set_level(level)
 	var fingers := tr_n("%d finger", "%d fingers", int(e.fingers)) % int(e.fingers)
 	_stage.play(FightCatalog.create(e.id, _stage.pad_side(), {}, level / float(DifficultySlider.MAX)),
-		{"title": tr(e.name), "body": tr(e.hint), "footer": tr("Difficulty %d/10 - %s") % [level, fingers]})
+		{"title": tr(e.name), "body": tr(e.hint), "footer": "%s - %s" % [tr("Difficulty %d/10 - %s") % [level, fingers], GameStatus.name_of(GameStatus.state(str(e.id)))]})
 	if _demo != null and _demo.button_pressed:
 		_on_demo(true)
 	_refresh_meter()

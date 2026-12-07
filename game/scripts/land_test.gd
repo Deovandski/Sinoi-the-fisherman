@@ -32,9 +32,11 @@ func _ready() -> void:
 	add_child(bg)
 
 	var names := PackedStringArray()
+	var lights := []   # Ready, Testing or Needs work (issue #409)
 	for e in _entries:
 		names.append(tr(str(e.name)))
-	_picker = UiParts.picker(names, _select)
+		lights.append(GameStatus.icon(GameStatus.state(str(e.id))))
+	_picker = UiParts.picker(names, _select, lights)
 	_picker.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	_picker.offset_left = 2
 	_picker.offset_right = -36
@@ -83,7 +85,7 @@ func _select(index: int) -> void:
 	_run.stage_top = 0.0
 	_run.finished.connect(_on_finished)
 	var fingers := int(FightCatalog.entry(str(e.engine)).get("fingers", 1))
-	var footer := tr("Difficulty %d/10 - %s") % [level, tr_n("%d finger", "%d fingers", fingers) % fingers]
+	var footer := "%s - %s" % [tr("Difficulty %d/10 - %s") % [level, tr_n("%d finger", "%d fingers", fingers) % fingers], GameStatus.name_of(GameStatus.state(str(e.id)))]
 	var used := used_by(str(e.id))
 	var note := tr("On the road: %s") % ", ".join(used) if not used.is_empty() else ""
 	_run.start(str(e.id), "", level / float(DifficultySlider.MAX), footer, note)

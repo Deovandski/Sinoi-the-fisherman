@@ -1,0 +1,28 @@
+{
+	"_about": [
+		"Where each fish game and land game stands (issue #409; Deovandski, 2026-12-07: \"We should start locking some games down as \\\"Ready\\\" and avoid making further changes.\").",
+		"Debug › Fish games and Debug › Land games show it as a light on every game in the picker: 'ready' green, 'testing' yellow, 'rework' red. A game not listed is 'default'.",
+		"A Ready game is locked: 'lock' is the SHA-256 of its script (a land game's engine) and of its entry in fight_modes.json or land_games.json, and CI (python3 tools/game_status.py --check) fails when either changes.",
+		"Deo: \"when a game is green, ask me before making changes on that minigame code.\" With his OK, set it back to 'testing', or take a new fingerprint with python3 tools/game_status.py --lock <id>."
+	],
+	"states": {
+		"ready": {
+			"name": "Ready",
+			"color": "63c74d"
+		},
+		"testing": {
+			"name": "Testing",
+			"color": "feae34"
+		},
+		"rework": {
+			"name": "Needs work",
+			"color": "e43b44"
+		}
+	},
+	"default": "testing",
+	"games": {
+		"shake_rub": {"status": "ready", "lock": {"entry": "f25c90a4eea83d9b9b658931cb40b62dfc0a6b5b1de779fd6128cf7e46124929", "script": "a54461d408459efd4b130227a0fabb3871dbc3a15e9ed5b87dff62a2371eaaa2"}, "since": "2026-12-07"},
+		"slide_guide": {"status": "ready", "lock": {"entry": "9c9ed2450be82af121b67f0cc67ee938434dd99dd2e61bca6f856ce9cf62965f", "script": "625b9b16d31495cbe3c977a4e8534cee01031ae640e89a821beb47ea29fce38b"}, "since": "2026-12-07"},
+		"wake_trail": {"status": "ready", "lock": {"entry": "f3229d88717fd5cae156e752775abec888dfd38d55636835604a606173d313fc", "script": "0e325963086df62040a8c4f6055f876305619644dc980fc68d7c71aa3be5c6aa"}, "since": "2026-12-07"}
+	}
+}
