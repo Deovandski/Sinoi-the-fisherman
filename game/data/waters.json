@@ -1,5 +1,13 @@
 {
-	"_about": "The water regions of Vraki and their Hash bands, from the World Lore (Deovandski/HusbandOutWorld content/water-regions.json and Legacy/Behind The Scenes/World Lore/Land.md › Water Regions; names, borders and bands approved by Deovandski on 2026-12-06; issue #254). The series wins: change a name or a band there first, then here. 'band' is how common a Hash mutation is in that water, 1 (the most) to 5 (the rarest): rarer the farther from Hifuna, pushed down further by the Fost stone in the Tolerideme Sea, Fost Run, Sanbi Bay and Aldemeri Reach. 'no_hash': no Hash fish at all (Fost Run: 'There is no Hash fish there at all'). 'bands' says how often a Hash fish bites in each band, times its usual bite (Trip.hash_spread()); The map's Fish sense chip shows bands 1 and 2 as ▲ (red, orange), 3 as a dot, 4 and 5 as ▼ and no Hash fish as ✕. Those numbers are Claude's first guess, Deovandski's to set. Each fishing spot in places.json names its water ('water'), and may give its own 'band' where the lore splits a water (Lukewarm Lake is band 1 at its north end, by Fuhrair).",
+	"_about": [
+		"The water regions of Vraki and their Hash bands, from the World Lore (Deovandski/HusbandOutWorld content/water-regions.json and Legacy/Behind The Scenes/World Lore/Land.md › Water Regions; names, borders and bands approved by Deovandski on 2026-12-06; issue #254).",
+		"The series wins: change a name or a band there first, then here.",
+		"'band' is how common a Hash mutation is in that water, 1 (the most) to 5 (the rarest): rarer the farther from Hifuna, pushed down further by the Fost stone in the Tolerideme Sea, Fost Run, Sanbi Bay and Aldemeri Reach.",
+		"'no_hash': no Hash fish at all (Fost Run: 'There is no Hash fish there at all').",
+		"'bands' says how often a Hash fish bites in each band, times its usual bite (Trip.hash_spread()); The map's Fish sense chip shows bands 1 and 2 as ▲ (red, orange), 3 as a dot, 4 and 5 as ▼ and no Hash fish as ✕.",
+		"Those numbers are Claude's first guess, Deovandski's to set.",
+		"Each fishing spot in places.json names its water ('water'), and may give its own 'band' where the lore splits a water (Lukewarm Lake is band 1 at its north end, by Fuhrair)."
+	],
 	"bands": {
 		"1": {"name": "Most", "hash": 2.0},
 		"2": {"name": "Often", "hash": 1.5},

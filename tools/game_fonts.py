@@ -63,8 +63,41 @@ def names() -> str:
     return "".join(v[2] for v in LANGUAGES.values())
 
 
-def wanted(langs: list) -> set:
-    text = "".join(po_text(l) for l in langs) + names() + COMMON
+def _codec_range(codec: str, rows: range, cols=range(0xA1, 0xFF)) -> str:
+    """Every character a two-byte codec has in these rows (lead bytes)."""
+    out = []
+    for hi in rows:
+        for lo in cols:
+            try:
+                out.append(bytes([hi, lo]).decode(codec))
+            except UnicodeDecodeError:
+                pass
+    return "".join(out)
+
+
+def _block(first: int, last: int) -> str:
+    return "".join(chr(o) for o in range(first, last + 1))
+
+
+# A fixed set of characters for each font, cut in whether the translations use
+# them yet or not (#407): the fonts then change only when a translation brings
+# a rare character, so PRs with new translations stop conflicting on them.
+#   SC: GB 2312 level 1 (the 3,755 common hanzi) and its punctuation;
+#   JP: kana, JIS X 0208 level 1 kanji (2,965) and punctuation;
+#   KR: the 2,350 common hangul of KS X 1001 and punctuation;
+#   Arabic, Thai, Devanagari: their whole blocks.
+BASE = {
+    "noto_sans_sc.otf": lambda: _codec_range("gb2312", range(0xA1, 0xA4)) + _codec_range("gb2312", range(0xB0, 0xD8)),
+    "noto_sans_jp.otf": lambda: _codec_range("euc_jp", range(0xA1, 0xA6)) + _codec_range("euc_jp", range(0xB0, 0xD0)),
+    "noto_sans_kr.otf": lambda: _codec_range("euc_kr", range(0xA1, 0xA4)) + _codec_range("euc_kr", range(0xB0, 0xC9)),
+    "noto_sans_arabic.ttf": lambda: _block(0x0600, 0x06FF),
+    "noto_sans_thai.ttf": lambda: _block(0x0E00, 0x0E7F),
+    "noto_sans_devanagari.ttf": lambda: _block(0x0900, 0x097F),
+}
+
+
+def wanted(langs: list, name: str = "") -> set:
+    text = "".join(po_text(l) for l in langs) + names() + COMMON + (BASE[name]() if name in BASE else "")
     return {c for c in text if ord(c) > 32}
 
 
@@ -118,7 +151,7 @@ def build(cjk: str, cache: Path) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     for name, (src, langs) in FONTS.items():
         font = source_font(src, cjk, cache)
-        chars = wanted(langs)
+        chars = wanted(langs, name)
         # Every CJK font also carries the other CJK languages' names, for the Settings list.
         options = subset.Options()
         options.layout_features = ["*"]      # Arabic joining, Thai and Devanagari marks
@@ -130,6 +163,10 @@ def build(cjk: str, cache: Path) -> None:
         sub.subset(font)
         font.flavor = None
         fit_metrics(font)
+        # The same characters give the same file, byte for byte (#407): no
+        # "modified" stamp of today, which made every run a new font.
+        font.recalcTimestamp = False
+        font["head"].modified = font["head"].created
         font.save(OUT / name)
         print(f"{name}: {len(chars)} characters, {(OUT / name).stat().st_size // 1024} KB")
 

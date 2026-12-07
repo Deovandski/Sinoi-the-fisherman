@@ -156,6 +156,13 @@ def collect() -> dict:
     return found
 
 
+def sort_key(msgid: str, plural=None) -> tuple:
+    """The order of entries in messages.pot and the .po files: by the English
+    text, ignoring case and leading punctuation (#407)."""
+    bare = msgid.lstrip("<>%+-*.( \\\"'")
+    return (bare.casefold(), msgid, plural or "")
+
+
 def render(found: dict) -> str:
     out = [
         "# Sinoi the Fisherman: every player-visible string of the game, in English.",
@@ -169,7 +176,10 @@ def render(found: dict) -> str:
         '"Content-Transfer-Encoding: 8bit\\n"',
         "",
     ]
-    for (msgid, plural), refs in found.items():
+    # Sorted by the English text, not by script (#407): two PRs that add
+    # strings to the same screen then add them in different places, so they
+    # rarely conflict.
+    for (msgid, plural), refs in sorted(found.items(), key=lambda kv: sort_key(kv[0][0], kv[0][1])):
         out += [r for r in refs if r.startswith("#.")]
         out += [r for r in refs if r.startswith("#:")]
         if re.search(r"%[-+ #0]*\d*(?:\.\d+)?[dsfiuxX]", msgid):

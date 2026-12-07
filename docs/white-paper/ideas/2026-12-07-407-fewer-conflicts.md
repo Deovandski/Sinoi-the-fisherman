@@ -1,0 +1,8 @@
+# #407: Fewer merge conflicts between PRs
+
+| Date | Idea | From | Status | Why | Where |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-07 | Reorganize the code so open PRs conflict less | Deovandski (#407: "a lot of the latest PRs had a lot of conflict so if you can reorganize some of the code around to reduce conflict it will be great") | Done | Every merge left the other open PRs conflicted, mostly on generated translation files and fonts | CLAUDE.md "Merge-friendly PRs" |
+| 2026-12-07 | `messages.pot` and the `.po` files sorted by the English text; the `.po` files without `#: scripts/…` lines | Claude (#407) | Done | Grouped by script, new strings for the same screen landed on the same lines of 15 files; a reused string changed its reference lines in all 14 *(inferred)* | `tools/game_pot.py` `sort_key()`, `tools/game_i18n.py` `render()` |
+| 2026-12-07 | Fonts cut to a fixed set of each script's common characters (GB 2312 level 1, JIS level 1 and kana, KS X 1001 hangul, whole Arabic, Thai and Devanagari blocks) plus any others the translations use, and saved without today's date | Claude (#407) | Kept | The fonts got a new "modified" date every run, and new characters in any PR changed them, so every translated PR conflicted on 6 binary files. Costs about 3 MB more download (1.4 to 4.4 MB); Deo, 2026-12-07: "The amount of extra MB is totally fine given rate of network speed nowadays" | `tools/game_fonts.py` `BASE` |
+| 2026-12-07 | Long `_about` notes in `game/data/*.json` as lists of sentences; fish.json `rules` one key per line | Claude (#407) | Done | Two PRs adding a sentence each to the same one-line note always conflicted *(inferred)* | `game/data/*.json` |
