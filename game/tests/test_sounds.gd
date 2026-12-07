@@ -55,8 +55,7 @@ func _init() -> void:
 	var player: AudioStreamPlayer = audio._music
 	audio.music("world")
 	await process_frame
-	# The main menu's song is Blue Scales or its halfway alt (issue #342): either way the world shares it.
-	_check(AudioScript.base_of(song) == "blue-scales-slow" and audio.now_playing() == song and audio._music == player and player.playing, "the map keeps the main menu's song: the world shares it (%s)" % song)
+	_check(song == "blue-scales-slow" and audio.now_playing() == song and audio._music == player and player.playing, "the map keeps the main menu's song: the world shares it (%s)" % song)
 	audio.music("sincera")
 	await process_frame
 	_check(audio._music != player and audio._music.playing and player.playing, "a new track cross-fades in while the old one fades out")
@@ -82,39 +81,20 @@ func _init() -> void:
 	for f in Sound.names("music"):
 		_check(MusicCatalog.all().has(f), "assets/music/%s.ogg has a line in music.json" % f)
 	var title_tracks: Array[String] = audio.tracks_for("title")
-	title_tracks.sort()
-	_check(title_tracks == ["blue-scales-slow", "blue-scales-slow#alt"], "the main menu plays Deo's first track, and its second half as its alt (%s)" % str(title_tracks))
+	_check(title_tracks == ["blue-scales-slow"], "the main menu plays Deo's first track, alone (%s)" % str(title_tracks))
 	var world: Array[String] = audio.tracks_for("world")
 	_check(world.has("lifes-good") and world.has("blue-scales-slow") and not world.has("sincera") and world.size() == _expected(audio, "world"), "the world plays its own tracks and the ones for anywhere, not the night ones (%d)" % world.size())
 	var night: Array[String] = audio.tracks_for("night")
-	_check(night.has("sincera") and night.has("sway-do-reggae-banjo") and night.has("fishing-for-a-future") and night.size() == _expected(audio, "night"), "night fishing plays the night tracks and the ones for anywhere, with their alts (%d)" % night.size())
-	# Halfway alts of the long tracks (issue #342).
-	_check(audio.has_alt("sincera") and not audio.has_alt("pequenos-e-grandes-peixes"), "a track over a minute has an alt; a shorter one doesn't")
-	_check(night.has("sincera#alt") and not night.has("pequenos-e-grandes-peixes#alt"), "the alts play in their vibe's rotation")
-	var half := floorf(audio.stream("music", "sincera").get_length() / 2.0)
-	_check(audio.start_of("sincera") == 0.0 and audio.start_of("sincera#alt") == half and audio.stream("music", "sincera#alt") == audio.stream("music", "sincera"), "an alt is the same file, starting halfway (%.0f s)" % half)
-	_check(audio.tracks_for("sincera") == ["sincera"], "a track asked for by name plays whole")
-	var apart := true
-	for k in 20:
-		var list: Array[String] = audio.tracks_for("night")
-		for i in range(1, list.size()):
-			apart = apart and AudioScript.base_of(list[i]) != AudioScript.base_of(list[i - 1])
-	_check(apart, "a track and its alt never play one after the other")
-	root.add_child(audio)
-	audio._track = "night"
-	audio._playlist = ["sincera", "sway-do-banjo#alt"] as Array[String]
-	audio._at = 0
-	audio._next_track()
-	await process_frame
-	var banjo_half := floorf(audio.stream("music", "sway-do-banjo").get_length() / 2.0)
-	_check(audio.now_playing() == "sway-do-banjo#alt" and audio._music.get_playback_position() >= banjo_half - 1.0, "the next song, an alt, starts halfway in (%.1f s)" % audio._music.get_playback_position())
-	audio.stop_music()
-	root.remove_child(audio)
+	_check(night.has("sincera") and night.has("sway-do-reggae-banjo") and night.has("fishing-for-a-future") and night.size() == _expected(audio, "night"), "night fishing plays the night tracks and the ones for anywhere (%d)" % night.size())
+	# No halfway alts (issue #371, undoing #342): every song starts at its beginning.
+	_check(audio.tracks_for("sincera") == ["sincera"] and not night.any(func(t): return "#" in t), "every song plays whole, from its start")
 	var inn: Array[String] = audio.tracks_for("inn")
 	_check(inn.has("sway-do-banjo") and inn.has("sincera-too") and not inn.has("sincera"), "the inn plays the tracks Deo labelled for it, and the ones for anywhere")
 	_check(Sound.has_track("world") and Sound.has_track("sincera") and not Sound.has_track("nowhere"), "has_track knows vibes and tracks, not anything else")
 	_check(Sound.track_for("world", "no_such_city", "winter") == "world", "no city or season tracks: the plain vibe")
 	_check(Sound.track_for("night", "", "") == "night", "no place or season: the plain vibe")
+	audio.stop_music()
+	await process_frame
 	audio.free()
 	if _failures == 0:
 		print("All sound tests passed.")
@@ -122,13 +102,13 @@ func _init() -> void:
 
 
 ## How many songs a vibe should play: its tracks and the ones for anywhere,
-## counted from music.json, plus an alt for each one over a minute.
+## counted from music.json.
 func _expected(audio: Node, vibe: String) -> int:
 	var n := 0
 	for t in MusicCatalog.all():
 		var vibes: Array = MusicCatalog.data().get("tracks", {}).get(t, {}).get("vibes", [])
 		if vibes.has(vibe) or vibes.has("any"):
-			n += 1 + int(audio.has_alt(t))
+			n += 1
 	return n
 
 
