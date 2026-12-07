@@ -24,6 +24,7 @@ Deovandski, 2026-12-06: "on the original repo owned by Deovandski, any changes p
 - **Active play only:** no idle progress, no offline earnings, no energy timers, no gacha, no ads, no in-app purchases. Energy, if any, is spent and restored by playing, never by waiting real time.
 - **Seasons** (Deo, 2026-12-03, issue #154; replaces "no seasons"): the Vraki months are the seasons (`game/data/calendar.json`: Asa spring, Paulin summer, Moacir fall, Adrian winter), moved by the game's own days. The fishing backgrounds change with them (`bg_<spot>_<season>_<layer>`, summer is the plain set; `Seasons` in `scripts/map/seasons.gd`); the world map doesn't, but shows a season badge that opens the calendar. Seasons also change which fish bite (`fish.json` `seasons`) and the weather's odds, with snow in winter (`weather.json` `seasons`, issue #160).
 - **Day and night** (Deo, 2026-12-02; replaces "no day/night cycle"): the time of day changes which fish bite, and night brings harder ones (Hash variants, like Dave the Diver's night dives). The clock is the game's own, moved by playing (fishing, travelling), never by the real clock.
+- **Ready games are locked** (Deo, 2026-12-07, issue #409: "when a game is green, ask me before making changes on that minigame code"): every fish game and land game has a light in `game/data/game_status.json` (green Ready, yellow Testing, red Needs work), shown in the Debug › Fish games and Land games pickers. **Before changing a green game's script or its entry in `fight_modes.json` / `land_games.json`, ask Deo.** With his OK, set it back to `testing` or take a new fingerprint (`python3 tools/game_status.py --lock <id>`); CI (`--check`) fails when a Ready game changes. A change to shared code (`FightMode`, `FightStage`) that alters how a Ready game plays needs his OK too.
 - **Never commit secrets:** keystores, `export_credentials.cfg`, passwords, service-account JSON, `.env`. CI builds debug APKs only.
 - **Back goes back** (issue #108): a new screen's way out is `UiParts.back_button(...)` (or its own `go_back() -> bool`), and a new panel joins the `closes_on_back` group with a `close()`, so Android's back and the browser's back work there too (`scripts/autoload/back_nav.gd`).
 - **Touch first:** every interaction must work with touch; the fight box uses at most 2 fingers (index + middle of one hand) and must also work one-handed at the start. Mouse emulates one finger for testing.
@@ -197,6 +198,7 @@ godot --headless --path game -s res://tests/test_camps_eguas.gd
 godot --headless --path game -s res://tests/test_ways.gd
 godot --headless --path game -s res://tests/test_fish_popup.gd
 godot --headless --path game -s res://tests/test_notice_chips.gd
+godot --headless --path game -s res://tests/test_game_status.gd             # the Ready / Testing / Needs work lights (issue #409)
 godot --headless --path game res://tests/smoke_scenes.tscn                  # opens every screen with the autoloads on; look for SMOKE OK and no SCRIPT ERROR
 godot --headless --path game res://tests/back_nav.tscn                      # back (Android / browser) goes back a screen; look for BACK OK
 godot --headless --path game res://tests/lifecycle.tscn                     # going to the background saves and mutes; look for LIFECYCLE OK
@@ -220,6 +222,7 @@ python3 tools/game_pot.py                                               # after 
 python3 tools/game_i18n.py status                                       # the game's translations: what's left (todo / apply / build)
 python3 tools/game_fonts.py                                             # after new translations: cut the Noto fonts to the characters used (needs fonttools)
 python3 tools/ideas_log.py                                              # the whole ideas log in date order; --check (CI)
+python3 tools/game_status.py                                            # every game's light; --check (CI: Ready games unchanged), --lock <id> (only with Deo's OK)
 python3 tools/version.py                                                # the full version (MAJOR.MINOR + merges since); --check, --stamp (CI)
 python3 tools/get_godot.py --templates web                              # Godot and the web export templates, checked against tools/godot.sha512, into ~/godot (add ~/godot to PATH); --pin <version> changes the version
 python3 tools/check_outbound.py --config tools/outbound.json --check    # nothing loaded from or sent to another site, outside links named in PRIVACY.md (CI); without --check it prints the full list

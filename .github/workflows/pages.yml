@@ -68,6 +68,7 @@ jobs:
           ~/godot/godot --headless --path game -s res://tests/test_ways.gd
           ~/godot/godot --headless --path game -s res://tests/test_fish_popup.gd
           ~/godot/godot --headless --path game -s res://tests/test_notice_chips.gd
+          ~/godot/godot --headless --path game -s res://tests/test_game_status.gd
           ~/godot/godot --headless --path game -s res://tests/test_assets.gd
           ~/godot/godot --headless --path game -s res://tests/test_intro.gd
           ~/godot/godot --headless --path game -s res://tests/test_trips.gd
@@ -114,6 +115,7 @@ jobs:
           python3 tools/site_history.py --check
           python3 tools/game_pot.py --check
           python3 tools/ideas_log.py --check
+          python3 tools/game_status.py --check
           # Nothing is loaded from another site, every outside link is named in PRIVACY.md, and the code that
           # makes requests or opens links is as it was when last read (tools/outbound.json).
           python3 tools/check_outbound.py --config tools/outbound.json --check

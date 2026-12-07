@@ -176,3 +176,16 @@ Where the brief left room, Claude made a call; Deovandski's answers (2026-11-22)
 ## Art and sound needs (later)
 
 The prototypes draw everything in code. Final art needs: ring and square sprites; a wake (tube, chevrons) with the fish at its head; a record-like disc with a handle; a shake meter; a drum (cyan centre, black edge) with its note lane and cyan, black, big and drumroll notes; a tension gauge; hit and miss bursts; the box's warning pulse and flash for section changes; the finger band under the box and the cursor ring. Sound needs a metronome, hit and miss sounds, a reel click and a line snap. These will be added to the [illustrator brief](../art/illustrator-brief.md) once the modes that survive playtesting are known.
+
+## Ready, Testing, Needs work (#409)
+
+Deovandski, 2026-12-07: "We should start locking some games down as \"Ready\" and avoid making further changes. On the debug menu screen for selection of games, add a red, yellow and green lights. Mark slide guide, wake trail, shake as green. Also, when a game is green, ask me before making changes on that minigame code."
+
+- **The lights:** every fish game and land game has one, shown before its name in the Debug › Fish games and Land games pickers and at the end of its footer.
+  - Green: **Ready**. The first three are Slide Guide, Wake Trail and Shake.
+  - Yellow: **Testing**, the default.
+  - Red: **Needs work**.
+- **Where:** `game/data/game_status.json`, read by `GameStatus` (`scripts/fight/game_status.gd`).
+- **The lock:** a Ready game keeps a SHA-256 fingerprint of its script (a land game's engine) and of its entry in `fight_modes.json` or `land_games.json`. `python3 tools/game_status.py --check` (CI) fails when either changes.
+- **Changing a Ready game:** ask Deo first. With his OK, the game goes back to Testing, or gets a new fingerprint (`--lock <id>`).
+
