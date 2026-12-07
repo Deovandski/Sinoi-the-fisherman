@@ -1934,6 +1934,19 @@ msgid "Sell: %s"
 msgstr "판매: %s"
 
 #: scripts/market_screen.gd
+msgid "Drag a fish here to throw it away"
+msgstr "여기로 물고기를 끌어와 버리세요"
+
+#: scripts/market_screen.gd
+msgid "Only fish can be thrown away"
+msgstr "물고기만 버릴 수 있어요"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Threw away %s"
+msgstr "%s을(를) 버렸어요"
+
+#: scripts/market_screen.gd
 #: scripts/ui/explainers.gd
 msgid "Rods"
 msgstr "낚싯대"
@@ -3145,6 +3158,14 @@ msgstr "포웨이의 몫"
 #, c-format
 msgid "While Sinoi owes Forway, Forway takes %d%% of everything he sells, and it pays off the loan. The bar shows how much is paid. With something on the counter, the green part is what selling it would pay off."
 msgstr "시노이가 포웨이에 빚이 있는 동안, 포웨이는 그가 파는 모든 것의 %d%%를 가져가고, 그만큼 대출이 줄어요. 막대는 얼마나 갚았는지 보여 줘요. 계산대에 뭔가 올려 두면, 초록색 부분이 그걸 팔면 갚을 수 있는 만큼이에요."
+
+#: scripts/ui/explainers.gd
+msgid "Throw away"
+msgstr "버리기"
+
+#: scripts/ui/explainers.gd
+msgid "Drag one of Sinoi's fish onto the red square to throw it away for good: handy for fish no market here wants. Gear can't be thrown away."
+msgstr "시노이의 물고기를 빨간 칸으로 끌어오면 영영 버려요. 이곳 시장에서 안 사는 물고기에 딱이에요. 장비는 버릴 수 없어요."
 
 #: scripts/ui/explainers.gd
 msgid "Drag a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."

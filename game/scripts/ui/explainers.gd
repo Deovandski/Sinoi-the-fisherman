@@ -134,6 +134,11 @@ static func forway_cut(share: float) -> Dictionary:
 	return _card(TranslationServer.translate("Forway's cut"), TranslationServer.translate("While Sinoi owes Forway, Forway takes %d%% of everything he sells, and it pays off the loan. The bar shows how much is paid. With something on the counter, the green part is what selling it would pay off.") % roundi(share * 100.0))
 
 
+## The market's trash can (issue #374).
+static func trash() -> Dictionary:
+	return _card(TranslationServer.translate("Throw away"), TranslationServer.translate("Drag one of Sinoi's fish onto the red square to throw it away for good: handy for fish no market here wants. Gear can't be thrown away."))
+
+
 static func help_box() -> Dictionary:
 	return _card("?", TranslationServer.translate("Drag a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."))
 

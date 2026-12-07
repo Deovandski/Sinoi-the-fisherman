@@ -1941,6 +1941,19 @@ msgid "Sell: %s"
 msgstr "Vender: %s"
 
 #: scripts/market_screen.gd
+msgid "Drag a fish here to throw it away"
+msgstr "Arrastra un pez aquí para tirarlo"
+
+#: scripts/market_screen.gd
+msgid "Only fish can be thrown away"
+msgstr "Solo se pueden tirar peces"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Threw away %s"
+msgstr "Tiraste: %s"
+
+#: scripts/market_screen.gd
 #: scripts/ui/explainers.gd
 msgid "Rods"
 msgstr "Cañas"
@@ -3176,6 +3189,14 @@ msgstr "La parte de Forway"
 #, c-format
 msgid "While Sinoi owes Forway, Forway takes %d%% of everything he sells, and it pays off the loan. The bar shows how much is paid. With something on the counter, the green part is what selling it would pay off."
 msgstr "Mientras Sinoi le deba a Forway, Forway se queda el %d%% de todo lo que vende, y eso paga el préstamo. La barra muestra cuánto está pagado. Con algo en el mostrador, la parte verde es lo que pagaría venderlo."
+
+#: scripts/ui/explainers.gd
+msgid "Throw away"
+msgstr "Tirar"
+
+#: scripts/ui/explainers.gd
+msgid "Drag one of Sinoi's fish onto the red square to throw it away for good: handy for fish no market here wants. Gear can't be thrown away."
+msgstr "Arrastra un pez de Sinoi al cuadrado rojo para tirarlo para siempre: útil para los peces que ningún mercado de aquí quiere. El equipo no se puede tirar."
 
 #: scripts/ui/explainers.gd
 msgid "Drag a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."

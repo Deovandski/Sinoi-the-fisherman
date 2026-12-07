@@ -1934,6 +1934,19 @@ msgid "Sell: %s"
 msgstr "Jual: %s"
 
 #: scripts/market_screen.gd
+msgid "Drag a fish here to throw it away"
+msgstr "Seret ikan ke sini untuk membuangnya"
+
+#: scripts/market_screen.gd
+msgid "Only fish can be thrown away"
+msgstr "Hanya ikan boleh dibuang"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Threw away %s"
+msgstr "Dibuang: %s"
+
+#: scripts/market_screen.gd
 #: scripts/ui/explainers.gd
 msgid "Rods"
 msgstr "Joran"
@@ -3145,6 +3158,14 @@ msgstr "Bahagian Forway"
 #, c-format
 msgid "While Sinoi owes Forway, Forway takes %d%% of everything he sells, and it pays off the loan. The bar shows how much is paid. With something on the counter, the green part is what selling it would pay off."
 msgstr "Selagi Sinoi berhutang dengan Forway, Forway ambil %d%% daripada semua yang dijualnya, dan itu membayar pinjaman. Bar menunjukkan berapa yang sudah dibayar. Jika ada sesuatu di kaunter, bahagian hijau ialah apa yang akan dibayar jika ia dijual."
+
+#: scripts/ui/explainers.gd
+msgid "Throw away"
+msgstr "Buang"
+
+#: scripts/ui/explainers.gd
+msgid "Drag one of Sinoi's fish onto the red square to throw it away for good: handy for fish no market here wants. Gear can't be thrown away."
+msgstr "Seret seekor ikan Sinoi ke petak merah untuk membuangnya terus: berguna untuk ikan yang tiada pasar di sini mahu. Peralatan tidak boleh dibuang."
 
 #: scripts/ui/explainers.gd
 msgid "Drag a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."

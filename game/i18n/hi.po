@@ -1941,6 +1941,19 @@ msgid "Sell: %s"
 msgstr "बेचें: %s"
 
 #: scripts/market_screen.gd
+msgid "Drag a fish here to throw it away"
+msgstr "फेंकने के लिए मछली यहाँ खींचें"
+
+#: scripts/market_screen.gd
+msgid "Only fish can be thrown away"
+msgstr "सिर्फ़ मछली फेंकी जा सकती है"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Threw away %s"
+msgstr "%s फेंक दी"
+
+#: scripts/market_screen.gd
 #: scripts/ui/explainers.gd
 msgid "Rods"
 msgstr "छड़ें"
@@ -3176,6 +3189,14 @@ msgstr "फ़ॉरवे का हिस्सा"
 #, c-format
 msgid "While Sinoi owes Forway, Forway takes %d%% of everything he sells, and it pays off the loan. The bar shows how much is paid. With something on the counter, the green part is what selling it would pay off."
 msgstr "जब तक सिनोई पर फ़ॉरवे का कर्ज़ है, फ़ॉरवे उसकी हर बिक्री का %d%% लेता है, और उससे कर्ज़ चुकता है। पट्टी दिखाती है कितना चुक गया। काउंटर पर कुछ हो तो हरा हिस्सा बताता है कि उसे बेचने से कितना चुकेगा।"
+
+#: scripts/ui/explainers.gd
+msgid "Throw away"
+msgstr "फेंकें"
+
+#: scripts/ui/explainers.gd
+msgid "Drag one of Sinoi's fish onto the red square to throw it away for good: handy for fish no market here wants. Gear can't be thrown away."
+msgstr "सिनोई की कोई मछली लाल खाने पर खींचें और उसे हमेशा के लिए फेंक दें: उन मछलियों के लिए काम का जिन्हें यहाँ का कोई बाज़ार नहीं लेता। सामान नहीं फेंका जा सकता।"
 
 #: scripts/ui/explainers.gd
 msgid "Drag a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."

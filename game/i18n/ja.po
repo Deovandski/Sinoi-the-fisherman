@@ -1934,6 +1934,19 @@ msgid "Sell: %s"
 msgstr "売る：%s"
 
 #: scripts/market_screen.gd
+msgid "Drag a fish here to throw it away"
+msgstr "ここに魚をドラッグして捨てる"
+
+#: scripts/market_screen.gd
+msgid "Only fish can be thrown away"
+msgstr "捨てられるのは魚だけ"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Threw away %s"
+msgstr "%s を捨てた"
+
+#: scripts/market_screen.gd
 #: scripts/ui/explainers.gd
 msgid "Rods"
 msgstr "竿"
@@ -3145,6 +3158,14 @@ msgstr "フォーウェイの取り分"
 #, c-format
 msgid "While Sinoi owes Forway, Forway takes %d%% of everything he sells, and it pays off the loan. The bar shows how much is paid. With something on the counter, the green part is what selling it would pay off."
 msgstr "シノイがフォーウェイに借金している間、売ったものの %d%% をフォーウェイが取り、それが返済になる。バーは返した分を示す。カウンターに何か載っていると、緑の部分はそれを売れば返せる額。"
+
+#: scripts/ui/explainers.gd
+msgid "Throw away"
+msgstr "捨てる"
+
+#: scripts/ui/explainers.gd
+msgid "Drag one of Sinoi's fish onto the red square to throw it away for good: handy for fish no market here wants. Gear can't be thrown away."
+msgstr "シノイの魚を赤い四角にドラッグすると、ずっと捨てられる。ここの市場が買わない魚に便利。道具は捨てられない。"
 
 #: scripts/ui/explainers.gd
 msgid "Drag a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."

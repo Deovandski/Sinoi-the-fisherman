@@ -58,6 +58,7 @@ func _init() -> void:
 	_test_counter()
 	_test_counter_drag()
 	_test_explainers()
+	_test_throw_away()
 
 	if _failures == 0:
 		print("All market tests passed.")
@@ -264,6 +265,31 @@ func _test_counter_drag() -> void:
 
 ## The ? box and holds on the counter (issue #247): a fish says its stats and
 ## price; gear is compared with what Sinoi carries.
+## Issue #374: a fish dragged onto the trash can is gone at once, from the
+## backpack or the crate, and from the save; gear can't be thrown away.
+func _test_throw_away() -> void:
+	var save: Dictionary = SaveManagerScript.default_data()
+	var bag := Bags.backpack(save.play)
+	for i in 3:
+		var p := bag.add_to_hand("sanbi", 0, {"fish": "sanbi", "value": 20, "caught_at": "throw%d" % i})
+		bag.place(p, bag.first_fit(p))
+	save.play.backpack = bag.to_dict()
+	var c := MarketCounter.new(save, "Sanbi")
+	var rod := {}
+	for p in c.mine.pieces:
+		if Gear.kind_of(str(p.item)) == "rod":
+			rod = p
+	_check(not c.is_his_fish(rod) and c.throw_away(rod) == "" and c.mine.pieces.has(rod), "gear can't be thrown away")
+	var first: Dictionary = c.mine.fish()[0]
+	_check(c.throw_away(first) != "" and c.mine.fish().size() == 2, "a fish from his backpack is thrown away")
+	_check(Bags.backpack(save.play).fish().size() == 2, "and it's gone from the save at once, before any deal")
+	var second: Dictionary = c.mine.fish()[0]
+	c.move_up(second, "fish")
+	var on_crate: Dictionary = c.stalls.fish.pieces[0]
+	_check(c.throw_away(on_crate) != "" and c.fish_count() == 0 and Bags.backpack(save.play).fish().size() == 1, "a fish on the crate can be thrown away too")
+	_check(c.mine.fish().size() == 1 and c.throw_away({"item": "sanbi", "data": {"fish": "sanbi"}}) == "", "only fish that are really his")
+
+
 func _test_explainers() -> void:
 	var save: Dictionary = SaveManagerScript.default_data()
 	save.location = "Sanbi"
