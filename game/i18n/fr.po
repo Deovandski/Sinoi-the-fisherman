@@ -498,7 +498,8 @@ msgstr "Test du sac"
 
 #: scripts/debug_menu.gd
 #: scripts/journal_screen.gd
-#: scripts/sinoi_screen.gd
+#: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 #: scripts/ui/fish_popup.gd
 msgid "Journal"
 msgstr "Journal"
@@ -2147,10 +2148,6 @@ msgid "Level %d"
 msgstr "Niveau %d"
 
 #: scripts/play_map.gd
-msgid "Today's weather here"
-msgstr "La météo d'ici aujourd'hui"
-
-#: scripts/play_map.gd
 #, c-format
 msgid "At the tavern, Sinoi overhears merchants heading to %s. They have room on their wagon, and they'd take him along for free."
 msgstr "À la taverne, Sinoi surprend des marchands qui vont à %s. Ils ont de la place sur leur chariot et l’emmèneraient gratuitement."
@@ -3077,6 +3074,10 @@ msgstr "Demander un délai"
 #: scripts/ui/explainers.gd
 msgid "Sinoi can't write, so he draws a plea and sends it by Winga mail, from any Forway embassy. The farther the shark, the longer the answer takes. The sharks are patient at first, but each time they say yes the debt goes up more, and they say yes less often."
 msgstr "Sinoi ne sait pas écrire, alors il dessine une supplique et l'envoie par courrier Winga, depuis n'importe quelle ambassade de Forway. Plus l'usurier est loin, plus la réponse tarde. Ils sont patients au début, mais chaque oui fait grimper la dette davantage, et ils disent oui de moins en moins."
+
+#: scripts/ui/explainers.gd
+msgid "Every kind of fish Sinoi has caught: how many, the biggest, the best, and a line about each from the World Lore."
+msgstr "Chaque espèce de poisson que Sinoi a attrapée : combien, le plus gros, le meilleur, et une ligne sur chacune tirée du World Lore."
 
 #: scripts/ui/explainers.gd
 msgid "Backpack"

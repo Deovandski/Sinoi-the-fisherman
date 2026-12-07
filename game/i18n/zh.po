@@ -496,7 +496,8 @@ msgstr "背包测试"
 
 #: scripts/debug_menu.gd
 #: scripts/journal_screen.gd
-#: scripts/sinoi_screen.gd
+#: scripts/play_map.gd
+#: scripts/ui/explainers.gd
 #: scripts/ui/fish_popup.gd
 msgid "Journal"
 msgstr "日志"
@@ -2138,10 +2139,6 @@ msgid "Level %d"
 msgstr "%d 级"
 
 #: scripts/play_map.gd
-msgid "Today's weather here"
-msgstr "这里今天的天气"
-
-#: scripts/play_map.gd
 #, c-format
 msgid "At the tavern, Sinoi overhears merchants heading to %s. They have room on their wagon, and they'd take him along for free."
 msgstr "在酒馆里，西诺伊听到商人们要去 %s。他们的马车有空位，愿意免费捎上他。"
@@ -3046,6 +3043,10 @@ msgstr "请求宽限"
 #: scripts/ui/explainers.gd
 msgid "Sinoi can't write, so he draws a plea and sends it by Winga mail, from any Forway embassy. The farther the shark, the longer the answer takes. The sharks are patient at first, but each time they say yes the debt goes up more, and they say yes less often."
 msgstr "Sinoi 不会写字，所以他画一张求情画，从任何一个福威大使馆用 Winga 信寄出。高利贷越远，回信越慢。高利贷一开始很宽容，但每答应一次，债就涨得更多，而且答应得越来越少。"
+
+#: scripts/ui/explainers.gd
+msgid "Every kind of fish Sinoi has caught: how many, the biggest, the best, and a line about each from the World Lore."
+msgstr "Sinoi 钓到过的每种鱼：多少条、最大的、最好的，还有一句来自世界设定的介绍。"
 
 #: scripts/ui/explainers.gd
 msgid "Backpack"

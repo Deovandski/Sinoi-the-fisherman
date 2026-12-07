@@ -27,6 +27,11 @@ static func plea() -> Dictionary:
 	return _card(TranslationServer.translate("Ask for more time"), TranslationServer.translate("Sinoi can't write, so he draws a plea and sends it by Winga mail, from any Forway embassy. The farther the shark, the longer the answer takes. The sharks are patient at first, but each time they say yes the debt goes up more, and they say yes less often."))
 
 
+## The journal button on the map (issue #401).
+static func journal() -> Dictionary:
+	return _card(TranslationServer.translate("Journal"), TranslationServer.translate("Every kind of fish Sinoi has caught: how many, the biggest, the best, and a line about each from the World Lore."), HudIcons.journal())
+
+
 static func backpack() -> Dictionary:
 	return _card(TranslationServer.translate("Backpack"), TranslationServer.translate("Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Tap to open it and move things around; a better backpack has more tabs."), HudIcons.backpack())
 

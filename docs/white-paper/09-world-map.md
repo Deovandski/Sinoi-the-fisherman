@@ -13,6 +13,7 @@ Deovandski (2026-12-02): download the world map and scan it visually for referen
 Home › **Play** (for now; the intro and the place's pop-up come in [#57](https://github.com/Deovandski/Sinoi-the-fisherman/issues/57) and [#58](https://github.com/Deovandski/Sinoi-the-fisherman/issues/58)), or Home › Debug › **World map**.
 
 - The map fills the screen between a top bar (Back, where Sinoi is and his pearls) and a panel at the bottom. Drag to pan; tap a place to pick it.
+- **The bottom bar** (Deovandski, 2026-12-06, [#401](https://github.com/Deovandski/Sinoi-the-fisherman/issues/401)): the season and the date (both open the calendar), then the Backpack (how many fish, opens it), Sinoi's level (opens his Skills; gold when a point waits) and the Journal. The backpack and level buttons moved down from the top bar. The weather button went: the place pop-up already says what the weather does there. The Skills screen lost its own Journal button.
 - A picked place shows its way from here, drawn along the map: the circles, the stops (`Sanbi > Forway > Bahyum`), what water there is, and its fishing spots ("No fishing spot here yet" for most).
 - **Travel: N pearls** pays and moves Sinoi there. Without the pearls, the button says how many are needed. The home screen shows where he is.
 - **+50 (test)** in the top bar adds pearls, so testers can travel without fishing first. It goes when trips and money come in (#49).
