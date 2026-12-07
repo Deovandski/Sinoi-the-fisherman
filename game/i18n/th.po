@@ -929,6 +929,10 @@ msgid "Combo!"
 msgstr "คอมโบ!"
 
 #: scripts/fight/modes/reel_spin.gd
+msgid "OTHER WAY!"
+msgstr "หมุนกลับ!"
+
+#: scripts/fight/modes/reel_spin.gd
 msgid "CRANK IT!"
 msgstr "หมุนเลย!"
 
@@ -965,12 +969,16 @@ msgid "Reeling"
 msgstr "กำลังม้วนสาย"
 
 #: scripts/fight/modes/reel_spin.gd
+msgid "Other way!"
+msgstr "อีกทาง!"
+
+#: scripts/fight/modes/reel_spin.gd
 msgid "Spin clockwise"
 msgstr "หมุนตามเข็มนาฬิกา"
 
 #: scripts/fight/modes/reel_spin.gd
-msgid "Other way!"
-msgstr "อีกทาง!"
+msgid "Spin anticlockwise"
+msgstr "หมุนทวนเข็มนาฬิกา"
 
 #: scripts/fight/modes/reel_spin.gd
 msgid "Too fast!"
@@ -3765,8 +3773,8 @@ msgid "Reel Spin"
 msgstr "หมุนรอก"
 
 #. data/fight_modes.json: reel_spin.hint
-msgid "Slide your finger clockwise around the disc to reel. When the fish runs, ease off or the line snaps. When it swims at you, crank fast!"
-msgstr "ลากนิ้วตามเข็มนาฬิการอบจานเพื่อม้วนสาย เวลาปลาวิ่งให้ผ่อน ไม่งั้นสายขาด เวลามันว่ายเข้าหาคุณ หมุนเร็ว ๆ!"
+msgid "Slide your finger around the disc the way the arrows go to reel. When the fish runs, the rim turns red: ease off or the line snaps. When it swims at you, crank fast!"
+msgstr "ลากนิ้ววนรอบจานตามทิศลูกศรเพื่อม้วนสาย เมื่อปลาวิ่ง ขอบจะเป็นสีแดง: ผ่อนมือไม่งั้นสายขาด เมื่อมันว่ายเข้าหาคุณ หมุนเร็วๆ!"
 
 #. data/fight_modes.json: beat_notes.name
 msgid "Beat Notes"

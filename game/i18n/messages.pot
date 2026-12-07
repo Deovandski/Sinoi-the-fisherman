@@ -930,6 +930,10 @@ msgid "Combo!"
 msgstr ""
 
 #: scripts/fight/modes/reel_spin.gd
+msgid "OTHER WAY!"
+msgstr ""
+
+#: scripts/fight/modes/reel_spin.gd
 msgid "CRANK IT!"
 msgstr ""
 
@@ -966,11 +970,15 @@ msgid "Reeling"
 msgstr ""
 
 #: scripts/fight/modes/reel_spin.gd
+msgid "Other way!"
+msgstr ""
+
+#: scripts/fight/modes/reel_spin.gd
 msgid "Spin clockwise"
 msgstr ""
 
 #: scripts/fight/modes/reel_spin.gd
-msgid "Other way!"
+msgid "Spin anticlockwise"
 msgstr ""
 
 #: scripts/fight/modes/reel_spin.gd
@@ -3800,7 +3808,7 @@ msgid "Reel Spin"
 msgstr ""
 
 #. data/fight_modes.json: reel_spin.hint
-msgid "Slide your finger clockwise around the disc to reel. When the fish runs, ease off or the line snaps. When it swims at you, crank fast!"
+msgid "Slide your finger around the disc the way the arrows go to reel. When the fish runs, the rim turns red: ease off or the line snaps. When it swims at you, crank fast!"
 msgstr ""
 
 #. data/fight_modes.json: beat_notes.name

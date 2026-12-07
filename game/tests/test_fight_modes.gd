@@ -474,6 +474,31 @@ func _test_reel_spin() -> void:
 			if calm.step(DT, {0: calm.center() + Vector2.from_angle(a) * 35.0}) <= -0.15:
 				calm_snapped = true
 		_check(not calm_snapped, "reel spin: stopping as a run starts doesn't snap (difficulty %d)" % int(d * 10))
+	# Issue #379: on a run the arrows stand still and the rim is red; a hard
+	# fish can turn, and then it's anticlockwise that reels in.
+	var runner := FightCatalog.create("reel_spin", SIDE, {"seed": 10, "reel_min": 3.0, "reel_max": 3.0, "crank_chance": 0.0, "run_min": 2.0, "run_max_time": 2.0, "reverse": 1.0}, 1.0)
+	while not runner.running:
+		runner.step(DT, {})
+	var arrows: float = runner._arrows
+	for f in 30:
+		runner.step(DT, {})
+	_check(runner.running and is_equal_approx(runner._arrows, arrows), "reel spin: the arrows stop while the fish runs")
+	while runner.running:
+		runner.step(DT, {})
+	_check(runner.direction == -1, "reel spin: a hard fish turns after a run: reel the other way")
+	var anti := 0.0
+	a = 0.0
+	for f in 150:
+		a -= TAU * 1.5 * DT
+		anti += runner.step(DT, {0: runner.center() + Vector2.from_angle(a) * 35.0})
+	_check(anti > 0.05, "reel spin: then anticlockwise reels in (%.2f)" % anti)
+	var easy_turns := 0
+	for seed in 20:
+		var easy_fish := FightCatalog.create("reel_spin", SIDE, {"seed": seed, "reel_min": 0.5, "reel_max": 0.5, "run_min": 0.5, "run_max_time": 0.5, "crank_min": 0.5, "crank_max_time": 0.5}, 0.0)
+		for f in 600:
+			easy_fish.step(DT, {})
+		easy_turns += int(easy_fish.direction == -1)
+	_check(easy_turns == 0 and runner.num("reverse", 0.0) > 0.0, "reel spin: easy fish only ever spin clockwise")
 
 
 func _test_difficulty() -> void:

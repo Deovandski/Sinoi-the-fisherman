@@ -939,6 +939,10 @@ msgid "Combo!"
 msgstr "سلسلة!"
 
 #: scripts/fight/modes/reel_spin.gd
+msgid "OTHER WAY!"
+msgstr "الاتجاه المعاكس!"
+
+#: scripts/fight/modes/reel_spin.gd
 msgid "CRANK IT!"
 msgstr "لِفّ بقوة!"
 
@@ -975,12 +979,16 @@ msgid "Reeling"
 msgstr "تلفّ الخيط"
 
 #: scripts/fight/modes/reel_spin.gd
+msgid "Other way!"
+msgstr "الاتجاه الآخر!"
+
+#: scripts/fight/modes/reel_spin.gd
 msgid "Spin clockwise"
 msgstr "أدِر باتجاه عقارب الساعة"
 
 #: scripts/fight/modes/reel_spin.gd
-msgid "Other way!"
-msgstr "الاتجاه الآخر!"
+msgid "Spin anticlockwise"
+msgstr "أدِر عكس عقارب الساعة"
 
 #: scripts/fight/modes/reel_spin.gd
 msgid "Too fast!"
@@ -3945,8 +3953,8 @@ msgid "Reel Spin"
 msgstr "لفّ البكرة"
 
 #. data/fight_modes.json: reel_spin.hint
-msgid "Slide your finger clockwise around the disc to reel. When the fish runs, ease off or the line snaps. When it swims at you, crank fast!"
-msgstr "حرّك إصبعك حول القرص باتجاه عقارب الساعة لتلفّ الخيط. حين تجري السمكة، خفّف وإلا انقطع الخيط. حين تسبح نحوك، لفّ بسرعة!"
+msgid "Slide your finger around the disc the way the arrows go to reel. When the fish runs, the rim turns red: ease off or the line snaps. When it swims at you, crank fast!"
+msgstr "حرّك إصبعك حول القرص باتجاه الأسهم لتلفّ الخيط. حين تهرب السمكة تحمرّ الحافة: خفّف وإلا انقطع الخيط. وحين تسبح نحوك، لفّ بسرعة!"
 
 #. data/fight_modes.json: beat_notes.name
 msgid "Beat Notes"

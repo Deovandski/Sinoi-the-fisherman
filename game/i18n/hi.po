@@ -931,6 +931,10 @@ msgid "Combo!"
 msgstr "कॉम्बो!"
 
 #: scripts/fight/modes/reel_spin.gd
+msgid "OTHER WAY!"
+msgstr "उल्टा घुमाओ!"
+
+#: scripts/fight/modes/reel_spin.gd
 msgid "CRANK IT!"
 msgstr "घुमाओ!"
 
@@ -967,12 +971,16 @@ msgid "Reeling"
 msgstr "रील कर रहे हैं"
 
 #: scripts/fight/modes/reel_spin.gd
+msgid "Other way!"
+msgstr "उल्टी तरफ़!"
+
+#: scripts/fight/modes/reel_spin.gd
 msgid "Spin clockwise"
 msgstr "घड़ी की दिशा में घुमाएँ"
 
 #: scripts/fight/modes/reel_spin.gd
-msgid "Other way!"
-msgstr "उल्टी तरफ़!"
+msgid "Spin anticlockwise"
+msgstr "घड़ी की उल्टी दिशा में घुमाएँ"
 
 #: scripts/fight/modes/reel_spin.gd
 msgid "Too fast!"
@@ -3801,8 +3809,8 @@ msgid "Reel Spin"
 msgstr "रील घुमाना"
 
 #. data/fight_modes.json: reel_spin.hint
-msgid "Slide your finger clockwise around the disc to reel. When the fish runs, ease off or the line snaps. When it swims at you, crank fast!"
-msgstr "रील करने के लिए डिस्क के चारों ओर घड़ी की दिशा में उंगली घुमाएँ। जब मछली भागे, ढीला छोड़ें वरना डोरी टूट जाएगी। जब वह आपकी ओर तैरे, तेज़ घुमाएँ!"
+msgid "Slide your finger around the disc the way the arrows go to reel. When the fish runs, the rim turns red: ease off or the line snaps. When it swims at you, crank fast!"
+msgstr "डोर लपेटने के लिए उँगली को तीरों की दिशा में डिस्क के चारों ओर फेरें। मछली भागे तो किनारा लाल हो जाता है: ढील दें वरना डोर टूट जाएगी। जब वह आपकी ओर तैरे, तेज़ी से घुमाएँ!"
 
 #. data/fight_modes.json: beat_notes.name
 msgid "Beat Notes"

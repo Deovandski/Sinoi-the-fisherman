@@ -929,6 +929,10 @@ msgid "Combo!"
 msgstr "Combo!"
 
 #: scripts/fight/modes/reel_spin.gd
+msgid "OTHER WAY!"
+msgstr "NGƯỢC LẠI!"
+
+#: scripts/fight/modes/reel_spin.gd
 msgid "CRANK IT!"
 msgstr "QUAY MẠNH!"
 
@@ -965,12 +969,16 @@ msgid "Reeling"
 msgstr "Đang thu dây"
 
 #: scripts/fight/modes/reel_spin.gd
+msgid "Other way!"
+msgstr "Chiều kia!"
+
+#: scripts/fight/modes/reel_spin.gd
 msgid "Spin clockwise"
 msgstr "Xoay theo chiều kim đồng hồ"
 
 #: scripts/fight/modes/reel_spin.gd
-msgid "Other way!"
-msgstr "Chiều kia!"
+msgid "Spin anticlockwise"
+msgstr "Xoay ngược chiều kim đồng hồ"
 
 #: scripts/fight/modes/reel_spin.gd
 msgid "Too fast!"
@@ -3765,8 +3773,8 @@ msgid "Reel Spin"
 msgstr "Quay máy"
 
 #. data/fight_modes.json: reel_spin.hint
-msgid "Slide your finger clockwise around the disc to reel. When the fish runs, ease off or the line snaps. When it swims at you, crank fast!"
-msgstr "Trượt ngón tay theo chiều kim đồng hồ quanh đĩa để thu dây. Khi cá chạy, nới tay kẻo đứt dây. Khi nó bơi về phía bạn, quay thật nhanh!"
+msgid "Slide your finger around the disc the way the arrows go to reel. When the fish runs, the rim turns red: ease off or the line snaps. When it swims at you, crank fast!"
+msgstr "Trượt ngón tay quanh đĩa theo hướng mũi tên để thu dây. Khi cá chạy, viền chuyển đỏ: nới tay kẻo đứt dây. Khi nó bơi về phía bạn, quay thật nhanh!"
 
 #. data/fight_modes.json: beat_notes.name
 msgid "Beat Notes"
