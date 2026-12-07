@@ -190,8 +190,12 @@ msgid "Lands light and medium fish."
 msgstr "가볍고 중간인 물고기를 낚아요."
 
 #: scripts/backpack/gear.gd
-msgid "Lands any fish."
-msgstr "어떤 물고기든 낚아요."
+msgid "Lands any fish but a legend."
+msgstr "전설의 물고기만 빼고 어떤 물고기든 낚아요."
+
+#: scripts/backpack/gear.gd
+msgid "Lands any fish, even a legend."
+msgstr "어떤 물고기든 낚아요. 전설의 물고기까지도요."
 
 #: scripts/backpack/gear.gd
 #: scripts/ui/buff_chips.gd
@@ -752,6 +756,11 @@ msgstr "한 마리 가져오기"
 #: scripts/embassy_screen.gd
 msgid "New bounties every day, and every embassy posts its own."
 msgstr "현상금은 매일 바뀌고, 대사관마다 달라요."
+
+#: scripts/fight/fish_catalog.gd
+#, c-format
+msgid "Legendary %s"
+msgstr "전설의 %s"
 
 #: scripts/fight/fish_catalog.gd
 #, c-format
@@ -2867,6 +2876,18 @@ msgid "Out of time! It got away"
 msgstr "시간 초과! 도망갔어요"
 
 #: scripts/trip_screen.gd
+msgid "It takes a heavy rod."
+msgstr "무거운 낚싯대가 필요해요."
+
+#: scripts/trip_screen.gd
+msgid "It takes a medium or heavy rod."
+msgstr "중간이나 무거운 낚싯대가 필요해요."
+
+#: scripts/trip_screen.gd
+msgid "Only a heavy sapphire rod can hold a legend."
+msgstr "전설의 물고기는 무거운 사파이어 낚싯대만 버틸 수 있어요."
+
+#: scripts/trip_screen.gd
 msgid "Too heavy! The line snapped"
 msgstr "너무 무거워요! 줄이 끊어졌어요"
 
@@ -2874,14 +2895,6 @@ msgstr "너무 무거워요! 줄이 끊어졌어요"
 #, c-format
 msgid "A %s bit, too heavy for your rod."
 msgstr "%s가 물었지만 낚싯대에 너무 무거워요."
-
-#: scripts/trip_screen.gd
-msgid "It takes a heavy rod."
-msgstr "무거운 낚싯대가 필요해요."
-
-#: scripts/trip_screen.gd
-msgid "It takes a medium or heavy rod."
-msgstr "중간이나 무거운 낚싯대가 필요해요."
 
 #: scripts/trip_screen.gd
 msgid "Markets sell them."

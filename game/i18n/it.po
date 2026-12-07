@@ -191,8 +191,12 @@ msgid "Lands light and medium fish."
 msgstr "Prende pesci leggeri e medi."
 
 #: scripts/backpack/gear.gd
-msgid "Lands any fish."
-msgstr "Prende qualsiasi pesce."
+msgid "Lands any fish but a legend."
+msgstr "Prende qualsiasi pesce, tranne uno leggendario."
+
+#: scripts/backpack/gear.gd
+msgid "Lands any fish, even a legend."
+msgstr "Prende qualsiasi pesce, perfino uno leggendario."
 
 #: scripts/backpack/gear.gd
 #: scripts/ui/buff_chips.gd
@@ -754,6 +758,11 @@ msgstr "Portane uno"
 #: scripts/embassy_screen.gd
 msgid "New bounties every day, and every embassy posts its own."
 msgstr "Taglie nuove ogni giorno, e ogni ambasciata ha le sue."
+
+#: scripts/fight/fish_catalog.gd
+#, c-format
+msgid "Legendary %s"
+msgstr "%s leggendario"
 
 #: scripts/fight/fish_catalog.gd
 #, c-format
@@ -2894,6 +2903,18 @@ msgid "Out of time! It got away"
 msgstr "Tempo scaduto! È scappato"
 
 #: scripts/trip_screen.gd
+msgid "It takes a heavy rod."
+msgstr "Serve una canna pesante."
+
+#: scripts/trip_screen.gd
+msgid "It takes a medium or heavy rod."
+msgstr "Serve una canna media o pesante."
+
+#: scripts/trip_screen.gd
+msgid "Only a heavy sapphire rod can hold a legend."
+msgstr "Solo una canna pesante Sapphire regge un pesce leggendario."
+
+#: scripts/trip_screen.gd
 msgid "Too heavy! The line snapped"
 msgstr "Troppo pesante! La lenza si è spezzata"
 
@@ -2901,14 +2922,6 @@ msgstr "Troppo pesante! La lenza si è spezzata"
 #, c-format
 msgid "A %s bit, too heavy for your rod."
 msgstr "Ha abboccato un %s, troppo pesante per la tua canna."
-
-#: scripts/trip_screen.gd
-msgid "It takes a heavy rod."
-msgstr "Serve una canna pesante."
-
-#: scripts/trip_screen.gd
-msgid "It takes a medium or heavy rod."
-msgstr "Serve una canna media o pesante."
 
 #: scripts/trip_screen.gd
 msgid "Markets sell them."

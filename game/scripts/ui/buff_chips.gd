@@ -12,7 +12,7 @@ extends RefCounted
 static func of(e: Dictionary) -> Array:
 	var out := []
 	if e.has("weight"):
-		out.append({"icon": HudIcons.icon("weight"), "text": TranslationServer.translate(Gear.weight_name(str(e.weight))), "about": Gear.lands_text(str(e.weight))})
+		out.append({"icon": HudIcons.icon("weight"), "text": TranslationServer.translate(Gear.weight_name(str(e.weight))), "about": Gear.rod_lands_text(e)})
 		var ease := roundi(float(e.get("ease", 0.0)) * 100.0)
 		if ease > 0:
 			out.append({"icon": HudIcons.icon("ease"), "text": "%d%%" % ease, "about": TranslationServer.translate("Fights %d%% easier.") % ease})

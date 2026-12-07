@@ -190,7 +190,11 @@ msgid "Lands light and medium fish."
 msgstr ""
 
 #: scripts/backpack/gear.gd
-msgid "Lands any fish."
+msgid "Lands any fish but a legend."
+msgstr ""
+
+#: scripts/backpack/gear.gd
+msgid "Lands any fish, even a legend."
 msgstr ""
 
 #: scripts/backpack/gear.gd
@@ -752,6 +756,11 @@ msgstr ""
 
 #: scripts/embassy_screen.gd
 msgid "New bounties every day, and every embassy posts its own."
+msgstr ""
+
+#: scripts/fight/fish_catalog.gd
+#, c-format
+msgid "Legendary %s"
 msgstr ""
 
 #: scripts/fight/fish_catalog.gd
@@ -2893,20 +2902,24 @@ msgid "Out of time! It got away"
 msgstr ""
 
 #: scripts/trip_screen.gd
+msgid "It takes a heavy rod."
+msgstr ""
+
+#: scripts/trip_screen.gd
+msgid "It takes a medium or heavy rod."
+msgstr ""
+
+#: scripts/trip_screen.gd
+msgid "Only a heavy sapphire rod can hold a legend."
+msgstr ""
+
+#: scripts/trip_screen.gd
 msgid "Too heavy! The line snapped"
 msgstr ""
 
 #: scripts/trip_screen.gd
 #, c-format
 msgid "A %s bit, too heavy for your rod."
-msgstr ""
-
-#: scripts/trip_screen.gd
-msgid "It takes a heavy rod."
-msgstr ""
-
-#: scripts/trip_screen.gd
-msgid "It takes a medium or heavy rod."
 msgstr ""
 
 #: scripts/trip_screen.gd

@@ -36,7 +36,11 @@ var _rod_button: Button
 func _ready() -> void:
 	theme = UiTheme.build()
 	_rng.randomize()
-	_entries = FishCatalog.entries()
+	_entries = FishCatalog.entries().duplicate()
+	# The legends (issue #269) after every fish, at the middle of their scale.
+	for e in FishCatalog.entries():
+		if FishCatalog.can_be_legend(e):
+			_entries.append(FishCatalog.entry(str(e.id) + FishCatalog.LEGEND_SUFFIX))
 	_load_results()
 	tree_exiting.connect(_store_results)
 
@@ -58,7 +62,7 @@ func _ready() -> void:
 	var names := PackedStringArray()
 	for e in _entries:
 		var count: int = e.get("sections", []).size()
-		names.append("%s  (%s)" % [tr(e.name), tr_n("%d section", "%d sections", count) % count])
+		names.append("%s  (%s)" % [FishCatalog.display_name(e), tr_n("%d section", "%d sections", count) % count])
 	_picker = UiParts.picker(names, _select)
 	_picker.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	_picker.offset_left = 2
@@ -100,16 +104,16 @@ func _select(index: int) -> void:
 	_picker.select(index)
 	_scene.set_spot(SpotCatalog.for_region(str(_entries[index].get("region", ""))))
 	var e: Dictionary = _entries[index]
-	if not _sessions.has(e.id):
-		_sessions[e.id] = FightSession.new()
+	if not _sessions.has(_key(e)):
+		_sessions[_key(e)] = FightSession.new()
 	_fight = FishFight.new(e, _stage.pad_side())
 	_fight.difficulty_bonus = -float(_rod.get("ease", 0.0))
 	var count := _fight.section_count()
 	var body := "%s\n\n%s" % [tr(e.get("description", "")), _fight.sections_summary()]
-	if not Gear.can_land({"weight": Gear.weight_rank(str(_rod.get("weight", "light")))}, e):
+	if not Gear.can_land({"weight": Gear.weight_rank(str(_rod.get("weight", "light"))), "legend": bool(_rod.get("legend", false))}, e):
 		body += "\n\n" + tr("Too heavy for this rod: on a trip the line would snap.")
 	_stage.play(_fight.make_mode(_stage.pad_side()), {
-		"title": tr(e.name),
+		"title": FishCatalog.display_name(e),
 		"body": body,
 		"footer": "%s - %s" % [tr_n("%d section", "%d sections", count) % count, _curve_name(str(e.get("curve", "climb")))],
 	})
@@ -117,7 +121,12 @@ func _select(index: int) -> void:
 
 
 func _session() -> FightSession:
-	return _sessions[_entries[_index].id]
+	return _sessions[_key(_entries[_index])]
+
+
+## A fish's key for its results: its id, or a legend's "<id>_legend".
+func _key(e: Dictionary) -> String:
+	return str(e.get("item", e.id))
 
 
 func _on_ticked(delta: float, judgement: Vector2) -> void:
@@ -154,11 +163,11 @@ func _on_changed(amount: float) -> void:
 			_stage.play_sound("catch")
 			# Sinoi holds the fish up and the catch dialog opens; the next fight
 			# starts when it closes (OK here; Keep / Throw back in the game).
-			var id := str(_fight.fish.id)
+			var id := _key(_fight.fish)   # a legend wears its crown
 			_stage.held = true
 			_scene.locked = true
 			_scene.caught(FishCatalog.art(id, 16))
-			_dialog.open(FishCatalog.art(id, 32), tr("Caught %s!") % tr(_fight.fish.name), [
+			_dialog.open(FishCatalog.art(id, 32), tr("Caught %s!") % FishCatalog.display_name(_fight.fish), [
 				"%s, %.1f cm" % [tr(reward.quality_name), reward.size_cm],
 				Money.text(tr("+%s") + bonus, [int(reward.pearls)], 8, Color("c9dbe4")),
 				tr("Streak %d (best %d)") % [_streak, _best_streak],
@@ -175,7 +184,7 @@ func _lost(banner: String) -> void:
 	_session().record_escape()
 	var lost := tr("\nStreak of %d lost") % _streak if _streak > 1 else ""
 	_streak = 0
-	_stage.show_banner(banner % [tr(_fight.fish.name), lost])
+	_stage.show_banner(banner % [FishCatalog.display_name(_fight.fish), lost])
 	_stage.play_sound("miss")
 	_scene.escaped()
 	_restart()
@@ -213,12 +222,14 @@ func _award() -> Dictionary:
 		"streak": _streak,
 		"caught_at": Time.get_datetime_string_from_system(true),
 	}
+	if FishCatalog.is_legend(fish):
+		entry["legend"] = true
 	SaveManager.data.catches.append(entry)
 	Journal.record(SaveManager.data.journal, entry)
-	var record: Dictionary = _records.get(fish.id, {"best_size_cm": 0.0, "best_quality": 0})
+	var record: Dictionary = _records.get(_key(fish), {"best_size_cm": 0.0, "best_quality": 0})
 	record.best_size_cm = maxf(float(record.best_size_cm), float(reward.size_cm))
 	record.best_quality = maxi(int(record.best_quality), int(reward.quality))
-	_records[fish.id] = record
+	_records[_key(fish)] = record
 	return reward
 
 
@@ -274,15 +285,16 @@ func _copy_results() -> void:
 	var names: Array = FishCatalog.rewards().get("quality_names", ["Normal"])
 	var saved := Playtest.results("fish")
 	for e in _entries:
-		if typeof(saved.get(e.id)) != TYPE_DICTIONARY:
+		var key := _key(e)
+		if typeof(saved.get(key)) != TYPE_DICTIONARY:
 			continue
-		var s := FightSession.from_dict(saved[e.id])
+		var s := FightSession.from_dict(saved[key])
 		if not s.played():
 			continue
 		var best := "-"
-		if float(saved[e.id].get("best_size_cm", 0.0)) > 0.0:
-			best = "%s, %.1f cm" % [names[clampi(int(saved[e.id].get("best_quality", 0)), 0, names.size() - 1)], float(saved[e.id].best_size_cm)]
-		lines.append("%s | %s (%s) | %s | %s" % [e.name, FishFight.new(e, 120.0).sections_summary(), e.get("curve", "climb"), ResultsText.totals(s), best])
+		if float(saved[key].get("best_size_cm", 0.0)) > 0.0:
+			best = "%s, %.1f cm" % [names[clampi(int(saved[key].get("best_quality", 0)), 0, names.size() - 1)], float(saved[key].best_size_cm)]
+		lines.append("%s | %s (%s) | %s | %s" % [str(e.name) + (" (legend)" if FishCatalog.is_legend(e) else ""), FishFight.new(e, 120.0).sections_summary(), e.get("curve", "climb"), ResultsText.totals(s), best])
 	if lines.size() == 3:
 		lines.append("(no fish fought yet)")
 	ResultsText.copy(lines)

@@ -73,6 +73,10 @@ func _init() -> void:
 	# Version 40 (issue #399): Winga mail to the loan sharks.
 	_check((v36.play.loans.get("contacted", null) as Array).is_empty() and (v36.play.loans.get("pleas", null) as Dictionary).is_empty(), "a new save has met no loan shark and sent no Winga mail")
 
+	# Version 41 (issue #269): a legend's catch and backpack piece say so.
+	var v41: Node = SaveManagerScript.new()
+	_check(SaveManagerScript.VERSION >= 41 and v41.apply_json('{"format": "sinoi-save", "version": 41, "pearls": 5, "catches": [{"fish": "hash_sanbi", "pearls": 0, "quality": 1, "size_cm": 300.0, "streak": 0, "caught_at": "a", "legend": true}]}').ok and bool(v41.data.catches[0].get("legend", false)), "a legend's catch keeps its legend mark")
+
 	_check(typeof(SaveManagerScript.new().default_data().playtest.get("backpack")) == TYPE_DICTIONARY, "the backpack test has a place in the save")
 	# Playtest results survive a round trip.
 	sm.data.playtest.fight_modes = {"wake_trail": {"difficulty": 7, "levels": {"7": {"catches": 2, "escapes": 1, "catch_seconds": 21.5, "good": 8.0, "judged": 10.0}}}}

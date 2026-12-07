@@ -173,6 +173,7 @@ static func effects(bag: Backpack) -> Dictionary:
 		"ease": float(rod.get("ease", 0.0)),
 		"head_start": float((c.reel as Dictionary).get("head_start", 0.0)),
 		"quality": 0.0, "pearls_bonus": 0.0, "rarity": 0.0,
+		"legend": bool(rod.get("legend", false)),   # the top rod holds a legend (issue #269)
 	}
 	for t in c.tackle:
 		for k in ["quality", "pearls_bonus", "rarity"]:
@@ -180,9 +181,17 @@ static func effects(bag: Backpack) -> Dictionary:
 	return fx
 
 
-## True if a rod with these effects can land `fish` (its weight class or lighter).
+## True if a rod with these effects can land `fish` (its weight class or
+## lighter; a legend only on a rod marked "legend", issue #269).
 static func can_land(fx: Dictionary, fish: Dictionary) -> bool:
+	if FishCatalog.is_legend(fish) and not bool(fx.get("legend", false)):
+		return false
 	return weight_rank(fish_weight(fish)) <= int(fx.get("weight", 0))
+
+
+## The rods that hold a legend (gear.json "legend": true), as names.
+static func legend_rods() -> Array:
+	return rods().filter(func(r): return bool(r.get("legend", false)))
 
 
 # --- The market ------------------------------------------------------------------------
@@ -268,13 +277,20 @@ static func lands_text(weight: String) -> String:
 			return TranslationServer.translate("Lands light fish.")
 		1:
 			return TranslationServer.translate("Lands light and medium fish.")
-	return TranslationServer.translate("Lands any fish.")
+	return TranslationServer.translate("Lands any fish but a legend.")
+
+
+## What a rod lands, said for that rod: the top one also holds legends.
+static func rod_lands_text(rod: Dictionary) -> String:
+	if bool(rod.get("legend", false)):
+		return TranslationServer.translate("Lands any fish, even a legend.")
+	return lands_text(str(rod.get("weight", "light")))
 
 
 ## What a piece of gear does, in a line or two (the market and the backpack).
 static func about(e: Dictionary) -> String:
 	if e.has("weight"):
-		var text := lands_text(str(e.weight))
+		var text := rod_lands_text(e)
 		var ease := roundi(float(e.get("ease", 0.0)) * 100.0)
 		if ease > 0:
 			text += " " + TranslationServer.translate("Fights %d%% easier.") % ease

@@ -191,8 +191,12 @@ msgid "Lands light and medium fish."
 msgstr "Landet leichte und mittlere Fische."
 
 #: scripts/backpack/gear.gd
-msgid "Lands any fish."
-msgstr "Landet jeden Fisch."
+msgid "Lands any fish but a legend."
+msgstr "Landet jeden Fisch außer einer Legende."
+
+#: scripts/backpack/gear.gd
+msgid "Lands any fish, even a legend."
+msgstr "Landet jeden Fisch, sogar eine Legende."
 
 #: scripts/backpack/gear.gd
 #: scripts/ui/buff_chips.gd
@@ -754,6 +758,11 @@ msgstr "Bring einen"
 #: scripts/embassy_screen.gd
 msgid "New bounties every day, and every embassy posts its own."
 msgstr "Jeden Tag neue Kopfgelder, und jede Botschaft hat ihre eigenen."
+
+#: scripts/fight/fish_catalog.gd
+#, c-format
+msgid "Legendary %s"
+msgstr "Legendärer %s"
 
 #: scripts/fight/fish_catalog.gd
 #, c-format
@@ -2894,6 +2903,18 @@ msgid "Out of time! It got away"
 msgstr "Die Zeit ist um! Er ist entwischt"
 
 #: scripts/trip_screen.gd
+msgid "It takes a heavy rod."
+msgstr "Dafür braucht es eine schwere Rute."
+
+#: scripts/trip_screen.gd
+msgid "It takes a medium or heavy rod."
+msgstr "Dafür braucht es eine mittlere oder schwere Rute."
+
+#: scripts/trip_screen.gd
+msgid "Only a heavy sapphire rod can hold a legend."
+msgstr "Nur eine schwere Sapphire-Rute hält eine Legende."
+
+#: scripts/trip_screen.gd
 msgid "Too heavy! The line snapped"
 msgstr "Zu schwer! Die Schnur ist gerissen"
 
@@ -2901,14 +2922,6 @@ msgstr "Zu schwer! Die Schnur ist gerissen"
 #, c-format
 msgid "A %s bit, too heavy for your rod."
 msgstr "Ein %s hat angebissen, zu schwer für deine Rute."
-
-#: scripts/trip_screen.gd
-msgid "It takes a heavy rod."
-msgstr "Dafür braucht es eine schwere Rute."
-
-#: scripts/trip_screen.gd
-msgid "It takes a medium or heavy rod."
-msgstr "Dafür braucht es eine mittlere oder schwere Rute."
 
 #: scripts/trip_screen.gd
 msgid "Markets sell them."

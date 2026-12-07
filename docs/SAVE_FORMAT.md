@@ -23,7 +23,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 ```json
 {
   "format": "sinoi-save",
-  "version": 40,
+  "version": 41,
   "game_version": "0.2",
   "created_at": "2026-11-08T13:00:00",
   "updated_at": "2026-11-08T13:05:12",
@@ -128,9 +128,9 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | `play.offer_rolled` | string | The town and day the tavern's offer was last rolled (`"Sanbi|11"`), so it's rolled once a day. |
 | `play.egua` | object | Sinoi's Egua (issue #279, `data/eguas.json`; `{}` when none): `kind`, `child` or `adult`. It cuts every fare, adds its saddlebag tabs to the backpack (child 1, adult 2; issue #307), makes trouble on the road rarer, and costs a pearl each night. Markets sell and buy them back. |
 | `play.bag` | string | The backpack Sinoi has: an id from `bags` in `data/backpack.json` (`woven`, `canvas`, `leather`, `oilskin`, `voyager`). `""` or an unknown id means the first, `woven` (one tab). Markets sell the ones with more tabs. Issues #192, #307. |
-| `play.backpack` | object | The play backpack, as `playtest.backpack`, in tabs (issue #307): `page` is a tab's rows (4), and `size` is a tab's 7 columns by 4 rows per tab, the bag's tabs plus the Egua's saddlebag tabs, stacked (`y` 0-3 is the first tab, 4-7 the second…); a piece always sits inside one tab; each piece also keeps its catch in `data`: `fish`, `quality`, `size_cm`, `value` (pearls before the market's price), `night`, `place`, `caught_at`. A piece's `item` can also be gear from `data/gear.json` (`rod_…`, `reel_…`, `tackle_…`, `camp_…`, no `data`): what Sinoi carries is what he fishes with, one rod, at most one reel, each tackle once (issue #45); camps (issue #279) can be carried more than once. A new game's backpack starts with the starter rod (`rod_light_pearl`); a save with no rod fishes with it. A young fish's piece is `<fish id>_young` (half the adult's cells) and its `data` has `"young": true`. |
+| `play.backpack` | object | The play backpack, as `playtest.backpack`, in tabs (issue #307): `page` is a tab's rows (4), and `size` is a tab's 7 columns by 4 rows per tab, the bag's tabs plus the Egua's saddlebag tabs, stacked (`y` 0-3 is the first tab, 4-7 the second…); a piece always sits inside one tab; each piece also keeps its catch in `data`: `fish`, `quality`, `size_cm`, `value` (pearls before the market's price), `night`, `place`, `caught_at`. A piece's `item` can also be gear from `data/gear.json` (`rod_…`, `reel_…`, `tackle_…`, `camp_…`, no `data`): what Sinoi carries is what he fishes with, one rod, at most one reel, each tackle once (issue #45); camps (issue #279) can be carried more than once. A new game's backpack starts with the starter rod (`rod_light_pearl`); a save with no rod fishes with it. A young fish's piece is `<fish id>_young` (half the adult's cells) and its `data` has `"young": true`; a legend's is `<fish id>_legend` (a row more) with `"legend": true` (issue #269, since version 41). |
 | `play.tab_colors` | array | The colour of each backpack tab, in order (issue #307): an index into the tab palette (`BackpackView.TAB_COLOURS`, 0-7), or -1 for the plain one. Missing entries are plain. Painted from the tab bar. |
-| `catches` | array | Catch log, filled by fishing trips and the fish test. Each entry: `fish` (id), `pearls` earned (0 for a trip catch until it is sold), `quality` (tier index into `rewards.quality_names` in `fish.json`: 0 Normal … 3 Prime), `size_cm`, `streak` (catches already in a row when it was caught) and `caught_at` (the real time). A trip catch also has `day` (the game day, `play.day`: the calendar shows it on that day, issue #146), `place` and `night`, and `young: true` when the fish was young (issue #45); fish-test catches and catches from older saves have no `day` and stay off the calendar. |
+| `catches` | array | Catch log, filled by fishing trips and the fish test. Each entry: `fish` (id), `pearls` earned (0 for a trip catch until it is sold), `quality` (tier index into `rewards.quality_names` in `fish.json`: 0 Normal … 3 Prime), `size_cm`, `streak` (catches already in a row when it was caught) and `caught_at` (the real time). A trip catch also has `day` (the game day, `play.day`: the calendar shows it on that day, issue #146), `place` and `night`, and `young: true` when the fish was young (issue #45), `legend: true` when it was a legend (issue #269, since version 41); fish-test catches and catches from older saves have no `day` and stay off the calendar. |
 | `journal` | object | The fishing journal, one entry per fish id caught. Average payoff = `pearls_total` ÷ `caught`. |
 | `journal.<id>.caught`, `.pearls_total` | int | How many of that fish were caught, and the pearls they paid in total. |
 | `journal.<id>.biggest_cm`, `.biggest_quality` | float, int | The biggest catch and that catch's quality tier. |
@@ -194,10 +194,11 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | 38 | `seen_modes`: the mini-games the player has met, so each one's intro card holds 3 s only the first time (issue #347). |
 | 39 | `play.loans.forway` gains `paid`: what Sinoi has paid on the Forway loan so far, for the market's debt bar (issue #373). An older save's loan starts counting from 0. |
 | 40 | `play.loans` gains `contacted`, `pleas` and `asked`: Winga mail to the loan sharks asking for more time (issue #399). An older save's open shark loans count as contacted. |
+| 41 | A catch can be a legend (issue #269): its catch-log entry and backpack piece `data` have `"legend": true`, and its piece is `<id>_legend` (a row more than the adult's cells). Missing means not a legend. |
 
 ## Import rules
 
-- Must parse as a JSON object, under 32 MB (imports only, issue #134: the game's own local save has no size limit, so a long game is never thrown away; 32 MB is about 200,000 catches), with `format` = `sinoi-save` and a `version` from 1 to the current version (40).
+- Must parse as a JSON object, under 32 MB (imports only, issue #134: the game's own local save has no size limit, so a long game is never thrown away; 32 MB is about 200,000 catches), with `format` = `sinoi-save` and a `version` from 1 to the current version (41).
 - Missing keys are filled with defaults. Values of the wrong type fall back to the default. Unknown keys are kept, so newer fields survive a round trip through an older build of the same version.
 - A rejected import leaves the current save untouched.
 - A local save the game can't read (damaged, or from a newer version) is copied to `user://save.unreadable.json` before a fresh game starts, so the fresh game's first save doesn't destroy it.
