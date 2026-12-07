@@ -75,6 +75,9 @@ func _ready() -> void:
 	column.add_child(_row(beds))
 	column.add_child(_story(tr("The sharks' threat (Winga mail)"), "res://scenes/itanema.tscn", "threat"))
 	column.add_child(_story(tr("The taking at night, then game over"), "res://scenes/itanema.tscn", "ending"))
+	column.add_child(_story(tr("Winga mail: Sinoi asks a loan shark for more time"), WingaMailScreen.SCENE, "send"))
+	column.add_child(_story(tr("Winga mail: the loan shark says yes"), WingaMailScreen.SCENE, "yes"))
+	column.add_child(_story(tr("Winga mail: the loan shark says no"), WingaMailScreen.SCENE, "no"))
 	column.add_child(_story(tr("Game over"), "res://scenes/game_over.tscn"))
 	column.add_child(_story(tr("Good ending"), GoodEnding.SCENE))
 

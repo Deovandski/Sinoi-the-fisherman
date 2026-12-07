@@ -552,6 +552,18 @@ msgid "The taking at night, then game over"
 msgstr "Penculikan di malam hari, lalu permainan berakhir"
 
 #: scripts/debug_menu.gd
+msgid "Winga mail: Sinoi asks a loan shark for more time"
+msgstr "Surat Winga: Sinoi minta waktu tambahan ke rentenir"
+
+#: scripts/debug_menu.gd
+msgid "Winga mail: the loan shark says yes"
+msgstr "Surat Winga: rentenir bilang ya"
+
+#: scripts/debug_menu.gd
+msgid "Winga mail: the loan shark says no"
+msgstr "Surat Winga: rentenir bilang tidak"
+
+#: scripts/debug_menu.gd
 #: scripts/game_over.gd
 msgid "Game over"
 msgstr "Permainan berakhir"
@@ -1328,6 +1340,7 @@ msgstr "jalan utama"
 
 #: scripts/intro.gd
 #: scripts/itanema.gd
+#: scripts/winga_mail_screen.gd
 msgid "Skip"
 msgstr "Lewati"
 
@@ -1345,6 +1358,7 @@ msgstr "Waktunya memancing."
 
 #: scripts/itanema.gd
 #: scripts/ui/road_event_card.gd
+#: scripts/winga_mail_screen.gd
 msgid "Go on"
 msgstr "Lanjut"
 
@@ -1364,6 +1378,7 @@ msgid "Short of pearls? A Forway embassy can lend you the rest."
 msgstr "Kurang Pearl? Kedutaan Forway bisa meminjamkan sisanya."
 
 #: scripts/itanema.gd
+#: scripts/winga_mail_screen.gd
 msgid "Winga mail for Sinoi"
 msgstr "Surat Winga untuk Sinoi"
 
@@ -1753,6 +1768,26 @@ msgstr "+%d insting ikan"
 #, c-format
 msgid "+%d%% market prices"
 msgstr "+%d%% harga pasar"
+
+#: scripts/map/loans.gd
+msgid "He hasn't met this loan shark."
+msgstr "Ia belum pernah bertemu rentenir ini."
+
+#: scripts/map/loans.gd
+msgid "He owes this one nothing."
+msgstr "Ia tidak berutang apa pun pada yang ini."
+
+#: scripts/map/loans.gd
+msgid "Not now: they've threatened Itanema."
+msgstr "Jangan sekarang: mereka sudah mengancam Itanema."
+
+#: scripts/map/loans.gd
+msgid "His Winga mail is on its way."
+msgstr "Surat Winga-nya sedang dalam perjalanan."
+
+#: scripts/map/loans.gd
+msgid "Winga mail goes from a Forway embassy."
+msgstr "Surat Winga dikirim dari kedutaan Forway."
 
 #: scripts/map/market_counter.gd
 msgid "No room on the counter"
@@ -2228,12 +2263,14 @@ msgid "Owe Forway %s"
 msgstr "Utang ke Forway %s"
 
 #: scripts/play_map.gd
+#: scripts/ui/shark_status.gd
 #, c-format
 msgid "Due in %d day."
 msgid_plural "Due in %d days."
 msgstr[0] "Jatuh tempo dalam %d hari."
 
 #: scripts/play_map.gd
+#: scripts/ui/shark_status.gd
 #, c-format
 msgid "%d day late."
 msgid_plural "%d days late."
@@ -2998,8 +3035,17 @@ msgid "The loan sharks threatened Itanema. Pay back everything you owe before th
 msgstr "Para rentenir mengancam Itanema. Lunasi semua utangmu sebelum hari terakhir, atau mereka akan membawanya. Batang menunjukkan berapa hari tersisa."
 
 #: scripts/ui/explainers.gd
-msgid "You borrowed from a loan shark. Pay it back at a loan shark in the same region before it's due. Once a loan is late, the bar fills: green, then amber, then red. The fuller it is, the likelier the sharks threaten Itanema at night. Fake Skin, a nari gel, hides Sinoi for a few nights, but it makes them angrier. Tap the card for today's numbers."
-msgstr "Kamu meminjam dari rentenir. Bayar kembali ke rentenir di wilayah yang sama sebelum jatuh tempo. Begitu pinjaman terlambat, batangnya terisi: hijau, lalu kuning, lalu merah. Makin penuh, makin besar kemungkinan para rentenir mengancam Itanema di malam hari. Fake Skin, sejenis nari gel, menyembunyikan Sinoi beberapa malam, tapi membuat mereka makin marah. Tekan kartunya untuk angka hari ini."
+msgid "You borrowed from a loan shark. Pay it back at a loan shark in the same region before it's due. Once a loan is late, the bar fills: green, then amber, then red. The fuller it is, the likelier the sharks threaten Itanema at night. Fake Skin, a nari gel, hides Sinoi for a few nights, but it makes them angrier. Tap the card for every loan shark, and to ask one for more time."
+msgstr "Kamu meminjam dari rentenir. Bayar kembali ke rentenir di wilayah yang sama sebelum jatuh tempo. Begitu pinjaman terlambat, bilahnya terisi: hijau, lalu kuning, lalu merah. Makin penuh, makin mungkin rentenir mengancam Itanema di malam hari. Kulit Palsu, sejenis gel nari, menyembunyikan Sinoi beberapa malam, tetapi membuat mereka makin marah. Ketuk kartu untuk melihat semua rentenir, dan minta waktu tambahan ke salah satunya."
+
+#: scripts/ui/explainers.gd
+#: scripts/ui/shark_status.gd
+msgid "Ask for more time"
+msgstr "Minta waktu tambahan"
+
+#: scripts/ui/explainers.gd
+msgid "Sinoi can't write, so he draws a plea and sends it by Winga mail, from any Forway embassy. The farther the shark, the longer the answer takes. The sharks are patient at first, but each time they say yes the debt goes up more, and they say yes less often."
+msgstr "Sinoi tidak bisa menulis, jadi ia menggambar permohonan dan mengirimnya lewat surat Winga, dari kedutaan Forway mana pun. Makin jauh rentenirnya, makin lama jawabannya. Awalnya mereka sabar, tetapi setiap kali bilang ya, utangnya naik lebih banyak, dan mereka makin jarang bilang ya."
 
 #: scripts/ui/explainers.gd
 msgid "Backpack"
@@ -3455,6 +3501,52 @@ msgstr "Mati"
 msgid "Link copied. Paste it in a message or a post."
 msgstr "Tautan disalin. Tempel di pesan atau unggahan."
 
+#: scripts/ui/shark_status.gd
+msgid "Loan sharks"
+msgstr "Rentenir"
+
+#: scripts/ui/shark_status.gd
+msgid "X"
+msgstr "X"
+
+#: scripts/ui/shark_status.gd
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "%s's loan shark"
+msgstr "Rentenir %s"
+
+#: scripts/ui/shark_status.gd
+msgid "Not met yet: borrow from him to be able to write to him."
+msgstr "Belum bertemu: pinjam darinya agar bisa menulis kepadanya."
+
+#: scripts/ui/shark_status.gd
+msgid "Communicable"
+msgstr "Bisa dihubungi"
+
+#: scripts/ui/shark_status.gd
+msgid "Nothing owed."
+msgstr "Tidak ada utang."
+
+#: scripts/ui/shark_status.gd
+#, c-format
+msgid "Owed: %s"
+msgstr "Utang: %s"
+
+#: scripts/ui/shark_status.gd
+#, c-format
+msgid "%d%% a day"
+msgstr "%d%% sehari"
+
+#: scripts/ui/shark_status.gd
+msgid "Due today."
+msgstr "Jatuh tempo hari ini."
+
+#: scripts/ui/shark_status.gd
+#, c-format
+msgid "Winga mail on its way: an answer in about %d day."
+msgid_plural "Winga mail on its way: an answer in about %d days."
+msgstr[0] "Surat Winga dalam perjalanan: jawaban dalam sekitar %d hari."
+
 #: scripts/ui/status_lights.gd
 msgid "AI"
 msgstr "AI"
@@ -3482,6 +3574,50 @@ msgstr "Selesai!"
 #: scripts/ui/ui_parts.gd
 msgid "Copy"
 msgstr "Salin"
+
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "Winga mail sent to %s."
+msgstr "Surat Winga dikirim ke %s."
+
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "An answer should fly back in about %d day."
+msgid_plural "An answer should fly back in about %d days."
+msgstr[0] "Jawabannya akan terbang kembali dalam sekitar %d hari."
+
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "%s said no."
+msgstr "%s bilang tidak."
+
+#: scripts/winga_mail_screen.gd
+msgid "The loan is due when it was."
+msgstr "Pinjaman jatuh tempo seperti semula."
+
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "%s gave Sinoi more time."
+msgstr "%s memberi Sinoi waktu tambahan."
+
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "%d more day to pay."
+msgid_plural "%d more days to pay."
+msgstr[0] "%d hari lagi untuk membayar."
+
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "But the debt went up by %s."
+msgstr "Tetapi utang naik %s."
+
+#: scripts/winga_mail_screen.gd
+msgid "Sinoi had already paid him."
+msgstr "Sinoi sudah melunasinya."
+
+#: scripts/winga_mail_screen.gd
+msgid "*scribble scribble*"
+msgstr "*corat-coret*"
 
 #: scripts/world_map.gd
 #, c-format

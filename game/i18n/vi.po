@@ -552,6 +552,18 @@ msgid "The taking at night, then game over"
 msgstr "Vụ bắt cóc lúc nửa đêm, rồi hết trò chơi"
 
 #: scripts/debug_menu.gd
+msgid "Winga mail: Sinoi asks a loan shark for more time"
+msgstr "Thư Winga: Sinoi xin chủ nợ thêm thời gian"
+
+#: scripts/debug_menu.gd
+msgid "Winga mail: the loan shark says yes"
+msgstr "Thư Winga: chủ nợ đồng ý"
+
+#: scripts/debug_menu.gd
+msgid "Winga mail: the loan shark says no"
+msgstr "Thư Winga: chủ nợ từ chối"
+
+#: scripts/debug_menu.gd
 #: scripts/game_over.gd
 msgid "Game over"
 msgstr "Hết trò chơi"
@@ -1328,6 +1340,7 @@ msgstr "đường chính"
 
 #: scripts/intro.gd
 #: scripts/itanema.gd
+#: scripts/winga_mail_screen.gd
 msgid "Skip"
 msgstr "Bỏ qua"
 
@@ -1345,6 +1358,7 @@ msgstr "Đến giờ câu cá rồi."
 
 #: scripts/itanema.gd
 #: scripts/ui/road_event_card.gd
+#: scripts/winga_mail_screen.gd
 msgid "Go on"
 msgstr "Tiếp"
 
@@ -1364,6 +1378,7 @@ msgid "Short of pearls? A Forway embassy can lend you the rest."
 msgstr "Thiếu bi Pearl? Đại sứ quán Forway có thể cho vay phần còn lại."
 
 #: scripts/itanema.gd
+#: scripts/winga_mail_screen.gd
 msgid "Winga mail for Sinoi"
 msgstr "Thư Winga gửi Sinoi"
 
@@ -1753,6 +1768,26 @@ msgstr "+%d giác quan câu cá"
 #, c-format
 msgid "+%d%% market prices"
 msgstr "+%d%% giá chợ"
+
+#: scripts/map/loans.gd
+msgid "He hasn't met this loan shark."
+msgstr "Anh chưa gặp chủ nợ này."
+
+#: scripts/map/loans.gd
+msgid "He owes this one nothing."
+msgstr "Anh không nợ người này gì cả."
+
+#: scripts/map/loans.gd
+msgid "Not now: they've threatened Itanema."
+msgstr "Không phải lúc này: chúng đã đe dọa Itanema."
+
+#: scripts/map/loans.gd
+msgid "His Winga mail is on its way."
+msgstr "Thư Winga của anh đang trên đường."
+
+#: scripts/map/loans.gd
+msgid "Winga mail goes from a Forway embassy."
+msgstr "Thư Winga gửi từ đại sứ quán Forway."
 
 #: scripts/map/market_counter.gd
 msgid "No room on the counter"
@@ -2228,12 +2263,14 @@ msgid "Owe Forway %s"
 msgstr "Nợ Forway %s"
 
 #: scripts/play_map.gd
+#: scripts/ui/shark_status.gd
 #, c-format
 msgid "Due in %d day."
 msgid_plural "Due in %d days."
 msgstr[0] "Đến hạn sau %d ngày."
 
 #: scripts/play_map.gd
+#: scripts/ui/shark_status.gd
 #, c-format
 msgid "%d day late."
 msgid_plural "%d days late."
@@ -2998,8 +3035,17 @@ msgid "The loan sharks threatened Itanema. Pay back everything you owe before th
 msgstr "Bọn cho vay nặng lãi đã đe dọa Itanema. Hãy trả hết nợ trước ngày cuối cùng, nếu không chúng sẽ bắt cô bé. Thanh cho biết còn bao nhiêu ngày."
 
 #: scripts/ui/explainers.gd
-msgid "You borrowed from a loan shark. Pay it back at a loan shark in the same region before it's due. Once a loan is late, the bar fills: green, then amber, then red. The fuller it is, the likelier the sharks threaten Itanema at night. Fake Skin, a nari gel, hides Sinoi for a few nights, but it makes them angrier. Tap the card for today's numbers."
-msgstr "Bạn đã vay của kẻ cho vay nặng lãi. Hãy trả lại cho kẻ cho vay nặng lãi ở cùng vùng trước hạn. Khi khoản vay bị trễ, thanh sẽ đầy dần: xanh lá, rồi vàng cam, rồi đỏ. Càng đầy, chúng càng dễ đe dọa Itanema vào ban đêm. Fake Skin, một loại nari gel, che giấu Sinoi vài đêm, nhưng làm chúng giận hơn. Chạm vào lá bài để xem số liệu hôm nay."
+msgid "You borrowed from a loan shark. Pay it back at a loan shark in the same region before it's due. Once a loan is late, the bar fills: green, then amber, then red. The fuller it is, the likelier the sharks threaten Itanema at night. Fake Skin, a nari gel, hides Sinoi for a few nights, but it makes them angrier. Tap the card for every loan shark, and to ask one for more time."
+msgstr "Bạn đã vay chủ nợ nặng lãi. Trả lại cho chủ nợ cùng vùng trước hạn. Khi khoản vay quá hạn, thanh sẽ đầy dần: xanh, rồi vàng, rồi đỏ. Càng đầy, chủ nợ càng dễ đe dọa Itanema vào ban đêm. Da Giả, một loại gel nari, giấu Sinoi được vài đêm nhưng khiến chúng tức hơn. Chạm vào thẻ để xem mọi chủ nợ và xin một người thêm thời gian."
+
+#: scripts/ui/explainers.gd
+#: scripts/ui/shark_status.gd
+msgid "Ask for more time"
+msgstr "Xin thêm thời gian"
+
+#: scripts/ui/explainers.gd
+msgid "Sinoi can't write, so he draws a plea and sends it by Winga mail, from any Forway embassy. The farther the shark, the longer the answer takes. The sharks are patient at first, but each time they say yes the debt goes up more, and they say yes less often."
+msgstr "Sinoi không biết viết, nên anh vẽ một lời van nài và gửi bằng thư Winga, từ bất kỳ đại sứ quán Forway nào. Chủ nợ càng xa, hồi âm càng lâu. Lúc đầu họ kiên nhẫn, nhưng mỗi lần đồng ý thì nợ tăng nhiều hơn, và họ ít đồng ý hơn."
 
 #: scripts/ui/explainers.gd
 msgid "Backpack"
@@ -3455,6 +3501,52 @@ msgstr "Tắt"
 msgid "Link copied. Paste it in a message or a post."
 msgstr "Đã chép liên kết. Dán vào tin nhắn hoặc bài đăng."
 
+#: scripts/ui/shark_status.gd
+msgid "Loan sharks"
+msgstr "Chủ nợ"
+
+#: scripts/ui/shark_status.gd
+msgid "X"
+msgstr "X"
+
+#: scripts/ui/shark_status.gd
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "%s's loan shark"
+msgstr "Chủ nợ ở %s"
+
+#: scripts/ui/shark_status.gd
+msgid "Not met yet: borrow from him to be able to write to him."
+msgstr "Chưa gặp: vay ông ta để có thể viết thư cho ông ta."
+
+#: scripts/ui/shark_status.gd
+msgid "Communicable"
+msgstr "Liên lạc được"
+
+#: scripts/ui/shark_status.gd
+msgid "Nothing owed."
+msgstr "Không nợ gì."
+
+#: scripts/ui/shark_status.gd
+#, c-format
+msgid "Owed: %s"
+msgstr "Nợ: %s"
+
+#: scripts/ui/shark_status.gd
+#, c-format
+msgid "%d%% a day"
+msgstr "%d%% mỗi ngày"
+
+#: scripts/ui/shark_status.gd
+msgid "Due today."
+msgstr "Đến hạn hôm nay."
+
+#: scripts/ui/shark_status.gd
+#, c-format
+msgid "Winga mail on its way: an answer in about %d day."
+msgid_plural "Winga mail on its way: an answer in about %d days."
+msgstr[0] "Thư Winga đang trên đường: có hồi âm sau khoảng %d ngày."
+
 #: scripts/ui/status_lights.gd
 msgid "AI"
 msgstr "AI"
@@ -3482,6 +3574,50 @@ msgstr "Xong!"
 #: scripts/ui/ui_parts.gd
 msgid "Copy"
 msgstr "Chép"
+
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "Winga mail sent to %s."
+msgstr "Đã gửi thư Winga cho %s."
+
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "An answer should fly back in about %d day."
+msgid_plural "An answer should fly back in about %d days."
+msgstr[0] "Hồi âm sẽ bay về sau khoảng %d ngày."
+
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "%s said no."
+msgstr "%s từ chối."
+
+#: scripts/winga_mail_screen.gd
+msgid "The loan is due when it was."
+msgstr "Khoản vay vẫn đến hạn như cũ."
+
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "%s gave Sinoi more time."
+msgstr "%s cho Sinoi thêm thời gian."
+
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "%d more day to pay."
+msgid_plural "%d more days to pay."
+msgstr[0] "Thêm %d ngày để trả."
+
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "But the debt went up by %s."
+msgstr "Nhưng nợ tăng thêm %s."
+
+#: scripts/winga_mail_screen.gd
+msgid "Sinoi had already paid him."
+msgstr "Sinoi đã trả xong rồi."
+
+#: scripts/winga_mail_screen.gd
+msgid "*scribble scribble*"
+msgstr "*nguệch ngoạc*"
 
 #: scripts/world_map.gd
 #, c-format

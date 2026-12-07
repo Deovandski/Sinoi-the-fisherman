@@ -60,6 +60,11 @@ func _ready() -> void:
 	if not (SaveManager.data.play.get("journey", {}) as Dictionary).is_empty():
 		get_tree().change_scene_to_file.call_deferred(JourneyScreen.SCENE)
 		return
+	# A loan shark's answer has flown back (issue #399): the Winga mail first.
+	var answers := Loans.replies_due(SaveManager.data)
+	if not answers.is_empty() and not Loans.threatened(SaveManager.data):
+		WingaMailScreen.start.call_deferred(self, "reply", str(answers[0]))
+		return
 	# Made it to 1025 A.G. (issue #321): the good ending, once; then the game goes on.
 	if GoodEnding.due(SaveManager.data):
 		GoodEnding.mark(SaveManager.data)

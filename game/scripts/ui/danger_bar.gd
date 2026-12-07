@@ -6,9 +6,10 @@ extends Control
 ## pearl as on his own screen. The meter's green part is always lit while
 ## the card shows (issue #224); it fills on from the start edge into amber
 ## (medium), then red (high), as the danger grows (the late debt, the days
-## late, the Fake Skin evasion). Tapping the card opens a short note
-## under it: the level, tonight's chance, and how long a gel still hides him.
-## Holding it explains the card in plain words (issue #247).
+## late, the Fake Skin evasion). Tapping the card opens the loan sharks'
+## screen (SharkStatus, issue #399): the level, tonight's chance, how long a
+## gel still hides him, and every shark, with Winga mail to the ones he's
+## met. Holding it explains the card in plain words (issue #247).
 ##
 ##   var bar := DangerBar.new()
 ##   add_child(bar)
@@ -17,7 +18,7 @@ extends Control
 ##
 ## It hides itself when there's no shark loan. While the sharks threaten
 ## Itanema (issue #274) the meter is a red countdown instead: it empties as
-## the days to pay run out, and its note says what he owes and by when.
+## the days to pay run out, and the screen says what he owes and by when.
 
 const W := 40.0                     # the card
 const H := 48.0
@@ -29,8 +30,6 @@ const COLORS := {"": Color("63c74d"), "low": Color("63c74d"), "medium": Color("f
 
 var _fill := 0.0
 var _level := ""
-var _note: PanelContainer
-var _text: Label
 var _shark: Sheet
 var _shark_path := ""
 var _t := 0.0
@@ -45,24 +44,6 @@ func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	visible = false
-	_note = PanelContainer.new()
-	var style := StyleBoxFlat.new()
-	style.bg_color = BG
-	style.border_color = EDGE
-	style.set_border_width_all(1)
-	style.set_content_margin_all(3)
-	_note.add_theme_stylebox_override("panel", style)
-	_note.visible = false
-	_note.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_text = Label.new()
-	_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_text.custom_minimum_size = Vector2(110, 0)
-	_text.add_theme_font_size_override("font_size", 7)
-	_text.add_theme_color_override("font_color", Color("eef6fa"))
-	_note.add_child(_text)
-	add_child(_note)
-	# The note hangs under the card, lined up with its end edge.
-	_note.position = Vector2(W - 116, H + 2)
 	Explain.attach(self, func() -> Dictionary: return Explainers.danger(SaveManager.data))
 
 
@@ -86,33 +67,41 @@ func refresh(save: Dictionary) -> void:
 		_shark_path = path
 		_shark = Sheet.open(path)
 		queue_redraw()
-	var lines: Array[String] = []
 	if Loans.threatened(save):
 		# The countdown (issue #274): full when they threaten, empty on the last day.
 		var left := Loans.threat_days_left(save)
 		_level = "threat"
 		_fill = clampf(float(left + 1) / float(Loans.threat_days() + 1), 0.05, 1.0)
-		lines.append(tr("The loan sharks threatened Itanema."))
-		lines.append(tr("Pay them everything you owe by %s, or they'll take her.") % VrakiDate.text(Loans.threat_due(save)))
-		lines.append(tr_n("%d day left.", "%d days left.", left) % left if left > 0 else tr("Today is the last day."))
-		_text.text = "\n".join(lines)
-		queue_redraw()
-		return
-	_level = Loans.danger(save)
-	_fill = Loans.danger_fill(save)
-	lines.append(tr("Loan sharks: danger %s.") % level_name(_level))
-	if _level == "":
+	else:
+		_level = Loans.danger(save)
+		_fill = Loans.danger_fill(save)
+	queue_redraw()
+
+
+## What the danger is, in a few lines (the loan sharks' screen shows them,
+## issue #399): the threat's countdown, or the level, tonight's chance and
+## the nights a Fake Skin still hides him.
+static func status_lines(save: Dictionary) -> Array[String]:
+	var lines: Array[String] = []
+	if Loans.threatened(save):
+		var left := Loans.threat_days_left(save)
+		lines.append(TranslationServer.translate("The loan sharks threatened Itanema."))
+		lines.append(TranslationServer.translate("Pay them everything you owe by %s, or they'll take her.") % VrakiDate.text(Loans.threat_due(save)))
+		lines.append(TranslationServer.translate_plural("%d day left.", "%d days left.", left) % left if left > 0 else TranslationServer.translate("Today is the last day."))
+		return lines
+	var level := Loans.danger(save)
+	lines.append(TranslationServer.translate("Loan sharks: danger %s.") % level_name(level))
+	if level == "":
 		var left := 999
 		for region in Loans.loans(save).sharks:
 			left = mini(left, Loans.days_left(save, str(region)))
-		lines.append(tr_n("Nothing yet: the first loan is due in %d day.", "Nothing yet: the first loan is due in %d days.", left) % left)
+		lines.append(TranslationServer.translate_plural("Nothing yet: the first loan is due in %d day.", "Nothing yet: the first loan is due in %d days.", left) % left)
 	else:
-		lines.append(tr("Tonight's chance they go for Itanema: %d%%.") % roundi(Loans.roll_chance(save) * 100.0))
+		lines.append(TranslationServer.translate("Tonight's chance they go for Itanema: %d%%.") % roundi(Loans.roll_chance(save) * 100.0))
 	if Loans.hidden(save):
 		var days := int(Loans.loans(save).hidden_until) - int(save.play.get("day", 1)) + 1
-		lines.append(tr_n("Fake Skin hides him %d more night.", "Fake Skin hides him %d more nights.", days) % days)
-	_text.text = "\n".join(lines)
-	queue_redraw()
+		lines.append(TranslationServer.translate_plural("Fake Skin hides him %d more night.", "Fake Skin hides him %d more nights.", days) % days)
+	return lines
 
 
 ## The level's name as shown: low, medium, high (none before a loan is late).
@@ -134,9 +123,10 @@ func _process(delta: float) -> void:
 
 
 func _gui_input(event: InputEvent) -> void:
-	# On letting go, so a hold (which explains the card) doesn't also open the note.
+	# On letting go, so a hold (which explains the card) doesn't also open
+	# the loan sharks' screen (issue #399).
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
-		_note.visible = not _note.visible
+		OverlayPanel.open(SharkStatus.new(), self)
 		accept_event()
 
 

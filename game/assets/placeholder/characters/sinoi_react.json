@@ -395,6 +395,94 @@
     "h": 48
    },
    "duration": 90
+  },
+  {
+   "filename": "sinoi_react 18.aseprite",
+   "frame": {
+    "x": 0,
+    "y": 144,
+    "w": 48,
+    "h": 48
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 48,
+    "h": 48
+   },
+   "sourceSize": {
+    "w": 48,
+    "h": 48
+   },
+   "duration": 140
+  },
+  {
+   "filename": "sinoi_react 19.aseprite",
+   "frame": {
+    "x": 48,
+    "y": 144,
+    "w": 48,
+    "h": 48
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 48,
+    "h": 48
+   },
+   "sourceSize": {
+    "w": 48,
+    "h": 48
+   },
+   "duration": 140
+  },
+  {
+   "filename": "sinoi_react 20.aseprite",
+   "frame": {
+    "x": 96,
+    "y": 144,
+    "w": 48,
+    "h": 48
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 48,
+    "h": 48
+   },
+   "sourceSize": {
+    "w": 48,
+    "h": 48
+   },
+   "duration": 140
+  },
+  {
+   "filename": "sinoi_react 21.aseprite",
+   "frame": {
+    "x": 144,
+    "y": 144,
+    "w": 48,
+    "h": 48
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 48,
+    "h": 48
+   },
+   "sourceSize": {
+    "w": 48,
+    "h": 48
+   },
+   "duration": 140
   }
  ],
  "meta": {
@@ -404,7 +492,7 @@
   "format": "RGBA8888",
   "size": {
    "w": 288,
-   "h": 144
+   "h": 192
   },
   "scale": "1",
   "frameTags": [
@@ -424,6 +512,12 @@
     "name": "scared",
     "from": 12,
     "to": 17,
+    "direction": "forward"
+   },
+   {
+    "name": "scribble",
+    "from": 18,
+    "to": 21,
     "direction": "forward"
    }
   ],

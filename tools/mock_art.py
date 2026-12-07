@@ -833,6 +833,7 @@ def build_reactions():
         ("cold", [react_cold(i) for i in range(6)], [110] * 6),
         ("hot", [react_hot(i) for i in range(6)], [160] * 6),
         ("scared", [react_scared(i) for i in range(6)], [90] * 6),
+        ("scribble", [react_scribble(i) for i in range(4)], [140] * 4),
     ]
     extra = {"anchor": {"x": FEET[0], "y": FEET[1], "about": "Sinoi's feet: the same point as sinoi.png"}}
     write_sheet(os.path.join(OUT, "characters", "sinoi_react.png"), tags, None, extra)
@@ -2684,10 +2685,129 @@ def letter_threat():
     return _sketch(src.resize((w * 2, h * 2), Image.NEAREST), 274)
 
 
+def _wobbly(img, pts, c, rng, wobble=1):
+    """A hand-drawn line through `pts`: each stretch drawn a little off, as
+    by an unsteady hand."""
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        line(img, x0 + rng.randint(-wobble, wobble), y0 + rng.randint(-wobble, wobble),
+             x1 + rng.randint(-wobble, wobble), y1 + rng.randint(-wobble, wobble), c)
+
+
+def _ring_pts(cx, cy, rx, ry, n=14, start=0.0, end=2 * math.pi):
+    return [(cx + rx * math.cos(start + (end - start) * k / n), cy + ry * math.sin(start + (end - start) * k / n)) for k in range(n + 1)]
+
+
+def letter_plea():
+    """Sinoi's Winga mail to a loan shark (issue #399; Deovandski, 2026-12-06:
+    "a rough sketch of Sinoi crying with hands on front"). Sinoi can't
+    write, so he draws, and badly: a big round head, tears streaming, a
+    wailing mouth, his hands clasped in front of him, begging. Pencil on
+    paper (transparent), 140 x 104 like the sharks' drawing."""
+    w, h = 140, 104
+    img = new(w, h)
+    rng = random.Random(399)
+    ink = (24, 20, 37, 255)
+    soft = (24, 20, 37, 150)
+    cx, cy = 70, 32
+    _wobbly(img, _ring_pts(cx, cy, 17, 16, 18), ink, rng)          # the head
+    for x in range(cx - 13, cx + 12, 2):                           # scribbled hair on top
+        _wobbly(img, [(x, cy - 15), (x + 3, cy - 20 + (x % 3))], soft, rng)
+    for side_ in (-1, 1):                                          # eyes squeezed shut: > <
+        ex = cx + side_ * 7
+        _wobbly(img, [(ex - 3 * side_, cy - 4), (ex + 2 * side_, cy - 1), (ex - 3 * side_, cy + 2)], ink, rng, 0)
+        _wobbly(img, [(ex - 4 * side_, cy - 9), (ex + 3 * side_, cy - 7)], ink, rng, 0)   # brows up in the middle
+        for k in range(5):                                         # tears streaming down his cheeks
+            tx = ex + side_ * (2 + k)
+            y = cy + 3 + k * 4
+            _wobbly(img, [(tx, y), (tx + side_, y + 3)], ink, rng, 0)
+        put(img, ex + side_ * 9, cy + 25, ink)                     # drops falling off his chin
+        put(img, ex + side_ * 10, cy + 29, ink)
+    _wobbly(img, _ring_pts(cx, cy + 9, 4, 3, 10), ink, rng, 0)     # mouth open, wailing
+    put(img, cx, cy + 9, soft)
+    put(img, cx + 13, cy - 8, ink)                                 # a drop flying off
+    put(img, cx + 15, cy - 10, ink)
+    # The body: a lumpy trapezoid, the overalls' straps.
+    _wobbly(img, [(cx - 12, cy + 17), (cx - 18, cy + 58), (cx + 18, cy + 58), (cx + 12, cy + 17)], ink, rng)
+    _wobbly(img, [(cx - 6, cy + 18), (cx - 8, cy + 34)], soft, rng)
+    _wobbly(img, [(cx + 6, cy + 18), (cx + 8, cy + 34)], soft, rng)
+    # Both arms bent in to the middle: hands clasped in front of his chest.
+    _wobbly(img, [(cx - 12, cy + 20), (cx - 20, cy + 32), (cx - 4, cy + 30)], ink, rng)
+    _wobbly(img, [(cx + 12, cy + 20), (cx + 20, cy + 32), (cx + 4, cy + 30)], ink, rng)
+    _wobbly(img, _ring_pts(cx, cy + 29, 5, 4, 10), ink, rng, 0)
+    for x in (cx - 2, cx, cx + 2):                                 # fingers laced
+        put(img, x, cy + 27, ink)
+    # Legs, feet, and a scribbled ground.
+    _wobbly(img, [(cx - 8, cy + 58), (cx - 9, cy + 68), (cx - 15, cy + 69)], ink, rng)
+    _wobbly(img, [(cx + 8, cy + 58), (cx + 9, cy + 68), (cx + 15, cy + 69)], ink, rng)
+    for x in range(14, w - 14, 3):
+        if rng.random() < 0.8:
+            put(img, x, h - 6 + rng.randint(0, 1), ink)
+    # Stray marks where the pencil slipped.
+    for _ in range(6):
+        x, y = rng.randint(10, w - 10), rng.randint(10, h - 10)
+        if abs(x - cx) > 26:
+            _wobbly(img, [(x, y), (x + rng.randint(-4, 4), y + rng.randint(1, 4))], soft, rng, 0)
+    return img
+
+
+def _thumb(up):
+    """A loan shark's fist with the thumb up (or down), for his answer."""
+    w, h = 40, 44
+    src = new(w, h)
+    rect(src, 10, 18, 30, 36, "skin")                              # the fist
+    for y in (22, 26, 30):                                         # curled fingers
+        line(src, 12, y, 28, y, "wood_dk")
+    rect(src, 26, 18, 30, 36, "skin_lt")                           # the knuckles' light
+    rect(src, 12, 4, 17, 18, "skin")                               # the thumb, up
+    rect(src, 13, 4, 16, 6, "skin_lt")                             # its nail
+    rect(src, 10, 36, 30, 43, "purple")                            # his cuff
+    for x in range(11, 30, 3):
+        put(src, x, 39, "pink")
+    outline(src, "ink")
+    if not up:
+        src = src.transpose(Image.FLIP_TOP_BOTTOM)
+    return src
+
+
+def letter_reply(up):
+    """The shark's answer (issue #399): no words, Sinoi can't read. A
+    charcoal thumbs up (more time) or thumbs down, 140 x 104."""
+    img = new(140, 104)
+    thumb = _sketch(_thumb(up).resize((80, 88), Image.NEAREST), 400 if up else 401)
+    img.alpha_composite(thumb, (30, 8))
+    return img
+
+
+def react_scribble(i):
+    """Sinoi at a crate, drawing his plea (issue #399): the pencil hand
+    scratches across the paper, tongue out, and the marks grow."""
+    hand = [(28, 31), (31, 30), (33, 31), (30, 30)][i]
+    p = pose(grip=(25, 31), front=hand, lean=1, crouch=1, steen=False)
+    body, _, _ = draw_sinoi(p)
+    img = new(48, 48)
+    rect(img, 23, 33, 42, 34, "wood")                              # the crate, its top
+    rect(img, 24, 35, 41, 46, "wood_dk")
+    for y in (38, 42):
+        line(img, 24, y, 41, y, "wood")
+    rect(img, 26, 31, 39, 32, "white")                             # the paper on it
+    for k in range(i + 1):                                         # the drawing, growing
+        put(img, 28 + k * 3, 31, "ink")
+        put(img, 29 + k * 3, 32, "ink")
+    img.alpha_composite(body)
+    hx, hy = _head_at(p)
+    put(img, hx + 6, hy + 6, "pink_lt")                            # tongue out, concentrating
+    line(img, hand[0] + 1, hand[1], hand[0] + 3, hand[1] - 4, "yellow")   # the pencil
+    put(img, hand[0] + 1, hand[1] + 1, "ink")
+    return img
+
+
 def build_taken():
     out = os.path.join(OUT, "taken")
     save(letter_drawing(), os.path.join(out, "letter_drawing.png"))
     save(letter_threat(), os.path.join(out, "letter_threat.png"))
+    save(letter_plea(), os.path.join(out, "letter_plea.png"))
+    save(letter_reply(True), os.path.join(out, "letter_yes.png"))
+    save(letter_reply(False), os.path.join(out, "letter_no.png"))
     write_sheet(os.path.join(out, "winga_mail.png"), [("fly", [draw_winga(i) for i in range(4)], [110, 90, 110, 90])])
     panels = [
         ("taken_1_door", [("shut", [panel_door(False)], [500]), ("open", [panel_door(True)], [500])]),

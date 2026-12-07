@@ -554,6 +554,18 @@ msgid "The taking at night, then game over"
 msgstr "Die Entführung bei Nacht, dann Spiel vorbei"
 
 #: scripts/debug_menu.gd
+msgid "Winga mail: Sinoi asks a loan shark for more time"
+msgstr "Winga-Post: Sinoi bittet einen Kredithai um Aufschub"
+
+#: scripts/debug_menu.gd
+msgid "Winga mail: the loan shark says yes"
+msgstr "Winga-Post: der Kredithai sagt ja"
+
+#: scripts/debug_menu.gd
+msgid "Winga mail: the loan shark says no"
+msgstr "Winga-Post: der Kredithai sagt nein"
+
+#: scripts/debug_menu.gd
 #: scripts/game_over.gd
 msgid "Game over"
 msgstr "Spiel vorbei"
@@ -1333,6 +1345,7 @@ msgstr "Hauptstraße"
 
 #: scripts/intro.gd
 #: scripts/itanema.gd
+#: scripts/winga_mail_screen.gd
 msgid "Skip"
 msgstr "Überspringen"
 
@@ -1350,6 +1363,7 @@ msgstr "Zeit zum Fischen."
 
 #: scripts/itanema.gd
 #: scripts/ui/road_event_card.gd
+#: scripts/winga_mail_screen.gd
 msgid "Go on"
 msgstr "Weiter"
 
@@ -1370,6 +1384,7 @@ msgid "Short of pearls? A Forway embassy can lend you the rest."
 msgstr "Zu wenig Pearls? Eine Forway-Botschaft leiht dir den Rest."
 
 #: scripts/itanema.gd
+#: scripts/winga_mail_screen.gd
 msgid "Winga mail for Sinoi"
 msgstr "Winga-Post für Sinoi"
 
@@ -1760,6 +1775,26 @@ msgstr "+%d Fischgespür"
 #, c-format
 msgid "+%d%% market prices"
 msgstr "+%d%% Marktpreise"
+
+#: scripts/map/loans.gd
+msgid "He hasn't met this loan shark."
+msgstr "Diesen Kredithai hat er noch nicht getroffen."
+
+#: scripts/map/loans.gd
+msgid "He owes this one nothing."
+msgstr "Diesem schuldet er nichts."
+
+#: scripts/map/loans.gd
+msgid "Not now: they've threatened Itanema."
+msgstr "Jetzt nicht: sie haben Itanema bedroht."
+
+#: scripts/map/loans.gd
+msgid "His Winga mail is on its way."
+msgstr "Seine Winga-Post ist unterwegs."
+
+#: scripts/map/loans.gd
+msgid "Winga mail goes from a Forway embassy."
+msgstr "Winga-Post geht von einer Botschaft Forways ab."
 
 #: scripts/map/market_counter.gd
 msgid "No room on the counter"
@@ -2239,6 +2274,7 @@ msgid "Owe Forway %s"
 msgstr "Schulden bei Forway %s"
 
 #: scripts/play_map.gd
+#: scripts/ui/shark_status.gd
 #, c-format
 msgid "Due in %d day."
 msgid_plural "Due in %d days."
@@ -2246,6 +2282,7 @@ msgstr[0] "Fällig in %d Tag."
 msgstr[1] "Fällig in %d Tagen."
 
 #: scripts/play_map.gd
+#: scripts/ui/shark_status.gd
 #, c-format
 msgid "%d day late."
 msgid_plural "%d days late."
@@ -3029,8 +3066,17 @@ msgid "The loan sharks threatened Itanema. Pay back everything you owe before th
 msgstr "Die Kredithaie haben Itanema bedroht. Zahl alles zurück, was du schuldest, bevor der letzte Tag um ist, sonst holen sie sie. Die Leiste zeigt, wie viele Tage bleiben."
 
 #: scripts/ui/explainers.gd
-msgid "You borrowed from a loan shark. Pay it back at a loan shark in the same region before it's due. Once a loan is late, the bar fills: green, then amber, then red. The fuller it is, the likelier the sharks threaten Itanema at night. Fake Skin, a nari gel, hides Sinoi for a few nights, but it makes them angrier. Tap the card for today's numbers."
-msgstr "Du hast dir bei einem Kredithai Geld geliehen. Zahl es bei einem Kredithai in derselben Region zurück, bevor es fällig ist. Sobald ein Kredit überfällig ist, füllt sich die Leiste: grün, dann gelb, dann rot. Je voller sie ist, desto eher bedrohen die Haie nachts Itanema. Fake Skin, ein Nari Gel, versteckt Sinoi für ein paar Nächte, macht sie aber wütender. Tippe auf die Karte für die heutigen Zahlen."
+msgid "You borrowed from a loan shark. Pay it back at a loan shark in the same region before it's due. Once a loan is late, the bar fills: green, then amber, then red. The fuller it is, the likelier the sharks threaten Itanema at night. Fake Skin, a nari gel, hides Sinoi for a few nights, but it makes them angrier. Tap the card for every loan shark, and to ask one for more time."
+msgstr "Du hast dir bei einem Kredithai Geld geliehen. Zahl es vor der Frist bei einem Kredithai derselben Region zurück. Ist ein Kredit überfällig, füllt sich der Balken: grün, dann gelb, dann rot. Je voller er ist, desto eher bedrohen die Kredithaie nachts Itanema. Falsche Haut, ein Nari-Gel, versteckt Sinoi ein paar Nächte, macht sie aber wütender. Tipp die Karte an für alle Kredithaie und um einen um Aufschub zu bitten."
+
+#: scripts/ui/explainers.gd
+#: scripts/ui/shark_status.gd
+msgid "Ask for more time"
+msgstr "Um Aufschub bitten"
+
+#: scripts/ui/explainers.gd
+msgid "Sinoi can't write, so he draws a plea and sends it by Winga mail, from any Forway embassy. The farther the shark, the longer the answer takes. The sharks are patient at first, but each time they say yes the debt goes up more, and they say yes less often."
+msgstr "Sinoi kann nicht schreiben, also malt er eine Bitte und schickt sie mit Winga-Post, von jeder Botschaft Forways. Je weiter der Kredithai, desto länger dauert die Antwort. Anfangs sind sie geduldig, aber mit jedem Ja steigt die Schuld mehr, und sie sagen seltener ja."
 
 #: scripts/ui/explainers.gd
 msgid "Backpack"
@@ -3491,6 +3537,53 @@ msgstr "Aus"
 msgid "Link copied. Paste it in a message or a post."
 msgstr "Link kopiert. Füg ihn in eine Nachricht oder einen Beitrag ein."
 
+#: scripts/ui/shark_status.gd
+msgid "Loan sharks"
+msgstr "Kredithaie"
+
+#: scripts/ui/shark_status.gd
+msgid "X"
+msgstr "X"
+
+#: scripts/ui/shark_status.gd
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "%s's loan shark"
+msgstr "Der Kredithai von %s"
+
+#: scripts/ui/shark_status.gd
+msgid "Not met yet: borrow from him to be able to write to him."
+msgstr "Noch nicht getroffen: leih dir bei ihm etwas, um ihm schreiben zu können."
+
+#: scripts/ui/shark_status.gd
+msgid "Communicable"
+msgstr "Erreichbar"
+
+#: scripts/ui/shark_status.gd
+msgid "Nothing owed."
+msgstr "Nichts geschuldet."
+
+#: scripts/ui/shark_status.gd
+#, c-format
+msgid "Owed: %s"
+msgstr "Schuld: %s"
+
+#: scripts/ui/shark_status.gd
+#, c-format
+msgid "%d%% a day"
+msgstr "%d%% pro Tag"
+
+#: scripts/ui/shark_status.gd
+msgid "Due today."
+msgstr "Heute fällig."
+
+#: scripts/ui/shark_status.gd
+#, c-format
+msgid "Winga mail on its way: an answer in about %d day."
+msgid_plural "Winga mail on its way: an answer in about %d days."
+msgstr[0] "Winga-Post unterwegs: eine Antwort in etwa %d Tag."
+msgstr[1] "Winga-Post unterwegs: eine Antwort in etwa %d Tagen."
+
 #: scripts/ui/status_lights.gd
 msgid "AI"
 msgstr "KI"
@@ -3518,6 +3611,52 @@ msgstr "Fertig!"
 #: scripts/ui/ui_parts.gd
 msgid "Copy"
 msgstr "Kopieren"
+
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "Winga mail sent to %s."
+msgstr "Winga-Post an %s geschickt."
+
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "An answer should fly back in about %d day."
+msgid_plural "An answer should fly back in about %d days."
+msgstr[0] "Eine Antwort sollte in etwa %d Tag zurückfliegen."
+msgstr[1] "Eine Antwort sollte in etwa %d Tagen zurückfliegen."
+
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "%s said no."
+msgstr "%s hat nein gesagt."
+
+#: scripts/winga_mail_screen.gd
+msgid "The loan is due when it was."
+msgstr "Der Kredit ist fällig wie bisher."
+
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "%s gave Sinoi more time."
+msgstr "%s hat Sinoi mehr Zeit gegeben."
+
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "%d more day to pay."
+msgid_plural "%d more days to pay."
+msgstr[0] "%d Tag mehr zum Zahlen."
+msgstr[1] "%d Tage mehr zum Zahlen."
+
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "But the debt went up by %s."
+msgstr "Aber die Schuld ist um %s gestiegen."
+
+#: scripts/winga_mail_screen.gd
+msgid "Sinoi had already paid him."
+msgstr "Sinoi hatte schon bezahlt."
+
+#: scripts/winga_mail_screen.gd
+msgid "*scribble scribble*"
+msgstr "*kritzel kritzel*"
 
 #: scripts/world_map.gd
 #, c-format

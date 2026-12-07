@@ -552,6 +552,18 @@ msgid "The taking at night, then game over"
 msgstr "밤의 납치, 그리고 게임 오버"
 
 #: scripts/debug_menu.gd
+msgid "Winga mail: Sinoi asks a loan shark for more time"
+msgstr "Winga 편지: 시노이가 사채업자에게 시간을 부탁해요"
+
+#: scripts/debug_menu.gd
+msgid "Winga mail: the loan shark says yes"
+msgstr "Winga 편지: 사채업자의 대답은 좋아"
+
+#: scripts/debug_menu.gd
+msgid "Winga mail: the loan shark says no"
+msgstr "Winga 편지: 사채업자의 대답은 안 돼"
+
+#: scripts/debug_menu.gd
 #: scripts/game_over.gd
 msgid "Game over"
 msgstr "게임 오버"
@@ -1328,6 +1340,7 @@ msgstr "큰길"
 
 #: scripts/intro.gd
 #: scripts/itanema.gd
+#: scripts/winga_mail_screen.gd
 msgid "Skip"
 msgstr "건너뛰기"
 
@@ -1345,6 +1358,7 @@ msgstr "낚시할 시간이야."
 
 #: scripts/itanema.gd
 #: scripts/ui/road_event_card.gd
+#: scripts/winga_mail_screen.gd
 msgid "Go on"
 msgstr "계속"
 
@@ -1364,6 +1378,7 @@ msgid "Short of pearls? A Forway embassy can lend you the rest."
 msgstr "펄이 모자라요? 포웨이 대사관이 나머지를 빌려줄 수 있어요."
 
 #: scripts/itanema.gd
+#: scripts/winga_mail_screen.gd
 msgid "Winga mail for Sinoi"
 msgstr "시노이에게 온 윙가 편지"
 
@@ -1753,6 +1768,26 @@ msgstr "물고기 감각 +%d"
 #, c-format
 msgid "+%d%% market prices"
 msgstr "시장 가격 +%d%%"
+
+#: scripts/map/loans.gd
+msgid "He hasn't met this loan shark."
+msgstr "아직 이 사채업자를 만난 적이 없어요."
+
+#: scripts/map/loans.gd
+msgid "He owes this one nothing."
+msgstr "이 사람에게는 빚이 없어요."
+
+#: scripts/map/loans.gd
+msgid "Not now: they've threatened Itanema."
+msgstr "지금은 안 돼요: 이타네마를 협박했어요."
+
+#: scripts/map/loans.gd
+msgid "His Winga mail is on its way."
+msgstr "Winga 편지가 가는 중이에요."
+
+#: scripts/map/loans.gd
+msgid "Winga mail goes from a Forway embassy."
+msgstr "Winga 편지는 포웨이 대사관에서 보내요."
 
 #: scripts/map/market_counter.gd
 msgid "No room on the counter"
@@ -2228,12 +2263,14 @@ msgid "Owe Forway %s"
 msgstr "포웨이에 갚을 돈 %s"
 
 #: scripts/play_map.gd
+#: scripts/ui/shark_status.gd
 #, c-format
 msgid "Due in %d day."
 msgid_plural "Due in %d days."
 msgstr[0] "%d일 뒤 만기."
 
 #: scripts/play_map.gd
+#: scripts/ui/shark_status.gd
 #, c-format
 msgid "%d day late."
 msgid_plural "%d days late."
@@ -2998,8 +3035,17 @@ msgid "The loan sharks threatened Itanema. Pay back everything you owe before th
 msgstr "사채업자들이 이타네마를 협박했어요. 마지막 날 전에 빚진 것을 모두 갚아요. 아니면 그들이 그녀를 데려가요. 막대가 남은 날짜를 보여 줘요."
 
 #: scripts/ui/explainers.gd
-msgid "You borrowed from a loan shark. Pay it back at a loan shark in the same region before it's due. Once a loan is late, the bar fills: green, then amber, then red. The fuller it is, the likelier the sharks threaten Itanema at night. Fake Skin, a nari gel, hides Sinoi for a few nights, but it makes them angrier. Tap the card for today's numbers."
-msgstr "사채업자에게 돈을 빌렸어요. 기한 전에 같은 지역의 사채업자에게 갚아요. 대출이 늦어지면 막대가 차요: 초록, 주황, 그리고 빨강. 많이 찰수록 밤에 그들이 이타네마를 협박할 확률이 올라가요. 나리 젤인 페이크 스킨은 시노이를 며칠 밤 숨겨 주지만, 그들을 더 화나게 해요. 오늘 숫자를 보려면 카드를 눌러요."
+msgid "You borrowed from a loan shark. Pay it back at a loan shark in the same region before it's due. Once a loan is late, the bar fills: green, then amber, then red. The fuller it is, the likelier the sharks threaten Itanema at night. Fake Skin, a nari gel, hides Sinoi for a few nights, but it makes them angrier. Tap the card for every loan shark, and to ask one for more time."
+msgstr "사채업자에게 돈을 빌렸어요. 기한 전에 같은 지역의 사채업자에게 갚으세요. 대출이 늦어지면 막대가 차올라요: 초록, 주황, 빨강 순으로요. 많이 찰수록 밤에 사채업자들이 이타네마를 협박할 가능성이 커져요. 가짜 피부(나리 젤)는 시노이를 며칠 밤 숨겨 주지만 그들을 더 화나게 해요. 카드를 탭하면 모든 사채업자를 보고 시간을 부탁할 수 있어요."
+
+#: scripts/ui/explainers.gd
+#: scripts/ui/shark_status.gd
+msgid "Ask for more time"
+msgstr "시간 부탁하기"
+
+#: scripts/ui/explainers.gd
+msgid "Sinoi can't write, so he draws a plea and sends it by Winga mail, from any Forway embassy. The farther the shark, the longer the answer takes. The sharks are patient at first, but each time they say yes the debt goes up more, and they say yes less often."
+msgstr "시노이는 글을 못 써서, 부탁하는 그림을 그려 아무 포웨이 대사관에서나 Winga 편지로 보내요. 사채업자가 멀수록 답장이 늦어요. 처음엔 너그럽지만, 좋다고 할 때마다 빚이 더 늘고, 좋다고 하는 일도 줄어요."
 
 #: scripts/ui/explainers.gd
 msgid "Backpack"
@@ -3455,6 +3501,52 @@ msgstr "끔"
 msgid "Link copied. Paste it in a message or a post."
 msgstr "링크를 복사했어요. 메시지나 게시물에 붙여 넣으세요."
 
+#: scripts/ui/shark_status.gd
+msgid "Loan sharks"
+msgstr "사채업자"
+
+#: scripts/ui/shark_status.gd
+msgid "X"
+msgstr "X"
+
+#: scripts/ui/shark_status.gd
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "%s's loan shark"
+msgstr "%s의 사채업자"
+
+#: scripts/ui/shark_status.gd
+msgid "Not met yet: borrow from him to be able to write to him."
+msgstr "아직 만나지 않음: 그에게 빌리면 편지를 쓸 수 있어요."
+
+#: scripts/ui/shark_status.gd
+msgid "Communicable"
+msgstr "연락 가능"
+
+#: scripts/ui/shark_status.gd
+msgid "Nothing owed."
+msgstr "빚 없음."
+
+#: scripts/ui/shark_status.gd
+#, c-format
+msgid "Owed: %s"
+msgstr "빚: %s"
+
+#: scripts/ui/shark_status.gd
+#, c-format
+msgid "%d%% a day"
+msgstr "하루 %d%%"
+
+#: scripts/ui/shark_status.gd
+msgid "Due today."
+msgstr "오늘이 기한이에요."
+
+#: scripts/ui/shark_status.gd
+#, c-format
+msgid "Winga mail on its way: an answer in about %d day."
+msgid_plural "Winga mail on its way: an answer in about %d days."
+msgstr[0] "Winga 편지가 가는 중: 약 %d일 뒤에 답장."
+
 #: scripts/ui/status_lights.gd
 msgid "AI"
 msgstr "AI"
@@ -3482,6 +3574,50 @@ msgstr "완료!"
 #: scripts/ui/ui_parts.gd
 msgid "Copy"
 msgstr "복사"
+
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "Winga mail sent to %s."
+msgstr "%s에게 Winga 편지를 보냈어요."
+
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "An answer should fly back in about %d day."
+msgid_plural "An answer should fly back in about %d days."
+msgstr[0] "답장은 약 %d일 뒤에 날아와요."
+
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "%s said no."
+msgstr "%s가 안 된대요."
+
+#: scripts/winga_mail_screen.gd
+msgid "The loan is due when it was."
+msgstr "대출 기한은 그대로예요."
+
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "%s gave Sinoi more time."
+msgstr "%s가 시노이에게 시간을 더 줬어요."
+
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "%d more day to pay."
+msgid_plural "%d more days to pay."
+msgstr[0] "갚을 시간이 %d일 늘었어요."
+
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "But the debt went up by %s."
+msgstr "하지만 빚이 %s 늘었어요."
+
+#: scripts/winga_mail_screen.gd
+msgid "Sinoi had already paid him."
+msgstr "시노이는 이미 다 갚았어요."
+
+#: scripts/winga_mail_screen.gd
+msgid "*scribble scribble*"
+msgstr "*사각사각*"
 
 #: scripts/world_map.gd
 #, c-format
