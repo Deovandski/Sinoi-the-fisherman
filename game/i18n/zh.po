@@ -3410,6 +3410,15 @@ msgid "Got a %s."
 msgstr "得到了一个%s。"
 
 #: scripts/ui/road_event_card.gd
+#, c-format
+msgid "Caught a %s: %s, %.1f cm. +%d XP."
+msgstr "钓到了 %s：%s，%.1f 厘米。+%d 经验。"
+
+#: scripts/ui/road_event_card.gd
+msgid "No room in the backpack: it waits in the hand."
+msgstr "背包没地方了：它先放在手上。"
+
+#: scripts/ui/road_event_card.gd
 msgid "Sinoi will sleep at the merchants' campfire tonight."
 msgstr "西诺伊今晚会睡在商人的篝火旁。"
 
@@ -4942,6 +4951,14 @@ msgstr "乘浪而行"
 msgid "The boat rides a swell. Hold on the way down a wave to pick up speed; let go to fly off the crest. Land on the far side's downslope."
 msgstr "船随着涌浪起伏。顺着浪往下时按住来加速；松开就从浪尖飞出去。落在另一边的下坡上。"
 
+#. data/land_games.json: into_the_school.name (a land game: Sinoi off the line)
+msgid "Into the School"
+msgstr "冲进鱼群"
+
+#. data/land_games.json: into_the_school.hint (how to play it)
+msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."
+msgstr "鱼群从船边跃过。划过它们把跳起来的鱼捞进网里，填满进度条就能钓到大家伙。手指碰到带刺的之前要抬起来。"
+
 #. data/road_events.json: bandit_leftovers.title (an event on the road; kid friendly, plain words)
 msgid "A bandit camp, left behind"
 msgstr "被丢下的强盗营地"
@@ -5294,6 +5311,22 @@ msgstr "一条巨大的桑比在船边浮上来，直直盯着西诺伊。"
 #. data/road_events.json: giant_sanbi: a choice (a button)
 msgid "Stare back"
 msgstr "盯回去"
+
+#. data/road_events.json: passing_school.title (an event on the road; kid friendly, plain words)
+msgid "A huge school"
+msgstr "一大群鱼"
+
+#. data/road_events.json: passing_school.text (an event on the road; kid friendly, plain words)
+msgid "A huge school of fish streams past the boat. Sinoi grabs his rod: time for some action!"
+msgstr "一大群鱼从船边游过。Sinoi 抓起鱼竿：该大干一场了！"
+
+#. data/road_events.json: passing_school: a choice (a button)
+msgid "Cast into the school!"
+msgstr "往鱼群里抛竿！"
+
+#. data/road_events.json: passing_school: a choice (a button)
+msgid "Just watch"
+msgstr "看看就好"
 
 #. data/road_events.json: omens.tracks (a sign or a rumour on the road)
 msgid "Fresh tracks cross the road. Something big came this way."

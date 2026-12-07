@@ -3410,6 +3410,15 @@ msgid "Got a %s."
 msgstr "ได้%s"
 
 #: scripts/ui/road_event_card.gd
+#, c-format
+msgid "Caught a %s: %s, %.1f cm. +%d XP."
+msgstr "ได้ %s: %s, %.1f ซม. +%d XP"
+
+#: scripts/ui/road_event_card.gd
+msgid "No room in the backpack: it waits in the hand."
+msgstr "กระเป๋าเป้เต็ม: ถือไว้ในมือก่อน"
+
+#: scripts/ui/road_event_card.gd
 msgid "Sinoi will sleep at the merchants' campfire tonight."
 msgstr "คืนนี้ซีนอยจะนอนที่กองไฟของพ่อค้า"
 
@@ -4942,6 +4951,14 @@ msgstr "โต้คลื่น"
 msgid "The boat rides a swell. Hold on the way down a wave to pick up speed; let go to fly off the crest. Land on the far side's downslope."
 msgstr "เรือโต้คลื่นลูกใหญ่ กดค้างตอนลงคลื่นเพื่อเร่งความเร็ว ปล่อยเพื่อลอยออกจากยอดคลื่น ลงจอดบนทางลาดฝั่งตรงข้าม"
 
+#. data/land_games.json: into_the_school.name (a land game: Sinoi off the line)
+msgid "Into the School"
+msgstr "บุกฝูงปลา"
+
+#. data/land_games.json: into_the_school.hint (how to play it)
+msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."
+msgstr "ฝูงกระโดดผ่านข้างเรือ ลากนิ้วผ่านเพื่อตักตัวที่กระโดดลงสวิง แล้วเติมแถบให้เต็มเพื่อได้ตัวใหญ่ ยกนิ้วก่อนแตะตัวที่มีหนาม"
+
 #. data/road_events.json: bandit_leftovers.title (an event on the road; kid friendly, plain words)
 msgid "A bandit camp, left behind"
 msgstr "ค่ายโจรที่ถูกทิ้งไว้"
@@ -5294,6 +5311,22 @@ msgstr "ซันบียักษ์โผล่ขึ้นข้างเร
 #. data/road_events.json: giant_sanbi: a choice (a button)
 msgid "Stare back"
 msgstr "จ้องกลับ"
+
+#. data/road_events.json: passing_school.title (an event on the road; kid friendly, plain words)
+msgid "A huge school"
+msgstr "ฝูงใหญ่"
+
+#. data/road_events.json: passing_school.text (an event on the road; kid friendly, plain words)
+msgid "A huge school of fish streams past the boat. Sinoi grabs his rod: time for some action!"
+msgstr "ฝูงปลาขนาดใหญ่ว่ายผ่านข้างเรือ ซิโนยคว้าคันเบ็ด ได้เวลาลุยแล้ว!"
+
+#. data/road_events.json: passing_school: a choice (a button)
+msgid "Cast into the school!"
+msgstr "เหวี่ยงเข้าฝูง!"
+
+#. data/road_events.json: passing_school: a choice (a button)
+msgid "Just watch"
+msgstr "ดูเฉยๆ"
 
 #. data/road_events.json: omens.tracks (a sign or a rumour on the road)
 msgid "Fresh tracks cross the road. Something big came this way."

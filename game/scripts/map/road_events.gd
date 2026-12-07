@@ -80,9 +80,80 @@ static func leg_at(trip: Dictionary, i: int) -> Dictionary:
 	for leg in trip.get("legs", []):
 		var n := int(leg.circles)
 		if left < n:
-			return {"from": str(leg.from), "to": str(leg.to), "region": _region(str(leg.from), str(leg.to)), "k": left}
+			return {"from": str(leg.from), "to": str(leg.to), "region": _region(str(leg.from), str(leg.to)), "k": left, "n": n}
 		left -= n
 	return {}
+
+
+## The place circle `i` of `trip` is nearer: its leg's start for the first
+## half of the leg, its end after (issue #375: the fish there are the ones
+## a school brings past the boat).
+static func near_place(trip: Dictionary, i: int) -> String:
+	var leg := leg_at(trip, i)
+	if leg.is_empty():
+		return ""
+	return str(leg.from) if float(leg.k) < float(leg.n) / 2.0 else str(leg.to)
+
+
+## A fish from a school passing the boat near `place` (issue #375): one that
+## bites in the open ocean there by day this season, the bigger kinds the
+## likelier ('school' in road_events.json: each kind's chance is its bite
+## times its biggest size over the smallest one's, to the 'bigger' power).
+## Always an adult. {} if none bite there.
+static func school_fish(place: String, day: int, rng: RandomNumberGenerator) -> Dictionary:
+	var cfg: Dictionary = config().get("school", {})
+	var season := Seasons.of(day)
+	var pool := Trip.pool(str(cfg.get("water", "ocean")), false, place).filter(func(f): return Seasons.bite(season, f) > 0.0)
+	if pool.is_empty():
+		return {}
+	var smallest := INF
+	for f in pool:
+		smallest = minf(smallest, float((f.get("size_cm", [1, 1]) as Array)[1]))
+	var weights := []
+	var total := 0.0
+	for f in pool:
+		var big := float((f.get("size_cm", [1, 1]) as Array)[1]) / maxf(smallest, 1.0)
+		var w := float(f.get("bite", 1.0)) * Seasons.bite(season, f) * pow(big, float(cfg.get("bigger", 1.0)))
+		weights.append(w)
+		total += w
+	var roll := rng.randf() * total
+	for i in pool.size():
+		roll -= float(weights[i])
+		if roll < 0.0:
+			return pool[i]
+	return pool[-1]
+
+
+## Lands a fish from a passing school (issue #375): rolled as on a hot
+## streak ('school.streak' catches in a row), so bigger and finer than
+## usual, then counted like any catch (journal, achievements, XP) and put
+## in the backpack, or in its hand if there's no room. Returns the line
+## for the event card, or {} if no fish bite there.
+static func land_school_fish(save: Dictionary, place: String, rng: RandomNumberGenerator) -> Dictionary:
+	var play: Dictionary = save.play
+	var day := int(play.get("day", 1))
+	var fish := school_fish(place, day, rng)
+	if fish.is_empty():
+		return {}
+	var reward := CatchReward.roll(fish, int(config().get("school", {}).get("streak", 5)), 0.5, rng)
+	var data := {"fish": str(fish.id), "quality": int(reward.quality), "size_cm": float(reward.size_cm),
+		"value": Trip.catch_value(reward, false), "night": false, "place": place,
+		"caught_at": Time.get_datetime_string_from_system(true)}
+	var entry := {"fish": data.fish, "pearls": 0, "quality": data.quality, "size_cm": data.size_cm, "streak": 0,
+		"caught_at": data.caught_at, "day": day, "place": place, "night": false}
+	save.catches.append(entry)
+	Journal.record(save.journal, entry)
+	Achievements.caught(save, fish, false)
+	var xp := Skills.xp_for(fish, save)
+	Skills.add_xp(save, xp)
+	var bag := Bags.backpack(play)
+	var piece := bag.add_to_hand(str(fish.id), 0, data)
+	var cell := bag.first_fit(piece)
+	if cell.x >= 0:
+		bag.place(piece, cell)
+	play.backpack = bag.to_dict()
+	return {"what": "catch", "amount": 1, "name": FishCatalog.display_name(fish), "size_cm": float(reward.size_cm),
+		"quality": TranslationServer.translate(str(reward.quality_name)), "xp": xp, "packed": cell.x >= 0}
 
 
 static func _region(a: String, b: String) -> String:
@@ -142,7 +213,7 @@ static func encounters(start_day: int, trip: Dictionary, cut := 0.0) -> Array:
 
 ## Applies an event's effects to the save; returns what happened, for the
 ## screen to say: [{"what": "pearls" | "fish" | "tackle" | "xp" | "energy" |
-## "days" | "trinket" | "camp" | "egua" | "nothing", "amount": int, "name": String}].
+## "days" | "trinket" | "camp" | "egua" | "catch" | "nothing", "amount": int, "name": String}].
 ## A night lost ("days") and tonight's camp ("camp") are only reported: the
 ## journey screen sleeps them.
 static func apply(save: Dictionary, effects: Dictionary, rng: RandomNumberGenerator) -> Array:
@@ -206,6 +277,11 @@ static func apply(save: Dictionary, effects: Dictionary, rng: RandomNumberGenera
 		out.append({"what": "egua", "name": str(Egua.entry(str(effects.egua)).name)})
 	if str(effects.get("camp", "")) != "":
 		out.append({"what": "camp", "name": str(effects.camp)})
+	# A fish from a passing school (issue #375); the journey screen says
+	# where ('at': the place the boat is nearer).
+	if int(effects.get("catch", 0)) > 0:
+		var line := land_school_fish(save, str(effects.get("at", "")), rng)
+		out.append(line if not line.is_empty() else {"what": "nothing", "name": "fish"})
 	if int(effects.get("trinket", 0)) > 0:
 		var all := Roundies.trinkets()
 		if not all.is_empty():

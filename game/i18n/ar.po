@@ -3590,6 +3590,15 @@ msgid "Got a %s."
 msgstr "حصل على %s."
 
 #: scripts/ui/road_event_card.gd
+#, c-format
+msgid "Caught a %s: %s, %.1f cm. +%d XP."
+msgstr "اصطاد %s: %s، %.1f سم. +%d خبرة."
+
+#: scripts/ui/road_event_card.gd
+msgid "No room in the backpack: it waits in the hand."
+msgstr "لا مكان في حقيبة الظهر: تنتظر في اليد."
+
+#: scripts/ui/road_event_card.gd
 msgid "Sinoi will sleep at the merchants' campfire tonight."
 msgstr "سينام سينوي الليلة عند نار مخيّم التجار."
 
@@ -5137,6 +5146,14 @@ msgstr "اركب الموج"
 msgid "The boat rides a swell. Hold on the way down a wave to pick up speed; let go to fly off the crest. Land on the far side's downslope."
 msgstr "يركب القارب الموج. اضغط مطوّلًا وأنت تنزل الموجة لتزداد سرعتك؛ ارفع إصبعك لتطير من القمة. اهبط على المنحدر في الجهة الأخرى."
 
+#. data/land_games.json: into_the_school.name (a land game: Sinoi off the line)
+msgid "Into the School"
+msgstr "إلى السِّرب"
+
+#. data/land_games.json: into_the_school.hint (how to play it)
+msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."
+msgstr "يقفز السِّرب بجانب القارب. اسحب إصبعك عبره لتجرف القافزين بالشبكة، واملأ العدّاد لتصطاد واحدة كبيرة. ارفع إصبعك قبل أن يلمس واحدة شائكة."
+
 #. data/road_events.json: bandit_leftovers.title (an event on the road; kid friendly, plain words)
 msgid "A bandit camp, left behind"
 msgstr "مخيّم لصوص مهجور"
@@ -5489,6 +5506,22 @@ msgstr "سانبي عملاق يطفو بجانب القارب ويحدّق في
 #. data/road_events.json: giant_sanbi: a choice (a button)
 msgid "Stare back"
 msgstr "حدّق فيه أيضًا"
+
+#. data/road_events.json: passing_school.title (an event on the road; kid friendly, plain words)
+msgid "A huge school"
+msgstr "سِرب ضخم"
+
+#. data/road_events.json: passing_school.text (an event on the road; kid friendly, plain words)
+msgid "A huge school of fish streams past the boat. Sinoi grabs his rod: time for some action!"
+msgstr "سِرب ضخم من السمك يمر بجانب القارب. يمسك سينوي صنارته: حان وقت الإثارة!"
+
+#. data/road_events.json: passing_school: a choice (a button)
+msgid "Cast into the school!"
+msgstr "ارمِ في السِّرب!"
+
+#. data/road_events.json: passing_school: a choice (a button)
+msgid "Just watch"
+msgstr "تفرّج فقط"
 
 #. data/road_events.json: omens.tracks (a sign or a rumour on the road)
 msgid "Fresh tracks cross the road. Something big came this way."

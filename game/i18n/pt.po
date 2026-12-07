@@ -3446,6 +3446,15 @@ msgid "Got a %s."
 msgstr "Ganhou um %s."
 
 #: scripts/ui/road_event_card.gd
+#, c-format
+msgid "Caught a %s: %s, %.1f cm. +%d XP."
+msgstr "Pescou um %s: %s, %.1f cm. +%d XP."
+
+#: scripts/ui/road_event_card.gd
+msgid "No room in the backpack: it waits in the hand."
+msgstr "Sem espaço na mochila: fica na mão."
+
+#: scripts/ui/road_event_card.gd
 msgid "Sinoi will sleep at the merchants' campfire tonight."
 msgstr "Sinoi vai dormir na fogueira dos mercadores esta noite."
 
@@ -4981,6 +4990,14 @@ msgstr "Surfe a ondulação"
 msgid "The boat rides a swell. Hold on the way down a wave to pick up speed; let go to fly off the crest. Land on the far side's downslope."
 msgstr "O barco sobe e desce a ondulação. Segure na descida de uma onda para ganhar velocidade; solte para voar da crista. Aterrisse na descida do outro lado."
 
+#. data/land_games.json: into_the_school.name (a land game: Sinoi off the line)
+msgid "Into the School"
+msgstr "No Cardume"
+
+#. data/land_games.json: into_the_school.hint (how to play it)
+msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."
+msgstr "O cardume salta ao lado do barco. Deslize por ele para pegar os que saltam com a rede, e encha a barra para fisgar um grande. Levante o dedo antes de tocar num espinhoso."
+
 #. data/road_events.json: bandit_leftovers.title (an event on the road; kid friendly, plain words)
 msgid "A bandit camp, left behind"
 msgstr "Um acampamento de bandidos abandonado"
@@ -5333,6 +5350,22 @@ msgstr "Um Sanbi gigante emerge ao lado do barco e encara Sinoi."
 #. data/road_events.json: giant_sanbi: a choice (a button)
 msgid "Stare back"
 msgstr "Encarar de volta"
+
+#. data/road_events.json: passing_school.title (an event on the road; kid friendly, plain words)
+msgid "A huge school"
+msgstr "Um cardume enorme"
+
+#. data/road_events.json: passing_school.text (an event on the road; kid friendly, plain words)
+msgid "A huge school of fish streams past the boat. Sinoi grabs his rod: time for some action!"
+msgstr "Um cardume enorme passa ao lado do barco. Sinoi pega a vara: hora da ação!"
+
+#. data/road_events.json: passing_school: a choice (a button)
+msgid "Cast into the school!"
+msgstr "Lançar no cardume!"
+
+#. data/road_events.json: passing_school: a choice (a button)
+msgid "Just watch"
+msgstr "Só olhar"
 
 #. data/road_events.json: omens.tracks (a sign or a rumour on the road)
 msgid "Fresh tracks cross the road. Something big came this way."

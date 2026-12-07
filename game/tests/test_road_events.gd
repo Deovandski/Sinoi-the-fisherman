@@ -56,6 +56,7 @@ func _init() -> void:
 	_test_nights()
 	_test_effects()
 	_test_danger_sense()
+	_test_school()
 	if _failures == 0:
 		print("All road event tests passed.")
 	quit(1 if _failures > 0 else 0)
@@ -105,6 +106,44 @@ func _test_effects() -> void:
 	_check(int(save.play.energy) == 2, "and can come back")
 	lines = RoadEvents.apply(save, {"days": 1, "trinket": 1}, rng)
 	_check(lines.any(func(l): return l.what == "days") and not (save.play.trinkets as Dictionary).is_empty(), "a lost day is reported for the road to sleep; a trinket is added")
+
+
+## Issue #375: a huge school passes the boat (only on the water); won, Sinoi
+## lands a fish from where the boat is, bigger than a usual catch.
+func _test_school() -> void:
+	var e := RoadEvents.event("passing_school")
+	_check(not e.is_empty() and RoadEvents.is_good(e) and (e.regions as Array) == ["Sea & Islands"], "the school only passes boats, and it's no trouble")
+	_check(str(e.choices[0].get("play", "")) == "into_the_school" and int(e.choices[0].win.get("catch", 0)) == 1, "casting into it plays Into the School, and winning lands a fish")
+	var trip := Travel.find("Sanbi", "Triangle")
+	if not trip.is_empty():
+		var first := RoadEvents.near_place(trip, 0)
+		var last := RoadEvents.near_place(trip, int(trip.circles) - 1)
+		_check(first != last and [first, last].has(str(trip.legs[0].from)), "the fish come from the nearer port (%s, then %s)" % [first, last])
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 11
+	# Bigger kinds bite likelier: at Sanbi's ocean the Magatum (up to 200 cm)
+	# beats the Sabala (up to 45 cm), unlike at the dock.
+	var count := {}
+	for i in 400:
+		var f := RoadEvents.school_fish("Sanbi", 40, rng)
+		count[str(f.get("id", ""))] = int(count.get(str(f.get("id", "")), 0)) + 1
+	_check(int(count.get("magatum", 0)) > int(count.get("sabala", 0)) and not count.has("") and not count.keys().any(func(k): return str(k).begins_with("hash_")), "bigger kinds are likelier, no Hash fish by day (%s)" % str(count))
+	# Sizes are rolled as on a hot streak: well up the fish's range.
+	var save := _save_with_fish()
+	var before: int = Bags.backpack(save.play).pieces.size()
+	var caught: int = save.catches.size()
+	var sizes := 0.0
+	var tops := 0.0
+	for i in 20:
+		var line := RoadEvents.land_school_fish(save, "Sanbi", rng)
+		var fish := FishCatalog.entry(str(save.catches[-1].fish))
+		var r: Array = fish.size_cm
+		sizes += (float(line.size_cm) - float(r[0])) / (float(r[1]) - float(r[0]))
+		tops += 1.0
+	_check(sizes / tops > 0.6, "school fish run big: on average %.0f%% up their size range" % (100.0 * sizes / tops))
+	_check(save.catches.size() == caught + 20 and Bags.backpack(save.play).pieces.size() >= before, "each one counts as a catch and goes into the backpack (or its hand)")
+	var lines := RoadEvents.apply(save, {"catch": 1, "at": "Sanbi"}, rng)
+	_check(lines.size() == 1 and str(lines[0].what) == "catch" and str(lines[0].name) != "", "the effect says what he caught")
 
 
 func _test_danger_sense() -> void:

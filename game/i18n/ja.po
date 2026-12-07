@@ -3410,6 +3410,15 @@ msgid "Got a %s."
 msgstr "%sを手に入れた。"
 
 #: scripts/ui/road_event_card.gd
+#, c-format
+msgid "Caught a %s: %s, %.1f cm. +%d XP."
+msgstr "%s を釣った：%s、%.1f cm。+%d XP。"
+
+#: scripts/ui/road_event_card.gd
+msgid "No room in the backpack: it waits in the hand."
+msgstr "バックパックに空きがない：手に持っておく。"
+
+#: scripts/ui/road_event_card.gd
 msgid "Sinoi will sleep at the merchants' campfire tonight."
 msgstr "今夜シノイは商人たちのたき火で寝る。"
 
@@ -4942,6 +4951,14 @@ msgstr "ライド・ザ・スウェル"
 msgid "The boat rides a swell. Hold on the way down a wave to pick up speed; let go to fly off the crest. Land on the far side's downslope."
 msgstr "舟がうねりに乗る。波を下るときに長押しで加速、離すと波頭から飛び出す。向こう側の下り斜面に着地しよう。"
 
+#. data/land_games.json: into_the_school.name (a land game: Sinoi off the line)
+msgid "Into the School"
+msgstr "群れの中へ"
+
+#. data/land_games.json: into_the_school.hint (how to play it)
+msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."
+msgstr "群れが船のそばを跳ねていく。なぞって跳ねたのを網ですくい、メーターを満たせば大物が釣れる。トゲのあるのに触れる前に指を離そう。"
+
 #. data/road_events.json: bandit_leftovers.title (an event on the road; kid friendly, plain words)
 msgid "A bandit camp, left behind"
 msgstr "置き去りの山賊の野営地"
@@ -5294,6 +5311,22 @@ msgstr "巨大なサンビが舟のそばに浮かび上がり、シノイをじ
 #. data/road_events.json: giant_sanbi: a choice (a button)
 msgid "Stare back"
 msgstr "見つめ返す"
+
+#. data/road_events.json: passing_school.title (an event on the road; kid friendly, plain words)
+msgid "A huge school"
+msgstr "大きな群れ"
+
+#. data/road_events.json: passing_school.text (an event on the road; kid friendly, plain words)
+msgid "A huge school of fish streams past the boat. Sinoi grabs his rod: time for some action!"
+msgstr "魚の大群が船のそばを流れていく。シノイは竿をつかんだ：ひと暴れの時間だ！"
+
+#. data/road_events.json: passing_school: a choice (a button)
+msgid "Cast into the school!"
+msgstr "群れに投げ込め！"
+
+#. data/road_events.json: passing_school: a choice (a button)
+msgid "Just watch"
+msgstr "眺めるだけ"
 
 #. data/road_events.json: omens.tracks (a sign or a rumour on the road)
 msgid "Fresh tracks cross the road. Something big came this way."

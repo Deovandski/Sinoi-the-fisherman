@@ -158,6 +158,11 @@ func _line(l: Dictionary) -> Control:
 			return _label(tr_n("Lost %d day on the road.", "Lost %d days on the road.", n) % n, 7, bad)
 		"trinket":
 			return _label(tr("Got a %s.") % str(l.get("name", "")), 7, good)
+		"catch":   # a fish from a passing school (issue #375)
+			var caught := tr("Caught a %s: %s, %.1f cm. +%d XP.") % [str(l.get("name", "")), str(l.get("quality", "")), float(l.get("size_cm", 0.0)), int(l.get("xp", 0))]
+			if not bool(l.get("packed", true)):
+				caught += " " + tr("No room in the backpack: it waits in the hand.")
+			return _label(caught, 7, good)
 		"camp":
 			return _label(tr("Sinoi will sleep at the merchants' campfire tonight."), 7, good)
 		"egua":
