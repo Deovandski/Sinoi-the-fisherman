@@ -1933,6 +1933,7 @@ msgid "Easier fights."
 msgstr "Trận vật lộn dễ hơn."
 
 #: scripts/map/weather.gd
+#: scripts/play_map.gd
 #: scripts/ui/fish_popup.gd
 msgid "Hash fish"
 msgstr "Cá Hash"
@@ -2709,6 +2710,18 @@ msgstr "Phần lớn là cá trưởng thành"
 #: scripts/skills.gd
 msgid "Mixed ages"
 msgstr "Lẫn lộn tuổi"
+
+#: scripts/skills.gd
+msgid "Hash fish bite here more than in most places at night. Hifuna's poison spread this way."
+msgstr "Ban đêm, cá Hash cắn câu ở đây nhiều hơn hầu hết các nơi. Chất độc của Hifuna đã lan tới đây."
+
+#: scripts/skills.gd
+msgid "Hash fish seldom bite here. Hifuna is far away."
+msgstr "Cá Hash hiếm khi cắn câu ở đây. Hifuna ở xa."
+
+#: scripts/skills.gd
+msgid "Hash fish bite here at night about as often as anywhere."
+msgstr "Ban đêm, cá Hash cắn câu ở đây cũng như ở bất cứ đâu."
 
 #: scripts/skills.gd
 msgid "day and night"

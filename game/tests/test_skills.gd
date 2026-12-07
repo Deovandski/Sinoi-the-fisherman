@@ -26,6 +26,8 @@ func _init() -> void:
 	_check(Skills.spend(save, "barter") and is_equal_approx(Skills.market_bonus(save), 1.05), "a Bartering point: markets pay 5% more")
 	_check(is_equal_approx(Skills.loan_rate(save, 0.07), 0.06) and is_equal_approx(Skills.loan_rate(save, 0.01), 0.01), "and loans cost 1% less, never under 1%")
 	_check(Skills.forecast_days(save) == 0 and Skills.forecast(save, "Sanbi").is_empty(), "no Fish sense: no weather ahead")
+	# How often Hash fish bite at a place (issue #254) needs any Fish sense.
+	_check(Skills.hash_sense(save, "Sanbi") == "", "no Fish sense, no Hash sense")
 	_check(Skills.spend(save, "sense") and Skills.sensed(save) == ["karkoi"], "a Fish sense point: a sense for the first fish")
 	_check(Skills.forecast_days(save) == 1, "a Fish sense point: the weather one day ahead (issue #147)")
 	var ahead := Skills.forecast(save, "Sanbi")
@@ -61,6 +63,14 @@ func _init() -> void:
 	_check(all.contains("a point: +%d%%, -%d%%" % [roundi(Skills.barter_market() * 100.0), roundi(Skills.barter_loan() * 100.0)]), "the Bartering line uses skills.json")
 	screen.get("_box").free()
 	screen.free()
+
+	# Hash sense (issue #254): near Hifuna and on the sea east of it more,
+	# far south-west less, nothing where no Hash fish bites.
+	_check(Skills.hash_sense(save, "Sanbi") == "more" and Skills.hash_sense(save, "Tolerideme") == "more", "Hash sense: more by Hifuna and on the east sea (%s, %s)" % [Skills.hash_sense(save, "Sanbi"), Skills.hash_sense(save, "Tolerideme")])
+	_check(Skills.hash_sense(save, "SweetLake") == "less", "Hash sense: less far from Hifuna (%s)" % Skills.hash_sense(save, "SweetLake"))
+	_check(Skills.hash_sense(save, "Triangle") == "usual", "Hash sense: usual in between (%s)" % Skills.hash_sense(save, "Triangle"))
+	_check(Skills.hash_sense(save, "Aldemeri") == "", "Hash sense: nothing where nobody fishes")
+	_check(Skills.hash_text("more") != Skills.hash_text("less") and Skills.hash_text("usual") != Skills.hash_text("less"), "Hash sense: a sentence each")
 
 	# Energy after sleep follows the skill.
 	save.play.energy = 0

@@ -551,8 +551,8 @@ func _build_sinoi_row() -> void:
 
 ## The senses' rows (issue #305): the weather ahead after the eye (#147),
 ## then the fish Sinoi has a sense for by day and at night (#82), with
-## whether the school is mostly young or adult (#45). A fish opens its
-## pop-up (#290).
+## whether the school is mostly young or adult (#45), and at night how often
+## Hash fish bite here (#254). A fish opens its pop-up (#290).
 func _build_senses() -> void:
 	var save: Dictionary = SaveManager.data
 	var ahead := Skills.forecast(save, _selected)
@@ -573,6 +573,10 @@ func _build_senses() -> void:
 			var id := str(fish.id)
 			row.chip(FishCatalog.art(id, 12), {}, {"title": tr(str(fish.name)), "text": tr("Fish sense: %s") % Skills.describe(fish)},
 				func(): FishPopup.show_for(self, id, {"save": save, "place": _selected, "mark": 1, "reasons": []}))
+		var how := Skills.hash_sense(save, _selected) if t == "night" else ""
+		if how != "":
+			var look := {"mark": {"more": "up", "less": "down"}.get(how, "dot"), "tone": "orange" if how == "more" else ""}
+			row.chip(HudIcons.icon("hash"), look, {"title": tr("Hash fish"), "text": Skills.hash_text(how)})
 		if school:
 			var age := UiParts.small_label(Color("ffe08a"))
 			age.text = Skills.school_text(FishCatalog.school(_selected, today, t == "night"))

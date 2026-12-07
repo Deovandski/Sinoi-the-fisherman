@@ -1940,6 +1940,7 @@ msgid "Easier fights."
 msgstr "Peleas más fáciles."
 
 #: scripts/map/weather.gd
+#: scripts/play_map.gd
 #: scripts/ui/fish_popup.gd
 msgid "Hash fish"
 msgstr "Peces Hash"
@@ -2735,6 +2736,18 @@ msgstr "Casi todos adultos"
 #: scripts/skills.gd
 msgid "Mixed ages"
 msgstr "Edades mezcladas"
+
+#: scripts/skills.gd
+msgid "Hash fish bite here more than in most places at night. Hifuna's poison spread this way."
+msgstr "De noche, los peces Hash pican aquí más que en la mayoría de los sitios. El veneno de Hifuna se extendió hacia aquí."
+
+#: scripts/skills.gd
+msgid "Hash fish seldom bite here. Hifuna is far away."
+msgstr "Los peces Hash rara vez pican aquí. Hifuna queda lejos."
+
+#: scripts/skills.gd
+msgid "Hash fish bite here at night about as often as anywhere."
+msgstr "De noche, los peces Hash pican aquí más o menos como en cualquier sitio."
 
 #: scripts/skills.gd
 msgid "day and night"

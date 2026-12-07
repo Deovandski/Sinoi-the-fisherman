@@ -504,6 +504,19 @@ const PLACES := {
 		".p.....p.",
 		"ppp...ppp",
 	],
+	# A Hash fish (issue #254): green, lopsided, with teeth, for the Fish
+	# sense chip that tells how often they bite at a place.
+	"hash": [
+		".........",
+		"...ZZZ..Z",
+		"..ZeeeZZe",
+		".ZeZeeeeZ",
+		"ZeeeeeeeZ",
+		".ZCeCeeeZ",
+		"..ZZZeZZe",
+		".....ZZ.Z",
+		".........",
+	],
 	"trinket": [
 		"....Z....",
 		"...ZpZ...",
