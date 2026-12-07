@@ -69,19 +69,34 @@ func _init() -> void:
 	_check(_ids(Trip.pool("lake", true, "Flatland")).has("hash_fihi") and not _ids(Trip.pool("lake", true, "Tolerideme")).has("hash_fihi"), "the Hash Fihi stays in Lukewarm Lake")
 	var rng := RandomNumberGenerator.new()
 	# Hash fish: rarer the farther from Hifuna, most on the sea east of it (issue #254).
-	_check(Trip.hash_spread("Tolerideme", "lake") > Trip.hash_spread("SweetLake", "lake"), "a Hash fish bites more near Hifuna than in the far south-west")
-	_check(Trip.hash_spread("Tastyleaf", "shore") > Trip.hash_spread("Freeish", "river") and Trip.hash_spread("Sanbi", "ocean") > Trip.hash_spread("Sanbi", "lake"), "and more on the sea east of it")
-	_check(Trip.hash_spread("", "ocean") == 1.0 and Trip.hash_spread("Nowhere", "ocean") == 1.0, "an unknown place changes nothing")
+	# The Hash bands of the World Lore's waters (issue #254).
+	_check(Waters.band("Fuhrair", "lake") == 1 and Waters.band("Flatland", "lake") == 2, "Lukewarm Lake is band 1 at its north end, band 2 elsewhere")
+	_check(Waters.band("Tastyleaf", "shore") == 2 and Waters.band("Tolerideme", "lake") == 3 and Waters.band("Sanbi", "ocean") == 4 and Waters.band("SweetLake", "lake") == 5, "bands from the lore")
+	_check(Trip.hash_spread("Fuhrair", "lake") > Trip.hash_spread("Tastyleaf", "shore") and Trip.hash_spread("Tastyleaf", "shore") > Trip.hash_spread("Tolerideme", "lake") and Trip.hash_spread("Tolerideme", "lake") > Trip.hash_spread("Sanbi", "ocean") and Trip.hash_spread("Sanbi", "ocean") > Trip.hash_spread("SweetLake", "lake"), "a Hash fish bites less in each band down")
+	_check(Waters.band("Waterfall", "river") == 0 and Trip.hash_spread("Waterfall", "river") == 0.0, "no Hash fish in Fost Run")
+	var fost_rng := RandomNumberGenerator.new()
+	fost_rng.seed = 254
+	var fost_hash := 0
+	for i in 400:
+		if Trip.pick("river", true, fost_rng, "Waterfall").has("hash_of"):
+			fost_hash += 1
+	_check(fost_hash == 0, "a night at Waterfall never hooks a Hash fish (%d)" % fost_hash)
+	_check(Trip.hash_spread("", "ocean") == 1.0 and Trip.hash_spread("Nowhere", "ocean") == 1.0 and Trip.hash_spread("Sanbi", "lake") == 1.0, "an unknown place or water changes nothing")
+	var every_spot := true
+	for p in Travel.places():
+		for f in Travel.fishing(str(p.id)):
+			every_spot = every_spot and not Waters.water_at(str(p.id), str(f.kind)).is_empty()
+	_check(every_spot, "every fishing spot names its water")
 	var near_hash := 0
 	var far_hash := 0
 	var hrng := RandomNumberGenerator.new()
 	hrng.seed = 254
 	for i in 400:
-		if FishCatalog.entry(str(Trip.pick("ocean", true, hrng, "Sanbi").id)).has("hash_of"):
+		if FishCatalog.entry(str(Trip.pick("shore", true, hrng, "Tastyleaf").id)).has("hash_of"):
 			near_hash += 1
-		if FishCatalog.entry(str(Trip.pick("ocean", true, hrng, "Triangle").id)).has("hash_of"):
+		if FishCatalog.entry(str(Trip.pick("shore", true, hrng, "Sanbi").id)).has("hash_of"):
 			far_hash += 1
-	_check(near_hash > far_hash, "night at sea: more Hash bites off Sanbi than off Triangle (%d vs %d of 400)" % [near_hash, far_hash])
+	_check(near_hash > far_hash, "night on the shore: more Hash bites on Eastreach (Tastyleaf, band 2) than in Sanbi Bay (band 4) (%d vs %d of 400)" % [near_hash, far_hash])
 	rng.seed = 3
 	for i in 20:
 		_check(_ids(Trip.pool("ocean", false)).has(str(Trip.pick("ocean", false, rng).id)), "a pick comes from the pool")

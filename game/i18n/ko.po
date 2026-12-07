@@ -1933,6 +1933,7 @@ msgid "Easier fights."
 msgstr "싸움이 더 쉬워요."
 
 #: scripts/map/weather.gd
+#: scripts/play_map.gd
 #: scripts/ui/fish_popup.gd
 msgid "Hash fish"
 msgstr "해시 물고기"
@@ -2709,6 +2710,30 @@ msgstr "대부분 다 자란 물고기"
 #: scripts/skills.gd
 msgid "Mixed ages"
 msgstr "나이가 섞임"
+
+#: scripts/skills.gd
+msgid "No Hash fish here. The Fost stone in the water keeps them out."
+msgstr "여기엔 해시 물고기가 없어요. 물속의 포스트 스톤이 막아 줘요."
+
+#: scripts/skills.gd
+msgid "Hash fish bite here more than anywhere at night. Hifuna's poison leeched into this water."
+msgstr "밤에 여기서는 해시 물고기가 어디보다도 많이 물어요. 히푸나의 독이 이 물에 스며들었어요."
+
+#: scripts/skills.gd
+msgid "Hash fish often bite here at night. Hifuna's poison spread this way."
+msgstr "밤에 여기서는 해시 물고기가 자주 물어요. 히푸나의 독이 이쪽으로 퍼졌어요."
+
+#: scripts/skills.gd
+msgid "Hash fish sometimes bite here at night."
+msgstr "밤에 여기서는 해시 물고기가 가끔 물어요."
+
+#: scripts/skills.gd
+msgid "Hash fish rarely bite here."
+msgstr "여기서는 해시 물고기가 드물게 물어요."
+
+#: scripts/skills.gd
+msgid "Hash fish almost never bite here. Hifuna is far away."
+msgstr "여기서는 해시 물고기가 거의 물지 않아요. 히푸나는 멀어요."
 
 #: scripts/skills.gd
 msgid "day and night"

@@ -1940,6 +1940,7 @@ msgid "Easier fights."
 msgstr "आसान लड़ाइयाँ।"
 
 #: scripts/map/weather.gd
+#: scripts/play_map.gd
 #: scripts/ui/fish_popup.gd
 msgid "Hash fish"
 msgstr "हैश मछलियाँ"
@@ -2735,6 +2736,30 @@ msgstr "ज़्यादातर वयस्क"
 #: scripts/skills.gd
 msgid "Mixed ages"
 msgstr "मिली-जुली उम्र"
+
+#: scripts/skills.gd
+msgid "No Hash fish here. The Fost stone in the water keeps them out."
+msgstr "यहाँ हैश मछलियाँ नहीं हैं। पानी में फ़ॉस्ट स्टोन उन्हें दूर रखता है।"
+
+#: scripts/skills.gd
+msgid "Hash fish bite here more than anywhere at night. Hifuna's poison leeched into this water."
+msgstr "रात में यहाँ हैश मछलियाँ कहीं से भी ज़्यादा काटती हैं। हिफ़ूना का ज़हर इस पानी में रिस गया।"
+
+#: scripts/skills.gd
+msgid "Hash fish often bite here at night. Hifuna's poison spread this way."
+msgstr "रात में यहाँ हैश मछलियाँ अक्सर काटती हैं। हिफ़ूना का ज़हर इस ओर फैला है।"
+
+#: scripts/skills.gd
+msgid "Hash fish sometimes bite here at night."
+msgstr "रात में यहाँ हैश मछलियाँ कभी-कभी काटती हैं।"
+
+#: scripts/skills.gd
+msgid "Hash fish rarely bite here."
+msgstr "यहाँ हैश मछलियाँ कम ही काटती हैं।"
+
+#: scripts/skills.gd
+msgid "Hash fish almost never bite here. Hifuna is far away."
+msgstr "यहाँ हैश मछलियाँ लगभग कभी नहीं काटतीं। हिफ़ूना दूर है।"
 
 #: scripts/skills.gd
 msgid "day and night"

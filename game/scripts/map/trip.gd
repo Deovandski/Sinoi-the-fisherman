@@ -122,6 +122,9 @@ static func pick(kind: String, night: bool, rng: RandomNumberGenerator, place :=
 			w *= hash_spread(place, kind)   # rarer the farther from Hifuna (issue #254)
 		weights.append(w)
 		total += w
+	if total <= 0.0:   # nothing bites here (no Hash fish in Fost Run): any other fish of the water
+		var plain := pool(kind, night, place).filter(func(f): return not f.has("hash_of"))
+		return plain[rng.randi() % plain.size()] if not plain.is_empty() else fish[-1]
 	var roll := rng.randf() * total
 	for i in fish.size():
 		roll -= float(weights[i])
@@ -131,30 +134,10 @@ static func pick(kind: String, night: bool, rng: RandomNumberGenerator, place :=
 
 
 ## How much more (or less) often a Hash fish bites at `place` in water of
-## `kind` (issue #254; World Lore: Hifuna's radiation leeched into the ocean,
-## mostly east of it, and spread through the ecosystem, rarer the farther
-## away). 1 when the place isn't known. Numbers: fish.json rules.hash_spread.
+## `kind` (issue #254): the water's Hash band in the World Lore (Waters,
+## data/waters.json), 0 where none lives, 1 when the place isn't known.
 static func hash_spread(place: String, kind := "") -> float:
-	var r: Dictionary = FishCatalog.rules().get("hash_spread", {})
-	if r.is_empty() or place == "":
-		return 1.0
-	var from := Travel.place(str(r.get("from", "Hifuna")))
-	var here := Travel.place(place)
-	if from.is_empty() or here.is_empty():
-		return 1.0
-	var aspect := float(r.get("aspect", 1.0))
-	var far := 0.0
-	for p in Travel.places():
-		far = maxf(far, _map_distance(p, from, aspect))
-	var t := clampf(_map_distance(here, from, aspect) / maxf(far, 0.001), 0.0, 1.0)
-	var k := lerpf(float(r.get("near", 1.0)), float(r.get("far", 1.0)), t)
-	if kind in ["ocean", "shore"] and float(here.get("x", 0.0)) > float(from.get("x", 0.0)):
-		k *= float(r.get("east_sea", 1.0))
-	return k
-
-
-static func _map_distance(a: Dictionary, b: Dictionary, aspect: float) -> float:
-	return Vector2((float(a.get("x", 0.0)) - float(b.get("x", 0.0))) * aspect, float(a.get("y", 0.0)) - float(b.get("y", 0.0))).length()
+	return Waters.hash_factor(place, kind)
 
 
 ## Sets out: pays the fee and records the trip. Returns {"ok", "reason"}:

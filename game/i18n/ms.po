@@ -1933,6 +1933,7 @@ msgid "Easier fights."
 msgstr "Lawan lebih mudah."
 
 #: scripts/map/weather.gd
+#: scripts/play_map.gd
 #: scripts/ui/fish_popup.gd
 msgid "Hash fish"
 msgstr "Ikan Hash"
@@ -2709,6 +2710,30 @@ msgstr "Kebanyakan dewasa"
 #: scripts/skills.gd
 msgid "Mixed ages"
 msgstr "Umur bercampur"
+
+#: scripts/skills.gd
+msgid "No Hash fish here. The Fost stone in the water keeps them out."
+msgstr "Tiada ikan Hash di sini. Fost Stone dalam air menghalang mereka."
+
+#: scripts/skills.gd
+msgid "Hash fish bite here more than anywhere at night. Hifuna's poison leeched into this water."
+msgstr "Pada waktu malam, ikan Hash paling kerap memakan umpan di sini. Racun Hifuna meresap ke dalam air ini."
+
+#: scripts/skills.gd
+msgid "Hash fish often bite here at night. Hifuna's poison spread this way."
+msgstr "Pada waktu malam, ikan Hash kerap memakan umpan di sini. Racun Hifuna merebak ke arah sini."
+
+#: scripts/skills.gd
+msgid "Hash fish sometimes bite here at night."
+msgstr "Pada waktu malam, ikan Hash kadang-kadang memakan umpan di sini."
+
+#: scripts/skills.gd
+msgid "Hash fish rarely bite here."
+msgstr "Ikan Hash jarang memakan umpan di sini."
+
+#: scripts/skills.gd
+msgid "Hash fish almost never bite here. Hifuna is far away."
+msgstr "Ikan Hash hampir tidak pernah memakan umpan di sini. Hifuna jauh."
 
 #: scripts/skills.gd
 msgid "day and night"

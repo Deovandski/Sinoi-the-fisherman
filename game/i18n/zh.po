@@ -1933,6 +1933,7 @@ msgid "Easier fights."
 msgstr "搏斗更容易。"
 
 #: scripts/map/weather.gd
+#: scripts/play_map.gd
 #: scripts/ui/fish_popup.gd
 msgid "Hash fish"
 msgstr "哈什鱼"
@@ -2709,6 +2710,30 @@ msgstr "多是成鱼"
 #: scripts/skills.gd
 msgid "Mixed ages"
 msgstr "老少混杂"
+
+#: scripts/skills.gd
+msgid "No Hash fish here. The Fost stone in the water keeps them out."
+msgstr "这里没有哈什鱼。水里的福斯特石把它们挡在外面。"
+
+#: scripts/skills.gd
+msgid "Hash fish bite here more than anywhere at night. Hifuna's poison leeched into this water."
+msgstr "夜里，这里的哈什鱼咬钩比哪里都多。希富纳的毒渗进了这片水。"
+
+#: scripts/skills.gd
+msgid "Hash fish often bite here at night. Hifuna's poison spread this way."
+msgstr "夜里，哈什鱼常在这里咬钩。希富纳的毒扩散到了这边。"
+
+#: scripts/skills.gd
+msgid "Hash fish sometimes bite here at night."
+msgstr "夜里，哈什鱼有时会在这里咬钩。"
+
+#: scripts/skills.gd
+msgid "Hash fish rarely bite here."
+msgstr "哈什鱼很少在这里咬钩。"
+
+#: scripts/skills.gd
+msgid "Hash fish almost never bite here. Hifuna is far away."
+msgstr "哈什鱼几乎从不在这里咬钩。希富纳离这里很远。"
 
 #: scripts/skills.gd
 msgid "day and night"
