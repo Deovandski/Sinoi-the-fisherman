@@ -1,0 +1,58 @@
+{
+  "_about": "What tools/check_outbound.py --check holds the website and the game to (CI runs it). 'hosts': every outside site a link may go to, and the name PRIVACY.md must call it. 'calls': how many network requests ('request') and link-opening or share-sheet calls ('open') each file makes; when code changes a count, read the new code, then change the number here. Nothing may be loaded from another site at all.",
+  "root": "..",
+  "scan": [
+    "site",
+    "game/scripts",
+    "tools/web_postexport.py"
+  ],
+  "skip": [
+    "site/play"
+  ],
+  "own": [
+    "https://deovandski.github.io/Sinoi-the-fisherman/"
+  ],
+  "data": [
+    "game/data/credits.json"
+  ],
+  "policy": "PRIVACY.md",
+  "hosts": {
+    "github.com": "GitHub",
+    "docs.github.com": "GitHub",
+    "www.amazon.com": "Amazon",
+    "suno.com": "Suno",
+    "husbandoutworld.com": "husbandoutworld.com",
+    "deovandski.com": "deovandski.com",
+    "www.wizarddeosolutions.com": "wizarddeosolutions.com"
+  },
+  "calls": {
+    "site/debug/debug.js": {
+      "request": 2,
+      "note": "stats.json on this site: once, then three timed HEAD requests for Ping"
+    },
+    "site/lang.js": {
+      "open": 2,
+      "note": "moves between this site's own translated pages"
+    },
+    "site/share-page.js": {
+      "open": 1,
+      "note": "the device's share sheet with this page's address, on a press"
+    },
+    "game/scripts/credits.gd": {
+      "open": 3,
+      "note": "the one place the game opens a link (Credits.open_url): a new tab, Chrome from the installed app, or the system browser"
+    },
+    "game/scripts/main.gd": {
+      "request": 1,
+      "note": "the update check: this site's own index.service.worker.js"
+    },
+    "game/scripts/ui/share_link.gd": {
+      "open": 1,
+      "note": "the device's share sheet with the game's website, on a press"
+    },
+    "tools/web_postexport.py": {
+      "request": 1,
+      "note": "the offline worker's network-first fetch; it ignores anything outside play/"
+    }
+  }
+}

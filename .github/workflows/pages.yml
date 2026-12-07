@@ -8,9 +8,9 @@ name: Website and web build
 on:
   push:
     branches: [main]
-    paths: ["game/**", "site/**", "tools/**", "i18n/**", "PRIVACY.md", "AI-DISCLOSURE.md", ".github/workflows/pages.yml"]
+    paths: ["game/**", "site/**", "tools/**", "i18n/**", "PRIVACY.md", "AI-DISCLOSURE.md", ".github/workflows/**"]
   pull_request:
-    paths: ["game/**", "site/**", "tools/**", "i18n/**", "PRIVACY.md", "AI-DISCLOSURE.md", ".github/workflows/pages.yml"]
+    paths: ["game/**", "site/**", "tools/**", "i18n/**", "PRIVACY.md", "AI-DISCLOSURE.md", ".github/workflows/**"]
   workflow_dispatch:
 
 permissions:
@@ -23,39 +23,28 @@ concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: true
 
-env:
-  GODOT_VERSION: "4.7.2"
-
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0   # tools/version.py counts the merges since MAJOR.MINOR changed
 
+      # tools/godot.sha512 names the Godot version and the SHA-512 of its downloads: a new version is a new
+      # cache, and only a download that matches its checksum is ever installed (or cached).
       - name: Cache Godot and web templates
         id: godot-cache
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             ~/godot
-            ~/.local/share/godot/export_templates/${{ env.GODOT_VERSION }}.stable
-          key: godot-${{ env.GODOT_VERSION }}-web-v1
+            ~/.local/share/godot/export_templates
+          key: godot-${{ hashFiles('tools/godot.sha512') }}-web-v2
 
-      - name: Download Godot and web templates
+      - name: Download Godot and web templates, checked against tools/godot.sha512
         if: steps.godot-cache.outputs.cache-hit != 'true'
-        run: |
-          set -euo pipefail
-          mkdir -p ~/godot ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
-          base="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable"
-          curl -sSL -o /tmp/godot.zip "$base/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
-          unzip -q /tmp/godot.zip -d ~/godot
-          mv ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 ~/godot/godot
-          curl -sSL -o /tmp/templates.tpz "$base/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
-          unzip -q /tmp/templates.tpz 'templates/web_*' 'templates/version.txt' -d /tmp/t
-          mv /tmp/t/templates/* ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable/
-          rm -f /tmp/godot.zip /tmp/templates.tpz
+        run: python3 tools/get_godot.py --templates web
 
       - name: Import project
         run: ~/godot/godot --headless --path game --import
@@ -125,6 +114,12 @@ jobs:
           python3 tools/site_history.py --check
           python3 tools/game_pot.py --check
           python3 tools/ideas_log.py --check
+          # Nothing is loaded from another site, every outside link is named in PRIVACY.md, and the code that
+          # makes requests or opens links is as it was when last read (tools/outbound.json).
+          python3 tools/check_outbound.py --config tools/outbound.json --check
+          # Every GitHub Action is pinned to a commit, and the Godot checksum file is well formed.
+          python3 tools/pin_actions.py --check
+          python3 tools/get_godot.py --check
           # The game's 14 translations follow messages.pot, and their fonts have every character (issue #212).
           python3 tools/game_i18n.py build --check
           python3 tools/game_i18n.py status
@@ -206,10 +201,10 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
           du -sh site site/play
 
-      - uses: actions/configure-pages@v6
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
         if: github.event_name != 'pull_request'
 
-      - uses: actions/upload-pages-artifact@v5
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         if: github.event_name != 'pull_request'
         with:
           path: site
@@ -223,4 +218,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

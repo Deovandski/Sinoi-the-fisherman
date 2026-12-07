@@ -14,4 +14,11 @@ The `.gitignore` blocks the common file names, but it can't catch everything: ch
 
 If a secret is ever committed, treat it as leaked: rotate it first, then remove it from history.
 
+## What the builds and the pages trust
+
+- CI installs Godot only when the download matches a SHA-512 checksum kept in this repository (`tools/godot.sha512`), and every GitHub Action is pinned to a commit.
+- The website and the game load nothing from another site and send no request to one; CI fails if that changes (`tools/check_outbound.py`).
+
+Details are in [docs/BUILDING.md](docs/BUILDING.md#what-the-builds-trust).
+
 Copyright (c) 2026, Deovandski Skibinski Junior.

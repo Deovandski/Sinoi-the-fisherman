@@ -9,11 +9,13 @@ Sinoi the Fisherman collects no personal data. There are no accounts, no cookies
 - **Installed web app:** if you install the browser version or play it once, your browser keeps a copy of the game's files (the engine, game data, icons and an offline page, about 40 MB) so it can start with no signal. They're stored only on your device, never sent anywhere, and contain no personal data. The app only checks this website for a newer version of those files. Uninstalling the app or clearing this site's data removes them, along with the browser save.
 - When you **export** a save, the game writes a JSON file to the place you choose (or your downloads, or your clipboard). When you **import** one, it reads only the file you pick.
 - The Android app asks for no permissions.
-- Links to Amazon and GitHub open in your browser; those sites have their own privacy policies.
+- Links to Amazon, GitHub and the author's websites (husbandoutworld.com, deovandski.com and wizarddeosolutions.com) open in your browser; those sites have their own privacy policies.
 
 ## This website
 
 The site is hosted on GitHub Pages, so [GitHub](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement) sees your IP address when it sends you the pages. The site sets no cookies and runs no analytics.
+
+**Links.** Nothing on these pages is loaded from another website. The pages link to GitHub, Amazon, Suno, husbandoutworld.com and deovandski.com; one of them hears from your browser only if you press its link, and each has its own privacy policy.
 
 **Languages.** The site opens in your browser's language when a translation is ready. If you pick a language in Settings, your browser remembers that choice on your device (local storage). It's never sent anywhere; clearing this site's data forgets it.
 
@@ -29,7 +31,7 @@ If you install the app from Google Play, Google handles the download and may col
 
 Open an [issue on GitHub](https://github.com/Deovandski/Sinoi-the-fisherman/issues).
 
-Last updated November 26, 2026. Copyright (c) 2026, Deovandski Skibinski Junior.
+Last updated December 6, 2026. Copyright (c) 2026, Deovandski Skibinski Junior.
 
 <!-- This file is the one source of the privacy page: python3 tools/sync_site.py writes it into site/privacy.html
      ("One source" in CLAUDE.md). Website: https://deovandski.github.io/Sinoi-the-fisherman/privacy.html -->

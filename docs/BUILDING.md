@@ -10,7 +10,7 @@ One Godot 4.7 project (`game/`) builds both versions:
 
 ## Tools
 
-- [Godot 4.7.x](https://godotengine.org) standard build (not .NET), plus its export templates (Editor > Manage Export Templates > Download).
+- [Godot 4.7.x](https://godotengine.org) standard build (not .NET), plus its export templates (Editor > Manage Export Templates > Download). Or let `python3 tools/get_godot.py --templates web android` fetch the exact version CI uses into `~/godot` (Windows, macOS and Linux): it installs a download only when its SHA-512 matches `tools/godot.sha512` (see "What the builds trust" below).
 - For Android: OpenJDK 17 (e.g. Eclipse Temurin) and the Android SDK (Android Studio's SDK Manager: platform-tools, build-tools 35.0.1, platform 35 and 36, command-line tools). In Godot: Editor > Editor Settings > Export > Android, set the Java SDK and Android SDK paths.
 
 ## Run and test
@@ -98,6 +98,14 @@ cd site && python3 -m http.server 8000                             # open http:/
 ## Version numbers
 
 The version is MAJOR.MINOR.PATCH (0.2.41). People set MAJOR.MINOR in `game/project.godot` (`config/version`) and `game/export_presets.cfg` (`version/name`). The PATCH is never stored. `tools/version.py` counts the pull requests merged into main since MAJOR.MINOR last changed, and CI stamps the result into each build before exporting it. That covers the title screen, the debug page's `stats.json`, and the APK's version name and version code (MAJOR × 1,000,000 + MINOR × 10,000 + PATCH, so it always grows). Raising MAJOR or MINOR starts the count again at 0. A PR's build shows the number it would get, with `-pr`. CI needs the full git history for this (`fetch-depth: 0`). `python3 tools/version.py --check` fails if a patch number is ever written into the repo.
+
+## What the builds trust
+
+Nothing the website or the game does reaches another site by itself, and CI only runs tools it can check. Three checks keep that true (the outside-contacts review of 2026-12-06):
+
+- **Godot:** `python3 tools/get_godot.py` downloads the editor and the export templates from Godot's GitHub releases and installs a file only when its SHA-512 matches the line for it in `tools/godot.sha512`. A swapped, damaged or cut-off download stops the build and is deleted. Both workflows use it, and they cache what it installed under a key made from that file. The file is also the one place the Godot version is written (the stats page reads it from there). To change the version: `python3 tools/get_godot.py --pin 4.7.3-stable`, compare the new lines with the release's `SHA512-SUMS.txt` on GitHub, and commit the change. `sha512sum --check tools/godot.sha512` checks files you downloaded yourself.
+- **GitHub Actions:** every `uses:` in `.github/workflows/` names a commit, with the release in a comment (`actions/checkout@3d3c… # v7.0.1`). A tag like `@v7` can be moved to other code; a commit can't. `python3 tools/pin_actions.py --write` pins a newly added action, `--update` (with `--write`) moves them all to the newest release of the same major version, and CI runs `--check`. Run `--update` now and then: GitHub retires old Node versions and warns first.
+- **Outside contacts:** `python3 tools/check_outbound.py --config tools/outbound.json` lists every file the pages load from another site (none), every network request and link-opening call in `site/` and `game/scripts/`, and every outside site a link goes to. With `--check` (CI) it fails on anything not agreed in `tools/outbound.json`: a file loaded from another site, a link to a site that isn't listed there and named in `PRIVACY.md`, or a file whose number of requests or link-opening calls changed. It reads the source, not the exported engine in `site/play/`.
 
 ## Google Play achievements (later)
 

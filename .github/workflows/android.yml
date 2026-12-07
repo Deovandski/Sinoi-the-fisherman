@@ -9,50 +9,42 @@ name: Android debug build
 on:
   push:
     branches: [main]
-    paths: ["game/**", ".github/workflows/android.yml"]
+    paths: ["game/**", "tools/get_godot.py", "tools/godot.sha512", ".github/workflows/**"]
   pull_request:
-    paths: ["game/**", ".github/workflows/android.yml"]
+    paths: ["game/**", "tools/get_godot.py", "tools/godot.sha512", ".github/workflows/**"]
   workflow_dispatch:
 
 permissions:
   contents: read
 
-env:
-  GODOT_VERSION: "4.7.2"
-
 jobs:
   apk:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0   # tools/version.py counts the merges since MAJOR.MINOR changed
 
+      - name: Every GitHub Action is pinned to a commit
+        run: python3 tools/pin_actions.py --check
+
+      # tools/godot.sha512 names the Godot version and the SHA-512 of its downloads: a new version is a new
+      # cache, and only a download that matches its checksum is ever installed (or cached).
       - name: Cache Godot and Android templates
         id: godot-cache
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             ~/godot
-            ~/.local/share/godot/export_templates/${{ env.GODOT_VERSION }}.stable
-          key: godot-${{ env.GODOT_VERSION }}-android-v1
+            ~/.local/share/godot/export_templates
+          key: godot-${{ hashFiles('tools/godot.sha512') }}-android-v2
 
-      - name: Download Godot and Android templates
+      - name: Download Godot and Android templates, checked against tools/godot.sha512
         if: steps.godot-cache.outputs.cache-hit != 'true'
-        run: |
-          set -euo pipefail
-          mkdir -p ~/godot ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
-          base="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable"
-          curl -sSL -o /tmp/godot.zip "$base/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
-          unzip -q /tmp/godot.zip -d ~/godot
-          mv ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 ~/godot/godot
-          curl -sSL -o /tmp/templates.tpz "$base/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
-          unzip -q /tmp/templates.tpz 'templates/android_*' 'templates/version.txt' -d /tmp/t
-          mv /tmp/t/templates/* ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable/
-          rm -f /tmp/godot.zip /tmp/templates.tpz
+        run: python3 tools/get_godot.py --templates android
 
       - name: Set up Java 17
-        uses: actions/setup-java@v6
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: "17"
@@ -99,7 +91,7 @@ jobs:
           "$ANDROID_HOME/build-tools/35.0.1/aapt2" dump badging build/android/sinoi-the-fisherman-debug.apk \
             | grep -E "^package:|sdkVersion|targetSdkVersion|uses-permission|application-label:" || true
 
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: sinoi-the-fisherman-debug-apk
           path: build/android/sinoi-the-fisherman-debug.apk

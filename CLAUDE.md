@@ -33,6 +33,8 @@ Deovandski, 2026-12-06: "on the original repo owned by Deovandski, any changes p
 - **Never remove, rename or edit `site/google0c08003a2b869d98.html`:** it's the Google Search Console verification file. Google re-checks it, and removing it un-verifies the site.
 - **Music is Deo's, made with Suno** (issue #182): every track over a minute also plays from halfway as its alt (issue #342), so don't cut copies. His tracks go in `game/assets/music/<title>.ogg` as Ogg Vorbis (`ffmpeg -i <his file> -vn -c:a libvorbis -q:a 4 -ar 44100 -map_metadata -1 <title>.ogg`) with a line in `game/data/music.json` giving its title and vibes: `title` (main menu), `world` (map, market, loan sharks, inn, other menus), `day`, `night`, `inn`, or `any` (anywhere but the main menu), optionally narrowed to a place or season (`world_winter`, `night_sanbi_summer`). Set its light to `done` in `asset_status.json`. Never write or generate music to replace his.
 - Keep the support text and Amazon link (`https://www.amazon.com/dp/B0BT5XM4QC`) wherever the credits appear.
+- **Nothing reaches another site by itself** (the outside-contacts review of 2026-12-06): the website and the game load nothing from another site and send no request to one. Other sites are reached only when someone presses a link, and `PRIVACY.md` names every one of them. `python3 tools/check_outbound.py --config tools/outbound.json --check` (CI) fails on a file loaded from another site, on a link to a site that isn't in `tools/outbound.json` and named in `PRIVACY.md`, and when the number of requests or link-opening calls in a file changes. When it fails on your change: read the new code, then update `hosts` or `calls` in `tools/outbound.json` (and `PRIVACY.md` for a new site) in the same PR, and say so in the PR.
+- **Builds run only what's pinned** (same review): Godot is installed by `python3 tools/get_godot.py`, only when the download's SHA-512 matches `tools/godot.sha512`. That file is the one place the Godot version is written; change it with `--pin <version>` and compare the new lines with the release page. Every workflow action is pinned to a commit, with its release in a comment: after adding one run `python3 tools/pin_actions.py --write`, and `--update` moves them to newer releases of the same major version (CI runs `--check`). Never download a tool into CI without checking it against a checksum in the repo.
 
 ## Debug › Story and ready-made saves
 
@@ -210,6 +212,9 @@ python3 tools/game_i18n.py status                                       # the ga
 python3 tools/game_fonts.py                                             # after new translations: cut the Noto fonts to the characters used (needs fonttools)
 python3 tools/ideas_log.py                                              # the whole ideas log in date order; --check (CI)
 python3 tools/version.py                                                # the full version (MAJOR.MINOR + merges since); --check, --stamp (CI)
+python3 tools/get_godot.py --templates web                              # Godot and the web export templates, checked against tools/godot.sha512, into ~/godot (add ~/godot to PATH); --pin <version> changes the version
+python3 tools/check_outbound.py --config tools/outbound.json --check    # nothing loaded from or sent to another site, outside links named in PRIVACY.md (CI); without --check it prints the full list
+python3 tools/pin_actions.py --check                                    # every workflow action pinned to a commit (CI); --write pins new ones, --update finds newer releases
 python3 tools/i18n.py status                                            # translations: what's left (todo / apply / prune / build)
 ```
 

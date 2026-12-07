@@ -37,9 +37,10 @@
      "title": "What happens on every push to main",
      "steps": [
       {"kind": "start", "title": "Push to main", "text": "or a pull request: the same steps, without the deploy"},
-      {"icon": "📦", "title": "Download Godot", "text": "kept in a cache between runs"},
+      {"icon": "📦", "title": "Download Godot", "text": "only if it matches the checksum kept in the repo, then cached between runs", "code": "tools/get_godot.py"},
       {"icon": "🧪", "title": "Run every test", "text": "the test scripts, then whole scenes: every screen opens, back goes back, going to the background saves, a new game starts right, text fits in every language", "code": "game/tests/"},
       {"icon": "🔁", "title": "Check every copy against its source", "text": "shared page parts, game strings, translations, the ideas log", "code": "sync_site.py --check"},
+      {"icon": "🔒", "title": "Check what leaves the site", "text": "nothing loaded from another site, every outside link named in the privacy policy, every GitHub Action pinned to a commit", "code": "check_outbound.py --check"},
       {"icon": "🔢", "title": "Work out the version", "text": "MAJOR.MINOR plus the pull requests merged since", "code": "tools/version.py --stamp"},
       {"icon": "🎮", "title": "Export the web game", "text": "an installable app at /play/", "code": "godot --export-release Web"},
       {"icon": "📴", "title": "Fake deploy", "text": "a new page on the first visit, and offline still works", "code": "check_fresh_deploy.py"},
