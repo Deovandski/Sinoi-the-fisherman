@@ -410,6 +410,12 @@ msgstr "Una escolta. Posadas del camino a mitad de precio."
 msgid "An overturned cart, a cold fire, sacks torn open: bandits left in a hurry. Something big shifts behind the cart. It could be a trap."
 msgstr "Un carro volcado, una hoguera fría, sacos rotos: los bandidos se fueron con prisa. Algo grande se mueve detrás del carro. Podría ser una trampa."
 
+msgid "Anywhere but the main menu"
+msgstr "En cualquier sitio menos el menú principal"
+
+msgid "(anywhere)"
+msgstr "(cualquier sitio)"
+
 msgid "Aquamarine"
 msgstr "Aquamarine"
 
@@ -1097,6 +1103,9 @@ msgstr "Día"
 
 msgid "day and night"
 msgstr "día y noche"
+
+msgid "Day fishing"
+msgstr "Pesca de día"
 
 msgid "Deal"
 msgstr "Trato"
@@ -2339,11 +2348,17 @@ msgstr "¡Lo ha conseguido!"
 msgid "Magatum"
 msgstr "Magatum"
 
+msgid "Main menu"
+msgstr "Menú principal"
+
 msgid "main road"
 msgstr "camino principal"
 
 msgid "< Map"
 msgstr "< Mapa"
+
+msgid "Map and menus"
+msgstr "Mapa y menús"
 
 msgid "Market"
 msgstr "Mercado"
@@ -2462,6 +2477,9 @@ msgstr "Música"
 msgid "Music (loops)"
 msgstr "Música (en bucle)"
 
+msgid "Music groups"
+msgstr "Grupos de música"
+
 #. data/achievements.json: namesake.name
 msgid "Namesake"
 msgstr "Tocayo"
@@ -2505,6 +2523,9 @@ msgstr "Noche"
 
 msgid "Night falls"
 msgstr "Cae la noche"
+
+msgid "Night fishing"
+msgstr "Pesca de noche"
 
 #. data/achievements.json: night_shift.name
 msgid "Night Shift"
@@ -2581,6 +2602,9 @@ msgstr "Ninguna (el norte irradiado)"
 
 msgid "none yet"
 msgstr "ninguno aún"
+
+msgid "(none)"
+msgstr "(ninguna)"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: None of those today. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Non’o’dem’ today’"
@@ -3090,6 +3114,9 @@ msgstr "Ríos"
 #. data/places.json: Blood.water
 msgid "Rivers, mountain lakes"
 msgstr "Ríos, lagos de montaña"
+
+msgid "Road"
+msgstr "Camino"
 
 msgid "Road events: try them"
 msgstr "Sucesos en el camino: probarlos"

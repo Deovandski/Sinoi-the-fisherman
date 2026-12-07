@@ -410,6 +410,12 @@ msgstr "एक रक्षक। रास्ते की सराय आध�
 msgid "An overturned cart, a cold fire, sacks torn open: bandits left in a hurry. Something big shifts behind the cart. It could be a trap."
 msgstr "उलटी गाड़ी, ठंडी आग, फटी बोरियाँ: डाकू जल्दी में भागे हैं। गाड़ी के पीछे कुछ बड़ा हिल रहा है। यह जाल हो सकता है।"
 
+msgid "Anywhere but the main menu"
+msgstr "मुख्य मेनू को छोड़कर कहीं भी"
+
+msgid "(anywhere)"
+msgstr "(कहीं भी)"
+
 msgid "Aquamarine"
 msgstr "एक्वामरीन"
 
@@ -1097,6 +1103,9 @@ msgstr "दिन"
 
 msgid "day and night"
 msgstr "दिन और रात"
+
+msgid "Day fishing"
+msgstr "दिन में मछली पकड़ना"
 
 msgid "Deal"
 msgstr "सौदा"
@@ -2339,11 +2348,17 @@ msgstr "कर दिखाया!"
 msgid "Magatum"
 msgstr "मागाटुम"
 
+msgid "Main menu"
+msgstr "मुख्य मेनू"
+
 msgid "main road"
 msgstr "मुख्य सड़क"
 
 msgid "< Map"
 msgstr "< नक्शा"
+
+msgid "Map and menus"
+msgstr "नक्शा और मेनू"
 
 msgid "Market"
 msgstr "बाज़ार"
@@ -2462,6 +2477,9 @@ msgstr "संगीत"
 msgid "Music (loops)"
 msgstr "संगीत (दोहराव)"
 
+msgid "Music groups"
+msgstr "संगीत समूह"
+
 #. data/achievements.json: namesake.name
 msgid "Namesake"
 msgstr "हमनाम"
@@ -2505,6 +2523,9 @@ msgstr "रात"
 
 msgid "Night falls"
 msgstr "रात हो गई"
+
+msgid "Night fishing"
+msgstr "रात में मछली पकड़ना"
 
 #. data/achievements.json: night_shift.name
 msgid "Night Shift"
@@ -2581,6 +2602,9 @@ msgstr "कुछ नहीं (विकिरण वाला उत्तर)
 
 msgid "none yet"
 msgstr "अभी कोई नहीं"
+
+msgid "(none)"
+msgstr "(कोई नहीं)"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: None of those today. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Non’o’dem’ today’"
@@ -3090,6 +3114,9 @@ msgstr "नदियाँ"
 #. data/places.json: Blood.water
 msgid "Rivers, mountain lakes"
 msgstr "नदियाँ, पहाड़ी झीलें"
+
+msgid "Road"
+msgstr "रास्ता"
 
 msgid "Road events: try them"
 msgstr "रास्ते की घटनाएँ: आज़माएँ"

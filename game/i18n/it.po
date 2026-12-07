@@ -410,6 +410,12 @@ msgstr "Una scorta. Locande lungo la strada a metà prezzo."
 msgid "An overturned cart, a cold fire, sacks torn open: bandits left in a hurry. Something big shifts behind the cart. It could be a trap."
 msgstr "Un carro rovesciato, un fuoco spento, sacchi squarciati: i banditi se ne sono andati di fretta. Qualcosa di grosso si muove dietro il carro. Potrebbe essere una trappola."
 
+msgid "Anywhere but the main menu"
+msgstr "Ovunque tranne il menu principale"
+
+msgid "(anywhere)"
+msgstr "(ovunque)"
+
 msgid "Aquamarine"
 msgstr "Aquamarine"
 
@@ -1097,6 +1103,9 @@ msgstr "Giorno"
 
 msgid "day and night"
 msgstr "giorno e notte"
+
+msgid "Day fishing"
+msgstr "Pesca di giorno"
 
 msgid "Deal"
 msgstr "Affare"
@@ -2339,11 +2348,17 @@ msgstr "Ce l'ha fatta!"
 msgid "Magatum"
 msgstr "Magatum"
 
+msgid "Main menu"
+msgstr "Menu principale"
+
 msgid "main road"
 msgstr "strada principale"
 
 msgid "< Map"
 msgstr "< Mappa"
+
+msgid "Map and menus"
+msgstr "Mappa e menu"
 
 msgid "Market"
 msgstr "Mercato"
@@ -2462,6 +2477,9 @@ msgstr "Musica"
 msgid "Music (loops)"
 msgstr "Musica (in loop)"
 
+msgid "Music groups"
+msgstr "Gruppi musicali"
+
 #. data/achievements.json: namesake.name
 msgid "Namesake"
 msgstr "Omonimo"
@@ -2505,6 +2523,9 @@ msgstr "Notte"
 
 msgid "Night falls"
 msgstr "Scende la notte"
+
+msgid "Night fishing"
+msgstr "Pesca di notte"
 
 #. data/achievements.json: night_shift.name
 msgid "Night Shift"
@@ -2581,6 +2602,9 @@ msgstr "Nessuna (il nord irradiato)"
 
 msgid "none yet"
 msgstr "ancora nessuno"
+
+msgid "(none)"
+msgstr "(nessuno)"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: None of those today. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Non’o’dem’ today’"
@@ -3090,6 +3114,9 @@ msgstr "Fiumi"
 #. data/places.json: Blood.water
 msgid "Rivers, mountain lakes"
 msgstr "Fiumi, laghi di montagna"
+
+msgid "Road"
+msgstr "Strada"
 
 msgid "Road events: try them"
 msgstr "Eventi in viaggio: provali"

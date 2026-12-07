@@ -408,6 +408,12 @@ msgstr "Có hộ tống. Quán trọ ven đường nửa giá."
 msgid "An overturned cart, a cold fire, sacks torn open: bandits left in a hurry. Something big shifts behind the cart. It could be a trap."
 msgstr "Một chiếc xe bị lật, đống lửa đã nguội, bao tải rách tung: bọn cướp bỏ đi vội vàng. Có gì đó to lớn cựa quậy sau xe. Có thể là cái bẫy."
 
+msgid "Anywhere but the main menu"
+msgstr "Mọi nơi trừ menu chính"
+
+msgid "(anywhere)"
+msgstr "(mọi nơi)"
+
 msgid "Aquamarine"
 msgstr "Aquamarine"
 
@@ -1072,6 +1078,9 @@ msgstr "Ngày"
 
 msgid "day and night"
 msgstr "ngày và đêm"
+
+msgid "Day fishing"
+msgstr "Câu cá ban ngày"
 
 msgid "Deal"
 msgstr "Chốt"
@@ -2305,11 +2314,17 @@ msgstr "Thành công!"
 msgid "Magatum"
 msgstr "Magatum"
 
+msgid "Main menu"
+msgstr "Menu chính"
+
 msgid "main road"
 msgstr "đường chính"
 
 msgid "< Map"
 msgstr "< Bản đồ"
+
+msgid "Map and menus"
+msgstr "Bản đồ và menu"
 
 msgid "Market"
 msgstr "Chợ"
@@ -2428,6 +2443,9 @@ msgstr "Nhạc"
 msgid "Music (loops)"
 msgstr "Nhạc (lặp)"
 
+msgid "Music groups"
+msgstr "Nhóm nhạc"
+
 #. data/achievements.json: namesake.name
 msgid "Namesake"
 msgstr "Trùng tên"
@@ -2471,6 +2489,9 @@ msgstr "Đêm"
 
 msgid "Night falls"
 msgstr "Màn đêm buông xuống"
+
+msgid "Night fishing"
+msgstr "Câu cá ban đêm"
 
 #. data/achievements.json: night_shift.name
 msgid "Night Shift"
@@ -2547,6 +2568,9 @@ msgstr "Không có (phương bắc nhiễm xạ)"
 
 msgid "none yet"
 msgstr "chưa có"
+
+msgid "(none)"
+msgstr "(không có)"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: None of those today. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Non’o’dem’ today’"
@@ -3054,6 +3078,9 @@ msgstr "Sông"
 #. data/places.json: Blood.water
 msgid "Rivers, mountain lakes"
 msgstr "Sông, hồ trên núi"
+
+msgid "Road"
+msgstr "Trên đường"
 
 msgid "Road events: try them"
 msgstr "Sự kiện trên đường: chơi thử"

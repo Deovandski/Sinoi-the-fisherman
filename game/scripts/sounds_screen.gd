@@ -110,9 +110,44 @@ func _ready() -> void:
 			_heading({"music": tr("Music (loops)"), "sfx": tr("Sound effects"), "blip": tr("Fight box (made in code)")}[kind])
 		_row(entry[1], kind)
 		keys.append(_key(kind, entry[1]))
+	if view != "sfx":
+		_groups()
 	var c := AssetStatus.counts(keys)
 	var names := _lights.labels
 	_note.text = tr("Tap to listen. %s %d · %s %d · %s %d") % [names.ai, c.ai, names.wip, c.wip, names.done, c.done]
+
+
+## After every track, each music group and the tracks that play in it (issue
+## #419): the main menu, the map and menus, day and night fishing, the inn,
+## the road, and any narrower group in music.json (a place or season), then
+## the "anywhere" tracks. Tracks a group gets from "anywhere" are marked so.
+func _groups() -> void:
+	_heading(tr("Music groups"))
+	var names := {
+		"title": tr("Main menu"), "world": tr("Map and menus"), "day": tr("Day fishing"),
+		"night": tr("Night fishing"), "inn": tr("Inn"), "road": tr("Road"), "any": tr("Anywhere but the main menu"),
+	}
+	var groups: Array = MusicCatalog.VIBES.duplicate()
+	var narrow := []
+	for t in MusicCatalog.all():
+		for v in MusicCatalog.data().tracks[t].get("vibes", []):
+			if not groups.has(v) and not narrow.has(v) and v != MusicCatalog.ANYWHERE:
+				narrow.append(v)
+	narrow.sort()
+	groups.append_array(narrow)
+	groups.append(MusicCatalog.ANYWHERE)
+	var anywhere := MusicCatalog.tagged(MusicCatalog.ANYWHERE)
+	for g in groups:
+		var label := str(names.get(g, g))
+		_list.add_child(UiParts.line("%s (%s)" % [label, g], 8, Color("f3e3b3")))
+		var list := MusicCatalog.tagged(g) if g == MusicCatalog.ANYWHERE else MusicCatalog.tracks(g)
+		if list.is_empty():
+			_list.add_child(UiParts.line("  " + tr("(none)"), 7, Color("8b9bb4")))
+		for t in list:
+			var line := "  " + MusicCatalog.title_of(t)
+			if g != MusicCatalog.ANYWHERE and anywhere.has(t) and not MusicCatalog.tagged(g).has(t):
+				line += " " + tr("(anywhere)")
+			_list.add_child(UiParts.line(line, 7, Color("c0cbdc")))
 
 
 func _heading(text: String) -> void:

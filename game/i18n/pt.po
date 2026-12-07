@@ -410,6 +410,12 @@ msgstr "Uma escolta. Pousadas da estrada pela metade do preço."
 msgid "An overturned cart, a cold fire, sacks torn open: bandits left in a hurry. Something big shifts behind the cart. It could be a trap."
 msgstr "Uma carroça virada, uma fogueira apagada, sacos rasgados: bandidos saíram com pressa. Algo grande se mexe atrás da carroça. Pode ser uma armadilha."
 
+msgid "Anywhere but the main menu"
+msgstr "Em qualquer lugar menos o menu principal"
+
+msgid "(anywhere)"
+msgstr "(qualquer lugar)"
+
 msgid "Aquamarine"
 msgstr "Aquamarine"
 
@@ -1097,6 +1103,9 @@ msgstr "Dia"
 
 msgid "day and night"
 msgstr "dia e noite"
+
+msgid "Day fishing"
+msgstr "Pesca de dia"
 
 msgid "Deal"
 msgstr "Negócio"
@@ -2339,11 +2348,17 @@ msgstr "Conseguiu!"
 msgid "Magatum"
 msgstr "Magatum"
 
+msgid "Main menu"
+msgstr "Menu principal"
+
 msgid "main road"
 msgstr "estrada principal"
 
 msgid "< Map"
 msgstr "< Mapa"
+
+msgid "Map and menus"
+msgstr "Mapa e menus"
 
 msgid "Market"
 msgstr "Mercado"
@@ -2462,6 +2477,9 @@ msgstr "Música"
 msgid "Music (loops)"
 msgstr "Música (em loop)"
 
+msgid "Music groups"
+msgstr "Grupos de música"
+
 #. data/achievements.json: namesake.name
 msgid "Namesake"
 msgstr "Xará"
@@ -2505,6 +2523,9 @@ msgstr "Noite"
 
 msgid "Night falls"
 msgstr "A noite cai"
+
+msgid "Night fishing"
+msgstr "Pesca à noite"
 
 #. data/achievements.json: night_shift.name
 msgid "Night Shift"
@@ -2581,6 +2602,9 @@ msgstr "Nenhuma (o norte irradiado)"
 
 msgid "none yet"
 msgstr "nenhum ainda"
+
+msgid "(none)"
+msgstr "(nenhuma)"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: None of those today. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Non’o’dem’ today’"
@@ -3090,6 +3114,9 @@ msgstr "Rios"
 #. data/places.json: Blood.water
 msgid "Rivers, mountain lakes"
 msgstr "Rios, lagos de montanha"
+
+msgid "Road"
+msgstr "Estrada"
 
 msgid "Road events: try them"
 msgstr "Eventos na estrada: testar"

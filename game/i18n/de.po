@@ -410,6 +410,12 @@ msgstr "Begleitschutz. Gasthäuser an der Straße zum halben Preis."
 msgid "An overturned cart, a cold fire, sacks torn open: bandits left in a hurry. Something big shifts behind the cart. It could be a trap."
 msgstr "Ein umgekippter Karren, ein kaltes Feuer, aufgerissene Säcke: Banditen sind in Eile abgehauen. Hinter dem Karren bewegt sich etwas Großes. Es könnte eine Falle sein."
 
+msgid "Anywhere but the main menu"
+msgstr "Überall außer im Hauptmenü"
+
+msgid "(anywhere)"
+msgstr "(überall)"
+
 msgid "Aquamarine"
 msgstr "Aquamarine"
 
@@ -1097,6 +1103,9 @@ msgstr "Tag"
 
 msgid "day and night"
 msgstr "Tag und Nacht"
+
+msgid "Day fishing"
+msgstr "Angeln am Tag"
 
 msgid "Deal"
 msgstr "Handel"
@@ -2339,11 +2348,17 @@ msgstr "Geschafft!"
 msgid "Magatum"
 msgstr "Magatum"
 
+msgid "Main menu"
+msgstr "Hauptmenü"
+
 msgid "main road"
 msgstr "Hauptstraße"
 
 msgid "< Map"
 msgstr "< Karte"
+
+msgid "Map and menus"
+msgstr "Karte und Menüs"
 
 msgid "Market"
 msgstr "Markt"
@@ -2462,6 +2477,9 @@ msgstr "Musik"
 msgid "Music (loops)"
 msgstr "Musik (Schleife)"
 
+msgid "Music groups"
+msgstr "Musikgruppen"
+
 #. data/achievements.json: namesake.name
 msgid "Namesake"
 msgstr "Namensvetter"
@@ -2505,6 +2523,9 @@ msgstr "Nacht"
 
 msgid "Night falls"
 msgstr "Die Nacht bricht herein"
+
+msgid "Night fishing"
+msgstr "Angeln bei Nacht"
 
 #. data/achievements.json: night_shift.name
 msgid "Night Shift"
@@ -2581,6 +2602,9 @@ msgstr "Keins (der verstrahlte Norden)"
 
 msgid "none yet"
 msgstr "noch keine"
+
+msgid "(none)"
+msgstr "(keine)"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: None of those today. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Non’o’dem’ today’"
@@ -3090,6 +3114,9 @@ msgstr "Flüsse"
 #. data/places.json: Blood.water
 msgid "Rivers, mountain lakes"
 msgstr "Flüsse, Bergseen"
+
+msgid "Road"
+msgstr "Unterwegs"
 
 msgid "Road events: try them"
 msgstr "Ereignisse unterwegs: ausprobieren"

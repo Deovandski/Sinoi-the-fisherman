@@ -462,6 +462,14 @@ msgstr ""
 msgid "An overturned cart, a cold fire, sacks torn open: bandits left in a hurry. Something big shifts behind the cart. It could be a trap."
 msgstr ""
 
+#: scripts/sounds_screen.gd
+msgid "Anywhere but the main menu"
+msgstr ""
+
+#: scripts/sounds_screen.gd
+msgid "(anywhere)"
+msgstr ""
+
 #: scripts/ui/money.gd
 msgid "Aquamarine"
 msgstr ""
@@ -1298,6 +1306,10 @@ msgstr ""
 
 #: scripts/skills.gd
 msgid "day and night"
+msgstr ""
+
+#: scripts/sounds_screen.gd
+msgid "Day fishing"
 msgstr ""
 
 #: scripts/ui/explainers.gd
@@ -2407,6 +2419,7 @@ msgstr ""
 
 #: scripts/journey_screen.gd
 #: scripts/play_map.gd
+#: scripts/sounds_screen.gd
 #: scripts/ui/explainers.gd
 msgid "Inn"
 msgstr ""
@@ -2803,6 +2816,10 @@ msgstr ""
 msgid "Magatum"
 msgstr ""
 
+#: scripts/sounds_screen.gd
+msgid "Main menu"
+msgstr ""
+
 #: scripts/inns_test.gd
 msgid "main road"
 msgstr ""
@@ -2817,6 +2834,10 @@ msgstr ""
 #: scripts/sinoi_screen.gd
 #: scripts/trip_screen.gd
 msgid "< Map"
+msgstr ""
+
+#: scripts/sounds_screen.gd
+msgid "Map and menus"
 msgstr ""
 
 #: scripts/play_map.gd
@@ -2970,6 +2991,10 @@ msgstr ""
 msgid "Music (loops)"
 msgstr ""
 
+#: scripts/sounds_screen.gd
+msgid "Music groups"
+msgstr ""
+
 #. data/achievements.json: namesake.name
 msgid "Namesake"
 msgstr ""
@@ -3025,6 +3050,10 @@ msgstr ""
 #: scripts/journey_screen.gd
 #: scripts/road_test.gd
 msgid "Night falls"
+msgstr ""
+
+#: scripts/sounds_screen.gd
+msgid "Night fishing"
 msgstr ""
 
 #. data/achievements.json: night_shift.name
@@ -3119,6 +3148,10 @@ msgstr ""
 
 #: scripts/ui/danger_bar.gd
 msgid "none yet"
+msgstr ""
+
+#: scripts/sounds_screen.gd
+msgid "(none)"
 msgstr ""
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: None of those today. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
@@ -3738,6 +3771,10 @@ msgstr ""
 
 #. data/places.json: Blood.water
 msgid "Rivers, mountain lakes"
+msgstr ""
+
+#: scripts/sounds_screen.gd
+msgid "Road"
 msgstr ""
 
 #: scripts/debug_menu.gd
