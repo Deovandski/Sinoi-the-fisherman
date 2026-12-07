@@ -64,6 +64,7 @@ func _step(delta: float, fingers: Dictionary) -> float:
 			pop(center(), tr("RUN!"), RED)
 			sfx("tock")
 	_read_spin(delta, fingers)
+	cue_turn = 0   # set again below when the cue names a way to spin (issue #413)
 	# The spin that counts: the way he should be reeling is positive.
 	var turn := spin * direction
 	var change := 0.0
@@ -113,6 +114,7 @@ func _step(delta: float, fingers: Dictionary) -> float:
 					cue = tr("Other way!")
 				else:
 					cue = tr("Spin clockwise") if direction > 0 else tr("Spin anticlockwise")
+					cue_turn = direction   # an arrow after the words (issue #413)
 			judge(0.0, delta)
 			change -= num("drain", 0.04) * delta
 		else:

@@ -20,6 +20,7 @@ func _init() -> void:
 	_test_tap_tempo()
 	_test_shake_rub()
 	_test_reel_spin()
+	_test_reel_spin_cue_arrow()
 	_test_session()
 	_test_difficulty()
 	if _failures == 0:
@@ -390,6 +391,22 @@ func _test_wake_trail() -> void:
 		for p in long.trail:
 			spread = maxf(spread, Vector2(p.x, p.y).distance_to(long.head))
 		_check(kept and spread > 20.0, "wake trail: the fish swims around inside the box (difficulty %d)" % int(d * 10))
+
+
+## Issue #413: "Spin clockwise" / "Spin anticlockwise" come with a turning
+## arrow the same way, and any other cue with none.
+func _test_reel_spin_cue_arrow() -> void:
+	var mode := FightCatalog.create("reel_spin", SIDE, {"seed": 10, "reel_min": 100.0, "reel_max": 100.0})
+	mode.step(DT, {})   # no finger: "Spin clockwise"
+	_check(mode.cue == tr("Spin clockwise") and mode.cue_turn == 1, "reel spin: 'Spin clockwise' has a clockwise arrow (%s, %d)" % [mode.cue, mode.cue_turn])
+	mode.direction = -1
+	mode.step(DT, {})
+	_check(mode.cue == tr("Spin anticlockwise") and mode.cue_turn == -1, "reel spin: 'Spin anticlockwise' has an anticlockwise arrow")
+	var a := 0.0
+	for f in 60:
+		a -= TAU * 1.5 * DT
+		mode.step(DT, {0: mode.center() + Vector2.from_angle(a) * 35.0})
+	_check(mode.cue_turn == 0, "reel spin: no arrow on other cues (%s)" % mode.cue)
 
 
 func _test_reel_spin() -> void:
