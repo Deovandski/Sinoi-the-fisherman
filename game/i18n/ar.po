@@ -1075,18 +1075,6 @@ msgstr "الوسط والحافة معًا!"
 msgid "Wrong"
 msgstr "خطأ"
 
-#: scripts/fight/modes/tire_it_out.gd
-msgid "It ran for open water!"
-msgstr "هربت إلى المياه المفتوحة!"
-
-#: scripts/fight/modes/tire_it_out.gd
-msgid "Turned back!"
-msgstr "استدارت!"
-
-#: scripts/fight/modes/tire_it_out.gd
-msgid "Too tired"
-msgstr "متعبة جدًا"
-
 #: scripts/fight/modes/twin_drift.gd
 msgid "Both squares!"
 msgstr "المربعان كلاهما!"
@@ -4132,14 +4120,6 @@ msgstr "لصوص السلطعون"
 msgid "Tap the crabs as they pop out of their holes, before they take a bite of your fish."
 msgstr "انقر السلطعونات وهي تخرج من جحورها، قبل أن تقضم سمكتك."
 
-#. data/fight_modes.json: tire_it_out.name
-msgid "Tire It Out"
-msgstr "أنهِكها"
-
-#. data/fight_modes.json: tire_it_out.hint
-msgid "The fish runs for open water at the top. Tap ahead of it to throw a pebble: a close splash turns it back. Throws cost stamina."
-msgstr "تهرب السمكة نحو المياه المفتوحة في الأعلى. انقر أمامها لترمي حصاة: رذاذ قريب يعيدها. الرمي يستهلك القدرة على التحمّل."
-
 #. data/places.json: Sanbi.water
 msgid "Sea, harbour"
 msgstr "بحر، ميناء"
@@ -5135,8 +5115,8 @@ msgid "Scare Them Off"
 msgstr "أخِفْها"
 
 #. data/land_games.json: scare_them_off.hint (how to play it)
-msgid "Something creeps toward the top. Tap ahead of it to throw a pebble: a close one turns it back. Throws cost stamina."
-msgstr "شيء يزحف نحو الأعلى. انقر أمامه لترمي حصاة: الرمية القريبة تعيده. الرميات تستهلك القوة."
+msgid "Wild beasts creep out round the camp. Tap each one before it snaps up a bite of the backpack."
+msgstr "وحوش برية تتسلل حول المخيّم. انقر على كل واحد قبل أن ينهش من حقيبة الظهر."
 
 #. data/land_games.json: duck_and_dodge.name (a land game: Sinoi off the line)
 msgid "Duck and Dodge"

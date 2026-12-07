@@ -1065,18 +1065,6 @@ msgstr "가운데와 가장자리를 동시에!"
 msgid "Wrong"
 msgstr "틀림"
 
-#: scripts/fight/modes/tire_it_out.gd
-msgid "It ran for open water!"
-msgstr "넓은 물로 도망쳤어요!"
-
-#: scripts/fight/modes/tire_it_out.gd
-msgid "Turned back!"
-msgstr "돌아왔다!"
-
-#: scripts/fight/modes/tire_it_out.gd
-msgid "Too tired"
-msgstr "너무 지쳤어요"
-
 #: scripts/fight/modes/twin_drift.gd
 msgid "Both squares!"
 msgstr "두 칸 모두!"
@@ -3952,14 +3940,6 @@ msgstr "게 도둑"
 msgid "Tap the crabs as they pop out of their holes, before they take a bite of your fish."
 msgstr "구멍에서 튀어나오는 게를 탭하세요. 물고기를 한입 뜯기 전에."
 
-#. data/fight_modes.json: tire_it_out.name
-msgid "Tire It Out"
-msgstr "지치게 하기"
-
-#. data/fight_modes.json: tire_it_out.hint
-msgid "The fish runs for open water at the top. Tap ahead of it to throw a pebble: a close splash turns it back. Throws cost stamina."
-msgstr "물고기는 위쪽 넓은 물로 달아나요. 앞쪽을 탭해서 조약돌을 던지세요: 가까이서 물보라가 튀면 되돌아가요. 던질 때마다 체력을 써요."
-
 #. data/places.json: Sanbi.water
 msgid "Sea, harbour"
 msgstr "바다, 항구"
@@ -4940,8 +4920,8 @@ msgid "Scare Them Off"
 msgstr "쫓아 버리기"
 
 #. data/land_games.json: scare_them_off.hint (how to play it)
-msgid "Something creeps toward the top. Tap ahead of it to throw a pebble: a close one turns it back. Throws cost stamina."
-msgstr "뭔가 위쪽으로 기어 와요. 그 앞을 눌러 조약돌을 던져요: 가까이 던지면 돌아가요. 던질 때마다 체력이 들어요."
+msgid "Wild beasts creep out round the camp. Tap each one before it snaps up a bite of the backpack."
+msgstr "야생 짐승들이 야영지 주위로 슬금슬금 기어 나와요. 배낭을 한 입 물기 전에 하나씩 탭하세요."
 
 #. data/land_games.json: duck_and_dodge.name (a land game: Sinoi off the line)
 msgid "Duck and Dodge"

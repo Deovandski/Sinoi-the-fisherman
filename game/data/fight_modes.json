@@ -277,17 +277,6 @@
 			"hint": "Tap the crabs as they pop out of their holes, before they take a bite of your fish.",
 			"gap": 0,
 			"tuning": {"spacing": [1.0, 0.5], "up": [1.4, 0.8], "reach": [12, 9], "fill": [0.07, 0.05], "drain": [0.07, 0.1]}
-		},
-		{
-			"id": "tire_it_out",
-			"name": "Tire It Out",
-			"script": "res://scripts/fight/modes/tire_it_out.gd",
-			"fingers": 1,
-			"kind": "tap",
-			"preview": {"warm": 2.5},
-			"hint": "The fish runs for open water at the top. Tap ahead of it to throw a pebble: a close splash turns it back. Throws cost stamina.",
-			"gap": 0,
-			"tuning": {"speed": [26, 38], "weave": [0.5, 0.75], "scare": [20, 16], "cost": [0.25, 0.3], "regen": [0.3, 0.26], "fill": [0.09, 0.07], "drain": [0.07, 0.1]}
 		}
 	]
 }

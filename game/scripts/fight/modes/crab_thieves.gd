@@ -103,6 +103,13 @@ func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
 		var h := hole(crab.hole)
 		var rise := clampf(crab.t / 0.15, 0.0, 1.0)
 		var body := h + Vector2(0, -2.0 * rise)
+		# A land game (Scare Them Off, issue #383) draws its beast instead,
+		# on a pale patch so the dark beast reads against the dark hole.
+		if hero != null:
+			canvas.draw_circle(body, 7.0, Color(0.9, 0.85, 0.7, 0.45))
+		if draw_hero(canvas, body):
+			progress_arc(canvas, h, 9.0, crab.up / num("up", 1.2), FAINT, 1.0)
+			continue
 		canvas.draw_circle(body, 4.0 + rise, Color("e43b44"))
 		for s in [-1.0, 1.0]:
 			canvas.draw_circle(body + Vector2(6.0 * s, -2.0), 2.0, Color("e43b44"))

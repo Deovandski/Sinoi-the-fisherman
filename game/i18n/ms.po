@@ -1065,18 +1065,6 @@ msgstr "Tengah dan tepi serentak!"
 msgid "Wrong"
 msgstr "Salah"
 
-#: scripts/fight/modes/tire_it_out.gd
-msgid "It ran for open water!"
-msgstr "Ia lari ke perairan terbuka!"
-
-#: scripts/fight/modes/tire_it_out.gd
-msgid "Turned back!"
-msgstr "Berpatah balik!"
-
-#: scripts/fight/modes/tire_it_out.gd
-msgid "Too tired"
-msgstr "Terlalu penat"
-
 #: scripts/fight/modes/twin_drift.gd
 msgid "Both squares!"
 msgstr "Kedua-dua petak!"
@@ -3952,14 +3940,6 @@ msgstr "Ketam Pencuri"
 msgid "Tap the crabs as they pop out of their holes, before they take a bite of your fish."
 msgstr "Ketik ketam bila ia muncul dari lubang, sebelum ia menggigit ikan kau."
 
-#. data/fight_modes.json: tire_it_out.name
-msgid "Tire It Out"
-msgstr "Penatkannya"
-
-#. data/fight_modes.json: tire_it_out.hint
-msgid "The fish runs for open water at the top. Tap ahead of it to throw a pebble: a close splash turns it back. Throws cost stamina."
-msgstr "Ikan lari ke perairan terbuka di atas. Ketik di depannya untuk membaling batu kecil: percikan dekat membuatnya berpatah balik. Membaling menggunakan stamina."
-
 #. data/places.json: Sanbi.water
 msgid "Sea, harbour"
 msgstr "Laut, pelabuhan"
@@ -4940,8 +4920,8 @@ msgid "Scare Them Off"
 msgstr "Halau mereka"
 
 #. data/land_games.json: scare_them_off.hint (how to play it)
-msgid "Something creeps toward the top. Tap ahead of it to throw a pebble: a close one turns it back. Throws cost stamina."
-msgstr "Sesuatu merayap ke atas. Ketik di depannya untuk membaling batu kecil: balingan yang dekat membuatnya berpatah balik. Balingan menggunakan stamina."
+msgid "Wild beasts creep out round the camp. Tap each one before it snaps up a bite of the backpack."
+msgstr "Binatang liar merayap keluar di sekeliling kem. Ketik setiap satu sebelum ia menggigit beg galas."
 
 #. data/land_games.json: duck_and_dodge.name (a land game: Sinoi off the line)
 msgid "Duck and Dodge"

@@ -1067,18 +1067,6 @@ msgstr "बीच और किनारा एक साथ!"
 msgid "Wrong"
 msgstr "ग़लत"
 
-#: scripts/fight/modes/tire_it_out.gd
-msgid "It ran for open water!"
-msgstr "वह खुले पानी की ओर भागी!"
-
-#: scripts/fight/modes/tire_it_out.gd
-msgid "Turned back!"
-msgstr "मुड़ गई!"
-
-#: scripts/fight/modes/tire_it_out.gd
-msgid "Too tired"
-msgstr "बहुत थकी"
-
 #: scripts/fight/modes/twin_drift.gd
 msgid "Both squares!"
 msgstr "दोनों खाने!"
@@ -3988,14 +3976,6 @@ msgstr "चोर केकड़े"
 msgid "Tap the crabs as they pop out of their holes, before they take a bite of your fish."
 msgstr "केकड़ों को टैप करें जब वे अपने बिलों से निकलें, इससे पहले कि आपकी मछली काट लें।"
 
-#. data/fight_modes.json: tire_it_out.name
-msgid "Tire It Out"
-msgstr "उसे थका दें"
-
-#. data/fight_modes.json: tire_it_out.hint
-msgid "The fish runs for open water at the top. Tap ahead of it to throw a pebble: a close splash turns it back. Throws cost stamina."
-msgstr "मछली ऊपर खुले पानी की ओर भागती है। उसके आगे टैप करके कंकड़ फेंकें: पास में छपाक उसे वापस मोड़ देता है। फेंकने में दम लगता है।"
-
 #. data/places.json: Sanbi.water
 msgid "Sea, harbour"
 msgstr "समुद्र, बंदरगाह"
@@ -4979,8 +4959,8 @@ msgid "Scare Them Off"
 msgstr "उन्हें भगाओ"
 
 #. data/land_games.json: scare_them_off.hint (how to play it)
-msgid "Something creeps toward the top. Tap ahead of it to throw a pebble: a close one turns it back. Throws cost stamina."
-msgstr "कुछ ऊपर की ओर रेंग रहा है। उसके आगे टैप करके कंकड़ फेंकें: पास का निशाना उसे वापस मोड़ देता है। फेंकने में ताक़त लगती है।"
+msgid "Wild beasts creep out round the camp. Tap each one before it snaps up a bite of the backpack."
+msgstr "जंगली जानवर डेरे के चारों ओर से रेंगकर निकलते हैं। हर एक पर टैप करें, इससे पहले कि वह बस्ते को काट ले।"
 
 #. data/land_games.json: duck_and_dodge.name (a land game: Sinoi off the line)
 msgid "Duck and Dodge"

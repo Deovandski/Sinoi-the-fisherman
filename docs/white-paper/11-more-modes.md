@@ -101,7 +101,7 @@ Twenty-four ideas, in four groups. The two Deo asked for come first. "Meter" say
 | 21 | **Knot Tying** (Deo's PaperPlane, PerfectEgg's "exact count") | Before a big cast, follow the path of a knot with a finger, then tap the exact number of wraps. A neat knot makes the line stronger for the fight. | 1 | Not a fight section: it sets the next fight's line strength | Before legendary fish |
 | 22 | **Sand Sift** (Deo's GoldPan) | Shake (or rub) to settle the sand, tilt to wash the top off, swirl gently: clams and pearls stay at the bottom. Too steep and they wash out. | 1 + motion | What's left at the end | Shore digging, a side activity (Freeish, Sanbi's beach) |
 | 23 | **Crab Thieves** (Deo's WhackAMole) | Crabs pop out of holes around the bait box; tap them before they steal the bait. | 1–2 | Each crab tapped fills | A waiting game while the bobber sits |
-| 24 | **Tire It Out** (Deo's DinoAmbush) | The fish runs on its own and dodges; you spend stamina throwing pebbles and splashes to turn it back towards the net. | 1 | The fish tiring fills; wasted throws drain stamina | A reversal: the fish is the runner |
+| 24 | ~~**Tire It Out**~~ (Deo's DinoAmbush; cut, #383) | The fish runs on its own and dodges; you spend stamina throwing pebbles and splashes to turn it back towards the net. | 1 | The fish tiring fills; wasted throws drain stamina | A reversal: the fish is the runner |
 
 ## Suggested order to prototype
 
@@ -141,9 +141,9 @@ Every new mode is in `game/data/fight_modes.json`, can be picked on the fight-bo
 | 21 | Knot Tying | Built (batch 4) as a fight section for now: trace the knot, then tap the exact number of wraps. Whether it becomes a step before legendary fish that sets the line's strength is still an open question below. #180: the wraps step (counting coils on the hook's shank) is gone, and the paths spin and squiggle more: a spiral, a figure of eight or a row of loops |
 | 22 | ~~Sand Sift~~ | Built (batch 4), cut after Deo's playtest (#180): the sifting, and what to keep, isn't easy to notice |
 | 23 | Crab Thieves | Built (batch 4): six holes round the bait box, up to two fingers. #180: the bait box in the middle is now the fish on the hook, and the crabs take bites of it |
-| 24 | Tire It Out | Built (batch 4): tap ahead of the fish to throw a pebble; a close splash turns it back to the net; throws cost stamina |
+| 24 | ~~Tire It Out~~ | Built (batch 4): tap ahead of the fish to throw a pebble; a close splash turns it back to the net; throws cost stamina. Cut after Deo's play testing (#383): "The play is more frustrating than fun, and it's more like a lossing game as the fish will always be able to slip by." Scare Them Off, the land game on its engine, moved to Crab Thieves' engine, with the Wozens popping out of the holes |
 
-Every chapter 11 mode still in (four were cut after playtests: Twin Lures, Leaping Catch, Sand Sift and the tap Leap Run) is playable on the fight-box test screen, with a Demo. None is in a fish's sections yet: which ones stay, and for which fish, comes from the playtests.
+Every chapter 11 mode still in (five were cut after playtests: Twin Lures, Leaping Catch, Sand Sift, the tap Leap Run and Tire It Out) is playable on the fight-box test screen, with a Demo. None is in a fish's sections yet: which ones stay, and for which fish, comes from the playtests.
 
 ## Open questions for Deovandski
 

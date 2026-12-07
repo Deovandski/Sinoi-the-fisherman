@@ -1065,18 +1065,6 @@ msgstr "ตรงกลางกับขอบพร้อมกัน!"
 msgid "Wrong"
 msgstr "ผิด"
 
-#: scripts/fight/modes/tire_it_out.gd
-msgid "It ran for open water!"
-msgstr "มันหนีไปน้ำโล่ง!"
-
-#: scripts/fight/modes/tire_it_out.gd
-msgid "Turned back!"
-msgstr "หันกลับแล้ว!"
-
-#: scripts/fight/modes/tire_it_out.gd
-msgid "Too tired"
-msgstr "เหนื่อยเกินไป"
-
 #: scripts/fight/modes/twin_drift.gd
 msgid "Both squares!"
 msgstr "ทั้งสองช่อง!"
@@ -3952,14 +3940,6 @@ msgstr "ปูขโมย"
 msgid "Tap the crabs as they pop out of their holes, before they take a bite of your fish."
 msgstr "แตะปูตอนที่มันโผล่ออกจากรู ก่อนที่มันจะงับปลาของคุณ"
 
-#. data/fight_modes.json: tire_it_out.name
-msgid "Tire It Out"
-msgstr "ทำให้มันหมดแรง"
-
-#. data/fight_modes.json: tire_it_out.hint
-msgid "The fish runs for open water at the top. Tap ahead of it to throw a pebble: a close splash turns it back. Throws cost stamina."
-msgstr "ปลาจะวิ่งหนีไปน้ำโล่งด้านบน แตะข้างหน้ามันเพื่อขว้างก้อนกรวด: น้ำกระเซ็นใกล้ ๆ จะทำให้มันหันกลับ การขว้างใช้ความอึด"
-
 #. data/places.json: Sanbi.water
 msgid "Sea, harbour"
 msgstr "ทะเล, ท่าเรือ"
@@ -4940,8 +4920,8 @@ msgid "Scare Them Off"
 msgstr "ไล่มันไป"
 
 #. data/land_games.json: scare_them_off.hint (how to play it)
-msgid "Something creeps toward the top. Tap ahead of it to throw a pebble: a close one turns it back. Throws cost stamina."
-msgstr "มีบางอย่างคืบขึ้นไปด้านบน แตะข้างหน้ามันเพื่อปาก้อนกรวด: ปาใกล้ๆ จะทำให้มันถอยกลับ การปาใช้แรง"
+msgid "Wild beasts creep out round the camp. Tap each one before it snaps up a bite of the backpack."
+msgstr "สัตว์ป่าย่องออกมารอบค่าย แตะทีละตัวก่อนมันจะงับกระเป๋าเป้"
 
 #. data/land_games.json: duck_and_dodge.name (a land game: Sinoi off the line)
 msgid "Duck and Dodge"
