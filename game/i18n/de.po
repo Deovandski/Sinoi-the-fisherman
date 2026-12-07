@@ -931,6 +931,10 @@ msgid "Combo!"
 msgstr "Kombo!"
 
 #: scripts/fight/modes/reel_spin.gd
+msgid "OTHER WAY!"
+msgstr "ANDERSRUM!"
+
+#: scripts/fight/modes/reel_spin.gd
 msgid "CRANK IT!"
 msgstr "KURBELN!"
 
@@ -967,12 +971,16 @@ msgid "Reeling"
 msgstr "Einholen"
 
 #: scripts/fight/modes/reel_spin.gd
+msgid "Other way!"
+msgstr "Andersrum!"
+
+#: scripts/fight/modes/reel_spin.gd
 msgid "Spin clockwise"
 msgstr "Im Uhrzeigersinn drehen"
 
 #: scripts/fight/modes/reel_spin.gd
-msgid "Other way!"
-msgstr "Andersrum!"
+msgid "Spin anticlockwise"
+msgstr "Gegen den Uhrzeigersinn drehen"
 
 #: scripts/fight/modes/reel_spin.gd
 msgid "Too fast!"
@@ -3801,8 +3809,8 @@ msgid "Reel Spin"
 msgstr "Rollendreh"
 
 #. data/fight_modes.json: reel_spin.hint
-msgid "Slide your finger clockwise around the disc to reel. When the fish runs, ease off or the line snaps. When it swims at you, crank fast!"
-msgstr "Zieh den Finger im Uhrzeigersinn um die Scheibe, um einzuholen. Wenn der Fisch flieht, lass locker, sonst reißt die Schnur. Schwimmt er auf dich zu, kurbel schnell!"
+msgid "Slide your finger around the disc the way the arrows go to reel. When the fish runs, the rim turns red: ease off or the line snaps. When it swims at you, crank fast!"
+msgstr "Zieh den Finger in Pfeilrichtung um die Scheibe, um einzuholen. Wenn der Fisch flieht, wird der Rand rot: nachlassen, sonst reißt die Schnur. Schwimmt er auf dich zu, kurbel schnell!"
 
 #. data/fight_modes.json: beat_notes.name
 msgid "Beat Notes"

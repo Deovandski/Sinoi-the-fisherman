@@ -929,6 +929,10 @@ msgid "Combo!"
 msgstr "Kombo!"
 
 #: scripts/fight/modes/reel_spin.gd
+msgid "OTHER WAY!"
+msgstr "ARAH LAIN!"
+
+#: scripts/fight/modes/reel_spin.gd
 msgid "CRANK IT!"
 msgstr "PUSING KUAT!"
 
@@ -965,12 +969,16 @@ msgid "Reeling"
 msgstr "Menggulung"
 
 #: scripts/fight/modes/reel_spin.gd
+msgid "Other way!"
+msgstr "Arah lain!"
+
+#: scripts/fight/modes/reel_spin.gd
 msgid "Spin clockwise"
 msgstr "Pusing ikut jam"
 
 #: scripts/fight/modes/reel_spin.gd
-msgid "Other way!"
-msgstr "Arah lain!"
+msgid "Spin anticlockwise"
+msgstr "Putar lawan jam"
 
 #: scripts/fight/modes/reel_spin.gd
 msgid "Too fast!"
@@ -3765,8 +3773,8 @@ msgid "Reel Spin"
 msgstr "Pusing Kekili"
 
 #. data/fight_modes.json: reel_spin.hint
-msgid "Slide your finger clockwise around the disc to reel. When the fish runs, ease off or the line snaps. When it swims at you, crank fast!"
-msgstr "Leret jari ikut arah jam mengelilingi cakera untuk menggulung. Bila ikan lari, longgarkan atau tali putus. Bila ia berenang ke arah kau, pusing laju!"
+msgid "Slide your finger around the disc the way the arrows go to reel. When the fish runs, the rim turns red: ease off or the line snaps. When it swims at you, crank fast!"
+msgstr "Leret jari mengelilingi cakera mengikut arah anak panah untuk menggulung. Bila ikan lari, bibir cakera jadi merah: kendurkan atau tali putus. Bila ia berenang ke arah anda, gulung laju!"
 
 #. data/fight_modes.json: beat_notes.name
 msgid "Beat Notes"

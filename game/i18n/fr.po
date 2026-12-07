@@ -931,6 +931,10 @@ msgid "Combo!"
 msgstr "Combo !"
 
 #: scripts/fight/modes/reel_spin.gd
+msgid "OTHER WAY!"
+msgstr "DANS L'AUTRE SENS !"
+
+#: scripts/fight/modes/reel_spin.gd
 msgid "CRANK IT!"
 msgstr "MOULINE !"
 
@@ -967,12 +971,16 @@ msgid "Reeling"
 msgstr "Moulinage"
 
 #: scripts/fight/modes/reel_spin.gd
+msgid "Other way!"
+msgstr "L'autre sens !"
+
+#: scripts/fight/modes/reel_spin.gd
 msgid "Spin clockwise"
 msgstr "Tourne dans le sens horaire"
 
 #: scripts/fight/modes/reel_spin.gd
-msgid "Other way!"
-msgstr "L'autre sens !"
+msgid "Spin anticlockwise"
+msgstr "Tourne dans le sens antihoraire"
 
 #: scripts/fight/modes/reel_spin.gd
 msgid "Too fast!"
@@ -3801,8 +3809,8 @@ msgid "Reel Spin"
 msgstr "Moulinet"
 
 #. data/fight_modes.json: reel_spin.hint
-msgid "Slide your finger clockwise around the disc to reel. When the fish runs, ease off or the line snaps. When it swims at you, crank fast!"
-msgstr "Fais glisser ton doigt dans le sens horaire autour du disque pour mouliner. Quand le poisson file, relâche ou la ligne casse. Quand il nage vers toi, mouline vite !"
+msgid "Slide your finger around the disc the way the arrows go to reel. When the fish runs, the rim turns red: ease off or the line snaps. When it swims at you, crank fast!"
+msgstr "Fais glisser ton doigt autour du disque dans le sens des flèches pour rembobiner. Quand le poisson file, le bord devient rouge : relâche ou la ligne casse. Quand il nage vers toi, mouline vite !"
 
 #. data/fight_modes.json: beat_notes.name
 msgid "Beat Notes"

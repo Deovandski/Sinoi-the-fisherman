@@ -10,13 +10,22 @@ extends FightMode
 ## Other times it turns and swims at the boat ("Crank it!"): the line goes
 ## slack, so spin fast to take it up. Fast spinning reels in quicker then
 ## and can't snap the line; too slow and the fish gains on the slack.
+##
+## Issue #379 (Deovandski, play testing): while the fish runs, the arrows
+## round the rim stop and the rim turns red ("let it go"), as it turns gold
+## for "Crank it!". At harder difficulties the reeling can turn
+## anticlockwise too, back and forth ('reverse' in fight_modes.json: the
+## chance a new stretch of reeling goes the other way; under 0 means never,
+## so easy fights only spin clockwise).
 
 var spin := 0.0          # smoothed turns per second, clockwise positive
 var tension := 0.0       # 0..1, snaps at 1
 var running := false
 var cranking := false     # the fish swims at the boat: spin fast
 var _phase_start := 0.0
-var _arrows := 0.0       # where the clockwise arrows are; they hurry while cranking
+var _arrows := 0.0       # where the arrows are; they hurry while cranking, stop on a run
+## Which way to reel: 1 clockwise, -1 anticlockwise (issue #379).
+var direction := 1
 var phase_end := 0.0
 var angle := -PI / 2.0   # handle angle
 var on_disc := false     # the finger is on the disc's track
@@ -31,13 +40,19 @@ func _start() -> void:
 
 
 func _step(delta: float, fingers: Dictionary) -> float:
-	_arrows += delta * (2.5 if cranking else 0.5)
+	if not running:
+		_arrows += delta * (2.5 if cranking else 0.5) * direction
 	if time >= phase_end:
 		_phase_start = time
 		if running or cranking:
 			running = false
 			cranking = false
 			phase_end = time + rng.randf_range(num("reel_min", 3.0), num("reel_max", 5.0))
+			# Harder fish turn: reel the other way now (issue #379).
+			if rng.randf() < num("reverse", 0.0):
+				direction = -direction
+				pop(center(), tr("OTHER WAY!"), GOLD)
+				sfx("tock")
 		elif rng.randf() < num("crank_chance", 0.4):
 			cranking = true
 			phase_end = time + rng.randf_range(num("crank_min", 1.5), num("crank_max_time", 2.0))
@@ -49,16 +64,18 @@ func _step(delta: float, fingers: Dictionary) -> float:
 			pop(center(), tr("RUN!"), RED)
 			sfx("tock")
 	_read_spin(delta, fingers)
+	# The spin that counts: the way he should be reeling is positive.
+	var turn := spin * direction
 	var change := 0.0
 	var low := num("band_low", 0.8)
 	var high := num("band_high", 2.2)
 	var limit := num("run_max", 0.35) if running else high
-	# A run gives a moment to let go before the tension climbs: the spin
+	# A run gives a moment to let go before the tension climbs: the turn
 	# reading needs about a third of a second to drop, and so do people.
 	var grace := running and time - _phase_start < num("run_grace", 0.5)
 	if cranking:
 		limit = INF
-	if spin > limit and not grace:
+	if turn > limit and not grace:
 		tension += num("tension_up", 1.2) * delta * (2.0 if running else 1.0)
 	else:
 		tension -= num("tension_down", 0.6) * delta
@@ -71,28 +88,31 @@ func _step(delta: float, fingers: Dictionary) -> float:
 		return -num("snap", 0.25)
 	if cranking:
 		var fast := num("crank_low", 2.0)
-		if spin >= fast:
+		if turn >= fast:
 			cue = tr("Cranking!")
 			judge(1.0, delta)
 			change += num("fill", 0.09) * num("crank_fill", 1.5) * delta
 		else:
 			cue = tr("Onto the disc!") if not on_disc and not fingers.is_empty() else tr("Faster!")
-			judge(clampf(spin / fast, 0.0, 1.0) * 0.5, delta)
+			judge(clampf(turn / fast, 0.0, 1.0) * 0.5, delta)
 			change -= num("drain", 0.04) * delta
 	elif running:
-		cue = tr("Ease off!") if spin > limit else tr("Let it run...")
-		judge(1.0 if spin <= limit else 0.0, delta)
-		change += num("drain", 0.04) * 0.25 * delta if spin <= limit else 0.0
+		cue = tr("Ease off!") if turn > limit else tr("Let it run...")
+		judge(1.0 if turn <= limit else 0.0, delta)
+		change += num("drain", 0.04) * 0.25 * delta if turn <= limit else 0.0
 	else:
-		if spin >= low and spin <= high:
+		if turn >= low and turn <= high:
 			cue = tr("Reeling")
 			judge(1.0, delta)
 			change += num("fill", 0.09) * delta
-		elif spin < low:
+		elif turn < low:
 			if not on_disc and not fingers.is_empty():
 				cue = tr("Onto the disc!")
 			else:
-				cue = tr("Spin clockwise") if spin >= -0.1 else tr("Other way!")
+				if turn < -0.1:
+					cue = tr("Other way!")
+				else:
+					cue = tr("Spin clockwise") if direction > 0 else tr("Spin anticlockwise")
 			judge(0.0, delta)
 			change -= num("drain", 0.04) * delta
 		else:
@@ -163,18 +183,36 @@ func _draw_pad(canvas: CanvasItem, shadow: bool) -> void:
 	for k in 4:
 		var a := angle + k * TAU / 4.0
 		canvas.draw_line(c + Vector2.from_angle(a) * (inner + 3.0), c + Vector2.from_angle(a) * (outer - 3.0), Color(1, 1, 1, 0.05), 1.0)
-	ring(canvas, c, outer, (GOLD if cranking else GREEN) if on_disc else BLUE, 2.0)
+	# The rim: red while the fish runs (let it go), gold while it swims at
+	# the boat (crank it), else green under the finger (issue #379).
+	var rim := BLUE
+	if running:
+		rim = RED
+	elif cranking:
+		rim = GOLD
+	elif on_disc:
+		rim = GREEN
+	ring(canvas, c, outer, rim, 2.0)
 	canvas.draw_circle(c, inner, Color(0.07, 0.54, 0.7, 0.55))
 	ring(canvas, c, inner, Color(1, 1, 1, 0.25))
 	var knob := c + Vector2.from_angle(angle) * (outer - 6.0)
 	canvas.draw_line(c + Vector2.from_angle(angle) * inner, knob, Color(1, 1, 1, 0.35), 2.0)
 	canvas.draw_circle(knob, 4.0, GOLD)
-	# Clockwise arrows just outside the rim.
+	# Arrows just outside the rim, the way to reel; still and red on a run.
 	for k in 3:
 		var a := -PI / 2.0 + k * TAU / 3.0 + _arrows
 		var tip := c + Vector2.from_angle(a) * (outer + 4.0)
-		var back := c + Vector2.from_angle(a - 0.18) * (outer + 4.0)
-		canvas.draw_line(back, tip, Color(GOLD, 0.8) if cranking else Color(1, 1, 1, 0.4), 1.0)
+		var back := c + Vector2.from_angle(a - 0.18 * direction) * (outer + 4.0)
+		var arrow := Color(1, 1, 1, 0.4)
+		if running:
+			arrow = Color(RED, 0.9)
+		elif cranking:
+			arrow = Color(GOLD, 0.8)
+		canvas.draw_line(back, tip, arrow, 1.0)
+		# A small head, so the way reads even when they stand still.
+		var side_dir := Vector2.from_angle(a - 0.18 * direction).direction_to(tip)
+		canvas.draw_line(tip, tip - side_dir.rotated(0.7) * 2.0, arrow, 1.0)
+		canvas.draw_line(tip, tip - side_dir.rotated(-0.7) * 2.0, arrow, 1.0)
 	# Speed meter (left) with the target band, tension meter (right).
 	var top := 3.0
 	var meter := Rect2(4, 8, 4, side - 16)
@@ -187,7 +225,7 @@ func _draw_pad(canvas: CanvasItem, shadow: bool) -> void:
 		high = top
 		band = Color(GOLD, 0.6)
 	canvas.draw_rect(Rect2(meter.position.x, meter.end.y - meter.size.y * high / top, meter.size.x, meter.size.y * (high - low) / top), band)
-	var y := meter.end.y - meter.size.y * clampf(spin / top, 0.0, 1.0)
+	var y := meter.end.y - meter.size.y * clampf(spin * direction / top, 0.0, 1.0)
 	canvas.draw_rect(Rect2(meter.position.x - 2, y - 1, meter.size.x + 4, 2), WHITE)
 	var t_meter := Rect2(side - 8, 8, 4, side - 16)
 	canvas.draw_rect(t_meter, Color(1, 1, 1, 0.12))
@@ -218,5 +256,5 @@ func autoplay(delta: float) -> Dictionary:
 		rate = num("crank_low", 2.0) * 1.4
 	elif running:
 		rate = 0.0
-	_bot_angle += rate * TAU * delta
+	_bot_angle += rate * TAU * delta * direction
 	return {"fingers": {0: center() + Vector2.from_angle(_bot_angle) * (inner_radius() + outer_radius()) / 2.0}}

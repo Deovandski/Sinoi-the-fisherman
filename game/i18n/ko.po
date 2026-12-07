@@ -929,6 +929,10 @@ msgid "Combo!"
 msgstr "콤보!"
 
 #: scripts/fight/modes/reel_spin.gd
+msgid "OTHER WAY!"
+msgstr "반대로!"
+
+#: scripts/fight/modes/reel_spin.gd
 msgid "CRANK IT!"
 msgstr "감아!"
 
@@ -965,12 +969,16 @@ msgid "Reeling"
 msgstr "감는 중"
 
 #: scripts/fight/modes/reel_spin.gd
+msgid "Other way!"
+msgstr "반대쪽!"
+
+#: scripts/fight/modes/reel_spin.gd
 msgid "Spin clockwise"
 msgstr "시계 방향으로 돌려요"
 
 #: scripts/fight/modes/reel_spin.gd
-msgid "Other way!"
-msgstr "반대쪽!"
+msgid "Spin anticlockwise"
+msgstr "시계 반대 방향으로 돌려요"
 
 #: scripts/fight/modes/reel_spin.gd
 msgid "Too fast!"
@@ -3765,8 +3773,8 @@ msgid "Reel Spin"
 msgstr "릴 스핀"
 
 #. data/fight_modes.json: reel_spin.hint
-msgid "Slide your finger clockwise around the disc to reel. When the fish runs, ease off or the line snaps. When it swims at you, crank fast!"
-msgstr "원판을 따라 손가락을 시계 방향으로 돌려 감아요. 물고기가 달아나면 늦추세요, 안 그러면 줄이 끊어져요. 다가오면 빨리 감아요!"
+msgid "Slide your finger around the disc the way the arrows go to reel. When the fish runs, the rim turns red: ease off or the line snaps. When it swims at you, crank fast!"
+msgstr "화살표 방향으로 원판 위에서 손가락을 돌려 감아요. 물고기가 도망치면 테두리가 빨개져요: 힘을 빼지 않으면 줄이 끊어져요. 물고기가 다가오면 빠르게 감아요!"
 
 #. data/fight_modes.json: beat_notes.name
 msgid "Beat Notes"

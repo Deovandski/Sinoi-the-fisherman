@@ -929,6 +929,10 @@ msgid "Combo!"
 msgstr "连击！"
 
 #: scripts/fight/modes/reel_spin.gd
+msgid "OTHER WAY!"
+msgstr "反过来！"
+
+#: scripts/fight/modes/reel_spin.gd
 msgid "CRANK IT!"
 msgstr "快摇！"
 
@@ -965,12 +969,16 @@ msgid "Reeling"
 msgstr "收线中"
 
 #: scripts/fight/modes/reel_spin.gd
+msgid "Other way!"
+msgstr "反方向！"
+
+#: scripts/fight/modes/reel_spin.gd
 msgid "Spin clockwise"
 msgstr "顺时针转"
 
 #: scripts/fight/modes/reel_spin.gd
-msgid "Other way!"
-msgstr "反方向！"
+msgid "Spin anticlockwise"
+msgstr "逆时针转"
 
 #: scripts/fight/modes/reel_spin.gd
 msgid "Too fast!"
@@ -3765,8 +3773,8 @@ msgid "Reel Spin"
 msgstr "旋转收线"
 
 #. data/fight_modes.json: reel_spin.hint
-msgid "Slide your finger clockwise around the disc to reel. When the fish runs, ease off or the line snaps. When it swims at you, crank fast!"
-msgstr "手指沿圆盘顺时针滑动来收线。鱼冲的时候放松，不然线会断。鱼朝你游过来时，赶快摇！"
+msgid "Slide your finger around the disc the way the arrows go to reel. When the fish runs, the rim turns red: ease off or the line snaps. When it swims at you, crank fast!"
+msgstr "手指顺着箭头的方向绕着圆盘滑动来收线。鱼逃跑时边缘变红：放松，不然线会断。鱼朝你游来时，快速猛摇！"
 
 #. data/fight_modes.json: beat_notes.name
 msgid "Beat Notes"

@@ -929,6 +929,10 @@ msgid "Combo!"
 msgstr "コンボ！"
 
 #: scripts/fight/modes/reel_spin.gd
+msgid "OTHER WAY!"
+msgstr "逆回し！"
+
+#: scripts/fight/modes/reel_spin.gd
 msgid "CRANK IT!"
 msgstr "巻け！"
 
@@ -965,12 +969,16 @@ msgid "Reeling"
 msgstr "巻き取り中"
 
 #: scripts/fight/modes/reel_spin.gd
+msgid "Other way!"
+msgstr "逆だ！"
+
+#: scripts/fight/modes/reel_spin.gd
 msgid "Spin clockwise"
 msgstr "時計回りに回せ"
 
 #: scripts/fight/modes/reel_spin.gd
-msgid "Other way!"
-msgstr "逆だ！"
+msgid "Spin anticlockwise"
+msgstr "反時計回りに回せ"
 
 #: scripts/fight/modes/reel_spin.gd
 msgid "Too fast!"
@@ -3765,8 +3773,8 @@ msgid "Reel Spin"
 msgstr "リールスピン"
 
 #. data/fight_modes.json: reel_spin.hint
-msgid "Slide your finger clockwise around the disc to reel. When the fish runs, ease off or the line snaps. When it swims at you, crank fast!"
-msgstr "指を円盤に沿って時計回りに滑らせて巻く。魚が走ったらゆるめないと糸が切れる。こっちへ泳いできたら、急いで巻け！"
+msgid "Slide your finger around the disc the way the arrows go to reel. When the fish runs, the rim turns red: ease off or the line snaps. When it swims at you, crank fast!"
+msgstr "矢印の向きに円盤の上で指をすべらせて巻く。魚が走ると縁が赤くなる：ゆるめないと糸が切れる。こっちへ泳いできたら、高速で巻け！"
 
 #. data/fight_modes.json: beat_notes.name
 msgid "Beat Notes"
