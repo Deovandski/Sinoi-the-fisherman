@@ -494,6 +494,9 @@ func _draw() -> void:
 	_draw_clock(bar)
 	if mode != null and _intro_left <= 0.0 and not switching():
 		FightMode.text(self, Vector2(size.x / 2.0, bar.end.y + 7.0), mode.cue, Color("f3e3b3"), 8)
+		if mode.cue_turn != 0 and mode.cue != "":   # a turning arrow right of the words (issue #413)
+			var half := ThemeDB.fallback_font.get_string_size(mode.cue, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x / 2.0
+			FightMode.turn_arrow(self, Vector2(roundf(size.x / 2.0 + half) + 7.5, bar.end.y + 7.0), mode.cue_turn, Color("f3e3b3"))
 
 
 ## The section's clock (issue #218): a thin line under the meter that runs

@@ -36,6 +36,9 @@ var difficulty := 0.5:
 var time := 0.0
 ## Short live instruction shown under the meter ("Faster!", "Lift!").
 var cue := ""
+## Which way the cue says to turn, drawn as a curved arrow right after its
+## text (issue #413): 1 clockwise, -1 anticlockwise, 0 none.
+var cue_turn := 0
 ## Sound names the host should play this frame ("tick", "tock", "hit", "miss").
 var sounds: Array[String] = []
 var rng := RandomNumberGenerator.new()
@@ -236,6 +239,19 @@ static func text(canvas: CanvasItem, at: Vector2, label: String, color: Color, s
 	var font := ThemeDB.fallback_font
 	var width := font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
 	canvas.draw_string(font, Vector2(roundf(at.x - width / 2.0), roundf(at.y + size / 2.0 - 1.0)), label, HORIZONTAL_ALIGNMENT_LEFT, -1, size, color)
+
+
+## A small curved arrow turning one way (issue #413): `turn` 1 clockwise,
+## -1 anticlockwise, round `at`.
+static func turn_arrow(canvas: CanvasItem, at: Vector2, turn: int, color: Color, radius := 3.5) -> void:
+	var sweep := TAU * 0.72 * signf(turn)
+	var start := -PI * 0.5 - sweep * 0.5
+	var end := start + sweep
+	canvas.draw_arc(at, radius, start, end, 14, color, 1.0)
+	var tip := at + Vector2(cos(end), sin(end)) * radius
+	var along := Vector2(-sin(end), cos(end)) * signf(turn)
+	var side_v := along.orthogonal() * 2.2
+	canvas.draw_colored_polygon(PackedVector2Array([tip + along * 2.5, tip + side_v, tip - side_v]), color)
 
 
 static func ring(canvas: CanvasItem, at: Vector2, radius: float, color: Color, width := 1.0) -> void:
