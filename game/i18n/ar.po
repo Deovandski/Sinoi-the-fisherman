@@ -1969,6 +1969,19 @@ msgid "Sell: %s"
 msgstr "بِع: %s"
 
 #: scripts/market_screen.gd
+msgid "Drag a fish here to throw it away"
+msgstr "اسحب سمكة إلى هنا لرميها"
+
+#: scripts/market_screen.gd
+msgid "Only fish can be thrown away"
+msgstr "لا يُرمى إلا السمك"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Threw away %s"
+msgstr "رُميت: %s"
+
+#: scripts/market_screen.gd
 #: scripts/ui/explainers.gd
 msgid "Rods"
 msgstr "الصنانير"
@@ -3300,6 +3313,14 @@ msgstr "حصة فورواي"
 #, c-format
 msgid "While Sinoi owes Forway, Forway takes %d%% of everything he sells, and it pays off the loan. The bar shows how much is paid. With something on the counter, the green part is what selling it would pay off."
 msgstr "ما دام سينوي مدينًا لفورواي، تأخذ فورواي %d%% من كل ما يبيعه، وهذا يسدد القرض. يُظهر الشريط ما سُدِّد. وإن كان على المنضدة شيء، فالجزء الأخضر هو ما يسدده بيعه."
+
+#: scripts/ui/explainers.gd
+msgid "Throw away"
+msgstr "رمي"
+
+#: scripts/ui/explainers.gd
+msgid "Drag one of Sinoi's fish onto the red square to throw it away for good: handy for fish no market here wants. Gear can't be thrown away."
+msgstr "اسحب إحدى سمكات سينوي إلى المربع الأحمر لترميها نهائيًا: مفيد للسمك الذي لا يريده أي سوق هنا. لا يمكن رمي العُدّة."
 
 #: scripts/ui/explainers.gd
 msgid "Drag a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."

@@ -1934,6 +1934,19 @@ msgid "Sell: %s"
 msgstr "ขาย: %s"
 
 #: scripts/market_screen.gd
+msgid "Drag a fish here to throw it away"
+msgstr "ลากปลามาที่นี่เพื่อทิ้ง"
+
+#: scripts/market_screen.gd
+msgid "Only fish can be thrown away"
+msgstr "ทิ้งได้แค่ปลา"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Threw away %s"
+msgstr "ทิ้ง %s แล้ว"
+
+#: scripts/market_screen.gd
 #: scripts/ui/explainers.gd
 msgid "Rods"
 msgstr "คันเบ็ด"
@@ -3145,6 +3158,14 @@ msgstr "ส่วนแบ่งของฟอร์เวย์"
 #, c-format
 msgid "While Sinoi owes Forway, Forway takes %d%% of everything he sells, and it pays off the loan. The bar shows how much is paid. With something on the counter, the green part is what selling it would pay off."
 msgstr "ตราบใดที่ซิโนยยังติดหนี้ฟอร์เวย์ ฟอร์เวย์จะหัก %d%% จากทุกอย่างที่เขาขาย เพื่อใช้หนี้ แถบแสดงว่าจ่ายไปเท่าไรแล้ว ถ้ามีของอยู่บนเคาน์เตอร์ ส่วนสีเขียวคือจำนวนที่การขายจะใช้หนี้ได้"
+
+#: scripts/ui/explainers.gd
+msgid "Throw away"
+msgstr "ทิ้ง"
+
+#: scripts/ui/explainers.gd
+msgid "Drag one of Sinoi's fish onto the red square to throw it away for good: handy for fish no market here wants. Gear can't be thrown away."
+msgstr "ลากปลาของซิโนยมาวางบนช่องสีแดงเพื่อทิ้งไปเลย เหมาะกับปลาที่ไม่มีตลาดไหนที่นี่รับซื้อ อุปกรณ์ทิ้งไม่ได้"
 
 #: scripts/ui/explainers.gd
 msgid "Drag a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."

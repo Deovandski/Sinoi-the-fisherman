@@ -1934,6 +1934,19 @@ msgid "Sell: %s"
 msgstr "卖出：%s"
 
 #: scripts/market_screen.gd
+msgid "Drag a fish here to throw it away"
+msgstr "把鱼拖到这里扔掉"
+
+#: scripts/market_screen.gd
+msgid "Only fish can be thrown away"
+msgstr "只能扔掉鱼"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Threw away %s"
+msgstr "扔掉了 %s"
+
+#: scripts/market_screen.gd
 #: scripts/ui/explainers.gd
 msgid "Rods"
 msgstr "鱼竿"
@@ -3145,6 +3158,14 @@ msgstr "福威的抽成"
 #, c-format
 msgid "While Sinoi owes Forway, Forway takes %d%% of everything he sells, and it pays off the loan. The bar shows how much is paid. With something on the counter, the green part is what selling it would pay off."
 msgstr "Sinoi 欠福威钱的时候，他卖的所有东西福威都要拿走 %d%%，用来还贷款。进度条显示已经还了多少。柜台上有东西时，绿色部分就是卖掉它能还掉的钱。"
+
+#: scripts/ui/explainers.gd
+msgid "Throw away"
+msgstr "扔掉"
+
+#: scripts/ui/explainers.gd
+msgid "Drag one of Sinoi's fish onto the red square to throw it away for good: handy for fish no market here wants. Gear can't be thrown away."
+msgstr "把 Sinoi 的一条鱼拖到红色方块上，就能永远扔掉它：这里的市场不收的鱼正好用得上。装备不能扔。"
 
 #: scripts/ui/explainers.gd
 msgid "Drag a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."

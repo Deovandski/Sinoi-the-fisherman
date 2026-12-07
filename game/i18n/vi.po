@@ -1934,6 +1934,19 @@ msgid "Sell: %s"
 msgstr "Bán: %s"
 
 #: scripts/market_screen.gd
+msgid "Drag a fish here to throw it away"
+msgstr "Kéo cá vào đây để vứt đi"
+
+#: scripts/market_screen.gd
+msgid "Only fish can be thrown away"
+msgstr "Chỉ vứt được cá"
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Threw away %s"
+msgstr "Đã vứt %s"
+
+#: scripts/market_screen.gd
 #: scripts/ui/explainers.gd
 msgid "Rods"
 msgstr "Cần câu"
@@ -3145,6 +3158,14 @@ msgstr "Phần của Forway"
 #, c-format
 msgid "While Sinoi owes Forway, Forway takes %d%% of everything he sells, and it pays off the loan. The bar shows how much is paid. With something on the counter, the green part is what selling it would pay off."
 msgstr "Khi Sinoi còn nợ Forway, Forway lấy %d%% mọi thứ anh bán, và số đó trừ vào khoản vay. Thanh cho biết đã trả được bao nhiêu. Khi có thứ trên quầy, phần màu xanh là số tiền bán nó sẽ trả được."
+
+#: scripts/ui/explainers.gd
+msgid "Throw away"
+msgstr "Vứt đi"
+
+#: scripts/ui/explainers.gd
+msgid "Drag one of Sinoi's fish onto the red square to throw it away for good: handy for fish no market here wants. Gear can't be thrown away."
+msgstr "Kéo một con cá của Sinoi vào ô đỏ để vứt hẳn: tiện cho những con cá không chợ nào ở đây mua. Không vứt được đồ nghề."
 
 #: scripts/ui/explainers.gd
 msgid "Drag a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."

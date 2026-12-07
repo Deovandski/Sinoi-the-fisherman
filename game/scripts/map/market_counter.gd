@@ -257,6 +257,33 @@ func move_up(piece: Dictionary, tab: String, cell := Vector2i(-1, -1), rot := -1
 	return ""
 
 
+## True for a piece that's one of his fish (in his backpack or on the crate).
+func is_his_fish(piece: Dictionary) -> bool:
+	var item := str(piece.get("item", ""))
+	return not Gear.is_gear(item) and (piece.get("data", {}) as Dictionary).has("fish") \
+			and (mine.pieces.has(piece) or (stalls.fish as Backpack).pieces.has(piece))
+
+
+## Throws one of his fish away (issue #374): it's gone at once, from the
+## counter and from the saved backpack, whatever else is still on the
+## counter. Returns the fish's name, or "" if it isn't one of his fish.
+func throw_away(piece: Dictionary) -> String:
+	if not is_his_fish(piece):
+		return ""
+	var name := FishCatalog.piece_name(piece)
+	if mine.pieces.has(piece):
+		mine.remove(piece)
+	else:
+		(stalls.fish as Backpack).remove(piece)
+	var saved := Bags.backpack(save.play)
+	for p in saved.pieces:
+		if str(p.item) == str(piece.item) and p.get("data", {}) == piece.get("data", {}):
+			saved.remove(p)
+			break
+	save.play.backpack = saved.to_dict()
+	return name
+
+
 ## Moves a piece from the stall `tab` down into Sinoi's backpack.
 func move_down(piece: Dictionary, tab: String, cell := Vector2i(-1, -1), rot := -1) -> String:
 	var stall: Backpack = stalls[tab]

@@ -20,7 +20,9 @@ extends Control
 const CARD_TABS := ["bags", "eguas", "trinkets"]
 const TABS := ["fish", "rods", "reels", "tackle", "camps", "bags", "eguas", "trinkets"]
 const FIXED_H := 142.0   # everything on screen but the two grids, at most
-const DEBT_H := 26.0     # the Forway line, when it shows (issue #373)
+const DEBT_H := 26.0
+const HELP_YELLOW := Color("ffd166")   # the ? box (issue #374)
+const HELP_GROW := 1.35                # how much it grows with something over it     # the Forway line, when it shows (issue #373)
 
 var _save: Dictionary
 var _place := ""
@@ -38,6 +40,7 @@ var _all: Button
 var _deal: Button
 var _shown := {}              # the piece the chips are about (a gear stall)
 var _help: Button             # the ? box
+var _trash: TrashBox          # drag a fish here to throw it away (issue #374)
 var _hearts_box: HBoxContainer  # Sinoi's hearts with this town's merchants (issue #282)
 var _debt: DebtBar              # Forway's cut and the loan paid so far (issue #373)
 
@@ -174,6 +177,10 @@ func _ready() -> void:
 	_help.add_theme_font_size_override("font_size", 9)
 	_help.tooltip_text = tr("Drag something here to learn about it")
 	_help.pressed.connect(func(): ExplainDialog.show_for(self, Explainers.help_box()))
+	# Yellow, and it grows while something is dragged over it (issue #374).
+	_help.add_theme_color_override("font_color", HELP_YELLOW)
+	_help.add_theme_color_override("font_hover_color", HELP_YELLOW)
+	_help.add_theme_color_override("font_pressed_color", HELP_YELLOW)
 	mid.add_child(_help)
 	_mine_view = _view()
 	trade.add_child(_mine_view)
@@ -211,29 +218,29 @@ func _ready() -> void:
 
 	_stall_view.tapped.connect(func(p): _down(p))
 	_stall_view.dropped_away.connect(func(p, at):
-		if _over_help(_stall_view, p, at):
-			_explain(p)
-		else:
-			_down(p, _drop_cell_mine(p, at), int(p.rot)))
+		_dropped(_stall_view, p, at, func(): _down(p, _drop_cell_mine(p, at), int(p.rot))))
 	_stall_view.dragging.connect(func(p, at):
 		_mine_view.show_ghost(str(p.item), int(p.rot), at)
-		_light_help(_over_help(_stall_view, p, at)))
+		_hover(_stall_view, p, at))
 	_stall_view.held.connect(_explain)
 	_stall_view.touched.connect(_about)
 	_stall_view.changed.connect(_refresh)
 	_mine_view.tapped.connect(func(p): _up(p))
 	_mine_view.dropped_away.connect(func(p, at):
-		if _over_help(_mine_view, p, at):
-			_explain(p)
-		else:
-			_up(p, _stall_view.landing_for(str(p.item), int(p.rot), at), int(p.rot)))
+		_dropped(_mine_view, p, at, func(): _up(p, _stall_view.landing_for(str(p.item), int(p.rot), at), int(p.rot))))
 	_mine_view.dragging.connect(func(p, at):
 		_stall_view.show_ghost(str(p.item), int(p.rot), at)
-		_light_help(_over_help(_mine_view, p, at)))
+		_hover(_mine_view, p, at))
 	_mine_view.held.connect(_explain)
 	_mine_view.touched.connect(_about)
 	_mine_view.changed.connect(_refresh)
 	_stall_view.dimmed = func(p: Dictionary) -> bool: return p.get("left", false)
+	# The trash can (issue #374): a red square two spots under the ? box,
+	# beside his backpack. It follows the ? box (_process).
+	_trash = TrashBox.new()
+	_trash.tooltip_text = tr("Drag a fish here to throw it away")
+	add_child(_trash)
+	Explain.attach(_trash, func() -> Dictionary: return Explainers.trash())
 	resized.connect(_fit_cells)
 	_pick_tab(_tab)
 
@@ -248,14 +255,72 @@ func _view() -> BackpackView:
 
 # --- The ? box (issue #247) -------------------------------------------------------------------
 
+## The middle of a piece dragged in `view`, drawn at `top_left`.
+func _middle(view: BackpackView, piece: Dictionary, top_left: Vector2) -> Vector2:
+	var box := Vector2(Backpack.box(view.bag.cells_of(piece)) * view.cell_px())
+	return top_left + box / 2.0
+
+
 ## True if a piece dragged in `view`, drawn at `top_left`, has its middle over the ? box.
 func _over_help(view: BackpackView, piece: Dictionary, top_left: Vector2) -> bool:
-	var box := Vector2(Backpack.box(view.bag.cells_of(piece)) * view.cell_px())
-	return _help.get_global_rect().grow(4.0).has_point(top_left + box / 2.0)
+	return _help.get_global_rect().grow(4.0).has_point(_middle(view, piece, top_left))
 
 
+## True if a dragged piece has its middle over the trash can.
+func _over_trash(view: BackpackView, piece: Dictionary, top_left: Vector2) -> bool:
+	return _trash.takes_point(_middle(view, piece, top_left))
+
+
+## The ? box grows while something is over it (issue #374).
 func _light_help(on: bool) -> void:
-	_help.modulate = Color("ffd166") if on else Color.WHITE
+	_help.pivot_offset = _help.size / 2.0
+	_help.scale = Vector2(HELP_GROW, HELP_GROW) if on else Vector2.ONE
+
+
+## Lights the ? box and the trash can for a piece being dragged.
+func _hover(view: BackpackView, piece: Dictionary, top_left: Vector2) -> void:
+	_light_help(_over_help(view, piece, top_left))
+	if not _over_trash(view, piece, top_left):
+		_trash.hovering = TrashBox.SHUT
+	else:
+		_trash.hovering = TrashBox.OPEN if _counter.is_his_fish(piece) else TrashBox.NO
+
+
+## A piece let go: into the ? box, the trash can, or back to `otherwise`.
+func _dropped(view: BackpackView, piece: Dictionary, top_left: Vector2, otherwise: Callable) -> void:
+	_trash.hovering = TrashBox.SHUT
+	if _over_help(view, piece, top_left):
+		_explain(piece)
+	elif _over_trash(view, piece, top_left):
+		_throw_away(piece)
+	else:
+		otherwise.call()
+
+
+## Throws one of his fish away (issue #374), or says why not.
+func _throw_away(piece: Dictionary) -> void:
+	_light_help(false)
+	_stall_view.show_ghost("", 0, Vector2.ZERO)
+	_mine_view.show_ghost("", 0, Vector2.ZERO)
+	var name := _counter.throw_away(piece)
+	if name == "":
+		_say(tr("Only fish can be thrown away"), Color("e43b44"))
+		_stall_view.queue_redraw()
+		_mine_view.queue_redraw()
+		return
+	Sound.play("throw_back")
+	SaveManager.save_local()
+	_refresh()
+	_say(tr("Threw away %s") % name, Color("c0cbdc"))
+
+
+## The trash can sits under the ? box, two of his backpack's cells down.
+func _process(_delta: float) -> void:
+	if _trash == null or _help == null:
+		return
+	var cell := float(_mine_view.cell_px()) if _mine_view.cell_px() > 0 else TrashBox.SIDE
+	var at := Vector2(_help.global_position.x + (_help.size.x - TrashBox.SIDE) / 2.0, _help.global_position.y + _help.size.y + cell)
+	_trash.global_position = at.round()
 
 
 ## Explains a piece: a fish's stats and price here, or gear compared with his.
