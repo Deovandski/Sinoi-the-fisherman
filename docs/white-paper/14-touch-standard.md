@@ -31,6 +31,10 @@ Under the box, a pulsing finger shows where to touch to start; "Touch under the 
 
 ![The first-time hold on a trip's card: the yellow border runs down clockwise at 0.3, 1.5 and 2.6 seconds; at 3.4 seconds it's gone and the finger under the box shows where to touch](img/2026-12-06-first-hold.png)
 
+**One thing moving, one call-out** (Deovandski, 2026-12-06, [#368](https://github.com/Deovandski/Sinoi-the-fisherman/issues/368): "only the hand within the Box is moving. Everything else is not. We only have one big 'attention call-out.'"). The card had too much going on: the touch helper looping beside the demo, and a blinking finger under the box that read as a second hand playing far below the first. Both went. The card is now the title, the CPU playing the mode (centred, with room under its square for the demo's finger so it never covers the footer), the footer and the bar that fills. The one call-out is the yellow border of the first-time hold. The helper still shows on a section's red banner and on a tap in the wrong spot; touching the box still starts, and the bar still starts play by itself.
+
+![The intro card since #368, on a trip: Wake Trail, Beat Notes and Twin Drift, each with only the CPU's hand moving in the centred demo, the footer clear under it](img/2026-12-06-intro-one-callout.png)
+
 ## Six kinds of touch
 
 Each mode names its `kind` in `fight_modes.json` and reports where fingers should be: `targets()` gives circles (one per finger, or the spots to tap), and `finger_aim()` says whether a finger is right and where it should go, for targets that aren't circles (a wake, a disc, a slider). Slide Guide already had a `target()`. The fight box (`FightStage`) draws the feedback from them, the same for every mode, land games included:

@@ -187,42 +187,126 @@ func _generate() -> void:
 		var last_t := _generated_until - _beat
 		for item in pattern:
 			var t: float = _generated_until + float(item[0]) * _beat
-			notes.append(_make_note(t, t - last_t, item, number))
-			last_t = t + (float(item[2]) * _beat if item.size() > 2 else 0.0)
+			var note := _make_note(t, t - last_t, item, number)
+			if note.is_empty():
+				continue  # no free spot on the pad: a rest instead (issue #369)
+			notes.append(note)
+			last_t = t + note.dur
 			number += 1
 		_generated_until += _beat * 4.0
 
 
 func _make_note(t: float, gap: float, item: Array, number: int) -> Dictionary:
-	var margin := num("radius", 10.0) + 4.0
+	var r := num("radius", 10.0)
+	var margin := r + 4.0
+	var dur := float(item[2]) * _beat if item[1] == "drag" else 0.0
+	var taken := _taken(t, dur)
 	var distance := clampf(14.0 + 24.0 * gap / _beat, 16.0, 48.0)
-	var pos := _last_pos
-	for _i in 8:
+	# Follow the walk (a step from the last note), but only onto a free spot.
+	var pos := Vector2.INF
+	for _i in 16:
 		_last_dir += rng.randf_range(-1.1, 1.1)
-		pos = _last_pos + Vector2.from_angle(_last_dir) * distance
-		if pos == clamp_in_pad(pos, margin):
+		var p := _last_pos + Vector2.from_angle(_last_dir) * distance
+		if p == clamp_in_pad(p, margin) and _clearance(PackedVector2Array([p]), taken) >= _room(r):
+			pos = p
 			break
 		_last_dir += PI
-	pos = clamp_in_pad(pos, margin)
-	var note := {"t": t, "kind": item[1], "pos": pos, "end": pos, "ctrl": pos, "dur": 0.0,
+	if pos == Vector2.INF:
+		pos = _freest(taken, margin, _last_pos, distance)
+		if pos == Vector2.INF:
+			return {}
+		_last_dir = (pos - _last_pos).angle() if pos != _last_pos else _last_dir
+	var note := {"t": t, "kind": item[1], "pos": pos, "end": pos, "ctrl": pos, "dur": dur,
 		"number": number, "group": _group, "state": "wait", "finger": -1, "ticks": 0, "off": 0.0}
-	if item[1] == "drag":
-		note.dur = float(item[2]) * _beat
-		var length := rng.randf_range(30.0, 50.0) * (1.0 + 0.3 * (float(item[2]) - 1.0))
-		var end := pos
-		for _i in 8:
-			end = pos + Vector2.from_angle(_last_dir + rng.randf_range(-0.8, 0.8)) * length
-			if end == clamp_in_pad(end, margin):
-				break
-			_last_dir += PI / 2.0
-		end = clamp_in_pad(end, margin)
-		var bend := (end - pos).orthogonal().normalized() * rng.randf_range(-14.0, 14.0)
-		note.end = end
-		note.ctrl = clamp_in_pad((pos + end) / 2.0 + bend, margin)
-		_last_dir = (end - pos).angle()
-		pos = end
+	if item[1] == "drag" and not _shape_drag(note, taken, margin, r, float(item[2])):
+		note.kind = "tap"  # no room for its path: a plain circle instead
+		note.dur = 0.0
+	if note.kind == "drag":
+		_last_dir = (note.end - pos).angle() if note.end != pos else _last_dir
+		pos = note.end
 	_last_pos = pos
 	return note
+
+
+## Picks a drag's end and bend so its whole path stays clear of the notes on
+## the pad at the same time (issue #369). Tries the walk's way first, then
+## every way round, then shorter paths. False when no path fits.
+func _shape_drag(note: Dictionary, taken: PackedVector2Array, margin: float, r: float, beats: float) -> bool:
+	var pos: Vector2 = note.pos
+	var length := rng.randf_range(30.0, 50.0) * (1.0 + 0.3 * (beats - 1.0))
+	for shrink in [1.0, 0.75, 0.5]:
+		for k in 16:
+			var angle: float = _last_dir + rng.randf_range(-0.8, 0.8) if k < 8 else _last_dir + TAU * float(k - 8) / 8.0
+			var end: Vector2 = pos + Vector2.from_angle(angle) * length * float(shrink)
+			if end != clamp_in_pad(end, margin):
+				continue
+			var bend: Vector2 = (end - pos).orthogonal().normalized() * rng.randf_range(-14.0, 14.0)
+			var ctrl := clamp_in_pad((pos + end) / 2.0 + bend, margin)
+			var shape := {"pos": pos, "end": end, "ctrl": ctrl}
+			var score := _clearance(_path_points(shape), taken)
+			if score >= _room(r):
+				note.end = end
+				note.ctrl = ctrl
+				return true
+	return false
+
+
+## How far apart two circles' centres must be: a circle's width and a gap.
+func _room(r: float) -> float:
+	return 2.0 * r + 4.0
+
+
+## The spots in use while a note due at `t` (and held for `dur`) is on the
+## pad: every circle, drag end and drag path that is on the pad then
+## (issue #369), so a new circle never spawns inside another one.
+func _taken(t: float, dur: float) -> PackedVector2Array:
+	var preempt := num("preempt", 1.2)
+	var late := num("ok", 0.18)
+	var out := PackedVector2Array()
+	for n in notes:
+		if n.state == "done":
+			continue
+		var shown_from: float = n.t - preempt
+		var shown_to: float = n.t + n.dur + late
+		if shown_to < t - preempt or shown_from > t + dur + late:
+			continue
+		out.append_array(_path_points(n) if n.kind == "drag" else PackedVector2Array([n.pos]))
+	return out
+
+
+## Points along a drag's path, close enough together that a circle can't
+## slip between two of them.
+func _path_points(n: Dictionary) -> PackedVector2Array:
+	var out := PackedVector2Array()
+	for k in 11:
+		out.append(_path(n, k / 10.0))
+	return out
+
+
+## The smallest distance from any of `points` to a spot in use.
+func _clearance(points: PackedVector2Array, taken: PackedVector2Array) -> float:
+	var best := INF
+	for p in points:
+		for q in taken:
+			best = minf(best, p.distance_to(q))
+	return best
+
+
+## When the walk finds no free spot: the free spot on the pad nearest the
+## walk's distance from the last note, or INF when the pad is full.
+func _freest(taken: PackedVector2Array, margin: float, from: Vector2, distance: float) -> Vector2:
+	var need := _room(num("radius", 10.0))
+	var best := Vector2.INF
+	var best_fit := INF
+	var steps := 12
+	for i in steps + 1:
+		for j in steps + 1:
+			var p := Vector2(lerpf(margin, side - margin, i / float(steps)), lerpf(margin, side - margin, j / float(steps)))
+			var fit := absf(p.distance_to(from) - distance)
+			if fit < best_fit and _clearance(PackedVector2Array([p]), taken) >= need:
+				best = p
+				best_fit = fit
+	return best
 
 
 func _path(n: Dictionary, u: float) -> Vector2:
