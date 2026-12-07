@@ -4,6 +4,14 @@ extends FightMode
 ## empty ripples. A shadow tapped fills the meter; tapping a ripple or open
 ## water, or letting a shadow slip past the bottom, drains it. Up to two
 ## fingers.
+##
+## Issue #382 (Deovandski, play testing): 30% faster, and as the difficulty
+## rises some fish come in other colours ('colours': the chance a fish isn't
+## the plain dark shadow; under 0 means never). They're still fish to tap:
+## the eye has to go by the shape, not the colour.
+
+## The other fish colours, in turn: blue, green, rust, purple.
+const FISH_COLOURS := [Color(0.1, 0.25, 0.55), Color(0.1, 0.45, 0.25), Color(0.55, 0.25, 0.1), Color(0.4, 0.15, 0.5)]
 
 const LANES := 4
 
@@ -33,7 +41,8 @@ func _step(delta: float, _fingers: Dictionary) -> float:
 		if lane == _last_lane:
 			lane = (lane + 1 + rng.randi_range(0, LANES - 2)) % LANES
 		_last_lane = lane
-		shadows.append({"lane": lane, "y": -tile_h(), "kind": "fish", "done": false})
+		var tint := rng.randi_range(0, FISH_COLOURS.size() - 1) if rng.randf() < num("colours", 0.0) else -1
+		shadows.append({"lane": lane, "y": -tile_h(), "kind": "fish", "done": false, "tint": tint})
 		if rng.randf() < num("ripples", 0.3):
 			var other := (lane + 1 + rng.randi_range(0, LANES - 2)) % LANES
 			shadows.append({"lane": other, "y": -tile_h(), "kind": "ripple", "done": false})
@@ -99,9 +108,12 @@ func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
 			if s.done:
 				continue
 			var mid := rect.get_center()
-			canvas.draw_circle(mid, minf(rect.size.x, rect.size.y) * 0.32, Color(0, 0, 0, 0.55))
-			canvas.draw_circle(mid + Vector2(0, -rect.size.y * 0.25), minf(rect.size.x, rect.size.y) * 0.22, Color(0, 0, 0, 0.55))
-			canvas.draw_colored_polygon(PackedVector2Array([mid + Vector2(0, rect.size.y * 0.25), mid + Vector2(-4, rect.size.y * 0.48), mid + Vector2(4, rect.size.y * 0.48)]), Color(0, 0, 0, 0.55))
+			var body := Color(0, 0, 0, 0.55)
+			if int(s.get("tint", -1)) >= 0:
+				body = Color(FISH_COLOURS[int(s.tint)], 0.85)
+			canvas.draw_circle(mid, minf(rect.size.x, rect.size.y) * 0.32, body)
+			canvas.draw_circle(mid + Vector2(0, -rect.size.y * 0.25), minf(rect.size.x, rect.size.y) * 0.22, body)
+			canvas.draw_colored_polygon(PackedVector2Array([mid + Vector2(0, rect.size.y * 0.25), mid + Vector2(-4, rect.size.y * 0.48), mid + Vector2(4, rect.size.y * 0.48)]), body)
 		else:
 			ring(canvas, rect.get_center(), 5.0, Color(WHITE, 0.35 if not s.done else 0.1))
 			ring(canvas, rect.get_center(), 9.0, Color(WHITE, 0.2 if not s.done else 0.05))
