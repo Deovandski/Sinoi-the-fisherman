@@ -222,7 +222,7 @@
 			"script": "res://scripts/fight/modes/depth_lane.gd",
 			"fingers": 1,
 			"kind": "slide",
-			"hint": "Drag up and down to keep the lure inside the fish's depth lane as it scrolls in.",
+			"hint": "Slide your finger up and down the strip on the left to keep the lure inside the fish's depth lane as it scrolls in.",
 			"gap": 0,
 			"tuning": {"speed": [30, 55], "width": [24, 13], "wiggle": [0.5, 1.0], "follow": 220, "fill": [0.07, 0.05], "drain": [0.05, 0.08]}
 		},
