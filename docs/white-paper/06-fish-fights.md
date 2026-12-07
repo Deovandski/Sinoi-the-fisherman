@@ -117,7 +117,7 @@ All four existed before as the Cast button's placeholder catches. Their sections
 | Hash Karkoi | Slide Guide 3.5–6, Reel Spin 3–5 | climb | 8–16 | 60–160 |
 | Hash Bagnazu | Reel Spin 4.5–6.5, Slide Guide 5–7, Wake Trail 5–7 | climb | 10–20 | 70–240 |
 | Hash Magatum | Wake Trail 5.5–7.5, Reel Spin 6–8, Tap Tempo 6–8 | bell | 14–30 | 140–400 |
-| Hash Sanbi | Wake Trail 7–9, Beat Notes 7–9, Shake 4.5–6.5, Twin Drift 8–9.5 | climb | 30–60 | 80–180 |
+| Hash Sanbi | Wake Trail 7–9, Beat Notes 7–9, Shake 4.5–6.5, Twin Drift 8–9.5 | climb | 30–60 | 80–220 |
 | Hash Fihi | Wake Trail 6.5–9, Tap Tempo 7.5–10, Reel Spin 8–10 | climb | 30–70 | 200–600 |
 
 ![The fish and their Hash variants (mock art), and a Hash Sanbi at the market, paid as a bounty.](img/2026-12-02-hash.png)
