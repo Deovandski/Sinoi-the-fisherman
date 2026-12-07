@@ -143,8 +143,8 @@
 			"script": "res://scripts/fight/modes/line_guard.gd",
 			"fingers": 1,
 			"kind": "follow",
-			"hint": "The line rises on its own. Drag the net to push driftwood and ice away from the bobber. Shove too hard and they go spinning.",
-			"tuning": {"speed": [30, 50], "spacing": [1.2, 0.7], "net": [9, 14], "fill": [0.06, 0.045], "drain": [0.08, 0.12]}
+			"hint": "The line rises on its own. Drag the net to push driftwood and ice away from the bobber. They come fast and slow, from every angle, and the dark heavy ones take a harder shove.",
+			"tuning": {"speed": [30, 50], "speed_spread": [0.15, 0.45], "angle": [0.2, 0.7], "heavy": [0.1, 0.4], "mass": 2.5, "aim": [0.25, 0.1], "spacing": [1.2, 0.7], "net": [9, 14], "fill": [0.06, 0.045], "drain": [0.08, 0.12]}
 		},
 		{
 			"id": "wave_ride",

@@ -3,12 +3,18 @@ extends FightMode
 ## surface on its own. Drag Sinoi's net to push driftwood and ice away from
 ## the bobber; shove too hard and the pieces go spinning. Each piece that
 ## goes by without touching the bobber fills the meter, a touch drains it.
+##
+## Issue #385 (Deovandski, play testing: "too easy"): every piece has its own
+## speed ('speed_spread' around 'speed'), comes in at its own angle (up to
+## 'angle' radians off straight down, from the top or a top corner) and
+## some are heavy ('heavy': the chance; 'mass' times as hard to shove, bigger,
+## and a snag drains that much more). The spread grows with the difficulty.
 
 const BOBBER_Y := 0.72
 const BOBBER_R := 4.0
 
 var hand := Vector2(60, 100)
-var pieces: Array = []    # {p, v, r, hit, done}
+var pieces: Array = []    # {p, v, r, hit, done, dir, speed, mass}
 var _hand_prev := Vector2.INF
 var _spawn := 0.0
 var _bot_target := Vector2(60, 100)
@@ -37,21 +43,22 @@ func _step(delta: float, fingers: Dictionary) -> float:
 		_hand_prev = Vector2.INF
 	_spawn -= delta
 	if _spawn <= 0.0:
-		pieces.append({"p": Vector2(rng.randf_range(side * 0.2, side * 0.8), -8.0), "v": Vector2(rng.randf_range(-8, 8), num("speed", 36.0)), "r": rng.randf_range(3.5, 6.0), "hit": false, "done": false})
+		pieces.append(_new_piece())
 		_spawn = num("spacing", 1.0)
 	var b := bobber()
 	for pc in pieces:
-		pc.v.y = move_toward(pc.v.y, num("speed", 36.0), 30.0 * delta)
-		pc.v.x = move_toward(pc.v.x, 0.0, 20.0 * delta)
+		# Each drifts back to its own way and speed; a heavy one turns slower.
+		var mass: float = pc.get("mass", 1.0)
+		pc.v = pc.v.move_toward(pc.get("dir", Vector2.DOWN) * float(pc.get("speed", num("speed", 36.0))), 32.0 * delta / mass)
 		pc.p += pc.v * delta
 		if not fingers.is_empty() and pc.p.distance_to(hand) < pc.r + net_r():
 			var n: Vector2 = (pc.p - hand).normalized()
 			pc.p = hand + n * (pc.r + net_r())
-			var push := maxf(hand_v.length() * 0.6, 50.0)
+			var push := maxf(hand_v.length() * 0.6, 50.0) / mass
 			pc.v = n * push
 		if not pc.hit and pc.p.distance_to(b) < pc.r + BOBBER_R:
 			pc.hit = true
-			out -= num("drain", 0.1)
+			out -= num("drain", 0.1) * minf(mass, 2.0)
 			judge(0.0)
 			pop(b, tr("Snag!"), RED)
 			sfx("miss")
@@ -63,6 +70,26 @@ func _step(delta: float, fingers: Dictionary) -> float:
 				sfx("hit")
 	pieces = pieces.filter(func(pc): return not pc.done)
 	return out
+
+
+## A new piece: its own speed, angle and weight (issue #385). It's aimed
+## near the bobber's column and starts on the top edge, or on a side edge
+## when its angle would start it off the pad.
+func _new_piece() -> Dictionary:
+	var heavy := rng.randf() < num("heavy", 0.0)
+	var mass := num("mass", 2.5) if heavy else 1.0
+	var spread := num("speed_spread", 0.0)
+	var speed := num("speed", 36.0) * rng.randf_range(1.0 - spread, 1.0 + spread) / (1.3 if heavy else 1.0)
+	var tilt := rng.randf_range(-1.0, 1.0) * num("angle", 0.0)
+	var dir := Vector2.DOWN.rotated(tilt)
+	var aim := Vector2(side / 2.0 + rng.randf_range(-1.0, 1.0) * num("aim", 0.3) * side, side * BOBBER_Y)
+	var t := (aim.y + 8.0) / maxf(dir.y, 0.1)
+	var start := aim - dir * t
+	if start.x < -6.0 or start.x > side + 6.0:
+		var edge := -6.0 if start.x < 0.0 else side + 6.0
+		start = aim - dir * ((aim.x - edge) / dir.x)
+	var r := rng.randf_range(3.5, 6.0) * (1.4 if heavy else 1.0)
+	return {"p": start, "v": dir * speed, "dir": dir, "speed": speed, "mass": mass, "r": r, "hit": false, "done": false}
 
 
 func has_autoplay() -> bool:
@@ -92,7 +119,13 @@ func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
 	canvas.draw_circle(b, BOBBER_R, Color("e43b44"))
 	canvas.draw_rect(Rect2(b.x - BOBBER_R, b.y - 1, BOBBER_R * 2.0, 2), WHITE)
 	for pc in pieces:
-		canvas.draw_circle(pc.p, pc.r, Color("c0cbdc") if int(pc.r * 10) % 2 else Color("8f563b"))
+		var heavy: bool = float(pc.get("mass", 1.0)) > 1.0
+		var tint := Color("c0cbdc") if int(pc.r * 10) % 2 else Color("8f563b")
+		if heavy:   # a heavy log or a thick block of ice: darker, with a rim
+			tint = tint.darkened(0.35)
+		canvas.draw_circle(pc.p, pc.r, tint)
+		if heavy:
+			ring(canvas, pc.p, pc.r, Color(0, 0, 0, 0.6), 1.5)
 	ring(canvas, hand, net_r(), GOLD, 1.5)
 	var c := net_r() * 0.6
 	canvas.draw_line(hand + Vector2(-c, -c), hand + Vector2(c, c), Color(GOLD, 0.5), 1.0)
@@ -128,7 +161,10 @@ func _threat() -> Variant:
 		if pc.hit or pc.p.y > b.y:
 			continue
 		var d: float = pc.p.distance_to(b)
-		if d < nearest and absf(pc.p.x - b.x) < 30.0:
+		# Where it'll cross the bobber's height, on its way in (issue #385).
+		var v: Vector2 = pc.v
+		var cross: float = pc.p.x + v.x * (b.y - pc.p.y) / v.y if v.y > 1.0 else pc.p.x
+		if d < nearest and absf(cross - b.x) < 30.0:
 			nearest = d
 			found = pc
 	return found
