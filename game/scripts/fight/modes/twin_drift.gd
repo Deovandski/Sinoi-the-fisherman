@@ -40,7 +40,7 @@ func _step(delta: float, fingers: Dictionary) -> float:
 			cue = tr("Both squares!")
 			return -num("one_drain", 0.03) * delta
 		_:
-			cue = tr("Index + middle finger") if fingers.is_empty() else tr("Find the squares")
+			cue = tr("Thumbs") if fingers.is_empty() else tr("Find the squares")
 			return -num("drain", 0.1) * delta
 
 
@@ -115,7 +115,7 @@ func finger_aim(at: Vector2, order := 0, count := 1) -> Dictionary:
 	return {"ok": _inside(at, i), "to": boxes[i]}
 
 
-## A good player (issue #333): index and middle finger, one on each square.
+## A good player (issue #333): both thumbs, one on each square (Deo, #417).
 var _bots: Array[Vector2] = []
 
 

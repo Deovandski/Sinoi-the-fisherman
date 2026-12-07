@@ -2405,14 +2405,6 @@ msgstr ""
 msgid "In!"
 msgstr ""
 
-#: scripts/fight/modes/twin_drift.gd
-msgid "Index + middle finger"
-msgstr ""
-
-#. data/fight_modes.json: twin_drift.hint
-msgid "Index and middle finger: keep one on each square. They drift at different speeds."
-msgstr ""
-
 #: scripts/journey_screen.gd
 #: scripts/play_map.gd
 #: scripts/ui/explainers.gd
@@ -4978,6 +4970,14 @@ msgstr ""
 #. data/road_events.json: pink_winga: a choice (a button)
 #. data/road_events.json: crocus: a choice (a button)
 msgid "Throw them a fish"
+msgstr ""
+
+#: scripts/fight/modes/twin_drift.gd
+msgid "Thumbs"
+msgstr ""
+
+#. data/fight_modes.json: twin_drift.hint
+msgid "Thumbs: keep one on each square. They drift at different speeds."
 msgstr ""
 
 #: scripts/fight/modes/spinning_snag.gd
