@@ -56,3 +56,20 @@ static func tracks(vibe: String) -> Array[String]:
 			if not out.has(name):
 				out.append(name)
 	return out
+
+
+## Tracks that no screen ever plays (issue #428): no vibes, or only vibes the
+## game never asks for (a narrowed vibe such as "night_sanbi_summer" counts
+## by its first word). Debug › Music lists them in red, and test_sounds fails
+## while any is left, so every new track gets a place.
+static func unused() -> Array[String]:
+	var out: Array[String] = []
+	for name in all():
+		var used := false
+		for v in data().tracks[name].get("vibes", []):
+			var base := str(v).get_slice("_", 0)
+			if str(v) == ANYWHERE or VIBES.has(base):
+				used = true
+		if not used:
+			out.append(name)
+	return out

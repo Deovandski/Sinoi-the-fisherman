@@ -121,6 +121,7 @@ func _ready() -> void:
 ## #419): the main menu, the map and menus, day and night fishing, the inn,
 ## the road, and any narrower group in music.json (a place or season), then
 ## the "anywhere" tracks. Tracks a group gets from "anywhere" are marked so.
+## Last, in red, the tracks no group plays (issue #428).
 func _groups() -> void:
 	_heading(tr("Music groups"))
 	var names := {
@@ -148,6 +149,14 @@ func _groups() -> void:
 			if g != MusicCatalog.ANYWHERE and anywhere.has(t) and not MusicCatalog.tagged(g).has(t):
 				line += " " + tr("(anywhere)")
 			_list.add_child(UiParts.line(line, 7, Color("c0cbdc")))
+	# In red: tracks no screen plays, so each one gets a group (issue #428).
+	var red := Color("e43b44")
+	_list.add_child(UiParts.line(tr("Not used anywhere"), 8, red))
+	var unused := MusicCatalog.unused()
+	if unused.is_empty():
+		_list.add_child(UiParts.line("  " + tr("(none)"), 7, Color("8b9bb4")))
+	for t in unused:
+		_list.add_child(UiParts.line("  " + MusicCatalog.title_of(t), 7, red))
 
 
 func _heading(text: String) -> void:

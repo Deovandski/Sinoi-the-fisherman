@@ -55,7 +55,7 @@ func _init() -> void:
 	var player: AudioStreamPlayer = audio._music
 	audio.music("day")
 	await process_frame
-	_check(song.begins_with("fish-for-life") and audio.now_playing() == song and audio._music == player and player.playing, "day fishing keeps the main menu's song: both have Fish for Life (#419) (%s)" % song)
+	_check(MusicCatalog.tagged("title").has(song) and audio.now_playing() == song and audio._music == player and player.playing, "day fishing keeps the main menu's song: every main menu track also plays there (#419) (%s)" % song)
 	audio.music("sincera")
 	await process_frame
 	_check(audio._music != player and audio._music.playing and player.playing, "a new track cross-fades in while the old one fades out")
@@ -82,7 +82,7 @@ func _init() -> void:
 		_check(MusicCatalog.all().has(f), "assets/music/%s.ogg has a line in music.json" % f)
 	var title_tracks: Array[String] = audio.tracks_for("title")
 	title_tracks.sort()
-	_check(title_tracks == ["fish-for-life", "fish-for-life-bossa-style"], "the main menu plays Fish for Life and its bossa style, not Blue Scales any more (#419) (%s)" % str(title_tracks))
+	_check(title_tracks == ["blue-scales-slow", "fish-for-life", "fish-for-life-bossa-style"], "the main menu plays Blue Scales (slow) and both Fish for Life tracks (#419, #426) (%s)" % str(title_tracks))
 	_check(audio.tracks_for("day").has("fish-for-life") and audio.tracks_for("day").has("fish-for-life-bossa-style"), "day fishing can play both Fish for Life tracks (#419)")
 	_check(audio.tracks_for("world").has("blue-scales-slow"), "Blue Scales (slow) still plays anywhere but the main menu")
 	var world: Array[String] = audio.tracks_for("world")
@@ -97,6 +97,7 @@ func _init() -> void:
 	_check(Sound.track_for("world", "no_such_city", "winter") == "world", "no city or season tracks: the plain vibe")
 	_check(Sound.track_for("night", "", "") == "night", "no place or season: the plain vibe")
 	_test_whistling_away(audio)
+	_test_unused_music()
 	audio.stop_music()
 	await process_frame
 	audio.free()
@@ -113,6 +114,19 @@ func _test_whistling_away(audio: Node) -> void:
 	_check(audio.tracks_for("day").has("lifes-good-whistling-away"), "day fishing can play Life's Good (Whistling Away)")
 	for vibe in ["title", "world", "night", "inn", "road"]:
 		_check(not audio.tracks_for(vibe).has("lifes-good-whistling-away"), "Life's Good (Whistling Away) doesn't play in %s" % vibe)
+
+
+## Issue #428: every track has a place; MusicCatalog.unused() finds one that
+## doesn't (no vibes, or vibes the game never asks for).
+func _test_unused_music() -> void:
+	_check(MusicCatalog.unused().is_empty(), "every track in music.json plays somewhere (unused: %s)" % str(MusicCatalog.unused()))
+	var saved: Dictionary = MusicCatalog.data().tracks.duplicate(true)
+	MusicCatalog.data().tracks["test-a"] = {"title": "A", "vibes": []}
+	MusicCatalog.data().tracks["test-b"] = {"title": "B", "vibes": ["nowhere"]}
+	MusicCatalog.data().tracks["test-c"] = {"title": "C", "vibes": ["night_sanbi_summer"]}
+	var found := MusicCatalog.unused()
+	_check(found.has("test-a") and found.has("test-b") and not found.has("test-c"), "no vibes or a vibe never asked for is unused; a narrowed vibe counts (%s)" % str(found))
+	MusicCatalog.data().tracks = saved
 
 
 func _expected(audio: Node, vibe: String) -> int:
