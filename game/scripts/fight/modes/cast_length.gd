@@ -3,6 +3,12 @@ extends FightMode
 ## where the fish is. Hold to pay out line, let go to cast: the lure has to
 ## land inside the ripple. The middle fills more; short or long drains, and
 ## the fish moves. Wait too long and it swims off anyway.
+##
+## Reeds line both sides of the pad (Deovandski, play testing, issue #387:
+## "so that the screen is more focused on just the vertical control"): the
+## cast only ever goes straight up the open water between them.
+
+const REEDS := 0.27    # how much of the pad's width each reed bed takes
 
 const ROD_Y := 0.92    # the rod tip, near the bottom of the box
 
@@ -116,6 +122,7 @@ func autoplay(delta: float) -> Dictionary:
 
 
 func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
+	_draw_reeds(canvas)
 	var r := ripple()
 	var ripple_size := radius() + sin(time * 4.0) * 1.0
 	ring(canvas, r, ripple_size, Color(WHITE, 0.6))
@@ -134,3 +141,29 @@ func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
 	# How long until it swims off.
 	if not holding:
 		progress_arc(canvas, r, radius() + 4.0, 1.0 - _wait / num("patience", 4.0), FAINT, 1.0)
+
+
+## The reed beds up both sides (issue #387): a dark bank, and blades that
+## sway a little, leaning in over the open water.
+func _draw_reeds(canvas: CanvasItem) -> void:
+	var w := side * REEDS
+	for left in [true, false]:
+		var x0 := 0.0 if left else side - w
+		canvas.draw_rect(Rect2(x0, 0.0, w, side), Color(0.04, 0.16, 0.1, 0.55))
+		var inward := 1.0 if left else -1.0
+		var n := int(w / 4.0)
+		for i in n:
+			# Spread the blades over the bed, the tallest near the water.
+			var u := (i + 0.5) / float(n)
+			var x := x0 + u * w
+			var near := u if left else 1.0 - u
+			for k in 5:
+				var base_y := side * (0.12 + 0.21 * k) + fmod(i * 7.3, 9.0)
+				var tall := 10.0 + near * 12.0 + fmod(i * 3.1 + k, 5.0)
+				var sway := sin(time * 1.6 + i * 0.9 + k) * 1.5 + near * 3.0 * inward
+				var tip := Vector2(x + sway, base_y - tall)
+				var shade := Color(0.25, 0.55, 0.25).lerp(Color(0.45, 0.7, 0.3), fmod(i * 0.37, 1.0))
+				canvas.draw_line(Vector2(x, base_y), tip, shade, 1.0)
+		# The bank's edge along the open water.
+		var edge := x0 + (w if left else 0.0)
+		canvas.draw_line(Vector2(edge, 0.0), Vector2(edge, side), Color(0.3, 0.55, 0.3, 0.5), 1.0)
