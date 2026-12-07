@@ -97,6 +97,7 @@ func _init() -> void:
 	_check(Sound.track_for("world", "no_such_city", "winter") == "world", "no city or season tracks: the plain vibe")
 	_check(Sound.track_for("night", "", "") == "night", "no place or season: the plain vibe")
 	_test_whistling_away(audio)
+	_test_unused_music()
 	audio.stop_music()
 	await process_frame
 	audio.free()
@@ -113,6 +114,19 @@ func _test_whistling_away(audio: Node) -> void:
 	_check(audio.tracks_for("day").has("lifes-good-whistling-away"), "day fishing can play Life's Good (Whistling Away)")
 	for vibe in ["title", "world", "night", "inn", "road"]:
 		_check(not audio.tracks_for(vibe).has("lifes-good-whistling-away"), "Life's Good (Whistling Away) doesn't play in %s" % vibe)
+
+
+## Issue #428: every track has a place; MusicCatalog.unused() finds one that
+## doesn't (no vibes, or vibes the game never asks for).
+func _test_unused_music() -> void:
+	_check(MusicCatalog.unused().is_empty(), "every track in music.json plays somewhere (unused: %s)" % str(MusicCatalog.unused()))
+	var saved: Dictionary = MusicCatalog.data().tracks.duplicate(true)
+	MusicCatalog.data().tracks["test-a"] = {"title": "A", "vibes": []}
+	MusicCatalog.data().tracks["test-b"] = {"title": "B", "vibes": ["nowhere"]}
+	MusicCatalog.data().tracks["test-c"] = {"title": "C", "vibes": ["night_sanbi_summer"]}
+	var found := MusicCatalog.unused()
+	_check(found.has("test-a") and found.has("test-b") and not found.has("test-c"), "no vibes or a vibe never asked for is unused; a narrowed vibe counts (%s)" % str(found))
+	MusicCatalog.data().tracks = saved
 
 
 func _expected(audio: Node, vibe: String) -> int:
