@@ -12,7 +12,10 @@ extends Control
 ##   preview.show_mode(stage.mode, stage.pad_side())   # copies the mode: id, tuning, difficulty, hero
 ##
 ## A mode can set "preview": {"warm": seconds} in data/fight_modes.json when
-## its play takes a while to get going (the first notes coming in).
+## its play takes a while to get going (the first notes coming in), and
+## "speed" (1 by default) when the CPU's play is too quick to follow at full
+## speed (issue #381: Coral Spiral, Reef Slide and Knot Tying at half speed).
+## The clip then loops over the same stretch of play, so it runs longer.
 
 ## Seconds played before the clip starts, and how long it loops.
 const WARM := 1.0
@@ -96,11 +99,18 @@ func _process(delta: float) -> void:
 		_restart()
 		if _mode == null:
 			return
-	_t += delta
-	_play(delta * FightCatalog.speed())
+	_t += delta * _speed()
+	_play(delta * FightCatalog.speed() * _speed())
 	_follow_hand(delta)
 	_pad.queue_redraw()
 	_hands.queue_redraw()
+
+
+## How fast the clip plays (issue #381): the mode's "preview" "speed".
+func _speed() -> float:
+	if _source == null:
+		return 1.0
+	return clampf(float(FightCatalog.entry(_source.id).get("preview", {}).get("speed", 1.0)), 0.1, 2.0)
 
 
 func _draw_pad() -> void:

@@ -121,6 +121,7 @@
 			"script": "res://scripts/fight/modes/coral_spiral.gd",
 			"fingers": 1,
 			"kind": "slide",
+			"preview": {"speed": 0.5},
 			"hint": "Drag sideways to turn the coral rings so the lure drops through each gap. Stay off the red coral. Three gaps in a row and it dives through the next ring.",
 			"gap": 0,
 			"tuning": {"gap": [36, 22], "red": [0.3, 0.8], "red_w": [14, 24], "gravity": [220, 300], "bounce": [110, 130], "turn": 1.0, "fill": [0.06, 0.045], "drain": [0.08, 0.12]}
@@ -131,6 +132,7 @@
 			"script": "res://scripts/fight/modes/reef_slide.gd",
 			"fingers": 1,
 			"kind": "swipe",
+			"preview": {"speed": 0.5},
 			"hint": "Swipe and the fish slides until it hits the coral. Pick up pearls and reach the hook before the tide wears you down.",
 			"gap": 0,
 			"tuning": {"walls": [0.22, 0.34], "slide": [14, 18], "tide": [0.015, 0.03], "pearl": [0.04, 0.03], "fill": [0.18, 0.14]}
@@ -260,6 +262,7 @@
 			"script": "res://scripts/fight/modes/knot_tying.gd",
 			"fingers": 1,
 			"kind": "slide",
+			"preview": {"speed": 0.5},
 			"hint": "Trace the knot from the green dot to the end without slipping off. It spins and squiggles: take it steady.",
 			"gap": 0,
 			"tuning": {"turns": [2, 3.5], "squiggle": [2.0, 3.0], "tolerance": [9, 6], "time": [14.0, 10.0], "fill": [0.2, 0.15], "drain": [0.08, 0.12]}
