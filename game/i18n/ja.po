@@ -1065,18 +1065,6 @@ msgstr "中心と縁を同時に！"
 msgid "Wrong"
 msgstr "違う"
 
-#: scripts/fight/modes/tire_it_out.gd
-msgid "It ran for open water!"
-msgstr "広い水域へ逃げた！"
-
-#: scripts/fight/modes/tire_it_out.gd
-msgid "Turned back!"
-msgstr "引き返した！"
-
-#: scripts/fight/modes/tire_it_out.gd
-msgid "Too tired"
-msgstr "疲れすぎ"
-
 #: scripts/fight/modes/twin_drift.gd
 msgid "Both squares!"
 msgstr "両方のマス！"
@@ -3952,14 +3940,6 @@ msgstr "カニ泥棒"
 msgid "Tap the crabs as they pop out of their holes, before they take a bite of your fish."
 msgstr "カニが穴から顔を出したらタップしよう。魚をかじられる前に。"
 
-#. data/fight_modes.json: tire_it_out.name
-msgid "Tire It Out"
-msgstr "疲れさせろ"
-
-#. data/fight_modes.json: tire_it_out.hint
-msgid "The fish runs for open water at the top. Tap ahead of it to throw a pebble: a close splash turns it back. Throws cost stamina."
-msgstr "魚は上の広い水域へ逃げようとする。前方をタップして小石を投げよう：近くで水しぶきが上がると引き返す。投げるたびにスタミナを使う。"
-
 #. data/places.json: Sanbi.water
 msgid "Sea, harbour"
 msgstr "海、港"
@@ -4940,8 +4920,8 @@ msgid "Scare Them Off"
 msgstr "スケア・ゼム・オフ"
 
 #. data/land_games.json: scare_them_off.hint (how to play it)
-msgid "Something creeps toward the top. Tap ahead of it to throw a pebble: a close one turns it back. Throws cost stamina."
-msgstr "何かが上に向かってはい寄ってくる。その前をタップして小石を投げよう：近くに投げると引き返す。投げるたびにスタミナを使う。"
+msgid "Wild beasts creep out round the camp. Tap each one before it snaps up a bite of the backpack."
+msgstr "野生の獣がキャンプのまわりから忍び出てくる。バックパックをかじられる前に、一匹ずつタップ。"
 
 #. data/land_games.json: duck_and_dodge.name (a land game: Sinoi off the line)
 msgid "Duck and Dodge"

@@ -1067,18 +1067,6 @@ msgstr "Le centre et le bord à la fois !"
 msgid "Wrong"
 msgstr "Faux"
 
-#: scripts/fight/modes/tire_it_out.gd
-msgid "It ran for open water!"
-msgstr "Il a filé vers le large !"
-
-#: scripts/fight/modes/tire_it_out.gd
-msgid "Turned back!"
-msgstr "Demi-tour !"
-
-#: scripts/fight/modes/tire_it_out.gd
-msgid "Too tired"
-msgstr "Trop fatigué"
-
 #: scripts/fight/modes/twin_drift.gd
 msgid "Both squares!"
 msgstr "Les deux carrés !"
@@ -3988,14 +3976,6 @@ msgstr "Crabes voleurs"
 msgid "Tap the crabs as they pop out of their holes, before they take a bite of your fish."
 msgstr "Touche les crabes quand ils sortent de leurs trous, avant qu'ils ne croquent ton poisson."
 
-#. data/fight_modes.json: tire_it_out.name
-msgid "Tire It Out"
-msgstr "L'épuiser"
-
-#. data/fight_modes.json: tire_it_out.hint
-msgid "The fish runs for open water at the top. Tap ahead of it to throw a pebble: a close splash turns it back. Throws cost stamina."
-msgstr "Le poisson file vers le large en haut. Touche devant lui pour lancer un caillou : une gerbe d'eau toute proche le fait revenir. Chaque lancer coûte de l'endurance."
-
 #. data/places.json: Sanbi.water
 msgid "Sea, harbour"
 msgstr "Mer, port"
@@ -4979,8 +4959,8 @@ msgid "Scare Them Off"
 msgstr "Fais-les fuir"
 
 #. data/land_games.json: scare_them_off.hint (how to play it)
-msgid "Something creeps toward the top. Tap ahead of it to throw a pebble: a close one turns it back. Throws cost stamina."
-msgstr "Quelque chose rampe vers le haut. Touche devant lui pour lancer un caillou : un lancer proche le fait reculer. Les lancers coûtent de l'endurance."
+msgid "Wild beasts creep out round the camp. Tap each one before it snaps up a bite of the backpack."
+msgstr "Des bêtes sauvages sortent en rampant autour du camp. Touche chacune avant qu'elle ne morde le sac à dos."
 
 #. data/land_games.json: duck_and_dodge.name (a land game: Sinoi off the line)
 msgid "Duck and Dodge"

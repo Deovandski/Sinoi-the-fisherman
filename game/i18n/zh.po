@@ -1065,18 +1065,6 @@ msgstr "中心和边缘同时按！"
 msgid "Wrong"
 msgstr "错了"
 
-#: scripts/fight/modes/tire_it_out.gd
-msgid "It ran for open water!"
-msgstr "它冲向开阔水域了！"
-
-#: scripts/fight/modes/tire_it_out.gd
-msgid "Turned back!"
-msgstr "掉头了！"
-
-#: scripts/fight/modes/tire_it_out.gd
-msgid "Too tired"
-msgstr "太累了"
-
 #: scripts/fight/modes/twin_drift.gd
 msgid "Both squares!"
 msgstr "两个方块！"
@@ -3952,14 +3940,6 @@ msgstr "偷鱼蟹"
 msgid "Tap the crabs as they pop out of their holes, before they take a bite of your fish."
 msgstr "螃蟹从洞里冒出来时点击它们，别让它们咬到你的鱼。"
 
-#. data/fight_modes.json: tire_it_out.name
-msgid "Tire It Out"
-msgstr "耗尽它"
-
-#. data/fight_modes.json: tire_it_out.hint
-msgid "The fish runs for open water at the top. Tap ahead of it to throw a pebble: a close splash turns it back. Throws cost stamina."
-msgstr "鱼会冲向顶部的开阔水域。在它前面点击扔一颗石子：溅起的水花离得近，它就会掉头。扔石子会消耗体力。"
-
 #. data/places.json: Sanbi.water
 msgid "Sea, harbour"
 msgstr "海，港口"
@@ -4940,8 +4920,8 @@ msgid "Scare Them Off"
 msgstr "把它们吓跑"
 
 #. data/land_games.json: scare_them_off.hint (how to play it)
-msgid "Something creeps toward the top. Tap ahead of it to throw a pebble: a close one turns it back. Throws cost stamina."
-msgstr "有东西朝上面爬过来。点它前面扔一颗石子：扔得近就能把它赶回去。扔石子要消耗体力。"
+msgid "Wild beasts creep out round the camp. Tap each one before it snaps up a bite of the backpack."
+msgstr "野兽从营地四周悄悄钻出来。在它们咬到背包之前，一个个点掉。"
 
 #. data/land_games.json: duck_and_dodge.name (a land game: Sinoi off the line)
 msgid "Duck and Dodge"

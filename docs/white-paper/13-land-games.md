@@ -33,7 +33,7 @@ Why *(inferred)*: the road escapes ([#253](https://github.com/Deovandski/Sinoi-t
 | Run for It | Leap Run | The Blue Wozens, the Walking Skin, Aldemeri bandits |
 | Dodge the Herd | River Run | Bagarisa herd, sandstorm |
 | Sneak Across | Current Crossing | Crocus, sea fog |
-| Scare Them Off | Tire It Out | Wozen pack |
+| Scare Them Off | Crab Thieves (was Tire It Out until #383) | Wozen pack |
 | Duck and Dodge | Deep Drop | Falling greenbread |
 | Ride the Swell | Wave Ride | Ptaina, smugglers |
 | Into the School | Net Sweep | A huge school ([#375](https://github.com/Deovandski/Sinoi-the-fisherman/issues/375)) |

@@ -1066,18 +1066,6 @@ msgstr ""
 msgid "Wrong"
 msgstr ""
 
-#: scripts/fight/modes/tire_it_out.gd
-msgid "It ran for open water!"
-msgstr ""
-
-#: scripts/fight/modes/tire_it_out.gd
-msgid "Turned back!"
-msgstr ""
-
-#: scripts/fight/modes/tire_it_out.gd
-msgid "Too tired"
-msgstr ""
-
 #: scripts/fight/modes/twin_drift.gd
 msgid "Both squares!"
 msgstr ""
@@ -3987,14 +3975,6 @@ msgstr ""
 msgid "Tap the crabs as they pop out of their holes, before they take a bite of your fish."
 msgstr ""
 
-#. data/fight_modes.json: tire_it_out.name
-msgid "Tire It Out"
-msgstr ""
-
-#. data/fight_modes.json: tire_it_out.hint
-msgid "The fish runs for open water at the top. Tap ahead of it to throw a pebble: a close splash turns it back. Throws cost stamina."
-msgstr ""
-
 #. data/places.json: Sanbi.water
 msgid "Sea, harbour"
 msgstr ""
@@ -4978,7 +4958,7 @@ msgid "Scare Them Off"
 msgstr ""
 
 #. data/land_games.json: scare_them_off.hint (how to play it)
-msgid "Something creeps toward the top. Tap ahead of it to throw a pebble: a close one turns it back. Throws cost stamina."
+msgid "Wild beasts creep out round the camp. Tap each one before it snaps up a bite of the backpack."
 msgstr ""
 
 #. data/land_games.json: duck_and_dodge.name (a land game: Sinoi off the line)

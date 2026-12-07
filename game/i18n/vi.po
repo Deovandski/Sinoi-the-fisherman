@@ -1065,18 +1065,6 @@ msgstr "Giữa và mép cùng lúc!"
 msgid "Wrong"
 msgstr "Sai"
 
-#: scripts/fight/modes/tire_it_out.gd
-msgid "It ran for open water!"
-msgstr "Nó lao ra vùng nước rộng!"
-
-#: scripts/fight/modes/tire_it_out.gd
-msgid "Turned back!"
-msgstr "Quay lại rồi!"
-
-#: scripts/fight/modes/tire_it_out.gd
-msgid "Too tired"
-msgstr "Mệt quá"
-
 #: scripts/fight/modes/twin_drift.gd
 msgid "Both squares!"
 msgstr "Cả hai ô!"
@@ -3952,14 +3940,6 @@ msgstr "Cua trộm"
 msgid "Tap the crabs as they pop out of their holes, before they take a bite of your fish."
 msgstr "Chạm vào lũ cua khi chúng ló ra khỏi hang, trước khi chúng cắn cá của bạn."
 
-#. data/fight_modes.json: tire_it_out.name
-msgid "Tire It Out"
-msgstr "Làm nó kiệt sức"
-
-#. data/fight_modes.json: tire_it_out.hint
-msgid "The fish runs for open water at the top. Tap ahead of it to throw a pebble: a close splash turns it back. Throws cost stamina."
-msgstr "Cá lao ra vùng nước rộng ở phía trên. Chạm phía trước nó để ném hòn sỏi: nước bắn gần sẽ khiến nó quay lại. Mỗi lần ném tốn sức."
-
 #. data/places.json: Sanbi.water
 msgid "Sea, harbour"
 msgstr "Biển, cảng"
@@ -4940,8 +4920,8 @@ msgid "Scare Them Off"
 msgstr "Đuổi chúng đi"
 
 #. data/land_games.json: scare_them_off.hint (how to play it)
-msgid "Something creeps toward the top. Tap ahead of it to throw a pebble: a close one turns it back. Throws cost stamina."
-msgstr "Có thứ gì bò lên phía trên. Chạm phía trước nó để ném hòn sỏi: ném gần sẽ làm nó quay lại. Ném tốn sức."
+msgid "Wild beasts creep out round the camp. Tap each one before it snaps up a bite of the backpack."
+msgstr "Thú hoang lẻn ra quanh trại. Chạm từng con trước khi nó đớp một miếng vào ba lô."
 
 #. data/land_games.json: duck_and_dodge.name (a land game: Sinoi off the line)
 msgid "Duck and Dodge"
