@@ -3410,6 +3410,15 @@ msgid "Got a %s."
 msgstr "Nhận được một %s."
 
 #: scripts/ui/road_event_card.gd
+#, c-format
+msgid "Caught a %s: %s, %.1f cm. +%d XP."
+msgstr "Câu được %s: %s, %.1f cm. +%d XP."
+
+#: scripts/ui/road_event_card.gd
+msgid "No room in the backpack: it waits in the hand."
+msgstr "Ba lô hết chỗ: nó nằm trên tay."
+
+#: scripts/ui/road_event_card.gd
 msgid "Sinoi will sleep at the merchants' campfire tonight."
 msgstr "Tối nay Sinoi sẽ ngủ bên đống lửa của các thương nhân."
 
@@ -4942,6 +4951,14 @@ msgstr "Cưỡi sóng lừng"
 msgid "The boat rides a swell. Hold on the way down a wave to pick up speed; let go to fly off the crest. Land on the far side's downslope."
 msgstr "Con thuyền cưỡi trên sóng lừng. Giữ khi xuống dốc sóng để tăng tốc; thả ra để bay khỏi đỉnh sóng. Đáp xuống sườn dốc bên kia."
 
+#. data/land_games.json: into_the_school.name (a land game: Sinoi off the line)
+msgid "Into the School"
+msgstr "Vào Đàn Cá"
+
+#. data/land_games.json: into_the_school.hint (how to play it)
+msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."
+msgstr "Đàn cá nhảy qua bên thuyền. Vuốt qua để vợt những con nhảy lên vào lưới, và lấp đầy thanh để câu được con lớn. Nhấc ngón tay lên trước khi chạm con có gai."
+
 #. data/road_events.json: bandit_leftovers.title (an event on the road; kid friendly, plain words)
 msgid "A bandit camp, left behind"
 msgstr "Một trại cướp bị bỏ lại"
@@ -5294,6 +5311,22 @@ msgstr "Một con Sanbi khổng lồ trồi lên cạnh thuyền và nhìn chằ
 #. data/road_events.json: giant_sanbi: a choice (a button)
 msgid "Stare back"
 msgstr "Nhìn lại"
+
+#. data/road_events.json: passing_school.title (an event on the road; kid friendly, plain words)
+msgid "A huge school"
+msgstr "Một đàn khổng lồ"
+
+#. data/road_events.json: passing_school.text (an event on the road; kid friendly, plain words)
+msgid "A huge school of fish streams past the boat. Sinoi grabs his rod: time for some action!"
+msgstr "Một đàn cá khổng lồ lướt qua bên thuyền. Sinoi chộp lấy cần câu: đến lúc hành động rồi!"
+
+#. data/road_events.json: passing_school: a choice (a button)
+msgid "Cast into the school!"
+msgstr "Quăng vào đàn cá!"
+
+#. data/road_events.json: passing_school: a choice (a button)
+msgid "Just watch"
+msgstr "Chỉ ngắm thôi"
 
 #. data/road_events.json: omens.tracks (a sign or a rumour on the road)
 msgid "Fresh tracks cross the road. Something big came this way."

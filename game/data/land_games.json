@@ -49,6 +49,14 @@
 			"engine": "wave_ride",
 			"hint": "The boat rides a swell. Hold on the way down a wave to pick up speed; let go to fly off the crest. Land on the far side's downslope.",
 			"tuning": {}
+		},
+		{
+			"id": "into_the_school",
+			"hero": "",
+			"name": "Into the School",
+			"engine": "net_sweep",
+			"hint": "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one.",
+			"tuning": {"spacing": [0.6, 0.4], "pairs": [0.5, 0.7], "spiny": [0.1, 0.2]}
 		}
 	]
 }

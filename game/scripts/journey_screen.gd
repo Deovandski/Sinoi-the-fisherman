@@ -546,6 +546,9 @@ func _on_choice(card: RoadEventCard, e: Dictionary, choice: Dictionary, i: int) 
 
 
 func _resolve(card: RoadEventCard, effects: Dictionary, headline: String, i: int) -> void:
+	if effects.has("catch"):   # a school's fish come from where the boat is (issue #375)
+		effects = effects.duplicate()
+		effects["at"] = RoadEvents.near_place(_trip, i)
 	var lines := RoadEvents.apply(_save, effects, _rng)
 	var extra := 0
 	for l in lines:

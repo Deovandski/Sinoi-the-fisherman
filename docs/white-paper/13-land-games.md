@@ -36,6 +36,7 @@ Why *(inferred)*: the road escapes ([#253](https://github.com/Deovandski/Sinoi-t
 | Scare Them Off | Tire It Out | Wozen pack |
 | Duck and Dodge | Deep Drop | Falling greenbread |
 | Ride the Swell | Wave Ride | Ptaina, smugglers |
+| Into the School | Net Sweep | A huge school ([#375](https://github.com/Deovandski/Sinoi-the-fisherman/issues/375)) |
 
 The names and hints are Claude's first draft *(waiting for Deo)*.
 
