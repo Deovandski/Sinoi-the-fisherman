@@ -25,6 +25,7 @@ func _init() -> void:
 	_test_river_run()
 	_test_leap_run()
 	_test_depth_slider()
+	_test_ice_jig_rhythm()
 	if _failures == 0:
 		print("All chapter 11 mode tests passed.")
 	quit(1 if _failures > 0 else 0)
@@ -114,6 +115,32 @@ func _test_depth_slider() -> void:
 	for f in 60:
 		mode.step(1.0 / 60.0, {0: Vector2(x, 110.0)})
 	_check(mode.lure_y > start + 20.0, "depth lane: sliding on the strip moves the lure (%.0f -> %.0f)" % [start, mode.lure_y])
+
+
+## Issue #389: a steady jig draws the fish in faster than a ragged one, and
+## the flick has 0.4 s more.
+func _test_ice_jig_rhythm() -> void:
+	var gains := {}
+	for kind in ["steady", "ragged"]:
+		var mode := FightCatalog.create("ice_jig", 120.0, {"seed": 1, "fade": 0.0, "jig_max": 9999.0}, 0.5)
+		var y := 60.0
+		var dir := 1.0
+		var left := 0.0
+		var stroke := 0
+		for f in 180:
+			if left <= 0.0:
+				dir = -dir
+				stroke += 1
+				left = 0.25 if kind == "steady" else (0.1 if stroke % 2 == 0 else 0.45)
+			left -= 1.0 / 60.0
+			y += dir * 1.5
+			mode.step(1.0 / 60.0, {0: Vector2(80.0, y)})
+			if mode.phase != 0:
+				break
+		gains[kind] = mode.interest if mode.phase == 0 else 1.0
+	_check(gains.steady > gains.ragged + 0.1, "ice jig: a steady rhythm draws the fish in faster (%.2f vs %.2f)" % [gains.steady, gains.ragged])
+	var easy := FightCatalog.create("ice_jig", 120.0, {"seed": 1}, 0.0)
+	_check(is_equal_approx(easy.num("window", 0.0), 1.0), "ice jig: the flick's window is 0.4 s longer (1 s when easy)")
 
 
 func _check(ok: bool, label: String) -> void:

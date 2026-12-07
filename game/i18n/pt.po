@@ -897,6 +897,10 @@ msgstr "Devagar"
 msgid "Faster"
 msgstr "Mais rápido"
 
+#: scripts/fight/modes/ice_jig.gd
+msgid "Steady"
+msgstr "Constante"
+
 #: scripts/fight/modes/knot_tying.gd
 msgid "A neat knot!"
 msgstr "Um nó caprichado!"
@@ -3957,8 +3961,8 @@ msgid "Ice Jig"
 msgstr "Pesca no Gelo"
 
 #. data/fight_modes.json: ice_jig.hint
-msgid "Move your finger up and down to jig, as the track on the right shows. When the rod tip flashes, flick up hard. Then hold to reel and let go to ease off: the track says Slow or Faster."
-msgstr "Mova o dedo para cima e para baixo para dar trancos, como mostra a trilha à direita. Quando a ponta da vara piscar, puxe para cima com força. Depois segure para recolher e solte para aliviar: a trilha diz Devagar ou Mais rápido."
+msgid "Move your finger up and down to jig, in a steady rhythm, as the track on the right shows. When the rod tip flashes, flick up hard. Then hold to reel and let go to ease off: the track says Slow or Faster."
+msgstr "Mova o dedo para cima e para baixo para dar jig, num ritmo constante, como mostra a faixa da direita. Quando a ponta da vara piscar, puxe para cima com força. Depois segure para recolher e solte para aliviar: a faixa diz Devagar ou Mais rápido."
 
 #. data/fight_modes.json: knot_tying.name
 msgid "Knot Tying"

@@ -253,9 +253,9 @@
 			"script": "res://scripts/fight/modes/ice_jig.gd",
 			"fingers": 1,
 			"kind": "slide",
-			"hint": "Move your finger up and down to jig, as the track on the right shows. When the rod tip flashes, flick up hard. Then hold to reel and let go to ease off: the track says Slow or Faster.",
+			"hint": "Move your finger up and down to jig, in a steady rhythm, as the track on the right shows. When the rod tip flashes, flick up hard. Then hold to reel and let go to ease off: the track says Slow or Faster.",
 			"gap": 0,
-			"tuning": {"jig": [0.12, 0.1], "fade": [0.05, 0.08], "flick": 320, "window": [0.6, 0.35], "rise": [0.6, 0.8], "ease": [0.6, 0.7], "pull": [0.2, 0.45], "green_low": [0.3, 0.4], "green_high": [0.75, 0.65], "reel_time": [2.5, 3.5], "patience": [7.0, 5.0], "fill": [0.09, 0.07], "drain": [0.07, 0.1], "jig_max": [280, 240]}
+			"tuning": {"jig": [0.12, 0.1], "fade": [0.05, 0.08], "flick": 320, "window": [1.0, 0.75], "rise": [0.6, 0.8], "ease": [0.6, 0.7], "pull": [0.2, 0.45], "green_low": [0.3, 0.4], "green_high": [0.75, 0.65], "reel_time": [2.5, 3.5], "patience": [7.0, 5.0], "fill": [0.09, 0.07], "drain": [0.07, 0.1], "jig_max": [280, 240]}
 		},
 		{
 			"id": "knot_tying",

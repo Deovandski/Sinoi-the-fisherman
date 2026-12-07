@@ -897,6 +897,10 @@ msgstr "धीरे"
 msgid "Faster"
 msgstr "तेज़"
 
+#: scripts/fight/modes/ice_jig.gd
+msgid "Steady"
+msgstr "एक-सा"
+
 #: scripts/fight/modes/knot_tying.gd
 msgid "A neat knot!"
 msgstr "बढ़िया गाँठ!"
@@ -3957,8 +3961,8 @@ msgid "Ice Jig"
 msgstr "बर्फ़ में मछली"
 
 #. data/fight_modes.json: ice_jig.hint
-msgid "Move your finger up and down to jig, as the track on the right shows. When the rod tip flashes, flick up hard. Then hold to reel and let go to ease off: the track says Slow or Faster."
-msgstr "दाईं ओर की पटरी के मुताबिक़ उंगली ऊपर-नीचे करके झटके दें। जब छड़ी की नोक चमके, ज़ोर से ऊपर झटकें। फिर रील के लिए दबाए रखें और ढील के लिए छोड़ें: पटरी 'धीरे' या 'तेज़' बताती है।"
+msgid "Move your finger up and down to jig, in a steady rhythm, as the track on the right shows. When the rod tip flashes, flick up hard. Then hold to reel and let go to ease off: the track says Slow or Faster."
+msgstr "चारे को झटकने के लिए उँगली ऊपर-नीचे चलाएँ, एक-सी लय में, जैसा दाईं पट्टी दिखाती है। जब छड़ की नोक चमके, ज़ोर से ऊपर झटकें। फिर डोर लपेटने के लिए दबाए रखें और ढील के लिए छोड़ें: पट्टी बताती है धीरे या और तेज़।"
 
 #. data/fight_modes.json: knot_tying.name
 msgid "Knot Tying"

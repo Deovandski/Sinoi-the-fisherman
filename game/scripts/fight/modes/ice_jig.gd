@@ -10,6 +10,13 @@ extends FightMode
 ## place of the fixed line gauge): its grooves slide up and down in the jig's
 ## rhythm, only up when the flick is coming, and with the reel; and it says
 ## "Slow" or "Faster" when your jig or your reeling needs it.
+##
+## Rhythm (Deovandski, play testing, issue #389: "the scoring on getting the
+## fisher closer to be the rhythm of the user going up/down consistently"):
+## each turn of the jig draws the fish in by 'jig' times how steady the last
+## few strokes were (each about as long as the one before), from a quarter
+## for a ragged jig to a little more than full for a steady one. The track
+## says "Steady" when the rhythm wanders. The flick's window is 0.4 s longer.
 
 enum Phase { JIG, FLASH, REEL }
 
@@ -27,6 +34,10 @@ var _idle := 0.0
 var advice := ""          # "slower", "faster" or "" (shown on the track)
 var _groove := 0.0        # how far the track's grooves have slid
 var _since_jig := 0.0
+var _strokes: Array[float] = []   # the last few strokes' lengths (s), for the rhythm
+var _last_turn := -1.0
+## How steady the jig's rhythm is, 0..1 (issue #389).
+var rhythm := 0.0
 var _bot_t := 0.0
 var _bot_y := 60.0
 
@@ -63,13 +74,18 @@ func _step(delta: float, fingers: Dictionary) -> float:
 			var too_fast := absf(_speed) > num("jig_max", 260.0) and not flick
 			if jigged > 0.0:
 				_since_jig = 0.0
+				_stroke()
 				if not too_fast:
-					interest = minf(interest + num("jig", 0.09), 1.0)
+					interest = minf(interest + num("jig", 0.09) * (0.25 + 0.95 * rhythm), 1.0)
 				_idle = 0.0
 			if too_fast:
 				advice = "slower"
 			elif _since_jig > 0.7:
 				advice = "faster"
+				_strokes.clear()
+				rhythm = 0.0
+			elif _strokes.size() >= 3 and rhythm < 0.5:
+				advice = "steady"
 			if flick and interest > 0.05:
 				out += _spooked()
 			elif interest >= 1.0:
@@ -129,6 +145,30 @@ func _step(delta: float, fingers: Dictionary) -> float:
 				sfx("hit")
 				out += num("fill", 0.08) * 2.0
 	return out
+
+
+## A turn of the jig: remembers the stroke's length and works out how
+## steady the last few were (1 when they're all the same length).
+func _stroke() -> void:
+	if _last_turn >= 0.0:
+		var length := time - _last_turn
+		if length > 0.05 and length < 1.0:
+			_strokes.append(length)
+			if _strokes.size() > 4:
+				_strokes.pop_front()
+	_last_turn = time
+	if _strokes.size() < 2:
+		rhythm = 0.3
+		return
+	var mean := 0.0
+	for l in _strokes:
+		mean += l
+	mean /= _strokes.size()
+	var spread := 0.0
+	for l in _strokes:
+		spread += absf(l - mean)
+	spread /= _strokes.size()
+	rhythm = clampf(1.0 - 2.5 * spread / maxf(mean, 0.01), 0.0, 1.0)
 
 
 func _spooked() -> float:
@@ -214,6 +254,8 @@ func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
 		text(canvas, Vector2(mid.x - 2.0, tr_rect.end.y - 4.0), tr("Slow"), RED, 7)
 	elif advice == "faster":
 		text(canvas, Vector2(mid.x - 2.0, tr_rect.end.y - 4.0), tr("Faster"), GOLD, 7)
+	elif advice == "steady":
+		text(canvas, Vector2(mid.x - 2.0, tr_rect.end.y - 4.0), tr("Steady"), GOLD, 7)
 	if phase == Phase.REEL:
 		progress_arc(canvas, c, r + 4.0, landed, GOLD, 2.0)
 
