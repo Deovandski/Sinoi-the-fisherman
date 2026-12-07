@@ -2712,16 +2712,28 @@ msgid "Mixed ages"
 msgstr "年齢まちまち"
 
 #: scripts/skills.gd
-msgid "Hash fish bite here more than in most places at night. Hifuna's poison spread this way."
-msgstr "夜、ここではハッシュの魚がほかの多くの場所よりよく食いつく。ヒフナの毒がこちらへ広がった。"
+msgid "No Hash fish here. The Fost stone in the water keeps them out."
+msgstr "ここにハッシュの魚はいない。水の中のフォストストーンが寄せつけない。"
 
 #: scripts/skills.gd
-msgid "Hash fish seldom bite here. Hifuna is far away."
-msgstr "ここではハッシュの魚はめったに食いつかない。ヒフナは遠い。"
+msgid "Hash fish bite here more than anywhere at night. Hifuna's poison leeched into this water."
+msgstr "夜、ここではハッシュの魚がどこよりもよく食いつく。ヒフナの毒がこの水にしみ込んだ。"
 
 #: scripts/skills.gd
-msgid "Hash fish bite here at night about as often as anywhere."
-msgstr "夜、ここのハッシュの魚の食いつきはどこでも同じくらい。"
+msgid "Hash fish often bite here at night. Hifuna's poison spread this way."
+msgstr "夜、ここではハッシュの魚がよく食いつく。ヒフナの毒がこちらへ広がった。"
+
+#: scripts/skills.gd
+msgid "Hash fish sometimes bite here at night."
+msgstr "夜、ここではハッシュの魚がときどき食いつく。"
+
+#: scripts/skills.gd
+msgid "Hash fish rarely bite here."
+msgstr "ここではハッシュの魚はめったに食いつかない。"
+
+#: scripts/skills.gd
+msgid "Hash fish almost never bite here. Hifuna is far away."
+msgstr "ここではハッシュの魚はほとんど食いつかない。ヒフナは遠い。"
 
 #: scripts/skills.gd
 msgid "day and night"

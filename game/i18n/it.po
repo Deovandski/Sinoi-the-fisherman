@@ -2738,16 +2738,28 @@ msgid "Mixed ages"
 msgstr "Età miste"
 
 #: scripts/skills.gd
-msgid "Hash fish bite here more than in most places at night. Hifuna's poison spread this way."
-msgstr "Di notte i pesci Hash qui abboccano più che nella maggior parte dei posti. Il veleno di Hifuna si è sparso fin qui."
+msgid "No Hash fish here. The Fost stone in the water keeps them out."
+msgstr "Qui non ci sono pesci Hash. La Fost Stone nell'acqua li tiene lontani."
 
 #: scripts/skills.gd
-msgid "Hash fish seldom bite here. Hifuna is far away."
-msgstr "Qui i pesci Hash abboccano di rado. Hifuna è lontana."
+msgid "Hash fish bite here more than anywhere at night. Hifuna's poison leeched into this water."
+msgstr "Di notte i pesci Hash qui abboccano più che in ogni altro posto. Il veleno di Hifuna è filtrato in quest'acqua."
 
 #: scripts/skills.gd
-msgid "Hash fish bite here at night about as often as anywhere."
-msgstr "Di notte i pesci Hash qui abboccano più o meno come ovunque."
+msgid "Hash fish often bite here at night. Hifuna's poison spread this way."
+msgstr "Di notte i pesci Hash qui abboccano spesso. Il veleno di Hifuna si è sparso fin qui."
+
+#: scripts/skills.gd
+msgid "Hash fish sometimes bite here at night."
+msgstr "Di notte i pesci Hash qui a volte abboccano."
+
+#: scripts/skills.gd
+msgid "Hash fish rarely bite here."
+msgstr "Qui i pesci Hash abboccano di rado."
+
+#: scripts/skills.gd
+msgid "Hash fish almost never bite here. Hifuna is far away."
+msgstr "Qui i pesci Hash non abboccano quasi mai. Hifuna è lontana."
 
 #: scripts/skills.gd
 msgid "day and night"

@@ -142,36 +142,37 @@ static func school_text(school: String) -> String:
 
 
 ## With any Fish sense, Sinoi also senses how often Hash fish bite at a
-## place at night (issue #254: Hifuna's poison spread through the water,
-## rarer the farther away): "more", "usual" or "less" than most places, or
-## "" where no Hash fish bites or he has no Fish sense. Trip.hash_spread()
-## gives the number; the most of the place's waters counts.
-static func hash_sense(save: Dictionary, place: String) -> String:
+## place at night (issue #254): the Hash band of its waters in the World Lore
+## (Waters), the commonest of them where it has more than one: 1 (most) to 5
+## (rarest), 0 where no Hash fish lives, -1 without Fish sense or where no
+## water is known.
+static func hash_sense(save: Dictionary, place: String) -> int:
 	if not senses_school(save):
-		return ""
-	var best := -1.0
+		return -1
+	var best := -1
 	for f in Travel.fishing(place):
-		var kind := str(f.kind)
-		if Trip.pool(kind, true, place).any(func(fish): return fish.has("hash_of")):
-			best = maxf(best, Trip.hash_spread(place, kind))
-	if best < 0.0:
-		return ""
-	var s: Dictionary = config().get("skills", {}).get("sense", {}).get("hash", {})
-	if best >= float(s.get("more", 1.25)):
-		return "more"
-	if best <= float(s.get("less", 0.75)):
-		return "less"
-	return "usual"
+		var b := Waters.band(place, str(f.kind))
+		if b > 0 and (best <= 0 or b < best):
+			best = b
+		elif b == 0 and best < 0:
+			best = 0
+	return best
 
 
 ## What hash_sense() says, as a sentence.
-static func hash_text(sense: String) -> String:
-	match sense:
-		"more":
-			return TranslationServer.translate("Hash fish bite here more than in most places at night. Hifuna's poison spread this way.")
-		"less":
-			return TranslationServer.translate("Hash fish seldom bite here. Hifuna is far away.")
-	return TranslationServer.translate("Hash fish bite here at night about as often as anywhere.")
+static func hash_text(band: int) -> String:
+	match band:
+		0:
+			return TranslationServer.translate("No Hash fish here. The Fost stone in the water keeps them out.")
+		1:
+			return TranslationServer.translate("Hash fish bite here more than anywhere at night. Hifuna's poison leeched into this water.")
+		2:
+			return TranslationServer.translate("Hash fish often bite here at night. Hifuna's poison spread this way.")
+		3:
+			return TranslationServer.translate("Hash fish sometimes bite here at night.")
+		4:
+			return TranslationServer.translate("Hash fish rarely bite here.")
+	return TranslationServer.translate("Hash fish almost never bite here. Hifuna is far away.")
 
 
 ## Danger sense (issue #253): what Sinoi senses of the road ahead.

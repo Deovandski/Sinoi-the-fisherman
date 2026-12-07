@@ -2842,16 +2842,28 @@ msgid "Mixed ages"
 msgstr "أعمار مختلطة"
 
 #: scripts/skills.gd
-msgid "Hash fish bite here more than in most places at night. Hifuna's poison spread this way."
-msgstr "في الليل، تعضّ أسماك الهاش هنا أكثر من معظم الأماكن. انتشر سمّ هيفونا إلى هذه الناحية."
+msgid "No Hash fish here. The Fost stone in the water keeps them out."
+msgstr "لا توجد أسماك هاش هنا. حجر فوست في الماء يُبعدها."
 
 #: scripts/skills.gd
-msgid "Hash fish seldom bite here. Hifuna is far away."
-msgstr "نادرًا ما تعضّ أسماك الهاش هنا. هيفونا بعيدة."
+msgid "Hash fish bite here more than anywhere at night. Hifuna's poison leeched into this water."
+msgstr "في الليل، تعضّ أسماك الهاش هنا أكثر من أي مكان. تسرّب سمّ هيفونا إلى هذا الماء."
 
 #: scripts/skills.gd
-msgid "Hash fish bite here at night about as often as anywhere."
-msgstr "في الليل، تعضّ أسماك الهاش هنا بقدر ما تعضّ في أي مكان."
+msgid "Hash fish often bite here at night. Hifuna's poison spread this way."
+msgstr "في الليل، كثيرًا ما تعضّ أسماك الهاش هنا. انتشر سمّ هيفونا إلى هذه الناحية."
+
+#: scripts/skills.gd
+msgid "Hash fish sometimes bite here at night."
+msgstr "في الليل، تعضّ أسماك الهاش هنا أحيانًا."
+
+#: scripts/skills.gd
+msgid "Hash fish rarely bite here."
+msgstr "نادرًا ما تعضّ أسماك الهاش هنا."
+
+#: scripts/skills.gd
+msgid "Hash fish almost never bite here. Hifuna is far away."
+msgstr "لا تكاد أسماك الهاش تعضّ هنا أبدًا. هيفونا بعيدة."
 
 #: scripts/skills.gd
 msgid "day and night"

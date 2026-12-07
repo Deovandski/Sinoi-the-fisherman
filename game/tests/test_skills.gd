@@ -27,7 +27,7 @@ func _init() -> void:
 	_check(is_equal_approx(Skills.loan_rate(save, 0.07), 0.06) and is_equal_approx(Skills.loan_rate(save, 0.01), 0.01), "and loans cost 1% less, never under 1%")
 	_check(Skills.forecast_days(save) == 0 and Skills.forecast(save, "Sanbi").is_empty(), "no Fish sense: no weather ahead")
 	# How often Hash fish bite at a place (issue #254) needs any Fish sense.
-	_check(Skills.hash_sense(save, "Sanbi") == "", "no Fish sense, no Hash sense")
+	_check(Skills.hash_sense(save, "Sanbi") == -1, "no Fish sense, no Hash sense")
 	_check(Skills.spend(save, "sense") and Skills.sensed(save) == ["karkoi"], "a Fish sense point: a sense for the first fish")
 	_check(Skills.forecast_days(save) == 1, "a Fish sense point: the weather one day ahead (issue #147)")
 	var ahead := Skills.forecast(save, "Sanbi")
@@ -64,13 +64,14 @@ func _init() -> void:
 	screen.get("_box").free()
 	screen.free()
 
-	# Hash sense (issue #254): near Hifuna and on the sea east of it more,
-	# far south-west less, nothing where no Hash fish bites.
-	_check(Skills.hash_sense(save, "Sanbi") == "more" and Skills.hash_sense(save, "Tolerideme") == "more", "Hash sense: more by Hifuna and on the east sea (%s, %s)" % [Skills.hash_sense(save, "Sanbi"), Skills.hash_sense(save, "Tolerideme")])
-	_check(Skills.hash_sense(save, "SweetLake") == "less", "Hash sense: less far from Hifuna (%s)" % Skills.hash_sense(save, "SweetLake"))
-	_check(Skills.hash_sense(save, "Triangle") == "usual", "Hash sense: usual in between (%s)" % Skills.hash_sense(save, "Triangle"))
-	_check(Skills.hash_sense(save, "Aldemeri") == "", "Hash sense: nothing where nobody fishes")
-	_check(Skills.hash_text("more") != Skills.hash_text("less") and Skills.hash_text("usual") != Skills.hash_text("less"), "Hash sense: a sentence each")
+	# Hash sense (issue #254): the band of the place's waters, the commonest.
+	_check(Skills.hash_sense(save, "Fuhrair") == 1 and Skills.hash_sense(save, "Tastyleaf") == 2 and Skills.hash_sense(save, "Sanbi") == 4 and Skills.hash_sense(save, "SweetLake") == 5, "Hash sense: the water's band (%d %d %d %d)" % [Skills.hash_sense(save, "Fuhrair"), Skills.hash_sense(save, "Tastyleaf"), Skills.hash_sense(save, "Sanbi"), Skills.hash_sense(save, "SweetLake")])
+	_check(Skills.hash_sense(save, "Waterfall") == 0, "Hash sense: none in Fost Run")
+	_check(Skills.hash_sense(save, "Aldemeri") == -1, "Hash sense: nothing where nobody fishes")
+	var said := {}
+	for b in range(0, 6):
+		said[Skills.hash_text(b)] = true
+	_check(said.size() == 6, "Hash sense: a sentence for each band")
 
 	# Energy after sleep follows the skill.
 	save.play.energy = 0

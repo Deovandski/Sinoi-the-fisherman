@@ -573,10 +573,11 @@ func _build_senses() -> void:
 			var id := str(fish.id)
 			row.chip(FishCatalog.art(id, 12), {}, {"title": tr(str(fish.name)), "text": tr("Fish sense: %s") % Skills.describe(fish)},
 				func(): FishPopup.show_for(self, id, {"save": save, "place": _selected, "mark": 1, "reasons": []}))
-		var how := Skills.hash_sense(save, _selected) if t == "night" else ""
-		if how != "":
-			var look := {"mark": {"more": "up", "less": "down"}.get(how, "dot"), "tone": "orange" if how == "more" else ""}
-			row.chip(HudIcons.icon("hash"), look, {"title": tr("Hash fish"), "text": Skills.hash_text(how)})
+		var band := Skills.hash_sense(save, _selected) if t == "night" else -1
+		if band >= 0:
+			var look := {"mark": "none" if band == 0 else ("up" if band <= 2 else ("dot" if band == 3 else "down")),
+				"tone": {1: "red", 2: "orange"}.get(band, "")}
+			row.chip(HudIcons.icon("hash"), look, {"title": tr("Hash fish"), "text": Skills.hash_text(band)})
 		if school:
 			var age := UiParts.small_label(Color("ffe08a"))
 			age.text = Skills.school_text(FishCatalog.school(_selected, today, t == "night"))

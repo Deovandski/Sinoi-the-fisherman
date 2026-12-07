@@ -1,0 +1,36 @@
+{
+	"_about": "The water regions of Vraki and their Hash bands, from the World Lore (Deovandski/HusbandOutWorld content/water-regions.json and Legacy/Behind The Scenes/World Lore/Land.md › Water Regions; names, borders and bands approved by Deovandski on 2026-12-06; issue #254). The series wins: change a name or a band there first, then here. 'band' is how common a Hash mutation is in that water, 1 (the most) to 5 (the rarest): rarer the farther from Hifuna, pushed down further by the Fost stone in the Tolerideme Sea, Fost Run, Sanbi Bay and Aldemeri Reach. 'no_hash': no Hash fish at all (Fost Run: 'There is no Hash fish there at all'). 'bands' says how often a Hash fish bites in each band, times its usual bite (Trip.hash_spread()); The map's Fish sense chip shows bands 1 and 2 as ▲ (red, orange), 3 as a dot, 4 and 5 as ▼ and no Hash fish as ✕. Those numbers are Claude's first guess, Deovandski's to set. Each fishing spot in places.json names its water ('water'), and may give its own 'band' where the lore splits a water (Lukewarm Lake is band 1 at its north end, by Fuhrair).",
+	"bands": {
+		"1": {"name": "Most", "hash": 2.0},
+		"2": {"name": "Often", "hash": 1.5},
+		"3": {"name": "Sometimes", "hash": 1.0},
+		"4": {"name": "Rare", "hash": 0.5},
+		"5": {"name": "Rarest", "hash": 0.25}
+	},
+	"waters": [
+		{"id": "F1", "name": "Lukewarm Lake", "group": "fresh", "band": 2},
+		{"id": "F2", "name": "Tolerideme Sea", "group": "fresh", "band": 3},
+		{"id": "F3", "name": "Fost Run", "group": "fresh", "band": 5, "no_hash": true},
+		{"id": "F4", "name": "Cruro Swamps", "group": "fresh", "band": 2},
+		{"id": "F5", "name": "Forkwaters", "group": "fresh", "band": 3},
+		{"id": "F6", "name": "Shared Delta", "group": "fresh", "band": 4},
+		{"id": "F7", "name": "Freeish Bay", "group": "fresh", "band": 5},
+		{"id": "F8", "name": "Blood Lakes", "group": "fresh", "band": 5},
+		{"id": "F9", "name": "Sweetlake", "group": "fresh", "band": 5},
+		{"id": "F10", "name": "Midridge Ponds", "group": "fresh", "band": 4},
+		{"id": "F11", "name": "Boiling Lake", "group": "fresh", "band": 4},
+		{"id": "F12", "name": "Hifuna Lakes", "group": "fresh", "band": 1},
+		{"id": "S1", "name": "Sanbi Bay", "group": "salt", "band": 4},
+		{"id": "S2", "name": "Aldemeri Reach", "group": "salt", "band": 4},
+		{"id": "S3", "name": "Midwater", "group": "salt", "band": 4},
+		{"id": "S4", "name": "Deltamouth", "group": "salt", "band": 4},
+		{"id": "S5", "name": "Ganyrami Bay", "group": "salt", "band": 5},
+		{"id": "S6", "name": "Otherside Strait", "group": "salt", "band": 4},
+		{"id": "S7", "name": "Fogwater", "group": "salt", "band": 4},
+		{"id": "S8", "name": "Eastreach", "group": "salt", "band": 2},
+		{"id": "S9", "name": "Badwater", "group": "salt", "band": 1},
+		{"id": "S10", "name": "Newland Crossing", "group": "salt", "band": 3},
+		{"id": "S11", "name": "Stormwater", "group": "salt", "band": 5},
+		{"id": "S12", "name": "Whiteland Sea", "group": "salt", "band": 5}
+	]
+}

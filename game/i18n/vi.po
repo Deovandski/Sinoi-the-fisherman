@@ -2712,16 +2712,28 @@ msgid "Mixed ages"
 msgstr "Lẫn lộn tuổi"
 
 #: scripts/skills.gd
-msgid "Hash fish bite here more than in most places at night. Hifuna's poison spread this way."
-msgstr "Ban đêm, cá Hash cắn câu ở đây nhiều hơn hầu hết các nơi. Chất độc của Hifuna đã lan tới đây."
+msgid "No Hash fish here. The Fost stone in the water keeps them out."
+msgstr "Ở đây không có cá Hash. Đá Fost trong nước giữ chúng tránh xa."
 
 #: scripts/skills.gd
-msgid "Hash fish seldom bite here. Hifuna is far away."
-msgstr "Cá Hash hiếm khi cắn câu ở đây. Hifuna ở xa."
+msgid "Hash fish bite here more than anywhere at night. Hifuna's poison leeched into this water."
+msgstr "Ban đêm, cá Hash cắn câu ở đây nhiều hơn bất cứ đâu. Chất độc của Hifuna đã ngấm vào vùng nước này."
 
 #: scripts/skills.gd
-msgid "Hash fish bite here at night about as often as anywhere."
-msgstr "Ban đêm, cá Hash cắn câu ở đây cũng như ở bất cứ đâu."
+msgid "Hash fish often bite here at night. Hifuna's poison spread this way."
+msgstr "Ban đêm, cá Hash thường cắn câu ở đây. Chất độc của Hifuna đã lan tới đây."
+
+#: scripts/skills.gd
+msgid "Hash fish sometimes bite here at night."
+msgstr "Ban đêm, cá Hash thỉnh thoảng cắn câu ở đây."
+
+#: scripts/skills.gd
+msgid "Hash fish rarely bite here."
+msgstr "Cá Hash hiếm khi cắn câu ở đây."
+
+#: scripts/skills.gd
+msgid "Hash fish almost never bite here. Hifuna is far away."
+msgstr "Cá Hash hầu như không bao giờ cắn câu ở đây. Hifuna ở xa."
 
 #: scripts/skills.gd
 msgid "day and night"
