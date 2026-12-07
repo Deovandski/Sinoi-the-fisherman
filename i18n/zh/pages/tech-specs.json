@@ -95,6 +95,10 @@
   "en": "Open the game",
   "t": "打开游戏"
  },
+ "23b2d857340c": {
+  "en": "nothing loaded from another site, every outside link named in the privacy policy, every GitHub Action pinned to a commit",
+  "t": "不从其他网站加载任何内容，每个外部链接都写进隐私政策，每个 GitHub Action 都固定到某次提交"
+ },
  "25766278292c": {
   "en": "Want the live numbers for this exact build (commit, test count, translation progress, your browser's specs)? That's <a href=\"~/debug/\">Stats for nerds</a>. This page is the why. That one is the what.",
   "t": "想看这次构建的实时数字（提交、测试数量、翻译进度、你浏览器的规格）？那是<a href=\"~/debug/\">详细统计信息</a>。这一页讲“为什么”，那一页讲“是什么”。"
@@ -179,6 +183,10 @@
   "en": "GitHub Pages",
   "t": "GitHub Pages"
  },
+ "3e4dbec47f55": {
+  "en": "only if it matches the checksum kept in the repo, then cached between runs",
+  "t": "只有与仓库中保存的校验和一致时才安装，然后在两次运行之间保存在缓存里"
+ },
  "3e8a8c816959": {
   "en": "every test and check runs",
   "t": "每项测试和检查都会运行"
@@ -214,10 +222,6 @@
  "516b9485656b": {
   "en": "The Android app has its own workflow: a debug APK for test phones on every change to the game, signed with a throwaway key made on the spot. No keystore, password or other secret is ever in the repository, and release builds are never made in CI.",
   "t": "安卓应用有自己的工作流：游戏每次改动都会为测试手机生成一个调试版 APK，用当场生成的一次性密钥签名。密钥库、密码或其他机密从不进入仓库，正式版也从不在 CI 中构建。"
- },
- "51c48e6f10c2": {
-  "en": "kept in a cache between runs",
-  "t": "在两次运行之间保存在缓存里"
  },
  "524cc297fb47": {
   "en": "Download Godot",
@@ -486,6 +490,10 @@
  "a51db20b066f": {
   "en": "Work out the version",
   "t": "算出版本号"
+ },
+ "a535b32bfa22": {
+  "en": "Check what leaves the site",
+  "t": "检查有什么离开网站"
  },
  "a992c019b59f": {
   "en": "Every mini-game says where the finger goes the same way (issue #333): each one names its kind of touch, and the box draws a red ring with an arrow when a finger is off its target, green with a tick when it's on, and arrows pointing into each spot to tap. Red and green never work alone: colour-blind players get the arrow and the tick.",

@@ -267,7 +267,7 @@
               </li>
               <li class="fc__item fc__item--step">
                 <span class="fc__arrow" aria-hidden="true"></span>
-                <div class="fc__node fc__node--step"><span class="fc__icon" aria-hidden="true">📦</span><b class="fc__t">Download Godot</b><span class="fc__x">kept in a cache between runs</span></div>
+                <div class="fc__node fc__node--step"><span class="fc__icon" aria-hidden="true">📦</span><b class="fc__t">Download Godot</b><span class="fc__x">only if it matches the checksum kept in the repo, then cached between runs</span><code class="fc__c" translate="no">tools/get_godot.py</code></div>
               </li>
               <li class="fc__item fc__item--step">
                 <span class="fc__arrow" aria-hidden="true"></span>
@@ -276,6 +276,10 @@
               <li class="fc__item fc__item--step">
                 <span class="fc__arrow" aria-hidden="true"></span>
                 <div class="fc__node fc__node--step"><span class="fc__icon" aria-hidden="true">🔁</span><b class="fc__t">Check every copy against its source</b><span class="fc__x">shared page parts, game strings, translations, the ideas log</span><code class="fc__c" translate="no">sync_site.py --check</code></div>
+              </li>
+              <li class="fc__item fc__item--step">
+                <span class="fc__arrow" aria-hidden="true"></span>
+                <div class="fc__node fc__node--step"><span class="fc__icon" aria-hidden="true">🔒</span><b class="fc__t">Check what leaves the site</b><span class="fc__x">nothing loaded from another site, every outside link named in the privacy policy, every GitHub Action pinned to a commit</span><code class="fc__c" translate="no">check_outbound.py --check</code></div>
               </li>
               <li class="fc__item fc__item--step">
                 <span class="fc__arrow" aria-hidden="true"></span>

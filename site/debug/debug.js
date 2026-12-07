@@ -38,13 +38,23 @@
     return '[' + '█'.repeat(full) + '░'.repeat(width - full) + ']';
   }
 
+  /** An address this page may link to: one on this site, or an https one. Anything else (javascript:, data:,
+   *  plain http) comes back null and is shown as text. stats.json is our own build's file, but it is still data. */
+  function safeLink(href) {
+    try {
+      var u = new URL(href, location.href);
+      return u.origin === location.origin || u.protocol === 'https:' ? u.href : null;
+    } catch (e) { return null; }
+  }
+
   /** Put text (or a link) in a value. */
   function set(key, text, href) {
     var el = term && term.querySelector('[data-v="' + key + '"]');
     if (!el) return;
-    if (href) {
+    var link = href ? safeLink(href) : null;
+    if (link) {
       var a = document.createElement('a');
-      a.href = href;
+      a.href = link;
       a.rel = 'noopener';
       a.textContent = text;
       el.replaceChildren(a);

@@ -1,4 +1,8 @@
 {
+ "0fc6d8b047f3": {
+  "en": "<strong>Links.</strong> Nothing on these pages is loaded from another website. The pages link to GitHub, Amazon, Suno, husbandoutworld.com and deovandski.com; one of them hears from your browser only if you press its link, and each has its own privacy policy.",
+  "t": "<strong>Links.</strong> Nada nestas páginas é carregado de outro site. As páginas têm links para o GitHub, a Amazon, o Suno, husbandoutworld.com e deovandski.com; cada um deles só recebe algo do seu navegador se você tocar no link, e cada um tem sua própria política de privacidade."
+ },
  "10bd24be98fd": {
   "en": "When you <strong>export</strong> a save, the game writes a JSON file to the place you choose (or your downloads, or your clipboard). When you <strong>import</strong> one, it reads only the file you pick.",
   "t": "Quando você <strong>exporta</strong> um save, o jogo grava um arquivo JSON no lugar que você escolher (ou nos seus downloads, ou na área de transferência). Quando você <strong>importa</strong> um, ele lê só o arquivo que você escolher."
@@ -31,10 +35,6 @@
   "en": "Your save is stored only on your device: in the app's private storage on Android, or in this site's browser storage (IndexedDB) on the web.",
   "t": "Seu save fica guardado só no seu aparelho: no armazenamento privado do app no Android, ou no armazenamento do navegador deste site (IndexedDB) na web."
  },
- "4b5505f9b1e1": {
-  "en": "Last updated November 26, 2026. Copyright (c) 2026, Deovandski Skibinski Junior.",
-  "t": "Última atualização: 26 de novembro de 2026. Copyright (c) 2026, Deovandski Skibinski Junior."
- },
  "56452b6b8068": {
   "en": "Nothing is sent to us or anyone else. The game works offline.",
   "t": "Nada é enviado para nós nem para ninguém. O jogo funciona off-line."
@@ -55,6 +55,10 @@
   "en": "Questions",
   "t": "Dúvidas"
  },
+ "a583db50031a": {
+  "en": "Last updated December 6, 2026. Copyright (c) 2026, Deovandski Skibinski Junior.",
+  "t": "Última atualização: 6 de dezembro de 2026. Copyright (c) 2026, Deovandski Skibinski Junior."
+ },
  "aae5e58a3b87": {
   "en": "The game (Android app and browser version)",
   "t": "O jogo (app Android e versão para navegador)"
@@ -67,13 +71,13 @@
   "en": "Google Play",
   "t": "Google Play"
  },
- "e8f09db77287": {
-  "en": "Links to Amazon and GitHub open in your browser; those sites have their own privacy policies.",
-  "t": "Os links para a Amazon e o GitHub abrem no seu navegador; esses sites têm suas próprias políticas de privacidade."
- },
  "ed8240833c19": {
   "en": "If you install the app from Google Play, Google handles the download and may collect data under its own policies. The app itself adds nothing.",
   "t": "Se você instalar o app pelo Google Play, o Google cuida do download e pode coletar dados de acordo com as próprias políticas. O app em si não acrescenta nada."
+ },
+ "f64d5edb0a1f": {
+  "en": "Links to Amazon, GitHub and the author's websites (husbandoutworld.com, deovandski.com and wizarddeosolutions.com) open in your browser; those sites have their own privacy policies.",
+  "t": "Os links para a Amazon, o GitHub e os sites do autor (husbandoutworld.com, deovandski.com e wizarddeosolutions.com) abrem no seu navegador; esses sites têm suas próprias políticas de privacidade."
  },
  "f9f98ec16f76": {
   "en": "<strong>Stats for nerds.</strong> The debug page (Settings › DEBUG, <code>debug/</code>) shows what your browser tells the page about itself: browser and device, screen, storage use, connection, page timings. It reads this only to show it to you on that page. Nothing is saved and nothing is sent anywhere; the page only asks this website for its build file (<code>stats.json</code>) and times three small requests to it.",

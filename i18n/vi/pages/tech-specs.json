@@ -95,6 +95,10 @@
   "en": "Open the game",
   "t": "Mở trò chơi"
  },
+ "23b2d857340c": {
+  "en": "nothing loaded from another site, every outside link named in the privacy policy, every GitHub Action pinned to a commit",
+  "t": "không tải gì từ trang khác, mọi liên kết ngoài đều được nêu trong chính sách quyền riêng tư, mọi GitHub Action đều được ghim vào một commit"
+ },
  "25766278292c": {
   "en": "Want the live numbers for this exact build (commit, test count, translation progress, your browser's specs)? That's <a href=\"~/debug/\">Stats for nerds</a>. This page is the why. That one is the what.",
   "t": "Muốn xem các con số trực tiếp của chính bản dựng này (commit, số bài kiểm thử, tiến độ dịch, thông số trình duyệt của bạn)? Chúng ở <a href=\"~/debug/\">Thống kê cho dân mê kỹ thuật</a>. Trang này là vì sao. Trang kia là cái gì."
@@ -179,6 +183,10 @@
   "en": "GitHub Pages",
   "t": "GitHub Pages"
  },
+ "3e4dbec47f55": {
+  "en": "only if it matches the checksum kept in the repo, then cached between runs",
+  "t": "chỉ khi khớp với mã kiểm tra lưu trong kho mã, sau đó giữ trong bộ nhớ đệm giữa các lần chạy"
+ },
  "3e8a8c816959": {
   "en": "every test and check runs",
   "t": "mọi bài kiểm thử và kiểm tra đều chạy"
@@ -214,10 +222,6 @@
  "516b9485656b": {
   "en": "The Android app has its own workflow: a debug APK for test phones on every change to the game, signed with a throwaway key made on the spot. No keystore, password or other secret is ever in the repository, and release builds are never made in CI.",
   "t": "Ứng dụng Android có quy trình riêng: một APK gỡ lỗi cho điện thoại thử nghiệm sau mỗi thay đổi của trò chơi, được ký bằng một khóa dùng một lần tạo ngay tại chỗ. Không kho khóa, mật khẩu hay bí mật nào khác từng nằm trong kho mã, và bản phát hành không bao giờ được dựng trong CI."
- },
- "51c48e6f10c2": {
-  "en": "kept in a cache between runs",
-  "t": "giữ trong bộ nhớ đệm giữa các lần chạy"
  },
  "524cc297fb47": {
   "en": "Download Godot",
@@ -486,6 +490,10 @@
  "a51db20b066f": {
   "en": "Work out the version",
   "t": "Tính phiên bản"
+ },
+ "a535b32bfa22": {
+  "en": "Check what leaves the site",
+  "t": "Kiểm tra những gì rời khỏi trang"
  },
  "a992c019b59f": {
   "en": "Every mini-game says where the finger goes the same way (issue #333): each one names its kind of touch, and the box draws a red ring with an arrow when a finger is off its target, green with a tick when it's on, and arrows pointing into each spot to tap. Red and green never work alone: colour-blind players get the arrow and the tick.",

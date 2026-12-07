@@ -47,9 +47,14 @@ def iso(ts: float) -> str:
 
 
 def godot_version():
-    v = os.environ.get("GODOT_VERSION")
-    if v:
-        return v
+    """The Godot version of this build: the one pinned in tools/godot.sha512 (CI installs exactly that),
+    otherwise whatever `godot` is on this machine."""
+    try:
+        pinned = re.search(r"Godot_v([\d.]+)-", (pathlib.Path(ROOT) / "tools/godot.sha512").read_text(encoding="utf-8"))
+        if pinned:
+            return pinned.group(1)
+    except OSError:
+        pass
     try:
         out = subprocess.run(["godot", "--version"], capture_output=True, text=True, timeout=20).stdout.strip()
         return re.match(r"[\d.]+", out).group(0).rstrip(".") if out else None

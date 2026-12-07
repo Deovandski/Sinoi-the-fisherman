@@ -95,6 +95,10 @@
   "en": "Open the game",
   "t": "게임 열기"
  },
+ "23b2d857340c": {
+  "en": "nothing loaded from another site, every outside link named in the privacy policy, every GitHub Action pinned to a commit",
+  "t": "다른 사이트에서 불러오는 것 없음, 모든 외부 링크는 개인정보 처리방침에 명시, 모든 GitHub Action은 커밋에 고정"
+ },
  "25766278292c": {
   "en": "Want the live numbers for this exact build (commit, test count, translation progress, your browser's specs)? That's <a href=\"~/debug/\">Stats for nerds</a>. This page is the why. That one is the what.",
   "t": "이 빌드의 실시간 숫자(커밋, 테스트 수, 번역 진행률, 브라우저 사양)가 궁금하세요? 그건 <a href=\"~/debug/\">전문가용 통계</a>에 있어요. 이 페이지는 '왜', 그쪽은 '무엇'이에요."
@@ -179,6 +183,10 @@
   "en": "GitHub Pages",
   "t": "GitHub Pages"
  },
+ "3e4dbec47f55": {
+  "en": "only if it matches the checksum kept in the repo, then cached between runs",
+  "t": "저장소에 보관된 체크섬과 일치할 때만 설치하고, 그 뒤 실행 사이에 캐시에 보관"
+ },
  "3e8a8c816959": {
   "en": "every test and check runs",
   "t": "모든 테스트와 검사가 실행됨"
@@ -214,10 +222,6 @@
  "516b9485656b": {
   "en": "The Android app has its own workflow: a debug APK for test phones on every change to the game, signed with a throwaway key made on the spot. No keystore, password or other secret is ever in the repository, and release builds are never made in CI.",
   "t": "안드로이드 앱은 따로 워크플로가 있어요. 게임이 바뀔 때마다 테스트 폰용 디버그 APK를 그 자리에서 만든 일회용 키로 서명해서 만들어요. 키스토어나 비밀번호 같은 비밀은 절대 저장소에 들어가지 않고, 출시용 빌드는 CI에서 절대 만들지 않아요."
- },
- "51c48e6f10c2": {
-  "en": "kept in a cache between runs",
-  "t": "실행 사이에 캐시에 보관"
  },
  "524cc297fb47": {
   "en": "Download Godot",
@@ -486,6 +490,10 @@
  "a51db20b066f": {
   "en": "Work out the version",
   "t": "버전 계산"
+ },
+ "a535b32bfa22": {
+  "en": "Check what leaves the site",
+  "t": "사이트 밖으로 나가는 것 확인"
  },
  "a992c019b59f": {
   "en": "Every mini-game says where the finger goes the same way (issue #333): each one names its kind of touch, and the box draws a red ring with an arrow when a finger is off its target, green with a tick when it's on, and arrows pointing into each spot to tap. Red and green never work alone: colour-blind players get the arrow and the tick.",

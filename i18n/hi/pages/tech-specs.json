@@ -95,6 +95,10 @@
   "en": "Open the game",
   "t": "गेम खोलें"
  },
+ "23b2d857340c": {
+  "en": "nothing loaded from another site, every outside link named in the privacy policy, every GitHub Action pinned to a commit",
+  "t": "किसी दूसरी साइट से कुछ लोड नहीं, हर बाहरी लिंक निजता नीति में नामित, हर GitHub Action एक कमिट पर पिन"
+ },
  "25766278292c": {
   "en": "Want the live numbers for this exact build (commit, test count, translation progress, your browser's specs)? That's <a href=\"~/debug/\">Stats for nerds</a>. This page is the why. That one is the what.",
   "t": "इस बिल्ड के ताज़ा आँकड़े चाहिए (कमिट, टेस्ट की गिनती, अनुवाद की प्रगति, आपके ब्राउज़र की जानकारी)? वे <a href=\"~/debug/\">नर्ड्स के लिए आँकड़े</a> में हैं। यह पेज 'क्यों' है। वह 'क्या' है।"
@@ -179,6 +183,10 @@
   "en": "GitHub Pages",
   "t": "GitHub Pages"
  },
+ "3e4dbec47f55": {
+  "en": "only if it matches the checksum kept in the repo, then cached between runs",
+  "t": "तभी, जब वह रिपॉज़िटरी में रखे चेकसम से मेल खाता है; फिर रनों के बीच कैश में रखा जाता है"
+ },
  "3e8a8c816959": {
   "en": "every test and check runs",
   "t": "हर टेस्ट और जाँच चलती है"
@@ -214,10 +222,6 @@
  "516b9485656b": {
   "en": "The Android app has its own workflow: a debug APK for test phones on every change to the game, signed with a throwaway key made on the spot. No keystore, password or other secret is ever in the repository, and release builds are never made in CI.",
   "t": "Android ऐप का अपना वर्कफ़्लो है: गेम में हर बदलाव पर टेस्ट फ़ोनों के लिए एक डीबग APK, जिसे मौक़े पर बनी एक बार की चाबी से साइन किया जाता है। कोई कीस्टोर, पासवर्ड या दूसरा राज़ कभी रिपॉज़िटरी में नहीं होता, और रिलीज़ बिल्ड कभी CI में नहीं बनते।"
- },
- "51c48e6f10c2": {
-  "en": "kept in a cache between runs",
-  "t": "रनों के बीच कैश में रखा जाता है"
  },
  "524cc297fb47": {
   "en": "Download Godot",
@@ -486,6 +490,10 @@
  "a51db20b066f": {
   "en": "Work out the version",
   "t": "संस्करण निकालें"
+ },
+ "a535b32bfa22": {
+  "en": "Check what leaves the site",
+  "t": "जाँचें कि साइट से बाहर क्या जाता है"
  },
  "a992c019b59f": {
   "en": "Every mini-game says where the finger goes the same way (issue #333): each one names its kind of touch, and the box draws a red ring with an arrow when a finger is off its target, green with a tick when it's on, and arrows pointing into each spot to tap. Red and green never work alone: colour-blind players get the arrow and the tick.",
