@@ -95,6 +95,10 @@
   "en": "Open the game",
   "t": "افتح اللعبة"
  },
+ "23b2d857340c": {
+  "en": "nothing loaded from another site, every outside link named in the privacy policy, every GitHub Action pinned to a commit",
+  "t": "لا شيء يُحمَّل من موقع آخر، وكل رابط خارجي مذكور في سياسة الخصوصية، وكل GitHub Action مثبّت على إيداع محدد"
+ },
  "25766278292c": {
   "en": "Want the live numbers for this exact build (commit, test count, translation progress, your browser's specs)? That's <a href=\"~/debug/\">Stats for nerds</a>. This page is the why. That one is the what.",
   "t": "تريد الأرقام الحية لهذا البناء بالذات (الإيداع، وعدد الاختبارات، وتقدّم الترجمة، ومواصفات متصفحك)؟ إنها في <a href=\"~/debug/\">إحصاءات للمهووسين</a>. هذه الصفحة هي «لماذا»، وتلك هي «ماذا»."
@@ -179,6 +183,10 @@
   "en": "GitHub Pages",
   "t": "GitHub Pages"
  },
+ "3e4dbec47f55": {
+  "en": "only if it matches the checksum kept in the repo, then cached between runs",
+  "t": "فقط إذا طابق المجموع الاختباري المحفوظ في المستودع، ثم يُحفظ في ذاكرة مؤقتة بين التشغيلات"
+ },
  "3e8a8c816959": {
   "en": "every test and check runs",
   "t": "تعمل كل الاختبارات والفحوص"
@@ -214,10 +222,6 @@
  "516b9485656b": {
   "en": "The Android app has its own workflow: a debug APK for test phones on every change to the game, signed with a throwaway key made on the spot. No keystore, password or other secret is ever in the repository, and release builds are never made in CI.",
   "t": "لتطبيق أندرويد سير عمل خاص: نسخة APK للتصحيح لهواتف الاختبار مع كل تغيير في اللعبة، موقّعة بمفتاح مؤقت يُصنع في الحال. لا مخزن مفاتيح ولا كلمة مرور ولا أي سرّ آخر في المستودع أبدًا، ولا تُبنى نسخ الإصدار في CI أبدًا."
- },
- "51c48e6f10c2": {
-  "en": "kept in a cache between runs",
-  "t": "محفوظ في ذاكرة مؤقتة بين التشغيلات"
  },
  "524cc297fb47": {
   "en": "Download Godot",
@@ -486,6 +490,10 @@
  "a51db20b066f": {
   "en": "Work out the version",
   "t": "حساب الإصدار"
+ },
+ "a535b32bfa22": {
+  "en": "Check what leaves the site",
+  "t": "التحقق مما يغادر الموقع"
  },
  "a992c019b59f": {
   "en": "Every mini-game says where the finger goes the same way (issue #333): each one names its kind of touch, and the box draws a red ring with an arrow when a finger is off its target, green with a tick when it's on, and arrows pointing into each spot to tap. Red and green never work alone: colour-blind players get the arrow and the tick.",
