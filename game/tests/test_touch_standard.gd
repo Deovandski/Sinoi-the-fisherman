@@ -20,9 +20,21 @@ func _init() -> void:
 	_test_twin_drift()
 	_test_good_play_is_ok()
 	_test_tap_spots()
+	_test_preview_speed()
 	if _failures == 0:
 		print("All touch standard tests passed.")
 	quit(1 if _failures > 0 else 0)
+
+
+## Issue #381: some demos play slower ("preview" "speed" in fight_modes.json).
+func _test_preview_speed() -> void:
+	for id in ["coral_spiral", "reef_slide", "knot_tying", "wake_trail"]:
+		var preview := ModePreview.new()
+		preview.size = Vector2(96, 96)
+		preview.show_mode(FightCatalog.create(id, SIDE, {"seed": 1}), SIDE)
+		var want := 0.5 if id != "wake_trail" else 1.0
+		_check(is_equal_approx(preview._speed(), want), "%s's demo plays at %.0f%% speed" % [id, want * 100.0])
+		preview.free()
 
 
 func _test_kinds() -> void:
