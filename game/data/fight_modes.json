@@ -173,6 +173,7 @@
 			"fingers": 1,
 			"kind": "slide",
 			"hint": "Press, drag back and let go: the lure flies the other way. Mind the wind arrow at the top.",
+			"gap": 0,
 			"tuning": {"reach": 1.6, "radius": [14, 8], "wind": [4, 16], "patience": [6.0, 4.0], "fill": [0.14, 0.1], "drain": [0.07, 0.1]}
 		},
 		{
@@ -203,7 +204,7 @@
 			"kind": "timing",
 			"gap": 0,
 			"hint": "Tap to kick the lure up. It only passes the part of each ring in its own colour; a glowing fish changes its colour.",
-			"tuning": {"ring": [25.4, 20.8], "kick": [135, 165], "gravity": [340, 420], "spin": [1.6, 2.4], "fill": [0.08, 0.06], "drain": [0.06, 0.09]}
+			"tuning": {"ring": [25.4, 20.8], "kick": [135, 165], "gravity": [340, 420], "spin": [1.6, 2.4], "fill": [0.112, 0.084], "drain": [0.06, 0.09]}
 		},
 		{
 			"id": "shadow_taps",
@@ -211,9 +212,9 @@
 			"script": "res://scripts/fight/modes/shadow_taps.gd",
 			"fingers": 2,
 			"kind": "tap",
-			"hint": "Tap the dark fish shadows as they scroll down. Never the ripples, and don't let a shadow slip past.",
+			"hint": "Tap the fish shadows as they scroll down, whatever their colour. Never the ripples, and don't let a shadow slip past.",
 			"gap": 0,
-			"tuning": {"speed": [62.5, 118.8], "spacing": [0.7, 0.4], "length": [22, 18], "ripples": [0.15, 0.4], "fill": [0.05, 0.035], "drain": [0.06, 0.09]}
+			"tuning": {"speed": [81.3, 154.4], "spacing": [0.7, 0.4], "length": [22, 18], "ripples": [0.15, 0.4], "colours": [-0.2, 0.6], "fill": [0.05, 0.035], "drain": [0.06, 0.09]}
 		},
 		{
 			"id": "depth_lane",
