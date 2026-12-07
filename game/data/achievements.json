@@ -1,5 +1,15 @@
 {
-	"_about": "Achievements (issue #136; Deovandski, 2026-12-03: 'make up a list', with trackers, and Google Play achievements later). Each has an 'id' (kept forever: saves and Google Play refer to it), a 'name' and 'about' shown in the game, and what unlocks it: the tracked 'stat' reaching 'goal'. Stats are counted in save.achievements.stats by scripts/achievements/achievements.gd: counts (fish_caught, night_caught, hash_caught, fish_sold, bounties, circles, forway_repaid, shark_repaid, sapphire_inn, slept_outside), highest values (pearls_held, level, day) and sets (species: the kinds of fish caught; places: the places visited). 'fish' names one fish for the 'species' stat (caught at least once). A 'goal' of \"all\" means every fish in fish.json (species) or every place Sinoi can go (places). Achievements with a goal over 1 are 'incremental' for Google Play (it shows progress). 'play_games_id' is the ID Google Play Console gives each achievement once it's created there (empty until then; see docs/BUILDING.md). 'points' is its Google Play value (Play allows up to 1,000 points per game, in steps of 5). The list and names are Claude's; Deovandski can rename, add or cut any (ids should stay once Play has them).",
+	"_about": [
+		"Achievements (issue #136; Deovandski, 2026-12-03: 'make up a list', with trackers, and Google Play achievements later).",
+		"Each has an 'id' (kept forever: saves and Google Play refer to it), a 'name' and 'about' shown in the game, and what unlocks it: the tracked 'stat' reaching 'goal'.",
+		"Stats are counted in save.achievements.stats by scripts/achievements/achievements.gd: counts (fish_caught, night_caught, hash_caught, fish_sold, bounties, circles, forway_repaid, shark_repaid, sapphire_inn, slept_outside), highest values (pearls_held, level, day) and sets (species: the kinds of fish caught; places: the places visited).",
+		"'fish' names one fish for the 'species' stat (caught at least once).",
+		"A 'goal' of \"all\" means every fish in fish.json (species) or every place Sinoi can go (places).",
+		"Achievements with a goal over 1 are 'incremental' for Google Play (it shows progress).",
+		"'play_games_id' is the ID Google Play Console gives each achievement once it's created there (empty until then; see docs/BUILDING.md).",
+		"'points' is its Google Play value (Play allows up to 1,000 points per game, in steps of 5).",
+		"The list and names are Claude's; Deovandski can rename, add or cut any (ids should stay once Play has them)."
+	],
 	"achievements": [
 		{"id": "first_bite", "name": "First Bite", "about": "Catch your first fish.", "stat": "fish_caught", "goal": 1, "points": 10, "play_games_id": ""},
 		{"id": "full_net", "name": "Full Net", "about": "Catch 50 fish.", "stat": "fish_caught", "goal": 50, "points": 20, "play_games_id": ""},

@@ -153,7 +153,7 @@
        {"label": "In the game", "steps": [
         {"title": "tr()", "text": "every string players see", "code": "game_pot.py"},
         {"kind": "store", "title": "messages.pot, then one .po per language", "code": "game/i18n/"},
-        {"title": "Fonts cut to fit", "text": "only the characters the translations use", "code": "game_fonts.py"}
+        {"title": "Fonts cut to fit", "text": "each script's common characters, and any others the translations use", "code": "game_fonts.py"}
        ]},
        {"label": "On the website", "steps": [
         {"title": "Segments", "text": "each paragraph, keyed by its English"},

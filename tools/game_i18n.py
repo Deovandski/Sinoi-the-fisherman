@@ -28,6 +28,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import game_pot  # noqa: E402  (sort_key: the order of the entries, #407)
+
 ROOT = Path(__file__).resolve().parent.parent
 POT = ROOT / "game" / "i18n" / "messages.pot"
 DIR = ROOT / "game" / "i18n"
@@ -158,8 +161,11 @@ def render(lang: str, done: dict) -> str:
         f'"Plural-Forms: {plural_forms}\\n"',
         "",
     ]
-    for e in pot_entries():
-        out += e["comments"] + e["flags"]
+    # Sorted by the English text like messages.pot, and without its "#: scripts/…"
+    # lines (#407): a string used in one more script, or new strings for the
+    # same screen in two PRs, no longer change the same lines of all 14 files.
+    for e in sorted(pot_entries(), key=lambda e: game_pot.sort_key(e["id"], e.get("plural"))):
+        out += [c for c in e["comments"] if not c.startswith("#:")] + e["flags"]
         out.append(f'msgid "{e["id"]}"')
         t = done.get(key(e))
         if e.get("plural"):
