@@ -81,7 +81,9 @@ func _init() -> void:
 	for f in Sound.names("music"):
 		_check(MusicCatalog.all().has(f), "assets/music/%s.ogg has a line in music.json" % f)
 	var title_tracks: Array[String] = audio.tracks_for("title")
-	_check(title_tracks == ["blue-scales-slow"], "the main menu plays Deo's first track, alone (%s)" % str(title_tracks))
+	title_tracks.sort()
+	_check(title_tracks == ["blue-scales-slow", "fish-for-life"], "the main menu plays Deo's title tracks: Blue Scales (slow) and Fish for Life (#419) (%s)" % str(title_tracks))
+	_check(audio.tracks_for("day").has("fish-for-life"), "day fishing can play Fish for Life (#419)")
 	var world: Array[String] = audio.tracks_for("world")
 	_check(world.has("lifes-good") and world.has("blue-scales-slow") and not world.has("sincera") and world.size() == _expected(audio, "world"), "the world plays its own tracks and the ones for anywhere, not the night ones (%d)" % world.size())
 	var night: Array[String] = audio.tracks_for("night")
