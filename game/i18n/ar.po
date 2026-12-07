@@ -1112,8 +1112,8 @@ msgid "Splash!"
 msgstr "طرطشة!"
 
 #: scripts/fight/modes/wave_ride.gd
-msgid "Too slow! Dive down the waves."
-msgstr "بطيء جدًا! اغطس مع الأمواج."
+msgid "Too slow! Hold the top box to speed up."
+msgstr "بطيء جدًا! اضغط مطولًا على المربع العلوي لتسرع."
 
 #: scripts/fight/modes/weed_cut.gd
 msgid "In the net!"
@@ -4021,8 +4021,8 @@ msgid "Wave Ride"
 msgstr "ركوب الموج"
 
 #. data/fight_modes.json: wave_ride.hint
-msgid "A storm swell. Hold on the way down a wave to dive and pick up speed; let go to fly off the crest. Land on the far side's downslope."
-msgstr "موجة عاصفة. اضغط وأنت تنزل الموجة لتغطس وتكتسب سرعة؛ ارفع إصبعك لتطير من القمة. اهبط على المنحدر في الجهة الأخرى."
+msgid "A storm swell. Hold the bottom box on the way down a wave to dive; let go to fly off the crest. Hold the top box to speed up. Land on the far side's downslope."
+msgstr "موجة عاصفة. اضغط مطولًا على المربع السفلي وأنت تنزل موجة لتغوص؛ ارفع إصبعك لتطير من القمة. اضغط مطولًا على المربع العلوي لتسرع. اهبط على المنحدر في الجهة الأخرى."
 
 #. data/fight_modes.json: cast_length.name
 msgid "Cast Length"
@@ -5131,8 +5131,8 @@ msgid "Ride the Swell"
 msgstr "اركب الموج"
 
 #. data/land_games.json: ride_the_swell.hint (how to play it)
-msgid "The boat rides a swell. Hold on the way down a wave to pick up speed; let go to fly off the crest. Land on the far side's downslope."
-msgstr "يركب القارب الموج. اضغط مطوّلًا وأنت تنزل الموجة لتزداد سرعتك؛ ارفع إصبعك لتطير من القمة. اهبط على المنحدر في الجهة الأخرى."
+msgid "The boat rides a swell. Hold the bottom box on the way down a wave to dive; let go to fly off the crest. Hold the top box to speed up. Land on the far side's downslope."
+msgstr "يركب القارب موجة. اضغط مطولًا على المربع السفلي وأنت تنزل موجة لتغوص؛ ارفع إصبعك لتطير من القمة. اضغط مطولًا على المربع العلوي لتسرع. اهبط على المنحدر في الجهة الأخرى."
 
 #. data/land_games.json: into_the_school.name (a land game: Sinoi off the line)
 msgid "Into the School"

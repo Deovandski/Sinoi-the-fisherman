@@ -1104,8 +1104,8 @@ msgid "Splash!"
 msgstr "छपाक!"
 
 #: scripts/fight/modes/wave_ride.gd
-msgid "Too slow! Dive down the waves."
-msgstr "बहुत धीमे! लहरों के साथ गोता लगाएँ।"
+msgid "Too slow! Hold the top box to speed up."
+msgstr "बहुत धीमे! तेज़ होने के लिए ऊपर वाला खाना दबाए रखें।"
 
 #: scripts/fight/modes/weed_cut.gd
 msgid "In the net!"
@@ -3877,8 +3877,8 @@ msgid "Wave Ride"
 msgstr "लहर की सवारी"
 
 #. data/fight_modes.json: wave_ride.hint
-msgid "A storm swell. Hold on the way down a wave to dive and pick up speed; let go to fly off the crest. Land on the far side's downslope."
-msgstr "तूफ़ानी लहरें। लहर से नीचे जाते समय दबाए रखें ताकि गोता लगे और रफ़्तार बढ़े; शिखर से उड़ने के लिए छोड़ें। उस पार की ढलान पर उतरें।"
+msgid "A storm swell. Hold the bottom box on the way down a wave to dive; let go to fly off the crest. Hold the top box to speed up. Land on the far side's downslope."
+msgstr "तूफ़ानी लहर। लहर से नीचे जाते समय गोता लगाने के लिए नीचे वाला खाना दबाए रखें; चोटी से उड़ने के लिए छोड़ दें। तेज़ होने के लिए ऊपर वाला खाना दबाए रखें। उस पार की ढलान पर उतरें।"
 
 #. data/fight_modes.json: cast_length.name
 msgid "Cast Length"
@@ -4975,8 +4975,8 @@ msgid "Ride the Swell"
 msgstr "लहरों की सवारी"
 
 #. data/land_games.json: ride_the_swell.hint (how to play it)
-msgid "The boat rides a swell. Hold on the way down a wave to pick up speed; let go to fly off the crest. Land on the far side's downslope."
-msgstr "नाव लहरों पर सवार है। लहर से नीचे उतरते समय रफ़्तार के लिए दबाए रखें; चोटी से उड़ने के लिए छोड़ें। दूसरी ओर की ढलान पर उतरें।"
+msgid "The boat rides a swell. Hold the bottom box on the way down a wave to dive; let go to fly off the crest. Hold the top box to speed up. Land on the far side's downslope."
+msgstr "नाव लहर पर सवार है। लहर से नीचे जाते समय गोता लगाने के लिए नीचे वाला खाना दबाए रखें; चोटी से उड़ने के लिए छोड़ दें। तेज़ होने के लिए ऊपर वाला खाना दबाए रखें। उस पार की ढलान पर उतरें।"
 
 #. data/land_games.json: into_the_school.name (a land game: Sinoi off the line)
 msgid "Into the School"

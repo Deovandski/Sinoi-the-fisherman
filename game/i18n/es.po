@@ -1104,8 +1104,8 @@ msgid "Splash!"
 msgstr "¡Chof!"
 
 #: scripts/fight/modes/wave_ride.gd
-msgid "Too slow! Dive down the waves."
-msgstr "¡Demasiado lento! Sumérgete con las olas."
+msgid "Too slow! Hold the top box to speed up."
+msgstr "¡Muy lento! Mantén la caja de arriba para acelerar."
 
 #: scripts/fight/modes/weed_cut.gd
 msgid "In the net!"
@@ -3877,8 +3877,8 @@ msgid "Wave Ride"
 msgstr "Surcar la Ola"
 
 #. data/fight_modes.json: wave_ride.hint
-msgid "A storm swell. Hold on the way down a wave to dive and pick up speed; let go to fly off the crest. Land on the far side's downslope."
-msgstr "Un oleaje de tormenta. Mantén pulsado al bajar una ola para sumergirte y ganar velocidad; suelta para volar desde la cresta. Aterriza en la bajada del otro lado."
+msgid "A storm swell. Hold the bottom box on the way down a wave to dive; let go to fly off the crest. Hold the top box to speed up. Land on the far side's downslope."
+msgstr "Un oleaje de tormenta. Mantén la caja de abajo al bajar una ola para zambullirte; suelta para salir volando de la cresta. Mantén la caja de arriba para acelerar. Aterriza en la bajada del otro lado."
 
 #. data/fight_modes.json: cast_length.name
 msgid "Cast Length"
@@ -4975,8 +4975,8 @@ msgid "Ride the Swell"
 msgstr "Surfea el oleaje"
 
 #. data/land_games.json: ride_the_swell.hint (how to play it)
-msgid "The boat rides a swell. Hold on the way down a wave to pick up speed; let go to fly off the crest. Land on the far side's downslope."
-msgstr "El barco cabalga el oleaje. Mantén pulsado al bajar una ola para coger velocidad; suelta para salir volando de la cresta. Aterriza en la bajada del otro lado."
+msgid "The boat rides a swell. Hold the bottom box on the way down a wave to dive; let go to fly off the crest. Hold the top box to speed up. Land on the far side's downslope."
+msgstr "El barco cabalga una ola. Mantén la caja de abajo al bajar una ola para zambullirte; suelta para salir volando de la cresta. Mantén la caja de arriba para acelerar. Aterriza en la bajada del otro lado."
 
 #. data/land_games.json: into_the_school.name (a land game: Sinoi off the line)
 msgid "Into the School"

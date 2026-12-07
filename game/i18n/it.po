@@ -1104,8 +1104,8 @@ msgid "Splash!"
 msgstr "Splash!"
 
 #: scripts/fight/modes/wave_ride.gd
-msgid "Too slow! Dive down the waves."
-msgstr "Troppo lento! Tuffati con le onde."
+msgid "Too slow! Hold the top box to speed up."
+msgstr "Troppo lento! Tieni premuto il riquadro in alto per accelerare."
 
 #: scripts/fight/modes/weed_cut.gd
 msgid "In the net!"
@@ -3877,8 +3877,8 @@ msgid "Wave Ride"
 msgstr "Cavalcare l'onda"
 
 #. data/fight_modes.json: wave_ride.hint
-msgid "A storm swell. Hold on the way down a wave to dive and pick up speed; let go to fly off the crest. Land on the far side's downslope."
-msgstr "Un mare in tempesta. Tieni premuto quando scendi un'onda per tuffarti e prendere velocità; molla per volare dalla cresta. Atterra sulla discesa dall'altra parte."
+msgid "A storm swell. Hold the bottom box on the way down a wave to dive; let go to fly off the crest. Hold the top box to speed up. Land on the far side's downslope."
+msgstr "Un'onda di tempesta. Tieni premuto il riquadro in basso scendendo un'onda per tuffarti; lascia per volare via dalla cresta. Tieni premuto il riquadro in alto per accelerare. Atterra sulla discesa dall'altra parte."
 
 #. data/fight_modes.json: cast_length.name
 msgid "Cast Length"
@@ -4975,8 +4975,8 @@ msgid "Ride the Swell"
 msgstr "Cavalca l'onda lunga"
 
 #. data/land_games.json: ride_the_swell.hint (how to play it)
-msgid "The boat rides a swell. Hold on the way down a wave to pick up speed; let go to fly off the crest. Land on the far side's downslope."
-msgstr "La barca cavalca l'onda lunga. Tieni premuto mentre scendi da un'onda per prendere velocità; lascia per volare via dalla cresta. Atterra sulla discesa dall'altra parte."
+msgid "The boat rides a swell. Hold the bottom box on the way down a wave to dive; let go to fly off the crest. Hold the top box to speed up. Land on the far side's downslope."
+msgstr "La barca cavalca un'onda. Tieni premuto il riquadro in basso scendendo un'onda per tuffarti; lascia per volare via dalla cresta. Tieni premuto il riquadro in alto per accelerare. Atterra sulla discesa dall'altra parte."
 
 #. data/land_games.json: into_the_school.name (a land game: Sinoi off the line)
 msgid "Into the School"

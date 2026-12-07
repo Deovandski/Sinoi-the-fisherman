@@ -1104,8 +1104,8 @@ msgid "Splash!"
 msgstr "Splash!"
 
 #: scripts/fight/modes/wave_ride.gd
-msgid "Too slow! Dive down the waves."
-msgstr "Devagar demais! Mergulhe com as ondas."
+msgid "Too slow! Hold the top box to speed up."
+msgstr "Devagar demais! Segure a caixa de cima para acelerar."
 
 #: scripts/fight/modes/weed_cut.gd
 msgid "In the net!"
@@ -3877,8 +3877,8 @@ msgid "Wave Ride"
 msgstr "Surfe na Onda"
 
 #. data/fight_modes.json: wave_ride.hint
-msgid "A storm swell. Hold on the way down a wave to dive and pick up speed; let go to fly off the crest. Land on the far side's downslope."
-msgstr "Uma ressaca de tempestade. Segure na descida da onda para mergulhar e ganhar velocidade; solte para voar da crista. Pouse na descida do outro lado."
+msgid "A storm swell. Hold the bottom box on the way down a wave to dive; let go to fly off the crest. Hold the top box to speed up. Land on the far side's downslope."
+msgstr "Uma onda de tempestade. Segure a caixa de baixo ao descer uma onda para mergulhar; solte para voar da crista. Segure a caixa de cima para acelerar. Pouse na descida do outro lado."
 
 #. data/fight_modes.json: cast_length.name
 msgid "Cast Length"
@@ -4975,8 +4975,8 @@ msgid "Ride the Swell"
 msgstr "Surfe a ondulação"
 
 #. data/land_games.json: ride_the_swell.hint (how to play it)
-msgid "The boat rides a swell. Hold on the way down a wave to pick up speed; let go to fly off the crest. Land on the far side's downslope."
-msgstr "O barco sobe e desce a ondulação. Segure na descida de uma onda para ganhar velocidade; solte para voar da crista. Aterrisse na descida do outro lado."
+msgid "The boat rides a swell. Hold the bottom box on the way down a wave to dive; let go to fly off the crest. Hold the top box to speed up. Land on the far side's downslope."
+msgstr "O barco sobe numa onda. Segure a caixa de baixo ao descer uma onda para mergulhar; solte para voar da crista. Segure a caixa de cima para acelerar. Pouse na descida do outro lado."
 
 #. data/land_games.json: into_the_school.name (a land game: Sinoi off the line)
 msgid "Into the School"
