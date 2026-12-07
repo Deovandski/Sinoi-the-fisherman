@@ -552,6 +552,18 @@ msgid "The taking at night, then game over"
 msgstr "夜の連れ去り、そしてゲームオーバー"
 
 #: scripts/debug_menu.gd
+msgid "Winga mail: Sinoi asks a loan shark for more time"
+msgstr "Winga便：シノイが高利貸しに猶予を頼む"
+
+#: scripts/debug_menu.gd
+msgid "Winga mail: the loan shark says yes"
+msgstr "Winga便：高利貸しの返事はイエス"
+
+#: scripts/debug_menu.gd
+msgid "Winga mail: the loan shark says no"
+msgstr "Winga便：高利貸しの返事はノー"
+
+#: scripts/debug_menu.gd
 #: scripts/game_over.gd
 msgid "Game over"
 msgstr "ゲームオーバー"
@@ -1328,6 +1340,7 @@ msgstr "本街道"
 
 #: scripts/intro.gd
 #: scripts/itanema.gd
+#: scripts/winga_mail_screen.gd
 msgid "Skip"
 msgstr "スキップ"
 
@@ -1345,6 +1358,7 @@ msgstr "釣りの時間だ。"
 
 #: scripts/itanema.gd
 #: scripts/ui/road_event_card.gd
+#: scripts/winga_mail_screen.gd
 msgid "Go on"
 msgstr "続ける"
 
@@ -1364,6 +1378,7 @@ msgid "Short of pearls? A Forway embassy can lend you the rest."
 msgstr "パールが足りない？フォーウェイ大使館が残りを貸してくれる。"
 
 #: scripts/itanema.gd
+#: scripts/winga_mail_screen.gd
 msgid "Winga mail for Sinoi"
 msgstr "シノイ宛てのウィンガ便"
 
@@ -1753,6 +1768,26 @@ msgstr "魚の勘 +%d"
 #, c-format
 msgid "+%d%% market prices"
 msgstr "市場価格 +%d%%"
+
+#: scripts/map/loans.gd
+msgid "He hasn't met this loan shark."
+msgstr "この高利貸しにはまだ会っていない。"
+
+#: scripts/map/loans.gd
+msgid "He owes this one nothing."
+msgstr "この人には借りがない。"
+
+#: scripts/map/loans.gd
+msgid "Not now: they've threatened Itanema."
+msgstr "今は無理：イタネマを脅された。"
+
+#: scripts/map/loans.gd
+msgid "His Winga mail is on its way."
+msgstr "Winga便は届けられている途中。"
+
+#: scripts/map/loans.gd
+msgid "Winga mail goes from a Forway embassy."
+msgstr "Winga便はフォーウェイ大使館から出せる。"
 
 #: scripts/map/market_counter.gd
 msgid "No room on the counter"
@@ -2228,12 +2263,14 @@ msgid "Owe Forway %s"
 msgstr "フォーウェイへの借金 %s"
 
 #: scripts/play_map.gd
+#: scripts/ui/shark_status.gd
 #, c-format
 msgid "Due in %d day."
 msgid_plural "Due in %d days."
 msgstr[0] "期限まであと %d 日。"
 
 #: scripts/play_map.gd
+#: scripts/ui/shark_status.gd
 #, c-format
 msgid "%d day late."
 msgid_plural "%d days late."
@@ -2998,8 +3035,17 @@ msgid "The loan sharks threatened Itanema. Pay back everything you owe before th
 msgstr "高利貸しがイタネマを脅した。最終日までに借りた分をすべて返さないと、奴らが彼女を連れて行く。バーは残りの日数を示す。"
 
 #: scripts/ui/explainers.gd
-msgid "You borrowed from a loan shark. Pay it back at a loan shark in the same region before it's due. Once a loan is late, the bar fills: green, then amber, then red. The fuller it is, the likelier the sharks threaten Itanema at night. Fake Skin, a nari gel, hides Sinoi for a few nights, but it makes them angrier. Tap the card for today's numbers."
-msgstr "高利貸しから借りた。期限までに同じ地方の高利貸しに返そう。返済が遅れるとバーがたまっていく：緑、黄、そして赤。たまるほど、夜に奴らがイタネマを脅す確率が上がる。ナリジェルのフェイクスキンは数晩シノイを隠すが、奴らをもっと怒らせる。カードを押すと今日の数字が見られる。"
+msgid "You borrowed from a loan shark. Pay it back at a loan shark in the same region before it's due. Once a loan is late, the bar fills: green, then amber, then red. The fuller it is, the likelier the sharks threaten Itanema at night. Fake Skin, a nari gel, hides Sinoi for a few nights, but it makes them angrier. Tap the card for every loan shark, and to ask one for more time."
+msgstr "高利貸しから借りた。期限までに同じ地域の高利貸しに返そう。期限を過ぎるとバーがたまる：緑、黄、赤の順に。たまるほど、夜に高利貸しがイタネマを脅しに来やすくなる。偽りの皮（ナリジェル）はシノイを数晩隠すけど、彼らをもっと怒らせる。カードをタップすると高利貸し全員が見られて、猶予も頼める。"
+
+#: scripts/ui/explainers.gd
+#: scripts/ui/shark_status.gd
+msgid "Ask for more time"
+msgstr "猶予を頼む"
+
+#: scripts/ui/explainers.gd
+msgid "Sinoi can't write, so he draws a plea and sends it by Winga mail, from any Forway embassy. The farther the shark, the longer the answer takes. The sharks are patient at first, but each time they say yes the debt goes up more, and they say yes less often."
+msgstr "シノイは字が書けないので、お願いの絵を描いて、どのフォーウェイ大使館からでもWinga便で送る。高利貸しが遠いほど返事は遅い。高利貸しは最初は寛容だけど、イエスのたびに借金はもっと増え、イエスも出にくくなる。"
 
 #: scripts/ui/explainers.gd
 msgid "Backpack"
@@ -3455,6 +3501,52 @@ msgstr "オフ"
 msgid "Link copied. Paste it in a message or a post."
 msgstr "リンクをコピーした。メッセージや投稿に貼り付けてね。"
 
+#: scripts/ui/shark_status.gd
+msgid "Loan sharks"
+msgstr "高利貸し"
+
+#: scripts/ui/shark_status.gd
+msgid "X"
+msgstr "X"
+
+#: scripts/ui/shark_status.gd
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "%s's loan shark"
+msgstr "%sの高利貸し"
+
+#: scripts/ui/shark_status.gd
+msgid "Not met yet: borrow from him to be able to write to him."
+msgstr "まだ会っていない：借りれば手紙を出せるようになる。"
+
+#: scripts/ui/shark_status.gd
+msgid "Communicable"
+msgstr "連絡できる"
+
+#: scripts/ui/shark_status.gd
+msgid "Nothing owed."
+msgstr "借りはない。"
+
+#: scripts/ui/shark_status.gd
+#, c-format
+msgid "Owed: %s"
+msgstr "借金：%s"
+
+#: scripts/ui/shark_status.gd
+#, c-format
+msgid "%d%% a day"
+msgstr "1日 %d%%"
+
+#: scripts/ui/shark_status.gd
+msgid "Due today."
+msgstr "今日が期限。"
+
+#: scripts/ui/shark_status.gd
+#, c-format
+msgid "Winga mail on its way: an answer in about %d day."
+msgid_plural "Winga mail on its way: an answer in about %d days."
+msgstr[0] "Winga便は届けられている途中：返事はあと %d 日ほど。"
+
 #: scripts/ui/status_lights.gd
 msgid "AI"
 msgstr "AI"
@@ -3482,6 +3574,50 @@ msgstr "完成！"
 #: scripts/ui/ui_parts.gd
 msgid "Copy"
 msgstr "コピー"
+
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "Winga mail sent to %s."
+msgstr "%sにWinga便を送った。"
+
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "An answer should fly back in about %d day."
+msgid_plural "An answer should fly back in about %d days."
+msgstr[0] "返事はあと %d 日ほどで飛んで戻る。"
+
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "%s said no."
+msgstr "%sはノーと言った。"
+
+#: scripts/winga_mail_screen.gd
+msgid "The loan is due when it was."
+msgstr "期限はそのまま。"
+
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "%s gave Sinoi more time."
+msgstr "%sがシノイに猶予をくれた。"
+
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "%d more day to pay."
+msgid_plural "%d more days to pay."
+msgstr[0] "返済期限が %d 日延びた。"
+
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "But the debt went up by %s."
+msgstr "でも借金が %s 増えた。"
+
+#: scripts/winga_mail_screen.gd
+msgid "Sinoi had already paid him."
+msgstr "シノイはもう返していた。"
+
+#: scripts/winga_mail_screen.gd
+msgid "*scribble scribble*"
+msgstr "*カリカリ*"
 
 #: scripts/world_map.gd
 #, c-format

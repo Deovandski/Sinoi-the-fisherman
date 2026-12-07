@@ -8,6 +8,56 @@ const SaveManagerScript := preload("res://scripts/autoload/save_manager.gd")
 var _failures := 0
 
 
+## Issue #399: Winga mail to a loan shark asking for more time.
+func _winga_pleas() -> void:
+	var save: Dictionary = SaveManagerScript.default_data()
+	save.play.day = 5
+	_check(Loans.contacted(save).is_empty() and Loans.plea_blocked(save, "sanbi", "Sanbi") != "", "no loan shark met yet: none to write to")
+	Loans.borrow_shark(save, "sanbi", 100)
+	_check(Loans.contacted(save) == ["sanbi"], "borrowing from one makes him communicable")
+	_check(Loans.plea_blocked(save, "sanbi", "Sanbi") == "", "at an embassy he can ask for more time")
+	_check(Loans.plea_blocked(save, "freeish", "Sanbi") != "", "not a shark he hasn't met")
+	var no_embassy: Array = Loans.config().forway.get("no_embassy", [])
+	if not no_embassy.is_empty():
+		_check(Loans.plea_blocked(save, "sanbi", str(no_embassy[0])) != "", "Winga mail goes only from a Forway embassy")
+	_check(Loans.reply_days("Sanbi", "sanbi") == 1, "his own region's shark answers the next day")
+	_check(Loans.reply_days("Sanbi", "gandew") > Loans.reply_days("Sanbi", "sanbi"), "a farther shark takes longer (%d days)" % Loans.reply_days("Sanbi", "gandew"))
+	var first := Loans.yes_chance(save, "sanbi")
+	var p := Loans.send_plea(save, "sanbi", "Sanbi")
+	_check(not p.is_empty() and int(p.arrives) == 6 and Loans.plea_blocked(save, "sanbi", "Sanbi") != "", "the drawing is on its way: one at a time")
+	_check(Loans.yes_chance(save, "sanbi") < first, "tolerant at the start, less each time (%.2f, then %.2f)" % [first, Loans.yes_chance(save, "sanbi")])
+	_check(Loans.replies_due(save).is_empty(), "no answer the same day")
+	save.play.day = 6
+	_check(Loans.replies_due(save) == ["sanbi"], "the answer comes after the Winga's flight")
+	var loans: Dictionary = Loans.loans(save)
+	(loans.pleas.sanbi as Dictionary).ok = true
+	var due := int(Loans.shark_loan(save, "sanbi").due_day)
+	var owed := Loans.shark_owed(save, "sanbi")
+	var yes := Loans.open_reply(save, "sanbi")
+	_check(yes.ok and int(Loans.shark_loan(save, "sanbi").due_day) == due + 5 and absi(Loans.shark_owed(save, "sanbi") - roundi(owed * 1.1)) <= 1, "a yes: 5 more days, and the debt goes up 10%%")
+	_check(Loans.replies_due(save).is_empty() and Loans.plea_blocked(save, "sanbi", "Sanbi") == "", "then he can ask again")
+	Loans.send_plea(save, "sanbi", "Sanbi")
+	save.play.day = 7
+	(loans.pleas.sanbi as Dictionary).ok = true
+	owed = Loans.shark_owed(save, "sanbi")
+	Loans.open_reply(save, "sanbi")
+	_check(absi(Loans.shark_owed(save, "sanbi") - roundi(owed * 1.2)) <= 1, "the second yes costs 20%%: the debt grows more each time (%d -> %d)" % [owed, Loans.shark_owed(save, "sanbi")])
+	Loans.send_plea(save, "sanbi", "Sanbi")
+	save.play.day = 8
+	(loans.pleas.sanbi as Dictionary).ok = false
+	due = int(Loans.shark_loan(save, "sanbi").due_day)
+	owed = Loans.shark_owed(save, "sanbi")
+	var no := Loans.open_reply(save, "sanbi")
+	_check(not no.ok and int(Loans.shark_loan(save, "sanbi").due_day) == due and Loans.shark_owed(save, "sanbi") == owed, "a no changes nothing")
+	# The answer is settled when the drawing goes: reloading can't change it.
+	var a: Dictionary = SaveManagerScript.default_data()
+	var b: Dictionary = SaveManagerScript.default_data()
+	for s in [a, b]:
+		s.play.day = 3
+		Loans.borrow_shark(s, "freeish", 100)
+	_check(Loans.send_plea(a, "freeish", "Sanbi").ok == Loans.send_plea(b, "freeish", "Sanbi").ok, "the same day, the same answer")
+
+
 ## Issue #373: the market shows what's paid of the Forway loan, and in green
 ## what the fish on the counter would pay off; the deal pays exactly that.
 func _market_debt_bar() -> void:
@@ -101,6 +151,7 @@ func _init() -> void:
 	Loans.borrow_shark(owes, "sanbi", 100)
 	_check(Loans.biggest_shark(owes) == "freeish", "the danger card shows the shark he owes most")
 	_market_debt_bar()
+	_winga_pleas()
 
 	if _failures == 0:
 		print("All loan tests passed.")

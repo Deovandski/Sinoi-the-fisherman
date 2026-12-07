@@ -554,6 +554,18 @@ msgid "The taking at night, then game over"
 msgstr "रात में अपहरण, फिर खेल ख़त्म"
 
 #: scripts/debug_menu.gd
+msgid "Winga mail: Sinoi asks a loan shark for more time"
+msgstr "विंगा डाक: सिनोई एक सूदख़ोर से और मोहलत माँगता है"
+
+#: scripts/debug_menu.gd
+msgid "Winga mail: the loan shark says yes"
+msgstr "विंगा डाक: सूदख़ोर हाँ कहता है"
+
+#: scripts/debug_menu.gd
+msgid "Winga mail: the loan shark says no"
+msgstr "विंगा डाक: सूदख़ोर ना कहता है"
+
+#: scripts/debug_menu.gd
 #: scripts/game_over.gd
 msgid "Game over"
 msgstr "खेल ख़त्म"
@@ -1333,6 +1345,7 @@ msgstr "मुख्य सड़क"
 
 #: scripts/intro.gd
 #: scripts/itanema.gd
+#: scripts/winga_mail_screen.gd
 msgid "Skip"
 msgstr "छोड़ें"
 
@@ -1350,6 +1363,7 @@ msgstr "मछली पकड़ने का वक़्त।"
 
 #: scripts/itanema.gd
 #: scripts/ui/road_event_card.gd
+#: scripts/winga_mail_screen.gd
 msgid "Go on"
 msgstr "आगे"
 
@@ -1370,6 +1384,7 @@ msgid "Short of pearls? A Forway embassy can lend you the rest."
 msgstr "पर्ल कम हैं? फ़ॉरवे दूतावास बाक़ी उधार दे सकता है।"
 
 #: scripts/itanema.gd
+#: scripts/winga_mail_screen.gd
 msgid "Winga mail for Sinoi"
 msgstr "सिनोई के लिए विंगा डाक"
 
@@ -1760,6 +1775,26 @@ msgstr "+%d मछली की समझ"
 #, c-format
 msgid "+%d%% market prices"
 msgstr "बाज़ार भाव +%d%%"
+
+#: scripts/map/loans.gd
+msgid "He hasn't met this loan shark."
+msgstr "वह अभी इस सूदख़ोर से नहीं मिला है।"
+
+#: scripts/map/loans.gd
+msgid "He owes this one nothing."
+msgstr "इसका उस पर कुछ बकाया नहीं।"
+
+#: scripts/map/loans.gd
+msgid "Not now: they've threatened Itanema."
+msgstr "अभी नहीं: उन्होंने इटानेमा को धमकाया है।"
+
+#: scripts/map/loans.gd
+msgid "His Winga mail is on its way."
+msgstr "उसकी विंगा डाक रास्ते में है।"
+
+#: scripts/map/loans.gd
+msgid "Winga mail goes from a Forway embassy."
+msgstr "विंगा डाक फ़ॉरवे दूतावास से जाती है।"
 
 #: scripts/map/market_counter.gd
 msgid "No room on the counter"
@@ -2239,6 +2274,7 @@ msgid "Owe Forway %s"
 msgstr "फ़ॉरवे का बकाया %s"
 
 #: scripts/play_map.gd
+#: scripts/ui/shark_status.gd
 #, c-format
 msgid "Due in %d day."
 msgid_plural "Due in %d days."
@@ -2246,6 +2282,7 @@ msgstr[0] "%d दिन में देय।"
 msgstr[1] "%d दिनों में देय।"
 
 #: scripts/play_map.gd
+#: scripts/ui/shark_status.gd
 #, c-format
 msgid "%d day late."
 msgid_plural "%d days late."
@@ -3029,8 +3066,17 @@ msgid "The loan sharks threatened Itanema. Pay back everything you owe before th
 msgstr "सूदख़ोरों ने इटानेमा को धमकी दी। आख़िरी दिन से पहले सारा क़र्ज़ चुका दें, वरना वे उसे ले जाएँगे। बार दिखाता है कि कितने दिन बचे हैं।"
 
 #: scripts/ui/explainers.gd
-msgid "You borrowed from a loan shark. Pay it back at a loan shark in the same region before it's due. Once a loan is late, the bar fills: green, then amber, then red. The fuller it is, the likelier the sharks threaten Itanema at night. Fake Skin, a nari gel, hides Sinoi for a few nights, but it makes them angrier. Tap the card for today's numbers."
-msgstr "आपने एक सूदख़ोर से उधार लिया। तय तारीख़ से पहले उसी इलाक़े के किसी सूदख़ोर को चुका दें। क़र्ज़ में देर होते ही बार भरने लगता है: हरा, फिर पीला-नारंगी, फिर लाल। जितना भरा, उतनी ज़्यादा संभावना कि रात में वे इटानेमा को धमकाएँ। फ़ेक स्किन, एक नरी जेल, सिनोई को कुछ रातें छिपाता है, पर उन्हें और ग़ुस्सा दिलाता है। आज के आँकड़ों के लिए कार्ड दबाएँ।"
+msgid "You borrowed from a loan shark. Pay it back at a loan shark in the same region before it's due. Once a loan is late, the bar fills: green, then amber, then red. The fuller it is, the likelier the sharks threaten Itanema at night. Fake Skin, a nari gel, hides Sinoi for a few nights, but it makes them angrier. Tap the card for every loan shark, and to ask one for more time."
+msgstr "आपने एक सूदख़ोर से उधार लिया है। तय तारीख़ से पहले उसी इलाक़े के सूदख़ोर को चुका दें। कर्ज़ देर से होते ही पट्टी भरने लगती है: हरी, फिर पीली, फिर लाल। जितनी भरी, उतनी ज़्यादा संभावना कि रात को सूदख़ोर इटानेमा को धमकाएँ। नकली खाल, एक नारी जेल, सिनोई को कुछ रातें छिपाती है, पर उन्हें और नाराज़ करती है। सभी सूदख़ोर देखने और किसी से मोहलत माँगने के लिए कार्ड पर टैप करें।"
+
+#: scripts/ui/explainers.gd
+#: scripts/ui/shark_status.gd
+msgid "Ask for more time"
+msgstr "और मोहलत माँगें"
+
+#: scripts/ui/explainers.gd
+msgid "Sinoi can't write, so he draws a plea and sends it by Winga mail, from any Forway embassy. The farther the shark, the longer the answer takes. The sharks are patient at first, but each time they say yes the debt goes up more, and they say yes less often."
+msgstr "सिनोई लिख नहीं सकता, इसलिए वह विनती का एक चित्र बनाता है और किसी भी फ़ॉरवे दूतावास से विंगा डाक से भेजता है। सूदख़ोर जितना दूर, जवाब उतनी देर से। शुरू में वे धैर्य रखते हैं, पर हर हाँ के साथ कर्ज़ और ज़्यादा बढ़ता है, और वे कम बार हाँ कहते हैं।"
 
 #: scripts/ui/explainers.gd
 msgid "Backpack"
@@ -3491,6 +3537,53 @@ msgstr "बंद"
 msgid "Link copied. Paste it in a message or a post."
 msgstr "लिंक कॉपी हुआ। इसे किसी संदेश या पोस्ट में पेस्ट करें।"
 
+#: scripts/ui/shark_status.gd
+msgid "Loan sharks"
+msgstr "सूदख़ोर"
+
+#: scripts/ui/shark_status.gd
+msgid "X"
+msgstr "X"
+
+#: scripts/ui/shark_status.gd
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "%s's loan shark"
+msgstr "%s का सूदख़ोर"
+
+#: scripts/ui/shark_status.gd
+msgid "Not met yet: borrow from him to be able to write to him."
+msgstr "अभी नहीं मिले: उससे उधार लें, तब उसे लिख पाएँगे।"
+
+#: scripts/ui/shark_status.gd
+msgid "Communicable"
+msgstr "संपर्क योग्य"
+
+#: scripts/ui/shark_status.gd
+msgid "Nothing owed."
+msgstr "कुछ बकाया नहीं।"
+
+#: scripts/ui/shark_status.gd
+#, c-format
+msgid "Owed: %s"
+msgstr "बकाया: %s"
+
+#: scripts/ui/shark_status.gd
+#, c-format
+msgid "%d%% a day"
+msgstr "रोज़ %d%%"
+
+#: scripts/ui/shark_status.gd
+msgid "Due today."
+msgstr "आज देय।"
+
+#: scripts/ui/shark_status.gd
+#, c-format
+msgid "Winga mail on its way: an answer in about %d day."
+msgid_plural "Winga mail on its way: an answer in about %d days."
+msgstr[0] "विंगा डाक रास्ते में: लगभग %d दिन में जवाब।"
+msgstr[1] "विंगा डाक रास्ते में: लगभग %d दिनों में जवाब।"
+
 #: scripts/ui/status_lights.gd
 msgid "AI"
 msgstr "AI"
@@ -3518,6 +3611,52 @@ msgstr "पूरा!"
 #: scripts/ui/ui_parts.gd
 msgid "Copy"
 msgstr "कॉपी"
+
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "Winga mail sent to %s."
+msgstr "%s को विंगा डाक भेजी गई।"
+
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "An answer should fly back in about %d day."
+msgid_plural "An answer should fly back in about %d days."
+msgstr[0] "जवाब लगभग %d दिन में उड़कर लौटना चाहिए।"
+msgstr[1] "जवाब लगभग %d दिनों में उड़कर लौटना चाहिए।"
+
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "%s said no."
+msgstr "%s ने ना कहा।"
+
+#: scripts/winga_mail_screen.gd
+msgid "The loan is due when it was."
+msgstr "कर्ज़ की तारीख़ वही रही।"
+
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "%s gave Sinoi more time."
+msgstr "%s ने सिनोई को और मोहलत दी।"
+
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "%d more day to pay."
+msgid_plural "%d more days to pay."
+msgstr[0] "चुकाने के लिए %d दिन और।"
+msgstr[1] "चुकाने के लिए %d दिन और।"
+
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "But the debt went up by %s."
+msgstr "पर कर्ज़ %s बढ़ गया।"
+
+#: scripts/winga_mail_screen.gd
+msgid "Sinoi had already paid him."
+msgstr "सिनोई पहले ही चुका चुका था।"
+
+#: scripts/winga_mail_screen.gd
+msgid "*scribble scribble*"
+msgstr "*घसीट घसीट*"
 
 #: scripts/world_map.gd
 #, c-format

@@ -562,6 +562,18 @@ msgid "The taking at night, then game over"
 msgstr "الخطف ليلًا، ثم انتهاء اللعبة"
 
 #: scripts/debug_menu.gd
+msgid "Winga mail: Sinoi asks a loan shark for more time"
+msgstr "بريد وينغا: سينوي يطلب من مرابٍ مهلة"
+
+#: scripts/debug_menu.gd
+msgid "Winga mail: the loan shark says yes"
+msgstr "بريد وينغا: المرابي يقول نعم"
+
+#: scripts/debug_menu.gd
+msgid "Winga mail: the loan shark says no"
+msgstr "بريد وينغا: المرابي يقول لا"
+
+#: scripts/debug_menu.gd
 #: scripts/game_over.gd
 msgid "Game over"
 msgstr "انتهت اللعبة"
@@ -1353,6 +1365,7 @@ msgstr "طريق رئيسي"
 
 #: scripts/intro.gd
 #: scripts/itanema.gd
+#: scripts/winga_mail_screen.gd
 msgid "Skip"
 msgstr "تخطَّ"
 
@@ -1370,6 +1383,7 @@ msgstr "حان وقت الصيد."
 
 #: scripts/itanema.gd
 #: scripts/ui/road_event_card.gd
+#: scripts/winga_mail_screen.gd
 msgid "Go on"
 msgstr "تابع"
 
@@ -1394,6 +1408,7 @@ msgid "Short of pearls? A Forway embassy can lend you the rest."
 msgstr "تنقصك البيرل؟ سفارة فورواي تقرضك الباقي."
 
 #: scripts/itanema.gd
+#: scripts/winga_mail_screen.gd
 msgid "Winga mail for Sinoi"
 msgstr "بريد وينغا إلى سينوي"
 
@@ -1788,6 +1803,26 @@ msgstr "‎+%d لحاسة الصيد"
 #, c-format
 msgid "+%d%% market prices"
 msgstr "‎+%d%% لأسعار السوق"
+
+#: scripts/map/loans.gd
+msgid "He hasn't met this loan shark."
+msgstr "لم يلتقِ هذا المرابي بعد."
+
+#: scripts/map/loans.gd
+msgid "He owes this one nothing."
+msgstr "لا يدين لهذا بشيء."
+
+#: scripts/map/loans.gd
+msgid "Not now: they've threatened Itanema."
+msgstr "ليس الآن: لقد هدّدوا إيتانيما."
+
+#: scripts/map/loans.gd
+msgid "His Winga mail is on its way."
+msgstr "بريد وينغا الخاص به في الطريق."
+
+#: scripts/map/loans.gd
+msgid "Winga mail goes from a Forway embassy."
+msgstr "بريد وينغا يُرسَل من سفارة فورواي."
 
 #: scripts/map/market_counter.gd
 msgid "No room on the counter"
@@ -2283,6 +2318,7 @@ msgid "Owe Forway %s"
 msgstr "عليك لفورواي %s"
 
 #: scripts/play_map.gd
+#: scripts/ui/shark_status.gd
 #, c-format
 msgid "Due in %d day."
 msgid_plural "Due in %d days."
@@ -2294,6 +2330,7 @@ msgstr[4] "يستحق بعد %d يومًا."
 msgstr[5] "يستحق بعد %d يوم."
 
 #: scripts/play_map.gd
+#: scripts/ui/shark_status.gd
 #, c-format
 msgid "%d day late."
 msgid_plural "%d days late."
@@ -3153,8 +3190,17 @@ msgid "The loan sharks threatened Itanema. Pay back everything you owe before th
 msgstr "هدّد المرابون إيتانيما. سدّد كل ما عليك قبل اليوم الأخير، وإلا سيأخذونها. يُظهر الشريط كم يومًا بقي."
 
 #: scripts/ui/explainers.gd
-msgid "You borrowed from a loan shark. Pay it back at a loan shark in the same region before it's due. Once a loan is late, the bar fills: green, then amber, then red. The fuller it is, the likelier the sharks threaten Itanema at night. Fake Skin, a nari gel, hides Sinoi for a few nights, but it makes them angrier. Tap the card for today's numbers."
-msgstr "اقترضت من مرابٍ. سدّد القرض لمرابٍ في المنطقة نفسها قبل موعده. حين يتأخر قرض، يمتلئ الشريط: أخضر، ثم كهرماني، ثم أحمر. كلما امتلأ أكثر، زاد احتمال أن يهدّد المرابون إيتانيما ليلًا. فيك سكين، وهو هلام ناري، يخفي سينوي بضع ليالٍ، لكنه يزيد غضبهم. اضغط البطاقة لترى أرقام اليوم."
+msgid "You borrowed from a loan shark. Pay it back at a loan shark in the same region before it's due. Once a loan is late, the bar fills: green, then amber, then red. The fuller it is, the likelier the sharks threaten Itanema at night. Fake Skin, a nari gel, hides Sinoi for a few nights, but it makes them angrier. Tap the card for every loan shark, and to ask one for more time."
+msgstr "اقترضت من مرابٍ. سدّد لمرابٍ في المنطقة نفسها قبل الموعد. حين يتأخر القرض يمتلئ الشريط: أخضر، ثم كهرماني، ثم أحمر. كلما امتلأ أكثر، زاد احتمال أن يهدد المرابون إيتانيما ليلًا. الجلد المزيّف، وهو جل ناري، يخفي سينوي بضع ليالٍ لكنه يزيدهم غضبًا. انقر على البطاقة لترى كل المرابين وتطلب من أحدهم مهلة."
+
+#: scripts/ui/explainers.gd
+#: scripts/ui/shark_status.gd
+msgid "Ask for more time"
+msgstr "اطلب مهلة"
+
+#: scripts/ui/explainers.gd
+msgid "Sinoi can't write, so he draws a plea and sends it by Winga mail, from any Forway embassy. The farther the shark, the longer the answer takes. The sharks are patient at first, but each time they say yes the debt goes up more, and they say yes less often."
+msgstr "سينوي لا يعرف الكتابة، فيرسم رجاءً ويرسله ببريد وينغا من أي سفارة لفورواي. كلما بعُد المرابي تأخر الرد. المرابون صبورون في البداية، لكن كلما قالوا نعم زاد الدين أكثر، وقلّ قولهم نعم."
 
 #: scripts/ui/explainers.gd
 msgid "Backpack"
@@ -3635,6 +3681,57 @@ msgstr "إيقاف"
 msgid "Link copied. Paste it in a message or a post."
 msgstr "نُسخ الرابط. الصقه في رسالة أو منشور."
 
+#: scripts/ui/shark_status.gd
+msgid "Loan sharks"
+msgstr "المرابون"
+
+#: scripts/ui/shark_status.gd
+msgid "X"
+msgstr "X"
+
+#: scripts/ui/shark_status.gd
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "%s's loan shark"
+msgstr "مرابي %s"
+
+#: scripts/ui/shark_status.gd
+msgid "Not met yet: borrow from him to be able to write to him."
+msgstr "لم يلتقِه بعد: اقترض منه لتستطيع مراسلته."
+
+#: scripts/ui/shark_status.gd
+msgid "Communicable"
+msgstr "يمكن مراسلته"
+
+#: scripts/ui/shark_status.gd
+msgid "Nothing owed."
+msgstr "لا دين."
+
+#: scripts/ui/shark_status.gd
+#, c-format
+msgid "Owed: %s"
+msgstr "الدين: %s"
+
+#: scripts/ui/shark_status.gd
+#, c-format
+msgid "%d%% a day"
+msgstr "%d%% يوميًا"
+
+#: scripts/ui/shark_status.gd
+msgid "Due today."
+msgstr "يحين اليوم."
+
+#: scripts/ui/shark_status.gd
+#, c-format
+msgid "Winga mail on its way: an answer in about %d day."
+msgid_plural "Winga mail on its way: an answer in about %d days."
+msgstr[0] "بريد وينغا في الطريق: الرد بعد نحو %d يوم."
+msgstr[1] "بريد وينغا في الطريق: الرد بعد نحو يوم واحد (%d)."
+msgstr[2] "بريد وينغا في الطريق: الرد بعد نحو يومين (%d)."
+msgstr[3] "بريد وينغا في الطريق: الرد بعد نحو %d أيام."
+msgstr[4] "بريد وينغا في الطريق: الرد بعد نحو %d يومًا."
+msgstr[5] "بريد وينغا في الطريق: الرد بعد نحو %d يوم."
+
 #: scripts/ui/status_lights.gd
 msgid "AI"
 msgstr "ذكاء اصطناعي"
@@ -3662,6 +3759,60 @@ msgstr "جاهز!"
 #: scripts/ui/ui_parts.gd
 msgid "Copy"
 msgstr "نسخ"
+
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "Winga mail sent to %s."
+msgstr "أُرسل بريد وينغا إلى %s."
+
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "An answer should fly back in about %d day."
+msgid_plural "An answer should fly back in about %d days."
+msgstr[0] "يُتوقع أن يعود الرد طائرًا بعد نحو %d يوم."
+msgstr[1] "يُتوقع أن يعود الرد طائرًا بعد نحو يوم واحد (%d)."
+msgstr[2] "يُتوقع أن يعود الرد طائرًا بعد نحو يومين (%d)."
+msgstr[3] "يُتوقع أن يعود الرد طائرًا بعد نحو %d أيام."
+msgstr[4] "يُتوقع أن يعود الرد طائرًا بعد نحو %d يومًا."
+msgstr[5] "يُتوقع أن يعود الرد طائرًا بعد نحو %d يوم."
+
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "%s said no."
+msgstr "%s قال لا."
+
+#: scripts/winga_mail_screen.gd
+msgid "The loan is due when it was."
+msgstr "موعد القرض كما كان."
+
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "%s gave Sinoi more time."
+msgstr "%s أعطى سينوي مهلة."
+
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "%d more day to pay."
+msgid_plural "%d more days to pay."
+msgstr[0] "%d يوم إضافي للسداد."
+msgstr[1] "يوم إضافي واحد للسداد (%d)."
+msgstr[2] "يومان إضافيان للسداد (%d)."
+msgstr[3] "%d أيام إضافية للسداد."
+msgstr[4] "%d يومًا إضافيًا للسداد."
+msgstr[5] "%d يوم إضافي للسداد."
+
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "But the debt went up by %s."
+msgstr "لكن الدين زاد %s."
+
+#: scripts/winga_mail_screen.gd
+msgid "Sinoi had already paid him."
+msgstr "كان سينوي قد سدّد له."
+
+#: scripts/winga_mail_screen.gd
+msgid "*scribble scribble*"
+msgstr "*خربشة خربشة*"
 
 #: scripts/world_map.gd
 #, c-format

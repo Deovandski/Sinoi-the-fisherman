@@ -70,6 +70,8 @@ func _init() -> void:
 	_check(typeof(v36.get("seen_modes")) == TYPE_ARRAY and (v36.seen_modes as Array).is_empty(), "a new save hasn't met any mini-game")
 	# Version 39 (issue #373): a Forway loan counts what's been paid on it.
 	_check(SaveManagerScript.VERSION >= 39 and (v36.play.loans.forway as Dictionary).is_empty(), "a new save owes Forway nothing, so nothing paid yet")
+	# Version 40 (issue #399): Winga mail to the loan sharks.
+	_check((v36.play.loans.get("contacted", null) as Array).is_empty() and (v36.play.loans.get("pleas", null) as Dictionary).is_empty(), "a new save has met no loan shark and sent no Winga mail")
 
 	_check(typeof(SaveManagerScript.new().default_data().playtest.get("backpack")) == TYPE_DICTIONARY, "the backpack test has a place in the save")
 	# Playtest results survive a round trip.

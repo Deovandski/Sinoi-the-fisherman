@@ -41,7 +41,7 @@ static func config() -> Dictionary:
 
 
 static func new_loans() -> Dictionary:
-	return {"forway": {}, "sharks": {}, "hidden_until": 0, "evasion": 0, "threatened": 0}
+	return {"forway": {}, "sharks": {}, "hidden_until": 0, "evasion": 0, "threatened": 0, "contacted": [], "pleas": {}, "asked": {}}
 
 
 static func loans(save: Dictionary) -> Dictionary:
@@ -201,6 +201,11 @@ static func borrow_shark(save: Dictionary, region: String, amount: int) -> bool:
 	save.pearls = int(save.get("pearls", 0)) + amount
 	var day := int(save.play.get("day", 1))
 	loans(save).sharks[region] = {"owed": float(amount), "due_day": day + int(_sharks().get("days", 10)), "late": 0}
+	# He's met this shark now: he can send him Winga mail (issue #399).
+	var met: Array = loans(save).get("contacted", [])
+	if not met.has(region):
+		met.append(region)
+	loans(save).contacted = met
 	return true
 
 
@@ -232,6 +237,141 @@ static func is_late(save: Dictionary, region: String) -> bool:
 ## Days until a region's loan is due (negative: days late).
 static func days_left(save: Dictionary, region: String) -> int:
 	return int(shark_loan(save, region).get("due_day", 0)) - int(save.play.get("day", 1))
+
+
+# --- Winga mail to a loan shark (issue #399) -----------------------------------------
+
+## A region's name as shown: its main place's name ("Freeish").
+static func region_name(region: String) -> String:
+	var place := Travel.place(region.capitalize())
+	return TranslationServer.translate(str(place.get("name", region.capitalize())))
+
+
+## The regions, in the order the status screen lists them.
+static func shark_regions() -> Array:
+	return (_sharks().get("rate_by_region", {}) as Dictionary).keys()
+
+
+static func _plea() -> Dictionary:
+	return config().get("plea", {})
+
+
+## The loan sharks he has met (borrowed from): the ones he can write to.
+## An older save's open loans count too.
+static func contacted(save: Dictionary) -> Array:
+	var out: Array = (loans(save).get("contacted", []) as Array).duplicate()
+	for region in loans(save).sharks:
+		if not out.has(str(region)):
+			out.append(str(region))
+	return out
+
+
+## The plea on its way to (or back from) a region's shark, or {}:
+## {"sent": day, "arrives": day, "ok": bool}.
+static func plea(save: Dictionary, region: String) -> Dictionary:
+	return (loans(save).get("pleas", {}) as Dictionary).get(region, {})
+
+
+## How many times he has asked a region's shark for more time.
+static func times_asked(save: Dictionary, region: String) -> int:
+	return int((loans(save).get("asked", {}) as Dictionary).get(region, 0))
+
+
+## Why he can't ask a region's shark for more time from `place` now, in
+## words; "" when he can.
+static func plea_blocked(save: Dictionary, region: String, place: String) -> String:
+	if not contacted(save).has(region):
+		return TranslationServer.translate("He hasn't met this loan shark.")
+	if shark_owed(save, region) <= 0:
+		return TranslationServer.translate("He owes this one nothing.")
+	if threatened(save):
+		return TranslationServer.translate("Not now: they've threatened Itanema.")
+	if not plea(save, region).is_empty():
+		return TranslationServer.translate("His Winga mail is on its way.")
+	if not has_embassy(place):
+		return TranslationServer.translate("Winga mail goes from a Forway embassy.")
+	return ""
+
+
+## How many days the Winga takes there and back between `place` and the
+## nearest place in a region (at least one).
+static func reply_days(place: String, region: String) -> int:
+	var circles := INF
+	for p in Travel.places():
+		var id := str(p.id)
+		if Market.region(id) != region:
+			continue
+		if id == place:
+			circles = 0
+			break
+		var trip := Travel.find(place, id)
+		if not trip.is_empty():
+			circles = minf(circles, float(trip.circles))
+	if circles == INF:
+		circles = 20.0
+	return maxi(1, ceili(2.0 * circles / float(_plea().get("circles_per_day", 6))))
+
+
+## The chance a region's shark says yes this time: tolerant at the start,
+## less each time ('yes' in loans.json, by how many times he has asked).
+static func yes_chance(save: Dictionary, region: String) -> float:
+	var odds: Array = _plea().get("yes", [0.9, 0.65, 0.4, 0.15])
+	return float(odds[mini(times_asked(save, region), odds.size() - 1)])
+
+
+## Sends a drawing to a region's shark asking for more time (issue #399).
+## The answer is settled now, from the day and how often he has asked, so
+## reloading changes nothing; it arrives after reply_days(). Returns the
+## plea, or {} if he can't.
+static func send_plea(save: Dictionary, region: String, place: String) -> Dictionary:
+	if plea_blocked(save, region, place) != "":
+		return {}
+	var day := int(save.play.get("day", 1))
+	var rng := RandomNumberGenerator.new()
+	rng.seed = ("plea|%d|%s|%d" % [day, region, times_asked(save, region)]).hash()
+	var p := {"sent": day, "arrives": day + reply_days(place, region), "ok": rng.randf() < yes_chance(save, region)}
+	var pleas: Dictionary = loans(save).get("pleas", {})
+	pleas[region] = p
+	loans(save).pleas = pleas
+	var asked: Dictionary = loans(save).get("asked", {})
+	asked[region] = times_asked(save, region) + 1
+	loans(save).asked = asked
+	return p
+
+
+## The regions whose answer has come (arrives today or before).
+static func replies_due(save: Dictionary) -> Array:
+	var day := int(save.play.get("day", 1))
+	var out := []
+	for region in loans(save).get("pleas", {}):
+		if int(loans(save).pleas[region].get("arrives", 0)) <= day:
+			out.append(str(region))
+	return out
+
+
+## Opens a region's answer: a yes moves the loan's due date on 'extend'
+## days (from today if it's already late) and adds 'surcharge' times how
+## often he has asked to the debt; a no changes nothing. Returns
+## {"ok", "days", "added", "owed"}; {} if there's no answer.
+static func open_reply(save: Dictionary, region: String) -> Dictionary:
+	var p := plea(save, region)
+	if p.is_empty():
+		return {}
+	(loans(save).pleas as Dictionary).erase(region)
+	var out := {"ok": bool(p.get("ok", false)), "days": 0, "added": 0, "owed": shark_owed(save, region)}
+	var loan := shark_loan(save, region)
+	if not out.ok or loan.is_empty():
+		return out
+	var day := int(save.play.get("day", 1))
+	var days := int(_plea().get("extend", 5))
+	loan.due_day = maxi(int(loan.get("due_day", day)), day) + days
+	loan.late = 0
+	var before := float(loan.owed)
+	loan.owed = before * (1.0 + float(_plea().get("surcharge", 0.1)) * maxi(times_asked(save, region), 1))
+	out.days = days
+	out.added = ceili(float(loan.owed)) - ceili(before)
+	out.owed = shark_owed(save, region)
+	return out
 
 
 # --- Fake Skin (the nari gel; issue #268) --------------------------------------------------------------------

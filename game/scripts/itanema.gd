@@ -219,7 +219,6 @@ func _draw_mail(origin: Vector2, t: float, alpha: float) -> void:
 	# The envelope: in the Winga's claws, then dropped to the middle, growing.
 	var env_size := Vector2(12, 8)
 	var env_at := Vector2.ZERO
-	var winga := Sheet.open(ART + "winga_mail")
 	var bird := Vector2.ZERO
 	if t < FLY_IN:
 		var k := ease(t / FLY_IN, -2.0)
@@ -228,58 +227,19 @@ func _draw_mail(origin: Vector2, t: float, alpha: float) -> void:
 		var k := (t - FLY_IN) / 1.0
 		bird = Vector2(mid.x - 20.0 - k * 120.0, mid.y - 40.0 - k * 90.0 + sin(t * 9.0) * 2.0)
 	if t < FLY_IN:
-		env_at = bird + Vector2(11, 20)
+		env_at = bird + WingaMailArt.CLAWS
 	else:
 		var k := clampf((t - FLY_IN) / (DROP - FLY_IN), 0.0, 1.0)
 		env_size = env_size.lerp(Vector2(64, 42), ease(k, -1.6))
 		env_at = (Vector2(mid.x - 20.0 + 11.0, mid.y - 20.0)).lerp(mid - env_size / 2.0, ease(k, -1.6))
-	if winga != null and bird != Vector2.ZERO and (t < FLY_IN or t < DROP + 1.0):
-		var frame := winga.frame_at("fly", t)
-		if t < FLY_IN:
-			draw_texture_rect_region(winga.texture, Rect2(bird, winga.size), winga.frames[frame], Color(1, 1, 1, alpha))
-		else:
-			# Letter dropped: the bird without it (its letter is the one below).
-			draw_texture_rect_region(winga.texture, Rect2(bird, Vector2(winga.size.x, 19)), Rect2(winga.frames[frame].position, Vector2(winga.size.x, 19)), Color(1, 1, 1, alpha))
+	if bird != Vector2.ZERO and t < DROP + 1.0:
+		# Once the letter's dropped, the bird flies on without it.
+		WingaMailArt.bird(self, bird, t, alpha, t < FLY_IN)
 	if t < LETTER:
-		_envelope(Rect2(env_at, env_size).abs(), clampf((t - OPEN) / (LETTER - OPEN), 0.0, 1.0), alpha)
+		WingaMailArt.envelope(self, Rect2(env_at, env_size).abs(), clampf((t - OPEN) / (LETTER - OPEN), 0.0, 1.0), alpha)
 	else:
-		# The letter, unfolded.
-		var k := clampf((t - LETTER) / 0.4, 0.0, 1.0)
-		var paper := Rect2(mid - Vector2(76, 56) * (0.5 + 0.5 * k), Vector2(152, 112) * (0.5 + 0.5 * k))
-		draw_rect(paper, Color(0.92, 0.83, 0.67, alpha))
-		draw_rect(paper, Color("733e39", alpha), false, 1.0)
-		if k >= 1.0:
-			_drawing(paper, alpha)
-			draw_circle(paper.end - Vector2(9, 9), 4, Color("181425", alpha))   # their mark
-
-
-## The letter is the sharks' drawing: the loan shark standing over Itanema's
-## bed while she sleeps, in charcoal (issue #274; it was the taking, #276,
-## which is now the game over screen's). Sinoi can't read.
-## Art: taken/letter_threat (tools/mock_art.py).
-func _drawing(paper: Rect2, alpha: float) -> void:
-	var tex := _sketch
-	if tex == null:
-		return
-	var at := (paper.position + (paper.size - tex.get_size()) / 2.0 - Vector2(0, 2)).round()
-	draw_texture(tex, at, Color(1, 1, 1, alpha))
-
-
-## A blue Winga mail with its black Forway seal; `open` 0..1 lifts the flap
-## and slides the letter out.
-func _envelope(r: Rect2, open: float, alpha: float) -> void:
-	r = Rect2(r.position.round(), r.size.round())
-	if open > 0.0:
-		var paper_h := r.size.y * 0.9 * open
-		draw_rect(Rect2(r.position.x + 3, r.position.y - paper_h + 4, r.size.x - 6, paper_h), Color(0.92, 0.83, 0.67, alpha))
-	draw_rect(r, Color("0099db", alpha))
-	draw_rect(r, Color("124e89", alpha), false, 1.0)
-	var a := r.position
-	var b := r.position + Vector2(r.size.x, 0)
-	var tip := r.position + Vector2(r.size.x / 2.0, r.size.y * (0.55 - 1.1 * open))
-	draw_colored_polygon(PackedVector2Array([a, b, tip]), Color("124e89", alpha))
-	if open < 0.3:
-		draw_circle(r.position + Vector2(r.size.x / 2.0, r.size.y * 0.55), maxf(r.size.y * 0.12, 1.0), Color("181425", alpha))
+		# The letter, unfolded, the sharks' mark in its corner.
+		WingaMailArt.paper(self, mid, (t - LETTER) / 0.4, _sketch, alpha)
 
 
 ## The panel's words: drawn by the game, so they translate.

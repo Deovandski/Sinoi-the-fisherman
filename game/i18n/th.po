@@ -552,6 +552,18 @@ msgid "The taking at night, then game over"
 msgstr "การลักพาตัวยามค่ำคืน แล้วจบเกม"
 
 #: scripts/debug_menu.gd
+msgid "Winga mail: Sinoi asks a loan shark for more time"
+msgstr "จดหมายวิงก้า: ซิโนยขอผ่อนผันจากเจ้าหนี้นอกระบบ"
+
+#: scripts/debug_menu.gd
+msgid "Winga mail: the loan shark says yes"
+msgstr "จดหมายวิงก้า: เจ้าหนี้ตอบตกลง"
+
+#: scripts/debug_menu.gd
+msgid "Winga mail: the loan shark says no"
+msgstr "จดหมายวิงก้า: เจ้าหนี้ตอบไม่"
+
+#: scripts/debug_menu.gd
 #: scripts/game_over.gd
 msgid "Game over"
 msgstr "จบเกม"
@@ -1328,6 +1340,7 @@ msgstr "ถนนสายหลัก"
 
 #: scripts/intro.gd
 #: scripts/itanema.gd
+#: scripts/winga_mail_screen.gd
 msgid "Skip"
 msgstr "ข้าม"
 
@@ -1345,6 +1358,7 @@ msgstr "ได้เวลาตกปลาแล้ว"
 
 #: scripts/itanema.gd
 #: scripts/ui/road_event_card.gd
+#: scripts/winga_mail_screen.gd
 msgid "Go on"
 msgstr "ต่อไป"
 
@@ -1364,6 +1378,7 @@ msgid "Short of pearls? A Forway embassy can lend you the rest."
 msgstr "เพิร์ลไม่พอ? สถานทูตฟอร์เวย์ให้กู้ส่วนที่เหลือได้"
 
 #: scripts/itanema.gd
+#: scripts/winga_mail_screen.gd
 msgid "Winga mail for Sinoi"
 msgstr "จดหมายวิงกาถึงซีนอย"
 
@@ -1753,6 +1768,26 @@ msgstr "+%d สัมผัสปลา"
 #, c-format
 msgid "+%d%% market prices"
 msgstr "+%d%% ราคาตลาด"
+
+#: scripts/map/loans.gd
+msgid "He hasn't met this loan shark."
+msgstr "เขายังไม่เคยเจอเจ้าหนี้คนนี้"
+
+#: scripts/map/loans.gd
+msgid "He owes this one nothing."
+msgstr "เขาไม่ได้ติดหนี้คนนี้"
+
+#: scripts/map/loans.gd
+msgid "Not now: they've threatened Itanema."
+msgstr "ตอนนี้ไม่ได้: พวกมันขู่อิตาเนม่าไปแล้ว"
+
+#: scripts/map/loans.gd
+msgid "His Winga mail is on its way."
+msgstr "จดหมายวิงก้าของเขากำลังเดินทาง"
+
+#: scripts/map/loans.gd
+msgid "Winga mail goes from a Forway embassy."
+msgstr "จดหมายวิงก้าส่งจากสถานทูตฟอร์เวย์"
 
 #: scripts/map/market_counter.gd
 msgid "No room on the counter"
@@ -2228,12 +2263,14 @@ msgid "Owe Forway %s"
 msgstr "ติดหนี้ฟอร์เวย์ %s"
 
 #: scripts/play_map.gd
+#: scripts/ui/shark_status.gd
 #, c-format
 msgid "Due in %d day."
 msgid_plural "Due in %d days."
 msgstr[0] "ครบกำหนดในอีก %d วัน"
 
 #: scripts/play_map.gd
+#: scripts/ui/shark_status.gd
 #, c-format
 msgid "%d day late."
 msgid_plural "%d days late."
@@ -2998,8 +3035,17 @@ msgid "The loan sharks threatened Itanema. Pay back everything you owe before th
 msgstr "เจ้าหนี้นอกระบบขู่อิตาเนมา ใช้หนี้ทั้งหมดคืนก่อนวันสุดท้าย ไม่อย่างนั้นพวกมันจะพาเธอไป แถบบอกว่าเหลืออีกกี่วัน"
 
 #: scripts/ui/explainers.gd
-msgid "You borrowed from a loan shark. Pay it back at a loan shark in the same region before it's due. Once a loan is late, the bar fills: green, then amber, then red. The fuller it is, the likelier the sharks threaten Itanema at night. Fake Skin, a nari gel, hides Sinoi for a few nights, but it makes them angrier. Tap the card for today's numbers."
-msgstr "คุณกู้เงินจากเจ้าหนี้นอกระบบ ใช้คืนกับเจ้าหนี้ในภูมิภาคเดียวกันก่อนครบกำหนด เมื่อหนี้ค้าง แถบจะเต็มขึ้น: เขียว แล้วเหลืองอำพัน แล้วแดง ยิ่งเต็ม ยิ่งมีโอกาสที่พวกมันจะขู่อิตาเนมาตอนกลางคืน เฟกสกินซึ่งเป็นเจลนาริ ซ่อนซีนอยได้สองสามคืน แต่ทำให้พวกมันโกรธขึ้น กดการ์ดเพื่อดูตัวเลขวันนี้"
+msgid "You borrowed from a loan shark. Pay it back at a loan shark in the same region before it's due. Once a loan is late, the bar fills: green, then amber, then red. The fuller it is, the likelier the sharks threaten Itanema at night. Fake Skin, a nari gel, hides Sinoi for a few nights, but it makes them angrier. Tap the card for every loan shark, and to ask one for more time."
+msgstr "คุณยืมเงินเจ้าหนี้นอกระบบ จ่ายคืนให้เจ้าหนี้ในภูมิภาคเดียวกันก่อนครบกำหนด เมื่อเงินกู้เลยกำหนด แถบจะเพิ่มขึ้น: เขียว แล้วเหลือง แล้วแดง ยิ่งเต็มเท่าไร เจ้าหนี้ยิ่งมีโอกาสขู่อิตาเนม่าตอนกลางคืน หนังปลอมซึ่งเป็นเจลนาริ ซ่อนซิโนยได้ไม่กี่คืน แต่ทำให้พวกมันโกรธขึ้น แตะการ์ดเพื่อดูเจ้าหนี้ทุกคน และขอผ่อนผันจากใครสักคน"
+
+#: scripts/ui/explainers.gd
+#: scripts/ui/shark_status.gd
+msgid "Ask for more time"
+msgstr "ขอผ่อนผัน"
+
+#: scripts/ui/explainers.gd
+msgid "Sinoi can't write, so he draws a plea and sends it by Winga mail, from any Forway embassy. The farther the shark, the longer the answer takes. The sharks are patient at first, but each time they say yes the debt goes up more, and they say yes less often."
+msgstr "ซิโนยเขียนหนังสือไม่เป็น เขาจึงวาดรูปขอร้องแล้วส่งทางจดหมายวิงก้า จากสถานทูตฟอร์เวย์แห่งใดก็ได้ เจ้าหนี้ยิ่งไกล คำตอบยิ่งช้า ตอนแรกพวกเขาใจดี แต่ทุกครั้งที่ตอบตกลง หนี้ก็เพิ่มขึ้นมากกว่าเดิม และตอบตกลงน้อยลง"
 
 #: scripts/ui/explainers.gd
 msgid "Backpack"
@@ -3455,6 +3501,52 @@ msgstr "ปิด"
 msgid "Link copied. Paste it in a message or a post."
 msgstr "คัดลอกลิงก์แล้ว วางในข้อความหรือโพสต์ได้เลย"
 
+#: scripts/ui/shark_status.gd
+msgid "Loan sharks"
+msgstr "เจ้าหนี้นอกระบบ"
+
+#: scripts/ui/shark_status.gd
+msgid "X"
+msgstr "X"
+
+#: scripts/ui/shark_status.gd
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "%s's loan shark"
+msgstr "เจ้าหนี้ของ%s"
+
+#: scripts/ui/shark_status.gd
+msgid "Not met yet: borrow from him to be able to write to him."
+msgstr "ยังไม่เคยเจอ: ยืมเงินเขาก่อนจึงจะเขียนถึงเขาได้"
+
+#: scripts/ui/shark_status.gd
+msgid "Communicable"
+msgstr "ติดต่อได้"
+
+#: scripts/ui/shark_status.gd
+msgid "Nothing owed."
+msgstr "ไม่มีหนี้"
+
+#: scripts/ui/shark_status.gd
+#, c-format
+msgid "Owed: %s"
+msgstr "หนี้: %s"
+
+#: scripts/ui/shark_status.gd
+#, c-format
+msgid "%d%% a day"
+msgstr "%d%% ต่อวัน"
+
+#: scripts/ui/shark_status.gd
+msgid "Due today."
+msgstr "ครบกำหนดวันนี้"
+
+#: scripts/ui/shark_status.gd
+#, c-format
+msgid "Winga mail on its way: an answer in about %d day."
+msgid_plural "Winga mail on its way: an answer in about %d days."
+msgstr[0] "จดหมายวิงก้ากำลังเดินทาง: คำตอบในอีกราว %d วัน"
+
 #: scripts/ui/status_lights.gd
 msgid "AI"
 msgstr "AI"
@@ -3482,6 +3574,50 @@ msgstr "เสร็จ!"
 #: scripts/ui/ui_parts.gd
 msgid "Copy"
 msgstr "คัดลอก"
+
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "Winga mail sent to %s."
+msgstr "ส่งจดหมายวิงก้าถึง%sแล้ว"
+
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "An answer should fly back in about %d day."
+msgid_plural "An answer should fly back in about %d days."
+msgstr[0] "คำตอบน่าจะบินกลับมาในอีกราว %d วัน"
+
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "%s said no."
+msgstr "%sตอบว่าไม่"
+
+#: scripts/winga_mail_screen.gd
+msgid "The loan is due when it was."
+msgstr "เงินกู้ยังครบกำหนดเท่าเดิม"
+
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "%s gave Sinoi more time."
+msgstr "%sให้เวลาซิโนยเพิ่ม"
+
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "%d more day to pay."
+msgid_plural "%d more days to pay."
+msgstr[0] "มีเวลาจ่ายเพิ่ม %d วัน"
+
+#: scripts/winga_mail_screen.gd
+#, c-format
+msgid "But the debt went up by %s."
+msgstr "แต่หนี้เพิ่มขึ้น %s"
+
+#: scripts/winga_mail_screen.gd
+msgid "Sinoi had already paid him."
+msgstr "ซิโนยจ่ายคืนไปแล้ว"
+
+#: scripts/winga_mail_screen.gd
+msgid "*scribble scribble*"
+msgstr "*ขีดๆ เขียนๆ*"
 
 #: scripts/world_map.gd
 #, c-format

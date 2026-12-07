@@ -19,7 +19,12 @@ static func _card(title: String, text: String, icon: Texture2D = null) -> Dictio
 static func danger(save: Dictionary) -> Dictionary:
 	if Loans.threatened(save):
 		return _card(TranslationServer.translate("The loan sharks"), TranslationServer.translate("The loan sharks threatened Itanema. Pay back everything you owe before the last day, or they'll take her. The bar shows how many days are left."))
-	return _card(TranslationServer.translate("The loan sharks"), TranslationServer.translate("You borrowed from a loan shark. Pay it back at a loan shark in the same region before it's due. Once a loan is late, the bar fills: green, then amber, then red. The fuller it is, the likelier the sharks threaten Itanema at night. Fake Skin, a nari gel, hides Sinoi for a few nights, but it makes them angrier. Tap the card for today's numbers."))
+	return _card(TranslationServer.translate("The loan sharks"), TranslationServer.translate("You borrowed from a loan shark. Pay it back at a loan shark in the same region before it's due. Once a loan is late, the bar fills: green, then amber, then red. The fuller it is, the likelier the sharks threaten Itanema at night. Fake Skin, a nari gel, hides Sinoi for a few nights, but it makes them angrier. Tap the card for every loan shark, and to ask one for more time."))
+
+
+## Asking a loan shark for more time (issue #399).
+static func plea() -> Dictionary:
+	return _card(TranslationServer.translate("Ask for more time"), TranslationServer.translate("Sinoi can't write, so he draws a plea and sends it by Winga mail, from any Forway embassy. The farther the shark, the longer the answer takes. The sharks are patient at first, but each time they say yes the debt goes up more, and they say yes less often."))
 
 
 static func backpack() -> Dictionary:
