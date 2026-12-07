@@ -24,6 +24,7 @@ func _init() -> void:
 	_test_swipe()
 	_test_river_run()
 	_test_leap_run()
+	_test_depth_slider()
 	if _failures == 0:
 		print("All chapter 11 mode tests passed.")
 	quit(1 if _failures > 0 else 0)
@@ -100,6 +101,19 @@ func _test_leap_run() -> void:
 	_check(FightCatalog.create("leap_hold", SIDE, {}, 0.0).width() > FightCatalog.create("leap_hold", SIDE, {}, 1.0).width(), "leap run (hold): the wave narrows with difficulty")
 	_check(FightCatalog.gap("leap_hold") == 0.0, "leap run (hold): no finger gap (Deo's playtest, #177)")
 	_check(FightCatalog.entry("leap_run").is_empty() and FightCatalog.entry("twin_lures").is_empty(), "Leap Run (tap) and Twin Lures are gone (#177)")
+
+
+## Issue #388: Depth Lane steers only from the slider on the left.
+func _test_depth_slider() -> void:
+	var mode := FightCatalog.create("depth_lane", 120.0, {"seed": 1}, 0.5)
+	var start: float = mode.lure_y
+	var x: float = mode.slider().get_center().x
+	for f in 60:
+		mode.step(1.0 / 60.0, {0: Vector2(100.0, 110.0)})
+	_check(is_equal_approx(mode.lure_y, start), "depth lane: a finger off the slider doesn't steer")
+	for f in 60:
+		mode.step(1.0 / 60.0, {0: Vector2(x, 110.0)})
+	_check(mode.lure_y > start + 20.0, "depth lane: sliding on the strip moves the lure (%.0f -> %.0f)" % [start, mode.lure_y])
 
 
 func _check(ok: bool, label: String) -> void:
