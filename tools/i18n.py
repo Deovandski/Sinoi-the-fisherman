@@ -32,6 +32,9 @@ Command line
   python3 tools/i18n.py apply work.json            save the "t" fields of a work file
   python3 tools/i18n.py prune                      drop translations whose English is gone
   python3 tools/i18n.py build site                 write site/<lang>/ for every language (CI)
+  python3 tools/i18n.py from-game                  fill segments whose English is a game string with the game's
+                                                   translation (game/i18n/<lang>.po): the Field guide's fish, places
+                                                   and mini-games read the same as in the game (issue #431)
 After `apply` or `prune`, run python3 tools/sync_site.py: it updates the language
 links in each English page's head (search engines and the auto-select read them).
 """
@@ -54,7 +57,7 @@ SITE_URL = "https://deovandski.github.io/Sinoi-the-fisherman/"
 # Languages in menu order (issue #2). Each needs i18n/<code>/meta.json.
 LANGUAGES = ["zh", "ja", "pt", "es", "ar", "ko", "ms", "th", "de", "vi", "it", "fr", "hi", "id"]
 # English pages that get translated copies. /play/ is the game itself (one copy only).
-PAGES = ["index.html", "privacy.html", "ai.html", "history.html", "tech-specs.html", "debug/index.html"]
+PAGES = ["index.html", "privacy.html", "ai.html", "history.html", "tech-specs.html", "field-guide.html", "debug/index.html"]
 # Pages kept out of search: no language links for them.
 NOINDEX = {"debug/index.html"}
 
@@ -455,6 +458,33 @@ def cmd_prune(a):
         print(f"{code}: dropped {dropped} translations of English that no longer exists")
 
 
+def cmd_from_game(a):
+    """Segments that are exactly a string the game shows (a fish's name, its lore, a place, a mini-game's hint) take
+    the game's translation, so the website says it the way the game does ("One wording, game and website",
+    CLAUDE.md). Only segments with no translation yet, and only plain text (no tags), are filled."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import game_i18n   # tools/game_i18n.py reads the game's .po files
+    segs = inventory()
+    for code in codes():
+        game = {k: v for k, v in game_i18n.translations(code).items() if isinstance(v, str) and "\x00" not in k}
+        st = load_store(code)
+        items = []
+        for h, seg in segs.items():
+            if h in st or "<" in seg["en"]:
+                continue
+            t = game.get(html.unescape(seg["en"]).strip())
+            if t:
+                items.append({"h": h, "page": seg["pages"][0], "en": seg["en"], "t": html.escape(t, quote=False)})
+        if items:
+            path = os.path.join(STORE, code, ".from-game.json")
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump({"lang": code, "items": items}, f, ensure_ascii=False)
+            cmd_apply(argparse.Namespace(file=path))
+            os.remove(path)
+        else:
+            print(f"{code}: nothing to take from the game")
+
+
 def cmd_build(a):
     site = a.site
     segs = inventory(site)
@@ -486,8 +516,10 @@ def main():
     sub.add_parser("prune")
     b = sub.add_parser("build")
     b.add_argument("site", nargs="?", default=SITE)
+    sub.add_parser("from-game")
     a = ap.parse_args()
-    {"status": cmd_status, "todo": cmd_todo, "apply": cmd_apply, "prune": cmd_prune, "build": cmd_build}[a.cmd](a)
+    {"status": cmd_status, "todo": cmd_todo, "apply": cmd_apply, "prune": cmd_prune, "build": cmd_build,
+     "from-game": cmd_from_game}[a.cmd](a)
 
 
 if __name__ == "__main__":

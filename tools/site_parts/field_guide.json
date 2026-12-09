@@ -1,0 +1,37 @@
+{
+	"_about": [
+		"The Field guide page's own words (issue #431); tools/field_guide.py builds the page from the game's data and these.",
+		"Everything else on the page comes from game/data/*.json, in the game's own English, so its translations come from the game (python3 tools/i18n.py from-game)."
+	],
+	"kicker": "Field guide",
+	"title": "The fisher's field guide",
+	"lede": "Every fish, place and mini-game in Sinoi the Fisherman, built from the game's own data, so it always says what the game does.",
+	"stats": [
+		["fish", "fish"],
+		["places", "places"],
+		["modes", "fishing mini-games"],
+		["land", "land games"]
+	],
+	"toc": "On this page",
+	"sections": {
+		"fish": {"title": "Fish", "intro": "Every fish in the game, easiest first. Each one bites in its own waters and at its own hours, and the seasons change how often."},
+		"hash": {"title": "Hash fish", "intro": "At night, Hifuna's radiation shows: bigger, meaner fish nobody eats. They bite only at night, and the bounty boards pay for proof."},
+		"places": {"title": "Places", "intro": "Where Sinoi can fish, A to Z: each spot's water, and what bites there by day and at night."},
+		"games": {"title": "Fishing mini-games", "intro": "Every hooked fish is fought in the fight box, one mini-game per section. This is how each one plays."},
+		"land": {"title": "Land games", "intro": "Off the line: the games Sinoi plays on the road and away from the water."}
+	},
+	"water": "Water",
+	"when": "When",
+	"where": "Where",
+	"anywhere": "Anywhere with that water",
+	"region": "Home waters",
+	"more_in": "More in",
+	"fewer_in": "Fewer in",
+	"size": "Size",
+	"pearls": "Sells for",
+	"pearls_alt": "pearls",
+	"fights": "Fights with",
+	"fought_by": "Fish:",
+	"nothing": "Nothing to fish here yet.",
+	"more": "Want the story behind the fish? Read the <a href=\"https://husbandoutworld.com/\">#HusbandOutWorld</a> series, then <a href=\"play/\">play the game</a>."
+}
