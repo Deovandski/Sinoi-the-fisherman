@@ -1,6 +1,7 @@
 extends Control
-## Journal screen: every fish in the game, in fish.json order.
-## Caught fish show how many, the best quality, the biggest catch, the
+## Journal screen: every fish in the game, in fish.json order, each with its
+## picture beside its name (issue #445; a dark silhouette until it's caught,
+## as in the fish pop-up). Caught fish show how many, the best quality, the biggest catch, the
 ## average payoff (in balls), the first catch date, the region and a short
 ## lore teaser with a "Read more" link to the series' website (see CLAUDE.md,
 ## "Nudge the lore"). Fish not caught yet show "???" and where they're seen.
@@ -159,9 +160,21 @@ func _card(fish: Dictionary, e: Dictionary, names: Array) -> Control:
 	var sense := ""
 	if Skills.sensed(SaveManager.data).has(str(fish.id)):
 		sense = tr("Fish sense: %s") % Skills.describe(fish)
-	var name := Label.new()
-	name.add_theme_font_size_override("font_size", 9)
-	column.add_child(name)
+	# Its picture beside its name (issue #445), dark until it's caught.
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 4)
+	column.add_child(head)
+	var pic := TextureRect.new()
+	pic.texture = FishCatalog.art(str(fish.id), 32)
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	pic.custom_minimum_size = Vector2(32, 32)
+	if caught == 0:
+		pic.modulate = Color(0.16, 0.18, 0.3)
+	head.add_child(pic)
+	var name := UiParts.line("", 9, Color("ffd166"))   # a Line: shrinks, then wraps (issue #346)
+	name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	name.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	head.add_child(name)
 	if caught == 0:
 		name.text = "???"
 		name.add_theme_color_override("font_color", Color("6fa3c0"))
