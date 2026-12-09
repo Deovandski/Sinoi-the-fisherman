@@ -641,6 +641,10 @@ msgid "Buy Fake Skin: %s"
 msgstr "Comprar Fake Skin: %s"
 
 #, c-format
+msgid "Buy time: %s"
+msgstr "Comprar tiempo: %s"
+
+#, c-format
 msgid "Buy: %s"
 msgstr "Comprar: %s"
 
@@ -2626,9 +2630,6 @@ msgstr "Aún no lo conoce: pídele un préstamo para poder escribirle."
 msgid "Not now"
 msgstr "Ahora no"
 
-msgid "Not now: they've threatened Itanema."
-msgstr "Ahora no: han amenazado a Itanema."
-
 msgid "Not sold here"
 msgstr "No se vende aquí"
 
@@ -2855,6 +2856,10 @@ msgstr "Paulin"
 
 msgid "Pavilion"
 msgstr "Pabellón"
+
+#, c-format
+msgid "\"Pay %d%% now and you get another %d days. Next time it costs more.\""
+msgstr "«Paga el %d%% ahora y tendrás otros %d días. La próxima vez cuesta más.»"
 
 #. data/road_events.json: sundeath_patrol: a choice (a button)
 msgid "Pay a \"fine\""

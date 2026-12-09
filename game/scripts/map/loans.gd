@@ -9,7 +9,7 @@ extends RefCounted
 ## for Hash fish.
 ##
 ## Loan sharks (issue #85; Deovandski, 2026-12-03): one in every region, one
-## loan per region, 7%+ a day (more the farther from Sanbi), nothing taken
+## loan per region, 4%+ a day (more the farther from Sanbi; 7%+ before issue #429), nothing taken
 ## automatically, due by a final day. Fake Skin, the nari gel, gives Sinoi someone else's face so the
 ## days late stop counting for a while, but every gel adds to his evasion.
 ## Once a loan is late, a danger level (low, medium, high) grows with the
@@ -41,7 +41,7 @@ static func config() -> Dictionary:
 
 
 static func new_loans() -> Dictionary:
-	return {"forway": {}, "sharks": {}, "hidden_until": 0, "evasion": 0, "threatened": 0, "contacted": [], "pleas": {}, "asked": {}}
+	return {"forway": {}, "sharks": {}, "hidden_until": 0, "evasion": 0, "threatened": 0, "contacted": [], "pleas": {}, "asked": {}, "bought": {}}
 
 
 static func loans(save: Dictionary) -> Dictionary:
@@ -149,7 +149,7 @@ static func shark_amounts() -> Array:
 	return (_sharks().get("amounts", [100, 250, 500]) as Array).map(func(a): return int(a))
 
 
-## The shark's daily rate in a region (7%+, less with Bartering, never under the floor).
+## The shark's daily rate in a region (4%+ since issue #429, less with Bartering, never under the floor).
 static func shark_rate(save: Dictionary, region: String) -> float:
 	var base := float(_sharks().get("rate_by_region", {}).get(region, 0.07))
 	return maxf(Skills.loan_rate(save, base), float(_sharks().get("rate_floor", 0.05)))
@@ -221,6 +221,7 @@ static func pay_shark(save: Dictionary, region: String, amount := -1) -> int:
 	loan.owed = maxf(float(loan.owed) - pay, 0.0)
 	if loan.owed < 0.5:
 		loans(save).sharks.erase(region)
+		(loans(save).get("bought", {}) as Dictionary).erase(region)   # a new loan starts at 20% again (issue #429)
 		if loans(save).sharks.is_empty():
 			loans(save).evasion = 0
 			# Every shark paid: the threat is over (issue #274).
@@ -284,8 +285,6 @@ static func plea_blocked(save: Dictionary, region: String, place: String) -> Str
 		return TranslationServer.translate("He hasn't met this loan shark.")
 	if shark_owed(save, region) <= 0:
 		return TranslationServer.translate("He owes this one nothing.")
-	if threatened(save):
-		return TranslationServer.translate("Not now: they've threatened Itanema.")
 	if not plea(save, region).is_empty():
 		return TranslationServer.translate("His Winga mail is on its way.")
 	if not has_embassy(place):
@@ -366,12 +365,69 @@ static func open_reply(save: Dictionary, region: String) -> Dictionary:
 	var days := int(_plea().get("extend", 5))
 	loan.due_day = maxi(int(loan.get("due_day", day)), day) + days
 	loan.late = 0
+	if threatened(save):   # a yes while Itanema is threatened moves the threat on too (issue #429)
+		loans(save).threatened = int(loans(save).threatened) + days
 	var before := float(loan.owed)
 	loan.owed = before * (1.0 + float(_plea().get("surcharge", 0.1)) * maxi(times_asked(save, region), 1))
 	out.days = days
 	out.added = ceili(float(loan.owed)) - ceili(before)
 	out.owed = shark_owed(save, region)
 	return out
+
+
+# --- Buying time (issue #429) --------------------------------------------------------------------
+
+## Deovandski, 2026-12-07: "allow the option for Sinoi to do a 20% payment to
+## get them to give more time. They will give a month... And then it would be
+## 40%". loans.json sharks.buy_time: the share of what he owes for the 1st,
+## 2nd... time (the last repeats) and the days it buys.
+static func _buy_time() -> Dictionary:
+	return _sharks().get("buy_time", {})
+
+
+## How many months he has bought from a region's shark on this loan.
+static func times_bought(save: Dictionary, region: String) -> int:
+	return int((loans(save).get("bought", {}) as Dictionary).get(region, 0))
+
+
+## The share of the debt the next month costs (0.2, then 0.4...).
+static func buy_time_share(save: Dictionary, region: String) -> float:
+	var shares: Array = _buy_time().get("share", [0.2])
+	return float(shares[mini(times_bought(save, region), shares.size() - 1)])
+
+
+static func buy_time_days() -> int:
+	return int(_buy_time().get("days", 30))
+
+
+## What the next month costs, in pearls (0 with no loan).
+static func buy_time_price(save: Dictionary, region: String) -> int:
+	return ceili(shark_owed(save, region) * buy_time_share(save, region))
+
+
+static func can_buy_time(save: Dictionary, region: String) -> bool:
+	var price := buy_time_price(save, region)
+	return price > 0 and int(save.get("pearls", 0)) >= price
+
+
+## Pays the share and moves the loan's last day on a month (and the threat's,
+## if they're threatening Itanema). Returns the pearls paid (0: couldn't).
+static func buy_time(save: Dictionary, region: String) -> int:
+	if not can_buy_time(save, region):
+		return 0
+	var price := buy_time_price(save, region)
+	var loan: Dictionary = loans(save).sharks[region]
+	save.pearls = int(save.get("pearls", 0)) - price
+	loan.owed = maxf(float(loan.owed) - price, 0.0)
+	var day := int(save.play.get("day", 1))
+	loan.due_day = maxi(int(loan.get("due_day", day)), day) + buy_time_days()
+	loan.late = 0
+	var bought: Dictionary = loans(save).get("bought", {})
+	bought[region] = times_bought(save, region) + 1
+	loans(save).bought = bought
+	if threatened(save):
+		loans(save).threatened = int(loans(save).threatened) + buy_time_days()
+	return price
 
 
 # --- Fake Skin (the nari gel; issue #268) --------------------------------------------------------------------
