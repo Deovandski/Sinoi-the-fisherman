@@ -1,0 +1,90 @@
+/* The Field guide (issue #431): every fish, place and mini-game, built from the game's data by tools/field_guide.py.
+   Cards on the site's paper colours; fish pictures shown at 3x, pixel sharp. Logical properties, so Arabic mirrors. */
+.fg { padding: 24px 0 8px; }
+.fg-head h1 { font-size: 34px; line-height: 1.15; margin: 0 0 12px; font-weight: 800; }
+.fg-kicker {
+  margin: 0;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sea-2, #16486a);
+}
+/* Letter spacing pulls Arabic letters apart (they join) and breaks the line over Hindi and Thai words. */
+html:is([lang|="ar"], [lang|="hi"], [lang|="th"]) .fg-kicker { letter-spacing: normal; }
+.fg-lede { font-size: 19px; max-width: 48rem; color: var(--ink-soft); }
+.fg-stats {
+  list-style: none;
+  margin: 22px 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: 10px;
+}
+.fg-stats li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: var(--sea, #10243a);
+  color: var(--foam, #eef6fa);
+}
+.fg-stats b { font-size: 28px; line-height: 1; font-variant-numeric: tabular-nums; }
+.fg-stats span { font-size: 14px; color: var(--mist, #9fc3d6); line-height: 1.3; }
+.fg-toc { padding: 14px 18px; border: 1px dashed var(--sea-2, #16486a); border-radius: 10px; }
+.fg-toc h2 { margin: 0 0 6px; font-size: 17px; }
+.fg-toc ol { margin: 0; padding-inline-start: 1.4rem; columns: 2 12rem; column-gap: 2rem; }
+.fg-section { margin-top: 36px; }
+.fg-section h2 { font-size: 26px; margin: 0 0 6px; }
+.fg-intro { margin: 0 0 16px; max-width: 48rem; color: var(--ink-soft); }
+.fg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 14px; }
+.fg-grid--games { grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+.fg-fish, .fg-place, .fg-game {
+  padding: 14px 16px;
+  border: 1px solid var(--rule, #cfdbe0);
+  border-radius: 14px;
+  background: var(--paper-2, #e6eef1);
+  scroll-margin-top: 16px;
+}
+.fg-fish { display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: start; }
+.fg-fish--hash { border-color: #b55088; }
+.fg-fish__pic {
+  width: 96px;
+  height: 96px;
+  image-rendering: pixelated;
+  border-radius: 10px;
+  background: radial-gradient(circle at 50% 40%, #16486a, #0d1b2a);
+}
+.fg-fish--hash .fg-fish__pic { background: radial-gradient(circle at 50% 40%, #5a2a4a, #1a0d18); }
+.fg-fish h3, .fg-place h3, .fg-game h3 { margin: 0 0 4px; font-size: 19px; }
+.fg-fish p, .fg-place p, .fg-game p { margin: 0 0 8px; font-size: 15px; }
+.fg-aka { color: var(--ink-soft); font-style: italic; }
+.fg-lore { color: var(--ink-soft); border-inline-start: 3px solid var(--kelp, #06d6a0); padding-inline-start: 8px; }
+.fg-facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 10px; margin: 6px 0 0; font-size: 14px; }
+.fg-facts dt { font-weight: 700; color: var(--ink-soft); }
+.fg-facts dd { margin: 0; }
+.fg-chip {
+  display: inline-block;
+  margin: 0 2px 3px 0;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--paper, #f5f8f9);
+  border: 1px solid var(--rule, #cfdbe0);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink, #132029);
+}
+a.fg-chip { text-decoration: none; }
+a.fg-chip:hover, a.fg-chip:focus-visible { border-color: var(--sea-2, #16486a); }
+.fg-ball { vertical-align: -3px; image-rendering: pixelated; }
+.fg-water { font-style: italic; color: var(--ink-soft); }
+.fg-when { line-height: 1.9; }
+.fg-time { font-weight: 700; margin-inline-end: 4px; }
+.fg-more { margin: 36px 0 0; font-size: 17px; }
+.fg-foot { margin: 18px 0 0; }
+@media (max-width: 480px) {
+  .fg-head h1 { font-size: 28px; }
+  .fg-fish { grid-template-columns: 64px 1fr; }
+  .fg-fish__pic { width: 64px; height: 64px; }
+}

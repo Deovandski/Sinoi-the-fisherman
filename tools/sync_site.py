@@ -38,6 +38,10 @@ and is rebuilt from:
     tech-specs   tools/site_parts/tech_specs.json: the Tech Specs page, its
                  flowcharts drawn by tools/flow_chart.py and its stats counted
                  from the repo (tech-specs.html, issue #314)
+    field-guide  game/data/*.json and tools/site_parts/field_guide.json: every
+                 fish, place and mini-game, built by tools/field_guide.py
+                 (field-guide.html, issue #431); each fish's picture is copied
+                 into site/img/fish/ too
 Outside the pages it also writes "description" into the summary line of
 site/llms.txt (the "> " line under the title), "tagline" into
 config/description in game/project.godot. (The game's AI info button opens
@@ -57,12 +61,13 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import flow_chart  # noqa: E402  (tools/flow_chart.py, the reusable FlowChart)
+import field_guide  # noqa: E402  (tools/field_guide.py, the Field guide page, issue #431)
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 # Every page with shared pieces, and its {root}: the way back to site/.
 PAGES = {"index.html": "./", "privacy.html": "./", "ai.html": "./", "history.html": "./", "tech-specs.html": "./",
-         "debug/index.html": "../"}
+         "field-guide.html": "./", "debug/index.html": "../"}
 PARTS = ROOT / "tools/site_parts"
 
 
@@ -396,7 +401,7 @@ def piece_tech_specs() -> str:
 
 PIECES = {"loader": piece_loader, "header": piece_header, "footer": piece_footer, "install-app": piece_install_app, "support": piece_support,
           "privacy": piece_privacy, "ai": piece_ai, "description": piece_description, "hero": piece_hero, "screens": piece_screens,
-          "history": piece_history, "tech-specs": piece_tech_specs, "languages": None}
+          "history": piece_history, "tech-specs": piece_tech_specs, "field-guide": field_guide.piece, "languages": None}
 # The languages piece counts translated text on the pages as written, so it goes in a second pass.
 PASSES = [[n for n in PIECES if n != "languages"], ["languages"]]
 
@@ -448,6 +453,13 @@ def main() -> None:
             stale.append(f"{path.relative_to(ROOT)}: description")
             if not check:
                 path.write_text(text[:m.start()] + wanted + text[m.end():], encoding="utf-8")
+    # The Field guide's pictures (issue #431): copies of the game's, the illustrator's first.
+    for src, dest in field_guide.pictures():
+        if not dest.exists() or dest.read_bytes() != src.read_bytes():
+            stale.append(f"{dest.relative_to(ROOT)}: picture")
+            if not check:
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                dest.write_bytes(src.read_bytes())
     for item in stale:
         print(("out of date: " if check else "updated: ") + item)
     if check and stale:

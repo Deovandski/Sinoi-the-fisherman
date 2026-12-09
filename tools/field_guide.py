@@ -1,0 +1,246 @@
+#!/usr/bin/env python3
+"""The website's Field guide (site/field-guide.html, issue #431), built from the game's own data.
+
+Every fish, place and mini-game comes from game/data/*.json, the files the game itself reads, so the page always
+says what the game does. tools/sync_site.py writes it into the page (the `field-guide` piece) and copies each fish's
+picture into site/img/fish/ (the illustrator's version first, like Art.find() in the game).
+
+    import field_guide
+    field_guide.piece()          # the page's HTML
+    field_guide.pictures()       # [(source, site copy)] for every fish picture
+
+Words: the page's own labels live in tools/site_parts/field_guide.json. Everything shown from the game's data
+(fish names, lore, places, water kinds, mini-game names and hints) is a segment of its own, with exactly the
+game's English, so `python3 tools/i18n.py from-game` can take its translation from the game's .po files
+("One wording, game and website", CLAUDE.md).
+"""
+import html
+import json
+import pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+GAME = ROOT / "game"
+DATA = GAME / "data"
+PARTS = ROOT / "tools/site_parts"
+PICTURES = "img/fish"   # under site/
+KINDS = {"shore": "Shore", "lake": "Lake", "river": "River", "ocean": "Ocean"}
+TIMES = {"day": "Day", "night": "Night"}
+SEASONS = ["spring", "summer", "fall", "winter"]
+
+
+def _data(name: str) -> dict:
+    return json.loads((DATA / name).read_text(encoding="utf-8"))
+
+
+def _e(text: str) -> str:
+    return html.escape(str(text), quote=False)
+
+
+def _a(text: str) -> str:
+    return html.escape(str(text), quote=True)
+
+
+def words() -> dict:
+    return json.loads((PARTS / "field_guide.json").read_text(encoding="utf-8"))
+
+
+def fish() -> list:
+    return _data("fish.json").get("fish", [])
+
+
+def season_names() -> dict:
+    """'summer' -> 'Summer', from the Vraki calendar (the game shows the same words)."""
+    return {str(m["season"]).lower(): str(m["season"]) for m in _data("calendar.json").get("months", [])}
+
+
+def places() -> list:
+    """The places Sinoi can go (off-limits ones left out), A to Z by name."""
+    p = _data("places.json")
+    off = p.get("travel", {}).get("off_limits", {})
+    return sorted((pl for pl in p.get("places", []) if pl["id"] not in off), key=lambda pl: pl["name"].lower())
+
+
+def waters() -> dict:
+    w = _data("waters.json")
+    return {x["id"]: x for x in w.get("waters", [])}
+
+
+def hash_band(spot: dict) -> int:
+    """Like Waters.band(): 0 where no Hash fish lives, -1 when the water isn't known."""
+    w = waters().get(str(spot.get("water", "")), {})
+    if not w:
+        return -1
+    if w.get("no_hash"):
+        return 0
+    return int(spot.get("band", w.get("band", 3)))
+
+
+def pool(place: str, spot: dict, time: str) -> list:
+    """The fish that bite at a spot by day or night, like Trip.pool() (Hash fish only where the water has them)."""
+    out = []
+    for f in fish():
+        if spot["kind"] not in f.get("waters", []) or time not in f.get("times", []):
+            continue
+        if f.get("places") and place not in f["places"]:
+            continue
+        if f.get("hash_of") and hash_band(spot) == 0:
+            continue
+        out.append(f)
+    return out
+
+
+def modes() -> list:
+    return _data("fight_modes.json").get("modes", [])
+
+
+def land_games() -> list:
+    return _data("land_games.json").get("games", [])
+
+
+def picture_source(fish_id: str) -> pathlib.Path:
+    name = f"fish/fish_{fish_id}_big32.png"
+    mine = GAME / "assets/illustrations" / name
+    return mine if mine.exists() else GAME / "assets/placeholder" / name
+
+
+def pictures() -> list:
+    """Every picture the page shows, and where its copy goes: each fish, and the pearl coin."""
+    out = [(picture_source(f["id"]), ROOT / "site" / PICTURES / f"{f['id']}.png") for f in fish()]
+    coin = "ui/ball_pearl_16.png"
+    mine = GAME / "assets/illustrations" / coin
+    out.append((mine if mine.exists() else GAME / "assets/placeholder" / coin, ROOT / "site" / PICTURES / "pearl.png"))
+    return out
+
+
+def counts() -> dict:
+    return {"fish": len(fish()), "places": len(places()), "modes": len(modes()), "land": len(land_games())}
+
+
+# ------------------------------------------------------------------ the page
+
+def _chips(items: list) -> str:
+    """Words from the game, each its own element (so each is a segment the game's translation fills)."""
+    return " ".join(f'<span class="fg-chip">{_e(t)}</span>' for t in items)
+
+
+def _fish_links(items: list) -> str:
+    return " ".join(f'<a class="fg-chip" href="#fish-{f["id"]}">{_e(f["name"])}</a>' for f in items)
+
+
+def _fish_card(f: dict, w: dict) -> list:
+    seasons = season_names()
+    more = [seasons.get(s, s.title()) for s in SEASONS if float(f.get("seasons", {}).get(s, 1.0)) > 1.0]
+    fewer = [seasons.get(s, s.title()) for s in SEASONS if float(f.get("seasons", {}).get(s, 1.0)) < 1.0]
+    lo, hi = f.get("size_cm", [0, 0])
+    p_lo, p_hi = f.get("pearls", [0, 0])
+    out = [f'<article class="fg-fish{" fg-fish--hash" if f.get("hash_of") else ""}" id="fish-{f["id"]}" aria-labelledby="fish-{f["id"]}-h">',
+           f'  <img class="fg-fish__pic" src="{PICTURES}/{f["id"]}.png" width="96" height="96" alt="{_a(f["name"])}" data-no-zoom loading="lazy">',
+           '  <div class="fg-fish__text">',
+           f'    <h3 id="fish-{f["id"]}-h">{_e(f["name"])}</h3>']
+    if f.get("aka"):
+        out.append(f'    <p class="fg-aka">{_e(f["aka"])}</p>')
+    out.append(f'    <p>{_e(f.get("description", ""))}</p>')
+    if f.get("lore"):
+        out.append(f'    <p class="fg-lore">{_e(f["lore"])}</p>')
+    out.append('    <dl class="fg-facts">')
+    out += [f'      <dt>{_e(w["water"])}</dt>', f'      <dd>{_chips([KINDS[k] for k in f.get("waters", [])])}</dd>',
+            f'      <dt>{_e(w["when"])}</dt>', f'      <dd>{_chips([TIMES[t] for t in ("day", "night") if t in f.get("times", [])])}</dd>',
+            f'      <dt>{_e(w["where"])}</dt>']
+    if f.get("places"):
+        names = {pl["id"]: pl["name"] for pl in _data("places.json").get("places", [])}
+        out.append(f'      <dd>{_chips([names.get(p, p) for p in f["places"]])}</dd>')
+    else:
+        out.append(f'      <dd>{_e(w["anywhere"])}</dd>')
+    if f.get("region"):
+        out += [f'      <dt>{_e(w["region"])}</dt>', f'      <dd>{_chips([f["region"]])}</dd>']
+    if more:
+        out += [f'      <dt>{_e(w["more_in"])}</dt>', f'      <dd>{_chips(more)}</dd>']
+    if fewer:
+        out += [f'      <dt>{_e(w["fewer_in"])}</dt>', f'      <dd>{_chips(fewer)}</dd>']
+    out += [f'      <dt>{_e(w["size"])}</dt>', f'      <dd translate="no"><bdi dir="ltr">{lo}–{hi} cm</bdi></dd>',
+            f'      <dt>{_e(w["pearls"])}</dt>', f'      <dd><bdi dir="ltr" translate="no">{p_lo}–{p_hi}</bdi> <img class="fg-ball" src="{PICTURES}/pearl.png" width="16" height="16" alt="{_a(w["pearls_alt"])}" data-no-zoom></dd>']
+    used = [m for m in modes() if any(s.get("mode") == m["id"] for s in f.get("sections", []))]
+    if used:
+        out += [f'      <dt>{_e(w["fights"])}</dt>',
+                "      <dd>" + " ".join(f'<a class="fg-chip" href="#game-{m["id"]}">{_e(m["name"])}</a>' for m in used) + "</dd>"]
+    out += ["    </dl>", "  </div>", "</article>"]
+    return out
+
+
+def piece() -> str:
+    w = words()
+    c = counts()
+    out = ['<header class="fg-head">',
+           f'  <p class="fg-kicker">{_e(w["kicker"])}</p>',
+           f'  <h1>{_e(w["title"])}</h1>',
+           f'  <p class="fg-lede">{_e(w["lede"])}</p>',
+           '  <ul class="fg-stats">']
+    for key, label in w["stats"]:
+        out.append(f'    <li><b translate="no">{c[key]}</b><span>{_e(label)}</span></li>')
+    out += ["  </ul>", '  <nav class="fg-toc" aria-labelledby="fg-toc-h">', f'    <h2 id="fg-toc-h">{_e(w["toc"])}</h2>', "    <ol>"]
+    for sid in ("fish", "hash", "places", "games", "land"):
+        out.append(f'      <li><a href="#{sid}">{_e(w["sections"][sid]["title"])}</a></li>')
+    out += ["    </ol>", "  </nav>", "</header>"]
+
+    def section(sid: str) -> list:
+        s = w["sections"][sid]
+        return [f'<section class="fg-section" id="{sid}" aria-labelledby="{sid}-h">', f'  <h2 id="{sid}-h">{_e(s["title"])}</h2>',
+                f'  <p class="fg-intro">{s["intro"]}</p>']
+
+    for sid, hashed in (("fish", False), ("hash", True)):
+        out += section(sid)
+        out.append('  <div class="fg-grid">')
+        for f in fish():
+            if bool(f.get("hash_of")) == hashed:
+                out += ["    " + line for line in _fish_card(f, w)]
+        out += ["  </div>", "</section>"]
+
+    out += section("places")
+    out.append('  <div class="fg-grid">')
+    for pl in places():
+        out += [f'    <article class="fg-place" id="place-{pl["id"].lower().replace(" ", "-")}" aria-labelledby="place-{pl["id"].lower().replace(" ", "-")}-h">',
+                f'      <h3 id="place-{pl["id"].lower().replace(" ", "-")}-h">{_e(pl["name"])}</h3>']
+        if pl.get("water"):
+            out.append(f'      <p class="fg-aka">{_e(pl["water"])}</p>')
+        spots = pl.get("fishing", [])
+        if not spots:
+            out.append(f'      <p>{_e(w["nothing"])}</p>')
+        else:
+            out.append('      <dl class="fg-facts">')
+            for spot in spots:
+                region = waters().get(str(spot.get("water", "")), {}).get("name", "")
+                out.append(f'        <dt>{_e(KINDS[spot["kind"]])}</dt>')
+                out.append("        <dd>")
+                if region:
+                    out.append(f'          <p class="fg-water">{_e(region)}</p>')
+                for time in ("day", "night"):
+                    caught = pool(pl["id"], spot, time)
+                    if caught:
+                        out.append(f'          <p class="fg-when"><span class="fg-time">{_e(TIMES[time])}</span> {_fish_links(caught)}</p>')
+                out.append("        </dd>")
+            out.append("      </dl>")
+        out.append("    </article>")
+    out += ["  </div>", "</section>"]
+
+    out += section("games")
+    out.append('  <div class="fg-grid fg-grid--games">')
+    for m in modes():
+        users = [f for f in fish() if any(s.get("mode") == m["id"] for s in f.get("sections", []))]
+        out += [f'    <article class="fg-game" id="game-{m["id"]}" aria-labelledby="game-{m["id"]}-h">',
+                f'      <h3 id="game-{m["id"]}-h">{_e(m["name"])}</h3>',
+                f'      <p>{_e(m.get("hint", ""))}</p>']
+        if users:
+            out.append(f'      <p class="fg-when"><span class="fg-time">{_e(w["fought_by"])}</span> {_fish_links(users)}</p>')
+        out.append("    </article>")
+    out += ["  </div>", "</section>"]
+
+    out += section("land")
+    out.append('  <div class="fg-grid fg-grid--games">')
+    for g in land_games():
+        out += [f'    <article class="fg-game" id="land-{g["id"]}" aria-labelledby="land-{g["id"]}-h">',
+                f'      <h3 id="land-{g["id"]}-h">{_e(g["name"])}</h3>',
+                f'      <p>{_e(g.get("hint", ""))}</p>',
+                "    </article>"]
+    out += ["  </div>", "</section>"]
+    out.append(f'<p class="fg-more">{w["more"]}</p>')
+    return "\n".join(out)

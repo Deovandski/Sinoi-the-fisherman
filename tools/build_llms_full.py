@@ -25,6 +25,7 @@ PAGES = [
     ("ai.html", "ai.html"),
     ("history.html", "history.html"),
     ("tech-specs.html", "tech-specs.html"),
+    ("field-guide.html", "field-guide.html"),
 ]
 
 SKIP_TAGS = {"script", "style", "nav", "dialog", "canvas", "svg", "template", "button"}
@@ -79,14 +80,17 @@ class PageText(html.parser.HTMLParser):
         if tag in SKIP_TAGS or a.get("aria-hidden") == "true" or "hidden" in a or "data-pixel-loader" in a:
             self._skip, self._skip_tag = 1, tag
             return
-        if tag in BLOCK_TAGS:
+        if tag == "dt":   # a definition list reads "- Term: what it says" (the Field guide's facts, issue #431)
+            self._flush()
+            self._prefix = "- "
+        elif tag in BLOCK_TAGS:
             self._flush()
             if tag in {"h1", "h2", "h3", "h4"}:
                 self._prefix = "#" * (int(tag[1]) + 1) + " "
             elif tag == "li":
                 self._prefix = "- "
-        elif tag == "br":
-            self._buf.append(" ")
+        elif tag == "br" or tag == "span":
+            self._buf.append(" ")   # side-by-side spans ("13" and "fish") stay apart
         elif tag == "a" and a.get("href"):
             self._link = urllib.parse.urljoin(self.page_url, a["href"])
             self._link_text = []
@@ -111,7 +115,9 @@ class PageText(html.parser.HTMLParser):
                 self._buf.append(text)   # Stats for nerds stays unlisted: its name, never its URL (CI checks)
             elif text:
                 self._buf.append(f"[{text}]({link})")
-        elif tag in BLOCK_TAGS:
+        elif tag == "dt":
+            self._buf.append(":" + " ")
+        elif tag in BLOCK_TAGS or tag == "dd":
             self._flush()
 
     def handle_data(self, data):

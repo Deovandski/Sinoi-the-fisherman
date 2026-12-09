@@ -1,0 +1,942 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Languages: which translations are ready (lang.js reads it), and language links for search engines. -->
+  <!-- one-source:languages (tools/sync_site.py; from tools/i18n.py and i18n/) -->
+  <meta name="site-langs" content="zh ja pt es ar ko ms th de vi it fr hi id">
+  <link rel="alternate" hreflang="en" href="https://deovandski.github.io/Sinoi-the-fisherman/field-guide.html">
+  <link rel="alternate" hreflang="x-default" href="https://deovandski.github.io/Sinoi-the-fisherman/field-guide.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://deovandski.github.io/Sinoi-the-fisherman/zh/field-guide.html">
+  <link rel="alternate" hreflang="ja" href="https://deovandski.github.io/Sinoi-the-fisherman/ja/field-guide.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://deovandski.github.io/Sinoi-the-fisherman/pt/field-guide.html">
+  <link rel="alternate" hreflang="es-ES" href="https://deovandski.github.io/Sinoi-the-fisherman/es/field-guide.html">
+  <link rel="alternate" hreflang="ar" href="https://deovandski.github.io/Sinoi-the-fisherman/ar/field-guide.html">
+  <link rel="alternate" hreflang="ko" href="https://deovandski.github.io/Sinoi-the-fisherman/ko/field-guide.html">
+  <link rel="alternate" hreflang="ms-MY" href="https://deovandski.github.io/Sinoi-the-fisherman/ms/field-guide.html">
+  <link rel="alternate" hreflang="th" href="https://deovandski.github.io/Sinoi-the-fisherman/th/field-guide.html">
+  <link rel="alternate" hreflang="de-DE" href="https://deovandski.github.io/Sinoi-the-fisherman/de/field-guide.html">
+  <link rel="alternate" hreflang="vi" href="https://deovandski.github.io/Sinoi-the-fisherman/vi/field-guide.html">
+  <link rel="alternate" hreflang="it" href="https://deovandski.github.io/Sinoi-the-fisherman/it/field-guide.html">
+  <link rel="alternate" hreflang="fr" href="https://deovandski.github.io/Sinoi-the-fisherman/fr/field-guide.html">
+  <link rel="alternate" hreflang="hi" href="https://deovandski.github.io/Sinoi-the-fisherman/hi/field-guide.html">
+  <link rel="alternate" hreflang="id" href="https://deovandski.github.io/Sinoi-the-fisherman/id/field-guide.html">
+  <!-- /one-source:languages -->
+  <!-- First and not deferred: opens a translated page before this one paints (lang.js). -->
+  <script src="lang.js"></script>
+  <title>Field guide — Sinoi the Fisherman</title>
+  <meta name="description" content="Every fish, place and mini-game in Sinoi the Fisherman, built from the game's own data: where and when each fish bites, what it sells for, and how each mini-game plays.">
+  <link rel="canonical" href="https://deovandski.github.io/Sinoi-the-fisherman/field-guide.html">
+  <link rel="alternate" type="text/markdown" href="llms.txt" title="llms.txt">
+  <link rel="sitemap" type="application/xml" href="sitemap.xml">
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#10243a">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="nav-menu.css">
+  <link rel="stylesheet" href="pixel-loader.css">
+  <link rel="stylesheet" href="install-app.css">
+  <link rel="stylesheet" href="share-page.css">
+  <link rel="stylesheet" href="photo-viewer.css">
+  <link rel="stylesheet" href="field-guide.css">
+  <!-- Not deferred: it keeps the browser's install offer even if it comes early (install-app.js). -->
+  <script src="install-app.js"></script>
+  <script src="settings.js" defer></script>
+  <script src="share-page.js" defer></script>
+  <script src="nav-menu.js" defer></script>
+</head>
+<body>
+  <!-- one-source:loader (tools/sync_site.py; edit tools/site_parts/loader.html and loader.json) -->
+  <!-- Loading screen (#32): covers the page until its scripts have laid it out. pixel-loader.css; sprite and words in tools/site_parts/loader.json. -->
+  <div class="pixel-loader" role="status" aria-label="Loading" data-pixel-loader>
+    <div class="pixel-loader__stage">
+      <p class="pixel-loader__bubble">Please wait a sec<span class="pixel-loader__dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></p>
+      <svg class="pixel-loader__sprite" viewBox="6 4 21 27" width="21" height="27" shape-rendering="crispEdges" aria-hidden="true"><rect x="10" y="4" width="1" height="1" fill="#111111"/><rect x="21" y="4" width="1" height="1" fill="#111111"/><rect x="9" y="5" width="1" height="1" fill="#111111"/><rect x="10" y="5" width="1" height="1" fill="#2b2b30"/><rect x="11" y="5" width="1" height="1" fill="#111111"/><rect x="20" y="5" width="1" height="1" fill="#111111"/><rect x="21" y="5" width="1" height="1" fill="#2b2b30"/><rect x="22" y="5" width="1" height="1" fill="#111111"/><rect x="8" y="6" width="1" height="1" fill="#111111"/><rect x="9" y="6" width="3" height="1" fill="#2b2b30"/><rect x="12" y="6" width="1" height="1" fill="#111111"/><rect x="19" y="6" width="1" height="1" fill="#111111"/><rect x="20" y="6" width="3" height="1" fill="#2b2b30"/><rect x="23" y="6" width="1" height="1" fill="#111111"/><rect x="8" y="7" width="1" height="1" fill="#111111"/><rect x="9" y="7" width="1" height="1" fill="#2b2b30"/><rect x="10" y="7" width="1" height="1" fill="#e88aa8"/><rect x="11" y="7" width="2" height="1" fill="#2b2b30"/><rect x="13" y="7" width="6" height="1" fill="#111111"/><rect x="19" y="7" width="3" height="1" fill="#2b2b30"/><rect x="22" y="7" width="1" height="1" fill="#e88aa8"/><rect x="23" y="7" width="1" height="1" fill="#111111"/><rect x="8" y="8" width="1" height="1" fill="#111111"/><rect x="9" y="8" width="1" height="1" fill="#2b2b30"/><rect x="10" y="8" width="1" height="1" fill="#e88aa8"/><rect x="11" y="8" width="11" height="1" fill="#2b2b30"/><rect x="22" y="8" width="1" height="1" fill="#e88aa8"/><rect x="23" y="8" width="1" height="1" fill="#111111"/><rect x="7" y="9" width="1" height="1" fill="#111111"/><rect x="8" y="9" width="16" height="1" fill="#2b2b30"/><rect x="24" y="9" width="1" height="1" fill="#111111"/><rect x="7" y="10" width="1" height="1" fill="#111111"/><rect x="8" y="10" width="1" height="1" fill="#2b2b30"/><rect x="9" y="10" width="2" height="1" fill="#111111"/><rect x="11" y="10" width="13" height="1" fill="#2b2b30"/><rect x="24" y="10" width="1" height="1" fill="#111111"/><rect x="8" y="11" width="2" height="1" fill="#111111"/><rect x="10" y="11" width="13" height="1" fill="#2b2b30"/><rect x="23" y="11" width="1" height="1" fill="#111111"/><rect x="8" y="12" width="1" height="1" fill="#111111"/><rect x="9" y="12" width="15" height="1" fill="#2b2b30"/><rect x="24" y="12" width="1" height="1" fill="#111111"/><rect x="8" y="13" width="1" height="1" fill="#111111"/><rect x="9" y="13" width="3" height="1" fill="#2b2b30"/><rect x="12" y="13" width="1" height="1" fill="#b6e04a"/><rect x="13" y="13" width="1" height="1" fill="#111111"/><rect x="14" y="13" width="4" height="1" fill="#2b2b30"/><rect x="18" y="13" width="1" height="1" fill="#b6e04a"/><rect x="19" y="13" width="1" height="1" fill="#111111"/><rect x="20" y="13" width="4" height="1" fill="#2b2b30"/><rect x="24" y="13" width="2" height="1" fill="#111111"/><rect x="8" y="14" width="1" height="1" fill="#111111"/><rect x="9" y="14" width="3" height="1" fill="#2b2b30"/><rect x="12" y="14" width="1" height="1" fill="#b6e04a"/><rect x="13" y="14" width="1" height="1" fill="#111111"/><rect x="14" y="14" width="4" height="1" fill="#2b2b30"/><rect x="18" y="14" width="1" height="1" fill="#b6e04a"/><rect x="19" y="14" width="1" height="1" fill="#111111"/><rect x="20" y="14" width="6" height="1" fill="#2b2b30"/><rect x="26" y="14" width="1" height="1" fill="#111111"/><rect x="8" y="15" width="1" height="1" fill="#111111"/><rect x="9" y="15" width="5" height="1" fill="#2b2b30"/><rect x="14" y="15" width="5" height="1" fill="#f4f4f4"/><rect x="19" y="15" width="7" height="1" fill="#2b2b30"/><rect x="26" y="15" width="1" height="1" fill="#111111"/><rect x="7" y="16" width="2" height="1" fill="#111111"/><rect x="9" y="16" width="4" height="1" fill="#2b2b30"/><rect x="13" y="16" width="3" height="1" fill="#f4f4f4"/><rect x="16" y="16" width="1" height="1" fill="#e88aa8"/><rect x="17" y="16" width="3" height="1" fill="#f4f4f4"/><rect x="20" y="16" width="6" height="1" fill="#2b2b30"/><rect x="26" y="16" width="1" height="1" fill="#111111"/><rect x="6" y="17" width="1" height="1" fill="#111111"/><rect x="7" y="17" width="3" height="1" fill="#bdbdbd"/><rect x="10" y="17" width="3" height="1" fill="#2b2b30"/><rect x="13" y="17" width="7" height="1" fill="#f4f4f4"/><rect x="20" y="17" width="3" height="1" fill="#2b2b30"/><rect x="23" y="17" width="3" height="1" fill="#bdbdbd"/><rect x="26" y="17" width="1" height="1" fill="#111111"/><rect x="7" y="18" width="4" height="1" fill="#111111"/><rect x="11" y="18" width="2" height="1" fill="#2b2b30"/><rect x="13" y="18" width="7" height="1" fill="#f4f4f4"/><rect x="20" y="18" width="2" height="1" fill="#2b2b30"/><rect x="22" y="18" width="1" height="1" fill="#111111"/><rect x="23" y="18" width="2" height="1" fill="#2b2b30"/><rect x="25" y="18" width="1" height="1" fill="#111111"/><rect x="7" y="19" width="1" height="1" fill="#111111"/><rect x="8" y="19" width="1" height="1" fill="#bdbdbd"/><rect x="9" y="19" width="2" height="1" fill="#111111"/><rect x="11" y="19" width="3" height="1" fill="#2b2b30"/><rect x="14" y="19" width="5" height="1" fill="#f4f4f4"/><rect x="19" y="19" width="3" height="1" fill="#2b2b30"/><rect x="22" y="19" width="1" height="1" fill="#111111"/><rect x="23" y="19" width="1" height="1" fill="#2b2b30"/><rect x="24" y="19" width="1" height="1" fill="#bdbdbd"/><rect x="25" y="19" width="1" height="1" fill="#111111"/><rect x="8" y="20" width="2" height="1" fill="#111111"/><rect x="10" y="20" width="15" height="1" fill="#2b2b30"/><rect x="25" y="20" width="1" height="1" fill="#111111"/><rect x="8" y="21" width="1" height="1" fill="#111111"/><rect x="9" y="21" width="4" height="1" fill="#2b2b30"/><rect x="13" y="21" width="7" height="1" fill="#f4f4f4"/><rect x="20" y="21" width="5" height="1" fill="#2b2b30"/><rect x="25" y="21" width="1" height="1" fill="#111111"/><rect x="8" y="22" width="1" height="1" fill="#111111"/><rect x="9" y="22" width="4" height="1" fill="#2b2b30"/><rect x="13" y="22" width="7" height="1" fill="#f4f4f4"/><rect x="20" y="22" width="5" height="1" fill="#2b2b30"/><rect x="25" y="22" width="1" height="1" fill="#111111"/><rect x="8" y="23" width="1" height="1" fill="#111111"/><rect x="9" y="23" width="4" height="1" fill="#2b2b30"/><rect x="13" y="23" width="7" height="1" fill="#f4f4f4"/><rect x="20" y="23" width="5" height="1" fill="#2b2b30"/><rect x="25" y="23" width="1" height="1" fill="#111111"/><rect x="8" y="24" width="1" height="1" fill="#111111"/><rect x="9" y="24" width="4" height="1" fill="#2b2b30"/><rect x="13" y="24" width="7" height="1" fill="#f4f4f4"/><rect x="20" y="24" width="5" height="1" fill="#2b2b30"/><rect x="25" y="24" width="1" height="1" fill="#111111"/><rect x="8" y="25" width="1" height="1" fill="#111111"/><rect x="9" y="25" width="4" height="1" fill="#2b2b30"/><rect x="13" y="25" width="7" height="1" fill="#f4f4f4"/><rect x="20" y="25" width="5" height="1" fill="#2b2b30"/><rect x="25" y="25" width="1" height="1" fill="#111111"/><rect x="9" y="26" width="1" height="1" fill="#111111"/><rect x="10" y="26" width="4" height="1" fill="#2b2b30"/><rect x="14" y="26" width="5" height="1" fill="#f4f4f4"/><rect x="19" y="26" width="4" height="1" fill="#2b2b30"/><rect x="23" y="26" width="2" height="1" fill="#111111"/><rect x="10" y="27" width="1" height="1" fill="#111111"/><rect x="11" y="27" width="4" height="1" fill="#2b2b30"/><rect x="15" y="27" width="3" height="1" fill="#f4f4f4"/><rect x="18" y="27" width="4" height="1" fill="#2b2b30"/><rect x="22" y="27" width="1" height="1" fill="#111111"/><rect x="10" y="28" width="1" height="1" fill="#111111"/><rect x="11" y="28" width="3" height="1" fill="#f4f4f4"/><rect x="14" y="28" width="4" height="1" fill="#2b2b30"/><rect x="18" y="28" width="3" height="1" fill="#f4f4f4"/><rect x="21" y="28" width="1" height="1" fill="#111111"/><rect x="10" y="29" width="1" height="1" fill="#111111"/><rect x="11" y="29" width="3" height="1" fill="#f4f4f4"/><rect x="14" y="29" width="4" height="1" fill="#2b2b30"/><rect x="18" y="29" width="3" height="1" fill="#f4f4f4"/><rect x="21" y="29" width="1" height="1" fill="#111111"/><rect x="11" y="30" width="10" height="1" fill="#111111"/></svg>
+      <span class="pixel-loader__shadow" aria-hidden="true"></span>
+    </div>
+  </div>
+  <script>
+    /* PixelLoader: lifts the cover once the page has laid out and its fonts are in (at most 1.5 s for fonts, 8 s in all),
+       and at once on a Back-button return. From Deovandski/Deovandski src/components/reusable/PixelLoader.astro. */
+    (function () {
+      var el = document.querySelector('[data-pixel-loader]');
+      if (!el) return;
+      var done = false;
+      function lift() {
+        if (done) return;
+        done = true;
+        el.classList.add('is-done');
+        el.removeAttribute('role');
+        setTimeout(function () { el.remove(); }, 400);
+      }
+      function ready() {
+        var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+        Promise.race([fonts, new Promise(function (r) { setTimeout(r, 1500); })]).then(function () {
+          // Two frames: the page's own scripts have laid it out and it has painted once.
+          requestAnimationFrame(function () { requestAnimationFrame(lift); });
+        });
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready);
+      else ready();
+      setTimeout(lift, 8000);
+      addEventListener('pageshow', function (e) { if (e.persisted) lift(); });
+    })();
+  </script>
+  <noscript><style>[data-pixel-loader]{display:none!important}</style></noscript>
+  <!-- /one-source:loader -->
+  <div class="wrap">
+    <!-- one-source:header (tools/sync_site.py; edit tools/site_parts/header.html) -->
+    <header class="top">
+      <a class="brand" href="./"><img src="./icon.png" alt=""><span class="brand__name" translate="no">Sinoi the Fisherman</span></a>
+      <!-- Main menu: a row of links, a drop-down on phones (nav-menu.css/.js; the list is tools/site_parts/nav.json). -->
+      <nav class="navmenu navmenu--end" aria-label="Main" data-navmenu>
+        <ul class="navmenu__row">
+          <li><a href="./play/">Play</a></li>
+          <li><a href="./#about">About</a></li>
+          <li><a href="./#install">Install</a></li>
+          <li><a href="./#saves">Saves</a></li>
+          <li><a href="./#docs">Docs</a></li>
+          <li><a href="./history.html">History</a></li>
+          <li><a href="./tech-specs.html">Tech Specs</a></li>
+          <li><a href="./ai.html">AI disclosure</a></li>
+          <li><a href="./privacy.html">Privacy</a></li>
+          <li><a href="https://github.com/Deovandski/Sinoi-the-fisherman">GitHub</a></li>
+        </ul>
+        <details class="navmenu__drop">
+          <summary><span class="navmenu__here">Menu</span><span class="navmenu__caret" aria-hidden="true">▾</span></summary>
+          <ul class="navmenu__list">
+            <li><a href="./play/">Play</a></li>
+            <li><a href="./#about">About</a></li>
+            <li><a href="./#install">Install</a></li>
+            <li><a href="./#saves">Saves</a></li>
+            <li><a href="./#docs">Docs</a></li>
+            <li><a href="./history.html">History</a></li>
+            <li><a href="./tech-specs.html">Tech Specs</a></li>
+            <li><a href="./ai.html">AI disclosure</a></li>
+            <li><a href="./privacy.html">Privacy</a></li>
+            <li><a href="https://github.com/Deovandski/Sinoi-the-fisherman">GitHub</a></li>
+          </ul>
+        </details>
+      </nav>
+      <!-- The gear opens Settings (settings.js). Gear.astro in Deovandski/Deovandski-repo-template. -->
+      <button class="gear" id="gear" type="button" aria-haspopup="dialog" aria-controls="site-settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6a.5.5 0 0 0 .1-.6l-2-3.5a.5.5 0 0 0-.6-.2l-2.5 1a7.5 7.5 0 0 0-1.7-1l-.4-2.6a.5.5 0 0 0-.5-.5h-4a.5.5 0 0 0-.5.4l-.4 2.7c-.6.2-1.2.6-1.7 1l-2.5-1a.5.5 0 0 0-.6.2l-2 3.5a.5.5 0 0 0 .1.6L4.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6a.5.5 0 0 0-.1.6l2 3.5c.1.2.4.3.6.2l2.5-1c.5.4 1.1.8 1.7 1l.4 2.6c0 .3.2.5.5.5h4c.3 0 .5-.2.5-.4l.4-2.7c.6-.2 1.2-.6 1.7-1l2.5 1c.2.1.5 0 .6-.2l2-3.5a.5.5 0 0 0-.1-.6L19.4 13ZM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"/></svg></button>
+    </header>
+    <!-- Settings: the × (top right) or Esc closes it. Language names come from i18n/<lang>/meta.json. SettingsDialog.astro in Deovandski/Deovandski-repo-template. -->
+    <dialog id="site-settings" class="site-settings" aria-labelledby="site-settings-title">
+      <form method="dialog">
+        <div class="settings-head">
+          <h2 id="site-settings-title">Settings</h2>
+          <button class="settings-close" value="close" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4 6.4 5Z"/></svg></button>
+        </div>
+        <label class="setting"><span>Language</span>
+          <select data-setting="lang" translate="no">
+            <option value="en" lang="en">English</option>
+            <option value="zh" lang="zh-Hans">中文（简体）</option>
+            <option value="ja" lang="ja">日本語</option>
+            <option value="pt" lang="pt-BR">Português (Brasil)</option>
+            <option value="es" lang="es-ES">Español (España)</option>
+            <option value="ar" lang="ar">العربية</option>
+            <option value="ko" lang="ko">한국어</option>
+            <option value="ms" lang="ms-MY">Bahasa Melayu</option>
+            <option value="th" lang="th">ไทย</option>
+            <option value="de" lang="de-DE">Deutsch</option>
+            <option value="vi" lang="vi">Tiếng Việt</option>
+            <option value="it" lang="it">Italiano</option>
+            <option value="fr" lang="fr">Français</option>
+            <option value="hi" lang="hi">हिन्दी</option>
+            <option value="id" lang="id">Bahasa Indonesia</option>
+          </select>
+        </label>
+        <p class="setting-link"><a href="https://github.com/Deovandski/Sinoi-the-fisherman/issues/2">Want a language added?</a></p>
+        <div class="setting setting-app"><span>App</span>
+          <div class="settings-app">
+            <div class="install-app" data-install-app>
+              <span class="install-app__strings" hidden>
+                <span data-k="installed">You’re using the installed app.</span>
+                <span data-k="done">Installed! Open it from your home screen or app list.</span>
+                <span data-k="android">No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.</span>
+                <span data-k="ios">On iPhone or iPad: tap Share, then Add to Home Screen.</span>
+                <span data-k="other">To install it, open this page in Chrome, Edge or Samsung Internet. On iPhone or iPad: Share, then Add to Home Screen.</span>
+              </span>
+              <button type="button" class="install-app__btn" hidden>
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M11 3h2v9.6l3.3-3.3 1.4 1.4L12 16.4l-5.7-5.7 1.4-1.4 3.3 3.3V3Zm-6 15h14v2H5v-2Z"/></svg>
+                <span>Install app</span>
+              </button>
+              <a class="install-app__btn install-app__play" href="./play/" hidden>
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l12.5-7.5L7 4.5Z"/></svg>
+                <span>Play</span>
+              </a>
+              <p class="install-app__note" aria-live="polite"></p>
+            </div>
+            <!-- Share this page: only inside the installed app (share-page.js, #36). -->
+            <div class="share-page" data-share-page data-when="installed" hidden>
+              <span class="share-page__strings" hidden>
+                <span data-k="copied">Link copied. Paste it anywhere.</span>
+                <span data-k="failed">Couldn’t share it here. The address is {url}</span>
+              </span>
+              <button type="button" class="share-page__btn">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M18 16.1c-.8 0-1.5.3-2 .8l-7.1-4.2c.1-.2.1-.5.1-.7s0-.5-.1-.7L16 7.2c.5.5 1.2.8 2 .8 1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3c0 .2 0 .5.1.7L8 9.8C7.5 9.3 6.8 9 6 9c-1.7 0-3 1.3-3 3s1.3 3 3 3c.8 0 1.5-.3 2-.8l7.1 4.2c-.1.2-.1.4-.1.6 0 1.6 1.3 2.9 3 2.9s3-1.3 3-2.9-1.3-2.9-3-2.9Z"/></svg>
+                <span>Share this page</span>
+              </button>
+              <p class="share-page__note" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+        <div class="setting setting-debug"><span>Stats for nerds</span><a class="debug-btn" href="./debug/" translate="no">DEBUG</a></div>
+      </form>
+    </dialog>
+    <!-- /one-source:header -->
+    <!-- The Field guide (issue #431): built from game/data/*.json by tools/field_guide.py. -->
+    <div class="fg">
+      <!-- one-source:field-guide (tools/sync_site.py; built from game/data/*.json and tools/site_parts/field_guide.json by tools/field_guide.py) -->
+      <header class="fg-head">
+        <p class="fg-kicker">Field guide</p>
+        <h1>The fisher's field guide</h1>
+        <p class="fg-lede">Every fish, place and mini-game in Sinoi the Fisherman, built from the game's own data, so it always says what the game does.</p>
+        <ul class="fg-stats">
+          <li><b translate="no">13</b><span>fish</span></li>
+          <li><b translate="no">15</b><span>places</span></li>
+          <li><b translate="no">27</b><span>fishing mini-games</span></li>
+          <li><b translate="no">7</b><span>land games</span></li>
+        </ul>
+        <nav class="fg-toc" aria-labelledby="fg-toc-h">
+          <h2 id="fg-toc-h">On this page</h2>
+          <ol>
+            <li><a href="#fish">Fish</a></li>
+            <li><a href="#hash">Hash fish</a></li>
+            <li><a href="#places">Places</a></li>
+            <li><a href="#games">Fishing mini-games</a></li>
+            <li><a href="#land">Land games</a></li>
+          </ol>
+        </nav>
+      </header>
+      <section class="fg-section" id="fish" aria-labelledby="fish-h">
+        <h2 id="fish-h">Fish</h2>
+        <p class="fg-intro">Every fish in the game, easiest first. Each one bites in its own waters and at its own hours, and the seasons change how often.</p>
+        <div class="fg-grid">
+          <article class="fg-fish" id="fish-sabala" aria-labelledby="fish-sabala-h">
+            <img class="fg-fish__pic" src="img/fish/sabala.png" width="96" height="96" alt="Sabala" data-no-zoom loading="lazy">
+            <div class="fg-fish__text">
+              <h3 id="fish-sabala-h">Sabala</h3>
+              <p>A quick little striped fish that bites all day and tires fast.</p>
+              <p class="fg-lore">Schools flash past the Sanbi docks every morning: the first fish most Sanbi fishers ever land.</p>
+              <dl class="fg-facts">
+                <dt>Water</dt>
+                <dd><span class="fg-chip">Shore</span> <span class="fg-chip">Ocean</span></dd>
+                <dt>When</dt>
+                <dd><span class="fg-chip">Day</span></dd>
+                <dt>Where</dt>
+                <dd><span class="fg-chip">Sanbi</span> <span class="fg-chip">Tastyleaf</span> <span class="fg-chip">Triangle</span> <span class="fg-chip">Endlessfog</span></dd>
+                <dt>Home waters</dt>
+                <dd><span class="fg-chip">Sanbi Kingdom</span></dd>
+                <dt>More in</dt>
+                <dd><span class="fg-chip">Summer</span></dd>
+                <dt>Fewer in</dt>
+                <dd><span class="fg-chip">Winter</span></dd>
+                <dt>Size</dt>
+                <dd translate="no"><bdi dir="ltr">20–45 cm</bdi></dd>
+                <dt>Sells for</dt>
+                <dd><bdi dir="ltr" translate="no">1–2</bdi> <img class="fg-ball" src="img/fish/pearl.png" width="16" height="16" alt="pearls" data-no-zoom></dd>
+                <dt>Fights with</dt>
+                <dd><a class="fg-chip" href="#game-slide_guide">Slide Guide</a></dd>
+              </dl>
+            </div>
+          </article>
+          <article class="fg-fish" id="fish-dock_sanbi" aria-labelledby="fish-dock_sanbi-h">
+            <img class="fg-fish__pic" src="img/fish/dock_sanbi.png" width="96" height="96" alt="Dock Sanbi" data-no-zoom loading="lazy">
+            <div class="fg-fish__text">
+              <h3 id="fish-dock_sanbi-h">Dock Sanbi</h3>
+              <p class="fg-aka">Rock Sanbi</p>
+              <p>A small, plain offshoot of the Sanbi that lives off the docks: the same big lips and eyes, half the fight, and hardly worth selling.</p>
+              <p class="fg-lore">A Sanbi that stayed small and lost its shine. It eats whatever the city tips into the water, and tastes like it: food for the poor.</p>
+              <dl class="fg-facts">
+                <dt>Water</dt>
+                <dd><span class="fg-chip">Shore</span></dd>
+                <dt>When</dt>
+                <dd><span class="fg-chip">Day</span> <span class="fg-chip">Night</span></dd>
+                <dt>Where</dt>
+                <dd><span class="fg-chip">Sanbi</span> <span class="fg-chip">Tastyleaf</span> <span class="fg-chip">Triangle</span></dd>
+                <dt>Home waters</dt>
+                <dd><span class="fg-chip">Sanbi Dockyard</span></dd>
+                <dt>Size</dt>
+                <dd translate="no"><bdi dir="ltr">25–45 cm</bdi></dd>
+                <dt>Sells for</dt>
+                <dd><bdi dir="ltr" translate="no">1–4</bdi> <img class="fg-ball" src="img/fish/pearl.png" width="16" height="16" alt="pearls" data-no-zoom></dd>
+                <dt>Fights with</dt>
+                <dd><a class="fg-chip" href="#game-wake_trail">Wake Trail</a> <a class="fg-chip" href="#game-shake_rub">Shake</a></dd>
+              </dl>
+            </div>
+          </article>
+          <article class="fg-fish" id="fish-karkoi" aria-labelledby="fish-karkoi-h">
+            <img class="fg-fish__pic" src="img/fish/karkoi.png" width="96" height="96" alt="Karkoi" data-no-zoom loading="lazy">
+            <div class="fg-fish__text">
+              <h3 id="fish-karkoi-h">Karkoi</h3>
+              <p>A lazy pond fish. It drifts about and gives up quickly.</p>
+              <p class="fg-lore">Thick around the Deltacross ferry, where a crossing costs 2 pearls and drinks float by in cocona shells.</p>
+              <dl class="fg-facts">
+                <dt>Water</dt>
+                <dd><span class="fg-chip">Lake</span> <span class="fg-chip">River</span></dd>
+                <dt>When</dt>
+                <dd><span class="fg-chip">Day</span> <span class="fg-chip">Night</span></dd>
+                <dt>Where</dt>
+                <dd>Anywhere with that water</dd>
+                <dt>Home waters</dt>
+                <dd><span class="fg-chip">Deltacross</span></dd>
+                <dt>More in</dt>
+                <dd><span class="fg-chip">Spring</span> <span class="fg-chip">Summer</span></dd>
+                <dt>Fewer in</dt>
+                <dd><span class="fg-chip">Winter</span></dd>
+                <dt>Size</dt>
+                <dd translate="no"><bdi dir="ltr">25–80 cm</bdi></dd>
+                <dt>Sells for</dt>
+                <dd><bdi dir="ltr" translate="no">2–5</bdi> <img class="fg-ball" src="img/fish/pearl.png" width="16" height="16" alt="pearls" data-no-zoom></dd>
+                <dt>Fights with</dt>
+                <dd><a class="fg-chip" href="#game-slide_guide">Slide Guide</a></dd>
+              </dl>
+            </div>
+          </article>
+          <article class="fg-fish" id="fish-bagnazu" aria-labelledby="fish-bagnazu-h">
+            <img class="fg-fish__pic" src="img/fish/bagnazu.png" width="96" height="96" alt="Bagnazu" data-no-zoom loading="lazy">
+            <div class="fg-fish__text">
+              <h3 id="fish-bagnazu-h">Bagnazu</h3>
+              <p>A heavy bottom-feeder. Reel it up, then keep up as it wanders.</p>
+              <p class="fg-lore">Lurks in Sanbi's swamps, where Cruros harvest the very pearls in your pocket. Mind the Crocus.</p>
+              <dl class="fg-facts">
+                <dt>Water</dt>
+                <dd><span class="fg-chip">River</span> <span class="fg-chip">Lake</span></dd>
+                <dt>When</dt>
+                <dd><span class="fg-chip">Day</span> <span class="fg-chip">Night</span></dd>
+                <dt>Where</dt>
+                <dd>Anywhere with that water</dd>
+                <dt>Home waters</dt>
+                <dd><span class="fg-chip">Sanbi swamps</span></dd>
+                <dt>More in</dt>
+                <dd><span class="fg-chip">Summer</span> <span class="fg-chip">Fall</span></dd>
+                <dt>Fewer in</dt>
+                <dd><span class="fg-chip">Winter</span></dd>
+                <dt>Size</dt>
+                <dd translate="no"><bdi dir="ltr">30–120 cm</bdi></dd>
+                <dt>Sells for</dt>
+                <dd><bdi dir="ltr" translate="no">2–6</bdi> <img class="fg-ball" src="img/fish/pearl.png" width="16" height="16" alt="pearls" data-no-zoom></dd>
+                <dt>Fights with</dt>
+                <dd><a class="fg-chip" href="#game-slide_guide">Slide Guide</a> <a class="fg-chip" href="#game-reel_spin">Reel Spin</a></dd>
+              </dl>
+            </div>
+          </article>
+          <article class="fg-fish" id="fish-magatum" aria-labelledby="fish-magatum-h">
+            <img class="fg-fish__pic" src="img/fish/magatum.png" width="96" height="96" alt="Magatum" data-no-zoom loading="lazy">
+            <div class="fg-fish__text">
+              <h3 id="fish-magatum-h">Magatum</h3>
+              <p>Fast and strong, but it burns out: each stage of the fight peaks in the middle. Follow its wake, survive its runs, then match its tail beat.</p>
+              <p class="fg-lore">Runs where Fostwater's harbor glows, right where salt water meets fresh.</p>
+              <dl class="fg-facts">
+                <dt>Water</dt>
+                <dd><span class="fg-chip">Ocean</span> <span class="fg-chip">Shore</span></dd>
+                <dt>When</dt>
+                <dd><span class="fg-chip">Day</span></dd>
+                <dt>Where</dt>
+                <dd>Anywhere with that water</dd>
+                <dt>Home waters</dt>
+                <dd><span class="fg-chip">Fostwater</span></dd>
+                <dt>More in</dt>
+                <dd><span class="fg-chip">Summer</span> <span class="fg-chip">Fall</span></dd>
+                <dt>Fewer in</dt>
+                <dd><span class="fg-chip">Winter</span></dd>
+                <dt>Size</dt>
+                <dd translate="no"><bdi dir="ltr">60–200 cm</bdi></dd>
+                <dt>Sells for</dt>
+                <dd><bdi dir="ltr" translate="no">10–400</bdi> <img class="fg-ball" src="img/fish/pearl.png" width="16" height="16" alt="pearls" data-no-zoom></dd>
+                <dt>Fights with</dt>
+                <dd><a class="fg-chip" href="#game-wake_trail">Wake Trail</a> <a class="fg-chip" href="#game-tap_tempo">Tap Tempo</a> <a class="fg-chip" href="#game-reel_spin">Reel Spin</a></dd>
+              </dl>
+            </div>
+          </article>
+          <article class="fg-fish" id="fish-ptaina" aria-labelledby="fish-ptaina-h">
+            <img class="fg-fish__pic" src="img/fish/ptaina.png" width="96" height="96" alt="Ptaina" data-no-zoom loading="lazy">
+            <div class="fg-fish__text">
+              <h3 id="fish-ptaina-h">Ptaina</h3>
+              <p>A deep-water drum that stuns what it hunts. Shake through its hum, keep to its depth while your sense of direction swims, then reel it in.</p>
+              <p class="fg-lore">The jelly on its head glows purple and hums. In the water it can shake your insides loose; on deck it just ruins your compass.</p>
+              <dl class="fg-facts">
+                <dt>Water</dt>
+                <dd><span class="fg-chip">Ocean</span></dd>
+                <dt>When</dt>
+                <dd><span class="fg-chip">Day</span> <span class="fg-chip">Night</span></dd>
+                <dt>Where</dt>
+                <dd>Anywhere with that water</dd>
+                <dt>Home waters</dt>
+                <dd><span class="fg-chip">Deep ocean, near the deltas</span></dd>
+                <dt>Size</dt>
+                <dd translate="no"><bdi dir="ltr">50–120 cm</bdi></dd>
+                <dt>Sells for</dt>
+                <dd><bdi dir="ltr" translate="no">4–80</bdi> <img class="fg-ball" src="img/fish/pearl.png" width="16" height="16" alt="pearls" data-no-zoom></dd>
+                <dt>Fights with</dt>
+                <dd><a class="fg-chip" href="#game-shake_rub">Shake</a> <a class="fg-chip" href="#game-reel_spin">Reel Spin</a> <a class="fg-chip" href="#game-depth_lane">Depth Lane</a></dd>
+              </dl>
+            </div>
+          </article>
+          <article class="fg-fish" id="fish-sanbi" aria-labelledby="fish-sanbi-h">
+            <img class="fg-fish__pic" src="img/fish/sanbi.png" width="96" height="96" alt="Sanbi" data-no-zoom loading="lazy">
+            <div class="fg-fish__text">
+              <h3 id="fish-sanbi-h">Sanbi</h3>
+              <p>Placeholder fight for the canon fish. Chase its wake, keep its beat, catch your breath shaking it loose, then hold it with two fingers.</p>
+              <p class="fg-lore">It takes a strong fisher to land two a day, unless you're from the one family the True Sanbi King blessed. Ask the docks about their daily prayer dance.</p>
+              <dl class="fg-facts">
+                <dt>Water</dt>
+                <dd><span class="fg-chip">Shore</span> <span class="fg-chip">Ocean</span></dd>
+                <dt>When</dt>
+                <dd><span class="fg-chip">Day</span> <span class="fg-chip">Night</span></dd>
+                <dt>Where</dt>
+                <dd><span class="fg-chip">Sanbi</span> <span class="fg-chip">Tastyleaf</span> <span class="fg-chip">Triangle</span> <span class="fg-chip">Endlessfog</span></dd>
+                <dt>Home waters</dt>
+                <dd><span class="fg-chip">Sanbi Dockyard</span></dd>
+                <dt>More in</dt>
+                <dd><span class="fg-chip">Winter</span></dd>
+                <dt>Fewer in</dt>
+                <dd><span class="fg-chip">Spring</span></dd>
+                <dt>Size</dt>
+                <dd translate="no"><bdi dir="ltr">40–110 cm</bdi></dd>
+                <dt>Sells for</dt>
+                <dd><bdi dir="ltr" translate="no">10–25</bdi> <img class="fg-ball" src="img/fish/pearl.png" width="16" height="16" alt="pearls" data-no-zoom></dd>
+                <dt>Fights with</dt>
+                <dd><a class="fg-chip" href="#game-wake_trail">Wake Trail</a> <a class="fg-chip" href="#game-shake_rub">Shake</a> <a class="fg-chip" href="#game-beat_notes">Beat Notes</a> <a class="fg-chip" href="#game-twin_drift">Twin Drift</a></dd>
+              </dl>
+            </div>
+          </article>
+          <article class="fg-fish" id="fish-fihi" aria-labelledby="fish-fihi-h">
+            <img class="fg-fish__pic" src="img/fish/fihi.png" width="96" height="96" alt="Fihi" data-no-zoom loading="lazy">
+            <div class="fg-fish__text">
+              <h3 id="fish-fihi-h">Fihi</h3>
+              <p>A platypus-eel that stores elemental energy and lets it out in shocks. Follow its wake, ride out the shocks, then reel it in before it bites back.</p>
+              <p class="fg-lore">The big ones in Lukewarm Lake learned to eat people. Freeish grills the small ones in Rakuja sauce.</p>
+              <dl class="fg-facts">
+                <dt>Water</dt>
+                <dd><span class="fg-chip">Lake</span></dd>
+                <dt>When</dt>
+                <dd><span class="fg-chip">Day</span> <span class="fg-chip">Night</span></dd>
+                <dt>Where</dt>
+                <dd><span class="fg-chip">Flatland</span></dd>
+                <dt>Home waters</dt>
+                <dd><span class="fg-chip">Lukewarm Lake</span></dd>
+                <dt>More in</dt>
+                <dd><span class="fg-chip">Winter</span></dd>
+                <dt>Size</dt>
+                <dd translate="no"><bdi dir="ltr">80–300 cm</bdi></dd>
+                <dt>Sells for</dt>
+                <dd><bdi dir="ltr" translate="no">8–20</bdi> <img class="fg-ball" src="img/fish/pearl.png" width="16" height="16" alt="pearls" data-no-zoom></dd>
+                <dt>Fights with</dt>
+                <dd><a class="fg-chip" href="#game-wake_trail">Wake Trail</a> <a class="fg-chip" href="#game-tap_tempo">Tap Tempo</a> <a class="fg-chip" href="#game-reel_spin">Reel Spin</a></dd>
+              </dl>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="fg-section" id="hash" aria-labelledby="hash-h">
+        <h2 id="hash-h">Hash fish</h2>
+        <p class="fg-intro">At night, Hifuna's radiation shows: bigger, meaner fish nobody eats. They bite only at night, and the bounty boards pay for proof.</p>
+        <div class="fg-grid">
+          <article class="fg-fish fg-fish--hash" id="fish-hash_karkoi" aria-labelledby="fish-hash_karkoi-h">
+            <img class="fg-fish__pic" src="img/fish/hash_karkoi.png" width="96" height="96" alt="Hash Karkoi" data-no-zoom loading="lazy">
+            <div class="fg-fish__text">
+              <h3 id="fish-hash_karkoi-h">Hash Karkoi</h3>
+              <p>A pond fish gone wrong. It still drifts, but it bites back now.</p>
+              <p class="fg-lore">Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof.</p>
+              <dl class="fg-facts">
+                <dt>Water</dt>
+                <dd><span class="fg-chip">Lake</span> <span class="fg-chip">River</span></dd>
+                <dt>When</dt>
+                <dd><span class="fg-chip">Night</span></dd>
+                <dt>Where</dt>
+                <dd>Anywhere with that water</dd>
+                <dt>Home waters</dt>
+                <dd><span class="fg-chip">Deltacross</span></dd>
+                <dt>Size</dt>
+                <dd translate="no"><bdi dir="ltr">60–160 cm</bdi></dd>
+                <dt>Sells for</dt>
+                <dd><bdi dir="ltr" translate="no">8–16</bdi> <img class="fg-ball" src="img/fish/pearl.png" width="16" height="16" alt="pearls" data-no-zoom></dd>
+                <dt>Fights with</dt>
+                <dd><a class="fg-chip" href="#game-slide_guide">Slide Guide</a> <a class="fg-chip" href="#game-reel_spin">Reel Spin</a></dd>
+              </dl>
+            </div>
+          </article>
+          <article class="fg-fish fg-fish--hash" id="fish-hash_bagnazu" aria-labelledby="fish-hash_bagnazu-h">
+            <img class="fg-fish__pic" src="img/fish/hash_bagnazu.png" width="96" height="96" alt="Hash Bagnazu" data-no-zoom loading="lazy">
+            <div class="fg-fish__text">
+              <h3 id="fish-hash_bagnazu-h">Hash Bagnazu</h3>
+              <p>A swamp catfish twice its size. Reel it up, keep up as it wanders, then chase it down.</p>
+              <p class="fg-lore">Its meat smells rotten and metallic. Bring a piece back and the bounty board pays anyway.</p>
+              <dl class="fg-facts">
+                <dt>Water</dt>
+                <dd><span class="fg-chip">River</span> <span class="fg-chip">Lake</span></dd>
+                <dt>When</dt>
+                <dd><span class="fg-chip">Night</span></dd>
+                <dt>Where</dt>
+                <dd>Anywhere with that water</dd>
+                <dt>Home waters</dt>
+                <dd><span class="fg-chip">Sanbi swamps</span></dd>
+                <dt>Size</dt>
+                <dd translate="no"><bdi dir="ltr">70–240 cm</bdi></dd>
+                <dt>Sells for</dt>
+                <dd><bdi dir="ltr" translate="no">10–20</bdi> <img class="fg-ball" src="img/fish/pearl.png" width="16" height="16" alt="pearls" data-no-zoom></dd>
+                <dt>Fights with</dt>
+                <dd><a class="fg-chip" href="#game-slide_guide">Slide Guide</a> <a class="fg-chip" href="#game-wake_trail">Wake Trail</a> <a class="fg-chip" href="#game-reel_spin">Reel Spin</a></dd>
+              </dl>
+            </div>
+          </article>
+          <article class="fg-fish fg-fish--hash" id="fish-hash_magatum" aria-labelledby="fish-hash_magatum-h">
+            <img class="fg-fish__pic" src="img/fish/hash_magatum.png" width="96" height="96" alt="Hash Magatum" data-no-zoom loading="lazy">
+            <div class="fg-fish__text">
+              <h3 id="fish-hash_magatum-h">Hash Magatum</h3>
+              <p>A Magatum that only comes out at night. Its fight peaks in the middle, and the peak is high.</p>
+              <p class="fg-lore">Bigger, patchier and far angrier than any harbor tuna. Not for eating; for the bounty.</p>
+              <dl class="fg-facts">
+                <dt>Water</dt>
+                <dd><span class="fg-chip">Ocean</span> <span class="fg-chip">Shore</span></dd>
+                <dt>When</dt>
+                <dd><span class="fg-chip">Night</span></dd>
+                <dt>Where</dt>
+                <dd>Anywhere with that water</dd>
+                <dt>Home waters</dt>
+                <dd><span class="fg-chip">Fostwater</span></dd>
+                <dt>Size</dt>
+                <dd translate="no"><bdi dir="ltr">140–400 cm</bdi></dd>
+                <dt>Sells for</dt>
+                <dd><bdi dir="ltr" translate="no">14–30</bdi> <img class="fg-ball" src="img/fish/pearl.png" width="16" height="16" alt="pearls" data-no-zoom></dd>
+                <dt>Fights with</dt>
+                <dd><a class="fg-chip" href="#game-wake_trail">Wake Trail</a> <a class="fg-chip" href="#game-tap_tempo">Tap Tempo</a> <a class="fg-chip" href="#game-reel_spin">Reel Spin</a></dd>
+              </dl>
+            </div>
+          </article>
+          <article class="fg-fish fg-fish--hash" id="fish-hash_sanbi" aria-labelledby="fish-hash_sanbi-h">
+            <img class="fg-fish__pic" src="img/fish/hash_sanbi.png" width="96" height="96" alt="Hash Sanbi" data-no-zoom loading="lazy">
+            <div class="fg-fish__text">
+              <h3 id="fish-hash_sanbi-h">Hash Sanbi</h3>
+              <p>The canon fish, warped by Hifuna's poison. Every section of the Sanbi's fight, harder.</p>
+              <p class="fg-lore">Its radio waves hurt far worse than a Sanbi's. The docks pay to see one gone.</p>
+              <dl class="fg-facts">
+                <dt>Water</dt>
+                <dd><span class="fg-chip">Ocean</span></dd>
+                <dt>When</dt>
+                <dd><span class="fg-chip">Night</span></dd>
+                <dt>Where</dt>
+                <dd><span class="fg-chip">Sanbi</span> <span class="fg-chip">Tastyleaf</span> <span class="fg-chip">Triangle</span> <span class="fg-chip">Endlessfog</span></dd>
+                <dt>Home waters</dt>
+                <dd><span class="fg-chip">Sanbi Dockyard</span></dd>
+                <dt>Size</dt>
+                <dd translate="no"><bdi dir="ltr">80–220 cm</bdi></dd>
+                <dt>Sells for</dt>
+                <dd><bdi dir="ltr" translate="no">30–60</bdi> <img class="fg-ball" src="img/fish/pearl.png" width="16" height="16" alt="pearls" data-no-zoom></dd>
+                <dt>Fights with</dt>
+                <dd><a class="fg-chip" href="#game-wake_trail">Wake Trail</a> <a class="fg-chip" href="#game-shake_rub">Shake</a> <a class="fg-chip" href="#game-beat_notes">Beat Notes</a> <a class="fg-chip" href="#game-twin_drift">Twin Drift</a></dd>
+              </dl>
+            </div>
+          </article>
+          <article class="fg-fish fg-fish--hash" id="fish-hash_fihi" aria-labelledby="fish-hash_fihi-h">
+            <img class="fg-fish__pic" src="img/fish/hash_fihi.png" width="96" height="96" alt="Hash Fihi" data-no-zoom loading="lazy">
+            <div class="fg-fish__text">
+              <h3 id="fish-hash_fihi-h">Hash Fihi</h3>
+              <p>The worst thing in Lukewarm Lake, at night. Its shocks come faster, and it never tires.</p>
+              <p class="fg-lore">If the Fihi of Lukewarm Lake eat people, the Hash ones eat boats. A bounty for the bold.</p>
+              <dl class="fg-facts">
+                <dt>Water</dt>
+                <dd><span class="fg-chip">Lake</span></dd>
+                <dt>When</dt>
+                <dd><span class="fg-chip">Night</span></dd>
+                <dt>Where</dt>
+                <dd><span class="fg-chip">Flatland</span></dd>
+                <dt>Home waters</dt>
+                <dd><span class="fg-chip">Lukewarm Lake</span></dd>
+                <dt>Size</dt>
+                <dd translate="no"><bdi dir="ltr">200–600 cm</bdi></dd>
+                <dt>Sells for</dt>
+                <dd><bdi dir="ltr" translate="no">30–70</bdi> <img class="fg-ball" src="img/fish/pearl.png" width="16" height="16" alt="pearls" data-no-zoom></dd>
+                <dt>Fights with</dt>
+                <dd><a class="fg-chip" href="#game-wake_trail">Wake Trail</a> <a class="fg-chip" href="#game-tap_tempo">Tap Tempo</a> <a class="fg-chip" href="#game-reel_spin">Reel Spin</a></dd>
+              </dl>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="fg-section" id="places" aria-labelledby="places-h">
+        <h2 id="places-h">Places</h2>
+        <p class="fg-intro">Where Sinoi can fish, A to Z: each spot's water, and what bites there by day and at night.</p>
+        <div class="fg-grid">
+          <article class="fg-place" id="place-blood" aria-labelledby="place-blood-h">
+            <h3 id="place-blood-h">Blood</h3>
+            <p class="fg-aka">Rivers, mountain lakes</p>
+            <dl class="fg-facts">
+              <dt>River</dt>
+              <dd>
+                <p class="fg-water">Blood Lakes</p>
+                <p class="fg-when"><span class="fg-time">Day</span> <a class="fg-chip" href="#fish-karkoi">Karkoi</a> <a class="fg-chip" href="#fish-bagnazu">Bagnazu</a></p>
+                <p class="fg-when"><span class="fg-time">Night</span> <a class="fg-chip" href="#fish-karkoi">Karkoi</a> <a class="fg-chip" href="#fish-bagnazu">Bagnazu</a> <a class="fg-chip" href="#fish-hash_karkoi">Hash Karkoi</a> <a class="fg-chip" href="#fish-hash_bagnazu">Hash Bagnazu</a></p>
+              </dd>
+              <dt>Lake</dt>
+              <dd>
+                <p class="fg-water">Blood Lakes</p>
+                <p class="fg-when"><span class="fg-time">Day</span> <a class="fg-chip" href="#fish-karkoi">Karkoi</a> <a class="fg-chip" href="#fish-bagnazu">Bagnazu</a></p>
+                <p class="fg-when"><span class="fg-time">Night</span> <a class="fg-chip" href="#fish-karkoi">Karkoi</a> <a class="fg-chip" href="#fish-bagnazu">Bagnazu</a> <a class="fg-chip" href="#fish-hash_karkoi">Hash Karkoi</a> <a class="fg-chip" href="#fish-hash_bagnazu">Hash Bagnazu</a></p>
+              </dd>
+            </dl>
+          </article>
+          <article class="fg-place" id="place-cruro" aria-labelledby="place-cruro-h">
+            <h3 id="place-cruro-h">Cruro</h3>
+            <p class="fg-aka">Swamp, channels</p>
+            <dl class="fg-facts">
+              <dt>River</dt>
+              <dd>
+                <p class="fg-water">Cruro Swamps</p>
+                <p class="fg-when"><span class="fg-time">Day</span> <a class="fg-chip" href="#fish-karkoi">Karkoi</a> <a class="fg-chip" href="#fish-bagnazu">Bagnazu</a></p>
+                <p class="fg-when"><span class="fg-time">Night</span> <a class="fg-chip" href="#fish-karkoi">Karkoi</a> <a class="fg-chip" href="#fish-bagnazu">Bagnazu</a> <a class="fg-chip" href="#fish-hash_karkoi">Hash Karkoi</a> <a class="fg-chip" href="#fish-hash_bagnazu">Hash Bagnazu</a></p>
+              </dd>
+            </dl>
+          </article>
+          <article class="fg-place" id="place-deltacross" aria-labelledby="place-deltacross-h">
+            <h3 id="place-deltacross-h">Deltacross</h3>
+            <p class="fg-aka">River delta</p>
+            <dl class="fg-facts">
+              <dt>River</dt>
+              <dd>
+                <p class="fg-water">Shared Delta</p>
+                <p class="fg-when"><span class="fg-time">Day</span> <a class="fg-chip" href="#fish-karkoi">Karkoi</a> <a class="fg-chip" href="#fish-bagnazu">Bagnazu</a></p>
+                <p class="fg-when"><span class="fg-time">Night</span> <a class="fg-chip" href="#fish-karkoi">Karkoi</a> <a class="fg-chip" href="#fish-bagnazu">Bagnazu</a> <a class="fg-chip" href="#fish-hash_karkoi">Hash Karkoi</a> <a class="fg-chip" href="#fish-hash_bagnazu">Hash Bagnazu</a></p>
+              </dd>
+            </dl>
+          </article>
+          <article class="fg-place" id="place-endlessfog" aria-labelledby="place-endlessfog-h">
+            <h3 id="place-endlessfog-h">Endlessfog</h3>
+            <p class="fg-aka">Open sea, island</p>
+            <dl class="fg-facts">
+              <dt>Ocean</dt>
+              <dd>
+                <p class="fg-water">Fogwater</p>
+                <p class="fg-when"><span class="fg-time">Day</span> <a class="fg-chip" href="#fish-sabala">Sabala</a> <a class="fg-chip" href="#fish-magatum">Magatum</a> <a class="fg-chip" href="#fish-ptaina">Ptaina</a> <a class="fg-chip" href="#fish-sanbi">Sanbi</a></p>
+                <p class="fg-when"><span class="fg-time">Night</span> <a class="fg-chip" href="#fish-ptaina">Ptaina</a> <a class="fg-chip" href="#fish-sanbi">Sanbi</a> <a class="fg-chip" href="#fish-hash_magatum">Hash Magatum</a> <a class="fg-chip" href="#fish-hash_sanbi">Hash Sanbi</a></p>
+              </dd>
+            </dl>
+          </article>
+          <article class="fg-place" id="place-flatland" aria-labelledby="place-flatland-h">
+            <h3 id="place-flatland-h">Flatland</h3>
+            <p class="fg-aka">Lukewarm Lake</p>
+            <dl class="fg-facts">
+              <dt>Lake</dt>
+              <dd>
+                <p class="fg-water">Lukewarm Lake</p>
+                <p class="fg-when"><span class="fg-time">Day</span> <a class="fg-chip" href="#fish-karkoi">Karkoi</a> <a class="fg-chip" href="#fish-bagnazu">Bagnazu</a> <a class="fg-chip" href="#fish-fihi">Fihi</a></p>
+                <p class="fg-when"><span class="fg-time">Night</span> <a class="fg-chip" href="#fish-karkoi">Karkoi</a> <a class="fg-chip" href="#fish-bagnazu">Bagnazu</a> <a class="fg-chip" href="#fish-fihi">Fihi</a> <a class="fg-chip" href="#fish-hash_karkoi">Hash Karkoi</a> <a class="fg-chip" href="#fish-hash_bagnazu">Hash Bagnazu</a> <a class="fg-chip" href="#fish-hash_fihi">Hash Fihi</a></p>
+              </dd>
+            </dl>
+          </article>
+          <article class="fg-place" id="place-forway" aria-labelledby="place-forway-h">
+            <h3 id="place-forway-h">Forway</h3>
+            <p class="fg-aka">Coast</p>
+            <dl class="fg-facts">
+              <dt>Shore</dt>
+              <dd>
+                <p class="fg-water">Midwater</p>
+                <p class="fg-when"><span class="fg-time">Day</span> <a class="fg-chip" href="#fish-magatum">Magatum</a></p>
+                <p class="fg-when"><span class="fg-time">Night</span> <a class="fg-chip" href="#fish-hash_magatum">Hash Magatum</a></p>
+              </dd>
+            </dl>
+          </article>
+          <article class="fg-place" id="place-freeish" aria-labelledby="place-freeish-h">
+            <h3 id="place-freeish-h">Freeish</h3>
+            <p class="fg-aka">Rivers</p>
+            <dl class="fg-facts">
+              <dt>River</dt>
+              <dd>
+                <p class="fg-water">Freeish Bay</p>
+                <p class="fg-when"><span class="fg-time">Day</span> <a class="fg-chip" href="#fish-karkoi">Karkoi</a> <a class="fg-chip" href="#fish-bagnazu">Bagnazu</a></p>
+                <p class="fg-when"><span class="fg-time">Night</span> <a class="fg-chip" href="#fish-karkoi">Karkoi</a> <a class="fg-chip" href="#fish-bagnazu">Bagnazu</a> <a class="fg-chip" href="#fish-hash_karkoi">Hash Karkoi</a> <a class="fg-chip" href="#fish-hash_bagnazu">Hash Bagnazu</a></p>
+              </dd>
+            </dl>
+          </article>
+          <article class="fg-place" id="place-ganyrami" aria-labelledby="place-ganyrami-h">
+            <h3 id="place-ganyrami-h">Ganyrami</h3>
+            <p class="fg-aka">Coast</p>
+            <dl class="fg-facts">
+              <dt>Shore</dt>
+              <dd>
+                <p class="fg-water">Ganyrami Bay</p>
+                <p class="fg-when"><span class="fg-time">Day</span> <a class="fg-chip" href="#fish-magatum">Magatum</a></p>
+                <p class="fg-when"><span class="fg-time">Night</span> <a class="fg-chip" href="#fish-hash_magatum">Hash Magatum</a></p>
+              </dd>
+            </dl>
+          </article>
+          <article class="fg-place" id="place-sanbi" aria-labelledby="place-sanbi-h">
+            <h3 id="place-sanbi-h">Sanbi</h3>
+            <p class="fg-aka">Sea, harbour</p>
+            <dl class="fg-facts">
+              <dt>Shore</dt>
+              <dd>
+                <p class="fg-water">Sanbi Bay</p>
+                <p class="fg-when"><span class="fg-time">Day</span> <a class="fg-chip" href="#fish-sabala">Sabala</a> <a class="fg-chip" href="#fish-dock_sanbi">Dock Sanbi</a> <a class="fg-chip" href="#fish-magatum">Magatum</a> <a class="fg-chip" href="#fish-sanbi">Sanbi</a></p>
+                <p class="fg-when"><span class="fg-time">Night</span> <a class="fg-chip" href="#fish-dock_sanbi">Dock Sanbi</a> <a class="fg-chip" href="#fish-sanbi">Sanbi</a> <a class="fg-chip" href="#fish-hash_magatum">Hash Magatum</a></p>
+              </dd>
+              <dt>Ocean</dt>
+              <dd>
+                <p class="fg-water">Aldemeri Reach</p>
+                <p class="fg-when"><span class="fg-time">Day</span> <a class="fg-chip" href="#fish-sabala">Sabala</a> <a class="fg-chip" href="#fish-magatum">Magatum</a> <a class="fg-chip" href="#fish-ptaina">Ptaina</a> <a class="fg-chip" href="#fish-sanbi">Sanbi</a></p>
+                <p class="fg-when"><span class="fg-time">Night</span> <a class="fg-chip" href="#fish-ptaina">Ptaina</a> <a class="fg-chip" href="#fish-sanbi">Sanbi</a> <a class="fg-chip" href="#fish-hash_magatum">Hash Magatum</a> <a class="fg-chip" href="#fish-hash_sanbi">Hash Sanbi</a></p>
+              </dd>
+            </dl>
+          </article>
+          <article class="fg-place" id="place-sweetlake" aria-labelledby="place-sweetlake-h">
+            <h3 id="place-sweetlake-h">SweetLake</h3>
+            <p class="fg-aka">Lake</p>
+            <dl class="fg-facts">
+              <dt>Lake</dt>
+              <dd>
+                <p class="fg-water">Sweetlake</p>
+                <p class="fg-when"><span class="fg-time">Day</span> <a class="fg-chip" href="#fish-karkoi">Karkoi</a> <a class="fg-chip" href="#fish-bagnazu">Bagnazu</a></p>
+                <p class="fg-when"><span class="fg-time">Night</span> <a class="fg-chip" href="#fish-karkoi">Karkoi</a> <a class="fg-chip" href="#fish-bagnazu">Bagnazu</a> <a class="fg-chip" href="#fish-hash_karkoi">Hash Karkoi</a> <a class="fg-chip" href="#fish-hash_bagnazu">Hash Bagnazu</a></p>
+              </dd>
+            </dl>
+          </article>
+          <article class="fg-place" id="place-tastyleaf" aria-labelledby="place-tastyleaf-h">
+            <h3 id="place-tastyleaf-h">Tastyleaf</h3>
+            <p class="fg-aka">Coast</p>
+            <dl class="fg-facts">
+              <dt>Shore</dt>
+              <dd>
+                <p class="fg-water">Eastreach</p>
+                <p class="fg-when"><span class="fg-time">Day</span> <a class="fg-chip" href="#fish-sabala">Sabala</a> <a class="fg-chip" href="#fish-dock_sanbi">Dock Sanbi</a> <a class="fg-chip" href="#fish-magatum">Magatum</a> <a class="fg-chip" href="#fish-sanbi">Sanbi</a></p>
+                <p class="fg-when"><span class="fg-time">Night</span> <a class="fg-chip" href="#fish-dock_sanbi">Dock Sanbi</a> <a class="fg-chip" href="#fish-sanbi">Sanbi</a> <a class="fg-chip" href="#fish-hash_magatum">Hash Magatum</a></p>
+              </dd>
+            </dl>
+          </article>
+          <article class="fg-place" id="place-tolerideme" aria-labelledby="place-tolerideme-h">
+            <h3 id="place-tolerideme-h">Tolerideme</h3>
+            <p class="fg-aka">Lakes</p>
+            <dl class="fg-facts">
+              <dt>Lake</dt>
+              <dd>
+                <p class="fg-water">Tolerideme Sea</p>
+                <p class="fg-when"><span class="fg-time">Day</span> <a class="fg-chip" href="#fish-karkoi">Karkoi</a> <a class="fg-chip" href="#fish-bagnazu">Bagnazu</a></p>
+                <p class="fg-when"><span class="fg-time">Night</span> <a class="fg-chip" href="#fish-karkoi">Karkoi</a> <a class="fg-chip" href="#fish-bagnazu">Bagnazu</a> <a class="fg-chip" href="#fish-hash_karkoi">Hash Karkoi</a> <a class="fg-chip" href="#fish-hash_bagnazu">Hash Bagnazu</a></p>
+              </dd>
+            </dl>
+          </article>
+          <article class="fg-place" id="place-triangle" aria-labelledby="place-triangle-h">
+            <h3 id="place-triangle-h">Triangle</h3>
+            <p class="fg-aka">Stormy coast</p>
+            <dl class="fg-facts">
+              <dt>Shore</dt>
+              <dd>
+                <p class="fg-water">Stormwater</p>
+                <p class="fg-when"><span class="fg-time">Day</span> <a class="fg-chip" href="#fish-sabala">Sabala</a> <a class="fg-chip" href="#fish-dock_sanbi">Dock Sanbi</a> <a class="fg-chip" href="#fish-magatum">Magatum</a> <a class="fg-chip" href="#fish-sanbi">Sanbi</a></p>
+                <p class="fg-when"><span class="fg-time">Night</span> <a class="fg-chip" href="#fish-dock_sanbi">Dock Sanbi</a> <a class="fg-chip" href="#fish-sanbi">Sanbi</a> <a class="fg-chip" href="#fish-hash_magatum">Hash Magatum</a></p>
+              </dd>
+              <dt>Ocean</dt>
+              <dd>
+                <p class="fg-water">Stormwater</p>
+                <p class="fg-when"><span class="fg-time">Day</span> <a class="fg-chip" href="#fish-sabala">Sabala</a> <a class="fg-chip" href="#fish-magatum">Magatum</a> <a class="fg-chip" href="#fish-ptaina">Ptaina</a> <a class="fg-chip" href="#fish-sanbi">Sanbi</a></p>
+                <p class="fg-when"><span class="fg-time">Night</span> <a class="fg-chip" href="#fish-ptaina">Ptaina</a> <a class="fg-chip" href="#fish-sanbi">Sanbi</a> <a class="fg-chip" href="#fish-hash_magatum">Hash Magatum</a> <a class="fg-chip" href="#fish-hash_sanbi">Hash Sanbi</a></p>
+              </dd>
+            </dl>
+          </article>
+          <article class="fg-place" id="place-waterfall" aria-labelledby="place-waterfall-h">
+            <h3 id="place-waterfall-h">Waterfall</h3>
+            <p class="fg-aka">Falls, river</p>
+            <dl class="fg-facts">
+              <dt>River</dt>
+              <dd>
+                <p class="fg-water">Fost Run</p>
+                <p class="fg-when"><span class="fg-time">Day</span> <a class="fg-chip" href="#fish-karkoi">Karkoi</a> <a class="fg-chip" href="#fish-bagnazu">Bagnazu</a></p>
+                <p class="fg-when"><span class="fg-time">Night</span> <a class="fg-chip" href="#fish-karkoi">Karkoi</a> <a class="fg-chip" href="#fish-bagnazu">Bagnazu</a></p>
+              </dd>
+            </dl>
+          </article>
+          <article class="fg-place" id="place-wingarest" aria-labelledby="place-wingarest-h">
+            <h3 id="place-wingarest-h">Wingarest</h3>
+            <p class="fg-aka">Lakes</p>
+            <dl class="fg-facts">
+              <dt>Lake</dt>
+              <dd>
+                <p class="fg-water">Tolerideme Sea</p>
+                <p class="fg-when"><span class="fg-time">Day</span> <a class="fg-chip" href="#fish-karkoi">Karkoi</a> <a class="fg-chip" href="#fish-bagnazu">Bagnazu</a></p>
+                <p class="fg-when"><span class="fg-time">Night</span> <a class="fg-chip" href="#fish-karkoi">Karkoi</a> <a class="fg-chip" href="#fish-bagnazu">Bagnazu</a> <a class="fg-chip" href="#fish-hash_karkoi">Hash Karkoi</a> <a class="fg-chip" href="#fish-hash_bagnazu">Hash Bagnazu</a></p>
+              </dd>
+            </dl>
+          </article>
+        </div>
+      </section>
+      <section class="fg-section" id="games" aria-labelledby="games-h">
+        <h2 id="games-h">Fishing mini-games</h2>
+        <p class="fg-intro">Every hooked fish is fought in the fight box, one mini-game per section. This is how each one plays.</p>
+        <div class="fg-grid fg-grid--games">
+          <article class="fg-game" id="game-slide_guide" aria-labelledby="game-slide_guide-h">
+            <h3 id="game-slide_guide-h">Slide Guide</h3>
+            <p>Keep your finger on the moving ring. Rest your finger under the box: the touch counts at the cursor just above it.</p>
+            <p class="fg-when"><span class="fg-time">Fish:</span> <a class="fg-chip" href="#fish-sabala">Sabala</a> <a class="fg-chip" href="#fish-karkoi">Karkoi</a> <a class="fg-chip" href="#fish-bagnazu">Bagnazu</a> <a class="fg-chip" href="#fish-hash_karkoi">Hash Karkoi</a> <a class="fg-chip" href="#fish-hash_bagnazu">Hash Bagnazu</a></p>
+          </article>
+          <article class="fg-game" id="game-wake_trail" aria-labelledby="game-wake_trail-h">
+            <h3 id="game-wake_trail-h">Wake Trail</h3>
+            <p>The fish swims ahead and leaves a wake. Keep your finger inside the wake and follow it the way the fish went, before its tail fades under you.</p>
+            <p class="fg-when"><span class="fg-time">Fish:</span> <a class="fg-chip" href="#fish-dock_sanbi">Dock Sanbi</a> <a class="fg-chip" href="#fish-magatum">Magatum</a> <a class="fg-chip" href="#fish-sanbi">Sanbi</a> <a class="fg-chip" href="#fish-fihi">Fihi</a> <a class="fg-chip" href="#fish-hash_bagnazu">Hash Bagnazu</a> <a class="fg-chip" href="#fish-hash_magatum">Hash Magatum</a> <a class="fg-chip" href="#fish-hash_sanbi">Hash Sanbi</a> <a class="fg-chip" href="#fish-hash_fihi">Hash Fihi</a></p>
+          </article>
+          <article class="fg-game" id="game-shake_rub" aria-labelledby="game-shake_rub-h">
+            <h3 id="game-shake_rub-h">Shake</h3>
+            <p>Shake the phone to fill the meter: the harder you shake, the faster it fills. No motion sensor? Rub back and forth under the box instead.</p>
+            <p class="fg-when"><span class="fg-time">Fish:</span> <a class="fg-chip" href="#fish-dock_sanbi">Dock Sanbi</a> <a class="fg-chip" href="#fish-ptaina">Ptaina</a> <a class="fg-chip" href="#fish-sanbi">Sanbi</a> <a class="fg-chip" href="#fish-hash_sanbi">Hash Sanbi</a></p>
+          </article>
+          <article class="fg-game" id="game-tap_tempo" aria-labelledby="game-tap_tempo-h">
+            <h3 id="game-tap_tempo-h">Tap Tempo</h3>
+            <p>Hit the drum as each note reaches the circle: cyan notes on the cyan centre, black notes on the black edge, big notes on both at once. Yellow: drum as fast as you can.</p>
+            <p class="fg-when"><span class="fg-time">Fish:</span> <a class="fg-chip" href="#fish-magatum">Magatum</a> <a class="fg-chip" href="#fish-fihi">Fihi</a> <a class="fg-chip" href="#fish-hash_magatum">Hash Magatum</a> <a class="fg-chip" href="#fish-hash_fihi">Hash Fihi</a></p>
+          </article>
+          <article class="fg-game" id="game-reel_spin" aria-labelledby="game-reel_spin-h">
+            <h3 id="game-reel_spin-h">Reel Spin</h3>
+            <p>Slide your finger around the disc the way the arrows go to reel. When the fish runs, the rim turns red: ease off or the line snaps. When it swims at you, crank fast!</p>
+            <p class="fg-when"><span class="fg-time">Fish:</span> <a class="fg-chip" href="#fish-bagnazu">Bagnazu</a> <a class="fg-chip" href="#fish-magatum">Magatum</a> <a class="fg-chip" href="#fish-ptaina">Ptaina</a> <a class="fg-chip" href="#fish-fihi">Fihi</a> <a class="fg-chip" href="#fish-hash_karkoi">Hash Karkoi</a> <a class="fg-chip" href="#fish-hash_bagnazu">Hash Bagnazu</a> <a class="fg-chip" href="#fish-hash_magatum">Hash Magatum</a> <a class="fg-chip" href="#fish-hash_fihi">Hash Fihi</a></p>
+          </article>
+          <article class="fg-game" id="game-beat_notes" aria-labelledby="game-beat_notes-h">
+            <h3 id="game-beat_notes-h">Beat Notes</h3>
+            <p>Tap each circle as its ring closes, in number order. Drag circles: hold and follow the ball.</p>
+            <p class="fg-when"><span class="fg-time">Fish:</span> <a class="fg-chip" href="#fish-sanbi">Sanbi</a> <a class="fg-chip" href="#fish-hash_sanbi">Hash Sanbi</a></p>
+          </article>
+          <article class="fg-game" id="game-twin_drift" aria-labelledby="game-twin_drift-h">
+            <h3 id="game-twin_drift-h">Twin Drift</h3>
+            <p>Thumbs: keep one on each square. They drift at different speeds.</p>
+            <p class="fg-when"><span class="fg-time">Fish:</span> <a class="fg-chip" href="#fish-sanbi">Sanbi</a> <a class="fg-chip" href="#fish-hash_sanbi">Hash Sanbi</a></p>
+          </article>
+          <article class="fg-game" id="game-leap_hold" aria-labelledby="game-leap_hold-h">
+            <h3 id="game-leap_hold-h">Leap Run</h3>
+            <p>A wave of current flows in. Hold anywhere to swim up, let go to sink: keep the fish inside the wave.</p>
+          </article>
+          <article class="fg-game" id="game-river_run" aria-labelledby="game-river_run-h">
+            <h3 id="game-river_run-h">River Run</h3>
+            <p>The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log, down to drop it under a branch. Grab the bubbles.</p>
+          </article>
+          <article class="fg-game" id="game-current_crossing" aria-labelledby="game-current_crossing-h">
+            <h3 id="game-current_crossing-h">Current Crossing</h3>
+            <p>Get the fish across the currents. Tap to hop forward a row, swipe left or right to sidestep, swipe down to hop back. Don't wait too long: the current pulls.</p>
+          </article>
+          <article class="fg-game" id="game-deep_drop" aria-labelledby="game-deep_drop-h">
+            <h3 id="game-deep_drop-h">Deep Drop</h3>
+            <p>The lure sinks. Slide your finger left and right to steer it around the fish and jellies coming up. The deeper without a bump, the better.</p>
+          </article>
+          <article class="fg-game" id="game-coral_spiral" aria-labelledby="game-coral_spiral-h">
+            <h3 id="game-coral_spiral-h">Coral Spiral</h3>
+            <p>Drag sideways to turn the coral rings so the lure drops through each gap. Stay off the red coral. Three gaps in a row and it dives through the next ring.</p>
+          </article>
+          <article class="fg-game" id="game-reef_slide" aria-labelledby="game-reef_slide-h">
+            <h3 id="game-reef_slide-h">Reef Slide</h3>
+            <p>Swipe and the fish slides until it hits the coral. Pick up pearls and reach the hook before the tide wears you down.</p>
+          </article>
+          <article class="fg-game" id="game-line_guard" aria-labelledby="game-line_guard-h">
+            <h3 id="game-line_guard-h">Line Guard</h3>
+            <p>The line rises on its own. Drag the net to push driftwood and ice away from the bobber. They come fast and slow, from every angle, and the dark heavy ones take a harder shove.</p>
+          </article>
+          <article class="fg-game" id="game-wave_ride" aria-labelledby="game-wave_ride-h">
+            <h3 id="game-wave_ride-h">Wave Ride</h3>
+            <p>A storm swell. Hold the bottom box on the way down a wave to dive; let go to fly off the crest. Hold the top box to speed up. Land on the far side's downslope.</p>
+          </article>
+          <article class="fg-game" id="game-cast_length" aria-labelledby="game-cast_length-h">
+            <h3 id="game-cast_length-h">Cast Length</h3>
+            <p>Hold to pay out line, let go to cast. Land the lure inside the ripple: the middle is best.</p>
+          </article>
+          <article class="fg-game" id="game-slingshot_cast" aria-labelledby="game-slingshot_cast-h">
+            <h3 id="game-slingshot_cast-h">Slingshot Cast</h3>
+            <p>Press, drag back and let go: the lure flies the other way. Mind the wind arrow at the top.</p>
+          </article>
+          <article class="fg-game" id="game-harpoon_swing" aria-labelledby="game-harpoon_swing-h">
+            <h3 id="game-harpoon_swing-h">Harpoon Swing</h3>
+            <p>The aim sways over the fish below. Tap to throw when it's over the fish's middle.</p>
+          </article>
+          <article class="fg-game" id="game-spinning_snag" aria-labelledby="game-spinning_snag-h">
+            <h3 id="game-spinning_snag-h">Spinning Snag</h3>
+            <p>Tap to throw a hook into the spinning kelp. Never into a hook that's already there.</p>
+          </article>
+          <article class="fg-game" id="game-scale_colours" aria-labelledby="game-scale_colours-h">
+            <h3 id="game-scale_colours-h">Scale Colours</h3>
+            <p>Tap to kick the lure up. It only passes the part of each ring in its own colour; a glowing fish changes its colour.</p>
+          </article>
+          <article class="fg-game" id="game-shadow_taps" aria-labelledby="game-shadow_taps-h">
+            <h3 id="game-shadow_taps-h">Shadow Taps</h3>
+            <p>Tap the fish shadows as they scroll down, whatever their colour. Never the ripples, and don't let a shadow slip past.</p>
+          </article>
+          <article class="fg-game" id="game-depth_lane" aria-labelledby="game-depth_lane-h">
+            <h3 id="game-depth_lane-h">Depth Lane</h3>
+            <p>Slide your finger up and down the strip on the left to keep the lure inside the fish's depth lane as it scrolls in.</p>
+            <p class="fg-when"><span class="fg-time">Fish:</span> <a class="fg-chip" href="#fish-ptaina">Ptaina</a></p>
+          </article>
+          <article class="fg-game" id="game-net_sweep" aria-labelledby="game-net_sweep-h">
+            <h3 id="game-net_sweep-h">Net Sweep</h3>
+            <p>Swipe through the leaping fish to scoop them up; three in one swipe is a combo. Lift your finger before it touches a spiny one.</p>
+          </article>
+          <article class="fg-game" id="game-weed_cut" aria-labelledby="game-weed_cut-h">
+            <h3 id="game-weed_cut-h">Weed Cut</h3>
+            <p>Swipe across a weed strand to cut it. Cut the last one when the swing will drop the fish into the net.</p>
+          </article>
+          <article class="fg-game" id="game-ice_jig" aria-labelledby="game-ice_jig-h">
+            <h3 id="game-ice_jig-h">Ice Jig</h3>
+            <p>Move your finger up and down to jig, in a steady rhythm, as the track on the right shows. When the rod tip flashes, flick up hard. Then hold to reel and let go to ease off: the track says Slow or Faster.</p>
+          </article>
+          <article class="fg-game" id="game-knot_tying" aria-labelledby="game-knot_tying-h">
+            <h3 id="game-knot_tying-h">Knot Tying</h3>
+            <p>Trace the knot from the green dot to the end without slipping off. It spins and squiggles: take it steady.</p>
+          </article>
+          <article class="fg-game" id="game-crab_thieves" aria-labelledby="game-crab_thieves-h">
+            <h3 id="game-crab_thieves-h">Crab Thieves</h3>
+            <p>Tap the crabs as they pop out of their holes, before they take a bite of your fish.</p>
+          </article>
+        </div>
+      </section>
+      <section class="fg-section" id="land" aria-labelledby="land-h">
+        <h2 id="land-h">Land games</h2>
+        <p class="fg-intro">Off the line: the games Sinoi plays on the road and away from the water.</p>
+        <div class="fg-grid fg-grid--games">
+          <article class="fg-game" id="land-run_for_it" aria-labelledby="land-run_for_it-h">
+            <h3 id="land-run_for_it-h">Run for It</h3>
+            <p>Sinoi runs along a winding trail. Hold anywhere to climb, let go to drop: keep him on the trail.</p>
+          </article>
+          <article class="fg-game" id="land-dodge_the_herd" aria-labelledby="land-dodge_the_herd-h">
+            <h3 id="land-dodge_the_herd-h">Dodge the Herd</h3>
+            <p>Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log, down to duck under a branch. Grab the bubbles for a boost.</p>
+          </article>
+          <article class="fg-game" id="land-sneak_across" aria-labelledby="land-sneak_across-h">
+            <h3 id="land-sneak_across-h">Sneak Across</h3>
+            <p>Get across without being caught. Tap to step forward a row, swipe left or right to sidestep, swipe down to step back. Don't wait too long: the danger closes in.</p>
+          </article>
+          <article class="fg-game" id="land-scare_them_off" aria-labelledby="land-scare_them_off-h">
+            <h3 id="land-scare_them_off-h">Scare Them Off</h3>
+            <p>Wild beasts creep out round the camp. Tap each one before it snaps up a bite of the backpack.</p>
+          </article>
+          <article class="fg-game" id="land-duck_and_dodge" aria-labelledby="land-duck_and_dodge-h">
+            <h3 id="land-duck_and_dodge-h">Duck and Dodge</h3>
+            <p>Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better.</p>
+          </article>
+          <article class="fg-game" id="land-ride_the_swell" aria-labelledby="land-ride_the_swell-h">
+            <h3 id="land-ride_the_swell-h">Ride the Swell</h3>
+            <p>The boat rides a swell. Hold the bottom box on the way down a wave to dive; let go to fly off the crest. Hold the top box to speed up. Land on the far side's downslope.</p>
+          </article>
+          <article class="fg-game" id="land-into_the_school" aria-labelledby="land-into_the_school-h">
+            <h3 id="land-into_the_school-h">Into the School</h3>
+            <p>The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one.</p>
+          </article>
+        </div>
+      </section>
+      <p class="fg-more">Want the story behind the fish? Read the <a href="https://husbandoutworld.com/">#HusbandOutWorld</a> series, then <a href="play/">play the game</a>.</p>
+      <!-- /one-source:field-guide -->
+      <p class="fg-foot"><a href="./">Back to the home page</a></p>
+    </div>
+    <!-- one-source:footer (tools/sync_site.py; edit tools/site_parts/footer.html) -->
+    <footer>
+      <p>No cookies, no analytics, no ads. <a href="./privacy.html">Privacy</a> · <a href="https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/LICENSE">License</a> · <a href="./ai.html">AI disclosure</a> · <a href="./llms.txt">llms.txt</a> · <a href="./llms-full.txt">llms-full.txt</a></p>
+      <p>Game code © Deovandski Skibinski Junior, MIT license. #HusbandOutWorld, its world and characters © Deovandski Skibinski Junior. A Husband Out of This World and #HusbandOutWorld are trademarks of Deovandski Skibinski Junior.</p>
+    </footer>
+    <!-- /one-source:footer -->
+  </div>
+  <!-- Every picture opens bigger here ("Pictures are clickable" in CLAUDE.md; photo-viewer.js). -->
+  <dialog id="photo-viewer" class="photo-viewer" aria-label="Picture">
+    <span class="pv-enlarge" hidden>Enlarge</span>
+    <button type="button" class="pv-close" aria-label="Close">×</button>
+    <button type="button" class="pv-prev" aria-label="Previous picture" hidden>‹</button>
+    <figure class="pv-fig"><img alt=""><figcaption class="pv-cap"><span class="pv-text"></span><time class="pv-date" hidden></time></figcaption></figure>
+    <button type="button" class="pv-next" aria-label="Next picture" hidden>›</button>
+  </dialog>
+  <script src="photo-viewer.js" defer></script>
+</body>
+</html>
