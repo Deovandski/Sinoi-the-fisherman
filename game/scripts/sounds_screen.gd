@@ -126,7 +126,8 @@ func _groups() -> void:
 	_heading(tr("Music groups"))
 	var names := {
 		"title": tr("Main menu"), "world": tr("Map and menus"), "day": tr("Day fishing"),
-		"night": tr("Night fishing"), "inn": tr("Inn"), "road": tr("Road"), "any": tr("Anywhere but the main menu"),
+		"night": tr("Night fishing"), "inn": tr("Inn"), "road": tr("Road"), "trouble": tr("Itanema and the endings"),
+		"any": tr("Anywhere but the main menu"),
 	}
 	var groups: Array = MusicCatalog.VIBES.duplicate()
 	var narrow := []

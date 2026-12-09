@@ -29,6 +29,8 @@ func _ready() -> void:
 	_place = str(_save.get("location", Travel.start()))
 	_region = Market.region(_place)
 	_sprite = Sheet.open(Loans.shark_sprite(_region))   # each region has its own shark (issue #273)
+	if Loans.threatened(_save):   # they've threatened Itanema: her music (issue #434)
+		Sound.music("trouble")
 	var bg := ColorRect.new()
 	bg.color = Color("1c1220")
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
