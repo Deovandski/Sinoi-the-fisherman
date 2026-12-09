@@ -665,6 +665,30 @@ const PLACES := {
 		"eel......",
 		"el.......",
 	],
+	# The journal's tiles (issue #445): a ruler for the biggest catch, and a
+	# calendar for the day it was first caught.
+	"ruler": [
+		".........",
+		".........",
+		"ZZZZZZZZZ",
+		"ZWWWWWWWZ",
+		"ZWZWZWZWZ",
+		"ZWZ.Z.ZWZ",
+		"ZZZZZZZZZ",
+		".........",
+		".........",
+	],
+	"calendar": [
+		"..Z...Z..",
+		"ZZZZZZZZZ",
+		"ZrrrrrrrZ",
+		"ZZZZZZZZZ",
+		"ZWWWWWWWZ",
+		"ZWZWWZWWZ",
+		"ZWWWWWWWZ",
+		"ZWZWWZWWZ",
+		"ZZZZZZZZZ",
+	],
 	# The notice on the market's button when it buys Hash fish.
 	"notice": [
 		".OOO.",
