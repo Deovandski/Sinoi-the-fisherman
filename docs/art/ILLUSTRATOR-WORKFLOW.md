@@ -13,7 +13,7 @@ Deo: *"we need to setup a workflow for MorningSaph to be able to branch off, cha
    - `placeholder/characters/sinoi.png` becomes `illustrations/characters/sinoi.png`;
    - an Aseprite sheet needs both its `.png` and its `.json`.
 5. **Open a pull request** into `main`, with the asset names in the title (for example "Illustration: Sinoi (idle, cast, reel)").
-   - It gets the **Illustrator** label by itself (`.github/workflows/illustrator.yml`).
+   - It gets the **Illustrator** label by itself (`.github/workflows/illustrator.yml`, then `illustrator-label.yml`).
    - Touch only `game/assets/illustrations/`. A PR that changes anything else is flagged for Deo to look at first.
 6. **Deo reviews and merges.**
    - The game then uses your version instead of the placeholder.

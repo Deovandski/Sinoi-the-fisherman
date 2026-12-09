@@ -47,7 +47,7 @@ The illustrator, **MorningSaph**, delivers art through pull requests (Deo, 2026-
   - her merged file lights **Illustrator WIP** in Debug › Assets by itself (`AssetStatus.state()`);
   - when Deo approves the final version, a PR of his sets it to `"done"` in `asset_status.json`;
   - until then she can send new versions under the same names.
-- **The label:** her PRs get **Illustrator** from `.github/workflows/illustrator.yml`, which only reads the list of changed file names and never checks the PR out. A PR from anyone but Deo that also touches other files gets `needs-deo-interview` too.
+- **The label:** her PRs get **Illustrator** from two workflows (issue #442: GitHub blocks `pull_request_target` in public repos since 2026-12-02): `.github/workflows/illustrator.yml` runs on the PR with a read-only token, then `illustrator-label.yml` (`workflow_run`) labels it. It only reads the list of changed file names and never checks the PR out. A PR from anyone but Deo that also touches other files gets `needs-deo-interview` too.
 - **Never touch her art:** don't draw over, edit, resize or regenerate files in `game/assets/illustrations/`. Placeholders stay `tools/mock_art.py`'s.
 
 ## Debug › Story and ready-made saves
