@@ -70,4 +70,4 @@ static func paper(canvas: CanvasItem, centre: Vector2, grow: float, drawing: Tex
 
 ## A drawing from the Winga mail's art folder, or null.
 static func drawing(name: String) -> Texture2D:
-	return load(ART + name + ".png") if ResourceLoader.exists(ART + name + ".png") else null
+	return Art.tex(ART + name + ".png")

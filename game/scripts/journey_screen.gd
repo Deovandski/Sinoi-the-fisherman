@@ -68,7 +68,7 @@ func _ready() -> void:
 	_map.offset_bottom = -46
 	_map.mouse_filter = Control.MOUSE_FILTER_IGNORE   # the camera follows him
 	add_child(_map)
-	_map.texture = load(MapView.ART)
+	_map.texture = Art.tex(MapView.ART)
 	_map.here = ""
 	_map.trip = _trip
 

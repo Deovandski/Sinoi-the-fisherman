@@ -94,7 +94,7 @@ static func shape(id: String) -> Array:
 
 ## The 16 px icon: the illustrator's when it exists, else the placeholder.
 static func icon(id: String) -> Texture2D:
-	for folder in ["res://assets/tackle/", "res://assets/placeholder/tackle/"]:
+	for folder in ["res://assets/illustrations/tackle/", "res://assets/tackle/", "res://assets/placeholder/tackle/"]:
 		var path := "%s%s_icon16.png" % [folder, id]
 		if ResourceLoader.exists(path):
 			return load(path)

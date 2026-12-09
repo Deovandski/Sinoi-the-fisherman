@@ -33,7 +33,7 @@ func _ready() -> void:
 	_map.anchor_bottom = 0.5
 	_map.offset_top = 18
 	add_child(_map)
-	_map.texture = load(MapView.ART)
+	_map.texture = Art.tex(MapView.ART)
 	_map.here = ""
 
 	_said = UiParts.small_label(Color("ffd166"))

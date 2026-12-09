@@ -291,7 +291,7 @@ static func art(id: String, px := 32) -> Texture2D:
 	if id.ends_with(LEGEND_SUFFIX):   # a legend too, with a sapphire king's crown (issue #269)
 		return _crowned(id.trim_suffix(LEGEND_SUFFIX), px)
 	var label: String = {12: "marker12", 16: "icon16", 32: "big32"}.get(px, "big32")
-	for folder in ["res://assets/fish/", "res://assets/placeholder/fish/"]:
+	for folder in ["res://assets/illustrations/fish/", "res://assets/fish/", "res://assets/placeholder/fish/"]:
 		var path := "%sfish_%s_%s.png" % [folder, id, label]
 		if ResourceLoader.exists(path):
 			return load(path)

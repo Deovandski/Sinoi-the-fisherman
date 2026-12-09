@@ -21,9 +21,16 @@ static func all() -> Dictionary:
 
 
 ## The state of `key` ("ai" if it isn't listed: everything starts as AI).
+## The illustrator's file in assets/illustrations/ makes an "ai" asset
+## "wip" by itself (issue #433): her merged PR lights Illustrator WIP, and Deo
+## marks it "done" here when he approves it.
 static func state(key: String) -> String:
 	var s := str(all().get(key, "ai"))
-	return s if STATES.has(s) else "ai"
+	if not STATES.has(s):
+		s = "ai"
+	if s == "ai" and Art.has_illustration(key):
+		return "wip"
+	return s
 
 
 static func has(key: String) -> bool:

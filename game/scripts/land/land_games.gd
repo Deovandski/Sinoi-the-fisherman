@@ -56,7 +56,7 @@ static func rules(id := "") -> Dictionary:
 static func hero_art(hero: String) -> Texture2D:
 	if hero == "":
 		return null
-	for folder in ["res://assets/land/", "res://assets/placeholder/land/"]:
+	for folder in ["res://assets/illustrations/land/", "res://assets/land/", "res://assets/placeholder/land/"]:
 		var path := "%shero_%s_marker12.png" % [folder, hero]
 		if ResourceLoader.exists(path):
 			return load(path)
