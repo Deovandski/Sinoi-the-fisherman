@@ -1,6 +1,10 @@
-/* NavMenu: a site's main menu. A row of pill links on wide screens; on phones (640px and narrower) one button showing
-   the current page (or "Menu") with a ▾ that drops down every link as a list of 44px rows.
-   Ported from Deovandski/Deovandski src/components/reusable/NavMenu.astro (Deovandski-repo-template#23, #34 here).
+/* NavMenu: a site's main menu. A row of pill links while they all fit; when they don't, one button showing the current
+   page (or "Menu") with a ▾ that drops down every link as a list of 44px rows. nav-menu.js measures the row against the
+   menu's own width and sets .navmenu--compact when the links don't fit (#441), so a narrow window, a long language or
+   one link too many switches it, and it switches back when there's room. Without JavaScript, 640px and narrower get
+   the drop-down.
+   Ported from Deovandski/Deovandski src/components/reusable/NavMenu.astro (#434 there), by way of HusbandOutWorld's
+   site/css/nav-menu.css; same class names, so a fix travels between them (Deovandski-repo-template#23, #34 here).
    Markup (written by tools/sync_site.py from tools/site_parts/nav.json):
      <nav class="navmenu" aria-label="Main" data-navmenu>
        <ul class="navmenu__row"><li><a href="…" aria-current="page">Privacy</a></li>…</ul>
@@ -9,8 +13,9 @@
          <ul class="navmenu__list">…the same links…</ul>
        </details>
      </nav>
-   The copy for the other screen size is display: none, so screen readers and Tab skip it. Opens and closes without
-   JavaScript (<details>); nav-menu.js closes it on Esc, a press outside, or following a link.
+   Give the menu the room it may use (in a flex row: flex: 1 1 0; min-width: 0) and it decides by itself. The copy of
+   the links that isn't showing is hidden (display: none, or visibility: hidden while it's measured), so screen readers
+   and Tab skip it. Opens and closes without JavaScript (<details>).
    Theming: --nav-accent (the current page and the open button), --nav-on-accent, --nav-text, --nav-muted,
    --nav-hover, --nav-surface (the drop-down, keep it solid), --nav-line, --nav-font. Slides in unless reduced motion
    is on; lines up with the start of the button (the right edge in Arabic). Add the class navmenu--end when the button
@@ -25,6 +30,7 @@
   --_surface: var(--nav-surface, #0e1636);
   --_line: var(--nav-line, rgba(57, 197, 187, 0.35));
   position: relative;
+  min-width: 0;
   font-family: var(--nav-font, inherit);
 }
 .navmenu ul { list-style: none; margin: 0; padding: 0; }
@@ -33,39 +39,52 @@
 .navmenu a[aria-current="page"] { color: var(--_on-accent); background: var(--_accent); }
 .navmenu a:focus-visible, .navmenu summary:focus-visible { outline: 2px solid var(--_text); outline-offset: 2px; }
 
-/* Wide screens: the row. */
-.navmenu__row { display: flex; flex-wrap: wrap; gap: 0.25rem; }
-.navmenu__row a { padding: 0.4rem 0.8rem; }
-.navmenu__drop { display: none; }
+/* The row: one line, never wrapped (the script switches to the drop-down instead). Clipped so it can't spill onto its
+   neighbours before the script runs; the 4px padding (cancelled by the margin) keeps focus outlines visible.
+   `.navmenu .navmenu__row` out-ranks `.navmenu ul { padding: 0 }`. */
+.navmenu .navmenu__row { display: flex; flex-wrap: nowrap; gap: 0.25rem; padding: 4px; margin: -4px; overflow: hidden; overflow: clip; }
+.navmenu__row li { flex: none; }
+.navmenu__row a { padding: 0.4rem 0.8rem; white-space: nowrap; }
 
-/* Phones: one button and a drop-down. */
+/* The drop-down: hidden until the menu is compact. */
+.navmenu__drop { display: none; }
+.navmenu summary {
+  display: inline-flex; align-items: center; gap: 0.4rem; max-width: 100%; min-height: 2.75rem; box-sizing: border-box;
+  padding: 0.3rem 0.9rem; border: 1px solid var(--_line); border-radius: 999px; color: var(--_text);
+  font-weight: 500; cursor: pointer; list-style: none; user-select: none;
+}
+.navmenu summary::-webkit-details-marker { display: none; }
+.navmenu__here { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.navmenu__caret { flex: none; transition: rotate 0.15s; }
+.navmenu__drop[open] summary { color: var(--_on-accent); background: var(--_accent); border-color: var(--_accent); }
+.navmenu__drop[open] .navmenu__caret { rotate: 180deg; }
+.navmenu__list {
+  position: absolute; top: calc(100% + 0.5rem); inset-inline-start: 0; z-index: 30;
+  min-width: 13rem; max-width: calc(100vw - 2rem);
+  /* A short landscape phone: the list scrolls inside itself instead of running off the screen. */
+  max-height: calc(100dvh - 6rem); overflow-y: auto; overscroll-behavior: contain;
+  padding: 0.4rem; display: grid; gap: 0.15rem; text-align: start;
+  border: 1px solid var(--_line); border-radius: 14px; background: var(--_surface);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+.navmenu__list a { padding: 0.7rem 1rem; border-radius: 10px; font-size: 1rem; line-height: 1.4; } /* a 44px row */
+.navmenu--end .navmenu__list { inset-inline-start: auto; inset-inline-end: 0; }
+
+/* Compact (set by the script): the drop-down shows; the row stays laid out but invisible and zero-wide (its links
+   overflow it, clipped, so the page doesn't get wider), so the script can keep measuring the links and switch back
+   when they fit again. */
+.navmenu--compact .navmenu__drop { display: block; }
+.navmenu--compact .navmenu__row {
+  position: absolute; top: 0; inset-inline-start: 0; width: 0; visibility: hidden; pointer-events: none;
+}
+/* Without JavaScript: phones get the drop-down. */
 @media (max-width: 640px) {
-  .navmenu__row { display: none; }
-  .navmenu__drop { display: block; }
-  .navmenu summary {
-    display: inline-flex; align-items: center; gap: 0.4rem; max-width: 100%; min-height: 2.75rem;
-    padding: 0.3rem 0.9rem; border: 1px solid var(--_line); border-radius: 999px; color: var(--_text);
-    font-weight: 500; cursor: pointer; list-style: none; user-select: none;
-  }
-  .navmenu summary::-webkit-details-marker { display: none; }
-  .navmenu__here { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .navmenu__caret { transition: rotate 0.15s; }
-  .navmenu__drop[open] summary { color: var(--_on-accent); background: var(--_accent); border-color: var(--_accent); }
-  .navmenu__drop[open] .navmenu__caret { rotate: 180deg; }
-  .navmenu__list {
-    position: absolute; top: calc(100% + 0.5rem); inset-inline-start: 0; z-index: 30;
-    min-width: 13rem; max-width: calc(100vw - 2rem);
-    /* A short landscape phone: the list scrolls inside itself instead of running off the screen. */
-    max-height: calc(100dvh - 6rem); overflow-y: auto; overscroll-behavior: contain;
-    padding: 0.4rem; display: grid; gap: 0.15rem;
-    border: 1px solid var(--_line); border-radius: 14px; background: var(--_surface);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-  }
-  .navmenu__list a { padding: 0.7rem 1rem; border-radius: 10px; font-size: 1rem; line-height: 1.4; } /* a 44px row */
-  .navmenu--end .navmenu__list { inset-inline-start: auto; inset-inline-end: 0; }
+  .navmenu:not(.navmenu--js) .navmenu__row { display: none; }
+  .navmenu:not(.navmenu--js) .navmenu__drop { display: block; }
 }
-@media (max-width: 640px) and (prefers-reduced-motion: no-preference) {
+
+@media (prefers-reduced-motion: no-preference) {
   .navmenu__drop[open] .navmenu__list { animation: navmenu-in 0.16s ease-out; }
-  @keyframes navmenu-in { from { opacity: 0; translate: 0 -6px; } }
 }
+@keyframes navmenu-in { from { opacity: 0; translate: 0 -6px; } }
 @media (prefers-reduced-motion: reduce) { .navmenu__caret { transition: none; } }

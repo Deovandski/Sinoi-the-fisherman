@@ -144,11 +144,11 @@ The website and the game are translated into the series' fourteen languages (zh,
 
 ## Header menu
 
-The website's main menu follows the cross-site standard (Deovandski-repo-template#23): a row of links over 640px, and on phones one button with the current page's name and a ▾ ("Menu ▾" on a page that isn't in the menu) that drops down every link in 44px rows. Esc, a press outside or following a link closes it; it opens and closes without JavaScript (`<details>`).
-- Where things live: the links in `tools/site_parts/nav.json` (one list for both copies; `page` marks the current page), written into the header by `python3 tools/sync_site.py`; the component in `site/nav-menu.css` and `site/nav-menu.js`, ported from Deovandski/Deovandski's `NavMenu.astro`; this site's colours and the tablet layout (641-1000px: logo and gear on top, the links underneath) in `site/style.css`.
-- The copy for the other screen size stays `display: none`, so screen readers and Tab skip it. No scroll or resize listeners: the switch is in CSS.
+The website's main menu follows the cross-site standard (Deovandski-repo-template#23): a row of links while they fit, and when they don't, one button with the current page's name and a ▾ ("Menu ▾" on a page that isn't in the menu) that drops down every link in 44px rows. It measures itself (#441, Deo: "For the menu. Sure."), as Deovandski/Deovandski's and HusbandOutWorld's do, so a narrow window, a long language or one link too many switches it, with no fixed breakpoint; without JavaScript, 640px and narrower get the drop-down. Esc, a press outside or following a link closes it; it opens and closes without JavaScript (`<details>`).
+- Where things live: the links in `tools/site_parts/nav.json` (one list for both copies; `page` marks the current page), written into the header by `python3 tools/sync_site.py`; the component in `site/nav-menu.css` and `site/nav-menu.js`, ported from Deovandski/Deovandski's `NavMenu.astro`; this site's colours and layout in `site/style.css` (wider than 640px: logo and gear on top, the links on their own line underneath, at the end of it from 1001px; on phones the button sits between the logo and the gear).
+- The copy that isn't showing is hidden (`display: none`, or `visibility: hidden` while it's measured), so screen readers and Tab skip it. `nav-menu.js` measures with a `ResizeObserver` (sets `.navmenu--compact`); no scroll or resize listeners. A fix to it goes to the other repos' copies too (same class names).
 - `"align": "end"` lines the drop-down up with the button's end edge, because here the button sits at the end of the bar next to the gear; it opens towards the middle of the screen in both reading directions.
-- A new menu item is a line in `nav.json` and a translation of its label. Check 1280, 768 and 390, in English and Arabic.
+- A new menu item is a line in `nav.json` and a translation of its label. Check 1280, 768 and 390, in English, a long language (German) and Arabic: a long language may switch to the drop-down, which is fine; nothing may wrap onto a second line.
 
 ## Loading screen
 

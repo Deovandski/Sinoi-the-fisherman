@@ -69,7 +69,7 @@ cd site && python3 -m http.server 8000                             # open http:/
 
 ### Header menu
 
-- Over 640px the main menu is a row of links; on phones it's one "Menu ▾" button (or the current page's name) that drops down every link. Between 641 and 1000px the links get their own row under the logo and gear. The links live in `tools/site_parts/nav.json`; the component is `site/nav-menu.css` + `site/nav-menu.js`. See "Header menu" in CLAUDE.md.
+- The main menu is a row of links while they fit, and one "Menu ▾" button (or the current page's name) that drops down every link when they don't: it measures itself (#441), so a narrow window or a long language switches it. Wider than 640px the links get their own line under the logo and gear; without JavaScript, phones get the drop-down. The links live in `tools/site_parts/nav.json`; the component is `site/nav-menu.css` + `site/nav-menu.js`. See "Header menu" in CLAUDE.md.
 
 ### Loading screen
 

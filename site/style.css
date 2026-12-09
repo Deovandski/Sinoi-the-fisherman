@@ -42,21 +42,38 @@ a { color: inherit; text-underline-offset: 3px; }
 .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; text-decoration: none; }
 .brand img { width: 32px; height: 32px; image-rendering: pixelated; border-radius: 6px; }
-/* The main menu (nav-menu.css): pushed to the end of the bar, next to the gear; on phones a "Menu ▾" button. */
-.top .navmenu { margin-inline-start: auto; font-size: 15px;
+/* The main menu (nav-menu.css): on wide screens a row of links under the logo and the gear, at the end of the line; on
+   phones it sits between them. Either way it turns into a "Menu ▾" button whenever its links don't fit (it measures
+   itself, #441). */
+.top .navmenu { flex: 1 1 0; min-width: 0; font-size: 15px;
   --nav-accent: var(--sea); --nav-on-accent: var(--foam); --nav-text: var(--ink); --nav-muted: var(--ink-soft);
   --nav-hover: var(--paper-2); --nav-surface: var(--paper); --nav-line: var(--rule); }
 @media (prefers-color-scheme: dark) { .top .navmenu { --nav-accent: var(--sand); --nav-on-accent: #10202b; } }
-/* Ten links (History joined, issue #354): a little less space each, so the row still fits beside the logo at 1280. */
+.top .navmenu__drop { text-align: end; }
+/* A little less space each (issue #354), so more languages keep the row beside the logo at 1280. */
 .top .navmenu__row a { padding-inline: 0.6rem; }
 .page-terminal .top .navmenu { --nav-accent: #39ff14; --nav-on-accent: #000; }
-/* Tablets (641-1000px): logo and gear on top, the row of links underneath, so the gear never drops below the logo. */
-@media (min-width: 641px) and (max-width: 1000px) {
+/* Wider than a phone: logo and gear on top, the links underneath with the whole width (the gear never drops below the
+   logo). Tablets (641-1000px) line them up under the logo; wider screens at the end of the line, as before #441. */
+@media (min-width: 641px) {
   .top { row-gap: 6px; }
-  .top .navmenu { order: 3; flex-basis: 100%; margin-inline-start: -0.6rem; }
+  .top .navmenu { order: 3; flex: 0 0 100%; }
+  .top .navmenu__drop { text-align: start; }
+  .top .navmenu--end .navmenu__list { inset-inline-start: 0; inset-inline-end: auto; }
+}
+@media (min-width: 641px) and (max-width: 1000px) {
+  .top .navmenu { margin-inline-start: -0.6rem; }
+}
+@media (min-width: 1001px) {
+  .top .navmenu__row { justify-content: flex-end; }
+  .top .navmenu__drop { text-align: end; }
+  .top .navmenu--end .navmenu__list { inset-inline-start: auto; inset-inline-end: 0; }
 }
 @media (max-width: 640px) {
   .top { flex-wrap: nowrap; gap: 8px; }
+  /* The button takes the room its label needs, at the end next to the gear; the logo's name shrinks first. */
+  .top .navmenu--compact { flex: none; margin-inline-start: auto; }
+  .top .navmenu__here { max-width: 45vw; }   /* a very long page name still ends in "…" instead of pushing the gear off */
   .brand { min-width: 0; font-size: 15px; gap: 8px; }
   .top .navmenu summary { padding-inline: 0.75rem; }
   .brand__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
