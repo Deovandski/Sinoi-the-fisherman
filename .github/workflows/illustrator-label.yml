@@ -1,0 +1,51 @@
+name: Illustrator label
+# Illustrator PRs (issue #433), part 2 of 2 (issue #442: GitHub blocks
+# pull_request_target now, so the labelling moved here). Runs from main's copy of
+# this file once "Illustrator" (illustrator.yml) finishes for a pull request:
+# - a PR that adds or changes art in game/assets/illustrations/ gets the
+#   "Illustrator" label;
+# - one from someone other than Deovandski that also touches anything else gets
+#   "needs-deo-interview" too (CLAUDE.md, "Outside contributions").
+# It never checks out, downloads or runs anything from the PR: it finds the PR
+# through the API and reads only the list of changed file names.
+on:
+  workflow_run:
+    workflows: [Illustrator]
+    types: [completed]
+
+permissions:
+  pull-requests: write
+  issues: write
+
+jobs:
+  label:
+    if: github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Label illustration PRs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          HEAD_OWNER: ${{ github.event.workflow_run.head_repository.owner.login }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          # The PR whose latest commit this run was for (a fork's PR included).
+          pr=$(gh api -X GET "repos/$REPO/pulls" -f state=open -f head="$HEAD_OWNER:$HEAD_BRANCH" \
+            --jq "[.[] | select(.head.sha == \"$HEAD_SHA\")][0] | .number // empty")
+          if [ -z "$pr" ]; then
+            echo "No open pull request at $HEAD_SHA: nothing to label."
+            exit 0
+          fi
+          author=$(gh api "repos/$REPO/pulls/$pr" --jq '.user.login')
+          files=$(gh api --paginate "repos/$REPO/pulls/$pr/files" --jq '.[].filename')
+          art=$(printf '%s\n' "$files" | grep -c '^game/assets/illustrations/' || true)
+          other=$(printf '%s\n' "$files" | grep -v '^game/assets/illustrations/' | grep -c . || true)
+          echo "PR #$pr by $author: illustration files: $art, other files: $other"
+          if [ "$art" -gt 0 ]; then
+            gh api -X POST "repos/$REPO/issues/$pr/labels" -f "labels[]=Illustrator" >/dev/null
+          fi
+          if [ "$art" -gt 0 ] && [ "$other" -gt 0 ] && [ "$author" != "Deovandski" ]; then
+            gh api -X POST "repos/$REPO/issues/$pr/labels" -f "labels[]=needs-deo-interview" >/dev/null
+            echo "::warning::PR #$pr changes files outside game/assets/illustrations/ too: flagged for Deo."
+          fi

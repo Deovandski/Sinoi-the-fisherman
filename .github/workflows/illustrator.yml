@@ -1,37 +1,21 @@
 name: Illustrator
-# Illustrator PRs (issue #433): a pull request that adds or changes art in
-# game/assets/illustrations/ gets the "Illustrator" label. One from someone
-# other than Deovandski that also touches anything else gets
-# "needs-deo-interview" (CLAUDE.md, "Outside contributions").
-# It never checks out or runs the PR's files: it only reads the list of
-# changed file names through the GitHub API.
+# Illustrator PRs (issue #433), part 1 of 2: runs on every pull request with a
+# read-only token and does nothing with the PR's files. Its only job is to finish,
+# so that illustrator-label.yml (part 2, on workflow_run) wakes up and labels the PR.
+# Why two parts (issue #442): from December 2, 2026 GitHub blocks
+# pull_request_target in public repositories by default, and a pull_request run
+# from a fork gets a token that can't add labels. GitHub's advice is to split the
+# work: the pull request side here, the side with a write token in part 2.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened]
 
 permissions:
-  pull-requests: write
-  issues: write
+  contents: read
 
 jobs:
-  label:
+  seen:
     runs-on: ubuntu-latest
     steps:
-      - name: Label illustration PRs
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          REPO: ${{ github.repository }}
-          PR: ${{ github.event.pull_request.number }}
-          AUTHOR: ${{ github.event.pull_request.user.login }}
-        run: |
-          files=$(gh api --paginate "repos/$REPO/pulls/$PR/files" --jq '.[].filename')
-          art=$(printf '%s\n' "$files" | grep -c '^game/assets/illustrations/' || true)
-          other=$(printf '%s\n' "$files" | grep -v '^game/assets/illustrations/' | grep -c . || true)
-          echo "illustration files: $art, other files: $other"
-          if [ "$art" -gt 0 ]; then
-            gh api -X POST "repos/$REPO/issues/$PR/labels" -f "labels[]=Illustrator" >/dev/null
-          fi
-          if [ "$art" -gt 0 ] && [ "$other" -gt 0 ] && [ "$AUTHOR" != "Deovandski" ]; then
-            gh api -X POST "repos/$REPO/issues/$PR/labels" -f "labels[]=needs-deo-interview" >/dev/null
-            echo "::warning::This illustration PR also changes files outside game/assets/illustrations/: flagged for Deo."
-          fi
+      - name: Hand over to the labeller
+        run: echo "Pull request seen; illustrator-label.yml reads its file names and labels it."
