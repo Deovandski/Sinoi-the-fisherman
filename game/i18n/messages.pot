@@ -1101,6 +1101,11 @@ msgid_plural "%d circles"
 msgstr[0] ""
 msgstr[1] ""
 
+#: scripts/journal_screen.gd
+#, c-format
+msgid "%d cm"
+msgstr ""
+
 #: scripts/play_map.gd
 #: scripts/ui/shark_status.gd
 #, c-format

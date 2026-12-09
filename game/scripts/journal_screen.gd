@@ -1,8 +1,10 @@
 extends Control
-## Journal screen: every fish in the game, in fish.json order.
-## Caught fish show how many, the best quality, the biggest catch, the
-## average payoff (in balls), the first catch date, the region and a short
-## lore teaser with a "Read more" link to the series' website (see CLAUDE.md,
+## Journal screen: every fish in the game, in fish.json order, each with its
+## picture beside its name (issue #445; a dark silhouette until it's caught,
+## as in the fish pop-up). A caught fish shows its best quality as stars and
+## four tiles (Deovandski chose "C, tiles", #445): how many, the biggest, the
+## average payoff (in balls) and the day it was first caught; hold one for
+## the sentence. Then the region, and a short lore teaser with a "Read more" link to the series' website (see CLAUDE.md,
 ## "Nudge the lore"). Fish not caught yet show "???" and where they're seen.
 ## The Merchants page (issue #282) is the overview of Sinoi's hearts with
 ## every town's merchants and the free-ride odds there.
@@ -159,9 +161,21 @@ func _card(fish: Dictionary, e: Dictionary, names: Array) -> Control:
 	var sense := ""
 	if Skills.sensed(SaveManager.data).has(str(fish.id)):
 		sense = tr("Fish sense: %s") % Skills.describe(fish)
-	var name := Label.new()
-	name.add_theme_font_size_override("font_size", 9)
-	column.add_child(name)
+	# Its picture beside its name (issue #445), dark until it's caught.
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 4)
+	column.add_child(head)
+	var pic := TextureRect.new()
+	pic.texture = FishCatalog.art(str(fish.id), 32)
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	pic.custom_minimum_size = Vector2(32, 32)
+	if caught == 0:
+		pic.modulate = Color(0.16, 0.18, 0.3)
+	head.add_child(pic)
+	var name := UiParts.line("", 9, Color("ffd166"))   # a Line: shrinks, then wraps (issue #346)
+	name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	name.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	head.add_child(name)
 	if caught == 0:
 		name.text = "???"
 		name.add_theme_color_override("font_color", Color("6fa3c0"))
@@ -172,14 +186,37 @@ func _card(fish: Dictionary, e: Dictionary, names: Array) -> Control:
 	name.text = tr(str(fish.name))
 	name.add_theme_color_override("font_color", Color("ffd166"))
 	var quality := func(key: String) -> String: return tr(str(names[clampi(int(e.get(key, 0)), 0, names.size() - 1)]))
-	column.add_child(_line(tr("Caught: %d   Best: %s") % [caught, quality.call("best_quality")]))
-	column.add_child(_line(tr("Biggest: %.1f cm (%s)") % [float(e.get("biggest_cm", 0.0)), quality.call("biggest_quality")]))
-	var payoff := Money.text(tr("Average payoff: %s"), [roundi(Journal.average_pearls(e))], 7, Color("c9dbe4"))
-	payoff.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-	column.add_child(payoff)
-	column.add_child(_line(tr("First caught: %s") % str(e.get("first_caught_at", "")).left(10)))
+	var fish_name := tr(str(fish.name))
+	var best_line := tr("Caught: %d   Best: %s") % [caught, quality.call("best_quality")]
+	# The best quality as stars (Normal 0 to Prime 3), beside the name.
+	var stars := _stars(int(e.get("best_quality", 0)), names.size() - 1)
+	head.add_child(stars)
+	Explain.attach(stars, fish_name, best_line, HudIcons.icon("quality"))
+	# The tiles (issue #445, option C): an icon over its number; hold for the sentence.
+	var avg := roundi(Journal.average_pearls(e))
+	var day := Journal.first_day(SaveManager.data.get("catches", []), str(fish.id))
+	var first := VrakiDate.short(day) if day > 0 else str(e.get("first_caught_at", "")).left(10)
+	var first_long := VrakiDate.text(day) if day > 0 else first
+	var tiles := HBoxContainer.new()
+	tiles.add_theme_constant_override("separation", 2)
+	column.add_child(tiles)
+	tiles.add_child(_tile(HudIcons.icon("hook"), str(caught), {"title": fish_name, "text": best_line, "icon": HudIcons.icon("hook")}))
+	tiles.add_child(_tile(HudIcons.icon("ruler"), tr("%d cm") % roundi(float(e.get("biggest_cm", 0.0))),
+		{"title": fish_name, "text": tr("Biggest: %.1f cm (%s)") % [float(e.get("biggest_cm", 0.0)), quality.call("biggest_quality")], "icon": HudIcons.icon("ruler")}))
+	tiles.add_child(_tile(Money.icon("pearl", 9), str(avg), {"title": fish_name, "money": [tr("Average payoff: %s"), [avg]], "icon": Money.icon("pearl", 9)}))
+	tiles.add_child(_tile(HudIcons.icon("calendar"), first, {"title": fish_name, "text": tr("First caught: %s") % first_long, "icon": HudIcons.icon("calendar")}))
 	if region != "":
-		column.add_child(_line(tr("Region: %s") % tr(region)))
+		var where := HBoxContainer.new()
+		where.add_theme_constant_override("separation", 2)
+		var pin := TextureRect.new()
+		pin.texture = HudIcons.icon("pin")
+		pin.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+		pin.custom_minimum_size = Vector2(9, 9)
+		where.add_child(pin)
+		where.add_child(_line(tr(region), Color("9fc3d6")))
+		where.mouse_filter = Control.MOUSE_FILTER_STOP
+		Explain.attach(where, fish_name, tr("Region: %s") % tr(region), HudIcons.icon("pin"))
+		column.add_child(where)
 	# Another name people use for it (the Dock Sanbi's "Rock Sanbi", issue #268).
 	if str(fish.get("aka", "")) != "":
 		column.add_child(_line(tr("Also called: %s") % tr(str(fish.aka))))
@@ -195,6 +232,53 @@ func _card(fish: Dictionary, e: Dictionary, names: Array) -> Control:
 			more.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 			column.add_child(more)
 	return panel
+
+
+## `best` of `top` stars, lit (the best quality: Normal 0 to Prime 3).
+static func _stars(best: int, top: int) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 0)
+	row.mouse_filter = Control.MOUSE_FILTER_STOP
+	for i in top:
+		var star := TextureRect.new()
+		star.texture = HudIcons.icon("quality")
+		star.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+		star.custom_minimum_size = Vector2(9, 9)
+		star.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		if i >= best:
+			star.modulate = Color(0.25, 0.3, 0.45)
+		row.add_child(star)
+	return row
+
+
+## A tile (issue #445): `icon` over `value`, sharing the row with the others;
+## holding it explains it (`info`, as ExplainDialog takes it).
+func _tile(icon: Texture2D, value: String, info: Dictionary) -> Control:
+	var tile := PanelContainer.new()
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("0d1b2a")
+	style.set_corner_radius_all(2)
+	style.set_content_margin_all(2)
+	tile.add_theme_stylebox_override("panel", style)
+	tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tile.mouse_filter = Control.MOUSE_FILTER_STOP
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 1)
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tile.add_child(v)
+	var pic := TextureRect.new()
+	pic.texture = icon
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	pic.custom_minimum_size = Vector2(9, 9)
+	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(pic)
+	var label := UiParts.small_label(Color("eef6fa"))
+	label.text = value
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(label)
+	Explain.attach(tile, func() -> Dictionary: return info)
+	return tile
 
 
 ## A Line, or with `wrap` a Paragraph (the lore teaser), issue #346.

@@ -43,6 +43,18 @@ static func rebuild(catches: Array) -> Dictionary:
 	return journal
 
 
+## The game day `fish` was first caught on, from the catch log, or -1 when
+## the log doesn't say (issue #445: the journal's tile shows it as a Vraki date).
+static func first_day(catches: Array, fish: String) -> int:
+	var first := -1
+	for c in catches:
+		if typeof(c) == TYPE_DICTIONARY and str(c.get("fish", "")) == fish and c.has("day"):
+			var d := int(c.day)
+			if first < 0 or d < first:
+				first = d
+	return first
+
+
 ## Average pearls per catch for one entry.
 static func average_pearls(entry: Dictionary) -> float:
 	var caught := int(entry.get("caught", 0))
