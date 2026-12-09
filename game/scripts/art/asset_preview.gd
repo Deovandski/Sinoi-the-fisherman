@@ -200,5 +200,6 @@ static var _textures := {}
 
 func _tex(path: String) -> Texture2D:
 	if not _textures.has(path):
-		_textures[path] = load(path) as Texture2D if ResourceLoader.exists(path) else null
+		var hers := Art.find(path)   # the illustrator's version first (issue #433)
+		_textures[path] = load(hers) as Texture2D if ResourceLoader.exists(hers) else null
 	return _textures[path]

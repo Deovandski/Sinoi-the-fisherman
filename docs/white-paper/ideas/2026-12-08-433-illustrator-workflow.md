@@ -1,0 +1,9 @@
+# #433: The illustrator's workflow
+
+| Date | Idea | From | Status | Why | Where |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-08 | The illustrator (MorningSaph) branches off, changes art and sends a PR labelled "Illustrator"; merged, her assets show Illustrator WIP; Deo's own PR marks them done; she can send new WIP versions until then | Deovandski (#433) | Done | Deo: "setup a workflow for MorningSaph to be able to branch off, change art assets, then merge back in with a PR" | `docs/art/ILLUSTRATOR-WORKFLOW.md`, CLAUDE.md "Illustrator workflow" |
+| 2026-12-08 | Her art goes in game/assets/illustrations/, and the game prefers it over the placeholder | Deovandski (#433 comment: "From a game standpoint when compiling prefer the Illustrator version if it exists over the placeholder") | Done | Her art drops in with no code change, and the placeholder stays as the fallback | `Art.find()` (`scripts/art/art.gd`) |
+| 2026-12-08 | A merged illustration lights Illustrator WIP by itself (from the file being there), with no bot committing to main | Claude (#433) | Done | Deo wanted the tags to update on merge; working it out from the files needs no automation that writes to main *(inferred)* | `AssetStatus.state()` |
+| 2026-12-08 | A skill file for the illustrator's AI: move and name her files, check them against the brief, open the PR, and never touch the art itself | Deovandski (#433: "a Claude rule, or a skill file or something that allows the illustrator to use Claude or other AIs to interact with the repo") | Done | Deo's call | `.claude/skills/illustrator/SKILL.md` |
+| 2026-12-08 | The label comes from a workflow that only reads the PR's file names (pull_request_target, no checkout); an outside PR that also touches other files gets needs-deo-interview | Claude (#433) | Done | Labelling a fork's PR needs pull_request_target, which is safe only without checking out the PR's code *(inferred)* | `.github/workflows/illustrator.yml` |

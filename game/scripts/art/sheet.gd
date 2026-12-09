@@ -26,6 +26,7 @@ var size := Vector2.ZERO              # one frame
 
 ## `path` without extension: reads path.json and path.png. Cached.
 static func open(path: String) -> Sheet:
+	path = Art.find(path)   # the illustrator's sheet first (issue #433)
 	if _cache.has(path):
 		return _cache[path]
 	var sheet := Sheet.new()

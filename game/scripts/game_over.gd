@@ -26,6 +26,7 @@ func _ready() -> void:
 	var play: Dictionary = data.get("play", {})
 	column.add_child(_label(tr("Game over"), 16, Color("e43b44")))
 	var art := "res://assets/placeholder/taken/letter_drawing.png"
+	art = Art.find(art)   # the illustrator's drawing first (issue #433)
 	if ResourceLoader.exists(art):
 		var paper := PanelContainer.new()
 		var style := StyleBoxFlat.new()

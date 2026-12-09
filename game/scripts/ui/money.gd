@@ -68,7 +68,7 @@ static func icon(ball: String, px := ICON) -> Texture2D:
 	var key := "%s_%d" % [ball, px]
 	if not _textures.has(key):
 		var tex: Texture2D = null
-		for folder in ["res://assets/ui/", "res://assets/placeholder/ui/"]:
+		for folder in ["res://assets/illustrations/ui/", "res://assets/ui/", "res://assets/placeholder/ui/"]:
 			var path := "%sball_%s_%d.png" % [folder, ball, px]
 			if ResourceLoader.exists(path):
 				tex = load(path)

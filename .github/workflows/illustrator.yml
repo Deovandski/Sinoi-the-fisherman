@@ -1,0 +1,37 @@
+name: Illustrator
+# Illustrator PRs (issue #433): a pull request that adds or changes art in
+# game/assets/illustrations/ gets the "Illustrator" label. One from someone
+# other than Deovandski that also touches anything else gets
+# "needs-deo-interview" (CLAUDE.md, "Outside contributions").
+# It never checks out or runs the PR's files: it only reads the list of
+# changed file names through the GitHub API.
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  pull-requests: write
+  issues: write
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Label illustration PRs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: |
+          files=$(gh api --paginate "repos/$REPO/pulls/$PR/files" --jq '.[].filename')
+          art=$(printf '%s\n' "$files" | grep -c '^game/assets/illustrations/' || true)
+          other=$(printf '%s\n' "$files" | grep -v '^game/assets/illustrations/' | grep -c . || true)
+          echo "illustration files: $art, other files: $other"
+          if [ "$art" -gt 0 ]; then
+            gh api -X POST "repos/$REPO/issues/$PR/labels" -f "labels[]=Illustrator" >/dev/null
+          fi
+          if [ "$art" -gt 0 ] && [ "$other" -gt 0 ] && [ "$AUTHOR" != "Deovandski" ]; then
+            gh api -X POST "repos/$REPO/issues/$PR/labels" -f "labels[]=needs-deo-interview" >/dev/null
+            echo "::warning::This illustration PR also changes files outside game/assets/illustrations/: flagged for Deo."
+          fi

@@ -79,7 +79,7 @@ var last_drag_ms := -100000
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	clip_contents = true
-	texture = load(ART)
+	texture = Art.tex(ART)
 	resized.connect(_clamp)
 
 

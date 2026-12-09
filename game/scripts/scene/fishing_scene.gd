@@ -104,22 +104,22 @@ func set_spot(id: String) -> void:
 	var seasonal := "%s_%s" % [art, season] if season != "" and season != "summer" else art
 	for layer in ["sky", "clouds", "far", "near", "fg"]:
 		for base in [seasonal, art]:
-			var path := "%s_%s.png" % [base, layer]
+			var path := Art.find("%s_%s.png" % [base, layer])
 			if ResourceLoader.exists(path):
 				_layers[layer] = load(path)
 				break
 	_water = Sheet.open((seasonal if FileAccess.file_exists(seasonal + "_water.json") else art) + "_water")
-	_info = _read_json(art + ".json")
+	_info = _read_json(Art.find(art + ".json"))
 	if _layers.has("sky"):
 		_sky_top = (_layers.sky as Texture2D).get_image().get_pixel(0, 0)
 	_boat.clear()
 	var b := SpotCatalog.boat(str(s.get("boat", "shore")))
 	var boat_art := str(b.get("art", ""))
 	if boat_art != "":
-		var meta := _read_json(boat_art + ".json")
+		var meta := _read_json(Art.find(boat_art + ".json"))
 		_boat = {
-			"back": load(boat_art + "_back.png"),
-			"front": load(boat_art + "_front.png"),
+			"back": Art.tex(boat_art + "_back.png"),
+			"front": Art.tex(boat_art + "_front.png"),
 			"stand": Vector2(float(meta.get("stand", {}).get("x", 0)), float(meta.get("stand", {}).get("y", 0))),
 		}
 	spot_changed.emit(spot_id)

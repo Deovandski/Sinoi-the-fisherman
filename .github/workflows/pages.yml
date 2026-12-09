@@ -69,6 +69,7 @@ jobs:
           ~/godot/godot --headless --path game -s res://tests/test_fish_popup.gd
           ~/godot/godot --headless --path game -s res://tests/test_notice_chips.gd
           ~/godot/godot --headless --path game -s res://tests/test_game_status.gd
+          ~/godot/godot --headless --path game -s res://tests/test_illustrations.gd
           ~/godot/godot --headless --path game -s res://tests/test_assets.gd
           ~/godot/godot --headless --path game -s res://tests/test_intro.gd
           ~/godot/godot --headless --path game -s res://tests/test_trips.gd

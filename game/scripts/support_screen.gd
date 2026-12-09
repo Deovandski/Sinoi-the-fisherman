@@ -79,7 +79,7 @@ func _ready() -> void:
 ## A picture cut to 16:9 (`at`: where the cut sits, 0 the top, 1 the bottom),
 ## PICTURE_SHARE of the column wide, in the middle, drawn smooth.
 func _picture(path: String, alt: String, at: float) -> TextureRect:
-	var source: Texture2D = load(path)
+	var source: Texture2D = load(Art.find(path))
 	var w := float(source.get_width())
 	var h := minf(float(source.get_height()), roundf(w * 9.0 / 16.0))
 	var cut := AtlasTexture.new()

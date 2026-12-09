@@ -138,7 +138,7 @@ func _words(text: String, font_size: int, color: Color) -> Label:
 ## as on Support us).
 func _picture(path: String, alt: String) -> TextureRect:
 	var pic := TextureRect.new()
-	pic.texture = load(path)
+	pic.texture = load(Art.find(path))
 	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	pic.resized.connect(func():

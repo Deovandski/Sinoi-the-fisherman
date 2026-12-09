@@ -198,6 +198,7 @@ game/assets/ui/             ← panels, buttons, icons, fonts
 game/assets/fx/             ← splash, ripple, sparkle
 game/assets/store/          ← app icon, store graphics
 game/assets/placeholder/    ← mock art (tools/mock_art.py), same names and sizes; replaced by the final art before release
+game/assets/illustrations/  ← your art (issue #433): the same path and name as its placeholder; the game uses it first. See docs/art/ILLUSTRATOR-WORKFLOW.md
 ```
 
 **What Godot does on its side** (already set; listed so you know why art looks the way it does)
