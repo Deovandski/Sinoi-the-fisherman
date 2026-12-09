@@ -244,6 +244,15 @@ func line_target() -> Vector2:
 
 
 const SEASON_SHADER := "res://shaders/season_box.gdshader"
+## The season shader is the game's only custom shader. Under it, each kind of
+## drawing (rectangles, lines, circles, polygons, text, pictures) is compiled
+## the first time it's used, and mid-fight that froze a frame and the notes
+## jumped (issue #447). So the first time a mini-game shows in a session, one
+## of each kind is drawn outside the box (its clipping hides them) for
+## WARM_UP_MS, while the card is up: long enough for the compiled versions to
+## take over before play.
+const WARM_UP_MS := 1500
+static var _warm_since := -1   # when the warm-up started (msec), -1 not yet
 ## The box's water (behind every mode); the season shader recolours it.
 const BOX_WATER := Color("16324a")
 
@@ -551,6 +560,35 @@ func _draw_box() -> void:
 		border = Color("ffd166")
 		_view.draw_rect(rect, Color(1, 0.82, 0.4, 0.3 if blink else 0.1))
 	_view.draw_rect(rect.grow(-(line - 1.0) / 2.0), border, false, line)
+	if mode != null and _view.material != null:
+		_warm_up()
+
+
+## One of each kind of drawing the modes use, fully opaque and half see-through
+## (sharp subpixel text needs full alpha, so the two are drawn differently),
+## outside the box where it's never seen, for the session's first WARM_UP_MS
+## with a mini-game on (issue #447).
+func _warm_up() -> void:
+	var now := Time.get_ticks_msec()
+	if _warm_since < 0:
+		_warm_since = now
+	if now - _warm_since > WARM_UP_MS:
+		return
+	var at := Vector2(-200, -200)
+	for ink: Color in [FightMode.GREEN, Color(FightMode.GOLD, 0.5)]:
+		_view.draw_rect(Rect2(at, Vector2(4, 4)), ink)
+		_view.draw_rect(Rect2(at, Vector2(6, 6)), ink, false, 1.0)
+		_view.draw_line(at, at + Vector2(6, 0), ink, 1.0)
+		_view.draw_line(at, at + Vector2(6, 4), ink, 3.0)
+		_view.draw_polyline(PackedVector2Array([at, at + Vector2(4, 2), at + Vector2(6, 6)]), ink, 1.0)
+		_view.draw_polyline(PackedVector2Array([at, at + Vector2(4, 2), at + Vector2(6, 6)]), ink, 3.0)
+		_view.draw_circle(at, 4.0, ink)
+		FightMode.ring(_view, at, 6.0, ink, 1.0)
+		FightMode.ring(_view, at, 6.0, ink, 2.0)
+		_view.draw_colored_polygon(PackedVector2Array([at, at + Vector2(6, 0), at + Vector2(2, 6)]), ink)
+		_view.draw_texture(HudIcons.icon("hook"), at, ink)
+		_view.draw_texture_rect(HudIcons.icon("hook"), Rect2(at, Vector2(18, 18)), false, ink)
+		FightMode.text(_view, at, tr("Perfect"), ink)
 
 
 ## The fingers on the pad, left to right, whichever touched first (issue
