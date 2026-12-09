@@ -536,7 +536,11 @@ func _on_choice(card: RoadEventCard, e: Dictionary, choice: Dictionary, i: int) 
 		var escape := LandGameRun.new()
 		add_child(escape)
 		escape.hold = FightStage.first_time_hold(_save, "land:" + str(choice.play))
-		escape.start(str(choice.play), tr(str(e.title)), -1.0, "", "", str(choice.get("hero", "")), Egua.escape_bonus(_save))
+		# Days without Steen make the road's games harder too (issue #435).
+		var level := -1.0
+		if Steen.difficulty(_save) > 0.0:
+			level = clampf(float(LandGames.rules(str(choice.play)).difficulty) + Steen.difficulty(_save), 0.0, 1.0)
+		escape.start(str(choice.play), tr(str(e.title)), level, "", "", str(choice.get("hero", "")), Egua.escape_bonus(_save))
 		escape.finished.connect(func(won: bool):
 			escape.queue_free()
 			card.visible = true

@@ -25,6 +25,9 @@ msgstr "グッドエンディングの3日前"
 msgid "3 days before the White Roundie festival"
 msgstr "ホワイトラウンディー祭りの3日前"
 
+msgid "7 bundles: a week"
+msgstr "7束：1週間分"
+
 #, c-format
 msgid "a %s %s"
 msgstr "%sの%s"
@@ -60,6 +63,9 @@ msgstr "魚をかじられた！"
 #. data/places.json: Endlessboil.water
 msgid "A boiling lake"
 msgstr "煮えたぎる湖"
+
+msgid "A bundle: 1 day"
+msgstr "1束：1日分"
 
 msgid "A bunk every night. An escort."
 msgstr "毎晩寝台つき。護衛つき。"
@@ -157,6 +163,9 @@ msgstr "新しいエグアを買うと、今のエグアを下取りに出せる
 
 msgid "A night at the road inn."
 msgstr "街道の宿屋での一夜。"
+
+msgid "A night before Steen withdrawal"
+msgstr "スティーン禁断症状の前夜"
 
 msgid "A night by the campfire."
 msgstr "たき火のそばの一夜。"
@@ -308,6 +317,10 @@ msgstr "村がお祭りをしている：食べ物はただ、音楽はにぎや
 #. data/fight_modes.json: leap_hold.hint
 msgid "A wave of current flows in. Hold anywhere to swim up, let go to sink: keep the fish inside the wave."
 msgstr "流れの波が入ってくる。どこかを押さえると上へ泳ぎ、離すと沈む：魚を波の中に保とう。"
+
+#. data/steen.json: stages.withdrawn.about (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
+msgid "A week without Steen: fights are far harder, he sleeps badly, and he haggles like a grump."
+msgstr "スティーンなしで一週間：ファイトがとても難しく、よく眠れず、値段交渉も不機嫌そのもの。"
 
 msgid "A White Roundie hauled itself onto the shore, all the way from Whiteland. It can't speak Vraki, but it eyes your backpack and points its snout at the sea."
 msgstr "ホワイトラウンディーがはるばるホワイトランドから岸に上がってきた。ヴラキ語は話せないが、バックパックを見つめ、鼻先を海に向ける。"
@@ -654,6 +667,10 @@ msgstr "たき火のそばで"
 msgid "Calendar"
 msgstr "カレンダー"
 
+#. data/steen.json: stages.calm.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
+msgid "Calm"
+msgstr "落ち着き"
+
 msgid "Campfire"
 msgstr "焚き火"
 
@@ -762,6 +779,10 @@ msgstr "*かみかみ* …う’じゃ’う’じゃ’い’る’"
 msgid "*chew* …mm’"
 msgstr "*かみかみ* …ん’"
 
+#. data/sinoi_lines.json: Sinoi mumbles (steen_out). It means: (chews) ...nothing to chew. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "*chew* …nothin’t’chew’"
+msgstr "*かみかみ* …噛’む’もん’ね’ぇ’"
+
 #. data/eguas.json: child.name (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Child Egua"
 msgstr "子どものエグア"
@@ -851,6 +872,10 @@ msgstr "巻け！"
 msgid "Cranking!"
 msgstr "巻いてる！"
 
+#. data/steen.json: stages.craving.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
+msgid "Craving"
+msgstr "渇望"
+
 #. data/road_events.json: crocus.title (an event on the road; kid friendly, plain words)
 msgid "Crocus in the reeds"
 msgstr "葦の中のクロッカス"
@@ -916,6 +941,11 @@ msgstr[0] "%d 日の遅れ。"
 msgid "%d day left."
 msgid_plural "%d days left."
 msgstr[0] "残り %d 日。"
+
+#, c-format
+msgid "%d day of Steen"
+msgid_plural "%d days of Steen"
+msgstr[0] "スティーン%d日分"
 
 #, c-format
 msgid "%d day to go."
@@ -1085,6 +1115,10 @@ msgstr "昼も夜も"
 
 msgid "Day fishing"
 msgstr "昼の釣り"
+
+#. data/steen.json: stages.itchy.about (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
+msgid "Days without Steen: fights are harder."
+msgstr "スティーンなしの日々：ファイトが難しくなる。"
 
 msgid "Deal"
 msgstr "取引"
@@ -1848,10 +1882,22 @@ msgstr "ハッシュ・サンビ"
 msgid "Have %s/%d"
 msgstr "%s/%d 所持"
 
+#. data/steen.json: stages.craving.about (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
+msgid "He can't stop thinking about Steen: fights are much harder, and he sleeps badly."
+msgstr "スティーンのことしか考えられない：ファイトがかなり難しくなり、よく眠れない。"
+
 #, c-format
 msgid "He fished for %d day."
 msgid_plural "He fished for %d days."
 msgstr[0] "彼は %d 日釣りをした。"
+
+msgid "He has no Steen left: buy some at a market."
+msgstr "スティーンがもうない：市場で買おう。"
+
+#, c-format
+msgid "He has Steen for %d more day."
+msgid_plural "He has Steen for %d more days."
+msgstr[0] "スティーンはあと%d日分。"
 
 msgid "He hasn't met this loan shark."
 msgstr "この高利貸しにはまだ会っていない。"
@@ -2062,6 +2108,10 @@ msgstr "ゆるんできた"
 
 msgid "Itanema and the endings"
 msgstr "イタネマとエンディング"
+
+#. data/steen.json: stages.itchy.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
+msgid "Itchy"
+msgstr "ムズムズ"
 
 #. data/roundies.json: old_sigil.about
 msgid "Its logograms say it was made before 987 A.G. Some people collect these."
@@ -2471,6 +2521,10 @@ msgstr "「パールが要るのか？質問なし、分け前なし。血で署
 msgid "Needs work"
 msgstr "要修正"
 
+#. data/sinoi_lines.json: Sinoi mumbles (steen_itchy). It means: I need my Steen. Now. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Nee’ma’Steen’. NOW’"
+msgstr "スティ’ーン’よこ’せ’。今’す’ぐ’"
+
 #. data/fight_modes.json: net_sweep.name
 msgid "Net Sweep"
 msgstr "ネットスイープ"
@@ -2549,6 +2603,10 @@ msgstr "古いのを戻す場所がない"
 
 msgid "No room to turn it here"
 msgstr "ここでは回せない"
+
+#. data/steen.json: stages.missing.about (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
+msgid "No Steen today. He grumbles, but it does nothing yet."
+msgstr "今日はスティーンなし。ぶつぶつ言うが、まだ影響はない。"
 
 msgid "No way there from here."
 msgstr "ここからは行けない。"
@@ -2695,6 +2753,11 @@ msgstr "徒歩なので、ここで二晩泊まる。"
 msgid "On foot: no fare, but every other circle takes an extra night, and trouble finds him more often."
 msgstr "徒歩：運賃なし。ただし二つ進むごとに一泊増え、トラブルにも遭いやすい。"
 
+#, c-format
+msgid "On the counter: %d bundle. Tap to take them back."
+msgid_plural "On the counter: %d bundles. Tap to take them back."
+msgstr[0] "カウンターに%d束。タップで戻す。"
+
 msgid "On the road"
 msgstr "道中"
 
@@ -2749,6 +2812,10 @@ msgstr "痛っ！トゲだ！"
 
 msgid "Out of energy"
 msgstr "体力切れ"
+
+#. data/steen.json: stages.missing.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
+msgid "Out of Steen"
+msgstr "スティーン切れ"
 
 #, c-format
 msgid "Out of time! %s got away%s"
@@ -2975,6 +3042,10 @@ msgstr "品質"
 #. data/gear.json: tackle_quality_bobber.name
 msgid "Quality bobber"
 msgstr "上物ウキ"
+
+#. data/sinoi_lines.json: Sinoi mumbles (steen_itchy). It means: Quit wiggling, you fish! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Quit’wigglin’, ya’fis’!"
+msgstr "じた’ばた’すん’な’、魚’！"
 
 #. data/weather.json: weather rain
 msgid "Rain"
@@ -3461,6 +3532,10 @@ msgstr "スマホを振ってメーターをためる：強く振るほど早く
 msgid "Shake!"
 msgstr "振れ！"
 
+#. data/sinoi_lines.json: Sinoi mumbles (steen_bad). It means: (shakes) ...can't hold the rod. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "*shakes* …can’hol’da’rod’"
+msgstr "*ぶるぶる* …竿’持’て’ね’ぇ’"
+
 msgid "Share"
 msgstr "シェア"
 
@@ -3486,12 +3561,27 @@ msgstr "シノイは字が書けないので、お願いの絵を描いて、ど
 msgid "Sinoi carries on."
 msgstr "シノイは先へ進む。"
 
+#. data/steen.json: stages.calm.about (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
+msgid "Sinoi chewed his Steen this morning."
+msgstr "シノイは今朝スティーンを噛んだ。"
+
+msgid "Sinoi chews a bundle of Steen every morning by himself. Without it he gets worse each day: harder fights, bad sleep, then poor prices. It costs more the farther a market is from Sanbi."
+msgstr "シノイは毎朝ひとりでスティーンを1束噛む。ないと日に日に悪くなる：ファイトが難しくなり、眠れなくなり、やがて買い叩かれる。サンビから遠い市場ほど高い。"
+
 #. data/land_games.json: dodge_the_herd.hint (how to play it)
 msgid "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log, down to duck under a branch. Grab the bubbles for a boost."
 msgstr "シノイが駆け抜ける。左右にスワイプしてレーンを変え、上で丸太を跳び、下で枝の下をくぐる。泡を取るとスピードアップ。"
 
 msgid "Sinoi had already paid him."
 msgstr "シノイはもう返していた。"
+
+msgid "Sinoi has gone 6 days without Steen and has none left. One more night and he's withdrawn; buy some at the market to bring him back."
+msgstr "シノイはスティーンなしで6日、もう1本も残っていない。あと一晩で禁断症状に。市場で買えば元に戻る。"
+
+#, c-format
+msgid "Sinoi has Steen for %d day."
+msgid_plural "Sinoi has Steen for %d days."
+msgstr[0] "シノイのスティーンはあと%d日分。"
 
 #, c-format
 msgid "Sinoi heads on to %s."
@@ -3746,9 +3836,22 @@ msgstr "じっ’と’し’て’ろ’！"
 msgid "Steady"
 msgstr "一定に"
 
+msgid "Steen"
+msgstr "スティーン"
+
+msgid "Steen comes from around Sanbi: the farther away, the more the road adds to its price. Sinoi chews a bundle every morning."
+msgstr "スティーンはサンビの周りから来る：遠いほど運び賃が値段に上乗せされる。シノイは毎朝1束噛む。"
+
+msgid "Steen grows wild around Sanbi, so it's cheapest here. Sinoi chews a bundle every morning."
+msgstr "スティーンはサンビの周りに自生しているので、ここが一番安い。シノイは毎朝1束噛む。"
+
 #. data/roundies.json: steen_stick.name
 msgid "Steen stick"
 msgstr "スティーンの茎"
+
+#. data/sinoi_lines.json: Sinoi mumbles (steen_bad). It means: Steen! A single ball's worth of Steen! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "STEEN’! SIN’BAL’O’STEEN’!"
+msgstr "スティーン’！ボ’ー’ル’いっ’こ’分’の’スティーン’！"
 
 #. data/road_events.json: sea_fog: a choice (a button)
 msgid "Steer through it!"
@@ -4448,6 +4551,10 @@ msgstr "今夜シノイはどこで寝る？"
 msgid "Where: %s"
 msgstr "場所：%s"
 
+#. data/sinoi_lines.json: Sinoi mumbles (steen_out). It means: Where's my Steen... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Wher’s’ma’Steen’…"
+msgstr "オ’レ’の’スティ’ーン’ど’こ’…"
+
 #, c-format
 msgid "While Sinoi owes Forway, Forway takes %d%% of everything he sells, and it pays off the loan. The bar shows how much is paid. With something on the counter, the green part is what selling it would pay off."
 msgstr "シノイがフォーウェイに借金している間、売ったものの %d%% をフォーウェイが取り、それが返済になる。バーは返した分を示す。カウンターに何か載っていると、緑の部分はそれを売れば返せる額。"
@@ -4516,6 +4623,10 @@ msgstr "冬"
 
 msgid "With it"
 msgstr "付けると"
+
+#. data/steen.json: stages.withdrawn.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
+msgid "Withdrawn"
+msgstr "禁断症状"
 
 msgid "Wizard Deo Solutions"
 msgstr "Wizard Deo Solutions"

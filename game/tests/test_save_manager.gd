@@ -141,10 +141,22 @@ func _init() -> void:
 	sm.free()
 	other.free()
 	reloaded.free()
+	_steen_habit()
 
 	if _failures == 0:
 		print("All SaveManager tests passed.")
 	quit(1 if _failures > 0 else 0)
+
+
+## Version 43 (issue #435): Sinoi's Steen habit. An older save gets a fresh
+## one (no migrations before 1.0); a current one keeps its days without.
+func _steen_habit() -> void:
+	var v42: Node = SaveManagerScript.new()
+	_check(SaveManagerScript.VERSION >= 43 and v42.apply_json('{"format": "sinoi-save", "version": 42, "pearls": 5, "play": {"day": 40}}').ok and Steen.without(v42.data) == 0 and Steen.sticks(v42.data) > 0, "an older save starts with a fresh Steen habit")
+	var v43: Node = SaveManagerScript.new()
+	_check(v43.apply_json('{"format": "sinoi-save", "version": 43, "pearls": 5, "play": {"steen": {"sticks": 2, "without": 5}}}').ok and Steen.sticks(v43.data) == 2 and Steen.without(v43.data) == 5, "the Steen habit is kept")
+	v42.free()
+	v43.free()
 
 
 func _check(condition: bool, label: String) -> void:

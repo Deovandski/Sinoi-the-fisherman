@@ -39,6 +39,7 @@ const COLOURS := {
 	"Z": Color("181425"),   # outline / door
 	"o": Color("f77622"),   # orange arch
 	"e": Color("63c74d"),   # green arch
+	"l": Color("265c42"),   # Steen stem, shade
 	"p": Color("f6757a"),   # iridescent pink
 	"c": Color("4b4c3f"),   # Cruro scales
 	"C": Color("dcd7c3"),   # Cruro belly, teeth
@@ -651,6 +652,18 @@ const PLACES := {
 		".ZbbbbbZ.",
 		"..ZZZZZ..",
 		".........",
+	],
+	# Sinoi's Steen (issue #435): a bundle of green stems tied with string.
+	"steen": [
+		"......ee.",
+		".....eel.",
+		"..e.eel..",
+		"..eeel.e.",
+		"...SSSel.",
+		"..eeSel..",
+		".eel.l...",
+		"eel......",
+		"el.......",
 	],
 	# The notice on the market's button when it buys Hash fish.
 	"notice": [

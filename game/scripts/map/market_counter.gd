@@ -23,6 +23,8 @@ extends RefCounted
 
 const ROWS := 4
 const GEAR_TABS := ["rods", "reels", "tackle", "camps"]
+## The most bundles of Steen one deal buys: a month's worth (issue #435).
+const STEEN_MAX := 30
 
 var save: Dictionary
 var place := ""
@@ -37,6 +39,8 @@ var bag_id := ""
 var trinkets := {}
 ## The Egua picked to buy ("" for none), or "sell" to sell his.
 var egua := ""
+## Bundles of Steen to buy (issue #435).
+var steen := 0
 
 var _start_size := Vector2i(9, 9)
 
@@ -182,7 +186,18 @@ func cost() -> int:
 	if bag_id != "":
 		total += int(Bags.entry(bag_id).get("pearls", 0))
 	total += maxi(egua_cost(), 0)
+	total += steen_cost()
 	return total
+
+
+## The bundles of Steen on the counter, at this market's price (issue #435).
+func steen_cost() -> int:
+	return steen * Steen.price(place)
+
+
+## `n` more bundles of Steen on the counter (negative takes some back).
+func pick_steen(n: int) -> void:
+	steen = clampi(steen + n, 0, STEEN_MAX)
 
 
 ## What Sinoi keeps of the sales (Forway takes its share while he owes it,
@@ -480,6 +495,7 @@ func deal() -> Dictionary:
 		save.play.egua = {}
 	elif egua != "":
 		save.play.egua = {"kind": egua}
+	Steen.add(save, steen)
 	for p in mine.pieces:
 		p.erase("for_sale")
 		p.erase("replaced")
@@ -489,6 +505,7 @@ func deal() -> Dictionary:
 	bag_id = ""
 	trinkets = {}
 	egua = ""
+	steen = 0
 	_start_size = mine.size
 	_stock()
 	return out

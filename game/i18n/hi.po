@@ -25,6 +25,9 @@ msgstr "अच्छे अंत से 3 दिन पहले"
 msgid "3 days before the White Roundie festival"
 msgstr "व्हाइट राउंडी मेले से 3 दिन पहले"
 
+msgid "7 bundles: a week"
+msgstr "7 गट्ठर: एक हफ़्ता"
+
 #, c-format
 msgid "a %s %s"
 msgstr "एक %s %s"
@@ -60,6 +63,9 @@ msgstr "आपकी मछली का एक टुकड़ा काट ल
 #. data/places.json: Endlessboil.water
 msgid "A boiling lake"
 msgstr "उबलती झील"
+
+msgid "A bundle: 1 day"
+msgstr "एक गट्ठर: 1 दिन"
 
 msgid "A bunk every night. An escort."
 msgstr "हर रात बर्थ। एक रक्षक।"
@@ -158,6 +164,9 @@ msgstr "नई एगुआ लेने पर पुरानी एगुआ 
 
 msgid "A night at the road inn."
 msgstr "रास्ते की सराय में एक रात।"
+
+msgid "A night before Steen withdrawal"
+msgstr "स्टीन की छटपटाहट से एक रात पहले"
 
 msgid "A night by the campfire."
 msgstr "अलाव के पास एक रात।"
@@ -309,6 +318,10 @@ msgstr "एक गाँव में जश्न है: मुफ़्त �
 #. data/fight_modes.json: leap_hold.hint
 msgid "A wave of current flows in. Hold anywhere to swim up, let go to sink: keep the fish inside the wave."
 msgstr "धारा की एक लहर आती है। ऊपर तैरने के लिए कहीं भी दबाए रखें, डूबने के लिए छोड़ें: मछली को लहर के अंदर रखें।"
+
+#. data/steen.json: stages.withdrawn.about (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
+msgid "A week without Steen: fights are far harder, he sleeps badly, and he haggles like a grump."
+msgstr "स्टीन के बिना एक हफ़्ता: लड़ाइयाँ बेहद कठिन हैं, नींद ख़राब आती है, और वह चिड़चिड़े की तरह मोलभाव करता है।"
 
 msgid "A White Roundie hauled itself onto the shore, all the way from Whiteland. It can't speak Vraki, but it eyes your backpack and points its snout at the sea."
 msgstr "एक व्हाइट राउंडी दूर व्हाइटलैंड से घिसटता हुआ किनारे पर आ गया है। वह व्राकी नहीं बोल सकता, पर आपके बैकपैक को घूरता है और थूथन से समुद्र की ओर इशारा करता है।"
@@ -657,6 +670,10 @@ msgstr "अलाव के पास"
 msgid "Calendar"
 msgstr "कैलेंडर"
 
+#. data/steen.json: stages.calm.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
+msgid "Calm"
+msgstr "शांत"
+
 msgid "Campfire"
 msgstr "अलाव"
 
@@ -765,6 +782,10 @@ msgstr "*चबाता है* …वहाँ’ढे’र’सा’र�
 msgid "*chew* …mm’"
 msgstr "*चबाता है* …हम्म’"
 
+#. data/sinoi_lines.json: Sinoi mumbles (steen_out). It means: (chews) ...nothing to chew. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "*chew* …nothin’t’chew’"
+msgstr "*चबाता है* …चबा’ने’को’कुछ’नईं’"
+
 #. data/eguas.json: child.name (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Child Egua"
 msgstr "बच्ची एगुआ"
@@ -854,6 +875,10 @@ msgstr "घुमाओ!"
 msgid "Cranking!"
 msgstr "घुमा रहे हैं!"
 
+#. data/steen.json: stages.craving.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
+msgid "Craving"
+msgstr "तलब"
+
 #. data/road_events.json: crocus.title (an event on the road; kid friendly, plain words)
 msgid "Crocus in the reeds"
 msgstr "सरकंडों में क्रोकस"
@@ -924,6 +949,12 @@ msgid "%d day left."
 msgid_plural "%d days left."
 msgstr[0] "%d दिन बाक़ी।"
 msgstr[1] "%d दिन बाक़ी।"
+
+#, c-format
+msgid "%d day of Steen"
+msgid_plural "%d days of Steen"
+msgstr[0] "%d दिन का स्टीन"
+msgstr[1] "%d दिन का स्टीन"
 
 #, c-format
 msgid "%d day to go."
@@ -1110,6 +1141,10 @@ msgstr "दिन और रात"
 
 msgid "Day fishing"
 msgstr "दिन में मछली पकड़ना"
+
+#. data/steen.json: stages.itchy.about (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
+msgid "Days without Steen: fights are harder."
+msgstr "स्टीन के बिना कई दिन: लड़ाइयाँ कठिन हैं।"
 
 msgid "Deal"
 msgstr "सौदा"
@@ -1878,11 +1913,24 @@ msgstr "हैश सनबी"
 msgid "Have %s/%d"
 msgstr "पास %s/%d"
 
+#. data/steen.json: stages.craving.about (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
+msgid "He can't stop thinking about Steen: fights are much harder, and he sleeps badly."
+msgstr "वह स्टीन के सिवा कुछ नहीं सोच पाता: लड़ाइयाँ बहुत कठिन हैं, और नींद ख़राब आती है।"
+
 #, c-format
 msgid "He fished for %d day."
 msgid_plural "He fished for %d days."
 msgstr[0] "उसने %d दिन मछली पकड़ी।"
 msgstr[1] "उसने %d दिन मछली पकड़ी।"
+
+msgid "He has no Steen left: buy some at a market."
+msgstr "उसके पास स्टीन नहीं बचा: बाज़ार से कुछ ख़रीदें।"
+
+#, c-format
+msgid "He has Steen for %d more day."
+msgid_plural "He has Steen for %d more days."
+msgstr[0] "उसके पास %d और दिन का स्टीन है।"
+msgstr[1] "उसके पास %d और दिन का स्टीन है।"
 
 msgid "He hasn't met this loan shark."
 msgstr "वह अभी इस सूदख़ोर से नहीं मिला है।"
@@ -2094,6 +2142,10 @@ msgstr "ढीली हो रही है"
 
 msgid "Itanema and the endings"
 msgstr "इटानेमा और अंत"
+
+#. data/steen.json: stages.itchy.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
+msgid "Itchy"
+msgstr "बेचैन"
 
 #. data/roundies.json: old_sigil.about
 msgid "Its logograms say it was made before 987 A.G. Some people collect these."
@@ -2505,6 +2557,10 @@ msgstr "\"पर्ल चाहिए? कोई सवाल नहीं, क
 msgid "Needs work"
 msgstr "काम बाकी"
 
+#. data/sinoi_lines.json: Sinoi mumbles (steen_itchy). It means: I need my Steen. Now. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Nee’ma’Steen’. NOW’"
+msgstr "स्टी’न’चा’हिए’। अ’भी’"
+
 #. data/fight_modes.json: net_sweep.name
 msgid "Net Sweep"
 msgstr "जाल का झाड़ू"
@@ -2583,6 +2639,10 @@ msgstr "पुराना वापस रखने की जगह नही�
 
 msgid "No room to turn it here"
 msgstr "यहाँ घुमाने की जगह नहीं"
+
+#. data/steen.json: stages.missing.about (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
+msgid "No Steen today. He grumbles, but it does nothing yet."
+msgstr "आज स्टीन नहीं। वह बड़बड़ाता है, पर अभी कोई असर नहीं।"
 
 msgid "No way there from here."
 msgstr "यहाँ से वहाँ कोई रास्ता नहीं।"
@@ -2730,6 +2790,12 @@ msgstr "पैदल होने से वह यहाँ दो राते
 msgid "On foot: no fare, but every other circle takes an extra night, and trouble finds him more often."
 msgstr "पैदल: कोई किराया नहीं, पर हर दूसरा घेरा एक रात ज़्यादा लेता है, और मुसीबत उसे ज़्यादा मिलती है।"
 
+#, c-format
+msgid "On the counter: %d bundle. Tap to take them back."
+msgid_plural "On the counter: %d bundles. Tap to take them back."
+msgstr[0] "काउंटर पर: %d गट्ठर। वापस लेने के लिए टैप करें।"
+msgstr[1] "काउंटर पर: %d गट्ठर। वापस लेने के लिए टैप करें।"
+
 msgid "On the road"
 msgstr "रास्ते में"
 
@@ -2784,6 +2850,10 @@ msgstr "आह! काँटे!"
 
 msgid "Out of energy"
 msgstr "ऊर्जा ख़त्म"
+
+#. data/steen.json: stages.missing.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
+msgid "Out of Steen"
+msgstr "स्टीन ख़त्म"
 
 #, c-format
 msgid "Out of time! %s got away%s"
@@ -3011,6 +3081,10 @@ msgstr "गुणवत्ता"
 #. data/gear.json: tackle_quality_bobber.name
 msgid "Quality bobber"
 msgstr "क्वालिटी बॉबर"
+
+#. data/sinoi_lines.json: Sinoi mumbles (steen_itchy). It means: Quit wiggling, you fish! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Quit’wigglin’, ya’fis’!"
+msgstr "हिल’ना’बंद’कर’, म’छली’!"
 
 #. data/weather.json: weather rain
 msgid "Rain"
@@ -3498,6 +3572,10 @@ msgstr "मीटर भरने के लिए फ़ोन हिलाए�
 msgid "Shake!"
 msgstr "हिलाएँ!"
 
+#. data/sinoi_lines.json: Sinoi mumbles (steen_bad). It means: (shakes) ...can't hold the rod. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "*shakes* …can’hol’da’rod’"
+msgstr "*काँपता है* …छड़ी’पकड़’ी’नईं’जाती’"
+
 msgid "Share"
 msgstr "शेयर करें"
 
@@ -3523,12 +3601,28 @@ msgstr "सिनोई लिख नहीं सकता, इसलिए व
 msgid "Sinoi carries on."
 msgstr "सिनोई आगे बढ़ता है।"
 
+#. data/steen.json: stages.calm.about (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
+msgid "Sinoi chewed his Steen this morning."
+msgstr "सिनोई ने आज सुबह अपना स्टीन चबाया।"
+
+msgid "Sinoi chews a bundle of Steen every morning by himself. Without it he gets worse each day: harder fights, bad sleep, then poor prices. It costs more the farther a market is from Sanbi."
+msgstr "सिनोई हर सुबह अपने आप स्टीन का एक गट्ठर चबाता है। उसके बिना वह हर दिन बिगड़ता जाता है: कठिन लड़ाइयाँ, ख़राब नींद, फिर कम दाम। बाज़ार सनबी से जितना दूर, उतना महँगा।"
+
 #. data/land_games.json: dodge_the_herd.hint (how to play it)
 msgid "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log, down to duck under a branch. Grab the bubbles for a boost."
 msgstr "सिनोई तेज़ी से निकलता है। लेन बदलने के लिए बाएँ या दाएँ स्वाइप करें, लट्ठा कूदने के लिए ऊपर, डाल के नीचे झुकने के लिए नीचे। तेज़ी के लिए बुलबुले पकड़ें।"
 
 msgid "Sinoi had already paid him."
 msgstr "सिनोई पहले ही चुका चुका था।"
+
+msgid "Sinoi has gone 6 days without Steen and has none left. One more night and he's withdrawn; buy some at the market to bring him back."
+msgstr "सिनोई 6 दिन से बिना स्टीन के है और उसके पास कुछ नहीं बचा। एक और रात और वह छटपटाने लगेगा; उसे ठीक करने के लिए बाज़ार से कुछ ख़रीदें।"
+
+#, c-format
+msgid "Sinoi has Steen for %d day."
+msgid_plural "Sinoi has Steen for %d days."
+msgstr[0] "सिनोई के पास %d दिन का स्टीन है।"
+msgstr[1] "सिनोई के पास %d दिन का स्टीन है।"
 
 #, c-format
 msgid "Sinoi heads on to %s."
@@ -3784,9 +3878,22 @@ msgstr "वहीं’रुक’!"
 msgid "Steady"
 msgstr "एक-सा"
 
+msgid "Steen"
+msgstr "स्टीन"
+
+msgid "Steen comes from around Sanbi: the farther away, the more the road adds to its price. Sinoi chews a bundle every morning."
+msgstr "स्टीन सनबी के आसपास से आता है: जितना दूर, रास्ता उतना ही दाम बढ़ाता है। सिनोई हर सुबह एक गट्ठर चबाता है।"
+
+msgid "Steen grows wild around Sanbi, so it's cheapest here. Sinoi chews a bundle every morning."
+msgstr "स्टीन सनबी के आसपास जंगली उगता है, इसलिए यहाँ सबसे सस्ता है। सिनोई हर सुबह एक गट्ठर चबाता है।"
+
 #. data/roundies.json: steen_stick.name
 msgid "Steen stick"
 msgstr "स्टीन की डंडी"
+
+#. data/sinoi_lines.json: Sinoi mumbles (steen_bad). It means: Steen! A single ball's worth of Steen! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "STEEN’! SIN’BAL’O’STEEN’!"
+msgstr "स्टी’न’! एक’गेंद’का’स्टी’न’!"
 
 #. data/road_events.json: sea_fog: a choice (a button)
 msgid "Steer through it!"
@@ -4488,6 +4595,10 @@ msgstr "आज रात सिनोई कहाँ सोएगा?"
 msgid "Where: %s"
 msgstr "कहाँ: %s"
 
+#. data/sinoi_lines.json: Sinoi mumbles (steen_out). It means: Where's my Steen... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Wher’s’ma’Steen’…"
+msgstr "मे’रा’स्टी’न’कहाँ’…"
+
 #, c-format
 msgid "While Sinoi owes Forway, Forway takes %d%% of everything he sells, and it pays off the loan. The bar shows how much is paid. With something on the counter, the green part is what selling it would pay off."
 msgstr "जब तक सिनोई पर फ़ॉरवे का कर्ज़ है, फ़ॉरवे उसकी हर बिक्री का %d%% लेता है, और उससे कर्ज़ चुकता है। पट्टी दिखाती है कितना चुक गया। काउंटर पर कुछ हो तो हरा हिस्सा बताता है कि उसे बेचने से कितना चुकेगा।"
@@ -4557,6 +4668,10 @@ msgstr "सर्दी"
 
 msgid "With it"
 msgstr "इसके साथ"
+
+#. data/steen.json: stages.withdrawn.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
+msgid "Withdrawn"
+msgstr "छटपटाहट"
 
 msgid "Wizard Deo Solutions"
 msgstr "Wizard Deo Solutions"

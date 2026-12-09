@@ -534,6 +534,17 @@ func _build_sinoi_row() -> void:
 		var about := Inn.describe_buff(Inn.buff(save))
 		var text := tr("%s: %s, until he sleeps again.") % [tr(buff), about] if about != "" else tr("%s, until he sleeps again.") % tr(buff)
 		row.chip(HudIcons.icon("buff"), {"tone": "gold"}, {"title": tr(buff), "text": text})
+	# His Steen (issue #435): the days he has left, or how many he's gone
+	# without, orange then red as it gets worse.
+	var sticks := Steen.sticks(save)
+	var gone := Steen.without(save)
+	var steen_tone := ""
+	if Steen.stage_id(save) == "withdrawn":
+		steen_tone = "red"
+	elif gone > 0 or sticks == 0:
+		steen_tone = "orange"
+	var steen_text: String = ("%dd" % sticks) if gone == 0 else ("-%dd" % gone)
+	row.chip(HudIcons.icon("steen"), {"text": steen_text, "tone": steen_tone}, Explainers.steen(save))
 	var owed := Loans.forway_owed(save)
 	if owed > 0:
 		row.chip(HudIcons.icon("embassy"), {"text": _short(owed), "tone": "orange"},

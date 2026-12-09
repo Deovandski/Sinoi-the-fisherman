@@ -1,0 +1,29 @@
+{
+	"_about": [
+		"Sinoi's Steen habit (issue #435).",
+		"The World Lore (HusbandOutWorld, Flora.md › Steen) makes Steen a wild, calming herb that Sanbi citizens chew all day; its real-world twin is Cannabis sativa.",
+		"Characters.md › Sinoi: 'Steen dependent, he loves the stuff too much. He chews on it all day long.'",
+		"Deovandski (2026-12-09, issue #435): follow the lore; he chews by himself every morning; 'sell it everywhere but increase price according to transport in other kingdoms'; '3 pearl for a bundle of sticks that lasts 1 days for someone as heavy usage as Sinoi'.",
+		"Each morning he chews one bundle if he has one; otherwise one more day goes by without it.",
+		"'pearls' is a bundle's price in its 'home_regions' (Steen grows wild around Sanbi: Economy.md's Sanbi region).",
+		"Elsewhere a bundle travels from the nearest home-region place: 'freight_per_circle' pearls for every circle of the road (rounded up), as the West March campaign charges more for goods away from where they come from.",
+		"3 pearls fits the lore's Pearl tier (Economy.md › Pearl: common food and beer) and the campaign's rations (2 to 5 pearls a day).",
+		"'start_sticks' is how many bundles a new game starts with.",
+		"'stages' go by the days without Steen ('from' is the first day of each): what each adds to every fight's difficulty (0..1, like night's 0.15), how many energy bars a night's sleep gives back less ('energy'), and how much less the markets pay ('market').",
+		"The stages follow real cannabis withdrawal: it starts 1 to 3 days after stopping and peaks on days 2 to 6 (Budney et al., 2003).",
+		"The effects stop growing on day 7 and never wear off: Sinoi never quits (Deovandski chose Claude's recommendation, 'Plateau or fade: your recommendation').",
+		"Chewing again brings him back to normal at once.",
+		"The numbers are Claude's first guess; tune them here."
+	],
+	"pearls": 3,
+	"home_regions": ["sanbi"],
+	"freight_per_circle": 0.25,
+	"start_sticks": 5,
+	"stages": [
+		{"id": "calm", "from": 0, "name": "Calm", "about": "Sinoi chewed his Steen this morning."},
+		{"id": "missing", "from": 1, "name": "Out of Steen", "about": "No Steen today. He grumbles, but it does nothing yet."},
+		{"id": "itchy", "from": 2, "name": "Itchy", "about": "Days without Steen: fights are harder.", "difficulty": 0.1},
+		{"id": "craving", "from": 4, "name": "Craving", "about": "He can't stop thinking about Steen: fights are much harder, and he sleeps badly.", "difficulty": 0.2, "energy": 1},
+		{"id": "withdrawn", "from": 7, "name": "Withdrawn", "about": "A week without Steen: fights are far harder, he sleeps badly, and he haggles like a grump.", "difficulty": 0.3, "energy": 1, "market": 0.15}
+	]
+}

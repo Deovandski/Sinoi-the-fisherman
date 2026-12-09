@@ -126,9 +126,18 @@ static func stall(tab: String) -> Dictionary:
 			return _card(TranslationServer.translate("Camps"), TranslationServer.translate("What Sinoi sleeps in on the road. Move one down to buy it; a better camp means more energy in the morning. Move one of yours up to sell it back for half."))
 		"eguas":
 			return _card(TranslationServer.translate("Eguas"), TranslationServer.translate("An Egua carries Sinoi and his things: cheaper trips, saddlebags for the backpack, and less trouble on the road. Keeping one costs a pearl a night."))
+		"steen":
+			return _card(TranslationServer.translate("Steen"), TranslationServer.translate("Sinoi chews a bundle of Steen every morning by himself. Without it he gets worse each day: harder fights, bad sleep, then poor prices. It costs more the farther a market is from Sanbi."))
 		"trinkets":
 			return _card(TranslationServer.translate("Trinkets"), TranslationServer.translate("Gifts and treasures you've found. Tap one to add it to the sale."))
 	return {}
+
+
+## Sinoi's Steen habit (issue #435): how far gone he is and what he carries.
+static func steen(save: Dictionary) -> Dictionary:
+	var n := Steen.sticks(save)
+	var left: String = TranslationServer.translate_plural("He has Steen for %d more day.", "He has Steen for %d more days.", n) % n if n > 0 else TranslationServer.translate("He has no Steen left: buy some at a market.")
+	return _card(Steen.stage_name(save), Steen.stage_about(save) + " " + left, HudIcons.icon("steen"))
 
 
 static func all_fish() -> Dictionary:

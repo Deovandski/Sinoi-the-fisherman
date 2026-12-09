@@ -53,6 +53,7 @@ func _ready() -> void:
 	_scene.switchable = false
 	# An inn can wake him with more than full (issue #126).
 	_scene.energy_max = maxi(Skills.max_energy(_save), int(_save.play.get("energy", 0)))
+	_scene.wait_moment = Steen.moment(_save)
 	add_child(_scene)
 	# The weather over the water (issue #145), stopping above the fight box.
 	_sky = WeatherOverlay.new()
@@ -151,6 +152,9 @@ func _add_chips() -> void:
 	var sc := Seasons.changes(season)
 	if not (sc.more.is_empty() and sc.fewer.is_empty() and sc.none.is_empty()):
 		box.add_child(FishChips.new(Seasons.icon(season), sc, _save, Seasons.label(season), Seasons.describe(season)))
+	# Days without Steen make every fight harder (issue #435).
+	if Steen.difficulty(_save) > 0.0:
+		box.add_child(FishChips.new(HudIcons.icon("steen"), {"fight": 1}, _save, Steen.stage_name(_save), Steen.stage_about(_save)))
 	# A tap opens the fish's pop-up (issue #290), with no Journal button:
 	# leaving would end the trip.
 	for chips in box.get_children():
@@ -238,7 +242,7 @@ func _next_fish() -> void:
 		return
 	_fight = FishFight.new(fish, _stage.pad_side())
 	# A better rod makes every fight easier; a reel gives a head start.
-	_fight.difficulty_bonus = (Trip.night_difficulty() if _night else 0.0) + Weather.difficulty(weather) - float(fx.ease)
+	_fight.difficulty_bonus = (Trip.night_difficulty() if _night else 0.0) + Weather.difficulty(weather) + Steen.difficulty(_save) - float(fx.ease)
 	if float(fx.head_start) > 0.0:
 		_fight.start = minf(_fight.start + float(fx.head_start), 0.9)
 		_fight.restart()

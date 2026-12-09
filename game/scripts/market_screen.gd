@@ -17,8 +17,8 @@ extends Control
 ## screen, under the title and the hearts, the same as the fishing pack
 ## (Deovandski, 2026-12-05: "Go with B … Like center on screen?").
 
-const CARD_TABS := ["bags", "eguas", "trinkets"]
-const TABS := ["fish", "rods", "reels", "tackle", "camps", "bags", "eguas", "trinkets"]
+const CARD_TABS := ["steen", "bags", "eguas", "trinkets"]
+const TABS := ["fish", "rods", "reels", "tackle", "camps", "steen", "bags", "eguas", "trinkets"]
 const FIXED_H := 142.0   # everything on screen but the two grids, at most
 const DEBT_H := 26.0
 const HELP_YELLOW := Color("ffd166")   # the ? box (issue #374)
@@ -377,6 +377,8 @@ func _tab_name(id: String) -> String:
 			return tr("Backpacks")
 		"eguas":
 			return tr("Eguas")
+		"steen":
+			return tr("Steen")
 	return tr("Trinkets")
 
 
@@ -402,6 +404,8 @@ static func _tab_icon(id: String) -> Texture2D:
 			return HudIcons.icon("backpack")
 		"eguas":
 			return Egua.icon("child")
+		"steen":
+			return HudIcons.icon("steen")
 	return HudIcons.icon("trinket")
 
 
@@ -610,6 +614,8 @@ func _build_cards() -> void:
 			_cards.add_child(done)
 	elif _tab == "eguas":
 		_build_egua_cards()
+	elif _tab == "steen":
+		_build_steen_cards()
 	elif _tab == "trinkets":
 		var mine := Roundies.owned(_save)
 		for t in Roundies.keepsakes():
@@ -655,6 +661,32 @@ func _build_egua_cards() -> void:
 		line.text = tr("A stable: Eguas at the usual price. Keeping one costs a pearl a night.")
 	else:
 		line.text = tr("Eguas cost more away from the stables of Forway and the kingdoms. Keeping one costs a pearl a night.")
+	_cards.add_child(line)
+
+
+## The Steen stall (issue #435): what he has, then a day's bundle and a
+## week's, each tap adding to the counter, and a card to take them back.
+func _build_steen_cards() -> void:
+	var price := Steen.price(_place)
+	var have := Steen.sticks(_save)
+	var on_pick := func(n: int):
+		_counter.pick_steen(n)
+		Sound.play("ui_tap")
+		_build_cards()
+		_refresh()
+	var yours: String = tr_n("%d day of Steen", "%d days of Steen", have) % have
+	_cards.add_child(_card(HudIcons.icon("steen"), yours, -1, tr("Yours"), false, Callable()))
+	_cards.add_child(_card(HudIcons.icon("steen"), tr("A bundle: 1 day"), price, "", _counter.steen > 0, on_pick.bind(1)))
+	_cards.add_child(_card(HudIcons.icon("steen"), tr("7 bundles: a week"), price * 7, "", false, on_pick.bind(7)))
+	if _counter.steen > 0:
+		var on_counter: String = tr_n("On the counter: %d bundle. Tap to take them back.", "On the counter: %d bundles. Tap to take them back.", _counter.steen) % _counter.steen
+		_cards.add_child(_card(HudIcons.icon("steen"), on_counter, _counter.steen_cost(), "", true, on_pick.bind(-_counter.steen)))
+	var line := UiParts.paragraph("", 7, Color("c0cbdc"))
+	line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	if Steen.is_home(_place):
+		line.text = tr("Steen grows wild around Sanbi, so it's cheapest here. Sinoi chews a bundle every morning.")
+	else:
+		line.text = tr("Steen comes from around Sanbi: the farther away, the more the road adds to its price. Sinoi chews a bundle every morning.")
 	_cards.add_child(line)
 
 
@@ -754,9 +786,11 @@ func _on_deal() -> void:
 	for p in _counter.mine.pieces:
 		if p.get("for_sale", false):
 			bought.append(tr(str(Gear.entry(str(p.item)).name)))
+	var steen := _counter.steen
 	var out := _counter.deal()
 	if out.is_empty():
 		return
+	out["steen"] = steen
 	Sound.play("coins" if int(out.earned) >= 20 or int(out.paid) > 0 else "coin")
 	SaveManager.save_local()
 	_pick_tab(_tab)   # the stalls are restocked
@@ -801,6 +835,9 @@ func _shown_after_deal(out: Dictionary, had: Dictionary, bought: Array) -> void:
 		_say(tr("Sinoi now carries the %s.") % tr(str(Bags.current(_save.play).name)), Color("ffd166"))
 	elif not bought.is_empty():
 		_say(tr("Sinoi now carries the %s.") % bought[0], Color("ffd166"))
+	elif int(out.get("steen", 0)) > 0:
+		var n := Steen.sticks(_save)
+		_say(tr_n("Sinoi has Steen for %d day.", "Sinoi has Steen for %d days.", n) % n, Color("ffd166"))
 
 
 ## Home or an inn (issue #126).

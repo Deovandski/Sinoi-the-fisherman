@@ -155,7 +155,8 @@ static func sleep_as(save: Dictionary, id: String, cost: int) -> String:
 	var as_tier := merchants_tier() if id == MERCHANTS else id
 	save.play.buff = as_tier if not tier(as_tier).get("buff", {}).is_empty() else ""
 	if not bool(save.play.get("game_over", false)):
-		save.play.energy = wake_energy(id, Skills.max_energy(save), before)
+		# A bad night's sleep for want of Steen (issue #435).
+		save.play.energy = Steen.rested(save, wake_energy(id, Skills.max_energy(save), before))
 	if id == "sapphire":
 		Achievements.count(save, "sapphire_inn")
 	elif id == ROUGH or id == CAMPFIRE or id == DECK or id.begins_with(CAMP):

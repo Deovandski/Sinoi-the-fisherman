@@ -29,6 +29,10 @@ msgstr ""
 msgid "3 days before the White Roundie festival"
 msgstr ""
 
+#: scripts/market_screen.gd
+msgid "7 bundles: a week"
+msgstr ""
+
 #: scripts/barter_screen.gd
 #, c-format
 msgid "a %s %s"
@@ -70,6 +74,10 @@ msgstr ""
 
 #. data/places.json: Endlessboil.water
 msgid "A boiling lake"
+msgstr ""
+
+#: scripts/market_screen.gd
+msgid "A bundle: 1 day"
 msgstr ""
 
 #: scripts/play_map.gd
@@ -178,6 +186,10 @@ msgstr ""
 
 #: scripts/journey_screen.gd
 msgid "A night at the road inn."
+msgstr ""
+
+#: scripts/debug_saves.gd
+msgid "A night before Steen withdrawal"
 msgstr ""
 
 #: scripts/journey_screen.gd
@@ -343,6 +355,10 @@ msgstr ""
 
 #. data/fight_modes.json: leap_hold.hint
 msgid "A wave of current flows in. Hold anywhere to swim up, let go to sink: keep the fish inside the wave."
+msgstr ""
+
+#. data/steen.json: stages.withdrawn.about (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
+msgid "A week without Steen: fights are far harder, he sleeps badly, and he haggles like a grump."
 msgstr ""
 
 #: scripts/roundie_screen.gd
@@ -778,6 +794,10 @@ msgstr ""
 msgid "Calendar"
 msgstr ""
 
+#. data/steen.json: stages.calm.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
+msgid "Calm"
+msgstr ""
+
 #: scripts/journey_screen.gd
 msgid "Campfire"
 msgstr ""
@@ -902,6 +922,10 @@ msgstr ""
 msgid "*chew* …mm’"
 msgstr ""
 
+#. data/sinoi_lines.json: Sinoi mumbles (steen_out). It means: (chews) ...nothing to chew. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "*chew* …nothin’t’chew’"
+msgstr ""
+
 #. data/eguas.json: child.name (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Child Egua"
 msgstr ""
@@ -1009,6 +1033,10 @@ msgstr ""
 msgid "Cranking!"
 msgstr ""
 
+#. data/steen.json: stages.craving.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
+msgid "Craving"
+msgstr ""
+
 #. data/road_events.json: crocus.title (an event on the road; kid friendly, plain words)
 msgid "Crocus in the reeds"
 msgstr ""
@@ -1086,6 +1114,13 @@ msgstr[1] ""
 #, c-format
 msgid "%d day left."
 msgid_plural "%d days left."
+msgstr[0] ""
+msgstr[1] ""
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "%d day of Steen"
+msgid_plural "%d days of Steen"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -1315,6 +1350,10 @@ msgstr ""
 
 #: scripts/sounds_screen.gd
 msgid "Day fishing"
+msgstr ""
+
+#. data/steen.json: stages.itchy.about (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
+msgid "Days without Steen: fights are harder."
 msgstr ""
 
 #: scripts/ui/explainers.gd
@@ -2242,10 +2281,25 @@ msgstr ""
 msgid "Have %s/%d"
 msgstr ""
 
+#. data/steen.json: stages.craving.about (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
+msgid "He can't stop thinking about Steen: fights are much harder, and he sleeps badly."
+msgstr ""
+
 #: scripts/game_over.gd
 #, c-format
 msgid "He fished for %d day."
 msgid_plural "He fished for %d days."
+msgstr[0] ""
+msgstr[1] ""
+
+#: scripts/ui/explainers.gd
+msgid "He has no Steen left: buy some at a market."
+msgstr ""
+
+#: scripts/ui/explainers.gd
+#, c-format
+msgid "He has Steen for %d more day."
+msgid_plural "He has Steen for %d more days."
 msgstr[0] ""
 msgstr[1] ""
 
@@ -2511,6 +2565,10 @@ msgstr ""
 
 #: scripts/sounds_screen.gd
 msgid "Itanema and the endings"
+msgstr ""
+
+#. data/steen.json: stages.itchy.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
+msgid "Itchy"
 msgstr ""
 
 #. data/roundies.json: old_sigil.about
@@ -3026,6 +3084,10 @@ msgstr ""
 msgid "Needs work"
 msgstr ""
 
+#. data/sinoi_lines.json: Sinoi mumbles (steen_itchy). It means: I need my Steen. Now. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Nee’ma’Steen’. NOW’"
+msgstr ""
+
 #. data/fight_modes.json: net_sweep.name
 msgid "Net Sweep"
 msgstr ""
@@ -3129,6 +3191,10 @@ msgstr ""
 
 #: scripts/backpack/backpack_view.gd
 msgid "No room to turn it here"
+msgstr ""
+
+#. data/steen.json: stages.missing.about (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
+msgid "No Steen today. He grumbles, but it does nothing yet."
 msgstr ""
 
 #: scripts/play_map.gd
@@ -3308,6 +3374,13 @@ msgstr ""
 msgid "On foot: no fare, but every other circle takes an extra night, and trouble finds him more often."
 msgstr ""
 
+#: scripts/market_screen.gd
+#, c-format
+msgid "On the counter: %d bundle. Tap to take them back."
+msgid_plural "On the counter: %d bundles. Tap to take them back."
+msgstr[0] ""
+msgstr[1] ""
+
 #: scripts/inns_test.gd
 #: scripts/ui/explainers.gd
 msgid "On the road"
@@ -3377,6 +3450,10 @@ msgstr ""
 
 #: scripts/trip_screen.gd
 msgid "Out of energy"
+msgstr ""
+
+#. data/steen.json: stages.missing.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
+msgid "Out of Steen"
 msgstr ""
 
 #: scripts/fish_test.gd
@@ -3649,6 +3726,10 @@ msgstr ""
 
 #. data/gear.json: tackle_quality_bobber.name
 msgid "Quality bobber"
+msgstr ""
+
+#. data/sinoi_lines.json: Sinoi mumbles (steen_itchy). It means: Quit wiggling, you fish! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Quit’wigglin’, ya’fis’!"
 msgstr ""
 
 #. data/weather.json: weather rain
@@ -4226,6 +4307,10 @@ msgstr ""
 msgid "Shake!"
 msgstr ""
 
+#. data/sinoi_lines.json: Sinoi mumbles (steen_bad). It means: (shakes) ...can't hold the rod. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "*shakes* …can’hol’da’rod’"
+msgstr ""
+
 #: scripts/good_ending.gd
 #: scripts/main.gd
 msgid "Share"
@@ -4259,6 +4344,14 @@ msgstr ""
 msgid "Sinoi carries on."
 msgstr ""
 
+#. data/steen.json: stages.calm.about (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
+msgid "Sinoi chewed his Steen this morning."
+msgstr ""
+
+#: scripts/ui/explainers.gd
+msgid "Sinoi chews a bundle of Steen every morning by himself. Without it he gets worse each day: harder fights, bad sleep, then poor prices. It costs more the farther a market is from Sanbi."
+msgstr ""
+
 #. data/land_games.json: dodge_the_herd.hint (how to play it)
 msgid "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log, down to duck under a branch. Grab the bubbles for a boost."
 msgstr ""
@@ -4266,6 +4359,17 @@ msgstr ""
 #: scripts/winga_mail_screen.gd
 msgid "Sinoi had already paid him."
 msgstr ""
+
+#: scripts/debug_saves.gd
+msgid "Sinoi has gone 6 days without Steen and has none left. One more night and he's withdrawn; buy some at the market to bring him back."
+msgstr ""
+
+#: scripts/market_screen.gd
+#, c-format
+msgid "Sinoi has Steen for %d day."
+msgid_plural "Sinoi has Steen for %d days."
+msgstr[0] ""
+msgstr[1] ""
 
 #: scripts/journey_screen.gd
 #, c-format
@@ -4583,8 +4687,25 @@ msgstr ""
 msgid "Steady"
 msgstr ""
 
+#: scripts/market_screen.gd
+#: scripts/ui/explainers.gd
+msgid "Steen"
+msgstr ""
+
+#: scripts/market_screen.gd
+msgid "Steen comes from around Sanbi: the farther away, the more the road adds to its price. Sinoi chews a bundle every morning."
+msgstr ""
+
+#: scripts/market_screen.gd
+msgid "Steen grows wild around Sanbi, so it's cheapest here. Sinoi chews a bundle every morning."
+msgstr ""
+
 #. data/roundies.json: steen_stick.name
 msgid "Steen stick"
+msgstr ""
+
+#. data/sinoi_lines.json: Sinoi mumbles (steen_bad). It means: Steen! A single ball's worth of Steen! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "STEEN’! SIN’BAL’O’STEEN’!"
 msgstr ""
 
 #. data/road_events.json: sea_fog: a choice (a button)
@@ -5425,6 +5546,10 @@ msgstr ""
 msgid "Where: %s"
 msgstr ""
 
+#. data/sinoi_lines.json: Sinoi mumbles (steen_out). It means: Where's my Steen... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Wher’s’ma’Steen’…"
+msgstr ""
+
 #: scripts/ui/explainers.gd
 #, c-format
 msgid "While Sinoi owes Forway, Forway takes %d%% of everything he sells, and it pays off the loan. The bar shows how much is paid. With something on the counter, the green part is what selling it would pay off."
@@ -5506,6 +5631,10 @@ msgstr ""
 
 #: scripts/ui/explainers.gd
 msgid "With it"
+msgstr ""
+
+#. data/steen.json: stages.withdrawn.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
+msgid "Withdrawn"
 msgstr ""
 
 #: scripts/support_screen.gd

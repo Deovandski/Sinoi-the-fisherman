@@ -112,7 +112,7 @@ static func max_energy(save: Dictionary) -> int:
 
 ## Market prices are multiplied by this (Bartering).
 static func market_bonus(save: Dictionary) -> float:
-	return 1.0 + level(save, "barter") * barter_market() + Inn.market_bonus(save)
+	return 1.0 + level(save, "barter") * barter_market() + Inn.market_bonus(save) - Steen.market_cut(save)
 
 
 ## A loan's daily rate after Bartering (never below the floor).
