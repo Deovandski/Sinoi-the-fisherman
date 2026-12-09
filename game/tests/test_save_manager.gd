@@ -77,6 +77,10 @@ func _init() -> void:
 	var v41: Node = SaveManagerScript.new()
 	_check(SaveManagerScript.VERSION >= 41 and v41.apply_json('{"format": "sinoi-save", "version": 41, "pearls": 5, "catches": [{"fish": "hash_sanbi", "pearls": 0, "quality": 1, "size_cm": 300.0, "streak": 0, "caught_at": "a", "legend": true}]}').ok and bool(v41.data.catches[0].get("legend", false)), "a legend's catch keeps its legend mark")
 
+	# Version 42 (issue #429): the months bought from each shark.
+	var v42: Node = SaveManagerScript.new()
+	_check(SaveManagerScript.VERSION >= 42 and v42.apply_json('{"format": "sinoi-save", "version": 42, "pearls": 5, "play": {"loans": {"sharks": {"sanbi": {"owed": 400.0, "due_day": 61, "late": 0}}, "bought": {"sanbi": 1}}}}').ok and Loans.times_bought(v42.data, "sanbi") == 1, "the months bought from a shark are kept")
+
 	_check(typeof(SaveManagerScript.new().default_data().playtest.get("backpack")) == TYPE_DICTIONARY, "the backpack test has a place in the save")
 	# Playtest results survive a round trip.
 	sm.data.playtest.fight_modes = {"wake_trail": {"difficulty": 7, "levels": {"7": {"catches": 2, "escapes": 1, "catch_seconds": 21.5, "good": 8.0, "judged": 10.0}}}}

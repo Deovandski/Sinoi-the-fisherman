@@ -755,6 +755,11 @@ msgstr ""
 msgid "Buy Fake Skin: %s"
 msgstr ""
 
+#: scripts/shark_screen.gd
+#, c-format
+msgid "Buy time: %s"
+msgstr ""
+
 #: scripts/market_screen.gd
 #, c-format
 msgid "Buy: %s"
@@ -3182,10 +3187,6 @@ msgstr ""
 msgid "Not now"
 msgstr ""
 
-#: scripts/map/loans.gd
-msgid "Not now: they've threatened Itanema."
-msgstr ""
-
 #: scripts/map/market_counter.gd
 msgid "Not sold here"
 msgstr ""
@@ -3467,6 +3468,11 @@ msgstr ""
 
 #: scripts/journey_screen.gd
 msgid "Pavilion"
+msgstr ""
+
+#: scripts/shark_screen.gd
+#, c-format
+msgid "\"Pay %d%% now and you get another %d days. Next time it costs more.\""
 msgstr ""
 
 #. data/road_events.json: sundeath_patrol: a choice (a button)

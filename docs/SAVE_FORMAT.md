@@ -23,7 +23,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 ```json
 {
   "format": "sinoi-save",
-  "version": 41,
+  "version": 42,
   "game_version": "0.2",
   "created_at": "2026-11-08T13:00:00",
   "updated_at": "2026-11-08T13:05:12",
@@ -34,7 +34,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
     "day": 3,
     "energy": 6,
     "trip": { "place": "Sanbi", "kind": "shore", "spot": "sanbi_docks", "night": false },
-    "loans": { "forway": { "owed": 72.4, "since_day": 2, "paid": 35 }, "sharks": { "gandew": { "owed": 267.5, "due_day": 12, "late": 0 } }, "hidden_until": 0, "evasion": 0, "threatened": 0, "bounties_done": ["3|Sanbi|0"], "contacted": ["gandew"], "pleas": { "gandew": { "sent": 9, "arrives": 12, "ok": true } }, "asked": { "gandew": 1 } },
+    "loans": { "forway": { "owed": 72.4, "since_day": 2, "paid": 35 }, "sharks": { "gandew": { "owed": 267.5, "due_day": 12, "late": 0 } }, "hidden_until": 0, "evasion": 0, "threatened": 0, "bounties_done": ["3|Sanbi|0"], "contacted": ["gandew"], "pleas": { "gandew": { "sent": 9, "arrives": 12, "ok": true } }, "asked": { "gandew": 1 }, "bought": { "gandew": 1 } },
     "game_over": false,
     "made_it": 0,
     "buff": "amethyst",
@@ -111,7 +111,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | `play.day` | int | The game's own day, from 1. Sleeping starts the next (issue #59). |
 | `play.energy` | int | Energy bars left, from 0 up to his full energy: 10 (`data/trips.json`) plus the Energy skill, less grief; a better inn wakes him with a few more (`data/inns.json`). Each fish hooked uses one; sleeping refills them. |
 | `play.trip` | object | The trip in progress (`{}` when none): `place`, `kind` (shore, lake, river, ocean), `spot` (the background, from `spots.json`) and `night`. |
-| `play.loans` | object | `forway`: the Forway loan (`{}` when none): `owed` (pearls, grows by the daily rate each night), `since_day` and `paid` (pearls paid on it so far, at the embassy and as Forway's cut of sales; the market's bar shows `paid` of `paid` + `owed`, issue #373; since version 39) (and `to_pay_sharks`: true when it was lent to pay the sharks while they threatened Itanema, issues #152, #274). `sharks`: loan shark loans by economic region (the World Lore's: `sanbi`, `tolerideme`, `freeish`, `gandew`, since version 32), each `owed` (grows each night), `due_day` (the final deadline) and `late` (nights late Sinoi wasn't hidden). `hidden_until`: the last day a Fake Skin gel hides him (0: never). `evasion`: Fake Skin gels used since the sharks were last paid off. `threatened`: the day the loan sharks threatened Itanema (0: no threat); Sinoi has `threat.days` (10) days from it to pay every shark loan: paying them all ends the threat, and running out is game over (issues #152, #274). Issue #85. `bounties_done`: the bounty keys already handed in (`day|place|n`). Issue #84, `data/loans.json`. `contacted`: the regions whose loan shark Sinoi has borrowed from, the ones he can send Winga mail to; `pleas`: his drawings asking a shark for more time, by region, each `sent` (day), `arrives` (the day the answer comes back) and `ok` (the answer, settled when sent); `asked`: how many times he has asked each region's shark (issue #399, since version 40). |
+| `play.loans` | object | `forway`: the Forway loan (`{}` when none): `owed` (pearls, grows by the daily rate each night), `since_day` and `paid` (pearls paid on it so far, at the embassy and as Forway's cut of sales; the market's bar shows `paid` of `paid` + `owed`, issue #373; since version 39) (and `to_pay_sharks`: true when it was lent to pay the sharks while they threatened Itanema, issues #152, #274). `sharks`: loan shark loans by economic region (the World Lore's: `sanbi`, `tolerideme`, `freeish`, `gandew`, since version 32), each `owed` (grows each night), `due_day` (the final deadline) and `late` (nights late Sinoi wasn't hidden). `hidden_until`: the last day a Fake Skin gel hides him (0: never). `evasion`: Fake Skin gels used since the sharks were last paid off. `threatened`: the day the loan sharks threatened Itanema (0: no threat); Sinoi has `threat.days` (10) days from it to pay every shark loan: paying them all ends the threat, and running out is game over (issues #152, #274). Issue #85. `bounties_done`: the bounty keys already handed in (`day|place|n`). Issue #84, `data/loans.json`. `contacted`: the regions whose loan shark Sinoi has borrowed from, the ones he can send Winga mail to; `pleas`: his drawings asking a shark for more time, by region, each `sent` (day), `arrives` (the day the answer comes back) and `ok` (the answer, settled when sent); `asked`: how many times he has asked each region's shark (issue #399, since version 40). `bought`: how many months he has bought from each region's shark on its loan, by paying 20%, 40%, 60%, then 80% of what he owes (issue #429, since version 42; cleared when that loan is paid off). |
 | `play.buff` | string | The inn whose buff Sinoi has (`amethyst`, `aquamarine`, `sapphire`; `data/inns.json`), or `""`. It lasts until he sleeps again (the next bed sets it, or clears it). Issues #126, #132. |
 | `play.trinkets` | object | Trinkets the White Roundies gave Sinoi, by id (`data/roundies.json`), and treasures from Cruro trades (`treasures` in `data/barter.json`, issue #206): how many he has. Markets buy them. Issue #161. |
 | `play.barter_done` | array | The Cruro trades already taken: `day\|place\|n` (each offer once a day). Issue #206. |
@@ -195,10 +195,11 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | 39 | `play.loans.forway` gains `paid`: what Sinoi has paid on the Forway loan so far, for the market's debt bar (issue #373). An older save's loan starts counting from 0. |
 | 40 | `play.loans` gains `contacted`, `pleas` and `asked`: Winga mail to the loan sharks asking for more time (issue #399). An older save's open shark loans count as contacted. |
 | 41 | A catch can be a legend (issue #269): its catch-log entry and backpack piece `data` have `"legend": true`, and its piece is `<id>_legend` (a row more than the adult's cells). Missing means not a legend. |
+| 42 | `play.loans` gains `bought`: the months bought from each region's loan shark (issue #429). Missing means none. Shark loans are now due in 30 days at a lower rate (data only). |
 
 ## Import rules
 
-- Must parse as a JSON object, under 32 MB (imports only, issue #134: the game's own local save has no size limit, so a long game is never thrown away; 32 MB is about 200,000 catches), with `format` = `sinoi-save` and a `version` from 1 to the current version (41).
+- Must parse as a JSON object, under 32 MB (imports only, issue #134: the game's own local save has no size limit, so a long game is never thrown away; 32 MB is about 200,000 catches), with `format` = `sinoi-save` and a `version` from 1 to the current version (42).
 - Missing keys are filled with defaults. Values of the wrong type fall back to the default. Unknown keys are kept, so newer fields survive a round trip through an older build of the same version.
 - A rejected import leaves the current save untouched.
 - A local save the game can't read (damaged, or from a newer version) is copied to `user://save.unreadable.json` before a fresh game starts, so the fresh game's first save doesn't destroy it.

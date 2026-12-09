@@ -89,13 +89,8 @@ func _ready() -> void:
 	_title = UiParts.small_label(Color("d7e6ec"))
 	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(_title)
-	# The loan sharks' danger, in the top right corner (issues #85, #216),
-	# under the fish sense badges.
-	var danger := DangerBar.new()
-	danger.place_at(STAGE_TOP + 20)
-	add_child(danger)
-	_below_top.append(danger)
-	danger.refresh(_save)
+	# No loan sharks' danger here: their screen and card live on the world
+	# map only (issue #429: "hide the loan shark screen during gameplay").
 	_bag_button = UiParts.small_button("", _open_bag)
 	top.add_child(_bag_button)
 	Explain.attach(_bag_button, func() -> Dictionary: return Explainers.backpack())

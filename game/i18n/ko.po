@@ -638,6 +638,10 @@ msgid "Buy Fake Skin: %s"
 msgstr "페이크 스킨 사기: %s"
 
 #, c-format
+msgid "Buy time: %s"
+msgstr "시간 사기: %s"
+
+#, c-format
 msgid "Buy: %s"
 msgstr "구매: %s"
 
@@ -2595,9 +2599,6 @@ msgstr "아직 만나지 않음: 그에게 빌리면 편지를 쓸 수 있어요
 msgid "Not now"
 msgstr "지금은 됐어요"
 
-msgid "Not now: they've threatened Itanema."
-msgstr "지금은 안 돼요: 이타네마를 협박했어요."
-
 msgid "Not sold here"
 msgstr "여기서는 안 팔아요"
 
@@ -2823,6 +2824,10 @@ msgstr "파울린"
 
 msgid "Pavilion"
 msgstr "정자 천막"
+
+#, c-format
+msgid "\"Pay %d%% now and you get another %d days. Next time it costs more.\""
+msgstr "\"지금 %d%% 내면 %d일 더 줄게. 다음엔 더 비싸.\""
 
 #. data/road_events.json: sundeath_patrol: a choice (a button)
 msgid "Pay a \"fine\""

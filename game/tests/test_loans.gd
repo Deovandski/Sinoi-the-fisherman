@@ -152,10 +152,68 @@ func _init() -> void:
 	_check(Loans.biggest_shark(owes) == "freeish", "the danger card shows the shark he owes most")
 	_market_debt_bar()
 	_winga_pleas()
+	_buy_time()
+	_plea_while_threatened()
+	_month_to_pay()
 
 	if _failures == 0:
 		print("All loan tests passed.")
 	quit(1 if _failures > 0 else 0)
+
+
+## Issue #429: a shark loan runs a month, and feels like no problem.
+func _month_to_pay() -> void:
+	var save: Dictionary = SaveManagerScript.default_data()
+	var day := int(save.play.get("day", 1))
+	Loans.borrow_shark(save, "sanbi", 100)
+	_check(int(Loans.shark_loan(save, "sanbi").due_day) == day + 30, "a shark loan is due in 30 days")
+
+
+## Issue #429: pay 20% for a month more, then 40%, 60%, 80%; it moves the
+## threat on too; a new loan starts at 20% again.
+func _buy_time() -> void:
+	var save: Dictionary = SaveManagerScript.default_data()
+	save.pearls = 1000
+	Loans.borrow_shark(save, "sanbi", 500)
+	var due := int(Loans.shark_loan(save, "sanbi").due_day)
+	_check(is_equal_approx(Loans.buy_time_share(save, "sanbi"), 0.2) and Loans.buy_time_price(save, "sanbi") == 100, "the first month costs 20%% (%d)" % Loans.buy_time_price(save, "sanbi"))
+	_check(Loans.buy_time(save, "sanbi") == 100 and Loans.shark_owed(save, "sanbi") == 400 and int(Loans.shark_loan(save, "sanbi").due_day) == due + 30, "paid 100: owes 400, and a month more")
+	_check(is_equal_approx(Loans.buy_time_share(save, "sanbi"), 0.4) and Loans.buy_time_price(save, "sanbi") == 160, "the next month costs 40%%")
+	Loans.buy_time(save, "sanbi")
+	Loans.buy_time(save, "sanbi")
+	Loans.buy_time(save, "sanbi")
+	_check(is_equal_approx(Loans.buy_time_share(save, "sanbi"), 0.8), "then 60%%, then 80%%, and 80%% from then on")
+	var poor: Dictionary = SaveManagerScript.default_data()
+	Loans.borrow_shark(poor, "sanbi", 500)
+	poor.pearls = 10
+	_check(not Loans.can_buy_time(poor, "sanbi") and Loans.buy_time(poor, "sanbi") == 0, "no month without the pearls for it")
+	# While Itanema is threatened, the threat's last day moves on a month too.
+	var t: Dictionary = SaveManagerScript.default_data()
+	t.pearls = 1000
+	Loans.borrow_shark(t, "sanbi", 500)
+	Loans.loans(t).threatened = int(t.play.get("day", 1))
+	var last := Loans.threat_due(t)
+	Loans.buy_time(t, "sanbi")
+	_check(Loans.threatened(t) and Loans.threat_due(t) == last + 30, "a bought month moves the threat on a month")
+	# Paid off, the next loan starts at 20% again.
+	Loans.pay_shark(save, "sanbi")
+	Loans.borrow_shark(save, "sanbi", 100)
+	_check(Loans.times_bought(save, "sanbi") == 0 and is_equal_approx(Loans.buy_time_share(save, "sanbi"), 0.2), "a new loan starts at 20%% again")
+
+
+## Issue #429: he can beg for more time while Itanema is threatened too, and a
+## yes moves the threat on as well.
+func _plea_while_threatened() -> void:
+	var save: Dictionary = SaveManagerScript.default_data()
+	save.location = "Sanbi"
+	Loans.borrow_shark(save, "sanbi", 100)
+	Loans.loans(save).threatened = int(save.play.get("day", 1))
+	var last := Loans.threat_due(save)
+	_check(Loans.plea_blocked(save, "sanbi", "Sanbi") == "", "he can ask for more time while they threaten Itanema")
+	Loans.send_plea(save, "sanbi", "Sanbi")
+	(Loans.loans(save).pleas.sanbi as Dictionary).ok = true
+	var out := Loans.open_reply(save, "sanbi")
+	_check(bool(out.ok) and Loans.threat_due(save) == last + int(out.days), "a yes moves the threat on too (%d -> %d)" % [last, Loans.threat_due(save)])
 
 
 func _sharks() -> void:
@@ -163,14 +221,14 @@ func _sharks() -> void:
 	save.location = "Sanbi"
 	_check(Loans.has_shark("Sanbi") and Loans.has_shark("Sundeath") and Market.region("Sundeath") == "gandew" and Market.regions("Forway").size() == 4 and Market.region("Forway") == "sanbi", "a shark in every region with a market; Forway, in all four of the lore's regions, has Sanbi's (issue #268)")
 	_check(not Loans.has_shark("Cruro"), "no loan shark in Cruro: Cruros barter, there's no market (Deovandski, 2026-12-04)")
-	_check(Loans.shark_rate(save, "sanbi") >= 0.07 and Loans.shark_rate(save, "gandew") > Loans.shark_rate(save, "sanbi"), "7%% or more, more far from Sanbi")
+	_check(is_equal_approx(Loans.shark_rate(save, "sanbi"), 0.04) and Loans.shark_rate(save, "gandew") > Loans.shark_rate(save, "sanbi"), "4%% a day at Sanbi since #429, more far from Sanbi")
 	_check(Loans.borrow_shark(save, "sanbi", 100) and int(save.pearls) == 125, "borrow 100 from the Sanbi region's shark")
 	_check(not Loans.borrow_shark(save, "sanbi", 100), "one loan per region")
 	_check(Loans.borrow_shark(save, "gandew", 250) and Loans.shark_total(save) == 350, "and another in Gandew's region")
 	_check(int(Loans.garnish(save, 40).kept) == 40, "sharks take nothing from sales")
 	_check(Loans.danger(save) == "" and Loans.roll_chance(save) == 0.0, "no danger before the deadline")
 	Trip.sleep(save)
-	_check(Loans.shark_owed(save, "sanbi") == 107, "daily interest (%d)" % Loans.shark_owed(save, "sanbi"))
+	_check(Loans.shark_owed(save, "sanbi") == 104, "daily interest (%d)" % Loans.shark_owed(save, "sanbi"))
 	# Past the deadline: the danger starts to count.
 	save.play.day = int(Loans.shark_loan(save, "sanbi").due_day)
 	_check(Loans.overnight(save, 1.0) == "" , "a roll of 1.0 never hits")

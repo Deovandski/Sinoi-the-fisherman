@@ -9,14 +9,17 @@
 		"'sprite_by_region' (issue #273; Deovandski, 2026-12-04: 'a few more loan shark sprites.",
 		"Not tied to anyone specifically'): which placeholder shark lends in each region (game/assets/placeholder/characters/), so a region's shark looks the same every visit; the danger card shows the one Sinoi owes most.",
 		"'danger': once a shark loan is late, its score is the overdue debt / 'per_pearls_owed' + days late x 'per_day_late' + evasion x 'per_evasion'; 'medium' and 'high' are the score's thresholds, and each night the sharks may threaten Itanema with the level's 'roll' chance.",
-		"Rates by region come from Deovandski (7%+); the rest is Claude's first guess.",
+		"Rates by region came from Deovandski (7%+); since issue #429 they're lower for a 30-day loan (Claude's pick); the rest is Claude's first guess.",
 		"'threat' (issue #274, option B; Deovandski, 2026-12-04: 'Love the B'; it was issue #152's taking): the sharks' roll sends a threat against Itanema, and Sinoi has 'days' days to pay every shark loan (Deovandski: 10).",
 		"Paid, the threat is over; not paid, it's game over, and the ending tells the World Lore's story (the sharks took her closer to 1025 A.G.).",
 		"While they threaten there are no more rolls, no shark loans and no Fake Skin, and a Forway embassy lends him what he's short if he has no Forway loan yet.",
 		"'plea' (issue #399; Deovandski, 2026-12-06: 'Loan sharks will be tolerant in the start but the debt will increase more'): from a Forway embassy Sinoi can send a shark he has borrowed from a drawing asking for more time, by Winga mail.",
 		"The Winga flies 'circles_per_day' circles a day, there and back, to the nearest place in the shark's region.",
 		"The shark says yes with the chance in 'yes' for the 1st, 2nd, 3rd, 4th time and on that Sinoi has asked him; a yes moves the loan's due date on 'extend' days and adds 'surcharge' times the number of times he has asked to the debt.",
-		"Claude's first guess."
+		"Claude's first guess.",
+		"Issue #429 (Deovandski, 2026-12-07: 'The goal is to get the user stuck in a cycle of debt and push-pull, with the loan sharks extracting as much money as possible'): a shark loan is due in 'days' (30, not 10) at a lower daily rate ('rate_by_region', 4% to 5.5%, Claude's pick), so it feels like no problem while it compounds.",
+		"'buy_time': at the shark, Sinoi can pay 'share' of what he owes (20% the first time, then 40%, 60%, 80%, the last repeating) to get 'days' (a month) more; the count starts over when the loan is paid off.",
+		"He can beg for more time by Winga mail while Itanema is threatened too, and a yes or a bought month then also moves the threat's last day on."
 	],
 	"forway": {
 		"rate": 0.03,
@@ -40,18 +43,19 @@
 	"sharks": {
 		"sprite_by_region": {"sanbi": "loan_shark", "tolerideme": "loan_shark_2", "freeish": "loan_shark_3", "gandew": "loan_shark_4"},
 		"rate_by_region": {
-			"sanbi": 0.07,
-			"tolerideme": 0.08,
-			"freeish": 0.09,
-			"gandew": 0.1
+			"sanbi": 0.04,
+			"tolerideme": 0.045,
+			"freeish": 0.05,
+			"gandew": 0.055
 		},
-		"rate_floor": 0.05,
+		"rate_floor": 0.03,
 		"amounts": [
 			100,
 			250,
 			500
 		],
-		"days": 10
+		"days": 30,
+		"buy_time": {"share": [0.2, 0.4, 0.6, 0.8], "days": 30}
 	},
 	"nari_gel": {
 		"price": 75,

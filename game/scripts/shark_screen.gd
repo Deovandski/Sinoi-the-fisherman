@@ -2,7 +2,7 @@ extends Control
 ## The loan shark (issue #85; Deovandski, 2026-12-03). One works every
 ## region, unnamed: a private lender, or someone from one of the factions,
 ## not a faction of his own (issue #268; his placeholder sprite isn't tied to
-## anyone). He lends one loan per region at 7% a day or more, takes nothing
+## anyone). He lends one loan per region at 4% a day or more (issue #429), takes nothing
 ## automatically, and wants it all back by a final day. Less paperwork than
 ## Forway, but signed in blood like every contract in the world, Forway's
 ## too (Deovandski, 2026-12-04). He also sells Fake Skin, the nari gel that
@@ -115,6 +115,12 @@ func _build() -> void:
 			_box.add_child(Money.button(tr("Pay it all: %s"), [owed], _pay))
 		elif pearls > 0:
 			_box.add_child(Money.button(tr("Pay what you have: %s"), [pearls], _pay))
+		# Buy time (issue #429): a share of the debt now for a month more.
+		var share := roundi(Loans.buy_time_share(_save, _region) * 100.0)
+		_box.add_child(_label(tr("\"Pay %d%% now and you get another %d days. Next time it costs more.\"") % [share, Loans.buy_time_days()], 7, Color("eef6fa")))
+		var buy := Money.button(tr("Buy time: %s"), [Loans.buy_time_price(_save, _region)], _buy_time)
+		buy.disabled = not Loans.can_buy_time(_save, _region)
+		_box.add_child(buy)
 	elif not Loans.threatened(_save):
 		_box.add_child(_label(tr("\"Need pearls? No questions, no shares. Sign in blood and they're yours.\""), 8, Color("eef6fa")))
 		_box.add_child(_label(tr("One loan in this region, %d%% a day, signed in blood. Nothing is taken from your sales: pay it all back here within %d days.") % [rate, int(Loans.config().get("sharks", {}).get("days", 10))], 7, Color("c0cbdc")))
@@ -151,6 +157,13 @@ func _pay() -> void:
 	var was_threatened := Loans.threatened(_save)
 	if Loans.pay_shark(_save, _region) > 0:
 		_called_off = was_threatened and not Loans.threatened(_save)
+		get_node("/root/SaveManager").save_local()
+		Sound.play("coin")
+		_build()
+
+
+func _buy_time() -> void:
+	if Loans.buy_time(_save, _region) > 0:
 		get_node("/root/SaveManager").save_local()
 		Sound.play("coin")
 		_build()
