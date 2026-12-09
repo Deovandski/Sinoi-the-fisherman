@@ -27,6 +27,7 @@ static func list() -> Array:
 		{"id": "game_over", "name": TranslationServer.translate("3 days before game over"), "about": TranslationServer.translate("The sharks threatened Itanema 8 days ago and he can't pay: three nights left before they take her.")},
 		{"id": "shark_due", "name": TranslationServer.translate("3 days before a shark loan is due"), "about": TranslationServer.translate("A 500 pearl shark loan at Sanbi falls due in three days.")},
 		{"id": "festival", "name": TranslationServer.translate("3 days before the White Roundie festival"), "about": TranslationServer.translate("At Freeish, three days before the festival starts there.")},
+		{"id": "no_steen", "name": TranslationServer.translate("A night before Steen withdrawal"), "about": TranslationServer.translate("Sinoi has gone 6 days without Steen and has none left. One more night and he's withdrawn; buy some at the market to bring him back.")},
 		{"id": "rich", "name": TranslationServer.translate("Tons of money"), "about": TranslationServer.translate("A million pearls and no debts.")},
 		{"id": "debt", "name": TranslationServer.translate("Tons of debt"), "about": TranslationServer.translate("A big Forway loan and a shark loan in every region, with an empty purse.")},
 	]
@@ -64,6 +65,10 @@ static func build(id: String, base: Dictionary) -> Dictionary:
 			play.day = maxi(Roundies.next_festival(1) - 3, 1)
 			save.location = Roundies.festival_place()
 			save.pearls = 300
+		"no_steen":
+			# Issue #435: the craving's last day, one night from the plateau.
+			save.pearls = 100
+			play.steen = {"sticks": 0, "without": int(Steen.stage_for(99).get("from", 7)) - 1}
 		"rich":
 			save.pearls = 1000000
 		"debt":

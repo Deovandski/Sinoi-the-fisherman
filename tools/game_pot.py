@@ -127,6 +127,9 @@ def collect() -> dict:
     for k in data("eguas.json").get("kinds", []):   # issue #279
         for key in ("name", "about"):
             add(po_escape(k[key]), None, f"#. data/eguas.json: {k['id']}.{key} (an Egua: a heavy horse with a hippo's head; the name is written by sound)")
+    for st in data("steen.json").get("stages", []):   # issue #435
+        for key in ("name", "about"):
+            add(po_escape(st[key]), None, f"#. data/steen.json: stages.{st['id']}.{key} (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)")
     lines = data("sinoi_lines.json").get("lines", {})
     for moment, said in lines.items():
         for line in said:

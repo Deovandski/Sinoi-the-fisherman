@@ -77,6 +77,9 @@ var _say := ""            # the line in his bubble ("" when quiet)
 var _say_left := 0.0
 var _quiet := 0.0         # cooldown before the next line
 var _next_wait := 9.0     # seconds of bobber-watching before a wait line
+## A moment the wait lines borrow from half the time (issue #435: "steen_out",
+## "steen_itchy" or "steen_bad" while he goes without Steen; "" for none).
+var wait_moment := ""
 var _rng := RandomNumberGenerator.new()
 var _was_strain := false
 
@@ -254,7 +257,10 @@ func _update_say(delta: float) -> void:
 		if _next_wait <= 0.0:
 			var every: Array = _lines.get("wait_every", [7.0, 13.0])
 			_next_wait = _rng.randf_range(float(every[0]), float(every[1]))
-			say("wait", true)
+			var moment := "wait"
+			if wait_moment != "" and _rng.randf() < 0.5:
+				moment = wait_moment
+			say(moment, true)
 	# A hard pull starts.
 	var strain := _tag == "strain"
 	if strain and not _was_strain:

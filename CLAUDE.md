@@ -213,6 +213,7 @@ godot --headless --path game -s res://tests/test_fish_popup.gd
 godot --headless --path game -s res://tests/test_notice_chips.gd
 godot --headless --path game -s res://tests/test_game_status.gd             # the Ready / Testing / Needs work lights (issue #409)
 godot --headless --path game -s res://tests/test_illustrations.gd           # the illustrator's art comes first (issue #433)
+godot --headless --path game -s res://tests/test_steen.gd                   # Sinoi's Steen habit: mornings, stages, prices (issue #435)
 godot --headless --path game res://tests/smoke_scenes.tscn                  # opens every screen with the autoloads on; look for SMOKE OK and no SCRIPT ERROR
 godot --headless --path game res://tests/back_nav.tscn                      # back (Android / browser) goes back a screen; look for BACK OK
 godot --headless --path game res://tests/lifecycle.tscn                     # going to the background saves and mutes; look for LIFECYCLE OK

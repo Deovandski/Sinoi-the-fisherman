@@ -252,6 +252,28 @@ Where: every Sleep button (the map's place pop-up, a trip's end, the market) goe
 
 ![The Debug menu in groups, Debug › Inns (a town inn, then a road inn on its road), and Debug › Road events (the Blue Wozens' card, then its result on a copy of the save).](img/2026-12-04-debug-road-inns.png)
 
+## Sinoi's Steen habit (built, #435)
+
+Deovandski ([#435](https://github.com/Deovandski/Sinoi-the-fisherman/issues/435)) wanted Sinoi's chewing stick to matter: going without it for a few days should hurt, so the player keeps buying it, even on debt. The World Lore already has it (Research by Deovandski and Claude): **Steen** (`Flora.md`) is a wild, calming herb that Sanbi citizens chew all day, with Cannabis sativa as its real-world twin, and Sinoi is "Steen dependent, he loves the stuff too much. He chews on it all day long" (`Characters.md`). Deo's answers (2026-12-09): follow the lore; he chews by himself each morning; plateau or fade, Claude's call; "sell it everywhere but increase price according to transport in other kingdoms ... 3 pearl for a bundle of sticks that lasts 1 days for someone as heavy usage as Sinoi".
+
+- **Each morning** (every night's sleep) he chews a bundle if he has one. A new game starts with 5.
+- **Days without** pick the stage, after real cannabis withdrawal (it starts 1 to 3 days after stopping and peaks on days 2 to 6):
+
+| Days without | Stage | What it does |
+| --- | --- | --- |
+| 0 | Calm | nothing |
+| 1 | Out of Steen | he grumbles (his mumbles while fishing), nothing else |
+| 2 to 3 | Itchy | +0.1 to every fight's difficulty (night adds 0.15) |
+| 4 to 6 | Craving | +0.2, and a night's sleep gives a bar less |
+| 7 on | Withdrawn | +0.3, a bar less, and markets pay 15% less |
+
+- **A plateau:** it stops growing on day 7 and never wears off, because Sinoi never quits (lore). Chewing again brings him back at once. Claude recommended the plateau over getting worse until the game is lost, and Deo took it.
+- **The price:** 3 pearls a bundle in the Sanbi region, where it grows wild (Forway counts too: it's in every region). Elsewhere a bundle travels from the nearest Sanbi-region place, a quarter of a pearl a circle, rounded up: Tolerideme 4, Deltacross and Flatland 5, Freeish 6, Blood and Ganyrami 7, SweetLake 9. That fits the World Lore (the Pearl tier: common food and beer) and the West March campaign (a day's ration is 2 to 5 pearls, and its rope costs three times as much away from Tolerideme).
+- **Where it shows:** a Steen stall in every market (a day's bundle, a week's, and what's on the counter); a chip in Sinoi's row on the map (days of Steen left, or how long he's gone without, orange then red); a chip on a trip when the fights are harder; the road's escape games get harder too.
+- **Left out:** the shaking fight box from the proposal (it would change how the Ready games play, so it waits for Deo's OK), and chewing more than one a day (with chewing automatic, it can't happen).
+
+Rules: `game/scripts/map/steen.gd`, numbers in `game/data/steen.json`, tests in `test_steen.gd`. Debug › Ready-made saves › *A night before Steen withdrawal* starts one night from the plateau.
+
 ## Achievements (built, #136)
 
 Deovandski (2026-12-03): add achievements; Claude makes up the list; a new option on the main menu; trackers implemented; Google Play achievements later.

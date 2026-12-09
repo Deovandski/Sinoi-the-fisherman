@@ -155,6 +155,7 @@ func _init() -> void:
 	_buy_time()
 	_plea_while_threatened()
 	_month_to_pay()
+	_ready_made_steen()
 
 	if _failures == 0:
 		print("All loan tests passed.")
@@ -326,6 +327,14 @@ func _ready_made() -> void:
 	_check(int(DebugSaves.build("rich", base).pearls) == 1000000, "tons of money")
 	var debt := DebugSaves.build("debt", base)
 	_check(Loans.forway_owed(debt) == 50000 and Loans.shark_total(debt) == 2000 and int(debt.pearls) == 0, "tons of debt")
+
+
+## The ready-made Steen save (issue #435): one night from withdrawal.
+func _ready_made_steen() -> void:
+	var save := DebugSaves.build("no_steen", SaveManagerScript.default_data())
+	_check(Steen.sticks(save) == 0 and Steen.stage_id(save) == "craving", "no Steen: craving, none left")
+	Trip.sleep(save)
+	_check(Steen.stage_id(save) == "withdrawn", "one night later: withdrawn")
 
 
 func _check(condition: bool, label: String) -> void:
