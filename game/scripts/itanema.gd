@@ -68,7 +68,7 @@ func _ready() -> void:
 		_shift = PANELS   # straight to the panels: no Winga mail
 	elif ResourceLoader.exists(ART + "letter_threat.png"):
 		_sketch = load(ART + "letter_threat.png")
-	Sound.stop_music()
+	Sound.music("trouble")   # Dies Irie (issue #434): every screen tied to Itanema
 	_skip = UiParts.small_button(tr("Skip"), skip)
 	_skip.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	# Grows to the left to fit the word in every language (issue #28: German "Überspringen").

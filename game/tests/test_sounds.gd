@@ -98,6 +98,7 @@ func _init() -> void:
 	_check(Sound.track_for("night", "", "") == "night", "no place or season: the plain vibe")
 	_test_whistling_away(audio)
 	_test_unused_music()
+	_test_trouble(audio)
 	audio.stop_music()
 	await process_frame
 	audio.free()
@@ -127,6 +128,16 @@ func _test_unused_music() -> void:
 	var found := MusicCatalog.unused()
 	_check(found.has("test-a") and found.has("test-b") and not found.has("test-c"), "no vibes or a vibe never asked for is unused; a narrowed vibe counts (%s)" % str(found))
 	MusicCatalog.data().tracks = saved
+
+
+## Issue #434: "Dies Irie" is the trouble music, alone: Itanema's screens and
+## the endings play it and nothing else, and it plays nowhere else.
+func _test_trouble(audio: Node) -> void:
+	_check(audio.tracks_for("trouble") == ["dies-irie"], "trouble plays Dies Irie alone, none of the 'any' tracks (%s)" % str(audio.tracks_for("trouble")))
+	for vibe in ["title", "world", "day", "night", "inn", "road"]:
+		_check(not audio.tracks_for(vibe).has("dies-irie"), "Dies Irie doesn't play in %s" % vibe)
+	for path in ["res://scripts/itanema.gd", "res://scripts/game_over.gd", "res://scripts/good_ending.gd", "res://scripts/shark_screen.gd"]:
+		_check(FileAccess.get_file_as_string(path).contains("Sound.music(\"trouble\")"), "%s plays the trouble music" % path.get_file())
 
 
 func _expected(audio: Node, vibe: String) -> int:

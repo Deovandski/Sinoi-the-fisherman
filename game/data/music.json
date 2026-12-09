@@ -7,10 +7,12 @@
 		"A vibe with several tracks plays them in a random order, each cross-fading into the next; a screen whose vibe shares the track that's playing keeps it going (issue #255).",
 		"Every song starts at its beginning: the halfway alts of issue #342 were undone in #371 (Deo: jarring, and the jump caused hitches).",
 		"A screen that asks for one track by name (not a vibe) plays it on a loop.",
+		"'trouble' (issue #434; Deo, 2026-12-09: 'Music for when Itanema is threatened ... We will play this music on all screens tied to Itanema and all ending screens. It is a heavy departure from the rest of the game but that's the whole point'): the sharks' threat and the taking (itanema.gd), the loan sharks' screen while they threaten her, game over and the good ending. Like 'title', it plays only its own tracks, never the 'any' ones.",
 		"The order of the tracks here doesn't matter."
 	],
 	"tracks": {
 		"blue-scales-slow": {"title": "Blue Scales (slow)", "vibes": ["title", "any"]},
+		"dies-irie": {"title": "Dies Irie", "vibes": ["trouble"]},
 		"fish-for-life": {"title": "Fish for Life", "vibes": ["day", "title"]},
 		"fish-for-life-bossa-style": {"title": "Fish for Life (Bossa Style)", "vibes": ["day", "title"]},
 		"fishing-for-a-future": {"title": "Fishing for a Future", "vibes": ["any"]},

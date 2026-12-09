@@ -39,7 +39,7 @@ static func mark(save: Dictionary) -> void:
 
 func _ready() -> void:
 	theme = UiTheme.build()
-	Sound.music("title")
+	Sound.music("trouble")   # every ending plays Dies Irie (issue #434)
 	Sound.play("coin")
 	var bg := ColorRect.new()
 	bg.color = Color("10243a")

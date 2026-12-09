@@ -8,7 +8,7 @@ extends Control
 
 func _ready() -> void:
 	theme = UiTheme.build()
-	Sound.stop_music()
+	Sound.music("trouble")   # every ending plays Dies Irie (issue #434)
 	Sound.play("snap")
 	var bg := ColorRect.new()
 	bg.color = Color("1a0a10")

@@ -2,8 +2,10 @@ class_name MusicCatalog
 extends RefCounted
 ## Deo's soundtrack (issue #182): which of his tracks play where, from
 ## game/data/music.json. A screen asks for a vibe ("title", "world", "day",
-## "night", "inn", "road": the journey between towns, issue #257); the vibe plays the tracks tagged with it, plus the ones
-## tagged "any" (everywhere but the main menu).
+## "night", "inn", "road": the journey between towns, issue #257, "trouble":
+## Itanema's screens and the endings, issue #434); the vibe plays the tracks
+## tagged with it, plus the ones tagged "any" (everywhere but the main menu
+## and trouble, which keep to their own).
 ##
 ##   MusicCatalog.tracks("world")   # ["blue-scales-slow", "fishing-for-a-future", ...]
 ##   MusicCatalog.tagged("inn")     # only the ones tagged "inn" (no "any")
@@ -11,9 +13,13 @@ extends RefCounted
 const PATH := "res://data/music.json"
 ## The vibes the game asks for. Places and seasons narrow them
 ## ("world_winter"), but these are the ones every screen falls back to.
-const VIBES := ["title", "world", "day", "night", "inn", "road"]
+const VIBES := ["title", "world", "day", "night", "inn", "road", "trouble"]
 const ANYWHERE := "any"
 const MENU := "title"
+## Vibes that play only their own tracks, never the "any" ones: the main menu,
+## and trouble (issue #434; Deo: "It is a heavy departure from the rest of the
+## game but that's the whole point").
+const OWN_ONLY := [MENU, "trouble"]
 
 static var _data: Dictionary = {}
 
@@ -48,10 +54,10 @@ static func tagged(vibe: String) -> Array[String]:
 
 
 ## What plays for a vibe: its own tracks, and the "any" ones (but the main
-## menu keeps to its own).
+## menu and trouble keep to their own, OWN_ONLY).
 static func tracks(vibe: String) -> Array[String]:
 	var out := tagged(vibe)
-	if vibe != MENU and not vibe.begins_with(MENU + "_"):
+	if not OWN_ONLY.has(vibe.get_slice("_", 0)):
 		for name in tagged(ANYWHERE):
 			if not out.has(name):
 				out.append(name)
