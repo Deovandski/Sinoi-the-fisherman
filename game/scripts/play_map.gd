@@ -665,17 +665,22 @@ func _build_place_row() -> void:
 	if Market.wants_hash(_selected):
 		row.chip(FishCatalog.art("hash_sanbi", 12), {"mark": "up", "tone": "gold"},
 			{"title": tr("Market"), "text": tr("Its market buys Hash fish, and pays extra.")})
-	# Shiny fish (issue #360): bitten in Fost Run, or bought here for the looks.
+	# Shiny fish (issue #360): bitten in Fost Run, or bought here for the looks
+	# (Cruro's barterer dislikes them).
 	var shiny := 0.0
 	for f in Travel.fishing(_selected):
 		shiny = maxf(shiny, Waters.shiny_chance(_selected, str(f.kind)))
-	if shiny > 0.0 or Market.likes_shiny(_selected):
+	var cruro := Barter.at(_selected)
+	if shiny > 0.0 or Market.likes_shiny(_selected) or cruro:
 		var lines := []
 		if shiny > 0.0:
 			lines.append(tr("In Fost Run, about 1 fish in %d is a shiny one.") % roundi(1.0 / shiny))
 		if Market.likes_shiny(_selected):
-			lines.append(tr("Its market pays double for shiny fish, for the looks."))
-		row.chip(FishCatalog.art("sabala" + FishCatalog.SHINY_SUFFIX, 12), {"mark": "up" if Market.likes_shiny(_selected) else "", "tone": "gold"},
+			lines.append(tr("Its market pays %d%% more for shiny fish, for the looks.") % roundi((Market.looks_factor(_selected) - 1.0) * 100.0))
+		if cruro:
+			lines.append(tr("Its Cruro dislikes shiny fish and would rather have Hash ones."))
+		var mark := "up" if Market.likes_shiny(_selected) else ("down" if cruro else "")
+		row.chip(FishCatalog.art("sabala" + FishCatalog.SHINY_SUFFIX, 12), {"mark": mark, "tone": "orange" if cruro else "gold"},
 			{"title": tr("Shiny fish"), "text": " ".join(lines)})
 	# The White Roundie festival (issue #164).
 	if _selected == Roundies.festival_place():

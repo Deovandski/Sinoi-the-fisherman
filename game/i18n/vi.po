@@ -306,11 +306,11 @@ msgstr "Mỗi điểm: cảm nhận nơi và lúc một loài cá nữa cắn c�
 msgid "A shark loan is long overdue and the danger is high: each night the sharks may threaten Itanema."
 msgstr "Một khoản vay nặng lãi đã quá hạn từ lâu và nguy hiểm đang cao: mỗi đêm bọn chúng có thể đe dọa Itanema."
 
-msgid "A shiny one from Fost Run: the same fish, but some markets pay double for its looks."
-msgstr "Một con óng ánh từ Fost Run: vẫn là loài cá đó, nhưng vài chợ trả gấp đôi vì vẻ ngoài của nó."
+msgid "A shiny one from Fost Run: the same fish, but some markets pay more for its looks, and Cruros like it less."
+msgstr "Một con óng ánh từ Fost Run: vẫn là loài cá đó, nhưng vài chợ trả nhiều hơn vì vẻ ngoài, còn người Cruro thì ít thích nó."
 
-msgid "A shiny one! Some markets pay double for its looks."
-msgstr "Một con óng ánh! Vài chợ trả gấp đôi vì vẻ ngoài của nó."
+msgid "A shiny one! Some markets pay more for its looks."
+msgstr "Một con óng ánh! Vài chợ trả nhiều hơn vì vẻ ngoài của nó."
 
 #. data/fish.json: dock_sanbi.description
 msgid "A small, plain offshoot of the Sanbi that lives off the docks: the same big lips and eyes, half the fight, and hardly worth selling."
@@ -1292,6 +1292,10 @@ msgid "%d%% a day"
 msgstr "%d%% mỗi ngày"
 
 #, c-format
+msgid "+%d%% here for its looks"
+msgstr "+%d%% ở đây vì vẻ ngoài"
+
+#, c-format
 msgid "+%d%% market prices"
 msgstr "+%d%% giá chợ"
 
@@ -1444,9 +1448,6 @@ msgstr "Xong!"
 #, c-format
 msgid "Done: %d fights in %d s."
 msgstr "Xong: %d trận trong %d giây."
-
-msgid "double here for its looks"
-msgstr "gấp đôi ở đây vì vẻ ngoài"
 
 #. data/sinoi_lines.json: Sinoi mumbles (strain). It means: Don't you dare... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Do’n’yo’DAR’…"
@@ -2537,6 +2538,9 @@ msgstr "Itanema và các kết thúc"
 msgid "Itchy"
 msgstr "Bứt rứt"
 
+msgid "Its Cruro dislikes shiny fish and would rather have Hash ones."
+msgstr "Người Cruro ở đây không thích cá óng ánh, thích cá Hash hơn."
+
 #. data/roundies.json: old_sigil.about
 msgid "Its logograms say it was made before 987 A.G. Some people collect these."
 msgstr "Các ký tự trên nó cho biết nó được làm trước năm 987 A.G. Có người sưu tầm những thứ này."
@@ -2544,8 +2548,9 @@ msgstr "Các ký tự trên nó cho biết nó được làm trước năm 987 A
 msgid "Its market buys Hash fish, and pays extra."
 msgstr "Chợ ở đây mua cá Hash, và trả thêm."
 
-msgid "Its market pays double for shiny fish, for the looks."
-msgstr "Chợ ở đây trả gấp đôi cho cá óng ánh, vì vẻ ngoài."
+#, c-format
+msgid "Its market pays %d%% more for shiny fish, for the looks."
+msgstr "Chợ ở đây trả thêm %d%% cho cá óng ánh, vì vẻ ngoài."
 
 #. data/fish.json: hash_bagnazu.lore
 msgid "Its meat smells rotten and metallic. Bring a piece back and the bounty board pays anyway."

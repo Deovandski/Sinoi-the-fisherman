@@ -306,11 +306,11 @@ msgstr "每点多一种鱼在哪里、何时咬钩的感觉，以及多预知一
 msgid "A shark loan is long overdue and the danger is high: each night the sharks may threaten Itanema."
 msgstr "一笔高利贷早已逾期，危险很高：每晚高利贷都可能威胁伊塔内玛。"
 
-msgid "A shiny one from Fost Run: the same fish, but some markets pay double for its looks."
-msgstr "来自福斯特河的闪亮个体：还是同一种鱼，但有些市场会因为它的外表付双倍价钱。"
+msgid "A shiny one from Fost Run: the same fish, but some markets pay more for its looks, and Cruros like it less."
+msgstr "来自福斯特河的闪亮个体：还是同一种鱼，但有些市场会因为它的外表多付钱，而克鲁罗不太喜欢它。"
 
-msgid "A shiny one! Some markets pay double for its looks."
-msgstr "闪亮的一条！有些市场会因为它的外表付双倍价钱。"
+msgid "A shiny one! Some markets pay more for its looks."
+msgstr "闪亮的一条！有些市场会因为它的外表多付钱。"
 
 #. data/fish.json: dock_sanbi.description
 msgid "A small, plain offshoot of the Sanbi that lives off the docks: the same big lips and eyes, half the fight, and hardly worth selling."
@@ -1292,6 +1292,10 @@ msgid "%d%% a day"
 msgstr "每天 %d%%"
 
 #, c-format
+msgid "+%d%% here for its looks"
+msgstr "这里因外表多付 %d%%"
+
+#, c-format
 msgid "+%d%% market prices"
 msgstr "市场价格 +%d%%"
 
@@ -1444,9 +1448,6 @@ msgstr "完成！"
 #, c-format
 msgid "Done: %d fights in %d s."
 msgstr "完成：%d 场，用时 %d 秒。"
-
-msgid "double here for its looks"
-msgstr "这里因外表付双倍"
 
 #. data/sinoi_lines.json: Sinoi mumbles (strain). It means: Don't you dare... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Do’n’yo’DAR’…"
@@ -2537,6 +2538,9 @@ msgstr "伊塔内玛与结局"
 msgid "Itchy"
 msgstr "心痒"
 
+msgid "Its Cruro dislikes shiny fish and would rather have Hash ones."
+msgstr "这里的克鲁罗不喜欢闪亮的鱼，宁愿要哈什鱼。"
+
 #. data/roundies.json: old_sigil.about
 msgid "Its logograms say it was made before 987 A.G. Some people collect these."
 msgstr "上面的语标文字说它是在 987 A.G. 之前制成的。有人专门收藏这种东西。"
@@ -2544,8 +2548,9 @@ msgstr "上面的语标文字说它是在 987 A.G. 之前制成的。有人专�
 msgid "Its market buys Hash fish, and pays extra."
 msgstr "这里的市场收哈什鱼，还会多给钱。"
 
-msgid "Its market pays double for shiny fish, for the looks."
-msgstr "这里的市场会为了闪亮鱼的外表付双倍价钱。"
+#, c-format
+msgid "Its market pays %d%% more for shiny fish, for the looks."
+msgstr "这里的市场会为了闪亮鱼的外表多付 %d%%。"
 
 #. data/fish.json: hash_bagnazu.lore
 msgid "Its meat smells rotten and metallic. Bring a piece back and the bounty board pays anyway."

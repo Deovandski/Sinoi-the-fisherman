@@ -346,11 +346,11 @@ msgid "A shark loan is long overdue and the danger is high: each night the shark
 msgstr ""
 
 #: scripts/ui/explainers.gd
-msgid "A shiny one from Fost Run: the same fish, but some markets pay double for its looks."
+msgid "A shiny one from Fost Run: the same fish, but some markets pay more for its looks, and Cruros like it less."
 msgstr ""
 
 #: scripts/trip_screen.gd
-msgid "A shiny one! Some markets pay double for its looks."
+msgid "A shiny one! Some markets pay more for its looks."
 msgstr ""
 
 #. data/fish.json: dock_sanbi.description
@@ -1545,6 +1545,11 @@ msgstr ""
 msgid "%d%% a day"
 msgstr ""
 
+#: scripts/market_screen.gd
+#, c-format
+msgid "+%d%% here for its looks"
+msgstr ""
+
 #: scripts/map/inn.gd
 #, c-format
 msgid "+%d%% market prices"
@@ -1737,10 +1742,6 @@ msgstr ""
 #: scripts/bot_test.gd
 #, c-format
 msgid "Done: %d fights in %d s."
-msgstr ""
-
-#: scripts/market_screen.gd
-msgid "double here for its looks"
 msgstr ""
 
 #. data/sinoi_lines.json: Sinoi mumbles (strain). It means: Don't you dare... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
@@ -3052,6 +3053,10 @@ msgstr ""
 msgid "Itchy"
 msgstr ""
 
+#: scripts/play_map.gd
+msgid "Its Cruro dislikes shiny fish and would rather have Hash ones."
+msgstr ""
+
 #. data/roundies.json: old_sigil.about
 msgid "Its logograms say it was made before 987 A.G. Some people collect these."
 msgstr ""
@@ -3061,7 +3066,8 @@ msgid "Its market buys Hash fish, and pays extra."
 msgstr ""
 
 #: scripts/play_map.gd
-msgid "Its market pays double for shiny fish, for the looks."
+#, c-format
+msgid "Its market pays %d%% more for shiny fish, for the looks."
 msgstr ""
 
 #. data/fish.json: hash_bagnazu.lore

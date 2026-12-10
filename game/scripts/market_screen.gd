@@ -518,7 +518,7 @@ func _about(piece: Dictionary) -> void:
 		if Junk.factor(_place, str(data.get("fish", item))) > 1.0:
 			what += " · " + tr("stone buyers here")
 	elif Market.shiny_factor(data, _place) > 1.0:   # a shiny fish where they like its looks (issue #360)
-		what += " · " + tr("double here for its looks")
+		what += " · " + tr("+%d%% here for its looks") % roundi((Market.looks_factor(_place) - 1.0) * 100.0)
 	var price := _counter.fish_price(piece)
 	if price <= 0:
 		_say(what + " · " + tr("not wanted"))

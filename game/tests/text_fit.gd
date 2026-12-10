@@ -138,6 +138,19 @@ func _popups(code: String, name: String, screen: Node) -> void:
 				await _frames()
 				_check(code, "embassy › debt called in", screen)
 				SaveManager.data = keep
+		"inn":
+			# Away from home, with the lore's names and their levels (issue
+			# #360): Freeish has the longest, and all four tiers.
+			if screen.has_method("_build"):
+				var was := str(save.location)
+				save.location = "Freeish"
+				var box: Node = screen.get("_box")
+				for c in box.get_children():
+					c.queue_free()
+				screen.call("_build")
+				await _frames()
+				_check(code, "inn › Freeish", screen)
+				save.location = was
 		"boat_chart":
 			# The chart with the most zones and the longest names: Triangle,
 			# Otherside Strait picked, so its lore line shows (issue #432).

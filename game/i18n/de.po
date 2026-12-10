@@ -307,11 +307,11 @@ msgstr "Pro Punkt ein Gespür, wo und wann ein weiterer Fisch beißt, und das We
 msgid "A shark loan is long overdue and the danger is high: each night the sharks may threaten Itanema."
 msgstr "Ein Kredit beim Hai ist längst überfällig und die Gefahr ist hoch: Jede Nacht können die Haie Itanema bedrohen."
 
-msgid "A shiny one from Fost Run: the same fish, but some markets pay double for its looks."
-msgstr "Ein Schimmernder aus dem Fost Run: derselbe Fisch, aber manche Märkte zahlen das Doppelte für sein Aussehen."
+msgid "A shiny one from Fost Run: the same fish, but some markets pay more for its looks, and Cruros like it less."
+msgstr "Ein Schimmernder aus dem Fost Run: derselbe Fisch, aber manche Märkte zahlen mehr für sein Aussehen, und Cruros mögen ihn weniger."
 
-msgid "A shiny one! Some markets pay double for its looks."
-msgstr "Ein Schimmernder! Manche Märkte zahlen das Doppelte für sein Aussehen."
+msgid "A shiny one! Some markets pay more for its looks."
+msgstr "Ein Schimmernder! Manche Märkte zahlen mehr für sein Aussehen."
 
 #. data/fish.json: dock_sanbi.description
 msgid "A small, plain offshoot of the Sanbi that lives off the docks: the same big lips and eyes, half the fight, and hardly worth selling."
@@ -1320,6 +1320,10 @@ msgid "%d%% a day"
 msgstr "%d%% pro Tag"
 
 #, c-format
+msgid "+%d%% here for its looks"
+msgstr "hier +%d%% fürs Aussehen"
+
+#, c-format
 msgid "+%d%% market prices"
 msgstr "+%d%% Marktpreise"
 
@@ -1473,9 +1477,6 @@ msgstr "Fertig!"
 #, c-format
 msgid "Done: %d fights in %d s."
 msgstr "Fertig: %d Kämpfe in %d s."
-
-msgid "double here for its looks"
-msgstr "hier das Doppelte fürs Aussehen"
 
 #. data/sinoi_lines.json: Sinoi mumbles (strain). It means: Don't you dare... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Do’n’yo’DAR’…"
@@ -2576,6 +2577,9 @@ msgstr "Itanema und die Enden"
 msgid "Itchy"
 msgstr "Gereizt"
 
+msgid "Its Cruro dislikes shiny fish and would rather have Hash ones."
+msgstr "Der Cruro hier mag keine schimmernden Fische und hätte lieber Hash-Fische."
+
 #. data/roundies.json: old_sigil.about
 msgid "Its logograms say it was made before 987 A.G. Some people collect these."
 msgstr "Seine Logogramme sagen, dass es vor 987 A.G. gemacht wurde. Manche Leute sammeln so etwas."
@@ -2583,8 +2587,9 @@ msgstr "Seine Logogramme sagen, dass es vor 987 A.G. gemacht wurde. Manche Leute
 msgid "Its market buys Hash fish, and pays extra."
 msgstr "Sein Markt kauft Hash-Fische und zahlt extra."
 
-msgid "Its market pays double for shiny fish, for the looks."
-msgstr "Sein Markt zahlt das Doppelte für schimmernde Fische, fürs Aussehen."
+#, c-format
+msgid "Its market pays %d%% more for shiny fish, for the looks."
+msgstr "Sein Markt zahlt %d%% mehr für schimmernde Fische, fürs Aussehen."
 
 #. data/fish.json: hash_bagnazu.lore
 msgid "Its meat smells rotten and metallic. Bring a piece back and the bounty board pays anyway."

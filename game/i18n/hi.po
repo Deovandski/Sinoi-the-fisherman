@@ -307,11 +307,11 @@ msgstr "हर पॉइंट पर: एक और मछली कहाँ �
 msgid "A shark loan is long overdue and the danger is high: each night the sharks may threaten Itanema."
 msgstr "एक सूदख़ोर का क़र्ज़ बहुत पहले बकाया हो चुका है और ख़तरा ज़्यादा है: हर रात सूदख़ोर इटानेमा को धमका सकते हैं।"
 
-msgid "A shiny one from Fost Run: the same fish, but some markets pay double for its looks."
-msgstr "फ़ोस्ट रन की चमकीली मछली: वही मछली, पर कुछ बाज़ार उसके रूप के लिए दोगुना देते हैं।"
+msgid "A shiny one from Fost Run: the same fish, but some markets pay more for its looks, and Cruros like it less."
+msgstr "फ़ोस्ट रन की चमकीली मछली: वही मछली, पर कुछ बाज़ार उसके रूप के लिए ज़्यादा देते हैं, और क्रूरो उसे कम पसंद करते हैं।"
 
-msgid "A shiny one! Some markets pay double for its looks."
-msgstr "चमकीली मछली! कुछ बाज़ार उसके रूप के लिए दोगुना देते हैं।"
+msgid "A shiny one! Some markets pay more for its looks."
+msgstr "चमकीली मछली! कुछ बाज़ार उसके रूप के लिए ज़्यादा देते हैं।"
 
 #. data/fish.json: dock_sanbi.description
 msgid "A small, plain offshoot of the Sanbi that lives off the docks: the same big lips and eyes, half the fight, and hardly worth selling."
@@ -1320,6 +1320,10 @@ msgid "%d%% a day"
 msgstr "रोज़ %d%%"
 
 #, c-format
+msgid "+%d%% here for its looks"
+msgstr "यहाँ रूप के लिए +%d%%"
+
+#, c-format
 msgid "+%d%% market prices"
 msgstr "बाज़ार भाव +%d%%"
 
@@ -1473,9 +1477,6 @@ msgstr "पूरा!"
 #, c-format
 msgid "Done: %d fights in %d s."
 msgstr "हो गया: %d लड़ाइयाँ %d सेकंड में।"
-
-msgid "double here for its looks"
-msgstr "यहाँ रूप के लिए दोगुना"
 
 #. data/sinoi_lines.json: Sinoi mumbles (strain). It means: Don't you dare... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Do’n’yo’DAR’…"
@@ -2576,6 +2577,9 @@ msgstr "इटानेमा और अंत"
 msgid "Itchy"
 msgstr "बेचैन"
 
+msgid "Its Cruro dislikes shiny fish and would rather have Hash ones."
+msgstr "यहाँ का क्रूरो चमकीली मछलियाँ नापसंद करता है और हैश मछलियाँ पसंद करता है।"
+
 #. data/roundies.json: old_sigil.about
 msgid "Its logograms say it was made before 987 A.G. Some people collect these."
 msgstr "इसके लोगोग्राम कहते हैं कि यह 987 A.G. से पहले बनी थी। कुछ लोग इन्हें इकट्ठा करते हैं।"
@@ -2583,8 +2587,9 @@ msgstr "इसके लोगोग्राम कहते हैं कि �
 msgid "Its market buys Hash fish, and pays extra."
 msgstr "यहाँ का बाज़ार हैश मछलियाँ ख़रीदता है, और ज़्यादा देता है।"
 
-msgid "Its market pays double for shiny fish, for the looks."
-msgstr "इसका बाज़ार चमकीली मछलियों के रूप के लिए दोगुना देता है।"
+#, c-format
+msgid "Its market pays %d%% more for shiny fish, for the looks."
+msgstr "इसका बाज़ार चमकीली मछलियों के रूप के लिए %d%% ज़्यादा देता है।"
 
 #. data/fish.json: hash_bagnazu.lore
 msgid "Its meat smells rotten and metallic. Bring a piece back and the bounty board pays anyway."

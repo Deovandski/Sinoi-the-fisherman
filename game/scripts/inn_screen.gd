@@ -31,7 +31,7 @@ static func _sleep(from: Node, save: Dictionary, id: String) -> void:
 	from.get_node("/root/SaveManager").save_local()
 	Market.after_trip = false
 	# He spits his Steen stick out, gets into bed and snores (issue #171).
-	Bedtime.start(from, id, Trip.scene_after_sleep(outcome))
+	Bedtime.start(from, id, Trip.scene_after_sleep(outcome), Inn.lore_name(str(save.get("location", "")), id))
 
 
 func _ready() -> void:
@@ -113,6 +113,9 @@ func _inn_card(t: Dictionary, full: int, now: int) -> PanelContainer:
 	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(name_label)
 	col.add_child(head)
+	# Its level by the name (issue #360), beside the ball's icon.
+	if Inn.lore_name(str(_save.get("location", "")), id) != "":
+		col.add_child(_label(tr(str(t.get("name", id))), 7, Color("9fc3d6")))
 	col.add_child(_label(tr(str(t.get("about", ""))), 7, Color("c0cbdc")))
 	var wake := Inn.wake_energy(id, full, now)
 	col.add_child(_label(tr("Wake with %d energy.") % wake, 7, Color("63c74d")))

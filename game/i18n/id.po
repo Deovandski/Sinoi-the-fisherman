@@ -306,11 +306,11 @@ msgstr "Tiap poin: firasat di mana dan kapan satu ikan lagi menggigit, dan cuaca
 msgid "A shark loan is long overdue and the danger is high: each night the sharks may threaten Itanema."
 msgstr "Pinjaman rentenir sudah lama menunggak dan bahayanya tinggi: setiap malam para rentenir bisa mengancam Itanema."
 
-msgid "A shiny one from Fost Run: the same fish, but some markets pay double for its looks."
-msgstr "Yang berkilau dari Fost Run: ikan yang sama, tetapi beberapa pasar membayar dua kali lipat karena penampilannya."
+msgid "A shiny one from Fost Run: the same fish, but some markets pay more for its looks, and Cruros like it less."
+msgstr "Yang berkilau dari Fost Run: ikan yang sama, tetapi beberapa pasar membayar lebih karena penampilannya, dan Cruro kurang menyukainya."
 
-msgid "A shiny one! Some markets pay double for its looks."
-msgstr "Yang berkilau! Beberapa pasar membayar dua kali lipat karena penampilannya."
+msgid "A shiny one! Some markets pay more for its looks."
+msgstr "Yang berkilau! Beberapa pasar membayar lebih karena penampilannya."
 
 #. data/fish.json: dock_sanbi.description
 msgid "A small, plain offshoot of the Sanbi that lives off the docks: the same big lips and eyes, half the fight, and hardly worth selling."
@@ -1292,6 +1292,10 @@ msgid "%d%% a day"
 msgstr "%d%% sehari"
 
 #, c-format
+msgid "+%d%% here for its looks"
+msgstr "+%d%% di sini karena penampilannya"
+
+#, c-format
 msgid "+%d%% market prices"
 msgstr "+%d%% harga pasar"
 
@@ -1444,9 +1448,6 @@ msgstr "Selesai!"
 #, c-format
 msgid "Done: %d fights in %d s."
 msgstr "Selesai: %d pertarungan dalam %d dtk."
-
-msgid "double here for its looks"
-msgstr "dua kali lipat di sini karena penampilannya"
 
 #. data/sinoi_lines.json: Sinoi mumbles (strain). It means: Don't you dare... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Do’n’yo’DAR’…"
@@ -2537,6 +2538,9 @@ msgstr "Itanema dan akhir cerita"
 msgid "Itchy"
 msgstr "Gelisah"
 
+msgid "Its Cruro dislikes shiny fish and would rather have Hash ones."
+msgstr "Cruro di sini tidak suka ikan berkilau dan lebih memilih ikan Hash."
+
 #. data/roundies.json: old_sigil.about
 msgid "Its logograms say it was made before 987 A.G. Some people collect these."
 msgstr "Logogramnya bilang segel ini dibuat sebelum 987 A.G. Ada orang yang mengoleksinya."
@@ -2544,8 +2548,9 @@ msgstr "Logogramnya bilang segel ini dibuat sebelum 987 A.G. Ada orang yang meng
 msgid "Its market buys Hash fish, and pays extra."
 msgstr "Pasarnya membeli ikan Hash, dan membayar lebih."
 
-msgid "Its market pays double for shiny fish, for the looks."
-msgstr "Pasarnya membayar dua kali lipat untuk ikan berkilau, demi penampilannya."
+#, c-format
+msgid "Its market pays %d%% more for shiny fish, for the looks."
+msgstr "Pasarnya membayar %d%% lebih untuk ikan berkilau, demi penampilannya."
 
 #. data/fish.json: hash_bagnazu.lore
 msgid "Its meat smells rotten and metallic. Bring a piece back and the bounty board pays anyway."

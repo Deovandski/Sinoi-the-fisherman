@@ -619,7 +619,7 @@ func _on_caught() -> void:
 	_scene.caught(FishCatalog.art(item, 16), int(_catch.quality) >= 2 or bool(_catch.get("shiny", false)))
 	var lines: Array = ["%s, %.1f cm" % [tr(reward.quality_name), reward.size_cm]]
 	if bool(_catch.get("shiny", false)):   # Fost Run's shiny version (issue #360)
-		lines.append(tr("A shiny one! Some markets pay double for its looks."))
+		lines.append(tr("A shiny one! Some markets pay more for its looks."))
 	if levels > 0:
 		lines.append(tr("+%d XP. Level up! Level %d") % [xp, int(Skills.progress(_save).level)])
 		Sound.play("coins")

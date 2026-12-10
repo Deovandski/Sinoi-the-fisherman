@@ -306,11 +306,11 @@ msgstr "ทุกแต้ม: รู้สึกได้ว่าปลาอ�
 msgid "A shark loan is long overdue and the danger is high: each night the sharks may threaten Itanema."
 msgstr "หนี้นอกระบบเลยกำหนดมานานและอันตรายสูง ทุกคืนเจ้าหนี้อาจขู่อิตาเนมา"
 
-msgid "A shiny one from Fost Run: the same fish, but some markets pay double for its looks."
-msgstr "ตัวแวววาวจากฟอสต์รัน: ปลาชนิดเดิม แต่บางตลาดจ่ายสองเท่าเพราะหน้าตา"
+msgid "A shiny one from Fost Run: the same fish, but some markets pay more for its looks, and Cruros like it less."
+msgstr "ตัวแวววาวจากฟอสต์รัน: ปลาชนิดเดิม แต่บางตลาดจ่ายมากขึ้นเพราะหน้าตา และครูโรไม่ค่อยชอบมัน"
 
-msgid "A shiny one! Some markets pay double for its looks."
-msgstr "ตัวแวววาว! บางตลาดจ่ายสองเท่าเพราะหน้าตา"
+msgid "A shiny one! Some markets pay more for its looks."
+msgstr "ตัวแวววาว! บางตลาดจ่ายมากขึ้นเพราะหน้าตา"
 
 #. data/fish.json: dock_sanbi.description
 msgid "A small, plain offshoot of the Sanbi that lives off the docks: the same big lips and eyes, half the fight, and hardly worth selling."
@@ -1292,6 +1292,10 @@ msgid "%d%% a day"
 msgstr "%d%% ต่อวัน"
 
 #, c-format
+msgid "+%d%% here for its looks"
+msgstr "ที่นี่ +%d%% เพราะหน้าตา"
+
+#, c-format
 msgid "+%d%% market prices"
 msgstr "+%d%% ราคาตลาด"
 
@@ -1444,9 +1448,6 @@ msgstr "เสร็จ!"
 #, c-format
 msgid "Done: %d fights in %d s."
 msgstr "เสร็จ: %d รอบ ใน %d วินาที"
-
-msgid "double here for its looks"
-msgstr "ที่นี่จ่ายสองเท่าเพราะหน้าตา"
 
 #. data/sinoi_lines.json: Sinoi mumbles (strain). It means: Don't you dare... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Do’n’yo’DAR’…"
@@ -2537,6 +2538,9 @@ msgstr "อิตาเนมาและฉากจบ"
 msgid "Itchy"
 msgstr "หงุดหงิด"
 
+msgid "Its Cruro dislikes shiny fish and would rather have Hash ones."
+msgstr "ครูโรที่นี่ไม่ชอบปลาแวววาว อยากได้ปลาแฮชมากกว่า"
+
 #. data/roundies.json: old_sigil.about
 msgid "Its logograms say it was made before 987 A.G. Some people collect these."
 msgstr "โลโกแกรมบนนั้นบอกว่าทำขึ้นก่อน 987 A.G. บางคนก็สะสมของพวกนี้"
@@ -2544,8 +2548,9 @@ msgstr "โลโกแกรมบนนั้นบอกว่าทำขึ
 msgid "Its market buys Hash fish, and pays extra."
 msgstr "ตลาดที่นี่รับซื้อปลาแฮช และให้ราคาพิเศษ"
 
-msgid "Its market pays double for shiny fish, for the looks."
-msgstr "ตลาดที่นี่จ่ายสองเท่าให้ปลาแวววาว เพราะหน้าตา"
+#, c-format
+msgid "Its market pays %d%% more for shiny fish, for the looks."
+msgstr "ตลาดที่นี่จ่ายให้ปลาแวววาวมากขึ้น %d%% เพราะหน้าตา"
 
 #. data/fish.json: hash_bagnazu.lore
 msgid "Its meat smells rotten and metallic. Bring a piece back and the bounty board pays anyway."

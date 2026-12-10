@@ -12,7 +12,7 @@
 		"'hash': Hash fish are trophies (Deovandski, 2026-12-03): only the 'interested' places' markets buy them, and they pay 'extra' times the usual price (with the day's swing); elsewhere they aren't wanted.",
 		"Forway embassies post bounties for them too (issue #84).",
 		"Which places are interested is Claude's first pick (issue #83), without Cruro (no market) and Fuhrair and Gandew (Sinoi never goes there): Deovandski, 2026-12-04, issue #268.",
-		"'shiny' (issue #360): a shiny fish from Fost Run (waters.json 'shiny') sells for 'factor' times its price at the 'buyers' markets, which like it for the looks (Deovandski: 'Some merchants and people like it more purely for the looks'); elsewhere it sells like any other. Forway for its monthly Fashion Show and its fashion journal, and Waterfall, whose tourists come for its beauty (City.md), are Claude's picks."
+		"'shiny' (issue #360): what a market pays for a shiny fish from Fost Run (waters.json 'shiny'), times its usual price, because some like it for the looks (Deovandski: 'Some merchants and people like it more purely for the looks'). Forway and Gandew pay double, Freeish 1.5 times (Deovandski, 2026-12-10); elsewhere it sells like any other."
 	],
 	"variance": 0.25,
 	"no_market": ["Hifuna", "Aldemeri", "Cruro"],
@@ -70,7 +70,7 @@
 			}
 		}
 	],
-	"shiny": {"buyers": ["Forway", "Waterfall"], "factor": 2.0},
+	"shiny": {"Forway": 2.0, "Gandew": 2.0, "Freeish": 1.5},
 	"hash": {
 		"extra": 1.6,
 		"interested": ["Sanbi", "Forway", "Tolerideme", "Freeish", "Ganyrami", "Endlessfog"]

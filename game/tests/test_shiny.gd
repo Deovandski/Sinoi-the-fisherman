@@ -14,6 +14,7 @@ func _init() -> void:
 	_test_same_fish()
 	_test_art()
 	_test_price()
+	_test_cruro()
 	_test_journal()
 	if _failures == 0:
 		print("SHINY OK")
@@ -71,9 +72,23 @@ func _test_art() -> void:
 func _test_price() -> void:
 	var plain := {"fish": "sabala", "value": 20}
 	var s := {"fish": "sabala", "value": 20, "shiny": true}
-	for place in ["Forway", "Waterfall"]:
-		_check(Market.price(s, place, 5) >= Market.price(plain, place, 5) * 2 - 1 and Market.likes_shiny(place), "%s pays double for the looks" % place)
+	for place in ["Forway", "Gandew"]:
+		_check(Market.price(s, place, 5) >= Market.price(plain, place, 5) * 2 - 1 and is_equal_approx(Market.looks_factor(place), 2.0), "%s pays double for the looks" % place)
+	_check(is_equal_approx(Market.looks_factor("Freeish"), 1.5) and Market.likes_shiny("Freeish"), "Freeish pays 1.5 times")
 	_check(Market.price(s, "Deltacross", 5) == Market.price(plain, "Deltacross", 5) and not Market.likes_shiny("Deltacross"), "elsewhere, the usual price")
+	_check(not Market.likes_shiny("Waterfall"), "Waterfall, where they bite, pays the usual price")
+
+
+## Cruros dislike shiny fish, preferring Hash (Deovandski, 2026-12-10).
+func _test_cruro() -> void:
+	var save: Dictionary = SaveManagerScript.default_data()
+	var bag := Bags.backpack(save.play)
+	bag.add_to_hand("sabala_shiny", 0, {"fish": "sabala", "shiny": true, "value": 10})
+	bag.add_to_hand("hash_karkoi", 0, {"fish": "hash_karkoi", "value": 30})
+	var shiny_offer := {"want": "sabala", "count": 1}
+	var hash_offer := {"want": "karkoi", "count": 1}
+	_check(is_equal_approx(Barter.have(bag, shiny_offer), 0.25), "a shiny fish counts a quarter to a Cruro")
+	_check(Barter.have(bag, hash_offer) > Barter.have(bag, shiny_offer), "less than a Hash one")
 
 
 func _test_journal() -> void:

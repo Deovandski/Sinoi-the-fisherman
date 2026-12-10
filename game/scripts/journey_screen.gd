@@ -425,6 +425,8 @@ static func night_choice(o: Dictionary, save: Dictionary) -> Dictionary:
 	var look: Array = night_look(id)
 	c["icon"] = HudIcons.icon(look[0])
 	c["caption"] = look[1]
+	if _kind(id) == "inn":   # the inn's own name, or its level (issue #360)
+		c["caption"] = TranslationServer.translate(str(o.name)) if o.has("name") else option_name(id)
 	var about := ""
 	if _kind(id) == "inn":
 		about = TranslationServer.translate(str(Inn.tier(id).get("about", ""))) + " "
