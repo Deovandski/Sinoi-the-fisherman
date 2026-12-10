@@ -79,6 +79,9 @@ def collect() -> dict:
                 add(po_escape(m[key]), None, f"#. data/fight_modes.json: {m['id']}.{key}")
     for pl in data("places.json").get("places", []):
         add(po_escape(pl["name"]), None, f"#. data/places.json: {pl['id']}.name")
+        for f in pl.get("fishing", []):   # a spot with its own name (End Lake, issue #349)
+            if f.get("name"):
+                add(po_escape(f["name"]), None, f"#. data/places.json: {pl['id']}.fishing name (a place in the World Lore: write it as the glossary does)")
         if pl.get("water"):
             add(po_escape(pl["water"]), None, f"#. data/places.json: {pl['id']}.water")
     # The Time Keeper's half timehunks (issue #467): their names (Vraki words,
@@ -131,7 +134,7 @@ def collect() -> dict:
     gear = data("gear.json")
     for w in gear.get("weights", []):
         add(po_escape(w["name"]), None, f"#. data/gear.json: weights.{w['id']}.name")
-    for group in ("rods", "reels", "tackle", "camps"):
+    for group in ("rods", "reels", "tackle", "camps", "nets"):
         for g in gear.get(group, []):
             for key in ("name", "about"):
                 if g.get(key):
@@ -149,6 +152,9 @@ def collect() -> dict:
     for a in data("achievements.json").get("achievements", []):
         for key in ("name", "about"):
             add(po_escape(a[key]), None, f"#. data/achievements.json: {a['id']}.{key}")
+    for j in data("junk.json").get("items", []):   # issue #349
+        add(po_escape(j["name"]), None, f"#. data/junk.json: {j['id']}.name (junk or treasure from the World Lore)")
+        add(po_escape(j["lore"]), None, f"#. data/junk.json: {j['id']}.lore (a line about it)")
     for g in data("land_games.json").get("games", []):   # issue #257
         add(po_escape(g["name"]), None, f"#. data/land_games.json: {g['id']}.name (a land game: Sinoi off the line)")
         add(po_escape(g["hint"]), None, f"#. data/land_games.json: {g['id']}.hint (how to play it)")

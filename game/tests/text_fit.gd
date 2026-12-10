@@ -147,6 +147,11 @@ func _popups(code: String, name: String, screen: Node) -> void:
 				screen.call("_toast", TranslationServer.translate("Sunset"), "%s · %s" % [TranslationServer.translate("Monnalow"), TranslationServer.translate("Nighttime")])
 				await _frames()
 				_check(code, "trip › sunset card", screen)
+			# Junk on the line, with its lore line (issue #349).
+			if screen.has_method("_on_junk"):
+				screen.call("_on_junk", Junk.as_catch(Junk.entry("junk_soggy_forway_and_you"), RandomNumberGenerator.new()))
+				await _frames()
+				_check(code, "trip › junk", screen)
 		"play_map":
 			# Each place's pop-up, where Sinoi is and away.
 			for p in Travel.places():

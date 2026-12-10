@@ -30,6 +30,13 @@ var _streak := 0
 var _caught := 0
 var _over := false
 var _catch := {}        # the fish in the catch dialog
+## A net's haul, all kept at once (issue #349): [catch data].
+var _haul: Array = []
+## The net is out instead of the rod (issue #349): only from a boat.
+var _net_on := false
+var _net_button: Button
+## The leather bag's balls went straight into the purse: nothing to pack.
+var _purse_only := false
 var _rng := RandomNumberGenerator.new()
 
 var _sky: WeatherOverlay
@@ -110,6 +117,13 @@ func _ready() -> void:
 	top.add_child(_title)
 	# No loan sharks' danger here: their screen and card live on the world
 	# map only (issue #429: "hide the loan shark screen during gameplay").
+	# The net (issue #349; Deovandski: boats only): rod or net, from a boat.
+	if not _net().is_empty() and _from_boat():
+		# It says what he casts: the rod, or the net (gold).
+		_net_button = UiParts.small_button(tr("Rod"), _toggle_net)
+		_net_button.toggle_mode = true
+		top.add_child(_net_button)
+		Explain.attach(_net_button, func() -> Dictionary: return {"title": tr(str(_net().get("name", ""))), "text": Gear.about(_net())})
 	_bag_button = UiParts.small_button("", _open_bag)
 	top.add_child(_bag_button)
 	Explain.attach(_bag_button, func() -> Dictionary: return Explainers.backpack())
@@ -238,7 +252,8 @@ func _refresh() -> void:
 	var place := tr(str(Travel.place(str(_trip.get("place", ""))).get("name", "")))
 	# Out at sea, the zone he sailed to names the water (issue #432).
 	var zone := Waters.name_of(str(_trip.get("water", "")))
-	var water := tr(zone) if zone != "" else Travel.kind_name(str(_trip.get("kind", "")))
+	var spot_name := _spot_name()
+	var water := tr(zone) if zone != "" else (spot_name if spot_name != "" else Travel.kind_name(str(_trip.get("kind", ""))))
 	_title.text = "%s · %s · %s · %s" % [place, water, tr("Night") if _night else tr("Day"), Weather.label(_weather())]
 	_bag_button.text = tr("Bag %d/%d") % [_bag.used_cells(), _bag.size.x * _bag.size.y]
 	_scene.energy = int(_save.play.get("energy", 0))
@@ -315,7 +330,8 @@ func _process(delta: float) -> void:
 ## a sunrise is a new day. Returns false when the trip can't go on (out of
 ## energy, or the night brought the sharks).
 func _spend(seconds: float) -> bool:
-	var r := TimeKeeper.play(_save, seconds)
+	# A net drains the energy twice as fast (issue #349; Deovandski).
+	var r := TimeKeeper.play(_save, seconds, 2.0 if _net_on else 1.0)
 	_scene.energy_part = TimeKeeper.bar_left(_save)
 	if int(r.bars) > 0:
 		SaveManager.save_local()
@@ -458,19 +474,32 @@ func _bite() -> void:
 	# The gear in the backpack (issue #45): tackle draws rarer fish; right
 	# after a snapped line only fish the rod can land bite.
 	var fx := Gear.effects(_bag)
-	var landable := func(f: Dictionary) -> bool: return Gear.can_land(fx, f)
-	var fish := Trip.pick(str(_trip.get("kind", "shore")), _night, _rng, str(_trip.get("place", "")), weather, Seasons.now(_save),
-		float(fx.rarity), landable if _snapped_last else Callable(), str(_trip.get("water", "")))
-	var landable_only := _snapped_last
-	_snapped_last = false
-	# Young, adult or a legend (issues #45, #269).
-	fish = Trip.age_roll(fish, _trip, int(_save.play.get("day", 1)), _night, fx, _rng, landable_only)
-	if not Gear.can_land(fx, fish):
-		_snap(fish)
-		return
+	var fish := {}
+	# Sometimes it isn't a fish (issue #349): junk or treasure, more of it
+	# with a net. It's a short, easy fight, and he finds out once it's landed.
+	var junk := Junk.roll(str(_trip.get("kind", "shore")), str(_trip.get("place", "")), Seasons.now(_save), _rng,
+		SpotCatalog.spot(str(_trip.get("spot", ""))), float(_net().get("junk", 1.0)) if _net_on else 1.0)
+	if not junk.is_empty():
+		fish = junk
+	else:
+		var landable := func(f: Dictionary) -> bool: return Gear.can_land(fx, f)
+		var allowed: Callable = landable if _snapped_last else Callable()
+		if _net_on:   # a net hauls light and medium fish, never a Hash one (Deovandski)
+			allowed = Trip.net_can_haul
+		fish = Trip.pick(str(_trip.get("kind", "shore")), _night, _rng, str(_trip.get("place", "")), weather, Seasons.now(_save),
+			float(fx.rarity), allowed, str(_trip.get("water", "")))
+		var landable_only := _snapped_last
+		_snapped_last = false
+		# Young, adult or a legend (issues #45, #269).
+		fish = Trip.age_roll(fish, _trip, int(_save.play.get("day", 1)), _night, fx, _rng, landable_only)
+		if not _net_on and not Gear.can_land(fx, fish):
+			_snap(fish)
+			return
 	_fight = FishFight.new(fish, _stage.pad_side())
 	# A better rod makes every fight easier; a reel gives a head start.
 	_fight.difficulty_bonus = (Trip.night_difficulty() if _night else 0.0) + Weather.difficulty(weather) + Steen.difficulty(_save) - float(fx.ease)
+	if bool(fish.get("junk", false)):   # junk is easy whatever the night or the weather
+		_fight.difficulty_bonus = 0.0
 	if float(fx.head_start) > 0.0:
 		_fight.start = minf(_fight.start + float(fx.head_start), 0.9)
 		_fight.restart()
@@ -564,43 +593,21 @@ func _escaped(banner: String) -> void:
 
 func _on_caught() -> void:
 	var fish := _fight.fish
-	# Tackle (issue #45): better quality, and more pearls.
-	var fx := Gear.effects(_bag)
-	var rewards := FishCatalog.rewards().duplicate()
-	rewards["quality_bonus"] = float(fx.quality)
-	rewards["pearls_bonus"] = float(fx.pearls_bonus)
-	rewards["size_push"] = Waters.size_push(str(_trip.get("water", "")))   # The Deep (issue #432)
-	var reward := CatchReward.roll(fish, _streak, _fight.fight_accuracy(), _rng, rewards)
+	_haul = []
+	_purse_only = false
+	if bool(fish.get("junk", false)):
+		_on_junk(fish)
+		return
+	_catch = _land(fish, _fight.fight_accuracy())
 	_streak += 1
-	_catch = {
-		"fish": str(fish.id),
-		"quality": int(reward.quality),
-		"size_cm": float(reward.size_cm),
-		"value": Trip.catch_value(reward, _night),
-		"night": _night,
-		"place": str(_trip.get("place", "")),
-		"caught_at": Time.get_datetime_string_from_system(true),
-	}
-	var young := bool(fish.get("young", false))
-	if young:   # issue #45: half the fish, half the backpack room
-		_catch["young"] = true
-	var legend := FishCatalog.is_legend(fish)
-	if legend:   # issue #269: a legend, bigger in everything
-		_catch["legend"] = true
-	# The journal counts it now; its pearls come when it's sold (issue #60).
-	var entry := {"fish": _catch.fish, "pearls": 0, "quality": _catch.quality, "size_cm": _catch.size_cm, "streak": _streak - 1, "caught_at": _catch.caught_at,
-		"day": int(_save.play.get("day", 1)), "place": _catch.place, "night": _night}
-	if young:
-		entry["young"] = true
-	if legend:
-		entry["legend"] = true
-	_save.catches.append(entry)
-	Journal.record(_save.journal, entry)
-	# Achievements (issue #136): the catch, its kind, day or night.
-	Achievements.caught(_save, fish, _night)
-	# XP: one a fish, double for a Hash fish (issue #82).
+	# XP: one a fish, double for a Hash fish (issue #82); a net's haul earns
+	# the XP of the fish fought for only.
 	var xp := Skills.xp_for(fish, _save)
 	var levels := Skills.add_xp(_save, xp)
+	if _net_on:
+		_net_haul(fish, xp, levels)
+		return
+	var reward := {"quality_name": _quality_name(int(_catch.quality)), "size_cm": float(_catch.size_cm)}
 	SaveManager.save_local()
 	_stage.time_left = -1.0
 	_stage.play_sound("catch")
@@ -632,6 +639,20 @@ func _on_dialog(choice: int) -> void:
 		return
 	_scene.release()
 	_scene.locked = false
+	if _purse_only:   # the leather bag's balls are already in his purse
+		_purse_only = false
+		_stage.held = false
+		_after_fish()
+		return
+	if choice == 0 and not _haul.is_empty():   # a net's haul goes in all at once (issue #349)
+		Sound.play("pack")
+		for c in _haul:
+			_bag.add_to_hand(str(c.fish) + FishCatalog.age_suffix(c), 0, c.duplicate())
+		_haul = []
+		_store_bag()
+		_pack.open(_bag)
+		return
+	_haul = []
 	if choice == 0:
 		Sound.play("pack")
 		var item := str(_catch.fish) + FishCatalog.age_suffix(_catch)
@@ -642,6 +663,153 @@ func _on_dialog(choice: int) -> void:
 		Sound.play("throw_back")
 		_stage.held = false
 		_after_fish()
+
+
+## A fish landed: rolled (tackle, the net), counted in the journal and the
+## achievements, and its catch data for the backpack. No XP here.
+func _land(fish: Dictionary, accuracy: float) -> Dictionary:
+	# Tackle (issue #45): better quality, and more pearls; a net, worse (issue #349).
+	var fx := Gear.effects(_bag)
+	var rewards := FishCatalog.rewards().duplicate()
+	rewards["quality_bonus"] = float(fx.quality) + (float(_net().get("quality", 0.0)) if _net_on else 0.0)
+	rewards["pearls_bonus"] = float(fx.pearls_bonus)
+	rewards["size_push"] = Waters.size_push(str(_trip.get("water", "")))   # The Deep (issue #432)
+	var reward := CatchReward.roll(fish, _streak, accuracy, _rng, rewards)
+	var c := {
+		"fish": str(fish.id),
+		"quality": int(reward.quality),
+		"size_cm": float(reward.size_cm),
+		"value": Trip.catch_value(reward, _night),
+		"night": _night,
+		"place": str(_trip.get("place", "")),
+		"caught_at": Time.get_datetime_string_from_system(true),
+	}
+	var young := bool(fish.get("young", false))
+	if young:   # issue #45: half the fish, half the backpack room
+		c["young"] = true
+	var legend := FishCatalog.is_legend(fish)
+	if legend:   # issue #269: a legend, bigger in everything
+		c["legend"] = true
+	# The journal counts it now; its pearls come when it's sold (issue #60).
+	var entry := {"fish": c.fish, "pearls": 0, "quality": c.quality, "size_cm": c.size_cm, "streak": _streak, "caught_at": c.caught_at,
+		"day": int(_save.play.get("day", 1)), "place": c.place, "night": _night}
+	if young:
+		entry["young"] = true
+	if legend:
+		entry["legend"] = true
+	_save.catches.append(entry)
+	Journal.record(_save.journal, entry)
+	# Achievements (issue #136): the catch, its kind, day or night.
+	Achievements.caught(_save, fish, _night)
+	return c
+
+
+func _quality_name(q: int) -> String:
+	var names: Array = FishCatalog.rewards().get("quality_names", ["Normal"])
+	return str(names[clampi(q, 0, names.size() - 1)])
+
+
+## Junk or treasure on the line (issue #349): what it is and what it's worth.
+## The leather bag's balls go straight into his purse.
+func _on_junk(item: Dictionary) -> void:
+	var value := Junk.worth(item, _rng)
+	var treasure := Junk.is_treasure(str(item.id))
+	var place := str(_trip.get("place", ""))
+	_stage.time_left = -1.0
+	_stage.play_sound("catch")
+	Sound.play("fanfare" if treasure else "splash")
+	_stage.held = true
+	_scene.locked = true
+	_scene.caught(FishCatalog.art(str(item.id), 16), treasure)
+	var title := (tr("Treasure! %s") if treasure else tr("Junk: %s")) % tr(str(item.name))
+	var lines: Array = [tr(str(item.get("lore", "")))]
+	if bool(item.get("purse", false)):
+		_purse_only = true
+		_save.pearls = int(_save.get("pearls", 0)) + value
+		Achievements.purse(_save)
+		Sound.play("coins")
+		SaveManager.save_local()
+		_refresh()
+		lines.append(Money.text(tr("Found %s inside!"), [value], 8, Color("ffd166")))
+		_dialog.open(FishCatalog.art(str(item.id), 32), title, lines, [tr("Finders keepers")], _stage.position + _stage.box_rect().get_center())
+		return
+	_catch = Junk.catch_data(item, value, place)
+	SaveManager.save_local()
+	if value > 0:
+		lines.append(Money.text(tr("Worth about %s"), [value], 8, Color("c9dbe4")))
+	else:
+		lines.append(tr("Worth nothing."))
+	_dialog.open(FishCatalog.art(str(item.id), 32), title, lines, [tr("Keep"), tr("Toss it")], _stage.position + _stage.box_rect().get_center())
+
+
+## The net's haul (issue #349): the fish fought for and a few more from the
+## same water, light and medium only, never Hash, plus whatever junk came up.
+func _net_haul(first: Dictionary, xp: int, levels: int) -> void:
+	var net := _net()
+	var h: Array = net.get("haul", [2, 3])
+	var n := _rng.randi_range(int(h[0]), int(h[1]))
+	_haul = [_catch]
+	var names := [FishCatalog.display_name(first)]
+	var found := 0
+	var fx := Gear.effects(_bag)
+	for i in n - 1:
+		var junk := Junk.roll(str(_trip.get("kind", "shore")), str(_trip.get("place", "")), Seasons.now(_save), _rng,
+			SpotCatalog.spot(str(_trip.get("spot", ""))), float(net.get("junk", 1.0)))
+		if not junk.is_empty():
+			var worth := Junk.worth(junk, _rng)
+			names.append(tr(str(junk.name)))
+			if bool(junk.get("purse", false)):
+				found += worth
+			else:
+				_haul.append(Junk.catch_data(junk, worth, str(_trip.get("place", ""))))
+			continue
+		var fish := Trip.pick(str(_trip.get("kind", "shore")), _night, _rng, str(_trip.get("place", "")), _weather(), Seasons.now(_save),
+			float(fx.rarity), Trip.net_can_haul, str(_trip.get("water", "")))
+		fish = Trip.age_roll(fish, _trip, int(_save.play.get("day", 1)), _night, fx, _rng, false)
+		if not Trip.net_can_haul(fish):   # a legend slipped through the mesh
+			continue
+		_haul.append(_land(fish, _fight.fight_accuracy()))
+		names.append(FishCatalog.display_name(fish))
+	if found > 0:
+		_save.pearls = int(_save.get("pearls", 0)) + found
+		Achievements.purse(_save)
+	SaveManager.save_local()
+	_refresh()
+	_stage.time_left = -1.0
+	_stage.play_sound("catch")
+	Sound.play("fanfare")
+	Sound.play("splash")
+	_stage.held = true
+	_scene.locked = true
+	_scene.caught(FishCatalog.art(str(_catch.fish) + FishCatalog.age_suffix(_catch), 16), false)
+	var lines: Array = [", ".join(names)]
+	if found > 0:
+		lines.append(Money.text(tr("A purse in the net: %s"), [found], 8, Color("ffd166")))
+	if levels > 0:
+		lines.append(tr("+%d XP. Level up! Level %d") % [xp, int(Skills.progress(_save).level)])
+		Sound.play("coins")
+	else:
+		lines.append(tr("+%d XP") % xp)
+	_dialog.open(FishCatalog.art(str(_catch.fish) + FishCatalog.age_suffix(_catch), 32), tr_n("Hauled in %d catch!", "Hauled in %d catches!", names.size()) % names.size(),
+		lines, [tr("Keep them all"), tr("Throw them back")], _stage.position + _stage.box_rect().get_center())
+
+
+## The net he carries ({} for none).
+func _net() -> Dictionary:
+	return Gear.carried(_bag).get("net", {})
+
+
+## Fishing from a boat here (spots.json 'boat'; the net is for boats only).
+func _from_boat() -> bool:
+	return str(SpotCatalog.spot(str(_trip.get("spot", ""))).get("boat", "shore")) != "shore"
+
+
+func _toggle_net() -> void:
+	_net_on = _net_button.button_pressed
+	_net_button.text = tr("Net") if _net_on else tr("Rod")
+	_net_button.add_theme_color_override("font_color", Color("ffd166") if _net_on else Color("eef6fa"))
+	_net_button.add_theme_color_override("font_pressed_color", Color("ffd166"))
+	_scene.say("cast", true)
 
 
 func _after_pack() -> void:
@@ -731,7 +899,17 @@ func _refresh_meter() -> void:
 
 ## What's fished here: the place's water when it names it (Lukewarm Lake),
 ## else the place and the kind ("Forway shore").
+## The name of a spot that has its own (End Lake, issue #349), else "".
+func _spot_name() -> String:
+	for f in Travel.fishing(str(_trip.get("place", ""))):
+		if str(f.get("spot", "")) == str(_trip.get("spot", "")) and str(f.get("name", "")) != "":
+			return tr(str(f.name))
+	return ""
+
+
 func _water_name() -> String:
+	if _spot_name() != "":
+		return _spot_name()
 	var place := Travel.place(str(_trip.get("place", "")))
 	var water := str(place.get("water", ""))
 	if water.contains("Lake") and str(_trip.get("kind", "")) == "lake":

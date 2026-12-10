@@ -44,6 +44,9 @@ static func entry(id: String) -> Dictionary:
 		var adult := entry(id.trim_suffix(YOUNG_SUFFIX))
 		if not adult.is_empty():
 			return young(adult)
+	# Junk and treasure (issue #349): not fish, but backpack pieces like them.
+	if id.begins_with(Junk.PREFIX):
+		return Junk.entry(id)
 	# "<id>_legend": a legend (issue #269), at the middle of its scale.
 	if id.ends_with(LEGEND_SUFFIX):
 		var adult := entry(id.trim_suffix(LEGEND_SUFFIX))
@@ -285,6 +288,13 @@ static func art(id: String, px := 32) -> Texture2D:
 	if id.ends_with(LEGEND_SUFFIX):   # a legend too, with a sapphire king's crown (issue #269)
 		return _crowned(id.trim_suffix(LEGEND_SUFFIX), px)
 	var label: String = {12: "marker12", 16: "icon16", 32: "big32"}.get(px, "big32")
+	# Junk and treasure (issue #349): their own folder, 16 and 32 px only.
+	if id.begins_with(Junk.PREFIX):
+		for folder in ["res://assets/illustrations/junk/", "res://assets/junk/", "res://assets/placeholder/junk/"]:
+			var path := "%s%s_%s.png" % [folder, id, "icon16" if px <= 16 else "big32"]
+			if ResourceLoader.exists(path):
+				return load(path)
+		return null
 	for folder in ["res://assets/illustrations/fish/", "res://assets/fish/", "res://assets/placeholder/fish/"]:
 		var path := "%sfish_%s_%s.png" % [folder, id, label]
 		if ResourceLoader.exists(path):

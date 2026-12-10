@@ -140,6 +140,8 @@ func _build() -> void:
 		for piece in _bag.fish():
 			var data: Dictionary = piece.get("data", {})
 			var fish := str(data.get("fish", piece.item))
+			if Junk.is_junk(fish):   # it eats fish, not junk (issue #349)
+				continue
 			var row := Button.new()
 			row.custom_minimum_size = Vector2(0, 22)
 			row.focus_mode = Control.FOCUS_NONE

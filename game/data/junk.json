@@ -1,0 +1,44 @@
+{
+	"_about": [
+		"Junk and treasure on the line (issue #349; Deovandski, 2026-12-06, from watching his dad play the prototype: \"add the option for 'catching' vines, trash, boots, or a half-eaten fish sometimes too (more of an ocean thing). See other things from the world lore that can become thrash.\").",
+		"Every item comes from the World Lore (Deovandski/HusbandOutWorld, Natural and Crafted Resources.md › Junk & Treasure; Deovandski: \"every junk item (and treasure) is written into the World Lore first, like a new fish\"); 'name' and 'lore' follow its entries.",
+		"Sometimes a bite isn't a fish: 'chance' by kind of water (the ocean the most, Deovandski: \"more of an ocean thing\"), or a spot's own 'junk' in spots.json (End Lake, Forway's sewage lake: nearly everything).",
+		"Of what comes up, 'treasure' is the share that's treasure (Deovandski: \"trinkets treasure like pearl, gold, iron rings, and jewelry, and a rare find of a leather bag of balls in with money inside\"; he picked both readings: a loose pearl and a gold nugget, and rings of iron, gold and pearl); a spot can raise it ('treasure' in spots.json).",
+		"Within each, an item comes up as often as its 'weight', in the 'waters' it lists (all when it lists none), and only at the 'places' it lists, if any; 'seasons' multiplies its weight like a fish's.",
+		"Junk gets a short, easy fight (Deovandski: \"one easy section, so it's still the game and you don't know it's junk until it's landed\"): one section of one of 'fight.modes', at 'fight.difficulty'.",
+		"'pearls' is what it's worth, rolled when it's landed (0: worthless, it can't be sold, only tossed); 'purse': the leather bag's balls go straight into his purse.",
+		"Junk takes room in the backpack ('shape'), so he decides what to keep, sell or toss.",
+		"'stone_buyers' (Deovandski, 2026-12-10: the kingdoms' capitals; the World Lore: spent stones are sold in bulk to be melted into glass): their markets pay 'factor' times a spent nari stone's worth.",
+		"'cleanup' (Deovandski: \"junk bounties (an embassy or market pays for cleaning up junk)\"): every embassy pays 'pearls' for each piece of junk (not treasure) handed in, up to 'per_day' a day.",
+		"Chances, weights, worth, shapes and the cleanup pay are Claude's first guess, to tune by playing."
+	],
+	"rules": {
+		"chance": {"ocean": 0.12, "shore": 0.08, "lake": 0.06, "river": 0.07},
+		"treasure": 0.1,
+		"fight": {
+			"modes": ["slide_guide", "tap_tempo", "reel_spin", "wake_trail", "beat_notes", "shake_rub"],
+			"difficulty": [0.05, 0.15]
+		},
+		"stone_buyers": {"item": "junk_spent_nari_stone", "places": ["Forway", "Sanbi", "Tolerideme", "Freeish", "Gandew"], "factor": 4},
+		"cleanup": {"pearls": 2, "per_day": 3}
+	},
+	"items": [
+		{"id": "junk_empty_nari_gel_vial", "kind": "junk", "name": "Empty Nari Gel Vial", "lore": "Everyone buys nari gels, so their empty vials end up everywhere, the water included.", "pearls": [0, 1], "shape": ["X"], "weight": 3},
+		{"id": "junk_half_eaten_fish", "kind": "junk", "name": "Half-eaten Fish", "lore": "Something bigger got to it first. Good for scraps or bait.", "pearls": [1, 2], "shape": ["XX"], "weight": 3, "waters": ["ocean", "shore"]},
+		{"id": "junk_old_boot", "kind": "junk", "name": "Old Boot", "lore": "A boot someone lost to the water. Fishers toss it.", "pearls": [0, 0], "shape": ["X", "XX"], "weight": 3},
+		{"id": "junk_rakuja_vine", "kind": "junk", "name": "Rakuja Vine", "lore": "A torn strand of the vine that only grows where it's cold.", "pearls": [2, 4], "shape": ["XXX"], "weight": 2, "seasons": {"winter": 3.0, "fall": 1.0, "spring": 0.5, "summer": 0.0}},
+		{"id": "junk_rubbery_vine", "kind": "junk", "name": "Rubbery Vine", "lore": "A length of the Wood People's rubbery vine. Good as rope.", "pearls": [1, 2], "shape": ["XXX"], "weight": 2, "waters": ["lake", "river", "shore"]},
+		{"id": "junk_soggy_forway_and_you", "kind": "junk", "name": "Soggy Forway and You", "lore": "Forway's weekly journal, too soggy to read.", "pearls": [0, 0], "shape": ["XX"], "weight": 2},
+		{"id": "junk_spent_nari_stone", "kind": "junk", "name": "Spent Nari Stone", "lore": "Clear and diamond-like once its blue fades. Stone buyers in the kingdoms' capitals melt them into glass.", "pearls": [1, 1], "shape": ["X"], "weight": 2},
+		{"id": "junk_sweetlake_bottled_water", "kind": "junk", "name": "Sweetlake Bottled Water", "lore": "The snake oil salesman's water, still sealed. Never worth its price.", "pearls": [0, 0], "shape": ["X", "X"], "weight": 1},
+		{"id": "junk_white_coral", "kind": "junk", "name": "White Coral", "lore": "The kind used for white ink. Found near Cruroland.", "pearls": [3, 6], "shape": ["XX"], "weight": 1, "places": ["Cruro", "Sanbi", "Tastyleaf"]},
+		{"id": "junk_winga_writing_feather", "kind": "junk", "name": "Winga Writing Feather", "lore": "Someone dropped it in the water. It still writes once it dries.", "pearls": [1, 2], "shape": ["X", "X"], "weight": 1.5},
+		{"id": "junk_gold_nugget", "kind": "treasure", "name": "Gold Nugget", "lore": "A lump of gold, washed into the water from who knows where.", "pearls": [40, 90], "shape": ["X"], "weight": 1.5},
+		{"id": "junk_gold_ring", "kind": "treasure", "name": "Gold Ring", "lore": "A gold ring someone lost to the water.", "pearls": [60, 120], "shape": ["X"], "weight": 1},
+		{"id": "junk_iron_ring", "kind": "treasure", "name": "Iron Ring", "lore": "A plain iron ring someone lost to the water.", "pearls": [5, 10], "shape": ["X"], "weight": 3},
+		{"id": "junk_jewelry", "kind": "treasure", "name": "Jewelry", "lore": "A necklace or a bracelet someone lost to the water.", "pearls": [50, 150], "shape": ["XX"], "weight": 1},
+		{"id": "junk_leather_bag_of_balls", "kind": "treasure", "name": "Leather Bag of Balls", "lore": "Someone's purse, lost to the water with the balls still inside. Finders keepers.", "pearls": [50, 300], "shape": ["XX", "XX"], "weight": 0.3, "purse": true},
+		{"id": "junk_loose_pearl", "kind": "treasure", "name": "Loose Pearl", "lore": "A real pearl, not the coin, found loose in the mud.", "pearls": [15, 30], "shape": ["X"], "weight": 2},
+		{"id": "junk_pearl_ring", "kind": "treasure", "name": "Pearl Ring", "lore": "A ring set with a pearl, lost to the water.", "pearls": [40, 80], "shape": ["X"], "weight": 1}
+	]
+}

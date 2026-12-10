@@ -83,11 +83,22 @@ static func buys(place: String, fish: String) -> bool:
 	return has_market(place) and (not is_hash(fish) or wants_hash(place))
 
 
+## Does this market buy this piece (its data)? Junk worth nothing is only
+## tossed (issue #349).
+static func buys_piece(place: String, data: Dictionary) -> bool:
+	var fish := str(data.get("fish", ""))
+	if Junk.is_junk(fish):
+		return has_market(place) and int(data.get("value", 0)) > 0
+	return buys(place, fish)
+
+
 ## What a caught fish (a backpack piece's data) sells for here today (0: not
 ## bought here).
 static func price(catch_data: Dictionary, place: String, day: int, barter := 1.0) -> int:
 	var fish := str(catch_data.get("fish", ""))
 	var value := float(catch_data.get("value", 0))
+	if Junk.is_junk(fish):   # junk and treasure: no daily swing; stone buyers (issue #349)
+		return Junk.price(catch_data, place, barter) if has_market(place) else 0
 	if is_hash(fish):
 		if not wants_hash(place):
 			return 0
@@ -115,7 +126,7 @@ static func sell(save: Dictionary, bag: Backpack, pieces: Array, place: String) 
 			continue
 		var data: Dictionary = piece.get("data", {})
 		var fish := str(data.get("fish", piece.item))
-		if not buys(place, fish):
+		if not buys(place, fish) or (Junk.is_junk(fish) and int(data.get("value", 0)) <= 0):
 			continue
 		sold += 1
 		if not data.has("fish"):

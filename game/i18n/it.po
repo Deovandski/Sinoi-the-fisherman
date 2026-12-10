@@ -64,6 +64,10 @@ msgstr "Un morso al tuo pesce!"
 msgid "A boiling lake"
 msgstr "Un lago che bolle"
 
+#. data/junk.json: junk_old_boot.lore (a line about it)
+msgid "A boot someone lost to the water. Fishers toss it."
+msgstr "Uno stivale che qualcuno ha perso in acqua. I pescatori lo buttano."
+
 msgid "A bundle: 1 day"
 msgstr "Un fascio: 1 giorno"
 
@@ -101,6 +105,10 @@ msgstr "Un Sanbi gigante"
 msgid "A giant Sanbi rises next to the boat and stares right at Sinoi."
 msgstr "Un Sanbi gigante emerge accanto alla barca e fissa Sinoi dritto negli occhi."
 
+#. data/junk.json: junk_gold_ring.lore (a line about it)
+msgid "A gold ring someone lost to the water."
+msgstr "Un anello d’oro che qualcuno ha perso in acqua."
+
 msgid "A Hash fish counts as half: not every Cruro wants to eat one. Fish he gives go in your backpack."
 msgstr "Un pesce Hash vale la metà: non tutti i Cruro lo vogliono mangiare. I pesci che dà finiscono nel tuo zaino."
 
@@ -135,6 +143,14 @@ msgstr "A Husband Out of This World"
 msgid "A lazy pond fish. It drifts about and gives up quickly."
 msgstr "Un pigro pesce di stagno. Va alla deriva e si arrende presto."
 
+#. data/junk.json: junk_rubbery_vine.lore (a line about it)
+msgid "A length of the Wood People's rubbery vine. Good as rope."
+msgstr "Un pezzo della liana gommosa dei Wood People. Buono come corda."
+
+#. data/junk.json: junk_gold_nugget.lore (a line about it)
+msgid "A lump of gold, washed into the water from who knows where."
+msgstr "Una pepita d’oro, portata dall’acqua chissà da dove."
+
 #. data/fish.json: hash_magatum.description
 msgid "A Magatum that only comes out at night. Its fight peaks in the middle, and the peak is high."
 msgstr "Un Magatum che esce solo di notte. La sua lotta ha il picco a metà, e il picco è alto."
@@ -158,6 +174,10 @@ msgstr[1] "Una nari gel che dà a Sinoi la faccia di un altro per %d notti: i gi
 
 msgid "A neat knot!"
 msgstr "Un bel nodo!"
+
+#. data/junk.json: junk_jewelry.lore (a line about it)
+msgid "A necklace or a bracelet someone lost to the water."
+msgstr "Una collana o un braccialetto che qualcuno ha perso in acqua."
 
 msgid "A new Egua takes his old one in part payment."
 msgstr "Una nuova Egua si paga in parte con la vecchia."
@@ -189,6 +209,10 @@ msgstr "Una notte sul ponte sotto le stelle."
 msgid "A night on the road under the stars."
 msgstr "Una notte in viaggio sotto le stelle."
 
+#. data/junk.json: junk_iron_ring.lore (a line about it)
+msgid "A plain iron ring someone lost to the water."
+msgstr "Un semplice anello di ferro che qualcuno ha perso in acqua."
+
 #. data/fish.json: fihi.description
 msgid "A platypus-eel that stores elemental energy and lets it out in shocks. Follow its wake, ride out the shocks, then reel it in before it bites back."
 msgstr "Un'anguilla-ornitorinco che accumula energia elementale e la rilascia in scosse. Segui la scia, resisti alle scosse, poi tirala su prima che morda."
@@ -209,6 +233,10 @@ msgstr "Una Ptaina"
 msgid "A Ptaina stuns the fish around the boat, and the helmsman too."
 msgstr "Una Ptaina stordisce i pesci intorno alla barca, e anche il timoniere."
 
+#, c-format
+msgid "A purse in the net: %s"
+msgstr "Una borsa nella rete: %s"
+
 #. data/fish.json: sabala.description
 msgid "A quick little striped fish that bites all day and tires fast."
 msgstr "Un pesciolino a strisce, svelto, che abbocca tutto il giorno e si stanca presto."
@@ -217,8 +245,16 @@ msgstr "Un pesciolino a strisce, svelto, che abbocca tutto il giorno e si stanca
 msgid "A real bed and a hot meal."
 msgstr "Un vero letto e un pasto caldo."
 
+#. data/junk.json: junk_loose_pearl.lore (a line about it)
+msgid "A real pearl, not the coin, found loose in the mud."
+msgstr "Una perla vera, non la moneta Pearl, trovata nel fango."
+
 msgid "A reel gives every hooked fish a head start. Move one down to buy it; it replaces yours."
 msgstr "Un mulinello dà un vantaggio a ogni pesce allamato. Spostane uno giù per comprarlo; sostituisce il tuo."
+
+#. data/junk.json: junk_pearl_ring.lore (a line about it)
+msgid "A ring set with a pearl, lost to the water."
+msgstr "Un anello con una perla, perso in acqua."
 
 #. data/gear.json: camp_bedroll.about
 msgid "A rolled blanket and a fost stone to see by. Better than the bare ground."
@@ -309,6 +345,10 @@ msgstr "Uno sciame di Walking Skin esce da Bahyum, proprio di traverso sul senti
 
 msgid "A tamed Egua was tied behind the cart. It's Sinoi's now!"
 msgstr "Dietro il carro c'era una Egua addomesticata legata. Ora è di Sinoi!"
+
+#. data/junk.json: junk_rakuja_vine.lore (a line about it)
+msgid "A torn strand of the vine that only grows where it's cold."
+msgstr "Un filo strappato della liana che cresce solo dove fa freddo."
 
 #, c-format
 msgid "A trip costs %s; you have %s."
@@ -422,6 +462,10 @@ msgstr "Amethyst"
 msgid "Amethyst inn"
 msgstr "Locanda Amethyst"
 
+#. data/gear.json: net_amethyst.name
+msgid "Amethyst net"
+msgstr "Rete Amethyst"
+
 #. data/achievements.json: amethyst_purse.name
 msgid "Amethyst Purse"
 msgstr "Borsa d'Amethyst"
@@ -468,6 +512,10 @@ msgstr "Aquamarine"
 #. data/inns.json: aquamarine.name
 msgid "Aquamarine inn"
 msgstr "Locanda Aquamarine"
+
+#. data/gear.json: net_aquamarine.name
+msgid "Aquamarine net"
+msgstr "Rete Aquamarine"
 
 #. data/achievements.json: aquamarine_purse.name
 msgid "Aquamarine Purse"
@@ -856,9 +904,16 @@ msgstr "Cerchio %d di %d · %s"
 msgid "Clash!"
 msgstr "Scontro!"
 
+msgid "Clean up the waters"
+msgstr "Ripulisci le acque"
+
 #. data/weather.json: weather clear
 msgid "Clear"
 msgstr "Sereno"
+
+#. data/junk.json: junk_spent_nari_stone.lore (a line about it)
+msgid "Clear and diamond-like once its blue fades. Stone buyers in the kingdoms' capitals melt them into glass."
+msgstr "Chiara come un diamante quando il blu svanisce. I compratori di pietre delle capitali dei regni le fondono in vetro."
 
 msgid "Close"
 msgstr "Chiudi"
@@ -1098,6 +1153,12 @@ msgid "%d more day to pay."
 msgid_plural "%d more days to pay."
 msgstr[0] "%d giorno in più per pagare."
 msgstr[1] "%d giorni in più per pagare."
+
+#, c-format
+msgid "%d more today."
+msgid_plural "%d more today."
+msgstr[0] "Ancora %d oggi."
+msgstr[1] "Ancora %d oggi."
 
 #, c-format
 msgid "%d night on deck to get there, before he fishes."
@@ -1446,6 +1507,15 @@ msgstr "Ambasciata"
 msgid "Empty"
 msgstr "Svuota"
 
+#. data/junk.json: junk_empty_nari_gel_vial.name (junk or treasure from the World Lore)
+msgid "Empty Nari Gel Vial"
+msgstr "Fiala vuota di gel nari"
+
+#. data/places.json: Forway.fishing name (a place in the World Lore: write it as the glossary does)
+#. data/spots.json: end_lake.name
+msgid "End Lake"
+msgstr "End Lake"
+
 #. data/places.json: Endlessboil.name
 msgid "Endlessboil"
 msgstr "Endlessboil"
@@ -1485,6 +1555,10 @@ msgstr "Ogni Pearl di pesce che Sinoi vende qui lo fa diventare più amico dei m
 #. data/achievements.json: every_port.name
 msgid "Every Port"
 msgstr "Ogni porto"
+
+#. data/junk.json: junk_empty_nari_gel_vial.lore (a line about it)
+msgid "Everyone buys nari gels, so their empty vials end up everywhere, the water included."
+msgstr "Tutti comprano gel nari, così le fiale vuote finiscono ovunque, anche in acqua."
 
 msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Tap to open it and move things around; a better backpack has more tabs."
 msgstr "Tutto ciò che Sinoi porta con sé: i pesci e l’attrezzatura. Il numero è quanti pesci ci sono dentro. Tocca per aprirlo e spostare le cose; uno zaino migliore ha più schede."
@@ -1574,6 +1648,9 @@ msgstr "Scopri cosa succede dopo sul sito di #HusbandOutWorld. Oppure gioca di n
 
 msgid "Find the squares"
 msgstr "Trova i quadrati"
+
+msgid "Finders keepers"
+msgstr "Chi trova tiene"
 
 #. data/fish.json: rewards.quality_names
 msgid "Fine"
@@ -1690,11 +1767,19 @@ msgid "Forway loan"
 msgstr "Prestito di Forway"
 
 #, c-format
+msgid "Forway pays %s for each piece of junk you bring in."
+msgstr "Forway paga %s per ogni rifiuto che porti."
+
+#, c-format
 msgid "Forway takes %d%% of every sale until the loan is paid"
 msgstr "Forway prende il %d%% di ogni vendita finché il prestito non è pagato"
 
 msgid "Forway's cut"
 msgstr "La parte di Forway"
+
+#. data/junk.json: junk_soggy_forway_and_you.lore (a line about it)
+msgid "Forway's weekly journal, too soggy to read."
+msgstr "Il settimanale di Forway, troppo fradicio per leggerlo."
 
 #. data/gear.json: camp_fost_pavilion.name
 msgid "Fost-lit pavilion"
@@ -1704,6 +1789,10 @@ msgstr "Padiglione illuminato a fost"
 #. data/fish.json: hash_magatum.region
 msgid "Fostwater"
 msgstr "Fostwater"
+
+#, c-format
+msgid "Found %s inside!"
+msgstr "%s trovato dentro!"
 
 #, c-format
 msgid "Found around %s"
@@ -1739,6 +1828,10 @@ msgstr "Tracce fresche attraversano la strada. Qualcosa di grosso è passato di 
 #, c-format
 msgid "From %s, for %d days."
 msgstr "Dal %s, per %d giorni."
+
+#, c-format
+msgid "From a boat: hauls %d to %d light or medium catches at once, of lower quality, and more junk. Energy drains twice as fast."
+msgstr "Da una barca: tira su da %d a %d prede leggere o medie in una volta, di qualità più bassa, e più rifiuti. L’energia cala il doppio più in fretta."
 
 #. data/roundies.json: winga_feather.about
 msgid "From a Winga, the birds that carry Forway's mail."
@@ -1862,6 +1955,14 @@ msgstr "Frugare dappertutto"
 msgid "Go to this place. Turn the reel to pick how: the kingdom's Shared Wagon (or Shared Boat at sea) for the plain fare, walking for free but slower, a Private Wagon with a bunk and an escort, or, with an Egua, riding it. Sometimes merchants offer a free ride. The fare counts every circle on the way."
 msgstr "Vai in questo posto. Gira il mulinello per scegliere come: il carro comune del regno (o la barca comune in mare) al prezzo normale, a piedi gratis ma più lento, un carro privato con cuccetta e scorta oppure, con un Egua, in groppa. A volte i mercanti offrono un passaggio gratis. Il biglietto conta ogni cerchio del percorso."
 
+#. data/junk.json: junk_gold_nugget.name (junk or treasure from the World Lore)
+msgid "Gold Nugget"
+msgstr "Pepita d’oro"
+
+#. data/junk.json: junk_gold_ring.name (junk or treasure from the World Lore)
+msgid "Gold Ring"
+msgstr "Anello d’oro"
+
 msgid "Good"
 msgstr "Bene"
 
@@ -1954,6 +2055,10 @@ msgstr "Metà"
 msgid "Half the fare on every trip, and saddlebags: one more tab in the backpack."
 msgstr "Metà biglietto in ogni viaggio, e bisacce: una scheda in più nello zaino."
 
+#. data/junk.json: junk_half_eaten_fish.name (junk or treasure from the World Lore)
+msgid "Half-eaten Fish"
+msgstr "Pesce mezzo mangiato"
+
 msgid "Halfway"
 msgstr "A metà"
 
@@ -1967,6 +2072,12 @@ msgstr "Consegna"
 #. data/achievements.json: bounty_paid.about
 msgid "Hand in a Hash bounty at a Forway embassy."
 msgstr "Consegna una taglia Hash in un'ambasciata di Forway."
+
+#, c-format
+msgid "Hand in a piece of junk (%d in your backpack)"
+msgid_plural "Hand in a piece of junk (%d in your backpack)"
+msgstr[0] "Consegna un rifiuto (%d nello zaino)"
+msgstr[1] "Consegna un rifiuto (%d nello zaino)"
 
 #. data/road_events.json: aldemeri_bandits: a choice (a button)
 msgid "Hand it over"
@@ -2032,6 +2143,12 @@ msgstr "Hash Magatum"
 #. data/fish.json: hash_sanbi.name
 msgid "Hash Sanbi"
 msgstr "Hash Sanbi"
+
+#, c-format
+msgid "Hauled in %d catch!"
+msgid_plural "Hauled in %d catches!"
+msgstr[0] "Tirata su %d preda!"
+msgstr[1] "Tirate su %d prede!"
 
 #, c-format
 msgid "Have %s/%d"
@@ -2227,6 +2344,10 @@ msgstr "Intro (webcomic)"
 msgid "In’th’bag’wi’ya’"
 msgstr "Nel’sac’co’tu’"
 
+#. data/junk.json: junk_iron_ring.name (junk or treasure from the World Lore)
+msgid "Iron Ring"
+msgstr "Anello di ferro"
+
 msgid "It doesn't fit there"
 msgstr "Lì non ci sta"
 
@@ -2298,6 +2419,10 @@ msgstr "La sua carne puzza di marcio e di metallo. Portane un pezzo e la bacheca
 msgid "Its radio waves hurt far worse than a Sanbi's. The docks pay to see one gone."
 msgstr "Le sue onde radio fanno molto più male di quelle di un Sanbi. I moli pagano per vederlo sparire."
 
+#. data/junk.json: junk_jewelry.name (junk or treasure from the World Lore)
+msgid "Jewelry"
+msgstr "Gioiello"
+
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Join in"
 msgstr "Unirsi"
@@ -2307,6 +2432,10 @@ msgstr "Diario"
 
 msgid "JSON save"
 msgstr "Salvataggio JSON"
+
+#, c-format
+msgid "Junk: %s"
+msgstr "Rifiuto: %s"
 
 msgid "Just a ripple"
 msgstr "Solo un'increspatura"
@@ -2338,6 +2467,9 @@ msgstr "Continua a giocare"
 
 msgid "Keep playing as long as you like. We truly appreciate it all. Spread the word!"
 msgstr "Continua a giocare quanto vuoi. Ti siamo davvero grati per tutto. Passaparola!"
+
+msgid "Keep them all"
+msgstr "Tienile tutte"
 
 msgid "Keep up!"
 msgstr "Tieni il passo!"
@@ -2408,6 +2540,10 @@ msgstr "Corsa a balzi"
 #. data/backpack.json: bags.leather.name
 msgid "Leather backpack"
 msgstr "Zaino di cuoio"
+
+#. data/junk.json: junk_leather_bag_of_balls.name (junk or treasure from the World Lore)
+msgid "Leather Bag of Balls"
+msgstr "Borsa di cuoio piena di palle"
 
 msgid "Leave it to the escort"
 msgstr "Lascia fare alla scorta"
@@ -2512,6 +2648,10 @@ msgstr "Lungo viaggio"
 #. data/inns.json: names.Waterfall.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Longing for Sun Hotel"
 msgstr "Longing for Sun Hotel"
+
+#. data/junk.json: junk_loose_pearl.name (junk or treasure from the World Lore)
+msgid "Loose Pearl"
+msgstr "Perla sciolta"
 
 #, c-format
 msgid "Lost %d day on the road."
@@ -2768,6 +2908,9 @@ msgstr "Vo’glio’il’mio’Steen’. SU’BI’TO’"
 msgid "Nee’sle’p…"
 msgstr "Serv’dormi’…"
 
+msgid "Net"
+msgstr "Rete"
+
 #. data/fight_modes.json: net_sweep.name
 msgid "Net Sweep"
 msgstr "Colpo di retino"
@@ -2833,6 +2976,9 @@ msgstr "Ancora nessun posto di pesca qui"
 msgid "No Hash fish here. The Fost stone in the water keeps them out."
 msgstr "Qui non ci sono pesci Hash. La Fost Stone nell'acqua li tiene lontani."
 
+msgid "No junk in your backpack."
+msgstr "Nessun rifiuto nello zaino."
+
 msgid "No road or sea lane leads there."
 msgstr "Nessuna strada o rotta marittima porta lì."
 
@@ -2860,6 +3006,9 @@ msgstr "Niente Steen oggi. Brontola, ma per ora non succede nulla."
 
 msgid "No way there from here."
 msgstr "Da qui non c'è strada per arrivarci."
+
+msgid "Nobody buys that: toss it"
+msgstr "Nessuno lo compra: buttalo"
 
 #. data/places.json: Sundeath.water
 msgid "None (desert edge)"
@@ -2992,6 +3141,10 @@ msgstr "Zaino cerato"
 
 msgid "OK"
 msgstr "OK"
+
+#. data/junk.json: junk_old_boot.name (junk or treasure from the World Lore)
+msgid "Old Boot"
+msgstr "Stivale vecchio"
 
 #. data/gear.json: camp_patched_tent.about
 msgid "Old canvas, more patch than tent, but it keeps the wind off."
@@ -3219,9 +3372,17 @@ msgstr "Pearl"
 msgid "Pearl inn"
 msgstr "Locanda Pearl"
 
+#. data/gear.json: net_pearl.name
+msgid "Pearl net"
+msgstr "Rete Pearl"
+
 #. data/gear.json: reel_pearl.name
 msgid "Pearl reel"
 msgstr "Mulinello Pearl"
+
+#. data/junk.json: junk_pearl_ring.name (junk or treasure from the World Lore)
+msgid "Pearl Ring"
+msgstr "Anello con perla"
 
 msgid "Perfect"
 msgstr "Perfetto"
@@ -3329,6 +3490,10 @@ msgstr "Pioggia"
 #. data/gear.json: camp_oiled_tent.about
 msgid "Rain runs right off it. Sinoi wakes up dry and rested."
 msgstr "La pioggia ci scivola sopra. Sinoi si sveglia asciutto e riposato."
+
+#. data/junk.json: junk_rakuja_vine.name (junk or treasure from the World Lore)
+msgid "Rakuja Vine"
+msgstr "Liana di Rakuja"
 
 #. data/gear.json: tackle_curiosity_lure.about
 msgid "Rare fish bite more often."
@@ -3465,6 +3630,9 @@ msgstr "Eventi in viaggio: provali"
 msgid "Rock Sanbi"
 msgstr "Sanbi di roccia"
 
+msgid "Rod"
+msgstr "Canna"
+
 msgid "Rods"
 msgstr "Canne"
 
@@ -3501,6 +3669,10 @@ msgstr "Strofina avanti e indietro!"
 
 msgid "Rub its belly"
 msgstr "Grattagli la pancia"
+
+#. data/junk.json: junk_rubbery_vine.name (junk or treasure from the World Lore)
+msgid "Rubbery Vine"
+msgstr "Liana gommosa"
 
 msgid "Run"
 msgstr "Avvia"
@@ -3720,6 +3892,10 @@ msgstr "Sapphire"
 #. data/inns.json: sapphire.name
 msgid "Sapphire inn"
 msgstr "Locanda Sapphire"
+
+#. data/gear.json: net_sapphire.name
+msgid "Sapphire net"
+msgstr "Rete Sapphire"
 
 #. data/achievements.json: sapphire_purse.name
 msgid "Sapphire Purse"
@@ -4088,6 +4264,10 @@ msgstr "Attraversa di nascosto!"
 msgid "Snow"
 msgstr "Neve"
 
+#. data/junk.json: junk_soggy_forway_and_you.name (junk or treasure from the World Lore)
+msgid "Soggy Forway and You"
+msgstr "Forway and You fradicio"
+
 msgid "Sold back at half the usual price."
 msgstr "Rivenduta a metà del prezzo solito."
 
@@ -4098,6 +4278,18 @@ msgstr "Venduto per %s."
 #, c-format
 msgid "Sold for %s; Forway took %s."
 msgstr "Venduto per %s; Forway ha preso %s."
+
+#. data/junk.json: junk_winga_writing_feather.lore (a line about it)
+msgid "Someone dropped it in the water. It still writes once it dries."
+msgstr "Qualcuno l’ha fatta cadere in acqua. Una volta asciutta, scrive ancora."
+
+#. data/junk.json: junk_leather_bag_of_balls.lore (a line about it)
+msgid "Someone's purse, lost to the water with the balls still inside. Finders keepers."
+msgstr "La borsa di qualcuno, persa in acqua con le palle ancora dentro. Chi trova tiene."
+
+#. data/junk.json: junk_half_eaten_fish.lore (a line about it)
+msgid "Something bigger got to it first. Good for scraps or bait."
+msgstr "Qualcosa di più grosso è arrivato prima. Buono per avanzi o esca."
 
 msgid "Something is ready to collect at a Forway embassy."
 msgstr "C’è qualcosa da ritirare in un’ambasciata di Forway."
@@ -4111,6 +4303,10 @@ msgstr "Effetti sonori"
 #. data/water_map.json: S11.where
 msgid "South and east of Triangle."
 msgstr "A sud e a est di Triangle."
+
+#. data/junk.json: junk_spent_nari_stone.name (junk or treasure from the World Lore)
+msgid "Spent Nari Stone"
+msgstr "Pietra nari esaurita"
 
 msgid "Spin anticlockwise"
 msgstr "Gira in senso antiorario"
@@ -4196,6 +4392,9 @@ msgstr "Passarci attraverso!"
 
 msgid "Still ahead. More Fish sense lets Sinoi feel the weather further ahead."
 msgstr "È ancora lontano. Più fiuto da pescatore fa sentire a Sinoi il meteo più avanti."
+
+msgid "stone buyers here"
+msgstr "compratori di pietre qui"
 
 msgid "Stopped."
 msgstr "Fermato."
@@ -4308,6 +4507,10 @@ msgstr "\"Che bambina dolce che hai. Dorme come un sasso. Pagaci tutto entro il 
 #. data/places.json: SweetLake.name
 msgid "SweetLake"
 msgstr "SweetLake"
+
+#. data/junk.json: junk_sweetlake_bottled_water.name (junk or treasure from the World Lore)
+msgid "Sweetlake Bottled Water"
+msgstr "Acqua in bottiglia di Sweetlake"
 
 #. data/fight_modes.json: weed_cut.hint
 msgid "Swipe across a weed strand to cut it. Cut the last one when the swing will drop the fish into the net."
@@ -4519,6 +4722,10 @@ msgstr "La gelatina sulla sua testa brilla viola e ronza. In acqua può scuotert
 msgid "The kind of water to fish in. Each one has its own fish."
 msgstr "Il tipo d'acqua in cui pescare. Ognuno ha i suoi pesci."
 
+#. data/junk.json: junk_white_coral.lore (a line about it)
+msgid "The kind used for white ink. Found near Cruroland."
+msgstr "Del tipo usato per l’inchiostro bianco. Si trova vicino a Cruroland."
+
 msgid "The kingdom's Shared Boat: the plain fare. There are no inns out at sea."
 msgstr "La barca comune del regno: il biglietto normale. In mare non ci sono locande."
 
@@ -4601,6 +4808,10 @@ msgstr "La riva è vuota. I White Roundie risalgono da Whiteland d'inverno."
 #. data/inns.json: names.Wingarest.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Sleepy Jona's beds"
 msgstr "The Sleepy Jona's beds"
+
+#. data/junk.json: junk_sweetlake_bottled_water.lore (a line about it)
+msgid "The snake oil salesman's water, still sealed. Never worth its price."
+msgstr "L’acqua del ciarlatano, ancora sigillata. Non è mai valsa il suo prezzo."
 
 msgid "The soundtrack"
 msgstr "La colonna sonora"
@@ -4694,6 +4905,9 @@ msgstr "Ributta"
 msgid "Throw them a fish"
 msgstr "Lanciare loro un pesce"
 
+msgid "Throw them back"
+msgstr "Ributtale tutte"
+
 msgid "Thumbs"
 msgstr "Pollici"
 
@@ -4786,6 +5000,9 @@ msgstr "Troppo lento! Tieni premuto il riquadro in alto per accelerare."
 msgid "Too tired! It slipped off"
 msgstr "Troppo stanco! È scivolato via"
 
+msgid "Toss it"
+msgstr "Buttalo"
+
 msgid "Trace the knot"
 msgstr "Ripassa il nodo"
 
@@ -4835,6 +5052,10 @@ msgstr "Dei viaggiatori diretti dall'altra parte si scambiano pettegolezzi con S
 #. data/road_events.json: merchants_camp.title (an event on the road; kid friendly, plain words)
 msgid "Travelling merchants"
 msgstr "Mercanti ambulanti"
+
+#, c-format
+msgid "Treasure! %s"
+msgstr "Tesoro! %s"
 
 #. data/places.json: Triangle.name
 msgid "Triangle"
@@ -5056,6 +5277,10 @@ msgstr "Do’v’è’il’mio’Steen’…"
 msgid "While Sinoi owes Forway, Forway takes %d%% of everything he sells, and it pays off the loan. The bar shows how much is paid. With something on the counter, the green part is what selling it would pay off."
 msgstr "Finché Sinoi è in debito con Forway, Forway prende il %d%% di tutto ciò che vende, e questo ripaga il prestito. La barra mostra quanto è pagato. Con qualcosa sul banco, la parte verde è quanto ripagherebbe venderlo."
 
+#. data/junk.json: junk_white_coral.name (junk or treasure from the World Lore)
+msgid "White Coral"
+msgstr "Corallo bianco"
+
 msgid "White Roundie"
 msgstr "White Roundie"
 
@@ -5115,6 +5340,10 @@ msgstr "Posta Winga: lo strozzino dice no"
 msgid "Winga mail: the loan shark says yes"
 msgstr "Posta Winga: lo strozzino dice sì"
 
+#. data/junk.json: junk_winga_writing_feather.name (junk or treasure from the World Lore)
+msgid "Winga Writing Feather"
+msgstr "Penna da scrivere di Winga"
+
 #. data/places.json: Wingarest.name
 msgid "Wingarest"
 msgstr "Wingarest"
@@ -5154,6 +5383,9 @@ msgstr "Mappa del mondo"
 #, c-format
 msgid "Worth about %s"
 msgstr "Vale circa %s"
+
+msgid "Worth nothing."
+msgstr "Non vale niente."
 
 #. data/sinoi_lines.json: Sinoi mumbles (big). It means: Worth more than a single ball. (He said 'I'm not paying a single ball' the same way in Vol. 2.) Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Wor’mor’n’a’sin’bal’"

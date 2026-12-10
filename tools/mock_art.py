@@ -337,6 +337,22 @@ def gear_camp_icon(kind):
     return outline(img, "ink")
 
 
+def gear_net_icon(ball):
+    """A folded fishing net (issue #349): a mesh with floats in the ball's
+    colours, 16 x 16."""
+    img = new(16, 16)
+    hi, lo = GEAR_BALLS[ball]
+    poly(img, [(1, 4), (14, 2), (15, 13), (2, 14)], "tan")
+    for i in range(0, 16, 3):                 # the mesh
+        line(img, 1 + i, 3, 2 + i, 14, "wood_dk")
+        line(img, 1, 4 + i * 0.7, 15, 2 + i * 0.7, "wood_dk")
+    line(img, 1, 4, 14, 2, "wood")            # the rope along the top
+    for x in (2, 7, 12):                       # floats
+        disc(img, x, 3, 1.4, hi)
+        put(img, x + 1, 4, lo)
+    return outline(img, "ink")
+
+
 def egua_icon(kind):
     """An Egua (issue #279; World Lore Fauna.md: a heavy horse with a hippo's
     head), side on, facing right, 16 x 16. The child is smaller and lighter."""
@@ -372,6 +388,8 @@ def build_gear():
         icons.append((t["id"], gear_tackle_icon(t["id"][len("tackle_"):])))
     for c in gear.get("camps", []):
         icons.append((c["id"], gear_camp_icon(c["id"][len("camp_"):])))
+    for n in gear.get("nets", []):
+        icons.append((n["id"], gear_net_icon(n["ball"])))
     with open(os.path.join(ROOT, "game", "data", "eguas.json")) as f:
         for k in json.load(f)["kinds"]:
             icons.append(("egua_" + k["id"], egua_icon(k["id"])))
@@ -1424,6 +1442,122 @@ def draw_grill_fish():
         outline(img)
         strip.paste(img, (f * 24, 0), img)
     return strip
+
+
+# --- Junk and treasure (issue #349) -----------------------------------------------------
+# Drawn at 16 x 16, and 32 x 32 is the same picture at twice the size; each
+# follows its World Lore entry (Natural and Crafted Resources › Junk & Treasure).
+
+def junk_icon(name):
+    img = new(16, 16)
+    if name == "old_boot":
+        rect(img, 4, 2, 9, 10, "wood_dk")
+        poly(img, [(4, 9), (14, 10), (14, 13), (3, 13)], "wood_dk")
+        rect(img, 3, 13, 14, 13, "plum_dk")
+        line(img, 5, 3, 8, 3, "wood")
+        for y in (5, 7):
+            put(img, 9, y, "sand")             # laces
+        put(img, 12, 11, "teal_dk")            # weed
+        put(img, 13, 10, "green_dk")
+    elif name == "half_eaten_fish":
+        ellipse(img, 9, 8, 5, 3, "grey_lt")
+        poly(img, [(3, 8), (0, 5), (0, 11)], "grey_lt")
+        put(img, 12, 7, "ink")
+        for x in range(4, 9):                  # bones where it was bitten
+            put(img, x, 8, "white")
+        for x in (5, 7):
+            line(img, x, 6, x, 10, "white")
+        rect(img, 4, 5, 8, 6, CLEAR)
+        rect(img, 4, 10, 8, 11, CLEAR)
+    elif name == "rubbery_vine":
+        for i in range(14):
+            put(img, 1 + i, 8 + round(3 * math.sin(i / 2.0)), "green_dk")
+            put(img, 1 + i, 9 + round(3 * math.sin(i / 2.0)), "pine")
+    elif name == "rakuja_vine":
+        for i in range(14):
+            put(img, 1 + i, 9 + round(2 * math.sin(i / 1.6)), "green")
+        for x, y in [(4, 6), (9, 12), (12, 6)]:
+            disc(img, x, y, 1.3, "yellow")      # little fruit
+    elif name == "spent_nari_stone":
+        poly(img, [(8, 2), (13, 7), (8, 14), (3, 7)], "white")
+        poly(img, [(8, 2), (13, 7), (8, 8)], "grey_lt")
+        line(img, 3, 7, 13, 7, "grey")
+        put(img, 7, 5, "cyan")                 # the last of the blue
+    elif name == "empty_nari_gel_vial":
+        rect(img, 6, 4, 10, 14, "grey_lt")
+        rect(img, 7, 5, 9, 13, "white")
+        rect(img, 6, 2, 10, 3, "wood")         # the stopper
+        put(img, 8, 12, "blue")
+    elif name == "sweetlake_bottled_water":
+        rect(img, 5, 5, 11, 14, "sand")        # bone wood
+        rect(img, 7, 2, 9, 4, "sand")
+        rect(img, 5, 8, 11, 11, "blue")        # the blue label
+        put(img, 8, 9, "white")
+    elif name == "soggy_forway_and_you":
+        poly(img, [(2, 4), (13, 3), (14, 13), (3, 14)], "grey_lt")
+        for y in (6, 8, 10):
+            line(img, 4, y, 12, y - 1, "grey")
+        rect(img, 4, 4, 8, 5, "grey_dk")       # the title, smudged
+        put(img, 11, 12, "blue")
+        put(img, 6, 12, "blue")
+    elif name == "winga_writing_feather":
+        line(img, 3, 14, 13, 2, "wood_dk")
+        for i in range(8):
+            put(img, 6 + i, 10 - i, "pink_lt")
+            put(img, 7 + i, 11 - i, "pink")
+    elif name == "white_coral":
+        line(img, 8, 14, 8, 6, "white")
+        line(img, 8, 9, 4, 4, "white")
+        line(img, 8, 8, 12, 3, "white")
+        line(img, 5, 5, 3, 6, "white")
+        line(img, 11, 4, 13, 6, "white")
+        rect(img, 6, 13, 10, 14, "grey_lt")
+    elif name == "gold_nugget":
+        poly(img, [(4, 9), (7, 5), (12, 6), (13, 11), (8, 13), (4, 12)], "gold")
+        put(img, 7, 7, "yellow")
+        put(img, 8, 7, "yellow")
+        put(img, 11, 10, "orange")
+    elif name in ("gold_ring", "iron_ring", "pearl_ring"):
+        band = {"gold_ring": "gold", "iron_ring": "grey", "pearl_ring": "grey_lt"}[name]
+        disc(img, 8, 9, 4.5, band)
+        disc(img, 8, 9, 2.6, CLEAR)
+        if name == "pearl_ring":
+            disc(img, 8, 4, 1.8, "white")
+            put(img, 7, 3, "pink_lt")
+        if name == "gold_ring":
+            put(img, 6, 6, "yellow")
+    elif name == "jewelry":
+        for i in range(11):                    # a necklace
+            put(img, 3 + i, 5 + round(5 * math.sin(i / 10.0 * math.pi)), "gold")
+        disc(img, 8, 11, 1.8, "red")           # a stone
+        put(img, 7, 10, "pink_lt")
+    elif name == "leather_bag_of_balls":
+        ellipse(img, 8, 10, 6, 4.5, "wood")
+        rect(img, 6, 3, 10, 6, "wood")
+        line(img, 5, 6, 11, 6, "wood_dk")      # the drawstring
+        disc(img, 12, 13, 1.5, "white")        # a pearl ball peeking out
+        disc(img, 4, 13, 1.5, "purple")
+    elif name == "loose_pearl":
+        disc(img, 8, 9, 3.5, "white")
+        disc(img, 7, 8, 1.2, "pink_lt")
+        put(img, 10, 11, "grey_lt")
+    return outline(img, "ink")
+
+
+def build_junk():
+    with open(os.path.join(ROOT, "game", "data", "junk.json")) as f:
+        items = json.load(f)["items"]
+    out = os.path.join(OUT, "junk")
+    icons = []
+    for it in items:
+        img = junk_icon(it["id"][len("junk_"):])
+        icons.append(img)
+        save(img, os.path.join(out, "%s_icon16.png" % it["id"]))
+        save(scaled(img, 2), os.path.join(out, "%s_big32.png" % it["id"]))
+    sheet = new(18 * len(icons), 18, RGB["navy_dk"])
+    for i, img in enumerate(icons):
+        sheet.alpha_composite(img, (18 * i + 1, 1))
+    save(scaled(sheet, 4), os.path.join(DOCS, "junk.png"))
 
 
 def build_grill():
@@ -3060,6 +3194,7 @@ def main():
     fish = build_fish()
     build_land_markers()
     build_grill()
+    build_junk()
     boats = build_boats()
     spots = build_spots()
     build_intro()

@@ -26,7 +26,8 @@ static func is_fire(id: String) -> bool:
 
 ## Whether a fish can go on the spit: small or medium, and not Hash.
 static func grillable(fish: Dictionary) -> bool:
-	return not fish.is_empty() and not fish.has("hash_of") and str(fish.get("weight", "")) in ["light", "medium"]
+	return not fish.is_empty() and not fish.has("hash_of") and not Junk.is_junk(str(fish.get("id", ""))) \
+		and str(fish.get("weight", "")) in ["light", "medium"]
 
 
 ## The bars a grilled fish gives in the morning.

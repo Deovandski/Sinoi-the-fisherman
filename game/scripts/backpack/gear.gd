@@ -50,12 +50,17 @@ static func camps() -> Array:
 	return data().get("camps", [])
 
 
+## Nets (issue #349): a boat's other way to fish.
+static func nets() -> Array:
+	return data().get("nets", [])
+
+
 ## Every piece of gear, rods first.
 static func all() -> Array:
-	return rods() + reels() + tackle() + camps()
+	return rods() + reels() + tackle() + camps() + nets()
 
 
-## "rod", "reel", "tackle", "camp", or "" for anything else (a fish).
+## "rod", "reel", "tackle", "camp", "net", or "" for anything else (a fish).
 static func kind_of(id: String) -> String:
 	if id.begins_with("rod_") and not entry_in(rods(), id).is_empty():
 		return "rod"
@@ -65,6 +70,8 @@ static func kind_of(id: String) -> String:
 		return "tackle"
 	if id.begins_with("camp_") and not entry_in(camps(), id).is_empty():
 		return "camp"
+	if id.begins_with("net_") and not entry_in(nets(), id).is_empty():
+		return "net"
 	return ""
 
 
@@ -132,7 +139,7 @@ static func fish_weight(fish: Dictionary) -> String:
 
 ## {"rod": entry, "reel": entry or {}, "tackle": [entries]} from the pieces in `bag`.
 static func carried(bag: Backpack) -> Dictionary:
-	var out := {"rod": {}, "reel": {}, "tackle": []}
+	var out := {"rod": {}, "reel": {}, "tackle": [], "net": {}}
 	if bag != null:
 		for p in bag.pieces:
 			var id := str(p.item)
@@ -147,6 +154,9 @@ static func carried(bag: Backpack) -> Dictionary:
 					var t := entry(id)
 					if not (out.tackle as Array).has(t):
 						out.tackle.append(t)
+				"net":
+					if (out.net as Dictionary).is_empty():
+						out.net = entry(id)
 	if (out.rod as Dictionary).is_empty():
 		out.rod = starter()   # an older save: his old rod
 	return out
@@ -208,10 +218,13 @@ static func offers(bag: Backpack, max_rods := 6) -> Dictionary:
 	out_rods.sort_custom(func(x, y): return int(x.pearls) < int(y.pearls))
 	var reel: Dictionary = c.reel
 	var rb := ball_rank(str(reel.get("ball", ""))) if not reel.is_empty() else -1
+	var net: Dictionary = c.net
+	var nb := ball_rank(str(net.get("ball", ""))) if not net.is_empty() else -1
 	return {
 		"rods": out_rods.slice(0, max_rods),
 		"reels": reels().filter(func(r): return ball_rank(str(r.ball)) > rb),
-		"tackle": tackle().filter(func(t): return not (c.tackle as Array).has(t)),
+		# Nets lie on the tackle stall (issue #349), better than his only.
+		"tackle": tackle().filter(func(t): return not (c.tackle as Array).has(t)) + nets().filter(func(n): return ball_rank(str(n.ball)) > nb),
 		"camps": camps(),   # every one, as often as he likes (issue #279)
 	}
 
@@ -232,7 +245,7 @@ static func buy(save: Dictionary, id: String) -> String:
 	var price := int(e.get("pearls", 0))
 	if int(save.get("pearls", 0)) < price:
 		return "pearls"
-	if kind == "rod" or kind == "reel":
+	if kind == "rod" or kind == "reel" or kind == "net":
 		for p in bag.pieces.duplicate():
 			if kind_of(str(p.item)) == kind:
 				bag.remove(p)
@@ -297,4 +310,7 @@ static func about(e: Dictionary) -> String:
 		return text
 	if e.has("head_start"):
 		return TranslationServer.translate("A hooked fish starts %d%% closer to landed.") % roundi(float(e.head_start) * 100.0)
+	if e.has("haul"):   # a net (issue #349)
+		var h: Array = e.haul
+		return TranslationServer.translate("From a boat: hauls %d to %d light or medium catches at once, of lower quality, and more junk. Energy drains twice as fast.") % [int(h[0]), int(h[1])]
 	return TranslationServer.translate(str(e.get("about", "")))

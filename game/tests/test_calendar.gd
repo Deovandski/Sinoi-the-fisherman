@@ -57,7 +57,11 @@ func _init() -> void:
 		for season in ["spring", "fall", "winter"]:
 			_check(ResourceLoader.exists("%s_%s_far.png" % [art, season]) and FileAccess.file_exists("%s_%s_water.json" % [art, season]), "%s has a %s background" % [spot.id, season])
 	var spots := AssetCatalog.items_in("spots")
-	_check(spots.size() == SpotCatalog.spots().size() and spots.all(func(i): return i.kind == "spot"), "the seasons' layers belong to their spot in Debug › Assets (%d items)" % spots.size())
+	# A spot can borrow another's art (End Lake, issue #349): one item per picture.
+	var arts := {}
+	for spot in SpotCatalog.spots():
+		arts[str(spot.art)] = true
+	_check(spots.size() == arts.size() and spots.all(func(i): return i.kind == "spot"), "the seasons' layers belong to their spot in Debug › Assets (%d items)" % spots.size())
 	if _failures == 0:
 		print("All calendar tests passed.")
 	quit(1 if _failures > 0 else 0)

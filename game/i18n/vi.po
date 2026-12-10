@@ -64,6 +64,10 @@ msgstr "Cá của bạn bị cắn một miếng!"
 msgid "A boiling lake"
 msgstr "Một hồ nước sôi"
 
+#. data/junk.json: junk_old_boot.lore (a line about it)
+msgid "A boot someone lost to the water. Fishers toss it."
+msgstr "Một chiếc ủng ai đó đánh rơi xuống nước. Người câu cá vứt nó đi."
+
 msgid "A bundle: 1 day"
 msgstr "Một bó: 1 ngày"
 
@@ -101,6 +105,10 @@ msgstr "Một con Sanbi khổng lồ"
 msgid "A giant Sanbi rises next to the boat and stares right at Sinoi."
 msgstr "Một con Sanbi khổng lồ trồi lên cạnh thuyền và nhìn chằm chằm vào Sinoi."
 
+#. data/junk.json: junk_gold_ring.lore (a line about it)
+msgid "A gold ring someone lost to the water."
+msgstr "Một chiếc nhẫn vàng ai đó đánh rơi xuống nước."
+
 msgid "A Hash fish counts as half: not every Cruro wants to eat one. Fish he gives go in your backpack."
 msgstr "Cá Hash chỉ tính nửa con: không phải Cruro nào cũng muốn ăn. Cá nó đưa sẽ vào ba lô của bạn."
 
@@ -135,6 +143,14 @@ msgstr "A Husband Out of This World"
 msgid "A lazy pond fish. It drifts about and gives up quickly."
 msgstr "Một loài cá ao lười biếng. Nó trôi lờ đờ và bỏ cuộc rất nhanh."
 
+#. data/junk.json: junk_rubbery_vine.lore (a line about it)
+msgid "A length of the Wood People's rubbery vine. Good as rope."
+msgstr "Một đoạn dây leo cao su của Wood People. Dùng làm dây thừng được."
+
+#. data/junk.json: junk_gold_nugget.lore (a line about it)
+msgid "A lump of gold, washed into the water from who knows where."
+msgstr "Một cục vàng, trôi theo dòng nước từ đâu chẳng biết."
+
 #. data/fish.json: hash_magatum.description
 msgid "A Magatum that only comes out at night. Its fight peaks in the middle, and the peak is high."
 msgstr "Một con Magatum chỉ ra ngoài ban đêm. Trận vật lộn lên đỉnh ở giữa, và đỉnh ấy rất cao."
@@ -157,6 +173,10 @@ msgstr[0] "Một loại nari gel cho Sinoi khuôn mặt của người khác tro
 
 msgid "A neat knot!"
 msgstr "Nút thắt gọn gàng!"
+
+#. data/junk.json: junk_jewelry.lore (a line about it)
+msgid "A necklace or a bracelet someone lost to the water."
+msgstr "Một sợi dây chuyền hay vòng tay ai đó đánh rơi xuống nước."
 
 msgid "A new Egua takes his old one in part payment."
 msgstr "Egua mới nhận Egua cũ để trừ một phần tiền."
@@ -188,6 +208,10 @@ msgstr "Một đêm trên boong dưới bầu trời sao."
 msgid "A night on the road under the stars."
 msgstr "Một đêm trên đường dưới bầu trời sao."
 
+#. data/junk.json: junk_iron_ring.lore (a line about it)
+msgid "A plain iron ring someone lost to the water."
+msgstr "Một chiếc nhẫn sắt trơn ai đó đánh rơi xuống nước."
+
 #. data/fish.json: fihi.description
 msgid "A platypus-eel that stores elemental energy and lets it out in shocks. Follow its wake, ride out the shocks, then reel it in before it bites back."
 msgstr "Một loài lươn-thú mỏ vịt tích năng lượng nguyên tố rồi phóng ra thành những cú giật. Theo vệt nước, chịu những cú giật, rồi kéo nó vào trước khi nó cắn lại."
@@ -208,6 +232,10 @@ msgstr "Một con Ptaina"
 msgid "A Ptaina stuns the fish around the boat, and the helmsman too."
 msgstr "Một con Ptaina làm choáng cá quanh thuyền, và cả người lái thuyền nữa."
 
+#, c-format
+msgid "A purse in the net: %s"
+msgstr "Một túi tiền trong lưới: %s"
+
 #. data/fish.json: sabala.description
 msgid "A quick little striped fish that bites all day and tires fast."
 msgstr "Một con cá nhỏ có sọc, nhanh nhẹn, cắn câu cả ngày và mau mệt."
@@ -216,8 +244,16 @@ msgstr "Một con cá nhỏ có sọc, nhanh nhẹn, cắn câu cả ngày và m
 msgid "A real bed and a hot meal."
 msgstr "Một chiếc giường thật và bữa ăn nóng."
 
+#. data/junk.json: junk_loose_pearl.lore (a line about it)
+msgid "A real pearl, not the coin, found loose in the mud."
+msgstr "Một viên ngọc trai thật, không phải đồng Pearl, nằm trong bùn."
+
 msgid "A reel gives every hooked fish a head start. Move one down to buy it; it replaces yours."
 msgstr "Máy câu giúp mỗi con cá mắc câu được khởi đầu sớm. Đưa một cái xuống để mua; nó thay máy của bạn."
+
+#. data/junk.json: junk_pearl_ring.lore (a line about it)
+msgid "A ring set with a pearl, lost to the water."
+msgstr "Một chiếc nhẫn gắn ngọc trai, rơi xuống nước."
 
 #. data/gear.json: camp_bedroll.about
 msgid "A rolled blanket and a fost stone to see by. Better than the bare ground."
@@ -308,6 +344,10 @@ msgstr "Một bầy Walking Skin trôi ra từ Bahyum, ngay ngang lối đi."
 
 msgid "A tamed Egua was tied behind the cart. It's Sinoi's now!"
 msgstr "Một con Egua đã thuần được buộc sau xe. Giờ nó là của Sinoi!"
+
+#. data/junk.json: junk_rakuja_vine.lore (a line about it)
+msgid "A torn strand of the vine that only grows where it's cold."
+msgstr "Một sợi dây leo bị đứt, loại chỉ mọc ở nơi lạnh."
 
 #, c-format
 msgid "A trip costs %s; you have %s."
@@ -421,6 +461,10 @@ msgstr "Amethyst"
 msgid "Amethyst inn"
 msgstr "Quán trọ Amethyst"
 
+#. data/gear.json: net_amethyst.name
+msgid "Amethyst net"
+msgstr "Lưới Amethyst"
+
 #. data/achievements.json: amethyst_purse.name
 msgid "Amethyst Purse"
 msgstr "Túi tiền Amethyst"
@@ -466,6 +510,10 @@ msgstr "Aquamarine"
 #. data/inns.json: aquamarine.name
 msgid "Aquamarine inn"
 msgstr "Quán trọ Aquamarine"
+
+#. data/gear.json: net_aquamarine.name
+msgid "Aquamarine net"
+msgstr "Lưới Aquamarine"
 
 #. data/achievements.json: aquamarine_purse.name
 msgid "Aquamarine Purse"
@@ -853,9 +901,16 @@ msgstr "Vòng %d trên %d · %s"
 msgid "Clash!"
 msgstr "Va chạm!"
 
+msgid "Clean up the waters"
+msgstr "Dọn sạch vùng nước"
+
 #. data/weather.json: weather clear
 msgid "Clear"
 msgstr "Quang đãng"
+
+#. data/junk.json: junk_spent_nari_stone.lore (a line about it)
+msgid "Clear and diamond-like once its blue fades. Stone buyers in the kingdoms' capitals melt them into glass."
+msgstr "Trong như kim cương khi màu xanh phai đi. Người mua đá ở các kinh đô nấu chảy chúng thành thủy tinh."
 
 msgid "Close"
 msgstr "Đóng"
@@ -1081,6 +1136,11 @@ msgstr "+%d nữa"
 msgid "%d more day to pay."
 msgid_plural "%d more days to pay."
 msgstr[0] "Thêm %d ngày để trả."
+
+#, c-format
+msgid "%d more today."
+msgid_plural "%d more today."
+msgstr[0] "Còn %d hôm nay."
 
 #, c-format
 msgid "%d night on deck to get there, before he fishes."
@@ -1418,6 +1478,15 @@ msgstr "Đại sứ quán"
 msgid "Empty"
 msgstr "Làm trống"
 
+#. data/junk.json: junk_empty_nari_gel_vial.name (junk or treasure from the World Lore)
+msgid "Empty Nari Gel Vial"
+msgstr "Lọ gel nari rỗng"
+
+#. data/places.json: Forway.fishing name (a place in the World Lore: write it as the glossary does)
+#. data/spots.json: end_lake.name
+msgid "End Lake"
+msgstr "End Lake"
+
 #. data/places.json: Endlessboil.name
 msgid "Endlessboil"
 msgstr "Endlessboil"
@@ -1457,6 +1526,10 @@ msgstr "Mỗi bi Pearl cá Sinoi bán ở đây giúp ông thân hơn với thư
 #. data/achievements.json: every_port.name
 msgid "Every Port"
 msgstr "Mọi bến cảng"
+
+#. data/junk.json: junk_empty_nari_gel_vial.lore (a line about it)
+msgid "Everyone buys nari gels, so their empty vials end up everywhere, the water included."
+msgstr "Ai cũng mua gel nari, nên lọ rỗng của chúng ở khắp nơi, cả dưới nước."
 
 msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Tap to open it and move things around; a better backpack has more tabs."
 msgstr "Mọi thứ Sinoi mang theo: cá và đồ nghề của ông. Con số là số cá bên trong. Chạm để mở và sắp xếp lại; ba lô tốt hơn có nhiều thẻ hơn."
@@ -1545,6 +1618,9 @@ msgstr "Xem chuyện gì xảy ra tiếp theo trên trang web #HusbandOutWorld. 
 
 msgid "Find the squares"
 msgstr "Tìm các ô"
+
+msgid "Finders keepers"
+msgstr "Ai nhặt được thì của người đó"
 
 #. data/fish.json: rewards.quality_names
 msgid "Fine"
@@ -1661,11 +1737,19 @@ msgid "Forway loan"
 msgstr "Khoản vay Forway"
 
 #, c-format
+msgid "Forway pays %s for each piece of junk you bring in."
+msgstr "Forway trả %s cho mỗi món rác bạn mang tới."
+
+#, c-format
 msgid "Forway takes %d%% of every sale until the loan is paid"
 msgstr "Forway lấy %d%% mỗi lần bán cho đến khi trả hết nợ"
 
 msgid "Forway's cut"
 msgstr "Phần của Forway"
+
+#. data/junk.json: junk_soggy_forway_and_you.lore (a line about it)
+msgid "Forway's weekly journal, too soggy to read."
+msgstr "Tuần báo của Forway, ướt sũng không đọc nổi."
 
 #. data/gear.json: camp_fost_pavilion.name
 msgid "Fost-lit pavilion"
@@ -1675,6 +1759,10 @@ msgstr "Lều lớn thắp đá fost"
 #. data/fish.json: hash_magatum.region
 msgid "Fostwater"
 msgstr "Fostwater"
+
+#, c-format
+msgid "Found %s inside!"
+msgstr "Bên trong có %s!"
 
 #, c-format
 msgid "Found around %s"
@@ -1710,6 +1798,10 @@ msgstr "Dấu chân mới cắt ngang con đường. Có thứ gì to lớn vừ
 #, c-format
 msgid "From %s, for %d days."
 msgstr "Từ %s, trong %d ngày."
+
+#, c-format
+msgid "From a boat: hauls %d to %d light or medium catches at once, of lower quality, and more junk. Energy drains twice as fast."
+msgstr "Từ thuyền: kéo lên %d đến %d mẻ nhẹ hoặc vừa cùng lúc, chất lượng thấp hơn, và nhiều rác hơn. Năng lượng hao nhanh gấp đôi."
 
 #. data/roundies.json: winga_feather.about
 msgid "From a Winga, the birds that carry Forway's mail."
@@ -1832,6 +1924,14 @@ msgstr "Lục soát hết"
 msgid "Go to this place. Turn the reel to pick how: the kingdom's Shared Wagon (or Shared Boat at sea) for the plain fare, walking for free but slower, a Private Wagon with a bunk and an escort, or, with an Egua, riding it. Sometimes merchants offer a free ride. The fare counts every circle on the way."
 msgstr "Đi đến nơi này. Xoay guồng để chọn cách đi: Xe Chung của vương quốc (hoặc Thuyền Chung trên biển) với giá vé thường, đi bộ miễn phí nhưng chậm hơn, Xe Riêng có giường và hộ tống, hoặc nếu có Egua thì cưỡi nó. Đôi khi thương nhân mời đi nhờ miễn phí. Giá vé tính mọi vòng trên đường."
 
+#. data/junk.json: junk_gold_nugget.name (junk or treasure from the World Lore)
+msgid "Gold Nugget"
+msgstr "Cục vàng"
+
+#. data/junk.json: junk_gold_ring.name (junk or treasure from the World Lore)
+msgid "Gold Ring"
+msgstr "Nhẫn vàng"
+
 msgid "Good"
 msgstr "Tốt"
 
@@ -1922,6 +2022,10 @@ msgstr "Một nửa"
 msgid "Half the fare on every trip, and saddlebags: one more tab in the backpack."
 msgstr "Nửa giá vé mỗi chuyến, và túi yên: thêm một thẻ trong ba lô."
 
+#. data/junk.json: junk_half_eaten_fish.name (junk or treasure from the World Lore)
+msgid "Half-eaten Fish"
+msgstr "Cá bị ăn dở"
+
 msgid "Halfway"
 msgstr "Nửa chừng"
 
@@ -1935,6 +2039,11 @@ msgstr "Nộp"
 #. data/achievements.json: bounty_paid.about
 msgid "Hand in a Hash bounty at a Forway embassy."
 msgstr "Nộp một tiền thưởng Hash tại đại sứ quán Forway."
+
+#, c-format
+msgid "Hand in a piece of junk (%d in your backpack)"
+msgid_plural "Hand in a piece of junk (%d in your backpack)"
+msgstr[0] "Nộp một món rác (%d trong ba lô)"
 
 #. data/road_events.json: aldemeri_bandits: a choice (a button)
 msgid "Hand it over"
@@ -2000,6 +2109,11 @@ msgstr "Hash Magatum"
 #. data/fish.json: hash_sanbi.name
 msgid "Hash Sanbi"
 msgstr "Hash Sanbi"
+
+#, c-format
+msgid "Hauled in %d catch!"
+msgid_plural "Hauled in %d catches!"
+msgstr[0] "Kéo lên %d mẻ!"
 
 #, c-format
 msgid "Have %s/%d"
@@ -2193,6 +2307,10 @@ msgstr "Mở đầu (truyện tranh web)"
 msgid "In’th’bag’wi’ya’"
 msgstr "Vào’túi’đi’mày’"
 
+#. data/junk.json: junk_iron_ring.name (junk or treasure from the World Lore)
+msgid "Iron Ring"
+msgstr "Nhẫn sắt"
+
 msgid "It doesn't fit there"
 msgstr "Chỗ đó không vừa"
 
@@ -2263,6 +2381,10 @@ msgstr "Thịt nó có mùi thối và mùi kim loại. Mang về một miếng,
 msgid "Its radio waves hurt far worse than a Sanbi's. The docks pay to see one gone."
 msgstr "Sóng vô tuyến của nó gây đau hơn Sanbi nhiều. Bến tàu trả tiền để thấy nó biến mất."
 
+#. data/junk.json: junk_jewelry.name (junk or treasure from the World Lore)
+msgid "Jewelry"
+msgstr "Trang sức"
+
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Join in"
 msgstr "Tham gia"
@@ -2272,6 +2394,10 @@ msgstr "Nhật ký"
 
 msgid "JSON save"
 msgstr "Bản lưu JSON"
+
+#, c-format
+msgid "Junk: %s"
+msgstr "Rác: %s"
 
 msgid "Just a ripple"
 msgstr "Chỉ là gợn nước"
@@ -2303,6 +2429,9 @@ msgstr "Chơi tiếp"
 
 msgid "Keep playing as long as you like. We truly appreciate it all. Spread the word!"
 msgstr "Cứ chơi tiếp bao lâu tùy thích. Chúng tôi thật lòng trân trọng tất cả. Hãy lan truyền nhé!"
+
+msgid "Keep them all"
+msgstr "Giữ hết"
 
 msgid "Keep up!"
 msgstr "Theo kịp!"
@@ -2373,6 +2502,10 @@ msgstr "Chạy nhảy"
 #. data/backpack.json: bags.leather.name
 msgid "Leather backpack"
 msgstr "Ba lô da"
+
+#. data/junk.json: junk_leather_bag_of_balls.name (junk or treasure from the World Lore)
+msgid "Leather Bag of Balls"
+msgstr "Túi da đựng bi"
 
 msgid "Leave it to the escort"
 msgstr "Để đội hộ tống lo"
@@ -2477,6 +2610,10 @@ msgstr "Đường xa"
 #. data/inns.json: names.Waterfall.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Longing for Sun Hotel"
 msgstr "Longing for Sun Hotel"
+
+#. data/junk.json: junk_loose_pearl.name (junk or treasure from the World Lore)
+msgid "Loose Pearl"
+msgstr "Ngọc trai rời"
 
 #, c-format
 msgid "Lost %d day on the road."
@@ -2731,6 +2868,9 @@ msgstr "Cần’Steen’. NGAY’"
 msgid "Nee’sle’p…"
 msgstr "Cầ’ngủ…"
 
+msgid "Net"
+msgstr "Lưới"
+
 #. data/fight_modes.json: net_sweep.name
 msgid "Net Sweep"
 msgstr "Vớt bằng vợt"
@@ -2796,6 +2936,9 @@ msgstr "Ở đây chưa có điểm câu"
 msgid "No Hash fish here. The Fost stone in the water keeps them out."
 msgstr "Ở đây không có cá Hash. Đá Fost trong nước giữ chúng tránh xa."
 
+msgid "No junk in your backpack."
+msgstr "Không có rác trong ba lô."
+
 msgid "No road or sea lane leads there."
 msgstr "Không có đường bộ hay đường biển nào tới đó."
 
@@ -2823,6 +2966,9 @@ msgstr "Hôm nay không có Steen. Anh ấy càu nhàu, nhưng chưa có gì x�
 
 msgid "No way there from here."
 msgstr "Không có đường từ đây đến đó."
+
+msgid "Nobody buys that: toss it"
+msgstr "Chẳng ai mua: vứt đi"
 
 #. data/places.json: Sundeath.water
 msgid "None (desert edge)"
@@ -2954,6 +3100,10 @@ msgstr "Ba lô vải dầu"
 
 msgid "OK"
 msgstr "Ổn"
+
+#. data/junk.json: junk_old_boot.name (junk or treasure from the World Lore)
+msgid "Old Boot"
+msgstr "Ủng cũ"
 
 #. data/gear.json: camp_patched_tent.about
 msgid "Old canvas, more patch than tent, but it keeps the wind off."
@@ -3179,9 +3329,17 @@ msgstr "Pearl"
 msgid "Pearl inn"
 msgstr "Quán trọ Pearl"
 
+#. data/gear.json: net_pearl.name
+msgid "Pearl net"
+msgstr "Lưới Pearl"
+
 #. data/gear.json: reel_pearl.name
 msgid "Pearl reel"
 msgstr "Máy câu Pearl"
+
+#. data/junk.json: junk_pearl_ring.name (junk or treasure from the World Lore)
+msgid "Pearl Ring"
+msgstr "Nhẫn ngọc trai"
 
 msgid "Perfect"
 msgstr "Hoàn hảo"
@@ -3289,6 +3447,10 @@ msgstr "Mưa"
 #. data/gear.json: camp_oiled_tent.about
 msgid "Rain runs right off it. Sinoi wakes up dry and rested."
 msgstr "Mưa trôi tuột đi. Sinoi thức dậy khô ráo và khỏe khoắn."
+
+#. data/junk.json: junk_rakuja_vine.name (junk or treasure from the World Lore)
+msgid "Rakuja Vine"
+msgstr "Dây leo Rakuja"
 
 #. data/gear.json: tackle_curiosity_lure.about
 msgid "Rare fish bite more often."
@@ -3425,6 +3587,9 @@ msgstr "Sự kiện trên đường: chơi thử"
 msgid "Rock Sanbi"
 msgstr "Sanbi đá"
 
+msgid "Rod"
+msgstr "Cần"
+
 msgid "Rods"
 msgstr "Cần câu"
 
@@ -3461,6 +3626,10 @@ msgstr "Chà qua chà lại!"
 
 msgid "Rub its belly"
 msgstr "Gãi bụng nó"
+
+#. data/junk.json: junk_rubbery_vine.name (junk or treasure from the World Lore)
+msgid "Rubbery Vine"
+msgstr "Dây leo cao su"
 
 msgid "Run"
 msgstr "Chạy"
@@ -3680,6 +3849,10 @@ msgstr "Sapphire"
 #. data/inns.json: sapphire.name
 msgid "Sapphire inn"
 msgstr "Quán trọ Sapphire"
+
+#. data/gear.json: net_sapphire.name
+msgid "Sapphire net"
+msgstr "Lưới Sapphire"
 
 #. data/achievements.json: sapphire_purse.name
 msgid "Sapphire Purse"
@@ -4045,6 +4218,10 @@ msgstr "Lẻn qua!"
 msgid "Snow"
 msgstr "Tuyết"
 
+#. data/junk.json: junk_soggy_forway_and_you.name (junk or treasure from the World Lore)
+msgid "Soggy Forway and You"
+msgstr "Forway and You ướt sũng"
+
 msgid "Sold back at half the usual price."
 msgstr "Đã bán lại với nửa giá thường."
 
@@ -4055,6 +4232,18 @@ msgstr "Đã bán được %s."
 #, c-format
 msgid "Sold for %s; Forway took %s."
 msgstr "Đã bán được %s; Forway lấy %s."
+
+#. data/junk.json: junk_winga_writing_feather.lore (a line about it)
+msgid "Someone dropped it in the water. It still writes once it dries."
+msgstr "Ai đó làm rơi xuống nước. Khô rồi vẫn còn viết được."
+
+#. data/junk.json: junk_leather_bag_of_balls.lore (a line about it)
+msgid "Someone's purse, lost to the water with the balls still inside. Finders keepers."
+msgstr "Túi tiền của ai đó, rơi xuống nước mà bi vẫn còn bên trong. Ai nhặt được thì của người đó."
+
+#. data/junk.json: junk_half_eaten_fish.lore (a line about it)
+msgid "Something bigger got to it first. Good for scraps or bait."
+msgstr "Có con lớn hơn đến trước. Dùng làm đồ vụn hay mồi."
 
 msgid "Something is ready to collect at a Forway embassy."
 msgstr "Có thứ đang chờ nhận ở một đại sứ quán Forway."
@@ -4068,6 +4257,10 @@ msgstr "Hiệu ứng âm thanh"
 #. data/water_map.json: S11.where
 msgid "South and east of Triangle."
 msgstr "Phía nam và phía đông Triangle."
+
+#. data/junk.json: junk_spent_nari_stone.name (junk or treasure from the World Lore)
+msgid "Spent Nari Stone"
+msgstr "Đá nari đã dùng"
 
 msgid "Spin anticlockwise"
 msgstr "Xoay ngược chiều kim đồng hồ"
@@ -4153,6 +4346,9 @@ msgstr "Lái xuyên qua!"
 
 msgid "Still ahead. More Fish sense lets Sinoi feel the weather further ahead."
 msgstr "Còn ở phía trước. Giác quan câu cá càng cao, Sinoi càng cảm nhận thời tiết xa hơn."
+
+msgid "stone buyers here"
+msgstr "có người mua đá ở đây"
 
 msgid "Stopped."
 msgstr "Đã dừng."
@@ -4265,6 +4461,10 @@ msgstr "\"Cô bé nhà ông ngoan thật. Ngủ say như đá. Trả hết cho b
 #. data/places.json: SweetLake.name
 msgid "SweetLake"
 msgstr "SweetLake"
+
+#. data/junk.json: junk_sweetlake_bottled_water.name (junk or treasure from the World Lore)
+msgid "Sweetlake Bottled Water"
+msgstr "Nước đóng chai Sweetlake"
 
 #. data/fight_modes.json: weed_cut.hint
 msgid "Swipe across a weed strand to cut it. Cut the last one when the swing will drop the fish into the net."
@@ -4476,6 +4676,10 @@ msgstr "Khối thạch trên đầu nó phát sáng tím và kêu vo ve. Dưới
 msgid "The kind of water to fish in. Each one has its own fish."
 msgstr "Loại nước để câu. Mỗi loại có cá riêng."
 
+#. data/junk.json: junk_white_coral.lore (a line about it)
+msgid "The kind used for white ink. Found near Cruroland."
+msgstr "Loại dùng làm mực trắng. Có gần Cruroland."
+
 msgid "The kingdom's Shared Boat: the plain fare. There are no inns out at sea."
 msgstr "Thuyền Chung của vương quốc: giá vé thường. Ngoài biển không có quán trọ."
 
@@ -4558,6 +4762,10 @@ msgstr "Bờ biển vắng tanh. White Roundie từ Whiteland lên đây vào m�
 #. data/inns.json: names.Wingarest.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Sleepy Jona's beds"
 msgstr "The Sleepy Jona's beds"
+
+#. data/junk.json: junk_sweetlake_bottled_water.lore (a line about it)
+msgid "The snake oil salesman's water, still sealed. Never worth its price."
+msgstr "Nước của tay lang băm, vẫn còn niêm phong. Chưa bao giờ đáng giá."
 
 msgid "The soundtrack"
 msgstr "Nhạc nền"
@@ -4649,6 +4857,9 @@ msgstr "Thả đi"
 #. data/road_events.json: crocus: a choice (a button)
 msgid "Throw them a fish"
 msgstr "Ném cho chúng một con cá"
+
+msgid "Throw them back"
+msgstr "Thả hết"
 
 msgid "Thumbs"
 msgstr "Ngón cái"
@@ -4742,6 +4953,9 @@ msgstr "Chậm quá! Giữ ô trên để tăng tốc."
 msgid "Too tired! It slipped off"
 msgstr "Mệt quá! Nó tuột mất rồi"
 
+msgid "Toss it"
+msgstr "Vứt đi"
+
 msgid "Trace the knot"
 msgstr "Vẽ theo nút thắt"
 
@@ -4791,6 +5005,10 @@ msgstr "Những lữ khách đi ngược chiều trao đổi chuyện phiếm v�
 #. data/road_events.json: merchants_camp.title (an event on the road; kid friendly, plain words)
 msgid "Travelling merchants"
 msgstr "Thương nhân lữ hành"
+
+#, c-format
+msgid "Treasure! %s"
+msgstr "Kho báu! %s"
 
 #. data/places.json: Triangle.name
 msgid "Triangle"
@@ -5011,6 +5229,10 @@ msgstr "Steen’của’tao’đâu’…"
 msgid "While Sinoi owes Forway, Forway takes %d%% of everything he sells, and it pays off the loan. The bar shows how much is paid. With something on the counter, the green part is what selling it would pay off."
 msgstr "Khi Sinoi còn nợ Forway, Forway lấy %d%% mọi thứ anh bán, và số đó trừ vào khoản vay. Thanh cho biết đã trả được bao nhiêu. Khi có thứ trên quầy, phần màu xanh là số tiền bán nó sẽ trả được."
 
+#. data/junk.json: junk_white_coral.name (junk or treasure from the World Lore)
+msgid "White Coral"
+msgstr "San hô trắng"
+
 msgid "White Roundie"
 msgstr "White Roundie"
 
@@ -5069,6 +5291,10 @@ msgstr "Thư Winga: chủ nợ từ chối"
 msgid "Winga mail: the loan shark says yes"
 msgstr "Thư Winga: chủ nợ đồng ý"
 
+#. data/junk.json: junk_winga_writing_feather.name (junk or treasure from the World Lore)
+msgid "Winga Writing Feather"
+msgstr "Lông viết Winga"
+
 #. data/places.json: Wingarest.name
 msgid "Wingarest"
 msgstr "Wingarest"
@@ -5108,6 +5334,9 @@ msgstr "Bản đồ thế giới"
 #, c-format
 msgid "Worth about %s"
 msgstr "Đáng khoảng %s"
+
+msgid "Worth nothing."
+msgstr "Chẳng đáng gì."
 
 #. data/sinoi_lines.json: Sinoi mumbles (big). It means: Worth more than a single ball. (He said 'I'm not paying a single ball' the same way in Vol. 2.) Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Wor’mor’n’a’sin’bal’"

@@ -464,7 +464,7 @@ func _build_here(_place: Dictionary) -> void:
 		pic.texture = HudIcons.icon(str(fishing[0].kind))
 		pic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
 		only.add_child(pic)
-		var word := _small(tr("%s only") % Travel.kind_name(str(fishing[0].kind)))
+		var word := _small(tr("%s only") % Travel.fishing_name(fishing[0]))
 		word.custom_minimum_size = Vector2.ZERO
 		word.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		only.add_child(word)
@@ -472,7 +472,7 @@ func _build_here(_place: Dictionary) -> void:
 	else:
 		var kinds := []
 		for f in fishing:
-			kinds.append({"text": Travel.kind_name(str(f.kind)), "icon": HudIcons.icon(str(f.kind))})
+			kinds.append({"text": Travel.fishing_name(f), "icon": HudIcons.icon(str(f.kind))})
 		var where := SegmentSwitch.new(kinds, _kind)
 		where.changed.connect(_on_where)
 		_box.add_child(where)
@@ -625,9 +625,9 @@ func _build_place_row() -> void:
 	elif _selected != _map.here:
 		var kinds := []
 		for f in fishing:
-			kinds.append(Travel.kind_name(str(f.kind)))
+			kinds.append(Travel.fishing_name(f))
 		for f in fishing:
-			row.chip(HudIcons.icon(str(f.kind)), {}, {"title": Travel.kind_name(str(f.kind)), "text": tr("Fishing: %s") % ", ".join(kinds)})
+			row.chip(HudIcons.icon(str(f.kind)), {}, {"title": Travel.fishing_name(f), "text": tr("Fishing: %s") % ", ".join(kinds)})
 	_add_row(row)
 
 
