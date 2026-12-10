@@ -88,7 +88,7 @@ MAJOR.MINOR is set by hand; the patch number is counted by the build (Deo, 2026-
 
 ## Nudge the lore, don't dump it
 
-In-game lore (journal teasers, notices, descriptions) should make curious players want more, then point them to the series' website (`links.series` in `game/data/credits.json`, https://husbandoutworld.com/).
+In-game lore (journal teasers, notices, descriptions) should make curious players want more; the series' website (`links.series` in `game/data/credits.json`, https://husbandoutworld.com/) is linked from Support us, the game over screen and the good ending, not from each teaser (the journal's "Read more" button went in #458).
 - Keep it to a line or two: a hook, a name, a hint. Never a summary of the story.
 - Facts come from the series and the World Lore (`Deovandski/HusbandOutWorld`, `Deovandski/Vraki-West-March-Campaign-D-D`); the series wins. A new fish's facts come from its World Lore entry; don't invent canon in the game.
 - No spoilers from unreleased story notes. When unsure whether something may be revealed, ask Deo.
