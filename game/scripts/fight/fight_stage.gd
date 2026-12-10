@@ -182,6 +182,29 @@ func play(new_mode: FightMode, intro := {}) -> void:
 		_banner_left = 0.0
 
 
+## No fish on the line (issue #467: Sinoi waits for a bite, and the Time
+## Keeper runs): the box stays empty until play().
+func clear() -> void:
+	if mode != null:
+		_release_pad_touches(false)
+	mode = null
+	_cpu = null
+	_intro = {}
+	_intro_left = 0.0
+	_hold_left = 0.0
+	_warn_left = 0.0
+	_flash_left = 0.0
+	meter = []
+	time_left = -1.0
+	if _preview != null:
+		_preview.visible = false
+	queue_redraw()
+	if _view != null:
+		_view.queue_redraw()
+	if _overlay != null:
+		_overlay.queue_redraw()
+
+
 ## A fish's fight moves on to its next section: the box pulses while `title`
 ## (the next mode's name, and anything else worth saying) shows, then flashes
 ## yellow as `new_mode` starts. Nothing is judged during the pulse.
@@ -372,6 +395,11 @@ func _touch_zone() -> Rect2:
 
 func _process(delta: float) -> void:
 	if mode == null:
+		# Waiting for a bite (issue #467): an empty box, a banner still fading.
+		if _banner_left > 0.0:
+			_banner_left -= delta
+			queue_redraw()
+			_overlay.queue_redraw()
 		return
 	# Every frame, so the clock keeps learning the phone's normal frame.
 	var game_delta := _clock.step(delta) * speed()

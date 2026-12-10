@@ -21,8 +21,8 @@ func _init() -> void:
 	_check(Skills.add_xp(save, 30) == 2 and int(p.level) == 4 and int(p.xp) == 5, "XP carries over across several levels")
 
 	# Skills.
-	_check(Skills.max_energy(save) == 10, "10 energy bars to start")
-	_check(Skills.spend(save, "energy") and Skills.max_energy(save) == 11, "an Energy point adds a bar")
+	_check(Skills.max_energy(save) == 8, "8 energy bars to start (issue #467)")
+	_check(Skills.spend(save, "energy") and Skills.max_energy(save) == 9, "an Energy point adds a bar")
 	_check(Skills.spend(save, "barter") and is_equal_approx(Skills.market_bonus(save), 1.05), "a Bartering point: markets pay 5% more")
 	_check(is_equal_approx(Skills.loan_rate(save, 0.07), 0.06) and is_equal_approx(Skills.loan_rate(save, 0.01), 0.01), "and loans cost 1% less, never under 1%")
 	_check(Skills.forecast_days(save) == 0 and Skills.forecast(save, "Sanbi").is_empty(), "no Fish sense: no weather ahead")

@@ -10,6 +10,7 @@
 		"'chance' is how often a moment gets a line, 'cooldown' the seconds between lines, 'show' how long a line stays up.",
 		"Moments: cast, wait (said now and then while the bobber floats), hook, strain (a hard pull), catch, big (a Great or Prime catch), lost; and for the fish pop-up (issue #290), when a fish chip is tapped: fish_more (more of it bite today), fish_fewer (fewer), fish_none (none today) and fish_unknown (a fish he hasn't caught yet).",
 		"While he goes without Steen (issue #435), the wait lines borrow from steen_out (the first day), steen_itchy (days 2 to 3) and steen_bad (day 4 on) half the time.",
+		"On his last energy bar (issue #467; Deovandski: 'Have Sinoi say additional phrases with being tired'), the wait lines borrow from tired half the time, he says one as the last bar starts, and one when the fish slips off because he's out of energy.",
 		"Translating: see 'Sinoi's mumbles' in CLAUDE.md, Translations."
 	],
 	"chance": 0.55,
@@ -89,6 +90,13 @@
 		"steen_bad": [
 			{"say": "STEEN’! SIN’BAL’O’STEEN’!", "means": "Steen! A single ball's worth of Steen!"},
 			{"say": "*shakes* …can’hol’da’rod’", "means": "(shakes) ...can't hold the rod."}
+		],
+		"tired": [
+			{"say": "*yawn* …ey’s’heavy…", "means": "(yawns) ...my eyes are heavy..."},
+			{"say": "Arm’s’gon’…", "means": "My arms are gone..."},
+			{"say": "Nee’sle’p…", "means": "Need sleep..."},
+			{"say": "Can’hol’on’… ’nymore…", "means": "Can't hold on... any more..."},
+			{"say": "Ol’bon’s… *cough*", "means": "Old bones... (coughs)"}
 		]
 	}
 }

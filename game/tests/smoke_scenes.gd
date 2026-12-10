@@ -23,7 +23,7 @@ func _ready() -> void:
 			scenes.append("res://scenes/" + f)
 	scenes.sort()
 	# A trip needs one in progress.
-	Trip.start(save.data, "Sanbi", {"kind": "shore", "spot": "sanbi_docks"}, false)
+	Trip.start(save.data, "Sanbi", {"kind": "shore", "spot": "sanbi_docks"})
 	for path in scenes:
 		print("SMOKE ", path)
 		var n: Node = load(path).instantiate()
@@ -67,7 +67,7 @@ func _ready() -> void:
 	# A panel over the fishing screen (a fish chip's pop-up, an explainer)
 	# pauses the fight, and closing it lets it go on (issue #309).
 	save.data.location = "Sanbi"
-	Trip.start(save.data, "Sanbi", {"kind": "shore", "spot": "sanbi_docks"}, false)
+	Trip.start(save.data, "Sanbi", {"kind": "shore", "spot": "sanbi_docks"})
 	var trip: Node = load("res://scenes/trip.tscn").instantiate()
 	get_tree().root.add_child(trip)
 	get_tree().current_scene = trip

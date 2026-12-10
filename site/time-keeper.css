@@ -1,0 +1,110 @@
+/* Ported unchanged from Deovandski/HusbandOutWorld site/css/time-keeper.css (f913932) for Sinoi the Fisherman (issue #467). */
+/* Time Keeper (reusable component): see site/js/time-keeper.js for usage.
+   Theme: --time-keeper-bg (panel), --time-keeper-ink (text), --time-keeper-line (borders), --time-keeper-accent
+   (the current half timehunk, focus rings), --time-keeper-muted (small print), --time-keeper-size (the watch),
+   --time-keeper-gap (its distance from the corner), --time-keeper-link (links in the panel). They fall back to the
+   page's own colours (--card, --ink, --line, --accent, --ink2, --link, --sans), then to plain light ones.
+   Self-contained (other sites load it as it is, see "ON ANOTHER SITE" in the script): it must look right with no
+   other stylesheet on the page, so it sets its own box sizing, margins and list and button looks. */
+.time-keeper {
+  --tk-bg: var(--time-keeper-bg, var(--card, #fff));
+  --tk-ink: var(--time-keeper-ink, var(--ink, #1d2b2c));
+  --tk-line: var(--time-keeper-line, var(--line, rgba(127, 127, 127, .35)));
+  --tk-accent: var(--time-keeper-accent, var(--accent, #3a62c4));
+  --tk-muted: var(--time-keeper-muted, var(--ink2, #6b7280));
+  --tk-size: var(--time-keeper-size, 3.4rem);
+  --tk-gap: var(--time-keeper-gap, .9rem);
+  --tk-link: var(--time-keeper-link, var(--link, var(--tk-accent)));
+  font-family: var(--sans, system-ui, sans-serif);
+  font-size: 15px;
+  line-height: 1.4;
+  text-align: start;
+}
+.time-keeper, .time-keeper *, .time-keeper *::before, .time-keeper *::after { box-sizing: border-box; }
+.time-keeper:not(.time-keeper--ready) { display: none; }
+.time-keeper [hidden] { display: none !important; }
+.time-keeper button { font: inherit; color: inherit; }
+.time-keeper__panel a { color: var(--tk-link); }
+.time-keeper :focus-visible { outline: 2px solid var(--tk-accent); outline-offset: 2px; }
+
+/* the watch */
+.time-keeper__btn {
+  position: fixed; z-index: 40;
+  inset-inline-end: calc(var(--tk-gap) + env(safe-area-inset-right, 0px));
+  bottom: calc(var(--tk-gap) + env(safe-area-inset-bottom, 0px));
+  width: var(--tk-size); height: calc(var(--tk-size) * 1.34);
+  padding: 0; border: 0; background: none; cursor: pointer;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, .45));
+  transition: transform .15s;
+}
+.time-keeper__btn img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.time-keeper__btn:hover, .time-keeper__btn[aria-expanded="true"] { transform: scale(1.08); }
+
+/* the panel */
+.time-keeper__panel {
+  position: fixed; z-index: 41;
+  inset-inline-end: calc(var(--tk-gap) + env(safe-area-inset-right, 0px));
+  bottom: calc(var(--tk-gap) * 1.6 + var(--tk-size) * 1.34 + env(safe-area-inset-bottom, 0px));
+  width: min(23rem, calc(100vw - 2 * var(--tk-gap)));
+  max-height: calc(100vh - var(--tk-size) * 1.34 - 3.5 * var(--tk-gap));
+  max-height: calc(100dvh - var(--tk-size) * 1.34 - 3.5 * var(--tk-gap));
+  overflow-y: auto; overscroll-behavior: contain;
+  padding: .8rem .9rem .7rem;
+  color: var(--tk-ink); background: var(--tk-bg);
+  border: 1px solid var(--tk-line); border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+}
+.time-keeper__top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.time-keeper__title { font-family: inherit; font-size: 1.05rem; color: inherit; margin: 0; }
+.time-keeper__close { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border-radius: 50%; border: 0; background: none; cursor: pointer; }
+.time-keeper__close:hover { background: rgba(127, 127, 127, .18); }
+.time-keeper__main { display: grid; grid-template-columns: 6.6rem 1fr; gap: .9rem; align-items: center; margin: .2rem 0 .6rem; }
+.time-keeper__face { position: relative; }
+.time-keeper__face img { display: block; width: 100%; height: auto; }
+.time-keeper__glow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.time-keeper__dim { fill: rgba(0, 0, 0, .55); }
+.time-keeper__lit { fill: rgba(255, 255, 255, .16); stroke: #fff; stroke-width: 26; stroke-linejoin: round; filter: drop-shadow(0 0 30px #fff); }
+.time-keeper__say { margin: 0; display: grid; gap: .1rem; }
+.time-keeper__lead, .time-keeper__detail { color: var(--tk-muted); font-size: .9em; }
+.time-keeper__current { font-size: 1.5rem; line-height: 1.2; }
+.time-keeper__lists { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem .8rem; }
+.time-keeper__part h3 { font-family: inherit; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--tk-muted); margin: 0 0 .25rem; }
+.time-keeper__part ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.time-keeper__part li { margin: 0; }
+.time-keeper__pick {
+  display: grid; grid-template-columns: 1.5rem 1fr; column-gap: .45rem; align-items: center;
+  width: 100%; padding: .22rem .35rem; text-align: start; cursor: pointer;
+  background: none; border: 1px solid transparent; border-radius: 8px;
+}
+.time-keeper__pick:hover { background: rgba(127, 127, 127, .14); }
+.time-keeper__pick[aria-current="true"] { border-color: var(--tk-accent); background: rgba(127, 127, 127, .16); }
+.time-keeper__swatch { grid-row: span 2; width: 1.5rem; height: 1.5rem; border-radius: 50%; border: 1px solid var(--tk-line); }
+.time-keeper__pick.is-now .time-keeper__swatch { box-shadow: 0 0 0 2px var(--tk-bg), 0 0 0 4px var(--tk-accent); }
+.time-keeper__name { font-weight: 600; }
+.time-keeper__range { grid-column: 2; font-size: .8em; color: var(--tk-muted); }
+.time-keeper__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem .8rem; margin: .7rem 0 0; }
+.time-keeper__back { background: none; border: 1px solid var(--tk-line); border-radius: 999px; padding: .25rem .75rem; min-height: 32px; cursor: pointer; }
+.time-keeper__back:hover { background: rgba(127, 127, 127, .14); }
+.time-keeper__more { margin-inline-start: auto; }
+.time-keeper__note { margin: .5rem 0 0; font-size: .78em; color: var(--tk-muted); }
+.time-keeper__from { margin: .35rem 0 0; font-size: .78em; color: var(--tk-muted); }
+
+/* data-place="inline": the watch sits where its tag is, in the page's flow; the panel still opens in the corner */
+.time-keeper--inline { display: inline-block; vertical-align: middle; }
+.time-keeper--inline .time-keeper__btn { position: static; display: block; }
+.time-keeper--inline .time-keeper__panel {
+  bottom: calc(var(--tk-gap) + env(safe-area-inset-bottom, 0px));
+  max-height: calc(100vh - 2 * var(--tk-gap));
+  max-height: calc(100dvh - 2 * var(--tk-gap));
+}
+
+@media (max-width: 480px) {
+  .time-keeper { --tk-size: var(--time-keeper-size, 2.9rem); --tk-gap: var(--time-keeper-gap, .6rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .time-keeper__btn { transition: none; }
+  .time-keeper__btn:hover, .time-keeper__btn[aria-expanded="true"] { transform: none; }
+}
+@media print {
+  .time-keeper { display: none !important; }
+}

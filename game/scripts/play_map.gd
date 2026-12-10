@@ -8,7 +8,7 @@ extends Control
 ## with no water can still be travelled to: there's just nothing to do there
 ## yet (docs/white-paper/10-main-loop.md).
 
-signal fishing_chosen(place: String, fishing: Dictionary, night: bool)
+signal fishing_chosen(place: String, fishing: Dictionary)
 
 ## The footer's least height (the season, day and weather buttons).
 const FOOTER_MIN := 17.0
@@ -47,7 +47,6 @@ var _go_box: VBoxContainer
 var _kind := 0
 var _zone_row: Control
 var _go: Button
-var _night := false
 var _zoom_t := 0.0
 var _zooming := true
 var _zoom_time := ZOOM_TIME
@@ -449,14 +448,13 @@ func _build_here(_place: Dictionary) -> void:
 		for i in fishing.size():
 			if str(fishing[i].kind) == "ocean":
 				_kind = i
-		_night = BoatChart.night
 	_kind = clampi(_kind, 0, fishing.size() - 1)
 	# A clear line between the places and the fishing (issue #186); the
 	# energy is in the top bar now.
 	_box.add_child(_divider(tr("Go fishing nearby")))
-	# Sliding switches (issue #241; Deovandski picked option A, 2026-12-04):
-	# Where (the kind of water) and When (day or night), so it's plain that
-	# one is picked. A place with one kind of water says so instead.
+	# A sliding switch (issue #241; Deovandski picked option A, 2026-12-04):
+	# Where (the kind of water), so it's plain that one is picked. A place
+	# with one kind of water says so instead. When is the Time Keeper (#467).
 	_box.add_child(_switch_label(tr("Where")))
 	if fishing.size() == 1:
 		var only := HBoxContainer.new()
@@ -484,17 +482,68 @@ func _build_here(_place: Dictionary) -> void:
 	if _zone_row != null:
 		_box.add_child(_zone_row)
 		_zone_row.visible = str(fishing[_kind].kind) == "ocean"
-	_box.add_child(_switch_label(tr("When")))
-	var when := SegmentSwitch.new([
-		{"text": tr("Day"), "icon": HudIcons.icon("day")},
-		{"text": tr("Night"), "icon": HudIcons.icon("night")},
-	], 1 if _night else 0)
-	when.changed.connect(func(i: int): _night = i == 1)
-	_box.add_child(when)
-	Explain.attach(when, func() -> Dictionary: return Explainers.when())
-	_go = Money.button(tr("Go fishing: %s"), [Trip.fee_for(_selected, _with_zone(fishing[_kind]))], func(): fishing_chosen.emit(_selected, _with_zone(fishing[_kind]), _night), 9)
+	_build_when()
+	_go = Money.button(tr("Go fishing: %s"), [Trip.fee_for(_selected, _with_zone(fishing[_kind]))], func(): fishing_chosen.emit(_selected, _with_zone(fishing[_kind])), 9)
 	_box.add_child(_go)
 	Explain.attach(_go, func() -> Dictionary: return Explainers.go_fishing())
+
+
+## When (issue #467; Deovandski picked the clock over the Day/Night switch,
+## 2026-12-10): the Time Keeper's watch and the half timehunk it is, then the
+## ways to move it on: by day, wait until dusk (free) or rest until dusk
+## (paid, his energy back); by night, wait until dawn (free; a new day he's
+## awake for). Sleeping is the place's Sleep.
+func _build_when() -> void:
+	var save: Dictionary = SaveManager.data
+	_box.add_child(_switch_label(tr("When")))
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 3)
+	var watch := TimeKeeperWatch.new(7)
+	watch.minute = TimeKeeper.minute(save)
+	row.add_child(watch)
+	var words := VBoxContainer.new()
+	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	words.add_theme_constant_override("separation", 0)
+	words.add_child(UiParts.line(tr(TimeKeeper.now_name(save)), 8, Color("ffd166")))
+	words.add_child(UiParts.line(tr("Nighttime") if TimeKeeper.is_night(save) else tr("Daytime"), 7, Color("d7e6ec")))
+	row.add_child(words)
+	_box.add_child(row)
+	Explain.attach(words, func() -> Dictionary: return Explainers.when())
+	var waits := UiParts.flow_row(3, true)
+	if TimeKeeper.is_night(save):
+		waits.add_child(UiParts.small_button(tr("Wait until dawn"), func(): _wait("dawn")))
+	else:
+		waits.add_child(UiParts.small_button(tr("Wait until dusk"), func(): _wait("dusk")))
+		waits.add_child(Money.button(tr("Rest until dusk: %s"), [TimeKeeper.rest_price()], _rest, 7))
+	_box.add_child(waits)
+
+
+## Free: the clock goes on to dusk or dawn. A dawn is a new day (the loans
+## grow, and the sharks may come); the map opens again on it.
+func _wait(when: String) -> void:
+	var r := TimeKeeper.wait_until(SaveManager.data, when)
+	SaveManager.save_local()
+	Sound.play("tick")
+	if str(r.outcome) != "":
+		get_tree().change_scene_to_file(Trip.scene_after_sleep(str(r.outcome)))
+	elif when == "dawn":
+		get_tree().change_scene_to_file("res://scenes/play_map.tscn")
+	else:
+		_build_popup()
+		_place_popup.call_deferred()
+
+
+## Paid: he rests until dusk and his energy comes back.
+func _rest() -> void:
+	var why := TimeKeeper.rest_until_dusk(SaveManager.data)
+	if why == "poor":
+		_build_popup()
+		_box.add_child(Money.text(tr("Resting costs %s; you have %s."), [TimeKeeper.rest_price(), int(SaveManager.data.get("pearls", 0))], 7, Color("d7e6ec")))
+		_place_popup.call_deferred()
+		return
+	SaveManager.save_local()
+	Sound.play("coins")
+	get_tree().change_scene_to_file("res://scenes/play_map.tscn")
 
 
 ## Where switched: the zone row shows for Ocean, and the fee follows.
@@ -530,7 +579,7 @@ func _build_zone_row(fishing: Array) -> Control:
 	row.add_theme_constant_override("separation", 1)
 	row.add_child(_switch_label(tr("Zone")))
 	var zone := Waters.picked_zone(SaveManager.data, _selected)
-	var button := UiParts.button(tr("%s ›") % tr(Waters.name_of(zone)), func(): BoatChart.open(self, _selected, _night))
+	var button := UiParts.button(tr("%s ›") % tr(Waters.name_of(zone)), func(): BoatChart.open(self, _selected))
 	row.add_child(button)
 	Explain.attach(button, func() -> Dictionary: return {"title": tr("Zone"), "text": tr("The sea zone he sails to. Tap for the boat chart: each zone fishes as its own water.")})
 	var days := Waters.zone_steps(_selected, zone) * Waters.step_days()
@@ -959,8 +1008,8 @@ static func way_note(id: String, trip := {}, save := {}) -> String:
 
 
 ## Sets out (pays the fee) and opens the trip, or says why not.
-func _on_fishing_chosen(place: String, fishing: Dictionary, is_night: bool) -> void:
-	var result := Trip.start(SaveManager.data, place, fishing, is_night)
+func _on_fishing_chosen(place: String, fishing: Dictionary) -> void:
+	var result := Trip.start(SaveManager.data, place, fishing)
 	if result.ok:
 		SaveManager.save_local()
 		Sound.play("cast")

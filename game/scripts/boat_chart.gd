@@ -11,13 +11,12 @@ extends Control
 ## the pop-up's Go fishing goes there next time too. Back goes back to the map
 ## with Ocean picked.
 ##
-##   BoatChart.open(self, "Triangle", night)
+##   BoatChart.open(self, "Triangle")
 
 const SCENE := "res://scenes/boat_chart.tscn"
 const MAP := "res://scenes/play_map.tscn"
 
 static var place := ""
-static var night := false
 static var _back := false
 
 var _save: Dictionary
@@ -29,10 +28,9 @@ var _note: VBoxContainer
 var _go: Button
 
 
-## Opens the chart for `p_place`, fishing by night or by day.
-static func open(from: Node, p_place: String, p_night: bool) -> void:
+## Opens the chart for `p_place` (day or night is the Time Keeper's, #467).
+static func open(from: Node, p_place: String) -> void:
 	place = p_place
-	night = p_night
 	from.get_tree().change_scene_to_file(SCENE)
 
 
@@ -196,7 +194,7 @@ func _tap_watch(event: InputEvent, card: Control, i: int) -> void:
 ## Pays and sets out, or says why not.
 func _sail() -> void:
 	var fishing := _fishing()
-	var result := Trip.start(_save, place, fishing, night)
+	var result := Trip.start(_save, place, fishing)
 	SaveManager.save_local()
 	if result.ok:
 		Sound.play("cast")

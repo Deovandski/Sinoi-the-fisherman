@@ -74,7 +74,7 @@ func _made_up_save(sm: Node, code: String) -> void:
 			Journal.record(save.journal, entry)
 	# Hearts with every kind of hint on the Merchants page (issue #462).
 	save.play.hearts = {"Sanbi": 750, "Forway": 230, "Deltacross": 1000, "Freeish": 195, "Endlessfog": 420, "Triangle": 15}
-	Trip.start(save, "Sanbi", {"kind": "shore", "spot": "sanbi_docks"}, false)
+	Trip.start(save, "Sanbi", {"kind": "shore", "spot": "sanbi_docks"})
 
 
 func _screen(code: String, name: String) -> void:
@@ -129,6 +129,14 @@ func _popups(code: String, name: String, screen: Node) -> void:
 			_check(code, "boat_chart › Triangle", chart)
 			chart.queue_free()
 			BoatChart.place = ""
+		"trip":
+			# The Time Keeper's panel by day and by night, and the sunset card (issue #467).
+			for m in [630.0, 1290.0]:
+				await _popup(code, "trip › Time Keeper %d" % int(m), OverlayPanel.open(TimeKeeperPanel.new(m), screen))
+			if screen.has_method("_toast"):
+				screen.call("_toast", TranslationServer.translate("Sunset"), "%s · %s" % [TranslationServer.translate("Monnalow"), TranslationServer.translate("Nighttime")])
+				await _frames()
+				_check(code, "trip › sunset card", screen)
 		"play_map":
 			# Each place's pop-up, where Sinoi is and away.
 			for p in Travel.places():
@@ -138,6 +146,15 @@ func _popups(code: String, name: String, screen: Node) -> void:
 				screen.call("_on_picked", id)
 				await _frames()
 				_check(code, "play_map › " + id, screen)
+			# Sinoi's pop-up by night: Wait until dawn (issue #467).
+			if screen.has_method("_on_picked"):
+				save.play.clock = 1290.0
+				screen.call("_on_picked", "Forway")
+				await _frames()
+				screen.call("_on_picked", str(save.location))
+				await _frames()
+				_check(code, "play_map › %s at night" % str(save.location), screen)
+				save.play.clock = TimeKeeper.start()
 
 
 func _popup(code: String, label: String, panel: Node) -> void:

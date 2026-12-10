@@ -14,9 +14,11 @@ const DIFFICULTIES := [0, 5, 10]
 const SKILLS := [0, 5, 10]
 const TRIES := 3
 const DT := 1.0 / 60.0
-## A fish section's clock and where its meter starts (rules in data/fish.json
-## and chapter 06).
-const FISH_TIME := 30.0
+## The benchmark: a game should be winnable in 25 seconds of play
+## (Deovandski, 2026-12-10, issue #467: "the CPU stress test will still aim
+## for 25 seconds gameplay time per game as benchmark"; fish have no time
+## limit since the Time Keeper), and where its meter starts (chapter 06).
+const FISH_TIME := 25.0
 const FISH_START := 0.25
 
 

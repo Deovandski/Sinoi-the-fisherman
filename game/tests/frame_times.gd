@@ -22,7 +22,7 @@ func _ready() -> void:
 	save.play.intro_seen = true
 	save.play.energy = 99
 	save.seen_modes = FightCatalog.entries().map(func(e): return str(e.id))
-	Trip.start(save, "Sanbi", {"kind": "shore", "spot": "sanbi_docks"}, false)
+	Trip.start(save, "Sanbi", {"kind": "shore", "spot": "sanbi_docks"})
 	var trip: Node = load("res://scenes/trip.tscn").instantiate()
 	get_tree().root.add_child(trip)
 	for i in 30:
