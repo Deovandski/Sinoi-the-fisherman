@@ -8,6 +8,8 @@ extends Control
 ## in (ForwayDebt.limit, 3x what he borrowed): green, then orange past the
 ## notice (2x), then red. Its edge is gold, orange once Forway's notice has
 ## come, and a pulsing red once Forway has called the debt in (issue #327).
+## Along its bottom, what he owes and the days left once the notice has come
+## ("!" once called in), as the shark card shows its own (issue #476).
 ## Tapping or holding it says where the loan stands.
 ##
 ##   var card := ForwayCard.new()
@@ -25,6 +27,8 @@ var _warn := 2.0 / 3.0
 var _state := ""
 var _guard: Sheet
 var _t := 0.0
+var _owed := ""
+var _days := ""
 
 
 func _init() -> void:
@@ -54,6 +58,10 @@ func refresh(save: Dictionary) -> void:
 	if not visible:
 		return
 	_state = ForwayDebt.state(save)
+	# What he owes and, once Forway's notice has come, the days left to pay
+	# something (issue #476: the cards carry the debt, not Sinoi's status).
+	_owed = DangerBar.short(owed)
+	_days = ("%dd" % maxi(ForwayDebt.days_left(save), 0)) if _state == ForwayDebt.WARNED else ("!" if _state == ForwayDebt.DEFAULT else "")
 	var limit := maxf(float(ForwayDebt.limit(save)), 1.0)
 	_fill = clampf(owed / limit, 0.04, 1.0)
 	var r := ForwayDebt.rules()
@@ -95,12 +103,14 @@ func _draw() -> void:
 			edge = Color("f77622")
 		ForwayDebt.DEFAULT:
 			edge = Color(0.9, 0.23, 0.27, 0.75 + 0.25 * sin(Time.get_ticks_msec() / 250.0))
-	draw_rect(Rect2(Vector2.ZERO, size), edge, false, 1.0)
 	# The guard at the desk, writing (the 64 x 48 frame, his head in view).
 	if _guard != null:
 		var at := Vector2(floorf(size.x / 2.0) - 32.0, BAR.end.y - 2.0)
-		var clip := Rect2(Vector2(1, BAR.end.y + 1), size - Vector2(2, BAR.end.y + 2))
+		var clip := Rect2(Vector2(1, BAR.end.y + 1), Vector2(size.x - 2, size.y - BAR.end.y - DangerBar.BAND - 2))
 		_guard.draw_clipped(self, _guard.frame_at("idle", _t), at, clip)
+	var tone := Color("e43b44") if _state != "" else Color("f77622")
+	DangerBar.draw_numbers(self, size, _owed, _days, tone, tone)
+	draw_rect(Rect2(Vector2.ZERO, size), edge, false, 1.0)
 	_draw_meter(BAR)
 
 

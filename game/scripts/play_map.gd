@@ -728,10 +728,9 @@ func _build_place_row() -> void:
 
 
 ## Sinoi's status (issues #305, #476): the inn's buff, his Steen, and what he
-## owes, as call-outs (Deo: "chips too but have it orange/red call-out"):
-## Forway in orange (red once it's behind), the loan shark where he is in red
-## with the days left, what he stored in green. Returns true when one of them
-## is bad news: only then does the row show, at the top left of the map
+## stored with Forway, in green. What he owes is on the cards at the top right
+## (the sharks' and Forway's), not here. Returns true when one of them is bad
+## news: only then does the row show, at the top left of the map
 ## (Deovandski, 2026-12-10: "If a status is bad Sinoi appears on the top left
 ## and the chips appears to the right of him").
 func _sinoi_chips(row: NoticeChips) -> bool:
@@ -754,21 +753,9 @@ func _sinoi_chips(row: NoticeChips) -> bool:
 	var steen_text: String = ("%dd" % sticks) if gone == 0 else ("-%dd" % gone)
 	bad = bad or steen_tone != ""
 	row.chip(HudIcons.icon("steen"), {"text": steen_text, "tone": steen_tone}, Explainers.steen(save))
-	var owed := Loans.forway_owed(save)
-	if owed > 0:
-		bad = true
-		var tone := "red" if ForwayDebt.state(save) != "" else "orange"
-		var about := {"title": tr("Forway embassy"), "money": [tr("Owe Forway %s"), [owed]]}
-		# Behind on it, or called in (issue #327): red, with what comes next.
-		match ForwayDebt.state(save):
-			ForwayDebt.WARNED:
-				about["text"] = tr("Pay something within %d days, or Forway calls the debt in.") % maxi(ForwayDebt.days_left(save), 0)
-			ForwayDebt.DEFAULT:
-				about["text"] = tr("Your badge is flagged.")
-		row.chip(HudIcons.icon("embassy"), {"text": _short(owed), "tone": tone}, about)
-		if ForwayDebt.state(save) == ForwayDebt.WARNED:
-			var left := maxi(ForwayDebt.days_left(save), 0)
-			row.chip(HudIcons.icon("night"), {"text": "%dd" % left, "tone": "red" if left <= 3 else "orange"}, about)
+	# What he owes isn't here: the sharks' card and Forway's card show it
+	# (Deovandski, 2026-12-10: "Don't show debt info on the Sinoi panel. Have
+	# the forway/Loanshark display that instead").
 	# What he stored with Forway (issue #270): green, and gold when there's
 	# something to collect at an embassy.
 	var banked := Bank.stored(save)
@@ -782,15 +769,6 @@ func _sinoi_chips(row: NoticeChips) -> bool:
 			text += " " + tr("Something is ready to collect at a Forway embassy.")
 		row.chip(HudIcons.icon("embassy"), {"text": _short(banked), "tone": "gold" if to_collect > 0 else "green"},
 			{"title": tr("Stored with Forway"), "money": [tr("Stored with Forway: %s"), [banked]], "text": text})
-	var region := Market.region(_map.here)
-	var shark := Loans.shark_owed(save, region) if region != "" else 0
-	if shark > 0:
-		bad = true
-		var left := Loans.days_left(save, region)
-		var due := tr_n("Due in %d day.", "Due in %d days.", left) % left if left >= 0 else tr_n("%d day late.", "%d days late.", -left) % -left
-		var explain := {"title": tr("Loan shark"), "money": [tr("Owe this region's shark %s"), [shark]], "text": due}
-		row.chip(HudIcons.icon("shark"), {"text": _short(shark), "tone": "red"}, explain)
-		row.chip(HudIcons.icon("night"), {"text": ("%dd" % left) if left >= 0 else ("-%dd" % -left), "tone": "red" if left <= 1 else "orange"}, explain)
 	return bad
 
 

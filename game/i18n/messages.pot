@@ -1316,7 +1316,6 @@ msgstr[1] ""
 msgid "%d cm"
 msgstr ""
 
-#: scripts/play_map.gd
 #: scripts/ui/shark_status.gd
 #, c-format
 msgid "%d day late."
@@ -1819,7 +1818,6 @@ msgstr ""
 msgid "Duck and Dodge"
 msgstr ""
 
-#: scripts/play_map.gd
 #: scripts/ui/shark_status.gd
 #, c-format
 msgid "Due in %d day."
@@ -4186,15 +4184,9 @@ msgstr ""
 msgid "Overheard at the tavern"
 msgstr ""
 
-#: scripts/play_map.gd
 #: scripts/ui/forway_card.gd
 #, c-format
 msgid "Owe Forway %s"
-msgstr ""
-
-#: scripts/play_map.gd
-#, c-format
-msgid "Owe this region's shark %s"
 msgstr ""
 
 #: scripts/ui/shark_status.gd
@@ -4283,7 +4275,6 @@ msgstr ""
 msgid "Pay it all: %s"
 msgstr ""
 
-#: scripts/play_map.gd
 #: scripts/ui/forway_card.gd
 #, c-format
 msgid "Pay something within %d days, or Forway calls the debt in."
@@ -6975,7 +6966,6 @@ msgid "Your backpack is empty. Go fishing and come back with something for it."
 msgstr ""
 
 #: scripts/embassy_screen.gd
-#: scripts/play_map.gd
 #: scripts/ui/forway_card.gd
 msgid "Your badge is flagged."
 msgstr ""
