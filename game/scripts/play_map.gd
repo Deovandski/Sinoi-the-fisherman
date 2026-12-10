@@ -657,6 +657,19 @@ func _build_sinoi_row() -> void:
 	if owed > 0:
 		row.chip(HudIcons.icon("embassy"), {"text": _short(owed), "tone": "orange"},
 			{"title": tr("Forway embassy"), "money": [tr("Owe Forway %s"), [owed]]})
+	# What he stored with Forway (issue #270): green, and gold when there's
+	# something to collect at an embassy.
+	var banked := Bank.stored(save)
+	var to_collect := Bank.repaid(save)
+	for o in Bank.state(save).out:
+		if int(o.ready) <= int(save.play.get("day", 1)):
+			to_collect += int(o.amount)
+	if banked > 0 or to_collect > 0:
+		var text := tr("It grows %s a day, and bandits can't take it.") % Bank.rate_text()
+		if to_collect > 0:
+			text += " " + tr("Something is ready to collect at a Forway embassy.")
+		row.chip(HudIcons.icon("embassy"), {"text": _short(banked), "tone": "gold" if to_collect > 0 else "green"},
+			{"title": tr("Stored with Forway"), "money": [tr("Stored with Forway: %s"), [banked]], "text": text})
 	var region := Market.region(_selected)
 	var shark := Loans.shark_owed(save, region) if region != "" else 0
 	if shark > 0:

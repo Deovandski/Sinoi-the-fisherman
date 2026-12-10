@@ -19,7 +19,12 @@
 		"Claude's first guess.",
 		"Issue #429 (Deovandski, 2026-12-07: 'The goal is to get the user stuck in a cycle of debt and push-pull, with the loan sharks extracting as much money as possible'): a shark loan is due in 'days' (30, not 10) at a lower daily rate ('rate_by_region', 4% to 5.5%, Claude's pick), so it feels like no problem while it compounds.",
 		"'buy_time': at the shark, Sinoi can pay 'share' of what he owes (20% the first time, then 40%, 60%, 80%, the last repeating) to get 'days' (a month) more; the count starts over when the loan is paid off.",
-		"He can beg for more time by Winga mail while Itanema is threatened too, and a yes or a bought month then also moves the threat's last day on."
+		"He can beg for more time by Winga mail while Itanema is threatened too, and a yes or a bought month then also moves the threat's last day on.",
+		"'bank' (issue #270; World Lore, Embassies & Guilds › Banking Services: Forway pays interest for storing money with it instead of carrying it around, so bandits have less to steal): Sinoi stores balls at any Forway embassy and they grow 'rate' a game day (Deovandski, 2026-12-10: 0.5% a day).",
+		"Storing is at once; taking out waits 'wait_days' nights while the embassy writes to Forway (the lore: it takes a few days for the money to become available; Deovandski: 2 days), and it's collected at the embassy it was asked at. No fee and no limit (Deovandski). 'amounts' are the store and take-out buttons (Claude's pick).",
+		"Road events only take what he carries, never what's stored.",
+		"'stranger' (issue #270; Deovandski, 2026-12-04: 'a random event where you lend a stranger balls and have the chance to make it big or never returned... Contract signed in blood'): the road event stranger_loan asks for 'share' (from, to) of what he carries, at least 'min'.",
+		"A blood contract with a 'pays' chance (Deovandski, 2026-12-10: 1 in 3) of coming back 'times' over (3) after 'days' (from, to) nights, collected at any Forway embassy; otherwise it's never returned. Days are Claude's pick."
 	],
 	"forway": {
 		"rate": 0.03,
@@ -33,6 +38,18 @@
 			"Hifuna",
 			"Aldemeri"
 		]
+	},
+	"bank": {
+		"rate": 0.005,
+		"wait_days": 2,
+		"amounts": [10, 50, 100],
+		"stranger": {
+			"share": [0.1, 0.25],
+			"min": 5,
+			"pays": 0.3333,
+			"times": 3,
+			"days": [3, 6]
+		}
 	},
 	"bounties": {
 		"per_day": 2,

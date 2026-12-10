@@ -194,6 +194,17 @@ Every named city and kingdom on the map has a Forway embassy (not Hifuna); the W
 
 ![The Sanbi embassy: borrow 50, 100 or 200 and today's two Hash bounties; after borrowing 100 and handing in a Hash Karkoi (Forway took its 70% of the reward off the debt); the map pop-up with the debt and the embassy button.](img/2026-12-03-forway.png)
 
+### Storing balls with Forway (built, [#270](https://github.com/Deovandski/Sinoi-the-fisherman/issues/270))
+
+Deovandski (2026-12-04, World Lore Q&A P2): "we need to add banking services, and interest for storing money with Forway instead of carrying around. The benefit is having less balls for bandits to steal, but you might also miss certain events (not sure exactly but thinking of a random event where you lend a stranger balls and have the chance to make it big or never returned... Contract signed in blood.)" His numbers came on 2026-12-10. The World Lore has it in Embassies & Guilds › Banking Services.
+
+- **Storing** at any embassy is at once, with buttons for 10, 50, 100 or all. What's stored grows **0.5% a game day** (Deo), counted in fractions and shown whole. No fee, no limit (Deo).
+- **Taking it out waits two days** (Deo; the lore: "It takes a few days for the money to become available" while the embassy checks with Forway). What he asks for leaves the store at once and stops growing. He collects it at the embassy he asked at, from the second day on. Other embassies say where it waits.
+- **Bandits only take what he carries.** Every road event that costs balls takes them from his purse, never from Forway.
+- **The stranger's loan** is a new road event on every land road (`stranger_loan`). A well-dressed stranger asks to borrow some balls for a sure thing, on a blood contract. Lending gives him 10% to 25% of what Sinoi carries (at least 5). Whether it comes back is rolled at once, and told only when it's due, 3 to 6 days later. **One in three come back three times over** (Deo), collected at any embassy; the rest never return, and the next embassy says so once. Everything banked means less to lend, which is the event he'd miss.
+- **On the map**, Sinoi's row gets a green chip with what's stored, gold when something is ready to collect.
+- Numbers in `loans.json` › `bank`; the code is `Bank` (`scripts/map/bank.gd`). Save version 48: `play.bank`.
+
 ### Loan sharks (#85)
 
 Deovandski (2026-12-03): "They can get a bunch of loans at the start for mass amount of money and bet they can quickly buy all they need." The loan shark is the risky option. Built in [#85](https://github.com/Deovandski/Sinoi-the-fisherman/issues/85):

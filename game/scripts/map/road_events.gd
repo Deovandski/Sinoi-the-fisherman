@@ -213,7 +213,7 @@ static func encounters(start_day: int, trip: Dictionary, cut := 0.0) -> Array:
 
 ## Applies an event's effects to the save; returns what happened, for the
 ## screen to say: [{"what": "pearls" | "fish" | "tackle" | "xp" | "energy" |
-## "days" | "trinket" | "camp" | "egua" | "catch" | "nothing", "amount": int, "name": String}].
+## "days" | "trinket" | "camp" | "egua" | "catch" | "lent" | "nothing", "amount": int, "name": String}].
 ## A night lost ("days") and tonight's camp ("camp") are only reported: the
 ## journey screen sleeps them.
 static func apply(save: Dictionary, effects: Dictionary, rng: RandomNumberGenerator) -> Array:
@@ -282,6 +282,13 @@ static func apply(save: Dictionary, effects: Dictionary, rng: RandomNumberGenera
 	if int(effects.get("catch", 0)) > 0:
 		var line := land_school_fish(save, str(effects.get("at", "")), rng)
 		out.append(line if not line.is_empty() else {"what": "nothing", "name": "fish"})
+	# A stranger's loan on a blood contract (issue #270).
+	if int(effects.get("lend", 0)) > 0:
+		var lent := Bank.lend(save, rng)
+		if int(lent.amount) > 0:
+			out.append({"what": "lent", "amount": int(lent.amount), "due": int(lent.due)})
+		else:
+			out.append({"what": "nothing", "name": "lend"})
 	if int(effects.get("trinket", 0)) > 0:
 		var all := Roundies.trinkets()
 		if not all.is_empty():

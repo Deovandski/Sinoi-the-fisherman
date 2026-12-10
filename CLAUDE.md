@@ -223,6 +223,7 @@ godot --headless --path game -s res://tests/test_game_status.gd             # th
 godot --headless --path game -s res://tests/test_illustrations.gd           # the illustrator's art comes first (issue #433)
 godot --headless --path game -s res://tests/test_steen.gd                   # Sinoi's Steen habit: mornings, stages, prices (issue #435)
 godot --headless --path game -s res://tests/test_time_keeper.gd             # the Time Keeper: the lore's half timehunks, the game's clock, energy, sunset and sunrise (issue #467)
+godot --headless --path game -s res://tests/test_bank.gd                    # storing balls with Forway: 0.5% a day, out in two days, and the stranger's blood contract (issue #270)
 godot --headless --path game res://tests/smoke_scenes.tscn                  # opens every screen with the autoloads on; look for SMOKE OK and no SCRIPT ERROR
 godot --headless --path game res://tests/back_nav.tscn                      # back (Android / browser) goes back a screen; look for BACK OK
 godot --headless --path game res://tests/lifecycle.tscn                     # going to the background saves and mutes; look for LIFECYCLE OK

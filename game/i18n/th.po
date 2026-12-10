@@ -275,6 +275,13 @@ msgstr "คอกม้า: เอกัวราคาปกติ เลี้
 msgid "A storm swell. Hold the bottom box on the way down a wave to dive; let go to fly off the crest. Hold the top box to speed up. Land on the far side's downslope."
 msgstr "คลื่นพายุ กดค้างช่องล่างตอนลงคลื่นเพื่อดำลง ปล่อยเพื่อพุ่งออกจากยอดคลื่น กดค้างช่องบนเพื่อเร่งความเร็ว ลงจอดบนทางลาดลงอีกฝั่ง"
 
+msgid "A stranger kept his blood contract: Forway holds what he paid back."
+msgstr "คนแปลกหน้ารักษาสัญญาเลือด ฟอร์เวย์เก็บเงินที่เขาคืนไว้ให้"
+
+#. data/road_events.json: stranger_loan.title (an event on the road; kid friendly, plain words)
+msgid "A stranger's offer"
+msgstr "ข้อเสนอของคนแปลกหน้า"
+
 #. data/inns.json: pearl.about
 msgid "A straw bed and bread."
 msgstr "เตียงฟางกับขนมปัง"
@@ -321,6 +328,10 @@ msgstr "คลื่นกระแสน้ำไหลเข้ามา ก�
 #. data/steen.json: stages.withdrawn.about (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "A week without Steen: fights are far harder, he sleeps badly, and he haggles like a grump."
 msgstr "ไม่มีสตีนมาหนึ่งสัปดาห์: การต่อสู้ยากขึ้นมากที่สุด นอนไม่ค่อยหลับ และต่อราคาแบบคนขี้หงุดหงิด"
+
+#. data/road_events.json: stranger_loan.text (an event on the road; kid friendly, plain words)
+msgid "A well-dressed stranger asks to borrow some balls for a sure thing. He'll pay it back three times over, he swears, on a contract signed in blood."
+msgstr "คนแปลกหน้าแต่งตัวดีขอยืมลูกบอลสักหน่อยไปทำเรื่องที่ได้กำไรแน่ๆ เขาสาบานว่าจะคืนให้สามเท่า ด้วยสัญญาที่เซ็นด้วยเลือด"
 
 msgid "A White Roundie hauled itself onto the shore, all the way from Whiteland. It can't speak Vraki, but it eyes your backpack and points its snout at the sea."
 msgstr "ไวต์ราวนดีตัวหนึ่งลากตัวขึ้นมาบนฝั่ง จากไวต์แลนด์อันไกลโพ้น มันพูดภาษาวรากีไม่ได้ แต่จ้องเป้ของคุณและชี้จมูกไปทางทะเล"
@@ -873,6 +884,14 @@ msgstr "ชายฝั่ง"
 #. data/roundies.json: cocona_shell.name
 msgid "Cocona shell"
 msgstr "เปลือกโคโคนา"
+
+#, c-format
+msgid "Collect it: %s"
+msgstr "รับ: %s"
+
+#, c-format
+msgid "Collect what's ready: %s"
+msgstr "รับส่วนที่พร้อมแล้ว: %s"
 
 #, c-format
 msgid "Colour %d"
@@ -2121,6 +2140,10 @@ msgstr "ฉันพาซีนอยรอดจากมือเจ้าห
 msgid "Ice Jig"
 msgstr "ตกปลาน้ำแข็ง"
 
+#, c-format
+msgid "If he keeps it, collect it at any Forway embassy from %s."
+msgstr "ถ้าเขารักษาสัญญา รับได้ที่สถานทูตฟอร์เวย์แห่งไหนก็ได้ตั้งแต่ %s"
+
 #. data/fish.json: hash_fihi.lore
 msgid "If the Fihi of Lukewarm Lake eat people, the Hash ones eat boats. A bounty for the bold."
 msgstr "ถ้าฟีฮีในทะเลสาบลุคแวร์มกินคน พวกแฮชก็กินเรือ ค่าหัวสำหรับคนกล้า"
@@ -2182,6 +2205,10 @@ msgstr "มันหนีไปแล้ว"
 #, c-format
 msgid "It grows %d%% a day. %d%% of everything you sell or hand in goes to Forway until it's paid."
 msgstr "เพิ่มวันละ %d%% จนกว่าจะจ่ายหมด %d%% ของทุกอย่างที่ขายหรือส่งมอบจะตกเป็นของฟอร์เวย์"
+
+#, c-format
+msgid "It grows %s a day, and bandits can't take it."
+msgstr "เพิ่มขึ้นวันละ %s และโจรเอาไปไม่ได้"
 
 msgid "It gulps the fish down and rumbles happily."
 msgstr "มันกลืนปลาลงไปแล้วครางอย่างมีความสุข"
@@ -2280,6 +2307,10 @@ msgstr "เล่นต่อได้นานเท่าที่ต้อง
 msgid "Keep up!"
 msgstr "ตามให้ทัน!"
 
+#. data/road_events.json: stranger_loan: a choice (a button)
+msgid "Keep walking"
+msgstr "เดินต่อไป"
+
 #. data/fight_modes.json: slide_guide.hint
 msgid "Keep your finger on the moving ring. Rest your finger under the box: the touch counts at the cursor just above it."
 msgstr "วางนิ้วไว้บนวงที่เคลื่อนที่ วางนิ้วใต้กล่องได้: จุดสัมผัสนับที่เคอร์เซอร์ที่อยู่เหนือขึ้นไป"
@@ -2353,6 +2384,18 @@ msgstr "ทิ้งไว้: %s"
 #, c-format
 msgid "Legendary %s"
 msgstr "%s ในตำนาน"
+
+#. data/road_events.json: stranger_loan: a choice (a button)
+msgid "Lend him some"
+msgstr "ให้ยืมสักหน่อย"
+
+#, c-format
+msgid "Lent %s on a blood contract."
+msgstr "ให้ยืม %s ด้วยสัญญาเลือด"
+
+#, c-format
+msgid "Lent %s to a stranger. Due back %s."
+msgstr "ให้คนแปลกหน้ายืม %s คืนวันที่ %s"
 
 msgid "Less trouble. An escort."
 msgstr "ปัญหาน้อยกว่า มีผู้คุ้มกัน"
@@ -3476,8 +3519,8 @@ msgid "%s bite more here, as the World Lore tells it."
 msgstr "%s กินเบ็ดที่นี่บ่อยขึ้น ตามที่ World Lore เล่าไว้"
 
 #, c-format
-msgid "%s embassy. Forway lends, and pays bounties on Hash fish to keep the waters safe for fishers and hunters."
-msgstr "สถานทูต%s ฟอร์เวย์ให้กู้เงิน และจ่ายค่าหัวปลาแฮชเพื่อให้น่านน้ำปลอดภัยสำหรับชาวประมงและนักล่า"
+msgid "%s embassy. Forway lends, keeps your balls safe, and pays bounties on Hash fish to keep the waters safe for fishers and hunters."
+msgstr "สถานทูต%s ฟอร์เวย์ให้กู้เงิน เก็บลูกบอลของคุณไว้อย่างปลอดภัย และจ่ายค่าหัวปลาแฮชเพื่อให้น่านน้ำปลอดภัยสำหรับชาวประมงและนักล่า"
 
 #, c-format
 msgid "%s gave Sinoi more time."
@@ -3500,6 +3543,10 @@ msgid "%s market"
 msgstr "ตลาด %s"
 
 #, c-format
+msgid "%s on its way here: ready %s"
+msgstr "%s กำลังมาที่นี่: พร้อมวันที่ %s"
+
+#, c-format
 msgid "%s only"
 msgstr "เฉพาะ%s"
 
@@ -3510,6 +3557,10 @@ msgstr "%sตอบว่าไม่"
 #, c-format
 msgid "%s today"
 msgstr "%s วันนี้"
+
+#, c-format
+msgid "%s waits at the %s embassy."
+msgstr "%s รออยู่ที่สถานทูต%s"
 
 #, c-format
 msgid "%s ×%d: %s"
@@ -3813,6 +3864,9 @@ msgid "Sinoi has Steen for %d day."
 msgid_plural "Sinoi has Steen for %d days."
 msgstr[0] "ซีนอยมีสตีนพอสำหรับ %d วัน"
 
+msgid "Sinoi has too little on him to lend."
+msgstr "ซีนอยมีติดตัวน้อยเกินกว่าจะให้ยืม"
+
 #, c-format
 msgid "Sinoi heads on to %s."
 msgstr "ซีนอยเดินต่อไป%s"
@@ -4002,6 +4056,9 @@ msgstr "ขายได้ %s"
 msgid "Sold for %s; Forway took %s."
 msgstr "ขายได้ %s ฟอร์เวย์เอาไป %s"
 
+msgid "Something is ready to collect at a Forway embassy."
+msgstr "มีของพร้อมให้รับที่สถานทูตฟอร์เวย์"
+
 msgid "Something's biting!"
 msgstr "มีอะไรมากินเหยื่อ!"
 
@@ -4099,6 +4156,24 @@ msgstr "ยังอยู่ข้างหน้า สัมผัสปล�
 
 msgid "Stopped."
 msgstr "หยุดแล้ว"
+
+#, c-format
+msgid "Store %s"
+msgstr "ฝาก %s"
+
+#, c-format
+msgid "Store all: %s"
+msgstr "ฝากทั้งหมด: %s"
+
+msgid "Store balls with Forway"
+msgstr "ฝากลูกบอลไว้กับฟอร์เวย์"
+
+msgid "Stored with Forway"
+msgstr "ฝากไว้กับฟอร์เวย์"
+
+#, c-format
+msgid "Stored with Forway: %s"
+msgstr "ฝากไว้กับฟอร์เวย์: %s"
 
 #. data/weather.json: weather storm
 msgid "Storm"
@@ -4209,6 +4284,14 @@ msgstr "แท็บ %d"
 
 msgid "Tackle"
 msgstr "เหยื่อและตะขอ"
+
+#, c-format
+msgid "Take out %s"
+msgstr "ถอน %s"
+
+#, c-format
+msgid "Take out all: %s"
+msgstr "ถอนทั้งหมด: %s"
 
 #. data/road_events.json: ptaina: a choice (a button)
 msgid "Take the wheel!"
@@ -4478,6 +4561,10 @@ msgstr "เตียงของสลีปปีโจนา"
 
 msgid "The soundtrack"
 msgstr "เพลงประกอบ"
+
+#, c-format
+msgid "The stranger who borrowed %s never came back."
+msgstr "คนแปลกหน้าที่ยืม %s ไปไม่เคยกลับมาอีกเลย"
 
 msgid "The taking at night, then game over"
 msgstr "การลักพาตัวยามค่ำคืน แล้วจบเกม"
@@ -4894,6 +4981,10 @@ msgstr "เกิดอะไรขึ้นต่อไป"
 
 msgid "What Sinoi sleeps in on the road. Move one down to buy it; a better camp means more energy in the morning. Move one of yours up to sell it back for half."
 msgstr "ของที่ซีนอยใช้นอนระหว่างทาง ลากลงเพื่อซื้อ ที่พักแรมยิ่งดี ตอนเช้ายิ่งมีพลัง ลากของคุณขึ้นเพื่อขายคืนครึ่งราคา"
+
+#, c-format
+msgid "What you store grows %s a day, and bandits can't take it. Taking it out takes %d days while the embassy writes to Forway."
+msgstr "เงินที่ฝากเพิ่มขึ้นวันละ %s และโจรเอาไปไม่ได้ การถอนใช้เวลา %d วันระหว่างที่สถานทูตเขียนจดหมายไปหาฟอร์เวย์"
 
 msgid "When"
 msgstr "เมื่อไร"

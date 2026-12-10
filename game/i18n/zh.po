@@ -275,6 +275,13 @@ msgstr "马厩：埃瓜按平常价格卖。养一匹每晚要一个珀尔。"
 msgid "A storm swell. Hold the bottom box on the way down a wave to dive; let go to fly off the crest. Hold the top box to speed up. Land on the far side's downslope."
 msgstr "暴风雨中的浪涌。下浪时按住下面的方框俯冲；在浪尖松手飞出去。按住上面的方框加速。落在对面的下坡上。"
 
+msgid "A stranger kept his blood contract: Forway holds what he paid back."
+msgstr "一个陌生人守住了血契：福威保管着他还回来的钱。"
+
+#. data/road_events.json: stranger_loan.title (an event on the road; kid friendly, plain words)
+msgid "A stranger's offer"
+msgstr "陌生人的提议"
+
 #. data/inns.json: pearl.about
 msgid "A straw bed and bread."
 msgstr "一张草床和面包。"
@@ -321,6 +328,10 @@ msgstr "一道水流涌进来。按住任意处向上游，松开就下沉：让
 #. data/steen.json: stages.withdrawn.about (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "A week without Steen: fights are far harder, he sleeps badly, and he haggles like a grump."
 msgstr "一周没有斯廷：搏斗难得多，他睡不好，讨价还价也像个暴躁鬼。"
+
+#. data/road_events.json: stranger_loan.text (an event on the road; kid friendly, plain words)
+msgid "A well-dressed stranger asks to borrow some balls for a sure thing. He'll pay it back three times over, he swears, on a contract signed in blood."
+msgstr "一个衣着体面的陌生人想借些球去做一笔稳赚的买卖。他发誓会还三倍，立下用血签的契约。"
 
 msgid "A White Roundie hauled itself onto the shore, all the way from Whiteland. It can't speak Vraki, but it eyes your backpack and points its snout at the sea."
 msgstr "一只怀特朗迪从遥远的怀特兰爬上了岸。它不会说弗拉基语，但盯着你的背包，用鼻子指向大海。"
@@ -873,6 +884,14 @@ msgstr "海岸"
 #. data/roundies.json: cocona_shell.name
 msgid "Cocona shell"
 msgstr "科科纳壳"
+
+#, c-format
+msgid "Collect it: %s"
+msgstr "领取：%s"
+
+#, c-format
+msgid "Collect what's ready: %s"
+msgstr "领取已到的：%s"
 
 #, c-format
 msgid "Colour %d"
@@ -2121,6 +2140,10 @@ msgstr "我一路让西诺伊躲开高利贷，撑到了 1025 A.G.。你能做�
 msgid "Ice Jig"
 msgstr "冰钓抖竿"
 
+#, c-format
+msgid "If he keeps it, collect it at any Forway embassy from %s."
+msgstr "如果他守约，从%s起可在任何福威大使馆领取。"
+
 #. data/fish.json: hash_fihi.lore
 msgid "If the Fihi of Lukewarm Lake eat people, the Hash ones eat boats. A bounty for the bold."
 msgstr "要是卢克沃姆湖的菲希会吃人，那哈什的就会吃船。给胆大者的悬赏。"
@@ -2182,6 +2205,10 @@ msgstr "它跑了"
 #, c-format
 msgid "It grows %d%% a day. %d%% of everything you sell or hand in goes to Forway until it's paid."
 msgstr "每天涨 %d%%。还清之前，你卖出或上交的一切的 %d%% 归福威。"
+
+#, c-format
+msgid "It grows %s a day, and bandits can't take it."
+msgstr "每天增长%s，强盗也抢不走。"
 
 msgid "It gulps the fish down and rumbles happily."
 msgstr "它一口吞下鱼，开心地咕噜着。"
@@ -2280,6 +2307,10 @@ msgstr "想玩多久就玩多久。我们真心感谢这一切。帮忙传播一
 msgid "Keep up!"
 msgstr "跟上！"
 
+#. data/road_events.json: stranger_loan: a choice (a button)
+msgid "Keep walking"
+msgstr "继续赶路"
+
 #. data/fight_modes.json: slide_guide.hint
 msgid "Keep your finger on the moving ring. Rest your finger under the box: the touch counts at the cursor just above it."
 msgstr "手指放在移动的圆环上。把手指放在框下面：触点算在它正上方的光标处。"
@@ -2353,6 +2384,18 @@ msgstr "留下：%s"
 #, c-format
 msgid "Legendary %s"
 msgstr "传奇%s"
+
+#. data/road_events.json: stranger_loan: a choice (a button)
+msgid "Lend him some"
+msgstr "借他一些"
+
+#, c-format
+msgid "Lent %s on a blood contract."
+msgstr "凭血契借出了%s。"
+
+#, c-format
+msgid "Lent %s to a stranger. Due back %s."
+msgstr "借给陌生人%s。归还日期：%s。"
 
 msgid "Less trouble. An escort."
 msgstr "麻烦更少。有护卫。"
@@ -3476,8 +3519,8 @@ msgid "%s bite more here, as the World Lore tells it."
 msgstr "这里的%s更常咬钩，世界设定里是这么说的。"
 
 #, c-format
-msgid "%s embassy. Forway lends, and pays bounties on Hash fish to keep the waters safe for fishers and hunters."
-msgstr "%s大使馆。福威放贷，并为哈什鱼支付悬赏，好让水域对渔夫和猎人都安全。"
+msgid "%s embassy. Forway lends, keeps your balls safe, and pays bounties on Hash fish to keep the waters safe for fishers and hunters."
+msgstr "%s大使馆。福威放贷、替你保管球，并为哈什鱼支付悬赏，好让水域对渔夫和猎人都安全。"
 
 #, c-format
 msgid "%s gave Sinoi more time."
@@ -3500,6 +3543,10 @@ msgid "%s market"
 msgstr "%s 市场"
 
 #, c-format
+msgid "%s on its way here: ready %s"
+msgstr "%s正在送来：%s可领"
+
+#, c-format
 msgid "%s only"
 msgstr "只有%s"
 
@@ -3510,6 +3557,10 @@ msgstr "%s拒绝了。"
 #, c-format
 msgid "%s today"
 msgstr "今天%s"
+
+#, c-format
+msgid "%s waits at the %s embassy."
+msgstr "%s在%s大使馆等着。"
 
 #, c-format
 msgid "%s ×%d: %s"
@@ -3813,6 +3864,9 @@ msgid "Sinoi has Steen for %d day."
 msgid_plural "Sinoi has Steen for %d days."
 msgstr[0] "西诺伊的斯廷还够%d天。"
 
+msgid "Sinoi has too little on him to lend."
+msgstr "西诺伊身上的钱太少，借不出去。"
+
 #, c-format
 msgid "Sinoi heads on to %s."
 msgstr "西诺伊继续前往%s。"
@@ -4002,6 +4056,9 @@ msgstr "卖了 %s。"
 msgid "Sold for %s; Forway took %s."
 msgstr "卖了 %s；福威拿走了 %s。"
 
+msgid "Something is ready to collect at a Forway embassy."
+msgstr "有东西在福威大使馆等着领取。"
+
 msgid "Something's biting!"
 msgstr "有东西咬钩了！"
 
@@ -4099,6 +4156,24 @@ msgstr "还在后面。鱼感越强，西诺伊能感觉到越远的天气。"
 
 msgid "Stopped."
 msgstr "已停止。"
+
+#, c-format
+msgid "Store %s"
+msgstr "存%s"
+
+#, c-format
+msgid "Store all: %s"
+msgstr "全部存入：%s"
+
+msgid "Store balls with Forway"
+msgstr "把球存进福威"
+
+msgid "Stored with Forway"
+msgstr "存在福威"
+
+#, c-format
+msgid "Stored with Forway: %s"
+msgstr "存在福威：%s"
 
 #. data/weather.json: weather storm
 msgid "Storm"
@@ -4209,6 +4284,14 @@ msgstr "标签页 %d"
 
 msgid "Tackle"
 msgstr "钓具"
+
+#, c-format
+msgid "Take out %s"
+msgstr "取%s"
+
+#, c-format
+msgid "Take out all: %s"
+msgstr "全部取出：%s"
 
 #. data/road_events.json: ptaina: a choice (a button)
 msgid "Take the wheel!"
@@ -4478,6 +4561,10 @@ msgstr "斯利皮乔娜的床铺"
 
 msgid "The soundtrack"
 msgstr "原声音乐"
+
+#, c-format
+msgid "The stranger who borrowed %s never came back."
+msgstr "借走%s的陌生人再也没回来。"
 
 msgid "The taking at night, then game over"
 msgstr "夜里被带走，然后游戏结束"
@@ -4894,6 +4981,10 @@ msgstr "后来怎样了"
 
 msgid "What Sinoi sleeps in on the road. Move one down to buy it; a better camp means more energy in the morning. Move one of yours up to sell it back for half."
 msgstr "西诺伊在路上睡觉用的东西。往下拖一个就买下；营地越好，早上体力越多。把自己的往上拖，就能半价卖回。"
+
+#, c-format
+msgid "What you store grows %s a day, and bandits can't take it. Taking it out takes %d days while the embassy writes to Forway."
+msgstr "存的钱每天增长%s，强盗也抢不走。取钱要等%d天，大使馆得先写信给福威。"
 
 msgid "When"
 msgstr "时间"

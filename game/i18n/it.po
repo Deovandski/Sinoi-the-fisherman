@@ -276,6 +276,13 @@ msgstr "Una stalla: Eguas al prezzo solito. Tenerne una costa una Pearl a notte.
 msgid "A storm swell. Hold the bottom box on the way down a wave to dive; let go to fly off the crest. Hold the top box to speed up. Land on the far side's downslope."
 msgstr "Un'onda di tempesta. Tieni premuto il riquadro in basso scendendo un'onda per tuffarti; lascia per volare via dalla cresta. Tieni premuto il riquadro in alto per accelerare. Atterra sulla discesa dall'altra parte."
 
+msgid "A stranger kept his blood contract: Forway holds what he paid back."
+msgstr "Uno sconosciuto ha rispettato il suo contratto di sangue: Forway custodisce ciò che ha restituito."
+
+#. data/road_events.json: stranger_loan.title (an event on the road; kid friendly, plain words)
+msgid "A stranger's offer"
+msgstr "L’offerta di uno sconosciuto"
+
 #. data/inns.json: pearl.about
 msgid "A straw bed and bread."
 msgstr "Un letto di paglia e pane."
@@ -322,6 +329,10 @@ msgstr "Arriva un'onda di corrente. Tieni premuto ovunque per nuotare su, molla 
 #. data/steen.json: stages.withdrawn.about (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "A week without Steen: fights are far harder, he sleeps badly, and he haggles like a grump."
 msgstr "Una settimana senza Steen: i combattimenti sono molto più difficili, dorme male e contratta come un brontolone."
+
+#. data/road_events.json: stranger_loan.text (an event on the road; kid friendly, plain words)
+msgid "A well-dressed stranger asks to borrow some balls for a sure thing. He'll pay it back three times over, he swears, on a contract signed in blood."
+msgstr "Uno sconosciuto ben vestito vuole farsi prestare qualche palla per un affare sicuro. Te ne ridarà il triplo, giura, con un contratto firmato col sangue."
 
 msgid "A White Roundie hauled itself onto the shore, all the way from Whiteland. It can't speak Vraki, but it eyes your backpack and points its snout at the sea."
 msgstr "Un White Roundie si è trascinato sulla riva, arrivato fin da Whiteland. Non parla vraki, ma fissa il tuo zaino e punta il muso verso il mare."
@@ -876,6 +887,14 @@ msgstr "Costa"
 #. data/roundies.json: cocona_shell.name
 msgid "Cocona shell"
 msgstr "Guscio di Cocona"
+
+#, c-format
+msgid "Collect it: %s"
+msgstr "Ritira: %s"
+
+#, c-format
+msgid "Collect what's ready: %s"
+msgstr "Ritira ciò che è pronto: %s"
 
 #, c-format
 msgid "Colour %d"
@@ -2155,6 +2174,10 @@ msgstr "Ho tenuto Sinoi lontano dalle grinfie degli strozzini fino al 1025 A.G. 
 msgid "Ice Jig"
 msgstr "Pesca sul ghiaccio"
 
+#, c-format
+msgid "If he keeps it, collect it at any Forway embassy from %s."
+msgstr "Se mantiene la parola, ritiralo in qualsiasi ambasciata di Forway dal %s."
+
 #. data/fish.json: hash_fihi.lore
 msgid "If the Fihi of Lukewarm Lake eat people, the Hash ones eat boats. A bounty for the bold."
 msgstr "Se i Fihi del Lukewarm Lake mangiano le persone, quelli Hash mangiano le barche. Una taglia per i coraggiosi."
@@ -2216,6 +2239,10 @@ msgstr "È scappato"
 #, c-format
 msgid "It grows %d%% a day. %d%% of everything you sell or hand in goes to Forway until it's paid."
 msgstr "Cresce del %d%% al giorno. Finché non lo saldi, il %d%% di tutto ciò che vendi o consegni va a Forway."
+
+#, c-format
+msgid "It grows %s a day, and bandits can't take it."
+msgstr "Cresce del %s al giorno, e i banditi non possono prenderlo."
 
 msgid "It gulps the fish down and rumbles happily."
 msgstr "Ingoia il pesce e brontola felice."
@@ -2315,6 +2342,10 @@ msgstr "Continua a giocare quanto vuoi. Ti siamo davvero grati per tutto. Passap
 msgid "Keep up!"
 msgstr "Tieni il passo!"
 
+#. data/road_events.json: stranger_loan: a choice (a button)
+msgid "Keep walking"
+msgstr "Tira dritto"
+
 #. data/fight_modes.json: slide_guide.hint
 msgid "Keep your finger on the moving ring. Rest your finger under the box: the touch counts at the cursor just above it."
 msgstr "Tieni il dito sull'anello che si muove. Appoggia il dito sotto il box: il tocco conta sul cursore appena sopra."
@@ -2388,6 +2419,18 @@ msgstr "Lasciato qui: %s"
 #, c-format
 msgid "Legendary %s"
 msgstr "%s leggendario"
+
+#. data/road_events.json: stranger_loan: a choice (a button)
+msgid "Lend him some"
+msgstr "Prestagli qualcosa"
+
+#, c-format
+msgid "Lent %s on a blood contract."
+msgstr "Prestato %s con un contratto di sangue."
+
+#, c-format
+msgid "Lent %s to a stranger. Due back %s."
+msgstr "Prestato %s a uno sconosciuto. Da restituire il %s."
 
 msgid "Less trouble. An escort."
 msgstr "Meno guai. Una scorta."
@@ -3516,8 +3559,8 @@ msgid "%s bite more here, as the World Lore tells it."
 msgstr "%s abboccano di più qui, come racconta la World Lore."
 
 #, c-format
-msgid "%s embassy. Forway lends, and pays bounties on Hash fish to keep the waters safe for fishers and hunters."
-msgstr "Ambasciata di %s. Forway presta denaro e paga taglie sui pesci Hash per tenere le acque sicure per pescatori e cacciatori."
+msgid "%s embassy. Forway lends, keeps your balls safe, and pays bounties on Hash fish to keep the waters safe for fishers and hunters."
+msgstr "Ambasciata di %s. Forway presta denaro, custodisce le tue palle e paga taglie sui pesci Hash per tenere le acque sicure per pescatori e cacciatori."
 
 #, c-format
 msgid "%s gave Sinoi more time."
@@ -3540,6 +3583,10 @@ msgid "%s market"
 msgstr "Mercato di %s"
 
 #, c-format
+msgid "%s on its way here: ready %s"
+msgstr "%s in arrivo qui: pronto il %s"
+
+#, c-format
 msgid "%s only"
 msgstr "Solo %s"
 
@@ -3550,6 +3597,10 @@ msgstr "%s ha detto no."
 #, c-format
 msgid "%s today"
 msgstr "%s oggi"
+
+#, c-format
+msgid "%s waits at the %s embassy."
+msgstr "%s aspetta all’ambasciata di %s."
 
 #, c-format
 msgid "%s ×%d: %s"
@@ -3855,6 +3906,9 @@ msgid_plural "Sinoi has Steen for %d days."
 msgstr[0] "Sinoi ha Steen per %d giorno."
 msgstr[1] "Sinoi ha Steen per %d giorni."
 
+msgid "Sinoi has too little on him to lend."
+msgstr "Sinoi ha troppo poco con sé per prestare."
+
 #, c-format
 msgid "Sinoi heads on to %s."
 msgstr "Sinoi prosegue verso %s."
@@ -4045,6 +4099,9 @@ msgstr "Venduto per %s."
 msgid "Sold for %s; Forway took %s."
 msgstr "Venduto per %s; Forway ha preso %s."
 
+msgid "Something is ready to collect at a Forway embassy."
+msgstr "C’è qualcosa da ritirare in un’ambasciata di Forway."
+
 msgid "Something's biting!"
 msgstr "Qualcosa abbocca!"
 
@@ -4142,6 +4199,24 @@ msgstr "È ancora lontano. Più fiuto da pescatore fa sentire a Sinoi il meteo p
 
 msgid "Stopped."
 msgstr "Fermato."
+
+#, c-format
+msgid "Store %s"
+msgstr "Deposita %s"
+
+#, c-format
+msgid "Store all: %s"
+msgstr "Deposita tutto: %s"
+
+msgid "Store balls with Forway"
+msgstr "Deposita palle da Forway"
+
+msgid "Stored with Forway"
+msgstr "Depositato da Forway"
+
+#, c-format
+msgid "Stored with Forway: %s"
+msgstr "Depositato da Forway: %s"
 
 #. data/weather.json: weather storm
 msgid "Storm"
@@ -4252,6 +4327,14 @@ msgstr "Scheda %d"
 
 msgid "Tackle"
 msgstr "Attrezzatura"
+
+#, c-format
+msgid "Take out %s"
+msgstr "Preleva %s"
+
+#, c-format
+msgid "Take out all: %s"
+msgstr "Preleva tutto: %s"
 
 #. data/road_events.json: ptaina: a choice (a button)
 msgid "Take the wheel!"
@@ -4521,6 +4604,10 @@ msgstr "The Sleepy Jona's beds"
 
 msgid "The soundtrack"
 msgstr "La colonna sonora"
+
+#, c-format
+msgid "The stranger who borrowed %s never came back."
+msgstr "Lo sconosciuto che si è fatto prestare %s non è mai tornato."
 
 msgid "The taking at night, then game over"
 msgstr "Il rapimento di notte, poi partita finita"
@@ -4939,6 +5026,10 @@ msgstr "Cosa succede dopo"
 
 msgid "What Sinoi sleeps in on the road. Move one down to buy it; a better camp means more energy in the morning. Move one of yours up to sell it back for half."
 msgstr "Dove dorme Sinoi in viaggio. Trascinane uno in basso per comprarlo; un accampamento migliore dà più energia al mattino. Trascina uno dei tuoi in alto per rivenderlo a metà prezzo."
+
+#, c-format
+msgid "What you store grows %s a day, and bandits can't take it. Taking it out takes %d days while the embassy writes to Forway."
+msgstr "Ciò che depositi cresce del %s al giorno, e i banditi non possono prenderlo. Prelevare richiede %d giorni, mentre l’ambasciata scrive a Forway."
 
 msgid "When"
 msgstr "Quando"

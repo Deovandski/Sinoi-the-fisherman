@@ -276,6 +276,13 @@ msgstr "अस्तबल: एगुआ सामान्य दाम पर�
 msgid "A storm swell. Hold the bottom box on the way down a wave to dive; let go to fly off the crest. Hold the top box to speed up. Land on the far side's downslope."
 msgstr "तूफ़ानी लहर। लहर से नीचे जाते समय गोता लगाने के लिए नीचे वाला खाना दबाए रखें; चोटी से उड़ने के लिए छोड़ दें। तेज़ होने के लिए ऊपर वाला खाना दबाए रखें। उस पार की ढलान पर उतरें।"
 
+msgid "A stranger kept his blood contract: Forway holds what he paid back."
+msgstr "एक अजनबी ने अपना खून का अनुबंध निभाया: उसने जो लौटाया, वह फ़ॉरवे के पास रखा है।"
+
+#. data/road_events.json: stranger_loan.title (an event on the road; kid friendly, plain words)
+msgid "A stranger's offer"
+msgstr "एक अजनबी का प्रस्ताव"
+
 #. data/inns.json: pearl.about
 msgid "A straw bed and bread."
 msgstr "भूसे का बिस्तर और रोटी।"
@@ -322,6 +329,10 @@ msgstr "धारा की एक लहर आती है। ऊपर त�
 #. data/steen.json: stages.withdrawn.about (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "A week without Steen: fights are far harder, he sleeps badly, and he haggles like a grump."
 msgstr "स्टीन के बिना एक हफ़्ता: लड़ाइयाँ बेहद कठिन हैं, नींद ख़राब आती है, और वह चिड़चिड़े की तरह मोलभाव करता है।"
+
+#. data/road_events.json: stranger_loan.text (an event on the road; kid friendly, plain words)
+msgid "A well-dressed stranger asks to borrow some balls for a sure thing. He'll pay it back three times over, he swears, on a contract signed in blood."
+msgstr "अच्छे कपड़ों में एक अजनबी एक पक्के सौदे के लिए कुछ गेंदें उधार माँगता है। वह क़सम खाता है कि तिगुना लौटाएगा, खून से दस्तख़त किए अनुबंध पर।"
 
 msgid "A White Roundie hauled itself onto the shore, all the way from Whiteland. It can't speak Vraki, but it eyes your backpack and points its snout at the sea."
 msgstr "एक व्हाइट राउंडी दूर व्हाइटलैंड से घिसटता हुआ किनारे पर आ गया है। वह व्राकी नहीं बोल सकता, पर आपके बैकपैक को घूरता है और थूथन से समुद्र की ओर इशारा करता है।"
@@ -876,6 +887,14 @@ msgstr "तट"
 #. data/roundies.json: cocona_shell.name
 msgid "Cocona shell"
 msgstr "कोकोना खोल"
+
+#, c-format
+msgid "Collect it: %s"
+msgstr "लो: %s"
+
+#, c-format
+msgid "Collect what's ready: %s"
+msgstr "जो आ गया है, वह लो: %s"
 
 #, c-format
 msgid "Colour %d"
@@ -2155,6 +2174,10 @@ msgstr "मैंने सिनोई को 1025 A.G. तक सूदख़�
 msgid "Ice Jig"
 msgstr "बर्फ़ में मछली"
 
+#, c-format
+msgid "If he keeps it, collect it at any Forway embassy from %s."
+msgstr "अगर वह वादा निभाए, तो %s से किसी भी फ़ॉरवे दूतावास से ले लो।"
+
 #. data/fish.json: hash_fihi.lore
 msgid "If the Fihi of Lukewarm Lake eat people, the Hash ones eat boats. A bounty for the bold."
 msgstr "अगर ल्यूकवॉर्म झील की फ़ीही इंसान खाती है, तो हैश वाली नावें खाती है। हिम्मतवालों के लिए इनाम।"
@@ -2216,6 +2239,10 @@ msgstr "वह भाग गई"
 #, c-format
 msgid "It grows %d%% a day. %d%% of everything you sell or hand in goes to Forway until it's paid."
 msgstr "यह हर दिन %d%% बढ़ता है। चुकाने तक, आप जो कुछ बेचें या सौंपें उसका %d%% फ़ॉरवे को जाता है।"
+
+#, c-format
+msgid "It grows %s a day, and bandits can't take it."
+msgstr "यह हर दिन %s बढ़ता है, और डाकू इसे नहीं ले सकते।"
 
 msgid "It gulps the fish down and rumbles happily."
 msgstr "वह मछली निगल जाता है और ख़ुशी से घुरघुराता है।"
@@ -2315,6 +2342,10 @@ msgstr "जितना चाहें खेलते रहें। हम �
 msgid "Keep up!"
 msgstr "साथ बने रहें!"
 
+#. data/road_events.json: stranger_loan: a choice (a button)
+msgid "Keep walking"
+msgstr "चलते रहो"
+
 #. data/fight_modes.json: slide_guide.hint
 msgid "Keep your finger on the moving ring. Rest your finger under the box: the touch counts at the cursor just above it."
 msgstr "चलते छल्ले पर उंगली टिकाए रखें। उंगली बॉक्स के नीचे रखें: छुअन ठीक ऊपर वाले कर्सर पर गिनी जाती है।"
@@ -2388,6 +2419,18 @@ msgstr "छोड़ा गया: %s"
 #, c-format
 msgid "Legendary %s"
 msgstr "पौराणिक %s"
+
+#. data/road_events.json: stranger_loan: a choice (a button)
+msgid "Lend him some"
+msgstr "थोड़ा उधार दो"
+
+#, c-format
+msgid "Lent %s on a blood contract."
+msgstr "खून के अनुबंध पर %s उधार दिए।"
+
+#, c-format
+msgid "Lent %s to a stranger. Due back %s."
+msgstr "एक अजनबी को %s उधार दिए। लौटाने की तारीख़: %s।"
 
 msgid "Less trouble. An escort."
 msgstr "मुसीबत कम। एक रक्षक।"
@@ -3516,8 +3559,8 @@ msgid "%s bite more here, as the World Lore tells it."
 msgstr "%s यहाँ ज़्यादा काटती हैं, जैसा World Lore बताती है।"
 
 #, c-format
-msgid "%s embassy. Forway lends, and pays bounties on Hash fish to keep the waters safe for fishers and hunters."
-msgstr "%s दूतावास। फ़ॉरवे उधार देता है, और हैश मछलियों पर इनाम देता है ताकि मछुआरों और शिकारियों के लिए पानी सुरक्षित रहे।"
+msgid "%s embassy. Forway lends, keeps your balls safe, and pays bounties on Hash fish to keep the waters safe for fishers and hunters."
+msgstr "%s दूतावास। फ़ॉरवे उधार देता है, आपकी गेंदें सुरक्षित रखता है, और हैश मछलियों पर इनाम देता है ताकि मछुआरों और शिकारियों के लिए पानी सुरक्षित रहे।"
 
 #, c-format
 msgid "%s gave Sinoi more time."
@@ -3540,6 +3583,10 @@ msgid "%s market"
 msgstr "%s बाज़ार"
 
 #, c-format
+msgid "%s on its way here: ready %s"
+msgstr "%s यहाँ आ रहा है: %s को तैयार"
+
+#, c-format
 msgid "%s only"
 msgstr "सिर्फ़ %s"
 
@@ -3550,6 +3597,10 @@ msgstr "%s ने ना कहा।"
 #, c-format
 msgid "%s today"
 msgstr "आज %s"
+
+#, c-format
+msgid "%s waits at the %s embassy."
+msgstr "%s, %s दूतावास में इंतज़ार कर रहा है।"
 
 #, c-format
 msgid "%s ×%d: %s"
@@ -3855,6 +3906,9 @@ msgid_plural "Sinoi has Steen for %d days."
 msgstr[0] "सिनोई के पास %d दिन का स्टीन है।"
 msgstr[1] "सिनोई के पास %d दिन का स्टीन है।"
 
+msgid "Sinoi has too little on him to lend."
+msgstr "सिनोई के पास उधार देने लायक़ बहुत कम है।"
+
 #, c-format
 msgid "Sinoi heads on to %s."
 msgstr "सिनोई %s की ओर आगे बढ़ता है।"
@@ -4045,6 +4099,9 @@ msgstr "%s में बिकी।"
 msgid "Sold for %s; Forway took %s."
 msgstr "%s में बिकी; फ़ॉरवे ने %s लिए।"
 
+msgid "Something is ready to collect at a Forway embassy."
+msgstr "किसी फ़ॉरवे दूतावास में कुछ लेने के लिए तैयार है।"
+
 msgid "Something's biting!"
 msgstr "कुछ काट रहा है!"
 
@@ -4142,6 +4199,24 @@ msgstr "अभी आगे है। ज़्यादा मछली की 
 
 msgid "Stopped."
 msgstr "रुक गया।"
+
+#, c-format
+msgid "Store %s"
+msgstr "%s जमा करो"
+
+#, c-format
+msgid "Store all: %s"
+msgstr "सब जमा करो: %s"
+
+msgid "Store balls with Forway"
+msgstr "फ़ॉरवे के पास गेंदें जमा करो"
+
+msgid "Stored with Forway"
+msgstr "फ़ॉरवे के पास जमा"
+
+#, c-format
+msgid "Stored with Forway: %s"
+msgstr "फ़ॉरवे के पास जमा: %s"
 
 #. data/weather.json: weather storm
 msgid "Storm"
@@ -4252,6 +4327,14 @@ msgstr "टैब %d"
 
 msgid "Tackle"
 msgstr "काँटा-डोरी"
+
+#, c-format
+msgid "Take out %s"
+msgstr "%s निकालो"
+
+#, c-format
+msgid "Take out all: %s"
+msgstr "सब निकालो: %s"
 
 #. data/road_events.json: ptaina: a choice (a button)
 msgid "Take the wheel!"
@@ -4521,6 +4604,10 @@ msgstr "स्लीपी जोना के बिस्तर"
 
 msgid "The soundtrack"
 msgstr "साउंडट्रैक"
+
+#, c-format
+msgid "The stranger who borrowed %s never came back."
+msgstr "जिस अजनबी ने %s उधार लिए थे, वह कभी नहीं लौटा।"
 
 msgid "The taking at night, then game over"
 msgstr "रात में अपहरण, फिर खेल ख़त्म"
@@ -4939,6 +5026,10 @@ msgstr "आगे क्या हुआ"
 
 msgid "What Sinoi sleeps in on the road. Move one down to buy it; a better camp means more energy in the morning. Move one of yours up to sell it back for half."
 msgstr "रास्ते में सिनोई किसमें सोता है। ख़रीदने के लिए एक को नीचे ले जाएँ; बेहतर डेरा मतलब सुबह ज़्यादा ऊर्जा। अपना कोई ऊपर ले जाएँ तो आधे दाम पर वापस बिकता है।"
+
+#, c-format
+msgid "What you store grows %s a day, and bandits can't take it. Taking it out takes %d days while the embassy writes to Forway."
+msgstr "जो आप जमा करते हैं वह हर दिन %s बढ़ता है, और डाकू उसे नहीं ले सकते। निकालने में %d दिन लगते हैं, जब तक दूतावास फ़ॉरवे को लिखता है।"
 
 msgid "When"
 msgstr "कब"

@@ -229,8 +229,8 @@ static func sleep(save: Dictionary) -> String:
 
 
 ## A new day comes, whether he slept or not (fishing through sunrise or
-## waiting for it, issue #467): the day count, his Egua's keep, the loans and
-## his morning Steen. Returns what the night brought ("" for nothing).
+## waiting for it, issue #467): the day count, his Egua's keep, the loans,
+## what he stored with Forway and his morning Steen. Returns what the night brought ("" for nothing).
 static func dawn(save: Dictionary) -> String:
 	var play: Dictionary = save.play
 	play.day = int(play.get("day", 1)) + 1
@@ -238,6 +238,8 @@ static func dawn(save: Dictionary) -> String:
 	Egua.nightly(save)
 	# Loans grow overnight, and the sharks may come (issue #85).
 	var outcome := Loans.overnight(save)
+	# What's stored with Forway grows, and blood contracts fall due (issue #270).
+	Bank.overnight(save)
 	# His morning Steen, by himself if he has some (issue #435).
 	Steen.morning(save)
 	Achievements.highest(save, "day", int(play.day))

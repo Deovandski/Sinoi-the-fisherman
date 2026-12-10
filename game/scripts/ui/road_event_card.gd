@@ -167,6 +167,15 @@ func _line(l: Dictionary) -> Control:
 			return _label(tr("Sinoi will sleep at the merchants' campfire tonight."), 7, good)
 		"egua":
 			return _label(tr("A tamed Egua was tied behind the cart. It's Sinoi's now!"), 7, good)
+		"lent":   # the stranger's blood contract (issue #270)
+			var lent := Money.text(tr("Lent %s on a blood contract."), [n], 7, Color("ffd166"), false)
+			var box := VBoxContainer.new()
+			box.add_theme_constant_override("separation", 1)
+			box.add_child(lent)
+			box.add_child(_label((tr("If he keeps it, collect it at any Forway embassy from %s.") % VrakiDate.text(int(l.get("due", 0)))).replace("..", "."), 7, Color("c0cbdc")))
+			return box
+	if str(l.get("name", "")) == "lend":
+		return _label(tr("Sinoi has too little on him to lend."), 7, Color("c0cbdc"))
 	return _label(tr("Nothing to take."), 7, Color("c0cbdc"))
 
 

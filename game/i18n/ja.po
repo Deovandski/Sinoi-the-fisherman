@@ -275,6 +275,13 @@ msgstr "厩舎：エグアはいつもの値段。飼うには一晩 1 パール
 msgid "A storm swell. Hold the bottom box on the way down a wave to dive; let go to fly off the crest. Hold the top box to speed up. Land on the far side's downslope."
 msgstr "嵐のうねり。波を下るとき下の箱を押さえてダイブ、波頭で離して飛び出す。上の箱を押さえると加速。向こう側の下り坂に着水しよう。"
 
+msgid "A stranger kept his blood contract: Forway holds what he paid back."
+msgstr "見知らぬ男は血の契約を守った。返してきた分はフォーウェイが預かっている。"
+
+#. data/road_events.json: stranger_loan.title (an event on the road; kid friendly, plain words)
+msgid "A stranger's offer"
+msgstr "見知らぬ男の話"
+
 #. data/inns.json: pearl.about
 msgid "A straw bed and bread."
 msgstr "わらのベッドとパン。"
@@ -321,6 +328,10 @@ msgstr "流れの波が入ってくる。どこかを押さえると上へ泳ぎ
 #. data/steen.json: stages.withdrawn.about (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "A week without Steen: fights are far harder, he sleeps badly, and he haggles like a grump."
 msgstr "スティーンなしで一週間：ファイトがとても難しく、よく眠れず、値段交渉も不機嫌そのもの。"
+
+#. data/road_events.json: stranger_loan.text (an event on the road; kid friendly, plain words)
+msgid "A well-dressed stranger asks to borrow some balls for a sure thing. He'll pay it back three times over, he swears, on a contract signed in blood."
+msgstr "身なりのいい見知らぬ男が、確実なもうけ話のためにボールを少し貸してくれと言う。三倍にして返すと誓い、血で署名した契約を差し出す。"
 
 msgid "A White Roundie hauled itself onto the shore, all the way from Whiteland. It can't speak Vraki, but it eyes your backpack and points its snout at the sea."
 msgstr "ホワイトラウンディーがはるばるホワイトランドから岸に上がってきた。ヴラキ語は話せないが、バックパックを見つめ、鼻先を海に向ける。"
@@ -873,6 +884,14 @@ msgstr "海岸"
 #. data/roundies.json: cocona_shell.name
 msgid "Cocona shell"
 msgstr "ココナの殻"
+
+#, c-format
+msgid "Collect it: %s"
+msgstr "受け取る：%s"
+
+#, c-format
+msgid "Collect what's ready: %s"
+msgstr "届いた分を受け取る：%s"
 
 #, c-format
 msgid "Colour %d"
@@ -2121,6 +2140,10 @@ msgstr "A.G.1025年まで、シノイを高利貸しの手から守り抜いた�
 msgid "Ice Jig"
 msgstr "アイスジグ"
 
+#, c-format
+msgid "If he keeps it, collect it at any Forway embassy from %s."
+msgstr "男が約束を守れば、%sからどのフォーウェイ大使館でも受け取れる。"
+
 #. data/fish.json: hash_fihi.lore
 msgid "If the Fihi of Lukewarm Lake eat people, the Hash ones eat boats. A bounty for the bold."
 msgstr "ルークウォーム湖のフィヒが人を食うなら、ハッシュのほうは船を食う。勇者への懸賞だ。"
@@ -2182,6 +2205,10 @@ msgstr "逃げられた"
 #, c-format
 msgid "It grows %d%% a day. %d%% of everything you sell or hand in goes to Forway until it's paid."
 msgstr "毎日 %d%% 増える。返すまで、売ったり納めたりしたものの %d%% がフォーウェイに行く。"
+
+#, c-format
+msgid "It grows %s a day, and bandits can't take it."
+msgstr "1日%sずつ増え、山賊にも取られない。"
 
 msgid "It gulps the fish down and rumbles happily."
 msgstr "魚をごくりと飲み込み、うれしそうに喉を鳴らす。"
@@ -2280,6 +2307,10 @@ msgstr "好きなだけ遊び続けて。本当に感謝している。ぜひ広
 msgid "Keep up!"
 msgstr "ついて行け！"
 
+#. data/road_events.json: stranger_loan: a choice (a button)
+msgid "Keep walking"
+msgstr "そのまま歩く"
+
 #. data/fight_modes.json: slide_guide.hint
 msgid "Keep your finger on the moving ring. Rest your finger under the box: the touch counts at the cursor just above it."
 msgstr "動く輪に指を乗せ続けよう。指はボックスの下に置いてOK：タッチはそのすぐ上のカーソルで判定される。"
@@ -2353,6 +2384,18 @@ msgstr "置いていく：%s"
 #, c-format
 msgid "Legendary %s"
 msgstr "伝説の%s"
+
+#. data/road_events.json: stranger_loan: a choice (a button)
+msgid "Lend him some"
+msgstr "少し貸す"
+
+#, c-format
+msgid "Lent %s on a blood contract."
+msgstr "血の契約で%sを貸した。"
+
+#, c-format
+msgid "Lent %s to a stranger. Due back %s."
+msgstr "見知らぬ男に%sを貸した。返済日：%s。"
 
 msgid "Less trouble. An escort."
 msgstr "トラブルが少ない。護衛つき。"
@@ -3476,8 +3519,8 @@ msgid "%s bite more here, as the World Lore tells it."
 msgstr "ここでは%sがよく食いつく。ワールドロアにそうある。"
 
 #, c-format
-msgid "%s embassy. Forway lends, and pays bounties on Hash fish to keep the waters safe for fishers and hunters."
-msgstr "%s大使館。フォーウェイはお金を貸し、ハッシュの魚に懸賞を出して、漁師と狩人のために水辺の安全を守っている。"
+msgid "%s embassy. Forway lends, keeps your balls safe, and pays bounties on Hash fish to keep the waters safe for fishers and hunters."
+msgstr "%s大使館。フォーウェイはお金を貸し、きみのボールを預かり、ハッシュの魚に懸賞を出して、漁師と狩人のために水辺の安全を守っている。"
 
 #, c-format
 msgid "%s gave Sinoi more time."
@@ -3500,6 +3543,10 @@ msgid "%s market"
 msgstr "%s の市場"
 
 #, c-format
+msgid "%s on its way here: ready %s"
+msgstr "%sがこちらへ向かっている：%sに受け取れる"
+
+#, c-format
 msgid "%s only"
 msgstr "%sのみ"
 
@@ -3510,6 +3557,10 @@ msgstr "%sはノーと言った。"
 #, c-format
 msgid "%s today"
 msgstr "今日は %s"
+
+#, c-format
+msgid "%s waits at the %s embassy."
+msgstr "%sが%s大使館で待っている。"
 
 #, c-format
 msgid "%s ×%d: %s"
@@ -3813,6 +3864,9 @@ msgid "Sinoi has Steen for %d day."
 msgid_plural "Sinoi has Steen for %d days."
 msgstr[0] "シノイのスティーンはあと%d日分。"
 
+msgid "Sinoi has too little on him to lend."
+msgstr "シノイの手持ちが少なすぎて貸せない。"
+
 #, c-format
 msgid "Sinoi heads on to %s."
 msgstr "シノイは%sへ向かう。"
@@ -4002,6 +4056,9 @@ msgstr "%s で売れた。"
 msgid "Sold for %s; Forway took %s."
 msgstr "%s で売れた。フォーウェイが %s 取った。"
 
+msgid "Something is ready to collect at a Forway embassy."
+msgstr "フォーウェイ大使館に受け取れるものがある。"
+
 msgid "Something's biting!"
 msgstr "何かかかった！"
 
@@ -4099,6 +4156,24 @@ msgstr "まだ先のこと。魚の勘が強いほど、シノイはもっと先
 
 msgid "Stopped."
 msgstr "停止しました。"
+
+#, c-format
+msgid "Store %s"
+msgstr "%sを預ける"
+
+#, c-format
+msgid "Store all: %s"
+msgstr "全部預ける：%s"
+
+msgid "Store balls with Forway"
+msgstr "フォーウェイにボールを預ける"
+
+msgid "Stored with Forway"
+msgstr "フォーウェイに預けた分"
+
+#, c-format
+msgid "Stored with Forway: %s"
+msgstr "フォーウェイに預けた分：%s"
 
 #. data/weather.json: weather storm
 msgid "Storm"
@@ -4209,6 +4284,14 @@ msgstr "タブ %d"
 
 msgid "Tackle"
 msgstr "仕掛け"
+
+#, c-format
+msgid "Take out %s"
+msgstr "%sを引き出す"
+
+#, c-format
+msgid "Take out all: %s"
+msgstr "全部引き出す：%s"
 
 #. data/road_events.json: ptaina: a choice (a button)
 msgid "Take the wheel!"
@@ -4478,6 +4561,10 @@ msgstr "スリーピー・ジョナのベッド"
 
 msgid "The soundtrack"
 msgstr "サウンドトラック"
+
+#, c-format
+msgid "The stranger who borrowed %s never came back."
+msgstr "%sを借りた見知らぬ男は、二度と戻らなかった。"
 
 msgid "The taking at night, then game over"
 msgstr "夜の連れ去り、そしてゲームオーバー"
@@ -4894,6 +4981,10 @@ msgstr "この先どうなる？"
 
 msgid "What Sinoi sleeps in on the road. Move one down to buy it; a better camp means more energy in the morning. Move one of yours up to sell it back for half."
 msgstr "シノイが道中で寝るための道具。下に動かすと買える。良い野営道具ほど朝の体力が多い。自分のを上に動かすと半値で売り戻せる。"
+
+#, c-format
+msgid "What you store grows %s a day, and bandits can't take it. Taking it out takes %d days while the embassy writes to Forway."
+msgstr "預けた分は1日%sずつ増え、山賊にも取られない。引き出しは、大使館がフォーウェイに手紙を書くあいだ%d日かかる。"
 
 msgid "When"
 msgstr "いつ"

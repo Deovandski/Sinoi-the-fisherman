@@ -4,6 +4,8 @@ extends Control
 ## things here:
 ## - A Forway loan: one at a time, 3% a day; while it's owed, 70% of every
 ##   sale and bounty goes to Forway. Pay it back here any time.
+## - Storing balls with Forway (issue #270): they grow a little each day, and
+##   bandits can't take them; taking them out takes two days.
 ## - Today's Hash bounties: hand in a matching Hash fish for the reward.
 
 var _save: Dictionary
@@ -80,7 +82,7 @@ func _build() -> void:
 		_box.remove_child(child)
 		child.queue_free()
 	_purse.amount = int(_save.get("pearls", 0))
-	_box.add_child(_label(tr("%s embassy. Forway lends, and pays bounties on Hash fish to keep the waters safe for fishers and hunters.") % tr(str(Travel.place(_place).get("name", _place))), 7, Color("c0cbdc")))
+	_box.add_child(_label(tr("%s embassy. Forway lends, keeps your balls safe, and pays bounties on Hash fish to keep the waters safe for fishers and hunters.") % tr(str(Travel.place(_place).get("name", _place))), 7, Color("c0cbdc")))
 	# Forrday, the rest day: embassies are closed to the public (World Lore;
 	# issue #144).
 	var today := int(_save.play.get("day", 1))
@@ -116,6 +118,8 @@ func _build() -> void:
 			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			row.add_child(b)
 		_box.add_child(row)
+
+	_banking()
 
 	# The bounties.
 	_box.add_child(_label(tr("Today's Hash bounties"), 9, Color("b55088")))
@@ -157,6 +161,92 @@ func _build() -> void:
 			line.add_child(_tag(tr("Bring one"), Color("5a6988")))
 		_box.add_child(panel)
 	_box.add_child(_label(tr("New bounties every day, and every embassy posts its own."), 7, Color("5a6988")))
+
+
+## Storing balls with Forway, and the stranger's blood contracts (issue #270).
+func _banking() -> void:
+	_box.add_child(_label(tr("Store balls with Forway"), 9, Color("8fd3ff")))
+	_box.add_child(_label(tr("What you store grows %s a day, and bandits can't take it. Taking it out takes %d days while the embassy writes to Forway.") % [Bank.rate_text(), Bank.wait_days()], 7, Color("c0cbdc")))
+	var stored := Bank.stored(_save)
+	var have := Money.text(tr("Stored with Forway: %s"), [stored], 8, Color("ffd166"))
+	have.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	_box.add_child(have)
+	var pearls := int(_save.get("pearls", 0))
+	if pearls > 0:
+		var row := UiParts.flow_row(3, true)
+		for amount in Bank.amounts():
+			if int(amount) < pearls:
+				row.add_child(_wide(Money.button(tr("Store %s"), [int(amount)], _store.bind(int(amount)), 7)))
+		row.add_child(_wide(Money.button(tr("Store all: %s"), [pearls], _store.bind(-1), 7)))
+		_box.add_child(row)
+	if stored > 0:
+		var row := UiParts.flow_row(3, true)
+		for amount in Bank.amounts():
+			if int(amount) < stored:
+				row.add_child(_wide(Money.button(tr("Take out %s"), [int(amount)], _take_out.bind(int(amount)), 7)))
+		row.add_child(_wide(Money.button(tr("Take out all: %s"), [stored], _take_out.bind(-1), 7)))
+		_box.add_child(row)
+	# What's on its way here, what's ready, and what waits at other embassies.
+	var today := int(_save.play.get("day", 1))
+	var ready := Bank.ready_at(_save, _place)
+	if ready > 0:
+		_box.add_child(Money.button(tr("Collect what's ready: %s"), [ready], _collect))
+	for o in Bank.waiting_at(_save, _place):
+		if int(o.ready) > today:
+			var line := Money.text(tr("%s on its way here: ready %s") % ["%s", VrakiDate.text(int(o.ready))], [int(o.amount)], 7, Color("c0cbdc"))
+			line.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+			_box.add_child(line)
+	for o in Bank.waiting_elsewhere(_save, _place):
+		var line := Money.text(tr("%s waits at the %s embassy.") % ["%s", tr(str(Travel.place(str(o.place)).get("name", o.place)))], [int(o.amount)], 7, Color("5a6988"))
+		line.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		_box.add_child(line)
+	# Blood contracts: a stranger's loan that came back, or never did.
+	var back := Bank.repaid(_save)
+	if back > 0:
+		_box.add_child(_label(tr("A stranger kept his blood contract: Forway holds what he paid back."), 7, Color("63c74d")))
+		_box.add_child(Money.button(tr("Collect it: %s"), [back], _collect_repaid))
+	for amount in Bank.take_broken(_save):
+		var gone := Money.text(tr("The stranger who borrowed %s never came back."), [int(amount)], 7, Color("e43b44"))
+		gone.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		_box.add_child(gone)
+		get_node("/root/SaveManager").save_local()
+	for l in Bank.state(_save).lent:
+		var due := Money.text((tr("Lent %s to a stranger. Due back %s.") % ["%s", VrakiDate.text(int(l.due))]).replace("..", "."), [int(l.amount)], 7, Color("c0cbdc"))
+		due.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		_box.add_child(due)
+
+
+func _wide(b: Button) -> Button:
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	return b
+
+
+func _store(amount: int) -> void:
+	if Bank.deposit(_save, amount) > 0:
+		get_node("/root/SaveManager").save_local()
+		Sound.play("coin")
+		_build()
+
+
+func _take_out(amount: int) -> void:
+	if Bank.withdraw(_save, amount, _place) > 0:
+		get_node("/root/SaveManager").save_local()
+		Sound.play("coin")
+		_build()
+
+
+func _collect() -> void:
+	if Bank.collect(_save, _place) > 0:
+		get_node("/root/SaveManager").save_local()
+		Sound.play("coins")
+		_build()
+
+
+func _collect_repaid() -> void:
+	if Bank.collect_repaid(_save) > 0:
+		get_node("/root/SaveManager").save_local()
+		Sound.play("coins")
+		_build()
 
 
 func _has(fish: String) -> bool:
