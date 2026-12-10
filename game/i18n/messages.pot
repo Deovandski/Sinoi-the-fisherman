@@ -537,6 +537,11 @@ msgstr ""
 msgid "At Freeish, three days before the festival starts there."
 msgstr ""
 
+#: scripts/ui/settings_panel.gd
+#, c-format
+msgid "At most %d frames a second. Uses less battery, looks the same."
+msgstr ""
+
 #: scripts/skills.gd
 msgid "at night"
 msgstr ""
@@ -649,6 +654,10 @@ msgstr ""
 
 #: scripts/sinoi_screen.gd
 msgid "Bartering"
+msgstr ""
+
+#: scripts/ui/settings_panel.gd
+msgid "Battery saver"
 msgstr ""
 
 #. data/fight_modes.json: beat_notes.name
@@ -3369,6 +3378,10 @@ msgstr ""
 
 #. data/roundies.json: old_sigil.name
 msgid "Old sigil"
+msgstr ""
+
+#: scripts/ui/settings_panel.gd
+msgid "On"
 msgstr ""
 
 #: scripts/journey_screen.gd

@@ -468,6 +468,10 @@ msgstr "Di %s"
 msgid "At Freeish, three days before the festival starts there."
 msgstr "Di Freeish, tiga hari sebelum festival di sana dimulai."
 
+#, c-format
+msgid "At most %d frames a second. Uses less battery, looks the same."
+msgstr "Paling banyak %d bingkai per detik. Lebih hemat baterai, tampilannya sama."
+
 msgid "at night"
 msgstr "malam hari"
 
@@ -550,6 +554,9 @@ msgstr "Barter dengan Cruro"
 
 msgid "Bartering"
 msgstr "Tawar-menawar"
+
+msgid "Battery saver"
+msgstr "Penghemat baterai"
 
 #. data/fight_modes.json: beat_notes.name
 msgid "Beat Notes"
@@ -2750,6 +2757,9 @@ msgstr "Kawakan"
 #. data/roundies.json: old_sigil.name
 msgid "Old sigil"
 msgstr "Segel tua"
+
+msgid "On"
+msgstr "Nyala"
 
 msgid "On foot, he stays two nights here."
 msgstr "Kalau berjalan kaki, dia menginap di sini dua malam."

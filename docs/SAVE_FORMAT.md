@@ -18,12 +18,12 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 - **Heading from alpha into beta:** prepare to **lock the save format for 1.0**: review every key, remove placeholders and write the final version of this page.
 - **From 1.0 on:** the format is locked; changes must be additive and always migrate (`_migrate()` comes back then, with tests from the 1.0 format on).
 
-## Version 43 (current)
+## Version 44 (current)
 
 ```json
 {
   "format": "sinoi-save",
-  "version": 43,
+  "version": 44,
   "game_version": "0.2",
   "created_at": "2026-11-08T13:00:00",
   "updated_at": "2026-11-08T13:05:12",
@@ -73,7 +73,8 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
     "left_handed": false,
     "music_volume": 1.0,
     "sounds_volume": 0.6,
-    "language": ""
+    "language": "",
+    "battery_saver": false
   },
   "playtest": {
     "fight_modes": {
@@ -142,6 +143,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | `settings.left_handed` | bool | Mirror the fight box. |
 | `settings.music_volume`, `settings.sounds_volume` | float | Music and sound effects volume, 0 to 1 (0 = off; the home screen's gear; issue #91). |
 | `settings.language` | string | The game's language: `""` follows the device's language (English when the game doesn't have it), or `zh`, `ja`, `pt`, `es`, `ar`, `ko`, `ms`, `th`, `de`, `vi`, `it`, `fr`, `hi`, `id`, `en` (Settings; issue #212). |
+| `settings.battery_saver` | bool | Battery saver: at most 60 frames a second (Settings; issue #451). Off (`false`) by default and when missing. |
 | `playtest.fight_modes` | object | Fight-box test results, keyed by mode id (`game/data/fight_modes.json`). Only modes that were played or rated appear. |
 | `….fight_modes.<id>.difficulty` | int | The mode's difficulty slider level, 0 (easy) to 10 (hard); 5 is the middle. |
 | `….fight_modes.<id>.levels` | object | Results per difficulty level, keyed by the level as a string (`"0"` to `"10"`). |
@@ -199,6 +201,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | 41 | A catch can be a legend (issue #269): its catch-log entry and backpack piece `data` have `"legend": true`, and its piece is `<id>_legend` (a row more than the adult's cells). Missing means not a legend. |
 | 42 | `play.loans` gains `bought`: the months bought from each region's loan shark (issue #429). Missing means none. Shark loans are now due in 30 days at a lower rate (data only). |
 | 43 | `play` gains `steen`: Sinoi's Steen habit, the bundles he carries and the days since he last chewed (issue #435). Missing means a fresh habit (5 bundles, chewed this morning). |
+| 44 | `settings` gains `battery_saver`: the Battery saver switch, at most 60 frames a second (issue #451). Missing means off. |
 
 ## Import rules
 

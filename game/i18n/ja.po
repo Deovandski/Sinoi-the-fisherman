@@ -468,6 +468,10 @@ msgstr "現在地：%s"
 msgid "At Freeish, three days before the festival starts there."
 msgstr "フリーイッシュにいて、そこで祭りが始まる三日前。"
 
+#, c-format
+msgid "At most %d frames a second. Uses less battery, looks the same."
+msgstr "1秒あたり最大%dフレーム。バッテリーを節約し、見た目は同じです。"
+
 msgid "at night"
 msgstr "夜"
 
@@ -550,6 +554,9 @@ msgstr "クルロと物々交換"
 
 msgid "Bartering"
 msgstr "値切り"
+
+msgid "Battery saver"
+msgstr "バッテリー節約"
 
 #. data/fight_modes.json: beat_notes.name
 msgid "Beat Notes"
@@ -2750,6 +2757,9 @@ msgstr "ベテラン"
 #. data/roundies.json: old_sigil.name
 msgid "Old sigil"
 msgstr "古い印章"
+
+msgid "On"
+msgstr "オン"
 
 msgid "On foot, he stays two nights here."
 msgstr "徒歩なので、ここで二晩泊まる。"

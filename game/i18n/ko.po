@@ -468,6 +468,10 @@ msgstr "현재 위치: %s"
 msgid "At Freeish, three days before the festival starts there."
 msgstr "프리이시에서, 그곳 축제가 시작되기 사흘 전이에요."
 
+#, c-format
+msgid "At most %d frames a second. Uses less battery, looks the same."
+msgstr "초당 최대 %d프레임. 배터리를 덜 쓰고, 화면은 똑같아요."
+
 msgid "at night"
 msgstr "밤"
 
@@ -550,6 +554,9 @@ msgstr "크루로와 물물교환"
 
 msgid "Bartering"
 msgstr "흥정"
+
+msgid "Battery saver"
+msgstr "배터리 절약"
 
 #. data/fight_modes.json: beat_notes.name
 msgid "Beat Notes"
@@ -2750,6 +2757,9 @@ msgstr "베테랑"
 #. data/roundies.json: old_sigil.name
 msgid "Old sigil"
 msgstr "오래된 인장"
+
+msgid "On"
+msgstr "켬"
 
 msgid "On foot, he stays two nights here."
 msgstr "걸어서 가면 여기서 이틀 밤을 묵어요."

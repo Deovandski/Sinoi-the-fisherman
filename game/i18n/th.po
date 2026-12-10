@@ -468,6 +468,10 @@ msgstr "ที่ %s"
 msgid "At Freeish, three days before the festival starts there."
 msgstr "อยู่ที่ฟรีอิช สามวันก่อนเทศกาลที่นั่นจะเริ่ม"
 
+#, c-format
+msgid "At most %d frames a second. Uses less battery, looks the same."
+msgstr "ไม่เกิน %d เฟรมต่อวินาที ประหยัดแบตเตอรี่ ภาพเหมือนเดิม"
+
 msgid "at night"
 msgstr "ตอนกลางคืน"
 
@@ -550,6 +554,9 @@ msgstr "แลกของกับครูโร"
 
 msgid "Bartering"
 msgstr "การต่อรอง"
+
+msgid "Battery saver"
+msgstr "ประหยัดแบตเตอรี่"
 
 #. data/fight_modes.json: beat_notes.name
 msgid "Beat Notes"
@@ -2750,6 +2757,9 @@ msgstr "มือเก๋า"
 #. data/roundies.json: old_sigil.name
 msgid "Old sigil"
 msgstr "ตราประทับเก่า"
+
+msgid "On"
+msgstr "เปิด"
 
 msgid "On foot, he stays two nights here."
 msgstr "ถ้าเดินเท้า เขาจะพักที่นี่สองคืน"

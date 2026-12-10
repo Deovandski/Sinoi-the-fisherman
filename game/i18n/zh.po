@@ -468,6 +468,10 @@ msgstr "在 %s"
 msgid "At Freeish, three days before the festival starts there."
 msgstr "在弗里伊什，那里的节日三天后开始。"
 
+#, c-format
+msgid "At most %d frames a second. Uses less battery, looks the same."
+msgstr "每秒最多 %d 帧。更省电，画面不变。"
+
 msgid "at night"
 msgstr "夜晚"
 
@@ -550,6 +554,9 @@ msgstr "和克鲁罗以物易物"
 
 msgid "Bartering"
 msgstr "讨价还价"
+
+msgid "Battery saver"
+msgstr "省电模式"
 
 #. data/fight_modes.json: beat_notes.name
 msgid "Beat Notes"
@@ -2750,6 +2757,9 @@ msgstr "老手"
 #. data/roundies.json: old_sigil.name
 msgid "Old sigil"
 msgstr "古老印章"
+
+msgid "On"
+msgstr "开"
 
 msgid "On foot, he stays two nights here."
 msgstr "徒步的话，他要在这里住两晚。"
