@@ -74,7 +74,10 @@ func has_autoplay() -> bool:
 func autoplay(_delta: float) -> Dictionary:
 	if _reload > 0.0:
 		return {}
-	if aim.distance_to(fish) < fish_radius() * 0.45:
+	# Waits for the middle, but takes any hit before the fish dives (issue
+	# #338: on hard, with the aim bobbing, the middle seldom came in time).
+	var picky := 0.45 if _wait < num("patience", 5.0) * 0.5 else 0.85
+	if aim.distance_to(fish) < fish_radius() * picky:
 		return {"touches": [[0, center(), true], [0, center(), false]]}
 	return {}
 

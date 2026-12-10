@@ -99,7 +99,7 @@
 			"kind": "timing",
 			"hint": "A wave of current flows in. Hold anywhere to swim up, let go to sink: keep the fish inside the wave.",
 			"gap": 0,
-			"tuning": {"speed": [34, 56], "width": [28, 16], "height": [0.24, 0.36], "bends": [0.8, 1.3], "gravity": [180, 230], "thrust": [360, 440], "top_speed": [80, 100], "fill": [0.07, 0.05], "drain": [0.05, 0.08]}
+			"tuning": {"speed": [34, 56], "width": [28, 16], "height": [0.24, 0.36], "bends": [0.8, 1.3], "gravity": [180, 230], "thrust": [360, 440], "top_speed": [80, 100], "fill": [0.08, 0.065], "drain": [0.05, 0.08]}
 		},
 		{
 			"id": "river_run",
@@ -129,7 +129,7 @@
 			"kind": "slide",
 			"hint": "The lure sinks. Slide your finger left and right to steer it around the fish and jellies coming up. The deeper without a bump, the better.",
 			"gap": 0,
-			"tuning": {"sink": [24, 40], "swim": [20, 40], "spacing": [0.8, 0.45], "steer": [160, 120], "mark": [3.0, 4.0], "fill": [0.07, 0.05], "drain": [0.08, 0.12]}
+			"tuning": {"sink": [24, 40], "swim": [20, 40], "spacing": [0.8, 0.45], "steer": [160, 120], "mark": [3.0, 4.0], "fill": [0.08, 0.065], "drain": [0.08, 0.12]}
 		},
 		{
 			"id": "coral_spiral",
@@ -170,7 +170,7 @@
 			"kind": "timing",
 			"hint": "A storm swell. Hold the bottom box on the way down a wave to dive; let go to fly off the crest. Hold the top box to speed up. Land on the far side's downslope.",
 			"gap": 0,
-			"tuning": {"swell": [14, 18], "gravity": [220, 240], "top": [170, 160], "accel": [90, 70], "landing": [0.45, 0.4], "crawl": [34, 46], "drag": [0.2, 0.3], "fill": [0.08, 0.06], "drain": [0.06, 0.1]}
+			"tuning": {"swell": [14, 18], "gravity": [220, 240], "top": [170, 160], "accel": [90, 70], "landing": [0.45, 0.4], "crawl": [34, 46], "drag": [0.2, 0.3], "fill": [0.16, 0.14], "drain": [0.06, 0.1]}
 		},
 		{
 			"id": "cast_length",
@@ -200,7 +200,7 @@
 			"kind": "timing",
 			"gap": 0,
 			"hint": "The aim sways over the fish below. Tap to throw when it's over the fish's middle.",
-			"tuning": {"sway": [1.4, 2.6], "bob": [0.0, 0.8], "circle": [0.5, 0.9], "fish": [12, 7], "reload": [0.5, 0.7], "patience": [5.0, 3.5], "fill": [0.12, 0.09], "drain": [0.07, 0.1]}
+			"tuning": {"sway": [1.4, 2.6], "bob": [0.0, 0.5], "circle": [0.5, 0.9], "fish": [12, 8], "reload": [0.5, 0.7], "patience": [5.0, 4.0], "fill": [0.12, 0.11], "drain": [0.07, 0.1]}
 		},
 		{
 			"id": "spinning_snag",
@@ -220,7 +220,7 @@
 			"kind": "timing",
 			"gap": 0,
 			"hint": "Tap to kick the lure up. It only passes the part of each ring in its own colour; a glowing fish changes its colour.",
-			"tuning": {"ring": [25.4, 20.8], "kick": [135, 165], "gravity": [340, 420], "spin": [1.6, 2.4], "fill": [0.112, 0.084], "drain": [0.06, 0.09]}
+			"tuning": {"ring": [25.4, 20.8], "kick": [135, 165], "gravity": [340, 420], "spin": [1.6, 2.4], "fill": [0.25, 0.19], "drain": [0.06, 0.09]}
 		},
 		{
 			"id": "shadow_taps",
@@ -271,7 +271,7 @@
 			"kind": "slide",
 			"hint": "Move your finger up and down to jig, in a steady rhythm, as the track on the right shows. When the rod tip flashes, flick up hard. Then hold to reel and let go to ease off: the track says Slow or Faster.",
 			"gap": 0,
-			"tuning": {"jig": [0.12, 0.1], "fade": [0.05, 0.08], "flick": 320, "window": [1.0, 0.75], "rise": [0.6, 0.8], "ease": [0.6, 0.7], "pull": [0.2, 0.45], "green_low": [0.3, 0.4], "green_high": [0.75, 0.65], "reel_time": [2.5, 3.5], "patience": [7.0, 5.0], "fill": [0.09, 0.07], "drain": [0.07, 0.1], "jig_max": [280, 240]}
+			"tuning": {"jig": [0.12, 0.1], "fade": [0.05, 0.08], "flick": 320, "window": [1.0, 0.75], "rise": [0.6, 0.8], "ease": [0.6, 0.7], "pull": [0.2, 0.45], "green_low": [0.3, 0.4], "green_high": [0.75, 0.65], "reel_time": [1.2, 1.6], "patience": [7.0, 5.0], "fill": [0.18, 0.16], "drain": [0.07, 0.1], "jig_max": [280, 240]}
 		},
 		{
 			"id": "knot_tying",

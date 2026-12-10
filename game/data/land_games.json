@@ -52,7 +52,7 @@
 			"name": "Duck and Dodge",
 			"engine": "deep_drop",
 			"hint": "Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better.",
-			"tuning": {}
+			"tuning": {"fill": [0.09, 0.08]}
 		},
 		{
 			"id": "ride_the_swell",
