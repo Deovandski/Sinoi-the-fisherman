@@ -7,12 +7,6 @@ const PATH := "res://data/fish.json"
 static var _entries: Array = []
 static var _rules: Dictionary = {}
 static var _rewards: Dictionary = {}
-## Where the journal's "Read more" sends curious players (the series'
-## website, from data/credits.json).
-static func lore_link() -> String:
-	return Credits.link("series")
-
-
 ## What a catch earns (quality tiers, size and pearl bonuses), from "rewards".
 static func rewards() -> Dictionary:
 	entries()

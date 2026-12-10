@@ -4,8 +4,8 @@ extends Control
 ## as in the fish pop-up). A caught fish shows its best quality as stars and
 ## four tiles (Deovandski chose "C, tiles", #445): how many, the biggest, the
 ## average payoff (in balls) and the day it was first caught; hold one for
-## the sentence. Then the region, and a short lore teaser with a "Read more" link to the series' website (see CLAUDE.md,
-## "Nudge the lore"). Fish not caught yet show "???" and where they're seen.
+## the sentence. Then the region, and a short lore teaser (see CLAUDE.md,
+## "Nudge the lore"; its "Read more" button went in #458). Fish not caught yet show "???" and where they're seen.
 ## The Merchants page (issue #282) is the overview of Sinoi's hearts with
 ## every town's merchants and the free-ride odds there.
 
@@ -224,13 +224,8 @@ func _card(fish: Dictionary, e: Dictionary, names: Array) -> Control:
 		column.add_child(_line(sense, Color("63c74d"), true))
 	var lore := str(fish.get("lore", ""))
 	if lore != "":
+		# Just the teaser: its "Read more on husbandoutworld.com" button went (#458).
 		column.add_child(_line(tr(lore), Color("c9dbe4"), true))
-		var link := FishCatalog.lore_link()
-		if link != "":
-			var host := link.trim_prefix("https://").trim_prefix("http://").trim_suffix("/")
-			var more := UiParts.small_button(tr("Read more on %s") % host, func(): Credits.open_url(link))
-			more.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-			column.add_child(more)
 	return panel
 
 

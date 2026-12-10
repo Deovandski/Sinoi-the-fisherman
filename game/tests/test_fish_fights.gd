@@ -53,7 +53,6 @@ func _test_data() -> void:
 	_check(one_section and many_sections, "some fish have one section, others several")
 	var rules := FishCatalog.rules()
 	_check(rules.has("start") and rules.has("carry_max") and rules.has("carry_threshold"), "fish data has the shared rules")
-	_check(FishCatalog.lore_link().begins_with("https://"), "fish data links the lore website")
 	var rewards := FishCatalog.rewards()
 	_check(rewards.get("quality_names", []).size() >= 2 and rewards.quality_names.size() == rewards.get("quality_pearls", []).size(), "rewards name every quality tier and give each a pearl multiplier")
 	for canon in ["sanbi"]:
