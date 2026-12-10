@@ -67,7 +67,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 # Every page with shared pieces, and its {root}: the way back to site/.
 PAGES = {"index.html": "./", "privacy.html": "./", "ai.html": "./", "history.html": "./", "tech-specs.html": "./",
-         "field-guide.html": "./", "debug/index.html": "../"}
+         "field-guide.html": "./", "saves.html": "./", "debug/index.html": "../"}
 PARTS = ROOT / "tools/site_parts"
 
 

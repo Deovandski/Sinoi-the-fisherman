@@ -114,7 +114,6 @@ jobs:
         run: |
           pip install --quiet lxml fonttools
           python3 tools/sync_site.py --check
-          python3 tools/site_music.py --check
           python3 tools/site_history.py --check
           python3 tools/game_pot.py --check
           python3 tools/ideas_log.py --check

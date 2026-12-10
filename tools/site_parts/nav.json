@@ -9,16 +9,13 @@
    "label": "Play"
   },
   {
-   "href": "{home}#about",
-   "label": "About"
-  },
-  {
    "href": "{home}#install",
    "label": "Install"
   },
   {
-   "href": "{home}#saves",
-   "label": "Saves"
+   "href": "{root}saves.html",
+   "label": "Saves",
+   "page": "saves.html"
   },
   {
    "href": "{home}#docs",
@@ -43,11 +40,6 @@
    "href": "{root}ai.html",
    "label": "AI disclosure",
    "page": "ai.html"
-  },
-  {
-   "href": "{root}privacy.html",
-   "label": "Privacy",
-   "page": "privacy.html"
   },
   {
    "href": "https://github.com/Deovandski/Sinoi-the-fisherman",

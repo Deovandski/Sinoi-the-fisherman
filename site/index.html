@@ -53,8 +53,6 @@
   <link rel="stylesheet" href="share-page.css">
   <!-- Not deferred: it keeps the browser's install offer even if it comes early (install-app.js). -->
   <script src="install-app.js"></script>
-  <link rel="stylesheet" href="site-music.css">
-  <script src="site-music.js" defer></script>
 </head>
 <body>
   <!-- one-source:loader (tools/sync_site.py; edit tools/site_parts/loader.html and loader.json) -->
@@ -103,30 +101,26 @@
       <nav class="navmenu navmenu--end" aria-label="Main" data-navmenu>
         <ul class="navmenu__row">
           <li><a href="./play/">Play</a></li>
-          <li><a href="#about">About</a></li>
           <li><a href="#install">Install</a></li>
-          <li><a href="#saves">Saves</a></li>
+          <li><a href="./saves.html">Saves</a></li>
           <li><a href="#docs">Docs</a></li>
           <li><a href="./field-guide.html">Field guide</a></li>
           <li><a href="./history.html">History</a></li>
           <li><a href="./tech-specs.html">Tech Specs</a></li>
           <li><a href="./ai.html">AI disclosure</a></li>
-          <li><a href="./privacy.html">Privacy</a></li>
           <li><a href="https://github.com/Deovandski/Sinoi-the-fisherman">GitHub</a></li>
         </ul>
         <details class="navmenu__drop">
           <summary><span class="navmenu__here">Menu</span><span class="navmenu__caret" aria-hidden="true">▾</span></summary>
           <ul class="navmenu__list">
             <li><a href="./play/">Play</a></li>
-            <li><a href="#about">About</a></li>
             <li><a href="#install">Install</a></li>
-            <li><a href="#saves">Saves</a></li>
+            <li><a href="./saves.html">Saves</a></li>
             <li><a href="#docs">Docs</a></li>
             <li><a href="./field-guide.html">Field guide</a></li>
             <li><a href="./history.html">History</a></li>
             <li><a href="./tech-specs.html">Tech Specs</a></li>
             <li><a href="./ai.html">AI disclosure</a></li>
-            <li><a href="./privacy.html">Privacy</a></li>
             <li><a href="https://github.com/Deovandski/Sinoi-the-fisherman">GitHub</a></li>
           </ul>
         </details>
@@ -207,7 +201,7 @@
       <p class="lead">An active, touch-first pixel-art fishing game set in the world of the #HusbandOutWorld series. Fight every fish with taps, slides, spins and two-finger moves. Free, no ads, no in-app purchases, and open source.</p>
       <!-- /one-source:hero -->
       <!-- Install first (issue #239): the app is the closest to the Android and iPhone apps to come,
-           so the hero's main action is installing it; playing in the browser is the section below.
+           so the hero's main action is installing it; the line under it plays in the browser (#453).
            The same Install block as in #install and Settings › App. -->
       <p class="hero-pitch">Get the app: it opens full screen, works offline, and is the closest you can get today to the Android and iPhone apps to come.</p>
       <div class="hero-install">
@@ -232,34 +226,9 @@
         </div>
         <!-- /one-source:install-app -->
       </div>
-      <p class="hero-alt"><a href="#browser">Or play the prototype in your browser</a> · <a href="https://github.com/Deovandski/Sinoi-the-fisherman">Source on GitHub</a></p>
+      <p class="hero-alt"><a href="play/">Or play the prototype in your browser</a> · <a href="https://github.com/Deovandski/Sinoi-the-fisherman">Source on GitHub</a></p>
       <span class="bobber" aria-hidden="true"></span>
     </div>
-
-    <!-- Night music (issue #230): Sincera, from the game's soundtrack (Deovandski's, made with Suno), at 30%.
-         It starts by itself where the browser allows, else with the first tap or key; the button turns it off
-         and the choice is remembered (site-music.js; PRIVACY.md). The file comes from tools/site_music.py. -->
-    <div class="site-music" data-site-music data-volume="0.3">
-      <audio loop preload="none" src="audio/sincera.m4a"></audio>
-      <button type="button" class="site-music__btn" aria-pressed="true">
-        <span class="site-music__icon" aria-hidden="true">♪</span>
-        <span class="site-music__on">Music on</span>
-        <span class="site-music__off" hidden>Music off</span>
-      </button>
-    </div>
-
-    <!-- Playing in the browser (issue #239): second to the app, right under the hero. -->
-    <section id="browser" class="browser-play">
-      <h2>Or play in your browser</h2>
-      <p class="lede">No install: the prototype runs right here, and it's the quickest look. The app is closer to the real thing, and it keeps working offline.</p>
-      <div class="actions">
-        <a class="btn" href="play/">Play the prototype</a>
-      </div>
-      <div class="touch-note" role="note">
-        <span aria-hidden="true">👆</span>
-        <div><strong>Made for touch screens.</strong> The game is designed first for phones and tablets, and later sections need up to two fingers at once. A mouse works for trying the prototype, but it can't do multi-finger moves.</div>
-      </div>
-    </section>
 
     <section id="about">
       <h2>What it is</h2>
@@ -287,16 +256,6 @@
         <p>Every version so far: its screenshots, what was in it, and the numbers behind it.</p>
       </a>
       <!-- /one-source:screens -->
-    </section>
-
-    <section id="status">
-      <h2>Where it stands</h2>
-      <p class="lede">The game is in <strong>active pre-production</strong>: a playable build (0.3) with placeholder art, changing almost every day. It already has a webcomic intro, the world map, fishing trips with energy, a backpack to pack your catch, markets whose prices change by place and day, loans, inns, achievements, the Vraki calendar with seasons and weather, plus the test screens behind Debug. The real game, with art by the project's illustrator, starts in Q1 2027.</p>
-      <ul class="plain">
-        <li><strong>Now:</strong> research, design white paper, art requirements, build pipeline.</li>
-        <li><strong>Q1 2027:</strong> prototype of the fishing fight on real phones, with placeholder art.</li>
-        <li><strong>Later:</strong> first region (Sanbi), playtesting with friends, then a Google Play release.</li>
-      </ul>
     </section>
 
     <section id="install">
@@ -327,16 +286,6 @@
         <div class="card"><h3>Android (Chrome)</h3><p>Tap <em>Install app</em> above, or open <a href="play/">the game</a>, then the browser menu (⋮) → <em>Install app</em> or <em>Add to Home screen</em>.</p></div>
         <div class="card"><h3>iPhone and iPad (Safari)</h3><p>Open <a href="play/">the game</a>, tap <em>Share</em> → <em>Add to Home Screen</em>.</p></div>
         <div class="card"><h3>Updates</h3><p>Updates arrive on their own: the next time you open the game online, it's the newest version. Your save stays on your device and carries over.</p></div>
-      </div>
-    </section>
-
-    <section id="saves">
-      <h2>Your saves</h2>
-      <p class="lede">The game saves automatically in your browser (or on your phone). Saves never leave your device unless you export them.</p>
-      <div class="grid">
-        <div class="card"><h3>Export</h3><p>Press <em>Export save</em> to download your save as a small <code>.json</code> file. Keep it as a backup or move it to another device.</p></div>
-        <div class="card"><h3>Import</h3><p>Press <em>Import save</em> and pick a save file. The game checks it before loading, and refuses files from newer versions.</p></div>
-        <div class="card"><h3>Clearing your browser</h3><p>Clearing site data for this page deletes the browser save. Export first if you want to keep it.</p></div>
       </div>
     </section>
 
