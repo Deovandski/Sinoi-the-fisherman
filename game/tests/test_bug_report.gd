@@ -15,9 +15,27 @@ func _init() -> void:
 	_test_errors()
 	_test_info()
 	_test_url()
+	_test_crash_title()
 	if _failures == 0:
 		print("BUG REPORT OK")
 	quit(1 if _failures > 0 else 0)
+
+
+## After a crash the title is a hint, sent when the box is left empty, so a
+## phone's keyboard never types in front of it (issue #479).
+func _test_crash_title() -> void:
+	var p := ReportPanel.new()
+	p.crash = true
+	p.build()
+	_check(p._title.text == "" and p._title.placeholder_text == "The game closed unexpectedly", "after a crash the title starts empty, with the hint")
+	_check(p.title_text() == "The game closed unexpectedly", "left empty, the hint is the title")
+	p._title.text = "Froze on the map"
+	_check(p.title_text() == "Froze on the map", "typed, the player's words are the title")
+	var q := ReportPanel.new()
+	q.build()
+	_check(q.title_text() == "", "from Settings an empty title stays empty")
+	p.free()
+	q.free()
 
 
 func _restart() -> void:
