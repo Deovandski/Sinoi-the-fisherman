@@ -108,6 +108,40 @@ func _ready() -> void:
 	column.add_child(_status)
 	SaveManager.message.connect(_show_status)
 
+	# Last, in red: crash the game on purpose, to try Report issue's crash
+	# path (Deovandski, 2026-12-10, issue #475). The first press asks; the
+	# second crashes. The save is written first.
+	column.add_child(_heading(tr("Crash test")))
+	column.add_child(_label(tr("Closes the game the way a crash would. Open it again and it offers to report the crash.")))
+	column.add_child(_crash_button())
+
+
+## The red Crash button: press once to arm it, again to crash.
+func _crash_button() -> Button:
+	var crash := Button.new()
+	crash.text = tr("Crash the game")
+	crash.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var red := StyleBoxFlat.new()
+	red.bg_color = Color("a8202c")
+	red.border_color = Color("ff5a5a")
+	red.set_border_width_all(1)
+	red.set_content_margin_all(3)
+	for state in ["normal", "hover", "pressed", "focus"]:
+		crash.add_theme_stylebox_override(state, red)
+	crash.add_theme_color_override("font_color", Color("ffffff"))
+	crash.add_theme_color_override("font_hover_color", Color("ffffff"))
+	crash.add_theme_color_override("font_pressed_color", Color("ffffff"))
+	var armed := [false]
+	crash.pressed.connect(func():
+		if not armed[0]:
+			armed[0] = true
+			crash.text = tr("Press again to crash")
+			return
+		SaveManager.save_local()
+		push_error("Debug › Crash the game: crashed on purpose")
+		OS.crash("Debug › Crash the game (issue #475)"))
+	return crash
+
 
 func _heading(text: String) -> Label:
 	var label := UiParts.line(text, 8, Color("9fc3d6"))

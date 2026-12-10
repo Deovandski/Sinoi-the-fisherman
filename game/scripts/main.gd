@@ -23,6 +23,9 @@ func _ready() -> void:
 	_watch_for_web_update()
 	_refresh()
 	Sound.music("title")
+	# The game closed unexpectedly last time: offer to report it (issue #475).
+	if BugReport.crashed():
+		(func(): ReportPanel.show_for(self, true)).call_deferred()
 
 
 func _build() -> void:

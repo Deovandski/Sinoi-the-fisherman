@@ -855,6 +855,9 @@ msgstr "المخيّمات"
 msgid "Can't go there"
 msgstr "لا يمكن الذهاب إلى هناك"
 
+msgid "Cancel"
+msgstr "إلغاء"
+
 #. data/backpack.json: bags.canvas.name
 msgid "Canvas backpack"
 msgstr "حقيبة ظهر من القماش"
@@ -996,6 +999,9 @@ msgstr "نجاة بأعجوبة"
 msgid "Closed: it's Forrday, the rest day. The embassy opens again tomorrow: %s"
 msgstr "مغلقة: اليوم فورداي، يوم الراحة. تفتح السفارة غدًا: %s"
 
+msgid "Closes the game the way a crash would. Open it again and it offers to report the crash."
+msgstr "يُغلق اللعبة كما يفعل الانهيار. افتحها مجددًا وستعرض عليك الإبلاغ عن الانهيار."
+
 #. data/inns.json: names.Endlessboil.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Cloud Maker Camp"
 msgstr "مخيم كلاود ميكر"
@@ -1073,6 +1079,12 @@ msgstr "لِفّ بقوة!"
 
 msgid "Cranking!"
 msgstr "تلفّ!"
+
+msgid "Crash test"
+msgstr "اختبار الانهيار"
+
+msgid "Crash the game"
+msgstr "أسقِط اللعبة"
 
 #. data/steen.json: stages.craving.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Craving"
@@ -3858,6 +3870,9 @@ msgstr "يلعب... %d من %d"
 msgid "Pre-production build %s"
 msgstr "نسخة ما قبل الإنتاج %s"
 
+msgid "Press again to crash"
+msgstr "اضغط مجددًا للإسقاط"
+
 msgid "Press an inn to see it on the map."
 msgstr "اضغط على نُزُل لتراه على الخريطة."
 
@@ -3973,6 +3988,9 @@ msgstr "البكرات"
 #, c-format
 msgid "Region: %s"
 msgstr "المنطقة: %s"
+
+msgid "Report issue"
+msgstr "الإبلاغ عن مشكلة"
 
 msgid "Reset save"
 msgstr "إعادة ضبط الحفظ"
@@ -4459,6 +4477,12 @@ msgstr "يُباع هنا اليوم: %s"
 msgid "Sells here today: %s to %s"
 msgstr "يُباع هنا اليوم: من %s إلى %s"
 
+msgid "Send"
+msgstr "إرسال"
+
+msgid "Send opens GitHub in your browser, with all of this filled in. Reports are public, and you need a GitHub account to post one."
+msgstr "يفتح «إرسال» موقع GitHub في متصفحك وقد مُلئ بكل هذا. البلاغات علنية، وتحتاج إلى حساب على GitHub لنشرها."
+
 #, c-format
 msgid "Set sail: %s"
 msgstr "أبحِر: %s"
@@ -4514,6 +4538,9 @@ msgstr "تنقصك البيرل؟ سفارة فورواي تُقرض."
 #. data/sinoi_lines.json: Sinoi mumbles (wait). It means: Should have stayed in bed. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Shou’ve’stay’d’in’bed’"
 msgstr "كان’لازم’أضل’بالفرشة’"
+
+msgid "Show what the game adds"
+msgstr "اعرض ما تضيفه اللعبة"
 
 msgid "Sinoi"
 msgstr "سينوي"
@@ -4773,6 +4800,9 @@ msgstr "سبقه إليها شيء أكبر. تصلح فُتاتًا أو طُع
 
 msgid "Something is ready to collect at a Forway embassy."
 msgstr "شيءٌ جاهز للاستلام في سفارة لفورواي."
+
+msgid "Something wrong? Tell us, and the game adds what we need to fix it."
+msgstr "هناك خطأ؟ أخبرنا، وستضيف اللعبة ما نحتاجه لإصلاحه."
 
 msgid "Something's biting!"
 msgstr "شيء ما يعضّ!"
@@ -5225,6 +5255,12 @@ msgstr "تسبح السمكة أمامك وتترك أثرًا. أبقِ إصب�
 msgid "The Floating Egua Hotel"
 msgstr "فندق فلوتينغ إيغوا"
 
+msgid "The game closed unexpectedly"
+msgstr "أُغلقت اللعبة فجأة"
+
+msgid "The game closed unexpectedly last time. Sorry! Telling us what you were doing helps fix it."
+msgstr "أُغلقت اللعبة فجأة في المرة الماضية. نأسف! إخبارنا بما كنت تفعله يساعد على الإصلاح."
+
 msgid "The game's main menu: the A Husband Out of This World logo over a sunset sky, and the title Sinoi the Fisherman"
 msgstr "القائمة الرئيسية للعبة: شعار A Husband Out of This World فوق سماء الغروب، والعنوان Sinoi the Fisherman"
 
@@ -5465,6 +5501,9 @@ msgstr "تايم كيبر"
 
 msgid "Time to fish."
 msgstr "حان وقت الصيد."
+
+msgid "Title"
+msgstr "العنوان"
 
 #. data/inns.json: road.names Tolerideme-Waterfall (a road inn's name: write it by sound, as the glossary spells names)
 msgid "To Bed Inn"
@@ -5819,6 +5858,9 @@ msgstr "شبعان"
 msgid "Well rested"
 msgstr "مرتاح تمامًا"
 
+msgid "What happened"
+msgstr "ماذا حدث"
+
 msgid "What happens next"
 msgstr "ماذا يحدث بعد ذلك"
 
@@ -5827,6 +5869,12 @@ msgstr "ما ينام فيه سينوي على الطريق. اسحب واحدً
 
 msgid "What they took covered it. His badge is clear, but Forway won't lend to him again."
 msgstr "ما أخذوه غطّى الدين. شارته نظيفة، لكن فورواي لن تقرضه مرة أخرى."
+
+msgid "What went wrong, in a few words"
+msgstr "ما الذي حدث خطأ، في كلمات قليلة"
+
+msgid "What were you doing? What did you expect?"
+msgstr "ماذا كنت تفعل؟ وماذا توقعت؟"
 
 #, c-format
 msgid "What you store grows %s a day, and bandits can't take it. Taking it out takes %d days while the embassy writes to Forway."

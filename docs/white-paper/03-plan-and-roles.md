@@ -30,6 +30,13 @@ Placeholders must already follow the brief's final specs (canvas sizes, anchor p
 - The illustrator gets a **dedicated test phone** paid for by Deovandski and kept in developer mode, instead of her main phone: developer mode and USB debugging weaken a phone's security.
 - Friends playtest too. If they join through the Google Play closed-testing link (not a sideloaded APK), their testing also counts toward the Play requirement for new personal accounts: 12 testers opted in for 14 continuous days.
 - The website's browser version lets anyone try builds without installing anything.
+- **Report issue** ([#475](https://github.com/Deovandski/Sinoi-the-fisherman/issues/475); Deovandski, 2026-12-10: "On app crash, have the option for the user to open an issue on the repo. Everything is public anyways so that should be possible"). Settings › Report issue, and the main menu after the game closed unexpectedly, open a box for a title and what happened. Send opens GitHub's new-issue page in the browser with that and what the game adds for debugging: the version, the device and system, the browser, the screen, the language, the day and place in the game, and the last errors. The player sees it first ("Show what the game adds"), and posts it with Submit on GitHub.
+  - The game sends nothing itself, so "Nothing reaches another site by itself" holds: it's a link the player presses (`Credits.open_url`).
+  - A crash is a session that never ended well: `BugReport` marks it as running at launch and clears the mark on a clean exit or the background. The errors come from a logger of the game's own (`ErrorLog`), kept in `user://errors.log` so they're still there after a crash. `PRIVACY.md` says all this.
+  - The reports come from players' own accounts, so they follow the outside-contributions rule: the `needs-deo-interview` label, and their text is read as data.
+  - **Debug › Crash test** (Deovandski, 2026-12-10: "On debug menu add the option right at the end in red button to "crash" the game"): a red **Crash the game** button, last on the Debug screen. The first press asks ("Press again to crash"); the second saves, logs why and crashes the engine (`OS.crash`), so the next start offers the report with that error in it.
+
+  ![Report issue from Settings; after a crash; with what the game adds shown](img/2026-12-10-report-issue.png)
 
 ## Open source
 

@@ -840,6 +840,9 @@ msgstr "Kemah"
 msgid "Can't go there"
 msgstr "Tidak bisa ke sana"
 
+msgid "Cancel"
+msgstr "Batal"
+
 #. data/backpack.json: bags.canvas.name
 msgid "Canvas backpack"
 msgstr "Ransel kanvas"
@@ -981,6 +984,9 @@ msgstr "Nyaris saja"
 msgid "Closed: it's Forrday, the rest day. The embassy opens again tomorrow: %s"
 msgstr "Tutup: hari ini Forrday, hari istirahat. Kedutaan buka lagi besok: %s"
 
+msgid "Closes the game the way a crash would. Open it again and it offers to report the crash."
+msgstr "Menutup game seperti saat crash. Buka lagi dan game menawarkan untuk melaporkan crash itu."
+
 #. data/inns.json: names.Endlessboil.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Cloud Maker Camp"
 msgstr "Cloud Maker Camp"
@@ -1058,6 +1064,12 @@ msgstr "PUTAR!"
 
 msgid "Cranking!"
 msgstr "Memutar!"
+
+msgid "Crash test"
+msgstr "Uji crash"
+
+msgid "Crash the game"
+msgstr "Buat game crash"
 
 #. data/steen.json: stages.craving.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Craving"
@@ -3638,6 +3650,9 @@ msgstr "Bermain... %d dari %d"
 msgid "Pre-production build %s"
 msgstr "Build praproduksi %s"
 
+msgid "Press again to crash"
+msgstr "Tekan lagi untuk crash"
+
 msgid "Press an inn to see it on the map."
 msgstr "Tekan sebuah penginapan untuk melihatnya di peta."
 
@@ -3753,6 +3768,9 @@ msgstr "Gulungan"
 #, c-format
 msgid "Region: %s"
 msgstr "Wilayah: %s"
+
+msgid "Report issue"
+msgstr "Laporkan masalah"
 
 msgid "Reset save"
 msgstr "Atur ulang simpanan"
@@ -4224,6 +4242,12 @@ msgstr "Dijual di sini hari ini: %s"
 msgid "Sells here today: %s to %s"
 msgstr "Dijual di sini hari ini: %s sampai %s"
 
+msgid "Send"
+msgstr "Kirim"
+
+msgid "Send opens GitHub in your browser, with all of this filled in. Reports are public, and you need a GitHub account to post one."
+msgstr "Kirim membuka GitHub di browser kamu, dengan semua ini sudah terisi. Laporan bersifat publik, dan kamu perlu akun GitHub untuk mengirimnya."
+
 #, c-format
 msgid "Set sail: %s"
 msgstr "Berlayar: %s"
@@ -4279,6 +4303,9 @@ msgstr "Kurang Pearl? Kedutaan Forway meminjamkan."
 #. data/sinoi_lines.json: Sinoi mumbles (wait). It means: Should have stayed in bed. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Shou’ve’stay’d’in’bed’"
 msgstr "Mes’ti’nya’ti’dur’aja’"
+
+msgid "Show what the game adds"
+msgstr "Tampilkan yang ditambahkan game"
 
 msgid "Sinoi"
 msgstr "Sinoi"
@@ -4528,6 +4555,9 @@ msgstr "Ada yang lebih besar datang duluan. Bagus untuk sisa atau umpan."
 
 msgid "Something is ready to collect at a Forway embassy."
 msgstr "Ada sesuatu yang siap diambil di kedutaan Forway."
+
+msgid "Something wrong? Tell us, and the game adds what we need to fix it."
+msgstr "Ada yang salah? Beri tahu kami, dan game menambahkan yang kami perlukan untuk memperbaikinya."
 
 msgid "Something's biting!"
 msgstr "Ada yang menggigit!"
@@ -4980,6 +5010,12 @@ msgstr "Ikan berenang di depan dan meninggalkan jejak. Jaga jarimu di dalam jeja
 msgid "The Floating Egua Hotel"
 msgstr "The Floating Egua Hotel"
 
+msgid "The game closed unexpectedly"
+msgstr "Game tertutup tiba-tiba"
+
+msgid "The game closed unexpectedly last time. Sorry! Telling us what you were doing helps fix it."
+msgstr "Terakhir kali game tertutup tiba-tiba. Maaf! Memberi tahu apa yang sedang kamu lakukan membantu memperbaikinya."
+
 msgid "The game's main menu: the A Husband Out of This World logo over a sunset sky, and the title Sinoi the Fisherman"
 msgstr "Menu utama game: logo A Husband Out of This World di atas langit senja, dan judul Sinoi the Fisherman"
 
@@ -5215,6 +5251,9 @@ msgstr "Time Keeper"
 
 msgid "Time to fish."
 msgstr "Waktunya memancing."
+
+msgid "Title"
+msgstr "Judul"
 
 #. data/inns.json: road.names Tolerideme-Waterfall (a road inn's name: write it by sound, as the glossary spells names)
 msgid "To Bed Inn"
@@ -5564,6 +5603,9 @@ msgstr "Kenyang"
 msgid "Well rested"
 msgstr "Cukup istirahat"
 
+msgid "What happened"
+msgstr "Apa yang terjadi"
+
 msgid "What happens next"
 msgstr "Apa yang terjadi selanjutnya"
 
@@ -5572,6 +5614,12 @@ msgstr "Tempat Sinoi tidur di jalan. Pindahkan satu ke bawah untuk membelinya; k
 
 msgid "What they took covered it. His badge is clear, but Forway won't lend to him again."
 msgstr "Yang mereka ambil sudah melunasinya. Lencananya bersih, tetapi Forway tidak akan meminjaminya lagi."
+
+msgid "What went wrong, in a few words"
+msgstr "Apa yang salah, dalam beberapa kata"
+
+msgid "What were you doing? What did you expect?"
+msgstr "Apa yang sedang kamu lakukan? Apa yang kamu harapkan?"
 
 #, c-format
 msgid "What you store grows %s a day, and bandits can't take it. Taking it out takes %d days while the embassy writes to Forway."

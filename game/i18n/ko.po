@@ -840,6 +840,9 @@ msgstr "야영 도구"
 msgid "Can't go there"
 msgstr "갈 수 없어요"
 
+msgid "Cancel"
+msgstr "취소"
+
 #. data/backpack.json: bags.canvas.name
 msgid "Canvas backpack"
 msgstr "캔버스 배낭"
@@ -981,6 +984,9 @@ msgstr "아슬아슬"
 msgid "Closed: it's Forrday, the rest day. The embassy opens again tomorrow: %s"
 msgstr "휴관: 오늘은 포데이, 쉬는 날이에요. 대사관은 내일 다시 열어요: %s"
 
+msgid "Closes the game the way a crash would. Open it again and it offers to report the crash."
+msgstr "충돌처럼 게임을 종료해요. 다시 열면 충돌을 보고하라고 권해요."
+
 #. data/inns.json: names.Endlessboil.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Cloud Maker Camp"
 msgstr "클라우드 메이커 캠프"
@@ -1058,6 +1064,12 @@ msgstr "감아!"
 
 msgid "Cranking!"
 msgstr "감는 중!"
+
+msgid "Crash test"
+msgstr "충돌 테스트"
+
+msgid "Crash the game"
+msgstr "게임 충돌시키기"
 
 #. data/steen.json: stages.craving.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Craving"
@@ -3638,6 +3650,9 @@ msgstr "진행 중... %d / %d"
 msgid "Pre-production build %s"
 msgstr "프리프로덕션 빌드 %s"
 
+msgid "Press again to crash"
+msgstr "한 번 더 누르면 충돌"
+
 msgid "Press an inn to see it on the map."
 msgstr "여관을 누르면 지도에서 볼 수 있어요."
 
@@ -3753,6 +3768,9 @@ msgstr "릴"
 #, c-format
 msgid "Region: %s"
 msgstr "지역: %s"
+
+msgid "Report issue"
+msgstr "문제 보고"
 
 msgid "Reset save"
 msgstr "세이브 초기화"
@@ -4224,6 +4242,12 @@ msgstr "오늘 여기 시세: %s"
 msgid "Sells here today: %s to %s"
 msgstr "오늘 여기 시세: %s~%s"
 
+msgid "Send"
+msgstr "보내기"
+
+msgid "Send opens GitHub in your browser, with all of this filled in. Reports are public, and you need a GitHub account to post one."
+msgstr "보내기를 누르면 브라우저에서 GitHub가 열리고, 이 내용이 모두 채워져 있어요. 보고는 공개되며, 올리려면 GitHub 계정이 필요해요."
+
 #, c-format
 msgid "Set sail: %s"
 msgstr "출항: %s"
@@ -4279,6 +4303,9 @@ msgstr "펄이 모자라요? 포웨이 대사관이 빌려줘요."
 #. data/sinoi_lines.json: Sinoi mumbles (wait). It means: Should have stayed in bed. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Shou’ve’stay’d’in’bed’"
 msgstr "걍’누’워’있’을’걸’"
+
+msgid "Show what the game adds"
+msgstr "게임이 덧붙이는 내용 보기"
 
 msgid "Sinoi"
 msgstr "시노이"
@@ -4528,6 +4555,9 @@ msgstr "더 큰 녀석이 먼저 먹었어요. 자투리나 미끼로 좋아요.
 
 msgid "Something is ready to collect at a Forway embassy."
 msgstr "포웨이 대사관에 찾을 것이 있어요."
+
+msgid "Something wrong? Tell us, and the game adds what we need to fix it."
+msgstr "뭔가 잘못됐나요? 알려 주세요. 고치는 데 필요한 건 게임이 덧붙여요."
 
 msgid "Something's biting!"
 msgstr "뭔가 물었어요!"
@@ -4980,6 +5010,12 @@ msgstr "물고기가 앞서 헤엄치며 물살 자국을 남겨요. 손가락�
 msgid "The Floating Egua Hotel"
 msgstr "플로팅 에구아 호텔"
 
+msgid "The game closed unexpectedly"
+msgstr "게임이 예기치 않게 종료됨"
+
+msgid "The game closed unexpectedly last time. Sorry! Telling us what you were doing helps fix it."
+msgstr "지난번에 게임이 예기치 않게 종료됐어요. 죄송해요! 무엇을 하고 있었는지 알려 주시면 고치는 데 도움이 돼요."
+
 msgid "The game's main menu: the A Husband Out of This World logo over a sunset sky, and the title Sinoi the Fisherman"
 msgstr "게임의 메인 메뉴: 노을 진 하늘 위의 A Husband Out of This World 로고와 제목 Sinoi the Fisherman"
 
@@ -5215,6 +5251,9 @@ msgstr "타임 키퍼"
 
 msgid "Time to fish."
 msgstr "낚시할 시간이야."
+
+msgid "Title"
+msgstr "제목"
 
 #. data/inns.json: road.names Tolerideme-Waterfall (a road inn's name: write it by sound, as the glossary spells names)
 msgid "To Bed Inn"
@@ -5564,6 +5603,9 @@ msgstr "배부름"
 msgid "Well rested"
 msgstr "푹 쉼"
 
+msgid "What happened"
+msgstr "무슨 일이 있었나요"
+
 msgid "What happens next"
 msgstr "그다음 이야기"
 
@@ -5572,6 +5614,12 @@ msgstr "시노이가 길에서 잘 때 쓰는 것. 아래로 옮기면 사요. �
 
 msgid "What they took covered it. His badge is clear, but Forway won't lend to him again."
 msgstr "가져간 것으로 빚이 다 갚아졌어요. 배지는 깨끗하지만, 포웨이는 다시는 빌려주지 않아요."
+
+msgid "What went wrong, in a few words"
+msgstr "무엇이 잘못됐는지 짧게"
+
+msgid "What were you doing? What did you expect?"
+msgstr "무엇을 하고 있었나요? 어떻게 될 거라고 생각했나요?"
 
 #, c-format
 msgid "What you store grows %s a day, and bandits can't take it. Taking it out takes %d days while the embassy writes to Forway."

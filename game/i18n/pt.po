@@ -843,6 +843,9 @@ msgstr "Acampamentos"
 msgid "Can't go there"
 msgstr "Não dá para ir lá"
 
+msgid "Cancel"
+msgstr "Cancelar"
+
 #. data/backpack.json: bags.canvas.name
 msgid "Canvas backpack"
 msgstr "Mochila de lona"
@@ -984,6 +987,9 @@ msgstr "Por um triz"
 msgid "Closed: it's Forrday, the rest day. The embassy opens again tomorrow: %s"
 msgstr "Fechada: hoje é Forrday, o dia de descanso. A embaixada abre de novo amanhã: %s"
 
+msgid "Closes the game the way a crash would. Open it again and it offers to report the crash."
+msgstr "Fecha o jogo como um travamento faria. Abra de novo e ele oferece relatar o travamento."
+
 #. data/inns.json: names.Endlessboil.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Cloud Maker Camp"
 msgstr "Cloud Maker Camp"
@@ -1061,6 +1067,12 @@ msgstr "GIRA!"
 
 msgid "Cranking!"
 msgstr "Girando!"
+
+msgid "Crash test"
+msgstr "Teste de travamento"
+
+msgid "Crash the game"
+msgstr "Travar o jogo"
 
 #. data/steen.json: stages.craving.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Craving"
@@ -3682,6 +3694,9 @@ msgstr "Jogando... %d de %d"
 msgid "Pre-production build %s"
 msgstr "Versão de pré-produção %s"
 
+msgid "Press again to crash"
+msgstr "Toque de novo para travar"
+
 msgid "Press an inn to see it on the map."
 msgstr "Toque numa pousada para vê-la no mapa."
 
@@ -3797,6 +3812,9 @@ msgstr "Molinetes"
 #, c-format
 msgid "Region: %s"
 msgstr "Região: %s"
+
+msgid "Report issue"
+msgstr "Relatar problema"
 
 msgid "Reset save"
 msgstr "Zerar save"
@@ -4271,6 +4289,12 @@ msgstr "Vende aqui hoje: %s"
 msgid "Sells here today: %s to %s"
 msgstr "Vende aqui hoje: de %s a %s"
 
+msgid "Send"
+msgstr "Enviar"
+
+msgid "Send opens GitHub in your browser, with all of this filled in. Reports are public, and you need a GitHub account to post one."
+msgstr "Enviar abre o GitHub no seu navegador, com tudo isto preenchido. Os relatos são públicos, e você precisa de uma conta no GitHub para publicar."
+
 #, c-format
 msgid "Set sail: %s"
 msgstr "Zarpar: %s"
@@ -4326,6 +4350,9 @@ msgstr "Faltam Pearls? A embaixada de Forway empresta."
 #. data/sinoi_lines.json: Sinoi mumbles (wait). It means: Should have stayed in bed. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Shou’ve’stay’d’in’bed’"
 msgstr "Dev’ia’fi’cá’na’ca’ma’"
+
+msgid "Show what the game adds"
+msgstr "Mostrar o que o jogo adiciona"
 
 msgid "Sinoi"
 msgstr "Sinoi"
@@ -4577,6 +4604,9 @@ msgstr "Algo maior chegou primeiro. Serve para restos ou isca."
 
 msgid "Something is ready to collect at a Forway embassy."
 msgstr "Tem algo pronto para retirar numa embaixada de Forway."
+
+msgid "Something wrong? Tell us, and the game adds what we need to fix it."
+msgstr "Algo errado? Conte pra gente, e o jogo adiciona o que precisamos para consertar."
 
 msgid "Something's biting!"
 msgstr "Algo está mordendo!"
@@ -5029,6 +5059,12 @@ msgstr "O peixe nada na frente e deixa um rastro. Mantenha o dedo dentro do rast
 msgid "The Floating Egua Hotel"
 msgstr "The Floating Egua Hotel"
 
+msgid "The game closed unexpectedly"
+msgstr "O jogo fechou de repente"
+
+msgid "The game closed unexpectedly last time. Sorry! Telling us what you were doing helps fix it."
+msgstr "O jogo fechou de repente da última vez. Desculpe! Contar o que você estava fazendo ajuda a consertar."
+
 msgid "The game's main menu: the A Husband Out of This World logo over a sunset sky, and the title Sinoi the Fisherman"
 msgstr "O menu principal do jogo: o logo de A Husband Out of This World sobre um céu de pôr do sol, e o título Sinoi the Fisherman"
 
@@ -5265,6 +5301,9 @@ msgstr "Time Keeper"
 
 msgid "Time to fish."
 msgstr "Hora de pescar."
+
+msgid "Title"
+msgstr "Título"
 
 #. data/inns.json: road.names Tolerideme-Waterfall (a road inn's name: write it by sound, as the glossary spells names)
 msgid "To Bed Inn"
@@ -5615,6 +5654,9 @@ msgstr "Bem alimentado"
 msgid "Well rested"
 msgstr "Bem descansado"
 
+msgid "What happened"
+msgstr "O que aconteceu"
+
 msgid "What happens next"
 msgstr "O que acontece depois"
 
@@ -5623,6 +5665,12 @@ msgstr "Onde Sinoi dorme na estrada. Arraste um para baixo para comprar; um acam
 
 msgid "What they took covered it. His badge is clear, but Forway won't lend to him again."
 msgstr "O que levaram cobriu a dívida. O distintivo dele está limpo, mas a Forway não vai mais lhe emprestar."
+
+msgid "What went wrong, in a few words"
+msgstr "O que deu errado, em poucas palavras"
+
+msgid "What were you doing? What did you expect?"
+msgstr "O que você estava fazendo? O que esperava?"
 
 #, c-format
 msgid "What you store grows %s a day, and bandits can't take it. Taking it out takes %d days while the embassy writes to Forway."
