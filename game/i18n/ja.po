@@ -383,6 +383,10 @@ msgstr "アルデメリ"
 msgid "Aldemeri bandits"
 msgstr "アルデメリの山賊"
 
+#. data/waters.json: S2.name
+msgid "Aldemeri Reach"
+msgstr "アルデメリ・リーチ"
+
 msgid "All fish"
 msgstr "魚をぜんぶ"
 
@@ -547,6 +551,10 @@ msgstr "バックパック：タブ %d / %d、%d/%d マス"
 msgid "Backpacks"
 msgstr "バックパック"
 
+#. data/waters.json: S9.name
+msgid "Badwater"
+msgstr "バッドウォーター"
+
 #, c-format
 msgid "Bag %d/%d"
 msgstr "バッグ %d/%d"
@@ -599,6 +607,10 @@ msgstr "いい魚"
 #. data/gear.json: tackle_quality_bobber.about
 msgid "Better fish more often."
 msgstr "いい魚がよく釣れる。"
+
+#. data/water_map.json: S6.where
+msgid "Between Triangle's island and Endlessfog."
+msgstr "トライアングルの島とエンドレスフォグの間。"
 
 #. data/places.json: Fuhrair.water
 msgid "Big lake (north end)"
@@ -1041,6 +1053,11 @@ msgid_plural "%d more days to pay."
 msgstr[0] "返済期限が %d 日延びた。"
 
 #, c-format
+msgid "%d night on deck to get there, before he fishes."
+msgid_plural "%d nights on deck to get there, before he fishes."
+msgstr[0] "そこまで甲板で %d 泊してから釣りをする。"
+
+#, c-format
 msgid "%d night on the road"
 msgid_plural "%d nights on the road"
 msgstr[0] "道中 %d 泊"
@@ -1136,6 +1153,9 @@ msgstr[0] "危険察知：道中に %d 回の遭遇。"
 msgid "Danger sense: the road looks quiet."
 msgstr "危険察知：道は静かそうだ。"
 
+msgid "Dark trenches out here: heavier fish bite more, and they run bigger."
+msgstr "ここには暗い海溝がある。重い魚ほどよく食いつき、大きく育つ。"
+
 msgid "Day"
 msgstr "昼"
 
@@ -1144,6 +1164,9 @@ msgstr "昼も夜も"
 
 msgid "Day fishing"
 msgstr "昼の釣り"
+
+msgid "Days at sea"
+msgstr "海上の日数"
 
 #. data/steen.json: stages.itchy.about (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Days without Steen: fights are harder."
@@ -1187,6 +1210,10 @@ msgstr "深い海、三角州の近く"
 #. data/spots.json: deltacross.name
 msgid "Deltacross"
 msgstr "デルタクロス"
+
+#. data/waters.json: S4.name
+msgid "Deltamouth"
+msgstr "デルタマウス"
 
 msgid "Demo"
 msgstr "デモ"
@@ -1335,6 +1362,10 @@ msgstr "ゆるめて！"
 
 msgid "Easier fights."
 msgstr "戦いがやさしくなる。"
+
+#. data/waters.json: S8.name
+msgid "Eastreach"
+msgstr "イーストリーチ"
 
 msgid "Easy"
 msgstr "やさしい"
@@ -1565,6 +1596,10 @@ msgstr "はじけ！"
 msgid "Fog"
 msgstr "霧"
 
+#. data/waters.json: S7.name
+msgid "Fogwater"
+msgstr "フォグウォーター"
+
 msgid "Follow the ball"
 msgstr "ボールを追って"
 
@@ -1696,6 +1731,10 @@ msgstr "ガンデイ"
 #. data/places.json: Ganyrami.name
 msgid "Ganyrami"
 msgstr "ガニラミ"
+
+#. data/waters.json: S5.name
+msgid "Ganyrami Bay"
+msgstr "ガニラミ湾"
 
 #. data/land_games.json: sneak_across.hint (how to play it)
 msgid "Get across without being caught. Tap to step forward a row, swipe left or right to sidestep, swipe down to step back. Don't wait too long: the danger closes in."
@@ -2064,6 +2103,10 @@ msgstr "読み込みをキャンセルしました。"
 
 msgid "Import save"
 msgstr "セーブを読み込む"
+
+#. data/water_map.json: S1.where
+msgid "In front of Sanbi, from Northpoint past Saltwater to Fastwater, and the inlet up to Fostwater."
+msgstr "サンビの正面、ノースポイントからソルトウォーターを過ぎてファストウォーターまで、そしてフォストウォーターへ続く入り江。"
 
 msgid "In the books, Sinoi was deep in debt. It got so bad that the loan sharks took Itanema, his own daughter, and even Forway stopped helping him. He got lucky: Queen Neferteri helped him."
 msgstr "本の中のシノイは借金まみれだった。事態は悪化し、高利貸しは実の娘イタネマを連れ去り、フォーウェイさえ助けるのをやめた。彼は運が良かった。ネフェルテリ女王が助けてくれたのだ。"
@@ -2493,6 +2536,10 @@ msgstr "ここの商人がただ乗りを誘うことはまれ。ハートが増
 msgid "Merchants here sometimes offer a free ride."
 msgstr "ここの商人はときどきただ乗りを誘ってくれる。"
 
+#. data/waters.json: S3.name
+msgid "Midwater"
+msgstr "ミッドウォーター"
+
 msgid "Miss"
 msgstr "ミス"
 
@@ -2588,6 +2635,10 @@ msgstr "懸賞は毎日新しくなり、大使館ごとに違う。"
 
 msgid "New version ready: tap to update"
 msgstr "新しいバージョンがあります：タップで更新"
+
+#. data/waters.json: S10.name
+msgid "Newland Crossing"
+msgstr "ニューランド・クロッシング"
 
 msgid "Next"
 msgstr "次へ"
@@ -2763,8 +2814,16 @@ msgstr "\n見事なフィニッシュ！先行 +%d%%"
 msgid "Ocean"
 msgstr "海"
 
+#, c-format
+msgid "Ocean off %s"
+msgstr "%s沖の海"
+
 msgid "Off"
 msgstr "オフ"
+
+#. data/water_map.json: S5.where
+msgid "Off Freeish's south coast, between Cliffbay and Cocona Island."
+msgstr "フリーイッシュの南岸の沖、クリフベイとココナ島の間。"
 
 #. data/road_events.json: guards_fishing.text (an event on the road; kid friendly, plain words)
 msgid "Off-duty Sanbi guards are fishing by the road and share their tricks."
@@ -2856,6 +2915,10 @@ msgstr "逆回し！"
 
 msgid "Other way!"
 msgstr "逆だ！"
+
+#. data/waters.json: S6.name
+msgid "Otherside Strait"
+msgstr "アザーサイド海峡"
 
 msgid "Ouch!"
 msgstr "痛っ！"
@@ -3322,6 +3385,10 @@ msgid "%s at difficulty %d, CPU skill %d: caught %d of %d."
 msgstr "%s、難易度 %d、CPU の腕前 %d：%d / %d 釣れた。"
 
 #, c-format
+msgid "%s bite more here, as the World Lore tells it."
+msgstr "ここでは%sがよく食いつく。ワールドロアにそうある。"
+
+#, c-format
 msgid "%s embassy. Forway lends, and pays bounties on Hash fish to keep the waters safe for fishers and hunters."
 msgstr "%s大使館。フォーウェイはお金を貸し、ハッシュの魚に懸賞を出して、漁師と狩人のために水辺の安全を守っている。"
 
@@ -3360,6 +3427,10 @@ msgstr "今日は %s"
 #, c-format
 msgid "%s ×%d: %s"
 msgstr "%s ×%d：%s"
+
+#, c-format
+msgid "%s ›"
+msgstr "%s ›"
 
 #, c-format
 msgid "%s's loan shark"
@@ -3421,6 +3492,10 @@ msgstr "帆の小舟"
 #. data/places.json: Sanbi.name
 msgid "Sanbi"
 msgstr "サンビ"
+
+#. data/waters.json: S1.name
+msgid "Sanbi Bay"
+msgstr "サンビ湾"
 
 #. data/spots.json: sanbi_bay.name
 msgid "Sanbi bay"
@@ -3570,6 +3645,10 @@ msgstr "今日ここでの売値：%s"
 #, c-format
 msgid "Sells here today: %s to %s"
 msgstr "今日ここでの売値：%s～%s"
+
+#, c-format
+msgid "Set sail: %s"
+msgstr "出航：%s"
 
 msgid "Settings"
 msgstr "設定"
@@ -3838,6 +3917,10 @@ msgstr "何かかかった！"
 msgid "Sound effects"
 msgstr "効果音"
 
+#. data/water_map.json: S11.where
+msgid "South and east of Triangle."
+msgstr "トライアングルの南と東。"
+
 msgid "Spin anticlockwise"
 msgstr "反時計回りに回せ"
 
@@ -3930,6 +4013,10 @@ msgstr "停止しました。"
 msgid "Storm"
 msgstr "嵐"
 
+#. data/waters.json: S11.name
+msgid "Stormwater"
+msgstr "ストームウォーター"
+
 #. data/places.json: Triangle.water
 msgid "Stormy coast"
 msgstr "嵐の海岸"
@@ -3998,6 +4085,9 @@ msgstr "先に鞍袋から物を出して"
 
 msgid "Tap a place to see the way there."
 msgstr "場所をタップすると、行き方が見られる。"
+
+msgid "Tap a zone. Each one fishes as its own water."
+msgstr "海域をタップ。それぞれが別の釣り場になる。"
 
 #. data/fight_modes.json: beat_notes.hint
 msgid "Tap each circle as its ring closes, in number order. Drag circles: hold and follow the ball."
@@ -4082,6 +4172,10 @@ msgstr "こ’い’つ’ぁ’う’れ’る’"
 msgid "The aim sways over the fish below. Tap to throw when it's over the fish's middle."
 msgstr "照準が下の魚の上で揺れる。魚の真ん中の上に来たらタップして投げよう。"
 
+#. data/water_map.json: S3.where
+msgid "The big gulf between the Forway coast, the Shared Delta and Triangle's island."
+msgstr "フォーウェイの海岸、シェアード・デルタ、トライアングルの島に囲まれた大きな湾。"
+
 #. data/fish.json: fihi.lore
 msgid "The big ones in Lukewarm Lake learned to eat people. Freeish grills the small ones in Rakuja sauce."
 msgstr "ルークウォーム湖の大物は人を食うことを覚えた。フリーイッシュでは小さいのをラクジャソースで焼く。"
@@ -4115,6 +4209,13 @@ msgstr "流れに引かれる：進み続けろ！"
 
 msgid "The date in the Vraki calendar. A new day starts when Sinoi sleeps. Tap to open the calendar."
 msgstr "ヴラキ暦の日付。シノイが眠ると新しい日になる。タップでカレンダーを開く。"
+
+msgid "The Deep"
+msgstr "深海"
+
+#. data/water_map.json: S8.where
+msgid "The east coast, from the Aldemeri headland up to Tastyleaf."
+msgstr "東の海岸。アルデメリの岬からテイスティリーフまで。"
 
 #. data/road_events.json: waterfall_queue.title (an event on the road; kid friendly, plain words)
 msgid "The elevator queue"
@@ -4195,9 +4296,28 @@ msgstr "商人たちの誘い"
 msgid "The next heart has only just begun. Sell fish here to fill it."
 msgstr "次のハートは始まったばかり。ここで魚を売って満たそう。"
 
+#. data/water_map.json: S9.where
+msgid "The ocean to the right of Hifuna."
+msgstr "ヒフナの右に広がる大洋。"
+
+#. data/water_map.json: S10.where
+msgid "The open ocean east, toward Newland."
+msgstr "東の外洋。ニューランドへ向かう。"
+
+#. data/water_map.json: S12.where
+msgid "The open sea south, toward the pole."
+msgstr "南の外海。極へ向かう。"
+
 #. data/land_games.json: into_the_school.hint (how to play it)
 msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."
 msgstr "群れが船のそばを跳ねていく。なぞって跳ねたのを網ですくい、メーターを満たせば大物が釣れる。トゲのあるのに触れる前に指を離そう。"
+
+#. data/water_map.json: S2.where
+msgid "The sea between Aldemeri's headland and Endlessfog, east of the Sanbi Kingdom."
+msgstr "アルデメリの岬とエンドレスフォグの間の海。サンビ王国の東。"
+
+msgid "The sea zone he sails to. Tap for the boat chart: each zone fishes as its own water."
+msgstr "船で向かう海域。タップで海図へ：海域ごとに別の釣り場になる。"
 
 msgid "The season changes which fish bite and what the weather is like. Tap to open the calendar."
 msgstr "季節によって、かかる魚と天気が変わる。タップでカレンダーを開く。"
@@ -4224,6 +4344,10 @@ msgstr "夜の連れ去り、そしてゲームオーバー"
 #. data/road_events.json: waterfall_queue.text (an event on the road; kid friendly, plain words)
 msgid "The Waterfall elevator has a long line, and Sanbians go first."
 msgstr "ウォーターフォールのエレベーターには長い行列ができていて、サンビの人々が先に乗る。"
+
+#. data/water_map.json: S7.where
+msgid "The waters around Endlessfog's island and its eastern islets."
+msgstr "エンドレスフォグの島と、その東の小島のまわりの海。"
 
 msgid "The way there"
 msgstr "そこへの道"
@@ -4616,6 +4740,10 @@ msgstr "どこで"
 msgid "Where does Sinoi sleep tonight?"
 msgstr "今夜シノイはどこで寝る？"
 
+#. data/water_map.json: S4.where
+msgid "Where the Shared Delta meets Midwater, off Winga Beak."
+msgstr "シェアード・デルタがミッドウォーターに注ぐところ。ウィンガ・ビークの沖。"
+
 #, c-format
 msgid "Where: %s"
 msgstr "場所：%s"
@@ -4645,6 +4773,10 @@ msgstr "ホワイトラウンディー"
 #. data/road_events.json: white_roundies.text (an event on the road; kid friendly, plain words)
 msgid "White Roundies swim alongside the boat. They'll trade a treasure for some food."
 msgstr "ホワイトラウンディーが舟と並んで泳いでいる。食べ物と宝物を交換してくれる。"
+
+#. data/waters.json: S12.name
+msgid "Whiteland Sea"
+msgstr "ホワイトランド海"
 
 #. data/sinoi_lines.json: Sinoi mumbles (big). It means: Whoa, a big one! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "WHOA’—bi’un’!"
@@ -4807,6 +4939,9 @@ msgstr "Z"
 
 msgid "z"
 msgstr "z"
+
+msgid "Zone"
+msgstr "海域"
 
 #, c-format
 msgid "+♥ The merchants here like Sinoi more: %d of %d hearts."

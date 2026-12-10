@@ -23,7 +23,7 @@ static func roll(fish: Dictionary, streak: int, accuracy: float, rng: RandomNumb
 
 	# Higher streaks push the size roll toward the top of the range.
 	var size_range: Array = fish.get("size_cm", [0, 0])
-	var push := 1.0 + streak * float(rewards.get("size_per_streak", 0.3))
+	var push := 1.0 + streak * float(rewards.get("size_per_streak", 0.3)) + float(rewards.get("size_push", 0.0))   # The Deep (issue #432)
 	var t := 1.0 - pow(1.0 - rng.randf(), push)
 	var size_cm := snappedf(lerpf(float(size_range[0]), float(size_range[1]), t), 0.1)
 

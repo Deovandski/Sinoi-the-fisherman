@@ -45,6 +45,8 @@ var _road_box: VBoxContainer   # the road's notice row (issue #305)
 var _way_note: Label
 var _go_box: VBoxContainer
 var _kind := 0
+var _zone_row: Control
+var _go: Button
 var _night := false
 var _zoom_t := 0.0
 var _zooming := true
@@ -375,6 +377,8 @@ func _on_picked(id: String) -> void:
 
 
 func _build_popup() -> void:
+	_zone_row = null
+	_go = null
 	# Out at once (as in _refresh_way): the old place's rows left for a frame
 	# made the pop-up pick its side with twice the content.
 	for child in _box.get_children():
@@ -440,6 +444,12 @@ func _build_here(_place: Dictionary) -> void:
 	var fishing := Travel.fishing(_selected)
 	if fishing.is_empty():
 		return   # the place row's hook chip says so (issue #305)
+	# Back from the boat chart (issue #432): Ocean again, as he left it.
+	if BoatChart.take_back():
+		for i in fishing.size():
+			if str(fishing[i].kind) == "ocean":
+				_kind = i
+		_night = BoatChart.night
 	_kind = clampi(_kind, 0, fishing.size() - 1)
 	# A clear line between the places and the fishing (issue #186); the
 	# energy is in the top bar now.
@@ -466,9 +476,14 @@ func _build_here(_place: Dictionary) -> void:
 		for f in fishing:
 			kinds.append({"text": Travel.kind_name(str(f.kind)), "icon": HudIcons.icon(str(f.kind))})
 		var where := SegmentSwitch.new(kinds, _kind)
-		where.changed.connect(func(i: int): _kind = i)
+		where.changed.connect(_on_where)
 		_box.add_child(where)
 		Explain.attach(where, func() -> Dictionary: return Explainers.where())
+	# The ocean zone (issue #432): its name opens the boat chart.
+	_zone_row = _build_zone_row(fishing)
+	if _zone_row != null:
+		_box.add_child(_zone_row)
+		_zone_row.visible = str(fishing[_kind].kind) == "ocean"
 	_box.add_child(_switch_label(tr("When")))
 	var when := SegmentSwitch.new([
 		{"text": tr("Day"), "icon": HudIcons.icon("day")},
@@ -477,9 +492,53 @@ func _build_here(_place: Dictionary) -> void:
 	when.changed.connect(func(i: int): _night = i == 1)
 	_box.add_child(when)
 	Explain.attach(when, func() -> Dictionary: return Explainers.when())
-	var go := Money.button(tr("Go fishing: %s"), [Trip.fee()], func(): fishing_chosen.emit(_selected, fishing[_kind], _night), 9)
-	_box.add_child(go)
-	Explain.attach(go, func() -> Dictionary: return Explainers.go_fishing())
+	_go = Money.button(tr("Go fishing: %s"), [Trip.fee_for(_selected, _with_zone(fishing[_kind]))], func(): fishing_chosen.emit(_selected, _with_zone(fishing[_kind]), _night), 9)
+	_box.add_child(_go)
+	Explain.attach(_go, func() -> Dictionary: return Explainers.go_fishing())
+
+
+## Where switched: the zone row shows for Ocean, and the fee follows.
+func _on_where(i: int) -> void:
+	_kind = i
+	var fishing := Travel.fishing(_selected)
+	if i >= fishing.size():
+		return
+	if _zone_row != null:
+		_zone_row.visible = str(fishing[i].kind) == "ocean"
+	if _go != null:
+		Money.relabel(_go, tr("Go fishing: %s"), [Trip.fee_for(_selected, _with_zone(fishing[i]))])
+
+
+## A fishing spot with the ocean zone he picked last (issue #432).
+func _with_zone(spot: Dictionary) -> Dictionary:
+	if str(spot.get("kind", "")) != "ocean":
+		return spot
+	var f := spot.duplicate()
+	var zone := Waters.picked_zone(SaveManager.data, _selected)
+	if zone != "":
+		f["water"] = zone
+	return f
+
+
+## The Zone row (issue #432; Deovandski picked the boat chart): the zone
+## he'll fish, a button that opens the chart, and the days at sea when it's
+## farther out. None where the ocean has one zone.
+func _build_zone_row(fishing: Array) -> Control:
+	if Waters.zones(_selected).size() < 2:
+		return null
+	var row := VBoxContainer.new()
+	row.add_theme_constant_override("separation", 1)
+	row.add_child(_switch_label(tr("Zone")))
+	var zone := Waters.picked_zone(SaveManager.data, _selected)
+	var button := UiParts.button(tr("%s ›") % tr(Waters.name_of(zone)), func(): BoatChart.open(self, _selected, _night))
+	row.add_child(button)
+	Explain.attach(button, func() -> Dictionary: return {"title": tr("Zone"), "text": tr("The sea zone he sails to. Tap for the boat chart: each zone fishes as its own water.")})
+	var days := Waters.zone_steps(_selected, zone) * Waters.step_days()
+	if days > 0:
+		var line := UiParts.paragraph(tr_n("%d night on deck to get there, before he fishes.", "%d nights on deck to get there, before he fishes.", days) % days, 7, Color("feae34"))
+		line.custom_minimum_size = Vector2(INNER_W, 0)
+		row.add_child(line)
+	return row
 
 
 ## The place's row (issue #305): what's special there, as chips. A Hash
@@ -907,6 +966,11 @@ func _on_fishing_chosen(place: String, fishing: Dictionary, is_night: bool) -> v
 		Sound.play("cast")
 		get_tree().change_scene_to_file("res://scenes/trip.tscn")
 		return
+	if str(result.reason) == "night":
+		# The sharks came in a night at sea (issue #432): their scene, no trip.
+		SaveManager.save_local()
+		get_tree().change_scene_to_file(Trip.scene_after_sleep(str(result.outcome)))
+		return
 	_build_popup()
 	if result.reason == "tired":
 		_box.add_child(_small(tr("Sinoi is out of energy. Sleep first.")))
@@ -915,7 +979,7 @@ func _on_fishing_chosen(place: String, fishing: Dictionary, is_night: bool) -> v
 		sleep.pressed.connect(func(): InnScreen.go_to_bed(self))
 		_box.add_child(sleep)
 	else:
-		_box.add_child(Money.text(tr("A trip costs %s; you have %s."), [Trip.fee(), int(SaveManager.data.get("pearls", 0))], 7, Color("d7e6ec")))
+		_box.add_child(Money.text(tr("A trip costs %s; you have %s."), [Trip.fee_for(place, fishing), int(SaveManager.data.get("pearls", 0))], 7, Color("d7e6ec")))
 		if Loans.has_embassy(_selected):
 			_box.add_child(_small(tr("Short on pearls? The Forway embassy lends.")))
 	_place_popup.call_deferred()

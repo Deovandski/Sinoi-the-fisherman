@@ -383,6 +383,10 @@ msgstr "Aldemeri"
 msgid "Aldemeri bandits"
 msgstr "Cướp Aldemeri"
 
+#. data/waters.json: S2.name
+msgid "Aldemeri Reach"
+msgstr "Aldemeri Reach"
+
 msgid "All fish"
 msgstr "Tất cả cá"
 
@@ -547,6 +551,10 @@ msgstr "Ba lô: thẻ %d trên %d, %d/%d ô"
 msgid "Backpacks"
 msgstr "Ba lô"
 
+#. data/waters.json: S9.name
+msgid "Badwater"
+msgstr "Badwater"
+
 #, c-format
 msgid "Bag %d/%d"
 msgstr "Túi %d/%d"
@@ -599,6 +607,10 @@ msgstr "Cá tốt hơn"
 #. data/gear.json: tackle_quality_bobber.about
 msgid "Better fish more often."
 msgstr "Cá tốt hơn thường xuyên hơn."
+
+#. data/water_map.json: S6.where
+msgid "Between Triangle's island and Endlessfog."
+msgstr "Giữa đảo của Triangle và Endlessfog."
 
 #. data/places.json: Fuhrair.water
 msgid "Big lake (north end)"
@@ -1041,6 +1053,11 @@ msgid_plural "%d more days to pay."
 msgstr[0] "Thêm %d ngày để trả."
 
 #, c-format
+msgid "%d night on deck to get there, before he fishes."
+msgid_plural "%d nights on deck to get there, before he fishes."
+msgstr[0] "%d đêm trên boong để đến đó, trước khi câu."
+
+#, c-format
 msgid "%d night on the road"
 msgid_plural "%d nights on the road"
 msgstr[0] "%d đêm trên đường"
@@ -1136,6 +1153,9 @@ msgstr[0] "Giác quan nguy hiểm: %d cuộc chạm trán trên đường."
 msgid "Danger sense: the road looks quiet."
 msgstr "Giác quan nguy hiểm: con đường có vẻ yên tĩnh."
 
+msgid "Dark trenches out here: heavier fish bite more, and they run bigger."
+msgstr "Ngoài này có rãnh sâu tối: cá nặng cắn câu nhiều hơn, và to hơn."
+
 msgid "Day"
 msgstr "Ngày"
 
@@ -1144,6 +1164,9 @@ msgstr "ngày và đêm"
 
 msgid "Day fishing"
 msgstr "Câu cá ban ngày"
+
+msgid "Days at sea"
+msgstr "Ngày trên biển"
 
 #. data/steen.json: stages.itchy.about (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Days without Steen: fights are harder."
@@ -1187,6 +1210,10 @@ msgstr "Biển sâu, gần các vùng châu thổ"
 #. data/spots.json: deltacross.name
 msgid "Deltacross"
 msgstr "Deltacross"
+
+#. data/waters.json: S4.name
+msgid "Deltamouth"
+msgstr "Deltamouth"
 
 msgid "Demo"
 msgstr "Minh họa"
@@ -1335,6 +1362,10 @@ msgstr "Nhẹ tay!"
 
 msgid "Easier fights."
 msgstr "Trận vật lộn dễ hơn."
+
+#. data/waters.json: S8.name
+msgid "Eastreach"
+msgstr "Eastreach"
 
 msgid "Easy"
 msgstr "Dễ"
@@ -1565,6 +1596,10 @@ msgstr "Hất!"
 msgid "Fog"
 msgstr "Sương mù"
 
+#. data/waters.json: S7.name
+msgid "Fogwater"
+msgstr "Fogwater"
+
 msgid "Follow the ball"
 msgstr "Theo quả bóng"
 
@@ -1696,6 +1731,10 @@ msgstr "Gannday"
 #. data/places.json: Ganyrami.name
 msgid "Ganyrami"
 msgstr "Ganyrami"
+
+#. data/waters.json: S5.name
+msgid "Ganyrami Bay"
+msgstr "Ganyrami Bay"
 
 #. data/land_games.json: sneak_across.hint (how to play it)
 msgid "Get across without being caught. Tap to step forward a row, swipe left or right to sidestep, swipe down to step back. Don't wait too long: the danger closes in."
@@ -2064,6 +2103,10 @@ msgstr "Đã hủy nhập."
 
 msgid "Import save"
 msgstr "Nhập bản lưu"
+
+#. data/water_map.json: S1.where
+msgid "In front of Sanbi, from Northpoint past Saltwater to Fastwater, and the inlet up to Fostwater."
+msgstr "Trước Sanbi, từ Northpoint qua Saltwater đến Fastwater, và vịnh nhỏ lên tới Fostwater."
 
 msgid "In the books, Sinoi was deep in debt. It got so bad that the loan sharks took Itanema, his own daughter, and even Forway stopped helping him. He got lucky: Queen Neferteri helped him."
 msgstr "Trong sách, Sinoi nợ ngập đầu. Mọi chuyện tệ đến mức bọn cho vay nặng lãi bắt Itanema, con gái ruột của ông, và ngay cả Forway cũng thôi giúp ông. Ông gặp may: Nữ hoàng Neferteri đã giúp ông."
@@ -2493,6 +2536,10 @@ msgstr "Thương nhân ở đây hiếm khi mời đi nhờ miễn phí. Nhiều
 msgid "Merchants here sometimes offer a free ride."
 msgstr "Thương nhân ở đây thỉnh thoảng mời đi nhờ miễn phí."
 
+#. data/waters.json: S3.name
+msgid "Midwater"
+msgstr "Midwater"
+
 msgid "Miss"
 msgstr "Trượt"
 
@@ -2588,6 +2635,10 @@ msgstr "Tiền thưởng mới mỗi ngày, mỗi đại sứ quán có phần r
 
 msgid "New version ready: tap to update"
 msgstr "Có phiên bản mới: chạm để cập nhật"
+
+#. data/waters.json: S10.name
+msgid "Newland Crossing"
+msgstr "Newland Crossing"
 
 msgid "Next"
 msgstr "Tiếp"
@@ -2763,8 +2814,16 @@ msgstr "\nKết thúc đẹp! Đi trước +%d%%"
 msgid "Ocean"
 msgstr "Biển"
 
+#, c-format
+msgid "Ocean off %s"
+msgstr "Biển ngoài khơi %s"
+
 msgid "Off"
 msgstr "Tắt"
+
+#. data/water_map.json: S5.where
+msgid "Off Freeish's south coast, between Cliffbay and Cocona Island."
+msgstr "Ngoài bờ biển phía nam Freeish, giữa Cliffbay và Cocona Island."
 
 #. data/road_events.json: guards_fishing.text (an event on the road; kid friendly, plain words)
 msgid "Off-duty Sanbi guards are fishing by the road and share their tricks."
@@ -2856,6 +2915,10 @@ msgstr "NGƯỢC LẠI!"
 
 msgid "Other way!"
 msgstr "Chiều kia!"
+
+#. data/waters.json: S6.name
+msgid "Otherside Strait"
+msgstr "Otherside Strait"
 
 msgid "Ouch!"
 msgstr "Úi!"
@@ -3322,6 +3385,10 @@ msgid "%s at difficulty %d, CPU skill %d: caught %d of %d."
 msgstr "%s ở độ khó %d, kỹ năng CPU %d: bắt được %d trên %d."
 
 #, c-format
+msgid "%s bite more here, as the World Lore tells it."
+msgstr "%s cắn câu nhiều hơn ở đây, như World Lore kể."
+
+#, c-format
 msgid "%s embassy. Forway lends, and pays bounties on Hash fish to keep the waters safe for fishers and hunters."
 msgstr "Đại sứ quán %s. Forway cho vay, và trả tiền thưởng cho cá Hash để giữ vùng nước an toàn cho người câu cá và thợ săn."
 
@@ -3360,6 +3427,10 @@ msgstr "%s hôm nay"
 #, c-format
 msgid "%s ×%d: %s"
 msgstr "%s ×%d: %s"
+
+#, c-format
+msgid "%s ›"
+msgstr "%s ›"
 
 #, c-format
 msgid "%s's loan shark"
@@ -3421,6 +3492,10 @@ msgstr "Thuyền buồm nhỏ"
 #. data/places.json: Sanbi.name
 msgid "Sanbi"
 msgstr "Sanbi"
+
+#. data/waters.json: S1.name
+msgid "Sanbi Bay"
+msgstr "Sanbi Bay"
 
 #. data/spots.json: sanbi_bay.name
 msgid "Sanbi bay"
@@ -3570,6 +3645,10 @@ msgstr "Giá bán ở đây hôm nay: %s"
 #, c-format
 msgid "Sells here today: %s to %s"
 msgstr "Giá bán ở đây hôm nay: %s đến %s"
+
+#, c-format
+msgid "Set sail: %s"
+msgstr "Ra khơi: %s"
 
 msgid "Settings"
 msgstr "Cài đặt"
@@ -3838,6 +3917,10 @@ msgstr "Có gì đó cắn câu!"
 msgid "Sound effects"
 msgstr "Hiệu ứng âm thanh"
 
+#. data/water_map.json: S11.where
+msgid "South and east of Triangle."
+msgstr "Phía nam và phía đông Triangle."
+
 msgid "Spin anticlockwise"
 msgstr "Xoay ngược chiều kim đồng hồ"
 
@@ -3930,6 +4013,10 @@ msgstr "Đã dừng."
 msgid "Storm"
 msgstr "Bão"
 
+#. data/waters.json: S11.name
+msgid "Stormwater"
+msgstr "Stormwater"
+
 #. data/places.json: Triangle.water
 msgid "Stormy coast"
 msgstr "Bờ biển bão tố"
@@ -3998,6 +4085,9 @@ msgstr "Hãy lấy đồ ra khỏi túi yên trước"
 
 msgid "Tap a place to see the way there."
 msgstr "Chạm vào một nơi để xem đường đi."
+
+msgid "Tap a zone. Each one fishes as its own water."
+msgstr "Chạm vào một vùng. Mỗi vùng là một vùng nước riêng để câu."
 
 #. data/fight_modes.json: beat_notes.hint
 msgid "Tap each circle as its ring closes, in number order. Drag circles: hold and follow the ball."
@@ -4082,6 +4172,10 @@ msgstr "Con’này’bán’được’"
 msgid "The aim sways over the fish below. Tap to throw when it's over the fish's middle."
 msgstr "Tâm ngắm lắc lư trên con cá bên dưới. Chạm để phóng khi nó ở trên chính giữa con cá."
 
+#. data/water_map.json: S3.where
+msgid "The big gulf between the Forway coast, the Shared Delta and Triangle's island."
+msgstr "Vịnh lớn giữa bờ biển Forway, Shared Delta và đảo của Triangle."
+
 #. data/fish.json: fihi.lore
 msgid "The big ones in Lukewarm Lake learned to eat people. Freeish grills the small ones in Rakuja sauce."
 msgstr "Những con lớn ở Lukewarm Lake đã học cách ăn thịt người. Ở Freeish người ta nướng con nhỏ với sốt Rakuja."
@@ -4115,6 +4209,13 @@ msgstr "Dòng nước kéo: cứ tiếp tục!"
 
 msgid "The date in the Vraki calendar. A new day starts when Sinoi sleeps. Tap to open the calendar."
 msgstr "Ngày theo lịch Vraki. Một ngày mới bắt đầu khi Sinoi ngủ. Chạm để mở lịch."
+
+msgid "The Deep"
+msgstr "Vực Sâu"
+
+#. data/water_map.json: S8.where
+msgid "The east coast, from the Aldemeri headland up to Tastyleaf."
+msgstr "Bờ biển phía đông, từ mũi đất Aldemeri lên tới Tastyleaf."
 
 #. data/road_events.json: waterfall_queue.title (an event on the road; kid friendly, plain words)
 msgid "The elevator queue"
@@ -4195,9 +4296,28 @@ msgstr "Lời mời của thương nhân"
 msgid "The next heart has only just begun. Sell fish here to fill it."
 msgstr "Trái tim tiếp theo mới bắt đầu. Bán cá ở đây để làm đầy nó."
 
+#. data/water_map.json: S9.where
+msgid "The ocean to the right of Hifuna."
+msgstr "Đại dương bên phải Hifuna."
+
+#. data/water_map.json: S10.where
+msgid "The open ocean east, toward Newland."
+msgstr "Đại dương rộng mở phía đông, hướng về Newland."
+
+#. data/water_map.json: S12.where
+msgid "The open sea south, toward the pole."
+msgstr "Biển rộng mở phía nam, hướng về cực."
+
 #. data/land_games.json: into_the_school.hint (how to play it)
 msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."
 msgstr "Đàn cá nhảy qua bên thuyền. Vuốt qua để vợt những con nhảy lên vào lưới, và lấp đầy thanh để câu được con lớn. Nhấc ngón tay lên trước khi chạm con có gai."
+
+#. data/water_map.json: S2.where
+msgid "The sea between Aldemeri's headland and Endlessfog, east of the Sanbi Kingdom."
+msgstr "Vùng biển giữa mũi đất Aldemeri và Endlessfog, phía đông Vương quốc Sanbi."
+
+msgid "The sea zone he sails to. Tap for the boat chart: each zone fishes as its own water."
+msgstr "Vùng biển anh ấy đi thuyền tới. Chạm để xem hải đồ: mỗi vùng là một vùng nước riêng để câu."
 
 msgid "The season changes which fish bite and what the weather is like. Tap to open the calendar."
 msgstr "Mùa thay đổi loại cá cắn câu và thời tiết. Chạm để mở lịch."
@@ -4224,6 +4344,10 @@ msgstr "Vụ bắt cóc lúc nửa đêm, rồi hết trò chơi"
 #. data/road_events.json: waterfall_queue.text (an event on the road; kid friendly, plain words)
 msgid "The Waterfall elevator has a long line, and Sanbians go first."
 msgstr "Thang máy Waterfall có hàng dài, và người Sanbi được đi trước."
+
+#. data/water_map.json: S7.where
+msgid "The waters around Endlessfog's island and its eastern islets."
+msgstr "Vùng nước quanh đảo Endlessfog và các đảo nhỏ phía đông của nó."
 
 msgid "The way there"
 msgstr "Đường đến đó"
@@ -4616,6 +4740,10 @@ msgstr "Ở đâu"
 msgid "Where does Sinoi sleep tonight?"
 msgstr "Tối nay Sinoi ngủ ở đâu?"
 
+#. data/water_map.json: S4.where
+msgid "Where the Shared Delta meets Midwater, off Winga Beak."
+msgstr "Nơi Shared Delta gặp Midwater, ngoài khơi Winga Beak."
+
 #, c-format
 msgid "Where: %s"
 msgstr "Ở đâu: %s"
@@ -4645,6 +4773,10 @@ msgstr "White Roundie"
 #. data/road_events.json: white_roundies.text (an event on the road; kid friendly, plain words)
 msgid "White Roundies swim alongside the boat. They'll trade a treasure for some food."
 msgstr "White Roundie bơi bên cạnh thuyền. Chúng sẽ đổi một món báu vật lấy chút đồ ăn."
+
+#. data/waters.json: S12.name
+msgid "Whiteland Sea"
+msgstr "Whiteland Sea"
 
 #. data/sinoi_lines.json: Sinoi mumbles (big). It means: Whoa, a big one! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "WHOA’—bi’un’!"
@@ -4807,6 +4939,9 @@ msgstr "Z"
 
 msgid "z"
 msgstr "z"
+
+msgid "Zone"
+msgstr "Vùng"
 
 #, c-format
 msgid "+♥ The merchants here like Sinoi more: %d of %d hearts."

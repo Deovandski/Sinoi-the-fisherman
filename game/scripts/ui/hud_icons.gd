@@ -678,6 +678,18 @@ const PLACES := {
 		".........",
 		".........",
 	],
+	# The Deep (issue #432): the sea's surface, and an arrow down into the dark.
+	"deep": [
+		"wnwnwnwnw",
+		"NNNNNNNNN",
+		"NNNNWNNNN",
+		"NNNNWNNNN",
+		"DDNNWNNDD",
+		"DDWWWWWDD",
+		"ZDDWWWDDZ",
+		"ZZDDWDDZZ",
+		"ZZZZZZZZZ",
+	],
 	"calendar": [
 		"..Z...Z..",
 		"ZZZZZZZZZ",

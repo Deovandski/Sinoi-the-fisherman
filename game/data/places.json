@@ -6,6 +6,8 @@
 		"'id' matches the place names in routes.json (generated from the Vraki route table).",
 		"'water' is what there is to fish there, from the map; 'fishing' is where Sinoi can fish there: the kind (shore, lake, river or ocean, as the place's water has it), the water region it's in ('water', an id in waters.json, from the World Lore's water regions; issue #254) and, where the lore splits a water, its own Hash 'band' and the spot in spots.json whose background and boat it uses; places without a spot of their own borrow one that looks alike until they get theirs (issue #58).",
 		"Places with no water (Hifuna, Gandew, Sundeath) have none.",
+		"'zones' (issue #432; Deovandski, 2026-12-10): on an ocean spot, the sea zones Sinoi can sail to from there, the first one where 'Go fishing' goes until he picks another on the boat chart; measured on the map from the World Lore's water regions. 'steps' is how much farther out a zone is (Waters 'zones' 'step' says what a step costs): Claude's first guess from the distances on the map, Deovandski's to set.",
+		"Tastyleaf, Ganyrami and Freeish got their ocean with the zones (Deovandski, 2026-12-10: 'yes. Ganyrami and Freeish share the same region'), so Freeish sails the same zones as Ganyrami, from the same coast.",
 		"'travel': where a new game starts and the price per circle (Deovandski, 2026-12-02; 5 pearls a circle is the Vraki campaign's price of passage on a merchant boat); on the 'main_roads', the roads between the kingdoms (Forway, Sanbi, Tolerideme, Freeish, and Gandew's road as far as Flatland, since Gandew is off limits), a circle costs 'main_road_pearls' (Deovandski, 2026-12-04, issue #260: '3 pearls for kingdom routes, 5 everything else'); main roads also have a campfire and a road inn at every circle (inns.json 'road').",
 		"Names go through tr().",
 		"'off_limits': places Sinoi never travels to, and never passes through, and why: 'danger' (Deovandski, 2026-12-03, issue #131: Hifuna is too dangerous for him; Bahyum too, issue #200; Aldemeri, issue #204), 'cold' or 'hot' (Deovandski, 2026-12-03, issue #200: Fuhrair and Old Fuhrair are too cold for him; Gandew, Sundeath and Endlessboil too hot).",
@@ -71,7 +73,8 @@
 				},
 				{
 					"kind": "ocean", "water": "S2",
-					"spot": "sanbi_bay"
+					"spot": "sanbi_bay",
+					"zones": [{"water": "S2"}, {"water": "S1"}]
 				}
 			]
 		},
@@ -136,6 +139,11 @@
 				{
 					"kind": "shore", "water": "S8",
 					"spot": "sanbi_docks"
+				},
+				{
+					"kind": "ocean", "water": "S8",
+					"spot": "sanbi_bay",
+					"zones": [{"water": "S8"}, {"water": "S9", "steps": 1}]
 				}
 			]
 		},
@@ -284,6 +292,11 @@
 				{
 					"kind": "river", "water": "F7",
 					"spot": "deltacross"
+				},
+				{
+					"kind": "ocean", "water": "S5",
+					"spot": "sanbi_bay",
+					"zones": [{"water": "S5"}, {"water": "S4"}]
 				}
 			]
 		},
@@ -298,6 +311,11 @@
 				{
 					"kind": "shore", "water": "S5",
 					"spot": "sanbi_docks"
+				},
+				{
+					"kind": "ocean", "water": "S5",
+					"spot": "sanbi_bay",
+					"zones": [{"water": "S5"}, {"water": "S4"}]
 				}
 			]
 		},
@@ -329,7 +347,8 @@
 				},
 				{
 					"kind": "ocean", "water": "S11",
-					"spot": "sanbi_bay"
+					"spot": "sanbi_bay",
+					"zones": [{"water": "S11"}, {"water": "S3", "steps": 1}, {"water": "S12", "steps": 1}, {"water": "S6", "steps": 2}]
 				}
 			]
 		},
@@ -343,7 +362,8 @@
 			"fishing": [
 				{
 					"kind": "ocean", "water": "S7",
-					"spot": "endlessfog"
+					"spot": "endlessfog",
+					"zones": [{"water": "S7"}, {"water": "S2"}, {"water": "S6", "steps": 1}]
 				}
 			]
 		},
