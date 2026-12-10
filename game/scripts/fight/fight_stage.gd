@@ -125,6 +125,7 @@ var _overlay: Control
 var _preview: ModePreview
 var _banner_kind := ""    # the section banner's touch helper (issue #333)
 var _trails := {}         # touch index -> [[pad position, msec], ...] (Swipe modes)
+var _clock := FightClock.new()   # the fight's own clock: a frozen frame can't jump it (issue #449)
 
 
 func _ready() -> void:
@@ -372,6 +373,8 @@ func _touch_zone() -> Rect2:
 func _process(delta: float) -> void:
 	if mode == null:
 		return
+	# Every frame, so the clock keeps learning the phone's normal frame.
+	var game_delta := _clock.step(delta) * speed()
 	_preview.visible = _intro_left > 0.0
 	if held:
 		_banner_left -= delta
@@ -396,12 +399,13 @@ func _process(delta: float) -> void:
 			if _touches.has(i):
 				fingers[i] = _to_pad(_touches[i])
 		if demo:
-			fingers = _demo_input(delta * speed())
+			fingers = _demo_input(game_delta)
 		_keep_trails(fingers)
 		var playing := mode
-		# The fight's own clock runs at the box's speed; the session's times
-		# (ticked) stay in real seconds.
-		var amount := playing.step(delta * speed(), fingers)
+		# The fight's own clock runs at the box's speed and never jumps more
+		# than FightClock lets one frame move it; the session's times (ticked)
+		# stay in real seconds, so a freeze never gives extra time.
+		var amount := playing.step(game_delta, fingers)
 		ticked.emit(delta, playing.take_judgement())
 		_report(amount)
 		for sound in playing.sounds:

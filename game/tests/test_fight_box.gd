@@ -94,7 +94,10 @@ func _test_no_gap() -> void:
 func _test_speed() -> void:
 	var stage := _stage()
 	stage._intro_left = 0.0
-	stage._process(1.0)
+	# One second of 60 FPS frames (one 1 s frame would be a freeze, capped by
+	# the fight clock, #449).
+	for i in 60:
+		stage._process(1.0 / 60.0)
 	_check(is_equal_approx(stage.mode.time, 0.8), "one second of play moves the fight 0.8 s (got %.3f)" % stage.mode.time)
 	stage.queue_free()
 

@@ -189,3 +189,20 @@ Deovandski, 2026-12-07: "We should start locking some games down as \"Ready\" an
 - **The lock:** a Ready game keeps a SHA-256 fingerprint of its script (a land game's engine) and of its entry in `fight_modes.json` or `land_games.json`. `python3 tools/game_status.py --check` (CI) fails when either changes.
 - **Changing a Ready game:** ask Deo first. With his OK, the game goes back to Testing, or gets a new fingerprint (`--lock <id>`).
 
+## The fight clock (#449)
+
+Deovandski, 2026-12-09, after Tap Tempo "skips ahead like it's hitching" (#447): "maybe we should cap it to the frame rate? And choose either 30, 60 or 120 based on the phone resources?" Then: "Let's make this change universal including for the games we are dealt with for the fight clock."
+
+- **The problem:** every mini-game moves by the frame's real seconds. When a frame freezes (a shader compiling, the phone busy for a moment), the next frame carries the whole frozen time, so notes, rings and fish jump ahead at once. #447 removed the biggest freezes (the season shader's warm-up); the clock keeps any that are left from showing as jumps.
+- **What the research said** (Research by Deovandski and Claude):
+  - Capping the step is the standard fix, but engines use big caps against runaway slowdowns: Unity's maximum frame time (1/10 to 1/3 s), the classic "Fix Your Timestep" loop (0.25 s), some engines 50 ms. Godot only slows its clock below about 7.5 FPS, so an 80 ms freeze went straight through.
+  - Rhythm games with a song follow the song's clock, so the notes stay on the music. Our games have no song to follow (the drum sounds play on the player's hits), so pausing the notes through a freeze keeps everything in step.
+  - Choosing 30, 60 or 120 FPS per phone is *frame pacing* (Android's Frame Pacing library). It's about smoothness and battery, not jumps, so it's a separate choice (see the ideas file).
+- **The rule:** one clock in the fight box (`FightClock`, `scripts/fight/fight_clock.gd`, used by `FightStage`), so it covers every fish game and land game, the Ready ones included (Deo's OK above). A frame moves the game by at most **twice the phone's normal frame**, where the normal frame is the median of the last 31 frames:
+  - 60 FPS phone: the cap is 33 ms, so an 80 ms freeze moves the game 33 ms;
+  - 30 FPS phone: the cap grows to about 67 ms, so a phone that's slow all the time is never slowed down further;
+  - 120 Hz phone: the cap never drops below 1/30 s, so a missed frame there passes untouched;
+  - never more than 0.1 s, however slow the phone.
+  - A few freezes in a row don't change the median, so they stay capped.
+- **What isn't capped:** the 30-second section timer and the session's times stay in real seconds, so a freeze never gives extra time. Normal frames are untouched, so the Ready games play exactly as before except during a freeze, and their fingerprints don't change (they cover each game's own script and entry, not the fight box).
+- **Tests:** `tests/test_fight_clock.gd` (steady frames, a freeze, slow and fast phones, the ceiling, and the fight box itself: a 250 ms freeze moves the mode one cap and the section timer the full 250 ms).

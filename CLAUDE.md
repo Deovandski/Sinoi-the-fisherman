@@ -189,6 +189,7 @@ godot --headless --path game -s res://tests/test_fight_modes.gd
 godot --headless --path game -s res://tests/test_more_modes.gd
 godot --headless --path game -s res://tests/test_fish_fights.gd
 godot --headless --path game -s res://tests/test_fight_box.gd
+godot --headless --path game -s res://tests/test_fight_clock.gd              # a frozen frame moves the mini-games at most twice a normal frame (issue #449)
 godot --headless --path game -s res://tests/test_touch_standard.gd
 godot --headless --path game -s res://tests/test_cpu_player.gd
 godot --headless --path game -s res://tests/test_stress.gd                 # the CPU plays every game at difficulty 0/5/10 and skill 0/5/10; prints the table (Debug › CPU stress test plays it on screen)
