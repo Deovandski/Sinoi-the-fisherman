@@ -20,6 +20,8 @@
 		"Issue #429 (Deovandski, 2026-12-07: 'The goal is to get the user stuck in a cycle of debt and push-pull, with the loan sharks extracting as much money as possible'): a shark loan is due in 'days' (30, not 10) at a lower daily rate ('rate_by_region', 4% to 5.5%, Claude's pick), so it feels like no problem while it compounds.",
 		"'buy_time': at the shark, Sinoi can pay 'share' of what he owes (20% the first time, then 40%, 60%, 80%, the last repeating) to get 'days' (a month) more; the count starts over when the loan is paid off.",
 		"He can beg for more time by Winga mail while Itanema is threatened too, and a yes or a bought month then also moves the threat's last day on.",
+		"'forway' › 'call_in' (issue #327; Deovandski, 2026-12-06: Sinoi \"would get punished if his debt got to a point where he couldn't pay off\"; his picks of 2026-12-10): a Forway notice comes when the loan reaches 'warn_times' what he borrowed or 'warn_days' days pass with no payment, whichever first; Forway calls it in at 'default_times' or 'default_days'.",
+		"Calling it in: his hearts with every market are gone, his belongings above the starter set are seized at 'seize_share' of their worth (gear, camps, his Egua, a bigger bag, trinkets, treasure), his purse and what he stored with Forway pay at full value, the interest stops, Forway takes 'garnish' of every sale, and embassies only take payments. Paid off, they serve him again but never lend to him again. It never ends the game.",
 		"'bank' (issue #270; World Lore, Embassies & Guilds › Banking Services: Forway pays interest for storing money with it instead of carrying it around, so bandits have less to steal): Sinoi stores balls at any Forway embassy and they grow 'rate' a game day (Deovandski, 2026-12-10: 0.5% a day).",
 		"Storing is at once; taking out waits 'wait_days' nights while the embassy writes to Forway (the lore: it takes a few days for the money to become available; Deovandski: 2 days), and it's collected at the embassy it was asked at. No fee and no limit (Deovandski). 'amounts' are the store and take-out buttons (Claude's pick).",
 		"Road events only take what he carries, never what's stored.",
@@ -37,7 +39,15 @@
 		"no_embassy": [
 			"Hifuna",
 			"Aldemeri"
-		]
+		],
+		"call_in": {
+			"warn_times": 2.0,
+			"warn_days": 15,
+			"default_times": 3.0,
+			"default_days": 30,
+			"seize_share": 0.5,
+			"garnish": 0.9
+		}
 	},
 	"bank": {
 		"rate": 0.005,

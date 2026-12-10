@@ -93,18 +93,27 @@ func _build() -> void:
 	# The loan.
 	_box.add_child(_label(tr("Forway loan"), 9, Color("8fd3ff")))
 	var rate := roundi(Loans.forway_rate(_save) * 100.0)
-	var share := roundi(Loans.garnish_share() * 100.0)   # data/loans.json
+	var share := roundi(Loans.garnish_share(_save) * 100.0)   # data/loans.json
 	var owed := Loans.forway_owed(_save)
+	# Forway called the debt in (issue #327): this window only takes payments.
+	if ForwayDebt.in_default(_save):
+		_box.add_child(_label(tr("Your badge is flagged."), 9, Color("e43b44")))
+		var debt := Money.text(tr("You owe Forway %s"), [owed], 8, Color("ffd166"))
+		debt.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		_box.add_child(debt)
+		_box.add_child(_label(tr("Forway called in your debt. The interest has stopped, but until it's paid, %d%% of everything you sell or hand in goes to Forway, and this embassy only takes payments.") % share, 7, Color("c0cbdc")))
+		_add_pay_buttons(owed)
+		return
 	if owed > 0:
 		var debt := Money.text(tr("You owe Forway %s"), [owed], 8, Color("ffd166"))
 		debt.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		_box.add_child(debt)
 		_box.add_child(_label(tr("It grows %d%% a day. %d%% of everything you sell or hand in goes to Forway until it's paid.") % [rate, share], 7, Color("c0cbdc")))
-		var pearls := int(_save.get("pearls", 0))
-		if pearls >= owed:
-			_box.add_child(Money.button(tr("Pay it all: %s"), [owed], _pay.bind(-1)))
-		elif pearls > 0:
-			_box.add_child(Money.button(tr("Pay what you have: %s"), [pearls], _pay.bind(-1)))
+		if ForwayDebt.state(_save) == ForwayDebt.WARNED:   # issue #327
+			var warn := Money.text(tr("Forway's notice: pay something within %d days, and before you owe %s, or Forway calls the debt in.") % [maxi(ForwayDebt.days_left(_save), 0), "%s"], [ForwayDebt.limit(_save)], 7, Color("f77622"))
+			warn.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+			_box.add_child(warn)
+		_add_pay_buttons(owed)
 	else:
 		_box.add_child(_label(tr("One loan at a time, %d%% a day, signed in blood like every contract. Until it's paid, %d%% of everything you sell or hand in goes to Forway.") % [rate, share], 7, Color("c0cbdc")))
 		# While the sharks threaten Itanema, Forway lends what he's short of
@@ -112,12 +121,15 @@ func _build() -> void:
 		if Loans.can_borrow_to_pay(_save):
 			_box.add_child(_label(tr("The guard has heard about the loan sharks' threat. Forway can lend you what you're short of paying them."), 7, Color("e43b44")))
 			_box.add_child(Money.button(tr("Borrow what you're short: %s"), [Loans.threat_short(_save)], _borrow_to_pay))
-		var row := UiParts.flow_row(3, true)
-		for amount in Loans.forway_amounts():
-			var b := Money.button(tr("Borrow %s"), [amount], _borrow.bind(amount), 7)
-			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			row.add_child(b)
-		_box.add_child(row)
+		if ForwayDebt.refuses_loans(_save):   # paid off after Forway called it in (issue #327)
+			_box.add_child(_label(tr("Forway called in your last loan. Your badge is clear, but Forway won't lend to you again."), 7, Color("f77622")))
+		else:
+			var row := UiParts.flow_row(3, true)
+			for amount in Loans.forway_amounts():
+				var b := Money.button(tr("Borrow %s"), [amount], _borrow.bind(amount), 7)
+				b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				row.add_child(b)
+			_box.add_child(row)
 
 	_banking()
 
@@ -270,6 +282,14 @@ func _collect_repaid() -> void:
 		get_node("/root/SaveManager").save_local()
 		Sound.play("coins")
 		_build()
+
+
+func _add_pay_buttons(owed: int) -> void:
+	var pearls := int(_save.get("pearls", 0))
+	if pearls >= owed:
+		_box.add_child(Money.button(tr("Pay it all: %s"), [owed], _pay.bind(-1)))
+	elif pearls > 0:
+		_box.add_child(Money.button(tr("Pay what you have: %s"), [pearls], _pay.bind(-1)))
 
 
 func _has(fish: String) -> bool:

@@ -89,6 +89,9 @@ msgstr "Ikan gulama laut dalam yang membuat mangsanya pingsan. Tahan dengungnya,
 msgid "A flock of pink Winga circles overhead. They're beautiful, and they don't like visitors."
 msgstr "Sekawanan Winga merah muda berputar di atas. Mereka cantik, dan tidak suka tamu."
 
+msgid "A Forway notice"
+msgstr "Pemberitahuan dari Forway"
+
 #. data/road_events.json: forway_patrol.title (an event on the road; kid friendly, plain words)
 msgid "A Forway patrol"
 msgstr "Patroli Forway"
@@ -183,6 +186,9 @@ msgstr "Egua baru menerima Egua lamanya sebagai sebagian pembayaran."
 
 msgid "A night at the road inn."
 msgstr "Semalam di penginapan pinggir jalan."
+
+msgid "A night before Forway calls in the debt"
+msgstr "Semalam sebelum Forway menagih utang"
 
 msgid "A night before Steen withdrawal"
 msgstr "Semalam sebelum sakau Steen"
@@ -378,6 +384,9 @@ msgstr "Seekor White Roundie menyeret dirinya ke pantai, jauh-jauh dari Whitelan
 
 msgid "A White Roundie is on the shore!"
 msgstr "Ada White Roundie di pantai!"
+
+msgid "A Winga brings a blue envelope with Forway's black seal: you're behind on your loan."
+msgstr "Seekor Winga membawa amplop biru bersegel hitam Forway: cicilan pinjamanmu menunggak."
 
 #. data/road_events.json: wozen_pack.title (an event on the road; kid friendly, plain words)
 msgid "A Wozen pack"
@@ -957,6 +966,9 @@ msgstr "Kombo!"
 
 msgid "Communicable"
 msgstr "Bisa dihubungi"
+
+msgid "Contract fulfilled"
+msgstr "Kontrak terpenuhi"
 
 msgid "Copied"
 msgstr "Disalin"
@@ -1723,11 +1735,24 @@ msgstr "Forrday"
 msgid "Forway"
 msgstr "Forway"
 
+#, c-format
+msgid "Forway called in your debt. The interest has stopped, but until it's paid, %d%% of everything you sell or hand in goes to Forway, and this embassy only takes payments."
+msgstr "Forway telah menagih utangmu. Bunga sudah berhenti, tetapi sampai lunas, %d%% dari semua yang kamu jual atau serahkan masuk ke Forway, dan kedutaan ini hanya menerima pembayaran."
+
+msgid "Forway called in your last loan. Your badge is clear, but Forway won't lend to you again."
+msgstr "Forway pernah menagih pinjamanmu yang terakhir. Lencanamu bersih, tetapi Forway tidak akan meminjamimu lagi."
+
+msgid "Forway calls in the debt"
+msgstr "Forway menagih utang"
+
 msgid "Forway embassy"
 msgstr "Kedutaan Forway"
 
 msgid "Forway embassy: closed on Forrday"
 msgstr "Kedutaan Forway: tutup pada Forrday"
+
+msgid "Forway guards found Sinoi. His badge is flagged, and the guilds have been told."
+msgstr "Penjaga Forway menemukan Sinoi. Lencananya ditandai, dan serikat-serikat sudah diberi tahu."
 
 #. data/road_events.json: forway_patrol.text (an event on the road; kid friendly, plain words)
 msgid "Forway guards stop Sinoi and ask to see his badge. It takes a long time."
@@ -1746,6 +1771,10 @@ msgstr "Forway mengambil %d%% dari setiap penjualan sampai pinjaman lunas"
 
 msgid "Forway's cut"
 msgstr "Bagian Forway"
+
+#, c-format
+msgid "Forway's notice: pay something within %d days, and before you owe %s, or Forway calls the debt in."
+msgstr "Pemberitahuan Forway: bayar sedikit dalam %d hari, dan sebelum utangmu mencapai %s, atau Forway menagih utang."
 
 #. data/junk.json: junk_soggy_forway_and_you.lore (a line about it)
 msgid "Forway's weekly journal, too soggy to read."
@@ -3297,6 +3326,10 @@ msgstr "Lunasi utang ke rentenir."
 msgid "Pay it all: %s"
 msgstr "Bayar semua: %s"
 
+#, c-format
+msgid "Pay something within %d days, or Forway calls the debt in."
+msgstr "Bayar sedikit dalam %d hari, atau Forway menagih utang."
+
 msgid "Pay the fee and fish here until your energy runs out."
 msgstr "Bayar biayanya dan memancinglah di sini sampai energimu habis."
 
@@ -3924,6 +3957,16 @@ msgstr "Bagian %d/%d: %s"
 msgid "Seen around %s. Not caught yet."
 msgstr "Terlihat di sekitar %s. Belum tertangkap."
 
+#, c-format
+msgid "Seized %d of his belongings."
+msgid_plural "Seized %d of his belongings."
+msgstr[0] "%d barangnya disita."
+
+#, c-format
+msgid "Seized %d trinket."
+msgid_plural "Seized %d trinkets."
+msgstr[0] "%d perhiasan kecil disita."
+
 msgid "Sell"
 msgstr "Jual"
 
@@ -4004,6 +4047,9 @@ msgstr "Mes’ti’nya’ti’dur’aja’"
 
 msgid "Sinoi"
 msgstr "Sinoi"
+
+msgid "Sinoi borrowed 200 pearls from Forway 29 days ago and never paid. One more night and the guards come for his belongings."
+msgstr "Sinoi meminjam 200 Pearl dari Forway 29 hari lalu dan tidak pernah membayar. Satu malam lagi dan penjaga datang mengambil barang-barangnya."
 
 msgid "Sinoi can't write, so he draws a plea and sends it by Winga mail, from any Forway embassy. The farther the shark, the longer the answer takes. The sharks are patient at first, but each time they say yes the debt goes up more, and they say yes less often."
 msgstr "Sinoi tidak bisa menulis, jadi ia menggambar permohonan dan mengirimnya lewat surat Winga, dari kedutaan Forway mana pun. Makin jauh rentenirnya, makin lama jawabannya. Awalnya mereka sabar, tetapi setiap kali bilang ya, utangnya naik lebih banyak, dan mereka makin jarang bilang ya."
@@ -4347,6 +4393,10 @@ msgstr "Kemudikan menembusnya!"
 msgid "Still ahead. More Fish sense lets Sinoi feel the weather further ahead."
 msgstr "Masih di depan. Insting ikan yang lebih tinggi membuat Sinoi merasakan cuaca lebih jauh."
 
+#, c-format
+msgid "Still owed: %s. No more interest, but Forway takes %d%% of every sale."
+msgstr "Masih berutang: %s. Tidak ada bunga lagi, tetapi Forway mengambil %d%% dari setiap penjualan."
+
 msgid "stone buyers here"
 msgstr "ada pembeli batu di sini"
 
@@ -4686,6 +4736,9 @@ msgstr "Perahu Bersama kerajaan: ongkos biasa. Tidak ada penginapan di tengah la
 msgid "The kingdom's Shared Wagon: the plain fare, and he sleeps where it stops."
 msgstr "Gerobak Bersama kerajaan: ongkos biasa, dan dia tidur di mana gerobak berhenti."
 
+msgid "The last pearl is paid. His badge is clear and the embassies serve him again, but Forway won't lend to him again."
+msgstr "Pearl terakhir sudah dibayar. Lencananya bersih dan kedutaan melayaninya lagi, tetapi Forway tidak akan meminjaminya lagi."
+
 #. data/fight_modes.json: line_guard.hint
 msgid "The line rises on its own. Drag the net to push driftwood and ice away from the bobber. They come fast and slow, from every angle, and the dark heavy ones take a harder shove."
 msgstr "Senarnya naik sendiri. Seret jaring untuk mendorong kayu hanyut dan es menjauh dari pelampung. Mereka datang cepat dan lambat, dari segala arah, dan yang gelap dan berat perlu dorongan lebih kuat."
@@ -4711,6 +4764,9 @@ msgstr "Penduduk setempat menjauh darinya. Sinoi tidak."
 #. data/fight_modes.json: deep_drop.hint
 msgid "The lure sinks. Slide your finger left and right to steer it around the fish and jellies coming up. The deeper without a bump, the better."
 msgstr "Umpan tenggelam. Geser jari ke kiri dan kanan untuk menghindarkannya dari ikan dan ubur-ubur yang naik. Makin dalam tanpa tabrakan, makin baik."
+
+msgid "The merchants have heard: his hearts are gone."
+msgstr "Para pedagang sudah mendengarnya: rasa suka mereka hilang."
 
 msgid "The merchants take him for free, with their escort, and road inns cost half."
 msgstr "Para pedagang membawanya gratis dengan pengawal mereka, dan penginapan pinggir jalan setengah harga."
@@ -4952,6 +5008,21 @@ msgstr "Terlalu lambat! Tahan kotak atas untuk menambah kecepatan."
 
 msgid "Too tired! It slipped off"
 msgstr "Terlalu capek! Ikannya lepas"
+
+#, c-format
+msgid "Took %s from his purse."
+msgstr "Mengambil %s dari dompetnya."
+
+#, c-format
+msgid "Took %s he stored with Forway."
+msgstr "Mengambil %s yang dia simpan di Forway."
+
+#, c-format
+msgid "Took his %s."
+msgstr "Mengambil %s miliknya."
+
+msgid "Took his Egua."
+msgstr "Mengambil Egua miliknya."
 
 msgid "Toss it"
 msgstr "Buang"
@@ -5200,6 +5271,9 @@ msgstr "Apa yang terjadi selanjutnya"
 msgid "What Sinoi sleeps in on the road. Move one down to buy it; a better camp means more energy in the morning. Move one of yours up to sell it back for half."
 msgstr "Tempat Sinoi tidur di jalan. Pindahkan satu ke bawah untuk membelinya; kemah yang lebih baik berarti lebih banyak energi di pagi hari. Pindahkan satu milikmu ke atas untuk menjualnya kembali setengah harga."
 
+msgid "What they took covered it. His badge is clear, but Forway won't lend to him again."
+msgstr "Yang mereka ambil sudah melunasinya. Lencananya bersih, tetapi Forway tidak akan meminjaminya lagi."
+
 #, c-format
 msgid "What you store grows %s a day, and bandits can't take it. Taking it out takes %d days while the embassy writes to Forway."
 msgstr "Yang kamu simpan bertambah %s sehari, dan bandit tidak bisa mengambilnya. Menariknya butuh %d hari selagi kedutaan menyurati Forway."
@@ -5408,6 +5482,9 @@ msgstr "Ranselmu"
 
 msgid "Your backpack is empty. Go fishing and come back with something for it."
 msgstr "Ranselmu kosong. Pergi memancing dan bawakan sesuatu untuknya."
+
+msgid "Your badge is flagged."
+msgstr "Lencanamu ditandai."
 
 msgid "Your own save is back."
 msgstr "Simpananmu sendiri sudah kembali."

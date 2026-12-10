@@ -89,6 +89,9 @@ msgstr "سمكة طبّال من المياه العميقة تصعق ما تص�
 msgid "A flock of pink Winga circles overhead. They're beautiful, and they don't like visitors."
 msgstr "سرب من الوينغا الوردية يحوم فوقه. إنها جميلة، ولا تحب الزوار."
 
+msgid "A Forway notice"
+msgstr "إشعار من فورواي"
+
 #. data/road_events.json: forway_patrol.title (an event on the road; kid friendly, plain words)
 msgid "A Forway patrol"
 msgstr "دورية من فورواي"
@@ -188,6 +191,9 @@ msgstr "الإيغوا الجديدة تأخذ القديمة جزءًا من ا
 
 msgid "A night at the road inn."
 msgstr "ليلة في نُزُل الطريق."
+
+msgid "A night before Forway calls in the debt"
+msgstr "ليلة قبل أن تطالب فورواي بالدين"
 
 msgid "A night before Steen withdrawal"
 msgstr "ليلة قبل انسحاب الستين"
@@ -383,6 +389,9 @@ msgstr "سحب وايت راوندي نفسه إلى الشاطئ، قادمًا
 
 msgid "A White Roundie is on the shore!"
 msgstr "وايت راوندي على الشاطئ!"
+
+msgid "A Winga brings a blue envelope with Forway's black seal: you're behind on your loan."
+msgstr "وينغا تحمل ظرفًا أزرق بختم فورواي الأسود: تأخرت في سداد قرضك."
 
 #. data/road_events.json: wozen_pack.title (an event on the road; kid friendly, plain words)
 msgid "A Wozen pack"
@@ -972,6 +981,9 @@ msgstr "سلسلة!"
 
 msgid "Communicable"
 msgstr "يمكن مراسلته"
+
+msgid "Contract fulfilled"
+msgstr "تم الوفاء بالعقد"
 
 msgid "Copied"
 msgstr "نُسخ"
@@ -1873,11 +1885,24 @@ msgstr "فورداي"
 msgid "Forway"
 msgstr "فورواي"
 
+#, c-format
+msgid "Forway called in your debt. The interest has stopped, but until it's paid, %d%% of everything you sell or hand in goes to Forway, and this embassy only takes payments."
+msgstr "طالبت فورواي بدينك. توقفت الفائدة، لكن حتى يُسدَّد، تذهب %d%% من كل ما تبيعه أو تسلّمه إلى فورواي، ولا تقبل هذه السفارة إلا الدفعات."
+
+msgid "Forway called in your last loan. Your badge is clear, but Forway won't lend to you again."
+msgstr "طالبت فورواي بقرضك الأخير. شارتك نظيفة، لكن فورواي لن تقرضك مرة أخرى."
+
+msgid "Forway calls in the debt"
+msgstr "فورواي تطالب بالدين"
+
 msgid "Forway embassy"
 msgstr "سفارة فورواي"
 
 msgid "Forway embassy: closed on Forrday"
 msgstr "سفارة فورواي: مغلقة يوم فورداي"
+
+msgid "Forway guards found Sinoi. His badge is flagged, and the guilds have been told."
+msgstr "عثر حراس فورواي على سينوي. شارته موسومة، وأُبلغت النقابات."
 
 #. data/road_events.json: forway_patrol.text (an event on the road; kid friendly, plain words)
 msgid "Forway guards stop Sinoi and ask to see his badge. It takes a long time."
@@ -1896,6 +1921,10 @@ msgstr "تأخذ فورواي %d%% من كل بيعة حتى يُسدَّد ال
 
 msgid "Forway's cut"
 msgstr "حصة فورواي"
+
+#, c-format
+msgid "Forway's notice: pay something within %d days, and before you owe %s, or Forway calls the debt in."
+msgstr "إشعار فورواي: ادفع شيئًا خلال %d يومًا، وقبل أن يبلغ دينك %s، وإلا طالبت فورواي بالدين."
 
 #. data/junk.json: junk_soggy_forway_and_you.lore (a line about it)
 msgid "Forway's weekly journal, too soggy to read."
@@ -3507,6 +3536,10 @@ msgstr "سدّد دين مرابي القروض."
 msgid "Pay it all: %s"
 msgstr "سدّد كله: %s"
 
+#, c-format
+msgid "Pay something within %d days, or Forway calls the debt in."
+msgstr "ادفع شيئًا خلال %d يومًا، وإلا طالبت فورواي بالدين."
+
 msgid "Pay the fee and fish here until your energy runs out."
 msgstr "ادفع الرسم واصطد هنا حتى تنفد طاقتك."
 
@@ -4139,6 +4172,26 @@ msgstr "القسم %d/%d: %s"
 msgid "Seen around %s. Not caught yet."
 msgstr "شوهدت حول %s. لم تُصطد بعد."
 
+#, c-format
+msgid "Seized %d of his belongings."
+msgid_plural "Seized %d of his belongings."
+msgstr[0] "صودر %d من أغراضه."
+msgstr[1] "صودر غرض واحد (%d) من أغراضه."
+msgstr[2] "صودر غرضان (%d) من أغراضه."
+msgstr[3] "صودرت %d من أغراضه."
+msgstr[4] "صودر %d من أغراضه."
+msgstr[5] "صودر %d من أغراضه."
+
+#, c-format
+msgid "Seized %d trinket."
+msgid_plural "Seized %d trinkets."
+msgstr[0] "صودرت %d حلية."
+msgstr[1] "صودرت حلية واحدة (%d)."
+msgstr[2] "صودرت حليتان (%d)."
+msgstr[3] "صودرت %d حلي."
+msgstr[4] "صودرت %d حلية."
+msgstr[5] "صودرت %d حلية."
+
 msgid "Sell"
 msgstr "بِع"
 
@@ -4224,6 +4277,9 @@ msgstr "كان’لازم’أضل’بالفرشة’"
 
 msgid "Sinoi"
 msgstr "سينوي"
+
+msgid "Sinoi borrowed 200 pearls from Forway 29 days ago and never paid. One more night and the guards come for his belongings."
+msgstr "اقترض سينوي 200 بيرل من فورواي قبل 29 يومًا ولم يدفع شيئًا. ليلة أخرى ويأتي الحراس لأخذ أغراضه."
 
 msgid "Sinoi can't write, so he draws a plea and sends it by Winga mail, from any Forway embassy. The farther the shark, the longer the answer takes. The sharks are patient at first, but each time they say yes the debt goes up more, and they say yes less often."
 msgstr "سينوي لا يعرف الكتابة، فيرسم رجاءً ويرسله ببريد وينغا من أي سفارة لفورواي. كلما بعُد المرابي تأخر الرد. المرابون صبورون في البداية، لكن كلما قالوا نعم زاد الدين أكثر، وقلّ قولهم نعم."
@@ -4577,6 +4633,10 @@ msgstr "وجّه القارب عبره!"
 msgid "Still ahead. More Fish sense lets Sinoi feel the weather further ahead."
 msgstr "ما زال بعيدًا. كلما قويت حاسة الصيد أحسّ سينوي بالطقس أبعد."
 
+#, c-format
+msgid "Still owed: %s. No more interest, but Forway takes %d%% of every sale."
+msgstr "المتبقي: %s. لا مزيد من الفائدة، لكن فورواي تأخذ %d%% من كل بيعة."
+
 msgid "stone buyers here"
 msgstr "هنا مشترو أحجار"
 
@@ -4916,6 +4976,9 @@ msgstr "المركب المشترك للمملكة: الأجرة العادية.
 msgid "The kingdom's Shared Wagon: the plain fare, and he sleeps where it stops."
 msgstr "العربة المشتركة للمملكة: الأجرة العادية، وينام حيث تتوقف."
 
+msgid "The last pearl is paid. His badge is clear and the embassies serve him again, but Forway won't lend to him again."
+msgstr "سُدّد آخر بيرل. شارته نظيفة والسفارات تخدمه من جديد، لكن فورواي لن تقرضه مرة أخرى."
+
 #. data/fight_modes.json: line_guard.hint
 msgid "The line rises on its own. Drag the net to push driftwood and ice away from the bobber. They come fast and slow, from every angle, and the dark heavy ones take a harder shove."
 msgstr "يرتفع الخيط وحده. اسحب الشبكة لتبعد الأخشاب الطافية والجليد عن العوّامة. تأتي سريعة وبطيئة، ومن كل الزوايا، والثقيلة الداكنة تحتاج دفعة أقوى."
@@ -4941,6 +5004,9 @@ msgstr "أهل المكان يبتعدون عنه. أما سينوي فلا."
 #. data/fight_modes.json: deep_drop.hint
 msgid "The lure sinks. Slide your finger left and right to steer it around the fish and jellies coming up. The deeper without a bump, the better."
 msgstr "الطُّعم يغوص. حرّك إصبعك يمينًا ويسارًا لتوجيهه حول الأسماك وقناديل البحر الصاعدة. كلما غاص أعمق بلا اصطدام كان أفضل."
+
+msgid "The merchants have heard: his hearts are gone."
+msgstr "سمع التجار بالأمر: ذهبت كل مودّته عندهم."
 
 msgid "The merchants take him for free, with their escort, and road inns cost half."
 msgstr "يأخذه التجار مجانًا مع حراسهم، ونُزُل الطريق بنصف السعر."
@@ -5187,6 +5253,21 @@ msgstr "بطيء جدًا! اضغط مطولًا على المربع العلو�
 
 msgid "Too tired! It slipped off"
 msgstr "متعب جدًا! أفلتت"
+
+#, c-format
+msgid "Took %s from his purse."
+msgstr "أُخذ %s من محفظته."
+
+#, c-format
+msgid "Took %s he stored with Forway."
+msgstr "أُخذ %s مما أودعه لدى فورواي."
+
+#, c-format
+msgid "Took his %s."
+msgstr "أُخذ منه %s."
+
+msgid "Took his Egua."
+msgstr "أُخذت منه الإيغوا."
 
 msgid "Toss it"
 msgstr "ارمه"
@@ -5440,6 +5521,9 @@ msgstr "ماذا يحدث بعد ذلك"
 msgid "What Sinoi sleeps in on the road. Move one down to buy it; a better camp means more energy in the morning. Move one of yours up to sell it back for half."
 msgstr "ما ينام فيه سينوي على الطريق. اسحب واحدًا إلى الأسفل لتشتريه؛ المخيّم الأفضل يعني طاقة أكثر في الصباح. اسحب واحدًا من مخيّماتك إلى الأعلى لتبيعه بنصف السعر."
 
+msgid "What they took covered it. His badge is clear, but Forway won't lend to him again."
+msgstr "ما أخذوه غطّى الدين. شارته نظيفة، لكن فورواي لن تقرضه مرة أخرى."
+
 #, c-format
 msgid "What you store grows %s a day, and bandits can't take it. Taking it out takes %d days while the embassy writes to Forway."
 msgstr "ما تودِعه يزيد %s كل يوم، ولا يستطيع اللصوص أخذه. السحب يستغرق %d أيام ريثما تراسل السفارة فورواي."
@@ -5658,6 +5742,9 @@ msgstr "حقيبة ظهرك"
 
 msgid "Your backpack is empty. Go fishing and come back with something for it."
 msgstr "حقيبتك فارغة. اذهب للصيد وعُد بشيء له."
+
+msgid "Your badge is flagged."
+msgstr "شارتك موسومة."
 
 msgid "Your own save is back."
 msgstr "عاد حفظك."

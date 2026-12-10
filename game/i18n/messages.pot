@@ -104,6 +104,10 @@ msgstr ""
 msgid "A flock of pink Winga circles overhead. They're beautiful, and they don't like visitors."
 msgstr ""
 
+#: scripts/play_map.gd
+msgid "A Forway notice"
+msgstr ""
+
 #. data/road_events.json: forway_patrol.title (an event on the road; kid friendly, plain words)
 msgid "A Forway patrol"
 msgstr ""
@@ -206,6 +210,10 @@ msgstr ""
 
 #: scripts/journey_screen.gd
 msgid "A night at the road inn."
+msgstr ""
+
+#: scripts/debug_saves.gd
+msgid "A night before Forway calls in the debt"
 msgstr ""
 
 #: scripts/debug_saves.gd
@@ -421,6 +429,10 @@ msgstr ""
 
 #: scripts/play_map.gd
 msgid "A White Roundie is on the shore!"
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "A Winga brings a blue envelope with Forway's black seal: you're behind on your loan."
 msgstr ""
 
 #. data/road_events.json: wozen_pack.title (an event on the road; kid friendly, plain words)
@@ -1124,6 +1136,10 @@ msgstr ""
 
 #: scripts/ui/shark_status.gd
 msgid "Communicable"
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Contract fulfilled"
 msgstr ""
 
 #: scripts/land_test.gd
@@ -2088,6 +2104,19 @@ msgid "Forway"
 msgstr ""
 
 #: scripts/embassy_screen.gd
+#, c-format
+msgid "Forway called in your debt. The interest has stopped, but until it's paid, %d%% of everything you sell or hand in goes to Forway, and this embassy only takes payments."
+msgstr ""
+
+#: scripts/embassy_screen.gd
+msgid "Forway called in your last loan. Your badge is clear, but Forway won't lend to you again."
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Forway calls in the debt"
+msgstr ""
+
+#: scripts/embassy_screen.gd
 #: scripts/play_map.gd
 #: scripts/ui/explainers.gd
 msgid "Forway embassy"
@@ -2095,6 +2124,10 @@ msgstr ""
 
 #: scripts/play_map.gd
 msgid "Forway embassy: closed on Forrday"
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Forway guards found Sinoi. His badge is flagged, and the guilds have been told."
 msgstr ""
 
 #. data/road_events.json: forway_patrol.text (an event on the road; kid friendly, plain words)
@@ -2117,6 +2150,12 @@ msgstr ""
 
 #: scripts/ui/explainers.gd
 msgid "Forway's cut"
+msgstr ""
+
+#: scripts/embassy_screen.gd
+#: scripts/play_map.gd
+#, c-format
+msgid "Forway's notice: pay something within %d days, and before you owe %s, or Forway calls the debt in."
 msgstr ""
 
 #. data/junk.json: junk_soggy_forway_and_you.lore (a line about it)
@@ -3773,6 +3812,7 @@ msgstr ""
 
 #: scripts/fight/modes/beat_notes.gd
 #: scripts/fish_test.gd
+#: scripts/play_map.gd
 #: scripts/touch_test.gd
 #: scripts/ui/explain_dialog.gd
 msgid "OK"
@@ -4012,6 +4052,11 @@ msgstr ""
 #: scripts/shark_screen.gd
 #, c-format
 msgid "Pay it all: %s"
+msgstr ""
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Pay something within %d days, or Forway calls the debt in."
 msgstr ""
 
 #: scripts/ui/explainers.gd
@@ -4757,6 +4802,20 @@ msgstr ""
 msgid "Seen around %s. Not caught yet."
 msgstr ""
 
+#: scripts/play_map.gd
+#, c-format
+msgid "Seized %d of his belongings."
+msgid_plural "Seized %d of his belongings."
+msgstr[0] ""
+msgstr[1] ""
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Seized %d trinket."
+msgid_plural "Seized %d trinkets."
+msgstr[0] ""
+msgstr[1] ""
+
 #: scripts/market_screen.gd
 msgid "Sell"
 msgstr ""
@@ -4856,6 +4915,10 @@ msgstr ""
 
 #: scripts/sinoi_screen.gd
 msgid "Sinoi"
+msgstr ""
+
+#: scripts/debug_saves.gd
+msgid "Sinoi borrowed 200 pearls from Forway 29 days ago and never paid. One more night and the guards come for his belongings."
 msgstr ""
 
 #: scripts/ui/explainers.gd
@@ -5280,6 +5343,11 @@ msgstr ""
 msgid "Still ahead. More Fish sense lets Sinoi feel the weather further ahead."
 msgstr ""
 
+#: scripts/play_map.gd
+#, c-format
+msgid "Still owed: %s. No more interest, but Forway takes %d%% of every sale."
+msgstr ""
+
 #: scripts/market_screen.gd
 msgid "stone buyers here"
 msgstr ""
@@ -5677,6 +5745,10 @@ msgstr ""
 msgid "The kingdom's Shared Wagon: the plain fare, and he sleeps where it stops."
 msgstr ""
 
+#: scripts/play_map.gd
+msgid "The last pearl is paid. His badge is clear and the embassies serve him again, but Forway won't lend to him again."
+msgstr ""
+
 #. data/fight_modes.json: line_guard.hint
 msgid "The line rises on its own. Drag the net to push driftwood and ice away from the bobber. They come fast and slow, from every angle, and the dark heavy ones take a harder shove."
 msgstr ""
@@ -5708,6 +5780,10 @@ msgstr ""
 
 #. data/fight_modes.json: deep_drop.hint
 msgid "The lure sinks. Slide your finger left and right to steer it around the fish and jellies coming up. The deeper without a bump, the better."
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "The merchants have heard: his hearts are gone."
 msgstr ""
 
 #: scripts/play_map.gd
@@ -6009,6 +6085,25 @@ msgstr ""
 msgid "Too tired! It slipped off"
 msgstr ""
 
+#: scripts/play_map.gd
+#, c-format
+msgid "Took %s from his purse."
+msgstr ""
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Took %s he stored with Forway."
+msgstr ""
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Took his %s."
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Took his Egua."
+msgstr ""
+
 #: scripts/trip_screen.gd
 msgid "Toss it"
 msgstr ""
@@ -6294,6 +6389,10 @@ msgstr ""
 msgid "What Sinoi sleeps in on the road. Move one down to buy it; a better camp means more energy in the morning. Move one of yours up to sell it back for half."
 msgstr ""
 
+#: scripts/play_map.gd
+msgid "What they took covered it. His badge is clear, but Forway won't lend to him again."
+msgstr ""
+
 #: scripts/embassy_screen.gd
 #, c-format
 msgid "What you store grows %s a day, and bandits can't take it. Taking it out takes %d days while the embassy writes to Forway."
@@ -6546,6 +6645,11 @@ msgstr ""
 
 #: scripts/roundie_screen.gd
 msgid "Your backpack is empty. Go fishing and come back with something for it."
+msgstr ""
+
+#: scripts/embassy_screen.gd
+#: scripts/play_map.gd
+msgid "Your badge is flagged."
 msgstr ""
 
 #: scripts/debug_menu.gd

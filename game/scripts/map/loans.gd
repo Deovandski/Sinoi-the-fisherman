@@ -79,14 +79,15 @@ static func forway_owed(save: Dictionary) -> int:
 
 
 static func can_borrow_forway(save: Dictionary) -> bool:
-	return forway_owed(save) == 0
+	return forway_owed(save) == 0 and not ForwayDebt.refuses_loans(save)
 
 
 static func borrow_forway(save: Dictionary, amount: int) -> bool:
 	if not can_borrow_forway(save) or not forway_amounts().has(amount):
 		return false
 	save.pearls = int(save.get("pearls", 0)) + amount
-	loans(save).forway = {"owed": float(amount), "since_day": int(save.play.get("day", 1))}
+	var day := int(save.play.get("day", 1))
+	loans(save).forway = {"owed": float(amount), "since_day": day, "borrowed": float(amount), "last_paid": day}
 	return true
 
 
@@ -107,8 +108,12 @@ static func _reduce_forway(save: Dictionary, pearls: int) -> void:
 	var f: Dictionary = loans(save).forway
 	f.paid = int(f.get("paid", 0)) + mini(pearls, ceili(float(f.get("owed", 0.0))))
 	f.owed = maxf(float(f.get("owed", 0.0)) - pearls, 0.0)
+	if pearls > 0:
+		ForwayDebt.paid(save)   # the clock starts again (issue #327)
 	if f.owed < 0.5:
+		var was_default := ForwayDebt.in_default(save)
 		loans(save).forway = {}
+		ForwayDebt.paid_off(save, was_default)
 
 
 ## What he has paid Forway on this loan so far, at the embassy and through
@@ -117,8 +122,11 @@ static func forway_paid(save: Dictionary) -> int:
 	return int(loans(save).forway.get("paid", 0))
 
 
-## The share of money coming in that Forway takes while he owes it (0.7).
-static func garnish_share() -> float:
+## The share of money coming in that Forway takes while he owes it (0.7;
+## 0.9 once it has called the debt in, issue #327).
+static func garnish_share(save := {}) -> float:
+	if not save.is_empty() and ForwayDebt.in_default(save):
+		return float(ForwayDebt.rules().get("garnish", 0.9))
 	return float(config().get("forway", {}).get("garnish", 0.7))
 
 
@@ -129,7 +137,7 @@ static func garnish(save: Dictionary, earned: int) -> Dictionary:
 	var owed := forway_owed(save)
 	if owed <= 0 or earned <= 0:
 		return {"kept": earned, "forway": 0}
-	var share := mini(owed, roundi(earned * garnish_share()))
+	var share := mini(owed, roundi(earned * garnish_share(save)))
 	_reduce_forway(save, share)
 	return {"kept": earned - share, "forway": share}
 
@@ -552,7 +560,8 @@ static func borrow_to_pay(save: Dictionary) -> int:
 		return 0
 	var amount := threat_short(save)
 	save.pearls = int(save.get("pearls", 0)) + amount
-	loans(save).forway = {"owed": float(amount), "since_day": int(save.play.get("day", 1)), "to_pay_sharks": true}
+	var day := int(save.play.get("day", 1))
+	loans(save).forway = {"owed": float(amount), "since_day": day, "borrowed": float(amount), "last_paid": day, "to_pay_sharks": true}
 	return amount
 
 
@@ -565,8 +574,11 @@ static func borrow_to_pay(save: Dictionary) -> int:
 static func overnight(save: Dictionary, roll := -1.0) -> String:
 	var l := loans(save)
 	var f: Dictionary = l.forway
-	if not f.is_empty():
+	# The interest stops once Forway calls the debt in (issue #327).
+	if not f.is_empty() and not ForwayDebt.in_default(save):
 		f.owed = float(f.owed) * (1.0 + forway_rate(save))
+	# Behind on it: a warning, then Forway calls it in (issue #327).
+	ForwayDebt.check(save)
 	for region in l.sharks:
 		var loan: Dictionary = l.sharks[region]
 		loan.owed = float(loan.owed) * (1.0 + shark_rate(save, str(region)))
