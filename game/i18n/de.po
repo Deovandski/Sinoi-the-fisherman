@@ -470,6 +470,10 @@ msgstr "In %s"
 msgid "At Freeish, three days before the festival starts there."
 msgstr "In Freeish, drei Tage bevor dort das Fest beginnt."
 
+#, c-format
+msgid "At most %d frames a second. Uses less battery, looks the same."
+msgstr "Höchstens %d Bilder pro Sekunde. Spart Akku, sieht gleich aus."
+
 msgid "at night"
 msgstr "nachts"
 
@@ -553,6 +557,9 @@ msgstr "Tauschhandel mit einem Cruro"
 
 msgid "Bartering"
 msgstr "Feilschen"
+
+msgid "Battery saver"
+msgstr "Akkusparmodus"
 
 #. data/fight_modes.json: beat_notes.name
 msgid "Beat Notes"
@@ -2787,6 +2794,9 @@ msgstr "Alter Hase"
 #. data/roundies.json: old_sigil.name
 msgid "Old sigil"
 msgstr "Altes Siegel"
+
+msgid "On"
+msgstr "An"
 
 msgid "On foot, he stays two nights here."
 msgstr "Zu Fuß bleibt er hier zwei Nächte."

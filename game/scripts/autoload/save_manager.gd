@@ -17,7 +17,7 @@ signal changed
 signal message(text: String)
 
 const FORMAT := "sinoi-save"
-const VERSION := 43
+const VERSION := 44
 ## Imports only (the game's own save has no limit). 32 MB is about 200,000
 ## catches, far beyond any real game, and still keeps a wrong file (a video,
 ## say) from being read in whole (issue #134; it was 1 MB).
@@ -30,6 +30,8 @@ var _web_callback = null  # Keeps the JavaScript callback alive while the picker
 
 
 func _ready() -> void:
+	# Battery saver (issue #451): the frame cap follows every save that loads.
+	changed.connect(func() -> void: BatterySaver.apply(data.get("settings", {})))
 	load_local()
 
 
@@ -58,6 +60,8 @@ static func default_data() -> Dictionary:
 			# The game's language (issue #212): "" follows the device, or a
 			# code from Languages.LIST.
 			"language": "",
+			# Battery saver (issue #451): at most 60 frames a second. Off by default.
+			"battery_saver": false,
 		},
 		# Where Sinoi is on the world map (a place id in data/places.json).
 		"location": Travel.start(),

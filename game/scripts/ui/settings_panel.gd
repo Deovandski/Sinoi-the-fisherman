@@ -1,7 +1,7 @@
 class_name SettingsPanel
 extends OverlayPanel
 ## Settings (issue #91): the Music and Sound effects volumes, as sliders
-## from 0 (off) to 100%. Opened by the gear (SettingsGear). Changes are heard
+## from 0 (off) to 100%, the language and the Battery saver (issue #451). Opened by the gear (SettingsGear). Changes are heard
 ## at once and saved when a slider is let go and when the panel closes.
 ## Tap outside the panel, or Done, to close.
 ##
@@ -18,6 +18,7 @@ func build() -> void:
 	box.add_child(_slider_row(tr("Music"), "music_volume", ""))
 	box.add_child(_slider_row(tr("Sound effects"), "sounds_volume", "coin"))
 	box.add_child(_language_row())
+	box.add_child(_battery_row())
 	var done := Button.new()
 	done.text = tr("Done")
 	done.pressed.connect(close)
@@ -93,6 +94,34 @@ func _language_row() -> VBoxContainer:
 	ask.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	col.add_child(ask)
 	return col
+
+
+## Battery saver (issue #451): off by default; on, the game draws at most
+## 60 frames a second. The button says which, and pressing it switches.
+func _battery_row() -> VBoxContainer:
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 1)
+	var head := HBoxContainer.new()
+	var title := label(tr("Battery saver"), 8, Color("eef6fa"))
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(title)
+	var flip := FitButton.new("", 7)
+	flip.toggle_mode = true
+	flip.button_pressed = BatterySaver.is_on(_settings())
+	flip.text = _on_off(flip.button_pressed)
+	flip.toggled.connect(func(on: bool):
+		_settings()["battery_saver"] = on
+		flip.text = _on_off(on)
+		BatterySaver.apply(_settings())
+		_save())
+	head.add_child(flip)
+	col.add_child(head)
+	col.add_child(label(tr("At most %d frames a second. Uses less battery, looks the same.") % BatterySaver.FPS, 7, Color("9fc3d6"), true))
+	return col
+
+
+func _on_off(on: bool) -> String:
+	return tr("On") if on else tr("Off")
 
 
 func _percent(v: float) -> String:

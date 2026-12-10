@@ -470,6 +470,10 @@ msgstr "%s में"
 msgid "At Freeish, three days before the festival starts there."
 msgstr "फ़्रीइश में, वहाँ मेला शुरू होने से तीन दिन पहले।"
 
+#, c-format
+msgid "At most %d frames a second. Uses less battery, looks the same."
+msgstr "हर सेकंड ज़्यादा से ज़्यादा %d फ़्रेम। बैटरी कम खर्च होती है, दिखता वैसा ही है।"
+
 msgid "at night"
 msgstr "रात में"
 
@@ -553,6 +557,9 @@ msgstr "क्रूरो से अदला-बदली"
 
 msgid "Bartering"
 msgstr "मोल-भाव"
+
+msgid "Battery saver"
+msgstr "बैटरी सेवर"
 
 #. data/fight_modes.json: beat_notes.name
 msgid "Beat Notes"
@@ -2787,6 +2794,9 @@ msgstr "पुराना उस्ताद"
 #. data/roundies.json: old_sigil.name
 msgid "Old sigil"
 msgstr "पुरानी मुहर"
+
+msgid "On"
+msgstr "चालू"
 
 msgid "On foot, he stays two nights here."
 msgstr "पैदल होने से वह यहाँ दो रातें रुकता है।"

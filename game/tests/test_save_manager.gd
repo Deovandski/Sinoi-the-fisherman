@@ -142,6 +142,7 @@ func _init() -> void:
 	other.free()
 	reloaded.free()
 	_steen_habit()
+	_battery_saver()
 
 	if _failures == 0:
 		print("All SaveManager tests passed.")
@@ -157,6 +158,34 @@ func _steen_habit() -> void:
 	_check(v43.apply_json('{"format": "sinoi-save", "version": 43, "pearls": 5, "play": {"steen": {"sticks": 2, "without": 5}}}').ok and Steen.sticks(v43.data) == 2 and Steen.without(v43.data) == 5, "the Steen habit is kept")
 	v42.free()
 	v43.free()
+
+
+## Version 44 (issue #451): the Battery saver switch, off by default, and the
+## frame cap follows the save that loads.
+func _battery_saver() -> void:
+	var fresh := SaveManagerScript.default_data()
+	_check(not BatterySaver.is_on(fresh.settings), "a new game has the battery saver off")
+	BatterySaver.apply(fresh.settings)
+	_check(Engine.max_fps == 0, "off: no frame cap")
+	BatterySaver.apply({"battery_saver": true})
+	_check(Engine.max_fps == BatterySaver.FPS, "on: at most %d frames a second" % BatterySaver.FPS)
+	var v43: Node = SaveManagerScript.new()
+	_check(SaveManagerScript.VERSION >= 44 and v43.apply_json('{"format": "sinoi-save", "version": 43, "pearls": 5, "settings": {"music_volume": 0.5}}').ok and not BatterySaver.is_on(v43.data.settings), "an older save gets it off")
+	v43.free()
+	# A save with it on turns the cap on when the game starts.
+	var file := FileAccess.open("user://test_battery_save.json", FileAccess.WRITE)
+	file.store_string('{"format": "sinoi-save", "version": %d, "pearls": 5, "settings": {"battery_saver": true}}' % SaveManagerScript.VERSION)
+	file.close()
+	Engine.max_fps = 0
+	var starting: Node = SaveManagerScript.new()
+	starting.save_path = "user://test_battery_save.json"
+	starting._ready()
+	_check(Engine.max_fps == BatterySaver.FPS, "the game starts capped when the save has it on")
+	starting.data = SaveManagerScript.default_data()
+	starting.changed.emit()
+	_check(Engine.max_fps == 0, "loading a save with it off lifts the cap")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(starting.save_path))
+	starting.free()
 
 
 func _check(condition: bool, label: String) -> void:
