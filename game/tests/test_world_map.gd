@@ -240,11 +240,14 @@ func _test_paths() -> void:
 	_check(Travel.path("Sanbi", "Nowhere").is_empty(), "no path where there's no road")
 
 
-## Places are drawn at the foot of their town's drawing (issue #460): 5 px of
-## the 360 px map below the lore map's point, which places.json keeps.
+## Places are drawn at the foot of their town's drawing (issue #460): where
+## Deo marked it ('foot' in places.json, pixels of the 720 x 360 map), or 5 px
+## below the lore map's point, which places.json keeps.
 func _test_points_lower() -> void:
 	var f := Travel.place("Forway")
-	_check(Travel.point("Forway").is_equal_approx(Vector2(float(f.x), float(f.y) + 5.0 / 360.0)), "a place is drawn 5 px of the 360 px map below its point")
+	_check(Travel.point("Forway").is_equal_approx(Vector2(float(f.x) + 1.5 / 720.0, float(f.y) + 15.0 / 360.0)), "Forway is drawn where Deo marked it, at the foot of its tower")
+	var w := Travel.place("Waterfall")
+	_check(not w.has("foot") and Travel.point("Waterfall").is_equal_approx(Vector2(float(w.x), float(w.y) + 5.0 / 360.0)), "a place he didn't mark is drawn 5 px of the 360 px map below its point")
 	var map := MapView.new()
 	_check(map.map_pos("Forway").is_equal_approx((Travel.point("Forway") * map.map_size()).round()), "the map draws it there")
 	map.free()
