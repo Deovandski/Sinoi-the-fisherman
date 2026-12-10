@@ -172,6 +172,18 @@ def piece_support() -> str:
     ])
 
 
+def piece_soundtrack() -> str:
+    """The home page's Soundtrack buttons (issue #421): Deovandski's playlists, from credits.json, which the game's
+    Settings opens too."""
+    links = credits()["links"]
+    return "\n".join([
+        '<div class="actions">',
+        f'  <a class="btn" href="{html.escape(links["soundtrack_youtube"])}">Listen on YouTube</a>',
+        f'  <a class="btn" href="{html.escape(links["soundtrack_suno"])}">Listen on Suno</a>',
+        "</div>",
+    ])
+
+
 def inline(text: str) -> str:
     """**bold**, `code` and [links](url) in one line of Markdown, HTML-escaped."""
     parts = re.split(r"(`[^`]+`)", text)
@@ -400,6 +412,7 @@ def piece_tech_specs() -> str:
 
 
 PIECES = {"loader": piece_loader, "header": piece_header, "footer": piece_footer, "install-app": piece_install_app, "support": piece_support,
+          "soundtrack": piece_soundtrack,
           "privacy": piece_privacy, "ai": piece_ai, "description": piece_description, "hero": piece_hero, "screens": piece_screens,
           "history": piece_history, "tech-specs": piece_tech_specs, "field-guide": field_guide.piece, "languages": None}
 # The languages piece counts translated text on the pages as written, so it goes in a second pass.

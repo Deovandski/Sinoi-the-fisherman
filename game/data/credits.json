@@ -9,7 +9,8 @@
 		"'links': 'github' and 'website' are the game's own repository and website (issue #96; since issue #331 the website is linked from Support us, not the home screen).",
 		"'support_screen' holds Deovandski's own words for the game's Support us screen (issue #96, 2026-12-03): 'series' under the series art (links 'series' and 'amazon'), shown first, then 'website' under the game's menu art (link 'website'; issue #331), then 'maker' under his photo (links 'deovandski' and 'wizard_deo'; order from issue #104).",
 		"'links.ai' is the website's AI disclosure page (from AI-DISCLOSURE.md), the website's AI disclosure page (the game linked it from its home screen until issue #331).",
-		"'links.languages' is the issue where players ask for another language, opened by Want a language added? under Settings' language list (issue #28)."
+		"'links.languages' is the issue where players ask for another language, opened by Want a language added? under Settings' language list (issue #28).",
+		"'links.soundtrack_youtube' and 'links.soundtrack_suno' are Deovandski's playlists of the whole soundtrack (issue #421): Settings › The soundtrack in the game, and the home page's Soundtrack section."
 	],
 	"name": "Sinoi the Fisherman",
 	"tagline": "An active, touch-first pixel-art fishing game set in the world of #HusbandOutWorld.",
@@ -24,7 +25,9 @@
 		"deovandski": "https://deovandski.com/",
 		"wizard_deo": "https://www.wizarddeosolutions.com/",
 		"ai": "https://deovandski.github.io/Sinoi-the-fisherman/ai.html",
-		"languages": "https://github.com/Deovandski/Sinoi-the-fisherman/issues/2"
+		"languages": "https://github.com/Deovandski/Sinoi-the-fisherman/issues/2",
+		"soundtrack_youtube": "https://www.youtube.com/watch?v=FBWeIY_6ShI&list=PLMhF9cfMYkTg&index=1",
+		"soundtrack_suno": "https://suno.com/playlist/f882f590-86df-425d-b046-31266a01ac11"
 	},
 	"support_screen": {
 		"website": "Sinoi the Fisherman has an official website: technical information, the open-source code, and a detailed AI disclosure of what's AI and what's human art and engineering.",
