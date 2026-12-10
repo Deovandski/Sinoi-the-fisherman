@@ -275,6 +275,13 @@ msgstr "Chuồng ngựa: Egua giá thường. Nuôi một con tốn một bi Pea
 msgid "A storm swell. Hold the bottom box on the way down a wave to dive; let go to fly off the crest. Hold the top box to speed up. Land on the far side's downslope."
 msgstr "Sóng bão. Giữ ô dưới khi xuống sóng để lao xuống; buông tay để bay khỏi đỉnh sóng. Giữ ô trên để tăng tốc. Đáp xuống dốc bên kia."
 
+msgid "A stranger kept his blood contract: Forway holds what he paid back."
+msgstr "Một người lạ đã giữ đúng khế ước máu: Forway giữ số hắn trả lại."
+
+#. data/road_events.json: stranger_loan.title (an event on the road; kid friendly, plain words)
+msgid "A stranger's offer"
+msgstr "Lời đề nghị của người lạ"
+
 #. data/inns.json: pearl.about
 msgid "A straw bed and bread."
 msgstr "Một giường rơm và bánh mì."
@@ -321,6 +328,10 @@ msgstr "Một con sóng dòng chảy tràn vào. Giữ ở đâu cũng được 
 #. data/steen.json: stages.withdrawn.about (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "A week without Steen: fights are far harder, he sleeps badly, and he haggles like a grump."
 msgstr "Một tuần không có Steen: trận đấu khó hơn rất nhiều, ngủ không ngon, và mặc cả như một kẻ cáu kỉnh."
+
+#. data/road_events.json: stranger_loan.text (an event on the road; kid friendly, plain words)
+msgid "A well-dressed stranger asks to borrow some balls for a sure thing. He'll pay it back three times over, he swears, on a contract signed in blood."
+msgstr "Một người lạ ăn mặc chỉnh tề muốn mượn ít bi cho một vụ chắc ăn. Hắn thề sẽ trả gấp ba, bằng một khế ước ký bằng máu."
 
 msgid "A White Roundie hauled itself onto the shore, all the way from Whiteland. It can't speak Vraki, but it eyes your backpack and points its snout at the sea."
 msgstr "Một con White Roundie lết lên bờ, từ tận Whiteland. Nó không biết nói tiếng Vraki, nhưng cứ nhìn ba lô của bạn và chĩa mõm ra biển."
@@ -873,6 +884,14 @@ msgstr "Bờ biển"
 #. data/roundies.json: cocona_shell.name
 msgid "Cocona shell"
 msgstr "Vỏ Cocona"
+
+#, c-format
+msgid "Collect it: %s"
+msgstr "Nhận: %s"
+
+#, c-format
+msgid "Collect what's ready: %s"
+msgstr "Nhận phần đã sẵn sàng: %s"
 
 #, c-format
 msgid "Colour %d"
@@ -2121,6 +2140,10 @@ msgstr "Tôi đã giữ Sinoi khỏi tay bọn cho vay nặng lãi đến tận 
 msgid "Ice Jig"
 msgstr "Câu băng"
 
+#, c-format
+msgid "If he keeps it, collect it at any Forway embassy from %s."
+msgstr "Nếu hắn giữ lời, hãy nhận ở bất kỳ đại sứ quán Forway nào từ %s."
+
 #. data/fish.json: hash_fihi.lore
 msgid "If the Fihi of Lukewarm Lake eat people, the Hash ones eat boats. A bounty for the bold."
 msgstr "Nếu Fihi ở Lukewarm Lake ăn thịt người, thì Fihi Hash ăn cả thuyền. Tiền thưởng cho kẻ gan dạ."
@@ -2182,6 +2205,10 @@ msgstr "Nó thoát rồi"
 #, c-format
 msgid "It grows %d%% a day. %d%% of everything you sell or hand in goes to Forway until it's paid."
 msgstr "Nó tăng %d%% mỗi ngày. Đến khi trả xong, %d%% mọi thứ bạn bán hay nộp sẽ về Forway."
+
+#, c-format
+msgid "It grows %s a day, and bandits can't take it."
+msgstr "Mỗi ngày tăng %s, và bọn cướp không lấy được."
 
 msgid "It gulps the fish down and rumbles happily."
 msgstr "Nó nuốt chửng con cá và gừ gừ vui vẻ."
@@ -2280,6 +2307,10 @@ msgstr "Cứ chơi tiếp bao lâu tùy thích. Chúng tôi thật lòng trân t
 msgid "Keep up!"
 msgstr "Theo kịp!"
 
+#. data/road_events.json: stranger_loan: a choice (a button)
+msgid "Keep walking"
+msgstr "Đi tiếp"
+
 #. data/fight_modes.json: slide_guide.hint
 msgid "Keep your finger on the moving ring. Rest your finger under the box: the touch counts at the cursor just above it."
 msgstr "Giữ ngón tay trên vòng đang di chuyển. Đặt ngón tay dưới ô: chạm được tính ở con trỏ ngay phía trên."
@@ -2353,6 +2384,18 @@ msgstr "Để lại: %s"
 #, c-format
 msgid "Legendary %s"
 msgstr "%s huyền thoại"
+
+#. data/road_events.json: stranger_loan: a choice (a button)
+msgid "Lend him some"
+msgstr "Cho hắn mượn ít"
+
+#, c-format
+msgid "Lent %s on a blood contract."
+msgstr "Đã cho mượn %s theo khế ước máu."
+
+#, c-format
+msgid "Lent %s to a stranger. Due back %s."
+msgstr "Đã cho người lạ mượn %s. Hạn trả %s."
 
 msgid "Less trouble. An escort."
 msgstr "Ít rắc rối hơn. Có hộ tống."
@@ -3476,8 +3519,8 @@ msgid "%s bite more here, as the World Lore tells it."
 msgstr "%s cắn câu nhiều hơn ở đây, như World Lore kể."
 
 #, c-format
-msgid "%s embassy. Forway lends, and pays bounties on Hash fish to keep the waters safe for fishers and hunters."
-msgstr "Đại sứ quán %s. Forway cho vay, và trả tiền thưởng cho cá Hash để giữ vùng nước an toàn cho người câu cá và thợ săn."
+msgid "%s embassy. Forway lends, keeps your balls safe, and pays bounties on Hash fish to keep the waters safe for fishers and hunters."
+msgstr "Đại sứ quán %s. Forway cho vay, giữ bi của bạn an toàn, và trả tiền thưởng cho cá Hash để giữ vùng nước an toàn cho người câu cá và thợ săn."
 
 #, c-format
 msgid "%s gave Sinoi more time."
@@ -3500,6 +3543,10 @@ msgid "%s market"
 msgstr "Chợ %s"
 
 #, c-format
+msgid "%s on its way here: ready %s"
+msgstr "%s đang trên đường tới đây: sẵn sàng %s"
+
+#, c-format
 msgid "%s only"
 msgstr "Chỉ có %s"
 
@@ -3510,6 +3557,10 @@ msgstr "%s từ chối."
 #, c-format
 msgid "%s today"
 msgstr "%s hôm nay"
+
+#, c-format
+msgid "%s waits at the %s embassy."
+msgstr "%s đang chờ ở đại sứ quán %s."
 
 #, c-format
 msgid "%s ×%d: %s"
@@ -3813,6 +3864,9 @@ msgid "Sinoi has Steen for %d day."
 msgid_plural "Sinoi has Steen for %d days."
 msgstr[0] "Sinoi có Steen cho %d ngày."
 
+msgid "Sinoi has too little on him to lend."
+msgstr "Sinoi mang quá ít để cho mượn."
+
 #, c-format
 msgid "Sinoi heads on to %s."
 msgstr "Sinoi đi tiếp đến %s."
@@ -4002,6 +4056,9 @@ msgstr "Đã bán được %s."
 msgid "Sold for %s; Forway took %s."
 msgstr "Đã bán được %s; Forway lấy %s."
 
+msgid "Something is ready to collect at a Forway embassy."
+msgstr "Có thứ đang chờ nhận ở một đại sứ quán Forway."
+
 msgid "Something's biting!"
 msgstr "Có gì đó cắn câu!"
 
@@ -4099,6 +4156,24 @@ msgstr "Còn ở phía trước. Giác quan câu cá càng cao, Sinoi càng cả
 
 msgid "Stopped."
 msgstr "Đã dừng."
+
+#, c-format
+msgid "Store %s"
+msgstr "Gửi %s"
+
+#, c-format
+msgid "Store all: %s"
+msgstr "Gửi tất cả: %s"
+
+msgid "Store balls with Forway"
+msgstr "Gửi bi ở Forway"
+
+msgid "Stored with Forway"
+msgstr "Đã gửi ở Forway"
+
+#, c-format
+msgid "Stored with Forway: %s"
+msgstr "Đã gửi ở Forway: %s"
 
 #. data/weather.json: weather storm
 msgid "Storm"
@@ -4209,6 +4284,14 @@ msgstr "Thẻ %d"
 
 msgid "Tackle"
 msgstr "Đồ câu"
+
+#, c-format
+msgid "Take out %s"
+msgstr "Rút %s"
+
+#, c-format
+msgid "Take out all: %s"
+msgstr "Rút tất cả: %s"
 
 #. data/road_events.json: ptaina: a choice (a button)
 msgid "Take the wheel!"
@@ -4478,6 +4561,10 @@ msgstr "The Sleepy Jona's beds"
 
 msgid "The soundtrack"
 msgstr "Nhạc nền"
+
+#, c-format
+msgid "The stranger who borrowed %s never came back."
+msgstr "Người lạ đã mượn %s không bao giờ quay lại."
 
 msgid "The taking at night, then game over"
 msgstr "Vụ bắt cóc lúc nửa đêm, rồi hết trò chơi"
@@ -4894,6 +4981,10 @@ msgstr "Chuyện gì xảy ra tiếp theo"
 
 msgid "What Sinoi sleeps in on the road. Move one down to buy it; a better camp means more energy in the morning. Move one of yours up to sell it back for half."
 msgstr "Chỗ Sinoi ngủ trên đường. Kéo một cái xuống để mua; trại tốt hơn nghĩa là sáng ra nhiều năng lượng hơn. Kéo một cái của bạn lên để bán lại nửa giá."
+
+#, c-format
+msgid "What you store grows %s a day, and bandits can't take it. Taking it out takes %d days while the embassy writes to Forway."
+msgstr "Số bạn gửi tăng %s mỗi ngày, và bọn cướp không lấy được. Rút ra mất %d ngày trong lúc đại sứ quán viết thư cho Forway."
 
 msgid "When"
 msgstr "Khi nào"

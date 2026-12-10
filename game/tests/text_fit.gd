@@ -72,6 +72,10 @@ func _made_up_save(sm: Node, code: String) -> void:
 			var entry := {"fish": id, "pearls": 6 + (n * 7) % 20, "quality": n % 3, "size_cm": 30.0 + n * 3.0, "streak": 0, "caught_at": "2026-12-%02dT%02d:%02d:00" % [1 + d / 4, 9 + i, (n * 13) % 60], "day": d, "place": "Sanbi", "night": id.begins_with("hash_")}
 			save.catches.append(entry)
 			Journal.record(save.journal, entry)
+	# Balls stored with Forway, on their way, waiting elsewhere, and the
+	# stranger's blood contracts (issue #270), so the embassy shows them all.
+	save.play.bank = {"stored": 15230.0, "out": [{"amount": 120, "place": "Sanbi", "ready": 13}, {"amount": 75, "place": "Sanbi", "ready": 11}, {"amount": 40, "place": "Deltacross", "ready": 12}],
+		"lent": [{"amount": 18, "due": 14, "pays": false}], "back": [54], "broken": []}
 	# Hearts with every kind of hint on the Merchants page (issue #462).
 	save.play.hearts = {"Sanbi": 750, "Forway": 230, "Deltacross": 1000, "Freeish": 195, "Endlessfog": 420, "Triangle": 15}
 	Trip.start(save, "Sanbi", {"kind": "shore", "spot": "sanbi_docks"})

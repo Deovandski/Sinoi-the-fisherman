@@ -226,6 +226,17 @@
 				{"text": "Cast into the school!", "play": "into_the_school", "win": {"catch": 1}, "lose": {}},
 				{"text": "Just watch", "do": {"xp": 1}}
 			]
+		},
+		{
+			"id": "stranger_loan", "kind": "people", "good": true, "weight": 0.5,
+			"regions": ["Forway Plains & Roads", "Sanbi Coast & Swamps", "Buhraies Plains", "Desert", "Freeish Forests", "Hifuna & the Far North"],
+			"source": "Deovandski, 2026-12-04 and 2026-12-10 (issue #270)",
+			"title": "A stranger's offer",
+			"text": "A well-dressed stranger asks to borrow some balls for a sure thing. He'll pay it back three times over, he swears, on a contract signed in blood.",
+			"choices": [
+				{"text": "Lend him some", "do": {"lend": 1}},
+				{"text": "Keep walking", "do": {}}
+			]
 		}
 	],
 	"omens": [

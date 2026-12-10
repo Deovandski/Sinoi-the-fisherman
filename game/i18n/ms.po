@@ -275,6 +275,13 @@ msgstr "Kandang: Egua pada harga biasa. Membela seekor berharga satu Pearl semal
 msgid "A storm swell. Hold the bottom box on the way down a wave to dive; let go to fly off the crest. Hold the top box to speed up. Land on the far side's downslope."
 msgstr "Ombak ribut. Tekan lama kotak bawah semasa menuruni ombak untuk menjunam; lepaskan untuk terbang dari puncak. Tekan lama kotak atas untuk laju. Mendarat di cerun turun di seberang."
 
+msgid "A stranger kept his blood contract: Forway holds what he paid back."
+msgstr "Seorang asing menepati kontrak darahnya: Forway menyimpan apa yang dia bayar balik."
+
+#. data/road_events.json: stranger_loan.title (an event on the road; kid friendly, plain words)
+msgid "A stranger's offer"
+msgstr "Tawaran orang asing"
+
 #. data/inns.json: pearl.about
 msgid "A straw bed and bread."
 msgstr "Katil jerami dan roti."
@@ -321,6 +328,10 @@ msgstr "Gelombang arus masuk. Tekan di mana-mana untuk berenang naik, lepas untu
 #. data/steen.json: stages.withdrawn.about (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "A week without Steen: fights are far harder, he sleeps badly, and he haggles like a grump."
 msgstr "Seminggu tanpa Steen: pertarungan amat sukar, tidurnya tidak lena, dan dia tawar-menawar seperti orang panas baran."
+
+#. data/road_events.json: stranger_loan.text (an event on the road; kid friendly, plain words)
+msgid "A well-dressed stranger asks to borrow some balls for a sure thing. He'll pay it back three times over, he swears, on a contract signed in blood."
+msgstr "Seorang asing berpakaian segak mahu meminjam sedikit bola untuk perkara yang pasti untung. Dia akan bayar balik tiga kali ganda, katanya bersumpah, dengan kontrak yang ditandatangani dengan darah."
 
 msgid "A White Roundie hauled itself onto the shore, all the way from Whiteland. It can't speak Vraki, but it eyes your backpack and points its snout at the sea."
 msgstr "Seekor White Roundie mengheret dirinya ke pantai, jauh dari Whiteland. Ia tak boleh bertutur Vraki, tapi ia merenung beg kau dan menuding muncungnya ke laut."
@@ -873,6 +884,14 @@ msgstr "Pantai"
 #. data/roundies.json: cocona_shell.name
 msgid "Cocona shell"
 msgstr "Kulit Cocona"
+
+#, c-format
+msgid "Collect it: %s"
+msgstr "Ambil: %s"
+
+#, c-format
+msgid "Collect what's ready: %s"
+msgstr "Ambil yang sudah sedia: %s"
 
 #, c-format
 msgid "Colour %d"
@@ -2121,6 +2140,10 @@ msgstr "Saya menjauhkan Sinoi daripada cengkaman along sehingga 1025 A.G. Anda b
 msgid "Ice Jig"
 msgstr "Pancing Ais"
 
+#, c-format
+msgid "If he keeps it, collect it at any Forway embassy from %s."
+msgstr "Jika dia tepati, ambil di mana-mana kedutaan Forway mulai %s."
+
 #. data/fish.json: hash_fihi.lore
 msgid "If the Fihi of Lukewarm Lake eat people, the Hash ones eat boats. A bounty for the bold."
 msgstr "Kalau Fihi Lukewarm Lake makan orang, yang Hash makan bot. Ganjaran untuk yang berani."
@@ -2182,6 +2205,10 @@ msgstr "Ia terlepas"
 #, c-format
 msgid "It grows %d%% a day. %d%% of everything you sell or hand in goes to Forway until it's paid."
 msgstr "Ia bertambah %d%% sehari. Sehingga dibayar, %d%% daripada semua yang kau jual atau serahkan pergi ke Forway."
+
+#, c-format
+msgid "It grows %s a day, and bandits can't take it."
+msgstr "Ia bertambah %s sehari, dan penyamun tak boleh mengambilnya."
 
 msgid "It gulps the fish down and rumbles happily."
 msgstr "Ia menelan ikan itu dan berdengung gembira."
@@ -2280,6 +2307,10 @@ msgstr "Teruskan bermain selama yang anda mahu. Kami amat menghargai semuanya. S
 msgid "Keep up!"
 msgstr "Ikut rentak!"
 
+#. data/road_events.json: stranger_loan: a choice (a button)
+msgid "Keep walking"
+msgstr "Teruskan berjalan"
+
 #. data/fight_modes.json: slide_guide.hint
 msgid "Keep your finger on the moving ring. Rest your finger under the box: the touch counts at the cursor just above it."
 msgstr "Letak jari di atas gelang yang bergerak. Rehatkan jari di bawah kotak: sentuhan dikira pada kursor tepat di atasnya."
@@ -2353,6 +2384,18 @@ msgstr "Ditinggalkan: %s"
 #, c-format
 msgid "Legendary %s"
 msgstr "%s legenda"
+
+#. data/road_events.json: stranger_loan: a choice (a button)
+msgid "Lend him some"
+msgstr "Pinjamkan sedikit"
+
+#, c-format
+msgid "Lent %s on a blood contract."
+msgstr "Meminjamkan %s dengan kontrak darah."
+
+#, c-format
+msgid "Lent %s to a stranger. Due back %s."
+msgstr "Meminjamkan %s kepada orang asing. Perlu dibayar balik pada %s."
 
 msgid "Less trouble. An escort."
 msgstr "Kurang masalah. Ada pengiring."
@@ -3476,8 +3519,8 @@ msgid "%s bite more here, as the World Lore tells it."
 msgstr "%s lebih kerap makan umpan di sini, seperti yang diceritakan World Lore."
 
 #, c-format
-msgid "%s embassy. Forway lends, and pays bounties on Hash fish to keep the waters safe for fishers and hunters."
-msgstr "Kedutaan %s. Forway memberi pinjaman dan membayar ganjaran untuk ikan Hash supaya perairan selamat untuk nelayan dan pemburu."
+msgid "%s embassy. Forway lends, keeps your balls safe, and pays bounties on Hash fish to keep the waters safe for fishers and hunters."
+msgstr "Kedutaan %s. Forway memberi pinjaman, menyimpan bola anda dengan selamat dan membayar ganjaran untuk ikan Hash supaya perairan selamat untuk nelayan dan pemburu."
 
 #, c-format
 msgid "%s gave Sinoi more time."
@@ -3500,6 +3543,10 @@ msgid "%s market"
 msgstr "Pasar %s"
 
 #, c-format
+msgid "%s on its way here: ready %s"
+msgstr "%s dalam perjalanan ke sini: sedia pada %s"
+
+#, c-format
 msgid "%s only"
 msgstr "%s sahaja"
 
@@ -3510,6 +3557,10 @@ msgstr "%s kata tidak."
 #, c-format
 msgid "%s today"
 msgstr "%s hari ini"
+
+#, c-format
+msgid "%s waits at the %s embassy."
+msgstr "%s menunggu di kedutaan %s."
 
 #, c-format
 msgid "%s ×%d: %s"
@@ -3813,6 +3864,9 @@ msgid "Sinoi has Steen for %d day."
 msgid_plural "Sinoi has Steen for %d days."
 msgstr[0] "Sinoi ada Steen untuk %d hari."
 
+msgid "Sinoi has too little on him to lend."
+msgstr "Sinoi bawa terlalu sedikit untuk dipinjamkan."
+
 #, c-format
 msgid "Sinoi heads on to %s."
 msgstr "Sinoi meneruskan perjalanan ke %s."
@@ -4002,6 +4056,9 @@ msgstr "Dijual dengan %s."
 msgid "Sold for %s; Forway took %s."
 msgstr "Dijual dengan %s; Forway ambil %s."
 
+msgid "Something is ready to collect at a Forway embassy."
+msgstr "Ada sesuatu yang sedia untuk diambil di kedutaan Forway."
+
 msgid "Something's biting!"
 msgstr "Ada yang makan umpan!"
 
@@ -4099,6 +4156,24 @@ msgstr "Masih jauh. Lebih banyak deria ikan buat Sinoi rasa cuaca lebih jauh."
 
 msgid "Stopped."
 msgstr "Dihentikan."
+
+#, c-format
+msgid "Store %s"
+msgstr "Simpan %s"
+
+#, c-format
+msgid "Store all: %s"
+msgstr "Simpan semua: %s"
+
+msgid "Store balls with Forway"
+msgstr "Simpan bola dengan Forway"
+
+msgid "Stored with Forway"
+msgstr "Disimpan dengan Forway"
+
+#, c-format
+msgid "Stored with Forway: %s"
+msgstr "Disimpan dengan Forway: %s"
 
 #. data/weather.json: weather storm
 msgid "Storm"
@@ -4209,6 +4284,14 @@ msgstr "Tab %d"
 
 msgid "Tackle"
 msgstr "Peralatan"
+
+#, c-format
+msgid "Take out %s"
+msgstr "Keluarkan %s"
+
+#, c-format
+msgid "Take out all: %s"
+msgstr "Keluarkan semua: %s"
 
 #. data/road_events.json: ptaina: a choice (a button)
 msgid "Take the wheel!"
@@ -4478,6 +4561,10 @@ msgstr "The Sleepy Jona's beds"
 
 msgid "The soundtrack"
 msgstr "Runut bunyi"
+
+#, c-format
+msgid "The stranger who borrowed %s never came back."
+msgstr "Orang asing yang meminjam %s tidak pernah kembali."
 
 msgid "The taking at night, then game over"
 msgstr "Penculikan pada waktu malam, kemudian permainan tamat"
@@ -4894,6 +4981,10 @@ msgstr "Apa yang berlaku seterusnya"
 
 msgid "What Sinoi sleeps in on the road. Move one down to buy it; a better camp means more energy in the morning. Move one of yours up to sell it back for half."
 msgstr "Tempat Sinoi tidur di jalan. Gerakkan satu ke bawah untuk membelinya; khemah yang lebih baik bermakna lebih banyak tenaga pada waktu pagi. Gerakkan satu milik anda ke atas untuk menjualnya semula pada separuh harga."
+
+#, c-format
+msgid "What you store grows %s a day, and bandits can't take it. Taking it out takes %d days while the embassy writes to Forway."
+msgstr "Apa yang anda simpan bertambah %s sehari, dan penyamun tak boleh mengambilnya. Mengeluarkannya ambil masa %d hari sementara kedutaan menulis kepada Forway."
 
 msgid "When"
 msgstr "Bila"

@@ -275,6 +275,13 @@ msgstr "마구간: 에구아를 평소 값에 팔아요. 한 마리 기르는 �
 msgid "A storm swell. Hold the bottom box on the way down a wave to dive; let go to fly off the crest. Hold the top box to speed up. Land on the far side's downslope."
 msgstr "폭풍 너울이에요. 파도를 내려갈 때 아래쪽 칸을 눌러 다이브하고, 마루에서 떼면 날아올라요. 위쪽 칸을 누르면 빨라져요. 건너편 내리막에 착수하세요."
 
+msgid "A stranger kept his blood contract: Forway holds what he paid back."
+msgstr "낯선 사람이 피의 계약을 지켰어요. 그가 갚은 돈은 포웨이가 맡아 두고 있어요."
+
+#. data/road_events.json: stranger_loan.title (an event on the road; kid friendly, plain words)
+msgid "A stranger's offer"
+msgstr "낯선 사람의 제안"
+
 #. data/inns.json: pearl.about
 msgid "A straw bed and bread."
 msgstr "짚 침대와 빵."
@@ -321,6 +328,10 @@ msgstr "물살의 파도가 밀려와요. 아무 데나 누르면 위로 헤엄�
 #. data/steen.json: stages.withdrawn.about (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "A week without Steen: fights are far harder, he sleeps badly, and he haggles like a grump."
 msgstr "스틴 없이 일주일: 싸움이 아주 어려워지고, 잠을 설치고, 흥정도 심술쟁이처럼 한다."
+
+#. data/road_events.json: stranger_loan.text (an event on the road; kid friendly, plain words)
+msgid "A well-dressed stranger asks to borrow some balls for a sure thing. He'll pay it back three times over, he swears, on a contract signed in blood."
+msgstr "옷을 잘 차려입은 낯선 사람이 확실한 일에 쓸 공을 좀 빌려 달래요. 세 배로 갚겠다고 맹세하며, 피로 서명한 계약을 내밀어요."
 
 msgid "A White Roundie hauled itself onto the shore, all the way from Whiteland. It can't speak Vraki, but it eyes your backpack and points its snout at the sea."
 msgstr "화이트 라운디가 멀리 화이트랜드에서 물가로 기어 올라왔어요. 브라키 말은 못 하지만, 배낭을 쳐다보며 주둥이로 바다를 가리켜요."
@@ -873,6 +884,14 @@ msgstr "해안"
 #. data/roundies.json: cocona_shell.name
 msgid "Cocona shell"
 msgstr "코코나 껍데기"
+
+#, c-format
+msgid "Collect it: %s"
+msgstr "찾기: %s"
+
+#, c-format
+msgid "Collect what's ready: %s"
+msgstr "도착한 것 찾기: %s"
 
 #, c-format
 msgid "Colour %d"
@@ -2121,6 +2140,10 @@ msgstr "A.G. 1025년까지 시노이를 사채업자의 손아귀에서 지켜 �
 msgid "Ice Jig"
 msgstr "얼음 지깅"
 
+#, c-format
+msgid "If he keeps it, collect it at any Forway embassy from %s."
+msgstr "그가 약속을 지키면, %s부터 아무 포웨이 대사관에서나 찾을 수 있어요."
+
 #. data/fish.json: hash_fihi.lore
 msgid "If the Fihi of Lukewarm Lake eat people, the Hash ones eat boats. A bounty for the bold."
 msgstr "루크웜 호수의 피히가 사람을 먹는다면, 해시 피히는 배를 먹어요. 대담한 자를 위한 현상금."
@@ -2182,6 +2205,10 @@ msgstr "도망갔어요"
 #, c-format
 msgid "It grows %d%% a day. %d%% of everything you sell or hand in goes to Forway until it's paid."
 msgstr "하루에 %d%%씩 늘어요. 다 갚을 때까지 팔거나 납품하는 모든 것의 %d%%가 포웨이로 가요."
+
+#, c-format
+msgid "It grows %s a day, and bandits can't take it."
+msgstr "하루에 %s씩 늘어나고, 산적이 가져갈 수 없어요."
 
 msgid "It gulps the fish down and rumbles happily."
 msgstr "물고기를 꿀꺽 삼키고 기분 좋게 그르렁거려요."
@@ -2280,6 +2307,10 @@ msgstr "원하는 만큼 계속 플레이하세요. 모든 것에 진심으로 �
 msgid "Keep up!"
 msgstr "따라가요!"
 
+#. data/road_events.json: stranger_loan: a choice (a button)
+msgid "Keep walking"
+msgstr "그냥 지나가기"
+
 #. data/fight_modes.json: slide_guide.hint
 msgid "Keep your finger on the moving ring. Rest your finger under the box: the touch counts at the cursor just above it."
 msgstr "움직이는 고리 위에 손가락을 계속 올려 두세요. 손가락은 박스 아래에 두어도 돼요: 터치는 바로 위 커서에서 판정돼요."
@@ -2353,6 +2384,18 @@ msgstr "두고 감: %s"
 #, c-format
 msgid "Legendary %s"
 msgstr "전설의 %s"
+
+#. data/road_events.json: stranger_loan: a choice (a button)
+msgid "Lend him some"
+msgstr "조금 빌려주기"
+
+#, c-format
+msgid "Lent %s on a blood contract."
+msgstr "피의 계약으로 %s를 빌려줬어요."
+
+#, c-format
+msgid "Lent %s to a stranger. Due back %s."
+msgstr "낯선 사람에게 %s를 빌려줬어요. 갚는 날: %s."
 
 msgid "Less trouble. An escort."
 msgstr "말썽이 적어요. 호위 동행."
@@ -3476,8 +3519,8 @@ msgid "%s bite more here, as the World Lore tells it."
 msgstr "여기서는 %s(이)가 더 잘 문다. 월드 로어에 그렇게 나온다."
 
 #, c-format
-msgid "%s embassy. Forway lends, and pays bounties on Hash fish to keep the waters safe for fishers and hunters."
-msgstr "%s 대사관. 포웨이는 돈을 빌려주고, 해시 물고기에 현상금을 걸어 어부와 사냥꾼을 위해 물가를 안전하게 지켜요."
+msgid "%s embassy. Forway lends, keeps your balls safe, and pays bounties on Hash fish to keep the waters safe for fishers and hunters."
+msgstr "%s 대사관. 포웨이는 돈을 빌려주고, 네 공을 안전하게 맡아 주고, 해시 물고기에 현상금을 걸어 어부와 사냥꾼을 위해 물가를 안전하게 지켜요."
 
 #, c-format
 msgid "%s gave Sinoi more time."
@@ -3500,6 +3543,10 @@ msgid "%s market"
 msgstr "%s 시장"
 
 #, c-format
+msgid "%s on its way here: ready %s"
+msgstr "%s가 이리로 오는 중: %s에 찾을 수 있어요"
+
+#, c-format
 msgid "%s only"
 msgstr "%s만"
 
@@ -3510,6 +3557,10 @@ msgstr "%s가 안 된대요."
 #, c-format
 msgid "%s today"
 msgstr "오늘은 %s"
+
+#, c-format
+msgid "%s waits at the %s embassy."
+msgstr "%s가 %s 대사관에서 기다려요."
 
 #, c-format
 msgid "%s ×%d: %s"
@@ -3813,6 +3864,9 @@ msgid "Sinoi has Steen for %d day."
 msgid_plural "Sinoi has Steen for %d days."
 msgstr[0] "시노이의 스틴이 %d일분 있다."
 
+msgid "Sinoi has too little on him to lend."
+msgstr "Sinoi가 가진 게 너무 적어서 빌려줄 수 없어요."
+
 #, c-format
 msgid "Sinoi heads on to %s."
 msgstr "시노이가 %s(으)로 계속 가요."
@@ -4002,6 +4056,9 @@ msgstr "%s에 팔았어요."
 msgid "Sold for %s; Forway took %s."
 msgstr "%s에 팔았어요. 포웨이가 %s 가져갔어요."
 
+msgid "Something is ready to collect at a Forway embassy."
+msgstr "포웨이 대사관에 찾을 것이 있어요."
+
 msgid "Something's biting!"
 msgstr "뭔가 물었어요!"
 
@@ -4099,6 +4156,24 @@ msgstr "아직 먼 이야기예요. 물고기 감각이 클수록 시노이는 �
 
 msgid "Stopped."
 msgstr "멈췄어요."
+
+#, c-format
+msgid "Store %s"
+msgstr "%s 맡기기"
+
+#, c-format
+msgid "Store all: %s"
+msgstr "모두 맡기기: %s"
+
+msgid "Store balls with Forway"
+msgstr "포웨이에 공 맡기기"
+
+msgid "Stored with Forway"
+msgstr "포웨이에 맡긴 돈"
+
+#, c-format
+msgid "Stored with Forway: %s"
+msgstr "포웨이에 맡긴 돈: %s"
 
 #. data/weather.json: weather storm
 msgid "Storm"
@@ -4209,6 +4284,14 @@ msgstr "탭 %d"
 
 msgid "Tackle"
 msgstr "채비"
+
+#, c-format
+msgid "Take out %s"
+msgstr "%s 찾기"
+
+#, c-format
+msgid "Take out all: %s"
+msgstr "모두 찾기: %s"
 
 #. data/road_events.json: ptaina: a choice (a button)
 msgid "Take the wheel!"
@@ -4478,6 +4561,10 @@ msgstr "슬리피 조나의 침대"
 
 msgid "The soundtrack"
 msgstr "사운드트랙"
+
+#, c-format
+msgid "The stranger who borrowed %s never came back."
+msgstr "%s를 빌려 간 낯선 사람은 끝내 돌아오지 않았어요."
 
 msgid "The taking at night, then game over"
 msgstr "밤의 납치, 그리고 게임 오버"
@@ -4894,6 +4981,10 @@ msgstr "그다음 이야기"
 
 msgid "What Sinoi sleeps in on the road. Move one down to buy it; a better camp means more energy in the morning. Move one of yours up to sell it back for half."
 msgstr "시노이가 길에서 잘 때 쓰는 것. 아래로 옮기면 사요. 좋은 야영 도구일수록 아침 기력이 많아요. 내 것을 위로 옮기면 반값에 되팔아요."
+
+#, c-format
+msgid "What you store grows %s a day, and bandits can't take it. Taking it out takes %d days while the embassy writes to Forway."
+msgstr "맡긴 돈은 하루에 %s씩 늘어나고, 산적이 가져갈 수 없어요. 대사관이 포웨이에 편지를 쓰는 동안 찾는 데 %d일이 걸려요."
 
 msgid "When"
 msgstr "언제"

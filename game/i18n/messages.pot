@@ -312,6 +312,14 @@ msgstr ""
 msgid "A storm swell. Hold the bottom box on the way down a wave to dive; let go to fly off the crest. Hold the top box to speed up. Land on the far side's downslope."
 msgstr ""
 
+#: scripts/embassy_screen.gd
+msgid "A stranger kept his blood contract: Forway holds what he paid back."
+msgstr ""
+
+#. data/road_events.json: stranger_loan.title (an event on the road; kid friendly, plain words)
+msgid "A stranger's offer"
+msgstr ""
+
 #. data/inns.json: pearl.about
 msgid "A straw bed and bread."
 msgstr ""
@@ -360,6 +368,10 @@ msgstr ""
 
 #. data/steen.json: stages.withdrawn.about (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "A week without Steen: fights are far harder, he sleeps badly, and he haggles like a grump."
+msgstr ""
+
+#. data/road_events.json: stranger_loan.text (an event on the road; kid friendly, plain words)
+msgid "A well-dressed stranger asks to borrow some balls for a sure thing. He'll pay it back three times over, he swears, on a contract signed in blood."
 msgstr ""
 
 #: scripts/roundie_screen.gd
@@ -1032,6 +1044,16 @@ msgstr ""
 
 #. data/roundies.json: cocona_shell.name
 msgid "Cocona shell"
+msgstr ""
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "Collect it: %s"
+msgstr ""
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "Collect what's ready: %s"
 msgstr ""
 
 #: scripts/backpack/tab_palette.gd
@@ -2570,6 +2592,11 @@ msgstr ""
 msgid "Ice Jig"
 msgstr ""
 
+#: scripts/ui/road_event_card.gd
+#, c-format
+msgid "If he keeps it, collect it at any Forway embassy from %s."
+msgstr ""
+
 #. data/fish.json: hash_fihi.lore
 msgid "If the Fihi of Lukewarm Lake eat people, the Hash ones eat boats. A bounty for the bold."
 msgstr ""
@@ -2652,6 +2679,11 @@ msgstr ""
 #: scripts/embassy_screen.gd
 #, c-format
 msgid "It grows %d%% a day. %d%% of everything you sell or hand in goes to Forway until it's paid."
+msgstr ""
+
+#: scripts/play_map.gd
+#, c-format
+msgid "It grows %s a day, and bandits can't take it."
 msgstr ""
 
 #: scripts/roundie_screen.gd
@@ -2776,6 +2808,10 @@ msgstr ""
 msgid "Keep up!"
 msgstr ""
 
+#. data/road_events.json: stranger_loan: a choice (a button)
+msgid "Keep walking"
+msgstr ""
+
 #. data/fight_modes.json: slide_guide.hint
 msgid "Keep your finger on the moving ring. Rest your finger under the box: the touch counts at the cursor just above it."
 msgstr ""
@@ -2864,6 +2900,20 @@ msgstr ""
 #: scripts/fight/fish_catalog.gd
 #, c-format
 msgid "Legendary %s"
+msgstr ""
+
+#. data/road_events.json: stranger_loan: a choice (a button)
+msgid "Lend him some"
+msgstr ""
+
+#: scripts/ui/road_event_card.gd
+#, c-format
+msgid "Lent %s on a blood contract."
+msgstr ""
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "Lent %s to a stranger. Due back %s."
 msgstr ""
 
 #: scripts/play_map.gd
@@ -4247,7 +4297,7 @@ msgstr ""
 
 #: scripts/embassy_screen.gd
 #, c-format
-msgid "%s embassy. Forway lends, and pays bounties on Hash fish to keep the waters safe for fishers and hunters."
+msgid "%s embassy. Forway lends, keeps your balls safe, and pays bounties on Hash fish to keep the waters safe for fishers and hunters."
 msgstr ""
 
 #: scripts/winga_mail_screen.gd
@@ -4275,6 +4325,11 @@ msgstr ""
 msgid "%s market"
 msgstr ""
 
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "%s on its way here: ready %s"
+msgstr ""
+
 #: scripts/play_map.gd
 #, c-format
 msgid "%s only"
@@ -4289,6 +4344,11 @@ msgstr ""
 #: scripts/trip_screen.gd
 #, c-format
 msgid "%s today"
+msgstr ""
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "%s waits at the %s embassy."
 msgstr ""
 
 #: scripts/sinoi_screen.gd
@@ -4647,6 +4707,10 @@ msgid_plural "Sinoi has Steen for %d days."
 msgstr[0] ""
 msgstr[1] ""
 
+#: scripts/ui/road_event_card.gd
+msgid "Sinoi has too little on him to lend."
+msgstr ""
+
 #: scripts/journey_screen.gd
 #, c-format
 msgid "Sinoi heads on to %s."
@@ -4889,6 +4953,10 @@ msgstr ""
 msgid "Sold for %s; Forway took %s."
 msgstr ""
 
+#: scripts/play_map.gd
+msgid "Something is ready to collect at a Forway embassy."
+msgstr ""
+
 #: scripts/trip_screen.gd
 msgid "Something's biting!"
 msgstr ""
@@ -5003,6 +5071,30 @@ msgstr ""
 
 #: scripts/sounds_screen.gd
 msgid "Stopped."
+msgstr ""
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "Store %s"
+msgstr ""
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "Store all: %s"
+msgstr ""
+
+#: scripts/embassy_screen.gd
+msgid "Store balls with Forway"
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Stored with Forway"
+msgstr ""
+
+#: scripts/embassy_screen.gd
+#: scripts/play_map.gd
+#, c-format
+msgid "Stored with Forway: %s"
 msgstr ""
 
 #. data/weather.json: weather storm
@@ -5126,6 +5218,16 @@ msgstr ""
 #: scripts/market_screen.gd
 #: scripts/ui/explainers.gd
 msgid "Tackle"
+msgstr ""
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "Take out %s"
+msgstr ""
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "Take out all: %s"
 msgstr ""
 
 #. data/road_events.json: ptaina: a choice (a button)
@@ -5447,6 +5549,11 @@ msgstr ""
 
 #: scripts/ui/settings_panel.gd
 msgid "The soundtrack"
+msgstr ""
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "The stranger who borrowed %s never came back."
 msgstr ""
 
 #: scripts/debug_menu.gd
@@ -5945,6 +6052,11 @@ msgstr ""
 
 #: scripts/ui/explainers.gd
 msgid "What Sinoi sleeps in on the road. Move one down to buy it; a better camp means more energy in the morning. Move one of yours up to sell it back for half."
+msgstr ""
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "What you store grows %s a day, and bandits can't take it. Taking it out takes %d days while the embassy writes to Forway."
 msgstr ""
 
 #: scripts/play_map.gd
