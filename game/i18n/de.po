@@ -89,6 +89,9 @@ msgstr "Ein Tiefwasser-Trommelfisch, der seine Beute betäubt. Halte sein Brumme
 msgid "A flock of pink Winga circles overhead. They're beautiful, and they don't like visitors."
 msgstr "Ein Schwarm rosa Winga kreist über ihm. Sie sind wunderschön und mögen keine Besucher."
 
+msgid "A Forway notice"
+msgstr "Ein Bescheid von Forway"
+
 #. data/road_events.json: forway_patrol.title (an event on the road; kid friendly, plain words)
 msgid "A Forway patrol"
 msgstr "Eine Patrouille aus Forway"
@@ -184,6 +187,9 @@ msgstr "Beim Kauf einer neuen Egua wird die alte angerechnet."
 
 msgid "A night at the road inn."
 msgstr "Eine Nacht im Gasthaus an der Straße."
+
+msgid "A night before Forway calls in the debt"
+msgstr "Eine Nacht, bevor Forway die Schuld eintreibt"
 
 msgid "A night before Steen withdrawal"
 msgstr "Eine Nacht vor dem Steen-Entzug"
@@ -379,6 +385,9 @@ msgstr "Ein White Roundie hat sich ans Ufer gewuchtet, den ganzen Weg aus Whitel
 
 msgid "A White Roundie is on the shore!"
 msgstr "Ein White Roundie liegt am Ufer!"
+
+msgid "A Winga brings a blue envelope with Forway's black seal: you're behind on your loan."
+msgstr "Eine Winga bringt einen blauen Umschlag mit Forways schwarzem Siegel: Du bist mit deinem Kredit im Rückstand."
 
 #. data/road_events.json: wozen_pack.title (an event on the road; kid friendly, plain words)
 msgid "A Wozen pack"
@@ -960,6 +969,9 @@ msgstr "Kombo!"
 
 msgid "Communicable"
 msgstr "Erreichbar"
+
+msgid "Contract fulfilled"
+msgstr "Vertrag erfüllt"
 
 msgid "Copied"
 msgstr "Kopiert"
@@ -1753,11 +1765,24 @@ msgstr "Forrday"
 msgid "Forway"
 msgstr "Forway"
 
+#, c-format
+msgid "Forway called in your debt. The interest has stopped, but until it's paid, %d%% of everything you sell or hand in goes to Forway, and this embassy only takes payments."
+msgstr "Forway hat deine Schuld eingefordert. Die Zinsen sind gestoppt, aber bis sie bezahlt ist, gehen %d%% von allem, was du verkaufst oder abgibst, an Forway, und diese Botschaft nimmt nur Zahlungen an."
+
+msgid "Forway called in your last loan. Your badge is clear, but Forway won't lend to you again."
+msgstr "Forway hat deinen letzten Kredit eingefordert. Deine Marke ist sauber, aber Forway leiht dir nie wieder etwas."
+
+msgid "Forway calls in the debt"
+msgstr "Forway treibt die Schuld ein"
+
 msgid "Forway embassy"
 msgstr "Forway-Botschaft"
 
 msgid "Forway embassy: closed on Forrday"
 msgstr "Forway-Botschaft: am Forrday geschlossen"
+
+msgid "Forway guards found Sinoi. His badge is flagged, and the guilds have been told."
+msgstr "Forways Wachen haben Sinoi gefunden. Seine Marke ist gekennzeichnet, und die Gilden wissen Bescheid."
 
 #. data/road_events.json: forway_patrol.text (an event on the road; kid friendly, plain words)
 msgid "Forway guards stop Sinoi and ask to see his badge. It takes a long time."
@@ -1776,6 +1801,10 @@ msgstr "Forway nimmt %d%% jedes Verkaufs, bis der Kredit bezahlt ist"
 
 msgid "Forway's cut"
 msgstr "Forways Anteil"
+
+#, c-format
+msgid "Forway's notice: pay something within %d days, and before you owe %s, or Forway calls the debt in."
+msgstr "Forways Bescheid: Zahl innerhalb von %d Tagen etwas, und bevor du %s schuldest, sonst treibt Forway die Schuld ein."
 
 #. data/junk.json: junk_soggy_forway_and_you.lore (a line about it)
 msgid "Forway's weekly journal, too soggy to read."
@@ -3339,6 +3368,10 @@ msgstr "Zahl einen Kredithai aus."
 msgid "Pay it all: %s"
 msgstr "Alles zahlen: %s"
 
+#, c-format
+msgid "Pay something within %d days, or Forway calls the debt in."
+msgstr "Zahl innerhalb von %d Tagen etwas, sonst treibt Forway die Schuld ein."
+
 msgid "Pay the fee and fish here until your energy runs out."
 msgstr "Zahl die Gebühr und angle hier, bis deine Energie aufgebraucht ist."
 
@@ -3967,6 +4000,18 @@ msgstr "Abschnitt %d/%d: %s"
 msgid "Seen around %s. Not caught yet."
 msgstr "Gesehen bei %s. Noch nicht gefangen."
 
+#, c-format
+msgid "Seized %d of his belongings."
+msgid_plural "Seized %d of his belongings."
+msgstr[0] "%d seiner Sachen beschlagnahmt."
+msgstr[1] "%d seiner Sachen beschlagnahmt."
+
+#, c-format
+msgid "Seized %d trinket."
+msgid_plural "Seized %d trinkets."
+msgstr[0] "%d Schmuckstück beschlagnahmt."
+msgstr[1] "%d Schmuckstücke beschlagnahmt."
+
 msgid "Sell"
 msgstr "Verkaufen"
 
@@ -4048,6 +4093,9 @@ msgstr "Hätt’im’Bett’bleib’n’soll’n’"
 
 msgid "Sinoi"
 msgstr "Sinoi"
+
+msgid "Sinoi borrowed 200 pearls from Forway 29 days ago and never paid. One more night and the guards come for his belongings."
+msgstr "Sinoi hat sich vor 29 Tagen 200 Pearls bei Forway geliehen und nie etwas gezahlt. Noch eine Nacht, und die Wachen holen seine Sachen."
 
 msgid "Sinoi can't write, so he draws a plea and sends it by Winga mail, from any Forway embassy. The farther the shark, the longer the answer takes. The sharks are patient at first, but each time they say yes the debt goes up more, and they say yes less often."
 msgstr "Sinoi kann nicht schreiben, also malt er eine Bitte und schickt sie mit Winga-Post, von jeder Botschaft Forways. Je weiter der Kredithai, desto länger dauert die Antwort. Anfangs sind sie geduldig, aber mit jedem Ja steigt die Schuld mehr, und sie sagen seltener ja."
@@ -4393,6 +4441,10 @@ msgstr "Hindurchsteuern!"
 msgid "Still ahead. More Fish sense lets Sinoi feel the weather further ahead."
 msgstr "Noch weit hin. Mehr Fischgespür lässt Sinoi das Wetter weiter voraus spüren."
 
+#, c-format
+msgid "Still owed: %s. No more interest, but Forway takes %d%% of every sale."
+msgstr "Noch offen: %s. Keine Zinsen mehr, aber Forway nimmt %d%% von jedem Verkauf."
+
 msgid "stone buyers here"
 msgstr "Steinkäufer hier"
 
@@ -4732,6 +4784,9 @@ msgstr "Das Sammelboot des Königreichs: der normale Fahrpreis. Auf See gibt es 
 msgid "The kingdom's Shared Wagon: the plain fare, and he sleeps where it stops."
 msgstr "Der Sammelwagen des Königreichs: der normale Fahrpreis, und er schläft, wo der Wagen hält."
 
+msgid "The last pearl is paid. His badge is clear and the embassies serve him again, but Forway won't lend to him again."
+msgstr "Die letzte Pearl ist bezahlt. Seine Marke ist sauber, und die Botschaften bedienen ihn wieder, aber Forway leiht ihm nie wieder etwas."
+
 #. data/fight_modes.json: line_guard.hint
 msgid "The line rises on its own. Drag the net to push driftwood and ice away from the bobber. They come fast and slow, from every angle, and the dark heavy ones take a harder shove."
 msgstr "Die Schnur steigt von selbst. Zieh das Netz, um Treibholz und Eis vom Schwimmer wegzuschieben. Sie kommen schnell und langsam, aus allen Richtungen, und die dunklen, schweren brauchen einen kräftigeren Stoß."
@@ -4757,6 +4812,9 @@ msgstr "Die Einheimischen halten Abstand. Sinoi nicht."
 #. data/fight_modes.json: deep_drop.hint
 msgid "The lure sinks. Slide your finger left and right to steer it around the fish and jellies coming up. The deeper without a bump, the better."
 msgstr "Der Köder sinkt. Schieb den Finger nach links und rechts, um ihn an aufsteigenden Fischen und Quallen vorbeizulenken. Je tiefer ohne Anstoßen, desto besser."
+
+msgid "The merchants have heard: his hearts are gone."
+msgstr "Die Händler haben es gehört: Ihre Zuneigung ist dahin."
 
 msgid "The merchants take him for free, with their escort, and road inns cost half."
 msgstr "Die Händler nehmen ihn gratis mit, mit ihrem Begleitschutz, und Gasthäuser an der Straße kosten die Hälfte."
@@ -4999,6 +5057,21 @@ msgstr "Zu langsam! Halt das obere Feld gedrückt, um schneller zu werden."
 
 msgid "Too tired! It slipped off"
 msgstr "Zu müde! Er ist abgerutscht"
+
+#, c-format
+msgid "Took %s from his purse."
+msgstr "%s aus seinem Geldbeutel genommen."
+
+#, c-format
+msgid "Took %s he stored with Forway."
+msgstr "%s genommen, die er bei Forway eingelagert hatte."
+
+#, c-format
+msgid "Took his %s."
+msgstr "Seinen %s genommen."
+
+msgid "Took his Egua."
+msgstr "Seine Egua genommen."
 
 msgid "Toss it"
 msgstr "Wegwerfen"
@@ -5248,6 +5321,9 @@ msgstr "Was als Nächstes passiert"
 msgid "What Sinoi sleeps in on the road. Move one down to buy it; a better camp means more energy in the morning. Move one of yours up to sell it back for half."
 msgstr "Worin Sinoi unterwegs schläft. Zieh eins nach unten, um es zu kaufen; ein besseres Lager bedeutet morgens mehr Energie. Zieh eins von deinen nach oben, um es für die Hälfte zurückzuverkaufen."
 
+msgid "What they took covered it. His badge is clear, but Forway won't lend to him again."
+msgstr "Was sie genommen haben, hat die Schuld gedeckt. Seine Marke ist sauber, aber Forway leiht ihm nie wieder etwas."
+
 #, c-format
 msgid "What you store grows %s a day, and bandits can't take it. Taking it out takes %d days while the embassy writes to Forway."
 msgstr "Was du einlagerst, wächst %s am Tag, und Banditen können es nicht nehmen. Abheben dauert %d Tage, während die Botschaft an Forway schreibt."
@@ -5458,6 +5534,9 @@ msgstr "Dein Rucksack"
 
 msgid "Your backpack is empty. Go fishing and come back with something for it."
 msgstr "Dein Rucksack ist leer. Geh fischen und bring ihm etwas mit."
+
+msgid "Your badge is flagged."
+msgstr "Deine Marke ist gekennzeichnet."
 
 msgid "Your own save is back."
 msgstr "Dein eigener Spielstand ist zurück."

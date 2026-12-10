@@ -237,6 +237,11 @@ func _ready() -> void:
 		_build_popup()
 		_place_popup()
 		_lift_fade.call_deferred()
+	# Forway's word on his loan: a notice, the guards, or the contract
+	# fulfilled (issue #327). It comes before anything else on the map.
+	if ForwayDebt.notice(SaveManager.data) != "":
+		_forway_notice()
+		return
 	# A heads-up about the White Roundie festival, 20 and 10 days before (issue #164).
 	var due := Roundies.due_notice(SaveManager.data)
 	if not due.is_empty():
@@ -249,6 +254,66 @@ func _ready() -> void:
 	SaveManager.save_local()
 	if not offer.is_empty():
 		_show_offer(offer)
+
+
+## Forway's notice, the guards calling in the debt, or "Contract fulfilled"
+## (issue #327), with the Forway guard; OK clears it.
+func _forway_notice() -> void:
+	var save: Dictionary = SaveManager.data
+	var kind := ForwayDebt.notice(save)
+	var lines: Array = []
+	var title := ""
+	match kind:
+		"warning":
+			title = tr("A Forway notice")
+			lines.append(tr("A Winga brings a blue envelope with Forway's black seal: you're behind on your loan."))
+			lines.append(Money.text(tr("Forway's notice: pay something within %d days, and before you owe %s, or Forway calls the debt in.") % [maxi(ForwayDebt.days_left(save), 0), "%s"], [ForwayDebt.limit(save)], 8, Color("f77622")))
+		"default":
+			title = tr("Forway calls in the debt")
+			lines.append(tr("Forway guards found Sinoi. His badge is flagged, and the guilds have been told."))
+			var t := ForwayDebt.seized(save)
+			if int(t.get("purse", 0)) > 0:
+				lines.append(Money.text(tr("Took %s from his purse."), [int(t.purse)], 8, Color("c9dbe4")))
+			if int(t.get("stored", 0)) > 0:
+				lines.append(Money.text(tr("Took %s he stored with Forway."), [int(t.stored)], 8, Color("c9dbe4")))
+			if int(t.get("gear", 0)) > 0:
+				lines.append(tr_n("Seized %d of his belongings.", "Seized %d of his belongings.", int(t.gear)) % int(t.gear))
+			if str(t.get("egua", "")) != "":
+				lines.append(tr("Took his Egua."))
+			if str(t.get("bag", "")) != "":
+				lines.append(tr("Took his %s.") % tr(str(t.bag)))
+			if int(t.get("trinkets", 0)) > 0:
+				lines.append(tr_n("Seized %d trinket.", "Seized %d trinkets.", int(t.trinkets)) % int(t.trinkets))
+			if bool(t.get("hearts", false)):
+				lines.append(tr("The merchants have heard: his hearts are gone."))
+			var owed := Loans.forway_owed(save)
+			if owed > 0:
+				lines.append(Money.text(tr("Still owed: %s. No more interest, but Forway takes %d%% of every sale.") % ["%s", roundi(Loans.garnish_share(save) * 100.0)], [owed], 8, Color("ffd166")))
+			else:
+				lines.append(tr("What they took covered it. His badge is clear, but Forway won't lend to him again."))
+		_:
+			title = tr("Contract fulfilled")
+			lines.append(tr("The last pearl is paid. His badge is clear and the embassies serve him again, but Forway won't lend to him again."))
+	var dialog := CatchDialog.new()
+	add_child(dialog)
+	dialog.open(_guard_picture(), title, lines, [tr("OK")])
+	Sound.play("bite" if kind != "paid" else "fanfare")
+	dialog.chosen.connect(func(_i: int):
+		ForwayDebt.clear_notice(save)
+		SaveManager.save_local()
+		dialog.queue_free()
+		_refresh_status(), CONNECT_ONE_SHOT)
+
+
+## The Forway guard's first frame, for the notice.
+static func _guard_picture() -> Texture2D:
+	var guard := Sheet.open("res://assets/placeholder/characters/forway_guard")
+	if guard == null or guard.texture == null or guard.frames.is_empty():
+		return HudIcons.icon("embassy")
+	var a := AtlasTexture.new()
+	a.atlas = guard.texture
+	a.region = guard.frames[0]
+	return a
 
 
 ## The merchants' offer, heard at the tavern: take it (the reel opens on
@@ -655,8 +720,18 @@ func _build_sinoi_row() -> void:
 	row.chip(HudIcons.icon("steen"), {"text": steen_text, "tone": steen_tone}, Explainers.steen(save))
 	var owed := Loans.forway_owed(save)
 	if owed > 0:
-		row.chip(HudIcons.icon("embassy"), {"text": _short(owed), "tone": "orange"},
-			{"title": tr("Forway embassy"), "money": [tr("Owe Forway %s"), [owed]]})
+		var tone := "red" if ForwayDebt.state(save) != "" else "orange"
+		var about := {"title": tr("Forway embassy"), "money": [tr("Owe Forway %s"), [owed]]}
+		# Behind on it, or called in (issue #327): red, with what comes next.
+		match ForwayDebt.state(save):
+			ForwayDebt.WARNED:
+				about["text"] = tr("Pay something within %d days, or Forway calls the debt in.") % maxi(ForwayDebt.days_left(save), 0)
+			ForwayDebt.DEFAULT:
+				about["text"] = tr("Your badge is flagged.")
+		row.chip(HudIcons.icon("embassy"), {"text": _short(owed), "tone": tone}, about)
+		if ForwayDebt.state(save) == ForwayDebt.WARNED:
+			var left := maxi(ForwayDebt.days_left(save), 0)
+			row.chip(HudIcons.icon("night"), {"text": "%dd" % left, "tone": "red" if left <= 3 else "orange"}, about)
 	# What he stored with Forway (issue #270): green, and gold when there's
 	# something to collect at an embassy.
 	var banked := Bank.stored(save)

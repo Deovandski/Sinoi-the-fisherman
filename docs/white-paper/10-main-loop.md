@@ -227,6 +227,23 @@ Deovandski (2026-12-04, World Lore Q&A P2): "we need to add banking services, an
 - **On the map**, Sinoi's row gets a green chip with what's stored, gold when something is ready to collect.
 - Numbers in `loans.json` › `bank`; the code is `Bank` (`scripts/map/bank.gd`). Save version 48: `play.bank`.
 
+### Forway calls in the debt (built, [#327](https://github.com/Deovandski/Sinoi-the-fisherman/issues/327))
+
+Deovandski (2026-12-06): "Sinoi would get punished if his debt got to a point where he couldn't pay off, like if he just keeps traveling and completely lose out all the money... The punishment here I think would include losing out their hearts from the markets, losing all his expensive belonging, not being able to use any Forway embassies, and still getting a lot of his pay when selling fishes deducted. And if the player actually pays that off, he would get access to the embassy again but not be able to get any more loans." His answers of 2026-12-10 set the rest. Before this, a Forway loan had no deadline, so a player who borrowed and kept travelling never felt it. The lore side is HusbandOutWorld [#229](https://github.com/Deovandski/HusbandOutWorld/issues/229).
+
+- **A warning first.** At **2× what he borrowed, or 15 days with no payment** (whichever comes first, Deo), a Winga brings Forway's blue envelope with the black seal. The map shows the notice once, and Sinoi's row turns red: the Forway chip, and a chip with the days left. The embassy says how many days and how much. Any payment, at an embassy or through a sale's share, starts the clock again and lifts the warning.
+- **Default** at **3×, or 30 days** (Deo). Forway guards find Sinoi wherever he sleeps, and the map shows what they took:
+  - **His hearts with every market are gone** (Deo: every town), and the merchants' offer with them.
+  - **His belongings are seized at half value** (Deo): gear above the starter rod (he keeps a rod to fish with), camps, treasure, his Egua (at what a market pays), a bigger bag (back to the first bag; what doesn't fit is lost) and his trinkets.
+  - **His purse and the balls he stored with Forway pay at full value** (Deo: stored balls are seized against the debt).
+  - **The interest stops** (Deo), so the debt can be paid off. **Forway takes 90%** of every sale and bounty (Deo), up from 70%.
+  - **The embassy only takes payments** (Deo chose this over no service at all): "Your badge is flagged.", the debt and the pay buttons. No banking, bounties or loans, and no loan to pay the sharks.
+  - **It never ends the game** (Deo). Only the sharks do that.
+- **Paid off after a default:** "Contract fulfilled". His badge is clear and the embassies serve him again, but Forway never lends to him again (Deo). If what the guards took covers the whole debt, the same happens at once.
+- Numbers in `loans.json` › `forway` › `call_in`; the code is `ForwayDebt` (`scripts/map/forway_debt.gd`), checked each night after the interest. Debug › Story has a ready-made save one night before the default. Save version 50.
+
+![Forway calls in the debt: the notice, the guards' haul, "Contract fulfilled", the embassy with Forway's notice, and the embassy once the debt is called in](img/2026-12-10-forway-calls-in.png)
+
 ### Loan sharks (#85)
 
 Deovandski (2026-12-03): "They can get a bunch of loans at the start for mass amount of money and bet they can quickly buy all they need." The loan shark is the risky option. Built in [#85](https://github.com/Deovandski/Sinoi-the-fisherman/issues/85):

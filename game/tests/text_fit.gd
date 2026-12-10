@@ -122,6 +122,21 @@ func _popups(code: String, name: String, screen: Node) -> void:
 				screen.call("_fill")
 				await _frames()
 				_check(code, "journal › Merchants", screen)
+		"embassy":
+			# Forway's notice, then the debt called in (issue #327): the
+			# flagged badge and only the pay buttons. The save comes back after.
+			if screen.has_method("_build"):
+				var keep: Dictionary = save.duplicate(true)
+				Loans.loans(save).forway = {"owed": 480.0, "since_day": 1, "borrowed": 200.0, "last_paid": 1, "warned_day": 6}
+				screen.call("_build")
+				await _frames()
+				_check(code, "embassy › Forway's notice", screen)
+				ForwayDebt.call_in(save)
+				Loans.loans(save).forway.owed = 4870.0
+				screen.call("_build")
+				await _frames()
+				_check(code, "embassy › debt called in", screen)
+				SaveManager.data = keep
 		"boat_chart":
 			# The chart with the most zones and the longest names: Triangle,
 			# Otherside Strait picked, so its lore line shows (issue #432).
@@ -170,6 +185,25 @@ func _popups(code: String, name: String, screen: Node) -> void:
 				await _frames()
 				_check(code, "play_map › %s at night" % str(save.location), screen)
 				save.play.clock = TimeKeeper.start()
+			# Forway's notices (issue #327): behind, called in, then paid off.
+			if screen.has_method("_forway_notice"):
+				var keep: Dictionary = save.duplicate(true)
+				Loans.loans(save).forway = {"owed": 480.0, "since_day": 1, "borrowed": 200.0, "last_paid": 1, "warned_day": 6}
+				save.play.egua = {"kind": "child"}
+				save.play.trinkets = {"winga_feather": 2}
+				for kind in ["warning", "default", "paid"]:
+					if kind == "default":
+						ForwayDebt.call_in(save)
+						Loans.loans(save).forway.owed = 4870.0
+					Loans.loans(save)["forway_notice"] = kind
+					screen.call("_forway_notice")
+					await _frames()
+					_check(code, "play_map › Forway " + kind, screen)
+					for d in screen.get_children():
+						if d is CatchDialog:
+							d.queue_free()
+					await get_tree().process_frame
+				SaveManager.data = keep
 
 
 func _popup(code: String, label: String, panel: Node) -> void:

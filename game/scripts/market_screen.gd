@@ -90,10 +90,10 @@ func _ready() -> void:
 	# While he owes Forway (issue #373): Forway's cut of every sale, how much
 	# of the loan is paid, and in green what the counter would pay off.
 	_debt = DebtBar.new()
-	_debt.title = tr("Forway takes %d%% of every sale until the loan is paid") % roundi(Loans.garnish_share() * 100.0)
+	_debt.title = tr("Forway takes %d%% of every sale until the loan is paid") % roundi(Loans.garnish_share(_save) * 100.0)
 	_debt.visible = false
 	column.add_child(_debt)
-	Explain.attach(_debt, func() -> Dictionary: return Explainers.forway_cut(Loans.garnish_share()))
+	Explain.attach(_debt, func() -> Dictionary: return Explainers.forway_cut(Loans.garnish_share(_save)))
 
 	# Space above the sheet, and as much below it: the sheet sits in the
 	# middle of what's left (issue #307).

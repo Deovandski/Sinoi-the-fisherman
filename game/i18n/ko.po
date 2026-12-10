@@ -89,6 +89,9 @@ msgstr "먹이를 기절시키는 심해 민어. 그 웅웅거림을 버티고, 
 msgid "A flock of pink Winga circles overhead. They're beautiful, and they don't like visitors."
 msgstr "분홍 윙가 떼가 머리 위를 빙빙 돌아요. 아름답지만, 손님을 싫어해요."
 
+msgid "A Forway notice"
+msgstr "포웨이의 통지"
+
 #. data/road_events.json: forway_patrol.title (an event on the road; kid friendly, plain words)
 msgid "A Forway patrol"
 msgstr "포웨이 순찰대"
@@ -183,6 +186,9 @@ msgstr "새 에구아를 사면 지금 에구아를 값의 일부로 받아줘�
 
 msgid "A night at the road inn."
 msgstr "길가 여관에서 보낸 밤."
+
+msgid "A night before Forway calls in the debt"
+msgstr "포웨이가 빚을 회수하기 전날 밤"
 
 msgid "A night before Steen withdrawal"
 msgstr "스틴 금단 하루 전날 밤"
@@ -378,6 +384,9 @@ msgstr "화이트 라운디가 멀리 화이트랜드에서 물가로 기어 올
 
 msgid "A White Roundie is on the shore!"
 msgstr "물가에 화이트 라운디가 있어요!"
+
+msgid "A Winga brings a blue envelope with Forway's black seal: you're behind on your loan."
+msgstr "윙가가 포웨이의 검은 봉인이 찍힌 파란 봉투를 가져와요. 대출 상환이 밀렸어요."
 
 #. data/road_events.json: wozen_pack.title (an event on the road; kid friendly, plain words)
 msgid "A Wozen pack"
@@ -957,6 +966,9 @@ msgstr "콤보!"
 
 msgid "Communicable"
 msgstr "연락 가능"
+
+msgid "Contract fulfilled"
+msgstr "계약 완료"
 
 msgid "Copied"
 msgstr "복사됨"
@@ -1723,11 +1735,24 @@ msgstr "포데이"
 msgid "Forway"
 msgstr "포웨이"
 
+#, c-format
+msgid "Forway called in your debt. The interest has stopped, but until it's paid, %d%% of everything you sell or hand in goes to Forway, and this embassy only takes payments."
+msgstr "포웨이가 빚을 회수했어요. 이자는 멈췄지만, 다 갚을 때까지 팔거나 바치는 모든 것의 %d%%가 포웨이로 가고, 이 대사관은 상환만 받아요."
+
+msgid "Forway called in your last loan. Your badge is clear, but Forway won't lend to you again."
+msgstr "포웨이가 지난번 대출을 회수했어요. 배지는 깨끗하지만, 포웨이는 다시는 빌려주지 않아요."
+
+msgid "Forway calls in the debt"
+msgstr "포웨이가 빚을 회수해요"
+
 msgid "Forway embassy"
 msgstr "포웨이 대사관"
 
 msgid "Forway embassy: closed on Forrday"
 msgstr "포웨이 대사관: 포데이는 휴관"
+
+msgid "Forway guards found Sinoi. His badge is flagged, and the guilds have been told."
+msgstr "포웨이 경비대가 시노이를 찾아냈어요. 그의 배지에 표시가 붙었고, 길드들에도 알려졌어요."
 
 #. data/road_events.json: forway_patrol.text (an event on the road; kid friendly, plain words)
 msgid "Forway guards stop Sinoi and ask to see his badge. It takes a long time."
@@ -1746,6 +1771,10 @@ msgstr "대출을 다 갚을 때까지 포웨이가 판매액의 %d%%를 가져�
 
 msgid "Forway's cut"
 msgstr "포웨이의 몫"
+
+#, c-format
+msgid "Forway's notice: pay something within %d days, and before you owe %s, or Forway calls the debt in."
+msgstr "포웨이의 통지: %d일 안에 조금이라도 갚고, 빚이 %s에 이르기 전에 갚지 않으면 포웨이가 빚을 회수해요."
 
 #. data/junk.json: junk_soggy_forway_and_you.lore (a line about it)
 msgid "Forway's weekly journal, too soggy to read."
@@ -3297,6 +3326,10 @@ msgstr "사채업자에게 빚을 갚으세요."
 msgid "Pay it all: %s"
 msgstr "전부 갚기: %s"
 
+#, c-format
+msgid "Pay something within %d days, or Forway calls the debt in."
+msgstr "%d일 안에 조금이라도 갚지 않으면 포웨이가 빚을 회수해요."
+
 msgid "Pay the fee and fish here until your energy runs out."
 msgstr "요금을 내고 기력이 다 떨어질 때까지 여기서 낚시해요."
 
@@ -3924,6 +3957,16 @@ msgstr "구간 %d/%d: %s"
 msgid "Seen around %s. Not caught yet."
 msgstr "%s 근처에서 목격. 아직 못 잡았어요."
 
+#, c-format
+msgid "Seized %d of his belongings."
+msgid_plural "Seized %d of his belongings."
+msgstr[0] "그의 소지품 %d개를 압류했어요."
+
+#, c-format
+msgid "Seized %d trinket."
+msgid_plural "Seized %d trinkets."
+msgstr[0] "장신구 %d개를 압류했어요."
+
 msgid "Sell"
 msgstr "팔기"
 
@@ -4004,6 +4047,9 @@ msgstr "걍’누’워’있’을’걸’"
 
 msgid "Sinoi"
 msgstr "시노이"
+
+msgid "Sinoi borrowed 200 pearls from Forway 29 days ago and never paid. One more night and the guards come for his belongings."
+msgstr "시노이는 29일 전에 포웨이에서 200펄을 빌리고 한 번도 갚지 않았어요. 하룻밤만 더 지나면 경비대가 소지품을 가지러 와요."
 
 msgid "Sinoi can't write, so he draws a plea and sends it by Winga mail, from any Forway embassy. The farther the shark, the longer the answer takes. The sharks are patient at first, but each time they say yes the debt goes up more, and they say yes less often."
 msgstr "시노이는 글을 못 써서, 부탁하는 그림을 그려 아무 포웨이 대사관에서나 Winga 편지로 보내요. 사채업자가 멀수록 답장이 늦어요. 처음엔 너그럽지만, 좋다고 할 때마다 빚이 더 늘고, 좋다고 하는 일도 줄어요."
@@ -4347,6 +4393,10 @@ msgstr "뚫고 나아가!"
 msgid "Still ahead. More Fish sense lets Sinoi feel the weather further ahead."
 msgstr "아직 먼 이야기예요. 물고기 감각이 클수록 시노이는 더 먼 날씨까지 느껴요."
 
+#, c-format
+msgid "Still owed: %s. No more interest, but Forway takes %d%% of every sale."
+msgstr "남은 빚: %s. 이자는 더 없지만, 포웨이가 판매액마다 %d%%를 가져가요."
+
 msgid "stone buyers here"
 msgstr "여기 돌 장수가 있어요"
 
@@ -4686,6 +4736,9 @@ msgstr "왕국의 공용 배: 기본 요금. 바다 위에는 여관이 없어�
 msgid "The kingdom's Shared Wagon: the plain fare, and he sleeps where it stops."
 msgstr "왕국의 공용 마차: 기본 요금, 마차가 서는 곳에서 자요."
 
+msgid "The last pearl is paid. His badge is clear and the embassies serve him again, but Forway won't lend to him again."
+msgstr "마지막 펄까지 갚았어요. 배지는 깨끗해졌고 대사관들도 다시 그를 받아 주지만, 포웨이는 다시는 빌려주지 않아요."
+
 #. data/fight_modes.json: line_guard.hint
 msgid "The line rises on its own. Drag the net to push driftwood and ice away from the bobber. They come fast and slow, from every angle, and the dark heavy ones take a harder shove."
 msgstr "줄은 저절로 올라가요. 그물을 끌어 떠내려오는 나무와 얼음을 찌에서 밀어내세요. 빠른 것도 느린 것도, 온갖 각도에서 와요. 어둡고 무거운 건 더 세게 밀어야 해요."
@@ -4711,6 +4764,9 @@ msgstr "동네 사람들은 멀찍이 떨어져 있어요. 시노이는 안 그�
 #. data/fight_modes.json: deep_drop.hint
 msgid "The lure sinks. Slide your finger left and right to steer it around the fish and jellies coming up. The deeper without a bump, the better."
 msgstr "루어가 가라앉아요. 손가락을 좌우로 밀어 올라오는 물고기와 해파리를 피하세요. 부딪치지 않고 깊이 갈수록 좋아요."
+
+msgid "The merchants have heard: his hearts are gone."
+msgstr "상인들이 소식을 들었어요: 그의 호감은 모두 사라졌어요."
 
 msgid "The merchants take him for free, with their escort, and road inns cost half."
 msgstr "상인들이 호위와 함께 공짜로 태워 주고, 길가 여관은 반값이에요."
@@ -4952,6 +5008,21 @@ msgstr "너무 느려요! 위쪽 칸을 눌러 속도를 올리세요."
 
 msgid "Too tired! It slipped off"
 msgstr "너무 지쳤다! 놓쳐 버렸다"
+
+#, c-format
+msgid "Took %s from his purse."
+msgstr "지갑에서 %s를 가져갔어요."
+
+#, c-format
+msgid "Took %s he stored with Forway."
+msgstr "포웨이에 맡긴 %s를 가져갔어요."
+
+#, c-format
+msgid "Took his %s."
+msgstr "그의 %s을(를) 가져갔어요."
+
+msgid "Took his Egua."
+msgstr "그의 에구아를 데려갔어요."
 
 msgid "Toss it"
 msgstr "버리기"
@@ -5200,6 +5271,9 @@ msgstr "그다음 이야기"
 msgid "What Sinoi sleeps in on the road. Move one down to buy it; a better camp means more energy in the morning. Move one of yours up to sell it back for half."
 msgstr "시노이가 길에서 잘 때 쓰는 것. 아래로 옮기면 사요. 좋은 야영 도구일수록 아침 기력이 많아요. 내 것을 위로 옮기면 반값에 되팔아요."
 
+msgid "What they took covered it. His badge is clear, but Forway won't lend to him again."
+msgstr "가져간 것으로 빚이 다 갚아졌어요. 배지는 깨끗하지만, 포웨이는 다시는 빌려주지 않아요."
+
 #, c-format
 msgid "What you store grows %s a day, and bandits can't take it. Taking it out takes %d days while the embassy writes to Forway."
 msgstr "맡긴 돈은 하루에 %s씩 늘어나고, 산적이 가져갈 수 없어요. 대사관이 포웨이에 편지를 쓰는 동안 찾는 데 %d일이 걸려요."
@@ -5408,6 +5482,9 @@ msgstr "내 배낭"
 
 msgid "Your backpack is empty. Go fishing and come back with something for it."
 msgstr "배낭이 비었어요. 낚시하러 가서 뭔가 가져와요."
+
+msgid "Your badge is flagged."
+msgstr "배지에 표시가 붙었어요."
 
 msgid "Your own save is back."
 msgstr "내 저장이 돌아왔어요."

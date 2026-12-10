@@ -216,7 +216,7 @@ func forway_share() -> int:
 
 func _split() -> Dictionary:
 	var owed := Loans.forway_owed(save)
-	var share := Loans.garnish_share()
+	var share := Loans.garnish_share(save)
 	var out := {"kept": 0, "forway": 0}
 	var chunks := [fish_total(), camps_back(), maxi(-egua_cost(), 0)]
 	for id in trinkets:

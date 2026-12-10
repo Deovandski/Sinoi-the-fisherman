@@ -327,6 +327,11 @@ func _ready_made() -> void:
 	_check(int(DebugSaves.build("rich", base).pearls) == 1000000, "tons of money")
 	var debt := DebugSaves.build("debt", base)
 	_check(Loans.forway_owed(debt) == 50000 and Loans.shark_total(debt) == 2000 and int(debt.pearls) == 0, "tons of debt")
+	# Issue #327: one night from Forway calling the debt in.
+	var call_in := DebugSaves.build("forway_call_in", base)
+	_check(ForwayDebt.state(call_in) == ForwayDebt.WARNED and ForwayDebt.days_left(call_in) == 1, "a night before Forway calls in the debt")
+	Trip.sleep(call_in)
+	_check(ForwayDebt.in_default(call_in), "the next night Forway calls it in")
 
 
 ## The ready-made Steen save (issue #435): one night from withdrawal.

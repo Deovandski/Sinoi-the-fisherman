@@ -89,6 +89,9 @@ msgstr "Một loài cá đù nước sâu làm choáng con mồi. Chịu đượ
 msgid "A flock of pink Winga circles overhead. They're beautiful, and they don't like visitors."
 msgstr "Một đàn Winga hồng bay lượn trên đầu. Chúng rất đẹp, và không thích khách lạ."
 
+msgid "A Forway notice"
+msgstr "Thông báo của Forway"
+
 #. data/road_events.json: forway_patrol.title (an event on the road; kid friendly, plain words)
 msgid "A Forway patrol"
 msgstr "Đội tuần tra Forway"
@@ -183,6 +186,9 @@ msgstr "Egua mới nhận Egua cũ để trừ một phần tiền."
 
 msgid "A night at the road inn."
 msgstr "Một đêm ở quán trọ ven đường."
+
+msgid "A night before Forway calls in the debt"
+msgstr "Một đêm trước khi Forway đòi nợ"
 
 msgid "A night before Steen withdrawal"
 msgstr "Một đêm trước khi vật vã vì Steen"
@@ -378,6 +384,9 @@ msgstr "Một con White Roundie lết lên bờ, từ tận Whiteland. Nó khôn
 
 msgid "A White Roundie is on the shore!"
 msgstr "Có một con White Roundie trên bờ!"
+
+msgid "A Winga brings a blue envelope with Forway's black seal: you're behind on your loan."
+msgstr "Một con Winga mang tới phong bì xanh có dấu niêm đen của Forway: bạn đang trễ khoản vay."
 
 #. data/road_events.json: wozen_pack.title (an event on the road; kid friendly, plain words)
 msgid "A Wozen pack"
@@ -957,6 +966,9 @@ msgstr "Combo!"
 
 msgid "Communicable"
 msgstr "Liên lạc được"
+
+msgid "Contract fulfilled"
+msgstr "Hợp đồng đã hoàn tất"
 
 msgid "Copied"
 msgstr "Đã sao chép"
@@ -1723,11 +1735,24 @@ msgstr "Forrday"
 msgid "Forway"
 msgstr "Forway"
 
+#, c-format
+msgid "Forway called in your debt. The interest has stopped, but until it's paid, %d%% of everything you sell or hand in goes to Forway, and this embassy only takes payments."
+msgstr "Forway đã đòi nợ của bạn. Tiền lãi đã dừng, nhưng cho đến khi trả xong, %d%% mọi thứ bạn bán hay nộp sẽ về tay Forway, và đại sứ quán này chỉ nhận tiền trả nợ."
+
+msgid "Forway called in your last loan. Your badge is clear, but Forway won't lend to you again."
+msgstr "Forway từng đòi khoản vay trước của bạn. Huy hiệu của bạn đã sạch, nhưng Forway sẽ không cho bạn vay nữa."
+
+msgid "Forway calls in the debt"
+msgstr "Forway đòi nợ"
+
 msgid "Forway embassy"
 msgstr "Đại sứ quán Forway"
 
 msgid "Forway embassy: closed on Forrday"
 msgstr "Đại sứ quán Forway: đóng cửa ngày Forrday"
+
+msgid "Forway guards found Sinoi. His badge is flagged, and the guilds have been told."
+msgstr "Lính gác Forway đã tìm thấy Sinoi. Huy hiệu của anh bị đánh dấu, và các hội đã được báo tin."
 
 #. data/road_events.json: forway_patrol.text (an event on the road; kid friendly, plain words)
 msgid "Forway guards stop Sinoi and ask to see his badge. It takes a long time."
@@ -1746,6 +1771,10 @@ msgstr "Forway lấy %d%% mỗi lần bán cho đến khi trả hết nợ"
 
 msgid "Forway's cut"
 msgstr "Phần của Forway"
+
+#, c-format
+msgid "Forway's notice: pay something within %d days, and before you owe %s, or Forway calls the debt in."
+msgstr "Thông báo của Forway: trả chút gì đó trong %d ngày, và trước khi nợ lên tới %s, nếu không Forway sẽ đòi nợ."
 
 #. data/junk.json: junk_soggy_forway_and_you.lore (a line about it)
 msgid "Forway's weekly journal, too soggy to read."
@@ -3297,6 +3326,10 @@ msgstr "Trả hết nợ cho kẻ cho vay nặng lãi."
 msgid "Pay it all: %s"
 msgstr "Trả hết: %s"
 
+#, c-format
+msgid "Pay something within %d days, or Forway calls the debt in."
+msgstr "Trả chút gì đó trong %d ngày, nếu không Forway sẽ đòi nợ."
+
 msgid "Pay the fee and fish here until your energy runs out."
 msgstr "Trả phí và câu ở đây cho đến khi hết năng lượng."
 
@@ -3924,6 +3957,16 @@ msgstr "Đoạn %d/%d: %s"
 msgid "Seen around %s. Not caught yet."
 msgstr "Thấy quanh %s. Chưa câu được."
 
+#, c-format
+msgid "Seized %d of his belongings."
+msgid_plural "Seized %d of his belongings."
+msgstr[0] "Tịch thu %d món đồ của anh."
+
+#, c-format
+msgid "Seized %d trinket."
+msgid_plural "Seized %d trinkets."
+msgstr[0] "Tịch thu %d món trang sức nhỏ."
+
 msgid "Sell"
 msgstr "Bán"
 
@@ -4004,6 +4047,9 @@ msgstr "Lẽ’ra’nằm’giườg’"
 
 msgid "Sinoi"
 msgstr "Sinoi"
+
+msgid "Sinoi borrowed 200 pearls from Forway 29 days ago and never paid. One more night and the guards come for his belongings."
+msgstr "Sinoi vay Forway 200 bi Pearl từ 29 ngày trước và chưa trả gì. Thêm một đêm nữa, lính gác sẽ tới lấy đồ của anh."
 
 msgid "Sinoi can't write, so he draws a plea and sends it by Winga mail, from any Forway embassy. The farther the shark, the longer the answer takes. The sharks are patient at first, but each time they say yes the debt goes up more, and they say yes less often."
 msgstr "Sinoi không biết viết, nên anh vẽ một lời van nài và gửi bằng thư Winga, từ bất kỳ đại sứ quán Forway nào. Chủ nợ càng xa, hồi âm càng lâu. Lúc đầu họ kiên nhẫn, nhưng mỗi lần đồng ý thì nợ tăng nhiều hơn, và họ ít đồng ý hơn."
@@ -4347,6 +4393,10 @@ msgstr "Lái xuyên qua!"
 msgid "Still ahead. More Fish sense lets Sinoi feel the weather further ahead."
 msgstr "Còn ở phía trước. Giác quan câu cá càng cao, Sinoi càng cảm nhận thời tiết xa hơn."
 
+#, c-format
+msgid "Still owed: %s. No more interest, but Forway takes %d%% of every sale."
+msgstr "Còn nợ: %s. Không còn lãi, nhưng Forway lấy %d%% mỗi lần bán."
+
 msgid "stone buyers here"
 msgstr "có người mua đá ở đây"
 
@@ -4686,6 +4736,9 @@ msgstr "Thuyền Chung của vương quốc: giá vé thường. Ngoài biển k
 msgid "The kingdom's Shared Wagon: the plain fare, and he sleeps where it stops."
 msgstr "Xe Chung của vương quốc: giá vé thường, và ông ngủ ở nơi xe dừng."
 
+msgid "The last pearl is paid. His badge is clear and the embassies serve him again, but Forway won't lend to him again."
+msgstr "Bi Pearl cuối cùng đã trả xong. Huy hiệu của anh đã sạch và các đại sứ quán lại phục vụ anh, nhưng Forway sẽ không cho anh vay nữa."
+
 #. data/fight_modes.json: line_guard.hint
 msgid "The line rises on its own. Drag the net to push driftwood and ice away from the bobber. They come fast and slow, from every angle, and the dark heavy ones take a harder shove."
 msgstr "Dây tự nổi lên. Kéo lưới để đẩy gỗ trôi và băng ra xa phao. Chúng đến nhanh có chậm có, từ mọi hướng, và những khối sẫm màu nặng phải đẩy mạnh hơn."
@@ -4711,6 +4764,9 @@ msgstr "Người dân địa phương tránh xa nó. Sinoi thì không."
 #. data/fight_modes.json: deep_drop.hint
 msgid "The lure sinks. Slide your finger left and right to steer it around the fish and jellies coming up. The deeper without a bump, the better."
 msgstr "Mồi đang chìm. Trượt ngón tay trái phải để lái nó tránh cá và sứa đang trồi lên. Càng sâu mà không va càng tốt."
+
+msgid "The merchants have heard: his hearts are gone."
+msgstr "Các thương nhân đã nghe tin: thiện cảm của họ mất hết."
 
 msgid "The merchants take him for free, with their escort, and road inns cost half."
 msgstr "Các thương nhân cho ông đi miễn phí cùng người hộ tống của họ, và quán trọ ven đường chỉ còn nửa giá."
@@ -4952,6 +5008,21 @@ msgstr "Chậm quá! Giữ ô trên để tăng tốc."
 
 msgid "Too tired! It slipped off"
 msgstr "Mệt quá! Nó tuột mất rồi"
+
+#, c-format
+msgid "Took %s from his purse."
+msgstr "Lấy %s từ túi tiền của anh."
+
+#, c-format
+msgid "Took %s he stored with Forway."
+msgstr "Lấy %s anh gửi ở Forway."
+
+#, c-format
+msgid "Took his %s."
+msgstr "Lấy %s của anh."
+
+msgid "Took his Egua."
+msgstr "Dắt Egua của anh đi."
 
 msgid "Toss it"
 msgstr "Vứt đi"
@@ -5200,6 +5271,9 @@ msgstr "Chuyện gì xảy ra tiếp theo"
 msgid "What Sinoi sleeps in on the road. Move one down to buy it; a better camp means more energy in the morning. Move one of yours up to sell it back for half."
 msgstr "Chỗ Sinoi ngủ trên đường. Kéo một cái xuống để mua; trại tốt hơn nghĩa là sáng ra nhiều năng lượng hơn. Kéo một cái của bạn lên để bán lại nửa giá."
 
+msgid "What they took covered it. His badge is clear, but Forway won't lend to him again."
+msgstr "Những gì họ lấy đã đủ trả nợ. Huy hiệu của anh đã sạch, nhưng Forway sẽ không cho anh vay nữa."
+
 #, c-format
 msgid "What you store grows %s a day, and bandits can't take it. Taking it out takes %d days while the embassy writes to Forway."
 msgstr "Số bạn gửi tăng %s mỗi ngày, và bọn cướp không lấy được. Rút ra mất %d ngày trong lúc đại sứ quán viết thư cho Forway."
@@ -5408,6 +5482,9 @@ msgstr "Ba lô của bạn"
 
 msgid "Your backpack is empty. Go fishing and come back with something for it."
 msgstr "Ba lô trống. Đi câu rồi mang gì đó về cho nó."
+
+msgid "Your badge is flagged."
+msgstr "Huy hiệu của bạn bị đánh dấu."
 
 msgid "Your own save is back."
 msgstr "Bản lưu của bạn đã trở lại."
