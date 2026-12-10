@@ -27,8 +27,10 @@ func build() -> void:
 		box.add_child(label(tr("The game closed unexpectedly last time. Sorry! Telling us what you were doing helps fix it."), 7, Color("feae34"), true))
 	box.add_child(label(tr("Title"), 7, Color("9fc3d6")))
 	_title = LineEdit.new()
-	_title.placeholder_text = tr("What went wrong, in a few words")
-	_title.text = tr("The game closed unexpectedly") if crash else ""
+	# After a crash the title is a hint, used when the box is left empty
+	# (issue #479: typed into a prefilled title, a phone's keyboard put the
+	# words in front of it).
+	_title.placeholder_text = tr("The game closed unexpectedly") if crash else tr("What went wrong, in a few words")
 	_title.max_length = 120
 	_title.add_theme_font_size_override("font_size", 7)
 	box.add_child(_title)
@@ -60,7 +62,7 @@ func build() -> void:
 
 
 func _send() -> void:
-	BugReport.send(_title.text, _words.text, _save_data(), crash)
+	BugReport.send(title_text(), _words.text, _save_data(), crash)
 	close()
 
 
@@ -71,5 +73,12 @@ func close() -> void:
 
 
 func _save_data() -> Dictionary:
-	var save := get_node_or_null("/root/SaveManager")
+	var save := get_node_or_null("/root/SaveManager") if is_inside_tree() else null
 	return save.data if save != null else {}
+
+
+## The title that's sent: what the player typed, or after a crash the hint.
+func title_text() -> String:
+	if _title.text.strip_edges() == "" and crash:
+		return _title.placeholder_text
+	return _title.text
