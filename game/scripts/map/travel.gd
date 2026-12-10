@@ -14,12 +14,14 @@ extends RefCounted
 
 const ROUTES := "res://data/routes.json"
 const PLACES := "res://data/places.json"
-## Places are drawn this far below their point, as a fraction of the map's
-## height (issue #460; Deovandski, 2026-12-09: "move all points down ~5px …
-## I want the points to appear at the base of the respective simbolic
-## point"): 5 pixels of the 360 px map, at the foot of the town's drawing.
-## places.json keeps the lore map's own points; only the drawing moves.
-const POINT_DROP := 5.0 / 360.0
+## Places are drawn at the foot of their town's drawing (issue #460;
+## Deovandski, 2026-12-09: "move all points down ~5px … I want the points to
+## appear at the base of the respective simbolic point"): a place's 'foot'
+## in places.json, in pixels of the 720 x 360 map (he marked the towns that go
+## lower, like Forway), or POINT_DROP pixels down. places.json keeps the lore
+## map's own points; only the drawing moves.
+const POINT_DROP := 5.0
+const FOOT_MAP := Vector2(720, 360)   # the map the feet are measured on
 
 static var _routes: Array = []
 static var _places: Array = []
@@ -70,10 +72,11 @@ static func path(from: String, to: String) -> Array[Vector2]:
 
 
 ## Where the map draws place `id`, as fractions of the map: its point, moved
-## down to the foot of the town's drawing (POINT_DROP, issue #460).
+## to the foot of the town's drawing (its 'foot', or POINT_DROP down; #460).
 static func point(id: String) -> Vector2:
 	var p := place(id)
-	return Vector2(float(p.get("x", 0.5)), float(p.get("y", 0.5)) + POINT_DROP)
+	var foot: Array = p.get("foot", [0.0, POINT_DROP])
+	return Vector2(float(p.get("x", 0.5)), float(p.get("y", 0.5))) + Vector2(float(foot[0]), float(foot[1])) / FOOT_MAP
 
 
 ## The circles of the road from `from` to `to` (issue #456), in the order he
