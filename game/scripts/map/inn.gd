@@ -71,12 +71,17 @@ static func name_at(place: String, id: String) -> String:
 	return str(tier(id).get("name", id)) if n == "" or n == TODO else n
 
 
-## The inns at a place, cheapest first.
+## The inns at a place, cheapest first: the tiers the World Lore names
+## there (inns.json "names", issue #360), or every tier for a place it
+## doesn't list.
 static func tiers_at(place: String) -> Array:
 	var all: Array = config().get("tiers", [])
 	if (config().get("only_pearl", []) as Array).has(place):
 		return all.slice(0, 1)
-	return all
+	var named: Dictionary = config().get("names", {}).get(place, {})
+	if named.is_empty():
+		return all
+	return all.filter(func(t): return named.has(str(t.id)))
 
 
 static func price(id: String) -> int:

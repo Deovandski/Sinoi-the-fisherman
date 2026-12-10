@@ -110,6 +110,7 @@ func _popups(code: String, name: String, screen: Node) -> void:
 				"all fish": Explainers.all_fish(), "deal": Explainers.deal(), "help box": Explainers.help_box(),
 				"danger": Explainers.danger(save), "level": Explainers.level(save),
 				"season": Explainers.season(save), "weather": Explainers.weather(save),
+				"shiny fish": Explainers.fish(save, "Forway", {"item": "sabala_young_shiny", "data": {"fish": "sabala", "young": true, "shiny": true, "quality": 2, "size_cm": 18.0, "value": 9}}),   # issue #360
 			}
 			for card in cards:
 				await _popup(code, "explain › " + card, ExplainDialog.show_for(screen, cards[card]))

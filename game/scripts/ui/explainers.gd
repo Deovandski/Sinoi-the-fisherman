@@ -175,9 +175,10 @@ static func fish(save: Dictionary, place: String, p: Dictionary) -> Dictionary:
 	var data: Dictionary = p.get("data", {})
 	var id := str(data.get("fish", p.get("item", "")))
 	var f := FishCatalog.entry(id)
-	if bool(data.get("young", false)) or str(p.get("item", "")).ends_with(FishCatalog.YOUNG_SUFFIX):
+	var item := FishCatalog.plain_item(str(p.get("item", "")))
+	if bool(data.get("young", false)) or item.ends_with(FishCatalog.YOUNG_SUFFIX):
 		f = FishCatalog.young(f)
-	elif bool(data.get("legend", false)) or str(p.get("item", "")).ends_with(FishCatalog.LEGEND_SUFFIX):
+	elif bool(data.get("legend", false)) or item.ends_with(FishCatalog.LEGEND_SUFFIX):
 		f = FishCatalog.entry(id + FishCatalog.LEGEND_SUFFIX)
 	var names: Array = FishCatalog.rewards().get("quality_names", ["Normal"])
 	var rows := []
@@ -188,6 +189,8 @@ static func fish(save: Dictionary, place: String, p: Dictionary) -> Dictionary:
 	rows.append([TranslationServer.translate("Weight"), _t(Gear.weight_name(weight))])
 	rows.append([TranslationServer.translate("Your rod"), TranslationServer.translate("lands it") if Gear.can_land(rod, f) else TranslationServer.translate("too heavy")])
 	var out := {"title": FishCatalog.piece_name(p), "icon": FishCatalog.art(str(p.get("item", id)), 16), "text": _t(str(f.get("lore", ""))), "rows": rows}
+	if bool(data.get("shiny", false)) or str(p.get("item", "")).ends_with(FishCatalog.SHINY_SUFFIX):   # issue #360
+		out.text = TranslationServer.translate("A shiny one from Fost Run: the same fish, but some markets pay double for its looks.") + " " + str(out.text)
 	if Market.has_market(place):
 		var d := data.duplicate()
 		d["fish"] = id

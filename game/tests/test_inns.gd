@@ -58,6 +58,7 @@ func _init() -> void:
 	_check(Inn.buff_name(save) == "", "sleeping outside ends it too")
 	_test_bedtime()
 	_test_names()
+	_test_road_names()
 	if _failures == 0:
 		print("All inn tests passed.")
 	quit(1 if _failures > 0 else 0)
@@ -84,18 +85,45 @@ func _test_bedtime() -> void:
 	_check(Bedtime.sheet_for("nowhere") == Bedtime.sheet_for(Inn.HOME), "bedtime: an unknown place falls back to home")
 
 
-## Inn names (issue #261): the lore's where it has one, {to-do} elsewhere,
-## and the tier's own name on screen for those.
+## Inn names (issue #261): the World Lore's, for every tier a town has
+## (issue #360: Places to Sleep), and only those tiers.
 func _test_names() -> void:
 	_check(Inn.name_at("Waterfall", "pearl") == "Longing for Sun Hotel" and Inn.name_at("Forway", "pearl") == "Broken Knuckle", "the lore's inns keep their names")
-	_check(Inn.lore_name("Cruro", "pearl") == Inn.TODO and Inn.name_at("Cruro", "pearl") == "Pearl inn", "a {to-do} shows the tier's name")
+	_check(Inn.name_at("Forway", "sapphire") == "The Black Bathtub" and Inn.name_at("Cruro", "pearl") == "Half-Cruro Guest Hut", "the new names from the World Lore")
 	var all := true
 	for p in Travel.places():
 		if str(p.id) == Inn.home():
 			continue
 		for t in Inn.tiers_at(str(p.id)):
-			all = all and Inn.lore_name(str(p.id), str(t.id)) != ""
-	_check(all, "every town's every inn has a name or a {to-do}")
+			var n := Inn.lore_name(str(p.id), str(t.id))
+			if n == "" or n == Inn.TODO:
+				all = false
+				print("  no name: %s %s" % [p.id, t.id])
+	_check(all, "every town's every inn has its lore name")
+	var tiers := func(place: String) -> Array: return Inn.tiers_at(place).map(func(t): return str(t.id))
+	_check(tiers.call("Waterfall") == ["pearl", "amethyst", "aquamarine"], "Waterfall has no sapphire inn")
+	_check(tiers.call("Cruro") == ["pearl", "amethyst"] and tiers.call("Fuhrair") == ["pearl"] and tiers.call("Endlessboil") == ["pearl"], "the tribes and the empty lands keep their one or two cheap places")
+	_check(tiers.call("Gandew") == ["pearl", "amethyst", "aquamarine", "sapphire"], "Gandew has all four")
+
+
+## The road inns the World Lore names (issue #360): always there, at their
+## circle, whichever way he walks, and named in tonight's choice.
+func _test_road_names() -> void:
+	var named := 0
+	for r in RoadNights.all():
+		if str(r.name) != "":
+			named += 1
+	_check(named == (Inn.road().get("names", []) as Array).size(), "every named road inn stands on its road (%d)" % named)
+	_check(RoadNights.name_on("Forway", "Sanbi", 4) == "North Light Inn" and RoadNights.inn_on("Forway", "Sanbi", 4) != "", "North Light Inn on the Forway road")
+	_check(RoadNights.name_on("Sanbi", "Forway", 1) == "North Light Inn", "the same inn walking the other way")
+	_check(RoadNights.name_on("Freeish", "Deltacross", 3) == "Dry Wagon Inn" and RoadNights.inn_on("Freeish", "Deltacross", 3) != "", "Dry Wagon Inn stands even off a main road's every-circle rule")
+	var trip := Travel.find("Forway", "Sanbi")
+	var found := false
+	for i in 6:
+		for o in RoadNights.options(trip, i):
+			if str(o.get("name", "")) == "Long Bridge Rest":
+				found = true
+	_check(found, "tonight's choice names Long Bridge Rest")
 
 
 func _check(condition: bool, label: String) -> void:

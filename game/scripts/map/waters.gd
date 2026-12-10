@@ -106,6 +106,13 @@ static func pick_zone(save: Dictionary, place: String, water: String) -> void:
 	play.zones[place] = water
 
 
+## How often a fish caught at `place` in water of `kind` (or ocean zone
+## `water`) is the shiny version (waters.json "shiny": Fost Run, issue #360).
+static func shiny_chance(place: String, kind: String, water := "") -> float:
+	var s := spot(place, kind) if water == "" else {"water": water}
+	return float(entry(str(s.get("water", ""))).get("shiny", 0.0))
+
+
 static func rules() -> Dictionary:
 	return data().get("zones", {})
 

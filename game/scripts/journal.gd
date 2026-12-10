@@ -7,7 +7,7 @@ extends RefCounted
 ## journal stays right even if the catch log is trimmed one day.
 ##
 ## Entry: {"caught", "pearls_total", "biggest_cm", "biggest_quality",
-##         "best_quality", "first_caught_at", "last_caught_at"}
+##         "best_quality", "first_caught_at", "last_caught_at"(, "shiny")}
 
 
 ## Adds one catch (a catch-log entry) to `journal` in place.
@@ -28,6 +28,8 @@ static func record(journal: Dictionary, catch_entry: Dictionary) -> void:
 		e.biggest_cm = size
 		e.biggest_quality = quality
 	e.best_quality = maxi(int(e.best_quality), quality)
+	if bool(catch_entry.get("shiny", false)):   # Fost Run's shiny version (issue #360)
+		e["shiny"] = int(e.get("shiny", 0)) + 1
 	if str(e.first_caught_at).is_empty():
 		e.first_caught_at = when
 	e.last_caught_at = when

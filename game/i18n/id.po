@@ -306,6 +306,12 @@ msgstr "Tiap poin: firasat di mana dan kapan satu ikan lagi menggigit, dan cuaca
 msgid "A shark loan is long overdue and the danger is high: each night the sharks may threaten Itanema."
 msgstr "Pinjaman rentenir sudah lama menunggak dan bahayanya tinggi: setiap malam para rentenir bisa mengancam Itanema."
 
+msgid "A shiny one from Fost Run: the same fish, but some markets pay double for its looks."
+msgstr "Yang berkilau dari Fost Run: ikan yang sama, tetapi beberapa pasar membayar dua kali lipat karena penampilannya."
+
+msgid "A shiny one! Some markets pay double for its looks."
+msgstr "Yang berkilau! Beberapa pasar membayar dua kali lipat karena penampilannya."
+
 #. data/fish.json: dock_sanbi.description
 msgid "A small, plain offshoot of the Sanbi that lives off the docks: the same big lips and eyes, half the fight, and hardly worth selling."
 msgstr "Kerabat Sanbi yang kecil dan biasa saja yang hidup di dermaga: bibir dan mata besar yang sama, setengah perlawanannya, dan hampir tidak layak dijual."
@@ -452,6 +458,10 @@ msgstr "Semua ikan"
 
 msgid "All hearts"
 msgstr "Semua hati"
+
+#. data/inns.json: names.Old Fuhrair.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "All In Inn"
+msgstr "All In Inn"
 
 msgid "Almost"
 msgstr "Hampir"
@@ -647,6 +657,10 @@ msgstr "Bandit keluar dari reruntuhan Aldemeri. Mereka menginginkan alat pancing
 msgid "Bandits in blue hats ask for a \"donation\". They'd rather take your balls than fight."
 msgstr "Bandit bertopi biru meminta \"sumbangan\". Mereka lebih suka mengambil bolamu daripada berkelahi."
 
+#. data/inns.json: road.names Forway-Deltacross (a road inn's name: write it by sound, as the glossary spells names)
+msgid "Banhia Traveler's Inn"
+msgstr "Banhia Traveler's Inn"
+
 msgid "Barter with a Cruro"
 msgstr "Barter dengan Cruro"
 
@@ -696,9 +710,25 @@ msgstr "Lebih besar, lebih belang, dan jauh lebih galak dari tuna pelabuhan mana
 msgid "Biggest: %.1f cm (%s)"
 msgstr "Terbesar: %.1f cm (%s)"
 
+#. data/inns.json: names.SweetLake.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "Black Mead Inn"
+msgstr "Black Mead Inn"
+
+#. data/inns.json: road.names Forway-Deltacross (a road inn's name: write it by sound, as the glossary spells names)
+msgid "Blocked Road Inn"
+msgstr "Blocked Road Inn"
+
 #. data/places.json: Blood.name
 msgid "Blood"
 msgstr "Blood"
+
+#. data/inns.json: names.Flatland.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "Boiling Ramen Inn"
+msgstr "Boiling Ramen Inn"
+
+#. data/inns.json: names.Blood.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "Bone Meal Inn"
+msgstr "Bone Meal Inn"
 
 msgid "Bonk!"
 msgstr "Bonk!"
@@ -720,6 +750,10 @@ msgstr "Pinjam kekurangannya: %s"
 msgid "Both squares!"
 msgstr "Kedua kotak!"
 
+#. data/inns.json: names.Gandew.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+msgid "Both Tusks Hotel"
+msgstr "Both Tusks Hotel"
+
 #. data/achievements.json: bounty_paid.name
 msgid "Bounty Paid"
 msgstr "Hadiah diterima"
@@ -729,6 +763,10 @@ msgstr "Putus"
 
 msgid "Bring one"
 msgstr "Bawa satu"
+
+#. data/inns.json: names.Sanbi.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "Broken Beak Hotel"
+msgstr "Broken Beak Hotel"
 
 #. data/inns.json: names.Forway.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Broken Knuckle"
@@ -750,6 +788,10 @@ msgstr "Tabrak!"
 
 msgid "Bunk"
 msgstr "Ranjang"
+
+#. data/inns.json: names.Aldemeri.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Burnt Barn Too Inn"
+msgstr "Burnt Barn Too Inn"
 
 #, c-format
 msgid "But the debt went up by %s."
@@ -810,6 +852,10 @@ msgstr "Lempar ke kawanan!"
 #. data/fight_modes.json: cast_length.name
 msgid "Cast Length"
 msgstr "Jarak Lempar"
+
+#. data/inns.json: names.Bahyum.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Castle Mood Hostel"
+msgstr "Castle Mood Hostel"
 
 #. data/achievements.json: trophy_wall.about
 msgid "Catch 10 Hash fish."
@@ -931,6 +977,10 @@ msgstr "Nyaris saja"
 #, c-format
 msgid "Closed: it's Forrday, the rest day. The embassy opens again tomorrow: %s"
 msgstr "Tutup: hari ini Forrday, hari istirahat. Kedutaan buka lagi besok: %s"
+
+#. data/inns.json: names.Endlessboil.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Cloud Maker Camp"
+msgstr "Cloud Maker Camp"
 
 #. data/weather.json: weather cloudy
 msgid "Cloudy"
@@ -1211,6 +1261,11 @@ msgid_plural "%d sections"
 msgstr[0] "%d bagian"
 
 #, c-format
+msgid "%d shiny one caught in Fost Run."
+msgid_plural "%d shiny ones caught in Fost Run."
+msgstr[0] "%d ikan berkilau ditangkap di Fost Run."
+
+#, c-format
 msgid "%d skill point to spend"
 msgid_plural "%d skill points to spend"
 msgstr[0] "%d poin keahlian untuk dipakai"
@@ -1243,6 +1298,10 @@ msgstr "+%d%% harga pasar"
 #, c-format
 msgid "%d/%d cells, about"
 msgstr "%d/%d petak, sekitar"
+
+#. data/inns.json: names.Endlessfog.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Damp Blanket Hostel"
+msgstr "Damp Blanket Hostel"
 
 msgid "Danger sense"
 msgstr "Indra bahaya"
@@ -1386,6 +1445,9 @@ msgstr "Selesai!"
 msgid "Done: %d fights in %d s."
 msgstr "Selesai: %d pertarungan dalam %d dtk."
 
+msgid "double here for its looks"
+msgstr "dua kali lipat di sini karena penampilannya"
+
 #. data/sinoi_lines.json: Sinoi mumbles (strain). It means: Don't you dare... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Do’n’yo’DAR’…"
 msgstr "Ja’ngan’be’ra’ni’…"
@@ -1416,6 +1478,10 @@ msgstr "Seret ikan ke ransel, atau lepaskan."
 msgid "%drd"
 msgstr "%d"
 
+#. data/inns.json: names.Sundeath.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+msgid "Drenched in Perfume Hotel"
+msgstr "Drenched in Perfume Hotel"
+
 #. data/roundies.json: cocona_shell.about
 msgid "Drinks in the cities come in these; when you're done, you let it float away downstream."
 msgstr "Minuman di kota disajikan dalam ini; kalau sudah habis, biarkan hanyut ke hilir."
@@ -1425,6 +1491,10 @@ msgstr "Jatuh!"
 
 msgid "Drumroll! Tap fast!"
 msgstr "Tabuh genderang! Ketuk cepat!"
+
+#. data/inns.json: road.names Freeish-Deltacross (a road inn's name: write it by sound, as the glossary spells names)
+msgid "Dry Wagon Inn"
+msgstr "Dry Wagon Inn"
 
 #, c-format
 msgid "%dst"
@@ -1489,6 +1559,10 @@ msgstr "Kedutaan"
 
 msgid "Empty"
 msgstr "Kosongkan"
+
+#. data/inns.json: names.Tolerideme.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+msgid "Empty Glass Hotel"
+msgstr "Empty Glass Hotel"
 
 #. data/junk.json: junk_empty_nari_gel_vial.name (junk or treasure from the World Lore)
 msgid "Empty Nari Gel Vial"
@@ -1569,6 +1643,10 @@ msgstr[0] "Fake Skin menyembunyikannya %d malam lagi."
 #. data/calendar.json: season
 msgid "Fall"
 msgstr "Musim gugur"
+
+#. data/inns.json: names.Tastyleaf.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Fallen Leaf Hostel"
+msgstr "Fallen Leaf Hostel"
 
 #. data/road_events.json: falling_greenbread.title (an event on the road; kid friendly, plain words)
 msgid "Falling Greenbread"
@@ -1654,6 +1732,10 @@ msgstr "Pertama ditangkap: %s"
 msgid "First Sale"
 msgstr "Penjualan pertama"
 
+#. data/inns.json: road.names Forway-Flatland (a road inn's name: write it by sound, as the glossary spells names)
+msgid "First Steam Inn"
+msgstr "First Steam Inn"
+
 #. data/achievements.json: first_week.name
 msgid "First Week"
 msgstr "Minggu pertama"
@@ -1669,6 +1751,10 @@ msgstr "Permainan ikan: coba modenya"
 
 msgid "Fish go to the fish buyer"
 msgstr "Ikan pergi ke penjual ikan"
+
+#. data/inns.json: names.Sanbi.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Fish Gut Hostel"
+msgstr "Fish Gut Hostel"
 
 msgid "Fish on"
 msgstr "Lanjut memancing"
@@ -1703,6 +1789,10 @@ msgstr "I’kan’ju’ga’ti’dur’"
 msgid "Five tabs, the most a fisher can carry."
 msgstr "Lima tab, paling banyak yang bisa dibawa seorang nelayan."
 
+#. data/inns.json: names.Tolerideme.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Fixed Price Hostel"
+msgstr "Fixed Price Hostel"
+
 #. data/places.json: Flatland.name
 msgid "Flatland"
 msgstr "Flatland"
@@ -1713,6 +1803,10 @@ msgstr "Sentak!"
 #. data/weather.json: weather fog
 msgid "Fog"
 msgstr "Kabut"
+
+#. data/inns.json: names.Endlessfog.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+msgid "Fogged Window Hotel"
+msgstr "Fogged Window Hotel"
 
 #. data/waters.json: S7.name
 msgid "Fogwater"
@@ -1726,6 +1820,10 @@ msgstr "Ikuti jalurnya"
 
 msgid "Follow the wake"
 msgstr "Ikuti jejak airnya"
+
+#. data/inns.json: names.Freeish.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "FoodShare Inn"
+msgstr "FoodShare Inn"
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Forrday"
@@ -1779,6 +1877,10 @@ msgstr "Pemberitahuan Forway: bayar sedikit dalam %d hari, dan sebelum utangmu m
 #. data/junk.json: junk_soggy_forway_and_you.lore (a line about it)
 msgid "Forway's weekly journal, too soggy to read."
 msgstr "Koran mingguan Forway, terlalu basah untuk dibaca."
+
+#. data/inns.json: names.Sundeath.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "Fost Eye Inn"
+msgstr "Fost Eye Inn"
 
 #. data/gear.json: camp_fost_pavilion.name
 msgid "Fost-lit pavilion"
@@ -1899,6 +2001,10 @@ msgstr "Dapatkan semua jenis pernak-pernik dari para White Roundie."
 msgid "Get the fish across the currents. Tap to hop forward a row, swipe left or right to sidestep, swipe down to hop back. Don't wait too long: the current pulls."
 msgstr "Bawa ikan menyeberangi arus. Ketuk untuk melompat maju satu baris, usap kiri atau kanan untuk menghindar, usap ke bawah untuk mundur. Jangan menunggu lama: arus menarik."
 
+#. data/inns.json: names.Flatland.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Geyser Side Hostel"
+msgstr "Geyser Side Hostel"
+
 msgid "Gifts and treasures you've found. Tap one to add it to the sale."
 msgstr "Hadiah dan harta yang kamu temukan. Ketuk satu untuk menambahkannya ke penjualan."
 
@@ -1928,6 +2034,14 @@ msgstr "Beri mereka ikan supaya cepat"
 #, c-format
 msgid "Give: %s"
 msgstr "Beri: %s"
+
+#. data/inns.json: road.names Sanbi-Waterfall (a road inn's name: write it by sound, as the glossary spells names)
+msgid "Glowing Harbor Inn"
+msgstr "Glowing Harbor Inn"
+
+#. data/inns.json: names.Tastyleaf.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+msgid "Glowing Tree Hotel"
+msgstr "Glowing Tree Hotel"
 
 msgid "Go fishing"
 msgstr "Pergi memancing"
@@ -1970,6 +2084,10 @@ msgstr "baik"
 msgid "Good ending"
 msgstr "Akhir yang baik"
 
+#. data/inns.json: names.Bahyum.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "Good Mood Inn"
+msgstr "Good Mood Inn"
+
 #. data/sinoi_lines.json: Sinoi mumbles (fish_more). It means: A good day for them. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Goo’day’fer’em’"
 msgstr "Ha’ri’ba’gus’bu’at’me’re’ka’"
@@ -1997,8 +2115,16 @@ msgstr "KE’NA’!"
 msgid "Great"
 msgstr "Hebat"
 
+#. data/inns.json: names.Blood.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+msgid "Great Hunter Hotel"
+msgstr "Great Hunter Hotel"
+
 msgid "Great shaking!"
 msgstr "Kocokan mantap!"
+
+#. data/inns.json: names.Freeish.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+msgid "Green Circle Hotel"
+msgstr "Green Circle Hotel"
 
 #, c-format
 msgid "Grill a %s"
@@ -2047,9 +2173,17 @@ msgstr "Ha’! Ke’na’!"
 msgid "Half"
 msgstr "Setengah"
 
+#. data/inns.json: names.Freeish.sapphire (an inn's name: write it by sound, as the glossary spells names)
+msgid "Half Face Hotel"
+msgstr "Half Face Hotel"
+
 #. data/eguas.json: child.about (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Half the fare on every trip, and saddlebags: one more tab in the backpack."
 msgstr "Setengah ongkos di setiap perjalanan, dan tas pelana: satu tab lagi di ransel."
+
+#. data/inns.json: names.Cruro.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Half-Cruro Guest Hut"
+msgstr "Half-Cruro Guest Hut"
 
 #. data/junk.json: junk_half_eaten_fish.name (junk or treasure from the World Lore)
 msgid "Half-eaten Fish"
@@ -2236,6 +2370,10 @@ msgstr "Pukul gendang saat tiap not sampai di lingkaran: not sian di tengah sian
 msgid "Hit!"
 msgstr "Kena!"
 
+#. data/inns.json: names.SweetLake.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+msgid "Hive View Hotel"
+msgstr "Hive View Hotel"
+
 #. data/achievements.json: sapphire_purse.about
 msgid "Hold a sapphire's worth: 5,000 pearls."
 msgstr "Simpan senilai satu Sapphire: 5.000 Pearl."
@@ -2299,6 +2437,10 @@ msgstr "Impor dibatalkan."
 
 msgid "Import save"
 msgstr "Impor simpanan"
+
+#, c-format
+msgid "In Fost Run, about 1 fish in %d is a shiny one."
+msgstr "Di Fost Run, sekitar 1 dari %d ikan adalah yang berkilau."
 
 #. data/water_map.json: S1.where
 msgid "In front of Sanbi, from Northpoint past Saltwater to Fastwater, and the inlet up to Fostwater."
@@ -2401,6 +2543,9 @@ msgstr "Logogramnya bilang segel ini dibuat sebelum 987 A.G. Ada orang yang meng
 
 msgid "Its market buys Hash fish, and pays extra."
 msgstr "Pasarnya membeli ikan Hash, dan membayar lebih."
+
+msgid "Its market pays double for shiny fish, for the looks."
+msgstr "Pasarnya membayar dua kali lipat untuk ikan berkilau, demi penampilannya."
 
 #. data/fish.json: hash_bagnazu.lore
 msgid "Its meat smells rotten and metallic. Bring a piece back and the bounty board pays anyway."
@@ -2524,6 +2669,10 @@ msgstr "Menangkap sampai"
 msgid "Language"
 msgstr "Bahasa"
 
+#. data/inns.json: names.Wingarest.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+msgid "Lazy Morning Hotel"
+msgstr "Lazy Morning Hotel"
+
 #. data/fight_modes.json: leap_hold.name
 msgid "Leap Run"
 msgstr "Lari Lompat"
@@ -2581,6 +2730,10 @@ msgstr "Level %d: ada poin keahlian untuk dipakai"
 msgid "Le’s’se’wha’bi’es’"
 msgstr "Li’at’apa’yang’gi’git’"
 
+#. data/inns.json: names.Flatland.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+msgid "Life 'n' Oasis Resort"
+msgstr "Life 'n' Oasis Resort"
+
 #. data/gear.json: weights.light.name
 msgid "Light"
 msgstr "Ringan"
@@ -2604,6 +2757,10 @@ msgstr "Joran ringan Sapphire"
 #, c-format
 msgid "Likelier in: %s"
 msgstr "Lebih sering di: %s"
+
+#. data/inns.json: names.Sanbi.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+msgid "Lime White Hotel"
+msgstr "Lime White Hotel"
 
 #. data/fight_modes.json: line_guard.name
 msgid "Line Guard"
@@ -2632,6 +2789,10 @@ msgstr "Rentenir: bahaya %s."
 msgid "Loans"
 msgstr "Pinjaman"
 
+#. data/inns.json: road.names Forway-Sanbi (a road inn's name: write it by sound, as the glossary spells names)
+msgid "Long Bridge Rest"
+msgstr "Long Bridge Rest"
+
 #. data/achievements.json: long_haul.name
 msgid "Long Haul"
 msgstr "Perjalanan jauh"
@@ -2639,6 +2800,10 @@ msgstr "Perjalanan jauh"
 #. data/inns.json: names.Waterfall.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Longing for Sun Hotel"
 msgstr "Longing for Sun Hotel"
+
+#. data/inns.json: names.Endlessfog.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "Lonllow Breadcake Inn"
+msgstr "Lonllow Breadcake Inn"
 
 #. data/junk.json: junk_loose_pearl.name (junk or treasure from the World Lore)
 msgid "Loose Pearl"
@@ -2862,6 +3027,10 @@ msgstr "Gerakkan jarimu naik turun untuk menjig, dengan irama yang stabil, seper
 msgid "Moves every fish this market buys onto the crate."
 msgstr "Menaruh setiap ikan yang dibeli pasar ini ke peti."
 
+#. data/inns.json: names.Wingarest.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Mud Hole Hostel"
+msgstr "Mud Hole Hostel"
+
 msgid "Music"
 msgstr "Musik"
 
@@ -2904,12 +3073,20 @@ msgstr "Jala"
 msgid "Net Sweep"
 msgstr "Sapuan Jaring"
 
+#. data/inns.json: names.Ganyrami.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+msgid "Never Robbed Hotel"
+msgstr "Never Robbed Hotel"
+
 #. data/sinoi_lines.json: Sinoi mumbles (fish_unknown). It means: Never seen that one. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Nev’seen’da’un’"
 msgstr "Be’lum’per’nah’li’hat’"
 
 msgid "New bounties every day, and every embassy posts its own."
 msgstr "Hadiah baru setiap hari, dan tiap kedutaan punya sendiri."
+
+#. data/inns.json: names.Ganyrami.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "New Name Inn"
+msgstr "New Name Inn"
 
 msgid "New version ready: tap to update"
 msgstr "Versi baru siap: ketuk untuk memperbarui"
@@ -2950,8 +3127,16 @@ msgstr "Tidak ada %s."
 msgid "No art here yet"
 msgstr "Belum ada gambar di sini"
 
+#. data/inns.json: names.Ganyrami.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "No Badge Hostel"
+msgstr "No Badge Hostel"
+
 msgid "No demo for this mode yet"
 msgstr "Belum ada demo untuk mode ini"
+
+#. data/inns.json: names.Fuhrair.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "No Door Lodge"
+msgstr "No Door Lodge"
 
 msgid "No fish caught this month yet"
 msgstr "Belum ada ikan bulan ini"
@@ -3032,6 +3217,10 @@ msgstr "Ha’ri’ni’ng’gak’ada’"
 #. data/fish.json: rewards.quality_names
 msgid "Normal"
 msgstr "Biasa"
+
+#. data/inns.json: road.names Forway-Sanbi (a road inn's name: write it by sound, as the glossary spells names)
+msgid "North Light Inn"
+msgstr "North Light Inn"
 
 msgid "Not caught yet."
 msgstr "Belum tertangkap."
@@ -3179,6 +3368,10 @@ msgstr "Dalam perjalanan ke %s"
 msgid "On the road: %s"
 msgstr "Di jalan: %s"
 
+#. data/inns.json: names.Tolerideme.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "On Time Inn"
+msgstr "On Time Inn"
+
 #, c-format
 msgid "One loan at a time, %d%% a day, signed in blood like every contract. Until it's paid, %d%% of everything you sell or hand in goes to Forway."
 msgstr "Satu pinjaman setiap kali, %d%% sehari, ditandatangani dengan darah seperti setiap kontrak. Sampai lunas, %d%% dari semua yang kamu jual atau serahkan masuk ke Forway."
@@ -3186,6 +3379,10 @@ msgstr "Satu pinjaman setiap kali, %d%% sehari, ditandatangani dengan darah sepe
 #, c-format
 msgid "One loan in this region, %d%% a day, signed in blood. Nothing is taken from your sales: pay it all back here within %d days."
 msgstr "Satu pinjaman per wilayah, %d%% sehari, ditandatangani dengan darah. Tidak ada yang dipotong dari penjualanmu: lunasi semuanya di sini dalam %d hari."
+
+#. data/inns.json: names.Hifuna.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "One Way Camp"
+msgstr "One Way Camp"
 
 msgid "Only a heavy sapphire rod can hold a legend."
 msgstr "Hanya joran berat Sapphire yang sanggup menahan ikan legenda."
@@ -3298,6 +3495,10 @@ msgstr "Elus"
 #. data/gear.json: camp_patched_tent.name
 msgid "Patched tent"
 msgstr "Tenda tambalan"
+
+#. data/inns.json: names.Sundeath.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Pathway Hostel"
+msgstr "Pathway Hostel"
 
 #. data/calendar.json: month (a name: written by sound)
 msgid "Paulin"
@@ -3519,6 +3720,10 @@ msgstr "Siap"
 
 msgid "Ready-made saves"
 msgstr "Simpanan siap pakai"
+
+#. data/inns.json: names.Forway.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+msgid "Red Corner Hotel"
+msgstr "Red Corner Hotel"
 
 #. data/fight_modes.json: reef_slide.name
 msgid "Reef Slide"
@@ -3828,6 +4033,10 @@ msgstr "Sabala"
 msgid "Sail skiff"
 msgstr "Perahu layar kecil"
 
+#. data/inns.json: names.Triangle.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "Same Hour Inn"
+msgstr "Same Hour Inn"
+
 #. data/fish.json: sanbi.name
 #. data/places.json: Sanbi.name
 msgid "Sanbi"
@@ -3867,6 +4076,10 @@ msgstr "Kerajaan Sanbi"
 #. data/fish.json: hash_bagnazu.region
 msgid "Sanbi swamps"
 msgstr "Rawa Sanbi"
+
+#. data/inns.json: names.Gandew.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Sandal Rack Hostel"
+msgstr "Sandal Rack Hostel"
 
 #. data/road_events.json: sandstorm.title (an event on the road; kid friendly, plain words)
 msgid "Sandstorm"
@@ -4032,8 +4245,19 @@ msgstr "*gemetar* …gak’ku’at’pe’gang’jo’ran’"
 msgid "Share"
 msgstr "Bagikan"
 
+#, c-format
+msgid "Shiny %s"
+msgstr "%s berkilau"
+
+msgid "Shiny fish"
+msgstr "Ikan berkilau"
+
 msgid "Shore"
 msgstr "Pantai"
+
+#. data/inns.json: road.names Forway-Flatland (a road inn's name: write it by sound, as the glossary spells names)
+msgid "Shore Cast Inn"
+msgstr "Shore Cast Inn"
 
 msgid "Short of pearls? A Forway embassy can lend you the rest."
 msgstr "Kurang Pearl? Kedutaan Forway bisa meminjamkan sisanya."
@@ -4308,6 +4532,10 @@ msgstr "Di selatan dan timur Triangle."
 msgid "Spent Nari Stone"
 msgstr "Batu nari terpakai"
 
+#. data/inns.json: names.Old Fuhrair.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+msgid "Spent Sapphire Hotel"
+msgstr "Spent Sapphire Hotel"
+
 msgid "Spin anticlockwise"
 msgstr "Putar berlawanan arah jarum jam"
 
@@ -4390,6 +4618,10 @@ msgstr "STEEN’! SE’BI’JI’BO’LA’STEEN’!"
 msgid "Steer through it!"
 msgstr "Kemudikan menembusnya!"
 
+#. data/inns.json: names.SweetLake.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Sticky Floor Hostel"
+msgstr "Sticky Floor Hostel"
+
 msgid "Still ahead. More Fish sense lets Sinoi feel the weather further ahead."
 msgstr "Masih di depan. Insting ikan yang lebih tinggi membuat Sinoi merasakan cuaca lebih jauh."
 
@@ -4424,6 +4656,10 @@ msgstr "Disimpan di Forway: %s"
 #. data/weather.json: weather storm
 msgid "Storm"
 msgstr "Badai"
+
+#. data/inns.json: names.Triangle.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+msgid "Storm-Proof Hotel"
+msgstr "Storm-Proof Hotel"
 
 #. data/waters.json: S11.name
 msgid "Stormwater"
@@ -4499,6 +4735,10 @@ msgstr "Matahari terbenam di %s."
 
 msgid "Support us"
 msgstr "Dukung kami"
+
+#. data/inns.json: names.Cruro.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "Swamp Pearl Hut"
+msgstr "Swamp Pearl Hut"
 
 #. data/places.json: Cruro.water
 msgid "Swamp, channels"
@@ -4657,6 +4897,14 @@ msgstr "Yang besar di Lukewarm Lake sudah belajar makan orang. Di Freeish yang k
 msgid "The biggest backpack there is."
 msgstr "Ransel terbesar yang ada."
 
+#. data/inns.json: names.Sanbi.sapphire (an inn's name: write it by sound, as the glossary spells names)
+msgid "The Biggest Catch"
+msgstr "The Biggest Catch"
+
+#. data/inns.json: names.Forway.sapphire (an inn's name: write it by sound, as the glossary spells names)
+msgid "The Black Bathtub"
+msgstr "The Black Bathtub"
+
 #. data/road_events.json: blue_wozens.title (an event on the road; kid friendly, plain words)
 msgid "The Blue Wozens"
 msgstr "Blue Wozens"
@@ -4674,6 +4922,10 @@ msgstr "Kartu yang didapat Sinoi di setiap lingkaran: penginapan pinggir jalan, 
 
 msgid "The cast of A Husband Out of This World, bowing under the title"
 msgstr "Para tokoh A Husband Out of This World membungkuk di bawah judul"
+
+#. data/inns.json: names.Tolerideme.sapphire (an inn's name: write it by sound, as the glossary spells names)
+msgid "The Corkscrew & Shovel"
+msgstr "The Corkscrew & Shovel"
 
 msgid "The crate is full: sell these first"
 msgstr "Peti sudah penuh: jual ini dulu"
@@ -4712,6 +4964,10 @@ msgstr "Ikan melesat ke hilir. Usap kiri atau kanan untuk pindah jalur menghinda
 #. data/fight_modes.json: wake_trail.hint
 msgid "The fish swims ahead and leaves a wake. Keep your finger inside the wake and follow it the way the fish went, before its tail fades under you."
 msgstr "Ikan berenang di depan dan meninggalkan jejak. Jaga jarimu di dalam jejak dan ikuti arah ikan pergi, sebelum ekornya memudar di bawah jarimu."
+
+#. data/inns.json: names.Deltacross.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "The Floating Egua Hotel"
+msgstr "The Floating Egua Hotel"
 
 msgid "The game's main menu: the A Husband Out of This World logo over a sunset sky, and the title Sinoi the Fisherman"
 msgstr "Menu utama game: logo A Husband Out of This World di atas langit senja, dan judul Sinoi the Fisherman"
@@ -4777,6 +5033,10 @@ msgstr "Api unggun para pedagang (gratis)"
 msgid "The merchants' offer"
 msgstr "Tawaran para pedagang"
 
+#. data/inns.json: names.Gandew.sapphire (an inn's name: write it by sound, as the glossary spells names)
+msgid "The Mountain Greeting"
+msgstr "The Mountain Greeting"
+
 msgid "The next heart has only just begun. Sell fish here to fill it."
 msgstr "Hati berikutnya baru mulai. Jual ikan di sini untuk mengisinya."
 
@@ -4826,9 +5086,17 @@ msgstr "Air si penjual obat palsu, masih tersegel. Tidak pernah sepadan harganya
 msgid "The soundtrack"
 msgstr "Soundtrack"
 
+#. data/inns.json: names.Forway.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "The Stamped Form Inn"
+msgstr "The Stamped Form Inn"
+
 #, c-format
 msgid "The stranger who borrowed %s never came back."
 msgstr "Orang asing yang meminjam %s tidak pernah kembali."
+
+#. data/inns.json: names.Deltacross.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+msgid "The Sunken Egua Hotel"
+msgstr "The Sunken Egua Hotel"
 
 msgid "The taking at night, then game over"
 msgstr "Penculikan di malam hari, lalu permainan berakhir"
@@ -4888,6 +5156,10 @@ msgstr "Kabut tebal datang, dan perahu melaju sangat pelan."
 msgid "Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better."
 msgstr "Benda-benda datang ke arah Sinoi. Geser jarimu ke kiri dan kanan untuk menghindarinya. Makin lama tanpa tabrakan, makin bagus."
 
+#. data/inns.json: names.Triangle.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Third Corner Hostel"
+msgstr "Third Corner Hostel"
+
 msgid "This"
 msgstr "Ini"
 
@@ -4932,6 +5204,10 @@ msgstr "Time Keeper"
 
 msgid "Time to fish."
 msgstr "Waktunya memancing."
+
+#. data/inns.json: road.names Tolerideme-Waterfall (a road inn's name: write it by sound, as the glossary spells names)
+msgid "To Bed Inn"
+msgstr "To Bed Inn"
 
 msgid "To the market"
 msgstr "Ke pasar"
@@ -5120,9 +5396,17 @@ msgstr "Hanyut Kembar"
 msgid "Two Crocus hide in the reeds, waiting for a snack."
 msgstr "Dua Crocus bersembunyi di alang-alang, menunggu camilan."
 
+#. data/inns.json: names.Deltacross.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Two Pearl Hostel"
+msgstr "Two Pearl Hostel"
+
 #. data/backpack.json: bags.canvas.about
 msgid "Two tabs: room for 8 Sanbi."
 msgstr "Dua tab: muat 8 Sanbi."
+
+#. data/inns.json: names.Gandew.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "Two-Handed Bowl Inn"
+msgstr "Two-Handed Bowl Inn"
 
 #. data/sinoi_lines.json: Sinoi mumbles (lost). It means: Ugh, it slipped. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ugh’—slip’d’"
@@ -5216,6 +5500,10 @@ msgstr "Pengembara"
 
 msgid "Want a language added?"
 msgstr "Ingin bahasa lain ditambahkan?"
+
+#. data/inns.json: names.Blood.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Warm Ash Hostel"
+msgstr "Warm Ash Hostel"
 
 #, c-format
 msgid "Water: %s"
@@ -5329,6 +5617,10 @@ msgstr "White Roundie berenang di samping perahu. Mereka mau menukar harta denga
 msgid "Whiteland Sea"
 msgstr "Whiteland Sea"
 
+#. data/inns.json: names.Tastyleaf.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "WhiteLeaf Hotel/Tavern"
+msgstr "WhiteLeaf Hotel/Tavern"
+
 #. data/sinoi_lines.json: Sinoi mumbles (big). It means: Whoa, a big one! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "WHOA’—bi’un’!"
 msgstr "WAH’—ge’de’!"
@@ -5429,6 +5721,10 @@ msgstr "Salah"
 
 msgid "Wrong colour!"
 msgstr "Warna salah!"
+
+#. data/inns.json: names.Freeish.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Wrong Feet Hostel"
+msgstr "Wrong Feet Hostel"
 
 msgid "Wrong way!"
 msgstr "Arah salah!"

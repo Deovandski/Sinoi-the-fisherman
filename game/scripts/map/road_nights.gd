@@ -18,7 +18,7 @@ extends RefCounted
 ## Where the road inns stand never changes, whichever way he walks the road.
 ## Numbers: inns.json "road".
 ##
-##   RoadNights.options(save, trip, i)   # [{"id", "price"}] after circle i
+##   RoadNights.options(save, trip, i)   # [{"id", "price"(, "name")}] after circle i
 ##   RoadNights.sleep(save, "campfire", 0)
 
 const ROUGH := Inn.ROUGH
@@ -40,7 +40,7 @@ static func inn_on(a: String, b: String, k: int) -> String:
 	var road := Inn.road()
 	var every: Dictionary = road.get("every", {})
 	var step := maxi(int(every.get("main", 1)) if Travel.is_main_road(a, b) else int(every.get("other", 2)), 1)
-	if (ck + 1) % step != 0:
+	if (ck + 1) % step != 0 and _named(str(r.from), str(r.to), ck) == "":   # a road inn the lore names is always there (issue #360)
 		return ""
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash("road-inn|%s|%s|%d" % [str(r.from), str(r.to), ck])
@@ -55,6 +55,30 @@ static func inn_on(a: String, b: String, k: int) -> String:
 			return t
 		x -= p
 	return "pearl"
+
+
+## The World Lore's name for the road inn at circle `k` (counted from `a`)
+## of the road from `a` to `b` (inns.json "road" › "names", issue #360), or
+## "" when it has none.
+static func name_on(a: String, b: String, k: int) -> String:
+	var r := _route(a, b)
+	if r.is_empty():
+		return ""
+	var ck := k if str(r.from) == a else int(r.circles) - 1 - k
+	return _named(str(r.from), str(r.to), ck)
+
+
+static func _named(from: String, to: String, ck: int) -> String:
+	for n in Inn.road().get("names", []):
+		if str(n.from) == from and str(n.to) == to and int(n.k) == ck:
+			return str(n.name)
+	return ""
+
+
+## The road inn's lore name after circle `i` of `trip`, or "".
+static func name_at(trip: Dictionary, i: int) -> String:
+	var leg := RoadEvents.leg_at(trip, i)
+	return "" if leg.is_empty() else name_on(str(leg.from), str(leg.to), int(leg.k))
 
 
 ## The road inn after circle `i` of `trip`.
@@ -87,7 +111,11 @@ static func options(trip: Dictionary, i: int, camp := "", save := {}, way_id := 
 		return out
 	var inn := inn_at(trip, i)
 	if inn != "":
-		out.append({"id": inn, "price": roundi(price(inn) * Travel.inn_share(way_id))})
+		var o := {"id": inn, "price": roundi(price(inn) * Travel.inn_share(way_id))}
+		var lore := name_at(trip, i)
+		if lore != "":
+			o["name"] = lore
+		out.append(o)
 	var fire := not leg.is_empty() and Travel.is_main_road(str(leg.from), str(leg.to))
 	if not save.is_empty():
 		var best := Gear.best_camp(Bags.backpack(save.play))
@@ -104,7 +132,7 @@ static func sleep(save: Dictionary, id: String, cost: int) -> String:
 	return Inn.sleep_as(save, id, cost)
 
 
-## Every road inn on the map: [{"from", "to", "k", "tier", "main"}] (for
+## Every road inn on the map: [{"from", "to", "k", "tier", "main", "name"}] (for
 ## Debug › Inns).
 static func all() -> Array:
 	var out := []
@@ -112,7 +140,7 @@ static func all() -> Array:
 		for k in int(r.circles):
 			var t := inn_on(str(r.from), str(r.to), k)
 			if t != "":
-				out.append({"from": str(r.from), "to": str(r.to), "k": k, "tier": t, "main": Travel.is_main_road(str(r.from), str(r.to))})
+				out.append({"from": str(r.from), "to": str(r.to), "k": k, "tier": t, "main": Travel.is_main_road(str(r.from), str(r.to)), "name": _named(str(r.from), str(r.to), k)})
 	return out
 
 

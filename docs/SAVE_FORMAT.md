@@ -18,12 +18,12 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 - **Heading from alpha into beta:** prepare to **lock the save format for 1.0**: review every key, remove placeholders and write the final version of this page.
 - **From 1.0 on:** the format is locked; changes must be additive and always migrate (`_migrate()` comes back then, with tests from the 1.0 format on).
 
-## Version 50 (current)
+## Version 51 (current)
 
 ```json
 {
   "format": "sinoi-save",
-  "version": 50,
+  "version": 51,
   "game_version": "0.2",
   "created_at": "2026-11-08T13:00:00",
   "updated_at": "2026-11-08T13:05:12",
@@ -141,7 +141,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | `play.steen` | object | Sinoi's Steen habit (issue #435, since version 43; `data/steen.json`): `sticks` (the bundles he carries, a day each; a new game starts with 5) and `without` (days since he last chewed: 0 when he chewed this morning). Every night he chews one if he has one, else `without` grows; it picks the stage (calm, out of Steen, itchy, craving, withdrawn). Missing means a fresh habit. |
 | `play.zones` | object | The ocean zone he picked last at each city (issue #432): place id → water id (`waters.json`), where *Go fishing* goes until he picks another on the boat chart. Missing means each city's first zone. |
 | `play.tab_colors` | array | The colour of each backpack tab, in order (issue #307): an index into the tab palette (`BackpackView.TAB_COLOURS`, 0-7), or -1 for the plain one. Missing entries are plain. Painted from the tab bar. |
-| `catches` | array | Catch log, filled by fishing trips and the fish test. Each entry: `fish` (id), `pearls` earned (0 for a trip catch until it is sold), `quality` (tier index into `rewards.quality_names` in `fish.json`: 0 Normal … 3 Prime), `size_cm`, `streak` (catches already in a row when it was caught) and `caught_at` (the real time). A trip catch also has `day` (the game day, `play.day`: the calendar shows it on that day, issue #146), `place` and `night`, and `young: true` when the fish was young (issue #45), `legend: true` when it was a legend (issue #269, since version 41); fish-test catches and catches from older saves have no `day` and stay off the calendar. |
+| `catches` | array | Catch log, filled by fishing trips and the fish test. Each entry: `fish` (id), `pearls` earned (0 for a trip catch until it is sold), `quality` (tier index into `rewards.quality_names` in `fish.json`: 0 Normal … 3 Prime), `size_cm`, `streak` (catches already in a row when it was caught) and `caught_at` (the real time). A trip catch also has `day` (the game day, `play.day`: the calendar shows it on that day, issue #146), `place` and `night`, and `young: true` when the fish was young (issue #45), `legend: true` when it was a legend (issue #269, since version 41), `shiny: true` when it was a shiny one from Fost Run (issue #360, since version 51); fish-test catches and catches from older saves have no `day` and stay off the calendar. |
 | `journal` | object | The fishing journal, one entry per fish id caught. Average payoff = `pearls_total` ÷ `caught`. |
 | `journal.<id>.caught`, `.pearls_total` | int | How many of that fish were caught, and the pearls they paid in total. |
 | `journal.<id>.biggest_cm`, `.biggest_quality` | float, int | The biggest catch and that catch's quality tier. |
@@ -216,6 +216,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | 48 | `play` gains `bank`: balls stored with Forway, what he asked to take out, and the stranger's blood contracts (issue #270). Missing means nothing stored. |
 | 49 | `play.backpack` can hold junk and treasure (`junk_…` items with `"junk": true` in their `data`) and a net (`net_…`); issue #349. |
 | 50 | `play.loans.forway` gains `borrowed`, `last_paid`, `warned_day`, `default_day` and `seized`, and `play.loans` gains `forway_banned`, `forway_notice` and `forway_seized`: Forway calls in the debt (issue #327). An older loan counts what it owes as borrowed and its first day as the last payment. |
+| 51 | Shiny fish from Fost Run (issue #360): a catch-log entry and a backpack piece's data can have `"shiny": true`, its backpack item ends in `_shiny` (`karkoi_shiny`, `karkoi_young_shiny`), and a journal entry can count `shiny`. Nothing changes in an older save. |
 
 ## Import rules
 

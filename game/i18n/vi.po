@@ -306,6 +306,12 @@ msgstr "Mỗi điểm: cảm nhận nơi và lúc một loài cá nữa cắn c�
 msgid "A shark loan is long overdue and the danger is high: each night the sharks may threaten Itanema."
 msgstr "Một khoản vay nặng lãi đã quá hạn từ lâu và nguy hiểm đang cao: mỗi đêm bọn chúng có thể đe dọa Itanema."
 
+msgid "A shiny one from Fost Run: the same fish, but some markets pay double for its looks."
+msgstr "Một con óng ánh từ Fost Run: vẫn là loài cá đó, nhưng vài chợ trả gấp đôi vì vẻ ngoài của nó."
+
+msgid "A shiny one! Some markets pay double for its looks."
+msgstr "Một con óng ánh! Vài chợ trả gấp đôi vì vẻ ngoài của nó."
+
 #. data/fish.json: dock_sanbi.description
 msgid "A small, plain offshoot of the Sanbi that lives off the docks: the same big lips and eyes, half the fight, and hardly worth selling."
 msgstr "Một nhánh Sanbi nhỏ, tầm thường sống quanh bến tàu: vẫn môi to mắt lớn, chỉ khỏe bằng một nửa, và hầu như chẳng đáng bán."
@@ -452,6 +458,10 @@ msgstr "Tất cả cá"
 
 msgid "All hearts"
 msgstr "Đủ mọi tim"
+
+#. data/inns.json: names.Old Fuhrair.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "All In Inn"
+msgstr "All In Inn"
 
 msgid "Almost"
 msgstr "Gần đầy"
@@ -647,6 +657,10 @@ msgstr "Bọn cướp trèo ra từ phế tích Aldemeri. Chúng muốn đồ c�
 msgid "Bandits in blue hats ask for a \"donation\". They'd rather take your balls than fight."
 msgstr "Bọn cướp đội mũ xanh xin một khoản \"quyên góp\". Chúng thà lấy bi của bạn còn hơn đánh nhau."
 
+#. data/inns.json: road.names Forway-Deltacross (a road inn's name: write it by sound, as the glossary spells names)
+msgid "Banhia Traveler's Inn"
+msgstr "Banhia Traveler's Inn"
+
 msgid "Barter with a Cruro"
 msgstr "Đổi chác với một Cruro"
 
@@ -696,9 +710,25 @@ msgstr "To hơn, loang lổ hơn và dữ hơn nhiều so với bất kỳ con c
 msgid "Biggest: %.1f cm (%s)"
 msgstr "Lớn nhất: %.1f cm (%s)"
 
+#. data/inns.json: names.SweetLake.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "Black Mead Inn"
+msgstr "Black Mead Inn"
+
+#. data/inns.json: road.names Forway-Deltacross (a road inn's name: write it by sound, as the glossary spells names)
+msgid "Blocked Road Inn"
+msgstr "Blocked Road Inn"
+
 #. data/places.json: Blood.name
 msgid "Blood"
 msgstr "Blood"
+
+#. data/inns.json: names.Flatland.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "Boiling Ramen Inn"
+msgstr "Boiling Ramen Inn"
+
+#. data/inns.json: names.Blood.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "Bone Meal Inn"
+msgstr "Bone Meal Inn"
 
 msgid "Bonk!"
 msgstr "Cốp!"
@@ -720,6 +750,10 @@ msgstr "Vay phần còn thiếu: %s"
 msgid "Both squares!"
 msgstr "Cả hai ô!"
 
+#. data/inns.json: names.Gandew.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+msgid "Both Tusks Hotel"
+msgstr "Both Tusks Hotel"
+
 #. data/achievements.json: bounty_paid.name
 msgid "Bounty Paid"
 msgstr "Đã nhận thưởng"
@@ -729,6 +763,10 @@ msgstr "Đứt"
 
 msgid "Bring one"
 msgstr "Mang một con tới"
+
+#. data/inns.json: names.Sanbi.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "Broken Beak Hotel"
+msgstr "Broken Beak Hotel"
 
 #. data/inns.json: names.Forway.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Broken Knuckle"
@@ -750,6 +788,10 @@ msgstr "Va!"
 
 msgid "Bunk"
 msgstr "Giường"
+
+#. data/inns.json: names.Aldemeri.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Burnt Barn Too Inn"
+msgstr "Burnt Barn Too Inn"
 
 #, c-format
 msgid "But the debt went up by %s."
@@ -810,6 +852,10 @@ msgstr "Quăng vào đàn cá!"
 #. data/fight_modes.json: cast_length.name
 msgid "Cast Length"
 msgstr "Độ xa cú quăng"
+
+#. data/inns.json: names.Bahyum.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Castle Mood Hostel"
+msgstr "Castle Mood Hostel"
 
 #. data/achievements.json: trophy_wall.about
 msgid "Catch 10 Hash fish."
@@ -931,6 +977,10 @@ msgstr "Thoát hiểm trong gang tấc"
 #, c-format
 msgid "Closed: it's Forrday, the rest day. The embassy opens again tomorrow: %s"
 msgstr "Đóng cửa: hôm nay là Forrday, ngày nghỉ. Đại sứ quán mở lại ngày mai: %s"
+
+#. data/inns.json: names.Endlessboil.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Cloud Maker Camp"
+msgstr "Cloud Maker Camp"
 
 #. data/weather.json: weather cloudy
 msgid "Cloudy"
@@ -1211,6 +1261,11 @@ msgid_plural "%d sections"
 msgstr[0] "%d đoạn"
 
 #, c-format
+msgid "%d shiny one caught in Fost Run."
+msgid_plural "%d shiny ones caught in Fost Run."
+msgstr[0] "Đã bắt được %d con óng ánh ở Fost Run."
+
+#, c-format
 msgid "%d skill point to spend"
 msgid_plural "%d skill points to spend"
 msgstr[0] "%d điểm kỹ năng để dùng"
@@ -1243,6 +1298,10 @@ msgstr "+%d%% giá chợ"
 #, c-format
 msgid "%d/%d cells, about"
 msgstr "%d/%d ô, khoảng"
+
+#. data/inns.json: names.Endlessfog.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Damp Blanket Hostel"
+msgstr "Damp Blanket Hostel"
 
 msgid "Danger sense"
 msgstr "Giác quan nguy hiểm"
@@ -1386,6 +1445,9 @@ msgstr "Xong!"
 msgid "Done: %d fights in %d s."
 msgstr "Xong: %d trận trong %d giây."
 
+msgid "double here for its looks"
+msgstr "gấp đôi ở đây vì vẻ ngoài"
+
 #. data/sinoi_lines.json: Sinoi mumbles (strain). It means: Don't you dare... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Do’n’yo’DAR’…"
 msgstr "Mày’dám’…"
@@ -1416,6 +1478,10 @@ msgstr "Kéo cá vào ba lô, hoặc thả nó đi."
 msgid "%drd"
 msgstr "%d"
 
+#. data/inns.json: names.Sundeath.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+msgid "Drenched in Perfume Hotel"
+msgstr "Drenched in Perfume Hotel"
+
 #. data/roundies.json: cocona_shell.about
 msgid "Drinks in the cities come in these; when you're done, you let it float away downstream."
 msgstr "Đồ uống ở thành phố được đựng trong cái này; uống xong thì cứ thả cho nó trôi xuôi dòng."
@@ -1425,6 +1491,10 @@ msgstr "Rơi rồi!"
 
 msgid "Drumroll! Tap fast!"
 msgstr "Gõ trống! Chạm thật nhanh!"
+
+#. data/inns.json: road.names Freeish-Deltacross (a road inn's name: write it by sound, as the glossary spells names)
+msgid "Dry Wagon Inn"
+msgstr "Dry Wagon Inn"
 
 #, c-format
 msgid "%dst"
@@ -1489,6 +1559,10 @@ msgstr "Đại sứ quán"
 
 msgid "Empty"
 msgstr "Làm trống"
+
+#. data/inns.json: names.Tolerideme.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+msgid "Empty Glass Hotel"
+msgstr "Empty Glass Hotel"
 
 #. data/junk.json: junk_empty_nari_gel_vial.name (junk or treasure from the World Lore)
 msgid "Empty Nari Gel Vial"
@@ -1569,6 +1643,10 @@ msgstr[0] "Fake Skin còn che giấu ông thêm %d đêm."
 #. data/calendar.json: season
 msgid "Fall"
 msgstr "Mùa thu"
+
+#. data/inns.json: names.Tastyleaf.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Fallen Leaf Hostel"
+msgstr "Fallen Leaf Hostel"
 
 #. data/road_events.json: falling_greenbread.title (an event on the road; kid friendly, plain words)
 msgid "Falling Greenbread"
@@ -1654,6 +1732,10 @@ msgstr "Lần đầu câu được: %s"
 msgid "First Sale"
 msgstr "Lần bán đầu tiên"
 
+#. data/inns.json: road.names Forway-Flatland (a road inn's name: write it by sound, as the glossary spells names)
+msgid "First Steam Inn"
+msgstr "First Steam Inn"
+
 #. data/achievements.json: first_week.name
 msgid "First Week"
 msgstr "Tuần đầu tiên"
@@ -1669,6 +1751,10 @@ msgstr "Trò chơi câu cá: thử các chế độ"
 
 msgid "Fish go to the fish buyer"
 msgstr "Cá thì đưa cho người mua cá"
+
+#. data/inns.json: names.Sanbi.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Fish Gut Hostel"
+msgstr "Fish Gut Hostel"
 
 msgid "Fish on"
 msgstr "Câu tiếp"
@@ -1703,6 +1789,10 @@ msgstr "Cá’cũg’ngủ’"
 msgid "Five tabs, the most a fisher can carry."
 msgstr "Năm thẻ, nhiều nhất một ngư dân có thể mang."
 
+#. data/inns.json: names.Tolerideme.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Fixed Price Hostel"
+msgstr "Fixed Price Hostel"
+
 #. data/places.json: Flatland.name
 msgid "Flatland"
 msgstr "Flatland"
@@ -1713,6 +1803,10 @@ msgstr "Hất!"
 #. data/weather.json: weather fog
 msgid "Fog"
 msgstr "Sương mù"
+
+#. data/inns.json: names.Endlessfog.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+msgid "Fogged Window Hotel"
+msgstr "Fogged Window Hotel"
 
 #. data/waters.json: S7.name
 msgid "Fogwater"
@@ -1726,6 +1820,10 @@ msgstr "Theo làn"
 
 msgid "Follow the wake"
 msgstr "Theo vệt nước"
+
+#. data/inns.json: names.Freeish.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "FoodShare Inn"
+msgstr "FoodShare Inn"
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Forrday"
@@ -1779,6 +1877,10 @@ msgstr "Thông báo của Forway: trả chút gì đó trong %d ngày, và trư�
 #. data/junk.json: junk_soggy_forway_and_you.lore (a line about it)
 msgid "Forway's weekly journal, too soggy to read."
 msgstr "Tuần báo của Forway, ướt sũng không đọc nổi."
+
+#. data/inns.json: names.Sundeath.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "Fost Eye Inn"
+msgstr "Fost Eye Inn"
 
 #. data/gear.json: camp_fost_pavilion.name
 msgid "Fost-lit pavilion"
@@ -1899,6 +2001,10 @@ msgstr "Nhận đủ mọi loại đồ lặt vặt từ các White Roundie."
 msgid "Get the fish across the currents. Tap to hop forward a row, swipe left or right to sidestep, swipe down to hop back. Don't wait too long: the current pulls."
 msgstr "Đưa cá băng qua các dòng chảy. Chạm để nhảy lên một hàng, vuốt trái phải để né sang bên, vuốt xuống để nhảy lùi. Đừng chờ lâu: dòng nước kéo."
 
+#. data/inns.json: names.Flatland.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Geyser Side Hostel"
+msgstr "Geyser Side Hostel"
+
 msgid "Gifts and treasures you've found. Tap one to add it to the sale."
 msgstr "Quà và báu vật bạn đã tìm thấy. Chạm vào một món để thêm vào lần bán."
 
@@ -1928,6 +2034,14 @@ msgstr "Cho họ một con cá để làm nhanh"
 #, c-format
 msgid "Give: %s"
 msgstr "Cho: %s"
+
+#. data/inns.json: road.names Sanbi-Waterfall (a road inn's name: write it by sound, as the glossary spells names)
+msgid "Glowing Harbor Inn"
+msgstr "Glowing Harbor Inn"
+
+#. data/inns.json: names.Tastyleaf.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+msgid "Glowing Tree Hotel"
+msgstr "Glowing Tree Hotel"
 
 msgid "Go fishing"
 msgstr "Đi câu"
@@ -1970,6 +2084,10 @@ msgstr "tốt"
 msgid "Good ending"
 msgstr "Kết thúc có hậu"
 
+#. data/inns.json: names.Bahyum.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "Good Mood Inn"
+msgstr "Good Mood Inn"
+
 #. data/sinoi_lines.json: Sinoi mumbles (fish_more). It means: A good day for them. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Goo’day’fer’em’"
 msgstr "Ngày’tốt’cho’tụi’nó’"
@@ -1997,8 +2115,16 @@ msgstr "BẮT’ĐƯỢ’RỒI’!"
 msgid "Great"
 msgstr "Tốt"
 
+#. data/inns.json: names.Blood.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+msgid "Great Hunter Hotel"
+msgstr "Great Hunter Hotel"
+
 msgid "Great shaking!"
 msgstr "Lắc hay lắm!"
+
+#. data/inns.json: names.Freeish.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+msgid "Green Circle Hotel"
+msgstr "Green Circle Hotel"
 
 #, c-format
 msgid "Grill a %s"
@@ -2047,9 +2173,17 @@ msgstr "Ha’! Dí’nh’rồi’!"
 msgid "Half"
 msgstr "Một nửa"
 
+#. data/inns.json: names.Freeish.sapphire (an inn's name: write it by sound, as the glossary spells names)
+msgid "Half Face Hotel"
+msgstr "Half Face Hotel"
+
 #. data/eguas.json: child.about (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Half the fare on every trip, and saddlebags: one more tab in the backpack."
 msgstr "Nửa giá vé mỗi chuyến, và túi yên: thêm một thẻ trong ba lô."
+
+#. data/inns.json: names.Cruro.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Half-Cruro Guest Hut"
+msgstr "Half-Cruro Guest Hut"
 
 #. data/junk.json: junk_half_eaten_fish.name (junk or treasure from the World Lore)
 msgid "Half-eaten Fish"
@@ -2236,6 +2370,10 @@ msgstr "Gõ trống khi mỗi nốt tới vòng tròn: nốt xanh lơ vào tâm 
 msgid "Hit!"
 msgstr "Trúng!"
 
+#. data/inns.json: names.SweetLake.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+msgid "Hive View Hotel"
+msgstr "Hive View Hotel"
+
 #. data/achievements.json: sapphire_purse.about
 msgid "Hold a sapphire's worth: 5,000 pearls."
 msgstr "Giữ số tiền bằng một bi Sapphire: 5.000 bi Pearl."
@@ -2299,6 +2437,10 @@ msgstr "Đã hủy nhập."
 
 msgid "Import save"
 msgstr "Nhập bản lưu"
+
+#, c-format
+msgid "In Fost Run, about 1 fish in %d is a shiny one."
+msgstr "Ở Fost Run, khoảng 1 trong %d con cá là con óng ánh."
 
 #. data/water_map.json: S1.where
 msgid "In front of Sanbi, from Northpoint past Saltwater to Fastwater, and the inlet up to Fostwater."
@@ -2401,6 +2543,9 @@ msgstr "Các ký tự trên nó cho biết nó được làm trước năm 987 A
 
 msgid "Its market buys Hash fish, and pays extra."
 msgstr "Chợ ở đây mua cá Hash, và trả thêm."
+
+msgid "Its market pays double for shiny fish, for the looks."
+msgstr "Chợ ở đây trả gấp đôi cho cá óng ánh, vì vẻ ngoài."
 
 #. data/fish.json: hash_bagnazu.lore
 msgid "Its meat smells rotten and metallic. Bring a piece back and the bounty board pays anyway."
@@ -2524,6 +2669,10 @@ msgstr "Kéo được tới"
 msgid "Language"
 msgstr "Ngôn ngữ"
 
+#. data/inns.json: names.Wingarest.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+msgid "Lazy Morning Hotel"
+msgstr "Lazy Morning Hotel"
+
 #. data/fight_modes.json: leap_hold.name
 msgid "Leap Run"
 msgstr "Chạy nhảy"
@@ -2581,6 +2730,10 @@ msgstr "Cấp %d: có một điểm kỹ năng để dùng"
 msgid "Le’s’se’wha’bi’es’"
 msgstr "Xem’cái’gì’cắn’"
 
+#. data/inns.json: names.Flatland.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+msgid "Life 'n' Oasis Resort"
+msgstr "Life 'n' Oasis Resort"
+
 #. data/gear.json: weights.light.name
 msgid "Light"
 msgstr "Nhẹ"
@@ -2604,6 +2757,10 @@ msgstr "Cần nhẹ Sapphire"
 #, c-format
 msgid "Likelier in: %s"
 msgstr "Hay xảy ra vào: %s"
+
+#. data/inns.json: names.Sanbi.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+msgid "Lime White Hotel"
+msgstr "Lime White Hotel"
 
 #. data/fight_modes.json: line_guard.name
 msgid "Line Guard"
@@ -2632,6 +2789,10 @@ msgstr "Kẻ cho vay nặng lãi: nguy hiểm %s."
 msgid "Loans"
 msgstr "Khoản vay"
 
+#. data/inns.json: road.names Forway-Sanbi (a road inn's name: write it by sound, as the glossary spells names)
+msgid "Long Bridge Rest"
+msgstr "Long Bridge Rest"
+
 #. data/achievements.json: long_haul.name
 msgid "Long Haul"
 msgstr "Đường xa"
@@ -2639,6 +2800,10 @@ msgstr "Đường xa"
 #. data/inns.json: names.Waterfall.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Longing for Sun Hotel"
 msgstr "Longing for Sun Hotel"
+
+#. data/inns.json: names.Endlessfog.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "Lonllow Breadcake Inn"
+msgstr "Lonllow Breadcake Inn"
 
 #. data/junk.json: junk_loose_pearl.name (junk or treasure from the World Lore)
 msgid "Loose Pearl"
@@ -2862,6 +3027,10 @@ msgstr "Di ngón tay lên xuống để giật mồi, theo nhịp đều, như d
 msgid "Moves every fish this market buys onto the crate."
 msgstr "Đưa mọi con cá chợ này mua vào thùng."
 
+#. data/inns.json: names.Wingarest.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Mud Hole Hostel"
+msgstr "Mud Hole Hostel"
+
 msgid "Music"
 msgstr "Nhạc"
 
@@ -2904,12 +3073,20 @@ msgstr "Lưới"
 msgid "Net Sweep"
 msgstr "Vớt bằng vợt"
 
+#. data/inns.json: names.Ganyrami.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+msgid "Never Robbed Hotel"
+msgstr "Never Robbed Hotel"
+
 #. data/sinoi_lines.json: Sinoi mumbles (fish_unknown). It means: Never seen that one. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Nev’seen’da’un’"
 msgstr "Chưa’thấy’bao’giờ’"
 
 msgid "New bounties every day, and every embassy posts its own."
 msgstr "Tiền thưởng mới mỗi ngày, mỗi đại sứ quán có phần riêng."
+
+#. data/inns.json: names.Ganyrami.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "New Name Inn"
+msgstr "New Name Inn"
 
 msgid "New version ready: tap to update"
 msgstr "Có phiên bản mới: chạm để cập nhật"
@@ -2950,8 +3127,16 @@ msgstr "Không có %s."
 msgid "No art here yet"
 msgstr "Chưa có hình ở đây"
 
+#. data/inns.json: names.Ganyrami.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "No Badge Hostel"
+msgstr "No Badge Hostel"
+
 msgid "No demo for this mode yet"
 msgstr "Chế độ này chưa có minh họa"
+
+#. data/inns.json: names.Fuhrair.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "No Door Lodge"
+msgstr "No Door Lodge"
 
 msgid "No fish caught this month yet"
 msgstr "Tháng này chưa câu được con nào"
@@ -3032,6 +3217,10 @@ msgstr "Nay’hổng’có’con’nào’"
 #. data/fish.json: rewards.quality_names
 msgid "Normal"
 msgstr "Thường"
+
+#. data/inns.json: road.names Forway-Sanbi (a road inn's name: write it by sound, as the glossary spells names)
+msgid "North Light Inn"
+msgstr "North Light Inn"
 
 msgid "Not caught yet."
 msgstr "Chưa câu được."
@@ -3179,6 +3368,10 @@ msgstr "Trên đường đến %s"
 msgid "On the road: %s"
 msgstr "Trên đường: %s"
 
+#. data/inns.json: names.Tolerideme.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "On Time Inn"
+msgstr "On Time Inn"
+
 #, c-format
 msgid "One loan at a time, %d%% a day, signed in blood like every contract. Until it's paid, %d%% of everything you sell or hand in goes to Forway."
 msgstr "Mỗi lần chỉ một khoản vay, %d%% mỗi ngày, ký bằng máu như mọi hợp đồng. Cho đến khi trả xong, %d%% mọi thứ bạn bán hay nộp sẽ thuộc về Forway."
@@ -3186,6 +3379,10 @@ msgstr "Mỗi lần chỉ một khoản vay, %d%% mỗi ngày, ký bằng máu n
 #, c-format
 msgid "One loan in this region, %d%% a day, signed in blood. Nothing is taken from your sales: pay it all back here within %d days."
 msgstr "Mỗi vùng một khoản vay, %d%% mỗi ngày, ký bằng máu. Không trích gì từ tiền bán của bạn: trả hết ở đây trong %d ngày."
+
+#. data/inns.json: names.Hifuna.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "One Way Camp"
+msgstr "One Way Camp"
 
 msgid "Only a heavy sapphire rod can hold a legend."
 msgstr "Chỉ cần nặng Sapphire mới giữ nổi cá huyền thoại."
@@ -3298,6 +3495,10 @@ msgstr "Vuốt ve nó"
 #. data/gear.json: camp_patched_tent.name
 msgid "Patched tent"
 msgstr "Lều vá"
+
+#. data/inns.json: names.Sundeath.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Pathway Hostel"
+msgstr "Pathway Hostel"
 
 #. data/calendar.json: month (a name: written by sound)
 msgid "Paulin"
@@ -3519,6 +3720,10 @@ msgstr "Sẵn sàng"
 
 msgid "Ready-made saves"
 msgstr "Bản lưu dựng sẵn"
+
+#. data/inns.json: names.Forway.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+msgid "Red Corner Hotel"
+msgstr "Red Corner Hotel"
 
 #. data/fight_modes.json: reef_slide.name
 msgid "Reef Slide"
@@ -3828,6 +4033,10 @@ msgstr "Sabala"
 msgid "Sail skiff"
 msgstr "Thuyền buồm nhỏ"
 
+#. data/inns.json: names.Triangle.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "Same Hour Inn"
+msgstr "Same Hour Inn"
+
 #. data/fish.json: sanbi.name
 #. data/places.json: Sanbi.name
 msgid "Sanbi"
@@ -3867,6 +4076,10 @@ msgstr "Vương quốc Sanbi"
 #. data/fish.json: hash_bagnazu.region
 msgid "Sanbi swamps"
 msgstr "Đầm lầy Sanbi"
+
+#. data/inns.json: names.Gandew.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Sandal Rack Hostel"
+msgstr "Sandal Rack Hostel"
 
 #. data/road_events.json: sandstorm.title (an event on the road; kid friendly, plain words)
 msgid "Sandstorm"
@@ -4032,8 +4245,19 @@ msgstr "*run* …cầm’cần’hông’nổi’"
 msgid "Share"
 msgstr "Chia sẻ"
 
+#, c-format
+msgid "Shiny %s"
+msgstr "%s óng ánh"
+
+msgid "Shiny fish"
+msgstr "Cá óng ánh"
+
 msgid "Shore"
 msgstr "Bờ"
+
+#. data/inns.json: road.names Forway-Flatland (a road inn's name: write it by sound, as the glossary spells names)
+msgid "Shore Cast Inn"
+msgstr "Shore Cast Inn"
 
 msgid "Short of pearls? A Forway embassy can lend you the rest."
 msgstr "Thiếu bi Pearl? Đại sứ quán Forway có thể cho vay phần còn lại."
@@ -4308,6 +4532,10 @@ msgstr "Phía nam và phía đông Triangle."
 msgid "Spent Nari Stone"
 msgstr "Đá nari đã dùng"
 
+#. data/inns.json: names.Old Fuhrair.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+msgid "Spent Sapphire Hotel"
+msgstr "Spent Sapphire Hotel"
+
 msgid "Spin anticlockwise"
 msgstr "Xoay ngược chiều kim đồng hồ"
 
@@ -4390,6 +4618,10 @@ msgstr "STEEN’! MỘT’VIÊ’BI’STEEN’!"
 msgid "Steer through it!"
 msgstr "Lái xuyên qua!"
 
+#. data/inns.json: names.SweetLake.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Sticky Floor Hostel"
+msgstr "Sticky Floor Hostel"
+
 msgid "Still ahead. More Fish sense lets Sinoi feel the weather further ahead."
 msgstr "Còn ở phía trước. Giác quan câu cá càng cao, Sinoi càng cảm nhận thời tiết xa hơn."
 
@@ -4424,6 +4656,10 @@ msgstr "Đã gửi ở Forway: %s"
 #. data/weather.json: weather storm
 msgid "Storm"
 msgstr "Bão"
+
+#. data/inns.json: names.Triangle.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+msgid "Storm-Proof Hotel"
+msgstr "Storm-Proof Hotel"
 
 #. data/waters.json: S11.name
 msgid "Stormwater"
@@ -4499,6 +4735,10 @@ msgstr "Hoàng hôn lúc %s."
 
 msgid "Support us"
 msgstr "Ủng hộ"
+
+#. data/inns.json: names.Cruro.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "Swamp Pearl Hut"
+msgstr "Swamp Pearl Hut"
 
 #. data/places.json: Cruro.water
 msgid "Swamp, channels"
@@ -4657,6 +4897,14 @@ msgstr "Những con lớn ở Lukewarm Lake đã học cách ăn thịt người
 msgid "The biggest backpack there is."
 msgstr "Ba lô lớn nhất đấy."
 
+#. data/inns.json: names.Sanbi.sapphire (an inn's name: write it by sound, as the glossary spells names)
+msgid "The Biggest Catch"
+msgstr "The Biggest Catch"
+
+#. data/inns.json: names.Forway.sapphire (an inn's name: write it by sound, as the glossary spells names)
+msgid "The Black Bathtub"
+msgstr "The Black Bathtub"
+
 #. data/road_events.json: blue_wozens.title (an event on the road; kid friendly, plain words)
 msgid "The Blue Wozens"
 msgstr "Blue Wozens"
@@ -4674,6 +4922,10 @@ msgstr "Lá bài Sinoi nhận được ở mỗi vòng: một quán trọ ven đ
 
 msgid "The cast of A Husband Out of This World, bowing under the title"
 msgstr "Dàn nhân vật A Husband Out of This World cúi chào dưới tiêu đề"
+
+#. data/inns.json: names.Tolerideme.sapphire (an inn's name: write it by sound, as the glossary spells names)
+msgid "The Corkscrew & Shovel"
+msgstr "The Corkscrew & Shovel"
 
 msgid "The crate is full: sell these first"
 msgstr "Thùng đã đầy: bán chỗ này trước"
@@ -4712,6 +4964,10 @@ msgstr "Cá lao xuống hạ lưu. Vuốt trái phải để đổi làn tránh 
 #. data/fight_modes.json: wake_trail.hint
 msgid "The fish swims ahead and leaves a wake. Keep your finger inside the wake and follow it the way the fish went, before its tail fades under you."
 msgstr "Cá bơi phía trước và để lại vệt nước. Giữ ngón tay trong vệt và đi theo hướng cá đã bơi, trước khi đuôi nó mờ đi dưới ngón tay bạn."
+
+#. data/inns.json: names.Deltacross.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "The Floating Egua Hotel"
+msgstr "The Floating Egua Hotel"
 
 msgid "The game's main menu: the A Husband Out of This World logo over a sunset sky, and the title Sinoi the Fisherman"
 msgstr "Menu chính của trò chơi: logo A Husband Out of This World trên nền trời hoàng hôn, và tựa đề Sinoi the Fisherman"
@@ -4777,6 +5033,10 @@ msgstr "Đống lửa của các thương nhân (miễn phí)"
 msgid "The merchants' offer"
 msgstr "Lời mời của thương nhân"
 
+#. data/inns.json: names.Gandew.sapphire (an inn's name: write it by sound, as the glossary spells names)
+msgid "The Mountain Greeting"
+msgstr "The Mountain Greeting"
+
 msgid "The next heart has only just begun. Sell fish here to fill it."
 msgstr "Trái tim tiếp theo mới bắt đầu. Bán cá ở đây để làm đầy nó."
 
@@ -4826,9 +5086,17 @@ msgstr "Nước của tay lang băm, vẫn còn niêm phong. Chưa bao giờ đ�
 msgid "The soundtrack"
 msgstr "Nhạc nền"
 
+#. data/inns.json: names.Forway.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "The Stamped Form Inn"
+msgstr "The Stamped Form Inn"
+
 #, c-format
 msgid "The stranger who borrowed %s never came back."
 msgstr "Người lạ đã mượn %s không bao giờ quay lại."
+
+#. data/inns.json: names.Deltacross.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+msgid "The Sunken Egua Hotel"
+msgstr "The Sunken Egua Hotel"
 
 msgid "The taking at night, then game over"
 msgstr "Vụ bắt cóc lúc nửa đêm, rồi hết trò chơi"
@@ -4888,6 +5156,10 @@ msgstr "Sương mù dày kéo đến, và con thuyền chạy chậm như rùa."
 msgid "Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better."
 msgstr "Có thứ lao về phía Sinoi. Trượt ngón tay qua trái phải để tránh. Càng lâu không va chạm càng tốt."
 
+#. data/inns.json: names.Triangle.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Third Corner Hostel"
+msgstr "Third Corner Hostel"
+
 msgid "This"
 msgstr "Cái này"
 
@@ -4932,6 +5204,10 @@ msgstr "Time Keeper"
 
 msgid "Time to fish."
 msgstr "Đến giờ câu cá rồi."
+
+#. data/inns.json: road.names Tolerideme-Waterfall (a road inn's name: write it by sound, as the glossary spells names)
+msgid "To Bed Inn"
+msgstr "To Bed Inn"
 
 msgid "To the market"
 msgstr "Đến chợ"
@@ -5120,9 +5396,17 @@ msgstr "Trôi đôi"
 msgid "Two Crocus hide in the reeds, waiting for a snack."
 msgstr "Hai con Crocus nấp trong đám lau, chờ món ăn vặt."
 
+#. data/inns.json: names.Deltacross.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Two Pearl Hostel"
+msgstr "Two Pearl Hostel"
+
 #. data/backpack.json: bags.canvas.about
 msgid "Two tabs: room for 8 Sanbi."
 msgstr "Hai thẻ: chứa được 8 con Sanbi."
+
+#. data/inns.json: names.Gandew.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "Two-Handed Bowl Inn"
+msgstr "Two-Handed Bowl Inn"
 
 #. data/sinoi_lines.json: Sinoi mumbles (lost). It means: Ugh, it slipped. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ugh’—slip’d’"
@@ -5216,6 +5500,10 @@ msgstr "Kẻ lang thang"
 
 msgid "Want a language added?"
 msgstr "Muốn thêm ngôn ngữ?"
+
+#. data/inns.json: names.Blood.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Warm Ash Hostel"
+msgstr "Warm Ash Hostel"
 
 #, c-format
 msgid "Water: %s"
@@ -5329,6 +5617,10 @@ msgstr "White Roundie bơi bên cạnh thuyền. Chúng sẽ đổi một món b
 msgid "Whiteland Sea"
 msgstr "Whiteland Sea"
 
+#. data/inns.json: names.Tastyleaf.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "WhiteLeaf Hotel/Tavern"
+msgstr "WhiteLeaf Hotel/Tavern"
+
 #. data/sinoi_lines.json: Sinoi mumbles (big). It means: Whoa, a big one! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "WHOA’—bi’un’!"
 msgstr "ÔI’—con’bự’!"
@@ -5429,6 +5721,10 @@ msgstr "Sai"
 
 msgid "Wrong colour!"
 msgstr "Sai màu!"
+
+#. data/inns.json: names.Freeish.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Wrong Feet Hostel"
+msgstr "Wrong Feet Hostel"
 
 msgid "Wrong way!"
 msgstr "Sai hướng!"

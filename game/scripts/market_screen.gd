@@ -517,6 +517,8 @@ func _about(piece: Dictionary) -> void:
 		what = FishCatalog.piece_name(piece)
 		if Junk.factor(_place, str(data.get("fish", item))) > 1.0:
 			what += " · " + tr("stone buyers here")
+	elif Market.shiny_factor(data, _place) > 1.0:   # a shiny fish where they like its looks (issue #360)
+		what += " · " + tr("double here for its looks")
 	var price := _counter.fish_price(piece)
 	if price <= 0:
 		_say(what + " · " + tr("not wanted"))
