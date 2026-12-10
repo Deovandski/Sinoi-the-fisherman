@@ -18,12 +18,12 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 - **Heading from alpha into beta:** prepare to **lock the save format for 1.0**: review every key, remove placeholders and write the final version of this page.
 - **From 1.0 on:** the format is locked; changes must be additive and always migrate (`_migrate()` comes back then, with tests from the 1.0 format on).
 
-## Version 44 (current)
+## Version 45 (current)
 
 ```json
 {
   "format": "sinoi-save",
-  "version": 44,
+  "version": 45,
   "game_version": "0.2",
   "created_at": "2026-11-08T13:00:00",
   "updated_at": "2026-11-08T13:05:12",
@@ -124,7 +124,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | `play.game_over` | bool | The loan sharks came: Play shows the game over screen until the player starts again from zero. |
 | `play.made_it` | int | The day the good ending was shown (0: not yet): Sinoi made it to the date in `data/calendar.json` `good_ending` (Asa 1st, 1025 A.G.) without a game over, and the Play map showed it once. Issue #321. |
 | `play.progress` | object | Sinoi's `xp` (toward the next level), `level`, unspent skill `points` and `skills` (`energy`, `barter`, `sense` and `danger` points; Danger sense since issue #253). Issue #82, `data/skills.json`. |
-| `play.journey` | object | A trip between towns under way (issue #253, `{}` when none): `from`, `to`, `day` (the day he set out, which fixes every circle's roll, `data/road_events.json`), `at` (the stop he's at: 0 the start, 1 to N the circles), `slips` (encounters slipped past with Danger sense), `nights` (nights slept on the road), `back` (true while he's heading back, issue #260), `walked` (circles walked so far, either way: the next circle's roll is on day `day` + `walked`), `sleep` (the kind of night he picked last: `inn`, `campfire`, `rough`, `deck` (on deck at sea, issue #282), `wagon` (a bunk on a private or merchant's wagon or boat) or `camp:<camp id>` (his own camp, `+fire` by a campfire), which Hurry picks again), `camp` (`merchants` when the travelling merchants invited him tonight) and `way` (how he travels, `places.json` `ways`: `shared`, `walk`, `private`, `ride`, `ride_escort` or `merchant`; missing means `shared`; issues #279, #282). `location` becomes where he ends up when he arrives; the Play map resumes the journey until it's done. |
+| `play.journey` | object | A trip between towns under way (issue #253, `{}` when none): `from`, `to`, `day` (the day he set out, which fixes every circle's roll, `data/road_events.json`), `at` (the stop he's at: 0 the start, 1 to N the circles), `slips` (encounters slipped past with Danger sense), `nights` (nights slept on the road), `back` (true while he's heading back, issue #260), `walked` (circles walked so far, either way: the next circle's roll is on day `day` + `walked`), `sleep` (the kind of night he picked last: `inn`, `campfire`, `rough`, `deck` (on deck at sea, issue #282), `wagon` (a bunk on a private or merchant's wagon or boat) or `camp:<camp id>` (his own camp, `+fire` by a campfire), which Hurry picks again), `camp` (`merchants` when the travelling merchants invited him tonight) `way` (how he travels, `places.json` `ways`: `shared`, `walk`, `private`, `ride`, `ride_escort` or `merchant`; missing means `shared`; issues #279, #282) and `slept` (where he slept at each circle he has reached: the circle's number from 0 → the night's id (`campfire`, `rough`, `deck`, `merchants`, `wagon`, an inn tier, or `camp:<camp id>`), drawn on that circle's stone on the journey's map; missing means none yet; issue #456). `location` becomes where he ends up when he arrives; the Play map resumes the journey until it's done. |
 | `play.hearts` | object | Points with each town's merchants (issue #282, `data/merchants.json`): one per pearl of fish sold at its market; every 100 make a heart, up to 10. They never drop. |
 | `play.offer` | object | A free ride merchants offered today (issue #282; `{}` when none): `at` (the town), `day` and `to` (where they're heading). It stands while Sinoi is in that town on that day, and is used up when he takes it. |
 | `play.offer_rolled` | string | The town and day the tavern's offer was last rolled (`"Sanbi|11"`), so it's rolled once a day. |
@@ -202,6 +202,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | 42 | `play.loans` gains `bought`: the months bought from each region's loan shark (issue #429). Missing means none. Shark loans are now due in 30 days at a lower rate (data only). |
 | 43 | `play` gains `steen`: Sinoi's Steen habit, the bundles he carries and the days since he last chewed (issue #435). Missing means a fresh habit (5 bundles, chewed this morning). |
 | 44 | `settings` gains `battery_saver`: the Battery saver switch, at most 60 frames a second (issue #451). Missing means off. |
+| 45 | `play.journey` gains `slept`: where he slept at each circle, shown on the journey's map (issue #456). Missing means none yet. |
 
 ## Import rules
 

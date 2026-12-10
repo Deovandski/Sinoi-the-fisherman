@@ -105,6 +105,10 @@ jobs:
           ~/godot/godot --headless --path game res://tests/new_game.tscn 2>&1 | tee /tmp/newgame.log
           ! grep -q "SCRIPT ERROR" /tmp/newgame.log
           grep -q "NEW GAME OK" /tmp/newgame.log
+          # The road's circles: from the lore map, stones on the journey (issue #456).
+          ~/godot/godot --headless --path game res://tests/route_stones.tscn 2>&1 | tee /tmp/stones.log
+          ! grep -q "SCRIPT ERROR" /tmp/stones.log
+          grep -q "STONES OK" /tmp/stones.log
           # Text fits the narrowest phone in every language (issue #346).
           ~/godot/godot --headless --path game res://tests/text_fit.tscn 2>&1 | tee /tmp/textfit.log
           ! grep -q "SCRIPT ERROR" /tmp/textfit.log

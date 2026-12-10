@@ -19,6 +19,7 @@ static var _routes: Array = []
 static var _places: Array = []
 static var _travel := {}
 static var _kingdoms := {}
+static var _looks := {}
 
 
 static func _load() -> void:
@@ -26,6 +27,7 @@ static func _load() -> void:
 		return
 	var r := _read(ROUTES)
 	_routes = r.get("routes", [])
+	_looks = r.get("looks", {})
 	var p := _read(PLACES)
 	_places = p.get("places", [])
 	_travel = p.get("travel", {})
@@ -37,9 +39,10 @@ static func routes() -> Array:
 	return _routes
 
 
-## Where a road or lane runs on the map (issue #251): its towns and circles,
-## as fractions of the map, from `from` to `to` (turned round when the route
-## is listed the other way). Empty when it has no traced path.
+## Where a road or lane runs on the map (issues #251, #456): its first town,
+## one point per circle, then its other town, as fractions of the map, from
+## `from` to `to` (turned round when the route is listed the other way). The
+## circles come from the lore site's map data. Empty when there's no path.
 static func path(from: String, to: String) -> Array[Vector2]:
 	var out: Array[Vector2] = []
 	for r in routes():
@@ -52,6 +55,37 @@ static func path(from: String, to: String) -> Array[Vector2]:
 			out.reverse()
 		break
 	return out
+
+
+## The circles of the road from `from` to `to` (issue #456), in the order he
+## meets them (path points 1 to n: the first is the town, and a lane that runs
+## off the map's edge has no town at its end): [{"at": Vector2 (fractions of the map), "color": Color}], one
+## per circle the road takes. Empty when the road has no circles on the map.
+static func circles(from: String, to: String) -> Array:
+	var out := []
+	for r in routes():
+		var forward: bool = str(r.from) == from and str(r.to) == to
+		if not forward and not (str(r.from) == to and str(r.to) == from):
+			continue
+		var pts: Array = r.get("path", [])
+		var looks: Array = r.get("looks", [])
+		var n := int(r.circles)
+		if pts.size() < n + 1 or looks.size() != n:   # a lane off the map's edge has no last town
+			return out
+		for k in n:
+			var p: Array = pts[k + 1]
+			out.append({"at": Vector2(float(p[0]), float(p[1])), "color": look_color(str(looks[k]))})
+		if not forward:
+			out.reverse()
+		break
+	return out
+
+
+## A circle's colour by its name on the map ("blue", "light blue"), from the
+## lore site's colours.
+static func look_color(name: String) -> Color:
+	_load()
+	return Color(str(_looks.get(name, "#575757")))
 
 
 static func places() -> Array:

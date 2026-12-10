@@ -63,7 +63,7 @@ Sinoi is only 32 pixels tall on a 400-pixel-tall screen, so every detail has to 
 | Item icons (bait, tackle, gels) | 16 x 16 | Same grid as fish icons |
 | Fishing spot background | 180 x 400, in layers | `sky`, `clouds` (drifts in code), `far`, `water` (4-frame loop), `near`, `fg`; stand line at y 150, horizon at y 108 |
 | Boats | rowboat 44 x 16, skiff 72 x 52, Sanbi boat 104 x 60 (mocks) | Two layers each: `back` (behind Sinoi: mast, sail, cabin) and `front` (the hull, over his legs); a stand point for his feet; the bottom row is the waterline |
-| World map | 720 x 360 or larger, scrolling (the placeholder is the Vraki travel map at that size) | The whole world, dragged around on a 180-wide screen. **No names drawn in**: the game writes them, so they can be translated. Place positions are stored as fractions of the map, so keep the geography where the series map has it. See [chapter 09](../white-paper/09-world-map.md) |
+| World map | 720 x 360 or larger, scrolling (the placeholder is the lore repo's World Map (No Names) at that size) | The whole world, dragged around on a 180-wide screen. **No names and no road circles drawn in**: the game writes the names, so they can be translated, and draws the circles itself, only while Sinoi travels (#456). Keep the roads. Place positions are stored as fractions of the map, so keep the geography where the series map has it. See [chapter 09](../white-paper/09-world-map.md) |
 
 ## Checking art in the game
 

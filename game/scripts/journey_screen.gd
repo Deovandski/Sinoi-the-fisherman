@@ -16,6 +16,7 @@ extends Control
 
 const SCENE := "res://scenes/journey.tscn"
 const STEP_TIME := 0.55     # seconds from one circle to the next
+const ZOOM := 2.0           # the map, closer on the road (issue #456: "Yes please!")
 const FAST_TIME := 0.15     # with Hurry on
 const ARRIVE_HOLD := 1.0    # "Sinoi made it": how long it shows before the map
 const ARRIVE_FADE := 0.2    # then a short fade to dark (issue #301)
@@ -42,7 +43,7 @@ var _rng := RandomNumberGenerator.new()
 ## `way` is how he travels (Travel.WAYS; issues #279, #282).
 static func begin(from: Node, trip: Dictionary, way := Travel.DEFAULT_WAY) -> void:
 	var save: Dictionary = from.get_node("/root/SaveManager").data
-	save.play.journey = {"from": str(trip.from), "to": str(trip.to), "day": int(save.play.get("day", 1)), "at": 0, "slips": 0, "nights": 0, "back": false, "walked": 0, "sleep": "", "camp": "", "way": way}
+	save.play.journey = {"from": str(trip.from), "to": str(trip.to), "day": int(save.play.get("day", 1)), "at": 0, "slips": 0, "nights": 0, "back": false, "walked": 0, "sleep": "", "camp": "", "way": way, "slept": {}}
 	from.get_node("/root/SaveManager").save_local()
 	from.get_tree().change_scene_to_file(SCENE)
 
@@ -140,31 +141,76 @@ func _name(id: String) -> String:
 
 func _build_route() -> void:
 	var leg_ends: Array[int] = []   # the last point of each leg
+	var on_circles: Array = []      # per leg: the points of its circles, or [] (issue #456)
 	for leg in _trip.get("legs", []):
 		var path := Travel.path(str(leg.from), str(leg.to))
 		if path.size() < 2:
 			var a: Dictionary = Travel.place(str(leg.from))
 			var b: Dictionary = Travel.place(str(leg.to))
 			path = [Vector2(float(a.get("x", 0)), float(a.get("y", 0))), Vector2(float(b.get("x", 0)), float(b.get("y", 0)))]
+		var dots := Travel.circles(str(leg.from), str(leg.to))
+		var marks: Array[int] = []   # where each of the leg's circles is in _pts
 		for p in path:
 			if _pts.is_empty() or _pts[_pts.size() - 1].distance_to(p) > 0.0001:
 				_pts.append(p)
+			if marks.size() < dots.size() and p.is_equal_approx(dots[marks.size()].at):
+				marks.append(_pts.size() - 1)
+		on_circles.append(marks)
 		leg_ends.append(_pts.size() - 1)
 	_lengths.append(0.0)
 	for i in range(1, _pts.size()):
 		_lengths.append(_lengths[i - 1] + _pts[i - 1].distance_to(_pts[i]))
-	# The stops: the start, each leg's circles spread evenly between its two
-	# towns (a road of n circles has n + 1 stretches), and the end.
+	# The stops: the start, each circle, and the end. A circle is where the
+	# lore map puts it (issue #456); a road without them spreads its circles
+	# evenly between its two towns (n circles, n + 1 stretches).
 	_stops.append(0.0)
 	var start := 0.0
 	var legs: Array = _trip.get("legs", [])
 	for li in legs.size():
 		var end := _lengths[leg_ends[li]]
 		var n := int(legs[li].circles)
+		var marks: Array = on_circles[li]
 		for k in n:
-			_stops.append(lerpf(start, end, float(k + 1) / (n + 1)))
+			_stops.append(_lengths[int(marks[k])] if marks.size() == n else lerpf(start, end, float(k + 1) / (n + 1)))
 		start = end
 	_stops.append(_lengths[_lengths.size() - 1] if not _lengths.is_empty() else 0.0)
+
+
+## Where `at` (a length along the route) is on the map, in fractions.
+func _point_at(at: float) -> Vector2:
+	if _pts.is_empty():
+		return Vector2.ZERO
+	var i := 1
+	while i < _pts.size() - 1 and _lengths[i] < at:
+		i += 1
+	if _pts.size() < 2:
+		return _pts[0]
+	return _pts[i - 1].lerp(_pts[i], clampf((at - _lengths[i - 1]) / maxf(_lengths[i] - _lengths[i - 1], 0.00001), 0.0, 1.0))
+
+
+## The trip's circles for the map (issue #456): stepping stones in their
+## road's colour, darker where he has slept, with where he slept above them,
+## or a road inn above the ones ahead: the inns are known before he goes,
+## whatever his senses tell him.
+func _show_stones() -> void:
+	var slept: Dictionary = _save.play.journey.get("slept", {})
+	var out := []
+	var i := 0
+	for leg in _trip.get("legs", []):
+		var dots := Travel.circles(str(leg.from), str(leg.to))
+		for k in int(leg.circles):
+			var at: Vector2 = dots[k].at if dots.size() == int(leg.circles) else _point_at(_stops[i + 1])
+			var color: Color = dots[k].color if dots.size() == int(leg.circles) else Travel.look_color("grey")
+			var passed := slept.has(str(i))
+			var icon: Texture2D = null
+			if passed:
+				icon = HudIcons.icon(str(night_look(str(slept[str(i)]))[0]))
+			elif RoadNights.inn_at(_trip, i) != "":
+				icon = HudIcons.icon("inn")
+			out.append({"at": at, "color": color, "passed": passed, "icon": icon})
+			i += 1
+	_map.stones = out
+	_map.stones_back = _back()
 
 
 ## The stop he's walking to.
@@ -179,18 +225,15 @@ func _place_traveller() -> void:
 	var last := _stops.size() - 1
 	var from := _stops[clampi(_at, 0, last)]
 	var to := _stops[clampi(_target(), 0, last)]
-	var at := lerpf(from, to, _t)
-	var i := 1
-	while i < _pts.size() - 1 and _lengths[i] < at:
-		i += 1
-	var p := _pts[0] if _pts.size() < 2 else _pts[i - 1].lerp(_pts[i], clampf((at - _lengths[i - 1]) / maxf(_lengths[i] - _lengths[i - 1], 0.00001), 0.0, 1.0))
+	var p := _point_at(lerpf(from, to, _t))
 	_map.traveller = p
-	_map.zoom = 1.0
-	_map.offset = (_map.size / 2.0 - p * _map.map_size()).round()
+	_map.zoom = ZOOM
+	_map.offset = (_map.size / 2.0 - p * _map.map_size() * ZOOM).round()
 	_map._clamp()
 
 
 func _refresh() -> void:
+	_show_stones()
 	var day := int(_save.play.get("day", 1))
 	var n := int(_trip.circles)
 	_title.text = (tr("Heading back to %s") if _back() else tr("On the road to %s")) % _name(_goal())
@@ -387,8 +430,14 @@ func _sleep(option: Dictionary, i: int, extra: int, slow := 0) -> void:
 		j.sleep = _kind(id)
 	j.camp = ""
 	var outcome := RoadNights.sleep(_save, id, int(option.price))
+	var where := id
 	if outcome == "poor":
 		outcome = RoadNights.sleep(_save, RoadNights.ROUGH, 0)
+		where = RoadNights.ROUGH
+	# Where he slept at this circle, for its stone on the map (issue #456).
+	if not j.has("slept"):
+		j.slept = {}
+	j.slept[str(i)] = where
 	j.nights = int(j.get("nights", 0)) + 1
 	# On foot, a second night the same way if he can still pay (issue #282).
 	for n in slow:

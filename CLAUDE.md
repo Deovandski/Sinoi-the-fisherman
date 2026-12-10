@@ -226,10 +226,11 @@ godot --headless --path game res://tests/smoke_scenes.tscn                  # op
 godot --headless --path game res://tests/back_nav.tscn                      # back (Android / browser) goes back a screen; look for BACK OK
 godot --headless --path game res://tests/lifecycle.tscn                     # going to the background saves and mutes; look for LIFECYCLE OK
 godot --headless --path game res://tests/new_game.tscn                      # a new game (no save, unreadable save, intro first) starts with 25 pearls; look for NEW GAME OK
+godot --headless --path game res://tests/route_stones.tscn                  # the road's circles from the lore map, and the journey's stepping stones (issue #456); look for STONES OK
 godot --headless --path game res://tests/text_fit.tscn                      # every screen and pop-up, all 15 languages, 180 wide: no text off the screen, cut or "..."; look for TEXT FIT OK (-- pt de: just those)
 xvfb-run -a godot --path game --rendering-driver opengl3 res://tests/lang_screens.tscn -- de /tmp/de   # every screen (and Settings) in one language, as pictures, to check translations fit; try de and ar
 xvfb-run -a godot --path game --rendering-driver opengl3 res://tests/frame_times.tscn -- tap_tempo 10   # frame times while the CPU plays a mini-game in the trip screen; clear the shader caches first (see its top comment) to catch once-a-session hitches (issue #447)
-python3 tools/world_map.py                                              # after the Vraki route table or travel map changes: game/data/routes.json (with each route's traced circles, needs numpy + scipy; --no-paths keeps them) + the placeholder map
+python3 tools/world_map.py                                              # after the Vraki route table, the lore map data (HusbandOutWorld content/world-map.json) or its plain map picture changes: game/data/routes.json (each route's circles, from the lore map) + the placeholder map (--vraki, --lore: local clones)
 python3 tools/ball_icons.py                                             # after the series' ball art changes: the money icons (game/assets/placeholder/ui/)
 python3 tools/sound_gen.py                                              # after changing the placeholder sounds: game/assets/placeholder/sfx/ and music/ (needs ffmpeg)
 python3 tools/mock_art.py                                               # after changing the mock art: redraws game/assets/placeholder/ and docs/art/mock/
