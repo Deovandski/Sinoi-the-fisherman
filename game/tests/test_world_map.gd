@@ -246,8 +246,8 @@ func _test_paths() -> void:
 func _test_points_lower() -> void:
 	var f := Travel.place("Forway")
 	_check(Travel.point("Forway").is_equal_approx(Vector2(float(f.x) + 1.5 / 720.0, float(f.y) + 15.0 / 360.0)), "Forway is drawn where Deo marked it, at the foot of its tower")
-	var w := Travel.place("Waterfall")
-	_check(not w.has("foot") and Travel.point("Waterfall").is_equal_approx(Vector2(float(w.x), float(w.y) + 5.0 / 360.0)), "a place he didn't mark is drawn 5 px of the 360 px map below its point")
+	var w := Travel.place("Cruro")
+	_check(not w.has("foot") and Travel.point("Cruro").is_equal_approx(Vector2(float(w.x), float(w.y) + 5.0 / 360.0)), "a place he didn't mark is drawn 5 px of the 360 px map below its point")
 	var map := MapView.new()
 	_check(map.map_pos("Forway").is_equal_approx((Travel.point("Forway") * map.map_size()).round()), "the map draws it there")
 	map.free()
