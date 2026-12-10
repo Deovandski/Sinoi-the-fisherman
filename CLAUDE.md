@@ -225,7 +225,7 @@ godot --headless --path game -s res://tests/test_steen.gd                   # Si
 godot --headless --path game -s res://tests/test_time_keeper.gd             # the Time Keeper: the lore's half timehunks, the game's clock, energy, sunset and sunrise (issue #467)
 godot --headless --path game -s res://tests/test_bank.gd                    # storing balls with Forway: 0.5% a day, out in two days, and the stranger's blood contract (issue #270)
 godot --headless --path game -s res://tests/test_forway_debt.gd             # Forway calls in the debt: the notice, the guards, 90% of every sale, no more loans (issue #327)
-godot --headless --path game -s res://tests/test_shiny.gd                  # shiny fish from Fost Run: 1 in 4, a shinier look, double at Forway and Waterfall (issue #360)
+godot --headless --path game -s res://tests/test_shiny.gd                  # shiny fish from Fost Run: 1 in 4, a shinier look, more at Forway, Gandew and Freeish, less to a Cruro (issue #360)
 godot --headless --path game -s res://tests/test_junk.gd                    # junk and treasure on the line, End Lake, junk bounties, stone buyers and the net (issue #349)
 godot --headless --path game res://tests/smoke_scenes.tscn                  # opens every screen with the autoloads on; look for SMOKE OK and no SCRIPT ERROR
 godot --headless --path game res://tests/back_nav.tscn                      # back (Android / browser) goes back a screen; look for BACK OK
