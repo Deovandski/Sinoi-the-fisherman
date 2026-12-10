@@ -143,6 +143,7 @@ func _init() -> void:
 	reloaded.free()
 	_steen_habit()
 	_battery_saver()
+	_journey_slept()
 
 	if _failures == 0:
 		print("All SaveManager tests passed.")
@@ -186,6 +187,14 @@ func _battery_saver() -> void:
 	_check(Engine.max_fps == 0, "loading a save with it off lifts the cap")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(starting.save_path))
 	starting.free()
+
+
+## Version 45 (issue #456): a journey remembers where he slept at each
+## circle. A journey from an older save carries on, with none remembered yet.
+func _journey_slept() -> void:
+	var v44: Node = SaveManagerScript.new()
+	_check(SaveManagerScript.VERSION >= 45 and v44.apply_json('{"format": "sinoi-save", "version": 44, "pearls": 5, "play": {"journey": {"from": "Forway", "to": "Sanbi", "day": 3, "at": 2}}}').ok and str(v44.data.play.journey.get("to", "")) == "Sanbi" and not v44.data.play.journey.has("slept"), "an older save's journey carries on, with no nights remembered yet")
+	v44.free()
 
 
 func _check(condition: bool, label: String) -> void:

@@ -36,6 +36,8 @@ const CHEVRON_SPEED := 0.8     # steps a second
 const REVEAL_TIME := 0.7       # seconds for the lane to reach the destination
 const LANE := Color(0.03, 0.04, 0.07, 0.72)
 const CHEVRON := Color("ffffff")
+const STONE := Vector2(5.0, 3.5)       # a stone's half-width and half-height at zoom 1 (issue #456)
+const PASSED_DARK := 0.6               # a circle he's been at: its colour, this much darker
 
 var texture: Texture2D
 var here := ""
@@ -47,6 +49,19 @@ var trip := {}:
 		trip = value
 		queue_redraw()
 var _trip_ms := 0
+## The journey's circles (issue #456; Deovandski, 2026-12-09: "draw the
+## circles themselves only when Sinoi is traveling", as stepping stones with
+## no numbers): drawn only while he travels, in their road's colour, with
+## narrow chevrons in the gaps towards where he's going instead of the lane.
+## One per circle of the trip, in order: {"at": Vector2 (fractions of the
+## map), "color": Color, "passed": bool (he's been there: darker), "icon":
+## Texture2D or null (where he slept, or a road inn known ahead)}.
+var stones: Array = []:
+	set(value):
+		stones = value
+		queue_redraw()
+## The chevrons between the stones point back to where he came from.
+var stones_back := false
 ## Sinoi on the road (the journey screen, issue #253): where he is, as a
 ## fraction of the map, or (-1, -1) when he's in a town.
 var traveller := Vector2(-1, -1):
@@ -246,6 +261,76 @@ func _route(pts: PackedVector2Array) -> void:
 		at += step
 
 
+## The journey's stepping stones (issue #456): narrow chevrons in the gaps
+## between them, then the stones, darker where he's been.
+func _stones(pts: PackedVector2Array) -> void:
+	var half := STONE * zoom
+	var centres := PackedVector2Array()
+	for s in stones:
+		centres.append(offset + (s.at as Vector2) * map_size() * zoom)
+	if pts.size() >= 2:
+		var line := pts.duplicate()
+		if stones_back:
+			line.reverse()
+		var lengths := PackedFloat32Array([0.0])
+		for i in range(1, line.size()):
+			lengths.append(lengths[i - 1] + line[i - 1].distance_to(line[i]))
+		var total := lengths[lengths.size() - 1]
+		var step := maxf(3.0 * zoom, 5.0)
+		var arm := maxf(1.2 * zoom, 2.0)
+		var at := fmod(Time.get_ticks_msec() / 1000.0 * CHEVRON_SPEED, 1.0) * step
+		var view := Rect2(Vector2(-10, -10), size + Vector2(20, 20))
+		while at < total:
+			var here_dir: Array = _along(line, lengths, at)
+			var p: Vector2 = here_dir[0]
+			var clear := at > half.x and total - at > half.x and view.has_point(p)
+			for c in centres:
+				if clear and _in_stone(p - c, half + Vector2(arm + 1.0, arm + 1.0)):
+					clear = false
+			if clear:
+				var dir: Vector2 = here_dir[1]
+				var side := Vector2(-dir.y, dir.x)
+				draw_colored_polygon(PackedVector2Array([
+					p + dir * arm,
+					p - dir * arm * 0.4 + side * arm,
+					p - dir * arm * 0.05,
+					p - dir * arm * 0.4 - side * arm,
+				]), CHEVRON)
+			at += step
+	for k in stones.size():
+		var c := centres[k]
+		_oval(c, half + Vector2.ONE, INK)
+		var color: Color = stones[k].color
+		# Where he's been, darker: grey on a grey road would look like the road's own circles.
+		_oval(c, half, color.darkened(PASSED_DARK) if bool(stones[k].get("passed", false)) else color)
+
+
+## Each stone's icon, just above it, over Sinoi's marker: where he slept, or a
+## road inn known ahead.
+func _stone_icons() -> void:
+	if trip.is_empty():
+		return
+	var half := STONE * zoom
+	for s in stones:
+		var icon: Texture2D = s.get("icon")
+		if icon == null:
+			continue
+		var c := offset + (s.at as Vector2) * map_size() * zoom
+		draw_texture(icon, (c - Vector2(icon.get_width() / 2.0, half.y + icon.get_height() + 1.0)).round())
+
+
+static func _in_stone(d: Vector2, half: Vector2) -> bool:
+	return (d.x * d.x) / (half.x * half.x) + (d.y * d.y) / (half.y * half.y) <= 1.0
+
+
+func _oval(c: Vector2, half: Vector2, color: Color) -> void:
+	var pts := PackedVector2Array()
+	for i in 20:
+		var a := TAU * i / 20.0
+		pts.append(c + Vector2(cos(a) * half.x, sin(a) * half.y))
+	draw_colored_polygon(pts, color)
+
+
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color("124e89"))
 	if texture != null:
@@ -253,12 +338,16 @@ func _draw() -> void:
 	# The route: a dark lane over the circles with white chevrons riding it
 	# towards the destination (issue #251).
 	if not trip.is_empty():
-		_route(_route_points())
+		if stones.is_empty():
+			_route(_route_points())
+		else:
+			_stones(_route_points())
 	if traveller.x >= 0.0:
 		var t := offset + traveller * map_size() * zoom
 		draw_circle(t, 5.0, INK)
 		draw_circle(t, 4.0, HERE)
 		draw_arc(t, 7.0, 0.0, TAU, 20, HERE, 1.0)
+	_stone_icons()
 	var font := ThemeDB.fallback_font
 	for p in Travel.places():
 		var id := str(p.id)

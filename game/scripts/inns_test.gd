@@ -126,6 +126,9 @@ func _show_road(r: Dictionary, text: String) -> void:
 ## Where circle `k` (0-based) of the road from `a` to `b`, `n` circles long,
 ## is on the map (fractions).
 static func where_on_road(a: String, b: String, k: int, n: int) -> Vector2:
+	var dots := Travel.circles(a, b)   # the circle itself, from the lore map (issue #456)
+	if dots.size() == n and k >= 0 and k < n:
+		return dots[k].at
 	var pts := Travel.path(a, b)
 	if pts.size() < 2:
 		var pa := Travel.place(a)
