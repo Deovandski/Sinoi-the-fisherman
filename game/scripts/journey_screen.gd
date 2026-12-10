@@ -83,6 +83,19 @@ func _ready() -> void:
 	_title = UiParts.line("", 9, Color("f3e3b3"))
 	top.add_child(_title)
 	top.add_child(Money.new(int(_save.get("pearls", 0)), 7, Color("ffd166")))
+	# The Journal from the road (issue #462): its Merchants map rings the
+	# circle he's at, and Back comes back here. Not while a card or a night is
+	# showing: coming back starts again from the circle he's at.
+	var journal := UiParts.small_button("", func():
+		if _busy:
+			return
+		_busy = true
+		JournalBack.scene = SCENE
+		get_tree().change_scene_to_file("res://scenes/journal.tscn"))
+	journal.icon = HudIcons.journal()
+	journal.tooltip_text = tr("Journal")
+	journal.accessibility_name = tr("Journal")
+	top.add_child(journal)
 
 	var bottom := VBoxContainer.new()
 	bottom.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)

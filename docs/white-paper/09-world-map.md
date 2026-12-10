@@ -136,6 +136,13 @@ His answers on the issue added more. Use "Shared Boat" on the water, and the wat
 - **Merchant hearts** (`merchants.json`, `Merchants` in `scripts/map/merchants.gd`), as in Stardew Valley:
   - Every pearl of fish sold at a town's market is a point with its merchants. 100 points make a heart, up to 10, and hearts never drop.
   - **Where they show:** a row under the market's title (hold it for the explainer), "+♥" after a deal that fills one, and the Journal's new **Merchants** page. That page lists every market town with its hearts, the pearls to the next one and the free-ride odds there.
+  - **Hints, not numbers, and a map** ([#462](https://github.com/Deovandski/Sinoi-the-fisherman/issues/462); Deovandski, 2026-12-09: "transform the text … into chips? And don't give exacts, but hints on the merchants? Also let's have a world map view of them, more zoom out and nothing is clickable. The current city Sinoi, or travel circle, he is in is highlited"). He picked the whole-world map (A) and said yes to the hint words, a Journal button on the road and the numbers kept in Debug.
+    - **The map** (`MerchantsMap`): the whole world across the page, every market town with its hearts on a badge, nothing to press; a gold ring on Sinoi's town, or on the road on the circle he's at.
+    - **The chips** (`HintChip`, reusable): the next heart is *Just begun*, *Halfway*, *Almost*, *Any sale now* or *All hearts*; free rides are *Rides: rare*, *sometimes*, *often* or *very often*; and a green *Here* where he is. Holding one says it in a sentence, still without numbers. The cut-offs are in `merchants.json` › `hints` (Claude's first guess).
+    - **The Journal from the road:** the journey's top bar has a Journal button (not while a card or a night is showing), and Back comes back to the road.
+    - **Debug › Journal** still shows the pearls to the next heart and the day's free-ride chance under each town, for tuning.
+
+  ![The Merchants page from the map, in Arabic from the road (the ring on the circle), and the journey's Journal button.](img/2026-12-09-merchants-hints.png)
 - **Overheard at the tavern.**
   - Each new day Sinoi starts in a town, there's a **5% + 3% per heart** chance (35% at 10 hearts) that he overhears merchants heading to a neighbouring place, never an off-limits one. It's rolled from the place and the day, like the weather.
   - A card offers **Ride along**, which opens the reel on the Merchant's Wagon, or **Not now**, which keeps the offer on the reel for the rest of the day.

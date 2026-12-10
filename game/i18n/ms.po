@@ -336,6 +336,9 @@ msgstr "Sekumpulan Wozen"
 msgid "A.G."
 msgstr "A.G."
 
+msgid "About halfway to the next heart. Keep selling fish here."
+msgstr "Lebih kurang separuh jalan ke hati seterusnya. Teruskan menjual ikan di sini."
+
 #. data/inns.json: names.Waterfall.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Above the Clouds Hotel"
 msgstr "Above the Clouds Hotel"
@@ -383,6 +386,15 @@ msgstr "Penyamun Aldemeri"
 msgid "All fish"
 msgstr "Semua ikan"
 
+msgid "All hearts"
+msgstr "Semua hati"
+
+msgid "Almost"
+msgstr "Hampir"
+
+msgid "Almost at the next heart. A few more sales here."
+msgstr "Hampir sampai ke hati seterusnya. Beberapa jualan lagi di sini."
+
 #, c-format
 msgid "Also called: %s"
 msgstr "Juga dipanggil: %s"
@@ -420,6 +432,12 @@ msgstr "Ada pengiring. Rumah tumpangan tepi jalan separuh harga."
 #. data/road_events.json: bandit_leftovers.text (an event on the road; kid friendly, plain words)
 msgid "An overturned cart, a cold fire, sacks torn open: bandits left in a hurry. Something big shifts behind the cart. It could be a trap."
 msgstr "Pedati terbalik, unggun api sejuk, guni terkoyak: penyamun pergi tergesa-gesa. Sesuatu yang besar bergerak di belakang pedati. Mungkin ini perangkap."
+
+msgid "Any sale here now fills the next heart."
+msgstr "Jualan apa pun di sini sekarang mengisi hati seterusnya."
+
+msgid "Any sale now"
+msgstr "Jualan apa pun"
 
 msgid "Anywhere but the main menu"
 msgstr "Di mana-mana kecuali menu utama"
@@ -1362,6 +1380,9 @@ msgstr "Setiap ikan yang Sinoi daratkan memberinya pengalaman. Setiap tahap baha
 msgid "Every heart filled."
 msgstr "Semua hati penuh."
 
+msgid "Every heart is filled with these merchants."
+msgstr "Semua hati dengan pedagang ini sudah penuh."
+
 msgid "Every kind of fish Sinoi has caught: how many, the biggest, the best, and a line about each from the World Lore."
 msgstr "Setiap jenis ikan yang pernah Sinoi tangkap: berapa banyak, yang terbesar, yang terbaik, dan satu baris tentang setiap satu daripada World Lore."
 
@@ -1813,6 +1834,9 @@ msgstr "Separuh"
 msgid "Half the fare on every trip, and saddlebags: one more tab in the backpack."
 msgstr "Separuh tambang setiap perjalanan, dan beg pelana: satu tab lagi dalam beg galas."
 
+msgid "Halfway"
+msgstr "Separuh jalan"
+
 #. data/inns.json: names.Waterfall.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Halfway Inn"
 msgstr "Halfway Inn"
@@ -2152,6 +2176,9 @@ msgstr "Simpanan JSON"
 msgid "Just a ripple"
 msgstr "Cuma riak"
 
+msgid "Just begun"
+msgstr "Baru bermula"
+
 #. data/road_events.json: passing_school: a choice (a button)
 msgid "Just watch"
 msgstr "Tengok saja"
@@ -2453,6 +2480,18 @@ msgstr "Kereta kuda pedagang"
 
 msgid "Merchants"
 msgstr "Pedagang"
+
+msgid "Merchants here offer a free ride very often."
+msgstr "Pedagang di sini sangat kerap menawarkan tumpang percuma."
+
+msgid "Merchants here often offer a free ride."
+msgstr "Pedagang di sini kerap menawarkan tumpang percuma."
+
+msgid "Merchants here rarely offer a free ride. More hearts make it likelier."
+msgstr "Pedagang di sini jarang menawarkan tumpang percuma. Lebih banyak hati menjadikannya lebih mungkin."
+
+msgid "Merchants here sometimes offer a free ride."
+msgstr "Pedagang di sini kadang-kadang menawarkan tumpang percuma."
 
 msgid "Miss"
 msgstr "Terlepas"
@@ -3148,6 +3187,18 @@ msgstr "Tunggang ombak"
 msgid "Ride with Escort"
 msgstr "Tunggang dengan pengiring"
 
+msgid "Rides: often"
+msgstr "Tumpang: kerap"
+
+msgid "Rides: rare"
+msgstr "Tumpang: jarang"
+
+msgid "Rides: sometimes"
+msgstr "Tumpang: kadang-kadang"
+
+msgid "Rides: very often"
+msgstr "Tumpang: sangat kerap"
+
 msgid "rising"
 msgstr "meningkat"
 
@@ -3506,9 +3557,8 @@ msgstr "Jual ikan dan beli peralatan. Harga berubah setiap hari, dan setiap pasa
 msgid "Sell: %s"
 msgstr "Jual: %s"
 
-#, c-format
-msgid "Selling fish in a town makes friends with its merchants: every %d pearls fill a heart. More hearts, more free rides offered at the tavern."
-msgstr "Menjual ikan di sesebuah pekan menjadikan anda kawan pedagangnya: setiap %d Pearl mengisi satu hati. Lebih banyak hati, lebih banyak tawaran tumpang percuma di kedai minum."
+msgid "Selling fish in a town makes friends with its merchants. More hearts, more free rides offered at the tavern."
+msgstr "Menjual ikan di sebuah pekan menjadikan anda kawan dengan pedagangnya. Lebih banyak hati, lebih banyak tumpang percuma ditawarkan di kedai minum."
 
 msgid "Sells and buys everything on the counter at once. Nothing happens until you press it."
 msgstr "Menjual dan membeli semua yang ada di kaunter sekali gus. Tiada apa berlaku sehingga anda menekannya."
@@ -3600,6 +3650,9 @@ msgstr "Sinoi meneruskan perjalanan ke %s."
 #, c-format
 msgid "Sinoi is back in %s."
 msgstr "Sinoi sudah kembali ke %s."
+
+msgid "Sinoi is in this town."
+msgstr "Sinoi berada di pekan ini."
 
 msgid "Sinoi is on the road. Press Turn back to head home."
 msgstr "Sinoi sedang dalam perjalanan. Tekan Patah balik untuk pulang."
@@ -4138,6 +4191,9 @@ msgstr "Unggun api pedagang (percuma)"
 
 msgid "The merchants' offer"
 msgstr "Tawaran pedagang"
+
+msgid "The next heart has only just begun. Sell fish here to fill it."
+msgstr "Hati seterusnya baru bermula. Jual ikan di sini untuk mengisinya."
 
 #. data/land_games.json: into_the_school.hint (how to play it)
 msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."

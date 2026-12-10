@@ -337,6 +337,9 @@ msgstr "Une meute de Wozens"
 msgid "A.G."
 msgstr "A.G."
 
+msgid "About halfway to the next heart. Keep selling fish here."
+msgstr "À peu près à mi-chemin du prochain cœur. Continue à vendre du poisson ici."
+
 #. data/inns.json: names.Waterfall.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Above the Clouds Hotel"
 msgstr "Above the Clouds Hotel"
@@ -384,6 +387,15 @@ msgstr "Bandits d'Aldemeri"
 msgid "All fish"
 msgstr "Tous les poissons"
 
+msgid "All hearts"
+msgstr "Tous les cœurs"
+
+msgid "Almost"
+msgstr "Presque"
+
+msgid "Almost at the next heart. A few more sales here."
+msgstr "Presque au prochain cœur. Encore quelques ventes ici."
+
 #, c-format
 msgid "Also called: %s"
 msgstr "Aussi appelé : %s"
@@ -422,6 +434,12 @@ msgstr "Une escorte. Les auberges de la route à moitié prix."
 #. data/road_events.json: bandit_leftovers.text (an event on the road; kid friendly, plain words)
 msgid "An overturned cart, a cold fire, sacks torn open: bandits left in a hurry. Something big shifts behind the cart. It could be a trap."
 msgstr "Un chariot renversé, un feu éteint, des sacs éventrés : des bandits sont partis en vitesse. Quelque chose de gros bouge derrière le chariot. C'est peut-être un piège."
+
+msgid "Any sale here now fills the next heart."
+msgstr "La moindre vente ici remplit maintenant le prochain cœur."
+
+msgid "Any sale now"
+msgstr "À la prochaine vente"
 
 msgid "Anywhere but the main menu"
 msgstr "Partout sauf le menu principal"
@@ -1389,6 +1407,9 @@ msgstr "Chaque poisson que Sinoi attrape lui donne de l'expérience. Chaque nouv
 msgid "Every heart filled."
 msgstr "Tous les cœurs sont remplis."
 
+msgid "Every heart is filled with these merchants."
+msgstr "Tous les cœurs avec ces marchands sont remplis."
+
 msgid "Every kind of fish Sinoi has caught: how many, the biggest, the best, and a line about each from the World Lore."
 msgstr "Chaque espèce de poisson que Sinoi a attrapée : combien, le plus gros, le meilleur, et une ligne sur chacune tirée du World Lore."
 
@@ -1844,6 +1865,9 @@ msgstr "Moitié"
 msgid "Half the fare on every trip, and saddlebags: one more tab in the backpack."
 msgstr "Moitié prix sur chaque trajet, et des sacoches : un onglet de plus dans le sac."
 
+msgid "Halfway"
+msgstr "À moitié"
+
 #. data/inns.json: names.Waterfall.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Halfway Inn"
 msgstr "Halfway Inn"
@@ -2186,6 +2210,9 @@ msgstr "Sauvegarde JSON"
 msgid "Just a ripple"
 msgstr "Juste une ride"
 
+msgid "Just begun"
+msgstr "Tout juste commencé"
+
 #. data/road_events.json: passing_school: a choice (a button)
 msgid "Just watch"
 msgstr "Juste regarder"
@@ -2489,6 +2516,18 @@ msgstr "Chariot du marchand"
 
 msgid "Merchants"
 msgstr "Marchands"
+
+msgid "Merchants here offer a free ride very often."
+msgstr "Les marchands d'ici proposent très souvent un trajet gratuit."
+
+msgid "Merchants here often offer a free ride."
+msgstr "Les marchands d'ici proposent souvent un trajet gratuit."
+
+msgid "Merchants here rarely offer a free ride. More hearts make it likelier."
+msgstr "Les marchands d'ici proposent rarement un trajet gratuit. Plus de cœurs le rendent plus probable."
+
+msgid "Merchants here sometimes offer a free ride."
+msgstr "Les marchands d'ici proposent parfois un trajet gratuit."
 
 msgid "Miss"
 msgstr "Raté"
@@ -3187,6 +3226,18 @@ msgstr "Surfe sur la houle"
 msgid "Ride with Escort"
 msgstr "À cheval avec escorte"
 
+msgid "Rides: often"
+msgstr "Trajets : souvent"
+
+msgid "Rides: rare"
+msgstr "Trajets : rares"
+
+msgid "Rides: sometimes"
+msgstr "Trajets : parfois"
+
+msgid "Rides: very often"
+msgstr "Trajets : très souvent"
+
 msgid "rising"
 msgstr "montante"
 
@@ -3546,9 +3597,8 @@ msgstr "Vends tes poissons et achète du matériel. Les prix changent chaque jou
 msgid "Sell: %s"
 msgstr "Vendre : %s"
 
-#, c-format
-msgid "Selling fish in a town makes friends with its merchants: every %d pearls fill a heart. More hearts, more free rides offered at the tavern."
-msgstr "Vendre du poisson dans une ville vous lie d’amitié avec ses marchands : chaque tranche de %d Pearls remplit un cœur. Plus de cœurs, plus d’offres de trajet gratuit à la taverne."
+msgid "Selling fish in a town makes friends with its merchants. More hearts, more free rides offered at the tavern."
+msgstr "Vendre du poisson dans une ville te lie d'amitié avec ses marchands. Plus de cœurs, plus de trajets gratuits proposés à la taverne."
 
 msgid "Sells and buys everything on the counter at once. Nothing happens until you press it."
 msgstr "Vend et achète tout ce qui est sur le comptoir d'un coup. Rien ne se passe avant que tu appuies."
@@ -3641,6 +3691,9 @@ msgstr "Sinoi repart vers %s."
 #, c-format
 msgid "Sinoi is back in %s."
 msgstr "Sinoi est de retour à %s."
+
+msgid "Sinoi is in this town."
+msgstr "Sinoi est dans cette ville."
 
 msgid "Sinoi is on the road. Press Turn back to head home."
 msgstr "Sinoi est sur la route. Touche Faire demi-tour pour rentrer."
@@ -4180,6 +4233,9 @@ msgstr "Le feu de camp des marchands (gratuit)"
 
 msgid "The merchants' offer"
 msgstr "L’offre des marchands"
+
+msgid "The next heart has only just begun. Sell fish here to fill it."
+msgstr "Le prochain cœur vient tout juste de commencer. Vends du poisson ici pour le remplir."
 
 #. data/land_games.json: into_the_school.hint (how to play it)
 msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."

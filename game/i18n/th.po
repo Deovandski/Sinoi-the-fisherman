@@ -336,6 +336,9 @@ msgstr "ฝูงโวเซน"
 msgid "A.G."
 msgstr "A.G."
 
+msgid "About halfway to the next heart. Keep selling fish here."
+msgstr "ราวครึ่งทางสู่หัวใจดวงถัดไป ขายปลาที่นี่ต่อไป"
+
 #. data/inns.json: names.Waterfall.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Above the Clouds Hotel"
 msgstr "โรงแรมอะบัฟเดอะคลาวด์ส"
@@ -383,6 +386,15 @@ msgstr "โจรอัลเดเมรี"
 msgid "All fish"
 msgstr "ปลาทั้งหมด"
 
+msgid "All hearts"
+msgstr "หัวใจเต็ม"
+
+msgid "Almost"
+msgstr "เกือบแล้ว"
+
+msgid "Almost at the next heart. A few more sales here."
+msgstr "เกือบถึงหัวใจดวงถัดไปแล้ว ขายที่นี่อีกไม่กี่ครั้ง"
+
 #, c-format
 msgid "Also called: %s"
 msgstr "ชื่ออื่น: %s"
@@ -420,6 +432,12 @@ msgstr "มีผู้คุ้มกัน โรงเตี๊ยมริ�
 #. data/road_events.json: bandit_leftovers.text (an event on the road; kid friendly, plain words)
 msgid "An overturned cart, a cold fire, sacks torn open: bandits left in a hurry. Something big shifts behind the cart. It could be a trap."
 msgstr "เกวียนพลิกคว่ำ กองไฟที่เย็นแล้ว กระสอบขาด: พวกโจรรีบหนีไป มีอะไรตัวใหญ่ขยับอยู่หลังเกวียน อาจเป็นกับดักก็ได้"
+
+msgid "Any sale here now fills the next heart."
+msgstr "ตอนนี้ขายอะไรที่นี่ก็เติมหัวใจดวงถัดไปเต็ม"
+
+msgid "Any sale now"
+msgstr "ขายอะไรก็เต็ม"
 
 msgid "Anywhere but the main menu"
 msgstr "ทุกที่ยกเว้นเมนูหลัก"
@@ -1362,6 +1380,9 @@ msgstr "ปลาทุกตัวที่ซีนอยจับได้ใ
 msgid "Every heart filled."
 msgstr "หัวใจเต็มทุกดวงแล้ว"
 
+msgid "Every heart is filled with these merchants."
+msgstr "หัวใจกับพ่อค้ากลุ่มนี้เต็มทุกดวงแล้ว"
+
 msgid "Every kind of fish Sinoi has caught: how many, the biggest, the best, and a line about each from the World Lore."
 msgstr "ปลาทุกชนิดที่ซิโนยเคยจับได้: กี่ตัว ตัวใหญ่ที่สุด ตัวที่ดีที่สุด และหนึ่งบรรทัดเกี่ยวกับแต่ละชนิดจาก World Lore"
 
@@ -1813,6 +1834,9 @@ msgstr "ครึ่ง"
 msgid "Half the fare on every trip, and saddlebags: one more tab in the backpack."
 msgstr "ค่าโดยสารครึ่งราคาทุกเที่ยว และถุงอาน: เป้มีแท็บเพิ่มหนึ่งแท็บ"
 
+msgid "Halfway"
+msgstr "ครึ่งทาง"
+
 #. data/inns.json: names.Waterfall.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Halfway Inn"
 msgstr "โรงเตี๊ยมฮาล์ฟเวย์"
@@ -2152,6 +2176,9 @@ msgstr "เซฟ JSON"
 msgid "Just a ripple"
 msgstr "แค่ระลอกน้ำ"
 
+msgid "Just begun"
+msgstr "เพิ่งเริ่ม"
+
 #. data/road_events.json: passing_school: a choice (a button)
 msgid "Just watch"
 msgstr "ดูเฉยๆ"
@@ -2453,6 +2480,18 @@ msgstr "เกวียนของพ่อค้า"
 
 msgid "Merchants"
 msgstr "พ่อค้า"
+
+msgid "Merchants here offer a free ride very often."
+msgstr "พ่อค้าที่นี่ชวนนั่งรถฟรีบ่อยมาก"
+
+msgid "Merchants here often offer a free ride."
+msgstr "พ่อค้าที่นี่ชวนนั่งรถฟรีบ่อย"
+
+msgid "Merchants here rarely offer a free ride. More hearts make it likelier."
+msgstr "พ่อค้าที่นี่ไม่ค่อยชวนนั่งรถฟรี ยิ่งมีหัวใจมาก ยิ่งมีโอกาส"
+
+msgid "Merchants here sometimes offer a free ride."
+msgstr "พ่อค้าที่นี่ชวนนั่งรถฟรีบางครั้ง"
 
 msgid "Miss"
 msgstr "พลาด"
@@ -3148,6 +3187,18 @@ msgstr "โต้คลื่น"
 msgid "Ride with Escort"
 msgstr "ขี่พร้อมผู้คุ้มกัน"
 
+msgid "Rides: often"
+msgstr "นั่งรถ: บ่อย"
+
+msgid "Rides: rare"
+msgstr "นั่งรถ: นาน ๆ ที"
+
+msgid "Rides: sometimes"
+msgstr "นั่งรถ: บางครั้ง"
+
+msgid "Rides: very often"
+msgstr "นั่งรถ: บ่อยมาก"
+
 msgid "rising"
 msgstr "ไต่ขึ้น"
 
@@ -3506,9 +3557,8 @@ msgstr "ขายปลาและซื้ออุปกรณ์ ราค�
 msgid "Sell: %s"
 msgstr "ขาย: %s"
 
-#, c-format
-msgid "Selling fish in a town makes friends with its merchants: every %d pearls fill a heart. More hearts, more free rides offered at the tavern."
-msgstr "การขายปลาในเมืองทำให้ได้เป็นเพื่อนกับพ่อค้าที่นั่น: ทุก %d เพิร์ลเติมหนึ่งหัวใจ ยิ่งหัวใจมาก ยิ่งมีคนเสนอให้นั่งรถฟรีที่โรงเตี๊ยมบ่อยขึ้น"
+msgid "Selling fish in a town makes friends with its merchants. More hearts, more free rides offered at the tavern."
+msgstr "ขายปลาในเมืองไหนก็ได้เป็นเพื่อนกับพ่อค้าที่นั่น ยิ่งมีหัวใจมาก ยิ่งมีคนชวนนั่งรถฟรีที่โรงเตี๊ยมมาก"
 
 msgid "Sells and buys everything on the counter at once. Nothing happens until you press it."
 msgstr "ขายและซื้อทุกอย่างบนเคาน์เตอร์ในครั้งเดียว จะไม่มีอะไรเกิดขึ้นจนกว่าคุณจะกด"
@@ -3600,6 +3650,9 @@ msgstr "ซีนอยเดินต่อไป%s"
 #, c-format
 msgid "Sinoi is back in %s."
 msgstr "ซีนอยกลับมาถึง%sแล้ว"
+
+msgid "Sinoi is in this town."
+msgstr "ซีนอยอยู่ในเมืองนี้"
 
 msgid "Sinoi is on the road. Press Turn back to head home."
 msgstr "ซีนอยอยู่ระหว่างทาง กด เดินกลับ เพื่อกลับบ้าน"
@@ -4138,6 +4191,9 @@ msgstr "กองไฟของพ่อค้า (ฟรี)"
 
 msgid "The merchants' offer"
 msgstr "ข้อเสนอของพ่อค้า"
+
+msgid "The next heart has only just begun. Sell fish here to fill it."
+msgstr "หัวใจดวงถัดไปเพิ่งเริ่ม ขายปลาที่นี่เพื่อเติมให้เต็ม"
 
 #. data/land_games.json: into_the_school.hint (how to play it)
 msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."

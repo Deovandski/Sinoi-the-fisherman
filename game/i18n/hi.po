@@ -337,6 +337,9 @@ msgstr "वोज़ेन का झुंड"
 msgid "A.G."
 msgstr "A.G."
 
+msgid "About halfway to the next heart. Keep selling fish here."
+msgstr "अगले दिल का लगभग आधा रास्ता। यहाँ मछली बेचते रहें।"
+
 #. data/inns.json: names.Waterfall.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Above the Clouds Hotel"
 msgstr "अबव द क्लाउड्स होटल"
@@ -384,6 +387,15 @@ msgstr "अल्डेमेरी के डाकू"
 msgid "All fish"
 msgstr "सारी मछलियाँ"
 
+msgid "All hearts"
+msgstr "सारे दिल"
+
+msgid "Almost"
+msgstr "लगभग"
+
+msgid "Almost at the next heart. A few more sales here."
+msgstr "अगला दिल लगभग भर गया। यहाँ कुछ और बिक्री।"
+
 #, c-format
 msgid "Also called: %s"
 msgstr "दूसरा नाम: %s"
@@ -422,6 +434,12 @@ msgstr "एक रक्षक। रास्ते की सराय आध�
 #. data/road_events.json: bandit_leftovers.text (an event on the road; kid friendly, plain words)
 msgid "An overturned cart, a cold fire, sacks torn open: bandits left in a hurry. Something big shifts behind the cart. It could be a trap."
 msgstr "उलटी गाड़ी, ठंडी आग, फटी बोरियाँ: डाकू जल्दी में भागे हैं। गाड़ी के पीछे कुछ बड़ा हिल रहा है। यह जाल हो सकता है।"
+
+msgid "Any sale here now fills the next heart."
+msgstr "अब यहाँ कोई भी बिक्री अगला दिल भर देगी।"
+
+msgid "Any sale now"
+msgstr "अब कोई भी बिक्री"
 
 msgid "Anywhere but the main menu"
 msgstr "मुख्य मेनू को छोड़कर कहीं भी"
@@ -1389,6 +1407,9 @@ msgstr "सिनोई जो भी मछली पकड़ता है, �
 msgid "Every heart filled."
 msgstr "हर दिल भर गया।"
 
+msgid "Every heart is filled with these merchants."
+msgstr "इन व्यापारियों के साथ सारे दिल भर चुके हैं।"
+
 msgid "Every kind of fish Sinoi has caught: how many, the biggest, the best, and a line about each from the World Lore."
 msgstr "सिनोई ने जो भी मछली पकड़ी है, हर किस्म: कितनी, सबसे बड़ी, सबसे बढ़िया, और वर्ल्ड लोर से हर एक के बारे में एक पंक्ति।"
 
@@ -1844,6 +1865,9 @@ msgstr "आधा"
 msgid "Half the fare on every trip, and saddlebags: one more tab in the backpack."
 msgstr "हर यात्रा पर आधा किराया, और ज़ीन के थैले: बस्ते में एक टैब और।"
 
+msgid "Halfway"
+msgstr "आधा रास्ता"
+
 #. data/inns.json: names.Waterfall.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Halfway Inn"
 msgstr "हाफ़वे इन"
@@ -2186,6 +2210,9 @@ msgstr "JSON सेव"
 msgid "Just a ripple"
 msgstr "बस एक लहर"
 
+msgid "Just begun"
+msgstr "अभी शुरू"
+
 #. data/road_events.json: passing_school: a choice (a button)
 msgid "Just watch"
 msgstr "बस देखो"
@@ -2489,6 +2516,18 @@ msgstr "व्यापारी की गाड़ी"
 
 msgid "Merchants"
 msgstr "व्यापारी"
+
+msgid "Merchants here offer a free ride very often."
+msgstr "यहाँ के व्यापारी बहुत अक्सर मुफ़्त सवारी देते हैं।"
+
+msgid "Merchants here often offer a free ride."
+msgstr "यहाँ के व्यापारी अक्सर मुफ़्त सवारी देते हैं।"
+
+msgid "Merchants here rarely offer a free ride. More hearts make it likelier."
+msgstr "यहाँ के व्यापारी मुफ़्त सवारी कभी-कभार ही देते हैं। ज़्यादा दिल होने पर इसकी संभावना बढ़ती है।"
+
+msgid "Merchants here sometimes offer a free ride."
+msgstr "यहाँ के व्यापारी कभी-कभी मुफ़्त सवारी देते हैं।"
 
 msgid "Miss"
 msgstr "चूक"
@@ -3187,6 +3226,18 @@ msgstr "लहरों की सवारी"
 msgid "Ride with Escort"
 msgstr "रक्षक के साथ सवारी"
 
+msgid "Rides: often"
+msgstr "सवारी: अक्सर"
+
+msgid "Rides: rare"
+msgstr "सवारी: कभी-कभार"
+
+msgid "Rides: sometimes"
+msgstr "सवारी: कभी-कभी"
+
+msgid "Rides: very often"
+msgstr "सवारी: बहुत अक्सर"
+
 msgid "rising"
 msgstr "बढ़ती"
 
@@ -3546,9 +3597,8 @@ msgstr "मछलियाँ बेचें और सामान ख़र�
 msgid "Sell: %s"
 msgstr "बेचें: %s"
 
-#, c-format
-msgid "Selling fish in a town makes friends with its merchants: every %d pearls fill a heart. More hearts, more free rides offered at the tavern."
-msgstr "किसी क़स्बे में मछली बेचने से वहाँ के व्यापारियों से दोस्ती होती है: हर %d पर्ल से एक दिल भरता है। जितने ज़्यादा दिल, सराय में मुफ़्त सवारी की पेशकश उतनी ज़्यादा।"
+msgid "Selling fish in a town makes friends with its merchants. More hearts, more free rides offered at the tavern."
+msgstr "किसी शहर में मछली बेचने से वहाँ के व्यापारियों से दोस्ती होती है। ज़्यादा दिल, सराय में ज़्यादा मुफ़्त सवारी की पेशकश।"
 
 msgid "Sells and buys everything on the counter at once. Nothing happens until you press it."
 msgstr "काउंटर पर सब कुछ एक साथ बेचता और ख़रीदता है। दबाने तक कुछ नहीं होता।"
@@ -3641,6 +3691,9 @@ msgstr "सिनोई %s की ओर आगे बढ़ता है।"
 #, c-format
 msgid "Sinoi is back in %s."
 msgstr "सिनोई %s लौट आया।"
+
+msgid "Sinoi is in this town."
+msgstr "सिनोई इस शहर में है।"
 
 msgid "Sinoi is on the road. Press Turn back to head home."
 msgstr "सिनोई रास्ते में है। घर लौटने के लिए वापस मुड़ें दबाएँ।"
@@ -4180,6 +4233,9 @@ msgstr "व्यापारियों का अलाव (मुफ़्�
 
 msgid "The merchants' offer"
 msgstr "व्यापारियों की पेशकश"
+
+msgid "The next heart has only just begun. Sell fish here to fill it."
+msgstr "अगला दिल अभी-अभी शुरू हुआ है। इसे भरने के लिए यहाँ मछली बेचें।"
 
 #. data/land_games.json: into_the_school.hint (how to play it)
 msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."

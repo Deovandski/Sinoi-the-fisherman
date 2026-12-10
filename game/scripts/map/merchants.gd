@@ -75,6 +75,29 @@ static func places() -> Array:
 	return out
 
 
+## How far into the next heart, as a word's key (issue #462: hints, not
+## numbers): "begun", "halfway", "almost", "any_sale" or "full".
+static func next_hint(save: Dictionary, place: String) -> String:
+	if hearts(save, place) >= max_hearts():
+		return "full"
+	return ["begun", "halfway", "almost", "any_sale"][_band(progress(save, place), "next")]
+
+
+## How often `place`'s merchants offer a free ride, as a word's key (issue
+## #462): "rare", "sometimes", "often" or "very_often".
+static func ride_hint(save: Dictionary, place: String) -> String:
+	return ["rare", "sometimes", "often", "very_often"][_band(town_chance(save, place), "rides")]
+
+
+static func _band(value: float, which: String) -> int:
+	var cuts: Array = config().get("hints", {}).get(which, [])
+	var band := 0
+	for cut in cuts:
+		if value >= float(cut):
+			band += 1
+	return mini(band, 3)
+
+
 ## The chance of a free ride offered in `place`'s tavern on a given day.
 static func town_chance(save: Dictionary, place: String) -> float:
 	var t: Dictionary = config().get("town", {})

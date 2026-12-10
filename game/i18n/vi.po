@@ -336,6 +336,9 @@ msgstr "Một bầy Wozen"
 msgid "A.G."
 msgstr "A.G."
 
+msgid "About halfway to the next heart. Keep selling fish here."
+msgstr "Khoảng nửa chừng đến trái tim tiếp theo. Cứ tiếp tục bán cá ở đây."
+
 #. data/inns.json: names.Waterfall.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Above the Clouds Hotel"
 msgstr "Above the Clouds Hotel"
@@ -383,6 +386,15 @@ msgstr "Cướp Aldemeri"
 msgid "All fish"
 msgstr "Tất cả cá"
 
+msgid "All hearts"
+msgstr "Đủ mọi tim"
+
+msgid "Almost"
+msgstr "Gần đầy"
+
+msgid "Almost at the next heart. A few more sales here."
+msgstr "Gần đến trái tim tiếp theo. Thêm vài lần bán ở đây."
+
 #, c-format
 msgid "Also called: %s"
 msgstr "Còn gọi là: %s"
@@ -420,6 +432,12 @@ msgstr "Có hộ tống. Quán trọ ven đường nửa giá."
 #. data/road_events.json: bandit_leftovers.text (an event on the road; kid friendly, plain words)
 msgid "An overturned cart, a cold fire, sacks torn open: bandits left in a hurry. Something big shifts behind the cart. It could be a trap."
 msgstr "Một chiếc xe bị lật, đống lửa đã nguội, bao tải rách tung: bọn cướp bỏ đi vội vàng. Có gì đó to lớn cựa quậy sau xe. Có thể là cái bẫy."
+
+msgid "Any sale here now fills the next heart."
+msgstr "Giờ bán gì ở đây cũng làm đầy trái tim tiếp theo."
+
+msgid "Any sale now"
+msgstr "Bán gì cũng đầy"
 
 msgid "Anywhere but the main menu"
 msgstr "Mọi nơi trừ menu chính"
@@ -1362,6 +1380,9 @@ msgstr "Mỗi con cá Sinoi câu được cho anh kinh nghiệm. Mỗi cấp m�
 msgid "Every heart filled."
 msgstr "Mọi trái tim đều đầy."
 
+msgid "Every heart is filled with these merchants."
+msgstr "Mọi trái tim với các thương nhân này đã đầy."
+
 msgid "Every kind of fish Sinoi has caught: how many, the biggest, the best, and a line about each from the World Lore."
 msgstr "Mọi loài cá Sinoi đã câu được: bao nhiêu con, con to nhất, con tốt nhất, và một dòng về mỗi loài từ World Lore."
 
@@ -1813,6 +1834,9 @@ msgstr "Một nửa"
 msgid "Half the fare on every trip, and saddlebags: one more tab in the backpack."
 msgstr "Nửa giá vé mỗi chuyến, và túi yên: thêm một thẻ trong ba lô."
 
+msgid "Halfway"
+msgstr "Nửa chừng"
+
 #. data/inns.json: names.Waterfall.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Halfway Inn"
 msgstr "Halfway Inn"
@@ -2152,6 +2176,9 @@ msgstr "Bản lưu JSON"
 msgid "Just a ripple"
 msgstr "Chỉ là gợn nước"
 
+msgid "Just begun"
+msgstr "Mới bắt đầu"
+
 #. data/road_events.json: passing_school: a choice (a button)
 msgid "Just watch"
 msgstr "Chỉ ngắm thôi"
@@ -2453,6 +2480,18 @@ msgstr "Xe của thương nhân"
 
 msgid "Merchants"
 msgstr "Thương nhân"
+
+msgid "Merchants here offer a free ride very often."
+msgstr "Thương nhân ở đây rất thường mời đi nhờ miễn phí."
+
+msgid "Merchants here often offer a free ride."
+msgstr "Thương nhân ở đây thường mời đi nhờ miễn phí."
+
+msgid "Merchants here rarely offer a free ride. More hearts make it likelier."
+msgstr "Thương nhân ở đây hiếm khi mời đi nhờ miễn phí. Nhiều tim hơn thì dễ được mời hơn."
+
+msgid "Merchants here sometimes offer a free ride."
+msgstr "Thương nhân ở đây thỉnh thoảng mời đi nhờ miễn phí."
 
 msgid "Miss"
 msgstr "Trượt"
@@ -3148,6 +3187,18 @@ msgstr "Cưỡi sóng lừng"
 msgid "Ride with Escort"
 msgstr "Cưỡi có hộ tống"
 
+msgid "Rides: often"
+msgstr "Đi nhờ: thường"
+
+msgid "Rides: rare"
+msgstr "Đi nhờ: hiếm"
+
+msgid "Rides: sometimes"
+msgstr "Đi nhờ: thỉnh thoảng"
+
+msgid "Rides: very often"
+msgstr "Đi nhờ: rất thường"
+
 msgid "rising"
 msgstr "tăng dần"
 
@@ -3506,9 +3557,8 @@ msgstr "Bán cá và mua đồ nghề. Giá thay đổi mỗi ngày, và mỗi c
 msgid "Sell: %s"
 msgstr "Bán: %s"
 
-#, c-format
-msgid "Selling fish in a town makes friends with its merchants: every %d pearls fill a heart. More hearts, more free rides offered at the tavern."
-msgstr "Bán cá ở một thị trấn giúp kết bạn với thương nhân ở đó: cứ %d bi Pearl lại lấp đầy một trái tim. Càng nhiều tim, càng hay được mời đi nhờ miễn phí ở quán rượu."
+msgid "Selling fish in a town makes friends with its merchants. More hearts, more free rides offered at the tavern."
+msgstr "Bán cá ở một thị trấn giúp kết bạn với thương nhân ở đó. Càng nhiều tim, càng nhiều lời mời đi nhờ miễn phí ở quán rượu."
 
 msgid "Sells and buys everything on the counter at once. Nothing happens until you press it."
 msgstr "Bán và mua mọi thứ trên quầy cùng lúc. Không có gì xảy ra cho đến khi bạn bấm."
@@ -3600,6 +3650,9 @@ msgstr "Sinoi đi tiếp đến %s."
 #, c-format
 msgid "Sinoi is back in %s."
 msgstr "Sinoi đã về lại %s."
+
+msgid "Sinoi is in this town."
+msgstr "Sinoi đang ở thị trấn này."
 
 msgid "Sinoi is on the road. Press Turn back to head home."
 msgstr "Sinoi đang trên đường. Chạm Quay lại để về nhà."
@@ -4138,6 +4191,9 @@ msgstr "Đống lửa của các thương nhân (miễn phí)"
 
 msgid "The merchants' offer"
 msgstr "Lời mời của thương nhân"
+
+msgid "The next heart has only just begun. Sell fish here to fill it."
+msgstr "Trái tim tiếp theo mới bắt đầu. Bán cá ở đây để làm đầy nó."
 
 #. data/land_games.json: into_the_school.hint (how to play it)
 msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."

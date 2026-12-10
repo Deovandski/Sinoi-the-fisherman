@@ -15,6 +15,7 @@ func _init() -> void:
 	_test_walk()
 	_test_nights_at_sea()
 	_test_hearts()
+	_test_hints()
 	_test_town_offer()
 	_test_merchant_ride()
 	_test_campfire_offer()
@@ -91,6 +92,31 @@ func _test_hearts() -> void:
 	bag.add_to_hand("sanbi", 0, {"fish": "sanbi", "quality": 0, "size": 1.0})
 	var sale := Market.sell(s2, bag, bag.pieces.duplicate(), "Sanbi")
 	_check(int(sale.earned) > 0 and Merchants.points(s2, "Sanbi") == int(sale.earned), "a sale's pearls are points with the merchants")
+
+
+## The Journal's Merchants page shows hints, not numbers (issue #462), and
+## its map rings where Sinoi is: his town, or on the road his circle.
+func _test_hints() -> void:
+	var save: Dictionary = SaveManagerScript.default_data()
+	_check(Merchants.next_hint(save, "Sanbi") == "begun" and Merchants.ride_hint(save, "Sanbi") == "rare", "no hearts yet: just begun, rides rare")
+	save.play.hearts = {"Sanbi": 130}
+	_check(Merchants.next_hint(save, "Sanbi") == "halfway", "a heart and 30 pearls: halfway to the next")
+	save.play.hearts = {"Sanbi": 175}
+	_check(Merchants.next_hint(save, "Sanbi") == "almost", "75 of 100: almost")
+	save.play.hearts = {"Sanbi": 195}
+	_check(Merchants.next_hint(save, "Sanbi") == "any_sale", "95 of 100: any sale now")
+	save.play.hearts = {"Sanbi": 400}
+	_check(Merchants.ride_hint(save, "Sanbi") == "sometimes", "4 hearts (17% a day): rides sometimes")
+	save.play.hearts = {"Sanbi": 600}
+	_check(Merchants.ride_hint(save, "Sanbi") == "often", "6 hearts (23% a day): rides often")
+	save.play.hearts = {"Sanbi": 5000}
+	_check(Merchants.next_hint(save, "Sanbi") == "full" and Merchants.ride_hint(save, "Sanbi") == "very_often", "every heart: all hearts, rides very often")
+	save.location = "Forway"
+	_check(MerchantsMap.where_sinoi_is(save).is_equal_approx(Travel.point("Forway")), "the map rings his town")
+	save.play.journey = {"from": "Forway", "to": "Sanbi", "at": 3}
+	_check(MerchantsMap.where_sinoi_is(save).is_equal_approx(Travel.circles("Forway", "Sanbi")[2].at), "on the road, the circle he's at")
+	save.play.journey.at = 0
+	_check(MerchantsMap.where_sinoi_is(save).is_equal_approx(Travel.point("Forway")), "before the first circle, the town he set out from")
 
 
 func _test_town_offer() -> void:

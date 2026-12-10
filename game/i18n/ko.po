@@ -336,6 +336,9 @@ msgstr "워젠 무리"
 msgid "A.G."
 msgstr "A.G."
 
+msgid "About halfway to the next heart. Keep selling fish here."
+msgstr "다음 하트까지 절반쯤 왔어요. 여기서 계속 물고기를 팔아요."
+
 #. data/inns.json: names.Waterfall.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Above the Clouds Hotel"
 msgstr "어보브 더 클라우즈 호텔"
@@ -383,6 +386,15 @@ msgstr "알데메리 산적"
 msgid "All fish"
 msgstr "물고기 전부"
 
+msgid "All hearts"
+msgstr "하트 가득"
+
+msgid "Almost"
+msgstr "거의 다"
+
+msgid "Almost at the next heart. A few more sales here."
+msgstr "다음 하트가 거의 다 찼어요. 여기서 몇 번만 더 팔아요."
+
 #, c-format
 msgid "Also called: %s"
 msgstr "다른 이름: %s"
@@ -420,6 +432,12 @@ msgstr "호위 동행. 길가 여관 반값."
 #. data/road_events.json: bandit_leftovers.text (an event on the road; kid friendly, plain words)
 msgid "An overturned cart, a cold fire, sacks torn open: bandits left in a hurry. Something big shifts behind the cart. It could be a trap."
 msgstr "뒤집힌 수레, 식은 불, 찢긴 자루: 산적들이 서둘러 떠났어요. 수레 뒤에서 뭔가 큰 게 움직여요. 함정일지도 몰라요."
+
+msgid "Any sale here now fills the next heart."
+msgstr "지금 여기서 무엇이든 팔면 다음 하트가 차요."
+
+msgid "Any sale now"
+msgstr "아무거나 팔면"
 
 msgid "Anywhere but the main menu"
 msgstr "메인 메뉴를 뺀 어디서나"
@@ -1362,6 +1380,9 @@ msgstr "시노이가 물고기를 낚을 때마다 경험치를 얻어요. 레�
 msgid "Every heart filled."
 msgstr "하트가 모두 찼어요."
 
+msgid "Every heart is filled with these merchants."
+msgstr "이 상인들과의 하트가 모두 찼어요."
+
 msgid "Every kind of fish Sinoi has caught: how many, the biggest, the best, and a line about each from the World Lore."
 msgstr "시노이가 잡은 모든 물고기: 몇 마리인지, 가장 큰 것, 가장 좋은 것, 그리고 월드 로어의 한 줄 소개."
 
@@ -1813,6 +1834,9 @@ msgstr "반"
 msgid "Half the fare on every trip, and saddlebags: one more tab in the backpack."
 msgstr "모든 이동 요금 반값, 그리고 안장 주머니: 배낭 탭이 하나 늘어요."
 
+msgid "Halfway"
+msgstr "절반쯤"
+
 #. data/inns.json: names.Waterfall.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Halfway Inn"
 msgstr "하프웨이 인"
@@ -2152,6 +2176,9 @@ msgstr "JSON 세이브"
 msgid "Just a ripple"
 msgstr "그냥 물결이에요"
 
+msgid "Just begun"
+msgstr "막 시작"
+
 #. data/road_events.json: passing_school: a choice (a button)
 msgid "Just watch"
 msgstr "그냥 구경하기"
@@ -2453,6 +2480,18 @@ msgstr "상인의 마차"
 
 msgid "Merchants"
 msgstr "상인"
+
+msgid "Merchants here offer a free ride very often."
+msgstr "이곳 상인들은 아주 자주 공짜 동승을 제안해요."
+
+msgid "Merchants here often offer a free ride."
+msgstr "이곳 상인들은 자주 공짜 동승을 제안해요."
+
+msgid "Merchants here rarely offer a free ride. More hearts make it likelier."
+msgstr "이곳 상인들은 공짜 동승을 드물게 제안해요. 하트가 많을수록 더 자주 제안해요."
+
+msgid "Merchants here sometimes offer a free ride."
+msgstr "이곳 상인들은 가끔 공짜 동승을 제안해요."
 
 msgid "Miss"
 msgstr "놓침"
@@ -3148,6 +3187,18 @@ msgstr "너울 타기"
 msgid "Ride with Escort"
 msgstr "호위와 함께 타고 가기"
 
+msgid "Rides: often"
+msgstr "동승: 자주"
+
+msgid "Rides: rare"
+msgstr "동승: 드묾"
+
+msgid "Rides: sometimes"
+msgstr "동승: 가끔"
+
+msgid "Rides: very often"
+msgstr "동승: 아주 자주"
+
 msgid "rising"
 msgstr "상승"
 
@@ -3506,9 +3557,8 @@ msgstr "물고기를 팔고 장비를 사요. 가격은 날마다 바뀌고, 시
 msgid "Sell: %s"
 msgstr "판매: %s"
 
-#, c-format
-msgid "Selling fish in a town makes friends with its merchants: every %d pearls fill a heart. More hearts, more free rides offered at the tavern."
-msgstr "마을에서 물고기를 팔면 그곳 상인들과 친해져요. %d펄마다 하트 하나가 차요. 하트가 많을수록 선술집에서 공짜로 태워 주겠다는 제안이 더 자주 와요."
+msgid "Selling fish in a town makes friends with its merchants. More hearts, more free rides offered at the tavern."
+msgstr "마을에서 물고기를 팔면 그곳 상인들과 친해져요. 하트가 많을수록 선술집에서 공짜 동승 제안이 늘어요."
 
 msgid "Sells and buys everything on the counter at once. Nothing happens until you press it."
 msgstr "카운터 위의 모든 것을 한 번에 팔고 사요. 누르기 전엔 아무 일도 없어요."
@@ -3600,6 +3650,9 @@ msgstr "시노이가 %s(으)로 계속 가요."
 #, c-format
 msgid "Sinoi is back in %s."
 msgstr "시노이가 %s에 돌아왔어요."
+
+msgid "Sinoi is in this town."
+msgstr "시노이는 이 마을에 있어요."
 
 msgid "Sinoi is on the road. Press Turn back to head home."
 msgstr "시노이는 길 위에 있어요. 집으로 가려면 되돌아가기를 눌러요."
@@ -4138,6 +4191,9 @@ msgstr "상인들의 모닥불 (무료)"
 
 msgid "The merchants' offer"
 msgstr "상인들의 제안"
+
+msgid "The next heart has only just begun. Sell fish here to fill it."
+msgstr "다음 하트는 이제 막 시작했어요. 여기서 물고기를 팔아 채워 봐요."
 
 #. data/land_games.json: into_the_school.hint (how to play it)
 msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."

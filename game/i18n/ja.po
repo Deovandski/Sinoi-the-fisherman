@@ -336,6 +336,9 @@ msgstr "ウォゼンの群れ"
 msgid "A.G."
 msgstr "A.G."
 
+msgid "About halfway to the next heart. Keep selling fish here."
+msgstr "次のハートまで半分くらい。ここで魚を売り続けよう。"
+
 #. data/inns.json: names.Waterfall.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Above the Clouds Hotel"
 msgstr "アバヴ・ザ・クラウズ・ホテル"
@@ -383,6 +386,15 @@ msgstr "アルデメリの山賊"
 msgid "All fish"
 msgstr "魚をぜんぶ"
 
+msgid "All hearts"
+msgstr "ハート満タン"
+
+msgid "Almost"
+msgstr "もう少し"
+
+msgid "Almost at the next heart. A few more sales here."
+msgstr "次のハートまであと少し。ここであと何回か売ろう。"
+
 #, c-format
 msgid "Also called: %s"
 msgstr "別名：%s"
@@ -420,6 +432,12 @@ msgstr "護衛つき。街道の宿屋は半額。"
 #. data/road_events.json: bandit_leftovers.text (an event on the road; kid friendly, plain words)
 msgid "An overturned cart, a cold fire, sacks torn open: bandits left in a hurry. Something big shifts behind the cart. It could be a trap."
 msgstr "ひっくり返った荷車、冷えたたき火、破れた袋：山賊が慌てて逃げたあとだ。荷車の後ろで何か大きなものが動く。罠かもしれない。"
+
+msgid "Any sale here now fills the next heart."
+msgstr "ここで何か売れば、次のハートが満ちる。"
+
+msgid "Any sale now"
+msgstr "次の売りで"
 
 msgid "Anywhere but the main menu"
 msgstr "メインメニュー以外のどこでも"
@@ -1362,6 +1380,9 @@ msgstr "魚を釣り上げるたびにシノイは経験を積む。レベルが
 msgid "Every heart filled."
 msgstr "ハートは全部満ちた。"
 
+msgid "Every heart is filled with these merchants."
+msgstr "この商人たちとのハートはすべて満タン。"
+
 msgid "Every kind of fish Sinoi has caught: how many, the biggest, the best, and a line about each from the World Lore."
 msgstr "シノイが釣ったすべての魚：何匹か、いちばん大きいもの、いちばん良いもの、そしてワールドロアからのひとこと。"
 
@@ -1813,6 +1834,9 @@ msgstr "半分"
 msgid "Half the fare on every trip, and saddlebags: one more tab in the backpack."
 msgstr "どの旅も運賃半額、それに鞍袋：バックパックのタブが1つ増える。"
 
+msgid "Halfway"
+msgstr "半分くらい"
+
 #. data/inns.json: names.Waterfall.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Halfway Inn"
 msgstr "ハーフウェイ・イン"
@@ -2152,6 +2176,9 @@ msgstr "JSON セーブ"
 msgid "Just a ripple"
 msgstr "ただの波紋"
 
+msgid "Just begun"
+msgstr "始まったばかり"
+
 #. data/road_events.json: passing_school: a choice (a button)
 msgid "Just watch"
 msgstr "眺めるだけ"
@@ -2453,6 +2480,18 @@ msgstr "商人の荷馬車"
 
 msgid "Merchants"
 msgstr "商人たち"
+
+msgid "Merchants here offer a free ride very often."
+msgstr "ここの商人はとてもよくただ乗りを誘ってくれる。"
+
+msgid "Merchants here often offer a free ride."
+msgstr "ここの商人はよくただ乗りを誘ってくれる。"
+
+msgid "Merchants here rarely offer a free ride. More hearts make it likelier."
+msgstr "ここの商人がただ乗りを誘うことはまれ。ハートが増えれば誘われやすくなる。"
+
+msgid "Merchants here sometimes offer a free ride."
+msgstr "ここの商人はときどきただ乗りを誘ってくれる。"
 
 msgid "Miss"
 msgstr "ミス"
@@ -3148,6 +3187,18 @@ msgstr "ライド・ザ・スウェル"
 msgid "Ride with Escort"
 msgstr "護衛付きで騎乗"
 
+msgid "Rides: often"
+msgstr "ただ乗り：よくある"
+
+msgid "Rides: rare"
+msgstr "ただ乗り：まれ"
+
+msgid "Rides: sometimes"
+msgstr "ただ乗り：ときどき"
+
+msgid "Rides: very often"
+msgstr "ただ乗り：とてもよくある"
+
 msgid "rising"
 msgstr "上昇"
 
@@ -3506,9 +3557,8 @@ msgstr "魚を売って、道具を買う。値段は毎日変わり、市場ご
 msgid "Sell: %s"
 msgstr "売る：%s"
 
-#, c-format
-msgid "Selling fish in a town makes friends with its merchants: every %d pearls fill a heart. More hearts, more free rides offered at the tavern."
-msgstr "町で魚を売るとその町の商人と仲良くなれる。%d パールごとにハートが1つ満ちる。ハートが多いほど、酒場でただ乗りを持ちかけられやすい。"
+msgid "Selling fish in a town makes friends with its merchants. More hearts, more free rides offered at the tavern."
+msgstr "町で魚を売ると、そこの商人と仲良くなれる。ハートが多いほど、酒場でただ乗りを誘われやすい。"
 
 msgid "Sells and buys everything on the counter at once. Nothing happens until you press it."
 msgstr "カウンターの上のものを一度に売り買いする。押すまで何も起きない。"
@@ -3600,6 +3650,9 @@ msgstr "シノイは%sへ向かう。"
 #, c-format
 msgid "Sinoi is back in %s."
 msgstr "シノイは%sに帰ってきた。"
+
+msgid "Sinoi is in this town."
+msgstr "シノイはこの町にいる。"
 
 msgid "Sinoi is on the road. Press Turn back to head home."
 msgstr "シノイは旅の途中。家に帰るなら「引き返す」を押して。"
@@ -4138,6 +4191,9 @@ msgstr "商人たちのたき火（無料）"
 
 msgid "The merchants' offer"
 msgstr "商人たちの誘い"
+
+msgid "The next heart has only just begun. Sell fish here to fill it."
+msgstr "次のハートは始まったばかり。ここで魚を売って満たそう。"
 
 #. data/land_games.json: into_the_school.hint (how to play it)
 msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."
