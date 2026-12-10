@@ -382,6 +382,13 @@ const KINDS := ["shore", "lake", "river", "ocean"]
 
 
 ## "Shore", "Lake"... translated.
+## A fishing spot's name: its own ("End Lake", issue #349), else its kind's.
+static func fishing_name(f: Dictionary) -> String:
+	if str(f.get("name", "")) != "":
+		return TranslationServer.translate(str(f.name))
+	return kind_name(str(f.get("kind", "")))
+
+
 static func kind_name(kind: String) -> String:
 	match kind:
 		"shore":

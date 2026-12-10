@@ -157,10 +157,11 @@ static func wake(save: Dictionary) -> void:
 ## `seconds` of fishing (waiting for a bite, or the fight box): the clock
 ## moves and the energy goes, a bar a timehunk. Returns {"bars": bars used,
 ## "turned": SUNSET or SUNRISE if it crossed one, "outcome": what a new day
-## brought (Trip.dawn: "threat", "lost"; "" for nothing)}.
-static func play(save: Dictionary, seconds: float) -> Dictionary:
+## brought (Trip.dawn: "threat", "lost"; "" for nothing)}. `rate` is how fast
+## the energy goes: a net drains it twice as fast (issue #349).
+static func play(save: Dictionary, seconds: float, rate := 1.0) -> Dictionary:
 	var play: Dictionary = save.play
-	var used := float(play.get("bar_used", 0.0)) + maxf(seconds, 0.0)
+	var used := float(play.get("bar_used", 0.0)) + maxf(seconds, 0.0) * maxf(rate, 0.0)
 	var bars := 0
 	while used >= timehunk_seconds() and int(play.get("energy", 0)) > 0:
 		used -= timehunk_seconds()

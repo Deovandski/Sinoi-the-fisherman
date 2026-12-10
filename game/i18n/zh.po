@@ -64,6 +64,10 @@ msgstr "你的鱼被咬了一口！"
 msgid "A boiling lake"
 msgstr "沸腾的湖"
 
+#. data/junk.json: junk_old_boot.lore (a line about it)
+msgid "A boot someone lost to the water. Fishers toss it."
+msgstr "有人掉进水里的一只靴子。渔夫都把它扔掉。"
+
 msgid "A bundle: 1 day"
 msgstr "一捆：1天"
 
@@ -101,6 +105,10 @@ msgstr "一条巨大的桑比"
 msgid "A giant Sanbi rises next to the boat and stares right at Sinoi."
 msgstr "一条巨大的桑比在船边浮上来，直直盯着西诺伊。"
 
+#. data/junk.json: junk_gold_ring.lore (a line about it)
+msgid "A gold ring someone lost to the water."
+msgstr "有人掉进水里的一枚金戒指。"
+
 msgid "A Hash fish counts as half: not every Cruro wants to eat one. Fish he gives go in your backpack."
 msgstr "哈什鱼只算半条：不是每个克鲁罗都愿意吃。他给的鱼会放进你的背包。"
 
@@ -135,6 +143,14 @@ msgstr "A Husband Out of This World"
 msgid "A lazy pond fish. It drifts about and gives up quickly."
 msgstr "懒洋洋的池塘鱼。到处漂，很快就放弃。"
 
+#. data/junk.json: junk_rubbery_vine.lore (a line about it)
+msgid "A length of the Wood People's rubbery vine. Good as rope."
+msgstr "一截伍德皮普尔的橡胶藤。可以当绳子用。"
+
+#. data/junk.json: junk_gold_nugget.lore (a line about it)
+msgid "A lump of gold, washed into the water from who knows where."
+msgstr "一块金子，不知从哪儿被水冲来的。"
+
 #. data/fish.json: hash_magatum.description
 msgid "A Magatum that only comes out at night. Its fight peaks in the middle, and the peak is high."
 msgstr "只在夜里出没的马加图姆。它的搏斗在中间达到顶峰，而且顶峰很高。"
@@ -157,6 +173,10 @@ msgstr[0] "一种纳里凝胶，让西诺伊换上别人的脸 %d 晚：逾期�
 
 msgid "A neat knot!"
 msgstr "好结！"
+
+#. data/junk.json: junk_jewelry.lore (a line about it)
+msgid "A necklace or a bracelet someone lost to the water."
+msgstr "有人掉进水里的项链或手镯。"
 
 msgid "A new Egua takes his old one in part payment."
 msgstr "买新的埃瓜时，旧的可以抵一部分钱。"
@@ -188,6 +208,10 @@ msgstr "在星空下的甲板上过一夜。"
 msgid "A night on the road under the stars."
 msgstr "路上星空下的一夜。"
 
+#. data/junk.json: junk_iron_ring.lore (a line about it)
+msgid "A plain iron ring someone lost to the water."
+msgstr "有人掉进水里的一枚普通铁戒指。"
+
 #. data/fish.json: fihi.description
 msgid "A platypus-eel that stores elemental energy and lets it out in shocks. Follow its wake, ride out the shocks, then reel it in before it bites back."
 msgstr "一种储存元素能量、再用电击释放出来的鸭嘴兽鳗。跟着它的尾迹，熬过电击，在它反咬之前把它收上来。"
@@ -208,6 +232,10 @@ msgstr "一条普泰纳"
 msgid "A Ptaina stuns the fish around the boat, and the helmsman too."
 msgstr "一条普泰纳把船周围的鱼电晕了，连舵手也晕了。"
 
+#, c-format
+msgid "A purse in the net: %s"
+msgstr "网里有个钱袋：%s"
+
 #. data/fish.json: sabala.description
 msgid "A quick little striped fish that bites all day and tires fast."
 msgstr "一种带条纹的灵巧小鱼，整天咬钩，很快就没力气。"
@@ -216,8 +244,16 @@ msgstr "一种带条纹的灵巧小鱼，整天咬钩，很快就没力气。"
 msgid "A real bed and a hot meal."
 msgstr "一张真正的床和一顿热饭。"
 
+#. data/junk.json: junk_loose_pearl.lore (a line about it)
+msgid "A real pearl, not the coin, found loose in the mud."
+msgstr "一颗真正的珍珠，不是珀尔钱币，散落在泥里。"
+
 msgid "A reel gives every hooked fish a head start. Move one down to buy it; it replaces yours."
 msgstr "渔轮让每条上钩的鱼一开始就领先一步。往下移一个就能买下；它会换掉你的。"
+
+#. data/junk.json: junk_pearl_ring.lore (a line about it)
+msgid "A ring set with a pearl, lost to the water."
+msgstr "一枚镶着珍珠的戒指，掉进了水里。"
 
 #. data/gear.json: camp_bedroll.about
 msgid "A rolled blanket and a fost stone to see by. Better than the bare ground."
@@ -308,6 +344,10 @@ msgstr "一群沃金斯金从巴休姆飘出来，正好横穿小路。"
 
 msgid "A tamed Egua was tied behind the cart. It's Sinoi's now!"
 msgstr "马车后面拴着一匹驯服的埃瓜。现在它是西诺伊的了！"
+
+#. data/junk.json: junk_rakuja_vine.lore (a line about it)
+msgid "A torn strand of the vine that only grows where it's cold."
+msgstr "一段扯断的藤，这种藤只在寒冷的地方生长。"
 
 #, c-format
 msgid "A trip costs %s; you have %s."
@@ -421,6 +461,10 @@ msgstr "阿米西斯特"
 msgid "Amethyst inn"
 msgstr "阿米西斯特旅店"
 
+#. data/gear.json: net_amethyst.name
+msgid "Amethyst net"
+msgstr "阿米西斯特渔网"
+
 #. data/achievements.json: amethyst_purse.name
 msgid "Amethyst Purse"
 msgstr "阿米西斯特钱袋"
@@ -466,6 +510,10 @@ msgstr "阿夸马林"
 #. data/inns.json: aquamarine.name
 msgid "Aquamarine inn"
 msgstr "阿夸马林旅店"
+
+#. data/gear.json: net_aquamarine.name
+msgid "Aquamarine net"
+msgstr "阿夸马林渔网"
 
 #. data/achievements.json: aquamarine_purse.name
 msgid "Aquamarine Purse"
@@ -853,9 +901,16 @@ msgstr "第 %d / %d 个圆圈 · %s"
 msgid "Clash!"
 msgstr "相撞！"
 
+msgid "Clean up the waters"
+msgstr "清理水域"
+
 #. data/weather.json: weather clear
 msgid "Clear"
 msgstr "晴"
+
+#. data/junk.json: junk_spent_nari_stone.lore (a line about it)
+msgid "Clear and diamond-like once its blue fades. Stone buyers in the kingdoms' capitals melt them into glass."
+msgstr "蓝色褪去后清澈如钻石。各王国首都的收石商把它们熔成玻璃。"
 
 msgid "Close"
 msgstr "关闭"
@@ -1081,6 +1136,11 @@ msgstr "还有 %d 个"
 msgid "%d more day to pay."
 msgid_plural "%d more days to pay."
 msgstr[0] "还款期多了 %d 天。"
+
+#, c-format
+msgid "%d more today."
+msgid_plural "%d more today."
+msgstr[0] "今天还能交%d件。"
 
 #, c-format
 msgid "%d night on deck to get there, before he fishes."
@@ -1418,6 +1478,15 @@ msgstr "大使馆"
 msgid "Empty"
 msgstr "清空"
 
+#. data/junk.json: junk_empty_nari_gel_vial.name (junk or treasure from the World Lore)
+msgid "Empty Nari Gel Vial"
+msgstr "空纳里凝胶瓶"
+
+#. data/places.json: Forway.fishing name (a place in the World Lore: write it as the glossary does)
+#. data/spots.json: end_lake.name
+msgid "End Lake"
+msgstr "恩德湖"
+
 #. data/places.json: Endlessboil.name
 msgid "Endlessboil"
 msgstr "恩德莱斯博伊尔"
@@ -1457,6 +1526,10 @@ msgstr "西诺伊在这里每卖出 1 珀尔的鱼，都会和 %s 的商人多�
 #. data/achievements.json: every_port.name
 msgid "Every Port"
 msgstr "遍访各港"
+
+#. data/junk.json: junk_empty_nari_gel_vial.lore (a line about it)
+msgid "Everyone buys nari gels, so their empty vials end up everywhere, the water included."
+msgstr "人人都买纳里凝胶，所以空瓶到处都是，水里也有。"
 
 msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Tap to open it and move things around; a better backpack has more tabs."
 msgstr "西诺伊随身带的一切：鱼和装备。数字是里面鱼的数量。点开它可以挪动东西；更好的背包有更多标签页。"
@@ -1545,6 +1618,9 @@ msgstr "后来怎样了？去 #HusbandOutWorld 网站看看。或者再玩一次
 
 msgid "Find the squares"
 msgstr "找到方块"
+
+msgid "Finders keepers"
+msgstr "谁捡到归谁"
 
 #. data/fish.json: rewards.quality_names
 msgid "Fine"
@@ -1661,11 +1737,19 @@ msgid "Forway loan"
 msgstr "福威贷款"
 
 #, c-format
+msgid "Forway pays %s for each piece of junk you bring in."
+msgstr "你每交来一件垃圾，福威付%s。"
+
+#, c-format
 msgid "Forway takes %d%% of every sale until the loan is paid"
 msgstr "还清贷款前，福威拿走每笔买卖的 %d%%"
 
 msgid "Forway's cut"
 msgstr "福威的抽成"
+
+#. data/junk.json: junk_soggy_forway_and_you.lore (a line about it)
+msgid "Forway's weekly journal, too soggy to read."
+msgstr "福威安德尤，福威的周刊，湿得没法读了。"
 
 #. data/gear.json: camp_fost_pavilion.name
 msgid "Fost-lit pavilion"
@@ -1675,6 +1759,10 @@ msgstr "福斯特灯大帐"
 #. data/fish.json: hash_magatum.region
 msgid "Fostwater"
 msgstr "福斯特沃特"
+
+#, c-format
+msgid "Found %s inside!"
+msgstr "里面有%s！"
 
 #, c-format
 msgid "Found around %s"
@@ -1710,6 +1798,10 @@ msgstr "新鲜的足迹横穿道路。有个大家伙从这里经过。"
 #, c-format
 msgid "From %s, for %d days."
 msgstr "从 %s 开始，持续 %d 天。"
+
+#, c-format
+msgid "From a boat: hauls %d to %d light or medium catches at once, of lower quality, and more junk. Energy drains twice as fast."
+msgstr "在船上用：一次拖上%d到%d条轻型或中型的收获，品质较低，垃圾也更多。精力消耗快一倍。"
 
 #. data/roundies.json: winga_feather.about
 msgid "From a Winga, the birds that carry Forway's mail."
@@ -1832,6 +1924,14 @@ msgstr "全部翻一遍"
 msgid "Go to this place. Turn the reel to pick how: the kingdom's Shared Wagon (or Shared Boat at sea) for the plain fare, walking for free but slower, a Private Wagon with a bunk and an escort, or, with an Egua, riding it. Sometimes merchants offer a free ride. The fare counts every circle on the way."
 msgstr "去这个地方。转动卷轴选择方式：王国的公共马车（海上是公共船）付普通车费，步行免费但更慢，私人马车有铺位和护卫，有埃瓜的话可以骑它。有时商人会免费捎他一程。车费按路上每一格计算。"
 
+#. data/junk.json: junk_gold_nugget.name (junk or treasure from the World Lore)
+msgid "Gold Nugget"
+msgstr "金块"
+
+#. data/junk.json: junk_gold_ring.name (junk or treasure from the World Lore)
+msgid "Gold Ring"
+msgstr "金戒指"
+
 msgid "Good"
 msgstr "不错"
 
@@ -1876,7 +1976,7 @@ msgid "Grill a %s"
 msgstr "烤%s"
 
 msgid "Grill a fish for supper? Cooked well, Sinoi wakes with more energy. Burnt, it's lost."
-msgstr "烤条鱼当晚饭？烤得好，Sinoi醒来时精力更足。烤焦了，就没了。"
+msgstr "烤条鱼当晚饭？烤得好，西诺伊醒来时精力更足。烤焦了，就没了。"
 
 #, c-format
 msgid "Grill a young %s"
@@ -1922,6 +2022,10 @@ msgstr "一半"
 msgid "Half the fare on every trip, and saddlebags: one more tab in the backpack."
 msgstr "每次出行车费减半，还有鞍袋：背包多一个标签页。"
 
+#. data/junk.json: junk_half_eaten_fish.name (junk or treasure from the World Lore)
+msgid "Half-eaten Fish"
+msgstr "被吃掉一半的鱼"
+
 msgid "Halfway"
 msgstr "一半了"
 
@@ -1935,6 +2039,11 @@ msgstr "上交"
 #. data/achievements.json: bounty_paid.about
 msgid "Hand in a Hash bounty at a Forway embassy."
 msgstr "在福威大使馆交一次哈什悬赏。"
+
+#, c-format
+msgid "Hand in a piece of junk (%d in your backpack)"
+msgid_plural "Hand in a piece of junk (%d in your backpack)"
+msgstr[0] "交一件垃圾（背包里有%d件）"
 
 #. data/road_events.json: aldemeri_bandits: a choice (a button)
 msgid "Hand it over"
@@ -2000,6 +2109,11 @@ msgstr "哈什马加图姆"
 #. data/fish.json: hash_sanbi.name
 msgid "Hash Sanbi"
 msgstr "哈什桑比"
+
+#, c-format
+msgid "Hauled in %d catch!"
+msgid_plural "Hauled in %d catches!"
+msgstr[0] "一网拖上%d件收获！"
 
 #, c-format
 msgid "Have %s/%d"
@@ -2193,6 +2307,10 @@ msgstr "开场（网络漫画）"
 msgid "In’th’bag’wi’ya’"
 msgstr "进’袋’子’去’"
 
+#. data/junk.json: junk_iron_ring.name (junk or treasure from the World Lore)
+msgid "Iron Ring"
+msgstr "铁戒指"
+
 msgid "It doesn't fit there"
 msgstr "放不下"
 
@@ -2263,6 +2381,10 @@ msgstr "它的肉有股腐烂的金属味。带一块回去，悬赏板照样付
 msgid "Its radio waves hurt far worse than a Sanbi's. The docks pay to see one gone."
 msgstr "它的无线电波比桑比的伤人得多。码头花钱要它消失。"
 
+#. data/junk.json: junk_jewelry.name (junk or treasure from the World Lore)
+msgid "Jewelry"
+msgstr "首饰"
+
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Join in"
 msgstr "加入"
@@ -2272,6 +2394,10 @@ msgstr "日志"
 
 msgid "JSON save"
 msgstr "JSON 存档"
+
+#, c-format
+msgid "Junk: %s"
+msgstr "垃圾：%s"
 
 msgid "Just a ripple"
 msgstr "只是一圈涟漪"
@@ -2303,6 +2429,9 @@ msgstr "继续玩"
 
 msgid "Keep playing as long as you like. We truly appreciate it all. Spread the word!"
 msgstr "想玩多久就玩多久。我们真心感谢这一切。帮忙传播一下吧！"
+
+msgid "Keep them all"
+msgstr "全部留下"
 
 msgid "Keep up!"
 msgstr "跟上！"
@@ -2373,6 +2502,10 @@ msgstr "跃浪冲刺"
 #. data/backpack.json: bags.leather.name
 msgid "Leather backpack"
 msgstr "皮背包"
+
+#. data/junk.json: junk_leather_bag_of_balls.name (junk or treasure from the World Lore)
+msgid "Leather Bag of Balls"
+msgstr "装着球的皮袋"
 
 msgid "Leave it to the escort"
 msgstr "交给护卫"
@@ -2477,6 +2610,10 @@ msgstr "长途跋涉"
 #. data/inns.json: names.Waterfall.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Longing for Sun Hotel"
 msgstr "朗金福桑酒店"
+
+#. data/junk.json: junk_loose_pearl.name (junk or treasure from the World Lore)
+msgid "Loose Pearl"
+msgstr "散落的珍珠"
 
 #, c-format
 msgid "Lost %d day on the road."
@@ -2731,6 +2868,9 @@ msgstr "要’斯’廷’。马’上’"
 msgid "Nee’sle’p…"
 msgstr "要’睡’…"
 
+msgid "Net"
+msgstr "网"
+
 #. data/fight_modes.json: net_sweep.name
 msgid "Net Sweep"
 msgstr "网捞"
@@ -2796,6 +2936,9 @@ msgstr "这里还没有钓点"
 msgid "No Hash fish here. The Fost stone in the water keeps them out."
 msgstr "这里没有哈什鱼。水里的福斯特石把它们挡在外面。"
 
+msgid "No junk in your backpack."
+msgstr "背包里没有垃圾。"
+
 msgid "No road or sea lane leads there."
 msgstr "没有道路或航线通往那里。"
 
@@ -2823,6 +2966,9 @@ msgstr "今天没有斯廷。他在嘟囔，但还没什么影响。"
 
 msgid "No way there from here."
 msgstr "从这里去不了。"
+
+msgid "Nobody buys that: toss it"
+msgstr "没人收这个：扔掉吧"
 
 #. data/places.json: Sundeath.water
 msgid "None (desert edge)"
@@ -2954,6 +3100,10 @@ msgstr "油布背包"
 
 msgid "OK"
 msgstr "还行"
+
+#. data/junk.json: junk_old_boot.name (junk or treasure from the World Lore)
+msgid "Old Boot"
+msgstr "旧靴子"
 
 #. data/gear.json: camp_patched_tent.about
 msgid "Old canvas, more patch than tent, but it keeps the wind off."
@@ -3179,9 +3329,17 @@ msgstr "珀尔"
 msgid "Pearl inn"
 msgstr "珀尔旅店"
 
+#. data/gear.json: net_pearl.name
+msgid "Pearl net"
+msgstr "珀尔渔网"
+
 #. data/gear.json: reel_pearl.name
 msgid "Pearl reel"
 msgstr "珀尔渔轮"
+
+#. data/junk.json: junk_pearl_ring.name (junk or treasure from the World Lore)
+msgid "Pearl Ring"
+msgstr "珍珠戒指"
 
 msgid "Perfect"
 msgstr "完美"
@@ -3289,6 +3447,10 @@ msgstr "雨"
 #. data/gear.json: camp_oiled_tent.about
 msgid "Rain runs right off it. Sinoi wakes up dry and rested."
 msgstr "雨水直接流下去。西诺伊醒来时又干爽又精神。"
+
+#. data/junk.json: junk_rakuja_vine.name (junk or treasure from the World Lore)
+msgid "Rakuja Vine"
+msgstr "拉库贾藤"
 
 #. data/gear.json: tackle_curiosity_lure.about
 msgid "Rare fish bite more often."
@@ -3425,6 +3587,9 @@ msgstr "路上事件：试玩"
 msgid "Rock Sanbi"
 msgstr "岩石桑比"
 
+msgid "Rod"
+msgstr "竿"
+
 msgid "Rods"
 msgstr "鱼竿"
 
@@ -3461,6 +3626,10 @@ msgstr "来回搓！"
 
 msgid "Rub its belly"
 msgstr "揉揉它的肚子"
+
+#. data/junk.json: junk_rubbery_vine.name (junk or treasure from the World Lore)
+msgid "Rubbery Vine"
+msgstr "橡胶藤"
 
 msgid "Run"
 msgstr "开始"
@@ -3681,6 +3850,10 @@ msgstr "萨菲尔"
 msgid "Sapphire inn"
 msgstr "萨菲尔旅店"
 
+#. data/gear.json: net_sapphire.name
+msgid "Sapphire net"
+msgstr "萨菲尔渔网"
+
 #. data/achievements.json: sapphire_purse.name
 msgid "Sapphire Purse"
 msgstr "萨菲尔钱袋"
@@ -3851,7 +4024,7 @@ msgstr "西诺伊冲过去。左右滑动换道，上滑跳过木头，下滑钻
 
 #, c-format
 msgid "Sinoi eats the grilled %s."
-msgstr "Sinoi吃掉了烤%s。"
+msgstr "西诺伊吃掉了烤%s。"
 
 msgid "Sinoi had already paid him."
 msgstr "Sinoi 已经还清了。"
@@ -4045,6 +4218,10 @@ msgstr "悄悄穿过！"
 msgid "Snow"
 msgstr "雪"
 
+#. data/junk.json: junk_soggy_forway_and_you.name (junk or treasure from the World Lore)
+msgid "Soggy Forway and You"
+msgstr "泡湿的福威安德尤"
+
 msgid "Sold back at half the usual price."
 msgstr "以平常价格的一半卖回。"
 
@@ -4055,6 +4232,18 @@ msgstr "卖了 %s。"
 #, c-format
 msgid "Sold for %s; Forway took %s."
 msgstr "卖了 %s；福威拿走了 %s。"
+
+#. data/junk.json: junk_winga_writing_feather.lore (a line about it)
+msgid "Someone dropped it in the water. It still writes once it dries."
+msgstr "有人把它掉进了水里。晾干了还能写字。"
+
+#. data/junk.json: junk_leather_bag_of_balls.lore (a line about it)
+msgid "Someone's purse, lost to the water with the balls still inside. Finders keepers."
+msgstr "某人的钱袋，掉进水里，球还在里面。谁捡到归谁。"
+
+#. data/junk.json: junk_half_eaten_fish.lore (a line about it)
+msgid "Something bigger got to it first. Good for scraps or bait."
+msgstr "被更大的家伙抢先咬了。可以当碎料或鱼饵。"
 
 msgid "Something is ready to collect at a Forway embassy."
 msgstr "有东西在福威大使馆等着领取。"
@@ -4068,6 +4257,10 @@ msgstr "音效"
 #. data/water_map.json: S11.where
 msgid "South and east of Triangle."
 msgstr "特赖安格尔的南边和东边。"
+
+#. data/junk.json: junk_spent_nari_stone.name (junk or treasure from the World Lore)
+msgid "Spent Nari Stone"
+msgstr "用过的纳里石"
 
 msgid "Spin anticlockwise"
 msgstr "逆时针转"
@@ -4153,6 +4346,9 @@ msgstr "开过去！"
 
 msgid "Still ahead. More Fish sense lets Sinoi feel the weather further ahead."
 msgstr "还在后面。鱼感越强，西诺伊能感觉到越远的天气。"
+
+msgid "stone buyers here"
+msgstr "这里有收石商"
 
 msgid "Stopped."
 msgstr "已停止。"
@@ -4265,6 +4461,10 @@ msgstr "“你家姑娘真可爱。睡得像块石头。%s之前把钱全还上�
 #. data/places.json: SweetLake.name
 msgid "SweetLake"
 msgstr "斯威特莱克"
+
+#. data/junk.json: junk_sweetlake_bottled_water.name (junk or treasure from the World Lore)
+msgid "Sweetlake Bottled Water"
+msgstr "斯威特莱克瓶装水"
 
 #. data/fight_modes.json: weed_cut.hint
 msgid "Swipe across a weed strand to cut it. Cut the last one when the swing will drop the fish into the net."
@@ -4476,6 +4676,10 @@ msgstr "它头上的胶冻发着紫光、嗡嗡作响。在水里它能把你的
 msgid "The kind of water to fish in. Each one has its own fish."
 msgstr "在哪种水里钓鱼。每种水都有自己的鱼。"
 
+#. data/junk.json: junk_white_coral.lore (a line about it)
+msgid "The kind used for white ink. Found near Cruroland."
+msgstr "做白墨水用的那种。在克鲁罗兰附近能找到。"
+
 msgid "The kingdom's Shared Boat: the plain fare. There are no inns out at sea."
 msgstr "王国的公共船：普通车费。海上没有旅店。"
 
@@ -4558,6 +4762,10 @@ msgstr "岸边空荡荡的。怀特朗迪冬天才会从怀特兰上来。"
 #. data/inns.json: names.Wingarest.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Sleepy Jona's beds"
 msgstr "斯利皮乔娜的床铺"
+
+#. data/junk.json: junk_sweetlake_bottled_water.lore (a line about it)
+msgid "The snake oil salesman's water, still sealed. Never worth its price."
+msgstr "江湖骗子卖的水，还没开封。从来就不值那个价。"
 
 msgid "The soundtrack"
 msgstr "原声音乐"
@@ -4649,6 +4857,9 @@ msgstr "放生"
 #. data/road_events.json: crocus: a choice (a button)
 msgid "Throw them a fish"
 msgstr "扔给它们一条鱼"
+
+msgid "Throw them back"
+msgstr "全部放生"
 
 msgid "Thumbs"
 msgstr "拇指"
@@ -4742,6 +4953,9 @@ msgstr "太慢了！按住上面的方框加速。"
 msgid "Too tired! It slipped off"
 msgstr "太累了！鱼脱钩了"
 
+msgid "Toss it"
+msgstr "扔掉"
+
 msgid "Trace the knot"
 msgstr "描出绳结"
 
@@ -4791,6 +5005,10 @@ msgstr "反方向的旅人和西诺伊交换了些八卦。"
 #. data/road_events.json: merchants_camp.title (an event on the road; kid friendly, plain words)
 msgid "Travelling merchants"
 msgstr "行商"
+
+#, c-format
+msgid "Treasure! %s"
+msgstr "宝物！%s"
 
 #. data/places.json: Triangle.name
 msgid "Triangle"
@@ -5011,6 +5229,10 @@ msgstr "我’的’斯’廷’呢’…"
 msgid "While Sinoi owes Forway, Forway takes %d%% of everything he sells, and it pays off the loan. The bar shows how much is paid. With something on the counter, the green part is what selling it would pay off."
 msgstr "Sinoi 欠福威钱的时候，他卖的所有东西福威都要拿走 %d%%，用来还贷款。进度条显示已经还了多少。柜台上有东西时，绿色部分就是卖掉它能还掉的钱。"
 
+#. data/junk.json: junk_white_coral.name (junk or treasure from the World Lore)
+msgid "White Coral"
+msgstr "白珊瑚"
+
 msgid "White Roundie"
 msgstr "怀特朗迪"
 
@@ -5069,6 +5291,10 @@ msgstr "Winga 信：高利贷拒绝了"
 msgid "Winga mail: the loan shark says yes"
 msgstr "Winga 信：高利贷答应了"
 
+#. data/junk.json: junk_winga_writing_feather.name (junk or treasure from the World Lore)
+msgid "Winga Writing Feather"
+msgstr "温加羽毛笔"
+
 #. data/places.json: Wingarest.name
 msgid "Wingarest"
 msgstr "温加雷斯特"
@@ -5108,6 +5334,9 @@ msgstr "世界地图"
 #, c-format
 msgid "Worth about %s"
 msgstr "约值 %s"
+
+msgid "Worth nothing."
+msgstr "一文不值。"
 
 #. data/sinoi_lines.json: Sinoi mumbles (big). It means: Worth more than a single ball. (He said 'I'm not paying a single ball' the same way in Vol. 2.) Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Wor’mor’n’a’sin’bal’"

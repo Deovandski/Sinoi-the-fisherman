@@ -513,6 +513,10 @@ func _about(piece: Dictionary) -> void:
 	var names: Array = FishCatalog.rewards().get("quality_names", ["Normal"])
 	var quality: String = names[clampi(int(data.get("quality", 0)), 0, names.size() - 1)]
 	var what := "%s, %s, %.0f cm" % [FishCatalog.piece_name(piece), tr(quality), float(data.get("size_cm", 0))]
+	if Junk.is_junk(str(data.get("fish", item))):   # junk and treasure have no quality or size (issue #349)
+		what = FishCatalog.piece_name(piece)
+		if Junk.factor(_place, str(data.get("fish", item))) > 1.0:
+			what += " · " + tr("stone buyers here")
 	var price := _counter.fish_price(piece)
 	if price <= 0:
 		_say(what + " · " + tr("not wanted"))

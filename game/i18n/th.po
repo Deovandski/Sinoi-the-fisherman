@@ -64,6 +64,10 @@ msgstr "ปลาของคุณโดนงับไปคำนึง!"
 msgid "A boiling lake"
 msgstr "ทะเลสาบที่เดือด"
 
+#. data/junk.json: junk_old_boot.lore (a line about it)
+msgid "A boot someone lost to the water. Fishers toss it."
+msgstr "รองเท้าบูตที่ใครทำหล่นน้ำ ชาวประมงโยนทิ้ง"
+
 msgid "A bundle: 1 day"
 msgstr "หนึ่งมัด: 1 วัน"
 
@@ -101,6 +105,10 @@ msgstr "ซันบียักษ์"
 msgid "A giant Sanbi rises next to the boat and stares right at Sinoi."
 msgstr "ซันบียักษ์โผล่ขึ้นข้างเรือแล้วจ้องซีนอยเขม็ง"
 
+#. data/junk.json: junk_gold_ring.lore (a line about it)
+msgid "A gold ring someone lost to the water."
+msgstr "แหวนทองที่ใครทำหล่นน้ำ"
+
 msgid "A Hash fish counts as half: not every Cruro wants to eat one. Fish he gives go in your backpack."
 msgstr "ปลาแฮชนับเป็นครึ่งตัว: ไม่ใช่ครูโรทุกตัวอยากกิน ปลาที่มันให้จะเข้าเป้ของคุณ"
 
@@ -135,6 +143,14 @@ msgstr "A Husband Out of This World"
 msgid "A lazy pond fish. It drifts about and gives up quickly."
 msgstr "ปลาบ่อขี้เกียจ ลอยไปมาแล้วยอมแพ้เร็ว"
 
+#. data/junk.json: junk_rubbery_vine.lore (a line about it)
+msgid "A length of the Wood People's rubbery vine. Good as rope."
+msgstr "เถายางของวูดพีเพิลท่อนหนึ่ง ใช้เป็นเชือกได้"
+
+#. data/junk.json: junk_gold_nugget.lore (a line about it)
+msgid "A lump of gold, washed into the water from who knows where."
+msgstr "ก้อนทองที่น้ำพัดมาจากไหนไม่รู้"
+
 #. data/fish.json: hash_magatum.description
 msgid "A Magatum that only comes out at night. Its fight peaks in the middle, and the peak is high."
 msgstr "มากาตุมที่ออกมาเฉพาะกลางคืน การต่อสู้พีกตรงกลาง และพีกนั้นสูง"
@@ -157,6 +173,10 @@ msgstr[0] "เจลนาริที่ให้ซีนอยมีหน้
 
 msgid "A neat knot!"
 msgstr "ปมสวย!"
+
+#. data/junk.json: junk_jewelry.lore (a line about it)
+msgid "A necklace or a bracelet someone lost to the water."
+msgstr "สร้อยคอหรือกำไลที่ใครทำหล่นน้ำ"
 
 msgid "A new Egua takes his old one in part payment."
 msgstr "ซื้อเอกัวตัวใหม่ เอาตัวเก่ามาหักเป็นส่วนหนึ่งของราคาได้"
@@ -188,6 +208,10 @@ msgstr "คืนหนึ่งบนดาดฟ้าใต้แสงดา
 msgid "A night on the road under the stars."
 msgstr "คืนหนึ่งบนถนนใต้แสงดาว"
 
+#. data/junk.json: junk_iron_ring.lore (a line about it)
+msgid "A plain iron ring someone lost to the water."
+msgstr "แหวนเหล็กธรรมดาที่ใครทำหล่นน้ำ"
+
 #. data/fish.json: fihi.description
 msgid "A platypus-eel that stores elemental energy and lets it out in shocks. Follow its wake, ride out the shocks, then reel it in before it bites back."
 msgstr "ปลาไหลตุ่นปากเป็ดที่เก็บพลังธาตุแล้วปล่อยออกมาเป็นไฟช็อต ตามรอยน้ำ ทนไฟช็อต แล้วม้วนขึ้นมาก่อนมันจะกัดกลับ"
@@ -208,6 +232,10 @@ msgstr "ปไตนา"
 msgid "A Ptaina stuns the fish around the boat, and the helmsman too."
 msgstr "ปไตนาทำให้ปลารอบเรือมึนงง รวมถึงคนถือหางเสือด้วย"
 
+#, c-format
+msgid "A purse in the net: %s"
+msgstr "มีถุงเงินในแห: %s"
+
 #. data/fish.json: sabala.description
 msgid "A quick little striped fish that bites all day and tires fast."
 msgstr "ปลาลายตัวเล็กที่ว่องไว กินเบ็ดทั้งวันและเหนื่อยเร็ว"
@@ -216,8 +244,16 @@ msgstr "ปลาลายตัวเล็กที่ว่องไว ก�
 msgid "A real bed and a hot meal."
 msgstr "เตียงจริง ๆ กับอาหารร้อน ๆ"
 
+#. data/junk.json: junk_loose_pearl.lore (a line about it)
+msgid "A real pearl, not the coin, found loose in the mud."
+msgstr "ไข่มุกแท้ ไม่ใช่เหรียญเพิร์ล หล่นอยู่ในโคลน"
+
 msgid "A reel gives every hooked fish a head start. Move one down to buy it; it replaces yours."
 msgstr "รอกช่วยให้ปลาที่ติดเบ็ดทุกตัวเริ่มได้เปรียบ ย้ายลงมาหนึ่งอันเพื่อซื้อ มันจะแทนรอกของคุณ"
+
+#. data/junk.json: junk_pearl_ring.lore (a line about it)
+msgid "A ring set with a pearl, lost to the water."
+msgstr "แหวนฝังไข่มุก หล่นอยู่ในน้ำ"
 
 #. data/gear.json: camp_bedroll.about
 msgid "A rolled blanket and a fost stone to see by. Better than the bare ground."
@@ -308,6 +344,10 @@ msgstr "ฝูงวอล์กกิงสกินลอยออกมาจ
 
 msgid "A tamed Egua was tied behind the cart. It's Sinoi's now!"
 msgstr "มีเอกัวเชื่องถูกผูกไว้หลังเกวียน ตอนนี้เป็นของซีนอยแล้ว!"
+
+#. data/junk.json: junk_rakuja_vine.lore (a line about it)
+msgid "A torn strand of the vine that only grows where it's cold."
+msgstr "เถาขาดหนึ่งเส้นของเถาที่ขึ้นแต่ในที่หนาว"
 
 #, c-format
 msgid "A trip costs %s; you have %s."
@@ -421,6 +461,10 @@ msgstr "อเมทิสต์"
 msgid "Amethyst inn"
 msgstr "โรงเตี๊ยมอเมทิสต์"
 
+#. data/gear.json: net_amethyst.name
+msgid "Amethyst net"
+msgstr "แหอเมทิสต์"
+
 #. data/achievements.json: amethyst_purse.name
 msgid "Amethyst Purse"
 msgstr "กระเป๋าอเมทิสต์"
@@ -466,6 +510,10 @@ msgstr "อความารีน"
 #. data/inns.json: aquamarine.name
 msgid "Aquamarine inn"
 msgstr "โรงเตี๊ยมอความารีน"
+
+#. data/gear.json: net_aquamarine.name
+msgid "Aquamarine net"
+msgstr "แหอความารีน"
 
 #. data/achievements.json: aquamarine_purse.name
 msgid "Aquamarine Purse"
@@ -853,9 +901,16 @@ msgstr "วงที่ %d จาก %d · %s"
 msgid "Clash!"
 msgstr "ชนกัน!"
 
+msgid "Clean up the waters"
+msgstr "ช่วยทำความสะอาดน่านน้ำ"
+
 #. data/weather.json: weather clear
 msgid "Clear"
 msgstr "แจ่มใส"
+
+#. data/junk.json: junk_spent_nari_stone.lore (a line about it)
+msgid "Clear and diamond-like once its blue fades. Stone buyers in the kingdoms' capitals melt them into glass."
+msgstr "ใสเหมือนเพชรเมื่อสีฟ้าจางไป คนรับซื้อหินในเมืองหลวงของอาณาจักรหลอมเป็นแก้ว"
 
 msgid "Close"
 msgstr "ปิด"
@@ -1081,6 +1136,11 @@ msgstr "+%d อีก"
 msgid "%d more day to pay."
 msgid_plural "%d more days to pay."
 msgstr[0] "มีเวลาจ่ายเพิ่ม %d วัน"
+
+#, c-format
+msgid "%d more today."
+msgid_plural "%d more today."
+msgstr[0] "วันนี้อีก %d ชิ้น"
 
 #, c-format
 msgid "%d night on deck to get there, before he fishes."
@@ -1418,6 +1478,15 @@ msgstr "สถานทูต"
 msgid "Empty"
 msgstr "ล้าง"
 
+#. data/junk.json: junk_empty_nari_gel_vial.name (junk or treasure from the World Lore)
+msgid "Empty Nari Gel Vial"
+msgstr "ขวดเจลนาริเปล่า"
+
+#. data/places.json: Forway.fishing name (a place in the World Lore: write it as the glossary does)
+#. data/spots.json: end_lake.name
+msgid "End Lake"
+msgstr "ทะเลสาบเอนด์"
+
 #. data/places.json: Endlessboil.name
 msgid "Endlessboil"
 msgstr "เอนด์เลสบอยล์"
@@ -1457,6 +1526,10 @@ msgstr "ทุกเพิร์ลของปลาที่ซีนอยข
 #. data/achievements.json: every_port.name
 msgid "Every Port"
 msgstr "ทุกท่า"
+
+#. data/junk.json: junk_empty_nari_gel_vial.lore (a line about it)
+msgid "Everyone buys nari gels, so their empty vials end up everywhere, the water included."
+msgstr "ใครๆ ก็ซื้อเจลนาริ ขวดเปล่าเลยมีอยู่ทุกที่ รวมทั้งในน้ำ"
 
 msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Tap to open it and move things around; a better backpack has more tabs."
 msgstr "ทุกอย่างที่ซีนอยพกติดตัว: ปลาและอุปกรณ์ ตัวเลขคือจำนวนปลาข้างใน แตะเพื่อเปิดและย้ายของ เป้ที่ดีกว่ามีแท็บมากกว่า"
@@ -1545,6 +1618,9 @@ msgstr "ดูว่าเกิดอะไรขึ้นต่อไปได
 
 msgid "Find the squares"
 msgstr "หาช่อง"
+
+msgid "Finders keepers"
+msgstr "ใครเจอก็เป็นของคนนั้น"
 
 #. data/fish.json: rewards.quality_names
 msgid "Fine"
@@ -1661,11 +1737,19 @@ msgid "Forway loan"
 msgstr "เงินกู้ฟอร์เวย์"
 
 #, c-format
+msgid "Forway pays %s for each piece of junk you bring in."
+msgstr "ฟอร์เวย์จ่าย %s ต่อขยะหนึ่งชิ้นที่คุณนำมา"
+
+#, c-format
 msgid "Forway takes %d%% of every sale until the loan is paid"
 msgstr "ฟอร์เวย์หัก %d%% จากทุกการขายจนกว่าจะใช้หนี้หมด"
 
 msgid "Forway's cut"
 msgstr "ส่วนแบ่งของฟอร์เวย์"
+
+#. data/junk.json: junk_soggy_forway_and_you.lore (a line about it)
+msgid "Forway's weekly journal, too soggy to read."
+msgstr "วารสารรายสัปดาห์ของฟอร์เวย์ เปียกจนอ่านไม่ได้"
 
 #. data/gear.json: camp_fost_pavilion.name
 msgid "Fost-lit pavilion"
@@ -1675,6 +1759,10 @@ msgstr "กระโจมแสงฟอสต์"
 #. data/fish.json: hash_magatum.region
 msgid "Fostwater"
 msgstr "ฟอสต์วอเตอร์"
+
+#, c-format
+msgid "Found %s inside!"
+msgstr "ข้างในมี %s!"
 
 #, c-format
 msgid "Found around %s"
@@ -1710,6 +1798,10 @@ msgstr "รอยเท้าใหม่ๆ ตัดผ่านถนน ม�
 #, c-format
 msgid "From %s, for %d days."
 msgstr "ตั้งแต่ %s นาน %d วัน"
+
+#, c-format
+msgid "From a boat: hauls %d to %d light or medium catches at once, of lower quality, and more junk. Energy drains twice as fast."
+msgstr "จากเรือ: ลากขึ้นมาได้ครั้งละ %d ถึง %d ตัวที่เบาหรือกลาง คุณภาพต่ำกว่า และมีขยะมากกว่า พลังงานลดเร็วเป็นสองเท่า"
 
 #. data/roundies.json: winga_feather.about
 msgid "From a Winga, the birds that carry Forway's mail."
@@ -1832,6 +1924,14 @@ msgstr "ค้นให้หมด"
 msgid "Go to this place. Turn the reel to pick how: the kingdom's Shared Wagon (or Shared Boat at sea) for the plain fare, walking for free but slower, a Private Wagon with a bunk and an escort, or, with an Egua, riding it. Sometimes merchants offer a free ride. The fare counts every circle on the way."
 msgstr "ไปที่นี่ หมุนรอกเพื่อเลือกวิธี: เกวียนรวมของอาณาจักร (หรือเรือรวมในทะเล) ด้วยค่าโดยสารปกติ เดินฟรีแต่ช้ากว่า เกวียนส่วนตัวที่มีเตียงและผู้คุ้มกัน หรือถ้ามีเอกัวก็ขี่ไป บางครั้งพ่อค้าจะเสนอให้นั่งฟรี ค่าโดยสารนับทุกวงระหว่างทาง"
 
+#. data/junk.json: junk_gold_nugget.name (junk or treasure from the World Lore)
+msgid "Gold Nugget"
+msgstr "ก้อนทอง"
+
+#. data/junk.json: junk_gold_ring.name (junk or treasure from the World Lore)
+msgid "Gold Ring"
+msgstr "แหวนทอง"
+
 msgid "Good"
 msgstr "ดี"
 
@@ -1876,7 +1976,7 @@ msgid "Grill a %s"
 msgstr "ย่าง %s"
 
 msgid "Grill a fish for supper? Cooked well, Sinoi wakes with more energy. Burnt, it's lost."
-msgstr "ย่างปลาเป็นมื้อเย็นไหม? ย่างสุกพอดี Sinoi จะตื่นมาพร้อมพลังมากขึ้น ถ้าไหม้ ก็เสียไปเลย"
+msgstr "ย่างปลาเป็นมื้อเย็นไหม? ย่างสุกพอดี ซีนอยจะตื่นมาพร้อมพลังมากขึ้น ถ้าไหม้ ก็เสียไปเลย"
 
 #, c-format
 msgid "Grill a young %s"
@@ -1922,6 +2022,10 @@ msgstr "ครึ่ง"
 msgid "Half the fare on every trip, and saddlebags: one more tab in the backpack."
 msgstr "ค่าโดยสารครึ่งราคาทุกเที่ยว และถุงอาน: เป้มีแท็บเพิ่มหนึ่งแท็บ"
 
+#. data/junk.json: junk_half_eaten_fish.name (junk or treasure from the World Lore)
+msgid "Half-eaten Fish"
+msgstr "ปลาที่ถูกกินไปครึ่งตัว"
+
 msgid "Halfway"
 msgstr "ครึ่งทาง"
 
@@ -1935,6 +2039,11 @@ msgstr "ส่งมอบ"
 #. data/achievements.json: bounty_paid.about
 msgid "Hand in a Hash bounty at a Forway embassy."
 msgstr "ส่งค่าหัวปลาแฮชที่สถานทูตฟอร์เวย์"
+
+#, c-format
+msgid "Hand in a piece of junk (%d in your backpack)"
+msgid_plural "Hand in a piece of junk (%d in your backpack)"
+msgstr[0] "ส่งขยะหนึ่งชิ้น (ในเป้ %d ชิ้น)"
 
 #. data/road_events.json: aldemeri_bandits: a choice (a button)
 msgid "Hand it over"
@@ -2000,6 +2109,11 @@ msgstr "แฮชมากาตุม"
 #. data/fish.json: hash_sanbi.name
 msgid "Hash Sanbi"
 msgstr "แฮชซันบี"
+
+#, c-format
+msgid "Hauled in %d catch!"
+msgid_plural "Hauled in %d catches!"
+msgstr[0] "ลากขึ้นมาได้ %d ชิ้น!"
 
 #, c-format
 msgid "Have %s/%d"
@@ -2193,6 +2307,10 @@ msgstr "อินโทร (เว็บคอมิก)"
 msgid "In’th’bag’wi’ya’"
 msgstr "ลง’ถุง’ไป’"
 
+#. data/junk.json: junk_iron_ring.name (junk or treasure from the World Lore)
+msgid "Iron Ring"
+msgstr "แหวนเหล็ก"
+
 msgid "It doesn't fit there"
 msgstr "ใส่ตรงนั้นไม่ได้"
 
@@ -2263,6 +2381,10 @@ msgstr "เนื้อมันมีกลิ่นเน่าและกล
 msgid "Its radio waves hurt far worse than a Sanbi's. The docks pay to see one gone."
 msgstr "คลื่นวิทยุของมันเจ็บกว่าของซันบีมาก ท่าเรือยอมจ่ายเพื่อให้มันหายไป"
 
+#. data/junk.json: junk_jewelry.name (junk or treasure from the World Lore)
+msgid "Jewelry"
+msgstr "เครื่องประดับ"
+
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Join in"
 msgstr "ร่วมสนุก"
@@ -2272,6 +2394,10 @@ msgstr "บันทึกการตกปลา"
 
 msgid "JSON save"
 msgstr "เซฟ JSON"
+
+#, c-format
+msgid "Junk: %s"
+msgstr "ขยะ: %s"
 
 msgid "Just a ripple"
 msgstr "แค่ระลอกน้ำ"
@@ -2303,6 +2429,9 @@ msgstr "เล่นต่อ"
 
 msgid "Keep playing as long as you like. We truly appreciate it all. Spread the word!"
 msgstr "เล่นต่อได้นานเท่าที่ต้องการ เราซาบซึ้งกับทุกอย่างจริง ๆ ช่วยบอกต่อด้วยนะ!"
+
+msgid "Keep them all"
+msgstr "เก็บไว้ทั้งหมด"
 
 msgid "Keep up!"
 msgstr "ตามให้ทัน!"
@@ -2373,6 +2502,10 @@ msgstr "วิ่งกระโดด"
 #. data/backpack.json: bags.leather.name
 msgid "Leather backpack"
 msgstr "เป้หนัง"
+
+#. data/junk.json: junk_leather_bag_of_balls.name (junk or treasure from the World Lore)
+msgid "Leather Bag of Balls"
+msgstr "ถุงหนังใส่ลูกบอล"
 
 msgid "Leave it to the escort"
 msgstr "ปล่อยให้ผู้คุ้มกันจัดการ"
@@ -2477,6 +2610,10 @@ msgstr "ทางไกล"
 #. data/inns.json: names.Waterfall.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Longing for Sun Hotel"
 msgstr "โรงแรมลองกิงฟอร์ซัน"
+
+#. data/junk.json: junk_loose_pearl.name (junk or treasure from the World Lore)
+msgid "Loose Pearl"
+msgstr "ไข่มุกร่วง"
 
 #, c-format
 msgid "Lost %d day on the road."
@@ -2731,6 +2868,9 @@ msgstr "เอา’สตีน’มา’ เดี๋ยว’นี้’"
 msgid "Nee’sle’p…"
 msgstr "อยา’นอ’…"
 
+msgid "Net"
+msgstr "แห"
+
 #. data/fight_modes.json: net_sweep.name
 msgid "Net Sweep"
 msgstr "กวาดสวิง"
@@ -2796,6 +2936,9 @@ msgstr "ที่นี่ยังไม่มีจุดตกปลา"
 msgid "No Hash fish here. The Fost stone in the water keeps them out."
 msgstr "ที่นี่ไม่มีปลาแฮช หินฟอสต์ในน้ำกันพวกมันไว้"
 
+msgid "No junk in your backpack."
+msgstr "ไม่มีขยะในเป้"
+
 msgid "No road or sea lane leads there."
 msgstr "ไม่มีถนนหรือเส้นทางเรือไปที่นั่น"
 
@@ -2823,6 +2966,9 @@ msgstr "วันนี้ไม่มีสตีน เขาบ่นพึ�
 
 msgid "No way there from here."
 msgstr "จากที่นี่ไปไม่ได้"
+
+msgid "Nobody buys that: toss it"
+msgstr "ไม่มีใครซื้อ: ทิ้งไปเถอะ"
 
 #. data/places.json: Sundeath.water
 msgid "None (desert edge)"
@@ -2954,6 +3100,10 @@ msgstr "เป้ผ้าน้ำมัน"
 
 msgid "OK"
 msgstr "โอเค"
+
+#. data/junk.json: junk_old_boot.name (junk or treasure from the World Lore)
+msgid "Old Boot"
+msgstr "รองเท้าบูตเก่า"
 
 #. data/gear.json: camp_patched_tent.about
 msgid "Old canvas, more patch than tent, but it keeps the wind off."
@@ -3179,9 +3329,17 @@ msgstr "เพิร์ล"
 msgid "Pearl inn"
 msgstr "โรงเตี๊ยมเพิร์ล"
 
+#. data/gear.json: net_pearl.name
+msgid "Pearl net"
+msgstr "แหเพิร์ล"
+
 #. data/gear.json: reel_pearl.name
 msgid "Pearl reel"
 msgstr "รอกเพิร์ล"
+
+#. data/junk.json: junk_pearl_ring.name (junk or treasure from the World Lore)
+msgid "Pearl Ring"
+msgstr "แหวนไข่มุก"
 
 msgid "Perfect"
 msgstr "เพอร์เฟกต์"
@@ -3289,6 +3447,10 @@ msgstr "ฝน"
 #. data/gear.json: camp_oiled_tent.about
 msgid "Rain runs right off it. Sinoi wakes up dry and rested."
 msgstr "ฝนไหลผ่านไปเลย ซีนอยตื่นมาตัวแห้งและสดชื่น"
+
+#. data/junk.json: junk_rakuja_vine.name (junk or treasure from the World Lore)
+msgid "Rakuja Vine"
+msgstr "เถาราคูจา"
 
 #. data/gear.json: tackle_curiosity_lure.about
 msgid "Rare fish bite more often."
@@ -3425,6 +3587,9 @@ msgstr "เหตุการณ์ระหว่างทาง: ลองเ�
 msgid "Rock Sanbi"
 msgstr "ซันบีหิน"
 
+msgid "Rod"
+msgstr "คันเบ็ด"
+
 msgid "Rods"
 msgstr "คันเบ็ด"
 
@@ -3461,6 +3626,10 @@ msgstr "ถูไปมา!"
 
 msgid "Rub its belly"
 msgstr "ลูบท้องมัน"
+
+#. data/junk.json: junk_rubbery_vine.name (junk or treasure from the World Lore)
+msgid "Rubbery Vine"
+msgstr "เถายาง"
 
 msgid "Run"
 msgstr "เริ่ม"
@@ -3681,6 +3850,10 @@ msgstr "แซฟไฟร์"
 msgid "Sapphire inn"
 msgstr "โรงเตี๊ยมแซฟไฟร์"
 
+#. data/gear.json: net_sapphire.name
+msgid "Sapphire net"
+msgstr "แหแซฟไฟร์"
+
 #. data/achievements.json: sapphire_purse.name
 msgid "Sapphire Purse"
 msgstr "กระเป๋าแซฟไฟร์"
@@ -3851,7 +4024,7 @@ msgstr "ซีนอยพุ่งฝ่าไป ปัดซ้ายหร�
 
 #, c-format
 msgid "Sinoi eats the grilled %s."
-msgstr "Sinoi กิน %s ย่าง"
+msgstr "ซีนอยกิน %s ย่าง"
 
 msgid "Sinoi had already paid him."
 msgstr "ซิโนยจ่ายคืนไปแล้ว"
@@ -4045,6 +4218,10 @@ msgstr "แอบข้ามไป!"
 msgid "Snow"
 msgstr "หิมะ"
 
+#. data/junk.json: junk_soggy_forway_and_you.name (junk or treasure from the World Lore)
+msgid "Soggy Forway and You"
+msgstr "ฟอร์เวย์แอนด์ยูที่เปียกโชก"
+
 msgid "Sold back at half the usual price."
 msgstr "ขายคืนในราคาครึ่งหนึ่งของปกติ"
 
@@ -4055,6 +4232,18 @@ msgstr "ขายได้ %s"
 #, c-format
 msgid "Sold for %s; Forway took %s."
 msgstr "ขายได้ %s ฟอร์เวย์เอาไป %s"
+
+#. data/junk.json: junk_winga_writing_feather.lore (a line about it)
+msgid "Someone dropped it in the water. It still writes once it dries."
+msgstr "มีคนทำหล่นน้ำ พอแห้งแล้วยังเขียนได้"
+
+#. data/junk.json: junk_leather_bag_of_balls.lore (a line about it)
+msgid "Someone's purse, lost to the water with the balls still inside. Finders keepers."
+msgstr "ถุงเงินของใครสักคน หล่นน้ำทั้งที่ลูกบอลยังอยู่ข้างใน ใครเจอก็เป็นของคนนั้น"
+
+#. data/junk.json: junk_half_eaten_fish.lore (a line about it)
+msgid "Something bigger got to it first. Good for scraps or bait."
+msgstr "มีตัวที่ใหญ่กว่ามาก่อน ใช้เป็นเศษหรือเหยื่อได้"
 
 msgid "Something is ready to collect at a Forway embassy."
 msgstr "มีของพร้อมให้รับที่สถานทูตฟอร์เวย์"
@@ -4068,6 +4257,10 @@ msgstr "เสียงเอฟเฟกต์"
 #. data/water_map.json: S11.where
 msgid "South and east of Triangle."
 msgstr "ทางใต้และตะวันออกของไทรแองเกิล"
+
+#. data/junk.json: junk_spent_nari_stone.name (junk or treasure from the World Lore)
+msgid "Spent Nari Stone"
+msgstr "หินนาริที่ใช้แล้ว"
 
 msgid "Spin anticlockwise"
 msgstr "หมุนทวนเข็มนาฬิกา"
@@ -4153,6 +4346,9 @@ msgstr "บังคับเรือฝ่าไป!"
 
 msgid "Still ahead. More Fish sense lets Sinoi feel the weather further ahead."
 msgstr "ยังอยู่ข้างหน้า สัมผัสปลายิ่งมาก ซีนอยยิ่งรู้อากาศได้ไกลขึ้น"
+
+msgid "stone buyers here"
+msgstr "ที่นี่มีคนรับซื้อหิน"
 
 msgid "Stopped."
 msgstr "หยุดแล้ว"
@@ -4265,6 +4461,10 @@ msgstr "\"ลูกสาวน่ารักนะ หลับปุ๋ยเ
 #. data/places.json: SweetLake.name
 msgid "SweetLake"
 msgstr "สวีตเลก"
+
+#. data/junk.json: junk_sweetlake_bottled_water.name (junk or treasure from the World Lore)
+msgid "Sweetlake Bottled Water"
+msgstr "น้ำดื่มบรรจุขวดสวีตเลก"
 
 #. data/fight_modes.json: weed_cut.hint
 msgid "Swipe across a weed strand to cut it. Cut the last one when the swing will drop the fish into the net."
@@ -4476,6 +4676,10 @@ msgstr "วุ้นบนหัวของมันเรืองแสงส
 msgid "The kind of water to fish in. Each one has its own fish."
 msgstr "ประเภทของน้ำที่จะตกปลา แต่ละแบบมีปลาของตัวเอง"
 
+#. data/junk.json: junk_white_coral.lore (a line about it)
+msgid "The kind used for white ink. Found near Cruroland."
+msgstr "ชนิดที่ใช้ทำหมึกขาว พบได้ใกล้ครูโรแลนด์"
+
 msgid "The kingdom's Shared Boat: the plain fare. There are no inns out at sea."
 msgstr "เรือรวมของอาณาจักร: ค่าโดยสารปกติ กลางทะเลไม่มีโรงเตี๊ยม"
 
@@ -4558,6 +4762,10 @@ msgstr "ชายฝั่งว่างเปล่า ไวต์ราว�
 #. data/inns.json: names.Wingarest.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Sleepy Jona's beds"
 msgstr "เตียงของสลีปปีโจนา"
+
+#. data/junk.json: junk_sweetlake_bottled_water.lore (a line about it)
+msgid "The snake oil salesman's water, still sealed. Never worth its price."
+msgstr "น้ำของพ่อค้าต้มตุ๋น ยังไม่ได้เปิด ไม่เคยคุ้มราคาเลย"
 
 msgid "The soundtrack"
 msgstr "เพลงประกอบ"
@@ -4649,6 +4857,9 @@ msgstr "ปล่อยคืน"
 #. data/road_events.json: crocus: a choice (a button)
 msgid "Throw them a fish"
 msgstr "โยนปลาให้พวกมัน"
+
+msgid "Throw them back"
+msgstr "ปล่อยคืนทั้งหมด"
 
 msgid "Thumbs"
 msgstr "นิ้วโป้ง"
@@ -4742,6 +4953,9 @@ msgstr "ช้าเกินไป! กดค้างช่องบนเพ�
 msgid "Too tired! It slipped off"
 msgstr "เหนื่อยเกินไป! มันหลุดไปแล้ว"
 
+msgid "Toss it"
+msgstr "ทิ้ง"
+
 msgid "Trace the knot"
 msgstr "ลากตามปม"
 
@@ -4791,6 +5005,10 @@ msgstr "นักเดินทางที่สวนทางมาแลก
 #. data/road_events.json: merchants_camp.title (an event on the road; kid friendly, plain words)
 msgid "Travelling merchants"
 msgstr "พ่อค้าเร่"
+
+#, c-format
+msgid "Treasure! %s"
+msgstr "สมบัติ! %s"
 
 #. data/places.json: Triangle.name
 msgid "Triangle"
@@ -5011,6 +5229,10 @@ msgstr "สตีน’ข้า’อยู่’ไหน’…"
 msgid "While Sinoi owes Forway, Forway takes %d%% of everything he sells, and it pays off the loan. The bar shows how much is paid. With something on the counter, the green part is what selling it would pay off."
 msgstr "ตราบใดที่ซิโนยยังติดหนี้ฟอร์เวย์ ฟอร์เวย์จะหัก %d%% จากทุกอย่างที่เขาขาย เพื่อใช้หนี้ แถบแสดงว่าจ่ายไปเท่าไรแล้ว ถ้ามีของอยู่บนเคาน์เตอร์ ส่วนสีเขียวคือจำนวนที่การขายจะใช้หนี้ได้"
 
+#. data/junk.json: junk_white_coral.name (junk or treasure from the World Lore)
+msgid "White Coral"
+msgstr "ปะการังขาว"
+
 msgid "White Roundie"
 msgstr "ไวต์ราวนดี"
 
@@ -5069,6 +5291,10 @@ msgstr "จดหมายวิงก้า: เจ้าหนี้ตอบ�
 msgid "Winga mail: the loan shark says yes"
 msgstr "จดหมายวิงก้า: เจ้าหนี้ตอบตกลง"
 
+#. data/junk.json: junk_winga_writing_feather.name (junk or treasure from the World Lore)
+msgid "Winga Writing Feather"
+msgstr "ขนนกเขียนของวิงกา"
+
 #. data/places.json: Wingarest.name
 msgid "Wingarest"
 msgstr "วิงกาเรสต์"
@@ -5108,6 +5334,9 @@ msgstr "แผนที่โลก"
 #, c-format
 msgid "Worth about %s"
 msgstr "มีค่าประมาณ %s"
+
+msgid "Worth nothing."
+msgstr "ไม่มีค่าอะไร"
 
 #. data/sinoi_lines.json: Sinoi mumbles (big). It means: Worth more than a single ball. (He said 'I'm not paying a single ball' the same way in Vol. 2.) Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Wor’mor’n’a’sin’bal’"

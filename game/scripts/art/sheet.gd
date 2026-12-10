@@ -96,10 +96,10 @@ func slice(slice_name: String, frame: int) -> Vector2:
 	return keys[best] if best >= 0 else Vector2(-1, -1)
 
 
-func draw(canvas: CanvasItem, frame: int, at: Vector2) -> void:
+func draw(canvas: CanvasItem, frame: int, at: Vector2, tint := Color.WHITE) -> void:
 	if texture == null or frame < 0 or frame >= frames.size():
 		return
-	canvas.draw_texture_rect_region(texture, Rect2(at.round(), size), frames[frame])
+	canvas.draw_texture_rect_region(texture, Rect2(at.round(), size), frames[frame], tint)
 
 
 ## Like draw(), but only the part of the frame inside `clip` (canvas pixels):

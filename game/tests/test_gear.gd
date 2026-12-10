@@ -83,7 +83,9 @@ func _test_market() -> void:
 	_check(not offers.rods.is_empty() and offers.rods.size() <= 6, "a market offers rods")
 	for r in offers.rods:
 		_check(str(r.id) != "rod_light_pearl", "not the one he has")
-	_check(offers.reels.size() == 4 and offers.tackle.size() == 3, "every reel and tackle, when he has none")
+	var tackle_only := (offers.tackle as Array).filter(func(t): return Gear.kind_of(str(t.id)) == "tackle")
+	_check(offers.reels.size() == 4 and tackle_only.size() == 3, "every reel and tackle, when he has none")
+	_check(offers.tackle.size() == 3 + Gear.nets().size(), "and every net, on the tackle stall (issue #349)")
 	_check(Gear.buy(save, "rod_medium_pearl") == "pearls", "can't buy without the pearls")
 	save.pearls = 500
 	_check(Gear.buy(save, "rod_medium_pearl") == "" and int(save.pearls) == 400, "buying a medium rod pays for it")

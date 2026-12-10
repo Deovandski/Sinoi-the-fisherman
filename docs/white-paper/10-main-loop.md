@@ -58,6 +58,28 @@ Which fish bite comes from `fish.json`: each fish's `waters` (shore, lake, river
 
 ![A trip: night picked on the map, the night-tinted dock with the energy bars, the first bite; then a catch, the backpack to pack it, and out of energy.](img/2026-12-02-trip.png)
 
+### Junk, treasure and the net (built, [#349](https://github.com/Deovandski/Sinoi-the-fisherman/issues/349))
+
+Deovandski (2026-12-06, from watching his dad play the prototype): "add the option for 'catching' vines, trash, boots, or a half-eaten fish sometimes too (more of an ocean thing). See other things from the world lore that can become thrash." And: "Also add a net option. Will be same minigames, but it's a way to catch more fish, but usually less quality, more at the same time and more thrash too. In a way making the user play more of the 'backpack minigame' rather than the fishing game." His answers on the issue settled the rest.
+
+- **Junk on the line.** Sometimes a bite isn't a fish: 12% in the ocean, 8% on the shore, 7% in rivers, 6% in lakes (`junk.json` › `chance`). It's still the game: one easy section of a mini-game (Deo: "you don't know it's junk until it's landed"). Landed, it says "Junk: Old Boot" with its line of lore and what it's worth, and he keeps it or tosses it.
+- **From the World Lore.** Every item was written into the World Lore first (Deovandski/HusbandOutWorld#226, Natural and Crafted Resources › Junk & Treasure): an old boot, a half-eaten fish (ocean and shore), a rubbery vine, a Rakuja vine (cold waters, mostly winter), a spent nari stone, an empty nari gel vial, Sweetlake Bottled Water, a soggy *Forway and You*, a Winga writing feather and white coral (near Cruroland).
+- **Treasure**, a tenth of what comes up (Deo: "trinkets treasure like pearl, gold, iron rings, and jewelry, and a rare find of a leather bag of balls in with money inside"; he picked both readings): a loose pearl, a gold nugget, iron, gold and pearl rings, jewelry, and the rare leather bag, whose balls go straight into his purse.
+- **The backpack decides.** Junk takes room like a fish. Worth something, it sells at any market at its worth (no daily swing); worth nothing, "Nobody buys that: toss it". The trash can and the pack's Throw back take it.
+- **Stone buyers** (Deo, 2026-12-10: the kingdoms' capitals; the lore: spent stones are sold in bulk to be melted into glass): Forway, Sanbi, Tolerideme, Freeish and Gandew pay 4 times a spent nari stone's worth, and the market says "stone buyers here".
+- **Junk bounties** (Deo: "an embassy or market pays for cleaning up junk"): every embassy has "Clean up the waters" and pays 2 pearls a piece of junk (not treasure), up to 3 a day each. Forway takes its share while he owes it.
+- **End Lake** (Deo: "YES! Add it!"), Forway's sewage lake (World Lore: City › Forway › End Lake). Forway's pop-up now has two waters, the coast and End Lake, fished from the bank. 90% of what bites there is junk, with a little more treasure (15%). Until it has art, it borrows Deltacross's banks, tinted a murky green (`spots.json` `tint`).
+- **The net** (gear, on the tackle stall): one per ball, pearl to sapphire, like the rods. With one in the backpack, a trip from a boat gets a Rod / Net switch (Deo: boats only). With the net out:
+  - the bite is the same fight, but only light and medium fish bite, never a Hash fish or a legend (Deo);
+  - winning it hauls 2 to 5 catches at once (more with a better net), "Hauled in 3 catches!". He keeps them all, and the pack opens with them in the hand: the backpack game Deo asked for. Or he throws them all back;
+  - net fish roll lower quality, and the net brings up more junk (both less so with a better net);
+  - energy drains twice as fast while the net is out (Deo: two energy bars a cast; on 2026-12-10, since energy follows the Time Keeper, twice as fast);
+  - only the fish fought for gives XP. The rest count in the journal and the achievements.
+- Not yet: crafting with junk (Deo: "Crafting System with its own minigames for variety. Can be done at anytime and cost energy", its own ticket), and End Lake's own art.
+- Numbers in `junk.json` and `gear.json` › `nets`; the code is `Junk` (`scripts/fight/junk.gd`) and the trip screen. Save version 49: junk pieces in the backpack.
+
+![End Lake, then a gold ring on the line; from a boat with a net: the Rod / Net switch, "Hauled in 3 catches!", and the pack with the haul in the hand.](img/2026-12-10-junk-and-net.png)
+
 ## The loop
 
 ```

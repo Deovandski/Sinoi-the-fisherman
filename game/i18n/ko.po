@@ -64,6 +64,10 @@ msgstr "물고기를 한입 뜯겼어요!"
 msgid "A boiling lake"
 msgstr "끓는 호수"
 
+#. data/junk.json: junk_old_boot.lore (a line about it)
+msgid "A boot someone lost to the water. Fishers toss it."
+msgstr "누군가 물에 빠뜨린 장화. 어부들은 버려요."
+
 msgid "A bundle: 1 day"
 msgstr "한 묶음: 1일"
 
@@ -101,6 +105,10 @@ msgstr "거대한 산비"
 msgid "A giant Sanbi rises next to the boat and stares right at Sinoi."
 msgstr "거대한 산비가 배 옆에 떠올라 시노이를 똑바로 쳐다봐요."
 
+#. data/junk.json: junk_gold_ring.lore (a line about it)
+msgid "A gold ring someone lost to the water."
+msgstr "누군가 물에 빠뜨린 금반지."
+
 msgid "A Hash fish counts as half: not every Cruro wants to eat one. Fish he gives go in your backpack."
 msgstr "해시 물고기는 반 마리로 쳐요: 크루로가 다 먹고 싶어 하는 건 아니거든요. 그가 주는 물고기는 배낭에 들어가요."
 
@@ -135,6 +143,14 @@ msgstr "A Husband Out of This World"
 msgid "A lazy pond fish. It drifts about and gives up quickly."
 msgstr "느긋한 연못 물고기. 이리저리 떠다니다 금방 포기해요."
 
+#. data/junk.json: junk_rubbery_vine.lore (a line about it)
+msgid "A length of the Wood People's rubbery vine. Good as rope."
+msgstr "우드 피플의 고무 같은 덩굴 한 토막. 밧줄로 쓸 만해요."
+
+#. data/junk.json: junk_gold_nugget.lore (a line about it)
+msgid "A lump of gold, washed into the water from who knows where."
+msgstr "어디서 떠내려왔는지 모를 금덩이."
+
 #. data/fish.json: hash_magatum.description
 msgid "A Magatum that only comes out at night. Its fight peaks in the middle, and the peak is high."
 msgstr "밤에만 나오는 마가툼. 싸움은 한가운데서 절정인데, 그 절정이 높아요."
@@ -157,6 +173,10 @@ msgstr[0] "시노이에게 %d일 밤 동안 다른 사람의 얼굴을 주는 �
 
 msgid "A neat knot!"
 msgstr "깔끔한 매듭!"
+
+#. data/junk.json: junk_jewelry.lore (a line about it)
+msgid "A necklace or a bracelet someone lost to the water."
+msgstr "누군가 물에 빠뜨린 목걸이나 팔찌."
 
 msgid "A new Egua takes his old one in part payment."
 msgstr "새 에구아를 사면 지금 에구아를 값의 일부로 받아줘요."
@@ -188,6 +208,10 @@ msgstr "별빛 아래 갑판에서 보낸 하룻밤."
 msgid "A night on the road under the stars."
 msgstr "별 아래 길 위에서 보낸 밤."
 
+#. data/junk.json: junk_iron_ring.lore (a line about it)
+msgid "A plain iron ring someone lost to the water."
+msgstr "누군가 물에 빠뜨린 평범한 쇠반지."
+
 #. data/fish.json: fihi.description
 msgid "A platypus-eel that stores elemental energy and lets it out in shocks. Follow its wake, ride out the shocks, then reel it in before it bites back."
 msgstr "원소 에너지를 모았다가 전기 충격으로 내보내는 오리너구리장어. 물살 자국을 따라가고, 충격을 버티고, 되물리기 전에 감아올려요."
@@ -208,6 +232,10 @@ msgstr "프타이나"
 msgid "A Ptaina stuns the fish around the boat, and the helmsman too."
 msgstr "프타이나가 배 주변 물고기를 기절시키고, 키잡이까지 기절시켰어요."
 
+#, c-format
+msgid "A purse in the net: %s"
+msgstr "그물에 지갑이: %s"
+
 #. data/fish.json: sabala.description
 msgid "A quick little striped fish that bites all day and tires fast."
 msgstr "하루 종일 물고 금방 지치는, 재빠른 줄무늬 작은 물고기."
@@ -216,8 +244,16 @@ msgstr "하루 종일 물고 금방 지치는, 재빠른 줄무늬 작은 물고
 msgid "A real bed and a hot meal."
 msgstr "제대로 된 침대와 따뜻한 식사."
 
+#. data/junk.json: junk_loose_pearl.lore (a line about it)
+msgid "A real pearl, not the coin, found loose in the mud."
+msgstr "펄 동전이 아니라 진짜 진주. 진흙 속에 굴러다니고 있었어요."
+
 msgid "A reel gives every hooked fish a head start. Move one down to buy it; it replaces yours."
 msgstr "릴은 걸린 물고기마다 먼저 앞서가게 해 줘요. 아래로 옮기면 살 수 있어요. 지금 릴과 바뀌어요."
+
+#. data/junk.json: junk_pearl_ring.lore (a line about it)
+msgid "A ring set with a pearl, lost to the water."
+msgstr "진주가 박힌 반지. 물에 빠져 있었어요."
 
 #. data/gear.json: camp_bedroll.about
 msgid "A rolled blanket and a fost stone to see by. Better than the bare ground."
@@ -308,6 +344,10 @@ msgstr "워킹 스킨 떼가 바혐에서 흘러나와 길을 가로질러요."
 
 msgid "A tamed Egua was tied behind the cart. It's Sinoi's now!"
 msgstr "수레 뒤에 길들여진 에구아가 묶여 있었어요. 이제 시노이 거예요!"
+
+#. data/junk.json: junk_rakuja_vine.lore (a line about it)
+msgid "A torn strand of the vine that only grows where it's cold."
+msgstr "추운 곳에서만 자라는 덩굴의 끊어진 한 가닥."
 
 #, c-format
 msgid "A trip costs %s; you have %s."
@@ -421,6 +461,10 @@ msgstr "애머시스트"
 msgid "Amethyst inn"
 msgstr "애머시스트 여관"
 
+#. data/gear.json: net_amethyst.name
+msgid "Amethyst net"
+msgstr "애머시스트 그물"
+
 #. data/achievements.json: amethyst_purse.name
 msgid "Amethyst Purse"
 msgstr "애머시스트 지갑"
@@ -466,6 +510,10 @@ msgstr "아쿠아마린"
 #. data/inns.json: aquamarine.name
 msgid "Aquamarine inn"
 msgstr "아쿠아마린 여관"
+
+#. data/gear.json: net_aquamarine.name
+msgid "Aquamarine net"
+msgstr "아쿠아마린 그물"
 
 #. data/achievements.json: aquamarine_purse.name
 msgid "Aquamarine Purse"
@@ -853,9 +901,16 @@ msgstr "원 %d / %d · %s"
 msgid "Clash!"
 msgstr "충돌!"
 
+msgid "Clean up the waters"
+msgstr "물가 청소"
+
 #. data/weather.json: weather clear
 msgid "Clear"
 msgstr "맑음"
+
+#. data/junk.json: junk_spent_nari_stone.lore (a line about it)
+msgid "Clear and diamond-like once its blue fades. Stone buyers in the kingdoms' capitals melt them into glass."
+msgstr "파란빛이 사라지면 다이아몬드처럼 투명해요. 왕국 수도의 돌 장수들이 녹여서 유리로 만들어요."
 
 msgid "Close"
 msgstr "닫기"
@@ -1081,6 +1136,11 @@ msgstr "+%d개 더"
 msgid "%d more day to pay."
 msgid_plural "%d more days to pay."
 msgstr[0] "갚을 시간이 %d일 늘었어요."
+
+#, c-format
+msgid "%d more today."
+msgid_plural "%d more today."
+msgstr[0] "오늘 %d개 더."
 
 #, c-format
 msgid "%d night on deck to get there, before he fishes."
@@ -1418,6 +1478,15 @@ msgstr "대사관"
 msgid "Empty"
 msgstr "비우기"
 
+#. data/junk.json: junk_empty_nari_gel_vial.name (junk or treasure from the World Lore)
+msgid "Empty Nari Gel Vial"
+msgstr "빈 나리 젤 병"
+
+#. data/places.json: Forway.fishing name (a place in the World Lore: write it as the glossary does)
+#. data/spots.json: end_lake.name
+msgid "End Lake"
+msgstr "엔드 호수"
+
 #. data/places.json: Endlessboil.name
 msgid "Endlessboil"
 msgstr "엔들리스보일"
@@ -1457,6 +1526,10 @@ msgstr "시노이가 여기서 물고기를 1펄어치 팔 때마다 %s 상인�
 #. data/achievements.json: every_port.name
 msgid "Every Port"
 msgstr "모든 항구"
+
+#. data/junk.json: junk_empty_nari_gel_vial.lore (a line about it)
+msgid "Everyone buys nari gels, so their empty vials end up everywhere, the water included."
+msgstr "다들 나리 젤을 사니까 빈 병이 어디에나 있어요. 물속에도."
 
 msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Tap to open it and move things around; a better backpack has more tabs."
 msgstr "시노이가 지닌 모든 것: 물고기와 장비. 숫자는 안에 든 물고기 수예요. 눌러서 열고 물건을 옮길 수 있어요. 더 좋은 배낭일수록 탭이 많아요."
@@ -1545,6 +1618,9 @@ msgstr "그다음 이야기는 #HusbandOutWorld 웹사이트에서 확인하세�
 
 msgid "Find the squares"
 msgstr "칸을 찾아요"
+
+msgid "Finders keepers"
+msgstr "주운 사람이 임자"
 
 #. data/fish.json: rewards.quality_names
 msgid "Fine"
@@ -1661,11 +1737,19 @@ msgid "Forway loan"
 msgstr "포웨이 대출"
 
 #, c-format
+msgid "Forway pays %s for each piece of junk you bring in."
+msgstr "쓰레기 하나를 가져올 때마다 포웨이가 %s를 줘요."
+
+#, c-format
 msgid "Forway takes %d%% of every sale until the loan is paid"
 msgstr "대출을 다 갚을 때까지 포웨이가 판매액의 %d%%를 가져가요"
 
 msgid "Forway's cut"
 msgstr "포웨이의 몫"
+
+#. data/junk.json: junk_soggy_forway_and_you.lore (a line about it)
+msgid "Forway's weekly journal, too soggy to read."
+msgstr "포웨이의 주간지. 너무 젖어서 못 읽어요."
 
 #. data/gear.json: camp_fost_pavilion.name
 msgid "Fost-lit pavilion"
@@ -1675,6 +1759,10 @@ msgstr "포스트 등불 대형 천막"
 #. data/fish.json: hash_magatum.region
 msgid "Fostwater"
 msgstr "포스트워터"
+
+#, c-format
+msgid "Found %s inside!"
+msgstr "안에 %s가 들어 있어요!"
 
 #, c-format
 msgid "Found around %s"
@@ -1710,6 +1798,10 @@ msgstr "새 발자국이 길을 가로질러요. 뭔가 큰 게 여기를 지나
 #, c-format
 msgid "From %s, for %d days."
 msgstr "%s부터 %d일간."
+
+#, c-format
+msgid "From a boat: hauls %d to %d light or medium catches at once, of lower quality, and more junk. Energy drains twice as fast."
+msgstr "배에서: 가볍거나 중간 무게의 수확을 한 번에 %d~%d개 끌어올려요. 품질은 낮고 쓰레기는 더 많아요. 에너지가 두 배로 빨리 줄어요."
 
 #. data/roundies.json: winga_feather.about
 msgid "From a Winga, the birds that carry Forway's mail."
@@ -1832,6 +1924,14 @@ msgstr "전부 뒤져 보기"
 msgid "Go to this place. Turn the reel to pick how: the kingdom's Shared Wagon (or Shared Boat at sea) for the plain fare, walking for free but slower, a Private Wagon with a bunk and an escort, or, with an Egua, riding it. Sometimes merchants offer a free ride. The fare counts every circle on the way."
 msgstr "이곳으로 가요. 릴을 돌려 방법을 고르세요: 기본 요금인 왕국의 공용 마차(바다에서는 공용 배), 공짜지만 느린 걷기, 침상과 호위가 있는 전용 마차, 에구아가 있다면 에구아 타기. 가끔 상인들이 공짜로 태워 주기도 해요. 요금은 가는 길의 모든 칸으로 계산해요."
 
+#. data/junk.json: junk_gold_nugget.name (junk or treasure from the World Lore)
+msgid "Gold Nugget"
+msgstr "금덩이"
+
+#. data/junk.json: junk_gold_ring.name (junk or treasure from the World Lore)
+msgid "Gold Ring"
+msgstr "금반지"
+
 msgid "Good"
 msgstr "좋음"
 
@@ -1876,7 +1976,7 @@ msgid "Grill a %s"
 msgstr "%s 굽기"
 
 msgid "Grill a fish for supper? Cooked well, Sinoi wakes with more energy. Burnt, it's lost."
-msgstr "저녁으로 물고기를 구울까? 잘 구우면 Sinoi는 더 많은 에너지로 깨어난다. 태우면 끝."
+msgstr "저녁으로 물고기를 구울까? 잘 구우면 시노이는 더 많은 에너지로 깨어난다. 태우면 끝."
 
 #, c-format
 msgid "Grill a young %s"
@@ -1922,6 +2022,10 @@ msgstr "반"
 msgid "Half the fare on every trip, and saddlebags: one more tab in the backpack."
 msgstr "모든 이동 요금 반값, 그리고 안장 주머니: 배낭 탭이 하나 늘어요."
 
+#. data/junk.json: junk_half_eaten_fish.name (junk or treasure from the World Lore)
+msgid "Half-eaten Fish"
+msgstr "반쯤 먹힌 물고기"
+
 msgid "Halfway"
 msgstr "절반쯤"
 
@@ -1935,6 +2039,11 @@ msgstr "납품"
 #. data/achievements.json: bounty_paid.about
 msgid "Hand in a Hash bounty at a Forway embassy."
 msgstr "포웨이 대사관에 해시 현상금을 넘기세요."
+
+#, c-format
+msgid "Hand in a piece of junk (%d in your backpack)"
+msgid_plural "Hand in a piece of junk (%d in your backpack)"
+msgstr[0] "쓰레기 하나 내기 (가방에 %d개)"
 
 #. data/road_events.json: aldemeri_bandits: a choice (a button)
 msgid "Hand it over"
@@ -2000,6 +2109,11 @@ msgstr "해시 마가툼"
 #. data/fish.json: hash_sanbi.name
 msgid "Hash Sanbi"
 msgstr "해시 산비"
+
+#, c-format
+msgid "Hauled in %d catch!"
+msgid_plural "Hauled in %d catches!"
+msgstr[0] "%d개를 끌어올렸어요!"
 
 #, c-format
 msgid "Have %s/%d"
@@ -2193,6 +2307,10 @@ msgstr "인트로(웹툰)"
 msgid "In’th’bag’wi’ya’"
 msgstr "가’방’으’로’들’어’가’"
 
+#. data/junk.json: junk_iron_ring.name (junk or treasure from the World Lore)
+msgid "Iron Ring"
+msgstr "쇠반지"
+
 msgid "It doesn't fit there"
 msgstr "거기엔 안 들어가요"
 
@@ -2263,6 +2381,10 @@ msgstr "고기에서 썩은 쇠 냄새가 나요. 한 토막 가져가면 현상
 msgid "Its radio waves hurt far worse than a Sanbi's. The docks pay to see one gone."
 msgstr "그 전파는 산비의 것보다 훨씬 아파요. 부두는 그게 사라지는 걸 보려고 돈을 내요."
 
+#. data/junk.json: junk_jewelry.name (junk or treasure from the World Lore)
+msgid "Jewelry"
+msgstr "장신구"
+
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Join in"
 msgstr "함께하기"
@@ -2272,6 +2394,10 @@ msgstr "일지"
 
 msgid "JSON save"
 msgstr "JSON 세이브"
+
+#, c-format
+msgid "Junk: %s"
+msgstr "쓰레기: %s"
 
 msgid "Just a ripple"
 msgstr "그냥 물결이에요"
@@ -2303,6 +2429,9 @@ msgstr "계속 플레이"
 
 msgid "Keep playing as long as you like. We truly appreciate it all. Spread the word!"
 msgstr "원하는 만큼 계속 플레이하세요. 모든 것에 진심으로 감사해요. 널리 알려 주세요!"
+
+msgid "Keep them all"
+msgstr "모두 남기기"
 
 msgid "Keep up!"
 msgstr "따라가요!"
@@ -2373,6 +2502,10 @@ msgstr "도약 질주"
 #. data/backpack.json: bags.leather.name
 msgid "Leather backpack"
 msgstr "가죽 배낭"
+
+#. data/junk.json: junk_leather_bag_of_balls.name (junk or treasure from the World Lore)
+msgid "Leather Bag of Balls"
+msgstr "공이 든 가죽 주머니"
 
 msgid "Leave it to the escort"
 msgstr "호위에게 맡기기"
@@ -2477,6 +2610,10 @@ msgstr "먼 길"
 #. data/inns.json: names.Waterfall.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Longing for Sun Hotel"
 msgstr "롱잉 포 선 호텔"
+
+#. data/junk.json: junk_loose_pearl.name (junk or treasure from the World Lore)
+msgid "Loose Pearl"
+msgstr "낱알 진주"
 
 #, c-format
 msgid "Lost %d day on the road."
@@ -2731,6 +2868,9 @@ msgstr "스’틴’내’놔’. 당’장’"
 msgid "Nee’sle’p…"
 msgstr "자’야’…"
 
+msgid "Net"
+msgstr "그물"
+
 #. data/fight_modes.json: net_sweep.name
 msgid "Net Sweep"
 msgstr "그물 훑기"
@@ -2796,6 +2936,9 @@ msgstr "여긴 아직 낚시터가 없어요"
 msgid "No Hash fish here. The Fost stone in the water keeps them out."
 msgstr "여기엔 해시 물고기가 없어요. 물속의 포스트 스톤이 막아 줘요."
 
+msgid "No junk in your backpack."
+msgstr "가방에 쓰레기가 없어요."
+
 msgid "No road or sea lane leads there."
 msgstr "그곳으로 가는 길도 뱃길도 없어요."
 
@@ -2823,6 +2966,9 @@ msgstr "오늘은 스틴이 없다. 투덜대지만 아직 아무 일도 없다.
 
 msgid "No way there from here."
 msgstr "여기선 갈 길이 없어요."
+
+msgid "Nobody buys that: toss it"
+msgstr "아무도 안 사요: 버리세요"
 
 #. data/places.json: Sundeath.water
 msgid "None (desert edge)"
@@ -2954,6 +3100,10 @@ msgstr "방수포 배낭"
 
 msgid "OK"
 msgstr "괜찮음"
+
+#. data/junk.json: junk_old_boot.name (junk or treasure from the World Lore)
+msgid "Old Boot"
+msgstr "낡은 장화"
 
 #. data/gear.json: camp_patched_tent.about
 msgid "Old canvas, more patch than tent, but it keeps the wind off."
@@ -3179,9 +3329,17 @@ msgstr "펄"
 msgid "Pearl inn"
 msgstr "펄 여관"
 
+#. data/gear.json: net_pearl.name
+msgid "Pearl net"
+msgstr "펄 그물"
+
 #. data/gear.json: reel_pearl.name
 msgid "Pearl reel"
 msgstr "펄 릴"
+
+#. data/junk.json: junk_pearl_ring.name (junk or treasure from the World Lore)
+msgid "Pearl Ring"
+msgstr "진주 반지"
 
 msgid "Perfect"
 msgstr "퍼펙트"
@@ -3289,6 +3447,10 @@ msgstr "비"
 #. data/gear.json: camp_oiled_tent.about
 msgid "Rain runs right off it. Sinoi wakes up dry and rested."
 msgstr "비가 그대로 흘러내려요. 시노이는 뽀송하게 푹 쉬고 일어나요."
+
+#. data/junk.json: junk_rakuja_vine.name (junk or treasure from the World Lore)
+msgid "Rakuja Vine"
+msgstr "라쿠자 덩굴"
 
 #. data/gear.json: tackle_curiosity_lure.about
 msgid "Rare fish bite more often."
@@ -3425,6 +3587,9 @@ msgstr "길 위의 사건: 해 보기"
 msgid "Rock Sanbi"
 msgstr "바위 산비"
 
+msgid "Rod"
+msgstr "낚싯대"
+
 msgid "Rods"
 msgstr "낚싯대"
 
@@ -3461,6 +3626,10 @@ msgstr "앞뒤로 문질러!"
 
 msgid "Rub its belly"
 msgstr "배를 문질러 주기"
+
+#. data/junk.json: junk_rubbery_vine.name (junk or treasure from the World Lore)
+msgid "Rubbery Vine"
+msgstr "고무 덩굴"
 
 msgid "Run"
 msgstr "실행"
@@ -3681,6 +3850,10 @@ msgstr "사파이어"
 msgid "Sapphire inn"
 msgstr "사파이어 여관"
 
+#. data/gear.json: net_sapphire.name
+msgid "Sapphire net"
+msgstr "사파이어 그물"
+
 #. data/achievements.json: sapphire_purse.name
 msgid "Sapphire Purse"
 msgstr "사파이어 지갑"
@@ -3851,7 +4024,7 @@ msgstr "시노이가 달려 나가요. 왼쪽이나 오른쪽으로 밀어 길�
 
 #, c-format
 msgid "Sinoi eats the grilled %s."
-msgstr "Sinoi가 구운 %s을(를) 먹는다."
+msgstr "시노이가 구운 %s을(를) 먹는다."
 
 msgid "Sinoi had already paid him."
 msgstr "시노이는 이미 다 갚았어요."
@@ -4045,6 +4218,10 @@ msgstr "몰래 건너가!"
 msgid "Snow"
 msgstr "눈"
 
+#. data/junk.json: junk_soggy_forway_and_you.name (junk or treasure from the World Lore)
+msgid "Soggy Forway and You"
+msgstr "젖어 버린 포웨이 앤드 유"
+
 msgid "Sold back at half the usual price."
 msgstr "평소 값의 반에 되팔았어요."
 
@@ -4055,6 +4232,18 @@ msgstr "%s에 팔았어요."
 #, c-format
 msgid "Sold for %s; Forway took %s."
 msgstr "%s에 팔았어요. 포웨이가 %s 가져갔어요."
+
+#. data/junk.json: junk_winga_writing_feather.lore (a line about it)
+msgid "Someone dropped it in the water. It still writes once it dries."
+msgstr "누군가 물에 떨어뜨렸어요. 마르면 아직 써져요."
+
+#. data/junk.json: junk_leather_bag_of_balls.lore (a line about it)
+msgid "Someone's purse, lost to the water with the balls still inside. Finders keepers."
+msgstr "누군가의 지갑. 공이 든 채로 물에 빠졌어요. 주운 사람이 임자."
+
+#. data/junk.json: junk_half_eaten_fish.lore (a line about it)
+msgid "Something bigger got to it first. Good for scraps or bait."
+msgstr "더 큰 녀석이 먼저 먹었어요. 자투리나 미끼로 좋아요."
 
 msgid "Something is ready to collect at a Forway embassy."
 msgstr "포웨이 대사관에 찾을 것이 있어요."
@@ -4068,6 +4257,10 @@ msgstr "효과음"
 #. data/water_map.json: S11.where
 msgid "South and east of Triangle."
 msgstr "트라이앵글의 남쪽과 동쪽."
+
+#. data/junk.json: junk_spent_nari_stone.name (junk or treasure from the World Lore)
+msgid "Spent Nari Stone"
+msgstr "다 쓴 나리석"
 
 msgid "Spin anticlockwise"
 msgstr "시계 반대 방향으로 돌려요"
@@ -4153,6 +4346,9 @@ msgstr "뚫고 나아가!"
 
 msgid "Still ahead. More Fish sense lets Sinoi feel the weather further ahead."
 msgstr "아직 먼 이야기예요. 물고기 감각이 클수록 시노이는 더 먼 날씨까지 느껴요."
+
+msgid "stone buyers here"
+msgstr "여기 돌 장수가 있어요"
 
 msgid "Stopped."
 msgstr "멈췄어요."
@@ -4265,6 +4461,10 @@ msgstr "\"딸이 참 귀엽더군. 돌처럼 푹 자던데. %s까지 다 갚아.
 #. data/places.json: SweetLake.name
 msgid "SweetLake"
 msgstr "스위트레이크"
+
+#. data/junk.json: junk_sweetlake_bottled_water.name (junk or treasure from the World Lore)
+msgid "Sweetlake Bottled Water"
+msgstr "스위트레이크 생수"
 
 #. data/fight_modes.json: weed_cut.hint
 msgid "Swipe across a weed strand to cut it. Cut the last one when the swing will drop the fish into the net."
@@ -4476,6 +4676,10 @@ msgstr "머리의 젤리가 보랏빛으로 빛나며 웅웅거려요. 물속에
 msgid "The kind of water to fish in. Each one has its own fish."
 msgstr "낚시할 물의 종류예요. 저마다 다른 물고기가 있어요."
 
+#. data/junk.json: junk_white_coral.lore (a line about it)
+msgid "The kind used for white ink. Found near Cruroland."
+msgstr "흰 잉크를 만드는 종류. 크루로랜드 근처에서 나요."
+
 msgid "The kingdom's Shared Boat: the plain fare. There are no inns out at sea."
 msgstr "왕국의 공용 배: 기본 요금. 바다 위에는 여관이 없어요."
 
@@ -4558,6 +4762,10 @@ msgstr "물가가 텅 비었어요. 화이트 라운디는 겨울에 화이트�
 #. data/inns.json: names.Wingarest.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Sleepy Jona's beds"
 msgstr "슬리피 조나의 침대"
+
+#. data/junk.json: junk_sweetlake_bottled_water.lore (a line about it)
+msgid "The snake oil salesman's water, still sealed. Never worth its price."
+msgstr "사기꾼 장수의 물. 아직 뜯지도 않았어요. 한 번도 값어치를 한 적이 없죠."
 
 msgid "The soundtrack"
 msgstr "사운드트랙"
@@ -4649,6 +4857,9 @@ msgstr "놓아주기"
 #. data/road_events.json: crocus: a choice (a button)
 msgid "Throw them a fish"
 msgstr "물고기 던져 주기"
+
+msgid "Throw them back"
+msgstr "모두 놓아주기"
 
 msgid "Thumbs"
 msgstr "엄지"
@@ -4742,6 +4953,9 @@ msgstr "너무 느려요! 위쪽 칸을 눌러 속도를 올리세요."
 msgid "Too tired! It slipped off"
 msgstr "너무 지쳤다! 놓쳐 버렸다"
 
+msgid "Toss it"
+msgstr "버리기"
+
 msgid "Trace the knot"
 msgstr "매듭을 따라 그려요"
 
@@ -4791,6 +5005,10 @@ msgstr "반대쪽으로 가는 여행자들이 시노이와 소문을 나눠요.
 #. data/road_events.json: merchants_camp.title (an event on the road; kid friendly, plain words)
 msgid "Travelling merchants"
 msgstr "떠돌이 상인들"
+
+#, c-format
+msgid "Treasure! %s"
+msgstr "보물! %s"
 
 #. data/places.json: Triangle.name
 msgid "Triangle"
@@ -5011,6 +5229,10 @@ msgstr "내’스’틴’어’딨’…"
 msgid "While Sinoi owes Forway, Forway takes %d%% of everything he sells, and it pays off the loan. The bar shows how much is paid. With something on the counter, the green part is what selling it would pay off."
 msgstr "시노이가 포웨이에 빚이 있는 동안, 포웨이는 그가 파는 모든 것의 %d%%를 가져가고, 그만큼 대출이 줄어요. 막대는 얼마나 갚았는지 보여 줘요. 계산대에 뭔가 올려 두면, 초록색 부분이 그걸 팔면 갚을 수 있는 만큼이에요."
 
+#. data/junk.json: junk_white_coral.name (junk or treasure from the World Lore)
+msgid "White Coral"
+msgstr "흰 산호"
+
 msgid "White Roundie"
 msgstr "화이트 라운디"
 
@@ -5069,6 +5291,10 @@ msgstr "Winga 편지: 사채업자의 대답은 안 돼"
 msgid "Winga mail: the loan shark says yes"
 msgstr "Winga 편지: 사채업자의 대답은 좋아"
 
+#. data/junk.json: junk_winga_writing_feather.name (junk or treasure from the World Lore)
+msgid "Winga Writing Feather"
+msgstr "윙가 깃펜"
+
 #. data/places.json: Wingarest.name
 msgid "Wingarest"
 msgstr "윙가레스트"
@@ -5108,6 +5334,9 @@ msgstr "세계 지도"
 #, c-format
 msgid "Worth about %s"
 msgstr "대략 %s의 가치"
+
+msgid "Worth nothing."
+msgstr "값어치 없음."
 
 #. data/sinoi_lines.json: Sinoi mumbles (big). It means: Worth more than a single ball. (He said 'I'm not paying a single ball' the same way in Vol. 2.) Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Wor’mor’n’a’sin’bal’"

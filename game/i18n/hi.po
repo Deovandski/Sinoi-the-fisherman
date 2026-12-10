@@ -64,6 +64,10 @@ msgstr "आपकी मछली का एक टुकड़ा काट ल
 msgid "A boiling lake"
 msgstr "उबलती झील"
 
+#. data/junk.json: junk_old_boot.lore (a line about it)
+msgid "A boot someone lost to the water. Fishers toss it."
+msgstr "किसी का पानी में गिरा बूट। मछुआरे उसे फेंक देते हैं।"
+
 msgid "A bundle: 1 day"
 msgstr "एक गट्ठर: 1 दिन"
 
@@ -101,6 +105,10 @@ msgstr "एक विशाल सनबी"
 msgid "A giant Sanbi rises next to the boat and stares right at Sinoi."
 msgstr "एक विशाल सनबी नाव के पास उभरती है और सीधे सिनोई को घूरती है।"
 
+#. data/junk.json: junk_gold_ring.lore (a line about it)
+msgid "A gold ring someone lost to the water."
+msgstr "किसी की पानी में गिरी सोने की अंगूठी।"
+
 msgid "A Hash fish counts as half: not every Cruro wants to eat one. Fish he gives go in your backpack."
 msgstr "हैश मछली आधी गिनी जाती है: हर क्रूरो उसे खाना नहीं चाहता। वह जो मछली देता है, वो आपके बैकपैक में जाती है।"
 
@@ -135,6 +143,14 @@ msgstr "A Husband Out of This World"
 msgid "A lazy pond fish. It drifts about and gives up quickly."
 msgstr "आलसी तालाब की मछली। इधर-उधर बहती है और जल्दी हार मान लेती है।"
 
+#. data/junk.json: junk_rubbery_vine.lore (a line about it)
+msgid "A length of the Wood People's rubbery vine. Good as rope."
+msgstr "वुड पीपल की रबर जैसी बेल का एक टुकड़ा। रस्सी का काम देती है।"
+
+#. data/junk.json: junk_gold_nugget.lore (a line about it)
+msgid "A lump of gold, washed into the water from who knows where."
+msgstr "सोने की एक डली, न जाने कहाँ से पानी में बहकर आई।"
+
 #. data/fish.json: hash_magatum.description
 msgid "A Magatum that only comes out at night. Its fight peaks in the middle, and the peak is high."
 msgstr "एक मागाटुम जो सिर्फ़ रात में निकलती है। इसकी लड़ाई बीच में चरम पर होती है, और चरम ऊँचा है।"
@@ -158,6 +174,10 @@ msgstr[1] "एक नरी जेल जो सिनोई को %d रात
 
 msgid "A neat knot!"
 msgstr "बढ़िया गाँठ!"
+
+#. data/junk.json: junk_jewelry.lore (a line about it)
+msgid "A necklace or a bracelet someone lost to the water."
+msgstr "किसी का पानी में गिरा हार या कंगन।"
 
 msgid "A new Egua takes his old one in part payment."
 msgstr "नई एगुआ लेने पर पुरानी एगुआ दाम के एक हिस्से में ले ली जाती है।"
@@ -189,6 +209,10 @@ msgstr "तारों के नीचे डेक पर एक रात।
 msgid "A night on the road under the stars."
 msgstr "तारों के नीचे रास्ते पर एक रात।"
 
+#. data/junk.json: junk_iron_ring.lore (a line about it)
+msgid "A plain iron ring someone lost to the water."
+msgstr "किसी की पानी में गिरी सादी लोहे की अंगूठी।"
+
 #. data/fish.json: fihi.description
 msgid "A platypus-eel that stores elemental energy and lets it out in shocks. Follow its wake, ride out the shocks, then reel it in before it bites back."
 msgstr "एक प्लैटिपस-ईल जो तत्व-ऊर्जा जमा करती है और झटकों में छोड़ती है। उसके निशान पर चलें, झटके झेलें, फिर पलटकर काटने से पहले उसे खींच लें।"
@@ -209,6 +233,10 @@ msgstr "एक प्टाइना"
 msgid "A Ptaina stuns the fish around the boat, and the helmsman too."
 msgstr "एक प्टाइना नाव के आसपास की मछलियों को सुन्न कर देती है, और पतवार वाले को भी।"
 
+#, c-format
+msgid "A purse in the net: %s"
+msgstr "जाल में एक बटुआ: %s"
+
 #. data/fish.json: sabala.description
 msgid "A quick little striped fish that bites all day and tires fast."
 msgstr "एक फुर्तीली धारीदार छोटी मछली, जो दिनभर फँसती है और जल्दी थक जाती है।"
@@ -217,8 +245,16 @@ msgstr "एक फुर्तीली धारीदार छोटी म�
 msgid "A real bed and a hot meal."
 msgstr "असली बिस्तर और गरम खाना।"
 
+#. data/junk.json: junk_loose_pearl.lore (a line about it)
+msgid "A real pearl, not the coin, found loose in the mud."
+msgstr "असली मोती, पर्ल सिक्का नहीं, कीचड़ में पड़ा मिला।"
+
 msgid "A reel gives every hooked fish a head start. Move one down to buy it; it replaces yours."
 msgstr "रील हर फँसी मछली पर शुरुआती बढ़त देती है। ख़रीदने के लिए एक नीचे डालें; यह आपकी रील की जगह लेती है।"
+
+#. data/junk.json: junk_pearl_ring.lore (a line about it)
+msgid "A ring set with a pearl, lost to the water."
+msgstr "मोती जड़ी अंगूठी, पानी में खोई हुई।"
 
 #. data/gear.json: camp_bedroll.about
 msgid "A rolled blanket and a fost stone to see by. Better than the bare ground."
@@ -309,6 +345,10 @@ msgstr "वॉकिंग स्किन का एक झुंड बाह�
 
 msgid "A tamed Egua was tied behind the cart. It's Sinoi's now!"
 msgstr "गाड़ी के पीछे एक पालतू एगुआ बँधी थी। अब वह सिनोई की है!"
+
+#. data/junk.json: junk_rakuja_vine.lore (a line about it)
+msgid "A torn strand of the vine that only grows where it's cold."
+msgstr "उस बेल का टूटा हुआ टुकड़ा जो सिर्फ़ ठंडी जगहों पर उगती है।"
 
 #, c-format
 msgid "A trip costs %s; you have %s."
@@ -422,6 +462,10 @@ msgstr "एमेथिस्ट"
 msgid "Amethyst inn"
 msgstr "एमेथिस्ट सराय"
 
+#. data/gear.json: net_amethyst.name
+msgid "Amethyst net"
+msgstr "एमेथिस्ट जाल"
+
 #. data/achievements.json: amethyst_purse.name
 msgid "Amethyst Purse"
 msgstr "एमेथिस्ट बटुआ"
@@ -468,6 +512,10 @@ msgstr "एक्वामरीन"
 #. data/inns.json: aquamarine.name
 msgid "Aquamarine inn"
 msgstr "एक्वामरीन सराय"
+
+#. data/gear.json: net_aquamarine.name
+msgid "Aquamarine net"
+msgstr "एक्वामरीन जाल"
 
 #. data/achievements.json: aquamarine_purse.name
 msgid "Aquamarine Purse"
@@ -856,9 +904,16 @@ msgstr "घेरा %d / %d · %s"
 msgid "Clash!"
 msgstr "भिड़ंत!"
 
+msgid "Clean up the waters"
+msgstr "पानी साफ़ करो"
+
 #. data/weather.json: weather clear
 msgid "Clear"
 msgstr "साफ़"
+
+#. data/junk.json: junk_spent_nari_stone.lore (a line about it)
+msgid "Clear and diamond-like once its blue fades. Stone buyers in the kingdoms' capitals melt them into glass."
+msgstr "नीला रंग उड़ने पर हीरे जैसा पारदर्शी। राज्यों की राजधानियों के पत्थर ख़रीदार इन्हें पिघलाकर काँच बनाते हैं।"
 
 msgid "Close"
 msgstr "बंद करें"
@@ -1098,6 +1153,12 @@ msgid "%d more day to pay."
 msgid_plural "%d more days to pay."
 msgstr[0] "चुकाने के लिए %d दिन और।"
 msgstr[1] "चुकाने के लिए %d दिन और।"
+
+#, c-format
+msgid "%d more today."
+msgid_plural "%d more today."
+msgstr[0] "आज %d और।"
+msgstr[1] "आज %d और।"
 
 #, c-format
 msgid "%d night on deck to get there, before he fishes."
@@ -1446,6 +1507,15 @@ msgstr "दूतावास"
 msgid "Empty"
 msgstr "खाली करें"
 
+#. data/junk.json: junk_empty_nari_gel_vial.name (junk or treasure from the World Lore)
+msgid "Empty Nari Gel Vial"
+msgstr "नरी जेल की ख़ाली शीशी"
+
+#. data/places.json: Forway.fishing name (a place in the World Lore: write it as the glossary does)
+#. data/spots.json: end_lake.name
+msgid "End Lake"
+msgstr "एंड झील"
+
 #. data/places.json: Endlessboil.name
 msgid "Endlessboil"
 msgstr "एंडलेसबॉइल"
@@ -1485,6 +1555,10 @@ msgstr "सिनोई यहाँ जितने पर्ल की मछ�
 #. data/achievements.json: every_port.name
 msgid "Every Port"
 msgstr "हर बंदरगाह"
+
+#. data/junk.json: junk_empty_nari_gel_vial.lore (a line about it)
+msgid "Everyone buys nari gels, so their empty vials end up everywhere, the water included."
+msgstr "हर कोई नरी जेल ख़रीदता है, तो उनकी ख़ाली शीशियाँ हर जगह मिलती हैं, पानी में भी।"
 
 msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Tap to open it and move things around; a better backpack has more tabs."
 msgstr "सिनोई जो कुछ साथ रखता है: उसकी मछलियाँ और उसका सामान। संख्या बताती है कि अंदर कितनी मछलियाँ हैं। खोलने और चीज़ें हिलाने के लिए टैप करें; बेहतर बस्ते में ज़्यादा टैब होते हैं।"
@@ -1574,6 +1648,9 @@ msgstr "आगे क्या हुआ, यह #HusbandOutWorld वेबस�
 
 msgid "Find the squares"
 msgstr "खाने ढूँढें"
+
+msgid "Finders keepers"
+msgstr "जिसे मिले, उसका"
 
 #. data/fish.json: rewards.quality_names
 msgid "Fine"
@@ -1690,11 +1767,19 @@ msgid "Forway loan"
 msgstr "फ़ॉरवे क़र्ज़"
 
 #, c-format
+msgid "Forway pays %s for each piece of junk you bring in."
+msgstr "तुम जो भी कचरा लाओ, फ़ॉरवे हर एक के %s देता है।"
+
+#, c-format
 msgid "Forway takes %d%% of every sale until the loan is paid"
 msgstr "कर्ज़ चुकने तक फ़ॉरवे हर बिक्री का %d%% लेता है"
 
 msgid "Forway's cut"
 msgstr "फ़ॉरवे का हिस्सा"
+
+#. data/junk.json: junk_soggy_forway_and_you.lore (a line about it)
+msgid "Forway's weekly journal, too soggy to read."
+msgstr "फ़ॉरवे का साप्ताहिक पत्र, इतना भीगा कि पढ़ा नहीं जाता।"
 
 #. data/gear.json: camp_fost_pavilion.name
 msgid "Fost-lit pavilion"
@@ -1704,6 +1789,10 @@ msgstr "फ़ॉस्ट-रोशन मंडप"
 #. data/fish.json: hash_magatum.region
 msgid "Fostwater"
 msgstr "फ़ॉस्टवॉटर"
+
+#, c-format
+msgid "Found %s inside!"
+msgstr "अंदर %s मिले!"
 
 #, c-format
 msgid "Found around %s"
@@ -1739,6 +1828,10 @@ msgstr "ताज़ा पैरों के निशान सड़क प�
 #, c-format
 msgid "From %s, for %d days."
 msgstr "%s से, %d दिनों के लिए।"
+
+#, c-format
+msgid "From a boat: hauls %d to %d light or medium catches at once, of lower quality, and more junk. Energy drains twice as fast."
+msgstr "नाव से: एक बार में %d से %d हल्के या मध्यम शिकार खींचता है, कम गुणवत्ता के, और ज़्यादा कचरा। ऊर्जा दोगुनी तेज़ी से घटती है।"
 
 #. data/roundies.json: winga_feather.about
 msgid "From a Winga, the birds that carry Forway's mail."
@@ -1862,6 +1955,14 @@ msgstr "सब छान मारो"
 msgid "Go to this place. Turn the reel to pick how: the kingdom's Shared Wagon (or Shared Boat at sea) for the plain fare, walking for free but slower, a Private Wagon with a bunk and an escort, or, with an Egua, riding it. Sometimes merchants offer a free ride. The fare counts every circle on the way."
 msgstr "इस जगह जाएँ। तरीक़ा चुनने के लिए रील घुमाएँ: सामान्य किराए पर राज्य की साझा गाड़ी (समंदर में साझा नाव), मुफ़्त पर धीमा पैदल, बर्थ और रक्षक वाली निजी गाड़ी, या एगुआ हो तो उस पर सवारी। कभी-कभी व्यापारी मुफ़्त सवारी देते हैं। किराया रास्ते के हर घेरे को गिनता है।"
 
+#. data/junk.json: junk_gold_nugget.name (junk or treasure from the World Lore)
+msgid "Gold Nugget"
+msgstr "सोने की डली"
+
+#. data/junk.json: junk_gold_ring.name (junk or treasure from the World Lore)
+msgid "Gold Ring"
+msgstr "सोने की अंगूठी"
+
 msgid "Good"
 msgstr "अच्छा"
 
@@ -1906,7 +2007,7 @@ msgid "Grill a %s"
 msgstr "%s भूनो"
 
 msgid "Grill a fish for supper? Cooked well, Sinoi wakes with more energy. Burnt, it's lost."
-msgstr "रात के खाने के लिए मछली भूनें? अच्छी सिकी तो Sinoi ज़्यादा ऊर्जा के साथ जागेगा। जल गई तो गई।"
+msgstr "रात के खाने के लिए मछली भूनें? अच्छी सिकी तो सिनोई ज़्यादा ऊर्जा के साथ जागेगा। जल गई तो गई।"
 
 #, c-format
 msgid "Grill a young %s"
@@ -1954,6 +2055,10 @@ msgstr "आधा"
 msgid "Half the fare on every trip, and saddlebags: one more tab in the backpack."
 msgstr "हर यात्रा पर आधा किराया, और ज़ीन के थैले: बस्ते में एक टैब और।"
 
+#. data/junk.json: junk_half_eaten_fish.name (junk or treasure from the World Lore)
+msgid "Half-eaten Fish"
+msgstr "आधी खाई मछली"
+
 msgid "Halfway"
 msgstr "आधा रास्ता"
 
@@ -1967,6 +2072,12 @@ msgstr "सौंपें"
 #. data/achievements.json: bounty_paid.about
 msgid "Hand in a Hash bounty at a Forway embassy."
 msgstr "फ़ॉरवे दूतावास में एक हैश इनाम जमा करें।"
+
+#, c-format
+msgid "Hand in a piece of junk (%d in your backpack)"
+msgid_plural "Hand in a piece of junk (%d in your backpack)"
+msgstr[0] "कचरे का एक टुकड़ा दो (बस्ते में %d)"
+msgstr[1] "कचरे का एक टुकड़ा दो (बस्ते में %d)"
 
 #. data/road_events.json: aldemeri_bandits: a choice (a button)
 msgid "Hand it over"
@@ -2032,6 +2143,12 @@ msgstr "हैश मागाटुम"
 #. data/fish.json: hash_sanbi.name
 msgid "Hash Sanbi"
 msgstr "हैश सनबी"
+
+#, c-format
+msgid "Hauled in %d catch!"
+msgid_plural "Hauled in %d catches!"
+msgstr[0] "%d शिकार खींचा!"
+msgstr[1] "%d शिकार खींचे!"
 
 #, c-format
 msgid "Have %s/%d"
@@ -2227,6 +2344,10 @@ msgstr "इंट्रो (वेबकॉमिक)"
 msgid "In’th’bag’wi’ya’"
 msgstr "चल’थै’ले’में’"
 
+#. data/junk.json: junk_iron_ring.name (junk or treasure from the World Lore)
+msgid "Iron Ring"
+msgstr "लोहे की अंगूठी"
+
 msgid "It doesn't fit there"
 msgstr "वहाँ नहीं समाता"
 
@@ -2298,6 +2419,10 @@ msgstr "इसके मांस से सड़ी और धातु जै
 msgid "Its radio waves hurt far worse than a Sanbi's. The docks pay to see one gone."
 msgstr "इसकी रेडियो तरंगें सनबी से कहीं ज़्यादा चुभती हैं। घाट इसे मिटा देखने के पैसे देता है।"
 
+#. data/junk.json: junk_jewelry.name (junk or treasure from the World Lore)
+msgid "Jewelry"
+msgstr "गहना"
+
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Join in"
 msgstr "शामिल हों"
@@ -2307,6 +2432,10 @@ msgstr "डायरी"
 
 msgid "JSON save"
 msgstr "JSON सेव"
+
+#, c-format
+msgid "Junk: %s"
+msgstr "कचरा: %s"
 
 msgid "Just a ripple"
 msgstr "बस एक लहर"
@@ -2338,6 +2467,9 @@ msgstr "खेलते रहें"
 
 msgid "Keep playing as long as you like. We truly appreciate it all. Spread the word!"
 msgstr "जितना चाहें खेलते रहें। हम सचमुच हर चीज़ की क़द्र करते हैं। बात फैलाएँ!"
+
+msgid "Keep them all"
+msgstr "सब रख लो"
 
 msgid "Keep up!"
 msgstr "साथ बने रहें!"
@@ -2408,6 +2540,10 @@ msgstr "छलाँग दौड़"
 #. data/backpack.json: bags.leather.name
 msgid "Leather backpack"
 msgstr "चमड़े का बैकपैक"
+
+#. data/junk.json: junk_leather_bag_of_balls.name (junk or treasure from the World Lore)
+msgid "Leather Bag of Balls"
+msgstr "गेंदों से भरा चमड़े का बटुआ"
 
 msgid "Leave it to the escort"
 msgstr "रक्षकों पर छोड़ दें"
@@ -2512,6 +2648,10 @@ msgstr "लंबा सफ़र"
 #. data/inns.json: names.Waterfall.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Longing for Sun Hotel"
 msgstr "लॉन्गिंग फ़ॉर सन होटल"
+
+#. data/junk.json: junk_loose_pearl.name (junk or treasure from the World Lore)
+msgid "Loose Pearl"
+msgstr "खुला मोती"
 
 #, c-format
 msgid "Lost %d day on the road."
@@ -2768,6 +2908,9 @@ msgstr "स्टी’न’चा’हिए’। अ’भी’"
 msgid "Nee’sle’p…"
 msgstr "नीं’चाहि’…"
 
+msgid "Net"
+msgstr "जाल"
+
 #. data/fight_modes.json: net_sweep.name
 msgid "Net Sweep"
 msgstr "जाल का झाड़ू"
@@ -2833,6 +2976,9 @@ msgstr "यहाँ अभी मछली पकड़ने की जगह 
 msgid "No Hash fish here. The Fost stone in the water keeps them out."
 msgstr "यहाँ हैश मछलियाँ नहीं हैं। पानी में फ़ॉस्ट स्टोन उन्हें दूर रखता है।"
 
+msgid "No junk in your backpack."
+msgstr "बस्ते में कोई कचरा नहीं।"
+
 msgid "No road or sea lane leads there."
 msgstr "वहाँ कोई सड़क या समुद्री रास्ता नहीं जाता।"
 
@@ -2860,6 +3006,9 @@ msgstr "आज स्टीन नहीं। वह बड़बड़ात�
 
 msgid "No way there from here."
 msgstr "यहाँ से वहाँ कोई रास्ता नहीं।"
+
+msgid "Nobody buys that: toss it"
+msgstr "इसे कोई नहीं ख़रीदता: फेंक दो"
 
 #. data/places.json: Sundeath.water
 msgid "None (desert edge)"
@@ -2992,6 +3141,10 @@ msgstr "मोमजामे का बैकपैक"
 
 msgid "OK"
 msgstr "ठीक"
+
+#. data/junk.json: junk_old_boot.name (junk or treasure from the World Lore)
+msgid "Old Boot"
+msgstr "पुराना बूट"
 
 #. data/gear.json: camp_patched_tent.about
 msgid "Old canvas, more patch than tent, but it keeps the wind off."
@@ -3219,9 +3372,17 @@ msgstr "पर्ल"
 msgid "Pearl inn"
 msgstr "पर्ल सराय"
 
+#. data/gear.json: net_pearl.name
+msgid "Pearl net"
+msgstr "पर्ल जाल"
+
 #. data/gear.json: reel_pearl.name
 msgid "Pearl reel"
 msgstr "पर्ल रील"
+
+#. data/junk.json: junk_pearl_ring.name (junk or treasure from the World Lore)
+msgid "Pearl Ring"
+msgstr "मोती की अंगूठी"
 
 msgid "Perfect"
 msgstr "परफ़ेक्ट"
@@ -3329,6 +3490,10 @@ msgstr "बारिश"
 #. data/gear.json: camp_oiled_tent.about
 msgid "Rain runs right off it. Sinoi wakes up dry and rested."
 msgstr "बारिश सीधे फिसल जाती है। सिनोई सूखा और तरोताज़ा जागता है।"
+
+#. data/junk.json: junk_rakuja_vine.name (junk or treasure from the World Lore)
+msgid "Rakuja Vine"
+msgstr "राकूजा बेल"
 
 #. data/gear.json: tackle_curiosity_lure.about
 msgid "Rare fish bite more often."
@@ -3465,6 +3630,9 @@ msgstr "रास्ते की घटनाएँ: आज़माएँ"
 msgid "Rock Sanbi"
 msgstr "चट्टान सनबी"
 
+msgid "Rod"
+msgstr "बंसी"
+
 msgid "Rods"
 msgstr "छड़ें"
 
@@ -3501,6 +3669,10 @@ msgstr "आगे-पीछे रगड़ें!"
 
 msgid "Rub its belly"
 msgstr "इसका पेट सहलाएँ"
+
+#. data/junk.json: junk_rubbery_vine.name (junk or treasure from the World Lore)
+msgid "Rubbery Vine"
+msgstr "रबर बेल"
 
 msgid "Run"
 msgstr "चलाएँ"
@@ -3721,6 +3893,10 @@ msgstr "सफ़ायर"
 msgid "Sapphire inn"
 msgstr "सफ़ायर सराय"
 
+#. data/gear.json: net_sapphire.name
+msgid "Sapphire net"
+msgstr "सफ़ायर जाल"
+
 #. data/achievements.json: sapphire_purse.name
 msgid "Sapphire Purse"
 msgstr "सफ़ायर बटुआ"
@@ -3892,7 +4068,7 @@ msgstr "सिनोई तेज़ी से निकलता है। ल�
 
 #, c-format
 msgid "Sinoi eats the grilled %s."
-msgstr "Sinoi भुनी हुई %s खाता है।"
+msgstr "सिनोई भुनी हुई %s खाता है।"
 
 msgid "Sinoi had already paid him."
 msgstr "सिनोई पहले ही चुका चुका था।"
@@ -4088,6 +4264,10 @@ msgstr "चुपके से पार करो!"
 msgid "Snow"
 msgstr "बर्फ़"
 
+#. data/junk.json: junk_soggy_forway_and_you.name (junk or treasure from the World Lore)
+msgid "Soggy Forway and You"
+msgstr "भीगा हुआ फ़ॉरवे एंड यू"
+
 msgid "Sold back at half the usual price."
 msgstr "सामान्य दाम के आधे पर वापस बेचा।"
 
@@ -4098,6 +4278,18 @@ msgstr "%s में बिकी।"
 #, c-format
 msgid "Sold for %s; Forway took %s."
 msgstr "%s में बिकी; फ़ॉरवे ने %s लिए।"
+
+#. data/junk.json: junk_winga_writing_feather.lore (a line about it)
+msgid "Someone dropped it in the water. It still writes once it dries."
+msgstr "किसी ने पानी में गिरा दी। सूखने पर अब भी लिखती है।"
+
+#. data/junk.json: junk_leather_bag_of_balls.lore (a line about it)
+msgid "Someone's purse, lost to the water with the balls still inside. Finders keepers."
+msgstr "किसी का बटुआ, पानी में खोया, गेंदें अब भी अंदर। जिसे मिले, उसका।"
+
+#. data/junk.json: junk_half_eaten_fish.lore (a line about it)
+msgid "Something bigger got to it first. Good for scraps or bait."
+msgstr "किसी बड़ी चीज़ ने पहले खा लिया। टुकड़ों या चारे के काम का।"
 
 msgid "Something is ready to collect at a Forway embassy."
 msgstr "किसी फ़ॉरवे दूतावास में कुछ लेने के लिए तैयार है।"
@@ -4111,6 +4303,10 @@ msgstr "साउंड इफ़ेक्ट"
 #. data/water_map.json: S11.where
 msgid "South and east of Triangle."
 msgstr "ट्राइएंगल के दक्षिण और पूर्व में।"
+
+#. data/junk.json: junk_spent_nari_stone.name (junk or treasure from the World Lore)
+msgid "Spent Nari Stone"
+msgstr "इस्तेमाल हुआ नरी पत्थर"
 
 msgid "Spin anticlockwise"
 msgstr "घड़ी की उल्टी दिशा में घुमाएँ"
@@ -4196,6 +4392,9 @@ msgstr "उसमें से निकाल ले चलो!"
 
 msgid "Still ahead. More Fish sense lets Sinoi feel the weather further ahead."
 msgstr "अभी आगे है। ज़्यादा मछली की समझ से सिनोई और आगे का मौसम भाँप लेता है।"
+
+msgid "stone buyers here"
+msgstr "यहाँ पत्थर ख़रीदार हैं"
 
 msgid "Stopped."
 msgstr "रुक गया।"
@@ -4308,6 +4507,10 @@ msgstr "\"प्यारी बिटिया है तुम्हारी�
 #. data/places.json: SweetLake.name
 msgid "SweetLake"
 msgstr "स्वीटलेक"
+
+#. data/junk.json: junk_sweetlake_bottled_water.name (junk or treasure from the World Lore)
+msgid "Sweetlake Bottled Water"
+msgstr "स्वीटलेक बोतलबंद पानी"
 
 #. data/fight_modes.json: weed_cut.hint
 msgid "Swipe across a weed strand to cut it. Cut the last one when the swing will drop the fish into the net."
@@ -4519,6 +4722,10 @@ msgstr "इसके सिर की जेली बैंगनी चमक�
 msgid "The kind of water to fish in. Each one has its own fish."
 msgstr "किस तरह के पानी में मछली पकड़नी है। हर एक की अपनी मछलियाँ हैं।"
 
+#. data/junk.json: junk_white_coral.lore (a line about it)
+msgid "The kind used for white ink. Found near Cruroland."
+msgstr "वह क़िस्म जिससे सफ़ेद स्याही बनती है। क्रूरोलैंड के पास मिलती है।"
+
 msgid "The kingdom's Shared Boat: the plain fare. There are no inns out at sea."
 msgstr "राज्य की साझा नाव: सामान्य किराया। समंदर में कोई सराय नहीं।"
 
@@ -4601,6 +4808,10 @@ msgstr "किनारा ख़ाली है। व्हाइट रा�
 #. data/inns.json: names.Wingarest.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Sleepy Jona's beds"
 msgstr "स्लीपी जोना के बिस्तर"
+
+#. data/junk.json: junk_sweetlake_bottled_water.lore (a line about it)
+msgid "The snake oil salesman's water, still sealed. Never worth its price."
+msgstr "ठग का पानी, अब भी सीलबंद। कभी अपनी क़ीमत के लायक़ नहीं था।"
 
 msgid "The soundtrack"
 msgstr "साउंडट्रैक"
@@ -4694,6 +4905,9 @@ msgstr "वापस छोड़ें"
 msgid "Throw them a fish"
 msgstr "उन्हें एक मछली फेंकें"
 
+msgid "Throw them back"
+msgstr "सब वापस छोड़ दो"
+
 msgid "Thumbs"
 msgstr "अंगूठे"
 
@@ -4786,6 +5000,9 @@ msgstr "बहुत धीमे! तेज़ होने के लिए �
 msgid "Too tired! It slipped off"
 msgstr "बहुत थका! मछली फिसल गई"
 
+msgid "Toss it"
+msgstr "फेंक दो"
+
 msgid "Trace the knot"
 msgstr "गाँठ पर चलें"
 
@@ -4835,6 +5052,10 @@ msgstr "उलटी दिशा में जा रहे यात्री 
 #. data/road_events.json: merchants_camp.title (an event on the road; kid friendly, plain words)
 msgid "Travelling merchants"
 msgstr "घुमंतू व्यापारी"
+
+#, c-format
+msgid "Treasure! %s"
+msgstr "ख़ज़ाना! %s"
 
 #. data/places.json: Triangle.name
 msgid "Triangle"
@@ -5056,6 +5277,10 @@ msgstr "मे’रा’स्टी’न’कहाँ’…"
 msgid "While Sinoi owes Forway, Forway takes %d%% of everything he sells, and it pays off the loan. The bar shows how much is paid. With something on the counter, the green part is what selling it would pay off."
 msgstr "जब तक सिनोई पर फ़ॉरवे का कर्ज़ है, फ़ॉरवे उसकी हर बिक्री का %d%% लेता है, और उससे कर्ज़ चुकता है। पट्टी दिखाती है कितना चुक गया। काउंटर पर कुछ हो तो हरा हिस्सा बताता है कि उसे बेचने से कितना चुकेगा।"
 
+#. data/junk.json: junk_white_coral.name (junk or treasure from the World Lore)
+msgid "White Coral"
+msgstr "सफ़ेद मूंगा"
+
 msgid "White Roundie"
 msgstr "व्हाइट राउंडी"
 
@@ -5115,6 +5340,10 @@ msgstr "विंगा डाक: सूदख़ोर ना कहता ह
 msgid "Winga mail: the loan shark says yes"
 msgstr "विंगा डाक: सूदख़ोर हाँ कहता है"
 
+#. data/junk.json: junk_winga_writing_feather.name (junk or treasure from the World Lore)
+msgid "Winga Writing Feather"
+msgstr "विंगा की लिखने वाली पंख"
+
 #. data/places.json: Wingarest.name
 msgid "Wingarest"
 msgstr "विंगारेस्ट"
@@ -5154,6 +5383,9 @@ msgstr "दुनिया का नक्शा"
 #, c-format
 msgid "Worth about %s"
 msgstr "क़ीमत लगभग %s"
+
+msgid "Worth nothing."
+msgstr "कोई क़ीमत नहीं।"
 
 #. data/sinoi_lines.json: Sinoi mumbles (big). It means: Worth more than a single ball. (He said 'I'm not paying a single ball' the same way in Vol. 2.) Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Wor’mor’n’a’sin’bal’"

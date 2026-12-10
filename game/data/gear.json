@@ -13,6 +13,10 @@
 		"Every market sells all of them, as often as he likes; one he doesn't want can go back on the camp stall for half its price.",
 		"The idea came from a friend of Deovandski's while playtesting in a bar.",
 		"Names, sizes and numbers are Claude's first guess.",
+		"'nets' (issue #349; Deovandski, 2026-12-06: \"Also add a net option. Will be same minigames, but it's a way to catch more fish, but usually less quality, more at the same time and more thrash too. In a way making the user play more of the 'backpack minigame' rather than the fishing game. The net will have the same quality system which will improve odds etc.\"): made with the same balls as the rods.",
+		"With a net in the backpack, a trip from a boat (a spot whose 'boat' isn't the shore, spots.json; Deovandski: boats only) can cast the net instead of the rod: the same fight, and winning it hauls 'haul' (from, to) catches at once.",
+		"A net hauls light and medium fish only and never a Hash fish (Deovandski), adds 'quality' to each catch's quality roll (net fish are lower quality; a better net less so), and brings up 'junk' times the usual junk.",
+		"While the net is out, energy drains twice as fast (Deovandski: two energy bars a cast, double a rod's; on 2026-12-10, since energy follows the Time Keeper: energy drains twice as fast). Like rods and reels, a new net replaces the old one. Prices, hauls, quality and junk are Claude's first guess.",
 		"'legend' (issue #269; Deovandski, 2026-12-04: \"Only the top rod/tackle can handle those legends\") marks the rod that can land a legend fish (fish.json rules.legend): the heavy sapphire rod, the top one."
 	],
 	"weights": [
@@ -273,6 +277,12 @@
 			],
 			"pearls": 250
 		}
+	],
+	"nets": [
+		{"id": "net_pearl", "name": "Pearl net", "ball": "pearl", "haul": [2, 3], "quality": -0.6, "junk": 2.0, "shape": ["XX", "XX"], "pearls": 150},
+		{"id": "net_amethyst", "name": "Amethyst net", "ball": "amethyst", "haul": [2, 4], "quality": -0.4, "junk": 1.6, "shape": ["XX", "XX"], "pearls": 450},
+		{"id": "net_aquamarine", "name": "Aquamarine net", "ball": "aquamarine", "haul": [3, 4], "quality": -0.25, "junk": 1.3, "shape": ["XX", "XX"], "pearls": 1200},
+		{"id": "net_sapphire", "name": "Sapphire net", "ball": "sapphire", "haul": [3, 5], "quality": -0.1, "junk": 1.0, "shape": ["XX", "XX"], "pearls": 3000}
 	],
 	"camps": [
 		{

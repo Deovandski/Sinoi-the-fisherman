@@ -248,6 +248,13 @@ static func dawn(save: Dictionary) -> String:
 	return outcome
 
 
+## Can a net haul `fish` (issue #349; Deovandski): light and medium fish
+## only, never a Hash fish (their bounties need proof of a fight), never a
+## legend.
+static func net_can_haul(fish: Dictionary) -> bool:
+	return not fish.has("hash_of") and not FishCatalog.is_legend(fish) and Gear.weight_rank(Gear.fish_weight(fish)) <= 1
+
+
 ## What a catch is worth (before the market's price, issue #60): its rolled
 ## pearls, more at night.
 static func catch_value(reward: Dictionary, night: bool) -> int:

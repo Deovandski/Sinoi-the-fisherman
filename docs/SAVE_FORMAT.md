@@ -18,12 +18,12 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 - **Heading from alpha into beta:** prepare to **lock the save format for 1.0**: review every key, remove placeholders and write the final version of this page.
 - **From 1.0 on:** the format is locked; changes must be additive and always migrate (`_migrate()` comes back then, with tests from the 1.0 format on).
 
-## Version 48 (current)
+## Version 49 (current)
 
 ```json
 {
   "format": "sinoi-save",
-  "version": 48,
+  "version": 49,
   "game_version": "0.2",
   "created_at": "2026-11-08T13:00:00",
   "updated_at": "2026-11-08T13:05:12",
@@ -137,7 +137,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | `play.offer_rolled` | string | The town and day the tavern's offer was last rolled (`"Sanbi|11"`), so it's rolled once a day. |
 | `play.egua` | object | Sinoi's Egua (issue #279, `data/eguas.json`; `{}` when none): `kind`, `child` or `adult`. It cuts every fare, adds its saddlebag tabs to the backpack (child 1, adult 2; issue #307), makes trouble on the road rarer, and costs a pearl each night. Markets sell and buy them back. |
 | `play.bag` | string | The backpack Sinoi has: an id from `bags` in `data/backpack.json` (`woven`, `canvas`, `leather`, `oilskin`, `voyager`). `""` or an unknown id means the first, `woven` (one tab). Markets sell the ones with more tabs. Issues #192, #307. |
-| `play.backpack` | object | The play backpack, as `playtest.backpack`, in tabs (issue #307): `page` is a tab's rows (4), and `size` is a tab's 7 columns by 4 rows per tab, the bag's tabs plus the Egua's saddlebag tabs, stacked (`y` 0-3 is the first tab, 4-7 the second…); a piece always sits inside one tab; each piece also keeps its catch in `data`: `fish`, `quality`, `size_cm`, `value` (pearls before the market's price), `night`, `place`, `caught_at`. A piece's `item` can also be gear from `data/gear.json` (`rod_…`, `reel_…`, `tackle_…`, `camp_…`, no `data`): what Sinoi carries is what he fishes with, one rod, at most one reel, each tackle once (issue #45); camps (issue #279) can be carried more than once. A new game's backpack starts with the starter rod (`rod_light_pearl`); a save with no rod fishes with it. A young fish's piece is `<fish id>_young` (half the adult's cells) and its `data` has `"young": true`; a legend's is `<fish id>_legend` (a row more) with `"legend": true` (issue #269, since version 41). |
+| `play.backpack` | object | The play backpack, as `playtest.backpack`, in tabs (issue #307): `page` is a tab's rows (4), and `size` is a tab's 7 columns by 4 rows per tab, the bag's tabs plus the Egua's saddlebag tabs, stacked (`y` 0-3 is the first tab, 4-7 the second…); a piece always sits inside one tab; each piece also keeps its catch in `data`: `fish`, `quality`, `size_cm`, `value` (pearls before the market's price), `night`, `place`, `caught_at`. A piece's `item` can also be gear from `data/gear.json` (`rod_…`, `reel_…`, `tackle_…`, `camp_…`, no `data`): what Sinoi carries is what he fishes with, one rod, at most one reel, each tackle once (issue #45); camps (issue #279) can be carried more than once. A new game's backpack starts with the starter rod (`rod_light_pearl`); a save with no rod fishes with it. A young fish's piece is `<fish id>_young` (half the adult's cells) and its `data` has `"young": true`; a legend's is `<fish id>_legend` (a row more) with `"legend": true` (issue #269, since version 41). Junk and treasure from the water (issue #349, since version 49) are pieces too: `item` is an id from `data/junk.json` (`junk_old_boot`), and `data` has `fish` (the same id), `"junk": true`, `value` (its worth, rolled when landed; 0 means nobody buys it), `place` and `caught_at`, no quality or size. A net (`net_…`, issue #349) is gear, at most one. |
 | `play.steen` | object | Sinoi's Steen habit (issue #435, since version 43; `data/steen.json`): `sticks` (the bundles he carries, a day each; a new game starts with 5) and `without` (days since he last chewed: 0 when he chewed this morning). Every night he chews one if he has one, else `without` grows; it picks the stage (calm, out of Steen, itchy, craving, withdrawn). Missing means a fresh habit. |
 | `play.zones` | object | The ocean zone he picked last at each city (issue #432): place id → water id (`waters.json`), where *Go fishing* goes until he picks another on the boat chart. Missing means each city's first zone. |
 | `play.tab_colors` | array | The colour of each backpack tab, in order (issue #307): an index into the tab palette (`BackpackView.TAB_COLOURS`, 0-7), or -1 for the plain one. Missing entries are plain. Painted from the tab bar. |
@@ -214,6 +214,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | 46 | `play` gains `zones` (the ocean zone picked last at each city) and `play.trip` gains `water` (the zone he sailed to; issue #432). Missing means each city's first zone. |
 | 47 | `play` gains `clock` (the Time Keeper's time of day) and `bar_used` (seconds used of the energy bar in use); full energy goes from 10 to 8 (issue #467). Missing means sunrise and a fresh bar. |
 | 48 | `play` gains `bank`: balls stored with Forway, what he asked to take out, and the stranger's blood contracts (issue #270). Missing means nothing stored. |
+| 49 | `play.backpack` can hold junk and treasure (`junk_…` items with `"junk": true` in their `data`) and a net (`net_…`); issue #349. |
 
 ## Import rules
 

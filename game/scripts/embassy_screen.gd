@@ -162,6 +162,29 @@ func _build() -> void:
 		_box.add_child(panel)
 	_box.add_child(_label(tr("New bounties every day, and every embassy posts its own."), 7, Color("5a6988")))
 
+	# Cleaning up the waters (issue #349; Deovandski: "junk bounties (an
+	# embassy or market pays for cleaning up junk)").
+	_box.add_child(_label(tr("Clean up the waters"), 9, Color("63c74d")))
+	var left := Junk.cleanup_left(_save, _place)
+	var each := int(Junk.cleanup().get("pearls", 2))
+	var line := Money.text(tr("Forway pays %s for each piece of junk you bring in.") + " " + (tr_n("%d more today.", "%d more today.", left) % left), [each], 7, Color("c0cbdc"))
+	line.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	_box.add_child(line)
+	var junk := Junk.pieces(_bag).size()
+	if left > 0 and junk > 0:
+		_box.add_child(UiParts.button(tr_n("Hand in a piece of junk (%d in your backpack)", "Hand in a piece of junk (%d in your backpack)", junk) % junk, _hand_in_junk, 8))
+	elif left > 0:
+		_box.add_child(_label(tr("No junk in your backpack."), 7, Color("5a6988")))
+
+
+func _hand_in_junk() -> void:
+	if Junk.hand_in(_save, _bag, _place) < 0:
+		return
+	_save.play.backpack = _bag.to_dict()
+	get_node("/root/SaveManager").save_local()
+	Sound.play("coin")
+	_build()
+
 
 ## Storing balls with Forway, and the stranger's blood contracts (issue #270).
 func _banking() -> void:

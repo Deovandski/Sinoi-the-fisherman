@@ -84,6 +84,8 @@ static func tab_of(item: String) -> String:
 			return "tackle"
 		"camp":
 			return "camps"
+		"net":   # on the tackle stall (issue #349)
+			return "tackle"
 	return "fish"
 
 
@@ -265,6 +267,8 @@ func move_up(piece: Dictionary, tab: String, cell := Vector2i(-1, -1), rot := -1
 	if tab != "fish":
 		return TranslationServer.translate("Fish go to the fish buyer")
 	var fish := str(piece.get("data", {}).get("fish", item))
+	if Junk.is_junk(fish) and not Market.buys_piece(place, piece.get("data", {})):
+		return TranslationServer.translate("Nobody buys that: toss it")
 	if not Market.buys(place, fish):
 		return TranslationServer.translate("This market doesn't buy Hash fish")
 	if carry(mine, piece, stalls.fish, cell, rot).is_empty():
@@ -319,7 +323,7 @@ func move_down(piece: Dictionary, tab: String, cell := Vector2i(-1, -1), rot := 
 	var price := gear_price(item)
 	var kind := Gear.kind_of(item)
 	var old := {}
-	if kind == "rod" or kind == "reel":
+	if kind == "rod" or kind == "reel" or kind == "net":
 		for p in mine.pieces.duplicate():   # another one picked today goes back first
 			if p.get("for_sale", false) and Gear.kind_of(str(p.item)) == kind:
 				var why := _return_gear(p)

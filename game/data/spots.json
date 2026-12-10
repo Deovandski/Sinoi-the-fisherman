@@ -4,7 +4,8 @@
 		"Each spot is a background, 180 x 400 in layers, from the #HusbandOutWorld world map; 'art' is the path without '_<layer>.png' (tools/mock_art.py draws the placeholders).",
 		"'boat' is how Sinoi fishes there: from the shore, or one of the boats, which he buys as he earns more.",
 		"'regions' lists the fish regions (fish.json) shown at this spot in the test screens, until issue #29 decides which fish live where.",
-		"Names go through tr()."
+		"Names go through tr().",
+		"End Lake (issue #349; World Lore, City.md › Forway › End Lake, a.k.a. the Shitter: the man-made lake south of Forway where its sewage is dumped; Deovandski: \"YES! Add it!\"): fished from the bank. Until it has art of its own it borrows Deltacross's banks, tinted ('tint', a colour the scene is multiplied by). 'junk' is how likely a bite is junk there (junk.json; nearly everything) and 'treasure' the share of that which is treasure (Claude's first guess)."
 	],
 	"default": "sanbi_docks",
 	"boats": [
@@ -18,6 +19,7 @@
 		{"id": "deltacross", "name": "Deltacross", "art": "res://assets/placeholder/spots/deltacross/bg_deltacross", "boat": "shore", "regions": ["Deltacross", "Sanbi swamps"]},
 		{"id": "flatland_lake", "name": "Lukewarm Lake", "art": "res://assets/placeholder/spots/flatland_lake/bg_flatland_lake", "boat": "rowboat", "regions": []},
 		{"id": "sanbi_bay", "name": "Sanbi bay", "art": "res://assets/placeholder/spots/sanbi_bay/bg_sanbi_bay", "boat": "skiff", "regions": ["Fostwater"]},
-		{"id": "endlessfog", "name": "Endlessfog", "art": "res://assets/placeholder/spots/endlessfog/bg_endlessfog", "boat": "sanbi_boat", "regions": []}
+		{"id": "endlessfog", "name": "Endlessfog", "art": "res://assets/placeholder/spots/endlessfog/bg_endlessfog", "boat": "sanbi_boat", "regions": []},
+		{"id": "end_lake", "name": "End Lake", "art": "res://assets/placeholder/spots/deltacross/bg_deltacross", "boat": "shore", "regions": [], "tint": "b8c27a", "junk": 0.9, "treasure": 0.15}
 	]
 }

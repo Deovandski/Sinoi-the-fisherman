@@ -69,6 +69,7 @@ var _sinoi: Sheet
 var _rod: Sheet
 var _bobber: Sheet
 var _sky_top := Color("124e89")
+var _tint := Color.WHITE   # spots.json "tint": the land and water, not the sky
 
 var _tag := "idle"
 var _tag_time := 0.0
@@ -124,6 +125,8 @@ func set_spot(id: String) -> void:
 	_info = _read_json(Art.find(art + ".json"))
 	if _layers.has("sky"):
 		_sky_top = (_layers.sky as Texture2D).get_image().get_pixel(0, 0)
+	# A spot borrowing another's art can be tinted (End Lake, issue #349).
+	_tint = Color(str(s.get("tint", "ffffff")))
 	_boat.clear()
 	var b := SpotCatalog.boat(str(s.get("boat", "shore")))
 	var boat_art := str(b.get("art", ""))
@@ -321,14 +324,14 @@ func _draw() -> void:
 	draw_rect(Rect2(0, 0, size.x, maxf(y0, 0.0) + 1.0), _sky_top)
 	_tiled(_layers.get("sky"), x0, y0, 0.0)
 	_tiled(_layers.get("clouds"), x0, y0, fposmod(_time * 2.5, width))
-	_tiled(_layers.get("far"), x0, y0, 0.0)
+	_tiled(_layers.get("far"), x0, y0, 0.0, _tint)
 	if _water != null:
 		var wf := _water.frame_at("loop", _time)
 		var x := x0 - ceilf(x0 / width) * width
 		while x < size.x:
-			_water.draw(self, wf, Vector2(x, y0))
+			_water.draw(self, wf, Vector2(x, y0), _tint)
 			x += width
-	_tiled(_layers.get("near"), x0, y0, 0.0)
+	_tiled(_layers.get("near"), x0, y0, 0.0, _tint)
 	# The boat (back), Sinoi and his rod, the line, the boat (front).
 	var stand_x := x0 + float(_info.get("stand_x", 36))
 	var feet_y := _stand_y()
@@ -361,7 +364,7 @@ func _draw() -> void:
 				draw_texture(_held_fish, (at + hold - _held_fish.get_size() / 2.0).round())
 	if not _boat.is_empty():
 		draw_texture(_boat.front, boat_at)
-	_tiled(_layers.get("fg"), x0, y0, 0.0)
+	_tiled(_layers.get("fg"), x0, y0, 0.0, _tint)
 	if _say != "" and _sinoi != null:
 		var anchor2: Dictionary = _sinoi.meta.get("anchor", {"x": 20, "y": 46})
 		_draw_bubble(Vector2(stand_x, feet_y - float(anchor2.y) + 12.0))
@@ -424,13 +427,13 @@ func _line_end(from: Vector2) -> Vector2:
 
 ## Draws a 180-wide layer across the whole width (tablets are wider), shifted
 ## right by `dx` (drifting clouds).
-func _tiled(tex: Texture2D, x0: float, y0: float, dx: float) -> void:
+func _tiled(tex: Texture2D, x0: float, y0: float, dx: float, tint := Color.WHITE) -> void:
 	if tex == null:
 		return
 	var w := float(tex.get_width())
 	var x := x0 + dx - ceilf((x0 + dx) / w) * w
 	while x < size.x:
-		draw_texture(tex, Vector2(x, y0))
+		draw_texture(tex, Vector2(x, y0), tint)
 		x += w
 
 

@@ -85,7 +85,8 @@ func _init() -> void:
 	var every_spot := true
 	for p in Travel.places():
 		for f in Travel.fishing(str(p.id)):
-			every_spot = every_spot and not Waters.water_at(str(p.id), str(f.kind)).is_empty()
+			# A spot with a name of its own isn't a water region (End Lake, issue #349).
+			every_spot = every_spot and (str(f.get("name", "")) != "" or not Waters.water_at(str(p.id), str(f.kind)).is_empty())
 	_check(every_spot, "every fishing spot names its water")
 	var near_hash := 0
 	var far_hash := 0

@@ -211,6 +211,8 @@ def piece() -> str:
                 # An ocean spot names every sea zone he can sail to (issue #432).
                 ids = [str(z.get("water", "")) for z in spot.get("zones", [])] or [str(spot.get("water", ""))]
                 regions = [waters().get(i, {}).get("name", "") for i in ids]
+                if spot.get("name"):   # a spot with its own name (End Lake, issue #349)
+                    regions = [spot["name"]]
                 out.append(f'        <dt>{_e(KINDS[spot["kind"]])}</dt>')
                 out.append("        <dd>")
                 for region in regions:
