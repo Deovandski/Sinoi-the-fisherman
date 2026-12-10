@@ -616,14 +616,16 @@ func _on_caught() -> void:
 	_stage.held = true
 	_scene.locked = true
 	var item := str(_catch.fish) + FishCatalog.age_suffix(_catch)   # a legend wears its crown
-	_scene.caught(FishCatalog.art(item, 16), int(_catch.quality) >= 2)
+	_scene.caught(FishCatalog.art(item, 16), int(_catch.quality) >= 2 or bool(_catch.get("shiny", false)))
 	var lines: Array = ["%s, %.1f cm" % [tr(reward.quality_name), reward.size_cm]]
+	if bool(_catch.get("shiny", false)):   # Fost Run's shiny version (issue #360)
+		lines.append(tr("A shiny one! Some markets pay more for its looks."))
 	if levels > 0:
 		lines.append(tr("+%d XP. Level up! Level %d") % [xp, int(Skills.progress(_save).level)])
 		Sound.play("coins")
 	else:
 		lines.append(tr("+%d XP") % xp)
-	_dialog.open(FishCatalog.art(item, 32), tr("Caught %s!") % FishCatalog.display_name(fish), lines + [
+	_dialog.open(FishCatalog.art(item, 32), tr("Caught %s!") % FishCatalog.display_name(FishCatalog.shiny(fish) if bool(_catch.get("shiny", false)) else fish), lines + [
 		Money.text(tr("Worth about %s"), [int(_catch.value)], 8, Color("c9dbe4")),
 	], [tr("Keep"), tr("Throw back")], _stage.position + _stage.box_rect().get_center())
 
@@ -690,6 +692,10 @@ func _land(fish: Dictionary, accuracy: float) -> Dictionary:
 	var legend := FishCatalog.is_legend(fish)
 	if legend:   # issue #269: a legend, bigger in everything
 		c["legend"] = true
+	# Fost Run's shiny version (issue #360): the same fish, a shinier look.
+	var shiny := _rng.randf() < Waters.shiny_chance(c.place, str(_trip.get("kind", "")), str(_trip.get("water", "")))
+	if shiny:
+		c["shiny"] = true
 	# The journal counts it now; its pearls come when it's sold (issue #60).
 	var entry := {"fish": c.fish, "pearls": 0, "quality": c.quality, "size_cm": c.size_cm, "streak": _streak, "caught_at": c.caught_at,
 		"day": int(_save.play.get("day", 1)), "place": c.place, "night": _night}
@@ -697,6 +703,8 @@ func _land(fish: Dictionary, accuracy: float) -> Dictionary:
 		entry["young"] = true
 	if legend:
 		entry["legend"] = true
+	if shiny:
+		entry["shiny"] = true
 	_save.catches.append(entry)
 	Journal.record(_save.journal, entry)
 	# Achievements (issue #136): the catch, its kind, day or night.

@@ -76,6 +76,8 @@ func _ready() -> void:
 	for r in RoadNights.all():
 		var road := "%s–%s" % [tr(str(Travel.place(str(r.from)).get("name", r.from))), tr(str(Travel.place(str(r.to)).get("name", r.to)))]
 		var text := tr("%s, circle %d: %s") % [road, int(r.k) + 1, tr(str(Inn.tier(str(r.tier)).name))]
+		if str(r.name) != "":   # named in the World Lore (issue #360)
+			text += " · " + tr(str(r.name))
 		if r.main:
 			text += " · " + tr("main road")
 		var at: Dictionary = r

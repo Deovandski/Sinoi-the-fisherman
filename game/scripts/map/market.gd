@@ -104,7 +104,24 @@ static func price(catch_data: Dictionary, place: String, day: int, barter := 1.0
 			return 0
 		var extra := float(config().get("hash", {}).get("extra", 1.6))
 		return maxi(1, roundi(value * extra * swing(day, place, fish) * barter))
-	return maxi(1, roundi(value * factor(place, fish) * swing(day, place, fish) * barter))
+	return maxi(1, roundi(value * factor(place, fish) * swing(day, place, fish) * barter * shiny_factor(catch_data, place)))
+
+
+## What a market pays for a shiny fish's looks, times its usual price (issue
+## #360): markets.json "shiny" by place (Forway and Gandew 2, Freeish 1.5); 1
+## anywhere else or for a plain fish.
+static func shiny_factor(catch_data: Dictionary, place: String) -> float:
+	return looks_factor(place) if bool(catch_data.get("shiny", false)) else 1.0
+
+
+## What `place` pays for a shiny fish, times its usual price (1: no more).
+static func looks_factor(place: String) -> float:
+	return float(config().get("shiny", {}).get(place, 1.0))
+
+
+## True if this market pays more for shiny fish (issue #360).
+static func likes_shiny(place: String) -> bool:
+	return looks_factor(place) > 1.0
 
 
 ## What a catch sells for at `place` today, with Sinoi's Bartering and his

@@ -307,6 +307,12 @@ msgstr "Par point, le flair pour savoir où et quand mord un poisson de plus, et
 msgid "A shark loan is long overdue and the danger is high: each night the sharks may threaten Itanema."
 msgstr "Un prêt d’usurier est en retard depuis longtemps et le danger est élevé : chaque nuit, les usuriers peuvent menacer Itanema."
 
+msgid "A shiny one from Fost Run: the same fish, but some markets pay more for its looks, and Cruros like it less."
+msgstr "Un brillant du Fost Run : le même poisson, mais certains marchés paient plus pour son allure, et les Cruros l’aiment moins."
+
+msgid "A shiny one! Some markets pay more for its looks."
+msgstr "Un brillant ! Certains marchés paient plus pour son allure."
+
 #. data/fish.json: dock_sanbi.description
 msgid "A small, plain offshoot of the Sanbi that lives off the docks: the same big lips and eyes, half the fight, and hardly worth selling."
 msgstr "Un petit cousin tout simple du Sanbi qui vit près des quais : les mêmes grosses lèvres et les mêmes yeux, deux fois moins de combat, et il ne vaut presque rien."
@@ -453,6 +459,10 @@ msgstr "Tous les poissons"
 
 msgid "All hearts"
 msgstr "Tous les cœurs"
+
+#. data/inns.json: names.Old Fuhrair.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "All In Inn"
+msgstr "All In Inn"
 
 msgid "Almost"
 msgstr "Presque"
@@ -650,6 +660,10 @@ msgstr "Des bandits sortent des ruines d'Aldemeri. Ils veulent le matériel de p
 msgid "Bandits in blue hats ask for a \"donation\". They'd rather take your balls than fight."
 msgstr "Des bandits en chapeau bleu demandent un « don ». Ils préfèrent prendre tes balles que se battre."
 
+#. data/inns.json: road.names Forway-Deltacross (a road inn's name: write it by sound, as the glossary spells names)
+msgid "Banhia Traveler's Inn"
+msgstr "Banhia Traveler's Inn"
+
 msgid "Barter with a Cruro"
 msgstr "Troquer avec un Cruro"
 
@@ -699,9 +713,25 @@ msgstr "Plus gros, plus tacheté et bien plus furieux que n'importe quel thon de
 msgid "Biggest: %.1f cm (%s)"
 msgstr "Le plus gros : %.1f cm (%s)"
 
+#. data/inns.json: names.SweetLake.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "Black Mead Inn"
+msgstr "Black Mead Inn"
+
+#. data/inns.json: road.names Forway-Deltacross (a road inn's name: write it by sound, as the glossary spells names)
+msgid "Blocked Road Inn"
+msgstr "Blocked Road Inn"
+
 #. data/places.json: Blood.name
 msgid "Blood"
 msgstr "Blood"
+
+#. data/inns.json: names.Flatland.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "Boiling Ramen Inn"
+msgstr "Boiling Ramen Inn"
+
+#. data/inns.json: names.Blood.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "Bone Meal Inn"
+msgstr "Bone Meal Inn"
 
 msgid "Bonk!"
 msgstr "Bonk !"
@@ -723,6 +753,10 @@ msgstr "Emprunter ce qui manque : %s"
 msgid "Both squares!"
 msgstr "Les deux carrés !"
 
+#. data/inns.json: names.Gandew.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+msgid "Both Tusks Hotel"
+msgstr "Both Tusks Hotel"
+
 #. data/achievements.json: bounty_paid.name
 msgid "Bounty Paid"
 msgstr "Prime encaissée"
@@ -732,6 +766,10 @@ msgstr "Cassé"
 
 msgid "Bring one"
 msgstr "Apportes-en un"
+
+#. data/inns.json: names.Sanbi.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "Broken Beak Hotel"
+msgstr "Broken Beak Hotel"
 
 #. data/inns.json: names.Forway.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Broken Knuckle"
@@ -753,6 +791,10 @@ msgstr "Boum !"
 
 msgid "Bunk"
 msgstr "Couchette"
+
+#. data/inns.json: names.Aldemeri.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Burnt Barn Too Inn"
+msgstr "Burnt Barn Too Inn"
 
 #, c-format
 msgid "But the debt went up by %s."
@@ -813,6 +855,10 @@ msgstr "Lancer dans le banc !"
 #. data/fight_modes.json: cast_length.name
 msgid "Cast Length"
 msgstr "Longueur de lancer"
+
+#. data/inns.json: names.Bahyum.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Castle Mood Hostel"
+msgstr "Castle Mood Hostel"
 
 #. data/achievements.json: trophy_wall.about
 msgid "Catch 10 Hash fish."
@@ -934,6 +980,10 @@ msgstr "Il était moins une"
 #, c-format
 msgid "Closed: it's Forrday, the rest day. The embassy opens again tomorrow: %s"
 msgstr "Fermée : c'est Forrday, le jour de repos. L'ambassade rouvre demain : %s"
+
+#. data/inns.json: names.Endlessboil.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Cloud Maker Camp"
+msgstr "Cloud Maker Camp"
 
 #. data/weather.json: weather cloudy
 msgid "Cloudy"
@@ -1236,6 +1286,12 @@ msgstr[0] "%d section"
 msgstr[1] "%d sections"
 
 #, c-format
+msgid "%d shiny one caught in Fost Run."
+msgid_plural "%d shiny ones caught in Fost Run."
+msgstr[0] "%d brillant pêché dans le Fost Run."
+msgstr[1] "%d brillants pêchés dans le Fost Run."
+
+#, c-format
 msgid "%d skill point to spend"
 msgid_plural "%d skill points to spend"
 msgstr[0] "%d point de compétence à dépenser"
@@ -1264,12 +1320,20 @@ msgid "%d%% a day"
 msgstr "%d%% par jour"
 
 #, c-format
+msgid "+%d%% here for its looks"
+msgstr "+%d%% ici pour son allure"
+
+#, c-format
 msgid "+%d%% market prices"
 msgstr "+%d%% sur les prix du marché"
 
 #, c-format
 msgid "%d/%d cells, about"
 msgstr "%d/%d cases, environ"
+
+#. data/inns.json: names.Endlessfog.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Damp Blanket Hostel"
+msgstr "Damp Blanket Hostel"
 
 msgid "Danger sense"
 msgstr "Sens du danger"
@@ -1444,6 +1508,10 @@ msgstr "Glisse le poisson dans le sac, ou relâche-le."
 msgid "%drd"
 msgstr "%d"
 
+#. data/inns.json: names.Sundeath.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+msgid "Drenched in Perfume Hotel"
+msgstr "Drenched in Perfume Hotel"
+
 #. data/roundies.json: cocona_shell.about
 msgid "Drinks in the cities come in these; when you're done, you let it float away downstream."
 msgstr "En ville, les boissons sont servies là-dedans ; quand tu as fini, tu la laisses filer au fil de l'eau."
@@ -1453,6 +1521,10 @@ msgstr "Lâché !"
 
 msgid "Drumroll! Tap fast!"
 msgstr "Roulement de tambour ! Tape vite !"
+
+#. data/inns.json: road.names Freeish-Deltacross (a road inn's name: write it by sound, as the glossary spells names)
+msgid "Dry Wagon Inn"
+msgstr "Dry Wagon Inn"
 
 #, c-format
 msgid "%dst"
@@ -1518,6 +1590,10 @@ msgstr "Ambassade"
 
 msgid "Empty"
 msgstr "Vider"
+
+#. data/inns.json: names.Tolerideme.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+msgid "Empty Glass Hotel"
+msgstr "Empty Glass Hotel"
 
 #. data/junk.json: junk_empty_nari_gel_vial.name (junk or treasure from the World Lore)
 msgid "Empty Nari Gel Vial"
@@ -1599,6 +1675,10 @@ msgstr[1] "Fake Skin le cache encore %d nuits."
 #. data/calendar.json: season
 msgid "Fall"
 msgstr "Automne"
+
+#. data/inns.json: names.Tastyleaf.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Fallen Leaf Hostel"
+msgstr "Fallen Leaf Hostel"
 
 #. data/road_events.json: falling_greenbread.title (an event on the road; kid friendly, plain words)
 msgid "Falling Greenbread"
@@ -1684,6 +1764,10 @@ msgstr "Première prise : %s"
 msgid "First Sale"
 msgstr "Première vente"
 
+#. data/inns.json: road.names Forway-Flatland (a road inn's name: write it by sound, as the glossary spells names)
+msgid "First Steam Inn"
+msgstr "First Steam Inn"
+
 #. data/achievements.json: first_week.name
 msgid "First Week"
 msgstr "Première semaine"
@@ -1699,6 +1783,10 @@ msgstr "Jeux de pêche : essayer les modes"
 
 msgid "Fish go to the fish buyer"
 msgstr "Les poissons vont au poissonnier"
+
+#. data/inns.json: names.Sanbi.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Fish Gut Hostel"
+msgstr "Fish Gut Hostel"
 
 msgid "Fish on"
 msgstr "On continue"
@@ -1733,6 +1821,10 @@ msgstr "L’pois’sons’dorm’aussi’"
 msgid "Five tabs, the most a fisher can carry."
 msgstr "Cinq onglets, le maximum qu’un pêcheur puisse porter."
 
+#. data/inns.json: names.Tolerideme.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Fixed Price Hostel"
+msgstr "Fixed Price Hostel"
+
 #. data/places.json: Flatland.name
 msgid "Flatland"
 msgstr "Flatland"
@@ -1743,6 +1835,10 @@ msgstr "Hop !"
 #. data/weather.json: weather fog
 msgid "Fog"
 msgstr "Brouillard"
+
+#. data/inns.json: names.Endlessfog.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+msgid "Fogged Window Hotel"
+msgstr "Fogged Window Hotel"
 
 #. data/waters.json: S7.name
 msgid "Fogwater"
@@ -1756,6 +1852,10 @@ msgstr "Suis le couloir"
 
 msgid "Follow the wake"
 msgstr "Suis le sillage"
+
+#. data/inns.json: names.Freeish.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "FoodShare Inn"
+msgstr "FoodShare Inn"
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Forrday"
@@ -1809,6 +1909,10 @@ msgstr "Avis de Forway : paie quelque chose d’ici %d jours, et avant de devoir
 #. data/junk.json: junk_soggy_forway_and_you.lore (a line about it)
 msgid "Forway's weekly journal, too soggy to read."
 msgstr "Le journal hebdomadaire de Forway, trop détrempé pour être lu."
+
+#. data/inns.json: names.Sundeath.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "Fost Eye Inn"
+msgstr "Fost Eye Inn"
 
 #. data/gear.json: camp_fost_pavilion.name
 msgid "Fost-lit pavilion"
@@ -1930,6 +2034,10 @@ msgstr "Obtiens toutes les sortes de babioles des White Roundies."
 msgid "Get the fish across the currents. Tap to hop forward a row, swipe left or right to sidestep, swipe down to hop back. Don't wait too long: the current pulls."
 msgstr "Fais traverser les courants au poisson. Touche pour sauter d'une rangée, glisse à gauche ou à droite pour t'écarter, glisse vers le bas pour reculer. N'attends pas trop : le courant tire."
 
+#. data/inns.json: names.Flatland.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Geyser Side Hostel"
+msgstr "Geyser Side Hostel"
+
 msgid "Gifts and treasures you've found. Tap one to add it to the sale."
 msgstr "Les cadeaux et trésors que tu as trouvés. Touches-en un pour l'ajouter à la vente."
 
@@ -1959,6 +2067,14 @@ msgstr "Leur donner un poisson pour qu'ils se dépêchent"
 #, c-format
 msgid "Give: %s"
 msgstr "Donner : %s"
+
+#. data/inns.json: road.names Sanbi-Waterfall (a road inn's name: write it by sound, as the glossary spells names)
+msgid "Glowing Harbor Inn"
+msgstr "Glowing Harbor Inn"
+
+#. data/inns.json: names.Tastyleaf.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+msgid "Glowing Tree Hotel"
+msgstr "Glowing Tree Hotel"
 
 msgid "Go fishing"
 msgstr "Aller pêcher"
@@ -2001,6 +2117,10 @@ msgstr "bon"
 msgid "Good ending"
 msgstr "Bonne fin"
 
+#. data/inns.json: names.Bahyum.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "Good Mood Inn"
+msgstr "Good Mood Inn"
+
 #. data/sinoi_lines.json: Sinoi mumbles (fish_more). It means: A good day for them. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Goo’day’fer’em’"
 msgstr "Bon’jour’pour’eux’"
@@ -2028,8 +2148,16 @@ msgstr "J’T’AI’EU’!"
 msgid "Great"
 msgstr "Très bon"
 
+#. data/inns.json: names.Blood.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+msgid "Great Hunter Hotel"
+msgstr "Great Hunter Hotel"
+
 msgid "Great shaking!"
 msgstr "Belle secousse !"
+
+#. data/inns.json: names.Freeish.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+msgid "Green Circle Hotel"
+msgstr "Green Circle Hotel"
 
 #, c-format
 msgid "Grill a %s"
@@ -2080,9 +2208,17 @@ msgstr "Ha’! Fer’ré’!"
 msgid "Half"
 msgstr "Moitié"
 
+#. data/inns.json: names.Freeish.sapphire (an inn's name: write it by sound, as the glossary spells names)
+msgid "Half Face Hotel"
+msgstr "Half Face Hotel"
+
 #. data/eguas.json: child.about (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Half the fare on every trip, and saddlebags: one more tab in the backpack."
 msgstr "Moitié prix sur chaque trajet, et des sacoches : un onglet de plus dans le sac."
+
+#. data/inns.json: names.Cruro.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Half-Cruro Guest Hut"
+msgstr "Half-Cruro Guest Hut"
 
 #. data/junk.json: junk_half_eaten_fish.name (junk or treasure from the World Lore)
 msgid "Half-eaten Fish"
@@ -2273,6 +2409,10 @@ msgstr "Frappe le tambour quand chaque note atteint le cercle : notes cyan sur l
 msgid "Hit!"
 msgstr "Touché !"
 
+#. data/inns.json: names.SweetLake.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+msgid "Hive View Hotel"
+msgstr "Hive View Hotel"
+
 #. data/achievements.json: sapphire_purse.about
 msgid "Hold a sapphire's worth: 5,000 pearls."
 msgstr "Possède la valeur d'un Sapphire : 5 000 Pearls."
@@ -2336,6 +2476,10 @@ msgstr "Import annulé."
 
 msgid "Import save"
 msgstr "Importer une sauvegarde"
+
+#, c-format
+msgid "In Fost Run, about 1 fish in %d is a shiny one."
+msgstr "Dans le Fost Run, environ 1 poisson sur %d est un brillant."
 
 #. data/water_map.json: S1.where
 msgid "In front of Sanbi, from Northpoint past Saltwater to Fastwater, and the inlet up to Fostwater."
@@ -2433,12 +2577,19 @@ msgstr "Itanema et les fins"
 msgid "Itchy"
 msgstr "Agité"
 
+msgid "Its Cruro dislikes shiny fish and would rather have Hash ones."
+msgstr "Le Cruro d’ici n’aime pas les poissons brillants et préfère les Hash."
+
 #. data/roundies.json: old_sigil.about
 msgid "Its logograms say it was made before 987 A.G. Some people collect these."
 msgstr "Ses logogrammes disent qu'il a été fait avant 987 A.G. Certains les collectionnent."
 
 msgid "Its market buys Hash fish, and pays extra."
 msgstr "Son marché achète les poissons Hash, et paie plus."
+
+#, c-format
+msgid "Its market pays %d%% more for shiny fish, for the looks."
+msgstr "Son marché paie %d%% de plus les poissons brillants, pour leur allure."
 
 #. data/fish.json: hash_bagnazu.lore
 msgid "Its meat smells rotten and metallic. Bring a piece back and the bounty board pays anyway."
@@ -2562,6 +2713,10 @@ msgstr "Sort jusqu'à"
 msgid "Language"
 msgstr "Langue"
 
+#. data/inns.json: names.Wingarest.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+msgid "Lazy Morning Hotel"
+msgstr "Lazy Morning Hotel"
+
 #. data/fight_modes.json: leap_hold.name
 msgid "Leap Run"
 msgstr "Course de saut"
@@ -2619,6 +2774,10 @@ msgstr "Niveau %d : un point de compétence à dépenser"
 msgid "Le’s’se’wha’bi’es’"
 msgstr "Voy’ons’c’qui’mord’"
 
+#. data/inns.json: names.Flatland.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+msgid "Life 'n' Oasis Resort"
+msgstr "Life 'n' Oasis Resort"
+
 #. data/gear.json: weights.light.name
 msgid "Light"
 msgstr "Légère"
@@ -2642,6 +2801,10 @@ msgstr "Canne légère Sapphire"
 #, c-format
 msgid "Likelier in: %s"
 msgstr "Plus fréquent en : %s"
+
+#. data/inns.json: names.Sanbi.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+msgid "Lime White Hotel"
+msgstr "Lime White Hotel"
 
 #. data/fight_modes.json: line_guard.name
 msgid "Line Guard"
@@ -2670,6 +2833,10 @@ msgstr "Usuriers : danger %s."
 msgid "Loans"
 msgstr "Prêts"
 
+#. data/inns.json: road.names Forway-Sanbi (a road inn's name: write it by sound, as the glossary spells names)
+msgid "Long Bridge Rest"
+msgstr "Long Bridge Rest"
+
 #. data/achievements.json: long_haul.name
 msgid "Long Haul"
 msgstr "Long voyage"
@@ -2677,6 +2844,10 @@ msgstr "Long voyage"
 #. data/inns.json: names.Waterfall.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Longing for Sun Hotel"
 msgstr "Longing for Sun Hotel"
+
+#. data/inns.json: names.Endlessfog.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "Lonllow Breadcake Inn"
+msgstr "Lonllow Breadcake Inn"
 
 #. data/junk.json: junk_loose_pearl.name (junk or treasure from the World Lore)
 msgid "Loose Pearl"
@@ -2902,6 +3073,10 @@ msgstr "Bouge ton doigt de haut en bas pour faire danser le leurre, d'un rythme 
 msgid "Moves every fish this market buys onto the crate."
 msgstr "Met dans la caisse chaque poisson que ce marché achète."
 
+#. data/inns.json: names.Wingarest.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Mud Hole Hostel"
+msgstr "Mud Hole Hostel"
+
 msgid "Music"
 msgstr "Musique"
 
@@ -2944,12 +3119,20 @@ msgstr "Filet"
 msgid "Net Sweep"
 msgstr "Coup d'épuisette"
 
+#. data/inns.json: names.Ganyrami.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+msgid "Never Robbed Hotel"
+msgstr "Never Robbed Hotel"
+
 #. data/sinoi_lines.json: Sinoi mumbles (fish_unknown). It means: Never seen that one. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Nev’seen’da’un’"
 msgstr "J’l’ai’jamais’vu’"
 
 msgid "New bounties every day, and every embassy posts its own."
 msgstr "De nouvelles primes chaque jour, et chaque ambassade a les siennes."
+
+#. data/inns.json: names.Ganyrami.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "New Name Inn"
+msgstr "New Name Inn"
 
 msgid "New version ready: tap to update"
 msgstr "Nouvelle version prête : touche pour mettre à jour"
@@ -2990,8 +3173,16 @@ msgstr "Pas de %s."
 msgid "No art here yet"
 msgstr "Pas encore d'illustration ici"
 
+#. data/inns.json: names.Ganyrami.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "No Badge Hostel"
+msgstr "No Badge Hostel"
+
 msgid "No demo for this mode yet"
 msgstr "Pas encore de démo pour ce mode"
+
+#. data/inns.json: names.Fuhrair.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "No Door Lodge"
+msgstr "No Door Lodge"
 
 msgid "No fish caught this month yet"
 msgstr "Aucun poisson pêché ce mois-ci"
@@ -3072,6 +3263,10 @@ msgstr "Y’en’a’pas’auj’d’hui’"
 #. data/fish.json: rewards.quality_names
 msgid "Normal"
 msgstr "Normal"
+
+#. data/inns.json: road.names Forway-Sanbi (a road inn's name: write it by sound, as the glossary spells names)
+msgid "North Light Inn"
+msgstr "North Light Inn"
 
 msgid "Not caught yet."
 msgstr "Pas encore pêché."
@@ -3221,6 +3416,10 @@ msgstr "En route vers %s"
 msgid "On the road: %s"
 msgstr "Sur la route : %s"
 
+#. data/inns.json: names.Tolerideme.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "On Time Inn"
+msgstr "On Time Inn"
+
 #, c-format
 msgid "One loan at a time, %d%% a day, signed in blood like every contract. Until it's paid, %d%% of everything you sell or hand in goes to Forway."
 msgstr "Un prêt à la fois, %d%% par jour, signé avec du sang comme tout contrat. Tant qu'il n'est pas remboursé, %d%% de tout ce que tu vends ou remets va à Forway."
@@ -3228,6 +3427,10 @@ msgstr "Un prêt à la fois, %d%% par jour, signé avec du sang comme tout contr
 #, c-format
 msgid "One loan in this region, %d%% a day, signed in blood. Nothing is taken from your sales: pay it all back here within %d days."
 msgstr "Un prêt par région, %d%% par jour, signé avec du sang. Rien n'est pris sur tes ventes : rembourse tout ici sous %d jours."
+
+#. data/inns.json: names.Hifuna.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "One Way Camp"
+msgstr "One Way Camp"
 
 msgid "Only a heavy sapphire rod can hold a legend."
 msgstr "Seule une canne lourde Sapphire tient un poisson légendaire."
@@ -3340,6 +3543,10 @@ msgstr "La caresser"
 #. data/gear.json: camp_patched_tent.name
 msgid "Patched tent"
 msgstr "Tente rapiécée"
+
+#. data/inns.json: names.Sundeath.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Pathway Hostel"
+msgstr "Pathway Hostel"
 
 #. data/calendar.json: month (a name: written by sound)
 msgid "Paulin"
@@ -3562,6 +3769,10 @@ msgstr "Prêt"
 
 msgid "Ready-made saves"
 msgstr "Sauvegardes prêtes"
+
+#. data/inns.json: names.Forway.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+msgid "Red Corner Hotel"
+msgstr "Red Corner Hotel"
 
 #. data/fight_modes.json: reef_slide.name
 msgid "Reef Slide"
@@ -3871,6 +4082,10 @@ msgstr "Sabala"
 msgid "Sail skiff"
 msgstr "Petit voilier"
 
+#. data/inns.json: names.Triangle.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "Same Hour Inn"
+msgstr "Same Hour Inn"
+
 #. data/fish.json: sanbi.name
 #. data/places.json: Sanbi.name
 msgid "Sanbi"
@@ -3910,6 +4125,10 @@ msgstr "Royaume de Sanbi"
 #. data/fish.json: hash_bagnazu.region
 msgid "Sanbi swamps"
 msgstr "Marais de Sanbi"
+
+#. data/inns.json: names.Gandew.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Sandal Rack Hostel"
+msgstr "Sandal Rack Hostel"
 
 #. data/road_events.json: sandstorm.title (an event on the road; kid friendly, plain words)
 msgid "Sandstorm"
@@ -4078,8 +4297,19 @@ msgstr "*tremble* …peux’pas’te’nir’la’canne’"
 msgid "Share"
 msgstr "Partager"
 
+#, c-format
+msgid "Shiny %s"
+msgstr "%s brillant"
+
+msgid "Shiny fish"
+msgstr "Poissons brillants"
+
 msgid "Shore"
 msgstr "Rivage"
+
+#. data/inns.json: road.names Forway-Flatland (a road inn's name: write it by sound, as the glossary spells names)
+msgid "Shore Cast Inn"
+msgstr "Shore Cast Inn"
 
 msgid "Short of pearls? A Forway embassy can lend you the rest."
 msgstr "Pas assez de Pearls ? Une ambassade de Forway peut te prêter le reste."
@@ -4356,6 +4586,10 @@ msgstr "Au sud et à l'est de Triangle."
 msgid "Spent Nari Stone"
 msgstr "Pierre nari épuisée"
 
+#. data/inns.json: names.Old Fuhrair.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+msgid "Spent Sapphire Hotel"
+msgstr "Spent Sapphire Hotel"
+
 msgid "Spin anticlockwise"
 msgstr "Tourne dans le sens antihoraire"
 
@@ -4438,6 +4672,10 @@ msgstr "STEEN’! UNE’BOUL’DE’STEEN’!"
 msgid "Steer through it!"
 msgstr "Naviguer à travers !"
 
+#. data/inns.json: names.SweetLake.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Sticky Floor Hostel"
+msgstr "Sticky Floor Hostel"
+
 msgid "Still ahead. More Fish sense lets Sinoi feel the weather further ahead."
 msgstr "C'est encore loin. Plus de flair laisse Sinoi sentir la météo plus loin."
 
@@ -4472,6 +4710,10 @@ msgstr "Déposé chez Forway : %s"
 #. data/weather.json: weather storm
 msgid "Storm"
 msgstr "Tempête"
+
+#. data/inns.json: names.Triangle.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+msgid "Storm-Proof Hotel"
+msgstr "Storm-Proof Hotel"
 
 #. data/waters.json: S11.name
 msgid "Stormwater"
@@ -4547,6 +4789,10 @@ msgstr "Le soleil se couche à %s."
 
 msgid "Support us"
 msgstr "Nous soutenir"
+
+#. data/inns.json: names.Cruro.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "Swamp Pearl Hut"
+msgstr "Swamp Pearl Hut"
 
 #. data/places.json: Cruro.water
 msgid "Swamp, channels"
@@ -4705,6 +4951,14 @@ msgstr "Les gros du Lukewarm Lake ont appris à manger des gens. À Freeish, on 
 msgid "The biggest backpack there is."
 msgstr "Le plus grand sac à dos qui existe."
 
+#. data/inns.json: names.Sanbi.sapphire (an inn's name: write it by sound, as the glossary spells names)
+msgid "The Biggest Catch"
+msgstr "The Biggest Catch"
+
+#. data/inns.json: names.Forway.sapphire (an inn's name: write it by sound, as the glossary spells names)
+msgid "The Black Bathtub"
+msgstr "The Black Bathtub"
+
 #. data/road_events.json: blue_wozens.title (an event on the road; kid friendly, plain words)
 msgid "The Blue Wozens"
 msgstr "Les Blue Wozens"
@@ -4722,6 +4976,10 @@ msgstr "La carte que Sinoi reçoit à chaque cercle : une auberge de route, un f
 
 msgid "The cast of A Husband Out of This World, bowing under the title"
 msgstr "Les personnages de A Husband Out of This World saluent sous le titre"
+
+#. data/inns.json: names.Tolerideme.sapphire (an inn's name: write it by sound, as the glossary spells names)
+msgid "The Corkscrew & Shovel"
+msgstr "The Corkscrew & Shovel"
 
 msgid "The crate is full: sell these first"
 msgstr "La caisse est pleine : vends d'abord ceux-ci"
@@ -4760,6 +5018,10 @@ msgstr "Le poisson file vers l'aval. Glisse à gauche ou à droite pour changer 
 #. data/fight_modes.json: wake_trail.hint
 msgid "The fish swims ahead and leaves a wake. Keep your finger inside the wake and follow it the way the fish went, before its tail fades under you."
 msgstr "Le poisson nage devant et laisse un sillage. Garde le doigt dans le sillage et suis-le par où le poisson est passé, avant que sa queue ne s'efface sous toi."
+
+#. data/inns.json: names.Deltacross.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "The Floating Egua Hotel"
+msgstr "The Floating Egua Hotel"
 
 msgid "The game's main menu: the A Husband Out of This World logo over a sunset sky, and the title Sinoi the Fisherman"
 msgstr "Le menu principal du jeu : le logo A Husband Out of This World sur un ciel de coucher de soleil, et le titre Sinoi the Fisherman"
@@ -4825,6 +5087,10 @@ msgstr "Le feu de camp des marchands (gratuit)"
 msgid "The merchants' offer"
 msgstr "L’offre des marchands"
 
+#. data/inns.json: names.Gandew.sapphire (an inn's name: write it by sound, as the glossary spells names)
+msgid "The Mountain Greeting"
+msgstr "The Mountain Greeting"
+
 msgid "The next heart has only just begun. Sell fish here to fill it."
 msgstr "Le prochain cœur vient tout juste de commencer. Vends du poisson ici pour le remplir."
 
@@ -4874,9 +5140,17 @@ msgstr "L’eau du charlatan, toujours scellée. Elle n’a jamais valu son prix
 msgid "The soundtrack"
 msgstr "La bande originale"
 
+#. data/inns.json: names.Forway.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "The Stamped Form Inn"
+msgstr "The Stamped Form Inn"
+
 #, c-format
 msgid "The stranger who borrowed %s never came back."
 msgstr "L’inconnu qui a emprunté %s n’est jamais revenu."
+
+#. data/inns.json: names.Deltacross.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+msgid "The Sunken Egua Hotel"
+msgstr "The Sunken Egua Hotel"
 
 msgid "The taking at night, then game over"
 msgstr "L’enlèvement de nuit, puis partie terminée"
@@ -4937,6 +5211,10 @@ msgstr "Un épais brouillard arrive, et le bateau avance au ralenti."
 msgid "Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better."
 msgstr "Des choses foncent sur Sinoi. Glisse le doigt à gauche et à droite pour les éviter. Plus longtemps sans choc, mieux c'est."
 
+#. data/inns.json: names.Triangle.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Third Corner Hostel"
+msgstr "Third Corner Hostel"
+
 msgid "This"
 msgstr "Celle-ci"
 
@@ -4981,6 +5259,10 @@ msgstr "Time Keeper"
 
 msgid "Time to fish."
 msgstr "C'est l'heure de pêcher."
+
+#. data/inns.json: road.names Tolerideme-Waterfall (a road inn's name: write it by sound, as the glossary spells names)
+msgid "To Bed Inn"
+msgstr "To Bed Inn"
 
 msgid "To the market"
 msgstr "Au marché"
@@ -5169,9 +5451,17 @@ msgstr "Dérive double"
 msgid "Two Crocus hide in the reeds, waiting for a snack."
 msgstr "Deux Crocus se cachent dans les roseaux, en attendant un en-cas."
 
+#. data/inns.json: names.Deltacross.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Two Pearl Hostel"
+msgstr "Two Pearl Hostel"
+
 #. data/backpack.json: bags.canvas.about
 msgid "Two tabs: room for 8 Sanbi."
 msgstr "Deux onglets : de la place pour 8 Sanbi."
+
+#. data/inns.json: names.Gandew.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "Two-Handed Bowl Inn"
+msgstr "Two-Handed Bowl Inn"
 
 #. data/sinoi_lines.json: Sinoi mumbles (lost). It means: Ugh, it slipped. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ugh’—slip’d’"
@@ -5265,6 +5555,10 @@ msgstr "Vagabond"
 
 msgid "Want a language added?"
 msgstr "Envie d'une autre langue ?"
+
+#. data/inns.json: names.Blood.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Warm Ash Hostel"
+msgstr "Warm Ash Hostel"
 
 #, c-format
 msgid "Water: %s"
@@ -5379,6 +5673,10 @@ msgstr "Des White Roundies nagent à côté du bateau. Ils échangent un trésor
 msgid "Whiteland Sea"
 msgstr "Whiteland Sea"
 
+#. data/inns.json: names.Tastyleaf.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "WhiteLeaf Hotel/Tavern"
+msgstr "WhiteLeaf Hotel/Tavern"
+
 #. data/sinoi_lines.json: Sinoi mumbles (big). It means: Whoa, a big one! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "WHOA’—bi’un’!"
 msgstr "OUAH’—un’gros’!"
@@ -5480,6 +5778,10 @@ msgstr "Faux"
 
 msgid "Wrong colour!"
 msgstr "Mauvaise couleur !"
+
+#. data/inns.json: names.Freeish.pearl (an inn's name: write it by sound, as the glossary spells names)
+msgid "Wrong Feet Hostel"
+msgstr "Wrong Feet Hostel"
 
 msgid "Wrong way!"
 msgstr "Mauvais sens !"

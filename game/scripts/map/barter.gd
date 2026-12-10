@@ -4,7 +4,8 @@ extends RefCounted
 ## a Cruro there writes a few offers in his journal each game day. Each wants
 ## some of one fish (any quality) and gives one thing worth a bit more:
 ## another fish, a White Roundie trinket or a Cruro treasure. A Hash fish
-## counts for less ("Not every Cruro wants to eat it"). Each offer can be
+## counts for less ("Not every Cruro wants to eat it"), and a shiny one even
+## less (issue #360: "Cruro dislike the shiny fish, preferring hash"). Each offer can be
 ## taken once a day. Treasures are kept with the trinkets (play.trinkets) and
 ## markets buy them.
 ##
@@ -111,7 +112,7 @@ static func _pick(weights: Dictionary, rng: RandomNumberGenerator) -> String:
 
 
 ## How much of the fish `offer` wants Sinoi has: a plain one counts 1, a Hash
-## one hash_counts.
+## one hash_counts, a shiny one shiny_counts (less: Cruros dislike them).
 static func have(bag: Backpack, offer: Dictionary) -> float:
 	var total := 0.0
 	for p in _payers(bag, offer):
@@ -180,6 +181,8 @@ static func _payers(bag: Backpack, offer: Dictionary) -> Array:
 static func _counts_as(piece: Dictionary) -> float:
 	var fish := str(piece.get("data", {}).get("fish", piece.item))
 	var n := float(config().get("hash_counts", 0.5)) if FishCatalog.entry(fish).has("hash_of") else 1.0
+	if bool(piece.get("data", {}).get("shiny", false)):   # Cruros dislike shiny fish, preferring Hash (issue #360)
+		n = float(config().get("shiny_counts", 0.25))
 	if bool(piece.get("data", {}).get("young", false)):   # a young fish counts half (issue #45)
 		n *= float(FishCatalog.rules().get("young", {}).get("scale", 0.5))
 	return n

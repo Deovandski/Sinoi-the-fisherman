@@ -80,6 +80,20 @@ Deovandski (2026-12-06, from watching his dad play the prototype): "add the opti
 
 ![End Lake, then a gold ring on the line; from a boat with a net: the Rod / Net switch, "Hauled in 3 catches!", and the pack with the haul in the hand.](img/2026-12-10-junk-and-net.png)
 
+### Shiny fish from Fost Run (built, [#360](https://github.com/Deovandski/Sinoi-the-fisherman/issues/360))
+
+Deovandski (2026-12-06, World Lore Q&A › World Map W4): "there is no Hash fish there at all. Also have fish there develop a shiner version of themselves. Sinoi game will need to account for. It's just a shinier texture but does not affect texture or meat. Some merchants and people like it more purely for the looks." The World Lore has it in Land.md › Water Regions.
+
+- **1 in 4** fish caught in Fost Run (Waterfall's river) is the shiny version (Deovandski, 2026-12-10; `waters.json` › `shiny`). Nowhere else.
+- **The same fish** in everything but its look: size, pearls, weight, backpack room and fight. A young one can be shiny too. Its piece is `<item>_shiny`, named "Shiny Sabala".
+- **The look is drawn in code,** like a legend's crown: every colour a third of the way to white (the dark outline stays), and a small sparkle at its top left. So the illustrator's fish get it too.
+- **Some markets pay more** (Deovandski picked "some markets pay more" over every market or none, then named them on 2026-12-10): Forway and Gandew pay double, Freeish 1.5 times (`markets.json` › `shiny`). Elsewhere it sells like any other.
+- **Cruros dislike them** (Deovandski, 2026-12-10: "Cruro dislike the shiny fish, preferring hash"): at Cruro's barter a shiny fish counts a quarter of a plain one, less than a Hash one's half, so it goes last when he pays (`barter.json` › `shiny_counts`).
+- **Where it shows:** the catch card ("A shiny one!"), the market's line for it ("+100% here for its looks"), its pop-up, a chip on the place rows of Waterfall (where they bite), the three markets (gold ▲) and Cruro (orange ▼), and the journal's count of shiny ones per fish.
+- Save version 51: `shiny` in a catch, its piece's data and the journal.
+
+![Plain and shiny Sabala and Karkoi; Waterfall's pop-up with the shiny chip; its inns (no sapphire); the journal's shiny count](img/2026-12-10-shiny-fish.png)
+
 ## The loop
 
 ```
@@ -316,8 +330,11 @@ Where: every Sleep button (the map's place pop-up, a trip's end, the market) goe
 **Names** ([#261](https://github.com/Deovandski/Sinoi-the-fisherman/issues/261), [#128](https://github.com/Deovandski/Sinoi-the-fisherman/issues/128)): each town's inns by tier, in `inns.json` › `names`.
 - From the World Lore: Waterfall's Longing for Sun Hotel (pearl), Halfway Inn (amethyst) and Above the Clouds Hotel (aquamarine), and the Sleepy Jona guild's beds in Wingarest (amethyst).
 - Deovandski (2026-12-04) confirmed that the Broken Knuckle in Forway and the Falling Rock Tavern in Old Fuhrair rent beds (pearl).
-- Every other town and tier is `{to-do}` until the series has a name ([Deovandski/HusbandOutWorld#176](https://github.com/Deovandski/HusbandOutWorld/issues/176)). The game shows the tier's own name for those.
-- Debug › **Inns: where they are** lists every inn, the town ones and the road ones ([09](09-world-map.md)), with `{to-do}` in orange. Pressing one shows it on the map.
+- ~~Every other town and tier is `{to-do}` until the series has a name~~: done in [#360](https://github.com/Deovandski/Sinoi-the-fisherman/issues/360). Deovandski settled every town's places to sleep and their tiers on 2026-12-10 ([Deovandski/HusbandOutWorld#176](https://github.com/Deovandski/HusbandOutWorld/issues/176), its World Lore Q&A › Places to Sleep), and `names` now holds them all.
+- **A town has only the tiers the lore gives it.** Waterfall has no sapphire inn. Cruro, Aldemeri, Hifuna and Fuhrair keep their one or two cheap places (Deovandski: "good as-is"), and Endlessboil has one camp. Only Forway, Tolerideme, Freeish, Gandew and Sanbi (his home, where he sleeps free) have a sapphire one.
+- **The name, then the level** (Deovandski, 2026-12-10: "Put up the names for them in game instead of the name. Have the inn level by the name"): the inn screen shows each inn's own name with its level under it, the night's tile on the road says the inn's name, and the bedtime scene says where he sleeps by name.
+- **Named road inns:** the nine the lore puts on the main roads (Long Bridge Rest, North Light Inn, Glowing Harbor Inn, To Bed Inn, Shore Cast Inn, First Steam Inn, Banhia Traveler's Inn, Blocked Road Inn, Dry Wagon Inn) stand at the circle nearest their point on the lore's map (`inns.json` › `road` › `names`). That circle always has an inn, and tonight's choice says its name.
+- Debug › **Inns: where they are** lists every inn, the town ones and the road ones ([09](09-world-map.md)), with the road inns' names. Pressing one shows it on the map.
 
 ![The Debug menu in groups, Debug › Inns (a town inn, then a road inn on its road), and Debug › Road events (the Blue Wozens' card, then its result on a copy of the save).](img/2026-12-04-debug-road-inns.png)
 

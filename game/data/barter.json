@@ -7,6 +7,7 @@
 		"Each offer can be taken once a day.",
 		"A Hash fish counts as 'hash_counts' of its plain fish (Deovandski: 'Accept it but lower the rate.",
 		"Not every Cruro wants to eat it').",
+		"A shiny fish from Fost Run counts as 'shiny_counts' (issue #360; Deovandski, 2026-12-10: 'Cruro dislike the shiny fish, preferring hash'): less than a Hash one, so it goes last when he pays.",
 		"Treasures are kept with the trinkets and markets buy them for 'pearls'.",
 		"Gear comes later (#45).",
 		"The numbers are Claude's first guess.",
@@ -19,6 +20,7 @@
 	"want_count": [1, 3],
 	"generosity": 1.25,
 	"hash_counts": 0.5,
+	"shiny_counts": 0.25,
 	"gives": {
 		"fish": 45,
 		"trinket": 30,

@@ -245,6 +245,10 @@ func _card(fish: Dictionary, e: Dictionary, names: Array) -> Control:
 		{"title": fish_name, "text": tr("Biggest: %.1f cm (%s)") % [float(e.get("biggest_cm", 0.0)), quality.call("biggest_quality")], "icon": HudIcons.icon("ruler")}))
 	tiles.add_child(_tile(Money.icon("pearl", 9), str(avg), {"title": fish_name, "money": [tr("Average payoff: %s"), [avg]], "icon": Money.icon("pearl", 9)}))
 	tiles.add_child(_tile(HudIcons.icon("calendar"), first, {"title": fish_name, "text": tr("First caught: %s") % first_long, "icon": HudIcons.icon("calendar")}))
+	# Shiny ones from Fost Run (issue #360).
+	var shiny := int(e.get("shiny", 0))
+	if shiny > 0:
+		column.add_child(_line(tr_n("%d shiny one caught in Fost Run.", "%d shiny ones caught in Fost Run.", shiny) % shiny, Color("fff1a8")))
 	if region != "":
 		var where := HBoxContainer.new()
 		where.add_theme_constant_override("separation", 2)

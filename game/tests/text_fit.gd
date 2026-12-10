@@ -110,6 +110,7 @@ func _popups(code: String, name: String, screen: Node) -> void:
 				"all fish": Explainers.all_fish(), "deal": Explainers.deal(), "help box": Explainers.help_box(),
 				"danger": Explainers.danger(save), "level": Explainers.level(save),
 				"season": Explainers.season(save), "weather": Explainers.weather(save),
+				"shiny fish": Explainers.fish(save, "Forway", {"item": "sabala_young_shiny", "data": {"fish": "sabala", "young": true, "shiny": true, "quality": 2, "size_cm": 18.0, "value": 9}}),   # issue #360
 			}
 			for card in cards:
 				await _popup(code, "explain › " + card, ExplainDialog.show_for(screen, cards[card]))
@@ -137,6 +138,19 @@ func _popups(code: String, name: String, screen: Node) -> void:
 				await _frames()
 				_check(code, "embassy › debt called in", screen)
 				SaveManager.data = keep
+		"inn":
+			# Away from home, with the lore's names and their levels (issue
+			# #360): Freeish has the longest, and all four tiers.
+			if screen.has_method("_build"):
+				var was := str(save.location)
+				save.location = "Freeish"
+				var box: Node = screen.get("_box")
+				for c in box.get_children():
+					c.queue_free()
+				screen.call("_build")
+				await _frames()
+				_check(code, "inn › Freeish", screen)
+				save.location = was
 		"boat_chart":
 			# The chart with the most zones and the longest names: Triangle,
 			# Otherside Strait picked, so its lore line shows (issue #432).

@@ -108,6 +108,8 @@ def collect() -> dict:
         for tier, name in names.items():
             if name != "{to-do}":
                 add(po_escape(name), None, f"#. data/inns.json: names.{place}.{tier} (an inn's name: write it by sound, as the glossary spells names)")
+    for n in data("inns.json").get("road", {}).get("names", []):   # issue #360
+        add(po_escape(n["name"]), None, f"#. data/inns.json: road.names {n['from']}-{n['to']} (a road inn's name: write it by sound, as the glossary spells names)")
     for t in data("inns.json").get("tiers", []):
         for key in ("name", "about"):
             if t.get(key):

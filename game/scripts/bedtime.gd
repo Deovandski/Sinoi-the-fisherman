@@ -22,6 +22,8 @@ const PARTS := ["spit", "climb", "snore"]
 ## Where he sleeps tonight and the scene after it. Set by start().
 static var place := "home"
 static var next_scene := "res://scenes/play_map.tscn"
+## The inn's own name from the World Lore, when it has one (issue #360).
+static var inn_name := ""
 
 var _time := 0.0
 var _leaving := false
@@ -31,8 +33,10 @@ var _snoring := false
 
 
 ## Plays the bedtime scene for `id` (where he sleeps), then opens `then`.
-static func start(from: Node, id: String, then: String) -> void:
+## `lore` is the inn's own name, shown instead of its level's.
+static func start(from: Node, id: String, then: String, lore := "") -> void:
 	place = id
+	inn_name = lore
 	next_scene = then
 	from.get_tree().change_scene_to_file(SCENE)
 
@@ -51,6 +55,8 @@ static func caption(id: String) -> String:
 			return TranslationServer.translate("Home in %s") % TranslationServer.translate(Inn.home())
 		Inn.ROUGH:
 			return TranslationServer.translate("Under the stars")
+	if inn_name != "":
+		return TranslationServer.translate(inn_name)
 	var t := Inn.tier(id)
 	return TranslationServer.translate(str(t.get("name", id)))
 
@@ -149,11 +155,14 @@ func _draw() -> void:
 			var t := fposmod(since * 0.6 + k / 3.0, 1.0)
 			var p := box.position + mouth + Vector2(t * 18 + k * 6, -t * 26)
 			_word(tr("z") if k < 2 else tr("Z"), p, 7 + k, Color(1, 1, 1, 1.0 - t), ink)
-	_word(caption(place), Vector2(box.position.x, box.end.y + 14), 8, Color("c0cbdc"), ink)
+	var where := caption(place)
+	_word(where, Vector2(box.position.x, box.end.y + 14), 8, Color("c0cbdc"), ink)
 	if _snoring:
 		var hint := tr("Tap to wake up")
 		var w := _font.get_string_size(hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 7).x
-		_word(hint, Vector2(box.end.x - w, box.end.y + 14), 7, Color("8b9bb4"), ink)
+		# Under a long inn name rather than over it (issue #360).
+		var lower := _font.get_string_size(where, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x + w + 6.0 > box.size.x
+		_word(hint, Vector2(box.end.x - w, box.end.y + (24 if lower else 14)), 7, Color("8b9bb4"), ink)
 
 
 func _word(text: String, at: Vector2, font_size: int, color: Color, outline: Color) -> void:

@@ -36,6 +36,10 @@ static func entries() -> Array:
 
 
 static func entry(id: String) -> Dictionary:
+	# "<item>_shiny": the shiny version from Fost Run (issue #360), the same fish.
+	if id.ends_with(SHINY_SUFFIX):
+		var plain := entry(id.trim_suffix(SHINY_SUFFIX))
+		return shiny(plain) if not plain.is_empty() else {}
 	for e in entries():
 		if e.id == id:
 			return e
@@ -150,11 +154,82 @@ static func legend(fish: Dictionary, k: float) -> Dictionary:
 	return l
 
 
-## The backpack piece's suffix for a catch: "_young", "_legend" or "".
+## The backpack piece's suffix for a catch: "_young", "_legend" or "", then
+## "_shiny" for a shiny one (issue #360).
 static func age_suffix(catch: Dictionary) -> String:
+	var age := ""
 	if bool(catch.get("young", false)):
-		return YOUNG_SUFFIX
-	return LEGEND_SUFFIX if bool(catch.get("legend", false)) else ""
+		age = YOUNG_SUFFIX
+	elif bool(catch.get("legend", false)):
+		age = LEGEND_SUFFIX
+	return age + (SHINY_SUFFIX if bool(catch.get("shiny", false)) else "")
+
+
+# --- Shiny fish (Deovandski, 2026-12-06, World Lore Q&A › World Map W4; issue #360) ---------
+
+## "Also have fish there develop a shiner version of themselves... It's just a
+## shinier texture but does not affect texture or meat. Some merchants and
+## people like it more purely for the looks." A fish caught in Fost Run is the
+## shiny version waters.json "shiny" of the time: the same fish in everything
+## but its look (brighter, with a sparkle, drawn in code like the legend's
+## crown) and its price at the markets that like it (Market.shiny_factor).
+## Its backpack piece is "<item>_shiny" and its catch data has "shiny": true.
+const SHINY_SUFFIX := "_shiny"
+
+
+static func shiny(fish: Dictionary) -> Dictionary:
+	if bool(fish.get("shiny", false)):
+		return fish
+	var s := fish.duplicate(true)
+	s["shiny"] = true
+	s["item"] = str(fish.get("item", fish.get("id", ""))) + SHINY_SUFFIX
+	return s
+
+
+static func is_shiny(fish: Dictionary) -> bool:
+	return bool(fish.get("shiny", false))
+
+
+## The item without "_shiny" (what its art and age go by).
+static func plain_item(id: String) -> String:
+	return id.trim_suffix(SHINY_SUFFIX)
+
+
+static var _shiny_art: Dictionary = {}
+
+
+## The art of `id` (without "_shiny") made shinier: every colour a third of
+## the way to white, and a four-point sparkle at its top left.
+static func _shined(id: String, px: int) -> Texture2D:
+	var key := "%s_%d" % [id, px]
+	if _shiny_art.has(key):
+		return _shiny_art[key]
+	var base := art(id, px)
+	if base == null:
+		return null
+	var img := base.get_image()
+	if img == null:
+		return base
+	img = img.duplicate()
+	img.decompress()
+	img.convert(Image.FORMAT_RGBA8)
+	for y in img.get_height():
+		for x in img.get_width():
+			var c := img.get_pixel(x, y)
+			if c.a > 0.0 and c.get_luminance() > 0.12:   # keep the dark outline
+				img.set_pixel(x, y, Color(c.r + (1.0 - c.r) * 0.33, c.g + (1.0 - c.g) * 0.33, c.b + (1.0 - c.b) * 0.33, c.a))
+	var used := img.get_used_rect()
+	var arm := 2 if px >= 32 else 1
+	var cx := clampi(used.position.x + arm, arm, img.get_width() - arm - 1)
+	var cy := clampi(used.position.y + arm, arm, img.get_height() - arm - 1)
+	var spark := Color("fffbe6")
+	img.set_pixel(cx, cy, Color.WHITE)
+	for d in range(1, arm + 1):
+		for v in [Vector2i(d, 0), Vector2i(-d, 0), Vector2i(0, d), Vector2i(0, -d)]:
+			img.set_pixel(cx + v.x, cy + v.y, spark)
+	var tex := ImageTexture.create_from_image(img)
+	_shiny_art[key] = tex
+	return tex
 
 
 # A sapphire king's crown, drawn on a legend's head in code (Deovandski,
@@ -245,8 +320,10 @@ static func _count(rows: Array) -> int:
 static func display_name(fish: Dictionary) -> String:
 	var name := TranslationServer.translate(str(fish.get("name", "")))
 	if is_legend(fish):
-		return TranslationServer.translate("Legendary %s") % name
-	return TranslationServer.translate("Young %s") % name if bool(fish.get("young", false)) else name
+		name = TranslationServer.translate("Legendary %s") % name
+	elif bool(fish.get("young", false)):
+		name = TranslationServer.translate("Young %s") % name
+	return TranslationServer.translate("Shiny %s") % name if is_shiny(fish) else name
 
 
 ## How much of the school biting at `place` on `day` (by day or at night) is
@@ -262,11 +339,14 @@ static func young_share(place: String, day: int, night: bool) -> float:
 ## The name of a backpack piece's fish: "Young Sanbi" for a young one.
 static func piece_name(piece: Dictionary) -> String:
 	var data: Dictionary = piece.get("data", {})
-	var fish := entry(str(data.get("fish", piece.get("item", ""))))
-	if bool(data.get("young", false)) or str(piece.get("item", "")).ends_with(YOUNG_SUFFIX):
+	var item := str(piece.get("item", ""))
+	var fish := entry(str(data.get("fish", item)))
+	if bool(data.get("young", false)) or plain_item(item).ends_with(YOUNG_SUFFIX):
 		fish = young(fish)
-	elif bool(data.get("legend", false)) or str(piece.get("item", "")).ends_with(LEGEND_SUFFIX):
+	elif bool(data.get("legend", false)) or plain_item(item).ends_with(LEGEND_SUFFIX):
 		fish = entry(str(fish.get("id", "")) + LEGEND_SUFFIX)
+	if bool(data.get("shiny", false)) or item.ends_with(SHINY_SUFFIX):
+		fish = shiny(fish)
 	return display_name(fish)
 
 
@@ -284,6 +364,8 @@ static func school(place: String, day: int, night: bool) -> String:
 ## journal) pixels: the illustrator's file when it exists, else the
 ## placeholder from tools/mock_art.py; null if neither does.
 static func art(id: String, px := 32) -> Texture2D:
+	if id.ends_with(SHINY_SUFFIX):   # shinier, with a sparkle (issue #360)
+		return _shined(id.trim_suffix(SHINY_SUFFIX), px)
 	id = id.trim_suffix(YOUNG_SUFFIX)   # a young one looks like its adult
 	if id.ends_with(LEGEND_SUFFIX):   # a legend too, with a sapphire king's crown (issue #269)
 		return _crowned(id.trim_suffix(LEGEND_SUFFIX), px)

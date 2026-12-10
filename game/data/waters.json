@@ -11,7 +11,8 @@
 		"'deep': the water has The Deep, the dark blue trenches (World Lore Q&A › World Map, W6: mid-Midwater, Otherside Strait, Newland Crossing).",
 		"'lean': fish that bite more there, times their usual bite, read from each fish's Habitat line in the World Lore's Fauna.md: the Sanbi 'mainly on the ocean to the right of Sanbi Kingdom' (Aldemeri Reach, Eastreach), the Ptaina 'mostly near Deltas' (Deltamouth), the Magatum that 'runs off Fostwater' (Sanbi Bay). A Hash fish leans the way its plain fish does.",
 		"'zones' says what a zone does: 'deep' multiplies each fish's bite by its weight there and pushes the size roll up ('size_push', added to the streak's push); 'step' is what each step out costs, in pearls on the boat fee and in days at sea (nights on deck before he fishes), Deovandski's 'both day and cost' (2026-12-10).",
-		"The zone numbers are Claude's first guess, Deovandski's to set."
+		"The zone numbers are Claude's first guess, Deovandski's to set.",
+		"'shiny' (issue #360; Deovandski, 2026-12-06, World Lore Q&A › World Map W4: 'have fish there develop a shiner version of themselves... It's just a shinier texture but does not affect texture or meat. Some merchants and people like it more purely for the looks'): how often a fish caught in that water is the shiny version (Fost Run, 1 in 4, Deovandski 2026-12-10). It looks shinier and some markets pay more (markets.json 'shiny'); nothing else changes."
 	],
 	"bands": {
 		"1": {"name": "Most", "hash": 2.0},
@@ -28,7 +29,7 @@
 	"waters": [
 		{"id": "F1", "name": "Lukewarm Lake", "group": "fresh", "band": 2},
 		{"id": "F2", "name": "Tolerideme Sea", "group": "fresh", "band": 3},
-		{"id": "F3", "name": "Fost Run", "group": "fresh", "band": 5, "no_hash": true},
+		{"id": "F3", "name": "Fost Run", "group": "fresh", "band": 5, "no_hash": true, "shiny": 0.25},
 		{"id": "F4", "name": "Cruro Swamps", "group": "fresh", "band": 2},
 		{"id": "F5", "name": "Forkwaters", "group": "fresh", "band": 3},
 		{"id": "F6", "name": "Shared Delta", "group": "fresh", "band": 4},
