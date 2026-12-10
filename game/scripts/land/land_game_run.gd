@@ -102,6 +102,12 @@ func _end(won: bool) -> void:
 	finished.emit(won)
 
 
+## How full the meter is (0..1), for a picture drawn over the game (the
+## grill's fish, issue #430).
+func meter() -> float:
+	return _meter
+
+
 ## A line over the fight box (the test screen's "Made it!").
 func banner(text: String) -> void:
 	if _stage != null:

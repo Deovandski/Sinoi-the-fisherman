@@ -705,6 +705,9 @@ msgstr "ban ngày"
 msgid "by the campfire"
 msgstr "cạnh đống lửa trại"
 
+msgid "By the fire"
+msgstr "Bên đống lửa"
+
 msgid "Calendar"
 msgstr "Lịch"
 
@@ -1850,6 +1853,25 @@ msgid "Great shaking!"
 msgstr "Lắc hay lắm!"
 
 #, c-format
+msgid "Grill a %s"
+msgstr "Nướng %s"
+
+msgid "Grill a fish for supper? Cooked well, Sinoi wakes with more energy. Burnt, it's lost."
+msgstr "Nướng một con cá cho bữa tối? Chín vừa, Sinoi thức dậy với nhiều năng lượng hơn. Cháy thì mất."
+
+#, c-format
+msgid "Grill a young %s"
+msgstr "Nướng %s non"
+
+#, c-format
+msgid "Grill the %s"
+msgstr "Nướng %s"
+
+#. data/land_games.json: grill_fish.name (a land game: Sinoi off the line)
+msgid "Grill the Fish"
+msgstr "Nướng cá"
+
+#, c-format
 msgid "Grows %d%% a day. All of it is due in %d day."
 msgid_plural "Grows %d%% a day. All of it is due in %d days."
 msgstr[0] "Tăng %d%% mỗi ngày. Tất cả đến hạn sau %d ngày."
@@ -2807,6 +2829,9 @@ msgstr "Để sau"
 
 msgid "Not sold here"
 msgstr "Không bán ở đây"
+
+msgid "Not tonight"
+msgstr "Tối nay không"
 
 msgid "Not used anywhere"
 msgstr "Không dùng ở đâu cả"
@@ -3773,6 +3798,10 @@ msgstr "Mỗi sáng Sinoi tự nhai một bó Steen. Không có nó, anh ấy t�
 msgid "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log, down to duck under a branch. Grab the bubbles for a boost."
 msgstr "Sinoi lao qua. Vuốt trái hoặc phải để đổi làn, lên để nhảy qua khúc gỗ, xuống để cúi dưới cành cây. Lấy bong bóng để tăng tốc."
 
+#, c-format
+msgid "Sinoi eats the grilled %s."
+msgstr "Sinoi ăn con %s nướng."
+
 msgid "Sinoi had already paid him."
 msgstr "Sinoi đã trả xong rồi."
 
@@ -4276,6 +4305,10 @@ msgstr "Bản lưu đó không có số phiên bản."
 msgid "Tha’ll’sell’"
 msgstr "Con’này’bán’được’"
 
+#, c-format
+msgid "The %s burnt to a crisp."
+msgstr "Con %s cháy thành than."
+
 #. data/fight_modes.json: harpoon_swing.hint
 msgid "The aim sways over the fish below. Tap to throw when it's over the fish's middle."
 msgstr "Tâm ngắm lắc lư trên con cá bên dưới. Chạm để phóng khi nó ở trên chính giữa con cá."
@@ -4699,6 +4732,10 @@ msgstr "Quay lại"
 msgid "Turn the coral!"
 msgstr "Xoay san hô!"
 
+#. data/land_games.json: grill_fish.hint (how to play it)
+msgid "Turn the spit: slide your finger around the disc the way the arrows go. Too slow and it burns. When the fire flares up, the rim turns red: ease off. When the coals die down, turn fast!"
+msgstr "Xoay xiên: trượt ngón tay quanh đĩa theo hướng mũi tên. Chậm quá là cháy. Khi lửa bùng lên, viền hóa đỏ: chậm lại. Khi than lụi đi, xoay nhanh!"
+
 #. data/fight_modes.json: twin_drift.name
 msgid "Twin Drift"
 msgstr "Trôi đôi"
@@ -4781,6 +4818,10 @@ msgstr "Vệt nước"
 #, c-format
 msgid "Wake with %d energy."
 msgstr "Thức dậy với %d năng lượng."
+
+#, c-format
+msgid "Wake with %d more energy."
+msgstr "Thức dậy với thêm %d năng lượng."
 
 msgid "Walk"
 msgstr "Đi bộ"

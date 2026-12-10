@@ -708,6 +708,9 @@ msgstr "de día"
 msgid "by the campfire"
 msgstr "junto a la hoguera"
 
+msgid "By the fire"
+msgstr "Junto al fuego"
+
 msgid "Calendar"
 msgstr "Calendario"
 
@@ -1880,6 +1883,25 @@ msgid "Great shaking!"
 msgstr "¡Buen meneo!"
 
 #, c-format
+msgid "Grill a %s"
+msgstr "Asar: %s"
+
+msgid "Grill a fish for supper? Cooked well, Sinoi wakes with more energy. Burnt, it's lost."
+msgstr "¿Asar un pez para cenar? Bien hecho, Sinoi despierta con más energía. Quemado, se pierde."
+
+#, c-format
+msgid "Grill a young %s"
+msgstr "Asar: %s (joven)"
+
+#, c-format
+msgid "Grill the %s"
+msgstr "Asar: %s"
+
+#. data/land_games.json: grill_fish.name (a land game: Sinoi off the line)
+msgid "Grill the Fish"
+msgstr "Asar el pez"
+
+#, c-format
 msgid "Grows %d%% a day. All of it is due in %d day."
 msgid_plural "Grows %d%% a day. All of it is due in %d days."
 msgstr[0] "Crece un %d%% al día. Todo vence en %d día."
@@ -2844,6 +2866,9 @@ msgstr "Ahora no"
 
 msgid "Not sold here"
 msgstr "No se vende aquí"
+
+msgid "Not tonight"
+msgstr "Esta noche no"
 
 msgid "Not used anywhere"
 msgstr "Sin usar en ningún sitio"
@@ -3814,6 +3839,10 @@ msgstr "Sinoi masca un manojo de Steen cada mañana él solo. Sin él empeora ca
 msgid "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log, down to duck under a branch. Grab the bubbles for a boost."
 msgstr "Sinoi pasa corriendo. Desliza a izquierda o derecha para cambiar de carril, hacia arriba para saltar un tronco, hacia abajo para agacharse bajo una rama. Coge las burbujas para un impulso."
 
+#, c-format
+msgid "Sinoi eats the grilled %s."
+msgstr "Sinoi se come el %s asado."
+
 msgid "Sinoi had already paid him."
 msgstr "Sinoi ya le había pagado."
 
@@ -4319,6 +4348,10 @@ msgstr "Esa partida no tiene número de versión."
 msgid "Tha’ll’sell’"
 msgstr "E’so’se’ven’de’"
 
+#, c-format
+msgid "The %s burnt to a crisp."
+msgstr "El %s se ha quemado del todo."
+
 #. data/fight_modes.json: harpoon_swing.hint
 msgid "The aim sways over the fish below. Tap to throw when it's over the fish's middle."
 msgstr "La mira se balancea sobre el pez de abajo. Toca para lanzar cuando esté sobre el centro del pez."
@@ -4743,6 +4776,10 @@ msgstr "Dar la vuelta"
 msgid "Turn the coral!"
 msgstr "¡Gira el coral!"
 
+#. data/land_games.json: grill_fish.hint (how to play it)
+msgid "Turn the spit: slide your finger around the disc the way the arrows go. Too slow and it burns. When the fire flares up, the rim turns red: ease off. When the coals die down, turn fast!"
+msgstr "Gira el espetón: desliza el dedo alrededor del disco en el sentido de las flechas. Demasiado lento y se quema. Cuando el fuego se aviva, el borde se pone rojo: afloja. Cuando las brasas se apagan, ¡gira rápido!"
+
 #. data/fight_modes.json: twin_drift.name
 msgid "Twin Drift"
 msgstr "Deriva Doble"
@@ -4825,6 +4862,10 @@ msgstr "Estela"
 #, c-format
 msgid "Wake with %d energy."
 msgstr "Despierta con %d de energía."
+
+#, c-format
+msgid "Wake with %d more energy."
+msgstr "Despiertas con %d de energía más."
 
 msgid "Walk"
 msgstr "A pie"

@@ -705,6 +705,9 @@ msgstr "낮"
 msgid "by the campfire"
 msgstr "모닥불 옆에서"
 
+msgid "By the fire"
+msgstr "모닥불 곁에서"
+
 msgid "Calendar"
 msgstr "달력"
 
@@ -1850,6 +1853,25 @@ msgid "Great shaking!"
 msgstr "잘 흔들었어요!"
 
 #, c-format
+msgid "Grill a %s"
+msgstr "%s 굽기"
+
+msgid "Grill a fish for supper? Cooked well, Sinoi wakes with more energy. Burnt, it's lost."
+msgstr "저녁으로 물고기를 구울까? 잘 구우면 Sinoi는 더 많은 에너지로 깨어난다. 태우면 끝."
+
+#, c-format
+msgid "Grill a young %s"
+msgstr "어린 %s 굽기"
+
+#, c-format
+msgid "Grill the %s"
+msgstr "%s 굽기"
+
+#. data/land_games.json: grill_fish.name (a land game: Sinoi off the line)
+msgid "Grill the Fish"
+msgstr "물고기 굽기"
+
+#, c-format
 msgid "Grows %d%% a day. All of it is due in %d day."
 msgid_plural "Grows %d%% a day. All of it is due in %d days."
 msgstr[0] "하루에 %d%%씩 늘어요. %d일 뒤에 전액 만기예요."
@@ -2807,6 +2829,9 @@ msgstr "지금은 됐어요"
 
 msgid "Not sold here"
 msgstr "여기서는 안 팔아요"
+
+msgid "Not tonight"
+msgstr "오늘 밤은 됐어"
 
 msgid "Not used anywhere"
 msgstr "어디에도 쓰이지 않음"
@@ -3773,6 +3798,10 @@ msgstr "시노이는 매일 아침 알아서 스틴 한 묶음을 씹는다. 없
 msgid "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log, down to duck under a branch. Grab the bubbles for a boost."
 msgstr "시노이가 달려 나가요. 왼쪽이나 오른쪽으로 밀어 길을 바꾸고, 위로 밀어 통나무를 넘고, 아래로 밀어 나뭇가지 밑으로 숙여요. 거품을 잡으면 빨라져요."
 
+#, c-format
+msgid "Sinoi eats the grilled %s."
+msgstr "Sinoi가 구운 %s을(를) 먹는다."
+
 msgid "Sinoi had already paid him."
 msgstr "시노이는 이미 다 갚았어요."
 
@@ -4276,6 +4305,10 @@ msgstr "이 세이브에는 버전 번호가 없습니다."
 msgid "Tha’ll’sell’"
 msgstr "팔’리’겠’네’"
 
+#, c-format
+msgid "The %s burnt to a crisp."
+msgstr "%s이(가) 새까맣게 탔다."
+
 #. data/fight_modes.json: harpoon_swing.hint
 msgid "The aim sways over the fish below. Tap to throw when it's over the fish's middle."
 msgstr "조준점이 아래 물고기 위에서 흔들려요. 물고기 한가운데 위에 왔을 때 탭해서 던지세요."
@@ -4699,6 +4732,10 @@ msgstr "되돌아가기"
 msgid "Turn the coral!"
 msgstr "산호를 돌려요!"
 
+#. data/land_games.json: grill_fish.hint (how to play it)
+msgid "Turn the spit: slide your finger around the disc the way the arrows go. Too slow and it burns. When the fire flares up, the rim turns red: ease off. When the coals die down, turn fast!"
+msgstr "꼬챙이를 돌려라: 화살표 방향으로 원판을 따라 손가락을 미끄러뜨린다. 너무 느리면 탄다. 불길이 치솟으면 테두리가 빨개진다: 늦춰라. 숯불이 사그라들면 빨리 돌려라!"
+
 #. data/fight_modes.json: twin_drift.name
 msgid "Twin Drift"
 msgstr "트윈 드리프트"
@@ -4781,6 +4818,10 @@ msgstr "물살 자국"
 #, c-format
 msgid "Wake with %d energy."
 msgstr "기력 %d로 일어나요."
+
+#, c-format
+msgid "Wake with %d more energy."
+msgstr "에너지 %d 더 갖고 깨어난다."
 
 msgid "Walk"
 msgstr "걷기"

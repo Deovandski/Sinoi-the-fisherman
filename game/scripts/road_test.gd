@@ -114,7 +114,9 @@ func _play() -> void:
 		card.show_event({"title": tr("Night falls"), "text": tr("Where does Sinoi sleep tonight?")}, choices)
 		card.chosen.connect(func(choice: Dictionary):
 			card.queue_free()
-			_said.text = tr("Picked: %s") % str(choice.text), CONNECT_ONE_SHOT)
+			_said.text = tr("Picked: %s") % str(choice.text)
+			if Grill.is_fire(str(choice.id)):
+				grill(), CONNECT_ONE_SHOT)
 		return
 	var e := RoadEvents.event(id)
 	var choices: Array = (e.get("choices", []) as Array).duplicate()
@@ -124,6 +126,39 @@ func _play() -> void:
 	card.show_event(e, choices)
 	card.done.connect(Sound.unscratch, CONNECT_ONE_SHOT)
 	card.chosen.connect(func(choice: Dictionary): _on_choice(card, e, choice), CONNECT_ONE_SHOT)
+
+
+## By a fire: the grill's card and Grill the Fish (issue #430), on the
+## copy (with a Karkoi and a Sanbi in its backpack if it has nothing to grill).
+func grill() -> void:
+	go_back()
+	if _copy.is_empty():
+		_copy = SaveManager.data.duplicate(true)
+	if Grill.choices(_copy).is_empty():
+		var bag := Bags.backpack(_copy.play)
+		for id in ["karkoi", "sanbi"]:
+			bag.add_to_hand(id, 0, {"fish": id})
+		_copy.play.backpack = bag.to_dict()
+	var card := RoadEventCard.new()
+	add_child(card)
+	JourneyScreen.grill_offer(card, _copy)
+	card.chosen.connect(func(choice: Dictionary):
+		if not choice.has("fish"):
+			card.queue_free()
+			return
+		card.visible = false
+		var run := LandGameRun.new()
+		add_child(run)
+		var view := GrillView.attach(run)
+		run.start(Grill.GAME)
+		run.finished.connect(func(won: bool):
+			view.burnt = not won
+			var bars := Grill.eat(_copy, str(choice.fish), won)
+			await get_tree().create_timer(1.0).timeout
+			run.queue_free()
+			card.visible = true
+			card.show_result(tr("Made it!") if won else tr("Didn't make it."), [])
+			_said.text = tr("Wake with %d more energy.") % maxi(bars, 0)), CONNECT_ONE_SHOT)
 
 
 func _on_choice(card: RoadEventCard, e: Dictionary, choice: Dictionary) -> void:

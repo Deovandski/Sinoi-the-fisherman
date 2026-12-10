@@ -705,6 +705,9 @@ msgstr "waktu siang"
 msgid "by the campfire"
 msgstr "tepi unggun api"
 
+msgid "By the fire"
+msgstr "Di tepi api"
+
 msgid "Calendar"
 msgstr "Kalendar"
 
@@ -1850,6 +1853,25 @@ msgid "Great shaking!"
 msgstr "Goncangan hebat!"
 
 #, c-format
+msgid "Grill a %s"
+msgstr "Bakar %s"
+
+msgid "Grill a fish for supper? Cooked well, Sinoi wakes with more energy. Burnt, it's lost."
+msgstr "Bakar ikan untuk makan malam? Masak elok, Sinoi bangun dengan lebih tenaga. Hangus, ia hilang."
+
+#, c-format
+msgid "Grill a young %s"
+msgstr "Bakar %s muda"
+
+#, c-format
+msgid "Grill the %s"
+msgstr "Bakar %s"
+
+#. data/land_games.json: grill_fish.name (a land game: Sinoi off the line)
+msgid "Grill the Fish"
+msgstr "Bakar Ikan"
+
+#, c-format
 msgid "Grows %d%% a day. All of it is due in %d day."
 msgid_plural "Grows %d%% a day. All of it is due in %d days."
 msgstr[0] "Bertambah %d%% sehari. Semuanya perlu dibayar dalam %d hari."
@@ -2807,6 +2829,9 @@ msgstr "Bukan sekarang"
 
 msgid "Not sold here"
 msgstr "Tidak dijual di sini"
+
+msgid "Not tonight"
+msgstr "Bukan malam ini"
 
 msgid "Not used anywhere"
 msgstr "Tidak digunakan di mana-mana"
@@ -3773,6 +3798,10 @@ msgstr "Sinoi mengunyah seikat Steen setiap pagi sendiri. Tanpanya dia makin ter
 msgid "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log, down to duck under a branch. Grab the bubbles for a boost."
 msgstr "Sinoi meluru. Leret ke kiri atau kanan untuk tukar lorong, ke atas untuk melompat batang kayu, ke bawah untuk menunduk di bawah dahan. Ambil gelembung untuk tambah laju."
 
+#, c-format
+msgid "Sinoi eats the grilled %s."
+msgstr "Sinoi makan %s bakar."
+
 msgid "Sinoi had already paid him."
 msgstr "Sinoi sudah pun membayarnya."
 
@@ -4276,6 +4305,10 @@ msgstr "Simpanan itu tiada nombor versi."
 msgid "Tha’ll’sell’"
 msgstr "Ni’bo’leh’ju’al’"
 
+#, c-format
+msgid "The %s burnt to a crisp."
+msgstr "%s hangus rentung."
+
 #. data/fight_modes.json: harpoon_swing.hint
 msgid "The aim sways over the fish below. Tap to throw when it's over the fish's middle."
 msgstr "Sasaran berayun di atas ikan di bawah. Ketik untuk membaling bila ia tepat di atas tengah ikan."
@@ -4699,6 +4732,10 @@ msgstr "Patah balik"
 msgid "Turn the coral!"
 msgstr "Pusing batu karang!"
 
+#. data/land_games.json: grill_fish.hint (how to play it)
+msgid "Turn the spit: slide your finger around the disc the way the arrows go. Too slow and it burns. When the fire flares up, the rim turns red: ease off. When the coals die down, turn fast!"
+msgstr "Putar lidi pemanggang: luncurkan jari mengelilingi cakera ikut arah anak panah. Terlalu perlahan dan ia hangus. Bila api marak, bibirnya jadi merah: perlahankan. Bila bara malap, putar laju!"
+
 #. data/fight_modes.json: twin_drift.name
 msgid "Twin Drift"
 msgstr "Hanyut Berkembar"
@@ -4781,6 +4818,10 @@ msgstr "Jejak Alur"
 #, c-format
 msgid "Wake with %d energy."
 msgstr "Bangun dengan %d tenaga."
+
+#, c-format
+msgid "Wake with %d more energy."
+msgstr "Bangun dengan %d tenaga lagi."
 
 msgid "Walk"
 msgstr "Jalan kaki"

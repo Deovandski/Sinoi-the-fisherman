@@ -705,6 +705,9 @@ msgstr "白天"
 msgid "by the campfire"
 msgstr "在篝火旁"
 
+msgid "By the fire"
+msgstr "篝火旁"
+
 msgid "Calendar"
 msgstr "日历"
 
@@ -1850,6 +1853,25 @@ msgid "Great shaking!"
 msgstr "摇得好！"
 
 #, c-format
+msgid "Grill a %s"
+msgstr "烤%s"
+
+msgid "Grill a fish for supper? Cooked well, Sinoi wakes with more energy. Burnt, it's lost."
+msgstr "烤条鱼当晚饭？烤得好，Sinoi醒来时精力更足。烤焦了，就没了。"
+
+#, c-format
+msgid "Grill a young %s"
+msgstr "烤幼年%s"
+
+#, c-format
+msgid "Grill the %s"
+msgstr "烤%s"
+
+#. data/land_games.json: grill_fish.name (a land game: Sinoi off the line)
+msgid "Grill the Fish"
+msgstr "烤鱼"
+
+#, c-format
 msgid "Grows %d%% a day. All of it is due in %d day."
 msgid_plural "Grows %d%% a day. All of it is due in %d days."
 msgstr[0] "每天涨 %d%%。全部在 %d 天后到期。"
@@ -2807,6 +2829,9 @@ msgstr "现在不了"
 
 msgid "Not sold here"
 msgstr "这里不卖"
+
+msgid "Not tonight"
+msgstr "今晚不了"
 
 msgid "Not used anywhere"
 msgstr "未在任何地方使用"
@@ -3773,6 +3798,10 @@ msgstr "西诺伊每天早上都会自己嚼一捆斯廷。没有的话，他一
 msgid "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log, down to duck under a branch. Grab the bubbles for a boost."
 msgstr "西诺伊冲过去。左右滑动换道，上滑跳过木头，下滑钻到树枝下面。抓住泡泡可以加速。"
 
+#, c-format
+msgid "Sinoi eats the grilled %s."
+msgstr "Sinoi吃掉了烤%s。"
+
 msgid "Sinoi had already paid him."
 msgstr "Sinoi 已经还清了。"
 
@@ -4276,6 +4305,10 @@ msgstr "这个存档没有版本号。"
 msgid "Tha’ll’sell’"
 msgstr "能’卖’钱’"
 
+#, c-format
+msgid "The %s burnt to a crisp."
+msgstr "%s烤成了焦炭。"
+
 #. data/fight_modes.json: harpoon_swing.hint
 msgid "The aim sways over the fish below. Tap to throw when it's over the fish's middle."
 msgstr "准星在下面的鱼上方摆动。当它在鱼身正中时点击投掷。"
@@ -4699,6 +4732,10 @@ msgstr "掉头"
 msgid "Turn the coral!"
 msgstr "转动珊瑚！"
 
+#. data/land_games.json: grill_fish.hint (how to play it)
+msgid "Turn the spit: slide your finger around the disc the way the arrows go. Too slow and it burns. When the fire flares up, the rim turns red: ease off. When the coals die down, turn fast!"
+msgstr "转动烤叉：沿箭头方向用手指绕圆盘滑动。太慢会烤焦。火苗窜起时边缘变红：放慢。炭火变弱时，快转！"
+
 #. data/fight_modes.json: twin_drift.name
 msgid "Twin Drift"
 msgstr "双指漂移"
@@ -4781,6 +4818,10 @@ msgstr "尾迹追踪"
 #, c-format
 msgid "Wake with %d energy."
 msgstr "醒来时有 %d 点体力。"
+
+#, c-format
+msgid "Wake with %d more energy."
+msgstr "醒来时多%d点精力。"
 
 msgid "Walk"
 msgstr "步行"

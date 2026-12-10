@@ -839,6 +839,11 @@ msgstr ""
 msgid "by the campfire"
 msgstr ""
 
+#: scripts/journey_screen.gd
+#: scripts/land_test.gd
+msgid "By the fire"
+msgstr ""
+
 #: scripts/calendar_screen.gd
 #: scripts/play_map.gd
 msgid "Calendar"
@@ -2243,6 +2248,29 @@ msgstr ""
 msgid "Great shaking!"
 msgstr ""
 
+#: scripts/journey_screen.gd
+#, c-format
+msgid "Grill a %s"
+msgstr ""
+
+#: scripts/journey_screen.gd
+msgid "Grill a fish for supper? Cooked well, Sinoi wakes with more energy. Burnt, it's lost."
+msgstr ""
+
+#: scripts/journey_screen.gd
+#, c-format
+msgid "Grill a young %s"
+msgstr ""
+
+#: scripts/journey_screen.gd
+#, c-format
+msgid "Grill the %s"
+msgstr ""
+
+#. data/land_games.json: grill_fish.name (a land game: Sinoi off the line)
+msgid "Grill the Fish"
+msgstr ""
+
 #: scripts/shark_screen.gd
 #, c-format
 msgid "Grows %d%% a day. All of it is due in %d day."
@@ -3431,6 +3459,10 @@ msgstr ""
 msgid "Not sold here"
 msgstr ""
 
+#: scripts/journey_screen.gd
+msgid "Not tonight"
+msgstr ""
+
 #: scripts/sounds_screen.gd
 msgid "Not used anywhere"
 msgstr ""
@@ -4595,6 +4627,11 @@ msgstr ""
 msgid "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log, down to duck under a branch. Grab the bubbles for a boost."
 msgstr ""
 
+#: scripts/journey_screen.gd
+#, c-format
+msgid "Sinoi eats the grilled %s."
+msgstr ""
+
 #: scripts/winga_mail_screen.gd
 msgid "Sinoi had already paid him."
 msgstr ""
@@ -5204,6 +5241,11 @@ msgstr ""
 msgid "Tha’ll’sell’"
 msgstr ""
 
+#: scripts/journey_screen.gd
+#, c-format
+msgid "The %s burnt to a crisp."
+msgstr ""
+
 #. data/fight_modes.json: harpoon_swing.hint
 msgid "The aim sways over the fish below. Tap to throw when it's over the fish's middle."
 msgstr ""
@@ -5724,6 +5766,10 @@ msgstr ""
 msgid "Turn the coral!"
 msgstr ""
 
+#. data/land_games.json: grill_fish.hint (how to play it)
+msgid "Turn the spit: slide your finger around the disc the way the arrows go. Too slow and it burns. When the fire flares up, the rim turns red: ease off. When the coals die down, turn fast!"
+msgstr ""
+
 #. data/fight_modes.json: twin_drift.name
 msgid "Twin Drift"
 msgstr ""
@@ -5813,6 +5859,11 @@ msgstr ""
 #: scripts/journey_screen.gd
 #, c-format
 msgid "Wake with %d energy."
+msgstr ""
+
+#: scripts/road_test.gd
+#, c-format
+msgid "Wake with %d more energy."
 msgstr ""
 
 #: scripts/map/travel.gd

@@ -84,6 +84,9 @@ func _select(index: int) -> void:
 	_run.offset_top = RUN_TOP
 	_run.stage_top = 0.0
 	_run.finished.connect(_on_finished)
+	if str(e.id) == Grill.GAME:   # the campfire over it (issue #430)
+		var view := GrillView.attach(_run)
+		_run.finished.connect(func(won: bool): view.burnt = not won)
 	var fingers := int(FightCatalog.entry(str(e.engine)).get("fingers", 1))
 	var footer := "%s - %s" % [tr("Difficulty %d/10 - %s") % [level, tr_n("%d finger", "%d fingers", fingers) % fingers], GameStatus.name_of(GameStatus.state(str(e.id)))]
 	var used := used_by(str(e.id))
@@ -100,6 +103,8 @@ static func used_by(id: String) -> PackedStringArray:
 			if str(c.get("play", "")) == id:
 				out.append(TranslationServer.translate(str(ev.title)))
 				break
+	if id == Grill.GAME:   # before a night by a fire (issue #430)
+		out.append(TranslationServer.translate("By the fire"))
 	return out
 
 
