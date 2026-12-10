@@ -26,6 +26,7 @@ PAGES = [
     ("history.html", "history.html"),
     ("tech-specs.html", "tech-specs.html"),
     ("field-guide.html", "field-guide.html"),
+    ("saves.html", "saves.html"),
 ]
 
 SKIP_TAGS = {"script", "style", "nav", "dialog", "canvas", "svg", "template", "button"}
