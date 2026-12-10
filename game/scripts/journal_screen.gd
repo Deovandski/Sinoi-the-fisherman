@@ -7,9 +7,10 @@ extends Control
 ## the sentence. Then the region, and a short lore teaser (see CLAUDE.md,
 ## "Nudge the lore"; its "Read more" button went in #458). Fish not caught yet show "???" and where they're seen.
 ## The Merchants page (issue #282) is the overview of Sinoi's hearts with
-## every town's merchants and the free-ride odds there.
+## every town's merchants, on a map and in hints (issue #462).
 
 var _list: VBoxContainer
+var _from_debug := false   # opened from Debug: the Merchants page shows its numbers too
 var _summary: Label
 var _scroll: ScrollContainer
 var _page := 0   # 0 fish, 1 merchants
@@ -18,6 +19,7 @@ var _cards := {}   # fish id -> its card, for opening at one (issue #290)
 
 func _ready() -> void:
 	theme = UiTheme.build()
+	_from_debug = JournalBack.scene == "res://scenes/debug.tscn"
 	var bg := ColorRect.new()
 	bg.color = Color("0d1b2a")
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -110,8 +112,9 @@ func _fill() -> void:
 	_summary.text = tr("%d of %d fish found - %d caught in all") % [species, FishCatalog.entries().size(), total]
 
 
-## Every town's merchants: Sinoi's hearts with them, how far to the next, and
-## the chance of a free ride there each day.
+## Every town's merchants: the map of them (MerchantsMap), then each town's
+## hearts, with hints (HintChip) for how far to the next and how often a free
+## ride comes up, in words, not numbers (issue #462).
 func _fill_merchants() -> void:
 	var save: Dictionary = SaveManager.data
 	var total := 0
@@ -119,29 +122,66 @@ func _fill_merchants() -> void:
 	for id in places:
 		total += Merchants.hearts(save, id)
 	_summary.text = tr("%d hearts with merchants in %d towns") % [total, places.size()]
-	var about := _line(tr("Selling fish in a town makes friends with its merchants: every %d pearls fill a heart. More hearts, more free rides offered at the tavern.") % Merchants.points_per_heart(), Color("c0cbdc"), true)
-	_list.add_child(about)
+	# The merchants on the world map, nothing to press (issue #462, look A).
+	_list.add_child(MerchantsMap.new(save))
+	# Hints, not numbers (issue #462); Debug › Journal keeps the numbers.
+	_list.add_child(_line(tr("Selling fish in a town makes friends with its merchants. More hearts, more free rides offered at the tavern."), Color("c0cbdc"), true))
+	var here := str(save.get("location", "")) if save.get("play", {}).get("journey", {}).is_empty() else ""
 	for id in places:
 		var card := PanelContainer.new()
 		var box := VBoxContainer.new()
 		box.add_theme_constant_override("separation", 1)
 		card.add_child(box)
-		var head := HBoxContainer.new()
-		var name := _line(tr(str(Travel.place(id).get("name", id))), Color("ffd166"))
-		name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		head.add_child(name)
-		if id == str(save.get("location", "")):
-			head.add_child(_line(tr("Here"), Color("7fe0a0")))
-		box.add_child(head)
+		var town := tr(str(Travel.place(id).get("name", id)))
+		box.add_child(_line(town, Color("ffd166")))
 		var hearts := Merchants.hearts(save, id)
 		box.add_child(HeartRow.new(hearts, Merchants.max_hearts()))
-		var next := ""
-		if hearts < Merchants.max_hearts():
-			next = tr("%d of %d pearls to the next heart.") % [Merchants.points(save, id) % Merchants.points_per_heart(), Merchants.points_per_heart()]
-		else:
-			next = tr("Every heart filled.")
-		box.add_child(_line(next + " " + tr("Free ride offered: %d%% a day.") % roundi(Merchants.town_chance(save, id) * 100.0), Color("9fc3d6"), true))
+		var chips := UiParts.flow_row(2)
+		if id == here:
+			chips.add_child(HintChip.new(HudIcons.icon("pin"), tr("Here"), Color("7fe0a0"), town, tr("Sinoi is in this town.")))
+		var next := _next_words(Merchants.next_hint(save, id))
+		chips.add_child(HintChip.new(HudIcons.icon("heart"), next[0], Color("ff8fa3"), town, next[1]))
+		var ride := _ride_words(Merchants.ride_hint(save, id))
+		chips.add_child(HintChip.new(HudIcons.icon("wagon"), ride[0], Color("9fc3d6"), town, ride[1]))
+		box.add_child(chips)
+		if _from_debug:
+			box.add_child(_line(_numbers(save, id), Color("8b9bb4"), true))
 		_list.add_child(card)
+
+
+## The next heart's hint (issue #462): the chip's words, then what a hold
+## says. Keys from Merchants.next_hint().
+func _next_words(key: String) -> Array[String]:
+	match key:
+		"halfway":
+			return [tr("Halfway"), tr("About halfway to the next heart. Keep selling fish here.")]
+		"almost":
+			return [tr("Almost"), tr("Almost at the next heart. A few more sales here.")]
+		"any_sale":
+			return [tr("Any sale now"), tr("Any sale here now fills the next heart.")]
+		"full":
+			return [tr("All hearts"), tr("Every heart is filled with these merchants.")]
+	return [tr("Just begun"), tr("The next heart has only just begun. Sell fish here to fill it.")]
+
+
+## How often a free ride comes up (issue #462). Keys from Merchants.ride_hint().
+func _ride_words(key: String) -> Array[String]:
+	match key:
+		"sometimes":
+			return [tr("Rides: sometimes"), tr("Merchants here sometimes offer a free ride.")]
+		"often":
+			return [tr("Rides: often"), tr("Merchants here often offer a free ride.")]
+		"very_often":
+			return [tr("Rides: very often"), tr("Merchants here offer a free ride very often.")]
+	return [tr("Rides: rare"), tr("Merchants here rarely offer a free ride. More hearts make it likelier.")]
+
+
+## The exact numbers, for tuning: only when the Journal was opened from Debug.
+func _numbers(save: Dictionary, id: String) -> String:
+	var next := tr("Every heart filled.")
+	if Merchants.hearts(save, id) < Merchants.max_hearts():
+		next = tr("%d of %d pearls to the next heart.") % [Merchants.points(save, id) % Merchants.points_per_heart(), Merchants.points_per_heart()]
+	return next + " " + tr("Free ride offered: %d%% a day.") % roundi(Merchants.town_chance(save, id) * 100.0)
 
 
 func _card(fish: Dictionary, e: Dictionary, names: Array) -> Control:

@@ -377,6 +377,10 @@ msgstr ""
 msgid "A.G."
 msgstr ""
 
+#: scripts/journal_screen.gd
+msgid "About halfway to the next heart. Keep selling fish here."
+msgstr ""
+
 #. data/inns.json: names.Waterfall.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Above the Clouds Hotel"
 msgstr ""
@@ -435,6 +439,18 @@ msgid "All fish"
 msgstr ""
 
 #: scripts/journal_screen.gd
+msgid "All hearts"
+msgstr ""
+
+#: scripts/journal_screen.gd
+msgid "Almost"
+msgstr ""
+
+#: scripts/journal_screen.gd
+msgid "Almost at the next heart. A few more sales here."
+msgstr ""
+
+#: scripts/journal_screen.gd
 #, c-format
 msgid "Also called: %s"
 msgstr ""
@@ -476,6 +492,14 @@ msgstr ""
 
 #. data/road_events.json: bandit_leftovers.text (an event on the road; kid friendly, plain words)
 msgid "An overturned cart, a cold fire, sacks torn open: bandits left in a hurry. Something big shifts behind the cart. It could be a trap."
+msgstr ""
+
+#: scripts/journal_screen.gd
+msgid "Any sale here now fills the next heart."
+msgstr ""
+
+#: scripts/journal_screen.gd
+msgid "Any sale now"
 msgstr ""
 
 #: scripts/sounds_screen.gd
@@ -1660,6 +1684,10 @@ msgstr ""
 msgid "Every heart filled."
 msgstr ""
 
+#: scripts/journal_screen.gd
+msgid "Every heart is filled with these merchants."
+msgstr ""
+
 #: scripts/ui/explainers.gd
 msgid "Every kind of fish Sinoi has caught: how many, the biggest, the best, and a line about each from the World Lore."
 msgstr ""
@@ -2200,6 +2228,10 @@ msgstr ""
 msgid "Half the fare on every trip, and saddlebags: one more tab in the backpack."
 msgstr ""
 
+#: scripts/journal_screen.gd
+msgid "Halfway"
+msgstr ""
+
 #. data/inns.json: names.Waterfall.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Halfway Inn"
 msgstr ""
@@ -2607,6 +2639,7 @@ msgstr ""
 
 #: scripts/debug_menu.gd
 #: scripts/journal_screen.gd
+#: scripts/journey_screen.gd
 #: scripts/play_map.gd
 #: scripts/ui/explainers.gd
 #: scripts/ui/fish_popup.gd
@@ -2619,6 +2652,10 @@ msgstr ""
 
 #: scripts/fight/modes/shadow_taps.gd
 msgid "Just a ripple"
+msgstr ""
+
+#: scripts/journal_screen.gd
+msgid "Just begun"
 msgstr ""
 
 #. data/road_events.json: passing_school: a choice (a button)
@@ -2991,6 +3028,22 @@ msgstr ""
 #: scripts/journey_screen.gd
 #: scripts/market_screen.gd
 msgid "Merchants"
+msgstr ""
+
+#: scripts/journal_screen.gd
+msgid "Merchants here offer a free ride very often."
+msgstr ""
+
+#: scripts/journal_screen.gd
+msgid "Merchants here often offer a free ride."
+msgstr ""
+
+#: scripts/journal_screen.gd
+msgid "Merchants here rarely offer a free ride. More hearts make it likelier."
+msgstr ""
+
+#: scripts/journal_screen.gd
+msgid "Merchants here sometimes offer a free ride."
 msgstr ""
 
 #: scripts/fight/modes/beat_notes.gd
@@ -3857,6 +3910,22 @@ msgstr ""
 msgid "Ride with Escort"
 msgstr ""
 
+#: scripts/journal_screen.gd
+msgid "Rides: often"
+msgstr ""
+
+#: scripts/journal_screen.gd
+msgid "Rides: rare"
+msgstr ""
+
+#: scripts/journal_screen.gd
+msgid "Rides: sometimes"
+msgstr ""
+
+#: scripts/journal_screen.gd
+msgid "Rides: very often"
+msgstr ""
+
 #: scripts/fish_test.gd
 msgid "rising"
 msgstr ""
@@ -4278,8 +4347,7 @@ msgid "Sell: %s"
 msgstr ""
 
 #: scripts/journal_screen.gd
-#, c-format
-msgid "Selling fish in a town makes friends with its merchants: every %d pearls fill a heart. More hearts, more free rides offered at the tavern."
+msgid "Selling fish in a town makes friends with its merchants. More hearts, more free rides offered at the tavern."
 msgstr ""
 
 #: scripts/ui/explainers.gd
@@ -4393,6 +4461,10 @@ msgstr ""
 #: scripts/journey_screen.gd
 #, c-format
 msgid "Sinoi is back in %s."
+msgstr ""
+
+#: scripts/journal_screen.gd
+msgid "Sinoi is in this town."
 msgstr ""
 
 #: scripts/journey_screen.gd
@@ -5049,6 +5121,10 @@ msgstr ""
 
 #: scripts/journey_screen.gd
 msgid "The merchants' offer"
+msgstr ""
+
+#: scripts/journal_screen.gd
+msgid "The next heart has only just begun. Sell fish here to fill it."
 msgstr ""
 
 #. data/land_games.json: into_the_school.hint (how to play it)

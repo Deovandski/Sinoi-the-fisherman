@@ -11,10 +11,17 @@
 		"'town': each new day he starts in a town, the chance that he overhears merchants heading to a neighbouring place and offering him a free ride: 'chance' plus 'per_heart' for each heart with that town's merchants.",
 		"'campfire': the travelling merchants' campfire on the road (a road event) can offer him the rest of the way: 'chance' plus 'per_heart' for each heart with the merchants of the place he's heading to.",
 		"A ride is the 'merchant' way (places.json travel.ways).",
-		"Every number is Claude's first guess."
+		"Every number is Claude's first guess.",
+		"'hints' (issue #462; Deovandski, 2026-12-09: 'don't give exacts, but hints on the merchants'): the Journal's Merchants page shows words, not numbers.",
+		"'next' is how far into the next heart each word starts (Just begun, Halfway from the first, Almost from the second, Any sale now from the third); 'rides' is the day's free-ride chance where each word starts (Rare, Sometimes from the first, Often from the second, Very often from the third).",
+		"Debug › Journal still shows the numbers, for tuning."
 	],
 	"points_per_heart": 100,
 	"max_hearts": 10,
 	"town": {"chance": 0.05, "per_heart": 0.03},
-	"campfire": {"chance": 0.2, "per_heart": 0.03}
+	"campfire": {"chance": 0.2, "per_heart": 0.03},
+	"hints": {
+		"next": [0.25, 0.6, 0.9],
+		"rides": [0.1, 0.2, 0.3]
+	}
 }

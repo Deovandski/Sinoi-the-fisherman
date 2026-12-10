@@ -72,6 +72,8 @@ func _made_up_save(sm: Node, code: String) -> void:
 			var entry := {"fish": id, "pearls": 6 + (n * 7) % 20, "quality": n % 3, "size_cm": 30.0 + n * 3.0, "streak": 0, "caught_at": "2026-12-%02dT%02d:%02d:00" % [1 + d / 4, 9 + i, (n * 13) % 60], "day": d, "place": "Sanbi", "night": id.begins_with("hash_")}
 			save.catches.append(entry)
 			Journal.record(save.journal, entry)
+	# Hearts with every kind of hint on the Merchants page (issue #462).
+	save.play.hearts = {"Sanbi": 750, "Forway": 230, "Deltacross": 1000, "Freeish": 195, "Endlessfog": 420, "Triangle": 15}
 	Trip.start(save, "Sanbi", {"kind": "shore", "spot": "sanbi_docks"}, false)
 
 
@@ -109,6 +111,13 @@ func _popups(code: String, name: String, screen: Node) -> void:
 				await _popup(code, "explain › " + card, ExplainDialog.show_for(screen, cards[card]))
 			for e in FishCatalog.entries():
 				await _popup(code, "fish › " + str(e.get("id", "")), FishPopup.show_for(screen, str(e.get("id", "")), {"save": save, "place": "Sanbi"}))
+		"journal":
+			# The Merchants page: its map and hint chips (issue #462).
+			if screen.has_method("_fill_merchants"):
+				screen.set("_page", 1)
+				screen.call("_fill")
+				await _frames()
+				_check(code, "journal › Merchants", screen)
 		"play_map":
 			# Each place's pop-up, where Sinoi is and away.
 			for p in Travel.places():

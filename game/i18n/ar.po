@@ -341,6 +341,9 @@ msgstr "قطيع ووزن"
 msgid "A.G."
 msgstr "A.G."
 
+msgid "About halfway to the next heart. Keep selling fish here."
+msgstr "في منتصف الطريق تقريبًا إلى القلب التالي. واصل بيع السمك هنا."
+
 #. data/inns.json: names.Waterfall.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Above the Clouds Hotel"
 msgstr "فندق أبوف ذا كلاودز"
@@ -388,6 +391,15 @@ msgstr "لصوص ألديميري"
 msgid "All fish"
 msgstr "كل السمك"
 
+msgid "All hearts"
+msgstr "كل القلوب"
+
+msgid "Almost"
+msgstr "تقريبًا"
+
+msgid "Almost at the next heart. A few more sales here."
+msgstr "القلب التالي على وشك الامتلاء. بضع بيعات أخرى هنا."
+
 #, c-format
 msgid "Also called: %s"
 msgstr "يُسمّى أيضًا: %s"
@@ -430,6 +442,12 @@ msgstr "مرافق حارس. ونُزُل الطريق بنصف السعر."
 #. data/road_events.json: bandit_leftovers.text (an event on the road; kid friendly, plain words)
 msgid "An overturned cart, a cold fire, sacks torn open: bandits left in a hurry. Something big shifts behind the cart. It could be a trap."
 msgstr "عربة مقلوبة، ونار باردة، وأكياس ممزّقة: غادر اللصوص على عجل. شيء كبير يتحرك خلف العربة. قد يكون فخًّا."
+
+msgid "Any sale here now fills the next heart."
+msgstr "أي بيعة هنا الآن تملأ القلب التالي."
+
+msgid "Any sale now"
+msgstr "أي بيعة الآن"
 
 msgid "Anywhere but the main menu"
 msgstr "في أي مكان عدا القائمة الرئيسية"
@@ -1497,6 +1515,9 @@ msgstr "كل سمكة يصطادها سينوي تمنحه خبرة. كل مست
 msgid "Every heart filled."
 msgstr "امتلأت كل القلوب."
 
+msgid "Every heart is filled with these merchants."
+msgstr "امتلأت كل القلوب مع هؤلاء التجار."
+
 msgid "Every kind of fish Sinoi has caught: how many, the biggest, the best, and a line about each from the World Lore."
 msgstr "كل نوع من السمك اصطاده سينوي: كم منه، والأكبر، والأفضل، وسطر عن كل نوع من عالم القصة."
 
@@ -1968,6 +1989,9 @@ msgstr "النصف"
 msgid "Half the fare on every trip, and saddlebags: one more tab in the backpack."
 msgstr "نصف الأجرة في كل رحلة، وخُرج: تبويب إضافي في الحقيبة."
 
+msgid "Halfway"
+msgstr "في المنتصف"
+
 #. data/inns.json: names.Waterfall.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Halfway Inn"
 msgstr "نُزُل هافواي"
@@ -2322,6 +2346,9 @@ msgstr "حفظ JSON"
 msgid "Just a ripple"
 msgstr "مجرد تموّج"
 
+msgid "Just begun"
+msgstr "بدأ للتو"
+
 #. data/road_events.json: passing_school: a choice (a button)
 msgid "Just watch"
 msgstr "تفرّج فقط"
@@ -2633,6 +2660,18 @@ msgstr "عربة التاجر"
 
 msgid "Merchants"
 msgstr "التجار"
+
+msgid "Merchants here offer a free ride very often."
+msgstr "يعرض التجار هنا توصيلًا مجانيًا كثيرًا جدًا."
+
+msgid "Merchants here often offer a free ride."
+msgstr "يعرض التجار هنا توصيلًا مجانيًا كثيرًا."
+
+msgid "Merchants here rarely offer a free ride. More hearts make it likelier."
+msgstr "نادرًا ما يعرض التجار هنا توصيلًا مجانيًا. القلوب الأكثر تجعله أرجح."
+
+msgid "Merchants here sometimes offer a free ride."
+msgstr "يعرض التجار هنا توصيلًا مجانيًا أحيانًا."
 
 msgid "Miss"
 msgstr "أخطأت"
@@ -3343,6 +3382,18 @@ msgstr "اركب الموج"
 msgid "Ride with Escort"
 msgstr "ركوبًا مع حراسة"
 
+msgid "Rides: often"
+msgstr "التوصيل: كثيرًا"
+
+msgid "Rides: rare"
+msgstr "التوصيل: نادر"
+
+msgid "Rides: sometimes"
+msgstr "التوصيل: أحيانًا"
+
+msgid "Rides: very often"
+msgstr "التوصيل: كثيرًا جدًا"
+
 msgid "rising"
 msgstr "تصاعدي"
 
@@ -3706,9 +3757,8 @@ msgstr "بِع السمك واشترِ العدّة. الأسعار تتغير �
 msgid "Sell: %s"
 msgstr "بِع: %s"
 
-#, c-format
-msgid "Selling fish in a town makes friends with its merchants: every %d pearls fill a heart. More hearts, more free rides offered at the tavern."
-msgstr "بيع السمك في بلدة يكسبك صداقة تجارها: كل %d بيرل تملأ قلبًا. كلما زادت القلوب، زادت عروض التوصيل المجاني في الحانة."
+msgid "Selling fish in a town makes friends with its merchants. More hearts, more free rides offered at the tavern."
+msgstr "بيع السمك في بلدة يكسبك صداقة تجارها. قلوب أكثر، وتوصيلات مجانية أكثر تُعرض في الحانة."
 
 msgid "Sells and buys everything on the counter at once. Nothing happens until you press it."
 msgstr "يبيع ويشتري كل ما على المنضدة دفعة واحدة. لا يحدث شيء حتى تضغطه."
@@ -3805,6 +3855,9 @@ msgstr "سينوي يتابع إلى %s."
 #, c-format
 msgid "Sinoi is back in %s."
 msgstr "عاد سينوي إلى %s."
+
+msgid "Sinoi is in this town."
+msgstr "سينوي في هذه البلدة."
 
 msgid "Sinoi is on the road. Press Turn back to head home."
 msgstr "سينوي على الطريق. اضغط «ارجع» للعودة إلى البيت."
@@ -4348,6 +4401,9 @@ msgstr "نار مخيّم التجار (مجانًا)"
 
 msgid "The merchants' offer"
 msgstr "عرض التجار"
+
+msgid "The next heart has only just begun. Sell fish here to fill it."
+msgstr "القلب التالي بدأ للتو. بِع السمك هنا لتملأه."
 
 #. data/land_games.json: into_the_school.hint (how to play it)
 msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."

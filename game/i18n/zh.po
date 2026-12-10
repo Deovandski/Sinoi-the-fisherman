@@ -336,6 +336,9 @@ msgstr "一群沃增"
 msgid "A.G."
 msgstr "A.G."
 
+msgid "About halfway to the next heart. Keep selling fish here."
+msgstr "下一颗心大约过半。继续在这里卖鱼吧。"
+
 #. data/inns.json: names.Waterfall.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Above the Clouds Hotel"
 msgstr "阿博夫泽克劳兹酒店"
@@ -383,6 +386,15 @@ msgstr "阿尔德梅里强盗"
 msgid "All fish"
 msgstr "全部的鱼"
 
+msgid "All hearts"
+msgstr "全部满心"
+
+msgid "Almost"
+msgstr "快满了"
+
+msgid "Almost at the next heart. A few more sales here."
+msgstr "下一颗心快满了。在这里再卖几次就好。"
+
 #, c-format
 msgid "Also called: %s"
 msgstr "又名：%s"
@@ -420,6 +432,12 @@ msgstr "有护卫。路边旅店半价。"
 #. data/road_events.json: bandit_leftovers.text (an event on the road; kid friendly, plain words)
 msgid "An overturned cart, a cold fire, sacks torn open: bandits left in a hurry. Something big shifts behind the cart. It could be a trap."
 msgstr "一辆翻倒的车，一堆冷掉的火，被撕开的麻袋：强盗走得很匆忙。车后面有个大家伙在动。可能是个陷阱。"
+
+msgid "Any sale here now fills the next heart."
+msgstr "现在在这里卖什么都能填满下一颗心。"
+
+msgid "Any sale now"
+msgstr "再卖就满"
 
 msgid "Anywhere but the main menu"
 msgstr "主菜单以外的任何地方"
@@ -1362,6 +1380,9 @@ msgstr "西诺伊每钓上一条鱼都会得到经验。每升一级得到一个
 msgid "Every heart filled."
 msgstr "每颗心都填满了。"
 
+msgid "Every heart is filled with these merchants."
+msgstr "和这些商人的心已经全部填满。"
+
 msgid "Every kind of fish Sinoi has caught: how many, the biggest, the best, and a line about each from the World Lore."
 msgstr "Sinoi 钓到过的每种鱼：多少条、最大的、最好的，还有一句来自世界设定的介绍。"
 
@@ -1813,6 +1834,9 @@ msgstr "一半"
 msgid "Half the fare on every trip, and saddlebags: one more tab in the backpack."
 msgstr "每次出行车费减半，还有鞍袋：背包多一个标签页。"
 
+msgid "Halfway"
+msgstr "一半了"
+
 #. data/inns.json: names.Waterfall.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Halfway Inn"
 msgstr "哈夫韦旅店"
@@ -2152,6 +2176,9 @@ msgstr "JSON 存档"
 msgid "Just a ripple"
 msgstr "只是一圈涟漪"
 
+msgid "Just begun"
+msgstr "刚开始"
+
 #. data/road_events.json: passing_school: a choice (a button)
 msgid "Just watch"
 msgstr "看看就好"
@@ -2453,6 +2480,18 @@ msgstr "商人的马车"
 
 msgid "Merchants"
 msgstr "商人"
+
+msgid "Merchants here offer a free ride very often."
+msgstr "这里的商人经常提供免费搭车。"
+
+msgid "Merchants here often offer a free ride."
+msgstr "这里的商人常常提供免费搭车。"
+
+msgid "Merchants here rarely offer a free ride. More hearts make it likelier."
+msgstr "这里的商人很少提供免费搭车。心越多，机会越大。"
+
+msgid "Merchants here sometimes offer a free ride."
+msgstr "这里的商人有时会提供免费搭车。"
 
 msgid "Miss"
 msgstr "失误"
@@ -3148,6 +3187,18 @@ msgstr "乘浪而行"
 msgid "Ride with Escort"
 msgstr "带护卫骑乘"
 
+msgid "Rides: often"
+msgstr "搭车：常有"
+
+msgid "Rides: rare"
+msgstr "搭车：很少"
+
+msgid "Rides: sometimes"
+msgstr "搭车：有时"
+
+msgid "Rides: very often"
+msgstr "搭车：很常有"
+
 msgid "rising"
 msgstr "上升"
 
@@ -3506,9 +3557,8 @@ msgstr "卖鱼、买装备。价格每天都在变，每个市场的价格也不
 msgid "Sell: %s"
 msgstr "卖出：%s"
 
-#, c-format
-msgid "Selling fish in a town makes friends with its merchants: every %d pearls fill a heart. More hearts, more free rides offered at the tavern."
-msgstr "在城镇卖鱼就能和那里的商人交朋友：每 %d 珀尔填满一颗心。心越多，酒馆里越常有人提出免费捎他一程。"
+msgid "Selling fish in a town makes friends with its merchants. More hearts, more free rides offered at the tavern."
+msgstr "在一个城镇卖鱼，就能和那里的商人交朋友。心越多，酒馆里提供的免费搭车就越多。"
 
 msgid "Sells and buys everything on the counter at once. Nothing happens until you press it."
 msgstr "一次卖出并买下柜台上的所有东西。不按就什么都不会发生。"
@@ -3600,6 +3650,9 @@ msgstr "西诺伊继续前往%s。"
 #, c-format
 msgid "Sinoi is back in %s."
 msgstr "西诺伊回到了%s。"
+
+msgid "Sinoi is in this town."
+msgstr "西诺伊就在这个城镇。"
 
 msgid "Sinoi is on the road. Press Turn back to head home."
 msgstr "西诺伊在路上。按“掉头”回家。"
@@ -4138,6 +4191,9 @@ msgstr "商人的篝火（免费）"
 
 msgid "The merchants' offer"
 msgstr "商人的提议"
+
+msgid "The next heart has only just begun. Sell fish here to fill it."
+msgstr "下一颗心才刚开始。在这里卖鱼来填满它。"
 
 #. data/land_games.json: into_the_school.hint (how to play it)
 msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."
