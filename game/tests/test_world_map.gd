@@ -17,6 +17,7 @@ func _initialize() -> void:
 	await _test_switch()
 	await _test_explain()
 	_test_paths()
+	_test_points_lower()
 	await _test_view()
 	# Hifuna is off limits (issue #131): no trips there or through it, and
 	# every other place can still be reached from Sanbi.
@@ -227,8 +228,7 @@ func _test_paths() -> void:
 	_check(missing.is_empty(), "every road and lane has a traced path (missing: %s)" % [missing])
 	var there := Travel.path("Forway", "Sanbi")
 	var back := Travel.path("Sanbi", "Forway")
-	var f := Travel.place("Forway")
-	_check(there.size() >= 6 and there[0].is_equal_approx(Vector2(float(f.x), float(f.y))), "Forway to Sanbi starts at Forway")
+	_check(there.size() >= 6 and there[0].is_equal_approx(Travel.point("Forway")) and there[there.size() - 1].is_equal_approx(Travel.point("Sanbi")), "Forway to Sanbi starts at Forway and ends at Sanbi, where the map draws them")
 	var flipped := back.duplicate()
 	flipped.reverse()
 	_check(flipped == there, "and the way back is the same path turned round")
@@ -238,6 +238,19 @@ func _test_paths() -> void:
 			inside = inside and float(p[0]) >= 0.0 and float(p[0]) <= 1.0 and float(p[1]) >= 0.0 and float(p[1]) <= 1.0
 	_check(inside, "every path stays on the map")
 	_check(Travel.path("Sanbi", "Nowhere").is_empty(), "no path where there's no road")
+
+
+## Places are drawn at the foot of their town's drawing (issue #460): where
+## Deo marked it ('foot' in places.json, pixels of the 720 x 360 map), or 5 px
+## below the lore map's point, which places.json keeps.
+func _test_points_lower() -> void:
+	var f := Travel.place("Forway")
+	_check(Travel.point("Forway").is_equal_approx(Vector2(float(f.x) + 1.5 / 720.0, float(f.y) + 15.0 / 360.0)), "Forway is drawn where Deo marked it, at the foot of its tower")
+	var w := Travel.place("Cruro")
+	_check(not w.has("foot") and Travel.point("Cruro").is_equal_approx(Vector2(float(w.x), float(w.y) + 5.0 / 360.0)), "a place he didn't mark is drawn 5 px of the 360 px map below its point")
+	var map := MapView.new()
+	_check(map.map_pos("Forway").is_equal_approx((Travel.point("Forway") * map.map_size()).round()), "the map draws it there")
+	map.free()
 
 
 func _mouse(c: Control, at: Vector2, down: bool) -> void:
