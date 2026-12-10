@@ -24,7 +24,8 @@ static func support_text() -> String:
 
 
 ## A link by name: "amazon", "world_lore", "series", "github", "website",
-## "deovandski", "wizard_deo", "ai" or "languages".
+## "deovandski", "wizard_deo", "ai", "languages", "soundtrack_youtube" or
+## "soundtrack_suno".
 static func link(link_name: String) -> String:
 	return str(data().get("links", {}).get(link_name, ""))
 

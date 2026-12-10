@@ -1,8 +1,4 @@
 {
- "0fc6d8b047f3": {
-  "en": "<strong>Links.</strong> Nothing on these pages is loaded from another website. The pages link to GitHub, Amazon, Suno, husbandoutworld.com and deovandski.com; one of them hears from your browser only if you press its link, and each has its own privacy policy.",
-  "t": "<strong>链接。</strong>这些页面不会从其他网站加载任何内容。页面上有指向 GitHub、Amazon、Suno、husbandoutworld.com 和 deovandski.com 的链接；只有当你点击某个链接时，对应的网站才会收到你浏览器的请求，而且它们各有自己的隐私政策。"
- },
  "10bd24be98fd": {
   "en": "When you <strong>export</strong> a save, the game writes a JSON file to the place you choose (or your downloads, or your clipboard). When you <strong>import</strong> one, it reads only the file you pick.",
   "t": "当你<strong>导出</strong>存档时，游戏会把一个 JSON 文件写到你选择的位置（或你的下载文件夹，或剪贴板）。当你<strong>导入</strong>存档时，它只读取你选择的那个文件。"
@@ -51,6 +47,10 @@
   "en": "Questions",
   "t": "问题"
  },
+ "a09b29b0202a": {
+  "en": "Links to Amazon, GitHub, the soundtrack on YouTube and Suno, and the author's websites (husbandoutworld.com, deovandski.com and wizarddeosolutions.com) open in your browser; those sites have their own privacy policies.",
+  "t": "指向 Amazon、GitHub、YouTube 和 Suno 上的原声音乐，以及作者网站（husbandoutworld.com、deovandski.com 和 wizarddeosolutions.com）的链接会在你的浏览器中打开；这些网站有各自的隐私政策。"
+ },
  "a583db50031a": {
   "en": "Last updated December 6, 2026. Copyright (c) 2026, Deovandski Skibinski Junior.",
   "t": "最后更新于 2026 年 12 月 6 日。版权所有 (c) 2026，Deovandski Skibinski Junior。"
@@ -71,9 +71,9 @@
   "en": "If you install the app from Google Play, Google handles the download and may collect data under its own policies. The app itself adds nothing.",
   "t": "如果你从 Google Play 安装应用，下载由 Google 处理，Google 可能会依照其自身的政策收集数据。应用本身不会增加任何收集。"
  },
- "f64d5edb0a1f": {
-  "en": "Links to Amazon, GitHub and the author's websites (husbandoutworld.com, deovandski.com and wizarddeosolutions.com) open in your browser; those sites have their own privacy policies.",
-  "t": "指向 Amazon、GitHub 和作者网站（husbandoutworld.com、deovandski.com 和 wizarddeosolutions.com）的链接会在你的浏览器中打开；这些网站有各自的隐私政策。"
+ "f1ff318da9ec": {
+  "en": "<strong>Links.</strong> Nothing on these pages is loaded from another website. The pages link to GitHub, Amazon, Suno, YouTube, husbandoutworld.com and deovandski.com; one of them hears from your browser only if you press its link, and each has its own privacy policy.",
+  "t": "<strong>链接。</strong>这些页面不会从其他网站加载任何内容。页面上有指向 GitHub、Amazon、Suno、YouTube、husbandoutworld.com 和 deovandski.com 的链接；只有当你点击某个链接时，对应的网站才会收到你浏览器的请求，而且它们各有自己的隐私政策。"
  },
  "f9f98ec16f76": {
   "en": "<strong>Stats for nerds.</strong> The debug page (Settings › DEBUG, <code>debug/</code>) shows what your browser tells the page about itself: browser and device, screen, storage use, connection, page timings. It reads this only to show it to you on that page. Nothing is saved and nothing is sent anywhere; the page only asks this website for its build file (<code>stats.json</code>) and times three small requests to it.",

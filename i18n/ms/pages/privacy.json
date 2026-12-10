@@ -1,8 +1,4 @@
 {
- "0fc6d8b047f3": {
-  "en": "<strong>Links.</strong> Nothing on these pages is loaded from another website. The pages link to GitHub, Amazon, Suno, husbandoutworld.com and deovandski.com; one of them hears from your browser only if you press its link, and each has its own privacy policy.",
-  "t": "<strong>Pautan.</strong> Tiada apa-apa pada halaman ini dimuatkan dari laman web lain. Halaman ini mempunyai pautan ke GitHub, Amazon, Suno, husbandoutworld.com dan deovandski.com; setiap satunya hanya menerima sesuatu daripada pelayar anda jika anda menekan pautannya, dan setiap satu ada dasar privasi sendiri."
- },
  "10bd24be98fd": {
   "en": "When you <strong>export</strong> a save, the game writes a JSON file to the place you choose (or your downloads, or your clipboard). When you <strong>import</strong> one, it reads only the file you pick.",
   "t": "Apabila anda <strong>mengeksport</strong> simpanan, permainan menulis fail JSON ke tempat yang anda pilih (atau ke muat turun, atau papan keratan anda). Apabila anda <strong>mengimport</strong> satu, ia hanya membaca fail yang anda pilih."
@@ -51,6 +47,10 @@
   "en": "Questions",
   "t": "Soalan"
  },
+ "a09b29b0202a": {
+  "en": "Links to Amazon, GitHub, the soundtrack on YouTube and Suno, and the author's websites (husbandoutworld.com, deovandski.com and wizarddeosolutions.com) open in your browser; those sites have their own privacy policies.",
+  "t": "Pautan ke Amazon, GitHub, runut bunyi di YouTube dan Suno, dan laman web pengarang (husbandoutworld.com, deovandski.com dan wizarddeosolutions.com) dibuka dalam pelayar anda; laman itu ada dasar privasi sendiri."
+ },
  "a583db50031a": {
   "en": "Last updated December 6, 2026. Copyright (c) 2026, Deovandski Skibinski Junior.",
   "t": "Kali terakhir dikemas kini 6 Disember 2026. Hak cipta (c) 2026, Deovandski Skibinski Junior."
@@ -71,9 +71,9 @@
   "en": "If you install the app from Google Play, Google handles the download and may collect data under its own policies. The app itself adds nothing.",
   "t": "Jika anda memasang apl dari Google Play, Google menguruskan muat turun dan mungkin mengumpul data di bawah dasarnya sendiri. Apl itu sendiri tidak menambah apa-apa."
  },
- "f64d5edb0a1f": {
-  "en": "Links to Amazon, GitHub and the author's websites (husbandoutworld.com, deovandski.com and wizarddeosolutions.com) open in your browser; those sites have their own privacy policies.",
-  "t": "Pautan ke Amazon, GitHub dan laman web pengarang (husbandoutworld.com, deovandski.com dan wizarddeosolutions.com) dibuka dalam pelayar anda; laman itu ada dasar privasi sendiri."
+ "f1ff318da9ec": {
+  "en": "<strong>Links.</strong> Nothing on these pages is loaded from another website. The pages link to GitHub, Amazon, Suno, YouTube, husbandoutworld.com and deovandski.com; one of them hears from your browser only if you press its link, and each has its own privacy policy.",
+  "t": "<strong>Pautan.</strong> Tiada apa-apa pada halaman ini dimuatkan dari laman web lain. Halaman ini mempunyai pautan ke GitHub, Amazon, Suno, YouTube, husbandoutworld.com dan deovandski.com; setiap satunya hanya menerima sesuatu daripada pelayar anda jika anda menekan pautannya, dan setiap satu ada dasar privasi sendiri."
  },
  "f9f98ec16f76": {
   "en": "<strong>Stats for nerds.</strong> The debug page (Settings › DEBUG, <code>debug/</code>) shows what your browser tells the page about itself: browser and device, screen, storage use, connection, page timings. It reads this only to show it to you on that page. Nothing is saved and nothing is sent anywhere; the page only asks this website for its build file (<code>stats.json</code>) and times three small requests to it.",

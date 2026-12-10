@@ -1,8 +1,4 @@
 {
- "0fc6d8b047f3": {
-  "en": "<strong>Links.</strong> Nothing on these pages is loaded from another website. The pages link to GitHub, Amazon, Suno, husbandoutworld.com and deovandski.com; one of them hears from your browser only if you press its link, and each has its own privacy policy.",
-  "t": "<strong>Liên kết.</strong> Không có gì trên các trang này được tải từ trang web khác. Các trang có liên kết tới GitHub, Amazon, Suno, husbandoutworld.com và deovandski.com; mỗi trang đó chỉ nhận được yêu cầu từ trình duyệt của bạn khi bạn nhấn vào liên kết của nó, và mỗi trang có chính sách quyền riêng tư riêng."
- },
  "10bd24be98fd": {
   "en": "When you <strong>export</strong> a save, the game writes a JSON file to the place you choose (or your downloads, or your clipboard). When you <strong>import</strong> one, it reads only the file you pick.",
   "t": "Khi bạn <strong>xuất</strong> một bản lưu, trò chơi ghi một tệp JSON vào nơi bạn chọn (hoặc thư mục tải xuống, hoặc bộ nhớ tạm). Khi bạn <strong>nhập</strong> một bản lưu, nó chỉ đọc tệp bạn chọn."
@@ -51,6 +47,10 @@
   "en": "Questions",
   "t": "Câu hỏi"
  },
+ "a09b29b0202a": {
+  "en": "Links to Amazon, GitHub, the soundtrack on YouTube and Suno, and the author's websites (husbandoutworld.com, deovandski.com and wizarddeosolutions.com) open in your browser; those sites have their own privacy policies.",
+  "t": "Liên kết tới Amazon, GitHub, nhạc nền trên YouTube và Suno, và các trang web của tác giả (husbandoutworld.com, deovandski.com và wizarddeosolutions.com) mở trong trình duyệt của bạn; các trang đó có chính sách quyền riêng tư riêng."
+ },
  "a583db50031a": {
   "en": "Last updated December 6, 2026. Copyright (c) 2026, Deovandski Skibinski Junior.",
   "t": "Cập nhật lần cuối ngày 6 tháng 12 năm 2026. Bản quyền (c) 2026, Deovandski Skibinski Junior."
@@ -71,9 +71,9 @@
   "en": "If you install the app from Google Play, Google handles the download and may collect data under its own policies. The app itself adds nothing.",
   "t": "Nếu bạn cài ứng dụng từ Google Play, Google xử lý việc tải xuống và có thể thu thập dữ liệu theo chính sách riêng. Bản thân ứng dụng không thêm gì."
  },
- "f64d5edb0a1f": {
-  "en": "Links to Amazon, GitHub and the author's websites (husbandoutworld.com, deovandski.com and wizarddeosolutions.com) open in your browser; those sites have their own privacy policies.",
-  "t": "Liên kết tới Amazon, GitHub và các trang web của tác giả (husbandoutworld.com, deovandski.com và wizarddeosolutions.com) mở trong trình duyệt của bạn; các trang đó có chính sách quyền riêng tư riêng."
+ "f1ff318da9ec": {
+  "en": "<strong>Links.</strong> Nothing on these pages is loaded from another website. The pages link to GitHub, Amazon, Suno, YouTube, husbandoutworld.com and deovandski.com; one of them hears from your browser only if you press its link, and each has its own privacy policy.",
+  "t": "<strong>Liên kết.</strong> Không có gì trên các trang này được tải từ trang web khác. Các trang có liên kết tới GitHub, Amazon, Suno, YouTube, husbandoutworld.com và deovandski.com; mỗi trang đó chỉ nhận được yêu cầu từ trình duyệt của bạn khi bạn nhấn vào liên kết của nó, và mỗi trang có chính sách quyền riêng tư riêng."
  },
  "f9f98ec16f76": {
   "en": "<strong>Stats for nerds.</strong> The debug page (Settings › DEBUG, <code>debug/</code>) shows what your browser tells the page about itself: browser and device, screen, storage use, connection, page timings. It reads this only to show it to you on that page. Nothing is saved and nothing is sent anywhere; the page only asks this website for its build file (<code>stats.json</code>) and times three small requests to it.",

@@ -1,7 +1,8 @@
 class_name SettingsPanel
 extends OverlayPanel
 ## Settings (issue #91): the Music and Sound effects volumes, as sliders
-## from 0 (off) to 100%, the language and the Battery saver (issue #451). Opened by the gear (SettingsGear). Changes are heard
+## from 0 (off) to 100%, links to the soundtrack (issue #421), the language and
+## the Battery saver (issue #451). Opened by the gear (SettingsGear). Changes are heard
 ## at once and saved when a slider is let go and when the panel closes.
 ## Tap outside the panel, or Done, to close.
 ##
@@ -17,6 +18,7 @@ func build() -> void:
 	box.add_child(label(tr("Settings"), 10, Color("f3e3b3")))
 	box.add_child(_slider_row(tr("Music"), "music_volume", ""))
 	box.add_child(_slider_row(tr("Sound effects"), "sounds_volume", "coin"))
+	box.add_child(_soundtrack_row())
 	box.add_child(_language_row())
 	box.add_child(_battery_row())
 	var done := Button.new()
@@ -54,6 +56,20 @@ func _slider_row(title: String, key: String, sample: String) -> VBoxContainer:
 			Sound.play(sample)
 		_save())
 	col.add_child(slider)
+	return col
+
+
+## The soundtrack (issue #421): Deovandski's playlists of every song in the
+## game, on YouTube and on Suno. Each opens in a new browser tab.
+func _soundtrack_row() -> VBoxContainer:
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 1)
+	col.add_child(label(tr("The soundtrack"), 8, Color("eef6fa")))
+	var row := UiParts.flow_row()
+	# The sites' own names: the heading says what they hold, and names aren't translated.
+	row.add_child(UiParts.small_button("YouTube", func(): Credits.open("soundtrack_youtube")))
+	row.add_child(UiParts.small_button("Suno", func(): Credits.open("soundtrack_suno")))
+	col.add_child(row)
 	return col
 
 
