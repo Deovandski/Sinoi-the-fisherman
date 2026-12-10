@@ -984,6 +984,9 @@ msgstr "死里逃生"
 msgid "Closed: it's Forrday, the rest day. The embassy opens again tomorrow: %s"
 msgstr "关门：今天是福日，休息日。大使馆明天再开：%s"
 
+msgid "Closes the game the way a crash would. Open it again and it offers to report the crash."
+msgstr "像崩溃那样关闭游戏。再次打开时，游戏会提议报告这次崩溃。"
+
 #. data/inns.json: names.Endlessboil.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Cloud Maker Camp"
 msgstr "克劳德梅克营地"
@@ -1061,6 +1064,12 @@ msgstr "快摇！"
 
 msgid "Cranking!"
 msgstr "摇线中！"
+
+msgid "Crash test"
+msgstr "崩溃测试"
+
+msgid "Crash the game"
+msgstr "让游戏崩溃"
 
 #. data/steen.json: stages.craving.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Craving"
@@ -3640,6 +3649,9 @@ msgstr "进行中…… %d / %d"
 #, c-format
 msgid "Pre-production build %s"
 msgstr "前期制作版 %s"
+
+msgid "Press again to crash"
+msgstr "再按一次即崩溃"
 
 msgid "Press an inn to see it on the map."
 msgstr "点一家旅店，在地图上查看。"

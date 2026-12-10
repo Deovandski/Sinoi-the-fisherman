@@ -984,6 +984,9 @@ msgstr "아슬아슬"
 msgid "Closed: it's Forrday, the rest day. The embassy opens again tomorrow: %s"
 msgstr "휴관: 오늘은 포데이, 쉬는 날이에요. 대사관은 내일 다시 열어요: %s"
 
+msgid "Closes the game the way a crash would. Open it again and it offers to report the crash."
+msgstr "충돌처럼 게임을 종료해요. 다시 열면 충돌을 보고하라고 권해요."
+
 #. data/inns.json: names.Endlessboil.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Cloud Maker Camp"
 msgstr "클라우드 메이커 캠프"
@@ -1061,6 +1064,12 @@ msgstr "감아!"
 
 msgid "Cranking!"
 msgstr "감는 중!"
+
+msgid "Crash test"
+msgstr "충돌 테스트"
+
+msgid "Crash the game"
+msgstr "게임 충돌시키기"
 
 #. data/steen.json: stages.craving.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Craving"
@@ -3640,6 +3649,9 @@ msgstr "진행 중... %d / %d"
 #, c-format
 msgid "Pre-production build %s"
 msgstr "프리프로덕션 빌드 %s"
+
+msgid "Press again to crash"
+msgstr "한 번 더 누르면 충돌"
 
 msgid "Press an inn to see it on the map."
 msgstr "여관을 누르면 지도에서 볼 수 있어요."

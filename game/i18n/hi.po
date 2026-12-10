@@ -987,6 +987,9 @@ msgstr "बाल-बाल बचे"
 msgid "Closed: it's Forrday, the rest day. The embassy opens again tomorrow: %s"
 msgstr "बंद: आज फ़ॉरडे है, आराम का दिन। दूतावास कल फिर खुलेगा: %s"
 
+msgid "Closes the game the way a crash would. Open it again and it offers to report the crash."
+msgstr "गेम को वैसे ही बंद करता है जैसे क्रैश करता है। फिर से खोलें, तो गेम क्रैश की रिपोर्ट करने को कहेगा।"
+
 #. data/inns.json: names.Endlessboil.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Cloud Maker Camp"
 msgstr "क्लाउड मेकर कैंप"
@@ -1064,6 +1067,12 @@ msgstr "घुमाओ!"
 
 msgid "Cranking!"
 msgstr "घुमा रहे हैं!"
+
+msgid "Crash test"
+msgstr "क्रैश टेस्ट"
+
+msgid "Crash the game"
+msgstr "गेम क्रैश करें"
 
 #. data/steen.json: stages.craving.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Craving"
@@ -3684,6 +3693,9 @@ msgstr "खेल रहा है... %d में से %d"
 #, c-format
 msgid "Pre-production build %s"
 msgstr "प्री-प्रोडक्शन बिल्ड %s"
+
+msgid "Press again to crash"
+msgstr "क्रैश करने के लिए फिर दबाएँ"
 
 msgid "Press an inn to see it on the map."
 msgstr "नक़्शे पर देखने के लिए किसी सराय को दबाएँ।"

@@ -984,6 +984,9 @@ msgstr "危機一髪"
 msgid "Closed: it's Forrday, the rest day. The embassy opens again tomorrow: %s"
 msgstr "閉館：今日はフォーデイ、休みの日。大使館は明日また開く：%s"
 
+msgid "Closes the game the way a crash would. Open it again and it offers to report the crash."
+msgstr "クラッシュと同じようにゲームを終了する。もう一度開くと、クラッシュの報告をすすめてくる。"
+
 #. data/inns.json: names.Endlessboil.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Cloud Maker Camp"
 msgstr "クラウド・メーカー・キャンプ"
@@ -1061,6 +1064,12 @@ msgstr "巻け！"
 
 msgid "Cranking!"
 msgstr "巻いてる！"
+
+msgid "Crash test"
+msgstr "クラッシュテスト"
+
+msgid "Crash the game"
+msgstr "ゲームをクラッシュさせる"
 
 #. data/steen.json: stages.craving.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Craving"
@@ -3640,6 +3649,9 @@ msgstr "プレイ中… %d / %d"
 #, c-format
 msgid "Pre-production build %s"
 msgstr "プリプロダクション版 %s"
+
+msgid "Press again to crash"
+msgstr "もう一度押すとクラッシュ"
 
 msgid "Press an inn to see it on the map."
 msgstr "宿屋を押すと地図で見られる。"

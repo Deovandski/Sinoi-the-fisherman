@@ -984,6 +984,9 @@ msgstr "Nyaris"
 msgid "Closed: it's Forrday, the rest day. The embassy opens again tomorrow: %s"
 msgstr "Tutup: hari ini Forrday, hari rehat. Kedutaan dibuka semula esok: %s"
 
+msgid "Closes the game the way a crash would. Open it again and it offers to report the crash."
+msgstr "Menutup permainan seperti ranap. Buka semula dan ia menawarkan untuk melaporkan ranap itu."
+
 #. data/inns.json: names.Endlessboil.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Cloud Maker Camp"
 msgstr "Cloud Maker Camp"
@@ -1061,6 +1064,12 @@ msgstr "PUSING KUAT!"
 
 msgid "Cranking!"
 msgstr "Sedang memusing!"
+
+msgid "Crash test"
+msgstr "Ujian ranap"
+
+msgid "Crash the game"
+msgstr "Ranapkan permainan"
 
 #. data/steen.json: stages.craving.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Craving"
@@ -3640,6 +3649,9 @@ msgstr "Bermain... %d daripada %d"
 #, c-format
 msgid "Pre-production build %s"
 msgstr "Binaan praproduksi %s"
+
+msgid "Press again to crash"
+msgstr "Tekan sekali lagi untuk ranap"
 
 msgid "Press an inn to see it on the map."
 msgstr "Tekan rumah tumpangan untuk melihatnya di peta."

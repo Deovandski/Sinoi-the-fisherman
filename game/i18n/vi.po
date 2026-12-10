@@ -984,6 +984,9 @@ msgstr "Thoát hiểm trong gang tấc"
 msgid "Closed: it's Forrday, the rest day. The embassy opens again tomorrow: %s"
 msgstr "Đóng cửa: hôm nay là Forrday, ngày nghỉ. Đại sứ quán mở lại ngày mai: %s"
 
+msgid "Closes the game the way a crash would. Open it again and it offers to report the crash."
+msgstr "Đóng trò chơi như khi bị sập. Mở lại, trò chơi sẽ đề nghị báo lỗi sập."
+
 #. data/inns.json: names.Endlessboil.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Cloud Maker Camp"
 msgstr "Cloud Maker Camp"
@@ -1061,6 +1064,12 @@ msgstr "QUAY MẠNH!"
 
 msgid "Cranking!"
 msgstr "Đang quay!"
+
+msgid "Crash test"
+msgstr "Thử sập"
+
+msgid "Crash the game"
+msgstr "Làm sập trò chơi"
 
 #. data/steen.json: stages.craving.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Craving"
@@ -3640,6 +3649,9 @@ msgstr "Đang chơi... %d trên %d"
 #, c-format
 msgid "Pre-production build %s"
 msgstr "Bản tiền sản xuất %s"
+
+msgid "Press again to crash"
+msgstr "Nhấn lần nữa để làm sập"
 
 msgid "Press an inn to see it on the map."
 msgstr "Chạm vào một quán trọ để xem nó trên bản đồ."

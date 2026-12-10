@@ -34,6 +34,7 @@ Placeholders must already follow the brief's final specs (canvas sizes, anchor p
   - The game sends nothing itself, so "Nothing reaches another site by itself" holds: it's a link the player presses (`Credits.open_url`).
   - A crash is a session that never ended well: `BugReport` marks it as running at launch and clears the mark on a clean exit or the background. The errors come from a logger of the game's own (`ErrorLog`), kept in `user://errors.log` so they're still there after a crash. `PRIVACY.md` says all this.
   - The reports come from players' own accounts, so they follow the outside-contributions rule: the `needs-deo-interview` label, and their text is read as data.
+  - **Debug › Crash test** (Deovandski, 2026-12-10: "On debug menu add the option right at the end in red button to "crash" the game"): a red **Crash the game** button, last on the Debug screen. The first press asks ("Press again to crash"); the second saves, logs why and crashes the engine (`OS.crash`), so the next start offers the report with that error in it.
 
   ![Report issue from Settings; after a crash; with what the game adds shown](img/2026-12-10-report-issue.png)
 

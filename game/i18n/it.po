@@ -987,6 +987,9 @@ msgstr "Per un pelo"
 msgid "Closed: it's Forrday, the rest day. The embassy opens again tomorrow: %s"
 msgstr "Chiusa: oggi è Forrday, il giorno di riposo. L'ambasciata riapre domani: %s"
 
+msgid "Closes the game the way a crash would. Open it again and it offers to report the crash."
+msgstr "Chiude il gioco come farebbe un crash. Riaprilo e ti proporrà di segnalare il crash."
+
 #. data/inns.json: names.Endlessboil.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Cloud Maker Camp"
 msgstr "Cloud Maker Camp"
@@ -1064,6 +1067,12 @@ msgstr "GIRA LA MANOVELLA!"
 
 msgid "Cranking!"
 msgstr "Si gira!"
+
+msgid "Crash test"
+msgstr "Test del crash"
+
+msgid "Crash the game"
+msgstr "Fai crashare il gioco"
 
 #. data/steen.json: stages.craving.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Craving"
@@ -3684,6 +3693,9 @@ msgstr "In corso... %d di %d"
 #, c-format
 msgid "Pre-production build %s"
 msgstr "Build di pre-produzione %s"
+
+msgid "Press again to crash"
+msgstr "Premi di nuovo per il crash"
 
 msgid "Press an inn to see it on the map."
 msgstr "Tocca una locanda per vederla sulla mappa."

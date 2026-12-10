@@ -1153,6 +1153,10 @@ msgstr ""
 msgid "Closed: it's Forrday, the rest day. The embassy opens again tomorrow: %s"
 msgstr ""
 
+#: scripts/debug_menu.gd
+msgid "Closes the game the way a crash would. Open it again and it offers to report the crash."
+msgstr ""
+
 #. data/inns.json: names.Endlessboil.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Cloud Maker Camp"
 msgstr ""
@@ -1245,6 +1249,14 @@ msgstr ""
 
 #: scripts/fight/modes/reel_spin.gd
 msgid "Cranking!"
+msgstr ""
+
+#: scripts/debug_menu.gd
+msgid "Crash test"
+msgstr ""
+
+#: scripts/debug_menu.gd
+msgid "Crash the game"
 msgstr ""
 
 #. data/steen.json: stages.craving.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
@@ -4401,6 +4413,10 @@ msgstr ""
 #: scripts/main.gd
 #, c-format
 msgid "Pre-production build %s"
+msgstr ""
+
+#: scripts/debug_menu.gd
+msgid "Press again to crash"
 msgstr ""
 
 #: scripts/inns_test.gd

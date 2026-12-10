@@ -987,6 +987,9 @@ msgstr "Il était moins une"
 msgid "Closed: it's Forrday, the rest day. The embassy opens again tomorrow: %s"
 msgstr "Fermée : c'est Forrday, le jour de repos. L'ambassade rouvre demain : %s"
 
+msgid "Closes the game the way a crash would. Open it again and it offers to report the crash."
+msgstr "Ferme le jeu comme le ferait un plantage. Rouvre-le et il proposera de signaler le plantage."
+
 #. data/inns.json: names.Endlessboil.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Cloud Maker Camp"
 msgstr "Cloud Maker Camp"
@@ -1064,6 +1067,12 @@ msgstr "MOULINE !"
 
 msgid "Cranking!"
 msgstr "Ça mouline !"
+
+msgid "Crash test"
+msgstr "Test de plantage"
+
+msgid "Crash the game"
+msgstr "Faire planter le jeu"
 
 #. data/steen.json: stages.craving.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Craving"
@@ -3684,6 +3693,9 @@ msgstr "En cours... %d sur %d"
 #, c-format
 msgid "Pre-production build %s"
 msgstr "Version de préproduction %s"
+
+msgid "Press again to crash"
+msgstr "Appuie encore pour planter"
 
 msgid "Press an inn to see it on the map."
 msgstr "Touche une auberge pour la voir sur la carte."

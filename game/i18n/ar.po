@@ -999,6 +999,9 @@ msgstr "نجاة بأعجوبة"
 msgid "Closed: it's Forrday, the rest day. The embassy opens again tomorrow: %s"
 msgstr "مغلقة: اليوم فورداي، يوم الراحة. تفتح السفارة غدًا: %s"
 
+msgid "Closes the game the way a crash would. Open it again and it offers to report the crash."
+msgstr "يُغلق اللعبة كما يفعل الانهيار. افتحها مجددًا وستعرض عليك الإبلاغ عن الانهيار."
+
 #. data/inns.json: names.Endlessboil.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Cloud Maker Camp"
 msgstr "مخيم كلاود ميكر"
@@ -1076,6 +1079,12 @@ msgstr "لِفّ بقوة!"
 
 msgid "Cranking!"
 msgstr "تلفّ!"
+
+msgid "Crash test"
+msgstr "اختبار الانهيار"
+
+msgid "Crash the game"
+msgstr "أسقِط اللعبة"
 
 #. data/steen.json: stages.craving.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Craving"
@@ -3860,6 +3869,9 @@ msgstr "يلعب... %d من %d"
 #, c-format
 msgid "Pre-production build %s"
 msgstr "نسخة ما قبل الإنتاج %s"
+
+msgid "Press again to crash"
+msgstr "اضغط مجددًا للإسقاط"
 
 msgid "Press an inn to see it on the map."
 msgstr "اضغط على نُزُل لتراه على الخريطة."
