@@ -20,9 +20,11 @@ extends Control
 ## Itanema (issue #274) the meter is a red countdown instead: it empties as
 ## the days to pay run out, and the screen says what he owes and by when.
 
-const W := 40.0                     # the card
-const H := 48.0
-const BAR := Rect2(4, 4, 32, 4)     # the meter, inside the card
+## Smaller since #476 (Deovandski: "reduce the loan shark warning on top
+## right and have the forway below it"): ForwayCard sits under it.
+const W := 30.0                     # the card
+const H := 34.0
+const BAR := Rect2(3, 3, 24, 4)     # the meter, inside the card
 const SHARK_BOX := Rect2(12, 11, 22, 37)   # where he is in his 48 x 48 frame
 const BG := Color(0.05, 0.1, 0.16, 0.94)   # the map pop-up's dark blue
 const EDGE := Color("ffd166")

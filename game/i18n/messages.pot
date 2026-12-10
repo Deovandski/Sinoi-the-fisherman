@@ -803,6 +803,10 @@ msgstr ""
 msgid "Before the sharks' threat"
 msgstr ""
 
+#: scripts/debug_saves.gd
+msgid "Behind on Forway and a shark"
+msgstr ""
+
 #: scripts/fish_test.gd
 msgid "bell (up, then down)"
 msgstr ""
@@ -2223,6 +2227,7 @@ msgstr ""
 #: scripts/embassy_screen.gd
 #: scripts/play_map.gd
 #: scripts/ui/explainers.gd
+#: scripts/ui/forway_card.gd
 msgid "Forway embassy"
 msgstr ""
 
@@ -2252,8 +2257,17 @@ msgstr ""
 msgid "Forway takes %d%% of every sale until the loan is paid"
 msgstr ""
 
+#: scripts/ui/forway_card.gd
+#, c-format
+msgid "Forway takes %d%% of everything you sell or hand in until the loan is paid. Pay at any Forway embassy."
+msgstr ""
+
 #: scripts/ui/explainers.gd
 msgid "Forway's cut"
+msgstr ""
+
+#: scripts/debug_saves.gd
+msgid "Forway's notice has come and a Sanbi shark loan is two days late, with little in the purse: the map shows Sinoi's status and both cards."
 msgstr ""
 
 #: scripts/embassy_screen.gd
@@ -4173,6 +4187,7 @@ msgid "Overheard at the tavern"
 msgstr ""
 
 #: scripts/play_map.gd
+#: scripts/ui/forway_card.gd
 #, c-format
 msgid "Owe Forway %s"
 msgstr ""
@@ -4269,6 +4284,7 @@ msgid "Pay it all: %s"
 msgstr ""
 
 #: scripts/play_map.gd
+#: scripts/ui/forway_card.gd
 #, c-format
 msgid "Pay something within %d days, or Forway calls the debt in."
 msgstr ""
@@ -6960,6 +6976,7 @@ msgstr ""
 
 #: scripts/embassy_screen.gd
 #: scripts/play_map.gd
+#: scripts/ui/forway_card.gd
 msgid "Your badge is flagged."
 msgstr ""
 

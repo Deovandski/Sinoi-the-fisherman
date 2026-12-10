@@ -508,7 +508,7 @@ Deo, 2026-12-05: "For the 'market buys hash fish....' And any other place that w
     - The White Roundie festival (a gold pennant with a dot while it's on, or **13d** to go).
     - A White Roundie on the shore. A tap opens its screen, in place of the old wide button.
     - At another place, the waters it has. A place with none shows a hook with a grey ✕, at his own place too.
-  - **Sinoi** (his face; at his place):
+  - **Sinoi** (his face): ~~in the pop-up at his place~~; since [#476](https://github.com/Deovandski/Sinoi-the-fisherman/issues/476), at the top left of the map (below).
     - The inn's buff (a gold steaming bowl).
     - What he owes, as call-outs: Forway in orange (**100**), and the region's loan shark in red (**55**) with the days left (**3d**, red on the last day or when late).
   - **The senses** (the eye): the weather ahead, then the fish he senses by day and at night (after the day and night icons), with whether the school is mostly young or adult. A sensed fish opens its fish pop-up (#290).
@@ -518,6 +518,14 @@ Deo, 2026-12-05: "For the 'market buys hash fish....' And any other place that w
 - **Elsewhere:** the calendar's festival line is a pennant chip. Its "Fish sense: Cloudy at Sanbi." became the eye before the weather chips, with that sentence on hold. The inn's buff line is the bowl chip.
 - **Kept as words:** the warnings by a button (out of energy, a trip costs more than he has, the embassy lends), "No way there from here", why Sinoi won't go somewhere, the way's line under the travel reel, and the other screens' own story text.
 - Tests: `test_notice_chips.gd`.
+- **Sinoi's status at the top left** ([#476](https://github.com/Deovandski/Sinoi-the-fisherman/issues/476); Deovandski, 2026-12-10: "Let's remove all Sinoi status from the city/kingdom panel and put it on top left. If a status is bad Sinoi appears on the top left and the chips appears to the right of him since there could be multiple status."):
+  - His row left the place pop-up. It shows at the top left of the map, his face and then every one of his chips (his Steen, the buff, what he owes and the days left, what he stored), wrapping under him.
+  - It only shows while one of them is bad news: his Steen running out or gone, a Forway loan, or a shark loan where he is.
+  - **The cards at the top right:** the loan sharks' danger card is smaller (30 x 34), and **Forway's card** sits under it while he owes Forway (Deovandski: "We need a forway debt status as well, so reduce the loan shark warning on top right and have the forway below it"). A Forway guard under a meter of what he owes against the 3x limit: green, orange past the notice's 2x. Its edge is gold, orange once the notice has come, and a pulsing red once Forway has called the debt in. Tap or hold it for where the loan stands (`ForwayCard`).
+  - The place pop-up stays clear of both: it opens under the status row, and slides left while it's beside the cards.
+  - Debug › Ready-made saves has **Behind on Forway and a shark**, to see it all.
+
+  ![Behind on Forway and a shark: Sinoi's status at the top left, the smaller shark card and Forway's under it, and the pop-up clear of them; and Forway's notice alone](img/2026-12-10-sinoi-status.png)
 
 ![Notice chips: Freeish at the festival (Hash market, festival, a White Roundie, the buff, Forway and a loan shark), Freeish from Forway (13 days to the festival, the road's 12 circles, 12 nights and an encounter), the same in Arabic and in German.](img/2026-12-05-notice-chips.png)
 

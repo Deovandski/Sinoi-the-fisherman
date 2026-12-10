@@ -687,6 +687,9 @@ msgstr "Ora di dormire:"
 msgid "Before the sharks' threat"
 msgstr "Prima della minaccia degli strozzini"
 
+msgid "Behind on Forway and a shark"
+msgstr "In ritardo con Forway e con uno strozzino"
+
 msgid "bell (up, then down)"
 msgstr "a campana (sale, poi scende)"
 
@@ -1899,8 +1902,15 @@ msgstr "Forway paga %s per ogni rifiuto che porti."
 msgid "Forway takes %d%% of every sale until the loan is paid"
 msgstr "Forway prende il %d%% di ogni vendita finché il prestito non è pagato"
 
+#, c-format
+msgid "Forway takes %d%% of everything you sell or hand in until the loan is paid. Pay at any Forway embassy."
+msgstr "Forway prende il %d%% di tutto ciò che vendi o consegni finché il prestito non è saldato. Paga in qualsiasi ambasciata di Forway."
+
 msgid "Forway's cut"
 msgstr "La parte di Forway"
+
+msgid "Forway's notice has come and a Sanbi shark loan is two days late, with little in the purse: the map shows Sinoi's status and both cards."
+msgstr "È arrivato l’avviso di Forway e un prestito da strozzino a Sanbi è in ritardo di due giorni, con poco nel borsellino: la mappa mostra lo stato di Sinoi ed entrambe le carte."
 
 #, c-format
 msgid "Forway's notice: pay something within %d days, and before you owe %s, or Forway calls the debt in."

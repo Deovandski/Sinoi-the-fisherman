@@ -687,6 +687,9 @@ msgstr "सोने का समय:"
 msgid "Before the sharks' threat"
 msgstr "सूदख़ोरों की धमकी से पहले"
 
+msgid "Behind on Forway and a shark"
+msgstr "फ़ॉरवे और सूदख़ोर दोनों का बकाया"
+
 msgid "bell (up, then down)"
 msgstr "घंटी (ऊपर, फिर नीचे)"
 
@@ -1899,8 +1902,15 @@ msgstr "तुम जो भी कचरा लाओ, फ़ॉरवे ह�
 msgid "Forway takes %d%% of every sale until the loan is paid"
 msgstr "कर्ज़ चुकने तक फ़ॉरवे हर बिक्री का %d%% लेता है"
 
+#, c-format
+msgid "Forway takes %d%% of everything you sell or hand in until the loan is paid. Pay at any Forway embassy."
+msgstr "जब तक क़र्ज़ चुकता नहीं होता, आप जो कुछ बेचते या सौंपते हैं उसका %d%% फ़ॉरवे लेता है। किसी भी फ़ॉरवे दूतावास में चुकाएँ।"
+
 msgid "Forway's cut"
 msgstr "फ़ॉरवे का हिस्सा"
+
+msgid "Forway's notice has come and a Sanbi shark loan is two days late, with little in the purse: the map shows Sinoi's status and both cards."
+msgstr "फ़ॉरवे का नोटिस आ गया है और सनबी में सूदख़ोर का क़र्ज़ दो दिन देर से है, बटुआ लगभग ख़ाली: नक्शा सिनोई की स्थिति और दोनों कार्ड दिखाता है।"
 
 #, c-format
 msgid "Forway's notice: pay something within %d days, and before you owe %s, or Forway calls the debt in."
