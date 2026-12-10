@@ -154,6 +154,10 @@ His answers on the issue added more. Use "Shared Boat" on the water, and the wat
 
 The Vraki code stores routes, not positions, so each place's icon was found by eye on the 2400 x 1200 travel map and stored as a fraction of its width and height (`game/data/places.json`), so a bigger or redrawn map still lines up. Checked by drawing the dots back onto the map.
 
+**Drawn at the foot of the town** ([#460](https://github.com/Deovandski/Sinoi-the-fisherman/issues/460); Deovandski, 2026-12-09: "move all points down ~5px? Basically I want the points to appear at the base of the respective simbolic point"). The map draws each place's dot and name 5 pixels of the 360 px map lower (`Travel.POINT_DROP`, a fraction, so it carries over to a bigger map), at the base of its tower or houses, and the roads and the journey start and end there (`Travel.point()`). `places.json` keeps the points as they are: they match the lore map's own points exactly.
+
+![The Play map and the world map with every place's dot at the foot of its town.](img/2026-12-09-map-points-lower.png)
+
 <!-- Since #58 each place's fishing (kind + spot) is in places.json; the table keeps the scan. -->
 | Place | x, y (px of 2400 x 1200) | Water | Spots so far |
 | --- | --- | --- | --- |

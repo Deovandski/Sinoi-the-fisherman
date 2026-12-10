@@ -14,6 +14,12 @@ extends RefCounted
 
 const ROUTES := "res://data/routes.json"
 const PLACES := "res://data/places.json"
+## Places are drawn this far below their point, as a fraction of the map's
+## height (issue #460; Deovandski, 2026-12-09: "move all points down ~5px …
+## I want the points to appear at the base of the respective simbolic
+## point"): 5 pixels of the 360 px map, at the foot of the town's drawing.
+## places.json keeps the lore map's own points; only the drawing moves.
+const POINT_DROP := 5.0 / 360.0
 
 static var _routes: Array = []
 static var _places: Array = []
@@ -51,10 +57,23 @@ static func path(from: String, to: String) -> Array[Vector2]:
 			continue
 		for p in r.get("path", []):
 			out.append(Vector2(float(p[0]), float(p[1])))
+		# The towns at its ends, where the map draws them (POINT_DROP); a
+		# lane off the map's edge has no town at its far end.
+		if not out.is_empty():
+			out[0] = point(str(r.from))
+			if out.size() >= int(r.circles) + 2:
+				out[out.size() - 1] = point(str(r.to))
 		if not forward:
 			out.reverse()
 		break
 	return out
+
+
+## Where the map draws place `id`, as fractions of the map: its point, moved
+## down to the foot of the town's drawing (POINT_DROP, issue #460).
+static func point(id: String) -> Vector2:
+	var p := place(id)
+	return Vector2(float(p.get("x", 0.5)), float(p.get("y", 0.5)) + POINT_DROP)
 
 
 ## The circles of the road from `from` to `to` (issue #456), in the order he

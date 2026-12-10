@@ -104,8 +104,7 @@ func map_size() -> Vector2:
 
 ## Where a place is on the map, in map pixels.
 func map_pos(id: String) -> Vector2:
-	var p := Travel.place(id)
-	return (Vector2(float(p.get("x", 0.5)), float(p.get("y", 0.5))) * map_size()).round()
+	return (Travel.point(id) * map_size()).round()   # at the foot of the town's drawing (issue #460)
 
 
 func center_on(id: String) -> void:

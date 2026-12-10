@@ -145,9 +145,7 @@ func _build_route() -> void:
 	for leg in _trip.get("legs", []):
 		var path := Travel.path(str(leg.from), str(leg.to))
 		if path.size() < 2:
-			var a: Dictionary = Travel.place(str(leg.from))
-			var b: Dictionary = Travel.place(str(leg.to))
-			path = [Vector2(float(a.get("x", 0)), float(a.get("y", 0))), Vector2(float(b.get("x", 0)), float(b.get("y", 0)))]
+			path = [Travel.point(str(leg.from)), Travel.point(str(leg.to))]
 		var dots := Travel.circles(str(leg.from), str(leg.to))
 		var marks: Array[int] = []   # where each of the leg's circles is in _pts
 		for p in path:
