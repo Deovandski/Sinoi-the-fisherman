@@ -1397,6 +1397,39 @@ def build_land_markers():
         save(img, os.path.join(OUT, "land", "hero_%s_marker12.png" % name))
 
 
+def draw_grill_fish():
+    """Grill the Fish (issue #430): a fish on a spit, rolling, 4 frames of
+    24 x 12 in a 96 x 12 strip (side, back, belly up, belly). Drawn in light,
+    plain colours: the game tints it as it cooks (raw, golden, burnt), so
+    every fish uses the same picture. The spit is the middle row."""
+    strip = new(96, 12)
+    for f in range(4):
+        img = new(24, 12)
+        line(img, 0, 6, 23, 6, "wood_dk")          # the spit
+        if f in (0, 2):                             # side on, belly down / up
+            belly = 1 if f == 0 else -1
+            ellipse(img, 11, 6, 7, 3, "grey_lt")
+            ellipse(img, 11, 6 + belly * 2, 5, 1, "white")
+            poly(img, [(3, 6), (0, 3), (0, 9)], "grey_lt")   # tail
+            put(img, 15, 6 - belly * 1, "ink")                # eye
+            line(img, 9, 6 - belly * 2, 13, 6 - belly * 2, "grey")  # fin line
+            for x in (7, 10, 13):                  # grill marks
+                put(img, x, 6 + belly * 2, "grey")
+        else:                                       # end on: a thin fish
+            ellipse(img, 11, 6, 7, 2, "grey" if f == 1 else "white")
+            line(img, 6, 6, 15, 6, "grey_dk" if f == 1 else "grey_lt")   # back fin / belly seam
+            poly(img, [(3, 6), (0, 4), (0, 8)], "grey_lt")
+        line(img, 0, 6, 2, 6, "wood_dk")
+        line(img, 20, 6, 23, 6, "wood_dk")
+        outline(img)
+        strip.paste(img, (f * 24, 0), img)
+    return strip
+
+
+def build_grill():
+    save(draw_grill_fish(), os.path.join(OUT, "land", "grill_fish.png"))
+
+
 # --- Boats ----------------------------------------------------------------------------------------
 # Each boat has a back layer (behind Sinoi: mast, sail, cabin) and a front layer
 # (the hull, over his legs), and a stand point where his feet go. The
@@ -3026,6 +3059,7 @@ def main():
     build_gear()
     fish = build_fish()
     build_land_markers()
+    build_grill()
     boats = build_boats()
     spots = build_spots()
     build_intro()

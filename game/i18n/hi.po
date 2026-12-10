@@ -708,6 +708,9 @@ msgstr "दिन में"
 msgid "by the campfire"
 msgstr "अलाव के पास"
 
+msgid "By the fire"
+msgstr "अलाव के पास"
+
 msgid "Calendar"
 msgstr "कैलेंडर"
 
@@ -1880,6 +1883,25 @@ msgid "Great shaking!"
 msgstr "बढ़िया हिलाया!"
 
 #, c-format
+msgid "Grill a %s"
+msgstr "%s भूनो"
+
+msgid "Grill a fish for supper? Cooked well, Sinoi wakes with more energy. Burnt, it's lost."
+msgstr "रात के खाने के लिए मछली भूनें? अच्छी सिकी तो Sinoi ज़्यादा ऊर्जा के साथ जागेगा। जल गई तो गई।"
+
+#, c-format
+msgid "Grill a young %s"
+msgstr "छोटी %s भूनो"
+
+#, c-format
+msgid "Grill the %s"
+msgstr "%s भूनो"
+
+#. data/land_games.json: grill_fish.name (a land game: Sinoi off the line)
+msgid "Grill the Fish"
+msgstr "मछली भूनो"
+
+#, c-format
 msgid "Grows %d%% a day. All of it is due in %d day."
 msgid_plural "Grows %d%% a day. All of it is due in %d days."
 msgstr[0] "रोज़ %d%% बढ़ता है। पूरा %d दिन में देय।"
@@ -2844,6 +2866,9 @@ msgstr "अभी नहीं"
 
 msgid "Not sold here"
 msgstr "यहाँ नहीं बिकता"
+
+msgid "Not tonight"
+msgstr "आज रात नहीं"
 
 msgid "Not used anywhere"
 msgstr "कहीं इस्तेमाल नहीं"
@@ -3814,6 +3839,10 @@ msgstr "सिनोई हर सुबह अपने आप स्टीन 
 msgid "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log, down to duck under a branch. Grab the bubbles for a boost."
 msgstr "सिनोई तेज़ी से निकलता है। लेन बदलने के लिए बाएँ या दाएँ स्वाइप करें, लट्ठा कूदने के लिए ऊपर, डाल के नीचे झुकने के लिए नीचे। तेज़ी के लिए बुलबुले पकड़ें।"
 
+#, c-format
+msgid "Sinoi eats the grilled %s."
+msgstr "Sinoi भुनी हुई %s खाता है।"
+
 msgid "Sinoi had already paid him."
 msgstr "सिनोई पहले ही चुका चुका था।"
 
@@ -4319,6 +4348,10 @@ msgstr "इस सेव में कोई वर्शन नंबर नह
 msgid "Tha’ll’sell’"
 msgstr "ये’बि’केगी’"
 
+#, c-format
+msgid "The %s burnt to a crisp."
+msgstr "%s जलकर कोयला हो गई।"
+
 #. data/fight_modes.json: harpoon_swing.hint
 msgid "The aim sways over the fish below. Tap to throw when it's over the fish's middle."
 msgstr "निशाना नीचे की मछली के ऊपर झूलता है। जब वह मछली के बीच के ऊपर हो, फेंकने के लिए टैप करें।"
@@ -4743,6 +4776,10 @@ msgstr "वापस मुड़ें"
 msgid "Turn the coral!"
 msgstr "मूंगा घुमाएँ!"
 
+#. data/land_games.json: grill_fish.hint (how to play it)
+msgid "Turn the spit: slide your finger around the disc the way the arrows go. Too slow and it burns. When the fire flares up, the rim turns red: ease off. When the coals die down, turn fast!"
+msgstr "सींख घुमाओ: तीरों की दिशा में चक्के के चारों ओर उँगली फिराओ। बहुत धीमे तो जल जाएगी। जब आग भड़के, किनारा लाल हो जाता है: धीमे करो। जब अंगारे बुझने लगें, तेज़ घुमाओ!"
+
 #. data/fight_modes.json: twin_drift.name
 msgid "Twin Drift"
 msgstr "जुड़वाँ बहाव"
@@ -4825,6 +4862,10 @@ msgstr "लहर का निशान"
 #, c-format
 msgid "Wake with %d energy."
 msgstr "%d ऊर्जा के साथ जागें।"
+
+#, c-format
+msgid "Wake with %d more energy."
+msgstr "%d ज़्यादा ऊर्जा के साथ जागो।"
 
 msgid "Walk"
 msgstr "पैदल"

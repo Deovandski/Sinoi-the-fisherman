@@ -9,6 +9,7 @@
 		"'hero' is what it draws where its fish game draws the fish (issue #262; Deovandski, 2026-12-04: yes, Sinoi instead of a fish): 'sinoi', 'boat' or 'beast' (the creature Scare Them Off chases back), a 12 x 12 marker (assets/land/hero_<hero>_marker12.png, a placeholder from tools/mock_art.py until the illustrator's); '' keeps the engine's own picture (Ride the Swell's skiff).",
 		"A road event's choice can set its own 'hero' ('boat' for the sea fog).",
 		"Debug › Land games plays them as the road does.",
+		"Grill the Fish (issue #430; Deovandski: 'When travelling we give sinoi the option to grill a fish on a campfire and Sinoi had to play a minigame of rolling the fish in the fire. Sinoi can use small or medium fish for it. We will play the same animation regardless of the fish.'): at a fire on the road he turns a fish on a spit, on Reel Spin's code: steady turning cooks it, too slow and it burns, a flare-up (the engine's run) wants easing off, dying coals (its crank) want fast turns. What a grilled fish gives is inns.json road › grill.",
 		"Every number is Claude's first guess: tune them here."
 	],
 	"rules": {"start": 0.35, "time": 20.0, "difficulty": 0.3},
@@ -68,6 +69,19 @@
 			"engine": "net_sweep",
 			"hint": "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one.",
 			"tuning": {"spacing": [0.6, 0.4], "pairs": [0.5, 0.7], "spiny": [0.1, 0.2]}
+		},
+		{
+			"id": "grill_fish",
+			"hero": "",
+			"name": "Grill the Fish",
+			"engine": "reel_spin",
+			"hint": "Turn the spit: slide your finger around the disc the way the arrows go. Too slow and it burns. When the fire flares up, the rim turns red: ease off. When the coals die down, turn fast!",
+			"start": 0.3,
+			"time": 25.0,
+			"tuning": {
+				"run_max": [0.6, 0.35],
+				"crank_chance": [0.25, 0.3]
+			}
 		}
 	]
 }

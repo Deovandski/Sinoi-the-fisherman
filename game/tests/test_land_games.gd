@@ -45,12 +45,50 @@ func _init() -> void:
 	# Debug › Land games lists the events that use each game.
 	_check(not LandTestScript.used_by("run_for_it").is_empty(), "the test screen names the events that play Run for It")
 
+	_grill()
+
 	if _failures == 0:
 		print("All land game tests passed.")
 	quit(1 if _failures > 0 else 0)
 
 
 const LandTestScript := preload("res://scripts/land_test.gd")
+const SaveManagerScript := preload("res://scripts/autoload/save_manager.gd")
+
+
+## Grill the Fish (issue #430): by a fire only, small or medium fish only,
+## never a Hash one; grilled well he wakes with more energy, burnt it's lost.
+func _grill() -> void:
+	_check(LandGames.entry(Grill.GAME).get("engine", "") == "reel_spin", "Grill the Fish turns the spit on Reel Spin")
+	_check(Grill.is_fire(Inn.CAMPFIRE) and Grill.is_fire(Inn.MERCHANTS) and Grill.is_fire(Inn.CAMP + "camp_tent" + Inn.FIRE), "a campfire, the merchants' fire and a camp by the fire are fires")
+	_check(not Grill.is_fire(RoadNights.ROUGH) and not Grill.is_fire(Inn.DECK) and not Grill.is_fire(Inn.WAGON) and not Grill.is_fire(Inn.CAMP + "camp_tent"), "rough, on deck, a bunk and a camp away from the fire are not")
+	_check(Grill.grillable(FishCatalog.entry("karkoi")) and Grill.grillable(FishCatalog.entry("sanbi")), "small and medium fish can be grilled")
+	_check(not Grill.grillable(FishCatalog.entry("fihi")), "a heavy fish can't")
+	_check(Grill.grillable(FishCatalog.entry("fihi" + FishCatalog.YOUNG_SUFFIX)), "a young heavy fish is medium: it can")
+	_check(not Grill.grillable(FishCatalog.entry("hash_karkoi")), "a Hash fish is never eaten")
+	_check(Grill.energy_of(FishCatalog.entry("sanbi")) > Grill.energy_of(FishCatalog.entry("karkoi")) and Grill.energy_of(FishCatalog.entry("karkoi")) > 0, "a medium fish fills him more than a small one")
+
+	var save: Dictionary = SaveManagerScript.default_data()
+	var bag := Bags.backpack(save.play)
+	for id in ["karkoi", "sanbi", "sanbi", "fihi", "hash_karkoi"]:
+		bag.add_to_hand(id, 0, {"fish": id, "size_cm": 30.0 if id != "sanbi" or bag.fish().size() < 2 else 20.0})
+	save.play.backpack = bag.to_dict()
+	var picks: Array = Grill.choices(save)
+	var items := picks.map(func(c): return str(c.item))
+	_check(items == ["sanbi", "karkoi"], "he can grill a Sanbi or a Karkoi, best first, one of each (%s)" % [items])
+	var full := Skills.max_energy(save)
+	save.play.energy = 2
+	var bars := Grill.eat(save, "sanbi", true)
+	_check(bars == Grill.energy_of(FishCatalog.entry("sanbi")), "grilled well, a Sanbi gives its bars (%d)" % bars)
+	var left := Bags.backpack(save.play).fish().filter(func(p): return str(p.item) == "sanbi")
+	_check(left.size() == 1 and float(left[0].data.size_cm) == 30.0, "the smaller Sanbi was eaten, the bigger one kept")
+	Grill.wake_fed(save, bars)
+	_check(int(save.play.energy) == mini(2 + bars, full), "he wakes with the meal's bars on top")
+	save.play.energy = full
+	Grill.wake_fed(save, bars)
+	_check(int(save.play.energy) == full, "never more than full")
+	_check(Grill.eat(save, "karkoi", false) == 0 and Grill.choices(save).map(func(c): return str(c.item)) == ["sanbi"], "burnt, the Karkoi is gone and gives nothing")
+	_check(Grill.eat(save, "karkoi", true) == -1, "no Karkoi left to grill")
 
 
 func _check(ok: bool, what: String) -> void:

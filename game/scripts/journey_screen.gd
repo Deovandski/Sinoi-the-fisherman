@@ -338,7 +338,53 @@ func _night(i: int, extra: int, slow := 0) -> void:
 	card.show_event({"title": tr("Night falls"), "text": ask}, choices)
 	card.chosen.connect(func(choice: Dictionary):
 		card.queue_free()
-		_sleep(choice, i, extra, slow), CONNECT_ONE_SHOT)
+		if Grill.is_fire(str(choice.id)) and not Grill.choices(_save).is_empty():
+			_offer_grill(choice, i, extra, slow)
+		else:
+			_sleep(choice, i, extra, slow), CONNECT_ONE_SHOT)
+
+
+## By a fire, he may grill a small or medium fish for supper (issue #430):
+## Grill the Fish decides whether he eats it (more energy in the morning)
+## or burns it. Not offered with Hurry on.
+func _offer_grill(option: Dictionary, i: int, extra: int, slow: int) -> void:
+	var card := RoadEventCard.new()
+	add_child(card)
+	grill_offer(card, _save)
+	card.chosen.connect(func(choice: Dictionary):
+		card.queue_free()
+		if not choice.has("fish"):
+			_sleep(option, i, extra, slow)
+			return
+		_grill(str(choice.fish), option, i, extra, slow), CONNECT_ONE_SHOT)
+
+
+## The "By the fire" card: a fish to grill (its backpack item in "fish"),
+## or not tonight. Also Debug › Road events'.
+static func grill_offer(card: RoadEventCard, save: Dictionary) -> void:
+	var choices := []
+	for c in Grill.choices(save):
+		var words := TranslationServer.translate("Grill a young %s") if c.young else TranslationServer.translate("Grill a %s")
+		choices.append({"text": words % TranslationServer.translate(str(c.name)), "fish": str(c.item)})
+	choices.append({"text": TranslationServer.translate("Not tonight")})
+	card.show_event({"title": TranslationServer.translate("By the fire"), "text": TranslationServer.translate("Grill a fish for supper? Cooked well, Sinoi wakes with more energy. Burnt, it's lost.")}, choices)
+
+
+func _grill(fish: String, option: Dictionary, i: int, extra: int, slow: int) -> void:
+	var run := LandGameRun.new()
+	add_child(run)
+	var view := GrillView.attach(run)
+	run.hold = FightStage.first_time_hold(_save, "land:" + Grill.GAME)
+	run.start(Grill.GAME, tr("Grill the %s") % tr(str(FishCatalog.entry(fish).get("name", fish))))
+	run.finished.connect(func(won: bool):
+		view.burnt = not won
+		var bars := Grill.eat(_save, fish, won)
+		SaveManager.save_local()
+		await get_tree().create_timer(1.0).timeout
+		run.queue_free()
+		var fish_name := tr(str(FishCatalog.entry(fish).get("name", fish)))
+		_say(tr("Sinoi eats the grilled %s.") % fish_name if won else tr("The %s burnt to a crisp.") % fish_name, Color("ffd166") if won else Color("f6757a"))
+		_sleep(option, i, extra, slow, maxi(bars, 0)), CONNECT_ONE_SHOT)
 
 
 ## How he travels (Travel.WAYS; issues #279, #282).
@@ -434,7 +480,7 @@ func _auto_pick(options: Array) -> Dictionary:
 	return {}
 
 
-func _sleep(option: Dictionary, i: int, extra: int, slow := 0) -> void:
+func _sleep(option: Dictionary, i: int, extra: int, slow := 0, meal := 0) -> void:
 	var j: Dictionary = _save.play.journey
 	var id := str(option.id)
 	if _kind(id) != RoadNights.MERCHANTS:
@@ -463,6 +509,9 @@ func _sleep(option: Dictionary, i: int, extra: int, slow := 0) -> void:
 			break
 		outcome = RoadNights.sleep(_save, _rough_here(i), 0)
 		j.nights = int(j.nights) + 1
+	# A grilled fish for supper: more energy in the morning (issue #430).
+	if outcome != "threat" and outcome != "lost":
+		Grill.wake_fed(_save, meal)
 	SaveManager.save_local()
 	_refresh()
 	_say(_night_words(id), Color("ffd166"), true)

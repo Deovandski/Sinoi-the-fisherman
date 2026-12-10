@@ -705,6 +705,9 @@ msgstr "昼"
 msgid "by the campfire"
 msgstr "たき火のそばで"
 
+msgid "By the fire"
+msgstr "たき火のそばで"
+
 msgid "Calendar"
 msgstr "カレンダー"
 
@@ -1850,6 +1853,25 @@ msgid "Great shaking!"
 msgstr "いい振りだ！"
 
 #, c-format
+msgid "Grill a %s"
+msgstr "%sを焼く"
+
+msgid "Grill a fish for supper? Cooked well, Sinoi wakes with more energy. Burnt, it's lost."
+msgstr "夕食に魚を焼く？うまく焼ければ、Sinoiは元気いっぱいで目覚める。焦がしたら、それまで。"
+
+#, c-format
+msgid "Grill a young %s"
+msgstr "若い%sを焼く"
+
+#, c-format
+msgid "Grill the %s"
+msgstr "%sを焼く"
+
+#. data/land_games.json: grill_fish.name (a land game: Sinoi off the line)
+msgid "Grill the Fish"
+msgstr "魚を焼け"
+
+#, c-format
 msgid "Grows %d%% a day. All of it is due in %d day."
 msgid_plural "Grows %d%% a day. All of it is due in %d days."
 msgstr[0] "1日 %d%% 増える。全額の期限まであと %d 日。"
@@ -2807,6 +2829,9 @@ msgstr "今はいい"
 
 msgid "Not sold here"
 msgstr "ここでは売っていない"
+
+msgid "Not tonight"
+msgstr "今夜はやめる"
 
 msgid "Not used anywhere"
 msgstr "どこでも使われていない"
@@ -3773,6 +3798,10 @@ msgstr "シノイは毎朝ひとりでスティーンを1束噛む。ないと�
 msgid "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log, down to duck under a branch. Grab the bubbles for a boost."
 msgstr "シノイが駆け抜ける。左右にスワイプしてレーンを変え、上で丸太を跳び、下で枝の下をくぐる。泡を取るとスピードアップ。"
 
+#, c-format
+msgid "Sinoi eats the grilled %s."
+msgstr "Sinoiは焼いた%sを食べた。"
+
 msgid "Sinoi had already paid him."
 msgstr "シノイはもう返していた。"
 
@@ -4276,6 +4305,10 @@ msgstr "このセーブにはバージョン番号がありません。"
 msgid "Tha’ll’sell’"
 msgstr "こ’い’つ’ぁ’う’れ’る’"
 
+#, c-format
+msgid "The %s burnt to a crisp."
+msgstr "%sは真っ黒に焦げた。"
+
 #. data/fight_modes.json: harpoon_swing.hint
 msgid "The aim sways over the fish below. Tap to throw when it's over the fish's middle."
 msgstr "照準が下の魚の上で揺れる。魚の真ん中の上に来たらタップして投げよう。"
@@ -4699,6 +4732,10 @@ msgstr "引き返す"
 msgid "Turn the coral!"
 msgstr "サンゴを回せ！"
 
+#. data/land_games.json: grill_fish.hint (how to play it)
+msgid "Turn the spit: slide your finger around the disc the way the arrows go. Too slow and it burns. When the fire flares up, the rim turns red: ease off. When the coals die down, turn fast!"
+msgstr "串を回せ：矢印の向きに円盤の上で指をすべらせる。遅すぎると焦げる。火が燃え上がると縁が赤くなる：ゆるめる。炭が弱まったら、速く回せ！"
+
 #. data/fight_modes.json: twin_drift.name
 msgid "Twin Drift"
 msgstr "ツインドリフト"
@@ -4781,6 +4818,10 @@ msgstr "ウェイクトレイル"
 #, c-format
 msgid "Wake with %d energy."
 msgstr "体力 %d で目覚める。"
+
+#, c-format
+msgid "Wake with %d more energy."
+msgstr "目覚めのエネルギー+%d。"
 
 msgid "Walk"
 msgstr "歩き"

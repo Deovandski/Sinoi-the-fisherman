@@ -56,6 +56,7 @@ Sinoi is only 32 pixels tall on a 400-pixel-tall screen, so every detail has to 
 | Line-tension and catch meters | about 160 x 6 | Frame plus fill |
 | Fish marker inside the fight box | 12 x 12 | Must read clearly while moving fast |
 | Land game markers (#262) | 12 x 12 | What a land game draws where its fish game draws the fish: Sinoi (`hero_sinoi`), his rowboat seen from above with him in it (`hero_boat`), a beast's dark shadow (`hero_beast`, the wozens Scare Them Off chases back). One view works for the side-on and top-down games alike. Final files: `game/assets/land/hero_<name>_marker12.png`; mocks in `game/assets/placeholder/land/` |
+| Grill the Fish (#430) | 4 frames of 24 x 12, one 96 x 12 strip | A fish on a spit over the campfire, rolling: side on, back, belly up, belly. One picture for every fish, drawn in light, plain colours: the game tints it raw, golden or burnt as it cooks. The spit runs through the middle row, ends showing on both sides. Code draws the fire, the forked sticks and the smoke. Final file: `game/assets/land/grill_fish.png`; mock in `game/assets/placeholder/land/` |
 | Bobber | 8 x 8 | Plus dip and splash frames |
 | Splash, ripple, sparkle effects | 32 x 32 / 16 x 16 / 8 x 8 | Short animations |
 | Character portraits (shopkeeper, Winga messenger) | 64 x 64 | Stardew's portrait size |

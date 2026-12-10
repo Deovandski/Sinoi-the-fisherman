@@ -720,6 +720,9 @@ msgstr "نهارًا"
 msgid "by the campfire"
 msgstr "بجانب نار المخيّم"
 
+msgid "By the fire"
+msgstr "بجانب النار"
+
 msgid "Calendar"
 msgstr "التقويم"
 
@@ -2000,6 +2003,25 @@ msgid "Great shaking!"
 msgstr "هزّ رائع!"
 
 #, c-format
+msgid "Grill a %s"
+msgstr "اشوِ %s"
+
+msgid "Grill a fish for supper? Cooked well, Sinoi wakes with more energy. Burnt, it's lost."
+msgstr "تشوي سمكة للعشاء؟ إن نضجت جيدًا يستيقظ Sinoi بطاقة أكبر. وإن احترقت، ضاعت."
+
+#, c-format
+msgid "Grill a young %s"
+msgstr "اشوِ %s صغيرة"
+
+#, c-format
+msgid "Grill the %s"
+msgstr "اشوِ %s"
+
+#. data/land_games.json: grill_fish.name (a land game: Sinoi off the line)
+msgid "Grill the Fish"
+msgstr "اشوِ السمكة"
+
+#, c-format
 msgid "Grows %d%% a day. All of it is due in %d day."
 msgid_plural "Grows %d%% a day. All of it is due in %d days."
 msgstr[0] "يزيد %d%% يوميًا. كله مستحق خلال %d يوم."
@@ -2993,6 +3015,9 @@ msgstr "ليس الآن"
 msgid "Not sold here"
 msgstr "لا يُباع هنا"
 
+msgid "Not tonight"
+msgstr "ليس الليلة"
+
 msgid "Not used anywhere"
 msgstr "غير مستخدمة في أي مكان"
 
@@ -3978,6 +4003,10 @@ msgstr "يمضغ سينوي حزمة ستين كل صباح من تلقاء نف
 msgid "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log, down to duck under a branch. Grab the bubbles for a boost."
 msgstr "يندفع سينوي. اسحب يمينًا أو يسارًا لتغيير المسار، وإلى الأعلى للقفز فوق جذع، وإلى الأسفل للانحناء تحت غصن. التقط الفقاعات لدفعة سرعة."
 
+#, c-format
+msgid "Sinoi eats the grilled %s."
+msgstr "يأكل Sinoi الـ%s المشوية."
+
 msgid "Sinoi had already paid him."
 msgstr "كان سينوي قد سدّد له."
 
@@ -4491,6 +4520,10 @@ msgstr "ملف الحفظ هذا بلا رقم إصدار."
 msgid "Tha’ll’sell’"
 msgstr "هاي’بتنباع’"
 
+#, c-format
+msgid "The %s burnt to a crisp."
+msgstr "احترقت الـ%s حتى التفحّم."
+
 #. data/fight_modes.json: harpoon_swing.hint
 msgid "The aim sways over the fish below. Tap to throw when it's over the fish's middle."
 msgstr "يتأرجح التصويب فوق السمكة في الأسفل. انقر لترمي حين يكون فوق منتصف السمكة."
@@ -4919,6 +4952,10 @@ msgstr "ارجع"
 msgid "Turn the coral!"
 msgstr "أدِر المرجان!"
 
+#. data/land_games.json: grill_fish.hint (how to play it)
+msgid "Turn the spit: slide your finger around the disc the way the arrows go. Too slow and it burns. When the fire flares up, the rim turns red: ease off. When the coals die down, turn fast!"
+msgstr "أدِر السفّود: حرّك إصبعك حول القرص باتجاه الأسهم. ببطء شديد تحترق. حين يشتعل اللهب تحمرّ الحافة: خفّف. وحين يخبو الجمر، أدِر بسرعة!"
+
 #. data/fight_modes.json: twin_drift.name
 msgid "Twin Drift"
 msgstr "الانجراف المزدوج"
@@ -5001,6 +5038,10 @@ msgstr "أثر السمكة"
 #, c-format
 msgid "Wake with %d energy."
 msgstr "استيقظ بطاقة %d."
+
+#, c-format
+msgid "Wake with %d more energy."
+msgstr "تستيقظ بطاقة أكثر بـ%d."
 
 msgid "Walk"
 msgstr "مشيًا"

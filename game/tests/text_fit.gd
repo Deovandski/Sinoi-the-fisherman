@@ -129,6 +129,12 @@ func _popups(code: String, name: String, screen: Node) -> void:
 			_check(code, "boat_chart › Triangle", chart)
 			chart.queue_free()
 			BoatChart.place = ""
+		"road_test":
+			# The grill's card by a fire (issue #430).
+			if screen.has_method("grill"):
+				screen.call("grill")
+				await _frames()
+				_check(code, "road_test › By the fire", screen)
 		"trip":
 			# The Time Keeper's panel by day and by night, and the sunset card (issue #467).
 			for m in [630.0, 1290.0]:

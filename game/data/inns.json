@@ -14,7 +14,8 @@
 		"A road inn stands at every circle on a main road (places.json 'main_roads') and every other circle elsewhere ('every'); most are pearl inns, a few better ('better': the chance of each tier), and those cost 'markup' times the city price.",
 		"The travelling merchants' campfire (a road event) is free and as good as the 'merchants' tier.",
 		"'names': each town's inns by tier (issue #261, #128): the names the World Lore gives (Waterfall's hotels, the Sleepy Jona guild's beds in Wingarest; Deovandski, 2026-12-04: the Broken Knuckle in Forway and the Falling Rock Tavern in Old Fuhrair rent beds), and '{to-do}' where it has none yet (Deovandski/HusbandOutWorld#176): the game shows the tier's name for those, Debug › Inns shows '{to-do}'.",
-		"Deovandski asked for the tiers to follow the balls; the numbers are Claude's proposal (a day's catch early on is roughly 20 to 50 pearls; a trip costs 5), to tune here."
+		"Deovandski asked for the tiers to follow the balls; the numbers are Claude's proposal (a day's catch early on is roughly 20 to 50 pearls; a trip costs 5), to tune here.",
+		"'road' › 'grill' (issue #430): at a fire on the road (a main road's campfire, the merchants' campfire, or his camp pitched by one) he may grill a small or medium fish from the backpack (fish.json weight light or medium; never a Hash fish, whose meat is irradiated and unfit to eat, World Lore). Grilled well, he eats it and wakes with 'energy' more bars by its weight (never more than his full energy); burnt, the fish is lost. Claude's first numbers."
 	],
 	"home": "Sanbi",
 	"rough": {"energy": 0.3},
@@ -24,7 +25,8 @@
 		"merchants": "amethyst",
 		"every": {"main": 1, "other": 2},
 		"better": {"amethyst": 0.15, "aquamarine": 0.05},
-		"markup": 1.5
+		"markup": 1.5,
+		"grill": {"energy": {"light": 2, "medium": 3}}
 	},
 	"only_pearl": ["Hifuna", "Aldemeri"],
 	"names": {
