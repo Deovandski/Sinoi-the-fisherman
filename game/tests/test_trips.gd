@@ -9,8 +9,8 @@ var _failures := 0
 
 func _init() -> void:
 	var save: Dictionary = SaveManagerScript.default_data()
-	_check(int(save.pearls) == 25 and Trip.fee() == 5 and Trip.max_energy() == 10, "a new game: 25 pearls, trips cost 5, 10 energy")
-	_check(int(save.play.energy) == 10 and int(save.play.day) == 1 and (save.play.trip as Dictionary).is_empty(), "a new game starts rested on day 1, not on a trip")
+	_check(int(save.pearls) == 25 and Trip.fee() == 5 and Trip.max_energy() == 8, "a new game: 25 pearls, trips cost 5, 8 energy (issue #467)")
+	_check(int(save.play.energy) == 8 and int(save.play.day) == 1 and (save.play.trip as Dictionary).is_empty() and TimeKeeper.minute(save) == TimeKeeper.start(), "a new game starts rested on day 1 at sunrise, not on a trip")
 
 	# Play starts the game with 25 pearls, whatever the test screens added.
 	var fresh: Dictionary = SaveManagerScript.default_data()
@@ -103,18 +103,20 @@ func _init() -> void:
 
 	# Setting out.
 	var spot := {"kind": "shore", "spot": "sanbi_docks"}
-	var r := Trip.start(save, "Sanbi", spot, true)
-	_check(r.ok and int(save.pearls) == 20 and Trip.active(save) and save.play.trip.night == true, "setting out pays 5 pearls and records the trip")
-	for i in 9:
+	save.play.clock = TimeKeeper.sunset() + 10.0
+	var r := Trip.start(save, "Sanbi", spot)
+	_check(r.ok and int(save.pearls) == 20 and Trip.active(save) and save.play.trip.night == true, "setting out pays 5 pearls and records the trip, at night by the Time Keeper")
+	for i in Trip.max_energy() - 1:
 		Trip.spend_energy(save)
-	_check(Trip.spend_energy(save) == 0 and Trip.spend_energy(save) == 0, "ten bites use up the energy, and it stops at 0")
+	_check(Trip.spend_energy(save) == 0 and Trip.spend_energy(save) == 0, "the bars run out, and it stops at 0")
 	Trip.end(save)
 	_check(not Trip.active(save), "the trip ends")
-	_check(Trip.start(save, "Sanbi", spot, false).reason == "tired", "no energy: sleep first")
+	_check(Trip.start(save, "Sanbi", spot).reason == "tired", "no energy: sleep first")
 	Trip.sleep(save)
-	_check(int(save.play.energy) == 10 and int(save.play.day) == 2, "sleeping refills energy and starts a new day")
+	_check(int(save.play.energy) == Trip.max_energy() and int(save.play.day) == 2, "sleeping refills energy and starts a new day")
+	_check(TimeKeeper.minute(save) == TimeKeeper.start(), "he wakes at sunrise")
 	save.pearls = 4
-	_check(Trip.start(save, "Sanbi", spot, false).reason == "pearls" and int(save.pearls) == 4, "can't pay the fee: no trip, nothing taken")
+	_check(Trip.start(save, "Sanbi", spot).reason == "pearls" and int(save.pearls) == 4, "can't pay the fee: no trip, nothing taken")
 
 	# Starting again from zero (after game over).
 	var broke: Dictionary = SaveManagerScript.default_data()
@@ -240,14 +242,14 @@ func _test_ocean_zones() -> void:
 	save.location = "Triangle"
 	save.play.energy = 4
 	ocean["water"] = "S6"
-	var r := Trip.start(save, "Triangle", ocean, false)
+	var r := Trip.start(save, "Triangle", ocean)
 	_check(r.ok and int(save.pearls) == 100 - Trip.fee_for("Triangle", ocean), "sailing out pays the zone's fee")
 	_check(int(save.play.day) == 3 and str(save.play.trip.get("water", "")) == "S6", "two nights on deck, then he fishes Otherside Strait")
 	_check(int(save.play.energy) >= 4, "a night on deck never takes energy away")
 	_check(Waters.picked_zone(save, "Triangle") == "S6", "the zone he sailed to is remembered")
 	save.pearls = 6
 	Trip.end(save)
-	_check(Trip.start(save, "Triangle", ocean, false).reason == "pearls" and int(save.pearls) == 6 and int(save.play.day) == 3, "can't pay for a far zone: no trip, no days pass")
+	_check(Trip.start(save, "Triangle", ocean).reason == "pearls" and int(save.pearls) == 6 and int(save.play.day) == 3, "can't pay for a far zone: no trip, no days pass")
 
 
 func _ids(fish: Array) -> Array:

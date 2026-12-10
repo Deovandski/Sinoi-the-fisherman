@@ -4,14 +4,14 @@ extends RefCounted
 ## Pure functions on the save's data, so the screens stay thin and the tests
 ## need no running game.
 ##
-## A trip costs a fee; Sinoi has energy bars, and each fish hooked uses one,
-## caught or lost; when they're gone the trip is over. Sleeping refills them
-## and starts a new day. Which fish bite comes from fish.json: its 'waters'
-## and 'times'. Night is harder and pays more (data/trips.json).
+## A trip costs a fee; Sinoi has energy bars, and each timehunk of fishing
+## uses one (the Time Keeper, issue #467); when they're gone the trip is over.
+## Sleeping refills them and starts a new day. Which fish bite comes from
+## fish.json: its 'waters' and 'times'. Night (the Time Keeper's Nighttime) is
+## harder and pays more (data/trips.json).
 ##
-##   var r := Trip.start(save, "Sanbi", {"kind": "shore", "spot": "sanbi_docks"}, false)
+##   var r := Trip.start(save, "Sanbi", {"kind": "shore", "spot": "sanbi_docks"})
 ##   var fish := Trip.pick("shore", false, rng)
-##   Trip.spend_energy(save)
 
 const PATH := "res://data/trips.json"
 
@@ -48,7 +48,7 @@ static func night_pearls() -> float:
 
 ## A new game's play section. The backpack starts with the starter rod in it (issue #45).
 static func new_play() -> Dictionary:
-	return {"intro_seen": false, "day": 1, "energy": max_energy(), "trip": {}, "backpack": Gear.starting_backpack(Bags.size_of(Bags.all()[0])), "bag": "", "loans": Loans.new_loans(), "game_over": false, "made_it": 0, "progress": Skills.new_progress(), "buff": "", "trinkets": {}, "roundie": {}, "news_seen": [], "barter_done": [], "journey": {}, "egua": {}, "hearts": {}, "offer": {}, "offer_rolled": "", "tab_colors": [], "steen": Steen.new_habit(), "zones": {}}
+	return {"intro_seen": false, "day": 1, "energy": max_energy(), "trip": {}, "backpack": Gear.starting_backpack(Bags.size_of(Bags.all()[0])), "bag": "", "loans": Loans.new_loans(), "game_over": false, "made_it": 0, "progress": Skills.new_progress(), "buff": "", "trinkets": {}, "roundie": {}, "news_seen": [], "barter_done": [], "journey": {}, "egua": {}, "hearts": {}, "offer": {}, "offer_rolled": "", "tab_colors": [], "steen": Steen.new_habit(), "zones": {}, "clock": TimeKeeper.start(), "bar_used": 0.0}
 
 
 ## Starting again from zero after the game is over: the purse, the day, the
@@ -178,7 +178,7 @@ static func days_for(place: String, fishing: Dictionary) -> int:
 ## pass as any night does (the loans grow, his morning Steen), and if the
 ## sharks come in one of them the trip is off ("night", with the night's
 ## "outcome" for Trip.scene_after_sleep).
-static func start(save: Dictionary, place: String, fishing: Dictionary, night: bool) -> Dictionary:
+static func start(save: Dictionary, place: String, fishing: Dictionary) -> Dictionary:
 	var play: Dictionary = save.play
 	if int(play.get("energy", 0)) <= 0:
 		return {"ok": false, "reason": "tired", "outcome": ""}
@@ -193,7 +193,8 @@ static func start(save: Dictionary, place: String, fishing: Dictionary, night: b
 		var outcome := Inn.sleep_as(save, Inn.DECK, 0)
 		if outcome != "":
 			return {"ok": false, "reason": "night", "outcome": outcome}
-	play.trip = {"place": place, "kind": str(fishing.get("kind", "shore")), "spot": str(fishing.get("spot", "")), "night": night}
+	# Day or night is the Time Keeper's (issue #467), as he sets out.
+	play.trip = {"place": place, "kind": str(fishing.get("kind", "shore")), "spot": str(fishing.get("spot", "")), "night": TimeKeeper.is_night(save)}
 	if water != "":
 		play.trip.water = water
 	return {"ok": true, "reason": "", "outcome": ""}
@@ -203,7 +204,7 @@ static func active(save: Dictionary) -> bool:
 	return not (save.get("play", {}).get("trip", {}) as Dictionary).is_empty()
 
 
-## One fish hooked: one bar gone. Returns the bars left.
+## One energy bar gone (the Time Keeper spends them as he fishes, TimeKeeper.play). Returns the bars left.
 static func spend_energy(save: Dictionary) -> int:
 	var play: Dictionary = save.play
 	play.energy = maxi(int(play.get("energy", 0)) - 1, 0)
@@ -219,15 +220,26 @@ static func end(save: Dictionary) -> void:
 ## and how much energy that gives is Inn.stay (issue #126), which calls this.
 static func sleep(save: Dictionary) -> String:
 	var play: Dictionary = save.play
-	play.day = int(play.get("day", 1)) + 1
 	play.trip = {}
+	var outcome := dawn(save)
+	play.energy = Skills.max_energy(save)
+	# He wakes at sunrise (the Time Keeper, issue #467).
+	TimeKeeper.wake(save)
+	return outcome
+
+
+## A new day comes, whether he slept or not (fishing through sunrise or
+## waiting for it, issue #467): the day count, his Egua's keep, the loans and
+## his morning Steen. Returns what the night brought ("" for nothing).
+static func dawn(save: Dictionary) -> String:
+	var play: Dictionary = save.play
+	play.day = int(play.get("day", 1)) + 1
 	# His Egua's keep: a pearl a night (issue #279).
 	Egua.nightly(save)
 	# Loans grow overnight, and the sharks may come (issue #85).
 	var outcome := Loans.overnight(save)
 	# His morning Steen, by himself if he has some (issue #435).
 	Steen.morning(save)
-	play.energy = Skills.max_energy(save)
 	Achievements.highest(save, "day", int(play.day))
 	if outcome == "lost":
 		play.game_over = true

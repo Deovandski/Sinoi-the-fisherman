@@ -464,6 +464,10 @@ msgstr "Túi tiền Aquamarine"
 msgid "Aquamarine reel"
 msgstr "Máy câu Aquamarine"
 
+#. data/sinoi_lines.json: Sinoi mumbles (tired). It means: My arms are gone... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Arm’s’gon’…"
+msgstr "Tay’rụ’rồi…"
+
 msgid "Art and sound"
 msgstr "Hình ảnh và âm thanh"
 
@@ -723,6 +727,10 @@ msgstr "Không đi được"
 #. data/backpack.json: bags.canvas.name
 msgid "Canvas backpack"
 msgstr "Ba lô vải bạt"
+
+#. data/sinoi_lines.json: Sinoi mumbles (tired). It means: Can't hold on... any more... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Can’hol’on’… ’nymore…"
+msgstr "Hế’giữ’nổi… rồi…"
 
 #. data/road_events.json: passing_school: a choice (a button)
 msgid "Cast into the school!"
@@ -1172,6 +1180,9 @@ msgstr "Ngày trên biển"
 msgid "Days without Steen: fights are harder."
 msgstr "Nhiều ngày không có Steen: trận đấu khó hơn."
 
+msgid "Daytime"
+msgstr "Ban ngày"
+
 msgid "Deal"
 msgstr "Chốt"
 
@@ -1542,9 +1553,6 @@ msgstr "Cá"
 
 msgid "Fish bite as usual."
 msgstr "Cá cắn câu như thường."
-
-msgid "Fish by day or by night. Night brings harder fish, like the Hash fish, and pays more."
-msgstr "Câu ban ngày hoặc ban đêm. Ban đêm có cá khó hơn, như cá Hash, và được trả nhiều hơn."
 
 msgid "Fish games: try the modes"
 msgstr "Trò chơi câu cá: thử các chế độ"
@@ -2559,6 +2567,38 @@ msgstr "Moacir"
 msgid "Money"
 msgstr "Tiền"
 
+#. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
+msgid "Monnahigh"
+msgstr "Monnahigh"
+
+#. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
+msgid "Monnalow"
+msgstr "Monnalow"
+
+#. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
+msgid "Monnihigh"
+msgstr "Monnihigh"
+
+#. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
+msgid "Monnilow"
+msgstr "Monnilow"
+
+#. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
+msgid "Monnohigh"
+msgstr "Monnohigh"
+
+#. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
+msgid "Monnolow"
+msgstr "Monnolow"
+
+#. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
+msgid "Monnuhigh"
+msgstr "Monnuhigh"
+
+#. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
+msgid "Monnulow"
+msgstr "Monnulow"
+
 msgid "Month after"
 msgstr "Tháng sau"
 
@@ -2622,6 +2662,10 @@ msgstr "Cần sửa"
 msgid "Nee’ma’Steen’. NOW’"
 msgstr "Cần’Steen’. NGAY’"
 
+#. data/sinoi_lines.json: Sinoi mumbles (tired). It means: Need sleep... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Nee’sle’p…"
+msgstr "Cầ’ngủ…"
+
 #. data/fight_modes.json: net_sweep.name
 msgid "Net Sweep"
 msgstr "Vớt bằng vợt"
@@ -2661,6 +2705,9 @@ msgstr "Ca đêm"
 
 msgid "(night)"
 msgstr "(đêm)"
+
+msgid "Nighttime"
+msgstr "Ban đêm"
 
 #, c-format
 msgid "No %s."
@@ -2855,6 +2902,10 @@ msgstr "Tay lão luyện"
 #. data/roundies.json: old_sigil.name
 msgid "Old sigil"
 msgstr "Ấn cổ"
+
+#. data/sinoi_lines.json: Sinoi mumbles (tired). It means: Old bones... (coughs) Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ol’bon’s… *cough*"
+msgstr "Xươ’già… *ho*"
 
 msgid "On"
 msgstr "Bật"
@@ -3227,6 +3278,14 @@ msgstr "Vùng: %s"
 msgid "Reset save"
 msgstr "Đặt lại bản lưu"
 
+#, c-format
+msgid "Rest until dusk: %s"
+msgstr "Nghỉ đến chạng vạng: %s"
+
+#, c-format
+msgid "Resting costs %s; you have %s."
+msgstr "Nghỉ tốn %s; bạn có %s."
+
 msgid "Restore my save"
 msgstr "Khôi phục bản lưu của tôi"
 
@@ -3261,6 +3320,9 @@ msgstr "Đi nhờ: thỉnh thoảng"
 
 msgid "Rides: very often"
 msgstr "Đi nhờ: rất thường"
+
+msgid "Right now it is"
+msgstr "Bây giờ là"
 
 msgid "rising"
 msgstr "tăng dần"
@@ -4036,8 +4098,54 @@ msgstr "Mùa hạ"
 msgid "Sundeath"
 msgstr "Sundeath"
 
+#. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
+msgid "Sunnahigh"
+msgstr "Sunnahigh"
+
+#. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
+msgid "Sunnalow"
+msgstr "Sunnalow"
+
+#. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
+msgid "Sunnihigh"
+msgstr "Sunnihigh"
+
+#. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
+msgid "Sunnilow"
+msgstr "Sunnilow"
+
+#. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
+msgid "Sunnohigh"
+msgstr "Sunnohigh"
+
+#. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
+msgid "Sunnolow"
+msgstr "Sunnolow"
+
+#. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
+msgid "Sunnuhigh"
+msgstr "Sunnuhigh"
+
+#. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
+msgid "Sunnulow"
+msgstr "Sunnulow"
+
 msgid "Suno (AI)"
 msgstr "Suno (AI)"
+
+msgid "Sunrise"
+msgstr "Bình minh"
+
+#, c-format
+msgid "Sunrise at %s."
+msgstr "Bình minh lúc %s."
+
+msgid "Sunset"
+msgstr "Hoàng hôn"
+
+#, c-format
+msgid "Sunset at %s."
+msgstr "Hoàng hôn lúc %s."
 
 msgid "Support us"
 msgstr "Ủng hộ"
@@ -4341,6 +4449,9 @@ msgstr "Nhạc nền"
 msgid "The taking at night, then game over"
 msgstr "Vụ bắt cóc lúc nửa đêm, rồi hết trò chơi"
 
+msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
+msgstr "Time Keeper chỉ giờ theo nửa timehunk. Nó chạy khi bạn câu và chờ cá cắn: từ Monnalow là ban đêm, với cá khó hơn, như cá Hash, bán được nhiều hơn. Chạm vào đồng hồ để xem thêm."
+
 #. data/road_events.json: waterfall_queue.text (an event on the road; kid friendly, plain words)
 msgid "The Waterfall elevator has a long line, and Sanbians go first."
 msgstr "Thang máy Waterfall có hàng dài, và người Sanbi được đi trước."
@@ -4429,6 +4540,9 @@ msgstr "Ngón cái: giữ mỗi ngón trên một ô vuông. Chúng trôi với 
 msgid "Tied!"
 msgstr "Thắt xong!"
 
+msgid "Time Keeper"
+msgstr "Time Keeper"
+
 msgid "Time to fish."
 msgstr "Đến giờ câu cá rồi."
 
@@ -4504,6 +4618,9 @@ msgstr "Quá chậm"
 
 msgid "Too slow! Hold the top box to speed up."
 msgstr "Chậm quá! Giữ ô trên để tăng tốc."
+
+msgid "Too tired! It slipped off"
+msgstr "Mệt quá! Nó tuột mất rồi"
 
 msgid "Trace the knot"
 msgstr "Vẽ theo nút thắt"
@@ -4650,6 +4767,12 @@ msgstr "Xếp hàng"
 #. data/road_events.json: sandstorm: a choice (a button)
 msgid "Wait it out"
 msgstr "Chờ cho qua"
+
+msgid "Wait until dawn"
+msgstr "Chờ đến sáng"
+
+msgid "Wait until dusk"
+msgstr "Chờ đến chạng vạng"
 
 #. data/fight_modes.json: wake_trail.name
 msgid "Wake Trail"
@@ -4885,6 +5008,10 @@ msgstr "X"
 msgid "*yawn*"
 msgstr "*ngáp*"
 
+#. data/sinoi_lines.json: Sinoi mumbles (tired). It means: (yawns) ...my eyes are heavy... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "*yawn* …ey’s’heavy…"
+msgstr "*ngáp* …mắ’nặng…"
+
 msgid "You are here"
 msgstr "Bạn đang ở đây"
 
@@ -4942,6 +5069,70 @@ msgstr "z"
 
 msgid "Zone"
 msgstr "Vùng"
+
+#. data/time_keeper.json: the hours Sunnihigh compares to
+msgid "~10:30am - ~12pm"
+msgstr "~10:30am - ~12pm"
+
+#. data/time_keeper.json: the hours Monnihigh compares to
+msgid "~10:30pm - ~12am"
+msgstr "~10:30pm - ~12am"
+
+#. data/time_keeper.json: the hours Monnolow compares to
+msgid "~12am - ~1:30am"
+msgstr "~12am - ~1:30am"
+
+#. data/time_keeper.json: the hours Sunnolow compares to
+msgid "~12pm - ~1:30pm"
+msgstr "~12pm - ~1:30pm"
+
+#. data/time_keeper.json: the hours Monnohigh compares to
+msgid "~1:30am - ~3am"
+msgstr "~1:30am - ~3am"
+
+#. data/time_keeper.json: the hours Sunnohigh compares to
+msgid "~1:30pm - ~3pm"
+msgstr "~1:30pm - ~3pm"
+
+#. data/time_keeper.json: the hours Monnulow compares to
+msgid "~3am - ~4:30am"
+msgstr "~3am - ~4:30am"
+
+#. data/time_keeper.json: the hours Sunnulow compares to
+msgid "~3pm - ~4:30pm"
+msgstr "~3pm - ~4:30pm"
+
+#. data/time_keeper.json: the hours Monnuhigh compares to
+msgid "~4:30am - ~6am"
+msgstr "~4:30am - ~6am"
+
+#. data/time_keeper.json: the hours Sunnuhigh compares to
+msgid "~4:30pm - ~6pm"
+msgstr "~4:30pm - ~6pm"
+
+#. data/time_keeper.json: the hours Sunnalow compares to
+msgid "~6am - ~7:30am"
+msgstr "~6am - ~7:30am"
+
+#. data/time_keeper.json: the hours Monnalow compares to
+msgid "~6pm - ~7:30pm"
+msgstr "~6pm - ~7:30pm"
+
+#. data/time_keeper.json: the hours Sunnahigh compares to
+msgid "~7:30am - ~9am"
+msgstr "~7:30am - ~9am"
+
+#. data/time_keeper.json: the hours Monnahigh compares to
+msgid "~7:30pm - ~9pm"
+msgstr "~7:30pm - ~9pm"
+
+#. data/time_keeper.json: the hours Sunnilow compares to
+msgid "~9am - ~10:30am"
+msgstr "~9am - ~10:30am"
+
+#. data/time_keeper.json: the hours Monnilow compares to
+msgid "~9pm - ~10:30pm"
+msgstr "~9pm - ~10:30pm"
 
 #, c-format
 msgid "+♥ The merchants here like Sinoi more: %d of %d hearts."

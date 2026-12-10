@@ -81,6 +81,11 @@ def collect() -> dict:
         add(po_escape(pl["name"]), None, f"#. data/places.json: {pl['id']}.name")
         if pl.get("water"):
             add(po_escape(pl["water"]), None, f"#. data/places.json: {pl['id']}.water")
+    # The Time Keeper's half timehunks (issue #467): their names (Vraki words,
+    # written by sound) and the hours each compares to.
+    for h in data("time_keeper.json").get("hunks", []):
+        add(po_escape(h["name"]), None, "#. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)")
+        add(po_escape(h["compare"]), None, f"#. data/time_keeper.json: the hours {h['name']} compares to")
     # The sea zones on the boat chart and the trip's title (issue #432): their
     # names, and the World Lore's line about where each one is.
     for w in data("waters.json").get("waters", []):

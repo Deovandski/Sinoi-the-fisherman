@@ -11,7 +11,7 @@ Deovandski (2026-12-02): "the main loop of the game is the user getting better e
 - Home has **Play** and **Debug** (the test screens) ([#54](https://github.com/Deovandski/Sinoi-the-fisherman/issues/54)).
 - Play opens with a **webcomic intro**: Sinoi asleep and snoring, waking, putting a stick in his mouth, grabbing his rod ([#57](https://github.com/Deovandski/Sinoi-the-fisherman/issues/57)).
 - The **world map** comes into view and zooms in to where Sinoi is. A small pop-up above his place offers fishing nearby (shore, lake or ocean, as the place has them) and **day or night** ([#58](https://github.com/Deovandski/Sinoi-the-fisherman/issues/58)).
-- A fishing **trip** has **10 energy bars**, shown on the left behind Sinoi. Each catch is sorted into the **backpack**; when the energy runs out, the trip is over ([#59](https://github.com/Deovandski/Sinoi-the-fisherman/issues/59)).
+- A fishing **trip** has **10 energy bars**, shown on the left behind Sinoi. Each catch is sorted into the **backpack**; when the energy runs out, the trip is over ([#59](https://github.com/Deovandski/Sinoi-the-fisherman/issues/59)). Since [#467](https://github.com/Deovandski/Sinoi-the-fisherman/issues/467) it's 8 bars, a timehunk of fishing each, on the Time Keeper (below, "Day or night").
 - **Freedom with consequences:** the player can go anywhere and do anything, and pays for it, such as fishing at night in a place known for hard fish.
 
 His answers the same day:
@@ -64,16 +64,16 @@ Which fish bite comes from `fish.json`: each fish's `waters` (shore, lake, river
 Play ─► intro (first time) ─► map, at Sinoi's place
             ▲                    │  pop-up: fish here (shore / lake / ocean), Day or Night, or travel (5 pearls a circle)
             │                    ▼
-          sleep ◄── market ◄── trip: 5 pearls, 10 energy, one bar per fish hooked,
+          sleep ◄── market ◄── trip: 5 pearls, 8 energy, one bar per timehunk fished (#467),
      (energy back,  (sell the     catches packed into the backpack (throw back what won't fit)
       next day)     backpack)
             │
             └─► spend pearls on gear (#45): harder fish, better places, more pearls
 ```
 
-- **Trip.** Pick a spot at the place Sinoi is in and Day or Night, pay 5 pearls, fish. Every fish hooked uses one of 10 energy bars, whether it's caught or gets away. A catch goes into the backpack, where the player packs it (Dredge-style, [chapter 08](08-backpack.md)) or throws it back. When the bars are gone, the trip ends.
+- **Trip.** Pick a spot at the place Sinoi is in, pay 5 pearls, fish. The Time Keeper runs while he waits for a bite and plays the fight box, and every timehunk of that (40 seconds) uses one of 8 energy bars ([#467](https://github.com/Deovandski/Sinoi-the-fisherman/issues/467); it was one of 10 per fish hooked). A catch goes into the backpack, where the player packs it (Dredge-style, [chapter 08](08-backpack.md)) or throws it back. When the bars are gone, the trip ends.
 - **Market.** The backpack is sold at the place's market, or kept for a better one. Prices differ by place and change every game day (below).
-- **Sleep.** Sinoi sleeps, the energy refills to 10, and a new game day starts. The clock moves only by playing (CLAUDE.md, hard rules); no real-time waiting.
+- **Sleep.** Sinoi sleeps, the energy refills to 8, and a new game day starts at sunrise (Sunnalow). The clock moves only by playing (CLAUDE.md, hard rules); no real-time waiting.
 - **Money.** Start 25 pearls, a trip 5, travel 5 a circle ([chapter 09](09-world-map.md)). Running out leads to loans and the loan sharks ([#49](https://github.com/Deovandski/Sinoi-the-fisherman/issues/49)).
 - **No freshness.** Fish don't spoil (Deovandski, 2026-12-02): packing the backpack is enough to manage.
 
@@ -128,13 +128,32 @@ Placeholder chiptune sound, made by `tools/sound_gen.py` (square, triangle and n
 
 ## Day or night
 
-- The player picks **Day** or **Night** for each trip; nothing stops a night trip at a hard place except its fish.
+- The player picked **Day** or **Night** for each trip until the Time Keeper (below) made it the clock's: nothing stops a night trip at a hard place except its fish.
 - Night brings harder fish, and every fight is a notch harder and pays 1.2x (`trips.json`).
 - **Hash variants** (built, [#48](https://github.com/Deovandski/Sinoi-the-fisherman/issues/48)): every fish has one (Hash Karkoi, Hash Bagnazu, Hash Magatum, Hash Sanbi, Hash Fihi). The World Lore's Hash {creature} is bigger, lopsided, far more aggressive, its meat irradiated and unfit to eat. Hifuna's radiation leeched into the ocean, mostly east of it, and spread through the ecosystem, so any creature can turn Hash, more rarely the farther from Hifuna (Deovandski, 2026-12-04, [#254](https://github.com/Deovandski/Sinoi-the-fisherman/issues/254); World Lore Q&A Q6). So a Hash fish bites **only at night**, where its fish lives, about 1 bite in 3 there (`bite` 0.4), times how near the place is to Hifuna: twice as often right by it, a quarter as often at the farthest place (SweetLake), and 1.5 times more on the shore and at sea east of it (Sanbi, Tastyleaf, Endlessfog), measured on the map (`fish.json` rules › `hash_spread`, `Trip.hash_spread()`; Claude's first numbers, Deo's to set); its fight is the same fish's, harder; it's bigger (size and backpack shape); and it counts double for XP. Hash fish are **trophies** (Deovandski, 2026-12-03): only some places' markets buy them, and those pay 1.6x (with the day's swing; `markets.json` › `hash`): Sanbi, Forway, Tolerideme, Freeish, Ganyrami and Endlessfog (Cruro, which has no market, and Fuhrair and Gandew, where Sinoi never goes, came off the list in [#268](https://github.com/Deovandski/Sinoi-the-fisherman/issues/268)). Elsewhere they're "not wanted" and stay in the backpack. The map pop-up says which places buy them, another reason to travel. Forway embassies post bounties for them ([#84](https://github.com/Deovandski/Sinoi-the-fisherman/issues/84)): Hash fish damage the ecology, so Forway pays to keep the waters safe for fishers and hunters, and adventurers fish for the big ones too (Deovandski, 2026-12-04, #268). Cruros barter for them at half the plain fish's worth ([#206](https://github.com/Deovandski/Sinoi-the-fisherman/issues/206), now official in the lore), and people may want one to raise a bond (later).
 
   ![A Hash Sanbi at Sanbi's market (a trophy, paid extra) and at Flatland's (not wanted).](img/2026-12-03-hash-markets.png)
  Mock art: the same fish in sickly greens and purples, patchy, with a glowing pink eye and a green glow.
 - The fishing scene gets a night tint until the night art exists ([chapter 07](07-fishing-scene.md)).
+
+### The Time Keeper (built, [#467](https://github.com/Deovandski/Sinoi-the-fisherman/issues/467))
+
+The game's clock is the series' **Time Keeper** (Deovandski, 2026-12-10: "instead of the 30s within the minigame we display the time keeper itself on top right of the fight mode"). A Vraki day is sixteen **half timehunks**, Sunnalow at sunrise to Monnuhigh before the next; eight are Daytime, eight Nighttime. Research by Deovandski and Claude.
+- **From the World Lore, ported once:** the names, parts, comparisons and colours come from Deovandski's workbook through HusbandOutWorld's `tools/time_keeper.py` (`game/data/time_keeper.json`), and the dial maths from its `time-keeper.js` (`TimeKeeper`): the first half timehunk starts at 6 o'clock and they run clockwise. Deovandski: "since the timekeeper code won't change, you can port the code directly from #husbandOutWorld repo".
+- **A timehunk is 40 seconds of fishing, and one energy bar** (Deovandski: "I am thinking 40 seconds to start with, and each time hunk = 1 energy bar (instead of 1 fish = 1 energy bar)"). The clock runs only while he **waits for a bite** (4 to 8 seconds a bite, so tackle can shorten it later; Deovandski: "have waiting for a bit count as time. That way we can add value for having different type of tackles") and while the **fight box** is played, through the fight clock, so a frozen frame can't eat his time ([#449](https://github.com/Deovandski/Sinoi-the-fisherman/issues/449)). The cards, dialogs, the backpack and panels stop it. A snapped line costs 20 seconds. Energy went from 10 bars to **8**, a whole day and night of fishing (Deovandski: "Tune the bars on this PR"; Claude's number). It's still active play only: nothing moves while he isn't playing.
+- **No time limit on a fish** (Deovandski: "If the user is not failing but not winning either let them stall until the run out of energy or give up"): the 0:29 went (`fish.json` `time_limit` 0); a fish gets away when its meter runs dry. The CPU stress test still aims for **25 seconds** a game ("as benchmark", `BotStress.FISH_TIME`).
+- **Out of energy mid-fight, the fish slips off** (Deovandski: "slip off. Bad energy management on the player. Have Sinoi say additional phrases with being tired, and have the energy bar flashing red behind him"): on his last bar the bars flash red behind him and his lines are tired ones (`sinoi_lines.json` `tired`).
+- **The watch** sits at the top right of the scene, over the water above the meter, with the half timehunk's name; the one it is now is lit and a hand moves through it. Tap it for its panel: the watch large, the name, Daytime or Nighttime and the hours it's like, and when the sun turns next. It's **pixel art drawn in code** (Deovandski: "pixel watch"), so the illustrator can draw its final look.
+- **Sunset and sunrise:** crossing Monnalow, the scene's tint goes through the sunset's orange to the night's blue over 3 seconds and a card says "Sunset · Monnalow · Nighttime"; crossing Sunnalow, back through the sunrise. The fish on the line stays; the night's fish, difficulty and pay come from the next bite, and the night's music after the song playing ends. **He can fish on through sunrise into the next day** (Deovandski: "keep fishing, and also go into the next day"): that's a new day without sleep, the loans grow and his morning Steen comes, and if the sharks come then the trip ends with their scene.
+- **The pop-up's When** became the clock: the watch, the half timehunk and its part, and the ways to move it on (Deovandski: "allow both. Free and paid (to restore energy)"): by day **Wait until dusk** (free) and **Rest until dusk** (8 pearls, his energy back); by night **Wait until dawn** (free, a new day he's awake for). Sleeping is the place's Sleep, and he wakes at sunrise.
+- **The website too** (Deovandski: "add on the Website too!"): the lore's Time Keeper sits in the bottom corner of every page, its script and styles ported from HusbandOutWorld (`site/time-keeper.js`, `.css`; the part that loads it from another file left out, so nothing is fetched) and its half timehunks from the game's own `time_keeper.json`, written into the footer by `tools/sync_site.py`. There it follows the visitor's device clock, as on the lore site, and shows the series' painting.
+- Save version 47: `play.clock` and `play.bar_used` ([save format](../SAVE_FORMAT.md)).
+
+![The proposal: the pop-up's When as the clock, the watch by day, the sunset, the night, the watch's panel.](img/2026-12-10-time-keeper-mockup.png)
+
+![As built: the pop-up by day (Wait until dusk, Rest until dusk) and by night (Wait until dawn), waiting for a bite at Sunnuhigh with the watch over the meter, the sunset card, and the watch's panel.](img/2026-12-10-time-keeper.png)
+
+![The website's Time Keeper, open, on the home page.](img/2026-12-10-time-keeper-website.png)
 
 ## Markets: prices by place and day (built, #60)
 

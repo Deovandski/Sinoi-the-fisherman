@@ -464,6 +464,10 @@ msgstr "阿夸马林钱袋"
 msgid "Aquamarine reel"
 msgstr "阿夸马林渔轮"
 
+#. data/sinoi_lines.json: Sinoi mumbles (tired). It means: My arms are gone... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Arm’s’gon’…"
+msgstr "胳’膊’没’了…"
+
 msgid "Art and sound"
 msgstr "美术和音效"
 
@@ -723,6 +727,10 @@ msgstr "去不了"
 #. data/backpack.json: bags.canvas.name
 msgid "Canvas backpack"
 msgstr "帆布背包"
+
+#. data/sinoi_lines.json: Sinoi mumbles (tired). It means: Can't hold on... any more... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Can’hol’on’… ’nymore…"
+msgstr "撑’不’住’…了…"
 
 #. data/road_events.json: passing_school: a choice (a button)
 msgid "Cast into the school!"
@@ -1172,6 +1180,9 @@ msgstr "海上天数"
 msgid "Days without Steen: fights are harder."
 msgstr "几天没嚼斯廷：搏斗更难了。"
 
+msgid "Daytime"
+msgstr "白天"
+
 msgid "Deal"
 msgstr "成交"
 
@@ -1542,9 +1553,6 @@ msgstr "鱼"
 
 msgid "Fish bite as usual."
 msgstr "鱼照常咬钩。"
-
-msgid "Fish by day or by night. Night brings harder fish, like the Hash fish, and pays more."
-msgstr "白天钓还是晚上钓。夜里的鱼更难钓，比如哈什鱼，但卖得更多。"
 
 msgid "Fish games: try the modes"
 msgstr "钓鱼游戏：试玩各模式"
@@ -2559,6 +2567,38 @@ msgstr "莫阿西尔"
 msgid "Money"
 msgstr "钱"
 
+#. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
+msgid "Monnahigh"
+msgstr "蒙纳海"
+
+#. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
+msgid "Monnalow"
+msgstr "蒙纳洛"
+
+#. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
+msgid "Monnihigh"
+msgstr "蒙尼海"
+
+#. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
+msgid "Monnilow"
+msgstr "蒙尼洛"
+
+#. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
+msgid "Monnohigh"
+msgstr "蒙诺海"
+
+#. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
+msgid "Monnolow"
+msgstr "蒙诺洛"
+
+#. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
+msgid "Monnuhigh"
+msgstr "蒙努海"
+
+#. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
+msgid "Monnulow"
+msgstr "蒙努洛"
+
 msgid "Month after"
 msgstr "下个月"
 
@@ -2622,6 +2662,10 @@ msgstr "待改进"
 msgid "Nee’ma’Steen’. NOW’"
 msgstr "要’斯’廷’。马’上’"
 
+#. data/sinoi_lines.json: Sinoi mumbles (tired). It means: Need sleep... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Nee’sle’p…"
+msgstr "要’睡’…"
+
 #. data/fight_modes.json: net_sweep.name
 msgid "Net Sweep"
 msgstr "网捞"
@@ -2661,6 +2705,9 @@ msgstr "夜班"
 
 msgid "(night)"
 msgstr "（夜晚）"
+
+msgid "Nighttime"
+msgstr "夜晚"
 
 #, c-format
 msgid "No %s."
@@ -2855,6 +2902,10 @@ msgstr "老手"
 #. data/roundies.json: old_sigil.name
 msgid "Old sigil"
 msgstr "古老印章"
+
+#. data/sinoi_lines.json: Sinoi mumbles (tired). It means: Old bones... (coughs) Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ol’bon’s… *cough*"
+msgstr "老’骨’头… *咳*"
 
 msgid "On"
 msgstr "开"
@@ -3227,6 +3278,14 @@ msgstr "地区：%s"
 msgid "Reset save"
 msgstr "重置存档"
 
+#, c-format
+msgid "Rest until dusk: %s"
+msgstr "休息到黄昏：%s"
+
+#, c-format
+msgid "Resting costs %s; you have %s."
+msgstr "休息要 %s；你有 %s。"
+
 msgid "Restore my save"
 msgstr "恢复我的存档"
 
@@ -3261,6 +3320,9 @@ msgstr "搭车：有时"
 
 msgid "Rides: very often"
 msgstr "搭车：很常有"
+
+msgid "Right now it is"
+msgstr "现在是"
 
 msgid "rising"
 msgstr "上升"
@@ -4036,8 +4098,54 @@ msgstr "夏"
 msgid "Sundeath"
 msgstr "桑德斯"
 
+#. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
+msgid "Sunnahigh"
+msgstr "苏纳海"
+
+#. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
+msgid "Sunnalow"
+msgstr "苏纳洛"
+
+#. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
+msgid "Sunnihigh"
+msgstr "苏尼海"
+
+#. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
+msgid "Sunnilow"
+msgstr "苏尼洛"
+
+#. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
+msgid "Sunnohigh"
+msgstr "苏诺海"
+
+#. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
+msgid "Sunnolow"
+msgstr "苏诺洛"
+
+#. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
+msgid "Sunnuhigh"
+msgstr "苏努海"
+
+#. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
+msgid "Sunnulow"
+msgstr "苏努洛"
+
 msgid "Suno (AI)"
 msgstr "Suno（AI）"
+
+msgid "Sunrise"
+msgstr "日出"
+
+#, c-format
+msgid "Sunrise at %s."
+msgstr "%s日出。"
+
+msgid "Sunset"
+msgstr "日落"
+
+#, c-format
+msgid "Sunset at %s."
+msgstr "%s日落。"
 
 msgid "Support us"
 msgstr "支持我们"
@@ -4341,6 +4449,9 @@ msgstr "原声音乐"
 msgid "The taking at night, then game over"
 msgstr "夜里被带走，然后游戏结束"
 
+msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
+msgstr "泰姆基珀以半个泰姆汉克报时。你钓鱼和等鱼咬钩时它就会走：从蒙纳洛起是夜晚，有更难钓的鱼，比如哈什鱼，卖得更贵。点手表了解更多。"
+
 #. data/road_events.json: waterfall_queue.text (an event on the road; kid friendly, plain words)
 msgid "The Waterfall elevator has a long line, and Sanbians go first."
 msgstr "沃特福尔的电梯排着长队，桑比人先上。"
@@ -4429,6 +4540,9 @@ msgstr "拇指：各按住一个方块。它们漂移的速度不同。"
 msgid "Tied!"
 msgstr "系好了！"
 
+msgid "Time Keeper"
+msgstr "泰姆基珀"
+
 msgid "Time to fish."
 msgstr "该去钓鱼了。"
 
@@ -4504,6 +4618,9 @@ msgstr "太慢"
 
 msgid "Too slow! Hold the top box to speed up."
 msgstr "太慢了！按住上面的方框加速。"
+
+msgid "Too tired! It slipped off"
+msgstr "太累了！鱼脱钩了"
 
 msgid "Trace the knot"
 msgstr "描出绳结"
@@ -4650,6 +4767,12 @@ msgstr "排队"
 #. data/road_events.json: sandstorm: a choice (a button)
 msgid "Wait it out"
 msgstr "等它过去"
+
+msgid "Wait until dawn"
+msgstr "等到天亮"
+
+msgid "Wait until dusk"
+msgstr "等到黄昏"
 
 #. data/fight_modes.json: wake_trail.name
 msgid "Wake Trail"
@@ -4885,6 +5008,10 @@ msgstr "X"
 msgid "*yawn*"
 msgstr "*哈欠*"
 
+#. data/sinoi_lines.json: Sinoi mumbles (tired). It means: (yawns) ...my eyes are heavy... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "*yawn* …ey’s’heavy…"
+msgstr "*哈欠* …眼’皮’沉…"
+
 msgid "You are here"
 msgstr "你在这里"
 
@@ -4942,6 +5069,70 @@ msgstr "z"
 
 msgid "Zone"
 msgstr "海域"
+
+#. data/time_keeper.json: the hours Sunnihigh compares to
+msgid "~10:30am - ~12pm"
+msgstr "~10:30am - ~12pm"
+
+#. data/time_keeper.json: the hours Monnihigh compares to
+msgid "~10:30pm - ~12am"
+msgstr "~10:30pm - ~12am"
+
+#. data/time_keeper.json: the hours Monnolow compares to
+msgid "~12am - ~1:30am"
+msgstr "~12am - ~1:30am"
+
+#. data/time_keeper.json: the hours Sunnolow compares to
+msgid "~12pm - ~1:30pm"
+msgstr "~12pm - ~1:30pm"
+
+#. data/time_keeper.json: the hours Monnohigh compares to
+msgid "~1:30am - ~3am"
+msgstr "~1:30am - ~3am"
+
+#. data/time_keeper.json: the hours Sunnohigh compares to
+msgid "~1:30pm - ~3pm"
+msgstr "~1:30pm - ~3pm"
+
+#. data/time_keeper.json: the hours Monnulow compares to
+msgid "~3am - ~4:30am"
+msgstr "~3am - ~4:30am"
+
+#. data/time_keeper.json: the hours Sunnulow compares to
+msgid "~3pm - ~4:30pm"
+msgstr "~3pm - ~4:30pm"
+
+#. data/time_keeper.json: the hours Monnuhigh compares to
+msgid "~4:30am - ~6am"
+msgstr "~4:30am - ~6am"
+
+#. data/time_keeper.json: the hours Sunnuhigh compares to
+msgid "~4:30pm - ~6pm"
+msgstr "~4:30pm - ~6pm"
+
+#. data/time_keeper.json: the hours Sunnalow compares to
+msgid "~6am - ~7:30am"
+msgstr "~6am - ~7:30am"
+
+#. data/time_keeper.json: the hours Monnalow compares to
+msgid "~6pm - ~7:30pm"
+msgstr "~6pm - ~7:30pm"
+
+#. data/time_keeper.json: the hours Sunnahigh compares to
+msgid "~7:30am - ~9am"
+msgstr "~7:30am - ~9am"
+
+#. data/time_keeper.json: the hours Monnahigh compares to
+msgid "~7:30pm - ~9pm"
+msgstr "~7:30pm - ~9pm"
+
+#. data/time_keeper.json: the hours Sunnilow compares to
+msgid "~9am - ~10:30am"
+msgstr "~9am - ~10:30am"
+
+#. data/time_keeper.json: the hours Monnilow compares to
+msgid "~9pm - ~10:30pm"
+msgstr "~9pm - ~10:30pm"
 
 #, c-format
 msgid "+♥ The merchants here like Sinoi more: %d of %d hearts."

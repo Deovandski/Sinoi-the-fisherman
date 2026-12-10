@@ -34,9 +34,9 @@ func _init() -> void:
 	save.play.energy = 0
 	Inn.stay(save, "pearl")
 	_check(int(save.pearls) == 90 and int(save.play.energy) == ceili(full * 0.5) and str(save.play.buff) == "", "pearl inn: half energy, no buff")
-	save.play.energy = 9
+	save.play.energy = full - 1
 	Inn.stay(save, "pearl")
-	_check(int(save.play.energy) == 9, "an inn never takes energy away")
+	_check(int(save.play.energy) == full - 1, "an inn never takes energy away")
 	save.pearls = 6000
 	Inn.stay(save, "amethyst")
 	_check(int(save.play.energy) == full + 1 and Inn.buff_name(save) == "Well fed", "amethyst inn: full plus one bar, Well fed")

@@ -220,7 +220,9 @@ func _test_every_fish_plays() -> void:
 		_check(sections_seen == f.sections.size(), "%s plays every section" % f.id)
 
 
-## 30 seconds a section, or the fish gets away (issue #218).
+## No time limit since the Time Keeper (issue #467): a fish gets away when its
+## meter runs dry or his energy does. The limit itself still works when set
+## (30 seconds a section, issue #218).
 func _test_time_limit() -> void:
 	var fish: Array = FishCatalog.entries()
 	var two: Dictionary = {}
@@ -229,7 +231,10 @@ func _test_time_limit() -> void:
 			two = f
 			break
 	var fight := FishFight.new(two, 120.0)
-	_check(is_equal_approx(fight.time_limit, 30.0) and is_equal_approx(fight.time_left, 30.0), "a section gets 30 seconds")
+	_check(is_zero_approx(fight.time_limit) and fight.tick(120.0) == FishFight.Result.NONE, "no time limit: a stalled fight goes on (issue #467)")
+	fight.time_limit = 30.0
+	fight.restart()
+	_check(is_equal_approx(fight.time_left, 30.0), "a section gets 30 seconds when a limit is set")
 	var result := FishFight.Result.NONE
 	for i in 29 * 60:
 		result = fight.tick(1.0 / 60.0)

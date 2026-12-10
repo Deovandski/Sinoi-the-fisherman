@@ -87,7 +87,7 @@ static func where() -> Dictionary:
 
 
 static func when() -> Dictionary:
-	return _card(TranslationServer.translate("When"), TranslationServer.translate("Fish by day or by night. Night brings harder fish, like the Hash fish, and pays more."), HudIcons.icon("night"))
+	return _card(TranslationServer.translate("When"), TranslationServer.translate("The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."), HudIcons.icon("night"))
 
 
 static func go_fishing() -> Dictionary:

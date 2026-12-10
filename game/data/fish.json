@@ -14,6 +14,7 @@
 		"The True Sanbi King (World Lore, Novels › The True Sanbi King, the Old Sanbi King), the legend of legends, isn't in the game yet.",
 		"'rules' apply to every fish: each fight starts at 'start'; a finished section hands the next one a head start of up to 'carry_max', scaled by how well it was played (accuracy above 'carry_threshold').",
 		"'time_limit' (Deovandski, 2026-12-04, issue #218): each section (one minigame) must be won within that many seconds of play, or the fish escapes; the clock starts again with every section and stops while the box is between sections.",
+		"Since the Time Keeper (issue #467) 'time_limit' is 0, no limit: Deovandski, 2026-12-10: 'If the user is not failing but not winning either let them stall until the run out of energy or give up.' The time a fish takes is paid in energy, a bar a timehunk; the CPU stress test still aims for 25 seconds a game (BotStress.FISH_TIME).",
 		"Names follow the two-language rule (see CLAUDE.md); Sanbi is canon.",
 		"'pearls' is the reward range [min, max].",
 		"See docs/white-paper/06-fish-fights.md.",
@@ -42,7 +43,7 @@
 		"start": 0.25,
 		"carry_max": 0.25,
 		"carry_threshold": 0.5,
-		"time_limit": 30,
+		"time_limit": 0,
 		"young": {"scale": 0.5, "share": [0.15, 0.85]}
 	},
 	"_about_rewards": [

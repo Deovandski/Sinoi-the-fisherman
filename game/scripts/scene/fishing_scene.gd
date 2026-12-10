@@ -43,6 +43,15 @@ var energy := -1:
 		energy = value
 		queue_redraw()
 var energy_max := 10
+## How much of the bar in use is left, 0..1 (issue #467: a bar is a timehunk
+## of fishing, so the top one empties as he fishes).
+var energy_part := 1.0
+## On his last bar (issue #467): the bars flash red behind him, and his wait
+## lines are tired ones half the time.
+var tired := false
+## Waiting for a bite (issue #467): no fish on the line yet, he watches the
+## bobber.
+var waiting := false
 ## Ignore taps (a dialog is open).
 var locked := false
 var spot_id := ""
@@ -200,6 +209,8 @@ func _next() -> void:
 
 ## What the fight says Sinoi should be doing (a looping tag).
 func _auto() -> String:
+	if waiting:
+		return "wait"
 	if stage == null or stage.mode == null:
 		return "idle"
 	if stage.intro_showing():
@@ -260,6 +271,8 @@ func _update_say(delta: float) -> void:
 			var moment := "wait"
 			if wait_moment != "" and _rng.randf() < 0.5:
 				moment = wait_moment
+			if tired and _rng.randf() < 0.5:   # issue #467
+				moment = "tired"
 			say(moment, true)
 	# A hard pull starts.
 	var strain := _tag == "strain"
@@ -385,13 +398,20 @@ func _draw_energy(bottom_left: Vector2) -> void:
 	var gap := 1.0
 	var height := energy_max * (bar.y + gap) + 3.0
 	var top := bottom_left.y - height
-	draw_rect(Rect2(bottom_left.x - 2.0, top - 2.0, bar.x + 4.0, height + 2.0), Color(0.07, 0.08, 0.15, 0.75))
+	# On the last bar the frame flashes red (issue #467; Deovandski: "have
+	# the energy bar flashing red behind him").
+	var flash := tired and int(_time * 4.0) % 2 == 0
+	draw_rect(Rect2(bottom_left.x - 2.0, top - 2.0, bar.x + 4.0, height + 2.0), Color(0.62, 0.1, 0.14, 0.9) if flash else Color(0.07, 0.08, 0.15, 0.75))
 	for i in energy_max:
 		var y := bottom_left.y - 2.0 - (i + 1) * (bar.y + gap) + gap
 		var full := i < energy
-		draw_rect(Rect2(bottom_left.x, y, bar.x, bar.y), Color("feae34") if full else Color("3a4466"))
+		draw_rect(Rect2(bottom_left.x, y, bar.x, bar.y), Color("3a4466"))
 		if full:
-			draw_rect(Rect2(bottom_left.x, y, bar.x, 1.0), Color("fee761"))
+			# The top full bar is the one in use: it empties as he fishes.
+			var w := bar.x if i < energy - 1 else maxf(roundf(bar.x * energy_part), 1.0)
+			var gold := Color("e43b44") if tired else Color("feae34")
+			draw_rect(Rect2(bottom_left.x, y, w, bar.y), gold)
+			draw_rect(Rect2(bottom_left.x, y, w, 1.0), Color("ff8a8a") if tired else Color("fee761"))
 
 
 ## Where the line goes: the bobber on the water while waiting, else down into

@@ -18,12 +18,12 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 - **Heading from alpha into beta:** prepare to **lock the save format for 1.0**: review every key, remove placeholders and write the final version of this page.
 - **From 1.0 on:** the format is locked; changes must be additive and always migrate (`_migrate()` comes back then, with tests from the 1.0 format on).
 
-## Version 46 (current)
+## Version 47 (current)
 
 ```json
 {
   "format": "sinoi-save",
-  "version": 46,
+  "version": 47,
   "game_version": "0.2",
   "created_at": "2026-11-08T13:00:00",
   "updated_at": "2026-11-08T13:05:12",
@@ -33,6 +33,8 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
     "intro_seen": true,
     "day": 3,
     "energy": 6,
+    "clock": 630.0,
+    "bar_used": 12.5,
     "trip": { "place": "Sanbi", "kind": "shore", "spot": "sanbi_docks", "night": false },
     "loans": { "forway": { "owed": 72.4, "since_day": 2, "paid": 35 }, "sharks": { "gandew": { "owed": 267.5, "due_day": 12, "late": 0 } }, "hidden_until": 0, "evasion": 0, "threatened": 0, "bounties_done": ["3|Sanbi|0"], "contacted": ["gandew"], "pleas": { "gandew": { "sent": 9, "arrives": 12, "ok": true } }, "asked": { "gandew": 1 }, "bought": { "gandew": 1 } },
     "game_over": false,
@@ -111,9 +113,11 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | `pearls` | int | Money, in pearls (the base coin of Vraki). A new game starts with 25 (`data/trips.json`), set again when Play starts the game (issue #72). |
 | `location` | string | Where Sinoi is: a place id from `game/data/places.json`. A new game starts at Sanbi; travelling on the world map changes it (issue #47). |
 | `play.intro_seen` | bool | Play's webcomic intro has been shown (it plays on the first Play; Debug › Intro replays it). Issue #57. |
-| `play.day` | int | The game's own day, from 1. Sleeping starts the next (issue #59). |
-| `play.energy` | int | Energy bars left, from 0 up to his full energy: 10 (`data/trips.json`) plus the Energy skill, less grief; a better inn wakes him with a few more (`data/inns.json`). Each fish hooked uses one; sleeping refills them. |
-| `play.trip` | object | The trip in progress (`{}` when none): `place`, `kind` (shore, lake, river, ocean), `spot` (the background, from `spots.json`) and `night`; out at sea, `water`: the ocean zone he sailed to (an id in `waters.json`, issue #432; missing means the spot's own water). |
+| `play.day` | int | The game's own day, from 1. Sleeping starts the next (issue #59), and so does a sunrise he's awake for (fishing through it, or waiting for it; issue #467). |
+| `play.clock` | float | The Time Keeper (issue #467): the game's time of day, in the world's minutes after midnight (0 up to 1440). Sunnalow, sunrise, is 360; Monnalow, sunset, 1080 (`data/time_keeper.json`). It moves while he waits for a bite and plays the fight box (`timehunk_seconds` in `data/trips.json` to a timehunk), and when he waits or rests until dusk or dawn; sleeping sets it to sunrise. Missing means sunrise. |
+| `play.bar_used` | float | Seconds of fishing used of the energy bar in use (issue #467): at `timehunk_seconds` the bar is gone and the next starts at 0. Missing means 0. |
+| `play.energy` | int | Energy bars left, from 0 up to his full energy: 8 (`data/trips.json`; 10 before version 47) plus the Energy skill, less grief; a better inn wakes him with a few more (`data/inns.json`). Each timehunk of fishing uses one (the Time Keeper, issue #467; each fish hooked did before); sleeping, or resting until dusk, refills them. |
+| `play.trip` | object | The trip in progress (`{}` when none): `place`, `kind` (shore, lake, river, ocean), `spot` (the background, from `spots.json`) and `night` (whether it was night by the Time Keeper as he set out; the trip follows the clock from there, issue #467); out at sea, `water`: the ocean zone he sailed to (an id in `waters.json`, issue #432; missing means the spot's own water). |
 | `play.loans` | object | `forway`: the Forway loan (`{}` when none): `owed` (pearls, grows by the daily rate each night), `since_day` and `paid` (pearls paid on it so far, at the embassy and as Forway's cut of sales; the market's bar shows `paid` of `paid` + `owed`, issue #373; since version 39) (and `to_pay_sharks`: true when it was lent to pay the sharks while they threatened Itanema, issues #152, #274). `sharks`: loan shark loans by economic region (the World Lore's: `sanbi`, `tolerideme`, `freeish`, `gandew`, since version 32), each `owed` (grows each night), `due_day` (the final deadline) and `late` (nights late Sinoi wasn't hidden). `hidden_until`: the last day a Fake Skin gel hides him (0: never). `evasion`: Fake Skin gels used since the sharks were last paid off. `threatened`: the day the loan sharks threatened Itanema (0: no threat); Sinoi has `threat.days` (10) days from it to pay every shark loan: paying them all ends the threat, and running out is game over (issues #152, #274). Issue #85. `bounties_done`: the bounty keys already handed in (`day|place|n`). Issue #84, `data/loans.json`. `contacted`: the regions whose loan shark Sinoi has borrowed from, the ones he can send Winga mail to; `pleas`: his drawings asking a shark for more time, by region, each `sent` (day), `arrives` (the day the answer comes back) and `ok` (the answer, settled when sent); `asked`: how many times he has asked each region's shark (issue #399, since version 40). `bought`: how many months he has bought from each region's shark on its loan, by paying 20%, 40%, 60%, then 80% of what he owes (issue #429, since version 42; cleared when that loan is paid off). |
 | `play.buff` | string | The inn whose buff Sinoi has (`amethyst`, `aquamarine`, `sapphire`; `data/inns.json`), or `""`. It lasts until he sleeps again (the next bed sets it, or clears it). Issues #126, #132. |
 | `play.trinkets` | object | Trinkets the White Roundies gave Sinoi, by id (`data/roundies.json`), and treasures from Cruro trades (`treasures` in `data/barter.json`, issue #206): how many he has. Markets buy them. Issue #161. |
@@ -206,6 +210,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | 44 | `settings` gains `battery_saver`: the Battery saver switch, at most 60 frames a second (issue #451). Missing means off. |
 | 45 | `play.journey` gains `slept`: where he slept at each circle, shown on the journey's map (issue #456). Missing means none yet. |
 | 46 | `play` gains `zones` (the ocean zone picked last at each city) and `play.trip` gains `water` (the zone he sailed to; issue #432). Missing means each city's first zone. |
+| 47 | `play` gains `clock` (the Time Keeper's time of day) and `bar_used` (seconds used of the energy bar in use); full energy goes from 10 to 8 (issue #467). Missing means sunrise and a fresh bar. |
 
 ## Import rules
 

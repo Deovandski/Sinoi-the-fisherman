@@ -1,10 +1,15 @@
 extends Control
 ## A fishing trip (issue #59; docs/white-paper/10-main-loop.md). Sinoi fishes
-## the spot picked on the Play map, by day or night. Each fish that bites
-## uses one energy bar (the bars stand behind him, on the left), caught or
-## lost. A catch can be kept, and packed into the backpack, or thrown back.
-## When the bars are gone the trip is over: the market at the place (issue
-## #60), then Sinoi sleeps (energy back, a new day).
+## the spot picked on the Play map. The Time Keeper is the clock (issue #467):
+## its watch sits at the top right of the scene, and it runs while he waits
+## for a bite and while the fight box is played; each timehunk of that uses
+## one energy bar (the bars stand behind him, on the left; the top one empties
+## as he fishes). Crossing Monnalow is sunset (the night's harder fish from the
+## next bite), crossing Sunnalow sunrise, a new day. A fish has no time limit:
+## it gets away when its meter runs dry, or when his last bar does. A catch can
+## be kept, and packed into the backpack, or thrown back. When the bars are
+## gone the trip is over: the market at the place (issue #60), then Sinoi
+## sleeps (energy back, a new day).
 ##
 ## The rules live in scripts/map/trip.gd; this screen only plays them.
 
@@ -28,6 +33,18 @@ var _catch := {}        # the fish in the catch dialog
 var _rng := RandomNumberGenerator.new()
 
 var _sky: WeatherOverlay
+var _clock := FightClock.new()   # so a frozen frame can't eat his time (issue #449)
+var _wait_left := -1.0           # seconds until the bite (issue #467)
+var _watch: TimeKeeperWatch
+var _watch_box: Control
+var _watch_name: Label
+var _music_night := false
+var _chips_box: Control
+var _sense_row: Control
+var _tint: Tween
+## The scene's tints on the way through sunset and sunrise (issue #467).
+const SUNSET_TINT := Color(1.0, 0.72, 0.55)
+const SUNRISE_TINT := Color(1.0, 0.82, 0.7)
 var _scene: FishingScene
 var _stage: FightStage
 var _dialog: CatchDialog
@@ -44,7 +61,8 @@ func _ready() -> void:
 	if _trip.is_empty():
 		_leave.call_deferred()
 		return
-	_night = bool(_trip.get("night", false))
+	_night = TimeKeeper.is_night(_save)   # the Time Keeper's (issue #467)
+	_music_night = _night
 	_bag = Bags.backpack(_save.play)
 
 	_scene = FishingScene.new()
@@ -98,6 +116,7 @@ func _ready() -> void:
 
 	_add_sense_badges()
 	_add_chips()
+	_add_watch()
 	# A title that wraps to a second line (a long place and weather in a
 	# long language, issue #346) moves the scene down under it.
 	top.resized.connect(func(): _fit_top(top))
@@ -161,6 +180,7 @@ func _add_chips() -> void:
 		chips.journal = false
 	if box.get_child_count() > 0:
 		add_child(box)
+		_chips_box = box
 	else:
 		box.free()
 
@@ -206,6 +226,7 @@ func _add_sense_badges() -> void:
 		badge.add_child(pic)
 		row.add_child(badge)
 	add_child(row)
+	_sense_row = row
 
 
 ## Today's weather where the trip is.
@@ -221,13 +242,217 @@ func _refresh() -> void:
 	_title.text = "%s · %s · %s · %s" % [place, water, tr("Night") if _night else tr("Day"), Weather.label(_weather())]
 	_bag_button.text = tr("Bag %d/%d") % [_bag.used_cells(), _bag.size.x * _bag.size.y]
 	_scene.energy = int(_save.play.get("energy", 0))
+	_scene.energy_part = TimeKeeper.bar_left(_save)
+	_scene.tired = int(_save.play.get("energy", 0)) <= 1
 
 
-## The next bite, if there's energy for it.
+## The Time Keeper's watch (issue #467; Deovandski: "display the time keeper
+## itself on top right of the fight mode"), with the half timehunk's name,
+## over the water just above the meter. Tap it for its panel.
+func _add_watch() -> void:
+	_watch_box = HBoxContainer.new()
+	_watch_box.add_theme_constant_override("separation", 2)
+	_watch_box.alignment = BoxContainer.ALIGNMENT_END
+	_watch_box.layout_direction = Control.LAYOUT_DIRECTION_LTR   # the name stays left of the watch
+	_watch_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var name_box := PanelContainer.new()
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0, 0, 0, 0.72)
+	style.content_margin_left = 2
+	style.content_margin_right = 2
+	name_box.add_theme_stylebox_override("panel", style)
+	name_box.size_flags_vertical = Control.SIZE_SHRINK_END
+	name_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_watch_name = UiParts.small_label(Color("ffd166"))
+	_watch_name.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	name_box.add_child(_watch_name)
+	_watch_box.add_child(name_box)
+	_watch = TimeKeeperWatch.new(10)
+	_watch_box.add_child(_watch)
+	add_child(_watch_box)
+	_update_watch()
+
+
+## The watch's time and name, and its place over the meter.
+func _update_watch() -> void:
+	if _watch == null:
+		return
+	var minute := TimeKeeper.minute(_save)
+	if not is_equal_approx(_watch.minute, minute):
+		_watch.minute = minute
+	var name := tr(TimeKeeper.name_at(minute))
+	if _watch_name.text != name:
+		_watch_name.text = name
+	var want := _watch_box.get_combined_minimum_size()
+	var at := Vector2(size.x - want.x - 3.0, _stage_top + _stage.meter_top() - want.y - 2.0).round()
+	if _watch_box.position != at or _watch_box.size != want:
+		_watch_box.position = at
+		_watch_box.size = want
+
+
+func _process(delta: float) -> void:
+	var step := _clock.step(delta)
+	if _stage == null or _save.is_empty() or _trip.is_empty():
+		return
+	_update_watch()
+	if _over or _stage.held or _dialog.visible or _pack.is_open() or _panels_open > 0:
+		return
+	if _wait_left > 0.0:
+		# Waiting for a bite counts (Deovandski: "have waiting for a bit count
+		# as time. That way we can add value for having different type of tackles").
+		if not _spend(step):
+			return
+		_wait_left -= step
+		if _wait_left <= 0.0:
+			_wait_left = -1.0
+			_scene.waiting = false
+			_bite()
+	elif _fight != null and not _stage.intro_showing():
+		_spend(step)
+
+
+## `seconds` of fishing on the Time Keeper: the bar empties, the sun may turn,
+## a sunrise is a new day. Returns false when the trip can't go on (out of
+## energy, or the night brought the sharks).
+func _spend(seconds: float) -> bool:
+	var r := TimeKeeper.play(_save, seconds)
+	_scene.energy_part = TimeKeeper.bar_left(_save)
+	if int(r.bars) > 0:
+		SaveManager.save_local()
+		_refresh()
+		if int(_save.play.get("energy", 0)) == 1:
+			_scene.say("tired", true)
+	if str(r.turned) != "":
+		_turn(str(r.turned))
+	if str(r.outcome) != "":
+		_dawn_outcome(str(r.outcome))
+		return false
+	if int(_save.play.get("energy", 0)) <= 0:
+		_tired_out()
+		return false
+	return true
+
+
+## The last bar ran out (issue #467; Deovandski: "slip off. Bad energy
+## management on the player"): a fish on the line slips off; waiting, the
+## trip ends.
+func _tired_out() -> void:
+	_scene.say("tired", true)
+	if _fight != null:
+		_escaped(tr("Too tired! It slipped off"))
+	else:
+		_wait_left = -1.0
+		_scene.waiting = false
+		_trip_over()
+
+
+## The sun turns (issue #467): the scene's tint goes through the sunset's
+## orange to the night's blue (or back through the sunrise), a card names the
+## half timehunk, and from the next bite the night's fish (or the day's) bite.
+## A sunrise is a new day: the weather and the season may change.
+func _turn(kind: String) -> void:
+	_night = kind == TimeKeeper.SUNSET
+	if _tint != null:
+		_tint.kill()
+	_tint = create_tween()
+	if _night:
+		_tint.tween_property(_scene, "modulate", SUNSET_TINT, 1.5)
+		_tint.tween_property(_scene, "modulate", FishingScene.NIGHT_TINT, 1.5)
+	else:
+		_tint.tween_property(_scene, "modulate", SUNRISE_TINT, 1.5)
+		_tint.tween_property(_scene, "modulate", Color.WHITE, 1.5)
+		_new_day()
+	var minute := TimeKeeper.minute(_save)
+	_toast(tr("Sunset") if _night else tr("Sunrise"), "%s · %s" % [tr(TimeKeeper.name_at(minute)), tr("Nighttime") if _night else tr("Daytime")])
+	Sound.play("tock")
+	_rebuild_badges()
+	_refresh()
+
+
+## A new day on the water: today's weather over the scene, the season's look.
+func _new_day() -> void:
+	_sky.kind = _weather()
+	var season := Seasons.now(_save)
+	if season != _scene.season:
+		_scene.season = season
+		_stage.season = season
+		_scene.set_spot(str(_trip.get("spot", "")))
+
+
+## The chips and Fish sense badges follow the day and night.
+func _rebuild_badges() -> void:
+	var shift := _stage_top - STAGE_TOP
+	for c in [_chips_box, _sense_row]:
+		if c != null and is_instance_valid(c):
+			_below_top.erase(c)
+			c.queue_free()
+	_chips_box = null
+	_sense_row = null
+	_add_sense_badges()
+	_add_chips()
+	for c in [_chips_box, _sense_row]:
+		if c != null:
+			c.offset_top += shift
+			c.offset_bottom += shift
+
+
+## A card over the scene for a few seconds: "Sunset", "Monnalow · Nighttime".
+func _toast(title: String, line: String) -> void:
+	var card := PanelContainer.new()
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.1, 0.05, 0.1, 0.85)
+	style.border_color = Color("f4856b") if _night else Color("ffd166")
+	style.set_border_width_all(1)
+	style.set_content_margin_all(3)
+	card.add_theme_stylebox_override("panel", style)
+	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 0)
+	col.custom_minimum_size.x = minf(120.0, size.x - 20.0)
+	col.add_child(UiParts.line(title, 9, Color("f4856b") if _night else Color("ffd166")))
+	col.add_child(UiParts.line(line, 7, Color("eef6fa")))
+	card.add_child(col)
+	add_child(card)
+	card.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	card.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	card.offset_top = _stage_top + 34.0
+	card.offset_left = -col.custom_minimum_size.x / 2.0 - 3.0
+	card.offset_right = col.custom_minimum_size.x / 2.0 + 3.0
+	card.offset_bottom = card.offset_top
+	var fade := card.create_tween()
+	fade.tween_interval(2.5)
+	fade.tween_property(card, "modulate:a", 0.0, 0.6)
+	fade.tween_callback(card.queue_free)
+
+
+## The sharks came at the sunrise he was awake for: the trip is over, and
+## their scene shows.
+func _dawn_outcome(outcome: String) -> void:
+	_over = true
+	Trip.end(_save)
+	SaveManager.save_local()
+	get_tree().change_scene_to_file(Trip.scene_after_sleep(outcome))
+
+
+## The next bite, if there's energy for it: first he waits for it (issue
+## #467), the box empty, watching the bobber; the Time Keeper runs meanwhile.
 func _next_fish() -> void:
 	if int(_save.play.get("energy", 0)) <= 0:
 		_trip_over()
 		return
+	var wait := TimeKeeper.bite_wait()
+	_wait_left = _rng.randf_range(wait.x, wait.y)
+	_stage.clear()
+	_scene.waiting = true
+
+
+## Something bites.
+func _bite() -> void:
+	# The night's music from the first bite after sunset, the day's after
+	# sunrise (the song playing finishes first, issue #371).
+	if _music_night != _night:
+		_music_night = _night
+		Sound.music_for("night" if _night else "day", str(_save.get("location", "")), _scene.season)
 	# Today's weather picks who bites and how hard they fight (issue #145).
 	var weather := _weather()
 	# The gear in the backpack (issue #45): tackle draws rarer fish; right
@@ -249,8 +474,6 @@ func _next_fish() -> void:
 	if float(fx.head_start) > 0.0:
 		_fight.start = minf(_fight.start + float(fx.head_start), 0.9)
 		_fight.restart()
-	# A bite: one bar gone, whatever happens next.
-	Trip.spend_energy(_save)
 	Sound.play("shock" if str(fish.id) == "fihi" else "bite")
 	SaveManager.save_local()
 	_refresh()
@@ -271,11 +494,12 @@ func _on_ticked(delta: float, judgement: Vector2) -> void:
 	_fight.add_judgement(judgement)
 	if _stage.mode != null:
 		_stage.mode.difficulty = _fight.difficulty()
-	# 30 seconds a section, or it gets away (issue #218).
+	# No time limit since the Time Keeper (issue #467; Deovandski: "If the
+	# user is not failing but not winning either let them stall until the
+	# run out of energy or give up"): fish.json's time_limit is 0.
 	if _fight.tick(delta) == FishFight.Result.ESCAPED:
 		_escaped(tr("Out of time! It got away"))
 		return
-	_stage.time_left = _fight.time_left
 
 
 func _on_changed(amount: float) -> void:
@@ -295,13 +519,19 @@ func _on_changed(amount: float) -> void:
 	_refresh_meter()
 
 
-## A fish too heavy for the rod (issue #45): the line snaps. It costs the
-## bite's energy bar (Deovandski, 2026-12-04), shows what bit and the rod it
-## takes, and the next bite is one the rod can land.
+## A fish too heavy for the rod (issue #45): the line snaps. Tying a new one
+## costs time on the Time Keeper (trips.json snap_seconds, issue #467; it was
+## the bite's energy bar, Deovandski, 2026-12-04), shows what bit and the rod
+## it takes, and the next bite is one the rod can land.
 func _snap(fish: Dictionary) -> void:
 	_snapped_last = true
 	_snapped = true
-	Trip.spend_energy(_save)
+	var r := TimeKeeper.play(_save, TimeKeeper.snap_seconds())
+	if str(r.turned) != "":
+		_turn(str(r.turned))
+	if str(r.outcome) != "":
+		_dawn_outcome(str(r.outcome))
+		return
 	SaveManager.save_local()
 	_refresh()
 	Sound.play("escape")
@@ -496,7 +726,7 @@ func _refresh_meter() -> void:
 	_stage.meter_current = _fight.section
 	_stage.meter_start = FishFight.START if _fight.section == 0 else 0.0
 	_stage.time_limit = _fight.time_limit
-	_stage.time_left = _fight.time_left
+	_stage.time_left = _fight.time_left if _fight.time_limit > 0.0 else -1.0
 
 
 ## What's fished here: the place's water when it names it (Lukewarm Lake),

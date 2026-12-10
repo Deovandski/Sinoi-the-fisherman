@@ -221,6 +221,9 @@ html[lang="ko"] body { font-family: system-ui, "Apple SD Gothic Neo", "Noto Sans
 html[lang="ar"] body { font-family: system-ui, "Segoe UI", "Geeza Pro", "Noto Sans Arabic", "Tahoma", sans-serif; }
 html[lang^="zh"] body, html[lang="ja"] body, html[lang="ko"] body { line-height: 1.75; }
 
+/* The Time Keeper (time-keeper.css, issue #467), in this site's colours, light and dark; its hours stay left to right in Arabic. */
+.time-keeper { --time-keeper-bg: var(--paper); --time-keeper-ink: var(--ink); --time-keeper-line: var(--rule); --time-keeper-accent: var(--focus); --time-keeper-muted: var(--ink-soft); }
+.time-keeper__range, .time-keeper [data-tk-range] { direction: ltr; unicode-bidi: isolate; }
 /* Loading screen (pixel-loader.css, #32): the site's night sea behind the sprite, the bubble in sand. */
 .pixel-loader { --loader-bg: var(--sea-deep); --loader-bubble: var(--sand); --loader-ink: #10202b; }
 .page-terminal .pixel-loader { --loader-bg: #000; }

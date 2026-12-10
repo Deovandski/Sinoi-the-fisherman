@@ -42,7 +42,7 @@ func _ready() -> void:
 		if f.ends_with(".tscn"):
 			scenes.append(f.get_basename())
 	scenes.sort()
-	Trip.start(save, "Sanbi", {"kind": "shore", "spot": "sanbi_docks"}, false)
+	Trip.start(save, "Sanbi", {"kind": "shore", "spot": "sanbi_docks"})
 	for name in scenes:
 		var s: Node = load("res://scenes/%s.tscn" % name).instantiate()
 		get_tree().root.add_child(s)

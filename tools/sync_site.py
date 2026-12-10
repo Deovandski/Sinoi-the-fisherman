@@ -151,7 +151,72 @@ def piece_loader() -> str:
 
 
 def piece_footer() -> str:
-    return part("footer.html")
+    text = part("footer.html")
+    for line in text.split("\n"):
+        if line.strip() == "{time_keeper}":
+            text = text.replace(line, indent(piece_time_keeper(), line[: len(line) - len(line.lstrip())]))
+    return text
+
+
+# The Time Keeper (issue #467): the pocket watch in the bottom corner of every page, from the World Lore. The markup is
+# HusbandOutWorld's tools/time_keeper.py time_keeper_html(), ported; its script and styles are site/time-keeper.js
+# and .css, copies of the lore's; the half timehunks come from the game's own game/data/time_keeper.json (one source
+# for the game and the site), and the picture is the series' Time Keeper, shrunk (site/img/time-keeper.webp). It goes
+# by the visitor's device clock (the game's goes by its own); nothing is saved or sent.
+TIME_KEEPER_WORDS = {
+    "title": "Time Keeper", "open": "Time Keeper: what time is it in half timehunks?", "close": "Close",
+    "now": "Right now it is", "picked": "Half timehunk", "back": "Back to the time right now",
+    "note": "It goes by your device’s clock. Nothing is saved or sent.",
+}
+TIME_KEEPER_MORE = ("https://husbandoutworld.com/lore/the-world/", "How to read a Time Keeper")
+
+
+def piece_time_keeper() -> str:
+    e = lambda v: html.escape(str(v), quote=True)  # noqa: E731
+    w = TIME_KEEPER_WORDS
+    tk = json.loads((ROOT / "game/data/time_keeper.json").read_text(encoding="utf-8"))
+    hunks, dial, pic = tk["hunks"], tk["dial"], tk["picture"]
+    src = "{root}img/time-keeper.webp"
+    parts = []
+    for h in hunks:
+        if h["part"] not in parts:
+            parts.append(h["part"])
+    out = [f'<div class="time-keeper" data-time-keeper-root data-start="{int(tk["start"])}" '
+           f'data-dial="{dial["cx"]},{dial["cy"]},{dial["inner"]},{dial["outer"]}" data-no-zoom>',
+           f'  <button type="button" class="time-keeper__btn" aria-expanded="false" aria-controls="time-keeper-panel" aria-label="{e(w["open"])}" title="{e(w["title"])}">'
+           f'<img src="{src}" width="{int(pic["w"])}" height="{int(pic["h"])}" alt="" loading="lazy" decoding="async"></button>',
+           f'  <div class="time-keeper__panel" id="time-keeper-panel" role="dialog" aria-label="{e(w["title"])}" hidden>',
+           f'    <div class="time-keeper__top"><h2 class="time-keeper__title">{e(w["title"])}</h2>'
+           f'<button type="button" class="time-keeper__close" aria-label="{e(w["close"])}">'
+           '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4 6.4 5Z"/></svg></button></div>',
+           f'    <div class="time-keeper__main"><div class="time-keeper__face"><img src="{src}" width="{int(pic["w"])}" height="{int(pic["h"])}" '
+           f'alt="{e(pic["alt"])}" loading="lazy" decoding="async" data-no-zoom>'
+           f'<svg class="time-keeper__glow" viewBox="0 0 {int(pic["w"])} {int(pic["h"])}" aria-hidden="true"><path class="time-keeper__dim" fill-rule="evenodd"/><path class="time-keeper__lit"/></svg></div>',
+           '      <p class="time-keeper__say" aria-live="polite">'
+           f'<span class="time-keeper__lead" data-tk-lead="now">{e(w["now"])}</span>'
+           f'<span class="time-keeper__lead" data-tk-lead="picked" hidden>{e(w["picked"])}</span>'
+           '<strong class="time-keeper__current" data-tk-name></strong>'
+           '<span class="time-keeper__detail"><span data-tk-part></span> · <span data-tk-range translate="no"></span></span></p></div>',
+           '    <div class="time-keeper__lists">']
+    for part_name in parts:
+        out.append(f'      <section class="time-keeper__part"><h3>{e(part_name)}</h3><ul>')
+        for i, h in enumerate(hunks):
+            if h["part"] != part_name:
+                continue
+            sw = f' style="background:linear-gradient(90deg,{h["colors"][0]},{h["colors"][1]})"' if h.get("colors") else ""
+            out.append(f'        <li><button type="button" class="time-keeper__pick" data-tk-pick="{i}" data-tk-en="{e(h["name"])}">'
+                       f'<span class="time-keeper__swatch"{sw}></span><span class="time-keeper__name">{e(h["name"])}</span>'
+                       f'<span class="time-keeper__range" translate="no">{e(h["compare"])}</span></button></li>')
+        out.append("      </ul></section>")
+    out += ["    </div>",
+            f'    <p class="time-keeper__foot"><button type="button" class="time-keeper__back" data-tk-now hidden>{e(w["back"])}</button>'
+            f'<a class="time-keeper__more" href="{e(TIME_KEEPER_MORE[0])}">{e(TIME_KEEPER_MORE[1])}</a></p>',
+            f'    <p class="time-keeper__note">{e(w["note"])}</p>',
+            "  </div>",
+            "</div>",
+            '<link rel="stylesheet" href="{root}time-keeper.css">',
+            '<script src="{root}time-keeper.js" defer></script>']
+    return "\n".join(out)
 
 
 def piece_install_app() -> str:

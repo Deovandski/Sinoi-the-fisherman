@@ -1,0 +1,31 @@
+{
+	"_about": [
+		"The Time Keeper (issue #467): the sixteen half timehunks of a Vraki day, the game's clock.",
+		"Ported once from the World Lore (Deovandski/HusbandOutWorld: tools/time_keeper.py read() of Legacy/Behind The Scenes/Spreadsheets/World Calendar & UOM.xlsx, sheet UOM, and content/site.json's time_keeper), as Deovandski asked on 2026-12-10: 'since the timekeeper code won't change, you can port the code directly from #husbandOutWorld repo'.",
+		"'hunks' run from sunrise: 'name', 'compare' (the hours it's like), 'part' (Daytime or Nighttime, the workbook's tables) and 'colors' (the two ends of its colour strip).",
+		"'start' is the minute of the day the first one begins (6am); each lasts 'minutes'. On the dial the first starts at 6 o'clock and they run clockwise.",
+		"'picture' and 'dial' are the series' Time Keeper picture and where its coloured ring sits in it, in its own pixels, for the website's Time Keeper (site/img/time-keeper.webp is that picture, shrunk)."
+	],
+	"start": 360,
+	"minutes": 90,
+	"picture": {"source": "Legacy/Public/images/048.png", "w": 1796, "h": 2400, "alt": "The Time Keeper: a silver pocket watch whose dial is split into coloured timehunks."},
+	"dial": {"cx": 795, "cy": 1267, "inner": 300, "outer": 739},
+	"hunks": [
+		{"name": "Sunnalow", "compare": "~6am - ~7:30am", "part": "Daytime", "colors": ["#f0f049", "#afaf37"]},
+		{"name": "Sunnahigh", "compare": "~7:30am - ~9am", "part": "Daytime", "colors": ["#f0f049", "#afaf37"]},
+		{"name": "Sunnilow", "compare": "~9am - ~10:30am", "part": "Daytime", "colors": ["#e2c156", "#d5ac63"]},
+		{"name": "Sunnihigh", "compare": "~10:30am - ~12pm", "part": "Daytime", "colors": ["#e2c156", "#d5ac63"]},
+		{"name": "Sunnolow", "compare": "~12pm - ~1:30pm", "part": "Daytime", "colors": ["#c16f44", "#ffd98a"]},
+		{"name": "Sunnohigh", "compare": "~1:30pm - ~3pm", "part": "Daytime", "colors": ["#c16f44", "#ffd98a"]},
+		{"name": "Sunnulow", "compare": "~3pm - ~4:30pm", "part": "Daytime", "colors": ["#f4856b", "#ffdaab"]},
+		{"name": "Sunnuhigh", "compare": "~4:30pm - ~6pm", "part": "Daytime", "colors": ["#f4856b", "#ffdaab"]},
+		{"name": "Monnalow", "compare": "~6pm - ~7:30pm", "part": "Nighttime", "colors": ["#74c594", "#a2ffda"]},
+		{"name": "Monnahigh", "compare": "~7:30pm - ~9pm", "part": "Nighttime", "colors": ["#74c594", "#a2ffda"]},
+		{"name": "Monnilow", "compare": "~9pm - ~10:30pm", "part": "Nighttime", "colors": ["#1d6358", "#4d9da2"]},
+		{"name": "Monnihigh", "compare": "~10:30pm - ~12am", "part": "Nighttime", "colors": ["#1d6358", "#4d9da2"]},
+		{"name": "Monnolow", "compare": "~12am - ~1:30am", "part": "Nighttime", "colors": ["#35977f", "#526f6c"]},
+		{"name": "Monnohigh", "compare": "~1:30am - ~3am", "part": "Nighttime", "colors": ["#35977f", "#526f6c"]},
+		{"name": "Monnulow", "compare": "~3am - ~4:30am", "part": "Nighttime", "colors": ["#2b86c6", "#0c2a46"]},
+		{"name": "Monnuhigh", "compare": "~4:30am - ~6am", "part": "Nighttime", "colors": ["#2b86c6", "#0c2a46"]}
+	]
+}
