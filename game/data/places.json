@@ -94,6 +94,7 @@
 			"name": "Waterfall",
 			"x": 0.5825,
 			"y": 0.285,
+			"foot": [4, 8],
 			"water": "Falls, river",
 			"fishing": [
 				{
@@ -129,6 +130,7 @@
 			"name": "Tastyleaf",
 			"x": 0.8125,
 			"y": 0.13,
+			"foot": [0, 13],
 			"water": "Coast",
 			"fishing": [
 				{
@@ -177,6 +179,7 @@
 			"name": "Bahyum",
 			"x": 0.47,
 			"y": 0.17,
+			"foot": [3, 8],
 			"water": "None (fish from Tolerideme)",
 			"fishing": []
 		},
@@ -185,6 +188,7 @@
 			"name": "Flatland",
 			"x": 0.365,
 			"y": 0.23,
+			"foot": [0, 11],
 			"water": "Lukewarm Lake",
 			"fishing": [
 				{
@@ -211,6 +215,7 @@
 			"name": "Old Fuhrair",
 			"x": 0.33,
 			"y": 0.315,
+			"foot": [0, 10],
 			"water": "Rivers",
 			"fishing": [
 				{
@@ -224,6 +229,7 @@
 			"name": "Gandew",
 			"x": 0.095,
 			"y": 0.0833,
+			"foot": [3, 12],
 			"water": "None (desert)",
 			"fishing": []
 		},
@@ -240,6 +246,7 @@
 			"name": "SweetLake",
 			"x": 0.0375,
 			"y": 0.76,
+			"foot": [6, 8],
 			"water": "Lake",
 			"fishing": [
 				{
@@ -253,6 +260,7 @@
 			"name": "Blood",
 			"x": 0.1775,
 			"y": 0.785,
+			"foot": [2, 10],
 			"water": "Rivers, mountain lakes",
 			"fishing": [
 				{
@@ -284,6 +292,7 @@
 			"name": "Ganyrami",
 			"x": 0.3575,
 			"y": 0.795,
+			"foot": [0, 10],
 			"water": "Coast",
 			"fishing": [
 				{
@@ -311,6 +320,7 @@
 			"name": "Triangle",
 			"x": 0.58,
 			"y": 0.855,
+			"foot": [0, 10],
 			"water": "Stormy coast",
 			"fishing": [
 				{
@@ -342,6 +352,7 @@
 			"name": "Endlessboil",
 			"x": 0.8375,
 			"y": 0.765,
+			"foot": [0, 17],
 			"water": "A boiling lake",
 			"fishing": [
 				{
