@@ -56,6 +56,7 @@ jobs:
           ~/godot/godot --headless --path game -s res://tests/test_more_modes.gd
           ~/godot/godot --headless --path game -s res://tests/test_fish_fights.gd
           ~/godot/godot --headless --path game -s res://tests/test_fight_box.gd
+          ~/godot/godot --headless --path game -s res://tests/test_fight_clock.gd
           ~/godot/godot --headless --path game -s res://tests/test_touch_standard.gd
           ~/godot/godot --headless --path game -s res://tests/test_cpu_player.gd
           ~/godot/godot --headless --path game -s res://tests/test_stress.gd
