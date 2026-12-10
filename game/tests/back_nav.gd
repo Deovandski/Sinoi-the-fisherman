@@ -30,6 +30,7 @@ func _ready() -> void:
 		["calendar", "play_map", "screen"],
 		["roundie", "play_map", "screen"],
 		["barter", "play_map", "screen"],
+		["boat_chart", "play_map", "screen"],   # the boat chart (issue #432)
 		["intro", "play_map", "screen"],
 		["good_ending", "play_map", "screen"],   # back keeps playing (issue #321)
 		["main", "main", "leave"],

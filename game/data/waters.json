@@ -6,7 +6,12 @@
 		"'no_hash': no Hash fish at all (Fost Run: 'There is no Hash fish there at all').",
 		"'bands' says how often a Hash fish bites in each band, times its usual bite (Trip.hash_spread()); The map's Fish sense chip shows bands 1 and 2 as ▲ (red, orange), 3 as a dot, 4 and 5 as ▼ and no Hash fish as ✕.",
 		"Those numbers are Claude's first guess, Deovandski's to set.",
-		"Each fishing spot in places.json names its water ('water'), and may give its own 'band' where the lore splits a water (Lukewarm Lake is band 1 at its north end, by Fuhrair)."
+		"Each fishing spot in places.json names its water ('water'), and may give its own 'band' where the lore splits a water (Lukewarm Lake is band 1 at its north end, by Fuhrair).",
+		"Ocean zones (issue #432; Deovandski picked the boat chart on 2026-12-10): a city's ocean spot lists the sea zones Sinoi can sail to ('zones' in places.json), each fishing as its own water: its Hash band, The Deep and the fish that lean to it.",
+		"'deep': the water has The Deep, the dark blue trenches (World Lore Q&A › World Map, W6: mid-Midwater, Otherside Strait, Newland Crossing).",
+		"'lean': fish that bite more there, times their usual bite, read from each fish's Habitat line in the World Lore's Fauna.md: the Sanbi 'mainly on the ocean to the right of Sanbi Kingdom' (Aldemeri Reach, Eastreach), the Ptaina 'mostly near Deltas' (Deltamouth), the Magatum that 'runs off Fostwater' (Sanbi Bay). A Hash fish leans the way its plain fish does.",
+		"'zones' says what a zone does: 'deep' multiplies each fish's bite by its weight there and pushes the size roll up ('size_push', added to the streak's push); 'step' is what each step out costs, in pearls on the boat fee and in days at sea (nights on deck before he fishes), Deovandski's 'both day and cost' (2026-12-10).",
+		"The zone numbers are Claude's first guess, Deovandski's to set."
 	],
 	"bands": {
 		"1": {"name": "Most", "hash": 2.0},
@@ -14,6 +19,11 @@
 		"3": {"name": "Sometimes", "hash": 1.0},
 		"4": {"name": "Rare", "hash": 0.5},
 		"5": {"name": "Rarest", "hash": 0.25}
+	},
+	"zones": {
+		"deep": {"bite": {"light": 0.5, "medium": 1.25, "heavy": 1.5}, "size_push": 0.5},
+		"lean": 2.0,
+		"step": {"pearls": 1, "days": 1}
 	},
 	"waters": [
 		{"id": "F1", "name": "Lukewarm Lake", "group": "fresh", "band": 2},
@@ -28,16 +38,16 @@
 		{"id": "F10", "name": "Midridge Ponds", "group": "fresh", "band": 4},
 		{"id": "F11", "name": "Boiling Lake", "group": "fresh", "band": 4},
 		{"id": "F12", "name": "Hifuna Lakes", "group": "fresh", "band": 1},
-		{"id": "S1", "name": "Sanbi Bay", "group": "salt", "band": 4},
-		{"id": "S2", "name": "Aldemeri Reach", "group": "salt", "band": 4},
-		{"id": "S3", "name": "Midwater", "group": "salt", "band": 4},
-		{"id": "S4", "name": "Deltamouth", "group": "salt", "band": 4},
+		{"id": "S1", "name": "Sanbi Bay", "group": "salt", "band": 4, "lean": ["magatum"]},
+		{"id": "S2", "name": "Aldemeri Reach", "group": "salt", "band": 4, "lean": ["sanbi"]},
+		{"id": "S3", "name": "Midwater", "group": "salt", "band": 4, "deep": true},
+		{"id": "S4", "name": "Deltamouth", "group": "salt", "band": 4, "lean": ["ptaina"]},
 		{"id": "S5", "name": "Ganyrami Bay", "group": "salt", "band": 5},
-		{"id": "S6", "name": "Otherside Strait", "group": "salt", "band": 4},
+		{"id": "S6", "name": "Otherside Strait", "group": "salt", "band": 4, "deep": true},
 		{"id": "S7", "name": "Fogwater", "group": "salt", "band": 4},
-		{"id": "S8", "name": "Eastreach", "group": "salt", "band": 2},
+		{"id": "S8", "name": "Eastreach", "group": "salt", "band": 2, "lean": ["sanbi"]},
 		{"id": "S9", "name": "Badwater", "group": "salt", "band": 1},
-		{"id": "S10", "name": "Newland Crossing", "group": "salt", "band": 3},
+		{"id": "S10", "name": "Newland Crossing", "group": "salt", "band": 3, "deep": true},
 		{"id": "S11", "name": "Stormwater", "group": "salt", "band": 5},
 		{"id": "S12", "name": "Whiteland Sea", "group": "salt", "band": 5}
 	]

@@ -16,7 +16,7 @@ What it collects
   after: tr("Caught %d") % n).
 - From game/data/*.json, the fields the game shows through tr(): gear names (gear.json), fish names,
   regions, descriptions and lore; quality names; fight mode names and hints;
-  spot and boat names; place names and waters; inn names, blurbs and buffs; backpack names and blurbs; the tagline; Sinoi's mumbles (with what each means); ball names (as "%d sapphire" / "%d sapphires", see balls.gd); the support text.
+  spot and boat names; place names and waters; the sea zones' names and where they are; inn names, blurbs and buffs; backpack names and blurbs; the tagline; Sinoi's mumbles (with what each means); ball names (as "%d sapphire" / "%d sapphires", see balls.gd); the support text.
 The file has no creation date, so it only changes when the strings do.
 """
 import json
@@ -81,6 +81,13 @@ def collect() -> dict:
         add(po_escape(pl["name"]), None, f"#. data/places.json: {pl['id']}.name")
         if pl.get("water"):
             add(po_escape(pl["water"]), None, f"#. data/places.json: {pl['id']}.water")
+    # The sea zones on the boat chart and the trip's title (issue #432): their
+    # names, and the World Lore's line about where each one is.
+    for w in data("waters.json").get("waters", []):
+        if w.get("group") == "salt":
+            add(po_escape(w["name"]), None, f"#. data/waters.json: {w['id']}.name")
+    for z in data("water_map.json").get("zones", []):
+        add(po_escape(z["where"]), None, f"#. data/water_map.json: {z['id']}.where")
     spots = data("spots.json")
     for s in spots.get("spots", []):
         add(po_escape(s["name"]), None, f"#. data/spots.json: {s['id']}.name")

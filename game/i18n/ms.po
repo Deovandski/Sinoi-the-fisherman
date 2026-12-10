@@ -383,6 +383,10 @@ msgstr "Aldemeri"
 msgid "Aldemeri bandits"
 msgstr "Penyamun Aldemeri"
 
+#. data/waters.json: S2.name
+msgid "Aldemeri Reach"
+msgstr "Aldemeri Reach"
+
 msgid "All fish"
 msgstr "Semua ikan"
 
@@ -547,6 +551,10 @@ msgstr "Beg galas: tab %d daripada %d, %d/%d petak"
 msgid "Backpacks"
 msgstr "Beg galas"
 
+#. data/waters.json: S9.name
+msgid "Badwater"
+msgstr "Badwater"
+
 #, c-format
 msgid "Bag %d/%d"
 msgstr "Beg %d/%d"
@@ -599,6 +607,10 @@ msgstr "Ikan lebih baik"
 #. data/gear.json: tackle_quality_bobber.about
 msgid "Better fish more often."
 msgstr "Ikan yang lebih baik lebih kerap."
+
+#. data/water_map.json: S6.where
+msgid "Between Triangle's island and Endlessfog."
+msgstr "Antara pulau Triangle dan Endlessfog."
 
 #. data/places.json: Fuhrair.water
 msgid "Big lake (north end)"
@@ -1041,6 +1053,11 @@ msgid_plural "%d more days to pay."
 msgstr[0] "%d hari lagi untuk membayar."
 
 #, c-format
+msgid "%d night on deck to get there, before he fishes."
+msgid_plural "%d nights on deck to get there, before he fishes."
+msgstr[0] "%d malam di geladak untuk sampai ke sana, sebelum dia memancing."
+
+#, c-format
 msgid "%d night on the road"
 msgid_plural "%d nights on the road"
 msgstr[0] "%d malam di jalan"
@@ -1136,6 +1153,9 @@ msgstr[0] "Deria bahaya: %d pertembungan dalam perjalanan."
 msgid "Danger sense: the road looks quiet."
 msgstr "Deria bahaya: jalan nampak tenang."
 
+msgid "Dark trenches out here: heavier fish bite more, and they run bigger."
+msgstr "Palung gelap di sini: ikan yang lebih berat lebih kerap makan umpan, dan lebih besar."
+
 msgid "Day"
 msgstr "Siang"
 
@@ -1144,6 +1164,9 @@ msgstr "siang dan malam"
 
 msgid "Day fishing"
 msgstr "Memancing siang"
+
+msgid "Days at sea"
+msgstr "Hari di laut"
 
 #. data/steen.json: stages.itchy.about (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Days without Steen: fights are harder."
@@ -1187,6 +1210,10 @@ msgstr "Lautan dalam, dekat delta"
 #. data/spots.json: deltacross.name
 msgid "Deltacross"
 msgstr "Deltacross"
+
+#. data/waters.json: S4.name
+msgid "Deltamouth"
+msgstr "Deltamouth"
 
 msgid "Demo"
 msgstr "Demo"
@@ -1335,6 +1362,10 @@ msgstr "Perlahan sikit!"
 
 msgid "Easier fights."
 msgstr "Lawan lebih mudah."
+
+#. data/waters.json: S8.name
+msgid "Eastreach"
+msgstr "Eastreach"
 
 msgid "Easy"
 msgstr "Mudah"
@@ -1565,6 +1596,10 @@ msgstr "Sentap!"
 msgid "Fog"
 msgstr "Kabus"
 
+#. data/waters.json: S7.name
+msgid "Fogwater"
+msgstr "Fogwater"
+
 msgid "Follow the ball"
 msgstr "Ikut bola"
 
@@ -1696,6 +1731,10 @@ msgstr "Gannday"
 #. data/places.json: Ganyrami.name
 msgid "Ganyrami"
 msgstr "Ganyrami"
+
+#. data/waters.json: S5.name
+msgid "Ganyrami Bay"
+msgstr "Ganyrami Bay"
 
 #. data/land_games.json: sneak_across.hint (how to play it)
 msgid "Get across without being caught. Tap to step forward a row, swipe left or right to sidestep, swipe down to step back. Don't wait too long: the danger closes in."
@@ -2064,6 +2103,10 @@ msgstr "Import dibatalkan."
 
 msgid "Import save"
 msgstr "Import simpanan"
+
+#. data/water_map.json: S1.where
+msgid "In front of Sanbi, from Northpoint past Saltwater to Fastwater, and the inlet up to Fostwater."
+msgstr "Di hadapan Sanbi, dari Northpoint melepasi Saltwater hingga Fastwater, dan teluk kecil hingga Fostwater."
 
 msgid "In the books, Sinoi was deep in debt. It got so bad that the loan sharks took Itanema, his own daughter, and even Forway stopped helping him. He got lucky: Queen Neferteri helped him."
 msgstr "Dalam buku, Sinoi dibelenggu hutang. Keadaan menjadi begitu teruk sehingga along membawa pergi Itanema, anak perempuannya sendiri, malah Forway pun berhenti membantunya. Dia bernasib baik: Permaisuri Neferteri membantunya."
@@ -2493,6 +2536,10 @@ msgstr "Pedagang di sini jarang menawarkan tumpang percuma. Lebih banyak hati me
 msgid "Merchants here sometimes offer a free ride."
 msgstr "Pedagang di sini kadang-kadang menawarkan tumpang percuma."
 
+#. data/waters.json: S3.name
+msgid "Midwater"
+msgstr "Midwater"
+
 msgid "Miss"
 msgstr "Terlepas"
 
@@ -2588,6 +2635,10 @@ msgstr "Ganjaran baharu setiap hari, dan setiap kedutaan ada sendiri."
 
 msgid "New version ready: tap to update"
 msgstr "Versi baharu sedia: ketik untuk kemas kini"
+
+#. data/waters.json: S10.name
+msgid "Newland Crossing"
+msgstr "Newland Crossing"
 
 msgid "Next"
 msgstr "Seterusnya"
@@ -2763,8 +2814,16 @@ msgstr "\nPenamat hebat! Mula awal +%d%%"
 msgid "Ocean"
 msgstr "Lautan"
 
+#, c-format
+msgid "Ocean off %s"
+msgstr "Lautan di luar %s"
+
 msgid "Off"
 msgstr "Tutup"
+
+#. data/water_map.json: S5.where
+msgid "Off Freeish's south coast, between Cliffbay and Cocona Island."
+msgstr "Di luar pantai selatan Freeish, antara Cliffbay dan Cocona Island."
 
 #. data/road_events.json: guards_fishing.text (an event on the road; kid friendly, plain words)
 msgid "Off-duty Sanbi guards are fishing by the road and share their tricks."
@@ -2856,6 +2915,10 @@ msgstr "ARAH LAIN!"
 
 msgid "Other way!"
 msgstr "Arah lain!"
+
+#. data/waters.json: S6.name
+msgid "Otherside Strait"
+msgstr "Otherside Strait"
 
 msgid "Ouch!"
 msgstr "Aduh!"
@@ -3322,6 +3385,10 @@ msgid "%s at difficulty %d, CPU skill %d: caught %d of %d."
 msgstr "%s pada kesukaran %d, kemahiran CPU %d: dapat %d daripada %d."
 
 #, c-format
+msgid "%s bite more here, as the World Lore tells it."
+msgstr "%s lebih kerap makan umpan di sini, seperti yang diceritakan World Lore."
+
+#, c-format
 msgid "%s embassy. Forway lends, and pays bounties on Hash fish to keep the waters safe for fishers and hunters."
 msgstr "Kedutaan %s. Forway memberi pinjaman dan membayar ganjaran untuk ikan Hash supaya perairan selamat untuk nelayan dan pemburu."
 
@@ -3360,6 +3427,10 @@ msgstr "%s hari ini"
 #, c-format
 msgid "%s ×%d: %s"
 msgstr "%s ×%d: %s"
+
+#, c-format
+msgid "%s ›"
+msgstr "%s ›"
 
 #, c-format
 msgid "%s's loan shark"
@@ -3421,6 +3492,10 @@ msgstr "Perahu layar kecil"
 #. data/places.json: Sanbi.name
 msgid "Sanbi"
 msgstr "Sanbi"
+
+#. data/waters.json: S1.name
+msgid "Sanbi Bay"
+msgstr "Sanbi Bay"
 
 #. data/spots.json: sanbi_bay.name
 msgid "Sanbi bay"
@@ -3570,6 +3645,10 @@ msgstr "Dijual di sini hari ini: %s"
 #, c-format
 msgid "Sells here today: %s to %s"
 msgstr "Dijual di sini hari ini: %s hingga %s"
+
+#, c-format
+msgid "Set sail: %s"
+msgstr "Belayar: %s"
 
 msgid "Settings"
 msgstr "Tetapan"
@@ -3838,6 +3917,10 @@ msgstr "Ada yang makan umpan!"
 msgid "Sound effects"
 msgstr "Kesan bunyi"
 
+#. data/water_map.json: S11.where
+msgid "South and east of Triangle."
+msgstr "Di selatan dan timur Triangle."
+
 msgid "Spin anticlockwise"
 msgstr "Putar lawan jam"
 
@@ -3930,6 +4013,10 @@ msgstr "Dihentikan."
 msgid "Storm"
 msgstr "Ribut"
 
+#. data/waters.json: S11.name
+msgid "Stormwater"
+msgstr "Stormwater"
+
 #. data/places.json: Triangle.water
 msgid "Stormy coast"
 msgstr "Pantai berribut"
@@ -3998,6 +4085,9 @@ msgstr "Keluarkan barang dari beg pelana dahulu"
 
 msgid "Tap a place to see the way there."
 msgstr "Ketik satu tempat untuk lihat jalan ke sana."
+
+msgid "Tap a zone. Each one fishes as its own water."
+msgstr "Ketik satu zon. Setiap zon ialah perairan tersendiri."
 
 #. data/fight_modes.json: beat_notes.hint
 msgid "Tap each circle as its ring closes, in number order. Drag circles: hold and follow the ball."
@@ -4082,6 +4172,10 @@ msgstr "Ni’bo’leh’ju’al’"
 msgid "The aim sways over the fish below. Tap to throw when it's over the fish's middle."
 msgstr "Sasaran berayun di atas ikan di bawah. Ketik untuk membaling bila ia tepat di atas tengah ikan."
 
+#. data/water_map.json: S3.where
+msgid "The big gulf between the Forway coast, the Shared Delta and Triangle's island."
+msgstr "Teluk besar antara pantai Forway, Shared Delta dan pulau Triangle."
+
 #. data/fish.json: fihi.lore
 msgid "The big ones in Lukewarm Lake learned to eat people. Freeish grills the small ones in Rakuja sauce."
 msgstr "Yang besar di Lukewarm Lake sudah belajar makan orang. Freeish memanggang yang kecil dengan sos Rakuja."
@@ -4115,6 +4209,13 @@ msgstr "Arus menarik: teruskan!"
 
 msgid "The date in the Vraki calendar. A new day starts when Sinoi sleeps. Tap to open the calendar."
 msgstr "Tarikh dalam kalendar Vraki. Hari baharu bermula bila Sinoi tidur. Ketik untuk membuka kalendar."
+
+msgid "The Deep"
+msgstr "Laut Dalam"
+
+#. data/water_map.json: S8.where
+msgid "The east coast, from the Aldemeri headland up to Tastyleaf."
+msgstr "Pantai timur, dari tanjung Aldemeri hingga Tastyleaf."
 
 #. data/road_events.json: waterfall_queue.title (an event on the road; kid friendly, plain words)
 msgid "The elevator queue"
@@ -4195,9 +4296,28 @@ msgstr "Tawaran pedagang"
 msgid "The next heart has only just begun. Sell fish here to fill it."
 msgstr "Hati seterusnya baru bermula. Jual ikan di sini untuk mengisinya."
 
+#. data/water_map.json: S9.where
+msgid "The ocean to the right of Hifuna."
+msgstr "Lautan di sebelah kanan Hifuna."
+
+#. data/water_map.json: S10.where
+msgid "The open ocean east, toward Newland."
+msgstr "Lautan terbuka di timur, menuju Newland."
+
+#. data/water_map.json: S12.where
+msgid "The open sea south, toward the pole."
+msgstr "Laut terbuka di selatan, menuju kutub."
+
 #. data/land_games.json: into_the_school.hint (how to play it)
 msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."
 msgstr "Kawanan melompat di tepi bot. Leret melaluinya untuk menceduk yang melompat ke dalam jaring, dan penuhkan meter untuk mendaratkan yang besar. Angkat jari sebelum menyentuh yang berduri."
+
+#. data/water_map.json: S2.where
+msgid "The sea between Aldemeri's headland and Endlessfog, east of the Sanbi Kingdom."
+msgstr "Laut antara tanjung Aldemeri dan Endlessfog, di timur Kerajaan Sanbi."
+
+msgid "The sea zone he sails to. Tap for the boat chart: each zone fishes as its own water."
+msgstr "Zon laut yang dia belayar ke sana. Ketik untuk carta bot: setiap zon ialah perairan tersendiri."
 
 msgid "The season changes which fish bite and what the weather is like. Tap to open the calendar."
 msgstr "Musim mengubah ikan yang menggigit dan cuaca. Ketik untuk membuka kalendar."
@@ -4224,6 +4344,10 @@ msgstr "Penculikan pada waktu malam, kemudian permainan tamat"
 #. data/road_events.json: waterfall_queue.text (an event on the road; kid friendly, plain words)
 msgid "The Waterfall elevator has a long line, and Sanbians go first."
 msgstr "Lif Waterfall ada barisan panjang, dan orang Sanbi didahulukan."
+
+#. data/water_map.json: S7.where
+msgid "The waters around Endlessfog's island and its eastern islets."
+msgstr "Perairan di sekeliling pulau Endlessfog dan pulau-pulau kecilnya di timur."
 
 msgid "The way there"
 msgstr "Jalan ke sana"
@@ -4616,6 +4740,10 @@ msgstr "Di mana"
 msgid "Where does Sinoi sleep tonight?"
 msgstr "Di mana Sinoi tidur malam ini?"
 
+#. data/water_map.json: S4.where
+msgid "Where the Shared Delta meets Midwater, off Winga Beak."
+msgstr "Tempat Shared Delta bertemu Midwater, di luar Winga Beak."
+
 #, c-format
 msgid "Where: %s"
 msgstr "Di mana: %s"
@@ -4645,6 +4773,10 @@ msgstr "White Roundie"
 #. data/road_events.json: white_roundies.text (an event on the road; kid friendly, plain words)
 msgid "White Roundies swim alongside the boat. They'll trade a treasure for some food."
 msgstr "White Roundie berenang di sebelah bot. Mereka akan menukar harta dengan sedikit makanan."
+
+#. data/waters.json: S12.name
+msgid "Whiteland Sea"
+msgstr "Whiteland Sea"
 
 #. data/sinoi_lines.json: Sinoi mumbles (big). It means: Whoa, a big one! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "WHOA’—bi’un’!"
@@ -4807,6 +4939,9 @@ msgstr "Z"
 
 msgid "z"
 msgstr "z"
+
+msgid "Zone"
+msgstr "Zon"
 
 #, c-format
 msgid "+♥ The merchants here like Sinoi more: %d of %d hearts."

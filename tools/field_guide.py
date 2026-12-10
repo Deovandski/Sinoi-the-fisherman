@@ -208,11 +208,14 @@ def piece() -> str:
         else:
             out.append('      <dl class="fg-facts">')
             for spot in spots:
-                region = waters().get(str(spot.get("water", "")), {}).get("name", "")
+                # An ocean spot names every sea zone he can sail to (issue #432).
+                ids = [str(z.get("water", "")) for z in spot.get("zones", [])] or [str(spot.get("water", ""))]
+                regions = [waters().get(i, {}).get("name", "") for i in ids]
                 out.append(f'        <dt>{_e(KINDS[spot["kind"]])}</dt>')
                 out.append("        <dd>")
-                if region:
-                    out.append(f'          <p class="fg-water">{_e(region)}</p>')
+                for region in regions:
+                    if region:
+                        out.append(f'          <p class="fg-water">{_e(region)}</p>')
                 for time in ("day", "night"):
                     caught = pool(pl["id"], spot, time)
                     if caught:

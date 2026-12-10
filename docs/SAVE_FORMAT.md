@@ -18,12 +18,12 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 - **Heading from alpha into beta:** prepare to **lock the save format for 1.0**: review every key, remove placeholders and write the final version of this page.
 - **From 1.0 on:** the format is locked; changes must be additive and always migrate (`_migrate()` comes back then, with tests from the 1.0 format on).
 
-## Version 45 (current)
+## Version 46 (current)
 
 ```json
 {
   "format": "sinoi-save",
-  "version": 45,
+  "version": 46,
   "game_version": "0.2",
   "created_at": "2026-11-08T13:00:00",
   "updated_at": "2026-11-08T13:05:12",
@@ -50,6 +50,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
     "offer_rolled": "Sanbi|11",
     "tab_colors": [5, -1, 3],
     "steen": { "sticks": 4, "without": 0 },
+    "zones": { "Triangle": "S3" },
     "bag": "canvas",
     "backpack": {
       "size": [7, 12],
@@ -112,7 +113,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | `play.intro_seen` | bool | Play's webcomic intro has been shown (it plays on the first Play; Debug › Intro replays it). Issue #57. |
 | `play.day` | int | The game's own day, from 1. Sleeping starts the next (issue #59). |
 | `play.energy` | int | Energy bars left, from 0 up to his full energy: 10 (`data/trips.json`) plus the Energy skill, less grief; a better inn wakes him with a few more (`data/inns.json`). Each fish hooked uses one; sleeping refills them. |
-| `play.trip` | object | The trip in progress (`{}` when none): `place`, `kind` (shore, lake, river, ocean), `spot` (the background, from `spots.json`) and `night`. |
+| `play.trip` | object | The trip in progress (`{}` when none): `place`, `kind` (shore, lake, river, ocean), `spot` (the background, from `spots.json`) and `night`; out at sea, `water`: the ocean zone he sailed to (an id in `waters.json`, issue #432; missing means the spot's own water). |
 | `play.loans` | object | `forway`: the Forway loan (`{}` when none): `owed` (pearls, grows by the daily rate each night), `since_day` and `paid` (pearls paid on it so far, at the embassy and as Forway's cut of sales; the market's bar shows `paid` of `paid` + `owed`, issue #373; since version 39) (and `to_pay_sharks`: true when it was lent to pay the sharks while they threatened Itanema, issues #152, #274). `sharks`: loan shark loans by economic region (the World Lore's: `sanbi`, `tolerideme`, `freeish`, `gandew`, since version 32), each `owed` (grows each night), `due_day` (the final deadline) and `late` (nights late Sinoi wasn't hidden). `hidden_until`: the last day a Fake Skin gel hides him (0: never). `evasion`: Fake Skin gels used since the sharks were last paid off. `threatened`: the day the loan sharks threatened Itanema (0: no threat); Sinoi has `threat.days` (10) days from it to pay every shark loan: paying them all ends the threat, and running out is game over (issues #152, #274). Issue #85. `bounties_done`: the bounty keys already handed in (`day|place|n`). Issue #84, `data/loans.json`. `contacted`: the regions whose loan shark Sinoi has borrowed from, the ones he can send Winga mail to; `pleas`: his drawings asking a shark for more time, by region, each `sent` (day), `arrives` (the day the answer comes back) and `ok` (the answer, settled when sent); `asked`: how many times he has asked each region's shark (issue #399, since version 40). `bought`: how many months he has bought from each region's shark on its loan, by paying 20%, 40%, 60%, then 80% of what he owes (issue #429, since version 42; cleared when that loan is paid off). |
 | `play.buff` | string | The inn whose buff Sinoi has (`amethyst`, `aquamarine`, `sapphire`; `data/inns.json`), or `""`. It lasts until he sleeps again (the next bed sets it, or clears it). Issues #126, #132. |
 | `play.trinkets` | object | Trinkets the White Roundies gave Sinoi, by id (`data/roundies.json`), and treasures from Cruro trades (`treasures` in `data/barter.json`, issue #206): how many he has. Markets buy them. Issue #161. |
@@ -132,6 +133,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | `play.bag` | string | The backpack Sinoi has: an id from `bags` in `data/backpack.json` (`woven`, `canvas`, `leather`, `oilskin`, `voyager`). `""` or an unknown id means the first, `woven` (one tab). Markets sell the ones with more tabs. Issues #192, #307. |
 | `play.backpack` | object | The play backpack, as `playtest.backpack`, in tabs (issue #307): `page` is a tab's rows (4), and `size` is a tab's 7 columns by 4 rows per tab, the bag's tabs plus the Egua's saddlebag tabs, stacked (`y` 0-3 is the first tab, 4-7 the second…); a piece always sits inside one tab; each piece also keeps its catch in `data`: `fish`, `quality`, `size_cm`, `value` (pearls before the market's price), `night`, `place`, `caught_at`. A piece's `item` can also be gear from `data/gear.json` (`rod_…`, `reel_…`, `tackle_…`, `camp_…`, no `data`): what Sinoi carries is what he fishes with, one rod, at most one reel, each tackle once (issue #45); camps (issue #279) can be carried more than once. A new game's backpack starts with the starter rod (`rod_light_pearl`); a save with no rod fishes with it. A young fish's piece is `<fish id>_young` (half the adult's cells) and its `data` has `"young": true`; a legend's is `<fish id>_legend` (a row more) with `"legend": true` (issue #269, since version 41). |
 | `play.steen` | object | Sinoi's Steen habit (issue #435, since version 43; `data/steen.json`): `sticks` (the bundles he carries, a day each; a new game starts with 5) and `without` (days since he last chewed: 0 when he chewed this morning). Every night he chews one if he has one, else `without` grows; it picks the stage (calm, out of Steen, itchy, craving, withdrawn). Missing means a fresh habit. |
+| `play.zones` | object | The ocean zone he picked last at each city (issue #432): place id → water id (`waters.json`), where *Go fishing* goes until he picks another on the boat chart. Missing means each city's first zone. |
 | `play.tab_colors` | array | The colour of each backpack tab, in order (issue #307): an index into the tab palette (`BackpackView.TAB_COLOURS`, 0-7), or -1 for the plain one. Missing entries are plain. Painted from the tab bar. |
 | `catches` | array | Catch log, filled by fishing trips and the fish test. Each entry: `fish` (id), `pearls` earned (0 for a trip catch until it is sold), `quality` (tier index into `rewards.quality_names` in `fish.json`: 0 Normal … 3 Prime), `size_cm`, `streak` (catches already in a row when it was caught) and `caught_at` (the real time). A trip catch also has `day` (the game day, `play.day`: the calendar shows it on that day, issue #146), `place` and `night`, and `young: true` when the fish was young (issue #45), `legend: true` when it was a legend (issue #269, since version 41); fish-test catches and catches from older saves have no `day` and stay off the calendar. |
 | `journal` | object | The fishing journal, one entry per fish id caught. Average payoff = `pearls_total` ÷ `caught`. |
@@ -203,6 +205,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | 43 | `play` gains `steen`: Sinoi's Steen habit, the bundles he carries and the days since he last chewed (issue #435). Missing means a fresh habit (5 bundles, chewed this morning). |
 | 44 | `settings` gains `battery_saver`: the Battery saver switch, at most 60 frames a second (issue #451). Missing means off. |
 | 45 | `play.journey` gains `slept`: where he slept at each circle, shown on the journey's map (issue #456). Missing means none yet. |
+| 46 | `play` gains `zones` (the ocean zone picked last at each city) and `play.trip` gains `water` (the zone he sailed to; issue #432). Missing means each city's first zone. |
 
 ## Import rules
 

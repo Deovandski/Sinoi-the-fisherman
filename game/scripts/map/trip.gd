@@ -48,7 +48,7 @@ static func night_pearls() -> float:
 
 ## A new game's play section. The backpack starts with the starter rod in it (issue #45).
 static func new_play() -> Dictionary:
-	return {"intro_seen": false, "day": 1, "energy": max_energy(), "trip": {}, "backpack": Gear.starting_backpack(Bags.size_of(Bags.all()[0])), "bag": "", "loans": Loans.new_loans(), "game_over": false, "made_it": 0, "progress": Skills.new_progress(), "buff": "", "trinkets": {}, "roundie": {}, "news_seen": [], "barter_done": [], "journey": {}, "egua": {}, "hearts": {}, "offer": {}, "offer_rolled": "", "tab_colors": [], "steen": Steen.new_habit()}
+	return {"intro_seen": false, "day": 1, "energy": max_energy(), "trip": {}, "backpack": Gear.starting_backpack(Bags.size_of(Bags.all()[0])), "bag": "", "loans": Loans.new_loans(), "game_over": false, "made_it": 0, "progress": Skills.new_progress(), "buff": "", "trinkets": {}, "roundie": {}, "news_seen": [], "barter_done": [], "journey": {}, "egua": {}, "hearts": {}, "offer": {}, "offer_rolled": "", "tab_colors": [], "steen": Steen.new_habit(), "zones": {}}
 
 
 ## Starting again from zero after the game is over: the purse, the day, the
@@ -100,7 +100,9 @@ static func pool(kind: String, night: bool, place := "") -> Array:
 ## `rarity` (tackle, issue #45) makes fish that bite less often bite more:
 ## each one's chance is multiplied by 1 + rarity x (1 - bite). `allowed`, when
 ## valid, keeps only the fish it returns true for (unless that leaves none).
-static func pick(kind: String, night: bool, rng: RandomNumberGenerator, place := "", weather := "", season := "", rarity := 0.0, allowed := Callable()) -> Dictionary:
+## `water` is the ocean zone he sailed to (issue #432): its Hash band, The Deep
+## and its leaning fish change who bites.
+static func pick(kind: String, night: bool, rng: RandomNumberGenerator, place := "", weather := "", season := "", rarity := 0.0, allowed := Callable(), water := "") -> Dictionary:
 	var fish := pool(kind, night, place)
 	if weather != "" or season != "":
 		fish = fish.filter(func(f): return (weather == "" or Weather.bite(weather, f) > 0.0) and Seasons.bite(season, f) > 0.0)
@@ -118,8 +120,9 @@ static func pick(kind: String, night: bool, rng: RandomNumberGenerator, place :=
 		var bite := float(f.get("bite", 1.0))
 		var w := bite * (Weather.bite(weather, f) if weather != "" else 1.0) * Seasons.bite(season, f)
 		w *= 1.0 + rarity * maxf(1.0 - bite, 0.0)
+		w *= Waters.zone_bite(water, f)   # the zone's Deep and leaning fish (issue #432)
 		if f.has("hash_of"):
-			w *= hash_spread(place, kind)   # rarer the farther from Hifuna (issue #254)
+			w *= hash_spread(place, kind, water)   # rarer the farther from Hifuna (issue #254)
 		weights.append(w)
 		total += w
 	if total <= 0.0:   # nothing bites here (no Hash fish in Fost Run): any other fish of the water
@@ -153,21 +156,47 @@ static func age_roll(fish: Dictionary, trip: Dictionary, day: int, night: bool, 
 ## How much more (or less) often a Hash fish bites at `place` in water of
 ## `kind` (issue #254): the water's Hash band in the World Lore (Waters,
 ## data/waters.json), 0 where none lives, 1 when the place isn't known.
-static func hash_spread(place: String, kind := "") -> float:
-	return Waters.hash_factor(place, kind)
+static func hash_spread(place: String, kind := "", water := "") -> float:
+	return Waters.hash_factor(place, kind, water)
 
 
-## Sets out: pays the fee and records the trip. Returns {"ok", "reason"}:
-## "tired" (no energy: sleep first) or "pearls" (can't pay the fee).
+## What a trip to `fishing` at `place` costs: the fee, plus each step out to
+## an ocean zone farther away (issue #432; fishing "water" is the zone).
+static func fee_for(place: String, fishing: Dictionary) -> int:
+	return fee() + Waters.zone_steps(place, str(fishing.get("water", ""))) * Waters.step_pearls() if str(fishing.get("kind", "")) == "ocean" else fee()
+
+
+## The days at sea before he fishes a zone that far out (issue #432).
+static func days_for(place: String, fishing: Dictionary) -> int:
+	return Waters.zone_steps(place, str(fishing.get("water", ""))) * Waters.step_days() if str(fishing.get("kind", "")) == "ocean" else 0
+
+
+## Sets out: pays the fee and records the trip. Returns {"ok", "reason",
+## "outcome"}: "tired" (no energy: sleep first) or "pearls" (can't pay the
+## fee). An ocean zone farther out (issue #432; Deovandski: "both day and
+## cost") costs more and takes days at sea first, nights on deck: the days
+## pass as any night does (the loans grow, his morning Steen), and if the
+## sharks come in one of them the trip is off ("night", with the night's
+## "outcome" for Trip.scene_after_sleep).
 static func start(save: Dictionary, place: String, fishing: Dictionary, night: bool) -> Dictionary:
 	var play: Dictionary = save.play
 	if int(play.get("energy", 0)) <= 0:
-		return {"ok": false, "reason": "tired"}
-	if int(save.get("pearls", 0)) < fee():
-		return {"ok": false, "reason": "pearls"}
-	save.pearls = int(save.pearls) - fee()
+		return {"ok": false, "reason": "tired", "outcome": ""}
+	var cost := fee_for(place, fishing)
+	if int(save.get("pearls", 0)) < cost:
+		return {"ok": false, "reason": "pearls", "outcome": ""}
+	save.pearls = int(save.pearls) - cost
+	var water := str(fishing.get("water", "")) if str(fishing.get("kind", "")) == "ocean" else ""
+	if water != "":
+		Waters.pick_zone(save, place, water)
+	for i in days_for(place, fishing):
+		var outcome := Inn.sleep_as(save, Inn.DECK, 0)
+		if outcome != "":
+			return {"ok": false, "reason": "night", "outcome": outcome}
 	play.trip = {"place": place, "kind": str(fishing.get("kind", "shore")), "spot": str(fishing.get("spot", "")), "night": night}
-	return {"ok": true, "reason": ""}
+	if water != "":
+		play.trip.water = water
+	return {"ok": true, "reason": "", "outcome": ""}
 
 
 static func active(save: Dictionary) -> bool:

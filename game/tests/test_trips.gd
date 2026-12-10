@@ -172,10 +172,82 @@ func _init() -> void:
 			plain_legends += 1
 	var want_plain := FishCatalog.legend_chance(FishCatalog.entry("sanbi")) * 4000.0
 	_check(plain_legends > want_plain * 0.4 and plain_legends < want_plain * 1.8 and FishCatalog.legend_chance(FishCatalog.entry("sanbi")) < FishCatalog.legend_chance(hs), "a plain Sanbi is a legend now and then, rarer than a Hash one (%d of 4000)" % plain_legends)
+	_test_ocean_zones()
 
 	if _failures == 0:
 		print("All trip tests passed.")
 	quit(1 if _failures > 0 else 0)
+
+
+## Ocean zones (issue #432): each coastal city's zones, the boat chart's data,
+## what a zone does to the bite, and what a zone farther out costs.
+func _test_ocean_zones() -> void:
+	var tri := Waters.zones("Triangle")
+	_check(tri.map(func(z): return str(z.water)) == ["S11", "S3", "S12", "S6"], "Triangle sails to Stormwater, Midwater, Whiteland Sea and Otherside Strait")
+	_check(Waters.zones("Endlessfog")[0].water == "S7", "Endlessfog's first zone is still Fogwater")
+	for p in ["Tastyleaf", "Ganyrami", "Freeish"]:
+		_check(not Waters.spot(p, "ocean").is_empty() and Waters.zones(p).size() >= 2, "%s has ocean zones" % p)
+	_check(Waters.zones("Freeish") == Waters.zones("Ganyrami"), "Freeish and Ganyrami share the same zones")
+	_check(Waters.zones("Flatland").is_empty(), "no ocean, no zones")
+	var every := true
+	for p in Travel.places():
+		for z in Waters.zones(str(p.id)):
+			var w := Waters.entry(str(z.water))
+			every = every and str(w.get("group", "")) == "salt" and not (Waters.zone_map(str(z.water)).get("shapes", []) as Array).is_empty() and str(Waters.zone_map(str(z.water)).get("where", "")) != ""
+	_check(every, "every zone is a salt water with shapes and the lore's line (water_map.json)")
+	# The pick is remembered; the first zone until then.
+	var save: Dictionary = SaveManagerScript.default_data()
+	_check(Waters.picked_zone(save, "Triangle") == "S11", "the first zone until he picks one")
+	Waters.pick_zone(save, "Triangle", "S3")
+	_check(Waters.picked_zone(save, "Triangle") == "S3", "the zone he picked is remembered")
+	Waters.pick_zone(save, "Triangle", "S99")
+	_check(Waters.picked_zone(save, "Triangle") == "S11", "a zone the city doesn't have falls back to the first")
+	# What a zone does to the bite.
+	_check(Waters.band("", "", "S9") == 1 and Waters.band("", "", "S11") == 5, "a zone's own Hash band (Badwater 1, Stormwater 5)")
+	_check(Trip.hash_spread("Tastyleaf", "ocean", "S9") > Trip.hash_spread("Tastyleaf", "ocean", "S8"), "Badwater has more Hash fish than Eastreach")
+	_check(Waters.is_deep("S3") and Waters.is_deep("S6") and not Waters.is_deep("S11"), "Midwater and Otherside Strait have The Deep; Stormwater doesn't")
+	_check(Waters.zone_bite("S3", FishCatalog.entry("hash_magatum")) > 1.0 and Waters.zone_bite("S3", FishCatalog.entry("sabala")) < 1.0, "The Deep: heavier fish bite more, light ones less")
+	_check(Waters.zone_bite("S4", FishCatalog.entry("ptaina")) > 1.0 and Waters.zone_bite("S5", FishCatalog.entry("ptaina")) == 1.0, "the Ptaina leans to Deltamouth, near the Shared Delta")
+	_check(Waters.zone_bite("S8", FishCatalog.entry("hash_sanbi")) > 1.0, "a Hash fish leans the way its plain fish does")
+	_check(Waters.zone_bite("", FishCatalog.entry("sanbi")) == 1.0, "no zone changes nothing")
+	var deep := 0
+	var plain := 0
+	var zrng := RandomNumberGenerator.new()
+	zrng.seed = 432
+	for i in 600:
+		if str(Trip.pick("ocean", false, zrng, "Ganyrami", "", "", 0.0, Callable(), "S4").id) == "ptaina":
+			deep += 1
+		if str(Trip.pick("ocean", false, zrng, "Ganyrami", "", "", 0.0, Callable(), "S5").id) == "ptaina":
+			plain += 1
+	_check(deep > plain, "more Ptaina in Deltamouth than in Ganyrami Bay (%d vs %d of 600)" % [deep, plain])
+	var rewards := FishCatalog.rewards().duplicate()
+	var big := 0.0
+	var usual := 0.0
+	for i in 400:
+		usual += float(CatchReward.roll(FishCatalog.entry("ptaina"), 0, 0.5, zrng, rewards).size_cm)
+	rewards["size_push"] = Waters.size_push("S3")
+	for i in 400:
+		big += float(CatchReward.roll(FishCatalog.entry("ptaina"), 0, 0.5, zrng, rewards).size_cm)
+	_check(Waters.size_push("S3") > 0.0 and big > usual, "fish run bigger in The Deep")
+	# A zone farther out costs more pearls and days at sea (Deovandski: "both day and cost").
+	var ocean := Waters.spot("Triangle", "ocean").duplicate()
+	ocean["water"] = "S6"
+	_check(Trip.fee_for("Triangle", ocean) == Trip.fee() + 2 * Waters.step_pearls() and Trip.days_for("Triangle", ocean) == 2 * Waters.step_days(), "Otherside Strait is two steps out: more pearls, two days")
+	ocean["water"] = "S11"
+	_check(Trip.fee_for("Triangle", ocean) == Trip.fee() and Trip.days_for("Triangle", ocean) == 0, "the first zone costs the usual fee, no days")
+	_check(Trip.fee_for("Sanbi", {"kind": "shore", "spot": "sanbi_docks"}) == Trip.fee(), "the shore costs the usual fee")
+	save.pearls = 100
+	save.location = "Triangle"
+	save.play.energy = 4
+	ocean["water"] = "S6"
+	var r := Trip.start(save, "Triangle", ocean, false)
+	_check(r.ok and int(save.pearls) == 100 - Trip.fee_for("Triangle", ocean), "sailing out pays the zone's fee")
+	_check(int(save.play.day) == 3 and str(save.play.trip.get("water", "")) == "S6", "two nights on deck, then he fishes Otherside Strait")
+	_check(int(save.play.energy) >= 4, "a night on deck never takes energy away")
+	_check(Waters.picked_zone(save, "Triangle") == "S6", "the zone he sailed to is remembered")
+	save.pearls = 6
+	Trip.end(save)
+	_check(Trip.start(save, "Triangle", ocean, false).reason == "pearls" and int(save.pearls) == 6 and int(save.play.day) == 3, "can't pay for a far zone: no trip, no days pass")
 
 
 func _ids(fish: Array) -> Array:

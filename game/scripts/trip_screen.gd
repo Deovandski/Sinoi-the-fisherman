@@ -215,7 +215,10 @@ func _weather() -> String:
 
 func _refresh() -> void:
 	var place := tr(str(Travel.place(str(_trip.get("place", ""))).get("name", "")))
-	_title.text = "%s · %s · %s · %s" % [place, Travel.kind_name(str(_trip.get("kind", ""))), tr("Night") if _night else tr("Day"), Weather.label(_weather())]
+	# Out at sea, the zone he sailed to names the water (issue #432).
+	var zone := Waters.name_of(str(_trip.get("water", "")))
+	var water := tr(zone) if zone != "" else Travel.kind_name(str(_trip.get("kind", "")))
+	_title.text = "%s · %s · %s · %s" % [place, water, tr("Night") if _night else tr("Day"), Weather.label(_weather())]
 	_bag_button.text = tr("Bag %d/%d") % [_bag.used_cells(), _bag.size.x * _bag.size.y]
 	_scene.energy = int(_save.play.get("energy", 0))
 
@@ -232,7 +235,7 @@ func _next_fish() -> void:
 	var fx := Gear.effects(_bag)
 	var landable := func(f: Dictionary) -> bool: return Gear.can_land(fx, f)
 	var fish := Trip.pick(str(_trip.get("kind", "shore")), _night, _rng, str(_trip.get("place", "")), weather, Seasons.now(_save),
-		float(fx.rarity), landable if _snapped_last else Callable())
+		float(fx.rarity), landable if _snapped_last else Callable(), str(_trip.get("water", "")))
 	var landable_only := _snapped_last
 	_snapped_last = false
 	# Young, adult or a legend (issues #45, #269).
@@ -336,6 +339,7 @@ func _on_caught() -> void:
 	var rewards := FishCatalog.rewards().duplicate()
 	rewards["quality_bonus"] = float(fx.quality)
 	rewards["pearls_bonus"] = float(fx.pearls_bonus)
+	rewards["size_push"] = Waters.size_push(str(_trip.get("water", "")))   # The Deep (issue #432)
 	var reward := CatchReward.roll(fish, _streak, _fight.fight_accuracy(), _rng, rewards)
 	_streak += 1
 	_catch = {

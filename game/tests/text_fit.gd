@@ -118,6 +118,17 @@ func _popups(code: String, name: String, screen: Node) -> void:
 				screen.call("_fill")
 				await _frames()
 				_check(code, "journal › Merchants", screen)
+		"boat_chart":
+			# The chart with the most zones and the longest names: Triangle,
+			# Otherside Strait picked, so its lore line shows (issue #432).
+			BoatChart.place = "Triangle"
+			Waters.pick_zone(save, "Triangle", "S6")
+			var chart: Node = load(BoatChart.SCENE).instantiate()
+			get_tree().root.add_child(chart)
+			await _frames()
+			_check(code, "boat_chart › Triangle", chart)
+			chart.queue_free()
+			BoatChart.place = ""
 		"play_map":
 			# Each place's pop-up, where Sinoi is and away.
 			for p in Travel.places():
