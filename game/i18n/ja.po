@@ -840,6 +840,9 @@ msgstr "野営道具"
 msgid "Can't go there"
 msgstr "行けない"
 
+msgid "Cancel"
+msgstr "キャンセル"
+
 #. data/backpack.json: bags.canvas.name
 msgid "Canvas backpack"
 msgstr "帆布のリュック"
@@ -3754,6 +3757,9 @@ msgstr "リール"
 msgid "Region: %s"
 msgstr "地域：%s"
 
+msgid "Report issue"
+msgstr "問題を報告"
+
 msgid "Reset save"
 msgstr "セーブをリセット"
 
@@ -4224,6 +4230,12 @@ msgstr "今日ここでの売値：%s"
 msgid "Sells here today: %s to %s"
 msgstr "今日ここでの売値：%s～%s"
 
+msgid "Send"
+msgstr "送信"
+
+msgid "Send opens GitHub in your browser, with all of this filled in. Reports are public, and you need a GitHub account to post one."
+msgstr "「送信」でブラウザに GitHub が開き、これがすべて入力されています。報告は公開され、投稿には GitHub アカウントが必要です。"
+
 #, c-format
 msgid "Set sail: %s"
 msgstr "出航：%s"
@@ -4279,6 +4291,9 @@ msgstr "パールが足りない？フォーウェイ大使館が貸してくれ
 #. data/sinoi_lines.json: Sinoi mumbles (wait). It means: Should have stayed in bed. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Shou’ve’stay’d’in’bed’"
 msgstr "ね’て’りゃ’よ’かっ’た’"
+
+msgid "Show what the game adds"
+msgstr "ゲームが追加する内容を表示"
 
 msgid "Sinoi"
 msgstr "シノイ"
@@ -4528,6 +4543,9 @@ msgstr "もっと大きいやつに先を越された。切れ端か餌にはな
 
 msgid "Something is ready to collect at a Forway embassy."
 msgstr "フォーウェイ大使館に受け取れるものがある。"
+
+msgid "Something wrong? Tell us, and the game adds what we need to fix it."
+msgstr "不具合？ 教えてください。直すのに必要な情報はゲームが添えます。"
 
 msgid "Something's biting!"
 msgstr "何かかかった！"
@@ -4980,6 +4998,12 @@ msgstr "魚が先を泳いで航跡を残す。指を航跡の中に保ち、魚
 msgid "The Floating Egua Hotel"
 msgstr "フローティング・エグア・ホテル"
 
+msgid "The game closed unexpectedly"
+msgstr "ゲームが予期せず終了した"
+
+msgid "The game closed unexpectedly last time. Sorry! Telling us what you were doing helps fix it."
+msgstr "前回、ゲームが予期せず終了しました。ごめんなさい！ 何をしていたか教えてもらえると直す助けになります。"
+
 msgid "The game's main menu: the A Husband Out of This World logo over a sunset sky, and the title Sinoi the Fisherman"
 msgstr "ゲームのメインメニュー：夕焼け空に A Husband Out of This World のロゴと、タイトル Sinoi the Fisherman"
 
@@ -5215,6 +5239,9 @@ msgstr "タイムキーパー"
 
 msgid "Time to fish."
 msgstr "釣りの時間だ。"
+
+msgid "Title"
+msgstr "タイトル"
 
 #. data/inns.json: road.names Tolerideme-Waterfall (a road inn's name: write it by sound, as the glossary spells names)
 msgid "To Bed Inn"
@@ -5564,6 +5591,9 @@ msgstr "満腹"
 msgid "Well rested"
 msgstr "ぐっすり休めた"
 
+msgid "What happened"
+msgstr "何が起きたか"
+
 msgid "What happens next"
 msgstr "この先どうなる？"
 
@@ -5572,6 +5602,12 @@ msgstr "シノイが道中で寝るための道具。下に動かすと買える
 
 msgid "What they took covered it. His badge is clear, but Forway won't lend to him again."
 msgstr "取られたもので借金は帳消しになった。バッジは潔白だが、フォーウェイはもう貸してくれない。"
+
+msgid "What went wrong, in a few words"
+msgstr "何がおかしかったか、ひとことで"
+
+msgid "What were you doing? What did you expect?"
+msgstr "何をしていましたか？ どうなると思っていましたか？"
 
 #, c-format
 msgid "What you store grows %s a day, and bandits can't take it. Taking it out takes %d days while the embassy writes to Forway."

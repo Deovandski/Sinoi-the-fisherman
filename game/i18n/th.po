@@ -840,6 +840,9 @@ msgstr "ที่พักแรม"
 msgid "Can't go there"
 msgstr "ไปที่นั่นไม่ได้"
 
+msgid "Cancel"
+msgstr "ยกเลิก"
+
 #. data/backpack.json: bags.canvas.name
 msgid "Canvas backpack"
 msgstr "เป้ผ้าใบ"
@@ -3754,6 +3757,9 @@ msgstr "รอก"
 msgid "Region: %s"
 msgstr "ภูมิภาค: %s"
 
+msgid "Report issue"
+msgstr "แจ้งปัญหา"
+
 msgid "Reset save"
 msgstr "รีเซ็ตเซฟ"
 
@@ -4224,6 +4230,12 @@ msgstr "ขายที่นี่วันนี้: %s"
 msgid "Sells here today: %s to %s"
 msgstr "ขายที่นี่วันนี้: %s ถึง %s"
 
+msgid "Send"
+msgstr "ส่ง"
+
+msgid "Send opens GitHub in your browser, with all of this filled in. Reports are public, and you need a GitHub account to post one."
+msgstr "กดส่งแล้วเบราว์เซอร์จะเปิด GitHub พร้อมกรอกทั้งหมดนี้ไว้ให้ รายงานจะเป็นสาธารณะ และต้องมีบัญชี GitHub จึงจะโพสต์ได้"
+
 #, c-format
 msgid "Set sail: %s"
 msgstr "ออกเรือ: %s"
@@ -4279,6 +4291,9 @@ msgstr "เพิร์ลไม่พอ? สถานทูตฟอร์เ�
 #. data/sinoi_lines.json: Sinoi mumbles (wait). It means: Should have stayed in bed. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Shou’ve’stay’d’in’bed’"
 msgstr "น่า’จะ’นอน’ต่อ’"
+
+msgid "Show what the game adds"
+msgstr "ดูสิ่งที่เกมแนบไปด้วย"
 
 msgid "Sinoi"
 msgstr "ซีนอย"
@@ -4528,6 +4543,9 @@ msgstr "มีตัวที่ใหญ่กว่ามาก่อน ใ�
 
 msgid "Something is ready to collect at a Forway embassy."
 msgstr "มีของพร้อมให้รับที่สถานทูตฟอร์เวย์"
+
+msgid "Something wrong? Tell us, and the game adds what we need to fix it."
+msgstr "มีอะไรผิดพลาด? บอกเรา แล้วเกมจะแนบสิ่งที่เราต้องใช้แก้ไขไปด้วย"
 
 msgid "Something's biting!"
 msgstr "มีอะไรมากินเหยื่อ!"
@@ -4980,6 +4998,12 @@ msgstr "ปลาว่ายนำหน้าและทิ้งรอยน
 msgid "The Floating Egua Hotel"
 msgstr "โรงแรมโฟลตติงเอกัว"
 
+msgid "The game closed unexpectedly"
+msgstr "เกมปิดไปโดยไม่คาดคิด"
+
+msgid "The game closed unexpectedly last time. Sorry! Telling us what you were doing helps fix it."
+msgstr "ครั้งก่อนเกมปิดไปโดยไม่คาดคิด ขอโทษนะ! บอกเราว่าตอนนั้นทำอะไรอยู่ จะช่วยให้แก้ไขได้"
+
 msgid "The game's main menu: the A Husband Out of This World logo over a sunset sky, and the title Sinoi the Fisherman"
 msgstr "เมนูหลักของเกม: โลโก้ A Husband Out of This World บนท้องฟ้ายามพระอาทิตย์ตก และชื่อเกม Sinoi the Fisherman"
 
@@ -5215,6 +5239,9 @@ msgstr "ไทม์คีปเปอร์"
 
 msgid "Time to fish."
 msgstr "ได้เวลาตกปลาแล้ว"
+
+msgid "Title"
+msgstr "หัวข้อ"
 
 #. data/inns.json: road.names Tolerideme-Waterfall (a road inn's name: write it by sound, as the glossary spells names)
 msgid "To Bed Inn"
@@ -5564,6 +5591,9 @@ msgstr "อิ่มท้อง"
 msgid "Well rested"
 msgstr "พักผ่อนเต็มที่"
 
+msgid "What happened"
+msgstr "เกิดอะไรขึ้น"
+
 msgid "What happens next"
 msgstr "เกิดอะไรขึ้นต่อไป"
 
@@ -5572,6 +5602,12 @@ msgstr "ของที่ซีนอยใช้นอนระหว่าง
 
 msgid "What they took covered it. His badge is clear, but Forway won't lend to him again."
 msgstr "ของที่ยึดไปครอบคลุมหนี้ทั้งหมดแล้ว ตราของเขาสะอาด แต่ฟอร์เวย์จะไม่ให้เขากู้อีก"
+
+msgid "What went wrong, in a few words"
+msgstr "อะไรผิดพลาด สั้นๆ"
+
+msgid "What were you doing? What did you expect?"
+msgstr "ตอนนั้นทำอะไรอยู่? คาดว่าจะเกิดอะไรขึ้น?"
 
 #, c-format
 msgid "What you store grows %s a day, and bandits can't take it. Taking it out takes %d days while the embassy writes to Forway."

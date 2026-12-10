@@ -840,6 +840,9 @@ msgstr "营地"
 msgid "Can't go there"
 msgstr "去不了"
 
+msgid "Cancel"
+msgstr "取消"
+
 #. data/backpack.json: bags.canvas.name
 msgid "Canvas backpack"
 msgstr "帆布背包"
@@ -3754,6 +3757,9 @@ msgstr "渔轮"
 msgid "Region: %s"
 msgstr "地区：%s"
 
+msgid "Report issue"
+msgstr "报告问题"
+
 msgid "Reset save"
 msgstr "重置存档"
 
@@ -4224,6 +4230,12 @@ msgstr "今天在这里卖：%s"
 msgid "Sells here today: %s to %s"
 msgstr "今天在这里卖：%s 到 %s"
 
+msgid "Send"
+msgstr "发送"
+
+msgid "Send opens GitHub in your browser, with all of this filled in. Reports are public, and you need a GitHub account to post one."
+msgstr "“发送”会在浏览器中打开 GitHub，并填好这些内容。报告是公开的，发布需要 GitHub 账号。"
+
 #, c-format
 msgid "Set sail: %s"
 msgstr "启航：%s"
@@ -4279,6 +4291,9 @@ msgstr "珀尔不够？福威大使馆会借给你。"
 #. data/sinoi_lines.json: Sinoi mumbles (wait). It means: Should have stayed in bed. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Shou’ve’stay’d’in’bed’"
 msgstr "该’躺’床’上’的’"
+
+msgid "Show what the game adds"
+msgstr "显示游戏附加的内容"
 
 msgid "Sinoi"
 msgstr "西诺伊"
@@ -4528,6 +4543,9 @@ msgstr "被更大的家伙抢先咬了。可以当碎料或鱼饵。"
 
 msgid "Something is ready to collect at a Forway embassy."
 msgstr "有东西在福威大使馆等着领取。"
+
+msgid "Something wrong? Tell us, and the game adds what we need to fix it."
+msgstr "出了问题？告诉我们，游戏会附上我们修复所需的信息。"
 
 msgid "Something's biting!"
 msgstr "有东西咬钩了！"
@@ -4980,6 +4998,12 @@ msgstr "鱼游在前面，留下一道尾迹。手指保持在尾迹里，顺着
 msgid "The Floating Egua Hotel"
 msgstr "弗洛廷埃瓜酒店"
 
+msgid "The game closed unexpectedly"
+msgstr "游戏意外关闭"
+
+msgid "The game closed unexpectedly last time. Sorry! Telling us what you were doing helps fix it."
+msgstr "游戏上次意外关闭了。抱歉！告诉我们你当时在做什么，有助于修复。"
+
 msgid "The game's main menu: the A Husband Out of This World logo over a sunset sky, and the title Sinoi the Fisherman"
 msgstr "游戏的主菜单：日落天空下的 A Husband Out of This World 标志，以及标题 Sinoi the Fisherman"
 
@@ -5215,6 +5239,9 @@ msgstr "泰姆基珀"
 
 msgid "Time to fish."
 msgstr "该去钓鱼了。"
+
+msgid "Title"
+msgstr "标题"
 
 #. data/inns.json: road.names Tolerideme-Waterfall (a road inn's name: write it by sound, as the glossary spells names)
 msgid "To Bed Inn"
@@ -5564,6 +5591,9 @@ msgstr "吃饱了"
 msgid "Well rested"
 msgstr "休息充足"
 
+msgid "What happened"
+msgstr "发生了什么"
+
 msgid "What happens next"
 msgstr "后来怎样了"
 
@@ -5572,6 +5602,12 @@ msgstr "西诺伊在路上睡觉用的东西。往下拖一个就买下；营地
 
 msgid "What they took covered it. His badge is clear, but Forway won't lend to him again."
 msgstr "拿走的东西已抵清债务。他的徽章清白了，但福威不会再借钱给他了。"
+
+msgid "What went wrong, in a few words"
+msgstr "用几个词说说出了什么问题"
+
+msgid "What were you doing? What did you expect?"
+msgstr "你当时在做什么？你原本期待什么？"
 
 #, c-format
 msgid "What you store grows %s a day, and bandits can't take it. Taking it out takes %d days while the embassy writes to Forway."

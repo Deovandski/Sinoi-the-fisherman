@@ -1,0 +1,154 @@
+class_name BugReport
+extends RefCounted
+## Reporting a problem (issue #475; Deovandski, 2026-12-10: "On app crash,
+## have the option for the user to open an issue on the repo. Everything is
+## public anyways so that should be possible. Also give the option for user to
+## "Report issue" on setting which will capture a bunch of stuff that you can
+## use to debug and have a box they enter the title and description and that
+## creates a ticket as well").
+##
+## The game never sends anything itself ("Nothing reaches another site by
+## itself"): a report is GitHub's new-issue page, opened in the browser with
+## the title, the player's words and what the game adds for debugging filled
+## in. The player sees it all first and presses Submit there.
+##
+## A crash: start() marks the session as running (user://running); a clean
+## exit, or going to the background, clears the mark (stop()). A mark still
+## there at the next start means the game closed unexpectedly, and the main
+## menu offers to report it, with the errors that session left (ErrorLog).
+##
+##   BugReport.start()                       # Lifecycle, at launch
+##   BugReport.crashed()                     # true if the last session didn't end well
+##   BugReport.url(title, words, info(save)) # the new-issue address
+##   BugReport.send(title, words, save)      # opens it
+
+const RUNNING := "user://running"
+## The longest address browsers and GitHub take comfortably.
+const MAX_URL := 7500
+
+static var logger: ErrorLog
+static var _crashed := false
+static var _previous: PackedStringArray = []
+static var _started := false
+
+
+## At launch: was the last session cut short? Then mark this one as running
+## and start listening for errors.
+static func start() -> void:
+	if _started:
+		return
+	_started = true
+	_crashed = FileAccess.file_exists(RUNNING)
+	_previous = ErrorLog.previous()
+	if FileAccess.file_exists(ErrorLog.PATH):
+		DirAccess.remove_absolute(ErrorLog.PATH)
+	logger = ErrorLog.new()
+	OS.add_logger(logger)
+	mark()
+
+
+## The session is running (again, after the background).
+static func mark() -> void:
+	var f := FileAccess.open(RUNNING, FileAccess.WRITE)
+	if f != null:
+		f.store_string(Time.get_datetime_string_from_system(true))
+		f.close()
+
+
+## The session ended well (or went to the background, where the system may
+## close it without a crash).
+static func stop() -> void:
+	if FileAccess.file_exists(RUNNING):
+		DirAccess.remove_absolute(RUNNING)
+
+
+## True if the last session ended without stop(): the game crashed or was
+## killed while on screen. Cleared once the player has answered.
+static func crashed() -> bool:
+	return _crashed
+
+
+static func forget_crash() -> void:
+	_crashed = false
+
+
+## The errors the crashed session left, oldest first.
+static func previous_errors() -> PackedStringArray:
+	return _previous
+
+
+## What the game adds to a report for debugging: the version, the device,
+## the screen, the language, where the player is in the game, and the last
+## errors. Plain English lines, the same in every language (it's for us).
+static func info(save: Dictionary, crash := false) -> String:
+	var lines: Array[String] = []
+	lines.append("Game: Sinoi the Fisherman %s" % str(ProjectSettings.get_setting("application/config/version", "?")))
+	lines.append("System: %s %s" % [OS.get_name(), OS.get_version()])
+	var model := OS.get_model_name()
+	if model != "" and model != "GenericDevice":
+		lines.append("Device: %s" % model)
+	if OS.has_feature("web"):
+		var agent: Variant = JavaScriptBridge.eval("navigator.userAgent", true)
+		if agent != null:
+			lines.append("Browser: %s" % str(agent).left(200))
+		var installed: Variant = JavaScriptBridge.eval("window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: fullscreen)').matches", true)
+		lines.append("Installed app: %s" % ("yes" if bool(installed) else "no"))
+	lines.append("Graphics: %s" % RenderingServer.get_video_adapter_name())
+	var screen := DisplayServer.screen_get_size()
+	var view := Vector2i(Engine.get_main_loop().root.get_visible_rect().size) if Engine.get_main_loop() is SceneTree else Vector2i.ZERO
+	lines.append("Screen: %dx%d, game view %dx%d" % [screen.x, screen.y, view.x, view.y])
+	var settings: Dictionary = save.get("settings", {})
+	var lang := str(settings.get("language", ""))
+	lines.append("Language: %s (device %s)" % [lang if lang != "" else "the device's", OS.get_locale()])
+	lines.append("Battery saver: %s" % ("on" if bool(settings.get("battery_saver", false)) else "off"))
+	var play: Dictionary = save.get("play", {})
+	lines.append("Save: version %d, day %d, at %s, %d pearls" % [int(save.get("version", 0)), int(play.get("day", 0)), str(save.get("location", "?")), int(save.get("pearls", 0))])
+	if Engine.get_main_loop() is SceneTree:
+		var scene: Node = (Engine.get_main_loop() as SceneTree).current_scene
+		if scene != null and scene.scene_file_path != "":
+			lines.append("Screen open: %s" % scene.scene_file_path.get_file())
+	var errors: PackedStringArray = _previous if crash else (logger.lines() if logger != null else PackedStringArray())
+	if crash:
+		lines.append("The game closed unexpectedly before this start.")
+	if errors.is_empty():
+		lines.append("Last errors: none")
+	else:
+		lines.append("Last errors%s:" % (" before it closed" if crash else ""))
+		for e in errors:
+			lines.append("- " + e)
+	return "\n".join(lines)
+
+
+## The body of the issue: the player's words, then the game's.
+static func body(words: String, details: String) -> String:
+	var text := words.strip_edges() if words.strip_edges() != "" else "(no description)"
+	return "%s\n\n### From the game\n```\n%s\n```\n_Sent from Sinoi the Fisherman's Report issue._" % [text, details]
+
+
+## GitHub's new-issue page with everything filled in. The details are cut
+## from the oldest error down when the address would be too long.
+static func url(title: String, words: String, details: String) -> String:
+	var base := Credits.link("github").trim_suffix("/") + "/issues/new"
+	var t := title.strip_edges() if title.strip_edges() != "" else "Problem report"
+	var d := details
+	var out := "%s?title=%s&body=%s" % [base, t.uri_encode(), body(words, d).uri_encode()]
+	var lines := d.split("\n")
+	while out.length() > MAX_URL and lines.size() > 1:
+		var cut := -1
+		for i in lines.size():
+			if lines[i].begins_with("- "):
+				cut = i
+				break
+		if cut < 0:
+			cut = lines.size() - 1
+		lines.remove_at(cut)
+		d = "\n".join(lines)
+		out = "%s?title=%s&body=%s" % [base, t.uri_encode(), body(words, d).uri_encode()]
+	if out.length() > MAX_URL:   # very long words: keep what fits
+		out = out.left(MAX_URL)
+	return out
+
+
+## Opens the report on GitHub in the browser.
+static func send(title: String, words: String, save: Dictionary, crash := false) -> void:
+	Credits.open_url(url(title, words, info(save, crash)))

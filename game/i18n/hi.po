@@ -843,6 +843,9 @@ msgstr "डेरे"
 msgid "Can't go there"
 msgstr "वहाँ नहीं जा सकते"
 
+msgid "Cancel"
+msgstr "रद्द करें"
+
 #. data/backpack.json: bags.canvas.name
 msgid "Canvas backpack"
 msgstr "कैनवस बैकपैक"
@@ -3798,6 +3801,9 @@ msgstr "रील"
 msgid "Region: %s"
 msgstr "इलाक़ा: %s"
 
+msgid "Report issue"
+msgstr "समस्या बताएँ"
+
 msgid "Reset save"
 msgstr "सेव रीसेट करें"
 
@@ -4271,6 +4277,12 @@ msgstr "आज यहाँ बिकती है: %s"
 msgid "Sells here today: %s to %s"
 msgstr "आज यहाँ बिकती है: %s से %s"
 
+msgid "Send"
+msgstr "भेजें"
+
+msgid "Send opens GitHub in your browser, with all of this filled in. Reports are public, and you need a GitHub account to post one."
+msgstr "भेजें दबाने पर ब्राउज़र में GitHub खुलता है, यह सब भरा हुआ। रिपोर्ट सार्वजनिक होती हैं, और भेजने के लिए GitHub खाता चाहिए।"
+
 #, c-format
 msgid "Set sail: %s"
 msgstr "पाल खोलें: %s"
@@ -4326,6 +4338,9 @@ msgstr "पर्ल कम हैं? फ़ॉरवे दूतावास 
 #. data/sinoi_lines.json: Sinoi mumbles (wait). It means: Should have stayed in bed. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Shou’ve’stay’d’in’bed’"
 msgstr "बिस्’तर’में’रह’ना’था’"
+
+msgid "Show what the game adds"
+msgstr "देखें गेम क्या जोड़ता है"
 
 msgid "Sinoi"
 msgstr "सिनोई"
@@ -4577,6 +4592,9 @@ msgstr "किसी बड़ी चीज़ ने पहले खा लि
 
 msgid "Something is ready to collect at a Forway embassy."
 msgstr "किसी फ़ॉरवे दूतावास में कुछ लेने के लिए तैयार है।"
+
+msgid "Something wrong? Tell us, and the game adds what we need to fix it."
+msgstr "कुछ गड़बड़? हमें बताएँ, और ठीक करने के लिए जो चाहिए वह गेम जोड़ देगा।"
 
 msgid "Something's biting!"
 msgstr "कुछ काट रहा है!"
@@ -5029,6 +5047,12 @@ msgstr "मछली आगे तैरती है और निशान छ
 msgid "The Floating Egua Hotel"
 msgstr "द फ़्लोटिंग एगुआ होटल"
 
+msgid "The game closed unexpectedly"
+msgstr "गेम अचानक बंद हो गया"
+
+msgid "The game closed unexpectedly last time. Sorry! Telling us what you were doing helps fix it."
+msgstr "पिछली बार गेम अचानक बंद हो गया। माफ़ कीजिए! आप क्या कर रहे थे, यह बताने से ठीक करने में मदद मिलती है।"
+
 msgid "The game's main menu: the A Husband Out of This World logo over a sunset sky, and the title Sinoi the Fisherman"
 msgstr "गेम का मुख्य मेनू: डूबते सूरज के आसमान पर A Husband Out of This World का लोगो, और शीर्षक Sinoi the Fisherman"
 
@@ -5265,6 +5289,9 @@ msgstr "टाइम कीपर"
 
 msgid "Time to fish."
 msgstr "मछली पकड़ने का वक़्त।"
+
+msgid "Title"
+msgstr "शीर्षक"
 
 #. data/inns.json: road.names Tolerideme-Waterfall (a road inn's name: write it by sound, as the glossary spells names)
 msgid "To Bed Inn"
@@ -5615,6 +5642,9 @@ msgstr "पेट भरा"
 msgid "Well rested"
 msgstr "अच्छी तरह आराम किया"
 
+msgid "What happened"
+msgstr "क्या हुआ"
+
 msgid "What happens next"
 msgstr "आगे क्या हुआ"
 
@@ -5623,6 +5653,12 @@ msgstr "रास्ते में सिनोई किसमें सो�
 
 msgid "What they took covered it. His badge is clear, but Forway won't lend to him again."
 msgstr "जो लिया गया उससे क़र्ज़ पूरा चुक गया। उसका बैज साफ़ है, पर फ़ॉरवे उसे फिर कभी उधार नहीं देगा।"
+
+msgid "What went wrong, in a few words"
+msgstr "क्या गड़बड़ हुई, कुछ शब्दों में"
+
+msgid "What were you doing? What did you expect?"
+msgstr "आप क्या कर रहे थे? आपको क्या उम्मीद थी?"
 
 #, c-format
 msgid "What you store grows %s a day, and bandits can't take it. Taking it out takes %d days while the embassy writes to Forway."

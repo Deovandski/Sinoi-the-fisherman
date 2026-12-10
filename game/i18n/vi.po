@@ -840,6 +840,9 @@ msgstr "Trại"
 msgid "Can't go there"
 msgstr "Không đi được"
 
+msgid "Cancel"
+msgstr "Hủy"
+
 #. data/backpack.json: bags.canvas.name
 msgid "Canvas backpack"
 msgstr "Ba lô vải bạt"
@@ -3754,6 +3757,9 @@ msgstr "Máy câu"
 msgid "Region: %s"
 msgstr "Vùng: %s"
 
+msgid "Report issue"
+msgstr "Báo lỗi"
+
 msgid "Reset save"
 msgstr "Đặt lại bản lưu"
 
@@ -4224,6 +4230,12 @@ msgstr "Giá bán ở đây hôm nay: %s"
 msgid "Sells here today: %s to %s"
 msgstr "Giá bán ở đây hôm nay: %s đến %s"
 
+msgid "Send"
+msgstr "Gửi"
+
+msgid "Send opens GitHub in your browser, with all of this filled in. Reports are public, and you need a GitHub account to post one."
+msgstr "Gửi sẽ mở GitHub trong trình duyệt của bạn, đã điền sẵn tất cả những điều này. Báo cáo là công khai, và bạn cần tài khoản GitHub để đăng."
+
 #, c-format
 msgid "Set sail: %s"
 msgstr "Ra khơi: %s"
@@ -4279,6 +4291,9 @@ msgstr "Thiếu bi Pearl? Đại sứ quán Forway cho vay."
 #. data/sinoi_lines.json: Sinoi mumbles (wait). It means: Should have stayed in bed. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Shou’ve’stay’d’in’bed’"
 msgstr "Lẽ’ra’nằm’giườg’"
+
+msgid "Show what the game adds"
+msgstr "Xem trò chơi thêm gì vào"
 
 msgid "Sinoi"
 msgstr "Sinoi"
@@ -4528,6 +4543,9 @@ msgstr "Có con lớn hơn đến trước. Dùng làm đồ vụn hay mồi."
 
 msgid "Something is ready to collect at a Forway embassy."
 msgstr "Có thứ đang chờ nhận ở một đại sứ quán Forway."
+
+msgid "Something wrong? Tell us, and the game adds what we need to fix it."
+msgstr "Có gì sai? Hãy cho chúng tôi biết, trò chơi sẽ thêm những gì cần để sửa."
 
 msgid "Something's biting!"
 msgstr "Có gì đó cắn câu!"
@@ -4980,6 +4998,12 @@ msgstr "Cá bơi phía trước và để lại vệt nước. Giữ ngón tay t
 msgid "The Floating Egua Hotel"
 msgstr "The Floating Egua Hotel"
 
+msgid "The game closed unexpectedly"
+msgstr "Trò chơi đã đóng bất ngờ"
+
+msgid "The game closed unexpectedly last time. Sorry! Telling us what you were doing helps fix it."
+msgstr "Lần trước trò chơi đã đóng bất ngờ. Xin lỗi! Cho chúng tôi biết bạn đang làm gì sẽ giúp sửa lỗi."
+
 msgid "The game's main menu: the A Husband Out of This World logo over a sunset sky, and the title Sinoi the Fisherman"
 msgstr "Menu chính của trò chơi: logo A Husband Out of This World trên nền trời hoàng hôn, và tựa đề Sinoi the Fisherman"
 
@@ -5215,6 +5239,9 @@ msgstr "Time Keeper"
 
 msgid "Time to fish."
 msgstr "Đến giờ câu cá rồi."
+
+msgid "Title"
+msgstr "Tiêu đề"
 
 #. data/inns.json: road.names Tolerideme-Waterfall (a road inn's name: write it by sound, as the glossary spells names)
 msgid "To Bed Inn"
@@ -5564,6 +5591,9 @@ msgstr "No nê"
 msgid "Well rested"
 msgstr "Nghỉ ngơi đầy đủ"
 
+msgid "What happened"
+msgstr "Chuyện gì đã xảy ra"
+
 msgid "What happens next"
 msgstr "Chuyện gì xảy ra tiếp theo"
 
@@ -5572,6 +5602,12 @@ msgstr "Chỗ Sinoi ngủ trên đường. Kéo một cái xuống để mua; tr
 
 msgid "What they took covered it. His badge is clear, but Forway won't lend to him again."
 msgstr "Những gì họ lấy đã đủ trả nợ. Huy hiệu của anh đã sạch, nhưng Forway sẽ không cho anh vay nữa."
+
+msgid "What went wrong, in a few words"
+msgstr "Có gì sai, vài từ thôi"
+
+msgid "What were you doing? What did you expect?"
+msgstr "Bạn đang làm gì? Bạn mong điều gì?"
 
 #, c-format
 msgid "What you store grows %s a day, and bandits can't take it. Taking it out takes %d days while the embassy writes to Forway."

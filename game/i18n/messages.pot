@@ -991,6 +991,10 @@ msgstr ""
 msgid "Can't go there"
 msgstr ""
 
+#: scripts/ui/report_panel.gd
+msgid "Cancel"
+msgstr ""
+
 #. data/backpack.json: bags.canvas.name
 msgid "Canvas backpack"
 msgstr ""
@@ -3918,6 +3922,7 @@ msgid "Not met yet: borrow from him to be able to write to him."
 msgstr ""
 
 #: scripts/play_map.gd
+#: scripts/ui/report_panel.gd
 msgid "Not now"
 msgstr ""
 
@@ -4529,6 +4534,11 @@ msgstr ""
 msgid "Region: %s"
 msgstr ""
 
+#: scripts/ui/report_panel.gd
+#: scripts/ui/settings_panel.gd
+msgid "Report issue"
+msgstr ""
+
 #: scripts/debug_menu.gd
 msgid "Reset save"
 msgstr ""
@@ -5091,6 +5101,14 @@ msgstr ""
 msgid "Sells here today: %s to %s"
 msgstr ""
 
+#: scripts/ui/report_panel.gd
+msgid "Send"
+msgstr ""
+
+#: scripts/ui/report_panel.gd
+msgid "Send opens GitHub in your browser, with all of this filled in. Reports are public, and you need a GitHub account to post one."
+msgstr ""
+
 #: scripts/boat_chart.gd
 #, c-format
 msgid "Set sail: %s"
@@ -5157,6 +5175,10 @@ msgstr ""
 
 #. data/sinoi_lines.json: Sinoi mumbles (wait). It means: Should have stayed in bed. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Shou’ve’stay’d’in’bed’"
+msgstr ""
+
+#: scripts/ui/report_panel.gd
+msgid "Show what the game adds"
 msgstr ""
 
 #: scripts/sinoi_screen.gd
@@ -5471,6 +5493,10 @@ msgstr ""
 
 #: scripts/play_map.gd
 msgid "Something is ready to collect at a Forway embassy."
+msgstr ""
+
+#: scripts/ui/settings_panel.gd
+msgid "Something wrong? Tell us, and the game adds what we need to fix it."
 msgstr ""
 
 #: scripts/trip_screen.gd
@@ -5995,6 +6021,14 @@ msgstr ""
 msgid "The Floating Egua Hotel"
 msgstr ""
 
+#: scripts/ui/report_panel.gd
+msgid "The game closed unexpectedly"
+msgstr ""
+
+#: scripts/ui/report_panel.gd
+msgid "The game closed unexpectedly last time. Sorry! Telling us what you were doing helps fix it."
+msgstr ""
+
 #: scripts/support_screen.gd
 msgid "The game's main menu: the A Husband Out of This World logo over a sunset sky, and the title Sinoi the Fisherman"
 msgstr ""
@@ -6278,6 +6312,10 @@ msgstr ""
 
 #: scripts/intro.gd
 msgid "Time to fish."
+msgstr ""
+
+#: scripts/ui/report_panel.gd
+msgid "Title"
 msgstr ""
 
 #. data/inns.json: road.names Tolerideme-Waterfall (a road inn's name: write it by sound, as the glossary spells names)
@@ -6691,6 +6729,10 @@ msgstr ""
 msgid "Well rested"
 msgstr ""
 
+#: scripts/ui/report_panel.gd
+msgid "What happened"
+msgstr ""
+
 #: scripts/game_over.gd
 msgid "What happens next"
 msgstr ""
@@ -6701,6 +6743,14 @@ msgstr ""
 
 #: scripts/play_map.gd
 msgid "What they took covered it. His badge is clear, but Forway won't lend to him again."
+msgstr ""
+
+#: scripts/ui/report_panel.gd
+msgid "What went wrong, in a few words"
+msgstr ""
+
+#: scripts/ui/report_panel.gd
+msgid "What were you doing? What did you expect?"
 msgstr ""
 
 #: scripts/embassy_screen.gd

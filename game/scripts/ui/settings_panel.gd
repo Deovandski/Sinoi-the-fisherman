@@ -2,7 +2,7 @@ class_name SettingsPanel
 extends OverlayPanel
 ## Settings (issue #91): the Music and Sound effects volumes, as sliders
 ## from 0 (off) to 100%, links to the soundtrack (issue #421), the language and
-## the Battery saver (issue #451). Opened by the gear (SettingsGear). Changes are heard
+## the Battery saver (issue #451) and Report issue (issue #475). Opened by the gear (SettingsGear). Changes are heard
 ## at once and saved when a slider is let go and when the panel closes.
 ## Tap outside the panel, or Done, to close.
 ##
@@ -21,6 +21,7 @@ func build() -> void:
 	box.add_child(_soundtrack_row())
 	box.add_child(_language_row())
 	box.add_child(_battery_row())
+	box.add_child(_report_row())
 	var done := Button.new()
 	done.text = tr("Done")
 	done.pressed.connect(close)
@@ -133,6 +134,19 @@ func _battery_row() -> VBoxContainer:
 	head.add_child(flip)
 	col.add_child(head)
 	col.add_child(label(tr("At most %d frames a second. Uses less battery, looks the same.") % BatterySaver.FPS, 7, Color("9fc3d6"), true))
+	return col
+
+
+## Report issue (issue #475): a title, a description and what the game adds
+## for debugging, sent as a GitHub issue the player posts from the browser.
+func _report_row() -> VBoxContainer:
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 1)
+	col.add_child(UiParts.small_button(tr("Report issue"), func():
+		var from := get_parent()
+		close()
+		ReportPanel.show_for(from)))
+	col.add_child(label(tr("Something wrong? Tell us, and the game adds what we need to fix it."), 7, Color("9fc3d6"), true))
 	return col
 
 

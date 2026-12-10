@@ -1,0 +1,83 @@
+extends SceneTree
+## Reporting a problem (issue #475): a crash is noticed at the next start,
+## the game's errors are kept, and a report is GitHub's new-issue page with
+## the title, the player's words and the game's details filled in, never too
+## long for a browser.
+##   godot --headless --path game -s res://tests/test_bug_report.gd
+
+const SaveManagerScript := preload("res://scripts/autoload/save_manager.gd")
+
+var _failures := 0
+
+
+func _init() -> void:
+	_test_crash()
+	_test_errors()
+	_test_info()
+	_test_url()
+	if _failures == 0:
+		print("BUG REPORT OK")
+	quit(1 if _failures > 0 else 0)
+
+
+func _restart() -> void:
+	BugReport._started = false
+	BugReport.start()
+
+
+func _test_crash() -> void:
+	BugReport.mark()   # a session that never ended well
+	_restart()
+	_check(BugReport.crashed(), "a session still marked as running means it crashed")
+	_check(FileAccess.file_exists(BugReport.RUNNING), "the new session is marked as running")
+	BugReport.forget_crash()
+	_check(not BugReport.crashed(), "answered: no more asking")
+	BugReport.stop()
+	_check(not FileAccess.file_exists(BugReport.RUNNING), "a clean end clears the mark")
+	_restart()
+	_check(not BugReport.crashed(), "after a clean end, no crash")
+	BugReport.stop()
+
+
+func _test_errors() -> void:
+	_restart()
+	BugReport.logger.add("SCRIPT ERROR: test one at trip_screen.gd:10 (_land)")
+	_check(BugReport.logger.lines().size() == 1, "an error is kept")
+	for i in 20:
+		BugReport.logger.add("ERROR: number %d" % i)
+	_check(BugReport.logger.lines().size() == ErrorLog.KEEP and BugReport.logger.lines()[-1] == "ERROR: number 19", "only the last few, the newest last")
+	_check(ErrorLog.previous()[-1] == "ERROR: number 19", "and written down, for after a crash")
+	BugReport.mark()
+	_restart()
+	_check(BugReport.crashed() and BugReport.previous_errors()[-1] == "ERROR: number 19", "the next start has the crashed session's errors")
+	_check(BugReport.logger.lines().is_empty(), "and starts a fresh list")
+	BugReport.stop()
+
+
+func _test_info() -> void:
+	var save: Dictionary = SaveManagerScript.default_data()
+	save.location = "Sanbi"
+	var text := BugReport.info(save)
+	for key in ["Game: Sinoi the Fisherman", "System: ", "Screen: ", "Language: ", "Save: version %d" % int(save.version), "at Sanbi"]:
+		_check(text.contains(key), "the details say %s" % key.strip_edges())
+	_check(BugReport.info(save, true).contains("closed unexpectedly"), "a crash report says so")
+
+
+func _test_url() -> void:
+	var u := BugReport.url("Fish vanished", "I sold a fish & it came back?", "Game: x\nLast errors:\n- ERROR: one")
+	_check(u.begins_with(Credits.link("github").trim_suffix("/") + "/issues/new?title="), "GitHub's new-issue page of this repo")
+	_check(u.contains("Fish%20vanished") and u.contains("%26") and u.contains("ERROR"), "with the title, the words and the details, encoded")
+	_check(BugReport.url("", "", "x").contains("title=Problem%20report"), "a blank title gets one")
+	var many := "Game: x\nLast errors:"
+	for i in 200:
+		many += "\n- SCRIPT ERROR: a long error number %d with a lot of words in it at somewhere.gd:%d" % [i, i]
+	var long := BugReport.url("Too much", "Words", many)
+	_check(long.length() <= BugReport.MAX_URL and long.contains("Game%3A%20x"), "too many errors: the oldest go, the rest fits (%d)" % long.length())
+
+
+func _check(condition: bool, label: String) -> void:
+	if condition:
+		print("  ok   ", label)
+	else:
+		_failures += 1
+		print("  FAIL ", label)
