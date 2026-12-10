@@ -699,6 +699,9 @@ msgstr "وقت النوم:"
 msgid "Before the sharks' threat"
 msgstr "قبل تهديد المرابين"
 
+msgid "Behind on Forway and a shark"
+msgstr "متأخر مع فورواي ومع مرابٍ"
+
 msgid "bell (up, then down)"
 msgstr "جرس (يصعد ثم ينزل)"
 
@@ -2023,8 +2026,15 @@ msgstr "تدفع فورواي %s عن كل قطعة خردة تحضرها."
 msgid "Forway takes %d%% of every sale until the loan is paid"
 msgstr "تأخذ فورواي %d%% من كل بيعة حتى يُسدَّد القرض"
 
+#, c-format
+msgid "Forway takes %d%% of everything you sell or hand in until the loan is paid. Pay at any Forway embassy."
+msgstr "تأخذ فورواي %d%% من كل ما تبيعه أو تسلّمه حتى يُسدَّد القرض. ادفع في أي سفارة لفورواي."
+
 msgid "Forway's cut"
 msgstr "حصة فورواي"
+
+msgid "Forway's notice has come and a Sanbi shark loan is two days late, with little in the purse: the map shows Sinoi's status and both cards."
+msgstr "وصل إشعار فورواي، وقرض المرابي في سانبي متأخر يومين، والمحفظة شبه فارغة: تعرض الخريطة حالة سينوي والبطاقتين."
 
 #, c-format
 msgid "Forway's notice: pay something within %d days, and before you owe %s, or Forway calls the debt in."
@@ -3669,10 +3679,6 @@ msgstr "سُمع في الحانة"
 #, c-format
 msgid "Owe Forway %s"
 msgstr "عليك لفورواي %s"
-
-#, c-format
-msgid "Owe this region's shark %s"
-msgstr "عليك لمرابي هذه المنطقة %s"
 
 #, c-format
 msgid "Owed: %s"

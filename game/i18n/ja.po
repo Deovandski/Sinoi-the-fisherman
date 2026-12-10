@@ -684,6 +684,9 @@ msgstr "寝る場所："
 msgid "Before the sharks' threat"
 msgstr "高利貸しの脅しの前"
 
+msgid "Behind on Forway and a shark"
+msgstr "フォーウェイと高利貸しの両方に滞納"
+
 msgid "bell (up, then down)"
 msgstr "山なり（上がって下がる）"
 
@@ -1868,8 +1871,15 @@ msgstr "ゴミを一つ持ってくるごとに、フォーウェイが%s払う�
 msgid "Forway takes %d%% of every sale until the loan is paid"
 msgstr "借金を返すまで、売上の %d%% をフォーウェイが取る"
 
+#, c-format
+msgid "Forway takes %d%% of everything you sell or hand in until the loan is paid. Pay at any Forway embassy."
+msgstr "借金を返すまで、売ったり納めたりしたものの %d%% をフォーウェイが取る。どのフォーウェイ大使館でも返済できる。"
+
 msgid "Forway's cut"
 msgstr "フォーウェイの取り分"
+
+msgid "Forway's notice has come and a Sanbi shark loan is two days late, with little in the purse: the map shows Sinoi's status and both cards."
+msgstr "フォーウェイの通知が届き、サンビの高利貸しの借金は2日遅れ、財布はほぼ空：マップにシノイの状態と両方のカードが出る。"
 
 #, c-format
 msgid "Forway's notice: pay something within %d days, and before you owe %s, or Forway calls the debt in."
@@ -3454,10 +3464,6 @@ msgstr "酒場での立ち聞き"
 #, c-format
 msgid "Owe Forway %s"
 msgstr "フォーウェイへの借金 %s"
-
-#, c-format
-msgid "Owe this region's shark %s"
-msgstr "この地域の高利貸しへの借金 %s"
 
 #, c-format
 msgid "Owed: %s"

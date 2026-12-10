@@ -687,6 +687,9 @@ msgstr "Schlafenszeit:"
 msgid "Before the sharks' threat"
 msgstr "Vor der Drohung der Kredithaie"
 
+msgid "Behind on Forway and a shark"
+msgstr "Im Rückstand bei Forway und einem Hai"
+
 msgid "bell (up, then down)"
 msgstr "Glocke (hoch, dann runter)"
 
@@ -1899,8 +1902,15 @@ msgstr "Forway zahlt %s für jedes Stück Müll, das du bringst."
 msgid "Forway takes %d%% of every sale until the loan is paid"
 msgstr "Forway nimmt %d%% jedes Verkaufs, bis der Kredit bezahlt ist"
 
+#, c-format
+msgid "Forway takes %d%% of everything you sell or hand in until the loan is paid. Pay at any Forway embassy."
+msgstr "Forway nimmt %d%% von allem, was du verkaufst oder abgibst, bis der Kredit bezahlt ist. Zahl bei jeder Forway-Botschaft."
+
 msgid "Forway's cut"
 msgstr "Forways Anteil"
+
+msgid "Forway's notice has come and a Sanbi shark loan is two days late, with little in the purse: the map shows Sinoi's status and both cards."
+msgstr "Forways Bescheid ist da, und ein Kredit beim Hai in Sanbi ist zwei Tage überfällig, mit wenig im Geldbeutel: Die Karte zeigt Sinois Status und beide Karten."
 
 #, c-format
 msgid "Forway's notice: pay something within %d days, and before you owe %s, or Forway calls the debt in."
@@ -3497,10 +3507,6 @@ msgstr "In der Taverne aufgeschnappt"
 #, c-format
 msgid "Owe Forway %s"
 msgstr "Schulden bei Forway %s"
-
-#, c-format
-msgid "Owe this region's shark %s"
-msgstr "Schulden beim Kredithai der Region %s"
 
 #, c-format
 msgid "Owed: %s"

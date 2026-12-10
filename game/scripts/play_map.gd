@@ -35,6 +35,8 @@ var _pack_button: Button
 var _pack: PackOverlay
 var _bag: Backpack
 var _danger: DangerBar
+var _forway: ForwayCard
+var _sinoi_box: PanelContainer   # Sinoi's status at the top left (issue #476)
 var _popup: PanelContainer
 var _box: VBoxContainer
 var _selected := ""
@@ -200,12 +202,26 @@ func _ready() -> void:
 
 	_danger = DangerBar.new()
 	add_child(_danger)
-	# The map and the danger card start under the top bar, however tall its
+	# Forway's card, under the sharks' (issue #476).
+	_forway = ForwayCard.new()
+	add_child(_forway)
+	# Sinoi's status, top left (issue #476).
+	_sinoi_box = PanelContainer.new()
+	var sinoi_style := StyleBoxFlat.new()
+	sinoi_style.bg_color = DangerBar.BG
+	sinoi_style.border_color = Color("9fc3d6")
+	sinoi_style.set_border_width_all(1)
+	sinoi_style.set_content_margin_all(2)
+	_sinoi_box.add_theme_stylebox_override("panel", sinoi_style)
+	_sinoi_box.position = Vector2(2, 19)
+	_sinoi_box.visible = false
+	add_child(_sinoi_box)
+	# The map and the cards start under the top bar, however tall its
 	# buttons come out (issue #220).
 	top.resized.connect(func():
 		var bottom := top.position.y + top.size.y
 		_map.offset_top = maxf(18.0, bottom + 1.0)
-		_danger.place_at(_map.offset_top + 1.0))
+		_place_cards())
 
 	Sound.music_for("world", "", Seasons.now(SaveManager.data))
 	_map.here = str(SaveManager.data.get("location", Travel.start()))
@@ -487,11 +503,9 @@ func _build_popup() -> void:
 		season_chips.place = _selected
 		_box.add_child(season_chips)
 	# Notices as chips under the season (issue #305; Deo picked B, grouped
-	# rows): the place, Sinoi, then the senses. The road's row sits under
-	# the way there.
+	# rows): the place, then the senses. The road's row sits under the way
+	# there. Sinoi's own status is at the top left of the map (issue #476).
 	_build_place_row()
-	if _selected == _map.here:
-		_build_sinoi_row()
 	_build_senses()
 	if _selected == _map.here:
 		_build_here(place)
@@ -713,11 +727,14 @@ func _build_place_row() -> void:
 	_add_row(row)
 
 
-## Sinoi's row at his place (issue #305): the inn's buff, and what he owes,
-## as call-outs (Deo: "chips too but have it orange/red call-out"): Forway
-## in orange, the region's loan shark in red with the days left.
-func _build_sinoi_row() -> void:
-	var row := NoticeChips.new(HudIcons.icon("face"))
+## Sinoi's status (issues #305, #476): the inn's buff, his Steen, and what he
+## stored with Forway, in green. What he owes is on the cards at the top right
+## (the sharks' and Forway's), not here. Returns true when one of them is bad
+## news: only then does the row show, at the top left of the map
+## (Deovandski, 2026-12-10: "If a status is bad Sinoi appears on the top left
+## and the chips appears to the right of him").
+func _sinoi_chips(row: NoticeChips) -> bool:
+	var bad := false
 	var save: Dictionary = SaveManager.data
 	var buff := Inn.buff_name(save)
 	if buff != "":
@@ -734,21 +751,11 @@ func _build_sinoi_row() -> void:
 	elif gone > 0 or sticks == 0:
 		steen_tone = "orange"
 	var steen_text: String = ("%dd" % sticks) if gone == 0 else ("-%dd" % gone)
+	bad = bad or steen_tone != ""
 	row.chip(HudIcons.icon("steen"), {"text": steen_text, "tone": steen_tone}, Explainers.steen(save))
-	var owed := Loans.forway_owed(save)
-	if owed > 0:
-		var tone := "red" if ForwayDebt.state(save) != "" else "orange"
-		var about := {"title": tr("Forway embassy"), "money": [tr("Owe Forway %s"), [owed]]}
-		# Behind on it, or called in (issue #327): red, with what comes next.
-		match ForwayDebt.state(save):
-			ForwayDebt.WARNED:
-				about["text"] = tr("Pay something within %d days, or Forway calls the debt in.") % maxi(ForwayDebt.days_left(save), 0)
-			ForwayDebt.DEFAULT:
-				about["text"] = tr("Your badge is flagged.")
-		row.chip(HudIcons.icon("embassy"), {"text": _short(owed), "tone": tone}, about)
-		if ForwayDebt.state(save) == ForwayDebt.WARNED:
-			var left := maxi(ForwayDebt.days_left(save), 0)
-			row.chip(HudIcons.icon("night"), {"text": "%dd" % left, "tone": "red" if left <= 3 else "orange"}, about)
+	# What he owes isn't here: the sharks' card and Forway's card show it
+	# (Deovandski, 2026-12-10: "Don't show debt info on the Sinoi panel. Have
+	# the forway/Loanshark display that instead").
 	# What he stored with Forway (issue #270): green, and gold when there's
 	# something to collect at an embassy.
 	var banked := Bank.stored(save)
@@ -762,15 +769,29 @@ func _build_sinoi_row() -> void:
 			text += " " + tr("Something is ready to collect at a Forway embassy.")
 		row.chip(HudIcons.icon("embassy"), {"text": _short(banked), "tone": "gold" if to_collect > 0 else "green"},
 			{"title": tr("Stored with Forway"), "money": [tr("Stored with Forway: %s"), [banked]], "text": text})
-	var region := Market.region(_selected)
-	var shark := Loans.shark_owed(save, region) if region != "" else 0
-	if shark > 0:
-		var left := Loans.days_left(save, region)
-		var due := tr_n("Due in %d day.", "Due in %d days.", left) % left if left >= 0 else tr_n("%d day late.", "%d days late.", -left) % -left
-		var explain := {"title": tr("Loan shark"), "money": [tr("Owe this region's shark %s"), [shark]], "text": due}
-		row.chip(HudIcons.icon("shark"), {"text": _short(shark), "tone": "red"}, explain)
-		row.chip(HudIcons.icon("night"), {"text": ("%dd" % left) if left >= 0 else ("-%dd" % -left), "tone": "red" if left <= 1 else "orange"}, explain)
-	_add_row(row)
+	return bad
+
+
+## Sinoi at the top left of the map (issue #476): his face, then his status
+## chips to the right, wrapping under him; only while one of them is bad.
+## It keeps clear of the cards at the top right (the sharks' and Forway's).
+func _refresh_sinoi_status() -> void:
+	for child in _sinoi_box.get_children():
+		child.queue_free()
+	var row := NoticeChips.new(HudIcons.icon("face"))
+	var bad := _sinoi_chips(row)
+	if not bad:
+		row.free()
+		_sinoi_box.visible = false
+		return
+	var room := get_viewport_rect().size.x - 4.0 - (_danger.size.x + 4.0 if _danger.visible or _forway.visible else 0.0)
+	var want := 0.0
+	for c in row.get_children():
+		want += (c as Control).get_combined_minimum_size().x + 1.0
+	row.custom_minimum_size.x = minf(want, room - 6.0)
+	_sinoi_box.add_child(row)
+	_sinoi_box.visible = true
+	_sinoi_box.reset_size()
 
 
 ## The senses' rows (issue #305): the weather ahead after the eye (#147),
@@ -1164,13 +1185,15 @@ func go_back() -> bool:
 ## Above the place, inside the map; below it if there's no room above.
 func _place_popup() -> void:
 	var at := _map.position + _map.screen_pos(_selected)
-	var room := size.y - footer_height() - _map.position.y - 4.0 - 10.0
+	# Under Sinoi's status at the top left (issue #476), when it shows.
+	var status_h := (_sinoi_box.size.y + 2.0) if _sinoi_box.visible else 0.0
+	var room := size.y - footer_height() - _map.position.y - status_h - 4.0 - 10.0
 	_scroll.custom_minimum_size = Vector2(0, minf(_box.get_combined_minimum_size().y, maxf(room, 40.0)))
 	var s := _popup.get_combined_minimum_size()
 	# Above the place if it fits, else below; once open it stays on its side
 	# unless that side truly stops fitting (a few pixels of change used to
 	# flip it every frame, issue #291).
-	var top := _map.position.y + 2.0
+	var top := _map.position.y + 2.0 + status_h
 	var bottom := size.y - footer_height() - 2.0
 	var above := at.y - s.y - 12.0
 	var below := at.y + 20.0
@@ -1184,6 +1207,14 @@ func _place_popup() -> void:
 	pos.x = clampf(pos.x, 2.0, size.x - s.x - 2.0)
 	# Never over the footer (issue #188).
 	pos.y = clampf(pos.y, top, maxf(top, bottom - s.y))
+	# Beside the cards at the top right (the sharks', Forway's), not under
+	# them (issue #476): slide left while it reaches up to them.
+	var cards_bottom := 0.0
+	for card in [_danger, _forway]:
+		if card.visible:
+			cards_bottom = maxf(cards_bottom, card.position.y + card.size.y)
+	if cards_bottom > 0.0 and pos.y < cards_bottom + 2.0:
+		pos.x = clampf(pos.x, 2.0, maxf(2.0, size.x - s.x - DangerBar.W - 6.0))
 	_popup.position = pos.round()
 	_popup.size = s
 	_popup.pivot_offset = (s / 2.0).round()   # the soft zoom up grows from the middle
@@ -1215,7 +1246,19 @@ func _refresh_status() -> void:
 	_status.add_child(energy)
 	Explain.attach(energy, func() -> Dictionary: return Explainers.energy())
 	_danger.refresh(SaveManager.data)
+	_forway.refresh(SaveManager.data)
+	_place_cards()
+	_refresh_sinoi_status()
 
+
+
+## The cards at the top right: the sharks' danger, Forway's under it
+## (issue #476), and Sinoi's status at the top left, all just under the top bar.
+func _place_cards() -> void:
+	var top := _map.offset_top + 1.0
+	_danger.place_at(top)
+	_forway.place_at(top + (DangerBar.H + 2.0 if _danger.visible else 0.0))
+	_sinoi_box.position = Vector2(2, top)
 
 
 ## The backpack (issue #186): the same one trips fill, opened over the map.

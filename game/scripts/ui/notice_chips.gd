@@ -160,6 +160,19 @@ static func text_width(text: String) -> int:
 	return maxi(0, text.length() * 4 - 1)
 
 
+## Draws `t` in the 3 x 5 glyphs on `canvas` (the cards' numbers, issue #476).
+static func draw_glyphs(canvas: CanvasItem, t: String, at: Vector2, color: Color) -> void:
+	var x := at.x
+	for ch in t:
+		var rows: Array = GLYPHS.get(ch, [])
+		for y in rows.size():
+			var row: String = rows[y]
+			for i in row.length():
+				if row[i] == "#":
+					canvas.draw_rect(Rect2(x + i, at.y + y, 1, 1), color)
+		x += 4.0
+
+
 ## One tile: an icon in a framed box, a corner mark, or a number beside it.
 class Chip extends Control:
 	var icon: Texture2D

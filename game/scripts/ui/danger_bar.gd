@@ -20,9 +20,12 @@ extends Control
 ## Itanema (issue #274) the meter is a red countdown instead: it empties as
 ## the days to pay run out, and the screen says what he owes and by when.
 
-const W := 40.0                     # the card
-const H := 48.0
-const BAR := Rect2(4, 4, 32, 4)     # the meter, inside the card
+## Smaller since #476 (Deovandski: "reduce the loan shark warning on top
+## right and have the forway below it"): ForwayCard sits under it.
+const W := 30.0                     # the card
+const H := 41.0
+const BAND := 8.0                   # the numbers along its bottom (issue #476)
+const BAR := Rect2(3, 3, 24, 4)     # the meter, inside the card
 const SHARK_BOX := Rect2(12, 11, 22, 37)   # where he is in his 48 x 48 frame
 const BG := Color(0.05, 0.1, 0.16, 0.94)   # the map pop-up's dark blue
 const EDGE := Color("ffd166")
@@ -33,6 +36,9 @@ var _level := ""
 var _shark: Sheet
 var _shark_path := ""
 var _t := 0.0
+var _owed := ""      # what he owes the sharks, short (650, 1k)
+var _days := ""      # the most urgent loan's days left (3d), or late (-2d)
+var _late := false
 
 
 func _init() -> void:
@@ -67,11 +73,23 @@ func refresh(save: Dictionary) -> void:
 		_shark_path = path
 		_shark = Sheet.open(path)
 		queue_redraw()
+	# What he owes and the days left, on the card itself (Deovandski,
+	# 2026-12-10, issue #476: "Have the forway/Loanshark display that").
+	_owed = short(Loans.shark_total(save))
+	var left := 999
+	for region in Loans.loans(save).sharks:
+		left = mini(left, Loans.days_left(save, str(region)))
+	if Loans.threatened(save):
+		left = Loans.threat_days_left(save)
+	_days = ("%dd" % left) if left >= 0 else ("-%dd" % -left)
+	_late = left <= 1 or Loans.threatened(save)
+	if left == 999:
+		_days = ""
 	if Loans.threatened(save):
 		# The countdown (issue #274): full when they threaten, empty on the last day.
-		var left := Loans.threat_days_left(save)
+		var to_pay := Loans.threat_days_left(save)
 		_level = "threat"
-		_fill = clampf(float(left + 1) / float(Loans.threat_days() + 1), 0.05, 1.0)
+		_fill = clampf(float(to_pay + 1) / float(Loans.threat_days() + 1), 0.05, 1.0)
 	else:
 		_level = Loans.danger(save)
 		_fill = Loans.danger_fill(save)
@@ -132,13 +150,35 @@ func _gui_input(event: InputEvent) -> void:
 
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), BG)
-	draw_rect(Rect2(Vector2.ZERO, size), EDGE, false, 1.0)
 	# Him, flipping his pearl, under the meter (the frame trimmed to him).
 	if _shark != null:
 		var at := Vector2(floorf((size.x - SHARK_BOX.size.x) / 2.0), BAR.end.y + 1) - SHARK_BOX.position
-		var clip := Rect2(Vector2(1, BAR.end.y + 1), size - Vector2(2, BAR.end.y + 2))
+		var clip := Rect2(Vector2(1, BAR.end.y + 1), Vector2(size.x - 2, size.y - BAR.end.y - BAND - 2))
 		_shark.draw_clipped(self, _shark.frame_at("idle", _t), at, clip)
+	draw_numbers(self, size, _owed, _days, Color("e43b44"), Color("e43b44") if _late else Color("f77622"))
+	draw_rect(Rect2(Vector2.ZERO, size), EDGE, false, 1.0)
 	_draw_meter(BAR)
+
+
+## The band along a card's bottom: what's owed at the start, the days at the
+## end (issue #476), in the chips' 3 x 5 digits.
+static func draw_numbers(canvas: CanvasItem, card: Vector2, owed: String, days: String, owed_color: Color, days_color: Color) -> void:
+	var band := Rect2(1, card.y - BAND, card.x - 2, BAND - 1)
+	canvas.draw_rect(band, Color(0, 0, 0, 0.55))
+	var y := band.position.y + 1.0
+	var rtl := canvas is Control and (canvas as Control).is_layout_rtl()
+	var start := band.position.x + 1.0
+	var finish := band.end.x - 1.0
+	var owed_x := finish - NoticeChips.text_width(owed) if rtl else start
+	var days_x := start if rtl else finish - NoticeChips.text_width(days)
+	NoticeChips.draw_glyphs(canvas, owed, Vector2(owed_x, y), owed_color)
+	if days != "":
+		NoticeChips.draw_glyphs(canvas, days, Vector2(days_x, y), days_color)
+
+
+## A short number: 1234 as 1k.
+static func short(n: int) -> String:
+	return str(n) if n < 1000 else "%dk" % (n / 1000)
 
 
 ## The meter, filling from the start edge (the right one in Arabic).

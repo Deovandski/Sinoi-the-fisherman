@@ -684,6 +684,9 @@ msgstr "잠자리:"
 msgid "Before the sharks' threat"
 msgstr "사채업자 협박 전"
 
+msgid "Behind on Forway and a shark"
+msgstr "포웨이와 사채 모두 밀림"
+
 msgid "bell (up, then down)"
 msgstr "종 모양(올랐다가 내려감)"
 
@@ -1868,8 +1871,15 @@ msgstr "쓰레기 하나를 가져올 때마다 포웨이가 %s를 줘요."
 msgid "Forway takes %d%% of every sale until the loan is paid"
 msgstr "대출을 다 갚을 때까지 포웨이가 판매액의 %d%%를 가져가요"
 
+#, c-format
+msgid "Forway takes %d%% of everything you sell or hand in until the loan is paid. Pay at any Forway embassy."
+msgstr "대출을 다 갚을 때까지 팔거나 바치는 모든 것의 %d%%를 포웨이가 가져가요. 어느 포웨이 대사관에서든 갚을 수 있어요."
+
 msgid "Forway's cut"
 msgstr "포웨이의 몫"
+
+msgid "Forway's notice has come and a Sanbi shark loan is two days late, with little in the purse: the map shows Sinoi's status and both cards."
+msgstr "포웨이의 통지가 왔고, 산비의 사채는 이틀 늦었으며 지갑은 거의 비었어요: 지도에 시노이의 상태와 두 카드가 모두 보여요."
 
 #, c-format
 msgid "Forway's notice: pay something within %d days, and before you owe %s, or Forway calls the debt in."
@@ -3454,10 +3464,6 @@ msgstr "선술집에서 엿들은 이야기"
 #, c-format
 msgid "Owe Forway %s"
 msgstr "포웨이에 갚을 돈 %s"
-
-#, c-format
-msgid "Owe this region's shark %s"
-msgstr "이 지역 사채업자에게 갚을 돈 %s"
 
 #, c-format
 msgid "Owed: %s"

@@ -684,6 +684,9 @@ msgstr "เวลานอน:"
 msgid "Before the sharks' threat"
 msgstr "ก่อนคำขู่ของเจ้าหนี้นอกระบบ"
 
+msgid "Behind on Forway and a shark"
+msgstr "ค้างทั้งฟอร์เวย์และหนี้นอกระบบ"
+
 msgid "bell (up, then down)"
 msgstr "ระฆัง (ขึ้นแล้วลง)"
 
@@ -1868,8 +1871,15 @@ msgstr "ฟอร์เวย์จ่าย %s ต่อขยะหนึ่�
 msgid "Forway takes %d%% of every sale until the loan is paid"
 msgstr "ฟอร์เวย์หัก %d%% จากทุกการขายจนกว่าจะใช้หนี้หมด"
 
+#, c-format
+msgid "Forway takes %d%% of everything you sell or hand in until the loan is paid. Pay at any Forway embassy."
+msgstr "ฟอร์เวย์หัก %d%% ของทุกอย่างที่คุณขายหรือส่งมอบ จนกว่าจะชำระเงินกู้หมด ชำระได้ที่สถานทูตฟอร์เวย์ทุกแห่ง"
+
 msgid "Forway's cut"
 msgstr "ส่วนแบ่งของฟอร์เวย์"
+
+msgid "Forway's notice has come and a Sanbi shark loan is two days late, with little in the purse: the map shows Sinoi's status and both cards."
+msgstr "หนังสือแจ้งจากฟอร์เวย์มาถึงแล้ว และหนี้นอกระบบที่ซันบีเลยกำหนดมาสองวัน กระเป๋าเงินแทบว่าง: แผนที่จะแสดงสถานะของซีนอยและการ์ดทั้งสองใบ"
 
 #, c-format
 msgid "Forway's notice: pay something within %d days, and before you owe %s, or Forway calls the debt in."
@@ -3454,10 +3464,6 @@ msgstr "ได้ยินมาที่โรงเตี๊ยม"
 #, c-format
 msgid "Owe Forway %s"
 msgstr "ติดหนี้ฟอร์เวย์ %s"
-
-#, c-format
-msgid "Owe this region's shark %s"
-msgstr "ติดหนี้เจ้าหนี้นอกระบบแถวนี้ %s"
 
 #, c-format
 msgid "Owed: %s"

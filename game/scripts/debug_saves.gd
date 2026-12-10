@@ -29,6 +29,7 @@ static func list() -> Array:
 		{"id": "festival", "name": TranslationServer.translate("3 days before the White Roundie festival"), "about": TranslationServer.translate("At Freeish, three days before the festival starts there.")},
 		{"id": "no_steen", "name": TranslationServer.translate("A night before Steen withdrawal"), "about": TranslationServer.translate("Sinoi has gone 6 days without Steen and has none left. One more night and he's withdrawn; buy some at the market to bring him back.")},
 		{"id": "forway_call_in", "name": TranslationServer.translate("A night before Forway calls in the debt"), "about": TranslationServer.translate("Sinoi borrowed 200 pearls from Forway 29 days ago and never paid. One more night and the guards come for his belongings.")},
+		{"id": "debt_both", "name": TranslationServer.translate("Behind on Forway and a shark"), "about": TranslationServer.translate("Forway's notice has come and a Sanbi shark loan is two days late, with little in the purse: the map shows Sinoi's status and both cards.")},
 		{"id": "rich", "name": TranslationServer.translate("Tons of money"), "about": TranslationServer.translate("A million pearls and no debts.")},
 		{"id": "debt", "name": TranslationServer.translate("Tons of debt"), "about": TranslationServer.translate("A big Forway loan and a shark loan in every region, with an empty purse.")},
 	]
@@ -77,6 +78,12 @@ static func build(id: String, base: Dictionary) -> Dictionary:
 			var idle := int(ForwayDebt.rules().get("default_days", 30)) - 1
 			var since: int = int(play.day) - idle
 			l.forway = {"owed": 290.0, "since_day": since, "borrowed": 200, "last_paid": since, "warned_day": since + 15}
+		"debt_both":
+			# Issue #476: debt to both at once, both behind.
+			play.day = 30
+			save.pearls = 40
+			l.forway = {"owed": 460.0, "since_day": 10, "borrowed": 200, "last_paid": 12, "warned_day": 27}
+			l.sharks["sanbi"] = {"owed": 650.0, "due_day": play.day - 2, "late": 2}
 		"rich":
 			save.pearls = 1000000
 		"debt":

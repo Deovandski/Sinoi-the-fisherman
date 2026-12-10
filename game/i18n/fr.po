@@ -687,6 +687,9 @@ msgstr "Coucher :"
 msgid "Before the sharks' threat"
 msgstr "Avant la menace des usuriers"
 
+msgid "Behind on Forway and a shark"
+msgstr "En retard avec Forway et un usurier"
+
 msgid "bell (up, then down)"
 msgstr "en cloche (monte puis descend)"
 
@@ -1899,8 +1902,15 @@ msgstr "Forway paie %s pour chaque déchet que tu rapportes."
 msgid "Forway takes %d%% of every sale until the loan is paid"
 msgstr "Forway prend %d%% de chaque vente jusqu'au remboursement du prêt"
 
+#, c-format
+msgid "Forway takes %d%% of everything you sell or hand in until the loan is paid. Pay at any Forway embassy."
+msgstr "Forway prend %d%% de tout ce que tu vends ou remets jusqu’à ce que le prêt soit remboursé. Paie dans n’importe quelle ambassade de Forway."
+
 msgid "Forway's cut"
 msgstr "La part de Forway"
+
+msgid "Forway's notice has come and a Sanbi shark loan is two days late, with little in the purse: the map shows Sinoi's status and both cards."
+msgstr "L’avis de Forway est arrivé et un prêt d’usurier à Sanbi a deux jours de retard, avec peu dans la bourse : la carte montre l’état de Sinoi et les deux cartes."
 
 #, c-format
 msgid "Forway's notice: pay something within %d days, and before you owe %s, or Forway calls the debt in."
@@ -3497,10 +3507,6 @@ msgstr "Entendu à la taverne"
 #, c-format
 msgid "Owe Forway %s"
 msgstr "Dette envers Forway %s"
-
-#, c-format
-msgid "Owe this region's shark %s"
-msgstr "Dette envers l'usurier de la région %s"
 
 #, c-format
 msgid "Owed: %s"

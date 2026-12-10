@@ -684,6 +684,9 @@ msgstr "睡觉："
 msgid "Before the sharks' threat"
 msgstr "高利贷威胁之前"
 
+msgid "Behind on Forway and a shark"
+msgstr "拖欠福威和高利贷"
+
 msgid "bell (up, then down)"
 msgstr "钟形（先升后降）"
 
@@ -1868,8 +1871,15 @@ msgstr "你每交来一件垃圾，福威付%s。"
 msgid "Forway takes %d%% of every sale until the loan is paid"
 msgstr "还清贷款前，福威拿走每笔买卖的 %d%%"
 
+#, c-format
+msgid "Forway takes %d%% of everything you sell or hand in until the loan is paid. Pay at any Forway embassy."
+msgstr "在还清贷款之前，你卖出或上交的一切有 %d%% 归福威。可在任何福威大使馆还款。"
+
 msgid "Forway's cut"
 msgstr "福威的抽成"
+
+msgid "Forway's notice has come and a Sanbi shark loan is two days late, with little in the purse: the map shows Sinoi's status and both cards."
+msgstr "福威的通知已经来了，桑比的一笔高利贷逾期两天，钱袋里没剩多少：地图会显示西诺伊的状态和两张卡片。"
 
 #, c-format
 msgid "Forway's notice: pay something within %d days, and before you owe %s, or Forway calls the debt in."
@@ -3454,10 +3464,6 @@ msgstr "酒馆里听来的"
 #, c-format
 msgid "Owe Forway %s"
 msgstr "欠福威 %s"
-
-#, c-format
-msgid "Owe this region's shark %s"
-msgstr "欠本地区高利贷 %s"
 
 #, c-format
 msgid "Owed: %s"

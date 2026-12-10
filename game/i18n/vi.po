@@ -684,6 +684,9 @@ msgstr "Giờ ngủ:"
 msgid "Before the sharks' threat"
 msgstr "Trước lời đe dọa của bọn cho vay nặng lãi"
 
+msgid "Behind on Forway and a shark"
+msgstr "Nợ quá hạn cả Forway lẫn cho vay nặng lãi"
+
 msgid "bell (up, then down)"
 msgstr "hình chuông (lên rồi xuống)"
 
@@ -1868,8 +1871,15 @@ msgstr "Forway trả %s cho mỗi món rác bạn mang tới."
 msgid "Forway takes %d%% of every sale until the loan is paid"
 msgstr "Forway lấy %d%% mỗi lần bán cho đến khi trả hết nợ"
 
+#, c-format
+msgid "Forway takes %d%% of everything you sell or hand in until the loan is paid. Pay at any Forway embassy."
+msgstr "Forway lấy %d%% mọi thứ bạn bán hay nộp cho đến khi trả xong khoản vay. Trả ở bất kỳ đại sứ quán Forway nào."
+
 msgid "Forway's cut"
 msgstr "Phần của Forway"
+
+msgid "Forway's notice has come and a Sanbi shark loan is two days late, with little in the purse: the map shows Sinoi's status and both cards."
+msgstr "Thông báo của Forway đã đến và khoản vay nặng lãi ở Sanbi trễ hai ngày, túi tiền gần cạn: bản đồ hiện trạng thái của Sinoi và cả hai thẻ."
 
 #, c-format
 msgid "Forway's notice: pay something within %d days, and before you owe %s, or Forway calls the debt in."
@@ -3454,10 +3464,6 @@ msgstr "Nghe lỏm ở quán rượu"
 #, c-format
 msgid "Owe Forway %s"
 msgstr "Nợ Forway %s"
-
-#, c-format
-msgid "Owe this region's shark %s"
-msgstr "Nợ kẻ cho vay vùng này %s"
 
 #, c-format
 msgid "Owed: %s"

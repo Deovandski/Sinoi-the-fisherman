@@ -684,6 +684,9 @@ msgstr "Waktu tidur:"
 msgid "Before the sharks' threat"
 msgstr "Sebelum ancaman rentenir"
 
+msgid "Behind on Forway and a shark"
+msgstr "Menunggak di Forway dan rentenir"
+
 msgid "bell (up, then down)"
 msgstr "lonceng (naik, lalu turun)"
 
@@ -1868,8 +1871,15 @@ msgstr "Forway membayar %s untuk setiap sampah yang kamu bawa."
 msgid "Forway takes %d%% of every sale until the loan is paid"
 msgstr "Forway mengambil %d%% dari setiap penjualan sampai pinjaman lunas"
 
+#, c-format
+msgid "Forway takes %d%% of everything you sell or hand in until the loan is paid. Pay at any Forway embassy."
+msgstr "Forway mengambil %d%% dari semua yang kamu jual atau serahkan sampai pinjaman lunas. Bayar di kedutaan Forway mana saja."
+
 msgid "Forway's cut"
 msgstr "Bagian Forway"
+
+msgid "Forway's notice has come and a Sanbi shark loan is two days late, with little in the purse: the map shows Sinoi's status and both cards."
+msgstr "Pemberitahuan Forway sudah datang dan pinjaman rentenir di Sanbi telat dua hari, dengan dompet hampir kosong: peta menampilkan status Sinoi dan kedua kartu."
 
 #, c-format
 msgid "Forway's notice: pay something within %d days, and before you owe %s, or Forway calls the debt in."
@@ -3454,10 +3464,6 @@ msgstr "Terdengar di kedai"
 #, c-format
 msgid "Owe Forway %s"
 msgstr "Utang ke Forway %s"
-
-#, c-format
-msgid "Owe this region's shark %s"
-msgstr "Utang ke rentenir wilayah ini %s"
 
 #, c-format
 msgid "Owed: %s"
