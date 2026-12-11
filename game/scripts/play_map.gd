@@ -895,8 +895,11 @@ static func _short(n: int) -> String:
 ## when it buys Hash fish), the inn or his home, the Forway embassy and the
 ## loan shark. Pressing one opens its screen.
 func _build_places() -> void:
-	# Wraps onto a second line when the tiles don't fit (a city with all six).
-	var row := UiParts.flow_row(3)
+	# The town's services on one row (Market, Trader, Embassy, Loans), and
+	# where he stops on another (Sleep, Craft); Deovandski, issue #351. With
+	# no recipe known yet, Sleep stays on the first row.
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 3)
 	if Market.has_market(_selected):
 		var market := _place_button("market", tr("Market"), tr("Market"), func():
 			Market.after_trip = false
@@ -914,9 +917,6 @@ func _build_places() -> void:
 	# No market at Cruro: a Cruro barters instead (issue #206).
 	if Barter.at(_selected):
 		row.add_child(_place_button("barter", tr("Barter with a Cruro"), tr("Trader"), func(): get_tree().change_scene_to_file("res://scenes/barter.tscn")))
-	# Sleep (issue #126): free at home in Sanbi, an inn anywhere else.
-	var home := Inn.at_home(SaveManager.data)
-	row.add_child(_place_button("home" if home else "inn", tr("Sleep at home (free)") if home else tr("Inn"), tr("Sleep"), func(): InnScreen.go_to_bed(self)))
 	if Loans.has_embassy(_selected):
 		var embassy := _place_button("embassy", tr("Forway embassy"), tr("Embassy"), func(): get_tree().change_scene_to_file("res://scenes/embassy.tscn"))
 		# Forrday, the rest day: embassies are closed to the public (issue #144).
@@ -928,10 +928,21 @@ func _build_places() -> void:
 	# The loan shark (issue #85): one in every region with a market.
 	if Loans.has_shark(_selected):
 		row.add_child(_place_button("shark", tr("Loan shark"), tr("Loans"), func(): get_tree().change_scene_to_file("res://scenes/shark.tscn")))
+	# Sleep (issue #126): free at home in Sanbi, an inn anywhere else.
+	var home := Inn.at_home(SaveManager.data)
+	var sleep := _place_button("home" if home else "inn", tr("Sleep at home (free)") if home else tr("Inn"), tr("Sleep"), func(): InnScreen.go_to_bed(self))
 	# Crafting (issue #351; Deovandski: "in a city", home included), once he
 	# knows a recipe.
 	if CraftPanel.has_recipes(SaveManager.data):
-		row.add_child(_place_button("craft", tr("Craft"), tr("Craft"), _open_craft))
+		var stop := HBoxContainer.new()
+		stop.add_theme_constant_override("separation", 3)
+		stop.add_child(sleep)
+		stop.add_child(_place_button("craft", tr("Craft"), tr("Craft"), _open_craft))
+		if row.get_child_count() > 0:
+			_box.add_child(row)
+		_box.add_child(stop)
+		return
+	row.add_child(sleep)
 	_box.add_child(row)
 
 
@@ -955,6 +966,7 @@ func _open_craft() -> void:
 ## same as the road's night choices (issue #316).
 func _place_button(icon_name: String, name: String, caption: String, action: Callable) -> Button:
 	var b := UiParts.icon_tile(HudIcons.icon(icon_name), caption, name, action)
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL   # each row shares its width out evenly
 	b.set_meta("place", icon_name)
 	Explain.attach(b, func() -> Dictionary: return Explainers.place(icon_name))
 	return b
