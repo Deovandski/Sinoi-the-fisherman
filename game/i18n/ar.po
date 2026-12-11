@@ -3040,7 +3040,7 @@ msgid "Inn"
 msgstr "النُّزُل"
 
 msgid "Inn and road"
-msgstr ""
+msgstr "النُّزُل والطريق"
 
 msgid "Inns, campfires or his camp."
 msgstr "نُزُل أو نيران مخيم أو مخيمه الخاص."
@@ -5062,6 +5062,16 @@ msgstr "يواصل سينوي طريقه."
 #. data/steen.json: stages.calm.about (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Sinoi chewed his Steen this morning."
 msgstr "مضغ سينوي الستين هذا الصباح."
+
+#, c-format
+msgid "Sinoi chews a bundle at once and calms down. Steen for %d more day."
+msgid_plural "Sinoi chews a bundle at once and calms down. Steen for %d more days."
+msgstr[0] "يمضغ سينوي حزمة فورًا ويهدأ. ستين يكفي %d يوم آخر."
+msgstr[1] "يمضغ سينوي حزمة فورًا ويهدأ. ستين يكفي يومًا آخر (%d)."
+msgstr[2] "يمضغ سينوي حزمة فورًا ويهدأ. ستين يكفي يومين آخرين (%d)."
+msgstr[3] "يمضغ سينوي حزمة فورًا ويهدأ. ستين يكفي %d أيام أخرى."
+msgstr[4] "يمضغ سينوي حزمة فورًا ويهدأ. ستين يكفي %d يومًا آخر."
+msgstr[5] "يمضغ سينوي حزمة فورًا ويهدأ. ستين يكفي %d يوم آخر."
 
 msgid "Sinoi chews a bundle of Steen every morning by himself. Without it he gets worse each day: harder fights, bad sleep, then poor prices. It costs more the farther a market is from Sanbi."
 msgstr "يمضغ سينوي حزمة ستين كل صباح من تلقاء نفسه. بدونها يسوء حاله كل يوم: معارك أصعب، ونوم سيئ، ثم أسعار رديئة. يغلو ثمنه كلما بعُد السوق عن سانبي."

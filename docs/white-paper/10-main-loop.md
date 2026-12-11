@@ -345,6 +345,7 @@ Where: every Sleep button (the map's place pop-up, a trip's end, the market) goe
 Deovandski ([#435](https://github.com/Deovandski/Sinoi-the-fisherman/issues/435)) wanted Sinoi's chewing stick to matter: going without it for a few days should hurt, so the player keeps buying it, even on debt. The World Lore already has it (Research by Deovandski and Claude): **Steen** (`Flora.md`) is a wild, calming herb that Sanbi citizens chew all day, with Cannabis sativa as its real-world twin, and Sinoi is "Steen dependent, he loves the stuff too much. He chews on it all day long" (`Characters.md`). Deo's answers (2026-12-09): follow the lore; he chews by himself each morning; plateau or fade, Claude's call; "sell it everywhere but increase price according to transport in other kingdoms ... 3 pearl for a bundle of sticks that lasts 1 days for someone as heavy usage as Sinoi".
 
 - **Each morning** (every night's sleep) he chews a bundle if he has one. A new game starts with 5.
+- **The moment he gets some, if he went without** ([#488](https://github.com/Deovandski/Sinoi-the-fisherman/issues/488); Deovandski, 2026-12-10: "Sinoi needs to consume the steen if he is feeling itchy, and I just bought some from the market"): he chews a bundle at once and is calm again (`Steen.add()`), and the market says "Sinoi chews a bundle at once and calms down" with the days he has left.
 - **Days without** pick the stage, after real cannabis withdrawal (it starts 1 to 3 days after stopping and peaks on days 2 to 6):
 
 | Days without | Stage | What it does |

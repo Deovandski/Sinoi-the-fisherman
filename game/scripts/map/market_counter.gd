@@ -499,7 +499,7 @@ func deal() -> Dictionary:
 		save.play.egua = {}
 	elif egua != "":
 		save.play.egua = {"kind": egua}
-	Steen.add(save, steen)
+	out["chewed"] = Steen.add(save, steen)   # he chews one at once if he went without (issue #488)
 	for p in mine.pieces:
 		p.erase("for_sale")
 		p.erase("replaced")

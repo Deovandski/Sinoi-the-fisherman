@@ -3,14 +3,14 @@ extends RefCounted
 ## Sinoi's Steen habit (issue #435; data/steen.json). Steen is the World
 ## Lore's calming herb (Flora.md › Steen), and Sinoi chews it all day
 ## (Characters.md: "Steen dependent"). Every morning he chews one bundle by
-## himself if he has one; each day without makes him worse, in stages that
+## himself if he has one, and the moment he gets one if he went without (#488); each day without makes him worse, in stages that
 ## stop growing on day 7 and never wear off. Chewing again brings him back
 ## at once. Markets sell bundles everywhere, dearer the farther from Sanbi.
 ##
 ##   Steen.morning(save)            # Trip.sleep: chew one, or one more day without
 ##   Steen.difficulty(save)         # added to every fight (0..1)
 ##   Steen.price(place)             # a bundle at this market, in pearls
-##   Steen.add(save, n)             # bought n bundles
+##   Steen.add(save, n)             # bought n bundles (he chews one at once if he went without)
 
 const DATA := "res://data/steen.json"
 
@@ -48,9 +48,25 @@ static func without(save: Dictionary) -> int:
 	return int(_habit(save).get("without", 0))
 
 
-static func add(save: Dictionary, n: int) -> void:
+## Gives him `n` bundles. If he's going without, he chews one at once and
+## is calm again (issue #488: Deovandski, "Sinoi needs to consume the steen
+## if he is feeling itchy, and I just bought some from the market"). Returns
+## true if he chewed.
+static func add(save: Dictionary, n: int) -> bool:
 	var h := _habit(save)
 	h.sticks = maxi(int(h.get("sticks", 0)) + n, 0)
+	return n > 0 and chew_now(save)
+
+
+## He chews a bundle now if he's going without and has one. Returns true if
+## he did.
+static func chew_now(save: Dictionary) -> bool:
+	var h := _habit(save)
+	if int(h.get("without", 0)) <= 0 or int(h.get("sticks", 0)) <= 0:
+		return false
+	h.sticks = int(h.sticks) - 1
+	h.without = 0
+	return true
 
 
 ## The morning: he chews a bundle if he has one, otherwise one more day goes

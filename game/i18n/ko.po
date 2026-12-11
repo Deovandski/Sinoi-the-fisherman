@@ -2845,7 +2845,7 @@ msgid "Inn"
 msgstr "여관"
 
 msgid "Inn and road"
-msgstr ""
+msgstr "여관과 길"
 
 msgid "Inns, campfires or his camp."
 msgstr "여관, 모닥불, 또는 자기 야영지."
@@ -4822,6 +4822,11 @@ msgstr "시노이는 계속 가요."
 #. data/steen.json: stages.calm.about (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Sinoi chewed his Steen this morning."
 msgstr "시노이는 오늘 아침 스틴을 씹었다."
+
+#, c-format
+msgid "Sinoi chews a bundle at once and calms down. Steen for %d more day."
+msgid_plural "Sinoi chews a bundle at once and calms down. Steen for %d more days."
+msgstr[0] "시노이가 바로 한 다발을 씹고 진정했다. 스틴이 %d일분 남았다."
 
 msgid "Sinoi chews a bundle of Steen every morning by himself. Without it he gets worse each day: harder fights, bad sleep, then poor prices. It costs more the farther a market is from Sanbi."
 msgstr "시노이는 매일 아침 알아서 스틴 한 묶음을 씹는다. 없으면 날마다 나빠진다: 싸움이 어려워지고, 잠을 설치고, 그다음엔 값을 덜 받는다. 산비에서 먼 시장일수록 비싸다."
