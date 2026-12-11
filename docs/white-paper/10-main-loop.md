@@ -411,43 +411,89 @@ Rules: `game/scripts/map/steen.gd`, numbers in `game/data/steen.json`, tests in 
 
 Deovandski (2026-12-03): add achievements; Claude makes up the list; a new option on the main menu; trackers implemented; Google Play achievements later.
 
-- **The list** is in `game/data/achievements.json` (25 to start; names and lines are Claude's, so rename, add or cut freely, but keep an id once Google Play has it):
+- **The list** is in `game/data/achievements.json` (71: 25 to start, 3 with the Roundies, 43 more in #513; names and lines are Claude's, so rename, add or cut freely, but keep an id once Google Play has it). One per line in the file, so open PRs don't collide.
 
 | Achievement | How | Play points |
 | --- | --- | --- |
-| First Bite | Catch your first fish. | 10 |
-| Full Net | Catch 50 fish. | 20 |
-| Old Hand | Catch 500 fish. | 50 |
-| Night Shift | Catch a fish at night. | 10 |
-| Hash Hunter | Catch a Hash fish. | 20 |
-| Trophy Wall | Catch 10 Hash fish. | 40 |
-| Namesake | Catch a Sanbi. | 15 |
-| Lukewarm Catch | Catch a Fihi. | 15 |
-| Every Fin | Catch every kind of fish. | 75 |
-| First Sale | Sell a fish at a market. | 10 |
-| Amethyst Purse | Hold an amethyst's worth: 50 pearls. | 15 |
-| Aquamarine Purse | Hold an aquamarine's worth: 500 pearls. | 30 |
-| Sapphire Purse | Hold a sapphire's worth: 5,000 pearls. | 60 |
-| Wanderer | Visit 5 places. | 20 |
-| Every Port | Visit every place Sinoi can go. | 75 |
-| Long Haul | Travel 100 circles. | 30 |
-| Seasoned | Reach level 5. | 20 |
-| Master Fisher | Reach level 10. | 50 |
-| Bounty Paid | Hand in a Hash bounty at a Forway embassy. | 20 |
-| Debt Free | Pay back a Forway loan. | 20 |
-| Close Call | Pay back a loan shark. | 25 |
-| Royal Treatment | Stay at a sapphire inn. | 40 |
-| Under the Stars | Sleep outside. | 10 |
-| First Week | Reach day 7. | 15 |
-| A Month Out | Reach day 30. | 40 |
-| Roundie Friend | Give a White Roundie a fish. | 15 |
-| Festival Friend | Give a White Roundie a fish at the festival in Freeish. | 20 |
-| Trinket Collector | Get every kind of trinket from the White Roundies. | 50 |
+| First Bite | Catch your first fish. | 5 |
+| Full Net | Catch 50 fish. | 10 |
+| Old Hand | Catch 500 fish. | 25 |
+| Night Shift | Catch a fish at night. | 5 |
+| Hash Hunter | Catch a Hash fish. | 10 |
+| Trophy Wall | Catch 10 Hash fish. | 15 |
+| Namesake | Catch a Sanbi. | 5 |
+| Lukewarm Catch | Catch a Fihi. | 5 |
+| Every Fin | Catch every kind of fish. | 40 |
+| First Sale | Sell a fish at a market. | 5 |
+| Amethyst Purse | Hold an amethyst's worth: 50 pearls. | 5 |
+| Aquamarine Purse | Hold an aquamarine's worth: 500 pearls. | 10 |
+| Sapphire Purse | Hold a sapphire's worth: 5,000 pearls. | 25 |
+| Wanderer | Visit 5 places. | 10 |
+| Every Port | Visit every place Sinoi can go. | 40 |
+| Long Haul | Travel 100 circles. | 15 |
+| Seasoned | Reach level 5. | 10 |
+| Master Fisher | Reach level 10. | 25 |
+| Bounty Paid | Hand in a Hash bounty at a Forway embassy. | 10 |
+| Debt Free | Pay back a Forway loan. | 10 |
+| Close Call | Pay back a loan shark. | 10 |
+| Royal Treatment | Stay at a sapphire inn. | 15 |
+| Under the Stars | Sleep outside. | 5 |
+| First Week | Reach day 7. | 5 |
+| A Month Out | Reach day 30. | 15 |
+| Roundie Friend | Give a White Roundie a fish. | 5 |
+| Festival Friend | Give a White Roundie a fish at the festival in Freeish. | 10 |
+| Trinket Collector | Get every kind of trinket from the White Roundies. | 25 |
+| Prime Catch | Catch a Prime fish. | 5 |
+| Prime Time | Catch 25 Prime fish. | 15 |
+| Night Owl | Catch 50 fish at night. | 10 |
+| Half the Journal | Catch 30 kinds of fish. | 15 |
+| Shiny Scales | Catch a shiny fish in Fost Run. | 10 |
+| Shiny Shelf | Catch 10 shiny fish. | 15 |
+| Legend Landed | Land a legend. | 15 |
+| Legend Keeper | Land 5 legends. | 40 |
+| Hash Heap | Catch 50 Hash fish. | 25 |
+| Any Weather | Catch a fish in every kind of weather. | 15 |
+| Storm Rider | Catch a fish in a storm. | 5 |
+| Snow on the Line | Catch a fish in the snow. | 5 |
+| Four Seasons | Catch a fish in Asa, Paulin, Moacir and Adrian. | 10 |
+| Every Trick | Land a fish with every fish game. | 25 |
+| Open Water | Go ocean fishing. | 5 |
+| Not a Fish | Reel in junk. | 5 |
+| Lucky Line | Reel in a treasure. | 10 |
+| Every Treasure | Reel in every kind of treasure. | 25 |
+| Clean Waters | Hand in 10 junk at a Forway embassy's cleanup. | 10 |
+| Handmade | Craft something. | 5 |
+| Prime Work | Make a Prime craft. | 10 |
+| Jack of All Trades | Make every recipe. | 15 |
+| Cold Hands | Fish the snow with Rakuja gel on the reel. | 5 |
+| Road Runner | Win 10 land games on the road. | 10 |
+| Every Escape | Win every land game. | 15 |
+| By the Fire | Grill a fish to a turn. | 5 |
+| Hot Meals | Grill 10 fish to a turn. | 10 |
+| Eventful | Meet 25 encounters on the road. | 10 |
+| Slipped Past | Slip past an encounter with Danger sense. | 10 |
+| Saddled Up | Ride an egua. | 10 |
+| Sea Legs | Cross the sea on a boat. | 5 |
+| Far and Wide | Travel 500 circles. | 25 |
+| Haggler | Barter with a Cruro 10 times. | 10 |
+| Market Regular | Sell 500 fish. | 15 |
+| Bounty Board | Hand in 10 Hash bounties. | 15 |
+| Savings | Store balls with Forway. | 5 |
+| Top Rod | Own a rod that can land a legend. | 15 |
+| Fully Rigged | Own a sapphire rod, reel and net. | 25 |
+| A Good Tent | Own the Fost-lit pavilion. | 10 |
+| Sharp Senses | Put 5 points into Fish sense. | 10 |
+| Old Salt | Reach level 15. | 25 |
+| A Hundred Days | Reach day 100. | 25 |
+| Made It (hidden) | Reach the good ending. | 40 |
 
-- **Trackers** count the stats behind them in the save (`achievements.stats`), where things happen: a catch (and whether it was at night or a Hash fish, and its kind), a sale, a bounty, a trip between places (circles and places visited), a night's sleep (the day, the sapphire inn, sleeping outside), a level, a loan paid off, and the purse after anything that pays. `game/scripts/achievements/achievements.gd`.
+- **Points** (#513, Deo: "I agree with all of it including the point redistribution"): five tiers, by how long or how hard it takes: 5 (it happens while playing), 10 (a little effort), 15 (a goal to chase), 25 (a long haul), 40 (the whole game). 970 of Play's 1,000, so there's room for a few more later. A test fails on a value that isn't a tier.
+- **Kinds of goal:** a count (catch 50 fish), a highest value (reach level 10), or a set (`goal: "all"` means every member: every kind of fish, weather, season, fish game, treasure, recipe, land game, sapphire piece). `member` asks for one member of a set (a fish in a storm: `weathers` with `member: "storm"`; the Fost-lit pavilion: `camps`).
+- **Hidden** (`"hidden": true`): shows as "Hidden achievement" until it's unlocked, so the good ending stays a surprise. Google Play and Game Center have the same state.
+- **Trackers** count the stats behind them in the save (`achievements.stats`), where things happen: a catch (night, Hash, kind, Prime, shiny, legend, the weather, the season and the fish game), junk and treasure on the line, a sale, a bounty, junk handed in, a craft (and a Prime one, and the recipe), Rakuja gel used, a trip between places (circles, places, the boat, the egua), an encounter on the road (met, slipped past with Danger sense, a land game won, a fish grilled), a barter, a bank deposit, gear bought (a rod that can land a legend, the sapphire set, the camps), Fish sense points, a night's sleep (the day, the sapphire inn, sleeping outside), a level, a loan paid off, the purse after anything that pays, and the good ending. `game/scripts/achievements/achievements.gd`. New stats are new keys in that open map, so they need no save version: an old count simply starts at 0.
 - **Unlocks** show as a short "Achievement unlocked" toast over any screen (the `AchievementToasts` autoload), and stay through a game over.
-- **The screen**: "Achievements: N of 25" under Play on the home screen opens the list: unlocked ones lit with their date, the rest dim with a progress bar for the ones that take many steps.
-- **Google Play, later**: each achievement has a `play_games_id` (empty) and Play points (820 of Play's 1,000 used, in fives). `game/scripts/achievements/play_games.gd` already reports unlocks and progress (incremental for goals over 1) once a Play Games plugin is in the Android export and the IDs are filled in; until then it does nothing. Steps in `docs/BUILDING.md`.
+- **The screen**: "Achievements: N of 71" under Play on the home screen opens the list: unlocked ones lit with their date, the rest dim with a progress bar for the ones that take many steps.
+- **Google Play, later**: each achievement has a `play_games_id` (empty) and its Play points. `game/scripts/achievements/play_games.gd` already reports unlocks and progress (incremental for goals over 1) once a Play Games plugin is in the Android export and the IDs are filled in; until then it does nothing. Steps in `docs/BUILDING.md`.
 
 ## The calendar (built, #144)
 

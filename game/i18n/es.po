@@ -132,6 +132,10 @@ msgstr "Un pez sierra planeador que se agota. Cabalga su ola, persigue su estela
 msgid "A gold ring someone lost to the water."
 msgstr "Un anillo de oro que alguien perdió en el agua."
 
+#. data/achievements.json: a_good_tent.name
+msgid "A Good Tent"
+msgstr "Una Buena Tienda"
+
 #. data/fish.json: tainhamu.description
 msgid "A greedy dock mullet. Keep up with it, then shake loose whatever it swallowed."
 msgstr "Un mújol glotón del muelle. Síguelo y sacúdele lo que se tragó."
@@ -178,6 +182,10 @@ msgstr "Un banco enorme"
 #. data/road_events.json: passing_school.text (an event on the road; kid friendly, plain words)
 msgid "A huge school of fish streams past the boat. Sinoi grabs his rod: time for some action!"
 msgstr "Un banco enorme de peces pasa junto al barco. Sinoi agarra su caña: ¡hora de acción!"
+
+#. data/achievements.json: a_hundred_days.name
+msgid "A Hundred Days"
+msgstr "Cien Días"
 
 msgid "A Husband Out of This World"
 msgstr "A Husband Out of This World"
@@ -650,6 +658,10 @@ msgstr "Cualquier venta aquí ahora llena el próximo corazón."
 msgid "Any sale now"
 msgstr "Cualquier venta"
 
+#. data/achievements.json: all_weathers.name
+msgid "Any Weather"
+msgstr "Llueva o Truene"
+
 msgid "Aquamarine"
 msgstr "Aquamarine"
 
@@ -825,6 +837,10 @@ msgstr "Banhia Traveler's Inn"
 msgid "Barter with a Cruro"
 msgstr "Trueque con un Cruro"
 
+#. data/achievements.json: haggler.about
+msgid "Barter with a Cruro 10 times."
+msgstr "Haz trueque con un Cruro 10 veces."
+
 msgid "Bartering"
 msgstr "Regateo"
 
@@ -938,6 +954,10 @@ msgstr "Botoruka"
 msgid "Bounties"
 msgstr "Recompensas"
 
+#. data/achievements.json: bounty_board.name
+msgid "Bounty Board"
+msgstr "Tablón de Recompensas"
+
 #. data/achievements.json: bounty_paid.name
 msgid "Bounty Paid"
 msgstr "Recompensa cobrada"
@@ -1016,6 +1036,10 @@ msgstr "de día"
 msgid "by the campfire"
 msgstr "junto a la hoguera"
 
+#. data/achievements.json: by_the_fire.name
+msgid "By the Fire"
+msgstr "Junto al Fuego"
+
 msgid "By the fire"
 msgstr "Junto al fuego"
 
@@ -1068,9 +1092,29 @@ msgstr "Castle Mood Hostel"
 msgid "Catch 10 Hash fish."
 msgstr "Pesca 10 peces Hash."
 
+#. data/achievements.json: shiny_shelf.about
+msgid "Catch 10 shiny fish."
+msgstr "Pesca 10 peces brillantes."
+
+#. data/achievements.json: prime_time.about
+msgid "Catch 25 Prime fish."
+msgstr "Pesca 25 peces Excelentes."
+
+#. data/achievements.json: half_the_journal.about
+msgid "Catch 30 kinds of fish."
+msgstr "Pesca 30 clases de peces."
+
+#. data/achievements.json: night_owl.about
+msgid "Catch 50 fish at night."
+msgstr "Pesca 50 peces de noche."
+
 #. data/achievements.json: full_net.about
 msgid "Catch 50 fish."
 msgstr "Pesca 50 peces."
+
+#. data/achievements.json: hash_heap.about
+msgid "Catch 50 Hash fish."
+msgstr "Pesca 50 peces Hash."
 
 #. data/achievements.json: old_hand.about
 msgid "Catch 500 fish."
@@ -1084,13 +1128,37 @@ msgstr "Pesca un Fihi."
 msgid "Catch a fish at night."
 msgstr "Pesca un pez de noche."
 
+#. data/achievements.json: storm_rider.about
+msgid "Catch a fish in a storm."
+msgstr "Pesca un pez en una tormenta."
+
+#. data/achievements.json: four_seasons.about
+msgid "Catch a fish in Asa, Paulin, Moacir and Adrian."
+msgstr "Pesca un pez en Asa, Paulin, Moacir y Adrian."
+
+#. data/achievements.json: all_weathers.about
+msgid "Catch a fish in every kind of weather."
+msgstr "Pesca un pez con cada clase de tiempo."
+
+#. data/achievements.json: snow_on_the_line.about
+msgid "Catch a fish in the snow."
+msgstr "Pesca un pez en la nieve."
+
 #. data/achievements.json: hash_hunter.about
 msgid "Catch a Hash fish."
 msgstr "Pesca un pez Hash."
 
+#. data/achievements.json: prime_catch.about
+msgid "Catch a Prime fish."
+msgstr "Pesca un pez Excelente."
+
 #. data/achievements.json: namesake.about
 msgid "Catch a Sanbi."
 msgstr "Pesca un Sanbi."
+
+#. data/achievements.json: shiny_scales.about
+msgid "Catch a shiny fish in Fost Run."
+msgstr "Pesca un pez brillante en Fost Run."
 
 #. data/achievements.json: every_fin.about
 msgid "Catch every kind of fish."
@@ -1166,6 +1234,10 @@ msgstr "¡Choque!"
 msgid "Clean up the waters"
 msgstr "Limpia las aguas"
 
+#. data/achievements.json: clean_waters.name
+msgid "Clean Waters"
+msgstr "Aguas Limpias"
+
 #. data/weather.json: weather clear
 msgid "Clear"
 msgstr "Despejado"
@@ -1208,6 +1280,10 @@ msgstr "Costa"
 #. data/roundies.json: cocona_shell.name
 msgid "Cocona shell"
 msgstr "Cáscara de Cocona"
+
+#. data/achievements.json: cold_hands.name
+msgid "Cold Hands"
+msgstr "Manos Frías"
 
 #, c-format
 msgid "Collect it: %s"
@@ -1270,6 +1346,10 @@ msgstr "Minijuego: %s"
 msgid "Craft something"
 msgstr "Fabricar algo"
 
+#. data/achievements.json: handmade.about
+msgid "Craft something."
+msgstr "Fabrica algo."
+
 msgid "CRANK IT!"
 msgstr "¡DALE A LA MANIVELA!"
 
@@ -1289,6 +1369,10 @@ msgstr "Ansia"
 #. data/road_events.json: crocus.title (an event on the road; kid friendly, plain words)
 msgid "Crocus in the reeds"
 msgstr "Crocus entre los juncos"
+
+#. data/achievements.json: sea_legs.about
+msgid "Cross the sea on a boat."
+msgstr "Cruza el mar en un barco."
 
 #. data/places.json: Cruro.name
 msgid "Cruro"
@@ -1893,6 +1977,10 @@ msgstr "Endlessfog"
 msgid "Energy"
 msgstr "Energía"
 
+#. data/achievements.json: eventful.name
+msgid "Eventful"
+msgstr "Movidito"
+
 #. data/gear.json: tackle_gilded_hook.about
 msgid "Every catch is worth 20% more."
 msgstr "Cada captura vale un 20% más."
@@ -1900,6 +1988,10 @@ msgstr "Cada captura vale un 20% más."
 #. data/fish.json: botoruka.lore
 msgid "Every Deltacross party has a story about a charming stranger who left before dawn. The locals blame the Botoruka."
 msgstr "Cada fiesta de Deltacross tiene la historia de un desconocido encantador que se fue antes del alba. La gente culpa al Botoruka."
+
+#. data/achievements.json: every_escape.name
+msgid "Every Escape"
+msgstr "Todas las Huidas"
 
 #. data/achievements.json: every_fin.name
 msgid "Every Fin"
@@ -1924,6 +2016,14 @@ msgstr "Cada Pearl de pescado que Sinoi vende aquí le hace amigo de los mercade
 #. data/achievements.json: every_port.name
 msgid "Every Port"
 msgstr "Todos los puertos"
+
+#. data/achievements.json: every_treasure.name
+msgid "Every Treasure"
+msgstr "Todos los Tesoros"
+
+#. data/achievements.json: every_game.name
+msgid "Every Trick"
+msgstr "Todos los Trucos"
 
 #. data/fish.json: piratu.lore
 msgid "Every twenty minutes, all over the Cruro swamps: hrrrk. That's the Piratu coming up for air. Bring a saw."
@@ -1976,6 +2076,10 @@ msgstr "Falling Rock Tavern"
 #. data/places.json: Waterfall.water
 msgid "Falls, river"
 msgstr "Cascadas, río"
+
+#. data/achievements.json: far_and_wide.name
+msgid "Far and Wide"
+msgstr "Por Todas Partes"
 
 #. data/fish.json: magatum.description
 msgid "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Follow its wake, survive its runs, then match its tail beat."
@@ -2089,6 +2193,10 @@ msgstr "Olfato de pescador: %s en %s."
 
 msgid "Fish test"
 msgstr "Prueba de peces"
+
+#. data/achievements.json: cold_hands.about
+msgid "Fish the snow with Rakuja gel on the reel."
+msgstr "Pesca en la nieve con gel de Rakuja en el carrete."
 
 #. data/road_events.json: guards_fishing: a choice (a button)
 msgid "Fish with them"
@@ -2250,6 +2358,10 @@ msgstr "¡%s dentro!"
 msgid "Found around %s"
 msgstr "Se encuentra por %s"
 
+#. data/achievements.json: four_seasons.name
+msgid "Four Seasons"
+msgstr "Cuatro Estaciones"
+
 #. data/backpack.json: bags.oilskin.about
 msgid "Four tabs: room for 16 Sanbi."
 msgstr "Cuatro pestañas: sitio para 16 Sanbi."
@@ -2313,6 +2425,10 @@ msgstr "Fuhrair"
 #. data/achievements.json: full_net.name
 msgid "Full Net"
 msgstr "Red llena"
+
+#. data/achievements.json: fully_rigged.name
+msgid "Fully Rigged"
+msgstr "Equipo Completo"
 
 #, c-format
 msgid "Gained %d energy bar."
@@ -2421,6 +2537,10 @@ msgstr "Pescar cerca"
 msgid "Go fishing: %s"
 msgstr "Ir a pescar: %s"
 
+#. data/achievements.json: open_water.about
+msgid "Go ocean fishing."
+msgstr "Sal a pescar en el océano."
+
 msgid "Go on"
 msgstr "Seguir"
 
@@ -2494,12 +2614,20 @@ msgstr "¡Buen meneo!"
 msgid "Green Circle Hotel"
 msgstr "Green Circle Hotel"
 
+#. data/achievements.json: hot_meals.about
+msgid "Grill 10 fish to a turn."
+msgstr "Asa 10 peces en su punto."
+
 #, c-format
 msgid "Grill a %s"
 msgstr "Asar: %s"
 
 msgid "Grill a fish for supper? Cooked well, Sinoi wakes with more energy. Burnt, it's lost."
 msgstr "¿Asar un pez para cenar? Bien hecho, Sinoi despierta con más energía. Quemado, se pierde."
+
+#. data/achievements.json: by_the_fire.about
+msgid "Grill a fish to a turn."
+msgstr "Asa un pez en su punto."
 
 #, c-format
 msgid "Grill a young %s"
@@ -2544,6 +2672,10 @@ msgstr "Guardias de pesca"
 msgid "G’on’—bi’e’"
 msgstr "Ven’ga’—mue’de’"
 
+#. data/achievements.json: haggler.name
+msgid "Haggler"
+msgstr "Regateador"
+
 #. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Hah! Hooked! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Hah’! Hoo’d’!"
 msgstr "¡Ja’! ¡Pi’có’!"
@@ -2558,6 +2690,10 @@ msgstr "Half Face Hotel"
 #. data/eguas.json: child.about (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Half the fare on every trip, and saddlebags: one more tab in the backpack."
 msgstr "Medio billete en cada viaje, y alforjas: una pestaña más en la mochila."
+
+#. data/achievements.json: half_the_journal.name
+msgid "Half the Journal"
+msgstr "Medio Diario"
 
 #. data/inns.json: names.Cruro.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Half-Cruro Guest Hut"
@@ -2577,6 +2713,14 @@ msgstr "Halfway Inn"
 msgid "Hand in"
 msgstr "Entregar"
 
+#. data/achievements.json: bounty_board.about
+msgid "Hand in 10 Hash bounties."
+msgstr "Entrega 10 recompensas Hash."
+
+#. data/achievements.json: clean_waters.about
+msgid "Hand in 10 junk at a Forway embassy's cleanup."
+msgstr "Entrega 10 trastos en la limpieza de una embajada de Forway."
+
 #. data/achievements.json: bounty_paid.about
 msgid "Hand in a Hash bounty at a Forway embassy."
 msgstr "Entrega una recompensa Hash en una embajada de Forway."
@@ -2590,6 +2734,10 @@ msgstr[1] "Entregar un trasto (%d en la mochila)"
 #. data/road_events.json: aldemeri_bandits: a choice (a button)
 msgid "Hand it over"
 msgstr "Dárselos"
+
+#. data/achievements.json: handmade.name
+msgid "Handmade"
+msgstr "Hecho a Mano"
 
 msgid "Hard"
 msgstr "Difícil"
@@ -2655,6 +2803,10 @@ msgstr "De noche, los peces Hash a veces pican aquí."
 #. data/fish.json: hash_galokamp.name
 msgid "Hash Galokamp"
 msgstr "Hash Galokamp"
+
+#. data/achievements.json: hash_heap.name
+msgid "Hash Heap"
+msgstr "Montón de Hash"
 
 #. data/fish.json: hash_hotasol.name
 msgid "Hash Hotasol"
@@ -2827,6 +2979,9 @@ msgstr "Caña pesada Sapphire"
 msgid "Here"
 msgstr "Aquí"
 
+msgid "Hidden achievement"
+msgstr "Logro oculto"
+
 #. data/road_events.json: walking_skin: a choice (a button)
 msgid "Hide until they pass"
 msgstr "Esconderse hasta que pasen"
@@ -2932,6 +3087,10 @@ msgstr "En casa, en %s"
 
 msgid "Hooked!"
 msgstr "¡Enganchado!"
+
+#. data/achievements.json: hot_meals.name
+msgid "Hot Meals"
+msgstr "Comidas Calientes"
 
 #. data/fish.json: hotasol.name
 msgid "Hotasol"
@@ -3128,6 +3287,10 @@ msgstr "Su carne huele a podrido y a metal. Trae un trozo y el tablón de recomp
 msgid "Its radio waves hurt far worse than a Sanbi's. The docks pay to see one gone."
 msgstr "Sus ondas de radio duelen mucho más que las de un Sanbi. Los muelles pagan por verlo desaparecer."
 
+#. data/achievements.json: every_recipe.name
+msgid "Jack of All Trades"
+msgstr "Manitas"
+
 #. data/junk.json: junk_jewelry.name (junk or treasure from the World Lore)
 msgid "Jewelry"
 msgstr "Joya"
@@ -3187,6 +3350,9 @@ msgstr "Seguir jugando"
 msgid "Keep playing as long as you like. We truly appreciate it all. Spread the word!"
 msgstr "Sigue jugando todo lo que quieras. De verdad, gracias por todo. ¡Corre la voz!"
 
+msgid "Keep playing to find out."
+msgstr "Sigue jugando para descubrirlo."
+
 msgid "Keep them all"
 msgstr "Quedármelas todas"
 
@@ -3227,6 +3393,18 @@ msgstr "Lago"
 #. data/places.json: Wingarest.water
 msgid "Lakes"
 msgstr "Lagos"
+
+#. data/achievements.json: legend_keeper.about
+msgid "Land 5 legends."
+msgstr "Saca 5 leyendas."
+
+#. data/achievements.json: every_game.about
+msgid "Land a fish with every fish game."
+msgstr "Saca un pez con cada juego de pesca."
+
+#. data/achievements.json: legend_landed.about
+msgid "Land a legend."
+msgstr "Saca una leyenda."
 
 msgid "Land games: try them"
 msgstr "Juegos en tierra: probarlos"
@@ -3278,6 +3456,14 @@ msgstr "Se queda aquí: %s"
 #. data/fish.json: topiela.lore
 msgid "Left your catch on the bank overnight? Gone. A Topiela crawled out of the swamp on its fin-legs and sank back into the mud."
 msgstr "¿Dejaste la captura en la orilla toda la noche? Desapareció. Un Topiela salió del pantano con sus patas-aleta y volvió a hundirse en el barro."
+
+#. data/achievements.json: legend_keeper.name
+msgid "Legend Keeper"
+msgstr "Guardián de Leyendas"
+
+#. data/achievements.json: legend_landed.name
+msgid "Legend Landed"
+msgstr "Leyenda Atrapada"
 
 #, c-format
 msgid "Legendary %s"
@@ -3430,6 +3616,10 @@ msgstr "bajo"
 msgid "Luchuka"
 msgstr "Luchuka"
 
+#. data/achievements.json: lucky_line.name
+msgid "Lucky Line"
+msgstr "Sedal de la Suerte"
+
 #. data/achievements.json: lukewarm_catch.name
 msgid "Lukewarm Catch"
 msgstr "Pesca tibia"
@@ -3449,6 +3639,10 @@ msgstr "Acecha en los pantanos de Sanbi, donde los Cruros recogen las mismas Pea
 msgid "Lyngame"
 msgstr "Lyngame"
 
+#. data/achievements.json: made_it.name
+msgid "Made It"
+msgstr "Lo Logró"
+
 msgid "Made it!"
 msgstr "¡Lo ha conseguido!"
 
@@ -3461,6 +3655,14 @@ msgstr "Menú principal"
 
 msgid "main road"
 msgstr "camino principal"
+
+#. data/achievements.json: prime_work.about
+msgid "Make a Prime craft."
+msgstr "Fabrica algo Excelente."
+
+#. data/achievements.json: every_recipe.about
+msgid "Make every recipe."
+msgstr "Fabrica todas las recetas."
 
 msgid "Make something out of the junk in the backpack before bed."
 msgstr "Fabrica algo con la basura de la mochila antes de dormir."
@@ -3479,6 +3681,10 @@ msgstr "Mapa y menús de día"
 
 msgid "Market"
 msgstr "Mercado"
+
+#. data/achievements.json: market_regular.name
+msgid "Market Regular"
+msgstr "Habitual del Mercado"
 
 msgid "Market: buys Hash fish, and pays extra"
 msgstr "Mercado: compra peces Hash, y paga más"
@@ -3528,6 +3734,10 @@ msgstr "Caña mediana Pearl"
 #. data/gear.json: rod_medium_sapphire.name
 msgid "Medium sapphire rod"
 msgstr "Caña mediana Sapphire"
+
+#. data/achievements.json: eventful.about
+msgid "Meet 25 encounters on the road."
+msgstr "Vive 25 encuentros en el camino."
 
 msgid "Merchant hearts"
 msgstr "Corazones de los mercaderes"
@@ -3745,6 +3955,10 @@ msgstr "Cae la noche"
 msgid "Night fishing"
 msgstr "Pesca de noche"
 
+#. data/achievements.json: night_owl.name
+msgid "Night Owl"
+msgstr "Ave Nocturna"
+
 #. data/achievements.json: night_shift.name
 msgid "Night Shift"
 msgstr "Turno de noche"
@@ -3862,6 +4076,10 @@ msgstr "Normal"
 #. data/inns.json: road.names Forway-Sanbi (a road inn's name: write it by sound, as the glossary spells names)
 msgid "North Light Inn"
 msgstr "North Light Inn"
+
+#. data/achievements.json: not_a_fish.name
+msgid "Not a Fish"
+msgstr "No Es un Pez"
 
 msgid "Not caught yet."
 msgstr "Aún sin pescar."
@@ -3993,6 +4211,10 @@ msgstr "Old Fuhrair"
 msgid "Old Hand"
 msgstr "Veterano"
 
+#. data/achievements.json: old_salt.name
+msgid "Old Salt"
+msgstr "Viejo Lobo de Mar"
+
 #. data/roundies.json: old_sigil.name
 msgid "Old sigil"
 msgstr "Sello antiguo"
@@ -4081,6 +4303,10 @@ msgstr "¡Al disco!"
 msgid "Open sea, island"
 msgstr "Mar abierto, isla"
 
+#. data/achievements.json: open_water.name
+msgid "Open Water"
+msgstr "Mar Abierto"
+
 #. data/fish.json: ormorea.name
 msgid "Ormorea"
 msgstr "Ormorea"
@@ -4142,6 +4368,18 @@ msgstr "Debes %s a Forway"
 #, c-format
 msgid "Owed: %s"
 msgstr "Debe: %s"
+
+#. data/achievements.json: top_rod.about
+msgid "Own a rod that can land a legend."
+msgstr "Ten una caña que pueda sacar una leyenda."
+
+#. data/achievements.json: fully_rigged.about
+msgid "Own a sapphire rod, reel and net."
+msgstr "Ten caña, carrete y red de Sapphire."
+
+#. data/achievements.json: a_good_tent.about
+msgid "Own the Fost-lit pavilion."
+msgstr "Ten el Pabellón con luz de fost."
 
 msgid "Pack the fish first"
 msgstr "Guarda primero los peces"
@@ -4349,6 +4587,18 @@ msgstr "Precio: %s"
 msgid "Prime"
 msgstr "Excelente"
 
+#. data/achievements.json: prime_catch.name
+msgid "Prime Catch"
+msgstr "Captura Excelente"
+
+#. data/achievements.json: prime_time.name
+msgid "Prime Time"
+msgstr "Hora Excelente"
+
+#. data/achievements.json: prime_work.name
+msgid "Prime Work"
+msgstr "Trabajo Excelente"
+
 #. data/fish.json: ptaina.name
 msgid "Ptaina"
 msgstr "Ptaina"
@@ -4363,6 +4613,10 @@ msgstr "¡Atravesarla!"
 #. data/road_events.json: bandit_leftovers: a choice (a button)
 msgid "Push on: it's a trap"
 msgstr "Seguir: es una trampa"
+
+#. data/achievements.json: sharp_senses.about
+msgid "Put 5 points into Fish sense."
+msgstr "Pon 5 puntos en Olfato de pescador."
 
 msgid "Quality"
 msgstr "Calidad"
@@ -4405,6 +4659,10 @@ msgstr "Los peces raros pican más a menudo."
 msgid "Rarer fish"
 msgstr "Peces más raros"
 
+#. data/achievements.json: a_hundred_days.about
+msgid "Reach day 100."
+msgstr "Llega al día 100."
+
 #. data/achievements.json: a_month_out.about
 msgid "Reach day 30."
 msgstr "Llega al día 30."
@@ -4417,9 +4675,17 @@ msgstr "Llega al día 7."
 msgid "Reach level 10."
 msgstr "Llega al nivel 10."
 
+#. data/achievements.json: old_salt.about
+msgid "Reach level 15."
+msgstr "Llega al nivel 15."
+
 #. data/achievements.json: seasoned.about
 msgid "Reach level 5."
 msgstr "Llega al nivel 5."
+
+#. data/achievements.json: made_it.about
+msgid "Reach the good ending."
+msgstr "Llega al buen final."
 
 msgid "Read it free"
 msgstr "Léelo gratis"
@@ -4440,6 +4706,18 @@ msgstr "Red Corner Hotel"
 #. data/fight_modes.json: reef_slide.name
 msgid "Reef Slide"
 msgstr "Deslizar en el Arrecife"
+
+#. data/achievements.json: lucky_line.about
+msgid "Reel in a treasure."
+msgstr "Saca un tesoro."
+
+#. data/achievements.json: every_treasure.about
+msgid "Reel in every kind of treasure."
+msgstr "Saca todas las clases de tesoro."
+
+#. data/achievements.json: not_a_fish.about
+msgid "Reel in junk."
+msgstr "Saca un trasto."
 
 #. data/fight_modes.json: reel_spin.name
 msgid "Reel Spin"
@@ -4486,6 +4764,10 @@ msgstr "Montar"
 
 msgid "Ride along"
 msgstr "Ir con ellos"
+
+#. data/achievements.json: saddled_up.about
+msgid "Ride an egua."
+msgstr "Monta una egua."
 
 #. data/land_games.json: ride_the_swell.name (a land game: Sinoi off the line)
 msgid "Ride the Swell"
@@ -4534,6 +4816,10 @@ msgstr "Ríos, lagos de montaña"
 
 msgid "Road events: try them"
 msgstr "Sucesos en el camino: probarlos"
+
+#. data/achievements.json: road_runner.name
+msgid "Road Runner"
+msgstr "Corredor del Camino"
 
 #. data/fish.json: dock_sanbi.aka
 msgid "Rock Sanbi"
@@ -4743,6 +5029,10 @@ msgstr "%s: no pica ninguno"
 msgid "Sabala"
 msgstr "Sabala"
 
+#. data/achievements.json: saddled_up.name
+msgid "Saddled Up"
+msgstr "Ensillado"
+
 #. data/spots.json: boats.skiff.name
 msgid "Sail skiff"
 msgstr "Esquife de vela"
@@ -4854,6 +5144,10 @@ msgstr "Partida cargada."
 msgid "Save reset."
 msgstr "Partida reiniciada."
 
+#. data/achievements.json: savings.name
+msgid "Savings"
+msgstr "Ahorros"
+
 #. data/road_events.json: saynas.text (an event on the road; kid friendly, plain words)
 msgid "Saynas play in the sand: \"Pohw-pohhhww!\" One tags along for a while."
 msgstr "Unas Saynas juegan en la arena: «¡Pohw-pohhhww!». Una lo acompaña un rato."
@@ -4880,6 +5174,10 @@ msgstr "*garabato garabato*"
 #. data/road_events.json: sea_fog.title (an event on the road; kid friendly, plain words)
 msgid "Sea fog"
 msgstr "Niebla marina"
+
+#. data/achievements.json: sea_legs.name
+msgid "Sea Legs"
+msgstr "Piernas de Marinero"
 
 #. data/places.json: Sanbi.water
 msgid "Sea, harbour"
@@ -4925,6 +5223,10 @@ msgid "Sell %d fish: %s"
 msgid_plural "Sell %d fish: %s"
 msgstr[0] "Vender %d pez: %s"
 msgstr[1] "Vender %d peces: %s"
+
+#. data/achievements.json: market_regular.about
+msgid "Sell 500 fish."
+msgstr "Vende 500 peces."
 
 #. data/achievements.json: first_sale.about
 msgid "Sell a fish at a market."
@@ -5002,12 +5304,24 @@ msgstr "Compartir"
 msgid "Shared Delta, Forkwaters and Deltamouth"
 msgstr "Shared Delta, Forkwaters y Deltamouth"
 
+#. data/achievements.json: sharp_senses.name
+msgid "Sharp Senses"
+msgstr "Sentidos Agudos"
+
 #, c-format
 msgid "Shiny %s"
 msgstr "%s brillante"
 
 msgid "Shiny fish"
 msgstr "Peces brillantes"
+
+#. data/achievements.json: shiny_scales.name
+msgid "Shiny Scales"
+msgstr "Escamas Brillantes"
+
+#. data/achievements.json: shiny_shelf.name
+msgid "Shiny Shelf"
+msgstr "Estante Brillante"
 
 msgid "Shore"
 msgstr "Orilla"
@@ -5206,8 +5520,16 @@ msgstr "Lanzado con Tirachinas"
 msgid "Slip past (Danger sense)"
 msgstr "Escabullirse (sentido del peligro)"
 
+#. data/achievements.json: slipped_past.about
+msgid "Slip past an encounter with Danger sense."
+msgstr "Esquiva un encuentro con el Sentido del peligro."
+
 msgid "Slipped"
 msgstr "Se soltó"
+
+#. data/achievements.json: slipped_past.name
+msgid "Slipped Past"
+msgstr "Se Escabulló"
 
 #, c-format
 msgid "Slips past %d encounter a trip."
@@ -5259,6 +5581,10 @@ msgstr "¡Cruzar a escondidas!"
 #. data/weather.json: weather snow
 msgid "Snow"
 msgstr "Nieve"
+
+#. data/achievements.json: snow_on_the_line.name
+msgid "Snow on the Line"
+msgstr "Nieve en el Sedal"
 
 #. data/junk.json: junk_soggy_forway_and_you.name (junk or treasure from the World Lore)
 msgid "Soggy Forway and You"
@@ -5435,6 +5761,10 @@ msgstr "Guardarlo todo: %s"
 msgid "Store balls with Forway"
 msgstr "Guardar bolas en Forway"
 
+#. data/achievements.json: savings.about
+msgid "Store balls with Forway."
+msgstr "Guarda bolas con Forway."
+
 msgid "Stored with Forway"
 msgstr "Guardado en Forway"
 
@@ -5445,6 +5775,10 @@ msgstr "Guardado en Forway: %s"
 #. data/weather.json: weather storm
 msgid "Storm"
 msgstr "Tormenta"
+
+#. data/achievements.json: storm_rider.name
+msgid "Storm Rider"
+msgstr "Jinete de Tormentas"
 
 #. data/inns.json: names.Triangle.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Storm-Proof Hotel"
@@ -6184,6 +6518,10 @@ msgstr "Le han quitado su %s."
 msgid "Took his Egua."
 msgstr "Le han quitado su Egua."
 
+#. data/achievements.json: top_rod.name
+msgid "Top Rod"
+msgstr "Caña de Primera"
+
 #. data/fish.json: topiela.name
 msgid "Topiela"
 msgstr "Topiela"
@@ -6222,6 +6560,10 @@ msgstr "Viajar"
 #. data/achievements.json: long_haul.about
 msgid "Travel 100 circles."
 msgstr "Viaja 100 círculos."
+
+#. data/achievements.json: far_and_wide.about
+msgid "Travel 500 circles."
+msgstr "Viaja 500 círculos."
 
 msgid "Travel here"
 msgstr "Viajar aquí"
@@ -6599,6 +6941,14 @@ msgstr "¡HALA’—uno’gor’do’!"
 #. data/land_games.json: scare_them_off.hint (how to play it)
 msgid "Wild beasts creep out round the camp. Tap each one before it snaps up a bite of the backpack."
 msgstr "Bestias salvajes asoman alrededor del campamento. Toca cada una antes de que le dé un mordisco a la mochila."
+
+#. data/achievements.json: road_runner.about
+msgid "Win 10 land games on the road."
+msgstr "Gana 10 juegos de tierra en el camino."
+
+#. data/achievements.json: every_escape.about
+msgid "Win every land game."
+msgstr "Gana todos los juegos de tierra."
 
 #. data/roundies.json: winga_feather.name
 msgid "Winga feather"

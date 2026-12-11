@@ -132,6 +132,10 @@ msgstr "سمكة منشار تنزلق ثم تنهك. اركب موجتها، و
 msgid "A gold ring someone lost to the water."
 msgstr "خاتم ذهبي أضاعه أحدهم في الماء."
 
+#. data/achievements.json: a_good_tent.name
+msgid "A Good Tent"
+msgstr "خيمة جيدة"
+
 #. data/fish.json: tainhamu.description
 msgid "A greedy dock mullet. Keep up with it, then shake loose whatever it swallowed."
 msgstr "بوري أرصفة شره. واكبه ثم هزّ ما ابتلعه حتى يخرج."
@@ -178,6 +182,10 @@ msgstr "سِرب ضخم"
 #. data/road_events.json: passing_school.text (an event on the road; kid friendly, plain words)
 msgid "A huge school of fish streams past the boat. Sinoi grabs his rod: time for some action!"
 msgstr "سِرب ضخم من السمك يمر بجانب القارب. يمسك سينوي صنارته: حان وقت الإثارة!"
+
+#. data/achievements.json: a_hundred_days.name
+msgid "A Hundred Days"
+msgstr "مئة يوم"
 
 msgid "A Husband Out of This World"
 msgstr "A Husband Out of This World"
@@ -662,6 +670,10 @@ msgstr "أي بيعة هنا الآن تملأ القلب التالي."
 msgid "Any sale now"
 msgstr "أي بيعة الآن"
 
+#. data/achievements.json: all_weathers.name
+msgid "Any Weather"
+msgstr "في أي طقس"
+
 msgid "Aquamarine"
 msgstr "أكوامارين"
 
@@ -845,6 +857,10 @@ msgstr "نُزُل بانيا ترافلرز"
 msgid "Barter with a Cruro"
 msgstr "مقايضة مع كرورو"
 
+#. data/achievements.json: haggler.about
+msgid "Barter with a Cruro 10 times."
+msgstr "قايض كرورو 10 مرات."
+
 msgid "Bartering"
 msgstr "المساومة"
 
@@ -958,6 +974,10 @@ msgstr "بوتوروكا"
 msgid "Bounties"
 msgstr "المكافآت"
 
+#. data/achievements.json: bounty_board.name
+msgid "Bounty Board"
+msgstr "لوحة المكافآت"
+
 #. data/achievements.json: bounty_paid.name
 msgid "Bounty Paid"
 msgstr "مكافأة مقبوضة"
@@ -1036,6 +1056,10 @@ msgstr "نهارًا"
 msgid "by the campfire"
 msgstr "بجانب نار المخيّم"
 
+#. data/achievements.json: by_the_fire.name
+msgid "By the Fire"
+msgstr "بجانب النار"
+
 msgid "By the fire"
 msgstr "بجانب النار"
 
@@ -1088,9 +1112,29 @@ msgstr "بيت ضيافة كاسل مود"
 msgid "Catch 10 Hash fish."
 msgstr "اصطد 10 أسماك هاش."
 
+#. data/achievements.json: shiny_shelf.about
+msgid "Catch 10 shiny fish."
+msgstr "اصطد 10 أسماك لامعة."
+
+#. data/achievements.json: prime_time.about
+msgid "Catch 25 Prime fish."
+msgstr "اصطد 25 سمكة فاخرة."
+
+#. data/achievements.json: half_the_journal.about
+msgid "Catch 30 kinds of fish."
+msgstr "اصطد 30 نوعًا من السمك."
+
+#. data/achievements.json: night_owl.about
+msgid "Catch 50 fish at night."
+msgstr "اصطد 50 سمكة في الليل."
+
 #. data/achievements.json: full_net.about
 msgid "Catch 50 fish."
 msgstr "اصطد 50 سمكة."
+
+#. data/achievements.json: hash_heap.about
+msgid "Catch 50 Hash fish."
+msgstr "اصطد 50 سمكة هاش."
 
 #. data/achievements.json: old_hand.about
 msgid "Catch 500 fish."
@@ -1104,13 +1148,37 @@ msgstr "اصطد فيهي."
 msgid "Catch a fish at night."
 msgstr "اصطد سمكة في الليل."
 
+#. data/achievements.json: storm_rider.about
+msgid "Catch a fish in a storm."
+msgstr "اصطد سمكة في عاصفة."
+
+#. data/achievements.json: four_seasons.about
+msgid "Catch a fish in Asa, Paulin, Moacir and Adrian."
+msgstr "اصطد سمكة في أسا وباولين وموآسير وأدريان."
+
+#. data/achievements.json: all_weathers.about
+msgid "Catch a fish in every kind of weather."
+msgstr "اصطد سمكة في كل أنواع الطقس."
+
+#. data/achievements.json: snow_on_the_line.about
+msgid "Catch a fish in the snow."
+msgstr "اصطد سمكة في الثلج."
+
 #. data/achievements.json: hash_hunter.about
 msgid "Catch a Hash fish."
 msgstr "اصطد سمكة هاش."
 
+#. data/achievements.json: prime_catch.about
+msgid "Catch a Prime fish."
+msgstr "اصطد سمكة فاخرة."
+
 #. data/achievements.json: namesake.about
 msgid "Catch a Sanbi."
 msgstr "اصطد سانبي."
+
+#. data/achievements.json: shiny_scales.about
+msgid "Catch a shiny fish in Fost Run."
+msgstr "اصطد سمكة لامعة في فوست ران."
 
 #. data/achievements.json: every_fin.about
 msgid "Catch every kind of fish."
@@ -1186,6 +1254,10 @@ msgstr "تصادم!"
 msgid "Clean up the waters"
 msgstr "نظّف المياه"
 
+#. data/achievements.json: clean_waters.name
+msgid "Clean Waters"
+msgstr "مياه نظيفة"
+
 #. data/weather.json: weather clear
 msgid "Clear"
 msgstr "صحو"
@@ -1228,6 +1300,10 @@ msgstr "ساحل"
 #. data/roundies.json: cocona_shell.name
 msgid "Cocona shell"
 msgstr "قشرة كوكونا"
+
+#. data/achievements.json: cold_hands.name
+msgid "Cold Hands"
+msgstr "أيدٍ باردة"
 
 #, c-format
 msgid "Collect it: %s"
@@ -1290,6 +1366,10 @@ msgstr "لعبة الصنع: %s"
 msgid "Craft something"
 msgstr "اصنع شيئًا"
 
+#. data/achievements.json: handmade.about
+msgid "Craft something."
+msgstr "اصنع شيئًا."
+
 msgid "CRANK IT!"
 msgstr "لِفّ بقوة!"
 
@@ -1309,6 +1389,10 @@ msgstr "متلهّف"
 #. data/road_events.json: crocus.title (an event on the road; kid friendly, plain words)
 msgid "Crocus in the reeds"
 msgstr "كروكوس بين القصب"
+
+#. data/achievements.json: sea_legs.about
+msgid "Cross the sea on a boat."
+msgstr "اعبر البحر على قارب."
 
 #. data/places.json: Cruro.name
 msgid "Cruro"
@@ -2025,6 +2109,10 @@ msgstr "إندلس فوغ"
 msgid "Energy"
 msgstr "الطاقة"
 
+#. data/achievements.json: eventful.name
+msgid "Eventful"
+msgstr "حافل بالأحداث"
+
 #. data/gear.json: tackle_gilded_hook.about
 msgid "Every catch is worth 20% more."
 msgstr "كل صيدة تساوي 20% أكثر."
@@ -2032,6 +2120,10 @@ msgstr "كل صيدة تساوي 20% أكثر."
 #. data/fish.json: botoruka.lore
 msgid "Every Deltacross party has a story about a charming stranger who left before dawn. The locals blame the Botoruka."
 msgstr "في كل حفلة في دلتاكروس قصة عن غريب ساحر رحل قبل الفجر. السكان يلومون بوتوروكا."
+
+#. data/achievements.json: every_escape.name
+msgid "Every Escape"
+msgstr "كل هروب"
 
 #. data/achievements.json: every_fin.name
 msgid "Every Fin"
@@ -2056,6 +2148,14 @@ msgstr "كل بيرل من السمك يبيعه سينوي هنا يكسبه ص
 #. data/achievements.json: every_port.name
 msgid "Every Port"
 msgstr "كل ميناء"
+
+#. data/achievements.json: every_treasure.name
+msgid "Every Treasure"
+msgstr "كل كنز"
+
+#. data/achievements.json: every_game.name
+msgid "Every Trick"
+msgstr "كل الحيل"
 
 #. data/fish.json: piratu.lore
 msgid "Every twenty minutes, all over the Cruro swamps: hrrrk. That's the Piratu coming up for air. Bring a saw."
@@ -2112,6 +2212,10 @@ msgstr "حانة فولينغ روك"
 #. data/places.json: Waterfall.water
 msgid "Falls, river"
 msgstr "شلالات، نهر"
+
+#. data/achievements.json: far_and_wide.name
+msgid "Far and Wide"
+msgstr "في كل مكان"
 
 #. data/fish.json: magatum.description
 msgid "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Follow its wake, survive its runs, then match its tail beat."
@@ -2225,6 +2329,10 @@ msgstr "حاسة الصيد: %s في %s."
 
 msgid "Fish test"
 msgstr "اختبار الأسماك"
+
+#. data/achievements.json: cold_hands.about
+msgid "Fish the snow with Rakuja gel on the reel."
+msgstr "اصطد في الثلج وهلام راكوجا على البكرة."
 
 #. data/road_events.json: guards_fishing: a choice (a button)
 msgid "Fish with them"
@@ -2386,6 +2494,10 @@ msgstr "وُجد فيها %s!"
 msgid "Found around %s"
 msgstr "يوجد حول %s"
 
+#. data/achievements.json: four_seasons.name
+msgid "Four Seasons"
+msgstr "الفصول الأربعة"
+
 #. data/backpack.json: bags.oilskin.about
 msgid "Four tabs: room for 16 Sanbi."
 msgstr "أربعة تبويبات: متسع لـ16 سمكة سانبي."
@@ -2449,6 +2561,10 @@ msgstr "فورير"
 #. data/achievements.json: full_net.name
 msgid "Full Net"
 msgstr "شبكة ممتلئة"
+
+#. data/achievements.json: fully_rigged.name
+msgid "Fully Rigged"
+msgstr "عدّة كاملة"
 
 #, c-format
 msgid "Gained %d energy bar."
@@ -2561,6 +2677,10 @@ msgstr "اذهب للصيد قريبًا"
 msgid "Go fishing: %s"
 msgstr "اذهب للصيد: %s"
 
+#. data/achievements.json: open_water.about
+msgid "Go ocean fishing."
+msgstr "اذهب للصيد في المحيط."
+
 msgid "Go on"
 msgstr "تابع"
 
@@ -2634,12 +2754,20 @@ msgstr "هزّ رائع!"
 msgid "Green Circle Hotel"
 msgstr "فندق غرين سيركل"
 
+#. data/achievements.json: hot_meals.about
+msgid "Grill 10 fish to a turn."
+msgstr "اشوِ 10 أسماك على أكمل وجه."
+
 #, c-format
 msgid "Grill a %s"
 msgstr "اشوِ %s"
 
 msgid "Grill a fish for supper? Cooked well, Sinoi wakes with more energy. Burnt, it's lost."
 msgstr "تشوي سمكة للعشاء؟ إن نضجت جيدًا يستيقظ سينوي بطاقة أكبر. وإن احترقت، ضاعت."
+
+#. data/achievements.json: by_the_fire.about
+msgid "Grill a fish to a turn."
+msgstr "اشوِ سمكة على أكمل وجه."
 
 #, c-format
 msgid "Grill a young %s"
@@ -2692,6 +2820,10 @@ msgstr "حرّاس يصطادون"
 msgid "G’on’—bi’e’"
 msgstr "يلّ’—عُض’"
 
+#. data/achievements.json: haggler.name
+msgid "Haggler"
+msgstr "مساوم"
+
 #. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Hah! Hooked! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Hah’! Hoo’d’!"
 msgstr "ها’! علِق’!"
@@ -2706,6 +2838,10 @@ msgstr "فندق هاف فيس"
 #. data/eguas.json: child.about (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Half the fare on every trip, and saddlebags: one more tab in the backpack."
 msgstr "نصف الأجرة في كل رحلة، وخُرج: تبويب إضافي في الحقيبة."
+
+#. data/achievements.json: half_the_journal.name
+msgid "Half the Journal"
+msgstr "نصف الدفتر"
 
 #. data/inns.json: names.Cruro.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Half-Cruro Guest Hut"
@@ -2725,6 +2861,14 @@ msgstr "نُزُل هافواي"
 msgid "Hand in"
 msgstr "سلّم"
 
+#. data/achievements.json: bounty_board.about
+msgid "Hand in 10 Hash bounties."
+msgstr "سلّم 10 مكافآت هاش."
+
+#. data/achievements.json: clean_waters.about
+msgid "Hand in 10 junk at a Forway embassy's cleanup."
+msgstr "سلّم 10 قطع خردة في حملة تنظيف سفارة فورواي."
+
 #. data/achievements.json: bounty_paid.about
 msgid "Hand in a Hash bounty at a Forway embassy."
 msgstr "سلّم مكافأة هاش في سفارة فورواي."
@@ -2742,6 +2886,10 @@ msgstr[5] "سلّم قطعة خردة (%d في الحقيبة)"
 #. data/road_events.json: aldemeri_bandits: a choice (a button)
 msgid "Hand it over"
 msgstr "سلّمها"
+
+#. data/achievements.json: handmade.name
+msgid "Handmade"
+msgstr "صنع يدوي"
 
 msgid "Hard"
 msgstr "صعب"
@@ -2807,6 +2955,10 @@ msgstr "في الليل، تعضّ أسماك الهاش هنا أحيانًا."
 #. data/fish.json: hash_galokamp.name
 msgid "Hash Galokamp"
 msgstr "هاش غالوكامب"
+
+#. data/achievements.json: hash_heap.name
+msgid "Hash Heap"
+msgstr "كومة هاش"
 
 #. data/fish.json: hash_hotasol.name
 msgid "Hash Hotasol"
@@ -2991,6 +3143,9 @@ msgstr "صنارة سافاير ثقيلة"
 msgid "Here"
 msgstr "هنا"
 
+msgid "Hidden achievement"
+msgstr "إنجاز مخفي"
+
 #. data/road_events.json: walking_skin: a choice (a button)
 msgid "Hide until they pass"
 msgstr "اختبئ حتى تمرّ"
@@ -3096,6 +3251,10 @@ msgstr "البيت في %s"
 
 msgid "Hooked!"
 msgstr "علِقت!"
+
+#. data/achievements.json: hot_meals.name
+msgid "Hot Meals"
+msgstr "وجبات ساخنة"
 
 #. data/fish.json: hotasol.name
 msgid "Hotasol"
@@ -3296,6 +3455,10 @@ msgstr "لحمها رائحته عفنة ومعدنية. أحضر قطعة من�
 msgid "Its radio waves hurt far worse than a Sanbi's. The docks pay to see one gone."
 msgstr "موجاتها اللاسلكية تؤذي أكثر بكثير من موجات السانبي. الأرصفة تدفع لترى زوالها."
 
+#. data/achievements.json: every_recipe.name
+msgid "Jack of All Trades"
+msgstr "صاحب كل الحرف"
+
 #. data/junk.json: junk_jewelry.name (junk or treasure from the World Lore)
 msgid "Jewelry"
 msgstr "حُليّ"
@@ -3355,6 +3518,9 @@ msgstr "واصل اللعب"
 msgid "Keep playing as long as you like. We truly appreciate it all. Spread the word!"
 msgstr "واصل اللعب كما تشاء. نقدّر كل شيء حقًا. انشر الخبر!"
 
+msgid "Keep playing to find out."
+msgstr "تابع اللعب لتعرف."
+
 msgid "Keep them all"
 msgstr "احتفظ بها كلها"
 
@@ -3395,6 +3561,18 @@ msgstr "بحيرة"
 #. data/places.json: Wingarest.water
 msgid "Lakes"
 msgstr "بحيرات"
+
+#. data/achievements.json: legend_keeper.about
+msgid "Land 5 legends."
+msgstr "اصطد 5 أساطير."
+
+#. data/achievements.json: every_game.about
+msgid "Land a fish with every fish game."
+msgstr "اصطد سمكة بكل لعبة صيد."
+
+#. data/achievements.json: legend_landed.about
+msgid "Land a legend."
+msgstr "اصطد أسطورة."
 
 msgid "Land games: try them"
 msgstr "ألعاب البر: جرّبها"
@@ -3446,6 +3624,14 @@ msgstr "تُرك هنا: %s"
 #. data/fish.json: topiela.lore
 msgid "Left your catch on the bank overnight? Gone. A Topiela crawled out of the swamp on its fin-legs and sank back into the mud."
 msgstr "تركت صيدك على الضفة طوال الليل؟ اختفى. زحفت توبييلا من المستنقع على أرجل زعانفها ثم غاصت في الطين."
+
+#. data/achievements.json: legend_keeper.name
+msgid "Legend Keeper"
+msgstr "حارس الأساطير"
+
+#. data/achievements.json: legend_landed.name
+msgid "Legend Landed"
+msgstr "أسطورة في الشبكة"
 
 #, c-format
 msgid "Legendary %s"
@@ -3606,6 +3792,10 @@ msgstr "منخفض"
 msgid "Luchuka"
 msgstr "لوتشوكا"
 
+#. data/achievements.json: lucky_line.name
+msgid "Lucky Line"
+msgstr "خيط محظوظ"
+
 #. data/achievements.json: lukewarm_catch.name
 msgid "Lukewarm Catch"
 msgstr "صيد فاتر"
@@ -3625,6 +3815,10 @@ msgstr "تكمن في مستنقعات سانبي، حيث يحصد الكرور
 msgid "Lyngame"
 msgstr "لينغامي"
 
+#. data/achievements.json: made_it.name
+msgid "Made It"
+msgstr "نجح"
+
 msgid "Made it!"
 msgstr "نجح!"
 
@@ -3637,6 +3831,14 @@ msgstr "القائمة الرئيسية"
 
 msgid "main road"
 msgstr "طريق رئيسي"
+
+#. data/achievements.json: prime_work.about
+msgid "Make a Prime craft."
+msgstr "اصنع صنعة فاخرة."
+
+#. data/achievements.json: every_recipe.about
+msgid "Make every recipe."
+msgstr "اصنع كل الوصفات."
 
 msgid "Make something out of the junk in the backpack before bed."
 msgstr "اصنع شيئًا من الخردة في حقيبة الظهر قبل النوم."
@@ -3655,6 +3857,10 @@ msgstr "الخريطة والقوائم نهارًا"
 
 msgid "Market"
 msgstr "السوق"
+
+#. data/achievements.json: market_regular.name
+msgid "Market Regular"
+msgstr "زبون السوق الدائم"
 
 msgid "Market: buys Hash fish, and pays extra"
 msgstr "السوق: يشتري أسماك الهاش، ويدفع زيادة"
@@ -3704,6 +3910,10 @@ msgstr "صنارة بيرل متوسطة"
 #. data/gear.json: rod_medium_sapphire.name
 msgid "Medium sapphire rod"
 msgstr "صنارة سافاير متوسطة"
+
+#. data/achievements.json: eventful.about
+msgid "Meet 25 encounters on the road."
+msgstr "صادف 25 حدثًا على الطريق."
 
 msgid "Merchant hearts"
 msgstr "قلوب التجار"
@@ -3921,6 +4131,10 @@ msgstr "حلّ الليل"
 msgid "Night fishing"
 msgstr "الصيد ليلًا"
 
+#. data/achievements.json: night_owl.name
+msgid "Night Owl"
+msgstr "بومة الليل"
+
 #. data/achievements.json: night_shift.name
 msgid "Night Shift"
 msgstr "نوبة ليلية"
@@ -4038,6 +4252,10 @@ msgstr "عادية"
 #. data/inns.json: road.names Forway-Sanbi (a road inn's name: write it by sound, as the glossary spells names)
 msgid "North Light Inn"
 msgstr "نُزُل نورث لايت"
+
+#. data/achievements.json: not_a_fish.name
+msgid "Not a Fish"
+msgstr "ليست سمكة"
 
 msgid "Not caught yet."
 msgstr "لم تُصطد بعد."
@@ -4173,6 +4391,10 @@ msgstr "أولد فورير"
 msgid "Old Hand"
 msgstr "خبير قديم"
 
+#. data/achievements.json: old_salt.name
+msgid "Old Salt"
+msgstr "بحّار عتيق"
+
 #. data/roundies.json: old_sigil.name
 msgid "Old sigil"
 msgstr "خَتم قديم"
@@ -4265,6 +4487,10 @@ msgstr "إلى القرص!"
 msgid "Open sea, island"
 msgstr "بحر مفتوح، جزيرة"
 
+#. data/achievements.json: open_water.name
+msgid "Open Water"
+msgstr "المياه المفتوحة"
+
 #. data/fish.json: ormorea.name
 msgid "Ormorea"
 msgstr "أورموريا"
@@ -4326,6 +4552,18 @@ msgstr "عليك لفورواي %s"
 #, c-format
 msgid "Owed: %s"
 msgstr "الدين: %s"
+
+#. data/achievements.json: top_rod.about
+msgid "Own a rod that can land a legend."
+msgstr "امتلك صنارة تصطاد أسطورة."
+
+#. data/achievements.json: fully_rigged.about
+msgid "Own a sapphire rod, reel and net."
+msgstr "امتلك صنارة وبكرة وشبكة من السافاير."
+
+#. data/achievements.json: a_good_tent.about
+msgid "Own the Fost-lit pavilion."
+msgstr "امتلك سرادق بمصابيح فوست."
 
 msgid "Pack the fish first"
 msgstr "ضع السمك في الحقيبة أولًا"
@@ -4537,6 +4775,18 @@ msgstr "السعر: %s"
 msgid "Prime"
 msgstr "فاخرة"
 
+#. data/achievements.json: prime_catch.name
+msgid "Prime Catch"
+msgstr "صيد فاخر"
+
+#. data/achievements.json: prime_time.name
+msgid "Prime Time"
+msgstr "وقت الفخامة"
+
+#. data/achievements.json: prime_work.name
+msgid "Prime Work"
+msgstr "عمل فاخر"
+
 #. data/fish.json: ptaina.name
 msgid "Ptaina"
 msgstr "بتاينا"
@@ -4551,6 +4801,10 @@ msgstr "اخترقها!"
 #. data/road_events.json: bandit_leftovers: a choice (a button)
 msgid "Push on: it's a trap"
 msgstr "تابِع: إنه فخ"
+
+#. data/achievements.json: sharp_senses.about
+msgid "Put 5 points into Fish sense."
+msgstr "ضع 5 نقاط في حاسة الصيد."
 
 msgid "Quality"
 msgstr "الجودة"
@@ -4593,6 +4847,10 @@ msgstr "الأسماك النادرة تعلق أكثر."
 msgid "Rarer fish"
 msgstr "سمك أندر"
 
+#. data/achievements.json: a_hundred_days.about
+msgid "Reach day 100."
+msgstr "بلّغ اليوم 100."
+
 #. data/achievements.json: a_month_out.about
 msgid "Reach day 30."
 msgstr "بلّغ اليوم 30."
@@ -4605,9 +4863,17 @@ msgstr "بلّغ اليوم 7."
 msgid "Reach level 10."
 msgstr "بلّغ المستوى 10."
 
+#. data/achievements.json: old_salt.about
+msgid "Reach level 15."
+msgstr "بلّغ المستوى 15."
+
 #. data/achievements.json: seasoned.about
 msgid "Reach level 5."
 msgstr "بلّغ المستوى 5."
+
+#. data/achievements.json: made_it.about
+msgid "Reach the good ending."
+msgstr "بلّغ النهاية السعيدة."
 
 msgid "Read it free"
 msgstr "اقرأها مجانًا"
@@ -4628,6 +4894,18 @@ msgstr "فندق ريد كورنر"
 #. data/fight_modes.json: reef_slide.name
 msgid "Reef Slide"
 msgstr "انزلاق الشعاب"
+
+#. data/achievements.json: lucky_line.about
+msgid "Reel in a treasure."
+msgstr "اسحب كنزًا."
+
+#. data/achievements.json: every_treasure.about
+msgid "Reel in every kind of treasure."
+msgstr "اسحب كل أنواع الكنوز."
+
+#. data/achievements.json: not_a_fish.about
+msgid "Reel in junk."
+msgstr "اسحب خردة."
 
 #. data/fight_modes.json: reel_spin.name
 msgid "Reel Spin"
@@ -4674,6 +4952,10 @@ msgstr "ركوبًا"
 
 msgid "Ride along"
 msgstr "اركب معهم"
+
+#. data/achievements.json: saddled_up.about
+msgid "Ride an egua."
+msgstr "اركب إيغوا."
 
 #. data/land_games.json: ride_the_swell.name (a land game: Sinoi off the line)
 msgid "Ride the Swell"
@@ -4722,6 +5004,10 @@ msgstr "أنهار، بحيرات جبلية"
 
 msgid "Road events: try them"
 msgstr "أحداث الطريق: جرّبها"
+
+#. data/achievements.json: road_runner.name
+msgid "Road Runner"
+msgstr "عدّاء الطريق"
 
 #. data/fish.json: dock_sanbi.aka
 msgid "Rock Sanbi"
@@ -4931,6 +5217,10 @@ msgstr "%s: لا تعض"
 msgid "Sabala"
 msgstr "سابالا"
 
+#. data/achievements.json: saddled_up.name
+msgid "Saddled Up"
+msgstr "أسرِج"
+
 #. data/spots.json: boats.skiff.name
 msgid "Sail skiff"
 msgstr "زورق شراعي"
@@ -5042,6 +5332,10 @@ msgstr "تم تحميل الحفظ."
 msgid "Save reset."
 msgstr "تمت إعادة ضبط الحفظ."
 
+#. data/achievements.json: savings.name
+msgid "Savings"
+msgstr "مدخرات"
+
 #. data/road_events.json: saynas.text (an event on the road; kid friendly, plain words)
 msgid "Saynas play in the sand: \"Pohw-pohhhww!\" One tags along for a while."
 msgstr "الساينا تلعب في الرمل: «بوو-بووووو!» واحدة ترافقه لبعض الوقت."
@@ -5068,6 +5362,10 @@ msgstr "*خربشة خربشة*"
 #. data/road_events.json: sea_fog.title (an event on the road; kid friendly, plain words)
 msgid "Sea fog"
 msgstr "ضباب البحر"
+
+#. data/achievements.json: sea_legs.name
+msgid "Sea Legs"
+msgstr "أقدام بحّار"
 
 #. data/places.json: Sanbi.water
 msgid "Sea, harbour"
@@ -5125,6 +5423,10 @@ msgstr[2] "بِع سمكتين (%d): %s"
 msgstr[3] "بِع %d أسماك: %s"
 msgstr[4] "بِع %d سمكة: %s"
 msgstr[5] "بِع %d سمكة: %s"
+
+#. data/achievements.json: market_regular.about
+msgid "Sell 500 fish."
+msgstr "بِع 500 سمكة."
 
 #. data/achievements.json: first_sale.about
 msgid "Sell a fish at a market."
@@ -5202,12 +5504,24 @@ msgstr "شارك"
 msgid "Shared Delta, Forkwaters and Deltamouth"
 msgstr "شيرد دلتا وفوركووترز ودلتاماوث"
 
+#. data/achievements.json: sharp_senses.name
+msgid "Sharp Senses"
+msgstr "حواس حادة"
+
 #, c-format
 msgid "Shiny %s"
 msgstr "%s لامعة"
 
 msgid "Shiny fish"
 msgstr "سمك لامع"
+
+#. data/achievements.json: shiny_scales.name
+msgid "Shiny Scales"
+msgstr "قشور لامعة"
+
+#. data/achievements.json: shiny_shelf.name
+msgid "Shiny Shelf"
+msgstr "رف لامع"
 
 msgid "Shore"
 msgstr "الشاطئ"
@@ -5414,8 +5728,16 @@ msgstr "رمية المقلاع"
 msgid "Slip past (Danger sense)"
 msgstr "تسلّل واعبُر (حاسة الخطر)"
 
+#. data/achievements.json: slipped_past.about
+msgid "Slip past an encounter with Danger sense."
+msgstr "تسلّل متجاوزًا حدثًا بحاسة الخطر."
+
 msgid "Slipped"
 msgstr "انزلقت"
+
+#. data/achievements.json: slipped_past.name
+msgid "Slipped Past"
+msgstr "تسلّل"
 
 #, c-format
 msgid "Slips past %d encounter a trip."
@@ -5471,6 +5793,10 @@ msgstr "تسلّل عبر!"
 #. data/weather.json: weather snow
 msgid "Snow"
 msgstr "ثلج"
+
+#. data/achievements.json: snow_on_the_line.name
+msgid "Snow on the Line"
+msgstr "ثلج على الخيط"
 
 #. data/junk.json: junk_soggy_forway_and_you.name (junk or treasure from the World Lore)
 msgid "Soggy Forway and You"
@@ -5647,6 +5973,10 @@ msgstr "أودِع الكل: %s"
 msgid "Store balls with Forway"
 msgstr "أودِع الكرات لدى فورواي"
 
+#. data/achievements.json: savings.about
+msgid "Store balls with Forway."
+msgstr "أودِع كرات لدى فورواي."
+
 msgid "Stored with Forway"
 msgstr "المودَع لدى فورواي"
 
@@ -5657,6 +5987,10 @@ msgstr "المودَع لدى فورواي: %s"
 #. data/weather.json: weather storm
 msgid "Storm"
 msgstr "عاصفة"
+
+#. data/achievements.json: storm_rider.name
+msgid "Storm Rider"
+msgstr "راكب العاصفة"
 
 #. data/inns.json: names.Triangle.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Storm-Proof Hotel"
@@ -6400,6 +6734,10 @@ msgstr "أُخذ منه %s."
 msgid "Took his Egua."
 msgstr "أُخذت منه الإيغوا."
 
+#. data/achievements.json: top_rod.name
+msgid "Top Rod"
+msgstr "أفضل صنارة"
+
 #. data/fish.json: topiela.name
 msgid "Topiela"
 msgstr "توبييلا"
@@ -6438,6 +6776,10 @@ msgstr "سافر"
 #. data/achievements.json: long_haul.about
 msgid "Travel 100 circles."
 msgstr "سافر 100 دائرة."
+
+#. data/achievements.json: far_and_wide.about
+msgid "Travel 500 circles."
+msgstr "سافر 500 دائرة."
 
 msgid "Travel here"
 msgstr "سافر إلى هنا"
@@ -6819,6 +7161,14 @@ msgstr "ووه’—كبيرة’!"
 #. data/land_games.json: scare_them_off.hint (how to play it)
 msgid "Wild beasts creep out round the camp. Tap each one before it snaps up a bite of the backpack."
 msgstr "وحوش برية تتسلل حول المخيّم. انقر على كل واحد قبل أن ينهش من حقيبة الظهر."
+
+#. data/achievements.json: road_runner.about
+msgid "Win 10 land games on the road."
+msgstr "اربح 10 ألعاب برية على الطريق."
+
+#. data/achievements.json: every_escape.about
+msgid "Win every land game."
+msgstr "اربح كل الألعاب البرية."
 
 #. data/roundies.json: winga_feather.name
 msgid "Winga feather"

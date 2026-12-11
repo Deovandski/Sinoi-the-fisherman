@@ -132,6 +132,10 @@ msgstr "ปลาฉนากร่อนที่หมดแรง โต้�
 msgid "A gold ring someone lost to the water."
 msgstr "แหวนทองที่ใครทำหล่นน้ำ"
 
+#. data/achievements.json: a_good_tent.name
+msgid "A Good Tent"
+msgstr "เต็นท์ดีๆ"
+
 #. data/fish.json: tainhamu.description
 msgid "A greedy dock mullet. Keep up with it, then shake loose whatever it swallowed."
 msgstr "ปลากระบอกท่าเรือตะกละ ตามมันให้ทัน แล้วเขย่าสิ่งที่มันกลืนออกมา"
@@ -178,6 +182,10 @@ msgstr "ฝูงใหญ่"
 #. data/road_events.json: passing_school.text (an event on the road; kid friendly, plain words)
 msgid "A huge school of fish streams past the boat. Sinoi grabs his rod: time for some action!"
 msgstr "ฝูงปลาขนาดใหญ่ว่ายผ่านข้างเรือ ซิโนยคว้าคันเบ็ด ได้เวลาลุยแล้ว!"
+
+#. data/achievements.json: a_hundred_days.name
+msgid "A Hundred Days"
+msgstr "ร้อยวัน"
 
 msgid "A Husband Out of This World"
 msgstr "A Husband Out of This World"
@@ -647,6 +655,10 @@ msgstr "ตอนนี้ขายอะไรที่นี่ก็เติ
 msgid "Any sale now"
 msgstr "ขายอะไรก็เต็ม"
 
+#. data/achievements.json: all_weathers.name
+msgid "Any Weather"
+msgstr "ทุกสภาพอากาศ"
+
 msgid "Aquamarine"
 msgstr "อความารีน"
 
@@ -820,6 +832,10 @@ msgstr "โรงเตี๊ยมบันเนียทราเวลเล
 msgid "Barter with a Cruro"
 msgstr "แลกของกับครูโร"
 
+#. data/achievements.json: haggler.about
+msgid "Barter with a Cruro 10 times."
+msgstr "แลกของกับครูโร 10 ครั้ง"
+
 msgid "Bartering"
 msgstr "การต่อรอง"
 
@@ -933,6 +949,10 @@ msgstr "โบโทรูกา"
 msgid "Bounties"
 msgstr "ค่าหัว"
 
+#. data/achievements.json: bounty_board.name
+msgid "Bounty Board"
+msgstr "กระดานค่าหัว"
+
 #. data/achievements.json: bounty_paid.name
 msgid "Bounty Paid"
 msgstr "รับค่าหัว"
@@ -1011,6 +1031,10 @@ msgstr "ตอนกลางวัน"
 msgid "by the campfire"
 msgstr "ข้างกองไฟ"
 
+#. data/achievements.json: by_the_fire.name
+msgid "By the Fire"
+msgstr "ข้างกองไฟ"
+
 msgid "By the fire"
 msgstr "ข้างกองไฟ"
 
@@ -1063,9 +1087,29 @@ msgstr "โฮสเทลคาสเซิลมูด"
 msgid "Catch 10 Hash fish."
 msgstr "จับปลาแฮช 10 ตัว"
 
+#. data/achievements.json: shiny_shelf.about
+msgid "Catch 10 shiny fish."
+msgstr "จับปลาแวววาว 10 ตัว"
+
+#. data/achievements.json: prime_time.about
+msgid "Catch 25 Prime fish."
+msgstr "จับปลาชั้นยอด 25 ตัว"
+
+#. data/achievements.json: half_the_journal.about
+msgid "Catch 30 kinds of fish."
+msgstr "จับปลา 30 ชนิด"
+
+#. data/achievements.json: night_owl.about
+msgid "Catch 50 fish at night."
+msgstr "จับปลาตอนกลางคืน 50 ตัว"
+
 #. data/achievements.json: full_net.about
 msgid "Catch 50 fish."
 msgstr "จับปลา 50 ตัว"
+
+#. data/achievements.json: hash_heap.about
+msgid "Catch 50 Hash fish."
+msgstr "จับปลาแฮช 50 ตัว"
 
 #. data/achievements.json: old_hand.about
 msgid "Catch 500 fish."
@@ -1079,13 +1123,37 @@ msgstr "จับฟีฮี"
 msgid "Catch a fish at night."
 msgstr "จับปลาตอนกลางคืน"
 
+#. data/achievements.json: storm_rider.about
+msgid "Catch a fish in a storm."
+msgstr "จับปลาในพายุ"
+
+#. data/achievements.json: four_seasons.about
+msgid "Catch a fish in Asa, Paulin, Moacir and Adrian."
+msgstr "จับปลาในเดือนอาซา เปาลิน โมอาซีร์ และเอเดรียน"
+
+#. data/achievements.json: all_weathers.about
+msgid "Catch a fish in every kind of weather."
+msgstr "จับปลาให้ครบทุกสภาพอากาศ"
+
+#. data/achievements.json: snow_on_the_line.about
+msgid "Catch a fish in the snow."
+msgstr "จับปลาในหิมะ"
+
 #. data/achievements.json: hash_hunter.about
 msgid "Catch a Hash fish."
 msgstr "จับปลาแฮช"
 
+#. data/achievements.json: prime_catch.about
+msgid "Catch a Prime fish."
+msgstr "จับปลาชั้นยอด"
+
 #. data/achievements.json: namesake.about
 msgid "Catch a Sanbi."
 msgstr "จับซันบี"
+
+#. data/achievements.json: shiny_scales.about
+msgid "Catch a shiny fish in Fost Run."
+msgstr "จับปลาแวววาวที่ฟอสต์รัน"
 
 #. data/achievements.json: every_fin.about
 msgid "Catch every kind of fish."
@@ -1161,6 +1229,10 @@ msgstr "ชนกัน!"
 msgid "Clean up the waters"
 msgstr "ช่วยทำความสะอาดน่านน้ำ"
 
+#. data/achievements.json: clean_waters.name
+msgid "Clean Waters"
+msgstr "น้ำใส"
+
 #. data/weather.json: weather clear
 msgid "Clear"
 msgstr "แจ่มใส"
@@ -1203,6 +1275,10 @@ msgstr "ชายฝั่ง"
 #. data/roundies.json: cocona_shell.name
 msgid "Cocona shell"
 msgstr "เปลือกโคโคนา"
+
+#. data/achievements.json: cold_hands.name
+msgid "Cold Hands"
+msgstr "มือเย็นเฉียบ"
 
 #, c-format
 msgid "Collect it: %s"
@@ -1265,6 +1341,10 @@ msgstr "เกมประดิษฐ์: %s"
 msgid "Craft something"
 msgstr "ประดิษฐ์อะไรสักอย่าง"
 
+#. data/achievements.json: handmade.about
+msgid "Craft something."
+msgstr "ประดิษฐ์อะไรสักอย่าง"
+
 msgid "CRANK IT!"
 msgstr "หมุนเลย!"
 
@@ -1284,6 +1364,10 @@ msgstr "อยาก"
 #. data/road_events.json: crocus.title (an event on the road; kid friendly, plain words)
 msgid "Crocus in the reeds"
 msgstr "โครคัสในพงอ้อ"
+
+#. data/achievements.json: sea_legs.about
+msgid "Cross the sea on a boat."
+msgstr "ข้ามทะเลด้วยเรือ"
 
 #. data/places.json: Cruro.name
 msgid "Cruro"
@@ -1860,6 +1944,10 @@ msgstr "เอนด์เลสฟอก"
 msgid "Energy"
 msgstr "พลัง"
 
+#. data/achievements.json: eventful.name
+msgid "Eventful"
+msgstr "เหตุการณ์มากมาย"
+
 #. data/gear.json: tackle_gilded_hook.about
 msgid "Every catch is worth 20% more."
 msgstr "ปลาทุกตัวมีค่าเพิ่ม 20%"
@@ -1867,6 +1955,10 @@ msgstr "ปลาทุกตัวมีค่าเพิ่ม 20%"
 #. data/fish.json: botoruka.lore
 msgid "Every Deltacross party has a story about a charming stranger who left before dawn. The locals blame the Botoruka."
 msgstr "ทุกงานเลี้ยงในเดลตาครอสมีเรื่องคนแปลกหน้าหน้าตาดีที่จากไปก่อนรุ่งสาง ชาวบ้านโทษโบโทรูกา"
+
+#. data/achievements.json: every_escape.name
+msgid "Every Escape"
+msgstr "หนีรอดทุกแบบ"
 
 #. data/achievements.json: every_fin.name
 msgid "Every Fin"
@@ -1891,6 +1983,14 @@ msgstr "ทุกเพิร์ลของปลาที่ซีนอยข
 #. data/achievements.json: every_port.name
 msgid "Every Port"
 msgstr "ทุกท่า"
+
+#. data/achievements.json: every_treasure.name
+msgid "Every Treasure"
+msgstr "สมบัติทุกชิ้น"
+
+#. data/achievements.json: every_game.name
+msgid "Every Trick"
+msgstr "ครบทุกกระบวนท่า"
 
 #. data/fish.json: piratu.lore
 msgid "Every twenty minutes, all over the Cruro swamps: hrrrk. That's the Piratu coming up for air. Bring a saw."
@@ -1942,6 +2042,10 @@ msgstr "โรงเหล้าฟอลลิงร็อก"
 #. data/places.json: Waterfall.water
 msgid "Falls, river"
 msgstr "น้ำตก, แม่น้ำ"
+
+#. data/achievements.json: far_and_wide.name
+msgid "Far and Wide"
+msgstr "ไปทั่วทุกสารทิศ"
 
 #. data/fish.json: magatum.description
 msgid "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Follow its wake, survive its runs, then match its tail beat."
@@ -2055,6 +2159,10 @@ msgstr "สัมผัสปลา: %s ที่ %s"
 
 msgid "Fish test"
 msgstr "ทดสอบปลา"
+
+#. data/achievements.json: cold_hands.about
+msgid "Fish the snow with Rakuja gel on the reel."
+msgstr "ตกปลาในหิมะโดยมีเจลราคูจาบนรอก"
 
 #. data/road_events.json: guards_fishing: a choice (a button)
 msgid "Fish with them"
@@ -2216,6 +2324,10 @@ msgstr "ข้างในมี %s!"
 msgid "Found around %s"
 msgstr "พบแถว %s"
 
+#. data/achievements.json: four_seasons.name
+msgid "Four Seasons"
+msgstr "สี่ฤดู"
+
 #. data/backpack.json: bags.oilskin.about
 msgid "Four tabs: room for 16 Sanbi."
 msgstr "สี่แท็บ: ใส่ปลาซันบีได้ 16 ตัว"
@@ -2279,6 +2391,10 @@ msgstr "ฟูแรร์"
 #. data/achievements.json: full_net.name
 msgid "Full Net"
 msgstr "อวนเต็ม"
+
+#. data/achievements.json: fully_rigged.name
+msgid "Fully Rigged"
+msgstr "ครบเครื่อง"
 
 #, c-format
 msgid "Gained %d energy bar."
@@ -2386,6 +2502,10 @@ msgstr "ไปตกปลาแถวนี้"
 msgid "Go fishing: %s"
 msgstr "ไปตกปลา: %s"
 
+#. data/achievements.json: open_water.about
+msgid "Go ocean fishing."
+msgstr "ออกไปตกปลาในทะเล"
+
 msgid "Go on"
 msgstr "ต่อไป"
 
@@ -2459,12 +2579,20 @@ msgstr "เขย่าดีมาก!"
 msgid "Green Circle Hotel"
 msgstr "โรงแรมกรีนเซอร์เคิล"
 
+#. data/achievements.json: hot_meals.about
+msgid "Grill 10 fish to a turn."
+msgstr "ย่างปลาให้สุกพอดี 10 ตัว"
+
 #, c-format
 msgid "Grill a %s"
 msgstr "ย่าง %s"
 
 msgid "Grill a fish for supper? Cooked well, Sinoi wakes with more energy. Burnt, it's lost."
 msgstr "ย่างปลาเป็นมื้อเย็นไหม? ย่างสุกพอดี ซีนอยจะตื่นมาพร้อมพลังมากขึ้น ถ้าไหม้ ก็เสียไปเลย"
+
+#. data/achievements.json: by_the_fire.about
+msgid "Grill a fish to a turn."
+msgstr "ย่างปลาให้สุกพอดี"
 
 #, c-format
 msgid "Grill a young %s"
@@ -2507,6 +2635,10 @@ msgstr "ยามไปตกปลา"
 msgid "G’on’—bi’e’"
 msgstr "เอ้า’—กิน’ซะ’"
 
+#. data/achievements.json: haggler.name
+msgid "Haggler"
+msgstr "นักต่อรอง"
+
 #. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Hah! Hooked! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Hah’! Hoo’d’!"
 msgstr "ฮ่ะ’! ติด’แล้ว’!"
@@ -2521,6 +2653,10 @@ msgstr "โรงแรมฮาล์ฟเฟซ"
 #. data/eguas.json: child.about (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Half the fare on every trip, and saddlebags: one more tab in the backpack."
 msgstr "ค่าโดยสารครึ่งราคาทุกเที่ยว และถุงอาน: เป้มีแท็บเพิ่มหนึ่งแท็บ"
+
+#. data/achievements.json: half_the_journal.name
+msgid "Half the Journal"
+msgstr "ครึ่งสมุดบันทึก"
 
 #. data/inns.json: names.Cruro.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Half-Cruro Guest Hut"
@@ -2540,6 +2676,14 @@ msgstr "โรงเตี๊ยมฮาล์ฟเวย์"
 msgid "Hand in"
 msgstr "ส่งมอบ"
 
+#. data/achievements.json: bounty_board.about
+msgid "Hand in 10 Hash bounties."
+msgstr "ส่งค่าหัวปลาแฮช 10 ครั้ง"
+
+#. data/achievements.json: clean_waters.about
+msgid "Hand in 10 junk at a Forway embassy's cleanup."
+msgstr "ส่งขยะ 10 ชิ้นให้งานเก็บขยะของสถานทูตฟอร์เวย์"
+
 #. data/achievements.json: bounty_paid.about
 msgid "Hand in a Hash bounty at a Forway embassy."
 msgstr "ส่งค่าหัวปลาแฮชที่สถานทูตฟอร์เวย์"
@@ -2552,6 +2696,10 @@ msgstr[0] "ส่งขยะหนึ่งชิ้น (ในเป้ %d ช
 #. data/road_events.json: aldemeri_bandits: a choice (a button)
 msgid "Hand it over"
 msgstr "ยื่นให้ไป"
+
+#. data/achievements.json: handmade.name
+msgid "Handmade"
+msgstr "งานทำมือ"
 
 msgid "Hard"
 msgstr "ยาก"
@@ -2617,6 +2765,10 @@ msgstr "ตอนกลางคืน ปลาแฮชกินเบ็ด�
 #. data/fish.json: hash_galokamp.name
 msgid "Hash Galokamp"
 msgstr "แฮชกาโลแคมป์"
+
+#. data/achievements.json: hash_heap.name
+msgid "Hash Heap"
+msgstr "กองปลาแฮช"
 
 #. data/fish.json: hash_hotasol.name
 msgid "Hash Hotasol"
@@ -2786,6 +2938,9 @@ msgstr "คันหนักแซฟไฟร์"
 msgid "Here"
 msgstr "ที่นี่"
 
+msgid "Hidden achievement"
+msgstr "ความสำเร็จที่ซ่อนอยู่"
+
 #. data/road_events.json: walking_skin: a choice (a button)
 msgid "Hide until they pass"
 msgstr "ซ่อนจนกว่าพวกมันจะผ่านไป"
@@ -2891,6 +3046,10 @@ msgstr "บ้านที่ %s"
 
 msgid "Hooked!"
 msgstr "ติดเบ็ด!"
+
+#. data/achievements.json: hot_meals.name
+msgid "Hot Meals"
+msgstr "อาหารร้อนๆ"
 
 #. data/fish.json: hotasol.name
 msgid "Hotasol"
@@ -3086,6 +3245,10 @@ msgstr "เนื้อมันมีกลิ่นเน่าและกล
 msgid "Its radio waves hurt far worse than a Sanbi's. The docks pay to see one gone."
 msgstr "คลื่นวิทยุของมันเจ็บกว่าของซันบีมาก ท่าเรือยอมจ่ายเพื่อให้มันหายไป"
 
+#. data/achievements.json: every_recipe.name
+msgid "Jack of All Trades"
+msgstr "รอบรู้ทุกงาน"
+
 #. data/junk.json: junk_jewelry.name (junk or treasure from the World Lore)
 msgid "Jewelry"
 msgstr "เครื่องประดับ"
@@ -3145,6 +3308,9 @@ msgstr "เล่นต่อ"
 msgid "Keep playing as long as you like. We truly appreciate it all. Spread the word!"
 msgstr "เล่นต่อได้นานเท่าที่ต้องการ เราซาบซึ้งกับทุกอย่างจริง ๆ ช่วยบอกต่อด้วยนะ!"
 
+msgid "Keep playing to find out."
+msgstr "เล่นต่อไปแล้วจะรู้เอง"
+
 msgid "Keep them all"
 msgstr "เก็บไว้ทั้งหมด"
 
@@ -3185,6 +3351,18 @@ msgstr "ทะเลสาบ"
 #. data/places.json: Wingarest.water
 msgid "Lakes"
 msgstr "ทะเลสาบ"
+
+#. data/achievements.json: legend_keeper.about
+msgid "Land 5 legends."
+msgstr "ตกปลาตำนานขึ้นมา 5 ตัว"
+
+#. data/achievements.json: every_game.about
+msgid "Land a fish with every fish game."
+msgstr "ตกปลาขึ้นมาด้วยเกมตกปลาทุกเกม"
+
+#. data/achievements.json: legend_landed.about
+msgid "Land a legend."
+msgstr "ตกปลาตำนานขึ้นมา"
 
 msgid "Land games: try them"
 msgstr "เกมบนบก: ลองเล่น"
@@ -3236,6 +3414,14 @@ msgstr "ทิ้งไว้: %s"
 #. data/fish.json: topiela.lore
 msgid "Left your catch on the bank overnight? Gone. A Topiela crawled out of the swamp on its fin-legs and sank back into the mud."
 msgstr "ทิ้งปลาที่จับได้ไว้ริมตลิ่งข้ามคืน? หายเกลี้ยง โทเปียลาคลานออกจากหนองด้วยขาครีบ แล้วจมกลับลงโคลน"
+
+#. data/achievements.json: legend_keeper.name
+msgid "Legend Keeper"
+msgstr "ผู้พิทักษ์ตำนาน"
+
+#. data/achievements.json: legend_landed.name
+msgid "Legend Landed"
+msgstr "ได้ตำนานมาแล้ว"
 
 #, c-format
 msgid "Legendary %s"
@@ -3386,6 +3572,10 @@ msgstr "ต่ำ"
 msgid "Luchuka"
 msgstr "ลูชูกา"
 
+#. data/achievements.json: lucky_line.name
+msgid "Lucky Line"
+msgstr "สายเบ็ดนำโชค"
+
 #. data/achievements.json: lukewarm_catch.name
 msgid "Lukewarm Catch"
 msgstr "ของจับอุ่นๆ"
@@ -3405,6 +3595,10 @@ msgstr "ซุ่มอยู่ในหนองน้ำของซันบ
 msgid "Lyngame"
 msgstr "ลิงกาเม"
 
+#. data/achievements.json: made_it.name
+msgid "Made It"
+msgstr "ทำได้แล้ว"
+
 msgid "Made it!"
 msgstr "สำเร็จ!"
 
@@ -3417,6 +3611,14 @@ msgstr "เมนูหลัก"
 
 msgid "main road"
 msgstr "ถนนสายหลัก"
+
+#. data/achievements.json: prime_work.about
+msgid "Make a Prime craft."
+msgstr "ประดิษฐ์ของชั้นยอด"
+
+#. data/achievements.json: every_recipe.about
+msgid "Make every recipe."
+msgstr "ประดิษฐ์ให้ครบทุกสูตร"
 
 msgid "Make something out of the junk in the backpack before bed."
 msgstr "ทำอะไรสักอย่างจากขยะในกระเป๋าเป้ก่อนนอน"
@@ -3435,6 +3637,10 @@ msgstr "แผนที่และเมนูตอนกลางวัน"
 
 msgid "Market"
 msgstr "ตลาด"
+
+#. data/achievements.json: market_regular.name
+msgid "Market Regular"
+msgstr "ขาประจำตลาด"
 
 msgid "Market: buys Hash fish, and pays extra"
 msgstr "ตลาด: รับซื้อปลาแฮช และให้ราคาพิเศษ"
@@ -3484,6 +3690,10 @@ msgstr "คันกลางเพิร์ล"
 #. data/gear.json: rod_medium_sapphire.name
 msgid "Medium sapphire rod"
 msgstr "คันกลางแซฟไฟร์"
+
+#. data/achievements.json: eventful.about
+msgid "Meet 25 encounters on the road."
+msgstr "เจอเหตุการณ์ระหว่างทาง 25 ครั้ง"
 
 msgid "Merchant hearts"
 msgstr "หัวใจพ่อค้า"
@@ -3701,6 +3911,10 @@ msgstr "ค่ำแล้ว"
 msgid "Night fishing"
 msgstr "ตกปลากลางคืน"
 
+#. data/achievements.json: night_owl.name
+msgid "Night Owl"
+msgstr "นกฮูกกลางคืน"
+
 #. data/achievements.json: night_shift.name
 msgid "Night Shift"
 msgstr "กะกลางคืน"
@@ -3818,6 +4032,10 @@ msgstr "ธรรมดา"
 #. data/inns.json: road.names Forway-Sanbi (a road inn's name: write it by sound, as the glossary spells names)
 msgid "North Light Inn"
 msgstr "โรงเตี๊ยมนอร์ทไลต์"
+
+#. data/achievements.json: not_a_fish.name
+msgid "Not a Fish"
+msgstr "ไม่ใช่ปลา"
 
 msgid "Not caught yet."
 msgstr "ยังจับไม่ได้"
@@ -3948,6 +4166,10 @@ msgstr "โอลด์ฟูแรร์"
 msgid "Old Hand"
 msgstr "มือเก๋า"
 
+#. data/achievements.json: old_salt.name
+msgid "Old Salt"
+msgstr "กะลาสีเก๋า"
+
 #. data/roundies.json: old_sigil.name
 msgid "Old sigil"
 msgstr "ตราประทับเก่า"
@@ -4035,6 +4257,10 @@ msgstr "ขึ้นจาน!"
 msgid "Open sea, island"
 msgstr "ทะเลเปิด, เกาะ"
 
+#. data/achievements.json: open_water.name
+msgid "Open Water"
+msgstr "ทะเลเปิด"
+
 #. data/fish.json: ormorea.name
 msgid "Ormorea"
 msgstr "ออร์โมเรีย"
@@ -4096,6 +4322,18 @@ msgstr "ติดหนี้ฟอร์เวย์ %s"
 #, c-format
 msgid "Owed: %s"
 msgstr "หนี้: %s"
+
+#. data/achievements.json: top_rod.about
+msgid "Own a rod that can land a legend."
+msgstr "มีคันเบ็ดที่ตกปลาตำนานได้"
+
+#. data/achievements.json: fully_rigged.about
+msgid "Own a sapphire rod, reel and net."
+msgstr "มีคันเบ็ด รอก และแหแซฟไฟร์"
+
+#. data/achievements.json: a_good_tent.about
+msgid "Own the Fost-lit pavilion."
+msgstr "มีกระโจมแสงฟอสต์"
 
 msgid "Pack the fish first"
 msgstr "เก็บปลาเข้าเป้ก่อน"
@@ -4302,6 +4540,18 @@ msgstr "ราคา: %s"
 msgid "Prime"
 msgstr "ชั้นยอด"
 
+#. data/achievements.json: prime_catch.name
+msgid "Prime Catch"
+msgstr "ปลาชั้นยอด"
+
+#. data/achievements.json: prime_time.name
+msgid "Prime Time"
+msgstr "ช่วงเวลาชั้นยอด"
+
+#. data/achievements.json: prime_work.name
+msgid "Prime Work"
+msgstr "งานชั้นยอด"
+
 #. data/fish.json: ptaina.name
 msgid "Ptaina"
 msgstr "ปไตนา"
@@ -4316,6 +4566,10 @@ msgstr "ฝ่าไปเลย!"
 #. data/road_events.json: bandit_leftovers: a choice (a button)
 msgid "Push on: it's a trap"
 msgstr "เดินต่อ: เป็นกับดักแน่"
+
+#. data/achievements.json: sharp_senses.about
+msgid "Put 5 points into Fish sense."
+msgstr "ลงแต้มสัมผัสปลา 5 แต้ม"
 
 msgid "Quality"
 msgstr "คุณภาพ"
@@ -4358,6 +4612,10 @@ msgstr "ปลาหายากกินเบ็ดบ่อยขึ้น"
 msgid "Rarer fish"
 msgstr "ปลาหายากขึ้น"
 
+#. data/achievements.json: a_hundred_days.about
+msgid "Reach day 100."
+msgstr "ถึงวันที่ 100"
+
 #. data/achievements.json: a_month_out.about
 msgid "Reach day 30."
 msgstr "ถึงวันที่ 30"
@@ -4370,9 +4628,17 @@ msgstr "ถึงวันที่ 7"
 msgid "Reach level 10."
 msgstr "ถึงเลเวล 10"
 
+#. data/achievements.json: old_salt.about
+msgid "Reach level 15."
+msgstr "ถึงเลเวล 15"
+
 #. data/achievements.json: seasoned.about
 msgid "Reach level 5."
 msgstr "ถึงเลเวล 5"
+
+#. data/achievements.json: made_it.about
+msgid "Reach the good ending."
+msgstr "ไปถึงตอนจบที่ดี"
 
 msgid "Read it free"
 msgstr "อ่านฟรี"
@@ -4393,6 +4659,18 @@ msgstr "โรงแรมเรดคอร์เนอร์"
 #. data/fight_modes.json: reef_slide.name
 msgid "Reef Slide"
 msgstr "สไลด์บนแนวปะการัง"
+
+#. data/achievements.json: lucky_line.about
+msgid "Reel in a treasure."
+msgstr "ตกสมบัติขึ้นมา"
+
+#. data/achievements.json: every_treasure.about
+msgid "Reel in every kind of treasure."
+msgstr "ตกสมบัติให้ครบทุกชนิด"
+
+#. data/achievements.json: not_a_fish.about
+msgid "Reel in junk."
+msgstr "ตกขยะขึ้นมา"
 
 #. data/fight_modes.json: reel_spin.name
 msgid "Reel Spin"
@@ -4439,6 +4717,10 @@ msgstr "ขี่"
 
 msgid "Ride along"
 msgstr "ติดรถไปด้วย"
+
+#. data/achievements.json: saddled_up.about
+msgid "Ride an egua."
+msgstr "ขี่เอกัว"
 
 #. data/land_games.json: ride_the_swell.name (a land game: Sinoi off the line)
 msgid "Ride the Swell"
@@ -4487,6 +4769,10 @@ msgstr "แม่น้ำ, ทะเลสาบบนภูเขา"
 
 msgid "Road events: try them"
 msgstr "เหตุการณ์ระหว่างทาง: ลองเล่น"
+
+#. data/achievements.json: road_runner.name
+msgid "Road Runner"
+msgstr "นักวิ่งบนถนน"
 
 #. data/fish.json: dock_sanbi.aka
 msgid "Rock Sanbi"
@@ -4696,6 +4982,10 @@ msgstr "%s: ไม่กินเหยื่อเลย"
 msgid "Sabala"
 msgstr "ซาบาลา"
 
+#. data/achievements.json: saddled_up.name
+msgid "Saddled Up"
+msgstr "ขึ้นอานแล้ว"
+
 #. data/spots.json: boats.skiff.name
 msgid "Sail skiff"
 msgstr "เรือใบลำเล็ก"
@@ -4807,6 +5097,10 @@ msgstr "โหลดเซฟแล้ว"
 msgid "Save reset."
 msgstr "รีเซ็ตเซฟแล้ว"
 
+#. data/achievements.json: savings.name
+msgid "Savings"
+msgstr "เงินออม"
+
 #. data/road_events.json: saynas.text (an event on the road; kid friendly, plain words)
 msgid "Saynas play in the sand: \"Pohw-pohhhww!\" One tags along for a while."
 msgstr "ไซนาเล่นกันในทราย: \"โพว-โพ้ววว!\" ตัวหนึ่งเดินตามไปพักหนึ่ง"
@@ -4833,6 +5127,10 @@ msgstr "*ขีดๆ เขียนๆ*"
 #. data/road_events.json: sea_fog.title (an event on the road; kid friendly, plain words)
 msgid "Sea fog"
 msgstr "หมอกทะเล"
+
+#. data/achievements.json: sea_legs.name
+msgid "Sea Legs"
+msgstr "ขาเรือ"
 
 #. data/places.json: Sanbi.water
 msgid "Sea, harbour"
@@ -4875,6 +5173,10 @@ msgstr "ขาย"
 msgid "Sell %d fish: %s"
 msgid_plural "Sell %d fish: %s"
 msgstr[0] "ขายปลา %d ตัว: %s"
+
+#. data/achievements.json: market_regular.about
+msgid "Sell 500 fish."
+msgstr "ขายปลา 500 ตัว"
 
 #. data/achievements.json: first_sale.about
 msgid "Sell a fish at a market."
@@ -4952,12 +5254,24 @@ msgstr "แชร์"
 msgid "Shared Delta, Forkwaters and Deltamouth"
 msgstr "เชียร์ดเดลตา ฟอร์กวอเตอร์ส และเดลตาเมาท์"
 
+#. data/achievements.json: sharp_senses.name
+msgid "Sharp Senses"
+msgstr "ประสาทสัมผัสคม"
+
 #, c-format
 msgid "Shiny %s"
 msgstr "%s แวววาว"
 
 msgid "Shiny fish"
 msgstr "ปลาแวววาว"
+
+#. data/achievements.json: shiny_scales.name
+msgid "Shiny Scales"
+msgstr "เกล็ดแวววาว"
+
+#. data/achievements.json: shiny_shelf.name
+msgid "Shiny Shelf"
+msgstr "ชั้นวางแวววาว"
 
 msgid "Shore"
 msgstr "ชายฝั่ง"
@@ -5154,8 +5468,16 @@ msgstr "เหวี่ยงหนังสติ๊ก"
 msgid "Slip past (Danger sense)"
 msgstr "แอบผ่าน (สัมผัสอันตราย)"
 
+#. data/achievements.json: slipped_past.about
+msgid "Slip past an encounter with Danger sense."
+msgstr "หลบเหตุการณ์ด้วยสัมผัสอันตราย"
+
 msgid "Slipped"
 msgstr "หลุด"
+
+#. data/achievements.json: slipped_past.name
+msgid "Slipped Past"
+msgstr "หลบได้"
 
 #, c-format
 msgid "Slips past %d encounter a trip."
@@ -5206,6 +5528,10 @@ msgstr "แอบข้ามไป!"
 #. data/weather.json: weather snow
 msgid "Snow"
 msgstr "หิมะ"
+
+#. data/achievements.json: snow_on_the_line.name
+msgid "Snow on the Line"
+msgstr "หิมะบนสายเบ็ด"
 
 #. data/junk.json: junk_soggy_forway_and_you.name (junk or treasure from the World Lore)
 msgid "Soggy Forway and You"
@@ -5382,6 +5708,10 @@ msgstr "ฝากทั้งหมด: %s"
 msgid "Store balls with Forway"
 msgstr "ฝากลูกบอลไว้กับฟอร์เวย์"
 
+#. data/achievements.json: savings.about
+msgid "Store balls with Forway."
+msgstr "ฝากลูกบอลไว้กับฟอร์เวย์"
+
 msgid "Stored with Forway"
 msgstr "ฝากไว้กับฟอร์เวย์"
 
@@ -5392,6 +5722,10 @@ msgstr "ฝากไว้กับฟอร์เวย์: %s"
 #. data/weather.json: weather storm
 msgid "Storm"
 msgstr "พายุ"
+
+#. data/achievements.json: storm_rider.name
+msgid "Storm Rider"
+msgstr "ผู้ฝ่าพายุ"
 
 #. data/inns.json: names.Triangle.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Storm-Proof Hotel"
@@ -6130,6 +6464,10 @@ msgstr "เอา%sของเขาไป"
 msgid "Took his Egua."
 msgstr "จูงเอกัวของเขาไป"
 
+#. data/achievements.json: top_rod.name
+msgid "Top Rod"
+msgstr "คันเบ็ดชั้นสุด"
+
 #. data/fish.json: topiela.name
 msgid "Topiela"
 msgstr "โทเปียลา"
@@ -6168,6 +6506,10 @@ msgstr "เดินทาง"
 #. data/achievements.json: long_haul.about
 msgid "Travel 100 circles."
 msgstr "เดินทาง 100 วง"
+
+#. data/achievements.json: far_and_wide.about
+msgid "Travel 500 circles."
+msgstr "เดินทาง 500 วง"
 
 msgid "Travel here"
 msgstr "เดินทางมาที่นี่"
@@ -6544,6 +6886,14 @@ msgstr "โอ้’โห’—ตัว’เบ้อ’เริ่ม’!"
 #. data/land_games.json: scare_them_off.hint (how to play it)
 msgid "Wild beasts creep out round the camp. Tap each one before it snaps up a bite of the backpack."
 msgstr "สัตว์ป่าย่องออกมารอบค่าย แตะทีละตัวก่อนมันจะงับกระเป๋าเป้"
+
+#. data/achievements.json: road_runner.about
+msgid "Win 10 land games on the road."
+msgstr "ชนะเกมบนบก 10 ครั้งระหว่างทาง"
+
+#. data/achievements.json: every_escape.about
+msgid "Win every land game."
+msgstr "ชนะเกมบนบกให้ครบทุกเกม"
 
 #. data/roundies.json: winga_feather.name
 msgid "Winga feather"

@@ -132,6 +132,10 @@ msgstr "会滑翔、却会累垮的锯鳐。乘上它的浪，追着它的尾迹
 msgid "A gold ring someone lost to the water."
 msgstr "有人掉进水里的一枚金戒指。"
 
+#. data/achievements.json: a_good_tent.name
+msgid "A Good Tent"
+msgstr "一顶好帐篷"
+
 #. data/fish.json: tainhamu.description
 msgid "A greedy dock mullet. Keep up with it, then shake loose whatever it swallowed."
 msgstr "贪吃的码头鲻鱼。跟上它，再把它吞下的东西摇出来。"
@@ -178,6 +182,10 @@ msgstr "一大群鱼"
 #. data/road_events.json: passing_school.text (an event on the road; kid friendly, plain words)
 msgid "A huge school of fish streams past the boat. Sinoi grabs his rod: time for some action!"
 msgstr "一大群鱼从船边游过。Sinoi 抓起鱼竿：该大干一场了！"
+
+#. data/achievements.json: a_hundred_days.name
+msgid "A Hundred Days"
+msgstr "一百天"
 
 msgid "A Husband Out of This World"
 msgstr "A Husband Out of This World"
@@ -647,6 +655,10 @@ msgstr "现在在这里卖什么都能填满下一颗心。"
 msgid "Any sale now"
 msgstr "再卖就满"
 
+#. data/achievements.json: all_weathers.name
+msgid "Any Weather"
+msgstr "风雨无阻"
+
 msgid "Aquamarine"
 msgstr "阿夸马林"
 
@@ -820,6 +832,10 @@ msgstr "班尼亚旅人旅店"
 msgid "Barter with a Cruro"
 msgstr "和克鲁罗以物易物"
 
+#. data/achievements.json: haggler.about
+msgid "Barter with a Cruro 10 times."
+msgstr "和克鲁罗以物易物 10 次。"
+
 msgid "Bartering"
 msgstr "讨价还价"
 
@@ -933,6 +949,10 @@ msgstr "博托鲁卡"
 msgid "Bounties"
 msgstr "悬赏"
 
+#. data/achievements.json: bounty_board.name
+msgid "Bounty Board"
+msgstr "悬赏榜"
+
 #. data/achievements.json: bounty_paid.name
 msgid "Bounty Paid"
 msgstr "赏金到手"
@@ -1011,6 +1031,10 @@ msgstr "白天"
 msgid "by the campfire"
 msgstr "在篝火旁"
 
+#. data/achievements.json: by_the_fire.name
+msgid "By the Fire"
+msgstr "篝火旁"
+
 msgid "By the fire"
 msgstr "篝火旁"
 
@@ -1063,9 +1087,29 @@ msgstr "卡斯尔穆德旅舍"
 msgid "Catch 10 Hash fish."
 msgstr "钓到 10 条哈什鱼。"
 
+#. data/achievements.json: shiny_shelf.about
+msgid "Catch 10 shiny fish."
+msgstr "钓到 10 条闪亮的鱼。"
+
+#. data/achievements.json: prime_time.about
+msgid "Catch 25 Prime fish."
+msgstr "钓到 25 条极品鱼。"
+
+#. data/achievements.json: half_the_journal.about
+msgid "Catch 30 kinds of fish."
+msgstr "钓到 30 种鱼。"
+
+#. data/achievements.json: night_owl.about
+msgid "Catch 50 fish at night."
+msgstr "在夜里钓到 50 条鱼。"
+
 #. data/achievements.json: full_net.about
 msgid "Catch 50 fish."
 msgstr "钓到 50 条鱼。"
+
+#. data/achievements.json: hash_heap.about
+msgid "Catch 50 Hash fish."
+msgstr "钓到 50 条哈什鱼。"
 
 #. data/achievements.json: old_hand.about
 msgid "Catch 500 fish."
@@ -1079,13 +1123,37 @@ msgstr "钓到一条菲希。"
 msgid "Catch a fish at night."
 msgstr "在夜里钓到一条鱼。"
 
+#. data/achievements.json: storm_rider.about
+msgid "Catch a fish in a storm."
+msgstr "在暴风雨中钓到一条鱼。"
+
+#. data/achievements.json: four_seasons.about
+msgid "Catch a fish in Asa, Paulin, Moacir and Adrian."
+msgstr "在阿萨、保林、莫阿西尔和阿德里安各钓到一条鱼。"
+
+#. data/achievements.json: all_weathers.about
+msgid "Catch a fish in every kind of weather."
+msgstr "在每种天气里都钓到鱼。"
+
+#. data/achievements.json: snow_on_the_line.about
+msgid "Catch a fish in the snow."
+msgstr "在雪中钓到一条鱼。"
+
 #. data/achievements.json: hash_hunter.about
 msgid "Catch a Hash fish."
 msgstr "钓到一条哈什鱼。"
 
+#. data/achievements.json: prime_catch.about
+msgid "Catch a Prime fish."
+msgstr "钓到一条极品鱼。"
+
 #. data/achievements.json: namesake.about
 msgid "Catch a Sanbi."
 msgstr "钓到一条桑比。"
+
+#. data/achievements.json: shiny_scales.about
+msgid "Catch a shiny fish in Fost Run."
+msgstr "在福斯特河钓到一条闪亮的鱼。"
 
 #. data/achievements.json: every_fin.about
 msgid "Catch every kind of fish."
@@ -1161,6 +1229,10 @@ msgstr "相撞！"
 msgid "Clean up the waters"
 msgstr "清理水域"
 
+#. data/achievements.json: clean_waters.name
+msgid "Clean Waters"
+msgstr "清澈的水"
+
 #. data/weather.json: weather clear
 msgid "Clear"
 msgstr "晴"
@@ -1203,6 +1275,10 @@ msgstr "海岸"
 #. data/roundies.json: cocona_shell.name
 msgid "Cocona shell"
 msgstr "科科纳壳"
+
+#. data/achievements.json: cold_hands.name
+msgid "Cold Hands"
+msgstr "冻僵的手"
 
 #, c-format
 msgid "Collect it: %s"
@@ -1265,6 +1341,10 @@ msgstr "制作小游戏：%s"
 msgid "Craft something"
 msgstr "做点东西"
 
+#. data/achievements.json: handmade.about
+msgid "Craft something."
+msgstr "做点东西。"
+
 msgid "CRANK IT!"
 msgstr "快摇！"
 
@@ -1284,6 +1364,10 @@ msgstr "渴求"
 #. data/road_events.json: crocus.title (an event on the road; kid friendly, plain words)
 msgid "Crocus in the reeds"
 msgstr "芦苇里的克罗卡斯"
+
+#. data/achievements.json: sea_legs.about
+msgid "Cross the sea on a boat."
+msgstr "乘船渡海。"
 
 #. data/places.json: Cruro.name
 msgid "Cruro"
@@ -1860,6 +1944,10 @@ msgstr "恩德莱斯福格"
 msgid "Energy"
 msgstr "体力"
 
+#. data/achievements.json: eventful.name
+msgid "Eventful"
+msgstr "多事之旅"
+
 #. data/gear.json: tackle_gilded_hook.about
 msgid "Every catch is worth 20% more."
 msgstr "每条渔获多值 20%。"
@@ -1867,6 +1955,10 @@ msgstr "每条渔获多值 20%。"
 #. data/fish.json: botoruka.lore
 msgid "Every Deltacross party has a story about a charming stranger who left before dawn. The locals blame the Botoruka."
 msgstr "德尔塔克罗斯的每场聚会都有个故事：一位迷人的陌生人在黎明前离开。当地人怪罪博托鲁卡。"
+
+#. data/achievements.json: every_escape.name
+msgid "Every Escape"
+msgstr "每一次脱险"
 
 #. data/achievements.json: every_fin.name
 msgid "Every Fin"
@@ -1891,6 +1983,14 @@ msgstr "西诺伊在这里每卖出 1 珀尔的鱼，都会和 %s 的商人多�
 #. data/achievements.json: every_port.name
 msgid "Every Port"
 msgstr "遍访各港"
+
+#. data/achievements.json: every_treasure.name
+msgid "Every Treasure"
+msgstr "每一件宝物"
+
+#. data/achievements.json: every_game.name
+msgid "Every Trick"
+msgstr "十八般武艺"
 
 #. data/fish.json: piratu.lore
 msgid "Every twenty minutes, all over the Cruro swamps: hrrrk. That's the Piratu coming up for air. Bring a saw."
@@ -1942,6 +2042,10 @@ msgstr "福林罗克酒馆"
 #. data/places.json: Waterfall.water
 msgid "Falls, river"
 msgstr "瀑布，河流"
+
+#. data/achievements.json: far_and_wide.name
+msgid "Far and Wide"
+msgstr "走遍天涯"
 
 #. data/fish.json: magatum.description
 msgid "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Follow its wake, survive its runs, then match its tail beat."
@@ -2055,6 +2159,10 @@ msgstr "鱼感：%s 在 %s。"
 
 msgid "Fish test"
 msgstr "鱼测试"
+
+#. data/achievements.json: cold_hands.about
+msgid "Fish the snow with Rakuja gel on the reel."
+msgstr "渔轮抹着拉库贾凝胶在雪中钓鱼。"
 
 #. data/road_events.json: guards_fishing: a choice (a button)
 msgid "Fish with them"
@@ -2216,6 +2324,10 @@ msgstr "里面有%s！"
 msgid "Found around %s"
 msgstr "在 %s 一带发现"
 
+#. data/achievements.json: four_seasons.name
+msgid "Four Seasons"
+msgstr "四季"
+
 #. data/backpack.json: bags.oilskin.about
 msgid "Four tabs: room for 16 Sanbi."
 msgstr "四个标签页：能装 16 条桑比。"
@@ -2279,6 +2391,10 @@ msgstr "弗莱尔"
 #. data/achievements.json: full_net.name
 msgid "Full Net"
 msgstr "满网"
+
+#. data/achievements.json: fully_rigged.name
+msgid "Fully Rigged"
+msgstr "全副武装"
 
 #, c-format
 msgid "Gained %d energy bar."
@@ -2386,6 +2502,10 @@ msgstr "去附近钓鱼"
 msgid "Go fishing: %s"
 msgstr "去钓鱼：%s"
 
+#. data/achievements.json: open_water.about
+msgid "Go ocean fishing."
+msgstr "去海上钓鱼。"
+
 msgid "Go on"
 msgstr "继续"
 
@@ -2459,12 +2579,20 @@ msgstr "摇得好！"
 msgid "Green Circle Hotel"
 msgstr "格林瑟克尔酒店"
 
+#. data/achievements.json: hot_meals.about
+msgid "Grill 10 fish to a turn."
+msgstr "把 10 条鱼烤得恰到好处。"
+
 #, c-format
 msgid "Grill a %s"
 msgstr "烤%s"
 
 msgid "Grill a fish for supper? Cooked well, Sinoi wakes with more energy. Burnt, it's lost."
 msgstr "烤条鱼当晚饭？烤得好，西诺伊醒来时精力更足。烤焦了，就没了。"
+
+#. data/achievements.json: by_the_fire.about
+msgid "Grill a fish to a turn."
+msgstr "把一条鱼烤得恰到好处。"
 
 #, c-format
 msgid "Grill a young %s"
@@ -2507,6 +2635,10 @@ msgstr "守卫去钓鱼"
 msgid "G’on’—bi’e’"
 msgstr "快’—咬’啊’"
 
+#. data/achievements.json: haggler.name
+msgid "Haggler"
+msgstr "砍价高手"
+
 #. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Hah! Hooked! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Hah’! Hoo’d’!"
 msgstr "哈’！上’钩’了’！"
@@ -2521,6 +2653,10 @@ msgstr "哈夫费斯酒店"
 #. data/eguas.json: child.about (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Half the fare on every trip, and saddlebags: one more tab in the backpack."
 msgstr "每次出行车费减半，还有鞍袋：背包多一个标签页。"
+
+#. data/achievements.json: half_the_journal.name
+msgid "Half the Journal"
+msgstr "半本日志"
 
 #. data/inns.json: names.Cruro.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Half-Cruro Guest Hut"
@@ -2540,6 +2676,14 @@ msgstr "哈夫韦旅店"
 msgid "Hand in"
 msgstr "上交"
 
+#. data/achievements.json: bounty_board.about
+msgid "Hand in 10 Hash bounties."
+msgstr "交 10 次哈什悬赏。"
+
+#. data/achievements.json: clean_waters.about
+msgid "Hand in 10 junk at a Forway embassy's cleanup."
+msgstr "在福威大使馆的清理活动中交 10 件垃圾。"
+
 #. data/achievements.json: bounty_paid.about
 msgid "Hand in a Hash bounty at a Forway embassy."
 msgstr "在福威大使馆交一次哈什悬赏。"
@@ -2552,6 +2696,10 @@ msgstr[0] "交一件垃圾（背包里有%d件）"
 #. data/road_events.json: aldemeri_bandits: a choice (a button)
 msgid "Hand it over"
 msgstr "交出去"
+
+#. data/achievements.json: handmade.name
+msgid "Handmade"
+msgstr "手工制作"
 
 msgid "Hard"
 msgstr "困难"
@@ -2617,6 +2765,10 @@ msgstr "夜里，哈什鱼有时会在这里咬钩。"
 #. data/fish.json: hash_galokamp.name
 msgid "Hash Galokamp"
 msgstr "哈什加洛坎普"
+
+#. data/achievements.json: hash_heap.name
+msgid "Hash Heap"
+msgstr "一堆哈什"
 
 #. data/fish.json: hash_hotasol.name
 msgid "Hash Hotasol"
@@ -2786,6 +2938,9 @@ msgstr "重型萨菲尔竿"
 msgid "Here"
 msgstr "这里"
 
+msgid "Hidden achievement"
+msgstr "隐藏成就"
+
 #. data/road_events.json: walking_skin: a choice (a button)
 msgid "Hide until they pass"
 msgstr "躲到它们过去"
@@ -2891,6 +3046,10 @@ msgstr "%s 的家"
 
 msgid "Hooked!"
 msgstr "上钩了！"
+
+#. data/achievements.json: hot_meals.name
+msgid "Hot Meals"
+msgstr "热腾腾的饭"
 
 #. data/fish.json: hotasol.name
 msgid "Hotasol"
@@ -3086,6 +3245,10 @@ msgstr "它的肉有股腐烂的金属味。带一块回去，悬赏板照样付
 msgid "Its radio waves hurt far worse than a Sanbi's. The docks pay to see one gone."
 msgstr "它的无线电波比桑比的伤人得多。码头花钱要它消失。"
 
+#. data/achievements.json: every_recipe.name
+msgid "Jack of All Trades"
+msgstr "样样精通"
+
 #. data/junk.json: junk_jewelry.name (junk or treasure from the World Lore)
 msgid "Jewelry"
 msgstr "首饰"
@@ -3145,6 +3308,9 @@ msgstr "继续玩"
 msgid "Keep playing as long as you like. We truly appreciate it all. Spread the word!"
 msgstr "想玩多久就玩多久。我们真心感谢这一切。帮忙传播一下吧！"
 
+msgid "Keep playing to find out."
+msgstr "继续玩就知道了。"
+
 msgid "Keep them all"
 msgstr "全部留下"
 
@@ -3185,6 +3351,18 @@ msgstr "湖"
 #. data/places.json: Wingarest.water
 msgid "Lakes"
 msgstr "湖泊"
+
+#. data/achievements.json: legend_keeper.about
+msgid "Land 5 legends."
+msgstr "钓起 5 条传说。"
+
+#. data/achievements.json: every_game.about
+msgid "Land a fish with every fish game."
+msgstr "用每一种钓鱼小游戏各钓起一条鱼。"
+
+#. data/achievements.json: legend_landed.about
+msgid "Land a legend."
+msgstr "钓起一条传说。"
 
 msgid "Land games: try them"
 msgstr "陆地游戏：试玩"
@@ -3236,6 +3414,14 @@ msgstr "留下：%s"
 #. data/fish.json: topiela.lore
 msgid "Left your catch on the bank overnight? Gone. A Topiela crawled out of the swamp on its fin-legs and sank back into the mud."
 msgstr "把渔获放在岸边过夜了？没了。一条托皮耶拉用鳍腿爬出沼泽，又沉回了泥里。"
+
+#. data/achievements.json: legend_keeper.name
+msgid "Legend Keeper"
+msgstr "传说守护者"
+
+#. data/achievements.json: legend_landed.name
+msgid "Legend Landed"
+msgstr "传说上钩"
 
 #, c-format
 msgid "Legendary %s"
@@ -3386,6 +3572,10 @@ msgstr "低"
 msgid "Luchuka"
 msgstr "卢丘卡"
 
+#. data/achievements.json: lucky_line.name
+msgid "Lucky Line"
+msgstr "幸运的线"
+
 #. data/achievements.json: lukewarm_catch.name
 msgid "Lukewarm Catch"
 msgstr "温吞的收获"
@@ -3405,6 +3595,10 @@ msgstr "潜伏在桑比的沼泽里，克鲁罗正是在那里采集你口袋里
 msgid "Lyngame"
 msgstr "林加梅"
 
+#. data/achievements.json: made_it.name
+msgid "Made It"
+msgstr "熬过来了"
+
 msgid "Made it!"
 msgstr "成功了！"
 
@@ -3417,6 +3611,14 @@ msgstr "主菜单"
 
 msgid "main road"
 msgstr "主路"
+
+#. data/achievements.json: prime_work.about
+msgid "Make a Prime craft."
+msgstr "做出一件极品。"
+
+#. data/achievements.json: every_recipe.about
+msgid "Make every recipe."
+msgstr "把每种配方都做一遍。"
 
 msgid "Make something out of the junk in the backpack before bed."
 msgstr "睡前用背包里的垃圾做点东西。"
@@ -3435,6 +3637,10 @@ msgstr "白天的地图与菜单"
 
 msgid "Market"
 msgstr "市场"
+
+#. data/achievements.json: market_regular.name
+msgid "Market Regular"
+msgstr "市场常客"
 
 msgid "Market: buys Hash fish, and pays extra"
 msgstr "市场：收哈什鱼，还会多给钱"
@@ -3484,6 +3690,10 @@ msgstr "中型珀尔竿"
 #. data/gear.json: rod_medium_sapphire.name
 msgid "Medium sapphire rod"
 msgstr "中型萨菲尔竿"
+
+#. data/achievements.json: eventful.about
+msgid "Meet 25 encounters on the road."
+msgstr "在路上遇到 25 次事件。"
 
 msgid "Merchant hearts"
 msgstr "商人之心"
@@ -3701,6 +3911,10 @@ msgstr "夜幕降临"
 msgid "Night fishing"
 msgstr "夜间钓鱼"
 
+#. data/achievements.json: night_owl.name
+msgid "Night Owl"
+msgstr "夜猫子"
+
 #. data/achievements.json: night_shift.name
 msgid "Night Shift"
 msgstr "夜班"
@@ -3818,6 +4032,10 @@ msgstr "普通"
 #. data/inns.json: road.names Forway-Sanbi (a road inn's name: write it by sound, as the glossary spells names)
 msgid "North Light Inn"
 msgstr "诺斯莱特旅店"
+
+#. data/achievements.json: not_a_fish.name
+msgid "Not a Fish"
+msgstr "不是鱼"
 
 msgid "Not caught yet."
 msgstr "还没钓到。"
@@ -3948,6 +4166,10 @@ msgstr "旧弗莱尔"
 msgid "Old Hand"
 msgstr "老手"
 
+#. data/achievements.json: old_salt.name
+msgid "Old Salt"
+msgstr "老水手"
+
 #. data/roundies.json: old_sigil.name
 msgid "Old sigil"
 msgstr "古老印章"
@@ -4035,6 +4257,10 @@ msgstr "到盘上去！"
 msgid "Open sea, island"
 msgstr "开阔海域，岛屿"
 
+#. data/achievements.json: open_water.name
+msgid "Open Water"
+msgstr "开阔水域"
+
 #. data/fish.json: ormorea.name
 msgid "Ormorea"
 msgstr "奥莫雷亚"
@@ -4096,6 +4322,18 @@ msgstr "欠福威 %s"
 #, c-format
 msgid "Owed: %s"
 msgstr "欠款：%s"
+
+#. data/achievements.json: top_rod.about
+msgid "Own a rod that can land a legend."
+msgstr "拥有一根能钓起传说的鱼竿。"
+
+#. data/achievements.json: fully_rigged.about
+msgid "Own a sapphire rod, reel and net."
+msgstr "拥有萨菲尔鱼竿、渔轮和渔网。"
+
+#. data/achievements.json: a_good_tent.about
+msgid "Own the Fost-lit pavilion."
+msgstr "拥有福斯特灯大帐。"
 
 msgid "Pack the fish first"
 msgstr "先把鱼装好"
@@ -4302,6 +4540,18 @@ msgstr "价格：%s"
 msgid "Prime"
 msgstr "极品"
 
+#. data/achievements.json: prime_catch.name
+msgid "Prime Catch"
+msgstr "极品渔获"
+
+#. data/achievements.json: prime_time.name
+msgid "Prime Time"
+msgstr "极品时刻"
+
+#. data/achievements.json: prime_work.name
+msgid "Prime Work"
+msgstr "极品手艺"
+
 #. data/fish.json: ptaina.name
 msgid "Ptaina"
 msgstr "普泰纳"
@@ -4316,6 +4566,10 @@ msgstr "硬闯过去！"
 #. data/road_events.json: bandit_leftovers: a choice (a button)
 msgid "Push on: it's a trap"
 msgstr "继续走：这是陷阱"
+
+#. data/achievements.json: sharp_senses.about
+msgid "Put 5 points into Fish sense."
+msgstr "在鱼感上投入 5 点。"
 
 msgid "Quality"
 msgstr "品质"
@@ -4358,6 +4612,10 @@ msgstr "稀有鱼更常咬钩。"
 msgid "Rarer fish"
 msgstr "更稀有的鱼"
 
+#. data/achievements.json: a_hundred_days.about
+msgid "Reach day 100."
+msgstr "到达第 100 天。"
+
 #. data/achievements.json: a_month_out.about
 msgid "Reach day 30."
 msgstr "到达第 30 天。"
@@ -4370,9 +4628,17 @@ msgstr "到达第 7 天。"
 msgid "Reach level 10."
 msgstr "达到 10 级。"
 
+#. data/achievements.json: old_salt.about
+msgid "Reach level 15."
+msgstr "达到 15 级。"
+
 #. data/achievements.json: seasoned.about
 msgid "Reach level 5."
 msgstr "达到 5 级。"
+
+#. data/achievements.json: made_it.about
+msgid "Reach the good ending."
+msgstr "走到好结局。"
 
 msgid "Read it free"
 msgstr "免费阅读"
@@ -4393,6 +4659,18 @@ msgstr "雷德科纳酒店"
 #. data/fight_modes.json: reef_slide.name
 msgid "Reef Slide"
 msgstr "礁石滑行"
+
+#. data/achievements.json: lucky_line.about
+msgid "Reel in a treasure."
+msgstr "钓上来一件宝物。"
+
+#. data/achievements.json: every_treasure.about
+msgid "Reel in every kind of treasure."
+msgstr "把每种宝物都钓上来。"
+
+#. data/achievements.json: not_a_fish.about
+msgid "Reel in junk."
+msgstr "钓上来垃圾。"
 
 #. data/fight_modes.json: reel_spin.name
 msgid "Reel Spin"
@@ -4439,6 +4717,10 @@ msgstr "骑乘"
 
 msgid "Ride along"
 msgstr "搭他们的车"
+
+#. data/achievements.json: saddled_up.about
+msgid "Ride an egua."
+msgstr "骑一匹埃瓜。"
 
 #. data/land_games.json: ride_the_swell.name (a land game: Sinoi off the line)
 msgid "Ride the Swell"
@@ -4487,6 +4769,10 @@ msgstr "河流，山湖"
 
 msgid "Road events: try them"
 msgstr "路上事件：试玩"
+
+#. data/achievements.json: road_runner.name
+msgid "Road Runner"
+msgstr "赶路人"
 
 #. data/fish.json: dock_sanbi.aka
 msgid "Rock Sanbi"
@@ -4696,6 +4982,10 @@ msgstr "%s：不咬钩"
 msgid "Sabala"
 msgstr "萨巴拉"
 
+#. data/achievements.json: saddled_up.name
+msgid "Saddled Up"
+msgstr "备好鞍了"
+
 #. data/spots.json: boats.skiff.name
 msgid "Sail skiff"
 msgstr "帆船"
@@ -4807,6 +5097,10 @@ msgstr "存档已读取。"
 msgid "Save reset."
 msgstr "存档已重置。"
 
+#. data/achievements.json: savings.name
+msgid "Savings"
+msgstr "存款"
+
 #. data/road_events.json: saynas.text (an event on the road; kid friendly, plain words)
 msgid "Saynas play in the sand: \"Pohw-pohhhww!\" One tags along for a while."
 msgstr "赛纳在沙子里玩：“Pohw-pohhhww！”有一只跟了他一阵。"
@@ -4833,6 +5127,10 @@ msgstr "*唰唰唰*"
 #. data/road_events.json: sea_fog.title (an event on the road; kid friendly, plain words)
 msgid "Sea fog"
 msgstr "海雾"
+
+#. data/achievements.json: sea_legs.name
+msgid "Sea Legs"
+msgstr "海上的腿"
 
 #. data/places.json: Sanbi.water
 msgid "Sea, harbour"
@@ -4875,6 +5173,10 @@ msgstr "卖出"
 msgid "Sell %d fish: %s"
 msgid_plural "Sell %d fish: %s"
 msgstr[0] "卖 %d 条鱼：%s"
+
+#. data/achievements.json: market_regular.about
+msgid "Sell 500 fish."
+msgstr "卖出 500 条鱼。"
 
 #. data/achievements.json: first_sale.about
 msgid "Sell a fish at a market."
@@ -4952,12 +5254,24 @@ msgstr "分享"
 msgid "Shared Delta, Forkwaters and Deltamouth"
 msgstr "谢尔德三角洲、福克沃特斯和德尔塔茅斯"
 
+#. data/achievements.json: sharp_senses.name
+msgid "Sharp Senses"
+msgstr "敏锐的感觉"
+
 #, c-format
 msgid "Shiny %s"
 msgstr "闪亮的%s"
 
 msgid "Shiny fish"
 msgstr "闪亮鱼"
+
+#. data/achievements.json: shiny_scales.name
+msgid "Shiny Scales"
+msgstr "闪亮的鳞片"
+
+#. data/achievements.json: shiny_shelf.name
+msgid "Shiny Shelf"
+msgstr "闪亮的收藏"
 
 msgid "Shore"
 msgstr "岸边"
@@ -5154,8 +5468,16 @@ msgstr "弹弓抛竿"
 msgid "Slip past (Danger sense)"
 msgstr "溜过去（危险感知）"
 
+#. data/achievements.json: slipped_past.about
+msgid "Slip past an encounter with Danger sense."
+msgstr "靠危险感知躲过一次事件。"
+
 msgid "Slipped"
 msgstr "滑脱了"
+
+#. data/achievements.json: slipped_past.name
+msgid "Slipped Past"
+msgstr "溜过去了"
 
 #, c-format
 msgid "Slips past %d encounter a trip."
@@ -5206,6 +5528,10 @@ msgstr "悄悄穿过！"
 #. data/weather.json: weather snow
 msgid "Snow"
 msgstr "雪"
+
+#. data/achievements.json: snow_on_the_line.name
+msgid "Snow on the Line"
+msgstr "线上落雪"
 
 #. data/junk.json: junk_soggy_forway_and_you.name (junk or treasure from the World Lore)
 msgid "Soggy Forway and You"
@@ -5382,6 +5708,10 @@ msgstr "全部存入：%s"
 msgid "Store balls with Forway"
 msgstr "把球存进福威"
 
+#. data/achievements.json: savings.about
+msgid "Store balls with Forway."
+msgstr "把球币存在福威。"
+
 msgid "Stored with Forway"
 msgstr "存在福威"
 
@@ -5392,6 +5722,10 @@ msgstr "存在福威：%s"
 #. data/weather.json: weather storm
 msgid "Storm"
 msgstr "风暴"
+
+#. data/achievements.json: storm_rider.name
+msgid "Storm Rider"
+msgstr "暴风骑手"
 
 #. data/inns.json: names.Triangle.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Storm-Proof Hotel"
@@ -6130,6 +6464,10 @@ msgstr "拿走了他的%s。"
 msgid "Took his Egua."
 msgstr "牵走了他的埃瓜。"
 
+#. data/achievements.json: top_rod.name
+msgid "Top Rod"
+msgstr "顶级鱼竿"
+
 #. data/fish.json: topiela.name
 msgid "Topiela"
 msgstr "托皮耶拉"
@@ -6168,6 +6506,10 @@ msgstr "出发"
 #. data/achievements.json: long_haul.about
 msgid "Travel 100 circles."
 msgstr "旅行 100 圈。"
+
+#. data/achievements.json: far_and_wide.about
+msgid "Travel 500 circles."
+msgstr "旅行 500 圈。"
 
 msgid "Travel here"
 msgstr "去这里"
@@ -6544,6 +6886,14 @@ msgstr "哇’—大’家’伙’！"
 #. data/land_games.json: scare_them_off.hint (how to play it)
 msgid "Wild beasts creep out round the camp. Tap each one before it snaps up a bite of the backpack."
 msgstr "野兽从营地四周悄悄钻出来。在它们咬到背包之前，一个个点掉。"
+
+#. data/achievements.json: road_runner.about
+msgid "Win 10 land games on the road."
+msgstr "在路上赢 10 次陆地游戏。"
+
+#. data/achievements.json: every_escape.about
+msgid "Win every land game."
+msgstr "赢下每一种陆地游戏。"
 
 #. data/roundies.json: winga_feather.name
 msgid "Winga feather"

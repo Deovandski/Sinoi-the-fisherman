@@ -132,6 +132,10 @@ msgstr "Cá đao lướt bay rồi đuối sức. Cưỡi sóng của nó, đu�
 msgid "A gold ring someone lost to the water."
 msgstr "Một chiếc nhẫn vàng ai đó đánh rơi xuống nước."
 
+#. data/achievements.json: a_good_tent.name
+msgid "A Good Tent"
+msgstr "Một chiếc lều tốt"
+
 #. data/fish.json: tainhamu.description
 msgid "A greedy dock mullet. Keep up with it, then shake loose whatever it swallowed."
 msgstr "Cá đối bến cảng tham ăn. Bám sát nó, rồi lắc ra thứ nó đã nuốt."
@@ -178,6 +182,10 @@ msgstr "Một đàn khổng lồ"
 #. data/road_events.json: passing_school.text (an event on the road; kid friendly, plain words)
 msgid "A huge school of fish streams past the boat. Sinoi grabs his rod: time for some action!"
 msgstr "Một đàn cá khổng lồ lướt qua bên thuyền. Sinoi chộp lấy cần câu: đến lúc hành động rồi!"
+
+#. data/achievements.json: a_hundred_days.name
+msgid "A Hundred Days"
+msgstr "Một trăm ngày"
 
 msgid "A Husband Out of This World"
 msgstr "A Husband Out of This World"
@@ -647,6 +655,10 @@ msgstr "Giờ bán gì ở đây cũng làm đầy trái tim tiếp theo."
 msgid "Any sale now"
 msgstr "Bán gì cũng đầy"
 
+#. data/achievements.json: all_weathers.name
+msgid "Any Weather"
+msgstr "Mưa hay nắng"
+
 msgid "Aquamarine"
 msgstr "Aquamarine"
 
@@ -820,6 +832,10 @@ msgstr "Banhia Traveler's Inn"
 msgid "Barter with a Cruro"
 msgstr "Đổi chác với một Cruro"
 
+#. data/achievements.json: haggler.about
+msgid "Barter with a Cruro 10 times."
+msgstr "Đổi chác với một Cruro 10 lần."
+
 msgid "Bartering"
 msgstr "Mặc cả"
 
@@ -933,6 +949,10 @@ msgstr "Botoruka"
 msgid "Bounties"
 msgstr "Tiền thưởng"
 
+#. data/achievements.json: bounty_board.name
+msgid "Bounty Board"
+msgstr "Bảng tiền thưởng"
+
 #. data/achievements.json: bounty_paid.name
 msgid "Bounty Paid"
 msgstr "Đã nhận thưởng"
@@ -1011,6 +1031,10 @@ msgstr "ban ngày"
 msgid "by the campfire"
 msgstr "cạnh đống lửa trại"
 
+#. data/achievements.json: by_the_fire.name
+msgid "By the Fire"
+msgstr "Bên đống lửa"
+
 msgid "By the fire"
 msgstr "Bên đống lửa"
 
@@ -1063,9 +1087,29 @@ msgstr "Castle Mood Hostel"
 msgid "Catch 10 Hash fish."
 msgstr "Câu 10 con cá Hash."
 
+#. data/achievements.json: shiny_shelf.about
+msgid "Catch 10 shiny fish."
+msgstr "Câu 10 con cá óng ánh."
+
+#. data/achievements.json: prime_time.about
+msgid "Catch 25 Prime fish."
+msgstr "Câu 25 con cá Thượng hạng."
+
+#. data/achievements.json: half_the_journal.about
+msgid "Catch 30 kinds of fish."
+msgstr "Câu 30 loại cá."
+
+#. data/achievements.json: night_owl.about
+msgid "Catch 50 fish at night."
+msgstr "Câu 50 con cá vào ban đêm."
+
 #. data/achievements.json: full_net.about
 msgid "Catch 50 fish."
 msgstr "Câu 50 con cá."
+
+#. data/achievements.json: hash_heap.about
+msgid "Catch 50 Hash fish."
+msgstr "Câu 50 con cá Hash."
 
 #. data/achievements.json: old_hand.about
 msgid "Catch 500 fish."
@@ -1079,13 +1123,37 @@ msgstr "Câu một con Fihi."
 msgid "Catch a fish at night."
 msgstr "Câu một con cá vào ban đêm."
 
+#. data/achievements.json: storm_rider.about
+msgid "Catch a fish in a storm."
+msgstr "Câu một con cá trong bão."
+
+#. data/achievements.json: four_seasons.about
+msgid "Catch a fish in Asa, Paulin, Moacir and Adrian."
+msgstr "Câu một con cá vào Asa, Paulin, Moacir và Adrian."
+
+#. data/achievements.json: all_weathers.about
+msgid "Catch a fish in every kind of weather."
+msgstr "Câu một con cá trong mọi kiểu thời tiết."
+
+#. data/achievements.json: snow_on_the_line.about
+msgid "Catch a fish in the snow."
+msgstr "Câu một con cá trong tuyết."
+
 #. data/achievements.json: hash_hunter.about
 msgid "Catch a Hash fish."
 msgstr "Câu một con cá Hash."
 
+#. data/achievements.json: prime_catch.about
+msgid "Catch a Prime fish."
+msgstr "Câu một con cá Thượng hạng."
+
 #. data/achievements.json: namesake.about
 msgid "Catch a Sanbi."
 msgstr "Câu một con Sanbi."
+
+#. data/achievements.json: shiny_scales.about
+msgid "Catch a shiny fish in Fost Run."
+msgstr "Câu một con cá óng ánh ở Fost Run."
 
 #. data/achievements.json: every_fin.about
 msgid "Catch every kind of fish."
@@ -1161,6 +1229,10 @@ msgstr "Va chạm!"
 msgid "Clean up the waters"
 msgstr "Dọn sạch vùng nước"
 
+#. data/achievements.json: clean_waters.name
+msgid "Clean Waters"
+msgstr "Nước sạch"
+
 #. data/weather.json: weather clear
 msgid "Clear"
 msgstr "Quang đãng"
@@ -1203,6 +1275,10 @@ msgstr "Bờ biển"
 #. data/roundies.json: cocona_shell.name
 msgid "Cocona shell"
 msgstr "Vỏ Cocona"
+
+#. data/achievements.json: cold_hands.name
+msgid "Cold Hands"
+msgstr "Đôi tay lạnh cóng"
 
 #, c-format
 msgid "Collect it: %s"
@@ -1265,6 +1341,10 @@ msgstr "Trò chế tạo: %s"
 msgid "Craft something"
 msgstr "Làm gì đó"
 
+#. data/achievements.json: handmade.about
+msgid "Craft something."
+msgstr "Chế tạo một thứ gì đó."
+
 msgid "CRANK IT!"
 msgstr "QUAY MẠNH!"
 
@@ -1284,6 +1364,10 @@ msgstr "Thèm"
 #. data/road_events.json: crocus.title (an event on the road; kid friendly, plain words)
 msgid "Crocus in the reeds"
 msgstr "Crocus trong đám lau"
+
+#. data/achievements.json: sea_legs.about
+msgid "Cross the sea on a boat."
+msgstr "Vượt biển trên một con thuyền."
 
 #. data/places.json: Cruro.name
 msgid "Cruro"
@@ -1860,6 +1944,10 @@ msgstr "Endlessfog"
 msgid "Energy"
 msgstr "Năng lượng"
 
+#. data/achievements.json: eventful.name
+msgid "Eventful"
+msgstr "Nhiều biến cố"
+
 #. data/gear.json: tackle_gilded_hook.about
 msgid "Every catch is worth 20% more."
 msgstr "Mỗi con cá đáng giá thêm 20%."
@@ -1867,6 +1955,10 @@ msgstr "Mỗi con cá đáng giá thêm 20%."
 #. data/fish.json: botoruka.lore
 msgid "Every Deltacross party has a story about a charming stranger who left before dawn. The locals blame the Botoruka."
 msgstr "Bữa tiệc nào ở Deltacross cũng có chuyện một người lạ quyến rũ bỏ đi trước bình minh. Dân địa phương đổ lỗi cho Botoruka."
+
+#. data/achievements.json: every_escape.name
+msgid "Every Escape"
+msgstr "Mọi cuộc thoát thân"
 
 #. data/achievements.json: every_fin.name
 msgid "Every Fin"
@@ -1891,6 +1983,14 @@ msgstr "Mỗi bi Pearl cá Sinoi bán ở đây giúp ông thân hơn với thư
 #. data/achievements.json: every_port.name
 msgid "Every Port"
 msgstr "Mọi bến cảng"
+
+#. data/achievements.json: every_treasure.name
+msgid "Every Treasure"
+msgstr "Mọi kho báu"
+
+#. data/achievements.json: every_game.name
+msgid "Every Trick"
+msgstr "Mọi mánh khóe"
 
 #. data/fish.json: piratu.lore
 msgid "Every twenty minutes, all over the Cruro swamps: hrrrk. That's the Piratu coming up for air. Bring a saw."
@@ -1942,6 +2042,10 @@ msgstr "Falling Rock Tavern"
 #. data/places.json: Waterfall.water
 msgid "Falls, river"
 msgstr "Thác, sông"
+
+#. data/achievements.json: far_and_wide.name
+msgid "Far and Wide"
+msgstr "Khắp chốn"
 
 #. data/fish.json: magatum.description
 msgid "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Follow its wake, survive its runs, then match its tail beat."
@@ -2055,6 +2159,10 @@ msgstr "Giác quan câu cá: %s ở %s."
 
 msgid "Fish test"
 msgstr "Thử cá"
+
+#. data/achievements.json: cold_hands.about
+msgid "Fish the snow with Rakuja gel on the reel."
+msgstr "Câu trong tuyết với gel Rakuja trên ống cuộn."
 
 #. data/road_events.json: guards_fishing: a choice (a button)
 msgid "Fish with them"
@@ -2216,6 +2324,10 @@ msgstr "Bên trong có %s!"
 msgid "Found around %s"
 msgstr "Tìm thấy quanh %s"
 
+#. data/achievements.json: four_seasons.name
+msgid "Four Seasons"
+msgstr "Bốn mùa"
+
 #. data/backpack.json: bags.oilskin.about
 msgid "Four tabs: room for 16 Sanbi."
 msgstr "Bốn thẻ: chứa được 16 con Sanbi."
@@ -2279,6 +2391,10 @@ msgstr "Fuhrair"
 #. data/achievements.json: full_net.name
 msgid "Full Net"
 msgstr "Lưới đầy"
+
+#. data/achievements.json: fully_rigged.name
+msgid "Fully Rigged"
+msgstr "Trang bị đầy đủ"
 
 #, c-format
 msgid "Gained %d energy bar."
@@ -2386,6 +2502,10 @@ msgstr "Đi câu gần đây"
 msgid "Go fishing: %s"
 msgstr "Đi câu: %s"
 
+#. data/achievements.json: open_water.about
+msgid "Go ocean fishing."
+msgstr "Đi câu ngoài biển khơi."
+
 msgid "Go on"
 msgstr "Tiếp"
 
@@ -2459,12 +2579,20 @@ msgstr "Lắc hay lắm!"
 msgid "Green Circle Hotel"
 msgstr "Green Circle Hotel"
 
+#. data/achievements.json: hot_meals.about
+msgid "Grill 10 fish to a turn."
+msgstr "Nướng 10 con cá vừa tới."
+
 #, c-format
 msgid "Grill a %s"
 msgstr "Nướng %s"
 
 msgid "Grill a fish for supper? Cooked well, Sinoi wakes with more energy. Burnt, it's lost."
 msgstr "Nướng một con cá cho bữa tối? Chín vừa, Sinoi thức dậy với nhiều năng lượng hơn. Cháy thì mất."
+
+#. data/achievements.json: by_the_fire.about
+msgid "Grill a fish to a turn."
+msgstr "Nướng một con cá vừa tới."
 
 #, c-format
 msgid "Grill a young %s"
@@ -2507,6 +2635,10 @@ msgstr "Lính canh đi câu"
 msgid "G’on’—bi’e’"
 msgstr "Nào’—cắn’đi’"
 
+#. data/achievements.json: haggler.name
+msgid "Haggler"
+msgstr "Tay mặc cả"
+
 #. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Hah! Hooked! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Hah’! Hoo’d’!"
 msgstr "Ha’! Dí’nh’rồi’!"
@@ -2521,6 +2653,10 @@ msgstr "Half Face Hotel"
 #. data/eguas.json: child.about (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Half the fare on every trip, and saddlebags: one more tab in the backpack."
 msgstr "Nửa giá vé mỗi chuyến, và túi yên: thêm một thẻ trong ba lô."
+
+#. data/achievements.json: half_the_journal.name
+msgid "Half the Journal"
+msgstr "Nửa cuốn nhật ký"
 
 #. data/inns.json: names.Cruro.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Half-Cruro Guest Hut"
@@ -2540,6 +2676,14 @@ msgstr "Halfway Inn"
 msgid "Hand in"
 msgstr "Nộp"
 
+#. data/achievements.json: bounty_board.about
+msgid "Hand in 10 Hash bounties."
+msgstr "Nộp 10 tiền thưởng Hash."
+
+#. data/achievements.json: clean_waters.about
+msgid "Hand in 10 junk at a Forway embassy's cleanup."
+msgstr "Nộp 10 món rác cho đợt dọn dẹp của đại sứ quán Forway."
+
 #. data/achievements.json: bounty_paid.about
 msgid "Hand in a Hash bounty at a Forway embassy."
 msgstr "Nộp một tiền thưởng Hash tại đại sứ quán Forway."
@@ -2552,6 +2696,10 @@ msgstr[0] "Nộp một món rác (%d trong ba lô)"
 #. data/road_events.json: aldemeri_bandits: a choice (a button)
 msgid "Hand it over"
 msgstr "Đưa cho chúng"
+
+#. data/achievements.json: handmade.name
+msgid "Handmade"
+msgstr "Đồ thủ công"
 
 msgid "Hard"
 msgstr "Khó"
@@ -2617,6 +2765,10 @@ msgstr "Ban đêm, cá Hash thỉnh thoảng cắn câu ở đây."
 #. data/fish.json: hash_galokamp.name
 msgid "Hash Galokamp"
 msgstr "Hash Galokamp"
+
+#. data/achievements.json: hash_heap.name
+msgid "Hash Heap"
+msgstr "Đống cá Hash"
 
 #. data/fish.json: hash_hotasol.name
 msgid "Hash Hotasol"
@@ -2786,6 +2938,9 @@ msgstr "Cần nặng Sapphire"
 msgid "Here"
 msgstr "Ở đây"
 
+msgid "Hidden achievement"
+msgstr "Thành tựu ẩn"
+
 #. data/road_events.json: walking_skin: a choice (a button)
 msgid "Hide until they pass"
 msgstr "Trốn đến khi chúng đi qua"
@@ -2891,6 +3046,10 @@ msgstr "Nhà ở %s"
 
 msgid "Hooked!"
 msgstr "Dính câu!"
+
+#. data/achievements.json: hot_meals.name
+msgid "Hot Meals"
+msgstr "Bữa ăn nóng hổi"
 
 #. data/fish.json: hotasol.name
 msgid "Hotasol"
@@ -3086,6 +3245,10 @@ msgstr "Thịt nó có mùi thối và mùi kim loại. Mang về một miếng,
 msgid "Its radio waves hurt far worse than a Sanbi's. The docks pay to see one gone."
 msgstr "Sóng vô tuyến của nó gây đau hơn Sanbi nhiều. Bến tàu trả tiền để thấy nó biến mất."
 
+#. data/achievements.json: every_recipe.name
+msgid "Jack of All Trades"
+msgstr "Đa tài"
+
 #. data/junk.json: junk_jewelry.name (junk or treasure from the World Lore)
 msgid "Jewelry"
 msgstr "Trang sức"
@@ -3145,6 +3308,9 @@ msgstr "Chơi tiếp"
 msgid "Keep playing as long as you like. We truly appreciate it all. Spread the word!"
 msgstr "Cứ chơi tiếp bao lâu tùy thích. Chúng tôi thật lòng trân trọng tất cả. Hãy lan truyền nhé!"
 
+msgid "Keep playing to find out."
+msgstr "Cứ chơi tiếp sẽ biết."
+
 msgid "Keep them all"
 msgstr "Giữ hết"
 
@@ -3185,6 +3351,18 @@ msgstr "Hồ"
 #. data/places.json: Wingarest.water
 msgid "Lakes"
 msgstr "Hồ"
+
+#. data/achievements.json: legend_keeper.about
+msgid "Land 5 legends."
+msgstr "Câu được 5 con huyền thoại."
+
+#. data/achievements.json: every_game.about
+msgid "Land a fish with every fish game."
+msgstr "Câu được một con cá bằng mọi trò câu cá."
+
+#. data/achievements.json: legend_landed.about
+msgid "Land a legend."
+msgstr "Câu được một con huyền thoại."
 
 msgid "Land games: try them"
 msgstr "Trò chơi trên cạn: chơi thử"
@@ -3236,6 +3414,14 @@ msgstr "Để lại: %s"
 #. data/fish.json: topiela.lore
 msgid "Left your catch on the bank overnight? Gone. A Topiela crawled out of the swamp on its fin-legs and sank back into the mud."
 msgstr "Để mẻ cá trên bờ qua đêm à? Mất rồi. Một con Topiela bò ra khỏi đầm bằng chân vây rồi chìm lại vào bùn."
+
+#. data/achievements.json: legend_keeper.name
+msgid "Legend Keeper"
+msgstr "Người giữ huyền thoại"
+
+#. data/achievements.json: legend_landed.name
+msgid "Legend Landed"
+msgstr "Huyền thoại đã lên bờ"
 
 #, c-format
 msgid "Legendary %s"
@@ -3386,6 +3572,10 @@ msgstr "thấp"
 msgid "Luchuka"
 msgstr "Luchuka"
 
+#. data/achievements.json: lucky_line.name
+msgid "Lucky Line"
+msgstr "Sợi câu may mắn"
+
 #. data/achievements.json: lukewarm_catch.name
 msgid "Lukewarm Catch"
 msgstr "Mẻ cá âm ấm"
@@ -3405,6 +3595,10 @@ msgstr "Ẩn trong đầm lầy Sanbi, nơi người Cruro thu hoạch chính nh
 msgid "Lyngame"
 msgstr "Lyngame"
 
+#. data/achievements.json: made_it.name
+msgid "Made It"
+msgstr "Đã làm được"
+
 msgid "Made it!"
 msgstr "Thành công!"
 
@@ -3417,6 +3611,14 @@ msgstr "Menu chính"
 
 msgid "main road"
 msgstr "đường chính"
+
+#. data/achievements.json: prime_work.about
+msgid "Make a Prime craft."
+msgstr "Chế tạo một món Thượng hạng."
+
+#. data/achievements.json: every_recipe.about
+msgid "Make every recipe."
+msgstr "Chế tạo mọi công thức."
 
 msgid "Make something out of the junk in the backpack before bed."
 msgstr "Làm gì đó từ rác trong ba lô trước khi ngủ."
@@ -3435,6 +3637,10 @@ msgstr "Bản đồ và menu ban ngày"
 
 msgid "Market"
 msgstr "Chợ"
+
+#. data/achievements.json: market_regular.name
+msgid "Market Regular"
+msgstr "Khách quen chợ"
 
 msgid "Market: buys Hash fish, and pays extra"
 msgstr "Chợ: mua cá Hash, và trả thêm"
@@ -3484,6 +3690,10 @@ msgstr "Cần vừa Pearl"
 #. data/gear.json: rod_medium_sapphire.name
 msgid "Medium sapphire rod"
 msgstr "Cần vừa Sapphire"
+
+#. data/achievements.json: eventful.about
+msgid "Meet 25 encounters on the road."
+msgstr "Gặp 25 sự kiện trên đường."
 
 msgid "Merchant hearts"
 msgstr "Trái tim thương nhân"
@@ -3701,6 +3911,10 @@ msgstr "Màn đêm buông xuống"
 msgid "Night fishing"
 msgstr "Câu cá ban đêm"
 
+#. data/achievements.json: night_owl.name
+msgid "Night Owl"
+msgstr "Cú đêm"
+
 #. data/achievements.json: night_shift.name
 msgid "Night Shift"
 msgstr "Ca đêm"
@@ -3818,6 +4032,10 @@ msgstr "Thường"
 #. data/inns.json: road.names Forway-Sanbi (a road inn's name: write it by sound, as the glossary spells names)
 msgid "North Light Inn"
 msgstr "North Light Inn"
+
+#. data/achievements.json: not_a_fish.name
+msgid "Not a Fish"
+msgstr "Không phải cá"
 
 msgid "Not caught yet."
 msgstr "Chưa câu được."
@@ -3948,6 +4166,10 @@ msgstr "Old Fuhrair"
 msgid "Old Hand"
 msgstr "Tay lão luyện"
 
+#. data/achievements.json: old_salt.name
+msgid "Old Salt"
+msgstr "Lão thủy thủ"
+
 #. data/roundies.json: old_sigil.name
 msgid "Old sigil"
 msgstr "Ấn cổ"
@@ -4035,6 +4257,10 @@ msgstr "Lên đĩa!"
 msgid "Open sea, island"
 msgstr "Biển khơi, đảo"
 
+#. data/achievements.json: open_water.name
+msgid "Open Water"
+msgstr "Biển khơi"
+
 #. data/fish.json: ormorea.name
 msgid "Ormorea"
 msgstr "Ormorea"
@@ -4096,6 +4322,18 @@ msgstr "Nợ Forway %s"
 #, c-format
 msgid "Owed: %s"
 msgstr "Nợ: %s"
+
+#. data/achievements.json: top_rod.about
+msgid "Own a rod that can land a legend."
+msgstr "Sở hữu một cần câu câu được huyền thoại."
+
+#. data/achievements.json: fully_rigged.about
+msgid "Own a sapphire rod, reel and net."
+msgstr "Sở hữu cần, ống cuộn và lưới Sapphire."
+
+#. data/achievements.json: a_good_tent.about
+msgid "Own the Fost-lit pavilion."
+msgstr "Sở hữu Lều lớn thắp đá fost."
 
 msgid "Pack the fish first"
 msgstr "Xếp cá vào trước đã"
@@ -4302,6 +4540,18 @@ msgstr "Giá: %s"
 msgid "Prime"
 msgstr "Thượng hạng"
 
+#. data/achievements.json: prime_catch.name
+msgid "Prime Catch"
+msgstr "Mẻ cá thượng hạng"
+
+#. data/achievements.json: prime_time.name
+msgid "Prime Time"
+msgstr "Thời khắc thượng hạng"
+
+#. data/achievements.json: prime_work.name
+msgid "Prime Work"
+msgstr "Tay nghề thượng hạng"
+
 #. data/fish.json: ptaina.name
 msgid "Ptaina"
 msgstr "Ptaina"
@@ -4316,6 +4566,10 @@ msgstr "Xông qua luôn!"
 #. data/road_events.json: bandit_leftovers: a choice (a button)
 msgid "Push on: it's a trap"
 msgstr "Đi tiếp: đó là bẫy"
+
+#. data/achievements.json: sharp_senses.about
+msgid "Put 5 points into Fish sense."
+msgstr "Dồn 5 điểm vào Giác quan câu cá."
 
 msgid "Quality"
 msgstr "Chất lượng"
@@ -4358,6 +4612,10 @@ msgstr "Cá hiếm cắn câu thường hơn."
 msgid "Rarer fish"
 msgstr "Cá hiếm hơn"
 
+#. data/achievements.json: a_hundred_days.about
+msgid "Reach day 100."
+msgstr "Đến ngày 100."
+
 #. data/achievements.json: a_month_out.about
 msgid "Reach day 30."
 msgstr "Đến ngày 30."
@@ -4370,9 +4628,17 @@ msgstr "Đến ngày 7."
 msgid "Reach level 10."
 msgstr "Đạt cấp 10."
 
+#. data/achievements.json: old_salt.about
+msgid "Reach level 15."
+msgstr "Đạt cấp 15."
+
 #. data/achievements.json: seasoned.about
 msgid "Reach level 5."
 msgstr "Đạt cấp 5."
+
+#. data/achievements.json: made_it.about
+msgid "Reach the good ending."
+msgstr "Đi đến kết thúc tốt đẹp."
 
 msgid "Read it free"
 msgstr "Đọc miễn phí"
@@ -4393,6 +4659,18 @@ msgstr "Red Corner Hotel"
 #. data/fight_modes.json: reef_slide.name
 msgid "Reef Slide"
 msgstr "Trượt rạn san hô"
+
+#. data/achievements.json: lucky_line.about
+msgid "Reel in a treasure."
+msgstr "Kéo lên một kho báu."
+
+#. data/achievements.json: every_treasure.about
+msgid "Reel in every kind of treasure."
+msgstr "Kéo lên mọi loại kho báu."
+
+#. data/achievements.json: not_a_fish.about
+msgid "Reel in junk."
+msgstr "Kéo lên rác."
 
 #. data/fight_modes.json: reel_spin.name
 msgid "Reel Spin"
@@ -4439,6 +4717,10 @@ msgstr "Cưỡi"
 
 msgid "Ride along"
 msgstr "Đi cùng"
+
+#. data/achievements.json: saddled_up.about
+msgid "Ride an egua."
+msgstr "Cưỡi một con egua."
 
 #. data/land_games.json: ride_the_swell.name (a land game: Sinoi off the line)
 msgid "Ride the Swell"
@@ -4487,6 +4769,10 @@ msgstr "Sông, hồ trên núi"
 
 msgid "Road events: try them"
 msgstr "Sự kiện trên đường: chơi thử"
+
+#. data/achievements.json: road_runner.name
+msgid "Road Runner"
+msgstr "Kẻ chạy đường"
 
 #. data/fish.json: dock_sanbi.aka
 msgid "Rock Sanbi"
@@ -4696,6 +4982,10 @@ msgstr "%s: không con nào cắn câu"
 msgid "Sabala"
 msgstr "Sabala"
 
+#. data/achievements.json: saddled_up.name
+msgid "Saddled Up"
+msgstr "Đã thắng yên"
+
 #. data/spots.json: boats.skiff.name
 msgid "Sail skiff"
 msgstr "Thuyền buồm nhỏ"
@@ -4807,6 +5097,10 @@ msgstr "Đã tải bản lưu."
 msgid "Save reset."
 msgstr "Đã đặt lại bản lưu."
 
+#. data/achievements.json: savings.name
+msgid "Savings"
+msgstr "Tiền tiết kiệm"
+
 #. data/road_events.json: saynas.text (an event on the road; kid friendly, plain words)
 msgid "Saynas play in the sand: \"Pohw-pohhhww!\" One tags along for a while."
 msgstr "Những con Sayna chơi đùa trên cát: \"Pohw-pohhhww!\" Một con đi theo một lúc."
@@ -4833,6 +5127,10 @@ msgstr "*nguệch ngoạc*"
 #. data/road_events.json: sea_fog.title (an event on the road; kid friendly, plain words)
 msgid "Sea fog"
 msgstr "Sương mù trên biển"
+
+#. data/achievements.json: sea_legs.name
+msgid "Sea Legs"
+msgstr "Chân biển"
 
 #. data/places.json: Sanbi.water
 msgid "Sea, harbour"
@@ -4875,6 +5173,10 @@ msgstr "Bán"
 msgid "Sell %d fish: %s"
 msgid_plural "Sell %d fish: %s"
 msgstr[0] "Bán %d con cá: %s"
+
+#. data/achievements.json: market_regular.about
+msgid "Sell 500 fish."
+msgstr "Bán 500 con cá."
 
 #. data/achievements.json: first_sale.about
 msgid "Sell a fish at a market."
@@ -4952,12 +5254,24 @@ msgstr "Chia sẻ"
 msgid "Shared Delta, Forkwaters and Deltamouth"
 msgstr "Shared Delta, Forkwaters và Deltamouth"
 
+#. data/achievements.json: sharp_senses.name
+msgid "Sharp Senses"
+msgstr "Giác quan nhạy bén"
+
 #, c-format
 msgid "Shiny %s"
 msgstr "%s óng ánh"
 
 msgid "Shiny fish"
 msgstr "Cá óng ánh"
+
+#. data/achievements.json: shiny_scales.name
+msgid "Shiny Scales"
+msgstr "Vảy óng ánh"
+
+#. data/achievements.json: shiny_shelf.name
+msgid "Shiny Shelf"
+msgstr "Kệ óng ánh"
 
 msgid "Shore"
 msgstr "Bờ"
@@ -5154,8 +5468,16 @@ msgstr "Quăng ná"
 msgid "Slip past (Danger sense)"
 msgstr "Lẻn qua (giác quan nguy hiểm)"
 
+#. data/achievements.json: slipped_past.about
+msgid "Slip past an encounter with Danger sense."
+msgstr "Lách qua một sự kiện nhờ Giác quan nguy hiểm."
+
 msgid "Slipped"
 msgstr "Tuột"
+
+#. data/achievements.json: slipped_past.name
+msgid "Slipped Past"
+msgstr "Lách qua"
 
 #, c-format
 msgid "Slips past %d encounter a trip."
@@ -5206,6 +5528,10 @@ msgstr "Lẻn qua!"
 #. data/weather.json: weather snow
 msgid "Snow"
 msgstr "Tuyết"
+
+#. data/achievements.json: snow_on_the_line.name
+msgid "Snow on the Line"
+msgstr "Tuyết trên dây câu"
 
 #. data/junk.json: junk_soggy_forway_and_you.name (junk or treasure from the World Lore)
 msgid "Soggy Forway and You"
@@ -5382,6 +5708,10 @@ msgstr "Gửi tất cả: %s"
 msgid "Store balls with Forway"
 msgstr "Gửi bi ở Forway"
 
+#. data/achievements.json: savings.about
+msgid "Store balls with Forway."
+msgstr "Gửi bi ở Forway."
+
 msgid "Stored with Forway"
 msgstr "Đã gửi ở Forway"
 
@@ -5392,6 +5722,10 @@ msgstr "Đã gửi ở Forway: %s"
 #. data/weather.json: weather storm
 msgid "Storm"
 msgstr "Bão"
+
+#. data/achievements.json: storm_rider.name
+msgid "Storm Rider"
+msgstr "Kẻ cưỡi bão"
 
 #. data/inns.json: names.Triangle.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Storm-Proof Hotel"
@@ -6130,6 +6464,10 @@ msgstr "Lấy %s của anh."
 msgid "Took his Egua."
 msgstr "Dắt Egua của anh đi."
 
+#. data/achievements.json: top_rod.name
+msgid "Top Rod"
+msgstr "Cần câu đỉnh nhất"
+
 #. data/fish.json: topiela.name
 msgid "Topiela"
 msgstr "Topiela"
@@ -6168,6 +6506,10 @@ msgstr "Đi đến"
 #. data/achievements.json: long_haul.about
 msgid "Travel 100 circles."
 msgstr "Đi 100 vòng."
+
+#. data/achievements.json: far_and_wide.about
+msgid "Travel 500 circles."
+msgstr "Đi 500 vòng."
 
 msgid "Travel here"
 msgstr "Đi đến đây"
@@ -6544,6 +6886,14 @@ msgstr "ÔI’—con’bự’!"
 #. data/land_games.json: scare_them_off.hint (how to play it)
 msgid "Wild beasts creep out round the camp. Tap each one before it snaps up a bite of the backpack."
 msgstr "Thú hoang lẻn ra quanh trại. Chạm từng con trước khi nó đớp một miếng vào ba lô."
+
+#. data/achievements.json: road_runner.about
+msgid "Win 10 land games on the road."
+msgstr "Thắng 10 trò trên cạn trên đường."
+
+#. data/achievements.json: every_escape.about
+msgid "Win every land game."
+msgstr "Thắng mọi trò trên cạn."
 
 #. data/roundies.json: winga_feather.name
 msgid "Winga feather"

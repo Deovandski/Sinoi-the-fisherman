@@ -198,6 +198,8 @@ static func start(save: Dictionary, place: String, fishing: Dictionary) -> Dicti
 	play.trip = {"place": place, "kind": str(fishing.get("kind", "shore")), "spot": str(fishing.get("spot", "")), "night": TimeKeeper.is_night(save)}
 	if water != "":
 		play.trip.water = water
+	if str(fishing.get("kind", "")) == "ocean":
+		Achievements.count(save, "ocean_trips")   # Open Water (issue #513)
 	return {"ok": true, "reason": "", "outcome": ""}
 
 

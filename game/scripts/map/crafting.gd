@@ -167,6 +167,11 @@ static func finish(save: Dictionary, bag: Backpack, r: Dictionary, won: bool, sh
 		return out
 	var q := quality_for(share_left)
 	out.quality = q
+	# Achievements (issue #513): a craft, a Prime one, and the recipes made.
+	Achievements.count(save, "crafts")
+	if q >= 3:
+		Achievements.count(save, "prime_crafts")
+	Achievements.add_to_set(save, "recipes", str(r.get("id", "")))
 	var item := str(r.get("makes", ""))
 	if item != "":
 		var value := worth(item, q)
@@ -238,6 +243,7 @@ static func use_carried(save: Dictionary, bag: Backpack, weather: String) -> Arr
 					_take_one(bag, id)
 					effects(save)["gel"] = true
 					used.append(id)
+					Achievements.count(save, "gel_used")   # Cold Hands (issue #513)
 	if not used.is_empty():
 		save.play.backpack = bag.to_dict()
 	return used

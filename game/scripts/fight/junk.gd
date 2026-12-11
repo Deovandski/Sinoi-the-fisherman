@@ -181,6 +181,7 @@ static func hand_in(save: Dictionary, bag: Backpack, place: String) -> int:
 	# The least worth first: what nobody buys.
 	junk.sort_custom(func(a, b): return int(a.get("data", {}).get("value", 0)) < int(b.get("data", {}).get("value", 0)))
 	bag.remove(junk[0])
+	Achievements.count(save, "junk_handed")   # Clean Waters (issue #513)
 	var split := Loans.garnish(save, int(cleanup().get("pearls", 2)))
 	save.pearls = int(save.get("pearls", 0)) + int(split.kept)
 	var day := int(save.play.get("day", 1))

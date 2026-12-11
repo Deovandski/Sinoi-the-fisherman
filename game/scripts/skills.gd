@@ -87,6 +87,8 @@ static func spend(save: Dictionary, skill: String) -> bool:
 	var p := progress(save)
 	p.points = int(p.points) - 1
 	p.skills[skill] = level(save, skill) + 1
+	if skill == "sense":   # Sharp Senses (issue #513)
+		Achievements.highest(save, "sense_points", level(save, skill))
 	return true
 
 

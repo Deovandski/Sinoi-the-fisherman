@@ -18,8 +18,13 @@ extends RefCounted
 ## Play (PlayGames) when that's connected.
 
 const DATA := "res://data/achievements.json"
-## Stats that are sets of ids (their value is how many).
-const SETS := ["species", "places", "trinkets"]
+## Stats that are sets of ids (their value is how many). Issue #513 added
+## the weathers and seasons a fish was caught in, the fish games that landed
+## one, the treasures reeled in, the recipes made, the land games won, the
+## sapphire pieces owned (rod, reel, net) and the camps owned.
+const SETS := ["species", "places", "trinkets", "weathers", "seasons", "modes_won", "treasures", "recipes", "land_games", "sapphire_gear", "camps"]
+## The pieces of Fully Rigged's set.
+const SAPPHIRE := ["rod", "reel", "net"]
 
 static var _config: Dictionary
 ## Newly unlocked ids not shown yet (AchievementToasts takes them).
@@ -100,6 +105,48 @@ static func caught(save: Dictionary, fish: Dictionary, night: bool) -> Array[Str
 	return out
 
 
+## The rest of a catch (issue #513): its quality, a shiny or a legend, the
+## weather and season it bit in, and the fish game that landed it.
+## `info`: {"quality", "shiny", "legend", "weather", "season", "mode"}.
+static func landed(save: Dictionary, info: Dictionary) -> Array[String]:
+	var out: Array[String] = []
+	var top := maxi(FishCatalog.rewards().get("quality_names", [0, 0, 0, 0]).size() - 1, 1)
+	if int(info.get("quality", 0)) >= top:
+		out.append_array(count(save, "prime_caught"))
+	if bool(info.get("shiny", false)):
+		out.append_array(count(save, "shiny_caught"))
+	if bool(info.get("legend", false)):
+		out.append_array(count(save, "legends_caught"))
+	for key in [["weather", "weathers"], ["season", "seasons"], ["mode", "modes_won"]]:
+		var id := str(info.get(key[0], ""))
+		if id != "":
+			out.append_array(add_to_set(save, key[1], id))
+	return out
+
+
+## Junk or a treasure on the line (issue #513).
+static func junk_landed(save: Dictionary, item: String) -> Array[String]:
+	if Junk.is_treasure(item):
+		var out := count(save, "treasure_caught")
+		out.append_array(add_to_set(save, "treasures", item))
+		return out
+	return count(save, "junk_caught")
+
+
+## A piece of gear bought (issue #513): the legend rod, the sapphire pieces,
+## the camps.
+static func bought(save: Dictionary, id: String) -> Array[String]:
+	var out: Array[String] = []
+	var kind := Gear.kind_of(id)
+	if bool(Gear.entry(id).get("legend", false)):
+		out.append_array(count(save, "legend_rod"))
+	if id.ends_with("_sapphire") and SAPPHIRE.has(kind):
+		out.append_array(add_to_set(save, "sapphire_gear", kind))
+	if kind == "camp":
+		out.append_array(add_to_set(save, "camps", id))
+	return out
+
+
 ## The purse, after anything that pays (a sale, a bounty, a loan).
 static func purse(save: Dictionary) -> Array[String]:
 	return highest(save, "pearls_held", int(save.get("pearls", 0)))
@@ -126,6 +173,20 @@ static func goal(a: Dictionary) -> int:
 				return Travel.places().filter(func(p): return not Travel.off_limits(str(p.id))).size()
 			"trinkets":
 				return Roundies.trinkets().size()
+			"weathers":
+				return Weather.kinds().size()
+			"seasons":
+				return Seasons.ALL.size()
+			"modes_won":
+				return FightCatalog.entries().size()
+			"treasures":
+				return Junk.items().filter(func(j): return str(j.get("kind", "")) == "treasure").size()
+			"recipes":
+				return Crafting.recipes().size()
+			"land_games":   # the land games, not the craft games
+				return (LandGames.data().get("games", []) as Array).size()
+			"sapphire_gear":
+				return SAPPHIRE.size()
 	return int(g)
 
 
@@ -136,6 +197,8 @@ static func progress(save: Dictionary, a: Dictionary) -> int:
 	var value := 0
 	if a.has("fish"):
 		value = 1 if (stats.get("species", []) as Array).has(str(a.fish)) else 0
+	elif a.has("member"):   # one id of a set (a weather, a camp)
+		value = 1 if (stats.get(stat, []) as Array).has(str(a.member)) else 0
 	elif SETS.has(stat):
 		value = (stats.get(stat, []) as Array).size()
 	else:

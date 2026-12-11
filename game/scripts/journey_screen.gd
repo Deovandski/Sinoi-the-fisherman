@@ -405,6 +405,10 @@ func _grill(fish: String, option: Dictionary, i: int, extra: int, slow: int) -> 
 	run.finished.connect(func(won: bool):
 		view.burnt = not won
 		var bars := Grill.eat(_save, fish, won)
+		if won:   # By the Fire, Hot Meals, a land game won (issue #513)
+			Achievements.count(_save, "grilled")
+			Achievements.count(_save, "land_won")
+			Achievements.add_to_set(_save, "land_games", Grill.GAME)
 		SaveManager.save_local()
 		await get_tree().create_timer(1.0).timeout
 		run.queue_free()
@@ -675,6 +679,7 @@ func _show_event(e: Dictionary, i: int) -> void:
 		Sound.play("bite")
 	else:
 		Sound.scratch()
+	Achievements.count(_save, "encounters")   # Eventful (issue #513)
 	var card := RoadEventCard.new()
 	add_child(card)
 	var choices: Array = (e.get("choices", []) as Array).duplicate()
@@ -691,6 +696,7 @@ func _show_event(e: Dictionary, i: int) -> void:
 func _on_choice(card: RoadEventCard, e: Dictionary, choice: Dictionary, i: int) -> void:
 	if choice.get("slip", false):
 		_save.play.journey.slips = int(_save.play.journey.get("slips", 0)) + 1
+		Achievements.count(_save, "slipped")   # Slipped Past (issue #513)
 		card.show_result(tr("Sinoi slipped past."), [])
 		card.done.connect(func(): _after_circle(i), CONNECT_ONE_SHOT)
 		return
@@ -710,6 +716,9 @@ func _on_choice(card: RoadEventCard, e: Dictionary, choice: Dictionary, i: int) 
 		escape.start(str(choice.play), tr(str(e.title)), level, "", "", str(choice.get("hero", "")), Egua.escape_bonus(_save))
 		escape.finished.connect(func(won: bool):
 			escape.queue_free()
+			if won:   # Road Runner, Every Escape (issue #513)
+				Achievements.count(_save, "land_won")
+				Achievements.add_to_set(_save, "land_games", str(choice.play))
 			card.visible = true
 			_resolve(card, choice.get("win" if won else "lose", {}), tr("Made it!") if won else tr("Didn't make it."), i))
 		return
