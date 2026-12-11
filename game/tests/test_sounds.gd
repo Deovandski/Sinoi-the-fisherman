@@ -5,7 +5,7 @@ const AudioScript := preload("res://scripts/autoload/audio.gd")
 
 ## Every name the game plays (grep Sound.play / Sound.music in scripts/).
 const SFX := ["bite", "cast", "coin", "coins", "energy_out", "escape", "fanfare", "pack", "reel", "shock", "sleep", "snore", "spit", "splash", "throw_back", "travel", "ui_tap", "yawn"]
-const MUSIC := ["title", "world", "day", "night", "inn"]   # the vibes (music.json)
+const MUSIC := ["title", "world:day", "world:night", "day", "night", "inn:day", "inn:night", "trouble"]   # every screen, by day and night (music.json, issue #498)
 
 var _failures := 0
 
@@ -55,7 +55,7 @@ func _init() -> void:
 	var player: AudioStreamPlayer = audio._music
 	audio.music("day")
 	await process_frame
-	_check(MusicCatalog.tagged("title").has(song) and audio.now_playing() == song and audio._music == player and player.playing, "day fishing keeps the main menu's song: every main menu track also plays there (#419) (%s)" % song)
+	_check(MusicCatalog.tagged("intro").has(song) and audio.now_playing() == song and audio._music == player and player.playing, "day fishing keeps the main menu's song: every main menu track also plays there (#419) (%s)" % song)
 	audio.music("sincera")
 	await process_frame
 	_check(audio._music != player and audio._music.playing and player.playing, "a new track cross-fades in while the old one fades out")
@@ -74,29 +74,25 @@ func _init() -> void:
 	_check(not audio.is_scratched() and not audio._music.stream_paused, "a new screen's music ends a scratch at once")
 	audio.stop_music()
 	# Deo's soundtrack (issue #182): every track in music.json exists in
-	# assets/music, every file there is in music.json, and the vibes pick
-	# the right ones.
+	# assets/music, and every file there is in music.json.
 	for t in MusicCatalog.all():
 		_check(audio.path_of("music", t).begins_with("res://assets/music/"), "music.json's %s is in assets/music" % t)
 	for f in Sound.names("music"):
 		_check(MusicCatalog.all().has(f), "assets/music/%s.ogg has a line in music.json" % f)
 	var title_tracks: Array[String] = audio.tracks_for("title")
 	title_tracks.sort()
-	_check(title_tracks == ["blue-scales-slow", "fish-for-life", "fish-for-life-bossa-style"], "the main menu plays Blue Scales (slow) and both Fish for Life tracks (#419, #426) (%s)" % str(title_tracks))
+	_check(title_tracks == ["blue-scales-slow", "fish-for-life", "fish-for-life-bossa-style"], "the main menu plays the intro songs: Blue Scales (slow) and both Fish for Life (#419, #426, #498) (%s)" % str(title_tracks))
 	_check(audio.tracks_for("day").has("fish-for-life") and audio.tracks_for("day").has("fish-for-life-bossa-style"), "day fishing can play both Fish for Life tracks (#419)")
-	_check(audio.tracks_for("world").has("blue-scales-slow"), "Blue Scales (slow) still plays anywhere but the main menu")
-	var world: Array[String] = audio.tracks_for("world")
-	_check(world.has("lifes-good") and world.has("blue-scales-slow") and not world.has("sincera") and world.size() == _expected(audio, "world"), "the world plays its own tracks and the ones for anywhere, not the night ones (%d)" % world.size())
 	var night: Array[String] = audio.tracks_for("night")
-	_check(night.has("sincera") and night.has("sway-do-reggae-banjo") and night.has("fishing-for-a-future") and night.size() == _expected(audio, "night"), "night fishing plays the night tracks and the ones for anywhere (%d)" % night.size())
+	_check(night.has("sincera") and night.has("sway-do-reggae-banjo") and not night.has("lifes-good"), "night fishing plays night songs, not day ones")
 	# No halfway alts (issue #371, undoing #342): every song starts at its beginning.
 	_check(audio.tracks_for("sincera") == ["sincera"] and not night.any(func(t): return "#" in t), "every song plays whole, from its start")
-	var inn: Array[String] = audio.tracks_for("inn")
-	_check(inn.has("sway-do-banjo") and inn.has("sincera-too") and not inn.has("sincera"), "the inn plays the tracks Deo labelled for it, and the ones for anywhere")
-	_check(Sound.has_track("world") and Sound.has_track("sincera") and not Sound.has_track("nowhere"), "has_track knows vibes and tracks, not anything else")
-	_check(Sound.track_for("world", "no_such_city", "winter") == "world", "no city or season tracks: the plain vibe")
-	_check(Sound.track_for("night", "", "") == "night", "no place or season: the plain vibe")
-	_test_whistling_away(audio)
+	_check(Sound.has_track("world:day") and Sound.has_track("sincera") and not Sound.has_track("nowhere"), "has_track knows screens and tracks, not anything else")
+	_check(Sound.track_for("world", true) == "world:night" and Sound.track_for("world", false) == "world:day" and Sound.track_for("night") == "night", "the map follows the time of day; fishing names its own")
+	_test_new_songs()
+	_test_tags_complete()
+	await _test_keep_the_vibe(audio)
+	_test_prefer()
 	_test_unused_music()
 	_test_trouble(audio)
 	_test_inn_and_road(audio)
@@ -108,61 +104,113 @@ func _init() -> void:
 	quit(1 if _failures > 0 else 0)
 
 
-## How many songs a vibe should play: its tracks and the ones for anywhere,
-## counted from music.json.
-## Issue #424: "Life's Good (Whistling Away)" plays only in day fishing.
-func _test_whistling_away(audio: Node) -> void:
-	_check(MusicCatalog.data().tracks["lifes-good-whistling-away"].vibes == ["day"], "Life's Good (Whistling Away) is tagged day only")
-	_check(audio.tracks_for("day").has("lifes-good-whistling-away"), "day fishing can play Life's Good (Whistling Away)")
-	for vibe in ["title", "world", "night", "inn"]:
-		_check(not audio.tracks_for(vibe).has("lifes-good-whistling-away"), "Life's Good (Whistling Away) doesn't play in %s" % vibe)
+## Issue #498: Deo's three new songs and his tags for them.
+func _test_new_songs() -> void:
+	for t in ["sway-of-the-banjo", "bossa-do-banjo"]:
+		_check(MusicCatalog.tags_of(t) == ["fast", "instrumental", "day"], "%s is fast, instrumental, day (%s)" % [t, str(MusicCatalog.tags_of(t))])
+		_check(MusicCatalog.tracks("day").has(t) and not MusicCatalog.tracks("night").has(t), "%s plays by day" % t)
+	_check(MusicCatalog.tags_of("half-time-shadow") == ["fast", "instrumental", "night"], "Half-Time Shadow is fast, instrumental, night")
+	_check(MusicCatalog.tracks("night").has("half-time-shadow") and MusicCatalog.tracks("world:night").has("half-time-shadow"), "Half-Time Shadow plays at night")
+	_check(MusicCatalog.tags_of("dies-irie") == ["intense", "dark", "instrumental", "day", "night"], "Dies Irie is instrumental, intense, dark, day and night (Deo)")
+	# Deo's corrections to Claude's guesses.
+	for t in ["blue-scales-slow", "fishing-for-a-future", "lifes-good", "lifes-good-too", "lifes-good-whistling-away"]:
+		_check(MusicCatalog.tags_of(t).has("voiced"), "%s is voiced (Deo)" % t)
+	for t in ["sincera", "sincera-too"]:
+		_check(MusicCatalog.tags_of(t).has("instrumental"), "%s is instrumental (Deo)" % t)
 
 
-## Issue #428: every track has a place; MusicCatalog.unused() finds one that
-## doesn't (no vibes, or vibes the game never asks for).
+## Every track's tags are known ones; every track is voiced or instrumental
+## (not both), and fits the day, the night or both.
+func _test_tags_complete() -> void:
+	var known := MusicCatalog.all_tags()
+	for t in MusicCatalog.all():
+		var own: Array = MusicCatalog.data().tracks[t].get("tags", [])
+		_check(own.all(func(tag): return known.has(tag)), "%s's tags are all in music.json's tags (%s)" % [t, str(own)])
+		_check(own.has("voiced") != own.has("instrumental"), "%s is voiced or instrumental" % t)
+		_check(own.has("day") or own.has("night"), "%s fits the day, the night or both" % t)
+		_check(not (own.has("chill") and own.has("fast")), "%s isn't both chill and fast" % t)
+
+
+## The vibe only changes when it has to (Deo: "let songs play through
+## different screens if the vibe match"): a song that fits the next screen
+## keeps playing; one that doesn't fades out.
+func _test_keep_the_vibe(audio: Node) -> void:
+	audio.music("sway-of-the-banjo")   # a day song, instrumental: fits the map by day and day fishing
+	await process_frame
+	var player: AudioStreamPlayer = audio._music
+	audio.music("world:day")
+	await process_frame
+	_check(audio.now_playing() == "sway-of-the-banjo" and audio._music == player, "the map by day keeps a day song going")
+	audio.music("day")
+	await process_frame
+	_check(audio.now_playing() == "sway-of-the-banjo" and audio._music == player, "and so does day fishing after it")
+	audio.music("world:night")
+	await process_frame
+	_check(audio.now_playing() != "sway-of-the-banjo" and MusicCatalog.tags_of(audio.now_playing()).has("night"), "at night the map changes it for a night song")
+	audio.music("trouble")
+	await process_frame
+	_check(audio.now_playing() == "dies-irie", "Itanema's trouble changes it for Dies Irie")
+	audio.stop_music()
+
+
+## A screen's preferred tags come first more often: day fishing prefers chill
+## and voiced, the map instrumental.
+func _test_prefer() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 498
+	var firsts := {}
+	var day := MusicCatalog.tracks("day")
+	for i in 600:
+		var first: String = MusicCatalog.shuffled(day, "day", rng)[0]
+		firsts[first] = int(firsts.get(first, 0)) + 1
+	var voiced := 0
+	for t in firsts:
+		if MusicCatalog.tags_of(t).has("voiced"):
+			voiced += int(firsts[t])
+	_check(voiced > 400, "day fishing starts with a chill voiced song most of the time (%d of 600)" % voiced)
+	_check(MusicCatalog.weight("sway-of-the-banjo", "world:day") > MusicCatalog.weight("lifes-good-too", "world:day"), "the map prefers an instrumental to a voiced song")
+	_check(MusicCatalog.tracks("world:day").has("lifes-good-too"), "but still plays voiced ones")
+	_check(MusicCatalog.shuffled(day, "day", rng).size() == day.size(), "a shuffle keeps every song")
+
+
+## Issue #428: every track has a place; MusicCatalog.unused() finds one whose
+## tags fit no screen.
 func _test_unused_music() -> void:
 	_check(MusicCatalog.unused().is_empty(), "every track in music.json plays somewhere (unused: %s)" % str(MusicCatalog.unused()))
 	var saved: Dictionary = MusicCatalog.data().tracks.duplicate(true)
-	MusicCatalog.data().tracks["test-a"] = {"title": "A", "vibes": []}
-	MusicCatalog.data().tracks["test-b"] = {"title": "B", "vibes": ["nowhere"]}
-	MusicCatalog.data().tracks["test-c"] = {"title": "C", "vibes": ["night_sanbi_summer"]}
+	MusicCatalog.data().tracks["test-a"] = {"title": "A", "tags": []}
+	MusicCatalog.data().tracks["test-b"] = {"title": "B", "tags": ["fast", "instrumental"]}
+	MusicCatalog.data().tracks["test-c"] = {"title": "C", "tags": ["intense", "day"]}
+	MusicCatalog.data().tracks["test-d"] = {"title": "D", "tags": ["intro", "voiced"]}
 	var found := MusicCatalog.unused()
-	_check(found.has("test-a") and found.has("test-b") and not found.has("test-c"), "no vibes or a vibe never asked for is unused; a narrowed vibe counts (%s)" % str(found))
+	_check(found.has("test-a") and found.has("test-b") and found.has("test-c") and not found.has("test-d"), "no time of day, or only an asked-for tag without its pair, is unused; intro plays on the main menu (%s)" % str(found))
 	MusicCatalog.data().tracks = saved
 
 
 ## Issue #434: "Dies Irie" is the trouble music, alone: Itanema's screens and
 ## the endings play it and nothing else, and it plays nowhere else.
 func _test_trouble(audio: Node) -> void:
-	_check(audio.tracks_for("trouble") == ["dies-irie"], "trouble plays Dies Irie alone, none of the 'any' tracks (%s)" % str(audio.tracks_for("trouble")))
-	for vibe in ["title", "world", "day", "night", "inn"]:
-		_check(not audio.tracks_for(vibe).has("dies-irie"), "Dies Irie doesn't play in %s" % vibe)
+	_check(audio.tracks_for("trouble") == ["dies-irie"], "trouble needs intense and dark: Dies Irie alone (%s)" % str(audio.tracks_for("trouble")))
+	for k in MusicCatalog.screen_keys():
+		if k != "trouble":
+			_check(not audio.tracks_for(k).has("dies-irie"), "Dies Irie doesn't play in %s: intense and dark play only when asked" % k)
 	for path in ["res://scripts/itanema.gd", "res://scripts/game_over.gd", "res://scripts/good_ending.gd", "res://scripts/shark_screen.gd"]:
 		_check(FileAccess.get_file_as_string(path).contains("Sound.music(\"trouble\")"), "%s plays the trouble music" % path.get_file())
 
 
-## Issue #485: the inn and the road are one group ("inn"), and Nocturnal
-## Haze plays in night fishing and there.
+## Issue #485: the inn and the road are one screen ("inn"), and it follows
+## the time of day (issue #498).
 func _test_inn_and_road(audio: Node) -> void:
-	_check(not MusicCatalog.VIBES.has("road"), "there's no road group any more: the road plays the inn's")
+	_check(not MusicCatalog.SCREENS.has("road"), "there's no road screen: the road plays the inn's")
 	var journey := FileAccess.get_file_as_string("res://scripts/journey_screen.gd")
 	_check(journey.contains("Sound.music_for(\"inn\"") and not journey.contains("Sound.music_for(\"road\""), "the journey between towns plays the inn's music")
 	_check(FileAccess.get_file_as_string("res://scripts/inn_screen.gd").contains("Sound.music_for(\"inn\""), "the inn plays the inn's music")
-	var inn: Array[String] = audio.tracks_for("inn")
+	var inn: Array[String] = audio.tracks_for("inn:night")
 	for t in ["nocturnal-haze", "sincera-too", "sway-do-banjo"]:
-		_check(inn.has(t), "the inn and the road can play %s" % t)
+		_check(inn.has(t), "the inn and the road at night can play %s" % t)
 	_check(audio.tracks_for("night").has("nocturnal-haze"), "night fishing can play Nocturnal Haze")
-	for vibe in ["title", "world", "day", "trouble"]:
-		_check(not audio.tracks_for(vibe).has("nocturnal-haze"), "Nocturnal Haze doesn't play in %s" % vibe)
-
-
-func _expected(audio: Node, vibe: String) -> int:
-	var n := 0
-	for t in MusicCatalog.all():
-		var vibes: Array = MusicCatalog.data().get("tracks", {}).get(t, {}).get("vibes", [])
-		if vibes.has(vibe) or vibes.has("any"):
-			n += 1
-	return n
+	for k in ["title", "world:day", "day", "trouble"]:
+		_check(not audio.tracks_for(k).has("nocturnal-haze"), "Nocturnal Haze doesn't play in %s" % k)
 
 
 func _check(condition: bool, label: String) -> void:

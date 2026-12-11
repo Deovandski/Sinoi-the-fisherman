@@ -98,7 +98,7 @@ func _ready() -> void:
 	_stage.season = _scene.season        # and so does the fight box (issue #173)
 	_scene.set_spot(str(_trip.get("spot", "")))
 	_scene.title = _water_name()
-	Sound.music_for("night" if _night else "day", str(_save.get("location", "")), _scene.season)
+	Sound.music_for("night" if _night else "day")
 	if _night:
 		# Until the night art exists (issue #48), the scene is tinted.
 		_scene.modulate = FishingScene.NIGHT_TINT
@@ -470,7 +470,7 @@ func _bite() -> void:
 	# sunrise (the song playing finishes first, issue #371).
 	if _music_night != _night:
 		_music_night = _night
-		Sound.music_for("night" if _night else "day", str(_save.get("location", "")), _scene.season)
+		Sound.music_for("night" if _night else "day")
 	# Today's weather picks who bites and how hard they fight (issue #145).
 	var weather := _weather()
 	# The gear in the backpack (issue #45): tackle draws rarer fish; right

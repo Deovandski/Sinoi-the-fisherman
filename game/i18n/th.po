@@ -627,12 +627,6 @@ msgstr "ตอนนี้ขายอะไรที่นี่ก็เติ
 msgid "Any sale now"
 msgstr "ขายอะไรก็เต็ม"
 
-msgid "Anywhere but the main menu"
-msgstr "ทุกที่ยกเว้นเมนูหลัก"
-
-msgid "(anywhere)"
-msgstr "(ทุกที่)"
-
 msgid "Aquamarine"
 msgstr "อความารีน"
 
@@ -2856,8 +2850,11 @@ msgstr "เข้า!"
 msgid "Inn"
 msgstr "โรงเตี๊ยม"
 
-msgid "Inn and road"
-msgstr "โรงแรมและการเดินทาง"
+msgid "Inn and road at night"
+msgstr "โรงแรมและการเดินทางตอนกลางคืน"
+
+msgid "Inn and road by day"
+msgstr "โรงแรมและการเดินทางตอนกลางวัน"
 
 msgid "Inns, campfires or his camp."
 msgstr "โรงเตี๊ยม กองไฟ หรือที่พักแรมของเขาเอง"
@@ -3320,8 +3317,11 @@ msgstr "ถนนสายหลัก"
 msgid "< Map"
 msgstr "< แผนที่"
 
-msgid "Map and menus"
-msgstr "แผนที่และเมนู"
+msgid "Map and menus at night"
+msgstr "แผนที่และเมนูตอนกลางคืน"
+
+msgid "Map and menus by day"
+msgstr "แผนที่และเมนูตอนกลางวัน"
 
 msgid "Market"
 msgstr "ตลาด"
@@ -3506,8 +3506,8 @@ msgstr "เพลง"
 msgid "Music (loops)"
 msgstr "เพลง (วนซ้ำ)"
 
-msgid "Music groups"
-msgstr "กลุ่มเพลง"
+msgid "Music by screen"
+msgstr "เพลงตามหน้าจอ"
 
 #. data/achievements.json: namesake.name
 msgid "Namesake"
@@ -3523,6 +3523,9 @@ msgstr "ต้องใช้ %s (คุณมี %s)"
 
 msgid "\"Need pearls? No questions, no shares. Sign in blood and they're yours.\""
 msgstr "\"ต้องการเพิร์ลเหรอ? ไม่ถาม ไม่หักส่วน ลงนามด้วยเลือดแล้วเอาไปเลย\""
+
+msgid "Needs"
+msgstr "ต้องมี"
 
 msgid "Needs work"
 msgstr "ต้องแก้"
@@ -4137,6 +4140,9 @@ msgstr "กำลังเล่น... %d จาก %d"
 #, c-format
 msgid "Pre-production build %s"
 msgstr "บิลด์ช่วงพรีโปรดักชัน %s"
+
+msgid "Prefers"
+msgstr "ชอบ"
 
 msgid "Press again to crash"
 msgstr "กดอีกครั้งเพื่อแครช"

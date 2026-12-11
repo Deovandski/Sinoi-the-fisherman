@@ -627,12 +627,6 @@ msgstr "지금 여기서 무엇이든 팔면 다음 하트가 차요."
 msgid "Any sale now"
 msgstr "아무거나 팔면"
 
-msgid "Anywhere but the main menu"
-msgstr "메인 메뉴를 뺀 어디서나"
-
-msgid "(anywhere)"
-msgstr "(어디서나)"
-
 msgid "Aquamarine"
 msgstr "아쿠아마린"
 
@@ -2856,8 +2850,11 @@ msgstr "들어갔다!"
 msgid "Inn"
 msgstr "여관"
 
-msgid "Inn and road"
-msgstr "여관과 길"
+msgid "Inn and road at night"
+msgstr "밤의 여관과 길"
+
+msgid "Inn and road by day"
+msgstr "낮의 여관과 길"
 
 msgid "Inns, campfires or his camp."
 msgstr "여관, 모닥불, 또는 자기 야영지."
@@ -3320,8 +3317,11 @@ msgstr "큰길"
 msgid "< Map"
 msgstr "< 지도"
 
-msgid "Map and menus"
-msgstr "지도와 메뉴"
+msgid "Map and menus at night"
+msgstr "밤의 지도와 메뉴"
+
+msgid "Map and menus by day"
+msgstr "낮의 지도와 메뉴"
 
 msgid "Market"
 msgstr "시장"
@@ -3506,8 +3506,8 @@ msgstr "음악"
 msgid "Music (loops)"
 msgstr "음악 (반복)"
 
-msgid "Music groups"
-msgstr "음악 그룹"
+msgid "Music by screen"
+msgstr "화면별 음악"
 
 #. data/achievements.json: namesake.name
 msgid "Namesake"
@@ -3523,6 +3523,9 @@ msgstr "%s 필요 (가진 돈 %s)"
 
 msgid "\"Need pearls? No questions, no shares. Sign in blood and they're yours.\""
 msgstr "\"펄이 필요해? 묻지도 않고, 떼지도 않아. 피로 서명하면 네 거야.\""
+
+msgid "Needs"
+msgstr "필요"
 
 msgid "Needs work"
 msgstr "손볼 곳 있음"
@@ -4137,6 +4140,9 @@ msgstr "진행 중... %d / %d"
 #, c-format
 msgid "Pre-production build %s"
 msgstr "프리프로덕션 빌드 %s"
+
+msgid "Prefers"
+msgstr "선호"
 
 msgid "Press again to crash"
 msgstr "한 번 더 누르면 충돌"

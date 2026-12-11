@@ -117,40 +117,33 @@ func _ready() -> void:
 	_note.text = tr("Tap to listen. %s %d · %s %d · %s %d") % [names.ai, c.ai, names.wip, c.wip, names.done, c.done]
 
 
-## After every track, each music group and the tracks that play in it (issue
-## #419): the main menu, the map and menus, day and night fishing, the inn
-## and the road (one group, #485), and any narrower group in music.json (a place or season), then
-## the "anywhere" tracks. Tracks a group gets from "anywhere" are marked so.
-## Last, in red, the tracks no group plays (issue #428).
+## After every track, each screen's music (issues #419, #498): what tags it
+## needs and prefers, and the tracks that fit it. Last, in red, the tracks no
+## screen plays (issue #428).
 func _groups() -> void:
-	_heading(tr("Music groups"))
+	_heading(tr("Music by screen"))
 	var names := {
-		"title": tr("Main menu"), "world": tr("Map and menus"), "day": tr("Day fishing"),
-		"night": tr("Night fishing"), "inn": tr("Inn and road"), "trouble": tr("Itanema and the endings"),
-		"any": tr("Anywhere but the main menu"),
+		"title": tr("Main menu"), "world:day": tr("Map and menus by day"), "world:night": tr("Map and menus at night"),
+		"day": tr("Day fishing"), "night": tr("Night fishing"), "inn:day": tr("Inn and road by day"),
+		"inn:night": tr("Inn and road at night"), "trouble": tr("Itanema and the endings"),
 	}
-	var groups: Array = MusicCatalog.VIBES.duplicate()
-	var narrow := []
-	for t in MusicCatalog.all():
-		for v in MusicCatalog.data().tracks[t].get("vibes", []):
-			if not groups.has(v) and not narrow.has(v) and v != MusicCatalog.ANYWHERE:
-				narrow.append(v)
-	narrow.sort()
-	groups.append_array(narrow)
-	groups.append(MusicCatalog.ANYWHERE)
-	var anywhere := MusicCatalog.tagged(MusicCatalog.ANYWHERE)
-	for g in groups:
-		var label := str(names.get(g, g))
-		_list.add_child(UiParts.line("%s (%s)" % [label, g], 8, Color("f3e3b3")))
-		var list := MusicCatalog.tagged(g) if g == MusicCatalog.ANYWHERE else MusicCatalog.tracks(g)
+	for k in MusicCatalog.screen_keys():
+		_list.add_child(UiParts.line(str(names.get(k, k)), 8, Color("f3e3b3")))
+		var row := UiParts.flow_row(2, false)
+		row.add_child(_word(tr("Needs")))
+		for tag in MusicCatalog.need(k):
+			row.add_child(_tag_chip(tag))
+		if not MusicCatalog.prefer(k).is_empty():
+			row.add_child(_word(tr("Prefers")))
+			for tag in MusicCatalog.prefer(k):
+				row.add_child(_tag_chip(tag))
+		_list.add_child(row)
+		var list := MusicCatalog.tracks(k)
 		if list.is_empty():
 			_list.add_child(UiParts.line("  " + tr("(none)"), 7, Color("8b9bb4")))
 		for t in list:
-			var line := "  " + MusicCatalog.title_of(t)
-			if g != MusicCatalog.ANYWHERE and anywhere.has(t) and not MusicCatalog.tagged(g).has(t):
-				line += " " + tr("(anywhere)")
-			_list.add_child(UiParts.line(line, 7, Color("c0cbdc")))
-	# In red: tracks no screen plays, so each one gets a group (issue #428).
+			_list.add_child(UiParts.line("  " + MusicCatalog.title_of(t), 7, Color("c0cbdc")))
+	# In red: tracks no screen plays, so each one gets tags that fit one (issue #428).
 	var red := Color("e43b44")
 	_list.add_child(UiParts.line(tr("Not used anywhere"), 8, red))
 	var unused := MusicCatalog.unused()
@@ -158,6 +151,47 @@ func _groups() -> void:
 		_list.add_child(UiParts.line("  " + tr("(none)"), 7, Color("8b9bb4")))
 	for t in unused:
 		_list.add_child(UiParts.line("  " + MusicCatalog.title_of(t), 7, red))
+
+
+## A track's tags as chips under its row (issue #498: "chip tag ... show it on
+## the debug"). The tags are the game's own words for music.json, so they stay
+## in English like the file.
+func _tags_row(track: String) -> Control:
+	var row := UiParts.flow_row(2, false)
+	for tag in MusicCatalog.tags_of(track):
+		row.add_child(_tag_chip(tag))
+	return row
+
+
+## "Needs" / "Prefers" before a screen's chips: only as wide as its word.
+func _word(text: String) -> Control:
+	var l := UiParts.line(text, 7, Color("8b9bb4"))
+	l.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	return l
+
+
+const TAG_COLORS := {
+	"intro": "feae34", "chill": "2ce8f5", "fast": "f77622", "intense": "e43b44", "dark": "b55088",
+	"voiced": "f6757a", "instrumental": "63c74d", "day": "fee761", "night": "8fd3ff",
+}
+
+
+func _tag_chip(tag: String) -> Control:
+	var l := Label.new()
+	l.text = tag
+	l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	l.add_theme_font_size_override("font_size", 6)
+	var color := Color(str(TAG_COLORS.get(tag, "c0cbdc")))
+	l.add_theme_color_override("font_color", color)
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("181425")
+	style.border_color = color
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(2)
+	style.content_margin_left = 2
+	style.content_margin_right = 2
+	l.add_theme_stylebox_override("normal", style)
+	return l
 
 
 func _heading(text: String) -> void:
@@ -181,6 +215,8 @@ func _row(name: String, kind: String) -> void:
 	led.offset_top = -4
 	b.add_child(led)
 	_list.add_child(b)
+	if kind == "music" and MusicCatalog.all().has(name):
+		_list.add_child(_tags_row(name))
 
 
 func _key(kind: String, name: String) -> String:

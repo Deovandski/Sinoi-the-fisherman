@@ -630,12 +630,6 @@ msgstr "Jeder Verkauf hier füllt jetzt das nächste Herz."
 msgid "Any sale now"
 msgstr "Jeder Verkauf"
 
-msgid "Anywhere but the main menu"
-msgstr "Überall außer im Hauptmenü"
-
-msgid "(anywhere)"
-msgstr "(überall)"
-
 msgid "Aquamarine"
 msgstr "Aquamarine"
 
@@ -2895,8 +2889,11 @@ msgstr "Drin!"
 msgid "Inn"
 msgstr "Gasthaus"
 
-msgid "Inn and road"
-msgstr "Gasthaus und Straße"
+msgid "Inn and road at night"
+msgstr "Gasthaus und Straße nachts"
+
+msgid "Inn and road by day"
+msgstr "Gasthaus und Straße tagsüber"
 
 msgid "Inns, campfires or his camp."
 msgstr "Gasthäuser, Lagerfeuer oder sein eigenes Lager."
@@ -3362,8 +3359,11 @@ msgstr "Hauptstraße"
 msgid "< Map"
 msgstr "< Karte"
 
-msgid "Map and menus"
-msgstr "Karte und Menüs"
+msgid "Map and menus at night"
+msgstr "Karte und Menüs nachts"
+
+msgid "Map and menus by day"
+msgstr "Karte und Menüs tagsüber"
 
 msgid "Market"
 msgstr "Markt"
@@ -3548,8 +3548,8 @@ msgstr "Musik"
 msgid "Music (loops)"
 msgstr "Musik (Schleife)"
 
-msgid "Music groups"
-msgstr "Musikgruppen"
+msgid "Music by screen"
+msgstr "Musik nach Bildschirm"
 
 #. data/achievements.json: namesake.name
 msgid "Namesake"
@@ -3565,6 +3565,9 @@ msgstr "Brauchst %s (du hast %s)"
 
 msgid "\"Need pearls? No questions, no shares. Sign in blood and they're yours.\""
 msgstr "„Brauchst du Pearls? Keine Fragen, keine Anteile. Unterschreib mit Blut, und sie gehören dir.“"
+
+msgid "Needs"
+msgstr "Braucht"
 
 msgid "Needs work"
 msgstr "Braucht Arbeit"
@@ -4182,6 +4185,9 @@ msgstr "Spielt... %d von %d"
 #, c-format
 msgid "Pre-production build %s"
 msgstr "Vorproduktions-Build %s"
+
+msgid "Prefers"
+msgstr "Bevorzugt"
 
 msgid "Press again to crash"
 msgstr "Noch einmal drücken zum Abstürzen"

@@ -642,12 +642,6 @@ msgstr "أي بيعة هنا الآن تملأ القلب التالي."
 msgid "Any sale now"
 msgstr "أي بيعة الآن"
 
-msgid "Anywhere but the main menu"
-msgstr "في أي مكان عدا القائمة الرئيسية"
-
-msgid "(anywhere)"
-msgstr "(في أي مكان)"
-
 msgid "Aquamarine"
 msgstr "أكوامارين"
 
@@ -3051,8 +3045,11 @@ msgstr "دخلت!"
 msgid "Inn"
 msgstr "النُّزُل"
 
-msgid "Inn and road"
-msgstr "النُّزُل والطريق"
+msgid "Inn and road at night"
+msgstr "النُّزُل والطريق ليلًا"
+
+msgid "Inn and road by day"
+msgstr "النُّزُل والطريق نهارًا"
 
 msgid "Inns, campfires or his camp."
 msgstr "نُزُل أو نيران مخيم أو مخيمه الخاص."
@@ -3530,8 +3527,11 @@ msgstr "طريق رئيسي"
 msgid "< Map"
 msgstr "< الخريطة"
 
-msgid "Map and menus"
-msgstr "الخريطة والقوائم"
+msgid "Map and menus at night"
+msgstr "الخريطة والقوائم ليلًا"
+
+msgid "Map and menus by day"
+msgstr "الخريطة والقوائم نهارًا"
 
 msgid "Market"
 msgstr "السوق"
@@ -3716,8 +3716,8 @@ msgstr "الموسيقى"
 msgid "Music (loops)"
 msgstr "الموسيقى (تكرار)"
 
-msgid "Music groups"
-msgstr "مجموعات الموسيقى"
+msgid "Music by screen"
+msgstr "الموسيقى حسب الشاشة"
 
 #. data/achievements.json: namesake.name
 msgid "Namesake"
@@ -3733,6 +3733,9 @@ msgstr "تحتاج %s (معك %s)"
 
 msgid "\"Need pearls? No questions, no shares. Sign in blood and they're yours.\""
 msgstr "«تحتاج بيرل؟ بلا أسئلة، بلا حصص. وقّع بالدم وهي لك.»"
+
+msgid "Needs"
+msgstr "تحتاج"
 
 msgid "Needs work"
 msgstr "يحتاج إلى عمل"
@@ -4362,6 +4365,9 @@ msgstr "يلعب... %d من %d"
 #, c-format
 msgid "Pre-production build %s"
 msgstr "نسخة ما قبل الإنتاج %s"
+
+msgid "Prefers"
+msgstr "تفضّل"
 
 msgid "Press again to crash"
 msgstr "اضغط مجددًا للإسقاط"

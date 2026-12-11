@@ -627,12 +627,6 @@ msgstr "Jualan apa pun di sini sekarang mengisi hati seterusnya."
 msgid "Any sale now"
 msgstr "Jualan apa pun"
 
-msgid "Anywhere but the main menu"
-msgstr "Di mana-mana kecuali menu utama"
-
-msgid "(anywhere)"
-msgstr "(di mana-mana)"
-
 msgid "Aquamarine"
 msgstr "Aquamarine"
 
@@ -2856,8 +2850,11 @@ msgstr "Masuk!"
 msgid "Inn"
 msgstr "Rumah tumpangan"
 
-msgid "Inn and road"
-msgstr "Rumah tumpangan dan jalan"
+msgid "Inn and road at night"
+msgstr "Rumah tumpangan dan jalan waktu malam"
+
+msgid "Inn and road by day"
+msgstr "Rumah tumpangan dan jalan waktu siang"
 
 msgid "Inns, campfires or his camp."
 msgstr "Rumah tumpangan, unggun api atau khemahnya sendiri."
@@ -3320,8 +3317,11 @@ msgstr "jalan utama"
 msgid "< Map"
 msgstr "< Peta"
 
-msgid "Map and menus"
-msgstr "Peta dan menu"
+msgid "Map and menus at night"
+msgstr "Peta dan menu waktu malam"
+
+msgid "Map and menus by day"
+msgstr "Peta dan menu waktu siang"
 
 msgid "Market"
 msgstr "Pasar"
@@ -3506,8 +3506,8 @@ msgstr "Muzik"
 msgid "Music (loops)"
 msgstr "Muzik (berulang)"
 
-msgid "Music groups"
-msgstr "Kumpulan muzik"
+msgid "Music by screen"
+msgstr "Muzik mengikut skrin"
 
 #. data/achievements.json: namesake.name
 msgid "Namesake"
@@ -3523,6 +3523,9 @@ msgstr "Perlu %s (kau ada %s)"
 
 msgid "\"Need pearls? No questions, no shares. Sign in blood and they're yours.\""
 msgstr "\"Perlukan Pearl? Tiada soalan, tiada bahagian. Tandatangan dengan darah dan ia milik anda.\""
+
+msgid "Needs"
+msgstr "Perlu"
 
 msgid "Needs work"
 msgstr "Perlu kerja"
@@ -4137,6 +4140,9 @@ msgstr "Bermain... %d daripada %d"
 #, c-format
 msgid "Pre-production build %s"
 msgstr "Binaan praproduksi %s"
+
+msgid "Prefers"
+msgstr "Lebih suka"
 
 msgid "Press again to crash"
 msgstr "Tekan sekali lagi untuk ranap"

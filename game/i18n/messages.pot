@@ -700,14 +700,6 @@ msgstr ""
 msgid "Any sale now"
 msgstr ""
 
-#: scripts/sounds_screen.gd
-msgid "Anywhere but the main menu"
-msgstr ""
-
-#: scripts/sounds_screen.gd
-msgid "(anywhere)"
-msgstr ""
-
 #: scripts/ui/money.gd
 msgid "Aquamarine"
 msgstr ""
@@ -3362,7 +3354,11 @@ msgid "Inn"
 msgstr ""
 
 #: scripts/sounds_screen.gd
-msgid "Inn and road"
+msgid "Inn and road at night"
+msgstr ""
+
+#: scripts/sounds_screen.gd
+msgid "Inn and road by day"
 msgstr ""
 
 #: scripts/play_map.gd
@@ -3925,7 +3921,11 @@ msgid "< Map"
 msgstr ""
 
 #: scripts/sounds_screen.gd
-msgid "Map and menus"
+msgid "Map and menus at night"
+msgstr ""
+
+#: scripts/sounds_screen.gd
+msgid "Map and menus by day"
 msgstr ""
 
 #: scripts/play_map.gd
@@ -4150,7 +4150,7 @@ msgid "Music (loops)"
 msgstr ""
 
 #: scripts/sounds_screen.gd
-msgid "Music groups"
+msgid "Music by screen"
 msgstr ""
 
 #. data/achievements.json: namesake.name
@@ -4169,6 +4169,10 @@ msgstr ""
 
 #: scripts/shark_screen.gd
 msgid "\"Need pearls? No questions, no shares. Sign in blood and they're yours.\""
+msgstr ""
+
+#: scripts/sounds_screen.gd
+msgid "Needs"
 msgstr ""
 
 #: scripts/fight/game_status.gd
@@ -4911,6 +4915,10 @@ msgstr ""
 #: scripts/main.gd
 #, c-format
 msgid "Pre-production build %s"
+msgstr ""
+
+#: scripts/sounds_screen.gd
+msgid "Prefers"
 msgstr ""
 
 #: scripts/debug_menu.gd

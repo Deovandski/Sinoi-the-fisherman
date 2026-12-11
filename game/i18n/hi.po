@@ -630,12 +630,6 @@ msgstr "अब यहाँ कोई भी बिक्री अगला द
 msgid "Any sale now"
 msgstr "अब कोई भी बिक्री"
 
-msgid "Anywhere but the main menu"
-msgstr "मुख्य मेनू को छोड़कर कहीं भी"
-
-msgid "(anywhere)"
-msgstr "(कहीं भी)"
-
 msgid "Aquamarine"
 msgstr "एक्वामरीन"
 
@@ -2895,8 +2889,11 @@ msgstr "अंदर!"
 msgid "Inn"
 msgstr "सराय"
 
-msgid "Inn and road"
-msgstr "सराय और रास्ता"
+msgid "Inn and road at night"
+msgstr "रात में सराय और रास्ता"
+
+msgid "Inn and road by day"
+msgstr "दिन में सराय और रास्ता"
 
 msgid "Inns, campfires or his camp."
 msgstr "सराय, अलाव या उसका अपना डेरा।"
@@ -3362,8 +3359,11 @@ msgstr "मुख्य सड़क"
 msgid "< Map"
 msgstr "< नक्शा"
 
-msgid "Map and menus"
-msgstr "नक्शा और मेनू"
+msgid "Map and menus at night"
+msgstr "रात में नक्शा और मेन्यू"
+
+msgid "Map and menus by day"
+msgstr "दिन में नक्शा और मेन्यू"
 
 msgid "Market"
 msgstr "बाज़ार"
@@ -3548,8 +3548,8 @@ msgstr "संगीत"
 msgid "Music (loops)"
 msgstr "संगीत (दोहराव)"
 
-msgid "Music groups"
-msgstr "संगीत समूह"
+msgid "Music by screen"
+msgstr "स्क्रीन के हिसाब से संगीत"
 
 #. data/achievements.json: namesake.name
 msgid "Namesake"
@@ -3565,6 +3565,9 @@ msgstr "%s चाहिए (आपके पास %s)"
 
 msgid "\"Need pearls? No questions, no shares. Sign in blood and they're yours.\""
 msgstr "\"पर्ल चाहिए? कोई सवाल नहीं, कोई हिस्सा नहीं। ख़ून से दस्तख़त करो और ये तुम्हारे।\""
+
+msgid "Needs"
+msgstr "ज़रूरी"
 
 msgid "Needs work"
 msgstr "काम बाकी"
@@ -4182,6 +4185,9 @@ msgstr "खेल रहा है... %d में से %d"
 #, c-format
 msgid "Pre-production build %s"
 msgstr "प्री-प्रोडक्शन बिल्ड %s"
+
+msgid "Prefers"
+msgstr "पसंद"
 
 msgid "Press again to crash"
 msgstr "क्रैश करने के लिए फिर दबाएँ"

@@ -627,12 +627,6 @@ msgstr "现在在这里卖什么都能填满下一颗心。"
 msgid "Any sale now"
 msgstr "再卖就满"
 
-msgid "Anywhere but the main menu"
-msgstr "主菜单以外的任何地方"
-
-msgid "(anywhere)"
-msgstr "（任何地方）"
-
 msgid "Aquamarine"
 msgstr "阿夸马林"
 
@@ -2856,8 +2850,11 @@ msgstr "进了！"
 msgid "Inn"
 msgstr "旅店"
 
-msgid "Inn and road"
-msgstr "旅店与路上"
+msgid "Inn and road at night"
+msgstr "夜晚的旅店与路上"
+
+msgid "Inn and road by day"
+msgstr "白天的旅店与路上"
 
 msgid "Inns, campfires or his camp."
 msgstr "旅店、篝火或他自己的营地。"
@@ -3320,8 +3317,11 @@ msgstr "主路"
 msgid "< Map"
 msgstr "< 地图"
 
-msgid "Map and menus"
-msgstr "地图和菜单"
+msgid "Map and menus at night"
+msgstr "夜晚的地图与菜单"
+
+msgid "Map and menus by day"
+msgstr "白天的地图与菜单"
 
 msgid "Market"
 msgstr "市场"
@@ -3506,8 +3506,8 @@ msgstr "音乐"
 msgid "Music (loops)"
 msgstr "音乐（循环）"
 
-msgid "Music groups"
-msgstr "音乐分组"
+msgid "Music by screen"
+msgstr "各画面的音乐"
 
 #. data/achievements.json: namesake.name
 msgid "Namesake"
@@ -3523,6 +3523,9 @@ msgstr "需要 %s（你有 %s）"
 
 msgid "\"Need pearls? No questions, no shares. Sign in blood and they're yours.\""
 msgstr "“缺珀尔？不问问题，不抽成。用血签字，钱就是你的。”"
+
+msgid "Needs"
+msgstr "需要"
 
 msgid "Needs work"
 msgstr "待改进"
@@ -4137,6 +4140,9 @@ msgstr "进行中…… %d / %d"
 #, c-format
 msgid "Pre-production build %s"
 msgstr "前期制作版 %s"
+
+msgid "Prefers"
+msgstr "偏好"
 
 msgid "Press again to crash"
 msgstr "再按一次即崩溃"
