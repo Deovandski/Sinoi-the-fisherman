@@ -371,6 +371,7 @@ func set_button_style(chosen: String) -> void:
 func set_swap_sticks(on: bool) -> void:
 	swap_sticks = on
 	save_controls()
+	glyphs_changed.emit()   # the sticks' glyphs in text swap too (ButtonText, #539)
 
 
 ## Back to the defaults (and forgets the player's file).

@@ -3163,8 +3163,8 @@ msgstr "Spielstand importieren"
 msgid "In %s."
 msgstr "In %s."
 
-msgid "In a fight, finger 1 moves with the left stick and finger 2 with the right. Out of one, the right stick moves a pointer. Press a button below, then the new one."
-msgstr "Im Kampf bewegt der linke Stick Finger 1 und der rechte Finger 2. Außerhalb bewegt der rechte Stick einen Zeiger. Drück unten eine Taste und dann die neue."
+msgid "In a fight, finger 1 moves with {btn:stick1} and finger 2 with {btn:stick2}. Out of one, {btn:stick2} moves a pointer. Press a button below, then the new one."
+msgstr "Im Kampf bewegt {btn:stick1} Finger 1 und {btn:stick2} Finger 2. Außerhalb bewegt {btn:stick2} einen Zeiger. Drück unten eine Taste und dann die neue."
 
 #, c-format
 msgid "In Fost Run, about 1 fish in %d is a shiny one."

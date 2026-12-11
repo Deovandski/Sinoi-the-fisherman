@@ -3163,8 +3163,8 @@ msgstr "Importa salvataggio"
 msgid "In %s."
 msgstr "A %s."
 
-msgid "In a fight, finger 1 moves with the left stick and finger 2 with the right. Out of one, the right stick moves a pointer. Press a button below, then the new one."
-msgstr "In combattimento, la levetta sinistra muove il dito 1 e la destra il dito 2. Fuori, la destra muove un puntatore. Premi un pulsante qui sotto, poi quello nuovo."
+msgid "In a fight, finger 1 moves with {btn:stick1} and finger 2 with {btn:stick2}. Out of one, {btn:stick2} moves a pointer. Press a button below, then the new one."
+msgstr "In combattimento, {btn:stick1} muove il dito 1 e {btn:stick2} il dito 2. Fuori, {btn:stick2} muove un puntatore. Premi un pulsante qui sotto, poi quello nuovo."
 
 #, c-format
 msgid "In Fost Run, about 1 fish in %d is a shiny one."

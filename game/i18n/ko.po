@@ -3122,8 +3122,8 @@ msgstr "세이브 가져오기"
 msgid "In %s."
 msgstr "%s에서."
 
-msgid "In a fight, finger 1 moves with the left stick and finger 2 with the right. Out of one, the right stick moves a pointer. Press a button below, then the new one."
-msgstr "싸울 때는 왼쪽 스틱으로 손가락 1을, 오른쪽 스틱으로 손가락 2를 움직여요. 싸움 밖에서는 오른쪽 스틱이 포인터를 움직여요. 아래 버튼을 누른 뒤 새 버튼을 누르세요."
+msgid "In a fight, finger 1 moves with {btn:stick1} and finger 2 with {btn:stick2}. Out of one, {btn:stick2} moves a pointer. Press a button below, then the new one."
+msgstr "싸울 때는 {btn:stick1}(으)로 손가락 1을, {btn:stick2}(으)로 손가락 2를 움직여요. 싸움 밖에서는 {btn:stick2}이(가) 포인터를 움직여요. 아래 버튼을 누른 뒤 새 버튼을 누르세요."
 
 #, c-format
 msgid "In Fost Run, about 1 fish in %d is a shiny one."

@@ -154,6 +154,29 @@ static func move() -> Texture2D:
 	return tex("arrows" if pad != null and str(pad.kind) == "keys" else "dpad")
 
 
+## The glyphs for a name used in prompts and in text ({btn:…}, ButtonText):
+## an action PadInput binds, "move" (the d-pad or the arrow keys), "tabs" (L1
+## and R1), "stick1" / "stick2" (finger 1's and finger 2's stick, after Swap
+## the sticks), or "dpad", "lstick", "rstick", "arrows".
+static func named(what: String) -> Array:
+	var pad := _pad()
+	match what:
+		"move":
+			return [move()]
+		"tabs":
+			return [tex(["button", JOY_BUTTON_LEFT_SHOULDER]), tex(["button", JOY_BUTTON_RIGHT_SHOULDER])]
+		"stick1", "stick2":
+			var swapped: bool = pad != null and bool(pad.swap_sticks)
+			var left := (what == "stick1") != swapped
+			return [tex("lstick" if left else "rstick")]
+		"dpad", "lstick", "rstick", "arrows":
+			return [tex(what)]
+	if pad != null and pad.bindings.has(what):
+		var t := for_action(what)
+		return [t] if t != null else []
+	return []
+
+
 ## Every input bound to `action` side by side (Settings › Controls).
 static func row_for(action: String, device: String) -> Texture2D:
 	var pad := _pad()

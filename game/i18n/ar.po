@@ -3327,8 +3327,8 @@ msgstr "استيراد الحفظ"
 msgid "In %s."
 msgstr "في %s."
 
-msgid "In a fight, finger 1 moves with the left stick and finger 2 with the right. Out of one, the right stick moves a pointer. Press a button below, then the new one."
-msgstr "في القتال، تحرّك العصا اليسرى الإصبع 1 واليمنى الإصبع 2. خارج القتال، تحرّك العصا اليمنى مؤشرًا. اضغط زرًا بالأسفل، ثم الزر الجديد."
+msgid "In a fight, finger 1 moves with {btn:stick1} and finger 2 with {btn:stick2}. Out of one, {btn:stick2} moves a pointer. Press a button below, then the new one."
+msgstr "في القتال، يحرّك {btn:stick1} الإصبع 1 ويحرّك {btn:stick2} الإصبع 2. خارج القتال، يحرّك {btn:stick2} مؤشرًا. اضغط زرًا بالأسفل، ثم الزر الجديد."
 
 #, c-format
 msgid "In Fost Run, about 1 fish in %d is a shiny one."
