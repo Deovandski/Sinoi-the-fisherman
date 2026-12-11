@@ -28,7 +28,7 @@ func _init() -> void:
 	_check(Skills.forecast_days(save) == 0 and Skills.forecast(save, "Sanbi").is_empty(), "no Fish sense: no weather ahead")
 	# How often Hash fish bite at a place (issue #254) needs any Fish sense.
 	_check(Skills.hash_sense(save, "Sanbi") == -1, "no Fish sense, no Hash sense")
-	_check(Skills.spend(save, "sense") and Skills.sensed(save) == ["karkoi", "bagnazu", "magatum"], "a Fish sense point: a sense for the first three fish (issue #484)")
+	_check(Skills.spend(save, "sense") and Skills.sensed(save) == ["karkoi", "bagnazu", "magatum", "sanbi", "dock_sanbi"], "a Fish sense point: a sense for the first five fish (issue #484)")
 	_check(Skills.forecast_days(save) == 1, "a Fish sense point: the weather one day ahead (issue #147)")
 	var ahead := Skills.forecast(save, "Sanbi")
 	var today := int(save.play.get("day", 1))

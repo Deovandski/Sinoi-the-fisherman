@@ -54,7 +54,7 @@ func _init() -> void:
 		_check(float(f.size_cm[1]) > float(base.size_cm[1]) and Backpack.parse(f.shape).size() > Backpack.parse(base.shape).size(), "%s is bigger than %s" % [f.id, base.id])
 		_check(float(f.sections[0].difficulty[1]) > float(base.sections[0].difficulty[1]), "%s fights harder than %s" % [f.id, base.id])
 		_check(FishCatalog.art(str(f.id), 32) != null, "%s has art" % f.id)
-	_check(hashes == 5, "every fish has a Hash variant")
+	_check(hashes == FishCatalog.entries().filter(func(x): return not x.has("hash_of")).size() - 3, "every fish but the Sabala, the Dock Sanbi and Ptaina has a Hash variant (%d)" % hashes)
 	_check(_ids(Trip.pool("ocean", true, "Sanbi")).has("hash_sanbi") and not _ids(Trip.pool("ocean", false, "Sanbi")).has("hash_sanbi"), "Hash fish bite at night, not by day")
 	# The Sanbi by the lore (issue #268): young by the Sanbi Kingdom's shore,
 	# adult in the ocean, Hash out in the ocean at night, and only around the

@@ -122,7 +122,7 @@ jobs:
 
       - name: Shared site pieces match their one source; game strings match messages.pot
         run: |
-          pip install --quiet lxml fonttools
+          pip install --quiet lxml fonttools pillow
           python3 tools/sync_site.py --check
           python3 tools/site_history.py --check
           python3 tools/game_pot.py --check

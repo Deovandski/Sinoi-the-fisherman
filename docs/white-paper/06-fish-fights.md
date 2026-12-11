@@ -116,8 +116,8 @@ All four existed before as the Cast button's placeholder catches. Their sections
 - **From the lore:** each new fish's name, size, price, seasons, day or night, and waters come straight from its Fauna.md entry; its lore teaser is cut from its Website Description; its "based on" is the entry's Scientific History.
 - **Claude's first guess:** each fight (picked from its Skills: the Luchuka's reeds are Weed Cut, the Zanfuku is fished through the ice with Ice Jig, the Piraspa's swarm bolts down River Run, the Nykuma's sticky mane is Knot Tying), its weight class, how often it bites and its backpack shape.
 - **Which fish live where** (#29) is now the World Lore's: a fish's `habitat` is the water regions its Habitat line names (`waters.json` ids), and it bites only at a spot on one of them, and at sea only in a zone that is one of them (`FishCatalog.lives_at()`). The Fihi moved from "only at Flatland" to Lukewarm Lake. The older fish whose Habitat line is general ("lakes and rivers", "the ocean and the shore") still bite anywhere of their kind. A water doesn't change how a fish fights; The Deep still pushes sizes up ([chapter 10](10-main-loop.md)).
-- **Not in yet:** the **Gufajira** ("it can't be caught with a rod: whalers hunt it, rarely"), and three fish whose waters Sinoi never goes near (`off_limits` in `places.json`): the **Rakili** (Midridge Ponds, by Sundeath), the **Salauo** (Boiling Lake, Endlessboil) and the **Kumurso** (Hifuna's lakes and the top of Lukewarm Lake, by Fuhrair). Their art is drawn, for the day they come in. The **Lyngame** is always young ("the big ones are left alone"). None of the new fish has a Hash variant yet.
-- **Fish sense** reveals 3 fish a point now, 13 points for all 39 (it was one a point; 39 points would be more than the game's 35).
+- **Not in yet:** the **Gufajira** ("it can't be caught with a rod: whalers hunt it, rarely"), and three fish whose waters Sinoi never goes near (`off_limits` in `places.json`): the **Rakili** (Midridge Ponds, by Sundeath), the **Salauo** (Boiling Lake, Endlessboil) and the **Kumurso** (Hifuna's lakes and the top of Lukewarm Lake, by Fuhrair). Their art is drawn, for the day they come in. The **Lyngame** is always young ("the big ones are left alone"). Each has a Hash variant (below).
+- **Fish sense** reveals more than one fish a point now (one a point would take more points than the game's 35): see the Hash filter below.
 - **Prototype art:** `tools/mock_art.py` draws all 30 at 12, 16 and 32 px (`draw_lore_fish()`), working from Claude's prototype renders on the `prototype/lore-fish-renders` branch (reference only, never for `main`) and the lore entries. They show as AI placeholders in Debug › Assets, for MorningSaph to comb over; her art comes first, as always.
 
 | Fish | Waters (World Lore) | Spots | When | Sections (difficulty 0–10) | Pearls | Size (cm) |
@@ -153,6 +153,21 @@ All four existed before as the Cast button's placeholder catches. Their sections
 
 **Hash variants** (2026-12-02, [#48](https://github.com/Deovandski/Sinoi-the-fisherman/issues/48)): one per fish, night only, a bounty instead of a market price ([chapter 10](10-main-loop.md#day-or-night)). They come from Hifuna's radiation spreading through the ecosystem, so they bite more the nearer the place is to Hifuna and most on the sea east of it (#254).
 
+**Hash variants of the World Lore's fish, and the Hash filter** (Deovandski, 2026-12-10, [#484](https://github.com/Deovandski/Sinoi-the-fisherman/issues/484): "Also do the hash version of the fishes. Instead of generating new art, let's have a filter placed on the base fish, like the shiny version and the legend version that has a crown on it. The goal is to reduce how much busy work the illustrator has to do").
+- **26 more Hash fish,** one for each new fish, made by one rule (Claude's first guess, like the first five):
+  - night only, on its plain fish's waters, `bite` 0.4;
+  - twice its size, a weight class heavier, a column more in the backpack (up to 7 wide);
+  - every section 0.25 harder, with a Reel Spin to finish when it had one section;
+  - a bounty of about 2 + 30 × its plain fish's middle difficulty, up to twice that.
+- **Shared words:** they all use the Hash Karkoi's teaser and one shared description, so the 26 add only their names to translate.
+- **No Hash fish has a picture of its own now,** the first five included: the game draws its plain fish under the **Hash filter** (`FishCatalog.hash_image()`). That's sickly purples and greens by how light each part is, a few dark blotches in the same spots every time, a glowing pink eye and a green glow around it (not at 12 px). It works on the illustrator's art as well, so she draws each fish once.
+  - The five old `fish_hash_*` placeholders are gone, and so is their entry in Debug › Assets.
+  - A legend of a Hash fish gets its crown on top of the filter.
+  - The website's field guide draws the same filter (`tools/field_guide.py`, change both).
+- Fish sense reveals 5 fish a point now: 13 points for all 65.
+
+![Plain fish (top) and the same fish under the Hash filter at 32 and 12 px (bottom); the last is a Hash Lyngame legend, crowned.](img/2026-12-10-hash-filter.png)
+
 | Fish | Sections (difficulty 0–10) | Curve | Bounty | Size (cm) |
 | --- | --- | --- | --- | --- |
 | Hash Karkoi | Slide Guide 3.5–6, Reel Spin 3–5 | climb | 8–16 | 60–160 |
@@ -161,7 +176,7 @@ All four existed before as the Cast button's placeholder catches. Their sections
 | Hash Sanbi | Wake Trail 7–9, Beat Notes 7–9, Shake 4.5–6.5, Twin Drift 8–9.5 | climb | 30–60 | 80–220 |
 | Hash Fihi | Wake Trail 6.5–9, Tap Tempo 7.5–10, Reel Spin 8–10 | climb | 30–70 | 200–600 |
 
-![The fish and their Hash variants (mock art), and a Hash Sanbi at the market, paid as a bounty.](img/2026-12-02-hash.png)
+![The fish and their Hash variants (mock art, before the Hash filter of #484), and a Hash Sanbi at the market, paid as a bounty.](img/2026-12-02-hash.png)
 
 The "based on" pairs for Karkoi and Bagnazu are Claude's reading of the existing names under the two-language rule; Magatum's is the example in CLAUDE.md. Sanbi's fight is a placeholder until the lore is checked. On 2026-12-02 Hookset, Hold Hop and Lost Ref were cut ([chapter 04](04-fight-box-modes.md)): Magatum's first section became Wake Trail ("follow its wake"), and Sanbi's (Hookset with decoys, Hold Hop, Lost Ref) became Wake Trail, Beat Notes and Twin Drift. Claude's pick: a chase, a rhythm and a two-finger finish, harder each time *(inferred)*. Sanbi's decoys have no mode to live in for now. Later that day Shake became a **breather** (Deovandski: it acts as relief when reeling in harder fish with several sections), so Sanbi got an easy Shake section (3–5) before its two-finger finish.
 

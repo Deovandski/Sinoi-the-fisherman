@@ -756,6 +756,7 @@ msgid "Badwater"
 msgstr "배드워터"
 
 #. data/fish.json: samiena.region
+#. data/fish.json: hash_samiena.region
 msgid "Badwater and Eastreach"
 msgstr "배드워터와 이스트리치"
 
@@ -852,10 +853,12 @@ msgid "Blood"
 msgstr "블러드"
 
 #. data/fish.json: zanfuku.region
+#. data/fish.json: hash_zanfuku.region
 msgid "Blood Lakes and Sweetlake"
 msgstr "블러드 호수와 스위트레이크"
 
 #. data/fish.json: nykuma.region
+#. data/fish.json: hash_nykuma.region
 msgid "Blood Lakes and the Tolerideme Sea"
 msgstr "블러드 호수와 톨레리데메 바다"
 
@@ -1234,14 +1237,17 @@ msgid "Cruro hunters block the path and grunt at Sinoi's backpack."
 msgstr "크루로 사냥꾼들이 길을 막고 시노이의 배낭에 대고 끙끙거려요."
 
 #. data/fish.json: piraspa.region
+#. data/fish.json: hash_piraspa.region
 msgid "Cruro Swamps and Forkwaters"
 msgstr "크루로 늪과 포크워터스"
 
 #. data/fish.json: topiela.region
+#. data/fish.json: hash_topiela.region
 msgid "Cruro Swamps and the banks of Lukewarm Lake"
 msgstr "크루로 늪과 루크웜 호수 기슭"
 
 #. data/fish.json: piratu.region
+#. data/fish.json: hash_piratu.region
 msgid "Cruro Swamps and the Shared Delta"
 msgstr "크루로 늪과 셰어드 델타"
 
@@ -1557,6 +1563,7 @@ msgid "Deltamouth"
 msgstr "델타마우스"
 
 #. data/fish.json: galokamp.region
+#. data/fish.json: hash_galokamp.region
 msgid "Deltamouth and Sanbi Bay"
 msgstr "델타마우스와 산비 만"
 
@@ -2007,10 +2014,12 @@ msgid "Fogwater"
 msgstr "포그워터"
 
 #. data/fish.json: lyngame.region
+#. data/fish.json: hash_lyngame.region
 msgid "Fogwater and Aldemeri Reach"
 msgstr "포그워터와 알데메리 리치"
 
 #. data/fish.json: selazara.region
+#. data/fish.json: hash_selazara.region
 msgid "Fogwater and the Whiteland Sea"
 msgstr "포그워터와 화이트랜드 해"
 
@@ -2033,6 +2042,8 @@ msgstr "푸드셰어 인"
 
 #. data/fish.json: luchuka.region
 #. data/fish.json: tarukapa.region
+#. data/fish.json: hash_luchuka.region
+#. data/fish.json: hash_tarukapa.region
 msgid "Forkwaters and Freeish Bay"
 msgstr "포크워터스와 프리이시 만"
 
@@ -2141,6 +2152,7 @@ msgid "Freeish"
 msgstr "프리이시"
 
 #. data/fish.json: hotasol.region
+#. data/fish.json: hash_hotasol.region
 msgid "Freeish Bay, Forkwaters and Lukewarm Lake"
 msgstr "프리이시 만, 포크워터스와 루크웜 호수"
 
@@ -2212,11 +2224,13 @@ msgid "Ganyrami"
 msgstr "가니라미"
 
 #. data/fish.json: kasabodi.region
+#. data/fish.json: hash_kasabodi.region
 #. data/waters.json: S5.name
 msgid "Ganyrami Bay"
 msgstr "가니라미 만"
 
 #. data/fish.json: dugoshi.region
+#. data/fish.json: hash_dugoshi.region
 msgid "Ganyrami Bay and Midwater"
 msgstr "가니라미 만과 미드워터"
 
@@ -2462,9 +2476,25 @@ msgstr "더 세게!"
 msgid "Harpoon Swing"
 msgstr "작살 스윙"
 
+#. data/fish.json: hash_ambiru.name
+msgid "Hash Ambiru"
+msgstr "해시 암비루"
+
 #. data/fish.json: hash_bagnazu.name
 msgid "Hash Bagnazu"
 msgstr "해시 바그나주"
+
+#. data/fish.json: hash_botoruka.name
+msgid "Hash Botoruka"
+msgstr "해시 보토루카"
+
+#. data/fish.json: hash_bozumola.name
+msgid "Hash Bozumola"
+msgstr "해시 보주몰라"
+
+#. data/fish.json: hash_dugoshi.name
+msgid "Hash Dugoshi"
+msgstr "해시 두고시"
 
 #. data/fish.json: hash_fihi.name
 msgid "Hash Fihi"
@@ -2488,6 +2518,14 @@ msgstr "여기서는 해시 물고기가 드물게 물어요."
 msgid "Hash fish sometimes bite here at night."
 msgstr "밤에 여기서는 해시 물고기가 가끔 물어요."
 
+#. data/fish.json: hash_galokamp.name
+msgid "Hash Galokamp"
+msgstr "해시 갈로캄프"
+
+#. data/fish.json: hash_hotasol.name
+msgid "Hash Hotasol"
+msgstr "해시 호타솔"
+
 #. data/achievements.json: hash_hunter.name
 msgid "Hash Hunter"
 msgstr "해시 사냥꾼"
@@ -2496,13 +2534,93 @@ msgstr "해시 사냥꾼"
 msgid "Hash Karkoi"
 msgstr "해시 카르코이"
 
+#. data/fish.json: hash_kasabodi.name
+msgid "Hash Kasabodi"
+msgstr "해시 카사보디"
+
+#. data/fish.json: hash_luchuka.name
+msgid "Hash Luchuka"
+msgstr "해시 루추카"
+
+#. data/fish.json: hash_lyngame.name
+msgid "Hash Lyngame"
+msgstr "해시 린가메"
+
 #. data/fish.json: hash_magatum.name
 msgid "Hash Magatum"
 msgstr "해시 마가툼"
 
+#. data/fish.json: hash_medgarupa.name
+msgid "Hash Medgarupa"
+msgstr "해시 메드가루파"
+
+#. data/fish.json: hash_nutaranha.name
+msgid "Hash Nutaranha"
+msgstr "해시 누타라냐"
+
+#. data/fish.json: hash_nykuma.name
+msgid "Hash Nykuma"
+msgstr "해시 니쿠마"
+
+#. data/fish.json: hash_ormorea.name
+msgid "Hash Ormorea"
+msgstr "해시 오르모레아"
+
+#. data/fish.json: hash_piraspa.name
+msgid "Hash Piraspa"
+msgstr "해시 피라스파"
+
+#. data/fish.json: hash_piratu.name
+msgid "Hash Piratu"
+msgstr "해시 피라투"
+
+#. data/fish.json: hash_rusiara.name
+msgid "Hash Rusiara"
+msgstr "해시 루시아라"
+
+#. data/fish.json: hash_samiena.name
+msgid "Hash Samiena"
+msgstr "해시 사미에나"
+
 #. data/fish.json: hash_sanbi.name
 msgid "Hash Sanbi"
 msgstr "해시 산비"
+
+#. data/fish.json: hash_seijau.name
+msgid "Hash Seijau"
+msgstr "해시 세이야우"
+
+#. data/fish.json: hash_selazara.name
+msgid "Hash Selazara"
+msgstr "해시 셀라자라"
+
+#. data/fish.json: hash_serrame.name
+msgid "Hash Serrame"
+msgstr "해시 세라메"
+
+#. data/fish.json: hash_tainhamu.name
+msgid "Hash Tainhamu"
+msgstr "해시 타이냐무"
+
+#. data/fish.json: hash_tarukapa.name
+msgid "Hash Tarukapa"
+msgstr "해시 타루카파"
+
+#. data/fish.json: hash_tobilula.name
+msgid "Hash Tobilula"
+msgstr "해시 토빌룰라"
+
+#. data/fish.json: hash_topiela.name
+msgid "Hash Topiela"
+msgstr "해시 토피엘라"
+
+#. data/fish.json: hash_trutawa.name
+msgid "Hash Trutawa"
+msgstr "해시 트루타와"
+
+#. data/fish.json: hash_zanfuku.name
+msgid "Hash Zanfuku"
+msgstr "해시 잔후쿠"
 
 #, c-format
 msgid "Hauled in %d catch!"
@@ -2579,6 +2697,32 @@ msgid "Hifuna"
 msgstr "히푸나"
 
 #. data/fish.json: hash_karkoi.lore
+#. data/fish.json: hash_hotasol.lore
+#. data/fish.json: hash_galokamp.lore
+#. data/fish.json: hash_tobilula.lore
+#. data/fish.json: hash_kasabodi.lore
+#. data/fish.json: hash_piraspa.lore
+#. data/fish.json: hash_tainhamu.lore
+#. data/fish.json: hash_trutawa.lore
+#. data/fish.json: hash_topiela.lore
+#. data/fish.json: hash_ambiru.lore
+#. data/fish.json: hash_zanfuku.lore
+#. data/fish.json: hash_nutaranha.lore
+#. data/fish.json: hash_luchuka.lore
+#. data/fish.json: hash_ormorea.lore
+#. data/fish.json: hash_seijau.lore
+#. data/fish.json: hash_tarukapa.lore
+#. data/fish.json: hash_rusiara.lore
+#. data/fish.json: hash_selazara.lore
+#. data/fish.json: hash_nykuma.lore
+#. data/fish.json: hash_serrame.lore
+#. data/fish.json: hash_samiena.lore
+#. data/fish.json: hash_dugoshi.lore
+#. data/fish.json: hash_medgarupa.lore
+#. data/fish.json: hash_botoruka.lore
+#. data/fish.json: hash_bozumola.lore
+#. data/fish.json: hash_piratu.lore
+#. data/fish.json: hash_lyngame.lore
 msgid "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof."
 msgstr "히푸나의 독이 물속에 스며들었어요: 더 크고, 비뚤어지고, 사나워요. 아무도 먹지 않아요. 현상금 게시판은 증거에 돈을 줘요."
 
@@ -3236,10 +3380,12 @@ msgid "Midwater"
 msgstr "미드워터"
 
 #. data/fish.json: serrame.region
+#. data/fish.json: hash_serrame.region
 msgid "Midwater and Eastreach"
 msgstr "미드워터와 이스트리치"
 
 #. data/fish.json: ormorea.region
+#. data/fish.json: hash_ormorea.region
 msgid "Midwater and Otherside Strait"
 msgstr "미드워터와 아더사이드 해협"
 
@@ -3395,6 +3541,7 @@ msgid "Newland Crossing"
 msgstr "뉴랜드 크로싱"
 
 #. data/fish.json: tobilula.region
+#. data/fish.json: hash_tobilula.region
 msgid "Newland Crossing, Aldemeri Reach and Eastreach"
 msgstr "뉴랜드 크로싱, 알데메리 리치와 이스트리치"
 
@@ -3747,6 +3894,7 @@ msgid "Otherside Strait"
 msgstr "아더사이드 해협"
 
 #. data/fish.json: medgarupa.region
+#. data/fish.json: hash_medgarupa.region
 msgid "Otherside Strait and Aldemeri Reach"
 msgstr "아더사이드 해협과 알데메리 리치"
 
@@ -4410,6 +4558,7 @@ msgid "Sanbi bay"
 msgstr "산비 만"
 
 #. data/fish.json: tainhamu.region
+#. data/fish.json: hash_tainhamu.region
 msgid "Sanbi Bay and Midwater"
 msgstr "산비 만과 미드워터"
 
@@ -4627,6 +4776,7 @@ msgid "Share"
 msgstr "공유"
 
 #. data/fish.json: botoruka.region
+#. data/fish.json: hash_botoruka.region
 msgid "Shared Delta, Forkwaters and Deltamouth"
 msgstr "셰어드 델타, 포크워터스와 델타마우스"
 
@@ -5064,6 +5214,7 @@ msgid "Stormwater"
 msgstr "스톰워터"
 
 #. data/fish.json: ambiru.region
+#. data/fish.json: hash_ambiru.region
 msgid "Stormwater and Otherside Strait"
 msgstr "스톰워터와 아더사이드 해협"
 
@@ -5155,6 +5306,7 @@ msgid "SweetLake"
 msgstr "스위트레이크"
 
 #. data/fish.json: rusiara.region
+#. data/fish.json: hash_rusiara.region
 msgid "Sweetlake and Freeish Bay"
 msgstr "스위트레이크와 프리이시 만"
 
@@ -5359,6 +5511,7 @@ msgid "The date in the Vraki calendar. A new day starts when Sinoi sleeps. Tap t
 msgstr "브라키 달력의 날짜예요. 시노이가 자면 새 날이 시작돼요. 누르면 달력이 열려요."
 
 #. data/fish.json: nutaranha.region
+#. data/fish.json: hash_nutaranha.region
 msgid "The Deep"
 msgstr "심해"
 
@@ -5679,6 +5832,7 @@ msgid "Tolerideme"
 msgstr "톨레리데메"
 
 #. data/fish.json: trutawa.region
+#. data/fish.json: hash_trutawa.region
 msgid "Tolerideme Sea and Fost Run"
 msgstr "톨레리데메 바다와 포스트 런"
 
@@ -5964,6 +6118,35 @@ msgstr "언어를 추가하고 싶나요?"
 msgid "Warm Ash Hostel"
 msgstr "웜 애시 호스텔"
 
+#. data/fish.json: hash_hotasol.description
+#. data/fish.json: hash_galokamp.description
+#. data/fish.json: hash_tobilula.description
+#. data/fish.json: hash_kasabodi.description
+#. data/fish.json: hash_piraspa.description
+#. data/fish.json: hash_tainhamu.description
+#. data/fish.json: hash_trutawa.description
+#. data/fish.json: hash_topiela.description
+#. data/fish.json: hash_ambiru.description
+#. data/fish.json: hash_zanfuku.description
+#. data/fish.json: hash_nutaranha.description
+#. data/fish.json: hash_luchuka.description
+#. data/fish.json: hash_ormorea.description
+#. data/fish.json: hash_seijau.description
+#. data/fish.json: hash_tarukapa.description
+#. data/fish.json: hash_rusiara.description
+#. data/fish.json: hash_selazara.description
+#. data/fish.json: hash_nykuma.description
+#. data/fish.json: hash_serrame.description
+#. data/fish.json: hash_samiena.description
+#. data/fish.json: hash_dugoshi.description
+#. data/fish.json: hash_medgarupa.description
+#. data/fish.json: hash_botoruka.description
+#. data/fish.json: hash_bozumola.description
+#. data/fish.json: hash_piratu.description
+#. data/fish.json: hash_lyngame.description
+msgid "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder."
+msgstr "히푸나의 독에 뒤틀렸어요. 더 크고 더 사나우며, 싸움의 모든 단계가 더 어려워요."
+
 #, c-format
 msgid "Water: %s"
 msgstr "물: %s"
@@ -6082,11 +6265,13 @@ msgid "White Roundies swim alongside the boat. They'll trade a treasure for some
 msgstr "화이트 라운디가 배 옆에서 헤엄쳐요. 먹을 걸 주면 보물을 바꿔 줘요."
 
 #. data/fish.json: seijau.region
+#. data/fish.json: hash_seijau.region
 #. data/waters.json: S12.name
 msgid "Whiteland Sea"
 msgstr "화이트랜드 해"
 
 #. data/fish.json: bozumola.region
+#. data/fish.json: hash_bozumola.region
 msgid "Whiteland Sea and Stormwater"
 msgstr "화이트랜드 해와 스톰워터"
 

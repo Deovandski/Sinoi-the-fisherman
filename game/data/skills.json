@@ -5,7 +5,7 @@
 		"'levels' is the XP each level takes (level 1 takes 5, then 10, 15...), then 'cap' for every level after.",
 		"Each level gives 'points_per_level' skill points.",
 		"Skills: 'energy' adds 'per_point' bars; 'barter' adds 'market' to market prices and takes 'loan' off loan rates (never below 'loan_floor'), per point; 'sense' reveals where and when 'per_point' more fish bite, per point, in 'order' (fish.json ids), and lets Sinoi sense the weather 'forecast_days' more days ahead per point, up to 'forecast_max' (issue #147).",
-		"'max' caps each skill. Fish sense reveals 'per_point' fish a point, so its cap covers every fish in 'order' (Sabala and the Dock Sanbi joined in issue #45, Ptaina in #271; with the World Lore's fish of issue #484 it went from one fish a point, 13 points, to 3 a point, 13 points, so it still fits in the 35 skill points; Claude's first guess).",
+		"'max' caps each skill. Fish sense reveals 'per_point' fish a point, so its cap covers every fish in 'order' (Sabala and the Dock Sanbi joined in issue #45, Ptaina in #271; with the World Lore's fish of issue #484 it went from one fish a point, 13 points, to 3 a point, then 5 a point with their Hash variants: 13 points for all 65, so it still fits in the 35 skill points; Claude's first guess).",
 		"Any Fish sense also tells whether the school biting at a place is mostly young or adult, by day and at night (issue #45), and how often Hash fish bite at a place at night, by its water's Hash band (issue #254, data/waters.json).",
 		"'danger' (Danger sense, issue #253; Deovandski, 2026-12-04) senses the road: from 'count_at' points the travel pop-up says how many encounters wait on the way, from 'names_at' what they are, and from 'slip_from' each point lets Sinoi slip past one encounter a trip (the encounters roll like the weather, data/road_events.json)."
 	],
@@ -41,7 +41,7 @@
 		},
 		"sense": {
 			"max": 13,
-			"per_point": 3,
+			"per_point": 5,
 			"forecast_days": 1,
 			"forecast_max": 10,
 			"order": [
@@ -83,7 +83,33 @@
 				"hash_bagnazu",
 				"hash_magatum",
 				"hash_sanbi",
-				"hash_fihi"
+				"hash_fihi",
+				"hash_hotasol",
+				"hash_galokamp",
+				"hash_tobilula",
+				"hash_kasabodi",
+				"hash_piraspa",
+				"hash_tainhamu",
+				"hash_trutawa",
+				"hash_topiela",
+				"hash_ambiru",
+				"hash_zanfuku",
+				"hash_nutaranha",
+				"hash_luchuka",
+				"hash_ormorea",
+				"hash_seijau",
+				"hash_tarukapa",
+				"hash_rusiara",
+				"hash_selazara",
+				"hash_nykuma",
+				"hash_serrame",
+				"hash_samiena",
+				"hash_dugoshi",
+				"hash_medgarupa",
+				"hash_botoruka",
+				"hash_bozumola",
+				"hash_piratu",
+				"hash_lyngame"
 			]
 		}
 	}

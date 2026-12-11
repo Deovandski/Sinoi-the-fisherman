@@ -532,12 +532,12 @@ def main() -> None:
             if not check:
                 path.write_text(text[:m.start()] + wanted + text[m.end():], encoding="utf-8")
     # The Field guide's pictures (issue #431): copies of the game's, the illustrator's first.
-    for src, dest in field_guide.pictures():
-        if not dest.exists() or dest.read_bytes() != src.read_bytes():
+    for dest, data in field_guide.pictures():
+        if not dest.exists() or not field_guide.same_picture(dest.read_bytes(), data):
             stale.append(f"{dest.relative_to(ROOT)}: picture")
             if not check:
                 dest.parent.mkdir(parents=True, exist_ok=True)
-                dest.write_bytes(src.read_bytes())
+                dest.write_bytes(data)
     for item in stale:
         print(("out of date: " if check else "updated: ") + item)
     if check and stale:

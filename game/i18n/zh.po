@@ -756,6 +756,7 @@ msgid "Badwater"
 msgstr "巴德沃特"
 
 #. data/fish.json: samiena.region
+#. data/fish.json: hash_samiena.region
 msgid "Badwater and Eastreach"
 msgstr "巴德沃特和伊斯特里奇"
 
@@ -852,10 +853,12 @@ msgid "Blood"
 msgstr "布拉德"
 
 #. data/fish.json: zanfuku.region
+#. data/fish.json: hash_zanfuku.region
 msgid "Blood Lakes and Sweetlake"
 msgstr "布拉德湖和斯威特莱克"
 
 #. data/fish.json: nykuma.region
+#. data/fish.json: hash_nykuma.region
 msgid "Blood Lakes and the Tolerideme Sea"
 msgstr "布拉德湖和托勒里德梅海"
 
@@ -1234,14 +1237,17 @@ msgid "Cruro hunters block the path and grunt at Sinoi's backpack."
 msgstr "克鲁罗猎人挡住小路，对着西诺伊的背包哼哼。"
 
 #. data/fish.json: piraspa.region
+#. data/fish.json: hash_piraspa.region
 msgid "Cruro Swamps and Forkwaters"
 msgstr "克鲁罗沼泽和福克沃特斯"
 
 #. data/fish.json: topiela.region
+#. data/fish.json: hash_topiela.region
 msgid "Cruro Swamps and the banks of Lukewarm Lake"
 msgstr "克鲁罗沼泽和卢克沃姆湖岸边"
 
 #. data/fish.json: piratu.region
+#. data/fish.json: hash_piratu.region
 msgid "Cruro Swamps and the Shared Delta"
 msgstr "克鲁罗沼泽和谢尔德三角洲"
 
@@ -1557,6 +1563,7 @@ msgid "Deltamouth"
 msgstr "德尔塔茅斯"
 
 #. data/fish.json: galokamp.region
+#. data/fish.json: hash_galokamp.region
 msgid "Deltamouth and Sanbi Bay"
 msgstr "德尔塔茅斯和桑比湾"
 
@@ -2007,10 +2014,12 @@ msgid "Fogwater"
 msgstr "福格沃特"
 
 #. data/fish.json: lyngame.region
+#. data/fish.json: hash_lyngame.region
 msgid "Fogwater and Aldemeri Reach"
 msgstr "福格沃特和阿尔德梅里里奇"
 
 #. data/fish.json: selazara.region
+#. data/fish.json: hash_selazara.region
 msgid "Fogwater and the Whiteland Sea"
 msgstr "福格沃特和怀特兰海"
 
@@ -2033,6 +2042,8 @@ msgstr "富德谢尔旅店"
 
 #. data/fish.json: luchuka.region
 #. data/fish.json: tarukapa.region
+#. data/fish.json: hash_luchuka.region
+#. data/fish.json: hash_tarukapa.region
 msgid "Forkwaters and Freeish Bay"
 msgstr "福克沃特斯和弗里伊什湾"
 
@@ -2141,6 +2152,7 @@ msgid "Freeish"
 msgstr "弗里伊什"
 
 #. data/fish.json: hotasol.region
+#. data/fish.json: hash_hotasol.region
 msgid "Freeish Bay, Forkwaters and Lukewarm Lake"
 msgstr "弗里伊什湾、福克沃特斯和卢克沃姆湖"
 
@@ -2212,11 +2224,13 @@ msgid "Ganyrami"
 msgstr "加尼拉米"
 
 #. data/fish.json: kasabodi.region
+#. data/fish.json: hash_kasabodi.region
 #. data/waters.json: S5.name
 msgid "Ganyrami Bay"
 msgstr "加尼拉米湾"
 
 #. data/fish.json: dugoshi.region
+#. data/fish.json: hash_dugoshi.region
 msgid "Ganyrami Bay and Midwater"
 msgstr "加尼拉米湾和米德沃特"
 
@@ -2462,9 +2476,25 @@ msgstr "再用力！"
 msgid "Harpoon Swing"
 msgstr "鱼叉摆荡"
 
+#. data/fish.json: hash_ambiru.name
+msgid "Hash Ambiru"
+msgstr "哈什安比鲁"
+
 #. data/fish.json: hash_bagnazu.name
 msgid "Hash Bagnazu"
 msgstr "哈什巴格纳祖"
+
+#. data/fish.json: hash_botoruka.name
+msgid "Hash Botoruka"
+msgstr "哈什博托鲁卡"
+
+#. data/fish.json: hash_bozumola.name
+msgid "Hash Bozumola"
+msgstr "哈什博祖莫拉"
+
+#. data/fish.json: hash_dugoshi.name
+msgid "Hash Dugoshi"
+msgstr "哈什杜戈希"
 
 #. data/fish.json: hash_fihi.name
 msgid "Hash Fihi"
@@ -2488,6 +2518,14 @@ msgstr "哈什鱼很少在这里咬钩。"
 msgid "Hash fish sometimes bite here at night."
 msgstr "夜里，哈什鱼有时会在这里咬钩。"
 
+#. data/fish.json: hash_galokamp.name
+msgid "Hash Galokamp"
+msgstr "哈什加洛坎普"
+
+#. data/fish.json: hash_hotasol.name
+msgid "Hash Hotasol"
+msgstr "哈什霍塔索尔"
+
 #. data/achievements.json: hash_hunter.name
 msgid "Hash Hunter"
 msgstr "哈什猎手"
@@ -2496,13 +2534,93 @@ msgstr "哈什猎手"
 msgid "Hash Karkoi"
 msgstr "哈什卡尔科伊"
 
+#. data/fish.json: hash_kasabodi.name
+msgid "Hash Kasabodi"
+msgstr "哈什卡萨博迪"
+
+#. data/fish.json: hash_luchuka.name
+msgid "Hash Luchuka"
+msgstr "哈什卢丘卡"
+
+#. data/fish.json: hash_lyngame.name
+msgid "Hash Lyngame"
+msgstr "哈什林加梅"
+
 #. data/fish.json: hash_magatum.name
 msgid "Hash Magatum"
 msgstr "哈什马加图姆"
 
+#. data/fish.json: hash_medgarupa.name
+msgid "Hash Medgarupa"
+msgstr "哈什梅德加鲁帕"
+
+#. data/fish.json: hash_nutaranha.name
+msgid "Hash Nutaranha"
+msgstr "哈什努塔兰尼亚"
+
+#. data/fish.json: hash_nykuma.name
+msgid "Hash Nykuma"
+msgstr "哈什尼库马"
+
+#. data/fish.json: hash_ormorea.name
+msgid "Hash Ormorea"
+msgstr "哈什奥莫雷亚"
+
+#. data/fish.json: hash_piraspa.name
+msgid "Hash Piraspa"
+msgstr "哈什皮拉斯帕"
+
+#. data/fish.json: hash_piratu.name
+msgid "Hash Piratu"
+msgstr "哈什皮拉图"
+
+#. data/fish.json: hash_rusiara.name
+msgid "Hash Rusiara"
+msgstr "哈什鲁西亚拉"
+
+#. data/fish.json: hash_samiena.name
+msgid "Hash Samiena"
+msgstr "哈什萨米埃纳"
+
 #. data/fish.json: hash_sanbi.name
 msgid "Hash Sanbi"
 msgstr "哈什桑比"
+
+#. data/fish.json: hash_seijau.name
+msgid "Hash Seijau"
+msgstr "哈什塞亚乌"
+
+#. data/fish.json: hash_selazara.name
+msgid "Hash Selazara"
+msgstr "哈什塞拉扎拉"
+
+#. data/fish.json: hash_serrame.name
+msgid "Hash Serrame"
+msgstr "哈什塞拉梅"
+
+#. data/fish.json: hash_tainhamu.name
+msgid "Hash Tainhamu"
+msgstr "哈什泰尼亚穆"
+
+#. data/fish.json: hash_tarukapa.name
+msgid "Hash Tarukapa"
+msgstr "哈什塔鲁卡帕"
+
+#. data/fish.json: hash_tobilula.name
+msgid "Hash Tobilula"
+msgstr "哈什托比卢拉"
+
+#. data/fish.json: hash_topiela.name
+msgid "Hash Topiela"
+msgstr "哈什托皮耶拉"
+
+#. data/fish.json: hash_trutawa.name
+msgid "Hash Trutawa"
+msgstr "哈什特鲁塔瓦"
+
+#. data/fish.json: hash_zanfuku.name
+msgid "Hash Zanfuku"
+msgstr "哈什赞福库"
 
 #, c-format
 msgid "Hauled in %d catch!"
@@ -2579,6 +2697,32 @@ msgid "Hifuna"
 msgstr "希富纳"
 
 #. data/fish.json: hash_karkoi.lore
+#. data/fish.json: hash_hotasol.lore
+#. data/fish.json: hash_galokamp.lore
+#. data/fish.json: hash_tobilula.lore
+#. data/fish.json: hash_kasabodi.lore
+#. data/fish.json: hash_piraspa.lore
+#. data/fish.json: hash_tainhamu.lore
+#. data/fish.json: hash_trutawa.lore
+#. data/fish.json: hash_topiela.lore
+#. data/fish.json: hash_ambiru.lore
+#. data/fish.json: hash_zanfuku.lore
+#. data/fish.json: hash_nutaranha.lore
+#. data/fish.json: hash_luchuka.lore
+#. data/fish.json: hash_ormorea.lore
+#. data/fish.json: hash_seijau.lore
+#. data/fish.json: hash_tarukapa.lore
+#. data/fish.json: hash_rusiara.lore
+#. data/fish.json: hash_selazara.lore
+#. data/fish.json: hash_nykuma.lore
+#. data/fish.json: hash_serrame.lore
+#. data/fish.json: hash_samiena.lore
+#. data/fish.json: hash_dugoshi.lore
+#. data/fish.json: hash_medgarupa.lore
+#. data/fish.json: hash_botoruka.lore
+#. data/fish.json: hash_bozumola.lore
+#. data/fish.json: hash_piratu.lore
+#. data/fish.json: hash_lyngame.lore
 msgid "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof."
 msgstr "希富纳的毒渗进了它的水里：更大、歪斜又凶。没人吃它；悬赏板为证据付钱。"
 
@@ -3236,10 +3380,12 @@ msgid "Midwater"
 msgstr "米德沃特"
 
 #. data/fish.json: serrame.region
+#. data/fish.json: hash_serrame.region
 msgid "Midwater and Eastreach"
 msgstr "米德沃特和伊斯特里奇"
 
 #. data/fish.json: ormorea.region
+#. data/fish.json: hash_ormorea.region
 msgid "Midwater and Otherside Strait"
 msgstr "米德沃特和阿泽赛德海峡"
 
@@ -3395,6 +3541,7 @@ msgid "Newland Crossing"
 msgstr "纽兰克罗辛"
 
 #. data/fish.json: tobilula.region
+#. data/fish.json: hash_tobilula.region
 msgid "Newland Crossing, Aldemeri Reach and Eastreach"
 msgstr "纽兰克罗辛、阿尔德梅里里奇和伊斯特里奇"
 
@@ -3747,6 +3894,7 @@ msgid "Otherside Strait"
 msgstr "阿泽赛德海峡"
 
 #. data/fish.json: medgarupa.region
+#. data/fish.json: hash_medgarupa.region
 msgid "Otherside Strait and Aldemeri Reach"
 msgstr "阿泽赛德海峡和阿尔德梅里里奇"
 
@@ -4410,6 +4558,7 @@ msgid "Sanbi bay"
 msgstr "桑比湾"
 
 #. data/fish.json: tainhamu.region
+#. data/fish.json: hash_tainhamu.region
 msgid "Sanbi Bay and Midwater"
 msgstr "桑比湾和米德沃特"
 
@@ -4627,6 +4776,7 @@ msgid "Share"
 msgstr "分享"
 
 #. data/fish.json: botoruka.region
+#. data/fish.json: hash_botoruka.region
 msgid "Shared Delta, Forkwaters and Deltamouth"
 msgstr "谢尔德三角洲、福克沃特斯和德尔塔茅斯"
 
@@ -5064,6 +5214,7 @@ msgid "Stormwater"
 msgstr "斯托姆沃特"
 
 #. data/fish.json: ambiru.region
+#. data/fish.json: hash_ambiru.region
 msgid "Stormwater and Otherside Strait"
 msgstr "斯托姆沃特和阿泽赛德海峡"
 
@@ -5155,6 +5306,7 @@ msgid "SweetLake"
 msgstr "斯威特莱克"
 
 #. data/fish.json: rusiara.region
+#. data/fish.json: hash_rusiara.region
 msgid "Sweetlake and Freeish Bay"
 msgstr "斯威特莱克和弗里伊什湾"
 
@@ -5359,6 +5511,7 @@ msgid "The date in the Vraki calendar. A new day starts when Sinoi sleeps. Tap t
 msgstr "弗拉基历的日期。西诺伊睡觉后，新的一天就开始了。点一下打开日历。"
 
 #. data/fish.json: nutaranha.region
+#. data/fish.json: hash_nutaranha.region
 msgid "The Deep"
 msgstr "深渊"
 
@@ -5679,6 +5832,7 @@ msgid "Tolerideme"
 msgstr "托勒里德梅"
 
 #. data/fish.json: trutawa.region
+#. data/fish.json: hash_trutawa.region
 msgid "Tolerideme Sea and Fost Run"
 msgstr "托勒里德梅海和福斯特河"
 
@@ -5964,6 +6118,35 @@ msgstr "想要添加一种语言？"
 msgid "Warm Ash Hostel"
 msgstr "沃姆阿什旅舍"
 
+#. data/fish.json: hash_hotasol.description
+#. data/fish.json: hash_galokamp.description
+#. data/fish.json: hash_tobilula.description
+#. data/fish.json: hash_kasabodi.description
+#. data/fish.json: hash_piraspa.description
+#. data/fish.json: hash_tainhamu.description
+#. data/fish.json: hash_trutawa.description
+#. data/fish.json: hash_topiela.description
+#. data/fish.json: hash_ambiru.description
+#. data/fish.json: hash_zanfuku.description
+#. data/fish.json: hash_nutaranha.description
+#. data/fish.json: hash_luchuka.description
+#. data/fish.json: hash_ormorea.description
+#. data/fish.json: hash_seijau.description
+#. data/fish.json: hash_tarukapa.description
+#. data/fish.json: hash_rusiara.description
+#. data/fish.json: hash_selazara.description
+#. data/fish.json: hash_nykuma.description
+#. data/fish.json: hash_serrame.description
+#. data/fish.json: hash_samiena.description
+#. data/fish.json: hash_dugoshi.description
+#. data/fish.json: hash_medgarupa.description
+#. data/fish.json: hash_botoruka.description
+#. data/fish.json: hash_bozumola.description
+#. data/fish.json: hash_piratu.description
+#. data/fish.json: hash_lyngame.description
+msgid "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder."
+msgstr "被希富纳的毒扭曲：更大、更凶，搏斗的每一段都更难。"
+
 #, c-format
 msgid "Water: %s"
 msgstr "水域：%s"
@@ -6082,11 +6265,13 @@ msgid "White Roundies swim alongside the boat. They'll trade a treasure for some
 msgstr "怀特朗迪在船边游。给点吃的，它们就拿宝贝来换。"
 
 #. data/fish.json: seijau.region
+#. data/fish.json: hash_seijau.region
 #. data/waters.json: S12.name
 msgid "Whiteland Sea"
 msgstr "怀特兰海"
 
 #. data/fish.json: bozumola.region
+#. data/fish.json: hash_bozumola.region
 msgid "Whiteland Sea and Stormwater"
 msgstr "怀特兰海和斯托姆沃特"
 
