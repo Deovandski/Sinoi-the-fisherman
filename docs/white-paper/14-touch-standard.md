@@ -83,7 +83,7 @@ The first three are Deovandski's rules. The other three came out of reading ever
 
 **Retuned** ([#338](https://github.com/Deovandski/Sinoi-the-fisherman/issues/338), 2026-12-10), against the 25-second benchmark (#467):
 - They didn't lose: the full-skill CPU filled the meter steadily, just too slowly for the clock. Each success was worth too little for a 25 s fight. So the fix is mostly what a success fills (`fill` in `fight_modes.json`), not the autoplay. Times below are the full-skill CPU's average catch at difficulty 0 / 10, before → after.
-- **Wave Ride** (and Ride the Swell on it): a smooth landing fills 0.16 / 0.14 (was 0.08 / 0.06). Never → 14 s / 21 s.
+- **Wave Ride** (and Ride the Swell on it): a smooth landing fills 0.16 / 0.14 (was 0.08 / 0.06). Never → 14 s / 21 s. Ride the Swell then got its own copy of these numbers and a 25 s clock ([#403](https://github.com/Deovandski/Sinoi-the-fisherman/issues/403), [chapter 13](13-land-games.md)).
 - **Scale Colours:** a ring passed fills 0.25 / 0.19 (was 0.112 / 0.084). Never → 14 s / 13 s.
 - **Ice Jig:** the reel takes 1.2 / 1.6 s of reeling (was 2.5 / 3.5), and a hook and a landing fill 0.18 / 0.16 together times 2.5 (was 0.09 / 0.07). Holding and easing off take turns, so the reel lasts about twice its reel time; a whole jig, flick and reel was 11 s, a quarter of a fish. Never → 13 s / 17 s.
 - **Harpoon Swing** at difficulty 10: the aim bobs less (0.5, was 0.8), the fish is a little bigger (8, was 7) and dives after 4 s (was 3.5); a hit fills 0.11 (was 0.09). Its autoplay now takes any hit once half its patience is gone, instead of waiting for the middle until the fish dives. Never → 19 s at difficulty 10.

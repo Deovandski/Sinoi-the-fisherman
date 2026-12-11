@@ -46,6 +46,7 @@ func _init() -> void:
 	_check(not LandTestScript.used_by("run_for_it").is_empty(), "the test screen names the events that play Run for It")
 
 	_grill()
+	_ride_the_swell()
 
 	if _failures == 0:
 		print("All land game tests passed.")
@@ -89,6 +90,25 @@ func _grill() -> void:
 	_check(int(save.play.energy) == full, "never more than full")
 	_check(Grill.eat(save, "karkoi", false) == 0 and Grill.choices(save).map(func(c): return str(c.item)) == ["sanbi"], "burnt, the Karkoi is gone and gives nothing")
 	_check(Grill.eat(save, "karkoi", true) == -1, "no Karkoi left to grill")
+
+
+## Ride the Swell (issue #403): its own 25 s clock and its own copy of Wave
+## Ride's tuning, so a middling player wins most rides and tuning the fish
+## game leaves the escape alone.
+func _ride_the_swell() -> void:
+	_check(is_equal_approx(float(LandGames.rules("ride_the_swell").time), 25.0) and is_equal_approx(float(LandGames.rules("run_for_it").time), 20.0), "Ride the Swell has its own 25 s clock; the others keep 20 s")
+	var own: Dictionary = LandGames.entry("ride_the_swell").get("tuning", {})
+	for key in (FightCatalog.entry("wave_ride").get("tuning", {}) as Dictionary):
+		_check(own.has(key), "Ride the Swell sets its own '%s', not Wave Ride's" % key)
+	# The CPU at the road's difficulty: a middling player wins most rides, a
+	# beginner doesn't (BotStress, issue #403's table).
+	var mid := 0
+	var low := 0
+	for i in 10:
+		mid += int(BotStress.fight({"id": "ride_the_swell", "land": true}, 3, 5, 500 + i).caught)
+		low += int(BotStress.fight({"id": "ride_the_swell", "land": true}, 3, 3, 500 + i).caught)
+	_check(mid >= 6, "skill 5 wins most rides (%d of 10)" % mid)
+	_check(low <= 3, "skill 3 mostly loses (%d of 10)" % low)
 
 
 func _check(ok: bool, what: String) -> void:
