@@ -47,6 +47,10 @@ msgstr "ฝูงบาการิซา"
 msgid "A bandit camp, left behind"
 msgstr "ค่ายโจรที่ถูกทิ้งไว้"
 
+#. data/fish.json: medgarupa.description
+msgid "A bear of a grouper. Slide out of its reef cave, reel against its pull, then shake out of its hug."
+msgstr "ปลาเก๋าราวหมี ไถลออกจากถ้ำปะการัง กรอต้านแรงดูด แล้วเขย่าหลุดจากอ้อมกอด"
+
 #, c-format
 msgid "A bed for the night in %s. Energy now: %d of %d."
 msgstr "เตียงหนึ่งคืนที่ %s พลังตอนนี้: %d จาก %d"
@@ -56,6 +60,10 @@ msgstr "เป้ที่ดีกว่ามีแท็บมากกว่
 
 msgid "A big Forway loan and a shark loan in every region, with an empty purse."
 msgstr "เงินกู้ก้อนใหญ่จากฟอร์เวย์และหนี้นอกระบบในทุกภูมิภาค กระเป๋าเงินว่างเปล่า"
+
+#. data/fish.json: selazara.description
+msgid "A big-eyed seal that slips out of its skin. Keep up with it, then hold on with two fingers."
+msgstr "แมวน้ำตาโตที่ลื่นหลุดจากหนังตัวเอง ตามมันให้ทัน แล้วจับด้วยสองนิ้ว"
 
 msgid "A bite out of your fish!"
 msgstr "ปลาของคุณโดนงับไปคำนึง!"
@@ -81,6 +89,10 @@ msgstr "เตียงบนเรือ (ฟรี)"
 msgid "A caravan of travelling merchants has a big campfire going. They wave Sinoi over: there's stew, songs and room by the fire."
 msgstr "ขบวนพ่อค้าเร่ก่อกองไฟใหญ่ พวกเขากวักมือเรียกซีนอย: มีสตู มีเพลง และมีที่ข้างกองไฟ"
 
+#. data/fish.json: nutaranha.description
+msgid "A deep-sea web spinner. Hook it through its spinning web, then steer the lure down to it."
+msgstr "นักชักใยแห่งทะเลลึก เกี่ยวตะขอผ่านใยที่หมุนอยู่ แล้วบังคับเหยื่อลงไปหามัน"
+
 #. data/fish.json: ptaina.description
 msgid "A deep-water drum that stuns what it hunts. Shake through its hum, keep to its depth while your sense of direction swims, then reel it in."
 msgstr "ปลาจวดน้ำลึกที่ทำให้เหยื่อมึนงง อดทนต่อเสียงหึ่งของมัน รักษาระดับความลึกของมันไว้ขณะที่ทิศทางในหัวคุณหมุนวน แล้วค่อยม้วนสายขึ้นมา"
@@ -100,6 +112,10 @@ msgstr "หน่วยลาดตระเวนฟอร์เวย์"
 msgid "A friendly Egua trots up and carries Sinoi's pack for a while."
 msgstr "เอกัวเป็นมิตรตัวหนึ่งวิ่งเหยาะๆ เข้ามาและช่วยแบกสัมภาระของซีนอยอยู่พักหนึ่ง"
 
+#. data/fish.json: botoruka.description
+msgid "A frilly pink river dolphin that shows you what you want to see. Keep to its true colour, its wake and its depth."
+msgstr "โลมาแม่น้ำสีชมพูเหงือกระบายที่ทำให้คุณเห็นสิ่งที่อยากเห็น รักษาสีจริง รอยคลื่น และความลึกของมันไว้"
+
 #. data/road_events.json: giant_sanbi.title (an event on the road; kid friendly, plain words)
 msgid "A giant Sanbi"
 msgstr "ซันบียักษ์"
@@ -108,9 +124,21 @@ msgstr "ซันบียักษ์"
 msgid "A giant Sanbi rises next to the boat and stares right at Sinoi."
 msgstr "ซันบียักษ์โผล่ขึ้นข้างเรือแล้วจ้องซีนอยเขม็ง"
 
+#. data/fish.json: serrame.description
+msgid "A gliding sawfish that burns out. Ride its swell, chase its wake, then reel it in."
+msgstr "ปลาฉนากร่อนที่หมดแรง โต้คลื่นของมัน ไล่รอยคลื่น แล้วกรอเข้ามา"
+
 #. data/junk.json: junk_gold_ring.lore (a line about it)
 msgid "A gold ring someone lost to the water."
 msgstr "แหวนทองที่ใครทำหล่นน้ำ"
+
+#. data/fish.json: tainhamu.description
+msgid "A greedy dock mullet. Keep up with it, then shake loose whatever it swallowed."
+msgstr "ปลากระบอกท่าเรือตะกละ ตามมันให้ทัน แล้วเขย่าสิ่งที่มันกลืนออกมา"
+
+#. data/fish.json: medgarupa.lore
+msgid "A grouper the size of a bear sits in its reef cave and opens its mouth, and the water just goes in. Divers too."
+msgstr "ปลาเก๋าขนาดหมีนั่งในถ้ำปะการังแล้วอ้าปาก น้ำก็ไหลเข้าไปเฉยๆ นักดำน้ำด้วย"
 
 msgid "A Hash fish counts as half: not every Cruro wants to eat one. Fish he gives go in your backpack."
 msgstr "ปลาแฮชนับเป็นครึ่งตัว: ไม่ใช่ครูโรทุกตัวอยากกิน ปลาที่มันให้จะเข้าเป้ของคุณ"
@@ -118,6 +146,10 @@ msgstr "ปลาแฮชนับเป็นครึ่งตัว: ไม�
 #. data/fish.json: bagnazu.description
 msgid "A heavy bottom-feeder. Reel it up, then keep up as it wanders."
 msgstr "ปลาหน้าดินตัวหนัก ดึงขึ้นมาแล้วตามมันให้ทันตอนมันเตร็ดเตร่"
+
+#. data/fish.json: bozumola.description
+msgid "A heavy-souled sunfish. Steer the lure down to it, shake through its ink, then reel up the weight."
+msgstr "ปลาแสงอาทิตย์วิญญาณหนัก บังคับเหยื่อลงไปหามัน เขย่าฝ่าหมึกของมัน แล้วกรอน้ำหนักนั้นขึ้นมา"
 
 #. data/road_events.json: bagarisa_herd.text (an event on the road; kid friendly, plain words)
 msgid "A herd of Bagarisa blocks the road. They smell terrible and don't want to move."
@@ -142,13 +174,33 @@ msgstr "ฝูงปลาขนาดใหญ่ว่ายผ่านข้
 msgid "A Husband Out of This World"
 msgstr "A Husband Out of This World"
 
+#. data/fish.json: samiena.description
+msgid "A laughing scavenger shark. Spear it as it circles, then reel it in."
+msgstr "ฉลามกินซากที่หัวเราะ พุ่งฉมวกตอนมันวน แล้วกรอเข้ามา"
+
 #. data/fish.json: karkoi.description
 msgid "A lazy pond fish. It drifts about and gives up quickly."
 msgstr "ปลาบ่อขี้เกียจ ลอยไปมาแล้วยอมแพ้เร็ว"
 
+#. data/fish.json: trutawa.description
+msgid "A leaping mountain trout. Ride the current with it, up and down, as it leaps and glides."
+msgstr "ปลาเทราต์ภูเขาที่กระโดด โต้กระแสน้ำขึ้นลงไปกับมันขณะมันกระโดดและร่อน"
+
 #. data/junk.json: junk_rubbery_vine.lore (a line about it)
 msgid "A length of the Wood People's rubbery vine. Good as rope."
 msgstr "เถายางของวูดพีเพิลท่อนหนึ่ง ใช้เป็นเชือกได้"
+
+#. data/fish.json: tobilula.description
+msgid "A little flying fish. Keep it inside the wave as it skims and dives."
+msgstr "ปลาบินตัวน้อย เก็บมันไว้ในคลื่นขณะมันร่อนและดำ"
+
+#. data/fish.json: hotasol.description
+msgid "A little panfish that glows. Kick the lure through the rings in its colour; when it flashes, the colour changes."
+msgstr "ปลาตัวเล็กเรืองแสง เตะเหยื่อผ่านวงสีเดียวกับมัน เมื่อมันกะพริบ สีก็เปลี่ยน"
+
+#. data/fish.json: kasabodi.description
+msgid "A little thief of the rocks. Keep the crabs off your catch while it fights."
+msgstr "หัวขโมยตัวน้อยแห่งโขดหิน กันปูไม่ให้แตะปลาที่จับได้ระหว่างที่มันสู้"
 
 #. data/junk.json: junk_gold_nugget.lore (a line about it)
 msgid "A lump of gold, washed into the water from who knows where."
@@ -265,6 +317,10 @@ msgstr "รอกช่วยให้ปลาที่ติดเบ็ดท
 msgid "A ring set with a pearl, lost to the water."
 msgstr "แหวนฝังไข่มุก หล่นอยู่ในน้ำ"
 
+#. data/fish.json: ormorea.description
+msgid "A rock eel that coils into a ring. Drop through its coils, then reel against its locked bite."
+msgstr "ปลาไหลหินที่ขดเป็นวง ทิ้งตัวผ่านวงขด แล้วกรอต้านการกัดที่ไม่ยอมปล่อย"
+
 #. data/gear.json: camp_bedroll.about
 msgid "A rolled blanket and a fost stone to see by. Better than the bare ground."
 msgstr "ผ้าห่มม้วนกับหินฟอสต์ไว้ส่องทาง ดีกว่านอนพื้นเปล่า"
@@ -304,8 +360,10 @@ msgstr "พายุทรายบังถนน ซีนอยมองไ�
 msgid "A sense for trouble on the road: first how much is waiting, then what it is, then how to slip past it."
 msgstr "สัญชาตญาณรู้ปัญหาระหว่างทาง: แรกๆ รู้ว่ามีรออยู่เท่าไร ต่อมารู้ว่าเป็นอะไร แล้วรู้ว่าจะแอบผ่านอย่างไร"
 
-msgid "A sense for where and when one more fish bites, and the weather one more day ahead, a point."
-msgstr "ทุกแต้ม: รู้สึกได้ว่าปลาอีกหนึ่งชนิดกินเหยื่อที่ไหนเมื่อไร และรู้อากาศล่วงหน้าอีกหนึ่งวัน"
+#, c-format
+msgid "A sense for where and when %d more fish bites, and the weather one more day ahead, a point."
+msgid_plural "A sense for where and when %d more fish bite, and the weather one more day ahead, a point."
+msgstr[0] "ต่อแต้ม รู้ว่าปลาอีก %d ชนิดกินเหยื่อที่ไหนเมื่อไร และรู้สภาพอากาศล่วงหน้าเพิ่มอีกหนึ่งวัน"
 
 msgid "A shark loan is long overdue and the danger is high: each night the sharks may threaten Itanema."
 msgstr "หนี้นอกระบบเลยกำหนดมานานและอันตรายสูง ทุกคืนเจ้าหนี้อาจขู่อิตาเนมา"
@@ -319,6 +377,10 @@ msgstr "ตัวแวววาว! บางตลาดจ่ายมาก�
 #. data/fish.json: dock_sanbi.description
 msgid "A small, plain offshoot of the Sanbi that lives off the docks: the same big lips and eyes, half the fight, and hardly worth selling."
 msgstr "ซันบีสายพันธุ์เล็กๆ ธรรมดาที่อยู่แถวท่าเรือ: ปากหนาและตาโตเหมือนกัน แรงสู้ครึ่งเดียว และแทบไม่คุ้มขาย"
+
+#. data/fish.json: tarukapa.description
+msgid "A snapping turtle of the fords. Reel against its grip, then get it across the current."
+msgstr "เต่าอัลลิเกเตอร์แห่งท่าข้าม กรอต้านแรงจับ แล้วพามันข้ามกระแสน้ำ"
 
 msgid "A stable: Eguas at the usual price. Keeping one costs a pearl a night."
 msgstr "คอกม้า: เอกัวราคาปกติ เลี้ยงหนึ่งตัวคืนละหนึ่งเพิร์ล"
@@ -342,6 +404,10 @@ msgstr "เตียงฟางกับขนมปัง"
 msgid "A stray Egua"
 msgstr "เอกัวพลัดหลง"
 
+#. data/fish.json: piraspa.description
+msgid "A striped swarm fish. It bolts down the river: dodge the rocks and logs."
+msgstr "ปลาฝูงลายแถบ พุ่งลงแม่น้ำ หลบหินและท่อนไม้"
+
 #. data/road_events.json: sundeath_patrol.title (an event on the road; kid friendly, plain words)
 msgid "A Sundeath patrol"
 msgstr "หน่วยลาดตระเวนซันเดธ"
@@ -361,6 +427,14 @@ msgstr "ฝูงวอล์กกิงสกินลอยออกมาจ
 msgid "A tamed Egua was tied behind the cart. It's Sinoi's now!"
 msgstr "มีเอกัวเชื่องถูกผูกไว้หลังเกวียน ตอนนี้เป็นของซีนอยแล้ว!"
 
+#. data/fish.json: ambiru.description
+msgid "A three-tailed weather fish. Ride the storm swell with it."
+msgstr "ปลาพยากรณ์อากาศสามหาง โต้คลื่นพายุไปกับมัน"
+
+#. data/fish.json: galokamp.description
+msgid "A tiny reef fish with a big temper. It darts from coral to coral: slide it to the hook."
+msgstr "ปลาแนวปะการังตัวจิ๋วอารมณ์ร้าย พุ่งจากปะการังไปปะการัง ไถลมันไปหาตะขอ"
+
 #. data/junk.json: junk_rakuja_vine.lore (a line about it)
 msgid "A torn strand of the vine that only grows where it's cold."
 msgstr "เถาขาดหนึ่งเส้นของเถาที่ขึ้นแต่ในที่หนาว"
@@ -369,6 +443,14 @@ msgstr "เถาขาดหนึ่งเส้นของเถาที่
 msgid "A trip costs %s; you have %s."
 msgstr "ออกไปตกปลาครั้งหนึ่ง %s คุณมี %s"
 
+#. data/fish.json: seijau.description
+msgid "A tusked cod of the cold south. Jig it up, then keep the ice off the line."
+msgstr "ปลาค็อดมีเขี้ยวแห่งใต้อันหนาวเหน็บ กระตุกมันขึ้นมา แล้วกันน้ำแข็งออกจากสาย"
+
+#. data/fish.json: dugoshi.description
+msgid "A tusked sea cow. Reel it out of the meadow, shake it loose from the seabed, then follow its wake."
+msgstr "พะยูนมีเขี้ยว กรอมันออกจากทุ่งหญ้าทะเล เขย่าให้หลุดจากพื้นทะเล แล้วตามรอยคลื่นมันไป"
+
 #. data/road_events.json: village_festival.title (an event on the road; kid friendly, plain words)
 msgid "A village festival"
 msgstr "งานเทศกาลหมู่บ้าน"
@@ -376,6 +458,14 @@ msgstr "งานเทศกาลหมู่บ้าน"
 #. data/road_events.json: village_festival.text (an event on the road; kid friendly, plain words)
 msgid "A village throws a party: free food, loud music and lots of dancing."
 msgstr "หมู่บ้านจัดงานเลี้ยง: อาหารฟรี ดนตรีดัง และเต้นรำกันเต็มที่"
+
+#. data/fish.json: topiela.description
+msgid "A walking mudfish. Hop it across the currents to the bank."
+msgstr "ปลาโคลนที่เดินได้ พามันกระโดดข้ามกระแสน้ำไปถึงฝั่ง"
+
+#. data/fish.json: nykuma.description
+msgid "A water horse with a sticky mane. Untangle the line from its mane before it drags the lure down."
+msgstr "ม้าน้ำแผงคอเหนียว แกะสายออกจากแผงคอก่อนที่มันจะลากเหยื่อลงไป"
 
 #. data/fight_modes.json: leap_hold.hint
 msgid "A wave of current flows in. Hold anywhere to swim up, let go to sink: keep the fish inside the wave."
@@ -401,6 +491,10 @@ msgstr "วิงกานำซองสีฟ้าประทับตรา
 #. data/road_events.json: wozen_pack.title (an event on the road; kid friendly, plain words)
 msgid "A Wozen pack"
 msgstr "ฝูงโวเซน"
+
+#. data/fish.json: lyngame.description
+msgid "A young island turtle (the big ones are left alone). Keep to its depth, reel it up, then hold it with two fingers."
+msgstr "เต่าเกาะตัวเล็ก (ตัวใหญ่ไม่มีใครยุ่ง) รักษาความลึก กรอขึ้นมา แล้วจับด้วยสองนิ้ว"
 
 #. data/calendar.json: era (After Ganyrami)
 msgid "A.G."
@@ -477,6 +571,10 @@ msgstr "เกือบถึงหัวใจดวงถัดไปแล้
 msgid "Also called: %s"
 msgstr "ชื่ออื่น: %s"
 
+#. data/fish.json: ambiru.name
+msgid "Ambiru"
+msgstr "แอมบิรุ"
+
 msgid "Amethyst"
 msgstr "อเมทิสต์"
 
@@ -500,6 +598,10 @@ msgstr "รอกอเมทิสต์"
 msgid "An active, touch-first pixel-art fishing game set in the world of #HusbandOutWorld."
 msgstr "เกมตกปลาพิกเซลอาร์ตแบบแอ็กทีฟ ออกแบบมาเพื่อจอสัมผัสเป็นหลัก ในโลกของ #HusbandOutWorld"
 
+#. data/fish.json: luchuka.description
+msgid "An ambush hunter of the reeds. Cut it out of the weeds, then reel it in."
+msgstr "นักล่าซุ่มในกอกก ตัดมันออกจากวัชพืช แล้วกรอเข้ามา"
+
 #, c-format
 msgid "An answer should fly back in about %d day."
 msgid_plural "An answer should fly back in about %d days."
@@ -514,6 +616,10 @@ msgstr "มีผู้คุ้มกัน โรงเตี๊ยมริ�
 #. data/road_events.json: bandit_leftovers.text (an event on the road; kid friendly, plain words)
 msgid "An overturned cart, a cold fire, sacks torn open: bandits left in a hurry. Something big shifts behind the cart. It could be a trap."
 msgstr "เกวียนพลิกคว่ำ กองไฟที่เย็นแล้ว กระสอบขาด: พวกโจรรีบหนีไป มีอะไรตัวใหญ่ขยับอยู่หลังเกวียน อาจเป็นกับดักก็ได้"
+
+#. data/fish.json: zanfuku.description
+msgid "An owl-eyed night fish. Jig it up through the ice, then keep up as it glides away."
+msgstr "ปลากลางคืนตานกฮูก กระตุกมันขึ้นผ่านน้ำแข็ง แล้วตามให้ทันตอนมันร่อนหนี"
 
 msgid "Any sale here now fills the next heart."
 msgstr "ตอนนี้ขายอะไรที่นี่ก็เติมหัวใจดวงถัดไปเต็ม"
@@ -573,6 +679,10 @@ msgstr "แอสเซต: ภาพทั้งหมด"
 msgid "At %s"
 msgstr "ที่ %s"
 
+#. data/fish.json: hotasol.lore
+msgid "At dusk the shallows of Freeish Bay light up with little yellow sparks: Hotasols looking for a date. Every predator follows the glow."
+msgstr "ยามพลบค่ำ น้ำตื้นของอ่าวฟรีอิชสว่างด้วยประกายเหลืองเล็กๆ: โฮตาซอลกำลังหาคู่ นักล่าทุกตัวตามแสงมา"
+
 msgid "At Freeish, three days before the festival starts there."
 msgstr "อยู่ที่ฟรีอิช สามวันก่อนเทศกาลที่นั่นจะเริ่ม"
 
@@ -582,6 +692,10 @@ msgstr "ไม่เกิน %d เฟรมต่อวินาที ปร�
 
 msgid "at night"
 msgstr "ตอนกลางคืน"
+
+#. data/fish.json: nykuma.lore
+msgid "At night a gray horse stands in the shallows of the mountain lakes. Don't touch it. Its mane is sticky."
+msgstr "ตอนกลางคืน ม้าสีเทายืนอยู่ในน้ำตื้นของทะเลสาบบนเขา อย่าแตะ แผงคอมันเหนียว"
 
 #, c-format
 msgid "At the tavern, Sinoi overhears merchants heading to %s. They have room on their wagon, and they'd take him along for free."
@@ -640,6 +754,14 @@ msgstr "เป้"
 #. data/waters.json: S9.name
 msgid "Badwater"
 msgstr "แบดวอเตอร์"
+
+#. data/fish.json: samiena.region
+msgid "Badwater and Eastreach"
+msgstr "แบดวอเตอร์และอีสต์รีช"
+
+#. data/fish.json: samiena.lore
+msgid "Badwater is where the Hash things die. The Samiena eats them, and doesn't get sick. At night it giggles under the hull."
+msgstr "แบดวอเตอร์คือที่ที่สิ่งมีชีวิตแฮชตาย ซามิเอนากินพวกมันโดยไม่ป่วย ตอนกลางคืนมันหัวเราะคิกคักใต้ท้องเรือ"
 
 #, c-format
 msgid "Bag %d/%d"
@@ -729,6 +851,14 @@ msgstr "โรงเตี๊ยมบล็อกด์โรด"
 msgid "Blood"
 msgstr "บลัด"
 
+#. data/fish.json: zanfuku.region
+msgid "Blood Lakes and Sweetlake"
+msgstr "ทะเลสาบบลัดและสวีตเลก"
+
+#. data/fish.json: nykuma.region
+msgid "Blood Lakes and the Tolerideme Sea"
+msgstr "ทะเลสาบบลัดและทะเลโทเลอริดีม"
+
 #. data/inns.json: names.Flatland.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Boiling Ramen Inn"
 msgstr "โรงเตี๊ยมบอยลิงราเมน"
@@ -761,9 +891,17 @@ msgstr "ทั้งสองช่อง!"
 msgid "Both Tusks Hotel"
 msgstr "โรงแรมโบธทัสก์ส"
 
+#. data/fish.json: botoruka.name
+msgid "Botoruka"
+msgstr "โบโทรูกา"
+
 #. data/achievements.json: bounty_paid.name
 msgid "Bounty Paid"
 msgstr "รับค่าหัว"
+
+#. data/fish.json: bozumola.name
+msgid "Bozumola"
+msgstr "โบซูโมลา"
 
 msgid "Break"
 msgstr "ขาด"
@@ -1095,6 +1233,18 @@ msgstr "นักล่าครูโร"
 msgid "Cruro hunters block the path and grunt at Sinoi's backpack."
 msgstr "นักล่าครูโรขวางทางและส่งเสียงฮึดฮัดใส่กระเป๋าเป้ของซีนอย"
 
+#. data/fish.json: piraspa.region
+msgid "Cruro Swamps and Forkwaters"
+msgstr "หนองน้ำครูโรและฟอร์กวอเตอร์ส"
+
+#. data/fish.json: topiela.region
+msgid "Cruro Swamps and the banks of Lukewarm Lake"
+msgstr "หนองน้ำครูโรและริมทะเลสาบลุคแวร์ม"
+
+#. data/fish.json: piratu.region
+msgid "Cruro Swamps and the Shared Delta"
+msgstr "หนองน้ำครูโรและเชียร์ดเดลตา"
+
 msgid "Cruros can't talk, but this one writes. Today's trades, from his journal:"
 msgstr "ครูโรพูดไม่ได้ แต่ตัวนี้เขียนหนังสือเป็น ข้อเสนอแลกของวันนี้จากสมุดของมัน:"
 
@@ -1398,9 +1548,17 @@ msgstr "ทะเลลึก ใกล้สามเหลี่ยมปา�
 msgid "Deltacross"
 msgstr "เดลตาครอส"
 
+#. data/fish.json: galokamp.lore
+msgid "Deltacross has fish fights. Two Galokamps go in a bowl, the combs go up, and the whole tavern throws Pearls on the table."
+msgstr "เดลตาครอสมีการชนปลา กาโลแคมป์สองตัวลงชาม หงอนตั้ง แล้วทั้งโรงเตี๊ยมก็โยนเพิร์ลลงโต๊ะ"
+
 #. data/waters.json: S4.name
 msgid "Deltamouth"
 msgstr "เดลตาเมาท์"
+
+#. data/fish.json: galokamp.region
+msgid "Deltamouth and Sanbi Bay"
+msgstr "เดลตาเมาท์และอ่าวซันบี"
 
 msgid "Demo"
 msgstr "เดโม"
@@ -1467,6 +1625,10 @@ msgstr "เสร็จ!"
 #, c-format
 msgid "Done: %d fights in %d s."
 msgstr "เสร็จ: %d รอบ ใน %d วินาที"
+
+#. data/fish.json: nutaranha.lore
+msgid "Down in the Deep, where there's no light, something spins sticky webs and waits. Haul one up and the whole boat gets slimed."
+msgstr "ในทะเลลึกที่ไร้แสง มีบางอย่างชักใยเหนียวแล้วรอ ลากขึ้นมาตัวเดียว ทั้งเรือเลอะเมือก"
 
 #. data/sinoi_lines.json: Sinoi mumbles (strain). It means: Don't you dare... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Do’n’yo’DAR’…"
@@ -1535,6 +1697,10 @@ msgstr[0] "ครบกำหนดในอีก %d วัน"
 
 msgid "Due today."
 msgstr "ครบกำหนดวันนี้"
+
+#. data/fish.json: dugoshi.name
+msgid "Dugoshi"
+msgstr "ดูโกชิ"
 
 msgid "During the festival a White Roundie is always on the shore there, eats more fish, and pays you back more often."
 msgstr "ระหว่างเทศกาล ชายฝั่งที่นั่นจะมีไวต์ราวนดีอยู่เสมอ มันกินปลามากขึ้น และตอบแทนบ่อยขึ้น"
@@ -1609,6 +1775,10 @@ msgstr "พลัง"
 msgid "Every catch is worth 20% more."
 msgstr "ปลาทุกตัวมีค่าเพิ่ม 20%"
 
+#. data/fish.json: botoruka.lore
+msgid "Every Deltacross party has a story about a charming stranger who left before dawn. The locals blame the Botoruka."
+msgstr "ทุกงานเลี้ยงในเดลตาครอสมีเรื่องคนแปลกหน้าหน้าตาดีที่จากไปก่อนรุ่งสาง ชาวบ้านโทษโบโทรูกา"
+
 #. data/achievements.json: every_fin.name
 msgid "Every Fin"
 msgstr "ครบทุกครีบ"
@@ -1632,6 +1802,10 @@ msgstr "ทุกเพิร์ลของปลาที่ซีนอยข
 #. data/achievements.json: every_port.name
 msgid "Every Port"
 msgstr "ทุกท่า"
+
+#. data/fish.json: piratu.lore
+msgid "Every twenty minutes, all over the Cruro swamps: hrrrk. That's the Piratu coming up for air. Bring a saw."
+msgstr "ทุกยี่สิบนาที ทั่วหนองน้ำครูโร: แค่ก นั่นคือพิราตูขึ้นมาหายใจ เอาเลื่อยไปด้วย"
 
 #. data/junk.json: junk_empty_nari_gel_vial.lore (a line about it)
 msgid "Everyone buys nari gels, so their empty vials end up everywhere, the water included."
@@ -1832,6 +2006,18 @@ msgstr "โรงแรมฟ็อกด์วินโดว์"
 msgid "Fogwater"
 msgstr "ฟอกวอเตอร์"
 
+#. data/fish.json: lyngame.region
+msgid "Fogwater and Aldemeri Reach"
+msgstr "ฟอกวอเตอร์และอัลเดเมรีรีช"
+
+#. data/fish.json: selazara.region
+msgid "Fogwater and the Whiteland Sea"
+msgstr "ฟอกวอเตอร์และทะเลไวต์แลนด์"
+
+#. data/fish.json: lyngame.lore
+msgid "Fogwater sailors never cook on an island they didn't see yesterday. Light a fire on a Lyngame and it dives."
+msgstr "กะลาสีฟอกวอเตอร์ไม่ทำอาหารบนเกาะที่เมื่อวานไม่เห็น ก่อไฟบนลิงกาเม แล้วมันจะดำลงไป"
+
 msgid "Follow the ball"
 msgstr "ตามลูกบอล"
 
@@ -1844,6 +2030,11 @@ msgstr "ตามรอยน้ำ"
 #. data/inns.json: names.Freeish.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "FoodShare Inn"
 msgstr "โรงเตี๊ยมฟู้ดแชร์"
+
+#. data/fish.json: luchuka.region
+#. data/fish.json: tarukapa.region
+msgid "Forkwaters and Freeish Bay"
+msgstr "ฟอร์กวอเตอร์สและอ่าวฟรีอิช"
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Forrday"
@@ -1949,6 +2140,10 @@ msgstr "ฟรีเดย์"
 msgid "Freeish"
 msgstr "ฟรีอิช"
 
+#. data/fish.json: hotasol.region
+msgid "Freeish Bay, Forkwaters and Lukewarm Lake"
+msgstr "อ่าวฟรีอิช ฟอร์กวอเตอร์ส และทะเลสาบลุคแวร์ม"
+
 #. data/road_events.json: omens.tracks (a sign or a rumour on the road)
 msgid "Fresh tracks cross the road. Something big came this way."
 msgstr "รอยเท้าใหม่ๆ ตัดผ่านถนน มีอะไรตัวใหญ่ผ่านมาทางนี้"
@@ -1994,6 +2189,10 @@ msgstr[0] "ได้พลัง %d ขีด"
 msgid "Gained %d XP."
 msgstr "ได้ %d XP"
 
+#. data/fish.json: galokamp.name
+msgid "Galokamp"
+msgstr "กาโลแคมป์"
+
 msgid "Game over"
 msgstr "จบเกม"
 
@@ -2012,9 +2211,14 @@ msgstr "แกนเดย์"
 msgid "Ganyrami"
 msgstr "แกนีรามี"
 
+#. data/fish.json: kasabodi.region
 #. data/waters.json: S5.name
 msgid "Ganyrami Bay"
 msgstr "อ่าวแกนีรามี"
+
+#. data/fish.json: dugoshi.region
+msgid "Ganyrami Bay and Midwater"
+msgstr "อ่าวแกนีรามีและมิดวอเตอร์"
 
 #. data/land_games.json: sneak_across.hint (how to play it)
 msgid "Get across without being caught. Tap to step forward a row, swipe left or right to sidestep, swipe down to step back. Don't wait too long: the danger closes in."
@@ -2438,6 +2642,10 @@ msgstr "บ้านที่ %s"
 msgid "Hooked!"
 msgstr "ติดเบ็ด!"
 
+#. data/fish.json: hotasol.name
+msgid "Hotasol"
+msgstr "โฮตาซอล"
+
 msgid "Hurry"
 msgstr "รีบ"
 
@@ -2455,6 +2663,10 @@ msgstr "ถ้าเขารักษาสัญญา รับได้ท�
 #. data/fish.json: hash_fihi.lore
 msgid "If the Fihi of Lukewarm Lake eat people, the Hash ones eat boats. A bounty for the bold."
 msgstr "ถ้าฟีฮีในทะเลสาบลุคแวร์มกินคน พวกแฮชก็กินเรือ ค่าหัวสำหรับคนกล้า"
+
+#. data/fish.json: rusiara.lore
+msgid "If you hear a woman singing over Sweetlake at dusk, it isn't a woman. Keep walking."
+msgstr "ถ้าได้ยินเสียงผู้หญิงร้องเพลงเหนือสวีตเลกตอนพลบค่ำ นั่นไม่ใช่ผู้หญิง เดินต่อไป"
 
 msgid "Illustrator WIP"
 msgstr "นักวาดกำลังทำ"
@@ -2515,6 +2727,10 @@ msgstr "ใส่ตรงนั้นไม่ได้"
 msgid "It dove!"
 msgstr "มันดำลงไปแล้ว!"
 
+#. data/fish.json: tarukapa.lore
+msgid "It drags drinking Eguas under at the fords, until you bow. It bows back, spills the water from its dish, and goes weak."
+msgstr "มันลากเอกัวที่ลงกินน้ำที่ท่าข้าม จนกว่าคุณจะโค้ง มันโค้งตอบ น้ำในจานบนหัวหก แล้วก็หมดแรง"
+
 msgid "It got away"
 msgstr "มันหนีไปแล้ว"
 
@@ -2532,6 +2748,30 @@ msgstr "มันกลืนปลาลงไปแล้วครางอย
 #, c-format
 msgid "It gulps the fish down, then nudges something across the sand to you: %s!"
 msgstr "มันกลืนปลาลงไป แล้วดันอะไรบางอย่างข้ามผืนทรายมาให้คุณ: %s!"
+
+#. data/fish.json: trutawa.lore
+msgid "It leaps out of the cold lakes on wing-like fins to snatch insects mid-air. Fost Run's shiny ones fetch more."
+msgstr "มันกระโดดจากทะเลสาบเย็นด้วยครีบเหมือนปีก คว้าแมลงกลางอากาศ ตัวที่แวววาวจากฟอสต์รันขายได้แพงกว่า"
+
+#. data/fish.json: luchuka.lore
+msgid "It lies in the reeds like a log with teeth. Freeish grandmothers say it grants a wish if you let it go. It doesn't. It bites."
+msgstr "มันนอนในกอกกเหมือนท่อนไม้มีฟัน ยายๆ ชาวฟรีอิชว่าปล่อยมันไปจะได้พรหนึ่งข้อ ไม่จริง มันกัด"
+
+#. data/fish.json: ormorea.lore
+msgid "It lives in the rocks under Forway's lighthouse. Once it bites, it can't be pried off."
+msgstr "มันอยู่ในโขดหินใต้ประภาคารฟอร์เวย์ กัดแล้วงัดไม่ออก"
+
+#. data/fish.json: rusiara.description
+msgid "It sings its prey to the water. Follow its wake, then keep its song."
+msgstr "มันร้องเพลงเรียกเหยื่อมาที่น้ำ ตามรอยคลื่น แล้วรักษาจังหวะเพลงมัน"
+
+#. data/fish.json: serrame.lore
+msgid "It spreads its wing-fins, launches out of the water and races your ship, saw first, until it tires and flops back."
+msgstr "มันกางครีบปีก พุ่งออกจากน้ำ แข่งกับเรือโดยเอาเลื่อยนำ จนเหนื่อยแล้วตกตูมลงไป"
+
+#. data/fish.json: tainhamu.lore
+msgid "It stuffs its cheek pouch until it's twice its size. Sanbi's dock kids cut them open and find lost rings and Pearls."
+msgstr "มันยัดกระพุ้งแก้มจนตัวโตเป็นสองเท่า เด็กท่าเรือซันบีผ่าท้องเจอแหวนและเพิร์ลที่หายไป"
 
 msgid "It swam off"
 msgstr "มันว่ายหนีไปแล้ว"
@@ -2617,6 +2857,10 @@ msgstr "ดูเฉยๆ"
 #. data/fish.json: karkoi.name
 msgid "Karkoi"
 msgstr "คาร์คอย"
+
+#. data/fish.json: kasabodi.name
+msgid "Kasabodi"
+msgstr "กาซาโบดี"
 
 msgid "Keep"
 msgstr "เก็บไว้"
@@ -2722,6 +2966,10 @@ msgstr "ปล่อยให้ผู้คุ้มกันจัดการ
 #, c-format
 msgid "Left behind: %s"
 msgstr "ทิ้งไว้: %s"
+
+#. data/fish.json: topiela.lore
+msgid "Left your catch on the bank overnight? Gone. A Topiela crawled out of the swamp on its fin-legs and sank back into the mud."
+msgstr "ทิ้งปลาที่จับได้ไว้ริมตลิ่งข้ามคืน? หายเกลี้ยง โทเปียลาคลานออกจากหนองด้วยขาครีบ แล้วจมกลับลงโคลน"
 
 #, c-format
 msgid "Legendary %s"
@@ -2865,6 +3113,10 @@ msgstr "เสีย%s"
 msgid "low"
 msgstr "ต่ำ"
 
+#. data/fish.json: luchuka.name
+msgid "Luchuka"
+msgstr "ลูชูกา"
+
 #. data/achievements.json: lukewarm_catch.name
 msgid "Lukewarm Catch"
 msgstr "ของจับอุ่นๆ"
@@ -2879,6 +3131,10 @@ msgstr "ทะเลสาบลุคแวร์ม"
 #. data/fish.json: bagnazu.lore
 msgid "Lurks in Sanbi's swamps, where Cruros harvest the very pearls in your pocket. Mind the Crocus."
 msgstr "ซุ่มอยู่ในหนองน้ำของซันบี ที่ซึ่งครูโรเก็บเกี่ยวเพิร์ลแบบเดียวกับที่อยู่ในกระเป๋าคุณ ระวังโครคัสด้วย"
+
+#. data/fish.json: lyngame.name
+msgid "Lyngame"
+msgstr "ลิงกาเม"
 
 msgid "Made it!"
 msgstr "สำเร็จ!"
@@ -2923,6 +3179,10 @@ msgstr "แขน’ข้า’…"
 #. data/sinoi_lines.json: Sinoi mumbles (wait). It means: My back aches. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ma’back’ache’"
 msgstr "ปวด’หลัง’"
+
+#. data/fish.json: medgarupa.name
+msgid "Medgarupa"
+msgstr "เมดการูปา"
 
 #. data/gear.json: weights.medium.name
 msgid "Medium"
@@ -2974,6 +3234,14 @@ msgstr "พ่อค้าที่นี่ชวนนั่งรถฟรี
 #. data/waters.json: S3.name
 msgid "Midwater"
 msgstr "มิดวอเตอร์"
+
+#. data/fish.json: serrame.region
+msgid "Midwater and Eastreach"
+msgstr "มิดวอเตอร์และอีสต์รีช"
+
+#. data/fish.json: ormorea.region
+msgid "Midwater and Otherside Strait"
+msgstr "มิดวอเตอร์และช่องแคบอาเธอร์ไซด์"
 
 msgid "Miss"
 msgstr "พลาด"
@@ -3125,6 +3393,10 @@ msgstr "มีเวอร์ชันใหม่: แตะเพื่ออ�
 #. data/waters.json: S10.name
 msgid "Newland Crossing"
 msgstr "นิวแลนด์ครอสซิง"
+
+#. data/fish.json: tobilula.region
+msgid "Newland Crossing, Aldemeri Reach and Eastreach"
+msgstr "นิวแลนด์ครอสซิง อัลเดเมรีรีช และอีสต์รีช"
 
 msgid "Next"
 msgstr "ถัดไป"
@@ -3321,12 +3593,24 @@ msgstr "\nเสียสถิติต่อเนื่อง %d"
 msgid "\nStrong finish! Head start +%d%%"
 msgstr "\nจบสวย! ออกตัวก่อน +%d%%"
 
+#. data/fish.json: nutaranha.name
+msgid "Nutaranha"
+msgstr "นูทารันยา"
+
+#. data/fish.json: nykuma.name
+msgid "Nykuma"
+msgstr "นีคูมา"
+
 msgid "Ocean"
 msgstr "มหาสมุทร"
 
 #, c-format
 msgid "Ocean off %s"
 msgstr "ทะเลนอกชายฝั่ง%s"
+
+#. data/fish.json: kasabodi.lore
+msgid "Of course Ganyrami's fish is a thief: rings, buttons, Pearls, lures. Fishermen follow them home to their rock nests."
+msgstr "ปลาของแกนีรามีเป็นขโมยอยู่แล้ว: แหวน กระดุม เพิร์ล เหยื่อ ชาวประมงตามพวกมันกลับรังในโขดหิน"
 
 msgid "Off"
 msgstr "ปิด"
@@ -3377,6 +3661,10 @@ msgstr "กระดู’แก’… *ไอ*"
 msgid "On"
 msgstr "เปิด"
 
+#. data/fish.json: bozumola.lore
+msgid "On a calm night a huge, dark, bald head rises next to your boat and stares. If it grabs your hull and gets heavy, start bailing."
+msgstr "ในคืนสงบ หัวโล้นสีเข้มขนาดยักษ์โผล่ขึ้นข้างเรือแล้วจ้องมอง ถ้ามันเกาะตัวเรือแล้วหนักขึ้น รีบวิดน้ำ"
+
 msgid "On foot, he stays two nights here."
 msgstr "ถ้าเดินเท้า เขาจะพักที่นี่สองคืน"
 
@@ -3411,6 +3699,10 @@ msgstr "กู้ได้ทีละก้อน วันละ %d%% ลง�
 msgid "One loan in this region, %d%% a day, signed in blood. Nothing is taken from your sales: pay it all back here within %d days."
 msgstr "กู้ได้หนึ่งก้อนในภูมิภาคนี้ วันละ %d%% เซ็นด้วยเลือด ไม่หักจากยอดขาย: จ่ายคืนทั้งหมดที่นี่ภายใน %d วัน"
 
+#. data/fish.json: piraspa.lore
+msgid "One smells blood and the whole school knows it. In the Cruro swamps, you don't dangle your feet."
+msgstr "ตัวหนึ่งได้กลิ่นเลือด ทั้งฝูงก็รู้ ในหนองน้ำครูโร อย่าห้อยเท้าลงน้ำ"
+
 #. data/inns.json: names.Hifuna.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "One Way Camp"
 msgstr "แคมป์วันเวย์"
@@ -3425,12 +3717,20 @@ msgstr "เฉพาะที่ %s"
 msgid "Only fish can be thrown away"
 msgstr "ทิ้งได้แค่ปลา"
 
+#, c-format
+msgid "only in %s"
+msgstr "เฉพาะที่%s"
+
 msgid "Onto the disc!"
 msgstr "ขึ้นจาน!"
 
 #. data/places.json: Endlessfog.water
 msgid "Open sea, island"
 msgstr "ทะเลเปิด, เกาะ"
+
+#. data/fish.json: ormorea.name
+msgid "Ormorea"
+msgstr "ออร์โมเรีย"
 
 #, c-format
 msgid "Other regions' sharks are owed %s."
@@ -3445,6 +3745,10 @@ msgstr "อีกทาง!"
 #. data/waters.json: S6.name
 msgid "Otherside Strait"
 msgstr "ช่องแคบอาเธอร์ไซด์"
+
+#. data/fish.json: medgarupa.region
+msgid "Otherside Strait and Aldemeri Reach"
+msgstr "ช่องแคบอาเธอร์ไซด์และอัลเดเมรีรีช"
 
 msgid "Ouch!"
 msgstr "โอ๊ย!"
@@ -3615,6 +3919,14 @@ msgstr "เลือกแล้ว: %s"
 #. data/road_events.json: pink_winga.title (an event on the road; kid friendly, plain words)
 msgid "Pink Winga"
 msgstr "วิงกาสีชมพู"
+
+#. data/fish.json: piraspa.name
+msgid "Piraspa"
+msgstr "พิราสปา"
+
+#. data/fish.json: piratu.name
+msgid "Piratu"
+msgstr "พิราตู"
 
 #, c-format
 msgid "Pitch the %s (free)"
@@ -3928,6 +4240,10 @@ msgstr "วิ่ง!"
 msgid "Runs where Fostwater's harbor glows, right where salt water meets fresh."
 msgstr "ว่ายอยู่ตรงที่ท่าเรือฟอสต์วอเตอร์เรืองแสง ตรงที่น้ำเค็มบรรจบน้ำจืดพอดี"
 
+#. data/fish.json: rusiara.name
+msgid "Rusiara"
+msgstr "รูเซียรา"
+
 #, c-format
 msgid "+%s"
 msgstr "+%s"
@@ -4068,9 +4384,17 @@ msgstr "ซาบาลา"
 msgid "Sail skiff"
 msgstr "เรือใบลำเล็ก"
 
+#. data/fish.json: ambiru.lore
+msgid "Sailors keep a live Ambiru in a barrel on deck. When it starts thrashing, they turn back to port: the storm comes in two days."
+msgstr "กะลาสีเลี้ยงแอมบิรุเป็นๆ ไว้ในถังบนดาดฟ้า พอมันเริ่มดิ้น พวกเขาก็หันกลับเข้าท่า อีกสองวันพายุก็มา"
+
 #. data/inns.json: names.Triangle.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Same Hour Inn"
 msgstr "โรงเตี๊ยมเซมอาวร์"
+
+#. data/fish.json: samiena.name
+msgid "Samiena"
+msgstr "ซามิเอนา"
 
 #. data/fish.json: sanbi.name
 #. data/places.json: Sanbi.name
@@ -4084,6 +4408,10 @@ msgstr "อ่าวซันบี"
 #. data/spots.json: sanbi_bay.name
 msgid "Sanbi bay"
 msgstr "อ่าวซันบี"
+
+#. data/fish.json: tainhamu.region
+msgid "Sanbi Bay and Midwater"
+msgstr "อ่าวซันบีและมิดวอเตอร์"
 
 #. data/spots.json: sanbi_docks.name
 msgid "Sanbi docks"
@@ -4205,6 +4533,10 @@ msgstr "ช่วง %d/%d: %s"
 msgid "Seen around %s. Not caught yet."
 msgstr "เห็นแถว %s ยังจับไม่ได้"
 
+#. data/fish.json: seijau.name
+msgid "Seijau"
+msgstr "เซยาว"
+
 #, c-format
 msgid "Seized %d of his belongings."
 msgid_plural "Seized %d of his belongings."
@@ -4214,6 +4546,10 @@ msgstr[0] "ยึดข้าวของของเขาไป %d ชิ้�
 msgid "Seized %d trinket."
 msgid_plural "Seized %d trinkets."
 msgstr[0] "ยึดเครื่องประดับไป %d ชิ้น"
+
+#. data/fish.json: selazara.name
+msgid "Selazara"
+msgstr "เซลาซารา"
 
 msgid "Sell"
 msgstr "ขาย"
@@ -4254,6 +4590,10 @@ msgstr "ส่ง"
 msgid "Send opens GitHub in your browser, with all of this filled in. Reports are public, and you need a GitHub account to post one."
 msgstr "กดส่งแล้วเบราว์เซอร์จะเปิด GitHub พร้อมกรอกทั้งหมดนี้ไว้ให้ รายงานจะเป็นสาธารณะ และต้องมีบัญชี GitHub จึงจะโพสต์ได้"
 
+#. data/fish.json: serrame.name
+msgid "Serrame"
+msgstr "เซร์ราเม"
+
 #, c-format
 msgid "Set sail: %s"
 msgstr "ออกเรือ: %s"
@@ -4285,6 +4625,10 @@ msgstr "*สั่น* …จับ’คัน’เบ็ด’ไม่’อ
 
 msgid "Share"
 msgstr "แชร์"
+
+#. data/fish.json: botoruka.region
+msgid "Shared Delta, Forkwaters and Deltamouth"
+msgstr "เชียร์ดเดลตา ฟอร์กวอเตอร์ส และเดลตาเมาท์"
 
 #, c-format
 msgid "Shiny %s"
@@ -4568,6 +4912,10 @@ msgstr "มีอะไรผิดพลาด? บอกเรา แล้ว
 msgid "Something's biting!"
 msgstr "มีอะไรมากินเหยื่อ!"
 
+#. data/fish.json: tobilula.lore
+msgid "Sometimes the waves explode into hundreds of little blue fish buzzing over the water on four clear wings. A Magatum is chasing them."
+msgstr "บางทีคลื่นก็แตกเป็นปลาสีฟ้าตัวเล็กนับร้อย บินหึ่งเหนือน้ำด้วยปีกใสสี่ปีก มากาตุมกำลังไล่พวกมัน"
+
 msgid "Sorry! Reload to play again. The game will offer to report what happened."
 msgstr "ขอโทษนะ! โหลดใหม่เพื่อเล่นต่อ เกมจะเสนอให้รายงานสิ่งที่เกิดขึ้น"
 
@@ -4715,6 +5063,10 @@ msgstr "โรงแรมสตอร์มพรูฟ"
 msgid "Stormwater"
 msgstr "สตอร์มวอเตอร์"
 
+#. data/fish.json: ambiru.region
+msgid "Stormwater and Otherside Strait"
+msgstr "สตอร์มวอเตอร์และช่องแคบอาเธอร์ไซด์"
+
 #. data/places.json: Triangle.water
 msgid "Stormy coast"
 msgstr "ชายฝั่งพายุ"
@@ -4802,6 +5154,10 @@ msgstr "\"ลูกสาวน่ารักนะ หลับปุ๋ยเ
 msgid "SweetLake"
 msgstr "สวีตเลก"
 
+#. data/fish.json: rusiara.region
+msgid "Sweetlake and Freeish Bay"
+msgstr "สวีตเลกและอ่าวฟรีอิช"
+
 #. data/junk.json: junk_sweetlake_bottled_water.name (junk or treasure from the World Lore)
 msgid "Sweetlake Bottled Water"
 msgstr "น้ำดื่มบรรจุขวดสวีตเลก"
@@ -4824,6 +5180,10 @@ msgstr "แท็บ %d"
 
 msgid "Tackle"
 msgstr "เหยื่อและตะขอ"
+
+#. data/fish.json: tainhamu.name
+msgid "Tainhamu"
+msgstr "ไทนยามู"
 
 #, c-format
 msgid "Take out %s"
@@ -4889,6 +5249,10 @@ msgstr "แตะเพื่อไปเยี่ยม"
 msgid "Tap to wake up"
 msgstr "แตะเพื่อตื่น"
 
+#. data/fish.json: tarukapa.name
+msgid "Tarukapa"
+msgstr "ทารูกาปา"
+
 #. data/places.json: Tastyleaf.name
 msgid "Tastyleaf"
 msgstr "เทสตีลีฟ"
@@ -4936,6 +5300,10 @@ msgstr "%s ไหม้เกรียม"
 msgid "The aim sways over the fish below. Tap to throw when it's over the fish's middle."
 msgstr "เป้าแกว่งอยู่เหนือปลาข้างล่าง แตะเพื่อพุ่งเมื่อมันอยู่เหนือกลางตัวปลา"
 
+#. data/fish.json: piratu.description
+msgid "The armored giant of the swamps. Spear it when it surfaces, shake it out of its curl, then reel it in."
+msgstr "ยักษ์หุ้มเกราะแห่งหนองน้ำ พุ่งฉมวกตอนมันโผล่ เขย่าให้หลุดจากการขดตัว แล้วกรอเข้ามา"
+
 #. data/water_map.json: S3.where
 msgid "The big gulf between the Forway coast, the Shared Delta and Triangle's island."
 msgstr "อ่าวใหญ่ระหว่างชายฝั่งฟอร์เวย์ เชียร์ดเดลตา และเกาะไทรแองเกิล"
@@ -4973,6 +5341,10 @@ msgstr "การ์ดที่ซีนอยได้ทุกวง: โร�
 msgid "The cast of A Husband Out of This World, bowing under the title"
 msgstr "ตัวละครจาก A Husband Out of This World โค้งคำนับใต้ชื่อเรื่อง"
 
+#. data/fish.json: seijau.lore
+msgid "The colder it gets, the better it bites. Salted and dried, it's the food that gets sailors through winter."
+msgstr "ยิ่งหนาวยิ่งกินเหยื่อ หมักเกลือตากแห้งแล้ว เป็นอาหารที่พากะลาสีผ่านฤดูหนาว"
+
 #. data/inns.json: names.Tolerideme.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Corkscrew & Shovel"
 msgstr "เดอะคอร์กสกรูแอนด์ชาเวล"
@@ -4986,6 +5358,7 @@ msgstr "กระแสน้ำดึง: ไปต่อ!"
 msgid "The date in the Vraki calendar. A new day starts when Sinoi sleeps. Tap to open the calendar."
 msgstr "วันที่ตามปฏิทินวรากี วันใหม่เริ่มเมื่อซีนอยนอน แตะเพื่อเปิดปฏิทิน"
 
+#. data/fish.json: nutaranha.region
 msgid "The Deep"
 msgstr "ทะเลลึก"
 
@@ -5121,6 +5494,10 @@ msgstr "ทะเลระหว่างแหลมอัลเดเมรี
 
 msgid "The sea zone he sails to. Tap for the boat chart: each zone fishes as its own water."
 msgstr "โซนทะเลที่เขาจะแล่นเรือไป แตะเพื่อเปิดแผนที่เดินเรือ: แต่ละโซนเป็นแหล่งน้ำต่างกัน"
+
+#. data/fish.json: dugoshi.lore
+msgid "The sea's Bagarisa: a chubby, tusked sea-pig rooting up the seagrass of Ganyrami Bay. Gentle, slow, and it tastes amazing."
+msgstr "บาการิซาแห่งทะเล: หมูทะเลอ้วนกลมมีเขี้ยว ขุดหญ้าทะเลในอ่าวแกนีรามี อ่อนโยน เชื่องช้า และอร่อยมาก"
 
 msgid "The season changes which fish bite and what the weather is like. Tap to open the calendar."
 msgstr "ฤดูกาลเปลี่ยนปลาที่กินเบ็ดและสภาพอากาศ แตะเพื่อเปิดปฏิทิน"
@@ -5274,6 +5651,10 @@ msgstr "โรงเตี๊ยมทูเบด"
 msgid "To the market"
 msgstr "ไปตลาด"
 
+#. data/fish.json: tobilula.name
+msgid "Tobilula"
+msgstr "โทบิลูลา"
+
 msgid "Today"
 msgstr "วันนี้"
 
@@ -5296,6 +5677,10 @@ msgstr "วันนี้ %s"
 #. data/places.json: Tolerideme.name
 msgid "Tolerideme"
 msgstr "โทเลอริดีม"
+
+#. data/fish.json: trutawa.region
+msgid "Tolerideme Sea and Fost Run"
+msgstr "ทะเลโทเลอริดีมและฟอสต์รัน"
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Tollday"
@@ -5361,6 +5746,10 @@ msgstr "เอา%sของเขาไป"
 
 msgid "Took his Egua."
 msgstr "จูงเอกัวของเขาไป"
+
+#. data/fish.json: topiela.name
+msgid "Topiela"
+msgstr "โทเปียลา"
 
 msgid "Toss it"
 msgstr "ทิ้ง"
@@ -5437,6 +5826,10 @@ msgstr "กำแพงถ้วยรางวัล"
 msgid "trouble"
 msgstr "ปัญหา"
 
+#. data/fish.json: trutawa.name
+msgid "Trutawa"
+msgstr "ทรูตาวา"
+
 msgid "Turn"
 msgstr "หมุน"
 
@@ -5457,6 +5850,10 @@ msgstr "ลอยคู่"
 #. data/road_events.json: crocus.text (an event on the road; kid friendly, plain words)
 msgid "Two Crocus hide in the reeds, waiting for a snack."
 msgstr "โครคัสสองตัวซ่อนอยู่ในพงอ้อ รอของว่าง"
+
+#. data/fish.json: zanfuku.lore
+msgid "Two huge glassy eyes stare back like an owl's. Mountain folk fish it at night, through the ice in winter. The best fried fish there is."
+msgstr "ดวงตาใสโตสองดวงจ้องกลับมาเหมือนนกฮูก ชาวเขาตกมันตอนกลางคืน และผ่านน้ำแข็งในฤดูหนาว ปลาทอดที่ดีที่สุด"
 
 #. data/inns.json: names.Deltacross.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Two Pearl Hostel"
@@ -5684,9 +6081,14 @@ msgstr "ไวต์ราวนดี"
 msgid "White Roundies swim alongside the boat. They'll trade a treasure for some food."
 msgstr "ไวต์ราวนดีว่ายเคียงข้างเรือ พวกมันจะแลกสมบัติกับอาหารนิดหน่อย"
 
+#. data/fish.json: seijau.region
 #. data/waters.json: S12.name
 msgid "Whiteland Sea"
 msgstr "ทะเลไวต์แลนด์"
+
+#. data/fish.json: bozumola.region
+msgid "Whiteland Sea and Stormwater"
+msgstr "ทะเลไวต์แลนด์และสตอร์มวอเตอร์"
 
 #. data/inns.json: names.Tastyleaf.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "WhiteLeaf Hotel/Tavern"
@@ -5824,6 +6226,10 @@ msgstr "คุณยืมเงินเจ้าหนี้นอกระบ
 msgid "You can read everything for free on the official website! If you want to support the series, buy the eBooks on Amazon! Also spreading the word around is greatly appreciated! That's all we ask :)"
 msgstr "อ่านทุกอย่างได้ฟรีบนเว็บไซต์ทางการ! ถ้าอยากสนับสนุนซีรีส์ ซื้ออีบุ๊กบน Amazon ได้เลย! การช่วยบอกต่อก็ขอบคุณมาก! เราขอแค่นั้น :)"
 
+#. data/fish.json: selazara.lore
+msgid "You didn't catch a Selazara, you caught its coat. Forway's tailors pay for it either way."
+msgstr "คุณไม่ได้จับเซลาซารา คุณจับเสื้อขนของมัน ช่างตัดเสื้อฟอร์เวย์จ่ายเงินอยู่ดี"
+
 #, c-format
 msgid "You kept him fishing for %d day."
 msgid_plural "You kept him fishing for %d days."
@@ -5871,6 +6277,10 @@ msgstr "Z"
 
 msgid "z"
 msgstr "z"
+
+#. data/fish.json: zanfuku.name
+msgid "Zanfuku"
+msgstr "ซันฟุกุ"
 
 msgid "Zone"
 msgstr "โซน"

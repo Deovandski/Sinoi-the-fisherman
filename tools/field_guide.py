@@ -75,13 +75,30 @@ def hash_band(spot: dict) -> int:
     return int(spot.get("band", w.get("band", 3)))
 
 
+def lives_at(f: dict, place: str, spot: dict) -> bool:
+    """Like FishCatalog.lives_at(): a 'places' list keeps a fish to those places, a 'habitat' list (World Lore
+    water regions) to spots on those waters, a sea spot counting any zone it reaches (issues #29, #484)."""
+    if f.get("places") and place not in f["places"]:
+        return False
+    habitat = f.get("habitat", [])
+    if not habitat:
+        return True
+    here = [str(spot.get("water", ""))] + [str(z.get("water", "")) for z in spot.get("zones", [])]
+    return any(w in habitat for w in here)
+
+
+def lives_in(f: dict) -> list:
+    """The places Sinoi can go where a fish with a 'places' or 'habitat' list bites, A to Z."""
+    return [pl for pl in places() if any(sp["kind"] in f.get("waters", []) and lives_at(f, pl["id"], sp) for sp in pl.get("fishing", []))]
+
+
 def pool(place: str, spot: dict, time: str) -> list:
     """The fish that bite at a spot by day or night, like Trip.pool() (Hash fish only where the water has them)."""
     out = []
     for f in fish():
         if spot["kind"] not in f.get("waters", []) or time not in f.get("times", []):
             continue
-        if f.get("places") and place not in f["places"]:
+        if not lives_at(f, place, spot):
             continue
         if f.get("hash_of") and hash_band(spot) == 0:
             continue
@@ -146,9 +163,8 @@ def _fish_card(f: dict, w: dict) -> list:
     out += [f'      <dt>{_e(w["water"])}</dt>', f'      <dd>{_chips([KINDS[k] for k in f.get("waters", [])])}</dd>',
             f'      <dt>{_e(w["when"])}</dt>', f'      <dd>{_chips([TIMES[t] for t in ("day", "night") if t in f.get("times", [])])}</dd>',
             f'      <dt>{_e(w["where"])}</dt>']
-    if f.get("places"):
-        names = {pl["id"]: pl["name"] for pl in _data("places.json").get("places", [])}
-        out.append(f'      <dd>{_chips([names.get(p, p) for p in f["places"]])}</dd>')
+    if f.get("places") or f.get("habitat"):
+        out.append(f'      <dd>{_chips([pl["name"] for pl in lives_in(f)])}</dd>')
     else:
         out.append(f'      <dd>{_e(w["anywhere"])}</dd>')
     if f.get("region"):

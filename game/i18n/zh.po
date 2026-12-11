@@ -47,6 +47,10 @@ msgstr "一群巴加里萨"
 msgid "A bandit camp, left behind"
 msgstr "被丢下的强盗营地"
 
+#. data/fish.json: medgarupa.description
+msgid "A bear of a grouper. Slide out of its reef cave, reel against its pull, then shake out of its hug."
+msgstr "熊一样的石斑鱼。从它的礁洞里滑出来，顶住它的吸力收线，再从它的拥抱中摇出来。"
+
 #, c-format
 msgid "A bed for the night in %s. Energy now: %d of %d."
 msgstr "在 %s 过夜的一张床。现在体力：%d / %d。"
@@ -56,6 +60,10 @@ msgstr "更好的背包有更多标签页，每页一样大：能装更多鱼。
 
 msgid "A big Forway loan and a shark loan in every region, with an empty purse."
 msgstr "一大笔福威贷款，每个地区都有一笔高利贷，钱袋空空。"
+
+#. data/fish.json: selazara.description
+msgid "A big-eyed seal that slips out of its skin. Keep up with it, then hold on with two fingers."
+msgstr "会从皮里溜出去的大眼海豹。跟上它，再用两根手指按住。"
 
 msgid "A bite out of your fish!"
 msgstr "你的鱼被咬了一口！"
@@ -81,6 +89,10 @@ msgstr "船上的铺位（免费）"
 msgid "A caravan of travelling merchants has a big campfire going. They wave Sinoi over: there's stew, songs and room by the fire."
 msgstr "一支行商车队生起了一大堆篝火。他们招手叫西诺伊过去：有炖菜、有歌，火边还有位置。"
 
+#. data/fish.json: nutaranha.description
+msgid "A deep-sea web spinner. Hook it through its spinning web, then steer the lure down to it."
+msgstr "深海织网者。用钩子穿过它旋转的网，再把鱼饵引下去找它。"
+
 #. data/fish.json: ptaina.description
 msgid "A deep-water drum that stuns what it hunts. Shake through its hum, keep to its depth while your sense of direction swims, then reel it in."
 msgstr "一种会把猎物震晕的深水石首鱼。熬过它的嗡鸣，在方向感乱掉时守住它的深度，再把它收上来。"
@@ -100,6 +112,10 @@ msgstr "福威巡逻队"
 msgid "A friendly Egua trots up and carries Sinoi's pack for a while."
 msgstr "一匹友好的埃瓜小跑过来，帮西诺伊驮了一阵行李。"
 
+#. data/fish.json: botoruka.description
+msgid "A frilly pink river dolphin that shows you what you want to see. Keep to its true colour, its wake and its depth."
+msgstr "一只粉色、长着褶鳃的河豚，让你看到你想看的东西。守住它真正的颜色、它的尾迹和它的深度。"
+
 #. data/road_events.json: giant_sanbi.title (an event on the road; kid friendly, plain words)
 msgid "A giant Sanbi"
 msgstr "一条巨大的桑比"
@@ -108,9 +124,21 @@ msgstr "一条巨大的桑比"
 msgid "A giant Sanbi rises next to the boat and stares right at Sinoi."
 msgstr "一条巨大的桑比在船边浮上来，直直盯着西诺伊。"
 
+#. data/fish.json: serrame.description
+msgid "A gliding sawfish that burns out. Ride its swell, chase its wake, then reel it in."
+msgstr "会滑翔、却会累垮的锯鳐。乘上它的浪，追着它的尾迹，再收线。"
+
 #. data/junk.json: junk_gold_ring.lore (a line about it)
 msgid "A gold ring someone lost to the water."
 msgstr "有人掉进水里的一枚金戒指。"
+
+#. data/fish.json: tainhamu.description
+msgid "A greedy dock mullet. Keep up with it, then shake loose whatever it swallowed."
+msgstr "贪吃的码头鲻鱼。跟上它，再把它吞下的东西摇出来。"
+
+#. data/fish.json: medgarupa.lore
+msgid "A grouper the size of a bear sits in its reef cave and opens its mouth, and the water just goes in. Divers too."
+msgstr "一条熊那么大的石斑鱼坐在礁洞里张开嘴，水就那样流进去。潜水员也是。"
 
 msgid "A Hash fish counts as half: not every Cruro wants to eat one. Fish he gives go in your backpack."
 msgstr "哈什鱼只算半条：不是每个克鲁罗都愿意吃。他给的鱼会放进你的背包。"
@@ -118,6 +146,10 @@ msgstr "哈什鱼只算半条：不是每个克鲁罗都愿意吃。他给的鱼
 #. data/fish.json: bagnazu.description
 msgid "A heavy bottom-feeder. Reel it up, then keep up as it wanders."
 msgstr "沉甸甸的底栖鱼。先把它拉上来，再跟上它乱逛。"
+
+#. data/fish.json: bozumola.description
+msgid "A heavy-souled sunfish. Steer the lure down to it, shake through its ink, then reel up the weight."
+msgstr "灵魂沉重的翻车鱼。把鱼饵引下去找它，在它的墨汁中摇晃挣脱，再把这份重量收上来。"
 
 #. data/road_events.json: bagarisa_herd.text (an event on the road; kid friendly, plain words)
 msgid "A herd of Bagarisa blocks the road. They smell terrible and don't want to move."
@@ -142,13 +174,33 @@ msgstr "一大群鱼从船边游过。Sinoi 抓起鱼竿：该大干一场了！
 msgid "A Husband Out of This World"
 msgstr "A Husband Out of This World"
 
+#. data/fish.json: samiena.description
+msgid "A laughing scavenger shark. Spear it as it circles, then reel it in."
+msgstr "会笑的食腐鲨。它绕圈时用叉刺它，再收线。"
+
 #. data/fish.json: karkoi.description
 msgid "A lazy pond fish. It drifts about and gives up quickly."
 msgstr "懒洋洋的池塘鱼。到处漂，很快就放弃。"
 
+#. data/fish.json: trutawa.description
+msgid "A leaping mountain trout. Ride the current with it, up and down, as it leaps and glides."
+msgstr "会跳跃的山溪鳟。随着它跃起和滑翔，与它一起乘着水流上上下下。"
+
 #. data/junk.json: junk_rubbery_vine.lore (a line about it)
 msgid "A length of the Wood People's rubbery vine. Good as rope."
 msgstr "一截伍德皮普尔的橡胶藤。可以当绳子用。"
+
+#. data/fish.json: tobilula.description
+msgid "A little flying fish. Keep it inside the wave as it skims and dives."
+msgstr "小小的飞鱼。在它掠过和潜下时，把它留在浪里。"
+
+#. data/fish.json: hotasol.description
+msgid "A little panfish that glows. Kick the lure through the rings in its colour; when it flashes, the colour changes."
+msgstr "会发光的小盘鱼。把鱼饵踢过和它同色的圈；它一闪，颜色就变了。"
+
+#. data/fish.json: kasabodi.description
+msgid "A little thief of the rocks. Keep the crabs off your catch while it fights."
+msgstr "岩石间的小偷。它挣扎时，别让螃蟹碰你的渔获。"
 
 #. data/junk.json: junk_gold_nugget.lore (a line about it)
 msgid "A lump of gold, washed into the water from who knows where."
@@ -265,6 +317,10 @@ msgstr "渔轮让每条上钩的鱼一开始就领先一步。往下移一个就
 msgid "A ring set with a pearl, lost to the water."
 msgstr "一枚镶着珍珠的戒指，掉进了水里。"
 
+#. data/fish.json: ormorea.description
+msgid "A rock eel that coils into a ring. Drop through its coils, then reel against its locked bite."
+msgstr "盘成一圈的岩鳗。穿过它的盘绕落下去，再顶着它咬死不放的嘴收线。"
+
 #. data/gear.json: camp_bedroll.about
 msgid "A rolled blanket and a fost stone to see by. Better than the bare ground."
 msgstr "一条卷起来的毯子，加一块照明用的福斯特石。总比光秃秃的地面强。"
@@ -304,8 +360,10 @@ msgstr "沙尘暴遮住了路。西诺伊什么也看不见。"
 msgid "A sense for trouble on the road: first how much is waiting, then what it is, then how to slip past it."
 msgstr "对路上麻烦的直觉：先知道有多少，再知道是什么，最后知道怎么溜过去。"
 
-msgid "A sense for where and when one more fish bites, and the weather one more day ahead, a point."
-msgstr "每点多一种鱼在哪里、何时咬钩的感觉，以及多预知一天的天气。"
+#, c-format
+msgid "A sense for where and when %d more fish bites, and the weather one more day ahead, a point."
+msgid_plural "A sense for where and when %d more fish bite, and the weather one more day ahead, a point."
+msgstr[0] "每点能感知另外 %d 种鱼在何时何地咬钩，并多预知一天的天气。"
 
 msgid "A shark loan is long overdue and the danger is high: each night the sharks may threaten Itanema."
 msgstr "一笔高利贷早已逾期，危险很高：每晚高利贷都可能威胁伊塔内玛。"
@@ -319,6 +377,10 @@ msgstr "闪亮的一条！有些市场会因为它的外表多付钱。"
 #. data/fish.json: dock_sanbi.description
 msgid "A small, plain offshoot of the Sanbi that lives off the docks: the same big lips and eyes, half the fight, and hardly worth selling."
 msgstr "桑比的一个小而普通的分支，住在码头边：一样的大嘴唇和大眼睛，只有一半的劲，几乎不值得卖。"
+
+#. data/fish.json: tarukapa.description
+msgid "A snapping turtle of the fords. Reel against its grip, then get it across the current."
+msgstr "渡口的鳄龟。顶住它的抓握收线，再把它带过激流。"
 
 msgid "A stable: Eguas at the usual price. Keeping one costs a pearl a night."
 msgstr "马厩：埃瓜按平常价格卖。养一匹每晚要一个珀尔。"
@@ -342,6 +404,10 @@ msgstr "一张草床和面包。"
 msgid "A stray Egua"
 msgstr "一匹走失的埃瓜"
 
+#. data/fish.json: piraspa.description
+msgid "A striped swarm fish. It bolts down the river: dodge the rocks and logs."
+msgstr "有条纹的成群鱼。它顺河狂奔：躲开石头和木头。"
+
 #. data/road_events.json: sundeath_patrol.title (an event on the road; kid friendly, plain words)
 msgid "A Sundeath patrol"
 msgstr "桑德斯巡逻队"
@@ -361,6 +427,14 @@ msgstr "一群沃金斯金从巴休姆飘出来，正好横穿小路。"
 msgid "A tamed Egua was tied behind the cart. It's Sinoi's now!"
 msgstr "马车后面拴着一匹驯服的埃瓜。现在它是西诺伊的了！"
 
+#. data/fish.json: ambiru.description
+msgid "A three-tailed weather fish. Ride the storm swell with it."
+msgstr "三尾的天气鱼。随它一起乘着风暴巨浪。"
+
+#. data/fish.json: galokamp.description
+msgid "A tiny reef fish with a big temper. It darts from coral to coral: slide it to the hook."
+msgstr "脾气很大的小礁鱼。它在珊瑚之间乱窜：把它滑到鱼钩上。"
+
 #. data/junk.json: junk_rakuja_vine.lore (a line about it)
 msgid "A torn strand of the vine that only grows where it's cold."
 msgstr "一段扯断的藤，这种藤只在寒冷的地方生长。"
@@ -369,6 +443,14 @@ msgstr "一段扯断的藤，这种藤只在寒冷的地方生长。"
 msgid "A trip costs %s; you have %s."
 msgstr "出一趟要 %s；你有 %s。"
 
+#. data/fish.json: seijau.description
+msgid "A tusked cod of the cold south. Jig it up, then keep the ice off the line."
+msgstr "寒冷南方长着獠牙的鳕鱼。把它抖上来，再让冰远离鱼线。"
+
+#. data/fish.json: dugoshi.description
+msgid "A tusked sea cow. Reel it out of the meadow, shake it loose from the seabed, then follow its wake."
+msgstr "长着獠牙的海牛。把它从海草地里收出来，从海床上摇松，再跟着它的尾迹走。"
+
 #. data/road_events.json: village_festival.title (an event on the road; kid friendly, plain words)
 msgid "A village festival"
 msgstr "村子的节日"
@@ -376,6 +458,14 @@ msgstr "村子的节日"
 #. data/road_events.json: village_festival.text (an event on the road; kid friendly, plain words)
 msgid "A village throws a party: free food, loud music and lots of dancing."
 msgstr "一个村子在办派对：免费的食物、响亮的音乐，还有很多舞蹈。"
+
+#. data/fish.json: topiela.description
+msgid "A walking mudfish. Hop it across the currents to the bank."
+msgstr "会走路的泥鱼。让它跳过一道道水流到岸边。"
+
+#. data/fish.json: nykuma.description
+msgid "A water horse with a sticky mane. Untangle the line from its mane before it drags the lure down."
+msgstr "鬃毛黏糊糊的水马。在它把鱼饵拖下去之前，把鱼线从它的鬃毛里解开。"
 
 #. data/fight_modes.json: leap_hold.hint
 msgid "A wave of current flows in. Hold anywhere to swim up, let go to sink: keep the fish inside the wave."
@@ -401,6 +491,10 @@ msgstr "一只温加送来一封盖着福威黑色印章的蓝信封：你的贷
 #. data/road_events.json: wozen_pack.title (an event on the road; kid friendly, plain words)
 msgid "A Wozen pack"
 msgstr "一群沃增"
+
+#. data/fish.json: lyngame.description
+msgid "A young island turtle (the big ones are left alone). Keep to its depth, reel it up, then hold it with two fingers."
+msgstr "一只年幼的岛龟（大的没人去动）。守住它的深度，把它收上来，再用两根手指按住。"
 
 #. data/calendar.json: era (After Ganyrami)
 msgid "A.G."
@@ -477,6 +571,10 @@ msgstr "下一颗心快满了。在这里再卖几次就好。"
 msgid "Also called: %s"
 msgstr "又名：%s"
 
+#. data/fish.json: ambiru.name
+msgid "Ambiru"
+msgstr "安比鲁"
+
 msgid "Amethyst"
 msgstr "阿米西斯特"
 
@@ -500,6 +598,10 @@ msgstr "阿米西斯特渔轮"
 msgid "An active, touch-first pixel-art fishing game set in the world of #HusbandOutWorld."
 msgstr "一款以动作为主、为触屏打造的像素风钓鱼游戏，故事发生在 #HusbandOutWorld 的世界里。"
 
+#. data/fish.json: luchuka.description
+msgid "An ambush hunter of the reeds. Cut it out of the weeds, then reel it in."
+msgstr "芦苇丛中的伏击猎手。把它从水草中割出来，再收线。"
+
 #, c-format
 msgid "An answer should fly back in about %d day."
 msgid_plural "An answer should fly back in about %d days."
@@ -514,6 +616,10 @@ msgstr "有护卫。路边旅店半价。"
 #. data/road_events.json: bandit_leftovers.text (an event on the road; kid friendly, plain words)
 msgid "An overturned cart, a cold fire, sacks torn open: bandits left in a hurry. Something big shifts behind the cart. It could be a trap."
 msgstr "一辆翻倒的车，一堆冷掉的火，被撕开的麻袋：强盗走得很匆忙。车后面有个大家伙在动。可能是个陷阱。"
+
+#. data/fish.json: zanfuku.description
+msgid "An owl-eyed night fish. Jig it up through the ice, then keep up as it glides away."
+msgstr "猫头鹰眼的夜鱼。从冰下把它抖上来，再跟上它滑走的身影。"
 
 msgid "Any sale here now fills the next heart."
 msgstr "现在在这里卖什么都能填满下一颗心。"
@@ -573,6 +679,10 @@ msgstr "素材：所有美术"
 msgid "At %s"
 msgstr "在 %s"
 
+#. data/fish.json: hotasol.lore
+msgid "At dusk the shallows of Freeish Bay light up with little yellow sparks: Hotasols looking for a date. Every predator follows the glow."
+msgstr "黄昏时，弗里伊什湾的浅滩亮起小小的黄色火花：那是霍塔索尔在找对象。所有掠食者都跟着光而来。"
+
 msgid "At Freeish, three days before the festival starts there."
 msgstr "在弗里伊什，那里的节日三天后开始。"
 
@@ -582,6 +692,10 @@ msgstr "每秒最多 %d 帧。更省电，画面不变。"
 
 msgid "at night"
 msgstr "夜晚"
+
+#. data/fish.json: nykuma.lore
+msgid "At night a gray horse stands in the shallows of the mountain lakes. Don't touch it. Its mane is sticky."
+msgstr "夜里，一匹灰马站在山湖的浅水中。别碰它。它的鬃毛是黏的。"
 
 #, c-format
 msgid "At the tavern, Sinoi overhears merchants heading to %s. They have room on their wagon, and they'd take him along for free."
@@ -640,6 +754,14 @@ msgstr "背包"
 #. data/waters.json: S9.name
 msgid "Badwater"
 msgstr "巴德沃特"
+
+#. data/fish.json: samiena.region
+msgid "Badwater and Eastreach"
+msgstr "巴德沃特和伊斯特里奇"
+
+#. data/fish.json: samiena.lore
+msgid "Badwater is where the Hash things die. The Samiena eats them, and doesn't get sick. At night it giggles under the hull."
+msgstr "巴德沃特是哈什生物死去的地方。萨米埃纳吃掉它们，却不生病。夜里，它在船底下咯咯地笑。"
 
 #, c-format
 msgid "Bag %d/%d"
@@ -729,6 +851,14 @@ msgstr "布洛克特罗德旅店"
 msgid "Blood"
 msgstr "布拉德"
 
+#. data/fish.json: zanfuku.region
+msgid "Blood Lakes and Sweetlake"
+msgstr "布拉德湖和斯威特莱克"
+
+#. data/fish.json: nykuma.region
+msgid "Blood Lakes and the Tolerideme Sea"
+msgstr "布拉德湖和托勒里德梅海"
+
 #. data/inns.json: names.Flatland.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Boiling Ramen Inn"
 msgstr "博伊林拉门旅店"
@@ -761,9 +891,17 @@ msgstr "两个方块！"
 msgid "Both Tusks Hotel"
 msgstr "博斯塔斯克斯酒店"
 
+#. data/fish.json: botoruka.name
+msgid "Botoruka"
+msgstr "博托鲁卡"
+
 #. data/achievements.json: bounty_paid.name
 msgid "Bounty Paid"
 msgstr "赏金到手"
+
+#. data/fish.json: bozumola.name
+msgid "Bozumola"
+msgstr "博祖莫拉"
 
 msgid "Break"
 msgstr "断了"
@@ -1095,6 +1233,18 @@ msgstr "克鲁罗猎人"
 msgid "Cruro hunters block the path and grunt at Sinoi's backpack."
 msgstr "克鲁罗猎人挡住小路，对着西诺伊的背包哼哼。"
 
+#. data/fish.json: piraspa.region
+msgid "Cruro Swamps and Forkwaters"
+msgstr "克鲁罗沼泽和福克沃特斯"
+
+#. data/fish.json: topiela.region
+msgid "Cruro Swamps and the banks of Lukewarm Lake"
+msgstr "克鲁罗沼泽和卢克沃姆湖岸边"
+
+#. data/fish.json: piratu.region
+msgid "Cruro Swamps and the Shared Delta"
+msgstr "克鲁罗沼泽和谢尔德三角洲"
+
 msgid "Cruros can't talk, but this one writes. Today's trades, from his journal:"
 msgstr "克鲁罗不会说话，但这一位会写字。今天的交易，抄自他的本子："
 
@@ -1398,9 +1548,17 @@ msgstr "深海，靠近三角洲"
 msgid "Deltacross"
 msgstr "德尔塔克罗斯"
 
+#. data/fish.json: galokamp.lore
+msgid "Deltacross has fish fights. Two Galokamps go in a bowl, the combs go up, and the whole tavern throws Pearls on the table."
+msgstr "德尔塔克罗斯有斗鱼。两条加洛坎普放进碗里，鸡冠一竖，整个酒馆都把珀尔扔上桌。"
+
 #. data/waters.json: S4.name
 msgid "Deltamouth"
 msgstr "德尔塔茅斯"
+
+#. data/fish.json: galokamp.region
+msgid "Deltamouth and Sanbi Bay"
+msgstr "德尔塔茅斯和桑比湾"
 
 msgid "Demo"
 msgstr "演示"
@@ -1467,6 +1625,10 @@ msgstr "完成！"
 #, c-format
 msgid "Done: %d fights in %d s."
 msgstr "完成：%d 场，用时 %d 秒。"
+
+#. data/fish.json: nutaranha.lore
+msgid "Down in the Deep, where there's no light, something spins sticky webs and waits. Haul one up and the whole boat gets slimed."
+msgstr "在没有光的深渊里，有东西织着黏网等待。拉上来一条，整条船都沾满黏液。"
 
 #. data/sinoi_lines.json: Sinoi mumbles (strain). It means: Don't you dare... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Do’n’yo’DAR’…"
@@ -1535,6 +1697,10 @@ msgstr[0] "%d 天后到期。"
 
 msgid "Due today."
 msgstr "今天到期。"
+
+#. data/fish.json: dugoshi.name
+msgid "Dugoshi"
+msgstr "杜戈希"
 
 msgid "During the festival a White Roundie is always on the shore there, eats more fish, and pays you back more often."
 msgstr "节日期间，那里的岸边总有一只怀特朗迪，它吃得更多，也更常回礼。"
@@ -1609,6 +1775,10 @@ msgstr "体力"
 msgid "Every catch is worth 20% more."
 msgstr "每条渔获多值 20%。"
 
+#. data/fish.json: botoruka.lore
+msgid "Every Deltacross party has a story about a charming stranger who left before dawn. The locals blame the Botoruka."
+msgstr "德尔塔克罗斯的每场聚会都有个故事：一位迷人的陌生人在黎明前离开。当地人怪罪博托鲁卡。"
+
 #. data/achievements.json: every_fin.name
 msgid "Every Fin"
 msgstr "一鳍不落"
@@ -1632,6 +1802,10 @@ msgstr "西诺伊在这里每卖出 1 珀尔的鱼，都会和 %s 的商人多�
 #. data/achievements.json: every_port.name
 msgid "Every Port"
 msgstr "遍访各港"
+
+#. data/fish.json: piratu.lore
+msgid "Every twenty minutes, all over the Cruro swamps: hrrrk. That's the Piratu coming up for air. Bring a saw."
+msgstr "每隔二十分钟，整个克鲁罗沼泽都会传来：呃咳。那是皮拉图浮上来换气。带把锯子。"
 
 #. data/junk.json: junk_empty_nari_gel_vial.lore (a line about it)
 msgid "Everyone buys nari gels, so their empty vials end up everywhere, the water included."
@@ -1832,6 +2006,18 @@ msgstr "福格德温多酒店"
 msgid "Fogwater"
 msgstr "福格沃特"
 
+#. data/fish.json: lyngame.region
+msgid "Fogwater and Aldemeri Reach"
+msgstr "福格沃特和阿尔德梅里里奇"
+
+#. data/fish.json: selazara.region
+msgid "Fogwater and the Whiteland Sea"
+msgstr "福格沃特和怀特兰海"
+
+#. data/fish.json: lyngame.lore
+msgid "Fogwater sailors never cook on an island they didn't see yesterday. Light a fire on a Lyngame and it dives."
+msgstr "福格沃特的水手从不在昨天没见过的岛上做饭。在林加梅背上生火，它就会潜下去。"
+
 msgid "Follow the ball"
 msgstr "跟着球走"
 
@@ -1844,6 +2030,11 @@ msgstr "沿着尾迹走"
 #. data/inns.json: names.Freeish.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "FoodShare Inn"
 msgstr "富德谢尔旅店"
+
+#. data/fish.json: luchuka.region
+#. data/fish.json: tarukapa.region
+msgid "Forkwaters and Freeish Bay"
+msgstr "福克沃特斯和弗里伊什湾"
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Forrday"
@@ -1949,6 +2140,10 @@ msgstr "弗里日"
 msgid "Freeish"
 msgstr "弗里伊什"
 
+#. data/fish.json: hotasol.region
+msgid "Freeish Bay, Forkwaters and Lukewarm Lake"
+msgstr "弗里伊什湾、福克沃特斯和卢克沃姆湖"
+
 #. data/road_events.json: omens.tracks (a sign or a rumour on the road)
 msgid "Fresh tracks cross the road. Something big came this way."
 msgstr "新鲜的足迹横穿道路。有个大家伙从这里经过。"
@@ -1994,6 +2189,10 @@ msgstr[0] "获得了 %d 格体力。"
 msgid "Gained %d XP."
 msgstr "获得了 %d 经验。"
 
+#. data/fish.json: galokamp.name
+msgid "Galokamp"
+msgstr "加洛坎普"
+
 msgid "Game over"
 msgstr "游戏结束"
 
@@ -2012,9 +2211,14 @@ msgstr "甘日"
 msgid "Ganyrami"
 msgstr "加尼拉米"
 
+#. data/fish.json: kasabodi.region
 #. data/waters.json: S5.name
 msgid "Ganyrami Bay"
 msgstr "加尼拉米湾"
+
+#. data/fish.json: dugoshi.region
+msgid "Ganyrami Bay and Midwater"
+msgstr "加尼拉米湾和米德沃特"
 
 #. data/land_games.json: sneak_across.hint (how to play it)
 msgid "Get across without being caught. Tap to step forward a row, swipe left or right to sidestep, swipe down to step back. Don't wait too long: the danger closes in."
@@ -2438,6 +2642,10 @@ msgstr "%s 的家"
 msgid "Hooked!"
 msgstr "上钩了！"
 
+#. data/fish.json: hotasol.name
+msgid "Hotasol"
+msgstr "霍塔索尔"
+
 msgid "Hurry"
 msgstr "加快"
 
@@ -2455,6 +2663,10 @@ msgstr "如果他守约，从%s起可在任何福威大使馆领取。"
 #. data/fish.json: hash_fihi.lore
 msgid "If the Fihi of Lukewarm Lake eat people, the Hash ones eat boats. A bounty for the bold."
 msgstr "要是卢克沃姆湖的菲希会吃人，那哈什的就会吃船。给胆大者的悬赏。"
+
+#. data/fish.json: rusiara.lore
+msgid "If you hear a woman singing over Sweetlake at dusk, it isn't a woman. Keep walking."
+msgstr "如果你在黄昏听见斯威特莱克上有女人在唱歌，那不是女人。继续走。"
 
 msgid "Illustrator WIP"
 msgstr "画师制作中"
@@ -2515,6 +2727,10 @@ msgstr "放不下"
 msgid "It dove!"
 msgstr "它潜下去了！"
 
+#. data/fish.json: tarukapa.lore
+msgid "It drags drinking Eguas under at the fords, until you bow. It bows back, spills the water from its dish, and goes weak."
+msgstr "它在渡口把喝水的埃瓜拖下水，直到你鞠躬。它也鞠躬，头上碟子里的水洒了，就没了力气。"
+
 msgid "It got away"
 msgstr "它跑了"
 
@@ -2532,6 +2748,30 @@ msgstr "它一口吞下鱼，开心地咕噜着。"
 #, c-format
 msgid "It gulps the fish down, then nudges something across the sand to you: %s!"
 msgstr "它一口吞下鱼，然后在沙子上推过来一样东西：%s！"
+
+#. data/fish.json: trutawa.lore
+msgid "It leaps out of the cold lakes on wing-like fins to snatch insects mid-air. Fost Run's shiny ones fetch more."
+msgstr "它展开翼状鳍跃出冷湖，在半空中抓虫子。福斯特河那些闪亮的能卖更多钱。"
+
+#. data/fish.json: luchuka.lore
+msgid "It lies in the reeds like a log with teeth. Freeish grandmothers say it grants a wish if you let it go. It doesn't. It bites."
+msgstr "它像一根长着牙的木头躺在芦苇里。弗里伊什的老奶奶说放了它就能许愿。不能。它会咬人。"
+
+#. data/fish.json: ormorea.lore
+msgid "It lives in the rocks under Forway's lighthouse. Once it bites, it can't be pried off."
+msgstr "它住在福威灯塔下的岩石里。一旦咬住，就撬不下来。"
+
+#. data/fish.json: rusiara.description
+msgid "It sings its prey to the water. Follow its wake, then keep its song."
+msgstr "它用歌声把猎物唤到水边。跟上它的尾迹，再跟上它的歌。"
+
+#. data/fish.json: serrame.lore
+msgid "It spreads its wing-fins, launches out of the water and races your ship, saw first, until it tires and flops back."
+msgstr "它展开翼鳍，跃出水面，锯子朝前和你的船赛跑，直到累了才扑通落回去。"
+
+#. data/fish.json: tainhamu.lore
+msgid "It stuffs its cheek pouch until it's twice its size. Sanbi's dock kids cut them open and find lost rings and Pearls."
+msgstr "它把颊囊塞到身体的两倍大。桑比码头的孩子剖开它们，找到丢失的戒指和珀尔。"
 
 msgid "It swam off"
 msgstr "它游走了"
@@ -2617,6 +2857,10 @@ msgstr "看看就好"
 #. data/fish.json: karkoi.name
 msgid "Karkoi"
 msgstr "卡尔科伊"
+
+#. data/fish.json: kasabodi.name
+msgid "Kasabodi"
+msgstr "卡萨博迪"
 
 msgid "Keep"
 msgstr "留下"
@@ -2722,6 +2966,10 @@ msgstr "交给护卫"
 #, c-format
 msgid "Left behind: %s"
 msgstr "留下：%s"
+
+#. data/fish.json: topiela.lore
+msgid "Left your catch on the bank overnight? Gone. A Topiela crawled out of the swamp on its fin-legs and sank back into the mud."
+msgstr "把渔获放在岸边过夜了？没了。一条托皮耶拉用鳍腿爬出沼泽，又沉回了泥里。"
 
 #, c-format
 msgid "Legendary %s"
@@ -2865,6 +3113,10 @@ msgstr "失去了%s。"
 msgid "low"
 msgstr "低"
 
+#. data/fish.json: luchuka.name
+msgid "Luchuka"
+msgstr "卢丘卡"
+
 #. data/achievements.json: lukewarm_catch.name
 msgid "Lukewarm Catch"
 msgstr "温吞的收获"
@@ -2879,6 +3131,10 @@ msgstr "卢克沃姆湖"
 #. data/fish.json: bagnazu.lore
 msgid "Lurks in Sanbi's swamps, where Cruros harvest the very pearls in your pocket. Mind the Crocus."
 msgstr "潜伏在桑比的沼泽里，克鲁罗正是在那里采集你口袋里的珀尔。小心克罗卡斯。"
+
+#. data/fish.json: lyngame.name
+msgid "Lyngame"
+msgstr "林加梅"
 
 msgid "Made it!"
 msgstr "成功了！"
@@ -2923,6 +3179,10 @@ msgstr "俺’胳’膊’…"
 #. data/sinoi_lines.json: Sinoi mumbles (wait). It means: My back aches. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ma’back’ache’"
 msgstr "俺’腰’疼’"
+
+#. data/fish.json: medgarupa.name
+msgid "Medgarupa"
+msgstr "梅德加鲁帕"
 
 #. data/gear.json: weights.medium.name
 msgid "Medium"
@@ -2974,6 +3234,14 @@ msgstr "这里的商人有时会提供免费搭车。"
 #. data/waters.json: S3.name
 msgid "Midwater"
 msgstr "米德沃特"
+
+#. data/fish.json: serrame.region
+msgid "Midwater and Eastreach"
+msgstr "米德沃特和伊斯特里奇"
+
+#. data/fish.json: ormorea.region
+msgid "Midwater and Otherside Strait"
+msgstr "米德沃特和阿泽赛德海峡"
 
 msgid "Miss"
 msgstr "失误"
@@ -3125,6 +3393,10 @@ msgstr "新版本已就绪：点击更新"
 #. data/waters.json: S10.name
 msgid "Newland Crossing"
 msgstr "纽兰克罗辛"
+
+#. data/fish.json: tobilula.region
+msgid "Newland Crossing, Aldemeri Reach and Eastreach"
+msgstr "纽兰克罗辛、阿尔德梅里里奇和伊斯特里奇"
 
 msgid "Next"
 msgstr "下一个"
@@ -3321,12 +3593,24 @@ msgstr "\n%d 连胜中断"
 msgid "\nStrong finish! Head start +%d%%"
 msgstr "\n漂亮收尾！领先 +%d%%"
 
+#. data/fish.json: nutaranha.name
+msgid "Nutaranha"
+msgstr "努塔兰尼亚"
+
+#. data/fish.json: nykuma.name
+msgid "Nykuma"
+msgstr "尼库马"
+
 msgid "Ocean"
 msgstr "海"
 
 #, c-format
 msgid "Ocean off %s"
 msgstr "%s外海"
+
+#. data/fish.json: kasabodi.lore
+msgid "Of course Ganyrami's fish is a thief: rings, buttons, Pearls, lures. Fishermen follow them home to their rock nests."
+msgstr "加尼拉米的鱼当然是个小偷：戒指、纽扣、珀尔、鱼饵。渔夫们跟着它们回到岩石里的窝。"
 
 msgid "Off"
 msgstr "关"
@@ -3377,6 +3661,10 @@ msgstr "老’骨’头… *咳*"
 msgid "On"
 msgstr "开"
 
+#. data/fish.json: bozumola.lore
+msgid "On a calm night a huge, dark, bald head rises next to your boat and stares. If it grabs your hull and gets heavy, start bailing."
+msgstr "平静的夜里，一颗巨大、黝黑的光头在你的船边升起，盯着你看。要是它抓住船身变重了，赶紧舀水。"
+
 msgid "On foot, he stays two nights here."
 msgstr "徒步的话，他要在这里住两晚。"
 
@@ -3411,6 +3699,10 @@ msgstr "一次只能借一笔，每天 %d%%，和所有契约一样用血签字�
 msgid "One loan in this region, %d%% a day, signed in blood. Nothing is taken from your sales: pay it all back here within %d days."
 msgstr "本地区只能借一笔，每天 %d%%，用血签名。不从你的买卖里抽成：%d 天内在这里全部还清。"
 
+#. data/fish.json: piraspa.lore
+msgid "One smells blood and the whole school knows it. In the Cruro swamps, you don't dangle your feet."
+msgstr "一条闻到血，整群都知道。在克鲁罗沼泽，别把脚垂进水里。"
+
 #. data/inns.json: names.Hifuna.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "One Way Camp"
 msgstr "万韦营地"
@@ -3425,12 +3717,20 @@ msgstr "只在 %s"
 msgid "Only fish can be thrown away"
 msgstr "只能扔掉鱼"
 
+#, c-format
+msgid "only in %s"
+msgstr "仅在%s"
+
 msgid "Onto the disc!"
 msgstr "到盘上去！"
 
 #. data/places.json: Endlessfog.water
 msgid "Open sea, island"
 msgstr "开阔海域，岛屿"
+
+#. data/fish.json: ormorea.name
+msgid "Ormorea"
+msgstr "奥莫雷亚"
 
 #, c-format
 msgid "Other regions' sharks are owed %s."
@@ -3445,6 +3745,10 @@ msgstr "反方向！"
 #. data/waters.json: S6.name
 msgid "Otherside Strait"
 msgstr "阿泽赛德海峡"
+
+#. data/fish.json: medgarupa.region
+msgid "Otherside Strait and Aldemeri Reach"
+msgstr "阿泽赛德海峡和阿尔德梅里里奇"
 
 msgid "Ouch!"
 msgstr "哎哟！"
@@ -3615,6 +3919,14 @@ msgstr "已选：%s"
 #. data/road_events.json: pink_winga.title (an event on the road; kid friendly, plain words)
 msgid "Pink Winga"
 msgstr "粉色温加"
+
+#. data/fish.json: piraspa.name
+msgid "Piraspa"
+msgstr "皮拉斯帕"
+
+#. data/fish.json: piratu.name
+msgid "Piratu"
+msgstr "皮拉图"
 
 #, c-format
 msgid "Pitch the %s (free)"
@@ -3928,6 +4240,10 @@ msgstr "快跑！"
 msgid "Runs where Fostwater's harbor glows, right where salt water meets fresh."
 msgstr "在福斯特沃特港口发光的地方游弋，正好是咸水与淡水交汇处。"
 
+#. data/fish.json: rusiara.name
+msgid "Rusiara"
+msgstr "鲁西亚拉"
+
 #, c-format
 msgid "+%s"
 msgstr "+%s"
@@ -4068,9 +4384,17 @@ msgstr "萨巴拉"
 msgid "Sail skiff"
 msgstr "帆船"
 
+#. data/fish.json: ambiru.lore
+msgid "Sailors keep a live Ambiru in a barrel on deck. When it starts thrashing, they turn back to port: the storm comes in two days."
+msgstr "水手们在甲板的桶里养着一条活的安比鲁。它一开始扑腾，他们就掉头回港：两天后风暴就来了。"
+
 #. data/inns.json: names.Triangle.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Same Hour Inn"
 msgstr "塞姆奥尔旅店"
+
+#. data/fish.json: samiena.name
+msgid "Samiena"
+msgstr "萨米埃纳"
 
 #. data/fish.json: sanbi.name
 #. data/places.json: Sanbi.name
@@ -4084,6 +4408,10 @@ msgstr "桑比湾"
 #. data/spots.json: sanbi_bay.name
 msgid "Sanbi bay"
 msgstr "桑比湾"
+
+#. data/fish.json: tainhamu.region
+msgid "Sanbi Bay and Midwater"
+msgstr "桑比湾和米德沃特"
 
 #. data/spots.json: sanbi_docks.name
 msgid "Sanbi docks"
@@ -4205,6 +4533,10 @@ msgstr "第 %d/%d 段：%s"
 msgid "Seen around %s. Not caught yet."
 msgstr "在 %s 一带出没。还没钓到。"
 
+#. data/fish.json: seijau.name
+msgid "Seijau"
+msgstr "塞亚乌"
+
 #, c-format
 msgid "Seized %d of his belongings."
 msgid_plural "Seized %d of his belongings."
@@ -4214,6 +4546,10 @@ msgstr[0] "没收了他 %d 件物品。"
 msgid "Seized %d trinket."
 msgid_plural "Seized %d trinkets."
 msgstr[0] "没收了 %d 件小饰品。"
+
+#. data/fish.json: selazara.name
+msgid "Selazara"
+msgstr "塞拉扎拉"
 
 msgid "Sell"
 msgstr "卖出"
@@ -4254,6 +4590,10 @@ msgstr "发送"
 msgid "Send opens GitHub in your browser, with all of this filled in. Reports are public, and you need a GitHub account to post one."
 msgstr "“发送”会在浏览器中打开 GitHub，并填好这些内容。报告是公开的，发布需要 GitHub 账号。"
 
+#. data/fish.json: serrame.name
+msgid "Serrame"
+msgstr "塞拉梅"
+
 #, c-format
 msgid "Set sail: %s"
 msgstr "启航：%s"
@@ -4285,6 +4625,10 @@ msgstr "*发抖* …拿’不’住’竿’"
 
 msgid "Share"
 msgstr "分享"
+
+#. data/fish.json: botoruka.region
+msgid "Shared Delta, Forkwaters and Deltamouth"
+msgstr "谢尔德三角洲、福克沃特斯和德尔塔茅斯"
 
 #, c-format
 msgid "Shiny %s"
@@ -4568,6 +4912,10 @@ msgstr "出了问题？告诉我们，游戏会附上我们修复所需的信息
 msgid "Something's biting!"
 msgstr "有东西咬钩了！"
 
+#. data/fish.json: tobilula.lore
+msgid "Sometimes the waves explode into hundreds of little blue fish buzzing over the water on four clear wings. A Magatum is chasing them."
+msgstr "有时海浪会炸开，成百条小蓝鱼扇着四片透明的翅膀在水面上嗡嗡飞。是马加图姆在追它们。"
+
 msgid "Sorry! Reload to play again. The game will offer to report what happened."
 msgstr "抱歉！重新加载即可继续游戏。游戏会提议报告发生了什么。"
 
@@ -4715,6 +5063,10 @@ msgstr "斯托姆普鲁夫酒店"
 msgid "Stormwater"
 msgstr "斯托姆沃特"
 
+#. data/fish.json: ambiru.region
+msgid "Stormwater and Otherside Strait"
+msgstr "斯托姆沃特和阿泽赛德海峡"
+
 #. data/places.json: Triangle.water
 msgid "Stormy coast"
 msgstr "风暴海岸"
@@ -4802,6 +5154,10 @@ msgstr "“你家姑娘真可爱。睡得像块石头。%s之前把钱全还上�
 msgid "SweetLake"
 msgstr "斯威特莱克"
 
+#. data/fish.json: rusiara.region
+msgid "Sweetlake and Freeish Bay"
+msgstr "斯威特莱克和弗里伊什湾"
+
 #. data/junk.json: junk_sweetlake_bottled_water.name (junk or treasure from the World Lore)
 msgid "Sweetlake Bottled Water"
 msgstr "斯威特莱克瓶装水"
@@ -4824,6 +5180,10 @@ msgstr "标签页 %d"
 
 msgid "Tackle"
 msgstr "钓具"
+
+#. data/fish.json: tainhamu.name
+msgid "Tainhamu"
+msgstr "泰尼亚穆"
 
 #, c-format
 msgid "Take out %s"
@@ -4889,6 +5249,10 @@ msgstr "点一下去看看。"
 msgid "Tap to wake up"
 msgstr "点一下醒来"
 
+#. data/fish.json: tarukapa.name
+msgid "Tarukapa"
+msgstr "塔鲁卡帕"
+
 #. data/places.json: Tastyleaf.name
 msgid "Tastyleaf"
 msgstr "泰斯蒂利夫"
@@ -4936,6 +5300,10 @@ msgstr "%s烤成了焦炭。"
 msgid "The aim sways over the fish below. Tap to throw when it's over the fish's middle."
 msgstr "准星在下面的鱼上方摆动。当它在鱼身正中时点击投掷。"
 
+#. data/fish.json: piratu.description
+msgid "The armored giant of the swamps. Spear it when it surfaces, shake it out of its curl, then reel it in."
+msgstr "沼泽里的披甲巨兽。它浮上来时用叉刺它，把它从蜷缩中摇出来，再收线。"
+
 #. data/water_map.json: S3.where
 msgid "The big gulf between the Forway coast, the Shared Delta and Triangle's island."
 msgstr "福威海岸、谢尔德三角洲与特赖安格尔岛之间的大海湾。"
@@ -4973,6 +5341,10 @@ msgstr "西诺伊在每个圆圈拿到的卡片：路边旅店、主路上的篝
 msgid "The cast of A Husband Out of This World, bowing under the title"
 msgstr "《A Husband Out of This World》的角色们在标题下鞠躬"
 
+#. data/fish.json: seijau.lore
+msgid "The colder it gets, the better it bites. Salted and dried, it's the food that gets sailors through winter."
+msgstr "越冷，它咬钩越好。腌制风干后，它是让水手熬过冬天的食物。"
+
 #. data/inns.json: names.Tolerideme.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Corkscrew & Shovel"
 msgstr "科克斯克鲁与沙弗尔"
@@ -4986,6 +5358,7 @@ msgstr "水流在拉：坚持住！"
 msgid "The date in the Vraki calendar. A new day starts when Sinoi sleeps. Tap to open the calendar."
 msgstr "弗拉基历的日期。西诺伊睡觉后，新的一天就开始了。点一下打开日历。"
 
+#. data/fish.json: nutaranha.region
 msgid "The Deep"
 msgstr "深渊"
 
@@ -5121,6 +5494,10 @@ msgstr "阿尔德梅里岬角与恩德莱斯福格之间的海，位于桑比王
 
 msgid "The sea zone he sails to. Tap for the boat chart: each zone fishes as its own water."
 msgstr "他要航向的海域。点开航海图：每个海域都是一片不同的水域。"
+
+#. data/fish.json: dugoshi.lore
+msgid "The sea's Bagarisa: a chubby, tusked sea-pig rooting up the seagrass of Ganyrami Bay. Gentle, slow, and it tastes amazing."
+msgstr "大海的巴加里萨：一头胖乎乎、长着獠牙的海猪，在加尼拉米湾拱着海草。温顺、缓慢，味道好极了。"
 
 msgid "The season changes which fish bite and what the weather is like. Tap to open the calendar."
 msgstr "季节会改变哪些鱼咬钩，以及天气怎样。点一下打开日历。"
@@ -5274,6 +5651,10 @@ msgstr "图贝德旅店"
 msgid "To the market"
 msgstr "去市场"
 
+#. data/fish.json: tobilula.name
+msgid "Tobilula"
+msgstr "托比卢拉"
+
 msgid "Today"
 msgstr "今天"
 
@@ -5296,6 +5677,10 @@ msgstr "今天。%s"
 #. data/places.json: Tolerideme.name
 msgid "Tolerideme"
 msgstr "托勒里德梅"
+
+#. data/fish.json: trutawa.region
+msgid "Tolerideme Sea and Fost Run"
+msgstr "托勒里德梅海和福斯特河"
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Tollday"
@@ -5361,6 +5746,10 @@ msgstr "拿走了他的%s。"
 
 msgid "Took his Egua."
 msgstr "牵走了他的埃瓜。"
+
+#. data/fish.json: topiela.name
+msgid "Topiela"
+msgstr "托皮耶拉"
 
 msgid "Toss it"
 msgstr "扔掉"
@@ -5437,6 +5826,10 @@ msgstr "战利品墙"
 msgid "trouble"
 msgstr "麻烦"
 
+#. data/fish.json: trutawa.name
+msgid "Trutawa"
+msgstr "特鲁塔瓦"
+
 msgid "Turn"
 msgstr "转向"
 
@@ -5457,6 +5850,10 @@ msgstr "双指漂移"
 #. data/road_events.json: crocus.text (an event on the road; kid friendly, plain words)
 msgid "Two Crocus hide in the reeds, waiting for a snack."
 msgstr "两只克罗卡斯藏在芦苇里，等着零食上门。"
+
+#. data/fish.json: zanfuku.lore
+msgid "Two huge glassy eyes stare back like an owl's. Mountain folk fish it at night, through the ice in winter. The best fried fish there is."
+msgstr "两只巨大的玻璃般的眼睛像猫头鹰一样瞪着你。山里人夜里钓它，冬天就凿冰钓。最好吃的炸鱼。"
 
 #. data/inns.json: names.Deltacross.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Two Pearl Hostel"
@@ -5684,9 +6081,14 @@ msgstr "怀特朗迪"
 msgid "White Roundies swim alongside the boat. They'll trade a treasure for some food."
 msgstr "怀特朗迪在船边游。给点吃的，它们就拿宝贝来换。"
 
+#. data/fish.json: seijau.region
 #. data/waters.json: S12.name
 msgid "Whiteland Sea"
 msgstr "怀特兰海"
+
+#. data/fish.json: bozumola.region
+msgid "Whiteland Sea and Stormwater"
+msgstr "怀特兰海和斯托姆沃特"
 
 #. data/inns.json: names.Tastyleaf.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "WhiteLeaf Hotel/Tavern"
@@ -5824,6 +6226,10 @@ msgstr "你向高利贷借了钱。到期前去同一地区的高利贷那里还
 msgid "You can read everything for free on the official website! If you want to support the series, buy the eBooks on Amazon! Also spreading the word around is greatly appreciated! That's all we ask :)"
 msgstr "你可以在官方网站上免费阅读全部内容！如果你想支持这个系列，请在 Amazon 购买电子书！帮忙宣传也非常感谢！我们只求这些 :)"
 
+#. data/fish.json: selazara.lore
+msgid "You didn't catch a Selazara, you caught its coat. Forway's tailors pay for it either way."
+msgstr "你抓到的不是塞拉扎拉，是它的外套。福威的裁缝照样付钱。"
+
 #, c-format
 msgid "You kept him fishing for %d day."
 msgid_plural "You kept him fishing for %d days."
@@ -5871,6 +6277,10 @@ msgstr "Z"
 
 msgid "z"
 msgstr "z"
+
+#. data/fish.json: zanfuku.name
+msgid "Zanfuku"
+msgstr "赞福库"
 
 msgid "Zone"
 msgstr "海域"

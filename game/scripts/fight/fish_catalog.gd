@@ -35,6 +35,30 @@ static func entries() -> Array:
 	return _entries
 
 
+## Whether `fish` lives at the spot for `kind` water at `place` (issues #29,
+## #484): a 'places' list keeps it to those places, and a 'habitat' list (the
+## World Lore's water regions, waters.json ids) to spots on those waters. At
+## sea, `water` is the zone he sailed to and only that zone counts; without
+## it, a sea spot counts any zone it reaches. A fish with a habitat lives
+## nowhere when the place isn't known.
+static func lives_at(fish: Dictionary, place: String, kind: String, water := "") -> bool:
+	var places: Array = fish.get("places", [])
+	if not places.is_empty() and not places.has(place):
+		return false
+	var habitat: Array = fish.get("habitat", [])
+	if habitat.is_empty():
+		return true
+	if water != "":
+		return habitat.has(water)
+	var spot := Waters.spot(place, kind)
+	if habitat.has(str(spot.get("water", ""))):
+		return true
+	for z in spot.get("zones", []):
+		if habitat.has(str(z.get("water", ""))):
+			return true
+	return false
+
+
 static func entry(id: String) -> Dictionary:
 	# "<item>_shiny": the shiny version from Fost Run (issue #360), the same fish.
 	if id.ends_with(SHINY_SUFFIX):

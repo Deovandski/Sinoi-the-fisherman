@@ -115,7 +115,7 @@ From the [world map](https://github.com/Deovandski/HusbandOutWorld/blob/main/Leg
 
 **What moves:** the water (a 4-frame loop per spot), clouds and fog (one layer, drifted by code), the boat (bob), Sinoi, the bobber. Proposed next: smoke from the towers, a Winga crossing the sky now and then, drying fish swinging, reeds swaying, the waterfall's spray.
 
-**Layers** per spot, all 180 x 400: `sky`, `clouds` (drifts), `far`, `water` (4-frame sheet), `near` (dock, bank), `fg` (posts, reeds in front of Sinoi), plus `bg_<spot>.json` with the stand line, horizon and Sinoi's x. Spots live in [`game/data/spots.json`](../../game/data/spots.json) with their vantage and, for the test screens, which fish regions show there (until [#29](https://github.com/Deovandski/Sinoi-the-fisherman/issues/29) decides which fish live where).
+**Layers** per spot, all 180 x 400: `sky`, `clouds` (drifts), `far`, `water` (4-frame sheet), `near` (dock, bank), `fg` (posts, reeds in front of Sinoi), plus `bg_<spot>.json` with the stand line, horizon and Sinoi's x. Spots live in [`game/data/spots.json`](../../game/data/spots.json) with their vantage and, for the test screens, which fish regions show there (fish live where the World Lore says, by water: [#484](https://github.com/Deovandski/Sinoi-the-fisherman/issues/484)).
 
 ## The fish
 

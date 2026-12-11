@@ -41,7 +41,7 @@ Decided by Deovandski (2026-11-22): **the game keeps a journal with every fish c
 - **Home › Debug › Journal** (on the title screen before 0.2) lists every fish in `fish.json` order. The top line counts species found and total catches.
 - A caught fish shows (Deovandski asked for all of these, 2026-11-22): how many were caught and the **best quality**; the biggest catch (size and that catch's quality); the **average payoff in balls** (pearls, shown as amethysts and up once it reaches 50: "1 amethyst, 2.8 pearls", from `data/balls.json`); the **first catch date**; the **region**; and a **lore teaser** (it had a "Read more on husbandoutworld.com" button until #458; Deovandski asked for it to go).
 - Fish not caught yet show "???" and where they're seen ("Seen around Sanbi Dockyard"), a nudge to go there. Their lore stays hidden until caught.
-- **Lore teasers follow the "nudge, don't dump" rule** (CLAUDE.md): a line or two from canon, enough to bait curious players to the website. Regions are canon places; which fish lives where is a placeholder until the West March travel map sets fish per region.
+- **Lore teasers follow the "nudge, don't dump" rule** (CLAUDE.md): a line or two from canon, enough to bait curious players to the website. Regions are the World Lore's waters, from each fish's Habitat line ([#484](https://github.com/Deovandski/Sinoi-the-fisherman/issues/484)).
 - The journal is saved as its own section (`journal`, save format v7): one entry per fish with the count, total pearls, biggest size and its quality, best quality, and first and last catch times. Keeping totals (rather than reading the catch log each time) keeps the journal right even if the catch log is trimmed later. Older saves get a journal built from their catch log.
 - Fish-test catches fill it for now; real fishing will use the same `Journal.record()`.
 
@@ -112,6 +112,45 @@ All four existed before as the Cast button's placeholder catches. Their sections
 
 ![Ptaina's mock art: 32, 16 and 12 px.](img/2026-12-06-ptaina.png)
 
+**The World Lore's fish** (2026-12-10, [#484](https://github.com/Deovandski/Sinoi-the-fisherman/issues/484), [#29](https://github.com/Deovandski/Sinoi-the-fisherman/issues/29); Deovandski/HusbandOutWorld#233, all 35 approved by Deovandski that day: "All Approved"). Deovandski asked for 30 new fish in the World Lore first, with him as their creator, and full entries for the game's first five; the game takes them from there. The ideas come from Deovandski: from him, his life, the Vraki world, and different world lores mixed in the blender. Claude helped with the naming and the interfaces, based on the rules of the world and the rest of the sandbox Deovandski created, and with the economy balancing and revising, and proposed the food chains.
+- **From the lore:** each new fish's name, size, price, seasons, day or night, and waters come straight from its Fauna.md entry; its lore teaser is cut from its Website Description; its "based on" is the entry's Scientific History.
+- **Claude's first guess:** each fight (picked from its Skills: the Luchuka's reeds are Weed Cut, the Zanfuku is fished through the ice with Ice Jig, the Piraspa's swarm bolts down River Run, the Nykuma's sticky mane is Knot Tying), its weight class, how often it bites and its backpack shape.
+- **Which fish live where** (#29) is now the World Lore's: a fish's `habitat` is the water regions its Habitat line names (`waters.json` ids), and it bites only at a spot on one of them, and at sea only in a zone that is one of them (`FishCatalog.lives_at()`). The Fihi moved from "only at Flatland" to Lukewarm Lake. The older fish whose Habitat line is general ("lakes and rivers", "the ocean and the shore") still bite anywhere of their kind. A water doesn't change how a fish fights; The Deep still pushes sizes up ([chapter 10](10-main-loop.md)).
+- **Not in yet:** the **Gufajira** ("it can't be caught with a rod: whalers hunt it, rarely"), and three fish whose waters Sinoi never goes near (`off_limits` in `places.json`): the **Rakili** (Midridge Ponds, by Sundeath), the **Salauo** (Boiling Lake, Endlessboil) and the **Kumurso** (Hifuna's lakes and the top of Lukewarm Lake, by Fuhrair). Their art is drawn, for the day they come in. The **Lyngame** is always young ("the big ones are left alone"). None of the new fish has a Hash variant yet.
+- **Fish sense** reveals 3 fish a point now, 13 points for all 39 (it was one a point; 39 points would be more than the game's 35).
+- **Prototype art:** `tools/mock_art.py` draws all 30 at 12, 16 and 32 px (`draw_lore_fish()`), working from Claude's prototype renders on the `prototype/lore-fish-renders` branch (reference only, never for `main`) and the lore entries. They show as AI placeholders in Debug › Assets, for MorningSaph to comb over; her art comes first, as always.
+
+| Fish | Waters (World Lore) | Spots | When | Sections (difficulty 0–10) | Pearls | Size (cm) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Hotasol | Freeish Bay, Forkwaters, Lukewarm Lake | lake, river | day | Scale Colours 0.5–2 | 1–2 | 10–25 |
+| Galokamp | Deltamouth, Sanbi Bay | shore, ocean | day | Reef Slide 1–2.5 | 1–1 | 6–15 |
+| Tobilula | Newland Crossing, Aldemeri Reach, Eastreach | ocean | day | Leap Run 1–2.5 | 1–2 | 15–35 |
+| Kasabodi | Ganyrami Bay | shore, ocean | day | Crab Thieves 1–2.5 | 1–3 | 10–25 |
+| Piraspa | Cruro Swamps, Forkwaters | river | day | River Run 1.5–3 | 1–3 | 15–30 |
+| Tainhamu | Sanbi Bay, Midwater | shore | day | Slide Guide 1.5–3, Shake 1.5–3 | 2–5 | 30–70 |
+| Trutawa | Tolerideme Sea, Fost Run | lake, river | day | Leap Run 2–4 | 3–9 | 30–70 |
+| Topiela | Cruro Swamps, Lukewarm Lake | river, lake | night | Current Crossing 2–4 | 2–5 | 30–70 |
+| Ambiru | Stormwater, Otherside Strait | ocean | day | Wave Ride 2.5–4.5 | 3–8 | 25–55 |
+| Zanfuku | Blood Lakes, Sweetlake | lake, river | night | Ice Jig 2.5–4.5, Slide Guide 3–5 | 3–10 | 30–90 |
+| Nutaranha | Midwater, Otherside Strait, Newland Crossing | ocean | night | Spinning Snag 3–5, Deep Drop 3.5–5.5 | 3–10 | 50–120 |
+| Luchuka | Forkwaters, Freeish Bay | river | day | Weed Cut 3–5, Reel Spin 3.5–5.5 | 4–25 | 50–140 |
+| Ormorea | Midwater, Otherside Strait | shore, ocean | night | Coral Spiral 3.5–5.5, Reel Spin 4–6 | 6–40 | 100–250 |
+| Seijau | Whiteland Sea | ocean | day and night | Ice Jig 3.5–5.5, Line Guard 4–6 | 8–70 | 60–180 |
+| Tarukapa | Forkwaters, Freeish Bay | river | day and night | Reel Spin 4–6, Current Crossing 4–6 | 10–40 | 50–120 |
+| Rusiara | Sweetlake, Freeish Bay | lake, river | night | Wake Trail 4–6, Beat Notes 4.5–6.5 | 20–80 | 60–140 |
+| Selazara | Fogwater, Whiteland Sea | ocean | day | Slide Guide 4–6, Twin Drift 4.5–6.5 | 30–120 | 100–200 |
+| Nykuma | Blood Lakes, Tolerideme Sea | lake, river | night | Knot Tying 4–6, Deep Drop 4.5–6.5 | 30–120 | 150–250 |
+| Serrame | Midwater, Eastreach | ocean | day | Wave Ride 4–6, Wake Trail 4.5–6.5, Reel Spin 5–7 | 20–150 | 100–300 |
+| Samiena | Badwater, Eastreach | shore, ocean | night | Harpoon Swing 4.5–6.5, Reel Spin 5–7 | 10–60 | 150–350 |
+| Dugoshi | Ganyrami Bay, Midwater | shore, ocean | day | Reel Spin 4.5–6.5, Shake 4.5–6.5, Wake Trail 5–7 | 50–250 | 150–300 |
+| Medgarupa | Otherside Strait, Aldemeri Reach | ocean | day | Reef Slide 4.5–6.5, Reel Spin 5.5–7.5, Shake 4–6 | 30–250 | 100–250 |
+| Botoruka | Shared Delta, Forkwaters, Deltamouth | river, ocean | day and night | Scale Colours 4.5–6.5, Wake Trail 5–7, Depth Lane 5–7 | 40–150 | 150–250 |
+| Bozumola | Whiteland Sea, Stormwater | ocean | night | Deep Drop 4.5–6.5, Shake 5–7, Reel Spin 5.5–7.5 | 30–200 | 150–300 |
+| Piratu | Cruro Swamps, Shared Delta | river | day | Harpoon Swing 5–7, Shake 5–7, Reel Spin 6–8 | 60–400 | 150–300 |
+| Lyngame | Fogwater, Aldemeri Reach | ocean | day and night | Depth Lane 5–7, Reel Spin 5.5–7.5, Twin Drift 6–8 | 40–900 | 200–600 |
+
+![The World Lore's 30 new fish as prototype pixel art (32 px, shown three times bigger). * = art only, not in the game yet.](img/2026-12-10-lore-fish.png)
+
 **Hash variants** (2026-12-02, [#48](https://github.com/Deovandski/Sinoi-the-fisherman/issues/48)): one per fish, night only, a bounty instead of a market price ([chapter 10](10-main-loop.md#day-or-night)). They come from Hifuna's radiation spreading through the ecosystem, so they bite more the nearer the place is to Hifuna and most on the sea east of it (#254).
 
 | Fish | Sections (difficulty 0–10) | Curve | Bounty | Size (cm) |
@@ -167,5 +206,6 @@ Magatum | Wake Trail 3-5, Reel Spin 4-6, Tap Tempo 4-6 (bell) | 1 | 3 | 41.2 | 5
 
 ## Open questions
 
-- Which fish live in which region (waits for the West March travel map)?
-- Fish beyond these four (canon Fihi, Ptaina, True Sanbi King, and new two-language fish) wait for the region and fish lists. (The Fihi came in #70 and Ptaina in #271.)
+- ~~Which fish live in which region?~~ Answered by the World Lore's Habitat lines ([#29](https://github.com/Deovandski/Sinoi-the-fisherman/issues/29), [#484](https://github.com/Deovandski/Sinoi-the-fisherman/issues/484)): see "The World Lore's fish" above.
+- Bring in the Rakili, Salauo and Kumurso (their waters are off limits to Sinoi), and the True Sanbi King?
+- ~~Fish beyond these four?~~ The Fihi came in #70, Ptaina in #271, and the World Lore's 30 new fish in #484 (26 of them catchable). The True Sanbi King is still to come.

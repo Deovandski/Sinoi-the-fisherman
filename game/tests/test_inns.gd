@@ -45,7 +45,7 @@ func _init() -> void:
 	_check(int(save.play.energy) == full + 3 and Inn.xp_bonus(save) == 2 and Inn.sense_bonus(save) == 2 and is_equal_approx(Inn.market_bonus(save), 0.1), "sapphire inn: full plus three, +2 XP, +2 sense, +10% prices")
 	var fish := FishCatalog.entry("karkoi")
 	_check(Skills.xp_for(fish, save) == Skills.xp_for(fish) + 2, "the buff adds XP a fish")
-	_check(Skills.sensed(save).size() == mini(Skills.level(save, "sense") + 2, (Skills.config().skills.sense.order as Array).size()), "and fish sense")
+	_check(Skills.sensed(save).size() == mini((Skills.level(save, "sense") + 2) * Skills.sense_per_point(), (Skills.config().skills.sense.order as Array).size()), "and fish sense (two points, issue #484)")
 	_check(is_equal_approx(Skills.market_bonus(save), 1.0 + 0.1 + Skills.level(save, "barter") * 0.05), "and market prices")
 	# It lasts until he sleeps again (issue #132), even with no energy left.
 	while int(save.play.energy) > 0:

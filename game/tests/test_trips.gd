@@ -33,10 +33,13 @@ func _init() -> void:
 	var r_fihi := RandomNumberGenerator.new()
 	r_fihi.seed = 7
 	var fihi := 0
+	var karkoi := 0
 	for i in 2000:
-		if str(Trip.pick("lake", false, r_fihi, "Flatland").id) == "fihi":
-			fihi += 1
-	_check(fihi > 250 and fihi < 550, "the Fihi bites about half as often as the others (%d of 2000)" % fihi)
+		var got := str(Trip.pick("lake", false, r_fihi, "Flatland").id)
+		fihi += 1 if got == "fihi" else 0
+		karkoi += 1 if got == "karkoi" else 0
+	# Compared with the Karkoi (bite 1), since more fish share Lukewarm Lake now (issue #484).
+	_check(karkoi > 0 and float(fihi) / karkoi > 0.3 and float(fihi) / karkoi < 0.75, "the Fihi bites about half as often as the others (%d to the Karkoi's %d)" % [fihi, karkoi])
 	_check(Travel.fishing("Bahyum").is_empty() and not Travel.fishing("Tolerideme").is_empty(), "Bahyum has nowhere to fish; Tolerideme does")
 	# Hash variants (issue #48): night only, from a real fish, bigger and harder.
 	var hashes := 0

@@ -28,7 +28,7 @@ func _init() -> void:
 	_check(Skills.forecast_days(save) == 0 and Skills.forecast(save, "Sanbi").is_empty(), "no Fish sense: no weather ahead")
 	# How often Hash fish bite at a place (issue #254) needs any Fish sense.
 	_check(Skills.hash_sense(save, "Sanbi") == -1, "no Fish sense, no Hash sense")
-	_check(Skills.spend(save, "sense") and Skills.sensed(save) == ["karkoi"], "a Fish sense point: a sense for the first fish")
+	_check(Skills.spend(save, "sense") and Skills.sensed(save) == ["karkoi", "bagnazu", "magatum"], "a Fish sense point: a sense for the first three fish (issue #484)")
 	_check(Skills.forecast_days(save) == 1, "a Fish sense point: the weather one day ahead (issue #147)")
 	var ahead := Skills.forecast(save, "Sanbi")
 	var today := int(save.play.get("day", 1))
@@ -46,7 +46,7 @@ func _init() -> void:
 	_check(ids.has("fihi") and ids.has("hash_fihi") and ids.has("karkoi"), "at Lukewarm Lake by night: the Fihi, its Hash and Karkoi")
 	_check(not lake.day.map(func(f): return str(f.id)).has("hash_fihi"), "no Hash fish by day")
 	_check(Skills.sense_at(save, "Sundeath").day.is_empty(), "nothing to sense where there's no water")
-	_check(Skills.describe(FishCatalog.entry("fihi")).contains("Flatland") and Skills.describe(FishCatalog.entry("magatum")).contains("by day"), "the Journal's line says where and when")
+	_check(Skills.describe(FishCatalog.entry("fihi")).contains("Lukewarm Lake") and Skills.describe(FishCatalog.entry("sabala")).contains("Sanbi") and Skills.describe(FishCatalog.entry("magatum")).contains("by day"), "the Journal's line says where and when")
 
 	# The Sinoi screen's words take their numbers from skills.json.
 	var cfg: Dictionary = Skills.config().get("skills", {})

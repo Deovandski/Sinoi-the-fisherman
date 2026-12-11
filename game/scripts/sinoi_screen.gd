@@ -1,7 +1,7 @@
 extends Control
 ## Sinoi (issue #82): his level, XP and skills. Each level gives a skill
 ## point: Energy (+1 bar), Bartering (better market prices and loan rates)
-## or Fish sense (where and when one more fish bites). Opened from the Play
+## or Fish sense (where and when more fish bite). Opened from the Play
 ## map's bottom bar, where the Journal is too (issue #401).
 
 var _save: Dictionary
@@ -75,7 +75,8 @@ func _build() -> void:
 	var names := []
 	for id in sensed:
 		names.append(tr(str(FishCatalog.entry(str(id)).get("name", id))))
-	var sense_text := tr("A sense for where and when one more fish bites, and the weather one more day ahead, a point.")
+	var per_point := Skills.sense_per_point()
+	var sense_text := tr_n("A sense for where and when %d more fish bites, and the weather one more day ahead, a point.", "A sense for where and when %d more fish bite, and the weather one more day ahead, a point.", per_point) % per_point
 	if not names.is_empty():
 		sense_text += " " + tr("Known: %s.") % ", ".join(names)
 	var days := Skills.forecast_days(_save)

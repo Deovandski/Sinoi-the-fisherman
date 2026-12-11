@@ -81,14 +81,15 @@ static func begin_game(save: Dictionary) -> void:
 
 
 ## Fish that bite in `kind` water at that time of day, at `place` (fish
-## with a 'places' list bite only there, like the Fihi at Lukewarm Lake).
-static func pool(kind: String, night: bool, place := "") -> Array:
+## with a 'places' list bite only there; fish with a 'habitat' only on their
+## World Lore waters, like the Fihi on Lukewarm Lake: FishCatalog.lives_at()).
+## `water` is the sea zone he sailed to, if any.
+static func pool(kind: String, night: bool, place := "", water := "") -> Array:
 	var out := []
 	for f in FishCatalog.entries():
 		var times: Array = f.get("times", ["day", "night"])
-		var places: Array = f.get("places", [])
 		if (f.get("waters", []) as Array).has(kind) and times.has("night" if night else "day") \
-				and (places.is_empty() or places.has(place)):
+				and FishCatalog.lives_at(f, place, kind, water):
 			out.append(f)
 	return out
 
@@ -103,11 +104,11 @@ static func pool(kind: String, night: bool, place := "") -> Array:
 ## `water` is the ocean zone he sailed to (issue #432): its Hash band, The Deep
 ## and its leaning fish change who bites.
 static func pick(kind: String, night: bool, rng: RandomNumberGenerator, place := "", weather := "", season := "", rarity := 0.0, allowed := Callable(), water := "") -> Dictionary:
-	var fish := pool(kind, night, place)
+	var fish := pool(kind, night, place, water)
 	if weather != "" or season != "":
 		fish = fish.filter(func(f): return (weather == "" or Weather.bite(weather, f) > 0.0) and Seasons.bite(season, f) > 0.0)
 	if fish.is_empty():
-		fish = pool(kind, night, place)
+		fish = pool(kind, night, place, water)
 	if fish.is_empty():
 		fish = FishCatalog.entries()
 	if allowed.is_valid():
@@ -126,7 +127,7 @@ static func pick(kind: String, night: bool, rng: RandomNumberGenerator, place :=
 		weights.append(w)
 		total += w
 	if total <= 0.0:   # nothing bites here (no Hash fish in Fost Run): any other fish of the water
-		var plain := pool(kind, night, place).filter(func(f): return not f.has("hash_of"))
+		var plain := pool(kind, night, place, water).filter(func(f): return not f.has("hash_of"))
 		return plain[rng.randi() % plain.size()] if not plain.is_empty() else fish[-1]
 	var roll := rng.randf() * total
 	for i in fish.size():

@@ -47,6 +47,10 @@ msgstr "バガリサの群れ"
 msgid "A bandit camp, left behind"
 msgstr "置き去りの山賊の野営地"
 
+#. data/fish.json: medgarupa.description
+msgid "A bear of a grouper. Slide out of its reef cave, reel against its pull, then shake out of its hug."
+msgstr "熊のようなハタ。礁の洞穴から滑り出し、吸い込みに逆らって巻き、抱きつきから振りほどけ。"
+
 #, c-format
 msgid "A bed for the night in %s. Energy now: %d of %d."
 msgstr "%s で一晩のベッド。今の体力：%d / %d。"
@@ -56,6 +60,10 @@ msgstr "良いバックパックほどタブが多く、どのタブも同じ大
 
 msgid "A big Forway loan and a shark loan in every region, with an empty purse."
 msgstr "フォーウェイの大きな借金と、全地域に高利貸しの借金。財布は空っぽ。"
+
+#. data/fish.json: selazara.description
+msgid "A big-eyed seal that slips out of its skin. Keep up with it, then hold on with two fingers."
+msgstr "皮を脱ぎ捨てる大きな目のアザラシ。ついて行き、2本の指で押さえろ。"
 
 msgid "A bite out of your fish!"
 msgstr "魚をかじられた！"
@@ -81,6 +89,10 @@ msgstr "船内の寝台（無料）"
 msgid "A caravan of travelling merchants has a big campfire going. They wave Sinoi over: there's stew, songs and room by the fire."
 msgstr "旅の商人の隊商が大きなたき火を焚いている。シノイを手招きする：シチューに歌、火のそばに場所もある。"
 
+#. data/fish.json: nutaranha.description
+msgid "A deep-sea web spinner. Hook it through its spinning web, then steer the lure down to it."
+msgstr "深海で網を張る魚。回る網に針を通し、ルアーを下ろして近づけ。"
+
 #. data/fish.json: ptaina.description
 msgid "A deep-water drum that stuns what it hunts. Shake through its hum, keep to its depth while your sense of direction swims, then reel it in."
 msgstr "獲物を気絶させる深海のニベ。うなりを耐え、方向感覚が揺らぐ中でその深さを保ち、そして巻き上げろ。"
@@ -100,6 +112,10 @@ msgstr "フォーウェイの巡回"
 msgid "A friendly Egua trots up and carries Sinoi's pack for a while."
 msgstr "人なつこいエグアが駆け寄ってきて、しばらくシノイの荷物を運んでくれる。"
 
+#. data/fish.json: botoruka.description
+msgid "A frilly pink river dolphin that shows you what you want to see. Keep to its true colour, its wake and its depth."
+msgstr "見たいものを見せる、ひだのあるピンクの川イルカ。本当の色、航跡、深さを守れ。"
+
 #. data/road_events.json: giant_sanbi.title (an event on the road; kid friendly, plain words)
 msgid "A giant Sanbi"
 msgstr "巨大なサンビ"
@@ -108,9 +124,21 @@ msgstr "巨大なサンビ"
 msgid "A giant Sanbi rises next to the boat and stares right at Sinoi."
 msgstr "巨大なサンビが舟のそばに浮かび上がり、シノイをじっと見つめる。"
 
+#. data/fish.json: serrame.description
+msgid "A gliding sawfish that burns out. Ride its swell, chase its wake, then reel it in."
+msgstr "滑空して力尽きるノコギリエイ。うねりに乗り、航跡を追い、巻き上げろ。"
+
 #. data/junk.json: junk_gold_ring.lore (a line about it)
 msgid "A gold ring someone lost to the water."
 msgstr "誰かが水に落とした金の指輪。"
+
+#. data/fish.json: tainhamu.description
+msgid "A greedy dock mullet. Keep up with it, then shake loose whatever it swallowed."
+msgstr "食い意地の張った波止場のボラ。ついて行き、飲み込んだものを振り出せ。"
+
+#. data/fish.json: medgarupa.lore
+msgid "A grouper the size of a bear sits in its reef cave and opens its mouth, and the water just goes in. Divers too."
+msgstr "熊ほどのハタが礁の洞穴で口を開けると、水がそのまま吸い込まれる。ダイバーもだ。"
 
 msgid "A Hash fish counts as half: not every Cruro wants to eat one. Fish he gives go in your backpack."
 msgstr "ハッシュの魚は半分扱い：クルロがみんな食べたがるわけじゃない。もらった魚はバックパックに入る。"
@@ -118,6 +146,10 @@ msgstr "ハッシュの魚は半分扱い：クルロがみんな食べたがる
 #. data/fish.json: bagnazu.description
 msgid "A heavy bottom-feeder. Reel it up, then keep up as it wanders."
 msgstr "重たい底魚。巻き上げたら、うろつく動きについていけ。"
+
+#. data/fish.json: bozumola.description
+msgid "A heavy-souled sunfish. Steer the lure down to it, shake through its ink, then reel up the weight."
+msgstr "魂の重いマンボウ。ルアーを下ろして近づき、墨の中で振りほどき、その重みを巻き上げろ。"
 
 #. data/road_events.json: bagarisa_herd.text (an event on the road; kid friendly, plain words)
 msgid "A herd of Bagarisa blocks the road. They smell terrible and don't want to move."
@@ -142,13 +174,33 @@ msgstr "魚の大群が船のそばを流れていく。シノイは竿をつか
 msgid "A Husband Out of This World"
 msgstr "A Husband Out of This World"
 
+#. data/fish.json: samiena.description
+msgid "A laughing scavenger shark. Spear it as it circles, then reel it in."
+msgstr "笑う腐肉喰いのサメ。旋回するところに銛を打ち、巻き上げろ。"
+
 #. data/fish.json: karkoi.description
 msgid "A lazy pond fish. It drifts about and gives up quickly."
 msgstr "のんびりした池の魚。ふらふら漂って、すぐあきらめる。"
 
+#. data/fish.json: trutawa.description
+msgid "A leaping mountain trout. Ride the current with it, up and down, as it leaps and glides."
+msgstr "跳ねる山のマス。跳んで滑空するのに合わせ、流れに乗って上下しろ。"
+
 #. data/junk.json: junk_rubbery_vine.lore (a line about it)
 msgid "A length of the Wood People's rubbery vine. Good as rope."
 msgstr "ウッドピープルのゴムのようなつる。ロープになる。"
+
+#. data/fish.json: tobilula.description
+msgid "A little flying fish. Keep it inside the wave as it skims and dives."
+msgstr "小さなトビウオ。水面をかすめては潜る間、波の中にとどめろ。"
+
+#. data/fish.json: hotasol.description
+msgid "A little panfish that glows. Kick the lure through the rings in its colour; when it flashes, the colour changes."
+msgstr "光る小さな淡水魚。同じ色の輪にルアーを蹴り通せ。光ると色が変わる。"
+
+#. data/fish.json: kasabodi.description
+msgid "A little thief of the rocks. Keep the crabs off your catch while it fights."
+msgstr "岩場の小さな泥棒。暴れている間、カニを獲物に近づけるな。"
 
 #. data/junk.json: junk_gold_nugget.lore (a line about it)
 msgid "A lump of gold, washed into the water from who knows where."
@@ -265,6 +317,10 @@ msgstr "リールは、かかった魚に先手を取らせてくれる。下へ
 msgid "A ring set with a pearl, lost to the water."
 msgstr "真珠をはめた指輪。水に落ちていた。"
 
+#. data/fish.json: ormorea.description
+msgid "A rock eel that coils into a ring. Drop through its coils, then reel against its locked bite."
+msgstr "輪になって丸まる岩ウナギ。とぐろの間を落ち、離さない噛みつきに逆らって巻け。"
+
 #. data/gear.json: camp_bedroll.about
 msgid "A rolled blanket and a fost stone to see by. Better than the bare ground."
 msgstr "丸めた毛布と、明かり用のフォストストーン。地べたよりはまし。"
@@ -304,8 +360,10 @@ msgstr "砂嵐で道が見えない。シノイには何も見えない。"
 msgid "A sense for trouble on the road: first how much is waiting, then what it is, then how to slip past it."
 msgstr "道中のトラブルを感じ取る力：まずどれだけ待っているか、次にそれが何か、そしてすり抜け方。"
 
-msgid "A sense for where and when one more fish bites, and the weather one more day ahead, a point."
-msgstr "1ポイントごとに、もう1種の魚がどこでいつかかるかの勘と、1日先の天気がわかる。"
+#, c-format
+msgid "A sense for where and when %d more fish bites, and the weather one more day ahead, a point."
+msgid_plural "A sense for where and when %d more fish bite, and the weather one more day ahead, a point."
+msgstr[0] "1ポイントごとに、さらに %d 種の魚がいつどこで食いつくかと、1日先の天気がわかる。"
 
 msgid "A shark loan is long overdue and the danger is high: each night the sharks may threaten Itanema."
 msgstr "高利貸しの借金がとっくに期限切れで、危険度は高い。毎晩、高利貸しがイタネマを脅すかもしれない。"
@@ -319,6 +377,10 @@ msgstr "キラキラの一匹！見た目のために高く払う市場もある
 #. data/fish.json: dock_sanbi.description
 msgid "A small, plain offshoot of the Sanbi that lives off the docks: the same big lips and eyes, half the fight, and hardly worth selling."
 msgstr "桟橋のそばに棲む、小さくて地味なサンビの仲間：同じ大きな唇と目、引きは半分、売ってもほとんどお金にならない。"
+
+#. data/fish.json: tarukapa.description
+msgid "A snapping turtle of the fords. Reel against its grip, then get it across the current."
+msgstr "浅瀬のカミツキガメ。つかむ力に逆らって巻き、流れを渡らせろ。"
 
 msgid "A stable: Eguas at the usual price. Keeping one costs a pearl a night."
 msgstr "厩舎：エグアはいつもの値段。飼うには一晩 1 パールかかる。"
@@ -342,6 +404,10 @@ msgstr "わらのベッドとパン。"
 msgid "A stray Egua"
 msgstr "はぐれエグア"
 
+#. data/fish.json: piraspa.description
+msgid "A striped swarm fish. It bolts down the river: dodge the rocks and logs."
+msgstr "縞模様の群れの魚。川を一気に下る。岩と丸太をよけろ。"
+
 #. data/road_events.json: sundeath_patrol.title (an event on the road; kid friendly, plain words)
 msgid "A Sundeath patrol"
 msgstr "サンデスの巡回"
@@ -361,6 +427,14 @@ msgstr "ウォーキングスキンの群れがバヒュムから漂い出て、
 msgid "A tamed Egua was tied behind the cart. It's Sinoi's now!"
 msgstr "荷車の後ろに、なついたエグアがつながれていた。もうシノイのものだ！"
 
+#. data/fish.json: ambiru.description
+msgid "A three-tailed weather fish. Ride the storm swell with it."
+msgstr "3本の尾を持つ天気の魚。一緒に嵐のうねりに乗れ。"
+
+#. data/fish.json: galokamp.description
+msgid "A tiny reef fish with a big temper. It darts from coral to coral: slide it to the hook."
+msgstr "気性の荒い小さな礁の魚。サンゴからサンゴへ飛び回る。釣り針まで滑らせろ。"
+
 #. data/junk.json: junk_rakuja_vine.lore (a line about it)
 msgid "A torn strand of the vine that only grows where it's cold."
 msgstr "寒いところにしか育たないつるの、ちぎれた一本。"
@@ -369,6 +443,14 @@ msgstr "寒いところにしか育たないつるの、ちぎれた一本。"
 msgid "A trip costs %s; you have %s."
 msgstr "釣りの旅は %s かかる。所持金は %s。"
 
+#. data/fish.json: seijau.description
+msgid "A tusked cod of the cold south. Jig it up, then keep the ice off the line."
+msgstr "寒い南の牙のあるタラ。しゃくって引き上げ、糸から氷を払え。"
+
+#. data/fish.json: dugoshi.description
+msgid "A tusked sea cow. Reel it out of the meadow, shake it loose from the seabed, then follow its wake."
+msgstr "牙のある海牛。藻場から巻き出し、海底から振りほどき、航跡を追え。"
+
 #. data/road_events.json: village_festival.title (an event on the road; kid friendly, plain words)
 msgid "A village festival"
 msgstr "村のお祭り"
@@ -376,6 +458,14 @@ msgstr "村のお祭り"
 #. data/road_events.json: village_festival.text (an event on the road; kid friendly, plain words)
 msgid "A village throws a party: free food, loud music and lots of dancing."
 msgstr "村がお祭りをしている：食べ物はただ、音楽はにぎやか、踊りもいっぱい。"
+
+#. data/fish.json: topiela.description
+msgid "A walking mudfish. Hop it across the currents to the bank."
+msgstr "歩く泥の魚。流れを跳び越えて岸まで運べ。"
+
+#. data/fish.json: nykuma.description
+msgid "A water horse with a sticky mane. Untangle the line from its mane before it drags the lure down."
+msgstr "たてがみがねばつく水の馬。ルアーを引きずり込まれる前に、たてがみから糸をほどけ。"
 
 #. data/fight_modes.json: leap_hold.hint
 msgid "A wave of current flows in. Hold anywhere to swim up, let go to sink: keep the fish inside the wave."
@@ -401,6 +491,10 @@ msgstr "ウィンガが、フォーウェイの黒い封印つきの青い封筒
 #. data/road_events.json: wozen_pack.title (an event on the road; kid friendly, plain words)
 msgid "A Wozen pack"
 msgstr "ウォゼンの群れ"
+
+#. data/fish.json: lyngame.description
+msgid "A young island turtle (the big ones are left alone). Keep to its depth, reel it up, then hold it with two fingers."
+msgstr "若い島ガメ（大きいものには手を出さない）。深さを保ち、巻き上げ、2本の指で押さえろ。"
 
 #. data/calendar.json: era (After Ganyrami)
 msgid "A.G."
@@ -477,6 +571,10 @@ msgstr "次のハートまであと少し。ここであと何回か売ろう。
 msgid "Also called: %s"
 msgstr "別名：%s"
 
+#. data/fish.json: ambiru.name
+msgid "Ambiru"
+msgstr "アンビル"
+
 msgid "Amethyst"
 msgstr "アメジスト"
 
@@ -500,6 +598,10 @@ msgstr "アメジストのリール"
 msgid "An active, touch-first pixel-art fishing game set in the world of #HusbandOutWorld."
 msgstr "#HusbandOutWorld の世界を舞台にした、アクティブでタッチ操作重視のドット絵釣りゲーム。"
 
+#. data/fish.json: luchuka.description
+msgid "An ambush hunter of the reeds. Cut it out of the weeds, then reel it in."
+msgstr "葦に潜む待ち伏せの狩人。水草から切り出し、巻き上げろ。"
+
 #, c-format
 msgid "An answer should fly back in about %d day."
 msgid_plural "An answer should fly back in about %d days."
@@ -514,6 +616,10 @@ msgstr "護衛つき。街道の宿屋は半額。"
 #. data/road_events.json: bandit_leftovers.text (an event on the road; kid friendly, plain words)
 msgid "An overturned cart, a cold fire, sacks torn open: bandits left in a hurry. Something big shifts behind the cart. It could be a trap."
 msgstr "ひっくり返った荷車、冷えたたき火、破れた袋：山賊が慌てて逃げたあとだ。荷車の後ろで何か大きなものが動く。罠かもしれない。"
+
+#. data/fish.json: zanfuku.description
+msgid "An owl-eyed night fish. Jig it up through the ice, then keep up as it glides away."
+msgstr "フクロウの目の夜の魚。氷の下からしゃくり上げ、滑って逃げるのについて行け。"
 
 msgid "Any sale here now fills the next heart."
 msgstr "ここで何か売れば、次のハートが満ちる。"
@@ -573,6 +679,10 @@ msgstr "素材：すべてのアート"
 msgid "At %s"
 msgstr "現在地：%s"
 
+#. data/fish.json: hotasol.lore
+msgid "At dusk the shallows of Freeish Bay light up with little yellow sparks: Hotasols looking for a date. Every predator follows the glow."
+msgstr "夕暮れ、フリーイッシュ湾の浅瀬に小さな黄色い火花が灯る。ホタソルの恋人探しだ。捕食者はみな光を追う。"
+
 msgid "At Freeish, three days before the festival starts there."
 msgstr "フリーイッシュにいて、そこで祭りが始まる三日前。"
 
@@ -582,6 +692,10 @@ msgstr "1秒あたり最大%dフレーム。バッテリーを節約し、見た
 
 msgid "at night"
 msgstr "夜"
+
+#. data/fish.json: nykuma.lore
+msgid "At night a gray horse stands in the shallows of the mountain lakes. Don't touch it. Its mane is sticky."
+msgstr "夜、山の湖の浅瀬に灰色の馬が立っている。触るな。たてがみがねばつく。"
 
 #, c-format
 msgid "At the tavern, Sinoi overhears merchants heading to %s. They have room on their wagon, and they'd take him along for free."
@@ -640,6 +754,14 @@ msgstr "バックパック"
 #. data/waters.json: S9.name
 msgid "Badwater"
 msgstr "バッドウォーター"
+
+#. data/fish.json: samiena.region
+msgid "Badwater and Eastreach"
+msgstr "バッドウォーターとイーストリーチ"
+
+#. data/fish.json: samiena.lore
+msgid "Badwater is where the Hash things die. The Samiena eats them, and doesn't get sick. At night it giggles under the hull."
+msgstr "バッドウォーターはハッシュの生き物が死ぬ場所。サミエナはそれを食べ、病気にならない。夜は船底でくすくす笑う。"
 
 #, c-format
 msgid "Bag %d/%d"
@@ -729,6 +851,14 @@ msgstr "ブロックト・ロード・イン"
 msgid "Blood"
 msgstr "ブラッド"
 
+#. data/fish.json: zanfuku.region
+msgid "Blood Lakes and Sweetlake"
+msgstr "ブラッド湖群とスイートレイク"
+
+#. data/fish.json: nykuma.region
+msgid "Blood Lakes and the Tolerideme Sea"
+msgstr "ブラッド湖群とトレリデメ海"
+
 #. data/inns.json: names.Flatland.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Boiling Ramen Inn"
 msgstr "ボイリング・ラーメン・イン"
@@ -761,9 +891,17 @@ msgstr "両方のマス！"
 msgid "Both Tusks Hotel"
 msgstr "ボース・タスクス・ホテル"
 
+#. data/fish.json: botoruka.name
+msgid "Botoruka"
+msgstr "ボトルカ"
+
 #. data/achievements.json: bounty_paid.name
 msgid "Bounty Paid"
 msgstr "懸賞金受け取り"
+
+#. data/fish.json: bozumola.name
+msgid "Bozumola"
+msgstr "ボズモラ"
 
 msgid "Break"
 msgstr "切れた"
@@ -1095,6 +1233,18 @@ msgstr "クルロの狩人"
 msgid "Cruro hunters block the path and grunt at Sinoi's backpack."
 msgstr "クルロの狩人が道をふさぎ、シノイのバックパックに向かってうなる。"
 
+#. data/fish.json: piraspa.region
+msgid "Cruro Swamps and Forkwaters"
+msgstr "クルロ沼とフォークウォーターズ"
+
+#. data/fish.json: topiela.region
+msgid "Cruro Swamps and the banks of Lukewarm Lake"
+msgstr "クルロ沼とルークウォーム湖の岸"
+
+#. data/fish.json: piratu.region
+msgid "Cruro Swamps and the Shared Delta"
+msgstr "クルロ沼とシェアード・デルタ"
+
 msgid "Cruros can't talk, but this one writes. Today's trades, from his journal:"
 msgstr "クルロは話せないが、この一匹は字が書ける。今日の取引は彼の帳面から："
 
@@ -1398,9 +1548,17 @@ msgstr "深い海、三角州の近く"
 msgid "Deltacross"
 msgstr "デルタクロス"
 
+#. data/fish.json: galokamp.lore
+msgid "Deltacross has fish fights. Two Galokamps go in a bowl, the combs go up, and the whole tavern throws Pearls on the table."
+msgstr "デルタクロスには魚の喧嘩がある。ガロカンプを2匹鉢に入れるとトサカが立ち、酒場中がパールをテーブルに投げる。"
+
 #. data/waters.json: S4.name
 msgid "Deltamouth"
 msgstr "デルタマウス"
+
+#. data/fish.json: galokamp.region
+msgid "Deltamouth and Sanbi Bay"
+msgstr "デルタマウスとサンビ湾"
 
 msgid "Demo"
 msgstr "デモ"
@@ -1467,6 +1625,10 @@ msgstr "完成！"
 #, c-format
 msgid "Done: %d fights in %d s."
 msgstr "完了：%d 回の勝負、%d 秒。"
+
+#. data/fish.json: nutaranha.lore
+msgid "Down in the Deep, where there's no light, something spins sticky webs and waits. Haul one up and the whole boat gets slimed."
+msgstr "光の届かない深海で、何かが粘る網を張って待っている。1匹引き上げれば、船中がぬるぬるだ。"
 
 #. data/sinoi_lines.json: Sinoi mumbles (strain). It means: Don't you dare... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Do’n’yo’DAR’…"
@@ -1535,6 +1697,10 @@ msgstr[0] "期限まであと %d 日。"
 
 msgid "Due today."
 msgstr "今日が期限。"
+
+#. data/fish.json: dugoshi.name
+msgid "Dugoshi"
+msgstr "ドゥゴシ"
 
 msgid "During the festival a White Roundie is always on the shore there, eats more fish, and pays you back more often."
 msgstr "祭りの間、そこの岸にはいつもホワイトラウンディーがいて、魚をたくさん食べ、お返しもよくくれる。"
@@ -1609,6 +1775,10 @@ msgstr "体力"
 msgid "Every catch is worth 20% more."
 msgstr "どの釣果も 20% 高く売れる。"
 
+#. data/fish.json: botoruka.lore
+msgid "Every Deltacross party has a story about a charming stranger who left before dawn. The locals blame the Botoruka."
+msgstr "デルタクロスの宴には必ず、夜明け前に去った魅力的なよそ者の話がある。地元の人はボトルカのせいにする。"
+
 #. data/achievements.json: every_fin.name
 msgid "Every Fin"
 msgstr "全ヒレ制覇"
@@ -1632,6 +1802,10 @@ msgstr "ここでシノイが魚を1パール売るごとに %s の商人と仲�
 #. data/achievements.json: every_port.name
 msgid "Every Port"
 msgstr "全港制覇"
+
+#. data/fish.json: piratu.lore
+msgid "Every twenty minutes, all over the Cruro swamps: hrrrk. That's the Piratu coming up for air. Bring a saw."
+msgstr "20分ごとに、クルロ沼じゅうで「ゴホッ」。ピラトゥが息継ぎに上がってきた音だ。のこぎりを持っていけ。"
 
 #. data/junk.json: junk_empty_nari_gel_vial.lore (a line about it)
 msgid "Everyone buys nari gels, so their empty vials end up everywhere, the water included."
@@ -1832,6 +2006,18 @@ msgstr "フォグド・ウィンドウ・ホテル"
 msgid "Fogwater"
 msgstr "フォグウォーター"
 
+#. data/fish.json: lyngame.region
+msgid "Fogwater and Aldemeri Reach"
+msgstr "フォグウォーターとアルデメリ・リーチ"
+
+#. data/fish.json: selazara.region
+msgid "Fogwater and the Whiteland Sea"
+msgstr "フォグウォーターとホワイトランド海"
+
+#. data/fish.json: lyngame.lore
+msgid "Fogwater sailors never cook on an island they didn't see yesterday. Light a fire on a Lyngame and it dives."
+msgstr "フォグウォーターの船乗りは、昨日なかった島で料理をしない。リンガメの上で火をたくと潜ってしまう。"
+
 msgid "Follow the ball"
 msgstr "ボールを追って"
 
@@ -1844,6 +2030,11 @@ msgstr "航跡を追え"
 #. data/inns.json: names.Freeish.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "FoodShare Inn"
 msgstr "フードシェア・イン"
+
+#. data/fish.json: luchuka.region
+#. data/fish.json: tarukapa.region
+msgid "Forkwaters and Freeish Bay"
+msgstr "フォークウォーターズとフリーイッシュ湾"
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Forrday"
@@ -1949,6 +2140,10 @@ msgstr "フリーデイ"
 msgid "Freeish"
 msgstr "フリーイッシュ"
 
+#. data/fish.json: hotasol.region
+msgid "Freeish Bay, Forkwaters and Lukewarm Lake"
+msgstr "フリーイッシュ湾、フォークウォーターズとルークウォーム湖"
+
 #. data/road_events.json: omens.tracks (a sign or a rumour on the road)
 msgid "Fresh tracks cross the road. Something big came this way."
 msgstr "新しい足跡が道を横切っている。何か大きなものがここを通った。"
@@ -1994,6 +2189,10 @@ msgstr[0] "体力を %d 本得た。"
 msgid "Gained %d XP."
 msgstr "XP を %d 得た。"
 
+#. data/fish.json: galokamp.name
+msgid "Galokamp"
+msgstr "ガロカンプ"
+
 msgid "Game over"
 msgstr "ゲームオーバー"
 
@@ -2012,9 +2211,14 @@ msgstr "ガンデイ"
 msgid "Ganyrami"
 msgstr "ガニラミ"
 
+#. data/fish.json: kasabodi.region
 #. data/waters.json: S5.name
 msgid "Ganyrami Bay"
 msgstr "ガニラミ湾"
+
+#. data/fish.json: dugoshi.region
+msgid "Ganyrami Bay and Midwater"
+msgstr "ガニラミ湾とミッドウォーター"
 
 #. data/land_games.json: sneak_across.hint (how to play it)
 msgid "Get across without being caught. Tap to step forward a row, swipe left or right to sidestep, swipe down to step back. Don't wait too long: the danger closes in."
@@ -2438,6 +2642,10 @@ msgstr "%s の自宅"
 msgid "Hooked!"
 msgstr "かかった！"
 
+#. data/fish.json: hotasol.name
+msgid "Hotasol"
+msgstr "ホタソル"
+
 msgid "Hurry"
 msgstr "急ぐ"
 
@@ -2455,6 +2663,10 @@ msgstr "男が約束を守れば、%sからどのフォーウェイ大使館で�
 #. data/fish.json: hash_fihi.lore
 msgid "If the Fihi of Lukewarm Lake eat people, the Hash ones eat boats. A bounty for the bold."
 msgstr "ルークウォーム湖のフィヒが人を食うなら、ハッシュのほうは船を食う。勇者への懸賞だ。"
+
+#. data/fish.json: rusiara.lore
+msgid "If you hear a woman singing over Sweetlake at dusk, it isn't a woman. Keep walking."
+msgstr "夕暮れのスイートレイクで女の歌声が聞こえたら、それは女じゃない。歩き続けろ。"
 
 msgid "Illustrator WIP"
 msgstr "イラストレーター制作中"
@@ -2515,6 +2727,10 @@ msgstr "そこには入らない"
 msgid "It dove!"
 msgstr "潜った！"
 
+#. data/fish.json: tarukapa.lore
+msgid "It drags drinking Eguas under at the fords, until you bow. It bows back, spills the water from its dish, and goes weak."
+msgstr "浅瀬で水を飲むエグアを引きずり込む。お辞儀をするまでは。お辞儀を返すと皿の水がこぼれ、力が抜ける。"
+
 msgid "It got away"
 msgstr "逃げられた"
 
@@ -2532,6 +2748,30 @@ msgstr "魚をごくりと飲み込み、うれしそうに喉を鳴らす。"
 #, c-format
 msgid "It gulps the fish down, then nudges something across the sand to you: %s!"
 msgstr "魚をごくりと飲み込み、砂の上で何かを押してよこした：%s！"
+
+#. data/fish.json: trutawa.lore
+msgid "It leaps out of the cold lakes on wing-like fins to snatch insects mid-air. Fost Run's shiny ones fetch more."
+msgstr "翼のようなヒレで冷たい湖から跳び出し、空中で虫を捕る。フォスト・ランの光るものは高く売れる。"
+
+#. data/fish.json: luchuka.lore
+msgid "It lies in the reeds like a log with teeth. Freeish grandmothers say it grants a wish if you let it go. It doesn't. It bites."
+msgstr "葦の中に歯の生えた丸太のように横たわる。フリーイッシュの祖母たちは、逃がせば願いを叶えると言う。叶えない。噛む。"
+
+#. data/fish.json: ormorea.lore
+msgid "It lives in the rocks under Forway's lighthouse. Once it bites, it can't be pried off."
+msgstr "フォーウェイの灯台下の岩に棲む。一度噛みつけば、こじ開けられない。"
+
+#. data/fish.json: rusiara.description
+msgid "It sings its prey to the water. Follow its wake, then keep its song."
+msgstr "歌で獲物を水辺へ誘う。航跡を追い、その歌に合わせろ。"
+
+#. data/fish.json: serrame.lore
+msgid "It spreads its wing-fins, launches out of the water and races your ship, saw first, until it tires and flops back."
+msgstr "翼のヒレを広げて水から飛び出し、のこぎりを先に船と競争する。疲れるとばしゃりと落ちる。"
+
+#. data/fish.json: tainhamu.lore
+msgid "It stuffs its cheek pouch until it's twice its size. Sanbi's dock kids cut them open and find lost rings and Pearls."
+msgstr "頬袋を体の2倍まで詰め込む。サンビの波止場の子供たちは腹を開けて、なくした指輪やパールを見つける。"
 
 msgid "It swam off"
 msgstr "泳いで行った"
@@ -2617,6 +2857,10 @@ msgstr "眺めるだけ"
 #. data/fish.json: karkoi.name
 msgid "Karkoi"
 msgstr "カルコイ"
+
+#. data/fish.json: kasabodi.name
+msgid "Kasabodi"
+msgstr "カサボディ"
 
 msgid "Keep"
 msgstr "残す"
@@ -2722,6 +2966,10 @@ msgstr "護衛に任せる"
 #, c-format
 msgid "Left behind: %s"
 msgstr "置いていく：%s"
+
+#. data/fish.json: topiela.lore
+msgid "Left your catch on the bank overnight? Gone. A Topiela crawled out of the swamp on its fin-legs and sank back into the mud."
+msgstr "獲物を岸に置いたまま寝た？消えた。トピエラがヒレの脚で沼から這い出て、泥の中へ戻ったのだ。"
 
 #, c-format
 msgid "Legendary %s"
@@ -2865,6 +3113,10 @@ msgstr "%sを失った。"
 msgid "low"
 msgstr "低"
 
+#. data/fish.json: luchuka.name
+msgid "Luchuka"
+msgstr "ルチュカ"
+
 #. data/achievements.json: lukewarm_catch.name
 msgid "Lukewarm Catch"
 msgstr "ぬるい釣果"
@@ -2879,6 +3131,10 @@ msgstr "ルークウォーム湖"
 #. data/fish.json: bagnazu.lore
 msgid "Lurks in Sanbi's swamps, where Cruros harvest the very pearls in your pocket. Mind the Crocus."
 msgstr "サンビの沼に潜む。そこではクルロが、君のポケットのパールそのものを採っている。クロッカスに気をつけて。"
+
+#. data/fish.json: lyngame.name
+msgid "Lyngame"
+msgstr "リンガメ"
 
 msgid "Made it!"
 msgstr "やった！"
@@ -2923,6 +3179,10 @@ msgstr "う’で’が’…"
 #. data/sinoi_lines.json: Sinoi mumbles (wait). It means: My back aches. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ma’back’ache’"
 msgstr "こ’し’が’い’て’ぇ’"
+
+#. data/fish.json: medgarupa.name
+msgid "Medgarupa"
+msgstr "メドガルパ"
 
 #. data/gear.json: weights.medium.name
 msgid "Medium"
@@ -2974,6 +3234,14 @@ msgstr "ここの商人はときどきただ乗りを誘ってくれる。"
 #. data/waters.json: S3.name
 msgid "Midwater"
 msgstr "ミッドウォーター"
+
+#. data/fish.json: serrame.region
+msgid "Midwater and Eastreach"
+msgstr "ミッドウォーターとイーストリーチ"
+
+#. data/fish.json: ormorea.region
+msgid "Midwater and Otherside Strait"
+msgstr "ミッドウォーターとアザーサイド海峡"
 
 msgid "Miss"
 msgstr "ミス"
@@ -3125,6 +3393,10 @@ msgstr "新しいバージョンがあります：タップで更新"
 #. data/waters.json: S10.name
 msgid "Newland Crossing"
 msgstr "ニューランド・クロッシング"
+
+#. data/fish.json: tobilula.region
+msgid "Newland Crossing, Aldemeri Reach and Eastreach"
+msgstr "ニューランド・クロッシング、アルデメリ・リーチとイーストリーチ"
 
 msgid "Next"
 msgstr "次へ"
@@ -3321,12 +3593,24 @@ msgstr "\n%d 連続が途切れた"
 msgid "\nStrong finish! Head start +%d%%"
 msgstr "\n見事なフィニッシュ！先行 +%d%%"
 
+#. data/fish.json: nutaranha.name
+msgid "Nutaranha"
+msgstr "ヌタランニャ"
+
+#. data/fish.json: nykuma.name
+msgid "Nykuma"
+msgstr "ニュクマ"
+
 msgid "Ocean"
 msgstr "海"
 
 #, c-format
 msgid "Ocean off %s"
 msgstr "%s沖の海"
+
+#. data/fish.json: kasabodi.lore
+msgid "Of course Ganyrami's fish is a thief: rings, buttons, Pearls, lures. Fishermen follow them home to their rock nests."
+msgstr "ガニラミの魚が泥棒なのは当然だ。指輪、ボタン、パール、ルアー。漁師は岩の巣まで後をつける。"
 
 msgid "Off"
 msgstr "オフ"
@@ -3377,6 +3661,10 @@ msgstr "老’い’ぼれ… *ゴホ*"
 msgid "On"
 msgstr "オン"
 
+#. data/fish.json: bozumola.lore
+msgid "On a calm night a huge, dark, bald head rises next to your boat and stares. If it grabs your hull and gets heavy, start bailing."
+msgstr "静かな夜、巨大な黒い禿げ頭が船の横に浮かんで、じっと見つめてくる。船体をつかんで重くなったら、水をかき出せ。"
+
 msgid "On foot, he stays two nights here."
 msgstr "徒歩なので、ここで二晩泊まる。"
 
@@ -3411,6 +3699,10 @@ msgstr "借りられるのは一度に一つ、1日 %d%%、すべての契約と
 msgid "One loan in this region, %d%% a day, signed in blood. Nothing is taken from your sales: pay it all back here within %d days."
 msgstr "この地域で借りられるのは1件だけ、1日 %d%%、血で署名。売り上げからは取らない：%d 日以内にここで全額返すこと。"
 
+#. data/fish.json: piraspa.lore
+msgid "One smells blood and the whole school knows it. In the Cruro swamps, you don't dangle your feet."
+msgstr "1匹が血の匂いを嗅げば、群れ全体が知る。クルロ沼では足を垂らすな。"
+
 #. data/inns.json: names.Hifuna.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "One Way Camp"
 msgstr "ワン・ウェイ・キャンプ"
@@ -3425,12 +3717,20 @@ msgstr "%s だけ"
 msgid "Only fish can be thrown away"
 msgstr "捨てられるのは魚だけ"
 
+#, c-format
+msgid "only in %s"
+msgstr "%sだけ"
+
 msgid "Onto the disc!"
 msgstr "ディスクに乗れ！"
 
 #. data/places.json: Endlessfog.water
 msgid "Open sea, island"
 msgstr "外海、島"
+
+#. data/fish.json: ormorea.name
+msgid "Ormorea"
+msgstr "オルモレア"
 
 #, c-format
 msgid "Other regions' sharks are owed %s."
@@ -3445,6 +3745,10 @@ msgstr "逆だ！"
 #. data/waters.json: S6.name
 msgid "Otherside Strait"
 msgstr "アザーサイド海峡"
+
+#. data/fish.json: medgarupa.region
+msgid "Otherside Strait and Aldemeri Reach"
+msgstr "アザーサイド海峡とアルデメリ・リーチ"
 
 msgid "Ouch!"
 msgstr "痛っ！"
@@ -3615,6 +3919,14 @@ msgstr "選択：%s"
 #. data/road_events.json: pink_winga.title (an event on the road; kid friendly, plain words)
 msgid "Pink Winga"
 msgstr "ピンクのウィンガ"
+
+#. data/fish.json: piraspa.name
+msgid "Piraspa"
+msgstr "ピラスパ"
+
+#. data/fish.json: piratu.name
+msgid "Piratu"
+msgstr "ピラトゥ"
 
 #, c-format
 msgid "Pitch the %s (free)"
@@ -3928,6 +4240,10 @@ msgstr "走れ！"
 msgid "Runs where Fostwater's harbor glows, right where salt water meets fresh."
 msgstr "フォストウォーターの港が光るあたり、ちょうど海水と淡水が混じるところを泳ぐ。"
 
+#. data/fish.json: rusiara.name
+msgid "Rusiara"
+msgstr "ルシアラ"
+
 #, c-format
 msgid "+%s"
 msgstr "+%s"
@@ -4068,9 +4384,17 @@ msgstr "サバラ"
 msgid "Sail skiff"
 msgstr "帆の小舟"
 
+#. data/fish.json: ambiru.lore
+msgid "Sailors keep a live Ambiru in a barrel on deck. When it starts thrashing, they turn back to port: the storm comes in two days."
+msgstr "船乗りは甲板の樽で生きたアンビルを飼う。暴れ出したら港へ引き返す。嵐は2日後に来る。"
+
 #. data/inns.json: names.Triangle.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Same Hour Inn"
 msgstr "セイム・アワー・イン"
+
+#. data/fish.json: samiena.name
+msgid "Samiena"
+msgstr "サミエナ"
 
 #. data/fish.json: sanbi.name
 #. data/places.json: Sanbi.name
@@ -4084,6 +4408,10 @@ msgstr "サンビ湾"
 #. data/spots.json: sanbi_bay.name
 msgid "Sanbi bay"
 msgstr "サンビ湾"
+
+#. data/fish.json: tainhamu.region
+msgid "Sanbi Bay and Midwater"
+msgstr "サンビ湾とミッドウォーター"
 
 #. data/spots.json: sanbi_docks.name
 msgid "Sanbi docks"
@@ -4205,6 +4533,10 @@ msgstr "区間 %d/%d：%s"
 msgid "Seen around %s. Not caught yet."
 msgstr "%s のあたりで目撃。まだ釣れていない。"
 
+#. data/fish.json: seijau.name
+msgid "Seijau"
+msgstr "セイヤウ"
+
 #, c-format
 msgid "Seized %d of his belongings."
 msgid_plural "Seized %d of his belongings."
@@ -4214,6 +4546,10 @@ msgstr[0] "持ち物を %d 個押収された。"
 msgid "Seized %d trinket."
 msgid_plural "Seized %d trinkets."
 msgstr[0] "小物を %d 個押収された。"
+
+#. data/fish.json: selazara.name
+msgid "Selazara"
+msgstr "セラザラ"
 
 msgid "Sell"
 msgstr "売る"
@@ -4254,6 +4590,10 @@ msgstr "送信"
 msgid "Send opens GitHub in your browser, with all of this filled in. Reports are public, and you need a GitHub account to post one."
 msgstr "「送信」でブラウザに GitHub が開き、これがすべて入力されています。報告は公開され、投稿には GitHub アカウントが必要です。"
 
+#. data/fish.json: serrame.name
+msgid "Serrame"
+msgstr "セラメ"
+
 #, c-format
 msgid "Set sail: %s"
 msgstr "出航：%s"
@@ -4285,6 +4625,10 @@ msgstr "*ぶるぶる* …竿’持’て’ね’ぇ’"
 
 msgid "Share"
 msgstr "シェア"
+
+#. data/fish.json: botoruka.region
+msgid "Shared Delta, Forkwaters and Deltamouth"
+msgstr "シェアード・デルタ、フォークウォーターズとデルタマウス"
 
 #, c-format
 msgid "Shiny %s"
@@ -4568,6 +4912,10 @@ msgstr "不具合？ 教えてください。直すのに必要な情報はゲ�
 msgid "Something's biting!"
 msgstr "何かかかった！"
 
+#. data/fish.json: tobilula.lore
+msgid "Sometimes the waves explode into hundreds of little blue fish buzzing over the water on four clear wings. A Magatum is chasing them."
+msgstr "時々波がはじけ、何百もの小さな青い魚が4枚の透明な羽で水面をブンブン飛ぶ。マガトゥムに追われているのだ。"
+
 msgid "Sorry! Reload to play again. The game will offer to report what happened."
 msgstr "ごめんなさい！再読み込みするとまた遊べます。何が起きたかを報告できるよう、ゲームが案内します。"
 
@@ -4715,6 +5063,10 @@ msgstr "ストーム・プルーフ・ホテル"
 msgid "Stormwater"
 msgstr "ストームウォーター"
 
+#. data/fish.json: ambiru.region
+msgid "Stormwater and Otherside Strait"
+msgstr "ストームウォーターとアザーサイド海峡"
+
 #. data/places.json: Triangle.water
 msgid "Stormy coast"
 msgstr "嵐の海岸"
@@ -4802,6 +5154,10 @@ msgstr "「かわいい娘さんだな。石みたいにぐっすり寝てる。
 msgid "SweetLake"
 msgstr "スイートレイク"
 
+#. data/fish.json: rusiara.region
+msgid "Sweetlake and Freeish Bay"
+msgstr "スイートレイクとフリーイッシュ湾"
+
 #. data/junk.json: junk_sweetlake_bottled_water.name (junk or treasure from the World Lore)
 msgid "Sweetlake Bottled Water"
 msgstr "スイートレイクのボトルウォーター"
@@ -4824,6 +5180,10 @@ msgstr "タブ %d"
 
 msgid "Tackle"
 msgstr "仕掛け"
+
+#. data/fish.json: tainhamu.name
+msgid "Tainhamu"
+msgstr "タイニャム"
 
 #, c-format
 msgid "Take out %s"
@@ -4889,6 +5249,10 @@ msgstr "タップして訪ねる。"
 msgid "Tap to wake up"
 msgstr "タップで起きる"
 
+#. data/fish.json: tarukapa.name
+msgid "Tarukapa"
+msgstr "タルカパ"
+
 #. data/places.json: Tastyleaf.name
 msgid "Tastyleaf"
 msgstr "テイスティリーフ"
@@ -4936,6 +5300,10 @@ msgstr "%sは真っ黒に焦げた。"
 msgid "The aim sways over the fish below. Tap to throw when it's over the fish's middle."
 msgstr "照準が下の魚の上で揺れる。魚の真ん中の上に来たらタップして投げよう。"
 
+#. data/fish.json: piratu.description
+msgid "The armored giant of the swamps. Spear it when it surfaces, shake it out of its curl, then reel it in."
+msgstr "沼の鎧の巨人。浮いてきたら銛を打ち、丸まりから振りほどき、巻き上げろ。"
+
 #. data/water_map.json: S3.where
 msgid "The big gulf between the Forway coast, the Shared Delta and Triangle's island."
 msgstr "フォーウェイの海岸、シェアード・デルタ、トライアングルの島に囲まれた大きな湾。"
@@ -4973,6 +5341,10 @@ msgstr "シノイが丸ごとに受け取るカード：街道の宿屋、本街
 msgid "The cast of A Husband Out of This World, bowing under the title"
 msgstr "タイトルの下でお辞儀する A Husband Out of This World の登場人物たち"
 
+#. data/fish.json: seijau.lore
+msgid "The colder it gets, the better it bites. Salted and dried, it's the food that gets sailors through winter."
+msgstr "寒いほどよく食いつく。塩漬けにして干せば、船乗りが冬を越す食べ物になる。"
+
 #. data/inns.json: names.Tolerideme.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Corkscrew & Shovel"
 msgstr "ザ・コークスクリュー・アンド・シャベル"
@@ -4986,6 +5358,7 @@ msgstr "流れに引かれる：進み続けろ！"
 msgid "The date in the Vraki calendar. A new day starts when Sinoi sleeps. Tap to open the calendar."
 msgstr "ヴラキ暦の日付。シノイが眠ると新しい日になる。タップでカレンダーを開く。"
 
+#. data/fish.json: nutaranha.region
 msgid "The Deep"
 msgstr "深海"
 
@@ -5121,6 +5494,10 @@ msgstr "アルデメリの岬とエンドレスフォグの間の海。サンビ
 
 msgid "The sea zone he sails to. Tap for the boat chart: each zone fishes as its own water."
 msgstr "船で向かう海域。タップで海図へ：海域ごとに別の釣り場になる。"
+
+#. data/fish.json: dugoshi.lore
+msgid "The sea's Bagarisa: a chubby, tusked sea-pig rooting up the seagrass of Ganyrami Bay. Gentle, slow, and it tastes amazing."
+msgstr "海のバガリサ。ガニラミ湾の海草を掘り返す、まるまるとした牙の海豚。おとなしく、のろく、とてもうまい。"
 
 msgid "The season changes which fish bite and what the weather is like. Tap to open the calendar."
 msgstr "季節によって、かかる魚と天気が変わる。タップでカレンダーを開く。"
@@ -5274,6 +5651,10 @@ msgstr "トゥ・ベッド・イン"
 msgid "To the market"
 msgstr "市場へ"
 
+#. data/fish.json: tobilula.name
+msgid "Tobilula"
+msgstr "トビルラ"
+
 msgid "Today"
 msgstr "今日"
 
@@ -5296,6 +5677,10 @@ msgstr "今日。%s"
 #. data/places.json: Tolerideme.name
 msgid "Tolerideme"
 msgstr "トレリデメ"
+
+#. data/fish.json: trutawa.region
+msgid "Tolerideme Sea and Fost Run"
+msgstr "トレリデメ海とフォスト・ラン"
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Tollday"
@@ -5361,6 +5746,10 @@ msgstr "%sを取られた。"
 
 msgid "Took his Egua."
 msgstr "エグアを連れて行かれた。"
+
+#. data/fish.json: topiela.name
+msgid "Topiela"
+msgstr "トピエラ"
 
 msgid "Toss it"
 msgstr "捨てる"
@@ -5437,6 +5826,10 @@ msgstr "トロフィーの壁"
 msgid "trouble"
 msgstr "トラブル"
 
+#. data/fish.json: trutawa.name
+msgid "Trutawa"
+msgstr "トルタワ"
+
 msgid "Turn"
 msgstr "回す"
 
@@ -5457,6 +5850,10 @@ msgstr "ツインドリフト"
 #. data/road_events.json: crocus.text (an event on the road; kid friendly, plain words)
 msgid "Two Crocus hide in the reeds, waiting for a snack."
 msgstr "2 匹のクロッカスが葦に隠れて、おやつを待っている。"
+
+#. data/fish.json: zanfuku.lore
+msgid "Two huge glassy eyes stare back like an owl's. Mountain folk fish it at night, through the ice in winter. The best fried fish there is."
+msgstr "大きなガラスのような目がフクロウのように見つめ返す。山の人は夜に、冬は氷の上から釣る。最高のフライになる。"
 
 #. data/inns.json: names.Deltacross.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Two Pearl Hostel"
@@ -5684,9 +6081,14 @@ msgstr "ホワイトラウンディー"
 msgid "White Roundies swim alongside the boat. They'll trade a treasure for some food."
 msgstr "ホワイトラウンディーが舟と並んで泳いでいる。食べ物と宝物を交換してくれる。"
 
+#. data/fish.json: seijau.region
 #. data/waters.json: S12.name
 msgid "Whiteland Sea"
 msgstr "ホワイトランド海"
+
+#. data/fish.json: bozumola.region
+msgid "Whiteland Sea and Stormwater"
+msgstr "ホワイトランド海とストームウォーター"
 
 #. data/inns.json: names.Tastyleaf.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "WhiteLeaf Hotel/Tavern"
@@ -5824,6 +6226,10 @@ msgstr "高利貸しから借りた。期限までに同じ地域の高利貸し
 msgid "You can read everything for free on the official website! If you want to support the series, buy the eBooks on Amazon! Also spreading the word around is greatly appreciated! That's all we ask :)"
 msgstr "公式サイトですべて無料で読めます！シリーズを応援したい方は、Amazon で電子書籍を買ってください！広めていただけるのもとてもうれしいです！お願いはそれだけです :)"
 
+#. data/fish.json: selazara.lore
+msgid "You didn't catch a Selazara, you caught its coat. Forway's tailors pay for it either way."
+msgstr "セラザラを釣ったんじゃない、毛皮を釣ったんだ。フォーウェイの仕立屋はどちらでも金を払う。"
+
 #, c-format
 msgid "You kept him fishing for %d day."
 msgid_plural "You kept him fishing for %d days."
@@ -5871,6 +6277,10 @@ msgstr "Z"
 
 msgid "z"
 msgstr "z"
+
+#. data/fish.json: zanfuku.name
+msgid "Zanfuku"
+msgstr "ザンフク"
 
 msgid "Zone"
 msgstr "海域"
