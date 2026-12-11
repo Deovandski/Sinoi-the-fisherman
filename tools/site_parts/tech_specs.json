@@ -43,7 +43,7 @@
       {"icon": "🔒", "title": "Check what leaves the site", "text": "nothing loaded from another site, every outside link named in the privacy policy, every GitHub Action pinned to a commit", "code": "check_outbound.py --check"},
       {"icon": "🔢", "title": "Work out the version", "text": "MAJOR.MINOR plus the pull requests merged since", "code": "tools/version.py --stamp"},
       {"icon": "🎮", "title": "Export the web game", "text": "an installable app at /play/", "code": "godot --export-release Web"},
-      {"icon": "📴", "title": "Fake deploy", "text": "a new page on the first visit, and offline still works", "code": "check_fresh_deploy.py"},
+      {"icon": "📴", "title": "Fake deploy", "text": "a new page on the first visit, offline still works, and an update isn't taken for a crash", "code": "check_fresh_deploy.py"},
       {"icon": "📜", "title": "History numbers", "text": "for the version being built now", "code": "site_history.py"},
       {"icon": "🤖", "title": "Text for AI readers", "code": "build_llms_full.py"},
       {"icon": "🌐", "title": "The translated sites", "code": "i18n.py build site"},
