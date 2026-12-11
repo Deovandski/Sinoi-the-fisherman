@@ -140,6 +140,14 @@ msgstr "Un mújol glotón del muelle. Síguelo y sacúdele lo que se tragó."
 msgid "A grouper the size of a bear sits in its reef cave and opens its mouth, and the water just goes in. Divers too."
 msgstr "Un mero del tamaño de un oso se sienta en su cueva del arrecife y abre la boca, y el agua simplemente entra. Los buceadores también."
 
+#. data/junk.json: junk_cut_bait.lore (a line about it)
+msgid "A half-eaten fish cut into strips on the spot. Fish bite sooner on it for the next few casts."
+msgstr "Un pez medio comido cortado en tiras en el momento. Los peces pican antes en él durante los próximos lances."
+
+#. data/crafting.json: cut_bait.what (what it does)
+msgid "A half-eaten fish cut into strips, for the backpack. On a trip it goes on the hook by itself: the next 3 bites come sooner."
+msgstr "Un pez medio comido cortado en tiras, para la mochila. En una salida va al anzuelo solo: las próximas 3 picadas llegan antes."
+
 msgid "A Hash fish counts as half: not every Cruro wants to eat one. Fish he gives go in your backpack."
 msgstr "Un pez Hash cuenta la mitad: no todos los Cruros quieren comérselo. Los peces que te da van a tu mochila."
 
@@ -1311,6 +1319,7 @@ msgstr "Señuelo de la curiosidad"
 msgid "Current Crossing"
 msgstr "Cruzar la Corriente"
 
+#. data/junk.json: junk_cut_bait.name (junk or treasure from the World Lore)
 #. data/crafting.json: cut_bait.name (a recipe: something Sinoi makes out of junk)
 msgid "Cut Bait"
 msgstr "Cebo cortado"
@@ -4005,6 +4014,12 @@ msgid_plural "On the counter: %d bundles. Tap to take them back."
 msgstr[0] "En el mostrador: %d manojo. Toca para recuperarlos."
 msgstr[1] "En el mostrador: %d manojos. Toca para recuperarlos."
 
+msgid "On the hook: the next 3 bites come sooner."
+msgstr "En el anzuelo: las próximas 3 picadas llegan antes."
+
+msgid "On the reel: snow won't make fights harder this trip."
+msgstr "En el carrete: la nieve no hará más difíciles los combates en esta salida."
+
 msgid "On the road"
 msgstr "En el camino"
 
@@ -4359,6 +4374,7 @@ msgstr "Lluvia"
 msgid "Rain runs right off it. Sinoi wakes up dry and rested."
 msgstr "La lluvia resbala sin más. Sinoi se despierta seco y descansado."
 
+#. data/junk.json: junk_rakuja_gel.name (junk or treasure from the World Lore)
 #. data/crafting.json: rakuja_gel.name (a recipe: something Sinoi makes out of junk)
 msgid "Rakuja Gel"
 msgstr "Gel de Rakuja"
@@ -4554,10 +4570,6 @@ msgstr "Rascarle la barriga"
 #. data/junk.json: junk_rubbery_vine.name (junk or treasure from the World Lore)
 msgid "Rubbery Vine"
 msgstr "Liana gomosa"
-
-#. data/junk.json: junk_braided_rope.lore (a line about it)
-msgid "Rubbery vine braided into rope, the way the vine is used."
-msgstr "Liana gomosa trenzada en cuerda, como se usa la liana."
 
 msgid "Run"
 msgstr "Empezar"
@@ -5030,9 +5042,6 @@ msgstr[1] "Sinoi masca un manojo enseguida y se calma. Steen para %d días más.
 msgid "Sinoi chews a bundle of Steen every morning by himself. Without it he gets worse each day: harder fights, bad sleep, then poor prices. It costs more the farther a market is from Sanbi."
 msgstr "Sinoi masca un manojo de Steen cada mañana él solo. Sin él empeora cada día: peleas más difíciles, mal sueño y luego malos precios. Cuesta más cuanto más lejos está el mercado de Sanbi."
 
-msgid "Sinoi cut the bait: the next bites come sooner."
-msgstr "Sinoi cortó el cebo: las próximas picadas llegan antes."
-
 #. data/land_games.json: dodge_the_herd.hint (how to play it)
 msgid "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log, down to duck under a branch. Grab the bubbles for a boost."
 msgstr "Sinoi pasa corriendo. Desliza a izquierda o derecha para cambiar de carril, hacia arriba para saltar un tronco, hacia abajo para agacharse bajo una rama. Coge las burbujas para un impulso."
@@ -5094,9 +5103,6 @@ msgstr "Sinoi viaja gratis en cada viaje, y grandes alforjas: dos pestañas más
 
 msgid "Sinoi rides the rest of the way with the merchants."
 msgstr "Sinoi hace el resto del camino con los mercaderes."
-
-msgid "Sinoi rubbed the Rakuja gel on the reel: snow won't make fights harder this trip."
-msgstr "Sinoi untó el gel de Rakuja en el carrete: la nieve no hará más difíciles los combates en esta salida."
 
 #. data/land_games.json: run_for_it.hint (how to play it)
 msgid "Sinoi runs along a winding trail. Hold anywhere to climb, let go to drop: keep him on the trail."
@@ -5687,6 +5693,10 @@ msgstr "No salió (%s): lo que se usó se ha perdido."
 msgid "The aim sways over the fish below. Tap to throw when it's over the fish's middle."
 msgstr "La mira se balancea sobre el pez de abajo. Toca para lanzar cuando esté sobre el centro del pez."
 
+#. data/junk.json: junk_rakuja_gel.lore (a line about it)
+msgid "The antifreeze gel squeezed from a Rakuja vine. Rubbed on a fishing reel, it keeps the cold out of the line."
+msgstr "El gel anticongelante exprimido de una liana de Rakuja. Untado en un carrete, mantiene el frío fuera del sedal."
+
 #. data/fish.json: piratu.description
 msgid "The armored giant of the swamps. Spear it when it surfaces, shake it out of its curl, then reel it in."
 msgstr "El gigante acorazado de los pantanos. Arpónalo al subir, sacúdelo de su enroscado y recoge."
@@ -5888,10 +5898,6 @@ msgstr "La perla se balancea sobre el anillo de abajo. Toca para engastarla cuan
 msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."
 msgstr "El banco salta junto al barco. Desliza a través de él para recoger con la red a los que saltan, y llena la barra para sacar uno grande. Levanta el dedo antes de tocar uno con espinas."
 
-#. data/crafting.json: cut_bait.what (what it does)
-msgid "The scraps go on the hook: the next 3 bites come sooner."
-msgstr "Los restos van al anzuelo: las próximas 3 picadas llegan antes."
-
 #. data/water_map.json: S2.where
 msgid "The sea between Aldemeri's headland and Endlessfog, east of the Sanbi Kingdom."
 msgstr "El mar entre el cabo de Aldemeri y Endlessfog, al este del Reino de Sanbi."
@@ -5948,8 +5954,8 @@ msgid "The Time Keeper tells the time in half timehunks. It moves as you fish an
 msgstr "El Time Keeper da la hora en medios timehunks. Avanza mientras pescas y esperas un picotazo: desde Monnalow es de noche, con peces más difíciles, como los peces Hash, que pagan más. Toca el reloj para saber más."
 
 #. data/crafting.json: rakuja_gel.what (what it does)
-msgid "The vine's antifreeze gel, rubbed on the reel: snow doesn't make his fights harder until his next fishing trip ends."
-msgstr "El gel anticongelante de la liana, untado en el carrete: la nieve no hace más difíciles sus combates hasta que acabe su próxima salida de pesca."
+msgid "The vine's antifreeze gel, for the backpack. On a snowy trip he rubs it on the reel by itself: snow doesn't make his fights harder until that trip ends."
+msgstr "El gel anticongelante de la liana, para la mochila. En una salida con nieve lo unta en el carrete solo: la nieve no hace más difíciles sus combates hasta que acabe esa salida."
 
 #. data/road_events.json: waterfall_queue.text (an event on the road; kid friendly, plain words)
 msgid "The Waterfall elevator has a long line, and Sanbians go first."
@@ -6268,6 +6274,10 @@ msgstr "Dos Crocus se esconden entre los juncos, esperando un bocado."
 msgid "Two huge glassy eyes stare back like an owl's. Mountain folk fish it at night, through the ice in winter. The best fried fish there is."
 msgstr "Dos enormes ojos vidriosos te miran como un búho. La gente de montaña lo pesca de noche, y en invierno a través del hielo. El mejor pescado frito."
 
+#. data/junk.json: junk_braided_rope.lore (a line about it)
+msgid "Two lengths of rubbery vine braided by hand into a stronger rope, for mooring, nets and lashing."
+msgstr "Dos trozos de liana gomosa trenzados a mano en una cuerda más fuerte, para amarrar, hacer redes y atar."
+
 #. data/inns.json: names.Deltacross.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Two Pearl Hostel"
 msgstr "Two Pearl Hostel"
@@ -6514,8 +6524,8 @@ msgid "White Coral"
 msgstr "Coral blanco"
 
 #. data/junk.json: junk_white_ink.lore (a line about it)
-msgid "White coral ground into ink and bottled in an empty nari gel vial."
-msgstr "Coral blanco molido en tinta y embotellado en un vial vacío de gel nari."
+msgid "White coral ground fine and bottled in an empty nari gel vial: the Ink/Wax Crafter's white ink, in whatever glass is at hand."
+msgstr "Coral blanco molido fino y embotellado en un vial vacío de gel nari: la tinta blanca del artesano de tinta y cera, en el vidrio que haya a mano."
 
 #. data/junk.json: junk_white_ink.name (junk or treasure from the World Lore)
 #. data/crafting.json: white_ink.name (a recipe: something Sinoi makes out of junk)

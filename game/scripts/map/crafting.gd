@@ -158,11 +158,11 @@ static func worth(item: String, q: int) -> int:
 	return roundi(lerpf(float(p[0]), float(p[1]), clampf(q / top, 0.0, 1.0)))
 
 
-## After the craft game: made (`won`) it goes in the backpack or takes
-## effect; failed, nothing (the materials are already gone). Returns
-## {"won", "quality", "item" (or ""), "value", "effect" (or ""), "packed"}.
+## After the craft game: made (`won`) it goes in the backpack; failed,
+## nothing (the materials are already gone). Returns {"won", "quality",
+## "item" (or ""), "value", "packed"}.
 static func finish(save: Dictionary, bag: Backpack, r: Dictionary, won: bool, share_left: float) -> Dictionary:
-	var out := {"won": won, "quality": 0, "item": "", "value": 0, "effect": str(r.get("effect", "")), "packed": true}
+	var out := {"won": won, "quality": 0, "item": "", "value": 0, "packed": true}
 	if not won:
 		return out
 	var q := quality_for(share_left)
@@ -181,11 +181,6 @@ static func finish(save: Dictionary, bag: Backpack, r: Dictionary, won: bool, sh
 		out.value = value
 		out.packed = cell.x >= 0
 		save.play.backpack = bag.to_dict()
-	match str(r.get("effect", "")):
-		"bait":
-			effects(save)["bait"] = bait_left(save) + int(rules().get("bait", {}).get("bites", 3))
-		"gel":
-			effects(save)["gel"] = true
 	return out
 
 
@@ -222,6 +217,36 @@ static func weather_difficulty(save: Dictionary, weather: String) -> float:
 	if weather == "snow" and has_gel(save):
 		return minf(Weather.difficulty(weather), 0.0)
 	return Weather.difficulty(weather)
+
+
+## On a trip, what he carries goes to use by itself (issue #508): a Cut
+## Bait onto the hook when none is on it, a Rakuja Gel onto the reel when it
+## snows and none is on it. Each takes one from the backpack (the least worth
+## first). Returns the items used ("junk_cut_bait", "junk_rakuja_gel").
+static func use_carried(save: Dictionary, bag: Backpack, weather: String) -> Array:
+	var used := []
+	for p in bag.fish():
+		var id := str(p.item)
+		match str(Junk.entry(id).get("use", "")):
+			"bait":
+				if bait_left(save) <= 0 and not used.has(id):
+					_take_one(bag, id)
+					effects(save)["bait"] = int(rules().get("bait", {}).get("bites", 3))
+					used.append(id)
+			"gel":
+				if weather == "snow" and not has_gel(save) and not used.has(id):
+					_take_one(bag, id)
+					effects(save)["gel"] = true
+					used.append(id)
+	if not used.is_empty():
+		save.play.backpack = bag.to_dict()
+	return used
+
+
+static func _take_one(bag: Backpack, item: String) -> void:
+	var pieces := bag.fish().filter(func(p): return str(p.item) == item)
+	pieces.sort_custom(func(a, b): return int(a.get("data", {}).get("value", 0)) < int(b.get("data", {}).get("value", 0)))
+	bag.remove(pieces[0])
 
 
 ## A fishing trip is over: the gel has worn off.

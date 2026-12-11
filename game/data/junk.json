@@ -10,7 +10,8 @@
 		"Junk takes room in the backpack ('shape'), so he decides what to keep, sell or toss.",
 		"'stone_buyers' (Deovandski, 2026-12-10: the kingdoms' capitals; the World Lore: spent stones are sold in bulk to be melted into glass): their markets pay 'factor' times a spent nari stone's worth.",
 		"'cleanup' (Deovandski: \"junk bounties (an embassy or market pays for cleaning up junk)\"): every embassy pays 'pearls' for each piece of junk (not treasure) handed in, up to 'per_day' a day.",
-		"'crafted' items (issue #351) never come up on the line: Sinoi makes them (crafting.json). They sell like junk; their own World Lore entries are HusbandOutWorld#237.",
+		"'crafted' items (issue #351) never come up on the line: Sinoi makes them (crafting.json). They sell like junk. Their names, lines and worth follow the World Lore's Natural and Crafted Resources › Crafted from Junk (Deovandski/HusbandOutWorld#238, Q&A P14; issue #508): Braided Rope ~5 Pearls, White Ink ~10 a bottle, so their ranges are centred there.",
+		"'use' (issue #508; Deovandski: \"Do the followup\"): Cut Bait (~1) and Rakuja Gel (~8) are carried and sold like the rest, and on a trip they're used by themselves (crafting.json › rules): a cut bait goes on the hook whenever none is on it, a Rakuja gel goes on the reel when it snows.",
 		"Chances, weights, worth, shapes and the cleanup pay are Claude's first guess, to tune by playing."
 	],
 	"rules": {
@@ -34,8 +35,10 @@
 		{"id": "junk_sweetlake_bottled_water", "kind": "junk", "name": "Sweetlake Bottled Water", "lore": "The snake oil salesman's water, still sealed. Never worth its price.", "pearls": [0, 0], "shape": ["X", "X"], "weight": 1},
 		{"id": "junk_white_coral", "kind": "junk", "name": "White Coral", "lore": "The kind used for white ink. Found near Cruroland.", "pearls": [3, 6], "shape": ["XX"], "weight": 1, "places": ["Cruro", "Sanbi", "Tastyleaf"]},
 		{"id": "junk_winga_writing_feather", "kind": "junk", "name": "Winga Writing Feather", "lore": "Someone dropped it in the water. It still writes once it dries.", "pearls": [1, 2], "shape": ["X", "X"], "weight": 1.5},
-		{"id": "junk_braided_rope", "kind": "crafted", "name": "Braided Rope", "lore": "Rubbery vine braided into rope, the way the vine is used.", "pearls": [3, 6], "shape": ["XX"], "weight": 0},
-		{"id": "junk_white_ink", "kind": "crafted", "name": "White Ink", "lore": "White coral ground into ink and bottled in an empty nari gel vial.", "pearls": [7, 12], "shape": ["X"], "weight": 0},
+		{"id": "junk_braided_rope", "kind": "crafted", "name": "Braided Rope", "lore": "Two lengths of rubbery vine braided by hand into a stronger rope, for mooring, nets and lashing.", "pearls": [4, 6], "shape": ["XX"], "weight": 0},
+		{"id": "junk_cut_bait", "kind": "crafted", "name": "Cut Bait", "lore": "A half-eaten fish cut into strips on the spot. Fish bite sooner on it for the next few casts.", "pearls": [1, 1], "shape": ["X"], "weight": 0, "use": "bait"},
+		{"id": "junk_rakuja_gel", "kind": "crafted", "name": "Rakuja Gel", "lore": "The antifreeze gel squeezed from a Rakuja vine. Rubbed on a fishing reel, it keeps the cold out of the line.", "pearls": [6, 10], "shape": ["X"], "weight": 0, "use": "gel"},
+		{"id": "junk_white_ink", "kind": "crafted", "name": "White Ink", "lore": "White coral ground fine and bottled in an empty nari gel vial: the Ink/Wax Crafter's white ink, in whatever glass is at hand.", "pearls": [8, 12], "shape": ["X"], "weight": 0},
 		{"id": "junk_gold_nugget", "kind": "treasure", "name": "Gold Nugget", "lore": "A lump of gold, washed into the water from who knows where.", "pearls": [40, 90], "shape": ["X"], "weight": 1.5},
 		{"id": "junk_gold_ring", "kind": "treasure", "name": "Gold Ring", "lore": "A gold ring someone lost to the water.", "pearls": [60, 120], "shape": ["X"], "weight": 1},
 		{"id": "junk_iron_ring", "kind": "treasure", "name": "Iron Ring", "lore": "A plain iron ring someone lost to the water.", "pearls": [5, 10], "shape": ["X"], "weight": 3},

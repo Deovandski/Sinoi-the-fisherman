@@ -483,6 +483,15 @@ func _next_fish() -> void:
 		_trip_over()
 		return
 	_trip_music()   # back from a big fight's fast song, if it no longer fits
+	# What he carries goes to use by itself (issue #508): cut bait onto the
+	# hook, Rakuja gel onto the reel when it snows.
+	for item in Crafting.use_carried(_save, _bag, _weather()):
+		_store_bag()
+		Sound.play("pack")
+		if item == "junk_cut_bait":
+			_toast(tr("Cut Bait"), tr("On the hook: the next 3 bites come sooner."))
+		else:
+			_toast(tr("Rakuja Gel"), tr("On the reel: snow won't make fights harder this trip."))
 	var wait := TimeKeeper.bite_wait()
 	# Cut bait on the hook (a craft, issue #351): the next bites come sooner.
 	_wait_left = _rng.randf_range(wait.x, wait.y) * Crafting.use_bait(_save)

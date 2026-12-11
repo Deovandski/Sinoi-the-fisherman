@@ -40,13 +40,12 @@ func _test_data() -> void:
 		for item in from:
 			_check(Junk.is_junk(str(item)), "%s takes %s, a junk item" % [r.id, item])
 		var makes := str(r.get("makes", ""))
-		_check((makes != "") != (str(r.get("effect", "")) != ""), "%s makes an item or has an effect, not both" % r.id)
-		if makes != "":
-			_check(Junk.is_junk(makes) and FishCatalog.art(makes, 16) != null and FishCatalog.art(makes, 32) != null, "%s makes %s, with its pictures" % [r.id, makes])
+		_check(makes != "" and Junk.is_junk(makes) and FishCatalog.art(makes, 16) != null and FishCatalog.art(makes, 32) != null, "%s makes %s, a backpack item with its pictures (#508)" % [r.id, makes])
 		_check(not Crafting.game(str(r.game)).is_empty(), "%s has its craft game" % r.id)
-	# What a craft makes is worth more than what went into it, at its best.
+	# What a craft makes to sell is worth more than what went into it, at its
+	# best. Cut Bait and Rakuja Gel are for using (their lore prices, ~1 and ~8).
 	for r in recipes:
-		if str(r.get("makes", "")) == "":
+		if str(Junk.entry(str(r.makes)).get("use", "")) != "":
 			continue
 		var parts := 0
 		var from: Dictionary = r.from
@@ -149,7 +148,11 @@ func _test_bait() -> void:
 	var r := Crafting.recipe("cut_bait")
 	Crafting.start(save, bag, r)
 	var made := Crafting.finish(save, bag, r, true, 0.2)
-	_check(str(made.effect) == "bait" and str(made.item) == "" and Crafting.bait_left(save) == 3, "cut bait: the next 3 bites")
+	_check(str(made.item) == "junk_cut_bait" and Crafting.held(bag, "junk_cut_bait") == 1 and Crafting.bait_left(save) == 0, "cut bait goes in the backpack, not yet on the hook (#508)")
+	_check(Junk.price({"fish": "junk_cut_bait", "value": int(made.value)}, "Sanbi") == 1, "it sells for about 1, as the lore says")
+	_check(Crafting.use_carried(save, bag, "clear") == ["junk_cut_bait"] and Crafting.held(bag, "junk_cut_bait") == 0 and Crafting.bait_left(save) == 3, "on a trip it goes on the hook by itself: the next 3 bites")
+	_add(bag, "junk_cut_bait")
+	_check(Crafting.use_carried(save, bag, "clear").is_empty() and Crafting.held(bag, "junk_cut_bait") == 1, "another waits while one is on the hook")
 	var waits := []
 	for i in 4:
 		waits.append(Crafting.use_bait(save))
@@ -164,6 +167,9 @@ func _test_gel() -> void:
 	var r := Crafting.recipe("rakuja_gel")
 	Crafting.start(save, bag, r)
 	Crafting.finish(save, bag, r, true, 0.5)
+	_check(Crafting.held(bag, "junk_rakuja_gel") == 1 and not Crafting.has_gel(save), "the gel goes in the backpack (#508)")
+	_check(Crafting.use_carried(save, bag, "clear").is_empty() and Crafting.held(bag, "junk_rakuja_gel") == 1, "no snow: he keeps it")
+	_check(Crafting.use_carried(save, bag, "snow") == ["junk_rakuja_gel"] and Crafting.held(bag, "junk_rakuja_gel") == 0, "snow: it goes on the reel by itself")
 	_check(Crafting.has_gel(save) and Crafting.weather_difficulty(save, "snow") == 0.0, "with the gel on the reel, snow adds nothing")
 	_check(Crafting.weather_difficulty(save, "storm") == Weather.difficulty("storm"), "but a storm is still a storm")
 	Trip.end(save)

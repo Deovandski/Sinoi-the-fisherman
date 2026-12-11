@@ -1505,6 +1505,18 @@ def junk_icon(name):
                 y = 9 + r * 0.8 * math.sin(math.radians(a))
                 put(img, round(x), round(y), col if (a // 24) % 2 == 0 else "green")
         line(img, 13, 9, 15, 4, "pine")        # the loose end
+    elif name == "cut_bait":               # crafted (issue #508): strips of fish on a hook
+        for i, y in enumerate((5, 8, 11)):
+            rect(img, 3 + i, y, 10 + i, y + 1, "grey_lt")
+            put(img, 10 + i, y, "pink")
+        line(img, 13, 2, 13, 13, "grey")       # the hook
+        put(img, 12, 13, "grey")
+        put(img, 11, 12, "grey")
+    elif name == "rakuja_gel":             # crafted (issue #508): a jar of green gel
+        rect(img, 4, 5, 12, 14, "grey_lt")
+        rect(img, 5, 7, 11, 13, "green")
+        put(img, 6, 8, "yellow")               # a bit of the vine's fruit colour
+        rect(img, 4, 3, 12, 4, "wood")         # the lid
     elif name == "white_ink":              # crafted (issue #351): the vial, filled white
         rect(img, 6, 4, 10, 14, "grey_lt")
         rect(img, 7, 6, 9, 13, "white")

@@ -168,7 +168,7 @@ func _popups(code: String, name: String, screen: Node) -> void:
 			# The craft bench (issue #351), with the longest result line.
 			var bench := CraftPanel.open(screen, TranslationServer.translate("At the inn."))
 			await _frames()
-			bench.set("_note", CraftPanel.result_words(Crafting.recipe("rakuja_gel"), {"won": true, "effect": "gel", "quality": 3, "value": 0, "packed": true}) + " " + CraftPanel.result_words(Crafting.recipe("white_ink"), {"won": true, "effect": "", "quality": 2, "value": 11, "packed": false}))
+			bench.set("_note", CraftPanel.result_words(Crafting.recipe("rakuja_gel"), {"won": true, "quality": 3, "value": 8, "packed": true}) + " " + CraftPanel.result_words(Crafting.recipe("white_ink"), {"won": true, "quality": 2, "value": 11, "packed": false}))
 			bench.set("_note_value", 11)
 			bench.call("_build")
 			await _popup(code, "inn › Craft", bench)
@@ -202,6 +202,13 @@ func _popups(code: String, name: String, screen: Node) -> void:
 				screen.call("_toast", TranslationServer.translate("Sunset"), "%s · %s" % [TranslationServer.translate("Monnalow"), TranslationServer.translate("Nighttime")])
 				await _frames()
 				_check(code, "trip › sunset card", screen)
+				# What he carries going to use by itself (issue #508).
+				screen.call("_toast", TranslationServer.translate("Rakuja Gel"), TranslationServer.translate("On the reel: snow won't make fights harder this trip."))
+				await _frames()
+				_check(code, "trip › Rakuja gel card", screen)
+				screen.call("_toast", TranslationServer.translate("Cut Bait"), TranslationServer.translate("On the hook: the next 3 bites come sooner."))
+				await _frames()
+				_check(code, "trip › cut bait card", screen)
 			# Junk on the line, with its lore line (issue #349).
 			if screen.has_method("_on_junk"):
 				screen.call("_on_junk", Junk.as_catch(Junk.entry("junk_soggy_forway_and_you"), RandomNumberGenerator.new()))

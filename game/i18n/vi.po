@@ -140,6 +140,14 @@ msgstr "Cá đối bến cảng tham ăn. Bám sát nó, rồi lắc ra thứ n�
 msgid "A grouper the size of a bear sits in its reef cave and opens its mouth, and the water just goes in. Divers too."
 msgstr "Một con cá mú to bằng con gấu ngồi trong hang rạn và há miệng, thế là nước cứ thế chảy vào. Cả thợ lặn cũng vậy."
 
+#. data/junk.json: junk_cut_bait.lore (a line about it)
+msgid "A half-eaten fish cut into strips on the spot. Fish bite sooner on it for the next few casts."
+msgstr "Một con cá bị ăn dở, cắt thành dải ngay tại chỗ. Cá cắn câu nhanh hơn với nó trong vài lần quăng tới."
+
+#. data/crafting.json: cut_bait.what (what it does)
+msgid "A half-eaten fish cut into strips, for the backpack. On a trip it goes on the hook by itself: the next 3 bites come sooner."
+msgstr "Cá bị ăn dở cắt thành dải, để trong ba lô. Khi đi câu nó tự móc lên lưỡi câu: 3 lần cắn câu tới đến sớm hơn."
+
 msgid "A Hash fish counts as half: not every Cruro wants to eat one. Fish he gives go in your backpack."
 msgstr "Cá Hash chỉ tính nửa con: không phải Cruro nào cũng muốn ăn. Cá nó đưa sẽ vào ba lô của bạn."
 
@@ -1307,6 +1315,7 @@ msgstr "Mồi tò mò"
 msgid "Current Crossing"
 msgstr "Băng qua dòng chảy"
 
+#. data/junk.json: junk_cut_bait.name (junk or treasure from the World Lore)
 #. data/crafting.json: cut_bait.name (a recipe: something Sinoi makes out of junk)
 msgid "Cut Bait"
 msgstr "Mồi cắt"
@@ -3960,6 +3969,12 @@ msgid "On the counter: %d bundle. Tap to take them back."
 msgid_plural "On the counter: %d bundles. Tap to take them back."
 msgstr[0] "Trên quầy: %d bó. Chạm để lấy lại."
 
+msgid "On the hook: the next 3 bites come sooner."
+msgstr "Trên lưỡi câu: 3 lần cắn câu tới đến sớm hơn."
+
+msgid "On the reel: snow won't make fights harder this trip."
+msgstr "Trên ống cuộn: tuyết sẽ không làm các trận đấu khó hơn trong chuyến này."
+
 msgid "On the road"
 msgstr "Trên đường"
 
@@ -4313,6 +4328,7 @@ msgstr "Mưa"
 msgid "Rain runs right off it. Sinoi wakes up dry and rested."
 msgstr "Mưa trôi tuột đi. Sinoi thức dậy khô ráo và khỏe khoắn."
 
+#. data/junk.json: junk_rakuja_gel.name (junk or treasure from the World Lore)
 #. data/crafting.json: rakuja_gel.name (a recipe: something Sinoi makes out of junk)
 msgid "Rakuja Gel"
 msgstr "Gel Rakuja"
@@ -4508,10 +4524,6 @@ msgstr "Gãi bụng nó"
 #. data/junk.json: junk_rubbery_vine.name (junk or treasure from the World Lore)
 msgid "Rubbery Vine"
 msgstr "Dây leo cao su"
-
-#. data/junk.json: junk_braided_rope.lore (a line about it)
-msgid "Rubbery vine braided into rope, the way the vine is used."
-msgstr "Dây leo cao su bện thành dây thừng, đúng như cách dùng dây leo."
 
 msgid "Run"
 msgstr "Chạy"
@@ -4980,9 +4992,6 @@ msgstr[0] "Sinoi nhai ngay một bó và bình tĩnh lại. Còn Steen cho %d ng
 msgid "Sinoi chews a bundle of Steen every morning by himself. Without it he gets worse each day: harder fights, bad sleep, then poor prices. It costs more the farther a market is from Sanbi."
 msgstr "Mỗi sáng Sinoi tự nhai một bó Steen. Không có nó, anh ấy tệ hơn mỗi ngày: trận đấu khó hơn, ngủ kém, rồi bán được giá thấp. Chợ càng xa Sanbi thì càng đắt."
 
-msgid "Sinoi cut the bait: the next bites come sooner."
-msgstr "Sinoi đã cắt mồi: những lần cắn câu tới đến sớm hơn."
-
 #. data/land_games.json: dodge_the_herd.hint (how to play it)
 msgid "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log, down to duck under a branch. Grab the bubbles for a boost."
 msgstr "Sinoi lao qua. Vuốt trái hoặc phải để đổi làn, lên để nhảy qua khúc gỗ, xuống để cúi dưới cành cây. Lấy bong bóng để tăng tốc."
@@ -5043,9 +5052,6 @@ msgstr "Sinoi cưỡi miễn phí mỗi chuyến, và túi yên lớn: thêm hai
 
 msgid "Sinoi rides the rest of the way with the merchants."
 msgstr "Sinoi đi nốt quãng đường còn lại cùng các thương nhân."
-
-msgid "Sinoi rubbed the Rakuja gel on the reel: snow won't make fights harder this trip."
-msgstr "Sinoi đã bôi gel Rakuja lên ống cuộn: tuyết sẽ không làm các trận đấu khó hơn trong chuyến này."
 
 #. data/land_games.json: run_for_it.hint (how to play it)
 msgid "Sinoi runs along a winding trail. Hold anywhere to climb, let go to drop: keep him on the trail."
@@ -5635,6 +5641,10 @@ msgstr "Không thành (%s): những gì đã bỏ vào đều mất."
 msgid "The aim sways over the fish below. Tap to throw when it's over the fish's middle."
 msgstr "Tâm ngắm lắc lư trên con cá bên dưới. Chạm để phóng khi nó ở trên chính giữa con cá."
 
+#. data/junk.json: junk_rakuja_gel.lore (a line about it)
+msgid "The antifreeze gel squeezed from a Rakuja vine. Rubbed on a fishing reel, it keeps the cold out of the line."
+msgstr "Gel chống đông vắt từ dây leo Rakuja. Bôi lên ống cuộn câu, nó giữ cái lạnh khỏi dây câu."
+
 #. data/fish.json: piratu.description
 msgid "The armored giant of the swamps. Spear it when it surfaces, shake it out of its curl, then reel it in."
 msgstr "Gã khổng lồ bọc giáp của đầm lầy. Phóng lao khi nó nổi lên, lắc nó ra khỏi thế cuộn, rồi quay dây."
@@ -5836,10 +5846,6 @@ msgstr "Ngọc trai đung đưa trên chiếc nhẫn bên dưới. Chạm để 
 msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."
 msgstr "Đàn cá nhảy qua bên thuyền. Vuốt qua để vợt những con nhảy lên vào lưới, và lấp đầy thanh để câu được con lớn. Nhấc ngón tay lên trước khi chạm con có gai."
 
-#. data/crafting.json: cut_bait.what (what it does)
-msgid "The scraps go on the hook: the next 3 bites come sooner."
-msgstr "Phần thừa móc lên lưỡi câu: 3 lần cắn câu tới đến sớm hơn."
-
 #. data/water_map.json: S2.where
 msgid "The sea between Aldemeri's headland and Endlessfog, east of the Sanbi Kingdom."
 msgstr "Vùng biển giữa mũi đất Aldemeri và Endlessfog, phía đông Vương quốc Sanbi."
@@ -5896,8 +5902,8 @@ msgid "The Time Keeper tells the time in half timehunks. It moves as you fish an
 msgstr "Time Keeper chỉ giờ theo nửa timehunk. Nó chạy khi bạn câu và chờ cá cắn: từ Monnalow là ban đêm, với cá khó hơn, như cá Hash, bán được nhiều hơn. Chạm vào đồng hồ để xem thêm."
 
 #. data/crafting.json: rakuja_gel.what (what it does)
-msgid "The vine's antifreeze gel, rubbed on the reel: snow doesn't make his fights harder until his next fishing trip ends."
-msgstr "Gel chống đông của dây leo, bôi lên ống cuộn: tuyết không làm các trận đấu của cậu khó hơn cho tới khi chuyến câu kế tiếp kết thúc."
+msgid "The vine's antifreeze gel, for the backpack. On a snowy trip he rubs it on the reel by itself: snow doesn't make his fights harder until that trip ends."
+msgstr "Gel chống đông của dây leo, để trong ba lô. Trong chuyến câu có tuyết cậu tự bôi nó lên ống cuộn: tuyết không làm các trận đấu của cậu khó hơn cho tới khi chuyến câu đó kết thúc."
 
 #. data/road_events.json: waterfall_queue.text (an event on the road; kid friendly, plain words)
 msgid "The Waterfall elevator has a long line, and Sanbians go first."
@@ -6215,6 +6221,10 @@ msgstr "Hai con Crocus nấp trong đám lau, chờ món ăn vặt."
 msgid "Two huge glassy eyes stare back like an owl's. Mountain folk fish it at night, through the ice in winter. The best fried fish there is."
 msgstr "Đôi mắt to như thủy tinh nhìn lại bạn như cú mèo. Người miền núi câu nó ban đêm, và qua lớp băng vào mùa đông. Món cá chiên ngon nhất."
 
+#. data/junk.json: junk_braided_rope.lore (a line about it)
+msgid "Two lengths of rubbery vine braided by hand into a stronger rope, for mooring, nets and lashing."
+msgstr "Hai đoạn dây leo cao su bện tay thành dây thừng chắc hơn, để buộc thuyền, đan lưới và cột đồ."
+
 #. data/inns.json: names.Deltacross.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Two Pearl Hostel"
 msgstr "Two Pearl Hostel"
@@ -6460,8 +6470,8 @@ msgid "White Coral"
 msgstr "San hô trắng"
 
 #. data/junk.json: junk_white_ink.lore (a line about it)
-msgid "White coral ground into ink and bottled in an empty nari gel vial."
-msgstr "San hô trắng nghiền thành mực và đóng vào một lọ gel nari rỗng."
+msgid "White coral ground fine and bottled in an empty nari gel vial: the Ink/Wax Crafter's white ink, in whatever glass is at hand."
+msgstr "San hô trắng nghiền mịn và đóng vào một lọ gel nari rỗng: mực trắng của thợ làm mực và sáp, trong bất cứ lọ thủy tinh nào có sẵn."
 
 #. data/junk.json: junk_white_ink.name (junk or treasure from the World Lore)
 #. data/crafting.json: white_ink.name (a recipe: something Sinoi makes out of junk)
