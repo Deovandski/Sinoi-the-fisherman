@@ -58,6 +58,13 @@ static func date() -> Dictionary:
 	return _card(TranslationServer.translate("Today"), TranslationServer.translate("The date in the Vraki calendar. A new day starts when Sinoi sleeps. Tap to open the calendar."))
 
 
+## The map footer's day button: the season and the day in one (issue #490).
+static func today(save: Dictionary) -> Dictionary:
+	var s := Seasons.now(save)
+	var day := int(save.get("play", {}).get("day", 1))
+	return _card("%s - %s" % [Seasons.label(s), VrakiDate.short(day)], TranslationServer.translate("The season and the date in the Vraki calendar. A new day starts when Sinoi sleeps, and the season changes which fish bite and what the weather is like. Tap to open the calendar."), Seasons.icon(s))
+
+
 static func weather(save: Dictionary) -> Dictionary:
 	var day := int(save.get("play", {}).get("day", 1))
 	var kind := Weather.at(day, str(save.get("location", "")))
