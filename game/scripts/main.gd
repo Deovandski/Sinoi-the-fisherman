@@ -10,6 +10,11 @@ extends Control
 
 const LOGO := "res://assets/credits/husbandoutworld_logo.png"
 
+## The menu stays as wide as its backdrop (240, issue #526): on a wider screen
+## (a desktop browser, a tablet, the Steam Deck) its buttons sit in a centred
+## column over the art instead of stretching across the window.
+const COLUMN := 240.0
+var _column: Control
 var _stats: VBoxContainer
 var _status: Label
 var _update_button: Button
@@ -35,6 +40,14 @@ func _ready() -> void:
 func _build() -> void:
 	# Sinoi asleep in his boat at sunset, behind everything (issue #208).
 	add_child(MenuScene.new())
+	_column = Control.new()
+	_column.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_column.anchor_left = 0.5
+	_column.anchor_right = 0.5
+	_column.anchor_bottom = 1.0
+	add_child(_column)
+	resized.connect(_fit_column)
+	_fit_column()
 
 	# Achievements (issue #136): a trophy at the top left (issue #208), how
 	# many are unlocked beside it.
@@ -51,7 +64,7 @@ func _build() -> void:
 	trophy.pressed.connect(func():
 		Sound.play("ui_tap")
 		get_tree().change_scene_to_file("res://scenes/achievements.tscn"))
-	add_child(trophy)
+	_column.add_child(trophy)
 
 	# Settings, top right (issue #91): the music and sound effects volumes.
 	var gear := SettingsGear.new()
@@ -60,7 +73,7 @@ func _build() -> void:
 	gear.offset_right = -2
 	gear.offset_top = 2
 	gear.offset_bottom = 17
-	add_child(gear)
+	_column.add_child(gear)
 
 	# The version, at the very top between the trophy and the gear (issue
 	# #226), and by it a small update button, shown only when the installed
@@ -74,7 +87,7 @@ func _build() -> void:
 	version_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	version_row.add_theme_constant_override("separation", 2)
 	version_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(version_row)
+	_column.add_child(version_row)
 	# A Line (issue #346): it shrinks, then wraps, and never hides the number.
 	var version := UiParts.line(tr("Pre-production build %s") % str(ProjectSettings.get_setting("application/config/version")), 7, Color("e3eef4"))
 	version.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -100,7 +113,7 @@ func _build() -> void:
 	top.offset_top = 18
 	top.add_theme_constant_override("separation", 1)
 	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(top)
+	_column.add_child(top)
 	var logo := TextureRect.new()
 	logo.texture = load(LOGO)
 	logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -140,7 +153,7 @@ func _build() -> void:
 	bottom.offset_bottom = -6
 	bottom.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	bottom.add_theme_constant_override("separation", 3)
-	add_child(bottom)
+	_column.add_child(bottom)
 	# Support us opens the credits (issue #96). The words and links:
 	# data/credits.json.
 	var support := _button(tr("Support us"), func():
@@ -155,6 +168,15 @@ func _build() -> void:
 	var support_row := _row([support, share])
 	support.size_flags_stretch_ratio = 1.6
 	bottom.add_child(support_row)
+
+
+## The column: the whole screen up to COLUMN wide, centred.
+func _fit_column() -> void:
+	if _column == null:
+		return
+	var w := minf(size.x, COLUMN)
+	_column.offset_left = -floorf(w / 2.0)
+	_column.offset_right = ceilf(w / 2.0)
 
 
 func _row(children: Array) -> HBoxContainer:
