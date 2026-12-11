@@ -44,9 +44,13 @@ func _ready() -> void:
 	await _shot("map", "res://scenes/play_map.tscn", func(s):
 		if not s._popup.visible:
 			s._on_picked("Sanbi"))
-	# A fishing trip in winter, mid-fight.
+	# A fishing trip in winter, mid-fight: since the Time Keeper (issue #467)
+	# Sinoi first waits for a bite, so the picture makes one bite at once.
 	Trip.start(save, "Sanbi", {"kind": "shore", "spot": "sanbi_docks"})
-	await _shot("fight", "res://scenes/trip.tscn", func(s): s._stage._intro_left = 0.0, 40)
+	await _shot("fight", "res://scenes/trip.tscn", func(s):
+		s._wait_left = 0.0
+		s._bite()
+		s._stage._intro_left = 0.0, 40)
 	await _shot("calendar", "res://scenes/calendar.tscn")
 	await _shot("embassy", "res://scenes/embassy.tscn")
 	await _shot("journal", "res://scenes/journal.tscn")
