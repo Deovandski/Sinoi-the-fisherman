@@ -315,6 +315,10 @@
   "en": "every page and its translations",
   "t": "ทุกหน้าและคำแปลของมัน"
  },
+ "707254d78f9b": {
+  "en": "The Android app has its own workflow: a debug APK for test phones on every change to the game, signed with a throwaway key made on the spot. No keystore, password or other secret is ever in the repository, and release builds are never made in CI. The same workflow draws the achievements' medals for Google Play and Game Center, with Play's import file in every language, and keeps them next to the APK (issue #517). A third workflow builds the game for Linux, to test on a Steam Deck before the Steam release (issue #522).",
+  "t": "แอป Android มีเวิร์กโฟลว์ของตัวเอง: APK สำหรับดีบักไว้ใช้กับโทรศัพท์ทดสอบทุกครั้งที่เกมเปลี่ยน เซ็นด้วยคีย์ใช้แล้วทิ้งที่สร้างขึ้นตรงนั้น ไม่มีคีย์สโตร์ รหัสผ่าน หรือความลับอื่นใดอยู่ในรีโพสิทอรีเลย และไม่เคยสร้างบิลด์สำหรับวางจำหน่ายใน CI เวิร์กโฟลว์เดียวกันนี้ยังวาดเหรียญความสำเร็จสำหรับ Google Play และ Game Center พร้อมไฟล์นำเข้าของ Play ในทุกภาษา และเก็บไว้คู่กับ APK (issue #517) เวิร์กโฟลว์ที่สามสร้างเกมสำหรับ Linux เพื่อทดสอบบน Steam Deck ก่อนออกบน Steam (issue #522)"
+ },
  "70c183d76cb7": {
   "en": "pearls, catches, journal, settings",
   "t": "เพิร์ล ปลาที่จับได้ บันทึก การตั้งค่า"
@@ -702,10 +706,6 @@
  "db8567d82cd9": {
   "en": "ScreenFitter",
   "t": "ScreenFitter"
- },
- "dc45a588b273": {
-  "en": "The Android app has its own workflow: a debug APK for test phones on every change to the game, signed with a throwaway key made on the spot. No keystore, password or other secret is ever in the repository, and release builds are never made in CI. The same workflow draws the achievements' medals for Google Play and Game Center, with Play's import file in every language, and keeps them next to the APK (issue #517).",
-  "t": "แอป Android มีเวิร์กโฟลว์ของตัวเอง: APK สำหรับดีบักไว้ใช้กับโทรศัพท์ทดสอบทุกครั้งที่เกมเปลี่ยน เซ็นด้วยคีย์ใช้แล้วทิ้งที่สร้างขึ้นตรงนั้น ไม่มีคีย์สโตร์ รหัสผ่าน หรือความลับอื่นใดอยู่ในรีโพสิทอรีเลย และไม่เคยสร้างบิลด์สำหรับวางจำหน่ายใน CI เวิร์กโฟลว์เดียวกันนี้ยังวาดเหรียญความสำเร็จสำหรับ Google Play และ Game Center พร้อมไฟล์นำเข้าของ Play ในทุกภาษา และเก็บไว้คู่กับ APK (issue #517)"
  },
  "dc794a3ae45d": {
   "en": "Where a fish comes from",

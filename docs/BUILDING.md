@@ -133,6 +133,14 @@ Godot creates a debug keystore automatically the first time you export. With a p
 
 Debug builds can't be uploaded to Google Play.
 
+## Steam Deck debug build (Linux)
+
+A Linux build for testing on a Steam Deck (#522; the Steam release itself is #518). Every change to the game builds it: Actions > *Steam Deck debug build* > Artifacts > `sinoi-the-fisherman-steam-deck-debug`. How to put it on a Deck: [STEAM-DECK.md](STEAM-DECK.md).
+
+- By hand: `python3 tools/get_godot.py --templates linux`, then `godot --headless --path game --export-debug "Linux" ../build/linux/sinoi-the-fisherman.x86_64`. One file, with the game packed inside (`embed_pck`).
+- Only the official templates from the pinned download: builds made from self-built or dev templates can fail on the Deck. The pack is never encrypted, since encrypted packs have failed under Steam's Linux runtime.
+- Nothing in it talks to Steam yet. GodotSteam, Steam Input and the store come with #518.
+
 ## Android release build (Google Play)
 
 Release signing happens **only on the maintainer's machine**. The release keystore and its passwords must never be committed or added to CI unless as encrypted GitHub secrets, decided deliberately.

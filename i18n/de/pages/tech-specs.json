@@ -315,6 +315,10 @@
   "en": "every page and its translations",
   "t": "jede Seite und ihre Übersetzungen"
  },
+ "707254d78f9b": {
+  "en": "The Android app has its own workflow: a debug APK for test phones on every change to the game, signed with a throwaway key made on the spot. No keystore, password or other secret is ever in the repository, and release builds are never made in CI. The same workflow draws the achievements' medals for Google Play and Game Center, with Play's import file in every language, and keeps them next to the APK (issue #517). A third workflow builds the game for Linux, to test on a Steam Deck before the Steam release (issue #522).",
+  "t": "Die Android-App hat ihren eigenen Workflow: bei jeder Änderung am Spiel eine Debug-APK für Testhandys, signiert mit einem Wegwerfschlüssel, der vor Ort erzeugt wird. Kein Keystore, kein Passwort und kein anderes Geheimnis liegt jemals im Repository, und Release-Builds werden nie in der CI gebaut. Derselbe Workflow zeichnet die Medaillen der Erfolgsziele für Google Play und Game Center, dazu die Importdatei für Play in allen Sprachen, und legt sie neben die APK (issue #517). Ein dritter Workflow baut das Spiel für Linux, um es vor der Steam-Version auf einem Steam Deck zu testen (issue #522)."
+ },
  "70c183d76cb7": {
   "en": "pearls, catches, journal, settings",
   "t": "Pearls, Fänge, Tagebuch, Einstellungen"
@@ -702,10 +706,6 @@
  "db8567d82cd9": {
   "en": "ScreenFitter",
   "t": "ScreenFitter"
- },
- "dc45a588b273": {
-  "en": "The Android app has its own workflow: a debug APK for test phones on every change to the game, signed with a throwaway key made on the spot. No keystore, password or other secret is ever in the repository, and release builds are never made in CI. The same workflow draws the achievements' medals for Google Play and Game Center, with Play's import file in every language, and keeps them next to the APK (issue #517).",
-  "t": "Die Android-App hat ihren eigenen Workflow: bei jeder Änderung am Spiel eine Debug-APK für Testhandys, signiert mit einem Wegwerfschlüssel, der vor Ort erzeugt wird. Kein Keystore, kein Passwort und kein anderes Geheimnis liegt jemals im Repository, und Release-Builds werden nie in der CI gebaut. Derselbe Workflow zeichnet die Medaillen der Erfolgsziele für Google Play und Game Center, dazu die Importdatei für Play in allen Sprachen, und legt sie neben die APK (issue #517)."
  },
  "dc794a3ae45d": {
   "en": "Where a fish comes from",
