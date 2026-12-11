@@ -56,6 +56,7 @@ func _init() -> void:
 	var old := {"pearls": 0}
 	_check(Achievements.record(old).has("stats") and Achievements.count(old, "fish_caught").has("first_bite"), "an older save starts its record")
 	_more_achievements()
+	_medals()
 	if _failures == 0:
 		print("All achievement tests passed.")
 	quit(1 if _failures > 0 else 0)
@@ -145,6 +146,41 @@ func _more_achievements() -> void:
 	_check(bool(made.get("hidden", false)) and not Achievements.is_unlocked(save, "made_it"), "Made It is hidden, and not yet")
 	GoodEnding.mark(save)
 	_check(Achievements.is_unlocked(save, "made_it"), "the good ending unlocks it")
+
+
+## Every achievement's medal (issue #517): a picture in the middle, the
+## points tier on the rim, grey until earned, a ? while hidden.
+func _medals() -> void:
+	for a in Achievements.all():
+		var id := str(a.id)
+		_check(AchievementMedals.glyph(str(a.get("icon", ""))) != null, "%s has a picture for its medal (%s)" % [id, a.get("icon", "")])
+		var img := AchievementMedals.image(a)
+		_check(img.get_size() == Vector2i(32, 32), "%s's medal is 32 x 32" % id)
+		var rim: Color = AchievementMedals.tier(int(a.points))[0]
+		_check(img.get_pixel(8, 4).is_equal_approx(rim) or img.get_pixel(6, 6).is_equal_approx(rim) or _has(img, rim), "%s's rim is its tier's colour" % id)
+		_check(img.get_pixel(0, 0).a == 0.0 and img.get_pixel(31, 31).a == 0.0, "%s's corners are clear (the stores cut a circle)" % id)
+		var grey := AchievementMedals.image(a, "locked")
+		var all_grey := true
+		for y in 32:
+			for x in 32:
+				var p := grey.get_pixel(x, y)
+				if p.a > 0.0 and not (is_equal_approx(p.r, p.g) and is_equal_approx(p.g, p.b)):
+					all_grey = false
+		_check(all_grey, "%s is grey until it's earned" % id)
+	var made_it := Achievements.entry("made_it")
+	_check(AchievementMedals.image(made_it, "hidden").get_data() != AchievementMedals.image(made_it, "locked").get_data(), "a hidden one shows a ? instead of its picture")
+	_check(AchievementMedals.tier(40) != AchievementMedals.tier(25) and AchievementMedals.TIERS.size() == 5, "five rims, one per points tier")
+	_check(AchievementMedals.texture(made_it) == AchievementMedals.texture(made_it), "a medal is drawn once")
+	_check(AchievementMedals.art_path("made_it") == "res://assets/placeholder/achievements/ach_made_it_32.png", "the illustrator's medal goes in achievements/ach_<id>_32.png")
+	_check(AchievementMedals.glyph("nothing:here") == null and AchievementMedals.glyph("") == null, "an unknown picture is no picture")
+
+
+func _has(img: Image, colour: Color) -> bool:
+	for y in img.get_height():
+		for x in img.get_width():
+			if img.get_pixel(x, y).is_equal_approx(colour):
+				return true
+	return false
 
 
 func _check(condition: bool, label: String) -> void:

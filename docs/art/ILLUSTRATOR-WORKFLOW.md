@@ -12,6 +12,7 @@ Deo: *"we need to setup a workflow for MorningSaph to be able to branch off, cha
 4. **Put it in `game/assets/illustrations/`**, under the same folder and file name as the placeholder:
    - `placeholder/characters/sinoi.png` becomes `illustrations/characters/sinoi.png`;
    - an Aseprite sheet needs both its `.png` and its `.json`.
+   - achievement medals (#517) have no placeholder file, because the game draws them from its other art: yours go in `illustrations/achievements/ach_<id>_32.png` (32 x 32, the ids are in `game/data/achievements.json`), and `docs/art/mock/achievements.png` shows the game's version of each. They aren't in Debug › Assets.
 5. **Open a pull request** into `main`, with the asset names in the title (for example "Illustration: Sinoi (idle, cast, reel)").
    - It gets the **Illustrator** label by itself (`.github/workflows/illustrator.yml`, then `illustrator-label.yml`).
    - Touch only `game/assets/illustrations/`. A PR that changes anything else is flagged for Deo to look at first.

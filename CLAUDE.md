@@ -207,7 +207,7 @@ godot --headless --path game -s res://tests/test_skills.gd
 godot --headless --path game -s res://tests/test_loans.gd
 godot --headless --path game -s res://tests/test_screen_fit.gd
 godot --headless --path game -s res://tests/test_inns.gd
-godot --headless --path game -s res://tests/test_achievements.gd
+godot --headless --path game -s res://tests/test_achievements.gd            # the achievements, their trackers and their medals (issues #136, #513, #517)
 godot --headless --path game -s res://tests/test_calendar.gd
 godot --headless --path game -s res://tests/test_weather.gd
 godot --headless --path game -s res://tests/test_roundies.gd
@@ -240,6 +240,7 @@ xvfb-run -a godot --path game --rendering-driver opengl3 res://tests/frame_times
 python3 tools/world_map.py                                              # after the Vraki route table, the lore map data (HusbandOutWorld content/world-map.json) or its plain map picture changes: game/data/routes.json (each route's circles, from the lore map) + the placeholder map (--vraki, --lore: local clones)
 python3 tools/water_zones.py                                            # after the lore's water regions change (HusbandOutWorld content/water-regions.json): game/data/water_map.json, the sea zones' shapes for the boat chart (--lore: a local clone)
 python3 tools/ball_icons.py                                             # after the series' ball art changes: the money icons (game/assets/placeholder/ui/)
+python3 tools/achievement_store.py --sheet                              # the achievement medals for Google Play (import zip) and Game Center into build/store/achievements/, and docs/art/mock/achievements.png (issue #517; CI keeps the zip with each Android build)
 python3 tools/time_keeper_art.py                                        # after the series' Time Keeper picture changes, or a new size of watch: game/assets/lore/time_keeper_<radius>.png (--lore: a local clone)
 python3 tools/sound_gen.py                                              # after changing the placeholder sounds: game/assets/placeholder/sfx/ and music/ (needs ffmpeg)
 python3 tools/mock_art.py                                               # after changing the mock art: redraws game/assets/placeholder/ and docs/art/mock/

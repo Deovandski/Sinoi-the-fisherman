@@ -116,6 +116,13 @@ The achievements (`game/data/achievements.json`, issue #136) already unlock in t
 
 The web build and phones without Play keep working as they do now.
 
+**Icons and the import zip (#517).** `python3 tools/achievement_store.py` (needs Godot; `--godot <path>` if it isn't on your PATH) writes `build/store/achievements/`, which CI also keeps as the **achievements-for-the-stores** artifact of every Android build:
+- `play-achievements.zip`: Play Console › Play Games Services › Achievements › Import. It holds the three CSVs Play reads (names, descriptions, points, incremental steps, hidden or revealed, and the 14 translations from `game/i18n/*.po`) and a 512 x 512 medal for each achievement.
+- `game-center/<id>.png`: 1024 x 1024, RGB, 72 ppi, for each achievement in App Store Connect (Game Center), if the game goes to iPhone.
+- `READ-ME.txt`: Play's CSVs allow no commas, so the few descriptions with one are left blank in the zip and listed here, to type into Play Console by hand.
+
+The medals are the game's own (`game/scripts/achievements/medals.gd`), drawn by `game/tests/store_medals.gd`: nothing is drawn twice. `--sheet` also redraws `docs/art/mock/achievements.png` for the illustrator.
+
 ## Android debug build (test phones)
 
 Godot creates a debug keystore automatically the first time you export. With a phone in developer mode and USB debugging on:

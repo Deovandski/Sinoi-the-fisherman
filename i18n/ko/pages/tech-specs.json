@@ -223,10 +223,6 @@
   "en": "no \"update ready\" prompt",
   "t": "'업데이트 있음' 알림 없음"
  },
- "516b9485656b": {
-  "en": "The Android app has its own workflow: a debug APK for test phones on every change to the game, signed with a throwaway key made on the spot. No keystore, password or other secret is ever in the repository, and release builds are never made in CI.",
-  "t": "안드로이드 앱은 따로 워크플로가 있어요. 게임이 바뀔 때마다 테스트 폰용 디버그 APK를 그 자리에서 만든 일회용 키로 서명해서 만들어요. 키스토어나 비밀번호 같은 비밀은 절대 저장소에 들어가지 않고, 출시용 빌드는 CI에서 절대 만들지 않아요."
- },
  "524cc297fb47": {
   "en": "Download Godot",
   "t": "Godot 내려받기"
@@ -706,6 +702,10 @@
  "db8567d82cd9": {
   "en": "ScreenFitter",
   "t": "ScreenFitter"
+ },
+ "dc45a588b273": {
+  "en": "The Android app has its own workflow: a debug APK for test phones on every change to the game, signed with a throwaway key made on the spot. No keystore, password or other secret is ever in the repository, and release builds are never made in CI. The same workflow draws the achievements' medals for Google Play and Game Center, with Play's import file in every language, and keeps them next to the APK (issue #517).",
+  "t": "안드로이드 앱은 따로 워크플로가 있어요. 게임이 바뀔 때마다 테스트 폰용 디버그 APK를 그 자리에서 만든 일회용 키로 서명해서 만들어요. 키스토어나 비밀번호 같은 비밀은 절대 저장소에 들어가지 않고, 출시용 빌드는 CI에서 절대 만들지 않아요. 같은 워크플로가 Google Play와 Game Center용 업적 메달을 그리고, 모든 언어가 담긴 Play 가져오기 파일과 함께 APK 옆에 보관해요(issue #517)."
  },
  "dc794a3ae45d": {
   "en": "Where a fish comes from",
