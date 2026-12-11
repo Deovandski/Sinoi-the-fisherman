@@ -33,10 +33,13 @@ func _init() -> void:
 	var r_fihi := RandomNumberGenerator.new()
 	r_fihi.seed = 7
 	var fihi := 0
+	var karkoi := 0
 	for i in 2000:
-		if str(Trip.pick("lake", false, r_fihi, "Flatland").id) == "fihi":
-			fihi += 1
-	_check(fihi > 250 and fihi < 550, "the Fihi bites about half as often as the others (%d of 2000)" % fihi)
+		var got := str(Trip.pick("lake", false, r_fihi, "Flatland").id)
+		fihi += 1 if got == "fihi" else 0
+		karkoi += 1 if got == "karkoi" else 0
+	# Compared with the Karkoi (bite 1), since more fish share Lukewarm Lake now (issue #484).
+	_check(karkoi > 0 and float(fihi) / karkoi > 0.3 and float(fihi) / karkoi < 0.75, "the Fihi bites about half as often as the others (%d to the Karkoi's %d)" % [fihi, karkoi])
 	_check(Travel.fishing("Bahyum").is_empty() and not Travel.fishing("Tolerideme").is_empty(), "Bahyum has nowhere to fish; Tolerideme does")
 	# Hash variants (issue #48): night only, from a real fish, bigger and harder.
 	var hashes := 0
@@ -51,7 +54,7 @@ func _init() -> void:
 		_check(float(f.size_cm[1]) > float(base.size_cm[1]) and Backpack.parse(f.shape).size() > Backpack.parse(base.shape).size(), "%s is bigger than %s" % [f.id, base.id])
 		_check(float(f.sections[0].difficulty[1]) > float(base.sections[0].difficulty[1]), "%s fights harder than %s" % [f.id, base.id])
 		_check(FishCatalog.art(str(f.id), 32) != null, "%s has art" % f.id)
-	_check(hashes == 5, "every fish has a Hash variant")
+	_check(hashes == FishCatalog.entries().filter(func(x): return not x.has("hash_of")).size() - 3, "every fish but the Sabala, the Dock Sanbi and Ptaina has a Hash variant (%d)" % hashes)
 	_check(_ids(Trip.pool("ocean", true, "Sanbi")).has("hash_sanbi") and not _ids(Trip.pool("ocean", false, "Sanbi")).has("hash_sanbi"), "Hash fish bite at night, not by day")
 	# The Sanbi by the lore (issue #268): young by the Sanbi Kingdom's shore,
 	# adult in the ocean, Hash out in the ocean at night, and only around the

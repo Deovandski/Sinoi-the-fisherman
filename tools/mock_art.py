@@ -1295,63 +1295,24 @@ def draw_fihi(n):
     return img
 
 
-def hashify(img, n):
-    """A Hash variant (World Lore: a creature that lived too long in the
-    Hifuna: bigger, patchy, lopsided, far more aggressive): the same fish in
-    sickly greens and purples, patchy, with a glowing pink eye and a green
-    glow around it."""
-    out = img.copy()
-    px = out.load()
-    swap = {"blue": "green_dk", "cyan": "green", "white": "grey_lt", "blue_dk": "purple", "navy": "purple",
-            "navy_dk": "plum_dk", "grey_dk": "purple", "grey": "pink", "grey_lt": "grey", "orange_dk": "green_dk",
-            "tan": "grey", "rust": "purple", "wood_dk": "plum_dk", "teal_dk": "purple", "green_dk": "pink",
-            "sand": "grey", "gold": "pink_hot", "yellow": "pink_hot"}
-    lookup = {RGB[k][:3]: RGB[v] for k, v in swap.items()}
-    for y in range(n):
-        for x in range(n):
-            c = px[x, y]
-            if c[3] and c[:3] in lookup:
-                px[x, y] = lookup[c[:3]]
-    # Patchy: a few dark blotches; the eye glows.
-    rng = random.Random(n)
-    for _ in range(max(1, n // 6)):
-        x, y = rng.randrange(n), rng.randrange(n)
-        if px[x, y][3] and px[x, y][:3] != RGB["ink"][:3]:
-            put(out, x, y, "plum_dk")
-    for y in range(n):
-        for x in range(n):
-            if px[x, y][:3] == RGB["ink"][:3] and px[x, y][3] and 0 < x < n - 1:
-                # The eye: the ink pixel well inside the body, near the head.
-                if x > n * 0.6 and px[x - 1, y][3] and px[x + 1, y][3] and px[x, y - 1][3] and px[x, y + 1][3] \
-                        and px[x - 1, y][:3] != RGB["ink"][:3] and px[x + 1, y][:3] != RGB["ink"][:3]:
-                    put(out, x, y, "pink_hot")
-    if n >= 16:
-        glow = out.copy()
-        g = glow.load()
-        for y in range(n):
-            for x in range(n):
-                if g[x, y][3]:
-                    continue
-                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-                    nx, ny = x + dx, y + dy
-                    if 0 <= nx < n and 0 <= ny < n and g[nx, ny][3] and (x + y) % 2 == 0:
-                        put(out, x, y, (99, 199, 77, 140))
-                        break
-    return out
-
-
 def build_fish():
     out = {}
     for fid, spec in list(FISH.items()) + [("fihi", None)]:
         for n, label in ((12, "marker12"), (16, "icon16"), (32, "big32")):
             img = draw_fihi(n) if fid == "fihi" else draw_fish(spec, n)
-            # Its Hash variant (issue #48).
-            save(hashify(img, n), os.path.join(OUT, "fish", "fish_hash_%s_%s.png" % (fid, label)))
+            # Its Hash variant has no picture of its own: the game draws this one under the Hash filter
+            # (FishCatalog.hash_image(), issue #484).
             save(img, os.path.join(OUT, "fish", "fish_%s_%s.png" % (fid, label)))
             out[(fid, n)] = img
     for fid, spec in FISH_PLAIN.items():
         for n, label in ((12, "marker12"), (16, "icon16"), (32, "big32")):
             img = draw_fish(spec, n)
+            save(img, os.path.join(OUT, "fish", "fish_%s_%s.png" % (fid, label)))
+            out[(fid, n)] = img
+    # The World Lore's new fish (issue #484), with no Hash variant yet.
+    for fid, spec in LORE_FISH.items():
+        for n, label in ((12, "marker12"), (16, "icon16"), (32, "big32")):
+            img = draw_lore_fish(spec, n)
             save(img, os.path.join(OUT, "fish", "fish_%s_%s.png" % (fid, label)))
             out[(fid, n)] = img
     return out

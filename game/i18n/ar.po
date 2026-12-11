@@ -47,6 +47,10 @@ msgstr "قطيع باغاريسا"
 msgid "A bandit camp, left behind"
 msgstr "مخيّم لصوص مهجور"
 
+#. data/fish.json: medgarupa.description
+msgid "A bear of a grouper. Slide out of its reef cave, reel against its pull, then shake out of its hug."
+msgstr "هامور كالدبّ. انزلق خارج كهفها المرجاني، ولفّ ضد سحبها، ثم تخلّص من عناقها بالهزّ."
+
 #, c-format
 msgid "A bed for the night in %s. Energy now: %d of %d."
 msgstr "سرير لليلة في %s. الطاقة الآن: %d من %d."
@@ -56,6 +60,10 @@ msgstr "الحقيبة الأفضل فيها تبويبات أكثر، كلها 
 
 msgid "A big Forway loan and a shark loan in every region, with an empty purse."
 msgstr "قرض كبير من فورواي وقرض مرابٍ في كل منطقة، ومحفظة فارغة."
+
+#. data/fish.json: selazara.description
+msgid "A big-eyed seal that slips out of its skin. Keep up with it, then hold on with two fingers."
+msgstr "فقمة كبيرة العينين تنسلّ من جلدها. واكبها ثم أمسكها بإصبعين."
 
 msgid "A bite out of your fish!"
 msgstr "قضمة من سمكتك!"
@@ -81,6 +89,10 @@ msgstr "سرير على متن المركب (مجانًا)"
 msgid "A caravan of travelling merchants has a big campfire going. They wave Sinoi over: there's stew, songs and room by the fire."
 msgstr "قافلة تجار رحّالة أشعلت نار مخيّم كبيرة. يلوّحون لسينوي: هناك حساء وأغانٍ ومكان بجانب النار."
 
+#. data/fish.json: nutaranha.description
+msgid "A deep-sea web spinner. Hook it through its spinning web, then steer the lure down to it."
+msgstr "ناسج شباك في أعماق البحر. اعلق الخطّاف عبر شبكتها الدوّارة، ثم أنزل الطُّعم إليها."
+
 #. data/fish.json: ptaina.description
 msgid "A deep-water drum that stuns what it hunts. Shake through its hum, keep to its depth while your sense of direction swims, then reel it in."
 msgstr "سمكة طبّال من المياه العميقة تصعق ما تصطاده. اصمد أمام طنينها، وحافظ على عمقها بينما يدور إحساسك بالاتجاه، ثم اسحبها."
@@ -100,6 +112,10 @@ msgstr "دورية من فورواي"
 msgid "A friendly Egua trots up and carries Sinoi's pack for a while."
 msgstr "إيغوا ودودة تأتي خببًا وتحمل متاع سينوي لبعض الوقت."
 
+#. data/fish.json: botoruka.description
+msgid "A frilly pink river dolphin that shows you what you want to see. Keep to its true colour, its wake and its depth."
+msgstr "دلفين نهري وردي بخياشيم مزركشة يريك ما تريد أن تراه. التزم بلونه الحقيقي وأثره وعمقه."
+
 #. data/road_events.json: giant_sanbi.title (an event on the road; kid friendly, plain words)
 msgid "A giant Sanbi"
 msgstr "سانبي عملاق"
@@ -108,9 +124,21 @@ msgstr "سانبي عملاق"
 msgid "A giant Sanbi rises next to the boat and stares right at Sinoi."
 msgstr "سانبي عملاق يطفو بجانب القارب ويحدّق في سينوي مباشرة."
 
+#. data/fish.json: serrame.description
+msgid "A gliding sawfish that burns out. Ride its swell, chase its wake, then reel it in."
+msgstr "سمكة منشار تنزلق ثم تنهك. اركب موجتها، وطارد أثرها، ثم لفّها."
+
 #. data/junk.json: junk_gold_ring.lore (a line about it)
 msgid "A gold ring someone lost to the water."
 msgstr "خاتم ذهبي أضاعه أحدهم في الماء."
+
+#. data/fish.json: tainhamu.description
+msgid "A greedy dock mullet. Keep up with it, then shake loose whatever it swallowed."
+msgstr "بوري أرصفة شره. واكبه ثم هزّ ما ابتلعه حتى يخرج."
+
+#. data/fish.json: medgarupa.lore
+msgid "A grouper the size of a bear sits in its reef cave and opens its mouth, and the water just goes in. Divers too."
+msgstr "هامور بحجم دبّ يجلس في كهفه المرجاني ويفتح فمه، فيدخل الماء ببساطة. والغوّاصون أيضًا."
 
 msgid "A Hash fish counts as half: not every Cruro wants to eat one. Fish he gives go in your backpack."
 msgstr "سمكة الهاش تُحسب نصف سمكة: ليس كل كرورو يرغب في أكلها. السمك الذي يعطيك إياه يذهب إلى حقيبتك."
@@ -118,6 +146,10 @@ msgstr "سمكة الهاش تُحسب نصف سمكة: ليس كل كرورو �
 #. data/fish.json: bagnazu.description
 msgid "A heavy bottom-feeder. Reel it up, then keep up as it wanders."
 msgstr "سمكة قاع ثقيلة. اسحبها للأعلى، ثم واكبها وهي تتجوّل."
+
+#. data/fish.json: bozumola.description
+msgid "A heavy-souled sunfish. Steer the lure down to it, shake through its ink, then reel up the weight."
+msgstr "سمكة شمس ثقيلة الروح. أنزل الطُّعم إليها، وتخلّص من حبرها بالهزّ، ثم ارفع ذلك الثقل."
 
 #. data/road_events.json: bagarisa_herd.text (an event on the road; kid friendly, plain words)
 msgid "A herd of Bagarisa blocks the road. They smell terrible and don't want to move."
@@ -142,13 +174,33 @@ msgstr "سِرب ضخم من السمك يمر بجانب القارب. يمسك
 msgid "A Husband Out of This World"
 msgstr "A Husband Out of This World"
 
+#. data/fish.json: samiena.description
+msgid "A laughing scavenger shark. Spear it as it circles, then reel it in."
+msgstr "قرش زبّال ضاحك. ارمِه بالحربة وهو يدور، ثم لفّه."
+
 #. data/fish.json: karkoi.description
 msgid "A lazy pond fish. It drifts about and gives up quickly."
 msgstr "سمكة بِركة كسولة. تنجرف هنا وهناك وتستسلم بسرعة."
 
+#. data/fish.json: trutawa.description
+msgid "A leaping mountain trout. Ride the current with it, up and down, as it leaps and glides."
+msgstr "سلمون مرقّط جبلي قافز. اركب التيار معه صعودًا وهبوطًا وهو يقفز وينزلق."
+
 #. data/junk.json: junk_rubbery_vine.lore (a line about it)
 msgid "A length of the Wood People's rubbery vine. Good as rope."
 msgstr "قطعة من كرمة وود بيبول المطاطية. تصلح حبلًا."
+
+#. data/fish.json: tobilula.description
+msgid "A little flying fish. Keep it inside the wave as it skims and dives."
+msgstr "سمكة طائرة صغيرة. أبقِها داخل الموجة وهي تنزلق وتغوص."
+
+#. data/fish.json: hotasol.description
+msgid "A little panfish that glows. Kick the lure through the rings in its colour; when it flashes, the colour changes."
+msgstr "سمكة صغيرة متوهّجة. اركل الطُّعم عبر الحلقات بلونها؛ حين تومض يتغيّر اللون."
+
+#. data/fish.json: kasabodi.description
+msgid "A little thief of the rocks. Keep the crabs off your catch while it fights."
+msgstr "لصّ صغير بين الصخور. أبعِد السرطانات عن صيدك وهي تقاوم."
 
 #. data/junk.json: junk_gold_nugget.lore (a line about it)
 msgid "A lump of gold, washed into the water from who knows where."
@@ -270,6 +322,10 @@ msgstr "البكرة تمنح كل سمكة عالقة سبقًا. انقل وا
 msgid "A ring set with a pearl, lost to the water."
 msgstr "خاتم مرصّع بلؤلؤة، ضاع في الماء."
 
+#. data/fish.json: ormorea.description
+msgid "A rock eel that coils into a ring. Drop through its coils, then reel against its locked bite."
+msgstr "ثعبان صخور يلتفّ كحلقة. اسقط عبر لفّاتها، ثم لفّ ضد عضّتها التي لا تُفلت."
+
 #. data/gear.json: camp_bedroll.about
 msgid "A rolled blanket and a fost stone to see by. Better than the bare ground."
 msgstr "بطانية ملفوفة وحجر فوست للإضاءة. أفضل من الأرض العارية."
@@ -309,8 +365,15 @@ msgstr "عاصفة رملية تخفي الطريق. سينوي لا يرى شي
 msgid "A sense for trouble on the road: first how much is waiting, then what it is, then how to slip past it."
 msgstr "حسّ بمتاعب الطريق: أولًا كم ينتظره، ثم ما هو، ثم كيف يتسلّل ويعبر."
 
-msgid "A sense for where and when one more fish bites, and the weather one more day ahead, a point."
-msgstr "مع كل نقطة: إحساس بمكان ووقت عضّ نوع آخر من السمك، والطقس يومًا إضافيًا مقدمًا."
+#, c-format
+msgid "A sense for where and when %d more fish bites, and the weather one more day ahead, a point."
+msgid_plural "A sense for where and when %d more fish bite, and the weather one more day ahead, a point."
+msgstr[0] "حسّ بمكان وموعد عضّ %d أسماك أخرى، وبالطقس قبل يوم آخر، لكل نقطة."
+msgstr[1] "حسّ بمكان وموعد عضّ سمكة أخرى (%d)، وبالطقس قبل يوم آخر، لكل نقطة."
+msgstr[2] "حسّ بمكان وموعد عضّ سمكتين أخريين (%d)، وبالطقس قبل يوم آخر، لكل نقطة."
+msgstr[3] "حسّ بمكان وموعد عضّ %d أسماك أخرى، وبالطقس قبل يوم آخر، لكل نقطة."
+msgstr[4] "حسّ بمكان وموعد عضّ %d سمكة أخرى، وبالطقس قبل يوم آخر، لكل نقطة."
+msgstr[5] "حسّ بمكان وموعد عضّ %d سمكة أخرى، وبالطقس قبل يوم آخر، لكل نقطة."
 
 msgid "A shark loan is long overdue and the danger is high: each night the sharks may threaten Itanema."
 msgstr "قرض مرابٍ متأخر منذ زمن والخطر عالٍ: كل ليلة قد يهدد المرابون إيتانيما."
@@ -324,6 +387,10 @@ msgstr "سمكة لامعة! بعض الأسواق تدفع أكثر لمظهر�
 #. data/fish.json: dock_sanbi.description
 msgid "A small, plain offshoot of the Sanbi that lives off the docks: the same big lips and eyes, half the fight, and hardly worth selling."
 msgstr "فرع صغير وعادي من السانبي يعيش عند الأرصفة: الشفاه الكبيرة والعيون نفسها، ونصف القتال، ولا يكاد يستحق البيع."
+
+#. data/fish.json: tarukapa.description
+msgid "A snapping turtle of the fords. Reel against its grip, then get it across the current."
+msgstr "سلحفاة قنّاصة في المخاضات. لفّ ضد قبضتها، ثم اعبر بها التيار."
 
 msgid "A stable: Eguas at the usual price. Keeping one costs a pearl a night."
 msgstr "إسطبل: الإيغوا بالسعر المعتاد. الاحتفاظ بواحدة يكلّف بيرل واحدًا في الليلة."
@@ -347,6 +414,10 @@ msgstr "سرير من القش وخبز."
 msgid "A stray Egua"
 msgstr "إيغوا شاردة"
 
+#. data/fish.json: piraspa.description
+msgid "A striped swarm fish. It bolts down the river: dodge the rocks and logs."
+msgstr "سمكة أسراب مخطّطة. تندفع مع النهر: تفادَ الصخور والجذوع."
+
 #. data/road_events.json: sundeath_patrol.title (an event on the road; kid friendly, plain words)
 msgid "A Sundeath patrol"
 msgstr "دورية من صنديث"
@@ -366,6 +437,14 @@ msgstr "سرب من الووكينغ سكين ينجرف من باهيوم، ع�
 msgid "A tamed Egua was tied behind the cart. It's Sinoi's now!"
 msgstr "كانت إيغوا أليفة مربوطة خلف العربة. صارت الآن لسينوي!"
 
+#. data/fish.json: ambiru.description
+msgid "A three-tailed weather fish. Ride the storm swell with it."
+msgstr "سمكة الطقس ذات الذيول الثلاثة. اركب معها موج العاصفة."
+
+#. data/fish.json: galokamp.description
+msgid "A tiny reef fish with a big temper. It darts from coral to coral: slide it to the hook."
+msgstr "سمكة شعاب صغيرة بمزاج حاد. تقفز من مرجان إلى مرجان: زلّقها إلى الخطّاف."
+
 #. data/junk.json: junk_rakuja_vine.lore (a line about it)
 msgid "A torn strand of the vine that only grows where it's cold."
 msgstr "خيط ممزق من الكرمة التي لا تنمو إلا حيث البرد."
@@ -374,6 +453,14 @@ msgstr "خيط ممزق من الكرمة التي لا تنمو إلا حيث �
 msgid "A trip costs %s; you have %s."
 msgstr "الرحلة تكلّف %s؛ معك %s."
 
+#. data/fish.json: seijau.description
+msgid "A tusked cod of the cold south. Jig it up, then keep the ice off the line."
+msgstr "قدّ بأنياب من الجنوب البارد. حرّكه لأعلى، ثم أبعِد الجليد عن الخيط."
+
+#. data/fish.json: dugoshi.description
+msgid "A tusked sea cow. Reel it out of the meadow, shake it loose from the seabed, then follow its wake."
+msgstr "بقرة بحر بأنياب. لفّها خارج المرج، وهزّها لتنفكّ عن قاع البحر، ثم اتبع أثرها."
+
 #. data/road_events.json: village_festival.title (an event on the road; kid friendly, plain words)
 msgid "A village festival"
 msgstr "مهرجان القرية"
@@ -381,6 +468,14 @@ msgstr "مهرجان القرية"
 #. data/road_events.json: village_festival.text (an event on the road; kid friendly, plain words)
 msgid "A village throws a party: free food, loud music and lots of dancing."
 msgstr "قرية تقيم حفلة: طعام مجاني، وموسيقى صاخبة، ورقص كثير."
+
+#. data/fish.json: topiela.description
+msgid "A walking mudfish. Hop it across the currents to the bank."
+msgstr "سمكة طين تمشي. اقفز بها عبر التيارات إلى الضفة."
+
+#. data/fish.json: nykuma.description
+msgid "A water horse with a sticky mane. Untangle the line from its mane before it drags the lure down."
+msgstr "حصان ماء بعُرف لزج. فكّ الخيط من عُرفها قبل أن تسحب الطُّعم إلى الأسفل."
 
 #. data/fight_modes.json: leap_hold.hint
 msgid "A wave of current flows in. Hold anywhere to swim up, let go to sink: keep the fish inside the wave."
@@ -406,6 +501,10 @@ msgstr "وينغا تحمل ظرفًا أزرق بختم فورواي الأسو
 #. data/road_events.json: wozen_pack.title (an event on the road; kid friendly, plain words)
 msgid "A Wozen pack"
 msgstr "قطيع ووزن"
+
+#. data/fish.json: lyngame.description
+msgid "A young island turtle (the big ones are left alone). Keep to its depth, reel it up, then hold it with two fingers."
+msgstr "سلحفاة جزيرة صغيرة (الكبيرة تُترك وشأنها). التزم بعمقها، ولفّها، ثم أمسكها بإصبعين."
 
 #. data/calendar.json: era (After Ganyrami)
 msgid "A.G."
@@ -482,6 +581,10 @@ msgstr "القلب التالي على وشك الامتلاء. بضع بيعا�
 msgid "Also called: %s"
 msgstr "يُسمّى أيضًا: %s"
 
+#. data/fish.json: ambiru.name
+msgid "Ambiru"
+msgstr "أمبيرو"
+
 msgid "Amethyst"
 msgstr "أميثيست"
 
@@ -505,6 +608,10 @@ msgstr "بكرة أميثيست"
 msgid "An active, touch-first pixel-art fishing game set in the world of #HusbandOutWorld."
 msgstr "لعبة صيد نشطة بفن البكسل، مصمَّمة أولًا للّمس، تدور في عالم #HusbandOutWorld."
 
+#. data/fish.json: luchuka.description
+msgid "An ambush hunter of the reeds. Cut it out of the weeds, then reel it in."
+msgstr "صيّاد كمين بين القصب. اقطعها من الأعشاب ثم لفّها."
+
 #, c-format
 msgid "An answer should fly back in about %d day."
 msgid_plural "An answer should fly back in about %d days."
@@ -524,6 +631,10 @@ msgstr "مرافق حارس. ونُزُل الطريق بنصف السعر."
 #. data/road_events.json: bandit_leftovers.text (an event on the road; kid friendly, plain words)
 msgid "An overturned cart, a cold fire, sacks torn open: bandits left in a hurry. Something big shifts behind the cart. It could be a trap."
 msgstr "عربة مقلوبة، ونار باردة، وأكياس ممزّقة: غادر اللصوص على عجل. شيء كبير يتحرك خلف العربة. قد يكون فخًّا."
+
+#. data/fish.json: zanfuku.description
+msgid "An owl-eyed night fish. Jig it up through the ice, then keep up as it glides away."
+msgstr "سمكة ليل بعيني بومة. حرّكها لأعلى عبر الجليد، ثم واكبها وهي تنزلق بعيدًا."
 
 msgid "Any sale here now fills the next heart."
 msgstr "أي بيعة هنا الآن تملأ القلب التالي."
@@ -583,6 +694,10 @@ msgstr "الموارد: كل الرسوم"
 msgid "At %s"
 msgstr "في %s"
 
+#. data/fish.json: hotasol.lore
+msgid "At dusk the shallows of Freeish Bay light up with little yellow sparks: Hotasols looking for a date. Every predator follows the glow."
+msgstr "عند الغسق تضيء ضحاضح فريئيش باي بشرارات صفراء صغيرة: هوتاسول تبحث عن شريك. وكل مفترس يتبع الضوء."
+
 msgid "At Freeish, three days before the festival starts there."
 msgstr "في فريئيش، قبل ثلاثة أيام من بدء المهرجان هناك."
 
@@ -592,6 +707,10 @@ msgstr "%d إطارًا في الثانية على الأكثر. يستهلك ب
 
 msgid "at night"
 msgstr "ليلًا"
+
+#. data/fish.json: nykuma.lore
+msgid "At night a gray horse stands in the shallows of the mountain lakes. Don't touch it. Its mane is sticky."
+msgstr "ليلًا يقف حصان رمادي في ضحاضح بحيرات الجبال. لا تلمسه. عُرفه لزج."
 
 #, c-format
 msgid "At the tavern, Sinoi overhears merchants heading to %s. They have room on their wagon, and they'd take him along for free."
@@ -655,6 +774,15 @@ msgstr "الحقائب"
 #. data/waters.json: S9.name
 msgid "Badwater"
 msgstr "بادووتر"
+
+#. data/fish.json: samiena.region
+#. data/fish.json: hash_samiena.region
+msgid "Badwater and Eastreach"
+msgstr "بادووتر وإيستريتش"
+
+#. data/fish.json: samiena.lore
+msgid "Badwater is where the Hash things die. The Samiena eats them, and doesn't get sick. At night it giggles under the hull."
+msgstr "بادووتر حيث تموت مخلوقات هاش. ساميينا تأكلها ولا تمرض. ليلًا تقهقه تحت الهيكل."
 
 #, c-format
 msgid "Bag %d/%d"
@@ -744,6 +872,16 @@ msgstr "نُزُل بلوكد رود"
 msgid "Blood"
 msgstr "بلاد"
 
+#. data/fish.json: zanfuku.region
+#. data/fish.json: hash_zanfuku.region
+msgid "Blood Lakes and Sweetlake"
+msgstr "بحيرات بلاد وسويت ليك"
+
+#. data/fish.json: nykuma.region
+#. data/fish.json: hash_nykuma.region
+msgid "Blood Lakes and the Tolerideme Sea"
+msgstr "بحيرات بلاد وبحر توليريديمي"
+
 #. data/inns.json: names.Flatland.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Boiling Ramen Inn"
 msgstr "نُزُل بويلينغ رامن"
@@ -776,9 +914,17 @@ msgstr "المربعان كلاهما!"
 msgid "Both Tusks Hotel"
 msgstr "فندق بوث تاسكس"
 
+#. data/fish.json: botoruka.name
+msgid "Botoruka"
+msgstr "بوتوروكا"
+
 #. data/achievements.json: bounty_paid.name
 msgid "Bounty Paid"
 msgstr "مكافأة مقبوضة"
+
+#. data/fish.json: bozumola.name
+msgid "Bozumola"
+msgstr "بوزومولا"
 
 msgid "Break"
 msgstr "انقطع"
@@ -1109,6 +1255,21 @@ msgstr "صيادو الكرورو"
 #. data/road_events.json: cruro_hunters.text (an event on the road; kid friendly, plain words)
 msgid "Cruro hunters block the path and grunt at Sinoi's backpack."
 msgstr "صيادو كرورو يسدّون الدرب ويهمهمون في وجه حقيبة سينوي."
+
+#. data/fish.json: piraspa.region
+#. data/fish.json: hash_piraspa.region
+msgid "Cruro Swamps and Forkwaters"
+msgstr "مستنقعات كرورو وفوركووترز"
+
+#. data/fish.json: topiela.region
+#. data/fish.json: hash_topiela.region
+msgid "Cruro Swamps and the banks of Lukewarm Lake"
+msgstr "مستنقعات كرورو وضفاف بحيرة لوكوورم"
+
+#. data/fish.json: piratu.region
+#. data/fish.json: hash_piratu.region
+msgid "Cruro Swamps and the Shared Delta"
+msgstr "مستنقعات كرورو وشيرد دلتا"
 
 msgid "Cruros can't talk, but this one writes. Today's trades, from his journal:"
 msgstr "الكرورو لا يتكلمون، لكن هذا يكتب. صفقات اليوم من دفتره:"
@@ -1543,9 +1704,18 @@ msgstr "المحيط العميق، قرب الدلتا"
 msgid "Deltacross"
 msgstr "دلتاكروس"
 
+#. data/fish.json: galokamp.lore
+msgid "Deltacross has fish fights. Two Galokamps go in a bowl, the combs go up, and the whole tavern throws Pearls on the table."
+msgstr "في دلتاكروس معارك أسماك. سمكتا غالوكامب في وعاء، فتنتصب العُرف، وترمي الحانة كلها البيرل على الطاولة."
+
 #. data/waters.json: S4.name
 msgid "Deltamouth"
 msgstr "دلتاماوث"
+
+#. data/fish.json: galokamp.region
+#. data/fish.json: hash_galokamp.region
+msgid "Deltamouth and Sanbi Bay"
+msgstr "دلتاماوث وخليج سانبي"
 
 msgid "Demo"
 msgstr "عرض"
@@ -1612,6 +1782,10 @@ msgstr "جاهز!"
 #, c-format
 msgid "Done: %d fights in %d s."
 msgstr "انتهى: %d نزالًا في %d ث."
+
+#. data/fish.json: nutaranha.lore
+msgid "Down in the Deep, where there's no light, something spins sticky webs and waits. Haul one up and the whole boat gets slimed."
+msgstr "في الأعماق حيث لا ضوء، شيء ينسج شباكًا لزجة وينتظر. اسحب واحدة فيتلطّخ القارب كله بالمخاط."
 
 #. data/sinoi_lines.json: Sinoi mumbles (strain). It means: Don't you dare... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Do’n’yo’DAR’…"
@@ -1686,6 +1860,10 @@ msgstr[5] "يستحق بعد %d يوم."
 msgid "Due today."
 msgstr "يحين اليوم."
 
+#. data/fish.json: dugoshi.name
+msgid "Dugoshi"
+msgstr "دوغوشي"
+
 msgid "During the festival a White Roundie is always on the shore there, eats more fish, and pays you back more often."
 msgstr "خلال المهرجان يكون هناك دائمًا وايت راوندي على الشاطئ، يأكل سمكًا أكثر، ويردّ الجميل أكثر."
 
@@ -1759,6 +1937,10 @@ msgstr "الطاقة"
 msgid "Every catch is worth 20% more."
 msgstr "كل صيدة تساوي 20% أكثر."
 
+#. data/fish.json: botoruka.lore
+msgid "Every Deltacross party has a story about a charming stranger who left before dawn. The locals blame the Botoruka."
+msgstr "في كل حفلة في دلتاكروس قصة عن غريب ساحر رحل قبل الفجر. السكان يلومون بوتوروكا."
+
 #. data/achievements.json: every_fin.name
 msgid "Every Fin"
 msgstr "كل زعنفة"
@@ -1782,6 +1964,10 @@ msgstr "كل بيرل من السمك يبيعه سينوي هنا يكسبه ص
 #. data/achievements.json: every_port.name
 msgid "Every Port"
 msgstr "كل ميناء"
+
+#. data/fish.json: piratu.lore
+msgid "Every twenty minutes, all over the Cruro swamps: hrrrk. That's the Piratu coming up for air. Bring a saw."
+msgstr "كل عشرين دقيقة في أنحاء مستنقعات كرورو: خررر. إنه بيراتو يصعد ليتنفّس. أحضر منشارًا."
 
 #. data/junk.json: junk_empty_nari_gel_vial.lore (a line about it)
 msgid "Everyone buys nari gels, so their empty vials end up everywhere, the water included."
@@ -1987,6 +2173,20 @@ msgstr "فندق فوغد ويندو"
 msgid "Fogwater"
 msgstr "فوغووتر"
 
+#. data/fish.json: lyngame.region
+#. data/fish.json: hash_lyngame.region
+msgid "Fogwater and Aldemeri Reach"
+msgstr "فوغووتر وألديميري ريتش"
+
+#. data/fish.json: selazara.region
+#. data/fish.json: hash_selazara.region
+msgid "Fogwater and the Whiteland Sea"
+msgstr "فوغووتر وبحر وايتلاند"
+
+#. data/fish.json: lyngame.lore
+msgid "Fogwater sailors never cook on an island they didn't see yesterday. Light a fire on a Lyngame and it dives."
+msgstr "بحّارة فوغووتر لا يطبخون على جزيرة لم يروها أمس. أشعل نارًا على لينغامي فتغوص."
+
 msgid "Follow the ball"
 msgstr "اتبع الكرة"
 
@@ -1999,6 +2199,13 @@ msgstr "اتبع الأثر"
 #. data/inns.json: names.Freeish.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "FoodShare Inn"
 msgstr "نُزُل فود شير"
+
+#. data/fish.json: luchuka.region
+#. data/fish.json: tarukapa.region
+#. data/fish.json: hash_luchuka.region
+#. data/fish.json: hash_tarukapa.region
+msgid "Forkwaters and Freeish Bay"
+msgstr "فوركووترز وفريئيش باي"
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Forrday"
@@ -2104,6 +2311,11 @@ msgstr "فريداي"
 msgid "Freeish"
 msgstr "فريئيش"
 
+#. data/fish.json: hotasol.region
+#. data/fish.json: hash_hotasol.region
+msgid "Freeish Bay, Forkwaters and Lukewarm Lake"
+msgstr "فريئيش باي وفوركووترز وبحيرة لوكوورم"
+
 #. data/road_events.json: omens.tracks (a sign or a rumour on the road)
 msgid "Fresh tracks cross the road. Something big came this way."
 msgstr "آثار حديثة تعبر الطريق. شيء كبير مرّ من هنا."
@@ -2154,6 +2366,10 @@ msgstr[5] "كسب %d شريط طاقة."
 msgid "Gained %d XP."
 msgstr "كسب %d XP."
 
+#. data/fish.json: galokamp.name
+msgid "Galokamp"
+msgstr "غالوكامب"
+
 msgid "Game over"
 msgstr "انتهت اللعبة"
 
@@ -2172,9 +2388,16 @@ msgstr "غانداي"
 msgid "Ganyrami"
 msgstr "غانيرامي"
 
+#. data/fish.json: kasabodi.region
+#. data/fish.json: hash_kasabodi.region
 #. data/waters.json: S5.name
 msgid "Ganyrami Bay"
 msgstr "خليج غانيرامي"
+
+#. data/fish.json: dugoshi.region
+#. data/fish.json: hash_dugoshi.region
+msgid "Ganyrami Bay and Midwater"
+msgstr "خليج غانيرامي وميدووتر"
 
 #. data/land_games.json: sneak_across.hint (how to play it)
 msgid "Get across without being caught. Tap to step forward a row, swipe left or right to sidestep, swipe down to step back. Don't wait too long: the danger closes in."
@@ -2433,9 +2656,25 @@ msgstr "أقوى!"
 msgid "Harpoon Swing"
 msgstr "أرجحة الحربة"
 
+#. data/fish.json: hash_ambiru.name
+msgid "Hash Ambiru"
+msgstr "هاش أمبيرو"
+
 #. data/fish.json: hash_bagnazu.name
 msgid "Hash Bagnazu"
 msgstr "هاش باغنازو"
+
+#. data/fish.json: hash_botoruka.name
+msgid "Hash Botoruka"
+msgstr "هاش بوتوروكا"
+
+#. data/fish.json: hash_bozumola.name
+msgid "Hash Bozumola"
+msgstr "هاش بوزومولا"
+
+#. data/fish.json: hash_dugoshi.name
+msgid "Hash Dugoshi"
+msgstr "هاش دوغوشي"
 
 #. data/fish.json: hash_fihi.name
 msgid "Hash Fihi"
@@ -2459,6 +2698,14 @@ msgstr "نادرًا ما تعضّ أسماك الهاش هنا."
 msgid "Hash fish sometimes bite here at night."
 msgstr "في الليل، تعضّ أسماك الهاش هنا أحيانًا."
 
+#. data/fish.json: hash_galokamp.name
+msgid "Hash Galokamp"
+msgstr "هاش غالوكامب"
+
+#. data/fish.json: hash_hotasol.name
+msgid "Hash Hotasol"
+msgstr "هاش هوتاسول"
+
 #. data/achievements.json: hash_hunter.name
 msgid "Hash Hunter"
 msgstr "صياد الهاش"
@@ -2467,13 +2714,93 @@ msgstr "صياد الهاش"
 msgid "Hash Karkoi"
 msgstr "هاش كاركوي"
 
+#. data/fish.json: hash_kasabodi.name
+msgid "Hash Kasabodi"
+msgstr "هاش كاسابودي"
+
+#. data/fish.json: hash_luchuka.name
+msgid "Hash Luchuka"
+msgstr "هاش لوتشوكا"
+
+#. data/fish.json: hash_lyngame.name
+msgid "Hash Lyngame"
+msgstr "هاش لينغامي"
+
 #. data/fish.json: hash_magatum.name
 msgid "Hash Magatum"
 msgstr "هاش ماغاتوم"
 
+#. data/fish.json: hash_medgarupa.name
+msgid "Hash Medgarupa"
+msgstr "هاش ميدغاروبا"
+
+#. data/fish.json: hash_nutaranha.name
+msgid "Hash Nutaranha"
+msgstr "هاش نوتارانيا"
+
+#. data/fish.json: hash_nykuma.name
+msgid "Hash Nykuma"
+msgstr "هاش نيكوما"
+
+#. data/fish.json: hash_ormorea.name
+msgid "Hash Ormorea"
+msgstr "هاش أورموريا"
+
+#. data/fish.json: hash_piraspa.name
+msgid "Hash Piraspa"
+msgstr "هاش بيراسبا"
+
+#. data/fish.json: hash_piratu.name
+msgid "Hash Piratu"
+msgstr "هاش بيراتو"
+
+#. data/fish.json: hash_rusiara.name
+msgid "Hash Rusiara"
+msgstr "هاش روسيارا"
+
+#. data/fish.json: hash_samiena.name
+msgid "Hash Samiena"
+msgstr "هاش ساميينا"
+
 #. data/fish.json: hash_sanbi.name
 msgid "Hash Sanbi"
 msgstr "هاش سانبي"
+
+#. data/fish.json: hash_seijau.name
+msgid "Hash Seijau"
+msgstr "هاش سيياو"
+
+#. data/fish.json: hash_selazara.name
+msgid "Hash Selazara"
+msgstr "هاش سيلازارا"
+
+#. data/fish.json: hash_serrame.name
+msgid "Hash Serrame"
+msgstr "هاش سيرامي"
+
+#. data/fish.json: hash_tainhamu.name
+msgid "Hash Tainhamu"
+msgstr "هاش تاينيامو"
+
+#. data/fish.json: hash_tarukapa.name
+msgid "Hash Tarukapa"
+msgstr "هاش تاروكابا"
+
+#. data/fish.json: hash_tobilula.name
+msgid "Hash Tobilula"
+msgstr "هاش توبيلولا"
+
+#. data/fish.json: hash_topiela.name
+msgid "Hash Topiela"
+msgstr "هاش توبييلا"
+
+#. data/fish.json: hash_trutawa.name
+msgid "Hash Trutawa"
+msgstr "هاش تروتاوا"
+
+#. data/fish.json: hash_zanfuku.name
+msgid "Hash Zanfuku"
+msgstr "هاش زانفوكو"
 
 #, c-format
 msgid "Hauled in %d catch!"
@@ -2565,6 +2892,32 @@ msgid "Hifuna"
 msgstr "هيفونا"
 
 #. data/fish.json: hash_karkoi.lore
+#. data/fish.json: hash_hotasol.lore
+#. data/fish.json: hash_galokamp.lore
+#. data/fish.json: hash_tobilula.lore
+#. data/fish.json: hash_kasabodi.lore
+#. data/fish.json: hash_piraspa.lore
+#. data/fish.json: hash_tainhamu.lore
+#. data/fish.json: hash_trutawa.lore
+#. data/fish.json: hash_topiela.lore
+#. data/fish.json: hash_ambiru.lore
+#. data/fish.json: hash_zanfuku.lore
+#. data/fish.json: hash_nutaranha.lore
+#. data/fish.json: hash_luchuka.lore
+#. data/fish.json: hash_ormorea.lore
+#. data/fish.json: hash_seijau.lore
+#. data/fish.json: hash_tarukapa.lore
+#. data/fish.json: hash_rusiara.lore
+#. data/fish.json: hash_selazara.lore
+#. data/fish.json: hash_nykuma.lore
+#. data/fish.json: hash_serrame.lore
+#. data/fish.json: hash_samiena.lore
+#. data/fish.json: hash_dugoshi.lore
+#. data/fish.json: hash_medgarupa.lore
+#. data/fish.json: hash_botoruka.lore
+#. data/fish.json: hash_bozumola.lore
+#. data/fish.json: hash_piratu.lore
+#. data/fish.json: hash_lyngame.lore
 msgid "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof."
 msgstr "تسرّب سمّ هيفونا إلى مائها: أكبر، ومائلة، وشرسة. لا أحد يأكلها؛ ألواح المكافآت تدفع مقابل الدليل."
 
@@ -2628,6 +2981,10 @@ msgstr "البيت في %s"
 msgid "Hooked!"
 msgstr "علِقت!"
 
+#. data/fish.json: hotasol.name
+msgid "Hotasol"
+msgstr "هوتاسول"
+
 msgid "Hurry"
 msgstr "أسرِع"
 
@@ -2645,6 +3002,10 @@ msgstr "إن وفى بالعقد، استلمها من أي سفارة لفور�
 #. data/fish.json: hash_fihi.lore
 msgid "If the Fihi of Lukewarm Lake eat people, the Hash ones eat boats. A bounty for the bold."
 msgstr "إن كانت فيهي بحيرة لوكوورم تأكل البشر، فإن الهاش منها تأكل القوارب. مكافأة للجريئين."
+
+#. data/fish.json: rusiara.lore
+msgid "If you hear a woman singing over Sweetlake at dusk, it isn't a woman. Keep walking."
+msgstr "إن سمعت امرأة تغنّي فوق سويت ليك عند الغسق، فهي ليست امرأة. واصل المشي."
 
 msgid "Illustrator WIP"
 msgstr "قيد عمل الرسّامة"
@@ -2708,6 +3069,10 @@ msgstr "لا تتسع هناك"
 msgid "It dove!"
 msgstr "غطست!"
 
+#. data/fish.json: tarukapa.lore
+msgid "It drags drinking Eguas under at the fords, until you bow. It bows back, spills the water from its dish, and goes weak."
+msgstr "تسحب الإيغوا الشاربة إلى الماء عند المخاضات، حتى تنحني لها. فتنحني بدورها، فينسكب ماء صحنها وتضعف."
+
 msgid "It got away"
 msgstr "هربت"
 
@@ -2725,6 +3090,30 @@ msgstr "يبتلع السمكة ويهمهم سعيدًا."
 #, c-format
 msgid "It gulps the fish down, then nudges something across the sand to you: %s!"
 msgstr "يبتلع السمكة، ثم يدفع إليك شيئًا عبر الرمل: %s!"
+
+#. data/fish.json: trutawa.lore
+msgid "It leaps out of the cold lakes on wing-like fins to snatch insects mid-air. Fost Run's shiny ones fetch more."
+msgstr "تقفز من البحيرات الباردة بزعانف كالأجنحة لتخطف الحشرات في الهواء. اللامعة من فوست ران تُباع بأكثر."
+
+#. data/fish.json: luchuka.lore
+msgid "It lies in the reeds like a log with teeth. Freeish grandmothers say it grants a wish if you let it go. It doesn't. It bites."
+msgstr "ترقد في القصب كجذع بأسنان. جدّات فريئيش يقلن إنها تحقق أمنية إن أطلقتها. لا تفعل. إنها تعضّ."
+
+#. data/fish.json: ormorea.lore
+msgid "It lives in the rocks under Forway's lighthouse. Once it bites, it can't be pried off."
+msgstr "تعيش في الصخور تحت منارة فورواي. حين تعضّ لا يمكن انتزاعها."
+
+#. data/fish.json: rusiara.description
+msgid "It sings its prey to the water. Follow its wake, then keep its song."
+msgstr "تغنّي لفريستها نحو الماء. اتبع أثرها ثم حافظ على أغنيتها."
+
+#. data/fish.json: serrame.lore
+msgid "It spreads its wing-fins, launches out of the water and races your ship, saw first, until it tires and flops back."
+msgstr "تفرد زعانفها كالأجنحة، وتنطلق من الماء وتسابق سفينتك والمنشار أولًا، حتى تتعب وتسقط عائدة."
+
+#. data/fish.json: tainhamu.lore
+msgid "It stuffs its cheek pouch until it's twice its size. Sanbi's dock kids cut them open and find lost rings and Pearls."
+msgstr "يحشو جراب خدّه حتى يصير ضعف حجمه. أطفال أرصفة سانبي يشقّونه فيجدون خواتم وبيرل مفقودة."
 
 msgid "It swam off"
 msgstr "سبحت بعيدًا"
@@ -2815,6 +3204,10 @@ msgstr "تفرّج فقط"
 #. data/fish.json: karkoi.name
 msgid "Karkoi"
 msgstr "كاركوي"
+
+#. data/fish.json: kasabodi.name
+msgid "Kasabodi"
+msgstr "كاسابودي"
 
 msgid "Keep"
 msgstr "احتفظ"
@@ -2920,6 +3313,10 @@ msgstr "اترك الأمر للحراسة"
 #, c-format
 msgid "Left behind: %s"
 msgstr "تُرك هنا: %s"
+
+#. data/fish.json: topiela.lore
+msgid "Left your catch on the bank overnight? Gone. A Topiela crawled out of the swamp on its fin-legs and sank back into the mud."
+msgstr "تركت صيدك على الضفة طوال الليل؟ اختفى. زحفت توبييلا من المستنقع على أرجل زعانفها ثم غاصت في الطين."
 
 #, c-format
 msgid "Legendary %s"
@@ -3073,6 +3470,10 @@ msgstr "فقد %s."
 msgid "low"
 msgstr "منخفض"
 
+#. data/fish.json: luchuka.name
+msgid "Luchuka"
+msgstr "لوتشوكا"
+
 #. data/achievements.json: lukewarm_catch.name
 msgid "Lukewarm Catch"
 msgstr "صيد فاتر"
@@ -3087,6 +3488,10 @@ msgstr "بحيرة لوكوورم"
 #. data/fish.json: bagnazu.lore
 msgid "Lurks in Sanbi's swamps, where Cruros harvest the very pearls in your pocket. Mind the Crocus."
 msgstr "تكمن في مستنقعات سانبي، حيث يحصد الكرورو البيرل ذاتها التي في جيبك. احذر الكروكوس."
+
+#. data/fish.json: lyngame.name
+msgid "Lyngame"
+msgstr "لينغامي"
 
 msgid "Made it!"
 msgstr "نجح!"
@@ -3131,6 +3536,10 @@ msgstr "إيدي’…"
 #. data/sinoi_lines.json: Sinoi mumbles (wait). It means: My back aches. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ma’back’ache’"
 msgstr "ظهري’بيوجع’"
+
+#. data/fish.json: medgarupa.name
+msgid "Medgarupa"
+msgstr "ميدغاروبا"
 
 #. data/gear.json: weights.medium.name
 msgid "Medium"
@@ -3182,6 +3591,16 @@ msgstr "يعرض التجار هنا توصيلًا مجانيًا أحيانً�
 #. data/waters.json: S3.name
 msgid "Midwater"
 msgstr "ميدووتر"
+
+#. data/fish.json: serrame.region
+#. data/fish.json: hash_serrame.region
+msgid "Midwater and Eastreach"
+msgstr "ميدووتر وإيستريتش"
+
+#. data/fish.json: ormorea.region
+#. data/fish.json: hash_ormorea.region
+msgid "Midwater and Otherside Strait"
+msgstr "ميدووتر ومضيق أذرسايد"
 
 msgid "Miss"
 msgstr "أخطأت"
@@ -3333,6 +3752,11 @@ msgstr "نسخة جديدة جاهزة: المس للتحديث"
 #. data/waters.json: S10.name
 msgid "Newland Crossing"
 msgstr "نيولاند كروسينغ"
+
+#. data/fish.json: tobilula.region
+#. data/fish.json: hash_tobilula.region
+msgid "Newland Crossing, Aldemeri Reach and Eastreach"
+msgstr "نيولاند كروسينغ وألديميري ريتش وإيستريتش"
 
 msgid "Next"
 msgstr "التالي"
@@ -3534,12 +3958,24 @@ msgstr "\nضاعت سلسلة من %d"
 msgid "\nStrong finish! Head start +%d%%"
 msgstr "\nختام قوي! أسبقية +%d%%"
 
+#. data/fish.json: nutaranha.name
+msgid "Nutaranha"
+msgstr "نوتارانيا"
+
+#. data/fish.json: nykuma.name
+msgid "Nykuma"
+msgstr "نيكوما"
+
 msgid "Ocean"
 msgstr "محيط"
 
 #, c-format
 msgid "Ocean off %s"
 msgstr "المحيط قبالة %s"
+
+#. data/fish.json: kasabodi.lore
+msgid "Of course Ganyrami's fish is a thief: rings, buttons, Pearls, lures. Fishermen follow them home to their rock nests."
+msgstr "بالطبع سمكة غانيرامي لصّة: خواتم وأزرار وبيرل وطُعوم. يتبعها الصيادون إلى أعشاشها في الصخور."
 
 msgid "Off"
 msgstr "إيقاف"
@@ -3590,6 +4026,10 @@ msgstr "عظا’عتي’… *يسعل*"
 msgid "On"
 msgstr "تشغيل"
 
+#. data/fish.json: bozumola.lore
+msgid "On a calm night a huge, dark, bald head rises next to your boat and stares. If it grabs your hull and gets heavy, start bailing."
+msgstr "في ليلة هادئة يطفو رأس أصلع ضخم داكن بجانب قاربك ويحدّق. إن أمسك بالهيكل وصار ثقيلًا فابدأ بنزح الماء."
+
 msgid "On foot, he stays two nights here."
 msgstr "سيرًا على الأقدام، يبيت هنا ليلتين."
 
@@ -3629,6 +4069,10 @@ msgstr "قرض واحد في كل مرة، %d%% في اليوم، يُوقَّع
 msgid "One loan in this region, %d%% a day, signed in blood. Nothing is taken from your sales: pay it all back here within %d days."
 msgstr "قرض واحد في هذه المنطقة، %d%% يوميًا، موقَّع بالدم. لا يؤخذ شيء من مبيعاتك: سدّده كله هنا خلال %d يومًا."
 
+#. data/fish.json: piraspa.lore
+msgid "One smells blood and the whole school knows it. In the Cruro swamps, you don't dangle your feet."
+msgstr "واحدة تشمّ الدم فيعرف السرب كله. في مستنقعات كرورو لا تُدلِّ قدميك."
+
 #. data/inns.json: names.Hifuna.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "One Way Camp"
 msgstr "مخيم وان واي"
@@ -3643,12 +4087,20 @@ msgstr "في %s فقط"
 msgid "Only fish can be thrown away"
 msgstr "لا يُرمى إلا السمك"
 
+#, c-format
+msgid "only in %s"
+msgstr "في %s فقط"
+
 msgid "Onto the disc!"
 msgstr "إلى القرص!"
 
 #. data/places.json: Endlessfog.water
 msgid "Open sea, island"
 msgstr "بحر مفتوح، جزيرة"
+
+#. data/fish.json: ormorea.name
+msgid "Ormorea"
+msgstr "أورموريا"
 
 #, c-format
 msgid "Other regions' sharks are owed %s."
@@ -3663,6 +4115,11 @@ msgstr "الاتجاه الآخر!"
 #. data/waters.json: S6.name
 msgid "Otherside Strait"
 msgstr "مضيق أذرسايد"
+
+#. data/fish.json: medgarupa.region
+#. data/fish.json: hash_medgarupa.region
+msgid "Otherside Strait and Aldemeri Reach"
+msgstr "مضيق أذرسايد وألديميري ريتش"
 
 msgid "Ouch!"
 msgstr "آخ!"
@@ -3838,6 +4295,14 @@ msgstr "المختار: %s"
 #. data/road_events.json: pink_winga.title (an event on the road; kid friendly, plain words)
 msgid "Pink Winga"
 msgstr "وينغا الوردية"
+
+#. data/fish.json: piraspa.name
+msgid "Piraspa"
+msgstr "بيراسبا"
+
+#. data/fish.json: piratu.name
+msgid "Piratu"
+msgstr "بيراتو"
 
 #, c-format
 msgid "Pitch the %s (free)"
@@ -4148,6 +4613,10 @@ msgstr "اركض!"
 msgid "Runs where Fostwater's harbor glows, right where salt water meets fresh."
 msgstr "تجري حيث يتوهّج ميناء فوستووتر، تمامًا حيث يلتقي المالح بالعذب."
 
+#. data/fish.json: rusiara.name
+msgid "Rusiara"
+msgstr "روسيارا"
+
 #, c-format
 msgid "+%s"
 msgstr "+%s"
@@ -4288,9 +4757,17 @@ msgstr "سابالا"
 msgid "Sail skiff"
 msgstr "زورق شراعي"
 
+#. data/fish.json: ambiru.lore
+msgid "Sailors keep a live Ambiru in a barrel on deck. When it starts thrashing, they turn back to port: the storm comes in two days."
+msgstr "يحتفظ البحّارة بأمبيرو حيّة في برميل على السطح. حين تبدأ بالتخبّط يعودون إلى الميناء: العاصفة تأتي بعد يومين."
+
 #. data/inns.json: names.Triangle.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Same Hour Inn"
 msgstr "نُزُل سيم آور"
+
+#. data/fish.json: samiena.name
+msgid "Samiena"
+msgstr "ساميينا"
 
 #. data/fish.json: sanbi.name
 #. data/places.json: Sanbi.name
@@ -4304,6 +4781,11 @@ msgstr "خليج سانبي"
 #. data/spots.json: sanbi_bay.name
 msgid "Sanbi bay"
 msgstr "خليج سانبي"
+
+#. data/fish.json: tainhamu.region
+#. data/fish.json: hash_tainhamu.region
+msgid "Sanbi Bay and Midwater"
+msgstr "خليج سانبي وميدووتر"
 
 #. data/spots.json: sanbi_docks.name
 msgid "Sanbi docks"
@@ -4425,6 +4907,10 @@ msgstr "القسم %d/%d: %s"
 msgid "Seen around %s. Not caught yet."
 msgstr "شوهدت حول %s. لم تُصطد بعد."
 
+#. data/fish.json: seijau.name
+msgid "Seijau"
+msgstr "سيياو"
+
 #, c-format
 msgid "Seized %d of his belongings."
 msgid_plural "Seized %d of his belongings."
@@ -4444,6 +4930,10 @@ msgstr[2] "صودرت حليتان (%d)."
 msgstr[3] "صودرت %d حلي."
 msgstr[4] "صودرت %d حلية."
 msgstr[5] "صودرت %d حلية."
+
+#. data/fish.json: selazara.name
+msgid "Selazara"
+msgstr "سيلازارا"
 
 msgid "Sell"
 msgstr "بِع"
@@ -4489,6 +4979,10 @@ msgstr "إرسال"
 msgid "Send opens GitHub in your browser, with all of this filled in. Reports are public, and you need a GitHub account to post one."
 msgstr "يفتح «إرسال» موقع GitHub في متصفحك وقد مُلئ بكل هذا. البلاغات علنية، وتحتاج إلى حساب على GitHub لنشرها."
 
+#. data/fish.json: serrame.name
+msgid "Serrame"
+msgstr "سيرامي"
+
 #, c-format
 msgid "Set sail: %s"
 msgstr "أبحِر: %s"
@@ -4520,6 +5014,11 @@ msgstr "*يرتجف* …ما’بقدر’امسك’الصنارة’"
 
 msgid "Share"
 msgstr "شارك"
+
+#. data/fish.json: botoruka.region
+#. data/fish.json: hash_botoruka.region
+msgid "Shared Delta, Forkwaters and Deltamouth"
+msgstr "شيرد دلتا وفوركووترز ودلتاماوث"
 
 #, c-format
 msgid "Shiny %s"
@@ -4813,6 +5312,10 @@ msgstr "هناك خطأ؟ أخبرنا، وستضيف اللعبة ما نحتا
 msgid "Something's biting!"
 msgstr "شيء ما يعضّ!"
 
+#. data/fish.json: tobilula.lore
+msgid "Sometimes the waves explode into hundreds of little blue fish buzzing over the water on four clear wings. A Magatum is chasing them."
+msgstr "أحيانًا تنفجر الأمواج عن مئات الأسماك الزرقاء الصغيرة تطنّ فوق الماء بأربعة أجنحة شفافة. ماغاتوم يطاردها."
+
 msgid "Sorry! Reload to play again. The game will offer to report what happened."
 msgstr "عذرًا! أعد التحميل لتلعب من جديد. ستعرض عليك اللعبة الإبلاغ عمّا حدث."
 
@@ -4960,6 +5463,11 @@ msgstr "فندق ستورم بروف"
 msgid "Stormwater"
 msgstr "ستورمووتر"
 
+#. data/fish.json: ambiru.region
+#. data/fish.json: hash_ambiru.region
+msgid "Stormwater and Otherside Strait"
+msgstr "ستورمووتر ومضيق أذرسايد"
+
 #. data/places.json: Triangle.water
 msgid "Stormy coast"
 msgstr "ساحل عاصف"
@@ -5047,6 +5555,11 @@ msgstr "«ابنتك لطيفة. تنام كالحجر. ادفع لنا كل ش�
 msgid "SweetLake"
 msgstr "سويت ليك"
 
+#. data/fish.json: rusiara.region
+#. data/fish.json: hash_rusiara.region
+msgid "Sweetlake and Freeish Bay"
+msgstr "سويت ليك وفريئيش باي"
+
 #. data/junk.json: junk_sweetlake_bottled_water.name (junk or treasure from the World Lore)
 msgid "Sweetlake Bottled Water"
 msgstr "مياه سويت ليك المعبأة"
@@ -5069,6 +5582,10 @@ msgstr "التبويب %d"
 
 msgid "Tackle"
 msgstr "العُدّة"
+
+#. data/fish.json: tainhamu.name
+msgid "Tainhamu"
+msgstr "تاينيامو"
 
 #, c-format
 msgid "Take out %s"
@@ -5134,6 +5651,10 @@ msgstr "انقر لزيارته."
 msgid "Tap to wake up"
 msgstr "المس لتستيقظ"
 
+#. data/fish.json: tarukapa.name
+msgid "Tarukapa"
+msgstr "تاروكابا"
+
 #. data/places.json: Tastyleaf.name
 msgid "Tastyleaf"
 msgstr "تيستي ليف"
@@ -5181,6 +5702,10 @@ msgstr "احترقت الـ%s حتى التفحّم."
 msgid "The aim sways over the fish below. Tap to throw when it's over the fish's middle."
 msgstr "يتأرجح التصويب فوق السمكة في الأسفل. انقر لترمي حين يكون فوق منتصف السمكة."
 
+#. data/fish.json: piratu.description
+msgid "The armored giant of the swamps. Spear it when it surfaces, shake it out of its curl, then reel it in."
+msgstr "عملاق المستنقعات المدرّع. ارمِه بالحربة حين يطفو، وهزّه ليخرج من التفافه، ثم لفّه."
+
 #. data/water_map.json: S3.where
 msgid "The big gulf between the Forway coast, the Shared Delta and Triangle's island."
 msgstr "الخليج الكبير بين ساحل فورواي وشيرد دلتا وجزيرة ترايانغل."
@@ -5218,6 +5743,10 @@ msgstr "البطاقة التي يحصل عليها سينوي عند كل دا�
 msgid "The cast of A Husband Out of This World, bowing under the title"
 msgstr "شخصيات A Husband Out of This World تنحني تحت العنوان"
 
+#. data/fish.json: seijau.lore
+msgid "The colder it gets, the better it bites. Salted and dried, it's the food that gets sailors through winter."
+msgstr "كلما اشتدّ البرد عضّ أكثر. مملّحًا ومجفّفًا، هو الطعام الذي يعبر به البحّارة الشتاء."
+
 #. data/inns.json: names.Tolerideme.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Corkscrew & Shovel"
 msgstr "ذا كوركسكرو آند شافل"
@@ -5231,6 +5760,8 @@ msgstr "التيار يسحب: واصل!"
 msgid "The date in the Vraki calendar. A new day starts when Sinoi sleeps. Tap to open the calendar."
 msgstr "التاريخ في تقويم فراكي. يبدأ يوم جديد حين ينام سينوي. اضغط لتفتح التقويم."
 
+#. data/fish.json: nutaranha.region
+#. data/fish.json: hash_nutaranha.region
 msgid "The Deep"
 msgstr "الأعماق"
 
@@ -5366,6 +5897,10 @@ msgstr "البحر بين رأس ألديميري وإندلس فوغ، شرق �
 
 msgid "The sea zone he sails to. Tap for the boat chart: each zone fishes as its own water."
 msgstr "منطقة البحر التي يبحر إليها. المس لفتح خريطة القارب: كل منطقة مياه مختلفة للصيد."
+
+#. data/fish.json: dugoshi.lore
+msgid "The sea's Bagarisa: a chubby, tusked sea-pig rooting up the seagrass of Ganyrami Bay. Gentle, slow, and it tastes amazing."
+msgstr "باغاريسا البحر: خنزير بحر ممتلئ بأنياب ينبش أعشاب خليج غانيرامي. وديع وبطيء وطعمه مذهل."
 
 msgid "The season changes which fish bite and what the weather is like. Tap to open the calendar."
 msgstr "الفصل يغيّر السمك الذي يعضّ والطقس. اضغط لتفتح التقويم."
@@ -5524,6 +6059,10 @@ msgstr "نُزُل تو بيد"
 msgid "To the market"
 msgstr "إلى السوق"
 
+#. data/fish.json: tobilula.name
+msgid "Tobilula"
+msgstr "توبيلولا"
+
 msgid "Today"
 msgstr "اليوم"
 
@@ -5546,6 +6085,11 @@ msgstr "اليوم. %s"
 #. data/places.json: Tolerideme.name
 msgid "Tolerideme"
 msgstr "توليريديمي"
+
+#. data/fish.json: trutawa.region
+#. data/fish.json: hash_trutawa.region
+msgid "Tolerideme Sea and Fost Run"
+msgstr "بحر توليريديمي وفوست ران"
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Tollday"
@@ -5611,6 +6155,10 @@ msgstr "أُخذ منه %s."
 
 msgid "Took his Egua."
 msgstr "أُخذت منه الإيغوا."
+
+#. data/fish.json: topiela.name
+msgid "Topiela"
+msgstr "توبييلا"
 
 msgid "Toss it"
 msgstr "ارمه"
@@ -5687,6 +6235,10 @@ msgstr "جدار الجوائز"
 msgid "trouble"
 msgstr "متاعب"
 
+#. data/fish.json: trutawa.name
+msgid "Trutawa"
+msgstr "تروتاوا"
+
 msgid "Turn"
 msgstr "تدوير"
 
@@ -5707,6 +6259,10 @@ msgstr "الانجراف المزدوج"
 #. data/road_events.json: crocus.text (an event on the road; kid friendly, plain words)
 msgid "Two Crocus hide in the reeds, waiting for a snack."
 msgstr "اثنان من الكروكوس يختبئان بين القصب، ينتظران وجبة خفيفة."
+
+#. data/fish.json: zanfuku.lore
+msgid "Two huge glassy eyes stare back like an owl's. Mountain folk fish it at night, through the ice in winter. The best fried fish there is."
+msgstr "عينان زجاجيتان ضخمتان تحدّقان كالبومة. أهل الجبال يصطادونها ليلًا، وعبر الجليد شتاءً. أفضل سمك مقلي."
 
 #. data/inns.json: names.Deltacross.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Two Pearl Hostel"
@@ -5816,6 +6372,35 @@ msgstr "تريد إضافة لغة؟"
 #. data/inns.json: names.Blood.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Warm Ash Hostel"
 msgstr "بيت ضيافة وارم آش"
+
+#. data/fish.json: hash_hotasol.description
+#. data/fish.json: hash_galokamp.description
+#. data/fish.json: hash_tobilula.description
+#. data/fish.json: hash_kasabodi.description
+#. data/fish.json: hash_piraspa.description
+#. data/fish.json: hash_tainhamu.description
+#. data/fish.json: hash_trutawa.description
+#. data/fish.json: hash_topiela.description
+#. data/fish.json: hash_ambiru.description
+#. data/fish.json: hash_zanfuku.description
+#. data/fish.json: hash_nutaranha.description
+#. data/fish.json: hash_luchuka.description
+#. data/fish.json: hash_ormorea.description
+#. data/fish.json: hash_seijau.description
+#. data/fish.json: hash_tarukapa.description
+#. data/fish.json: hash_rusiara.description
+#. data/fish.json: hash_selazara.description
+#. data/fish.json: hash_nykuma.description
+#. data/fish.json: hash_serrame.description
+#. data/fish.json: hash_samiena.description
+#. data/fish.json: hash_dugoshi.description
+#. data/fish.json: hash_medgarupa.description
+#. data/fish.json: hash_botoruka.description
+#. data/fish.json: hash_bozumola.description
+#. data/fish.json: hash_piratu.description
+#. data/fish.json: hash_lyngame.description
+msgid "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder."
+msgstr "شوّهه سمّ هيفونا: أكبر وأشرس، وكل جزء من قتاله أصعب."
 
 #, c-format
 msgid "Water: %s"
@@ -5939,9 +6524,16 @@ msgstr "وايت راوندي"
 msgid "White Roundies swim alongside the boat. They'll trade a treasure for some food."
 msgstr "الوايت راوندي تسبح بجانب القارب. تبادل كنزًا ببعض الطعام."
 
+#. data/fish.json: seijau.region
+#. data/fish.json: hash_seijau.region
 #. data/waters.json: S12.name
 msgid "Whiteland Sea"
 msgstr "بحر وايتلاند"
+
+#. data/fish.json: bozumola.region
+#. data/fish.json: hash_bozumola.region
+msgid "Whiteland Sea and Stormwater"
+msgstr "بحر وايتلاند وستورمووتر"
 
 #. data/inns.json: names.Tastyleaf.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "WhiteLeaf Hotel/Tavern"
@@ -6084,6 +6676,10 @@ msgstr "اقترضت من مرابٍ. سدّد لمرابٍ في المنطقة 
 msgid "You can read everything for free on the official website! If you want to support the series, buy the eBooks on Amazon! Also spreading the word around is greatly appreciated! That's all we ask :)"
 msgstr "يمكنكم قراءة كل شيء مجانًا على الموقع الرسمي! وإن أردتم دعم السلسلة، فاشتروا الكتب الإلكترونية على Amazon! ونقدّر كثيرًا نشر الخبر أيضًا! هذا كل ما نطلبه :)"
 
+#. data/fish.json: selazara.lore
+msgid "You didn't catch a Selazara, you caught its coat. Forway's tailors pay for it either way."
+msgstr "لم تصطد سيلازارا، بل اصطدت معطفها. خيّاطو فورواي يدفعون ثمنه على أي حال."
+
 #, c-format
 msgid "You kept him fishing for %d day."
 msgid_plural "You kept him fishing for %d days."
@@ -6136,6 +6732,10 @@ msgstr "Z"
 
 msgid "z"
 msgstr "z"
+
+#. data/fish.json: zanfuku.name
+msgid "Zanfuku"
+msgstr "زانفوكو"
 
 msgid "Zone"
 msgstr "المنطقة"

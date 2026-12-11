@@ -121,10 +121,15 @@ static func loan_rate(save: Dictionary, base_rate: float) -> float:
 	return maxf(base_rate - level(save, "barter") * barter_loan(), float(b.get("loan_floor", 0.01)))
 
 
-## Fish Sinoi has a sense for: one more per Fish sense point, in order.
+## Fish Sinoi has a sense for: 'per_point' more per Fish sense point, in order.
 static func sensed(save: Dictionary) -> Array:
 	var order: Array = config().get("skills", {}).get("sense", {}).get("order", [])
-	return order.slice(0, mini(level(save, "sense") + Inn.sense_bonus(save), order.size()))
+	return order.slice(0, mini((level(save, "sense") + Inn.sense_bonus(save)) * sense_per_point(), order.size()))
+
+
+## How many more fish each Fish sense point reveals (issue #484).
+static func sense_per_point() -> int:
+	return maxi(1, int(config().get("skills", {}).get("sense", {}).get("per_point", 1)))
 
 
 ## With any Fish sense (a point, or an inn's bonus), Sinoi also senses whether
@@ -218,11 +223,8 @@ static func sense_at(save: Dictionary, place: String, kind := "") -> Dictionary:
 			kinds.append(str(f.kind))
 	for id in sensed(save):
 		var fish := FishCatalog.entry(str(id))
-		var places: Array = fish.get("places", [])
-		if not places.is_empty() and not places.has(place):
-			continue
 		var waters: Array = fish.get("waters", [])
-		if not kinds.any(func(k): return waters.has(k)):
+		if not kinds.any(func(k): return waters.has(k) and FishCatalog.lives_at(fish, place, k)):
 			continue
 		for t in fish.get("times", ["day", "night"]):
 			out[t].append(fish)
@@ -243,4 +245,7 @@ static func describe(fish: Dictionary) -> String:
 		for p in places:
 			names.append(TranslationServer.translate(str(Travel.place(str(p)).get("name", p))))
 		text += ", " + TranslationServer.translate("only at %s") % ", ".join(names)
+	elif not (fish.get("habitat", []) as Array).is_empty():
+		# Its World Lore waters (issue #484), as its region says them.
+		text += ", " + TranslationServer.translate("only in %s") % TranslationServer.translate(str(fish.get("region", "")))
 	return text

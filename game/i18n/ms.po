@@ -47,6 +47,10 @@ msgstr "Kawanan Bagarisa"
 msgid "A bandit camp, left behind"
 msgstr "Khemah penyamun yang ditinggalkan"
 
+#. data/fish.json: medgarupa.description
+msgid "A bear of a grouper. Slide out of its reef cave, reel against its pull, then shake out of its hug."
+msgstr "Kerapu sebesar beruang. Gelongsor keluar dari gua terumbunya, gulung melawan sedutannya, kemudian goncang lepas dari pelukannya."
+
 #, c-format
 msgid "A bed for the night in %s. Energy now: %d of %d."
 msgstr "Katil untuk semalam di %s. Tenaga sekarang: %d daripada %d."
@@ -56,6 +60,10 @@ msgstr "Beg galas yang lebih baik ada lebih banyak tab, semuanya sama saiz: lebi
 
 msgid "A big Forway loan and a shark loan in every region, with an empty purse."
 msgstr "Pinjaman besar Forway dan pinjaman along di setiap wilayah, dengan dompet kosong."
+
+#. data/fish.json: selazara.description
+msgid "A big-eyed seal that slips out of its skin. Keep up with it, then hold on with two fingers."
+msgstr "Anjing laut bermata besar yang menyelinap keluar dari kulitnya. Ikut rapat, kemudian pegang dengan dua jari."
 
 msgid "A bite out of your fish!"
 msgstr "Ikan kau digigit!"
@@ -81,6 +89,10 @@ msgstr "Katil di atas kapal (percuma)"
 msgid "A caravan of travelling merchants has a big campfire going. They wave Sinoi over: there's stew, songs and room by the fire."
 msgstr "Satu kafilah pedagang kembara menyalakan unggun api besar. Mereka melambai Sinoi: ada sup, lagu dan ruang di tepi api."
 
+#. data/fish.json: nutaranha.description
+msgid "A deep-sea web spinner. Hook it through its spinning web, then steer the lure down to it."
+msgstr "Penganyam jaring laut dalam. Kailkan ia melalui jaringnya yang berpusing, kemudian bawa umpan turun kepadanya."
+
 #. data/fish.json: ptaina.description
 msgid "A deep-water drum that stuns what it hunts. Shake through its hum, keep to its depth while your sense of direction swims, then reel it in."
 msgstr "Ikan gelama laut dalam yang memengsankan mangsanya. Tahan dengungnya, kekal pada kedalamannya ketika deria arah anda berpusing, kemudian gulung ia masuk."
@@ -100,6 +112,10 @@ msgstr "Rondaan Forway"
 msgid "A friendly Egua trots up and carries Sinoi's pack for a while."
 msgstr "Seekor Egua yang ramah datang berlari anak dan membawa barang Sinoi untuk seketika."
 
+#. data/fish.json: botoruka.description
+msgid "A frilly pink river dolphin that shows you what you want to see. Keep to its true colour, its wake and its depth."
+msgstr "Ikan lumba-lumba sungai merah jambu berinsang berumbai yang menunjukkan apa yang kamu mahu lihat. Ikut warna sebenar, jejak dan kedalamannya."
+
 #. data/road_events.json: giant_sanbi.title (an event on the road; kid friendly, plain words)
 msgid "A giant Sanbi"
 msgstr "Sanbi gergasi"
@@ -108,9 +124,21 @@ msgstr "Sanbi gergasi"
 msgid "A giant Sanbi rises next to the boat and stares right at Sinoi."
 msgstr "Seekor Sanbi gergasi timbul di sebelah bot dan merenung tepat ke arah Sinoi."
 
+#. data/fish.json: serrame.description
+msgid "A gliding sawfish that burns out. Ride its swell, chase its wake, then reel it in."
+msgstr "Ikan todak yang meluncur lalu keletihan. Tunggang alunnya, kejar jejaknya, kemudian gulung."
+
 #. data/junk.json: junk_gold_ring.lore (a line about it)
 msgid "A gold ring someone lost to the water."
 msgstr "Cincin emas yang hilang di dalam air."
+
+#. data/fish.json: tainhamu.description
+msgid "A greedy dock mullet. Keep up with it, then shake loose whatever it swallowed."
+msgstr "Ikan belanak dermaga yang gelojoh. Ikut rapat, kemudian goncang keluar apa yang ditelannya."
+
+#. data/fish.json: medgarupa.lore
+msgid "A grouper the size of a bear sits in its reef cave and opens its mouth, and the water just goes in. Divers too."
+msgstr "Kerapu sebesar beruang duduk dalam gua terumbunya dan membuka mulut, dan air terus masuk. Penyelam pun."
 
 msgid "A Hash fish counts as half: not every Cruro wants to eat one. Fish he gives go in your backpack."
 msgstr "Ikan Hash dikira separuh: bukan semua Cruro nak makannya. Ikan yang dia beri masuk ke beg kau."
@@ -118,6 +146,10 @@ msgstr "Ikan Hash dikira separuh: bukan semua Cruro nak makannya. Ikan yang dia 
 #. data/fish.json: bagnazu.description
 msgid "A heavy bottom-feeder. Reel it up, then keep up as it wanders."
 msgstr "Ikan dasar yang berat. Tarik ia naik, kemudian ikut ia merayau."
+
+#. data/fish.json: bozumola.description
+msgid "A heavy-souled sunfish. Steer the lure down to it, shake through its ink, then reel up the weight."
+msgstr "Ikan matahari berjiwa berat. Bawa umpan turun kepadanya, goncang lepas dari dakwatnya, kemudian tarik naik beratnya."
 
 #. data/road_events.json: bagarisa_herd.text (an event on the road; kid friendly, plain words)
 msgid "A herd of Bagarisa blocks the road. They smell terrible and don't want to move."
@@ -142,13 +174,33 @@ msgstr "Sekawanan besar ikan berenang melepasi bot. Sinoi capai jorannya: masa u
 msgid "A Husband Out of This World"
 msgstr "A Husband Out of This World"
 
+#. data/fish.json: samiena.description
+msgid "A laughing scavenger shark. Spear it as it circles, then reel it in."
+msgstr "Jerung pemakan bangkai yang ketawa. Tombak ia semasa ia berpusing, kemudian gulung."
+
 #. data/fish.json: karkoi.description
 msgid "A lazy pond fish. It drifts about and gives up quickly."
 msgstr "Ikan kolam yang malas. Ia hanyut dan cepat mengalah."
 
+#. data/fish.json: trutawa.description
+msgid "A leaping mountain trout. Ride the current with it, up and down, as it leaps and glides."
+msgstr "Ikan trout gunung yang melompat. Naik turun bersamanya di arus semasa ia melompat dan meluncur."
+
 #. data/junk.json: junk_rubbery_vine.lore (a line about it)
 msgid "A length of the Wood People's rubbery vine. Good as rope."
 msgstr "Sepotong akar getah Wood People. Elok dibuat tali."
+
+#. data/fish.json: tobilula.description
+msgid "A little flying fish. Keep it inside the wave as it skims and dives."
+msgstr "Ikan terbang kecil. Simpan ia dalam ombak semasa ia meluncur dan menyelam."
+
+#. data/fish.json: hotasol.description
+msgid "A little panfish that glows. Kick the lure through the rings in its colour; when it flashes, the colour changes."
+msgstr "Ikan kecil yang bercahaya. Tendang umpan melalui gelang sewarna dengannya; bila ia berkelip, warnanya bertukar."
+
+#. data/fish.json: kasabodi.description
+msgid "A little thief of the rocks. Keep the crabs off your catch while it fights."
+msgstr "Pencuri kecil di celah batu. Jauhkan ketam dari tangkapan kamu semasa ia melawan."
 
 #. data/junk.json: junk_gold_nugget.lore (a line about it)
 msgid "A lump of gold, washed into the water from who knows where."
@@ -265,6 +317,10 @@ msgstr "Kekili memberi setiap ikan yang terkena mata kail permulaan awal. Gerakk
 msgid "A ring set with a pearl, lost to the water."
 msgstr "Cincin bertatahkan mutiara, hilang di dalam air."
 
+#. data/fish.json: ormorea.description
+msgid "A rock eel that coils into a ring. Drop through its coils, then reel against its locked bite."
+msgstr "Belut batu yang bergulung menjadi gelang. Jatuh melalui gulungannya, kemudian gulung melawan gigitannya yang tak lepas."
+
 #. data/gear.json: camp_bedroll.about
 msgid "A rolled blanket and a fost stone to see by. Better than the bare ground."
 msgstr "Selimut bergulung dan batu fost sebagai lampu. Lebih baik daripada tanah kosong."
@@ -304,8 +360,10 @@ msgstr "Ribut pasir menutup jalan. Sinoi tak nampak apa-apa."
 msgid "A sense for trouble on the road: first how much is waiting, then what it is, then how to slip past it."
 msgstr "Deria untuk masalah di jalan: mula-mula berapa banyak yang menunggu, kemudian apa ia, kemudian cara menyelinap melepasinya."
 
-msgid "A sense for where and when one more fish bites, and the weather one more day ahead, a point."
-msgstr "Setiap mata: deria di mana dan bila seekor lagi ikan makan umpan, dan cuaca sehari lebih awal."
+#, c-format
+msgid "A sense for where and when %d more fish bites, and the weather one more day ahead, a point."
+msgid_plural "A sense for where and when %d more fish bite, and the weather one more day ahead, a point."
+msgstr[0] "Deria di mana dan bila %d lagi ikan menggigit, dan cuaca sehari lagi ke depan, setiap mata."
 
 msgid "A shark loan is long overdue and the danger is high: each night the sharks may threaten Itanema."
 msgstr "Pinjaman along sudah lama tertunggak dan bahaya tinggi: setiap malam along mungkin mengugut Itanema."
@@ -319,6 +377,10 @@ msgstr "Yang berkilat! Sesetengah pasar bayar lebih kerana rupanya."
 #. data/fish.json: dock_sanbi.description
 msgid "A small, plain offshoot of the Sanbi that lives off the docks: the same big lips and eyes, half the fight, and hardly worth selling."
 msgstr "Sejenis Sanbi kecil dan biasa yang hidup di jeti: bibir dan mata besar yang sama, separuh perlawanan, dan hampir tak berbaloi dijual."
+
+#. data/fish.json: tarukapa.description
+msgid "A snapping turtle of the fords. Reel against its grip, then get it across the current."
+msgstr "Penyu sentap di tempat penyeberangan. Gulung melawan cengkamannya, kemudian bawa ia merentas arus."
 
 msgid "A stable: Eguas at the usual price. Keeping one costs a pearl a night."
 msgstr "Kandang: Egua pada harga biasa. Membela seekor berharga satu Pearl semalam."
@@ -342,6 +404,10 @@ msgstr "Katil jerami dan roti."
 msgid "A stray Egua"
 msgstr "Egua sesat"
 
+#. data/fish.json: piraspa.description
+msgid "A striped swarm fish. It bolts down the river: dodge the rocks and logs."
+msgstr "Ikan kawan berjalur. Ia meluru ke hilir: elak batu dan kayu balak."
+
 #. data/road_events.json: sundeath_patrol.title (an event on the road; kid friendly, plain words)
 msgid "A Sundeath patrol"
 msgstr "Rondaan Sundeath"
@@ -361,6 +427,14 @@ msgstr "Sekawan Walking Skin hanyut keluar dari Bahyum, betul-betul merentasi la
 msgid "A tamed Egua was tied behind the cart. It's Sinoi's now!"
 msgstr "Seekor Egua jinak terikat di belakang pedati. Sekarang ia milik Sinoi!"
 
+#. data/fish.json: ambiru.description
+msgid "A three-tailed weather fish. Ride the storm swell with it."
+msgstr "Ikan cuaca berekor tiga. Tunggang alun ribut bersamanya."
+
+#. data/fish.json: galokamp.description
+msgid "A tiny reef fish with a big temper. It darts from coral to coral: slide it to the hook."
+msgstr "Ikan terumbu kecil yang panas baran. Ia meluru dari karang ke karang: gelongsorkan ia ke mata kail."
+
 #. data/junk.json: junk_rakuja_vine.lore (a line about it)
 msgid "A torn strand of the vine that only grows where it's cold."
 msgstr "Seutas akar yang hanya tumbuh di tempat sejuk, terkoyak."
@@ -369,6 +443,14 @@ msgstr "Seutas akar yang hanya tumbuh di tempat sejuk, terkoyak."
 msgid "A trip costs %s; you have %s."
 msgstr "Satu perjalanan memancing berharga %s; kau ada %s."
 
+#. data/fish.json: seijau.description
+msgid "A tusked cod of the cold south. Jig it up, then keep the ice off the line."
+msgstr "Ikan kod bertaring dari selatan yang dingin. Sentak ia naik, kemudian jauhkan ais dari tali."
+
+#. data/fish.json: dugoshi.description
+msgid "A tusked sea cow. Reel it out of the meadow, shake it loose from the seabed, then follow its wake."
+msgstr "Lembu laut bertaring. Gulung ia keluar dari padang, goncang ia lepas dari dasar laut, kemudian ikut jejaknya."
+
 #. data/road_events.json: village_festival.title (an event on the road; kid friendly, plain words)
 msgid "A village festival"
 msgstr "Pesta kampung"
@@ -376,6 +458,14 @@ msgstr "Pesta kampung"
 #. data/road_events.json: village_festival.text (an event on the road; kid friendly, plain words)
 msgid "A village throws a party: free food, loud music and lots of dancing."
 msgstr "Sebuah kampung mengadakan pesta: makanan percuma, muzik kuat dan banyak tarian."
+
+#. data/fish.json: topiela.description
+msgid "A walking mudfish. Hop it across the currents to the bank."
+msgstr "Ikan lumpur yang berjalan. Lompatkan ia merentas arus hingga ke tebing."
+
+#. data/fish.json: nykuma.description
+msgid "A water horse with a sticky mane. Untangle the line from its mane before it drags the lure down."
+msgstr "Kuda air bersurai melekit. Leraikan tali dari surainya sebelum ia menyeret umpan ke bawah."
 
 #. data/fight_modes.json: leap_hold.hint
 msgid "A wave of current flows in. Hold anywhere to swim up, let go to sink: keep the fish inside the wave."
@@ -401,6 +491,10 @@ msgstr "Seekor Winga membawa sampul biru bermeterai hitam Forway: bayaran pinjam
 #. data/road_events.json: wozen_pack.title (an event on the road; kid friendly, plain words)
 msgid "A Wozen pack"
 msgstr "Sekumpulan Wozen"
+
+#. data/fish.json: lyngame.description
+msgid "A young island turtle (the big ones are left alone). Keep to its depth, reel it up, then hold it with two fingers."
+msgstr "Penyu pulau muda (yang besar dibiarkan). Kekal pada kedalamannya, gulung naik, kemudian pegang dengan dua jari."
 
 #. data/calendar.json: era (After Ganyrami)
 msgid "A.G."
@@ -477,6 +571,10 @@ msgstr "Hampir sampai ke hati seterusnya. Beberapa jualan lagi di sini."
 msgid "Also called: %s"
 msgstr "Juga dipanggil: %s"
 
+#. data/fish.json: ambiru.name
+msgid "Ambiru"
+msgstr "Ambiru"
+
 msgid "Amethyst"
 msgstr "Amethyst"
 
@@ -500,6 +598,10 @@ msgstr "Kekili Amethyst"
 msgid "An active, touch-first pixel-art fishing game set in the world of #HusbandOutWorld."
 msgstr "Permainan memancing seni piksel yang aktif dan mengutamakan sentuhan, berlatarkan dunia #HusbandOutWorld."
 
+#. data/fish.json: luchuka.description
+msgid "An ambush hunter of the reeds. Cut it out of the weeds, then reel it in."
+msgstr "Pemburu hendap di celah rumpun. Potong ia keluar dari rumpai, kemudian gulung."
+
 #, c-format
 msgid "An answer should fly back in about %d day."
 msgid_plural "An answer should fly back in about %d days."
@@ -514,6 +616,10 @@ msgstr "Ada pengiring. Rumah tumpangan tepi jalan separuh harga."
 #. data/road_events.json: bandit_leftovers.text (an event on the road; kid friendly, plain words)
 msgid "An overturned cart, a cold fire, sacks torn open: bandits left in a hurry. Something big shifts behind the cart. It could be a trap."
 msgstr "Pedati terbalik, unggun api sejuk, guni terkoyak: penyamun pergi tergesa-gesa. Sesuatu yang besar bergerak di belakang pedati. Mungkin ini perangkap."
+
+#. data/fish.json: zanfuku.description
+msgid "An owl-eyed night fish. Jig it up through the ice, then keep up as it glides away."
+msgstr "Ikan malam bermata burung hantu. Sentak ia naik melalui ais, kemudian ikut rapat semasa ia meluncur pergi."
 
 msgid "Any sale here now fills the next heart."
 msgstr "Jualan apa pun di sini sekarang mengisi hati seterusnya."
@@ -573,6 +679,10 @@ msgstr "Aset: semua seni"
 msgid "At %s"
 msgstr "Di %s"
 
+#. data/fish.json: hotasol.lore
+msgid "At dusk the shallows of Freeish Bay light up with little yellow sparks: Hotasols looking for a date. Every predator follows the glow."
+msgstr "Waktu senja, air cetek Freeish Bay menyala dengan percikan kuning kecil: Hotasol mencari pasangan. Setiap pemangsa mengikut cahayanya."
+
 msgid "At Freeish, three days before the festival starts there."
 msgstr "Di Freeish, tiga hari sebelum pesta bermula di sana."
 
@@ -582,6 +692,10 @@ msgstr "Paling banyak %d bingkai sesaat. Jimat bateri, rupanya sama."
 
 msgid "at night"
 msgstr "waktu malam"
+
+#. data/fish.json: nykuma.lore
+msgid "At night a gray horse stands in the shallows of the mountain lakes. Don't touch it. Its mane is sticky."
+msgstr "Pada waktu malam, seekor kuda kelabu berdiri di air cetek tasik gunung. Jangan sentuh. Surainya melekit."
 
 #, c-format
 msgid "At the tavern, Sinoi overhears merchants heading to %s. They have room on their wagon, and they'd take him along for free."
@@ -640,6 +754,15 @@ msgstr "Beg galas"
 #. data/waters.json: S9.name
 msgid "Badwater"
 msgstr "Badwater"
+
+#. data/fish.json: samiena.region
+#. data/fish.json: hash_samiena.region
+msgid "Badwater and Eastreach"
+msgstr "Badwater dan Eastreach"
+
+#. data/fish.json: samiena.lore
+msgid "Badwater is where the Hash things die. The Samiena eats them, and doesn't get sick. At night it giggles under the hull."
+msgstr "Badwater ialah tempat makhluk Hash mati. Samiena memakannya dan tak jatuh sakit. Waktu malam ia ketawa kecil di bawah bot."
 
 #, c-format
 msgid "Bag %d/%d"
@@ -729,6 +852,16 @@ msgstr "Blocked Road Inn"
 msgid "Blood"
 msgstr "Blood"
 
+#. data/fish.json: zanfuku.region
+#. data/fish.json: hash_zanfuku.region
+msgid "Blood Lakes and Sweetlake"
+msgstr "Blood Lakes dan Sweetlake"
+
+#. data/fish.json: nykuma.region
+#. data/fish.json: hash_nykuma.region
+msgid "Blood Lakes and the Tolerideme Sea"
+msgstr "Blood Lakes dan Tolerideme Sea"
+
 #. data/inns.json: names.Flatland.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Boiling Ramen Inn"
 msgstr "Boiling Ramen Inn"
@@ -761,9 +894,17 @@ msgstr "Kedua-dua petak!"
 msgid "Both Tusks Hotel"
 msgstr "Both Tusks Hotel"
 
+#. data/fish.json: botoruka.name
+msgid "Botoruka"
+msgstr "Botoruka"
+
 #. data/achievements.json: bounty_paid.name
 msgid "Bounty Paid"
 msgstr "Ganjaran dibayar"
+
+#. data/fish.json: bozumola.name
+msgid "Bozumola"
+msgstr "Bozumola"
 
 msgid "Break"
 msgstr "Putus"
@@ -1095,6 +1236,21 @@ msgstr "Pemburu Cruro"
 msgid "Cruro hunters block the path and grunt at Sinoi's backpack."
 msgstr "Pemburu Cruro menghalang laluan dan mendengus pada beg galas Sinoi."
 
+#. data/fish.json: piraspa.region
+#. data/fish.json: hash_piraspa.region
+msgid "Cruro Swamps and Forkwaters"
+msgstr "Cruro Swamps dan Forkwaters"
+
+#. data/fish.json: topiela.region
+#. data/fish.json: hash_topiela.region
+msgid "Cruro Swamps and the banks of Lukewarm Lake"
+msgstr "Cruro Swamps dan tebing Lukewarm Lake"
+
+#. data/fish.json: piratu.region
+#. data/fish.json: hash_piratu.region
+msgid "Cruro Swamps and the Shared Delta"
+msgstr "Cruro Swamps dan Shared Delta"
+
 msgid "Cruros can't talk, but this one writes. Today's trades, from his journal:"
 msgstr "Cruro tak boleh bercakap, tapi yang ini menulis. Tawaran hari ini, dari bukunya:"
 
@@ -1398,9 +1554,18 @@ msgstr "Lautan dalam, dekat delta"
 msgid "Deltacross"
 msgstr "Deltacross"
 
+#. data/fish.json: galokamp.lore
+msgid "Deltacross has fish fights. Two Galokamps go in a bowl, the combs go up, and the whole tavern throws Pearls on the table."
+msgstr "Deltacross ada laga ikan. Dua Galokamp dalam mangkuk, jengger naik, dan seluruh kedai minum membaling Pearls ke meja."
+
 #. data/waters.json: S4.name
 msgid "Deltamouth"
 msgstr "Deltamouth"
+
+#. data/fish.json: galokamp.region
+#. data/fish.json: hash_galokamp.region
+msgid "Deltamouth and Sanbi Bay"
+msgstr "Deltamouth dan Sanbi Bay"
 
 msgid "Demo"
 msgstr "Demo"
@@ -1467,6 +1632,10 @@ msgstr "Siap!"
 #, c-format
 msgid "Done: %d fights in %d s."
 msgstr "Siap: %d perlawanan dalam %d s."
+
+#. data/fish.json: nutaranha.lore
+msgid "Down in the Deep, where there's no light, something spins sticky webs and waits. Haul one up and the whole boat gets slimed."
+msgstr "Di Laut Dalam yang tiada cahaya, sesuatu menganyam jaring melekit dan menunggu. Tarik seekor dan seluruh bot penuh lendir."
 
 #. data/sinoi_lines.json: Sinoi mumbles (strain). It means: Don't you dare... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Do’n’yo’DAR’…"
@@ -1535,6 +1704,10 @@ msgstr[0] "Tamat tempoh dalam %d hari."
 
 msgid "Due today."
 msgstr "Tamat tempoh hari ini."
+
+#. data/fish.json: dugoshi.name
+msgid "Dugoshi"
+msgstr "Dugoshi"
 
 msgid "During the festival a White Roundie is always on the shore there, eats more fish, and pays you back more often."
 msgstr "Semasa pesta, sentiasa ada White Roundie di pantai sana, ia makan lebih banyak ikan dan lebih kerap membalas."
@@ -1609,6 +1782,10 @@ msgstr "Tenaga"
 msgid "Every catch is worth 20% more."
 msgstr "Setiap tangkapan bernilai 20% lebih."
 
+#. data/fish.json: botoruka.lore
+msgid "Every Deltacross party has a story about a charming stranger who left before dawn. The locals blame the Botoruka."
+msgstr "Setiap pesta di Deltacross ada kisah orang asing menawan yang pergi sebelum subuh. Penduduk menyalahkan Botoruka."
+
 #. data/achievements.json: every_fin.name
 msgid "Every Fin"
 msgstr "Setiap sirip"
@@ -1632,6 +1809,10 @@ msgstr "Setiap Pearl ikan yang dijual Sinoi di sini menjadikannya kawan pedagang
 #. data/achievements.json: every_port.name
 msgid "Every Port"
 msgstr "Setiap pelabuhan"
+
+#. data/fish.json: piratu.lore
+msgid "Every twenty minutes, all over the Cruro swamps: hrrrk. That's the Piratu coming up for air. Bring a saw."
+msgstr "Setiap dua puluh minit, di seluruh paya Cruro: hrrrk. Itu Piratu naik mengambil nafas. Bawa gergaji."
 
 #. data/junk.json: junk_empty_nari_gel_vial.lore (a line about it)
 msgid "Everyone buys nari gels, so their empty vials end up everywhere, the water included."
@@ -1832,6 +2013,20 @@ msgstr "Fogged Window Hotel"
 msgid "Fogwater"
 msgstr "Fogwater"
 
+#. data/fish.json: lyngame.region
+#. data/fish.json: hash_lyngame.region
+msgid "Fogwater and Aldemeri Reach"
+msgstr "Fogwater dan Aldemeri Reach"
+
+#. data/fish.json: selazara.region
+#. data/fish.json: hash_selazara.region
+msgid "Fogwater and the Whiteland Sea"
+msgstr "Fogwater dan Whiteland Sea"
+
+#. data/fish.json: lyngame.lore
+msgid "Fogwater sailors never cook on an island they didn't see yesterday. Light a fire on a Lyngame and it dives."
+msgstr "Kelasi Fogwater tak pernah memasak di pulau yang semalam tiada. Nyalakan api di atas Lyngame dan ia menyelam."
+
 msgid "Follow the ball"
 msgstr "Ikut bola"
 
@@ -1844,6 +2039,13 @@ msgstr "Ikut alur air"
 #. data/inns.json: names.Freeish.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "FoodShare Inn"
 msgstr "FoodShare Inn"
+
+#. data/fish.json: luchuka.region
+#. data/fish.json: tarukapa.region
+#. data/fish.json: hash_luchuka.region
+#. data/fish.json: hash_tarukapa.region
+msgid "Forkwaters and Freeish Bay"
+msgstr "Forkwaters dan Freeish Bay"
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Forrday"
@@ -1949,6 +2151,11 @@ msgstr "Freeday"
 msgid "Freeish"
 msgstr "Freeish"
 
+#. data/fish.json: hotasol.region
+#. data/fish.json: hash_hotasol.region
+msgid "Freeish Bay, Forkwaters and Lukewarm Lake"
+msgstr "Freeish Bay, Forkwaters dan Lukewarm Lake"
+
 #. data/road_events.json: omens.tracks (a sign or a rumour on the road)
 msgid "Fresh tracks cross the road. Something big came this way."
 msgstr "Jejak baharu merentasi jalan. Sesuatu yang besar lalu di sini."
@@ -1994,6 +2201,10 @@ msgstr[0] "Dapat %d bar tenaga."
 msgid "Gained %d XP."
 msgstr "Dapat %d XP."
 
+#. data/fish.json: galokamp.name
+msgid "Galokamp"
+msgstr "Galokamp"
+
 msgid "Game over"
 msgstr "Permainan tamat"
 
@@ -2012,9 +2223,16 @@ msgstr "Gannday"
 msgid "Ganyrami"
 msgstr "Ganyrami"
 
+#. data/fish.json: kasabodi.region
+#. data/fish.json: hash_kasabodi.region
 #. data/waters.json: S5.name
 msgid "Ganyrami Bay"
 msgstr "Ganyrami Bay"
+
+#. data/fish.json: dugoshi.region
+#. data/fish.json: hash_dugoshi.region
+msgid "Ganyrami Bay and Midwater"
+msgstr "Ganyrami Bay dan Midwater"
 
 #. data/land_games.json: sneak_across.hint (how to play it)
 msgid "Get across without being caught. Tap to step forward a row, swipe left or right to sidestep, swipe down to step back. Don't wait too long: the danger closes in."
@@ -2258,9 +2476,25 @@ msgstr "Lebih kuat!"
 msgid "Harpoon Swing"
 msgstr "Hayunan Tempuling"
 
+#. data/fish.json: hash_ambiru.name
+msgid "Hash Ambiru"
+msgstr "Hash Ambiru"
+
 #. data/fish.json: hash_bagnazu.name
 msgid "Hash Bagnazu"
 msgstr "Hash Bagnazu"
+
+#. data/fish.json: hash_botoruka.name
+msgid "Hash Botoruka"
+msgstr "Hash Botoruka"
+
+#. data/fish.json: hash_bozumola.name
+msgid "Hash Bozumola"
+msgstr "Hash Bozumola"
+
+#. data/fish.json: hash_dugoshi.name
+msgid "Hash Dugoshi"
+msgstr "Hash Dugoshi"
 
 #. data/fish.json: hash_fihi.name
 msgid "Hash Fihi"
@@ -2284,6 +2518,14 @@ msgstr "Ikan Hash jarang memakan umpan di sini."
 msgid "Hash fish sometimes bite here at night."
 msgstr "Pada waktu malam, ikan Hash kadang-kadang memakan umpan di sini."
 
+#. data/fish.json: hash_galokamp.name
+msgid "Hash Galokamp"
+msgstr "Hash Galokamp"
+
+#. data/fish.json: hash_hotasol.name
+msgid "Hash Hotasol"
+msgstr "Hash Hotasol"
+
 #. data/achievements.json: hash_hunter.name
 msgid "Hash Hunter"
 msgstr "Pemburu Hash"
@@ -2292,13 +2534,93 @@ msgstr "Pemburu Hash"
 msgid "Hash Karkoi"
 msgstr "Hash Karkoi"
 
+#. data/fish.json: hash_kasabodi.name
+msgid "Hash Kasabodi"
+msgstr "Hash Kasabodi"
+
+#. data/fish.json: hash_luchuka.name
+msgid "Hash Luchuka"
+msgstr "Hash Luchuka"
+
+#. data/fish.json: hash_lyngame.name
+msgid "Hash Lyngame"
+msgstr "Hash Lyngame"
+
 #. data/fish.json: hash_magatum.name
 msgid "Hash Magatum"
 msgstr "Hash Magatum"
 
+#. data/fish.json: hash_medgarupa.name
+msgid "Hash Medgarupa"
+msgstr "Hash Medgarupa"
+
+#. data/fish.json: hash_nutaranha.name
+msgid "Hash Nutaranha"
+msgstr "Hash Nutaranha"
+
+#. data/fish.json: hash_nykuma.name
+msgid "Hash Nykuma"
+msgstr "Hash Nykuma"
+
+#. data/fish.json: hash_ormorea.name
+msgid "Hash Ormorea"
+msgstr "Hash Ormorea"
+
+#. data/fish.json: hash_piraspa.name
+msgid "Hash Piraspa"
+msgstr "Hash Piraspa"
+
+#. data/fish.json: hash_piratu.name
+msgid "Hash Piratu"
+msgstr "Hash Piratu"
+
+#. data/fish.json: hash_rusiara.name
+msgid "Hash Rusiara"
+msgstr "Hash Rusiara"
+
+#. data/fish.json: hash_samiena.name
+msgid "Hash Samiena"
+msgstr "Hash Samiena"
+
 #. data/fish.json: hash_sanbi.name
 msgid "Hash Sanbi"
 msgstr "Hash Sanbi"
+
+#. data/fish.json: hash_seijau.name
+msgid "Hash Seijau"
+msgstr "Hash Seijau"
+
+#. data/fish.json: hash_selazara.name
+msgid "Hash Selazara"
+msgstr "Hash Selazara"
+
+#. data/fish.json: hash_serrame.name
+msgid "Hash Serrame"
+msgstr "Hash Serrame"
+
+#. data/fish.json: hash_tainhamu.name
+msgid "Hash Tainhamu"
+msgstr "Hash Tainhamu"
+
+#. data/fish.json: hash_tarukapa.name
+msgid "Hash Tarukapa"
+msgstr "Hash Tarukapa"
+
+#. data/fish.json: hash_tobilula.name
+msgid "Hash Tobilula"
+msgstr "Hash Tobilula"
+
+#. data/fish.json: hash_topiela.name
+msgid "Hash Topiela"
+msgstr "Hash Topiela"
+
+#. data/fish.json: hash_trutawa.name
+msgid "Hash Trutawa"
+msgstr "Hash Trutawa"
+
+#. data/fish.json: hash_zanfuku.name
+msgid "Hash Zanfuku"
+msgstr "Hash Zanfuku"
 
 #, c-format
 msgid "Hauled in %d catch!"
@@ -2375,6 +2697,32 @@ msgid "Hifuna"
 msgstr "Hifuna"
 
 #. data/fish.json: hash_karkoi.lore
+#. data/fish.json: hash_hotasol.lore
+#. data/fish.json: hash_galokamp.lore
+#. data/fish.json: hash_tobilula.lore
+#. data/fish.json: hash_kasabodi.lore
+#. data/fish.json: hash_piraspa.lore
+#. data/fish.json: hash_tainhamu.lore
+#. data/fish.json: hash_trutawa.lore
+#. data/fish.json: hash_topiela.lore
+#. data/fish.json: hash_ambiru.lore
+#. data/fish.json: hash_zanfuku.lore
+#. data/fish.json: hash_nutaranha.lore
+#. data/fish.json: hash_luchuka.lore
+#. data/fish.json: hash_ormorea.lore
+#. data/fish.json: hash_seijau.lore
+#. data/fish.json: hash_tarukapa.lore
+#. data/fish.json: hash_rusiara.lore
+#. data/fish.json: hash_selazara.lore
+#. data/fish.json: hash_nykuma.lore
+#. data/fish.json: hash_serrame.lore
+#. data/fish.json: hash_samiena.lore
+#. data/fish.json: hash_dugoshi.lore
+#. data/fish.json: hash_medgarupa.lore
+#. data/fish.json: hash_botoruka.lore
+#. data/fish.json: hash_bozumola.lore
+#. data/fish.json: hash_piratu.lore
+#. data/fish.json: hash_lyngame.lore
 msgid "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof."
 msgstr "Racun Hifuna meresap ke dalam airnya: lebih besar, senget dan garang. Tiada siapa memakannya; papan ganjaran membayar untuk bukti."
 
@@ -2438,6 +2786,10 @@ msgstr "Rumah di %s"
 msgid "Hooked!"
 msgstr "Kena kail!"
 
+#. data/fish.json: hotasol.name
+msgid "Hotasol"
+msgstr "Hotasol"
+
 msgid "Hurry"
 msgstr "Cepat"
 
@@ -2455,6 +2807,10 @@ msgstr "Jika dia tepati, ambil di mana-mana kedutaan Forway mulai %s."
 #. data/fish.json: hash_fihi.lore
 msgid "If the Fihi of Lukewarm Lake eat people, the Hash ones eat boats. A bounty for the bold."
 msgstr "Kalau Fihi Lukewarm Lake makan orang, yang Hash makan bot. Ganjaran untuk yang berani."
+
+#. data/fish.json: rusiara.lore
+msgid "If you hear a woman singing over Sweetlake at dusk, it isn't a woman. Keep walking."
+msgstr "Jika kamu dengar wanita menyanyi di atas Sweetlake waktu senja, itu bukan wanita. Teruskan berjalan."
 
 msgid "Illustrator WIP"
 msgstr "Dalam kerja pelukis"
@@ -2518,6 +2874,10 @@ msgstr "Tak muat di situ"
 msgid "It dove!"
 msgstr "Ia menyelam!"
 
+#. data/fish.json: tarukapa.lore
+msgid "It drags drinking Eguas under at the fords, until you bow. It bows back, spills the water from its dish, and goes weak."
+msgstr "Ia menyeret Egua yang minum di penyeberangan ke dalam air, sehingga kamu tunduk. Ia tunduk semula, air di piringnya tumpah, dan ia menjadi lemah."
+
 msgid "It got away"
 msgstr "Ia terlepas"
 
@@ -2535,6 +2895,30 @@ msgstr "Ia menelan ikan itu dan berdengung gembira."
 #, c-format
 msgid "It gulps the fish down, then nudges something across the sand to you: %s!"
 msgstr "Ia menelan ikan itu, kemudian menolak sesuatu di atas pasir kepada kau: %s!"
+
+#. data/fish.json: trutawa.lore
+msgid "It leaps out of the cold lakes on wing-like fins to snatch insects mid-air. Fost Run's shiny ones fetch more."
+msgstr "Ia melompat dari tasik sejuk dengan sirip seperti sayap untuk menyambar serangga di udara. Yang berkilat dari Fost Run lebih mahal."
+
+#. data/fish.json: luchuka.lore
+msgid "It lies in the reeds like a log with teeth. Freeish grandmothers say it grants a wish if you let it go. It doesn't. It bites."
+msgstr "Ia berbaring di rumpun seperti kayu balak bergigi. Nenek-nenek Freeish kata ia tunaikan hajat jika dilepaskan. Tidak. Ia menggigit."
+
+#. data/fish.json: ormorea.lore
+msgid "It lives in the rocks under Forway's lighthouse. Once it bites, it can't be pried off."
+msgstr "Ia tinggal di celah batu di bawah rumah api Forway. Sekali menggigit, tak dapat dicungkil."
+
+#. data/fish.json: rusiara.description
+msgid "It sings its prey to the water. Follow its wake, then keep its song."
+msgstr "Ia menyanyi memanggil mangsa ke air. Ikut jejaknya, kemudian ikut lagunya."
+
+#. data/fish.json: serrame.lore
+msgid "It spreads its wing-fins, launches out of the water and races your ship, saw first, until it tires and flops back."
+msgstr "Ia membuka sirip sayapnya, melompat keluar dari air dan berlumba dengan kapal kamu, gergaji di depan, sehingga penat dan jatuh semula."
+
+#. data/fish.json: tainhamu.lore
+msgid "It stuffs its cheek pouch until it's twice its size. Sanbi's dock kids cut them open and find lost rings and Pearls."
+msgstr "Ia menyumbat kantung pipinya sehingga dua kali saiznya. Budak dermaga Sanbi membelahnya dan menemui cincin dan Pearls yang hilang."
 
 msgid "It swam off"
 msgstr "Ia berenang pergi"
@@ -2620,6 +3004,10 @@ msgstr "Tengok saja"
 #. data/fish.json: karkoi.name
 msgid "Karkoi"
 msgstr "Karkoi"
+
+#. data/fish.json: kasabodi.name
+msgid "Kasabodi"
+msgstr "Kasabodi"
 
 msgid "Keep"
 msgstr "Simpan"
@@ -2725,6 +3113,10 @@ msgstr "Serahkan kepada pengiring"
 #, c-format
 msgid "Left behind: %s"
 msgstr "Ditinggalkan: %s"
+
+#. data/fish.json: topiela.lore
+msgid "Left your catch on the bank overnight? Gone. A Topiela crawled out of the swamp on its fin-legs and sank back into the mud."
+msgstr "Tinggalkan tangkapan di tebing semalaman? Hilang. Seekor Topiela merangkak keluar dari paya dengan kaki siripnya dan tenggelam semula ke lumpur."
 
 #, c-format
 msgid "Legendary %s"
@@ -2868,6 +3260,10 @@ msgstr "Hilang %s."
 msgid "low"
 msgstr "rendah"
 
+#. data/fish.json: luchuka.name
+msgid "Luchuka"
+msgstr "Luchuka"
+
 #. data/achievements.json: lukewarm_catch.name
 msgid "Lukewarm Catch"
 msgstr "Tangkapan suam"
@@ -2882,6 +3278,10 @@ msgstr "Lukewarm Lake"
 #. data/fish.json: bagnazu.lore
 msgid "Lurks in Sanbi's swamps, where Cruros harvest the very pearls in your pocket. Mind the Crocus."
 msgstr "Bersembunyi di paya Sanbi, tempat Cruro menuai Pearl yang ada dalam poket kau. Hati-hati dengan Crocus."
+
+#. data/fish.json: lyngame.name
+msgid "Lyngame"
+msgstr "Lyngame"
 
 msgid "Made it!"
 msgstr "Berjaya!"
@@ -2926,6 +3326,10 @@ msgstr "Ta’ngan’a’ku’…"
 #. data/sinoi_lines.json: Sinoi mumbles (wait). It means: My back aches. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ma’back’ache’"
 msgstr "Be’la’kang’sa’kit’"
+
+#. data/fish.json: medgarupa.name
+msgid "Medgarupa"
+msgstr "Medgarupa"
 
 #. data/gear.json: weights.medium.name
 msgid "Medium"
@@ -2977,6 +3381,16 @@ msgstr "Pedagang di sini kadang-kadang menawarkan tumpang percuma."
 #. data/waters.json: S3.name
 msgid "Midwater"
 msgstr "Midwater"
+
+#. data/fish.json: serrame.region
+#. data/fish.json: hash_serrame.region
+msgid "Midwater and Eastreach"
+msgstr "Midwater dan Eastreach"
+
+#. data/fish.json: ormorea.region
+#. data/fish.json: hash_ormorea.region
+msgid "Midwater and Otherside Strait"
+msgstr "Midwater dan Otherside Strait"
 
 msgid "Miss"
 msgstr "Terlepas"
@@ -3128,6 +3542,11 @@ msgstr "Versi baharu sedia: ketik untuk kemas kini"
 #. data/waters.json: S10.name
 msgid "Newland Crossing"
 msgstr "Newland Crossing"
+
+#. data/fish.json: tobilula.region
+#. data/fish.json: hash_tobilula.region
+msgid "Newland Crossing, Aldemeri Reach and Eastreach"
+msgstr "Newland Crossing, Aldemeri Reach dan Eastreach"
 
 msgid "Next"
 msgstr "Seterusnya"
@@ -3324,12 +3743,24 @@ msgstr "\nRentetan %d terputus"
 msgid "\nStrong finish! Head start +%d%%"
 msgstr "\nPenamat hebat! Mula awal +%d%%"
 
+#. data/fish.json: nutaranha.name
+msgid "Nutaranha"
+msgstr "Nutaranha"
+
+#. data/fish.json: nykuma.name
+msgid "Nykuma"
+msgstr "Nykuma"
+
 msgid "Ocean"
 msgstr "Lautan"
 
 #, c-format
 msgid "Ocean off %s"
 msgstr "Lautan di luar %s"
+
+#. data/fish.json: kasabodi.lore
+msgid "Of course Ganyrami's fish is a thief: rings, buttons, Pearls, lures. Fishermen follow them home to their rock nests."
+msgstr "Tentulah ikan Ganyrami pencuri: cincin, butang, Pearls, umpan. Nelayan mengekori mereka pulang ke sarang batu."
 
 msgid "Off"
 msgstr "Tutup"
@@ -3380,6 +3811,10 @@ msgstr "Tulan’tua… *batuk*"
 msgid "On"
 msgstr "Hidup"
 
+#. data/fish.json: bozumola.lore
+msgid "On a calm night a huge, dark, bald head rises next to your boat and stares. If it grabs your hull and gets heavy, start bailing."
+msgstr "Pada malam tenang, kepala botak besar dan gelap timbul di sebelah bot dan merenung. Jika ia memegang badan bot dan menjadi berat, mula timba air."
+
 msgid "On foot, he stays two nights here."
 msgstr "Kalau berjalan kaki, dia bermalam di sini dua malam."
 
@@ -3414,6 +3849,10 @@ msgstr "Satu pinjaman pada satu masa, %d%% sehari, ditandatangani dengan darah s
 msgid "One loan in this region, %d%% a day, signed in blood. Nothing is taken from your sales: pay it all back here within %d days."
 msgstr "Satu pinjaman di wilayah ini, %d%% sehari, ditandatangani dengan darah. Tiada apa diambil daripada jualan kau: bayar semua balik di sini dalam %d hari."
 
+#. data/fish.json: piraspa.lore
+msgid "One smells blood and the whole school knows it. In the Cruro swamps, you don't dangle your feet."
+msgstr "Seekor terhidu darah dan seluruh kawan tahu. Di paya Cruro, jangan julurkan kaki."
+
 #. data/inns.json: names.Hifuna.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "One Way Camp"
 msgstr "One Way Camp"
@@ -3428,12 +3867,20 @@ msgstr "hanya di %s"
 msgid "Only fish can be thrown away"
 msgstr "Hanya ikan boleh dibuang"
 
+#, c-format
+msgid "only in %s"
+msgstr "hanya di %s"
+
 msgid "Onto the disc!"
 msgstr "Ke atas cakera!"
 
 #. data/places.json: Endlessfog.water
 msgid "Open sea, island"
 msgstr "Laut lepas, pulau"
+
+#. data/fish.json: ormorea.name
+msgid "Ormorea"
+msgstr "Ormorea"
 
 #, c-format
 msgid "Other regions' sharks are owed %s."
@@ -3448,6 +3895,11 @@ msgstr "Arah lain!"
 #. data/waters.json: S6.name
 msgid "Otherside Strait"
 msgstr "Otherside Strait"
+
+#. data/fish.json: medgarupa.region
+#. data/fish.json: hash_medgarupa.region
+msgid "Otherside Strait and Aldemeri Reach"
+msgstr "Otherside Strait dan Aldemeri Reach"
 
 msgid "Ouch!"
 msgstr "Aduh!"
@@ -3618,6 +4070,14 @@ msgstr "Dipilih: %s"
 #. data/road_events.json: pink_winga.title (an event on the road; kid friendly, plain words)
 msgid "Pink Winga"
 msgstr "Winga merah jambu"
+
+#. data/fish.json: piraspa.name
+msgid "Piraspa"
+msgstr "Piraspa"
+
+#. data/fish.json: piratu.name
+msgid "Piratu"
+msgstr "Piratu"
 
 #, c-format
 msgid "Pitch the %s (free)"
@@ -3928,6 +4388,10 @@ msgstr "LARI!"
 msgid "Runs where Fostwater's harbor glows, right where salt water meets fresh."
 msgstr "Berenang di tempat pelabuhan Fostwater bercahaya, tepat di mana air masin bertemu air tawar."
 
+#. data/fish.json: rusiara.name
+msgid "Rusiara"
+msgstr "Rusiara"
+
 #, c-format
 msgid "+%s"
 msgstr "+%s"
@@ -4068,9 +4532,17 @@ msgstr "Sabala"
 msgid "Sail skiff"
 msgstr "Perahu layar kecil"
 
+#. data/fish.json: ambiru.lore
+msgid "Sailors keep a live Ambiru in a barrel on deck. When it starts thrashing, they turn back to port: the storm comes in two days."
+msgstr "Kelasi menyimpan Ambiru hidup dalam tong di geladak. Bila ia mula meronta, mereka pulang ke pelabuhan: ribut tiba dalam dua hari."
+
 #. data/inns.json: names.Triangle.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Same Hour Inn"
 msgstr "Same Hour Inn"
+
+#. data/fish.json: samiena.name
+msgid "Samiena"
+msgstr "Samiena"
 
 #. data/fish.json: sanbi.name
 #. data/places.json: Sanbi.name
@@ -4084,6 +4556,11 @@ msgstr "Sanbi Bay"
 #. data/spots.json: sanbi_bay.name
 msgid "Sanbi bay"
 msgstr "Teluk Sanbi"
+
+#. data/fish.json: tainhamu.region
+#. data/fish.json: hash_tainhamu.region
+msgid "Sanbi Bay and Midwater"
+msgstr "Sanbi Bay dan Midwater"
 
 #. data/spots.json: sanbi_docks.name
 msgid "Sanbi docks"
@@ -4205,6 +4682,10 @@ msgstr "Bahagian %d/%d: %s"
 msgid "Seen around %s. Not caught yet."
 msgstr "Dilihat sekitar %s. Belum ditangkap."
 
+#. data/fish.json: seijau.name
+msgid "Seijau"
+msgstr "Seijau"
+
 #, c-format
 msgid "Seized %d of his belongings."
 msgid_plural "Seized %d of his belongings."
@@ -4214,6 +4695,10 @@ msgstr[0] "%d barangnya dirampas."
 msgid "Seized %d trinket."
 msgid_plural "Seized %d trinkets."
 msgstr[0] "%d perhiasan kecil dirampas."
+
+#. data/fish.json: selazara.name
+msgid "Selazara"
+msgstr "Selazara"
 
 msgid "Sell"
 msgstr "Jual"
@@ -4254,6 +4739,10 @@ msgstr "Hantar"
 msgid "Send opens GitHub in your browser, with all of this filled in. Reports are public, and you need a GitHub account to post one."
 msgstr "Hantar membuka GitHub dalam pelayar anda, dengan semua ini sudah diisi. Laporan adalah awam, dan anda perlukan akaun GitHub untuk menghantarnya."
 
+#. data/fish.json: serrame.name
+msgid "Serrame"
+msgstr "Serrame"
+
 #, c-format
 msgid "Set sail: %s"
 msgstr "Belayar: %s"
@@ -4285,6 +4774,11 @@ msgstr "*menggigil* …tak’le’pe’gang’jo’ran’"
 
 msgid "Share"
 msgstr "Kongsi"
+
+#. data/fish.json: botoruka.region
+#. data/fish.json: hash_botoruka.region
+msgid "Shared Delta, Forkwaters and Deltamouth"
+msgstr "Shared Delta, Forkwaters dan Deltamouth"
 
 #, c-format
 msgid "Shiny %s"
@@ -4568,6 +5062,10 @@ msgstr "Ada yang tak kena? Beritahu kami, dan permainan menambah apa yang kami p
 msgid "Something's biting!"
 msgstr "Ada yang makan umpan!"
 
+#. data/fish.json: tobilula.lore
+msgid "Sometimes the waves explode into hundreds of little blue fish buzzing over the water on four clear wings. A Magatum is chasing them."
+msgstr "Kadang-kadang ombak meletus menjadi ratusan ikan biru kecil berdengung di atas air dengan empat sayap jernih. Seekor Magatum sedang mengejar mereka."
+
 msgid "Sorry! Reload to play again. The game will offer to report what happened."
 msgstr "Maaf! Muat semula untuk bermain lagi. Permainan akan menawarkan untuk melaporkan apa yang berlaku."
 
@@ -4715,6 +5213,11 @@ msgstr "Storm-Proof Hotel"
 msgid "Stormwater"
 msgstr "Stormwater"
 
+#. data/fish.json: ambiru.region
+#. data/fish.json: hash_ambiru.region
+msgid "Stormwater and Otherside Strait"
+msgstr "Stormwater dan Otherside Strait"
+
 #. data/places.json: Triangle.water
 msgid "Stormy coast"
 msgstr "Pantai berribut"
@@ -4802,6 +5305,11 @@ msgstr "\"Comel anak dara anda. Tidur macam batu. Bayar kami semuanya sebelum %s
 msgid "SweetLake"
 msgstr "SweetLake"
 
+#. data/fish.json: rusiara.region
+#. data/fish.json: hash_rusiara.region
+msgid "Sweetlake and Freeish Bay"
+msgstr "Sweetlake dan Freeish Bay"
+
 #. data/junk.json: junk_sweetlake_bottled_water.name (junk or treasure from the World Lore)
 msgid "Sweetlake Bottled Water"
 msgstr "Air botol Sweetlake"
@@ -4824,6 +5332,10 @@ msgstr "Tab %d"
 
 msgid "Tackle"
 msgstr "Peralatan"
+
+#. data/fish.json: tainhamu.name
+msgid "Tainhamu"
+msgstr "Tainhamu"
 
 #, c-format
 msgid "Take out %s"
@@ -4889,6 +5401,10 @@ msgstr "Ketik untuk melawat."
 msgid "Tap to wake up"
 msgstr "Ketik untuk bangun"
 
+#. data/fish.json: tarukapa.name
+msgid "Tarukapa"
+msgstr "Tarukapa"
+
 #. data/places.json: Tastyleaf.name
 msgid "Tastyleaf"
 msgstr "Tastyleaf"
@@ -4936,6 +5452,10 @@ msgstr "%s hangus rentung."
 msgid "The aim sways over the fish below. Tap to throw when it's over the fish's middle."
 msgstr "Sasaran berayun di atas ikan di bawah. Ketik untuk membaling bila ia tepat di atas tengah ikan."
 
+#. data/fish.json: piratu.description
+msgid "The armored giant of the swamps. Spear it when it surfaces, shake it out of its curl, then reel it in."
+msgstr "Gergasi berperisai di paya. Tombak ia bila timbul, goncang ia keluar dari gulungannya, kemudian gulung."
+
 #. data/water_map.json: S3.where
 msgid "The big gulf between the Forway coast, the Shared Delta and Triangle's island."
 msgstr "Teluk besar antara pantai Forway, Shared Delta dan pulau Triangle."
@@ -4973,6 +5493,10 @@ msgstr "Kad yang Sinoi dapat di setiap bulatan: rumah tumpangan tepi jalan, ungg
 msgid "The cast of A Husband Out of This World, bowing under the title"
 msgstr "Watak-watak A Husband Out of This World tunduk di bawah tajuk"
 
+#. data/fish.json: seijau.lore
+msgid "The colder it gets, the better it bites. Salted and dried, it's the food that gets sailors through winter."
+msgstr "Makin sejuk, makin galak ia menggigit. Diperam garam dan dikeringkan, ia makanan yang membawa kelasi melalui musim sejuk."
+
 #. data/inns.json: names.Tolerideme.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Corkscrew & Shovel"
 msgstr "The Corkscrew & Shovel"
@@ -4986,6 +5510,8 @@ msgstr "Arus menarik: teruskan!"
 msgid "The date in the Vraki calendar. A new day starts when Sinoi sleeps. Tap to open the calendar."
 msgstr "Tarikh dalam kalendar Vraki. Hari baharu bermula bila Sinoi tidur. Ketik untuk membuka kalendar."
 
+#. data/fish.json: nutaranha.region
+#. data/fish.json: hash_nutaranha.region
 msgid "The Deep"
 msgstr "Laut Dalam"
 
@@ -5121,6 +5647,10 @@ msgstr "Laut antara tanjung Aldemeri dan Endlessfog, di timur Kerajaan Sanbi."
 
 msgid "The sea zone he sails to. Tap for the boat chart: each zone fishes as its own water."
 msgstr "Zon laut yang dia belayar ke sana. Ketik untuk carta bot: setiap zon ialah perairan tersendiri."
+
+#. data/fish.json: dugoshi.lore
+msgid "The sea's Bagarisa: a chubby, tusked sea-pig rooting up the seagrass of Ganyrami Bay. Gentle, slow, and it tastes amazing."
+msgstr "Bagarisa laut: babi laut gemuk bertaring yang menyungkur rumput laut di Ganyrami Bay. Jinak, perlahan dan sangat sedap."
 
 msgid "The season changes which fish bite and what the weather is like. Tap to open the calendar."
 msgstr "Musim mengubah ikan yang menggigit dan cuaca. Ketik untuk membuka kalendar."
@@ -5274,6 +5804,10 @@ msgstr "To Bed Inn"
 msgid "To the market"
 msgstr "Ke pasar"
 
+#. data/fish.json: tobilula.name
+msgid "Tobilula"
+msgstr "Tobilula"
+
 msgid "Today"
 msgstr "Hari ini"
 
@@ -5296,6 +5830,11 @@ msgstr "Hari ini. %s"
 #. data/places.json: Tolerideme.name
 msgid "Tolerideme"
 msgstr "Tolerideme"
+
+#. data/fish.json: trutawa.region
+#. data/fish.json: hash_trutawa.region
+msgid "Tolerideme Sea and Fost Run"
+msgstr "Tolerideme Sea dan Fost Run"
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Tollday"
@@ -5361,6 +5900,10 @@ msgstr "Mengambil %s miliknya."
 
 msgid "Took his Egua."
 msgstr "Mengambil Egua miliknya."
+
+#. data/fish.json: topiela.name
+msgid "Topiela"
+msgstr "Topiela"
 
 msgid "Toss it"
 msgstr "Buang"
@@ -5437,6 +5980,10 @@ msgstr "Dinding trofi"
 msgid "trouble"
 msgstr "masalah"
 
+#. data/fish.json: trutawa.name
+msgid "Trutawa"
+msgstr "Trutawa"
+
 msgid "Turn"
 msgstr "Pusing"
 
@@ -5457,6 +6004,10 @@ msgstr "Hanyut Berkembar"
 #. data/road_events.json: crocus.text (an event on the road; kid friendly, plain words)
 msgid "Two Crocus hide in the reeds, waiting for a snack."
 msgstr "Dua ekor Crocus bersembunyi dalam rumput air, menunggu snek."
+
+#. data/fish.json: zanfuku.lore
+msgid "Two huge glassy eyes stare back like an owl's. Mountain folk fish it at night, through the ice in winter. The best fried fish there is."
+msgstr "Dua mata besar berkaca merenung seperti burung hantu. Orang gunung memancingnya waktu malam, dan menembusi ais pada musim sejuk. Ikan goreng terbaik."
 
 #. data/inns.json: names.Deltacross.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Two Pearl Hostel"
@@ -5566,6 +6117,35 @@ msgstr "Mahu bahasa lain ditambah?"
 #. data/inns.json: names.Blood.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Warm Ash Hostel"
 msgstr "Warm Ash Hostel"
+
+#. data/fish.json: hash_hotasol.description
+#. data/fish.json: hash_galokamp.description
+#. data/fish.json: hash_tobilula.description
+#. data/fish.json: hash_kasabodi.description
+#. data/fish.json: hash_piraspa.description
+#. data/fish.json: hash_tainhamu.description
+#. data/fish.json: hash_trutawa.description
+#. data/fish.json: hash_topiela.description
+#. data/fish.json: hash_ambiru.description
+#. data/fish.json: hash_zanfuku.description
+#. data/fish.json: hash_nutaranha.description
+#. data/fish.json: hash_luchuka.description
+#. data/fish.json: hash_ormorea.description
+#. data/fish.json: hash_seijau.description
+#. data/fish.json: hash_tarukapa.description
+#. data/fish.json: hash_rusiara.description
+#. data/fish.json: hash_selazara.description
+#. data/fish.json: hash_nykuma.description
+#. data/fish.json: hash_serrame.description
+#. data/fish.json: hash_samiena.description
+#. data/fish.json: hash_dugoshi.description
+#. data/fish.json: hash_medgarupa.description
+#. data/fish.json: hash_botoruka.description
+#. data/fish.json: hash_bozumola.description
+#. data/fish.json: hash_piratu.description
+#. data/fish.json: hash_lyngame.description
+msgid "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder."
+msgstr "Diherotkan racun Hifuna: lebih besar, lebih ganas, dan setiap bahagian pertarungannya lebih sukar."
 
 #, c-format
 msgid "Water: %s"
@@ -5684,9 +6264,16 @@ msgstr "White Roundie"
 msgid "White Roundies swim alongside the boat. They'll trade a treasure for some food."
 msgstr "White Roundie berenang di sebelah bot. Mereka akan menukar harta dengan sedikit makanan."
 
+#. data/fish.json: seijau.region
+#. data/fish.json: hash_seijau.region
 #. data/waters.json: S12.name
 msgid "Whiteland Sea"
 msgstr "Whiteland Sea"
+
+#. data/fish.json: bozumola.region
+#. data/fish.json: hash_bozumola.region
+msgid "Whiteland Sea and Stormwater"
+msgstr "Whiteland Sea dan Stormwater"
 
 #. data/inns.json: names.Tastyleaf.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "WhiteLeaf Hotel/Tavern"
@@ -5824,6 +6411,10 @@ msgstr "Anda meminjam daripada ah long. Bayar balik kepada ah long di wilayah ya
 msgid "You can read everything for free on the official website! If you want to support the series, buy the eBooks on Amazon! Also spreading the word around is greatly appreciated! That's all we ask :)"
 msgstr "Anda boleh membaca semuanya secara percuma di laman web rasmi! Jika anda mahu menyokong siri ini, belilah eBook di Amazon! Menyebarkan berita juga amat dihargai! Itu sahaja yang kami minta :)"
 
+#. data/fish.json: selazara.lore
+msgid "You didn't catch a Selazara, you caught its coat. Forway's tailors pay for it either way."
+msgstr "Kamu bukan tangkap Selazara, kamu tangkap kotnya. Tukang jahit Forway tetap bayar."
+
 #, c-format
 msgid "You kept him fishing for %d day."
 msgid_plural "You kept him fishing for %d days."
@@ -5871,6 +6462,10 @@ msgstr "Z"
 
 msgid "z"
 msgstr "z"
+
+#. data/fish.json: zanfuku.name
+msgid "Zanfuku"
+msgstr "Zanfuku"
 
 msgid "Zone"
 msgstr "Zon"

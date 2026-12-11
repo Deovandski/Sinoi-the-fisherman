@@ -3,6 +3,7 @@
 		"Every fish in the game so far, easiest first.",
 		"'waters' are the kinds of water it bites in (shore, lake, river, ocean: places.json 'fishing'), 'times' when (day, night); a trip draws its fish from those (issue #59).",
 		"'places' (optional) limits it to those places; 'bite' (default 1) is how often it bites compared with the others there (issue #70).",
+		"'habitat' (optional, issue #29 and #484) is the World Lore water regions it lives in (waters.json ids, from its Fauna.md Habitat line): it bites only at a spot on one of them, and at sea only in a zone that is one of them (FishCatalog.lives_at()).",
 		"'hash_of' marks a Hash variant (World Lore, Beasts.md › Hash {X}: Hifuna's radiation leeched into the ocean, mostly east of it, and spread through the ecosystem, so a fish can turn Hash far from it, more rarely the farther away: bigger, lopsided, far more aggressive, its meat unfit to eat; Deovandski, 2026-12-04, issue #254): it bites only at night, and 'bounty' means its pearls are a bounty paid for proof, the same at every market (issue #48).",
 		"A fish's fight is one or more sections; each section is one fight-box mode (an id from fight_modes.json) with a difficulty range [from, to] on the 0 (easy) ..",
 		"1 (hard) scale.",
@@ -31,7 +32,12 @@
 		"'aka' is another name people use for it (the Dock Sanbi's 'Rock Sanbi': 'Like cultural lingo evolution')."
 	],
 	"_about_lore": [
-		"'region' is where the fish is found (canon places from the World Lore; placeholders until the West March travel map sets fish per region).",
+		"'region' is where the fish is found, in the World Lore's words (its Fauna.md Habitat line); 'habitat' is the same as water ids.",
+		"The World Lore's 35 fish (Deovandski/HusbandOutWorld#233, approved by Deovandski on 2026-12-10, issue #484): the 30 new ones came in with their sizes, prices, seasons, times and waters from their Fauna.md entries; their fights, weight, bite and backpack shape are Claude's first guess, like the others.",
+		"Four of the 35 aren't here yet: the Gufajira, because 'it can't be caught with a rod: whalers hunt it, rarely' (Fauna.md); the Rakili (Midridge Ponds), the Salauo (Boiling Lake) and the Kumurso (Hifuna's lakes and the top of Lukewarm Lake, by Fuhrair), because Sinoi never goes near their waters (places.json 'off_limits'). Their art is drawn, for the day they come in.",
+		"The Lyngame is caught young only: 'the big ones are left alone'.",
+		"Each new fish has a Hash variant too (Deovandski, 2026-12-10, #484: 'Also do the hash version of the fishes'), made by one rule (Claude's first guess): night only, a bounty of about 2 + 30 x its plain fish's middle difficulty (twice that at most), twice its size, a weight class heavier, a column more in the backpack (up to 7), every section 0.25 harder and a Reel Spin to finish when it had one section, its plain fish's waters, the Hash Karkoi's teaser and one shared description.",
+		"No Hash fish has art of its own: the game draws its plain fish under the Hash filter (FishCatalog.hash_image(); Deovandski, 2026-12-10, #484: 'have a filter placed on the base fish, like the shiny version and the legend version').",
 		"'lore' is a one- or two-line teaser shown in the journal: it nudges at the lore without dumping it, so curious players follow the journal's link to the series' website (links.series in credits.json).",
 		"Facts must come from the series.",
 		"A new fish is written into the World Lore first, with Deovandski as its creator, and the game takes it from there (Deovandski, 2026-12-04, issue #268: \"I'm getting Claude to help document 30 new fish into the #HusbandOutWorld lore so that sinoi the fisherman can tap into it\").",
@@ -187,7 +193,7 @@
 			]
 		},
 		{
-			"id": "fihi", "waters": ["lake"], "times": ["day", "night"], "weight": "heavy", "places": ["Flatland"], "bite": 0.5,
+			"id": "fihi", "waters": ["lake"], "times": ["day", "night"], "weight": "heavy", "habitat": ["F1"], "bite": 0.5,
 			"seasons": {"winter": 1.2},
 			"name": "Fihi",
 			"based_on": "canon fish from #HusbandOutWorld (a platypus-eel)",
@@ -202,6 +208,470 @@
 				{"mode": "wake_trail", "difficulty": [0.45, 0.7]},
 				{"mode": "tap_tempo", "difficulty": [0.55, 0.8]},
 				{"mode": "reel_spin", "difficulty": [0.65, 0.9]}
+			]
+		},
+		{
+			"id": "hotasol", "waters": ["lake", "river"], "times": ["day"], "weight": "light",
+			"habitat": ["F7", "F5", "F1"], "bite": 1.3,
+			"seasons": {"spring": 1.2, "summer": 1.4, "winter": 0.6},
+			"name": "Hotasol",
+			"based_on": "sunfish (bluegill), with a firefly's glowing belly (World Lore, Fauna.md; the name comes from Japanese hotaru (firefly) and Portuguese peixe-sol (sunfish))",
+			"pearls": [1, 2],
+			"size_cm": [10, 25],
+			"shape": ["X"],
+			"curve": "climb",
+			"region": "Freeish Bay, Forkwaters and Lukewarm Lake",
+			"lore": "At dusk the shallows of Freeish Bay light up with little yellow sparks: Hotasols looking for a date. Every predator follows the glow.",
+			"description": "A little panfish that glows. Kick the lure through the rings in its colour; when it flashes, the colour changes.",
+			"sections": [
+				{"mode": "scale_colours", "difficulty": [0.05, 0.2]}
+			]
+		},
+		{
+			"id": "galokamp", "waters": ["shore", "ocean"], "times": ["day"], "weight": "light",
+			"habitat": ["S4", "S1"], "bite": 1.1,
+			"seasons": {"summer": 1.2},
+			"name": "Galokamp",
+			"based_on": "betta (fighting fish), with a rooster's comb and wattle (World Lore, Fauna.md; the name comes from Portuguese galo (rooster) and German Kampffisch (fighting fish))",
+			"pearls": [1, 1],
+			"size_cm": [6, 15],
+			"shape": ["X"],
+			"curve": "climb",
+			"region": "Deltamouth and Sanbi Bay",
+			"lore": "Deltacross has fish fights. Two Galokamps go in a bowl, the combs go up, and the whole tavern throws Pearls on the table.",
+			"description": "A tiny reef fish with a big temper. It darts from coral to coral: slide it to the hook.",
+			"sections": [
+				{"mode": "reef_slide", "difficulty": [0.1, 0.25]}
+			]
+		},
+		{
+			"id": "tobilula", "waters": ["ocean"], "times": ["day"], "weight": "light",
+			"habitat": ["S10", "S2", "S8"], "bite": 1.3,
+			"seasons": {"summer": 1.5, "winter": 0.5},
+			"name": "Tobilula",
+			"based_on": "flying fish, with a dragonfly's four clear wings (World Lore, Fauna.md; the name comes from Japanese tobiuo (flying fish) and Portuguese libélula (dragonfly))",
+			"pearls": [1, 2],
+			"size_cm": [15, 35],
+			"shape": ["XX"],
+			"curve": "climb",
+			"region": "Newland Crossing, Aldemeri Reach and Eastreach",
+			"lore": "Sometimes the waves explode into hundreds of little blue fish buzzing over the water on four clear wings. A Magatum is chasing them.",
+			"description": "A little flying fish. Keep it inside the wave as it skims and dives.",
+			"sections": [
+				{"mode": "leap_hold", "difficulty": [0.1, 0.25]}
+			]
+		},
+		{
+			"id": "kasabodi", "waters": ["shore", "ocean"], "times": ["day"], "weight": "light",
+			"habitat": ["S5"], "bite": 1.2,
+			"seasons": {"summer": 1.2, "winter": 0.8},
+			"name": "Kasabodi",
+			"based_on": "wrasse, with a magpie's colors and hoarding (World Lore, Fauna.md; the name comes from Japanese kasasagi (magpie) and Portuguese bodião (wrasse))",
+			"pearls": [1, 3],
+			"size_cm": [10, 25],
+			"shape": ["X"],
+			"curve": "climb",
+			"region": "Ganyrami Bay",
+			"lore": "Of course Ganyrami's fish is a thief: rings, buttons, Pearls, lures. Fishermen follow them home to their rock nests.",
+			"description": "A little thief of the rocks. Keep the crabs off your catch while it fights.",
+			"sections": [
+				{"mode": "crab_thieves", "difficulty": [0.1, 0.25]}
+			]
+		},
+		{
+			"id": "piraspa", "waters": ["river"], "times": ["day"], "weight": "light",
+			"habitat": ["F4", "F5"], "bite": 1.3,
+			"seasons": {"summer": 1.5, "winter": 0.7},
+			"name": "Piraspa",
+			"based_on": "piranha, with a wasp's banded colors and a stinging barb on the tail (World Lore, Fauna.md; the name comes from Portuguese/Tupi piranha and Portuguese vespa (wasp))",
+			"pearls": [1, 3],
+			"size_cm": [15, 30],
+			"shape": ["X"],
+			"curve": "climb",
+			"region": "Cruro Swamps and Forkwaters",
+			"lore": "One smells blood and the whole school knows it. In the Cruro swamps, you don't dangle your feet.",
+			"description": "A striped swarm fish. It bolts down the river: dodge the rocks and logs.",
+			"sections": [
+				{"mode": "river_run", "difficulty": [0.15, 0.3]}
+			]
+		},
+		{
+			"id": "tainhamu", "waters": ["shore"], "times": ["day"], "weight": "light",
+			"habitat": ["S1", "S3"], "bite": 1.1,
+			"seasons": {"fall": 1.3, "winter": 1.1},
+			"name": "Tainhamu",
+			"based_on": "mullet, with a hamster's cheek pouch (World Lore, Fauna.md; the name comes from Portuguese tainha (mullet) and Japanese hamusutā (hamster))",
+			"pearls": [2, 5],
+			"size_cm": [30, 70],
+			"shape": ["XX"],
+			"curve": "climb",
+			"region": "Sanbi Bay and Midwater",
+			"lore": "It stuffs its cheek pouch until it's twice its size. Sanbi's dock kids cut them open and find lost rings and Pearls.",
+			"description": "A greedy dock mullet. Keep up with it, then shake loose whatever it swallowed.",
+			"sections": [
+				{"mode": "slide_guide", "difficulty": [0.15, 0.3]},
+				{"mode": "shake_rub", "difficulty": [0.15, 0.3]}
+			]
+		},
+		{
+			"id": "trutawa", "waters": ["lake", "river"], "times": ["day"], "weight": "light",
+			"habitat": ["F2", "F3"], "bite": 1.1,
+			"seasons": {"spring": 1.3, "summer": 1.2, "winter": 0.5},
+			"name": "Trutawa",
+			"based_on": "trout, with an eagle's wing-like pectoral fins and hooked jaw (World Lore, Fauna.md; the name comes from Portuguese truta (trout) and Japanese washi (eagle))",
+			"pearls": [3, 9],
+			"size_cm": [30, 70],
+			"shape": ["XX"],
+			"curve": "climb",
+			"region": "Tolerideme Sea and Fost Run",
+			"lore": "It leaps out of the cold lakes on wing-like fins to snatch insects mid-air. Fost Run's shiny ones fetch more.",
+			"description": "A leaping mountain trout. Ride the current with it, up and down, as it leaps and glides.",
+			"sections": [
+				{"mode": "leap_hold", "difficulty": [0.2, 0.4]}
+			]
+		},
+		{
+			"id": "topiela", "waters": ["river", "lake"], "times": ["night"], "weight": "light",
+			"habitat": ["F4", "F1"],
+			"seasons": {"summer": 1.3, "winter": 0.6},
+			"name": "Topiela",
+			"based_on": "mudskipper and lungfish, with a frog's wide mouth and fin-legs it walks on (World Lore, Fauna.md; the name comes from Polish topielec (the drowned one; the Witcher's drowner) and Portuguese piaba (small river fish))",
+			"pearls": [2, 5],
+			"size_cm": [30, 70],
+			"shape": ["XX"],
+			"curve": "climb",
+			"region": "Cruro Swamps and the banks of Lukewarm Lake",
+			"lore": "Left your catch on the bank overnight? Gone. A Topiela crawled out of the swamp on its fin-legs and sank back into the mud.",
+			"description": "A walking mudfish. Hop it across the currents to the bank.",
+			"sections": [
+				{"mode": "current_crossing", "difficulty": [0.2, 0.4]}
+			]
+		},
+		{
+			"id": "ambiru", "waters": ["ocean"], "times": ["day"], "weight": "light",
+			"habitat": ["S11", "S6"],
+			"seasons": {"fall": 1.3},
+			"name": "Ambiru",
+			"based_on": "a fish with a storm petrel's beak and three tails (World Lore, Fauna.md; the name comes from Japanese Amabie (a prophetic sea creature) and Japanese tori (bird))",
+			"pearls": [3, 8],
+			"size_cm": [25, 55],
+			"shape": ["XX"],
+			"curve": "climb",
+			"region": "Stormwater and Otherside Strait",
+			"lore": "Sailors keep a live Ambiru in a barrel on deck. When it starts thrashing, they turn back to port: the storm comes in two days.",
+			"description": "A three-tailed weather fish. Ride the storm swell with it.",
+			"sections": [
+				{"mode": "wave_ride", "difficulty": [0.25, 0.45]}
+			]
+		},
+		{
+			"id": "zanfuku", "waters": ["lake", "river"], "times": ["night"], "weight": "light",
+			"habitat": ["F8", "F9"],
+			"seasons": {"spring": 1.1, "summer": 0.7, "fall": 1.3, "winter": 1.4},
+			"name": "Zanfuku",
+			"based_on": "walleye, with an owl's face disc and eyes (World Lore, Fauna.md; the name comes from German Zander (pike-perch / walleye) and Japanese fukurō (owl))",
+			"pearls": [3, 10],
+			"size_cm": [30, 90],
+			"shape": ["XX", "XX"],
+			"curve": "climb",
+			"region": "Blood Lakes and Sweetlake",
+			"lore": "Two huge glassy eyes stare back like an owl's. Mountain folk fish it at night, through the ice in winter. The best fried fish there is.",
+			"description": "An owl-eyed night fish. Jig it up through the ice, then keep up as it glides away.",
+			"sections": [
+				{"mode": "ice_jig", "difficulty": [0.25, 0.45]},
+				{"mode": "slide_guide", "difficulty": [0.3, 0.5]}
+			]
+		},
+		{
+			"id": "nutaranha", "waters": ["ocean"], "times": ["night"], "weight": "medium",
+			"habitat": ["S3", "S6", "S10"], "bite": 0.7,
+			"name": "Nutaranha",
+			"based_on": "hagfish, with a spider's habit of spinning nets (World Lore, Fauna.md; the name comes from Japanese nuta(unagi) (hagfish) and Portuguese aranha (spider))",
+			"pearls": [3, 10],
+			"size_cm": [50, 120],
+			"shape": ["XXX"],
+			"curve": "climb",
+			"region": "The Deep",
+			"lore": "Down in the Deep, where there's no light, something spins sticky webs and waits. Haul one up and the whole boat gets slimed.",
+			"description": "A deep-sea web spinner. Hook it through its spinning web, then steer the lure down to it.",
+			"sections": [
+				{"mode": "spinning_snag", "difficulty": [0.3, 0.5]},
+				{"mode": "deep_drop", "difficulty": [0.35, 0.55]}
+			]
+		},
+		{
+			"id": "luchuka", "waters": ["river"], "times": ["day"], "weight": "medium",
+			"habitat": ["F5", "F7"], "bite": 0.8,
+			"seasons": {"spring": 1.3, "fall": 1.2, "winter": 0.8},
+			"name": "Luchuka",
+			"based_on": "northern pike, with a crocodile's snout and a row of armored scutes along its back (World Lore, Fauna.md; the name comes from Portuguese lúcio and Russian shchuka (both: pike))",
+			"pearls": [4, 25],
+			"size_cm": [50, 140],
+			"shape": ["XXXX"],
+			"curve": "climb",
+			"region": "Forkwaters and Freeish Bay",
+			"lore": "It lies in the reeds like a log with teeth. Freeish grandmothers say it grants a wish if you let it go. It doesn't. It bites.",
+			"description": "An ambush hunter of the reeds. Cut it out of the weeds, then reel it in.",
+			"sections": [
+				{"mode": "weed_cut", "difficulty": [0.3, 0.5]},
+				{"mode": "reel_spin", "difficulty": [0.35, 0.55]}
+			]
+		},
+		{
+			"id": "ormorea", "waters": ["shore", "ocean"], "times": ["night"], "weight": "medium",
+			"habitat": ["S3", "S6"], "bite": 0.6,
+			"seasons": {"summer": 1.2, "winter": 0.8},
+			"name": "Ormorea",
+			"based_on": "moray eel, rolling like the world serpent that bites its own tail (World Lore, Fauna.md; the name comes from Old Norse ormr (serpent; Jörmungandr's root) and Portuguese moreia (moray))",
+			"pearls": [6, 40],
+			"size_cm": [100, 250],
+			"shape": ["XXXXX"],
+			"curve": "climb",
+			"region": "Midwater and Otherside Strait",
+			"lore": "It lives in the rocks under Forway's lighthouse. Once it bites, it can't be pried off.",
+			"description": "A rock eel that coils into a ring. Drop through its coils, then reel against its locked bite.",
+			"sections": [
+				{"mode": "coral_spiral", "difficulty": [0.35, 0.55]},
+				{"mode": "reel_spin", "difficulty": [0.4, 0.6]}
+			]
+		},
+		{
+			"id": "seijau", "waters": ["ocean"], "times": ["day", "night"], "weight": "medium",
+			"habitat": ["S12"], "bite": 0.7,
+			"seasons": {"summer": 0.6, "fall": 1.2, "winter": 1.5},
+			"name": "Seijau",
+			"based_on": "cod, with a walrus's tusks, whiskers and blubber (World Lore, Fauna.md; the name comes from Japanese seiuchi (walrus) and German Kabeljau (cod))",
+			"pearls": [8, 70],
+			"size_cm": [60, 180],
+			"shape": ["XXX", "XXX"],
+			"curve": "climb",
+			"region": "Whiteland Sea",
+			"lore": "The colder it gets, the better it bites. Salted and dried, it's the food that gets sailors through winter.",
+			"description": "A tusked cod of the cold south. Jig it up, then keep the ice off the line.",
+			"sections": [
+				{"mode": "ice_jig", "difficulty": [0.35, 0.55]},
+				{"mode": "line_guard", "difficulty": [0.4, 0.6]}
+			]
+		},
+		{
+			"id": "tarukapa", "waters": ["river"], "times": ["day", "night"], "weight": "heavy",
+			"habitat": ["F5", "F7"], "bite": 0.6,
+			"seasons": {"summer": 1.3, "winter": 0.4},
+			"name": "Tarukapa",
+			"based_on": "snapping turtle, with a macaque's grabbing hands and a water-filled dish on its head (the Kappa) (World Lore, Fauna.md; the name comes from Portuguese tartaruga (turtle) and Japanese kappa (the river child))",
+			"pearls": [10, 40],
+			"size_cm": [50, 120],
+			"shape": ["XXX", "XXX"],
+			"curve": "climb",
+			"region": "Forkwaters and Freeish Bay",
+			"lore": "It drags drinking Eguas under at the fords, until you bow. It bows back, spills the water from its dish, and goes weak.",
+			"description": "A snapping turtle of the fords. Reel against its grip, then get it across the current.",
+			"sections": [
+				{"mode": "reel_spin", "difficulty": [0.4, 0.6]},
+				{"mode": "current_crossing", "difficulty": [0.4, 0.6]}
+			]
+		},
+		{
+			"id": "rusiara", "waters": ["lake", "river"], "times": ["night"], "weight": "medium",
+			"habitat": ["F9", "F7"], "bite": 0.5,
+			"seasons": {"spring": 1.2, "summer": 1.2, "winter": 0.7},
+			"name": "Rusiara",
+			"based_on": "a lake anglerfish, with a songbird's voice (a singing swim bladder) and long veil fins (World Lore, Fauna.md; the name comes from Russian rusalka (water spirit) and Tupi Iara (the lady of the waters))",
+			"pearls": [20, 80],
+			"size_cm": [60, 140],
+			"shape": ["XXX", "XX."],
+			"curve": "climb",
+			"region": "Sweetlake and Freeish Bay",
+			"lore": "If you hear a woman singing over Sweetlake at dusk, it isn't a woman. Keep walking.",
+			"description": "It sings its prey to the water. Follow its wake, then keep its song.",
+			"sections": [
+				{"mode": "wake_trail", "difficulty": [0.4, 0.6]},
+				{"mode": "beat_notes", "difficulty": [0.45, 0.65]}
+			]
+		},
+		{
+			"id": "selazara", "waters": ["ocean"], "times": ["day"], "weight": "medium",
+			"habitat": ["S7", "S12"], "bite": 0.4,
+			"seasons": {"summer": 0.8, "winter": 1.3},
+			"name": "Selazara",
+			"based_on": "seal (an aquatic mammal), with the selkie's shed skin (World Lore, Fauna.md; the name comes from Old Norse/Scottish selkie (seal folk) and Japanese azarashi (seal))",
+			"pearls": [30, 120],
+			"size_cm": [100, 200],
+			"shape": ["XXX", "XXX"],
+			"curve": "climb",
+			"region": "Fogwater and the Whiteland Sea",
+			"lore": "You didn't catch a Selazara, you caught its coat. Forway's tailors pay for it either way.",
+			"description": "A big-eyed seal that slips out of its skin. Keep up with it, then hold on with two fingers.",
+			"sections": [
+				{"mode": "slide_guide", "difficulty": [0.4, 0.6]},
+				{"mode": "twin_drift", "difficulty": [0.45, 0.65]}
+			]
+		},
+		{
+			"id": "nykuma", "waters": ["lake", "river"], "times": ["night"], "weight": "heavy",
+			"habitat": ["F8", "F2"], "bite": 0.4,
+			"seasons": {"summer": 1.1, "fall": 1.3, "winter": 0.7},
+			"name": "Nykuma",
+			"based_on": "a seahorse grown huge (a pipefish's long head), with a horse's mane; the kelpie and the Nykur in fish form (World Lore, Fauna.md; the name comes from Old Norse/Icelandic nykur (water horse) and Japanese uma (horse))",
+			"pearls": [30, 120],
+			"size_cm": [150, 250],
+			"shape": ["XXXX", "XXX."],
+			"curve": "climb",
+			"region": "Blood Lakes and the Tolerideme Sea",
+			"lore": "At night a gray horse stands in the shallows of the mountain lakes. Don't touch it. Its mane is sticky.",
+			"description": "A water horse with a sticky mane. Untangle the line from its mane before it drags the lure down.",
+			"sections": [
+				{"mode": "knot_tying", "difficulty": [0.4, 0.6]},
+				{"mode": "deep_drop", "difficulty": [0.45, 0.65]}
+			]
+		},
+		{
+			"id": "serrame", "waters": ["ocean"], "times": ["day"], "weight": "heavy",
+			"habitat": ["S3", "S8"], "bite": 0.4,
+			"seasons": {"summer": 1.3, "winter": 0.6},
+			"name": "Serrame",
+			"based_on": "sawfish, with a swallow's long wing-like fins and forked tail (World Lore, Fauna.md; the name comes from Latin serra (saw; the medieval saw-winged sea beast) and Japanese tsubame (swallow))",
+			"pearls": [20, 150],
+			"size_cm": [100, 300],
+			"shape": ["XXXXX", "XXXX."],
+			"curve": "bell",
+			"region": "Midwater and Eastreach",
+			"lore": "It spreads its wing-fins, launches out of the water and races your ship, saw first, until it tires and flops back.",
+			"description": "A gliding sawfish that burns out. Ride its swell, chase its wake, then reel it in.",
+			"sections": [
+				{"mode": "wave_ride", "difficulty": [0.4, 0.6]},
+				{"mode": "wake_trail", "difficulty": [0.45, 0.65]},
+				{"mode": "reel_spin", "difficulty": [0.5, 0.7]}
+			]
+		},
+		{
+			"id": "samiena", "waters": ["shore", "ocean"], "times": ["night"], "weight": "heavy",
+			"habitat": ["S9", "S8"], "bite": 0.4,
+			"name": "Samiena",
+			"based_on": "shark, with a hyena's spots, bristly ridge and laugh (World Lore, Fauna.md; the name comes from Japanese same (shark) and Portuguese hiena (hyena))",
+			"pearls": [10, 60],
+			"size_cm": [150, 350],
+			"shape": ["XXXXX", "XXXX."],
+			"curve": "climb",
+			"region": "Badwater and Eastreach",
+			"lore": "Badwater is where the Hash things die. The Samiena eats them, and doesn't get sick. At night it giggles under the hull.",
+			"description": "A laughing scavenger shark. Spear it as it circles, then reel it in.",
+			"sections": [
+				{"mode": "harpoon_swing", "difficulty": [0.45, 0.65]},
+				{"mode": "reel_spin", "difficulty": [0.5, 0.7]}
+			]
+		},
+		{
+			"id": "dugoshi", "waters": ["shore", "ocean"], "times": ["day"], "weight": "heavy",
+			"habitat": ["S5", "S3"], "bite": 0.3,
+			"seasons": {"spring": 1.2, "winter": 0.8},
+			"name": "Dugoshi",
+			"based_on": "dugong (an aquatic mammal), with a wild boar's tusks and snout (World Lore, Fauna.md; the name comes from Malay duyung (dugong) and Japanese inoshishi (wild boar))",
+			"pearls": [50, 250],
+			"size_cm": [150, 300],
+			"shape": ["XXXX", "XXXX"],
+			"curve": "climb",
+			"region": "Ganyrami Bay and Midwater",
+			"lore": "The sea's Bagarisa: a chubby, tusked sea-pig rooting up the seagrass of Ganyrami Bay. Gentle, slow, and it tastes amazing.",
+			"description": "A tusked sea cow. Reel it out of the meadow, shake it loose from the seabed, then follow its wake.",
+			"sections": [
+				{"mode": "reel_spin", "difficulty": [0.45, 0.65]},
+				{"mode": "shake_rub", "difficulty": [0.45, 0.65]},
+				{"mode": "wake_trail", "difficulty": [0.5, 0.7]}
+			]
+		},
+		{
+			"id": "medgarupa", "waters": ["ocean"], "times": ["day"], "weight": "heavy",
+			"habitat": ["S6", "S2"], "bite": 0.35,
+			"seasons": {"summer": 1.2, "winter": 0.8},
+			"name": "Medgarupa",
+			"based_on": "grouper, with a bear's bulk, small ears and arm-like fins (World Lore, Fauna.md; the name comes from Russian medved' (bear) and Portuguese garoupa (grouper))",
+			"pearls": [30, 250],
+			"size_cm": [100, 250],
+			"shape": ["XXXX", "XXXX"],
+			"curve": "climb",
+			"region": "Otherside Strait and Aldemeri Reach",
+			"lore": "A grouper the size of a bear sits in its reef cave and opens its mouth, and the water just goes in. Divers too.",
+			"description": "A bear of a grouper. Slide out of its reef cave, reel against its pull, then shake out of its hug.",
+			"sections": [
+				{"mode": "reef_slide", "difficulty": [0.45, 0.65]},
+				{"mode": "reel_spin", "difficulty": [0.55, 0.75]},
+				{"mode": "shake_rub", "difficulty": [0.4, 0.6]}
+			]
+		},
+		{
+			"id": "botoruka", "waters": ["river", "ocean"], "times": ["day", "night"], "weight": "heavy",
+			"habitat": ["F6", "F5", "S4"], "bite": 0.3,
+			"name": "Botoruka",
+			"based_on": "pink river dolphin (an aquatic mammal), with an axolotl's frilly gills and its knack for regrowing lost parts (World Lore, Fauna.md; the name comes from Portuguese boto (river dolphin) and Japanese iruka (dolphin))",
+			"pearls": [40, 150],
+			"size_cm": [150, 250],
+			"shape": ["XXXX", "XXXX"],
+			"curve": "climb",
+			"region": "Shared Delta, Forkwaters and Deltamouth",
+			"lore": "Every Deltacross party has a story about a charming stranger who left before dawn. The locals blame the Botoruka.",
+			"description": "A frilly pink river dolphin that shows you what you want to see. Keep to its true colour, its wake and its depth.",
+			"sections": [
+				{"mode": "scale_colours", "difficulty": [0.45, 0.65]},
+				{"mode": "wake_trail", "difficulty": [0.5, 0.7]},
+				{"mode": "depth_lane", "difficulty": [0.5, 0.7]}
+			]
+		},
+		{
+			"id": "bozumola", "waters": ["ocean"], "times": ["night"], "weight": "heavy",
+			"habitat": ["S12", "S11"], "bite": 0.35,
+			"seasons": {"summer": 1.3, "winter": 0.7},
+			"name": "Bozumola",
+			"based_on": "ocean sunfish (mola), with an octopus's ink and sucker cheeks (World Lore, Fauna.md; the name comes from Japanese umibōzu (sea monk) and Latin mola (millstone: the ocean sunfish))",
+			"pearls": [30, 200],
+			"size_cm": [150, 300],
+			"shape": ["XXX", "XXX", "XXX"],
+			"curve": "climb",
+			"region": "Whiteland Sea and Stormwater",
+			"lore": "On a calm night a huge, dark, bald head rises next to your boat and stares. If it grabs your hull and gets heavy, start bailing.",
+			"description": "A heavy-souled sunfish. Steer the lure down to it, shake through its ink, then reel up the weight.",
+			"sections": [
+				{"mode": "deep_drop", "difficulty": [0.45, 0.65]},
+				{"mode": "shake_rub", "difficulty": [0.5, 0.7]},
+				{"mode": "reel_spin", "difficulty": [0.55, 0.75]}
+			]
+		},
+		{
+			"id": "piratu", "waters": ["river"], "times": ["day"], "weight": "heavy",
+			"habitat": ["F4", "F6"], "bite": 0.25,
+			"seasons": {"spring": 0.8, "summer": 1.2},
+			"name": "Piratu",
+			"based_on": "arapaima (pirarucu), with an armadillo's banded armor (World Lore, Fauna.md; the name comes from Portuguese/Tupi pirarucu (arapaima) and Portuguese tatu (armadillo))",
+			"pearls": [60, 400],
+			"size_cm": [150, 300],
+			"shape": ["XXXXXX", ".XXXX."],
+			"curve": "climb",
+			"region": "Cruro Swamps and the Shared Delta",
+			"lore": "Every twenty minutes, all over the Cruro swamps: hrrrk. That's the Piratu coming up for air. Bring a saw.",
+			"description": "The armored giant of the swamps. Spear it when it surfaces, shake it out of its curl, then reel it in.",
+			"sections": [
+				{"mode": "harpoon_swing", "difficulty": [0.5, 0.7]},
+				{"mode": "shake_rub", "difficulty": [0.5, 0.7]},
+				{"mode": "reel_spin", "difficulty": [0.6, 0.8]}
+			]
+		},
+		{
+			"id": "lyngame", "waters": ["ocean"], "times": ["day", "night"], "weight": "heavy",
+			"habitat": ["S7", "S2"], "bite": 0.2, "age_by_water": {"ocean": "young"},
+			"seasons": {"summer": 1.2, "winter": 0.8},
+			"name": "Lyngame",
+			"based_on": "sea turtle, with the island-whale's moss-and-shell back (World Lore, Fauna.md; the name comes from Old Norse lyngbakr (heather-back) and Japanese kame (turtle))",
+			"pearls": [40, 900],
+			"size_cm": [200, 600],
+			"shape": ["XXXX", "XXXX"],
+			"curve": "climb",
+			"region": "Fogwater and Aldemeri Reach",
+			"lore": "Fogwater sailors never cook on an island they didn't see yesterday. Light a fire on a Lyngame and it dives.",
+			"description": "A young island turtle (the big ones are left alone). Keep to its depth, reel it up, then hold it with two fingers.",
+			"sections": [
+				{"mode": "depth_lane", "difficulty": [0.5, 0.7]},
+				{"mode": "reel_spin", "difficulty": [0.55, 0.75]},
+				{"mode": "twin_drift", "difficulty": [0.6, 0.8]}
 			]
 		},
 		{
@@ -275,7 +745,7 @@
 			]
 		},
 		{
-			"id": "hash_fihi", "hash_of": "fihi", "bounty": true, "waters": ["lake"], "times": ["night"], "weight": "heavy", "places": ["Flatland"], "bite": 0.4,
+			"id": "hash_fihi", "hash_of": "fihi", "bounty": true, "waters": ["lake"], "times": ["night"], "weight": "heavy", "habitat": ["F1"], "bite": 0.4,
 			"name": "Hash Fihi",
 			"based_on": "Hash variant of Fihi (World Lore: Hifuna's radiation, spread through the ecosystem)",
 			"pearls": [30, 70],
@@ -289,6 +759,455 @@
 				{"mode": "wake_trail", "difficulty": [0.65, 0.9]},
 				{"mode": "tap_tempo", "difficulty": [0.75, 1.0]},
 				{"mode": "reel_spin", "difficulty": [0.8, 1.0]}
+			]
+		},
+		{
+			"id": "hash_hotasol", "hash_of": "hotasol", "bounty": true, "waters": ["lake", "river"], "times": ["night"], "weight": "medium",
+			"habitat": ["F7", "F5", "F1"], "bite": 0.4,
+			"name": "Hash Hotasol",
+			"based_on": "Hash variant of Hotasol (World Lore: Hifuna's radiation, spread through the ecosystem; Fauna.md: any fish can turn Hash)",
+			"pearls": [6, 12],
+			"size_cm": [20, 50],
+			"shape": ["XX"],
+			"curve": "climb",
+			"region": "Freeish Bay, Forkwaters and Lukewarm Lake",
+			"lore": "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof.",
+			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
+			"sections": [
+				{"mode": "scale_colours", "difficulty": [0.3, 0.45]},
+				{"mode": "reel_spin", "difficulty": [0.3, 0.45]}
+			]
+		},
+		{
+			"id": "hash_galokamp", "hash_of": "galokamp", "bounty": true, "waters": ["shore", "ocean"], "times": ["night"], "weight": "medium",
+			"habitat": ["S4", "S1"], "bite": 0.4,
+			"name": "Hash Galokamp",
+			"based_on": "Hash variant of Galokamp (World Lore: Hifuna's radiation, spread through the ecosystem; Fauna.md: any fish can turn Hash)",
+			"pearls": [7, 14],
+			"size_cm": [12, 30],
+			"shape": ["XX"],
+			"curve": "climb",
+			"region": "Deltamouth and Sanbi Bay",
+			"lore": "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof.",
+			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
+			"sections": [
+				{"mode": "reef_slide", "difficulty": [0.35, 0.5]},
+				{"mode": "reel_spin", "difficulty": [0.35, 0.5]}
+			]
+		},
+		{
+			"id": "hash_tobilula", "hash_of": "tobilula", "bounty": true, "waters": ["ocean"], "times": ["night"], "weight": "medium",
+			"habitat": ["S10", "S2", "S8"], "bite": 0.4,
+			"name": "Hash Tobilula",
+			"based_on": "Hash variant of Tobilula (World Lore: Hifuna's radiation, spread through the ecosystem; Fauna.md: any fish can turn Hash)",
+			"pearls": [7, 14],
+			"size_cm": [30, 70],
+			"shape": ["XXX"],
+			"curve": "climb",
+			"region": "Newland Crossing, Aldemeri Reach and Eastreach",
+			"lore": "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof.",
+			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
+			"sections": [
+				{"mode": "leap_hold", "difficulty": [0.35, 0.5]},
+				{"mode": "reel_spin", "difficulty": [0.35, 0.5]}
+			]
+		},
+		{
+			"id": "hash_kasabodi", "hash_of": "kasabodi", "bounty": true, "waters": ["shore", "ocean"], "times": ["night"], "weight": "medium",
+			"habitat": ["S5"], "bite": 0.4,
+			"name": "Hash Kasabodi",
+			"based_on": "Hash variant of Kasabodi (World Lore: Hifuna's radiation, spread through the ecosystem; Fauna.md: any fish can turn Hash)",
+			"pearls": [7, 14],
+			"size_cm": [20, 50],
+			"shape": ["XX"],
+			"curve": "climb",
+			"region": "Ganyrami Bay",
+			"lore": "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof.",
+			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
+			"sections": [
+				{"mode": "crab_thieves", "difficulty": [0.35, 0.5]},
+				{"mode": "reel_spin", "difficulty": [0.35, 0.5]}
+			]
+		},
+		{
+			"id": "hash_piraspa", "hash_of": "piraspa", "bounty": true, "waters": ["river"], "times": ["night"], "weight": "medium",
+			"habitat": ["F4", "F5"], "bite": 0.4,
+			"name": "Hash Piraspa",
+			"based_on": "Hash variant of Piraspa (World Lore: Hifuna's radiation, spread through the ecosystem; Fauna.md: any fish can turn Hash)",
+			"pearls": [9, 18],
+			"size_cm": [30, 60],
+			"shape": ["XX"],
+			"curve": "climb",
+			"region": "Cruro Swamps and Forkwaters",
+			"lore": "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof.",
+			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
+			"sections": [
+				{"mode": "river_run", "difficulty": [0.4, 0.55]},
+				{"mode": "reel_spin", "difficulty": [0.4, 0.55]}
+			]
+		},
+		{
+			"id": "hash_tainhamu", "hash_of": "tainhamu", "bounty": true, "waters": ["shore"], "times": ["night"], "weight": "medium",
+			"habitat": ["S1", "S3"], "bite": 0.4,
+			"name": "Hash Tainhamu",
+			"based_on": "Hash variant of Tainhamu (World Lore: Hifuna's radiation, spread through the ecosystem; Fauna.md: any fish can turn Hash)",
+			"pearls": [9, 18],
+			"size_cm": [60, 140],
+			"shape": ["XXX"],
+			"curve": "climb",
+			"region": "Sanbi Bay and Midwater",
+			"lore": "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof.",
+			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
+			"sections": [
+				{"mode": "slide_guide", "difficulty": [0.4, 0.55]},
+				{"mode": "shake_rub", "difficulty": [0.4, 0.55]}
+			]
+		},
+		{
+			"id": "hash_trutawa", "hash_of": "trutawa", "bounty": true, "waters": ["lake", "river"], "times": ["night"], "weight": "medium",
+			"habitat": ["F2", "F3"], "bite": 0.4,
+			"name": "Hash Trutawa",
+			"based_on": "Hash variant of Trutawa (World Lore: Hifuna's radiation, spread through the ecosystem; Fauna.md: any fish can turn Hash)",
+			"pearls": [11, 22],
+			"size_cm": [60, 140],
+			"shape": ["XXX"],
+			"curve": "climb",
+			"region": "Tolerideme Sea and Fost Run",
+			"lore": "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof.",
+			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
+			"sections": [
+				{"mode": "leap_hold", "difficulty": [0.45, 0.65]},
+				{"mode": "reel_spin", "difficulty": [0.45, 0.65]}
+			]
+		},
+		{
+			"id": "hash_topiela", "hash_of": "topiela", "bounty": true, "waters": ["river", "lake"], "times": ["night"], "weight": "medium",
+			"habitat": ["F4", "F1"], "bite": 0.4,
+			"name": "Hash Topiela",
+			"based_on": "Hash variant of Topiela (World Lore: Hifuna's radiation, spread through the ecosystem; Fauna.md: any fish can turn Hash)",
+			"pearls": [11, 22],
+			"size_cm": [60, 140],
+			"shape": ["XXX"],
+			"curve": "climb",
+			"region": "Cruro Swamps and the banks of Lukewarm Lake",
+			"lore": "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof.",
+			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
+			"sections": [
+				{"mode": "current_crossing", "difficulty": [0.45, 0.65]},
+				{"mode": "reel_spin", "difficulty": [0.45, 0.65]}
+			]
+		},
+		{
+			"id": "hash_ambiru", "hash_of": "ambiru", "bounty": true, "waters": ["ocean"], "times": ["night"], "weight": "medium",
+			"habitat": ["S11", "S6"], "bite": 0.4,
+			"name": "Hash Ambiru",
+			"based_on": "Hash variant of Ambiru (World Lore: Hifuna's radiation, spread through the ecosystem; Fauna.md: any fish can turn Hash)",
+			"pearls": [12, 24],
+			"size_cm": [50, 110],
+			"shape": ["XXX"],
+			"curve": "climb",
+			"region": "Stormwater and Otherside Strait",
+			"lore": "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof.",
+			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
+			"sections": [
+				{"mode": "wave_ride", "difficulty": [0.5, 0.7]},
+				{"mode": "reel_spin", "difficulty": [0.5, 0.7]}
+			]
+		},
+		{
+			"id": "hash_zanfuku", "hash_of": "zanfuku", "bounty": true, "waters": ["lake", "river"], "times": ["night"], "weight": "medium",
+			"habitat": ["F8", "F9"], "bite": 0.4,
+			"name": "Hash Zanfuku",
+			"based_on": "Hash variant of Zanfuku (World Lore: Hifuna's radiation, spread through the ecosystem; Fauna.md: any fish can turn Hash)",
+			"pearls": [13, 26],
+			"size_cm": [60, 180],
+			"shape": ["XXX", "XXX"],
+			"curve": "climb",
+			"region": "Blood Lakes and Sweetlake",
+			"lore": "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof.",
+			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
+			"sections": [
+				{"mode": "ice_jig", "difficulty": [0.5, 0.7]},
+				{"mode": "slide_guide", "difficulty": [0.55, 0.75]}
+			]
+		},
+		{
+			"id": "hash_nutaranha", "hash_of": "nutaranha", "bounty": true, "waters": ["ocean"], "times": ["night"], "weight": "heavy",
+			"habitat": ["S3", "S6", "S10"], "bite": 0.4,
+			"name": "Hash Nutaranha",
+			"based_on": "Hash variant of Nutaranha (World Lore: Hifuna's radiation, spread through the ecosystem; Fauna.md: any fish can turn Hash)",
+			"pearls": [15, 30],
+			"size_cm": [100, 240],
+			"shape": ["XXXX"],
+			"curve": "climb",
+			"region": "The Deep",
+			"lore": "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof.",
+			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
+			"sections": [
+				{"mode": "spinning_snag", "difficulty": [0.55, 0.75]},
+				{"mode": "deep_drop", "difficulty": [0.6, 0.8]}
+			]
+		},
+		{
+			"id": "hash_luchuka", "hash_of": "luchuka", "bounty": true, "waters": ["river"], "times": ["night"], "weight": "heavy",
+			"habitat": ["F5", "F7"], "bite": 0.4,
+			"name": "Hash Luchuka",
+			"based_on": "Hash variant of Luchuka (World Lore: Hifuna's radiation, spread through the ecosystem; Fauna.md: any fish can turn Hash)",
+			"pearls": [15, 30],
+			"size_cm": [100, 280],
+			"shape": ["XXXXX"],
+			"curve": "climb",
+			"region": "Forkwaters and Freeish Bay",
+			"lore": "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof.",
+			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
+			"sections": [
+				{"mode": "weed_cut", "difficulty": [0.55, 0.75]},
+				{"mode": "reel_spin", "difficulty": [0.6, 0.8]}
+			]
+		},
+		{
+			"id": "hash_ormorea", "hash_of": "ormorea", "bounty": true, "waters": ["shore", "ocean"], "times": ["night"], "weight": "heavy",
+			"habitat": ["S3", "S6"], "bite": 0.4,
+			"name": "Hash Ormorea",
+			"based_on": "Hash variant of Ormorea (World Lore: Hifuna's radiation, spread through the ecosystem; Fauna.md: any fish can turn Hash)",
+			"pearls": [16, 32],
+			"size_cm": [200, 500],
+			"shape": ["XXXXXX"],
+			"curve": "climb",
+			"region": "Midwater and Otherside Strait",
+			"lore": "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof.",
+			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
+			"sections": [
+				{"mode": "coral_spiral", "difficulty": [0.6, 0.8]},
+				{"mode": "reel_spin", "difficulty": [0.65, 0.85]}
+			]
+		},
+		{
+			"id": "hash_seijau", "hash_of": "seijau", "bounty": true, "waters": ["ocean"], "times": ["night"], "weight": "heavy",
+			"habitat": ["S12"], "bite": 0.4,
+			"name": "Hash Seijau",
+			"based_on": "Hash variant of Seijau (World Lore: Hifuna's radiation, spread through the ecosystem; Fauna.md: any fish can turn Hash)",
+			"pearls": [16, 32],
+			"size_cm": [120, 360],
+			"shape": ["XXXX", "XXXX"],
+			"curve": "climb",
+			"region": "Whiteland Sea",
+			"lore": "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof.",
+			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
+			"sections": [
+				{"mode": "ice_jig", "difficulty": [0.6, 0.8]},
+				{"mode": "line_guard", "difficulty": [0.65, 0.85]}
+			]
+		},
+		{
+			"id": "hash_tarukapa", "hash_of": "tarukapa", "bounty": true, "waters": ["river"], "times": ["night"], "weight": "heavy",
+			"habitat": ["F5", "F7"], "bite": 0.4,
+			"name": "Hash Tarukapa",
+			"based_on": "Hash variant of Tarukapa (World Lore: Hifuna's radiation, spread through the ecosystem; Fauna.md: any fish can turn Hash)",
+			"pearls": [17, 34],
+			"size_cm": [100, 240],
+			"shape": ["XXXX", "XXXX"],
+			"curve": "climb",
+			"region": "Forkwaters and Freeish Bay",
+			"lore": "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof.",
+			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
+			"sections": [
+				{"mode": "reel_spin", "difficulty": [0.65, 0.85]},
+				{"mode": "current_crossing", "difficulty": [0.65, 0.85]}
+			]
+		},
+		{
+			"id": "hash_rusiara", "hash_of": "rusiara", "bounty": true, "waters": ["lake", "river"], "times": ["night"], "weight": "heavy",
+			"habitat": ["F9", "F7"], "bite": 0.4,
+			"name": "Hash Rusiara",
+			"based_on": "Hash variant of Rusiara (World Lore: Hifuna's radiation, spread through the ecosystem; Fauna.md: any fish can turn Hash)",
+			"pearls": [18, 36],
+			"size_cm": [120, 280],
+			"shape": ["XXXX", "XXX."],
+			"curve": "climb",
+			"region": "Sweetlake and Freeish Bay",
+			"lore": "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof.",
+			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
+			"sections": [
+				{"mode": "wake_trail", "difficulty": [0.65, 0.85]},
+				{"mode": "beat_notes", "difficulty": [0.7, 0.9]}
+			]
+		},
+		{
+			"id": "hash_selazara", "hash_of": "selazara", "bounty": true, "waters": ["ocean"], "times": ["night"], "weight": "heavy",
+			"habitat": ["S7", "S12"], "bite": 0.4,
+			"name": "Hash Selazara",
+			"based_on": "Hash variant of Selazara (World Lore: Hifuna's radiation, spread through the ecosystem; Fauna.md: any fish can turn Hash)",
+			"pearls": [18, 36],
+			"size_cm": [200, 400],
+			"shape": ["XXXX", "XXXX"],
+			"curve": "climb",
+			"region": "Fogwater and the Whiteland Sea",
+			"lore": "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof.",
+			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
+			"sections": [
+				{"mode": "slide_guide", "difficulty": [0.65, 0.85]},
+				{"mode": "twin_drift", "difficulty": [0.7, 0.9]}
+			]
+		},
+		{
+			"id": "hash_nykuma", "hash_of": "nykuma", "bounty": true, "waters": ["lake", "river"], "times": ["night"], "weight": "heavy",
+			"habitat": ["F8", "F2"], "bite": 0.4,
+			"name": "Hash Nykuma",
+			"based_on": "Hash variant of Nykuma (World Lore: Hifuna's radiation, spread through the ecosystem; Fauna.md: any fish can turn Hash)",
+			"pearls": [18, 36],
+			"size_cm": [300, 500],
+			"shape": ["XXXXX", "XXXX."],
+			"curve": "climb",
+			"region": "Blood Lakes and the Tolerideme Sea",
+			"lore": "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof.",
+			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
+			"sections": [
+				{"mode": "knot_tying", "difficulty": [0.65, 0.85]},
+				{"mode": "deep_drop", "difficulty": [0.7, 0.9]}
+			]
+		},
+		{
+			"id": "hash_serrame", "hash_of": "serrame", "bounty": true, "waters": ["ocean"], "times": ["night"], "weight": "heavy",
+			"habitat": ["S3", "S8"], "bite": 0.4,
+			"name": "Hash Serrame",
+			"based_on": "Hash variant of Serrame (World Lore: Hifuna's radiation, spread through the ecosystem; Fauna.md: any fish can turn Hash)",
+			"pearls": [18, 36],
+			"size_cm": [200, 600],
+			"shape": ["XXXXXX", "XXXXX."],
+			"curve": "bell",
+			"region": "Midwater and Eastreach",
+			"lore": "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof.",
+			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
+			"sections": [
+				{"mode": "wave_ride", "difficulty": [0.65, 0.85]},
+				{"mode": "wake_trail", "difficulty": [0.7, 0.9]},
+				{"mode": "reel_spin", "difficulty": [0.75, 0.95]}
+			]
+		},
+		{
+			"id": "hash_samiena", "hash_of": "samiena", "bounty": true, "waters": ["shore", "ocean"], "times": ["night"], "weight": "heavy",
+			"habitat": ["S9", "S8"], "bite": 0.4,
+			"name": "Hash Samiena",
+			"based_on": "Hash variant of Samiena (World Lore: Hifuna's radiation, spread through the ecosystem; Fauna.md: any fish can turn Hash)",
+			"pearls": [19, 38],
+			"size_cm": [300, 700],
+			"shape": ["XXXXXX", "XXXXX."],
+			"curve": "climb",
+			"region": "Badwater and Eastreach",
+			"lore": "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof.",
+			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
+			"sections": [
+				{"mode": "harpoon_swing", "difficulty": [0.7, 0.9]},
+				{"mode": "reel_spin", "difficulty": [0.75, 0.95]}
+			]
+		},
+		{
+			"id": "hash_dugoshi", "hash_of": "dugoshi", "bounty": true, "waters": ["shore", "ocean"], "times": ["night"], "weight": "heavy",
+			"habitat": ["S5", "S3"], "bite": 0.4,
+			"name": "Hash Dugoshi",
+			"based_on": "Hash variant of Dugoshi (World Lore: Hifuna's radiation, spread through the ecosystem; Fauna.md: any fish can turn Hash)",
+			"pearls": [19, 38],
+			"size_cm": [300, 600],
+			"shape": ["XXXXX", "XXXXX"],
+			"curve": "climb",
+			"region": "Ganyrami Bay and Midwater",
+			"lore": "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof.",
+			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
+			"sections": [
+				{"mode": "reel_spin", "difficulty": [0.7, 0.9]},
+				{"mode": "shake_rub", "difficulty": [0.7, 0.9]},
+				{"mode": "wake_trail", "difficulty": [0.75, 0.95]}
+			]
+		},
+		{
+			"id": "hash_medgarupa", "hash_of": "medgarupa", "bounty": true, "waters": ["ocean"], "times": ["night"], "weight": "heavy",
+			"habitat": ["S6", "S2"], "bite": 0.4,
+			"name": "Hash Medgarupa",
+			"based_on": "Hash variant of Medgarupa (World Lore: Hifuna's radiation, spread through the ecosystem; Fauna.md: any fish can turn Hash)",
+			"pearls": [19, 38],
+			"size_cm": [200, 500],
+			"shape": ["XXXXX", "XXXXX"],
+			"curve": "climb",
+			"region": "Otherside Strait and Aldemeri Reach",
+			"lore": "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof.",
+			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
+			"sections": [
+				{"mode": "reef_slide", "difficulty": [0.7, 0.9]},
+				{"mode": "reel_spin", "difficulty": [0.8, 1.0]},
+				{"mode": "shake_rub", "difficulty": [0.65, 0.85]}
+			]
+		},
+		{
+			"id": "hash_botoruka", "hash_of": "botoruka", "bounty": true, "waters": ["river", "ocean"], "times": ["night"], "weight": "heavy",
+			"habitat": ["F6", "F5", "S4"], "bite": 0.4,
+			"name": "Hash Botoruka",
+			"based_on": "Hash variant of Botoruka (World Lore: Hifuna's radiation, spread through the ecosystem; Fauna.md: any fish can turn Hash)",
+			"pearls": [20, 40],
+			"size_cm": [300, 500],
+			"shape": ["XXXXX", "XXXXX"],
+			"curve": "climb",
+			"region": "Shared Delta, Forkwaters and Deltamouth",
+			"lore": "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof.",
+			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
+			"sections": [
+				{"mode": "scale_colours", "difficulty": [0.7, 0.9]},
+				{"mode": "wake_trail", "difficulty": [0.75, 0.95]},
+				{"mode": "depth_lane", "difficulty": [0.75, 0.95]}
+			]
+		},
+		{
+			"id": "hash_bozumola", "hash_of": "bozumola", "bounty": true, "waters": ["ocean"], "times": ["night"], "weight": "heavy",
+			"habitat": ["S12", "S11"], "bite": 0.4,
+			"name": "Hash Bozumola",
+			"based_on": "Hash variant of Bozumola (World Lore: Hifuna's radiation, spread through the ecosystem; Fauna.md: any fish can turn Hash)",
+			"pearls": [20, 40],
+			"size_cm": [300, 600],
+			"shape": ["XXXX", "XXXX", "XXXX"],
+			"curve": "climb",
+			"region": "Whiteland Sea and Stormwater",
+			"lore": "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof.",
+			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
+			"sections": [
+				{"mode": "deep_drop", "difficulty": [0.7, 0.9]},
+				{"mode": "shake_rub", "difficulty": [0.75, 0.95]},
+				{"mode": "reel_spin", "difficulty": [0.8, 1.0]}
+			]
+		},
+		{
+			"id": "hash_piratu", "hash_of": "piratu", "bounty": true, "waters": ["river"], "times": ["night"], "weight": "heavy",
+			"habitat": ["F4", "F6"], "bite": 0.4,
+			"name": "Hash Piratu",
+			"based_on": "Hash variant of Piratu (World Lore: Hifuna's radiation, spread through the ecosystem; Fauna.md: any fish can turn Hash)",
+			"pearls": [21, 42],
+			"size_cm": [300, 600],
+			"shape": ["XXXXXXX", ".XXXXX."],
+			"curve": "climb",
+			"region": "Cruro Swamps and the Shared Delta",
+			"lore": "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof.",
+			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
+			"sections": [
+				{"mode": "harpoon_swing", "difficulty": [0.75, 0.95]},
+				{"mode": "shake_rub", "difficulty": [0.75, 0.95]},
+				{"mode": "reel_spin", "difficulty": [0.85, 1.0]}
+			]
+		},
+		{
+			"id": "hash_lyngame", "hash_of": "lyngame", "bounty": true, "waters": ["ocean"], "times": ["night"], "weight": "heavy",
+			"habitat": ["S7", "S2"], "bite": 0.4, "age_by_water": {"ocean": "young"},
+			"name": "Hash Lyngame",
+			"based_on": "Hash variant of Lyngame (World Lore: Hifuna's radiation, spread through the ecosystem; Fauna.md: any fish can turn Hash)",
+			"pearls": [22, 44],
+			"size_cm": [400, 1200],
+			"shape": ["XXXXX", "XXXXX"],
+			"curve": "climb",
+			"region": "Fogwater and Aldemeri Reach",
+			"lore": "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof.",
+			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
+			"sections": [
+				{"mode": "depth_lane", "difficulty": [0.75, 0.95]},
+				{"mode": "reel_spin", "difficulty": [0.8, 1.0]},
+				{"mode": "twin_drift", "difficulty": [0.85, 1.0]}
 			]
 		}
 	]

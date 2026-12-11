@@ -7,7 +7,7 @@ picture into site/img/fish/ (the illustrator's version first, like Art.find() in
 
     import field_guide
     field_guide.piece()          # the page's HTML
-    field_guide.pictures()       # [(source, site copy)] for every fish picture
+    field_guide.pictures()       # [(site copy, bytes)] for every fish picture
 
 Words: the page's own labels live in tools/site_parts/field_guide.json. Everything shown from the game's data
 (fish names, lore, places, water kinds, mini-game names and hints) is a segment of its own, with exactly the
@@ -75,13 +75,30 @@ def hash_band(spot: dict) -> int:
     return int(spot.get("band", w.get("band", 3)))
 
 
+def lives_at(f: dict, place: str, spot: dict) -> bool:
+    """Like FishCatalog.lives_at(): a 'places' list keeps a fish to those places, a 'habitat' list (World Lore
+    water regions) to spots on those waters, a sea spot counting any zone it reaches (issues #29, #484)."""
+    if f.get("places") and place not in f["places"]:
+        return False
+    habitat = f.get("habitat", [])
+    if not habitat:
+        return True
+    here = [str(spot.get("water", ""))] + [str(z.get("water", "")) for z in spot.get("zones", [])]
+    return any(w in habitat for w in here)
+
+
+def lives_in(f: dict) -> list:
+    """The places Sinoi can go where a fish with a 'places' or 'habitat' list bites, A to Z."""
+    return [pl for pl in places() if any(sp["kind"] in f.get("waters", []) and lives_at(f, pl["id"], sp) for sp in pl.get("fishing", []))]
+
+
 def pool(place: str, spot: dict, time: str) -> list:
     """The fish that bite at a spot by day or night, like Trip.pool() (Hash fish only where the water has them)."""
     out = []
     for f in fish():
         if spot["kind"] not in f.get("waters", []) or time not in f.get("times", []):
             continue
-        if f.get("places") and place not in f["places"]:
+        if not lives_at(f, place, spot):
             continue
         if f.get("hash_of") and hash_band(spot) == 0:
             continue
@@ -103,12 +120,96 @@ def picture_source(fish_id: str) -> pathlib.Path:
     return mine if mine.exists() else GAME / "assets/placeholder" / name
 
 
+# The Hash filter (issue #484), the same as FishCatalog.hash_image() in the game (change both): a Hash fish is its
+# plain fish in sickly purples and greens by how light each part is, a few dark blotches, a glowing pink eye and a
+# green glow around it.
+HASH_RAMP = [(0.0, (0x3e, 0x27, 0x31)), (0.35, (0x68, 0x38, 0x6c)), (0.6, (0x3e, 0x89, 0x48)), (0.85, (0x63, 0xc7, 0x4d)), (1.0, (0xc0, 0xcb, 0xdc))]
+HASH_MIX = 0.75
+
+
+def _lum(c) -> float:
+    return (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255.0
+
+
+def _ramp(lum: float) -> tuple:
+    for (a, ca), (b, cb) in zip(HASH_RAMP, HASH_RAMP[1:]):
+        if lum <= b:
+            t = (lum - a) / max(b - a, 0.001)
+            return tuple(ca[i] + (cb[i] - ca[i]) * t for i in range(3))
+    return HASH_RAMP[-1][1]
+
+
+def hash_png(src: pathlib.Path, seed_text: str) -> bytes:
+    """The Hash filter on a fish picture, as PNG bytes (the same every time)."""
+    import io
+    from PIL import Image
+    img = Image.open(src).convert("RGBA")
+    w, h = img.size
+    s = img.load()
+    out = img.copy()
+    o = out.load()
+    dark = lambda c: _lum(c) <= 0.12
+    for y in range(h):
+        for x in range(w):
+            c = s[x, y]
+            if c[3] and not dark(c):
+                r = _ramp(_lum(c))
+                o[x, y] = tuple(round(c[i] + (r[i] - c[i]) * HASH_MIX) for i in range(3)) + (c[3],)
+    box = img.getbbox() or (0, 0, w, h)
+    for y in range(1, h - 1):
+        for x in range(max(1, box[0] + (box[2] - box[0]) * 6 // 10), w - 1):
+            c = s[x, y]
+            if c[3] > 127 and dark(c) and all(s[x + dx, y + dy][3] > 127 and not dark(s[x + dx, y + dy]) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                o[x, y] = (0xff, 0x00, 0x44, 255)
+    state = 0
+    for ch in seed_text.encode():
+        state = (state * 31 + ch) % 2147483647
+    for _ in range(max(1, w // 6)):
+        state = (state * 1103515245 + 12345) % 2147483648
+        bx = state % w
+        state = (state * 1103515245 + 12345) % 2147483648
+        by = state % h
+        if s[bx, by][3] > 127 and not dark(s[bx, by]):
+            o[bx, by] = (0x3e, 0x27, 0x31, 255)
+    if w >= 16:
+        for y in range(h):
+            for x in range(w):
+                if s[x, y][3] or (x + y) % 2:
+                    continue
+                if any(0 <= x + dx < w and 0 <= y + dy < h and s[x + dx, y + dy][3] for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                    o[x, y] = (99, 199, 77, 140)
+    buf = io.BytesIO()
+    out.save(buf, "PNG")
+    return buf.getvalue()
+
+
+def same_picture(a: bytes, b: bytes) -> bool:
+    """The same file, or (for a picture made here, which another machine may encode differently) the same pixels."""
+    if a == b:
+        return True
+    import io
+    from PIL import Image
+    try:
+        x, y = Image.open(io.BytesIO(a)).convert("RGBA"), Image.open(io.BytesIO(b)).convert("RGBA")
+    except OSError:
+        return False
+    return x.size == y.size and x.tobytes() == y.tobytes()
+
+
 def pictures() -> list:
-    """Every picture the page shows, and where its copy goes: each fish, and the pearl coin."""
-    out = [(picture_source(f["id"]), ROOT / "site" / PICTURES / f"{f['id']}.png") for f in fish()]
+    """Every picture the page shows, as (where its copy goes, its bytes): each fish (a Hash fish is its plain fish
+    under the Hash filter, unless the illustrator drew one), and the pearl coin."""
+    out = []
+    for f in fish():
+        dest = ROOT / "site" / PICTURES / f"{f['id']}.png"
+        mine = GAME / "assets/illustrations" / f"fish/fish_{f['id']}_big32.png"
+        if f.get("hash_of") and not mine.exists():
+            out.append((dest, hash_png(picture_source(f["hash_of"]), f["hash_of"])))
+        else:
+            out.append((dest, picture_source(f["id"]).read_bytes()))
     coin = "ui/ball_pearl_16.png"
     mine = GAME / "assets/illustrations" / coin
-    out.append((mine if mine.exists() else GAME / "assets/placeholder" / coin, ROOT / "site" / PICTURES / "pearl.png"))
+    out.append((ROOT / "site" / PICTURES / "pearl.png", (mine if mine.exists() else GAME / "assets/placeholder" / coin).read_bytes()))
     return out
 
 
@@ -146,9 +247,8 @@ def _fish_card(f: dict, w: dict) -> list:
     out += [f'      <dt>{_e(w["water"])}</dt>', f'      <dd>{_chips([KINDS[k] for k in f.get("waters", [])])}</dd>',
             f'      <dt>{_e(w["when"])}</dt>', f'      <dd>{_chips([TIMES[t] for t in ("day", "night") if t in f.get("times", [])])}</dd>',
             f'      <dt>{_e(w["where"])}</dt>']
-    if f.get("places"):
-        names = {pl["id"]: pl["name"] for pl in _data("places.json").get("places", [])}
-        out.append(f'      <dd>{_chips([names.get(p, p) for p in f["places"]])}</dd>')
+    if f.get("places") or f.get("habitat"):
+        out.append(f'      <dd>{_chips([pl["name"] for pl in lives_in(f)])}</dd>')
     else:
         out.append(f'      <dd>{_e(w["anywhere"])}</dd>')
     if f.get("region"):

@@ -35,6 +35,30 @@ static func entries() -> Array:
 	return _entries
 
 
+## Whether `fish` lives at the spot for `kind` water at `place` (issues #29,
+## #484): a 'places' list keeps it to those places, and a 'habitat' list (the
+## World Lore's water regions, waters.json ids) to spots on those waters. At
+## sea, `water` is the zone he sailed to and only that zone counts; without
+## it, a sea spot counts any zone it reaches. A fish with a habitat lives
+## nowhere when the place isn't known.
+static func lives_at(fish: Dictionary, place: String, kind: String, water := "") -> bool:
+	var places: Array = fish.get("places", [])
+	if not places.is_empty() and not places.has(place):
+		return false
+	var habitat: Array = fish.get("habitat", [])
+	if habitat.is_empty():
+		return true
+	if water != "":
+		return habitat.has(water)
+	var spot := Waters.spot(place, kind)
+	if habitat.has(str(spot.get("water", ""))):
+		return true
+	for z in spot.get("zones", []):
+		if habitat.has(str(z.get("water", ""))):
+			return true
+	return false
+
+
 static func entry(id: String) -> Dictionary:
 	# "<item>_shiny": the shiny version from Fost Run (issue #360), the same fish.
 	if id.ends_with(SHINY_SUFFIX):
@@ -282,6 +306,103 @@ static func _crowned(id: String, px: int) -> Texture2D:
 	return tex
 
 
+# The Hash filter (Deovandski, 2026-12-10, #484: "have a filter placed on the
+# base fish, like the shiny version and the legend version that has a crown
+# on it. The goal is to reduce how much busy work the illustrator has to
+# do"). A Hash fish is a creature that lived too long in Hifuna's poison
+# (World Lore, Beasts › Hash {X}): the same fish in sickly purples and
+# greens by how light each part is, a few dark blotches, a glowing pink eye
+# and a green glow around it. Works on any picture, the illustrator's too.
+# tools/field_guide.py draws the same filter for the website (change both).
+const HASH_RAMP := [[0.0, Color("3e2731")], [0.35, Color("68386c")], [0.6, Color("3e8948")], [0.85, Color("63c74d")], [1.0, Color("c0cbdc")]]
+const HASH_MIX := 0.75
+const HASH_BLOTCH := Color("3e2731")
+const HASH_EYE := Color("ff0044")
+const HASH_GLOW := Color(0.388, 0.78, 0.302, 0.55)
+static var _hashed_art: Dictionary = {}
+
+
+static func _hash_ramp(l: float) -> Color:
+	for i in range(1, HASH_RAMP.size()):
+		var a: Array = HASH_RAMP[i - 1]
+		var b: Array = HASH_RAMP[i]
+		if l <= float(b[0]):
+			return (a[1] as Color).lerp(b[1], (l - float(a[0])) / maxf(float(b[0]) - float(a[0]), 0.001))
+	return HASH_RAMP[-1][1]
+
+
+## `plain`'s art (its id, not the Hash fish's) under the Hash filter.
+static func _hashed(plain: String, px: int) -> Texture2D:
+	var key := "%s_%d" % [plain, px]
+	if _hashed_art.has(key):
+		return _hashed_art[key]
+	var base := art(plain, px)
+	if base == null:
+		return null
+	var src := base.get_image()
+	if src == null:
+		return base
+	src = src.duplicate()
+	src.decompress()
+	src.convert(Image.FORMAT_RGBA8)
+	var img := hash_image(src, plain)
+	var tex := ImageTexture.create_from_image(img)
+	_hashed_art[key] = tex
+	return tex
+
+
+## The Hash filter on an RGBA8 image (`seed_text` places the blotches).
+static func hash_image(src: Image, seed_text: String) -> Image:
+	var w := src.get_width()
+	var h := src.get_height()
+	var img := src.duplicate()
+	var dark := func(c: Color) -> bool: return c.get_luminance() <= 0.12
+	for y in h:
+		for x in w:
+			var c := src.get_pixel(x, y)
+			if c.a > 0.0 and not dark.call(c):
+				var r := c.lerp(_hash_ramp(c.get_luminance()), HASH_MIX)
+				img.set_pixel(x, y, Color(r.r, r.g, r.b, c.a))
+	var used := src.get_used_rect()
+	# The eye: a dark pixel well inside the body, in the head's end.
+	for y in range(1, h - 1):
+		for x in range(maxi(1, used.position.x + used.size.x * 6 / 10), w - 1):
+			var c := src.get_pixel(x, y)
+			if c.a > 0.5 and dark.call(c):
+				var ok := true
+				for v: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+					var n := src.get_pixel(x + v.x, y + v.y)
+					if n.a < 0.5 or dark.call(n):
+						ok = false
+				if ok:
+					img.set_pixel(x, y, HASH_EYE)
+	# Blotches: the same few pixels each time for the same fish.
+	var state := 0
+	for ch in seed_text.to_utf8_buffer():
+		state = (state * 31 + ch) % 2147483647
+	for i in maxi(1, w / 6):
+		state = (state * 1103515245 + 12345) % 2147483648
+		var bx := state % w
+		state = (state * 1103515245 + 12345) % 2147483648
+		var by := state % h
+		var c := src.get_pixel(bx, by)
+		if c.a > 0.5 and not dark.call(c):
+			img.set_pixel(bx, by, HASH_BLOTCH)
+	# The glow around it, every other pixel.
+	if w >= 16:
+		for y in h:
+			for x in w:
+				if src.get_pixel(x, y).a > 0.0 or (x + y) % 2 != 0:
+					continue
+				for v: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+					var nx: int = x + v.x
+					var ny: int = y + v.y
+					if nx >= 0 and ny >= 0 and nx < w and ny < h and src.get_pixel(nx, ny).a > 0.0:
+						img.set_pixel(x, y, HASH_GLOW)
+						break
+	return img
+
+
 ## True for a legend (from legend()).
 static func is_legend(fish: Dictionary) -> bool:
 	return fish.has("legend_scale")
@@ -370,6 +491,15 @@ static func art(id: String, px := 32) -> Texture2D:
 	if id.ends_with(LEGEND_SUFFIX):   # a legend too, with a sapphire king's crown (issue #269)
 		return _crowned(id.trim_suffix(LEGEND_SUFFIX), px)
 	var label: String = {12: "marker12", 16: "icon16", 32: "big32"}.get(px, "big32")
+	# A Hash fish (issue #484) is its plain fish under the Hash filter, unless
+	# the illustrator drew one of her own.
+	var plain := str(entry(id).get("hash_of", "")) if id.begins_with("hash_") else ""
+	if plain != "":
+		for folder in ["res://assets/illustrations/fish/", "res://assets/fish/"]:
+			var path := "%sfish_%s_%s.png" % [folder, id, label]
+			if ResourceLoader.exists(path):
+				return load(path)
+		return _hashed(plain, px)
 	# Junk and treasure (issue #349): their own folder, 16 and 32 px only.
 	if id.begins_with(Junk.PREFIX):
 		for folder in ["res://assets/illustrations/junk/", "res://assets/junk/", "res://assets/placeholder/junk/"]:
