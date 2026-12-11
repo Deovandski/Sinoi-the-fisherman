@@ -16,9 +16,11 @@ extends RefCounted
 
 const PATH := "res://data/music.json"
 ## The screens the game asks for ("title" is the main menu, "world" the map
-## and the menus, "day"/"night" fishing, "inn" the inn and the road,
-## "trouble" Itanema's screens and the endings). Their tags are in music.json.
-const SCREENS := ["title", "world", "day", "night", "inn", "trouble"]
+## and the menus, "day"/"night" fishing, "hash_waters" fishing in water
+## high on Hash fish, "big_fight" a fight with a legend or a Hash fish, "inn"
+## the inn and the road, "trouble" Itanema's screens and the endings). Their
+## tags are in music.json.
+const SCREENS := ["title", "world", "day", "night", "hash_waters", "big_fight", "inn", "trouble"]
 
 static var _data: Dictionary = {}
 

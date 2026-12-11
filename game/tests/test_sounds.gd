@@ -5,7 +5,7 @@ const AudioScript := preload("res://scripts/autoload/audio.gd")
 
 ## Every name the game plays (grep Sound.play / Sound.music in scripts/).
 const SFX := ["bite", "cast", "coin", "coins", "energy_out", "escape", "fanfare", "pack", "reel", "shock", "sleep", "snore", "spit", "splash", "throw_back", "travel", "ui_tap", "yawn"]
-const MUSIC := ["title", "world:day", "world:night", "day", "night", "inn:day", "inn:night", "trouble"]   # every screen, by day and night (music.json, issue #498)
+const MUSIC := ["title", "world:day", "world:night", "day", "night", "hash_waters:day", "hash_waters:night", "big_fight:day", "big_fight:night", "inn:day", "inn:night", "trouble"]   # every screen, by day and night (music.json, issue #498)
 
 var _failures := 0
 
@@ -90,6 +90,7 @@ func _init() -> void:
 	_check(Sound.has_track("world:day") and Sound.has_track("sincera") and not Sound.has_track("nowhere"), "has_track knows screens and tracks, not anything else")
 	_check(Sound.track_for("world", true) == "world:night" and Sound.track_for("world", false) == "world:day" and Sound.track_for("night") == "night", "the map follows the time of day; fishing names its own")
 	_test_new_songs()
+	_test_fast_screens()
 	_test_tags_complete()
 	await _test_keep_the_vibe(audio)
 	_test_prefer()
@@ -117,6 +118,29 @@ func _test_new_songs() -> void:
 		_check(MusicCatalog.tags_of(t).has("voiced"), "%s is voiced (Deo)" % t)
 	for t in ["sincera", "sincera-too", "nocturnal-haze"]:
 		_check(MusicCatalog.tags_of(t).has("instrumental"), "%s is instrumental (Deo)" % t)
+
+
+## Deovandski, 2026-12-11: "Regions high on hash fish, or with challenge fish
+## when the user enter the fight screen, or the user will fight a legendary
+## fish requires the \"fast\" tag". He picked Hash and bounty fish as the
+## challenge fish, and Hash bands 1 and 2 as the high ones.
+func _test_fast_screens() -> void:
+	for k in ["hash_waters:day", "hash_waters:night", "big_fight:day", "big_fight:night"]:
+		var list := MusicCatalog.tracks(k)
+		_check(not list.is_empty() and list.all(func(t): return MusicCatalog.tags_of(t).has("fast")), "%s plays only fast songs (%s)" % [k, str(list)])
+	_check(MusicCatalog.tracks("big_fight:night") == ["half-time-shadow"], "a big fight at night plays Half-Time Shadow")
+	var TripScreen := load("res://scripts/trip_screen.gd")
+	_check(TripScreen.music_screen({"place": "Flatland", "kind": "lake"}, false) == "hash_waters", "Lukewarm Lake (Hash band 2) plays the Hash waters' music")
+	_check(TripScreen.music_screen({"place": "Fuhrair", "kind": "lake"}, true) == "hash_waters", "and its north end (band 1) too, at night")
+	var calm: String = TripScreen.music_screen({"place": "Sanbi", "kind": "shore"}, false)
+	_check(Waters.band("Sanbi", "shore") > 2 and calm == "day", "a calmer water plays the day's music (band %d)" % Waters.band("Sanbi", "shore"))
+	_check(TripScreen.big_fight({"id": "hash_karkoi"}), "a Hash fish is a big fight")
+	_check(TripScreen.big_fight({"id": "karkoi", "legend_scale": 1.7}), "a legend is a big fight")
+	_check(not TripScreen.big_fight({"id": "karkoi"}) and not TripScreen.big_fight({"id": "hash_karkoi", "junk": true}), "a plain fish or junk isn't")
+	for b in Loans.bounties({"play": {"day": 3}}, "Sanbi"):
+		_check(TripScreen.big_fight({"id": str(b.fish)}), "a Forway bounty fish (%s) is a big fight" % b.fish)
+	_check(MusicCatalog.tags_of("week-or-weekend-feeling-high") == ["chill", "voiced", "day"], "Week or Weekend Feeling High is chill, voiced, day (Deo)")
+	_check(MusicCatalog.tags_of("week-or-weekend") == ["chill", "voiced", "day"], "Week or Weekend is chill, voiced, day (Deo)")
 
 
 ## Every track's tags are known ones; every track is voiced or instrumental

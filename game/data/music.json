@@ -8,6 +8,7 @@
 		"'time': the screen needs 'day' or 'night', whichever it is on the Time Keeper (issue #467), the map, the menus, the inn and the road.",
 		"'only_when_asked': a track with one of these tags plays only on a screen that needs it (Dies Irie's 'intense' and 'dark': Itanema's screens and the endings, issue #434).",
 		"Deo tagged Dies Irie and the three songs of #498; Claude proposed the rest from the audio (tempo, key and how much the pitch glides like a voice), and Deo corrected voiced and instrumental: Blue Scales (slow), Fishing for a Future, Life's Good, Life's Good Too and Life's Good (Whistling Away, 'kinda more to voice than compared to instrumental') are voiced; Sincera, Sincera Too and Nocturnal Haze are not.",
+		"'hash_waters' is a fishing trip in water high on Hash fish (Hash bands 1 and 2, the ones the map's Fish sense marks ▲), and 'big_fight' the fight with a legend or a Hash fish (a Forway bounty is always one): both need 'fast' (Deovandski, 2026-12-11: 'Regions high on hash fish, or with challenge fish when the user enter the fight screen, or the user will fight a legendary fish requires the \"fast\" tag'). After the fight the trip's own screen comes back, and a fast song carries on while it fits.",
 		"A screen that asks for one track by its file name (Debug › Music) plays it on a loop.",
 		"Files: game/assets/music/<file>.ogg (Ogg Vorbis, converted from his file). Every song starts at its beginning (issue #371).",
 		"The order of the tracks here doesn't matter."
@@ -31,7 +32,9 @@
 		"day": {"need": ["day"], "prefer": ["chill", "voiced"]},
 		"night": {"need": ["night"], "prefer": ["chill"]},
 		"inn": {"time": true, "prefer": ["chill", "instrumental"]},
-		"trouble": {"need": ["intense", "dark"]}
+		"trouble": {"need": ["intense", "dark"]},
+		"hash_waters": {"time": true, "need": ["fast"]},
+		"big_fight": {"time": true, "need": ["fast"]}
 	},
 	"tracks": {
 		"blue-scales-slow": {"title": "Blue Scales (slow)", "tags": ["intro", "chill", "voiced", "day", "night"]},
@@ -50,6 +53,8 @@
 		"sincera-too": {"title": "Sincera Too", "tags": ["chill", "instrumental", "night"]},
 		"sway-do-banjo": {"title": "Sway do Banjo", "tags": ["chill", "instrumental", "night"]},
 		"sway-do-reggae-banjo": {"title": "Sway do Reggae Banjo", "tags": ["chill", "instrumental", "night"]},
-		"sway-of-the-banjo": {"title": "Sway of the Banjo", "tags": ["fast", "instrumental", "day"]}
+		"sway-of-the-banjo": {"title": "Sway of the Banjo", "tags": ["fast", "instrumental", "day"]},
+		"week-or-weekend": {"title": "Week or Weekend", "tags": ["chill", "voiced", "day"]},
+		"week-or-weekend-feeling-high": {"title": "Week or Weekend Feeling High", "tags": ["chill", "voiced", "day"]}
 	}
 }

@@ -45,7 +45,6 @@ var _wait_left := -1.0           # seconds until the bite (issue #467)
 var _watch: TimeKeeperWatch
 var _watch_box: Control
 var _watch_name: Label
-var _music_night := false
 var _chips_box: Control
 var _sense_row: Control
 var _tint: Tween
@@ -69,7 +68,6 @@ func _ready() -> void:
 		_leave.call_deferred()
 		return
 	_night = TimeKeeper.is_night(_save)   # the Time Keeper's (issue #467)
-	_music_night = _night
 	_bag = Bags.backpack(_save.play)
 
 	_scene = FishingScene.new()
@@ -98,7 +96,7 @@ func _ready() -> void:
 	_stage.season = _scene.season        # and so does the fight box (issue #173)
 	_scene.set_spot(str(_trip.get("spot", "")))
 	_scene.title = _water_name()
-	Sound.music_for("night" if _night else "day")
+	_trip_music()
 	if _night:
 		# Until the night art exists (issue #48), the scene is tinted.
 		_scene.modulate = FishingScene.NIGHT_TINT
@@ -452,12 +450,39 @@ func _dawn_outcome(outcome: String) -> void:
 	get_tree().change_scene_to_file(Trip.scene_after_sleep(outcome))
 
 
+## The trip's music (issue #498): fast songs in water high on Hash fish,
+## otherwise the day's or the night's. After a big fight it comes back here,
+## and a fast song that fits carries on.
+func _trip_music() -> void:
+	Sound.music_for(music_screen(_trip, _night), _night)
+
+
+## Which music screen a trip plays: "hash_waters" where the Hash band is 1
+## or 2 (Deovandski, 2026-12-11: "Regions high on hash fish ... requires the
+## \"fast\" tag"), else "day" or "night".
+static func music_screen(trip: Dictionary, night: bool) -> String:
+	var band := Waters.band(str(trip.get("place", "")), str(trip.get("kind", "shore")), str(trip.get("water", "")))
+	if band == 1 or band == 2:
+		return "hash_waters"
+	return "night" if night else "day"
+
+
+## A fight that plays a fast song (issue #498): a legend, or a Hash fish
+## (Deo picked Hash and bounty fish as the "challenge fish"; every Forway
+## bounty is a Hash fish).
+static func big_fight(fish: Dictionary) -> bool:
+	if bool(fish.get("junk", false)):
+		return false
+	return FishCatalog.is_legend(fish) or Market.is_hash(str(fish.get("id", "")))
+
+
 ## The next bite, if there's energy for it: first he waits for it (issue
 ## #467), the box empty, watching the bobber; the Time Keeper runs meanwhile.
 func _next_fish() -> void:
 	if int(_save.play.get("energy", 0)) <= 0:
 		_trip_over()
 		return
+	_trip_music()   # back from a big fight's fast song, if it no longer fits
 	var wait := TimeKeeper.bite_wait()
 	_wait_left = _rng.randf_range(wait.x, wait.y)
 	_stage.clear()
@@ -468,9 +493,7 @@ func _next_fish() -> void:
 func _bite() -> void:
 	# The night's music from the first bite after sunset, the day's after
 	# sunrise (the song playing finishes first, issue #371).
-	if _music_night != _night:
-		_music_night = _night
-		Sound.music_for("night" if _night else "day")
+	_trip_music()
 	# Today's weather picks who bites and how hard they fight (issue #145).
 	var weather := _weather()
 	# The gear in the backpack (issue #45): tackle draws rarer fish; right
@@ -498,6 +521,10 @@ func _bite() -> void:
 			_snap(fish)
 			return
 	_fight = FishFight.new(fish, _stage.pad_side())
+	# A legend or a Hash fish (every Forway bounty is one): a fast song for
+	# the fight (issue #498).
+	if big_fight(fish):
+		Sound.music_for("big_fight", _night)
 	# A better rod makes every fight easier; a reel gives a head start.
 	_fight.difficulty_bonus = (Trip.night_difficulty() if _night else 0.0) + Weather.difficulty(weather) + Steen.difficulty(_save) - float(fx.ease)
 	if bool(fish.get("junk", false)):   # junk is easy whatever the night or the weather

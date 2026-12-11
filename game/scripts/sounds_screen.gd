@@ -126,6 +126,8 @@ func _groups() -> void:
 		"title": tr("Main menu"), "world:day": tr("Map and menus by day"), "world:night": tr("Map and menus at night"),
 		"day": tr("Day fishing"), "night": tr("Night fishing"), "inn:day": tr("Inn and road by day"),
 		"inn:night": tr("Inn and road at night"), "trouble": tr("Itanema and the endings"),
+		"hash_waters:day": tr("Hash waters by day"), "hash_waters:night": tr("Hash waters at night"),
+		"big_fight:day": tr("A legend or a Hash fish by day"), "big_fight:night": tr("A legend or a Hash fish at night"),
 	}
 	for k in MusicCatalog.screen_keys():
 		_list.add_child(UiParts.line(str(names.get(k, k)), 8, Color("f3e3b3")))
