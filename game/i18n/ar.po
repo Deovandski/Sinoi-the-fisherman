@@ -752,6 +752,13 @@ msgstr "في النُّزُل."
 msgid "At the tavern, Sinoi overhears merchants heading to %s. They have room on their wagon, and they'd take him along for free."
 msgstr "في الحانة، يسمع سينوي تجارًا متجهين إلى %s. في عربتهم متسع، وسيأخذونه معهم مجانًا."
 
+msgid "Automatic"
+msgstr "تلقائي"
+
+#, c-format
+msgid "Automatic (%s)"
+msgstr "تلقائي (%s)"
+
 #, c-format
 msgid "Average payoff: %s"
 msgstr "متوسط العائد: %s"
@@ -1043,6 +1050,9 @@ msgstr "نُزُل بيرنت بارن تو"
 #, c-format
 msgid "But the debt went up by %s."
 msgstr "لكن الدين زاد %s."
+
+msgid "Button style"
+msgstr "شكل الأزرار"
 
 #, c-format
 msgid "Buy Fake Skin: %s"
@@ -4778,6 +4788,9 @@ msgstr "يلعب... %d من %d"
 msgid "Plays better with a controller"
 msgstr "اللعب أفضل بوحدة تحكم"
 
+msgid "PlayStation"
+msgstr "PlayStation"
+
 #, c-format
 msgid "Pre-production build %s"
 msgstr "نسخة ما قبل الإنتاج %s"
@@ -5967,6 +5980,9 @@ msgstr "خلّيك’مكانك’!"
 msgid "Steady"
 msgstr "بثبات"
 
+msgid "Steam Deck"
+msgstr "Steam Deck"
+
 msgid "Steen"
 msgstr "ستين"
 
@@ -6166,6 +6182,9 @@ msgstr "اسحب فتنزلق السمكة حتى تصطدم بالمرجان. �
 #. data/fight_modes.json: net_sweep.hint
 msgid "Swipe through the leaping fish to scoop them up; three in one swipe is a combo. Lift your finger before it touches a spiny one."
 msgstr "مرّر عبر الأسماك القافزة لتجرفها؛ ثلاث في مسحة واحدة سلسلة. ارفع إصبعك قبل أن يلمس سمكة شائكة."
+
+msgid "Switch"
+msgstr "Switch"
 
 #, c-format
 msgid "Tab %d"
@@ -7338,6 +7357,9 @@ msgstr "مِش’يومها’"
 
 msgid "X"
 msgstr "X"
+
+msgid "Xbox"
+msgstr "Xbox"
 
 msgid "*yawn*"
 msgstr "*تثاؤب*"

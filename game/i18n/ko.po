@@ -737,6 +737,13 @@ msgstr "여관에서."
 msgid "At the tavern, Sinoi overhears merchants heading to %s. They have room on their wagon, and they'd take him along for free."
 msgstr "선술집에서 시노이는 %s(으)로 가는 상인들의 이야기를 엿들어요. 마차에 자리가 있어서 공짜로 태워 주겠대요."
 
+msgid "Automatic"
+msgstr "자동"
+
+#, c-format
+msgid "Automatic (%s)"
+msgstr "자동 (%s)"
+
 #, c-format
 msgid "Average payoff: %s"
 msgstr "평균 수입: %s"
@@ -1018,6 +1025,9 @@ msgstr "번트 반 투 인"
 #, c-format
 msgid "But the debt went up by %s."
 msgstr "하지만 빚이 %s 늘었어요."
+
+msgid "Button style"
+msgstr "버튼 모양"
 
 #, c-format
 msgid "Buy Fake Skin: %s"
@@ -4543,6 +4553,9 @@ msgstr "진행 중... %d / %d"
 msgid "Plays better with a controller"
 msgstr "컨트롤러로 하면 더 좋아요"
 
+msgid "PlayStation"
+msgstr "PlayStation"
+
 #, c-format
 msgid "Pre-production build %s"
 msgstr "프리프로덕션 빌드 %s"
@@ -5702,6 +5715,9 @@ msgstr "가’만’있’어’!"
 msgid "Steady"
 msgstr "일정하게"
 
+msgid "Steam Deck"
+msgstr "Steam Deck"
+
 msgid "Steen"
 msgstr "스틴"
 
@@ -5901,6 +5917,9 @@ msgstr "밀면 물고기가 산호에 부딪힐 때까지 미끄러져요. 펄�
 #. data/fight_modes.json: net_sweep.hint
 msgid "Swipe through the leaping fish to scoop them up; three in one swipe is a combo. Lift your finger before it touches a spiny one."
 msgstr "뛰어오르는 물고기를 훑어 건져요. 한 번에 세 마리면 콤보. 가시 있는 물고기에 닿기 전에 손가락을 떼세요."
+
+msgid "Switch"
+msgstr "Switch"
 
 #, c-format
 msgid "Tab %d"
@@ -7058,6 +7077,9 @@ msgstr "날’이’틀’렸’어’"
 
 msgid "X"
 msgstr "X"
+
+msgid "Xbox"
+msgstr "Xbox"
 
 msgid "*yawn*"
 msgstr "*하품*"

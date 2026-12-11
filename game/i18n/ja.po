@@ -737,6 +737,13 @@ msgstr "宿屋で。"
 msgid "At the tavern, Sinoi overhears merchants heading to %s. They have room on their wagon, and they'd take him along for free."
 msgstr "酒場で、シノイは %s へ向かう商人たちの話を耳にする。荷馬車に空きがあり、ただで乗せてくれるという。"
 
+msgid "Automatic"
+msgstr "自動"
+
+#, c-format
+msgid "Automatic (%s)"
+msgstr "自動（%s）"
+
 #, c-format
 msgid "Average payoff: %s"
 msgstr "平均の稼ぎ：%s"
@@ -1018,6 +1025,9 @@ msgstr "バーント・バーン・トゥー・イン"
 #, c-format
 msgid "But the debt went up by %s."
 msgstr "でも借金が %s 増えた。"
+
+msgid "Button style"
+msgstr "ボタンの表示"
 
 #, c-format
 msgid "Buy Fake Skin: %s"
@@ -4543,6 +4553,9 @@ msgstr "プレイ中… %d / %d"
 msgid "Plays better with a controller"
 msgstr "コントローラーでもっと遊びやすく"
 
+msgid "PlayStation"
+msgstr "PlayStation"
+
 #, c-format
 msgid "Pre-production build %s"
 msgstr "プリプロダクション版 %s"
@@ -5702,6 +5715,9 @@ msgstr "じっ’と’し’て’ろ’！"
 msgid "Steady"
 msgstr "一定に"
 
+msgid "Steam Deck"
+msgstr "Steam Deck"
+
 msgid "Steen"
 msgstr "スティーン"
 
@@ -5901,6 +5917,9 @@ msgstr "スワイプすると魚はサンゴにぶつかるまで滑る。パー
 #. data/fight_modes.json: net_sweep.hint
 msgid "Swipe through the leaping fish to scoop them up; three in one swipe is a combo. Lift your finger before it touches a spiny one."
 msgstr "跳ねる魚をスワイプですくい取ろう。1回で3匹ならコンボ。トゲのある魚に触れる前に指を離して。"
+
+msgid "Switch"
+msgstr "Switch"
 
 #, c-format
 msgid "Tab %d"
@@ -7058,6 +7077,9 @@ msgstr "日’が’わ’り’い’"
 
 msgid "X"
 msgstr "X"
+
+msgid "Xbox"
+msgstr "Xbox"
 
 msgid "*yawn*"
 msgstr "*あくび*"

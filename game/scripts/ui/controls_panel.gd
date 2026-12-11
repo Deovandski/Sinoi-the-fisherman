@@ -4,7 +4,9 @@ extends OverlayPanel
 ## for remapping of controls"): each action with its controller buttons and
 ## its key. Press one, then the new button or key; it's saved on the device
 ## (PadInput.CONTROLS_PATH). Swap the sticks; reset to the defaults. The
-## main menu's "Better on" note opens it too.
+## main menu's "Better on" note opens it too. The buttons show the glyphs the
+## prompts use, in the Button style picked here (issue #536): Automatic (from
+## the controller) or one of ButtonGlyph.STYLES.
 ##
 ##   ControlsPanel.show_for(some_control)
 
@@ -15,6 +17,7 @@ var _rows := {}           # "action/device" -> its button
 var _waiting := ""        # the "action/device" waiting for a press
 var _wait_left := 0.0
 var _swap: Button
+var _styles := {}         # style -> its button
 
 
 static func show_for(from: Node) -> ControlsPanel:
@@ -49,6 +52,24 @@ func build() -> void:
 			row.add_child(b)
 		col.add_child(row)
 		box.add_child(col)
+	# Button style (Deo, 2026-12-11: "we should have let the user override
+	# the controller type on the settings").
+	var style_col := VBoxContainer.new()
+	style_col.add_theme_constant_override("separation", 1)
+	style_col.add_child(label(tr("Button style"), 8, Color("eef6fa")))
+	var style_row := UiParts.flow_row()
+	for style in ["auto"] + ButtonGlyph.STYLES:
+		var b := UiParts.small_button(style_name(style), func():
+			_pad().set_button_style(style)
+			Sound.play("ui_tap")
+			_refresh())
+		b.toggle_mode = true
+		if style != "auto":
+			b.icon = ButtonGlyph.tex(["button", JOY_BUTTON_A], style)
+		_styles[style] = b
+		style_row.add_child(b)
+	style_col.add_child(style_row)
+	box.add_child(style_col)
 	_swap = UiParts.small_button("", func():
 		_pad().set_swap_sticks(not _pad().swap_sticks)
 		_refresh())
@@ -61,6 +82,20 @@ func build() -> void:
 	done.pressed.connect(close)
 	box.add_child(done)
 	_refresh()
+
+
+## A button style's name: Automatic, or the controller's own name.
+static func style_name(style: String) -> String:
+	match style:
+		"xbox":
+			return TranslationServer.translate("Xbox")
+		"ps":
+			return TranslationServer.translate("PlayStation")
+		"switch":
+			return TranslationServer.translate("Switch")
+		"deck":
+			return TranslationServer.translate("Steam Deck")
+	return TranslationServer.translate("Automatic")
 
 
 func _pad() -> Node:
@@ -99,12 +134,20 @@ func _refresh() -> void:
 	for key in _rows:
 		var parts: PackedStringArray = (key as String).split("/")
 		var b: Button = _rows[key]
+		var now: String = _pad().names(parts[0], parts[1])
+		b.tooltip_text = now
 		if key == _waiting:
+			b.icon = null
 			b.text = tr("Press a button…") if parts[1] == "pad" else tr("Press a key…")
 		else:
-			var now: String = _pad().names(parts[0], parts[1])
-			b.text = now if now != "" else tr("None")
+			# The glyphs, as the prompts draw them; "None" when nothing's bound.
+			b.icon = ButtonGlyph.row_for(parts[0], parts[1])
+			b.text = "" if b.icon != null else tr("None")
 	_swap.text = tr("Swap the sticks: %s") % (tr("On") if _pad().swap_sticks else tr("Off"))
+	for style in _styles:
+		_styles[style].set_pressed_no_signal(str(_pad().button_style) == style)
+	# Automatic says what it found: "Automatic (Xbox)".
+	_styles["auto"].text = tr("Automatic (%s)") % style_name(ButtonGlyph.detected())
 
 
 func close() -> void:
