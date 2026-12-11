@@ -13,7 +13,7 @@ What it writes (all 1x PNG, fully opaque or fully transparent pixels):
   and `slices`. Slices with per-frame keys mark points the game needs (the
   rod tip, where Sinoi's hands hold a caught fish): in Aseprite they're 1 x 1
   slices the illustrator moves frame by frame.
-- Backgrounds as 180 x 400 layers (sky, clouds, far, water loop, near, fg),
+- Backgrounds as 320 x 400 layers, the phone's 180 in the middle (sky, clouds, far, water loop, near, fg),
   with the spot's stand line and horizon in a small JSON.
 - Previews for the white paper in docs/art/mock/ (scaled up, nearest only).
 
@@ -61,6 +61,12 @@ CLEAR = (0, 0, 0, 0)
 W, H = 180, 400
 HORIZON = 108
 STAND = 150
+# Spot layers are wider than the phone (issue #521): 320 x 400, with the
+# phone's 180-wide column in the middle (x 70 to 250). One drawing serves
+# phones, tablets and the Steam Deck's landscape view (320 x 200 = 4x).
+BG_W = 320
+PHONE_X = (BG_W - W) // 2
+X = PHONE_X   # spot features are placed at X + their place in the phone's column
 
 
 # --- Pixel helpers ------------------------------------------------------------------
@@ -1309,12 +1315,8 @@ def build_fish():
             img = draw_fish(spec, n)
             save(img, os.path.join(OUT, "fish", "fish_%s_%s.png" % (fid, label)))
             out[(fid, n)] = img
-    # The World Lore's new fish (issue #484), with no Hash variant yet.
-    for fid, spec in LORE_FISH.items():
-        for n, label in ((12, "marker12"), (16, "icon16"), (32, "big32")):
-            img = draw_lore_fish(spec, n)
-            save(img, os.path.join(OUT, "fish", "fish_%s_%s.png" % (fid, label)))
-            out[(fid, n)] = img
+    # The World Lore's fish (#484) keep the placeholders already in
+    # game/assets/placeholder/fish/: their drawing table went in #484.
     return out
 
 
@@ -1607,8 +1609,9 @@ def build_boats():
 
 # --- Backgrounds --------------------------------------------------------------------------------
 
-def ridge(img, base, top, color, seed, rough=0.5, x0=0, x1=W - 1, peak=None):
+def ridge(img, base, top, color, seed, rough=0.5, x0=0, x1=None, peak=None):
     """A land silhouette from y `top` (highest) down to `base`, filled."""
+    x1 = img.width - 1 if x1 is None else x1
     rng = random.Random(seed)
     n = 33
     hs = [rng.random() for _ in range(n)]
@@ -1625,7 +1628,8 @@ def ridge(img, base, top, color, seed, rough=0.5, x0=0, x1=W - 1, peak=None):
         line(img, x, y, x, base, color)
 
 
-def trees(img, base, color, seed, x0=0, x1=W - 1, size=(4, 8), gap=(2, 5)):
+def trees(img, base, color, seed, x0=0, x1=None, size=(4, 8), gap=(2, 5)):
+    x1 = img.width - 1 if x1 is None else x1
     rng = random.Random(seed)
     x = x0
     while x < x1:
@@ -1637,14 +1641,14 @@ def trees(img, base, color, seed, x0=0, x1=W - 1, size=(4, 8), gap=(2, 5)):
 def clouds(img, seed, count, y0, y1, colors=("white", "grey_lt")):
     rng = random.Random(seed)
     for _ in range(count):
-        cx, cy = rng.randint(0, W), rng.randint(y0, y1)
+        cx, cy = rng.randint(0, img.width), rng.randint(y0, y1)
         w = rng.randint(14, 32)
         for k in range(4):
-            disc(img, (cx + k * w / 4) % W, cy - rng.randint(0, 3), rng.randint(3, 6), colors[0])
+            disc(img, (cx + k * w / 4) % img.width, cy - rng.randint(0, 3), rng.randint(3, 6), colors[0])
         rect(img, cx, cy, cx + w, cy + 2, colors[1])
 
 
-def water_frames(top, deep, mid, light, sparkle, seed, frames=4, calm=False):
+def water_frames(top, deep, mid, light, sparkle, seed, frames=4, calm=False, W=BG_W):
     """A seamless 4-frame loop: bands get darker with depth, wave dashes drift
     sideways (faster near Sinoi than on the horizon) and wrap at the edges."""
     rng = random.Random(seed)
@@ -1724,64 +1728,66 @@ def spot(name, about, vantage):
 
 @spot("sanbi_docks", "Sanbi's docks on a morning: the city and its towers across the bay, fish drying on a rack.", "shore")
 def bg_sanbi_docks():
-    L = {k: new(W, H) for k in ("sky", "clouds", "far", "near", "fg")}
+    L = {k: new(BG_W, H) for k in ("sky", "clouds", "far", "near", "fg")}
     bands(L["sky"], 0, HORIZON, ["blue_dk", "blue", "pink_lt", "tan"])
-    disc(L["sky"], 140, HORIZON - 14, 9, "yellow")
-    clouds(L["clouds"], 3, 7, 20, 80, ("white", "pink_lt"))
-    ridge(L["far"], HORIZON, HORIZON - 16, "green_dk", 5, x0=60, x1=W - 1)
-    houses(L["far"], HORIZON, 6, 70, 176)
-    tower(L["far"], 96, HORIZON - 6, 18)
-    tower(L["far"], 150, HORIZON - 5, 14)
-    disc(L["far"], 124, HORIZON - 8, 4, "cyan")  # the Sanbi Fish Fountain, far off
-    dock(L["near"], 0, 72, STAND)
-    rect(L["near"], 48, STAND - 13, 49, STAND, "wood_dk")    # drying rack
-    rect(L["near"], 64, STAND - 13, 65, STAND, "wood_dk")
-    line(L["near"], 48, STAND - 12, 65, STAND - 12, "wood_dk")
+    disc(L["sky"], X + 140, HORIZON - 14, 9, "yellow")
+    clouds(L["clouds"], 3, 12, 20, 80, ("white", "pink_lt"))
+    ridge(L["far"], HORIZON, HORIZON - 16, "green_dk", 5, x0=X + 60)
+    houses(L["far"], HORIZON, 6, X + 70, BG_W - 8)          # the city runs on to the right
+    tower(L["far"], X + 96, HORIZON - 6, 18)
+    tower(L["far"], X + 150, HORIZON - 5, 14)
+    tower(L["far"], X + 214, HORIZON - 7, 16)
+    disc(L["far"], X + 124, HORIZON - 8, 4, "cyan")  # the Sanbi Fish Fountain, far off
+    dock(L["near"], 0, X + 72, STAND)                  # the dock comes in from the left
+    rect(L["near"], X + 48, STAND - 13, X + 49, STAND, "wood_dk")    # drying rack
+    rect(L["near"], X + 64, STAND - 13, X + 65, STAND, "wood_dk")
+    line(L["near"], X + 48, STAND - 12, X + 65, STAND - 12, "wood_dk")
     for k in range(4):
-        rect(L["near"], 51 + k * 3, STAND - 11, 52 + k * 3, STAND - 7, "grey")
-    rect(L["fg"], 70, STAND - 4, 73, STAND + 22, "wood_dk")   # a post in front
+        rect(L["near"], X + 51 + k * 3, STAND - 11, X + 52 + k * 3, STAND - 7, "grey")
+    rect(L["fg"], X + 70, STAND - 4, X + 73, STAND + 22, "wood_dk")   # a post in front
+    rect(L["fg"], X - 40, STAND - 6, X - 37, STAND + 22, "wood_dk")   # and one further along the dock
     water = water_frames(HORIZON, "navy_dk", "blue_dk", "blue", "white", 9)
     return L, water, {"stand_x": 36, "vantage": "shore"}
 
 
 @spot("sanbi_bay", "Out in Sanbi's bay by boat: the Triangle peninsula and a coast tower on the horizon.", "boat")
 def bg_sanbi_bay():
-    L = {k: new(W, H) for k in ("sky", "clouds", "far", "near", "fg")}
+    L = {k: new(BG_W, H) for k in ("sky", "clouds", "far", "near", "fg")}
     bands(L["sky"], 0, HORIZON, ["blue_dk", "blue", "cyan", "grey_lt"])
-    clouds(L["clouds"], 11, 6, 15, 70)
-    ridge(L["far"], HORIZON, HORIZON - 10, "pine", 12, x0=110, x1=W - 1)
-    for k, x in enumerate((122, 140, 158)):
+    clouds(L["clouds"], 11, 10, 15, 70)
+    ridge(L["far"], HORIZON, HORIZON - 10, "pine", 12, x0=X + 110)
+    for k, x in enumerate((X + 122, X + 140, X + 158)):
         poly(L["far"], [(x, HORIZON - 4), (x + 5, HORIZON - 12 - k * 2), (x + 10, HORIZON - 4)], "grey_dk")
-    tower(L["far"], 170, HORIZON - 8, 12)
-    ridge(L["far"], HORIZON, HORIZON - 5, "grey_dk", 13, x0=0, x1=50)
+    tower(L["far"], X + 170, HORIZON - 8, 12)
+    ridge(L["far"], HORIZON, HORIZON - 5, "grey_dk", 13, x0=0, x1=X + 50)
     water = water_frames(HORIZON, "navy_dk", "blue_dk", "blue", "white", 14)
     return L, water, {"stand_x": 44, "vantage": "boat"}
 
 
 @spot("deltacross", "Deltacross: a calm river delta between two villages, forest behind, reeds on the bank.", "shore")
 def bg_deltacross():
-    L = {k: new(W, H) for k in ("sky", "clouds", "far", "near", "fg")}
+    L = {k: new(BG_W, H) for k in ("sky", "clouds", "far", "near", "fg")}
     bands(L["sky"], 0, HORIZON, ["blue", "cyan", "grey_lt", "sand"])
-    clouds(L["clouds"], 21, 5, 18, 60)
+    clouds(L["clouds"], 21, 9, 18, 60)
     ridge(L["far"], HORIZON, HORIZON - 14, "pine", 22)
     trees(L["far"], HORIZON, "teal_dk", 23, size=(6, 12))
-    for x in (30, 132):
+    for x in (X + 30, X + 132):
         houses(L["far"], HORIZON + 2, x, x, x + 22, wall="wood", roof="wood_dk", tall=(4, 6))
-    poly(L["near"], [(0, STAND - 2), (64, STAND), (58, STAND + 8), (0, STAND + 10)], "green_dk")
-    rect(L["near"], 0, STAND - 2, 62, STAND, "green")
-    reeds(L["fg"], 0, 26, STAND + 6, 24)
-    reeds(L["fg"], 150, 180, STAND + 18, 25)
+    poly(L["near"], [(0, STAND - 2), (X + 64, STAND), (X + 58, STAND + 8), (0, STAND + 10)], "green_dk")
+    rect(L["near"], 0, STAND - 2, X + 62, STAND, "green")
+    reeds(L["fg"], 0, X + 26, STAND + 6, 24)
+    reeds(L["fg"], X + 150, BG_W, STAND + 18, 25)
     water = water_frames(HORIZON, "navy_dk", "teal_dk", "grey_dk", "grey_lt", 26, calm=True)
     return L, water, {"stand_x": 36, "vantage": "shore"}
 
 
 @spot("flatland_lake", "Lukewarm Lake, by Flatland, home of the Fihi: deep cold water under Fuhrair's snowy peaks.", "boat")
 def bg_flatland_lake():
-    L = {k: new(W, H) for k in ("sky", "clouds", "far", "near", "fg")}
+    L = {k: new(BG_W, H) for k in ("sky", "clouds", "far", "near", "fg")}
     bands(L["sky"], 0, HORIZON, ["navy", "blue_dk", "blue", "grey_lt"])
-    clouds(L["clouds"], 31, 4, 10, 40)
-    ridge(L["far"], HORIZON, HORIZON - 52, "grey_dk", 32, rough=0.8, peak=(50, 40, 0.6))
-    for x in range(W):
+    clouds(L["clouds"], 31, 7, 10, 40)
+    ridge(L["far"], HORIZON, HORIZON - 52, "grey_dk", 32, rough=0.8, peak=(X + 50, 40, 0.6))
+    for x in range(BG_W):
         for y in range(HORIZON - 60, HORIZON - 30):
             if L["far"].getpixel((x, y))[3] and (y < HORIZON - 40 or (x * 7 + y) % 5 == 0):
                 put(L["far"], x, y, "white")
@@ -1793,21 +1799,21 @@ def bg_flatland_lake():
 
 @spot("endlessfog", "Endlessfog island from the sea: warm, wet, always misty; Endlessboil steams on the mountain.", "boat")
 def bg_endlessfog():
-    L = {k: new(W, H) for k in ("sky", "clouds", "far", "near", "fg")}
+    L = {k: new(BG_W, H) for k in ("sky", "clouds", "far", "near", "fg")}
     bands(L["sky"], 0, HORIZON, ["grey_dk", "grey", "grey_lt", "grey_lt"])
-    ridge(L["far"], HORIZON, HORIZON - 40, "green_dk", 41, rough=0.6, x0=70, x1=W - 1, peak=(130, 30, 0.5))
-    trees(L["far"], HORIZON, "pine", 42, x0=70, size=(4, 8))
+    ridge(L["far"], HORIZON, HORIZON - 40, "green_dk", 41, rough=0.6, x0=X + 70, peak=(X + 130, 30, 0.5))
+    trees(L["far"], HORIZON, "pine", 42, x0=X + 70, size=(4, 8))
     for k in range(5):
-        disc(L["far"], 127 + (k % 2) * 3, HORIZON - 50 - k * 7, 3 + k, "white")   # steam off the boiling lake
+        disc(L["far"], X + 127 + (k % 2) * 3, HORIZON - 50 - k * 7, 3 + k, "white")   # steam off the boiling lake
     # The fog is its own layer (code drifts it like the clouds): low banks
     # across the island and the water.
     rng = random.Random(43)
-    for k in range(9):
+    for k in range(16):
         y = rng.randint(HORIZON - 26, HORIZON + 6)
-        x = rng.randint(0, W)
+        x = rng.randint(0, BG_W)
         w = rng.randint(30, 60)
         for j in range(0, w, 6):
-            disc(L["clouds"], (x + j) % W, y, rng.randint(3, 5), "white")
+            disc(L["clouds"], (x + j) % BG_W, y, rng.randint(3, 5), "white")
     water = water_frames(HORIZON, "teal_dk", "grey_dk", "grey", "grey_lt", 44, calm=True)
     return L, water, {"stand_x": 44, "vantage": "boat"}
 
@@ -1909,7 +1915,7 @@ def build_spots():
                 save(img, os.path.join(folder, "bg_%s_%s_%s.png" % (name, season, layer)))
             write_sheet(os.path.join(folder, "bg_%s_%s_water.png" % (name, season)), [("loop", SW, [166] * len(SW))])
         with open(os.path.join(folder, "bg_%s.json" % name), "w") as fh:
-            json.dump({"about": about, "vantage": vantage, "size": {"w": W, "h": H}, "horizon": HORIZON,
+            json.dump({"about": about, "vantage": vantage, "size": {"w": BG_W, "h": H}, "phone_x": PHONE_X, "horizon": HORIZON,
                        "stand_y": STAND, "stand_x": info["stand_x"],
                        "layers": ["sky", "clouds", "far", "water", "near", "fg"],
                        "seasons": ["summer"] + SEASONS,
@@ -2978,17 +2984,26 @@ def build_taken():
 
 # --- Previews for the white paper ------------------------------------------------------------------
 
+def _phone(img):
+    """A spot layer's middle: what a 180-wide phone shows."""
+    if img.width == W:
+        return img
+    x = (img.width - W) // 2
+    return img.crop((x, 0, x + W, img.height))
+
+
 def scaled(img, k):
     return img.resize((img.width * k, img.height * k), Image.NEAREST)
 
 
 def compose_scene(L, water_img, frame, info, sinoi=None, rod=None, tip=None, boat=None, bob=0, height=H, offset=0):
-    """The spot at full size, Sinoi (and boat) placed, offset vertically."""
+    """The spot as a phone shows it (its middle 180 of 320, #521), Sinoi (and
+    boat) placed, offset vertically."""
     img = new(W, H, RGB["ink"])
     for layer in ("sky", "clouds", "far"):
-        img.alpha_composite(L[layer] if layer != "clouds" else _shift(L[layer], frame * 3))
-    img.alpha_composite(water_img)
-    img.alpha_composite(L["near"])
+        img.alpha_composite(_phone(L[layer] if layer != "clouds" else _shift(L[layer], frame * 3)))
+    img.alpha_composite(_phone(water_img))
+    img.alpha_composite(_phone(L["near"]))
     sx, sy = info["stand_x"], STAND
     if boat:
         back, front, stand = boat
@@ -3006,7 +3021,7 @@ def compose_scene(L, water_img, frame, info, sinoi=None, rod=None, tip=None, boa
             line(img, tx, ty, 120, STAND + 30, "grey_lt")
     if boat:
         img.alpha_composite(front, (bx, by))
-    img.alpha_composite(L["fg"])
+    img.alpha_composite(_phone(L["fg"]))
     out = new(W, height, RGB["blue_dk"])
     out.alpha_composite(img, (0, offset))
     return out
@@ -3106,7 +3121,7 @@ def build_previews(body_tags, rod_tags, tips, holds, fish, boats, spots):
         bs.alpha_composite(front, (x, y))
         x += front.width + 8
     save(scaled(bs, 3), os.path.join(DOCS, "boats.png"))
-    # 4. Each spot, full 180 x 400, and as it shows on a 180 x 400 and a 180 x 320 phone.
+    # 4. Each spot: the whole 320 x 400 (the phone's 180 marked), what a phone shows, and on a 180 x 400 and a 180 x 320 phone.
     wait_i = next(i for i, f in enumerate(_frames_index(body_tags)) if f[0] == "wait")
     reel_i = next(i for i, f in enumerate(_frames_index(body_tags)) if f[0] == "reel")
     boat_for = {"shore": None, "boat": None}
@@ -3118,6 +3133,18 @@ def build_previews(body_tags, rod_tags, tips, holds, fish, boats, spots):
         body, rod = _frame(body_tags, rod_tags, reel_i)
         full = compose_scene(L, water[0], 0, info, body, rod, tips[reel_i], boat)
         save(scaled(full, 2), os.path.join(DOCS, "spot_%s_full.png" % name))
+        # The whole 320-wide layer set (#521), the phone's column between the two marks.
+        wide = new(BG_W, H, RGB["ink"])
+        for layer in ("sky", "clouds", "far"):
+            wide.alpha_composite(L[layer])
+        wide.alpha_composite(water[0])
+        for layer in ("near", "fg"):
+            wide.alpha_composite(L[layer])
+        for y in range(0, H, 4):
+            for x in (PHONE_X - 1, PHONE_X + W):
+                put(wide, x, y, "yellow")
+                put(wide, x, y + 1, "yellow")
+        save(scaled(wide, 2), os.path.join(DOCS, "spot_%s_wide.png" % name))
         phones = []
         for height in (400, 320):
             _, stand_target, hud, meter_y = screen_mock(new(W, height), height)

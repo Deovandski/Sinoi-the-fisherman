@@ -26,7 +26,7 @@ A free Android fishing game in Stardew Valley-style pixel art, set in the #Husba
 Draw everything at true size on a 180 x 320 pixel portrait screen built from 16 x 16 tiles. The game multiplies every pixel by a whole number (6x on a typical 1080-pixel-wide phone), so never draw large and shrink.
 
 - **Base canvas:** 180 wide x 320 tall. On a 1080 x 1920 phone that is exactly 6x.
-- **Tall phones:** most phones are taller than 16:9 (for example 1080 x 2400 = 180 x 400 at 6x). The game shows extra sky and water instead of black bars, so **backgrounds are 180 x 400**, with everything important in the middle 320 rows.
+- **Tall phones:** most phones are taller than 16:9 (for example 1080 x 2400 = 180 x 400 at 6x). The game shows extra sky and water instead of black bars, so backgrounds are 400 tall, with everything important in the middle 320 rows. Spot backgrounds are also **320 wide** (#521): the phone shows the middle 180, and tablets and the Steam Deck's landscape view show the rest.
 - **Pixel rules:** whole pixels only, no blur, no soft brushes, no semi-transparent edges. Each pixel is fully opaque or fully transparent (shadows are a solid darker color).
 - **Palette:** one shared palette for the whole game, about 32 to 48 colors, picked or adapted from the [Lospec palette list](https://lospec.com/palette-list) and locked before production art starts.
 - **Light direction:** from the top left, everywhere.
@@ -63,7 +63,7 @@ Sinoi is only 32 pixels tall on a 400-pixel-tall screen, so every detail has to 
 | Character portraits (shopkeeper, Winga messenger) | 64 x 64 | Stardew's portrait size |
 | UI panels and buttons | 9-slice, e.g. 24 x 24 with 8 px borders | Godot stretches the middle, keeps corners crisp |
 | Item icons (bait, tackle, gels) | 16 x 16 | Same grid as fish icons |
-| Fishing spot background | 180 x 400, in layers | `sky`, `clouds` (drifts in code), `far`, `water` (4-frame loop), `near`, `fg`; stand line at y 150, horizon at y 108 |
+| Fishing spot background | 320 x 400, in layers (#521) | The phone shows the middle 180 (x 70 to 250): keep Sinoi's spot, the landmarks and anything the player must see there, and let the scenery carry on to both edges for wider screens (tablets, the Steam Deck's landscape view, #518). `sky`, `clouds` (drifts in code), `far`, `water` (4-frame loop), `near`, `fg`; stand line at y 150, horizon at y 108. Each mock spot's whole width, the phone's part marked: `docs/art/mock/spot_<spot>_wide.png` |
 | Boats | rowboat 44 x 16, skiff 72 x 52, Sanbi boat 104 x 60 (mocks) | Two layers each: `back` (behind Sinoi: mast, sail, cabin) and `front` (the hull, over his legs); a stand point for his feet; the bottom row is the waterline |
 | World map | 720 x 360 or larger, scrolling (the placeholder is the lore repo's World Map (No Names) at that size) | The whole world, dragged around on a 180-wide screen. **No names and no road circles drawn in**: the game writes the names, so they can be translated, and draws the circles itself, only while Sinoi travels (#456). Keep the roads. Place positions are stored as fractions of the map, so keep the geography where the series map has it. See [chapter 09](../white-paper/09-world-map.md) |
 
@@ -89,7 +89,7 @@ About 60 to 80 sprites and 15 animations. Priority 1 is the smallest set that ma
 | 1 | Basic rod | 1 (layer) | in Sinoi's frames |
 | 1 | Bobber + dip + splash | 3 small animations | 8 x 8, 32 x 32 |
 | 1 | Fight box: pad frame, targets, path dots, ghost fingers, meters, fish marker | about 12 pieces | see specs |
-| 1 | Sanbi dock spot background | 1 (3 to 5 layers) | 180 x 400 |
+| 1 | Sanbi dock spot background | 1 (3 to 5 layers) | 320 x 400 (the phone's 180 in the middle) |
 | 1 | Water tiles | 1 set, 4-frame loop | 16 x 16 |
 | 1 | Fish: Sanbi + 3 common fish | 4 fish x 3 sizes | 16, 32, 12 px |
 | 2 | 8 more Sanbi-region fish | 8 fish x 3 sizes | 16, 32, 12 px |
@@ -178,7 +178,7 @@ Deliver every asset twice: the `.aseprite` source and an exported PNG sprite she
 - **PNG, RGBA, 1x.** Never upscale before export: Godot does the scaling.
 - **Sprite sheets:** File > Export Sprite Sheet, **by rows** (one row per tag), equal frame sizes, no trimming, plus **JSON (Array)** data with tag names and frame timings.
 - **Tilesets:** one PNG on a strict 16 x 16 grid, no gaps. Water edges need corner and edge pieces; the exact set is agreed later.
-- **Backgrounds:** one PNG per layer, all 180 x 400 and aligned. Every spot comes in **four seasons** (issue #154; the Vraki months: Asa spring, Paulin summer, Moacir fall, Adrian winter): summer is the plain set, and the others add the season to the name. A layer that doesn't change with the season can be left out: the game uses summer's. The mocks are recolours (blossom, autumn leaves, snow on every top edge); warm places like Endlessfog get no snow.
+- **Backgrounds:** one PNG per layer, all 320 x 400 and aligned, the phone's 180 in the middle (#521; the game also takes 180-wide layers, centred, so nothing breaks while a spot is half done). Every spot comes in **four seasons** (issue #154; the Vraki months: Asa spring, Paulin summer, Moacir fall, Adrian winter): summer is the plain set, and the others add the season to the name. A layer that doesn't change with the season can be left out: the game uses summer's. The mocks are recolours (blossom, autumn leaves, snow on every top edge); warm places like Endlessfog get no snow.
 - **Transparency:** fully transparent or fully opaque pixels only.
 
 **Naming:** `what_name_detail`, lowercase, underscores, no spaces.
@@ -242,7 +242,7 @@ Upscale with **nearest neighbor** only.
 - [ ] **Fish icon:** a real tuna drawn as the "Magatum" at 16 x 16 and 32 x 32, in the chosen palette.
 - [ ] **Placeholder fisher:** a simple 16 x 32 figure (not final Sinoi) on a 48 x 48 canvas with a 4-frame `idle` and a 6-frame `cast` tag.
 - [ ] **Water tile:** 16 x 16, 4-frame loop, seamless in every frame.
-- [ ] **Mini background:** a 180 x 400 dock scene in 3 layers (sky, water, dock).
+- [ ] **Mini background:** a 320 x 400 dock scene in 3 layers (sky, water, dock), the phone's 180 in the middle.
 - [ ] Deliver `.aseprite` + PNG + JSON with the naming above; the result is wired into a test scene and installed on the test phone.
 
 ## Open questions

@@ -32,6 +32,10 @@ const TAGS_WITH_LINE := ["wait", "hook", "reel", "strain", "shake", "tug"]
 const NIGHT_TINT := Color(0.5, 0.56, 0.86)
 ## The season the backgrounds are drawn in (issue #154): "spring", "summer",
 ## "fall" or "winter" (Seasons.of(day)). Set it before set_spot(); "" is summer.
+## The phone's column: every spot is laid out for it, and a wider layer
+## (320, #521) keeps it in its middle.
+const PHONE_WIDTH := 180.0
+
 var season := ""
 
 var stage: FightStage
@@ -317,20 +321,24 @@ func _stand_y() -> float:
 
 
 func _draw() -> void:
-	var width := 180.0
-	var x0 := floorf((size.x - width) / 2.0)
+	# x0 is where the phone's 180-wide column starts; a wider layer (#521)
+	# puts its own middle 180 there and shows the rest on wider screens.
+	var x0 := floorf((size.x - PHONE_WIDTH) / 2.0)
 	var y0 := _stand_y() - float(_info.get("stand_y", 150))
 	# Taller than the art: the sky's top colour fills the rest.
 	draw_rect(Rect2(0, 0, size.x, maxf(y0, 0.0) + 1.0), _sky_top)
 	_tiled(_layers.get("sky"), x0, y0, 0.0)
-	_tiled(_layers.get("clouds"), x0, y0, fposmod(_time * 2.5, width))
+	var clouds: Texture2D = _layers.get("clouds")
+	_tiled(clouds, x0, y0, fposmod(_time * 2.5, float(clouds.get_width())) if clouds != null else 0.0)
 	_tiled(_layers.get("far"), x0, y0, 0.0, _tint)
 	if _water != null:
 		var wf := _water.frame_at("loop", _time)
-		var x := x0 - ceilf(x0 / width) * width
+		var ww := _water.size.x
+		var left := _layer_left(x0, ww)
+		var x := left - ceilf(left / ww) * ww
 		while x < size.x:
 			_water.draw(self, wf, Vector2(x, y0), _tint)
-			x += width
+			x += ww
 	_tiled(_layers.get("near"), x0, y0, 0.0, _tint)
 	# The boat (back), Sinoi and his rod, the line, the boat (front).
 	var stand_x := x0 + float(_info.get("stand_x", 36))
@@ -425,16 +433,24 @@ func _line_end(from: Vector2) -> Vector2:
 	return (stage.position + stage.line_target()).round()
 
 
-## Draws a 180-wide layer across the whole width (tablets are wider), shifted
-## right by `dx` (drifting clouds).
+## Draws a layer across the whole width, shifted right by `dx` (drifting
+## clouds). Its middle PHONE_WIDTH pixels sit on the phone's column at x0;
+## a layer is 320 wide (#521), so up to 320 shows once, and only a wider
+## screen (a tablet) repeats it. An old 180-wide layer still lines up.
 func _tiled(tex: Texture2D, x0: float, y0: float, dx: float, tint := Color.WHITE) -> void:
 	if tex == null:
 		return
 	var w := float(tex.get_width())
-	var x := x0 + dx - ceilf((x0 + dx) / w) * w
+	var left := _layer_left(x0, w) + dx
+	var x := left - ceilf(left / w) * w
 	while x < size.x:
 		draw_texture(tex, Vector2(x, y0), tint)
 		x += w
+
+
+## Where a layer `w` wide starts so its middle PHONE_WIDTH pixels begin at x0.
+static func _layer_left(x0: float, w: float) -> float:
+	return x0 - floorf((w - PHONE_WIDTH) / 2.0)
 
 
 static func _read_json(path: String) -> Dictionary:
