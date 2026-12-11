@@ -1,0 +1,219 @@
+class_name CraftPanel
+extends Control
+## The craft bench (issue #351): every recipe Sinoi knows, what it takes and
+## what it does, and a Craft button that plays its craft game. Opened over
+## the screen where he stopped: the inn, a city's place pop-up, a fire on
+## the road, a boat (Crafting). Back closes it, except during a craft game.
+##
+##   var bench := CraftPanel.open(self, tr("At the inn"))
+##   bench.closed.connect(func(): ...)
+
+## Closed (by back or its button). `outcome` is what a new day brought
+## while he crafted ("threat", "lost": the caller goes on to it; "" else).
+signal closed(outcome: String)
+
+var where := ""
+var _save: Dictionary
+var _bag: Backpack
+var _box: VBoxContainer
+var _note := ""
+var _note_color := Color("ffd166")
+var _note_value := 0
+var _run: LandGameRun
+var _outcome := ""
+
+
+## Opens the bench over the screen `from` is on. `where_text` is its
+## first line ("At the inn", "By the fire").
+static func open(from: Node, where_text := "") -> CraftPanel:
+	var panel := CraftPanel.new()
+	panel.where = where_text
+	var host: Node = from.get_tree().current_scene if from.get_tree().current_scene != null else from.get_tree().root
+	host.add_child(panel)
+	return panel
+
+
+## Whether there's anything to show: a recipe he knows (after noticing
+## what's in his backpack now).
+static func has_recipes(save: Dictionary) -> bool:
+	Crafting.notice(save, Bags.backpack(save.play))
+	return not Crafting.known(save).is_empty()
+
+
+func _ready() -> void:
+	add_to_group("closes_on_back")   # back closes it (BackNav, issue #108)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	theme = UiTheme.build()
+	_save = get_node("/root/SaveManager").data
+	_bag = Bags.backpack(_save.play)
+	Crafting.notice(_save, _bag)
+	var bg := ColorRect.new()
+	bg.color = Color("1b1a24")
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(bg)
+	var top := HBoxContainer.new()
+	top.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	top.offset_left = 2
+	top.offset_right = -2
+	top.offset_top = 2
+	top.offset_bottom = 15
+	top.add_theme_constant_override("separation", 4)
+	add_child(top)
+	top.add_child(UiParts.back_button(tr("< Back"), close))
+	top.add_child(UiParts.line(tr("Craft"), 9, Color("f3e3b3")))
+	var scroll := ScrollContainer.new()
+	scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
+	scroll.offset_left = 4
+	scroll.offset_right = -4
+	scroll.offset_top = 18
+	scroll.offset_bottom = -2
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	add_child(scroll)
+	_box = VBoxContainer.new()
+	_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_box.add_theme_constant_override("separation", 4)
+	scroll.add_child(_box)
+	move_to_front()
+	_build()
+
+
+## Back: closes the bench, but not in the middle of a craft game.
+func close() -> void:
+	if _run != null:
+		return
+	get_node("/root/SaveManager").save_local()
+	closed.emit(_outcome)
+	queue_free()
+
+
+func _build() -> void:
+	for c in _box.get_children():
+		_box.remove_child(c)
+		c.queue_free()
+	var energy := int(_save.play.get("energy", 0))
+	var lines := []
+	if where != "":
+		lines.append(where)
+	lines.append(tr("Each craft takes an energy bar and a timehunk. A failed craft loses what went into it."))
+	_box.add_child(UiParts.paragraph(" ".join(lines), 7, Color("c0cbdc")))
+	_box.add_child(UiParts.paragraph(tr_n("%d energy bar left", "%d energy bars left", energy) % energy, 7, Color("63c74d") if energy > 0 else Color("f6757a")))
+	if _note != "":
+		_box.add_child(UiParts.paragraph(_note, 8, _note_color))
+		if _note_value > 0:
+			_box.add_child(Money.text(tr("Worth %s"), [_note_value], 7, Color("ffd166")))
+	var on := _effects_line()
+	if on != "":
+		_box.add_child(UiParts.paragraph(on, 7, Color("b5e6ff")))
+	var known := Crafting.known(_save)
+	if known.is_empty():
+		_box.add_child(UiParts.paragraph(tr("Nothing to craft yet. Some of the junk that comes up on the line can be made into something: once Sinoi has held what a recipe takes, it shows here."), 7, Color("8b9bb4")))
+	for r in known:
+		_box.add_child(_card(r))
+
+
+## What a craft has left on the line: cut bait, the Rakuja gel.
+func _effects_line() -> String:
+	var parts := []
+	var bait := Crafting.bait_left(_save)
+	if bait > 0:
+		parts.append(tr_n("Cut bait on the hook: %d more bite comes sooner.", "Cut bait on the hook: %d more bites come sooner.", bait) % bait)
+	if Crafting.has_gel(_save):
+		parts.append(tr("Rakuja gel on the reel: snow doesn't make fights harder until this fishing trip ends."))
+	return " ".join(parts)
+
+
+func _card(r: Dictionary) -> PanelContainer:
+	var card := PanelContainer.new()
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("262435")
+	style.border_color = Color("8b6d9c") if Crafting.has_materials(_bag, r) else Color("3a4466")
+	style.set_border_width_all(1)
+	style.set_content_margin_all(4)
+	card.add_theme_stylebox_override("panel", style)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 1)
+	card.add_child(col)
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 3)
+	var pic := TextureRect.new()
+	pic.texture = FishCatalog.art(_picture_of(r), 16)
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	pic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	head.add_child(pic)
+	head.add_child(UiParts.line(tr(str(r.name)), 9, Color("f3e3b3")))
+	col.add_child(head)
+	var takes := []
+	var from: Dictionary = r.get("from", {})
+	for id in from:
+		var name := tr(str(Junk.entry(str(id)).get("name", id)))
+		takes.append(tr("%d %s (%d held)") % [int(from[id]), name, Crafting.held(_bag, str(id))])
+	col.add_child(UiParts.paragraph(tr("Takes: %s") % ", ".join(takes), 7, Color("c0cbdc")))
+	col.add_child(UiParts.paragraph(tr(str(r.get("what", ""))), 7, Color("9fc3d6")))
+	var game: Dictionary = Crafting.game(str(r.game))
+	col.add_child(UiParts.paragraph(tr("Craft game: %s") % tr(str(game.get("name", r.game))), 7, Color("b55088")))
+	var b := UiParts.button(tr("Craft"), func(): _craft(r), 8)
+	b.disabled = not Crafting.can_make(_save, _bag, r)
+	b.set_meta("recipe", str(r.id))
+	col.add_child(b)
+	return card
+
+
+## The picture on a recipe's card: what it makes, else its first material.
+func _picture_of(r: Dictionary) -> String:
+	if str(r.get("makes", "")) != "":
+		return str(r.makes)
+	return str((r.get("from", {}) as Dictionary).keys()[0])
+
+
+func _craft(r: Dictionary) -> void:
+	if _run != null or not Crafting.can_make(_save, _bag, r):
+		return
+	var spent := Crafting.start(_save, _bag, r)
+	if spent.is_empty():
+		return
+	if str(spent.get("outcome", "")) != "" and _outcome == "":
+		_outcome = str(spent.outcome)
+	get_node("/root/SaveManager").save_local()
+	Sound.play("pack")
+	_run = LandGameRun.new()
+	_run.stage_top = 18.0
+	add_child(_run)
+	var id := str(r.game)
+	_run.hold = FightStage.first_time_hold(_save, "land:" + id)
+	_run.start(id, tr(str(Crafting.game(id).get("name", id))))
+	_run.finished.connect(func(won: bool): _done(r, won), CONNECT_ONE_SHOT)
+
+
+func _done(r: Dictionary, won: bool) -> void:
+	var made := Crafting.finish(_save, _bag, r, won, _run.time_share())
+	get_node("/root/SaveManager").save_local()
+	await get_tree().create_timer(1.0).timeout
+	_run.queue_free()
+	_run = null
+	_note = result_words(r, made)
+	_note_color = Color("ffd166") if won else Color("f6757a")
+	_note_value = int(made.value)
+	# A new day came while he crafted, and it brought trouble: on to it.
+	if _outcome == "threat" or _outcome == "lost":
+		close()
+		return
+	_build()
+
+
+## The line after a craft ("Sinoi made a Braided Rope (Great).").
+static func result_words(r: Dictionary, made: Dictionary) -> String:
+	var name := TranslationServer.translate(str(r.name))
+	if not bool(made.won):
+		return TranslationServer.translate("The %s didn't come out: what went into it is lost.") % name
+	match str(made.effect):
+		"bait":
+			return TranslationServer.translate("Sinoi cut the bait: the next bites come sooner.")
+		"gel":
+			return TranslationServer.translate("Sinoi rubbed the Rakuja gel on the reel: snow won't make fights harder this trip.")
+	var quality := TranslationServer.translate(Crafting.quality_name(int(made.quality)))
+	var words := TranslationServer.translate("Sinoi made a %s (%s).") % [name, quality]
+	if not bool(made.packed):
+		words += " " + TranslationServer.translate("No room for it in the backpack: it's in his hands.")
+	return words

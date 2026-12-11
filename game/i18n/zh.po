@@ -308,6 +308,9 @@ msgstr "网里有个钱袋：%s"
 msgid "A quick little striped fish that bites all day and tires fast."
 msgstr "一种带条纹的灵巧小鱼，整天咬钩，很快就没力气。"
 
+msgid "A quiet night by the fire. Time to craft something?"
+msgstr "篝火旁安静的一晚。做点东西吧？"
+
 #. data/inns.json: amethyst.about
 msgid "A real bed and a hot meal."
 msgstr "一张真正的床和一顿热饭。"
@@ -687,6 +690,13 @@ msgid "At Freeish, three days before the festival starts there."
 msgstr "在弗里伊什，那里的节日三天后开始。"
 
 #, c-format
+msgid "At home in %s."
+msgstr "在%s的家里。"
+
+msgid "At home."
+msgstr "在家里。"
+
+#, c-format
 msgid "At most %d frames a second. Uses less battery, looks the same."
 msgstr "每秒最多 %d 帧。更省电，画面不变。"
 
@@ -696,6 +706,9 @@ msgstr "夜晚"
 #. data/fish.json: nykuma.lore
 msgid "At night a gray horse stands in the shallows of the mountain lakes. Don't touch it. Its mane is sticky."
 msgstr "夜里，一匹灰马站在山湖的浅水中。别碰它。它的鬃毛是黏的。"
+
+msgid "At the inn."
+msgstr "在旅店里。"
 
 #, c-format
 msgid "At the tavern, Sinoi overhears merchants heading to %s. They have room on their wagon, and they'd take him along for free."
@@ -912,6 +925,19 @@ msgstr "赏金到手"
 msgid "Bozumola"
 msgstr "博祖莫拉"
 
+#. data/crafting.json: braid_the_rope.hint (how to play it)
+msgid "Braid in time: tap the drum as each note reaches the circle, cyan notes on the centre, black notes on the edge, big notes on both at once."
+msgstr "跟着节奏编：每个音符到达圆圈时敲鼓，青色音符敲中心，黑色音符敲边缘，大音符两处同时敲。"
+
+#. data/crafting.json: braid_the_rope.name (a craft game: how Sinoi makes something)
+msgid "Braid the Rope"
+msgstr "编绳子"
+
+#. data/junk.json: junk_braided_rope.name (junk or treasure from the World Lore)
+#. data/crafting.json: braided_rope.name (a recipe: something Sinoi makes out of junk)
+msgid "Braided Rope"
+msgstr "编好的绳子"
+
 msgid "Break"
 msgstr "断了"
 
@@ -971,6 +997,9 @@ msgstr "在篝火旁"
 
 msgid "By the fire"
 msgstr "篝火旁"
+
+msgid "By the fire."
+msgstr "篝火旁。"
 
 msgid "Calendar"
 msgstr "日历"
@@ -1210,6 +1239,16 @@ msgstr "偷鱼蟹"
 msgid "*crack*"
 msgstr "*咔嚓*"
 
+msgid "Craft"
+msgstr "制作"
+
+#, c-format
+msgid "Craft game: %s"
+msgstr "制作小游戏：%s"
+
+msgid "Craft something"
+msgstr "做点东西"
+
 msgid "CRANK IT!"
 msgstr "快摇！"
 
@@ -1268,9 +1307,26 @@ msgstr "好奇诱饵"
 msgid "Current Crossing"
 msgstr "横渡水流"
 
+#. data/crafting.json: cut_bait.name (a recipe: something Sinoi makes out of junk)
+msgid "Cut Bait"
+msgstr "切好的鱼饵"
+
+#, c-format
+msgid "Cut bait on the hook: %d more bite comes sooner."
+msgid_plural "Cut bait on the hook: %d more bites come sooner."
+msgstr[0] "钩上有切好的鱼饵：还有 %d 次咬钩会来得更快。"
+
+#. data/crafting.json: cut_the_bait.name (a craft game: how Sinoi makes something)
+msgid "Cut the Bait"
+msgstr "切鱼饵"
+
 #. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Come here! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "C’mere’!"
 msgstr "过’来’！"
+
+#, c-format
+msgid "%d %s (%d held)"
+msgstr "%d %s（带着 %d）"
 
 #, c-format
 msgid "%d %s for %s"
@@ -1720,6 +1776,9 @@ msgstr "节日期间，那里的岸边总有一只怀特朗迪，它吃得更多
 
 msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind; Hurry goes faster."
 msgstr "每个圆圈是路上的一天加一夜：在篝火旁、路边旅店或星空下。各王国之间的主路更便宜，旅店也更多。路上会发生各种事，有好有坏。危险感知会提前警告你。改变主意就掉头；“加快”走得更快。"
+
+msgid "Each craft takes an energy bar and a timehunk. A failed craft loses what went into it."
+msgstr "每次制作花一格体力和一个泰姆汉克。失败的话，用掉的材料就没了。"
 
 msgid "Each fish that bites uses one bar, caught or not. When it runs out, the trip ends. Sleeping fills it up again."
 msgstr "每条咬钩的鱼都会用掉一格，不管钓没钓上。用完了，这趟出行就结束。睡一觉就会补满。"
@@ -2402,6 +2461,14 @@ msgstr "烤%s"
 msgid "Grill the Fish"
 msgstr "烤鱼"
 
+#. data/crafting.json: grind_the_coral.name (a craft game: how Sinoi makes something)
+msgid "Grind the Coral"
+msgstr "磨珊瑚"
+
+#. data/crafting.json: grind_the_coral.hint (how to play it)
+msgid "Grind the coral: slide your finger around the mortar the way the arrows go. When it sticks, the rim turns red: ease off. When it gives, grind fast!"
+msgstr "磨珊瑚：沿箭头方向用手指绕研钵滑动。卡住时边缘变红：放慢。松开时，快磨！"
+
 #, c-format
 msgid "Grows %d%% a day. All of it is due in %d day."
 msgid_plural "Grows %d%% a day. All of it is due in %d days."
@@ -2787,6 +2854,10 @@ msgstr "抓紧了"
 msgid "Hold to pay out line, let go to cast. Land the lure inside the ripple: the middle is best."
 msgstr "按住放线，松开抛竿。把鱼饵落在涟漪里：正中最好。"
 
+#. data/crafting.json: squeeze_the_vine.hint (how to play it)
+msgid "Hold to squeeze the vine, let go before the gel spurts out. Land the drop inside the ripple: the middle is best."
+msgstr "按住挤压藤蔓，在凝胶喷出来之前松手。让那一滴落进涟漪里：正中最好。"
+
 #. data/backpack.json: bags.woven.about
 msgid "Holds 4 Sanbi next to the rod."
 msgstr "竿旁还能放 4 条桑比。"
@@ -2838,6 +2909,10 @@ msgstr "已取消导入。"
 
 msgid "Import save"
 msgstr "导入存档"
+
+#, c-format
+msgid "In %s."
+msgstr "在%s。"
 
 #, c-format
 msgid "In Fost Run, about 1 fish in %d is a shiny one."
@@ -3326,6 +3401,12 @@ msgstr "主菜单"
 msgid "main road"
 msgstr "主路"
 
+msgid "Make something out of the junk in the backpack before bed."
+msgstr "睡前用背包里的垃圾做点东西。"
+
+msgid "Make something out of the junk that comes up on the line: rope, ink, bait, a ring. Each craft takes an energy bar and a timehunk, and a mini-game decides how it comes out."
+msgstr "用钓上来的垃圾做点东西：绳子、墨水、鱼饵、戒指。每次制作花一格体力和一个泰姆汉克，由一个小游戏决定做得怎样。"
+
 msgid "< Map"
 msgstr "< 地图"
 
@@ -3645,6 +3726,9 @@ msgstr "背包里没有垃圾。"
 msgid "No road or sea lane leads there."
 msgstr "没有道路或航线通往那里。"
 
+msgid "No room for it in the backpack: it's in his hands."
+msgstr "背包放不下了：拿在他手里。"
+
 msgid "No room in that tab"
 msgstr "那个标签页放不下了"
 
@@ -3746,6 +3830,9 @@ msgstr "柜台上什么都没有"
 
 msgid "Nothing owed."
 msgstr "不欠钱。"
+
+msgid "Nothing to craft yet. Some of the junk that comes up on the line can be made into something: once Sinoi has held what a recipe takes, it shows here."
+msgstr "还没有能做的东西。钓上来的一些垃圾可以做成东西：西诺伊一旦拿到过某个配方要的全部材料，它就会出现在这里。"
 
 msgid "Nothing to fish here yet."
 msgstr "这里还没有可钓的。"
@@ -3850,6 +3937,9 @@ msgstr "开"
 #. data/fish.json: bozumola.lore
 msgid "On a calm night a huge, dark, bald head rises next to your boat and stares. If it grabs your hull and gets heavy, start bailing."
 msgstr "平静的夜里，一颗巨大、黝黑的光头在你的船边升起，盯着你看。要是它抓住船身变重了，赶紧舀水。"
+
+msgid "On deck."
+msgstr "在甲板上。"
 
 msgid "On foot, he stays two nights here."
 msgstr "徒步的话，他要在这里住两晚。"
@@ -4090,6 +4180,7 @@ msgid "Pearl reel"
 msgstr "珀尔渔轮"
 
 #. data/junk.json: junk_pearl_ring.name (junk or treasure from the World Lore)
+#. data/crafting.json: pearl_ring.name (a recipe: something Sinoi makes out of junk)
 msgid "Pearl Ring"
 msgstr "珍珠戒指"
 
@@ -4213,6 +4304,13 @@ msgstr "雨"
 #. data/gear.json: camp_oiled_tent.about
 msgid "Rain runs right off it. Sinoi wakes up dry and rested."
 msgstr "雨水直接流下去。西诺伊醒来时又干爽又精神。"
+
+#. data/crafting.json: rakuja_gel.name (a recipe: something Sinoi makes out of junk)
+msgid "Rakuja Gel"
+msgstr "拉库贾凝胶"
+
+msgid "Rakuja gel on the reel: snow doesn't make fights harder until this fishing trip ends."
+msgstr "渔轮上抹了拉库贾凝胶：这次钓鱼结束前，下雪不会让搏斗变难。"
 
 #. data/junk.json: junk_rakuja_vine.name (junk or treasure from the World Lore)
 msgid "Rakuja Vine"
@@ -4402,6 +4500,10 @@ msgstr "揉揉它的肚子"
 #. data/junk.json: junk_rubbery_vine.name (junk or treasure from the World Lore)
 msgid "Rubbery Vine"
 msgstr "橡胶藤"
+
+#. data/junk.json: junk_braided_rope.lore (a line about it)
+msgid "Rubbery vine braided into rope, the way the vine is used."
+msgstr "橡胶藤编成的绳子，正是这藤的用法。"
 
 msgid "Run"
 msgstr "开始"
@@ -4782,6 +4884,10 @@ msgstr "塞拉梅"
 msgid "Set sail: %s"
 msgstr "启航：%s"
 
+#. data/crafting.json: set_the_pearl.name (a craft game: how Sinoi makes something)
+msgid "Set the Pearl"
+msgstr "镶珍珠"
+
 msgid "Settings"
 msgstr "设置"
 
@@ -4866,6 +4972,9 @@ msgstr[0] "西诺伊马上嚼了一捆，平静下来。斯廷还够%d天。"
 msgid "Sinoi chews a bundle of Steen every morning by himself. Without it he gets worse each day: harder fights, bad sleep, then poor prices. It costs more the farther a market is from Sanbi."
 msgstr "西诺伊每天早上都会自己嚼一捆斯廷。没有的话，他一天比一天糟：搏斗更难、睡不好，然后卖价变低。离桑比越远的市场，价格越贵。"
 
+msgid "Sinoi cut the bait: the next bites come sooner."
+msgstr "西诺伊切好了鱼饵：接下来的咬钩会来得更快。"
+
 #. data/land_games.json: dodge_the_herd.hint (how to play it)
 msgid "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log, down to duck under a branch. Grab the bubbles for a boost."
 msgstr "西诺伊冲过去。左右滑动换道，上滑跳过木头，下滑钻到树枝下面。抓住泡泡可以加速。"
@@ -4909,6 +5018,10 @@ msgid "Sinoi keeps his gear"
 msgstr "西诺伊会留着他的装备"
 
 #, c-format
+msgid "Sinoi made a %s (%s)."
+msgstr "做好了：%s（%s）。"
+
+#, c-format
 msgid "Sinoi made it to %s."
 msgstr "西诺伊到达了%s。"
 
@@ -4922,6 +5035,9 @@ msgstr "西诺伊每次出行都免费骑乘，还有大鞍袋：背包多两个
 
 msgid "Sinoi rides the rest of the way with the merchants."
 msgstr "剩下的路，西诺伊和商人们一起走。"
+
+msgid "Sinoi rubbed the Rakuja gel on the reel: snow won't make fights harder this trip."
+msgstr "西诺伊把拉库贾凝胶抹在渔轮上：这次出行下雪不会让搏斗变难。"
 
 #. data/land_games.json: run_for_it.hint (how to play it)
 msgid "Sinoi runs along a winding trail. Hold anywhere to climb, let go to drop: keep him on the trail."
@@ -5156,6 +5272,10 @@ msgstr "把它吓跑了"
 msgid "Spring"
 msgstr "春"
 
+#. data/crafting.json: squeeze_the_vine.name (a craft game: how Sinoi makes something)
+msgid "Squeeze the Vine"
+msgstr "挤藤蔓"
+
 msgid "Stable"
 msgstr "马厩"
 
@@ -5357,6 +5477,10 @@ msgstr "斯威特莱克和弗里伊什湾"
 msgid "Sweetlake Bottled Water"
 msgstr "斯威特莱克瓶装水"
 
+#. data/crafting.json: cut_the_bait.hint (how to play it)
+msgid "Swipe across a strand to cut it. Cut the last one when the swing will drop the scraps into the net."
+msgstr "划过一根藤条就能切断。等摆动会把碎料甩进网里时，再切最后一根。"
+
 #. data/fight_modes.json: weed_cut.hint
 msgid "Swipe across a weed strand to cut it. Cut the last one when the swing will drop the fish into the net."
 msgstr "划过一根水草把它割断。等摆动会把鱼甩进网里时，再割最后一根。"
@@ -5397,6 +5521,10 @@ msgstr "先把新空间里的东西拿出来"
 
 msgid "Take things out of the saddlebags first"
 msgstr "先把鞍袋里的东西拿出来"
+
+#, c-format
+msgid "Takes: %s"
+msgstr "需要：%s"
 
 msgid "Tap a place to see the way there."
 msgstr "点一个地方，看看怎么去。"
@@ -5491,6 +5619,10 @@ msgstr "能’卖’钱’"
 msgid "The %s burnt to a crisp."
 msgstr "%s烤成了焦炭。"
 
+#, c-format
+msgid "The %s didn't come out: what went into it is lost."
+msgstr "没做成（%s）：用掉的材料没了。"
+
 #. data/fight_modes.json: harpoon_swing.hint
 msgid "The aim sways over the fish below. Tap to throw when it's over the fish's middle."
 msgstr "准星在下面的鱼上方摆动。当它在鱼身正中时点击投掷。"
@@ -5539,6 +5671,10 @@ msgstr "《A Husband Out of This World》的角色们在标题下鞠躬"
 #. data/fish.json: seijau.lore
 msgid "The colder it gets, the better it bites. Salted and dried, it's the food that gets sailors through winter."
 msgstr "越冷，它咬钩越好。腌制风干后，它是让水手熬过冬天的食物。"
+
+#. data/crafting.json: white_ink.what (what it does)
+msgid "The coral ground into white ink, bottled in the vial. Sells for more than the coral."
+msgstr "珊瑚磨成白墨水，装进小瓶里。比珊瑚值钱。"
 
 #. data/inns.json: names.Tolerideme.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Corkscrew & Shovel"
@@ -5680,9 +5816,21 @@ msgstr "东边的开阔大洋，通往纽兰。"
 msgid "The open sea south, toward the pole."
 msgstr "南边的开阔大海，通往极地。"
 
+#. data/crafting.json: pearl_ring.what (what it does)
+msgid "The pearl set in the ring. Sells like a pearl ring, for more than the two apart."
+msgstr "珍珠镶进戒指里。能当珍珠戒指卖，比两样分开卖更值钱。"
+
+#. data/crafting.json: set_the_pearl.hint (how to play it)
+msgid "The pearl sways over the ring below. Tap to set it when it's over the ring's middle."
+msgstr "珍珠在下面的戒指上方摇摆。等它在戒指正中上方时点击镶上。"
+
 #. data/land_games.json: into_the_school.hint (how to play it)
 msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."
 msgstr "鱼群从船边跃过。划过它们把跳起来的鱼捞进网里，填满进度条就能钓到大家伙。手指碰到带刺的之前要抬起来。"
+
+#. data/crafting.json: cut_bait.what (what it does)
+msgid "The scraps go on the hook: the next 3 bites come sooner."
+msgstr "碎料挂上鱼钩：接下来 3 次咬钩会来得更快。"
 
 #. data/water_map.json: S2.where
 msgid "The sea between Aldemeri's headland and Endlessfog, east of the Sanbi Kingdom."
@@ -5738,6 +5886,10 @@ msgstr "夜里被带走，然后游戏结束"
 
 msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
 msgstr "泰姆基珀以半个泰姆汉克报时。你钓鱼和等鱼咬钩时它就会走：从蒙纳洛起是夜晚，有更难钓的鱼，比如哈什鱼，卖得更贵。点手表了解更多。"
+
+#. data/crafting.json: rakuja_gel.what (what it does)
+msgid "The vine's antifreeze gel, rubbed on the reel: snow doesn't make his fights harder until his next fishing trip ends."
+msgstr "藤蔓的防冻凝胶，抹在渔轮上：在他下一次钓鱼结束前，下雪不会让他的搏斗变难。"
 
 #. data/road_events.json: waterfall_queue.text (an event on the road; kid friendly, plain words)
 msgid "The Waterfall elevator has a long line, and Sanbians go first."
@@ -6063,6 +6215,10 @@ msgstr "图珀尔旅舍"
 msgid "Two tabs: room for 8 Sanbi."
 msgstr "两个标签页：能装 8 条桑比。"
 
+#. data/crafting.json: braided_rope.what (what it does)
+msgid "Two vines braided into rope. Sells for more than the vines."
+msgstr "两根藤编成绳子。比藤值钱。"
+
 #. data/inns.json: names.Gandew.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Two-Handed Bowl Inn"
 msgstr "图汉德德博尔旅店"
@@ -6295,6 +6451,15 @@ msgstr "Sinoi 欠福威钱的时候，他卖的所有东西福威都要拿走 %d
 msgid "White Coral"
 msgstr "白珊瑚"
 
+#. data/junk.json: junk_white_ink.lore (a line about it)
+msgid "White coral ground into ink and bottled in an empty nari gel vial."
+msgstr "白珊瑚磨成墨水，装进一个空的纳里凝胶瓶。"
+
+#. data/junk.json: junk_white_ink.name (junk or treasure from the World Lore)
+#. data/crafting.json: white_ink.name (a recipe: something Sinoi makes out of junk)
+msgid "White Ink"
+msgstr "白墨水"
+
 msgid "White Roundie"
 msgstr "怀特朗迪"
 
@@ -6403,6 +6568,10 @@ msgstr "世界"
 
 msgid "World map"
 msgstr "世界地图"
+
+#, c-format
+msgid "Worth %s"
+msgstr "价值 %s"
 
 #, c-format
 msgid "Worth about %s"

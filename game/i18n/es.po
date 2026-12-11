@@ -309,6 +309,9 @@ msgstr "Una bolsa en la red: %s"
 msgid "A quick little striped fish that bites all day and tires fast."
 msgstr "Un pececillo rayado y rápido que pica todo el día y se cansa pronto."
 
+msgid "A quiet night by the fire. Time to craft something?"
+msgstr "Una noche tranquila junto al fuego. ¿Hora de fabricar algo?"
+
 #. data/inns.json: amethyst.about
 msgid "A real bed and a hot meal."
 msgstr "Una cama de verdad y una comida caliente."
@@ -690,6 +693,13 @@ msgid "At Freeish, three days before the festival starts there."
 msgstr "En Freeish, tres días antes de que empiece allí el festival."
 
 #, c-format
+msgid "At home in %s."
+msgstr "En casa, en %s."
+
+msgid "At home."
+msgstr "En casa."
+
+#, c-format
 msgid "At most %d frames a second. Uses less battery, looks the same."
 msgstr "Como máximo %d fotogramas por segundo. Gasta menos batería y se ve igual."
 
@@ -699,6 +709,9 @@ msgstr "de noche"
 #. data/fish.json: nykuma.lore
 msgid "At night a gray horse stands in the shallows of the mountain lakes. Don't touch it. Its mane is sticky."
 msgstr "De noche, un caballo gris se queda en los bajíos de los lagos de montaña. No lo toques. Su crin pega."
+
+msgid "At the inn."
+msgstr "En la posada."
 
 #, c-format
 msgid "At the tavern, Sinoi overhears merchants heading to %s. They have room on their wagon, and they'd take him along for free."
@@ -916,6 +929,19 @@ msgstr "Recompensa cobrada"
 msgid "Bozumola"
 msgstr "Bozumola"
 
+#. data/crafting.json: braid_the_rope.hint (how to play it)
+msgid "Braid in time: tap the drum as each note reaches the circle, cyan notes on the centre, black notes on the edge, big notes on both at once."
+msgstr "Trenza a ritmo: golpea el tambor cuando cada nota llegue al círculo, notas cian en el centro, negras en el borde, grandes en ambos a la vez."
+
+#. data/crafting.json: braid_the_rope.name (a craft game: how Sinoi makes something)
+msgid "Braid the Rope"
+msgstr "Trenza la cuerda"
+
+#. data/junk.json: junk_braided_rope.name (junk or treasure from the World Lore)
+#. data/crafting.json: braided_rope.name (a recipe: something Sinoi makes out of junk)
+msgid "Braided Rope"
+msgstr "Cuerda trenzada"
+
 msgid "Break"
 msgstr "Se rompió"
 
@@ -975,6 +1001,9 @@ msgstr "junto a la hoguera"
 
 msgid "By the fire"
 msgstr "Junto al fuego"
+
+msgid "By the fire."
+msgstr "Junto al fuego."
 
 msgid "Calendar"
 msgstr "Calendario"
@@ -1214,6 +1243,16 @@ msgstr "Cangrejos Ladrones"
 msgid "*crack*"
 msgstr "*crac*"
 
+msgid "Craft"
+msgstr "Fabricar"
+
+#, c-format
+msgid "Craft game: %s"
+msgstr "Minijuego: %s"
+
+msgid "Craft something"
+msgstr "Fabricar algo"
+
 msgid "CRANK IT!"
 msgstr "¡DALE A LA MANIVELA!"
 
@@ -1272,9 +1311,27 @@ msgstr "Señuelo de la curiosidad"
 msgid "Current Crossing"
 msgstr "Cruzar la Corriente"
 
+#. data/crafting.json: cut_bait.name (a recipe: something Sinoi makes out of junk)
+msgid "Cut Bait"
+msgstr "Cebo cortado"
+
+#, c-format
+msgid "Cut bait on the hook: %d more bite comes sooner."
+msgid_plural "Cut bait on the hook: %d more bites come sooner."
+msgstr[0] "Cebo cortado en el anzuelo: %d picada más llega antes."
+msgstr[1] "Cebo cortado en el anzuelo: %d picadas más llegan antes."
+
+#. data/crafting.json: cut_the_bait.name (a craft game: how Sinoi makes something)
+msgid "Cut the Bait"
+msgstr "Corta el cebo"
+
 #. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Come here! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "C’mere’!"
 msgstr "¡Ven’pa’cá’!"
+
+#, c-format
+msgid "%d %s (%d held)"
+msgstr "%d %s (%d en la mochila)"
 
 #, c-format
 msgid "%d %s for %s"
@@ -1751,6 +1808,9 @@ msgstr "Durante el festival siempre hay un White Roundie en esa orilla, come má
 
 msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind; Hurry goes faster."
 msgstr "Cada círculo es un día de camino y una noche: junto a una hoguera, en una posada del camino o bajo las estrellas. Los caminos principales entre los reinos son más baratos y tienen más posadas. En el camino pasan cosas, buenas y malas. El sentido del peligro te avisa antes. Da la vuelta si cambias de idea; Darse prisa va más rápido."
+
+msgid "Each craft takes an energy bar and a timehunk. A failed craft loses what went into it."
+msgstr "Cada fabricación cuesta una barra de energía y un timehunk. Si sale mal, se pierde lo que se usó."
 
 msgid "Each fish that bites uses one bar, caught or not. When it runs out, the trip ends. Sleeping fills it up again."
 msgstr "Cada pez que pica gasta una barra, lo saques o no. Cuando se acaban, termina la salida. Dormir las vuelve a llenar."
@@ -2435,6 +2495,14 @@ msgstr "Asar: %s"
 msgid "Grill the Fish"
 msgstr "Asar el pez"
 
+#. data/crafting.json: grind_the_coral.name (a craft game: how Sinoi makes something)
+msgid "Grind the Coral"
+msgstr "Muele el coral"
+
+#. data/crafting.json: grind_the_coral.hint (how to play it)
+msgid "Grind the coral: slide your finger around the mortar the way the arrows go. When it sticks, the rim turns red: ease off. When it gives, grind fast!"
+msgstr "Muele el coral: desliza el dedo alrededor del mortero en el sentido de las flechas. Cuando se atasque, el borde se pone rojo: afloja. Cuando ceda, ¡muele rápido!"
+
 #, c-format
 msgid "Grows %d%% a day. All of it is due in %d day."
 msgid_plural "Grows %d%% a day. All of it is due in %d days."
@@ -2826,6 +2894,10 @@ msgstr "Agarrarse fuerte"
 msgid "Hold to pay out line, let go to cast. Land the lure inside the ripple: the middle is best."
 msgstr "Mantén pulsado para soltar sedal, suelta para lanzar. Haz caer el señuelo dentro de la onda: el centro es lo mejor."
 
+#. data/crafting.json: squeeze_the_vine.hint (how to play it)
+msgid "Hold to squeeze the vine, let go before the gel spurts out. Land the drop inside the ripple: the middle is best."
+msgstr "Mantén pulsado para exprimir la liana y suelta antes de que salte el gel. Deja caer la gota dentro de la onda: el centro es lo mejor."
+
 #. data/backpack.json: bags.woven.about
 msgid "Holds 4 Sanbi next to the rod."
 msgstr "Caben 4 Sanbi junto a la caña."
@@ -2877,6 +2949,10 @@ msgstr "Importación cancelada."
 
 msgid "Import save"
 msgstr "Importar partida"
+
+#, c-format
+msgid "In %s."
+msgstr "En %s."
 
 #, c-format
 msgid "In Fost Run, about 1 fish in %d is a shiny one."
@@ -3368,6 +3444,12 @@ msgstr "Menú principal"
 msgid "main road"
 msgstr "camino principal"
 
+msgid "Make something out of the junk in the backpack before bed."
+msgstr "Fabrica algo con la basura de la mochila antes de dormir."
+
+msgid "Make something out of the junk that comes up on the line: rope, ink, bait, a ring. Each craft takes an energy bar and a timehunk, and a mini-game decides how it comes out."
+msgstr "Fabrica algo con la basura que sale en el anzuelo: cuerda, tinta, cebo, un anillo. Cada fabricación cuesta una barra de energía y un timehunk, y un minijuego decide cómo sale."
+
 msgid "< Map"
 msgstr "< Mapa"
 
@@ -3687,6 +3769,9 @@ msgstr "No hay trastos en la mochila."
 msgid "No road or sea lane leads there."
 msgstr "No hay camino ni ruta marítima hasta allí."
 
+msgid "No room for it in the backpack: it's in his hands."
+msgstr "No cabe en la mochila: lo lleva en las manos."
+
 msgid "No room in that tab"
 msgstr "No cabe en esa pestaña"
 
@@ -3788,6 +3873,9 @@ msgstr "Nada en el mostrador"
 
 msgid "Nothing owed."
 msgstr "No le debe nada."
+
+msgid "Nothing to craft yet. Some of the junk that comes up on the line can be made into something: once Sinoi has held what a recipe takes, it shows here."
+msgstr "Nada que fabricar todavía. Parte de la basura que sale en el anzuelo sirve para algo: cuando Sinoi haya tenido todo lo que pide una receta, aparecerá aquí."
 
 msgid "Nothing to fish here yet."
 msgstr "Aquí aún no hay nada que pescar."
@@ -3893,6 +3981,9 @@ msgstr "Encendido"
 #. data/fish.json: bozumola.lore
 msgid "On a calm night a huge, dark, bald head rises next to your boat and stares. If it grabs your hull and gets heavy, start bailing."
 msgstr "En una noche tranquila, una cabeza calva, enorme y oscura asoma junto a tu barca y te mira. Si se agarra al casco y pesa, empieza a achicar."
+
+msgid "On deck."
+msgstr "En cubierta."
 
 msgid "On foot, he stays two nights here."
 msgstr "A pie, pasa dos noches aquí."
@@ -4135,6 +4226,7 @@ msgid "Pearl reel"
 msgstr "Carrete Pearl"
 
 #. data/junk.json: junk_pearl_ring.name (junk or treasure from the World Lore)
+#. data/crafting.json: pearl_ring.name (a recipe: something Sinoi makes out of junk)
 msgid "Pearl Ring"
 msgstr "Anillo con perla"
 
@@ -4258,6 +4350,13 @@ msgstr "Lluvia"
 #. data/gear.json: camp_oiled_tent.about
 msgid "Rain runs right off it. Sinoi wakes up dry and rested."
 msgstr "La lluvia resbala sin más. Sinoi se despierta seco y descansado."
+
+#. data/crafting.json: rakuja_gel.name (a recipe: something Sinoi makes out of junk)
+msgid "Rakuja Gel"
+msgstr "Gel de Rakuja"
+
+msgid "Rakuja gel on the reel: snow doesn't make fights harder until this fishing trip ends."
+msgstr "Gel de Rakuja en el carrete: la nieve no hace más difíciles los combates hasta que acabe esta salida de pesca."
 
 #. data/junk.json: junk_rakuja_vine.name (junk or treasure from the World Lore)
 msgid "Rakuja Vine"
@@ -4447,6 +4546,10 @@ msgstr "Rascarle la barriga"
 #. data/junk.json: junk_rubbery_vine.name (junk or treasure from the World Lore)
 msgid "Rubbery Vine"
 msgstr "Liana gomosa"
+
+#. data/junk.json: junk_braided_rope.lore (a line about it)
+msgid "Rubbery vine braided into rope, the way the vine is used."
+msgstr "Liana gomosa trenzada en cuerda, como se usa la liana."
 
 msgid "Run"
 msgstr "Empezar"
@@ -4830,6 +4933,10 @@ msgstr "Serrame"
 msgid "Set sail: %s"
 msgstr "Zarpar: %s"
 
+#. data/crafting.json: set_the_pearl.name (a craft game: how Sinoi makes something)
+msgid "Set the Pearl"
+msgstr "Engasta la perla"
+
 msgid "Settings"
 msgstr "Ajustes"
 
@@ -4915,6 +5022,9 @@ msgstr[1] "Sinoi masca un manojo enseguida y se calma. Steen para %d días más.
 msgid "Sinoi chews a bundle of Steen every morning by himself. Without it he gets worse each day: harder fights, bad sleep, then poor prices. It costs more the farther a market is from Sanbi."
 msgstr "Sinoi masca un manojo de Steen cada mañana él solo. Sin él empeora cada día: peleas más difíciles, mal sueño y luego malos precios. Cuesta más cuanto más lejos está el mercado de Sanbi."
 
+msgid "Sinoi cut the bait: the next bites come sooner."
+msgstr "Sinoi cortó el cebo: las próximas picadas llegan antes."
+
 #. data/land_games.json: dodge_the_herd.hint (how to play it)
 msgid "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log, down to duck under a branch. Grab the bubbles for a boost."
 msgstr "Sinoi pasa corriendo. Desliza a izquierda o derecha para cambiar de carril, hacia arriba para saltar un tronco, hacia abajo para agacharse bajo una rama. Coge las burbujas para un impulso."
@@ -4959,6 +5069,10 @@ msgid "Sinoi keeps his gear"
 msgstr "Sinoi se queda con su equipo"
 
 #, c-format
+msgid "Sinoi made a %s (%s)."
+msgstr "Hecho: %s (%s)."
+
+#, c-format
 msgid "Sinoi made it to %s."
 msgstr "Sinoi ha llegado a %s."
 
@@ -4972,6 +5086,9 @@ msgstr "Sinoi viaja gratis en cada viaje, y grandes alforjas: dos pestañas más
 
 msgid "Sinoi rides the rest of the way with the merchants."
 msgstr "Sinoi hace el resto del camino con los mercaderes."
+
+msgid "Sinoi rubbed the Rakuja gel on the reel: snow won't make fights harder this trip."
+msgstr "Sinoi untó el gel de Rakuja en el carrete: la nieve no hará más difíciles los combates en esta salida."
 
 #. data/land_games.json: run_for_it.hint (how to play it)
 msgid "Sinoi runs along a winding trail. Hold anywhere to climb, let go to drop: keep him on the trail."
@@ -5207,6 +5324,10 @@ msgstr "Lo asustaste"
 msgid "Spring"
 msgstr "Primavera"
 
+#. data/crafting.json: squeeze_the_vine.name (a craft game: how Sinoi makes something)
+msgid "Squeeze the Vine"
+msgstr "Exprime la liana"
+
 msgid "Stable"
 msgstr "Establo"
 
@@ -5408,6 +5529,10 @@ msgstr "Sweetlake y Freeish Bay"
 msgid "Sweetlake Bottled Water"
 msgstr "Agua embotellada de Sweetlake"
 
+#. data/crafting.json: cut_the_bait.hint (how to play it)
+msgid "Swipe across a strand to cut it. Cut the last one when the swing will drop the scraps into the net."
+msgstr "Desliza el dedo por una hebra para cortarla. Corta la última cuando el vaivén vaya a dejar caer los restos en la red."
+
 #. data/fight_modes.json: weed_cut.hint
 msgid "Swipe across a weed strand to cut it. Cut the last one when the swing will drop the fish into the net."
 msgstr "Desliza a través de una hebra de alga para cortarla. Corta la última cuando el vaivén vaya a dejar caer el pez en la red."
@@ -5448,6 +5573,10 @@ msgstr "Primero saca las cosas del espacio nuevo"
 
 msgid "Take things out of the saddlebags first"
 msgstr "Saca antes las cosas de las alforjas"
+
+#, c-format
+msgid "Takes: %s"
+msgstr "Lleva: %s"
 
 msgid "Tap a place to see the way there."
 msgstr "Toca un lugar para ver cómo llegar."
@@ -5542,6 +5671,10 @@ msgstr "E’so’se’ven’de’"
 msgid "The %s burnt to a crisp."
 msgstr "El %s se ha quemado del todo."
 
+#, c-format
+msgid "The %s didn't come out: what went into it is lost."
+msgstr "No salió (%s): lo que se usó se ha perdido."
+
 #. data/fight_modes.json: harpoon_swing.hint
 msgid "The aim sways over the fish below. Tap to throw when it's over the fish's middle."
 msgstr "La mira se balancea sobre el pez de abajo. Toca para lanzar cuando esté sobre el centro del pez."
@@ -5590,6 +5723,10 @@ msgstr "El reparto de A Husband Out of This World, haciendo una reverencia bajo 
 #. data/fish.json: seijau.lore
 msgid "The colder it gets, the better it bites. Salted and dried, it's the food that gets sailors through winter."
 msgstr "Cuanto más frío, mejor pica. Salado y seco, es la comida que lleva a los marineros a través del invierno."
+
+#. data/crafting.json: white_ink.what (what it does)
+msgid "The coral ground into white ink, bottled in the vial. Sells for more than the coral."
+msgstr "El coral molido en tinta blanca, embotellada en el vial. Vale más que el coral."
 
 #. data/inns.json: names.Tolerideme.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Corkscrew & Shovel"
@@ -5731,9 +5868,21 @@ msgstr "El océano abierto al este, hacia Newland."
 msgid "The open sea south, toward the pole."
 msgstr "El mar abierto al sur, hacia el polo."
 
+#. data/crafting.json: pearl_ring.what (what it does)
+msgid "The pearl set in the ring. Sells like a pearl ring, for more than the two apart."
+msgstr "La perla engastada en el anillo. Se vende como un anillo con perla, por más que los dos por separado."
+
+#. data/crafting.json: set_the_pearl.hint (how to play it)
+msgid "The pearl sways over the ring below. Tap to set it when it's over the ring's middle."
+msgstr "La perla se balancea sobre el anillo de abajo. Toca para engastarla cuando esté sobre el centro del anillo."
+
 #. data/land_games.json: into_the_school.hint (how to play it)
 msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."
 msgstr "El banco salta junto al barco. Desliza a través de él para recoger con la red a los que saltan, y llena la barra para sacar uno grande. Levanta el dedo antes de tocar uno con espinas."
+
+#. data/crafting.json: cut_bait.what (what it does)
+msgid "The scraps go on the hook: the next 3 bites come sooner."
+msgstr "Los restos van al anzuelo: las próximas 3 picadas llegan antes."
 
 #. data/water_map.json: S2.where
 msgid "The sea between Aldemeri's headland and Endlessfog, east of the Sanbi Kingdom."
@@ -5789,6 +5938,10 @@ msgstr "El secuestro de noche, y luego fin de la partida"
 
 msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
 msgstr "El Time Keeper da la hora en medios timehunks. Avanza mientras pescas y esperas un picotazo: desde Monnalow es de noche, con peces más difíciles, como los peces Hash, que pagan más. Toca el reloj para saber más."
+
+#. data/crafting.json: rakuja_gel.what (what it does)
+msgid "The vine's antifreeze gel, rubbed on the reel: snow doesn't make his fights harder until his next fishing trip ends."
+msgstr "El gel anticongelante de la liana, untado en el carrete: la nieve no hace más difíciles sus combates hasta que acabe su próxima salida de pesca."
 
 #. data/road_events.json: waterfall_queue.text (an event on the road; kid friendly, plain words)
 msgid "The Waterfall elevator has a long line, and Sanbians go first."
@@ -6115,6 +6268,10 @@ msgstr "Two Pearl Hostel"
 msgid "Two tabs: room for 8 Sanbi."
 msgstr "Dos pestañas: sitio para 8 Sanbi."
 
+#. data/crafting.json: braided_rope.what (what it does)
+msgid "Two vines braided into rope. Sells for more than the vines."
+msgstr "Dos lianas trenzadas en cuerda. Vale más que las lianas."
+
 #. data/inns.json: names.Gandew.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Two-Handed Bowl Inn"
 msgstr "Two-Handed Bowl Inn"
@@ -6348,6 +6505,15 @@ msgstr "Mientras Sinoi le deba a Forway, Forway se queda el %d%% de todo lo que 
 msgid "White Coral"
 msgstr "Coral blanco"
 
+#. data/junk.json: junk_white_ink.lore (a line about it)
+msgid "White coral ground into ink and bottled in an empty nari gel vial."
+msgstr "Coral blanco molido en tinta y embotellado en un vial vacío de gel nari."
+
+#. data/junk.json: junk_white_ink.name (junk or treasure from the World Lore)
+#. data/crafting.json: white_ink.name (a recipe: something Sinoi makes out of junk)
+msgid "White Ink"
+msgstr "Tinta blanca"
+
 msgid "White Roundie"
 msgstr "White Roundie"
 
@@ -6457,6 +6623,10 @@ msgstr "Mundo"
 
 msgid "World map"
 msgstr "Mapa del mundo"
+
+#, c-format
+msgid "Worth %s"
+msgstr "Vale %s"
 
 #, c-format
 msgid "Worth about %s"

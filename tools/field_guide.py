@@ -114,6 +114,15 @@ def land_games() -> list:
     return _data("land_games.json").get("games", [])
 
 
+def craft_games() -> list:
+    return _data("crafting.json").get("games", [])   # issue #351
+
+
+def recipes() -> dict:
+    """craft game id -> its recipe (crafting.json)."""
+    return {r["game"]: r for r in _data("crafting.json").get("recipes", [])}
+
+
 def picture_source(fish_id: str) -> pathlib.Path:
     name = f"fish/fish_{fish_id}_big32.png"
     mine = GAME / "assets/illustrations" / name
@@ -214,7 +223,7 @@ def pictures() -> list:
 
 
 def counts() -> dict:
-    return {"fish": len(fish()), "places": len(places()), "modes": len(modes()), "land": len(land_games())}
+    return {"fish": len(fish()), "places": len(places()), "modes": len(modes()), "land": len(land_games()), "craft": len(craft_games())}
 
 
 # ------------------------------------------------------------------ the page
@@ -278,7 +287,7 @@ def piece() -> str:
     for key, label in w["stats"]:
         out.append(f'    <li><b translate="no">{c[key]}</b><span>{_e(label)}</span></li>')
     out += ["  </ul>", '  <nav class="fg-toc" aria-labelledby="fg-toc-h">', f'    <h2 id="fg-toc-h">{_e(w["toc"])}</h2>', "    <ol>"]
-    for sid in ("fish", "hash", "places", "games", "land"):
+    for sid in ("fish", "hash", "places", "games", "land", "craft"):
         out.append(f'      <li><a href="#{sid}">{_e(w["sections"][sid]["title"])}</a></li>')
     out += ["    </ol>", "  </nav>", "</header>"]
 
@@ -345,6 +354,21 @@ def piece() -> str:
         out += [f'    <article class="fg-game" id="land-{g["id"]}" aria-labelledby="land-{g["id"]}-h">',
                 f'      <h3 id="land-{g["id"]}-h">{_e(g["name"])}</h3>',
                 f'      <p>{_e(g.get("hint", ""))}</p>',
+                "    </article>"]
+    out += ["  </div>", "</section>"]
+
+    # Crafting (issue #351): each craft game under the recipe it makes.
+    out += section("craft")
+    out.append('  <div class="fg-grid fg-grid--games">')
+    made = recipes()
+    for g in craft_games():
+        r = made.get(g["id"], {})
+        out += [f'    <article class="fg-game" id="craft-{g["id"]}" aria-labelledby="craft-{g["id"]}-h">',
+                f'      <h3 id="craft-{g["id"]}-h">{_e(g["name"])}</h3>']
+        if r:
+            out.append(f'      <p class="fg-aka">{_e(r["name"])}</p>')
+            out.append(f'      <p>{_e(r["what"])}</p>')
+        out += [f'      <p>{_e(g.get("hint", ""))}</p>',
                 "    </article>"]
     out += ["  </div>", "</section>"]
     out.append(f'<p class="fg-more">{w["more"]}</p>')

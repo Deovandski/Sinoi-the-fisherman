@@ -895,8 +895,8 @@ static func _short(n: int) -> String:
 ## when it buys Hash fish), the inn or his home, the Forway embassy and the
 ## loan shark. Pressing one opens its screen.
 func _build_places() -> void:
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 3)
+	# Wraps onto a second line when the tiles don't fit (a city with all six).
+	var row := UiParts.flow_row(3)
 	if Market.has_market(_selected):
 		var market := _place_button("market", tr("Market"), tr("Market"), func():
 			Market.after_trip = false
@@ -928,7 +928,26 @@ func _build_places() -> void:
 	# The loan shark (issue #85): one in every region with a market.
 	if Loans.has_shark(_selected):
 		row.add_child(_place_button("shark", tr("Loan shark"), tr("Loans"), func(): get_tree().change_scene_to_file("res://scenes/shark.tscn")))
+	# Crafting (issue #351; Deovandski: "in a city", home included), once he
+	# knows a recipe.
+	if CraftPanel.has_recipes(SaveManager.data):
+		row.add_child(_place_button("craft", tr("Craft"), tr("Craft"), _open_craft))
 	_box.add_child(row)
+
+
+## The craft bench over the map (issue #351). Closing it shows his energy
+## and backpack as the crafts left them.
+func _open_craft() -> void:
+	var where := tr("At home in %s.") % tr(_selected) if Inn.at_home(SaveManager.data) else tr("In %s.") % tr(_selected)
+	var bench := CraftPanel.open(self, where)
+	bench.closed.connect(func(outcome: String):
+		if outcome == "threat" or outcome == "lost":
+			get_tree().change_scene_to_file(Trip.scene_after_sleep(outcome))
+			return
+		_refresh_status()
+		_refresh_pack_count()
+		_build_popup()
+		_place_popup.call_deferred())
 
 
 ## A place's button: its icon with a word under it ("Trader", "Sleep";

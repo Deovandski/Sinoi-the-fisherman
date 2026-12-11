@@ -484,7 +484,8 @@ func _next_fish() -> void:
 		return
 	_trip_music()   # back from a big fight's fast song, if it no longer fits
 	var wait := TimeKeeper.bite_wait()
-	_wait_left = _rng.randf_range(wait.x, wait.y)
+	# Cut bait on the hook (a craft, issue #351): the next bites come sooner.
+	_wait_left = _rng.randf_range(wait.x, wait.y) * Crafting.use_bait(_save)
 	_stage.clear()
 	_scene.waiting = true
 
@@ -526,7 +527,8 @@ func _bite() -> void:
 	if big_fight(fish):
 		Sound.music_for("big_fight", _night)
 	# A better rod makes every fight easier; a reel gives a head start.
-	_fight.difficulty_bonus = (Trip.night_difficulty() if _night else 0.0) + Weather.difficulty(weather) + Steen.difficulty(_save) - float(fx.ease)
+	# Rakuja gel on the reel (a craft, issue #351): snow adds nothing.
+	_fight.difficulty_bonus = (Trip.night_difficulty() if _night else 0.0) + Crafting.weather_difficulty(_save, weather) + Steen.difficulty(_save) - float(fx.ease)
 	if bool(fish.get("junk", false)):   # junk is easy whatever the night or the weather
 		_fight.difficulty_bonus = 0.0
 	if float(fx.head_start) > 0.0:
@@ -873,6 +875,7 @@ func _open_bag() -> void:
 
 func _store_bag() -> void:
 	_save.play.backpack = _bag.to_dict()
+	Crafting.notice(_save, _bag)   # what he holds shows its recipes (issue #351)
 	SaveManager.save_local()
 	_refresh()
 

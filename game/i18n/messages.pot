@@ -346,6 +346,10 @@ msgstr ""
 msgid "A quick little striped fish that bites all day and tires fast."
 msgstr ""
 
+#: scripts/journey_screen.gd
+msgid "A quiet night by the fire. Time to craft something?"
+msgstr ""
+
 #. data/inns.json: amethyst.about
 msgid "A real bed and a hot meal."
 msgstr ""
@@ -771,6 +775,15 @@ msgstr ""
 msgid "At Freeish, three days before the festival starts there."
 msgstr ""
 
+#: scripts/play_map.gd
+#, c-format
+msgid "At home in %s."
+msgstr ""
+
+#: scripts/inn_screen.gd
+msgid "At home."
+msgstr ""
+
 #: scripts/ui/settings_panel.gd
 #, c-format
 msgid "At most %d frames a second. Uses less battery, looks the same."
@@ -782,6 +795,10 @@ msgstr ""
 
 #. data/fish.json: nykuma.lore
 msgid "At night a gray horse stands in the shallows of the mountain lakes. Don't touch it. Its mane is sticky."
+msgstr ""
+
+#: scripts/inn_screen.gd
+msgid "At the inn."
 msgstr ""
 
 #: scripts/play_map.gd
@@ -801,6 +818,7 @@ msgstr ""
 #: scripts/journal_screen.gd
 #: scripts/road_test.gd
 #: scripts/sounds_screen.gd
+#: scripts/ui/craft_panel.gd
 #: scripts/ui/ui_parts.gd
 #: scripts/world_map.gd
 msgid "< Back"
@@ -1046,6 +1064,19 @@ msgstr ""
 msgid "Bozumola"
 msgstr ""
 
+#. data/crafting.json: braid_the_rope.hint (how to play it)
+msgid "Braid in time: tap the drum as each note reaches the circle, cyan notes on the centre, black notes on the edge, big notes on both at once."
+msgstr ""
+
+#. data/crafting.json: braid_the_rope.name (a craft game: how Sinoi makes something)
+msgid "Braid the Rope"
+msgstr ""
+
+#. data/junk.json: junk_braided_rope.name (junk or treasure from the World Lore)
+#. data/crafting.json: braided_rope.name (a recipe: something Sinoi makes out of junk)
+msgid "Braided Rope"
+msgstr ""
+
 #: scripts/fight/modes/beat_notes.gd
 msgid "Break"
 msgstr ""
@@ -1118,6 +1149,10 @@ msgstr ""
 #: scripts/journey_screen.gd
 #: scripts/land_test.gd
 msgid "By the fire"
+msgstr ""
+
+#: scripts/journey_screen.gd
+msgid "By the fire."
 msgstr ""
 
 #: scripts/calendar_screen.gd
@@ -1398,6 +1433,23 @@ msgstr ""
 msgid "*crack*"
 msgstr ""
 
+#: scripts/inn_screen.gd
+#: scripts/journey_screen.gd
+#: scripts/play_map.gd
+#: scripts/ui/craft_panel.gd
+#: scripts/ui/explainers.gd
+msgid "Craft"
+msgstr ""
+
+#: scripts/ui/craft_panel.gd
+#, c-format
+msgid "Craft game: %s"
+msgstr ""
+
+#: scripts/journey_screen.gd
+msgid "Craft something"
+msgstr ""
+
 #: scripts/fight/modes/reel_spin.gd
 msgid "CRANK IT!"
 msgstr ""
@@ -1461,8 +1513,28 @@ msgstr ""
 msgid "Current Crossing"
 msgstr ""
 
+#. data/crafting.json: cut_bait.name (a recipe: something Sinoi makes out of junk)
+msgid "Cut Bait"
+msgstr ""
+
+#: scripts/ui/craft_panel.gd
+#, c-format
+msgid "Cut bait on the hook: %d more bite comes sooner."
+msgid_plural "Cut bait on the hook: %d more bites come sooner."
+msgstr[0] ""
+msgstr[1] ""
+
+#. data/crafting.json: cut_the_bait.name (a craft game: how Sinoi makes something)
+msgid "Cut the Bait"
+msgstr ""
+
 #. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Come here! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "C’mere’!"
+msgstr ""
+
+#: scripts/ui/craft_panel.gd
+#, c-format
+msgid "%d %s (%d held)"
 msgstr ""
 
 #: scripts/barter_screen.gd
@@ -1532,6 +1604,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: scripts/trip_screen.gd
+#: scripts/ui/craft_panel.gd
 #, c-format
 msgid "%d energy bar left"
 msgid_plural "%d energy bars left"
@@ -2038,6 +2111,10 @@ msgstr ""
 
 #: scripts/ui/explainers.gd
 msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind; Hurry goes faster."
+msgstr ""
+
+#: scripts/ui/craft_panel.gd
+msgid "Each craft takes an energy bar and a timehunk. A failed craft loses what went into it."
 msgstr ""
 
 #: scripts/ui/explainers.gd
@@ -2840,6 +2917,14 @@ msgstr ""
 msgid "Grill the Fish"
 msgstr ""
 
+#. data/crafting.json: grind_the_coral.name (a craft game: how Sinoi makes something)
+msgid "Grind the Coral"
+msgstr ""
+
+#. data/crafting.json: grind_the_coral.hint (how to play it)
+msgid "Grind the coral: slide your finger around the mortar the way the arrows go. When it sticks, the rim turns red: ease off. When it gives, grind fast!"
+msgstr ""
+
 #: scripts/shark_screen.gd
 #, c-format
 msgid "Grows %d%% a day. All of it is due in %d day."
@@ -3270,6 +3355,10 @@ msgstr ""
 msgid "Hold to pay out line, let go to cast. Land the lure inside the ripple: the middle is best."
 msgstr ""
 
+#. data/crafting.json: squeeze_the_vine.hint (how to play it)
+msgid "Hold to squeeze the vine, let go before the gel spurts out. Land the drop inside the ripple: the middle is best."
+msgstr ""
+
 #. data/backpack.json: bags.woven.about
 msgid "Holds 4 Sanbi next to the rod."
 msgstr ""
@@ -3335,6 +3424,11 @@ msgstr ""
 #: scripts/autoload/save_manager.gd
 #: scripts/debug_menu.gd
 msgid "Import save"
+msgstr ""
+
+#: scripts/play_map.gd
+#, c-format
+msgid "In %s."
 msgstr ""
 
 #: scripts/play_map.gd
@@ -3923,6 +4017,14 @@ msgstr ""
 msgid "main road"
 msgstr ""
 
+#: scripts/inn_screen.gd
+msgid "Make something out of the junk in the backpack before bed."
+msgstr ""
+
+#: scripts/ui/explainers.gd
+msgid "Make something out of the junk that comes up on the line: rope, ink, bait, a ring. Each craft takes an energy bar and a timehunk, and a mini-game decides how it comes out."
+msgstr ""
+
 #: scripts/barter_screen.gd
 #: scripts/boat_chart.gd
 #: scripts/calendar_screen.gd
@@ -4321,6 +4423,10 @@ msgstr ""
 msgid "No road or sea lane leads there."
 msgstr ""
 
+#: scripts/ui/craft_panel.gd
+msgid "No room for it in the backpack: it's in his hands."
+msgstr ""
+
 #: scripts/backpack/backpack_view.gd
 msgid "No room in that tab"
 msgstr ""
@@ -4447,6 +4553,10 @@ msgstr ""
 msgid "Nothing owed."
 msgstr ""
 
+#: scripts/ui/craft_panel.gd
+msgid "Nothing to craft yet. Some of the junk that comes up on the line can be made into something: once Sinoi has held what a recipe takes, it shows here."
+msgstr ""
+
 #: scripts/play_map.gd
 msgid "Nothing to fish here yet."
 msgstr ""
@@ -4567,6 +4677,10 @@ msgstr ""
 
 #. data/fish.json: bozumola.lore
 msgid "On a calm night a huge, dark, bald head rises next to your boat and stares. If it grabs your hull and gets heavy, start bailing."
+msgstr ""
+
+#: scripts/journey_screen.gd
+msgid "On deck."
 msgstr ""
 
 #: scripts/journey_screen.gd
@@ -4855,6 +4969,7 @@ msgid "Pearl reel"
 msgstr ""
 
 #. data/junk.json: junk_pearl_ring.name (junk or treasure from the World Lore)
+#. data/crafting.json: pearl_ring.name (a recipe: something Sinoi makes out of junk)
 msgid "Pearl Ring"
 msgstr ""
 
@@ -5000,6 +5115,14 @@ msgstr ""
 
 #. data/gear.json: camp_oiled_tent.about
 msgid "Rain runs right off it. Sinoi wakes up dry and rested."
+msgstr ""
+
+#. data/crafting.json: rakuja_gel.name (a recipe: something Sinoi makes out of junk)
+msgid "Rakuja Gel"
+msgstr ""
+
+#: scripts/ui/craft_panel.gd
+msgid "Rakuja gel on the reel: snow doesn't make fights harder until this fishing trip ends."
 msgstr ""
 
 #. data/junk.json: junk_rakuja_vine.name (junk or treasure from the World Lore)
@@ -5231,6 +5354,10 @@ msgstr ""
 
 #. data/junk.json: junk_rubbery_vine.name (junk or treasure from the World Lore)
 msgid "Rubbery Vine"
+msgstr ""
+
+#. data/junk.json: junk_braided_rope.lore (a line about it)
+msgid "Rubbery vine braided into rope, the way the vine is used."
 msgstr ""
 
 #: scripts/bot_test.gd
@@ -5675,6 +5802,10 @@ msgstr ""
 msgid "Set sail: %s"
 msgstr ""
 
+#. data/crafting.json: set_the_pearl.name (a craft game: how Sinoi makes something)
+msgid "Set the Pearl"
+msgstr ""
+
 #: scripts/ui/settings_gear.gd
 #: scripts/ui/settings_panel.gd
 msgid "Settings"
@@ -5778,6 +5909,10 @@ msgstr[1] ""
 msgid "Sinoi chews a bundle of Steen every morning by himself. Without it he gets worse each day: harder fights, bad sleep, then poor prices. It costs more the farther a market is from Sanbi."
 msgstr ""
 
+#: scripts/ui/craft_panel.gd
+msgid "Sinoi cut the bait: the next bites come sooner."
+msgstr ""
+
 #. data/land_games.json: dodge_the_herd.hint (how to play it)
 msgid "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log, down to duck under a branch. Grab the bubbles for a boost."
 msgstr ""
@@ -5834,6 +5969,11 @@ msgstr ""
 msgid "Sinoi keeps his gear"
 msgstr ""
 
+#: scripts/ui/craft_panel.gd
+#, c-format
+msgid "Sinoi made a %s (%s)."
+msgstr ""
+
 #: scripts/journey_screen.gd
 #, c-format
 msgid "Sinoi made it to %s."
@@ -5850,6 +5990,10 @@ msgstr ""
 
 #: scripts/journey_screen.gd
 msgid "Sinoi rides the rest of the way with the merchants."
+msgstr ""
+
+#: scripts/ui/craft_panel.gd
+msgid "Sinoi rubbed the Rakuja gel on the reel: snow won't make fights harder this trip."
 msgstr ""
 
 #. data/land_games.json: run_for_it.hint (how to play it)
@@ -6138,6 +6282,10 @@ msgstr ""
 msgid "Spring"
 msgstr ""
 
+#. data/crafting.json: squeeze_the_vine.name (a craft game: how Sinoi makes something)
+msgid "Squeeze the Vine"
+msgstr ""
+
 #: scripts/market_screen.gd
 msgid "Stable"
 msgstr ""
@@ -6368,6 +6516,10 @@ msgstr ""
 msgid "Sweetlake Bottled Water"
 msgstr ""
 
+#. data/crafting.json: cut_the_bait.hint (how to play it)
+msgid "Swipe across a strand to cut it. Cut the last one when the swing will drop the scraps into the net."
+msgstr ""
+
 #. data/fight_modes.json: weed_cut.hint
 msgid "Swipe across a weed strand to cut it. Cut the last one when the swing will drop the fish into the net."
 msgstr ""
@@ -6414,6 +6566,11 @@ msgstr ""
 
 #: scripts/map/market_counter.gd
 msgid "Take things out of the saddlebags first"
+msgstr ""
+
+#: scripts/ui/craft_panel.gd
+#, c-format
+msgid "Takes: %s"
 msgstr ""
 
 #: scripts/world_map.gd
@@ -6526,6 +6683,11 @@ msgstr ""
 msgid "The %s burnt to a crisp."
 msgstr ""
 
+#: scripts/ui/craft_panel.gd
+#, c-format
+msgid "The %s didn't come out: what went into it is lost."
+msgstr ""
+
 #. data/fight_modes.json: harpoon_swing.hint
 msgid "The aim sways over the fish below. Tap to throw when it's over the fish's middle."
 msgstr ""
@@ -6577,6 +6739,10 @@ msgstr ""
 
 #. data/fish.json: seijau.lore
 msgid "The colder it gets, the better it bites. Salted and dried, it's the food that gets sailors through winter."
+msgstr ""
+
+#. data/crafting.json: white_ink.what (what it does)
+msgid "The coral ground into white ink, bottled in the vial. Sells for more than the coral."
 msgstr ""
 
 #. data/inns.json: names.Tolerideme.sapphire (an inn's name: write it by sound, as the glossary spells names)
@@ -6747,8 +6913,20 @@ msgstr ""
 msgid "The open sea south, toward the pole."
 msgstr ""
 
+#. data/crafting.json: pearl_ring.what (what it does)
+msgid "The pearl set in the ring. Sells like a pearl ring, for more than the two apart."
+msgstr ""
+
+#. data/crafting.json: set_the_pearl.hint (how to play it)
+msgid "The pearl sways over the ring below. Tap to set it when it's over the ring's middle."
+msgstr ""
+
 #. data/land_games.json: into_the_school.hint (how to play it)
 msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."
+msgstr ""
+
+#. data/crafting.json: cut_bait.what (what it does)
+msgid "The scraps go on the hook: the next 3 bites come sooner."
 msgstr ""
 
 #. data/water_map.json: S2.where
@@ -6814,6 +6992,10 @@ msgstr ""
 
 #: scripts/ui/explainers.gd
 msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
+msgstr ""
+
+#. data/crafting.json: rakuja_gel.what (what it does)
+msgid "The vine's antifreeze gel, rubbed on the reel: snow doesn't make his fights harder until his next fishing trip ends."
 msgstr ""
 
 #. data/road_events.json: waterfall_queue.text (an event on the road; kid friendly, plain words)
@@ -7210,6 +7392,10 @@ msgstr ""
 msgid "Two tabs: room for 8 Sanbi."
 msgstr ""
 
+#. data/crafting.json: braided_rope.what (what it does)
+msgid "Two vines braided into rope. Sells for more than the vines."
+msgstr ""
+
 #. data/inns.json: names.Gandew.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Two-Handed Bowl Inn"
 msgstr ""
@@ -7474,6 +7660,15 @@ msgstr ""
 msgid "White Coral"
 msgstr ""
 
+#. data/junk.json: junk_white_ink.lore (a line about it)
+msgid "White coral ground into ink and bottled in an empty nari gel vial."
+msgstr ""
+
+#. data/junk.json: junk_white_ink.name (junk or treasure from the World Lore)
+#. data/crafting.json: white_ink.name (a recipe: something Sinoi makes out of junk)
+msgid "White Ink"
+msgstr ""
+
 #: scripts/roundie_screen.gd
 msgid "White Roundie"
 msgstr ""
@@ -7600,6 +7795,11 @@ msgstr ""
 
 #: scripts/debug_menu.gd
 msgid "World map"
+msgstr ""
+
+#: scripts/ui/craft_panel.gd
+#, c-format
+msgid "Worth %s"
 msgstr ""
 
 #: scripts/trip_screen.gd

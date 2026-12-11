@@ -19,6 +19,7 @@ var stage_top := 40.0
 var _stage: FightStage
 var _meter := 0.35
 var _left := 20.0
+var _time := 20.0
 var _over := false
 
 
@@ -52,6 +53,7 @@ func start(id: String, title := "", difficulty := -1.0, footer := "", note := ""
 	var e := LandGames.entry(id)
 	_meter = clampf(float(rules.start) + head_start, 0.05, 0.95)
 	_left = float(rules.time)
+	_time = _left
 	_over = false
 	if _stage != null:
 		remove_child(_stage)
@@ -106,6 +108,12 @@ func _end(won: bool) -> void:
 ## grill's fish, issue #430).
 func meter() -> float:
 	return _meter
+
+
+## The share of the clock still left (1.0 at the start, 0 when it ran out):
+## a craft's quality (issue #351).
+func time_share() -> float:
+	return clampf(_left / maxf(_time, 0.001), 0.0, 1.0)
 
 
 ## A line over the fight box (the test screen's "Made it!").

@@ -1498,6 +1498,18 @@ def junk_icon(name):
         line(img, 5, 6, 11, 6, "wood_dk")      # the drawstring
         disc(img, 12, 13, 1.5, "white")        # a pearl ball peeking out
         disc(img, 4, 13, 1.5, "purple")
+    elif name == "braided_rope":           # crafted (issue #351): two vines, braided and coiled
+        for r, col in ((5.5, "pine"), (3.5, "green_dk")):
+            for a in range(0, 360, 12):
+                x = 8 + r * math.cos(math.radians(a))
+                y = 9 + r * 0.8 * math.sin(math.radians(a))
+                put(img, round(x), round(y), col if (a // 24) % 2 == 0 else "green")
+        line(img, 13, 9, 15, 4, "pine")        # the loose end
+    elif name == "white_ink":              # crafted (issue #351): the vial, filled white
+        rect(img, 6, 4, 10, 14, "grey_lt")
+        rect(img, 7, 6, 9, 13, "white")
+        rect(img, 6, 2, 10, 3, "wood")         # the stopper
+        put(img, 8, 5, "grey")
     elif name == "loose_pearl":
         disc(img, 8, 9, 3.5, "white")
         disc(img, 7, 8, 1.2, "pink_lt")

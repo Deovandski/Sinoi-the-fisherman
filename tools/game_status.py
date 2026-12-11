@@ -6,7 +6,8 @@ avoid making further changes ... when a game is green, ask me before making
 changes on that minigame code."
 
 A game marked "ready" keeps a fingerprint (SHA-256) of its script and of its
-entry in fight_modes.json or land_games.json (its tuning, hint, name). --check
+entry in fight_modes.json, land_games.json or crafting.json (its tuning, hint,
+name). --check
 fails when either changed while the game is green: ask Deo, then either move it
 back to "testing" or, with his OK, take a new fingerprint with --lock.
 
@@ -26,12 +27,14 @@ STATUS = DATA / "game_status.json"
 
 
 def entries() -> dict:
-    """id -> (entry, script path or None), fish games and land games."""
+    """id -> (entry, script path or None): fish games, land games and craft games."""
     out = {}
     for m in json.loads((DATA / "fight_modes.json").read_text(encoding="utf-8"))["modes"]:
         out[m["id"]] = (m, m.get("script"))
     for g in json.loads((DATA / "land_games.json").read_text(encoding="utf-8")).get("games", []):
         out[g["id"]] = (g, out.get(g.get("engine", ""), ({}, None))[1])   # a land game runs on a fish game's engine
+    for g in json.loads((DATA / "crafting.json").read_text(encoding="utf-8")).get("games", []):
+        out[g["id"]] = (g, out.get(g.get("engine", ""), ({}, None))[1])   # a craft game too (issue #351)
     return out
 
 

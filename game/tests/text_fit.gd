@@ -78,6 +78,12 @@ func _made_up_save(sm: Node, code: String) -> void:
 		"lent": [{"amount": 18, "due": 14, "pays": false}], "back": [54], "broken": []}
 	# Hearts with every kind of hint on the Merchants page (issue #462).
 	save.play.hearts = {"Sanbi": 750, "Forway": 230, "Deltacross": 1000, "Freeish": 195, "Endlessfog": 420, "Triangle": 15}
+	# Every recipe known, cut bait and the gel on (crafting, issue #351).
+	for r in Crafting.recipes():
+		for item in (r.from as Dictionary):
+			if not (Crafting.seen(save) as Array).has(str(item)):
+				Crafting.seen(save).append(str(item))
+	save.play.crafted = {"bait": 2, "gel": true}
 	Trip.start(save, "Sanbi", {"kind": "shore", "spot": "sanbi_docks"})
 
 
@@ -159,6 +165,13 @@ func _popups(code: String, name: String, screen: Node) -> void:
 				await _frames()
 				_check(code, "inn › Freeish", screen)
 				save.location = was
+			# The craft bench (issue #351), with the longest result line.
+			var bench := CraftPanel.open(screen, TranslationServer.translate("At the inn."))
+			await _frames()
+			bench.set("_note", CraftPanel.result_words(Crafting.recipe("rakuja_gel"), {"won": true, "effect": "gel", "quality": 3, "value": 0, "packed": true}) + " " + CraftPanel.result_words(Crafting.recipe("white_ink"), {"won": true, "effect": "", "quality": 2, "value": 11, "packed": false}))
+			bench.set("_note_value", 11)
+			bench.call("_build")
+			await _popup(code, "inn › Craft", bench)
 		"boat_chart":
 			# The chart with the most zones and the longest names: Triangle,
 			# Otherside Strait picked, so its lore line shows (issue #432).

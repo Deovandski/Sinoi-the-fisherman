@@ -40,6 +40,20 @@ Why *(inferred)*: the road escapes ([#253](https://github.com/Deovandski/Sinoi-t
 
 The names and hints are Claude's first draft *(waiting for Deo)*.
 
+## Craft games, a third family ([#351](https://github.com/Deovandski/Sinoi-the-fisherman/issues/351))
+
+Crafting ([10](10-main-loop.md)) is played the same way: each craft game runs on a fish game's code with its own name, hint and tuning, in `game/data/crafting.json` › `games`, and `LandGameRun` plays it. None runs on a Ready game. `LandGames.entries()` lists them after the land games, so Debug › Land games, the touch-standard test and the CPU stress test cover them too, and `tools/game_status.py` gives them lights.
+
+| Craft game | Engine | Makes |
+| --- | --- | --- |
+| Braid the Rope | Tap Tempo | Braided Rope |
+| Grind the Coral | Reel Spin | White Ink |
+| Cut the Bait | Weed Cut | Cut Bait |
+| Set the Pearl | Harpoon Swing | Pearl Ring |
+| Squeeze the Vine | Cast Length | Rakuja Gel |
+
+A craft's quality comes from how much of the game's clock is left when the meter fills (`LandGameRun.time_share()`).
+
 ## Debug › Land games
 
 Plays every land game the way the road does. It has:

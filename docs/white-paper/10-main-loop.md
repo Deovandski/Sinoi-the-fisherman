@@ -77,10 +77,35 @@ Deovandski (2026-12-06, from watching his dad play the prototype): "add the opti
   - net fish roll lower quality, and the net brings up more junk (both less so with a better net);
   - energy drains twice as fast while the net is out (Deo: two energy bars a cast; on 2026-12-10, since energy follows the Time Keeper, twice as fast);
   - only the fish fought for gives XP. The rest count in the journal and the achievements.
-- Not yet: crafting with junk (Deo: "Crafting System with its own minigames for variety. Can be done at anytime and cost energy", its own ticket), and End Lake's own art.
+- Crafting with junk came next (Deo: "Crafting System with its own minigames for variety. Can be done at anytime and cost energy"): see below. Not yet: End Lake's own art.
 - Numbers in `junk.json` and `gear.json` › `nets`; the code is `Junk` (`scripts/fight/junk.gd`) and the trip screen. Save version 49: junk pieces in the backpack.
 
 ![End Lake, then a gold ring on the line; from a boat with a net: the Rod / Net switch, "Hauled in 3 catches!", and the pack with the haul in the hand.](img/2026-12-10-junk-and-net.png)
+
+### Crafting (built, [#351](https://github.com/Deovandski/Sinoi-the-fisherman/issues/351))
+
+Research by Deovandski and Claude. Claude proposed recipes from each junk item's *Usage* line in the World Lore, and three places to craft; Deo picked the recipes and the rules (2026-12-11).
+
+- **Where** (Deo: "while traveling, home (inn, campfire, home, in a city, or on boat travelling) so not from backpack"): a **Craft** card on the inn screen (at home by day too), a **Craft** tile in a city's place pop-up on the map (Sanbi is home), **Craft something** on the "By the fire" card before a night by a fire on the road, and a **Craft** button on the journey screen while the boat is on the water. Each opens the craft bench (`CraftPanel`): every recipe he knows, what it takes (and how many he holds), what it does, its craft game, and a Craft button.
+- **What it costs:** one energy bar, and the Time Keeper moves on a timehunk, the same as fishing. No energy, no crafting.
+- **A failed craft loses its materials** (Deo: "lose them"). They leave the backpack before the game starts.
+- **The score sets the quality:** the share of the craft game's clock still left when the meter fills (half or more: Prime; 30%: Great; 15%: Fine; else Normal), and the quality sets the worth, from the bottom of the item's range at Normal to the top at Prime.
+- **A recipe shows once Sinoi has held each of its materials** (`play.craft_seen`), so the bench isn't a wall of greyed-out recipes. Before that it says some junk can be made into something.
+
+| Recipe | Made from | What it does | From the lore | Craft game (engine) |
+| --- | --- | --- | --- | --- |
+| Braided Rope | 2 Rubbery Vine | Sells for 3 to 6, against 1 to 2 a vine | Rubbery vine: "Used as rope" | Braid the Rope (Tap Tempo) |
+| White Ink | White Coral + an Empty Nari Gel Vial | Sells for 7 to 12 | Inks/Dyes: white ink from Cruroland coral, about 10 pearls; the vial "for the glass" | Grind the Coral (Reel Spin) |
+| Cut Bait | Half-eaten Fish | The next 3 bites come after half the wait | "Scraps or bait" | Cut the Bait (Weed Cut) |
+| Pearl Ring | Iron Ring + Loose Pearl | The Pearl Ring treasure, 40 to 80 | Jewelry: "Sold to jewelers" | Set the Pearl (Harpoon Swing) |
+| Rakuja Gel | Rakuja Vine | Snow adds nothing to his fights until the fishing trip ends | Flora › Rakuja: the antifreeze gel it makes in the cold | Squeeze the Vine (Cast Length) |
+
+- **Rakuja Gel** was Claude's proposal for Deo's "propose a recipe"; he picked it. The lore's other use, the gel that kills Wood People, waits for a Wood People road event.
+- **Made items** are junk pieces of their own kind, `crafted` (`junk.json`): they never come up on the line, sell at any market at their worth, and the embassy's junk bounty doesn't take them. Their World Lore entries are asked for in Deovandski/HusbandOutWorld#237; their names and lines here follow the lore's Usage lines until then.
+- **Craft games** are a third family, next to fish games and land games ([13](13-land-games.md)).
+- Numbers in `crafting.json` (Claude's first guess, to tune by playing); the code is `Crafting` (`scripts/map/crafting.gd`) and `CraftPanel` (`scripts/ui/craft_panel.gd`). Save version 52: `play.craft_seen` and `play.crafted`.
+
+![Crafting: the Craft tile in Sanbi's pop-up, the craft bench, a Prime Braided Rope made, the inn's Craft card, and "Craft something" by the fire.](img/2026-12-11-crafting.png)
 
 ### Shiny fish from Fost Run (built, [#360](https://github.com/Deovandski/Sinoi-the-fisherman/issues/360))
 

@@ -10,6 +10,7 @@
 		"Junk takes room in the backpack ('shape'), so he decides what to keep, sell or toss.",
 		"'stone_buyers' (Deovandski, 2026-12-10: the kingdoms' capitals; the World Lore: spent stones are sold in bulk to be melted into glass): their markets pay 'factor' times a spent nari stone's worth.",
 		"'cleanup' (Deovandski: \"junk bounties (an embassy or market pays for cleaning up junk)\"): every embassy pays 'pearls' for each piece of junk (not treasure) handed in, up to 'per_day' a day.",
+		"'crafted' items (issue #351) never come up on the line: Sinoi makes them (crafting.json). They sell like junk; their own World Lore entries are HusbandOutWorld#237.",
 		"Chances, weights, worth, shapes and the cleanup pay are Claude's first guess, to tune by playing."
 	],
 	"rules": {
@@ -33,6 +34,8 @@
 		{"id": "junk_sweetlake_bottled_water", "kind": "junk", "name": "Sweetlake Bottled Water", "lore": "The snake oil salesman's water, still sealed. Never worth its price.", "pearls": [0, 0], "shape": ["X", "X"], "weight": 1},
 		{"id": "junk_white_coral", "kind": "junk", "name": "White Coral", "lore": "The kind used for white ink. Found near Cruroland.", "pearls": [3, 6], "shape": ["XX"], "weight": 1, "places": ["Cruro", "Sanbi", "Tastyleaf"]},
 		{"id": "junk_winga_writing_feather", "kind": "junk", "name": "Winga Writing Feather", "lore": "Someone dropped it in the water. It still writes once it dries.", "pearls": [1, 2], "shape": ["X", "X"], "weight": 1.5},
+		{"id": "junk_braided_rope", "kind": "crafted", "name": "Braided Rope", "lore": "Rubbery vine braided into rope, the way the vine is used.", "pearls": [3, 6], "shape": ["XX"], "weight": 0},
+		{"id": "junk_white_ink", "kind": "crafted", "name": "White Ink", "lore": "White coral ground into ink and bottled in an empty nari gel vial.", "pearls": [7, 12], "shape": ["X"], "weight": 0},
 		{"id": "junk_gold_nugget", "kind": "treasure", "name": "Gold Nugget", "lore": "A lump of gold, washed into the water from who knows where.", "pearls": [40, 90], "shape": ["X"], "weight": 1.5},
 		{"id": "junk_gold_ring", "kind": "treasure", "name": "Gold Ring", "lore": "A gold ring someone lost to the water.", "pearls": [60, 120], "shape": ["X"], "weight": 1},
 		{"id": "junk_iron_ring", "kind": "treasure", "name": "Iron Ring", "lore": "A plain iron ring someone lost to the water.", "pearls": [5, 10], "shape": ["X"], "weight": 3},

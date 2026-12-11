@@ -24,8 +24,10 @@ static func data() -> Dictionary:
 	return _data
 
 
+## Every land game, then the craft games (issue #351: crafting.json, a
+## third family that runs the same way).
 static func entries() -> Array:
-	return data().get("games", [])
+	return (data().get("games", []) as Array) + Crafting.games()
 
 
 static func entry(id: String) -> Dictionary:
@@ -33,6 +35,11 @@ static func entry(id: String) -> Dictionary:
 		if str(e.id) == id:
 			return e
 	return {}
+
+
+## Whether `id` is a craft game (crafting.json) rather than a land game.
+static func is_craft(id: String) -> bool:
+	return not Crafting.game(id).is_empty()
 
 
 ## How the game `id` is played: the shared rules with its own on top.
