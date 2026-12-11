@@ -85,6 +85,20 @@ Deo, 2026-12-05, on the pack's buttons sitting at the bottom of the screen: "Mak
 
 ![The fishing pack and the market with a 4-tab backpack (Leather and a child Egua), in English, Arabic and German.](img/2026-12-05-backpack-tabs.png)
 
+## The Pocket: what Sinoi uses by himself (built, [#510](https://github.com/Deovandski/Sinoi-the-fisherman/issues/510))
+
+Deovandski, 2026-12-11: "No need to make it manual to use. Let's have like Steen where it just auto consumed as needed for the sake of reducing micro management. Propose something on the backpack UX on Steen, and items like these so the user knows it's auto use." Claude proposed two layouts; he picked **A, Pocket + badges**.
+- **The Pocket**, under the backpack's title, "Used by himself":
+  - It shows Steen, as the days it lasts. It's the same chip as on the map, orange or red when he's going without.
+  - Then each kind of item he uses by himself, gold, with how many he carries: Cut Bait and Rakuja Gel, the items with a `use` in `junk.json`.
+  - Tapping or holding a chip says when he uses it.
+- **What's in use now:** a green line under the chips, such as "Bait on the hook: 2 bites left." or "Rakuja gel on the reel.".
+- **In the grid,** those items keep their cells and still sell. Each gets a gold **A** tag in its top-right corner, here and at the market, and holding one says when he uses it.
+- **Option B, not picked:** the items leave the grid and live in the Pocket like Steen, with no room taken, sold from the Pocket and capped.
+- **Code:** `Pocket` (`scripts/backpack/pocket.gd`) builds the row with `NoticeChips`. `PackOverlay` shows it, and `BackpackView` draws the tag. The icons (`auto`, `cut_bait`, `rakuja_gel`) are drawn in `HudIcons`.
+
+![The backpack with the Pocket: Steen for 5 days, 2 cut baits and a Rakuja gel, "Bait on the hook: 2 bites left.", and the A tags in the grid.](img/2026-12-11-pocket.png)
+
 ## The test screen
 
 ![The backpack test in the web build: a Magatum and a turned Karkoi packed in the 9 x 9 grid with a Karkoi waiting in the hand (left); a Karkoi dragged above the finger, its landing cells lit green (right).](img/2026-12-02-backpack.png)

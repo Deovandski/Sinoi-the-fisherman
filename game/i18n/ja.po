@@ -797,6 +797,11 @@ msgstr "バグナズ"
 msgid "Bahyum"
 msgstr "バヒュム"
 
+#, c-format
+msgid "Bait on the hook: %d bite left."
+msgid_plural "Bait on the hook: %d bites left."
+msgstr[0] "針にエサ：あと %d 回のアタリ。"
+
 #. data/road_events.json: aldemeri_bandits.text (an event on the road; kid friendly, plain words)
 msgid "Bandits climb out of the Aldemeri ruins. They want Sinoi's tackle."
 msgstr "アルデメリの廃墟から山賊が出てくる。シノイの釣り道具がほしいらしい。"
@@ -4333,6 +4338,9 @@ msgstr "雨がそのまま流れ落ちる。シノイは乾いたまま、よく
 msgid "Rakuja Gel"
 msgstr "ラクジャのジェル"
 
+msgid "Rakuja gel on the reel."
+msgstr "リールにラクジャのジェル。"
+
 msgid "Rakuja gel on the reel: snow doesn't make fights harder until this fishing trip ends."
 msgstr "リールにラクジャのジェル：この釣りが終わるまで、雪で戦いが難しくならない。"
 
@@ -6262,6 +6270,15 @@ msgstr "%s を解除"
 
 msgid "Up through the ice!"
 msgstr "氷を抜けて上へ！"
+
+msgid "Used by himself"
+msgstr "自分で使う"
+
+msgid "Used by himself on a trip when it snows: snow doesn't make fights harder until the trip ends."
+msgstr "雪の日の釣りで自分で使う：その釣りが終わるまで、雪で戦いが難しくならない。"
+
+msgid "Used by himself on a trip, whenever no bait is on the hook: the next 3 bites come sooner."
+msgstr "釣りの途中、針にエサがないときに自分で使う：次の3回のアタリが早く来る。"
 
 #. data/achievements.json: wanderer.about
 msgid "Visit 5 places."

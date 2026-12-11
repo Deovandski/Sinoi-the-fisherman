@@ -801,6 +801,12 @@ msgstr "बागनाज़ु"
 msgid "Bahyum"
 msgstr "बाह्युम"
 
+#, c-format
+msgid "Bait on the hook: %d bite left."
+msgid_plural "Bait on the hook: %d bites left."
+msgstr[0] "काँटे पर चारा: %d बार और।"
+msgstr[1] "काँटे पर चारा: %d बार और।"
+
 #. data/road_events.json: aldemeri_bandits.text (an event on the road; kid friendly, plain words)
 msgid "Bandits climb out of the Aldemeri ruins. They want Sinoi's tackle."
 msgstr "अल्डेमेरी के खंडहरों से डाकू निकलते हैं। उन्हें सिनोई का मछली का सामान चाहिए।"
@@ -4379,6 +4385,9 @@ msgstr "बारिश सीधे फिसल जाती है। सि�
 msgid "Rakuja Gel"
 msgstr "राकूजा जेल"
 
+msgid "Rakuja gel on the reel."
+msgstr "रील पर राकूजा जेल।"
+
 msgid "Rakuja gel on the reel: snow doesn't make fights harder until this fishing trip ends."
 msgstr "रील पर राकूजा जेल: यह मछली पकड़ने की यात्रा ख़त्म होने तक बर्फ़ लड़ाइयों को कठिन नहीं बनाती।"
 
@@ -6315,6 +6324,15 @@ msgstr "खुली: %s"
 
 msgid "Up through the ice!"
 msgstr "बर्फ़ के पार ऊपर!"
+
+msgid "Used by himself"
+msgstr "वह अपने आप इस्तेमाल करता है"
+
+msgid "Used by himself on a trip when it snows: snow doesn't make fights harder until the trip ends."
+msgstr "बर्फ़ गिरने पर यात्रा में वह अपने आप इस्तेमाल करता है: यात्रा ख़त्म होने तक बर्फ़ लड़ाइयों को कठिन नहीं बनाती।"
+
+msgid "Used by himself on a trip, whenever no bait is on the hook: the next 3 bites come sooner."
+msgstr "यात्रा में जब भी काँटे पर चारा न हो, वह अपने आप इस्तेमाल करता है: अगली 3 बार मछली जल्दी काटेगी।"
 
 #. data/achievements.json: wanderer.about
 msgid "Visit 5 places."

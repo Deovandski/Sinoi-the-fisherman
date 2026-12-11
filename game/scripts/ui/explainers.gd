@@ -198,6 +198,8 @@ static func fish(save: Dictionary, place: String, p: Dictionary) -> Dictionary:
 	rows.append([TranslationServer.translate("Weight"), _t(Gear.weight_name(weight))])
 	rows.append([TranslationServer.translate("Your rod"), TranslationServer.translate("lands it") if Gear.can_land(rod, f) else TranslationServer.translate("too heavy")])
 	var out := {"title": FishCatalog.piece_name(p), "icon": FishCatalog.art(str(p.get("item", id)), 16), "text": _t(str(f.get("lore", ""))), "rows": rows}
+	if Pocket.is_auto(id):   # used by himself (issue #510)
+		out.text = Pocket.when(id) + " " + str(out.text)
 	if bool(data.get("shiny", false)) or str(p.get("item", "")).ends_with(FishCatalog.SHINY_SUFFIX):   # issue #360
 		out.text = TranslationServer.translate("A shiny one from Fost Run: the same fish, but some markets pay more for its looks, and Cruros like it less.") + " " + str(out.text)
 	if Market.has_market(place):

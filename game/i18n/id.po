@@ -797,6 +797,11 @@ msgstr "Bagnazu"
 msgid "Bahyum"
 msgstr "Bahyum"
 
+#, c-format
+msgid "Bait on the hook: %d bite left."
+msgid_plural "Bait on the hook: %d bites left."
+msgstr[0] "Umpan di kail: sisa %d gigitan."
+
 #. data/road_events.json: aldemeri_bandits.text (an event on the road; kid friendly, plain words)
 msgid "Bandits climb out of the Aldemeri ruins. They want Sinoi's tackle."
 msgstr "Bandit keluar dari reruntuhan Aldemeri. Mereka menginginkan alat pancing Sinoi."
@@ -4333,6 +4338,9 @@ msgstr "Hujan langsung mengalir turun. Sinoi bangun kering dan segar."
 msgid "Rakuja Gel"
 msgstr "Gel Rakuja"
 
+msgid "Rakuja gel on the reel."
+msgstr "Gel Rakuja di gulungan."
+
 msgid "Rakuja gel on the reel: snow doesn't make fights harder until this fishing trip ends."
 msgstr "Gel Rakuja di gulungan: salju tidak membuat pertarungan lebih sulit sampai perjalanan memancing ini selesai."
 
@@ -6262,6 +6270,15 @@ msgstr "Terbuka: %s"
 
 msgid "Up through the ice!"
 msgstr "Naik menembus es!"
+
+msgid "Used by himself"
+msgstr "Dipakai sendiri olehnya"
+
+msgid "Used by himself on a trip when it snows: snow doesn't make fights harder until the trip ends."
+msgstr "Dipakai sendiri olehnya saat memancing ketika salju turun: salju tidak membuat pertarungan lebih sulit sampai perjalanan selesai."
+
+msgid "Used by himself on a trip, whenever no bait is on the hook: the next 3 bites come sooner."
+msgstr "Dipakai sendiri olehnya saat memancing, setiap kali tidak ada umpan di kail: 3 gigitan berikutnya datang lebih cepat."
 
 #. data/achievements.json: wanderer.about
 msgid "Visit 5 places."

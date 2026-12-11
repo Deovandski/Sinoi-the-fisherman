@@ -797,6 +797,11 @@ msgstr "바그나주"
 msgid "Bahyum"
 msgstr "바혐"
 
+#, c-format
+msgid "Bait on the hook: %d bite left."
+msgid_plural "Bait on the hook: %d bites left."
+msgstr[0] "바늘에 미끼: 입질 %d번 남음."
+
 #. data/road_events.json: aldemeri_bandits.text (an event on the road; kid friendly, plain words)
 msgid "Bandits climb out of the Aldemeri ruins. They want Sinoi's tackle."
 msgstr "알데메리 폐허에서 산적들이 기어 나와요. 시노이의 낚시 도구를 원해요."
@@ -4333,6 +4338,9 @@ msgstr "비가 그대로 흘러내려요. 시노이는 뽀송하게 푹 쉬고 �
 msgid "Rakuja Gel"
 msgstr "라쿠자 젤"
 
+msgid "Rakuja gel on the reel."
+msgstr "릴에 라쿠자 젤."
+
 msgid "Rakuja gel on the reel: snow doesn't make fights harder until this fishing trip ends."
 msgstr "릴에 라쿠자 젤: 이번 낚시가 끝날 때까지 눈 때문에 싸움이 어려워지지 않아요."
 
@@ -6262,6 +6270,15 @@ msgstr "%s 달성"
 
 msgid "Up through the ice!"
 msgstr "얼음을 뚫고 위로!"
+
+msgid "Used by himself"
+msgstr "알아서 쓰는 것"
+
+msgid "Used by himself on a trip when it snows: snow doesn't make fights harder until the trip ends."
+msgstr "눈 오는 날 낚시할 때 알아서 써요: 그 낚시가 끝날 때까지 눈 때문에 싸움이 어려워지지 않아요."
+
+msgid "Used by himself on a trip, whenever no bait is on the hook: the next 3 bites come sooner."
+msgstr "낚시하다가 바늘에 미끼가 없으면 알아서 써요: 다음 3번의 입질이 더 빨리 와요."
 
 #. data/achievements.json: wanderer.about
 msgid "Visit 5 places."

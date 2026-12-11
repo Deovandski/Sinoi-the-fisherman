@@ -797,6 +797,11 @@ msgstr "Bagnazu"
 msgid "Bahyum"
 msgstr "Bahyum"
 
+#, c-format
+msgid "Bait on the hook: %d bite left."
+msgid_plural "Bait on the hook: %d bites left."
+msgstr[0] "Mồi trên lưỡi câu: còn %d lần cắn câu."
+
 #. data/road_events.json: aldemeri_bandits.text (an event on the road; kid friendly, plain words)
 msgid "Bandits climb out of the Aldemeri ruins. They want Sinoi's tackle."
 msgstr "Bọn cướp trèo ra từ phế tích Aldemeri. Chúng muốn đồ câu của Sinoi."
@@ -4333,6 +4338,9 @@ msgstr "Mưa trôi tuột đi. Sinoi thức dậy khô ráo và khỏe khoắn."
 msgid "Rakuja Gel"
 msgstr "Gel Rakuja"
 
+msgid "Rakuja gel on the reel."
+msgstr "Gel Rakuja trên ống cuộn."
+
 msgid "Rakuja gel on the reel: snow doesn't make fights harder until this fishing trip ends."
 msgstr "Gel Rakuja trên ống cuộn: tuyết không làm các trận đấu khó hơn cho tới khi chuyến câu này kết thúc."
 
@@ -6262,6 +6270,15 @@ msgstr "Đã mở khóa: %s"
 
 msgid "Up through the ice!"
 msgstr "Lên xuyên qua lớp băng!"
+
+msgid "Used by himself"
+msgstr "Cậu tự dùng"
+
+msgid "Used by himself on a trip when it snows: snow doesn't make fights harder until the trip ends."
+msgstr "Cậu tự dùng trong chuyến câu khi tuyết rơi: tuyết không làm các trận đấu khó hơn cho tới khi chuyến câu kết thúc."
+
+msgid "Used by himself on a trip, whenever no bait is on the hook: the next 3 bites come sooner."
+msgstr "Cậu tự dùng trong chuyến câu, mỗi khi lưỡi câu không có mồi: 3 lần cắn câu tới đến sớm hơn."
 
 #. data/achievements.json: wanderer.about
 msgid "Visit 5 places."

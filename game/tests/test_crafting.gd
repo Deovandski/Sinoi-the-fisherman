@@ -23,6 +23,7 @@ func _init() -> void:
 	_test_gel()
 	_test_junk_rules()
 	_test_why_not()
+	_test_pocket()
 	_check(SaveManagerScript.VERSION >= 52, "the save knows crafting (version 52)")
 	if _failures == 0:
 		print("CRAFTING OK")
@@ -210,6 +211,30 @@ func _test_why_not() -> void:
 	_check(CraftPanel.why_not(save, bag, r, true) == "", "nothing missing, nothing to say")
 	save.play.energy = 0
 	_check(CraftPanel.why_not(save, bag, r, true) != "", "no energy says so")
+
+
+## The backpack's Pocket (issue #510): what he uses by himself, and the A badge.
+func _test_pocket() -> void:
+	var save: Dictionary = SaveManagerScript.default_data()
+	var bag := Bags.backpack(save.play)
+	_check(Pocket.is_auto("junk_cut_bait") and Pocket.is_auto("junk_rakuja_gel"), "bait and gel are used by himself")
+	_check(not Pocket.is_auto("junk_braided_rope") and not Pocket.is_auto("karkoi") and not Pocket.is_auto("rod_light_pearl"), "rope, fish and gear aren't")
+	_check(Pocket.items(bag).is_empty(), "an empty pocket")
+	for item in ["junk_rakuja_gel", "junk_cut_bait", "junk_cut_bait", "junk_white_coral"]:
+		_add(bag, item)
+	var items := Pocket.items(bag)
+	_check(items.size() == 2 and str(items[0].item) == "junk_cut_bait" and int(items[0].count) == 2 and int(items[1].count) == 1, "two kinds, counted, in junk.json's order")
+	_check(Pocket.when("junk_cut_bait") != "" and Pocket.when("junk_rakuja_gel") != "" and Pocket.when("junk_white_coral") == "", "each says when he uses it")
+	_check(Pocket.now_line(save) == "", "nothing on the line yet")
+	Crafting.use_carried(save, bag, "snow")
+	var now := Pocket.now_line(save)
+	_check(now.contains("3") and now.contains("Rakuja"), "then bait on the hook and gel on the reel (%s)" % now)
+	var row := Pocket.row(save, bag)
+	# One bait went on the hook and the only gel on the reel: one bait left.
+	_check(row.get_child_count() == 1 + 1 + 1, "the Pocket: its icon, Steen, and one chip for what's left (%d)" % row.get_child_count())
+	row.free()
+	_check(HudIcons.icon("auto") != null and HudIcons.icon("cut_bait").get_width() == 9 and HudIcons.icon("rakuja_gel").get_width() == 9, "the Pocket's icons")
+	_check(NoticeChips.GLYPHS.has("A"), "the badge's A")
 
 
 func _add(bag: Backpack, item: String) -> void:

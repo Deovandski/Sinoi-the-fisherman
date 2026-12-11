@@ -797,6 +797,11 @@ msgstr "แบกนาซู"
 msgid "Bahyum"
 msgstr "บาฮยุม"
 
+#, c-format
+msgid "Bait on the hook: %d bite left."
+msgid_plural "Bait on the hook: %d bites left."
+msgstr[0] "เหยื่อบนตะขอ: เหลืออีก %d ครั้ง"
+
 #. data/road_events.json: aldemeri_bandits.text (an event on the road; kid friendly, plain words)
 msgid "Bandits climb out of the Aldemeri ruins. They want Sinoi's tackle."
 msgstr "โจรปีนออกมาจากซากปรักหักพังของอัลเดเมรี พวกมันอยากได้อุปกรณ์ตกปลาของซีนอย"
@@ -4333,6 +4338,9 @@ msgstr "ฝนไหลผ่านไปเลย ซีนอยตื่น�
 msgid "Rakuja Gel"
 msgstr "เจลราคูจา"
 
+msgid "Rakuja gel on the reel."
+msgstr "เจลราคูจาบนรอก"
+
 msgid "Rakuja gel on the reel: snow doesn't make fights harder until this fishing trip ends."
 msgstr "เจลราคูจาบนรอก: หิมะไม่ทำให้การสู้ยากขึ้นจนกว่าทริปตกปลานี้จะจบ"
 
@@ -6262,6 +6270,15 @@ msgstr "ปลดล็อก %s"
 
 msgid "Up through the ice!"
 msgstr "ขึ้นทะลุน้ำแข็ง!"
+
+msgid "Used by himself"
+msgstr "เขาใช้เอง"
+
+msgid "Used by himself on a trip when it snows: snow doesn't make fights harder until the trip ends."
+msgstr "เขาใช้เองระหว่างทริปเมื่อหิมะตก: หิมะไม่ทำให้การสู้ยากขึ้นจนกว่าทริปจะจบ"
+
+msgid "Used by himself on a trip, whenever no bait is on the hook: the next 3 bites come sooner."
+msgstr "เขาใช้เองระหว่างทริปเมื่อไม่มีเหยื่อบนตะขอ: อีก 3 ครั้งถัดไปที่ปลากินเหยื่อจะมาเร็วขึ้น"
 
 #. data/achievements.json: wanderer.about
 msgid "Visit 5 places."
