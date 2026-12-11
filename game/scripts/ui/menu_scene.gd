@@ -1,7 +1,8 @@
 class_name MenuScene
 extends Control
 ## The main menu's backdrop (issue #208): Sinoi asleep in his boat at sunset,
-## laid bottom-centred at 1x (assets/placeholder/menu/menu_sunset, tag
+## laid bottom-centred at 1x, its sky and sea carried on to the sides of a
+## wider screen (#526) (assets/placeholder/menu/menu_sunset, tag
 ## "sleep"), with the sky's top colour above it on tall screens and a Zzz
 ## drawn at the sheet's "zzz" slice, so it needs no translation.
 ##
@@ -9,6 +10,10 @@ extends Control
 
 const SHEET := "res://assets/placeholder/menu/menu_sunset"
 const TOP := Color("262b44")        # the sky's top row, for screens taller than the art
+## A screen wider than the art (issue #526) gets the sky and sea carried on
+## to both sides: strips this wide from the art's own edges, each one flipped,
+## so every seam meets its mirror image and the bands run on unbroken.
+const EDGE := 32.0
 
 var _sheet: Sheet
 var _t := 0.0
@@ -40,6 +45,7 @@ func _draw() -> void:
 	var at := origin()
 	var frame := _sheet.frame_at("sleep", _t)
 	_sheet.draw(self, frame, at)
+	_draw_sides(frame, at)
 	# His snore: three z's rising from his mouth and fading, one after another.
 	var mouth := _sheet.slice("zzz", frame)
 	if mouth.x < 0.0:
@@ -52,3 +58,39 @@ func _draw() -> void:
 		var c := Color(1, 1, 1, 1.0 - p)
 		draw_string_outline(font, pos.round(), "z", HORIZONTAL_ALIGNMENT_LEFT, -1, size_px, 2, Color(0.1, 0.08, 0.15, 1.0 - p))
 		draw_string(font, pos.round(), "z", HORIZONTAL_ALIGNMENT_LEFT, -1, size_px, c)
+
+
+## The sides beyond the art: its left and right edge strips, repeated outward,
+## every other one flipped, so the sunset and the sea carry on to the edges.
+func _draw_sides(frame: int, at: Vector2) -> void:
+	if at.x <= 0.0:
+		return
+	var src: Rect2 = _sheet.frames[frame]
+	var w := minf(EDGE, src.size.x / 2.0)
+	var h := src.size.y
+	var left_strip := Rect2(src.position, Vector2(w, h))
+	var right_strip := Rect2(src.position + Vector2(src.size.x - w, 0.0), Vector2(w, h))
+	var k := 0
+	var x := at.x
+	while x > 0.0:
+		# Flipped first: the strip next to the art mirrors the art's own edge.
+		var flipped := k % 2 == 0
+		_strip(left_strip, Rect2(x - w, at.y, w, h), flipped)
+		x -= w
+		k += 1
+	k = 0
+	x = at.x + src.size.x
+	while x < size.x:
+		_strip(right_strip, Rect2(x, at.y, w, h), k % 2 == 0)
+		x += w
+		k += 1
+
+
+func _strip(source: Rect2, dest: Rect2, flipped: bool) -> void:
+	if not flipped:
+		draw_texture_rect_region(_sheet.texture, dest, source)
+		return
+	# Mirrored: draw it at the origin through a transform that flips x.
+	draw_set_transform(Vector2(dest.end.x, dest.position.y), 0.0, Vector2(-1.0, 1.0))
+	draw_texture_rect_region(_sheet.texture, Rect2(Vector2.ZERO, dest.size), source)
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
