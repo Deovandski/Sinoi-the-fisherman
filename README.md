@@ -12,7 +12,7 @@ An active, touch-first pixel-art fishing game set in the world of the [#HusbandO
 - **The fight box.** Fish are fought on a small trackpad-like box: follow the fish and its wake, tap on cue, shake, spin to reel, and later use two fingers (index and middle). The finger rests just under the box and plays a little above itself (a 40 px gap), so it never hides the fish. Inspired by Stardew Valley's fishing and by rhythm games such as osu!.
 - **Bait and tackle.** Like Stardew Valley, the right bait decides what bites and the right tackle is how you beat the hardest fish. Timing-forgiveness settings exist for accessibility, not as the way to win.
 - **The world of Vraki.** Regions, fish and hazards from canon lore: the docks of Sanbi, the man-eating Fihi of Lukewarm Lake, the Ptaina of the deep and the legendary True Sanbi King. Lore summaries live in the [Vraki West March Campaign](https://github.com/Deovandski/Vraki-West-March-Campaign-D-D).
-- **One Godot project, two builds.** Godot 4.7 exports both the Android app and the browser version on the website.
+- **One Godot project, every build.** Godot 4.7 exports the Android app and the browser version on the website. The iPhone app and a Steam release for the Steam Deck will come from the same project (#518); a Linux debug build for testing on a Deck is already made ([docs/STEAM-DECK.md](docs/STEAM-DECK.md)).
 
 ## What's in this build
 
@@ -43,7 +43,7 @@ docs/
   SAVE_FORMAT.md      the JSON save format
 tools/                web_postexport.py: finishes the PWA export (manifest, network-first offline worker);
                       check_fresh_deploy.py: fake-deploy test; sync_site.py: shared site pieces from one source
-.github/workflows/    web build + Pages deploy, Android debug APK
+.github/workflows/    web build + Pages deploy, Android debug APK, Steam Deck (Linux) debug build
 ```
 
 ## Build and run
@@ -54,6 +54,7 @@ You need [Godot 4.7](https://godotengine.org) (standard build, not .NET).
 - **Test:** `godot --headless --path game -s res://tests/test_save_manager.gd`
 - **Web build:** `mkdir -p site/play && godot --headless --path game --export-release "Web" ../site/play/index.html && python3 tools/web_postexport.py site/play`, then serve `site/` with any static server.
 - **Android:** see [docs/BUILDING.md](docs/BUILDING.md) for the Android SDK, JDK 17 and signing setup. Every push to `main` also builds a debug APK (Actions tab > *Android debug build* > Artifacts).
+- **Steam Deck:** play the web version in Chrome, or copy the Linux debug build onto the Deck (Actions > *Steam Deck debug build* > Artifacts). Steps in [docs/STEAM-DECK.md](docs/STEAM-DECK.md).
 
 ### Google Search Console file
 

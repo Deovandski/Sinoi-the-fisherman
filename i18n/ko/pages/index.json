@@ -11,6 +11,10 @@
   "en": "Fish the docks of Sanbi, the man-eating Fihi of Lukewarm Lake and the deep waters of the True Sanbi King, using the canon lore of the #HusbandOutWorld series.",
   "t": "산비의 부두, 루크웜 호수의 식인 피히, 진정한 산비 왕의 깊은 물에서 낚시하세요. #HusbandOutWorld 시리즈의 공식 설정을 따릅니다."
  },
+ "098c534ff8dc": {
+  "en": "Get the app: it opens full screen, works offline, and is the closest you can get today to the Android and iPhone apps and the Steam release to come.",
+  "t": "앱을 설치하세요. 전체 화면으로 열리고 오프라인에서도 되며, 앞으로 나올 Android·iPhone 앱과 Steam 출시판에 지금 가장 가까운 방법이에요."
+ },
  "0b652a901eca": {
   "en": "Open <a href=\"~/play/\">the game</a>, tap <em>Share</em> → <em>Add to Home Screen</em>.",
   "t": "<a href=\"~/play/\">게임</a>을 열고 <em>공유</em> → <em>홈 화면에 추가</em>를 누르세요."
@@ -66,10 +70,6 @@
  "518951cdb3c6": {
   "en": "iPhone and iPad (Safari)",
   "t": "iPhone과 iPad(Safari)"
- },
- "56761f7c2900": {
-  "en": "Android first, web too",
-  "t": "Android 먼저, 웹도 함께"
  },
  "573d93cab859": {
   "en": "Previous picture",
@@ -167,10 +167,6 @@
   "en": "Inspired by Stardew Valley's tackle system: the right bait decides what bites, and the right tackle is how you beat the hardest fish.",
   "t": "Stardew Valley의 채비 시스템에서 영감을 받았습니다. 알맞은 미끼가 무엇이 물지 정하고, 알맞은 채비가 가장 어려운 물고기를 이기는 방법입니다."
  },
- "99d9aeaaa2e1": {
-  "en": "Get the app: it opens full screen, works offline, and is the closest you can get today to the Android and iPhone apps to come.",
-  "t": "앱을 설치하세요: 전체 화면으로 열리고, 오프라인에서도 되고, 앞으로 나올 Android와 iPhone 앱에 지금 가장 가까워요."
- },
  "9b658048306c": {
   "en": "Brought to you by Deovandski, author of the #HusbandOutWorld series and CEO/Founder of Wizard Deo Solutions. Have fun! If you want to support me, buy the eBooks on Amazon, or host a West March D&amp;D campaign using the World Lore.",
   "t": "#HusbandOutWorld 시리즈의 작가이자 Wizard Deo Solutions의 CEO/창업자인 Deovandski가 선보입니다. 즐겁게 플레이하세요! 응원하고 싶다면 Amazon에서 전자책을 사거나, 세계관을 활용해 웨스트 마치 D&amp;D 캠페인을 열어 주세요."
@@ -179,9 +175,17 @@
   "en": "The soundtrack",
   "t": "사운드트랙"
  },
+ "9d55dc3e1f47": {
+  "en": "Android, iPhone and Steam",
+  "t": "Android, iPhone, Steam"
+ },
  "9d914bfcf1c5": {
   "en": "Building",
   "t": "빌드"
+ },
+ "a2b962605769": {
+  "en": "One Godot project builds the Android app and the browser version you can play on this site. The iPhone app and a Steam release, made for the Steam Deck, will come from the same project.",
+  "t": "하나의 Godot 프로젝트로 Android 앱과 이 사이트에서 하는 브라우저 버전을 만들어요. iPhone 앱과 Steam Deck을 위한 Steam 출시판도 같은 프로젝트에서 나와요."
  },
  "a2d8fe8c39e5": {
   "en": "The fight box",
@@ -235,6 +239,10 @@
   "en": "The journal: every fish caught, with its biggest catch, where it lives and a line of lore",
   "t": "일지: 잡은 모든 물고기, 가장 큰 한 마리, 사는 곳, 그리고 한 줄의 설정"
  },
+ "cd1073be4788": {
+  "en": "Steam Deck (for now)",
+  "t": "Steam Deck (당분간)"
+ },
  "d0a5b5b7f67e": {
   "en": "Listen on Suno",
   "t": "Suno에서 듣기"
@@ -259,6 +267,10 @@
   "en": "The world map",
   "t": "세계 지도"
  },
+ "ed2ebc5a377c": {
+  "en": "Until the Steam release, add Chrome from the <em>Non-Steam</em> tab of your Library, point it at <a href=\"~/play/\">the game</a> and play with the touchscreen. <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/docs/STEAM-DECK.md\">Step by step</a>.",
+  "t": "Steam 출시 전까지는 라이브러리의 <em>Non-Steam</em> 탭에서 Chrome을 추가하고 <a href=\"~/play/\">게임</a>을 연 뒤 터치스크린으로 플레이하세요. <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/docs/STEAM-DECK.md\">단계별 안내</a>."
+ },
  "eed4a8f4dcde": {
   "en": "World Lore summaries.",
   "t": "세계관 요약."
@@ -266,10 +278,6 @@
  "efb30f79d2ea": {
   "en": "Bait and tackle",
   "t": "미끼와 채비"
- },
- "f02ec6791a29": {
-  "en": "One Godot project builds both the Android app and the browser version you can play on this site.",
-  "t": "하나의 Godot 프로젝트로 Android 앱과 이 사이트에서 플레이할 수 있는 브라우저 버전을 모두 빌드합니다."
  },
  "f5226c60e011": {
   "en": "An active, touch-first pixel-art fishing game set in the world of the #HusbandOutWorld series. Fight every fish with taps, slides, spins and two-finger moves. Free, no ads, no in-app purchases, and open source.",

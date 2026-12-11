@@ -315,6 +315,10 @@
   "en": "every page and its translations",
   "t": "cada página y sus traducciones"
  },
+ "707254d78f9b": {
+  "en": "The Android app has its own workflow: a debug APK for test phones on every change to the game, signed with a throwaway key made on the spot. No keystore, password or other secret is ever in the repository, and release builds are never made in CI. The same workflow draws the achievements' medals for Google Play and Game Center, with Play's import file in every language, and keeps them next to the APK (issue #517). A third workflow builds the game for Linux, to test on a Steam Deck before the Steam release (issue #522).",
+  "t": "La app de Android tiene su propio flujo de trabajo: un APK de depuración para los móviles de prueba con cada cambio del juego, firmado con una clave desechable creada en el momento. Ningún almacén de claves, contraseña ni otro secreto está nunca en el repositorio, y las versiones de publicación nunca se compilan en la CI. El mismo workflow dibuja las medallas de los logros para Google Play y Game Center, con el archivo de importación de Play en todos los idiomas, y las guarda junto al APK (issue #517). Un tercer workflow genera el juego para Linux, para probarlo en Steam Deck antes del lanzamiento en Steam (issue #522)."
+ },
  "70c183d76cb7": {
   "en": "pearls, catches, journal, settings",
   "t": "Pearls, capturas, diario, ajustes"
@@ -702,10 +706,6 @@
  "db8567d82cd9": {
   "en": "ScreenFitter",
   "t": "ScreenFitter"
- },
- "dc45a588b273": {
-  "en": "The Android app has its own workflow: a debug APK for test phones on every change to the game, signed with a throwaway key made on the spot. No keystore, password or other secret is ever in the repository, and release builds are never made in CI. The same workflow draws the achievements' medals for Google Play and Game Center, with Play's import file in every language, and keeps them next to the APK (issue #517).",
-  "t": "La app de Android tiene su propio flujo de trabajo: un APK de depuración para los móviles de prueba con cada cambio del juego, firmado con una clave desechable creada en el momento. Ningún almacén de claves, contraseña ni otro secreto está nunca en el repositorio, y las versiones de publicación nunca se compilan en la CI. El mismo workflow dibuja las medallas de los logros para Google Play y Game Center, con el archivo de importación de Play en todos los idiomas, y las guarda junto al APK (issue #517)."
  },
  "dc794a3ae45d": {
   "en": "Where a fish comes from",

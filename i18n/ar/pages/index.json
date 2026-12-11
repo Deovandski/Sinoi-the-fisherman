@@ -11,6 +11,10 @@
   "en": "Fish the docks of Sanbi, the man-eating Fihi of Lukewarm Lake and the deep waters of the True Sanbi King, using the canon lore of the #HusbandOutWorld series.",
   "t": "اصطد في أرصفة سانبي، وفي بحيرة لوكوورم حيث أسماك فيهي آكلة البشر، وفي المياه العميقة لملك سانبي الحقيقي، وفق الحكاية الرسمية لسلسلة #HusbandOutWorld."
  },
+ "098c534ff8dc": {
+  "en": "Get the app: it opens full screen, works offline, and is the closest you can get today to the Android and iPhone apps and the Steam release to come.",
+  "t": "احصل على التطبيق: يفتح بملء الشاشة، ويعمل دون اتصال، وهو أقرب ما يمكنك تجربته اليوم إلى تطبيقَي Android وiPhone وإصدار Steam القادمة."
+ },
  "0b652a901eca": {
   "en": "Open <a href=\"~/play/\">the game</a>, tap <em>Share</em> → <em>Add to Home Screen</em>.",
   "t": "افتح <a href=\"~/play/\">اللعبة</a>، ثم اضغط <em>مشاركة</em> ← <em>إضافة إلى الشاشة الرئيسية</em>."
@@ -66,10 +70,6 @@
  "518951cdb3c6": {
   "en": "iPhone and iPad (Safari)",
   "t": "iPhone وiPad (Safari)"
- },
- "56761f7c2900": {
-  "en": "Android first, web too",
-  "t": "Android أولًا، والويب أيضًا"
  },
  "573d93cab859": {
   "en": "Previous picture",
@@ -167,10 +167,6 @@
   "en": "Inspired by Stardew Valley's tackle system: the right bait decides what bites, and the right tackle is how you beat the hardest fish.",
   "t": "مستوحاة من نظام العُدّة في Stardew Valley: الطُّعم المناسب يحدّد ما الذي يعلق، والعُدّة المناسبة هي سبيلك إلى هزيمة أصعب الأسماك."
  },
- "99d9aeaaa2e1": {
-  "en": "Get the app: it opens full screen, works offline, and is the closest you can get today to the Android and iPhone apps to come.",
-  "t": "ثبّت التطبيق: يفتح بملء الشاشة، ويعمل دون اتصال، وهو أقرب ما يمكنك الوصول إليه اليوم من تطبيقَي Android وiPhone القادمين."
- },
  "9b658048306c": {
   "en": "Brought to you by Deovandski, author of the #HusbandOutWorld series and CEO/Founder of Wizard Deo Solutions. Have fun! If you want to support me, buy the eBooks on Amazon, or host a West March D&amp;D campaign using the World Lore.",
   "t": "يقدّمها لكم Deovandski، مؤلف سلسلة #HusbandOutWorld والرئيس التنفيذي ومؤسس Wizard Deo Solutions. استمتعوا! وإن أردتم دعمي، فاشتروا الكتب الإلكترونية على Amazon، أو أديروا حملة D&amp;D بأسلوب ويست مارش باستخدام عالم القصة."
@@ -179,9 +175,17 @@
   "en": "The soundtrack",
   "t": "الموسيقى التصويرية"
  },
+ "9d55dc3e1f47": {
+  "en": "Android, iPhone and Steam",
+  "t": "Android وiPhone وSteam"
+ },
  "9d914bfcf1c5": {
   "en": "Building",
   "t": "البناء"
+ },
+ "a2b962605769": {
+  "en": "One Godot project builds the Android app and the browser version you can play on this site. The iPhone app and a Steam release, made for the Steam Deck, will come from the same project.",
+  "t": "مشروع Godot واحد يبني تطبيق Android ونسخة المتصفح التي تلعبها على هذا الموقع. وسيأتي تطبيق iPhone وإصدار Steam المصنوع لجهاز Steam Deck من المشروع نفسه."
  },
  "a2d8fe8c39e5": {
   "en": "The fight box",
@@ -235,6 +239,10 @@
   "en": "The journal: every fish caught, with its biggest catch, where it lives and a line of lore",
   "t": "اليوميات: كل سمكة اصطيدت، مع أكبر صيدة منها، وأين تعيش، وسطر من القصة"
  },
+ "cd1073be4788": {
+  "en": "Steam Deck (for now)",
+  "t": "Steam Deck (حاليًا)"
+ },
  "d0a5b5b7f67e": {
   "en": "Listen on Suno",
   "t": "استمع على Suno"
@@ -259,6 +267,10 @@
   "en": "The world map",
   "t": "خريطة العالم"
  },
+ "ed2ebc5a377c": {
+  "en": "Until the Steam release, add Chrome from the <em>Non-Steam</em> tab of your Library, point it at <a href=\"~/play/\">the game</a> and play with the touchscreen. <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/docs/STEAM-DECK.md\">Step by step</a>.",
+  "t": "إلى أن يصدر على Steam، أضف Chrome من تبويب <em>Non-Steam</em> في مكتبتك، ووجّهه إلى <a href=\"~/play/\">اللعبة</a>، والعب بشاشة اللمس. <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/docs/STEAM-DECK.md\">الخطوات بالتفصيل</a>."
+ },
  "eed4a8f4dcde": {
   "en": "World Lore summaries.",
   "t": "ملخصات عالم القصة."
@@ -266,10 +278,6 @@
  "efb30f79d2ea": {
   "en": "Bait and tackle",
   "t": "الطُّعم والعُدّة"
- },
- "f02ec6791a29": {
-  "en": "One Godot project builds both the Android app and the browser version you can play on this site.",
-  "t": "مشروع Godot واحد يبني تطبيق Android ونسخة المتصفح التي يمكنك لعبها على هذا الموقع."
  },
  "f5226c60e011": {
   "en": "An active, touch-first pixel-art fishing game set in the world of the #HusbandOutWorld series. Fight every fish with taps, slides, spins and two-finger moves. Free, no ads, no in-app purchases, and open source.",

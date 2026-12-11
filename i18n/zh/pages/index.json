@@ -11,6 +11,10 @@
   "en": "Fish the docks of Sanbi, the man-eating Fihi of Lukewarm Lake and the deep waters of the True Sanbi King, using the canon lore of the #HusbandOutWorld series.",
   "t": "在桑比的码头、卢克沃姆湖吃人的菲希，以及真桑比王的深水中垂钓，一切都基于 #HusbandOutWorld 系列的正史设定。"
  },
+ "098c534ff8dc": {
+  "en": "Get the app: it opens full screen, works offline, and is the closest you can get today to the Android and iPhone apps and the Steam release to come.",
+  "t": "获取应用：全屏打开，离线可玩，是你今天能体验到的、最接近即将推出的 Android 和 iPhone 应用以及 Steam 版的方式。"
+ },
  "0b652a901eca": {
   "en": "Open <a href=\"~/play/\">the game</a>, tap <em>Share</em> → <em>Add to Home Screen</em>.",
   "t": "打开<a href=\"~/play/\">游戏</a>，点按<em>共享</em> → <em>添加到主屏幕</em>。"
@@ -66,10 +70,6 @@
  "518951cdb3c6": {
   "en": "iPhone and iPad (Safari)",
   "t": "iPhone 和 iPad（Safari）"
- },
- "56761f7c2900": {
-  "en": "Android first, web too",
-  "t": "Android 优先，也有网页版"
  },
  "573d93cab859": {
   "en": "Previous picture",
@@ -167,10 +167,6 @@
   "en": "Inspired by Stardew Valley's tackle system: the right bait decides what bites, and the right tackle is how you beat the hardest fish.",
   "t": "灵感来自 Stardew Valley 的钓具系统：合适的鱼饵决定什么鱼会上钩，合适的钓具才能战胜最难缠的鱼。"
  },
- "99d9aeaaa2e1": {
-  "en": "Get the app: it opens full screen, works offline, and is the closest you can get today to the Android and iPhone apps to come.",
-  "t": "安装应用：全屏打开，离线也能玩，是目前最接近即将推出的 Android 和 iPhone 应用的体验。"
- },
  "9b658048306c": {
   "en": "Brought to you by Deovandski, author of the #HusbandOutWorld series and CEO/Founder of Wizard Deo Solutions. Have fun! If you want to support me, buy the eBooks on Amazon, or host a West March D&amp;D campaign using the World Lore.",
   "t": "由 Deovandski 为你呈现，他是 #HusbandOutWorld 系列的作者，也是 Wizard Deo Solutions 的 CEO 兼创始人。玩得开心！如果你想支持我，请在 Amazon 购买电子书，或者使用世界观主持一场韦斯特马奇式的 D&amp;D 战役。"
@@ -179,9 +175,17 @@
   "en": "The soundtrack",
   "t": "原声音乐"
  },
+ "9d55dc3e1f47": {
+  "en": "Android, iPhone and Steam",
+  "t": "Android、iPhone 和 Steam"
+ },
  "9d914bfcf1c5": {
   "en": "Building",
   "t": "构建"
+ },
+ "a2b962605769": {
+  "en": "One Godot project builds the Android app and the browser version you can play on this site. The iPhone app and a Steam release, made for the Steam Deck, will come from the same project.",
+  "t": "一个 Godot 项目同时构建 Android 应用和你能在本站玩的浏览器版。iPhone 应用和为 Steam Deck 打造的 Steam 版也将出自同一个项目。"
  },
  "a2d8fe8c39e5": {
   "en": "The fight box",
@@ -235,6 +239,10 @@
   "en": "The journal: every fish caught, with its biggest catch, where it lives and a line of lore",
   "t": "日志：钓到的每一种鱼，包括最大的一条、它住在哪里和一行传说"
  },
+ "cd1073be4788": {
+  "en": "Steam Deck (for now)",
+  "t": "Steam Deck（暂时）"
+ },
  "d0a5b5b7f67e": {
   "en": "Listen on Suno",
   "t": "在 Suno 上收听"
@@ -259,6 +267,10 @@
   "en": "The world map",
   "t": "世界地图"
  },
+ "ed2ebc5a377c": {
+  "en": "Until the Steam release, add Chrome from the <em>Non-Steam</em> tab of your Library, point it at <a href=\"~/play/\">the game</a> and play with the touchscreen. <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/docs/STEAM-DECK.md\">Step by step</a>.",
+  "t": "在 Steam 版推出前，从库的 <em>Non-Steam</em> 标签页添加 Chrome，让它打开 <a href=\"~/play/\">游戏</a>，用触摸屏来玩。<a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/docs/STEAM-DECK.md\">详细步骤</a>。"
+ },
  "eed4a8f4dcde": {
   "en": "World Lore summaries.",
   "t": "世界观摘要。"
@@ -266,10 +278,6 @@
  "efb30f79d2ea": {
   "en": "Bait and tackle",
   "t": "鱼饵和钓具"
- },
- "f02ec6791a29": {
-  "en": "One Godot project builds both the Android app and the browser version you can play on this site.",
-  "t": "同一个 Godot 项目同时构建 Android 应用和可在本站游玩的浏览器版本。"
  },
  "f5226c60e011": {
   "en": "An active, touch-first pixel-art fishing game set in the world of the #HusbandOutWorld series. Fight every fish with taps, slides, spins and two-finger moves. Free, no ads, no in-app purchases, and open source.",

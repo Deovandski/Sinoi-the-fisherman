@@ -1,0 +1,67 @@
+name: Steam Deck debug build
+
+# Builds the game for Linux (x86_64, what the Steam Deck runs) and uploads it as a
+# workflow artifact, to copy onto a Deck for testing (issue #522, docs/STEAM-DECK.md).
+# Made with the official templates from the pinned Godot download (tools/godot.sha512):
+# self-built or dev templates can fail on the Deck, and the pack is never encrypted.
+# This is not a Steam release: nothing here talks to Steam.
+on:
+  push:
+    branches: [main]
+    paths: ["game/**", "tools/get_godot.py", "tools/godot.sha512", ".github/workflows/**"]
+  pull_request:
+    paths: ["game/**", "tools/get_godot.py", "tools/godot.sha512", ".github/workflows/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0   # tools/version.py counts the merges since MAJOR.MINOR changed
+
+      - name: Every GitHub Action is pinned to a commit
+        run: python3 tools/pin_actions.py --check
+
+      # Same cache rule as the other builds: a new Godot version is a new cache, and only a
+      # download that matches its checksum is ever installed (or cached).
+      - name: Cache Godot and Linux templates
+        id: godot-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/godot
+            ~/.local/share/godot/export_templates
+          key: godot-${{ hashFiles('tools/godot.sha512') }}-linux-v1
+
+      - name: Download Godot and Linux templates, checked against tools/godot.sha512
+        if: steps.godot-cache.outputs.cache-hit != 'true'
+        run: python3 tools/get_godot.py --templates linux
+
+      - name: Import project
+        run: ~/godot/godot --headless --path game --import
+
+      - name: Stamp the version (MAJOR.MINOR + merges since; issue #97)
+        run: |
+          python3 tools/version.py --check
+          python3 tools/version.py --stamp
+
+      - name: Export the Linux debug build
+        run: |
+          mkdir -p build/linux
+          ~/godot/godot --headless --path game --export-debug "Linux" ../build/linux/sinoi-the-fisherman.x86_64
+          test -x build/linux/sinoi-the-fisherman.x86_64
+          ls -la build/linux
+
+      - name: It starts
+        run: timeout 60 build/linux/sinoi-the-fisherman.x86_64 --headless --quit-after 120
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sinoi-the-fisherman-steam-deck-debug
+          path: build/linux/sinoi-the-fisherman.x86_64
+          retention-days: 30

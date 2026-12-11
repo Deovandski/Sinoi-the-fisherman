@@ -315,6 +315,10 @@
   "en": "every page and its translations",
   "t": "setiap halaman dan terjemahannya"
  },
+ "707254d78f9b": {
+  "en": "The Android app has its own workflow: a debug APK for test phones on every change to the game, signed with a throwaway key made on the spot. No keystore, password or other secret is ever in the repository, and release builds are never made in CI. The same workflow draws the achievements' medals for Google Play and Game Center, with Play's import file in every language, and keeps them next to the APK (issue #517). A third workflow builds the game for Linux, to test on a Steam Deck before the Steam release (issue #522).",
+  "t": "Aplikasi Android ada aliran kerjanya sendiri: APK nyahpepijat untuk telefon ujian pada setiap perubahan permainan, ditandatangani dengan kunci pakai buang yang dibuat di situ juga. Tiada stor kunci, kata laluan atau rahsia lain pernah berada dalam repositori, dan binaan keluaran tidak pernah dibuat dalam CI. Workflow yang sama melukis pingat pencapaian untuk Google Play dan Game Center, bersama fail import Play dalam setiap bahasa, dan menyimpannya di sebelah APK (issue #517). Workflow ketiga membina permainan untuk Linux, untuk diuji pada Steam Deck sebelum keluaran Steam (issue #522)."
+ },
  "70c183d76cb7": {
   "en": "pearls, catches, journal, settings",
   "t": "pearl, tangkapan, jurnal, tetapan"
@@ -702,10 +706,6 @@
  "db8567d82cd9": {
   "en": "ScreenFitter",
   "t": "ScreenFitter"
- },
- "dc45a588b273": {
-  "en": "The Android app has its own workflow: a debug APK for test phones on every change to the game, signed with a throwaway key made on the spot. No keystore, password or other secret is ever in the repository, and release builds are never made in CI. The same workflow draws the achievements' medals for Google Play and Game Center, with Play's import file in every language, and keeps them next to the APK (issue #517).",
-  "t": "Aplikasi Android ada aliran kerjanya sendiri: APK nyahpepijat untuk telefon ujian pada setiap perubahan permainan, ditandatangani dengan kunci pakai buang yang dibuat di situ juga. Tiada stor kunci, kata laluan atau rahsia lain pernah berada dalam repositori, dan binaan keluaran tidak pernah dibuat dalam CI. Workflow yang sama melukis pingat pencapaian untuk Google Play dan Game Center, bersama fail import Play dalam setiap bahasa, dan menyimpannya di sebelah APK (issue #517)."
  },
  "dc794a3ae45d": {
   "en": "Where a fish comes from",
