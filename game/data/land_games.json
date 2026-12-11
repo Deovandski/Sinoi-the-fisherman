@@ -10,6 +10,7 @@
 		"A road event's choice can set its own 'hero' ('boat' for the sea fog).",
 		"Debug › Land games plays them as the road does.",
 		"Grill the Fish (issue #430; Deovandski: 'When travelling we give sinoi the option to grill a fish on a campfire and Sinoi had to play a minigame of rolling the fish in the fire. Sinoi can use small or medium fish for it. We will play the same animation regardless of the fish.'): at a fire on the road he turns a fish on a spit, on Reel Spin's code: steady turning cooks it, too slow and it burns, a flare-up (the engine's run) wants easing off, dying coals (its crank) want fast turns. What a grilled fish gives is inns.json road › grill.",
+		"Ride the Swell (issue #403; Deovandski picked A, 2026-12-11): its own 25 s clock, so a middling player wins most rides and a beginner still loses (it's a gamble against a safe choice: the Ptaina's 'Take the wheel!', the smugglers' 'Row away fast!'), and its own copy of Wave Ride's tuning as it was then, so tuning the fish game no longer changes the escape (it had, once: Wave Ride's fill went from 0.08 to 0.16).",
 		"Every number is Claude's first guess: tune them here."
 	],
 	"rules": {"start": 0.35, "time": 20.0, "difficulty": 0.3},
@@ -60,7 +61,18 @@
 			"name": "Ride the Swell",
 			"engine": "wave_ride",
 			"hint": "The boat rides a swell. Hold the bottom box on the way down a wave to dive; let go to fly off the crest. Hold the top box to speed up. Land on the far side's downslope.",
-			"tuning": {}
+			"time": 25,
+			"tuning": {
+				"swell": [14, 18],
+				"gravity": [220, 240],
+				"top": [170, 160],
+				"accel": [90, 70],
+				"landing": [0.45, 0.4],
+				"crawl": [34, 46],
+				"drag": [0.2, 0.3],
+				"fill": [0.16, 0.14],
+				"drain": [0.06, 0.1]
+			}
 		},
 		{
 			"id": "into_the_school",

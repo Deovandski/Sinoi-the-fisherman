@@ -40,6 +40,27 @@ Why *(inferred)*: the road escapes ([#253](https://github.com/Deovandski/Sinoi-t
 
 The names and hints are Claude's first draft *(waiting for Deo)*.
 
+## Ride the Swell's clock ([#403](https://github.com/Deovandski/Sinoi-the-fisherman/issues/403))
+
+Research by Deovandski and Claude. The stress test once had nobody win Ride the Swell in time. Wave Ride's retune (#338, a smooth landing fills 0.16, was 0.08) fixed that for the escape too, because the escape had no tuning of its own. That left a cliff: at the road's difficulty, a middling CPU (skill 5) won 1 ride in 30, and a good one (skill 7) won 27.
+
+Both events offer it as a gamble against a safe choice:
+- **The Ptaina:** "Hold on tight" costs 1 energy; "Take the wheel!" wins 2 XP or loses 2 energy.
+- **The smugglers:** "Pay them" costs 10% of the purse; "Row away fast!" costs nothing on a win and 20% on a loss.
+
+So Claude measured four ways (30 rides each, wins at skill 3 / 5 / 7 / 10):
+
+| | Skill 3 | Skill 5 | Skill 7 | Skill 10 |
+| --- | --- | --- | --- | --- |
+| As it was | 0 | 1 | 27 | 30 (13.3 s) |
+| **A. Its own 25 s clock** (picked) | 0 | 27 | 30 | 30 (13.3 s) |
+| B. Meter starts at 0.50 | 0 | 24 | 28 | 30 (9.0 s) |
+| C. Fill 0.22 a landing | 0 | 24 | 30 | 30 (9.0 s) |
+
+Deo picked **A**, with its own copy of Wave Ride's tuning:
+- **The clock:** a middling player wins most rides, a beginner still loses, and a good player wins in the same time as before.
+- **The tuning:** retuning the fish game no longer changes the escape. `test_land_games.gd` checks both.
+
 ## Craft games, a third family ([#351](https://github.com/Deovandski/Sinoi-the-fisherman/issues/351))
 
 Crafting ([10](10-main-loop.md)) is played the same way: each craft game runs on a fish game's code with its own name, hint and tuning, in `game/data/crafting.json` › `games`, and `LandGameRun` plays it. None runs on a Ready game. `LandGames.entries()` lists them after the land games, so Debug › Land games, the touch-standard test and the CPU stress test cover them too, and `tools/game_status.py` gives them lights.
