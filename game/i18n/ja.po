@@ -308,6 +308,9 @@ msgstr "網に財布が：%s"
 msgid "A quick little striped fish that bites all day and tires fast."
 msgstr "一日中かかって、すぐにへばる、すばしこい縞模様の小魚。"
 
+msgid "A quiet night by the fire. Time to craft something?"
+msgstr "たき火のそばの静かな夜。何か作る？"
+
 #. data/inns.json: amethyst.about
 msgid "A real bed and a hot meal."
 msgstr "ちゃんとしたベッドと温かい食事。"
@@ -687,6 +690,13 @@ msgid "At Freeish, three days before the festival starts there."
 msgstr "フリーイッシュにいて、そこで祭りが始まる三日前。"
 
 #, c-format
+msgid "At home in %s."
+msgstr "%sの家で。"
+
+msgid "At home."
+msgstr "家で。"
+
+#, c-format
 msgid "At most %d frames a second. Uses less battery, looks the same."
 msgstr "1秒あたり最大%dフレーム。バッテリーを節約し、見た目は同じです。"
 
@@ -696,6 +706,9 @@ msgstr "夜"
 #. data/fish.json: nykuma.lore
 msgid "At night a gray horse stands in the shallows of the mountain lakes. Don't touch it. Its mane is sticky."
 msgstr "夜、山の湖の浅瀬に灰色の馬が立っている。触るな。たてがみがねばつく。"
+
+msgid "At the inn."
+msgstr "宿屋で。"
 
 #, c-format
 msgid "At the tavern, Sinoi overhears merchants heading to %s. They have room on their wagon, and they'd take him along for free."
@@ -912,6 +925,19 @@ msgstr "懸賞金受け取り"
 msgid "Bozumola"
 msgstr "ボズモラ"
 
+#. data/crafting.json: braid_the_rope.hint (how to play it)
+msgid "Braid in time: tap the drum as each note reaches the circle, cyan notes on the centre, black notes on the edge, big notes on both at once."
+msgstr "リズムに合わせて編む：音符が円に届いたら太鼓を叩く。水色の音符は中心、黒い音符は縁、大きな音符は両方同時に。"
+
+#. data/crafting.json: braid_the_rope.name (a craft game: how Sinoi makes something)
+msgid "Braid the Rope"
+msgstr "ロープを編め"
+
+#. data/junk.json: junk_braided_rope.name (junk or treasure from the World Lore)
+#. data/crafting.json: braided_rope.name (a recipe: something Sinoi makes out of junk)
+msgid "Braided Rope"
+msgstr "編んだロープ"
+
 msgid "Break"
 msgstr "切れた"
 
@@ -971,6 +997,9 @@ msgstr "たき火のそばで"
 
 msgid "By the fire"
 msgstr "たき火のそばで"
+
+msgid "By the fire."
+msgstr "たき火のそばで。"
 
 msgid "Calendar"
 msgstr "カレンダー"
@@ -1210,6 +1239,16 @@ msgstr "カニ泥棒"
 msgid "*crack*"
 msgstr "*パキッ*"
 
+msgid "Craft"
+msgstr "作る"
+
+#, c-format
+msgid "Craft game: %s"
+msgstr "作るミニゲーム：%s"
+
+msgid "Craft something"
+msgstr "何か作る"
+
 msgid "CRANK IT!"
 msgstr "巻け！"
 
@@ -1268,9 +1307,26 @@ msgstr "好奇心のルアー"
 msgid "Current Crossing"
 msgstr "カレントクロッシング"
 
+#. data/crafting.json: cut_bait.name (a recipe: something Sinoi makes out of junk)
+msgid "Cut Bait"
+msgstr "切ったエサ"
+
+#, c-format
+msgid "Cut bait on the hook: %d more bite comes sooner."
+msgid_plural "Cut bait on the hook: %d more bites come sooner."
+msgstr[0] "針に切ったエサ：あと %d 回のアタリが早く来る。"
+
+#. data/crafting.json: cut_the_bait.name (a craft game: how Sinoi makes something)
+msgid "Cut the Bait"
+msgstr "エサを切れ"
+
 #. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Come here! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "C’mere’!"
 msgstr "こっ’ち’こ’い’！"
+
+#, c-format
+msgid "%d %s (%d held)"
+msgstr "%d %s（手持ち %d）"
 
 #, c-format
 msgid "%d %s for %s"
@@ -1720,6 +1776,9 @@ msgstr "祭りの間、そこの岸にはいつもホワイトラウンディー
 
 msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind; Hurry goes faster."
 msgstr "丸ひとつが道中の一日と一晩：たき火のそば、街道の宿屋、または星空の下。王国どうしを結ぶ本街道は安くて宿屋も多い。道中では良いことも悪いことも起こる。危険察知が前もって知らせてくれる。気が変わったら引き返そう。「急ぐ」で速く進む。"
+
+msgid "Each craft takes an energy bar and a timehunk. A failed craft loses what went into it."
+msgstr "作るたびに体力1本と1タイムハンクを使う。失敗すると、使った材料はなくなる。"
 
 msgid "Each fish that bites uses one bar, caught or not. When it runs out, the trip ends. Sleeping fills it up again."
 msgstr "魚がかかるたびに1本使う。釣れても釣れなくても。なくなると釣りは終わり。眠るとまた満タンになる。"
@@ -2402,6 +2461,14 @@ msgstr "%sを焼く"
 msgid "Grill the Fish"
 msgstr "魚を焼け"
 
+#. data/crafting.json: grind_the_coral.name (a craft game: how Sinoi makes something)
+msgid "Grind the Coral"
+msgstr "サンゴをすりつぶせ"
+
+#. data/crafting.json: grind_the_coral.hint (how to play it)
+msgid "Grind the coral: slide your finger around the mortar the way the arrows go. When it sticks, the rim turns red: ease off. When it gives, grind fast!"
+msgstr "サンゴをすりつぶせ：矢印の向きにすり鉢の周りで指をすべらせる。引っかかると縁が赤くなる：ゆるめる。ほぐれたら、速くすれ！"
+
 #, c-format
 msgid "Grows %d%% a day. All of it is due in %d day."
 msgid_plural "Grows %d%% a day. All of it is due in %d days."
@@ -2787,6 +2854,10 @@ msgstr "しっかりつかまる"
 msgid "Hold to pay out line, let go to cast. Land the lure inside the ripple: the middle is best."
 msgstr "押さえて糸を出し、離して投げる。ルアーを波紋の中に落とそう：真ん中がいちばん。"
 
+#. data/crafting.json: squeeze_the_vine.hint (how to play it)
+msgid "Hold to squeeze the vine, let go before the gel spurts out. Land the drop inside the ripple: the middle is best."
+msgstr "長押しでつるをしぼり、ジェルが飛び出す前に離す。しずくを波紋の中に落とす：真ん中が一番。"
+
 #. data/backpack.json: bags.woven.about
 msgid "Holds 4 Sanbi next to the rod."
 msgstr "竿の横にサンビが 4 匹入る。"
@@ -2838,6 +2909,10 @@ msgstr "読み込みをキャンセルしました。"
 
 msgid "Import save"
 msgstr "セーブを読み込む"
+
+#, c-format
+msgid "In %s."
+msgstr "%sで。"
 
 #, c-format
 msgid "In Fost Run, about 1 fish in %d is a shiny one."
@@ -3326,6 +3401,12 @@ msgstr "メインメニュー"
 msgid "main road"
 msgstr "本街道"
 
+msgid "Make something out of the junk in the backpack before bed."
+msgstr "寝る前に、バックパックのガラクタで何か作る。"
+
+msgid "Make something out of the junk that comes up on the line: rope, ink, bait, a ring. Each craft takes an energy bar and a timehunk, and a mini-game decides how it comes out."
+msgstr "釣り上げたガラクタで何か作る：ロープ、インク、エサ、指輪。作るたびに体力1本と1タイムハンクを使い、ミニゲームで出来が決まる。"
+
 msgid "< Map"
 msgstr "< 地図"
 
@@ -3433,6 +3514,10 @@ msgstr "外れ"
 
 msgid "Missed the net"
 msgstr "網を外した"
+
+#, c-format
+msgid "Missing: %s."
+msgstr "足りない：%s。"
 
 msgid "Mixed ages"
 msgstr "年齢まちまち"
@@ -3627,6 +3712,9 @@ msgstr "このモードのデモはまだない"
 msgid "No Door Lodge"
 msgstr "ノー・ドア・ロッジ"
 
+msgid "No energy left."
+msgstr "体力がない。"
+
 msgid "No fish caught this month yet"
 msgstr "今月はまだ一匹も釣れていない"
 
@@ -3644,6 +3732,9 @@ msgstr "バッグにゴミはない。"
 
 msgid "No road or sea lane leads there."
 msgstr "道も航路もない。"
+
+msgid "No room for it in the backpack: it's in his hands."
+msgstr "バックパックに空きがない：手に持っている。"
 
 msgid "No room in that tab"
 msgstr "そのタブには空きがない"
@@ -3716,6 +3807,10 @@ msgstr "まだ釣れていない。"
 
 msgid "Not enough money for it yet"
 msgstr "まだお金が足りない"
+
+#, c-format
+msgid "Not known yet: Sinoi has never held %s."
+msgstr "まだ知らない：シノイは%sを手にしたことがない。"
 
 msgid "Not met yet: borrow from him to be able to write to him."
 msgstr "まだ会っていない：借りれば手紙を出せるようになる。"
@@ -3850,6 +3945,9 @@ msgstr "オン"
 #. data/fish.json: bozumola.lore
 msgid "On a calm night a huge, dark, bald head rises next to your boat and stares. If it grabs your hull and gets heavy, start bailing."
 msgstr "静かな夜、巨大な黒い禿げ頭が船の横に浮かんで、じっと見つめてくる。船体をつかんで重くなったら、水をかき出せ。"
+
+msgid "On deck."
+msgstr "甲板で。"
 
 msgid "On foot, he stays two nights here."
 msgstr "徒歩なので、ここで二晩泊まる。"
@@ -4090,6 +4188,7 @@ msgid "Pearl reel"
 msgstr "パールのリール"
 
 #. data/junk.json: junk_pearl_ring.name (junk or treasure from the World Lore)
+#. data/crafting.json: pearl_ring.name (a recipe: something Sinoi makes out of junk)
 msgid "Pearl Ring"
 msgstr "真珠の指輪"
 
@@ -4213,6 +4312,13 @@ msgstr "雨"
 #. data/gear.json: camp_oiled_tent.about
 msgid "Rain runs right off it. Sinoi wakes up dry and rested."
 msgstr "雨がそのまま流れ落ちる。シノイは乾いたまま、よく休んで目覚める。"
+
+#. data/crafting.json: rakuja_gel.name (a recipe: something Sinoi makes out of junk)
+msgid "Rakuja Gel"
+msgstr "ラクジャのジェル"
+
+msgid "Rakuja gel on the reel: snow doesn't make fights harder until this fishing trip ends."
+msgstr "リールにラクジャのジェル：この釣りが終わるまで、雪で戦いが難しくならない。"
 
 #. data/junk.json: junk_rakuja_vine.name (junk or treasure from the World Lore)
 msgid "Rakuja Vine"
@@ -4402,6 +4508,10 @@ msgstr "おなかをなでる"
 #. data/junk.json: junk_rubbery_vine.name (junk or treasure from the World Lore)
 msgid "Rubbery Vine"
 msgstr "ゴムのつる"
+
+#. data/junk.json: junk_braided_rope.lore (a line about it)
+msgid "Rubbery vine braided into rope, the way the vine is used."
+msgstr "ゴムのつるを編んだロープ。つるの使い道どおり。"
 
 msgid "Run"
 msgstr "開始"
@@ -4782,6 +4892,10 @@ msgstr "セラメ"
 msgid "Set sail: %s"
 msgstr "出航：%s"
 
+#. data/crafting.json: set_the_pearl.name (a craft game: how Sinoi makes something)
+msgid "Set the Pearl"
+msgstr "真珠をはめろ"
+
 msgid "Settings"
 msgstr "設定"
 
@@ -4866,6 +4980,9 @@ msgstr[0] "シノイはすぐに一束かんで落ち着いた。スティーン
 msgid "Sinoi chews a bundle of Steen every morning by himself. Without it he gets worse each day: harder fights, bad sleep, then poor prices. It costs more the farther a market is from Sanbi."
 msgstr "シノイは毎朝ひとりでスティーンを1束噛む。ないと日に日に悪くなる：ファイトが難しくなり、眠れなくなり、やがて買い叩かれる。サンビから遠い市場ほど高い。"
 
+msgid "Sinoi cut the bait: the next bites come sooner."
+msgstr "シノイはエサを切った：次のアタリが早く来る。"
+
 #. data/land_games.json: dodge_the_herd.hint (how to play it)
 msgid "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log, down to duck under a branch. Grab the bubbles for a boost."
 msgstr "シノイが駆け抜ける。左右にスワイプしてレーンを変え、上で丸太を跳び、下で枝の下をくぐる。泡を取るとスピードアップ。"
@@ -4909,6 +5026,10 @@ msgid "Sinoi keeps his gear"
 msgstr "シノイは道具を手放さない"
 
 #, c-format
+msgid "Sinoi made a %s (%s)."
+msgstr "できた：%s（%s）。"
+
+#, c-format
 msgid "Sinoi made it to %s."
 msgstr "シノイは%sに着いた。"
 
@@ -4922,6 +5043,9 @@ msgstr "どの旅もシノイはただで乗れ、大きな鞍袋：バックパ
 
 msgid "Sinoi rides the rest of the way with the merchants."
 msgstr "シノイは残りの道のりを商人たちと一緒に行く。"
+
+msgid "Sinoi rubbed the Rakuja gel on the reel: snow won't make fights harder this trip."
+msgstr "シノイはラクジャのジェルをリールにぬった：この旅では雪で戦いが難しくならない。"
 
 #. data/land_games.json: run_for_it.hint (how to play it)
 msgid "Sinoi runs along a winding trail. Hold anywhere to climb, let go to drop: keep him on the trail."
@@ -5156,6 +5280,10 @@ msgstr "驚かせた"
 msgid "Spring"
 msgstr "春"
 
+#. data/crafting.json: squeeze_the_vine.name (a craft game: how Sinoi makes something)
+msgid "Squeeze the Vine"
+msgstr "つるをしぼれ"
+
 msgid "Stable"
 msgstr "厩舎"
 
@@ -5357,6 +5485,10 @@ msgstr "スイートレイクとフリーイッシュ湾"
 msgid "Sweetlake Bottled Water"
 msgstr "スイートレイクのボトルウォーター"
 
+#. data/crafting.json: cut_the_bait.hint (how to play it)
+msgid "Swipe across a strand to cut it. Cut the last one when the swing will drop the scraps into the net."
+msgstr "糸を横切るようにスワイプして切る。揺れで切れ端が網に落ちるときに、最後の1本を切る。"
+
 #. data/fight_modes.json: weed_cut.hint
 msgid "Swipe across a weed strand to cut it. Cut the last one when the swing will drop the fish into the net."
 msgstr "水草をスワイプして切る。揺れで魚が網に落ちるタイミングで最後の1本を切ろう。"
@@ -5397,6 +5529,10 @@ msgstr "先に新しい場所から物を出そう"
 
 msgid "Take things out of the saddlebags first"
 msgstr "先に鞍袋から物を出して"
+
+#, c-format
+msgid "Takes: %s"
+msgstr "材料：%s"
 
 msgid "Tap a place to see the way there."
 msgstr "場所をタップすると、行き方が見られる。"
@@ -5491,6 +5627,10 @@ msgstr "こ’い’つ’ぁ’う’れ’る’"
 msgid "The %s burnt to a crisp."
 msgstr "%sは真っ黒に焦げた。"
 
+#, c-format
+msgid "The %s didn't come out: what went into it is lost."
+msgstr "うまくいかなかった（%s）：使った材料はなくなった。"
+
 #. data/fight_modes.json: harpoon_swing.hint
 msgid "The aim sways over the fish below. Tap to throw when it's over the fish's middle."
 msgstr "照準が下の魚の上で揺れる。魚の真ん中の上に来たらタップして投げよう。"
@@ -5539,6 +5679,10 @@ msgstr "タイトルの下でお辞儀する A Husband Out of This World の登�
 #. data/fish.json: seijau.lore
 msgid "The colder it gets, the better it bites. Salted and dried, it's the food that gets sailors through winter."
 msgstr "寒いほどよく食いつく。塩漬けにして干せば、船乗りが冬を越す食べ物になる。"
+
+#. data/crafting.json: white_ink.what (what it does)
+msgid "The coral ground into white ink, bottled in the vial. Sells for more than the coral."
+msgstr "サンゴをすりつぶした白いインク。小瓶に入っている。サンゴより高く売れる。"
 
 #. data/inns.json: names.Tolerideme.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Corkscrew & Shovel"
@@ -5680,9 +5824,21 @@ msgstr "東の外洋。ニューランドへ向かう。"
 msgid "The open sea south, toward the pole."
 msgstr "南の外海。極へ向かう。"
 
+#. data/crafting.json: pearl_ring.what (what it does)
+msgid "The pearl set in the ring. Sells like a pearl ring, for more than the two apart."
+msgstr "指輪にはめた真珠。真珠の指輪として売れて、別々より高い。"
+
+#. data/crafting.json: set_the_pearl.hint (how to play it)
+msgid "The pearl sways over the ring below. Tap to set it when it's over the ring's middle."
+msgstr "真珠が下の指輪の上で揺れる。指輪の真ん中の上に来たらタップしてはめる。"
+
 #. data/land_games.json: into_the_school.hint (how to play it)
 msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."
 msgstr "群れが船のそばを跳ねていく。なぞって跳ねたのを網ですくい、メーターを満たせば大物が釣れる。トゲのあるのに触れる前に指を離そう。"
+
+#. data/crafting.json: cut_bait.what (what it does)
+msgid "The scraps go on the hook: the next 3 bites come sooner."
+msgstr "切れ端を針に：次の3回のアタリが早く来る。"
 
 #. data/water_map.json: S2.where
 msgid "The sea between Aldemeri's headland and Endlessfog, east of the Sanbi Kingdom."
@@ -5738,6 +5894,10 @@ msgstr "夜の連れ去り、そしてゲームオーバー"
 
 msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
 msgstr "タイムキーパーは半タイムハンクで時を告げる。釣りをしたりアタリを待ったりすると進む：モナロウからは夜で、ハッシュの魚のような手ごわい魚が釣れて、高く売れる。時計をタップすると詳しく見られる。"
+
+#. data/crafting.json: rakuja_gel.what (what it does)
+msgid "The vine's antifreeze gel, rubbed on the reel: snow doesn't make his fights harder until his next fishing trip ends."
+msgstr "つるの不凍ジェルをリールにぬる：次の釣りが終わるまで、雪で彼の戦いが難しくならない。"
 
 #. data/road_events.json: waterfall_queue.text (an event on the road; kid friendly, plain words)
 msgid "The Waterfall elevator has a long line, and Sanbians go first."
@@ -6063,6 +6223,10 @@ msgstr "トゥー・パール・ホステル"
 msgid "Two tabs: room for 8 Sanbi."
 msgstr "タブ2つ：サンビ8匹分。"
 
+#. data/crafting.json: braided_rope.what (what it does)
+msgid "Two vines braided into rope. Sells for more than the vines."
+msgstr "つる2本を編んだロープ。つるより高く売れる。"
+
 #. data/inns.json: names.Gandew.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Two-Handed Bowl Inn"
 msgstr "トゥー・ハンデッド・ボウル・イン"
@@ -6295,6 +6459,15 @@ msgstr "シノイがフォーウェイに借金している間、売ったもの
 msgid "White Coral"
 msgstr "白いサンゴ"
 
+#. data/junk.json: junk_white_ink.lore (a line about it)
+msgid "White coral ground into ink and bottled in an empty nari gel vial."
+msgstr "白いサンゴをすりつぶしたインク。空のナリジェルの小瓶に入っている。"
+
+#. data/junk.json: junk_white_ink.name (junk or treasure from the World Lore)
+#. data/crafting.json: white_ink.name (a recipe: something Sinoi makes out of junk)
+msgid "White Ink"
+msgstr "白いインク"
+
 msgid "White Roundie"
 msgstr "ホワイトラウンディー"
 
@@ -6403,6 +6576,10 @@ msgstr "世界"
 
 msgid "World map"
 msgstr "世界地図"
+
+#, c-format
+msgid "Worth %s"
+msgstr "価値 %s"
 
 #, c-format
 msgid "Worth about %s"

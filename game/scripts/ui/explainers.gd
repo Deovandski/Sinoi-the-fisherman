@@ -71,7 +71,7 @@ static func weather(save: Dictionary) -> Dictionary:
 	return _card(Weather.label(kind), TranslationServer.translate("Today's weather where Sinoi is. It changes which fish bite and how hard they fight. Tap to see more about it."), Weather.icon(kind))
 
 
-## The place pop-up's buttons: "market", "inn", "home", "embassy", "shark", "barter".
+## The place pop-up's buttons: "market", "inn", "home", "embassy", "shark", "barter", "craft".
 static func place(kind: String) -> Dictionary:
 	match kind:
 		"market":
@@ -86,6 +86,8 @@ static func place(kind: String) -> Dictionary:
 			return _card(TranslationServer.translate("Loan shark"), TranslationServer.translate("Borrow money fast. Pay it back on time, or the sharks get dangerous."), HudIcons.icon("shark"))
 		"barter":
 			return _card(TranslationServer.translate("Barter with a Cruro"), TranslationServer.translate("There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."), HudIcons.icon("barter"))
+		"craft":
+			return _card(TranslationServer.translate("Craft"), TranslationServer.translate("Make something out of the junk that comes up on the line: rope, ink, bait, a ring. Each craft takes an energy bar and a timehunk, and a mini-game decides how it comes out."), HudIcons.icon("craft"))
 	return {}
 
 

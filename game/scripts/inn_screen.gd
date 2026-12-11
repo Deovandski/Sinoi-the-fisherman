@@ -87,6 +87,7 @@ func _build() -> void:
 		_box.add_child(row)
 	if not TimeKeeper.is_night(_save):
 		_box.add_child(_rest_card(full))
+	_box.add_child(_craft_card())
 	for id in Inn.options(_save):
 		if id == Inn.HOME:
 			var home := Button.new()
@@ -146,6 +147,32 @@ func _rest_card(full: int) -> PanelContainer:
 	rest.disabled = int(_save.get("pearls", 0)) < TimeKeeper.rest_price()
 	col.add_child(rest)
 	return card
+
+
+## Crafting at the inn, or at home (issue #351; Deovandski: "inn, campfire,
+## home, in a city, or on boat travelling").
+func _craft_card() -> PanelContainer:
+	var card := _card(Color("8b6d9c"))
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 1)
+	card.add_child(col)
+	col.add_child(_label(tr("Craft"), 9, Color("f3e3b3")))
+	col.add_child(_label(tr("Make something out of the junk in the backpack before bed."), 7, Color("c0cbdc")))
+	col.add_child(UiParts.button(tr("Craft"), _craft, 8))
+	return card
+
+
+func _craft() -> void:
+	var home := Inn.at_home(_save)
+	var bench := CraftPanel.open(self, tr("At home.") if home else tr("At the inn."))
+	bench.closed.connect(func(outcome: String):
+		if outcome == "threat" or outcome == "lost":
+			get_tree().change_scene_to_file(Trip.scene_after_sleep(outcome))
+			return
+		for c in _box.get_children():
+			_box.remove_child(c)
+			c.queue_free()
+		_build())
 
 
 func _rest() -> void:

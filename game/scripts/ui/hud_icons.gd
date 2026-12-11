@@ -212,6 +212,22 @@ const SWITCHES := {
 }
 
 const PLACES := {
+	# Crafting (issue #351): a coil of braided rope and a knife on a bench.
+	"craft": [
+		"...........Z.",
+		"..........ZSZ",
+		".........ZSZ.",
+		"..ZZZ...ZSZ..",
+		".ZTbTZ.ZSZ...",
+		"ZbTZTbZSZ....",
+		"ZTZ.ZTZZ.....",
+		"ZbTZTbKZ.....",
+		".ZTbTZ.......",
+		"..ZZZ........",
+		"ZZZZZZZZZZZZZ",
+		"ZbbbbbbbbbbbZ",
+		"ZBZ.......ZBZ",
+	],
 	# The Forway embassy, after the series' art (Deo, 2026-12-03): a dark
 	# brick keep with battlements, iridescent oval windows and a dome, framed
 	# by tall orange, green and blue arches.

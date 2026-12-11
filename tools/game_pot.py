@@ -160,6 +160,13 @@ def collect() -> dict:
     for g in data("land_games.json").get("games", []):   # issue #257
         add(po_escape(g["name"]), None, f"#. data/land_games.json: {g['id']}.name (a land game: Sinoi off the line)")
         add(po_escape(g["hint"]), None, f"#. data/land_games.json: {g['id']}.hint (how to play it)")
+    crafting = data("crafting.json")   # issue #351
+    for r in crafting.get("recipes", []):
+        add(po_escape(r["name"]), None, f"#. data/crafting.json: {r['id']}.name (a recipe: something Sinoi makes out of junk)")
+        add(po_escape(r["what"]), None, f"#. data/crafting.json: {r['id']}.what (what it does)")
+    for g in crafting.get("games", []):
+        add(po_escape(g["name"]), None, f"#. data/crafting.json: {g['id']}.name (a craft game: how Sinoi makes something)")
+        add(po_escape(g["hint"]), None, f"#. data/crafting.json: {g['id']}.hint (how to play it)")
     road = data("road_events.json")   # issue #253
     for e in road.get("events", []):
         for key in ("title", "text"):

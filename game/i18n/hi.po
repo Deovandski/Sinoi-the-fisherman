@@ -309,6 +309,9 @@ msgstr "जाल में एक बटुआ: %s"
 msgid "A quick little striped fish that bites all day and tires fast."
 msgstr "एक फुर्तीली धारीदार छोटी मछली, जो दिनभर फँसती है और जल्दी थक जाती है।"
 
+msgid "A quiet night by the fire. Time to craft something?"
+msgstr "अलाव के पास एक शांत रात। कुछ बनाने का समय?"
+
 #. data/inns.json: amethyst.about
 msgid "A real bed and a hot meal."
 msgstr "असली बिस्तर और गरम खाना।"
@@ -690,6 +693,13 @@ msgid "At Freeish, three days before the festival starts there."
 msgstr "फ़्रीइश में, वहाँ मेला शुरू होने से तीन दिन पहले।"
 
 #, c-format
+msgid "At home in %s."
+msgstr "%s में घर पर।"
+
+msgid "At home."
+msgstr "घर पर।"
+
+#, c-format
 msgid "At most %d frames a second. Uses less battery, looks the same."
 msgstr "हर सेकंड ज़्यादा से ज़्यादा %d फ़्रेम। बैटरी कम खर्च होती है, दिखता वैसा ही है।"
 
@@ -699,6 +709,9 @@ msgstr "रात में"
 #. data/fish.json: nykuma.lore
 msgid "At night a gray horse stands in the shallows of the mountain lakes. Don't touch it. Its mane is sticky."
 msgstr "रात को पहाड़ी झीलों के उथले पानी में एक भूरा घोड़ा खड़ा होता है। मत छूना। उसका अयाल चिपचिपा है।"
+
+msgid "At the inn."
+msgstr "सराय में।"
 
 #, c-format
 msgid "At the tavern, Sinoi overhears merchants heading to %s. They have room on their wagon, and they'd take him along for free."
@@ -916,6 +929,19 @@ msgstr "इनाम मिला"
 msgid "Bozumola"
 msgstr "बोज़ुमोला"
 
+#. data/crafting.json: braid_the_rope.hint (how to play it)
+msgid "Braid in time: tap the drum as each note reaches the circle, cyan notes on the centre, black notes on the edge, big notes on both at once."
+msgstr "ताल पर गूँथो: हर सुर के गोले तक पहुँचने पर ढोल बजाओ, आसमानी सुर बीच पर, काले सुर किनारे पर, बड़े सुर दोनों पर एक साथ।"
+
+#. data/crafting.json: braid_the_rope.name (a craft game: how Sinoi makes something)
+msgid "Braid the Rope"
+msgstr "रस्सी गूँथो"
+
+#. data/junk.json: junk_braided_rope.name (junk or treasure from the World Lore)
+#. data/crafting.json: braided_rope.name (a recipe: something Sinoi makes out of junk)
+msgid "Braided Rope"
+msgstr "गूँथी रस्सी"
+
 msgid "Break"
 msgstr "टूट गया"
 
@@ -975,6 +1001,9 @@ msgstr "अलाव के पास"
 
 msgid "By the fire"
 msgstr "अलाव के पास"
+
+msgid "By the fire."
+msgstr "अलाव के पास।"
 
 msgid "Calendar"
 msgstr "कैलेंडर"
@@ -1214,6 +1243,16 @@ msgstr "चोर केकड़े"
 msgid "*crack*"
 msgstr "*चटाक*"
 
+msgid "Craft"
+msgstr "बनाओ"
+
+#, c-format
+msgid "Craft game: %s"
+msgstr "बनाने का खेल: %s"
+
+msgid "Craft something"
+msgstr "कुछ बनाओ"
+
 msgid "CRANK IT!"
 msgstr "घुमाओ!"
 
@@ -1272,9 +1311,27 @@ msgstr "जिज्ञासा चारा"
 msgid "Current Crossing"
 msgstr "धारा पार"
 
+#. data/crafting.json: cut_bait.name (a recipe: something Sinoi makes out of junk)
+msgid "Cut Bait"
+msgstr "कटा चारा"
+
+#, c-format
+msgid "Cut bait on the hook: %d more bite comes sooner."
+msgid_plural "Cut bait on the hook: %d more bites come sooner."
+msgstr[0] "काँटे पर कटा चारा: %d और बार मछली जल्दी काटेगी।"
+msgstr[1] "काँटे पर कटा चारा: %d और बार मछली जल्दी काटेगी।"
+
+#. data/crafting.json: cut_the_bait.name (a craft game: how Sinoi makes something)
+msgid "Cut the Bait"
+msgstr "चारा काटो"
+
 #. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Come here! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "C’mere’!"
 msgstr "इध’र’आ’!"
+
+#, c-format
+msgid "%d %s (%d held)"
+msgstr "%d %s (पास में %d)"
 
 #, c-format
 msgid "%d %s for %s"
@@ -1751,6 +1808,9 @@ msgstr "मेले के दौरान वहाँ के किनार�
 
 msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind; Hurry goes faster."
 msgstr "हर घेरा रास्ते का एक दिन और एक रात है: अलाव के पास, रास्ते की सराय में या तारों के नीचे। राज्यों के बीच की मुख्य सड़कें सस्ती हैं और उन पर ज़्यादा सराय हैं। रास्ते में अच्छी-बुरी बातें होती हैं। ख़तरे की भनक पहले से चेताती है। मन बदले तो वापस मुड़ें; जल्दी से तेज़ चलते हैं।"
+
+msgid "Each craft takes an energy bar and a timehunk. A failed craft loses what went into it."
+msgstr "हर बार बनाने में एक ऊर्जा बार और एक टाइमहंक लगता है। नाकाम होने पर जो लगा था वह चला जाता है।"
 
 msgid "Each fish that bites uses one bar, caught or not. When it runs out, the trip ends. Sleeping fills it up again."
 msgstr "काँटा पकड़ने वाली हर मछली एक पट्टी लेती है, पकड़ी जाए या नहीं। ख़त्म होने पर सफ़र ख़त्म। सोने से फिर भर जाती है।"
@@ -2435,6 +2495,14 @@ msgstr "%s भूनो"
 msgid "Grill the Fish"
 msgstr "मछली भूनो"
 
+#. data/crafting.json: grind_the_coral.name (a craft game: how Sinoi makes something)
+msgid "Grind the Coral"
+msgstr "मूंगा पीसो"
+
+#. data/crafting.json: grind_the_coral.hint (how to play it)
+msgid "Grind the coral: slide your finger around the mortar the way the arrows go. When it sticks, the rim turns red: ease off. When it gives, grind fast!"
+msgstr "मूंगा पीसो: तीरों की दिशा में खरल के चारों ओर उँगली फिराओ। अटकने पर किनारा लाल हो जाता है: धीमे करो। ढीला होने पर, तेज़ पीसो!"
+
 #, c-format
 msgid "Grows %d%% a day. All of it is due in %d day."
 msgid_plural "Grows %d%% a day. All of it is due in %d days."
@@ -2826,6 +2894,10 @@ msgstr "कसकर पकड़ें"
 msgid "Hold to pay out line, let go to cast. Land the lure inside the ripple: the middle is best."
 msgstr "डोरी छोड़ने के लिए दबाए रखें, फेंकने के लिए छोड़ें। चारा लहर के घेरे के अंदर गिराएँ: बीच सबसे अच्छा।"
 
+#. data/crafting.json: squeeze_the_vine.hint (how to play it)
+msgid "Hold to squeeze the vine, let go before the gel spurts out. Land the drop inside the ripple: the middle is best."
+msgstr "बेल निचोड़ने के लिए दबाए रखो, जेल के फूटने से पहले छोड़ दो। बूँद को लहर के अंदर गिराओ: बीच सबसे अच्छा है।"
+
 #. data/backpack.json: bags.woven.about
 msgid "Holds 4 Sanbi next to the rod."
 msgstr "बंसी के साथ 4 सनबी आती हैं।"
@@ -2877,6 +2949,10 @@ msgstr "इंपोर्ट रद्द हुआ।"
 
 msgid "Import save"
 msgstr "सेव इंपोर्ट करें"
+
+#, c-format
+msgid "In %s."
+msgstr "%s में।"
 
 #, c-format
 msgid "In Fost Run, about 1 fish in %d is a shiny one."
@@ -3368,6 +3444,12 @@ msgstr "मुख्य मेनू"
 msgid "main road"
 msgstr "मुख्य सड़क"
 
+msgid "Make something out of the junk in the backpack before bed."
+msgstr "सोने से पहले बैकपैक के कबाड़ से कुछ बनाओ।"
+
+msgid "Make something out of the junk that comes up on the line: rope, ink, bait, a ring. Each craft takes an energy bar and a timehunk, and a mini-game decides how it comes out."
+msgstr "डोर के साथ ऊपर आए कबाड़ से कुछ बनाओ: रस्सी, स्याही, चारा, अंगूठी। हर बार बनाने में एक ऊर्जा बार और एक टाइमहंक लगता है, और एक छोटा खेल तय करता है कि वह कैसा बनेगा।"
+
 msgid "< Map"
 msgstr "< नक्शा"
 
@@ -3475,6 +3557,10 @@ msgstr "चूक गए"
 
 msgid "Missed the net"
 msgstr "जाल चूका"
+
+#, c-format
+msgid "Missing: %s."
+msgstr "कमी: %s।"
 
 msgid "Mixed ages"
 msgstr "मिली-जुली उम्र"
@@ -3669,6 +3755,9 @@ msgstr "इस मोड का अभी कोई डेमो नहीं"
 msgid "No Door Lodge"
 msgstr "नो डोर लॉज"
 
+msgid "No energy left."
+msgstr "ऊर्जा नहीं बची।"
+
 msgid "No fish caught this month yet"
 msgstr "इस महीने अभी कोई मछली नहीं पकड़ी"
 
@@ -3686,6 +3775,9 @@ msgstr "बस्ते में कोई कचरा नहीं।"
 
 msgid "No road or sea lane leads there."
 msgstr "वहाँ कोई सड़क या समुद्री रास्ता नहीं जाता।"
+
+msgid "No room for it in the backpack: it's in his hands."
+msgstr "बैकपैक में जगह नहीं: यह उसके हाथ में है।"
 
 msgid "No room in that tab"
 msgstr "उस टैब में जगह नहीं है"
@@ -3758,6 +3850,10 @@ msgstr "अभी पकड़ी नहीं।"
 
 msgid "Not enough money for it yet"
 msgstr "अभी इसके लिए पैसे कम हैं"
+
+#, c-format
+msgid "Not known yet: Sinoi has never held %s."
+msgstr "अभी पता नहीं: सिनोई के पास कभी %s नहीं रहा।"
 
 msgid "Not met yet: borrow from him to be able to write to him."
 msgstr "अभी नहीं मिले: उससे उधार लें, तब उसे लिख पाएँगे।"
@@ -3893,6 +3989,9 @@ msgstr "चालू"
 #. data/fish.json: bozumola.lore
 msgid "On a calm night a huge, dark, bald head rises next to your boat and stares. If it grabs your hull and gets heavy, start bailing."
 msgstr "शांत रात में एक विशाल, काला, गंजा सिर तुम्हारी नाव के पास उभरता है और घूरता है। अगर वह पतवार पकड़कर भारी हो जाए, पानी उलीचो।"
+
+msgid "On deck."
+msgstr "डेक पर।"
 
 msgid "On foot, he stays two nights here."
 msgstr "पैदल होने से वह यहाँ दो रातें रुकता है।"
@@ -4135,6 +4234,7 @@ msgid "Pearl reel"
 msgstr "पर्ल रील"
 
 #. data/junk.json: junk_pearl_ring.name (junk or treasure from the World Lore)
+#. data/crafting.json: pearl_ring.name (a recipe: something Sinoi makes out of junk)
 msgid "Pearl Ring"
 msgstr "मोती की अंगूठी"
 
@@ -4258,6 +4358,13 @@ msgstr "बारिश"
 #. data/gear.json: camp_oiled_tent.about
 msgid "Rain runs right off it. Sinoi wakes up dry and rested."
 msgstr "बारिश सीधे फिसल जाती है। सिनोई सूखा और तरोताज़ा जागता है।"
+
+#. data/crafting.json: rakuja_gel.name (a recipe: something Sinoi makes out of junk)
+msgid "Rakuja Gel"
+msgstr "राकूजा जेल"
+
+msgid "Rakuja gel on the reel: snow doesn't make fights harder until this fishing trip ends."
+msgstr "रील पर राकूजा जेल: यह मछली पकड़ने की यात्रा ख़त्म होने तक बर्फ़ लड़ाइयों को कठिन नहीं बनाती।"
 
 #. data/junk.json: junk_rakuja_vine.name (junk or treasure from the World Lore)
 msgid "Rakuja Vine"
@@ -4447,6 +4554,10 @@ msgstr "इसका पेट सहलाएँ"
 #. data/junk.json: junk_rubbery_vine.name (junk or treasure from the World Lore)
 msgid "Rubbery Vine"
 msgstr "रबर बेल"
+
+#. data/junk.json: junk_braided_rope.lore (a line about it)
+msgid "Rubbery vine braided into rope, the way the vine is used."
+msgstr "रबर बेल गूँथकर बनी रस्सी, जैसे इस बेल का इस्तेमाल होता है।"
 
 msgid "Run"
 msgstr "चलाएँ"
@@ -4830,6 +4941,10 @@ msgstr "सेरामे"
 msgid "Set sail: %s"
 msgstr "पाल खोलें: %s"
 
+#. data/crafting.json: set_the_pearl.name (a craft game: how Sinoi makes something)
+msgid "Set the Pearl"
+msgstr "मोती जड़ो"
+
 msgid "Settings"
 msgstr "सेटिंग्स"
 
@@ -4915,6 +5030,9 @@ msgstr[1] "सिनोई तुरंत एक गट्ठर चबात�
 msgid "Sinoi chews a bundle of Steen every morning by himself. Without it he gets worse each day: harder fights, bad sleep, then poor prices. It costs more the farther a market is from Sanbi."
 msgstr "सिनोई हर सुबह अपने आप स्टीन का एक गट्ठर चबाता है। उसके बिना वह हर दिन बिगड़ता जाता है: कठिन लड़ाइयाँ, ख़राब नींद, फिर कम दाम। बाज़ार सनबी से जितना दूर, उतना महँगा।"
 
+msgid "Sinoi cut the bait: the next bites come sooner."
+msgstr "सिनोई ने चारा काट लिया: अगली बार मछली जल्दी काटेगी।"
+
 #. data/land_games.json: dodge_the_herd.hint (how to play it)
 msgid "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log, down to duck under a branch. Grab the bubbles for a boost."
 msgstr "सिनोई तेज़ी से निकलता है। लेन बदलने के लिए बाएँ या दाएँ स्वाइप करें, लट्ठा कूदने के लिए ऊपर, डाल के नीचे झुकने के लिए नीचे। तेज़ी के लिए बुलबुले पकड़ें।"
@@ -4959,6 +5077,10 @@ msgid "Sinoi keeps his gear"
 msgstr "सिनोई अपना सामान रखता है"
 
 #, c-format
+msgid "Sinoi made a %s (%s)."
+msgstr "बन गया: %s (%s)।"
+
+#, c-format
 msgid "Sinoi made it to %s."
 msgstr "सिनोई %s पहुँच गया।"
 
@@ -4972,6 +5094,9 @@ msgstr "सिनोई हर यात्रा पर मुफ़्त स�
 
 msgid "Sinoi rides the rest of the way with the merchants."
 msgstr "सिनोई बाक़ी रास्ता व्यापारियों के साथ जाता है।"
+
+msgid "Sinoi rubbed the Rakuja gel on the reel: snow won't make fights harder this trip."
+msgstr "सिनोई ने रील पर राकूजा जेल मल दी: इस यात्रा में बर्फ़ लड़ाइयों को कठिन नहीं बनाएगी।"
 
 #. data/land_games.json: run_for_it.hint (how to play it)
 msgid "Sinoi runs along a winding trail. Hold anywhere to climb, let go to drop: keep him on the trail."
@@ -5207,6 +5332,10 @@ msgstr "डरा दिया"
 msgid "Spring"
 msgstr "वसंत"
 
+#. data/crafting.json: squeeze_the_vine.name (a craft game: how Sinoi makes something)
+msgid "Squeeze the Vine"
+msgstr "बेल निचोड़ो"
+
 msgid "Stable"
 msgstr "अस्तबल"
 
@@ -5408,6 +5537,10 @@ msgstr "स्वीटलेक और फ़्रीइश बे"
 msgid "Sweetlake Bottled Water"
 msgstr "स्वीटलेक बोतलबंद पानी"
 
+#. data/crafting.json: cut_the_bait.hint (how to play it)
+msgid "Swipe across a strand to cut it. Cut the last one when the swing will drop the scraps into the net."
+msgstr "किसी तार को काटने के लिए उसके आर-पार स्वाइप करो। आख़िरी तार तब काटो जब झूला बचे टुकड़ों को जाल में गिरा दे।"
+
 #. data/fight_modes.json: weed_cut.hint
 msgid "Swipe across a weed strand to cut it. Cut the last one when the swing will drop the fish into the net."
 msgstr "किसी घास के रेशे के आर-पार स्वाइप करके उसे काटें। आख़िरी तब काटें जब झूला मछली को जाल में गिरा दे।"
@@ -5448,6 +5581,10 @@ msgstr "पहले नई जगह से सामान निकाले�
 
 msgid "Take things out of the saddlebags first"
 msgstr "पहले काठी के थैलों से सामान निकालें"
+
+#, c-format
+msgid "Takes: %s"
+msgstr "लगता है: %s"
 
 msgid "Tap a place to see the way there."
 msgstr "वहाँ का रास्ता देखने के लिए किसी जगह पर टैप करें।"
@@ -5542,6 +5679,10 @@ msgstr "ये’बि’केगी’"
 msgid "The %s burnt to a crisp."
 msgstr "%s जलकर कोयला हो गई।"
 
+#, c-format
+msgid "The %s didn't come out: what went into it is lost."
+msgstr "नहीं बना (%s): जो लगा था वह चला गया।"
+
 #. data/fight_modes.json: harpoon_swing.hint
 msgid "The aim sways over the fish below. Tap to throw when it's over the fish's middle."
 msgstr "निशाना नीचे की मछली के ऊपर झूलता है। जब वह मछली के बीच के ऊपर हो, फेंकने के लिए टैप करें।"
@@ -5590,6 +5731,10 @@ msgstr "शीर्षक के नीचे झुकते A Husband Out of 
 #. data/fish.json: seijau.lore
 msgid "The colder it gets, the better it bites. Salted and dried, it's the food that gets sailors through winter."
 msgstr "जितनी ठंड, उतना काटती है। नमक लगाकर सुखाई हुई, यही खाना नाविकों को सर्दी पार कराता है।"
+
+#. data/crafting.json: white_ink.what (what it does)
+msgid "The coral ground into white ink, bottled in the vial. Sells for more than the coral."
+msgstr "मूंगा पीसकर बनी सफ़ेद स्याही, शीशी में भरी। मूंगे से ज़्यादा में बिकती है।"
 
 #. data/inns.json: names.Tolerideme.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Corkscrew & Shovel"
@@ -5731,9 +5876,21 @@ msgstr "पूर्व का खुला महासागर, न्यू�
 msgid "The open sea south, toward the pole."
 msgstr "दक्षिण का खुला समुद्र, ध्रुव की ओर।"
 
+#. data/crafting.json: pearl_ring.what (what it does)
+msgid "The pearl set in the ring. Sells like a pearl ring, for more than the two apart."
+msgstr "अंगूठी में जड़ा मोती। मोती की अंगूठी की तरह बिकती है, दोनों के अलग-अलग से ज़्यादा में।"
+
+#. data/crafting.json: set_the_pearl.hint (how to play it)
+msgid "The pearl sways over the ring below. Tap to set it when it's over the ring's middle."
+msgstr "मोती नीचे की अंगूठी के ऊपर झूलता है। जब वह अंगूठी के बीच के ऊपर हो तब जड़ने के लिए टैप करो।"
+
 #. data/land_games.json: into_the_school.hint (how to play it)
 msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."
 msgstr "झुंड नाव के पास से उछलता है। उँगली फेरकर उछलने वालों को जाल में समेटें, और मीटर भरें तो एक बड़ी हाथ लगेगी। काँटेदार को छूने से पहले उँगली उठा लें।"
+
+#. data/crafting.json: cut_bait.what (what it does)
+msgid "The scraps go on the hook: the next 3 bites come sooner."
+msgstr "बचे टुकड़े काँटे पर: अगली 3 बार मछली जल्दी काटेगी।"
 
 #. data/water_map.json: S2.where
 msgid "The sea between Aldemeri's headland and Endlessfog, east of the Sanbi Kingdom."
@@ -5789,6 +5946,10 @@ msgstr "रात में अपहरण, फिर खेल ख़त्म
 
 msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
 msgstr "टाइम कीपर आधे टाइमहंक में समय बताता है। यह तब चलता है जब आप मछली पकड़ते और काँटे पर मछली का इंतज़ार करते हैं: मोनालो से रात होती है, हैश मछलियों जैसी कठिन मछलियों के साथ, जो ज़्यादा दाम देती हैं। और जानने के लिए घड़ी पर टैप करें।"
+
+#. data/crafting.json: rakuja_gel.what (what it does)
+msgid "The vine's antifreeze gel, rubbed on the reel: snow doesn't make his fights harder until his next fishing trip ends."
+msgstr "बेल का जमने से रोकने वाला जेल, रील पर मला: उसकी अगली मछली पकड़ने की यात्रा ख़त्म होने तक बर्फ़ उसकी लड़ाइयों को कठिन नहीं बनाती।"
 
 #. data/road_events.json: waterfall_queue.text (an event on the road; kid friendly, plain words)
 msgid "The Waterfall elevator has a long line, and Sanbians go first."
@@ -6115,6 +6276,10 @@ msgstr "टू पर्ल हॉस्टल"
 msgid "Two tabs: room for 8 Sanbi."
 msgstr "दो टैब: 8 सनबी की जगह।"
 
+#. data/crafting.json: braided_rope.what (what it does)
+msgid "Two vines braided into rope. Sells for more than the vines."
+msgstr "दो बेलें गूँथकर बनी रस्सी। बेलों से ज़्यादा में बिकती है।"
+
 #. data/inns.json: names.Gandew.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Two-Handed Bowl Inn"
 msgstr "टू-हैंडेड बाउल इन"
@@ -6348,6 +6513,15 @@ msgstr "जब तक सिनोई पर फ़ॉरवे का कर्
 msgid "White Coral"
 msgstr "सफ़ेद मूंगा"
 
+#. data/junk.json: junk_white_ink.lore (a line about it)
+msgid "White coral ground into ink and bottled in an empty nari gel vial."
+msgstr "सफ़ेद मूंगा पीसकर बनी स्याही, नरी जेल की ख़ाली शीशी में भरी।"
+
+#. data/junk.json: junk_white_ink.name (junk or treasure from the World Lore)
+#. data/crafting.json: white_ink.name (a recipe: something Sinoi makes out of junk)
+msgid "White Ink"
+msgstr "सफ़ेद स्याही"
+
 msgid "White Roundie"
 msgstr "व्हाइट राउंडी"
 
@@ -6457,6 +6631,10 @@ msgstr "दुनिया"
 
 msgid "World map"
 msgstr "दुनिया का नक्शा"
+
+#, c-format
+msgid "Worth %s"
+msgstr "क़ीमत %s"
 
 #, c-format
 msgid "Worth about %s"

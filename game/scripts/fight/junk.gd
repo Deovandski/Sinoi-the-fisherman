@@ -159,9 +159,14 @@ static func cleanup_left(save: Dictionary, place: String) -> int:
 	return maxi(int(cleanup().get("per_day", 3)) - used, 0)
 
 
-## The junk (not treasure) in the backpack.
+## The junk in the backpack: not treasure, nor what he made (issue #351).
 static func pieces(bag: Backpack) -> Array:
-	return bag.fish().filter(func(p): return is_junk(str(p.item)) and not is_treasure(str(p.item)))
+	return bag.fish().filter(func(p): return is_junk(str(p.item)) and str(entry(str(p.item)).get("kind", "junk")) == "junk")
+
+
+## Whether Sinoi made it (crafting.json, issue #351): it never bites.
+static func is_crafted(id: String) -> bool:
+	return str(entry(id).get("kind", "")) == "crafted"
 
 
 ## Hands one piece of junk in at `place`'s embassy: it leaves the backpack,

@@ -895,6 +895,8 @@ static func _short(n: int) -> String:
 ## when it buys Hash fish), the inn or his home, the Forway embassy and the
 ## loan shark. Pressing one opens its screen.
 func _build_places() -> void:
+	# The town's services on one row (Market, Trader, Embassy, Loans), and
+	# where he stops on another (Sleep, Craft); Deovandski, issue #351.
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 3)
 	if Market.has_market(_selected):
@@ -914,9 +916,6 @@ func _build_places() -> void:
 	# No market at Cruro: a Cruro barters instead (issue #206).
 	if Barter.at(_selected):
 		row.add_child(_place_button("barter", tr("Barter with a Cruro"), tr("Trader"), func(): get_tree().change_scene_to_file("res://scenes/barter.tscn")))
-	# Sleep (issue #126): free at home in Sanbi, an inn anywhere else.
-	var home := Inn.at_home(SaveManager.data)
-	row.add_child(_place_button("home" if home else "inn", tr("Sleep at home (free)") if home else tr("Inn"), tr("Sleep"), func(): InnScreen.go_to_bed(self)))
 	if Loans.has_embassy(_selected):
 		var embassy := _place_button("embassy", tr("Forway embassy"), tr("Embassy"), func(): get_tree().change_scene_to_file("res://scenes/embassy.tscn"))
 		# Forrday, the rest day: embassies are closed to the public (issue #144).
@@ -928,7 +927,31 @@ func _build_places() -> void:
 	# The loan shark (issue #85): one in every region with a market.
 	if Loans.has_shark(_selected):
 		row.add_child(_place_button("shark", tr("Loan shark"), tr("Loans"), func(): get_tree().change_scene_to_file("res://scenes/shark.tscn")))
-	_box.add_child(row)
+	if row.get_child_count() > 0:
+		_box.add_child(row)
+	# Sleep (issue #126): free at home in Sanbi, an inn anywhere else; and
+	# crafting (issue #351; Deovandski: "in a city", home included).
+	var stop := HBoxContainer.new()
+	stop.add_theme_constant_override("separation", 3)
+	var home := Inn.at_home(SaveManager.data)
+	stop.add_child(_place_button("home" if home else "inn", tr("Sleep at home (free)") if home else tr("Inn"), tr("Sleep"), func(): InnScreen.go_to_bed(self)))
+	stop.add_child(_place_button("craft", tr("Craft"), tr("Craft"), _open_craft))
+	_box.add_child(stop)
+
+
+## The craft bench over the map (issue #351). Closing it shows his energy
+## and backpack as the crafts left them.
+func _open_craft() -> void:
+	var where := tr("At home in %s.") % tr(_selected) if Inn.at_home(SaveManager.data) else tr("In %s.") % tr(_selected)
+	var bench := CraftPanel.open(self, where)
+	bench.closed.connect(func(outcome: String):
+		if outcome == "threat" or outcome == "lost":
+			get_tree().change_scene_to_file(Trip.scene_after_sleep(outcome))
+			return
+		_refresh_status()
+		_refresh_pack_count()
+		_build_popup()
+		_place_popup.call_deferred())
 
 
 ## A place's button: its icon with a word under it ("Trader", "Sleep";
@@ -936,6 +959,7 @@ func _build_places() -> void:
 ## same as the road's night choices (issue #316).
 func _place_button(icon_name: String, name: String, caption: String, action: Callable) -> Button:
 	var b := UiParts.icon_tile(HudIcons.icon(icon_name), caption, name, action)
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL   # each row shares its width out evenly
 	b.set_meta("place", icon_name)
 	Explain.attach(b, func() -> Dictionary: return Explainers.place(icon_name))
 	return b

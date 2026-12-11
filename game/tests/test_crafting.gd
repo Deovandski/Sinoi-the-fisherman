@@ -1,0 +1,221 @@
+extends SceneTree
+## Crafting (issue #351): recipes from the junk's own lore, shown once Sinoi
+## has held their materials; a craft takes an energy bar and a timehunk, its
+## craft game decides it (the clock left sets the quality, the quality the
+## worth), and a failed craft loses the materials (Deovandski: "lose them").
+## Cut bait makes the next bites come sooner; Rakuja gel keeps snow out of
+## the fights until the fishing trip ends.
+##   godot --headless --path game -s res://tests/test_crafting.gd
+
+const SaveManagerScript := preload("res://scripts/autoload/save_manager.gd")
+
+var _failures := 0
+
+
+func _init() -> void:
+	_test_data()
+	_test_craft_games()
+	_test_known()
+	_test_making()
+	_test_failing()
+	_test_quality()
+	_test_bait()
+	_test_gel()
+	_test_junk_rules()
+	_test_why_not()
+	_check(SaveManagerScript.VERSION >= 52, "the save knows crafting (version 52)")
+	if _failures == 0:
+		print("CRAFTING OK")
+	quit(1 if _failures > 0 else 0)
+
+
+func _test_data() -> void:
+	var recipes := Crafting.recipes()
+	_check(recipes.size() == 5, "five recipes: the four Deo approved and the Rakuja Gel (%d)" % recipes.size())
+	for id in ["braided_rope", "white_ink", "cut_bait", "pearl_ring", "rakuja_gel"]:
+		_check(not Crafting.recipe(id).is_empty(), "%s is a recipe" % id)
+	for r in recipes:
+		var from: Dictionary = r.get("from", {})
+		_check(not from.is_empty() and str(r.get("name", "")) != "" and str(r.get("what", "")) != "", "%s: a name, what it does, and what it takes" % r.id)
+		for item in from:
+			_check(Junk.is_junk(str(item)), "%s takes %s, a junk item" % [r.id, item])
+		var makes := str(r.get("makes", ""))
+		_check((makes != "") != (str(r.get("effect", "")) != ""), "%s makes an item or has an effect, not both" % r.id)
+		if makes != "":
+			_check(Junk.is_junk(makes) and FishCatalog.art(makes, 16) != null and FishCatalog.art(makes, 32) != null, "%s makes %s, with its pictures" % [r.id, makes])
+		_check(not Crafting.game(str(r.game)).is_empty(), "%s has its craft game" % r.id)
+	# What a craft makes is worth more than what went into it, at its best.
+	for r in recipes:
+		if str(r.get("makes", "")) == "":
+			continue
+		var parts := 0
+		var from: Dictionary = r.from
+		for item in from:
+			parts += int((Junk.entry(str(item)).pearls as Array)[1]) * int(from[item])
+		_check(int((Junk.entry(str(r.makes)).pearls as Array)[1]) > parts, "%s at its best is worth more than its materials" % r.id)
+
+
+func _test_craft_games() -> void:
+	for g in Crafting.games():
+		var id := str(g.id)
+		var engine := str(g.engine)
+		_check(not FightCatalog.entry(engine).is_empty(), "%s runs on a fish game's code (%s)" % [id, engine])
+		_check(not GameStatus.is_ready(engine), "%s doesn't run on a Ready game" % id)
+		_check(LandGames.entry(id) == g and LandGames.is_craft(id), "%s is found like a land game, and it's a craft game" % id)
+		_check(str(g.get("hint", "")) != "" and str(g.get("name", "")) != "", "%s has a name and a hint" % id)
+		var mode := LandGames.create(id, 120.0)
+		_check(mode != null, "%s builds" % id)
+	_check(not LandGames.is_craft("run_for_it"), "a land game isn't a craft game")
+
+
+func _test_known() -> void:
+	var save: Dictionary = SaveManagerScript.default_data()
+	_check(Crafting.known(save).is_empty(), "a new game knows no recipe")
+	var bag := Bags.backpack(save.play)
+	_add(bag, "junk_white_coral")
+	_check(not Crafting.notice(save, bag) and Crafting.known(save).is_empty(), "half of White Ink's materials: not yet")
+	_add(bag, "junk_empty_nari_gel_vial")
+	_check(Crafting.notice(save, bag), "the other half: a new recipe shows")
+	_check(_ids(Crafting.known(save)) == ["white_ink"], "White Ink is known")
+	# Sold or tossed, he still knows it.
+	for p in bag.fish():
+		bag.remove(p)
+	Crafting.notice(save, bag)
+	_check(_ids(Crafting.known(save)) == ["white_ink"], "a recipe stays known after its materials are gone")
+	_check(not Crafting.can_make(save, bag, Crafting.recipe("white_ink")), "but he can't make it without them")
+
+
+func _test_making() -> void:
+	var save: Dictionary = SaveManagerScript.default_data()
+	var bag := Bags.backpack(save.play)
+	_add(bag, "junk_rubbery_vine")
+	_check(not Crafting.has_materials(bag, Crafting.recipe("braided_rope")), "one vine isn't enough for rope")
+	_add(bag, "junk_rubbery_vine")
+	_add(bag, "junk_rubbery_vine")
+	Crafting.notice(save, bag)
+	var r := Crafting.recipe("braided_rope")
+	_check(Crafting.can_make(save, bag, r), "two vines and energy: he can braid")
+	var energy := int(save.play.energy)
+	var clock := float(save.play.clock)
+	var spent := Crafting.start(save, bag, r)
+	_check(not spent.is_empty() and int(spent.bars) == 1 and int(save.play.energy) == energy - 1, "a craft takes one energy bar")
+	_check(is_equal_approx(fposmod(float(save.play.clock) - clock, 1440.0), TimeKeeper.timehunk_seconds() * TimeKeeper.minutes_per_second()), "and a timehunk on the Time Keeper")
+	_check(Crafting.held(bag, "junk_rubbery_vine") == 1, "two vines went into it, one is left")
+	var made := Crafting.finish(save, bag, r, true, 0.6)
+	_check(bool(made.won) and int(made.quality) == 3 and str(made.item) == "junk_braided_rope", "made fast, it's Prime")
+	_check(int(made.value) == int((Junk.entry("junk_braided_rope").pearls as Array)[1]), "Prime is worth the top of its range")
+	var piece: Dictionary = bag.fish().filter(func(p): return str(p.item) == "junk_braided_rope")[0]
+	_check(bool(piece.data.crafted) and bool(piece.data.junk) and int(piece.data.quality) == 3 and bag.in_grid(piece), "it's in the backpack, marked as made, with its quality")
+	_check(Junk.price(piece.data, "Sanbi") == int(made.value), "and it sells for its worth")
+	# Kept in the save.
+	var again := Bags.backpack(save.play)
+	_check(Crafting.held(again, "junk_braided_rope") == 1 and Crafting.held(again, "junk_rubbery_vine") == 1, "the backpack is saved as the craft left it")
+	# No energy, no crafting.
+	_add(bag, "junk_rubbery_vine")
+	save.play.energy = 0
+	_check(not Crafting.can_make(save, bag, r) and Crafting.start(save, bag, r).is_empty(), "no energy, no crafting")
+	# The Pearl Ring is the same ring the water gives up.
+	var ring := Crafting.recipe("pearl_ring")
+	_check(str(ring.makes) == "junk_pearl_ring" and Junk.is_treasure(str(ring.makes)), "a set pearl makes the treasure Pearl Ring")
+
+
+func _test_failing() -> void:
+	var save: Dictionary = SaveManagerScript.default_data()
+	var bag := Bags.backpack(save.play)
+	_add(bag, "junk_iron_ring")
+	_add(bag, "junk_loose_pearl")
+	var r := Crafting.recipe("pearl_ring")
+	var before := bag.fish().size()
+	Crafting.start(save, bag, r)
+	var made := Crafting.finish(save, bag, r, false, 0.0)
+	_check(not bool(made.won) and str(made.item) == "" and bag.fish().size() == before - 2, "a failed craft loses its materials (Deo: \"lose them\")")
+
+
+func _test_quality() -> void:
+	_check(Crafting.quality_for(1.0) == 3 and Crafting.quality_for(0.0) == 0, "quickest is Prime, at the bell is Normal")
+	var last := 4
+	for share in [0.9, 0.4, 0.2, 0.05]:
+		var q := Crafting.quality_for(share)
+		_check(q < last, "less clock left, a lower quality (%.2f: %d)" % [share, q])
+		last = q
+	_check(Crafting.worth("junk_white_ink", 0) < Crafting.worth("junk_white_ink", 3), "a better craft is worth more")
+	_check(Crafting.quality_name(2) == "Great", "the qualities are the fish's names")
+
+
+func _test_bait() -> void:
+	var save: Dictionary = SaveManagerScript.default_data()
+	var bag := Bags.backpack(save.play)
+	_add(bag, "junk_half_eaten_fish")
+	var r := Crafting.recipe("cut_bait")
+	Crafting.start(save, bag, r)
+	var made := Crafting.finish(save, bag, r, true, 0.2)
+	_check(str(made.effect) == "bait" and str(made.item) == "" and Crafting.bait_left(save) == 3, "cut bait: the next 3 bites")
+	var waits := []
+	for i in 4:
+		waits.append(Crafting.use_bait(save))
+	_check(waits[0] < 1.0 and waits[2] < 1.0 and waits[3] == 1.0 and Crafting.bait_left(save) == 0, "three shorter waits, then the usual one")
+
+
+func _test_gel() -> void:
+	var save: Dictionary = SaveManagerScript.default_data()
+	_check(Crafting.weather_difficulty(save, "snow") == Weather.difficulty("snow") and Weather.difficulty("snow") > 0.0, "snow makes fights harder")
+	var bag := Bags.backpack(save.play)
+	_add(bag, "junk_rakuja_vine")
+	var r := Crafting.recipe("rakuja_gel")
+	Crafting.start(save, bag, r)
+	Crafting.finish(save, bag, r, true, 0.5)
+	_check(Crafting.has_gel(save) and Crafting.weather_difficulty(save, "snow") == 0.0, "with the gel on the reel, snow adds nothing")
+	_check(Crafting.weather_difficulty(save, "storm") == Weather.difficulty("storm"), "but a storm is still a storm")
+	Trip.end(save)
+	_check(not Crafting.has_gel(save), "the gel wears off when the fishing trip ends")
+
+
+func _test_junk_rules() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 3
+	for i in 3000:
+		var j := Junk.roll("ocean", "Sanbi", "summer", rng, {"junk": 1.0, "treasure": 0.0})
+		_check(not Junk.is_crafted(str(j.get("id", ""))), "made things never come up on the line")
+		if Junk.is_crafted(str(j.get("id", ""))):
+			break
+	var save: Dictionary = SaveManagerScript.default_data()
+	var bag := Bags.backpack(save.play)
+	_add(bag, "junk_braided_rope")
+	_add(bag, "junk_old_boot")
+	_check(Junk.pieces(bag).size() == 1 and str(Junk.pieces(bag)[0].item) == "junk_old_boot", "the embassy's cleanup takes junk, not what he made")
+
+
+func _test_why_not() -> void:
+	var save: Dictionary = SaveManagerScript.default_data()
+	var bag := Bags.backpack(save.play)
+	var r := Crafting.recipe("white_ink")
+	var why := CraftPanel.why_not(save, bag, r, false)
+	_check(why.contains("White Coral") and why.contains("Empty Nari Gel Vial"), "an unknown recipe says what he has never held (%s)" % why)
+	_add(bag, "junk_white_coral")
+	Crafting.notice(save, bag)
+	why = CraftPanel.why_not(save, bag, r, false)
+	_check(not why.contains("White Coral") and why.contains("Empty Nari Gel Vial"), "only what he hasn't held yet (%s)" % why)
+	_add(bag, "junk_empty_nari_gel_vial")
+	Crafting.notice(save, bag)
+	bag.remove(bag.fish().filter(func(p): return str(p.item) == "junk_white_coral")[0])
+	why = CraftPanel.why_not(save, bag, r, true)
+	_check(why.contains("1 White Coral") and not why.contains("Vial"), "a known recipe says what's missing (%s)" % why)
+	_add(bag, "junk_white_coral")
+	_check(CraftPanel.why_not(save, bag, r, true) == "", "nothing missing, nothing to say")
+	save.play.energy = 0
+	_check(CraftPanel.why_not(save, bag, r, true) != "", "no energy says so")
+
+
+func _add(bag: Backpack, item: String) -> void:
+	var piece := bag.add_to_hand(item, 0, Junk.catch_data(Junk.entry(item), 2, "Sanbi"))
+	bag.place(piece, bag.first_fit(piece))
+
+
+func _ids(list: Array) -> Array:
+	return list.map(func(r): return str(r.id))
+
+
+func _check(ok: bool, what: String) -> void:
+	if not ok:
+		_failures += 1
+		print("FAIL: " + what)

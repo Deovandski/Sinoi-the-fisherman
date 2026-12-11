@@ -214,6 +214,7 @@ static func spend_energy(save: Dictionary) -> int:
 
 static func end(save: Dictionary) -> void:
 	save.play.trip = {}
+	Crafting.trip_over(save)   # the Rakuja gel wears off (issue #351)
 
 
 ## Sleep: energy back to full, a new day, and the loans' interest. Returns ""

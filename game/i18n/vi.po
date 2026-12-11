@@ -308,6 +308,9 @@ msgstr "Một túi tiền trong lưới: %s"
 msgid "A quick little striped fish that bites all day and tires fast."
 msgstr "Một con cá nhỏ có sọc, nhanh nhẹn, cắn câu cả ngày và mau mệt."
 
+msgid "A quiet night by the fire. Time to craft something?"
+msgstr "Một đêm yên tĩnh bên đống lửa. Làm chút gì không?"
+
 #. data/inns.json: amethyst.about
 msgid "A real bed and a hot meal."
 msgstr "Một chiếc giường thật và bữa ăn nóng."
@@ -687,6 +690,13 @@ msgid "At Freeish, three days before the festival starts there."
 msgstr "Ở Freeish, ba ngày trước khi lễ hội ở đó bắt đầu."
 
 #, c-format
+msgid "At home in %s."
+msgstr "Ở nhà, tại %s."
+
+msgid "At home."
+msgstr "Ở nhà."
+
+#, c-format
 msgid "At most %d frames a second. Uses less battery, looks the same."
 msgstr "Tối đa %d khung hình mỗi giây. Đỡ tốn pin, hình vẫn như cũ."
 
@@ -696,6 +706,9 @@ msgstr "ban đêm"
 #. data/fish.json: nykuma.lore
 msgid "At night a gray horse stands in the shallows of the mountain lakes. Don't touch it. Its mane is sticky."
 msgstr "Ban đêm, một con ngựa xám đứng ở vùng nước nông của hồ trên núi. Đừng chạm vào. Bờm nó dính."
+
+msgid "At the inn."
+msgstr "Ở quán trọ."
 
 #, c-format
 msgid "At the tavern, Sinoi overhears merchants heading to %s. They have room on their wagon, and they'd take him along for free."
@@ -912,6 +925,19 @@ msgstr "Đã nhận thưởng"
 msgid "Bozumola"
 msgstr "Bozumola"
 
+#. data/crafting.json: braid_the_rope.hint (how to play it)
+msgid "Braid in time: tap the drum as each note reaches the circle, cyan notes on the centre, black notes on the edge, big notes on both at once."
+msgstr "Bện theo nhịp: đánh trống khi mỗi nốt tới vòng tròn, nốt xanh lơ vào giữa, nốt đen vào mép, nốt lớn vào cả hai cùng lúc."
+
+#. data/crafting.json: braid_the_rope.name (a craft game: how Sinoi makes something)
+msgid "Braid the Rope"
+msgstr "Bện dây thừng"
+
+#. data/junk.json: junk_braided_rope.name (junk or treasure from the World Lore)
+#. data/crafting.json: braided_rope.name (a recipe: something Sinoi makes out of junk)
+msgid "Braided Rope"
+msgstr "Dây bện"
+
 msgid "Break"
 msgstr "Đứt"
 
@@ -971,6 +997,9 @@ msgstr "cạnh đống lửa trại"
 
 msgid "By the fire"
 msgstr "Bên đống lửa"
+
+msgid "By the fire."
+msgstr "Bên đống lửa."
 
 msgid "Calendar"
 msgstr "Lịch"
@@ -1210,6 +1239,16 @@ msgstr "Cua trộm"
 msgid "*crack*"
 msgstr "*rắc*"
 
+msgid "Craft"
+msgstr "Chế tạo"
+
+#, c-format
+msgid "Craft game: %s"
+msgstr "Trò chế tạo: %s"
+
+msgid "Craft something"
+msgstr "Làm gì đó"
+
 msgid "CRANK IT!"
 msgstr "QUAY MẠNH!"
 
@@ -1268,9 +1307,26 @@ msgstr "Mồi tò mò"
 msgid "Current Crossing"
 msgstr "Băng qua dòng chảy"
 
+#. data/crafting.json: cut_bait.name (a recipe: something Sinoi makes out of junk)
+msgid "Cut Bait"
+msgstr "Mồi cắt"
+
+#, c-format
+msgid "Cut bait on the hook: %d more bite comes sooner."
+msgid_plural "Cut bait on the hook: %d more bites come sooner."
+msgstr[0] "Mồi cắt trên lưỡi câu: thêm %d lần cắn câu đến sớm hơn."
+
+#. data/crafting.json: cut_the_bait.name (a craft game: how Sinoi makes something)
+msgid "Cut the Bait"
+msgstr "Cắt mồi"
+
 #. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Come here! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "C’mere’!"
 msgstr "Lại’đây’!"
+
+#, c-format
+msgid "%d %s (%d held)"
+msgstr "%d %s (đang có %d)"
 
 #, c-format
 msgid "%d %s for %s"
@@ -1720,6 +1776,9 @@ msgstr "Trong lễ hội, bờ biển ở đó luôn có một con White Roundie
 
 msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind; Hurry goes faster."
 msgstr "Mỗi vòng là một ngày trên đường và một đêm: cạnh đống lửa trại, ở quán trọ ven đường hoặc dưới bầu trời sao. Đường chính giữa các vương quốc rẻ hơn và có nhiều quán trọ hơn. Trên đường có đủ chuyện, tốt và xấu. Giác quan nguy hiểm báo trước cho bạn. Quay lại nếu đổi ý; Đi nhanh sẽ nhanh hơn."
+
+msgid "Each craft takes an energy bar and a timehunk. A failed craft loses what went into it."
+msgstr "Mỗi lần chế tạo tốn một vạch năng lượng và một timehunk. Hỏng thì mất hết những gì đã bỏ vào."
 
 msgid "Each fish that bites uses one bar, caught or not. When it runs out, the trip ends. Sleeping fills it up again."
 msgstr "Mỗi con cá cắn câu tốn một vạch, câu được hay không. Khi hết, chuyến câu kết thúc. Ngủ sẽ nạp đầy lại."
@@ -2402,6 +2461,14 @@ msgstr "Nướng %s"
 msgid "Grill the Fish"
 msgstr "Nướng cá"
 
+#. data/crafting.json: grind_the_coral.name (a craft game: how Sinoi makes something)
+msgid "Grind the Coral"
+msgstr "Nghiền san hô"
+
+#. data/crafting.json: grind_the_coral.hint (how to play it)
+msgid "Grind the coral: slide your finger around the mortar the way the arrows go. When it sticks, the rim turns red: ease off. When it gives, grind fast!"
+msgstr "Nghiền san hô: trượt ngón tay quanh cối theo chiều mũi tên. Khi bị kẹt, viền chuyển đỏ: nhẹ tay lại. Khi trơn, nghiền nhanh!"
+
 #, c-format
 msgid "Grows %d%% a day. All of it is due in %d day."
 msgid_plural "Grows %d%% a day. All of it is due in %d days."
@@ -2787,6 +2854,10 @@ msgstr "Bám chặt vào"
 msgid "Hold to pay out line, let go to cast. Land the lure inside the ripple: the middle is best."
 msgstr "Giữ để nhả dây, thả ra để quăng. Thả mồi vào trong vòng gợn: chính giữa là tốt nhất."
 
+#. data/crafting.json: squeeze_the_vine.hint (how to play it)
+msgid "Hold to squeeze the vine, let go before the gel spurts out. Land the drop inside the ripple: the middle is best."
+msgstr "Giữ để vắt dây leo, thả ra trước khi gel phụt ra. Để giọt rơi vào trong gợn sóng: chính giữa là tốt nhất."
+
 #. data/backpack.json: bags.woven.about
 msgid "Holds 4 Sanbi next to the rod."
 msgstr "Chứa 4 Sanbi bên cạnh cần câu."
@@ -2838,6 +2909,10 @@ msgstr "Đã hủy nhập."
 
 msgid "Import save"
 msgstr "Nhập bản lưu"
+
+#, c-format
+msgid "In %s."
+msgstr "Ở %s."
 
 #, c-format
 msgid "In Fost Run, about 1 fish in %d is a shiny one."
@@ -3326,6 +3401,12 @@ msgstr "Menu chính"
 msgid "main road"
 msgstr "đường chính"
 
+msgid "Make something out of the junk in the backpack before bed."
+msgstr "Làm gì đó từ rác trong ba lô trước khi ngủ."
+
+msgid "Make something out of the junk that comes up on the line: rope, ink, bait, a ring. Each craft takes an energy bar and a timehunk, and a mini-game decides how it comes out."
+msgstr "Làm gì đó từ rác câu lên được: dây thừng, mực, mồi, một chiếc nhẫn. Mỗi lần chế tạo tốn một vạch năng lượng và một timehunk, và một trò chơi nhỏ quyết định kết quả."
+
 msgid "< Map"
 msgstr "< Bản đồ"
 
@@ -3433,6 +3514,10 @@ msgstr "Hụt"
 
 msgid "Missed the net"
 msgstr "Trượt vợt"
+
+#, c-format
+msgid "Missing: %s."
+msgstr "Còn thiếu: %s."
 
 msgid "Mixed ages"
 msgstr "Lẫn lộn tuổi"
@@ -3627,6 +3712,9 @@ msgstr "Chế độ này chưa có minh họa"
 msgid "No Door Lodge"
 msgstr "No Door Lodge"
 
+msgid "No energy left."
+msgstr "Hết năng lượng."
+
 msgid "No fish caught this month yet"
 msgstr "Tháng này chưa câu được con nào"
 
@@ -3644,6 +3732,9 @@ msgstr "Không có rác trong ba lô."
 
 msgid "No road or sea lane leads there."
 msgstr "Không có đường bộ hay đường biển nào tới đó."
+
+msgid "No room for it in the backpack: it's in his hands."
+msgstr "Ba lô hết chỗ: nó đang ở trên tay cậu."
 
 msgid "No room in that tab"
 msgstr "Thẻ đó hết chỗ"
@@ -3716,6 +3807,10 @@ msgstr "Chưa câu được."
 
 msgid "Not enough money for it yet"
 msgstr "Chưa đủ tiền"
+
+#, c-format
+msgid "Not known yet: Sinoi has never held %s."
+msgstr "Chưa biết: Sinoi chưa từng có %s."
 
 msgid "Not met yet: borrow from him to be able to write to him."
 msgstr "Chưa gặp: vay ông ta để có thể viết thư cho ông ta."
@@ -3850,6 +3945,9 @@ msgstr "Bật"
 #. data/fish.json: bozumola.lore
 msgid "On a calm night a huge, dark, bald head rises next to your boat and stares. If it grabs your hull and gets heavy, start bailing."
 msgstr "Một đêm yên ả, một cái đầu hói to lớn, sẫm màu nhô lên cạnh thuyền và nhìn chằm chằm. Nếu nó bám vào thân thuyền và nặng lên, hãy tát nước."
+
+msgid "On deck."
+msgstr "Trên boong."
 
 msgid "On foot, he stays two nights here."
 msgstr "Đi bộ thì ông ở lại đây hai đêm."
@@ -4090,6 +4188,7 @@ msgid "Pearl reel"
 msgstr "Máy câu Pearl"
 
 #. data/junk.json: junk_pearl_ring.name (junk or treasure from the World Lore)
+#. data/crafting.json: pearl_ring.name (a recipe: something Sinoi makes out of junk)
 msgid "Pearl Ring"
 msgstr "Nhẫn ngọc trai"
 
@@ -4213,6 +4312,13 @@ msgstr "Mưa"
 #. data/gear.json: camp_oiled_tent.about
 msgid "Rain runs right off it. Sinoi wakes up dry and rested."
 msgstr "Mưa trôi tuột đi. Sinoi thức dậy khô ráo và khỏe khoắn."
+
+#. data/crafting.json: rakuja_gel.name (a recipe: something Sinoi makes out of junk)
+msgid "Rakuja Gel"
+msgstr "Gel Rakuja"
+
+msgid "Rakuja gel on the reel: snow doesn't make fights harder until this fishing trip ends."
+msgstr "Gel Rakuja trên ống cuộn: tuyết không làm các trận đấu khó hơn cho tới khi chuyến câu này kết thúc."
 
 #. data/junk.json: junk_rakuja_vine.name (junk or treasure from the World Lore)
 msgid "Rakuja Vine"
@@ -4402,6 +4508,10 @@ msgstr "Gãi bụng nó"
 #. data/junk.json: junk_rubbery_vine.name (junk or treasure from the World Lore)
 msgid "Rubbery Vine"
 msgstr "Dây leo cao su"
+
+#. data/junk.json: junk_braided_rope.lore (a line about it)
+msgid "Rubbery vine braided into rope, the way the vine is used."
+msgstr "Dây leo cao su bện thành dây thừng, đúng như cách dùng dây leo."
 
 msgid "Run"
 msgstr "Chạy"
@@ -4782,6 +4892,10 @@ msgstr "Serrame"
 msgid "Set sail: %s"
 msgstr "Ra khơi: %s"
 
+#. data/crafting.json: set_the_pearl.name (a craft game: how Sinoi makes something)
+msgid "Set the Pearl"
+msgstr "Gắn ngọc trai"
+
 msgid "Settings"
 msgstr "Cài đặt"
 
@@ -4866,6 +4980,9 @@ msgstr[0] "Sinoi nhai ngay một bó và bình tĩnh lại. Còn Steen cho %d ng
 msgid "Sinoi chews a bundle of Steen every morning by himself. Without it he gets worse each day: harder fights, bad sleep, then poor prices. It costs more the farther a market is from Sanbi."
 msgstr "Mỗi sáng Sinoi tự nhai một bó Steen. Không có nó, anh ấy tệ hơn mỗi ngày: trận đấu khó hơn, ngủ kém, rồi bán được giá thấp. Chợ càng xa Sanbi thì càng đắt."
 
+msgid "Sinoi cut the bait: the next bites come sooner."
+msgstr "Sinoi đã cắt mồi: những lần cắn câu tới đến sớm hơn."
+
 #. data/land_games.json: dodge_the_herd.hint (how to play it)
 msgid "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log, down to duck under a branch. Grab the bubbles for a boost."
 msgstr "Sinoi lao qua. Vuốt trái hoặc phải để đổi làn, lên để nhảy qua khúc gỗ, xuống để cúi dưới cành cây. Lấy bong bóng để tăng tốc."
@@ -4909,6 +5026,10 @@ msgid "Sinoi keeps his gear"
 msgstr "Sinoi giữ đồ nghề của mình"
 
 #, c-format
+msgid "Sinoi made a %s (%s)."
+msgstr "Xong: %s (%s)."
+
+#, c-format
 msgid "Sinoi made it to %s."
 msgstr "Sinoi đã đến %s."
 
@@ -4922,6 +5043,9 @@ msgstr "Sinoi cưỡi miễn phí mỗi chuyến, và túi yên lớn: thêm hai
 
 msgid "Sinoi rides the rest of the way with the merchants."
 msgstr "Sinoi đi nốt quãng đường còn lại cùng các thương nhân."
+
+msgid "Sinoi rubbed the Rakuja gel on the reel: snow won't make fights harder this trip."
+msgstr "Sinoi đã bôi gel Rakuja lên ống cuộn: tuyết sẽ không làm các trận đấu khó hơn trong chuyến này."
 
 #. data/land_games.json: run_for_it.hint (how to play it)
 msgid "Sinoi runs along a winding trail. Hold anywhere to climb, let go to drop: keep him on the trail."
@@ -5156,6 +5280,10 @@ msgstr "Làm nó sợ chạy"
 msgid "Spring"
 msgstr "Mùa xuân"
 
+#. data/crafting.json: squeeze_the_vine.name (a craft game: how Sinoi makes something)
+msgid "Squeeze the Vine"
+msgstr "Vắt dây leo"
+
 msgid "Stable"
 msgstr "Chuồng ngựa"
 
@@ -5357,6 +5485,10 @@ msgstr "Sweetlake và Freeish Bay"
 msgid "Sweetlake Bottled Water"
 msgstr "Nước đóng chai Sweetlake"
 
+#. data/crafting.json: cut_the_bait.hint (how to play it)
+msgid "Swipe across a strand to cut it. Cut the last one when the swing will drop the scraps into the net."
+msgstr "Vuốt ngang qua một sợi để cắt nó. Cắt sợi cuối khi cú đung đưa sẽ thả phần thừa vào lưới."
+
 #. data/fight_modes.json: weed_cut.hint
 msgid "Swipe across a weed strand to cut it. Cut the last one when the swing will drop the fish into the net."
 msgstr "Vuốt ngang một sợi rong để cắt. Cắt sợi cuối khi cú đung đưa sẽ thả cá vào vợt."
@@ -5397,6 +5529,10 @@ msgstr "Lấy đồ ra khỏi chỗ mới trước đã"
 
 msgid "Take things out of the saddlebags first"
 msgstr "Hãy lấy đồ ra khỏi túi yên trước"
+
+#, c-format
+msgid "Takes: %s"
+msgstr "Cần: %s"
 
 msgid "Tap a place to see the way there."
 msgstr "Chạm vào một nơi để xem đường đi."
@@ -5491,6 +5627,10 @@ msgstr "Con’này’bán’được’"
 msgid "The %s burnt to a crisp."
 msgstr "Con %s cháy thành than."
 
+#, c-format
+msgid "The %s didn't come out: what went into it is lost."
+msgstr "Không thành (%s): những gì đã bỏ vào đều mất."
+
 #. data/fight_modes.json: harpoon_swing.hint
 msgid "The aim sways over the fish below. Tap to throw when it's over the fish's middle."
 msgstr "Tâm ngắm lắc lư trên con cá bên dưới. Chạm để phóng khi nó ở trên chính giữa con cá."
@@ -5539,6 +5679,10 @@ msgstr "Dàn nhân vật A Husband Out of This World cúi chào dưới tiêu đ
 #. data/fish.json: seijau.lore
 msgid "The colder it gets, the better it bites. Salted and dried, it's the food that gets sailors through winter."
 msgstr "Trời càng lạnh nó càng cắn câu. Ướp muối phơi khô, đó là món giúp thủy thủ qua mùa đông."
+
+#. data/crafting.json: white_ink.what (what it does)
+msgid "The coral ground into white ink, bottled in the vial. Sells for more than the coral."
+msgstr "San hô nghiền thành mực trắng, đóng vào lọ. Đáng giá hơn san hô."
 
 #. data/inns.json: names.Tolerideme.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Corkscrew & Shovel"
@@ -5680,9 +5824,21 @@ msgstr "Đại dương rộng mở phía đông, hướng về Newland."
 msgid "The open sea south, toward the pole."
 msgstr "Biển rộng mở phía nam, hướng về cực."
 
+#. data/crafting.json: pearl_ring.what (what it does)
+msgid "The pearl set in the ring. Sells like a pearl ring, for more than the two apart."
+msgstr "Ngọc trai gắn vào nhẫn. Bán như một chiếc nhẫn ngọc trai, đắt hơn hai thứ để riêng."
+
+#. data/crafting.json: set_the_pearl.hint (how to play it)
+msgid "The pearl sways over the ring below. Tap to set it when it's over the ring's middle."
+msgstr "Ngọc trai đung đưa trên chiếc nhẫn bên dưới. Chạm để gắn khi nó ở ngay trên giữa nhẫn."
+
 #. data/land_games.json: into_the_school.hint (how to play it)
 msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."
 msgstr "Đàn cá nhảy qua bên thuyền. Vuốt qua để vợt những con nhảy lên vào lưới, và lấp đầy thanh để câu được con lớn. Nhấc ngón tay lên trước khi chạm con có gai."
+
+#. data/crafting.json: cut_bait.what (what it does)
+msgid "The scraps go on the hook: the next 3 bites come sooner."
+msgstr "Phần thừa móc lên lưỡi câu: 3 lần cắn câu tới đến sớm hơn."
 
 #. data/water_map.json: S2.where
 msgid "The sea between Aldemeri's headland and Endlessfog, east of the Sanbi Kingdom."
@@ -5738,6 +5894,10 @@ msgstr "Vụ bắt cóc lúc nửa đêm, rồi hết trò chơi"
 
 msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
 msgstr "Time Keeper chỉ giờ theo nửa timehunk. Nó chạy khi bạn câu và chờ cá cắn: từ Monnalow là ban đêm, với cá khó hơn, như cá Hash, bán được nhiều hơn. Chạm vào đồng hồ để xem thêm."
+
+#. data/crafting.json: rakuja_gel.what (what it does)
+msgid "The vine's antifreeze gel, rubbed on the reel: snow doesn't make his fights harder until his next fishing trip ends."
+msgstr "Gel chống đông của dây leo, bôi lên ống cuộn: tuyết không làm các trận đấu của cậu khó hơn cho tới khi chuyến câu kế tiếp kết thúc."
 
 #. data/road_events.json: waterfall_queue.text (an event on the road; kid friendly, plain words)
 msgid "The Waterfall elevator has a long line, and Sanbians go first."
@@ -6063,6 +6223,10 @@ msgstr "Two Pearl Hostel"
 msgid "Two tabs: room for 8 Sanbi."
 msgstr "Hai thẻ: chứa được 8 con Sanbi."
 
+#. data/crafting.json: braided_rope.what (what it does)
+msgid "Two vines braided into rope. Sells for more than the vines."
+msgstr "Hai sợi dây leo bện thành dây thừng. Đáng giá hơn dây leo."
+
 #. data/inns.json: names.Gandew.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Two-Handed Bowl Inn"
 msgstr "Two-Handed Bowl Inn"
@@ -6295,6 +6459,15 @@ msgstr "Khi Sinoi còn nợ Forway, Forway lấy %d%% mọi thứ anh bán, và 
 msgid "White Coral"
 msgstr "San hô trắng"
 
+#. data/junk.json: junk_white_ink.lore (a line about it)
+msgid "White coral ground into ink and bottled in an empty nari gel vial."
+msgstr "San hô trắng nghiền thành mực và đóng vào một lọ gel nari rỗng."
+
+#. data/junk.json: junk_white_ink.name (junk or treasure from the World Lore)
+#. data/crafting.json: white_ink.name (a recipe: something Sinoi makes out of junk)
+msgid "White Ink"
+msgstr "Mực trắng"
+
 msgid "White Roundie"
 msgstr "White Roundie"
 
@@ -6403,6 +6576,10 @@ msgstr "Thế giới"
 
 msgid "World map"
 msgstr "Bản đồ thế giới"
+
+#, c-format
+msgid "Worth %s"
+msgstr "Trị giá %s"
 
 #, c-format
 msgid "Worth about %s"

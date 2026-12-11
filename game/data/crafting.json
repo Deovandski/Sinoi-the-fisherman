@@ -1,0 +1,101 @@
+{
+	"_about": [
+		"Crafting (issue #351; Deovandski, 2026-12-11).",
+		"Where: 'while traveling, home (inn, campfire, home, in a city, or on boat travelling) so not from backpack' (Deo): the inn screen, a city's place pop-up on the map (Sanbi is home), a night by a fire on the road, and the journey's Craft button while the boat is on the water.",
+		"What it costs: 'bars' energy bars, and the Time Keeper moves on that many timehunks, the same as fishing (no energy, no crafting).",
+		"A failed craft loses its materials (Deo: 'lose them').",
+		"A recipe shows once Sinoi has held each of its materials (play.craft_seen), so the list isn't a wall of greyed-out recipes.",
+		"Every recipe comes from a junk item's Usage line in the World Lore (Natural and Crafted Resources › Junk & Treasure, Inks/Dyes, Flora › Rakuja); Deo approved the four and the Rakuja Gel on #351. Their own lore entries are HusbandOutWorld#237.",
+		"'from': the backpack items it takes, and how many. 'makes': the item it puts in the backpack (an item in junk.json, kind 'crafted', or a treasure: the Pearl Ring is the same ring the water gives up). 'effect' instead: 'bait' (the next 'bait.bites' bites come after 'bait.wait' of the usual wait) or 'gel' (snow adds nothing to his fights until his next fishing trip ends).",
+		"'quality': the share of the craft game's clock left when the meter fills, for each quality from Prime down (rewards.quality_names); anything slower is Normal. A made item's worth is its 'pearls' range, from the bottom at Normal to the top at Prime.",
+		"'games' are the craft games, a third family next to fish games and land games: like a land game, each runs on a fish game's code, its 'engine', with its own name, hint and tuning, so tuning one never changes a fish fight. Ready games stay locked: none of these runs on one.",
+		"Every number is Claude's first guess: tune them here."
+	],
+	"rules": {
+		"bars": 1,
+		"quality": [0.5, 0.3, 0.15],
+		"bait": {
+			"bites": 3,
+			"wait": 0.5
+		}
+	},
+	"recipes": [
+		{
+			"id": "braided_rope",
+			"name": "Braided Rope",
+			"from": {"junk_rubbery_vine": 2},
+			"makes": "junk_braided_rope",
+			"game": "braid_the_rope",
+			"what": "Two vines braided into rope. Sells for more than the vines."
+		},
+		{
+			"id": "white_ink",
+			"name": "White Ink",
+			"from": {"junk_white_coral": 1, "junk_empty_nari_gel_vial": 1},
+			"makes": "junk_white_ink",
+			"game": "grind_the_coral",
+			"what": "The coral ground into white ink, bottled in the vial. Sells for more than the coral."
+		},
+		{
+			"id": "cut_bait",
+			"name": "Cut Bait",
+			"from": {"junk_half_eaten_fish": 1},
+			"effect": "bait",
+			"game": "cut_the_bait",
+			"what": "The scraps go on the hook: the next 3 bites come sooner."
+		},
+		{
+			"id": "pearl_ring",
+			"name": "Pearl Ring",
+			"from": {"junk_iron_ring": 1, "junk_loose_pearl": 1},
+			"makes": "junk_pearl_ring",
+			"game": "set_the_pearl",
+			"what": "The pearl set in the ring. Sells like a pearl ring, for more than the two apart."
+		},
+		{
+			"id": "rakuja_gel",
+			"name": "Rakuja Gel",
+			"from": {"junk_rakuja_vine": 1},
+			"effect": "gel",
+			"game": "squeeze_the_vine",
+			"what": "The vine's antifreeze gel, rubbed on the reel: snow doesn't make his fights harder until his next fishing trip ends."
+		}
+	],
+	"games": [
+		{
+			"id": "braid_the_rope",
+			"name": "Braid the Rope",
+			"hint": "Braid in time: tap the drum as each note reaches the circle, cyan notes on the centre, black notes on the edge, big notes on both at once.",
+			"engine": "tap_tempo",
+			"tuning": {"bpm": [80, 110], "roll": [0.0, 0.0]}
+		},
+		{
+			"id": "grind_the_coral",
+			"name": "Grind the Coral",
+			"hint": "Grind the coral: slide your finger around the mortar the way the arrows go. When it sticks, the rim turns red: ease off. When it gives, grind fast!",
+			"engine": "reel_spin",
+			"tuning": {"run_max": [0.55, 0.35], "crank_chance": [0.25, 0.3]}
+		},
+		{
+			"id": "cut_the_bait",
+			"name": "Cut the Bait",
+			"hint": "Swipe across a strand to cut it. Cut the last one when the swing will drop the scraps into the net.",
+			"engine": "weed_cut",
+			"tuning": {"strands": [2, 2]}
+		},
+		{
+			"id": "set_the_pearl",
+			"name": "Set the Pearl",
+			"hint": "The pearl sways over the ring below. Tap to set it when it's over the ring's middle.",
+			"engine": "harpoon_swing",
+			"tuning": {"sway": [1.2, 2.0]}
+		},
+		{
+			"id": "squeeze_the_vine",
+			"name": "Squeeze the Vine",
+			"hint": "Hold to squeeze the vine, let go before the gel spurts out. Land the drop inside the ripple: the middle is best.",
+			"engine": "cast_length",
+			"tuning": {"drift": [0, 6]}
+		}
+	]
+}
