@@ -99,6 +99,7 @@ func _init() -> void:
 	_test_whistling_away(audio)
 	_test_unused_music()
 	_test_trouble(audio)
+	_test_inn_and_road(audio)
 	audio.stop_music()
 	await process_frame
 	audio.free()
@@ -113,7 +114,7 @@ func _init() -> void:
 func _test_whistling_away(audio: Node) -> void:
 	_check(MusicCatalog.data().tracks["lifes-good-whistling-away"].vibes == ["day"], "Life's Good (Whistling Away) is tagged day only")
 	_check(audio.tracks_for("day").has("lifes-good-whistling-away"), "day fishing can play Life's Good (Whistling Away)")
-	for vibe in ["title", "world", "night", "inn", "road"]:
+	for vibe in ["title", "world", "night", "inn"]:
 		_check(not audio.tracks_for(vibe).has("lifes-good-whistling-away"), "Life's Good (Whistling Away) doesn't play in %s" % vibe)
 
 
@@ -134,10 +135,25 @@ func _test_unused_music() -> void:
 ## the endings play it and nothing else, and it plays nowhere else.
 func _test_trouble(audio: Node) -> void:
 	_check(audio.tracks_for("trouble") == ["dies-irie"], "trouble plays Dies Irie alone, none of the 'any' tracks (%s)" % str(audio.tracks_for("trouble")))
-	for vibe in ["title", "world", "day", "night", "inn", "road"]:
+	for vibe in ["title", "world", "day", "night", "inn"]:
 		_check(not audio.tracks_for(vibe).has("dies-irie"), "Dies Irie doesn't play in %s" % vibe)
 	for path in ["res://scripts/itanema.gd", "res://scripts/game_over.gd", "res://scripts/good_ending.gd", "res://scripts/shark_screen.gd"]:
 		_check(FileAccess.get_file_as_string(path).contains("Sound.music(\"trouble\")"), "%s plays the trouble music" % path.get_file())
+
+
+## Issue #485: the inn and the road are one group ("inn"), and Nocturnal
+## Haze plays in night fishing and there.
+func _test_inn_and_road(audio: Node) -> void:
+	_check(not MusicCatalog.VIBES.has("road"), "there's no road group any more: the road plays the inn's")
+	var journey := FileAccess.get_file_as_string("res://scripts/journey_screen.gd")
+	_check(journey.contains("Sound.music_for(\"inn\"") and not journey.contains("Sound.music_for(\"road\""), "the journey between towns plays the inn's music")
+	_check(FileAccess.get_file_as_string("res://scripts/inn_screen.gd").contains("Sound.music_for(\"inn\""), "the inn plays the inn's music")
+	var inn: Array[String] = audio.tracks_for("inn")
+	for t in ["nocturnal-haze", "sincera-too", "sway-do-banjo"]:
+		_check(inn.has(t), "the inn and the road can play %s" % t)
+	_check(audio.tracks_for("night").has("nocturnal-haze"), "night fishing can play Nocturnal Haze")
+	for vibe in ["title", "world", "day", "trouble"]:
+		_check(not audio.tracks_for(vibe).has("nocturnal-haze"), "Nocturnal Haze doesn't play in %s" % vibe)
 
 
 func _expected(audio: Node, vibe: String) -> int:

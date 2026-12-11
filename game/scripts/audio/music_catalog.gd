@@ -2,7 +2,8 @@ class_name MusicCatalog
 extends RefCounted
 ## Deo's soundtrack (issue #182): which of his tracks play where, from
 ## game/data/music.json. A screen asks for a vibe ("title", "world", "day",
-## "night", "inn", "road": the journey between towns, issue #257, "trouble":
+## "night", "inn": the inn and the road between towns, one group since issue
+## #485, "trouble":
 ## Itanema's screens and the endings, issue #434); the vibe plays the tracks
 ## tagged with it, plus the ones tagged "any" (everywhere but the main menu
 ## and trouble, which keep to their own).
@@ -13,7 +14,7 @@ extends RefCounted
 const PATH := "res://data/music.json"
 ## The vibes the game asks for. Places and seasons narrow them
 ## ("world_winter"), but these are the ones every screen falls back to.
-const VIBES := ["title", "world", "day", "night", "inn", "road", "trouble"]
+const VIBES := ["title", "world", "day", "night", "inn", "trouble"]
 const ANYWHERE := "any"
 const MENU := "title"
 ## Vibes that play only their own tracks, never the "any" ones: the main menu,

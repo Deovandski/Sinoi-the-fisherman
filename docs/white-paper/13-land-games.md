@@ -59,4 +59,4 @@ The results last until the screen closes; they aren't saved. The Debug menu is n
   ![The six land games with their markers: Run for It, Dodge the Herd, Sneak Across, Scare Them Off (a beast's shadow), Duck and Dodge, Ride the Swell (the skiff).](img/2026-12-04-land-heroes.png)
 - **Land-only engines:** a game that makes no sense on a line (a market haggle, a festival game) can be added as a land game without being a fish mode. It needs its own engine.
 - **Stats and achievements kept apart,** such as "Escape the Blue Wozens 10 times".
-- **A `road` music vibe** for the journey and the land games, from Deo's tracks.
+- ~~**A `road` music vibe** for the journey and the land games, from Deo's tracks.~~ The road plays the inn's group since [#485](https://github.com/Deovandski/Sinoi-the-fisherman/issues/485).
