@@ -36,6 +36,11 @@ var interactive := true:
 	set(value):
 		interactive = value
 		mouse_filter = Control.MOUSE_FILTER_STOP if value else Control.MOUSE_FILTER_IGNORE
+		# A controller can focus it and press A to tap it (PadInput, #520).
+		if value:
+			set_meta("pad_focus", true)
+		elif has_meta("pad_focus"):
+			remove_meta("pad_focus")
 
 var _press_at := Vector2.INF
 

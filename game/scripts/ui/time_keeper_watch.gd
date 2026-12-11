@@ -54,6 +54,8 @@ func _init(p_radius := 10) -> void:
 		var k := maxf(1.0, roundf(radius / 10.0))
 		custom_minimum_size = Vector2(radius * 2 + 4, radius * 2 + 10 * k)
 	mouse_filter = Control.MOUSE_FILTER_STOP if opens_panel else Control.MOUSE_FILTER_IGNORE
+	if opens_panel:
+		set_meta("pad_focus", true)   # a controller can focus it and press A (PadInput, #520)
 	tooltip_text = ""
 
 

@@ -1,0 +1,307 @@
+extends SceneTree
+## Controllers, keyboards and the mouse (issue #520): what the player last
+## used, focus for the menus, the fight box's virtual fingers, and the mouse
+## helper (the CPU plays the other finger of a two-finger game).
+##   godot --headless --path game -s res://tests/test_pad_input.gd
+## Exits with code 1 on failure.
+
+const DT := 1.0 / 60.0
+const TWO_FINGERS := ["beat_notes", "crab_thieves", "net_sweep", "shadow_taps", "tap_tempo", "twin_drift"]
+
+var _failures := 0
+var _pad: Node
+
+
+func _initialize() -> void:
+	await process_frame
+	_pad = root.get_node_or_null("PadInput")
+	if _pad == null:
+		_pad = load("res://scripts/autoload/pad_input.gd").new()
+		_pad.name = "PadInput"
+		root.add_child(_pad)
+		await process_frame
+	_kinds()
+	_bindings()
+	await _focus()
+	_one_finger()
+	_two_fingers()
+	_back_to_touch()
+	_mouse_helper()
+	_split_play()
+	await _menus()
+	await _pointer()
+	_banner_fits()
+	_pad.fake = {}
+	_pad.use("touch")
+	if _failures == 0:
+		print("All pad input tests passed.")
+	quit(1 if _failures > 0 else 0)
+
+
+func _kinds() -> void:
+	var t := InputEventScreenTouch.new()
+	t.pressed = true
+	t.device = InputEvent.DEVICE_ID_EMULATION
+	_pad._input(t)
+	_check(_pad.kind == "mouse" and _pad.uses_mouse(), "a touch made by the mouse (device -1) is the mouse")
+	t.device = 0
+	_pad._input(t)
+	_check(_pad.kind == "touch", "a real touch is touch")
+	var b := InputEventJoypadButton.new()
+	b.button_index = JOY_BUTTON_X
+	b.pressed = true
+	_pad._input(b)
+	_check(_pad.kind == "pad" and _pad.uses_buttons(), "a controller button is the pad")
+	var k := InputEventKey.new()
+	k.physical_keycode = KEY_W
+	k.pressed = true
+	_pad._input(k)
+	_check(_pad.kind == "keys" and _pad.uses_buttons(), "a key is the keyboard")
+
+
+func _bindings() -> void:
+	for action in ["finger_1", "finger_2"]:
+		_check(InputMap.has_action(action), "%s is an action" % action)
+	var a := InputEventJoypadButton.new()
+	a.button_index = JOY_BUTTON_A
+	a.pressed = true
+	_check(a.is_action("ui_accept") and a.is_action("finger_1"), "A presses a button, and finger 1 in a fight")
+	var b := InputEventJoypadButton.new()
+	b.button_index = JOY_BUTTON_B
+	b.pressed = true
+	_check(b.is_action("ui_cancel"), "B is back")
+	var rt := InputEventJoypadMotion.new()
+	rt.axis = JOY_AXIS_TRIGGER_RIGHT
+	rt.axis_value = 1.0
+	_check(rt.is_action("finger_2"), "the right trigger puts finger 2 down")
+
+
+## Touch players never see focus; a controller or keyboard gets it on every button.
+func _focus() -> void:
+	var box := VBoxContainer.new()
+	var one := UiParts.button("One", func(): pass)
+	var two := UiParts.button("Two", func(): pass)
+	box.add_child(one)
+	box.add_child(two)
+	root.add_child(box)
+	_pad.use("touch")
+	_check(one.focus_mode == Control.FOCUS_NONE, "with touch, a button takes no focus")
+	_pad.use("pad")
+	_check(one.focus_mode == Control.FOCUS_ALL and two.focus_mode == Control.FOCUS_ALL, "with a controller, every button can take focus")
+	_check(_pad._first_focusable(box) == one, "the first button is the one to focus")
+	var late := UiParts.button("Late", func(): pass)
+	box.add_child(late)
+	await process_frame
+	_check(late.focus_mode == Control.FOCUS_ALL, "a button made while the controller is in use can take focus")
+	_pad.use("touch")
+	_check(one.focus_mode == Control.FOCUS_NONE and late.focus_mode == Control.FOCUS_NONE, "back to touch, focus goes again")
+	box.free()
+
+
+func _stage(mode_id: String) -> FightStage:
+	var stage := FightStage.new()
+	stage.size = Vector2(180, 274)
+	root.add_child(stage)
+	stage.play(FightCatalog.create(mode_id, stage.pad_side(), {"seed": 1}, 0.5))
+	return stage
+
+
+func _run(stage: FightStage, seconds: float) -> void:
+	for i in int(seconds / DT):
+		stage._process(DT)
+
+
+func _one_finger() -> void:
+	_pad.use("pad")
+	var stage := _stage("slide_guide")
+	_pad.fake = {"stick1": Vector2.ZERO, "stick2": Vector2.ZERO, "down1": false, "down2": false}
+	_run(stage, 0.1)
+	var home: Vector2 = stage.cursors().get(1, Vector2(-1, -1))
+	_check(home.distance_to(Vector2(stage.pad_side(), stage.pad_side()) / 2.0) < 1.0, "a one-finger game's cursor starts in the middle")
+	_pad.fake.stick2 = Vector2(1, 0)
+	_run(stage, 0.2)
+	_check(stage.cursors()[1].x > home.x + 10.0, "either stick moves the one finger")
+	_pad.fake.stick2 = Vector2.ZERO
+	_pad.fake.down2 = true
+	_run(stage, 0.1)
+	_check(stage.fingers_left_to_right() == [FightStage.PAD_FINGER], "any finger button puts it down")
+	_pad.fake.stick1 = Vector2(0, -1)
+	var before: Vector2 = stage.cursors()[1]
+	_run(stage, 0.3)
+	_check(stage.cursors()[1].y < before.y - 10.0, "held down, it moves with the stick")
+	_run(stage, 2.0)
+	_check(stage.cursors()[1].y >= 1.0, "it stays on the pad")
+	_pad.fake.down2 = false
+	_run(stage, 0.1)
+	_check(stage.fingers_left_to_right().is_empty(), "letting go lifts it")
+	_pad.fake = {}
+	stage.free()
+
+
+func _two_fingers() -> void:
+	_pad.use("pad")
+	var stage := _stage("twin_drift")
+	_pad.fake = {"stick1": Vector2.ZERO, "stick2": Vector2.ZERO, "down1": true, "down2": true}
+	_run(stage, 0.1)
+	var c: Dictionary = stage.cursors()
+	_check(c.size() == 2 and c[1].x < c[2].x, "a two-finger game has two cursors, finger 1 on the left")
+	_check(stage.fingers_left_to_right() == [FightStage.PAD_FINGER, FightStage.PAD_FINGER + 1], "both buttons put both fingers down")
+	_pad.fake.stick2 = Vector2(0, 1)
+	var left: Vector2 = c[1]
+	_run(stage, 0.3)
+	_check(stage.cursors()[1] == left and stage.cursors()[2].y > c[2].y + 10.0, "the right stick moves only finger 2")
+	_pad.fake = {}
+	stage.free()
+
+
+func _back_to_touch() -> void:
+	_pad.use("pad")
+	var stage := _stage("slide_guide")
+	_pad.fake = {"stick1": Vector2.ZERO, "down1": true}
+	_run(stage, 0.1)
+	_check(not stage.fingers_left_to_right().is_empty(), "the pad's finger is down")
+	_pad.fake = {}
+	_pad.use("touch")
+	_run(stage, 0.1)
+	_check(stage.fingers_left_to_right().is_empty() and stage.cursors().is_empty(), "touching again lifts the pad's finger and hides the cursors")
+	stage.free()
+
+
+## With a mouse, the CPU plays the other half of a two-finger game.
+func _mouse_helper() -> void:
+	_pad.use("mouse")
+	var one := _stage("slide_guide")
+	_check(not one.helper_on(), "a one-finger game has no helper")
+	one.free()
+	for id in TWO_FINGERS:
+		var stage := _stage(id)
+		_check(stage.helper_on(), "%s: the mouse gets a helper" % id)
+		stage._mouse_at = Vector2(5.0, 60.0)
+		var seen := 0
+		for i in int(6.0 / DT):
+			stage._process(DT)
+			if stage._helper != null:
+				for index in stage._helper.fingers:
+					seen += 1
+					_check(int(index) >= FightStage.HELPER_FINGER, "%s: the helper's touches don't take the mouse's index" % id)
+		_check(stage._helper != null and stage._helper.share == "second" and stage._helper.index_offset == FightStage.HELPER_FINGER, "%s: the helper plays the second finger" % id)
+		print("  helper %s: %d finger-frames" % [id, seen])
+		stage.free()
+	_pad.use("touch")
+
+
+## Sharing a two-finger game: a stand-in person plays every first finger,
+## the helper every second one (one autoplay feeds both). The fish still
+## lands.
+func _split_play() -> void:
+	for id in TWO_FINGERS:
+		var caught := 0
+		for seed in [101, 102, 103]:
+			var mode := FightCatalog.create(id, 120.0, {"seed": seed}, 0.5)
+			var person := CpuPlayer.new(mode, 10.0, seed)
+			person.share = "first"
+			var helper := CpuPlayer.new(mode, 10.0, seed + 7)
+			helper.share = "second"
+			helper.index_offset = FightStage.HELPER_FINGER
+			person.person_at = func() -> Vector2: return person.last_at
+			helper.person_at = person.person_at
+			var meter := BotStress.FISH_START
+			var t := 0.0
+			while t < BotStress.FISH_TIME and meter > 0.0 and meter < 1.0:
+				var input: Dictionary = mode.autoplay(DT)
+				meter += person.play_input(DT, input.duplicate(true))
+				meter += helper.play_input(DT, input.duplicate(true))
+				var fingers := {}
+				fingers.merge(person.fingers)
+				fingers.merge(helper.fingers)
+				meter += mode.step(DT, fingers)
+				mode.sounds.clear()
+				meter = clampf(meter, 0.0, 1.0)
+				t += DT
+			if meter >= 1.0:
+				caught += 1
+		print("  shared %s: %d / 3" % [id, caught])
+		_check(caught >= 2, "%s: the person and the helper together land the fish (%d of 3)" % [id, caught])
+
+
+## The home screen with a controller: the first direction focuses a button,
+## and B there does nothing (it never quits the game). A story page with no
+## buttons: A turns it.
+func _menus() -> void:
+	var home: Node = load("res://scenes/main.tscn").instantiate()
+	root.add_child(home)
+	current_scene = home
+	await process_frame
+	await process_frame
+	_pad.use("pad")
+	_pad._input(_button(JOY_BUTTON_DPAD_DOWN))
+	var owner := root.gui_get_focus_owner()
+	_check(owner is BaseButton, "home: the d-pad focuses a button (%s)" % owner)
+	_pad._input(_button(JOY_BUTTON_B))
+	_check(current_scene == home and is_instance_valid(home), "home: B doesn't leave the game")
+	home.free()
+	var intro: Node = load("res://scenes/intro.tscn").instantiate()
+	root.add_child(intro)
+	current_scene = intro
+	await process_frame
+	await process_frame
+	root.gui_release_focus()
+	var before: int = intro.shown()
+	_pad._input(_button(JOY_BUTTON_A))
+	await process_frame
+	_check(intro.shown() > before or intro.now() > 0.0, "intro: A turns the page (%d -> %d)" % [before, intro.shown()])
+	intro.free()
+	current_scene = null
+	_pad.use("touch")
+
+
+## The pointer: the right stick moves it outside a fight, RB clicks, and it
+## hides when touch comes back.
+func _pointer() -> void:
+	var box := Control.new()
+	box.size = Vector2(180, 320)
+	root.add_child(box)
+	_pad.use("pad")
+	_pad.fake = {"stick2": Vector2(1, 0), "down2": false}
+	_pad._process(0.2)
+	var first: Vector2 = _pad.pointer_at
+	_check(first.x >= 0.0, "the right stick shows the pointer")
+	_pad._process(0.2)
+	_check(_pad.pointer_at.x > first.x, "and moves it")
+	_pad.fake = {"stick2": Vector2.ZERO, "down2": true}
+	_pad._process(0.05)
+	_check(_pad._pointer_down, "RB holds the pointer's click")
+	_pad.fake = {"stick2": Vector2.ZERO, "down2": false}
+	_pad._process(0.05)
+	_check(not _pad._pointer_down, "letting go releases it")
+	_pad.fake = {}
+	_pad.use("touch")
+	_pad._process(0.05)
+	_check(_pad.pointer_at.x < 0.0, "touch hides the pointer")
+	box.free()
+
+
+## The helper's banner is a sentence: in any language it fits the card,
+## smaller first, then on two lines (the "Text fits" rule).
+func _banner_fits() -> void:
+	var font := ThemeDB.fallback_font
+	for line in ["The CPU plays your other finger", "Die CPU spielt deinen zweiten Finger", "CPU main jari anda yang satu lagi"]:
+		var fit: Array = FightStage._fit_banner_line(line, 10, 110.0)
+		var ok: bool = int(fit[0]) >= 6
+		for l in fit[1]:
+			ok = ok and font.get_string_size(l, HORIZONTAL_ALIGNMENT_LEFT, -1, int(fit[0])).x <= 110.0
+		_check(ok, "the banner fits: %s (size %d, %d lines)" % [line, fit[0], (fit[1] as Array).size()])
+	_check(FightStage._fit_banner_line("Twin Drift", 10, 110.0) == [10, ["Twin Drift"]], "a short banner stays as it was")
+
+
+func _button(b: int) -> InputEventJoypadButton:
+	var e := InputEventJoypadButton.new()
+	e.button_index = b
+	e.pressed = true
+	return e
+
+
+func _check(condition: bool, label: String) -> void:
+	if not condition:
+		_failures += 1
+		print("FAIL: " + label)

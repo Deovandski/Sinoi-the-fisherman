@@ -523,10 +523,6 @@
   "en": "JSON, one file per kind of thing",
   "t": "JSON，每类东西一个文件"
  },
- "af9a719818a0": {
-  "en": "It's touch first. The fight box needs at most two fingers of one hand (index and middle), and starts out playable with one. Android's back button and the browser's back go back a screen everywhere (issue #108).",
-  "t": "触屏优先。搏斗框最多只需一只手的两根手指（食指和中指），一开始用一根手指也能玩。安卓的返回键和浏览器的返回在任何地方都会回到上一个界面（issue #108）。"
- },
  "b0823d7eb4e6": {
   "en": "pulls every name players see into the translations",
   "t": "把玩家看到的每个名字都送去翻译"
@@ -598,6 +594,10 @@
  "c264df20f962": {
   "en": "The offline app",
   "t": "离线应用"
+ },
+ "c3465b0a90d4": {
+  "en": "It's touch first. The fight box needs at most two fingers of one hand (index and middle), and starts out playable with one. Android's back button and the browser's back go back a screen everywhere (issue #108). Controllers and the keyboard work too, for the Steam release: the sticks move two fingers over the pad, and with a mouse the CPU plays the second finger of a two-finger game (issue #520).",
+  "t": "触屏优先。搏斗框最多只需一只手的两根手指（食指和中指），一开始用一根手指也能玩。安卓的返回键和浏览器的返回在任何地方都会回到上一个界面（issue #108）。手柄和键盘也能玩，为 Steam 版做准备：摇杆在操作区上移动两根手指；用鼠标时，双指游戏的第二根手指由 CPU 来按（issue #520）。"
  },
  "c391cb9d3b2f": {
   "en": "Claude writes most of the code, so the checks are there to catch Claude's mistakes before a player does. A change to how the game behaves comes with a test, and a bug found in review gets a test that would have caught it.",

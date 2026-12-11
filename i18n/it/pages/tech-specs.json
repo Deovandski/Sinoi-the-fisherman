@@ -523,10 +523,6 @@
   "en": "JSON, one file per kind of thing",
   "t": "JSON, un file per ogni tipo di cosa"
  },
- "af9a719818a0": {
-  "en": "It's touch first. The fight box needs at most two fingers of one hand (index and middle), and starts out playable with one. Android's back button and the browser's back go back a screen everywhere (issue #108).",
-  "t": "Il touch viene prima. Il riquadro di lotta richiede al massimo due dita di una mano (indice e medio), e all’inizio si gioca con uno. Il tasto indietro di Android e l’indietro del browser tornano indietro di una schermata ovunque (issue #108)."
- },
  "b0823d7eb4e6": {
   "en": "pulls every name players see into the translations",
   "t": "porta nelle traduzioni ogni nome che vedono i giocatori"
@@ -598,6 +594,10 @@
  "c264df20f962": {
   "en": "The offline app",
   "t": "L’app offline"
+ },
+ "c3465b0a90d4": {
+  "en": "It's touch first. The fight box needs at most two fingers of one hand (index and middle), and starts out playable with one. Android's back button and the browser's back go back a screen everywhere (issue #108). Controllers and the keyboard work too, for the Steam release: the sticks move two fingers over the pad, and with a mouse the CPU plays the second finger of a two-finger game (issue #520).",
+  "t": "Il touch viene prima. Il riquadro di lotta richiede al massimo due dita di una mano (indice e medio), e all’inizio si gioca con uno. Il tasto indietro di Android e l’indietro del browser tornano indietro di una schermata ovunque (issue #108). Funzionano anche controller e tastiera, in vista dell'uscita su Steam: le levette muovono due dita sul riquadro e, con il mouse, la CPU gioca il secondo dito dei giochi a due dita (issue #520)."
  },
  "c391cb9d3b2f": {
   "en": "Claude writes most of the code, so the checks are there to catch Claude's mistakes before a player does. A change to how the game behaves comes with a test, and a bug found in review gets a test that would have caught it.",

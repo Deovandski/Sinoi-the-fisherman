@@ -523,10 +523,6 @@
   "en": "JSON, one file per kind of thing",
   "t": "JSON, satu fail bagi setiap jenis benda"
  },
- "af9a719818a0": {
-  "en": "It's touch first. The fight box needs at most two fingers of one hand (index and middle), and starts out playable with one. Android's back button and the browser's back go back a screen everywhere (issue #108).",
-  "t": "Sentuhan diutamakan. Kotak lawan memerlukan paling banyak dua jari sebelah tangan (telunjuk dan jari tengah), dan boleh dimainkan dengan satu jari pada mulanya. Butang kembali Android dan butang kembali pelayar kembali satu skrin di mana-mana sahaja (isu #108)."
- },
  "b0823d7eb4e6": {
   "en": "pulls every name players see into the translations",
   "t": "menarik setiap nama yang dilihat pemain ke dalam terjemahan"
@@ -598,6 +594,10 @@
  "c264df20f962": {
   "en": "The offline app",
   "t": "Aplikasi luar talian"
+ },
+ "c3465b0a90d4": {
+  "en": "It's touch first. The fight box needs at most two fingers of one hand (index and middle), and starts out playable with one. Android's back button and the browser's back go back a screen everywhere (issue #108). Controllers and the keyboard work too, for the Steam release: the sticks move two fingers over the pad, and with a mouse the CPU plays the second finger of a two-finger game (issue #520).",
+  "t": "Sentuhan diutamakan. Kotak lawan memerlukan paling banyak dua jari sebelah tangan (telunjuk dan jari tengah), dan boleh dimainkan dengan satu jari pada mulanya. Butang kembali Android dan butang kembali pelayar kembali satu skrin di mana-mana sahaja (isu #108). Pengawal dan papan kekunci juga berfungsi, untuk keluaran Steam: kayu bedik menggerakkan dua jari di atas pad, dan dengan tetikus CPU memainkan jari kedua dalam permainan dua jari (issue #520)."
  },
  "c391cb9d3b2f": {
   "en": "Claude writes most of the code, so the checks are there to catch Claude's mistakes before a player does. A change to how the game behaves comes with a test, and a bug found in review gets a test that would have caught it.",

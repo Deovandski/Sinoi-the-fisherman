@@ -4,8 +4,11 @@ extends RefCounted
 ##
 ## Android: Godot's Input.get_accelerometer(). Web: Godot doesn't read the
 ## browser's sensors, so this listens to the `devicemotion` event through
-## JavaScriptBridge. Desktops (and phones without a sensor) never report
-## anything, and `available()` stays false so the mode falls back to rubbing.
+## JavaScriptBridge. A controller with motion sensors (the Steam Deck, a
+## DualSense, a Switch Pro controller; issue #520) counts too, on any
+## platform: shake the controller. Desktops without one (and phones without
+## a sensor) never report anything, and `available()` stays false so the mode
+## falls back to rubbing.
 
 var _web: JavaScriptObject = null
 var _seen := false
@@ -34,6 +37,8 @@ func read() -> Vector3:
 		v = Vector3(float(_web.x), float(_web.y), float(_web.z))
 	else:
 		v = Input.get_accelerometer()
+	if v.length() <= 0.1:
+		v = _controller()
 	if v.length() > 0.1:
 		_seen = true
 	return v
@@ -41,3 +46,15 @@ func read() -> Vector3:
 
 func available() -> bool:
 	return _seen
+
+
+## The first controller with motion sensors: its accelerometer, gravity
+## included (m/s^2, like a phone's). Its sensors are switched on the first time.
+func _controller() -> Vector3:
+	for device in Input.get_connected_joypads():
+		if not Input.has_joy_motion_sensors(device):
+			continue
+		if not Input.is_joy_motion_sensors_enabled(device):
+			Input.set_joy_motion_sensors_enabled(device, true)
+		return Input.get_joy_accelerometer(device)
+	return Vector3.ZERO

@@ -35,7 +35,10 @@ static func games() -> Array:
 
 ## One fight of `game` at `difficulty` and `skill` (both 0-10), from `seed`:
 ## {"caught": true when the meter filled in time, "time": seconds played}.
-static func fight(game: Dictionary, difficulty: int, skill: int, seed: int) -> Dictionary:
+## With `pad_cursor_time` over 0 a controller plays instead of the CPU player
+## (PadBot, issue #520): the best moves, reached with stick cursors that cross
+## the pad in that many seconds (`skill` is then unused).
+static func fight(game: Dictionary, difficulty: int, skill: int, seed: int, pad_cursor_time := 0.0) -> Dictionary:
 	var d := difficulty / 10.0
 	var mode: FightMode
 	var meter := FISH_START
@@ -49,7 +52,7 @@ static func fight(game: Dictionary, difficulty: int, skill: int, seed: int) -> D
 		mode = FightCatalog.create(str(game.id), 120.0, {"seed": seed}, d)
 	if mode == null:
 		return {"caught": false, "time": 0.0}
-	var cpu := CpuPlayer.new(mode, float(skill), seed)
+	var cpu: RefCounted = PadBot.new(mode, pad_cursor_time, seed) if pad_cursor_time > 0.0 else CpuPlayer.new(mode, float(skill), seed)
 	var speed := FightCatalog.speed()
 	var t := 0.0
 	while t < limit:

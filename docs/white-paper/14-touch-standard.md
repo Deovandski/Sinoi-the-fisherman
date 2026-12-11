@@ -103,6 +103,27 @@ Deovandski, 2026-12-07, looking at Tap Tempo's corner arrows on the drum: "inste
 - **Other games** keep their arrows until they give their targets a zone.
 - **Above difficulty 7** the light turns off with the other guides (#384).
 
+## Controllers, the keyboard and the mouse (#520)
+
+Deovandski (2026-12-11, for the Steam release, #518): "we will aim for full compatibility", and "For the 'two finger games' have one of them auto play if it is a mouse so get it compatible". Touch stays first; the rest is added on top, in one place (`PadInput`, `scripts/autoload/pad_input.gd`).
+
+- **One entry point.** No mini-game reads the screen: `FightStage` turns touches into fingers on the pad (`touch()` and the `fingers` map), and every fish game and land game reads only those. So a controller is two **virtual fingers** fed into the same `_press()` and `_drag()` as a real finger, with the same rules (the intro hold, the finger limit, the guides). No mini-game changed.
+- **The sticks:** finger 1 is the left stick (or the d-pad, or the arrow keys) with A, LB or LT (or Space); finger 2 is the right stick with RB or RT. A one-finger game takes either stick and any of those buttons. A stick held all the way crosses the pad in 0.6 s, slower near the middle for aiming. A dim ring shows where each cursor would touch down.
+- **The mouse helper:** a mouse is one finger, so in a two-finger game the CPU player plays the **second finger**: whenever the game needs two fingers at once, the one farther from the mouse is the CPU's (skill 8, in purple); every other touch is the player's. A first try split the pad into halves; Tap Tempo's two-at-once notes (the drum's middle and its rim, side by side) showed why that's wrong.
+- **The gyro:** a shake game reads `MotionSensor`, which now also takes a controller's accelerometer (the Steam Deck's, a DualSense's).
+- **Menus:** once a controller or the keyboard is used, every button can take focus (touch players never see a focus outline). The d-pad moves it, A presses, and B (or Esc) is back through BackNav, which does nothing on the home screen. A control made for a tap that isn't a Button sets the `pad_focus` meta and A taps it. A with nothing to focus taps the middle of the screen (the story pages). Everything else (the world map, the backpack's drag and drop) is reached with a **pointer**: the right stick and RB, outside a fight.
+
+### What a stick costs each game (the measurement)
+
+`tests/pad_stress.gd` plays every game at difficulty 5, three tries each: the CPU player at skill 10 and 5, next to `PadBot`, a player who knows the best move (the autoplay) but has to reach it with a stick cursor and touch down only once it's there. The results (Research by Deovandski and Claude; 2026-12-11):
+
+- **Fine with the 0.6 s cursor (25 of 40):** every game where a finger follows something or holds, among them Slide Guide, Wake Trail, Shake & Rub, Twin Drift, River Run, Net Sweep and most land games.
+- **Fine with a faster cursor (0.3 s), so a tuning question (9):** Tap Tempo, Reel Spin, Beat Notes, Wave Ride, Ice Jig, Grill the Fish, Braid the Rope, Grind the Coral, Dodge the Herd.
+- **Need their own controller design (6):** Slingshot Cast, Shadow Taps, Weed Cut, Crab Thieves, Scare Them Off, Cut the Bait. Their targets appear anywhere on the pad faster than a cursor travels. Ideas for the feature-complete pass: snap the cursor to the nearest target, or one face button per target.
+- The Steam Deck's trackpads, read as absolute positions through Steam Input (#518), play like a finger, so on a Deck most of this gap should close.
+
+The per-game tuning, and re-locking the Ready games after it, wait for feature complete (#518).
+
 ## Godot
 
 Nothing here comes near an engine limit. A second copy of a mode beside the fight costs next to nothing (modes are plain objects drawing lines and circles), and the `canvas_items` stretch draws everything at the phone's own resolution. The preview needs its own clipped area, mutes its sounds and restarts from a seed so the loop is the same every time.

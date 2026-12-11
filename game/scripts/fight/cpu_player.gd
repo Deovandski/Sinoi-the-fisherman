@@ -31,6 +31,23 @@ var skill := 10.0
 ## The fingers it holds now, touch index -> pad position (for mode.step()).
 var fingers := {}
 
+## Sharing a two-finger game with a person (the mouse helper, #520;
+## Deovandski, 2026-12-11: "have one of them auto play if it is a mouse"):
+## `share` "second" plays only the second finger: whenever the game needs two
+## fingers at once, the one farther from the person (`person_at`, where their
+## pointer is) is this player's, and every other touch is left to the person.
+## "first" plays exactly the person's part instead (a stand-in, for the tests),
+## and "" plays everything. Who plays which is decided when a finger goes down
+## and kept until it lifts. `index_offset` moves its touch indexes clear of
+## the person's.
+var share := ""
+var person_at := Callable()
+var index_offset := 0
+## Where this player last touched or held (the tests' stand-in person).
+var last_at := Vector2(-1.0, -1.0)
+var _down := {}        # the autoplay's finger index -> pad position, held now (all of them)
+var _role := {}        # the autoplay's finger index -> "second" or "first"
+
 var _rng := RandomNumberGenerator.new()
 var _clock := 0.0
 var _queue: Array = []        # [when to do it, the autoplay's input]
@@ -62,12 +79,19 @@ func wobble() -> float:
 ## One frame: asks the autoplay what a good player would do now and does it
 ## as this player would. Returns the meter change from its touches.
 func play(delta: float) -> float:
+	if mode == null or not mode.has_autoplay():
+		_clock += delta
+		return 0.0
+	return play_input(delta, mode.autoplay(delta))
+
+
+## The same, with the autoplay's input for this frame already asked for (two
+## players sharing one game must not both ask: an autoplay hands each move
+## out once).
+func play_input(delta: float, input: Dictionary) -> float:
 	_clock += delta
 	var change := 0.0
-	if mode == null or not mode.has_autoplay():
-		return change
-	var input: Dictionary = mode.autoplay(delta)
-	_queue.append([_clock + reaction(), _without_repeats(input)])
+	_queue.append([_clock + reaction(), _without_repeats(_assign(input))])
 	# A slip: let go of everything for a moment.
 	if _slip_left > 0.0:
 		_slip_left -= delta
@@ -82,20 +106,75 @@ func play(delta: float) -> float:
 		if _slip_left > 0.0:
 			continue
 		for t in item.get("touches", []):
-			var at := _off(t[1], int(t[0]))
-			change += mode.touch(t[0], at, t[2])
+			if not _mine(str(t[3]) if t.size() > 3 else ""):
+				continue
+			var index := int(t[0]) + index_offset
+			var at := _off(t[1], index)
+			change += mode.touch(index, at, t[2])
+			last_at = at
 			if t[2]:
-				fingers[t[0]] = at
+				fingers[index] = at
 			else:
-				fingers.erase(t[0])
+				fingers.erase(index)
 		if item.has("fingers"):
-			latest = item.fingers
+			latest = item
 	if latest != null:
 		var held := {}
-		for index in latest:
-			held[index] = _off(latest[index], int(index))
+		var roles: Dictionary = latest.get("roles", {})
+		for index in latest.fingers:
+			if _mine(str(roles.get(index, ""))):
+				held[int(index) + index_offset] = _off(latest.fingers[index], int(index) + index_offset)
+				last_at = held[int(index) + index_offset]
 		fingers = held
 	return change
+
+
+func _mine(role: String) -> bool:
+	return share == "" or role == share
+
+
+## Marks who plays each of the autoplay's fingers ("first" or "second"),
+## from what it holds down: a finger that goes down while another is down is
+## a second finger, and of two going down together the one farther from the
+## person is. Every touch carries its finger's role, so a late press or lift
+## still goes to the right player.
+func _assign(input: Dictionary) -> Dictionary:
+	if share == "":
+		return input
+	var out := input.duplicate()
+	var presses := []
+	var touches := []
+	for t in input.get("touches", []):
+		if t[2]:
+			presses.append(t)
+		else:
+			touches.append([t[0], t[1], t[2], str(_role.get(int(t[0]), "first"))])
+			_down.erase(int(t[0]))
+	var held: Dictionary = input.get("fingers", {})
+	if input.has("fingers"):
+		for index in _down.keys():
+			if not held.has(index) and not presses.any(func(p): return int(p[0]) == index):
+				_down.erase(index)
+		for index in held:
+			if not _down.has(int(index)):
+				presses.append([int(index), held[index], true, "held"])
+	var person: Vector2 = person_at.call() if person_at.is_valid() else Vector2(-1000.0, -1000.0)
+	presses.sort_custom(func(a, b): return (a[1] as Vector2).distance_to(person) < (b[1] as Vector2).distance_to(person))
+	for p in presses:
+		var index := int(p[0])
+		var others := _down.keys().filter(func(i): return i != index)
+		var second_down := others.any(func(i): return _role.get(i, "") == "second")
+		_role[index] = "second" if not others.is_empty() and not second_down else "first"
+		_down[index] = p[1]
+		if p.size() < 4:
+			touches.append([p[0], p[1], true, _role[index]])
+	out.touches = touches
+	if input.has("fingers"):
+		var roles := {}
+		for index in held:
+			roles[index] = _role.get(int(index), "first")
+		out["roles"] = roles
+	return out
 
 
 ## A late player gets told about the same tap again while it's still on the

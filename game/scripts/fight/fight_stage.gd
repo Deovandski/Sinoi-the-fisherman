@@ -56,6 +56,7 @@ const FINGER := Color("eef6fa")
 const RIGHT := Color("06d6a0")
 const OFF := Color("ef476f")
 const TAP := Color("ffd166")
+const HELPER := Color("9b5de5")   # the mouse helper's fingers (#520)
 ## How long a swipe's trail lasts behind the finger (seconds).
 const TRAIL_TIME := 0.25
 ## Above this difficulty (7 of 10) the touch guides go (issue #384): no
@@ -126,10 +127,27 @@ var _preview: ModePreview
 var _banner_kind := ""    # the section banner's touch helper (issue #333)
 var _trails := {}         # touch index -> [[pad position, msec], ...] (Swipe modes)
 var _clock := FightClock.new()   # the fight's own clock: a frozen frame can't jump it (issue #449)
+## A controller's two virtual fingers (issue #520): stick n (1 left, 2 right)
+## moves cursor n over the pad, its button or trigger puts it down. They play
+## through _press() and _drag() like real fingers, with these touch indexes.
+const PAD_FINGER := 100
+## Seconds a stick held all the way takes to cross the pad.
+const CURSOR_TIME := 0.6
+## The mouse helper's touch indexes, and how well it plays (0-10): with a
+## mouse, the CPU plays the second finger of a two-finger game (Deovandski,
+## 2026-12-11: "For the two finger games have one of them auto play if it is
+## a mouse").
+const HELPER_FINGER := 200
+const HELPER_SKILL := 8.0
+var _cursor := {}         # n -> pad position of virtual finger n
+var _cursor_down := {}    # n -> true while its button is held
+var _helper: CpuPlayer = null
+var _mouse_at := Vector2(-1.0, -1.0)   # the mouse on the pad: the CPU takes the second finger farther from it
 
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_to_group("fight_stage")
 	_sounds = Blip.build_all()
 	for i in 4:
 		var player := AudioStreamPlayer.new()
@@ -360,6 +378,8 @@ func _set_mode(new_mode: FightMode) -> void:
 	mode = new_mode
 	mode.side = _side
 	_gap = FightCatalog.gap(mode.id)
+	_helper = null
+	_cursor.clear()
 
 
 # --- Layout ---------------------------------------------------------------------
@@ -422,12 +442,16 @@ func _process(delta: float) -> void:
 			play_sound("tock")
 	else:
 		_flash_left -= delta
+		if not demo:
+			_pad_fingers(delta)
 		var fingers := {}
 		for i in _pad_touches:
 			if _touches.has(i):
 				fingers[i] = _to_pad(_touches[i])
 		if demo:
 			fingers = _demo_input(game_delta)
+		elif helper_on():
+			fingers.merge(_helper_input(game_delta))
 		_keep_trails(fingers)
 		var playing := mode
 		# The fight's own clock runs at the box's speed and never jumps more
@@ -455,6 +479,116 @@ func _demo_input(delta: float) -> Dictionary:
 	return _cpu.fingers
 
 
+## A banner line at `size`, made smaller one size at a time (never below 6)
+## until it fits `room`, then split between words: [size, [lines]].
+static func _fit_banner_line(line: String, size: int, room: float) -> Array:
+	var font := ThemeDB.fallback_font
+	while size > 6 and font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x > room:
+		size -= 1
+	if font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x <= room or not line.contains(" "):
+		return [size, [line]]
+	var out: Array = []
+	var now := ""
+	for word in line.split(" "):
+		var next := word if now == "" else now + " " + word
+		if now != "" and font.get_string_size(next, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x > room:
+			out.append(now)
+			now = word
+		else:
+			now = next
+	out.append(now)
+	return [size, out]
+
+
+## True while a fight is on screen and the player (not the Demo) plays it:
+## the sticks and buttons are its fingers then, not the menus' (#520).
+func playing_now() -> bool:
+	return mode != null and is_visible_in_tree() and not demo
+
+
+# --- Controllers and the mouse (issue #520) ----------------------------------------
+
+func _pad() -> Node:
+	return get_node_or_null("/root/PadInput")
+
+
+## One frame of the controller's virtual fingers: move each cursor by its
+## stick, and press, drag or lift it with its button. A one-finger game
+## takes either stick and any finger button.
+func _pad_fingers(delta: float) -> void:
+	var pad := _pad()
+	if pad == null:
+		return
+	var count := mini(mode.max_fingers(), 2)
+	if not pad.uses_buttons():
+		# Back to touch or the mouse: lift whatever the pad held, hide the cursors.
+		for n in _cursor_down.keys():
+			_press(PAD_FINGER + n - 1, _cursor_stage(n), false)
+		_cursor_down.clear()
+		_cursor.clear()
+		return
+	for n in range(1, count + 1):
+		var move: Vector2 = pad.stick(n)
+		var down: bool = pad.finger_down(n)
+		if count == 1:
+			var other: Vector2 = pad.stick(2)
+			if other.length() > move.length():
+				move = other
+			down = down or pad.finger_down(2)
+		if not _cursor.has(n):
+			_cursor[n] = _cursor_home(n, count)
+		var at: Vector2 = _cursor[n] + move * (_side / CURSOR_TIME) * delta
+		_cursor[n] = Vector2(clampf(at.x, 1.0, _side - 1.0), clampf(at.y, 1.0, _side - 1.0))
+		var index := PAD_FINGER + n - 1
+		if down and not _cursor_down.has(n):
+			_cursor_down[n] = true
+			_press(index, _cursor_stage(n), true)
+		elif down:
+			_drag(index, _cursor_stage(n))
+		elif _cursor_down.has(n):
+			_cursor_down.erase(n)
+			_press(index, _cursor_stage(n), false)
+
+
+## Where a cursor starts: the middle, or a third of the way in from each side.
+func _cursor_home(n: int, count: int) -> Vector2:
+	if count < 2:
+		return Vector2(_side / 2.0, _side / 2.0)
+	return Vector2(_side * (1.0 if n == 1 else 2.0) / 3.0, _side / 2.0)
+
+
+## Cursor n's place in this control: below its pad point by the gap, as a
+## finger would be, so _to_pad() gives back the pad point.
+func _cursor_stage(n: int) -> Vector2:
+	return box_rect().position + (_cursor.get(n, Vector2.ZERO) as Vector2) + Vector2(0.0, _gap)
+
+
+## The virtual fingers' pad positions, for drawing (resting ones too).
+func cursors() -> Dictionary:
+	return _cursor.duplicate()
+
+
+## True while the mouse helper plays: a mouse in a two-finger game.
+func helper_on() -> bool:
+	var pad := _pad()
+	return pad != null and pad.uses_mouse() and mode != null and mode.max_fingers() >= 2 and mode.has_autoplay()
+
+
+## One frame of the mouse helper: whenever the game needs two fingers at
+## once, the CPU player plays the one farther from the mouse; every other
+## touch is the player's. Its touches go to the mode, and the fingers it
+## holds are returned for step().
+func _helper_input(delta: float) -> Dictionary:
+	if _helper == null or _helper.mode != mode:
+		_helper = CpuPlayer.new(mode, HELPER_SKILL, Time.get_ticks_msec())
+		_helper.share = "second"
+		_helper.index_offset = HELPER_FINGER
+		_helper.person_at = func() -> Vector2: return _mouse_at
+		show_banner(tr("The CPU plays your other finger"))
+	_report(_helper.play(delta))
+	return _helper.fingers
+
+
 func _report(amount: float) -> void:
 	if amount != 0.0:
 		changed.emit(amount)
@@ -463,39 +597,61 @@ func _report(amount: float) -> void:
 func _input(event: InputEvent) -> void:
 	if mode == null or not is_visible_in_tree() or demo:
 		return
-	if held:
-		# Keep track of lifted fingers, judge nothing.
-		if event is InputEventScreenTouch and not event.pressed:
-			_touches.erase(event.index)
+	if event is InputEventMouseMotion and event.device != InputEvent.DEVICE_ID_EMULATION:
+		# Where the mouse is, for the mouse helper (#520).
+		_mouse_at = _to_pad((make_input_local(event) as InputEventMouseMotion).position)
 		return
 	if event is InputEventScreenTouch:
 		var at: Vector2 = (make_input_local(event) as InputEventScreenTouch).position
-		if event.pressed:
-			_touches[event.index] = at
-			if holding():
-				# The first time, the card holds: the touch waits (issue #347).
-				return
-			if not switching() and _touch_zone().grow(4.0).has_point(at) and _pad_touches.size() < mode.max_fingers():
-				_pad_touches[event.index] = true
-				_intro_left = 0.0
-				_report(mode.touch(event.index, _to_pad(at), true))
-			elif not switching():
-				_nudge_wrong_spot(at)
-		else:
-			_touches[event.index] = at
-			if _pad_touches.has(event.index):
-				_pad_touches.erase(event.index)
-				_report(mode.touch(event.index, _to_pad(at), false))
-			_touches.erase(event.index)
+		if event.device == InputEvent.DEVICE_ID_EMULATION:
+			_mouse_at = _to_pad(at)
+		_press(event.index, at, event.pressed)
 	elif event is InputEventScreenDrag:
 		var to: Vector2 = (make_input_local(event) as InputEventScreenDrag).position
-		_touches[event.index] = to
-		# A finger already down when a fish's next section starts counts as
-		# soon as it moves, without having to lift first.
-		if not _pad_touches.has(event.index) and _intro_left <= 0.0 and not switching() \
-				and _touch_zone().has_point(to) and _pad_touches.size() < mode.max_fingers():
-			_pad_touches[event.index] = true
-			_report(mode.touch(event.index, _to_pad(to), true))
+		if event.device == InputEvent.DEVICE_ID_EMULATION:
+			_mouse_at = _to_pad(to)
+		_drag(event.index, to)
+
+
+## A finger goes down or lifts at `at` (this control's space). Real touches
+## and the controller's virtual fingers (#520) both come through here, so they
+## follow the same rules.
+func _press(index: int, at: Vector2, pressed: bool) -> void:
+	if held:
+		# Keep track of lifted fingers, judge nothing.
+		if not pressed:
+			_touches.erase(index)
+		return
+	if pressed:
+		_touches[index] = at
+		if holding():
+			# The first time, the card holds: the touch waits (issue #347).
+			return
+		if not switching() and _touch_zone().grow(4.0).has_point(at) and _pad_touches.size() < mode.max_fingers():
+			_pad_touches[index] = true
+			_intro_left = 0.0
+			_report(mode.touch(index, _to_pad(at), true))
+		elif not switching():
+			_nudge_wrong_spot(at)
+	else:
+		_touches[index] = at
+		if _pad_touches.has(index):
+			_pad_touches.erase(index)
+			_report(mode.touch(index, _to_pad(at), false))
+		_touches.erase(index)
+
+
+## A finger that's down moves to `to`.
+func _drag(index: int, to: Vector2) -> void:
+	if held:
+		return
+	_touches[index] = to
+	# A finger already down when a fish's next section starts counts as
+	# soon as it moves, without having to lift first.
+	if not _pad_touches.has(index) and _intro_left <= 0.0 and not switching() \
+			and _touch_zone().has_point(to) and _pad_touches.size() < mode.max_fingers():
+		_pad_touches[index] = true
+		_report(mode.touch(index, _to_pad(to), true))
 
 
 ## Stage position -> pad space: the point `gap` pixels above the finger.
@@ -580,6 +736,17 @@ func _draw_box() -> void:
 		if demo and _cpu != null:
 			for index in _cpu.fingers:
 				FightMode.ring(_view, _cpu.fingers[index], 5.0 if _gap > 0.0 else 9.0, FINGER, 2.0)
+		# The mouse helper's fingers (#520), in its own colour so the player
+		# tells them from their own.
+		if helper_on() and _helper != null:
+			for index in _helper.fingers:
+				FightMode.ring(_view, _helper.fingers[index], 5.0 if _gap > 0.0 else 9.0, HELPER, 2.0)
+		# A controller's resting cursors (#520): a dim ring where each would
+		# touch down. A pressed one shows as a finger, like any other.
+		for n in _cursor:
+			if not _cursor_down.has(n):
+				FightMode.ring(_view, _cursor[n], 4.0, Color(FINGER, 0.55), 1.0)
+				_view.draw_circle(_cursor[n], 1.0, Color(FINGER, 0.55))
 	var border := Color("6fa3c0")
 	var line := 1.0
 	if switching():
@@ -818,8 +985,16 @@ func _draw_overlay() -> void:
 	elif _banner_left > 0.0:
 		# The banner: a large first line, any further lines (after "\n")
 		# smaller, and at a section change the touch helper beside it.
-		var lines := _banner.split("\n")
 		var helper := 34.0 if _banner_kind != "" else 0.0
+		# Each line fits the card (the "Text fits" rule, #346): a size smaller
+		# at a time, never below 6, then onto more lines (#520's longer banner).
+		var lines: Array = []   # [text, size, colour]
+		var room := card.size.x - helper - 6.0
+		var parts := _banner.split("\n")
+		for i in parts.size():
+			var fit := _fit_banner_line(parts[i], 10 if i == 0 else 7, room)
+			for l in fit[1]:
+				lines.append([l, fit[0], Color("ffd166") if i == 0 else Color("c9dbe4")])
 		var height := maxf(18.0 + 11.0 * (lines.size() - 1), 44.0 if helper > 0.0 else 0.0)
 		var strip := Rect2(card.position.x, card.get_center().y - height / 2.0, card.size.x, height)
 		if helper > 0.0 and _banner == "":
@@ -835,6 +1010,5 @@ func _draw_overlay() -> void:
 			TouchHelper.draw(_overlay, spot, _banner_kind, now)
 			text_x += -helper / 2.0 if rtl else helper / 2.0
 		var y0 := strip.get_center().y - 11.0 * (lines.size() - 1) / 2.0
-		FightMode.text(_overlay, Vector2(text_x, y0), lines[0], Color("ffd166"), 10)
-		for i in range(1, lines.size()):
-			FightMode.text(_overlay, Vector2(text_x, y0 + 11.0 * i), lines[i], Color("c9dbe4"), 7)
+		for i in lines.size():
+			FightMode.text(_overlay, Vector2(text_x, y0 + 11.0 * i), lines[i][0], lines[i][2], lines[i][1])
