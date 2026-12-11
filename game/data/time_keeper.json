@@ -4,7 +4,8 @@
 		"Ported once from the World Lore (Deovandski/HusbandOutWorld: tools/time_keeper.py read() of Legacy/Behind The Scenes/Spreadsheets/World Calendar & UOM.xlsx, sheet UOM, and content/site.json's time_keeper), as Deovandski asked on 2026-12-10: 'since the timekeeper code won't change, you can port the code directly from #husbandOutWorld repo'.",
 		"'hunks' run from sunrise: 'name', 'compare' (the hours it's like), 'part' (Daytime or Nighttime, the workbook's tables) and 'colors' (the two ends of its colour strip).",
 		"'start' is the minute of the day the first one begins (6am); each lasts 'minutes'. On the dial the first starts at 6 o'clock and they run clockwise.",
-		"'picture' and 'dial' are the series' Time Keeper picture and where its coloured ring sits in it, in its own pixels, for the website's Time Keeper (site/img/time-keeper.webp is that picture, shrunk)."
+		"'picture' and 'dial' are the series' Time Keeper picture and where its coloured ring sits in it, in its own pixels, for the website's Time Keeper (site/img/time-keeper.webp is that picture, shrunk).",
+		"The game's watch is that picture too (issue #491): tools/time_keeper_art.py shrinks it so its dial is each watch's radius (game/assets/lore/time_keeper_<radius>.png), and the game draws only the lit half timehunk on top."
 	],
 	"start": 360,
 	"minutes": 90,

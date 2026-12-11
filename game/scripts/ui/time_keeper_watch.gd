@@ -1,15 +1,25 @@
 class_name TimeKeeperWatch
 extends Control
-## The Time Keeper as a small pixel pocket watch (issue #467; Deovandski,
-## 2026-12-10: a pixel watch). Its dial is the sixteen half timehunks in
-## their colours, running clockwise from sunrise at 6 o'clock as on the
-## series' Time Keeper; the one it is now is lit, with a hand at the time.
-## The dial maths is ported from HusbandOutWorld's time-keeper.js (TimeKeeper).
+## The Time Keeper (issue #467): the series' own picture (issue #491; the
+## illustration HusbandOutWorld's Legacy/Public/images/048.png, shrunk by
+## tools/time_keeper_art.py to game/assets/lore/time_keeper_<radius>.png),
+## with only the highlight drawn on top, as the series' website does: the
+## half timehunk it is now lit, the others dimmed, and (on a big one) a hand
+## at the time.
+## Its dial is the sixteen half timehunks, running clockwise from sunrise at
+## 6 o'clock. For a radius with no picture it draws its own small pixel watch
+## (Deovandski, 2026-12-10, #467). The dial maths is ported from
+## HusbandOutWorld's time-keeper.js (TimeKeeper).
 ## Tap it (when `opens_panel`) for the Time Keeper panel.
 ##
 ##   var w := TimeKeeperWatch.new(10)            # dial radius in pixels
 ##   w.minute = TimeKeeper.minute(save)
 
+const PICTURE := "res://assets/lore/time_keeper_%d.png"
+## The rest of the ring, under the lit half timehunk (the website's .time-keeper__dim).
+const DIM := Color(0, 0, 0, 0.55)
+## The lit half timehunk, a touch brighter (.time-keeper__lit).
+const LIT := Color(1, 1, 1, 0.16)
 const SILVER := Color("c0cbdc")
 const INK := Color("262b44")
 
@@ -22,15 +32,35 @@ var opens_panel := true
 var _down := Vector2(-1, -1)
 
 
+var _pic: Texture2D
+var _centre := Vector2.ZERO   # the dial's centre in the picture
+var _inner := 0.0             # the coloured ring's inner edge in the picture
+
+
 func _init(p_radius := 10) -> void:
 	radius = p_radius
-	var k := maxf(1.0, roundf(radius / 10.0))
-	custom_minimum_size = Vector2(radius * 2 + 4, radius * 2 + 10 * k)
+	var path := PICTURE % radius
+	if ResourceLoader.exists(path):
+		_pic = load(path)
+	if _pic != null:
+		var pic: Dictionary = TimeKeeper.data().get("picture", {})
+		var dial: Dictionary = TimeKeeper.data().get("dial", {})
+		var sx := _pic.get_width() / float(pic.get("w", 1))
+		var sy := _pic.get_height() / float(pic.get("h", 1))
+		_centre = Vector2(float(dial.get("cx", 0)) * sx, float(dial.get("cy", 0)) * sy)
+		_inner = float(dial.get("inner", 0)) * radius / float(dial.get("outer", 1))
+		custom_minimum_size = _pic.get_size()
+	else:
+		var k := maxf(1.0, roundf(radius / 10.0))
+		custom_minimum_size = Vector2(radius * 2 + 4, radius * 2 + 10 * k)
 	mouse_filter = Control.MOUSE_FILTER_STOP if opens_panel else Control.MOUSE_FILTER_IGNORE
 	tooltip_text = ""
 
 
 func _draw() -> void:
+	if _pic != null:
+		_draw_picture()
+		return
 	var c := Vector2(size.x / 2.0, size.y - radius - 2.0).round()
 	var r := float(radius)
 	# The bow on top, the crown under it, the case (they grow with the dial).
@@ -56,6 +86,40 @@ func _draw() -> void:
 	draw_line(c, TimeKeeper.point(c, TimeKeeper.angle_at(minute), r - 2.0), INK, 1.5)
 	draw_circle(c, 2.5 if radius >= 8 else 1.5, SILVER)
 	draw_circle(c, 1.0, INK)
+
+
+## The series' picture, and on its ring the lit half timehunk (a white edge),
+## the rest dimmed, and the hand (issue #491; HusbandOutWorld's
+## time-keeper.js lit and dim paths).
+func _draw_picture() -> void:
+	var at := ((size - _pic.get_size()) / 2.0).round()
+	draw_texture(_pic, at)
+	var c := at + _centre
+	var r := float(radius)
+	var now := TimeKeeper.index_at(minute)
+	for i in TimeKeeper.count():
+		if i != now:
+			draw_colored_polygon(_band(c, TimeKeeper.wedge(i), _inner, r), DIM)
+	var edge := _band(c, TimeKeeper.wedge(now), _inner, r)
+	draw_colored_polygon(edge, LIT)
+	edge.append(edge[0])
+	var w := 1.0 if radius < 20 else 2.0
+	draw_polyline(edge, Color.WHITE, w)
+	# The hand, only where there's room for it beside the lit edge.
+	if radius >= 20:
+		var a := TimeKeeper.angle_at(minute)
+		draw_line(TimeKeeper.point(c, a, _inner), TimeKeeper.point(c, a, r - w), INK, w)
+
+
+## The part of the ring between `inner` and `outer` that `span` (degrees) covers.
+static func _band(c: Vector2, span: Vector2, inner: float, outer: float) -> PackedVector2Array:
+	var pts := PackedVector2Array()
+	var steps := 6
+	for s in steps + 1:
+		pts.append(TimeKeeper.point(c, lerpf(span.x, span.y, s / float(steps)), outer))
+	for s in range(steps, -1, -1):
+		pts.append(TimeKeeper.point(c, lerpf(span.x, span.y, s / float(steps)), inner))
+	return pts
 
 
 ## A tap (not a drag) opens the panel.
