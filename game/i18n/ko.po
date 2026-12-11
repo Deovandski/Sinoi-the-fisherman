@@ -170,6 +170,10 @@ msgid "A Month Out"
 msgstr "한 달째 여정"
 
 #, c-format
+msgid "A nap through the day: wake at Monnalow with %d energy, and fish tonight."
+msgstr "낮 동안 낮잠: 몬나로에 기력 %d로 깨어나 오늘 밤 낚시해요."
+
+#, c-format
 msgid "A nari gel that gives Sinoi someone else's face for %d night: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
 msgid_plural "A nari gel that gives Sinoi someone else's face for %d nights: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
 msgstr[0] "시노이에게 %d일 밤 동안 다른 사람의 얼굴을 주는 나리 젤: 늦은 날짜가 더 이상 세어지지 않아요. 젤을 쓸 때마다 사채업자들은 더 화가 나고, 위험이 높으면 그래도 그를 찾아내요."
@@ -3778,13 +3782,12 @@ msgstr "문제 보고"
 msgid "Reset save"
 msgstr "세이브 초기화"
 
+msgid "Rest until dusk"
+msgstr "해질녘까지 쉬기"
+
 #, c-format
 msgid "Rest until dusk: %s"
 msgstr "해질녘까지 쉬기: %s"
-
-#, c-format
-msgid "Resting costs %s; you have %s."
-msgstr "쉬려면 %s; 가진 건 %s."
 
 msgid "Restore my save"
 msgstr "내 저장 복원"

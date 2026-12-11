@@ -170,6 +170,10 @@ msgid "A Month Out"
 msgstr "एक महीना बाहर"
 
 #, c-format
+msgid "A nap through the day: wake at Monnalow with %d energy, and fish tonight."
+msgstr "दिन भर की झपकी: मोनालो पर %d ऊर्जा के साथ जागे, और आज रात मछली पकड़े।"
+
+#, c-format
 msgid "A nari gel that gives Sinoi someone else's face for %d night: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
 msgid_plural "A nari gel that gives Sinoi someone else's face for %d nights: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
 msgstr[0] "एक नरी जेल जो सिनोई को %d रात के लिए किसी और का चेहरा देता है: देरी के दिन गिने जाने बंद हो जाते हैं। हर जेल सूदख़ोरों को और ग़ुस्सा दिलाता है, और जब ख़तरा ज़्यादा हो तो वे उसे फिर भी ढूँढ़ लेते हैं।"
@@ -3822,13 +3826,12 @@ msgstr "समस्या बताएँ"
 msgid "Reset save"
 msgstr "सेव रीसेट करें"
 
+msgid "Rest until dusk"
+msgstr "शाम तक आराम"
+
 #, c-format
 msgid "Rest until dusk: %s"
 msgstr "शाम तक आराम: %s"
-
-#, c-format
-msgid "Resting costs %s; you have %s."
-msgstr "आराम का दाम %s; आपके पास %s।"
 
 msgid "Restore my save"
 msgstr "मेरा सेव वापस लाएँ"

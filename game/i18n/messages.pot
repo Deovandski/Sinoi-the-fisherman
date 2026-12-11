@@ -189,6 +189,11 @@ msgstr ""
 msgid "A Month Out"
 msgstr ""
 
+#: scripts/inn_screen.gd
+#, c-format
+msgid "A nap through the day: wake at Monnalow with %d energy, and fish tonight."
+msgstr ""
+
 #: scripts/shark_screen.gd
 #, c-format
 msgid "A nari gel that gives Sinoi someone else's face for %d night: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
@@ -4563,14 +4568,13 @@ msgstr ""
 msgid "Reset save"
 msgstr ""
 
-#: scripts/play_map.gd
-#, c-format
-msgid "Rest until dusk: %s"
+#: scripts/inn_screen.gd
+msgid "Rest until dusk"
 msgstr ""
 
-#: scripts/play_map.gd
+#: scripts/inn_screen.gd
 #, c-format
-msgid "Resting costs %s; you have %s."
+msgid "Rest until dusk: %s"
 msgstr ""
 
 #: scripts/debug_menu.gd

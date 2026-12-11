@@ -170,6 +170,10 @@ msgid "A Month Out"
 msgstr "Sebulan di luar"
 
 #, c-format
+msgid "A nap through the day: wake at Monnalow with %d energy, and fish tonight."
+msgstr "Tidur siang sepanjang hari: bangun saat Monnalow dengan %d energi, lalu memancing malam ini."
+
+#, c-format
 msgid "A nari gel that gives Sinoi someone else's face for %d night: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
 msgid_plural "A nari gel that gives Sinoi someone else's face for %d nights: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
 msgstr[0] "Nari gel yang memberi Sinoi wajah orang lain selama %d malam: hari keterlambatan berhenti dihitung. Setiap gel membuat para rentenir makin marah, dan saat bahayanya tinggi mereka tetap menemukannya."
@@ -3778,13 +3782,12 @@ msgstr "Laporkan masalah"
 msgid "Reset save"
 msgstr "Atur ulang simpanan"
 
+msgid "Rest until dusk"
+msgstr "Istirahat sampai senja"
+
 #, c-format
 msgid "Rest until dusk: %s"
 msgstr "Istirahat sampai senja: %s"
-
-#, c-format
-msgid "Resting costs %s; you have %s."
-msgstr "Istirahat seharga %s; kamu punya %s."
 
 msgid "Restore my save"
 msgstr "Pulihkan simpananku"
