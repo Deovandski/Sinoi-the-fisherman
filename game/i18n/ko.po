@@ -744,6 +744,9 @@ msgstr "평균 수입: %s"
 msgid "< Back"
 msgstr "< 뒤로"
 
+msgid "Back"
+msgstr "뒤로"
+
 #, c-format
 msgid "Back home in %s, Sinoi sleeps for free and wakes with full energy."
 msgstr "%s의 집으로 돌아온 시노이는 공짜로 자고, 기력이 가득 찬 채 일어나요."
@@ -868,6 +871,9 @@ msgstr "더 좋은 물고기"
 #. data/gear.json: tackle_quality_bobber.about
 msgid "Better fish more often."
 msgstr "좋은 물고기가 더 자주 와요."
+
+msgid "Better on"
+msgstr "추천"
 
 #. data/water_map.json: S6.where
 msgid "Between Triangle's island and Endlessfog."
@@ -1200,6 +1206,9 @@ msgstr "잡’아’보’면’알’지’"
 msgid "Centre and edge at once!"
 msgstr "가운데와 가장자리를 동시에!"
 
+msgid "Change the controller's buttons and the keys."
+msgstr "컨트롤러 버튼과 키를 바꿔요."
+
 msgid "*chew*"
 msgstr "*질겅*"
 
@@ -1300,6 +1309,13 @@ msgstr "연락 가능"
 
 msgid "Contract fulfilled"
 msgstr "계약 완료"
+
+#, c-format
+msgid "Controller: %s"
+msgstr "컨트롤러: %s"
+
+msgid "Controls"
+msgstr "조작"
 
 msgid "Copied"
 msgstr "복사됨"
@@ -2102,6 +2118,12 @@ msgstr "주운 사람이 임자"
 #. data/fish.json: rewards.quality_names
 msgid "Fine"
 msgstr "양호"
+
+msgid "Finger 1"
+msgstr "손가락 1"
+
+msgid "Finger 2"
+msgstr "손가락 2"
 
 #. data/sinoi_lines.json: Sinoi mumbles (lost). It means: Fine. Go on, then. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "FIN’. G’on’ then’"
@@ -3090,6 +3112,9 @@ msgstr "세이브 가져오기"
 msgid "In %s."
 msgstr "%s에서."
 
+msgid "In a fight, finger 1 moves with the left stick and finger 2 with the right. Out of one, the right stick moves a pointer. Press a button below, then the new one."
+msgstr "싸울 때는 왼쪽 스틱으로 손가락 1을, 오른쪽 스틱으로 손가락 2를 움직여요. 싸움 밖에서는 오른쪽 스틱이 포인터를 움직여요. 아래 버튼을 누른 뒤 새 버튼을 누르세요."
+
 #, c-format
 msgid "In Fost Run, about 1 fish in %d is a shiny one."
 msgstr "포스트 런에서는 대략 %d마리 중 1마리가 반짝이예요."
@@ -3936,6 +3961,9 @@ msgstr "아직 아트가 없습니다"
 msgid "No Badge Hostel"
 msgstr "노 배지 호스텔"
 
+msgid "No controller connected."
+msgstr "컨트롤러가 연결되지 않았어요."
+
 msgid "No demo for this mode yet"
 msgstr "이 모드는 아직 데모가 없어요"
 
@@ -3994,6 +4022,9 @@ msgstr "여기선 갈 길이 없어요."
 
 msgid "Nobody buys that: toss it"
 msgstr "아무도 안 사요: 버리세요"
+
+msgid "None"
+msgstr "없음"
 
 #. data/places.json: Sundeath.water
 msgid "None (desert edge)"
@@ -4509,12 +4540,21 @@ msgstr "%s 재생 중 (반복)"
 msgid "Playing... %d of %d"
 msgstr "진행 중... %d / %d"
 
+msgid "Plays better with a controller"
+msgstr "컨트롤러로 하면 더 좋아요"
+
 #, c-format
 msgid "Pre-production build %s"
 msgstr "프리프로덕션 빌드 %s"
 
 msgid "Prefers"
 msgstr "선호"
+
+msgid "Press a button…"
+msgstr "버튼을 누르세요…"
+
+msgid "Press a key…"
+msgstr "키를 누르세요…"
 
 msgid "Press again to crash"
 msgstr "한 번 더 누르면 충돌"
@@ -4694,6 +4734,9 @@ msgstr "문제 보고"
 
 msgid "Reset save"
 msgstr "세이브 초기화"
+
+msgid "Reset to default"
+msgstr "기본값으로 되돌리기"
 
 msgid "Rest until dusk"
 msgstr "해질녘까지 쉬기"
@@ -5165,6 +5208,9 @@ msgstr[0] "장신구 %d개를 압류했어요."
 #. data/fish.json: selazara.name
 msgid "Selazara"
 msgstr "셀라자라"
+
+msgid "Select"
+msgstr "선택"
 
 msgid "Sell"
 msgstr "팔기"
@@ -5818,6 +5864,10 @@ msgstr "스웜프 펄 헛"
 #. data/places.json: Cruro.water
 msgid "Swamp, channels"
 msgstr "늪, 수로"
+
+#, c-format
+msgid "Swap the sticks: %s"
+msgstr "스틱 바꾸기: %s"
 
 #, c-format
 msgid "\"Sweet girl you have. Sleeps like a stone. Pay us everything by %s, or next time we take her.\""

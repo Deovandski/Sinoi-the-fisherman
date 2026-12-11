@@ -1,0 +1,112 @@
+class_name ControlsPanel
+extends OverlayPanel
+## Settings › Controls (issue #528; Deovandski, 2026-12-11: "on settings allow
+## for remapping of controls"): each action with its controller buttons and
+## its key. Press one, then the new button or key; it's saved on the device
+## (PadInput.CONTROLS_PATH). Swap the sticks; reset to the defaults. The
+## main menu's "Better on" note opens it too.
+##
+##   ControlsPanel.show_for(some_control)
+
+## Seconds to wait for the new button or key before giving up.
+const WAIT := 6.0
+
+var _rows := {}           # "action/device" -> its button
+var _waiting := ""        # the "action/device" waiting for a press
+var _wait_left := 0.0
+var _swap: Button
+
+
+static func show_for(from: Node) -> ControlsPanel:
+	return OverlayPanel.open(ControlsPanel.new(), from) as ControlsPanel
+
+
+static func titles() -> Dictionary:
+	return {
+		"finger_1": TranslationServer.translate("Finger 1"),
+		"finger_2": TranslationServer.translate("Finger 2"),
+		"ui_accept": TranslationServer.translate("Select"),
+		"ui_cancel": TranslationServer.translate("Back"),
+	}
+
+
+func build() -> void:
+	super.build()
+	box.add_child(label(tr("Controls"), 10, Color("f3e3b3")))
+	var pads := Input.get_connected_joypads()
+	box.add_child(label(tr("Controller: %s") % Input.get_joy_name(pads[0]) if not pads.is_empty() else tr("No controller connected."), 7, Color("9fc3d6"), true))
+	box.add_child(label(tr("In a fight, finger 1 moves with the left stick and finger 2 with the right. Out of one, the right stick moves a pointer. Press a button below, then the new one."), 7, Color("9fc3d6"), true))
+	var names := titles()
+	for action in PadInput.ACTIONS:
+		var col := VBoxContainer.new()
+		col.add_theme_constant_override("separation", 1)
+		col.add_child(label(str(names[action]), 8, Color("eef6fa")))
+		var row := UiParts.flow_row()
+		for device in ["pad", "key"]:
+			var b := UiParts.small_button("", _on_pick.bind(action, device))
+			b.icon = HudIcons.icon("gamepad" if device == "pad" else "keyboard")
+			_rows["%s/%s" % [action, device]] = b
+			row.add_child(b)
+		col.add_child(row)
+		box.add_child(col)
+	_swap = UiParts.small_button("", func():
+		_pad().set_swap_sticks(not _pad().swap_sticks)
+		_refresh())
+	box.add_child(_swap)
+	box.add_child(UiParts.small_button(tr("Reset to default"), func():
+		_pad().reset_controls()
+		_refresh()))
+	var done := Button.new()
+	done.text = tr("Done")
+	done.pressed.connect(close)
+	box.add_child(done)
+	_refresh()
+
+
+func _pad() -> Node:
+	return get_node("/root/PadInput")
+
+
+func _process(delta: float) -> void:
+	if _waiting == "":
+		return
+	_wait_left -= delta
+	if _wait_left <= 0.0:
+		_pad().cancel_capture()
+		_waiting = ""
+		_refresh()
+
+
+## A binding pressed: wait for the new button (or key).
+func _on_pick(action: String, device: String) -> void:
+	var key := "%s/%s" % [action, device]
+	if _waiting == key:   # pressed again: never mind
+		_pad().cancel_capture()
+		_waiting = ""
+		_refresh()
+		return
+	_waiting = key
+	_wait_left = WAIT
+	_refresh()
+	_pad().capture(device, func(input: Variant):
+		_pad().remap(action, device, input)
+		_waiting = ""
+		Sound.play("ui_tap")
+		_refresh())
+
+
+func _refresh() -> void:
+	for key in _rows:
+		var parts: PackedStringArray = (key as String).split("/")
+		var b: Button = _rows[key]
+		if key == _waiting:
+			b.text = tr("Press a button…") if parts[1] == "pad" else tr("Press a key…")
+		else:
+			var now: String = _pad().names(parts[0], parts[1])
+			b.text = now if now != "" else tr("None")
+	_swap.text = tr("Swap the sticks: %s") % (tr("On") if _pad().swap_sticks else tr("Off"))
+
+
+func close() -> void:
+	_pad().cancel_capture()
+	super.close()

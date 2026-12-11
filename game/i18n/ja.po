@@ -744,6 +744,9 @@ msgstr "平均の稼ぎ：%s"
 msgid "< Back"
 msgstr "< 戻る"
 
+msgid "Back"
+msgstr "戻る"
+
 #, c-format
 msgid "Back home in %s, Sinoi sleeps for free and wakes with full energy."
 msgstr "%s の家に帰って、シノイはただで眠り、体力満タンで目覚める。"
@@ -868,6 +871,9 @@ msgstr "いい魚"
 #. data/gear.json: tackle_quality_bobber.about
 msgid "Better fish more often."
 msgstr "いい魚がよく釣れる。"
+
+msgid "Better on"
+msgstr "おすすめ"
 
 #. data/water_map.json: S6.where
 msgid "Between Triangle's island and Endlessfog."
@@ -1200,6 +1206,9 @@ msgstr "釣’って’み’りゃ’わ’か’る’"
 msgid "Centre and edge at once!"
 msgstr "中心と縁を同時に！"
 
+msgid "Change the controller's buttons and the keys."
+msgstr "コントローラーのボタンとキーを変更する。"
+
 msgid "*chew*"
 msgstr "*もぐもぐ*"
 
@@ -1300,6 +1309,13 @@ msgstr "連絡できる"
 
 msgid "Contract fulfilled"
 msgstr "契約完了"
+
+#, c-format
+msgid "Controller: %s"
+msgstr "コントローラー：%s"
+
+msgid "Controls"
+msgstr "操作"
 
 msgid "Copied"
 msgstr "コピーした"
@@ -2102,6 +2118,12 @@ msgstr "拾った者勝ち"
 #. data/fish.json: rewards.quality_names
 msgid "Fine"
 msgstr "良"
+
+msgid "Finger 1"
+msgstr "指 1"
+
+msgid "Finger 2"
+msgstr "指 2"
 
 #. data/sinoi_lines.json: Sinoi mumbles (lost). It means: Fine. Go on, then. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "FIN’. G’on’ then’"
@@ -3090,6 +3112,9 @@ msgstr "セーブを読み込む"
 msgid "In %s."
 msgstr "%sで。"
 
+msgid "In a fight, finger 1 moves with the left stick and finger 2 with the right. Out of one, the right stick moves a pointer. Press a button below, then the new one."
+msgstr "ファイト中は左スティックで指 1、右スティックで指 2 を動かします。それ以外では右スティックでポインターを動かします。下のボタンを押してから、新しいボタンを押してください。"
+
 #, c-format
 msgid "In Fost Run, about 1 fish in %d is a shiny one."
 msgstr "フォスト・ランでは、およそ %d 匹に1匹がキラキラ個体。"
@@ -3936,6 +3961,9 @@ msgstr "まだアートがありません"
 msgid "No Badge Hostel"
 msgstr "ノー・バッジ・ホステル"
 
+msgid "No controller connected."
+msgstr "コントローラーが接続されていません。"
+
 msgid "No demo for this mode yet"
 msgstr "このモードのデモはまだない"
 
@@ -3994,6 +4022,9 @@ msgstr "ここからは行けない。"
 
 msgid "Nobody buys that: toss it"
 msgstr "誰も買わない：捨てよう"
+
+msgid "None"
+msgstr "なし"
 
 #. data/places.json: Sundeath.water
 msgid "None (desert edge)"
@@ -4509,12 +4540,21 @@ msgstr "%s を再生中（ループ）"
 msgid "Playing... %d of %d"
 msgstr "プレイ中… %d / %d"
 
+msgid "Plays better with a controller"
+msgstr "コントローラーでもっと遊びやすく"
+
 #, c-format
 msgid "Pre-production build %s"
 msgstr "プリプロダクション版 %s"
 
 msgid "Prefers"
 msgstr "優先"
+
+msgid "Press a button…"
+msgstr "ボタンを押して…"
+
+msgid "Press a key…"
+msgstr "キーを押して…"
 
 msgid "Press again to crash"
 msgstr "もう一度押すとクラッシュ"
@@ -4694,6 +4734,9 @@ msgstr "問題を報告"
 
 msgid "Reset save"
 msgstr "セーブをリセット"
+
+msgid "Reset to default"
+msgstr "初期設定に戻す"
 
 msgid "Rest until dusk"
 msgstr "夕暮れまで休む"
@@ -5165,6 +5208,9 @@ msgstr[0] "小物を %d 個押収された。"
 #. data/fish.json: selazara.name
 msgid "Selazara"
 msgstr "セラザラ"
+
+msgid "Select"
+msgstr "決定"
 
 msgid "Sell"
 msgstr "売る"
@@ -5818,6 +5864,10 @@ msgstr "スワンプ・パール・ハット"
 #. data/places.json: Cruro.water
 msgid "Swamp, channels"
 msgstr "沼、水路"
+
+#, c-format
+msgid "Swap the sticks: %s"
+msgstr "スティックを入れ替え：%s"
 
 #, c-format
 msgid "\"Sweet girl you have. Sleeps like a stone. Pay us everything by %s, or next time we take her.\""

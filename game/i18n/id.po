@@ -744,6 +744,9 @@ msgstr "Rata-rata hasil: %s"
 msgid "< Back"
 msgstr "< Kembali"
 
+msgid "Back"
+msgstr "Kembali"
+
 #, c-format
 msgid "Back home in %s, Sinoi sleeps for free and wakes with full energy."
 msgstr "Pulang ke rumah di %s, Sinoi tidur gratis dan bangun dengan energi penuh."
@@ -868,6 +871,9 @@ msgstr "Ikan lebih baik"
 #. data/gear.json: tackle_quality_bobber.about
 msgid "Better fish more often."
 msgstr "Ikan yang lebih bagus lebih sering."
+
+msgid "Better on"
+msgstr "Lebih seru dengan"
 
 #. data/water_map.json: S6.where
 msgid "Between Triangle's island and Endlessfog."
@@ -1200,6 +1206,9 @@ msgstr "Tang’kap’du’lu’ba’ru’ta’hu’"
 msgid "Centre and edge at once!"
 msgstr "Tengah dan tepi sekaligus!"
 
+msgid "Change the controller's buttons and the keys."
+msgstr "Ubah tombol kontroler dan tombol keyboard."
+
 msgid "*chew*"
 msgstr "*kunyah*"
 
@@ -1300,6 +1309,13 @@ msgstr "Bisa dihubungi"
 
 msgid "Contract fulfilled"
 msgstr "Kontrak terpenuhi"
+
+#, c-format
+msgid "Controller: %s"
+msgstr "Kontroler: %s"
+
+msgid "Controls"
+msgstr "Kontrol"
 
 msgid "Copied"
 msgstr "Disalin"
@@ -2102,6 +2118,12 @@ msgstr "Siapa nemu, dia punya"
 #. data/fish.json: rewards.quality_names
 msgid "Fine"
 msgstr "Bagus"
+
+msgid "Finger 1"
+msgstr "Jari 1"
+
+msgid "Finger 2"
+msgstr "Jari 2"
 
 #. data/sinoi_lines.json: Sinoi mumbles (lost). It means: Fine. Go on, then. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "FIN’. G’on’ then’"
@@ -3090,6 +3112,9 @@ msgstr "Impor simpanan"
 msgid "In %s."
 msgstr "Di %s."
 
+msgid "In a fight, finger 1 moves with the left stick and finger 2 with the right. Out of one, the right stick moves a pointer. Press a button below, then the new one."
+msgstr "Saat bertarung, stik kiri menggerakkan jari 1 dan stik kanan jari 2. Di luar pertarungan, stik kanan menggerakkan penunjuk. Tekan tombol di bawah, lalu tombol yang baru."
+
 #, c-format
 msgid "In Fost Run, about 1 fish in %d is a shiny one."
 msgstr "Di Fost Run, sekitar 1 dari %d ikan adalah yang berkilau."
@@ -3936,6 +3961,9 @@ msgstr "Belum ada gambar di sini"
 msgid "No Badge Hostel"
 msgstr "No Badge Hostel"
 
+msgid "No controller connected."
+msgstr "Tidak ada kontroler yang terhubung."
+
 msgid "No demo for this mode yet"
 msgstr "Belum ada demo untuk mode ini"
 
@@ -3994,6 +4022,9 @@ msgstr "Tidak ada jalan ke sana dari sini."
 
 msgid "Nobody buys that: toss it"
 msgstr "Tidak ada yang beli: buang saja"
+
+msgid "None"
+msgstr "Tidak ada"
 
 #. data/places.json: Sundeath.water
 msgid "None (desert edge)"
@@ -4509,12 +4540,21 @@ msgstr "Memutar %s (diulang)"
 msgid "Playing... %d of %d"
 msgstr "Bermain... %d dari %d"
 
+msgid "Plays better with a controller"
+msgstr "Lebih seru dengan kontroler"
+
 #, c-format
 msgid "Pre-production build %s"
 msgstr "Build praproduksi %s"
 
 msgid "Prefers"
 msgstr "Lebih suka"
+
+msgid "Press a button…"
+msgstr "Tekan tombol…"
+
+msgid "Press a key…"
+msgstr "Tekan tombol keyboard…"
 
 msgid "Press again to crash"
 msgstr "Tekan lagi untuk crash"
@@ -4694,6 +4734,9 @@ msgstr "Laporkan masalah"
 
 msgid "Reset save"
 msgstr "Atur ulang simpanan"
+
+msgid "Reset to default"
+msgstr "Kembalikan ke bawaan"
 
 msgid "Rest until dusk"
 msgstr "Istirahat sampai senja"
@@ -5165,6 +5208,9 @@ msgstr[0] "%d perhiasan kecil disita."
 #. data/fish.json: selazara.name
 msgid "Selazara"
 msgstr "Selazara"
+
+msgid "Select"
+msgstr "Pilih"
 
 msgid "Sell"
 msgstr "Jual"
@@ -5818,6 +5864,10 @@ msgstr "Swamp Pearl Hut"
 #. data/places.json: Cruro.water
 msgid "Swamp, channels"
 msgstr "Rawa, kanal"
+
+#, c-format
+msgid "Swap the sticks: %s"
+msgstr "Tukar stik: %s"
 
 #, c-format
 msgid "\"Sweet girl you have. Sleeps like a stone. Pay us everything by %s, or next time we take her.\""

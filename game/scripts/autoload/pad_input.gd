@@ -8,8 +8,9 @@ extends Node
 ##    from device -1 (InputEvent.DEVICE_ID_EMULATION); a finger's is device 0.
 ## 2. Gives the fight box its two virtual fingers (FightStage reads them):
 ##      finger 1: the left stick or the d-pad (or the arrow keys) moves it,
-##                A, LB or LT (or Space) puts it down;
-##      finger 2: the right stick moves it, RB or RT puts it down.
+##                A, L1 or L2 (or Space) puts it down;
+##      finger 2: the right stick moves it, R1 or R2 (or Shift) puts it down.
+##    Settings › Controls changes these (#528).
 ##    In a one-finger game both sticks move the one finger and any of those
 ##    buttons puts it down.
 ## 3. Menus with the buttons: as soon as a controller or keyboard is used,
@@ -29,15 +30,29 @@ extends Node
 
 signal kind_changed(kind: String)
 
-## Buttons that put a finger down. Triggers count past half-way.
-const FINGER_BUTTONS := {
-	"finger_1": [JOY_BUTTON_A, JOY_BUTTON_LEFT_SHOULDER],
-	"finger_2": [JOY_BUTTON_RIGHT_SHOULDER],
+## The bindings players can change in Settings › Controls (issue #528):
+## each action's controller inputs (["button", JOY_BUTTON_*] or ["axis",
+## JOY_AXIS_TRIGGER_*], a trigger past half-way) and its keys (physical
+## keycodes). These are the defaults; a player's own are kept on the device
+## in CONTROLS_PATH, apart from the save, so changing them never touches it.
+const DEFAULTS := {
+	"finger_1": {"pad": [["button", JOY_BUTTON_A], ["button", JOY_BUTTON_LEFT_SHOULDER], ["axis", JOY_AXIS_TRIGGER_LEFT]], "key": [KEY_SPACE]},
+	"finger_2": {"pad": [["button", JOY_BUTTON_RIGHT_SHOULDER], ["axis", JOY_AXIS_TRIGGER_RIGHT]], "key": [KEY_SHIFT]},
+	"ui_accept": {"pad": [["button", JOY_BUTTON_A]], "key": [KEY_ENTER, KEY_KP_ENTER, KEY_SPACE]},
+	"ui_cancel": {"pad": [["button", JOY_BUTTON_B]], "key": [KEY_ESCAPE]},
 }
-const FINGER_TRIGGERS := {"finger_1": JOY_AXIS_TRIGGER_LEFT, "finger_2": JOY_AXIS_TRIGGER_RIGHT}
-const FINGER_KEYS := {"finger_1": [KEY_SPACE], "finger_2": []}
-## Godot's ui_accept and ui_cancel have no controller buttons of their own.
-const MENU_BUTTONS := {"ui_accept": JOY_BUTTON_A, "ui_cancel": JOY_BUTTON_B}
+const ACTIONS := ["finger_1", "finger_2", "ui_accept", "ui_cancel"]
+const CONTROLS_PATH := "user://controls.json"
+## Short names for the controller's buttons, as the Steam Deck labels them.
+const PAD_NAMES := {
+	JOY_BUTTON_A: "A", JOY_BUTTON_B: "B", JOY_BUTTON_X: "X", JOY_BUTTON_Y: "Y",
+	JOY_BUTTON_LEFT_SHOULDER: "L1", JOY_BUTTON_RIGHT_SHOULDER: "R1",
+	JOY_BUTTON_LEFT_STICK: "L3", JOY_BUTTON_RIGHT_STICK: "R3",
+	JOY_BUTTON_BACK: "View", JOY_BUTTON_START: "Menu", JOY_BUTTON_GUIDE: "Steam",
+	JOY_BUTTON_DPAD_UP: "D-pad ↑", JOY_BUTTON_DPAD_DOWN: "D-pad ↓", JOY_BUTTON_DPAD_LEFT: "D-pad ←", JOY_BUTTON_DPAD_RIGHT: "D-pad →",
+	JOY_BUTTON_MISC1: "…", JOY_BUTTON_PADDLE1: "R4", JOY_BUTTON_PADDLE2: "L4", JOY_BUTTON_PADDLE3: "R5", JOY_BUTTON_PADDLE4: "L5",
+}
+const AXIS_NAMES := {JOY_AXIS_TRIGGER_LEFT: "L2", JOY_AXIS_TRIGGER_RIGHT: "R2"}
 ## Below this a stick counts as resting.
 const DEAD_ZONE := 0.2
 ## A node with this meta never takes focus from a controller.
@@ -47,6 +62,12 @@ const NO_FOCUS := "no_pad_focus"
 const PAD_FOCUS := "pad_focus"
 
 var kind := "touch"
+## The bindings in use (DEFAULTS, then the player's own), and whether the
+## sticks are swapped (finger 1 on the right stick).
+var bindings := {}
+var swap_sticks := false
+var _capture := Callable()   # waiting for the next button or key (Settings › Controls)
+var _capture_device := ""
 ## Seconds the pointer takes to cross the screen with the stick all the way.
 const POINTER_TIME := 1.2
 var pointer_at := Vector2(-1.0, -1.0)   # the pointer, in the root canvas; (-1, -1) while hidden
@@ -61,25 +82,7 @@ var fake := {}
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	for action in FINGER_BUTTONS:
-		if not InputMap.has_action(action):
-			InputMap.add_action(action, 0.5)
-		for b in FINGER_BUTTONS[action]:
-			var e := InputEventJoypadButton.new()
-			e.button_index = b
-			InputMap.action_add_event(action, e)
-		var t := InputEventJoypadMotion.new()
-		t.axis = FINGER_TRIGGERS[action]
-		t.axis_value = 1.0
-		InputMap.action_add_event(action, t)
-		for k in FINGER_KEYS[action]:
-			var ke := InputEventKey.new()
-			ke.physical_keycode = k
-			InputMap.action_add_event(action, ke)
-	for action in MENU_BUTTONS:
-		var e := InputEventJoypadButton.new()
-		e.button_index = MENU_BUTTONS[action]
-		InputMap.action_add_event(action, e)
+	load_controls()
 	get_tree().node_added.connect(_on_node_added)
 	_layer = CanvasLayer.new()
 	_layer.layer = 128
@@ -93,6 +96,9 @@ func _ready() -> void:
 
 func _input(event: InputEvent) -> void:
 	if _synthetic:
+		return
+	if _capture.is_valid() and _captured(event):
+		get_viewport().set_input_as_handled()
 		return
 	var now := kind
 	if event is InputEventScreenTouch or event is InputEventScreenDrag:
@@ -225,6 +231,16 @@ func _set_kind(now: String) -> void:
 	kind_changed.emit(kind)
 
 
+## True on a device made for touch: a phone or tablet (native or in its
+## browser). DisplayServer.is_touchscreen_available() can't tell, because the
+## project emulates touch from the mouse, so it says yes everywhere.
+func touch_device() -> bool:
+	if OS.has_feature("web"):
+		var v: Variant = JavaScriptBridge.eval("(navigator.maxTouchPoints > 0 && matchMedia('(pointer: coarse)').matches)", true)
+		return bool(v)
+	return OS.has_feature("mobile")
+
+
 ## True while a controller or the keyboard is in use (focus outlines on).
 func uses_buttons() -> bool:
 	return kind == "pad" or kind == "keys"
@@ -242,12 +258,13 @@ func stick(n: int) -> Vector2:
 	if fake.has("stick%d" % n):
 		return fake["stick%d" % n]
 	var v := Vector2.ZERO
-	var axes := [JOY_AXIS_LEFT_X, JOY_AXIS_LEFT_Y] if n == 1 else [JOY_AXIS_RIGHT_X, JOY_AXIS_RIGHT_Y]
+	var left := (n == 1) != swap_sticks
+	var axes := [JOY_AXIS_LEFT_X, JOY_AXIS_LEFT_Y] if left else [JOY_AXIS_RIGHT_X, JOY_AXIS_RIGHT_Y]
 	for device in Input.get_connected_joypads():
 		var s := Vector2(Input.get_joy_axis(device, axes[0]), Input.get_joy_axis(device, axes[1]))
 		if s.length() > v.length():
 			v = s
-	if n == 1:
+	if left:
 		var d := Vector2.ZERO
 		for device in Input.get_connected_joypads():
 			d += Vector2(float(Input.is_joy_button_pressed(device, JOY_BUTTON_DPAD_RIGHT)) - float(Input.is_joy_button_pressed(device, JOY_BUTTON_DPAD_LEFT)),
@@ -274,6 +291,124 @@ func finger_down(n: int) -> bool:
 func use(new_kind: String) -> void:
 	if new_kind != kind:
 		_set_kind(new_kind)
+
+
+# --- Remapping (Settings › Controls, issue #528) ------------------------------------
+
+## Reads the player's bindings (if any) over the defaults and puts them in use.
+func load_controls() -> void:
+	bindings = DEFAULTS.duplicate(true)
+	swap_sticks = false
+	if FileAccess.file_exists(CONTROLS_PATH):
+		var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(CONTROLS_PATH))
+		if typeof(data) == TYPE_DICTIONARY:
+			for action in ACTIONS:
+				var mine: Dictionary = data.get("bindings", {}).get(action, {})
+				for device in ["pad", "key"]:
+					if mine.get(device) is Array:
+						bindings[action][device] = (mine[device] as Array).duplicate(true)
+			swap_sticks = bool(data.get("swap_sticks", false))
+	_apply()
+
+
+func save_controls() -> void:
+	var f := FileAccess.open(CONTROLS_PATH, FileAccess.WRITE)
+	if f != null:
+		f.store_string(JSON.stringify({"bindings": bindings, "swap_sticks": swap_sticks}, "\t"))
+		f.close()
+
+
+## Gives `action` this one controller input or key ("pad" or "key"), in place
+## of what it had, and saves it.
+func remap(action: String, device: String, input: Variant) -> void:
+	bindings[action][device] = [input]
+	_apply()
+	save_controls()
+
+
+func set_swap_sticks(on: bool) -> void:
+	swap_sticks = on
+	save_controls()
+
+
+## Back to the defaults (and forgets the player's file).
+func reset_controls() -> void:
+	if FileAccess.file_exists(CONTROLS_PATH):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(CONTROLS_PATH))
+	load_controls()
+
+
+## The next controller input ("pad") or key ("key") goes to `done` instead of
+## the game (as ["button", n], ["axis", n] or a keycode). cancel_capture() stops.
+func capture(device: String, done: Callable) -> void:
+	_capture_device = device
+	_capture = done
+
+
+func cancel_capture() -> void:
+	_capture = Callable()
+
+
+func capturing() -> bool:
+	return _capture.is_valid()
+
+
+func _captured(event: InputEvent) -> bool:
+	var got: Variant = null
+	if _capture_device == "pad":
+		if event is InputEventJoypadButton and event.pressed:
+			got = ["button", event.button_index]
+		elif event is InputEventJoypadMotion and event.axis in AXIS_NAMES and event.axis_value > 0.6:
+			got = ["axis", event.axis]
+	elif event is InputEventKey and event.pressed and not event.echo:
+		got = int(event.physical_keycode if event.physical_keycode != KEY_NONE else event.keycode)
+	if got == null:
+		return false
+	var done := _capture
+	_capture = Callable()
+	done.call(got)
+	return true
+
+
+## How an action's inputs read: "A / L1 / L2", "Space".
+func names(action: String, device: String) -> String:
+	var out: Array[String] = []
+	for input in bindings.get(action, {}).get(device, []):
+		out.append(input_name(input))
+	return " / ".join(out)
+
+
+static func input_name(input: Variant) -> String:
+	if input is Array:
+		if str(input[0]) == "axis":
+			return AXIS_NAMES.get(int(input[1]), "Axis %d" % int(input[1]))
+		return PAD_NAMES.get(int(input[1]), "Button %d" % int(input[1]))
+	return OS.get_keycode_string(int(input))
+
+
+## Puts the bindings into Godot's InputMap: each action's controller buttons,
+## triggers and keys are replaced by these (anything else stays).
+func _apply() -> void:
+	for action in ACTIONS:
+		if not InputMap.has_action(action):
+			InputMap.add_action(action, 0.5)
+		for e in InputMap.action_get_events(action):
+			if e is InputEventJoypadButton or e is InputEventJoypadMotion or e is InputEventKey:
+				InputMap.action_erase_event(action, e)
+		for input in bindings[action].pad:
+			if str(input[0]) == "axis":
+				var m := InputEventJoypadMotion.new()
+				m.axis = int(input[1])
+				m.axis_value = 1.0
+				InputMap.action_add_event(action, m)
+			else:
+				var b := InputEventJoypadButton.new()
+				b.button_index = int(input[1])
+				InputMap.action_add_event(action, b)
+		for key in bindings[action].key:
+			var k := InputEventKey.new()
+			k.physical_keycode = int(key)
+			InputMap.action_add_event(action, k)
 
 
 # --- Menus --------------------------------------------------------------------

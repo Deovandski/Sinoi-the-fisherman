@@ -848,6 +848,10 @@ msgstr ""
 msgid "< Back"
 msgstr ""
 
+#: scripts/ui/controls_panel.gd
+msgid "Back"
+msgstr ""
+
 #: scripts/inn_screen.gd
 #, c-format
 msgid "Back home in %s, Sinoi sleeps for free and wakes with full energy."
@@ -999,6 +1003,10 @@ msgstr ""
 
 #. data/gear.json: tackle_quality_bobber.about
 msgid "Better fish more often."
+msgstr ""
+
+#: scripts/main.gd
+msgid "Better on"
 msgstr ""
 
 #. data/water_map.json: S6.where
@@ -1375,6 +1383,10 @@ msgstr ""
 msgid "Centre and edge at once!"
 msgstr ""
 
+#: scripts/ui/settings_panel.gd
+msgid "Change the controller's buttons and the keys."
+msgstr ""
+
 #: scripts/intro.gd
 msgid "*chew*"
 msgstr ""
@@ -1489,6 +1501,16 @@ msgstr ""
 
 #: scripts/play_map.gd
 msgid "Contract fulfilled"
+msgstr ""
+
+#: scripts/ui/controls_panel.gd
+#, c-format
+msgid "Controller: %s"
+msgstr ""
+
+#: scripts/ui/controls_panel.gd
+#: scripts/ui/settings_panel.gd
+msgid "Controls"
 msgstr ""
 
 #: scripts/land_test.gd
@@ -2107,6 +2129,7 @@ msgstr ""
 
 #: scripts/backpack/pack_overlay.gd
 #: scripts/barter_screen.gd
+#: scripts/ui/controls_panel.gd
 #: scripts/ui/settings_panel.gd
 msgid "Done"
 msgstr ""
@@ -2483,6 +2506,14 @@ msgstr ""
 
 #. data/fish.json: rewards.quality_names
 msgid "Fine"
+msgstr ""
+
+#: scripts/ui/controls_panel.gd
+msgid "Finger 1"
+msgstr ""
+
+#: scripts/ui/controls_panel.gd
+msgid "Finger 2"
 msgstr ""
 
 #. data/sinoi_lines.json: Sinoi mumbles (lost). It means: Fine. Go on, then. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
@@ -3612,6 +3643,10 @@ msgstr ""
 msgid "In %s."
 msgstr ""
 
+#: scripts/ui/controls_panel.gd
+msgid "In a fight, finger 1 moves with the left stick and finger 2 with the right. Out of one, the right stick moves a pointer. Press a button below, then the new one."
+msgstr ""
+
 #: scripts/play_map.gd
 #, c-format
 msgid "In Fost Run, about 1 fish in %d is a shiny one."
@@ -4633,6 +4668,10 @@ msgstr ""
 msgid "No Badge Hostel"
 msgstr ""
 
+#: scripts/ui/controls_panel.gd
+msgid "No controller connected."
+msgstr ""
+
 #: scripts/touch_test.gd
 msgid "No demo for this mode yet"
 msgstr ""
@@ -4707,6 +4746,10 @@ msgstr ""
 
 #: scripts/map/market_counter.gd
 msgid "Nobody buys that: toss it"
+msgstr ""
+
+#: scripts/ui/controls_panel.gd
+msgid "None"
 msgstr ""
 
 #. data/places.json: Sundeath.water
@@ -4870,6 +4913,7 @@ msgstr ""
 msgid "Of course Ganyrami's fish is a thief: rings, buttons, Pearls, lures. Fishermen follow them home to their rock nests."
 msgstr ""
 
+#: scripts/ui/controls_panel.gd
 #: scripts/ui/settings_panel.gd
 msgid "Off"
 msgstr ""
@@ -4927,6 +4971,7 @@ msgstr ""
 msgid "Ol’bon’s… *cough*"
 msgstr ""
 
+#: scripts/ui/controls_panel.gd
 #: scripts/ui/settings_panel.gd
 msgid "On"
 msgstr ""
@@ -5324,12 +5369,24 @@ msgid "Playing... %d of %d"
 msgstr ""
 
 #: scripts/main.gd
+msgid "Plays better with a controller"
+msgstr ""
+
+#: scripts/main.gd
 #, c-format
 msgid "Pre-production build %s"
 msgstr ""
 
 #: scripts/sounds_screen.gd
 msgid "Prefers"
+msgstr ""
+
+#: scripts/ui/controls_panel.gd
+msgid "Press a button…"
+msgstr ""
+
+#: scripts/ui/controls_panel.gd
+msgid "Press a key…"
 msgstr ""
 
 #: scripts/debug_menu.gd
@@ -5532,6 +5589,10 @@ msgstr ""
 
 #: scripts/debug_menu.gd
 msgid "Reset save"
+msgstr ""
+
+#: scripts/ui/controls_panel.gd
+msgid "Reset to default"
 msgstr ""
 
 #: scripts/inn_screen.gd
@@ -6083,6 +6144,10 @@ msgstr[1] ""
 
 #. data/fish.json: selazara.name
 msgid "Selazara"
+msgstr ""
+
+#: scripts/ui/controls_panel.gd
+msgid "Select"
 msgstr ""
 
 #: scripts/market_screen.gd
@@ -6866,6 +6931,11 @@ msgstr ""
 
 #. data/places.json: Cruro.water
 msgid "Swamp, channels"
+msgstr ""
+
+#: scripts/ui/controls_panel.gd
+#, c-format
+msgid "Swap the sticks: %s"
 msgstr ""
 
 #: scripts/shark_screen.gd

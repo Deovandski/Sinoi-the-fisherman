@@ -744,6 +744,9 @@ msgstr "平均收入：%s"
 msgid "< Back"
 msgstr "< 返回"
 
+msgid "Back"
+msgstr "返回"
+
 #, c-format
 msgid "Back home in %s, Sinoi sleeps for free and wakes with full energy."
 msgstr "回到 %s 的家，西诺伊免费睡觉，醒来体力全满。"
@@ -868,6 +871,9 @@ msgstr "更好的鱼"
 #. data/gear.json: tackle_quality_bobber.about
 msgid "Better fish more often."
 msgstr "更常钓到好鱼。"
+
+msgid "Better on"
+msgstr "更适合用"
 
 #. data/water_map.json: S6.where
 msgid "Between Triangle's island and Endlessfog."
@@ -1200,6 +1206,9 @@ msgstr "钓’上’来’再’说’"
 msgid "Centre and edge at once!"
 msgstr "中心和边缘同时按！"
 
+msgid "Change the controller's buttons and the keys."
+msgstr "更改手柄按键和键盘按键。"
+
 msgid "*chew*"
 msgstr "*嚼*"
 
@@ -1300,6 +1309,13 @@ msgstr "可联系"
 
 msgid "Contract fulfilled"
 msgstr "契约履行完毕"
+
+#, c-format
+msgid "Controller: %s"
+msgstr "手柄：%s"
+
+msgid "Controls"
+msgstr "操作"
 
 msgid "Copied"
 msgstr "已复制"
@@ -2102,6 +2118,12 @@ msgstr "谁捡到归谁"
 #. data/fish.json: rewards.quality_names
 msgid "Fine"
 msgstr "良好"
+
+msgid "Finger 1"
+msgstr "手指 1"
+
+msgid "Finger 2"
+msgstr "手指 2"
 
 #. data/sinoi_lines.json: Sinoi mumbles (lost). It means: Fine. Go on, then. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "FIN’. G’on’ then’"
@@ -3090,6 +3112,9 @@ msgstr "导入存档"
 msgid "In %s."
 msgstr "在%s。"
 
+msgid "In a fight, finger 1 moves with the left stick and finger 2 with the right. Out of one, the right stick moves a pointer. Press a button below, then the new one."
+msgstr "搏斗时，左摇杆移动手指 1，右摇杆移动手指 2。不在搏斗时，右摇杆移动指针。先按下面的按钮，再按新的键。"
+
 #, c-format
 msgid "In Fost Run, about 1 fish in %d is a shiny one."
 msgstr "在福斯特河，大约每 %d 条鱼里有 1 条是闪亮的。"
@@ -3936,6 +3961,9 @@ msgstr "这里还没有美术"
 msgid "No Badge Hostel"
 msgstr "诺巴奇旅舍"
 
+msgid "No controller connected."
+msgstr "未连接手柄。"
+
 msgid "No demo for this mode yet"
 msgstr "这个模式还没有演示"
 
@@ -3994,6 +4022,9 @@ msgstr "从这里去不了。"
 
 msgid "Nobody buys that: toss it"
 msgstr "没人收这个：扔掉吧"
+
+msgid "None"
+msgstr "无"
 
 #. data/places.json: Sundeath.water
 msgid "None (desert edge)"
@@ -4509,12 +4540,21 @@ msgstr "正在播放 %s（循环）"
 msgid "Playing... %d of %d"
 msgstr "进行中…… %d / %d"
 
+msgid "Plays better with a controller"
+msgstr "用手柄玩更好"
+
 #, c-format
 msgid "Pre-production build %s"
 msgstr "前期制作版 %s"
 
 msgid "Prefers"
 msgstr "偏好"
+
+msgid "Press a button…"
+msgstr "请按一个键…"
+
+msgid "Press a key…"
+msgstr "请按一个键盘键…"
 
 msgid "Press again to crash"
 msgstr "再按一次即崩溃"
@@ -4694,6 +4734,9 @@ msgstr "报告问题"
 
 msgid "Reset save"
 msgstr "重置存档"
+
+msgid "Reset to default"
+msgstr "恢复默认"
 
 msgid "Rest until dusk"
 msgstr "休息到黄昏"
@@ -5165,6 +5208,9 @@ msgstr[0] "没收了 %d 件小饰品。"
 #. data/fish.json: selazara.name
 msgid "Selazara"
 msgstr "塞拉扎拉"
+
+msgid "Select"
+msgstr "选择"
 
 msgid "Sell"
 msgstr "卖出"
@@ -5818,6 +5864,10 @@ msgstr "斯旺普珀尔小屋"
 #. data/places.json: Cruro.water
 msgid "Swamp, channels"
 msgstr "沼泽，水道"
+
+#, c-format
+msgid "Swap the sticks: %s"
+msgstr "交换摇杆：%s"
 
 #, c-format
 msgid "\"Sweet girl you have. Sleeps like a stone. Pay us everything by %s, or next time we take her.\""

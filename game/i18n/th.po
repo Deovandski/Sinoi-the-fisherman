@@ -744,6 +744,9 @@ msgstr "รายได้เฉลี่ย: %s"
 msgid "< Back"
 msgstr "< กลับ"
 
+msgid "Back"
+msgstr "ย้อนกลับ"
+
 #, c-format
 msgid "Back home in %s, Sinoi sleeps for free and wakes with full energy."
 msgstr "กลับบ้านที่ %s ซีนอยนอนฟรีและตื่นมาพลังเต็ม"
@@ -868,6 +871,9 @@ msgstr "ปลาดีกว่า"
 #. data/gear.json: tackle_quality_bobber.about
 msgid "Better fish more often."
 msgstr "ได้ปลาดีบ่อยขึ้น"
+
+msgid "Better on"
+msgstr "เล่นดีกว่าด้วย"
 
 #. data/water_map.json: S6.where
 msgid "Between Triangle's island and Endlessfog."
@@ -1200,6 +1206,9 @@ msgstr "จับ’ได้’แล้ว’ค่อย’ดู’"
 msgid "Centre and edge at once!"
 msgstr "ตรงกลางกับขอบพร้อมกัน!"
 
+msgid "Change the controller's buttons and the keys."
+msgstr "เปลี่ยนปุ่มจอยและปุ่มคีย์บอร์ด"
+
 msgid "*chew*"
 msgstr "*เคี้ยว*"
 
@@ -1300,6 +1309,13 @@ msgstr "ติดต่อได้"
 
 msgid "Contract fulfilled"
 msgstr "ทำสัญญาครบแล้ว"
+
+#, c-format
+msgid "Controller: %s"
+msgstr "จอย: %s"
+
+msgid "Controls"
+msgstr "การควบคุม"
 
 msgid "Copied"
 msgstr "คัดลอกแล้ว"
@@ -2102,6 +2118,12 @@ msgstr "ใครเจอก็เป็นของคนนั้น"
 #. data/fish.json: rewards.quality_names
 msgid "Fine"
 msgstr "ดี"
+
+msgid "Finger 1"
+msgstr "นิ้ว 1"
+
+msgid "Finger 2"
+msgstr "นิ้ว 2"
 
 #. data/sinoi_lines.json: Sinoi mumbles (lost). It means: Fine. Go on, then. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "FIN’. G’on’ then’"
@@ -3090,6 +3112,9 @@ msgstr "นำเข้าเซฟ"
 msgid "In %s."
 msgstr "ใน %s"
 
+msgid "In a fight, finger 1 moves with the left stick and finger 2 with the right. Out of one, the right stick moves a pointer. Press a button below, then the new one."
+msgstr "ระหว่างสู้ สติ๊กซ้ายขยับนิ้ว 1 และสติ๊กขวาขยับนิ้ว 2 นอกการต่อสู้ สติ๊กขวาขยับตัวชี้ กดปุ่มด้านล่าง แล้วกดปุ่มใหม่"
+
 #, c-format
 msgid "In Fost Run, about 1 fish in %d is a shiny one."
 msgstr "ในฟอสต์รัน ราว 1 ใน %d ตัวเป็นตัวแวววาว"
@@ -3936,6 +3961,9 @@ msgstr "ยังไม่มีภาพตรงนี้"
 msgid "No Badge Hostel"
 msgstr "โฮสเทลโนแบดจ์"
 
+msgid "No controller connected."
+msgstr "ไม่ได้เชื่อมต่อจอย"
+
 msgid "No demo for this mode yet"
 msgstr "โหมดนี้ยังไม่มีเดโม"
 
@@ -3994,6 +4022,9 @@ msgstr "จากที่นี่ไปไม่ได้"
 
 msgid "Nobody buys that: toss it"
 msgstr "ไม่มีใครซื้อ: ทิ้งไปเถอะ"
+
+msgid "None"
+msgstr "ไม่มี"
 
 #. data/places.json: Sundeath.water
 msgid "None (desert edge)"
@@ -4509,12 +4540,21 @@ msgstr "กำลังเล่น %s (วนซ้ำ)"
 msgid "Playing... %d of %d"
 msgstr "กำลังเล่น... %d จาก %d"
 
+msgid "Plays better with a controller"
+msgstr "เล่นด้วยจอยดีกว่า"
+
 #, c-format
 msgid "Pre-production build %s"
 msgstr "บิลด์ช่วงพรีโปรดักชัน %s"
 
 msgid "Prefers"
 msgstr "ชอบ"
+
+msgid "Press a button…"
+msgstr "กดปุ่ม…"
+
+msgid "Press a key…"
+msgstr "กดแป้น…"
 
 msgid "Press again to crash"
 msgstr "กดอีกครั้งเพื่อแครช"
@@ -4694,6 +4734,9 @@ msgstr "แจ้งปัญหา"
 
 msgid "Reset save"
 msgstr "รีเซ็ตเซฟ"
+
+msgid "Reset to default"
+msgstr "คืนค่าเริ่มต้น"
 
 msgid "Rest until dusk"
 msgstr "พักจนถึงพลบค่ำ"
@@ -5165,6 +5208,9 @@ msgstr[0] "ยึดเครื่องประดับไป %d ชิ้�
 #. data/fish.json: selazara.name
 msgid "Selazara"
 msgstr "เซลาซารา"
+
+msgid "Select"
+msgstr "เลือก"
 
 msgid "Sell"
 msgstr "ขาย"
@@ -5818,6 +5864,10 @@ msgstr "กระท่อมสแวมป์เพิร์ล"
 #. data/places.json: Cruro.water
 msgid "Swamp, channels"
 msgstr "หนองน้ำ, ลำคลอง"
+
+#, c-format
+msgid "Swap the sticks: %s"
+msgstr "สลับสติ๊ก: %s"
 
 #, c-format
 msgid "\"Sweet girl you have. Sleeps like a stone. Pay us everything by %s, or next time we take her.\""

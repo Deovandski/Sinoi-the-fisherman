@@ -113,6 +113,13 @@ Deovandski (2026-12-11, for the Steam release, #518): "we will aim for full comp
 - **The gyro:** a shake game reads `MotionSensor`, which now also takes a controller's accelerometer (the Steam Deck's, a DualSense's).
 - **Menus:** once a controller or the keyboard is used, every button can take focus (touch players never see a focus outline). The d-pad moves it, A presses, and B (or Esc) is back through BackNav, which does nothing on the home screen. A control made for a tap that isn't a Button sets the `pad_focus` meta and A taps it. A with nothing to focus taps the middle of the screen (the story pages). Everything else (the world map, the backpack's drag and drop) is reached with a **pointer**: the right stick and RB, outside a fight.
 
+### Settings › Controls and "Better on 🎮" (#528)
+
+Deovandski (2026-12-11): "have a controller notification on top right by settings \"better on 🎮\"", and "on settings allow for remapping of controls".
+- **Controls** (Settings, `ControlsPanel`): finger 1, finger 2, select and back, each with its controller buttons and its key. Press one, then the new button or key (6 seconds, or press it again to give up). Swap the sticks; Reset to default. Buttons are named as the Steam Deck labels them (A, L1, R2, L4…).
+- The choices are kept in `user://controls.json`, apart from the save: putting them in the save would mean a new save version, and under #514 every older save would start fresh.
+- **"Better on 🎮"** sits by the gear on the main menu on a computer (not a phone or tablet: the browser's coarse pointer, or a mobile build; Godot's own touchscreen check says yes everywhere because the project emulates touch from the mouse) until a controller connects. It opens Controls. In a narrow window only the controller icon shows.
+
 ### What a stick costs each game (the measurement)
 
 `tests/pad_stress.gd` plays every game at difficulty 5, three tries each: the CPU player at skill 10 and 5, next to `PadBot`, a player who knows the best move (the autoplay) but has to reach it with a stick cursor and touch down only once it's there. The results (Research by Deovandski and Claude; 2026-12-11):
