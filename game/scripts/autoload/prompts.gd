@@ -10,6 +10,8 @@ extends Node
 ## - **Back buttons** (the "back_button" group): their "<" becomes the Back
 ##   button's glyph (B, or Esc on the keyboard).
 ## - **Close buttons** (the "close_button" group, an "X"): the X becomes it too.
+## - **What's this?** (issue #538): Y (or I) on the focused thing opens what a
+##   touch player gets by holding it (Explain), and the legend lists it there.
 ##
 ## A screen (or an open panel, topmost first) says what goes in its legend:
 ##
@@ -38,6 +40,8 @@ var _layer: CanvasLayer
 var _bar: PanelContainer
 var _items: HFlowContainer
 var _key := ""
+## What the legend lists now (for the tests).
+var shown: Array = []
 var _wait := 0.0
 
 
@@ -89,10 +93,13 @@ func update() -> void:
 		_hide()
 		return
 	var source := _source()
-	var list: Array = source.prompts() if source != null and source.has_method("prompts") else _defaults()
+	var list: Array = (source.prompts() if source != null and source.has_method("prompts") else _defaults()).duplicate()
+	if _explainer() != null and not list.any(func(e): return e[0] == "ui_explain"):
+		list.insert(mini(2, list.size()), ["ui_explain", tr("What's this?")])
 	if list.is_empty():
 		_hide()
 		return
+	shown = list
 	var avoid: Variant = source.prompts_avoid() if source != null and source.has_method("prompts_avoid") else null
 	var key := "%s|%s|%s|%s|%s" % [str(pad.kind), str(list), get_viewport().get_visible_rect().size, _focus_rect(), avoid]
 	if key == _key and _bar.visible:
@@ -109,7 +116,33 @@ func current() -> Array:
 	return source.prompts() if source != null and source.has_method("prompts") else _defaults()
 
 
+## Y (or I): explain the focused thing.
+func _input(event: InputEvent) -> void:
+	var pad := _pad()
+	if pad == null or not pad.uses_buttons() or pad._fighting():
+		return
+	if event.is_action_pressed("ui_explain") and not event.is_echo():
+		var e := _explainer()
+		if e != null:
+			e.fire()
+			get_viewport().set_input_as_handled()
+
+
+## The Explain for the focused control (or one around it), or null.
+func _explainer() -> Explain:
+	var owner := get_viewport().gui_get_focus_owner()
+	if owner == null:
+		return null
+	# Behind an open panel (the explainer itself, say), the focused thing
+	# underneath doesn't count.
+	var panels := get_tree().get_nodes_in_group("closes_on_back").filter(func(n): return n is CanvasItem and n.is_visible_in_tree())
+	if not panels.is_empty() and not (panels.back() as Node).is_ancestor_of(owner):
+		return null
+	return Explain.of(owner)
+
+
 func _hide() -> void:
+	shown = []
 	if _bar.visible:
 		_bar.visible = false
 	_key = ""

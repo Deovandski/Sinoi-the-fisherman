@@ -30,6 +30,7 @@ static func titles() -> Dictionary:
 		"finger_2": TranslationServer.translate("Finger 2"),
 		"ui_accept": TranslationServer.translate("Select"),
 		"ui_cancel": TranslationServer.translate("Back"),
+		"ui_explain": TranslationServer.translate("What's this?"),
 	}
 
 
