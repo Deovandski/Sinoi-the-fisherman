@@ -496,6 +496,9 @@ Deo, 2026-12-05: "there's too much text on the more magtun, more Sanbi. Fewer Sa
   - The fishing screen: both rows at the top left of the scene, across from Fish sense's badges.
   - The calendar: a day Fish sense reaches shows that day's weather chips.
   - "Sensed ahead": each day's icon explains itself when held.
+- **Only the ▲ fish on the map and a trip** ([#494](https://github.com/Deovandski/Sinoi-the-fisherman/issues/494); Deovandski, 2026-12-10: "On both world map and play, don't show tickets for fishes with a negative marker. Only do the positive one because there's too many chips on screen"; a winter trip at Freeish showed 4 green ▲ and about 20 red ▼). A place's pop-up and the fishing screen show only the fish there will be more of, and the hook when the fights change (`FishChips.new(…, true)`); the ▼ and ✕ fish are left out, and holding the row still gives the whole sentence. A season row with no ▲ fish isn't shown; the weather's row keeps its icon. The calendar's rows still show every fish.
+
+  ![Only the ▲ fish: a place's pop-up in winter and a winter trip.](img/2026-12-10-positive-chips.png)
 - Rules: `Weather.changes()` and `Seasons.changes()`. Tests: `test_weather.gd`.
 
 ![Chips: Cruro's pop-up (cloudy and winter rows), Tastyleaf's (rain with the hook, winter), a sensed clear day in the calendar, and the fishing screen.](img/2026-12-05-fish-chips.png)
