@@ -263,7 +263,8 @@ func _refresh() -> void:
 
 ## The Time Keeper's watch (issue #467; Deovandski: "display the time keeper
 ## itself on top right of the fight mode"), with the half timehunk's name,
-## over the water just above the meter. Tap it for its panel.
+## over the water just above the meter, or in the bottom-right corner on a
+## wide screen (#530). Tap it for its panel.
 func _add_watch() -> void:
 	_watch_box = HBoxContainer.new()
 	_watch_box.add_theme_constant_override("separation", 2)
@@ -288,7 +289,12 @@ func _add_watch() -> void:
 	_update_watch()
 
 
-## The watch's time and name, and its place over the meter.
+## Room the watch needs beside the fight box to sit in the corner.
+const WATCH_ROOM := 8.0
+
+
+## The watch's time and name, and its place: over the meter on a phone, in
+## the bottom-right corner when the screen is wide enough.
 func _update_watch() -> void:
 	if _watch == null:
 		return
@@ -300,6 +306,11 @@ func _update_watch() -> void:
 		_watch_name.text = name
 	var want := _watch_box.get_combined_minimum_size()
 	var at := Vector2(size.x - want.x - 3.0, _stage_top + _stage.meter_top() - want.y - 2.0).round()
+	# A wide screen (a computer, a tablet, the Steam Deck; issue #530) has room
+	# beside the fight box: the watch goes in the bottom-right corner there.
+	var box_right := _stage.position.x + _stage.box_rect().end.x
+	if size.x - box_right >= want.x + WATCH_ROOM:
+		at = Vector2(size.x - want.x - 3.0, size.y - want.y - 3.0).round()
 	if _watch_box.position != at or _watch_box.size != want:
 		_watch_box.position = at
 		_watch_box.size = want
