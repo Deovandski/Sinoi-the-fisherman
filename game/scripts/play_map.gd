@@ -23,6 +23,17 @@ const POPUP_W := 136.0
 const SCROLLBAR_W := 0.0
 const INNER_W := POPUP_W - 8.0 - SCROLLBAR_W # the column's width
 const SIDE_SLACK := 8.0                      # how far the pop-up must not fit before it changes side
+## A wide screen (issue #532; Deovandski, 2026-12-11: "on bigger screens I
+## think we should standardize to the city screen on the right side as a
+## panel"): the pop-up docks on the right, full height, once the map keeps at
+## least MAP_MIN beside it.
+const MAP_MIN := 220.0
+## The controller's tabs on this screen (Deo: "The user 'tabs' from the world
+## and city panel with R1/L1"): "world" hops between places with the d-pad,
+## "place" puts focus in the panel. PadInput reads uses_shoulders and keeps
+## the pointer's click on R2 here.
+var uses_shoulders := true
+var _tab := "world"
 
 var _date: Button
 ## The footer's buttons on the right, kept the same width (issue #490).
@@ -357,6 +368,7 @@ func _show_offer(offer: Dictionary) -> void:
 
 func _process(delta: float) -> void:
 	_layout_footer()
+	_apply_dock()
 	if _zooming and not _opened:
 		pass
 	elif _zooming:
@@ -494,6 +506,8 @@ func _build_popup() -> void:
 	x.custom_minimum_size = Vector2(12, 11)
 	x.focus_mode = Control.FOCUS_NONE
 	x.pressed.connect(close_popup)
+	# Docked, the panel always shows a place: no X on Sinoi's own.
+	x.visible = not (docked() and _selected == _map.here)
 	head.add_child(x)
 	_box.add_child(head)
 	# A place he won't go to: only him reacting and why (issue #200). (An
@@ -503,6 +517,7 @@ func _build_popup() -> void:
 		_popup.visible = true
 		_popup.reset_size()
 		_place_popup.call_deferred()
+		_refocus()
 		return
 	# Today's weather there and the season, and what they do to the fishing,
 	# as chips (issues #145, #160, #284): no words, the bottom bar names them;
@@ -533,6 +548,13 @@ func _build_popup() -> void:
 	_popup.visible = true
 	_popup.reset_size()
 	_place_popup.call_deferred()
+	_refocus()
+
+
+## A rebuilt panel loses its focus: on the place tab, give it back (#532).
+func _refocus() -> void:
+	if _tab == "place":
+		set_tab.call_deferred("place")
 
 
 ## At Sinoi's place: where to fish, day or night, and go; the market.
@@ -1206,6 +1228,9 @@ func close_popup() -> void:
 	_selected = _map.here
 	_map.selected = ""
 	_map.trip = {}
+	# Docked, closing goes back to Sinoi's own place (issue #532).
+	if docked() and not _zooming:
+		_build_popup()
 
 
 ## Back (BackNav, issue #108): closes the pop-up first, then goes home. A
@@ -1215,7 +1240,17 @@ func close_popup() -> void:
 func go_back() -> bool:
 	if _map.panning():
 		return true
-	if _popup.visible:
+	# B on the place tab goes back to the world tab first (issue #532).
+	if _tab == "place":
+		set_tab("world")
+		return true
+	if docked() and _popup.visible:
+		# The docked panel back to Sinoi's place first, then home (#532).
+		if _selected != _map.here:
+			close_popup()
+		else:
+			get_tree().change_scene_to_file("res://scenes/main.tscn")
+	elif _popup.visible:
 		close_popup()
 	else:
 		get_tree().change_scene_to_file("res://scenes/main.tscn")
@@ -1224,6 +1259,9 @@ func go_back() -> bool:
 
 ## Above the place, inside the map; below it if there's no room above.
 func _place_popup() -> void:
+	if docked():
+		_dock_popup()
+		return
 	var at := _map.position + _map.screen_pos(_selected)
 	# Under Sinoi's status at the top left (issue #476), when it shows.
 	var status_h := (_sinoi_box.size.y + 2.0) if _sinoi_box.visible else 0.0
@@ -1258,6 +1296,137 @@ func _place_popup() -> void:
 	_popup.position = pos.round()
 	_popup.size = s
 	_popup.pivot_offset = (s / 2.0).round()   # the soft zoom up grows from the middle
+
+
+# --- Wide screens: the panel on the right (issue #532) ------------------------------
+
+## True when the screen is wide enough for the place panel beside the map.
+func docked() -> bool:
+	return size.x >= MAP_MIN + POPUP_W + 6.0
+
+
+## The map stops at the panel, and the cards at the top right move left of it.
+func _apply_dock() -> void:
+	var side := (POPUP_W + 4.0) if docked() else 0.0
+	if not is_equal_approx(_map.offset_right, -side):
+		_map.offset_right = -side
+		_map.queue_redraw()
+	for card in [_danger, _forway]:
+		var w: float = card.offset_right - card.offset_left
+		card.offset_right = -2.0 - side
+		card.offset_left = card.offset_right - w
+	_style_panel()
+
+
+## The panel: on the right, from under the top bar down to the footer.
+func _dock_popup() -> void:
+	var top := _map.offset_top + 1.0
+	var h := maxf(size.y - footer_height() - top - 2.0, 40.0)
+	# The scroll takes what's left after the panel's border and margins.
+	_scroll.custom_minimum_size = Vector2(0, h - 10.0)
+	_popup.position = Vector2(size.x - POPUP_W - 2.0, top).round()
+	_popup.size = Vector2(POPUP_W, h).round()
+	_popup.pivot_offset = (_popup.size / 2.0).round()
+
+
+## The panel's border says which tab a controller is on: bright on the place,
+## dim on the world.
+func _style_panel() -> void:
+	var style := _popup.get_theme_stylebox("panel") as StyleBoxFlat
+	if style == null:
+		return
+	var pad := get_node_or_null("/root/PadInput")
+	var dim: bool = docked() and pad != null and pad.uses_buttons() and _tab == "world"
+	var want := Color("5a6988") if dim else Color("ffd166")
+	if style.border_color != want:
+		style.border_color = want
+
+
+## The controller's tabs (L1/R1) and, on the world tab, hopping between
+## places with the d-pad, the left stick or the arrow keys.
+func _input(event: InputEvent) -> void:
+	if not is_visible_in_tree() or _zooming:
+		return
+	var pad_event := event is InputEventJoypadButton or event is InputEventJoypadMotion or event is InputEventKey
+	if not pad_event or not event.is_pressed() or event.is_echo():
+		return
+	if event is InputEventJoypadButton and event.button_index in [JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER]:
+		set_tab("place" if _tab == "world" else "world")
+		get_viewport().set_input_as_handled()
+		return
+	if _tab != "world":
+		return
+	var dir := Vector2.ZERO
+	if event.is_action_pressed("ui_left"):
+		dir = Vector2.LEFT
+	elif event.is_action_pressed("ui_right"):
+		dir = Vector2.RIGHT
+	elif event.is_action_pressed("ui_up"):
+		dir = Vector2.UP
+	elif event.is_action_pressed("ui_down"):
+		dir = Vector2.DOWN
+	if dir != Vector2.ZERO:
+		var to := next_place(_selected if _selected != "" else _map.here, dir)
+		if to != "":
+			select_place(to)
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("ui_accept"):
+		set_tab("place")
+		get_viewport().set_input_as_handled()
+
+
+## "world": the d-pad hops between places (no focus); "place": the panel's
+## first button takes focus.
+func set_tab(tab: String) -> void:
+	_tab = tab
+	if tab == "place":
+		if not _popup.visible:
+			_on_picked(_map.here)
+		var pad := get_node_or_null("/root/PadInput")
+		if pad != null:
+			var first: Control = pad._first_focusable(_popup)
+			if first != null:
+				pad._allow_focus(_popup, true)
+				first.grab_focus()
+	else:
+		get_viewport().gui_release_focus()
+	_style_panel()
+
+
+## Shows `id` in the panel (or the pop-up), and keeps it on the map's screen.
+func select_place(id: String) -> void:
+	_selected = id
+	_side = ""
+	_map.selected = "" if _selected == _map.here else _selected
+	_map.trip = Travel.find(_map.here, _selected) if _selected != _map.here else {}
+	var at := _map.screen_pos(id)
+	if not Rect2(Vector2(16, 16), _map.size - Vector2(32, 32)).has_point(at):
+		_map.center_on(id)
+	_build_popup()
+
+
+## The nearest place from `from` in direction `dir` (a unit vector), on the
+## map's screen: the closest one within 60 degrees of it, or "".
+func next_place(from: String, dir: Vector2) -> String:
+	var at := _map.map_pos(from)
+	var best := ""
+	var best_score := INF
+	for p in Travel.places():
+		var id := str(p.id)
+		if id == from:
+			continue
+		var d := _map.map_pos(id) - at
+		var dist := d.length()
+		if dist <= 0.0:
+			continue
+		var cos_a := d.normalized().dot(dir)
+		if cos_a < 0.5:
+			continue
+		var score := dist * (2.0 - cos_a)
+		if score < best_score:
+			best_score = score
+			best = id
+	return best
 
 
 func _refresh_status() -> void:

@@ -160,6 +160,12 @@ func _process(delta: float) -> void:
 	if pointer_at.x < 0.0:
 		return
 	var down := finger_down(2)
+	# A screen whose shoulders switch tabs (the world map, #532) clicks with R2 only.
+	var scene := get_tree().current_scene
+	if scene != null and scene.get("uses_shoulders") == true and not fake.has("down2"):
+		down = false
+		for device in Input.get_connected_joypads():
+			down = down or Input.get_joy_axis(device, JOY_AXIS_TRIGGER_RIGHT) > 0.5
 	if down != _pointer_down:
 		_pointer_down = down
 		_send_button(pointer_at, down)
