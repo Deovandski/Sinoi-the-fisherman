@@ -254,6 +254,9 @@ msgstr "有人掉进水里的项链或手镯。"
 msgid "A new Egua takes his old one in part payment."
 msgstr "买新的埃瓜时，旧的可以抵一部分钱。"
 
+msgid "A new game"
+msgstr "新游戏"
+
 msgid "A night at the road inn."
 msgstr "路边旅店的一夜。"
 
@@ -5630,6 +5633,9 @@ msgstr "这个 JSON 不是《Sinoi the Fisherman》的存档。"
 msgid "That save comes from a newer version of the game. Update the game first."
 msgstr "这个存档来自更新的游戏版本。请先更新游戏。"
 
+msgid "That save comes from an older version of the game. Until version 1.0, older saves can't be loaded."
+msgstr "这个存档来自游戏的旧版本。在 1.0 版之前，旧存档无法载入。"
+
 msgid "That save has no version number."
 msgstr "这个存档没有版本号。"
 
@@ -5974,6 +5980,9 @@ msgstr "这个"
 
 msgid "This market doesn't buy Hash fish"
 msgstr "这个市场不收哈什鱼"
+
+msgid "This version of the game can't load saves from older versions until version 1.0, so Sinoi starts over. Your old save is kept on this device."
+msgstr "在 1.0 版之前，这个版本的游戏无法载入旧版本的存档，所以西诺伊要重新开始。你的旧存档保留在这台设备上。"
 
 #. data/backpack.json: bags.leather.about
 msgid "Three tabs: room for 12 Sanbi."

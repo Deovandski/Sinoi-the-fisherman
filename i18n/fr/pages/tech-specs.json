@@ -263,10 +263,6 @@
   "en": "test scripts",
   "t": "scripts de test"
  },
- "62bc44bbe061": {
-  "en": "Deo, 2026-12-02: \"We can completely blow up the save mode and not have to worry about migrations and such until we hit V1 and launch.\" Every change to the format bumps its version; an older save keeps what still fits.",
-  "t": "Deo, 2026-12-02 : « On peut complètement faire sauter le système de sauvegarde sans se soucier des migrations et tout ça jusqu’à ce qu’on arrive à la V1 et qu’on lance. » Chaque changement de format augmente sa version ; une sauvegarde plus ancienne garde ce qui convient encore."
- },
  "63f34dd21172": {
   "en": "Older",
   "t": "Plus ancienne"
@@ -534,6 +530,10 @@
  "b0823d7eb4e6": {
   "en": "pulls every name players see into the translations",
   "t": "envoie chaque nom que voient les joueurs vers les traductions"
+ },
+ "b0898b52e97f": {
+  "en": "Deo, 2026-12-02: \"We can completely blow up the save mode and not have to worry about migrations and such until we hit V1 and launch.\" Every change to the format bumps its version, and an older save starts a fresh game: the game keeps the old file and says so.",
+  "t": "Deo, 2026-12-02 : « On peut complètement faire sauter le système de sauvegarde sans se soucier des migrations et tout ça jusqu’à ce qu’on arrive à la V1 et qu’on lance. » Chaque changement de format augmente sa version ; une sauvegarde plus ancienne lance une nouvelle partie : le jeu garde l’ancien fichier et le signale."
  },
  "b149eabaf973": {
   "en": "Built at deploy",

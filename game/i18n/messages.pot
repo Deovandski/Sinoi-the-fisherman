@@ -281,6 +281,10 @@ msgstr ""
 msgid "A new Egua takes his old one in part payment."
 msgstr ""
 
+#: scripts/main.gd
+msgid "A new game"
+msgstr ""
+
 #: scripts/journey_screen.gd
 msgid "A night at the road inn."
 msgstr ""
@@ -4668,6 +4672,7 @@ msgstr ""
 
 #: scripts/fight/modes/beat_notes.gd
 #: scripts/fish_test.gd
+#: scripts/main.gd
 #: scripts/play_map.gd
 #: scripts/touch_test.gd
 #: scripts/ui/explain_dialog.gd
@@ -6700,6 +6705,10 @@ msgid "That save comes from a newer version of the game. Update the game first."
 msgstr ""
 
 #: scripts/autoload/save_manager.gd
+msgid "That save comes from an older version of the game. Until version 1.0, older saves can't be loaded."
+msgstr ""
+
+#: scripts/autoload/save_manager.gd
 msgid "That save has no version number."
 msgstr ""
 
@@ -7099,6 +7108,10 @@ msgstr ""
 #: scripts/map/market_counter.gd
 #: scripts/market_screen.gd
 msgid "This market doesn't buy Hash fish"
+msgstr ""
+
+#: scripts/main.gd
+msgid "This version of the game can't load saves from older versions until version 1.0, so Sinoi starts over. Your old save is kept on this device."
 msgstr ""
 
 #. data/backpack.json: bags.leather.about

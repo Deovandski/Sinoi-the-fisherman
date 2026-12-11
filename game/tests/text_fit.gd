@@ -111,6 +111,13 @@ func _popups(code: String, name: String, screen: Node) -> void:
 			await _popup(code, "main › Money", MoneyInfo.show_for(screen, 18273))
 			await _popup(code, "main › Report issue", ReportPanel.show_for(screen))   # issue #475
 			await _popup(code, "main › Report issue after a crash", ReportPanel.show_for(screen, true))
+			screen.call("_older_save_notice")   # issue #514
+			await _frames()
+			_check(code, "main › an older save's notice", screen)
+			for d in screen.get_children():
+				if d is CatchDialog:
+					d.queue_free()
+			await get_tree().process_frame
 			var cards := {
 				"money": Explainers.money(), "energy": Explainers.energy(), "backpack": Explainers.backpack(),
 				"date": Explainers.date(), "today": Explainers.today(save), "where": Explainers.where(), "when": Explainers.when(),

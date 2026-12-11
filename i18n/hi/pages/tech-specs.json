@@ -263,10 +263,6 @@
   "en": "test scripts",
   "t": "टेस्ट स्क्रिप्ट"
  },
- "62bc44bbe061": {
-  "en": "Deo, 2026-12-02: \"We can completely blow up the save mode and not have to worry about migrations and such until we hit V1 and launch.\" Every change to the format bumps its version; an older save keeps what still fits.",
-  "t": "Deo, 2026-12-02: \"V1 पर पहुँचकर लॉन्च करने तक हम सेव मोड को पूरी तरह उड़ा सकते हैं और माइग्रेशन वग़ैरह की चिंता नहीं करनी।\" फ़ॉर्मेट के हर बदलाव पर उसका संस्करण बढ़ता है; पुराना सेव वह रखता है जो अब भी फ़िट हो।"
- },
  "63f34dd21172": {
   "en": "Older",
   "t": "पुराना"
@@ -534,6 +530,10 @@
  "b0823d7eb4e6": {
   "en": "pulls every name players see into the translations",
   "t": "खिलाड़ियों को दिखने वाला हर नाम अनुवाद में भेजता है"
+ },
+ "b0898b52e97f": {
+  "en": "Deo, 2026-12-02: \"We can completely blow up the save mode and not have to worry about migrations and such until we hit V1 and launch.\" Every change to the format bumps its version, and an older save starts a fresh game: the game keeps the old file and says so.",
+  "t": "Deo, 2026-12-02: \"V1 पर पहुँचकर लॉन्च करने तक हम सेव मोड को पूरी तरह उड़ा सकते हैं और माइग्रेशन वग़ैरह की चिंता नहीं करनी।\" फ़ॉर्मेट के हर बदलाव पर उसका संस्करण बढ़ता है; पुराना सेव नया खेल शुरू करता है: खेल पुरानी फ़ाइल रख लेता है और यह बताता है।"
  },
  "b149eabaf973": {
   "en": "Built at deploy",

@@ -254,6 +254,9 @@ msgstr "誰かが水に落としたネックレスかブレスレット。"
 msgid "A new Egua takes his old one in part payment."
 msgstr "新しいエグアを買うと、今のエグアを下取りに出せる。"
 
+msgid "A new game"
+msgstr "新しいゲーム"
+
 msgid "A night at the road inn."
 msgstr "街道の宿屋での一夜。"
 
@@ -5630,6 +5633,9 @@ msgstr "この JSON は Sinoi the Fisherman のセーブではありません。
 msgid "That save comes from a newer version of the game. Update the game first."
 msgstr "このセーブは新しいバージョンのものです。先にゲームを更新してください。"
 
+msgid "That save comes from an older version of the game. Until version 1.0, older saves can't be loaded."
+msgstr "そのセーブはゲームの古いバージョンのものです。バージョン1.0までは、古いセーブは読み込めません。"
+
 msgid "That save has no version number."
 msgstr "このセーブにはバージョン番号がありません。"
 
@@ -5974,6 +5980,9 @@ msgstr "これ"
 
 msgid "This market doesn't buy Hash fish"
 msgstr "この市場はハッシュの魚を買わない"
+
+msgid "This version of the game can't load saves from older versions until version 1.0, so Sinoi starts over. Your old save is kept on this device."
+msgstr "バージョン1.0までは、このバージョンのゲームは古いバージョンのセーブを読み込めないので、シノイは最初からやり直しです。古いセーブはこの端末に残してあります。"
 
 #. data/backpack.json: bags.leather.about
 msgid "Three tabs: room for 12 Sanbi."

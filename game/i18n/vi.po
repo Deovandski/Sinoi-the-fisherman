@@ -254,6 +254,9 @@ msgstr "Một sợi dây chuyền hay vòng tay ai đó đánh rơi xuống nư�
 msgid "A new Egua takes his old one in part payment."
 msgstr "Egua mới nhận Egua cũ để trừ một phần tiền."
 
+msgid "A new game"
+msgstr "Trò chơi mới"
+
 msgid "A night at the road inn."
 msgstr "Một đêm ở quán trọ ven đường."
 
@@ -5630,6 +5633,9 @@ msgstr "JSON đó không phải bản lưu của Sinoi the Fisherman."
 msgid "That save comes from a newer version of the game. Update the game first."
 msgstr "Bản lưu đó đến từ phiên bản mới hơn. Hãy cập nhật trò chơi trước."
 
+msgid "That save comes from an older version of the game. Until version 1.0, older saves can't be loaded."
+msgstr "Bản lưu đó từ một phiên bản cũ hơn của trò chơi. Cho tới phiên bản 1.0, không thể tải các bản lưu cũ."
+
 msgid "That save has no version number."
 msgstr "Bản lưu đó không có số phiên bản."
 
@@ -5974,6 +5980,9 @@ msgstr "Cái này"
 
 msgid "This market doesn't buy Hash fish"
 msgstr "Chợ này không mua cá Hash"
+
+msgid "This version of the game can't load saves from older versions until version 1.0, so Sinoi starts over. Your old save is kept on this device."
+msgstr "Cho tới phiên bản 1.0, phiên bản này của trò chơi không tải được bản lưu từ các phiên bản cũ hơn, nên Sinoi bắt đầu lại. Bản lưu cũ của bạn vẫn được giữ trên thiết bị này."
 
 #. data/backpack.json: bags.leather.about
 msgid "Three tabs: room for 12 Sanbi."

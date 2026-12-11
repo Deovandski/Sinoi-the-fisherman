@@ -255,6 +255,9 @@ msgstr "Un collier ou un bracelet que quelqu’un a perdu dans l’eau."
 msgid "A new Egua takes his old one in part payment."
 msgstr "Une nouvelle Egua reprend l'ancienne en partie."
 
+msgid "A new game"
+msgstr "Une nouvelle partie"
+
 msgid "A night at the road inn."
 msgstr "Une nuit à l'auberge de la route."
 
@@ -5683,6 +5686,9 @@ msgstr "Ce JSON n'est pas une sauvegarde de Sinoi the Fisherman."
 msgid "That save comes from a newer version of the game. Update the game first."
 msgstr "Cette sauvegarde vient d'une version plus récente du jeu. Mets d'abord le jeu à jour."
 
+msgid "That save comes from an older version of the game. Until version 1.0, older saves can't be loaded."
+msgstr "Cette sauvegarde vient d'une version plus ancienne du jeu. Jusqu'à la version 1.0, les anciennes sauvegardes ne peuvent pas être chargées."
+
 msgid "That save has no version number."
 msgstr "Cette sauvegarde n'a pas de numéro de version."
 
@@ -6028,6 +6034,9 @@ msgstr "Celle-ci"
 
 msgid "This market doesn't buy Hash fish"
 msgstr "Ce marché n'achète pas de poissons Hash"
+
+msgid "This version of the game can't load saves from older versions until version 1.0, so Sinoi starts over. Your old save is kept on this device."
+msgstr "Jusqu'à la version 1.0, cette version du jeu ne peut pas charger les sauvegardes des versions plus anciennes, alors Sinoi recommence. Ton ancienne sauvegarde est gardée sur cet appareil."
 
 #. data/backpack.json: bags.leather.about
 msgid "Three tabs: room for 12 Sanbi."

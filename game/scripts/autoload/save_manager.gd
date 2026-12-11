@@ -7,17 +7,17 @@ extends Node
 ## - Import: file picker on every platform, with a clipboard fallback.
 ##
 ## The JSON format is documented in docs/SAVE_FORMAT.md. Bump VERSION whenever
-## the format changes. Until 1.0 there are no migrations (Deovandski,
-## 2026-12-02): a save from an older version keeps what still fits the current
-## format (same keys, same kinds of value) and its prototype results
-## ("playtest") start fresh. From 1.0 on the format is locked and changes
-## migrate.
+## the format changes. Until 1.0 an older version's save doesn't load at all
+## (Deovandski, 2026-12-11, issue #514: "Anyone that has an older version has
+## to start a fresh game"): the game starts fresh, keeps the old file as
+## user://save.older.json and says so once on the home screen. From 1.0 on the
+## format is locked and changes migrate.
 
 signal changed
 signal message(text: String)
 
 const FORMAT := "sinoi-save"
-const VERSION := 52
+const VERSION := 53
 ## Imports only (the game's own save has no limit). 32 MB is about 200,000
 ## catches, far beyond any real game, and still keeps a wrong file (a video,
 ## say) from being read in whole (issue #134; it was 1 MB).
@@ -25,6 +25,9 @@ const MAX_IMPORT_BYTES := 32_000_000
 
 var save_path := "user://save.json"
 var data: Dictionary = {}
+## True after load_local() set aside an older version's save (issue #514), until
+## the home screen has said so.
+var older_dropped := false
 
 var _web_callback = null  # Keeps the JavaScript callback alive while the picker is open.
 
@@ -114,9 +117,10 @@ func apply_json(text: String, max_bytes := MAX_IMPORT_BYTES) -> Dictionary:
 	if version > VERSION:
 		return _fail(tr("That save comes from a newer version of the game. Update the game first."))
 	if version < VERSION:
-		# No migrations before 1.0: keep what still fits, start the prototype
-		# results fresh (their shape changes with the prototypes).
-		parsed.erase("playtest")
+		# Before 1.0 an older save doesn't load (issue #514): a new game.
+		var out := _fail(tr("That save comes from an older version of the game. Until version 1.0, older saves can't be loaded."))
+		out["older"] = true
+		return out
 	data = _merge_defaults(parsed, default_data())
 	data["version"] = VERSION
 	changed.emit()
@@ -169,10 +173,17 @@ func load_local() -> void:
 		var result := apply_json(FileAccess.get_file_as_string(save_path), 0)
 		if result.ok:
 			return
-		# Keep the unreadable save (a newer version's, or damaged) before the
-		# fresh game's first save writes over it.
-		DirAccess.copy_absolute(save_path, unreadable_path())
-		push_warning("Local save unreadable, starting fresh (kept as %s): %s" % [unreadable_path(), result.message])
+		if result.get("older", false):
+			# An older version's save (issue #514): kept aside, a new game, and
+			# the home screen says so once.
+			DirAccess.copy_absolute(save_path, older_path())
+			older_dropped = true
+			push_warning("Local save is from an older version, starting fresh (kept as %s)" % older_path())
+		else:
+			# Keep the unreadable save (a newer version's, or damaged) before
+			# the fresh game's first save writes over it.
+			DirAccess.copy_absolute(save_path, unreadable_path())
+			push_warning("Local save unreadable, starting fresh (kept as %s): %s" % [unreadable_path(), result.message])
 	data = default_data()
 	changed.emit()
 
@@ -180,6 +191,11 @@ func load_local() -> void:
 ## Where load_local() keeps a save it couldn't read: user://save.unreadable.json.
 func unreadable_path() -> String:
 	return save_path.get_basename() + ".unreadable.json"
+
+
+## Where load_local() keeps an older version's save: user://save.older.json.
+func older_path() -> String:
+	return save_path.get_basename() + ".older.json"
 
 
 func reset() -> void:

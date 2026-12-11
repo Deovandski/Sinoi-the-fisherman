@@ -12,9 +12,12 @@ Saves are plain JSON, so players can back them up, move them between the browser
 
 ## Format policy until 1.0
 
-Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
+Decided by Deovandski, 2026-11-22, and changed on 2026-12-02 and 2026-12-11:
 
-- **Until 1.0: no migrations** (2026-12-02: "We can completely blow up the save mode and not have to worry about migrations and such until we hit V1 and launch."). Change the format freely and bump `VERSION`. An older save still loads: the keys that still fit are kept (pearls, catches, journal, settings), anything else falls back to its default, and its `playtest` section starts fresh.
+- **Until 1.0: no migrations, and an older save starts a fresh game** (2026-12-02: "We can completely blow up the save mode and not have to worry about migrations and such until we hit V1 and launch."; 2026-12-11, issue #514: "Anyone that has an older version has to start a fresh game. We're still a ways from 1.0. Keep it that way until we hit 1.0 then that's when we have to implement save versioning."). Change the format freely and bump `VERSION`.
+  - **The game's own save:** an older version's doesn't load. The game keeps the file as `user://save.older.json` and starts a new game from the intro. The home screen says so once ("A new game").
+  - **An import:** an older save is refused with a message saying it's from an older version.
+  - **Before #514** (versions up to 52), an older save kept whatever still fit.
 - **Heading from alpha into beta:** prepare to **lock the save format for 1.0**: review every key, remove placeholders and write the final version of this page.
 - **From 1.0 on:** the format is locked; changes must be additive and always migrate (`_migrate()` comes back then, with tests from the 1.0 format on).
 
@@ -108,7 +111,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | Key | Type | Meaning |
 | --- | --- | --- |
 | `format` | string | Always `sinoi-save`. Anything else is rejected. |
-| `version` | int | Save format version. Newer than the game's = rejected; older = loaded without migrating (see the policy above). |
+| `version` | int | Save format version. Newer than the game's = rejected; older = a fresh game before 1.0 (see the policy above). |
 | `game_version` | string | Game version that last wrote the save (informational). |
 | `created_at`, `updated_at` | string | UTC timestamps, ISO 8601 without zone. |
 | `pearls` | int | Money, in pearls (the base coin of Vraki). A new game starts with 25 (`data/trips.json`), set again when Play starts the game (issue #72). |
@@ -220,6 +223,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 | 50 | `play.loans.forway` gains `borrowed`, `last_paid`, `warned_day`, `default_day` and `seized`, and `play.loans` gains `forway_banned`, `forway_notice` and `forway_seized`: Forway calls in the debt (issue #327). An older loan counts what it owes as borrowed and its first day as the last payment. |
 | 51 | Shiny fish from Fost Run (issue #360): a catch-log entry and a backpack piece's data can have `"shiny": true`, its backpack item ends in `_shiny` (`karkoi_shiny`, `karkoi_young_shiny`), and a journal entry can count `shiny`. Nothing changes in an older save. |
 | 52 | Crafting (issue #351): `play` gains `craft_seen` (the materials Sinoi has held, so their recipes show) and `crafted` (what a craft left on the line: `bait`, the bites cut bait still makes sooner, and `gel`, Rakuja gel on the reel until the fishing trip ends). A made item in `play.backpack` is a junk piece whose `data` adds `"crafted": true` and its `quality`. Missing means nothing seen and nothing on the line. |
+| 53 | The reset (issue #514; Deovandski, 2026-12-11: "Anyone that has an older version has to start a fresh game"). Nothing in the format changed. Until 1.0 a save from an older version no longer loads: the game keeps it as `user://save.older.json`, starts fresh and says so once; an import says it's from an older version. |
 
 ## Import rules
 
@@ -232,4 +236,4 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02:
 
 1. Bump `VERSION` in `save_manager.gd`.
 2. Update `default_data()`, this page (including the version history) and `tests/test_save_manager.gd`.
-3. No migration step until 1.0 (policy above): check that an older save still loads what fits. From 1.0 on, every change adds a `_migrate()` step.
+3. No migration step until 1.0 (policy above): a version bump starts every older save fresh, so there's nothing to carry over. From 1.0 on, every change adds a `_migrate()` step.

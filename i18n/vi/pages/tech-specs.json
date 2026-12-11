@@ -263,10 +263,6 @@
   "en": "test scripts",
   "t": "kịch bản kiểm thử"
  },
- "62bc44bbe061": {
-  "en": "Deo, 2026-12-02: \"We can completely blow up the save mode and not have to worry about migrations and such until we hit V1 and launch.\" Every change to the format bumps its version; an older save keeps what still fits.",
-  "t": "Deo, 2026-12-02: \"Chúng ta có thể đập đi xây lại hoàn toàn chế độ lưu mà không phải lo chuyện chuyển đổi gì cả cho đến khi đạt V1 và phát hành.\" Mỗi thay đổi định dạng đều tăng phiên bản; bản lưu cũ giữ những gì còn hợp."
- },
  "63f34dd21172": {
   "en": "Older",
   "t": "Cũ hơn"
@@ -534,6 +530,10 @@
  "b0823d7eb4e6": {
   "en": "pulls every name players see into the translations",
   "t": "đưa mọi cái tên người chơi thấy vào bản dịch"
+ },
+ "b0898b52e97f": {
+  "en": "Deo, 2026-12-02: \"We can completely blow up the save mode and not have to worry about migrations and such until we hit V1 and launch.\" Every change to the format bumps its version, and an older save starts a fresh game: the game keeps the old file and says so.",
+  "t": "Deo, 2026-12-02: \"Chúng ta có thể đập đi xây lại hoàn toàn chế độ lưu mà không phải lo chuyện chuyển đổi gì cả cho đến khi đạt V1 và phát hành.\" Mỗi thay đổi định dạng đều tăng phiên bản; bản lưu cũ sẽ bắt đầu một trò chơi mới: trò chơi giữ lại tệp cũ và báo cho biết."
  },
  "b149eabaf973": {
   "en": "Built at deploy",
