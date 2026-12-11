@@ -4509,10 +4509,6 @@ msgstr "배를 문질러 주기"
 msgid "Rubbery Vine"
 msgstr "고무 덩굴"
 
-#. data/junk.json: junk_braided_rope.lore (a line about it)
-msgid "Rubbery vine braided into rope, the way the vine is used."
-msgstr "고무 덩굴을 꼬아 만든 밧줄. 덩굴은 원래 이렇게 써요."
-
 msgid "Run"
 msgstr "실행"
 
@@ -6215,6 +6211,10 @@ msgstr "크로커스 두 마리가 갈대에 숨어 간식을 기다려요."
 msgid "Two huge glassy eyes stare back like an owl's. Mountain folk fish it at night, through the ice in winter. The best fried fish there is."
 msgstr "커다란 유리 같은 눈이 올빼미처럼 마주 봐요. 산사람들은 밤에, 겨울엔 얼음 위에서 낚아요. 최고의 생선 튀김이에요."
 
+#. data/junk.json: junk_braided_rope.lore (a line about it)
+msgid "Two lengths of rubbery vine braided by hand into a stronger rope, for mooring, nets and lashing."
+msgstr "고무 덩굴 두 가닥을 손으로 꼬아 만든 더 튼튼한 밧줄. 배를 매고, 그물을 짜고, 묶는 데 써요."
+
 #. data/inns.json: names.Deltacross.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Two Pearl Hostel"
 msgstr "투 펄 호스텔"
@@ -6460,8 +6460,8 @@ msgid "White Coral"
 msgstr "흰 산호"
 
 #. data/junk.json: junk_white_ink.lore (a line about it)
-msgid "White coral ground into ink and bottled in an empty nari gel vial."
-msgstr "흰 산호를 갈아 만든 잉크를 빈 나리 젤 병에 담았어요."
+msgid "White coral ground fine and bottled in an empty nari gel vial: the Ink/Wax Crafter's white ink, in whatever glass is at hand."
+msgstr "흰 산호를 곱게 갈아 빈 나리 젤 병에 담았어요: 잉크·밀랍 장인의 흰 잉크를 손에 잡히는 유리병에."
 
 #. data/junk.json: junk_white_ink.name (junk or treasure from the World Lore)
 #. data/crafting.json: white_ink.name (a recipe: something Sinoi makes out of junk)

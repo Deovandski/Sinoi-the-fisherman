@@ -94,14 +94,14 @@ Research by Deovandski and Claude. Claude proposed recipes from each junk item's
 
 | Recipe | Made from | What it does | From the lore | Craft game (engine) |
 | --- | --- | --- | --- | --- |
-| Braided Rope | 2 Rubbery Vine | Sells for 3 to 6, against 1 to 2 a vine | Rubbery vine: "Used as rope" | Braid the Rope (Tap Tempo) |
-| White Ink | White Coral + an Empty Nari Gel Vial | Sells for 7 to 12 | Inks/Dyes: white ink from Cruroland coral, about 10 pearls; the vial "for the glass" | Grind the Coral (Reel Spin) |
+| Braided Rope | 2 Rubbery Vine | Sells for 4 to 6 (the lore: ~5), against 1 to 2 a vine | Rubbery vine: "Used as rope" | Braid the Rope (Tap Tempo) |
+| White Ink | White Coral + an Empty Nari Gel Vial | Sells for 8 to 12 (the lore: ~10 a bottle) | Inks/Dyes: white ink from Cruroland coral, about 10 pearls; the vial "for the glass" | Grind the Coral (Reel Spin) |
 | Cut Bait | Half-eaten Fish | The next 3 bites come after half the wait | "Scraps or bait" | Cut the Bait (Weed Cut) |
 | Pearl Ring | Iron Ring + Loose Pearl | The Pearl Ring treasure, 40 to 80 | Jewelry: "Sold to jewelers" | Set the Pearl (Harpoon Swing) |
 | Rakuja Gel | Rakuja Vine | Snow adds nothing to his fights until the fishing trip ends | Flora › Rakuja: the antifreeze gel it makes in the cold | Squeeze the Vine (Cast Length) |
 
 - **Rakuja Gel** was Claude's proposal for Deo's "propose a recipe"; he picked it. The lore's other use, the gel that kills Wood People, waits for a Wood People road event.
-- **Made items** are junk pieces of their own kind, `crafted` (`junk.json`): they never come up on the line, sell at any market at their worth, and the embassy's junk bounty doesn't take them. Their World Lore entries are asked for in Deovandski/HusbandOutWorld#237; their names and lines here follow the lore's Usage lines until then.
+- **Made items** are junk pieces of their own kind, `crafted` (`junk.json`): they never come up on the line, sell at any market at their worth, and the embassy's junk bounty doesn't take them. Their World Lore entries are Natural and Crafted Resources › Crafted from Junk (Deovandski/HusbandOutWorld#238, Q&A P14, approved by Deo): Braided Rope ~5 Pearls, Cut Bait ~1, Rakuja Gel ~8, White Ink ~10 a bottle, a hand-set line on the Pearl Ring (~60), and Professions › Fisherman ("makes do with what the water gives"). The crosscheck ([#508](https://github.com/Deovandski/Sinoi-the-fisherman/issues/508)) centred the made items' worth on those prices and took their lines from the entries. Cut Bait and Rakuja Gel have lore prices too, but in the game they go straight on the hook and the reel, so they're never sold.
 - **Craft games** are a third family, next to fish games and land games ([13](13-land-games.md)).
 - Numbers in `crafting.json` (Claude's first guess, to tune by playing); the code is `Crafting` (`scripts/map/crafting.gd`) and `CraftPanel` (`scripts/ui/craft_panel.gd`). Save version 52: `play.craft_seen` and `play.crafted`.
 

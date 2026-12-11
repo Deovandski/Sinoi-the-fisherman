@@ -4555,10 +4555,6 @@ msgstr "Grattagli la pancia"
 msgid "Rubbery Vine"
 msgstr "Liana gommosa"
 
-#. data/junk.json: junk_braided_rope.lore (a line about it)
-msgid "Rubbery vine braided into rope, the way the vine is used."
-msgstr "Liana gommosa intrecciata in corda, come si usa la liana."
-
 msgid "Run"
 msgstr "Avvia"
 
@@ -6268,6 +6264,10 @@ msgstr "Due Crocus si nascondono tra le canne, aspettando uno spuntino."
 msgid "Two huge glassy eyes stare back like an owl's. Mountain folk fish it at night, through the ice in winter. The best fried fish there is."
 msgstr "Due enormi occhi vitrei ti fissano come un gufo. La gente di montagna lo pesca di notte, e d'inverno nel ghiaccio. Il miglior pesce fritto."
 
+#. data/junk.json: junk_braided_rope.lore (a line about it)
+msgid "Two lengths of rubbery vine braided by hand into a stronger rope, for mooring, nets and lashing."
+msgstr "Due pezzi di liana gommosa intrecciati a mano in una corda più forte, per ormeggiare, fare reti e legare."
+
 #. data/inns.json: names.Deltacross.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Two Pearl Hostel"
 msgstr "Two Pearl Hostel"
@@ -6514,8 +6514,8 @@ msgid "White Coral"
 msgstr "Corallo bianco"
 
 #. data/junk.json: junk_white_ink.lore (a line about it)
-msgid "White coral ground into ink and bottled in an empty nari gel vial."
-msgstr "Corallo bianco macinato in inchiostro e imbottigliato in una fiala vuota di gel nari."
+msgid "White coral ground fine and bottled in an empty nari gel vial: the Ink/Wax Crafter's white ink, in whatever glass is at hand."
+msgstr "Corallo bianco macinato fine e imbottigliato in una fiala vuota di gel nari: l'inchiostro bianco dell'artigiano di inchiostro e cera, nel vetro che c'è a portata di mano."
 
 #. data/junk.json: junk_white_ink.name (junk or treasure from the World Lore)
 #. data/crafting.json: white_ink.name (a recipe: something Sinoi makes out of junk)

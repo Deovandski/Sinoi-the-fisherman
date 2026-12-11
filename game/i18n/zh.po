@@ -4509,10 +4509,6 @@ msgstr "揉揉它的肚子"
 msgid "Rubbery Vine"
 msgstr "橡胶藤"
 
-#. data/junk.json: junk_braided_rope.lore (a line about it)
-msgid "Rubbery vine braided into rope, the way the vine is used."
-msgstr "橡胶藤编成的绳子，正是这藤的用法。"
-
 msgid "Run"
 msgstr "开始"
 
@@ -6215,6 +6211,10 @@ msgstr "两只克罗卡斯藏在芦苇里，等着零食上门。"
 msgid "Two huge glassy eyes stare back like an owl's. Mountain folk fish it at night, through the ice in winter. The best fried fish there is."
 msgstr "两只巨大的玻璃般的眼睛像猫头鹰一样瞪着你。山里人夜里钓它，冬天就凿冰钓。最好吃的炸鱼。"
 
+#. data/junk.json: junk_braided_rope.lore (a line about it)
+msgid "Two lengths of rubbery vine braided by hand into a stronger rope, for mooring, nets and lashing."
+msgstr "两段橡胶藤手工编成一根更结实的绳子，用来系船、织网和捆绑。"
+
 #. data/inns.json: names.Deltacross.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Two Pearl Hostel"
 msgstr "图珀尔旅舍"
@@ -6460,8 +6460,8 @@ msgid "White Coral"
 msgstr "白珊瑚"
 
 #. data/junk.json: junk_white_ink.lore (a line about it)
-msgid "White coral ground into ink and bottled in an empty nari gel vial."
-msgstr "白珊瑚磨成墨水，装进一个空的纳里凝胶瓶。"
+msgid "White coral ground fine and bottled in an empty nari gel vial: the Ink/Wax Crafter's white ink, in whatever glass is at hand."
+msgstr "白珊瑚磨得细细的，装进一个空的纳里凝胶瓶：墨蜡匠的白墨水，装在手边随便什么玻璃瓶里。"
 
 #. data/junk.json: junk_white_ink.name (junk or treasure from the World Lore)
 #. data/crafting.json: white_ink.name (a recipe: something Sinoi makes out of junk)

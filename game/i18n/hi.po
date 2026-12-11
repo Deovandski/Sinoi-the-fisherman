@@ -4555,10 +4555,6 @@ msgstr "इसका पेट सहलाएँ"
 msgid "Rubbery Vine"
 msgstr "रबर बेल"
 
-#. data/junk.json: junk_braided_rope.lore (a line about it)
-msgid "Rubbery vine braided into rope, the way the vine is used."
-msgstr "रबर बेल गूँथकर बनी रस्सी, जैसे इस बेल का इस्तेमाल होता है।"
-
 msgid "Run"
 msgstr "चलाएँ"
 
@@ -6268,6 +6264,10 @@ msgstr "दो क्रोकस सरकंडों में छिपे �
 msgid "Two huge glassy eyes stare back like an owl's. Mountain folk fish it at night, through the ice in winter. The best fried fish there is."
 msgstr "दो बड़ी काँच जैसी आँखें उल्लू की तरह घूरती हैं। पहाड़ी लोग रात को इसे पकड़ते हैं, सर्दी में बर्फ़ के आर-पार। सबसे बढ़िया तली मछली।"
 
+#. data/junk.json: junk_braided_rope.lore (a line about it)
+msgid "Two lengths of rubbery vine braided by hand into a stronger rope, for mooring, nets and lashing."
+msgstr "रबर बेल के दो टुकड़े हाथ से गूँथकर बनी ज़्यादा मज़बूत रस्सी, नाव बाँधने, जाल और कसने के लिए।"
+
 #. data/inns.json: names.Deltacross.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Two Pearl Hostel"
 msgstr "टू पर्ल हॉस्टल"
@@ -6514,8 +6514,8 @@ msgid "White Coral"
 msgstr "सफ़ेद मूंगा"
 
 #. data/junk.json: junk_white_ink.lore (a line about it)
-msgid "White coral ground into ink and bottled in an empty nari gel vial."
-msgstr "सफ़ेद मूंगा पीसकर बनी स्याही, नरी जेल की ख़ाली शीशी में भरी।"
+msgid "White coral ground fine and bottled in an empty nari gel vial: the Ink/Wax Crafter's white ink, in whatever glass is at hand."
+msgstr "सफ़ेद मूंगा बारीक पीसकर नरी जेल की ख़ाली शीशी में भरा: स्याही-मोम कारीगर की सफ़ेद स्याही, जो भी शीशी हाथ लगे उसमें।"
 
 #. data/junk.json: junk_white_ink.name (junk or treasure from the World Lore)
 #. data/crafting.json: white_ink.name (a recipe: something Sinoi makes out of junk)

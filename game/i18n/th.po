@@ -4509,10 +4509,6 @@ msgstr "ลูบท้องมัน"
 msgid "Rubbery Vine"
 msgstr "เถายาง"
 
-#. data/junk.json: junk_braided_rope.lore (a line about it)
-msgid "Rubbery vine braided into rope, the way the vine is used."
-msgstr "เถายางถักเป็นเชือก ตามที่ใช้เถานี้กัน"
-
 msgid "Run"
 msgstr "เริ่ม"
 
@@ -6215,6 +6211,10 @@ msgstr "โครคัสสองตัวซ่อนอยู่ในพง
 msgid "Two huge glassy eyes stare back like an owl's. Mountain folk fish it at night, through the ice in winter. The best fried fish there is."
 msgstr "ดวงตาใสโตสองดวงจ้องกลับมาเหมือนนกฮูก ชาวเขาตกมันตอนกลางคืน และผ่านน้ำแข็งในฤดูหนาว ปลาทอดที่ดีที่สุด"
 
+#. data/junk.json: junk_braided_rope.lore (a line about it)
+msgid "Two lengths of rubbery vine braided by hand into a stronger rope, for mooring, nets and lashing."
+msgstr "เถายางสองเส้นถักด้วยมือเป็นเชือกที่เหนียวขึ้น ใช้ผูกเรือ ทำตาข่าย และมัดของ"
+
 #. data/inns.json: names.Deltacross.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Two Pearl Hostel"
 msgstr "โฮสเทลทูเพิร์ล"
@@ -6460,8 +6460,8 @@ msgid "White Coral"
 msgstr "ปะการังขาว"
 
 #. data/junk.json: junk_white_ink.lore (a line about it)
-msgid "White coral ground into ink and bottled in an empty nari gel vial."
-msgstr "ปะการังขาวบดเป็นหมึก บรรจุในขวดเจลนาริเปล่า"
+msgid "White coral ground fine and bottled in an empty nari gel vial: the Ink/Wax Crafter's white ink, in whatever glass is at hand."
+msgstr "ปะการังขาวบดละเอียด บรรจุในขวดเจลนาริเปล่า: หมึกขาวของช่างหมึกและขี้ผึ้ง ในขวดแก้วอะไรก็ได้ที่มีอยู่"
 
 #. data/junk.json: junk_white_ink.name (junk or treasure from the World Lore)
 #. data/crafting.json: white_ink.name (a recipe: something Sinoi makes out of junk)

@@ -4509,10 +4509,6 @@ msgstr "おなかをなでる"
 msgid "Rubbery Vine"
 msgstr "ゴムのつる"
 
-#. data/junk.json: junk_braided_rope.lore (a line about it)
-msgid "Rubbery vine braided into rope, the way the vine is used."
-msgstr "ゴムのつるを編んだロープ。つるの使い道どおり。"
-
 msgid "Run"
 msgstr "開始"
 
@@ -6215,6 +6211,10 @@ msgstr "2 匹のクロッカスが葦に隠れて、おやつを待っている�
 msgid "Two huge glassy eyes stare back like an owl's. Mountain folk fish it at night, through the ice in winter. The best fried fish there is."
 msgstr "大きなガラスのような目がフクロウのように見つめ返す。山の人は夜に、冬は氷の上から釣る。最高のフライになる。"
 
+#. data/junk.json: junk_braided_rope.lore (a line about it)
+msgid "Two lengths of rubbery vine braided by hand into a stronger rope, for mooring, nets and lashing."
+msgstr "ゴムのつる2本を手で編んだ、もっと丈夫なロープ。もやい、網、しばるのに使う。"
+
 #. data/inns.json: names.Deltacross.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Two Pearl Hostel"
 msgstr "トゥー・パール・ホステル"
@@ -6460,8 +6460,8 @@ msgid "White Coral"
 msgstr "白いサンゴ"
 
 #. data/junk.json: junk_white_ink.lore (a line about it)
-msgid "White coral ground into ink and bottled in an empty nari gel vial."
-msgstr "白いサンゴをすりつぶしたインク。空のナリジェルの小瓶に入っている。"
+msgid "White coral ground fine and bottled in an empty nari gel vial: the Ink/Wax Crafter's white ink, in whatever glass is at hand."
+msgstr "白いサンゴを細かくすりつぶし、空のナリジェルの小瓶に入れたもの：インク・ろう職人の白いインクを、手近なガラス瓶に。"
 
 #. data/junk.json: junk_white_ink.name (junk or treasure from the World Lore)
 #. data/crafting.json: white_ink.name (a recipe: something Sinoi makes out of junk)
