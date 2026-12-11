@@ -246,7 +246,7 @@
     {
       "id": "0.4",
       "title": "Version 0.4.x",
-      "from": "be2b286",
+      "from": "1548cf2",
       "to": null,
       "summary": "Picks up where 0.3 ended, on the way to production.",
       "available": [
@@ -287,14 +287,14 @@
       "stats": {
         "start": "2026-12-11",
         "end": "2026-12-11",
-        "commit": "be2b286",
+        "commit": "1548cf2",
         "days": 1,
-        "commits": 1,
-        "commits_total": 611,
-        "pull_requests": 0,
+        "commits": 3,
+        "commits_total": 613,
+        "pull_requests": 1,
         "lines_gdscript": 43428,
         "lines_python": 8395,
-        "lines_web": 7280,
+        "lines_web": 7331,
         "tests": 44,
         "fish": 65,
         "modes": 27,
