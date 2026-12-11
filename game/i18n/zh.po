@@ -877,6 +877,9 @@ msgstr "咚！"
 msgid "Borrow %s"
 msgstr "借 %s"
 
+msgid "Borrow balls from Forway, or pay back what you owe."
+msgstr "向福威借球，或者还清欠款。"
+
 msgid "Borrow money fast. Pay it back on time, or the sharks get dangerous."
 msgstr "快速借钱。按时还，不然高利贷会变得危险。"
 
@@ -897,6 +900,9 @@ msgstr "博斯塔斯克斯酒店"
 #. data/fish.json: botoruka.name
 msgid "Botoruka"
 msgstr "博托鲁卡"
+
+msgid "Bounties"
+msgstr "悬赏"
 
 #. data/achievements.json: bounty_paid.name
 msgid "Bounty Paid"
@@ -2085,6 +2091,12 @@ msgstr "福威贷款"
 msgid "Forway pays %s for each piece of junk you bring in."
 msgstr "你每交来一件垃圾，福威付%s。"
 
+msgid "Forway pays for junk you bring in from the water."
+msgstr "福威收购你从水里捞上来的垃圾。"
+
+msgid "Forway pays for the Hash fish on today's list."
+msgstr "福威为今天名单上的哈什鱼付钱。"
+
 #, c-format
 msgid "Forway takes %d%% of every sale until the loan is paid"
 msgstr "还清贷款前，福威拿走每笔买卖的 %d%%"
@@ -2845,7 +2857,7 @@ msgid "Inn"
 msgstr "旅店"
 
 msgid "Inn and road"
-msgstr ""
+msgstr "旅店与路上"
 
 msgid "Inns, campfires or his camp."
 msgstr "旅店、篝火或他自己的营地。"
@@ -2987,6 +2999,9 @@ msgstr "日志"
 msgid "JSON save"
 msgstr "JSON 存档"
 
+msgid "Junk"
+msgstr "垃圾"
+
 #, c-format
 msgid "Junk: %s"
 msgstr "垃圾：%s"
@@ -3011,6 +3026,9 @@ msgstr "卡萨博迪"
 
 msgid "Keep"
 msgstr "留下"
+
+msgid "Keep balls safe with Forway, where bandits can't take them."
+msgstr "把球存在福威，强盗就拿不走。"
 
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Keep going"
@@ -3201,6 +3219,9 @@ msgstr "已读取：%s。按返回，然后点开始。"
 
 msgid "Loading one replaces your game; your own save is kept for Restore. Hold one to see what it is."
 msgstr "读取会替换你的游戏；你自己的存档会保留，用于“恢复”。长按可查看它是什么。"
+
+msgid "Loan"
+msgstr "贷款"
 
 msgid "Loan shark"
 msgstr "高利贷"
@@ -4425,10 +4446,6 @@ msgid "%s bite more here, as the World Lore tells it."
 msgstr "这里的%s更常咬钩，世界设定里是这么说的。"
 
 #, c-format
-msgid "%s embassy. Forway lends, keeps your balls safe, and pays bounties on Hash fish to keep the waters safe for fishers and hunters."
-msgstr "%s大使馆。福威放贷、替你保管球，并为哈什鱼支付悬赏，好让水域对渔夫和猎人都安全。"
-
-#, c-format
 msgid "%s gave Sinoi more time."
 msgstr "%s给了 Sinoi 更多时间。"
 
@@ -5182,6 +5199,9 @@ msgstr "这里有收石商"
 
 msgid "Stopped."
 msgstr "已停止。"
+
+msgid "Store"
+msgstr "存放"
 
 #, c-format
 msgid "Store %s"
@@ -6194,6 +6214,9 @@ msgstr "吃饱了"
 #. data/inns.json: aquamarine.buff.name
 msgid "Well rested"
 msgstr "休息充足"
+
+msgid "What can Forway do for you?"
+msgstr "福威能为你做什么？"
 
 msgid "What happened"
 msgstr "发生了什么"

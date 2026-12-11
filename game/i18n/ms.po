@@ -877,6 +877,9 @@ msgstr "Bonk!"
 msgid "Borrow %s"
 msgstr "Pinjam %s"
 
+msgid "Borrow balls from Forway, or pay back what you owe."
+msgstr "Pinjam bola daripada Forway, atau bayar balik hutang anda."
+
 msgid "Borrow money fast. Pay it back on time, or the sharks get dangerous."
 msgstr "Pinjam wang dengan cepat. Bayar balik tepat pada masanya, atau ah long menjadi berbahaya."
 
@@ -897,6 +900,9 @@ msgstr "Both Tusks Hotel"
 #. data/fish.json: botoruka.name
 msgid "Botoruka"
 msgstr "Botoruka"
+
+msgid "Bounties"
+msgstr "Ganjaran"
 
 #. data/achievements.json: bounty_paid.name
 msgid "Bounty Paid"
@@ -2085,6 +2091,12 @@ msgstr "Pinjaman Forway"
 msgid "Forway pays %s for each piece of junk you bring in."
 msgstr "Forway membayar %s untuk setiap sampah yang anda bawa."
 
+msgid "Forway pays for junk you bring in from the water."
+msgstr "Forway membayar sampah yang anda bawa naik dari air."
+
+msgid "Forway pays for the Hash fish on today's list."
+msgstr "Forway membayar ikan Hash dalam senarai hari ini."
+
 #, c-format
 msgid "Forway takes %d%% of every sale until the loan is paid"
 msgstr "Forway ambil %d%% daripada setiap jualan sehingga pinjaman dibayar"
@@ -2845,7 +2857,7 @@ msgid "Inn"
 msgstr "Rumah tumpangan"
 
 msgid "Inn and road"
-msgstr ""
+msgstr "Rumah tumpangan dan jalan"
 
 msgid "Inns, campfires or his camp."
 msgstr "Rumah tumpangan, unggun api atau khemahnya sendiri."
@@ -2987,6 +2999,9 @@ msgstr "Jurnal"
 msgid "JSON save"
 msgstr "Simpanan JSON"
 
+msgid "Junk"
+msgstr "Sampah"
+
 #, c-format
 msgid "Junk: %s"
 msgstr "Sampah: %s"
@@ -3011,6 +3026,9 @@ msgstr "Kasabodi"
 
 msgid "Keep"
 msgstr "Simpan"
+
+msgid "Keep balls safe with Forway, where bandits can't take them."
+msgstr "Simpan bola dengan Forway, di mana penyamun tak dapat mengambilnya."
 
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Keep going"
@@ -3201,6 +3219,9 @@ msgstr "Dimuatkan: %s. Tekan Kembali, kemudian Main."
 
 msgid "Loading one replaces your game; your own save is kept for Restore. Hold one to see what it is."
 msgstr "Memuatkan satu akan menggantikan permainan anda; simpanan anda sendiri disimpan untuk Pulihkan. Tekan lama untuk melihat isinya."
+
+msgid "Loan"
+msgstr "Pinjaman"
 
 msgid "Loan shark"
 msgstr "Along"
@@ -4425,10 +4446,6 @@ msgid "%s bite more here, as the World Lore tells it."
 msgstr "%s lebih kerap makan umpan di sini, seperti yang diceritakan World Lore."
 
 #, c-format
-msgid "%s embassy. Forway lends, keeps your balls safe, and pays bounties on Hash fish to keep the waters safe for fishers and hunters."
-msgstr "Kedutaan %s. Forway memberi pinjaman, menyimpan bola anda dengan selamat dan membayar ganjaran untuk ikan Hash supaya perairan selamat untuk nelayan dan pemburu."
-
-#, c-format
 msgid "%s gave Sinoi more time."
 msgstr "%s beri Sinoi lebih masa."
 
@@ -5182,6 +5199,9 @@ msgstr "ada pembeli batu di sini"
 
 msgid "Stopped."
 msgstr "Dihentikan."
+
+msgid "Store"
+msgstr "Simpan"
 
 #, c-format
 msgid "Store %s"
@@ -6194,6 +6214,9 @@ msgstr "Kenyang"
 #. data/inns.json: aquamarine.buff.name
 msgid "Well rested"
 msgstr "Rehat secukupnya"
+
+msgid "What can Forway do for you?"
+msgstr "Apa yang Forway boleh bantu?"
 
 msgid "What happened"
 msgstr "Apa yang berlaku"

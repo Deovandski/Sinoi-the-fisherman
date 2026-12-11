@@ -127,19 +127,24 @@ func _popups(code: String, name: String, screen: Node) -> void:
 				await _frames()
 				_check(code, "journal › Merchants", screen)
 		"embassy":
-			# Forway's notice, then the debt called in (issue #327): the
-			# flagged badge and only the pay buttons. The save comes back after.
+			# Each tile's pop-up (issue #495); then Forway's notice, then the
+			# debt called in (issue #327): the flagged badge and only the
+			# loan. The save comes back after.
 			if screen.has_method("_build"):
 				var keep: Dictionary = save.duplicate(true)
+				for kind in ["loan", "store", "bounties", "junk"]:
+					await _embassy_panel(code, screen, kind, "embassy › " + kind)
 				Loans.loans(save).forway = {"owed": 480.0, "since_day": 1, "borrowed": 200.0, "last_paid": 1, "warned_day": 6}
 				screen.call("_build")
 				await _frames()
 				_check(code, "embassy › Forway's notice", screen)
+				await _embassy_panel(code, screen, "loan", "embassy › loan › Forway's notice")
 				ForwayDebt.call_in(save)
 				Loans.loans(save).forway.owed = 4870.0
 				screen.call("_build")
 				await _frames()
 				_check(code, "embassy › debt called in", screen)
+				await _embassy_panel(code, screen, "loan", "embassy › loan › debt called in")
 				SaveManager.data = keep
 		"inn":
 			# Away from home, with the lore's names and their levels (issue
@@ -221,6 +226,12 @@ func _popups(code: String, name: String, screen: Node) -> void:
 							d.queue_free()
 					await get_tree().process_frame
 				SaveManager.data = keep
+
+
+## Opens one of the embassy's pop-ups (issue #495) and checks it.
+func _embassy_panel(code: String, screen: Node, kind: String, label: String) -> void:
+	screen.call("_open", kind)
+	await _popup(code, label, screen.get("_panel"))
 
 
 func _popup(code: String, label: String, panel: Node) -> void:

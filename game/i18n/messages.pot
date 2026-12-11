@@ -1005,6 +1005,10 @@ msgstr ""
 msgid "Borrow %s"
 msgstr ""
 
+#: scripts/embassy_screen.gd
+msgid "Borrow balls from Forway, or pay back what you owe."
+msgstr ""
+
 #: scripts/ui/explainers.gd
 msgid "Borrow money fast. Pay it back on time, or the sharks get dangerous."
 msgstr ""
@@ -1028,6 +1032,10 @@ msgstr ""
 
 #. data/fish.json: botoruka.name
 msgid "Botoruka"
+msgstr ""
+
+#: scripts/embassy_screen.gd
+msgid "Bounties"
 msgstr ""
 
 #. data/achievements.json: bounty_paid.name
@@ -2474,6 +2482,14 @@ msgstr ""
 msgid "Forway pays %s for each piece of junk you bring in."
 msgstr ""
 
+#: scripts/embassy_screen.gd
+msgid "Forway pays for junk you bring in from the water."
+msgstr ""
+
+#: scripts/embassy_screen.gd
+msgid "Forway pays for the Hash fish on today's list."
+msgstr ""
+
 #: scripts/market_screen.gd
 #, c-format
 msgid "Forway takes %d%% of every sale until the loan is paid"
@@ -3520,6 +3536,10 @@ msgstr ""
 msgid "JSON save"
 msgstr ""
 
+#: scripts/embassy_screen.gd
+msgid "Junk"
+msgstr ""
+
 #: scripts/trip_screen.gd
 #, c-format
 msgid "Junk: %s"
@@ -3547,6 +3567,10 @@ msgstr ""
 
 #: scripts/trip_screen.gd
 msgid "Keep"
+msgstr ""
+
+#: scripts/embassy_screen.gd
+msgid "Keep balls safe with Forway, where bandits can't take them."
 msgstr ""
 
 #. data/road_events.json: village_festival: a choice (a button)
@@ -3768,6 +3792,10 @@ msgstr ""
 
 #: scripts/debug_menu.gd
 msgid "Loading one replaces your game; your own save is kept for Restore. Hold one to see what it is."
+msgstr ""
+
+#: scripts/embassy_screen.gd
+msgid "Loan"
 msgstr ""
 
 #: scripts/play_map.gd
@@ -5251,11 +5279,6 @@ msgstr ""
 msgid "%s bite more here, as the World Lore tells it."
 msgstr ""
 
-#: scripts/embassy_screen.gd
-#, c-format
-msgid "%s embassy. Forway lends, keeps your balls safe, and pays bounties on Hash fish to keep the waters safe for fishers and hunters."
-msgstr ""
-
 #: scripts/winga_mail_screen.gd
 #, c-format
 msgid "%s gave Sinoi more time."
@@ -6161,6 +6184,10 @@ msgstr ""
 
 #: scripts/sounds_screen.gd
 msgid "Stopped."
+msgstr ""
+
+#: scripts/embassy_screen.gd
+msgid "Store"
 msgstr ""
 
 #: scripts/embassy_screen.gd
@@ -7340,6 +7367,10 @@ msgstr ""
 
 #. data/inns.json: aquamarine.buff.name
 msgid "Well rested"
+msgstr ""
+
+#: scripts/embassy_screen.gd
+msgid "What can Forway do for you?"
 msgstr ""
 
 #: scripts/ui/report_panel.gd

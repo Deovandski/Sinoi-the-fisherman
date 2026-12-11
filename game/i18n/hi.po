@@ -881,6 +881,9 @@ msgstr "धप!"
 msgid "Borrow %s"
 msgstr "%s उधार लें"
 
+msgid "Borrow balls from Forway, or pay back what you owe."
+msgstr "फ़ॉरवे से गेंदें उधार लो, या जो बकाया है वह चुकाओ।"
+
 msgid "Borrow money fast. Pay it back on time, or the sharks get dangerous."
 msgstr "जल्दी उधार लें। समय पर चुकाएँ, वरना सूदख़ोर ख़तरनाक हो जाते हैं।"
 
@@ -901,6 +904,9 @@ msgstr "बोथ टस्क्स होटल"
 #. data/fish.json: botoruka.name
 msgid "Botoruka"
 msgstr "बोटोरुका"
+
+msgid "Bounties"
+msgstr "इनाम"
 
 #. data/achievements.json: bounty_paid.name
 msgid "Bounty Paid"
@@ -2117,6 +2123,12 @@ msgstr "फ़ॉरवे क़र्ज़"
 msgid "Forway pays %s for each piece of junk you bring in."
 msgstr "तुम जो भी कचरा लाओ, फ़ॉरवे हर एक के %s देता है।"
 
+msgid "Forway pays for junk you bring in from the water."
+msgstr "फ़ॉरवे पानी से निकाले गए कबाड़ के पैसे देता है।"
+
+msgid "Forway pays for the Hash fish on today's list."
+msgstr "फ़ॉरवे आज की सूची वाली हैश मछलियों के पैसे देता है।"
+
 #, c-format
 msgid "Forway takes %d%% of every sale until the loan is paid"
 msgstr "कर्ज़ चुकने तक फ़ॉरवे हर बिक्री का %d%% लेता है"
@@ -2884,7 +2896,7 @@ msgid "Inn"
 msgstr "सराय"
 
 msgid "Inn and road"
-msgstr ""
+msgstr "सराय और रास्ता"
 
 msgid "Inns, campfires or his camp."
 msgstr "सराय, अलाव या उसका अपना डेरा।"
@@ -3027,6 +3039,9 @@ msgstr "डायरी"
 msgid "JSON save"
 msgstr "JSON सेव"
 
+msgid "Junk"
+msgstr "कबाड़"
+
 #, c-format
 msgid "Junk: %s"
 msgstr "कचरा: %s"
@@ -3051,6 +3066,9 @@ msgstr "कासाबोडी"
 
 msgid "Keep"
 msgstr "रखें"
+
+msgid "Keep balls safe with Forway, where bandits can't take them."
+msgstr "गेंदें फ़ॉरवे के पास सुरक्षित रखो, जहाँ डाकू उन्हें नहीं ले सकते।"
 
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Keep going"
@@ -3241,6 +3259,9 @@ msgstr "लोड हुआ: %s। वापस दबाएँ, फिर ख�
 
 msgid "Loading one replaces your game; your own save is kept for Restore. Hold one to see what it is."
 msgstr "इनमें से एक लोड करने पर आपका खेल बदल जाएगा; आपका अपना सेव 'वापस लाएँ' के लिए रखा रहता है। देखने के लिए किसी एक को दबाकर रखें।"
+
+msgid "Loan"
+msgstr "क़र्ज़"
 
 msgid "Loan shark"
 msgstr "सूदख़ोर"
@@ -4470,10 +4491,6 @@ msgid "%s bite more here, as the World Lore tells it."
 msgstr "%s यहाँ ज़्यादा काटती हैं, जैसा World Lore बताती है।"
 
 #, c-format
-msgid "%s embassy. Forway lends, keeps your balls safe, and pays bounties on Hash fish to keep the waters safe for fishers and hunters."
-msgstr "%s दूतावास। फ़ॉरवे उधार देता है, आपकी गेंदें सुरक्षित रखता है, और हैश मछलियों पर इनाम देता है ताकि मछुआरों और शिकारियों के लिए पानी सुरक्षित रहे।"
-
-#, c-format
 msgid "%s gave Sinoi more time."
 msgstr "%s ने सिनोई को और मोहलत दी।"
 
@@ -5232,6 +5249,9 @@ msgstr "यहाँ पत्थर ख़रीदार हैं"
 
 msgid "Stopped."
 msgstr "रुक गया।"
+
+msgid "Store"
+msgstr "जमा"
 
 #, c-format
 msgid "Store %s"
@@ -6246,6 +6266,9 @@ msgstr "पेट भरा"
 #. data/inns.json: aquamarine.buff.name
 msgid "Well rested"
 msgstr "अच्छी तरह आराम किया"
+
+msgid "What can Forway do for you?"
+msgstr "फ़ॉरवे आपकी क्या सेवा करे?"
 
 msgid "What happened"
 msgstr "क्या हुआ"
