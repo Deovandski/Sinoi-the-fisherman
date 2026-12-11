@@ -132,6 +132,10 @@ msgstr "सरकने वाली आरा-मछली जो थक जा
 msgid "A gold ring someone lost to the water."
 msgstr "किसी की पानी में गिरी सोने की अंगूठी।"
 
+#. data/achievements.json: a_good_tent.name
+msgid "A Good Tent"
+msgstr "एक अच्छा तंबू"
+
 #. data/fish.json: tainhamu.description
 msgid "A greedy dock mullet. Keep up with it, then shake loose whatever it swallowed."
 msgstr "लालची घाट की मलेट। उसके साथ बने रहो, फिर जो उसने निगला है उसे हिलाकर निकालो।"
@@ -178,6 +182,10 @@ msgstr "एक बड़ा झुंड"
 #. data/road_events.json: passing_school.text (an event on the road; kid friendly, plain words)
 msgid "A huge school of fish streams past the boat. Sinoi grabs his rod: time for some action!"
 msgstr "मछलियों का एक बड़ा झुंड नाव के पास से गुज़रता है। सिनोई अपनी बंसी उठाता है: अब होगा कुछ धमाल!"
+
+#. data/achievements.json: a_hundred_days.name
+msgid "A Hundred Days"
+msgstr "सौ दिन"
 
 msgid "A Husband Out of This World"
 msgstr "A Husband Out of This World"
@@ -647,6 +655,10 @@ msgstr "अब यहाँ कोई भी बिक्री अगला द
 msgid "Any sale now"
 msgstr "अब कोई भी बिक्री"
 
+#. data/achievements.json: all_weathers.name
+msgid "Any Weather"
+msgstr "हर मौसम में"
+
 msgid "Aquamarine"
 msgstr "एक्वामरीन"
 
@@ -822,6 +834,10 @@ msgstr "बान्हिया ट्रैवलर्स इन"
 msgid "Barter with a Cruro"
 msgstr "क्रूरो से अदला-बदली"
 
+#. data/achievements.json: haggler.about
+msgid "Barter with a Cruro 10 times."
+msgstr "क्रूरो से 10 बार अदला-बदली करें।"
+
 msgid "Bartering"
 msgstr "मोल-भाव"
 
@@ -935,6 +951,10 @@ msgstr "बोटोरुका"
 msgid "Bounties"
 msgstr "इनाम"
 
+#. data/achievements.json: bounty_board.name
+msgid "Bounty Board"
+msgstr "इनाम बोर्ड"
+
 #. data/achievements.json: bounty_paid.name
 msgid "Bounty Paid"
 msgstr "इनाम मिला"
@@ -1013,6 +1033,10 @@ msgstr "दिन में"
 msgid "by the campfire"
 msgstr "अलाव के पास"
 
+#. data/achievements.json: by_the_fire.name
+msgid "By the Fire"
+msgstr "अलाव के पास"
+
 msgid "By the fire"
 msgstr "अलाव के पास"
 
@@ -1065,9 +1089,29 @@ msgstr "कैसल मूड हॉस्टल"
 msgid "Catch 10 Hash fish."
 msgstr "10 हैश मछलियाँ पकड़ें।"
 
+#. data/achievements.json: shiny_shelf.about
+msgid "Catch 10 shiny fish."
+msgstr "10 चमकीली मछलियाँ पकड़ें।"
+
+#. data/achievements.json: prime_time.about
+msgid "Catch 25 Prime fish."
+msgstr "25 उत्तम मछलियाँ पकड़ें।"
+
+#. data/achievements.json: half_the_journal.about
+msgid "Catch 30 kinds of fish."
+msgstr "30 तरह की मछलियाँ पकड़ें।"
+
+#. data/achievements.json: night_owl.about
+msgid "Catch 50 fish at night."
+msgstr "रात में 50 मछलियाँ पकड़ें।"
+
 #. data/achievements.json: full_net.about
 msgid "Catch 50 fish."
 msgstr "50 मछलियाँ पकड़ें।"
+
+#. data/achievements.json: hash_heap.about
+msgid "Catch 50 Hash fish."
+msgstr "50 हैश मछलियाँ पकड़ें।"
 
 #. data/achievements.json: old_hand.about
 msgid "Catch 500 fish."
@@ -1081,13 +1125,37 @@ msgstr "एक फ़ीही पकड़ें।"
 msgid "Catch a fish at night."
 msgstr "रात में एक मछली पकड़ें।"
 
+#. data/achievements.json: storm_rider.about
+msgid "Catch a fish in a storm."
+msgstr "तूफ़ान में एक मछली पकड़ें।"
+
+#. data/achievements.json: four_seasons.about
+msgid "Catch a fish in Asa, Paulin, Moacir and Adrian."
+msgstr "आसा, पॉलिन, मोआसिर और एड्रियन में एक-एक मछली पकड़ें।"
+
+#. data/achievements.json: all_weathers.about
+msgid "Catch a fish in every kind of weather."
+msgstr "हर तरह के मौसम में एक मछली पकड़ें।"
+
+#. data/achievements.json: snow_on_the_line.about
+msgid "Catch a fish in the snow."
+msgstr "बर्फ़ में एक मछली पकड़ें।"
+
 #. data/achievements.json: hash_hunter.about
 msgid "Catch a Hash fish."
 msgstr "एक हैश मछली पकड़ें।"
 
+#. data/achievements.json: prime_catch.about
+msgid "Catch a Prime fish."
+msgstr "एक उत्तम मछली पकड़ें।"
+
 #. data/achievements.json: namesake.about
 msgid "Catch a Sanbi."
 msgstr "एक सनबी पकड़ें।"
+
+#. data/achievements.json: shiny_scales.about
+msgid "Catch a shiny fish in Fost Run."
+msgstr "फ़ोस्ट रन में एक चमकीली मछली पकड़ें।"
 
 #. data/achievements.json: every_fin.about
 msgid "Catch every kind of fish."
@@ -1163,6 +1231,10 @@ msgstr "भिड़ंत!"
 msgid "Clean up the waters"
 msgstr "पानी साफ़ करो"
 
+#. data/achievements.json: clean_waters.name
+msgid "Clean Waters"
+msgstr "साफ़ पानी"
+
 #. data/weather.json: weather clear
 msgid "Clear"
 msgstr "साफ़"
@@ -1205,6 +1277,10 @@ msgstr "तट"
 #. data/roundies.json: cocona_shell.name
 msgid "Cocona shell"
 msgstr "कोकोना खोल"
+
+#. data/achievements.json: cold_hands.name
+msgid "Cold Hands"
+msgstr "ठंडे हाथ"
 
 #, c-format
 msgid "Collect it: %s"
@@ -1267,6 +1343,10 @@ msgstr "बनाने का खेल: %s"
 msgid "Craft something"
 msgstr "कुछ बनाओ"
 
+#. data/achievements.json: handmade.about
+msgid "Craft something."
+msgstr "कुछ बनाएँ।"
+
 msgid "CRANK IT!"
 msgstr "घुमाओ!"
 
@@ -1286,6 +1366,10 @@ msgstr "तलब"
 #. data/road_events.json: crocus.title (an event on the road; kid friendly, plain words)
 msgid "Crocus in the reeds"
 msgstr "सरकंडों में क्रोकस"
+
+#. data/achievements.json: sea_legs.about
+msgid "Cross the sea on a boat."
+msgstr "नाव से समुद्र पार करें।"
 
 #. data/places.json: Cruro.name
 msgid "Cruro"
@@ -1890,6 +1974,10 @@ msgstr "एंडलेसफ़ॉग"
 msgid "Energy"
 msgstr "ऊर्जा"
 
+#. data/achievements.json: eventful.name
+msgid "Eventful"
+msgstr "घटनाओं भरा"
+
 #. data/gear.json: tackle_gilded_hook.about
 msgid "Every catch is worth 20% more."
 msgstr "हर पकड़ की कीमत 20% ज़्यादा।"
@@ -1897,6 +1985,10 @@ msgstr "हर पकड़ की कीमत 20% ज़्यादा।"
 #. data/fish.json: botoruka.lore
 msgid "Every Deltacross party has a story about a charming stranger who left before dawn. The locals blame the Botoruka."
 msgstr "डेल्टाक्रॉस की हर दावत में एक मोहक अजनबी की कहानी है जो भोर से पहले चला गया। लोग बोटोरुका को दोष देते हैं।"
+
+#. data/achievements.json: every_escape.name
+msgid "Every Escape"
+msgstr "हर बचाव"
 
 #. data/achievements.json: every_fin.name
 msgid "Every Fin"
@@ -1921,6 +2013,14 @@ msgstr "सिनोई यहाँ जितने पर्ल की मछ�
 #. data/achievements.json: every_port.name
 msgid "Every Port"
 msgstr "हर बंदरगाह"
+
+#. data/achievements.json: every_treasure.name
+msgid "Every Treasure"
+msgstr "हर ख़ज़ाना"
+
+#. data/achievements.json: every_game.name
+msgid "Every Trick"
+msgstr "हर हुनर"
 
 #. data/fish.json: piratu.lore
 msgid "Every twenty minutes, all over the Cruro swamps: hrrrk. That's the Piratu coming up for air. Bring a saw."
@@ -1973,6 +2073,10 @@ msgstr "फ़ॉलिंग रॉक टैवर्न"
 #. data/places.json: Waterfall.water
 msgid "Falls, river"
 msgstr "झरने, नदी"
+
+#. data/achievements.json: far_and_wide.name
+msgid "Far and Wide"
+msgstr "दूर-दूर तक"
 
 #. data/fish.json: magatum.description
 msgid "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Follow its wake, survive its runs, then match its tail beat."
@@ -2086,6 +2190,10 @@ msgstr "मछली की समझ: %s, %s में।"
 
 msgid "Fish test"
 msgstr "मछली टेस्ट"
+
+#. data/achievements.json: cold_hands.about
+msgid "Fish the snow with Rakuja gel on the reel."
+msgstr "रील पर राकूजा जेल लगाकर बर्फ़ में मछली पकड़ें।"
 
 #. data/road_events.json: guards_fishing: a choice (a button)
 msgid "Fish with them"
@@ -2247,6 +2355,10 @@ msgstr "अंदर %s मिले!"
 msgid "Found around %s"
 msgstr "%s के आसपास मिलती है"
 
+#. data/achievements.json: four_seasons.name
+msgid "Four Seasons"
+msgstr "चारों मौसम"
+
 #. data/backpack.json: bags.oilskin.about
 msgid "Four tabs: room for 16 Sanbi."
 msgstr "चार टैब: 16 सनबी की जगह।"
@@ -2310,6 +2422,10 @@ msgstr "फ़ुरेयर"
 #. data/achievements.json: full_net.name
 msgid "Full Net"
 msgstr "भरा जाल"
+
+#. data/achievements.json: fully_rigged.name
+msgid "Fully Rigged"
+msgstr "पूरी तरह लैस"
 
 #, c-format
 msgid "Gained %d energy bar."
@@ -2418,6 +2534,10 @@ msgstr "पास में मछली पकड़ें"
 msgid "Go fishing: %s"
 msgstr "मछली पकड़ने जाएँ: %s"
 
+#. data/achievements.json: open_water.about
+msgid "Go ocean fishing."
+msgstr "समुद्र में मछली पकड़ने जाएँ।"
+
 msgid "Go on"
 msgstr "आगे"
 
@@ -2491,12 +2611,20 @@ msgstr "बढ़िया हिलाया!"
 msgid "Green Circle Hotel"
 msgstr "ग्रीन सर्कल होटल"
 
+#. data/achievements.json: hot_meals.about
+msgid "Grill 10 fish to a turn."
+msgstr "10 मछलियाँ ठीक से भूनें।"
+
 #, c-format
 msgid "Grill a %s"
 msgstr "%s भूनो"
 
 msgid "Grill a fish for supper? Cooked well, Sinoi wakes with more energy. Burnt, it's lost."
 msgstr "रात के खाने के लिए मछली भूनें? अच्छी सिकी तो सिनोई ज़्यादा ऊर्जा के साथ जागेगा। जल गई तो गई।"
+
+#. data/achievements.json: by_the_fire.about
+msgid "Grill a fish to a turn."
+msgstr "एक मछली ठीक से भूनें।"
 
 #, c-format
 msgid "Grill a young %s"
@@ -2541,6 +2669,10 @@ msgstr "मछली पकड़ते पहरेदार"
 msgid "G’on’—bi’e’"
 msgstr "चल’—काट’"
 
+#. data/achievements.json: haggler.name
+msgid "Haggler"
+msgstr "मोलभाव करने वाला"
+
 #. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Hah! Hooked! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Hah’! Hoo’d’!"
 msgstr "हा’! फँस’गई’!"
@@ -2555,6 +2687,10 @@ msgstr "हाफ़ फ़ेस होटल"
 #. data/eguas.json: child.about (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Half the fare on every trip, and saddlebags: one more tab in the backpack."
 msgstr "हर यात्रा पर आधा किराया, और ज़ीन के थैले: बस्ते में एक टैब और।"
+
+#. data/achievements.json: half_the_journal.name
+msgid "Half the Journal"
+msgstr "आधी डायरी"
 
 #. data/inns.json: names.Cruro.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Half-Cruro Guest Hut"
@@ -2574,6 +2710,14 @@ msgstr "हाफ़वे इन"
 msgid "Hand in"
 msgstr "सौंपें"
 
+#. data/achievements.json: bounty_board.about
+msgid "Hand in 10 Hash bounties."
+msgstr "10 हैश इनाम जमा करें।"
+
+#. data/achievements.json: clean_waters.about
+msgid "Hand in 10 junk at a Forway embassy's cleanup."
+msgstr "फ़ॉरवे दूतावास की सफ़ाई में 10 कबाड़ जमा करें।"
+
 #. data/achievements.json: bounty_paid.about
 msgid "Hand in a Hash bounty at a Forway embassy."
 msgstr "फ़ॉरवे दूतावास में एक हैश इनाम जमा करें।"
@@ -2587,6 +2731,10 @@ msgstr[1] "कचरे का एक टुकड़ा दो (बस्ते
 #. data/road_events.json: aldemeri_bandits: a choice (a button)
 msgid "Hand it over"
 msgstr "सौंप दें"
+
+#. data/achievements.json: handmade.name
+msgid "Handmade"
+msgstr "हाथ से बना"
 
 msgid "Hard"
 msgstr "कठिन"
@@ -2652,6 +2800,10 @@ msgstr "रात में यहाँ हैश मछलियाँ कभ�
 #. data/fish.json: hash_galokamp.name
 msgid "Hash Galokamp"
 msgstr "हैश गैलोकैम्प"
+
+#. data/achievements.json: hash_heap.name
+msgid "Hash Heap"
+msgstr "हैश का ढेर"
 
 #. data/fish.json: hash_hotasol.name
 msgid "Hash Hotasol"
@@ -2824,6 +2976,9 @@ msgstr "भारी सफ़ायर बंसी"
 msgid "Here"
 msgstr "यहाँ"
 
+msgid "Hidden achievement"
+msgstr "छिपी उपलब्धि"
+
 #. data/road_events.json: walking_skin: a choice (a button)
 msgid "Hide until they pass"
 msgstr "उनके गुज़रने तक छिपें"
@@ -2929,6 +3084,10 @@ msgstr "%s में घर"
 
 msgid "Hooked!"
 msgstr "फँस गई!"
+
+#. data/achievements.json: hot_meals.name
+msgid "Hot Meals"
+msgstr "गरम खाना"
 
 #. data/fish.json: hotasol.name
 msgid "Hotasol"
@@ -3125,6 +3284,10 @@ msgstr "इसके मांस से सड़ी और धातु जै
 msgid "Its radio waves hurt far worse than a Sanbi's. The docks pay to see one gone."
 msgstr "इसकी रेडियो तरंगें सनबी से कहीं ज़्यादा चुभती हैं। घाट इसे मिटा देखने के पैसे देता है।"
 
+#. data/achievements.json: every_recipe.name
+msgid "Jack of All Trades"
+msgstr "हरफ़नमौला"
+
 #. data/junk.json: junk_jewelry.name (junk or treasure from the World Lore)
 msgid "Jewelry"
 msgstr "गहना"
@@ -3184,6 +3347,9 @@ msgstr "खेलते रहें"
 msgid "Keep playing as long as you like. We truly appreciate it all. Spread the word!"
 msgstr "जितना चाहें खेलते रहें। हम सचमुच हर चीज़ की क़द्र करते हैं। बात फैलाएँ!"
 
+msgid "Keep playing to find out."
+msgstr "पता लगाने के लिए खेलते रहें।"
+
 msgid "Keep them all"
 msgstr "सब रख लो"
 
@@ -3224,6 +3390,18 @@ msgstr "झील"
 #. data/places.json: Wingarest.water
 msgid "Lakes"
 msgstr "झीलें"
+
+#. data/achievements.json: legend_keeper.about
+msgid "Land 5 legends."
+msgstr "5 किंवदंती मछलियाँ पकड़ें।"
+
+#. data/achievements.json: every_game.about
+msgid "Land a fish with every fish game."
+msgstr "हर मछली खेल से एक मछली पकड़ें।"
+
+#. data/achievements.json: legend_landed.about
+msgid "Land a legend."
+msgstr "एक किंवदंती मछली पकड़ें।"
 
 msgid "Land games: try them"
 msgstr "ज़मीन के खेल: आज़माएँ"
@@ -3275,6 +3453,14 @@ msgstr "छोड़ा गया: %s"
 #. data/fish.json: topiela.lore
 msgid "Left your catch on the bank overnight? Gone. A Topiela crawled out of the swamp on its fin-legs and sank back into the mud."
 msgstr "शिकार रात भर किनारे पर छोड़ा? ग़ायब। एक टोपिएला अपनी पंख-टाँगों पर दलदल से रेंगी और वापस कीचड़ में डूब गई।"
+
+#. data/achievements.json: legend_keeper.name
+msgid "Legend Keeper"
+msgstr "किंवदंतियों का रखवाला"
+
+#. data/achievements.json: legend_landed.name
+msgid "Legend Landed"
+msgstr "किंवदंती पकड़ी"
 
 #, c-format
 msgid "Legendary %s"
@@ -3427,6 +3613,10 @@ msgstr "कम"
 msgid "Luchuka"
 msgstr "लुचुका"
 
+#. data/achievements.json: lucky_line.name
+msgid "Lucky Line"
+msgstr "क़िस्मत वाली डोर"
+
 #. data/achievements.json: lukewarm_catch.name
 msgid "Lukewarm Catch"
 msgstr "गुनगुनी पकड़"
@@ -3446,6 +3636,10 @@ msgstr "सनबी के दलदलों में छिपी रहत�
 msgid "Lyngame"
 msgstr "लिंगामे"
 
+#. data/achievements.json: made_it.name
+msgid "Made It"
+msgstr "कर दिखाया"
+
 msgid "Made it!"
 msgstr "कर दिखाया!"
 
@@ -3458,6 +3652,14 @@ msgstr "मुख्य मेनू"
 
 msgid "main road"
 msgstr "मुख्य सड़क"
+
+#. data/achievements.json: prime_work.about
+msgid "Make a Prime craft."
+msgstr "एक उत्तम चीज़ बनाएँ।"
+
+#. data/achievements.json: every_recipe.about
+msgid "Make every recipe."
+msgstr "हर नुस्खा बनाएँ।"
 
 msgid "Make something out of the junk in the backpack before bed."
 msgstr "सोने से पहले बैकपैक के कबाड़ से कुछ बनाओ।"
@@ -3476,6 +3678,10 @@ msgstr "दिन में नक्शा और मेन्यू"
 
 msgid "Market"
 msgstr "बाज़ार"
+
+#. data/achievements.json: market_regular.name
+msgid "Market Regular"
+msgstr "बाज़ार का नियमित"
 
 msgid "Market: buys Hash fish, and pays extra"
 msgstr "बाज़ार: हैश मछलियाँ ख़रीदता है, और ज़्यादा देता है"
@@ -3525,6 +3731,10 @@ msgstr "मझोली पर्ल बंसी"
 #. data/gear.json: rod_medium_sapphire.name
 msgid "Medium sapphire rod"
 msgstr "मझोली सफ़ायर बंसी"
+
+#. data/achievements.json: eventful.about
+msgid "Meet 25 encounters on the road."
+msgstr "रास्ते में 25 मुठभेड़ों का सामना करें।"
 
 msgid "Merchant hearts"
 msgstr "व्यापारियों के दिल"
@@ -3742,6 +3952,10 @@ msgstr "रात हो गई"
 msgid "Night fishing"
 msgstr "रात में मछली पकड़ना"
 
+#. data/achievements.json: night_owl.name
+msgid "Night Owl"
+msgstr "रात का उल्लू"
+
 #. data/achievements.json: night_shift.name
 msgid "Night Shift"
 msgstr "रात की पाली"
@@ -3859,6 +4073,10 @@ msgstr "सामान्य"
 #. data/inns.json: road.names Forway-Sanbi (a road inn's name: write it by sound, as the glossary spells names)
 msgid "North Light Inn"
 msgstr "नॉर्थ लाइट इन"
+
+#. data/achievements.json: not_a_fish.name
+msgid "Not a Fish"
+msgstr "मछली नहीं"
 
 msgid "Not caught yet."
 msgstr "अभी पकड़ी नहीं।"
@@ -3990,6 +4208,10 @@ msgstr "ओल्ड फ़ुरेयर"
 msgid "Old Hand"
 msgstr "पुराना उस्ताद"
 
+#. data/achievements.json: old_salt.name
+msgid "Old Salt"
+msgstr "पुराना नाविक"
+
 #. data/roundies.json: old_sigil.name
 msgid "Old sigil"
 msgstr "पुरानी मुहर"
@@ -4078,6 +4300,10 @@ msgstr "डिस्क पर!"
 msgid "Open sea, island"
 msgstr "खुला समुद्र, द्वीप"
 
+#. data/achievements.json: open_water.name
+msgid "Open Water"
+msgstr "खुला समुद्र"
+
 #. data/fish.json: ormorea.name
 msgid "Ormorea"
 msgstr "ओर्मोरेया"
@@ -4139,6 +4365,18 @@ msgstr "फ़ॉरवे का बकाया %s"
 #, c-format
 msgid "Owed: %s"
 msgstr "बकाया: %s"
+
+#. data/achievements.json: top_rod.about
+msgid "Own a rod that can land a legend."
+msgstr "ऐसी छड़ रखें जो किंवदंती पकड़ सके।"
+
+#. data/achievements.json: fully_rigged.about
+msgid "Own a sapphire rod, reel and net."
+msgstr "सफ़ायर छड़, रील और जाल रखें।"
+
+#. data/achievements.json: a_good_tent.about
+msgid "Own the Fost-lit pavilion."
+msgstr "फ़ॉस्ट-रोशन मंडप रखें।"
 
 msgid "Pack the fish first"
 msgstr "पहले मछलियाँ भरें"
@@ -4346,6 +4584,18 @@ msgstr "दाम: %s"
 msgid "Prime"
 msgstr "उत्तम"
 
+#. data/achievements.json: prime_catch.name
+msgid "Prime Catch"
+msgstr "उत्तम पकड़"
+
+#. data/achievements.json: prime_time.name
+msgid "Prime Time"
+msgstr "उत्तम समय"
+
+#. data/achievements.json: prime_work.name
+msgid "Prime Work"
+msgstr "उत्तम काम"
+
 #. data/fish.json: ptaina.name
 msgid "Ptaina"
 msgstr "प्टाइना"
@@ -4360,6 +4610,10 @@ msgstr "सीधे पार निकलें!"
 #. data/road_events.json: bandit_leftovers: a choice (a button)
 msgid "Push on: it's a trap"
 msgstr "आगे बढ़ो: यह जाल है"
+
+#. data/achievements.json: sharp_senses.about
+msgid "Put 5 points into Fish sense."
+msgstr "मछली की समझ में 5 अंक लगाएँ।"
 
 msgid "Quality"
 msgstr "गुणवत्ता"
@@ -4402,6 +4656,10 @@ msgstr "दुर्लभ मछलियाँ ज़्यादा बार
 msgid "Rarer fish"
 msgstr "दुर्लभ मछलियाँ"
 
+#. data/achievements.json: a_hundred_days.about
+msgid "Reach day 100."
+msgstr "दिन 100 तक पहुँचें।"
+
 #. data/achievements.json: a_month_out.about
 msgid "Reach day 30."
 msgstr "दिन 30 तक पहुँचें।"
@@ -4414,9 +4672,17 @@ msgstr "दिन 7 तक पहुँचें।"
 msgid "Reach level 10."
 msgstr "स्तर 10 तक पहुँचें।"
 
+#. data/achievements.json: old_salt.about
+msgid "Reach level 15."
+msgstr "स्तर 15 तक पहुँचें।"
+
 #. data/achievements.json: seasoned.about
 msgid "Reach level 5."
 msgstr "स्तर 5 तक पहुँचें।"
+
+#. data/achievements.json: made_it.about
+msgid "Reach the good ending."
+msgstr "अच्छे अंत तक पहुँचें।"
 
 msgid "Read it free"
 msgstr "मुफ़्त पढ़ें"
@@ -4437,6 +4703,18 @@ msgstr "रेड कॉर्नर होटल"
 #. data/fight_modes.json: reef_slide.name
 msgid "Reef Slide"
 msgstr "चट्टान पर फिसलन"
+
+#. data/achievements.json: lucky_line.about
+msgid "Reel in a treasure."
+msgstr "एक ख़ज़ाना खींच लाएँ।"
+
+#. data/achievements.json: every_treasure.about
+msgid "Reel in every kind of treasure."
+msgstr "हर तरह का ख़ज़ाना खींच लाएँ।"
+
+#. data/achievements.json: not_a_fish.about
+msgid "Reel in junk."
+msgstr "कबाड़ खींच लाएँ।"
 
 #. data/fight_modes.json: reel_spin.name
 msgid "Reel Spin"
@@ -4483,6 +4761,10 @@ msgstr "सवारी"
 
 msgid "Ride along"
 msgstr "साथ चलें"
+
+#. data/achievements.json: saddled_up.about
+msgid "Ride an egua."
+msgstr "एक एगुआ की सवारी करें।"
 
 #. data/land_games.json: ride_the_swell.name (a land game: Sinoi off the line)
 msgid "Ride the Swell"
@@ -4531,6 +4813,10 @@ msgstr "नदियाँ, पहाड़ी झीलें"
 
 msgid "Road events: try them"
 msgstr "रास्ते की घटनाएँ: आज़माएँ"
+
+#. data/achievements.json: road_runner.name
+msgid "Road Runner"
+msgstr "सड़क का धावक"
 
 #. data/fish.json: dock_sanbi.aka
 msgid "Rock Sanbi"
@@ -4740,6 +5026,10 @@ msgstr "%s: बिल्कुल नहीं पकड़तीं"
 msgid "Sabala"
 msgstr "साबाला"
 
+#. data/achievements.json: saddled_up.name
+msgid "Saddled Up"
+msgstr "ज़ीन कसी"
+
 #. data/spots.json: boats.skiff.name
 msgid "Sail skiff"
 msgstr "छोटी पाल-नाव"
@@ -4851,6 +5141,10 @@ msgstr "सेव लोड हो गया।"
 msgid "Save reset."
 msgstr "सेव रीसेट हो गया।"
 
+#. data/achievements.json: savings.name
+msgid "Savings"
+msgstr "बचत"
+
 #. data/road_events.json: saynas.text (an event on the road; kid friendly, plain words)
 msgid "Saynas play in the sand: \"Pohw-pohhhww!\" One tags along for a while."
 msgstr "सायना रेत में खेल रही हैं: \"पोह-पोहहहह!\" एक कुछ देर साथ चलती है।"
@@ -4877,6 +5171,10 @@ msgstr "*घसीट घसीट*"
 #. data/road_events.json: sea_fog.title (an event on the road; kid friendly, plain words)
 msgid "Sea fog"
 msgstr "समुद्री धुंध"
+
+#. data/achievements.json: sea_legs.name
+msgid "Sea Legs"
+msgstr "समुद्री पैर"
 
 #. data/places.json: Sanbi.water
 msgid "Sea, harbour"
@@ -4922,6 +5220,10 @@ msgid "Sell %d fish: %s"
 msgid_plural "Sell %d fish: %s"
 msgstr[0] "%d मछली बेचें: %s"
 msgstr[1] "%d मछलियाँ बेचें: %s"
+
+#. data/achievements.json: market_regular.about
+msgid "Sell 500 fish."
+msgstr "500 मछलियाँ बेचें।"
 
 #. data/achievements.json: first_sale.about
 msgid "Sell a fish at a market."
@@ -4999,12 +5301,24 @@ msgstr "शेयर करें"
 msgid "Shared Delta, Forkwaters and Deltamouth"
 msgstr "शेयर्ड डेल्टा, फ़ोर्कवॉटर्स और डेल्टामाउथ"
 
+#. data/achievements.json: sharp_senses.name
+msgid "Sharp Senses"
+msgstr "तेज़ इंद्रियाँ"
+
 #, c-format
 msgid "Shiny %s"
 msgstr "चमकीली %s"
 
 msgid "Shiny fish"
 msgstr "चमकीली मछली"
+
+#. data/achievements.json: shiny_scales.name
+msgid "Shiny Scales"
+msgstr "चमकीले शल्क"
+
+#. data/achievements.json: shiny_shelf.name
+msgid "Shiny Shelf"
+msgstr "चमकीली शेल्फ़"
 
 msgid "Shore"
 msgstr "किनारा"
@@ -5203,8 +5517,16 @@ msgstr "गुलेल फेंक"
 msgid "Slip past (Danger sense)"
 msgstr "चुपके से निकलें (ख़तरे की भनक)"
 
+#. data/achievements.json: slipped_past.about
+msgid "Slip past an encounter with Danger sense."
+msgstr "ख़तरे की भनक से एक मुठभेड़ से बच निकलें।"
+
 msgid "Slipped"
 msgstr "फिसल गया"
+
+#. data/achievements.json: slipped_past.name
+msgid "Slipped Past"
+msgstr "बच निकले"
 
 #, c-format
 msgid "Slips past %d encounter a trip."
@@ -5256,6 +5578,10 @@ msgstr "चुपके से पार करो!"
 #. data/weather.json: weather snow
 msgid "Snow"
 msgstr "बर्फ़"
+
+#. data/achievements.json: snow_on_the_line.name
+msgid "Snow on the Line"
+msgstr "डोर पर बर्फ़"
 
 #. data/junk.json: junk_soggy_forway_and_you.name (junk or treasure from the World Lore)
 msgid "Soggy Forway and You"
@@ -5432,6 +5758,10 @@ msgstr "सब जमा करो: %s"
 msgid "Store balls with Forway"
 msgstr "फ़ॉरवे के पास गेंदें जमा करो"
 
+#. data/achievements.json: savings.about
+msgid "Store balls with Forway."
+msgstr "फ़ॉरवे के पास गेंदें जमा करें।"
+
 msgid "Stored with Forway"
 msgstr "फ़ॉरवे के पास जमा"
 
@@ -5442,6 +5772,10 @@ msgstr "फ़ॉरवे के पास जमा: %s"
 #. data/weather.json: weather storm
 msgid "Storm"
 msgstr "तूफ़ान"
+
+#. data/achievements.json: storm_rider.name
+msgid "Storm Rider"
+msgstr "तूफ़ान का सवार"
 
 #. data/inns.json: names.Triangle.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Storm-Proof Hotel"
@@ -6175,6 +6509,10 @@ msgstr "उसका %s ले लिया।"
 msgid "Took his Egua."
 msgstr "उसकी एगुआ ले ली।"
 
+#. data/achievements.json: top_rod.name
+msgid "Top Rod"
+msgstr "सबसे बढ़िया छड़"
+
 #. data/fish.json: topiela.name
 msgid "Topiela"
 msgstr "टोपिएला"
@@ -6213,6 +6551,10 @@ msgstr "यात्रा"
 #. data/achievements.json: long_haul.about
 msgid "Travel 100 circles."
 msgstr "100 घेरे सफ़र करें।"
+
+#. data/achievements.json: far_and_wide.about
+msgid "Travel 500 circles."
+msgstr "500 घेरे सफ़र करें।"
 
 msgid "Travel here"
 msgstr "यहाँ जाएँ"
@@ -6590,6 +6932,14 @@ msgstr "वाह’—बड़ी’वाली’!"
 #. data/land_games.json: scare_them_off.hint (how to play it)
 msgid "Wild beasts creep out round the camp. Tap each one before it snaps up a bite of the backpack."
 msgstr "जंगली जानवर डेरे के चारों ओर से रेंगकर निकलते हैं। हर एक पर टैप करें, इससे पहले कि वह बस्ते को काट ले।"
+
+#. data/achievements.json: road_runner.about
+msgid "Win 10 land games on the road."
+msgstr "रास्ते में 10 ज़मीनी खेल जीतें।"
+
+#. data/achievements.json: every_escape.about
+msgid "Win every land game."
+msgstr "हर ज़मीनी खेल जीतें।"
 
 #. data/roundies.json: winga_feather.name
 msgid "Winga feather"

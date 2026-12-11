@@ -110,7 +110,7 @@ Nothing the website or the game does reaches another site by itself, and CI only
 ## Google Play achievements (later)
 
 The achievements (`game/data/achievements.json`, issue #136) already unlock in the game. To send them to Google Play Games as well:
-1. In Google Play Console, create each achievement with the same name and description. Make the ones with a goal over 1 **incremental**, with that many steps. Use the same points.
+1. In Google Play Console, create each achievement with the same name and description. Make the ones with a goal over 1 **incremental**, with that many steps. Use the same points (970 of Play's 1,000). Mark the ones with `"hidden": true` as **Hidden**, the rest as **Revealed**. The translations are already in `game/i18n/<lang>.po`, for Play's localized names and descriptions.
 2. Copy each achievement ID that Play gives into its `play_games_id` in `achievements.json`.
 3. Add a Play Games Services plugin for Godot 4 to the Android export. `game/scripts/achievements/play_games.gd` finds the plugin by its engine singleton, then unlocks achievements (or sets their steps) as they happen.
 

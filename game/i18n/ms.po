@@ -132,6 +132,10 @@ msgstr "Ikan todak yang meluncur lalu keletihan. Tunggang alunnya, kejar jejakny
 msgid "A gold ring someone lost to the water."
 msgstr "Cincin emas yang hilang di dalam air."
 
+#. data/achievements.json: a_good_tent.name
+msgid "A Good Tent"
+msgstr "Khemah yang Baik"
+
 #. data/fish.json: tainhamu.description
 msgid "A greedy dock mullet. Keep up with it, then shake loose whatever it swallowed."
 msgstr "Ikan belanak dermaga yang gelojoh. Ikut rapat, kemudian goncang keluar apa yang ditelannya."
@@ -178,6 +182,10 @@ msgstr "Kawanan besar"
 #. data/road_events.json: passing_school.text (an event on the road; kid friendly, plain words)
 msgid "A huge school of fish streams past the boat. Sinoi grabs his rod: time for some action!"
 msgstr "Sekawanan besar ikan berenang melepasi bot. Sinoi capai jorannya: masa untuk beraksi!"
+
+#. data/achievements.json: a_hundred_days.name
+msgid "A Hundred Days"
+msgstr "Seratus Hari"
 
 msgid "A Husband Out of This World"
 msgstr "A Husband Out of This World"
@@ -644,6 +652,10 @@ msgstr "Jualan apa pun di sini sekarang mengisi hati seterusnya."
 msgid "Any sale now"
 msgstr "Jualan apa pun"
 
+#. data/achievements.json: all_weathers.name
+msgid "Any Weather"
+msgstr "Apa Jua Cuaca"
+
 msgid "Aquamarine"
 msgstr "Aquamarine"
 
@@ -817,6 +829,10 @@ msgstr "Banhia Traveler's Inn"
 msgid "Barter with a Cruro"
 msgstr "Barter dengan Cruro"
 
+#. data/achievements.json: haggler.about
+msgid "Barter with a Cruro 10 times."
+msgstr "Barter dengan Cruro 10 kali."
+
 msgid "Bartering"
 msgstr "Tawar-menawar"
 
@@ -930,6 +946,10 @@ msgstr "Botoruka"
 msgid "Bounties"
 msgstr "Ganjaran"
 
+#. data/achievements.json: bounty_board.name
+msgid "Bounty Board"
+msgstr "Papan Ganjaran"
+
 #. data/achievements.json: bounty_paid.name
 msgid "Bounty Paid"
 msgstr "Ganjaran dibayar"
@@ -1008,6 +1028,10 @@ msgstr "waktu siang"
 msgid "by the campfire"
 msgstr "tepi unggun api"
 
+#. data/achievements.json: by_the_fire.name
+msgid "By the Fire"
+msgstr "Di Tepi Api"
+
 msgid "By the fire"
 msgstr "Di tepi api"
 
@@ -1060,9 +1084,29 @@ msgstr "Castle Mood Hostel"
 msgid "Catch 10 Hash fish."
 msgstr "Tangkap 10 ekor ikan Hash."
 
+#. data/achievements.json: shiny_shelf.about
+msgid "Catch 10 shiny fish."
+msgstr "Tangkap 10 ekor ikan berkilat."
+
+#. data/achievements.json: prime_time.about
+msgid "Catch 25 Prime fish."
+msgstr "Tangkap 25 ekor ikan Terbaik."
+
+#. data/achievements.json: half_the_journal.about
+msgid "Catch 30 kinds of fish."
+msgstr "Tangkap 30 jenis ikan."
+
+#. data/achievements.json: night_owl.about
+msgid "Catch 50 fish at night."
+msgstr "Tangkap 50 ekor ikan pada waktu malam."
+
 #. data/achievements.json: full_net.about
 msgid "Catch 50 fish."
 msgstr "Tangkap 50 ekor ikan."
+
+#. data/achievements.json: hash_heap.about
+msgid "Catch 50 Hash fish."
+msgstr "Tangkap 50 ekor ikan Hash."
 
 #. data/achievements.json: old_hand.about
 msgid "Catch 500 fish."
@@ -1076,13 +1120,37 @@ msgstr "Tangkap seekor Fihi."
 msgid "Catch a fish at night."
 msgstr "Tangkap ikan pada waktu malam."
 
+#. data/achievements.json: storm_rider.about
+msgid "Catch a fish in a storm."
+msgstr "Tangkap seekor ikan semasa ribut."
+
+#. data/achievements.json: four_seasons.about
+msgid "Catch a fish in Asa, Paulin, Moacir and Adrian."
+msgstr "Tangkap seekor ikan pada bulan Asa, Paulin, Moacir dan Adrian."
+
+#. data/achievements.json: all_weathers.about
+msgid "Catch a fish in every kind of weather."
+msgstr "Tangkap seekor ikan dalam setiap jenis cuaca."
+
+#. data/achievements.json: snow_on_the_line.about
+msgid "Catch a fish in the snow."
+msgstr "Tangkap seekor ikan dalam salji."
+
 #. data/achievements.json: hash_hunter.about
 msgid "Catch a Hash fish."
 msgstr "Tangkap seekor ikan Hash."
 
+#. data/achievements.json: prime_catch.about
+msgid "Catch a Prime fish."
+msgstr "Tangkap seekor ikan Terbaik."
+
 #. data/achievements.json: namesake.about
 msgid "Catch a Sanbi."
 msgstr "Tangkap seekor Sanbi."
+
+#. data/achievements.json: shiny_scales.about
+msgid "Catch a shiny fish in Fost Run."
+msgstr "Tangkap seekor ikan berkilat di Fost Run."
 
 #. data/achievements.json: every_fin.about
 msgid "Catch every kind of fish."
@@ -1158,6 +1226,10 @@ msgstr "Bertembung!"
 msgid "Clean up the waters"
 msgstr "Bersihkan perairan"
 
+#. data/achievements.json: clean_waters.name
+msgid "Clean Waters"
+msgstr "Air yang Bersih"
+
 #. data/weather.json: weather clear
 msgid "Clear"
 msgstr "Cerah"
@@ -1200,6 +1272,10 @@ msgstr "Pantai"
 #. data/roundies.json: cocona_shell.name
 msgid "Cocona shell"
 msgstr "Kulit Cocona"
+
+#. data/achievements.json: cold_hands.name
+msgid "Cold Hands"
+msgstr "Tangan Sejuk"
 
 #, c-format
 msgid "Collect it: %s"
@@ -1262,6 +1338,10 @@ msgstr "Permainan buat: %s"
 msgid "Craft something"
 msgstr "Buat sesuatu"
 
+#. data/achievements.json: handmade.about
+msgid "Craft something."
+msgstr "Buat sesuatu."
+
 msgid "CRANK IT!"
 msgstr "PUSING KUAT!"
 
@@ -1281,6 +1361,10 @@ msgstr "Ketagih"
 #. data/road_events.json: crocus.title (an event on the road; kid friendly, plain words)
 msgid "Crocus in the reeds"
 msgstr "Crocus dalam rumput air"
+
+#. data/achievements.json: sea_legs.about
+msgid "Cross the sea on a boat."
+msgstr "Seberangi laut dengan bot."
 
 #. data/places.json: Cruro.name
 msgid "Cruro"
@@ -1857,6 +1941,10 @@ msgstr "Endlessfog"
 msgid "Energy"
 msgstr "Tenaga"
 
+#. data/achievements.json: eventful.name
+msgid "Eventful"
+msgstr "Penuh Peristiwa"
+
 #. data/gear.json: tackle_gilded_hook.about
 msgid "Every catch is worth 20% more."
 msgstr "Setiap tangkapan bernilai 20% lebih."
@@ -1864,6 +1952,10 @@ msgstr "Setiap tangkapan bernilai 20% lebih."
 #. data/fish.json: botoruka.lore
 msgid "Every Deltacross party has a story about a charming stranger who left before dawn. The locals blame the Botoruka."
 msgstr "Setiap pesta di Deltacross ada kisah orang asing menawan yang pergi sebelum subuh. Penduduk menyalahkan Botoruka."
+
+#. data/achievements.json: every_escape.name
+msgid "Every Escape"
+msgstr "Setiap Pelarian"
 
 #. data/achievements.json: every_fin.name
 msgid "Every Fin"
@@ -1888,6 +1980,14 @@ msgstr "Setiap Pearl ikan yang dijual Sinoi di sini menjadikannya kawan pedagang
 #. data/achievements.json: every_port.name
 msgid "Every Port"
 msgstr "Setiap pelabuhan"
+
+#. data/achievements.json: every_treasure.name
+msgid "Every Treasure"
+msgstr "Setiap Harta"
+
+#. data/achievements.json: every_game.name
+msgid "Every Trick"
+msgstr "Setiap Helah"
 
 #. data/fish.json: piratu.lore
 msgid "Every twenty minutes, all over the Cruro swamps: hrrrk. That's the Piratu coming up for air. Bring a saw."
@@ -1939,6 +2039,10 @@ msgstr "Falling Rock Tavern"
 #. data/places.json: Waterfall.water
 msgid "Falls, river"
 msgstr "Air terjun, sungai"
+
+#. data/achievements.json: far_and_wide.name
+msgid "Far and Wide"
+msgstr "Jauh dan Luas"
 
 #. data/fish.json: magatum.description
 msgid "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Follow its wake, survive its runs, then match its tail beat."
@@ -2052,6 +2156,10 @@ msgstr "Deria ikan: %s di %s."
 
 msgid "Fish test"
 msgstr "Ujian ikan"
+
+#. data/achievements.json: cold_hands.about
+msgid "Fish the snow with Rakuja gel on the reel."
+msgstr "Memancing dalam salji dengan gel Rakuja pada kekili."
 
 #. data/road_events.json: guards_fishing: a choice (a button)
 msgid "Fish with them"
@@ -2213,6 +2321,10 @@ msgstr "Jumpa %s di dalamnya!"
 msgid "Found around %s"
 msgstr "Ditemui di sekitar %s"
 
+#. data/achievements.json: four_seasons.name
+msgid "Four Seasons"
+msgstr "Empat Musim"
+
 #. data/backpack.json: bags.oilskin.about
 msgid "Four tabs: room for 16 Sanbi."
 msgstr "Empat tab: muat 16 Sanbi."
@@ -2276,6 +2388,10 @@ msgstr "Fuhrair"
 #. data/achievements.json: full_net.name
 msgid "Full Net"
 msgstr "Jaring penuh"
+
+#. data/achievements.json: fully_rigged.name
+msgid "Fully Rigged"
+msgstr "Lengkap Bersiap"
 
 #, c-format
 msgid "Gained %d energy bar."
@@ -2383,6 +2499,10 @@ msgstr "Pergi memancing berdekatan"
 msgid "Go fishing: %s"
 msgstr "Pergi memancing: %s"
 
+#. data/achievements.json: open_water.about
+msgid "Go ocean fishing."
+msgstr "Pergi memancing di lautan."
+
 msgid "Go on"
 msgstr "Teruskan"
 
@@ -2456,12 +2576,20 @@ msgstr "Goncangan hebat!"
 msgid "Green Circle Hotel"
 msgstr "Green Circle Hotel"
 
+#. data/achievements.json: hot_meals.about
+msgid "Grill 10 fish to a turn."
+msgstr "Panggang 10 ekor ikan dengan sempurna."
+
 #, c-format
 msgid "Grill a %s"
 msgstr "Bakar %s"
 
 msgid "Grill a fish for supper? Cooked well, Sinoi wakes with more energy. Burnt, it's lost."
 msgstr "Bakar ikan untuk makan malam? Masak elok, Sinoi bangun dengan lebih tenaga. Hangus, ia hilang."
+
+#. data/achievements.json: by_the_fire.about
+msgid "Grill a fish to a turn."
+msgstr "Panggang seekor ikan dengan sempurna."
 
 #, c-format
 msgid "Grill a young %s"
@@ -2504,6 +2632,10 @@ msgstr "Pengawal pergi memancing"
 msgid "G’on’—bi’e’"
 msgstr "Ce’pat’—ma’kan’"
 
+#. data/achievements.json: haggler.name
+msgid "Haggler"
+msgstr "Tukang Tawar"
+
 #. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Hah! Hooked! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Hah’! Hoo’d’!"
 msgstr "Ha’! Ke’na’!"
@@ -2518,6 +2650,10 @@ msgstr "Half Face Hotel"
 #. data/eguas.json: child.about (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Half the fare on every trip, and saddlebags: one more tab in the backpack."
 msgstr "Separuh tambang setiap perjalanan, dan beg pelana: satu tab lagi dalam beg galas."
+
+#. data/achievements.json: half_the_journal.name
+msgid "Half the Journal"
+msgstr "Separuh Jurnal"
 
 #. data/inns.json: names.Cruro.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Half-Cruro Guest Hut"
@@ -2537,6 +2673,14 @@ msgstr "Halfway Inn"
 msgid "Hand in"
 msgstr "Serahkan"
 
+#. data/achievements.json: bounty_board.about
+msgid "Hand in 10 Hash bounties."
+msgstr "Serahkan 10 ganjaran Hash."
+
+#. data/achievements.json: clean_waters.about
+msgid "Hand in 10 junk at a Forway embassy's cleanup."
+msgstr "Serahkan 10 sampah kepada pembersihan kedutaan Forway."
+
 #. data/achievements.json: bounty_paid.about
 msgid "Hand in a Hash bounty at a Forway embassy."
 msgstr "Serahkan ganjaran Hash di kedutaan Forway."
@@ -2549,6 +2693,10 @@ msgstr[0] "Serahkan sampah (%d dalam beg)"
 #. data/road_events.json: aldemeri_bandits: a choice (a button)
 msgid "Hand it over"
 msgstr "Serahkan"
+
+#. data/achievements.json: handmade.name
+msgid "Handmade"
+msgstr "Buatan Tangan"
 
 msgid "Hard"
 msgstr "Sukar"
@@ -2614,6 +2762,10 @@ msgstr "Pada waktu malam, ikan Hash kadang-kadang memakan umpan di sini."
 #. data/fish.json: hash_galokamp.name
 msgid "Hash Galokamp"
 msgstr "Hash Galokamp"
+
+#. data/achievements.json: hash_heap.name
+msgid "Hash Heap"
+msgstr "Timbunan Hash"
 
 #. data/fish.json: hash_hotasol.name
 msgid "Hash Hotasol"
@@ -2783,6 +2935,9 @@ msgstr "Joran berat Sapphire"
 msgid "Here"
 msgstr "Di sini"
 
+msgid "Hidden achievement"
+msgstr "Pencapaian tersembunyi"
+
 #. data/road_events.json: walking_skin: a choice (a button)
 msgid "Hide until they pass"
 msgstr "Bersembunyi sampai mereka lalu"
@@ -2888,6 +3043,10 @@ msgstr "Rumah di %s"
 
 msgid "Hooked!"
 msgstr "Kena kail!"
+
+#. data/achievements.json: hot_meals.name
+msgid "Hot Meals"
+msgstr "Hidangan Panas"
 
 #. data/fish.json: hotasol.name
 msgid "Hotasol"
@@ -3083,6 +3242,10 @@ msgstr "Dagingnya berbau busuk dan logam. Bawa sepotong balik dan papan ganjaran
 msgid "Its radio waves hurt far worse than a Sanbi's. The docks pay to see one gone."
 msgstr "Gelombang radionya jauh lebih menyakitkan daripada Sanbi. Jeti membayar untuk melihatnya lenyap."
 
+#. data/achievements.json: every_recipe.name
+msgid "Jack of All Trades"
+msgstr "Serba Boleh"
+
 #. data/junk.json: junk_jewelry.name (junk or treasure from the World Lore)
 msgid "Jewelry"
 msgstr "Barang kemas"
@@ -3142,6 +3305,9 @@ msgstr "Terus bermain"
 msgid "Keep playing as long as you like. We truly appreciate it all. Spread the word!"
 msgstr "Teruskan bermain selama yang anda mahu. Kami amat menghargai semuanya. Sebarkan berita ini!"
 
+msgid "Keep playing to find out."
+msgstr "Terus bermain untuk mengetahuinya."
+
 msgid "Keep them all"
 msgstr "Simpan semua"
 
@@ -3182,6 +3348,18 @@ msgstr "Tasik"
 #. data/places.json: Wingarest.water
 msgid "Lakes"
 msgstr "Tasik"
+
+#. data/achievements.json: legend_keeper.about
+msgid "Land 5 legends."
+msgstr "Naikkan 5 ekor legenda."
+
+#. data/achievements.json: every_game.about
+msgid "Land a fish with every fish game."
+msgstr "Naikkan seekor ikan dengan setiap permainan ikan."
+
+#. data/achievements.json: legend_landed.about
+msgid "Land a legend."
+msgstr "Naikkan seekor legenda."
 
 msgid "Land games: try them"
 msgstr "Permainan darat: cuba"
@@ -3233,6 +3411,14 @@ msgstr "Ditinggalkan: %s"
 #. data/fish.json: topiela.lore
 msgid "Left your catch on the bank overnight? Gone. A Topiela crawled out of the swamp on its fin-legs and sank back into the mud."
 msgstr "Tinggalkan tangkapan di tebing semalaman? Hilang. Seekor Topiela merangkak keluar dari paya dengan kaki siripnya dan tenggelam semula ke lumpur."
+
+#. data/achievements.json: legend_keeper.name
+msgid "Legend Keeper"
+msgstr "Penjaga Legenda"
+
+#. data/achievements.json: legend_landed.name
+msgid "Legend Landed"
+msgstr "Legenda Dinaikkan"
 
 #, c-format
 msgid "Legendary %s"
@@ -3383,6 +3569,10 @@ msgstr "rendah"
 msgid "Luchuka"
 msgstr "Luchuka"
 
+#. data/achievements.json: lucky_line.name
+msgid "Lucky Line"
+msgstr "Tali Bertuah"
+
 #. data/achievements.json: lukewarm_catch.name
 msgid "Lukewarm Catch"
 msgstr "Tangkapan suam"
@@ -3402,6 +3592,10 @@ msgstr "Bersembunyi di paya Sanbi, tempat Cruro menuai Pearl yang ada dalam poke
 msgid "Lyngame"
 msgstr "Lyngame"
 
+#. data/achievements.json: made_it.name
+msgid "Made It"
+msgstr "Berjaya"
+
 msgid "Made it!"
 msgstr "Berjaya!"
 
@@ -3414,6 +3608,14 @@ msgstr "Menu utama"
 
 msgid "main road"
 msgstr "jalan utama"
+
+#. data/achievements.json: prime_work.about
+msgid "Make a Prime craft."
+msgstr "Buat barang Terbaik."
+
+#. data/achievements.json: every_recipe.about
+msgid "Make every recipe."
+msgstr "Buat setiap resipi."
 
 msgid "Make something out of the junk in the backpack before bed."
 msgstr "Buat sesuatu daripada sampah dalam beg galas sebelum tidur."
@@ -3432,6 +3634,10 @@ msgstr "Peta dan menu waktu siang"
 
 msgid "Market"
 msgstr "Pasar"
+
+#. data/achievements.json: market_regular.name
+msgid "Market Regular"
+msgstr "Pelanggan Tetap Pasar"
 
 msgid "Market: buys Hash fish, and pays extra"
 msgstr "Pasar: membeli ikan Hash, dan bayar lebih"
@@ -3481,6 +3687,10 @@ msgstr "Joran sederhana Pearl"
 #. data/gear.json: rod_medium_sapphire.name
 msgid "Medium sapphire rod"
 msgstr "Joran sederhana Sapphire"
+
+#. data/achievements.json: eventful.about
+msgid "Meet 25 encounters on the road."
+msgstr "Hadapi 25 pertemuan dalam perjalanan."
 
 msgid "Merchant hearts"
 msgstr "Hati pedagang"
@@ -3698,6 +3908,10 @@ msgstr "Malam tiba"
 msgid "Night fishing"
 msgstr "Memancing malam"
 
+#. data/achievements.json: night_owl.name
+msgid "Night Owl"
+msgstr "Burung Hantu"
+
 #. data/achievements.json: night_shift.name
 msgid "Night Shift"
 msgstr "Syif malam"
@@ -3815,6 +4029,10 @@ msgstr "Biasa"
 #. data/inns.json: road.names Forway-Sanbi (a road inn's name: write it by sound, as the glossary spells names)
 msgid "North Light Inn"
 msgstr "North Light Inn"
+
+#. data/achievements.json: not_a_fish.name
+msgid "Not a Fish"
+msgstr "Bukan Ikan"
 
 msgid "Not caught yet."
 msgstr "Belum ditangkap."
@@ -3945,6 +4163,10 @@ msgstr "Old Fuhrair"
 msgid "Old Hand"
 msgstr "Orang lama"
 
+#. data/achievements.json: old_salt.name
+msgid "Old Salt"
+msgstr "Pelaut Lama"
+
 #. data/roundies.json: old_sigil.name
 msgid "Old sigil"
 msgstr "Mohor lama"
@@ -4032,6 +4254,10 @@ msgstr "Ke atas cakera!"
 msgid "Open sea, island"
 msgstr "Laut lepas, pulau"
 
+#. data/achievements.json: open_water.name
+msgid "Open Water"
+msgstr "Laut Terbuka"
+
 #. data/fish.json: ormorea.name
 msgid "Ormorea"
 msgstr "Ormorea"
@@ -4093,6 +4319,18 @@ msgstr "Hutang Forway %s"
 #, c-format
 msgid "Owed: %s"
 msgstr "Hutang: %s"
+
+#. data/achievements.json: top_rod.about
+msgid "Own a rod that can land a legend."
+msgstr "Miliki joran yang boleh menaikkan legenda."
+
+#. data/achievements.json: fully_rigged.about
+msgid "Own a sapphire rod, reel and net."
+msgstr "Miliki joran, kekili dan jaring Sapphire."
+
+#. data/achievements.json: a_good_tent.about
+msgid "Own the Fost-lit pavilion."
+msgstr "Miliki Pavilion bercahaya fost."
 
 msgid "Pack the fish first"
 msgstr "Masukkan ikan dahulu"
@@ -4299,6 +4537,18 @@ msgstr "Harga: %s"
 msgid "Prime"
 msgstr "Terbaik"
 
+#. data/achievements.json: prime_catch.name
+msgid "Prime Catch"
+msgstr "Tangkapan Terbaik"
+
+#. data/achievements.json: prime_time.name
+msgid "Prime Time"
+msgstr "Masa Terbaik"
+
+#. data/achievements.json: prime_work.name
+msgid "Prime Work"
+msgstr "Kerja Terbaik"
+
 #. data/fish.json: ptaina.name
 msgid "Ptaina"
 msgstr "Ptaina"
@@ -4313,6 +4563,10 @@ msgstr "Redah sahaja!"
 #. data/road_events.json: bandit_leftovers: a choice (a button)
 msgid "Push on: it's a trap"
 msgstr "Teruskan: ini perangkap"
+
+#. data/achievements.json: sharp_senses.about
+msgid "Put 5 points into Fish sense."
+msgstr "Masukkan 5 mata ke dalam Deria ikan."
 
 msgid "Quality"
 msgstr "Kualiti"
@@ -4355,6 +4609,10 @@ msgstr "Ikan jarang makan umpan lebih kerap."
 msgid "Rarer fish"
 msgstr "Ikan lebih jarang"
 
+#. data/achievements.json: a_hundred_days.about
+msgid "Reach day 100."
+msgstr "Capai hari ke-100."
+
 #. data/achievements.json: a_month_out.about
 msgid "Reach day 30."
 msgstr "Capai hari ke-30."
@@ -4367,9 +4625,17 @@ msgstr "Capai hari ke-7."
 msgid "Reach level 10."
 msgstr "Capai tahap 10."
 
+#. data/achievements.json: old_salt.about
+msgid "Reach level 15."
+msgstr "Capai tahap 15."
+
 #. data/achievements.json: seasoned.about
 msgid "Reach level 5."
 msgstr "Capai tahap 5."
+
+#. data/achievements.json: made_it.about
+msgid "Reach the good ending."
+msgstr "Capai pengakhiran yang baik."
 
 msgid "Read it free"
 msgstr "Baca percuma"
@@ -4390,6 +4656,18 @@ msgstr "Red Corner Hotel"
 #. data/fight_modes.json: reef_slide.name
 msgid "Reef Slide"
 msgstr "Gelongsor Terumbu"
+
+#. data/achievements.json: lucky_line.about
+msgid "Reel in a treasure."
+msgstr "Naikkan sebuah harta."
+
+#. data/achievements.json: every_treasure.about
+msgid "Reel in every kind of treasure."
+msgstr "Naikkan setiap jenis harta."
+
+#. data/achievements.json: not_a_fish.about
+msgid "Reel in junk."
+msgstr "Naikkan sampah."
 
 #. data/fight_modes.json: reel_spin.name
 msgid "Reel Spin"
@@ -4436,6 +4714,10 @@ msgstr "Tunggang"
 
 msgid "Ride along"
 msgstr "Ikut tumpang"
+
+#. data/achievements.json: saddled_up.about
+msgid "Ride an egua."
+msgstr "Tunggang seekor egua."
 
 #. data/land_games.json: ride_the_swell.name (a land game: Sinoi off the line)
 msgid "Ride the Swell"
@@ -4484,6 +4766,10 @@ msgstr "Sungai, tasik gunung"
 
 msgid "Road events: try them"
 msgstr "Peristiwa jalan: cuba"
+
+#. data/achievements.json: road_runner.name
+msgid "Road Runner"
+msgstr "Pelari Jalanan"
 
 #. data/fish.json: dock_sanbi.aka
 msgid "Rock Sanbi"
@@ -4693,6 +4979,10 @@ msgstr "%s: tiada yang makan umpan"
 msgid "Sabala"
 msgstr "Sabala"
 
+#. data/achievements.json: saddled_up.name
+msgid "Saddled Up"
+msgstr "Siap Berpelana"
+
 #. data/spots.json: boats.skiff.name
 msgid "Sail skiff"
 msgstr "Perahu layar kecil"
@@ -4804,6 +5094,10 @@ msgstr "Simpanan dimuatkan."
 msgid "Save reset."
 msgstr "Simpanan diset semula."
 
+#. data/achievements.json: savings.name
+msgid "Savings"
+msgstr "Simpanan"
+
 #. data/road_events.json: saynas.text (an event on the road; kid friendly, plain words)
 msgid "Saynas play in the sand: \"Pohw-pohhhww!\" One tags along for a while."
 msgstr "Sayna bermain di pasir: \"Pohw-pohhhww!\" Seekor mengikut untuk seketika."
@@ -4830,6 +5124,10 @@ msgstr "*conteng conteng*"
 #. data/road_events.json: sea_fog.title (an event on the road; kid friendly, plain words)
 msgid "Sea fog"
 msgstr "Kabus laut"
+
+#. data/achievements.json: sea_legs.name
+msgid "Sea Legs"
+msgstr "Kaki Laut"
 
 #. data/places.json: Sanbi.water
 msgid "Sea, harbour"
@@ -4872,6 +5170,10 @@ msgstr "Jual"
 msgid "Sell %d fish: %s"
 msgid_plural "Sell %d fish: %s"
 msgstr[0] "Jual %d ikan: %s"
+
+#. data/achievements.json: market_regular.about
+msgid "Sell 500 fish."
+msgstr "Jual 500 ekor ikan."
 
 #. data/achievements.json: first_sale.about
 msgid "Sell a fish at a market."
@@ -4949,12 +5251,24 @@ msgstr "Kongsi"
 msgid "Shared Delta, Forkwaters and Deltamouth"
 msgstr "Shared Delta, Forkwaters dan Deltamouth"
 
+#. data/achievements.json: sharp_senses.name
+msgid "Sharp Senses"
+msgstr "Deria Tajam"
+
 #, c-format
 msgid "Shiny %s"
 msgstr "%s berkilat"
 
 msgid "Shiny fish"
 msgstr "Ikan berkilat"
+
+#. data/achievements.json: shiny_scales.name
+msgid "Shiny Scales"
+msgstr "Sisik Berkilat"
+
+#. data/achievements.json: shiny_shelf.name
+msgid "Shiny Shelf"
+msgstr "Rak Berkilat"
 
 msgid "Shore"
 msgstr "Pantai"
@@ -5151,8 +5465,16 @@ msgstr "Lontaran Lastik"
 msgid "Slip past (Danger sense)"
 msgstr "Menyelinap lalu (deria bahaya)"
 
+#. data/achievements.json: slipped_past.about
+msgid "Slip past an encounter with Danger sense."
+msgstr "Menyelinap melepasi satu pertemuan dengan Deria bahaya."
+
 msgid "Slipped"
 msgstr "Tergelincir"
+
+#. data/achievements.json: slipped_past.name
+msgid "Slipped Past"
+msgstr "Menyelinap Lepas"
 
 #, c-format
 msgid "Slips past %d encounter a trip."
@@ -5203,6 +5525,10 @@ msgstr "Menyelinap seberang!"
 #. data/weather.json: weather snow
 msgid "Snow"
 msgstr "Salji"
+
+#. data/achievements.json: snow_on_the_line.name
+msgid "Snow on the Line"
+msgstr "Salji di Tali"
 
 #. data/junk.json: junk_soggy_forway_and_you.name (junk or treasure from the World Lore)
 msgid "Soggy Forway and You"
@@ -5379,6 +5705,10 @@ msgstr "Simpan semua: %s"
 msgid "Store balls with Forway"
 msgstr "Simpan bola dengan Forway"
 
+#. data/achievements.json: savings.about
+msgid "Store balls with Forway."
+msgstr "Simpan bola dengan Forway."
+
 msgid "Stored with Forway"
 msgstr "Disimpan dengan Forway"
 
@@ -5389,6 +5719,10 @@ msgstr "Disimpan dengan Forway: %s"
 #. data/weather.json: weather storm
 msgid "Storm"
 msgstr "Ribut"
+
+#. data/achievements.json: storm_rider.name
+msgid "Storm Rider"
+msgstr "Penunggang Ribut"
 
 #. data/inns.json: names.Triangle.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Storm-Proof Hotel"
@@ -6121,6 +6455,10 @@ msgstr "Mengambil %s miliknya."
 msgid "Took his Egua."
 msgstr "Mengambil Egua miliknya."
 
+#. data/achievements.json: top_rod.name
+msgid "Top Rod"
+msgstr "Joran Teratas"
+
 #. data/fish.json: topiela.name
 msgid "Topiela"
 msgstr "Topiela"
@@ -6159,6 +6497,10 @@ msgstr "Mengembara"
 #. data/achievements.json: long_haul.about
 msgid "Travel 100 circles."
 msgstr "Mengembara sejauh 100 bulatan."
+
+#. data/achievements.json: far_and_wide.about
+msgid "Travel 500 circles."
+msgstr "Mengembara sejauh 500 bulatan."
 
 msgid "Travel here"
 msgstr "Mengembara ke sini"
@@ -6535,6 +6877,14 @@ msgstr "WAH’—be’sar’nya’!"
 #. data/land_games.json: scare_them_off.hint (how to play it)
 msgid "Wild beasts creep out round the camp. Tap each one before it snaps up a bite of the backpack."
 msgstr "Binatang liar merayap keluar di sekeliling kem. Ketik setiap satu sebelum ia menggigit beg galas."
+
+#. data/achievements.json: road_runner.about
+msgid "Win 10 land games on the road."
+msgstr "Menangi 10 permainan darat dalam perjalanan."
+
+#. data/achievements.json: every_escape.about
+msgid "Win every land game."
+msgstr "Menangi setiap permainan darat."
 
 #. data/roundies.json: winga_feather.name
 msgid "Winga feather"

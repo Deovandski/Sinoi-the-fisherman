@@ -132,6 +132,10 @@ msgstr "滑空して力尽きるノコギリエイ。うねりに乗り、航跡
 msgid "A gold ring someone lost to the water."
 msgstr "誰かが水に落とした金の指輪。"
 
+#. data/achievements.json: a_good_tent.name
+msgid "A Good Tent"
+msgstr "いいテント"
+
 #. data/fish.json: tainhamu.description
 msgid "A greedy dock mullet. Keep up with it, then shake loose whatever it swallowed."
 msgstr "食い意地の張った波止場のボラ。ついて行き、飲み込んだものを振り出せ。"
@@ -178,6 +182,10 @@ msgstr "大きな群れ"
 #. data/road_events.json: passing_school.text (an event on the road; kid friendly, plain words)
 msgid "A huge school of fish streams past the boat. Sinoi grabs his rod: time for some action!"
 msgstr "魚の大群が船のそばを流れていく。シノイは竿をつかんだ：ひと暴れの時間だ！"
+
+#. data/achievements.json: a_hundred_days.name
+msgid "A Hundred Days"
+msgstr "百日"
 
 msgid "A Husband Out of This World"
 msgstr "A Husband Out of This World"
@@ -644,6 +652,10 @@ msgstr "ここで何か売れば、次のハートが満ちる。"
 msgid "Any sale now"
 msgstr "次の売りで"
 
+#. data/achievements.json: all_weathers.name
+msgid "Any Weather"
+msgstr "どんな天気でも"
+
 msgid "Aquamarine"
 msgstr "アクアマリン"
 
@@ -817,6 +829,10 @@ msgstr "バニア・トラベラーズ・イン"
 msgid "Barter with a Cruro"
 msgstr "クルロと物々交換"
 
+#. data/achievements.json: haggler.about
+msgid "Barter with a Cruro 10 times."
+msgstr "クルロと10回物々交換する。"
+
 msgid "Bartering"
 msgstr "値切り"
 
@@ -930,6 +946,10 @@ msgstr "ボトルカ"
 msgid "Bounties"
 msgstr "懸賞"
 
+#. data/achievements.json: bounty_board.name
+msgid "Bounty Board"
+msgstr "懸賞ボード"
+
 #. data/achievements.json: bounty_paid.name
 msgid "Bounty Paid"
 msgstr "懸賞金受け取り"
@@ -1008,6 +1028,10 @@ msgstr "昼"
 msgid "by the campfire"
 msgstr "たき火のそばで"
 
+#. data/achievements.json: by_the_fire.name
+msgid "By the Fire"
+msgstr "たき火のそばで"
+
 msgid "By the fire"
 msgstr "たき火のそばで"
 
@@ -1060,9 +1084,29 @@ msgstr "キャッスル・ムード・ホステル"
 msgid "Catch 10 Hash fish."
 msgstr "ハッシュの魚を10匹釣る。"
 
+#. data/achievements.json: shiny_shelf.about
+msgid "Catch 10 shiny fish."
+msgstr "光る魚を10匹釣る。"
+
+#. data/achievements.json: prime_time.about
+msgid "Catch 25 Prime fish."
+msgstr "極上の魚を25匹釣る。"
+
+#. data/achievements.json: half_the_journal.about
+msgid "Catch 30 kinds of fish."
+msgstr "30種類の魚を釣る。"
+
+#. data/achievements.json: night_owl.about
+msgid "Catch 50 fish at night."
+msgstr "夜に魚を50匹釣る。"
+
 #. data/achievements.json: full_net.about
 msgid "Catch 50 fish."
 msgstr "魚を50匹釣る。"
+
+#. data/achievements.json: hash_heap.about
+msgid "Catch 50 Hash fish."
+msgstr "ハッシュの魚を50匹釣る。"
 
 #. data/achievements.json: old_hand.about
 msgid "Catch 500 fish."
@@ -1076,13 +1120,37 @@ msgstr "フィヒを釣る。"
 msgid "Catch a fish at night."
 msgstr "夜に魚を釣る。"
 
+#. data/achievements.json: storm_rider.about
+msgid "Catch a fish in a storm."
+msgstr "嵐の中で魚を釣る。"
+
+#. data/achievements.json: four_seasons.about
+msgid "Catch a fish in Asa, Paulin, Moacir and Adrian."
+msgstr "アサ、パウリン、モアシル、アドリアンにそれぞれ魚を釣る。"
+
+#. data/achievements.json: all_weathers.about
+msgid "Catch a fish in every kind of weather."
+msgstr "あらゆる天気で魚を釣る。"
+
+#. data/achievements.json: snow_on_the_line.about
+msgid "Catch a fish in the snow."
+msgstr "雪の中で魚を釣る。"
+
 #. data/achievements.json: hash_hunter.about
 msgid "Catch a Hash fish."
 msgstr "ハッシュの魚を釣る。"
 
+#. data/achievements.json: prime_catch.about
+msgid "Catch a Prime fish."
+msgstr "極上の魚を釣る。"
+
 #. data/achievements.json: namesake.about
 msgid "Catch a Sanbi."
 msgstr "サンビを釣る。"
+
+#. data/achievements.json: shiny_scales.about
+msgid "Catch a shiny fish in Fost Run."
+msgstr "フォスト・ランで光る魚を釣る。"
 
 #. data/achievements.json: every_fin.about
 msgid "Catch every kind of fish."
@@ -1158,6 +1226,10 @@ msgstr "ぶつかった！"
 msgid "Clean up the waters"
 msgstr "水辺をきれいに"
 
+#. data/achievements.json: clean_waters.name
+msgid "Clean Waters"
+msgstr "きれいな水"
+
 #. data/weather.json: weather clear
 msgid "Clear"
 msgstr "晴れ"
@@ -1200,6 +1272,10 @@ msgstr "海岸"
 #. data/roundies.json: cocona_shell.name
 msgid "Cocona shell"
 msgstr "ココナの殻"
+
+#. data/achievements.json: cold_hands.name
+msgid "Cold Hands"
+msgstr "かじかむ手"
 
 #, c-format
 msgid "Collect it: %s"
@@ -1262,6 +1338,10 @@ msgstr "作るミニゲーム：%s"
 msgid "Craft something"
 msgstr "何か作る"
 
+#. data/achievements.json: handmade.about
+msgid "Craft something."
+msgstr "何か作る。"
+
 msgid "CRANK IT!"
 msgstr "巻け！"
 
@@ -1281,6 +1361,10 @@ msgstr "渇望"
 #. data/road_events.json: crocus.title (an event on the road; kid friendly, plain words)
 msgid "Crocus in the reeds"
 msgstr "葦の中のクロッカス"
+
+#. data/achievements.json: sea_legs.about
+msgid "Cross the sea on a boat."
+msgstr "船で海を渡る。"
 
 #. data/places.json: Cruro.name
 msgid "Cruro"
@@ -1857,6 +1941,10 @@ msgstr "エンドレスフォグ"
 msgid "Energy"
 msgstr "体力"
 
+#. data/achievements.json: eventful.name
+msgid "Eventful"
+msgstr "波乱万丈"
+
 #. data/gear.json: tackle_gilded_hook.about
 msgid "Every catch is worth 20% more."
 msgstr "どの釣果も 20% 高く売れる。"
@@ -1864,6 +1952,10 @@ msgstr "どの釣果も 20% 高く売れる。"
 #. data/fish.json: botoruka.lore
 msgid "Every Deltacross party has a story about a charming stranger who left before dawn. The locals blame the Botoruka."
 msgstr "デルタクロスの宴には必ず、夜明け前に去った魅力的なよそ者の話がある。地元の人はボトルカのせいにする。"
+
+#. data/achievements.json: every_escape.name
+msgid "Every Escape"
+msgstr "すべての脱出"
 
 #. data/achievements.json: every_fin.name
 msgid "Every Fin"
@@ -1888,6 +1980,14 @@ msgstr "ここでシノイが魚を1パール売るごとに %s の商人と仲�
 #. data/achievements.json: every_port.name
 msgid "Every Port"
 msgstr "全港制覇"
+
+#. data/achievements.json: every_treasure.name
+msgid "Every Treasure"
+msgstr "すべてのお宝"
+
+#. data/achievements.json: every_game.name
+msgid "Every Trick"
+msgstr "あらゆる技"
 
 #. data/fish.json: piratu.lore
 msgid "Every twenty minutes, all over the Cruro swamps: hrrrk. That's the Piratu coming up for air. Bring a saw."
@@ -1939,6 +2039,10 @@ msgstr "フォーリング・ロック・タバーン"
 #. data/places.json: Waterfall.water
 msgid "Falls, river"
 msgstr "滝、川"
+
+#. data/achievements.json: far_and_wide.name
+msgid "Far and Wide"
+msgstr "遠く広く"
 
 #. data/fish.json: magatum.description
 msgid "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Follow its wake, survive its runs, then match its tail beat."
@@ -2052,6 +2156,10 @@ msgstr "魚の勘：%s は %s。"
 
 msgid "Fish test"
 msgstr "魚テスト"
+
+#. data/achievements.json: cold_hands.about
+msgid "Fish the snow with Rakuja gel on the reel."
+msgstr "リールにラクジャのジェルをぬって雪の中で釣る。"
 
 #. data/road_events.json: guards_fishing: a choice (a button)
 msgid "Fish with them"
@@ -2213,6 +2321,10 @@ msgstr "中に%s入っていた！"
 msgid "Found around %s"
 msgstr "%s のあたりで見つかる"
 
+#. data/achievements.json: four_seasons.name
+msgid "Four Seasons"
+msgstr "四季"
+
 #. data/backpack.json: bags.oilskin.about
 msgid "Four tabs: room for 16 Sanbi."
 msgstr "タブ4つ：サンビ16匹分。"
@@ -2276,6 +2388,10 @@ msgstr "フライア"
 #. data/achievements.json: full_net.name
 msgid "Full Net"
 msgstr "大漁"
+
+#. data/achievements.json: fully_rigged.name
+msgid "Fully Rigged"
+msgstr "フル装備"
 
 #, c-format
 msgid "Gained %d energy bar."
@@ -2383,6 +2499,10 @@ msgstr "近くで釣りをする"
 msgid "Go fishing: %s"
 msgstr "釣りに行く：%s"
 
+#. data/achievements.json: open_water.about
+msgid "Go ocean fishing."
+msgstr "海釣りに出る。"
+
 msgid "Go on"
 msgstr "続ける"
 
@@ -2456,12 +2576,20 @@ msgstr "いい振りだ！"
 msgid "Green Circle Hotel"
 msgstr "グリーン・サークル・ホテル"
 
+#. data/achievements.json: hot_meals.about
+msgid "Grill 10 fish to a turn."
+msgstr "魚を10匹ちょうどよく焼く。"
+
 #, c-format
 msgid "Grill a %s"
 msgstr "%sを焼く"
 
 msgid "Grill a fish for supper? Cooked well, Sinoi wakes with more energy. Burnt, it's lost."
 msgstr "夕食に魚を焼く？うまく焼ければ、シノイは元気いっぱいで目覚める。焦がしたら、それまで。"
+
+#. data/achievements.json: by_the_fire.about
+msgid "Grill a fish to a turn."
+msgstr "魚をちょうどよく焼く。"
 
 #, c-format
 msgid "Grill a young %s"
@@ -2504,6 +2632,10 @@ msgstr "釣りをする衛兵"
 msgid "G’on’—bi’e’"
 msgstr "ほ’れ’—く’え’"
 
+#. data/achievements.json: haggler.name
+msgid "Haggler"
+msgstr "値切り上手"
+
 #. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Hah! Hooked! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Hah’! Hoo’d’!"
 msgstr "は’っ！か’かっ’た’！"
@@ -2518,6 +2650,10 @@ msgstr "ハーフ・フェイス・ホテル"
 #. data/eguas.json: child.about (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Half the fare on every trip, and saddlebags: one more tab in the backpack."
 msgstr "どの旅も運賃半額、それに鞍袋：バックパックのタブが1つ増える。"
+
+#. data/achievements.json: half_the_journal.name
+msgid "Half the Journal"
+msgstr "日誌の半分"
 
 #. data/inns.json: names.Cruro.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Half-Cruro Guest Hut"
@@ -2537,6 +2673,14 @@ msgstr "ハーフウェイ・イン"
 msgid "Hand in"
 msgstr "納める"
 
+#. data/achievements.json: bounty_board.about
+msgid "Hand in 10 Hash bounties."
+msgstr "ハッシュの懸賞を10回届ける。"
+
+#. data/achievements.json: clean_waters.about
+msgid "Hand in 10 junk at a Forway embassy's cleanup."
+msgstr "フォーウェイ大使館の清掃にガラクタを10個届ける。"
+
 #. data/achievements.json: bounty_paid.about
 msgid "Hand in a Hash bounty at a Forway embassy."
 msgstr "フォーウェイ大使館でハッシュの懸賞を届ける。"
@@ -2549,6 +2693,10 @@ msgstr[0] "ゴミを一つ渡す（バッグに%d個）"
 #. data/road_events.json: aldemeri_bandits: a choice (a button)
 msgid "Hand it over"
 msgstr "渡す"
+
+#. data/achievements.json: handmade.name
+msgid "Handmade"
+msgstr "手作り"
 
 msgid "Hard"
 msgstr "むずかしい"
@@ -2614,6 +2762,10 @@ msgstr "夜、ここではハッシュの魚がときどき食いつく。"
 #. data/fish.json: hash_galokamp.name
 msgid "Hash Galokamp"
 msgstr "ハッシュ・ガロカンプ"
+
+#. data/achievements.json: hash_heap.name
+msgid "Hash Heap"
+msgstr "ハッシュの山"
 
 #. data/fish.json: hash_hotasol.name
 msgid "Hash Hotasol"
@@ -2783,6 +2935,9 @@ msgstr "重いサファイアの竿"
 msgid "Here"
 msgstr "ここでは"
 
+msgid "Hidden achievement"
+msgstr "隠し実績"
+
 #. data/road_events.json: walking_skin: a choice (a button)
 msgid "Hide until they pass"
 msgstr "通り過ぎるまで隠れる"
@@ -2888,6 +3043,10 @@ msgstr "%s の自宅"
 
 msgid "Hooked!"
 msgstr "かかった！"
+
+#. data/achievements.json: hot_meals.name
+msgid "Hot Meals"
+msgstr "あったかごはん"
 
 #. data/fish.json: hotasol.name
 msgid "Hotasol"
@@ -3083,6 +3242,10 @@ msgstr "その肉は腐った金属のようなにおいがする。ひと切れ
 msgid "Its radio waves hurt far worse than a Sanbi's. The docks pay to see one gone."
 msgstr "その電波はサンビのものよりはるかに痛い。港は消えてほしくて金を払う。"
 
+#. data/achievements.json: every_recipe.name
+msgid "Jack of All Trades"
+msgstr "何でも屋"
+
 #. data/junk.json: junk_jewelry.name (junk or treasure from the World Lore)
 msgid "Jewelry"
 msgstr "装身具"
@@ -3142,6 +3305,9 @@ msgstr "遊び続ける"
 msgid "Keep playing as long as you like. We truly appreciate it all. Spread the word!"
 msgstr "好きなだけ遊び続けて。本当に感謝している。ぜひ広めてね！"
 
+msgid "Keep playing to find out."
+msgstr "遊び続ければわかる。"
+
 msgid "Keep them all"
 msgstr "全部取っておく"
 
@@ -3182,6 +3348,18 @@ msgstr "湖"
 #. data/places.json: Wingarest.water
 msgid "Lakes"
 msgstr "湖"
+
+#. data/achievements.json: legend_keeper.about
+msgid "Land 5 legends."
+msgstr "伝説を5匹釣り上げる。"
+
+#. data/achievements.json: every_game.about
+msgid "Land a fish with every fish game."
+msgstr "すべての釣りゲームで魚を釣り上げる。"
+
+#. data/achievements.json: legend_landed.about
+msgid "Land a legend."
+msgstr "伝説を釣り上げる。"
 
 msgid "Land games: try them"
 msgstr "陸のゲーム：試す"
@@ -3233,6 +3411,14 @@ msgstr "置いていく：%s"
 #. data/fish.json: topiela.lore
 msgid "Left your catch on the bank overnight? Gone. A Topiela crawled out of the swamp on its fin-legs and sank back into the mud."
 msgstr "獲物を岸に置いたまま寝た？消えた。トピエラがヒレの脚で沼から這い出て、泥の中へ戻ったのだ。"
+
+#. data/achievements.json: legend_keeper.name
+msgid "Legend Keeper"
+msgstr "伝説の守り手"
+
+#. data/achievements.json: legend_landed.name
+msgid "Legend Landed"
+msgstr "伝説、釣り上げ"
 
 #, c-format
 msgid "Legendary %s"
@@ -3383,6 +3569,10 @@ msgstr "低"
 msgid "Luchuka"
 msgstr "ルチュカ"
 
+#. data/achievements.json: lucky_line.name
+msgid "Lucky Line"
+msgstr "幸運の釣り糸"
+
 #. data/achievements.json: lukewarm_catch.name
 msgid "Lukewarm Catch"
 msgstr "ぬるい釣果"
@@ -3402,6 +3592,10 @@ msgstr "サンビの沼に潜む。そこではクルロが、君のポケット
 msgid "Lyngame"
 msgstr "リンガメ"
 
+#. data/achievements.json: made_it.name
+msgid "Made It"
+msgstr "やり遂げた"
+
 msgid "Made it!"
 msgstr "やった！"
 
@@ -3414,6 +3608,14 @@ msgstr "メインメニュー"
 
 msgid "main road"
 msgstr "本街道"
+
+#. data/achievements.json: prime_work.about
+msgid "Make a Prime craft."
+msgstr "極上の品を作る。"
+
+#. data/achievements.json: every_recipe.about
+msgid "Make every recipe."
+msgstr "すべてのレシピを作る。"
 
 msgid "Make something out of the junk in the backpack before bed."
 msgstr "寝る前に、バックパックのガラクタで何か作る。"
@@ -3432,6 +3634,10 @@ msgstr "昼のマップとメニュー"
 
 msgid "Market"
 msgstr "市場"
+
+#. data/achievements.json: market_regular.name
+msgid "Market Regular"
+msgstr "市場の常連"
 
 msgid "Market: buys Hash fish, and pays extra"
 msgstr "市場：ハッシュの魚を買い取り、上乗せしてくれる"
@@ -3481,6 +3687,10 @@ msgstr "中くらいのパールの竿"
 #. data/gear.json: rod_medium_sapphire.name
 msgid "Medium sapphire rod"
 msgstr "中くらいのサファイアの竿"
+
+#. data/achievements.json: eventful.about
+msgid "Meet 25 encounters on the road."
+msgstr "道中で25回の出来事に出会う。"
 
 msgid "Merchant hearts"
 msgstr "商人のハート"
@@ -3698,6 +3908,10 @@ msgstr "夜になった"
 msgid "Night fishing"
 msgstr "夜の釣り"
 
+#. data/achievements.json: night_owl.name
+msgid "Night Owl"
+msgstr "夜ふかし"
+
 #. data/achievements.json: night_shift.name
 msgid "Night Shift"
 msgstr "夜勤"
@@ -3815,6 +4029,10 @@ msgstr "ふつう"
 #. data/inns.json: road.names Forway-Sanbi (a road inn's name: write it by sound, as the glossary spells names)
 msgid "North Light Inn"
 msgstr "ノース・ライト・イン"
+
+#. data/achievements.json: not_a_fish.name
+msgid "Not a Fish"
+msgstr "魚じゃない"
 
 msgid "Not caught yet."
 msgstr "まだ釣れていない。"
@@ -3945,6 +4163,10 @@ msgstr "オールド・フライア"
 msgid "Old Hand"
 msgstr "ベテラン"
 
+#. data/achievements.json: old_salt.name
+msgid "Old Salt"
+msgstr "老練な海の男"
+
 #. data/roundies.json: old_sigil.name
 msgid "Old sigil"
 msgstr "古い印章"
@@ -4032,6 +4254,10 @@ msgstr "ディスクに乗れ！"
 msgid "Open sea, island"
 msgstr "外海、島"
 
+#. data/achievements.json: open_water.name
+msgid "Open Water"
+msgstr "大海原"
+
 #. data/fish.json: ormorea.name
 msgid "Ormorea"
 msgstr "オルモレア"
@@ -4093,6 +4319,18 @@ msgstr "フォーウェイへの借金 %s"
 #, c-format
 msgid "Owed: %s"
 msgstr "借金：%s"
+
+#. data/achievements.json: top_rod.about
+msgid "Own a rod that can land a legend."
+msgstr "伝説を釣り上げられる竿を持つ。"
+
+#. data/achievements.json: fully_rigged.about
+msgid "Own a sapphire rod, reel and net."
+msgstr "サファイアの竿、リール、網を持つ。"
+
+#. data/achievements.json: a_good_tent.about
+msgid "Own the Fost-lit pavilion."
+msgstr "フォスト灯りの大天幕を持つ。"
 
 msgid "Pack the fish first"
 msgstr "先に魚を詰めて"
@@ -4299,6 +4537,18 @@ msgstr "値段：%s"
 msgid "Prime"
 msgstr "極上"
 
+#. data/achievements.json: prime_catch.name
+msgid "Prime Catch"
+msgstr "極上の一匹"
+
+#. data/achievements.json: prime_time.name
+msgid "Prime Time"
+msgstr "極上の時"
+
+#. data/achievements.json: prime_work.name
+msgid "Prime Work"
+msgstr "極上の仕事"
+
 #. data/fish.json: ptaina.name
 msgid "Ptaina"
 msgstr "プタイナ"
@@ -4313,6 +4563,10 @@ msgstr "突っ切る！"
 #. data/road_events.json: bandit_leftovers: a choice (a button)
 msgid "Push on: it's a trap"
 msgstr "先へ進む：罠だ"
+
+#. data/achievements.json: sharp_senses.about
+msgid "Put 5 points into Fish sense."
+msgstr "魚の勘に5ポイント振る。"
 
 msgid "Quality"
 msgstr "品質"
@@ -4355,6 +4609,10 @@ msgstr "珍しい魚がよくかかる。"
 msgid "Rarer fish"
 msgstr "めずらしい魚"
 
+#. data/achievements.json: a_hundred_days.about
+msgid "Reach day 100."
+msgstr "100日目を迎える。"
+
 #. data/achievements.json: a_month_out.about
 msgid "Reach day 30."
 msgstr "30日目を迎える。"
@@ -4367,9 +4625,17 @@ msgstr "7日目を迎える。"
 msgid "Reach level 10."
 msgstr "レベル10に到達する。"
 
+#. data/achievements.json: old_salt.about
+msgid "Reach level 15."
+msgstr "レベル15に到達する。"
+
 #. data/achievements.json: seasoned.about
 msgid "Reach level 5."
 msgstr "レベル5に到達する。"
+
+#. data/achievements.json: made_it.about
+msgid "Reach the good ending."
+msgstr "良いエンディングにたどり着く。"
 
 msgid "Read it free"
 msgstr "無料で読む"
@@ -4390,6 +4656,18 @@ msgstr "レッド・コーナー・ホテル"
 #. data/fight_modes.json: reef_slide.name
 msgid "Reef Slide"
 msgstr "リーフスライド"
+
+#. data/achievements.json: lucky_line.about
+msgid "Reel in a treasure."
+msgstr "お宝を釣り上げる。"
+
+#. data/achievements.json: every_treasure.about
+msgid "Reel in every kind of treasure."
+msgstr "すべての種類のお宝を釣り上げる。"
+
+#. data/achievements.json: not_a_fish.about
+msgid "Reel in junk."
+msgstr "ガラクタを釣り上げる。"
 
 #. data/fight_modes.json: reel_spin.name
 msgid "Reel Spin"
@@ -4436,6 +4714,10 @@ msgstr "騎乗"
 
 msgid "Ride along"
 msgstr "乗せてもらう"
+
+#. data/achievements.json: saddled_up.about
+msgid "Ride an egua."
+msgstr "エグアに乗る。"
 
 #. data/land_games.json: ride_the_swell.name (a land game: Sinoi off the line)
 msgid "Ride the Swell"
@@ -4484,6 +4766,10 @@ msgstr "川、山の湖"
 
 msgid "Road events: try them"
 msgstr "道中のできごと：試す"
+
+#. data/achievements.json: road_runner.name
+msgid "Road Runner"
+msgstr "街道の走り屋"
 
 #. data/fish.json: dock_sanbi.aka
 msgid "Rock Sanbi"
@@ -4693,6 +4979,10 @@ msgstr "%s：まったく食いつかない"
 msgid "Sabala"
 msgstr "サバラ"
 
+#. data/achievements.json: saddled_up.name
+msgid "Saddled Up"
+msgstr "鞍をつけて"
+
 #. data/spots.json: boats.skiff.name
 msgid "Sail skiff"
 msgstr "帆の小舟"
@@ -4804,6 +5094,10 @@ msgstr "セーブを読み込みました。"
 msgid "Save reset."
 msgstr "セーブをリセットしました。"
 
+#. data/achievements.json: savings.name
+msgid "Savings"
+msgstr "貯金"
+
 #. data/road_events.json: saynas.text (an event on the road; kid friendly, plain words)
 msgid "Saynas play in the sand: \"Pohw-pohhhww!\" One tags along for a while."
 msgstr "サイナが砂の上で遊んでいる：「ポウ・ポーーウ！」1 匹がしばらくついてくる。"
@@ -4830,6 +5124,10 @@ msgstr "*カリカリ*"
 #. data/road_events.json: sea_fog.title (an event on the road; kid friendly, plain words)
 msgid "Sea fog"
 msgstr "海霧"
+
+#. data/achievements.json: sea_legs.name
+msgid "Sea Legs"
+msgstr "船乗りの足"
 
 #. data/places.json: Sanbi.water
 msgid "Sea, harbour"
@@ -4872,6 +5170,10 @@ msgstr "売る"
 msgid "Sell %d fish: %s"
 msgid_plural "Sell %d fish: %s"
 msgstr[0] "魚 %d 匹を売る：%s"
+
+#. data/achievements.json: market_regular.about
+msgid "Sell 500 fish."
+msgstr "魚を500匹売る。"
 
 #. data/achievements.json: first_sale.about
 msgid "Sell a fish at a market."
@@ -4949,12 +5251,24 @@ msgstr "シェア"
 msgid "Shared Delta, Forkwaters and Deltamouth"
 msgstr "シェアード・デルタ、フォークウォーターズとデルタマウス"
 
+#. data/achievements.json: sharp_senses.name
+msgid "Sharp Senses"
+msgstr "鋭い勘"
+
 #, c-format
 msgid "Shiny %s"
 msgstr "キラキラの%s"
 
 msgid "Shiny fish"
 msgstr "キラキラの魚"
+
+#. data/achievements.json: shiny_scales.name
+msgid "Shiny Scales"
+msgstr "光る鱗"
+
+#. data/achievements.json: shiny_shelf.name
+msgid "Shiny Shelf"
+msgstr "光るコレクション"
 
 msgid "Shore"
 msgstr "岸"
@@ -5151,8 +5465,16 @@ msgstr "スリングショット"
 msgid "Slip past (Danger sense)"
 msgstr "すり抜ける（危険察知）"
 
+#. data/achievements.json: slipped_past.about
+msgid "Slip past an encounter with Danger sense."
+msgstr "危険察知で出来事をかわす。"
+
 msgid "Slipped"
 msgstr "滑った"
+
+#. data/achievements.json: slipped_past.name
+msgid "Slipped Past"
+msgstr "すり抜けた"
 
 #, c-format
 msgid "Slips past %d encounter a trip."
@@ -5203,6 +5525,10 @@ msgstr "こっそり渡れ！"
 #. data/weather.json: weather snow
 msgid "Snow"
 msgstr "雪"
+
+#. data/achievements.json: snow_on_the_line.name
+msgid "Snow on the Line"
+msgstr "釣り糸に雪"
 
 #. data/junk.json: junk_soggy_forway_and_you.name (junk or treasure from the World Lore)
 msgid "Soggy Forway and You"
@@ -5379,6 +5705,10 @@ msgstr "全部預ける：%s"
 msgid "Store balls with Forway"
 msgstr "フォーウェイにボールを預ける"
 
+#. data/achievements.json: savings.about
+msgid "Store balls with Forway."
+msgstr "フォーウェイにボールを預ける。"
+
 msgid "Stored with Forway"
 msgstr "フォーウェイに預けた分"
 
@@ -5389,6 +5719,10 @@ msgstr "フォーウェイに預けた分：%s"
 #. data/weather.json: weather storm
 msgid "Storm"
 msgstr "嵐"
+
+#. data/achievements.json: storm_rider.name
+msgid "Storm Rider"
+msgstr "嵐を乗りこなす者"
 
 #. data/inns.json: names.Triangle.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Storm-Proof Hotel"
@@ -6121,6 +6455,10 @@ msgstr "%sを取られた。"
 msgid "Took his Egua."
 msgstr "エグアを連れて行かれた。"
 
+#. data/achievements.json: top_rod.name
+msgid "Top Rod"
+msgstr "最高の竿"
+
 #. data/fish.json: topiela.name
 msgid "Topiela"
 msgstr "トピエラ"
@@ -6159,6 +6497,10 @@ msgstr "旅に出る"
 #. data/achievements.json: long_haul.about
 msgid "Travel 100 circles."
 msgstr "100マス旅する。"
+
+#. data/achievements.json: far_and_wide.about
+msgid "Travel 500 circles."
+msgstr "500マス旅する。"
 
 msgid "Travel here"
 msgstr "ここへ旅する"
@@ -6535,6 +6877,14 @@ msgstr "う’お’っ’—で’け’ぇ’！"
 #. data/land_games.json: scare_them_off.hint (how to play it)
 msgid "Wild beasts creep out round the camp. Tap each one before it snaps up a bite of the backpack."
 msgstr "野生の獣がキャンプのまわりから忍び出てくる。バックパックをかじられる前に、一匹ずつタップ。"
+
+#. data/achievements.json: road_runner.about
+msgid "Win 10 land games on the road."
+msgstr "道中で陸のゲームに10回勝つ。"
+
+#. data/achievements.json: every_escape.about
+msgid "Win every land game."
+msgstr "すべての陸のゲームに勝つ。"
 
 #. data/roundies.json: winga_feather.name
 msgid "Winga feather"

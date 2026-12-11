@@ -369,6 +369,11 @@ static func go(save: Dictionary, to: String, way_id := DEFAULT_WAY) -> Dictionar
 	save["location"] = to
 	Achievements.count(save, "circles", int(trip.circles))
 	Achievements.add_to_set(save, "places", to)
+	# Sea Legs and Saddled Up (issue #513): a trip by sea, a trip on an Egua.
+	if water(trip) != "none":
+		Achievements.count(save, "boat_trips")
+	if not (save.get("play", {}).get("egua", {}) as Dictionary).is_empty():
+		Achievements.count(save, "egua_rides")
 	return {"ok": true, "trip": trip}
 
 

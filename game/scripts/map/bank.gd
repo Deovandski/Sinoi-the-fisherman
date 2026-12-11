@@ -71,6 +71,7 @@ static func deposit(save: Dictionary, amount := -1) -> int:
 	save.pearls = carried - n
 	var b := state(save)
 	b.stored = float(b.stored) + n
+	Achievements.count(save, "bank_deposits")   # Savings (issue #513)
 	return n
 
 

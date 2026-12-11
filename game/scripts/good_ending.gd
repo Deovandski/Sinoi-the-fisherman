@@ -35,6 +35,7 @@ static func due(save: Dictionary) -> bool:
 ## Remembers that it was shown (the day it was).
 static func mark(save: Dictionary) -> void:
 	save.play.made_it = int(save.play.get("day", 1))
+	Achievements.count(save, "made_it")   # Made It, hidden (issue #513)
 
 
 func _ready() -> void:

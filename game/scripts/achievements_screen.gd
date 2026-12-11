@@ -61,8 +61,10 @@ func _row(a: Dictionary) -> PanelContainer:
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	col.add_theme_constant_override("separation", 0)
 	row.add_child(col)
-	col.add_child(_label(tr(str(a.get("name", id))), 9, Color("f3e3b3") if done else Color("c0cbdc")))
-	col.add_child(_label(tr(str(a.get("about", ""))), 7, Color("d7e6ec") if done else Color("8b9bb4")))
+	# A hidden one (issue #513) keeps its secret until it's unlocked.
+	var hidden := bool(a.get("hidden", false)) and not done
+	col.add_child(_label(tr("Hidden achievement") if hidden else tr(str(a.get("name", id))), 9, Color("f3e3b3") if done else Color("c0cbdc")))
+	col.add_child(_label(tr("Keep playing to find out.") if hidden else tr(str(a.get("about", ""))), 7, Color("d7e6ec") if done else Color("8b9bb4")))
 	if done:
 		col.add_child(_label(tr("Unlocked %s") % str(Achievements.record(_save).unlocked[id]), 6, Color("63c74d")))
 	elif Achievements.incremental(a):

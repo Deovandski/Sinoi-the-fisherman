@@ -747,8 +747,11 @@ func _land(fish: Dictionary, accuracy: float) -> Dictionary:
 		entry["shiny"] = true
 	_save.catches.append(entry)
 	Journal.record(_save.journal, entry)
-	# Achievements (issue #136): the catch, its kind, day or night.
+	# Achievements (issue #136): the catch, its kind, day or night; and its
+	# quality, shiny or legend, weather, season and fish game (issue #513).
 	Achievements.caught(_save, fish, _night)
+	Achievements.landed(_save, {"quality": c.quality, "shiny": shiny, "legend": legend, "weather": _weather(),
+		"season": Seasons.now(_save), "mode": _fight.section_mode_id()})
 	return c
 
 
@@ -760,6 +763,7 @@ func _quality_name(q: int) -> String:
 ## Junk or treasure on the line (issue #349): what it is and what it's worth.
 ## The leather bag's balls go straight into his purse.
 func _on_junk(item: Dictionary) -> void:
+	Achievements.junk_landed(_save, str(item.id))   # issue #513
 	var value := Junk.worth(item, _rng)
 	var treasure := Junk.is_treasure(str(item.id))
 	var place := str(_trip.get("place", ""))
@@ -810,6 +814,7 @@ func _net_haul(first: Dictionary, xp: int, levels: int) -> void:
 				found += worth
 			else:
 				_haul.append(Junk.catch_data(junk, worth, str(_trip.get("place", ""))))
+			Achievements.junk_landed(_save, str(junk.id))   # issue #513
 			continue
 		var fish := Trip.pick(str(_trip.get("kind", "shore")), _night, _rng, str(_trip.get("place", "")), _weather(), Seasons.now(_save),
 			float(fx.rarity), Trip.net_can_haul, str(_trip.get("water", "")))
