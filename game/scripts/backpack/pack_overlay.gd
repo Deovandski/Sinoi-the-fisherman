@@ -11,6 +11,8 @@ extends Control
 ## (every tab is the same size, so the sheet is too), the hand, then Turn |
 ## Throw back and Done right under it. Throw back is greyed out until there's
 ## something to throw; Done says "Pack the fish first" while a fish waits.
+## Under the title, the Pocket (issue #510): what Sinoi uses by himself
+## (Steen, Cut Bait, Rakuja Gel) and what's in use now.
 ##
 ##   var pack := PackOverlay.new()
 ##   add_child(pack)
@@ -33,6 +35,7 @@ var _sheet: Panel
 var _turn: Button
 var _throw: Button
 var _done: Button
+var _pocket: VBoxContainer
 
 
 func _ready() -> void:
@@ -61,6 +64,12 @@ func _ready() -> void:
 	_title.add_theme_font_size_override("font_size", 10)
 	_title.add_theme_color_override("font_color", Color("f3e3b3"))
 	add_child(_title)
+
+	_pocket = VBoxContainer.new()
+	_pocket.add_theme_constant_override("separation", 0)
+	add_child(_pocket)
+	# Lay the sheet out again once the Pocket's lines settle on their height.
+	_pocket.minimum_size_changed.connect(func(): _layout.call_deferred())
 
 	_view = BackpackView.new()
 	add_child(_view)
@@ -110,13 +119,21 @@ func _layout() -> void:
 	var view_h := _view.content_height() + 2.0
 	var title_h := 17.0   # the title, and room for the grid's frame under it
 	var note_h := 11.0
-	var total := title_h + view_h + note_h + BUTTON_H * 2.0 + 3.0 * 3.0
+	# The Pocket's lines and chips wrap at the sheet's width: give them that
+	# width before measuring, or they measure one word (or chip) a line.
+	for c in _pocket.get_children():
+		(c as Control).custom_minimum_size.x = w
+	var pocket_h := _pocket.get_combined_minimum_size().y + 3.0 if _pocket.get_child_count() > 0 else 0.0
+	var total := title_h + pocket_h + view_h + note_h + BUTTON_H * 2.0 + 3.0 * 3.0
 	var top := floorf((size.y - total) / 2.0)
 	_sheet.position = Vector2(0, top - PAD)
 	_sheet.size = Vector2(size.x, total + 2.0 * PAD)
 	_title.position = Vector2(PAD, top)
 	_title.size = Vector2(w, title_h)
 	var y := top + title_h
+	_pocket.position = Vector2(PAD, y - 3.0)
+	_pocket.size = Vector2(w, maxf(pocket_h - 3.0, 0.0))
+	y += pocket_h
 	_view.position = Vector2(PAD, y + (0.0 if _view.shows_tabs() else 2.0))
 	_view.size = Vector2(w, view_h)
 	y += view_h
@@ -164,7 +181,22 @@ func _refresh() -> void:
 		_note.text = tr("Drag the fish into the backpack, or throw it back.")
 	else:
 		_note.text = ""
+	_build_pocket()
 	_layout.call_deferred()
+
+
+## The Pocket (issue #510): "Used by himself", its chips, and what's on the
+## line now.
+func _build_pocket() -> void:
+	for c in _pocket.get_children():
+		_pocket.remove_child(c)
+		c.queue_free()
+	var save: Dictionary = SaveManager.data
+	_pocket.add_child(UiParts.line(tr("Used by himself"), 7, Color("ffd166")))
+	_pocket.add_child(Pocket.row(save, _view.bag))
+	var now := Pocket.now_line(save)
+	if now != "":
+		_pocket.add_child(UiParts.paragraph(now, 7, Color("63c74d")))
 
 
 ## Back closes it too (BackNav, issue #108), if nothing is left in hand.

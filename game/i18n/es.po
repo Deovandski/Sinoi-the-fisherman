@@ -801,6 +801,12 @@ msgstr "Bagnazu"
 msgid "Bahyum"
 msgstr "Bahyum"
 
+#, c-format
+msgid "Bait on the hook: %d bite left."
+msgid_plural "Bait on the hook: %d bites left."
+msgstr[0] "Cebo en el anzuelo: queda %d picada."
+msgstr[1] "Cebo en el anzuelo: quedan %d picadas."
+
 #. data/road_events.json: aldemeri_bandits.text (an event on the road; kid friendly, plain words)
 msgid "Bandits climb out of the Aldemeri ruins. They want Sinoi's tackle."
 msgstr "Unos bandidos salen de las ruinas de Aldemeri. Quieren los aparejos de Sinoi."
@@ -4379,6 +4385,9 @@ msgstr "La lluvia resbala sin más. Sinoi se despierta seco y descansado."
 msgid "Rakuja Gel"
 msgstr "Gel de Rakuja"
 
+msgid "Rakuja gel on the reel."
+msgstr "Gel de Rakuja en el carrete."
+
 msgid "Rakuja gel on the reel: snow doesn't make fights harder until this fishing trip ends."
 msgstr "Gel de Rakuja en el carrete: la nieve no hace más difíciles los combates hasta que acabe esta salida de pesca."
 
@@ -6315,6 +6324,15 @@ msgstr "Desbloqueado: %s"
 
 msgid "Up through the ice!"
 msgstr "¡Arriba, por el hielo!"
+
+msgid "Used by himself"
+msgstr "Lo usa él solo"
+
+msgid "Used by himself on a trip when it snows: snow doesn't make fights harder until the trip ends."
+msgstr "Lo usa él solo en una salida cuando nieva: la nieve no hace más difíciles los combates hasta que acabe la salida."
+
+msgid "Used by himself on a trip, whenever no bait is on the hook: the next 3 bites come sooner."
+msgstr "Lo usa él solo en una salida, siempre que no hay cebo en el anzuelo: las próximas 3 picadas llegan antes."
 
 #. data/achievements.json: wanderer.about
 msgid "Visit 5 places."

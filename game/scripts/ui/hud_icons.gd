@@ -732,6 +732,43 @@ const PLACES := {
 		"..ZZZZZ..",
 		".........",
 	],
+	# The backpack's Pocket (issue #510): two gold arrows going round, for
+	# "used by himself".
+	"auto": [
+		"..YYYY...",
+		".Y....Y..",
+		"Y......YY",
+		"Y.....YYY",
+		".........",
+		"YYY.....Y",
+		"YY......Y",
+		"..Y....Y.",
+		"...YYYY..",
+	],
+	# Cut Bait and Rakuja Gel in the Pocket (issue #510): strips of fish by a
+	# hook, and a jar of green gel.
+	"cut_bait": [
+		".......S.",
+		"WWWWp..S.",
+		".......S.",
+		".WWWWp.S.",
+		".......S.",
+		"..WWWWpS.",
+		"....S..S.",
+		".....SS..",
+		".........",
+	],
+	"rakuja_gel": [
+		".........",
+		".bbbbbbb.",
+		".SSSSSSS.",
+		".SeeeeeS.",
+		".SeYeeeS.",
+		".SeeeeeS.",
+		".SeeeeeS.",
+		".SSSSSSS.",
+		".........",
+	],
 	# Sinoi's Steen (issue #435): a bundle of green stems tied with string.
 	"steen": [
 		"......ee.",

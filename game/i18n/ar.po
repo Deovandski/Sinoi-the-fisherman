@@ -817,6 +817,16 @@ msgstr "باغنازو"
 msgid "Bahyum"
 msgstr "باهيوم"
 
+#, c-format
+msgid "Bait on the hook: %d bite left."
+msgid_plural "Bait on the hook: %d bites left."
+msgstr[0] "الطُّعم على الصنارة: لا عضّات متبقية (%d)."
+msgstr[1] "الطُّعم على الصنارة: بقيت عضّة واحدة (%d)."
+msgstr[2] "الطُّعم على الصنارة: بقيت عضّتان (%d)."
+msgstr[3] "الطُّعم على الصنارة: بقيت %d عضّات."
+msgstr[4] "الطُّعم على الصنارة: بقيت %d عضّة."
+msgstr[5] "الطُّعم على الصنارة: بقيت %d عضّة."
+
 #. data/road_events.json: aldemeri_bandits.text (an event on the road; kid friendly, plain words)
 msgid "Bandits climb out of the Aldemeri ruins. They want Sinoi's tackle."
 msgstr "لصوص يتسلّقون خارجين من أطلال ألديميري. يريدون عُدّة صيد سينوي."
@@ -4563,6 +4573,9 @@ msgstr "المطر ينساب عنها. يستيقظ سينوي جافًا وم�
 msgid "Rakuja Gel"
 msgstr "هلام راكوجا"
 
+msgid "Rakuja gel on the reel."
+msgstr "هلام راكوجا على البكرة."
+
 msgid "Rakuja gel on the reel: snow doesn't make fights harder until this fishing trip ends."
 msgstr "هلام راكوجا على البكرة: الثلج لا يجعل المعارك أصعب حتى تنتهي رحلة الصيد هذه."
 
@@ -6527,6 +6540,15 @@ msgstr "تم فتح %s"
 
 msgid "Up through the ice!"
 msgstr "إلى الأعلى عبر الجليد!"
+
+msgid "Used by himself"
+msgstr "يستعمله وحده"
+
+msgid "Used by himself on a trip when it snows: snow doesn't make fights harder until the trip ends."
+msgstr "يستعمله وحده في رحلة صيد حين يتساقط الثلج: الثلج لا يجعل المعارك أصعب حتى تنتهي الرحلة."
+
+msgid "Used by himself on a trip, whenever no bait is on the hook: the next 3 bites come sooner."
+msgstr "يستعمله وحده في رحلة صيد كلما لم يكن على الصنارة طُعم: العضّات الـ 3 التالية تأتي أسرع."
 
 #. data/achievements.json: wanderer.about
 msgid "Visit 5 places."

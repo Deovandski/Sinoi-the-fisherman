@@ -78,6 +78,10 @@ const TAB_HOVER_MS := 450
 const TAB_COLOURS := [Color("e43b44"), Color("f77622"), Color("fee761"), Color("63c74d"), Color("2ce8f5"), Color("0099db"), Color("b55088"), Color("c0cbdc")]
 const TAB_PLAIN := Color("3a4466")
 
+## The "used by himself" tag (issue #510).
+const AUTO_TAG := Color("ffd166")
+const AUTO_INK := Color("412402")
+
 var bag: Backpack:
 	set(value):
 		bag = value
@@ -642,6 +646,12 @@ func _draw_piece(piece: Dictionary, origin: Vector2, picked: bool, dim := false)
 		var centre := origin + Vector2(Backpack.box(cells) * c) / 2.0
 		var px := Vector2(icon.get_size()) * minf(1.0, float(c) / CELL)
 		draw_texture_rect(icon, Rect2((centre - px / 2.0).round(), px.round()), false, tint)
+	# Used by himself (issue #510): a gold A tag in the box's top-right corner.
+	if Pocket.is_auto(str(piece.item)):
+		var box := Rect2(origin, Vector2(Backpack.box(cells) * c))
+		var tag := Rect2(Vector2(box.end.x - 5.0, box.position.y), Vector2(5, 7))
+		draw_rect(tag, AUTO_TAG * tint)
+		NoticeChips.draw_glyphs(self, "A", tag.position + Vector2(1, 1), AUTO_INK * tint)
 
 
 ## The fish's icon turned `turns` quarter turns clockwise, made once and kept

@@ -232,6 +232,22 @@ func _popups(code: String, name: String, screen: Node) -> void:
 				await _frames()
 				_check(code, "play_map › %s at night" % str(save.location), screen)
 				save.play.clock = TimeKeeper.start()
+			# The backpack's Pocket (issue #510): Steen, bait and gel, and
+			# what's on the line now.
+			if screen.has_method("_open_pack"):
+				var bag := Bags.backpack(save.play)
+				for item in ["junk_cut_bait", "junk_cut_bait", "junk_rakuja_gel"]:
+					var piece := bag.add_to_hand(item, 0, Junk.catch_data(Junk.entry(item), 1, "Sanbi"))
+					bag.place(piece, bag.first_fit(piece))
+				save.play.backpack = bag.to_dict()
+				var was_on: Variant = save.play.get("crafted", {})
+				save.play.crafted = {"bait": 2, "gel": true}
+				screen.call("_open_pack")
+				await _frames()
+				await _frames()
+				_check(code, "play_map › backpack with the Pocket", screen)
+				screen.get("_pack").visible = false
+				save.play.crafted = was_on
 			# Forway's notices (issue #327): behind, called in, then paid off.
 			if screen.has_method("_forway_notice"):
 				var keep: Dictionary = save.duplicate(true)
