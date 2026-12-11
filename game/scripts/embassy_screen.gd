@@ -1,17 +1,31 @@
 extends Control
 ## The Forway embassy at Sinoi's place (issue #84). Every named city and
-## kingdom has one (World Lore: embassies bank, lend, post quests). Two
-## things here:
-## - A Forway loan: one at a time, 3% a day; while it's owed, 70% of every
-##   sale and bounty goes to Forway. Pay it back here any time.
-## - Storing balls with Forway (issue #270): they grow a little each day, and
-##   bandits can't take them; taking them out takes two days.
-## - Today's Hash bounties: hand in a matching Hash fish for the reward.
+## kingdom has one (World Lore: embassies bank, lend, post quests).
+## A clerk menu (issue #495; Deovandski picked option C of three, 2026-12-10,
+## after "there is a lot of text in the embassy"): the guard, one line from
+## him, and four tiles, each with a badge when something waits there. A tile
+## opens its service in its own pop-up (EmbassyPanel):
+## - Loan: one at a time, 3% a day; while it's owed, 70% of every sale and
+##   bounty goes to Forway. Pay it back any time.
+## - Store: balls stored with Forway grow a little each day, and bandits
+##   can't take them; taking them out takes two days (issue #270).
+## - Bounties: today's Hash bounties; hand in a matching Hash fish.
+## - Junk: Forway pays for junk brought in (issue #349).
+
+const LOAN := "loan"
+const STORE := "store"
+const BOUNTIES := "bounties"
+const JUNK := "junk"
 
 var _save: Dictionary
 var _place := ""
 var _bag: Backpack
-var _box: VBoxContainer
+var _box: VBoxContainer   # the home screen, or the open pop-up's box while it fills
+var _home: VBoxContainer
+var _panel: EmbassyPanel
+## The strangers' blood contracts that broke since the last visit (Bank.take_broken),
+## taken once when the embassy opens and told in the Store pop-up.
+var _broken: Array = []
 var _purse: Money
 var _guard: Sheet
 var _art: Control
@@ -65,10 +79,13 @@ func _ready() -> void:
 	scroll.offset_bottom = -4
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	add_child(scroll)
-	_box = VBoxContainer.new()
-	_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_box.add_theme_constant_override("separation", 3)
-	scroll.add_child(_box)
+	_home = VBoxContainer.new()
+	_home.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_home.add_theme_constant_override("separation", 4)
+	scroll.add_child(_home)
+	_broken = Bank.take_broken(_save)
+	if not _broken.is_empty():
+		get_node("/root/SaveManager").save_local()
 	_build()
 
 
@@ -77,21 +94,151 @@ func _process(delta: float) -> void:
 	_art.queue_redraw()
 
 
+## The home screen: the guard's line and the four tiles (or, on Forrday,
+## the closed sign; with the badge flagged, only the loan).
 func _build() -> void:
-	for child in _box.get_children():
-		_box.remove_child(child)
+	for child in _home.get_children():
+		_home.remove_child(child)
 		child.queue_free()
 	_purse.amount = int(_save.get("pearls", 0))
-	_box.add_child(_label(tr("%s embassy. Forway lends, keeps your balls safe, and pays bounties on Hash fish to keep the waters safe for fishers and hunters.") % tr(str(Travel.place(_place).get("name", _place))), 7, Color("c0cbdc")))
 	# Forrday, the rest day: embassies are closed to the public (World Lore;
 	# issue #144).
 	var today := int(_save.play.get("day", 1))
 	if VrakiDate.is_rest_day(today):
-		_box.add_child(_label(tr("Closed: it's Forrday, the rest day. The embassy opens again tomorrow: %s") % VrakiDate.text(today + 1), 8, Color("feae34")))
+		_home.add_child(_label(tr("Closed: it's Forrday, the rest day. The embassy opens again tomorrow: %s") % VrakiDate.text(today + 1), 8, Color("feae34")))
 		return
+	var flagged := ForwayDebt.in_default(_save)
+	var say := tr("Your badge is flagged.") if flagged else tr("What can Forway do for you?")
+	var line := _label(say, 8, Color("e43b44") if flagged else Color("d7e6ec"))
+	line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_home.add_child(line)
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 4)
+	grid.add_theme_constant_override("v_separation", 4)
+	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_home.add_child(grid)
+	# Forway called the debt in (issue #327): this window only takes payments.
+	var kinds := [LOAN] if flagged else [LOAN, STORE, BOUNTIES, JUNK]
+	for kind in kinds:
+		grid.add_child(_tile(kind))
+	if _panel != null and is_instance_valid(_panel):
+		_panel.refill()
 
-	# The loan.
-	_box.add_child(_label(tr("Forway loan"), 9, Color("8fd3ff")))
+
+## A tile: its icon and word, a badge when something waits, and a hold that
+## explains it.
+func _tile(kind: String) -> Button:
+	var words := {LOAN: tr("Loan"), STORE: tr("Store"), BOUNTIES: tr("Bounties"), JUNK: tr("Junk")}
+	var tile := UiParts.icon_tile(HudIcons.icon("embassy_" + kind), str(words[kind]), title(kind), _open.bind(kind))
+	tile.custom_minimum_size.y = 40
+	var badge := _badge_for(kind)
+	if not badge.is_empty():
+		var tag := Label.new()
+		tag.text = str(badge.text)
+		tag.add_theme_font_size_override("font_size", 7)
+		tag.add_theme_color_override("font_color", Color("181425"))
+		tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		tag.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		tag.custom_minimum_size = Vector2(10, 0)
+		var style := StyleBoxFlat.new()
+		style.bg_color = badge.color
+		style.set_corner_radius_all(5)
+		style.content_margin_left = 2
+		style.content_margin_right = 2
+		tag.add_theme_stylebox_override("normal", style)
+		tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		tile.add_child(tag)
+		# In the tile's top corner on the reading end (left in Arabic).
+		var place := func() -> void:
+			if is_instance_valid(tag) and is_instance_valid(tile):
+				tag.size = tag.get_combined_minimum_size()
+				var x := 2.0 if tile.is_layout_rtl() else tile.size.x - tag.size.x - 2.0
+				tag.position = Vector2(x, 2.0)
+		tile.resized.connect(place)
+		place.call_deferred()
+	Explain.attach(tile, title(kind), about(kind), HudIcons.icon("embassy_" + kind))
+	return tile
+
+
+## What waits behind a tile: {"text", "color"}, or {} for nothing.
+func _badge_for(kind: String) -> Dictionary:
+	match kind:
+		LOAN:
+			var state := ForwayDebt.state(_save)
+			if ForwayDebt.in_default(_save) or state == ForwayDebt.WARNED:
+				return {"text": "!", "color": Color("e43b44")}
+			if Loans.forway_owed(_save) > 0:
+				return {"text": "!", "color": Color("ffd166")}
+		STORE:
+			if not _broken.is_empty():
+				return {"text": "!", "color": Color("e43b44")}
+			if Bank.ready_at(_save, _place) > 0 or Bank.repaid(_save) > 0:
+				return {"text": "!", "color": Color("63c74d")}
+		BOUNTIES:
+			var ready := 0
+			for bounty in Loans.bounties(_save, _place):
+				if not bool(bounty.done) and _has(str(bounty.fish)):
+					ready += 1
+			if ready > 0:
+				return {"text": str(ready), "color": Color("63c74d")}
+		JUNK:
+			var n := mini(Junk.pieces(_bag).size(), Junk.cleanup_left(_save, _place))
+			if n > 0:
+				return {"text": str(n), "color": Color("63c74d")}
+	return {}
+
+
+## A tile's name, as its pop-up's title.
+static func title(kind: String) -> String:
+	match kind:
+		LOAN:
+			return TranslationServer.translate("Forway loan")
+		STORE:
+			return TranslationServer.translate("Store balls with Forway")
+		BOUNTIES:
+			return TranslationServer.translate("Today's Hash bounties")
+	return TranslationServer.translate("Clean up the waters")
+
+
+## What a tile is for, when held.
+static func about(kind: String) -> String:
+	match kind:
+		LOAN:
+			return TranslationServer.translate("Borrow balls from Forway, or pay back what you owe.")
+		STORE:
+			return TranslationServer.translate("Keep balls safe with Forway, where bandits can't take them.")
+		BOUNTIES:
+			return TranslationServer.translate("Forway pays for the Hash fish on today's list.")
+	return TranslationServer.translate("Forway pays for junk you bring in from the water.")
+
+
+func _open(kind: String) -> void:
+	Sound.play("tick")
+	_panel = OverlayPanel.open(EmbassyPanel.new(self, kind), self) as EmbassyPanel
+
+
+## After a deal: the purse, the tiles' badges and the open pop-up.
+func _refresh() -> void:
+	_build()
+
+
+## Fills `into` with a service (the pop-up's box): its rule in a line or
+## two, where it stands, and its buttons.
+func fill(kind: String, into: VBoxContainer) -> void:
+	_box = into
+	match kind:
+		LOAN:
+			_loan()
+		STORE:
+			_banking()
+		BOUNTIES:
+			_bounties()
+		JUNK:
+			_junk()
+
+
+func _loan() -> void:
 	var rate := roundi(Loans.forway_rate(_save) * 100.0)
 	var share := roundi(Loans.garnish_share(_save) * 100.0)   # data/loans.json
 	var owed := Loans.forway_owed(_save)
@@ -131,10 +278,8 @@ func _build() -> void:
 				row.add_child(b)
 			_box.add_child(row)
 
-	_banking()
 
-	# The bounties.
-	_box.add_child(_label(tr("Today's Hash bounties"), 9, Color("b55088")))
+func _bounties() -> void:
 	var board := Loans.bounties(_save, _place)
 	for bounty in board:
 		var fish := FishCatalog.entry(str(bounty.fish))
@@ -174,9 +319,10 @@ func _build() -> void:
 		_box.add_child(panel)
 	_box.add_child(_label(tr("New bounties every day, and every embassy posts its own."), 7, Color("5a6988")))
 
+
+func _junk() -> void:
 	# Cleaning up the waters (issue #349; Deovandski: "junk bounties (an
 	# embassy or market pays for cleaning up junk)").
-	_box.add_child(_label(tr("Clean up the waters"), 9, Color("63c74d")))
 	var left := Junk.cleanup_left(_save, _place)
 	var each := int(Junk.cleanup().get("pearls", 2))
 	var line := Money.text(tr("Forway pays %s for each piece of junk you bring in.") + " " + (tr_n("%d more today.", "%d more today.", left) % left), [each], 7, Color("c0cbdc"))
@@ -195,12 +341,11 @@ func _hand_in_junk() -> void:
 	_save.play.backpack = _bag.to_dict()
 	get_node("/root/SaveManager").save_local()
 	Sound.play("coin")
-	_build()
+	_refresh()
 
 
 ## Storing balls with Forway, and the stranger's blood contracts (issue #270).
 func _banking() -> void:
-	_box.add_child(_label(tr("Store balls with Forway"), 9, Color("8fd3ff")))
 	_box.add_child(_label(tr("What you store grows %s a day, and bandits can't take it. Taking it out takes %d days while the embassy writes to Forway.") % [Bank.rate_text(), Bank.wait_days()], 7, Color("c0cbdc")))
 	var stored := Bank.stored(_save)
 	var have := Money.text(tr("Stored with Forway: %s"), [stored], 8, Color("ffd166"))
@@ -240,11 +385,10 @@ func _banking() -> void:
 	if back > 0:
 		_box.add_child(_label(tr("A stranger kept his blood contract: Forway holds what he paid back."), 7, Color("63c74d")))
 		_box.add_child(Money.button(tr("Collect it: %s"), [back], _collect_repaid))
-	for amount in Bank.take_broken(_save):
+	for amount in _broken:
 		var gone := Money.text(tr("The stranger who borrowed %s never came back."), [int(amount)], 7, Color("e43b44"))
 		gone.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		_box.add_child(gone)
-		get_node("/root/SaveManager").save_local()
 	for l in Bank.state(_save).lent:
 		var due := Money.text((tr("Lent %s to a stranger. Due back %s.") % ["%s", VrakiDate.text(int(l.due))]).replace("..", "."), [int(l.amount)], 7, Color("c0cbdc"))
 		due.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -260,28 +404,28 @@ func _store(amount: int) -> void:
 	if Bank.deposit(_save, amount) > 0:
 		get_node("/root/SaveManager").save_local()
 		Sound.play("coin")
-		_build()
+		_refresh()
 
 
 func _take_out(amount: int) -> void:
 	if Bank.withdraw(_save, amount, _place) > 0:
 		get_node("/root/SaveManager").save_local()
 		Sound.play("coin")
-		_build()
+		_refresh()
 
 
 func _collect() -> void:
 	if Bank.collect(_save, _place) > 0:
 		get_node("/root/SaveManager").save_local()
 		Sound.play("coins")
-		_build()
+		_refresh()
 
 
 func _collect_repaid() -> void:
 	if Bank.collect_repaid(_save) > 0:
 		get_node("/root/SaveManager").save_local()
 		Sound.play("coins")
-		_build()
+		_refresh()
 
 
 func _add_pay_buttons(owed: int) -> void:
@@ -303,21 +447,21 @@ func _borrow(amount: int) -> void:
 	if Loans.borrow_forway(_save, amount):
 		get_node("/root/SaveManager").save_local()
 		Sound.play("coins")
-		_build()
+		_refresh()
 
 
 func _borrow_to_pay() -> void:
 	if Loans.borrow_to_pay(_save) > 0:
 		get_node("/root/SaveManager").save_local()
 		Sound.play("coins")
-		_build()
+		_refresh()
 
 
 func _pay(amount: int) -> void:
 	if Loans.pay_forway(_save, amount) > 0:
 		get_node("/root/SaveManager").save_local()
 		Sound.play("coin")
-		_build()
+		_refresh()
 
 
 func _claim(bounty: Dictionary) -> void:
@@ -327,7 +471,7 @@ func _claim(bounty: Dictionary) -> void:
 	_save.play.backpack = _bag.to_dict()
 	get_node("/root/SaveManager").save_local()
 	Sound.play("fanfare")
-	_build()
+	_refresh()
 
 
 ## A short word on the right of a bounty (no wrapping).

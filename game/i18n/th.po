@@ -877,6 +877,9 @@ msgstr "ป๊อก!"
 msgid "Borrow %s"
 msgstr "กู้ %s"
 
+msgid "Borrow balls from Forway, or pay back what you owe."
+msgstr "ยืมลูกบอลจากฟอร์เวย์ หรือใช้หนี้ที่ค้างอยู่"
+
 msgid "Borrow money fast. Pay it back on time, or the sharks get dangerous."
 msgstr "ยืมเงินได้เร็ว ใช้คืนให้ตรงเวลา ไม่อย่างนั้นเจ้าหนี้จะอันตราย"
 
@@ -897,6 +900,9 @@ msgstr "โรงแรมโบธทัสก์ส"
 #. data/fish.json: botoruka.name
 msgid "Botoruka"
 msgstr "โบโทรูกา"
+
+msgid "Bounties"
+msgstr "ค่าหัว"
 
 #. data/achievements.json: bounty_paid.name
 msgid "Bounty Paid"
@@ -2085,6 +2091,12 @@ msgstr "เงินกู้ฟอร์เวย์"
 msgid "Forway pays %s for each piece of junk you bring in."
 msgstr "ฟอร์เวย์จ่าย %s ต่อขยะหนึ่งชิ้นที่คุณนำมา"
 
+msgid "Forway pays for junk you bring in from the water."
+msgstr "ฟอร์เวย์จ่ายเงินให้ขยะที่เก็บขึ้นมาจากน้ำ"
+
+msgid "Forway pays for the Hash fish on today's list."
+msgstr "ฟอร์เวย์จ่ายเงินให้ปลาแฮชในรายชื่อวันนี้"
+
 #, c-format
 msgid "Forway takes %d%% of every sale until the loan is paid"
 msgstr "ฟอร์เวย์หัก %d%% จากทุกการขายจนกว่าจะใช้หนี้หมด"
@@ -2987,6 +2999,9 @@ msgstr "บันทึกการตกปลา"
 msgid "JSON save"
 msgstr "เซฟ JSON"
 
+msgid "Junk"
+msgstr "ขยะ"
+
 #, c-format
 msgid "Junk: %s"
 msgstr "ขยะ: %s"
@@ -3011,6 +3026,9 @@ msgstr "กาซาโบดี"
 
 msgid "Keep"
 msgstr "เก็บไว้"
+
+msgid "Keep balls safe with Forway, where bandits can't take them."
+msgstr "ฝากลูกบอลไว้กับฟอร์เวย์ โจรจะเอาไปไม่ได้"
 
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Keep going"
@@ -3201,6 +3219,9 @@ msgstr "โหลดแล้ว: %s กดย้อนกลับ แล้ว
 
 msgid "Loading one replaces your game; your own save is kept for Restore. Hold one to see what it is."
 msgstr "การโหลดจะแทนที่เกมของคุณ เซฟของคุณเองจะถูกเก็บไว้สำหรับกู้คืน กดค้างเพื่อดูว่าเป็นเซฟแบบไหน"
+
+msgid "Loan"
+msgstr "เงินกู้"
 
 msgid "Loan shark"
 msgstr "เจ้าหนี้นอกระบบ"
@@ -4425,10 +4446,6 @@ msgid "%s bite more here, as the World Lore tells it."
 msgstr "%s กินเบ็ดที่นี่บ่อยขึ้น ตามที่ World Lore เล่าไว้"
 
 #, c-format
-msgid "%s embassy. Forway lends, keeps your balls safe, and pays bounties on Hash fish to keep the waters safe for fishers and hunters."
-msgstr "สถานทูต%s ฟอร์เวย์ให้กู้เงิน เก็บลูกบอลของคุณไว้อย่างปลอดภัย และจ่ายค่าหัวปลาแฮชเพื่อให้น่านน้ำปลอดภัยสำหรับชาวประมงและนักล่า"
-
-#, c-format
 msgid "%s gave Sinoi more time."
 msgstr "%sให้เวลาซิโนยเพิ่ม"
 
@@ -5187,6 +5204,9 @@ msgstr "ที่นี่มีคนรับซื้อหิน"
 
 msgid "Stopped."
 msgstr "หยุดแล้ว"
+
+msgid "Store"
+msgstr "ฝาก"
 
 #, c-format
 msgid "Store %s"
@@ -6202,6 +6222,9 @@ msgstr "อิ่มท้อง"
 #. data/inns.json: aquamarine.buff.name
 msgid "Well rested"
 msgstr "พักผ่อนเต็มที่"
+
+msgid "What can Forway do for you?"
+msgstr "ฟอร์เวย์ช่วยอะไรได้บ้าง"
 
 msgid "What happened"
 msgstr "เกิดอะไรขึ้น"

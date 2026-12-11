@@ -877,6 +877,9 @@ msgstr "Cốp!"
 msgid "Borrow %s"
 msgstr "Vay %s"
 
+msgid "Borrow balls from Forway, or pay back what you owe."
+msgstr "Vay bi từ Forway, hoặc trả lại số còn nợ."
+
 msgid "Borrow money fast. Pay it back on time, or the sharks get dangerous."
 msgstr "Vay tiền nhanh. Trả đúng hạn, nếu không bọn cho vay sẽ trở nên nguy hiểm."
 
@@ -897,6 +900,9 @@ msgstr "Both Tusks Hotel"
 #. data/fish.json: botoruka.name
 msgid "Botoruka"
 msgstr "Botoruka"
+
+msgid "Bounties"
+msgstr "Tiền thưởng"
 
 #. data/achievements.json: bounty_paid.name
 msgid "Bounty Paid"
@@ -2085,6 +2091,12 @@ msgstr "Khoản vay Forway"
 msgid "Forway pays %s for each piece of junk you bring in."
 msgstr "Forway trả %s cho mỗi món rác bạn mang tới."
 
+msgid "Forway pays for junk you bring in from the water."
+msgstr "Forway trả tiền cho rác bạn vớt lên từ nước."
+
+msgid "Forway pays for the Hash fish on today's list."
+msgstr "Forway trả tiền cho cá Hash trong danh sách hôm nay."
+
 #, c-format
 msgid "Forway takes %d%% of every sale until the loan is paid"
 msgstr "Forway lấy %d%% mỗi lần bán cho đến khi trả hết nợ"
@@ -2987,6 +2999,9 @@ msgstr "Nhật ký"
 msgid "JSON save"
 msgstr "Bản lưu JSON"
 
+msgid "Junk"
+msgstr "Rác"
+
 #, c-format
 msgid "Junk: %s"
 msgstr "Rác: %s"
@@ -3011,6 +3026,9 @@ msgstr "Kasabodi"
 
 msgid "Keep"
 msgstr "Giữ"
+
+msgid "Keep balls safe with Forway, where bandits can't take them."
+msgstr "Gửi bi ở Forway, nơi bọn cướp không lấy được."
 
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Keep going"
@@ -3201,6 +3219,9 @@ msgstr "Đã tải: %s. Nhấn Quay lại, rồi Chơi."
 
 msgid "Loading one replaces your game; your own save is kept for Restore. Hold one to see what it is."
 msgstr "Tải một bản sẽ thay trò chơi của bạn; bản lưu của chính bạn được giữ lại để Khôi phục. Nhấn giữ một bản để xem đó là gì."
+
+msgid "Loan"
+msgstr "Khoản vay"
 
 msgid "Loan shark"
 msgstr "Kẻ cho vay nặng lãi"
@@ -4425,10 +4446,6 @@ msgid "%s bite more here, as the World Lore tells it."
 msgstr "%s cắn câu nhiều hơn ở đây, như World Lore kể."
 
 #, c-format
-msgid "%s embassy. Forway lends, keeps your balls safe, and pays bounties on Hash fish to keep the waters safe for fishers and hunters."
-msgstr "Đại sứ quán %s. Forway cho vay, giữ bi của bạn an toàn, và trả tiền thưởng cho cá Hash để giữ vùng nước an toàn cho người câu cá và thợ săn."
-
-#, c-format
 msgid "%s gave Sinoi more time."
 msgstr "%s cho Sinoi thêm thời gian."
 
@@ -5187,6 +5204,9 @@ msgstr "có người mua đá ở đây"
 
 msgid "Stopped."
 msgstr "Đã dừng."
+
+msgid "Store"
+msgstr "Gửi"
 
 #, c-format
 msgid "Store %s"
@@ -6202,6 +6222,9 @@ msgstr "No nê"
 #. data/inns.json: aquamarine.buff.name
 msgid "Well rested"
 msgstr "Nghỉ ngơi đầy đủ"
+
+msgid "What can Forway do for you?"
+msgstr "Forway có thể giúp gì cho bạn?"
 
 msgid "What happened"
 msgstr "Chuyện gì đã xảy ra"

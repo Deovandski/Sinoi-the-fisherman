@@ -877,6 +877,9 @@ msgstr "ゴツン！"
 msgid "Borrow %s"
 msgstr "%s 借りる"
 
+msgid "Borrow balls from Forway, or pay back what you owe."
+msgstr "フォーウェイからボールを借りる、または借りた分を返す。"
+
 msgid "Borrow money fast. Pay it back on time, or the sharks get dangerous."
 msgstr "すぐにお金を借りられる。期限までに返さないと、高利貸しが危険になる。"
 
@@ -897,6 +900,9 @@ msgstr "ボース・タスクス・ホテル"
 #. data/fish.json: botoruka.name
 msgid "Botoruka"
 msgstr "ボトルカ"
+
+msgid "Bounties"
+msgstr "懸賞"
 
 #. data/achievements.json: bounty_paid.name
 msgid "Bounty Paid"
@@ -2085,6 +2091,12 @@ msgstr "フォーウェイのローン"
 msgid "Forway pays %s for each piece of junk you bring in."
 msgstr "ゴミを一つ持ってくるごとに、フォーウェイが%s払う。"
 
+msgid "Forway pays for junk you bring in from the water."
+msgstr "フォーウェイは水から拾ってきたガラクタを買い取る。"
+
+msgid "Forway pays for the Hash fish on today's list."
+msgstr "フォーウェイは今日のリストにあるハッシュの魚に賞金を払う。"
+
 #, c-format
 msgid "Forway takes %d%% of every sale until the loan is paid"
 msgstr "借金を返すまで、売上の %d%% をフォーウェイが取る"
@@ -2987,6 +2999,9 @@ msgstr "日誌"
 msgid "JSON save"
 msgstr "JSON セーブ"
 
+msgid "Junk"
+msgstr "ガラクタ"
+
 #, c-format
 msgid "Junk: %s"
 msgstr "ゴミ：%s"
@@ -3011,6 +3026,9 @@ msgstr "カサボディ"
 
 msgid "Keep"
 msgstr "残す"
+
+msgid "Keep balls safe with Forway, where bandits can't take them."
+msgstr "フォーウェイにボールを預ければ、盗賊に取られない。"
 
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Keep going"
@@ -3201,6 +3219,9 @@ msgstr "読み込んだ：%s。戻るを押してからプレイ。"
 
 msgid "Loading one replaces your game; your own save is kept for Restore. Hold one to see what it is."
 msgstr "読み込むと今のゲームが置き換わる。自分のセーブは「元に戻す」用に残る。長押しで中身を確認。"
+
+msgid "Loan"
+msgstr "ローン"
 
 msgid "Loan shark"
 msgstr "高利貸し"
@@ -4425,10 +4446,6 @@ msgid "%s bite more here, as the World Lore tells it."
 msgstr "ここでは%sがよく食いつく。ワールドロアにそうある。"
 
 #, c-format
-msgid "%s embassy. Forway lends, keeps your balls safe, and pays bounties on Hash fish to keep the waters safe for fishers and hunters."
-msgstr "%s大使館。フォーウェイはお金を貸し、きみのボールを預かり、ハッシュの魚に懸賞を出して、漁師と狩人のために水辺の安全を守っている。"
-
-#, c-format
 msgid "%s gave Sinoi more time."
 msgstr "%sがシノイに猶予をくれた。"
 
@@ -5187,6 +5204,9 @@ msgstr "ここに石買いがいる"
 
 msgid "Stopped."
 msgstr "停止しました。"
+
+msgid "Store"
+msgstr "預ける"
 
 #, c-format
 msgid "Store %s"
@@ -6202,6 +6222,9 @@ msgstr "満腹"
 #. data/inns.json: aquamarine.buff.name
 msgid "Well rested"
 msgstr "ぐっすり休めた"
+
+msgid "What can Forway do for you?"
+msgstr "フォーウェイに何のご用ですか？"
 
 msgid "What happened"
 msgstr "何が起きたか"

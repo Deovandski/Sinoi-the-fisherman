@@ -877,6 +877,9 @@ msgstr "쿵!"
 msgid "Borrow %s"
 msgstr "%s 빌리기"
 
+msgid "Borrow balls from Forway, or pay back what you owe."
+msgstr "포웨이에서 공을 빌리거나, 빚을 갚아요."
+
 msgid "Borrow money fast. Pay it back on time, or the sharks get dangerous."
 msgstr "돈을 빨리 빌려요. 제때 갚지 않으면 사채업자들이 위험해져요."
 
@@ -897,6 +900,9 @@ msgstr "보스 터스크스 호텔"
 #. data/fish.json: botoruka.name
 msgid "Botoruka"
 msgstr "보토루카"
+
+msgid "Bounties"
+msgstr "현상금"
 
 #. data/achievements.json: bounty_paid.name
 msgid "Bounty Paid"
@@ -2085,6 +2091,12 @@ msgstr "포웨이 대출"
 msgid "Forway pays %s for each piece of junk you bring in."
 msgstr "쓰레기 하나를 가져올 때마다 포웨이가 %s를 줘요."
 
+msgid "Forway pays for junk you bring in from the water."
+msgstr "포웨이는 물에서 건져 온 잡동사니에 돈을 줘요."
+
+msgid "Forway pays for the Hash fish on today's list."
+msgstr "포웨이는 오늘 목록에 있는 해시 물고기에 돈을 줘요."
+
 #, c-format
 msgid "Forway takes %d%% of every sale until the loan is paid"
 msgstr "대출을 다 갚을 때까지 포웨이가 판매액의 %d%%를 가져가요"
@@ -2987,6 +2999,9 @@ msgstr "일지"
 msgid "JSON save"
 msgstr "JSON 세이브"
 
+msgid "Junk"
+msgstr "잡동사니"
+
 #, c-format
 msgid "Junk: %s"
 msgstr "쓰레기: %s"
@@ -3011,6 +3026,9 @@ msgstr "카사보디"
 
 msgid "Keep"
 msgstr "남기기"
+
+msgid "Keep balls safe with Forway, where bandits can't take them."
+msgstr "포웨이에 공을 맡기면 도적이 가져갈 수 없어요."
 
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Keep going"
@@ -3201,6 +3219,9 @@ msgstr "불러옴: %s. 뒤로를 누른 다음 플레이하세요."
 
 msgid "Loading one replaces your game; your own save is kept for Restore. Hold one to see what it is."
 msgstr "불러오면 지금 게임이 바뀌어요. 내 저장은 '복원'용으로 남겨 둬요. 길게 누르면 내용을 볼 수 있어요."
+
+msgid "Loan"
+msgstr "대출"
 
 msgid "Loan shark"
 msgstr "사채업자"
@@ -4425,10 +4446,6 @@ msgid "%s bite more here, as the World Lore tells it."
 msgstr "여기서는 %s(이)가 더 잘 문다. 월드 로어에 그렇게 나온다."
 
 #, c-format
-msgid "%s embassy. Forway lends, keeps your balls safe, and pays bounties on Hash fish to keep the waters safe for fishers and hunters."
-msgstr "%s 대사관. 포웨이는 돈을 빌려주고, 네 공을 안전하게 맡아 주고, 해시 물고기에 현상금을 걸어 어부와 사냥꾼을 위해 물가를 안전하게 지켜요."
-
-#, c-format
 msgid "%s gave Sinoi more time."
 msgstr "%s가 시노이에게 시간을 더 줬어요."
 
@@ -5187,6 +5204,9 @@ msgstr "여기 돌 장수가 있어요"
 
 msgid "Stopped."
 msgstr "멈췄어요."
+
+msgid "Store"
+msgstr "맡기기"
 
 #, c-format
 msgid "Store %s"
@@ -6202,6 +6222,9 @@ msgstr "배부름"
 #. data/inns.json: aquamarine.buff.name
 msgid "Well rested"
 msgstr "푹 쉼"
+
+msgid "What can Forway do for you?"
+msgstr "포웨이가 무엇을 도와드릴까요?"
 
 msgid "What happened"
 msgstr "무슨 일이 있었나요"

@@ -881,6 +881,9 @@ msgstr "¡Bonk!"
 msgid "Borrow %s"
 msgstr "Pedir %s"
 
+msgid "Borrow balls from Forway, or pay back what you owe."
+msgstr "Pide bolas prestadas a Forway o paga lo que debes."
+
 msgid "Borrow money fast. Pay it back on time, or the sharks get dangerous."
 msgstr "Pide dinero rápido. Devuélvelo a tiempo o los prestamistas se vuelven peligrosos."
 
@@ -901,6 +904,9 @@ msgstr "Both Tusks Hotel"
 #. data/fish.json: botoruka.name
 msgid "Botoruka"
 msgstr "Botoruka"
+
+msgid "Bounties"
+msgstr "Recompensas"
 
 #. data/achievements.json: bounty_paid.name
 msgid "Bounty Paid"
@@ -2117,6 +2123,12 @@ msgstr "Préstamo de Forway"
 msgid "Forway pays %s for each piece of junk you bring in."
 msgstr "Forway paga %s por cada trasto que traigas."
 
+msgid "Forway pays for junk you bring in from the water."
+msgstr "Forway paga por la basura que saques del agua."
+
+msgid "Forway pays for the Hash fish on today's list."
+msgstr "Forway paga por los peces Hash de la lista de hoy."
+
 #, c-format
 msgid "Forway takes %d%% of every sale until the loan is paid"
 msgstr "Forway se queda el %d%% de cada venta hasta pagar el préstamo"
@@ -3027,6 +3039,9 @@ msgstr "Diario"
 msgid "JSON save"
 msgstr "Partida en JSON"
 
+msgid "Junk"
+msgstr "Basura"
+
 #, c-format
 msgid "Junk: %s"
 msgstr "Trasto: %s"
@@ -3051,6 +3066,9 @@ msgstr "Kasabodi"
 
 msgid "Keep"
 msgstr "Guardar"
+
+msgid "Keep balls safe with Forway, where bandits can't take them."
+msgstr "Guarda bolas en Forway, donde los bandidos no pueden llevárselas."
 
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Keep going"
@@ -3241,6 +3259,9 @@ msgstr "Cargada: %s. Pulsa Atrás y luego Jugar."
 
 msgid "Loading one replaces your game; your own save is kept for Restore. Hold one to see what it is."
 msgstr "Cargar una sustituye tu partida; tu propia partida se guarda para Restaurar. Mantén pulsada una para ver qué es."
+
+msgid "Loan"
+msgstr "Préstamo"
 
 msgid "Loan shark"
 msgstr "Usurero"
@@ -4470,10 +4491,6 @@ msgid "%s bite more here, as the World Lore tells it."
 msgstr "%s pican más aquí, según cuenta la World Lore."
 
 #, c-format
-msgid "%s embassy. Forway lends, keeps your balls safe, and pays bounties on Hash fish to keep the waters safe for fishers and hunters."
-msgstr "Embajada de %s. Forway presta dinero, guarda tus bolas a salvo y paga recompensas por peces Hash para que las aguas sigan siendo seguras para pescadores y cazadores."
-
-#, c-format
 msgid "%s gave Sinoi more time."
 msgstr "%s le dio más plazo a Sinoi."
 
@@ -5238,6 +5255,9 @@ msgstr "compradores de piedras aquí"
 
 msgid "Stopped."
 msgstr "Parado."
+
+msgid "Store"
+msgstr "Guardar"
 
 #, c-format
 msgid "Store %s"
@@ -6255,6 +6275,9 @@ msgstr "Bien comido"
 #. data/inns.json: aquamarine.buff.name
 msgid "Well rested"
 msgstr "Bien descansado"
+
+msgid "What can Forway do for you?"
+msgstr "¿Qué puede hacer Forway por ti?"
 
 msgid "What happened"
 msgstr "Qué ha pasado"
