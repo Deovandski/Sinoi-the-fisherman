@@ -26,7 +26,7 @@ Most phones sold now are 19.5:9 or taller, so the usual scene is about **180 x 1
 
 **The layout rule (proposed):**
 
-- Backgrounds stay **180 x 400 in layers**, as the brief says. Each has a **stand line** (y 150), where Sinoi's feet or his boat's waterline go, and a **horizon** (y 108, 42 px above it).
+- Backgrounds are **400 tall in layers**, as the brief says, and **320 wide** since #521: the phone shows the middle 180, and a wider screen shows more (the Steam Deck's landscape view, #518; tablets, which used to repeat a 180 layer side by side). The game works the phone's part out from each layer's width, so a 180-wide layer still lines up. Each has a **stand line** (y 150), where Sinoi's feet or his boat's waterline go, and a **horizon** (y 108, 42 px above it).
 - The game puts the stand line **7 px above the meter**, so Sinoi and the water's edge are always just above the box. A short phone crops the top of the sky; a tall phone shows more of it. Above the art, code fills in the sky's top colour.
 - So **everything that matters sits within about 80 px above the stand line**: the horizon, the far land, landmarks. Sinoi's 48 x 48 frame needs 56 of those. Higher up is sky, clouds, the sun: nice to have.
 - **The water carries on behind the fight box** (it's opaque, so the water shows around it). The line goes from the rod tip down into the box: the fish is in there.
@@ -115,7 +115,7 @@ From the [world map](https://github.com/Deovandski/HusbandOutWorld/blob/main/Leg
 
 **What moves:** the water (a 4-frame loop per spot), clouds and fog (one layer, drifted by code), the boat (bob), Sinoi, the bobber. Proposed next: smoke from the towers, a Winga crossing the sky now and then, drying fish swinging, reeds swaying, the waterfall's spray.
 
-**Layers** per spot, all 180 x 400: `sky`, `clouds` (drifts), `far`, `water` (4-frame sheet), `near` (dock, bank), `fg` (posts, reeds in front of Sinoi), plus `bg_<spot>.json` with the stand line, horizon and Sinoi's x. Spots live in [`game/data/spots.json`](../../game/data/spots.json) with their vantage and, for the test screens, which fish regions show there (fish live where the World Lore says, by water: [#484](https://github.com/Deovandski/Sinoi-the-fisherman/issues/484)).
+**Layers** per spot, all 320 x 400 with the phone's 180 in the middle (#521; [the whole width of each mock spot](../art/mock/spot_sanbi_docks_wide.png)): `sky`, `clouds` (drifts), `far`, `water` (4-frame sheet), `near` (dock, bank), `fg` (posts, reeds in front of Sinoi), plus `bg_<spot>.json` with the stand line, horizon and Sinoi's x. Spots live in [`game/data/spots.json`](../../game/data/spots.json) with their vantage and, for the test screens, which fish regions show there (fish live where the World Lore says, by water: [#484](https://github.com/Deovandski/Sinoi-the-fisherman/issues/484)).
 
 ## The fish
 
@@ -141,7 +141,7 @@ Everything is in `game/assets/placeholder/`, drawn at 1x by `python3 tools/mock_
 | `characters/` | `sinoi.png` + `.json`, `sinoi_rod.png` + `.json` | One row per tag, 48 x 48 frames, Aseprite JSON (Array) with frame timings, `frameTags`, the slices `rod_tip` and `hold`, and the feet anchor |
 | `fx/` | `bobber` (tags `bob`, `dip`), `splash` | 8 x 8 and 16 x 16 sheets |
 | `boats/` | `boat_<name>_back.png`, `boat_<name>_front.png`, `boat_<name>.json` | Back and front layers, the stand point |
-| `spots/<spot>/` | `bg_<spot>_<layer>.png`, `bg_<spot>_water.png` + `.json`, `bg_<spot>.json` | 180 x 400 layers, a 4-frame water loop, stand line and horizon |
+| `spots/<spot>/` | `bg_<spot>_<layer>.png`, `bg_<spot>_water.png` + `.json`, `bg_<spot>.json` | 320 x 400 layers (the phone's 180 in the middle), a 4-frame water loop, stand line and horizon |
 | `fish/` | `fish_<id>_big32.png`, `_icon16.png`, `_marker12.png` | Per fish, three sizes |
 
 **To replace one:** keep the file name, canvas size, tags, the anchor and the slices (move `rod_tip` and `hold` with the art in each frame), and export from Aseprite as the brief says. Put the final art in the matching folder outside `placeholder/` (for fish, the game already looks in `assets/fish/` first); the game reads the JSON, so timings and new frames need no code.

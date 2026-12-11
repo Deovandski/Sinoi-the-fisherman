@@ -12,6 +12,7 @@ func _initialize() -> void:
 	await process_frame
 	_test_sheets()
 	_test_spots()
+	_test_wide_layers()
 	await _test_reactions()
 	await _test_catch_dialog()
 	await _test_mumbles()
@@ -44,14 +45,25 @@ func _test_sheets() -> void:
 		_check(big != null and big.get_size() == Vector2(32, 32) and icon.get_size() == Vector2(16, 16) and marker.get_size() == Vector2(12, 12), "%s has art at 32, 16 and 12 px" % id)
 
 
+## A wide layer (#521) puts its middle 180 on the phone's column: on a
+## phone it starts 70 to the left, on a 320 screen it fills it exactly, and
+## an old 180-wide layer still lines up.
+func _test_wide_layers() -> void:
+	_check(FishingScene._layer_left(0.0, 320.0) == -70.0, "a phone shows a 320 layer's middle 180")
+	_check(FishingScene._layer_left(70.0, 320.0) == 0.0, "a 320-wide screen shows all of it")
+	_check(FishingScene._layer_left(10.0, 180.0) == 10.0, "a 180-wide layer still sits on the column")
+
+
 func _test_spots() -> void:
 	var ids := []
 	for s in SpotCatalog.spots():
 		ids.append(s.id)
 		var water := Sheet.open(str(s.art) + "_water")
-		_check(water != null and water.size == Vector2(180, 400) and water.frames.size() >= 4, "%s: a 180 x 400 water loop" % s.id)
+		_check(water != null and water.size == Vector2(320, 400) and water.frames.size() >= 4, "%s: a 320 x 400 water loop (#521)" % s.id)
 		for layer in ["sky", "far"]:
 			_check(ResourceLoader.exists("%s_%s.png" % [s.art, layer]), "%s: has its %s layer" % [s.id, layer])
+			var tex: Texture2D = load("%s_%s.png" % [s.art, layer]) if ResourceLoader.exists("%s_%s.png" % [s.art, layer]) else null
+			_check(tex != null and tex.get_size() == Vector2(320, 400), "%s: its %s layer is 320 x 400 (#521)" % [s.id, layer])
 		var boat := SpotCatalog.boat(str(s.boat))
 		_check(not boat.is_empty(), "%s: Sinoi fishes from a known boat (%s)" % [s.id, s.boat])
 	_check(ids.size() >= 4, "at least four spots")
