@@ -56,13 +56,13 @@ func _row(a: Dictionary) -> PanelContainer:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 4)
 	card.add_child(row)
-	row.add_child(_medal(done))
+	# A hidden one (issue #513) keeps its secret until it's unlocked.
+	var hidden := bool(a.get("hidden", false)) and not done
+	row.add_child(_medal(a, "unlocked" if done else ("hidden" if hidden else "locked")))
 	var col := VBoxContainer.new()
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	col.add_theme_constant_override("separation", 0)
 	row.add_child(col)
-	# A hidden one (issue #513) keeps its secret until it's unlocked.
-	var hidden := bool(a.get("hidden", false)) and not done
 	col.add_child(_label(tr("Hidden achievement") if hidden else tr(str(a.get("name", id))), 9, Color("f3e3b3") if done else Color("c0cbdc")))
 	col.add_child(_label(tr("Keep playing to find out.") if hidden else tr(str(a.get("about", ""))), 7, Color("d7e6ec") if done else Color("8b9bb4")))
 	if done:
@@ -87,17 +87,15 @@ func _row(a: Dictionary) -> PanelContainer:
 
 
 ## A small medal: gold when unlocked, a grey ring when not.
-func _medal(done: bool) -> Control:
-	var c := Control.new()
-	c.custom_minimum_size = Vector2(12, 12)
-	c.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	c.draw.connect(func():
-		if done:
-			c.draw_circle(Vector2(6, 6), 5.0, Color("feae34"))
-			c.draw_circle(Vector2(6, 6), 3.0, Color("f3e3b3"))
-		else:
-			c.draw_arc(Vector2(6, 6), 4.5, 0.0, TAU, 16, Color("5a6988"), 1.0))
-	return c
+## The achievement's medal (issue #517), grey until it's earned.
+func _medal(a: Dictionary, state: String) -> TextureRect:
+	var t := TextureRect.new()
+	t.texture = AchievementMedals.texture(a, state)
+	t.custom_minimum_size = Vector2(AchievementMedals.SIZE, AchievementMedals.SIZE)
+	t.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	t.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	t.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	return t
 
 
 func _label(text: String, size: int, color: Color) -> Label:

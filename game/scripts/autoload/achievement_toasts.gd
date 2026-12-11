@@ -8,6 +8,7 @@ const SHOW_TIME := 2.6
 
 var _panel: PanelContainer
 var _name: Label
+var _medal: TextureRect
 var _left := 0.0
 
 
@@ -25,10 +26,22 @@ func _ready() -> void:
 	_panel.offset_top = 18
 	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_panel.visible = false
+	# The achievement's medal (issue #517) beside its name.
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 4)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_panel.add_child(row)
+	_medal = TextureRect.new()
+	_medal.custom_minimum_size = Vector2(AchievementMedals.SIZE, AchievementMedals.SIZE)
+	_medal.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	_medal.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_medal.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(_medal)
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 0)
+	col.alignment = BoxContainer.ALIGNMENT_CENTER
 	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_panel.add_child(col)
+	row.add_child(col)
 	var head := Label.new()
 	head.text = tr("Achievement unlocked")
 	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -56,6 +69,7 @@ func _process(delta: float) -> void:
 	if save != null:
 		PlayGames.report(save.data, id)
 	_name.text = tr(str(Achievements.entry(id).get("name", id)))
+	_medal.texture = AchievementMedals.texture(Achievements.entry(id))
 	_panel.reset_size()
 	_panel.offset_left = -_panel.size.x / 2.0
 	_panel.offset_right = _panel.size.x / 2.0

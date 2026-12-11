@@ -223,10 +223,6 @@
   "en": "no \"update ready\" prompt",
   "t": "kein „Update bereit“-Hinweis"
  },
- "516b9485656b": {
-  "en": "The Android app has its own workflow: a debug APK for test phones on every change to the game, signed with a throwaway key made on the spot. No keystore, password or other secret is ever in the repository, and release builds are never made in CI.",
-  "t": "Die Android-App hat ihren eigenen Workflow: bei jeder Änderung am Spiel eine Debug-APK für Testhandys, signiert mit einem Wegwerfschlüssel, der vor Ort erzeugt wird. Kein Keystore, kein Passwort und kein anderes Geheimnis liegt jemals im Repository, und Release-Builds werden nie in der CI gebaut."
- },
  "524cc297fb47": {
   "en": "Download Godot",
   "t": "Godot herunterladen"
@@ -706,6 +702,10 @@
  "db8567d82cd9": {
   "en": "ScreenFitter",
   "t": "ScreenFitter"
+ },
+ "dc45a588b273": {
+  "en": "The Android app has its own workflow: a debug APK for test phones on every change to the game, signed with a throwaway key made on the spot. No keystore, password or other secret is ever in the repository, and release builds are never made in CI. The same workflow draws the achievements' medals for Google Play and Game Center, with Play's import file in every language, and keeps them next to the APK (issue #517).",
+  "t": "Die Android-App hat ihren eigenen Workflow: bei jeder Änderung am Spiel eine Debug-APK für Testhandys, signiert mit einem Wegwerfschlüssel, der vor Ort erzeugt wird. Kein Keystore, kein Passwort und kein anderes Geheimnis liegt jemals im Repository, und Release-Builds werden nie in der CI gebaut. Derselbe Workflow zeichnet die Medaillen der Erfolgsziele für Google Play und Game Center, dazu die Importdatei für Play in allen Sprachen, und legt sie neben die APK (issue #517)."
  },
  "dc794a3ae45d": {
   "en": "Where a fish comes from",

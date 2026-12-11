@@ -57,6 +57,17 @@ jobs:
       - name: Import project (also creates editor settings)
         run: ~/godot/godot --headless --path game --import
 
+      # The achievements' medals and Google Play's import zip (issue #517), drawn by the game's own code.
+      # Standard library only: nothing is downloaded for it.
+      - name: Achievements for the stores
+        run: python3 tools/achievement_store.py --godot ~/godot/godot --out build/store/achievements
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: achievements-for-the-stores
+          path: build/store/achievements
+          retention-days: 30
+
       - name: Point Godot at the Android SDK and JDK
         run: |
           settings=$(ls ~/.config/godot/editor_settings-*.tres | head -n1)

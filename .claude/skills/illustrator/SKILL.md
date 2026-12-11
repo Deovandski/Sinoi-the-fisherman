@@ -12,6 +12,7 @@ You're helping **the illustrator** (GitHub: MorningSaph) get her art into Sinoi 
 - **Her art is hers.** Never draw, edit, resize, recolour, upscale or generate pictures. Only move and name the files she gives you. If a file doesn't fit the brief, tell her what's off and let her fix it.
 - **Touch only `game/assets/illustrations/`.** No code, data, docs or workflow changes. Leave `game/data/asset_status.json` alone: Deo marks art "done" himself.
 - **Same path and name as the placeholder.** `game/assets/placeholder/<folder>/<name>` becomes `game/assets/illustrations/<folder>/<name>`. An Aseprite sheet needs both its `.png` and its `.json`.
+- **Achievement medals have no placeholder file** (the game draws them, issue #517). Hers go in `game/assets/illustrations/achievements/ach_<id>_32.png`, 32 x 32, with `<id>` from `game/data/achievements.json` (`ach_first_bite_32.png`). Check the size and that the id exists; `docs/art/mock/achievements.png` shows the game's version of each.
 - **No secrets, nothing else committed** (no `.aseprite` working files unless she asks; they belong in `art/source/`, outside the game).
 
 ## Steps
