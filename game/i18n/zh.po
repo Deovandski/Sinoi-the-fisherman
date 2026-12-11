@@ -170,6 +170,10 @@ msgid "A Month Out"
 msgstr "出门一个月"
 
 #, c-format
+msgid "A nap through the day: wake at Monnalow with %d energy, and fish tonight."
+msgstr "白天小睡一觉：在蒙纳洛醒来，精力 %d，今晚去钓鱼。"
+
+#, c-format
 msgid "A nari gel that gives Sinoi someone else's face for %d night: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
 msgid_plural "A nari gel that gives Sinoi someone else's face for %d nights: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
 msgstr[0] "一种纳里凝胶，让西诺伊换上别人的脸 %d 晚：逾期的天数不再累计。每用一次凝胶，高利贷就更生气，危险很高时他们照样能找到他。"
@@ -3778,13 +3782,12 @@ msgstr "报告问题"
 msgid "Reset save"
 msgstr "重置存档"
 
+msgid "Rest until dusk"
+msgstr "休息到黄昏"
+
 #, c-format
 msgid "Rest until dusk: %s"
 msgstr "休息到黄昏：%s"
-
-#, c-format
-msgid "Resting costs %s; you have %s."
-msgstr "休息要 %s；你有 %s。"
 
 msgid "Restore my save"
 msgstr "恢复我的存档"

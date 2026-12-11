@@ -170,6 +170,10 @@ msgid "A Month Out"
 msgstr "ออกเดินทางหนึ่งเดือน"
 
 #, c-format
+msgid "A nap through the day: wake at Monnalow with %d energy, and fish tonight."
+msgstr "งีบตลอดวัน: ตื่นตอนมอนนาโลว์พร้อมพลังงาน %d แล้วไปตกปลาคืนนี้"
+
+#, c-format
 msgid "A nari gel that gives Sinoi someone else's face for %d night: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
 msgid_plural "A nari gel that gives Sinoi someone else's face for %d nights: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
 msgstr[0] "เจลนาริที่ให้ซีนอยมีหน้าเป็นคนอื่น %d คืน: วันที่ค้างจะหยุดนับ ทุกครั้งที่ใช้เจลเจ้าหนี้จะโกรธขึ้น และเมื่ออันตรายสูงพวกมันก็หาเขาเจออยู่ดี"
@@ -3778,13 +3782,12 @@ msgstr "แจ้งปัญหา"
 msgid "Reset save"
 msgstr "รีเซ็ตเซฟ"
 
+msgid "Rest until dusk"
+msgstr "พักจนถึงพลบค่ำ"
+
 #, c-format
 msgid "Rest until dusk: %s"
 msgstr "พักจนถึงพลบค่ำ: %s"
-
-#, c-format
-msgid "Resting costs %s; you have %s."
-msgstr "การพักใช้ %s; คุณมี %s"
 
 msgid "Restore my save"
 msgstr "กู้คืนเซฟของฉัน"

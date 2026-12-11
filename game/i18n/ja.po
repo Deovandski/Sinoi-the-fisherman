@@ -170,6 +170,10 @@ msgid "A Month Out"
 msgstr "一か月の旅"
 
 #, c-format
+msgid "A nap through the day: wake at Monnalow with %d energy, and fish tonight."
+msgstr "昼のあいだ昼寝：モナロウに精力 %d で目覚め、今夜は釣りに出かける。"
+
+#, c-format
 msgid "A nari gel that gives Sinoi someone else's face for %d night: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
 msgid_plural "A nari gel that gives Sinoi someone else's face for %d nights: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
 msgstr[0] "シノイに %d 晩だけ別人の顔をくれるナリジェル：遅れた日数が数えられなくなる。ジェルを使うたびに高利貸しは怒り、危険が高いとそれでも見つけ出す。"
@@ -3778,13 +3782,12 @@ msgstr "問題を報告"
 msgid "Reset save"
 msgstr "セーブをリセット"
 
+msgid "Rest until dusk"
+msgstr "夕暮れまで休む"
+
 #, c-format
 msgid "Rest until dusk: %s"
 msgstr "夕暮れまで休む：%s"
-
-#, c-format
-msgid "Resting costs %s; you have %s."
-msgstr "休むには %s；所持は %s。"
 
 msgid "Restore my save"
 msgstr "自分のセーブに戻す"

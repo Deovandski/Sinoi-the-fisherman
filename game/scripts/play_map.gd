@@ -568,33 +568,43 @@ func _build_here(_place: Dictionary) -> void:
 
 
 ## When (issue #467; Deovandski picked the clock over the Day/Night switch,
-## 2026-12-10): the Time Keeper's watch and the half timehunk it is, then the
-## ways to move it on: by day, wait until dusk (free) or rest until dusk
-## (paid, his energy back); by night, wait until dawn (free; a new day he's
-## awake for). Sleeping is the place's Sleep.
+## 2026-12-10): one row (issue #482, his option A): the Time Keeper's watch,
+## the half timehunk it is, and on the right the free way to move it on: by
+## day wait until dusk, by night wait until dawn (a new day he's awake for).
+## Resting until dusk (paid, his energy back) and sleeping are the place's
+## Sleep.
 func _build_when() -> void:
 	var save: Dictionary = SaveManager.data
 	_box.add_child(_switch_label(tr("When")))
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 3)
+	# The clock and the button share a line while both fit; a long caption
+	# (German, Malay) moves the button under the clock, so the half timehunk's
+	# name never shrinks to make room.
+	var line := UiParts.flow_row(2)
+	var clock := HBoxContainer.new()
+	clock.add_theme_constant_override("separation", 2)
+	clock.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var watch := TimeKeeperWatch.new(7)
 	watch.minute = TimeKeeper.minute(save)
-	row.add_child(watch)
+	clock.add_child(watch)
 	var words := VBoxContainer.new()
 	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	words.add_theme_constant_override("separation", 0)
-	words.add_child(UiParts.line(tr(TimeKeeper.now_name(save)), 8, Color("ffd166")))
-	words.add_child(UiParts.line(tr("Nighttime") if TimeKeeper.is_night(save) else tr("Daytime"), 7, Color("d7e6ec")))
-	row.add_child(words)
-	_box.add_child(row)
+	var name_text := tr(TimeKeeper.now_name(save))
+	var part_text := tr("Nighttime") if TimeKeeper.is_night(save) else tr("Daytime")
+	words.add_child(UiParts.line(name_text, 8, Color("ffd166")))
+	words.add_child(UiParts.line(part_text, 7, Color("d7e6ec")))
+	# As wide as the half timehunk's name, so the row breaks instead of
+	# shrinking it (Daytime / Nighttime may shrink a size, as a Line does).
+	words.custom_minimum_size.x = ceilf(get_theme_default_font().get_string_size(name_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x)
+	clock.add_child(words)
+	line.add_child(clock)
 	Explain.attach(words, func() -> Dictionary: return Explainers.when())
-	var waits := UiParts.flow_row(3, true)
-	if TimeKeeper.is_night(save):
-		waits.add_child(UiParts.small_button(tr("Wait until dawn"), func(): _wait("dawn")))
-	else:
-		waits.add_child(UiParts.small_button(tr("Wait until dusk"), func(): _wait("dusk")))
-		waits.add_child(Money.button(tr("Rest until dusk: %s"), [TimeKeeper.rest_price()], _rest, 7))
-	_box.add_child(waits)
+	var night := TimeKeeper.is_night(save)
+	var wait := UiParts.small_button(tr("Wait until dawn") if night else tr("Wait until dusk"), func(): _wait("dawn" if night else "dusk"))
+	wait.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	wait.size_flags_horizontal = Control.SIZE_SHRINK_END | Control.SIZE_EXPAND
+	line.add_child(wait)
+	_box.add_child(line)
 
 
 ## Free: the clock goes on to dusk or dawn. A dawn is a new day (the loans
@@ -610,19 +620,6 @@ func _wait(when: String) -> void:
 	else:
 		_build_popup()
 		_place_popup.call_deferred()
-
-
-## Paid: he rests until dusk and his energy comes back.
-func _rest() -> void:
-	var why := TimeKeeper.rest_until_dusk(SaveManager.data)
-	if why == "poor":
-		_build_popup()
-		_box.add_child(Money.text(tr("Resting costs %s; you have %s."), [TimeKeeper.rest_price(), int(SaveManager.data.get("pearls", 0))], 7, Color("d7e6ec")))
-		_place_popup.call_deferred()
-		return
-	SaveManager.save_local()
-	Sound.play("coins")
-	get_tree().change_scene_to_file("res://scenes/play_map.tscn")
 
 
 ## Where switched: the zone row shows for Ocean, and the fee follows.

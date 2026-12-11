@@ -4,7 +4,9 @@ extends Control
 ## (free, full energy): InnScreen.go_to_bed() does that without this screen.
 ## Anywhere else this screen lists the inns, from the pearl inn to the
 ## sapphire inn (data/inns.json): price, the energy he wakes with, and the
-## buff for his next trips, plus sleeping outside for free.
+## buff for his next trips, plus sleeping outside for free. By day it also
+## offers resting until dusk (paid, his energy back; issue #482, moved here
+## from the map's When row), so at home by day it opens too.
 ##
 ##   InnScreen.go_to_bed(self)   # from the map, the market, a trip's end
 
@@ -15,10 +17,10 @@ var _box: VBoxContainer
 var _purse: Money
 
 
-## Home: sleep now. Elsewhere: open the inns.
+## Home by night: sleep now. By day, or elsewhere: open this screen.
 static func go_to_bed(from: Node) -> void:
 	var save: Dictionary = from.get_node("/root/SaveManager").data
-	if Inn.at_home(save):
+	if Inn.at_home(save) and TimeKeeper.is_night(save):
 		_sleep(from, save, Inn.HOME)
 	else:
 		from.get_tree().change_scene_to_file(SCENE)
@@ -83,6 +85,8 @@ func _build() -> void:
 		var row := NoticeChips.new(HudIcons.icon("face"))
 		row.chip(HudIcons.icon("buff"), {"tone": "gold"}, {"title": tr(buff), "text": tr("%s lasts until he sleeps again.") % tr(buff)})
 		_box.add_child(row)
+	if not TimeKeeper.is_night(_save):
+		_box.add_child(_rest_card(full))
 	for id in Inn.options(_save):
 		if id == Inn.HOME:
 			var home := Button.new()
@@ -127,6 +131,30 @@ func _inn_card(t: Dictionary, full: int, now: int) -> PanelContainer:
 	stay.disabled = not Inn.can_afford(_save, id)
 	col.add_child(stay)
 	return card
+
+
+## By day (issue #482): rest until dusk, paid, and wake with full energy
+## (TimeKeeper.rest_until_dusk). The day goes on; no new morning.
+func _rest_card(full: int) -> PanelContainer:
+	var card := _card(Color("ffd166"))
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 1)
+	card.add_child(col)
+	col.add_child(_label(tr("Rest until dusk"), 9, Color("f3e3b3")))
+	col.add_child(_label(tr("A nap through the day: wake at Monnalow with %d energy, and fish tonight.") % maxi(full, int(_save.play.get("energy", 0))), 7, Color("c0cbdc")))
+	var rest := Money.button(tr("Rest until dusk: %s"), [TimeKeeper.rest_price()], _rest, 8)
+	rest.disabled = int(_save.get("pearls", 0)) < TimeKeeper.rest_price()
+	col.add_child(rest)
+	return card
+
+
+func _rest() -> void:
+	if TimeKeeper.rest_until_dusk(_save) != "":
+		return
+	get_node("/root/SaveManager").save_local()
+	Sound.play("coins")
+	Market.after_trip = false
+	get_tree().change_scene_to_file("res://scenes/play_map.tscn")
 
 
 func _rough(full: int, now: int) -> PanelContainer:

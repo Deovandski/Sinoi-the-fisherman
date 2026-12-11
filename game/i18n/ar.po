@@ -170,6 +170,10 @@ msgid "A Month Out"
 msgstr "شهر في الخارج"
 
 #, c-format
+msgid "A nap through the day: wake at Monnalow with %d energy, and fish tonight."
+msgstr "قيلولة طوال النهار: يستيقظ عند مونالو بطاقة %d، ويصطاد الليلة."
+
+#, c-format
 msgid "A nari gel that gives Sinoi someone else's face for %d night: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
 msgid_plural "A nari gel that gives Sinoi someone else's face for %d nights: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
 msgstr[0] "هلام ناري يمنح سينوي وجه شخص آخر لمدة %d ليلة: تتوقف أيام التأخير عن العدّ. كل هلام يزيد غضب المرابين، وحين يكون الخطر عاليًا يجدونه على أي حال."
@@ -3998,13 +4002,12 @@ msgstr "الإبلاغ عن مشكلة"
 msgid "Reset save"
 msgstr "إعادة ضبط الحفظ"
 
+msgid "Rest until dusk"
+msgstr "استرح حتى الغسق"
+
 #, c-format
 msgid "Rest until dusk: %s"
 msgstr "استرح حتى الغسق: %s"
-
-#, c-format
-msgid "Resting costs %s; you have %s."
-msgstr "الراحة تكلّف %s؛ معك %s."
 
 msgid "Restore my save"
 msgstr "استعد حفظي"

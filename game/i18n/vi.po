@@ -170,6 +170,10 @@ msgid "A Month Out"
 msgstr "Một tháng xa nhà"
 
 #, c-format
+msgid "A nap through the day: wake at Monnalow with %d energy, and fish tonight."
+msgstr "Chợp mắt suốt ngày: thức dậy lúc Monnalow với %d năng lượng, rồi câu cá tối nay."
+
+#, c-format
 msgid "A nari gel that gives Sinoi someone else's face for %d night: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
 msgid_plural "A nari gel that gives Sinoi someone else's face for %d nights: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
 msgstr[0] "Một loại nari gel cho Sinoi khuôn mặt của người khác trong %d đêm: số ngày trễ hạn ngừng tính. Mỗi lần dùng gel làm bọn cho vay giận hơn, và khi nguy hiểm cao chúng vẫn tìm ra ông."
@@ -3778,13 +3782,12 @@ msgstr "Báo lỗi"
 msgid "Reset save"
 msgstr "Đặt lại bản lưu"
 
+msgid "Rest until dusk"
+msgstr "Nghỉ đến chạng vạng"
+
 #, c-format
 msgid "Rest until dusk: %s"
 msgstr "Nghỉ đến chạng vạng: %s"
-
-#, c-format
-msgid "Resting costs %s; you have %s."
-msgstr "Nghỉ tốn %s; bạn có %s."
 
 msgid "Restore my save"
 msgstr "Khôi phục bản lưu của tôi"

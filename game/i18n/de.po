@@ -170,6 +170,10 @@ msgid "A Month Out"
 msgstr "Ein Monat unterwegs"
 
 #, c-format
+msgid "A nap through the day: wake at Monnalow with %d energy, and fish tonight."
+msgstr "Ein Nickerchen über den Tag: Er wacht zu Monnalow mit %d Energie auf und angelt heute Nacht."
+
+#, c-format
 msgid "A nari gel that gives Sinoi someone else's face for %d night: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
 msgid_plural "A nari gel that gives Sinoi someone else's face for %d nights: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
 msgstr[0] "Ein Nari Gel, das Sinoi für %d Nacht ein fremdes Gesicht gibt: Die verspäteten Tage zählen nicht weiter. Jedes Gel macht die Haie wütender, und wenn die Gefahr hoch ist, finden sie ihn trotzdem."
@@ -3822,13 +3826,12 @@ msgstr "Problem melden"
 msgid "Reset save"
 msgstr "Spielstand zurücksetzen"
 
+msgid "Rest until dusk"
+msgstr "Bis zur Dämmerung ausruhen"
+
 #, c-format
 msgid "Rest until dusk: %s"
 msgstr "Bis zur Dämmerung ruhen: %s"
-
-#, c-format
-msgid "Resting costs %s; you have %s."
-msgstr "Ruhen kostet %s; du hast %s."
 
 msgid "Restore my save"
 msgstr "Meinen Spielstand wiederherstellen"
