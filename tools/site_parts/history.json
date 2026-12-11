@@ -159,13 +159,25 @@
       "id": "0.3",
       "title": "Version 0.3.x",
       "from": "3125ff7",
-      "to": null,
-      "summary": "Polish on the way to production: the map without printed names, a new home screen, and the website's History.",
+      "to": "a90b2e2",
+      "summary": "From polish to a full game: the road between towns, the Time Keeper's clock, Forway and the loan sharks, Hash and legend fish, the World Lore's fish and Deo's soundtrack.",
       "available": [
         "The world map without printed names, with the game's own name boxes on top",
         "The version at the top of the home screen, with a small update button",
         "A 30-second clock on every fight section",
-        "The website's History page, with every version's screenshots and numbers"
+        "The road between towns: walking, shared wagons, boats and escorts, campfires, road inns, road events and land games",
+        "The Time Keeper: the game's own clock, with sunset, sunrise and energy by the timehunk",
+        "Rods, reels, tackle and nets; young, adult and legend fish; Hash fish where the World Lore puts them",
+        "The World Lore's fish: Ptaina and 26 more to catch, each in its own waters",
+        "Ocean fishing by zone on a boat chart, and junk and treasure on the line",
+        "The market at one counter above the backpack, with a ? box that explains and compares",
+        "Forway: loans, storing balls, Hash bounties and a debt called in; four loan sharks, Itanema's story and an ending at 1025 A.G.",
+        "Sinoi's Steen habit, Fish sense and Danger sense",
+        "Every mini-game with one touch language, a CPU that plays it, and a clock it can be won in",
+        "Deo's soundtrack, picked by vibe as you go from screen to screen",
+        "The game and the website in 15 languages, with every text fitting a phone",
+        "The website's History page, with every version's screenshots and numbers",
+        "The website's Tech Specs and Field guide pages"
       ],
       "screens": [
         {
@@ -201,28 +213,101 @@
       ],
       "stats": {
         "start": "2026-12-04",
-        "end": "2026-12-06",
-        "commit": "0f81ab6",
-        "days": 3,
-        "commits": 91,
-        "commits_total": 377,
-        "pull_requests": 40,
-        "lines_gdscript": 30990,
-        "lines_python": 6609,
-        "lines_web": 4115,
-        "tests": 31,
-        "fish": 12,
-        "modes": 28,
+        "end": "2026-12-11",
+        "commit": "a90b2e2",
+        "days": 8,
+        "commits": 324,
+        "commits_total": 610,
+        "pull_requests": 138,
+        "lines_gdscript": 43424,
+        "lines_python": 8395,
+        "lines_web": 7280,
+        "tests": 44,
+        "fish": 65,
+        "modes": 27,
         "places": 23,
         "achievements": 28,
-        "tracks": 6,
+        "tracks": 19,
         "game_languages": 15,
         "site_languages": 15,
-        "game_strings": 1168,
-        "save_version": 36,
-        "issues_opened": 51,
-        "issues_closed": 39,
-        "issues_total": 165
+        "game_strings": 1779,
+        "save_version": 51,
+        "issues_opened": 133,
+        "issues_closed": 136,
+        "issues_total": 247
+      },
+      "shots": {
+        "pr": 229,
+        "merged": "2026-12-04",
+        "commit": "3125ff7",
+        "script": "tools/history_screens/pr229.gd"
+      }
+    },
+    {
+      "id": "0.4",
+      "title": "Version 0.4.x",
+      "from": "be2b286",
+      "to": null,
+      "summary": "Picks up where 0.3 ended, on the way to production.",
+      "available": [
+        "Everything 0.3 ended with; what's new in 0.4 lands here as it's built"
+      ],
+      "screens": [
+        {
+          "file": "home.png",
+          "alt": "The home screen: the pre-production build at the top, then the A Husband Out of This World logo and the game's name over a sunset where Sinoi sleeps in his boat, with Play and Debug, the purse and catches, and Support us and Share at the bottom",
+          "caption": "Home"
+        },
+        {
+          "file": "map.png",
+          "alt": "The world map of Vraki, with Sanbi's pop-up: the weather and the season as fish chips, the market, sleep, the embassy and the loan sharks, then where and when to go fishing, by the Time Keeper",
+          "caption": "The world map"
+        },
+        {
+          "file": "fight.png",
+          "alt": "Sinoi fishing off Sanbi's docks in winter, following a fish's wake in the fight box, with the Time Keeper's watch beside him",
+          "caption": "A fight in winter"
+        },
+        {
+          "file": "calendar.png",
+          "alt": "The Vraki calendar for Adrian 1015 A.G., with each day's weather and catches",
+          "caption": "The calendar"
+        },
+        {
+          "file": "embassy.png",
+          "alt": "A Forway embassy: the guard at his desk asking what Forway can do for you, over four tiles: Loan, Store, Bounties and Junk",
+          "caption": "A Forway embassy"
+        },
+        {
+          "file": "journal.png",
+          "alt": "The journal: every fish with its picture, its numbers as tiles, where it lives and a line of lore, with the merchants on a second tab",
+          "caption": "The journal"
+        }
+      ],
+      "stats": {
+        "start": "2026-12-11",
+        "end": "2026-12-11",
+        "commit": "be2b286",
+        "days": 1,
+        "commits": 1,
+        "commits_total": 611,
+        "pull_requests": 0,
+        "lines_gdscript": 43428,
+        "lines_python": 8395,
+        "lines_web": 7280,
+        "tests": 44,
+        "fish": 65,
+        "modes": 27,
+        "places": 23,
+        "achievements": 28,
+        "tracks": 19,
+        "game_languages": 15,
+        "site_languages": 15,
+        "game_strings": 1779,
+        "save_version": 51,
+        "issues_opened": 1,
+        "issues_closed": 1,
+        "issues_total": 248
       }
     }
   ]
