@@ -32,6 +32,7 @@ func _initialize() -> void:
 	await _pointer()
 	_banner_fits()
 	_remapping()
+	_intro_glyphs()
 	_pad.fake = {}
 	_pad.use("touch")
 	if _failures == 0:
@@ -329,6 +330,33 @@ func _remapping() -> void:
 	_pad.reset_controls()
 	_check(_pad.names("finger_1", "pad") == "A / L1 / L2" and not _pad.swap_sticks and not FileAccess.file_exists(_controls_path()), "Reset puts the defaults back")
 	_check(not x.is_action("finger_1") and a.is_action("finger_1"), "and A is finger 1 again")
+
+
+## The intro card shows each finger's stick and button for a controller
+## (issue #540), and makes room for them; never for touch or the Demo.
+func _intro_glyphs() -> void:
+	_pad.reset_controls()
+	var stage := FightStage.new()
+	stage.size = Vector2(180, 274)
+	root.add_child(stage)
+	stage.play(FightCatalog.create("twin_drift", stage.pad_side(), {"seed": 1}, 0.5), {"title": "Twin Drift", "footer": "x"})
+	_pad.use("touch")
+	var touch_side: float = stage._card_layout().preview.size.x
+	_check(not stage.pad_glyphs_shown(), "no finger glyphs for touch")
+	_pad.use("pad")
+	_check(stage.pad_glyphs_shown(), "a controller sees which stick and button each finger is")
+	var lay: Dictionary = stage._card_layout()
+	_check(lay.preview.size.x < touch_side and lay.glyph_y > lay.preview.end.y and lay.glyph_y + ButtonGlyph.H < lay.footer_y, "room is made for them between the preview and the footer")
+	_check(stage.finger_glyphs(1).size() == 2 and stage.finger_glyphs(2).size() == 2, "each finger is its stick and its button")
+	_pad.remap("finger_2", "pad", ["button", JOY_BUTTON_PADDLE1])
+	_check(stage.finger_glyphs(2)[1].get_image().get_data() == ButtonGlyph.draw(["button", JOY_BUTTON_PADDLE1], ButtonGlyph.style()).get_data(), "a remapped finger shows its new button")
+	_pad.set_swap_sticks(true)
+	_check(stage.finger_glyphs(1)[0].get_image().get_data() == ButtonGlyph.tex("rstick").get_image().get_data(), "and Swap the sticks puts finger 1 on the right stick")
+	_pad.reset_controls()
+	stage.demo = true
+	_check(not stage.pad_glyphs_shown(), "the Demo shows none")
+	stage.queue_free()
+	_pad.use("touch")
 
 
 func _controls_path() -> String:

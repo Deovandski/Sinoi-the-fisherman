@@ -743,10 +743,19 @@ func _draw_box() -> void:
 				FightMode.ring(_view, _helper.fingers[index], 5.0 if _gap > 0.0 else 9.0, HELPER, 2.0)
 		# A controller's resting cursors (#520): a dim ring where each would
 		# touch down. A pressed one shows as a finger, like any other.
+		# Its button sits beside the ring, dim (#540), so the player sees which
+		# button puts that finger down.
+		var count := mini(mode.max_fingers(), 2)
 		for n in _cursor:
 			if not _cursor_down.has(n):
 				FightMode.ring(_view, _cursor[n], 4.0, Color(FINGER, 0.55), 1.0)
 				_view.draw_circle(_cursor[n], 1.0, Color(FINGER, 0.55))
+				var button := ButtonGlyph.for_action("finger_%d" % (n if count > 1 else 1))
+				if button != null:
+					var spot: Vector2 = _cursor[n] + Vector2(6.0, -4.0 - button.get_height())
+					spot.x = minf(spot.x, _view.size.x - button.get_width() - 1.0)
+					spot.y = maxf(spot.y, 1.0)
+					_view.draw_texture(button, spot.round(), Color(1, 1, 1, 0.6))
 	var border := Color("6fa3c0")
 	var line := 1.0
 	if switching():
@@ -919,13 +928,61 @@ func _card_layout() -> Dictionary:
 	var has_footer := str(_intro.get("footer", "")) != ""
 	var top := card.position.y + 18.0
 	var bottom := card.end.y - (24.0 if has_footer else 12.0)
+	# A controller's fingers (issue #540): a row of glyphs over the footer.
+	var glyph_y := bottom - ButtonGlyph.H - 1.0
+	if pad_glyphs_shown():
+		bottom -= ButtonGlyph.H + 3.0
 	# Room under the square for the demo's finger: its gap (scaled like the
 	# square) and the hand itself, so it never covers the footer.
 	var gap_share := FightCatalog.gap(mode.id) / maxf(box_rect().size.x, 1.0) if mode != null else 0.0
 	var hand := 12.0
 	var side := floorf(maxf(minf(card.size.x - 12.0, (bottom - top - hand) / (1.0 + gap_share)), 8.0))
 	var preview := Rect2(Vector2(floorf(card.get_center().x - side / 2.0), top), Vector2(side, side))
-	return {"card": card, "top": top, "bottom": bottom, "preview": preview, "footer_y": card.end.y - 15.0}
+	return {"card": card, "top": top, "bottom": bottom, "preview": preview, "footer_y": card.end.y - 15.0, "glyph_y": glyph_y}
+
+
+# --- A controller's fingers, drawn (issue #540) ---------------------------------------
+
+## True while a controller or the keyboard plays this fight (not the Demo):
+## the intro card shows which stick and button each finger is, and resting
+## cursors carry their button.
+func pad_glyphs_shown() -> bool:
+	var pad := _pad()
+	return pad != null and pad.uses_buttons() and not demo and mode != null
+
+
+## Finger n's glyphs: its stick, then its button (as remapped). A one-finger
+## game takes either stick and any finger button, so it shows finger 1's.
+func finger_glyphs(n: int) -> Array:
+	var out := []
+	out.append_array(ButtonGlyph.named("stick%d" % n))
+	var button := ButtonGlyph.for_action("finger_%d" % n)
+	if button != null:
+		out.append(button)
+	return out
+
+
+## The intro card's row: each finger's stick and button, the fingers apart;
+## dim while the card holds (the fight can't start yet).
+func _draw_finger_glyphs(center_x: float, y: float) -> void:
+	var count := clampi(mode.max_fingers(), 1, 2)
+	var groups := []
+	var width := 0.0
+	for n in range(1, count + 1):
+		var g := finger_glyphs(n)
+		var w := 0.0
+		for t in g:
+			w += (t as Texture2D).get_width() + 1.0
+		groups.append([g, w - 1.0])
+		width += w - 1.0 + (8.0 if n > 1 else 0.0)
+	var x := roundf(center_x - width / 2.0)
+	var tint := Color(1, 1, 1, 0.45) if holding() else Color.WHITE
+	for i in groups.size():
+		var order: int = groups.size() - 1 - i if is_layout_rtl() else i   # finger 1 on the start side
+		for t in groups[order][0]:
+			_overlay.draw_texture(t, Vector2(x, roundf(y)), tint)
+			x += (t as Texture2D).get_width() + 1.0
+		x += 7.0
 
 
 ## The hold's border: a thick yellow line round `rect`, `left` (0..1) of it
@@ -972,6 +1029,10 @@ func _draw_overlay() -> void:
 		var footer := str(_intro.get("footer", ""))
 		if footer != "":
 			FightMode.text(_overlay, Vector2(card.get_center().x, lay.footer_y), footer, Color("9fc3d6"))
+		# A controller: which stick and button each finger is (issue #540).
+		# Glyphs, not help text (issue #333 keeps the card wordless).
+		if pad_glyphs_shown():
+			_draw_finger_glyphs(card.get_center().x, lay.glyph_y)
 		# The bar fills as the card waits; full, the fight starts by itself.
 		var bar := Rect2(card.position.x + 8.0, card.end.y - 7.0, card.size.x - 16.0, 3.0)
 		_overlay.draw_rect(bar, Color("243447"))
