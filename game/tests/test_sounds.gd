@@ -107,9 +107,11 @@ func _init() -> void:
 
 ## Issue #498: Deo's three new songs and his tags for them.
 func _test_new_songs() -> void:
-	for t in ["sway-of-the-banjo", "bossa-do-banjo"]:
+	for t in ["sway-do-banjo-fast", "bossa-do-banjo"]:
 		_check(MusicCatalog.tags_of(t) == ["fast", "instrumental", "day"], "%s is fast, instrumental, day (%s)" % [t, str(MusicCatalog.tags_of(t))])
 		_check(MusicCatalog.tracks("day").has(t) and not MusicCatalog.tracks("night").has(t), "%s plays by day" % t)
+	_check(MusicCatalog.title_of("sway-do-banjo-fast") == "Sway do Banjo (Fast)" and MusicCatalog.title_of("sway-do-banjo") == "Sway do Banjo", "the fast Sway do Banjo has its own name (Deo, #503)")
+	_check(MusicCatalog.tracks("night").has("sway-do-banjo") and not MusicCatalog.tracks("night").has("sway-do-banjo-fast"), "the first Sway do Banjo stays chill at night; the fast one plays by day")
 	_check(MusicCatalog.tags_of("half-time-shadow") == ["fast", "instrumental", "night"], "Half-Time Shadow is fast, instrumental, night")
 	_check(MusicCatalog.tracks("night").has("half-time-shadow") and MusicCatalog.tracks("world:night").has("half-time-shadow"), "Half-Time Shadow plays at night")
 	_check(MusicCatalog.tags_of("dies-irie") == ["intense", "dark", "instrumental", "day", "night"], "Dies Irie is instrumental, intense, dark, day and night (Deo)")
@@ -159,18 +161,18 @@ func _test_tags_complete() -> void:
 ## different screens if the vibe match"): a song that fits the next screen
 ## keeps playing; one that doesn't fades out.
 func _test_keep_the_vibe(audio: Node) -> void:
-	audio.music("sway-of-the-banjo")   # a day song, instrumental: fits the map by day and day fishing
+	audio.music("sway-do-banjo-fast")   # a day song, instrumental: fits the map by day and day fishing
 	await process_frame
 	var player: AudioStreamPlayer = audio._music
 	audio.music("world:day")
 	await process_frame
-	_check(audio.now_playing() == "sway-of-the-banjo" and audio._music == player, "the map by day keeps a day song going")
+	_check(audio.now_playing() == "sway-do-banjo-fast" and audio._music == player, "the map by day keeps a day song going")
 	audio.music("day")
 	await process_frame
-	_check(audio.now_playing() == "sway-of-the-banjo" and audio._music == player, "and so does day fishing after it")
+	_check(audio.now_playing() == "sway-do-banjo-fast" and audio._music == player, "and so does day fishing after it")
 	audio.music("world:night")
 	await process_frame
-	_check(audio.now_playing() != "sway-of-the-banjo" and MusicCatalog.tags_of(audio.now_playing()).has("night"), "at night the map changes it for a night song")
+	_check(audio.now_playing() != "sway-do-banjo-fast" and MusicCatalog.tags_of(audio.now_playing()).has("night"), "at night the map changes it for a night song")
 	audio.music("trouble")
 	await process_frame
 	_check(audio.now_playing() == "dies-irie", "Itanema's trouble changes it for Dies Irie")
@@ -192,7 +194,7 @@ func _test_prefer() -> void:
 		if MusicCatalog.tags_of(t).has("voiced"):
 			voiced += int(firsts[t])
 	_check(voiced > 400, "day fishing starts with a chill voiced song most of the time (%d of 600)" % voiced)
-	_check(MusicCatalog.weight("sway-of-the-banjo", "world:day") > MusicCatalog.weight("lifes-good-too", "world:day"), "the map prefers an instrumental to a voiced song")
+	_check(MusicCatalog.weight("sway-do-banjo-fast", "world:day") > MusicCatalog.weight("lifes-good-too", "world:day"), "the map prefers an instrumental to a voiced song")
 	_check(MusicCatalog.tracks("world:day").has("lifes-good-too"), "but still plays voiced ones")
 	_check(MusicCatalog.shuffled(day, "day", rng).size() == day.size(), "a shuffle keeps every song")
 
