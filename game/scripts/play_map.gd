@@ -506,6 +506,7 @@ func _build_popup() -> void:
 	x.custom_minimum_size = Vector2(12, 11)
 	x.focus_mode = Control.FOCUS_NONE
 	x.pressed.connect(close_popup)
+	x.add_to_group("close_button")   # the Back glyph in place of the X for controllers (issue #537)
 	# Docked, the panel always shows a place: no X on Sinoi's own.
 	x.visible = not (docked() and _selected == _map.here)
 	head.add_child(x)
@@ -1299,6 +1300,34 @@ func _place_popup() -> void:
 
 
 # --- Wide screens: the panel on the right (issue #532) ------------------------------
+
+## The controller legend (issue #537). Docked, L1 and R1 are the tabs: on
+## the world tab the d-pad moves between places, on the place tab between
+## the panel's buttons.
+func prompts() -> Array:
+	if _zooming:
+		return []
+	if _tab == "place":
+		return [["tabs", tr("Map")], ["move", tr("Move")], ["ui_accept", tr("Select")], ["ui_cancel", tr("Map")]]
+	var out := []
+	if docked() or _popup.visible:
+		out.append(["tabs", tr(str(Travel.place(_selected).get("name", _selected)))])
+	# B closes a floating pop-up, or takes the docked panel back to Sinoi's
+	# place, before it goes home (go_back()).
+	var home := (docked() and _selected == _map.here) or (not docked() and not _popup.visible)
+	out.append_array([["move", tr("Move")], ["ui_accept", tr("Open")], ["ui_cancel", tr("Home") if home else tr("Back")]])
+	return out
+
+
+## The legend sits above the footer.
+func prompts_bottom() -> float:
+	return footer_height()
+
+
+## …and off the floating pop-up (the docked panel has the right side).
+func prompts_avoid() -> Rect2:
+	return _popup.get_global_rect() if _popup.visible and not docked() else Rect2()
+
 
 ## True when the screen is wide enough for the place panel beside the map.
 func docked() -> bool:

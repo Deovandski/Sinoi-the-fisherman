@@ -41,6 +41,7 @@ func _ready() -> void:
 		{"text": tr("Fish"), "icon": HudIcons.icon("hook")},
 		{"text": tr("Merchants"), "icon": HudIcons.icon("heart")},
 	], _page)
+	pages.shoulders = true   # L1 and R1 switch the pages (issue #537)
 	pages.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	pages.offset_left = 4
 	pages.offset_right = -4

@@ -9,7 +9,8 @@ extends RefCounted
 ##
 ##   button.icon = ButtonGlyph.for_action("ui_cancel")   # B, or Esc on the keyboard
 ##   rect.texture = ButtonGlyph.tex(["button", JOY_BUTTON_A])
-##   rect.texture = ButtonGlyph.tex("dpad")               # also "lstick", "rstick"
+##   rect.texture = ButtonGlyph.tex("dpad")               # also "lstick", "rstick", "arrows"
+##   rect.texture = ButtonGlyph.move()                    # the d-pad, or the arrow keys
 ##
 ## Positions, not letters: Godot's A is the bottom face button on every pad,
 ## so it's drawn as the controller in hand labels that spot (B on a Switch, a
@@ -89,6 +90,7 @@ const ICONS := {
 	"down": ["..#..", "..#..", "#.#.#", ".###.", "..#.."],
 	"left": ["..#..", ".#...", "#####", ".#...", "..#.."],
 	"right": ["..#..", "...#.", "#####", "...#.", "..#.."],
+	"arrows": ["..#..", "..#..", "##.##", "..#..", "..#.."],
 }
 ## Keys drawn as an icon, and keys drawn as a short word of letters.
 const KEY_ICONS := {KEY_SHIFT: "shift", KEY_ENTER: "enter", KEY_KP_ENTER: "enter", KEY_BACKSPACE: "back",
@@ -144,6 +146,12 @@ static func for_action(action: String, device := "") -> Texture2D:
 	var dev := device if device != "" else ("key" if str(pad.kind) == "keys" else "pad")
 	var list: Array = pad.bindings[action].get(dev, [])
 	return tex(list[0]) if not list.is_empty() else null
+
+
+## "Move": the d-pad on a controller, the arrow keys on the keyboard.
+static func move() -> Texture2D:
+	var pad := _pad()
+	return tex("arrows" if pad != null and str(pad.kind) == "keys" else "dpad")
 
 
 ## Every input bound to `action` side by side (Settings › Controls).
@@ -203,6 +211,11 @@ static func draw(input: Variant, s: String) -> Image:
 				return _stick("L")
 			"rstick":
 				return _stick("R")
+			"arrows":
+				var img := Image.create(H, H, false, Image.FORMAT_RGBA8)
+				_cap(img)
+				_icon(img, ICONS["arrows"], Vector2i(2, 1), CAP_INK)
+				return img
 		return _keycap("?")
 	if input is Array:
 		var n := int(input[1])

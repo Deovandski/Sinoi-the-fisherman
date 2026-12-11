@@ -857,6 +857,8 @@ msgstr ""
 msgid "< Back"
 msgstr ""
 
+#: scripts/autoload/prompts.gd
+#: scripts/play_map.gd
 #: scripts/ui/controls_panel.gd
 msgid "Back"
 msgstr ""
@@ -3591,6 +3593,7 @@ msgid "< Home"
 msgstr ""
 
 #: scripts/debug_menu.gd
+#: scripts/play_map.gd
 #: scripts/ui/explainers.gd
 msgid "Home"
 msgstr ""
@@ -4311,6 +4314,10 @@ msgstr ""
 msgid "< Map"
 msgstr ""
 
+#: scripts/play_map.gd
+msgid "Map"
+msgstr ""
+
 #: scripts/sounds_screen.gd
 msgid "Map and menus at night"
 msgstr ""
@@ -4521,6 +4528,11 @@ msgstr ""
 
 #: scripts/skills.gd
 msgid "Mostly young"
+msgstr ""
+
+#: scripts/autoload/prompts.gd
+#: scripts/play_map.gd
+msgid "Move"
 msgstr ""
 
 #: scripts/ui/explainers.gd
@@ -5077,6 +5089,10 @@ msgstr ""
 
 #: scripts/fight/modes/reel_spin.gd
 msgid "Onto the disc!"
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Open"
 msgstr ""
 
 #. data/places.json: Endlessfog.water
@@ -6163,6 +6179,8 @@ msgstr[1] ""
 msgid "Selazara"
 msgstr ""
 
+#: scripts/autoload/prompts.gd
+#: scripts/play_map.gd
 #: scripts/ui/controls_panel.gd
 msgid "Select"
 msgstr ""

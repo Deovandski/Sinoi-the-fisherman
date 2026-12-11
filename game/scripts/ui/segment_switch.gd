@@ -14,6 +14,12 @@ extends Control
 ##   ], 0)
 ##   when.changed.connect(func(i): _night = i == 1)
 ##   box.add_child(when)
+##
+## Controllers (issues #520, #537): a controller reaches it like a button
+## (focus, then left and right or A to flip). A switch of tabs sets
+## `shoulders = true`: while a controller or the keyboard is in use, L1 and R1
+## sit at its ends and switch it (the journal's Fish | Merchants). Only one
+## switch on a screen should take the shoulders.
 
 signal changed(index: int)
 
@@ -33,6 +39,8 @@ var selected := 0
 var _thumb := 0.0      # where the thumb is, in segments (0 = the first choice)
 var _press_x := -1.0
 var _dragging := false
+## L1 and R1 switch it, and their glyphs sit at its ends (see above).
+var shoulders := false
 
 
 func _init(p_options: Array = [], p_selected := 0) -> void:
@@ -42,7 +50,19 @@ func _init(p_options: Array = [], p_selected := 0) -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	focus_mode = Control.FOCUS_NONE
+	set_meta("pad_focus", true)   # PadInput gives it focus once a controller is in use
 	set_process(false)
+
+
+func _ready() -> void:
+	var pad := get_node_or_null("/root/PadInput")
+	if pad != null:
+		pad.kind_changed.connect(func(_kind: String) -> void:
+			update_minimum_size()
+			queue_redraw())
+		pad.glyphs_changed.connect(func() -> void:
+			update_minimum_size()
+			queue_redraw())
 
 
 func _get_minimum_size() -> Vector2:
@@ -53,7 +73,24 @@ func _get_minimum_size() -> Vector2:
 		if o.get("icon") != null:
 			w += 12.0
 		widest = maxf(widest, w)
-	return Vector2((widest + 10.0) * maxi(options.size(), 1), HEIGHT)
+	return Vector2((widest + 10.0) * maxi(options.size(), 1) + _inset() * 2.0, HEIGHT)
+
+
+## Room at each end for the L1 and R1 glyphs (0 when they're not shown).
+func _inset() -> float:
+	return float(_shoulder_glyph(true).get_width() + 4) if _glyphs_shown() else 0.0
+
+
+func _glyphs_shown() -> bool:
+	if not shoulders:
+		return false
+	var pad := get_node_or_null("/root/PadInput")
+	return pad != null and pad.uses_buttons()
+
+
+## L1 (the left end) or R1 (the right end), as this controller draws it.
+func _shoulder_glyph(left: bool) -> Texture2D:
+	return ButtonGlyph.tex(["button", JOY_BUTTON_LEFT_SHOULDER if left else JOY_BUTTON_RIGHT_SHOULDER])
 
 
 ## Picks choice `index` (the thumb slides there); `changed` fires if it's new.
@@ -79,20 +116,20 @@ func _process(delta: float) -> void:
 # --- Layout -----------------------------------------------------------------------------
 
 func _segment_width() -> float:
-	return size.x / maxf(options.size(), 1.0)
+	return (size.x - _inset() * 2.0) / maxf(options.size(), 1.0)
 
 
 ## Where choice-position `at` (0..n-1, may be between) sits from the left.
 func _x_of(at: float) -> float:
 	var n := float(options.size())
 	var visual := (n - 1.0 - at) if is_layout_rtl() else at
-	return visual * _segment_width()
+	return _inset() + visual * _segment_width()
 
 
 ## The choice-position under `x` (from the left), between 0 and n-1.
 func _at_of(x: float) -> float:
 	var n := float(options.size())
-	var visual := clampf(x / _segment_width() - 0.5, 0.0, n - 1.0)
+	var visual := clampf((x - _inset()) / _segment_width() - 0.5, 0.0, n - 1.0)
 	return (n - 1.0 - visual) if is_layout_rtl() else visual
 
 
@@ -127,12 +164,55 @@ func _draw() -> void:
 			draw_texture(icon, Vector2(roundf(left), roundf((size.y - icon.get_height()) / 2.0)), Color.WHITE if on else Color(1, 1, 1, 0.75))
 		var base := (size.y + font.get_ascent(FONT_SIZE) - font.get_descent(FONT_SIZE)) / 2.0
 		draw_string(font, Vector2(roundf(left + iw), roundf(base)), text, HORIZONTAL_ALIGNMENT_LEFT, -1, FONT_SIZE, colour)
+	if _glyphs_shown():
+		var lg := _shoulder_glyph(true)
+		var rg := _shoulder_glyph(false)
+		var gy := roundf((size.y - lg.get_height()) / 2.0)
+		draw_texture(lg, Vector2(2.0, gy))
+		draw_texture(rg, Vector2(size.x - rg.get_width() - 2.0, gy))
+	if has_focus():
+		var ring := StyleBoxFlat.new()
+		ring.draw_center = false
+		ring.border_color = THUMB
+		ring.set_border_width_all(1)
+		ring.set_corner_radius_all(int(r))
+		draw_style_box(ring, Rect2(Vector2(-1, -1), size + Vector2(2, 2)))
 
 
 # --- Touch (phones send mouse events for taps too) --------------------------------------
 
+## L1 and R1 switch a tab switch (`shoulders`), wherever focus is, unless a
+## panel is open over it. L1 always goes to the choice on the left.
+func _input(event: InputEvent) -> void:
+	if not _glyphs_shown() or not is_visible_in_tree() or options.size() < 2:
+		return
+	if not (event is InputEventJoypadButton and event.pressed):
+		return
+	if event.button_index != JOY_BUTTON_LEFT_SHOULDER and event.button_index != JOY_BUTTON_RIGHT_SHOULDER:
+		return
+	for panel in get_tree().get_nodes_in_group("closes_on_back"):
+		if panel is CanvasItem and panel.is_visible_in_tree() and not panel.is_ancestor_of(self):
+			return
+	var step := -1 if event.button_index == JOY_BUTTON_LEFT_SHOULDER else 1
+	if is_layout_rtl():
+		step = -step
+	_tapped(clampi(selected + step, 0, options.size() - 1))
+	get_viewport().set_input_as_handled()
+
+
 func _gui_input(event: InputEvent) -> void:
 	if options.size() < 2:
+		return
+	# Focused (a controller or the keyboard): left and right pick the next
+	# choice that way (A taps its middle, through PadInput: two choices flip).
+	if event.is_action_pressed("ui_left") or event.is_action_pressed("ui_right"):
+		var step := -1 if event.is_action_pressed("ui_left") else 1
+		if is_layout_rtl():
+			step = -step
+		var to := clampi(selected + step, 0, options.size() - 1)
+		if to != selected:
+			_tapped(to)
+			accept_event()
 		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed:
