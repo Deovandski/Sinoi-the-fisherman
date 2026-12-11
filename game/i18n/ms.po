@@ -140,6 +140,14 @@ msgstr "Ikan belanak dermaga yang gelojoh. Ikut rapat, kemudian goncang keluar a
 msgid "A grouper the size of a bear sits in its reef cave and opens its mouth, and the water just goes in. Divers too."
 msgstr "Kerapu sebesar beruang duduk dalam gua terumbunya dan membuka mulut, dan air terus masuk. Penyelam pun."
 
+#. data/junk.json: junk_cut_bait.lore (a line about it)
+msgid "A half-eaten fish cut into strips on the spot. Fish bite sooner on it for the next few casts."
+msgstr "Ikan yang separuh dimakan, dipotong menjadi jalur di situ. Ikan memakan umpan lebih cepat padanya untuk beberapa lontaran seterusnya."
+
+#. data/crafting.json: cut_bait.what (what it does)
+msgid "A half-eaten fish cut into strips, for the backpack. On a trip it goes on the hook by itself: the next 3 bites come sooner."
+msgstr "Ikan separuh dimakan dipotong menjadi jalur, untuk beg galas. Dalam trip ia dipasang pada mata kail dengan sendirinya: 3 gigitan seterusnya datang lebih cepat."
+
 msgid "A Hash fish counts as half: not every Cruro wants to eat one. Fish he gives go in your backpack."
 msgstr "Ikan Hash dikira separuh: bukan semua Cruro nak makannya. Ikan yang dia beri masuk ke beg kau."
 
@@ -1307,6 +1315,7 @@ msgstr "Gewang rasa ingin tahu"
 msgid "Current Crossing"
 msgstr "Lintas Arus"
 
+#. data/junk.json: junk_cut_bait.name (junk or treasure from the World Lore)
 #. data/crafting.json: cut_bait.name (a recipe: something Sinoi makes out of junk)
 msgid "Cut Bait"
 msgstr "Umpan Potong"
@@ -3960,6 +3969,12 @@ msgid "On the counter: %d bundle. Tap to take them back."
 msgid_plural "On the counter: %d bundles. Tap to take them back."
 msgstr[0] "Di kaunter: %d ikat. Ketik untuk ambil semula."
 
+msgid "On the hook: the next 3 bites come sooner."
+msgstr "Pada mata kail: 3 gigitan seterusnya datang lebih cepat."
+
+msgid "On the reel: snow won't make fights harder this trip."
+msgstr "Pada kekili: salji tidak akan menjadikan pertarungan lebih sukar dalam trip ini."
+
 msgid "On the road"
 msgstr "Di jalan"
 
@@ -4313,6 +4328,7 @@ msgstr "Hujan"
 msgid "Rain runs right off it. Sinoi wakes up dry and rested."
 msgstr "Hujan terus mengalir pergi. Sinoi bangun kering dan segar."
 
+#. data/junk.json: junk_rakuja_gel.name (junk or treasure from the World Lore)
 #. data/crafting.json: rakuja_gel.name (a recipe: something Sinoi makes out of junk)
 msgid "Rakuja Gel"
 msgstr "Gel Rakuja"
@@ -4976,9 +4992,6 @@ msgstr[0] "Sinoi terus mengunyah seikat dan bertenang. Steen untuk %d hari lagi.
 msgid "Sinoi chews a bundle of Steen every morning by himself. Without it he gets worse each day: harder fights, bad sleep, then poor prices. It costs more the farther a market is from Sanbi."
 msgstr "Sinoi mengunyah seikat Steen setiap pagi sendiri. Tanpanya dia makin teruk setiap hari: pertarungan lebih sukar, tidur tidak lena, kemudian harga rendah. Lebih jauh pasar dari Sanbi, lebih mahal harganya."
 
-msgid "Sinoi cut the bait: the next bites come sooner."
-msgstr "Sinoi memotong umpan: gigitan seterusnya datang lebih cepat."
-
 #. data/land_games.json: dodge_the_herd.hint (how to play it)
 msgid "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log, down to duck under a branch. Grab the bubbles for a boost."
 msgstr "Sinoi meluru. Leret ke kiri atau kanan untuk tukar lorong, ke atas untuk melompat batang kayu, ke bawah untuk menunduk di bawah dahan. Ambil gelembung untuk tambah laju."
@@ -5039,9 +5052,6 @@ msgstr "Sinoi menunggang percuma setiap perjalanan, dan beg pelana besar: dua ta
 
 msgid "Sinoi rides the rest of the way with the merchants."
 msgstr "Sinoi menumpang pedagang untuk baki perjalanan."
-
-msgid "Sinoi rubbed the Rakuja gel on the reel: snow won't make fights harder this trip."
-msgstr "Sinoi menyapu gel Rakuja pada kekili: salji tidak akan menjadikan pertarungan lebih sukar dalam trip ini."
 
 #. data/land_games.json: run_for_it.hint (how to play it)
 msgid "Sinoi runs along a winding trail. Hold anywhere to climb, let go to drop: keep him on the trail."
@@ -5631,6 +5641,10 @@ msgstr "Tidak menjadi (%s): bahan yang digunakan hilang."
 msgid "The aim sways over the fish below. Tap to throw when it's over the fish's middle."
 msgstr "Sasaran berayun di atas ikan di bawah. Ketik untuk membaling bila ia tepat di atas tengah ikan."
 
+#. data/junk.json: junk_rakuja_gel.lore (a line about it)
+msgid "The antifreeze gel squeezed from a Rakuja vine. Rubbed on a fishing reel, it keeps the cold out of the line."
+msgstr "Gel antibeku yang diperah daripada akar Rakuja. Disapu pada kekili pancing, ia menghalang sejuk daripada tali."
+
 #. data/fish.json: piratu.description
 msgid "The armored giant of the swamps. Spear it when it surfaces, shake it out of its curl, then reel it in."
 msgstr "Gergasi berperisai di paya. Tombak ia bila timbul, goncang ia keluar dari gulungannya, kemudian gulung."
@@ -5832,10 +5846,6 @@ msgstr "Mutiara berayun di atas cincin di bawah. Ketik untuk memasangnya apabila
 msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."
 msgstr "Kawanan melompat di tepi bot. Leret melaluinya untuk menceduk yang melompat ke dalam jaring, dan penuhkan meter untuk mendaratkan yang besar. Angkat jari sebelum menyentuh yang berduri."
 
-#. data/crafting.json: cut_bait.what (what it does)
-msgid "The scraps go on the hook: the next 3 bites come sooner."
-msgstr "Sisa dipasang pada mata kail: 3 gigitan seterusnya datang lebih cepat."
-
 #. data/water_map.json: S2.where
 msgid "The sea between Aldemeri's headland and Endlessfog, east of the Sanbi Kingdom."
 msgstr "Laut antara tanjung Aldemeri dan Endlessfog, di timur Kerajaan Sanbi."
@@ -5892,8 +5902,8 @@ msgid "The Time Keeper tells the time in half timehunks. It moves as you fish an
 msgstr "Time Keeper menunjukkan masa dalam setengah timehunk. Ia bergerak semasa anda memancing dan menunggu umpan dimakan: dari Monnalow sudah malam, dengan ikan yang lebih sukar, seperti ikan Hash, yang lebih mahal. Ketik jam untuk maklumat lanjut."
 
 #. data/crafting.json: rakuja_gel.what (what it does)
-msgid "The vine's antifreeze gel, rubbed on the reel: snow doesn't make his fights harder until his next fishing trip ends."
-msgstr "Gel antibeku akar itu, disapu pada kekili: salji tidak menjadikan pertarungannya lebih sukar sehingga trip memancingnya yang seterusnya tamat."
+msgid "The vine's antifreeze gel, for the backpack. On a snowy trip he rubs it on the reel by itself: snow doesn't make his fights harder until that trip ends."
+msgstr "Gel antibeku akar itu, untuk beg galas. Dalam trip bersalji dia menyapunya pada kekili dengan sendirinya: salji tidak menjadikan pertarungannya lebih sukar sehingga trip itu tamat."
 
 #. data/road_events.json: waterfall_queue.text (an event on the road; kid friendly, plain words)
 msgid "The Waterfall elevator has a long line, and Sanbians go first."

@@ -233,11 +233,6 @@ static func result_words(r: Dictionary, made: Dictionary) -> String:
 	var name := TranslationServer.translate(str(r.name))
 	if not bool(made.won):
 		return TranslationServer.translate("The %s didn't come out: what went into it is lost.") % name
-	match str(made.effect):
-		"bait":
-			return TranslationServer.translate("Sinoi cut the bait: the next bites come sooner.")
-		"gel":
-			return TranslationServer.translate("Sinoi rubbed the Rakuja gel on the reel: snow won't make fights harder this trip.")
 	var quality := TranslationServer.translate(Crafting.quality_name(int(made.quality)))
 	var words := TranslationServer.translate("Sinoi made a %s (%s).") % [name, quality]
 	if not bool(made.packed):

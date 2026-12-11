@@ -6,8 +6,9 @@
 		"A failed craft loses its materials (Deo: 'lose them').",
 		"A recipe shows once Sinoi has held each of its materials (play.craft_seen), so the list isn't a wall of greyed-out recipes.",
 		"Every recipe comes from a junk item's Usage line in the World Lore (Natural and Crafted Resources › Junk & Treasure, Inks/Dyes, Flora › Rakuja); Deo approved the four and the Rakuja Gel on #351.",
-		"Their own World Lore entries (Deovandski/HusbandOutWorld#238, Q&A P14, approved by Deo; issue #508): Natural and Crafted Resources › Crafted from Junk (Braided Rope ~5 Pearls, Cut Bait ~1, Rakuja Gel ~8, White Ink ~10 a bottle), a hand-set line on Junk & Treasure › Pearl Ring (~60), and Professions › Fisherman: fishers make do with what the water gives. Cut Bait and Rakuja Gel go straight on the hook and the reel, so they're never sold.",
-		"'from': the backpack items it takes, and how many. 'makes': the item it puts in the backpack (an item in junk.json, kind 'crafted', or a treasure: the Pearl Ring is the same ring the water gives up). 'effect' instead: 'bait' (the next 'bait.bites' bites come after 'bait.wait' of the usual wait) or 'gel' (snow adds nothing to his fights until his next fishing trip ends).",
+		"Their own World Lore entries (Deovandski/HusbandOutWorld#238, Q&A P14, approved by Deo; issue #508): Natural and Crafted Resources › Crafted from Junk (Braided Rope ~5 Pearls, Cut Bait ~1, Rakuja Gel ~8, White Ink ~10 a bottle), a hand-set line on Junk & Treasure › Pearl Ring (~60), and Professions › Fisherman: fishers make do with what the water gives. Cut Bait and Rakuja Gel were used at once, never sold, until issue #508 made them things he carries.",
+		"'from': the backpack items it takes, and how many. 'makes': the item it puts in the backpack (an item in junk.json, kind 'crafted', or a treasure: the Pearl Ring is the same ring the water gives up).",
+		"Cut Bait and Rakuja Gel are carried and sold like the rest (issue #508), and used by themselves on a trip (their 'use' in junk.json): a cut bait goes on the hook whenever none is on it, and the next 'bait.bites' bites come after 'bait.wait' of the usual wait; a Rakuja gel goes on the reel when it snows, and snow adds nothing to his fights until that trip ends.",
 		"'quality': the share of the craft game's clock left when the meter fills, for each quality from Prime down (rewards.quality_names); anything slower is Normal. A made item's worth is its 'pearls' range, from the bottom at Normal to the top at Prime.",
 		"'games' are the craft games, a third family next to fish games and land games: like a land game, each runs on a fish game's code, its 'engine', with its own name, hint and tuning, so tuning one never changes a fish fight. Ready games stay locked: none of these runs on one.",
 		"Every number is Claude's first guess: tune them here."
@@ -41,9 +42,9 @@
 			"id": "cut_bait",
 			"name": "Cut Bait",
 			"from": {"junk_half_eaten_fish": 1},
-			"effect": "bait",
+			"makes": "junk_cut_bait",
 			"game": "cut_the_bait",
-			"what": "The scraps go on the hook: the next 3 bites come sooner."
+			"what": "A half-eaten fish cut into strips, for the backpack. On a trip it goes on the hook by itself: the next 3 bites come sooner."
 		},
 		{
 			"id": "pearl_ring",
@@ -57,9 +58,9 @@
 			"id": "rakuja_gel",
 			"name": "Rakuja Gel",
 			"from": {"junk_rakuja_vine": 1},
-			"effect": "gel",
+			"makes": "junk_rakuja_gel",
 			"game": "squeeze_the_vine",
-			"what": "The vine's antifreeze gel, rubbed on the reel: snow doesn't make his fights harder until his next fishing trip ends."
+			"what": "The vine's antifreeze gel, for the backpack. On a snowy trip he rubs it on the reel by itself: snow doesn't make his fights harder until that trip ends."
 		}
 	],
 	"games": [
