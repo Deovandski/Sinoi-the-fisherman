@@ -15,6 +15,7 @@ func _init() -> void:
 	_test_effects()
 	_test_prices()
 	_test_market_counter()
+	_test_chew_at_once()
 	_test_lines()
 	if _failures == 0:
 		print("STEEN OK")
@@ -39,9 +40,9 @@ func _test_mornings() -> void:
 	_check(not Steen.morning(save) and Steen.without(save) == 1, "then a day without")
 	Trip.sleep(save)
 	_check(Steen.without(save) == 2, "sleeping is a morning: two days without")
-	Steen.add(save, 3)
+	_check(Steen.add(save, 3) and Steen.without(save) == 0 and Steen.sticks(save) == 2, "chewing again brings him back at once: he chews one the moment he has it (issue #488)")
 	Trip.sleep(save)
-	_check(Steen.without(save) == 0 and Steen.sticks(save) == 2, "chewing again brings him back at once")
+	_check(Steen.without(save) == 0 and Steen.sticks(save) == 1, "and the next morning's as usual")
 
 
 func _test_stages() -> void:
@@ -102,6 +103,24 @@ func _test_market_counter() -> void:
 	save.pearls = 1
 	counter.pick_steen(1)
 	_check(not counter.can_afford(), "no money, no Steen")
+
+
+## Bought while itchy, he chews one at once (issue #488); calm, he keeps it.
+func _test_chew_at_once() -> void:
+	var save: Dictionary = SaveManagerScript.default_data()
+	save.location = "Freeish"
+	save.pearls = 100
+	save.play.steen = {"sticks": 0, "without": 3}
+	_check(Steen.stage_id(save) == "itchy", "three days without: itchy")
+	var counter := MarketCounter.new(save, "Freeish")
+	counter.pick_steen(2)
+	var out := counter.deal()
+	_check(bool(out.get("chewed", false)) and Steen.sticks(save) == 1 and Steen.without(save) == 0 and Steen.stage_id(save) == "calm", "buying Steen while itchy: he chews one at once and calms down")
+	_check(Steen.difficulty(save) == 0.0 and Steen.market_cut(save) == 0.0, "and the itch's effects are gone")
+	counter.pick_steen(1)
+	out = counter.deal()
+	_check(not bool(out.get("chewed", false)) and Steen.sticks(save) == 2, "calm, he keeps the next one for the morning")
+	_check(not Steen.add(save, 0) and not Steen.chew_now(save), "nothing to chew when he's calm")
 
 
 func _test_lines() -> void:

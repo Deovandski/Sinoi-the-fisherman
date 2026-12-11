@@ -841,6 +841,10 @@ func _shown_after_deal(out: Dictionary, had: Dictionary, bought: Array) -> void:
 		_say(tr("Sinoi now carries the %s.") % tr(str(Bags.current(_save.play).name)), Color("ffd166"))
 	elif not bought.is_empty():
 		_say(tr("Sinoi now carries the %s.") % bought[0], Color("ffd166"))
+	elif bool(out.get("chewed", false)):
+		# He went without, so he chewed one at once (issue #488).
+		var left := Steen.sticks(_save)
+		_say(tr_n("Sinoi chews a bundle at once and calms down. Steen for %d more day.", "Sinoi chews a bundle at once and calms down. Steen for %d more days.", left) % left, Color("ffd166"))
 	elif int(out.get("steen", 0)) > 0:
 		var n := Steen.sticks(_save)
 		_say(tr_n("Sinoi has Steen for %d day.", "Sinoi has Steen for %d days.", n) % n, Color("ffd166"))

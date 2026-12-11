@@ -2884,7 +2884,7 @@ msgid "Inn"
 msgstr "Gasthaus"
 
 msgid "Inn and road"
-msgstr ""
+msgstr "Gasthaus und Straße"
 
 msgid "Inns, campfires or his camp."
 msgstr "Gasthäuser, Lagerfeuer oder sein eigenes Lager."
@@ -4870,6 +4870,12 @@ msgstr "Sinoi geht weiter."
 #. data/steen.json: stages.calm.about (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Sinoi chewed his Steen this morning."
 msgstr "Sinoi hat heute Morgen sein Steen gekaut."
+
+#, c-format
+msgid "Sinoi chews a bundle at once and calms down. Steen for %d more day."
+msgid_plural "Sinoi chews a bundle at once and calms down. Steen for %d more days."
+msgstr[0] "Sinoi kaut sofort ein Bündel und beruhigt sich. Steen für %d weiteren Tag."
+msgstr[1] "Sinoi kaut sofort ein Bündel und beruhigt sich. Steen für %d weitere Tage."
 
 msgid "Sinoi chews a bundle of Steen every morning by himself. Without it he gets worse each day: harder fights, bad sleep, then poor prices. It costs more the farther a market is from Sanbi."
 msgstr "Sinoi kaut jeden Morgen von selbst ein Bündel Steen. Ohne wird er jeden Tag schlimmer: schwerere Kämpfe, schlechter Schlaf, dann miese Preise. Je weiter ein Markt von Sanbi weg ist, desto teurer."
