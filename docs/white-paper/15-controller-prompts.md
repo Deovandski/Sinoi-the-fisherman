@@ -4,7 +4,7 @@ Proposal, December 11, 2026 ([#534](https://github.com/Deovandski/Sinoi-the-fish
 
 Deovandski: "make a proposal for the entire ux to have buttons showing when the user is using a controller. I want you to look at Dave the diver for comparison. That game has one of the best controllers experiences I've ever seen."
 
-**Status: proposed.** Nothing here is decided until Deo answers the questions at the end. The work builds on what's already in the game: controllers and the keyboard ([#520](https://github.com/Deovandski/Sinoi-the-fisherman/issues/520), [chapter 14](14-touch-standard.md#controllers-the-keyboard-and-the-mouse-520)), remapping in Settings › Controls ([#528](https://github.com/Deovandski/Sinoi-the-fisherman/issues/528)), the world map's L1/R1 tabs ([#532](https://github.com/Deovandski/Sinoi-the-fisherman/issues/532)), and the Steam release ([#518](https://github.com/Deovandski/Sinoi-the-fisherman/issues/518)).
+**Status: decided** (Deo, 2026-12-11, answering the questions at the end: "1) yes 2) yes 3) yes 4) yes!", and "The mock looks good so you can start building now. And I do agree that we should have let the user override the controller type on the settings."). The work builds on what's already in the game: controllers and the keyboard ([#520](https://github.com/Deovandski/Sinoi-the-fisherman/issues/520), [chapter 14](14-touch-standard.md#controllers-the-keyboard-and-the-mouse-520)), remapping in Settings › Controls ([#528](https://github.com/Deovandski/Sinoi-the-fisherman/issues/528)), the world map's L1/R1 tabs ([#532](https://github.com/Deovandski/Sinoi-the-fisherman/issues/532)), and the Steam release ([#518](https://github.com/Deovandski/Sinoi-the-fisherman/issues/518)).
 
 ## The idea in one picture
 
@@ -102,13 +102,13 @@ Today a controller can already reach every screen (focus, A, B, the pointer). Th
 - remapping changes the glyphs;
 - touch never shows a prompt.
 
-## Questions for Deo
+## Deo's answers (2026-12-11)
 
-1. **Who draws the glyphs?** Drawn in code by us, like the medals (my pick). Or a ready-made free pack (Kenney's input prompts are CC0, but 16 px, too big for a 180 x 320 screen). Or the illustrator later.
-2. **The legend:** always shown while a controller is in use (my pick, like the mock)? Or only for a few seconds after each screen opens?
-3. **Button style:** automatic with a setting to override (my pick)? Or automatic only?
-4. **Dave's "Automate button tapping":** do we want the same for our fast-tap games (hold instead of tap)? It would be its own issue. It's for accessibility, not part of the prompts.
-5. **What did I miss from Dave the Diver?** Anything you loved about its controls that isn't on this page.
+1. **The glyphs are drawn in code by us**, at 1x like the medals.
+2. **The legend always shows** while a controller or the keyboard is in use.
+3. **The button style is picked by itself, and Settings › Controls can override it** ("I do agree that we should have let the user override the controller type on the settings").
+4. **"Hold instead of tap": yes!** Its own issue, for the fast-tap games.
+5. Nothing more from Dave the Diver for now.
 
 ## Sources
 
