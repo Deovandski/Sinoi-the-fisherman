@@ -118,15 +118,15 @@ func _ready() -> void:
 
 
 ## After every track, each music group and the tracks that play in it (issue
-## #419): the main menu, the map and menus, day and night fishing, the inn,
-## the road, and any narrower group in music.json (a place or season), then
+## #419): the main menu, the map and menus, day and night fishing, the inn
+## and the road (one group, #485), and any narrower group in music.json (a place or season), then
 ## the "anywhere" tracks. Tracks a group gets from "anywhere" are marked so.
 ## Last, in red, the tracks no group plays (issue #428).
 func _groups() -> void:
 	_heading(tr("Music groups"))
 	var names := {
 		"title": tr("Main menu"), "world": tr("Map and menus"), "day": tr("Day fishing"),
-		"night": tr("Night fishing"), "inn": tr("Inn"), "road": tr("Road"), "trouble": tr("Itanema and the endings"),
+		"night": tr("Night fishing"), "inn": tr("Inn and road"), "trouble": tr("Itanema and the endings"),
 		"any": tr("Anywhere but the main menu"),
 	}
 	var groups: Array = MusicCatalog.VIBES.duplicate()

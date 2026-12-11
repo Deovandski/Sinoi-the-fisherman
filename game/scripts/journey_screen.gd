@@ -58,7 +58,8 @@ func _ready() -> void:
 		get_tree().change_scene_to_file.call_deferred("res://scenes/play_map.tscn")
 		return
 	_at = int(j.get("at", 0))
-	Sound.music_for("road", "", Seasons.now(_save))
+	# The road plays the inn's music: one group since issue #485.
+	Sound.music_for("inn", "", Seasons.now(_save))
 	var bg := ColorRect.new()
 	bg.color = Color("124e89")
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)

@@ -2984,9 +2984,12 @@ msgstr ""
 
 #: scripts/journey_screen.gd
 #: scripts/play_map.gd
-#: scripts/sounds_screen.gd
 #: scripts/ui/explainers.gd
 msgid "Inn"
+msgstr ""
+
+#: scripts/sounds_screen.gd
+msgid "Inn and road"
 msgstr ""
 
 #: scripts/play_map.gd
@@ -4652,10 +4655,6 @@ msgstr ""
 
 #. data/places.json: Blood.water
 msgid "Rivers, mountain lakes"
-msgstr ""
-
-#: scripts/sounds_screen.gd
-msgid "Road"
 msgstr ""
 
 #: scripts/debug_menu.gd
