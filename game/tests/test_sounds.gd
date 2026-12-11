@@ -81,7 +81,7 @@ func _init() -> void:
 		_check(MusicCatalog.all().has(f), "assets/music/%s.ogg has a line in music.json" % f)
 	var title_tracks: Array[String] = audio.tracks_for("title")
 	title_tracks.sort()
-	_check(title_tracks == ["blue-scales-slow", "fish-for-life", "fish-for-life-bossa-style"], "the main menu plays the intro songs: Blue Scales (slow) and both Fish for Life (#419, #426, #498) (%s)" % str(title_tracks))
+	_check(title_tracks == ["blue-scales-slow", "fish-for-life", "fish-for-life-bossa-style", "week-or-weekend"], "the main menu plays the intro songs: Blue Scales (slow), both Fish for Life and Week or Weekend (#419, #426, #498, #500) (%s)" % str(title_tracks))
 	_check(audio.tracks_for("day").has("fish-for-life") and audio.tracks_for("day").has("fish-for-life-bossa-style"), "day fishing can play both Fish for Life tracks (#419)")
 	var night: Array[String] = audio.tracks_for("night")
 	_check(night.has("sincera") and night.has("sway-do-reggae-banjo") and not night.has("lifes-good"), "night fishing plays night songs, not day ones")
@@ -140,7 +140,7 @@ func _test_fast_screens() -> void:
 	for b in Loans.bounties({"play": {"day": 3}}, "Sanbi"):
 		_check(TripScreen.big_fight({"id": str(b.fish)}), "a Forway bounty fish (%s) is a big fight" % b.fish)
 	_check(MusicCatalog.tags_of("week-or-weekend-feeling-high") == ["chill", "voiced", "day"], "Week or Weekend Feeling High is chill, voiced, day (Deo)")
-	_check(MusicCatalog.tags_of("week-or-weekend") == ["chill", "voiced", "day"], "Week or Weekend is chill, voiced, day (Deo)")
+	_check(MusicCatalog.tags_of("week-or-weekend") == ["intro", "chill", "voiced", "day"], "Week or Weekend is intro, chill, voiced, day (Deo, #500)")
 
 
 ## Every track's tags are known ones; every track is voiced or instrumental

@@ -213,28 +213,28 @@
       ],
       "stats": {
         "start": "2026-12-04",
-        "end": "2026-12-06",
-        "commit": "0f81ab6",
-        "days": 3,
-        "commits": 91,
-        "commits_total": 377,
-        "pull_requests": 40,
-        "lines_gdscript": 30990,
-        "lines_python": 6609,
-        "lines_web": 4115,
-        "tests": 31,
-        "fish": 12,
-        "modes": 28,
+        "end": "2026-12-11",
+        "commit": "a90b2e2",
+        "days": 8,
+        "commits": 324,
+        "commits_total": 610,
+        "pull_requests": 138,
+        "lines_gdscript": 43424,
+        "lines_python": 8395,
+        "lines_web": 7280,
+        "tests": 44,
+        "fish": 65,
+        "modes": 27,
         "places": 23,
         "achievements": 28,
-        "tracks": 6,
+        "tracks": 19,
         "game_languages": 15,
         "site_languages": 15,
-        "game_strings": 1168,
-        "save_version": 36,
-        "issues_opened": 51,
-        "issues_closed": 39,
-        "issues_total": 165
+        "game_strings": 1779,
+        "save_version": 51,
+        "issues_opened": 133,
+        "issues_closed": 136,
+        "issues_total": 247
       },
       "shots": {
         "pr": 229,
@@ -246,7 +246,7 @@
     {
       "id": "0.4",
       "title": "Version 0.4.x",
-      "from": "PENDING",
+      "from": "be2b286",
       "to": null,
       "summary": "Picks up where 0.3 ended, on the way to production.",
       "available": [
@@ -283,7 +283,32 @@
           "alt": "The journal: every fish with its picture, its numbers as tiles, where it lives and a line of lore, with the merchants on a second tab",
           "caption": "The journal"
         }
-      ]
+      ],
+      "stats": {
+        "start": "2026-12-11",
+        "end": "2026-12-11",
+        "commit": "be2b286",
+        "days": 1,
+        "commits": 1,
+        "commits_total": 611,
+        "pull_requests": 0,
+        "lines_gdscript": 43428,
+        "lines_python": 8395,
+        "lines_web": 7280,
+        "tests": 44,
+        "fish": 65,
+        "modes": 27,
+        "places": 23,
+        "achievements": 28,
+        "tracks": 19,
+        "game_languages": 15,
+        "site_languages": 15,
+        "game_strings": 1779,
+        "save_version": 51,
+        "issues_opened": 1,
+        "issues_closed": 1,
+        "issues_total": 248
+      }
     }
   ]
 }
