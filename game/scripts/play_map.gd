@@ -510,13 +510,15 @@ func _build_popup() -> void:
 	var save: Dictionary = SaveManager.data
 	var kind := Weather.at(int(save.play.get("day", 1)), _selected)
 	# Tap a fish for its pop-up, priced at this place's market (issue #290).
-	var weather_chips := FishChips.new(Weather.icon(kind), Weather.changes(kind), save, tr("%s today") % Weather.label(kind), Weather.describe(kind))
+	# Only the fish there will be more of (issue #494; the ▼ and ✕ fish were
+	# too many chips). The weather's icon stays, so holding it still tells.
+	var weather_chips := FishChips.new(Weather.icon(kind), Weather.changes(kind), save, tr("%s today") % Weather.label(kind), Weather.describe(kind), true)
 	weather_chips.place = _selected
 	_box.add_child(weather_chips)
 	var season := Seasons.now(save)
 	var season_changes := Seasons.changes(season)
-	if not (season_changes.more.is_empty() and season_changes.fewer.is_empty() and season_changes.none.is_empty()):
-		var season_chips := FishChips.new(Seasons.icon(season), season_changes, save, Seasons.label(season), Seasons.describe(season))
+	if FishChips.has_positive(season_changes):
+		var season_chips := FishChips.new(Seasons.icon(season), season_changes, save, Seasons.label(season), Seasons.describe(season), true)
 		season_chips.place = _selected
 		_box.add_child(season_chips)
 	# Notices as chips under the season (issue #305; Deo picked B, grouped

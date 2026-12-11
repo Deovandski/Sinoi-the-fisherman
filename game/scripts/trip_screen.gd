@@ -179,12 +179,14 @@ func _add_chips() -> void:
 	box.add_theme_constant_override("separation", 1)
 	var kind := _weather()
 	var w := Weather.changes(kind)
-	if not (w.more.is_empty() and w.fewer.is_empty() and w.none.is_empty() and int(w.fight) == 0):
-		box.add_child(FishChips.new(Weather.icon(kind), w, _save, tr("%s today") % Weather.label(kind), Weather.describe(kind)))
+	# Only the fish there will be more of (issue #494): a row with none of
+	# those (and no change to the fights) isn't shown.
+	if FishChips.has_positive(w):
+		box.add_child(FishChips.new(Weather.icon(kind), w, _save, tr("%s today") % Weather.label(kind), Weather.describe(kind), true))
 	var season := Seasons.now(_save)
 	var sc := Seasons.changes(season)
-	if not (sc.more.is_empty() and sc.fewer.is_empty() and sc.none.is_empty()):
-		box.add_child(FishChips.new(Seasons.icon(season), sc, _save, Seasons.label(season), Seasons.describe(season)))
+	if FishChips.has_positive(sc):
+		box.add_child(FishChips.new(Seasons.icon(season), sc, _save, Seasons.label(season), Seasons.describe(season), true))
 	# Days without Steen make every fight harder (issue #435).
 	if Steen.difficulty(_save) > 0.0:
 		box.add_child(FishChips.new(HudIcons.icon("steen"), {"fight": 1}, _save, Steen.stage_name(_save), Steen.stage_about(_save)))

@@ -94,6 +94,7 @@ func _init() -> void:
 				counts[season] += 1
 	_check(counts.winter * 2 < counts.summer, "a winter trip brings far fewer Magatum than a summer one (%d vs %d)" % [counts.winter, counts.summer])
 	_test_chips()
+	_test_positive_chips()
 
 	if _failures == 0:
 		print("All weather tests passed.")
@@ -130,6 +131,22 @@ func _test_chips() -> void:
 	var chips := row.get_children().filter(func(c): return c is FishChips.Chip).size()
 	_check(chips == rain.more.size() + rain.fewer.size() + rain.none.size() + (1 if int(rain.fight) != 0 else 0), "a chip per change (%d)" % chips)
 	row.free()
+
+
+## The map's place pop-up and a trip show only the fish there will be more
+## of (issue #494).
+func _test_positive_chips() -> void:
+	var winter := Seasons.changes("winter")
+	var save := {"journal": {}, "play": {"progress": {"level": 1, "xp": 0, "points": 0, "skills": {"sense": 0}}}}
+	var row := FishChips.new(Seasons.icon("winter"), winter, save, "Winter", Seasons.describe("winter"), true)
+	var chips := row.get_children().filter(func(c): return c is FishChips.Chip)
+	_check(chips.size() == winter.more.size() + (1 if int(winter.get("fight", 0)) != 0 else 0), "only the more-of fish (%d of %d)" % [chips.size(), winter.more.size() + winter.fewer.size() + winter.none.size()])
+	_check(chips.all(func(c): return c.mark > 0 or c.fight), "no red or grey fish")
+	row.free()
+	_check(FishChips.has_positive({"more": ["sanbi"], "fewer": [], "none": []}) and not FishChips.has_positive({"more": [], "fewer": ["sanbi"], "none": ["fihi"]}), "a row of only fewer fish isn't shown")
+	var fewer := FishChips.new(null, {"more": [], "fewer": ["sanbi"], "none": []}, save, "Fog", "Fewer fish.", true)
+	_check(not fewer.get_children().any(func(c): return c is Label and c.text == "Fewer fish."), "and fewer left out isn't \"as usual\"")
+	fewer.free()
 
 
 func _check(ok: bool, label: String) -> void:

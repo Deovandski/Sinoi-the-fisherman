@@ -10,9 +10,13 @@ extends HFlowContainer
 ## issue #247). Tap a fish for its pop-up, Sinoi saying it (FishPopup, issue
 ## #290; every chip row beside it that names the fish adds its line); tap
 ## the hook for the row's sentence. Wraps when it's long.
+## With `positive_only` (the map's place pop-up and a trip, issue #494;
+## Deovandski: "Only do the positive one because there's too many chips on
+## screen") it shows only the fish there will be more of: the red ▼ and grey
+## ✕ fish are left out, and holding the row still says the whole sentence.
 ##
 ##   var chips := FishChips.new(Weather.icon(kind), Weather.changes(kind), save,
-##       Weather.label(kind), Weather.describe(kind))
+##       Weather.label(kind), Weather.describe(kind), true)   # only the ▲ fish
 ##   chips.place = here        # the market the pop-up prices at (default: where Sinoi is)
 ##   chips.journal = false     # no Journal button where leaving would lose something
 ##   box.add_child(chips)
@@ -30,7 +34,7 @@ var _save := {}
 var _explain: Explain
 
 
-func _init(p_icon: Texture2D, p_changes: Dictionary, save: Dictionary, p_title := "", sentence := "") -> void:
+func _init(p_icon: Texture2D, p_changes: Dictionary, save: Dictionary, p_title := "", sentence := "", positive_only := false) -> void:
 	icon = p_icon
 	changes = p_changes
 	title = p_title
@@ -52,20 +56,35 @@ func _init(p_icon: Texture2D, p_changes: Dictionary, save: Dictionary, p_title :
 			if _explain != null:
 				_explain.fire())
 		add_child(hook)
-	for key in ["more", "fewer", "none"]:
+	for key in (["more"] if positive_only else ["more", "fewer", "none"]):
 		var mark: int = {"more": 1, "fewer": -1, "none": 0}[key]
 		for id in changes.get(key, []):
 			var chip := Chip.new(_art(str(id)), mark, not _known(save, str(id)))
 			chip.tapped.connect(open_fish.bind(str(id), mark))
 			add_child(chip)
-	# Nothing changes: say so beside the icon ("Fish bite as usual.").
-	if get_child_count() <= (1 if icon != null else 0) and sentence != "":
+	# Nothing changes: say so beside the icon ("Fish bite as usual."). (Only
+	# when nothing changes at all: fewer fish left out isn't "as usual".)
+	if get_child_count() <= (1 if icon != null else 0) and sentence != "" and is_plain(changes):
 		var plain := UiParts.small_label(Color("c0cbdc"))
 		plain.text = sentence
 		plain.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(plain)
 	if title != "" or sentence != "":
 		_explain = Explain.attach(self, title if title != "" else sentence, sentence if title != "" else "", icon)
+
+
+## True when `p_changes` changes nothing: no fish and no fight.
+static func is_plain(p_changes: Dictionary) -> bool:
+	for key in ["more", "fewer", "none"]:
+		if not (p_changes.get(key, []) as Array).is_empty():
+			return false
+	return int(p_changes.get("fight", 0)) == 0
+
+
+## True when the row would show anything with `positive_only`: a fish with
+## more of it, or a fight that changes.
+static func has_positive(p_changes: Dictionary) -> bool:
+	return not (p_changes.get("more", []) as Array).is_empty() or int(p_changes.get("fight", 0)) != 0
 
 
 ## What this row does to `id`: 1 more, -1 fewer, 0 none, null if nothing.
