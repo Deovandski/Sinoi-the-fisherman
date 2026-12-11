@@ -115,7 +115,7 @@ func _test_new_songs() -> void:
 	# Deo's corrections to Claude's guesses.
 	for t in ["blue-scales-slow", "fishing-for-a-future", "lifes-good", "lifes-good-too", "lifes-good-whistling-away"]:
 		_check(MusicCatalog.tags_of(t).has("voiced"), "%s is voiced (Deo)" % t)
-	for t in ["sincera", "sincera-too"]:
+	for t in ["sincera", "sincera-too", "nocturnal-haze"]:
 		_check(MusicCatalog.tags_of(t).has("instrumental"), "%s is instrumental (Deo)" % t)
 
 
