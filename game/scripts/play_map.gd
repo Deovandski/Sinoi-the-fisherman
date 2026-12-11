@@ -24,8 +24,9 @@ const SCROLLBAR_W := 0.0
 const INNER_W := POPUP_W - 8.0 - SCROLLBAR_W # the column's width
 const SIDE_SLACK := 8.0                      # how far the pop-up must not fit before it changes side
 
-var _season: Button
 var _date: Button
+## The footer's buttons on the right, kept the same width (issue #490).
+var _same_size: Array = []
 var _bottom: HFlowContainer
 var _footer: ColorRect
 var _scroll: ScrollContainer
@@ -144,10 +145,10 @@ func _ready() -> void:
 	_box.size_flags_horizontal = Control.SIZE_FILL
 	_scroll.add_child(_box)
 
-	# The season, the day and the weather, side by side in the middle of the
-	# bottom edge (issue #186; the season was a badge top left, #154, and the
-	# day and weather were in the top bar, #146 and #145). The season and the
-	# day open the calendar.
+	# The season and the day in one button on the left (issue #490; the season
+	# was a badge top left, #154, then the season and the day were two buttons
+	# in the middle, #186), and the backpack, Sinoi's level and the journal on
+	# the right, all three the same size. The day button opens the calendar.
 	# A footer of their own (issue #188): the map stops above it and the
 	# place pop-up never covers it. It takes the space the map leaves.
 	_footer = ColorRect.new()
@@ -156,19 +157,21 @@ func _ready() -> void:
 	_footer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_footer)
 	# A row that wraps onto a second line when a language runs long (#346).
-	_bottom = UiParts.flow_row(4, true)
+	_bottom = UiParts.flow_row(4)
 	_bottom.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	_bottom.offset_left = 4
+	_bottom.offset_right = -4
 	_bottom.minimum_size_changed.connect(func(): _layout_footer.call_deferred())
 	_bottom.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_bottom)
-	var season := Seasons.now(SaveManager.data)
-	_season = UiParts.small_button(Seasons.label(season), func(): get_tree().change_scene_to_file("res://scenes/calendar.tscn"))
-	_season.icon = Seasons.icon(season)
-	_season.tooltip_text = tr("Calendar")
-	_bottom.add_child(_season)
 	_date = UiParts.small_button("", func(): get_tree().change_scene_to_file("res://scenes/calendar.tscn"))
 	_date.tooltip_text = tr("Calendar")
 	_bottom.add_child(_date)
+	# The space between the day on the left and the three on the right.
+	var gap := Control.new()
+	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_bottom.add_child(gap)
 	# The weather button went (issue #401): the place pop-up says what the
 	# weather does there. The backpack (with how many fish are in it), Sinoi's
 	# level and skills (gold when a skill point waits, issue #82) and the
@@ -191,13 +194,14 @@ func _ready() -> void:
 		JournalBack.scene = "res://scenes/play_map.tscn"
 		get_tree().change_scene_to_file("res://scenes/journal.tscn"))
 	journal.icon = HudIcons.journal()
+	journal.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	journal.tooltip_text = tr("Journal")
 	_bottom.add_child(journal)
 	Explain.attach(journal, func() -> Dictionary: return Explainers.journal())
-	for b in [_season, _date, _pack_button, sinoi, journal]:
+	_same_size = [_pack_button, sinoi, journal]
+	for b in [_date, _pack_button, sinoi, journal]:
 		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	Explain.attach(_season, func() -> Dictionary: return Explainers.season(SaveManager.data))
-	Explain.attach(_date, func() -> Dictionary: return Explainers.date())
+	Explain.attach(_date, func() -> Dictionary: return Explainers.today(SaveManager.data))
 	_refresh_pack_count()
 
 	_danger = DangerBar.new()
@@ -375,8 +379,21 @@ func footer_height() -> float:
 	return maxf(maxf(FOOTER_MIN, row), size.y - _map.offset_top - _map.map_size().y)
 
 
-## The map stops at the footer, and the season, day and weather sit in the
-## middle of it.
+## The backpack, the level and the journal, as wide and tall as the biggest
+## of them (issue #490: the journal, with only its icon, was smaller).
+func _same_width() -> void:
+	var w := 0.0
+	var h := 0.0
+	for b in _same_size:
+		w = maxf(w, FitButton.natural_width(b, (b as Button).text))
+		h = maxf(h, (b as Control).get_combined_minimum_size().y)
+	# After each button's own deferred fit (FitButton sets its least width
+	# that way), so this one is the last word; FitButton keeps a wider ask.
+	for b in _same_size:
+		(b as Control).set_deferred("custom_minimum_size", Vector2(w, h))
+
+
+## The map stops at the footer, and the day and the buttons sit in it.
 func _layout_footer() -> void:
 	var h := footer_height()
 	_map.offset_bottom = -h
@@ -1224,7 +1241,11 @@ func _refresh_status() -> void:
 		child.queue_free()
 	# The Vraki date (issue #144) is at the bottom (issue #186); here, the money.
 	if _date != null:
-		_date.text = VrakiDate.short(int(play.get("day", 1)))
+		# The season and the day, "Winter - Adrian 46" (issue #490).
+		var season := Seasons.now(SaveManager.data)
+		_date.text = "%s - %s" % [Seasons.label(season), VrakiDate.short(int(play.get("day", 1)))]
+		_date.icon = Seasons.icon(season)
+		_same_width.call_deferred()
 	var purse := Money.text("%s", [int(SaveManager.data.get("pearls", 0))], 7, Color("d7e6ec"))
 	_status.add_child(purse)
 	Explain.attach(purse, func() -> Dictionary: return Explainers.money())
@@ -1275,6 +1296,7 @@ func _refresh_pack_count() -> void:
 	var count := bag.fish().size()   # gear doesn't count (issue #45)
 	_pack_button.text = str(count)
 	_pack_button.tooltip_text = tr_n("Backpack: %d fish", "Backpack: %d fish", count) % count
+	_same_width.call_deferred()
 
 
 ## A stop's name on the route line (no wrapping).

@@ -107,7 +107,7 @@ func _popups(code: String, name: String, screen: Node) -> void:
 			await _popup(code, "main › Report issue after a crash", ReportPanel.show_for(screen, true))
 			var cards := {
 				"money": Explainers.money(), "energy": Explainers.energy(), "backpack": Explainers.backpack(),
-				"date": Explainers.date(), "where": Explainers.where(), "when": Explainers.when(),
+				"date": Explainers.date(), "today": Explainers.today(save), "where": Explainers.where(), "when": Explainers.when(),
 				"go fishing": Explainers.go_fishing(), "travel": Explainers.travel(), "road": Explainers.road(),
 				"all fish": Explainers.all_fish(), "deal": Explainers.deal(), "help box": Explainers.help_box(),
 				"danger": Explainers.danger(save), "level": Explainers.level(save),
