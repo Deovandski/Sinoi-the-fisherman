@@ -1,7 +1,8 @@
 extends SceneTree
 ## The Time Keeper (issue #467): the lore's sixteen half timehunks, the dial
 ## maths ported from HusbandOutWorld's time-keeper.js, the game's clock and
-## its energy, sunset and sunrise, a new day he's awake for, and waiting.
+## its energy, sunset and sunrise, a new day he's awake for, and waiting;
+## and the watch is the series' picture (issue #491).
 ## Run: godot --headless --path game -s res://tests/test_time_keeper.gd
 
 const SaveManagerScript := preload("res://scripts/autoload/save_manager.gd")
@@ -15,6 +16,7 @@ func _init() -> void:
 	_test_energy()
 	_test_sun()
 	_test_waits()
+	_test_picture()
 	if _failures == 0:
 		print("All Time Keeper tests passed.")
 	quit(_failures)
@@ -101,6 +103,27 @@ func _test_waits() -> void:
 	_check(TimeKeeper.rest_until_dusk(save) == "" and int(save.pearls) == 50 - TimeKeeper.rest_price(), "resting until dusk is paid")
 	_check(TimeKeeper.minute(save) == TimeKeeper.sunset() and int(save.play.energy) == Skills.max_energy(save) and int(save.play.day) == 2, "he rests until dusk, same day, with his energy back")
 	_check(TimeKeeper.rest_until_dusk(save) == "night", "no resting until dusk by night")
+
+
+## The watch is the series' Time Keeper picture (issue #491), shrunk so its
+## dial is exactly each watch's radius (tools/time_keeper_art.py).
+func _test_picture() -> void:
+	var pic: Dictionary = TimeKeeper.data().picture
+	var dial: Dictionary = TimeKeeper.data().dial
+	for r in [7, 10, 36]:   # the map's place pop-up, a trip, the panel
+		var path := TimeKeeperWatch.PICTURE % r
+		_check(ResourceLoader.exists(path), "a picture for the %d px watch" % r)
+		if not ResourceLoader.exists(path):
+			continue
+		var tex: Texture2D = load(path)
+		var s: float = r / float(dial.outer)
+		_check(tex.get_width() == roundi(float(pic.w) * s) and tex.get_height() == roundi(float(pic.h) * s), "the %d px picture's dial is %d px" % [r, r])
+		var w := TimeKeeperWatch.new(r)
+		_check(w.custom_minimum_size == tex.get_size(), "the %d px watch is as big as its picture" % r)
+		w.free()
+	var odd := TimeKeeperWatch.new(5)
+	_check(odd.custom_minimum_size.x > 0.0, "a size with no picture still draws the pixel watch")
+	odd.free()
 
 
 func _check(condition: bool, label: String) -> void:
