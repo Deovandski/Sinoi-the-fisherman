@@ -26,6 +26,10 @@ func _ready() -> void:
 	# The game closed unexpectedly last time: offer to report it (issue #475).
 	if BugReport.crashed():
 		(func(): ReportPanel.show_for(self, true)).call_deferred()
+	# The save was from an older version (issue #514): say so, once.
+	elif SaveManager.older_dropped:
+		SaveManager.older_dropped = false
+		(func(): _older_save_notice()).call_deferred()
 
 
 func _build() -> void:
@@ -300,3 +304,12 @@ func _on_play() -> void:
 		return
 	MapOpening.from_home()   # the whole world, zooming in (issue #297); through the intro too
 	get_tree().change_scene_to_file("res://scenes/play_map.tscn" if seen else "res://scenes/intro.tscn")
+
+
+## Before 1.0 an older version's save doesn't load (issue #514): a card says
+## this is a new game, and that the old save is kept on this device.
+func _older_save_notice() -> void:
+	var dialog := CatchDialog.new()
+	add_child(dialog)
+	dialog.chosen.connect(func(_i: int): dialog.queue_free(), CONNECT_ONE_SHOT)
+	dialog.open(HudIcons.icon("notice"), tr("A new game"), [tr("This version of the game can't load saves from older versions until version 1.0, so Sinoi starts over. Your old save is kept on this device.")], [tr("OK")])

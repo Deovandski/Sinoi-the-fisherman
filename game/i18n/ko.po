@@ -254,6 +254,9 @@ msgstr "누군가 물에 빠뜨린 목걸이나 팔찌."
 msgid "A new Egua takes his old one in part payment."
 msgstr "새 에구아를 사면 지금 에구아를 값의 일부로 받아줘요."
 
+msgid "A new game"
+msgstr "새 게임"
+
 msgid "A night at the road inn."
 msgstr "길가 여관에서 보낸 밤."
 
@@ -5630,6 +5633,9 @@ msgstr "이 JSON은 Sinoi the Fisherman 세이브가 아닙니다."
 msgid "That save comes from a newer version of the game. Update the game first."
 msgstr "더 새로운 버전의 세이브입니다. 먼저 게임을 업데이트하세요."
 
+msgid "That save comes from an older version of the game. Until version 1.0, older saves can't be loaded."
+msgstr "그 저장 파일은 게임의 옛 버전에서 왔어요. 버전 1.0 전까지는 옛 저장 파일을 불러올 수 없어요."
+
 msgid "That save has no version number."
 msgstr "이 세이브에는 버전 번호가 없습니다."
 
@@ -5974,6 +5980,9 @@ msgstr "이것"
 
 msgid "This market doesn't buy Hash fish"
 msgstr "이 시장은 해시 물고기를 사지 않아요"
+
+msgid "This version of the game can't load saves from older versions until version 1.0, so Sinoi starts over. Your old save is kept on this device."
+msgstr "버전 1.0 전까지 이 버전의 게임은 옛 버전의 저장 파일을 불러올 수 없어서, 시노이는 처음부터 다시 시작해요. 옛 저장 파일은 이 기기에 남겨 두었어요."
 
 #. data/backpack.json: bags.leather.about
 msgid "Three tabs: room for 12 Sanbi."

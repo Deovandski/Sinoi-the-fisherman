@@ -263,10 +263,6 @@
   "en": "test scripts",
   "t": "테스트 스크립트"
  },
- "62bc44bbe061": {
-  "en": "Deo, 2026-12-02: \"We can completely blow up the save mode and not have to worry about migrations and such until we hit V1 and launch.\" Every change to the format bumps its version; an older save keeps what still fits.",
-  "t": "Deo, 2026-12-02: \"V1으로 출시하기 전까지는 저장 방식을 완전히 갈아엎어도 마이그레이션 같은 걸 걱정할 필요가 없어요.\" 형식을 바꿀 때마다 버전을 올리고, 오래된 저장 데이터는 아직 맞는 부분을 유지해요."
- },
  "63f34dd21172": {
   "en": "Older",
   "t": "더 오래됨"
@@ -534,6 +530,10 @@
  "b0823d7eb4e6": {
   "en": "pulls every name players see into the translations",
   "t": "플레이어가 보는 모든 이름을 번역으로 보냄"
+ },
+ "b0898b52e97f": {
+  "en": "Deo, 2026-12-02: \"We can completely blow up the save mode and not have to worry about migrations and such until we hit V1 and launch.\" Every change to the format bumps its version, and an older save starts a fresh game: the game keeps the old file and says so.",
+  "t": "Deo, 2026-12-02: \"V1으로 출시하기 전까지는 저장 방식을 완전히 갈아엎어도 마이그레이션 같은 걸 걱정할 필요가 없어요.\" 형식을 바꿀 때마다 버전을 올리고, 오래된 저장 데이터는 새 게임으로 시작해요. 게임은 옛 파일을 남겨 두고 그렇게 알려 줘요."
  },
  "b149eabaf973": {
   "en": "Built at deploy",

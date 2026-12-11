@@ -40,26 +40,15 @@ func _init() -> void:
 	_check(int(other.data.pearls) == 7, "rejected imports leave data untouched")
 
 	# Missing keys are filled and wrong types are replaced by defaults.
-	var partial: Dictionary = other.apply_json('{"format": "sinoi-save", "version": 1, "pearls": "lots"}')
+	var partial: Dictionary = other.apply_json('{"format": "sinoi-save", "version": %d, "pearls": "lots"}' % SaveManagerScript.VERSION)
 	_check(partial.ok, "partial save is accepted")
 	_check(int(other.data.pearls) == Trip.start_pearls(), "wrong-typed value falls back to the default")
 	_check(other.data.has("settings") and other.data.settings.has("left_handed"), "missing keys are filled")
 	_check(float(other.data.settings.get("music_volume")) == 1.0 and float(other.data.settings.get("sounds_volume")) == 1.0, "music and sound effects start at full volume")
+	_check(str(other.data.location) == "Sanbi" and other.data.play.intro_seen == false and int(other.data.play.progress.level) == 1, "a save with no play section gets a new one, at Sanbi, level 1")
 
-	# No migrations before 1.0: an older save keeps what still fits and its
-	# prototype results start fresh.
-	var v8: Dictionary = other.apply_json('{"format": "sinoi-save", "version": 8, "pearls": 9, "catches": [{"fish": "karkoi", "pearls": 3, "quality": 1, "size_cm": 20.0, "streak": 0, "caught_at": "a"}], "journal": {"karkoi": {"caught": 1, "pearls_total": 3, "biggest_cm": 20.0, "biggest_quality": 1, "best_quality": 1, "first_caught_at": "a", "last_caught_at": "a"}}, "playtest": {"layouts": {"one_box_gap40_80": {"fight_modes": {"slide_guide": {"difficulty": 5, "levels": {}}}}}, "streak": {"current": 3, "best": 4}}}')
-	_check(v8.ok, "an older (version 8) save is accepted")
-	_check(int(other.data.version) == SaveManagerScript.VERSION, "it becomes the current version")
-	_check(int(other.data.pearls) == 9 and other.data.catches.size() == 1, "it keeps pearls and catches")
-	_check(int(other.data.journal.karkoi.caught) == 1, "it keeps the journal")
-	_check(other.data.playtest.fight_modes.is_empty() and not other.data.playtest.has("layouts"), "its prototype results start fresh")
-	_check(int(other.data.playtest.streak.best) == 0, "its fish-test streak starts fresh too")
-	var v1: Dictionary = other.apply_json('{"format": "sinoi-save", "version": 1, "pearls": 5}')
-	_check(v1.ok and int(other.data.pearls) == 5, "a version 1 save still loads what fits")
-	_check(str(other.data.location) == "Sanbi", "an older save starts at Sanbi")
-	_check(other.data.play.intro_seen == false, "an older save gets the play section")
-	_check(int(other.data.play.progress.level) == 1, "an older save starts at level 1")
+	_older_saves(other)
+
 	# Version 36 (issue #307): the backpack in tabs, and the tabs' colours.
 	var v36: Dictionary = SaveManagerScript.new().default_data()
 	_check(typeof(v36.play.get("tab_colors")) == TYPE_ARRAY, "a new save has the tabs' colours")
@@ -75,11 +64,11 @@ func _init() -> void:
 
 	# Version 41 (issue #269): a legend's catch and backpack piece say so.
 	var v41: Node = SaveManagerScript.new()
-	_check(SaveManagerScript.VERSION >= 41 and v41.apply_json('{"format": "sinoi-save", "version": 41, "pearls": 5, "catches": [{"fish": "hash_sanbi", "pearls": 0, "quality": 1, "size_cm": 300.0, "streak": 0, "caught_at": "a", "legend": true}]}').ok and bool(v41.data.catches[0].get("legend", false)), "a legend's catch keeps its legend mark")
+	_check(SaveManagerScript.VERSION >= 41 and v41.apply_json('{"format": "sinoi-save", "version": %d, "pearls": 5, "catches": [{"fish": "hash_sanbi", "pearls": 0, "quality": 1, "size_cm": 300.0, "streak": 0, "caught_at": "a", "legend": true}]}' % SaveManagerScript.VERSION).ok and bool(v41.data.catches[0].get("legend", false)), "a legend's catch keeps its legend mark")
 
 	# Version 42 (issue #429): the months bought from each shark.
 	var v42: Node = SaveManagerScript.new()
-	_check(SaveManagerScript.VERSION >= 42 and v42.apply_json('{"format": "sinoi-save", "version": 42, "pearls": 5, "play": {"loans": {"sharks": {"sanbi": {"owed": 400.0, "due_day": 61, "late": 0}}, "bought": {"sanbi": 1}}}}').ok and Loans.times_bought(v42.data, "sanbi") == 1, "the months bought from a shark are kept")
+	_check(SaveManagerScript.VERSION >= 42 and v42.apply_json('{"format": "sinoi-save", "version": %d, "pearls": 5, "play": {"loans": {"sharks": {"sanbi": {"owed": 400.0, "due_day": 61, "late": 0}}, "bought": {"sanbi": 1}}}}' % SaveManagerScript.VERSION).ok and Loans.times_bought(v42.data, "sanbi") == 1, "the months bought from a shark are kept")
 
 	_check(typeof(SaveManagerScript.new().default_data().playtest.get("backpack")) == TYPE_DICTIONARY, "the backpack test has a place in the save")
 	# Playtest results survive a round trip.
@@ -150,13 +139,13 @@ func _init() -> void:
 	quit(1 if _failures > 0 else 0)
 
 
-## Version 43 (issue #435): Sinoi's Steen habit. An older save gets a fresh
-## one (no migrations before 1.0); a current one keeps its days without.
+## Version 43 (issue #435): Sinoi's Steen habit. A save without one gets a
+## fresh one; a save with one keeps its days without.
 func _steen_habit() -> void:
 	var v42: Node = SaveManagerScript.new()
-	_check(SaveManagerScript.VERSION >= 43 and v42.apply_json('{"format": "sinoi-save", "version": 42, "pearls": 5, "play": {"day": 40}}').ok and Steen.without(v42.data) == 0 and Steen.sticks(v42.data) > 0, "an older save starts with a fresh Steen habit")
+	_check(SaveManagerScript.VERSION >= 43 and v42.apply_json(('{"format": "sinoi-save", "version": %d, "pearls": 5, "play": {"day": 40}}' % SaveManagerScript.VERSION)).ok and Steen.without(v42.data) == 0 and Steen.sticks(v42.data) > 0, "a save without a Steen habit starts with a fresh one")
 	var v43: Node = SaveManagerScript.new()
-	_check(v43.apply_json('{"format": "sinoi-save", "version": 43, "pearls": 5, "play": {"steen": {"sticks": 2, "without": 5}}}').ok and Steen.sticks(v43.data) == 2 and Steen.without(v43.data) == 5, "the Steen habit is kept")
+	_check(v43.apply_json(('{"format": "sinoi-save", "version": %d, "pearls": 5, "play": {"steen": {"sticks": 2, "without": 5}}}' % SaveManagerScript.VERSION)).ok and Steen.sticks(v43.data) == 2 and Steen.without(v43.data) == 5, "the Steen habit is kept")
 	v42.free()
 	v43.free()
 
@@ -171,7 +160,7 @@ func _battery_saver() -> void:
 	BatterySaver.apply({"battery_saver": true})
 	_check(Engine.max_fps == BatterySaver.FPS, "on: at most %d frames a second" % BatterySaver.FPS)
 	var v43: Node = SaveManagerScript.new()
-	_check(SaveManagerScript.VERSION >= 44 and v43.apply_json('{"format": "sinoi-save", "version": 43, "pearls": 5, "settings": {"music_volume": 0.5}}').ok and not BatterySaver.is_on(v43.data.settings), "an older save gets it off")
+	_check(SaveManagerScript.VERSION >= 44 and v43.apply_json(('{"format": "sinoi-save", "version": %d, "pearls": 5, "settings": {"music_volume": 0.5}}' % SaveManagerScript.VERSION)).ok and not BatterySaver.is_on(v43.data.settings), "a save without the setting has it off")
 	v43.free()
 	# A save with it on turns the cap on when the game starts.
 	var file := FileAccess.open("user://test_battery_save.json", FileAccess.WRITE)
@@ -190,11 +179,37 @@ func _battery_saver() -> void:
 
 
 ## Version 45 (issue #456): a journey remembers where he slept at each
-## circle. A journey from an older save carries on, with none remembered yet.
+## circle. A journey saved without them carries on, with none remembered yet.
 func _journey_slept() -> void:
 	var v44: Node = SaveManagerScript.new()
-	_check(SaveManagerScript.VERSION >= 45 and v44.apply_json('{"format": "sinoi-save", "version": 44, "pearls": 5, "play": {"journey": {"from": "Forway", "to": "Sanbi", "day": 3, "at": 2}}}').ok and str(v44.data.play.journey.get("to", "")) == "Sanbi" and not v44.data.play.journey.has("slept"), "an older save's journey carries on, with no nights remembered yet")
+	_check(SaveManagerScript.VERSION >= 45 and v44.apply_json(('{"format": "sinoi-save", "version": %d, "pearls": 5, "play": {"journey": {"from": "Forway", "to": "Sanbi", "day": 3, "at": 2}}}' % SaveManagerScript.VERSION)).ok and str(v44.data.play.journey.get("to", "")) == "Sanbi" and not v44.data.play.journey.has("slept"), "a journey without the nights carries on, with none remembered yet")
 	v44.free()
+
+
+## Before 1.0, an older version's save doesn't load (issue #514; Deovandski:
+## "Anyone that has an older version has to start a fresh game"). An import
+## says why; the game's own save is kept aside and a new game starts.
+func _older_saves(other: Node) -> void:
+	other.data.pearls = 7
+	var v52: Dictionary = other.apply_json('{"format": "sinoi-save", "version": %d, "pearls": 9}' % (SaveManagerScript.VERSION - 1))
+	_check(not v52.ok and v52.get("older", false), "the version before this one is refused")
+	_check(str(v52.message).contains("older"), "and the message says it's from an older version")
+	_check(int(other.data.pearls) == 7, "the game in play is left alone")
+	_check(not other.apply_json('{"format": "sinoi-save", "version": 1, "pearls": 5}').ok, "so is the first version")
+	var file := FileAccess.open("user://test_older_save.json", FileAccess.WRITE)
+	file.store_string('{"format": "sinoi-save", "version": %d, "pearls": 444}' % (SaveManagerScript.VERSION - 1))
+	file.close()
+	var starting: Node = SaveManagerScript.new()
+	starting.save_path = "user://test_older_save.json"
+	starting.load_local()
+	_check(int(starting.data.pearls) == Trip.start_pearls() and not bool(starting.data.play.intro_seen), "an older local save: a new game, from the intro")
+	_check(starting.older_dropped, "and the home screen will say so")
+	_check(FileAccess.get_file_as_string(starting.older_path()).contains('"pearls": 444'), "the older save is kept as %s" % starting.older_path())
+	_check(not FileAccess.file_exists(starting.unreadable_path()), "not as an unreadable one")
+	for path in [starting.save_path, starting.older_path()]:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+	starting.free()
+	_check(SaveManagerScript.VERSION >= 53, "the reset version (53)")
 
 
 func _check(condition: bool, label: String) -> void:

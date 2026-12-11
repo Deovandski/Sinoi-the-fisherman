@@ -263,10 +263,6 @@
   "en": "test scripts",
   "t": "テストスクリプト"
  },
- "62bc44bbe061": {
-  "en": "Deo, 2026-12-02: \"We can completely blow up the save mode and not have to worry about migrations and such until we hit V1 and launch.\" Every change to the format bumps its version; an older save keeps what still fits.",
-  "t": "Deo、2026-12-02：「V1 でローンチするまでは、セーブ形式を完全に作り直しても移行とかを気にしなくていい。」形式を変えるたびにバージョンを上げ、古いセーブはまだ合う部分を残します。"
- },
  "63f34dd21172": {
   "en": "Older",
   "t": "古い"
@@ -534,6 +530,10 @@
  "b0823d7eb4e6": {
   "en": "pulls every name players see into the translations",
   "t": "プレイヤーが目にする名前をすべて翻訳に回す"
+ },
+ "b0898b52e97f": {
+  "en": "Deo, 2026-12-02: \"We can completely blow up the save mode and not have to worry about migrations and such until we hit V1 and launch.\" Every change to the format bumps its version, and an older save starts a fresh game: the game keeps the old file and says so.",
+  "t": "Deo、2026-12-02：「V1 でローンチするまでは、セーブ形式を完全に作り直しても移行とかを気にしなくていい。」形式を変えるたびにバージョンを上げ、古いセーブでは新しいゲームが始まります。古いファイルは残し、そのことを伝えます。"
  },
  "b149eabaf973": {
   "en": "Built at deploy",

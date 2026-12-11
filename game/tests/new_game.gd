@@ -1,7 +1,7 @@
 extends Node
 ## A new game starts with the starting pearls (issue #135): with no save, with
-## an unreadable save, and when the intro is reached before Play (Debug ›
-## Intro). Run with the autoloads on:
+## an unreadable save, with an older version's save (issue #514, before 1.0),
+## and when the intro is reached before Play (Debug › Intro). Run with the autoloads on:
 ##   godot --headless --path game res://tests/new_game.tscn
 ## and look for NEW GAME OK.
 
@@ -25,6 +25,22 @@ func _ready() -> void:
 	save.data.pearls = 999
 	save.load_local()
 	_check(int(save.data.pearls) == start, "an unreadable save: a new game with %d pearls" % int(save.data.pearls))
+	# An older version's save (issue #514): a new game, and the home screen
+	# says so once.
+	f = FileAccess.open(save.save_path, FileAccess.WRITE)
+	f.store_string('{"format": "sinoi-save", "version": %d, "pearls": 999, "play": {"intro_seen": true}}' % (save.VERSION - 1))
+	f.close()
+	save.older_dropped = false
+	save.load_local()
+	_check(int(save.data.pearls) == start and not bool(save.data.play.intro_seen), "an older save: a new game from the intro, %d pearls" % int(save.data.pearls))
+	_check(save.older_dropped, "the home screen will say why")
+	var home: Node = load("res://scenes/main.tscn").instantiate()
+	get_tree().root.add_child(home)
+	for i in 3:
+		await get_tree().process_frame
+	_check(not save.older_dropped and home.get_children().any(func(c): return c is CatchDialog and c.visible), "it says so, once")
+	home.queue_free()
+	await get_tree().process_frame
 	# Pearls added before Play (a debug test screen), then Debug › Intro.
 	save.data.pearls = 750
 	save.data.play.intro_seen = false
@@ -34,7 +50,7 @@ func _ready() -> void:
 	save.data.pearls = 640
 	await _finish_intro()
 	_check(int(save.data.pearls) == 640, "watching the intro again keeps the purse")
-	for p in [save.save_path, save.unreadable_path()]:
+	for p in [save.save_path, save.unreadable_path(), save.older_path()]:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(p))
 	if _failures == 0:
 		print("NEW GAME OK")

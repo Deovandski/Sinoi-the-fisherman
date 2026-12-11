@@ -255,6 +255,9 @@ msgstr "किसी का पानी में गिरा हार या
 msgid "A new Egua takes his old one in part payment."
 msgstr "नई एगुआ लेने पर पुरानी एगुआ दाम के एक हिस्से में ले ली जाती है।"
 
+msgid "A new game"
+msgstr "नया खेल"
+
 msgid "A night at the road inn."
 msgstr "रास्ते की सराय में एक रात।"
 
@@ -5683,6 +5686,9 @@ msgstr "यह JSON Sinoi the Fisherman का सेव नहीं है।"
 msgid "That save comes from a newer version of the game. Update the game first."
 msgstr "यह सेव गेम के नए वर्शन का है। पहले गेम अपडेट करें।"
 
+msgid "That save comes from an older version of the game. Until version 1.0, older saves can't be loaded."
+msgstr "वह सेव खेल के पुराने संस्करण का है। संस्करण 1.0 तक पुराने सेव लोड नहीं हो सकते।"
+
 msgid "That save has no version number."
 msgstr "इस सेव में कोई वर्शन नंबर नहीं है।"
 
@@ -6028,6 +6034,9 @@ msgstr "यह"
 
 msgid "This market doesn't buy Hash fish"
 msgstr "यह बाज़ार हैश मछलियाँ नहीं ख़रीदता"
+
+msgid "This version of the game can't load saves from older versions until version 1.0, so Sinoi starts over. Your old save is kept on this device."
+msgstr "संस्करण 1.0 तक खेल का यह संस्करण पुराने संस्करणों के सेव लोड नहीं कर सकता, इसलिए सिनोई फिर से शुरू करता है। आपका पुराना सेव इस डिवाइस पर रखा है।"
 
 #. data/backpack.json: bags.leather.about
 msgid "Three tabs: room for 12 Sanbi."
