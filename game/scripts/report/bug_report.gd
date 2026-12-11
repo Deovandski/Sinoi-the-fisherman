@@ -12,10 +12,16 @@ extends RefCounted
 ## the title, the player's words and what the game adds for debugging filled
 ## in. The player sees it all first and presses Submit there.
 ##
-## A crash: start() marks the session as running (user://running); a clean
-## exit, or going to the background, clears the mark (stop()). A mark still
-## there at the next start means the game closed unexpectedly, and the main
-## menu offers to report it, with the errors that session left (ErrorLog).
+## A crash: start() marks the session as running; a clean exit, or going to
+## the background, clears the mark (stop()). A mark still there at the next
+## start means the game closed unexpectedly, and the main menu offers to
+## report it, with the errors that session left (ErrorLog).
+## Where the mark lives: user://running, but on the web the browser's local
+## storage (issue #505; Deovandski: "this message is appearing after every
+## update"). The web's user:// files reach the browser's storage a moment
+## after they change, and a page being reloaded (the update button, a pull
+## to refresh) is gone before that moment, so the mark's removal was lost and
+## every update looked like a crash. Local storage is written at once.
 ##
 ##   BugReport.start()                       # Lifecycle, at launch
 ##   BugReport.crashed()                     # true if the last session didn't end well
@@ -23,6 +29,8 @@ extends RefCounted
 ##   BugReport.send(title, words, save)      # opens it
 
 const RUNNING := "user://running"
+## The web's mark (issue #505), in the browser's local storage.
+const WEB_KEY := "sinoi-running"
 ## The longest address browsers and GitHub take comfortably.
 const MAX_URL := 7500
 
@@ -38,17 +46,31 @@ static func start() -> void:
 	if _started:
 		return
 	_started = true
-	_crashed = FileAccess.file_exists(RUNNING)
+	if _web():
+		# A string back, never a bare true/false: a JavaScript boolean from
+		# eval() didn't compare as one, and the script stopped here.
+		var was: Variant = JavaScriptBridge.eval("(function () { try { return localStorage.getItem('%s') || ''; } catch (e) { return ''; } })()" % WEB_KEY, true)
+		_crashed = was is String and was != ""
+		# The file mark from before #505 is ignored (it was left by every
+		# reload), and goes.
+		if FileAccess.file_exists(RUNNING):
+			DirAccess.remove_absolute(RUNNING)
+	else:
+		_crashed = FileAccess.file_exists(RUNNING)
 	_previous = ErrorLog.previous()
 	if FileAccess.file_exists(ErrorLog.PATH):
 		DirAccess.remove_absolute(ErrorLog.PATH)
 	logger = ErrorLog.new()
 	OS.add_logger(logger)
+	print("BugReport: the last session %s" % ("closed unexpectedly" if _crashed else "ended well"))
 	mark()
 
 
 ## The session is running (again, after the background).
 static func mark() -> void:
+	if _web():
+		JavaScriptBridge.eval("try { localStorage.setItem('%s', new Date().toISOString()); } catch (e) {}" % WEB_KEY, true)
+		return
 	var f := FileAccess.open(RUNNING, FileAccess.WRITE)
 	if f != null:
 		f.store_string(Time.get_datetime_string_from_system(true))
@@ -58,8 +80,16 @@ static func mark() -> void:
 ## The session ended well (or went to the background, where the system may
 ## close it without a crash).
 static func stop() -> void:
+	if _web():
+		JavaScriptBridge.eval("try { localStorage.removeItem('%s'); } catch (e) {}" % WEB_KEY, true)
+		return
 	if FileAccess.file_exists(RUNNING):
 		DirAccess.remove_absolute(RUNNING)
+
+
+## On the web the mark lives in local storage (issue #505).
+static func _web() -> bool:
+	return OS.has_feature("web")
 
 
 ## True if the last session ended without stop(): the game crashed or was

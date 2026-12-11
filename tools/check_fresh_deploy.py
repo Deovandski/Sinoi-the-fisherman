@@ -11,7 +11,9 @@ the worker's CACHE_VERSION (as every real export does). It checks that:
   1. the first visit after the deploy runs the new page and script;
   2. once the browser updates the worker, the saved copies are the new ones;
   3. the game still opens offline;
-  4. the landing page isn't controlled by the game's worker.
+  4. the landing page isn't controlled by the game's worker;
+  5. coming back after a deploy isn't taken for a crash (issue #505): the
+     game's "running" mark (local storage) is gone when the next page starts.
 Prints a table and exits 1 if any check fails. Needs Python Playwright
 (pip install playwright) and Chrome or Chromium.
 """
@@ -66,6 +68,7 @@ STATE_JS = """async () => {
         caches: saved.length,
         controlled: !!navigator.serviceWorker.controller,
         engine: typeof Engine !== 'undefined',
+        crash_mark: self.__sinoiMarkAtStart || null,
     };
 }""".replace("MARK", MARK)
 
@@ -76,6 +79,8 @@ async def run(base: str, play: pathlib.Path, chrome: str, profile: str) -> list:
     async with async_playwright() as p:
         ctx = await p.chromium.launch_persistent_context(profile, executable_path=chrome, args=[
             "--no-sandbox", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
+        # What the game's "running" mark was as each page started (issue #505).
+        await ctx.add_init_script("try { self.__sinoiMarkAtStart = localStorage.getItem('sinoi-running'); } catch (e) {}")
         page = ctx.pages[0]
 
         async def visit(label: str, wait=6000):
@@ -124,6 +129,8 @@ def main() -> None:
         ("after the worker updates, saved copies are new", state["after the worker updates"]["saved_new"]),
         ("offline: the new game still opens", state["offline"]["engine"] and state["offline"]["script"] == 2),
         ("landing page isn't controlled by the game's worker", not state["landing page"]["controlled"]),
+        ("coming back after a deploy isn't taken for a crash", not state["1st visit after the deploy"]["crash_mark"]
+         and not state["after the worker updates"]["crash_mark"]),
     ]
     print("| Step | Page | Script | Saved copies new | Controlled |")
     print("| --- | --- | --- | --- | --- |")
