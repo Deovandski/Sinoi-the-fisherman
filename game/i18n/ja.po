@@ -3515,6 +3515,10 @@ msgstr "外れ"
 msgid "Missed the net"
 msgstr "網を外した"
 
+#, c-format
+msgid "Missing: %s."
+msgstr "足りない：%s。"
+
 msgid "Mixed ages"
 msgstr "年齢まちまち"
 
@@ -3708,6 +3712,9 @@ msgstr "このモードのデモはまだない"
 msgid "No Door Lodge"
 msgstr "ノー・ドア・ロッジ"
 
+msgid "No energy left."
+msgstr "体力がない。"
+
 msgid "No fish caught this month yet"
 msgstr "今月はまだ一匹も釣れていない"
 
@@ -3801,6 +3808,10 @@ msgstr "まだ釣れていない。"
 msgid "Not enough money for it yet"
 msgstr "まだお金が足りない"
 
+#, c-format
+msgid "Not known yet: Sinoi has never held %s."
+msgstr "まだ知らない：シノイは%sを手にしたことがない。"
+
 msgid "Not met yet: borrow from him to be able to write to him."
 msgstr "まだ会っていない：借りれば手紙を出せるようになる。"
 
@@ -3830,9 +3841,6 @@ msgstr "カウンターに何もない"
 
 msgid "Nothing owed."
 msgstr "借りはない。"
-
-msgid "Nothing to craft yet. Some of the junk that comes up on the line can be made into something: once Sinoi has held what a recipe takes, it shows here."
-msgstr "まだ作れるものはない。釣れたガラクタの中には何かに作り変えられるものがある：レシピの材料を全部一度でも手にしたら、ここに出てくる。"
 
 msgid "Nothing to fish here yet."
 msgstr "ここではまだ釣れるものがない。"

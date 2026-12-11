@@ -3558,6 +3558,10 @@ msgstr "चूक गए"
 msgid "Missed the net"
 msgstr "जाल चूका"
 
+#, c-format
+msgid "Missing: %s."
+msgstr "कमी: %s।"
+
 msgid "Mixed ages"
 msgstr "मिली-जुली उम्र"
 
@@ -3751,6 +3755,9 @@ msgstr "इस मोड का अभी कोई डेमो नहीं"
 msgid "No Door Lodge"
 msgstr "नो डोर लॉज"
 
+msgid "No energy left."
+msgstr "ऊर्जा नहीं बची।"
+
 msgid "No fish caught this month yet"
 msgstr "इस महीने अभी कोई मछली नहीं पकड़ी"
 
@@ -3844,6 +3851,10 @@ msgstr "अभी पकड़ी नहीं।"
 msgid "Not enough money for it yet"
 msgstr "अभी इसके लिए पैसे कम हैं"
 
+#, c-format
+msgid "Not known yet: Sinoi has never held %s."
+msgstr "अभी पता नहीं: सिनोई के पास कभी %s नहीं रहा।"
+
 msgid "Not met yet: borrow from him to be able to write to him."
 msgstr "अभी नहीं मिले: उससे उधार लें, तब उसे लिख पाएँगे।"
 
@@ -3873,9 +3884,6 @@ msgstr "काउंटर पर कुछ नहीं"
 
 msgid "Nothing owed."
 msgstr "कुछ बकाया नहीं।"
-
-msgid "Nothing to craft yet. Some of the junk that comes up on the line can be made into something: once Sinoi has held what a recipe takes, it shows here."
-msgstr "अभी बनाने को कुछ नहीं। डोर के साथ ऊपर आया कुछ कबाड़ किसी चीज़ में बदला जा सकता है: जब सिनोई के पास कभी किसी नुस्खे की सारी चीज़ें रही हों, वह यहाँ दिखेगा।"
 
 msgid "Nothing to fish here yet."
 msgstr "यहाँ अभी पकड़ने को कुछ नहीं।"

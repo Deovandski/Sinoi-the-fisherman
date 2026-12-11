@@ -4167,6 +4167,11 @@ msgstr ""
 msgid "Missed the net"
 msgstr ""
 
+#: scripts/ui/craft_panel.gd
+#, c-format
+msgid "Missing: %s."
+msgstr ""
+
 #: scripts/skills.gd
 msgid "Mixed ages"
 msgstr ""
@@ -4399,6 +4404,10 @@ msgstr ""
 msgid "No Door Lodge"
 msgstr ""
 
+#: scripts/ui/craft_panel.gd
+msgid "No energy left."
+msgstr ""
+
 #: scripts/calendar_screen.gd
 msgid "No fish caught this month yet"
 msgstr ""
@@ -4511,6 +4520,11 @@ msgstr ""
 msgid "Not enough money for it yet"
 msgstr ""
 
+#: scripts/ui/craft_panel.gd
+#, c-format
+msgid "Not known yet: Sinoi has never held %s."
+msgstr ""
+
 #: scripts/ui/shark_status.gd
 msgid "Not met yet: borrow from him to be able to write to him."
 msgstr ""
@@ -4551,10 +4565,6 @@ msgstr ""
 
 #: scripts/ui/shark_status.gd
 msgid "Nothing owed."
-msgstr ""
-
-#: scripts/ui/craft_panel.gd
-msgid "Nothing to craft yet. Some of the junk that comes up on the line can be made into something: once Sinoi has held what a recipe takes, it shows here."
 msgstr ""
 
 #: scripts/play_map.gd

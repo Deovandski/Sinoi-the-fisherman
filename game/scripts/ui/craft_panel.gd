@@ -24,20 +24,14 @@ var _outcome := ""
 
 
 ## Opens the bench over the screen `from` is on. `where_text` is its
-## first line ("At the inn", "By the fire").
+## first line ("At the inn", "By the fire"). Every recipe shows; the ones he
+## can't make are greyed out with why (why_not).
 static func open(from: Node, where_text := "") -> CraftPanel:
 	var panel := CraftPanel.new()
 	panel.where = where_text
 	var host: Node = from.get_tree().current_scene if from.get_tree().current_scene != null else from.get_tree().root
 	host.add_child(panel)
 	return panel
-
-
-## Whether there's anything to show: a recipe he knows (after noticing
-## what's in his backpack now).
-static func has_recipes(save: Dictionary) -> bool:
-	Crafting.notice(save, Bags.backpack(save.play))
-	return not Crafting.known(save).is_empty()
 
 
 func _ready() -> void:
@@ -106,11 +100,14 @@ func _build() -> void:
 	var on := _effects_line()
 	if on != "":
 		_box.add_child(UiParts.paragraph(on, 7, Color("b5e6ff")))
+	# Every recipe, the ones he knows first; the rest are greyed out, with
+	# why (Deovandski, on #507).
 	var known := Crafting.known(_save)
-	if known.is_empty():
-		_box.add_child(UiParts.paragraph(tr("Nothing to craft yet. Some of the junk that comes up on the line can be made into something: once Sinoi has held what a recipe takes, it shows here."), 7, Color("8b9bb4")))
 	for r in known:
-		_box.add_child(_card(r))
+		_box.add_child(_card(r, true))
+	for r in Crafting.recipes():
+		if not known.has(r):
+			_box.add_child(_card(r, false))
 
 
 ## What a craft has left on the line: cut bait, the Rakuja gel.
@@ -124,11 +121,13 @@ func _effects_line() -> String:
 	return " ".join(parts)
 
 
-func _card(r: Dictionary) -> PanelContainer:
+func _card(r: Dictionary, known: bool) -> PanelContainer:
 	var card := PanelContainer.new()
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color("262435")
-	style.border_color = Color("8b6d9c") if Crafting.has_materials(_bag, r) else Color("3a4466")
+	style.border_color = Color("8b6d9c") if known and Crafting.has_materials(_bag, r) else Color("3a4466")
+	if not known:
+		card.modulate = Color(1, 1, 1, 0.6)
 	style.set_border_width_all(1)
 	style.set_content_margin_all(4)
 	card.add_theme_stylebox_override("panel", style)
@@ -154,10 +153,37 @@ func _card(r: Dictionary) -> PanelContainer:
 	var game: Dictionary = Crafting.game(str(r.game))
 	col.add_child(UiParts.paragraph(tr("Craft game: %s") % tr(str(game.get("name", r.game))), 7, Color("b55088")))
 	var b := UiParts.button(tr("Craft"), func(): _craft(r), 8)
-	b.disabled = not Crafting.can_make(_save, _bag, r)
+	b.disabled = not known or not Crafting.can_make(_save, _bag, r)
 	b.set_meta("recipe", str(r.id))
 	col.add_child(b)
+	var why := why_not(_save, _bag, r, known)
+	if why != "":
+		var note := UiParts.paragraph(why, 7, Color("f6a66f"))
+		note.set_meta("why", str(r.id))
+		col.add_child(note)
 	return card
+
+
+## Why `r` can't be made now, in a few words ("" when it can): he has never
+## held what it takes, he's missing some of it, or he has no energy left.
+static func why_not(save: Dictionary, bag: Backpack, r: Dictionary, known: bool) -> String:
+	var from: Dictionary = r.get("from", {})
+	if not known:
+		var unseen := []
+		for id in from:
+			if not Crafting.seen(save).has(str(id)):
+				unseen.append(TranslationServer.translate(str(Junk.entry(str(id)).get("name", id))))
+		return TranslationServer.translate("Not known yet: Sinoi has never held %s.") % ", ".join(unseen)
+	var missing := []
+	for id in from:
+		var short := int(from[id]) - Crafting.held(bag, str(id))
+		if short > 0:
+			missing.append("%d %s" % [short, TranslationServer.translate(str(Junk.entry(str(id)).get("name", id)))])
+	if not missing.is_empty():
+		return TranslationServer.translate("Missing: %s.") % ", ".join(missing)
+	if int(save.get("play", {}).get("energy", 0)) < Crafting.bars():
+		return TranslationServer.translate("No energy left.")
+	return ""
 
 
 ## The picture on a recipe's card: what it makes, else its first material.

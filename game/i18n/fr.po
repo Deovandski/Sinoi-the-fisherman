@@ -3558,6 +3558,10 @@ msgstr "Manqué"
 msgid "Missed the net"
 msgstr "Épuisette ratée"
 
+#, c-format
+msgid "Missing: %s."
+msgstr "Il manque : %s."
+
 msgid "Mixed ages"
 msgstr "Âges mêlés"
 
@@ -3751,6 +3755,9 @@ msgstr "Pas encore de démo pour ce mode"
 msgid "No Door Lodge"
 msgstr "No Door Lodge"
 
+msgid "No energy left."
+msgstr "Plus d'énergie."
+
 msgid "No fish caught this month yet"
 msgstr "Aucun poisson pêché ce mois-ci"
 
@@ -3844,6 +3851,10 @@ msgstr "Pas encore pêché."
 msgid "Not enough money for it yet"
 msgstr "Pas encore assez d'argent"
 
+#, c-format
+msgid "Not known yet: Sinoi has never held %s."
+msgstr "Pas encore connue : Sinoi n'a jamais eu %s."
+
 msgid "Not met yet: borrow from him to be able to write to him."
 msgstr "Pas encore rencontré : emprunte-lui de l'argent pour pouvoir lui écrire."
 
@@ -3873,9 +3884,6 @@ msgstr "Rien sur le comptoir"
 
 msgid "Nothing owed."
 msgstr "Rien de dû."
-
-msgid "Nothing to craft yet. Some of the junk that comes up on the line can be made into something: once Sinoi has held what a recipe takes, it shows here."
-msgstr "Rien à fabriquer pour l'instant. Certains déchets qui remontent au bout de la ligne servent à quelque chose : dès que Sinoi a eu tout ce qu'une recette demande, elle apparaît ici."
 
 msgid "Nothing to fish here yet."
 msgstr "Rien à pêcher ici pour l'instant."

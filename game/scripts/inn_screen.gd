@@ -87,8 +87,7 @@ func _build() -> void:
 		_box.add_child(row)
 	if not TimeKeeper.is_night(_save):
 		_box.add_child(_rest_card(full))
-	if CraftPanel.has_recipes(_save):
-		_box.add_child(_craft_card())
+	_box.add_child(_craft_card())
 	for id in Inn.options(_save):
 		if id == Inn.HOME:
 			var home := Button.new()

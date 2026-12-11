@@ -896,8 +896,7 @@ static func _short(n: int) -> String:
 ## loan shark. Pressing one opens its screen.
 func _build_places() -> void:
 	# The town's services on one row (Market, Trader, Embassy, Loans), and
-	# where he stops on another (Sleep, Craft); Deovandski, issue #351. With
-	# no recipe known yet, Sleep stays on the first row.
+	# where he stops on another (Sleep, Craft); Deovandski, issue #351.
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 3)
 	if Market.has_market(_selected):
@@ -928,22 +927,16 @@ func _build_places() -> void:
 	# The loan shark (issue #85): one in every region with a market.
 	if Loans.has_shark(_selected):
 		row.add_child(_place_button("shark", tr("Loan shark"), tr("Loans"), func(): get_tree().change_scene_to_file("res://scenes/shark.tscn")))
-	# Sleep (issue #126): free at home in Sanbi, an inn anywhere else.
+	if row.get_child_count() > 0:
+		_box.add_child(row)
+	# Sleep (issue #126): free at home in Sanbi, an inn anywhere else; and
+	# crafting (issue #351; Deovandski: "in a city", home included).
+	var stop := HBoxContainer.new()
+	stop.add_theme_constant_override("separation", 3)
 	var home := Inn.at_home(SaveManager.data)
-	var sleep := _place_button("home" if home else "inn", tr("Sleep at home (free)") if home else tr("Inn"), tr("Sleep"), func(): InnScreen.go_to_bed(self))
-	# Crafting (issue #351; Deovandski: "in a city", home included), once he
-	# knows a recipe.
-	if CraftPanel.has_recipes(SaveManager.data):
-		var stop := HBoxContainer.new()
-		stop.add_theme_constant_override("separation", 3)
-		stop.add_child(sleep)
-		stop.add_child(_place_button("craft", tr("Craft"), tr("Craft"), _open_craft))
-		if row.get_child_count() > 0:
-			_box.add_child(row)
-		_box.add_child(stop)
-		return
-	row.add_child(sleep)
-	_box.add_child(row)
+	stop.add_child(_place_button("home" if home else "inn", tr("Sleep at home (free)") if home else tr("Inn"), tr("Sleep"), func(): InnScreen.go_to_bed(self)))
+	stop.add_child(_place_button("craft", tr("Craft"), tr("Craft"), _open_craft))
+	_box.add_child(stop)
 
 
 ## The craft bench over the map (issue #351). Closing it shows his energy

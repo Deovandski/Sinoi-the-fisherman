@@ -3515,6 +3515,10 @@ msgstr "พลาด"
 msgid "Missed the net"
 msgstr "สวิงพลาด"
 
+#, c-format
+msgid "Missing: %s."
+msgstr "ขาด: %s"
+
 msgid "Mixed ages"
 msgstr "อายุปนกัน"
 
@@ -3708,6 +3712,9 @@ msgstr "โหมดนี้ยังไม่มีเดโม"
 msgid "No Door Lodge"
 msgstr "ลอดจ์โนดอร์"
 
+msgid "No energy left."
+msgstr "ไม่มีพลังเหลือแล้ว"
+
 msgid "No fish caught this month yet"
 msgstr "เดือนนี้ยังไม่ได้ปลาเลย"
 
@@ -3801,6 +3808,10 @@ msgstr "ยังจับไม่ได้"
 msgid "Not enough money for it yet"
 msgstr "เงินยังไม่พอ"
 
+#, c-format
+msgid "Not known yet: Sinoi has never held %s."
+msgstr "ยังไม่รู้: ซีนอยไม่เคยมี %s"
+
 msgid "Not met yet: borrow from him to be able to write to him."
 msgstr "ยังไม่เคยเจอ: ยืมเงินเขาก่อนจึงจะเขียนถึงเขาได้"
 
@@ -3830,9 +3841,6 @@ msgstr "ไม่มีอะไรบนเคาน์เตอร์"
 
 msgid "Nothing owed."
 msgstr "ไม่มีหนี้"
-
-msgid "Nothing to craft yet. Some of the junk that comes up on the line can be made into something: once Sinoi has held what a recipe takes, it shows here."
-msgstr "ยังไม่มีอะไรให้ประดิษฐ์ ขยะบางอย่างที่ติดเบ็ดขึ้นมาทำเป็นของได้ เมื่อซีนอยเคยถือของครบตามสูตรแล้ว สูตรจะขึ้นที่นี่"
 
 msgid "Nothing to fish here yet."
 msgstr "ที่นี่ยังไม่มีอะไรให้ตก"

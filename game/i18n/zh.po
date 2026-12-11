@@ -3515,6 +3515,10 @@ msgstr "没中"
 msgid "Missed the net"
 msgstr "没网住"
 
+#, c-format
+msgid "Missing: %s."
+msgstr "缺少：%s。"
+
 msgid "Mixed ages"
 msgstr "老少混杂"
 
@@ -3708,6 +3712,9 @@ msgstr "这个模式还没有演示"
 msgid "No Door Lodge"
 msgstr "诺多尔小屋"
 
+msgid "No energy left."
+msgstr "没有体力了。"
+
 msgid "No fish caught this month yet"
 msgstr "本月还没钓到鱼"
 
@@ -3801,6 +3808,10 @@ msgstr "还没钓到。"
 msgid "Not enough money for it yet"
 msgstr "钱还不够"
 
+#, c-format
+msgid "Not known yet: Sinoi has never held %s."
+msgstr "还不会：西诺伊从没拿到过%s。"
+
 msgid "Not met yet: borrow from him to be able to write to him."
 msgstr "还没见过：向他借过钱才能给他写信。"
 
@@ -3830,9 +3841,6 @@ msgstr "柜台上什么都没有"
 
 msgid "Nothing owed."
 msgstr "不欠钱。"
-
-msgid "Nothing to craft yet. Some of the junk that comes up on the line can be made into something: once Sinoi has held what a recipe takes, it shows here."
-msgstr "还没有能做的东西。钓上来的一些垃圾可以做成东西：西诺伊一旦拿到过某个配方要的全部材料，它就会出现在这里。"
 
 msgid "Nothing to fish here yet."
 msgstr "这里还没有可钓的。"

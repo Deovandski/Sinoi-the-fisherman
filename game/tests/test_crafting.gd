@@ -22,6 +22,7 @@ func _init() -> void:
 	_test_bait()
 	_test_gel()
 	_test_junk_rules()
+	_test_why_not()
 	_check(SaveManagerScript.VERSION >= 52, "the save knows crafting (version 52)")
 	if _failures == 0:
 		print("CRAFTING OK")
@@ -182,6 +183,27 @@ func _test_junk_rules() -> void:
 	_add(bag, "junk_braided_rope")
 	_add(bag, "junk_old_boot")
 	_check(Junk.pieces(bag).size() == 1 and str(Junk.pieces(bag)[0].item) == "junk_old_boot", "the embassy's cleanup takes junk, not what he made")
+
+
+func _test_why_not() -> void:
+	var save: Dictionary = SaveManagerScript.default_data()
+	var bag := Bags.backpack(save.play)
+	var r := Crafting.recipe("white_ink")
+	var why := CraftPanel.why_not(save, bag, r, false)
+	_check(why.contains("White Coral") and why.contains("Empty Nari Gel Vial"), "an unknown recipe says what he has never held (%s)" % why)
+	_add(bag, "junk_white_coral")
+	Crafting.notice(save, bag)
+	why = CraftPanel.why_not(save, bag, r, false)
+	_check(not why.contains("White Coral") and why.contains("Empty Nari Gel Vial"), "only what he hasn't held yet (%s)" % why)
+	_add(bag, "junk_empty_nari_gel_vial")
+	Crafting.notice(save, bag)
+	bag.remove(bag.fish().filter(func(p): return str(p.item) == "junk_white_coral")[0])
+	why = CraftPanel.why_not(save, bag, r, true)
+	_check(why.contains("1 White Coral") and not why.contains("Vial"), "a known recipe says what's missing (%s)" % why)
+	_add(bag, "junk_white_coral")
+	_check(CraftPanel.why_not(save, bag, r, true) == "", "nothing missing, nothing to say")
+	save.play.energy = 0
+	_check(CraftPanel.why_not(save, bag, r, true) != "", "no energy says so")
 
 
 func _add(bag: Backpack, item: String) -> void:

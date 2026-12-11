@@ -3515,6 +3515,10 @@ msgstr "Hụt"
 msgid "Missed the net"
 msgstr "Trượt vợt"
 
+#, c-format
+msgid "Missing: %s."
+msgstr "Còn thiếu: %s."
+
 msgid "Mixed ages"
 msgstr "Lẫn lộn tuổi"
 
@@ -3708,6 +3712,9 @@ msgstr "Chế độ này chưa có minh họa"
 msgid "No Door Lodge"
 msgstr "No Door Lodge"
 
+msgid "No energy left."
+msgstr "Hết năng lượng."
+
 msgid "No fish caught this month yet"
 msgstr "Tháng này chưa câu được con nào"
 
@@ -3801,6 +3808,10 @@ msgstr "Chưa câu được."
 msgid "Not enough money for it yet"
 msgstr "Chưa đủ tiền"
 
+#, c-format
+msgid "Not known yet: Sinoi has never held %s."
+msgstr "Chưa biết: Sinoi chưa từng có %s."
+
 msgid "Not met yet: borrow from him to be able to write to him."
 msgstr "Chưa gặp: vay ông ta để có thể viết thư cho ông ta."
 
@@ -3830,9 +3841,6 @@ msgstr "Trên quầy chưa có gì"
 
 msgid "Nothing owed."
 msgstr "Không nợ gì."
-
-msgid "Nothing to craft yet. Some of the junk that comes up on the line can be made into something: once Sinoi has held what a recipe takes, it shows here."
-msgstr "Chưa có gì để làm. Một số rác câu lên được có thể làm thành thứ gì đó: khi Sinoi đã từng có đủ những gì một công thức cần, nó sẽ hiện ở đây."
 
 msgid "Nothing to fish here yet."
 msgstr "Ở đây chưa có gì để câu."

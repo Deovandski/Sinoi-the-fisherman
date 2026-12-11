@@ -172,6 +172,11 @@ func _popups(code: String, name: String, screen: Node) -> void:
 			bench.set("_note_value", 11)
 			bench.call("_build")
 			await _popup(code, "inn › Craft", bench)
+			# Nothing known yet: every recipe greyed out, with why.
+			var seen_before: Array = (save.play.craft_seen as Array).duplicate()
+			save.play.craft_seen = []
+			await _popup(code, "inn › Craft, nothing known", CraftPanel.open(screen, TranslationServer.translate("At the inn.")))
+			save.play.craft_seen = seen_before
 		"boat_chart":
 			# The chart with the most zones and the longest names: Triangle,
 			# Otherside Strait picked, so its lore line shows (issue #432).

@@ -130,7 +130,7 @@ func _ready() -> void:
 	row.add_child(_hurry)
 	Explain.attach(_hurry, func() -> Dictionary: return Explainers.road())
 	# On a boat he can craft on deck (issue #351; Deovandski: "or on boat
-	# travelling"), once he knows a recipe.
+	# travelling").
 	_craft = FitButton.new(tr("Craft"), 8)
 	_craft.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_craft.pressed.connect(_open_craft)
@@ -258,7 +258,7 @@ func _refresh() -> void:
 	_title.text = (tr("Heading back to %s") if _back() else tr("On the road to %s")) % _name(_goal())
 	_status.text = (tr("Circle %d of %d · %s") % [clampi(_at, 1, n), n, VrakiDate.short(day)] if _at >= 1 else VrakiDate.short(day)) + " · " + Travel.way_name(_way(), _trip)
 	_turn.text = tr("Go on to %s") % _name(str(_trip.to)) if _back() else tr("Turn back")
-	_craft.visible = on_water() and CraftPanel.has_recipes(_save)
+	_craft.visible = on_water()
 
 
 func _process(delta: float) -> void:
@@ -347,7 +347,7 @@ func _night(i: int, extra: int, slow := 0) -> void:
 	card.show_event({"title": tr("Night falls"), "text": ask}, choices)
 	card.chosen.connect(func(choice: Dictionary):
 		card.queue_free()
-		if Grill.is_fire(str(choice.id)) and (not Grill.choices(_save).is_empty() or CraftPanel.has_recipes(_save)):
+		if Grill.is_fire(str(choice.id)):   # grill or craft by the fire
 			_offer_grill(choice, i, extra, slow)
 		else:
 			_sleep(choice, i, extra, slow), CONNECT_ONE_SHOT)
@@ -372,10 +372,7 @@ func _offer_grill(option: Dictionary, i: int, extra: int, slow: int) -> void:
 					SaveManager.save_local()
 					get_tree().change_scene_to_file(Trip.scene_after_sleep(outcome))
 					return
-				if Grill.choices(_save).is_empty() and not CraftPanel.has_recipes(_save):
-					_sleep(option, i, extra, slow)
-				else:
-					_offer_grill(option, i, extra, slow))
+				_offer_grill(option, i, extra, slow))
 			return
 		if not choice.has("fish"):
 			_sleep(option, i, extra, slow)
@@ -384,16 +381,14 @@ func _offer_grill(option: Dictionary, i: int, extra: int, slow: int) -> void:
 
 
 ## The "By the fire" card: a fish to grill (its backpack item in "fish"),
-## crafting ("craft", when he knows a recipe; issue #351), or not tonight.
+## crafting ("craft"; issue #351), or not tonight.
 ## Also Debug › Road events'.
 static func grill_offer(card: RoadEventCard, save: Dictionary) -> void:
 	var choices := []
 	for c in Grill.choices(save):
 		var words := TranslationServer.translate("Grill a young %s") if c.young else TranslationServer.translate("Grill a %s")
 		choices.append({"text": words % TranslationServer.translate(str(c.name)), "fish": str(c.item)})
-	var craft := CraftPanel.has_recipes(save)
-	if craft:
-		choices.append({"text": TranslationServer.translate("Craft something"), "craft": true})
+	choices.append({"text": TranslationServer.translate("Craft something"), "craft": true})
 	choices.append({"text": TranslationServer.translate("Not tonight")})
 	var text := TranslationServer.translate("Grill a fish for supper? Cooked well, Sinoi wakes with more energy. Burnt, it's lost.")
 	if Grill.choices(save).is_empty():

@@ -3730,6 +3730,10 @@ msgstr "فاتتك"
 msgid "Missed the net"
 msgstr "أفلتت الشبكة"
 
+#, c-format
+msgid "Missing: %s."
+msgstr "ينقص: %s."
+
 msgid "Mixed ages"
 msgstr "أعمار مختلطة"
 
@@ -3923,6 +3927,9 @@ msgstr "لا عرض لهذا النمط بعد"
 msgid "No Door Lodge"
 msgstr "نُزُل نو دور"
 
+msgid "No energy left."
+msgstr "لا طاقة متبقية."
+
 msgid "No fish caught this month yet"
 msgstr "لم تُصطد أي سمكة هذا الشهر بعد"
 
@@ -4016,6 +4023,10 @@ msgstr "لم تُصطد بعد."
 msgid "Not enough money for it yet"
 msgstr "المال لا يكفي بعد"
 
+#, c-format
+msgid "Not known yet: Sinoi has never held %s."
+msgstr "غير معروفة بعد: لم يحمل سينوي %s قط."
+
 msgid "Not met yet: borrow from him to be able to write to him."
 msgstr "لم يلتقِه بعد: اقترض منه لتستطيع مراسلته."
 
@@ -4045,9 +4056,6 @@ msgstr "لا شيء على المنضدة"
 
 msgid "Nothing owed."
 msgstr "لا دين."
-
-msgid "Nothing to craft yet. Some of the junk that comes up on the line can be made into something: once Sinoi has held what a recipe takes, it shows here."
-msgstr "لا شيء لصنعه بعد. بعض الخردة التي تطلع مع الخيط يمكن أن تصير شيئًا: حين يكون سينوي قد حمل كل ما تحتاجه وصفة، تظهر هنا."
 
 msgid "Nothing to fish here yet."
 msgstr "لا شيء لصيده هنا بعد."

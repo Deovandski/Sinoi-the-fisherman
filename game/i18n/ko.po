@@ -3515,6 +3515,10 @@ msgstr "빗나감"
 msgid "Missed the net"
 msgstr "그물을 놓쳤어요"
 
+#, c-format
+msgid "Missing: %s."
+msgstr "부족해요: %s."
+
 msgid "Mixed ages"
 msgstr "나이가 섞임"
 
@@ -3708,6 +3712,9 @@ msgstr "이 모드는 아직 데모가 없어요"
 msgid "No Door Lodge"
 msgstr "노 도어 로지"
 
+msgid "No energy left."
+msgstr "기력이 없어요."
+
 msgid "No fish caught this month yet"
 msgstr "이번 달은 아직 잡은 물고기가 없어요"
 
@@ -3801,6 +3808,10 @@ msgstr "아직 못 잡았어요."
 msgid "Not enough money for it yet"
 msgstr "아직 돈이 모자라요"
 
+#, c-format
+msgid "Not known yet: Sinoi has never held %s."
+msgstr "아직 몰라요: 시노이는 %s을(를) 가져 본 적이 없어요."
+
 msgid "Not met yet: borrow from him to be able to write to him."
 msgstr "아직 만나지 않음: 그에게 빌리면 편지를 쓸 수 있어요."
 
@@ -3830,9 +3841,6 @@ msgstr "카운터가 비어 있어요"
 
 msgid "Nothing owed."
 msgstr "빚 없음."
-
-msgid "Nothing to craft yet. Some of the junk that comes up on the line can be made into something: once Sinoi has held what a recipe takes, it shows here."
-msgstr "아직 만들 게 없어요. 낚싯줄에 걸려 올라온 잡동사니 중에는 뭔가로 만들 수 있는 게 있어요: 시노이가 레시피에 필요한 걸 모두 가져 본 적이 있으면 여기에 나와요."
 
 msgid "Nothing to fish here yet."
 msgstr "여기선 아직 낚을 게 없어요."
