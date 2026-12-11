@@ -59,7 +59,7 @@ func _ready() -> void:
 		return
 	_at = int(j.get("at", 0))
 	# The road plays the inn's music: one group since issue #485.
-	Sound.music_for("inn", "", Seasons.now(_save))
+	Sound.music_for("inn", TimeKeeper.is_night(_save))
 	var bg := ColorRect.new()
 	bg.color = Color("124e89")
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)

@@ -186,6 +186,12 @@ msgstr "Một loài cá ao lười biếng. Nó trôi lờ đờ và bỏ cuộc
 msgid "A leaping mountain trout. Ride the current with it, up and down, as it leaps and glides."
 msgstr "Cá hồi núi biết nhảy. Cùng nó lên xuống theo dòng chảy khi nó nhảy và lướt."
 
+msgid "A legend or a Hash fish at night"
+msgstr "Cá huyền thoại hoặc cá Hash ban đêm"
+
+msgid "A legend or a Hash fish by day"
+msgstr "Cá huyền thoại hoặc cá Hash ban ngày"
+
 #. data/junk.json: junk_rubbery_vine.lore (a line about it)
 msgid "A length of the Wood People's rubbery vine. Good as rope."
 msgstr "Một đoạn dây leo cao su của Wood People. Dùng làm dây thừng được."
@@ -626,12 +632,6 @@ msgstr "Giờ bán gì ở đây cũng làm đầy trái tim tiếp theo."
 
 msgid "Any sale now"
 msgstr "Bán gì cũng đầy"
-
-msgid "Anywhere but the main menu"
-msgstr "Mọi nơi trừ menu chính"
-
-msgid "(anywhere)"
-msgstr "(mọi nơi)"
 
 msgid "Aquamarine"
 msgstr "Aquamarine"
@@ -2630,6 +2630,12 @@ msgstr "Hash Topiela"
 msgid "Hash Trutawa"
 msgstr "Hash Trutawa"
 
+msgid "Hash waters at night"
+msgstr "Vùng nước Hash ban đêm"
+
+msgid "Hash waters by day"
+msgstr "Vùng nước Hash ban ngày"
+
 #. data/fish.json: hash_zanfuku.name
 msgid "Hash Zanfuku"
 msgstr "Hash Zanfuku"
@@ -2856,8 +2862,11 @@ msgstr "Vào!"
 msgid "Inn"
 msgstr "Quán trọ"
 
-msgid "Inn and road"
-msgstr "Quán trọ và đường đi"
+msgid "Inn and road at night"
+msgstr "Quán trọ và đường đi ban đêm"
+
+msgid "Inn and road by day"
+msgstr "Quán trọ và đường đi ban ngày"
 
 msgid "Inns, campfires or his camp."
 msgstr "Quán trọ, lửa trại hoặc chỗ cắm trại của ông."
@@ -3320,8 +3329,11 @@ msgstr "đường chính"
 msgid "< Map"
 msgstr "< Bản đồ"
 
-msgid "Map and menus"
-msgstr "Bản đồ và menu"
+msgid "Map and menus at night"
+msgstr "Bản đồ và menu ban đêm"
+
+msgid "Map and menus by day"
+msgstr "Bản đồ và menu ban ngày"
 
 msgid "Market"
 msgstr "Chợ"
@@ -3506,8 +3518,8 @@ msgstr "Nhạc"
 msgid "Music (loops)"
 msgstr "Nhạc (lặp)"
 
-msgid "Music groups"
-msgstr "Nhóm nhạc"
+msgid "Music by screen"
+msgstr "Nhạc theo màn hình"
 
 #. data/achievements.json: namesake.name
 msgid "Namesake"
@@ -3523,6 +3535,9 @@ msgstr "Cần %s (bạn có %s)"
 
 msgid "\"Need pearls? No questions, no shares. Sign in blood and they're yours.\""
 msgstr "\"Cần bi Pearl à? Không hỏi han, không chia phần. Ký bằng máu là của ông.\""
+
+msgid "Needs"
+msgstr "Cần"
 
 msgid "Needs work"
 msgstr "Cần sửa"
@@ -4137,6 +4152,9 @@ msgstr "Đang chơi... %d trên %d"
 #, c-format
 msgid "Pre-production build %s"
 msgstr "Bản tiền sản xuất %s"
+
+msgid "Prefers"
+msgstr "Ưu tiên"
 
 msgid "Press again to crash"
 msgstr "Nhấn lần nữa để làm sập"

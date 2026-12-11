@@ -24,7 +24,7 @@ func _ready() -> void:
 	_save = get_node("/root/SaveManager").data
 	_place = str(_save.get("location", Travel.start()))
 	_bag = Bags.backpack(_save.play)
-	Sound.music_for("world", _place, Seasons.now(_save))
+	Sound.music_for("world")
 	var bg := ColorRect.new()
 	bg.color = Color("1b2a22")
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)

@@ -186,6 +186,12 @@ msgstr "Un pez de estanque perezoso. Va a la deriva y se rinde enseguida."
 msgid "A leaping mountain trout. Ride the current with it, up and down, as it leaps and glides."
 msgstr "Una trucha de montaña que salta. Sube y baja con ella por la corriente mientras salta y planea."
 
+msgid "A legend or a Hash fish at night"
+msgstr "Una leyenda o un pez Hash de noche"
+
+msgid "A legend or a Hash fish by day"
+msgstr "Una leyenda o un pez Hash de día"
+
 #. data/junk.json: junk_rubbery_vine.lore (a line about it)
 msgid "A length of the Wood People's rubbery vine. Good as rope."
 msgstr "Un trozo de la liana gomosa de los Wood People. Sirve de cuerda."
@@ -629,12 +635,6 @@ msgstr "Cualquier venta aquí ahora llena el próximo corazón."
 
 msgid "Any sale now"
 msgstr "Cualquier venta"
-
-msgid "Anywhere but the main menu"
-msgstr "En cualquier sitio menos el menú principal"
-
-msgid "(anywhere)"
-msgstr "(cualquier sitio)"
 
 msgid "Aquamarine"
 msgstr "Aquamarine"
@@ -2666,6 +2666,12 @@ msgstr "Hash Topiela"
 msgid "Hash Trutawa"
 msgstr "Hash Trutawa"
 
+msgid "Hash waters at night"
+msgstr "Aguas Hash de noche"
+
+msgid "Hash waters by day"
+msgstr "Aguas Hash de día"
+
 #. data/fish.json: hash_zanfuku.name
 msgid "Hash Zanfuku"
 msgstr "Hash Zanfuku"
@@ -2895,8 +2901,11 @@ msgstr "¡Dentro!"
 msgid "Inn"
 msgstr "Posada"
 
-msgid "Inn and road"
-msgstr "Posada y camino"
+msgid "Inn and road at night"
+msgstr "Posada y camino de noche"
+
+msgid "Inn and road by day"
+msgstr "Posada y camino de día"
 
 msgid "Inns, campfires or his camp."
 msgstr "Posadas, hogueras o su propio campamento."
@@ -3362,8 +3371,11 @@ msgstr "camino principal"
 msgid "< Map"
 msgstr "< Mapa"
 
-msgid "Map and menus"
-msgstr "Mapa y menús"
+msgid "Map and menus at night"
+msgstr "Mapa y menús de noche"
+
+msgid "Map and menus by day"
+msgstr "Mapa y menús de día"
 
 msgid "Market"
 msgstr "Mercado"
@@ -3548,8 +3560,8 @@ msgstr "Música"
 msgid "Music (loops)"
 msgstr "Música (en bucle)"
 
-msgid "Music groups"
-msgstr "Grupos de música"
+msgid "Music by screen"
+msgstr "Música por pantalla"
 
 #. data/achievements.json: namesake.name
 msgid "Namesake"
@@ -3565,6 +3577,9 @@ msgstr "Necesitas %s (tienes %s)"
 
 msgid "\"Need pearls? No questions, no shares. Sign in blood and they're yours.\""
 msgstr "«¿Necesitas Pearls? Sin preguntas, sin comisiones. Firma con sangre y son tuyas.»"
+
+msgid "Needs"
+msgstr "Necesita"
 
 msgid "Needs work"
 msgstr "Necesita trabajo"
@@ -4182,6 +4197,9 @@ msgstr "Jugando... %d de %d"
 #, c-format
 msgid "Pre-production build %s"
 msgstr "Versión de preproducción %s"
+
+msgid "Prefers"
+msgstr "Prefiere"
 
 msgid "Press again to crash"
 msgstr "Pulsa otra vez para que falle"

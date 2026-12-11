@@ -50,7 +50,7 @@ func _ready() -> void:
 	_save = SaveManager.data
 	_place = str(_save.get("location", Travel.start()))
 	_counter = MarketCounter.new(_save, _place)
-	Sound.music_for("world", _place, Seasons.now(_save))
+	Sound.music_for("world")
 
 	var bg := ColorRect.new()
 	bg.color = Color("2a1d22")

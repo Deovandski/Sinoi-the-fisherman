@@ -3,8 +3,8 @@ extends RefCounted
 ## Music and sound effects from anywhere (issue #74):
 ##
 ##   Sound.play("coin")            # a sound effect, once
-##   Sound.music("night")          # a vibe's music (fades from the last)
-##   Sound.music_for("world", "", "winter")  # world_winter tracks if there are any, else world
+##   Sound.music("trouble")        # a screen's music, by its tags (fades from the last)
+##   Sound.music_for("world")      # the map's music, day or night by the Time Keeper
 ##
 ## It reaches the "Audio" autoload (scripts/autoload/audio.gd) by path, so
 ## scripts that use it still load in the headless tests, where it's absent
@@ -64,34 +64,33 @@ static func music(name: String) -> void:
 		a.music(name)
 
 
-## Plays the best music for a vibe, place and season (issue #182: Deo's
-## Suno soundtrack, with tracks for the cities and seasons to come). Looks
-## for tracks tagged, in order: <vibe>_<place>_<season>, <vibe>_<place>,
-## <vibe>_<season>, then plain <vibe> (game/data/music.json).
-static func music_for(vibe: String, place := "", season := "") -> void:
-	music(track_for(vibe, place, season))
+## Plays a screen's music (issue #498): "title", "world", "day", "night",
+## "inn" or "trouble" (game/data/music.json › screens). A screen that follows
+## the time of day (the map and the menus, the inn and the road) plays day or
+## night songs by the Time Keeper (`night`, or the save's clock when left out).
+static func music_for(screen: String, night: Variant = null) -> void:
+	music(track_for(screen, night))
 
 
-static func track_for(vibe: String, place := "", season := "") -> String:
-	var tries: Array[String] = []
-	if place != "" and season != "":
-		tries.append("%s_%s_%s" % [vibe, place, season])
-	if place != "":
-		tries.append("%s_%s" % [vibe, place])
-	if season != "":
-		tries.append("%s_%s" % [vibe, season])
-	for name in tries:
-		if not MusicCatalog.tagged(name).is_empty():
-			return name
-	return vibe
+## The name music_for() asks the player for: "world:night", "day"...
+static func track_for(screen: String, night: Variant = null) -> String:
+	var is_night := false
+	if night != null:
+		is_night = bool(night)
+	else:
+		var tree := Engine.get_main_loop() as SceneTree
+		var sm: Node = tree.root.get_node_or_null("SaveManager") if tree != null else null
+		if sm != null:
+			is_night = TimeKeeper.is_night(sm.data)
+	return MusicCatalog.key(screen, is_night)
 
 
-## Whether there's music for this name: a track's file, or a vibe with
-## tracks (its own or "any" ones).
+## Whether there's music for this name: a track's file, or a screen with
+## tracks that fit it.
 static func has_track(name: String) -> bool:
-	if names("music").has(name) or not MusicCatalog.tagged(name).is_empty():
+	if names("music").has(name):
 		return true
-	return name in MusicCatalog.VIBES and not MusicCatalog.tracks(name).is_empty()
+	return name.get_slice(":", 0) in MusicCatalog.SCREENS and not MusicCatalog.tracks(name).is_empty()
 
 
 ## Trouble on the road: a record scratch stops the music (issue #255).

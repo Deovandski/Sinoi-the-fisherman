@@ -227,7 +227,7 @@ func _ready() -> void:
 		_map.offset_top = maxf(18.0, bottom + 1.0)
 		_place_cards())
 
-	Sound.music_for("world", "", Seasons.now(SaveManager.data))
+	Sound.music_for("world")
 	_map.here = str(SaveManager.data.get("location", Travel.start()))
 	_selected = _map.here
 	_refresh_status()

@@ -205,6 +205,14 @@ msgstr ""
 msgid "A leaping mountain trout. Ride the current with it, up and down, as it leaps and glides."
 msgstr ""
 
+#: scripts/sounds_screen.gd
+msgid "A legend or a Hash fish at night"
+msgstr ""
+
+#: scripts/sounds_screen.gd
+msgid "A legend or a Hash fish by day"
+msgstr ""
+
 #. data/junk.json: junk_rubbery_vine.lore (a line about it)
 msgid "A length of the Wood People's rubbery vine. Good as rope."
 msgstr ""
@@ -698,14 +706,6 @@ msgstr ""
 
 #: scripts/journal_screen.gd
 msgid "Any sale now"
-msgstr ""
-
-#: scripts/sounds_screen.gd
-msgid "Anywhere but the main menu"
-msgstr ""
-
-#: scripts/sounds_screen.gd
-msgid "(anywhere)"
 msgstr ""
 
 #: scripts/ui/money.gd
@@ -3092,6 +3092,14 @@ msgstr ""
 msgid "Hash Trutawa"
 msgstr ""
 
+#: scripts/sounds_screen.gd
+msgid "Hash waters at night"
+msgstr ""
+
+#: scripts/sounds_screen.gd
+msgid "Hash waters by day"
+msgstr ""
+
 #. data/fish.json: hash_zanfuku.name
 msgid "Hash Zanfuku"
 msgstr ""
@@ -3362,7 +3370,11 @@ msgid "Inn"
 msgstr ""
 
 #: scripts/sounds_screen.gd
-msgid "Inn and road"
+msgid "Inn and road at night"
+msgstr ""
+
+#: scripts/sounds_screen.gd
+msgid "Inn and road by day"
 msgstr ""
 
 #: scripts/play_map.gd
@@ -3925,7 +3937,11 @@ msgid "< Map"
 msgstr ""
 
 #: scripts/sounds_screen.gd
-msgid "Map and menus"
+msgid "Map and menus at night"
+msgstr ""
+
+#: scripts/sounds_screen.gd
+msgid "Map and menus by day"
 msgstr ""
 
 #: scripts/play_map.gd
@@ -4150,7 +4166,7 @@ msgid "Music (loops)"
 msgstr ""
 
 #: scripts/sounds_screen.gd
-msgid "Music groups"
+msgid "Music by screen"
 msgstr ""
 
 #. data/achievements.json: namesake.name
@@ -4169,6 +4185,10 @@ msgstr ""
 
 #: scripts/shark_screen.gd
 msgid "\"Need pearls? No questions, no shares. Sign in blood and they're yours.\""
+msgstr ""
+
+#: scripts/sounds_screen.gd
+msgid "Needs"
 msgstr ""
 
 #: scripts/fight/game_status.gd
@@ -4911,6 +4931,10 @@ msgstr ""
 #: scripts/main.gd
 #, c-format
 msgid "Pre-production build %s"
+msgstr ""
+
+#: scripts/sounds_screen.gd
+msgid "Prefers"
 msgstr ""
 
 #: scripts/debug_menu.gd

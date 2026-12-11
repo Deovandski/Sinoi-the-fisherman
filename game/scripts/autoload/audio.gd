@@ -7,9 +7,10 @@ extends Node
 ## Sounds are found by name: game/assets/sfx/<name>.ogg (final) or
 ## game/assets/placeholder/sfx/<name>.ogg (tools/sound_gen.py); music the
 ## same way under music/. The music is Deo's (made with Suno, issue #182):
-## a screen asks for a vibe ("world", "night"...) and game/data/music.json
-## says which tracks play there (MusicCatalog). Several play in a random
-## order, each fading into the next; a single track loops. A track's own
+## a screen asks for its music ("world:night", "day"...) and the tags in
+## game/data/music.json say which tracks fit (MusicCatalog, issue #498).
+## Several play in a random order, the screen's preferred tags more often,
+## each fading into the next; a single track loops. A track's own
 ## file name plays just that track (Debug › Sounds). Music and sound effects each have a volume, 0 to
 ## 1 (the save's settings.music_volume and settings.sounds_volume; the gear
 ## on the home screen has the sliders, issue #91), on their own buses.
@@ -126,13 +127,13 @@ func tracks_for(name: String) -> Array[String]:
 	for t in MusicCatalog.tracks(name):
 		if path_of("music", t) != "":
 			out.append(t)
-	out.shuffle()
-	return out
+	return MusicCatalog.shuffled(out, name)
 
 
 ## Plays a name's music: its one track on a loop, or its tracks one after
-## another. The same name keeps playing, and so does a track the new name
-## shares with the old one (issue #255).
+## another. The same name keeps playing, and so does the track playing when
+## it fits the new screen's tags (issues #255, #498: the vibe only changes
+## when it has to).
 func music(name: String) -> void:
 	if _scratched:
 		_unscratch_now()
@@ -177,9 +178,9 @@ func _next_track() -> void:
 	_at += 1
 	if _at >= _playlist.size():
 		var last := _playlist[-1]
-		_playlist.shuffle()
+		_playlist = MusicCatalog.shuffled(_playlist, _track)
 		if _playlist[0] == last:
-			_playlist.reverse()
+			_playlist.push_back(_playlist.pop_front())
 		_at = 0
 	var s := _stream_at(_at)
 	if s != null:

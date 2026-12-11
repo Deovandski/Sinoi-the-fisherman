@@ -186,6 +186,12 @@ msgstr "Ikan kolam pemalas. Hanyut ke sana kemari dan cepat menyerah."
 msgid "A leaping mountain trout. Ride the current with it, up and down, as it leaps and glides."
 msgstr "Ikan trout gunung yang melompat. Naik turun bersamanya di arus saat ia melompat dan meluncur."
 
+msgid "A legend or a Hash fish at night"
+msgstr "Legenda atau ikan Hash di malam hari"
+
+msgid "A legend or a Hash fish by day"
+msgstr "Legenda atau ikan Hash di siang hari"
+
 #. data/junk.json: junk_rubbery_vine.lore (a line about it)
 msgid "A length of the Wood People's rubbery vine. Good as rope."
 msgstr "Seutas sulur karet milik Wood People. Bagus jadi tali."
@@ -626,12 +632,6 @@ msgstr "Penjualan apa saja di sini sekarang mengisi hati berikutnya."
 
 msgid "Any sale now"
 msgstr "Jual apa saja"
-
-msgid "Anywhere but the main menu"
-msgstr "Di mana saja kecuali menu utama"
-
-msgid "(anywhere)"
-msgstr "(di mana saja)"
 
 msgid "Aquamarine"
 msgstr "Aquamarine"
@@ -2630,6 +2630,12 @@ msgstr "Hash Topiela"
 msgid "Hash Trutawa"
 msgstr "Hash Trutawa"
 
+msgid "Hash waters at night"
+msgstr "Perairan Hash di malam hari"
+
+msgid "Hash waters by day"
+msgstr "Perairan Hash di siang hari"
+
 #. data/fish.json: hash_zanfuku.name
 msgid "Hash Zanfuku"
 msgstr "Hash Zanfuku"
@@ -2856,8 +2862,11 @@ msgstr "Masuk!"
 msgid "Inn"
 msgstr "Penginapan"
 
-msgid "Inn and road"
-msgstr "Penginapan dan jalan"
+msgid "Inn and road at night"
+msgstr "Penginapan dan jalan di malam hari"
+
+msgid "Inn and road by day"
+msgstr "Penginapan dan jalan di siang hari"
 
 msgid "Inns, campfires or his camp."
 msgstr "Penginapan, api unggun, atau kemahnya sendiri."
@@ -3320,8 +3329,11 @@ msgstr "jalan utama"
 msgid "< Map"
 msgstr "< Peta"
 
-msgid "Map and menus"
-msgstr "Peta dan menu"
+msgid "Map and menus at night"
+msgstr "Peta dan menu di malam hari"
+
+msgid "Map and menus by day"
+msgstr "Peta dan menu di siang hari"
 
 msgid "Market"
 msgstr "Pasar"
@@ -3506,8 +3518,8 @@ msgstr "Musik"
 msgid "Music (loops)"
 msgstr "Musik (diulang)"
 
-msgid "Music groups"
-msgstr "Kelompok musik"
+msgid "Music by screen"
+msgstr "Musik per layar"
 
 #. data/achievements.json: namesake.name
 msgid "Namesake"
@@ -3523,6 +3535,9 @@ msgstr "Perlu %s (kamu punya %s)"
 
 msgid "\"Need pearls? No questions, no shares. Sign in blood and they're yours.\""
 msgstr "\"Butuh Pearl? Tanpa pertanyaan, tanpa bagi hasil. Tanda tangan dengan darah dan itu milikmu.\""
+
+msgid "Needs"
+msgstr "Perlu"
 
 msgid "Needs work"
 msgstr "Perlu dibenahi"
@@ -4137,6 +4152,9 @@ msgstr "Bermain... %d dari %d"
 #, c-format
 msgid "Pre-production build %s"
 msgstr "Build praproduksi %s"
+
+msgid "Prefers"
+msgstr "Lebih suka"
 
 msgid "Press again to crash"
 msgstr "Tekan lagi untuk crash"

@@ -186,6 +186,12 @@ msgstr "のんびりした池の魚。ふらふら漂って、すぐあきらめ
 msgid "A leaping mountain trout. Ride the current with it, up and down, as it leaps and glides."
 msgstr "跳ねる山のマス。跳んで滑空するのに合わせ、流れに乗って上下しろ。"
 
+msgid "A legend or a Hash fish at night"
+msgstr "夜の伝説の魚かハッシュの魚"
+
+msgid "A legend or a Hash fish by day"
+msgstr "昼の伝説の魚かハッシュの魚"
+
 #. data/junk.json: junk_rubbery_vine.lore (a line about it)
 msgid "A length of the Wood People's rubbery vine. Good as rope."
 msgstr "ウッドピープルのゴムのようなつる。ロープになる。"
@@ -626,12 +632,6 @@ msgstr "ここで何か売れば、次のハートが満ちる。"
 
 msgid "Any sale now"
 msgstr "次の売りで"
-
-msgid "Anywhere but the main menu"
-msgstr "メインメニュー以外のどこでも"
-
-msgid "(anywhere)"
-msgstr "（どこでも）"
 
 msgid "Aquamarine"
 msgstr "アクアマリン"
@@ -2630,6 +2630,12 @@ msgstr "ハッシュ・トピエラ"
 msgid "Hash Trutawa"
 msgstr "ハッシュ・トルタワ"
 
+msgid "Hash waters at night"
+msgstr "夜のハッシュの水域"
+
+msgid "Hash waters by day"
+msgstr "昼のハッシュの水域"
+
 #. data/fish.json: hash_zanfuku.name
 msgid "Hash Zanfuku"
 msgstr "ハッシュ・ザンフク"
@@ -2856,8 +2862,11 @@ msgstr "入った！"
 msgid "Inn"
 msgstr "宿屋"
 
-msgid "Inn and road"
-msgstr "宿と道中"
+msgid "Inn and road at night"
+msgstr "夜の宿と道中"
+
+msgid "Inn and road by day"
+msgstr "昼の宿と道中"
 
 msgid "Inns, campfires or his camp."
 msgstr "宿屋、焚き火、または自分の野営。"
@@ -3320,8 +3329,11 @@ msgstr "本街道"
 msgid "< Map"
 msgstr "< 地図"
 
-msgid "Map and menus"
-msgstr "マップとメニュー"
+msgid "Map and menus at night"
+msgstr "夜のマップとメニュー"
+
+msgid "Map and menus by day"
+msgstr "昼のマップとメニュー"
 
 msgid "Market"
 msgstr "市場"
@@ -3506,8 +3518,8 @@ msgstr "音楽"
 msgid "Music (loops)"
 msgstr "音楽（ループ）"
 
-msgid "Music groups"
-msgstr "音楽グループ"
+msgid "Music by screen"
+msgstr "画面ごとの音楽"
 
 #. data/achievements.json: namesake.name
 msgid "Namesake"
@@ -3523,6 +3535,9 @@ msgstr "%s 必要（所持 %s）"
 
 msgid "\"Need pearls? No questions, no shares. Sign in blood and they're yours.\""
 msgstr "「パールが要るのか？質問なし、分け前なし。血で署名すればお前のものだ」"
+
+msgid "Needs"
+msgstr "必要"
 
 msgid "Needs work"
 msgstr "要修正"
@@ -4137,6 +4152,9 @@ msgstr "プレイ中… %d / %d"
 #, c-format
 msgid "Pre-production build %s"
 msgstr "プリプロダクション版 %s"
+
+msgid "Prefers"
+msgstr "優先"
 
 msgid "Press again to crash"
 msgstr "もう一度押すとクラッシュ"
