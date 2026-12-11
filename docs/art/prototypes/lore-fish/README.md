@@ -7,4 +7,4 @@
 - **What comes next:** prototype game art for each fish, made the usual way (`tools/mock_art.py`, sized by `docs/art/illustrator-brief.md`), then the illustrator, MorningSaph, combs over the whole thing.
 - **The fish's facts** (names, sizes, waters, seasons, prices, skills) come from the World Lore's Fauna entries, never from these pictures.
 
-The ideas come from Deovandski: from him, his life, the Vraki world, and different world lores mixed in the blender. Claude helped balance the economy, revise, and propose the food chains.
+The ideas come from Deovandski: from him, his life, the Vraki world, and different world lores mixed in the blender. Claude helped with the naming and the interfaces, based on the rules of the world and the rest of the sandbox Deovandski created, and with the economy balancing and revising, and proposed the food chains to help solidify and further ground the world of Vraki.
