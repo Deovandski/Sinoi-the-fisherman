@@ -31,6 +31,7 @@ func _initialize() -> void:
 	await _menus()
 	await _pointer()
 	_banner_fits()
+	_remapping()
 	_pad.fake = {}
 	_pad.use("touch")
 	if _failures == 0:
@@ -292,6 +293,46 @@ func _banner_fits() -> void:
 			ok = ok and font.get_string_size(l, HORIZONTAL_ALIGNMENT_LEFT, -1, int(fit[0])).x <= 110.0
 		_check(ok, "the banner fits: %s (size %d, %d lines)" % [line, fit[0], (fit[1] as Array).size()])
 	_check(FightStage._fit_banner_line("Twin Drift", 10, 110.0) == [10, ["Twin Drift"]], "a short banner stays as it was")
+
+
+## Settings › Controls (#528): a new button or key replaces the old, is
+## saved on the device apart from the save, comes back after a restart, and
+## Reset puts the defaults back.
+func _remapping() -> void:
+	_pad.reset_controls()
+	_check(_pad.names("finger_1", "pad") == "A / L1 / L2" and _pad.names("ui_cancel", "key") == "Escape", "the defaults read A / L1 / L2 and Escape")
+	var x := InputEventJoypadButton.new()
+	x.button_index = JOY_BUTTON_X
+	x.pressed = true
+	_check(not x.is_action("finger_1"), "X isn't finger 1 yet")
+	_pad.capture("pad", func(input): _pad.remap("finger_1", "pad", input))
+	_check(_pad.capturing(), "waiting for the new button")
+	_pad._input(x)
+	_check(not _pad.capturing() and _pad.names("finger_1", "pad") == "X", "the next button pressed is finger 1's now")
+	_check(x.is_action("finger_1"), "and X puts finger 1 down")
+	var a := InputEventJoypadButton.new()
+	a.button_index = JOY_BUTTON_A
+	_check(not a.is_action("finger_1") and a.is_action("ui_accept"), "A isn't finger 1 any more, and still selects")
+	var key := InputEventKey.new()
+	key.physical_keycode = KEY_J
+	key.pressed = true
+	_pad.capture("key", func(input): _pad.remap("finger_2", "key", input))
+	_pad._input(x)
+	_check(_pad.capturing(), "waiting for a key, a button doesn't count")
+	_pad._input(key)
+	_check(_pad.names("finger_2", "key") == "J" and key.is_action("finger_2"), "J is finger 2's key")
+	_pad.set_swap_sticks(true)
+	_check(FileAccess.file_exists(_controls_path()), "kept on the device, in its own file")
+	_pad.load_controls()
+	_check(_pad.names("finger_1", "pad") == "X" and _pad.swap_sticks, "read back after a restart")
+	_pad.fake = {}
+	_pad.reset_controls()
+	_check(_pad.names("finger_1", "pad") == "A / L1 / L2" and not _pad.swap_sticks and not FileAccess.file_exists(_controls_path()), "Reset puts the defaults back")
+	_check(not x.is_action("finger_1") and a.is_action("finger_1"), "and A is finger 1 again")
+
+
+func _controls_path() -> String:
+	return _pad.CONTROLS_PATH
 
 
 func _button(b: int) -> InputEventJoypadButton:

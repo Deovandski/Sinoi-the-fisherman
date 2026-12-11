@@ -516,6 +516,30 @@ const PLACES := {
 		"W.......W",
 		"WWWWWWWWW",
 	],
+	# A controller (issue #528): "Better on" it, and the Controls rows.
+	"gamepad": [
+		"...........",
+		".SSS...SSS.",
+		"SSSSSSSSSSS",
+		"SSWSSSSSYSS",
+		"SWWWSSSYSYS",
+		"SSWSSSSSYSS",
+		"SSSSSSSSSSS",
+		"SSS.....SSS",
+		"SS.......SS",
+	],
+	# A keyboard (issue #528): the Controls rows' keys.
+	"keyboard": [
+		"...........",
+		"DDDDDDDDDDD",
+		"DSWSWSWSWSD",
+		"DSSSSSSSSSD",
+		"DWSWSWSWSWD",
+		"DSSSSSSSSSD",
+		"DSSWWWWWSSD",
+		"DDDDDDDDDDD",
+		"...........",
+	],
 	# Achievements (issue #208): a gold cup on the main menu's top left.
 	"trophy": [
 		"YYYYYYYYY",

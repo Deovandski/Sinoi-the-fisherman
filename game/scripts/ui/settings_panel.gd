@@ -2,7 +2,7 @@ class_name SettingsPanel
 extends OverlayPanel
 ## Settings (issue #91): the Music and Sound effects volumes, as sliders
 ## from 0 (off) to 100%, links to the soundtrack (issue #421), the language and
-## the Battery saver (issue #451) and Report issue (issue #475). Opened by the gear (SettingsGear). Changes are heard
+## the Battery saver (issue #451), Controls (issue #528) and Report issue (issue #475). Opened by the gear (SettingsGear). Changes are heard
 ## at once and saved when a slider is let go and when the panel closes.
 ## Tap outside the panel, or Done, to close.
 ##
@@ -21,6 +21,7 @@ func build() -> void:
 	box.add_child(_soundtrack_row())
 	box.add_child(_language_row())
 	box.add_child(_battery_row())
+	box.add_child(_controls_row())
 	box.add_child(_report_row())
 	var done := Button.new()
 	done.text = tr("Done")
@@ -134,6 +135,20 @@ func _battery_row() -> VBoxContainer:
 	head.add_child(flip)
 	col.add_child(head)
 	col.add_child(label(tr("At most %d frames a second. Uses less battery, looks the same.") % BatterySaver.FPS, 7, Color("9fc3d6"), true))
+	return col
+
+
+## Controls (issue #528): remap the controller and the keys.
+func _controls_row() -> VBoxContainer:
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 1)
+	var b := UiParts.small_button(tr("Controls"), func():
+		var from := get_parent()
+		close()
+		ControlsPanel.show_for(from))
+	b.icon = HudIcons.icon("gamepad")
+	col.add_child(b)
+	col.add_child(label(tr("Change the controller's buttons and the keys."), 7, Color("9fc3d6"), true))
 	return col
 
 

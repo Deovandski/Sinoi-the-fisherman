@@ -18,6 +18,7 @@ var _column: Control
 var _stats: VBoxContainer
 var _status: Label
 var _update_button: Button
+var _better_on: Button
 
 
 func _ready() -> void:
@@ -103,6 +104,19 @@ func _build() -> void:
 	_update_button.pressed.connect(_on_update_pressed)
 	_update_button.visible = false
 	version_row.add_child(_update_button)
+	# "Better on 🎮" by the gear (issue #528; Deovandski, 2026-12-11): on a
+	# computer (not a phone or tablet) with no controller yet. It opens
+	# Settings › Controls.
+	_better_on = UiParts.small_button(tr("Better on"), func():
+		Sound.play("ui_tap")
+		ControlsPanel.show_for(self))
+	_better_on.icon = HudIcons.icon("gamepad")
+	_better_on.icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_better_on.tooltip_text = tr("Plays better with a controller")
+	version_row.add_child(_better_on)
+	_show_better_on()
+	Input.joy_connection_changed.connect(func(_d: int, _c: bool): _show_better_on())
+	_fit_column()
 
 	# The top: the series' logo, then the game's name (issue #208), Play and
 	# Debug, the purse and where Sinoi is. The sky shows through.
@@ -170,6 +184,12 @@ func _build() -> void:
 	bottom.add_child(support_row)
 
 
+## Shown on a computer (no touchscreen) until a controller is connected.
+func _show_better_on() -> void:
+	if is_instance_valid(_better_on):
+		_better_on.visible = not PadInput.touch_device() and Input.get_connected_joypads().is_empty()
+
+
 ## The column: the whole screen up to COLUMN wide, centred.
 func _fit_column() -> void:
 	if _column == null:
@@ -177,6 +197,9 @@ func _fit_column() -> void:
 	var w := minf(size.x, COLUMN)
 	_column.offset_left = -floorf(w / 2.0)
 	_column.offset_right = ceilf(w / 2.0)
+	# "Better on" needs the full column; narrower, just the controller shows.
+	if is_instance_valid(_better_on):
+		_better_on.text = tr("Better on") if w >= COLUMN - 4.0 else ""
 
 
 func _row(children: Array) -> HBoxContainer:
