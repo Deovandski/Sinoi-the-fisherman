@@ -519,10 +519,6 @@
   "en": "JSON, one file per kind of thing",
   "t": "JSON, um arquivo por tipo de coisa"
  },
- "af9a719818a0": {
-  "en": "It's touch first. The fight box needs at most two fingers of one hand (index and middle), and starts out playable with one. Android's back button and the browser's back go back a screen everywhere (issue #108).",
-  "t": "O toque vem primeiro. A caixa de luta precisa de no máximo dois dedos de uma mão (indicador e médio), e no começo dá para jogar com um. O botão voltar do Android e o voltar do navegador voltam uma tela em qualquer lugar (issue #108)."
- },
  "b0823d7eb4e6": {
   "en": "pulls every name players see into the translations",
   "t": "leva todo nome que os jogadores veem para as traduções"
@@ -594,6 +590,10 @@
  "c264df20f962": {
   "en": "The offline app",
   "t": "O app offline"
+ },
+ "c3465b0a90d4": {
+  "en": "It's touch first. The fight box needs at most two fingers of one hand (index and middle), and starts out playable with one. Android's back button and the browser's back go back a screen everywhere (issue #108). Controllers and the keyboard work too, for the Steam release: the sticks move two fingers over the pad, and with a mouse the CPU plays the second finger of a two-finger game (issue #520).",
+  "t": "O toque vem primeiro. A caixa de luta precisa de no máximo dois dedos de uma mão (indicador e médio), e no começo dá para jogar com um. O botão voltar do Android e o voltar do navegador voltam uma tela em qualquer lugar (issue #108). Controles e teclado também funcionam, pensando no lançamento na Steam: os analógicos movem dois dedos sobre a área, e com mouse a CPU joga o segundo dedo dos jogos de dois dedos (issue #520)."
  },
  "c391cb9d3b2f": {
   "en": "Claude writes most of the code, so the checks are there to catch Claude's mistakes before a player does. A change to how the game behaves comes with a test, and a bug found in review gets a test that would have caught it.",

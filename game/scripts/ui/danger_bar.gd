@@ -48,6 +48,7 @@ func _init() -> void:
 	offset_left = -2 - W
 	place_at(19)
 	mouse_filter = Control.MOUSE_FILTER_STOP
+	set_meta("pad_focus", true)   # a controller can focus it and press A (PadInput, #520)
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	visible = false
 	Explain.attach(self, func() -> Dictionary: return Explainers.danger(SaveManager.data))

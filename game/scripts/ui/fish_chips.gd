@@ -151,6 +151,7 @@ class Chip extends Control:
 		fight = p_fight
 		custom_minimum_size = Vector2(16, 14)
 		mouse_filter = Control.MOUSE_FILTER_PASS
+		set_meta("pad_focus", true)   # a controller can focus it and press A (PadInput, #520)
 
 	var _down := -1
 	var _at := Vector2.ZERO

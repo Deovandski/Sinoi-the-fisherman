@@ -519,10 +519,6 @@
   "en": "JSON, one file per kind of thing",
   "t": "JSON, mỗi loại một tệp"
  },
- "af9a719818a0": {
-  "en": "It's touch first. The fight box needs at most two fingers of one hand (index and middle), and starts out playable with one. Android's back button and the browser's back go back a screen everywhere (issue #108).",
-  "t": "Cảm ứng là trên hết. Hộp giằng co chỉ cần tối đa hai ngón của một bàn tay (ngón trỏ và ngón giữa), và lúc đầu có thể chơi bằng một ngón. Nút quay lại của Android và nút quay lại của trình duyệt đều lùi một màn hình ở mọi nơi (issue #108)."
- },
  "b0823d7eb4e6": {
   "en": "pulls every name players see into the translations",
   "t": "đưa mọi cái tên người chơi thấy vào bản dịch"
@@ -594,6 +590,10 @@
  "c264df20f962": {
   "en": "The offline app",
   "t": "Ứng dụng ngoại tuyến"
+ },
+ "c3465b0a90d4": {
+  "en": "It's touch first. The fight box needs at most two fingers of one hand (index and middle), and starts out playable with one. Android's back button and the browser's back go back a screen everywhere (issue #108). Controllers and the keyboard work too, for the Steam release: the sticks move two fingers over the pad, and with a mouse the CPU plays the second finger of a two-finger game (issue #520).",
+  "t": "Cảm ứng là trên hết. Hộp giằng co chỉ cần tối đa hai ngón của một bàn tay (ngón trỏ và ngón giữa), và lúc đầu có thể chơi bằng một ngón. Nút quay lại của Android và nút quay lại của trình duyệt đều lùi một màn hình ở mọi nơi (issue #108). Tay cầm và bàn phím cũng dùng được, để chuẩn bị cho bản Steam: cần analog di chuyển hai ngón tay trên khung, và khi dùng chuột, CPU chơi ngón thứ hai trong trò hai ngón (issue #520)."
  },
  "c391cb9d3b2f": {
   "en": "Claude writes most of the code, so the checks are there to catch Claude's mistakes before a player does. A change to how the game behaves comes with a test, and a bug found in review gets a test that would have caught it.",
