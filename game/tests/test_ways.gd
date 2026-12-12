@@ -20,6 +20,7 @@ func _init() -> void:
 	_test_merchant_ride()
 	_test_campfire_offer()
 	_test_reel()
+	_test_auto_nights_624()
 	if _failures == 0:
 		print("All ways-to-travel tests passed.")
 	quit(1 if _failures > 0 else 0)
@@ -74,6 +75,35 @@ func _test_nights_at_sea() -> void:
 	ids = RoadNights.options(sea, 0, RoadNights.MERCHANTS, save, "private").map(func(o): return str(o.id))
 	_check(ids == [Inn.WAGON, Inn.DECK], "on a private boat, a bunk or the deck (%s)" % [ids])
 	_check(Inn.wake_energy(Inn.DECK, 10, 0) == 4, "the deck wakes him with 35% (rounded up)")
+
+
+## #624: on the Private Wagon or Boat and riding with an escort the night
+## picks itself (the bunk; with the escort, the best free night, or the inn
+## again after an inn); on the other ways it still asks.
+func _test_auto_nights_624() -> void:
+	_check(Travel.auto_nights("private") and Travel.auto_nights("ride_escort"), "the Private Wagon and Ride with Escort pick their nights")
+	_check(not Travel.auto_nights("shared") and not Travel.auto_nights("walk") and not Travel.auto_nights("ride"), "the others still ask")
+	var save: Dictionary = SaveManagerScript.default_data()
+	save.pearls = 1000
+	var road := Travel.find("Sanbi", "Forway")
+	var private := RoadNights.options(road, 0, "", save, "private")
+	_check(str(RoadNights.auto_night(private, save).id) == Inn.WAGON, "the Private Wagon: the bunk")
+	var sea := Travel.find("Forway", "Triangle")
+	_check(str(RoadNights.auto_night(RoadNights.options(sea, 0, "", save, "private"), save).id) == Inn.WAGON, "the Private Boat: the bunk")
+	var escort := RoadNights.options(road, 0, "", save, "ride_escort")
+	var pick := str(RoadNights.auto_night(escort, save).id)
+	_check(pick == RoadNights.CAMPFIRE or pick == RoadNights.ROUGH, "with an escort and no tent: a campfire or rough (%s)" % pick)
+	Gear.buy(save, "camp_patched_tent")
+	escort = RoadNights.options(road, 0, "", save, "ride_escort")
+	pick = str(RoadNights.auto_night(escort, save).id)
+	_check(pick.begins_with(Inn.CAMP), "with a tent, his own camp (%s)" % pick)
+	_check(str(RoadNights.auto_night(RoadNights.options(sea, 0, "", save, "ride_escort"), save).id) == Inn.DECK, "at sea with an escort: the deck")
+	for k in int(road.circles):
+		var inn := RoadNights.inn_at(road, k)
+		if inn != "":
+			var at_inn := RoadNights.options(road, k, "", save, "ride_escort")
+			_check(RoadNights.kind(str(RoadNights.auto_night(at_inn, save, "inn").id)) == "inn", "after a night at an inn, the inn again")
+			break
 
 
 func _test_hearts() -> void:

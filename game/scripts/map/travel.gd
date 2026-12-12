@@ -298,6 +298,12 @@ static func has_bunk(save: Dictionary, id: String) -> bool:
 	return bool(way(id).get("bunk", false))
 
 
+## True when the night picks itself on this way (#624): the Private Wagon or
+## Boat, and riding with an escort. The road then stops only for trouble.
+static func auto_nights(id: String) -> bool:
+	return bool(way(id).get("auto_nights", false))
+
+
 ## What a road inn costs on this way, as a share of its price.
 static func inn_share(id: String) -> float:
 	return float(way(id).get("inn_discount", 1.0))
