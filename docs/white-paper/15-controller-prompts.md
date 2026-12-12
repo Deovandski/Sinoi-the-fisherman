@@ -61,7 +61,7 @@ These points come from its patch notes, reviews and its Steam page (sources at t
 
 ## Screen by screen
 
-A controller reaches every screen with focus, A and B (the pointer went in #560: the right stick scrolls lists and pans the map), except the backpack's drag and drop, below. This list adds the prompts.
+A controller reaches every screen with focus, A and B (the pointer went in #560: the right stick scrolls lists and pans the map), and the backpack has a cursor of its own (#579), below. This list adds the prompts.
 
 | Screen | What the prompts add |
 | --- | --- |
@@ -71,7 +71,7 @@ A controller reaches every screen with focus, A and B (the pointer went in #560:
 | Trip (fishing scene) | Legend: A Cast and B Back, with the glyphs on the Shore/Ocean and day/night switches. The watch opens with Y |
 | Fight (every fish game and land game) | The finger glyphs on the cursor rings on the intro card, and the hold-to-start ring around them. No legend during play: the screen stays clear |
 | Catch dialog, fish pop-ups | A Keep, B Let go. Y on a fish chip opens its pop-up |
-| Backpack | Needs its own controller mode: d-pad over the cells, A to pick up and drop, a button to turn the fish, B to cancel. Until it's built, a controller can't move pieces there (the pointer it used went in #560). Next |
+| Backpack | A cursor of its own (#579; Deo: "Fix the backpack too w/ controller as well"): a gold frame on a cell. The d-pad moves it over the cells, the hand below and the tab bar above, and past the edge the focus goes on to the buttons around it. A picks a piece up and drops it (the landing shows green or red as for a finger; a spot with no room says so and keeps it carried), X (R on keys) turns it, B puts it back where it was, L1/R1 change tab, Y explains it in the market. In the market A sends the piece across, as a tap does. The legend lists these while the backpack has the focus. Done |
 | Market, barter, embassy, inn, loans, crafting | Back and close glyphs, tabs on L1/R1, Y for the explain rows. Prices and buttons stay as they are |
 | Journal, calendar, achievements | Tabs on L1/R1, B Back, Y What's this? |
 | Story scenes (intro, Itanema, the endings, bedtime, Winga's mail) | A small "A ▸" where a tap goes on today |
@@ -91,7 +91,7 @@ A controller reaches every screen with focus, A and B (the pointer went in #560:
 
 **At feature complete, with #518.**
 
-- The backpack's controller mode.
+- ~~The backpack's controller mode.~~ Done early, in #579.
 - Steam Input's own glyphs through GodotSteam.
 - A Deck Verified pass on a real Deck.
 - Per-game controller tuning from the measurement in [chapter 14](14-touch-standard.md).
