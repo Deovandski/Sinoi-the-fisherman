@@ -2,7 +2,7 @@
 	"_about": [
 		"What Sinoi mumbles on the road (issue #626; Deovandski: \"have Sinoi say stuff (a dialog appear on top of where he is currently located.) Make a proposal for 50 phrases. They appear randomly, based on what he done, where he is going, etc.\").",
 		"The same voice as sinoi_lines.json (the series' Vol. 2: clipped, run-together words joined by apostrophes, CAPITALS when he shouts); 'means' is what each says in plain English, for translators (never shown).",
-		"These fifty are Claude's proposal, for Deo to change or cut.",
+		"These were Claude's proposal of fifty, for Deo to change or cut; he cut \"Don’lik’owin’\" (#627).",
 		"Moments: start (setting off), walk, wagon (a wagon on land), boat (on the water), ride (on his Egua), night (after he beds down), rich (300 balls or more), broke (under 15), debt (he owes the sharks or Forway), catch (three fish or more in his backpack), to_sanbi and to_forway (heading there), tired (his last energy bar), steen (a day or more without Steen).",
 		"RoadLines.pick() picks one of the moments that fit right now, then one of its lines, never the one just said.",
 		"'chance' is how often reaching a circle brings a line, 'night_chance' how often a night does, 'show' how long a line stays up (seconds)."
@@ -62,8 +62,7 @@
 		],
 		"debt": [
 			{"say": "Shark’s’wan’dey’ball’s’…", "means": "The sharks want their balls…"},
-			{"say": "Pay’m’…soo’. SOO’!", "means": "Pay them… soon. SOON!"},
-			{"say": "Don’lik’owin’", "means": "I don't like owing."}
+			{"say": "Pay’m’…soo’. SOO’!", "means": "Pay them… soon. SOON!"}
 		],
 		"catch": [
 			{"say": "Bag’s’fulla’fis’", "means": "The bag's full of fish."},

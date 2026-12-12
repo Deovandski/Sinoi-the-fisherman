@@ -244,14 +244,14 @@ func _check(condition: bool, label: String) -> void:
 		print("  ok   ", label)
 
 
-## #626: Sinoi's road lines: fifty of them, picked from what fits (the way,
+## #626: Sinoi's road lines: forty-nine of them (Deo cut one of the fifty), picked from what fits (the way,
 ## the purse, the catch, where he's going), never the same line twice running.
 func _test_road_lines_626() -> void:
 	var lines: Dictionary = RoadLines.data().get("lines", {})
 	var count := 0
 	for m in lines:
 		count += (lines[m] as Array).size()
-	_check(count == 50, "fifty road lines (%d)" % count)
+	_check(count == 49, "forty-nine road lines (fifty, less the one Deo cut) (%d)" % count)
 	var save: Dictionary = SaveManagerScript.default_data()
 	save.pearls = 1000
 	var home := Travel.find("Forway", "Sanbi")
