@@ -136,6 +136,9 @@ msgstr "有人掉进水里的一枚金戒指。"
 msgid "A Good Tent"
 msgstr "一顶好帐篷"
 
+msgid "A graph of the frames at the top right of every screen: green is smooth, red is a hitch."
+msgstr "每个画面右上角会显示帧的图：绿色是流畅，红色是卡顿。"
+
 #. data/fish.json: tainhamu.description
 msgid "A greedy dock mullet. Keep up with it, then shake loose whatever it swallowed."
 msgstr "贪吃的码头鲻鱼。跟上它，再把它吞下的东西摇出来。"
@@ -5367,6 +5370,10 @@ msgstr "珀尔不够？福威大使馆会借给你。"
 #. data/sinoi_lines.json: Sinoi mumbles (wait). It means: Should have stayed in bed. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Shou’ve’stay’d’in’bed’"
 msgstr "该’躺’床’上’的’"
+
+#, c-format
+msgid "Show performance: %s"
+msgstr "显示性能：%s"
 
 msgid "Show what the game adds"
 msgstr "显示游戏附加的内容"

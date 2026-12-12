@@ -136,6 +136,9 @@ msgstr "किसी की पानी में गिरी सोने क
 msgid "A Good Tent"
 msgstr "एक अच्छा तंबू"
 
+msgid "A graph of the frames at the top right of every screen: green is smooth, red is a hitch."
+msgstr "हर स्क्रीन पर ऊपर दाईं ओर फ़्रेम का ग्राफ़: हरा मतलब सहज, लाल मतलब अटकाव।"
+
 #. data/fish.json: tainhamu.description
 msgid "A greedy dock mullet. Keep up with it, then shake loose whatever it swallowed."
 msgstr "लालची घाट की मलेट। उसके साथ बने रहो, फिर जो उसने निगला है उसे हिलाकर निकालो।"
@@ -5417,6 +5420,10 @@ msgstr "पर्ल कम हैं? फ़ॉरवे दूतावास 
 #. data/sinoi_lines.json: Sinoi mumbles (wait). It means: Should have stayed in bed. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Shou’ve’stay’d’in’bed’"
 msgstr "बिस्’तर’में’रह’ना’था’"
+
+#, c-format
+msgid "Show performance: %s"
+msgstr "प्रदर्शन दिखाएँ: %s"
 
 msgid "Show what the game adds"
 msgstr "देखें गेम क्या जोड़ता है"

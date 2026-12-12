@@ -136,6 +136,9 @@ msgstr "Une bague en or que quelqu’un a perdue dans l’eau."
 msgid "A Good Tent"
 msgstr "Une bonne tente"
 
+msgid "A graph of the frames at the top right of every screen: green is smooth, red is a hitch."
+msgstr "Un graphique des images en haut à droite de chaque écran : vert, c'est fluide, rouge, c'est une saccade."
+
 #. data/fish.json: tainhamu.description
 msgid "A greedy dock mullet. Keep up with it, then shake loose whatever it swallowed."
 msgstr "Un mulet glouton des quais. Suis-le, puis secoue-lui ce qu’il a avalé."
@@ -5417,6 +5420,10 @@ msgstr "Pas assez de Pearls ? L'ambassade de Forway prête."
 #. data/sinoi_lines.json: Sinoi mumbles (wait). It means: Should have stayed in bed. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Shou’ve’stay’d’in’bed’"
 msgstr "Au’rais’dû’res’ter’au’lit’"
+
+#, c-format
+msgid "Show performance: %s"
+msgstr "Afficher les performances : %s"
 
 msgid "Show what the game adds"
 msgstr "Voir ce que le jeu ajoute"

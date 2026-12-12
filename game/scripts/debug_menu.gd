@@ -41,6 +41,21 @@ func _ready() -> void:
 	column.add_theme_constant_override("separation", 3)
 	center.add_child(column)
 
+	# Show performance (issue #550): the frame graph on every screen, to find
+	# hitches on each device. Kept on this device (FpsGraph).
+	var graph := get_node("/root/FpsGraph")
+	var perf := _button("", func(): pass)
+	perf.toggle_mode = true
+	perf.set_pressed_no_signal(bool(graph.on))
+	var show := func(on: bool) -> void:
+		perf.text = tr("Show performance: %s") % (tr("On") if on else tr("Off"))
+	show.call(bool(graph.on))
+	perf.toggled.connect(func(on: bool):
+		graph.set_on(on)
+		show.call(on))
+	column.add_child(perf)
+	column.add_child(_label(tr("A graph of the frames at the top right of every screen: green is smooth, red is a hitch.")))
+
 	# Grouped (issue #261): the games, the world, then art and sound.
 	column.add_child(_heading(tr("Games")))
 	column.add_child(_go(tr("Fish test"), "res://scenes/fish_test.tscn"))

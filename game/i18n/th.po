@@ -136,6 +136,9 @@ msgstr "แหวนทองที่ใครทำหล่นน้ำ"
 msgid "A Good Tent"
 msgstr "เต็นท์ดีๆ"
 
+msgid "A graph of the frames at the top right of every screen: green is smooth, red is a hitch."
+msgstr "กราฟเฟรมที่มุมขวาบนของทุกหน้าจอ: เขียวคือลื่น แดงคือกระตุก"
+
 #. data/fish.json: tainhamu.description
 msgid "A greedy dock mullet. Keep up with it, then shake loose whatever it swallowed."
 msgstr "ปลากระบอกท่าเรือตะกละ ตามมันให้ทัน แล้วเขย่าสิ่งที่มันกลืนออกมา"
@@ -5367,6 +5370,10 @@ msgstr "เพิร์ลไม่พอ? สถานทูตฟอร์เ�
 #. data/sinoi_lines.json: Sinoi mumbles (wait). It means: Should have stayed in bed. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Shou’ve’stay’d’in’bed’"
 msgstr "น่า’จะ’นอน’ต่อ’"
+
+#, c-format
+msgid "Show performance: %s"
+msgstr "แสดงประสิทธิภาพ: %s"
 
 msgid "Show what the game adds"
 msgstr "ดูสิ่งที่เกมแนบไปด้วย"

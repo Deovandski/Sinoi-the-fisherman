@@ -136,6 +136,9 @@ msgstr "خاتم ذهبي أضاعه أحدهم في الماء."
 msgid "A Good Tent"
 msgstr "خيمة جيدة"
 
+msgid "A graph of the frames at the top right of every screen: green is smooth, red is a hitch."
+msgstr "رسم للإطارات في أعلى زاوية كل شاشة: الأخضر سلس، والأحمر تقطّع."
+
 #. data/fish.json: tainhamu.description
 msgid "A greedy dock mullet. Keep up with it, then shake loose whatever it swallowed."
 msgstr "بوري أرصفة شره. واكبه ثم هزّ ما ابتلعه حتى يخرج."
@@ -5617,6 +5620,10 @@ msgstr "تنقصك البيرل؟ سفارة فورواي تُقرض."
 #. data/sinoi_lines.json: Sinoi mumbles (wait). It means: Should have stayed in bed. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Shou’ve’stay’d’in’bed’"
 msgstr "كان’لازم’أضل’بالفرشة’"
+
+#, c-format
+msgid "Show performance: %s"
+msgstr "إظهار الأداء: %s"
 
 msgid "Show what the game adds"
 msgstr "اعرض ما تضيفه اللعبة"
