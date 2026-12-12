@@ -42,6 +42,7 @@
     {"id": "parchment_map", "kind": "map_paper", "name": "Parchment map", "about": "The world map on old, warm parchment.", "paper": "parchment", "price": 60, "sold_at": ["Forway"]},
     {"id": "night_map", "kind": "map_paper", "name": "Night map", "about": "The world map in the blue of a night sky.", "paper": "night", "price": 60, "sold_at": ["Endlessfog"]},
     {"id": "blueprint_map", "kind": "map_paper", "name": "Blueprint map", "about": "The world map drawn in white on blue.", "paper": "blueprint", "price": 60, "sold_at": ["Deltacross"]},
+    {"id": "pixel_map", "kind": "map_paper", "name": "Pixel map", "about": "The world map in big, chunky pixels, like an old cartridge game.", "paper": "pixel", "price": 60, "sold_at": ["Wingarest"]},
     {"id": "plain_journal", "kind": "journal", "name": "Plain journal", "about": "The journal as it comes.", "cover": "0d1b2a", "trim": "3a4466", "price": 0, "default": true, "sold_at": []},
     {"id": "leather_journal", "kind": "journal", "name": "Leather cover", "about": "A brown leather cover, worn soft.", "cover": "3b2417", "trim": "b86f50", "price": 40, "sold_at": ["Tastyleaf"]},
     {"id": "sealskin_journal", "kind": "journal", "name": "Sealskin cover", "about": "A grey cover, smooth as a seal.", "cover": "1f2730", "trim": "8b9bb4", "price": 40, "sold_at": ["Wingarest"]},

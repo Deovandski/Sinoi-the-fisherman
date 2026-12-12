@@ -14,6 +14,7 @@ var _title: Label
 var _info: Label
 var _go: Button
 var _selected := ""
+var _paper_at := 0
 
 
 func _ready() -> void:
@@ -44,12 +45,32 @@ func _ready() -> void:
 	plus.custom_minimum_size.y = 13
 	top.add_child(plus)
 
+	# Every map paper, to flip through (#660; Deovandski: "On the World map
+	# debug screen give me the option to switch between all different world
+	# maps available"). A preview: the save's own skin doesn't change.
+	var paper := UiParts.small_button(_paper_name(""), func(): pass)
+	paper.pressed.connect(func():
+		_paper_at = (_paper_at + 1) % MapView.PAPERS.size()
+		var kind: String = MapView.PAPERS[_paper_at]
+		_map.set_paper(kind)
+		paper.text = _paper_name(kind))
+
 	_map = MapView.new()
 	_map.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_map.offset_top = 19
 	_map.offset_bottom = -74
 	add_child(_map)
 	_map.picked.connect(_on_picked)
+	# The paper switcher sits on the map's top-left corner: the top bar is full.
+	var corner := HBoxContainer.new()
+	corner.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	corner.offset_left = 3
+	corner.offset_right = -3
+	corner.offset_top = 21
+	corner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	paper.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	corner.add_child(paper)
+	add_child(corner)
 
 	# The place panel sits at the bottom and grows upwards to fit what it
 	# says; the map ends just above it (issue #115: a fixed 72 px pushed the
@@ -79,6 +100,14 @@ func _ready() -> void:
 	_map.here = _here()
 	_map.center_on.call_deferred(_map.here)
 	_on_picked("")
+
+
+## A map paper's name, from the tailor's styles (the plain map's for "").
+func _paper_name(kind: String) -> String:
+	for st in Styles.all():
+		if str(st.kind) == "map_paper" and str(st.get("paper", "")) == kind:
+			return tr(str(st.name))
+	return kind
 
 
 func _here() -> String:

@@ -717,6 +717,45 @@ def build_loan_shark():
         write_sheet(os.path.join(OUT, "characters", name + ".png"), [("idle", idle, ms)])
 
 
+# --- The world map's paper (issue #660) ------------------------------------------------------
+# Deovandski: "For the current option of 'parchment' world map, can you add a paper texture on it as well?" A
+# 256 x 256 tile of paper, grey on white so the shader multiplies it over the map's own colours: a fine grain,
+# short fibres, a few soft stains. It wraps at its edges (every mark is drawn at its place on all sides), so it
+# tiles without a seam. The map paper shader repeats it over the Parchment map.
+
+def build_map_paper():
+    import random
+    size = 256
+    rnd = random.Random(660)
+    img = Image.new("L", (size, size), 236)
+    px = img.load()
+    def dot(x, y, v):
+        x %= size
+        y %= size
+        px[x, y] = max(150, min(255, px[x, y] + v))
+    for _ in range(9000):                                   # the grain
+        dot(rnd.randrange(size), rnd.randrange(size), rnd.choice((-14, -9, -6, 6, 9)))
+    for _ in range(260):                                    # fibres
+        x, y = rnd.uniform(0, size), rnd.uniform(0, size)
+        a = rnd.uniform(0, math.tau)
+        n = rnd.randint(4, 11)
+        v = rnd.choice((-16, -11, 8))
+        for k in range(n):
+            dot(int(x + math.cos(a) * k), int(y + math.sin(a) * k), v)
+            a += rnd.uniform(-0.25, 0.25)
+    for _ in range(7):                                      # soft stains, wrapped
+        cx, cy, r = rnd.uniform(0, size), rnd.uniform(0, size), rnd.uniform(14, 34)
+        for yy in range(int(cy - r), int(cy + r) + 1):
+            for xx in range(int(cx - r), int(cx + r) + 1):
+                d = math.hypot(xx - cx, yy - cy) / r
+                if d < 1.0:
+                    dot(xx, yy, -int((1.0 - d) * (1.0 - d) * 18))
+    out = Image.merge("RGBA", (img, img, img, Image.new("L", (size, size), 255)))
+    path = os.path.join(OUT, "ui", "map_paper_texture.png")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    out.save(path)
+
+
 # --- The White Roundie (issue #161) ------------------------------------------------------------
 # From the series (World Lore, Beasts: White Roundies; Illustrations/Beasts/
 # White Roundies.png): a big seal-like mammal from Whiteland, bigger than a
@@ -3466,6 +3505,7 @@ def _frame(body_tags, rod_tags, i):
 
 def main():
     body_tags, rod_tags, tips, holds = build_sinoi()
+    build_map_paper()
     build_loan_shark()
     build_forway_guard()
     build_roundie()
