@@ -45,6 +45,10 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	# The home screen's sky is a tailor's skin (#632); another sheet set
+	# before (Dev Mode's pier) stays.
+	if sheet_path == SHEET:
+		sheet_path = "res://assets/placeholder/" + str(Styles.skin("sky").get("art", "menu/menu_sunset"))
 	_sheet = Sheet.open(sheet_path)
 
 

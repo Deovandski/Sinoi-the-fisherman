@@ -115,6 +115,10 @@ func _wheel(x: float, y: float, f: int) -> void:
 	_px(x, y, WOOD_DK)
 
 
+var _blanket := str(Styles.skin("egua").get("blanket", ""))
+var _blanket_trim := str(Styles.skin("egua").get("trim", "ffffff"))
+
+
 func _egua(x: float, ground: float, f: int, small: bool, still: bool) -> void:
 	# A heavy horse with a hippo's head (World Lore, Fauna.md), facing right.
 	var bob := 0.0 if still else float(f % 2)
@@ -127,6 +131,10 @@ func _egua(x: float, ground: float, f: int, small: bool, still: bool) -> void:
 	for lx in [x, x + bw - 2]:
 		_px(lx + (0 if a else 1), ground - 3, EGUA_DK, 1, 3)
 	draw_rect(Rect2(x + bw - 1, top - 2, 4 if not small else 3, 3 if not small else 2), EGUA)   # the hippo head
+	# The tailor's blanket on its back (#632).
+	if _blanket != "":
+		draw_rect(Rect2(x + 1, top, bw - 3, 2 if small else 3), Color(_blanket))
+		draw_rect(Rect2(x + 1, top + (2 if small else 3) - 1, bw - 3, 1), Color(_blanket_trim))
 	_px(x + bw + (2 if not small else 1), top - 2, Color("1b1b1b"))                              # the eye
 
 

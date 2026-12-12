@@ -197,6 +197,28 @@ static func look_settings(id: String) -> Dictionary:
 	return find(id).get("look", {})
 
 
+## The skin of `kind` in use (#632: bobber, line, frame, map_paper, journal,
+## sky, boat, egua), from the game's save: its whole entry in styles.json.
+static func skin(kind: String) -> Dictionary:
+	return find(active(_game_save(), kind))
+
+
+## A kind's heading in the tailor shop.
+static func kind_name(kind: String) -> String:
+	match kind:
+		BUTTONS: return TranslationServer.translate("Buttons")
+		MINIGAMES: return TranslationServer.translate("Mini-games")
+		"bobber": return TranslationServer.translate("Floats")
+		"line": return TranslationServer.translate("Fishing lines")
+		"frame": return TranslationServer.translate("Fight box frames")
+		"map_paper": return TranslationServer.translate("Map paper")
+		"journal": return TranslationServer.translate("Journal covers")
+		"sky": return TranslationServer.translate("Home screen sky")
+		"boat": return TranslationServer.translate("Boat paint")
+		"egua": return TranslationServer.translate("Egua blankets")
+	return kind
+
+
 static func of_kind(kind: String) -> Array:
 	return all().filter(func(s): return str(s.kind) == kind)
 
