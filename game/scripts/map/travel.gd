@@ -304,6 +304,12 @@ static func auto_nights(id: String) -> bool:
 	return bool(way(id).get("auto_nights", false))
 
 
+## True when, on a way whose nights pick themselves, he's still asked where
+## there's a road inn (#630: riding with an escort).
+static func asks_at_inns(id: String) -> bool:
+	return bool(way(id).get("ask_at_inns", false))
+
+
 ## What a road inn costs on this way, as a share of its price.
 static func inn_share(id: String) -> float:
 	return float(way(id).get("inn_discount", 1.0))

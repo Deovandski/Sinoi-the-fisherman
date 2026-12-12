@@ -21,6 +21,7 @@ func _init() -> void:
 	_test_campfire_offer()
 	_test_reel()
 	_test_auto_nights_624()
+	_test_auto_nights_630()
 	if _failures == 0:
 		print("All ways-to-travel tests passed.")
 	quit(1 if _failures > 0 else 0)
@@ -98,12 +99,33 @@ func _test_auto_nights_624() -> void:
 	pick = str(RoadNights.auto_night(escort, save).id)
 	_check(pick.begins_with(Inn.CAMP), "with a tent, his own camp (%s)" % pick)
 	_check(str(RoadNights.auto_night(RoadNights.options(sea, 0, "", save, "ride_escort"), save).id) == Inn.DECK, "at sea with an escort: the deck")
+
+
+## #630: the merchant's ride picks its nights too (the bunk, or with his own
+## Egua the merchants' campfire on land); riding with an escort asks wherever
+## there's a road inn, and picks only where there's none.
+func _test_auto_nights_630() -> void:
+	_check(Travel.auto_nights("merchant"), "the merchant's ride picks its nights")
+	var save: Dictionary = SaveManagerScript.default_data()
+	save.pearls = 1000
+	var road := Travel.find("Sanbi", "Forway")
+	_check(str(RoadNights.auto_night(RoadNights.options(road, 0, "", save, "merchant"), save, "merchant").id) == Inn.WAGON, "a merchant's wagon: the bunk")
+	save.play.egua = {"kind": "adult"}
+	if Egua.owns(save):
+		var opts := RoadNights.options(road, 0, "", save, "merchant")
+		_check(str(RoadNights.auto_night(opts, save, "merchant").id) == RoadNights.MERCHANTS, "with his Egua: the merchants' campfire every night")
+	var inn_k := -1
+	var plain_k := -1
 	for k in int(road.circles):
-		var inn := RoadNights.inn_at(road, k)
-		if inn != "":
-			var at_inn := RoadNights.options(road, k, "", save, "ride_escort")
-			_check(RoadNights.kind(str(RoadNights.auto_night(at_inn, save, "inn").id)) == "inn", "after a night at an inn, the inn again")
-			break
+		if RoadNights.inn_at(road, k) != "":
+			inn_k = k if inn_k < 0 else inn_k
+		elif plain_k < 0:
+			plain_k = k
+	if inn_k >= 0:
+		_check(RoadNights.auto_night(RoadNights.options(road, inn_k, "", save, "ride_escort"), save, "ride_escort").is_empty(), "with an escort at a road inn: he's asked")
+	if plain_k >= 0:
+		_check(not RoadNights.auto_night(RoadNights.options(road, plain_k, "", save, "ride_escort"), save, "ride_escort").is_empty(), "with an escort and no inn: picked for him")
+	_check(inn_k >= 0 or plain_k >= 0, "the road has circles to check")
 
 
 func _test_hearts() -> void:
