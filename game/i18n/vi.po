@@ -1545,6 +1545,11 @@ msgid_plural "%d fingers"
 msgstr[0] "%d ngón tay"
 
 #, c-format
+msgid "%d fish"
+msgid_plural "%d fish"
+msgstr[0] "%d con cá"
+
+#, c-format
 msgid "%d fish caught this trip"
 msgid_plural "%d fish caught this trip"
 msgstr[0] "Câu được %d con cá chuyến này"
@@ -1951,6 +1956,9 @@ msgstr "Mỗi vòng là một ngày trên đường và một đêm: cạnh đ�
 
 msgid "Each craft takes an energy bar and a timehunk. A failed craft loses what went into it."
 msgstr "Mỗi lần chế tạo tốn một vạch năng lượng và một timehunk. Hỏng thì mất hết những gì đã bỏ vào."
+
+msgid "Each fish game and the fish that fight with it. The number is the section of the fight it plays: #1 is the first."
+msgstr "Mỗi trò chơi cá và những con cá đánh nhau bằng trò đó. Con số là phần của trận mà trò đó chơi: #1 là phần đầu."
 
 msgid "Each fish that bites uses one bar, caught or not. When it runs out, the trip ends. Sleeping fills it up again."
 msgstr "Mỗi con cá cắn câu tốn một vạch, câu được hay không. Khi hết, chuyến câu kết thúc. Ngủ sẽ nạp đầy lại."
@@ -3887,6 +3895,9 @@ msgstr "Trò chơi nhỏ"
 msgid "Mini-games in greys: the colour that counts shows white, the rest dark."
 msgstr "Trò chơi nhỏ màu xám: màu cần chú ý hiện trắng, phần còn lại tối."
 
+msgid "Minigame matrix"
+msgstr "Ma trận trò chơi nhỏ"
+
 #. data/access.json: captions (Sound cues on screen, the miss sound)
 msgid "Miss"
 msgstr "Trượt"
@@ -4121,6 +4132,9 @@ msgstr "Tháng này chưa câu được con nào"
 
 msgid "No fish caught."
 msgstr "Chưa câu được cá nào."
+
+msgid "No fish yet"
+msgstr "Chưa có cá"
 
 msgid "No fishing spot here yet"
 msgstr "Ở đây chưa có điểm câu"

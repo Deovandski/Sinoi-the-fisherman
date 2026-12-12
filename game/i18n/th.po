@@ -1545,6 +1545,11 @@ msgid_plural "%d fingers"
 msgstr[0] "%d นิ้ว"
 
 #, c-format
+msgid "%d fish"
+msgid_plural "%d fish"
+msgstr[0] "ปลา %d ตัว"
+
+#, c-format
 msgid "%d fish caught this trip"
 msgid_plural "%d fish caught this trip"
 msgstr[0] "ทริปนี้จับปลาได้ %d ตัว"
@@ -1951,6 +1956,9 @@ msgstr "แต่ละวงคือหนึ่งวันบนถนนแ
 
 msgid "Each craft takes an energy bar and a timehunk. A failed craft loses what went into it."
 msgstr "ประดิษฐ์แต่ละครั้งใช้พลังหนึ่งขีดและหนึ่งไทม์ฮังก์ ถ้าล้มเหลว ของที่ใส่ลงไปจะหายไป"
+
+msgid "Each fish game and the fish that fight with it. The number is the section of the fight it plays: #1 is the first."
+msgstr "มินิเกมปลาแต่ละเกม กับปลาที่สู้ด้วยเกมนั้น ตัวเลขคือช่วงของการสู้ที่เกมนั้นเล่น: #1 คือช่วงแรก"
 
 msgid "Each fish that bites uses one bar, caught or not. When it runs out, the trip ends. Sleeping fills it up again."
 msgstr "ปลาทุกตัวที่กินเบ็ดใช้หนึ่งขีด จะจับได้หรือไม่ก็ตาม เมื่อหมด การออกตกปลาก็จบ นอนแล้วจะเต็มอีกครั้ง"
@@ -3887,6 +3895,9 @@ msgstr "มินิเกม"
 msgid "Mini-games in greys: the colour that counts shows white, the rest dark."
 msgstr "มินิเกมเป็นสีเทา: สีที่สำคัญแสดงเป็นสีขาว ที่เหลือมืด"
 
+msgid "Minigame matrix"
+msgstr "ตารางมินิเกม"
+
 #. data/access.json: captions (Sound cues on screen, the miss sound)
 msgid "Miss"
 msgstr "พลาด"
@@ -4121,6 +4132,9 @@ msgstr "เดือนนี้ยังไม่ได้ปลาเลย"
 
 msgid "No fish caught."
 msgstr "ไม่ได้ปลาเลย"
+
+msgid "No fish yet"
+msgstr "ยังไม่มีปลา"
 
 msgid "No fishing spot here yet"
 msgstr "ที่นี่ยังไม่มีจุดตกปลา"

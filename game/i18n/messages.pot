@@ -600,6 +600,7 @@ msgstr ""
 msgid "Above the Clouds Hotel"
 msgstr ""
 
+#: scripts/touch_test.gd
 #: scripts/ui/settings_panel.gd
 msgid "Accessibility"
 msgstr ""
@@ -876,6 +877,7 @@ msgstr ""
 #: scripts/debug_menu.gd
 #: scripts/inns_test.gd
 #: scripts/journal_screen.gd
+#: scripts/minigame_matrix.gd
 #: scripts/road_test.gd
 #: scripts/sounds_screen.gd
 #: scripts/ui/craft_panel.gd
@@ -1803,6 +1805,13 @@ msgid_plural "%d fingers"
 msgstr[0] ""
 msgstr[1] ""
 
+#: scripts/minigame_matrix.gd
+#, c-format
+msgid "%d fish"
+msgid_plural "%d fish"
+msgstr[0] ""
+msgstr[1] ""
+
 #: scripts/trip_screen.gd
 #, c-format
 msgid "%d fish caught this trip"
@@ -2314,6 +2323,10 @@ msgstr ""
 
 #: scripts/ui/craft_panel.gd
 msgid "Each craft takes an energy bar and a timehunk. A failed craft loses what went into it."
+msgstr ""
+
+#: scripts/minigame_matrix.gd
+msgid "Each fish game and the fish that fight with it. The number is the section of the fight it plays: #1 is the first."
 msgstr ""
 
 #: scripts/ui/explainers.gd
@@ -4587,6 +4600,11 @@ msgstr ""
 msgid "Mini-games in greys: the colour that counts shows white, the rest dark."
 msgstr ""
 
+#: scripts/debug_menu.gd
+#: scripts/minigame_matrix.gd
+msgid "Minigame matrix"
+msgstr ""
+
 #. data/access.json: captions (Sound cues on screen, the miss sound)
 #: scripts/fight/modes/beat_notes.gd
 #: scripts/fight/modes/tap_tempo.gd
@@ -4876,6 +4894,10 @@ msgstr ""
 
 #: scripts/ui/calendar_day_panel.gd
 msgid "No fish caught."
+msgstr ""
+
+#: scripts/minigame_matrix.gd
+msgid "No fish yet"
 msgstr ""
 
 #: scripts/world_map.gd

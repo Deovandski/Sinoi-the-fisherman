@@ -27,6 +27,8 @@ var _picker: OptionButton
 var _slider: DifficultySlider
 var _skill: DifficultySlider   # the Demo's CPU skill (issue #333)
 var _stats: Label
+var _spot_picker: OptionButton
+var _top_row: HBoxContainer
 var _stage: FightStage
 var _scene: FishingScene
 var _dialog: CatchDialog
@@ -93,26 +95,51 @@ func _ready() -> void:
 	add_child(_slider)
 
 	_stats = UiParts.status_row(self, 32, _copy_results)
-	# The season: the backgrounds and the fight box's colours (issue #173).
-	var season := UiParts.season_button(Seasons.now(SaveManager.data), _set_season)
-	season.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	season.offset_left = -50
-	season.offset_right = -2
-	season.grow_horizontal = Control.GROW_DIRECTION_BEGIN   # a longer season name grows left
-	season.offset_top = 48
-	season.offset_bottom = 60
-	add_child(season)
-	_set_season(Seasons.now(SaveManager.data))
+	# Accessibility (#616; Deovandski: "give me the ability to turn off
+	# accessibility settings directly from there"): Settings' Accessibility
+	# group over the fight, from a button by Copy.
+	var access := Button.new()
+	access.icon = HudIcons.icon("person")
+	access.add_theme_constant_override("icon_max_width", 11)
+	access.focus_mode = Control.FOCUS_NONE
+	access.tooltip_text = tr("Accessibility")
+	access.pressed.connect(func() -> void: SettingsPanel.show_for(self).show_group("accessibility"))
+	var stats_row := _stats.get_parent()
+	stats_row.add_child(access)
+	stats_row.move_child(access, stats_row.get_child_count() - 2)
+	# The row under the stats (#616; Deovandski: "put the city selection
+	# behind a button on top left. The mid center will be where the LCS
+	# color pallete will be visible instead of below the season"): the spot
+	# picker, the mini-games' look and the season.
+	var row := HBoxContainer.new()
+	row.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	row.offset_left = 2
+	row.offset_right = -2
+	row.offset_top = 48
+	row.offset_bottom = 60
+	row.add_theme_constant_override("separation", 2)
+	add_child(row)
+	# The spot (city or shore) behind the box; the view no longer switches
+	# it when tapped.
+	var spot_names := PackedStringArray()
+	for sp in SpotCatalog.spots():
+		spot_names.append(tr(str(sp.get("name", sp.id))))
+	_spot_picker = UiParts.picker(spot_names, _pick_spot)
+	_spot_picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_spot_picker.add_theme_font_size_override("font_size", 7)
+	row.add_child(_spot_picker)
+	_scene.switchable = false
+	_scene.show_name = false
 	# The mini-games' look (issue #576), to try each without buying it: for
 	# this session, the land games' screen and trips too (Styles.preview).
 	var look := UiParts.look_button(Styles.look(), _set_look)
-	look.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	look.offset_left = -80
-	look.offset_right = -2
-	look.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	look.offset_top = 62
-	look.offset_bottom = 74
-	add_child(look)
+	look.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(look)
+	# The season: the backgrounds and the fight box's colours (issue #173).
+	var season := UiParts.season_button(Seasons.now(SaveManager.data), _set_season)
+	row.add_child(season)
+	_set_season(Seasons.now(SaveManager.data))
+	_top_row = row
 	# The Demo's CPU player: how well it plays, 0 (clumsy) to 10 (expert),
 	# shown while the Demo is on (issue #333).
 	_skill = DifficultySlider.new()
@@ -123,10 +150,14 @@ func _ready() -> void:
 	_skill.set_level(10)
 	_skill.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	_skill.offset_left = 2
-	_skill.offset_right = -54
-	_skill.offset_top = 48
-	_skill.offset_bottom = 60
+	_skill.offset_right = -2
+	_skill.offset_top = 62
+	_skill.offset_bottom = 74
 	_skill.visible = false
+	# Under the row, however tall a long word makes it.
+	_top_row.resized.connect(func() -> void:
+		_skill.offset_top = _top_row.position.y + _top_row.size.y + 2.0
+		_skill.offset_bottom = _skill.offset_top + 12.0)
 	_skill.changed.connect(func(level: int): _stage.demo_skill = float(level))
 	add_child(_skill)
 	_dialog = CatchDialog.new()
@@ -153,6 +184,8 @@ func _select(index: int) -> void:
 	if _demo != null and _demo.button_pressed:
 		_on_demo(true)
 	_refresh_meter()
+	if _spot_picker != null:
+		_sync_spot.call_deferred()
 
 
 func _session() -> FightSession:
@@ -293,6 +326,21 @@ func _copy_results() -> void:
 		lines.append("(no modes played yet)")
 	ResultsText.copy(lines)
 	_stage.show_banner(tr("Results copied"))
+
+
+## A spot picked in the row's picker (#616).
+func _pick_spot(index: int) -> void:
+	var list := SpotCatalog.spots()
+	if index >= 0 and index < list.size():
+		_scene.set_spot(str(list[index].id))
+
+
+## The picker shows the spot the view is on (it can change with the fish).
+func _sync_spot() -> void:
+	var list := SpotCatalog.spots()
+	for i in list.size():
+		if str(list[i].id) == _scene.spot_id:
+			_spot_picker.select(i)
 
 
 func _set_look(id: String) -> void:

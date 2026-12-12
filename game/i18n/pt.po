@@ -1560,6 +1560,12 @@ msgstr[0] "%d dedo"
 msgstr[1] "%d dedos"
 
 #, c-format
+msgid "%d fish"
+msgid_plural "%d fish"
+msgstr[0] "%d peixe"
+msgstr[1] "%d peixes"
+
+#, c-format
 msgid "%d fish caught this trip"
 msgid_plural "%d fish caught this trip"
 msgstr[0] "%d peixe pescado nesta saída"
@@ -1984,6 +1990,9 @@ msgstr "Cada círculo é um dia na estrada e uma noite: perto de uma fogueira, n
 
 msgid "Each craft takes an energy bar and a timehunk. A failed craft loses what went into it."
 msgstr "Cada criação gasta uma barra de energia e um timehunk. Se falhar, perde-se o que foi usado."
+
+msgid "Each fish game and the fish that fight with it. The number is the section of the fight it plays: #1 is the first."
+msgstr "Cada jogo de peixe e os peixes que lutam com ele. O número é a parte da luta que ele joga: #1 é a primeira."
 
 msgid "Each fish that bites uses one bar, caught or not. When it runs out, the trip ends. Sleeping fills it up again."
 msgstr "Cada peixe que morde gasta uma barra, pego ou não. Quando acaba, a saída termina. Dormir enche de novo."
@@ -3931,6 +3940,9 @@ msgstr "Minijogos"
 msgid "Mini-games in greys: the colour that counts shows white, the rest dark."
 msgstr "Minijogos em tons de cinza: a cor que importa aparece branca, o resto escuro."
 
+msgid "Minigame matrix"
+msgstr "Matriz de minijogos"
+
 #. data/access.json: captions (Sound cues on screen, the miss sound)
 msgid "Miss"
 msgstr "Errou"
@@ -4165,6 +4177,9 @@ msgstr "Nenhum peixe pescado este mês ainda"
 
 msgid "No fish caught."
 msgstr "Nenhum peixe pescado."
+
+msgid "No fish yet"
+msgstr "Nenhum peixe ainda"
 
 msgid "No fishing spot here yet"
 msgstr "Ainda não há ponto de pesca aqui"

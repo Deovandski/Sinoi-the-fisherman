@@ -1560,6 +1560,12 @@ msgstr[0] "%d उंगली"
 msgstr[1] "%d उंगलियाँ"
 
 #, c-format
+msgid "%d fish"
+msgid_plural "%d fish"
+msgstr[0] "%d मछली"
+msgstr[1] "%d मछलियाँ"
+
+#, c-format
 msgid "%d fish caught this trip"
 msgid_plural "%d fish caught this trip"
 msgstr[0] "इस फेरे में %d मछली पकड़ी"
@@ -1984,6 +1990,9 @@ msgstr "हर घेरा रास्ते का एक दिन और �
 
 msgid "Each craft takes an energy bar and a timehunk. A failed craft loses what went into it."
 msgstr "हर बार बनाने में एक ऊर्जा बार और एक टाइमहंक लगता है। नाकाम होने पर जो लगा था वह चला जाता है।"
+
+msgid "Each fish game and the fish that fight with it. The number is the section of the fight it plays: #1 is the first."
+msgstr "हर मछली वाला खेल और वे मछलियाँ जो उससे लड़ती हैं। संख्या लड़ाई का वह हिस्सा है जो वह खेलता है: #1 पहला है।"
 
 msgid "Each fish that bites uses one bar, caught or not. When it runs out, the trip ends. Sleeping fills it up again."
 msgstr "काँटा पकड़ने वाली हर मछली एक पट्टी लेती है, पकड़ी जाए या नहीं। ख़त्म होने पर सफ़र ख़त्म। सोने से फिर भर जाती है।"
@@ -3931,6 +3940,9 @@ msgstr "छोटे खेल"
 msgid "Mini-games in greys: the colour that counts shows white, the rest dark."
 msgstr "मिनी-गेम धूसर रंगों में: जो रंग मायने रखता है वह सफ़ेद, बाक़ी गहरा।"
 
+msgid "Minigame matrix"
+msgstr "मिनी-गेम तालिका"
+
 #. data/access.json: captions (Sound cues on screen, the miss sound)
 msgid "Miss"
 msgstr "चूक"
@@ -4165,6 +4177,9 @@ msgstr "इस महीने अभी कोई मछली नहीं प
 
 msgid "No fish caught."
 msgstr "कोई मछली नहीं पकड़ी।"
+
+msgid "No fish yet"
+msgstr "अभी कोई मछली नहीं"
 
 msgid "No fishing spot here yet"
 msgstr "यहाँ अभी मछली पकड़ने की जगह नहीं"

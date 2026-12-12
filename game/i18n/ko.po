@@ -1545,6 +1545,11 @@ msgid_plural "%d fingers"
 msgstr[0] "손가락 %d개"
 
 #, c-format
+msgid "%d fish"
+msgid_plural "%d fish"
+msgstr[0] "물고기 %d마리"
+
+#, c-format
 msgid "%d fish caught this trip"
 msgid_plural "%d fish caught this trip"
 msgstr[0] "이번 낚시에서 %d마리"
@@ -1951,6 +1956,9 @@ msgstr "원 하나는 길 위의 하루와 하룻밤이에요: 모닥불 옆, �
 
 msgid "Each craft takes an energy bar and a timehunk. A failed craft loses what went into it."
 msgstr "만들 때마다 기력 1칸과 타임헝크 하나가 들어요. 실패하면 들어간 재료는 사라져요."
+
+msgid "Each fish game and the fish that fight with it. The number is the section of the fight it plays: #1 is the first."
+msgstr "물고기 미니게임마다 그 게임으로 싸우는 물고기를 보여 줘요. 숫자는 싸움의 몇 번째 구간인지예요. #1이 첫 구간이에요."
 
 msgid "Each fish that bites uses one bar, caught or not. When it runs out, the trip ends. Sleeping fills it up again."
 msgstr "물고기가 물 때마다 한 칸을 써요. 잡든 못 잡든요. 다 떨어지면 낚시가 끝나요. 자면 다시 가득 차요."
@@ -3887,6 +3895,9 @@ msgstr "미니게임"
 msgid "Mini-games in greys: the colour that counts shows white, the rest dark."
 msgstr "미니게임을 회색으로: 맞춰야 할 색은 흰색, 나머지는 어둡게."
 
+msgid "Minigame matrix"
+msgstr "미니게임 표"
+
 #. data/access.json: captions (Sound cues on screen, the miss sound)
 msgid "Miss"
 msgstr "놓침"
@@ -4121,6 +4132,9 @@ msgstr "이번 달은 아직 잡은 물고기가 없어요"
 
 msgid "No fish caught."
 msgstr "잡은 물고기 없음."
+
+msgid "No fish yet"
+msgstr "아직 물고기 없음"
 
 msgid "No fishing spot here yet"
 msgstr "여긴 아직 낚시터가 없어요"
