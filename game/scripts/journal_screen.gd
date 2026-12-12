@@ -20,10 +20,24 @@ var _cards := {}   # fish id -> its card, for opening at one (issue #290)
 func _ready() -> void:
 	theme = UiTheme.build()
 	_from_debug = JournalBack.scene == "res://scenes/debug.tscn"
+	# The tailor's journal cover (#632): its colour behind the pages, and a
+	# trim round the edge.
+	var cover := Styles.skin("journal")
 	var bg := ColorRect.new()
-	bg.color = Color("0d1b2a")
+	bg.color = Color(str(cover.get("cover", "0d1b2a")))
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
+	var trim := ReferenceRect.new()
+	trim.border_color = Color(str(cover.get("trim", "3a4466")))
+	trim.border_width = 1.0
+	trim.editor_only = false
+	trim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	trim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	trim.offset_left = 1
+	trim.offset_top = 1
+	trim.offset_right = -1
+	trim.offset_bottom = -1
+	add_child(trim)
 
 	var top := HBoxContainer.new()
 	top.set_anchors_preset(Control.PRESET_TOP_WIDE)

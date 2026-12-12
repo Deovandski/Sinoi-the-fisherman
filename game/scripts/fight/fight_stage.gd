@@ -1483,6 +1483,8 @@ func _draw_hold_border(rect: Rect2, left: float) -> void:
 func _draw_overlay() -> void:
 	if mode == null:
 		return
+	# The tailor's frame round the box (#632), outside the box's look.
+	BoxFrame.draw(_overlay, box_rect(), str(Styles.skin("frame").get("frame", "")))
 	_draw_finger_band()
 	# Hold to play's fingers (#541): a ring where each one plays, in the
 	# helper's purple, so the player sees what the setting does.

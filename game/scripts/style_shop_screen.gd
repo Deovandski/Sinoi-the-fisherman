@@ -70,7 +70,7 @@ func _build() -> void:
 	for style in Styles.shown_at(_place):
 		if str(style.kind) != kind:
 			kind = str(style.kind)
-			_box.add_child(UiParts.line(tr("Buttons") if kind == Styles.BUTTONS else tr("Mini-games"), 9, Color("ffd166")))
+			_box.add_child(UiParts.line(Styles.kind_name(kind), 9, Color("ffd166")))
 		var b := _style(style)
 		if first == null and b != null and not b.disabled:
 			first = b
@@ -100,12 +100,14 @@ func _style(style: Dictionary) -> Button:
 		b = Money.button(tr("Buy: %s"), [int(style.price)], _buy.bind(id))
 		b.disabled = int(_save.get("pearls", 0)) < int(style.price)
 	# The button wears the style it sells.
-	b.theme = UiTheme.build(str(style.get("art", Styles.button_art())))
+	if str(style.kind) == Styles.BUTTONS:
+		b.theme = UiTheme.build(str(style.get("art", Styles.button_art())))
 	b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	if str(style.kind) == Styles.MINIGAMES:
-		# A mini-game look: a little box in it, by the button (issue #576).
+	if str(style.kind) != Styles.BUTTONS:
+		# A mini-game look: a little box in it (issue #576); a skin: a little
+		# picture of it (#632). By the button.
 		var row := UiParts.flow_row(6)
-		row.add_child(LookSwatch.new(id))
+		row.add_child(LookSwatch.new(id) if str(style.kind) == Styles.MINIGAMES else SkinSwatch.new(style))
 		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		row.add_child(b)
 		_box.add_child(row)

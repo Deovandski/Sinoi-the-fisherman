@@ -20,6 +20,7 @@ func _initialize() -> void:
 	_test_device()
 	_test_looks()
 	_test_town_shops_628()
+	_test_skins_632()
 	DirAccess.remove_absolute(Styles.device_path)
 	if _failures == 0:
 		print("All style tests passed.")
@@ -150,6 +151,36 @@ func _test_town_shops_628() -> void:
 		for place in s.get("sold_at", []):
 			_check(not Travel.off_limits(str(place)), "%s isn't sold at %s, where Sinoi never goes" % [s.id, place])
 	_check(not Styles.look_settings("frost").is_empty(), "Fuhrair Frost has a look")
+
+
+## #632: the eight skins: each kind has a free default (what the game had
+## before), every sheet a skin names is there, they're bought and used like
+## any style, and boat paint repaints the wood.
+func _test_skins_632() -> void:
+	var kinds := ["bobber", "line", "frame", "map_paper", "journal", "sky", "boat", "egua"]
+	for kind in kinds:
+		var d := Styles.default_of(kind)
+		_check(d != "" and int(Styles.find(d).get("price", 1)) == 0, "%s has a free default (%s)" % [kind, d])
+		_check(Styles.of_kind(kind).size() >= 4, "%s has things to buy" % kind)
+		_check(Styles.kind_name(kind) != kind, "%s has a heading" % kind)
+	_check(str(Styles.find(Styles.default_of("bobber")).art) == "fx/bobber" and str(Styles.find(Styles.default_of("sky")).art) == "menu/menu_sunset", "the defaults are the old float and sunset")
+	for s in Styles.all():
+		if str(s.kind) in ["bobber", "sky"]:
+			var sheet := Sheet.open("res://assets/placeholder/" + str(s.art))
+			_check(sheet != null and sheet.texture != null, "%s's sheet is there (%s)" % [s.id, s.art])
+	var save: Dictionary = SaveManagerScript.default_data()
+	save.pearls = 500
+	_check(Styles.active(save, "line") == "plain_line", "the plain line to start with")
+	_check(Styles.buy(save, "red_silk") and Styles.use(save, "red_silk") and Styles.active(save, "line") == "red_silk", "a line bought and used")
+	_check(Styles.active(save, BUTTONS_KIND) == "driftwood", "buying a line leaves the buttons alone")
+	var img := Image.create(2, 1, false, Image.FORMAT_RGBA8)
+	img.set_pixel(0, 0, Color("b86f50"))   # wood
+	img.set_pixel(1, 0, Color("c0cbdc"))   # grey, not wood
+	var painted := BoatPaint.paint(ImageTexture.create_from_image(img), "2f6fb0").get_image()
+	_check(painted.get_pixel(0, 0).b > painted.get_pixel(0, 0).r and painted.get_pixel(1, 0).is_equal_approx(Color("c0cbdc")), "boat paint repaints the wood only")
+
+
+const BUTTONS_KIND := "buttons"
 
 
 func _check(condition: bool, label: String) -> void:

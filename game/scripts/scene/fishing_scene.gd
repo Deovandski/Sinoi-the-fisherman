@@ -80,6 +80,8 @@ var _boat := {}           # {"back", "front", "stand"}
 var _sinoi: Sheet
 var _rod: Sheet
 var _bobber: Sheet
+var _line_color := LINE
+var _glows := false   # the lantern float: lit at night (#632)
 var _sky_top := Color("124e89")
 var _tint := Color.WHITE   # spots.json "tint": the land and water, not the sky
 
@@ -110,7 +112,10 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_PASS
 	_sinoi = Sheet.open("res://assets/placeholder/characters/sinoi")
 	_rod = Sheet.open("res://assets/placeholder/characters/sinoi_rod")
-	_bobber = Sheet.open("res://assets/placeholder/fx/bobber")
+	# The float and the line are the tailor's skins (#632).
+	_bobber = Sheet.open("res://assets/placeholder/" + str(Styles.skin("bobber").get("art", "fx/bobber")))
+	_line_color = Color(str(Styles.skin("line").get("color", LINE.to_html(false))))
+	_glows = bool(Styles.skin("bobber").get("glow", false))
 	_lines = _read_json("res://data/sinoi_lines.json")
 	_rng.randomize()
 	if spot_id == "":
@@ -144,9 +149,10 @@ func set_spot(id: String) -> void:
 	var boat_art := str(b.get("art", ""))
 	if boat_art != "":
 		var meta := _read_json(Art.find(boat_art + ".json"))
+		var paint := str(Styles.skin("boat").get("paint", ""))   # the tailor's boat paint (#632)
 		_boat = {
-			"back": Art.tex(boat_art + "_back.png"),
-			"front": Art.tex(boat_art + "_front.png"),
+			"back": BoatPaint.paint(Art.tex(boat_art + "_back.png"), paint),
+			"front": BoatPaint.paint(Art.tex(boat_art + "_front.png"), paint),
 			"stand": Vector2(float(meta.get("stand", {}).get("x", 0)), float(meta.get("stand", {}).get("y", 0))),
 		}
 	spot_changed.emit(spot_id)
@@ -375,8 +381,11 @@ func _draw() -> void:
 		if tip.x >= 0.0 and _tag in TAGS_WITH_LINE + ["cast"] and cast_released:
 			var from := at + tip
 			var to := _line_end(from)
-			draw_line(from + Vector2(0.5, 0.5), to + Vector2(0.5, 0.5), LINE, 1.0)
+			draw_line(from + Vector2(0.5, 0.5), to + Vector2(0.5, 0.5), _line_color, 1.0)
 			if _tag in ["wait", "cast"] and _bobber != null:
+				if _glows and TimeKeeper.is_night(Styles._game_save()):
+					draw_circle(to, 6.0, Color(1.0, 0.9, 0.5, 0.18))
+					draw_circle(to, 3.5, Color(1.0, 0.9, 0.5, 0.25))
 				_bobber.draw(self, _bobber.frame_at("bob", _time), to - Vector2(4, 4))
 		if _tag == "catch" and _held_fish != null:
 			var hold := _sinoi.slice("hold", frame)

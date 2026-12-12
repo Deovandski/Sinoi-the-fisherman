@@ -958,14 +958,27 @@ def build_cruro():
 MENU_W, MENU_H, MENU_HORIZON = 240, 440, 252
 
 
-def menu_sky():
+# The home screen's skies (issue #632): the sunset is the default; dawn,
+# rain and snow are sold at the tailors. Each is the same scene and the same
+# frames, so the game swaps the sheet and nothing else.
+MENU_SKIES = {
+    "sunset": {"bands": ["navy_dk", "purple", "pink", "pink_lt", "orange", "gold"], "sun": True, "sea": ["purple", "navy", "blue_dk", "navy_dk"]},
+    "dawn": {"bands": ["navy", "grey_dk", "pink", "pink_lt", "sand", "yellow"], "sun": True, "sea": ["pink", "grey_dk", "blue_dk", "navy_dk"]},
+    "rain": {"bands": ["navy_dk", "navy", "grey_dk", "grey_dk", "grey", "grey"], "sun": False, "sea": ["grey_dk", "navy", "navy", "navy_dk"]},
+    "snow": {"bands": ["grey_dk", "grey", "grey", "grey_lt", "grey_lt", "white"], "sun": False, "sea": ["grey_dk", "navy", "blue_dk", "navy_dk"]},
+}
+
+
+def menu_sky(sky="sunset"):
+    look = MENU_SKIES[sky]
     img = new(MENU_W, MENU_H)
-    bands(img, 0, MENU_HORIZON, ["navy_dk", "purple", "pink", "pink_lt", "orange", "gold"])
+    bands(img, 0, MENU_HORIZON, look["bands"])
     # The sun, half set, with a paler core.
     sx, sy = 168, MENU_HORIZON
-    disc(img, sx, sy, 20, "orange")
-    disc(img, sx, sy, 16, "gold")
-    disc(img, sx, sy, 11, "yellow")
+    if look["sun"]:
+        disc(img, sx, sy, 20, "orange")
+        disc(img, sx, sy, 16, "gold")
+        disc(img, sx, sy, 11, "yellow")
     # Long thin clouds catching the light.
     for x0, y, w, c in [(10, 120, 70, "pink"), (30, 126, 50, "pink_lt"), (120, 150, 90, "purple"),
                         (140, 156, 60, "pink"), (20, 196, 80, "orange_dk"), (150, 214, 70, "orange"), (40, 230, 50, "orange")]:
@@ -976,15 +989,15 @@ def menu_sky():
         h = round(10 * math.sin(x / 96 * math.pi) + 4 * math.sin(x / 9.0))
         rect(img, x, MENU_HORIZON - max(h, 1), x, MENU_HORIZON, "plum_dk")
     # The sea: warm near the horizon, deep blue below.
-    bands(img, MENU_HORIZON + 1, MENU_H - 1, ["purple", "navy", "blue_dk", "navy_dk"])
+    bands(img, MENU_HORIZON + 1, MENU_H - 1, look["sea"])
     return img
 
 
-def menu_frame(i, boat=True):
-    img = menu_sky()
+def menu_frame(i, boat=True, sky="sunset"):
+    img = menu_sky(sky)
     sx = 168
     # The sun's path on the water: broken gold lines that shimmer.
-    for k, y in enumerate(range(MENU_HORIZON + 2, MENU_H, 3)):
+    for k, y in enumerate(range(MENU_HORIZON + 2, MENU_H, 3) if MENU_SKIES[sky]["sun"] else []):
         spread = 4 + k * 0.9
         for j in range(3):
             x0 = sx - spread + ((k * 7 + j * 11 + i * 5) % max(int(spread * 2), 1))
@@ -997,6 +1010,18 @@ def menu_frame(i, boat=True):
         x = (k * 37 + i * 3) % MENU_W
         y = MENU_HORIZON + 8 + (k * 53) % (MENU_H - MENU_HORIZON - 12)
         rect(img, x, y, x + 3, y, "blue" if k % 3 else "pink")
+    if sky == "rain":   # streaks falling, a step a frame
+        rnd = random.Random(7)
+        for k in range(90):
+            x = rnd.randrange(MENU_W)
+            y = (rnd.randrange(MENU_H) + i * 9) % MENU_H
+            line(img, x, y, x - 1, y + 4, "grey_lt")
+    elif sky == "snow":   # flakes drifting down
+        rnd = random.Random(11)
+        for k in range(110):
+            x = (rnd.randrange(MENU_W) + (i % 2)) % MENU_W
+            y = (rnd.randrange(MENU_H) + i * 3) % MENU_H
+            put(img, x, y, "white")
     if not boat:
         return img
     # The boat, bobbing, with Sinoi asleep in it.
@@ -1044,11 +1069,14 @@ def menu_frame(i, boat=True):
 
 
 def build_menu_scene():
-    frames = [menu_frame(i) for i in range(4)]
-    write_sheet(os.path.join(OUT, "menu", "menu_sunset.png"), [("sleep", frames, [500, 500, 500, 500])],
-                {"zzz": {i: (80 + 13, 306 + (0, 1, 1, 0)[i] - 22) for i in range(4)}},
-                {"anchor": {"about": "Laid bottom-centred behind the main menu; 'zzz' is where the game draws his snore."}})
-    return frames
+    out = None
+    for sky in MENU_SKIES:
+        frames = [menu_frame(i, sky=sky) for i in range(4)]
+        write_sheet(os.path.join(OUT, "menu", "menu_%s.png" % sky), [("sleep", frames, [500, 500, 500, 500])],
+                    {"zzz": {i: (80 + 13, 306 + (0, 1, 1, 0)[i] - 22) for i in range(4)}},
+                    {"anchor": {"about": "Laid bottom-centred behind the main menu; 'zzz' is where the game draws his snore."}})
+        out = frames if sky == "sunset" else out
+    return out
 
 # --- Dev Mode's pier (#622) -------------------------------------------------------------------
 # The same sunset with no boat and no Sinoi, and a wooden pier from the left
@@ -1178,23 +1206,44 @@ def build_forway_guard():
 
 # --- Bobber and splash ----------------------------------------------------------------------
 
+# The bobber skins sold at the tailors (issue #632): the cork (red over
+# white) is the default; glass (cyan over blue), a carved duck (yellow, an
+# orange beak) and a lantern float (gold cap, dark body, a lit window). Same
+# 8 x 8 frames and tags as the cork, so any of them drops in.
+BOBBERS = {
+    "bobber": ("red", "white", None),
+    "bobber_glass": ("cyan", "blue", None),
+    "bobber_duck": ("yellow", "yellow", "duck"),
+    "bobber_lantern": ("gold", "navy_dk", "lantern"),
+}
+
+
 def build_bobber():
-    def bob(dy, sink=0):
-        img = new(8, 8)
-        cy = 3 + dy
-        disc(img, 3.5, cy + 0.5, 2.6, "white")
-        for y in range(0, cy + 1):
-            for x in range(8):
-                if img.getpixel((x, y))[3]:
-                    put(img, x, y, "red")
-        put(img, 3, cy - 3, "ink")
-        if sink:
-            rect(img, 0, 6, 7, 7, CLEAR)
-        return outline(img, "ink")
-    write_sheet(os.path.join(OUT, "fx", "bobber.png"), [
-        ("bob", [bob(0), bob(0), bob(1), bob(1)], [166] * 4),
-        ("dip", [bob(1), bob(3, 1), bob(2, 1)], [83] * 3),
-    ])
+    for name, (top, low, extra) in BOBBERS.items():
+        def bob(dy, sink=0, top=top, low=low, extra=extra):
+            img = new(8, 8)
+            cy = 3 + dy
+            disc(img, 3.5, cy + 0.5, 2.6, low)
+            for y in range(0, cy + 1):
+                for x in range(8):
+                    if img.getpixel((x, y))[3]:
+                        put(img, x, y, top)
+            if extra == "duck":
+                put(img, 6, cy - 1, "orange")                # the beak
+                put(img, 2, cy - 1, "ink")                   # its eye
+            elif extra == "lantern":
+                put(img, 3, cy + 1, "yellow")                # the lit window
+                put(img, 4, cy + 1, "yellow")
+                put(img, 3, cy - 3, "ink")
+            else:
+                put(img, 3, cy - 3, "ink")
+            if sink:
+                rect(img, 0, 6, 7, 7, CLEAR)
+            return outline(img, "ink")
+        write_sheet(os.path.join(OUT, "fx", name + ".png"), [
+            ("bob", [bob(0), bob(0), bob(1), bob(1)], [166] * 4),
+            ("dip", [bob(1), bob(3, 1), bob(2, 1)], [83] * 3),
+        ])
     frames = []
     for f in range(6):
         img = new(16, 16)

@@ -111,6 +111,14 @@ func _ready() -> void:
 	_paper.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_paper.draw.connect(_draw_paper)
 	add_child(_paper)
+	# The tailor's map paper (#632), on the picture only.
+	var kind := str(Styles.skin("map_paper").get("paper", ""))
+	var modes := {"parchment": 1, "night": 2, "blueprint": 3}
+	if modes.has(kind):
+		var m := ShaderMaterial.new()
+		m.shader = load("res://shaders/map_paper.gdshader")
+		m.set_shader_parameter("paper", modes[kind])
+		_paper.material = m
 
 
 var _paper: Control
