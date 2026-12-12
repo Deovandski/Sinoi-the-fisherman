@@ -14,7 +14,7 @@ What it collects
   TranslationServer.translate("…") and translate_plural("…", "…", n). Strings
   built at run time can't be found, so always pass tr() a literal (format it
   after: tr("Caught %d") % n).
-- From game/data/*.json, the fields the game shows through tr(): gear names (gear.json), fish names,
+- From game/data/*.json, the fields the game shows through tr(): gear names (gear.json), style names (styles.json), fish names,
   regions, descriptions and lore; quality names; fight mode names and hints;
   spot and boat names; place names and waters; the sea zones' names and where they are; inn names, blurbs and buffs; backpack names and blurbs; the tagline; Sinoi's mumbles (with what each means); ball names (as "%d sapphire" / "%d sapphires", see balls.gd); the support text.
 The file has no creation date, so it only changes when the strings do.
@@ -86,6 +86,10 @@ def collect() -> dict:
             add(po_escape(pl["water"]), None, f"#. data/places.json: {pl['id']}.water")
     # The Time Keeper's half timehunks (issue #467): their names (Vraki words,
     # written by sound) and the hours each compares to.
+    for st in data("styles.json").get("styles", []):   # issue #581
+        for key in ("name", "about"):
+            if st.get(key):
+                add(po_escape(st[key]), None, f"#. data/styles.json: {st['id']}.{key} (a look sold at a style shop)")
     for h in data("time_keeper.json").get("hunks", []):
         add(po_escape(h["name"]), None, "#. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)")
         add(po_escape(h["compare"]), None, f"#. data/time_keeper.json: the hours {h['name']} compares to")

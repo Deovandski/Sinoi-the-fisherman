@@ -4,20 +4,23 @@ extends RefCounted
 ## buttons) arrives. Sizes are in base pixels (180 x 320 screen).
 
 
-static func build() -> Theme:
+static func build(art := "") -> Theme:
 	var theme := Theme.new()
 	theme.default_font_size = 9
 
-	# Driftwood (issue #577; Deovandski picked it of three mocks): 9-slice
-	# frames from assets/placeholder/ui/button_<state>.png, through Art, so the
+	# Driftwood (issue #577; Deovandski picked it of three mocks), or the
+	# button style Sinoi bought and uses (Styles, issue #581): 9-slice frames
+	# from assets/placeholder/ui/<art>_<state>.png, through Art, so the
 	# illustrator's UI kit replaces them by name.
-	var normal := _frame("normal")
-	var hover := _frame("hover")
-	var pressed := _frame("pressed")
+	if art == "":
+		art = Styles.button_art()
+	var normal := _frame("normal", art)
+	var hover := _frame("hover", art)
+	var pressed := _frame("pressed", art)
 	theme.set_stylebox("normal", "Button", normal)
 	theme.set_stylebox("hover", "Button", hover)
 	theme.set_stylebox("pressed", "Button", pressed)
-	theme.set_stylebox("disabled", "Button", _frame("disabled"))
+	theme.set_stylebox("disabled", "Button", _frame("disabled", art))
 	theme.set_color("font_disabled_color", "Button", Color("b8a89c"))
 	theme.set_stylebox("focus", "Button", _box(Color(0, 0, 0, 0), Color("f3e3b3")))
 	theme.set_color("font_color", "Button", Color("eef6fa"))
@@ -26,7 +29,7 @@ static func build() -> Theme:
 
 	# Drop-downs (fight-box and fish pickers).
 	for state in ["normal", "hover", "pressed", "focus", "disabled"]:
-		theme.set_stylebox(state, "OptionButton", {"normal": normal, "hover": hover, "pressed": pressed, "disabled": _frame("disabled")}.get(state, _box(Color(0, 0, 0, 0), Color("f3e3b3"))))
+		theme.set_stylebox(state, "OptionButton", {"normal": normal, "hover": hover, "pressed": pressed, "disabled": _frame("disabled", art)}.get(state, _box(Color(0, 0, 0, 0), Color("f3e3b3"))))
 	theme.set_color("font_color", "OptionButton", Color("f3e3b3"))
 	theme.set_color("font_hover_color", "OptionButton", Color("ffffff"))
 	theme.set_color("font_pressed_color", "OptionButton", Color("ffd166"))
@@ -43,13 +46,13 @@ static func build() -> Theme:
 	return theme
 
 
-const BUTTON_ART := "res://assets/placeholder/ui/button_%s.png"
+const BUTTON_ART := "res://assets/placeholder/ui/%s_%s.png"
 
 
 ## A button frame: the picture's 5 px corners kept, its middle stretched.
-static func _frame(state: String) -> StyleBoxTexture:
+static func _frame(state: String, art := "button") -> StyleBoxTexture:
 	var box := StyleBoxTexture.new()
-	box.texture = Art.tex(BUTTON_ART % state)
+	box.texture = Art.tex(BUTTON_ART % [art, state])
 	box.set_texture_margin_all(5)
 	box.content_margin_left = 6
 	box.content_margin_right = 6

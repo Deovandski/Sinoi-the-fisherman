@@ -1,0 +1,15 @@
+{
+  "_about": [
+    "Looks Sinoi can buy with balls, not backpack space (issue #576, part 2; the shop opened with button styles in #581).",
+    "Deovandski, 2026-12-11: \"The unlockable will be something on the store you can buy with balls. Different kingdoms have different styles. Does not use up backpack. So have it a separated store button like Forway, loan.\"",
+    "Each style has an id, a name and a line about it (shown through tr()), a kind (what it changes: buttons today; the river games' looks later), the places that sell it and its price in balls.",
+    "A style marked default is owned from the start and costs nothing: Driftwood, the buttons Deo picked in #577.",
+    "A buttons style's art is the start of its frame's file name in assets/placeholder/ui/: <art>_normal.png, _hover, _pressed and _disabled, 16 x 16 with 5 px corners (tools/mock_art.py draws them; the illustrator's replace them by name).",
+    "The prices are placeholders until Deo sets them (issue #581)."
+  ],
+  "styles": [
+    {"id": "driftwood", "kind": "buttons", "name": "Driftwood", "about": "Planks from the shore, nails and all.", "art": "button", "price": 0, "default": true, "sold_at": []},
+    {"id": "sea_glass", "kind": "buttons", "name": "Sea glass", "about": "Raised blue keys, like glass worn smooth by the sea.", "art": "button_sea_glass", "price": 60, "sold_at": ["Forway"]},
+    {"id": "rope", "kind": "buttons", "name": "Rope & brass", "about": "A navy panel in a rope frame, with brass knots on the corners.", "art": "button_rope", "price": 90, "sold_at": ["Forway"]}
+  ]
+}
