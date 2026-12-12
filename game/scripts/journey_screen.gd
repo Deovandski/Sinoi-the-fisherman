@@ -604,8 +604,17 @@ func _draw_bubble() -> void:
 	var at := _map.position + _map.offset + _map.traveller * _map.map_size() * _map.zoom
 	var font := ThemeDB.fallback_font
 	var fs := AccessSettings.text_size(7)
-	var w := minf(font.get_string_size(_line, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 8.0, size.x - 8.0)
-	var h := fs + 6.0
+	# One line, or two when it's too wide for the screen (a long language):
+	# split at the break nearest the middle.
+	var room := size.x - 16.0
+	var lines := PackedStringArray([_line])
+	if font.get_string_size(_line, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > room:
+		lines = split_line(_line)
+	var w := 0.0
+	for l in lines:
+		w = maxf(w, font.get_string_size(l, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x)
+	w = minf(w + 8.0, size.x - 8.0)
+	var h := fs * lines.size() + 2.0 * (lines.size() - 1) + 6.0
 	var box := Rect2(Vector2(at.x - w / 2.0, at.y - 12.0 - h), Vector2(w, h))
 	box.position.x = clampf(box.position.x, 4.0, maxf(4.0, size.x - w - 4.0))
 	box.position.y = maxf(box.position.y, _map.position.y + 2.0)
@@ -616,7 +625,22 @@ func _draw_bubble() -> void:
 	_bubble.draw_rect(box, paper)
 	var tail_x := clampf(at.x, box.position.x + 3.0, box.end.x - 3.0)
 	_bubble.draw_colored_polygon(PackedVector2Array([Vector2(tail_x - 3.0, box.end.y), Vector2(tail_x + 3.0, box.end.y), Vector2(at.x, at.y - 6.0)]), paper)
-	_bubble.draw_string(font, (box.position + Vector2(4.0, h / 2.0 + fs / 2.0 - 1.0)).round(), _line, HORIZONTAL_ALIGNMENT_LEFT, w - 8.0, fs, ink)
+	for k in lines.size():
+		_bubble.draw_string(font, (box.position + Vector2(4.0, 3.0 + fs * (k + 1) + 2.0 * k - 1.0)).round(), lines[k], HORIZONTAL_ALIGNMENT_LEFT, -1, fs, ink)
+
+
+## A line in two halves, broken at the space or apostrophe nearest its middle
+## (#634: a long language's mumble); one piece when there's nowhere to break.
+static func split_line(text: String) -> PackedStringArray:
+	var best := -1
+	for i in text.length():
+		if text[i] in [" ", "’", "…"] and i > 0 and i < text.length() - 1:
+			if best < 0 or absi(i - text.length() / 2) < absi(best - text.length() / 2):
+				best = i
+	if best < 0:
+		return PackedStringArray([text])
+	var cut := best + (0 if text[best] == " " else 1)
+	return PackedStringArray([text.substr(0, cut).strip_edges(), text.substr(cut).strip_edges()])
 
 
 ## Whether the boat is on the water now: the leg to the next circle (or
