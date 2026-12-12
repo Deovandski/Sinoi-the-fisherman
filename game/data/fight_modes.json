@@ -109,7 +109,7 @@
 			"kind": "swipe",
 			"hint": "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log, down to drop it under a branch. Grab the bubbles.",
 			"gap": 0,
-			"tuning": {"lanes": [3, 4], "speed": [55, 95], "spacing": [1.0, 0.6], "mixed": [0.15, 0.4], "fill": [0.07, 0.05], "bubble_fill": [0.03, 0.02], "drain": [0.08, 0.12]}
+			"tuning": {"lanes": [3, 3], "speed": [55, 95], "spacing": [1.0, 0.6], "mixed": [0.15, 0.4], "fill": [0.07, 0.05], "bubble_fill": [0.03, 0.02], "drain": [0.08, 0.12]}
 		},
 		{
 			"id": "current_crossing",

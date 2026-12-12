@@ -76,7 +76,7 @@ func _test_swipe() -> void:
 func _test_river_run() -> void:
 	var m := FightCatalog.create("river_run", SIDE, {"seed": 2}, 0.0)
 	_check(m.lanes() == 3, "river run: three lanes when easy")
-	_check(FightCatalog.create("river_run", SIDE, {"seed": 2}, 1.0).lanes() == 4, "river run: four lanes when hard")
+	_check(FightCatalog.create("river_run", SIDE, {"seed": 2}, 1.0).lanes() == 3, "river run: three lanes when hard too (Deovandski, #584: \"make it only 3 lanes instead of 4\")")
 	var start: int = m.lane
 	m.touch(0, Vector2(60, 60), true)
 	m.step(DT, {0: Vector2(60, 60)})
