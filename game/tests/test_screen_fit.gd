@@ -17,20 +17,39 @@ func _init() -> void:
 		var f := ScreenFit.scale_for(win)
 		_check(s.x >= 180 and s.y >= 320 and win.x - s.x * f < f and win.y - s.y * f < f, "%s: %s at %dx, no bars" % [win, s, f])
 	_desktop()
+	_landscape()
 	if _failures == 0:
 		print("All screen fit tests passed.")
 	quit(1 if _failures > 0 else 0)
 
 
 ## Desktop builds open fullscreen (issue #547); the Steam Deck's 1280 x 800
-## gets a landscape view at 2x.
+## gets a landscape view at 3x (issue #552).
 func _desktop() -> void:
 	_check(ScreenFit.starts_fullscreen(true, true, false), "an exported desktop build opens fullscreen")
 	_check(not ScreenFit.starts_fullscreen(false, true, false), "the editor and the tests keep their window")
 	_check(not ScreenFit.starts_fullscreen(true, false, false), "a phone build is left as it is")
 	_check(not ScreenFit.starts_fullscreen(true, true, true), "and so is the web build")
 	var deck := ScreenFit.content_size(Vector2i(1280, 800))
-	_check(ScreenFit.scale_for(Vector2i(1280, 800)) == 2 and deck == Vector2i(640, 400), "the Steam Deck: 2x and a 640 x 400 view (%s)" % deck)
+	_check(ScreenFit.scale_for(Vector2i(1280, 800)) == 3 and deck == Vector2i(426, 266), "the Steam Deck: 3x and a 426 x 266 view (%s)" % deck)
+
+
+## Landscape screens (issue #552; Deovandski picked "Landscape layouts at
+## 3x"): at least 320 x 240, so the pixels are as big as a phone's in
+## portrait and a 4K screen gets bigger ones, never a sea of tiny pixels.
+func _landscape() -> void:
+	for want in [[Vector2i(1280, 720), 3, Vector2i(426, 240)], [Vector2i(1920, 1080), 4, Vector2i(480, 270)],
+			[Vector2i(2560, 1440), 6, Vector2i(426, 240)], [Vector2i(3840, 2160), 9, Vector2i(426, 240)],
+			[Vector2i(1366, 768), 3, Vector2i(455, 256)]]:
+		var win: Vector2i = want[0]
+		var f := ScreenFit.scale_for(win)
+		var s := ScreenFit.content_size(win)
+		_check(f == want[1] and s == want[2], "%s: %dx and a %s view (%s at %dx)" % [win, want[1], want[2], s, f])
+		_check(ScreenFit.landscape(Vector2(s)), "%s: a landscape view" % win)
+	# A phone turned sideways keeps the portrait rules' size of pixel: the
+	# landscape base is never smaller than the portrait one is wide.
+	_check(ScreenFit.LANDSCAPE.y >= ScreenFit.BASE.x, "landscape pixels at least as big as portrait's")
+	_check(not ScreenFit.landscape(Vector2(201, 426)), "a phone in portrait stays portrait")
 
 
 func _check(condition: bool, label: String) -> void:

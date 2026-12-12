@@ -1,6 +1,6 @@
 # Playing on a Steam Deck (testing)
 
-Sinoi the Fisherman will come to Steam alongside the Android and iPhone apps (issue #518). Until then, there are two ways to play it on a Steam Deck. Both are for testing: the game is still laid out for a phone, and controller support is on its way (#520).
+Sinoi the Fisherman will come to Steam alongside the Android and iPhone apps (issue #518). Until then, there are two ways to play it on a Steam Deck. Both are for testing. The game plays with the Deck's controls (#520), and on its landscape screen it fills the view at 3x, with the home screen and the fishing laid out side by side (#552).
 
 1. **The web version in Chrome** works today, with the touchscreen.
 2. **The debug build** runs the game itself on the Deck. It's closer to what a Steam release would be.
@@ -51,7 +51,7 @@ Every change to the game builds a Linux version for the Deck: GitHub › **Actio
 For a newer build, replace the file with the new one (and tick **Is executable** again). The Steam shortcut keeps working.
 
 ### Playing it
-- It opens **fullscreen** (#547). **F11** or **Alt+Enter** switches to a window and back (on the Deck, a keyboard or Steam's on-screen keyboard).
+- It opens **fullscreen** (#547), in landscape at 3x (#552): bigger pixels than a phone's. A 4K screen gets the same view at 9x. **F11** or **Alt+Enter** switches to a window and back (on the Deck, a keyboard or Steam's on-screen keyboard).
 - **Touch the screen**, or use the Deck's controls (#520): the sticks and the shoulder buttons are the fingers in a fight, and the d-pad, A and B work the menus.
 - Its saves are on the Deck, in `Home/.local/share/godot/app_userdata/Sinoi the Fisherman/` (separate from Chrome's).
 - It's a debug build: if something breaks, **Report issue** in Settings fills in a GitHub issue with what the game saw.

@@ -82,7 +82,8 @@ func _inset() -> float:
 
 
 func _glyphs_shown() -> bool:
-	if not shoulders:
+	# Not in the tree yet (its size asked for before _ready): no glyphs.
+	if not shoulders or not is_inside_tree():
 		return false
 	var pad := get_node_or_null("/root/PadInput")
 	return pad != null and pad.uses_buttons()

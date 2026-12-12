@@ -21,6 +21,9 @@ var _stats: VBoxContainer
 var _status: Label
 var _update_button: Button
 var _better_on: Button
+var _scene: MenuScene
+var _top: VBoxContainer
+var _bottom: VBoxContainer
 
 
 func _ready() -> void:
@@ -42,7 +45,8 @@ func _ready() -> void:
 
 func _build() -> void:
 	# Sinoi asleep in his boat at sunset, behind everything (issue #208).
-	add_child(MenuScene.new())
+	_scene = MenuScene.new()
+	add_child(_scene)
 	_column = Control.new()
 	_column.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_column.anchor_left = 0.5
@@ -123,6 +127,7 @@ func _build() -> void:
 	# The top: the series' logo, then the game's name (issue #208), Play and
 	# Debug, the purse and where Sinoi is. The sky shows through.
 	var top := VBoxContainer.new()
+	_top = top
 	top.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	top.offset_left = 8
 	top.offset_right = -8
@@ -159,6 +164,7 @@ func _build() -> void:
 	# sleeps. GitHub, Website and AI info moved into Support us, as a section
 	# about the game's website (Deovandski, 2026-12-06, issue #331).
 	var bottom := VBoxContainer.new()
+	_bottom = bottom
 	bottom.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
 	bottom.offset_left = 8
 	bottom.offset_right = -8
@@ -180,6 +186,7 @@ func _build() -> void:
 	var support_row := _row([support, share])
 	support.size_flags_stretch_ratio = 1.6
 	bottom.add_child(support_row)
+	_fit_column()
 
 
 ## Shown on a computer (no touchscreen) until a controller is connected.
@@ -188,13 +195,28 @@ func _show_better_on() -> void:
 		_better_on.visible = not PadInput.touch_device() and Input.get_connected_joypads().is_empty()
 
 
-## The column: the whole screen up to COLUMN wide, centred.
+## The column: the whole screen up to COLUMN wide, centred. On a landscape
+## screen (the Steam Deck, a computer; issue #552) the top bar spans the
+## screen, the title and the buttons take its left half, and Sinoi's boat
+## moves to the middle of the right half, where nothing covers him.
 func _fit_column() -> void:
 	if _column == null:
 		return
-	var w := minf(size.x, COLUMN)
+	var wide := ScreenFit.landscape(size)
+	var w := size.x if wide else minf(size.x, COLUMN)
 	_column.offset_left = -floorf(w / 2.0)
 	_column.offset_right = ceilf(w / 2.0)
+	if _scene != null:
+		# Arabic mirrors the column, so the boat takes the left half there.
+		_scene.center_x = floorf(size.x * (0.25 if is_layout_rtl() else 0.75)) if wide else -1.0
+	var half := floorf(size.x / 2.0)
+	for box in [_top, _bottom]:
+		if box != null:
+			box.anchor_right = 0.0 if wide else 1.0
+			box.offset_right = (half - 4.0) if wide else -8.0
+	if _top != null:
+		# Down to the middle of the space under the top bar.
+		_top.offset_top = maxf(18.0, floorf((size.y - _top.get_combined_minimum_size().y - 30.0) / 2.0)) if wide else 18.0
 	# "Better on" needs the full column; narrower, just the controller shows.
 	if is_instance_valid(_better_on):
 		_better_on.text = tr("Better on") if w >= COLUMN - 4.0 else ""

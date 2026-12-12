@@ -47,6 +47,7 @@ var _watch_box: Control
 var _watch_name: Label
 var _chips_box: Control
 var _sense_row: Control
+var _stage_w := 0.0   # the fight box's width beside the scene (landscape, #552); 0 under it
 var _tint: Tween
 ## The scene's tints on the way through sunset and sunrise (issue #467).
 const SUNSET_TINT := Color(1.0, 0.72, 0.55)
@@ -91,7 +92,7 @@ func _ready() -> void:
 	_scene.stage = _stage
 	_sky.kind = _weather()
 	_sky.offset_top = STAGE_TOP
-	_sky.bottom_from = func() -> float: return _stage.meter_top() - 2.0
+	_sky.bottom_from = func() -> float: return size.y if _stage.beside else _stage.meter_top() - 2.0
 	_scene.season = Seasons.now(_save)   # the backgrounds follow the seasons (issue #154)
 	_stage.season = _scene.season        # and so does the fight box (issue #173)
 	_scene.set_spot(str(_trip.get("spot", "")))
@@ -132,6 +133,10 @@ func _ready() -> void:
 	# A title that wraps to a second line (a long place and weather in a
 	# long language, issue #346) moves the scene down under it.
 	top.resized.connect(func(): _fit_top(top))
+	# A landscape screen (the Steam Deck, a computer; issue #552): the fight
+	# box beside the scene, not under it.
+	resized.connect(_fit_landscape)
+	_fit_landscape.call_deferred()
 	_dialog = CatchDialog.new()
 	add_child(_dialog)
 	_dialog.chosen.connect(_on_dialog)
@@ -309,7 +314,11 @@ func _update_watch() -> void:
 	# A wide screen (a computer, a tablet, the Steam Deck; issue #530) has room
 	# beside the fight box: the watch goes in the bottom-right corner there.
 	var box_right := _stage.position.x + _stage.box_rect().end.x
-	if size.x - box_right >= want.x + WATCH_ROOM:
+	if _stage.beside:
+		# Landscape (issue #552): the bottom-right corner of the scene, left
+		# of the fight box.
+		at = Vector2(_stage.position.x - want.x - 3.0, size.y - want.y - 3.0).round()
+	elif size.x - box_right >= want.x + WATCH_ROOM:
 		at = Vector2(size.x - want.x - 3.0, size.y - want.y - 3.0).round()
 	if _watch_box.position != at or _watch_box.size != want:
 		_watch_box.position = at
@@ -421,6 +430,7 @@ func _rebuild_badges() -> void:
 		if c != null:
 			c.offset_top += shift
 			c.offset_bottom += shift
+	_fit_rows()
 
 
 ## A card over the scene for a few seconds: "Sunset", "Monnalow · Nighttime".
@@ -982,6 +992,51 @@ func _water_name() -> String:
 	return "%s, %s" % [tr(str(place.get("name", ""))), Travel.kind_name(str(_trip.get("kind", "")))]
 
 
+## Landscape (issue #552; Deovandski picked "Landscape layouts at 3x"): the
+## stage takes the right of the screen, as wide as it is tall, with the fight
+## box at its full height; the scene, the weather and Sinoi stay on the left.
+## Portrait (phones): the stage under the scene, as before.
+##
+## The box stays on the right in Arabic too: the scene's art faces right, so
+## Sinoi casts towards it. Arabic mirrors every anchor, so there the stage and
+## the sky are set as if on the other side, and the chips (which Arabic puts
+## on the right) step aside for the box instead of the Fish sense row.
+func _fit_landscape() -> void:
+	if _stage == null:
+		return
+	var wide := ScreenFit.landscape(size)
+	var rtl := is_layout_rtl()
+	_stage_w = minf(floorf(size.x * 0.55), size.y - _stage_top + 16.0) if wide else 0.0
+	if wide and rtl:
+		_stage.set_anchor_and_offset(SIDE_LEFT, 0.0, 0.0)
+		_stage.set_anchor_and_offset(SIDE_RIGHT, 0.0, _stage_w)
+		_sky.offset_left = _stage_w
+		_sky.offset_right = 0.0
+	else:
+		_stage.set_anchor_and_offset(SIDE_LEFT, 1.0 if wide else 0.0, -_stage_w)
+		_stage.set_anchor_and_offset(SIDE_RIGHT, 1.0, 0.0)
+		_sky.offset_left = 0.0
+		_sky.offset_right = -_stage_w
+	_stage.beside = wide
+	_scene.column_x = (size.x - _stage_w) / 2.0 if wide else -1.0
+	_scene.stand_at = (_stage_top + (size.y - _stage_top) * 0.62) if wide else -1.0
+	_scene.queue_redraw()
+	_fit_rows()
+
+
+## The chips and the Fish sense row keep off the fight box beside the scene.
+func _fit_rows() -> void:
+	var rtl := is_layout_rtl()
+	if _chips_box != null and is_instance_valid(_chips_box):
+		_chips_box.offset_left = 3.0 + (_stage_w if rtl else 0.0)
+	if _sense_row != null and is_instance_valid(_sense_row):
+		if not _sense_row.has_meta("left"):
+			_sense_row.set_meta("left", _sense_row.offset_left)
+		var shift := 0.0 if rtl else _stage_w
+		_sense_row.offset_left = float(_sense_row.get_meta("left")) - shift
+		_sense_row.offset_right = -3.0 - shift
+
+
 ## Moves the scene, the fight box and what sits on them down (or back up)
 ## to just under the top bar.
 func _fit_top(top: Control) -> void:
@@ -998,3 +1053,5 @@ func _fit_top(top: Control) -> void:
 		if is_instance_valid(c):
 			c.offset_top += shift
 			c.offset_bottom += shift
+	# Landscape sizes hang on the top (issue #552).
+	_fit_landscape()
