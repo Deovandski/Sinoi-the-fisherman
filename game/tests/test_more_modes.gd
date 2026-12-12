@@ -28,6 +28,7 @@ func _init() -> void:
 	_test_steer_on_shoulders()
 	_test_wave_ride_buttons()
 	_test_reef_stuck()
+	_test_slingshot_iso()
 	_test_leap_run()
 	_test_depth_slider()
 	_test_ice_jig_rhythm()
@@ -241,6 +242,35 @@ func _test_reef_stuck() -> void:
 	var free := FightCatalog.create("reef_slide", SIDE, {"seed": 4}, 0.5)
 	free.step(DT, {})
 	_check(not free.boxed_in(), "reef slide: a new reef always has a way to the hook")
+
+
+## Issue #598: Slingshot Cast seen isometric. A drag is as strong as it is
+## long, whichever way; it throws the way it looks; the CPU still lands.
+func _test_slingshot_iso() -> void:
+	var m := FightCatalog.create("slingshot_cast", SIDE, {"seed": 2}, 0.5)
+	m.step(DT, {})
+	var t := {}
+	for d in [Vector2(0, 20), Vector2(-20, 0)]:
+		m.touch(0, Vector2(60, 60), true)
+		m.step(DT, {0: Vector2(60, 60) + d})
+		t[d] = m.tension()
+		m.pulling = false
+	_check(is_equal_approx(t[Vector2(0, 20)], t[Vector2(-20, 0)]), "slingshot: a drag down pulls as hard as one across (%.2f, %.2f)" % [t[Vector2(0, 20)], t[Vector2(-20, 0)]])
+	# Dragging down and left on the screen (towards the bank) throws up and
+	# right on the screen (out over the water).
+	m.touch(0, Vector2(60, 60), true)
+	m.step(DT, {0: Vector2(60, 60) + Vector2(-15, 15)})
+	var land: Vector2 = m.screen(m.landing(m.pull) - Vector2(m.wind, 0))
+	_check(land.x > m.anchor_screen().x and land.y < m.anchor_screen().y, "slingshot: it flies the other way from the finger, as it looks")
+	m.pulling = false
+	var bot := FightCatalog.create("slingshot_cast", SIDE, {"seed": 2}, 0.5)
+	var total := 0.0
+	for f in int(8.0 / DT):
+		var a: Dictionary = bot.autoplay(DT)
+		for tch in a.get("touches", []):
+			total += bot.touch(tch[0], tch[1], tch[2])
+		total += bot.step(DT, a.get("fingers", {}))
+	_check(total > 0.1, "slingshot: the CPU still lands its casts (%.2f)" % total)
 
 
 func _test_leap_run() -> void:
