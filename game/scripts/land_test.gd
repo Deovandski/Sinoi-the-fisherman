@@ -12,6 +12,8 @@ extends Control
 
 const RUN_TOP := 46.0
 
+## A controller opens this screen's menus with View during a fight (#558).
+var menus_in_fight := true
 var _entries: Array = []
 var _index := 0
 var _levels := {}         # game id -> difficulty level (0..10)

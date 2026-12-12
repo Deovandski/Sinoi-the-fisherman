@@ -553,8 +553,9 @@ func _pad_fingers(delta: float) -> void:
 	if pad == null:
 		return
 	var count := mini(mode.max_fingers(), 2)
-	if not pad.uses_buttons():
-		# Back to touch or the mouse: lift whatever the pad held, hide the cursors.
+	if not pad.uses_buttons() or pad.in_menu():
+		# Back to touch or the mouse, or the screen's menus open over the fight
+		# (#558): lift whatever the pad held, hide the cursors.
 		for n in _cursor_down.keys():
 			_press(PAD_FINGER + n - 1, _cursor_stage(n), false)
 		_cursor_down.clear()

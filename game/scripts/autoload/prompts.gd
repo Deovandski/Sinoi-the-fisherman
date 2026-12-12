@@ -45,6 +45,7 @@ var _bar: PanelContainer
 var _items: HFlowContainer
 var _key := ""
 var _select: TextureRect   # the A by the focused button
+var _menu_badge: TextureRect   # View on the test screens' picker during a fight (#558)
 ## What the legend lists now (for the tests).
 var shown: Array = []
 var _wait := 0.0
@@ -79,6 +80,11 @@ func _ready() -> void:
 	_select.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_select.visible = false
 	_layer.add_child(_select)
+	_menu_badge = TextureRect.new()
+	_menu_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_menu_badge.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_menu_badge.visible = false
+	_layer.add_child(_menu_badge)
 	get_tree().node_added.connect(_on_node_added)
 	var pad := _pad()
 	if pad != null:
@@ -267,6 +273,7 @@ func _focus_rect() -> Rect2:
 ## Every frame (a list scrolls, a button moves): the select glyph by the
 ## focused button, or hidden.
 func _place_select() -> void:
+	_place_menu_badge()
 	var pad := _pad()
 	var owner := get_viewport().gui_get_focus_owner()
 	var at: Variant = null
@@ -280,6 +287,27 @@ func _place_select() -> void:
 	if at != null:
 		_select.position = at
 		_select.size = _select.texture.get_size()
+
+
+## During a fight on a screen whose menus View opens (#558): the View glyph
+## on what it would focus (the test screens' picker), just before its arrow.
+func _place_menu_badge() -> void:
+	var pad := _pad()
+	var target: Control = null
+	if pad != null and pad.uses_buttons() and pad.fight_running() and not pad.in_menu():
+		target = pad.menu_target()
+	if target == null or not target.is_visible_in_tree():
+		_menu_badge.visible = false
+		return
+	var tex: Texture2D = ButtonGlyph.tex(KEY_TAB) if str(pad.kind) == "keys" else ButtonGlyph.tex(["button", JOY_BUTTON_BACK])
+	if _menu_badge.texture != tex:
+		_menu_badge.texture = tex
+	var r := target.get_global_rect()
+	var g := tex.get_size()
+	var x := r.position.x + 14.0 if target.is_layout_rtl() else r.end.x - g.x - 14.0
+	_menu_badge.position = Vector2(x, r.get_center().y - g.y / 2.0).round()
+	_menu_badge.size = g
+	_menu_badge.visible = true
 
 
 ## Where the select glyph (`glyph` big) goes for `c`, in screen pixels, or null
