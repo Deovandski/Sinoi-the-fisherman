@@ -103,6 +103,16 @@ func _ready() -> void:
 	season.offset_bottom = 60
 	add_child(season)
 	_set_season(Seasons.now(SaveManager.data))
+	# The mini-games' look (issue #576), to try each without buying it: for
+	# this session, the land games' screen and trips too (Styles.preview).
+	var look := UiParts.look_button(Styles.look(), _set_look)
+	look.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	look.offset_left = -80
+	look.offset_right = -2
+	look.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	look.offset_top = 62
+	look.offset_bottom = 74
+	add_child(look)
 	# The Demo's CPU player: how well it plays, 0 (clumsy) to 10 (expert),
 	# shown while the Demo is on (issue #333).
 	_skill = DifficultySlider.new()
@@ -280,6 +290,11 @@ func _copy_results() -> void:
 		lines.append("(no modes played yet)")
 	ResultsText.copy(lines)
 	_stage.show_banner(tr("Results copied"))
+
+
+func _set_look(id: String) -> void:
+	Styles.preview = id
+	_stage.look = id
 
 
 func _set_season(season: String) -> void:

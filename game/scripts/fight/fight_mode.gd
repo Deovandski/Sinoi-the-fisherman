@@ -218,6 +218,21 @@ func clamp_in_pad(p: Vector2, margin: float) -> Vector2:
 	return Vector2(clampf(p.x, margin, side - margin), clampf(p.y, margin, side - margin))
 
 
+## The fight box's look (issue #576, data/styles.json kind "minigames"),
+## set by FightStage. Most modes never look at it: the box's shader does the
+## work.
+var look := ""
+## The hooked fish's own 16 px art (FishFight sets it), for a mode that draws
+## the fish itself (River Run, #576). Null in a land game or a test.
+var fish_art: Texture2D = null
+
+
+## True when this mode draws `look_id` itself, so the box puts no shader over
+## it (River Run's LCD, #576).
+func own_look(_look_id: String) -> bool:
+	return false
+
+
 ## What a land game draws where its fish game draws the fish (issue #262):
 ## Sinoi, his boat, or a beast. Null in a fish game.
 var hero: Texture2D = null

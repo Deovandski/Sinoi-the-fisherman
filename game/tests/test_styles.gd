@@ -18,6 +18,7 @@ func _initialize() -> void:
 	_test_theme()
 	_test_save()
 	_test_device()
+	_test_looks()
 	DirAccess.remove_absolute(Styles.device_path)
 	if _failures == 0:
 		print("All style tests passed.")
@@ -28,7 +29,9 @@ func _test_data() -> void:
 	_check(Styles.default_of(Styles.BUTTONS) == "driftwood", "Driftwood is the default button style")
 	var forway := Styles.sold_at("Forway").map(func(s): return str(s.id))
 	_check(forway.has("sea_glass") and forway.has("rope"), "Forway sells Sea glass and Rope & brass (got %s)" % str(forway))
-	_check(Styles.has_shop("Forway") and not Styles.has_shop("Sanbi"), "only Forway has a style shop for now")
+	for kingdom in ["Forway", "Sanbi", "Gandew", "Freeish", "Tolerideme"]:
+		_check(Styles.has_shop(kingdom), "%s has a tailor shop" % kingdom)
+	_check(not Styles.has_shop("Cruro"), "a village has none")
 	_check(str(Styles.shown_at("Forway")[0].id) == "driftwood", "the shop shows Driftwood first, to pick it again")
 	for s in Styles.all():
 		_check(str(s.name) != "" and str(s.get("about", "")) != "", "%s has a name and a line" % s.id)
@@ -84,6 +87,36 @@ func _test_device() -> void:
 	_check(Styles.owns(other, "rope"), "a new game still owns what the device bought")
 	DirAccess.remove_absolute(Styles.device_path)
 	Styles.device_path = "user://test_styles_device.json"
+
+
+## The mini-games' looks (issue #576; Deovandski: "do the same LCD style as
+## the default for all minigames. Then add 4 other as optional styles. The
+## current style will be called 'Old as Gabiro' and be something the user can
+## buy."): LCD free, Old as Gabiro and four more for sale, one per kingdom.
+func _test_looks() -> void:
+	var looks := Styles.of_kind(Styles.MINIGAMES)
+	_check(Styles.default_of(Styles.MINIGAMES) == Styles.LCD, "the LCD look is every mini-game's default")
+	_check(looks.size() == 6, "six mini-game looks: the LCD, Old as Gabiro and four more (got %d)" % looks.size())
+	var gabiro := Styles.find(Styles.FULL_COLOUR)
+	_check(str(gabiro.get("name", "")) == "Old as Gabiro" and int(gabiro.get("price", 0)) > 0 and Styles.look_settings(Styles.FULL_COLOUR).is_empty(), "Old as Gabiro is today's full-colour look, for sale")
+	for s in looks:
+		if str(s.id) != Styles.FULL_COLOUR:
+			var look: Dictionary = s.get("look", {})
+			_check(look.has("backdrop") and look.has("ink") and (look.get("signals", []) as Array).size() == 5, "%s has its screen's colours and five signal inks" % s.id)
+			var inks: Array = look.get("signals", [])
+			var apart := true
+			for i in inks.size():
+				for j in range(i + 1, inks.size() - 1):   # white may share the plain ink
+					if Color(str(inks[i])).is_equal_approx(Color(str(inks[j]))):
+						apart = false
+			_check(apart, "%s keeps gold, green, red and cyan apart" % s.id)
+	var save := SaveManagerScript.default_data()
+	_check(Styles.active(save, Styles.MINIGAMES) == Styles.LCD, "a new game plays in the LCD look")
+	save.pearls = 1000
+	_check(Styles.buy(save, Styles.FULL_COLOUR) and Styles.use(save, Styles.FULL_COLOUR) and Styles.active(save, Styles.MINIGAMES) == Styles.FULL_COLOUR, "Old as Gabiro can be bought and used")
+	_check(Styles.active(save, Styles.BUTTONS) == "driftwood", "a mini-game look leaves the buttons alone")
+	var at_forway := Styles.shown_at("Forway").map(func(s): return str(s.kind))
+	_check(at_forway.find(Styles.MINIGAMES) > at_forway.rfind(Styles.BUTTONS), "the shop lists each kind together, buttons then mini-games")
 
 
 func _test_save() -> void:

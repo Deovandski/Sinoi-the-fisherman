@@ -14,6 +14,16 @@ extends RefCounted
 
 const PATH := "res://data/styles.json"
 const BUTTONS := "buttons"
+## The mini-games' looks (issue #576): the fight box's shader.
+const MINIGAMES := "minigames"
+## The full-colour look, with the seasons (no style shader).
+const FULL_COLOUR := "old_as_gabiro"
+## The LCD look River Run draws itself (isometric segments over a printed
+## backdrop), the default.
+const LCD := "lcd"
+
+## A look to show instead of the save's (Debug's look picker); "" for none.
+static var preview := ""
 
 ## The device's copy, apart from the save (the tests point it elsewhere).
 static var device_path := "user://styles.json"
@@ -65,11 +75,25 @@ static func has_shop(place: String) -> bool:
 	return not sold_at(place).is_empty()
 
 
-## The styles the shop at `place` shows: the defaults (always free to pick
-## again) and its own stock.
+## The styles the shop at `place` shows, kind by kind: for each kind it
+## sells, that kind's default (always free to pick again), then its stock.
 static func shown_at(place: String) -> Array:
-	var out := all().filter(func(s): return bool(s.get("default", false)))
-	out.append_array(sold_at(place))
+	var stock := sold_at(place)
+	var out := []
+	for kind in kinds():
+		if not stock.any(func(s): return str(s.kind) == kind):
+			continue
+		out.append_array(all().filter(func(s): return str(s.kind) == kind and bool(s.get("default", false))))
+		out.append_array(stock.filter(func(s): return str(s.kind) == kind))
+	return out
+
+
+## The kinds of style, in the data's order.
+static func kinds() -> Array:
+	var out := []
+	for s in all():
+		if not out.has(str(s.kind)):
+			out.append(str(s.kind))
 	return out
 
 
@@ -156,8 +180,28 @@ static func use(save: Dictionary, id: String) -> bool:
 ## for Driftwood), from the game's save; `save` for another save (the tests).
 static func button_art(save: Variant = null) -> String:
 	if save == null:
-		var tree := Engine.get_main_loop() as SceneTree
-		var manager: Node = tree.root.get_node_or_null("SaveManager") if tree != null else null
-		save = manager.data if manager != null else {}
+		save = _game_save()
 	var s := find(active(save, BUTTONS))
 	return str(s.get("art", "button"))
+
+
+## The mini-games' look in use: Debug's preview, else the game's save.
+static func look() -> String:
+	if preview != "" and not find(preview).is_empty():
+		return preview
+	return active(_game_save(), MINIGAMES)
+
+
+## A look's shader settings (styles.json "look"); {} for the full-colour one.
+static func look_settings(id: String) -> Dictionary:
+	return find(id).get("look", {})
+
+
+static func of_kind(kind: String) -> Array:
+	return all().filter(func(s): return str(s.kind) == kind)
+
+
+static func _game_save() -> Dictionary:
+	var tree := Engine.get_main_loop() as SceneTree
+	var manager: Node = tree.root.get_node_or_null("SaveManager") if tree != null else null
+	return manager.data if manager != null else {}
