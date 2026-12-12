@@ -262,8 +262,7 @@ func pad_buttons() -> Array:
 ## coloured buttons turn to blobs under the box's looks (the LCD inks
 ## colours), so those take the Steam Deck's: the same letters, light on dark.
 static func button_glyph(button: int) -> Texture2D:
-	var s := ButtonGlyph.style()
-	return ButtonGlyph.tex(["button", button], "deck" if s == "xbox" else s)
+	return ButtonGlyph.tex(["button", button], ButtonGlyph.box_style())
 
 
 func pad_button(_button: int, _pressed: bool) -> void:

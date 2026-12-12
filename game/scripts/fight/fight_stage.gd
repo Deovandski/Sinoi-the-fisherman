@@ -1037,11 +1037,25 @@ func _draw_box() -> void:
 		# Its button sits beside the ring, dim (#540), so the player sees which
 		# button puts that finger down.
 		var count := mini(mode.max_fingers(), 2)
+		# A game played by pressing and holding anywhere (a Timing game, #594;
+		# Deovandski: "Show the (A) button in and flashing instead of this
+		# generic blob to give the user the intuition to press A"): no cursor,
+		# only its button, big and flashing, until it's pressed.
+		var anywhere := FightCatalog.kind(mode.id) == "timing"
 		for n in _cursor:
+			if anywhere:
+				if not _cursor_down.has(n):
+					var big := ButtonGlyph.for_action("finger_%d" % (n if count > 1 else 1), "", ButtonGlyph.box_style())
+					if big != null:
+						var pulse := 0.5 + 0.5 * sin(Time.get_ticks_msec() / 1000.0 * TAU * 1.5)
+						var scale := 2.0
+						var size := big.get_size() * scale
+						_view.draw_texture_rect(big, Rect2((_cursor[n] - size / 2.0).round(), size), false, Color(1, 1, 1, 0.35 + 0.65 * pulse))
+				continue
 			if not _cursor_down.has(n):
 				FightMode.ring(_view, _cursor[n], 4.0, Color(FINGER, 0.55), 1.0)
 				_view.draw_circle(_cursor[n], 1.0, Color(FINGER, 0.55))
-				var button := ButtonGlyph.for_action("finger_%d" % (n if count > 1 else 1))
+				var button := ButtonGlyph.for_action("finger_%d" % (n if count > 1 else 1), "", ButtonGlyph.box_style())
 				if button != null:
 					var spot: Vector2 = _cursor[n] + Vector2(6.0, -4.0 - button.get_height())
 					spot.x = minf(spot.x, _view.size.x - button.get_width() - 1.0)

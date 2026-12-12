@@ -139,13 +139,21 @@ static func style_for(name: String, vendor: int, on_deck: bool) -> String:
 ## The glyph for what `action` is bound to now: the keyboard's key while the
 ## keyboard is in use, otherwise the controller's first button. Null if
 ## nothing is bound.
-static func for_action(action: String, device := "") -> Texture2D:
+static func for_action(action: String, device := "", in_style := "") -> Texture2D:
 	var pad := _pad()
 	if pad == null or not pad.bindings.has(action):
 		return null
 	var dev := device if device != "" else ("key" if str(pad.kind) == "keys" else "pad")
 	var list: Array = pad.bindings[action].get(dev, [])
-	return tex(list[0]) if not list.is_empty() else null
+	return tex(list[0], in_style) if not list.is_empty() else null
+
+
+## The style for a glyph drawn inside the fight box (#590, #594): Xbox's
+## coloured buttons turn to grey blobs under the box's looks (the LCD inks
+## colours), so those take the Steam Deck's: the same letters, light on dark.
+static func box_style() -> String:
+	var s := style()
+	return "deck" if s == "xbox" else s
 
 
 ## "Move": the d-pad on a controller, the arrow keys on the keyboard.
