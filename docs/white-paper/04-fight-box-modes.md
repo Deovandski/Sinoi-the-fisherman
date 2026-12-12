@@ -89,7 +89,7 @@ The drop-down lists them roughly from simplest to most demanding (Claude's first
 | # | Mode | What the player does | Fingers | What the slider changes (easy → hard) |
 | --- | --- | --- | --- | --- |
 | 1 | **Slide Guide** | Keep a finger on a ring that wanders around the box; its speed swells and eases. | 1 | Ring radius 16 → 9 px, speed ×0.7 → ×1.4, bigger speed swings, drains faster |
-| 2 | **Wake Trail** | The fish swims ahead and leaves a wake: keep a finger inside the wake and follow it the way the fish went, before its tail fades under you. | 1 | Wake 14 → 7 px either side, the fish ×0.26 → ×0.48 of the box a second, the wake lasts 2.6 → 1.6 s, sharper turns |
+| 2 | **Wake Trail** | **A snake game since #588** (Deo: "you are controlling the fish itself and you need to go around and eat stuff, basically the snake minigame"). Steer the fish on a grid with the four arrows under the box, the only thing a finger can press; eat the food to fill the line and grow the wake; bumping the edge or your own wake drains it (biting the wake cuts it there). A controller's stick or d-pad and the arrow keys press the same arrows. Until #588: keep a finger inside the wake and follow it the way the fish went. | 1 | Grid 10 → 13 cells, a cell every 0.24 → 0.15 s, each bite fills 0.14 → 0.12 and grows the wake by 2, a bump drains 0.08 → 0.12 |
 | 3 | **Shake** | Just shake: one meter shows how hard, and harder fills faster. A breather between hard sections. No sensor: rub back and forth. | 0–1 | A harder shake or faster rub counts as "good", fills slower, stopping drains faster |
 | 4 | **Tap Tempo** | A drum, like Taiko no Tatsujin: notes scroll along the top of the box; hit the cyan centre for cyan notes, the black edge for black notes, both at once for big notes, and drum fast on yellow rolls. No gap. | 1–2 | 90 → 130 BPM, notes cross the lane in 1.8 → 1.1 s, tighter windows, more eighths, sixteenths and both-at-once notes from the middle levels up |
 | 5 | **Reel Spin** | Slide around a wide disc the way the arrows go, inside a speed band, to reel; when the fish runs, the rim and arrows go red and still: ease off or the line snaps; when it swims at you ("Crank it!"), spin fast. No gap. | 1 | Narrower reel band, slower allowed speed on runs, tension builds faster, longer runs, harder fish turn anticlockwise and back (#379), faster cranking needed |
@@ -182,7 +182,7 @@ The prototypes draw everything in code. Final art needs: ring and square sprites
 Deovandski, 2026-12-07: "We should start locking some games down as \"Ready\" and avoid making further changes. On the debug menu screen for selection of games, add a red, yellow and green lights. Mark slide guide, wake trail, shake as green. Also, when a game is green, ask me before making changes on that minigame code."
 
 - **The lights:** every fish game and land game has one, shown before its name in the Debug › Fish games and Land games pickers and at the end of its footer.
-  - Green: **Ready**. The first three are Slide Guide, Wake Trail and Shake.
+  - Green: **Ready**. The first three were Slide Guide, Wake Trail and Shake; Wake Trail went back to Testing in #588 to become a snake game (Deo: "Flip the game back to orange light").
   - Yellow: **Testing**, the default.
   - Red: **Needs work**.
 - **Where:** `game/data/game_status.json`, read by `GameStatus` (`scripts/fight/game_status.gd`).

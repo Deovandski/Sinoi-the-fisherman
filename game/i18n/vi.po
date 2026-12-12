@@ -769,9 +769,6 @@ msgstr "Quay lại"
 msgid "Back home in %s, Sinoi sleeps for free and wakes with full energy."
 msgstr "Về nhà ở %s, Sinoi ngủ miễn phí và thức dậy đầy năng lượng."
 
-msgid "Back in the wake!"
-msgstr "Quay lại vệt nước!"
-
 msgid "Back into the wave!"
 msgstr "Quay lại con sóng!"
 
@@ -1966,6 +1963,9 @@ msgstr "Eastreach"
 msgid "Easy"
 msgstr "Dễ"
 
+msgid "Eat the food"
+msgstr "Ăn mồi"
+
 msgid "eBooks on Amazon"
 msgstr "Sách điện tử trên Amazon"
 
@@ -2290,9 +2290,6 @@ msgstr "Theo quả bóng"
 
 msgid "Follow the lane"
 msgstr "Theo làn"
-
-msgid "Follow the wake"
-msgstr "Theo vệt nước"
 
 #. data/inns.json: names.Freeish.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "FoodShare Inn"
@@ -3409,9 +3406,6 @@ msgstr "Cứ chơi tiếp sẽ biết."
 
 msgid "Keep them all"
 msgstr "Giữ hết"
-
-msgid "Keep up!"
-msgstr "Theo kịp!"
 
 #. data/road_events.json: stranger_loan: a choice (a button)
 msgid "Keep walking"
@@ -5878,6 +5872,10 @@ msgstr "Cọng Steen"
 msgid "STEEN’! SIN’BAL’O’STEEN’!"
 msgstr "STEEN’! MỘT’VIÊ’BI’STEEN’!"
 
+#. data/fight_modes.json: wake_trail.hint
+msgid "Steer the fish with the arrows under the box. Eat the food to fill the line and grow your wake. Don't bump the edge or bite your own wake."
+msgstr "Điều khiển con cá bằng các mũi tên dưới khung. Ăn mồi để làm đầy dây và kéo dài vệt nước. Đừng đâm vào mép hay cắn vào vệt nước của mình."
+
 #. data/road_events.json: sea_fog: a choice (a button)
 msgid "Steer through it!"
 msgstr "Lái xuyên qua!"
@@ -6305,10 +6303,6 @@ msgstr "Phòng thượng hạng tốt nhất và một bữa tiệc hoàng gia."
 #. data/fight_modes.json: river_run.hint
 msgid "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log, down to drop it under a branch. Grab the bubbles."
 msgstr "Cá lao xuống hạ lưu. Vuốt trái phải để đổi làn tránh đá, vuốt lên để nhấc dây qua khúc gỗ, vuốt xuống để luồn dưới cành cây. Nhặt bong bóng."
-
-#. data/fight_modes.json: wake_trail.hint
-msgid "The fish swims ahead and leaves a wake. Keep your finger inside the wake and follow it the way the fish went, before its tail fades under you."
-msgstr "Cá bơi phía trước và để lại vệt nước. Giữ ngón tay trong vệt và đi theo hướng cá đã bơi, trước khi đuôi nó mờ đi dưới ngón tay bạn."
 
 #. data/inns.json: names.Deltacross.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Floating Egua Hotel"
@@ -7246,9 +7240,6 @@ msgstr "Sai màu!"
 #. data/inns.json: names.Freeish.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Wrong Feet Hostel"
 msgstr "Wrong Feet Hostel"
-
-msgid "Wrong way!"
-msgstr "Sai hướng!"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: Wrong day for that one. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Wro’day’fer’da’un’"

@@ -52,7 +52,8 @@ func _test_catalog() -> void:
 	# The box: 40 px gap and 80% speed; Reel Spin and Beat Notes play with no gap.
 	_check(is_equal_approx(FightCatalog.box_gap(), 40.0) and is_equal_approx(FightCatalog.speed(), 0.8), "the box has a 40 px gap and runs at 80%")
 	_check(FightCatalog.gap("reel_spin") == 0.0 and FightCatalog.gap("beat_notes") == 0.0, "Reel Spin and Beat Notes have no gap")
-	_check(FightCatalog.gap("slide_guide") == 40.0 and FightCatalog.gap("wake_trail") == 40.0, "the other modes use the box's gap")
+	_check(FightCatalog.gap("slide_guide") == 40.0, "the other modes use the box's gap")
+	_check(FightCatalog.gap("wake_trail") == 0.0, "Wake Trail has none: its arrows are in the band (#588)")
 
 
 ## Every mode survives a minute of random poking without errors, keeps its
@@ -352,50 +353,55 @@ func _wake_point(mode: FightMode, z: float) -> Vector2:
 	return Vector2(trail[-1].x, trail[-1].y)
 
 
+## Wake Trail, the snake game (issue #588): the fish swims a grid steered by
+## the arrows under the box, eats food to fill the meter and grow its wake,
+## and bumping the edge or its own wake drains it.
 func _test_wake_trail() -> void:
-	# Following half a second behind the fish, inside the wake: fills.
-	var follow := FightCatalog.create("wake_trail", SIDE, {"seed": 12})
-	var gained := 0.0
-	var in_all := true
-	for f in 300:
-		gained += follow.step(DT, {0: _wake_point(follow, follow.time - 0.5)})
-		in_all = in_all and (f < 2 or follow.inside)
-	_check(gained > 0.3 and in_all, "wake trail: following inside the wake fills the meter")
-	# Off the wake: drains.
-	var off := FightCatalog.create("wake_trail", SIDE, {"seed": 12})
+	var band := FightCatalog.box_gap()
+	var m = FightCatalog.create("wake_trail", SIDE, {"seed": 12})
+	_check(m.dpad() and m.body.size() == 3 and m.food.x >= 0 and not m.body.has(m.food), "wake trail: a short wake, and food in open water")
+	# Only the arrows count: a finger on the fish (in the box) steers nothing.
+	var on_fish: Vector2 = (Vector2(m.body[0]) + Vector2(0.5, 0.5)) * m.cell_px()
+	for f in 30:
+		m.step(DT, {0: on_fish})
+	_check(m.facing == Vector2i.RIGHT, "wake trail: a finger on the fish doesn't steer it")
+	# The up arrow turns it; straight back into its wake is ignored.
+	m.step(DT, {0: m.dpad_spot(Vector2.UP, band)})
+	for f in 20:
+		m.step(DT, {})
+	_check(m.facing == Vector2i.UP, "wake trail: the up arrow turns the fish up")
+	m.step(DT, {0: m.dpad_spot(Vector2.DOWN, band)})
+	for f in 20:
+		m.step(DT, {})
+	_check(m.facing == Vector2i.UP, "wake trail: straight back into the wake is ignored")
+	# Food right ahead: eaten, the meter fills, the wake grows by two.
+	var eat = FightCatalog.create("wake_trail", SIDE, {"seed": 3})
+	eat.food = eat.body[0] + eat.facing
+	var got := 0.0
+	var length: int = eat.body.size()
+	for f in roundi(eat.num("tick", 0.2) * 3.5 / DT):
+		got += eat.step(DT, {})
+	_check(eat.eaten == 1 and got > 0.05 and eat.body.size() == length + 2, "wake trail: eating fills the meter and grows the wake (%d -> %d)" % [length, eat.body.size()])
+	# Left alone it swims into the edge: a snag drains the meter.
+	var lazy = FightCatalog.create("wake_trail", SIDE, {"seed": 4})
 	var lost := 0.0
-	for f in 300:
-		lost += off.step(DT, {0: Vector2(-40, -40)})
-	_check(lost < -0.3, "wake trail: off the wake drains it")
-	# Going back down the wake (towards its tail): wrong way, drains.
-	var back := FightCatalog.create("wake_trail", SIDE, {"seed": 12})
-	var backwards := 0.0
-	var start := back.time - 0.2
-	var wrong_way := false
-	for f in 60:
-		backwards += back.step(DT, {0: _wake_point(back, start - f * DT * 0.8)})
-		wrong_way = wrong_way or back.cue == back.tr("Wrong way!")
-	_check(backwards < 0.0 and wrong_way, "wake trail: going the wrong way drains it")
-	# Standing still in the wake: fine at first, then the wake fades out
-	# from under the finger.
-	var stay := FightCatalog.create("wake_trail", SIDE, {"seed": 12})
-	var spot := _wake_point(stay, stay.time - 0.3)
-	stay.step(DT, {0: spot})
-	var was_in: bool = stay.inside
-	for f in roundi(stay.num("length", 2.0) / DT) + 30:
-		stay.step(DT, {0: spot})
-	_check(was_in and not stay.inside, "wake trail: standing still, the wake fades out from under you")
-	# The fish stays inside the box for a long fight, at both difficulties.
+	for f in 600:
+		lost += lazy.step(DT, {})
+	_check(lazy.crashes > 0 and lost < 0.0, "wake trail: bumping the edge drains the meter")
+	# Biting its own wake cuts it there.
+	var bite = FightCatalog.create("wake_trail", SIDE, {"seed": 4})
+	bite.body.assign([Vector2i(5, 5), Vector2i(4, 5), Vector2i(4, 6), Vector2i(5, 6), Vector2i(6, 6), Vector2i(6, 5), Vector2i(7, 5)])
+	bite.facing = Vector2i.DOWN
+	bite.food = Vector2i(0, 0)
+	bite._move()
+	_check(bite.crashes == 1 and bite.body.size() < 7, "wake trail: biting its own wake cuts it (now %d long)" % bite.body.size())
+	# A good player eats its way to a catch, at both difficulties.
 	for d in [0.0, 1.0]:
-		var long := FightCatalog.create("wake_trail", SIDE, {"seed": 5}, d)
-		var kept := true
+		var bot = FightCatalog.create("wake_trail", SIDE, {"seed": 5}, d)
+		var meter := 0.25
 		for f in 3600:
-			long.step(DT, {})
-			kept = kept and long.head.x >= 0.0 and long.head.y >= 0.0 and long.head.x <= SIDE and long.head.y <= SIDE
-		var spread := 0.0
-		for p in long.trail:
-			spread = maxf(spread, Vector2(p.x, p.y).distance_to(long.head))
-		_check(kept and spread > 20.0, "wake trail: the fish swims around inside the box (difficulty %d)" % int(d * 10))
+			meter += bot.step(DT, bot.autoplay(DT).get("fingers", {}))
+		_check(bot.eaten >= 8 and meter > 1.0, "wake trail: the CPU eats its way to a catch (difficulty %d: %d eaten, %d snags)" % [int(d * 10), bot.eaten, bot.crashes])
 
 
 ## Issue #413: "Spin clockwise" / "Spin anticlockwise" come with a turning

@@ -769,9 +769,6 @@ msgstr "Kembali"
 msgid "Back home in %s, Sinoi sleeps for free and wakes with full energy."
 msgstr "Pulang ke rumah di %s, Sinoi tidur percuma dan bangun dengan tenaga penuh."
 
-msgid "Back in the wake!"
-msgstr "Kembali ke alur!"
-
 msgid "Back into the wave!"
 msgstr "Kembali ke ombak!"
 
@@ -1966,6 +1963,9 @@ msgstr "Eastreach"
 msgid "Easy"
 msgstr "Mudah"
 
+msgid "Eat the food"
+msgstr "Makan makanan"
+
 msgid "eBooks on Amazon"
 msgstr "eBook di Amazon"
 
@@ -2290,9 +2290,6 @@ msgstr "Ikut bola"
 
 msgid "Follow the lane"
 msgstr "Ikut lorong"
-
-msgid "Follow the wake"
-msgstr "Ikut alur air"
 
 #. data/inns.json: names.Freeish.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "FoodShare Inn"
@@ -3409,9 +3406,6 @@ msgstr "Terus bermain untuk mengetahuinya."
 
 msgid "Keep them all"
 msgstr "Simpan semua"
-
-msgid "Keep up!"
-msgstr "Ikut rentak!"
 
 #. data/road_events.json: stranger_loan: a choice (a button)
 msgid "Keep walking"
@@ -5878,6 +5872,10 @@ msgstr "Batang Steen"
 msgid "STEEN’! SIN’BAL’O’STEEN’!"
 msgstr "STEEN’! SE’BI’JI’BO’LA’STEEN’!"
 
+#. data/fight_modes.json: wake_trail.hint
+msgid "Steer the fish with the arrows under the box. Eat the food to fill the line and grow your wake. Don't bump the edge or bite your own wake."
+msgstr "Pandu ikan dengan anak panah di bawah kotak. Makan makanan untuk mengisi tali dan memanjangkan jejak anda. Jangan langgar tepi atau gigit jejak sendiri."
+
 #. data/road_events.json: sea_fog: a choice (a button)
 msgid "Steer through it!"
 msgstr "Kemudi menembusinya!"
@@ -6305,10 +6303,6 @@ msgstr "Suite terbaik dan jamuan diraja."
 #. data/fight_modes.json: river_run.hint
 msgid "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log, down to drop it under a branch. Grab the bubbles."
 msgstr "Ikan meluru ke hilir. Leret kiri atau kanan untuk tukar lorong mengelak batu, ke atas untuk angkat tali atas kayu balak, ke bawah untuk lalukan di bawah dahan. Ambil gelembung."
-
-#. data/fight_modes.json: wake_trail.hint
-msgid "The fish swims ahead and leaves a wake. Keep your finger inside the wake and follow it the way the fish went, before its tail fades under you."
-msgstr "Ikan berenang di depan dan meninggalkan alur. Kekalkan jari dalam alur dan ikut arah ikan pergi, sebelum ekornya pudar di bawah jari."
 
 #. data/inns.json: names.Deltacross.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Floating Egua Hotel"
@@ -7246,9 +7240,6 @@ msgstr "Warna salah!"
 #. data/inns.json: names.Freeish.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Wrong Feet Hostel"
 msgstr "Wrong Feet Hostel"
-
-msgid "Wrong way!"
-msgstr "Arah salah!"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: Wrong day for that one. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Wro’day’fer’da’un’"

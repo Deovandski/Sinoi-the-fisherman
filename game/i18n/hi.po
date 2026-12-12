@@ -772,9 +772,6 @@ msgstr "वापस"
 msgid "Back home in %s, Sinoi sleeps for free and wakes with full energy."
 msgstr "%s में घर लौटकर सिनोई मुफ़्त सोता है और पूरी ऊर्जा के साथ जागता है।"
 
-msgid "Back in the wake!"
-msgstr "निशान पर वापस!"
-
 msgid "Back into the wave!"
 msgstr "लहर में वापस!"
 
@@ -1999,6 +1996,9 @@ msgstr "ईस्टरीच"
 msgid "Easy"
 msgstr "आसान"
 
+msgid "Eat the food"
+msgstr "खाना खाओ"
+
 msgid "eBooks on Amazon"
 msgstr "Amazon पर ई-बुक"
 
@@ -2324,9 +2324,6 @@ msgstr "गेंद के पीछे चलें"
 
 msgid "Follow the lane"
 msgstr "लेन के साथ चलें"
-
-msgid "Follow the wake"
-msgstr "लहर के निशान पर चलें"
 
 #. data/inns.json: names.Freeish.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "FoodShare Inn"
@@ -3451,9 +3448,6 @@ msgstr "पता लगाने के लिए खेलते रहें�
 
 msgid "Keep them all"
 msgstr "सब रख लो"
-
-msgid "Keep up!"
-msgstr "साथ बने रहें!"
 
 #. data/road_events.json: stranger_loan: a choice (a button)
 msgid "Keep walking"
@@ -5931,6 +5925,10 @@ msgstr "स्टीन की डंडी"
 msgid "STEEN’! SIN’BAL’O’STEEN’!"
 msgstr "स्टी’न’! एक’गेंद’का’स्टी’न’!"
 
+#. data/fight_modes.json: wake_trail.hint
+msgid "Steer the fish with the arrows under the box. Eat the food to fill the line and grow your wake. Don't bump the edge or bite your own wake."
+msgstr "डिब्बे के नीचे के तीरों से मछली को चलाओ। खाना खाकर डोरी भरो और अपनी लहर-लकीर लंबी करो। किनारे से मत टकराओ और अपनी लकीर को मत काटो।"
+
 #. data/road_events.json: sea_fog: a choice (a button)
 msgid "Steer through it!"
 msgstr "उसमें से निकाल ले चलो!"
@@ -6358,10 +6356,6 @@ msgstr "सबसे बढ़िया सुइट और एक शाही 
 #. data/fight_modes.json: river_run.hint
 msgid "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log, down to drop it under a branch. Grab the bubbles."
 msgstr "मछली नदी में नीचे की ओर भागती है। चट्टानों से बचकर लेन बदलने के लिए बाएँ या दाएँ स्वाइप करें, लट्ठे के ऊपर डोरी उठाने के लिए ऊपर, डाली के नीचे से निकालने के लिए नीचे। बुलबुले पकड़ें।"
-
-#. data/fight_modes.json: wake_trail.hint
-msgid "The fish swims ahead and leaves a wake. Keep your finger inside the wake and follow it the way the fish went, before its tail fades under you."
-msgstr "मछली आगे तैरती है और निशान छोड़ती है। उंगली निशान के अंदर रखें और उसी दिशा में चलें जिधर मछली गई, इससे पहले कि उसकी पूँछ आपके नीचे मिट जाए।"
 
 #. data/inns.json: names.Deltacross.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Floating Egua Hotel"
@@ -7302,9 +7296,6 @@ msgstr "ग़लत रंग!"
 #. data/inns.json: names.Freeish.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Wrong Feet Hostel"
 msgstr "रॉन्ग फ़ीट हॉस्टल"
-
-msgid "Wrong way!"
-msgstr "ग़लत दिशा!"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: Wrong day for that one. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Wro’day’fer’da’un’"

@@ -34,6 +34,7 @@ func _initialize() -> void:
 	_remapping()
 	_intro_glyphs()
 	_any_device()
+	_arrows()
 	_pad.fake = {}
 	_pad.use("touch")
 	if _failures == 0:
@@ -137,6 +138,27 @@ func _one_finger() -> void:
 	_pad.fake.down2 = false
 	_run(stage, 0.1)
 	_check(stage.fingers_left_to_right().is_empty(), "letting go lifts it")
+	_pad.fake = {}
+	stage.free()
+
+
+## A game played on arrows (Wake Trail, #588): the stick or d-pad (or the
+## arrow keys) holds down the arrow it points at; no cursor.
+func _arrows() -> void:
+	_pad.use("pad")
+	var stage := _stage("wake_trail")
+	_pad.fake = {"stick1": Vector2.ZERO, "stick2": Vector2.ZERO, "down1": false, "down2": false}
+	_run(stage, 0.1)
+	_check(stage.cursors().is_empty(), "arrows: no cursor on the box")
+	_pad.fake.stick1 = Vector2(0, -1)
+	_run(stage, 0.1)
+	_check(stage.mode.held_arrow() == Vector2.UP, "arrows: the stick up holds the up arrow")
+	_pad.fake.stick1 = Vector2(0.9, 0.2)
+	_run(stage, 0.1)
+	_check(stage.mode.held_arrow() == Vector2.RIGHT, "arrows: mostly right is the right arrow")
+	_pad.fake.stick1 = Vector2.ZERO
+	_run(stage, 0.1)
+	_check(stage.mode.held_arrow() == Vector2.ZERO and stage.fingers_left_to_right().is_empty(), "arrows: let go and it lifts")
 	_pad.fake = {}
 	stage.free()
 
