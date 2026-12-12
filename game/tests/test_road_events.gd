@@ -58,6 +58,7 @@ func _init() -> void:
 	_test_danger_sense()
 	_test_school()
 	_test_road_lines_626()
+	_test_road_lines_quieter_654()
 	if _failures == 0:
 		print("All road event tests passed.")
 	quit(1 if _failures > 0 else 0)
@@ -246,6 +247,18 @@ func _check(condition: bool, label: String) -> void:
 
 ## #626: Sinoi's road lines: forty-nine of them (Deo cut one of the fifty), picked from what fits (the way,
 ## the purse, the catch, where he's going), never the same line twice running.
+## Issue #654: after a line, the next four circles are quieter (70%, 50%,
+## 30%, 10% less), then back to the usual chance; nights don't change.
+func _test_road_lines_quieter_654() -> void:
+	var c := RoadLines.chance("circle")
+	var want := [0.3, 0.5, 0.7, 0.9, 1.0, 1.0]
+	for k in want.size():
+		var got := RoadLines.chance("circle", k + 1)
+		_check(absf(got - c * want[k]) < 0.0001, "road lines #654: circle %d after a line: %.3f (want %.3f)" % [k + 1, got, c * want[k]])
+	_check(RoadLines.chance("circle") == c, "road lines #654: before his first line, the usual chance")
+	_check(RoadLines.chance("night", 1) == RoadLines.chance("night"), "road lines #654: a night's chance doesn't change")
+
+
 func _test_road_lines_626() -> void:
 	var lines: Dictionary = RoadLines.data().get("lines", {})
 	var count := 0

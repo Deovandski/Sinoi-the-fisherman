@@ -5,9 +5,11 @@
 		"These were Claude's proposal of fifty, for Deo to change or cut; he cut \"Don’lik’owin’\" (#627).",
 		"Moments: start (setting off), walk, wagon (a wagon on land), boat (on the water), ride (on his Egua), night (after he beds down), rich (300 balls or more), broke (under 15), debt (he owes the sharks or Forway), catch (three fish or more in his backpack), to_sanbi and to_forway (heading there), tired (his last energy bar), steen (a day or more without Steen).",
 		"RoadLines.pick() picks one of the moments that fit right now, then one of its lines, never the one just said.",
-		"'chance' is how often reaching a circle brings a line, 'night_chance' how often a night does, 'show' how long a line stays up (seconds)."
+		"'chance' is how often reaching a circle brings a line, 'night_chance' how often a night does, 'show' how long a line stays up (seconds).",
+		"'quieter' (#654; Deovandski: \"If he says something in one circle, reduce the change he will say something in the next circle by 70%, then 50% then 30%, then 10%\"): after a line, the next circles' chance is cut by these, one per circle; after the last, it's 'chance' again, rolled at every circle."
 	],
 	"chance": 0.45,
+	"quieter": [0.7, 0.5, 0.3, 0.1],
 	"night_chance": 0.5,
 	"show": 3.0,
 	"lines": {

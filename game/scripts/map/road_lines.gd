@@ -78,9 +78,17 @@ static func pick(save: Dictionary, trip: Dictionary, way: String, at_sea: bool, 
 	return choice
 
 
-## How often a circle (or a night) brings a line.
-static func chance(when := "circle") -> float:
-	return float(data().get("night_chance" if when == "night" else "chance", 0.45))
+## How often a circle (or a night) brings a line. `since` is how many circles
+## he's reached since his last line (1: the circle right after it; a big
+## number when he hasn't spoken yet): the first few are quieter (#654).
+static func chance(when := "circle", since := 1000) -> float:
+	var c := float(data().get("night_chance" if when == "night" else "chance", 0.45))
+	if when != "circle":
+		return c
+	var cuts: Array = data().get("quieter", [])
+	if since >= 1 and since <= cuts.size():
+		c *= 1.0 - float(cuts[since - 1])
+	return c
 
 
 static func show_time() -> float:
