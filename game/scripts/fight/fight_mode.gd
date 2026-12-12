@@ -209,9 +209,9 @@ func sfx(sound: String) -> void:
 ## [easy, hard] pairs blended by `difficulty`.
 func num(key: String, fallback: float) -> float:
 	var value: Variant = tuning.get(key, fallback)
-	if value is Array and value.size() == 2:
-		return lerpf(float(value[0]), float(value[1]), difficulty)
-	return float(value)
+	var n := lerpf(float(value[0]), float(value[1]), difficulty) if value is Array and value.size() == 2 else float(value)
+	# Generous timing (#610): wider hit windows and targets where data/access.json says.
+	return n * AccessSettings.widen(id, key)
 
 
 func center() -> Vector2:
@@ -250,6 +250,22 @@ func pad_spot(stick: Vector2, band: float) -> Vector2:
 ## True while a controller or the keyboard plays (the stage sets it), so a
 ## game can draw for it (Beat Notes' face buttons, #590).
 var on_buttons := false
+
+
+## Left-handed layout (#610): this game's own control strip sits on the other
+## side (AccessSettings.mirrors(): Depth Lane's slider, Ice Jig's track, Wave
+## Ride's boxes).
+func left_handed() -> bool:
+	return AccessSettings.mirrors(id)
+
+
+## High contrast (#610; Deovandski: "the scale will shift to grayscale, and use
+## the 'match color' as no color while everything else is black"): the colour
+## that counts right now, drawn white while everything else goes grey and
+## dark. GREEN (right, on target) unless a game says otherwise (Scale
+## Colours: the lure's colour).
+func contrast_match() -> Color:
+	return GREEN
 
 
 ## A game a mouse plays with its buttons (#604; Deovandski, of Braid the
@@ -402,6 +418,7 @@ func draw_hero(canvas: CanvasItem, at: Vector2, left := false, blink := false, s
 
 
 static func text(canvas: CanvasItem, at: Vector2, label: String, color: Color, size := 7) -> void:
+	size = AccessSettings.text_size(size)   # Larger text (#610)
 	var font := ThemeDB.fallback_font
 	var width := font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
 	canvas.draw_string(font, Vector2(roundf(at.x - width / 2.0), roundf(at.y + size / 2.0 - 1.0)), label, HORIZONTAL_ALIGNMENT_LEFT, -1, size, color)

@@ -916,6 +916,10 @@ msgstr "ใหญ่กว่า ด่างกว่า และโมโห�
 msgid "Biggest: %.1f cm (%s)"
 msgstr "ใหญ่สุด: %.1f ซม. (%s)"
 
+#. data/access.json: captions (Sound cues on screen, the bite sound)
+msgid "Bite!"
+msgstr "ปลากินเบ็ด!"
+
 #. data/inns.json: names.SweetLake.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Black Mead Inn"
 msgstr "โรงเตี๊ยมแบล็กมีด"
@@ -1223,6 +1227,7 @@ msgstr "จับได้ใน %.1f วิ"
 msgid "Caught in %d s on average."
 msgstr "จับได้เฉลี่ยใน %d วินาที"
 
+#. data/access.json: captions (Sound cues on screen, the catch sound)
 msgid "Caught!"
 msgstr "จับได้!"
 
@@ -2053,6 +2058,9 @@ msgstr "ทุกเพิร์ลของปลาที่ซีนอยข
 msgid "Every Port"
 msgstr "ทุกท่า"
 
+msgid "Every text a size up, from the next screen on."
+msgstr "ตัวหนังสือทั้งหมดใหญ่ขึ้นหนึ่งขนาด ตั้งแต่หน้าจอถัดไป"
+
 #. data/achievements.json: every_treasure.name
 msgid "Every Treasure"
 msgstr "สมบัติทุกชิ้น"
@@ -2111,6 +2119,10 @@ msgstr "โรงเหล้าฟอลลิงร็อก"
 #. data/places.json: Waterfall.water
 msgid "Falls, river"
 msgstr "น้ำตก, แม่น้ำ"
+
+#. data/access.json: captions (Sound cues on screen, the fanfare sound)
+msgid "Fanfare"
+msgstr "เสียงแตรประโคม"
 
 #. data/achievements.json: far_and_wide.name
 msgid "Far and Wide"
@@ -2491,6 +2503,10 @@ msgstr "กาโลแคมป์"
 msgid "Game over"
 msgstr "จบเกม"
 
+#, c-format
+msgid "Game speed: %s"
+msgstr "ความเร็วเกม: %s"
+
 msgid "Games"
 msgstr "เกม"
 
@@ -2520,6 +2536,9 @@ msgstr "อ่าวแกนีรามี"
 #. data/fish.json: hash_dugoshi.region
 msgid "Ganyrami Bay and Midwater"
 msgstr "อ่าวแกนีรามีและมิดวอเตอร์"
+
+msgid "Generous timing"
+msgstr "จังหวะผ่อนปรน"
 
 #. data/land_games.json: sneak_across.hint (how to play it)
 msgid "Get across without being caught, with the arrows under the box: up steps forward a row, left and right sidestep, down steps back. Don't wait too long: the danger closes in."
@@ -3074,6 +3093,9 @@ msgstr "พิษของฮิฟูนาซึมลงไปในน้ำ
 msgid "high"
 msgstr "สูง"
 
+msgid "High contrast"
+msgstr "คอนทราสต์สูง"
+
 msgid "His Egua carries him for free."
 msgstr "เอกัวของเขาพาเขาไปฟรี"
 
@@ -3258,6 +3280,7 @@ msgstr "มันดำลงไปแล้ว!"
 msgid "It drags drinking Eguas under at the fords, until you bow. It bows back, spills the water from its dish, and goes weak."
 msgstr "มันลากเอกัวที่ลงกินน้ำที่ท่าข้าม จนกว่าคุณจะโค้ง มันโค้งตอบ น้ำในจานบนหัวหก แล้วก็หมดแรง"
 
+#. data/access.json: captions (Sound cues on screen, the escape sound)
 msgid "It got away"
 msgstr "มันหนีไปแล้ว"
 
@@ -3493,6 +3516,9 @@ msgstr "ดึงได้ถึง"
 msgid "Language"
 msgstr "ภาษา"
 
+msgid "Larger text"
+msgstr "ตัวหนังสือใหญ่ขึ้น"
+
 msgid "Late"
 msgstr "ช้าไป"
 
@@ -3522,6 +3548,9 @@ msgstr "ทิ้งไว้: %s"
 #. data/fish.json: topiela.lore
 msgid "Left your catch on the bank overnight? Gone. A Topiela crawled out of the swamp on its fin-legs and sank back into the mud."
 msgstr "ทิ้งปลาที่จับได้ไว้ริมตลิ่งข้ามคืน? หายเกลี้ยง โทเปียลาคลานออกจากหนองด้วยขาครีบ แล้วจมกลับลงโคลน"
+
+msgid "Left-handed layout"
+msgstr "รูปแบบสำหรับคนถนัดซ้าย"
 
 #. data/achievements.json: legend_keeper.name
 msgid "Legend Keeper"
@@ -3853,6 +3882,10 @@ msgstr "มิดวอเตอร์และช่องแคบอาเธ
 msgid "Mini-games"
 msgstr "มินิเกม"
 
+msgid "Mini-games in greys: the colour that counts shows white, the rest dark."
+msgstr "มินิเกมเป็นสีเทา: สีที่สำคัญแสดงเป็นสีขาว ที่เหลือมืด"
+
+#. data/access.json: captions (Sound cues on screen, the miss sound)
 msgid "Miss"
 msgstr "พลาด"
 
@@ -4124,6 +4157,9 @@ msgstr "ไม่มีที่ให้หมุนตรงนี้"
 msgid "No Steen today. He grumbles, but it does nothing yet."
 msgstr "วันนี้ไม่มีสตีน เขาบ่นพึมพำ แต่ยังไม่มีผลอะไร"
 
+msgid "No strobing borders or flashes, and the world map opens without zooming."
+msgstr "ไม่มีขอบกะพริบหรือแสงวาบ และแผนที่โลกเปิดโดยไม่ซูม"
+
 msgid "No way there from here."
 msgstr "จากที่นี่ไปไม่ได้"
 
@@ -4336,6 +4372,9 @@ msgstr "เปิด"
 msgid "On a calm night a huge, dark, bald head rises next to your boat and stares. If it grabs your hull and gets heavy, start bailing."
 msgstr "ในคืนสงบ หัวโล้นสีเข้มขนาดยักษ์โผล่ขึ้นข้างเรือแล้วจ้องมอง ถ้ามันเกาะตัวเรือแล้วหนักขึ้น รีบวิดน้ำ"
 
+msgid "On a touch screen, the CPU plays the second finger in two-finger games."
+msgstr "บนจอสัมผัส CPU จะเล่นนิ้วที่สองในมินิเกมสองนิ้ว"
+
 msgid "On deck."
 msgstr "บนดาดฟ้าเรือ"
 
@@ -4386,6 +4425,9 @@ msgstr "ตัวหนึ่งได้กลิ่นเลือด ทั�
 #. data/inns.json: names.Hifuna.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "One Way Camp"
 msgstr "แคมป์วันเวย์"
+
+msgid "One-hand play"
+msgstr "เล่นมือเดียว"
 
 msgid "Only a heavy sapphire rod can hold a legend."
 msgstr "มีแค่คันหนักแซฟไฟร์ที่รับปลาในตำนานไหว"
@@ -4444,6 +4486,7 @@ msgstr "โอ๊ย!"
 msgid "Ouch! Spiny!"
 msgstr "โอ๊ย! หนาม!"
 
+#. data/access.json: captions (Sound cues on screen, the energy_out sound)
 msgid "Out of energy"
 msgstr "หมดพลัง"
 
@@ -4856,6 +4899,9 @@ msgstr "โรงแรมเรดคอร์เนอร์"
 #. data/styles.json: red.about (a look sold at a style shop)
 msgid "Red light on black, Tolerideme's red."
 msgstr "แสงแดงบนพื้นดำ สีแดงของโทเลอริดีม"
+
+msgid "Reduce flashing and motion"
+msgstr "ลดการกะพริบและการเคลื่อนไหว"
 
 #. data/fight_modes.json: reef_slide.name
 msgid "Reef Slide"
@@ -5686,6 +5732,9 @@ msgstr "ไกด์สไลด์"
 msgid "Slide your finger around the disc the way the arrows go to reel. When the fish runs, the rim turns red: ease off or the line snaps. When it swims at you, crank fast!"
 msgstr "ลากนิ้ววนรอบจานตามทิศลูกศรเพื่อม้วนสาย เมื่อปลาวิ่ง ขอบจะเป็นสีแดง: ผ่อนมือไม่งั้นสายขาด เมื่อมันว่ายเข้าหาคุณ หมุนเร็วๆ!"
 
+msgid "Sliders and side buttons in the mini-games move to the other side."
+msgstr "แถบเลื่อนและปุ่มด้านข้างในมินิเกมย้ายไปอีกด้าน"
+
 #. data/fight_modes.json: slingshot_cast.name
 msgid "Slingshot Cast"
 msgstr "เหวี่ยงหนังสติ๊ก"
@@ -5715,6 +5764,9 @@ msgstr "ช้า"
 msgid "Slower, and more trouble."
 msgstr "ช้ากว่า และมีปัญหามากกว่า"
 
+msgid "Slows every mini-game down, for more time to react."
+msgstr "ทำให้มินิเกมทั้งหมดช้าลง ให้มีเวลาตอบสนองมากขึ้น"
+
 msgid "Small extras: better fish, more money, rarer fish. Sinoi can carry one of each."
 msgstr "ของเสริมเล็ก ๆ: ปลาที่ดีกว่า เงินมากขึ้น ปลาหายากขึ้น ซีนอยพกได้อย่างละหนึ่งชิ้น"
 
@@ -5739,6 +5791,7 @@ msgstr "ติด!"
 msgid "SNAP!"
 msgstr "ผึง!"
 
+#. data/access.json: captions (Sound cues on screen, the snap sound)
 msgid "Snap!"
 msgstr "ผึง!"
 
@@ -5801,6 +5854,9 @@ msgstr "บางทีคลื่นก็แตกเป็นปลาสี
 msgid "Sorry! Reload to play again. The game will offer to report what happened."
 msgstr "ขอโทษนะ! โหลดใหม่เพื่อเล่นต่อ เกมจะเสนอให้รายงานสิ่งที่เกิดขึ้น"
 
+msgid "Sound cues on screen"
+msgstr "เสียงบนหน้าจอ"
+
 msgid "Sound effects"
 msgstr "เสียงเอฟเฟกต์"
 
@@ -5840,6 +5896,10 @@ msgstr "*ถุย* …วัน’ช้า’ๆ’"
 #. data/sinoi_lines.json: Sinoi mumbles (wait). It means: (spits) Take your time. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*spits* …tak’yer’tim’"
 msgstr "*ถ่มน้ำลาย* …ไม่’ต้อง’รีบ’"
+
+#. data/access.json: captions (Sound cues on screen, the splash sound)
+msgid "Splash"
+msgstr "เสียงน้ำกระเซ็น"
 
 msgid "Splash!"
 msgstr "ตูม!"
@@ -6825,6 +6885,10 @@ msgstr "กำแพงถ้วยรางวัล"
 msgid "trouble"
 msgstr "ปัญหา"
 
+#. data/access.json: captions (Sound cues on screen, the scratch sound)
+msgid "Trouble!"
+msgstr "มีปัญหา!"
+
 #. data/fish.json: trutawa.name
 msgid "Trutawa"
 msgstr "ทรูตาวา"
@@ -7173,6 +7237,9 @@ msgstr "โรงแรม/โรงเหล้าไวต์ลีฟ"
 msgid "WHOA’—bi’un’!"
 msgstr "โอ้’โห’—ตัว’เบ้อ’เริ่ม’!"
 
+msgid "Wider hit windows and targets in the rhythm and tap games."
+msgstr "ช่วงจังหวะและเป้าหมายกว้างขึ้นในเกมจังหวะและเกมแตะ"
+
 #. data/land_games.json: scare_them_off.hint (how to play it)
 msgid "Wild beasts creep out round the camp. Tap each one before it snaps up a bite of the backpack."
 msgstr "สัตว์ป่าย่องออกมารอบค่าย แตะทีละตัวก่อนมันจะงับกระเป๋าเป้"
@@ -7246,6 +7313,9 @@ msgstr "ชนะ %d แพ้ %d"
 #, c-format
 msgid "Word from %s"
 msgstr "ข่าวจาก %s"
+
+msgid "Words at the bottom of the screen for sounds that matter: a bite, a snap, a miss."
+msgstr "ข้อความด้านล่างจอสำหรับเสียงสำคัญ: ปลากินเบ็ด สายขาด พลาด"
 
 msgid "World"
 msgstr "โลก"

@@ -916,6 +916,10 @@ msgstr "比任何港口金枪鱼都更大、更斑驳、更暴躁。不是用来
 msgid "Biggest: %.1f cm (%s)"
 msgstr "最大：%.1f 厘米（%s）"
 
+#. data/access.json: captions (Sound cues on screen, the bite sound)
+msgid "Bite!"
+msgstr "咬钩了！"
+
 #. data/inns.json: names.SweetLake.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Black Mead Inn"
 msgstr "布莱克米德旅店"
@@ -1223,6 +1227,7 @@ msgstr "用时 %.1f 秒钓到"
 msgid "Caught in %d s on average."
 msgstr "平均 %d 秒钓到。"
 
+#. data/access.json: captions (Sound cues on screen, the catch sound)
 msgid "Caught!"
 msgstr "钓到了！"
 
@@ -2053,6 +2058,9 @@ msgstr "西诺伊在这里每卖出 1 珀尔的鱼，都会和 %s 的商人多�
 msgid "Every Port"
 msgstr "遍访各港"
 
+msgid "Every text a size up, from the next screen on."
+msgstr "所有文字放大一号，从下一个画面起生效。"
+
 #. data/achievements.json: every_treasure.name
 msgid "Every Treasure"
 msgstr "每一件宝物"
@@ -2111,6 +2119,10 @@ msgstr "福林罗克酒馆"
 #. data/places.json: Waterfall.water
 msgid "Falls, river"
 msgstr "瀑布，河流"
+
+#. data/access.json: captions (Sound cues on screen, the fanfare sound)
+msgid "Fanfare"
+msgstr "号角声"
 
 #. data/achievements.json: far_and_wide.name
 msgid "Far and Wide"
@@ -2491,6 +2503,10 @@ msgstr "加洛坎普"
 msgid "Game over"
 msgstr "游戏结束"
 
+#, c-format
+msgid "Game speed: %s"
+msgstr "游戏速度：%s"
+
 msgid "Games"
 msgstr "游戏"
 
@@ -2520,6 +2536,9 @@ msgstr "加尼拉米湾"
 #. data/fish.json: hash_dugoshi.region
 msgid "Ganyrami Bay and Midwater"
 msgstr "加尼拉米湾和米德沃特"
+
+msgid "Generous timing"
+msgstr "宽松判定"
 
 #. data/land_games.json: sneak_across.hint (how to play it)
 msgid "Get across without being caught, with the arrows under the box: up steps forward a row, left and right sidestep, down steps back. Don't wait too long: the danger closes in."
@@ -3074,6 +3093,9 @@ msgstr "希富纳的毒渗进了它的水里：更大、歪斜又凶。没人吃
 msgid "high"
 msgstr "高"
 
+msgid "High contrast"
+msgstr "高对比度"
+
 msgid "His Egua carries him for free."
 msgstr "他的埃瓜免费驮着他走。"
 
@@ -3258,6 +3280,7 @@ msgstr "它潜下去了！"
 msgid "It drags drinking Eguas under at the fords, until you bow. It bows back, spills the water from its dish, and goes weak."
 msgstr "它在渡口把喝水的埃瓜拖下水，直到你鞠躬。它也鞠躬，头上碟子里的水洒了，就没了力气。"
 
+#. data/access.json: captions (Sound cues on screen, the escape sound)
 msgid "It got away"
 msgstr "它跑了"
 
@@ -3493,6 +3516,9 @@ msgstr "最多钓"
 msgid "Language"
 msgstr "语言"
 
+msgid "Larger text"
+msgstr "大号文字"
+
 msgid "Late"
 msgstr "晚了"
 
@@ -3522,6 +3548,9 @@ msgstr "留下：%s"
 #. data/fish.json: topiela.lore
 msgid "Left your catch on the bank overnight? Gone. A Topiela crawled out of the swamp on its fin-legs and sank back into the mud."
 msgstr "把渔获放在岸边过夜了？没了。一条托皮耶拉用鳍腿爬出沼泽，又沉回了泥里。"
+
+msgid "Left-handed layout"
+msgstr "左手布局"
 
 #. data/achievements.json: legend_keeper.name
 msgid "Legend Keeper"
@@ -3853,6 +3882,10 @@ msgstr "米德沃特和阿泽赛德海峡"
 msgid "Mini-games"
 msgstr "小游戏"
 
+msgid "Mini-games in greys: the colour that counts shows white, the rest dark."
+msgstr "小游戏变成灰色：要对上的颜色显示为白色，其余变暗。"
+
+#. data/access.json: captions (Sound cues on screen, the miss sound)
 msgid "Miss"
 msgstr "失误"
 
@@ -4124,6 +4157,9 @@ msgstr "这里没地方转"
 msgid "No Steen today. He grumbles, but it does nothing yet."
 msgstr "今天没有斯廷。他在嘟囔，但还没什么影响。"
 
+msgid "No strobing borders or flashes, and the world map opens without zooming."
+msgstr "边框和画面不再闪烁，世界地图打开时也不缩放。"
+
 msgid "No way there from here."
 msgstr "从这里去不了。"
 
@@ -4336,6 +4372,9 @@ msgstr "开"
 msgid "On a calm night a huge, dark, bald head rises next to your boat and stares. If it grabs your hull and gets heavy, start bailing."
 msgstr "平静的夜里，一颗巨大、黝黑的光头在你的船边升起，盯着你看。要是它抓住船身变重了，赶紧舀水。"
 
+msgid "On a touch screen, the CPU plays the second finger in two-finger games."
+msgstr "在触屏上，双指小游戏的第二根手指由电脑来操作。"
+
 msgid "On deck."
 msgstr "在甲板上。"
 
@@ -4386,6 +4425,9 @@ msgstr "一条闻到血，整群都知道。在克鲁罗沼泽，别把脚垂进
 #. data/inns.json: names.Hifuna.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "One Way Camp"
 msgstr "万韦营地"
+
+msgid "One-hand play"
+msgstr "单手游戏"
 
 msgid "Only a heavy sapphire rod can hold a legend."
 msgstr "只有重型萨菲尔竿能拉住传奇鱼。"
@@ -4444,6 +4486,7 @@ msgstr "哎哟！"
 msgid "Ouch! Spiny!"
 msgstr "哎哟！有刺！"
 
+#. data/access.json: captions (Sound cues on screen, the energy_out sound)
 msgid "Out of energy"
 msgstr "没体力了"
 
@@ -4856,6 +4899,9 @@ msgstr "雷德科纳酒店"
 #. data/styles.json: red.about (a look sold at a style shop)
 msgid "Red light on black, Tolerideme's red."
 msgstr "黑底上的红光，托勒里德梅的红色。"
+
+msgid "Reduce flashing and motion"
+msgstr "减少闪烁和动态效果"
 
 #. data/fight_modes.json: reef_slide.name
 msgid "Reef Slide"
@@ -5686,6 +5732,9 @@ msgstr "滑动引导"
 msgid "Slide your finger around the disc the way the arrows go to reel. When the fish runs, the rim turns red: ease off or the line snaps. When it swims at you, crank fast!"
 msgstr "手指顺着箭头的方向绕着圆盘滑动来收线。鱼逃跑时边缘变红：放松，不然线会断。鱼朝你游来时，快速猛摇！"
 
+msgid "Sliders and side buttons in the mini-games move to the other side."
+msgstr "小游戏里的滑条和侧边按钮移到另一边。"
+
 #. data/fight_modes.json: slingshot_cast.name
 msgid "Slingshot Cast"
 msgstr "弹弓抛竿"
@@ -5715,6 +5764,9 @@ msgstr "慢"
 msgid "Slower, and more trouble."
 msgstr "更慢，麻烦更多。"
 
+msgid "Slows every mini-game down, for more time to react."
+msgstr "让所有小游戏变慢，留出更多反应时间。"
+
 msgid "Small extras: better fish, more money, rarer fish. Sinoi can carry one of each."
 msgstr "小小的额外好处：更好的鱼、更多钱、更稀有的鱼。每种西诺伊可以带一个。"
 
@@ -5739,6 +5791,7 @@ msgstr "挂住了！"
 msgid "SNAP!"
 msgstr "啪！"
 
+#. data/access.json: captions (Sound cues on screen, the snap sound)
 msgid "Snap!"
 msgstr "啪！"
 
@@ -5801,6 +5854,9 @@ msgstr "有时海浪会炸开，成百条小蓝鱼扇着四片透明的翅膀在
 msgid "Sorry! Reload to play again. The game will offer to report what happened."
 msgstr "抱歉！重新加载即可继续游戏。游戏会提议报告发生了什么。"
 
+msgid "Sound cues on screen"
+msgstr "屏幕上的声音提示"
+
 msgid "Sound effects"
 msgstr "音效"
 
@@ -5840,6 +5896,10 @@ msgstr "*呸* …慢’日’子’"
 #. data/sinoi_lines.json: Sinoi mumbles (wait). It means: (spits) Take your time. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*spits* …tak’yer’tim’"
 msgstr "*啐* …慢’慢’来’"
+
+#. data/access.json: captions (Sound cues on screen, the splash sound)
+msgid "Splash"
+msgstr "水花声"
 
 msgid "Splash!"
 msgstr "水花！"
@@ -6825,6 +6885,10 @@ msgstr "战利品墙"
 msgid "trouble"
 msgstr "麻烦"
 
+#. data/access.json: captions (Sound cues on screen, the scratch sound)
+msgid "Trouble!"
+msgstr "出事了！"
+
 #. data/fish.json: trutawa.name
 msgid "Trutawa"
 msgstr "特鲁塔瓦"
@@ -7173,6 +7237,9 @@ msgstr "怀特利夫酒店/酒馆"
 msgid "WHOA’—bi’un’!"
 msgstr "哇’—大’家’伙’！"
 
+msgid "Wider hit windows and targets in the rhythm and tap games."
+msgstr "节奏和点击类游戏的判定范围和目标更大。"
+
 #. data/land_games.json: scare_them_off.hint (how to play it)
 msgid "Wild beasts creep out round the camp. Tap each one before it snaps up a bite of the backpack."
 msgstr "野兽从营地四周悄悄钻出来。在它们咬到背包之前，一个个点掉。"
@@ -7246,6 +7313,9 @@ msgstr "赢 %d，输 %d"
 #, c-format
 msgid "Word from %s"
 msgstr "来自 %s 的消息"
+
+msgid "Words at the bottom of the screen for sounds that matter: a bite, a snap, a miss."
+msgstr "重要的声音会在屏幕底部显示文字：咬钩、断线、失误。"
 
 msgid "World"
 msgstr "世界"

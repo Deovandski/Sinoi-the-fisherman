@@ -1062,6 +1062,10 @@ msgstr ""
 msgid "Biggest: %.1f cm (%s)"
 msgstr ""
 
+#. data/access.json: captions (Sound cues on screen, the bite sound)
+msgid "Bite!"
+msgstr ""
+
 #. data/inns.json: names.SweetLake.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Black Mead Inn"
 msgstr ""
@@ -1411,6 +1415,7 @@ msgstr ""
 msgid "Caught in %d s on average."
 msgstr ""
 
+#. data/access.json: captions (Sound cues on screen, the catch sound)
 #: scripts/touch_test.gd
 msgid "Caught!"
 msgstr ""
@@ -2439,6 +2444,10 @@ msgstr ""
 msgid "Every Port"
 msgstr ""
 
+#: scripts/ui/settings_panel.gd
+msgid "Every text a size up, from the next screen on."
+msgstr ""
+
 #. data/achievements.json: every_treasure.name
 msgid "Every Treasure"
 msgstr ""
@@ -2505,6 +2514,10 @@ msgstr ""
 
 #. data/places.json: Waterfall.water
 msgid "Falls, river"
+msgstr ""
+
+#. data/access.json: captions (Sound cues on screen, the fanfare sound)
+msgid "Fanfare"
 msgstr ""
 
 #. data/achievements.json: far_and_wide.name
@@ -2953,6 +2966,11 @@ msgstr ""
 msgid "Game over"
 msgstr ""
 
+#: scripts/ui/settings_panel.gd
+#, c-format
+msgid "Game speed: %s"
+msgstr ""
+
 #: scripts/debug_menu.gd
 msgid "Games"
 msgstr ""
@@ -2982,6 +3000,10 @@ msgstr ""
 #. data/fish.json: dugoshi.region
 #. data/fish.json: hash_dugoshi.region
 msgid "Ganyrami Bay and Midwater"
+msgstr ""
+
+#: scripts/ui/settings_panel.gd
+msgid "Generous timing"
 msgstr ""
 
 #. data/land_games.json: sneak_across.hint (how to play it)
@@ -3604,6 +3626,10 @@ msgstr ""
 msgid "high"
 msgstr ""
 
+#: scripts/ui/settings_panel.gd
+msgid "High contrast"
+msgstr ""
+
 #: scripts/play_map.gd
 msgid "His Egua carries him for free."
 msgstr ""
@@ -3831,6 +3857,7 @@ msgstr ""
 msgid "It drags drinking Eguas under at the fords, until you bow. It bows back, spills the water from its dish, and goes weak."
 msgstr ""
 
+#. data/access.json: captions (Sound cues on screen, the escape sound)
 #: scripts/touch_test.gd
 #: scripts/trip_screen.gd
 msgid "It got away"
@@ -4114,6 +4141,10 @@ msgstr ""
 msgid "Language"
 msgstr ""
 
+#: scripts/ui/settings_panel.gd
+msgid "Larger text"
+msgstr ""
+
 #: scripts/fight/modes/grill_spit.gd
 msgid "Late"
 msgstr ""
@@ -4145,6 +4176,10 @@ msgstr ""
 
 #. data/fish.json: topiela.lore
 msgid "Left your catch on the bank overnight? Gone. A Topiela crawled out of the swamp on its fin-legs and sank back into the mud."
+msgstr ""
+
+#: scripts/ui/settings_panel.gd
+msgid "Left-handed layout"
 msgstr ""
 
 #. data/achievements.json: legend_keeper.name
@@ -4544,6 +4579,11 @@ msgstr ""
 msgid "Mini-games"
 msgstr ""
 
+#: scripts/ui/settings_panel.gd
+msgid "Mini-games in greys: the colour that counts shows white, the rest dark."
+msgstr ""
+
+#. data/access.json: captions (Sound cues on screen, the miss sound)
 #: scripts/fight/modes/beat_notes.gd
 #: scripts/fight/modes/tap_tempo.gd
 msgid "Miss"
@@ -4882,6 +4922,10 @@ msgstr ""
 msgid "No Steen today. He grumbles, but it does nothing yet."
 msgstr ""
 
+#: scripts/ui/settings_panel.gd
+msgid "No strobing borders or flashes, and the world map opens without zooming."
+msgstr ""
+
 #: scripts/play_map.gd
 msgid "No way there from here."
 msgstr ""
@@ -5140,6 +5184,10 @@ msgstr ""
 msgid "On a calm night a huge, dark, bald head rises next to your boat and stares. If it grabs your hull and gets heavy, start bailing."
 msgstr ""
 
+#: scripts/ui/settings_panel.gd
+msgid "On a touch screen, the CPU plays the second finger in two-finger games."
+msgstr ""
+
 #: scripts/journey_screen.gd
 msgid "On deck."
 msgstr ""
@@ -5202,6 +5250,10 @@ msgstr ""
 
 #. data/inns.json: names.Hifuna.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "One Way Camp"
+msgstr ""
+
+#: scripts/ui/settings_panel.gd
+msgid "One-hand play"
 msgstr ""
 
 #: scripts/trip_screen.gd
@@ -5272,6 +5324,7 @@ msgstr ""
 msgid "Ouch! Spiny!"
 msgstr ""
 
+#. data/access.json: captions (Sound cues on screen, the energy_out sound)
 #: scripts/trip_screen.gd
 msgid "Out of energy"
 msgstr ""
@@ -5752,6 +5805,10 @@ msgstr ""
 
 #. data/styles.json: red.about (a look sold at a style shop)
 msgid "Red light on black, Tolerideme's red."
+msgstr ""
+
+#: scripts/ui/settings_panel.gd
+msgid "Reduce flashing and motion"
 msgstr ""
 
 #. data/fight_modes.json: reef_slide.name
@@ -6755,6 +6812,10 @@ msgstr ""
 msgid "Slide your finger around the disc the way the arrows go to reel. When the fish runs, the rim turns red: ease off or the line snaps. When it swims at you, crank fast!"
 msgstr ""
 
+#: scripts/ui/settings_panel.gd
+msgid "Sliders and side buttons in the mini-games move to the other side."
+msgstr ""
+
 #. data/fight_modes.json: slingshot_cast.name
 msgid "Slingshot Cast"
 msgstr ""
@@ -6790,6 +6851,10 @@ msgstr ""
 msgid "Slower, and more trouble."
 msgstr ""
 
+#: scripts/ui/settings_panel.gd
+msgid "Slows every mini-game down, for more time to react."
+msgstr ""
+
 #: scripts/ui/explainers.gd
 msgid "Small extras: better fish, more money, rarer fish. Sinoi can carry one of each."
 msgstr ""
@@ -6820,6 +6885,7 @@ msgstr ""
 msgid "SNAP!"
 msgstr ""
 
+#. data/access.json: captions (Sound cues on screen, the snap sound)
 #: scripts/fight/modes/ice_jig.gd
 msgid "Snap!"
 msgstr ""
@@ -6890,6 +6956,10 @@ msgstr ""
 msgid "Sorry! Reload to play again. The game will offer to report what happened."
 msgstr ""
 
+#: scripts/ui/settings_panel.gd
+msgid "Sound cues on screen"
+msgstr ""
+
 #: scripts/debug_menu.gd
 #: scripts/sounds_screen.gd
 #: scripts/ui/settings_panel.gd
@@ -6934,6 +7004,10 @@ msgstr ""
 
 #. data/sinoi_lines.json: Sinoi mumbles (wait). It means: (spits) Take your time. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*spits* …tak’yer’tim’"
+msgstr ""
+
+#. data/access.json: captions (Sound cues on screen, the splash sound)
+msgid "Splash"
 msgstr ""
 
 #: scripts/fight/modes/wave_ride.gd
@@ -8100,6 +8174,10 @@ msgstr ""
 msgid "trouble"
 msgstr ""
 
+#. data/access.json: captions (Sound cues on screen, the scratch sound)
+msgid "Trouble!"
+msgstr ""
+
 #. data/fish.json: trutawa.name
 msgid "Trutawa"
 msgstr ""
@@ -8497,6 +8575,10 @@ msgstr ""
 msgid "WHOA’—bi’un’!"
 msgstr ""
 
+#: scripts/ui/settings_panel.gd
+msgid "Wider hit windows and targets in the rhythm and tap games."
+msgstr ""
+
 #. data/land_games.json: scare_them_off.hint (how to play it)
 msgid "Wild beasts creep out round the camp. Tap each one before it snaps up a bite of the backpack."
 msgstr ""
@@ -8583,6 +8665,10 @@ msgstr ""
 #: scripts/ui/festival_notice.gd
 #, c-format
 msgid "Word from %s"
+msgstr ""
+
+#: scripts/ui/settings_panel.gd
+msgid "Words at the bottom of the screen for sounds that matter: a bite, a snap, a miss."
 msgstr ""
 
 #: scripts/debug_menu.gd

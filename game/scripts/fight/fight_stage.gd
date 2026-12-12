@@ -336,6 +336,16 @@ func _apply_look() -> void:
 	if _view == null:
 		return
 	var id := look_id()
+	if AccessSettings.high_contrast:
+		# High contrast (#610) over any look: the games draw plainly, and the
+		# box turns grey with the colour that counts in white.
+		if mode != null:
+			mode.look = ""
+			mode.screen_tint = Color(0, 0, 0, 0)
+		_view.material = _contrast_material()
+		if _preview != null:
+			_preview.set_look(_view.material, "")
+		return
 	if mode != null:
 		mode.look = id
 		mode.screen_tint = Color(_season_tint(), _season_tint().a * float(Styles.look_settings(id).get("season_tint", 0.0)))
@@ -349,6 +359,35 @@ func _apply_look() -> void:
 	_view.material = m
 	if _preview != null:
 		_preview.set_look(m, id)
+
+
+## High contrast (#610): a glowing screen in greys, dark behind; the colour
+## that counts now (FightMode.contrast_match()) white, the other signal
+## colours mid grey, white text light grey.
+func _contrast_material() -> ShaderMaterial:
+	var m := _style_material({"screen": "glow", "backdrop": "0b0b0b", "ink": "8a8a8a"})
+	_contrast_match = Color(0, 0, 0, 0)
+	_update_contrast(m)
+	return m
+
+
+var _contrast_match := Color(0, 0, 0, 0)
+
+
+func _update_contrast(m: ShaderMaterial) -> void:
+	var match_col: Color = mode.contrast_match() if mode != null else FightMode.GREEN
+	if match_col == _contrast_match:
+		return
+	_contrast_match = match_col
+	var inks := []
+	for c in SIGNALS:
+		if c == match_col:
+			inks.append(Color.WHITE)
+		elif c == FightMode.WHITE:
+			inks.append(Color("b4b4b4"))
+		else:
+			inks.append(Color("5c5c5c"))
+	m.set_shader_parameter("keep_to", PackedColorArray(inks))
 
 
 ## The signal colours, in the order a look's "signals" lists their inks.
@@ -440,6 +479,9 @@ func show_banner(text: String, kind := "") -> void:
 
 
 func play_sound(sound: String) -> void:
+	var access := get_node_or_null("/root/Access")
+	if access != null and not demo:
+		access.caption(sound)   # Sound cues on screen (#610)
 	if not _sounds.has(sound) or not Sound.sounds_on():
 		return
 	var player := _players[_next_player]
@@ -484,8 +526,10 @@ func _refresh_gap() -> void:
 
 
 ## How fast the fight runs (1.0 normal).
+## The box's speed: the fight box's own, times the player's Game speed
+## (#610, Settings › Accessibility).
 func speed() -> float:
-	return FightCatalog.speed()
+	return FightCatalog.speed() * (1.0 if demo else AccessSettings.game_speed)
 
 
 func _set_mode(new_mode: FightMode) -> void:
@@ -553,6 +597,8 @@ func _process(delta: float) -> void:
 			_overlay.queue_redraw()
 		return
 	_refresh_gap()
+	if AccessSettings.high_contrast and _view.material is ShaderMaterial:
+		_update_contrast(_view.material)   # the colour that counts can change (#610)
 	# Every frame, so the clock keeps learning the phone's normal frame.
 	var game_delta := _clock.step(delta) * speed()
 	_preview.visible = _intro_left > 0.0
@@ -930,7 +976,10 @@ func assisted() -> Dictionary:
 ## True while the mouse helper plays: a mouse in a two-finger game.
 func helper_on() -> bool:
 	var pad := _pad()
-	return pad != null and pad.uses_mouse() and mode != null and mode.max_fingers() >= 2 and mode.has_autoplay() and not PadPlay.no_helper(mode.id)
+	if pad == null or mode == null or mode.max_fingers() < 2 or not mode.has_autoplay() or PadPlay.no_helper(mode.id):
+		return false
+	# One-hand play on touch (#610): the same helper plays the second finger.
+	return pad.uses_mouse() or (AccessSettings.one_hand and pad.kind == "touch")
 
 
 ## One frame of the mouse helper: whenever the game needs two fingers at
@@ -969,12 +1018,12 @@ func _input(event: InputEvent) -> void:
 		return
 	if event is InputEventScreenTouch:
 		var at: Vector2 = (make_input_local(event) as InputEventScreenTouch).position
-		if event.device == InputEvent.DEVICE_ID_EMULATION:
+		if event.device == InputEvent.DEVICE_ID_EMULATION or AccessSettings.one_hand:
 			_mouse_at = _to_pad(at)
 		_press(event.index, at, event.pressed)
 	elif event is InputEventScreenDrag:
 		var to: Vector2 = (make_input_local(event) as InputEventScreenDrag).position
-		if event.device == InputEvent.DEVICE_ID_EMULATION:
+		if event.device == InputEvent.DEVICE_ID_EMULATION or AccessSettings.one_hand:
 			_mouse_at = _to_pad(to)
 		_drag(event.index, to)
 
@@ -1127,15 +1176,17 @@ func _draw_box() -> void:
 					_view.draw_texture(button, spot.round(), Color(1, 1, 1, 0.6))
 	var border := Color("6fa3c0")
 	var line := 1.0
+	# Reduce flashing and motion (#610): a steady border, no strobe.
+	var calm := AccessSettings.calm
 	if switching():
-		var pulse := 0.5 + 0.5 * sin(Time.get_ticks_msec() / 1000.0 * TAU * 3.0)
+		var pulse := 0.5 if calm else 0.5 + 0.5 * sin(Time.get_ticks_msec() / 1000.0 * TAU * 3.0)
 		border = Color("3d6680").lerp(Color("ef476f"), pulse)
-		line = 1.0 + roundf(pulse * 2.0)
+		line = 2.0 if calm else 1.0 + roundf(pulse * 2.0)
 		_view.draw_rect(rect, Color(1, 1, 1, 0.08 * pulse))
 	elif _flash_left > 0.0:
-		var blink := int(Time.get_ticks_msec() / 150) % 2 == 0
+		var blink := calm or int(Time.get_ticks_msec() / 150) % 2 == 0
 		border = Color("ffd166")
-		_view.draw_rect(rect, Color(1, 0.82, 0.4, 0.3 if blink else 0.1))
+		_view.draw_rect(rect, Color(1, 0.82, 0.4, 0.15 if calm else (0.3 if blink else 0.1)))
 	_view.draw_rect(rect.grow(-(line - 1.0) / 2.0), border, false, line)
 	if mode != null and _view.material != null:
 		_warm_up()

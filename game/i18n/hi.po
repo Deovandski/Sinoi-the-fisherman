@@ -921,6 +921,10 @@ msgstr "किसी भी बंदरगाह की टूना से ब
 msgid "Biggest: %.1f cm (%s)"
 msgstr "सबसे बड़ी: %.1f सेमी (%s)"
 
+#. data/access.json: captions (Sound cues on screen, the bite sound)
+msgid "Bite!"
+msgstr "मछली फँसी!"
+
 #. data/inns.json: names.SweetLake.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Black Mead Inn"
 msgstr "ब्लैक मीड इन"
@@ -1228,6 +1232,7 @@ msgstr "%.1f सेकंड में पकड़ी"
 msgid "Caught in %d s on average."
 msgstr "औसतन %d सेकंड में पकड़ी।"
 
+#. data/access.json: captions (Sound cues on screen, the catch sound)
 msgid "Caught!"
 msgstr "पकड़ ली!"
 
@@ -2086,6 +2091,9 @@ msgstr "सिनोई यहाँ जितने पर्ल की मछ�
 msgid "Every Port"
 msgstr "हर बंदरगाह"
 
+msgid "Every text a size up, from the next screen on."
+msgstr "हर लिखावट एक आकार बड़ी, अगली स्क्रीन से।"
+
 #. data/achievements.json: every_treasure.name
 msgid "Every Treasure"
 msgstr "हर ख़ज़ाना"
@@ -2145,6 +2153,10 @@ msgstr "फ़ॉलिंग रॉक टैवर्न"
 #. data/places.json: Waterfall.water
 msgid "Falls, river"
 msgstr "झरने, नदी"
+
+#. data/access.json: captions (Sound cues on screen, the fanfare sound)
+msgid "Fanfare"
+msgstr "धूमधाम"
 
 #. data/achievements.json: far_and_wide.name
 msgid "Far and Wide"
@@ -2526,6 +2538,10 @@ msgstr "गैलोकैम्प"
 msgid "Game over"
 msgstr "खेल ख़त्म"
 
+#, c-format
+msgid "Game speed: %s"
+msgstr "खेल की गति: %s"
+
 msgid "Games"
 msgstr "खेल"
 
@@ -2555,6 +2571,9 @@ msgstr "गैनीरामी खाड़ी"
 #. data/fish.json: hash_dugoshi.region
 msgid "Ganyrami Bay and Midwater"
 msgstr "गैनीरामी खाड़ी और मिडवॉटर"
+
+msgid "Generous timing"
+msgstr "उदार टाइमिंग"
 
 #. data/land_games.json: sneak_across.hint (how to play it)
 msgid "Get across without being caught, with the arrows under the box: up steps forward a row, left and right sidestep, down steps back. Don't wait too long: the danger closes in."
@@ -3115,6 +3134,9 @@ msgstr "हिफ़ूना का ज़हर इसके पानी म�
 msgid "high"
 msgstr "ज़्यादा"
 
+msgid "High contrast"
+msgstr "उच्च कंट्रास्ट"
+
 msgid "His Egua carries him for free."
 msgstr "उसकी एगुआ उसे मुफ़्त ले जाती है।"
 
@@ -3299,6 +3321,7 @@ msgstr "वह गोता लगा गई!"
 msgid "It drags drinking Eguas under at the fords, until you bow. It bows back, spills the water from its dish, and goes weak."
 msgstr "वह घाटों पर पानी पीते एगुआ को नीचे खींच लेता है, जब तक तुम झुको नहीं। वह भी झुकता है, सिर की थाली का पानी गिरता है, और वह कमज़ोर हो जाता है।"
 
+#. data/access.json: captions (Sound cues on screen, the escape sound)
 msgid "It got away"
 msgstr "वह भाग गई"
 
@@ -3535,6 +3558,9 @@ msgstr "पकड़ती है"
 msgid "Language"
 msgstr "भाषा"
 
+msgid "Larger text"
+msgstr "बड़ा टेक्स्ट"
+
 msgid "Late"
 msgstr "देर हो गई"
 
@@ -3564,6 +3590,9 @@ msgstr "छोड़ा गया: %s"
 #. data/fish.json: topiela.lore
 msgid "Left your catch on the bank overnight? Gone. A Topiela crawled out of the swamp on its fin-legs and sank back into the mud."
 msgstr "शिकार रात भर किनारे पर छोड़ा? ग़ायब। एक टोपिएला अपनी पंख-टाँगों पर दलदल से रेंगी और वापस कीचड़ में डूब गई।"
+
+msgid "Left-handed layout"
+msgstr "बाएँ हाथ वाला लेआउट"
 
 #. data/achievements.json: legend_keeper.name
 msgid "Legend Keeper"
@@ -3897,6 +3926,10 @@ msgstr "मिडवॉटर और अदरसाइड जलडमरूम
 msgid "Mini-games"
 msgstr "छोटे खेल"
 
+msgid "Mini-games in greys: the colour that counts shows white, the rest dark."
+msgstr "मिनी-गेम धूसर रंगों में: जो रंग मायने रखता है वह सफ़ेद, बाक़ी गहरा।"
+
+#. data/access.json: captions (Sound cues on screen, the miss sound)
 msgid "Miss"
 msgstr "चूक"
 
@@ -4168,6 +4201,9 @@ msgstr "यहाँ घुमाने की जगह नहीं"
 msgid "No Steen today. He grumbles, but it does nothing yet."
 msgstr "आज स्टीन नहीं। वह बड़बड़ाता है, पर अभी कोई असर नहीं।"
 
+msgid "No strobing borders or flashes, and the world map opens without zooming."
+msgstr "किनारे और चमक नहीं झपकते, और विश्व मानचित्र बिना ज़ूम के खुलता है।"
+
 msgid "No way there from here."
 msgstr "यहाँ से वहाँ कोई रास्ता नहीं।"
 
@@ -4381,6 +4417,9 @@ msgstr "चालू"
 msgid "On a calm night a huge, dark, bald head rises next to your boat and stares. If it grabs your hull and gets heavy, start bailing."
 msgstr "शांत रात में एक विशाल, काला, गंजा सिर तुम्हारी नाव के पास उभरता है और घूरता है। अगर वह पतवार पकड़कर भारी हो जाए, पानी उलीचो।"
 
+msgid "On a touch screen, the CPU plays the second finger in two-finger games."
+msgstr "टच स्क्रीन पर, दो उँगली वाले मिनी-गेम में दूसरी उँगली CPU चलाता है।"
+
 msgid "On deck."
 msgstr "डेक पर।"
 
@@ -4432,6 +4471,9 @@ msgstr "एक को ख़ून की गंध आए तो पूरे �
 #. data/inns.json: names.Hifuna.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "One Way Camp"
 msgstr "वन वे कैंप"
+
+msgid "One-hand play"
+msgstr "एक हाथ से खेलें"
 
 msgid "Only a heavy sapphire rod can hold a legend."
 msgstr "सिर्फ़ भारी सफ़ायर बंसी ही पौराणिक मछली को थाम सकती है।"
@@ -4490,6 +4532,7 @@ msgstr "आह!"
 msgid "Ouch! Spiny!"
 msgstr "आह! काँटे!"
 
+#. data/access.json: captions (Sound cues on screen, the energy_out sound)
 msgid "Out of energy"
 msgstr "ऊर्जा ख़त्म"
 
@@ -4903,6 +4946,9 @@ msgstr "रेड कॉर्नर होटल"
 #. data/styles.json: red.about (a look sold at a style shop)
 msgid "Red light on black, Tolerideme's red."
 msgstr "काले पर लाल रोशनी, टॉलरिडीम का लाल।"
+
+msgid "Reduce flashing and motion"
+msgstr "झपकना और हलचल कम करें"
 
 #. data/fight_modes.json: reef_slide.name
 msgid "Reef Slide"
@@ -5738,6 +5784,9 @@ msgstr "स्लाइड गाइड"
 msgid "Slide your finger around the disc the way the arrows go to reel. When the fish runs, the rim turns red: ease off or the line snaps. When it swims at you, crank fast!"
 msgstr "डोर लपेटने के लिए उँगली को तीरों की दिशा में डिस्क के चारों ओर फेरें। मछली भागे तो किनारा लाल हो जाता है: ढील दें वरना डोर टूट जाएगी। जब वह आपकी ओर तैरे, तेज़ी से घुमाएँ!"
 
+msgid "Sliders and side buttons in the mini-games move to the other side."
+msgstr "मिनी-गेम के स्लाइडर और बगल के बटन दूसरी तरफ़ चले जाते हैं।"
+
 #. data/fight_modes.json: slingshot_cast.name
 msgid "Slingshot Cast"
 msgstr "गुलेल फेंक"
@@ -5768,6 +5817,9 @@ msgstr "धीरे"
 msgid "Slower, and more trouble."
 msgstr "धीमा, और मुसीबत ज़्यादा।"
 
+msgid "Slows every mini-game down, for more time to react."
+msgstr "सभी मिनी-गेम धीमे कर देता है, ताकि प्रतिक्रिया का ज़्यादा समय मिले।"
+
 msgid "Small extras: better fish, more money, rarer fish. Sinoi can carry one of each."
 msgstr "छोटे फ़ायदे: बेहतर मछलियाँ, ज़्यादा पैसे, दुर्लभ मछलियाँ। सिनोई हर एक का एक रख सकता है।"
 
@@ -5792,6 +5844,7 @@ msgstr "अटक गया!"
 msgid "SNAP!"
 msgstr "चट!"
 
+#. data/access.json: captions (Sound cues on screen, the snap sound)
 msgid "Snap!"
 msgstr "चट!"
 
@@ -5854,6 +5907,9 @@ msgstr "कभी लहरें फूटकर सैकड़ों छो�
 msgid "Sorry! Reload to play again. The game will offer to report what happened."
 msgstr "माफ़ कीजिए! फिर से खेलने के लिए रीलोड करें। गेम आपको बताने का मौका देगा कि क्या हुआ।"
 
+msgid "Sound cues on screen"
+msgstr "आवाज़ें स्क्रीन पर"
+
 msgid "Sound effects"
 msgstr "साउंड इफ़ेक्ट"
 
@@ -5893,6 +5949,10 @@ msgstr "*थूकता है* …सु’स्त’दिन’"
 #. data/sinoi_lines.json: Sinoi mumbles (wait). It means: (spits) Take your time. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*spits* …tak’yer’tim’"
 msgstr "*थूकता है* …आराम’से’"
+
+#. data/access.json: captions (Sound cues on screen, the splash sound)
+msgid "Splash"
+msgstr "छपाक"
 
 msgid "Splash!"
 msgstr "छपाक!"
@@ -6879,6 +6939,10 @@ msgstr "ट्रॉफ़ी की दीवार"
 msgid "trouble"
 msgstr "मुसीबत"
 
+#. data/access.json: captions (Sound cues on screen, the scratch sound)
+msgid "Trouble!"
+msgstr "मुसीबत!"
+
 #. data/fish.json: trutawa.name
 msgid "Trutawa"
 msgstr "ट्रुटावा"
@@ -7228,6 +7292,9 @@ msgstr "व्हाइटलीफ़ होटल/टैवर्न"
 msgid "WHOA’—bi’un’!"
 msgstr "वाह’—बड़ी’वाली’!"
 
+msgid "Wider hit windows and targets in the rhythm and tap games."
+msgstr "ताल और टैप वाले खेलों में निशाने और लक्ष्य बड़े।"
+
 #. data/land_games.json: scare_them_off.hint (how to play it)
 msgid "Wild beasts creep out round the camp. Tap each one before it snaps up a bite of the backpack."
 msgstr "जंगली जानवर डेरे के चारों ओर से रेंगकर निकलते हैं। हर एक पर टैप करें, इससे पहले कि वह बस्ते को काट ले।"
@@ -7302,6 +7369,9 @@ msgstr "%d जीते, %d हारे"
 #, c-format
 msgid "Word from %s"
 msgstr "%s से ख़बर"
+
+msgid "Words at the bottom of the screen for sounds that matter: a bite, a snap, a miss."
+msgstr "ज़रूरी आवाज़ों के लिए स्क्रीन के नीचे शब्द: मछली फँसना, डोर टूटना, चूकना।"
 
 msgid "World"
 msgstr "दुनिया"

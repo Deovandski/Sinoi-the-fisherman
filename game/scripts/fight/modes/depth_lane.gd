@@ -83,7 +83,9 @@ func world_x(sx: float) -> float:
 
 ## The slider strip down the left side (issue #388).
 func slider() -> Rect2:
-	return Rect2(1.0, 1.0, side * SLIDER_W, side - 2.0)
+	# On the right for a left hand (#610).
+	var x := side - side * SLIDER_W - 1.0 if left_handed() else 1.0
+	return Rect2(x, 1.0, side * SLIDER_W, side - 2.0)
 
 
 ## Whether a finger counts: on the slider, or just off its edge.

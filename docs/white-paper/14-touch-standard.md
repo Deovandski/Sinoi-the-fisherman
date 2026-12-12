@@ -142,6 +142,18 @@ Deovandski (2026-12-12): "We need to do something similar to debug screen with t
 
 Report issue's details now say what plays the game (#608: "also add info on controller, inputs"): each connected controller (name, maker and product IDs), whether there's a touch screen, the last input (touch, mouse, pad, keys), the button style (and what Automatic found), swap sticks, aim assist, hold to play, and which actions are remapped (`BugReport.input_lines()`).
 
+### Accessibility (#610)
+
+Claude proposed the common needs and Deovandski picked (2026-12-12): High contrast (his idea: "the scale will shift to grayscale, and use the 'match color' as no color while everything else is black"), Game speed, Reduce flashing and motion, Generous timing, Sound cues on screen, One-hand play on touch, Left-handed layout and Larger text, beside Hold to play. Not picked: a red-green or blue-yellow safe palette, and shapes on the signal colours.
+- **High contrast:** the fight box in greys on dark; the colour that counts now (`contrast_match()`: green, the "on target" colour, by default; Scale Colours' lure colour) white; the other signal colours mid grey. Over any look, and a game with a look of its own (River Run's LCD) draws plainly.
+- **Game speed:** 100, 90, 80 or 70% for the fight box's clock, so every fish game and land game slows alike (Celeste's assist mode).
+- **Generous timing:** 30% wider for the windows `data/access.json` lists (Beat Notes, Tap Tempo, the Grill, Ice Jig's flick, Knot Tying's trace, Crab Thieves' reach, the casts' rings, Leap Hold's wave). Never a Ready game's.
+- **Reduce flashing and motion:** the box's switch border and the start flash hold steady, and the world map opens without zooming in.
+- **Sound cues on screen:** a word at the bottom for each sound that tells something: Bite!, Caught!, Snap!, It got away, Miss, Out of energy, Trouble!, Splash, Fanfare. Shown with the sound off too.
+- **One-hand play:** on a touch screen, the CPU plays the second finger in two-finger games, as it does for a mouse (not where `no_helper` keeps it out).
+- **Left-handed layout:** Depth Lane's slider, Wave Ride's boxes and Ice Jig's track move to the other side.
+- **Larger text:** every text a size up (7 to 8, 8 to 10, 10 to 12) as it comes onto the screen, a FitLabel's full size too, so it still shrinks to fit; the market's deal row now wraps. `text_fit.tscn -- large` checks it.
+
 ### What a stick costs each game (the measurement)
 
 `tests/pad_stress.gd` plays every game at difficulty 5, three tries each: the CPU player at skill 10 and 5, next to `PadBot`, a player who knows the best move (the autoplay) but has to reach it with a stick cursor and touch down only once it's there. The results (Research by Deovandski and Claude; 2026-12-11):

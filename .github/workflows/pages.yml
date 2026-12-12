@@ -82,6 +82,7 @@ jobs:
           ~/godot/godot --headless --path game -s res://tests/test_forway_debt.gd
           ~/godot/godot --headless --path game -s res://tests/test_shiny.gd
           ~/godot/godot --headless --path game -s res://tests/test_bug_report.gd
+          ~/godot/godot --headless --path game -s res://tests/test_access.gd
           ~/godot/godot --headless --path game -s res://tests/test_junk.gd
           ~/godot/godot --headless --path game -s res://tests/test_crafting.gd
           ~/godot/godot --headless --path game -s res://tests/test_styles.gd

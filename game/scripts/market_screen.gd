@@ -195,8 +195,8 @@ func _ready() -> void:
 	_info.custom_minimum_size = Vector2(0, 11)
 	trade.add_child(_info)
 
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 3)
+	# A row that wraps (#610: with Larger text the deal didn't fit beside All fish).
+	var row := UiParts.flow_row()
 	row.custom_minimum_size = Vector2(0, 22)
 	trade.add_child(row)
 	_all = Button.new()

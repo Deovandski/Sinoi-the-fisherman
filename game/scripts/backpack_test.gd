@@ -66,15 +66,17 @@ func _ready() -> void:
 	_load()
 
 
-func _bottom_row(y: float) -> HBoxContainer:
-	var row := HBoxContainer.new()
+func _bottom_row(y: float) -> HFlowContainer:
+	# Wraps (#610: with Larger text a long name ran off the screen).
+	var row := HFlowContainer.new()
 	row.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
 	row.offset_top = y
 	row.offset_bottom = y + 16
 	row.offset_left = 2
 	row.offset_right = -2
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("separation", 4)
+	row.alignment = FlowContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("h_separation", 4)
+	row.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	add_child(row)
 	return row
 

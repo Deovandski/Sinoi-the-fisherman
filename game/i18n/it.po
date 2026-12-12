@@ -921,6 +921,10 @@ msgstr "Più grosso, più chiazzato e molto più arrabbiato di qualsiasi tonno d
 msgid "Biggest: %.1f cm (%s)"
 msgstr "Il più grande: %.1f cm (%s)"
 
+#. data/access.json: captions (Sound cues on screen, the bite sound)
+msgid "Bite!"
+msgstr "Abboccato!"
+
 #. data/inns.json: names.SweetLake.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Black Mead Inn"
 msgstr "Black Mead Inn"
@@ -1228,6 +1232,7 @@ msgstr "Preso in %.1f s"
 msgid "Caught in %d s on average."
 msgstr "Preso in %d s in media."
 
+#. data/access.json: captions (Sound cues on screen, the catch sound)
 msgid "Caught!"
 msgstr "Preso!"
 
@@ -2086,6 +2091,9 @@ msgstr "Ogni Pearl di pesce che Sinoi vende qui lo fa diventare più amico dei m
 msgid "Every Port"
 msgstr "Ogni porto"
 
+msgid "Every text a size up, from the next screen on."
+msgstr "Tutto il testo una misura più grande, dalla prossima schermata."
+
 #. data/achievements.json: every_treasure.name
 msgid "Every Treasure"
 msgstr "Ogni tesoro"
@@ -2145,6 +2153,10 @@ msgstr "Falling Rock Tavern"
 #. data/places.json: Waterfall.water
 msgid "Falls, river"
 msgstr "Cascate, fiume"
+
+#. data/access.json: captions (Sound cues on screen, the fanfare sound)
+msgid "Fanfare"
+msgstr "Fanfara"
 
 #. data/achievements.json: far_and_wide.name
 msgid "Far and Wide"
@@ -2526,6 +2538,10 @@ msgstr "Galokamp"
 msgid "Game over"
 msgstr "Partita finita"
 
+#, c-format
+msgid "Game speed: %s"
+msgstr "Velocità di gioco: %s"
+
 msgid "Games"
 msgstr "Giochi"
 
@@ -2555,6 +2571,9 @@ msgstr "Ganyrami Bay"
 #. data/fish.json: hash_dugoshi.region
 msgid "Ganyrami Bay and Midwater"
 msgstr "Ganyrami Bay e Midwater"
+
+msgid "Generous timing"
+msgstr "Tempi generosi"
 
 #. data/land_games.json: sneak_across.hint (how to play it)
 msgid "Get across without being caught, with the arrows under the box: up steps forward a row, left and right sidestep, down steps back. Don't wait too long: the danger closes in."
@@ -3115,6 +3134,9 @@ msgstr "Il veleno di Hifuna è filtrato nella sua acqua: più grosso, storto e c
 msgid "high"
 msgstr "alto"
 
+msgid "High contrast"
+msgstr "Alto contrasto"
+
 msgid "His Egua carries him for free."
 msgstr "La sua Egua lo porta gratis."
 
@@ -3299,6 +3321,7 @@ msgstr "Si è immerso!"
 msgid "It drags drinking Eguas under at the fords, until you bow. It bows back, spills the water from its dish, and goes weak."
 msgstr "Trascina sott'acqua le Eguas che bevono ai guadi, finché non ti inchini. Si inchina anche lei, versa l'acqua dal piatto e si indebolisce."
 
+#. data/access.json: captions (Sound cues on screen, the escape sound)
 msgid "It got away"
 msgstr "È scappato"
 
@@ -3535,6 +3558,9 @@ msgstr "Prende fino a"
 msgid "Language"
 msgstr "Lingua"
 
+msgid "Larger text"
+msgstr "Testo più grande"
+
 msgid "Late"
 msgstr "In ritardo"
 
@@ -3564,6 +3590,9 @@ msgstr "Lasciato qui: %s"
 #. data/fish.json: topiela.lore
 msgid "Left your catch on the bank overnight? Gone. A Topiela crawled out of the swamp on its fin-legs and sank back into the mud."
 msgstr "Hai lasciato il pescato sulla riva per la notte? Sparito. Un Topiela è uscito dalla palude sulle zampe-pinne ed è tornato nel fango."
+
+msgid "Left-handed layout"
+msgstr "Layout per mancini"
 
 #. data/achievements.json: legend_keeper.name
 msgid "Legend Keeper"
@@ -3897,6 +3926,10 @@ msgstr "Midwater e Otherside Strait"
 msgid "Mini-games"
 msgstr "Minigiochi"
 
+msgid "Mini-games in greys: the colour that counts shows white, the rest dark."
+msgstr "Minigiochi in grigi: il colore che conta appare bianco, il resto scuro."
+
+#. data/access.json: captions (Sound cues on screen, the miss sound)
 msgid "Miss"
 msgstr "Mancato"
 
@@ -4168,6 +4201,9 @@ msgstr "Qui non c'è spazio per girarlo"
 msgid "No Steen today. He grumbles, but it does nothing yet."
 msgstr "Niente Steen oggi. Brontola, ma per ora non succede nulla."
 
+msgid "No strobing borders or flashes, and the world map opens without zooming."
+msgstr "Niente bordi lampeggianti né lampi, e la mappa del mondo si apre senza zoom."
+
 msgid "No way there from here."
 msgstr "Da qui non c'è strada per arrivarci."
 
@@ -4381,6 +4417,9 @@ msgstr "Acceso"
 msgid "On a calm night a huge, dark, bald head rises next to your boat and stares. If it grabs your hull and gets heavy, start bailing."
 msgstr "In una notte calma una testa calva, enorme e scura emerge accanto alla barca e ti fissa. Se afferra lo scafo e si fa pesante, comincia a sgottare."
 
+msgid "On a touch screen, the CPU plays the second finger in two-finger games."
+msgstr "Su un touch screen, la CPU gioca il secondo dito nei minigiochi a due dita."
+
 msgid "On deck."
 msgstr "In coperta."
 
@@ -4432,6 +4471,9 @@ msgstr "Uno sente l'odore del sangue e tutto il branco lo sa. Nelle paludi di Cr
 #. data/inns.json: names.Hifuna.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "One Way Camp"
 msgstr "One Way Camp"
+
+msgid "One-hand play"
+msgstr "Gioco a una mano"
 
 msgid "Only a heavy sapphire rod can hold a legend."
 msgstr "Solo una canna pesante Sapphire regge un pesce leggendario."
@@ -4490,6 +4532,7 @@ msgstr "Ahi!"
 msgid "Ouch! Spiny!"
 msgstr "Ahi! Punge!"
 
+#. data/access.json: captions (Sound cues on screen, the energy_out sound)
 msgid "Out of energy"
 msgstr "Senza energia"
 
@@ -4903,6 +4946,9 @@ msgstr "Red Corner Hotel"
 #. data/styles.json: red.about (a look sold at a style shop)
 msgid "Red light on black, Tolerideme's red."
 msgstr "Luce rossa sul nero, il rosso di Tolerideme."
+
+msgid "Reduce flashing and motion"
+msgstr "Riduci lampeggi e movimento"
 
 #. data/fight_modes.json: reef_slide.name
 msgid "Reef Slide"
@@ -5738,6 +5784,9 @@ msgstr "Guida scorrevole"
 msgid "Slide your finger around the disc the way the arrows go to reel. When the fish runs, the rim turns red: ease off or the line snaps. When it swims at you, crank fast!"
 msgstr "Fai scorrere il dito intorno al disco nel verso delle frecce per recuperare. Quando il pesce scappa, il bordo diventa rosso: allenta o la lenza si spezza. Quando nuota verso di te, gira veloce!"
 
+msgid "Sliders and side buttons in the mini-games move to the other side."
+msgstr "I cursori e i pulsanti laterali dei minigiochi passano dall'altro lato."
+
 #. data/fight_modes.json: slingshot_cast.name
 msgid "Slingshot Cast"
 msgstr "Lancio a fionda"
@@ -5768,6 +5817,9 @@ msgstr "Piano"
 msgid "Slower, and more trouble."
 msgstr "Più lento, e più guai."
 
+msgid "Slows every mini-game down, for more time to react."
+msgstr "Rallenta tutti i minigiochi, per avere più tempo per reagire."
+
 msgid "Small extras: better fish, more money, rarer fish. Sinoi can carry one of each."
 msgstr "Piccoli extra: pesci migliori, più soldi, pesci più rari. Sinoi può portarne uno per tipo."
 
@@ -5792,6 +5844,7 @@ msgstr "Incagliato!"
 msgid "SNAP!"
 msgstr "CRAC!"
 
+#. data/access.json: captions (Sound cues on screen, the snap sound)
 msgid "Snap!"
 msgstr "Crac!"
 
@@ -5854,6 +5907,9 @@ msgstr "A volte le onde esplodono in centinaia di pesciolini blu che ronzano sul
 msgid "Sorry! Reload to play again. The game will offer to report what happened."
 msgstr "Scusa! Ricarica per giocare di nuovo. Il gioco ti proporrà di segnalare cosa è successo."
 
+msgid "Sound cues on screen"
+msgstr "Suoni sullo schermo"
+
 msgid "Sound effects"
 msgstr "Effetti sonori"
 
@@ -5893,6 +5949,10 @@ msgstr "*sputa* …gior’na’ta’len’ta’per’lo’ro’"
 #. data/sinoi_lines.json: Sinoi mumbles (wait). It means: (spits) Take your time. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*spits* …tak’yer’tim’"
 msgstr "*sputa* …fa’con’cal’ma’"
+
+#. data/access.json: captions (Sound cues on screen, the splash sound)
+msgid "Splash"
+msgstr "Spruzzo"
 
 msgid "Splash!"
 msgstr "Splash!"
@@ -6879,6 +6939,10 @@ msgstr "Parete dei trofei"
 msgid "trouble"
 msgstr "guaio"
 
+#. data/access.json: captions (Sound cues on screen, the scratch sound)
+msgid "Trouble!"
+msgstr "Guai!"
+
 #. data/fish.json: trutawa.name
 msgid "Trutawa"
 msgstr "Trutawa"
@@ -7228,6 +7292,9 @@ msgstr "WhiteLeaf Hotel/Tavern"
 msgid "WHOA’—bi’un’!"
 msgstr "UAU’—un’bel’lo’gros’so’!"
 
+msgid "Wider hit windows and targets in the rhythm and tap games."
+msgstr "Finestre di colpo e bersagli più ampi nei giochi di ritmo e di tocco."
+
 #. data/land_games.json: scare_them_off.hint (how to play it)
 msgid "Wild beasts creep out round the camp. Tap each one before it snaps up a bite of the backpack."
 msgstr "Bestie selvatiche strisciano fuori intorno all'accampamento. Tocca ognuna prima che dia un morso allo zaino."
@@ -7302,6 +7369,9 @@ msgstr "%d vinti, %d persi"
 #, c-format
 msgid "Word from %s"
 msgstr "Notizie da %s"
+
+msgid "Words at the bottom of the screen for sounds that matter: a bite, a snap, a miss."
+msgstr "Parole in fondo allo schermo per i suoni che contano: un'abboccata, una lenza spezzata, un errore."
 
 msgid "World"
 msgstr "Mondo"

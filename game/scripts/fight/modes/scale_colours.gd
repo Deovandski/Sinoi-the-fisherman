@@ -156,6 +156,12 @@ func autoplay(_delta: float) -> Dictionary:
 	return {}
 
 
+## High contrast (#610): the lure's colour is the one that counts: the parts
+## of the rings it can pass show white, the rest dark.
+func contrast_match() -> Color:
+	return COLOURS[colour]
+
+
 ## A controller's A and a mouse's click kick from the lure (#600).
 func fixed_spot() -> Vector2:
 	return Vector2(lure_x(), y - cam)

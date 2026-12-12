@@ -184,6 +184,9 @@ def collect() -> dict:
         add(po_escape(tagline), None, "#. data/credits.json: tagline (the text the main menu's Share sends)")
     for line in data("credits.json").get("attribution", []):
         add(po_escape(line), None, "#. data/credits.json: attribution (the home screen's footer, one line each; the series title and the names stay in English)")
+    # Sound cues on screen (#610): the words for each sound.
+    for sound, words in data("access.json").get("captions", {}).items():
+        add(po_escape(words), None, "#. data/access.json: captions (Sound cues on screen, the %s sound)" % sound)
     ps = data("credits.json").get("attribution_ps")
     if ps:
         add(po_escape(ps), None, "#. data/credits.json: attribution_ps (Claude's reply under the footer's joke, smaller)")

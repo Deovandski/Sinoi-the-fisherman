@@ -296,4 +296,5 @@ func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
 
 ## The vinyl track down the right side.
 func track() -> Rect2:
-	return Rect2(side - 22.0, side * 0.18, 18.0, side * 0.78)
+	# On the left for a left hand (#610).
+	return Rect2(4.0 if left_handed() else side - 22.0, side * 0.18, 18.0, side * 0.78)
