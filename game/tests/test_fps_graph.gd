@@ -17,6 +17,7 @@ func _initialize() -> void:
 	_numbers()
 	_setting()
 	await _everywhere()
+	_split()
 	_graph.set_on(was)
 	if _failures == 0:
 		print("All FPS graph tests passed.")
@@ -62,13 +63,30 @@ func _everywhere() -> void:
 	stage.size = Vector2(180, 274)
 	root.add_child(stage)
 	stage.play(FightCatalog.create("tap_tempo", stage.pad_side(), {"seed": 1}, 0.5))
-	_graph._process(1.0 / 60.0)
-	_check(_graph.hitches() == 0 and _graph._frames.size() == 1, "a fight starts its own count")
+	_graph._process(0.2)   # its loading frame: left out (#585)
+	_check(_graph.hitches() == 0 and _graph._frames.is_empty(), "a fight starts its own count, without its loading frame")
+	for i in _graph.SETTLE:
+		_graph._process(1.0 / 60.0)
+	_check(_graph._frames.size() == 1, "then its frames count")
 	_graph.set_on(false)
 	_graph._process(1.0 / 60.0)
 	_check(not _graph._graph.visible, "off: no graph, even in a fight")
 	stage.queue_free()
 	await process_frame
+
+
+## Each bar says where its time went (issue #585): the game's scripts, the
+## drawing, and the rest; a screen's own loading frames aren't counted.
+func _split() -> void:
+	_graph.reset()
+	_graph.record(120.0, 3.0, 5.0)
+	_check(_graph._games[-1] == 3.0 and _graph._draws[-1] == 5.0, "split: a frame keeps its game and drawing parts")
+	_graph.record(10.0, 30.0, 30.0)
+	_check(_graph._games[-1] <= 10.0 and _graph._games[-1] + _graph._draws[-1] <= 10.0, "split: the parts never add up to more than the frame")
+	_check(_graph.SETTLE >= 1, "split: a new screen's loading frame is left out")
+	var lift = load("res://scripts/autoload/touch_scroll.gd")
+	_check(lift.shows_hover(Button.new()) and not lift.shows_hover(Control.new()), "a tap on the scenery sends no extra hover event (#585)")
+	_graph.reset()
 
 
 func _check(condition: bool, label: String) -> void:

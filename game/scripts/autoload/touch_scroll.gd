@@ -36,11 +36,24 @@ func _input(event: InputEvent) -> void:
 
 
 ## Moves the resting mouse off the screen: nothing stays hovered after a tap.
+## Only when something under the finger shows a hover (a button, a tooltip):
+## a tap on the scenery (Sinoi in his boat) sends no extra event (#585).
 func lift() -> void:
+	if not shows_hover(get_viewport().gui_get_hovered_control()):
+		return
 	var away := InputEventMouseMotion.new()
 	away.position = NOWHERE
 	away.global_position = NOWHERE
 	Input.parse_input_event(away)
+
+
+## Would `c`, hovered, show something: a button's hover look or a tooltip?
+static func shows_hover(c: Control) -> bool:
+	while c != null:
+		if c is BaseButton or c.tooltip_text != "":
+			return true
+		c = c.get_parent() as Control
+	return false
 
 
 func _on_node_added(node: Node) -> void:
