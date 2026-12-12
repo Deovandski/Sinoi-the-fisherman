@@ -11,6 +11,8 @@ extends Control
 ## night. Danger sense lets him slip past an encounter or two, and he can turn
 ## back the way he came. The trip is kept in play.journey, so closing the
 ## game mid-way picks it up again from the Play map.
+## Now and then Sinoi mumbles a line in a bubble over his marker (issue #626,
+## RoadLines): setting off, at a circle, after a night.
 ##
 ##   JourneyScreen.begin(self, trip)    # after Travel.go() has paid for it
 
@@ -37,6 +39,10 @@ var _at := 0                  # the stop he's at: 0 the start, 1..N the circles,
 var _t := 0.0                 # how far to the next stop, 0..1
 var _busy := false            # a card, a fight or a night is showing
 var _rng := RandomNumberGenerator.new()
+var _line_rng := RandomNumberGenerator.new()   # his mumbles (#626), apart from the road's seeded rolls
+var _line := ""
+var _line_left := 0.0
+var _bubble: Control
 
 
 ## Starts the journey: Travel.go() has paid and moved him; this records the
@@ -139,6 +145,15 @@ func _ready() -> void:
 	_build_route()
 	_place_traveller()
 	_refresh()
+	# His mumbles, over his marker (#626).
+	_bubble = Control.new()
+	_bubble.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_bubble.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_bubble.draw.connect(_draw_bubble)
+	add_child(_bubble)
+	_line_rng.randomize()
+	if _at == 0:
+		mumble("start")
 
 
 ## Back can't skip the road: it says how to turn round instead (issue #108).
@@ -262,6 +277,9 @@ func _refresh() -> void:
 
 
 func _process(delta: float) -> void:
+	if _line_left > 0.0:
+		_line_left -= delta
+		_bubble.queue_redraw()
 	if _busy or _trip.is_empty():
 		return
 	_t += delta / (FAST_TIME if _hurry.button_pressed else STEP_TIME)
@@ -292,6 +310,8 @@ func _reach_stop() -> void:
 		return
 	if str(roll.get("kind", "")) == "omen":
 		_say(tr(str(RoadEvents.omen(str(roll.id)).get("text", ""))), Color("9fc3d6"))
+	elif _line_rng.randf() < RoadLines.chance("circle"):
+		mumble("circle")
 	_after_circle(i)
 
 
@@ -550,6 +570,8 @@ func _sleep(option: Dictionary, i: int, extra: int, slow := 0, meal := 0) -> voi
 	_refresh()
 	_say(_night_words(id), Color("ffd166"), true)
 	Sound.play("sleep")
+	if outcome != "threat" and outcome != "lost" and _line_rng.randf() < RoadLines.chance("night"):
+		mumble("night")
 	if outcome == "threat" or outcome == "lost":
 		_save.play.journey = {}
 		SaveManager.save_local()
@@ -561,6 +583,40 @@ func _sleep(option: Dictionary, i: int, extra: int, slow := 0, meal := 0) -> voi
 		_merchants_offer()
 		return
 	_busy = false
+
+
+## Sinoi says a line over his marker (#626): `when` is "start", "circle"
+## or "night" (RoadLines.moments).
+func mumble(when := "circle") -> void:
+	var line := RoadLines.pick(_save, _trip, _way(), on_water(), _line_rng, when)
+	if line == "":
+		return
+	_line = tr(line)
+	_line_left = RoadLines.show_time()
+	_bubble.queue_redraw()
+
+
+## The line's bubble, over his marker, its tail pointing down at him; kept
+## inside the map.
+func _draw_bubble() -> void:
+	if _line_left <= 0.0 or _line == "" or _map.traveller.x < 0.0:
+		return
+	var at := _map.position + _map.offset + _map.traveller * _map.map_size() * _map.zoom
+	var font := ThemeDB.fallback_font
+	var fs := AccessSettings.text_size(7)
+	var w := minf(font.get_string_size(_line, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 8.0, size.x - 8.0)
+	var h := fs + 6.0
+	var box := Rect2(Vector2(at.x - w / 2.0, at.y - 12.0 - h), Vector2(w, h))
+	box.position.x = clampf(box.position.x, 4.0, maxf(4.0, size.x - w - 4.0))
+	box.position.y = maxf(box.position.y, _map.position.y + 2.0)
+	var fade := clampf(_line_left / 0.3, 0.0, 1.0)
+	var ink := Color(Color("262b44"), fade)
+	var paper := Color(Color("f4f4f4"), fade)
+	_bubble.draw_rect(box.grow(1.0), ink)
+	_bubble.draw_rect(box, paper)
+	var tail_x := clampf(at.x, box.position.x + 3.0, box.end.x - 3.0)
+	_bubble.draw_colored_polygon(PackedVector2Array([Vector2(tail_x - 3.0, box.end.y), Vector2(tail_x + 3.0, box.end.y), Vector2(at.x, at.y - 6.0)]), paper)
+	_bubble.draw_string(font, (box.position + Vector2(4.0, h / 2.0 + fs / 2.0 - 1.0)).round(), _line, HORIZONTAL_ALIGNMENT_LEFT, w - 8.0, fs, ink)
 
 
 ## Whether the boat is on the water now: the leg to the next circle (or

@@ -815,6 +815,10 @@ msgstr "バックパック：タブ %d / %d、%d/%d マス"
 msgid "Backpacks"
 msgstr "バックパック"
 
+#. data/road_lines.json: Sinoi mumbles on the road (to_sanbi). It means: Back to Sanbi. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Back’ta’Sanb’"
+msgstr ""
+
 #. data/waters.json: S9.name
 msgid "Badwater"
 msgstr "バッドウォーター"
@@ -836,6 +840,10 @@ msgstr "バッグ %d/%d"
 msgid "Bagnazu"
 msgstr "バグナズ"
 
+#. data/road_lines.json: Sinoi mumbles on the road (catch). It means: The bag's full of fish. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Bag’s’fulla’fis’"
+msgstr ""
+
 #. data/places.json: Bahyum.name
 msgid "Bahyum"
 msgstr "バヒュム"
@@ -844,6 +852,10 @@ msgstr "バヒュム"
 msgid "Bait on the hook: %d bite left."
 msgid_plural "Bait on the hook: %d bites left."
 msgstr[0] "針にエサ：あと %d 回のアタリ。"
+
+#. data/road_lines.json: Sinoi mumbles on the road (rich). It means: The balls are jingling. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ball’s’jinglin’"
+msgstr ""
 
 #. data/road_events.json: aldemeri_bandits.text (an event on the road; kid friendly, plain words)
 msgid "Bandits climb out of the Aldemeri ruins. They want Sinoi's tackle."
@@ -915,6 +927,10 @@ msgstr "どの港のマグロより大きく、まだらで、はるかに怒り
 #, c-format
 msgid "Biggest: %.1f cm (%s)"
 msgstr "最大：%.1f cm（%s）"
+
+#. data/road_lines.json: Sinoi mumbles on the road (to_forway). It means: Big city, big prices. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Big’ci’y’, big’pri’es’"
+msgstr ""
 
 #. data/access.json: captions (Sound cues on screen, the bite sound)
 msgid "Bite!"
@@ -1036,6 +1052,10 @@ msgstr "ど真ん中！"
 
 msgid "Bump!"
 msgstr "ぶつかった！"
+
+#. data/road_lines.json: Sinoi mumbles on the road (wagon). It means: Bumpy… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Bum’py’…"
+msgstr ""
 
 msgid "Bunk"
 msgstr "寝台"
@@ -1239,6 +1259,10 @@ msgstr "釣った数：%d   最高：%s"
 msgid "Ca’ch’it’ ’n’we’see’"
 msgstr "釣’って’み’りゃ’わ’か’る’"
 
+#. data/road_lines.json: Sinoi mumbles on the road (tired). It means: Can't keep my eyes open. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ca’keep’ma’ey’s’open’"
+msgstr ""
+
 msgid "Centre and edge at once!"
 msgstr "中心と縁を同時に！"
 
@@ -1259,6 +1283,10 @@ msgstr "*かみかみ* …ん’"
 #. data/sinoi_lines.json: Sinoi mumbles (steen_out). It means: (chews) ...nothing to chew. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*chew* …nothin’t’chew’"
 msgstr "*かみかみ* …噛’む’もん’ね’ぇ’"
+
+#. data/road_lines.json: Sinoi mumbles on the road (start). It means: (chews his stick) The road's long. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "*chew* …roa’s’long’"
+msgstr ""
 
 #. data/eguas.json: child.name (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Child Egua"
@@ -1370,8 +1398,16 @@ msgstr "コーラルスパイラル"
 msgid "*cough* …ca’in’"
 msgstr "*せき* …な’げ’る’"
 
+#. data/road_lines.json: Sinoi mumbles on the road (walk). It means: (coughs) Dust. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "*cough* …dus’"
+msgstr ""
+
 msgid "Couldn't open that file. Try copying the save text and using Paste save."
 msgstr "そのファイルを開けませんでした。セーブのテキストをコピーして「セーブを貼り付け」を使ってください。"
+
+#. data/road_lines.json: Sinoi mumbles on the road (boat). It means: Could fish from here… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Coul’fis’fro’ere’…"
+msgstr ""
 
 msgid "CPU skill"
 msgstr "CPU の腕前"
@@ -1742,6 +1778,10 @@ msgstr "スティーンなしの日々：ファイトが難しくなる。"
 msgid "Daytime"
 msgstr "昼"
 
+#. data/road_lines.json: Sinoi mumbles on the road (to_forway). It means: The bank… ugh. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Da’ban’k’…ugh’"
+msgstr ""
+
 msgid "Deal"
 msgstr "取引"
 
@@ -1770,6 +1810,10 @@ msgstr "ディープドロップ"
 #. data/fish.json: ptaina.region
 msgid "Deep ocean, near the deltas"
 msgstr "深い海、三角州の近く"
+
+#. data/road_lines.json: Sinoi mumbles on the road (boat). It means: Deep water… big fish down there. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Dee’wa’er’…bi’fis’dow’dere’"
+msgstr ""
 
 #. data/fish.json: karkoi.region
 #. data/fish.json: hash_karkoi.region
@@ -1868,6 +1912,14 @@ msgstr "完成！"
 msgid "Done: %d fights in %d s."
 msgstr "完了：%d 回の勝負、%d 秒。"
 
+#. data/road_lines.json: Sinoi mumbles on the road (ride). It means: Don't bite me… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Don’bi’me’…"
+msgstr ""
+
+#. data/road_lines.json: Sinoi mumbles on the road (debt). It means: I don't like owing. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Don’lik’owin’"
+msgstr ""
+
 #. data/fish.json: nutaranha.lore
 msgid "Down in the Deep, where there's no light, something spins sticky webs and waits. Haul one up and the whole boat gets slimed."
 msgstr "光の届かない深海で、何かが粘る網を張って待っている。1匹引き上げれば、船中がぬるぬるだ。"
@@ -1913,6 +1965,10 @@ msgstr "流木"
 #. data/roundies.json: cocona_shell.about
 msgid "Drinks in the cities come in these; when you're done, you let it float away downstream."
 msgstr "街の飲み物はこれに入って出てくる。飲み終わったら、下流へ流してしまう。"
+
+#. data/road_lines.json: Sinoi mumbles on the road (wagon). It means: Driver, slow down! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Driv’r’, SLOW’DOWN’!"
+msgstr ""
 
 msgid "Drop"
 msgstr "置く"
@@ -1986,6 +2042,10 @@ msgstr "イーストリーチ"
 msgid "Easy"
 msgstr "やさしい"
 
+#. data/road_lines.json: Sinoi mumbles on the road (ride). It means: Easy, girl… easy. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Eas’, gir’…eas’"
+msgstr ""
+
 msgid "Eat the food"
 msgstr "エサを食べよう"
 
@@ -2011,6 +2071,10 @@ msgstr "エンプティ・グラス・ホテル"
 #. data/junk.json: junk_empty_nari_gel_vial.name (junk or treasure from the World Lore)
 msgid "Empty Nari Gel Vial"
 msgstr "空のナリジェルの小瓶"
+
+#. data/road_lines.json: Sinoi mumbles on the road (broke). It means: Empty pockets, empty belly. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Emp’y’pock’ts’, emp’y’bell’"
+msgstr ""
 
 #. data/places.json: Forway.fishing name (a place in the World Lore: write it as the glossary does)
 #. data/spots.json: end_lake.name
@@ -2270,6 +2334,10 @@ msgstr "一緒に釣る"
 msgid "Fishing: %s"
 msgstr "釣り：%s"
 
+#. data/road_lines.json: Sinoi mumbles on the road (start). It means: The fish aren't going to walk to me. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Fis’ain’gon’walk’ta’me’"
+msgstr ""
+
 #. data/sinoi_lines.json: Sinoi mumbles (wait). It means: The fish are sleeping too. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Fis’ar’slee’pin’too’"
 msgstr "さ’か’な’も’ね’て’ら’"
@@ -2397,6 +2465,10 @@ msgstr "フォーウェイの通知：%d 日以内に少しでも返し、借金
 #. data/junk.json: junk_soggy_forway_and_you.lore (a line about it)
 msgid "Forway's weekly journal, too soggy to read."
 msgstr "フォーウェイの週刊誌。びしょぬれで読めない。"
+
+#. data/road_lines.json: Sinoi mumbles on the road (to_forway). It means: Forway… too many guards. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Forw’…too’many’guar’s’"
+msgstr ""
 
 #. data/inns.json: names.Sundeath.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Fost Eye Inn"
@@ -2664,9 +2736,17 @@ msgstr "グッド・ムード・イン"
 msgid "Goo’day’fer’em’"
 msgstr "い’い’日’だ’な’"
 
+#. data/road_lines.json: Sinoi mumbles on the road (ride). It means: Good Egua. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Goo’Egua’"
+msgstr ""
+
 #. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Good fish. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Goo’fis’"
 msgstr "い’い’さ’か’な’"
+
+#. data/road_lines.json: Sinoi mumbles on the road (catch). It means: Good haul this time. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Goo’haul’ dis’ tim’"
+msgstr ""
 
 #, c-format
 msgid "Got %s."
@@ -3184,6 +3264,10 @@ msgstr "家"
 msgid "Home in %s"
 msgstr "%s の自宅"
 
+#. data/road_lines.json: Sinoi mumbles on the road (to_sanbi). It means: Home… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Hom’…"
+msgstr ""
+
 msgid "Hooked!"
 msgstr "かかった！"
 
@@ -3622,6 +3706,10 @@ msgstr "レベル %d"
 msgid "Level %d: a skill point to spend"
 msgstr "レベル %d：使えるスキルポイントがある"
 
+#. data/road_lines.json: Sinoi mumbles on the road (start). It means: Let's move. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Le’s’mov’"
+msgstr ""
+
 #. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Let's see what bites. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Le’s’se’wha’bi’es’"
 msgstr "な’に’が’か’か’る’か’な’"
@@ -3820,6 +3908,10 @@ msgstr "市場が %d%% 多く払い、ローン金利が %d%% 下がる（1ポ�
 msgid "Markets sell them."
 msgstr "市場で売っている。"
 
+#. data/road_lines.json: Sinoi mumbles on the road (catch). It means: The market will pay for these. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Marke’ll’pay’fo’dees’"
+msgstr ""
+
 #. data/achievements.json: master_fisher.name
 msgid "Master Fisher"
 msgstr "名人漁師"
@@ -3831,6 +3923,18 @@ msgstr "う’で’が’…"
 #. data/sinoi_lines.json: Sinoi mumbles (wait). It means: My back aches. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ma’back’ache’"
 msgstr "こ’し’が’い’て’ぇ’"
+
+#. data/road_lines.json: Sinoi mumbles on the road (ride). It means: My back… slower. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ma’back’…slow’er’"
+msgstr ""
+
+#. data/road_lines.json: Sinoi mumbles on the road (walk). It means: My feet… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ma’fee’…"
+msgstr ""
+
+#. data/road_lines.json: Sinoi mumbles on the road (steen). It means: My hands are shaking. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ma’han’s’shak’n’"
+msgstr ""
 
 #. data/fish.json: medgarupa.name
 msgid "Medgarupa"
@@ -3900,6 +4004,10 @@ msgstr "ミッドウォーターとイーストリーチ"
 #. data/fish.json: hash_ormorea.region
 msgid "Midwater and Otherside Strait"
 msgstr "ミッドウォーターとアザーサイド海峡"
+
+#. data/road_lines.json: Sinoi mumbles on the road (rich). It means: Might buy a round… might not. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Migh’buy’a’roun’…migh’no’"
+msgstr ""
 
 msgid "Mini-games"
 msgstr "ミニゲーム"
@@ -4038,6 +4146,10 @@ msgstr "必要"
 msgid "Needs work"
 msgstr "要修正"
 
+#. data/road_lines.json: Sinoi mumbles on the road (tired). It means: Need a nap. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Nee’a’nap’"
+msgstr ""
+
 #. data/sinoi_lines.json: Sinoi mumbles (steen_itchy). It means: I need my Steen. Now. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Nee’ma’Steen’. NOW’"
 msgstr "スティ’ーン’よこ’せ’。今’す’ぐ’"
@@ -4045,6 +4157,10 @@ msgstr "スティ’ーン’よこ’せ’。今’す’ぐ’"
 #. data/sinoi_lines.json: Sinoi mumbles (tired). It means: Need sleep... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Nee’sle’p…"
 msgstr "寝’てぇ…"
+
+#. data/road_lines.json: Sinoi mumbles on the road (broke). It means: Need to sell something. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Nee’ta’sel’sumtin’"
+msgstr ""
 
 msgid "Net"
 msgstr "網"
@@ -4082,6 +4198,10 @@ msgstr "ニューランド・クロッシング"
 #. data/fish.json: hash_tobilula.region
 msgid "Newland Crossing, Aldemeri Reach and Eastreach"
 msgstr "ニューランド・クロッシング、アルデメリ・リーチとイーストリーチ"
+
+#. data/road_lines.json: Sinoi mumbles on the road (start). It means: New spot, new luck. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "New’spot’, new’luck’"
+msgstr ""
 
 msgid "Next"
 msgstr "次へ"
@@ -4305,6 +4425,10 @@ msgstr "何も食いつかない"
 msgid "Now"
 msgstr "今"
 
+#. data/road_lines.json: Sinoi mumbles on the road (broke). It means: Not a single ball… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "No’a’sin’bal’…"
+msgstr ""
+
 #. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Not bad. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "No’bad’"
 msgstr "わ’る’く’ね’ぇ’"
@@ -4389,6 +4513,10 @@ msgstr "老練な海の男"
 msgid "Old sigil"
 msgstr "古い印章"
 
+#. data/road_lines.json: Sinoi mumbles on the road (tired). It means: Old bones… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ol’bone’s’…"
+msgstr ""
+
 #. data/sinoi_lines.json: Sinoi mumbles (tired). It means: Old bones... (coughs) Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ol’bon’s… *cough*"
 msgstr "老’い’ぼれ… *ゴホ*"
@@ -4456,6 +4584,10 @@ msgstr "ワン・ウェイ・キャンプ"
 
 msgid "One-hand play"
 msgstr "片手プレイ"
+
+#. data/road_lines.json: Sinoi mumbles on the road (walk). It means: One more hill… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "One’mor’hill’…"
+msgstr ""
 
 msgid "Only a heavy sapphire rod can hold a legend."
 msgstr "伝説の魚に耐えられるのは重いサファイアの竿だけ。"
@@ -4567,6 +4699,10 @@ msgstr "Claudeより追伸：いや、彼のせいだ！ こいつはADHDすぎ�
 msgid "Pack the fish first"
 msgstr "先に魚を詰めて"
 
+#. data/road_lines.json: Sinoi mumbles on the road (start). It means: Packed? …Packed. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Pack’d’? …pack’d’"
+msgstr ""
+
 msgid "Paid"
 msgstr "支払い済み"
 
@@ -4661,6 +4797,10 @@ msgstr "お金を払って割り込む"
 #, c-format
 msgid "Pay what you have: %s"
 msgstr "あるだけ返す：%s"
+
+#. data/road_lines.json: Sinoi mumbles on the road (debt). It means: Pay them… soon. SOON! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Pay’m’…soo’. SOO’!"
+msgstr ""
 
 msgid "Pearl"
 msgstr "パール"
@@ -4757,6 +4897,10 @@ msgstr "PlayStation"
 #. data/styles.json: lcd.name (a look sold at a style shop)
 msgid "Pocket LCD"
 msgstr "ポケット液晶"
+
+#. data/road_lines.json: Sinoi mumbles on the road (rich). It means: My pockets are heavy today. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Pock’ts’heavy’ today’"
+msgstr ""
 
 #, c-format
 msgid "Pre-production build %s"
@@ -5276,6 +5420,10 @@ msgstr "帆の小舟"
 msgid "Sailors keep a live Ambiru in a barrel on deck. When it starts thrashing, they turn back to port: the storm comes in two days."
 msgstr "船乗りは甲板の樽で生きたアンビルを飼う。暴れ出したら港へ引き返す。嵐は2日後に来る。"
 
+#. data/road_lines.json: Sinoi mumbles on the road (boat). It means: Salt in my mouth. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Sal’in’ma’mout’"
+msgstr ""
+
 #. data/inns.json: names.Triangle.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Same Hour Inn"
 msgstr "セイム・アワー・イン"
@@ -5433,6 +5581,10 @@ msgstr "海、港"
 msgid "Seasoned"
 msgstr "熟練"
 
+#. data/road_lines.json: Sinoi mumbles on the road (boat). It means: The sea's calm today. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Sea’s’cal’ today’"
+msgstr ""
+
 #, c-format
 msgid "Section %d/%d: %s"
 msgstr "区間 %d/%d：%s"
@@ -5553,6 +5705,10 @@ msgstr "シェア"
 msgid "Shared Delta, Forkwaters and Deltamouth"
 msgstr "シェアード・デルタ、フォークウォーターズとデルタマウス"
 
+#. data/road_lines.json: Sinoi mumbles on the road (debt). It means: The sharks want their balls… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Shark’s’wan’dey’ball’s’…"
+msgstr ""
+
 #. data/achievements.json: sharp_senses.name
 msgid "Sharp Senses"
 msgstr "鋭い勘"
@@ -5584,6 +5740,10 @@ msgstr "パールが足りない？フォーウェイ大使館が残りを貸し
 
 msgid "Short on pearls? The Forway embassy lends."
 msgstr "パールが足りない？フォーウェイ大使館が貸してくれる。"
+
+#. data/road_lines.json: Sinoi mumbles on the road (walk). It means: Should have taken a wagon. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Shou’a’took’a’wag’n’"
+msgstr ""
 
 #. data/sinoi_lines.json: Sinoi mumbles (wait). It means: Should have stayed in bed. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Shou’ve’stay’d’in’bed’"
@@ -5802,6 +5962,10 @@ msgstr "すべてのミニゲームを遅くして、反応する時間を増や
 msgid "Small extras: better fish, more money, rarer fish. Sinoi can carry one of each."
 msgstr "ちょっとしたおまけ：いい魚、多めのお金、めずらしい魚。シノイは各1つまで持てる。"
 
+#. data/road_lines.json: Sinoi mumbles on the road (to_sanbi). It means: I can smell the sea… Sanbi. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Smel’da’sea’…Sanb’"
+msgstr ""
+
 #. data/road_events.json: omens.smoke (a sign or a rumour on the road)
 msgid "Smoke rises far away. Someone's cooking, or something's burning."
 msgstr "遠くで煙が上がっている。誰かが料理しているのか、何かが燃えているのか。"
@@ -5834,6 +5998,10 @@ msgstr "スニーク・アクロス"
 #. data/road_events.json: crocus: a choice (a button)
 msgid "Sneak across!"
 msgstr "こっそり渡れ！"
+
+#. data/road_lines.json: Sinoi mumbles on the road (wagon). It means: (snores) What? I'm not sleeping. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "*snore* …wha’? No’sleep’n’"
+msgstr ""
 
 #. data/weather.json: weather snow
 msgid "Snow"
@@ -5957,6 +6125,10 @@ msgstr "見つめ返す"
 msgid "Start again from zero"
 msgstr "ゼロからやり直す"
 
+#. data/road_lines.json: Sinoi mumbles on the road (night). It means: The stars are out. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Star’s’ou’"
+msgstr ""
+
 #. data/achievements.json: royal_treatment.about
 msgid "Stay at a sapphire inn."
 msgstr "サファイアの宿に泊まる。"
@@ -5995,6 +6167,10 @@ msgstr "スティーンの茎"
 #. data/sinoi_lines.json: Sinoi mumbles (steen_bad). It means: Steen! A single ball's worth of Steen! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "STEEN’! SIN’BAL’O’STEEN’!"
 msgstr "スティーン’！ボ’ー’ル’いっ’こ’分’の’スティーン’！"
+
+#. data/road_lines.json: Sinoi mumbles on the road (steen). It means: Steen… do they have Steen there? Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Steen’…dey’go’Steen’dere’?"
+msgstr ""
 
 #. data/fight_modes.json: wake_trail.hint
 msgid "Steer the fish with the arrows under the box. Eat the food to fill the line and grow your wake. Swim off one side and you come back on the other. Don't bite your own wake."
@@ -6992,6 +7168,10 @@ msgstr "%s を解除"
 msgid "Up through the ice!"
 msgstr "氷を抜けて上へ！"
 
+#. data/road_lines.json: Sinoi mumbles on the road (start). It means: Up and off. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Up’n’off’"
+msgstr ""
+
 msgid "Use"
 msgstr "使う"
 
@@ -7060,6 +7240,10 @@ msgstr "体力 %d で目覚める。"
 msgid "Wake with %d more energy."
 msgstr "目覚めのエネルギー+%d。"
 
+#. data/road_lines.json: Sinoi mumbles on the road (wagon). It means: Wake me when we're there. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Wake’me’wen’we’dere’"
+msgstr ""
+
 msgid "Walk"
 msgstr "歩き"
 
@@ -7111,6 +7295,10 @@ msgstr "ウォーム・アッシュ・ホステル"
 msgid "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder."
 msgstr "ヒフナの毒でゆがんだ姿。より大きく、より凶暴で、戦いのどの段階もさらに難しい。"
 
+#. data/road_lines.json: Sinoi mumbles on the road (night). It means: Warm… fine. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "War’…fi’ne’"
+msgstr ""
+
 #, c-format
 msgid "Water: %s"
 msgstr "水場：%s"
@@ -7130,6 +7318,10 @@ msgstr "手を振ってさよなら"
 #. data/fight_modes.json: wave_ride.name
 msgid "Wave Ride"
 msgstr "ウェーブライド"
+
+#. data/road_lines.json: Sinoi mumbles on the road (boat). It means: Waves… ugh. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Wave’s’…ugh’"
+msgstr ""
 
 #. data/sinoi_lines.json: Sinoi mumbles (wait). It means: Waiting... waiting... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Wa’in’…wa’in’…"
@@ -7269,6 +7461,10 @@ msgstr "ホワイトリーフ・ホテル／タバーン"
 msgid "WHOA’—bi’un’!"
 msgstr "う’お’っ’—で’け’ぇ’！"
 
+#. data/road_lines.json: Sinoi mumbles on the road (night). It means: Who's snoring? …Me? Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Who’s’snorin’? …me’?"
+msgstr ""
+
 msgid "Wider hit windows and targets in the rhythm and tap games."
 msgstr "リズムやタップのゲームで、判定と的が広くなる。"
 
@@ -7407,6 +7603,10 @@ msgstr "*あくび*"
 #. data/sinoi_lines.json: Sinoi mumbles (tired). It means: (yawns) ...my eyes are heavy... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*yawn* …ey’s’heavy…"
 msgstr "*あくび* …まぶ’た’重…"
+
+#. data/road_lines.json: Sinoi mumbles on the road (night). It means: (yawns) Night. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "*yawn* …nigh’"
+msgstr ""
 
 msgid "You are here"
 msgstr "現在地"
