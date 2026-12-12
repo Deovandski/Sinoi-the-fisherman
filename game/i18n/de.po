@@ -6314,8 +6314,8 @@ msgid "Tap to listen. %s %d · %s %d · %s %d"
 msgstr "Zum Anhören tippen. %s %d · %s %d · %s %d"
 
 #. data/fight_modes.json: spinning_snag.hint
-msgid "Tap to throw a hook into the spinning kelp. Never into a hook that's already there."
-msgstr "Tippe, um einen Haken in den sich drehenden Tang zu werfen. Nie in einen Haken, der schon dort steckt."
+msgid "Tap to throw a hook into the spinning kelp. It holds only in wood of its own colour and shape; the cartridge beside it shows the hooks to come. Never throw into a hook that's already there."
+msgstr "Tipp, um einen Haken in den drehenden Tangknoten zu werfen. Er hält nur in Holz seiner eigenen Farbe und Form; das Magazin daneben zeigt die nächsten Haken. Wirf nie in einen Haken, der schon drinsteckt."
 
 msgid "Tap to visit it."
 msgstr "Tippe, um es zu besuchen."
@@ -7432,6 +7432,9 @@ msgstr "Falsche Farbe!"
 #. data/inns.json: names.Freeish.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Wrong Feet Hostel"
 msgstr "Wrong Feet Hostel"
+
+msgid "Wrong wood!"
+msgstr "Falsches Holz!"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: Wrong day for that one. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Wro’day’fer’da’un’"

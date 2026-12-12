@@ -221,8 +221,8 @@
 			"fingers": 1,
 			"kind": "timing",
 			"gap": 0,
-			"hint": "Tap to throw a hook into the spinning kelp. Never into a hook that's already there.",
-			"tuning": {"spin": [1.8, 3.2], "reverse": [0.0, 0.5], "space": [0.3, 0.32], "stuck": [0, 4], "needed": [6, 8], "patience": [4.0, 3.0], "fill": [0.06, 0.045], "drain": [0.08, 0.12]}
+			"hint": "Tap to throw a hook into the spinning kelp. It holds only in wood of its own colour and shape; the cartridge beside it shows the hooks to come. Never throw into a hook that's already there.",
+			"tuning": {"chunks": [2, 4], "edge": [0.08, 0.05], "wrong_drain": [0.05, 0.08], "spin": [1.8, 3.2], "reverse": [0.0, 0.5], "space": [0.3, 0.32], "stuck": [0, 4], "needed": [6, 8], "patience": [4.0, 3.0], "fill": [0.06, 0.045], "drain": [0.08, 0.12]}
 		},
 		{
 			"id": "scale_colours",
