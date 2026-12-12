@@ -28,6 +28,9 @@ var notes: Array = []
 var _beat := 0.5
 var _next_bar := 0.0
 var _bars := 0
+const EDGE := Color("0a0d12")
+## The edge while lit: the dark edge with the old white flash (0.35) over it.
+const EDGE_LIT := Color(0.3755, 0.3831, 0.3959)
 var _flash := {Kind.CENTER: -1.0, Kind.EDGE: -1.0}
 
 
@@ -250,10 +253,11 @@ func _draw_pad(canvas: CanvasItem, shadow: bool) -> void:
 	var c := drum_center()
 	var outer := outer_radius()
 	var inner := inner_radius()
-	canvas.draw_circle(c, outer, Color("0a0d12"))
+	# A lit edge is one solid circle in its lit colour (issue #566): it used to
+	# be a see-through ring as wide as the edge, a hundred overlapping
+	# segments a phone's graphics chip blended on every tap, and it hitched.
+	canvas.draw_circle(c, outer, EDGE_LIT if time - _flash[Kind.EDGE] < FLASH else EDGE)
 	ring(canvas, c, outer, Color(1, 1, 1, 0.35), 1.0)
-	if time - _flash[Kind.EDGE] < FLASH:
-		ring(canvas, c, (outer + inner) / 2.0, Color(1, 1, 1, 0.35), outer - inner)
 	canvas.draw_circle(c, inner, CYAN if time - _flash[Kind.CENTER] >= FLASH else CYAN.lightened(0.5))
 	ring(canvas, c, inner, Color(1, 1, 1, 0.5), 1.0)
 
