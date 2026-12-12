@@ -457,6 +457,15 @@ func gap() -> float:
 	return _gap
 
 
+## Seconds a failed section cost (#596), taken once: the trip spends them.
+func take_lost_seconds() -> float:
+	if mode == null:
+		return 0.0
+	var out := mode.lost_seconds
+	mode.lost_seconds = 0.0
+	return out
+
+
 ## The finger gap is for fingers only (#592; Deovandski: "The finger gap
 ## mechanic is only needed on touch"): a mouse points and a controller's
 ## cursor sits right where they play, so the gap is 0 for them and the band

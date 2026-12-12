@@ -3,6 +3,14 @@ extends FightMode
 ## in a little reef maze. Swipe a direction and it slides until it hits a
 ## wall; you can swipe the next way before it stops. Pick up pearls on the
 ## way and reach the hook. The tide drains the meter slowly the whole time.
+##
+## Stuck (#596; Deovandski: "add a predictor for when the player gets
+## themselves stuck, and have the section auto fail, consume time/energy and
+## restart"): slides always end in the same place, so after each one the game
+## searches every slide from where the fish stopped. When none of them leads
+## to the hook, the fish is boxed in: "Stuck!", the maze shows red for a
+## moment, the meter drains (`stuck`), the trip loses `stuck_seconds` of
+## fishing on the Time Keeper (FightMode.lost_seconds), and a new maze starts.
 
 const N := 7
 
@@ -14,6 +22,8 @@ var _pos := Vector2.ZERO # drawn position (cells), slides toward `fish`
 var _queued := Vector2i.ZERO
 var _moving := false
 var swipe := Swipe.new()
+var stuck_left := 0.0    # > 0: boxed in, the maze shows red, then a new one
+var stuck_count := 0
 var _bot := []
 
 
@@ -82,11 +92,24 @@ func touch(index: int, at: Vector2, pressed: bool) -> float:
 	return 0.0
 
 
+## True when no slides from where the fish is lead to the hook.
+func boxed_in() -> bool:
+	return fish != exit_cell and _path(fish, exit_cell).is_empty()
+
+
 func _step(delta: float, fingers: Dictionary) -> float:
 	var out := -num("tide", 0.02) * delta
 	for d in swipe.step(time, fingers):
 		_queued = d
 	swipe.taps.clear()
+	if stuck_left > 0.0:
+		# Boxed in: the red maze shows, then a new one.
+		_queued = Vector2i.ZERO
+		stuck_left -= delta
+		if stuck_left <= 0.0:
+			stuck_left = 0.0
+			_new_maze()
+		return out
 	if not _moving and _queued != Vector2i.ZERO:
 		var end := _slide_end(fish, _queued)
 		_queued = Vector2i.ZERO
@@ -113,7 +136,24 @@ func _step(delta: float, fingers: Dictionary) -> float:
 				pop(_draw_at(fish), tr("Hooked!"), GOLD)
 				sfx("hit")
 				_new_maze()
+			elif boxed_in():
+				out -= _stuck()
 	return out
+
+
+## The section fails: a miss, the meter drains, the trip loses time.
+func _stuck() -> float:
+	stuck_count += 1
+	stuck_left = STUCK_SHOW
+	judge(0.0)
+	lost_seconds += num("stuck_seconds", 10.0)
+	pop(_draw_at(fish), tr("Stuck!"), RED)
+	sfx("miss")
+	cue = tr("No way to the hook: a new reef")
+	return num("stuck", 0.12)
+
+
+const STUCK_SHOW := 1.0
 
 
 func _draw_at(c: Vector2i) -> Vector2:
@@ -141,10 +181,11 @@ func autoplay(_delta: float) -> Dictionary:
 
 func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
 	var c := cell()
+	var boxed := stuck_left > 0.0
 	for y in N:
 		for x in N:
 			if walls[y][x]:
-				canvas.draw_rect(Rect2(x * c + 1, y * c + 1, c - 2, c - 2), Color("c28569"))
+				canvas.draw_rect(Rect2(x * c + 1, y * c + 1, c - 2, c - 2), RED if boxed else Color("c28569"))
 				canvas.draw_rect(Rect2(x * c + 1, y * c + 1, c - 2, 3), Color("e8b796"))
 	for p in pearls:
 		canvas.draw_circle(_draw_at(p), 2.0, WHITE)

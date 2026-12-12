@@ -377,7 +377,8 @@ func _process(delta: float) -> void:
 			_scene.waiting = false
 			_bite()
 	elif _fight != null and not _stage.intro_showing():
-		_spend(step)
+		# A section that fails costs time too (#596: Reef Slide boxed in).
+		_spend(step + _stage.take_lost_seconds())
 
 
 ## `seconds` of fishing on the Time Keeper: the bar empties, the sun may turn,

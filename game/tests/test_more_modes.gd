@@ -27,6 +27,7 @@ func _init() -> void:
 	_test_crossing_arrows()
 	_test_steer_on_shoulders()
 	_test_wave_ride_buttons()
+	_test_reef_stuck()
 	_test_leap_run()
 	_test_depth_slider()
 	_test_ice_jig_rhythm()
@@ -199,6 +200,47 @@ func _test_wave_ride_buttons() -> void:
 	w.pad_button(JOY_BUTTON_A, false)
 	w.step(DT, {})
 	_check(w.control == w.NONE, "wave ride: let go and it's neither")
+
+
+## Issue #596: a fish boxed in fails the section, costs time, and a new reef
+## starts; one with a way out doesn't.
+func _test_reef_stuck() -> void:
+	var m := FightCatalog.create("reef_slide", SIDE, {"seed": 4}, 0.5)
+	m.step(DT, {})
+	# A pocket at the bottom left: walls round three cells, the hook far away.
+	var N: int = m.N
+	m.walls = []
+	for y in N:
+		var row := []
+		for x in N:
+			row.append(false)
+		m.walls.append(row)
+	for c in [Vector2i(0, N - 3), Vector2i(1, N - 3), Vector2i(2, N - 2), Vector2i(2, N - 1)]:
+		m.walls[c.y][c.x] = true
+	m.exit_cell = Vector2i(N - 1, 0)
+	m.fish = Vector2i(1, N - 1)
+	m._pos = Vector2(m.fish)
+	m.pearls.clear()
+	_check(m.boxed_in(), "reef slide: a fish in a walled pocket is boxed in")
+	m.take_judgement()
+	var meter := 0.0
+	# Swipe left: it slides into the pocket's corner, still boxed in.
+	m.touch(0, Vector2(60, 60), true)
+	m.step(DT, {0: Vector2(60, 60)})
+	meter += m.step(DT, {0: Vector2(44, 60)})
+	m.touch(0, Vector2(44, 60), false)
+	for f in 30:
+		meter += m.step(DT, {})
+	_check(m.stuck_count == 1 and m.stuck_left > 0.0, "reef slide: boxed in after a slide, it says Stuck")
+	_check(m.lost_seconds > 0.0 and meter < -0.05, "reef slide: it costs time (%.0f s) and the meter (%.2f)" % [m.lost_seconds, meter])
+	var j := m.take_judgement()
+	_check(j.y > 0.0 and j.x == 0.0, "reef slide: it counts as a miss")
+	for f in 70:
+		m.step(DT, {})
+	_check(m.stuck_left == 0.0 and not m.boxed_in() and m.fish.y == N - 1, "reef slide: then a new reef with a way out")
+	var free := FightCatalog.create("reef_slide", SIDE, {"seed": 4}, 0.5)
+	free.step(DT, {})
+	_check(not free.boxed_in(), "reef slide: a new reef always has a way to the hook")
 
 
 func _test_leap_run() -> void:
