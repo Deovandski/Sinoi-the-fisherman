@@ -7,6 +7,16 @@ extends FightMode
 ##
 ## Rocks, logs and branches passed cleanly fill the meter; bubbles fill a
 ## little; a snag drains it (no game over, the fish runs on).
+##
+## Seen from an isometric camera (issue #576; Deovandski: "Something akin to
+## the Tiger Electronics Sonic 3D Blast"): the river runs from the box's
+## top-right corner to the bottom-left, the fish (its own sprite, or Sinoi in
+## Dodge the Herd) near the bottom-left. Only the drawing changed: the game
+## still runs in lanes and pixels down the box (lane, o.y, _air, _duck), and
+## the drawing projects (lane, distance, height) onto the box. In the LCD look
+## (Styles.LCD, the default) it draws its own handheld screen: black segments
+## that step from slot to slot over a printed backdrop, with faint ghosts of
+## every segment.
 
 const PLAYER_Y := 0.82
 const AIR_TIME := 0.6
@@ -85,18 +95,18 @@ func _step(delta: float, fingers: Dictionary) -> float:
 		match str(o.kind):
 			"bubble":
 				out += num("bubble_fill", 0.03)
-				pop(Vector2(_x, py - 8.0), "+", CYAN)
+				pop(_spot(), "+", _ink(CYAN))
 				sfx("hit")
 			"rock", "log", "branch":
 				var safe: bool = (o.kind == "log" and _air > 0.0) or (o.kind == "branch" and _duck > 0.0)
 				if safe:
-					pop(Vector2(_x, py - 8.0), tr("Nice!"), GREEN)
+					pop(_spot(), tr("Nice!"), _ink(GREEN))
 				else:
 					_rows[o.row].hit = true
 					out -= num("drain", 0.1)
 					judge(0.0)
 					_hurt = 0.5
-					pop(Vector2(_x, py - 8.0), tr("Snag!"), RED)
+					pop(_spot(), tr("Snag!"), _ink(RED))
 					sfx("miss")
 	# Each row that goes by without a snag is a dodge.
 	for o in obstacles:
@@ -179,35 +189,385 @@ func _queue(move: Vector2) -> void:
 	_bot = [[0, from, true], [from + move * 0.5], [from + move], [0, from + move, false]]
 
 
+# --- Drawing: the isometric camera (issue #576) -----------------------------------------------
+# Ported from the mock Deo picked (#576): drawn in a 192 x 192 space (K
+# scales it to the box), 2:1 floor diamonds of TW x TH, the fish at distance
+# PV. u runs across the river (0 to lanes), v down it, z up.
+
+const MOCK := 192.0
+const TW := 14.0
+const TH := 7.0
+const PV := 10.0
+const VMIN := -14.0
+const VMAX := 24.0
+const INK := Color("232b23")
+const PIXEL := {"grass": Color("3e8948"), "grass2": Color("367a40"), "cliff": Color("733e39"), "cliff_top": Color("b86f50"), "water": Color("16324a"), "lane": Color("24496a"), "foam": Color("c0cbdc"), "shade": Color("0f2539"), "flower1": Color("fee761"), "flower2": Color("f6757a"), "reed": Color("63c74d"), "leaf_d": Color("265c42"), "leaf": Color("3e8948"), "leaf_l": Color("63c74d"), "trunk": Color("733e39"), "trunk_d": Color("4a2a28"), "sand": Color("e4a672")}
+const PRINTED := {"grass": Color("a9b98f"), "grass2": Color("9fb085"), "cliff": Color("a89478"), "cliff_top": Color("c2ae8f"), "water": Color("a3b7b2"), "lane": Color("95aaa5"), "foam": Color("c6d2c8"), "shade": Color("93a7a2"), "flower1": Color("c9c79a"), "flower2": Color("c4ab9e"), "reed": Color("90a57c"), "leaf_d": Color("8c9f7c"), "leaf": Color("9aad86"), "leaf_l": Color("aebf98"), "trunk": Color("a08c74"), "trunk_d": Color("a89478"), "sand": Color("cdbf9c")}
+
+var _c: Dictionary = PIXEL
+var _cv: CanvasItem
+var _origin := Vector2.ZERO
+static var _silhouettes := {}   # texture -> its INK silhouette (the LCD's fish)
+
+
+func own_look(look_id: String) -> bool:
+	return look_id == Styles.LCD
+
+
+func _lcd() -> bool:
+	return look == Styles.LCD
+
+
+## A pop's colour: ink on the LCD, else its own.
+func _ink(c: Color) -> Color:
+	return INK if _lcd() else c
+
+
+## How many box pixels one mock pixel is.
+func _k() -> float:
+	return side / MOCK
+
+
+## Box pixels per unit of distance down the river, so the game's spacing in
+## pixels maps onto the diagonal (objects come in at about v = -1, off the
+## top-right corner, and reach the fish at PV).
+func _unit() -> float:
+	return side * 0.082
+
+
+func _v_of(y: float) -> float:
+	return PV - (side * PLAYER_Y - y) / _unit()
+
+
+func _u_fish() -> float:
+	return _x / (side / lanes())
+
+
+## The projection: (u, v, z) to the mock's pixels.
+func _p(u: float, v: float, z := 0.0) -> Vector2:
+	return Vector2(_origin.x + (u - v) * TW, _origin.y + (u + v) * TH - z)
+
+
+## Where a pop rises from, in the box's pixels: above the fish.
+func _spot() -> Vector2:
+	_set_origin()
+	return _p(_u_fish(), PV, 18.0) * _k()
+
+
+func _set_origin() -> void:
+	var n := float(lanes())
+	_origin = Vector2(roundf(96.0 - (n / 2.0 - 6.0) * TW), roundf(100.0 - (n / 2.0 + 6.0) * TH))
+
+
+func _scroll() -> float:
+	return time * num("speed", 70.0) / _unit()
+
+
+static func _hash(a: int, b: int) -> float:
+	var h := (a * 374761393 + b * 668265263) & 0x7fffffff
+	h = ((h ^ (h >> 13)) * 1274126177) & 0x7fffffff
+	return float((h ^ (h >> 16)) & 0xffff) / 65535.0
+
+
+func _poly(points: Array, color: Color) -> void:
+	_cv.draw_colored_polygon(PackedVector2Array(points), color)
+
+
+func _quad(u0: float, v0: float, u1: float, v1: float, z: float, color: Color) -> void:
+	_poly([_p(u0, v0, z), _p(u1, v0, z), _p(u1, v1, z), _p(u0, v1, z)], color)
+
+
+## A box lit from the top left: its face toward the bottom-left, toward the
+## bottom-right, then its top.
+func _box(u0: float, v0: float, u1: float, v1: float, z0: float, z1: float, top: Color, face_v: Color, face_u: Color) -> void:
+	_poly([_p(u0, v1, z0), _p(u1, v1, z0), _p(u1, v1, z1), _p(u0, v1, z1)], face_v)
+	_poly([_p(u1, v0, z0), _p(u1, v1, z0), _p(u1, v1, z1), _p(u1, v0, z1)], face_u)
+	_quad(u0, v0, u1, v1, z1, top)
+
+
+func _dot(at: Vector2, color: Color) -> void:
+	_cv.draw_rect(Rect2(at.round(), Vector2.ONE), color)
+
+
+## On screen (with a margin): drawing off it is skipped.
+func _seen(at: Vector2) -> bool:
+	return at.x > -24.0 and at.x < MOCK + 24.0 and at.y > -24.0 and at.y < MOCK + 24.0
+
+
 func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
-	var n := lanes()
-	var w := side / n
-	# Banks and the lanes' current.
-	for i in range(1, n):
-		for k in 6:
-			var y := fposmod(time * num("speed", 70.0) + k * 22.0, side + 20.0) - 10.0
-			canvas.draw_line(Vector2(w * i, y), Vector2(w * i, y + 8.0), Color(1, 1, 1, 0.12), 1.0)
+	_cv = canvas
+	_c = PRINTED if _lcd() else PIXEL
+	_set_origin()
+	var k := _k()
+	canvas.draw_set_transform(Vector2.ZERO, 0.0, Vector2(k, k))
+	_floor()
+	if _lcd():
+		_draw_lcd()
+	else:
+		_draw_pixel()
+	canvas.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+
+func _floor() -> void:
+	var n := float(lanes())
+	var s := _scroll()
+	_cv.draw_rect(Rect2(0, 0, MOCK, MOCK), _c.grass)
+	var first := floori(VMIN - s)
+	var last := ceili(VMAX - s)
+	# The far bank: a checkered top 6 px up, its cliff face, flowers.
+	for iw in range(first, last):
+		var v := iw + s
+		for iu in range(-8, 0):
+			if not _seen(_p(iu + 0.5, v + 0.5, 6.0)):
+				continue
+			if (iu + iw) & 1:
+				_quad(iu, v, iu + 1, v + 1, 6.0, _c.grass2)
+			var h := _hash(iu, iw)
+			if iu < -1 and h > 0.9:
+				_dot(_p(iu + 0.5, v + 0.5, 6.0), _c.flower1 if h > 0.95 else _c.flower2)
+	_poly([_p(0, VMIN), _p(0, VMAX), _p(0, VMAX, 6.0), _p(0, VMIN, 6.0)], _c.cliff)
+	_cv.draw_line(_p(0, VMIN, 6.0), _p(0, VMAX, 6.0), _c.cliff_top, 1.0)
+	# The river, its lane lines and foam.
+	_quad(0, VMIN, n, VMAX, 0.0, _c.water)
+	for i in range(1, lanes()):
+		for iw in range(first, last, 2):
+			var v := iw + s
+			_cv.draw_line(_p(i, v), _p(i, v + 0.7), _c.lane, 1.0)
+	for iw in range(first, last):
+		var v := iw + s
+		var h := _hash(99, iw)
+		if h > 0.35:
+			_dot(_p(0.12, v + h), _c.foam)
+		if h > 0.8:
+			var q := _p(0.3 + h * (n - 0.6), v + 0.3)
+			_cv.draw_rect(Rect2(q.round(), Vector2(2, 1)), _c.foam)
+	# The near bank: low, checkered, reeds at the water.
+	for iw in range(first, last):
+		var v := iw + s
+		for iu in range(lanes(), lanes() + 8):
+			if not _seen(_p(iu + 0.5, v + 0.5, 2.0)):
+				continue
+			_quad(iu, v, iu + 1, v + 1, 2.0, _c.grass2 if (iu + iw) & 1 else _c.grass)
+			var h := _hash(iu + 50, iw)
+			if iu == lanes() and h > 0.55:
+				var r := _p(n + 0.25, v + h, 2.0).round()
+				_cv.draw_rect(Rect2(r + Vector2(0, -4), Vector2(1, 4)), _c.reed)
+				_cv.draw_rect(Rect2(r + Vector2(2, -3), Vector2(1, 3)), _c.reed)
+			elif iu > lanes() + 1 and h > 0.9:
+				_dot(_p(iu + 0.5, v + 0.5, 2.0), _c.flower1 if h > 0.95 else _c.flower2)
+	_cv.draw_line(_p(n, VMIN, 2.0), _p(n, VMAX, 2.0), _c.sand, 1.0)
+
+
+func _tree(u: float, v: float, ink := false) -> void:
+	var trunk: Color = INK if ink else _c.trunk
+	_box(u - 0.15, v - 0.15, u + 0.15, v + 0.15, 6.0, 22.0, trunk, trunk, INK if ink else _c.trunk_d)
+	var top := _p(u, v, 30.0)
+	_cv.draw_circle(top, 8.0, INK if ink else _c.leaf_d)
+	_cv.draw_circle(top - Vector2(2, 2), 6.0, INK if ink else _c.leaf)
+	if not ink:
+		_cv.draw_circle(top - Vector2(4, 4), 2.0, _c.leaf_l)
+
+
+func _rock(u: float, v: float, lane_i: int, ink := Color(0, 0, 0, 0)) -> void:
+	var solid := ink.a > 0.0
+	if not solid and int(time * 4.0 + lane_i) % 2 == 1:
+		_cv.draw_line(_p(u - 0.45, v - 0.2), _p(u + 0.1, v + 0.45), _c.foam, 1.0)
+	_box(u - 0.32, v - 0.32, u + 0.32, v + 0.32, 0.0, 7.0, ink if solid else Color("8b9bb4"), ink if solid else Color("5a6988"), ink if solid else Color("3a4466"))
+	_box(u - 0.18, v - 0.2, u + 0.16, v + 0.16, 7.0, 10.0, ink if solid else Color("c0cbdc"), ink if solid else Color("8b9bb4"), ink if solid else Color("5a6988"))
+
+
+func _log(v: float, ink := Color(0, 0, 0, 0)) -> void:
+	var solid := ink.a > 0.0
+	var n := float(lanes())
+	var z := 0.0 if solid else roundf(sin(time * 6.0 + v))
+	_box(0.05, v - 0.22, n - 0.05, v + 0.22, z, z + 5.0, ink if solid else Color("b86f50"), ink if solid else Color("8f563b"), ink if solid else Color("e4a672"))
+	if not solid:
+		_cv.draw_line(_p(0.3, v, z + 5.0), _p(n - 0.4, v, z + 5.0), Color("8f563b"), 1.0)
+
+
+func _branch(v: float, ink := Color(0, 0, 0, 0)) -> void:
+	var solid := ink.a > 0.0
+	var n := float(lanes())
+	_box(-1.75, v - 0.15, -1.45, v + 0.15, 6.0, 18.0, ink if solid else _c.trunk, ink if solid else _c.trunk, ink if solid else _c.trunk_d)
+	_box(-1.6, v - 0.12, n - 0.1, v + 0.12, 14.0, 16.0, ink if solid else Color("8f563b"), ink if solid else Color("663931"), ink if solid else Color("663931"))
+	if solid:
+		for i in range(0, lanes(), 2):
+			_cv.draw_circle(_p(i + 0.6, v, 18.0), 3.0, ink)
+		return
+	for i in lanes() + 1:
+		var p := _p(i - 0.3 + (i % 2) * 0.3, v - (i % 2) * 0.15, 18.0)
+		_cv.draw_circle(p, 4.0, _c.leaf_d)
+		_cv.draw_circle(p - Vector2.ONE, 2.0, _c.leaf)
+		_dot(p - Vector2(2, 2), _c.leaf_l)
+
+
+func _bubble(u: float, v: float, ink := Color(0, 0, 0, 0)) -> void:
+	var solid := ink.a > 0.0
+	var p := _p(u, v, 4.0 + roundf(sin(time * 5.0 + v)))
+	_cv.draw_arc(p, 3.0, 0.0, TAU, 12, ink if solid else CYAN, 1.0)
+	if not solid:
+		_dot(p - Vector2.ONE, WHITE)
+
+
+## The fish's height over the water: up to 14 px over a log.
+func _lift() -> float:
+	return roundf(14.0 * sin(PI * (1.0 - _air / AIR_TIME))) if _air > 0.0 else 0.0
+
+
+## The fish (or the land game's hero) at u, facing down-left: lifted off its
+## shadow over a log, only its fin showing under a branch.
+func _swimmer(u: float, z: float, diving: bool, alpha := 1.0, ink := false) -> void:
+	var art: Texture2D = hero if hero != null else fish_art
+	var p := _p(u, PV, z)
+	var tint := Color(1, 1, 1, alpha)
+	if art == null:
+		# No art (a test): the old orange dot.
+		var body := INK if ink else Color("feae34")
+		_cv.draw_circle(p - Vector2(0, 4), 1.5 if diving else 4.0, Color(body, alpha))
+		return
+	if ink:
+		art = _silhouette(art)
+	# Its art at its own size on the box (pixel for pixel), whatever the box's scale.
+	var size := art.get_size() / _k()
+	if diving:
+		# Only the top rows: the fin above the water.
+		var rows := art.get_height() * 6.0 / 16.0
+		_cv.draw_texture_rect_region(art, Rect2(p + Vector2(size.x / 2.0, -rows / _k()), Vector2(-size.x, rows / _k())), Rect2(0, 1, art.get_width(), rows), tint)
+	else:
+		_cv.draw_texture_rect(art, Rect2(p + Vector2(size.x / 2.0, -size.y * 0.75), Vector2(-size.x, size.y)), false, tint)
+
+
+static func _silhouette(tex: Texture2D) -> Texture2D:
+	if _silhouettes.has(tex):
+		return _silhouettes[tex]
+	var img := tex.get_image()
+	if img == null:
+		return tex
+	img = img.duplicate()
+	if img.is_compressed():
+		img.decompress()
+	img.convert(Image.FORMAT_RGBA8)
+	for y in img.get_height():
+		for x in img.get_width():
+			var a := img.get_pixel(x, y).a
+			img.set_pixel(x, y, Color(INK, a))
+	var out := ImageTexture.create_from_image(img)
+	_silhouettes[tex] = out
+	return out
+
+
+func _draw_pixel() -> void:
+	var n := float(lanes())
+	var u_fish := _u_fish()
+	# Shadows on the water: a branch's, and the fish's own while it jumps.
 	for o in obstacles:
-		var x := lane_x(int(o.lane))
+		if o.kind == "branch" and int(o.lane) == 0:
+			var v := _v_of(o.y)
+			_quad(0, v - 0.35, n, v + 0.25, 0.0, _c.shade)
+	if _air > 0.0:
+		_quad(u_fish - 0.3, PV - 0.2, u_fish + 0.3, PV + 0.2, 0.0, _c.shade)
+	# The wake behind the fish, and a ring where it dived.
+	for k in range(1, 4):
+		_dot(_p(u_fish + (0.2 if (k + int(time * 8.0)) % 2 == 1 else -0.2), PV - k * 0.45), _c.foam)
+	if _duck > 0.0:
+		var r := _p(u_fish, PV)
+		for a in 10:
+			_dot(r + Vector2(cos(a * 0.628) * 7.0, sin(a * 0.628) * 3.5), _c.foam)
+	# Everything with height, back to front.
+	var items: Array = []
+	for o in obstacles:
+		if (o.kind == "log" or o.kind == "branch") and int(o.lane) != 0:
+			continue   # one piece across the river is drawn for its row
+		var v := _v_of(o.y)
+		var across: bool = o.kind == "log" or o.kind == "branch"
+		items.append({"o": o, "v": v, "key": INF if across else int(o.lane) + 0.5 + v, "across": across})
+	var s := _scroll()
+	for iw in range(floori(VMIN - s), ceili(VMAX - s)):
+		var h := _hash(7, iw)
+		if h > 0.72:
+			var u := -2.5 - float(int(h * 10.0) % 4)
+			var v := iw + s + 0.5
+			if _seen(_p(u, v, 20.0)):
+				items.append({"tree": true, "u": u, "v": v, "key": u + v, "across": false})
+	items.append({"fish": true, "v": PV + (0.6 if _air > 0.0 else 0.0), "key": u_fish + PV + (2.0 if _air > 0.0 else 0.0), "across": false})
+	items.sort_custom(func(a, b): return a.v < b.v if (a.across or b.across) else a.key < b.key)
+	for it in items:
+		if it.has("tree"):
+			_tree(it.u, it.v)
+		elif it.has("fish"):
+			var blink := _hurt > 0.0 and fmod(time, 0.15) > 0.08
+			_swimmer(u_fish, _lift(), _duck > 0.0, 0.4 if blink else 1.0)
+		else:
+			var o: Dictionary = it.o
+			match str(o.kind):
+				"rock":
+					_rock(int(o.lane) + 0.5, it.v, int(o.lane))
+				"log":
+					_log(it.v)
+				"branch":
+					_branch(it.v)
+				"bubble":
+					if not o.done:
+						_bubble(int(o.lane) + 0.5, it.v)
+
+
+# The LCD: every segment sits in a fixed slot, and the ghosts of all of them
+# stay faintly printed on the screen.
+func _slots() -> Array:
+	var out := []
+	var v := PV
+	while v > -3.0:
+		out.append(v)
+		v -= 1.6
+	return out
+
+
+func _slot(v: float) -> float:
+	var best := -INF
+	for sv in _slots():
+		if sv <= v + 0.01 and sv > best:
+			best = sv
+	return best
+
+
+func _draw_lcd() -> void:
+	var s := _scroll()
+	for iw in range(floori(VMIN - s), ceili(VMAX - s)):
+		var h := _hash(7, iw)
+		if h > 0.72:
+			var u := -2.5 - float(int(h * 10.0) % 4)
+			if _seen(_p(u, iw + s + 0.5, 20.0)):
+				_tree(u, iw + s + 0.5)
+	var ghost := Color(INK, 0.05)
+	for v in _slots():
+		_log(v, ghost)
+		_branch(v, ghost)
+		for l in lanes():
+			_rock(l + 0.5, v, l, ghost)
+	for l in lanes():
+		_swimmer(l + 0.5, 0.0, false, 0.05, true)
+		_swimmer(l + 0.5, 12.0, false, 0.05, true)
+	var on: Array = []
+	for o in obstacles:
+		if (o.kind == "log" or o.kind == "branch") and int(o.lane) != 0:
+			continue
+		if o.kind == "bubble" and o.done:
+			continue
+		var v := _slot(_v_of(o.y))
+		if v > -INF:
+			on.append([o, v])
+	on.sort_custom(func(a, b): return a[1] < b[1])
+	for pair in on:
+		var o: Dictionary = pair[0]
 		match str(o.kind):
 			"rock":
-				canvas.draw_circle(Vector2(x, o.y), w * 0.3, Color("5a6988"))
-				canvas.draw_circle(Vector2(x - 2, o.y - 2), w * 0.12, Color("8b9bb4"))
+				_rock(int(o.lane) + 0.5, pair[1], int(o.lane), INK)
 			"log":
-				canvas.draw_rect(Rect2(x - w / 2.0 + 1.0, o.y - 3.0, w - 2.0, 6.0), Color("8f563b"))
-				canvas.draw_line(Vector2(x - w / 2.0 + 3.0, o.y), Vector2(x + w / 2.0 - 3.0, o.y), Color("663931"), 1.0)
+				_log(pair[1], INK)
 			"branch":
-				canvas.draw_line(Vector2(x - w / 2.0, o.y), Vector2(x + w / 2.0, o.y - 2.0), Color("3e8948"), 2.0)
-				canvas.draw_circle(Vector2(x, o.y - 3.0), 2.0, Color("63c74d"))
+				_branch(pair[1], INK)
 			"bubble":
-				ring(canvas, Vector2(x, o.y), 3.0, CYAN)
-	var py := side * PLAYER_Y - (6.0 * sin(PI * (1.0 - _air / AIR_TIME)) if _air > 0.0 else 0.0)
-	var scale := 1.3 if _air > 0.0 else (0.7 if _duck > 0.0 else 1.0)
-	var body := Color("feae34") if _hurt <= 0.0 or fmod(time, 0.15) < 0.08 else Color(RED, 0.6)
-	if not draw_hero(canvas, Vector2(_x, py + 3.0 * scale), false, _hurt > 0.0 and fmod(time, 0.15) >= 0.08, scale):
-		canvas.draw_colored_polygon(PackedVector2Array([Vector2(_x, py + 7.0 * scale), Vector2(_x - 3.0 * scale, py + 11.0 * scale), Vector2(_x + 3.0 * scale, py + 11.0 * scale)]), body.darkened(0.2))
-		canvas.draw_circle(Vector2(_x, py), 4.0 * scale, body)
-	if _air > 0.0:
-		FightMode.text(canvas, Vector2(_x, py - 10.0), "^", WHITE)
-	elif _duck > 0.0:
-		FightMode.text(canvas, Vector2(_x, py - 8.0), "v", WHITE)
+				_bubble(int(o.lane) + 0.5, pair[1], INK)
+	if not (_hurt > 0.0 and fmod(time, 0.3) > 0.15):
+		var u := lane + 0.5
+		_swimmer(u, 12.0 if _air > 0.0 else 0.0, _duck > 0.0, 1.0, true)

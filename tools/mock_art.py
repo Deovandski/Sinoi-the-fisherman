@@ -1336,9 +1336,69 @@ def button_frame(state):
     return img
 
 
+# The two other button styles from #577's mocks, sold at Forway's style shop
+# (issue #581): Sea glass, a raised blue key, and Rope & brass, a navy panel
+# in a two-tone rope frame with brass knots. Same 16 x 16 and 5 px corners as
+# the driftwood, so the theme's 9-slice fits all three.
+SEA_GLASS = {
+    "normal": ((35, 65, 90), (111, 163, 192)),
+    "hover": ((44, 86, 119), (169, 211, 232)),
+    "pressed": ((23, 48, 69), (60, 94, 120)),
+    "disabled": ((40, 50, 62), (78, 92, 106)),
+}
+ROPE = {
+    "normal": ((24, 46, 72), (214, 176, 112)),
+    "hover": ((32, 62, 96), (240, 206, 140)),
+    "pressed": ((16, 32, 52), (190, 150, 90)),
+    "disabled": ((34, 40, 50), (120, 108, 92)),
+}
+
+
+def _plate(img, x0, y0, x1, y1, c):
+    for y in range(y0, y1 + 1):
+        for x in range(x0, x1 + 1):
+            if not ((x in (x0, x1)) and (y in (y0, y1))):   # rounded corners
+                put(img, x, y, c)
+
+
+def sea_glass_frame(state):
+    fill, hi = SEA_GLASS[state]
+    img = new(16, 16)
+    down = 2 if state == "pressed" else 0
+    if state != "pressed":
+        _plate(img, 0, 2, 15, 15, (12, 22, 34, 255))             # the drop under the key
+    _plate(img, 0, down, 15, 13 + down, "ink")
+    _plate(img, 1, 1 + down, 14, 12 + down, fill + (255,))
+    for x in range(2, 14):
+        put(img, x, 1 + down, hi + (255,))                       # the shine on top
+        put(img, x, 12 + down, (16, 32, 48, 255))                # the lower lip
+    put(img, 2, 2 + down, hi + (255,))
+    return img
+
+
+def rope_frame(state):
+    fill, rope_a = ROPE[state]
+    rope_b = tuple(max(0, v - 60) for v in rope_a) + (255,)
+    rope_a = rope_a + (255,)
+    brass = (255, 209, 102, 255) if state != "disabled" else (150, 132, 96, 255)
+    img = new(16, 16)
+    _plate(img, 0, 0, 15, 15, "ink")
+    _plate(img, 1, 1, 14, 14, fill + (255,))
+    for i in range(1, 15):
+        put(img, i, 1, rope_a if i % 2 else rope_b)              # the rope, twisted
+        put(img, i, 14, rope_a if i % 2 else rope_b)
+        put(img, 1, i, rope_b if i % 2 else rope_a)
+        put(img, 14, i, rope_b if i % 2 else rope_a)
+    for x, y in ((1, 1), (14, 1), (1, 14), (14, 14)):
+        put(img, x, y, brass)                                    # brass knots
+    return img
+
+
 def build_buttons():
     for state in BUTTON_WOOD:
         save(button_frame(state), os.path.join(OUT, "ui", "button_%s.png" % state))
+        save(sea_glass_frame(state), os.path.join(OUT, "ui", "button_sea_glass_%s.png" % state))
+        save(rope_frame(state), os.path.join(OUT, "ui", "button_rope_%s.png" % state))
 
 
 def build_fish():

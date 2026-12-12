@@ -105,7 +105,10 @@ func difficulty() -> float:
 func make_mode(side := -1.0) -> FightMode:
 	if side > 0.0:
 		_side = side
-	return FightCatalog.create(section_mode_id(), _side, _overrides, difficulty())
+	var made := FightCatalog.create(section_mode_id(), _side, _overrides, difficulty())
+	if made != null and not fish.is_empty():
+		made.fish_art = FishCatalog.art(str(fish.get("id", "")), 16)   # River Run swims the fish itself (#576)
+	return made
 
 
 ## Judgement totals from the mode, for the carry-over.

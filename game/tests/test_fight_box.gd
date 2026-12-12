@@ -17,6 +17,7 @@ func _initialize() -> void:
 	_test_transition()
 	_test_intro()
 	_test_seasons()
+	_test_looks()
 	_test_finger_colours()
 	_test_guides_off()
 	_test_beside()
@@ -177,11 +178,36 @@ func _test_intro() -> void:
 	held.queue_free()
 
 
+## The mini-games' looks (issue #576): every look but the full-colour one
+## puts the style shader on the box, with its own colours; River Run draws
+## its LCD itself, so the box has none then.
+func _test_looks() -> void:
+	var stage := _stage()
+	stage.look = Styles.LCD
+	var m := stage._view.material as ShaderMaterial
+	_check(m != null and m.shader.resource_path == FightStage.STYLE_SHADER, "looks: the LCD look puts the style shader on the box")
+	for s in Styles.of_kind(Styles.MINIGAMES):
+		stage.look = str(s.id)
+		var mat := stage._view.material as ShaderMaterial
+		if Styles.look_settings(str(s.id)).is_empty():
+			_check(mat == null or mat.shader.resource_path == FightStage.SEASON_SHADER, "looks: %s is the full-colour look" % s.id)
+		else:
+			_check(mat != null and Color(mat.get_shader_parameter("backdrop")).is_equal_approx(Color(str(s.look.backdrop))), "looks: %s gets its own backdrop" % s.id)
+			_check(int(mat.get_shader_parameter("keep_count")) == 5, "looks: %s keeps the five signals apart" % s.id)
+	stage.look = Styles.LCD
+	stage.play(FightCatalog.create("river_run", stage.pad_side()))
+	_check(stage._view.material == null and stage.mode.look == Styles.LCD, "looks: River Run draws its LCD itself")
+	stage.look = "phosphor"
+	_check(stage._view.material != null, "looks: River Run takes the shader for the other looks")
+	stage.queue_free()
+
+
 ## The box takes the season's colours (issue #173), summer included.
 func _test_seasons() -> void:
 	for season in Seasons.ALL:
 		_check(not FightCatalog.season_look(season).is_empty(), "seasons: %s has a look in fight_modes.json" % season)
 	var stage := _stage()
+	stage.look = Styles.FULL_COLOUR   # the seasons show in the full-colour look (#576)
 	_check(stage._view.material == null, "seasons: no season, no recolouring")
 	stage.season = "winter"
 	var m := stage._view.material as ShaderMaterial

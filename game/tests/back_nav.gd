@@ -21,6 +21,7 @@ func _ready() -> void:
 		["fish_test", "debug", "screen"],
 		["play_map", "main", "screen"],
 		["shark", "play_map", "screen"],
+		["style_shop", "play_map", "screen"],
 		["embassy", "play_map", "screen"],
 		["market", "play_map", "screen"],
 		["inn", "play_map", "screen"],

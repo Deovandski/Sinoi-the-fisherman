@@ -255,6 +255,10 @@ msgid "A nari gel that gives Sinoi someone else's face for %d night: the days la
 msgid_plural "A nari gel that gives Sinoi someone else's face for %d nights: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
 msgstr[0] "Một loại nari gel cho Sinoi khuôn mặt của người khác trong %d đêm: số ngày trễ hạn ngừng tính. Mỗi lần dùng gel làm bọn cho vay giận hơn, và khi nguy hiểm cao chúng vẫn tìm ra ông."
 
+#. data/styles.json: rope.about (a look sold at a style shop)
+msgid "A navy panel in a rope frame, with brass knots on the corners."
+msgstr "Một tấm bảng xanh đậm trong khung dây thừng, bốn góc có nút đồng thau."
+
 msgid "A neat knot!"
 msgstr "Nút thắt gọn gàng!"
 
@@ -628,6 +632,10 @@ msgstr "Máy câu Amethyst"
 #. data/credits.json: tagline (the text the main menu's Share sends)
 msgid "An active, touch-first pixel-art fishing game set in the world of #HusbandOutWorld."
 msgstr "Một trò chơi câu cá pixel art năng động, ưu tiên cảm ứng, lấy bối cảnh thế giới #HusbandOutWorld."
+
+#. data/styles.json: amber.about (a look sold at a style shop)
+msgid "An amber screen glowing in the dark, Gandew's orange."
+msgstr "Màn hình hổ phách phát sáng trong bóng tối, màu cam của Gandew."
 
 #. data/fish.json: luchuka.description
 msgid "An ambush hunter of the reeds. Cut it out of the weeds, then reel it in."
@@ -1035,6 +1043,9 @@ msgstr "Nhưng nợ tăng thêm %s."
 
 msgid "Button style"
 msgstr "Kiểu nút"
+
+msgid "Buttons"
+msgstr "Nút"
 
 #, c-format
 msgid "Buy Fake Skin: %s"
@@ -1692,6 +1703,10 @@ msgstr[0] "Giác quan nguy hiểm: %d cuộc chạm trán trên đường."
 msgid "Danger sense: the road looks quiet."
 msgstr "Giác quan nguy hiểm: con đường có vẻ yên tĩnh."
 
+#. data/styles.json: lcd.about (a look sold at a style shop)
+msgid "Dark segments on a pale screen, like an old handheld game. Every mini-game starts in this look."
+msgstr "Các nét tối trên màn hình nhạt, như máy chơi game cầm tay cũ. Mọi trò chơi nhỏ đều bắt đầu với diện mạo này."
+
 msgid "Dark trenches out here: heavier fish bite more, and they run bigger."
 msgstr "Ngoài này có rãnh sâu tối: cá nặng cắn câu nhiều hơn, và to hơn."
 
@@ -1873,6 +1888,10 @@ msgstr "%d"
 #. data/inns.json: names.Sundeath.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Drenched in Perfume Hotel"
 msgstr "Drenched in Perfume Hotel"
+
+#. data/styles.json: driftwood.name (a look sold at a style shop)
+msgid "Driftwood"
+msgstr "Gỗ trôi"
 
 #. data/roundies.json: cocona_shell.about
 msgid "Drinks in the cities come in these; when you're done, you let it float away downstream."
@@ -2291,6 +2310,10 @@ msgstr "Forrday"
 msgid "Forway"
 msgstr "Forway"
 
+#. data/styles.json: blueprint.name (a look sold at a style shop)
+msgid "Forway Blueprint"
+msgstr "Bản vẽ Forway"
+
 #, c-format
 msgid "Forway called in your debt. The interest has stopped, but until it's paid, %d%% of everything you sell or hand in goes to Forway, and this embassy only takes payments."
 msgstr "Forway đã đòi nợ của bạn. Tiền lãi đã dừng, nhưng cho đến khi trả xong, %d%% mọi thứ bạn bán hay nộp sẽ về tay Forway, và đại sứ quán này chỉ nhận tiền trả nợ."
@@ -2402,6 +2425,10 @@ msgstr "Freeish"
 msgid "Freeish Bay, Forkwaters and Lukewarm Lake"
 msgstr "Freeish Bay, Forkwaters và Lukewarm Lake"
 
+#. data/styles.json: phosphor.name (a look sold at a style shop)
+msgid "Freeish Phosphor"
+msgstr "Lân quang Freeish"
+
 #. data/road_events.json: omens.tracks (a sign or a rumour on the road)
 msgid "Fresh tracks cross the road. Something big came this way."
 msgstr "Dấu chân mới cắt ngang con đường. Có thứ gì to lớn vừa đi qua."
@@ -2467,6 +2494,10 @@ msgstr "Trò chơi"
 #. data/places.json: Gandew.name
 msgid "Gandew"
 msgstr "Gandew"
+
+#. data/styles.json: amber.name (a look sold at a style shop)
+msgid "Gandew Amber"
+msgstr "Hổ phách Gandew"
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Gannday"
@@ -2627,6 +2658,10 @@ msgstr "Lắc hay lắm!"
 #. data/inns.json: names.Freeish.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Green Circle Hotel"
 msgstr "Green Circle Hotel"
+
+#. data/styles.json: phosphor.about (a look sold at a style shop)
+msgid "Green phosphor on a black screen, Freeish's green."
+msgstr "Lân quang xanh lục trên màn hình đen, màu xanh của Freeish."
 
 #. data/achievements.json: hot_meals.about
 msgid "Grill 10 fish to a turn."
@@ -3165,6 +3200,9 @@ msgstr "Vào vợt!"
 
 msgid "In town"
 msgstr "Trong thị trấn"
+
+msgid "In use"
+msgstr "Đang dùng"
 
 msgid "In!"
 msgstr "Vào!"
@@ -3795,6 +3833,9 @@ msgstr "Midwater và Eastreach"
 msgid "Midwater and Otherside Strait"
 msgstr "Midwater và Otherside Strait"
 
+msgid "Mini-games"
+msgstr "Trò chơi nhỏ"
+
 msgid "Miss"
 msgstr "Trượt"
 
@@ -3944,6 +3985,9 @@ msgstr "Chưa’thấy’bao’giờ’"
 
 msgid "New bounties every day, and every embassy posts its own."
 msgstr "Tiền thưởng mới mỗi ngày, mỗi đại sứ quán có phần riêng."
+
+msgid "New looks, paid in balls. They don't take up backpack space, and you can switch back any time."
+msgstr "Diện mạo mới, trả bằng bi. Không chiếm chỗ trong ba lô, và bạn có thể đổi lại bất cứ lúc nào."
 
 #. data/inns.json: names.Ganyrami.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "New Name Inn"
@@ -4114,6 +4158,9 @@ msgstr "Không phải cá"
 msgid "Not caught yet."
 msgstr "Chưa câu được."
 
+msgid "Not enough balls."
+msgstr "Không đủ bi."
+
 msgid "Not enough money for it yet"
 msgstr "Chưa đủ tiền"
 
@@ -4223,6 +4270,10 @@ msgstr "Ba lô vải dầu"
 
 msgid "OK"
 msgstr "Ổn"
+
+#. data/styles.json: old_as_gabiro.name (a look sold at a style shop)
+msgid "Old as Gabiro"
+msgstr "Cũ như Gabiro"
 
 #. data/junk.json: junk_old_boot.name (junk or treasure from the World Lore)
 msgid "Old Boot"
@@ -4570,6 +4621,10 @@ msgstr "Trận vật lộn tạm cho loài cá chính truyện. Đuổi theo v�
 msgid "Plain"
 msgstr "Trơn"
 
+#. data/styles.json: driftwood.about (a look sold at a style shop)
+msgid "Planks from the shore, nails and all."
+msgstr "Tấm ván nhặt ngoài bờ, còn nguyên cả đinh."
+
 msgid "Play"
 msgstr "Chơi"
 
@@ -4598,6 +4653,10 @@ msgstr "Chơi bằng tay cầm hay hơn"
 
 msgid "PlayStation"
 msgstr "PlayStation"
+
+#. data/styles.json: lcd.name (a look sold at a style shop)
+msgid "Pocket LCD"
+msgstr "LCD bỏ túi"
 
 #, c-format
 msgid "Pre-production build %s"
@@ -4692,6 +4751,10 @@ msgstr "Mưa"
 msgid "Rain runs right off it. Sinoi wakes up dry and rested."
 msgstr "Mưa trôi tuột đi. Sinoi thức dậy khô ráo và khỏe khoắn."
 
+#. data/styles.json: sea_glass.about (a look sold at a style shop)
+msgid "Raised blue keys, like glass worn smooth by the sea."
+msgstr "Phím xanh nổi, như mảnh kính được biển mài nhẵn."
+
 #. data/junk.json: junk_rakuja_gel.name (junk or treasure from the World Lore)
 #. data/crafting.json: rakuja_gel.name (a recipe: something Sinoi makes out of junk)
 msgid "Rakuja Gel"
@@ -4757,6 +4820,10 @@ msgstr "Bản lưu dựng sẵn"
 #. data/inns.json: names.Forway.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Red Corner Hotel"
 msgstr "Red Corner Hotel"
+
+#. data/styles.json: crimson.about (a look sold at a style shop)
+msgid "Red light on black, Tolerideme's red."
+msgstr "Ánh đỏ trên nền đen, màu đỏ của Tolerideme."
 
 #. data/fight_modes.json: reef_slide.name
 msgid "Reef Slide"
@@ -4891,6 +4958,10 @@ msgstr "Cần câu"
 
 msgid "Room"
 msgstr "Chỗ"
+
+#. data/styles.json: rope.name (a look sold at a style shop)
+msgid "Rope & brass"
+msgstr "Dây thừng & đồng thau"
 
 msgid "Rough"
 msgstr "Ngủ ngoài trời"
@@ -5232,6 +5303,10 @@ msgstr "*nguệch ngoạc*"
 #. data/road_events.json: sea_fog.title (an event on the road; kid friendly, plain words)
 msgid "Sea fog"
 msgstr "Sương mù trên biển"
+
+#. data/styles.json: sea_glass.name (a look sold at a style shop)
+msgid "Sea glass"
+msgstr "Kính biển"
 
 #. data/achievements.json: sea_legs.name
 msgid "Sea Legs"
@@ -5984,6 +6059,12 @@ msgstr "Thẻ %d"
 msgid "Tackle"
 msgstr "Đồ câu"
 
+msgid "Tailor"
+msgstr "Thợ may"
+
+msgid "Tailor shop"
+msgstr "Tiệm may"
+
 #. data/fish.json: tainhamu.name
 msgid "Tainhamu"
 msgstr "Tainhamu"
@@ -6218,6 +6299,10 @@ msgstr "Cá bơi phía trước và để lại vệt nước. Giữ ngón tay t
 msgid "The Floating Egua Hotel"
 msgstr "The Floating Egua Hotel"
 
+#. data/styles.json: old_as_gabiro.about (a look sold at a style shop)
+msgid "The full-colour look the box was first painted in, with each season's colours."
+msgstr "Diện mạo đủ màu mà chiếc hộp được tô lúc đầu, với màu của từng mùa."
+
 msgid "The game closed unexpectedly"
 msgstr "Trò chơi đã đóng bất ngờ"
 
@@ -6249,6 +6334,9 @@ msgstr "Thuyền Chung của vương quốc: giá vé thường. Ngoài biển k
 
 msgid "The kingdom's Shared Wagon: the plain fare, and he sleeps where it stops."
 msgstr "Xe Chung của vương quốc: giá vé thường, và ông ngủ ở nơi xe dừng."
+
+msgid "The kingdom's tailors dress up the game: new looks bought with balls, for the buttons and the mini-games. They don't take up backpack space, and you can switch back any time. Each kingdom sells its own."
+msgstr "Thợ may của vương quốc thay áo cho trò chơi: diện mạo mới mua bằng bi, cho các nút và trò chơi nhỏ. Không chiếm chỗ trong ba lô, và bạn có thể đổi lại bất cứ lúc nào. Mỗi vương quốc bán kiểu riêng."
 
 msgid "The last pearl is paid. His badge is clear and the embassies serve him again, but Forway won't lend to him again."
 msgstr "Bi Pearl cuối cùng đã trả xong. Huy hiệu của anh đã sạch và các đại sứ quán lại phục vụ anh, nhưng Forway sẽ không cho anh vay nữa."
@@ -6525,6 +6613,10 @@ msgstr "Hôm nay. %s"
 msgid "Tolerideme"
 msgstr "Tolerideme"
 
+#. data/styles.json: crimson.name (a look sold at a style shop)
+msgid "Tolerideme Red"
+msgstr "Đỏ Tolerideme"
+
 #. data/fish.json: trutawa.region
 #. data/fish.json: hash_trutawa.region
 msgid "Tolerideme Sea and Fost Run"
@@ -6752,6 +6844,9 @@ msgstr "Đã mở khóa: %s"
 
 msgid "Up through the ice!"
 msgstr "Lên xuyên qua lớp băng!"
+
+msgid "Use"
+msgstr "Dùng"
 
 msgid "Used by himself"
 msgstr "Cậu tự dùng"
@@ -6982,6 +7077,10 @@ msgstr "San hô trắng nghiền mịn và đóng vào một lọ gel nari rỗn
 #. data/crafting.json: white_ink.name (a recipe: something Sinoi makes out of junk)
 msgid "White Ink"
 msgstr "Mực trắng"
+
+#. data/styles.json: blueprint.about (a look sold at a style shop)
+msgid "White lines on blueprint paper, the way Forway draws up everything."
+msgstr "Nét trắng trên giấy bản vẽ, cách Forway vẽ mọi thứ."
 
 msgid "White Roundie"
 msgstr "White Roundie"

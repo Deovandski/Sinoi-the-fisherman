@@ -119,7 +119,7 @@ Every new mode is in `game/data/fight_modes.json`, can be picked on the fight-bo
 | # | Mode | Status |
 | --- | --- | --- |
 | 1 | **Leap Run** (was Leap Run: Hold; id `leap_hold`) | Built (batch 1), then changed after Deo's playtest (#177): no longer gaps between rocks but a wave of current to follow. Hold anywhere to swim up, let go to sink, and keep the fish inside the wave (Wave Trail turned round). No finger gap. The tap version (Leap Run) is cut |
-| 2 | River Run | Built (batch 1): 3 lanes when easy, 4 from the middle level up. No finger gap (#177) |
+| 2 | River Run | Built (batch 1): 3 lanes when easy, 4 from the middle level up. No finger gap (#177). **Isometric since #576** (Deo: "Check into making it isometric, but still keeping the vibe that we currently have. Something akin to the Tiger Electronics Sonic 3D Blast"): a 2:1 camera with the river from the box's top-right corner to the bottom-left, raised banks, trees and branches over the water, the fish's own sprite (Sinoi in Dodge the Herd) lifted off its shadow over a log and only its fin showing under a branch. The logic didn't change, only the drawing. In the LCD look it draws its own handheld screen: black segments stepping from slot to slot over a printed backdrop, faint ghosts of every segment |
 | 3 | Current Crossing | Built (batch 2): tap to hop a row, swipe to sidestep or hop back; dawdling lets the current drag at the line. No finger gap (#177) |
 | 4 | Deep Drop | Built (batch 2): steer the sinking lure around the fish and jellies coming up with the slider at the bottom of the box (#177: only the slider steers, so it's clear where the finger goes; no finger gap); every few metres without a bump fills the meter |
 | 5 | Coral Spiral | Built (batch 2): slide along the strip at the top of the box to turn the coral (#177: only the strip turns it; no finger gap); three gaps in a row make a dive through the next ring; four bounces on the same coral drain a little |
@@ -175,3 +175,12 @@ Every row in the research table comes from public descriptions of those games, c
 [Tiny Wings (Pocket Gamer)](https://www.pocketgamer.com/tiny-wings-hd/review/),
 [Dave the Diver mini-games (Gamepressure)](https://www.gamepressure.com/dave-the-diver/mini-games/z010d74),
 and `Deovandski/Deovandski`'s `src/components/reusable/README.md`.
+
+## Looks: every mini-game in a style (#576)
+
+Deo, 2026-12-11: "do the same LCD style as the default for all minigames. Then add 4 other as optional styles. The current style will be called 'Old as Gabiro' and be something the user can buy."
+
+- **One shader for every game** (`shaders/box_style.gdshader`, settings in `data/styles.json`, kind `minigames`). No mode was redrawn, and the Ready games' scripts are untouched. The box's water becomes the screen's backdrop. Everything else becomes ink in three steps, by how much it stands out (an LCD: dark ink on a pale screen) or how bright it is (a glowing screen). The fight's own signals (the gold target, good green, bad red, cyan, the white touches) each get an ink of their own, so they still read apart.
+- **Pocket LCD** is the default for every game. River Run draws its own LCD (segments in slots, ghosts), like the Tiger handhelds.
+- **For sale at the tailor shops** (one per kingdom, in its own colour): **Old as Gabiro** at Sanbi (today's full colour, with the seasons; Gabiro Sanbi Royal is Vol 1's old scientist), **Forway Blueprint**, **Gandew Amber**, **Freeish Phosphor** and **Tolerideme Red**.
+- **Debug › Fish games** has a look button to try each without buying it, for the session (the land games' screen follows).

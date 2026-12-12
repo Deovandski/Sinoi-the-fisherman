@@ -121,7 +121,13 @@ var _view: Control
 var season := "":
 	set(value):
 		season = value
-		_apply_season()
+		_apply_look()
+## The mini-games' look (issue #576, data/styles.json kind "minigames"): ""
+## follows the player's (Styles.look()); a test or a screen can pick one.
+var look := "":
+	set(value):
+		look = value
+		_apply_look()
 var _overlay: Control
 var _preview: ModePreview
 var _banner_kind := ""    # the section banner's touch helper (issue #333)
@@ -175,7 +181,7 @@ func _ready() -> void:
 	_view.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_view.draw.connect(_draw_box)
 	add_child(_view)
-	_apply_season()
+	_apply_look()
 	_overlay = Control.new()
 	_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -303,7 +309,8 @@ func line_target() -> Vector2:
 
 
 const SEASON_SHADER := "res://shaders/season_box.gdshader"
-## The season shader is the game's only custom shader. Under it, each kind of
+const STYLE_SHADER := "res://shaders/box_style.gdshader"
+## The season shader (and since #576 the look's) are the game's only custom shaders. Under one, each kind of
 ## drawing (rectangles, lines, circles, polygons, text, pictures) is compiled
 ## the first time it's used, and mid-fight that froze a frame and the notes
 ## jumped (issue #447). So the first time a mini-game shows in a session, one
@@ -316,14 +323,69 @@ static var _warm_since := -1   # when the warm-up started (msec), -1 not yet
 const BOX_WATER := Color("16324a")
 
 
-## Puts the season's colours on the box (a shader on the pad), or takes them off.
-func _apply_season() -> void:
+## The look in use: this stage's own, else the player's.
+func look_id() -> String:
+	return look if look != "" else Styles.look()
+
+
+## Dresses the box in its look (issue #576): the look's shader, or for the
+## full-colour look ("Old as Gabiro") the season's colours (#173). A mode that
+## draws a look itself (River Run's LCD) gets none. The intro card's preview
+## gets the same.
+func _apply_look() -> void:
 	if _view == null:
 		return
+	var id := look_id()
+	if mode != null:
+		mode.look = id
+	var m: Material = null
+	if mode != null and mode.own_look(id):
+		m = null
+	elif Styles.look_settings(id).is_empty():
+		m = _season_material()
+	else:
+		m = _style_material(Styles.look_settings(id))
+	_view.material = m
+	if _preview != null:
+		_preview.set_look(m, id)
+
+
+## The signal colours, in the order a look's "signals" lists their inks.
+const SIGNALS := [FightMode.GOLD, FightMode.GREEN, FightMode.RED, FightMode.CYAN, FightMode.WHITE]
+
+
+func _style_material(settings: Dictionary) -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = load(STYLE_SHADER)
+	m.set_shader_parameter("glow", str(settings.get("screen", "lcd")) == "glow")
+	m.set_shader_parameter("backdrop", Color(str(settings.get("backdrop", "a3b49b"))))
+	m.set_shader_parameter("ink", Color(str(settings.get("ink", "232b23"))))
+	m.set_shader_parameter("water", BOX_WATER)
+	var to: Array = settings.get("signals", [])
+	var inks := []
+	for i in SIGNALS.size():
+		inks.append(Color(str(to[i])) if i < to.size() else Color(str(settings.get("ink", "232b23"))))
+	m.set_shader_parameter("keep", PackedColorArray(SIGNALS))
+	m.set_shader_parameter("keep_to", PackedColorArray(inks))
+	m.set_shader_parameter("keep_count", SIGNALS.size())
+	m.set_shader_parameter("grid", float(settings.get("grid", 0.0)))
+	m.set_shader_parameter("scanlines", float(settings.get("scanlines", 0.0)))
+	m.set_shader_parameter("px", _screen_scale())
+	return m
+
+
+## How many window pixels one game pixel takes, for the look's dot matrix.
+func _screen_scale() -> float:
+	if not is_inside_tree():
+		return 1.0
+	return maxf(1.0, roundf(get_viewport().get_screen_transform().get_scale().x))
+
+
+## The season's colours on the box, or none.
+func _season_material() -> ShaderMaterial:
 	var look := FightCatalog.season_look(season)
 	if look.is_empty():
-		_view.material = null
-		return
+		return null
 	var m := ShaderMaterial.new()
 	m.shader = load(SEASON_SHADER)
 	m.set_shader_parameter("water_from", BOX_WATER)
@@ -337,7 +399,7 @@ func _apply_season() -> void:
 	var keep := [FightMode.GOLD, FightMode.GREEN, FightMode.RED, FightMode.CYAN, FightMode.WHITE]
 	m.set_shader_parameter("keep", PackedColorArray(keep))
 	m.set_shader_parameter("keep_count", keep.size())
-	_view.material = m
+	return m
 
 
 ## A touch that missed the place where the finger goes (issue #255): under
@@ -394,6 +456,7 @@ func _set_mode(new_mode: FightMode) -> void:
 		_release_pad_touches(false)
 	mode = new_mode
 	mode.side = _side
+	_apply_look()
 	_gap = FightCatalog.gap(mode.id)
 	_helper = null
 	_cursor.clear()
@@ -416,6 +479,8 @@ func _layout() -> void:
 		mode.side = _side
 	_view.position = box_rect().position
 	_view.size = box_rect().size
+	if _view.material is ShaderMaterial and (_view.material as ShaderMaterial).shader != null and (_view.material as ShaderMaterial).shader.resource_path == STYLE_SHADER:
+		(_view.material as ShaderMaterial).set_shader_parameter("px", _screen_scale())   # the look's dot matrix (#576)
 	if _preview != null:
 		var spot: Rect2 = _card_layout().preview
 		_preview.position = spot.position

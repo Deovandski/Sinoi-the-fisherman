@@ -21,12 +21,12 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02 and 2026-12-11:
 - **Heading from alpha into beta:** prepare to **lock the save format for 1.0**: review every key, remove placeholders and write the final version of this page.
 - **From 1.0 on:** the format is locked; changes must be additive and always migrate (`_migrate()` comes back then, with tests from the 1.0 format on).
 
-## Version 51 (current)
+## Version 54 (current)
 
 ```json
 {
   "format": "sinoi-save",
-  "version": 51,
+  "version": 54,
   "game_version": "0.2",
   "created_at": "2026-11-08T13:00:00",
   "updated_at": "2026-11-08T13:05:12",
@@ -75,6 +75,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02 and 2026-12-11:
     "magatum": { "caught": 1, "pearls_total": 14, "biggest_cm": 142.0, "biggest_quality": 2, "best_quality": 2, "first_caught_at": "2026-11-08T13:04:50", "last_caught_at": "2026-11-08T13:04:50" }
   },
   "seen_modes": ["reel_spin", "land:run_for_it"],
+  "styles": {"owned": ["sea_glass"], "buttons": "sea_glass"},
   "settings": {
     "timing_forgiveness": 0,
     "left_handed": false,
@@ -132,6 +133,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02 and 2026-12-11:
 | `play.roundie` | object | Today's White Roundie visit: `day`, `place` and `given` (fish it has eaten today; it takes `gifts_per_visit`). A new day or place starts it again. Issue #161. |
 | `play.news_seen` | array | Heads-ups already shown, so each shows once: `festival|<first day>|<days before>` for the White Roundie festival (20 and 10 days before). Issue #164. |
 | `seen_modes` | array | The mini-games the player has met (issue #347): a fight mode's id (`reel_spin`), or `land:<id>` for a land game. The first time one shows, its intro card holds 3 s whatever the player touches. A game over keeps it. |
+| `styles` | object | Looks bought with balls at a style shop (issue #581, `data/styles.json`; since version 54): `owned` (the ids bought; a default style, Driftwood, is owned without being listed) and one key per kind of look with the id in use (`buttons`: every screen's buttons; `minigames`: the fight box's look, issue #576, `lcd` by default). A style he doesn't own, or one no longer in the data, falls back to the default. A game over keeps it. The same record is also kept on the device, apart from the save, in `user://styles.json` (Deovandski: "do both. Both save and device."): anything it owns is owned in every save, and a save with no `styles` uses its picks, so a new game or a reset (#514) keeps what was bought. Missing means nothing bought and the defaults in use. |
 | `achievements` | object | Achievements (issue #136, `data/achievements.json`): `stats` (counts such as `fish_caught`, `night_caught`, `hash_caught`, `fish_sold`, `bounties`, `circles`, `forway_repaid`, `shark_repaid`, `sapphire_inn`, `slept_outside`; highest values `pearls_held`, `level`, `day`; and the lists `species` and `places`) and `unlocked` (achievement id: the date it was unlocked). A game over keeps it. |
 | `play.game_over` | bool | The loan sharks came: Play shows the game over screen until the player starts again from zero. |
 | `play.made_it` | int | The day the good ending was shown (0: not yet): Sinoi made it to the date in `data/calendar.json` `good_ending` (Asa 1st, 1025 A.G.) without a game over, and the Play map showed it once. Issue #321. |
@@ -224,10 +226,11 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02 and 2026-12-11:
 | 51 | Shiny fish from Fost Run (issue #360): a catch-log entry and a backpack piece's data can have `"shiny": true`, its backpack item ends in `_shiny` (`karkoi_shiny`, `karkoi_young_shiny`), and a journal entry can count `shiny`. Nothing changes in an older save. |
 | 52 | Crafting (issue #351): `play` gains `craft_seen` (the materials Sinoi has held, so their recipes show) and `crafted` (what a craft left on the line: `bait`, the bites cut bait still makes sooner, and `gel`, Rakuja gel on the reel until the fishing trip ends). A made item in `play.backpack` is a junk piece whose `data` adds `"crafted": true` and its `quality`. Missing means nothing seen and nothing on the line. |
 | 53 | The reset (issue #514; Deovandski, 2026-12-11: "Anyone that has an older version has to start a fresh game"). Nothing in the format changed. Until 1.0 a save from an older version no longer loads: the game keeps it as `user://save.older.json`, starts fresh and says so once; an import says it's from an older version. |
+| 54 | `styles`: the looks bought at a style shop and the one in use for each kind (issue #581: Forway sells the Sea glass and Rope & brass buttons). |
 
 ## Import rules
 
-- Must parse as a JSON object, under 32 MB (imports only, issue #134: the game's own local save has no size limit, so a long game is never thrown away; 32 MB is about 200,000 catches), with `format` = `sinoi-save` and a `version` from 1 to the current version (42).
+- Must parse as a JSON object, under 32 MB (imports only, issue #134: the game's own local save has no size limit, so a long game is never thrown away; 32 MB is about 200,000 catches), with `format` = `sinoi-save` and a `version` from 1 to the current version (54).
 - Missing keys are filled with defaults. Values of the wrong type fall back to the default. Unknown keys are kept, so newer fields survive a round trip through an older build of the same version.
 - A rejected import leaves the current save untouched.
 - A local save the game can't read (damaged, or from a newer version) is copied to `user://save.unreadable.json` before a fresh game starts, so the fresh game's first save doesn't destroy it.

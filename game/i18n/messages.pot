@@ -281,6 +281,10 @@ msgid_plural "A nari gel that gives Sinoi someone else's face for %d nights: the
 msgstr[0] ""
 msgstr[1] ""
 
+#. data/styles.json: rope.about (a look sold at a style shop)
+msgid "A navy panel in a rope frame, with brass knots on the corners."
+msgstr ""
+
 #: scripts/fight/modes/knot_tying.gd
 msgid "A neat knot!"
 msgstr ""
@@ -699,6 +703,10 @@ msgstr ""
 
 #. data/credits.json: tagline (the text the main menu's Share sends)
 msgid "An active, touch-first pixel-art fishing game set in the world of #HusbandOutWorld."
+msgstr ""
+
+#. data/styles.json: amber.about (a look sold at a style shop)
+msgid "An amber screen glowing in the dark, Gandew's orange."
 msgstr ""
 
 #. data/fish.json: luchuka.description
@@ -1194,6 +1202,10 @@ msgstr ""
 msgid "Button style"
 msgstr ""
 
+#: scripts/style_shop_screen.gd
+msgid "Buttons"
+msgstr ""
+
 #: scripts/shark_screen.gd
 #, c-format
 msgid "Buy Fake Skin: %s"
@@ -1205,6 +1217,7 @@ msgid "Buy time: %s"
 msgstr ""
 
 #: scripts/market_screen.gd
+#: scripts/style_shop_screen.gd
 #, c-format
 msgid "Buy: %s"
 msgstr ""
@@ -1999,6 +2012,10 @@ msgstr[1] ""
 msgid "Danger sense: the road looks quiet."
 msgstr ""
 
+#. data/styles.json: lcd.about (a look sold at a style shop)
+msgid "Dark segments on a pale screen, like an old handheld game. Every mini-game starts in this look."
+msgstr ""
+
 #: scripts/boat_chart.gd
 msgid "Dark trenches out here: heavier fish bite more, and they run bigger."
 msgstr ""
@@ -2219,6 +2236,10 @@ msgstr ""
 
 #. data/inns.json: names.Sundeath.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Drenched in Perfume Hotel"
+msgstr ""
+
+#. data/styles.json: driftwood.name (a look sold at a style shop)
+msgid "Driftwood"
 msgstr ""
 
 #. data/roundies.json: cocona_shell.about
@@ -2711,6 +2732,10 @@ msgstr ""
 msgid "Forway"
 msgstr ""
 
+#. data/styles.json: blueprint.name (a look sold at a style shop)
+msgid "Forway Blueprint"
+msgstr ""
+
 #: scripts/embassy_screen.gd
 #, c-format
 msgid "Forway called in your debt. The interest has stopped, but until it's paid, %d%% of everything you sell or hand in goes to Forway, and this embassy only takes payments."
@@ -2847,6 +2872,10 @@ msgstr ""
 msgid "Freeish Bay, Forkwaters and Lukewarm Lake"
 msgstr ""
 
+#. data/styles.json: phosphor.name (a look sold at a style shop)
+msgid "Freeish Phosphor"
+msgstr ""
+
 #. data/road_events.json: omens.tracks (a sign or a rumour on the road)
 msgid "Fresh tracks cross the road. Something big came this way."
 msgstr ""
@@ -2921,6 +2950,10 @@ msgstr ""
 
 #. data/places.json: Gandew.name
 msgid "Gandew"
+msgstr ""
+
+#. data/styles.json: amber.name (a look sold at a style shop)
+msgid "Gandew Amber"
 msgstr ""
 
 #. data/calendar.json: weekday (a name: written by sound)
@@ -3101,6 +3134,10 @@ msgstr ""
 
 #. data/inns.json: names.Freeish.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Green Circle Hotel"
+msgstr ""
+
+#. data/styles.json: phosphor.about (a look sold at a style shop)
+msgid "Green phosphor on a black screen, Freeish's green."
 msgstr ""
 
 #. data/achievements.json: hot_meals.about
@@ -3713,6 +3750,10 @@ msgstr ""
 
 #: scripts/inns_test.gd
 msgid "In town"
+msgstr ""
+
+#: scripts/style_shop_screen.gd
+msgid "In use"
 msgstr ""
 
 #: scripts/fight/modes/cast_length.gd
@@ -4341,6 +4382,7 @@ msgstr ""
 #: scripts/roundie_screen.gd
 #: scripts/shark_screen.gd
 #: scripts/sinoi_screen.gd
+#: scripts/style_shop_screen.gd
 #: scripts/trip_screen.gd
 msgid "< Map"
 msgstr ""
@@ -4469,6 +4511,10 @@ msgstr ""
 #. data/fish.json: ormorea.region
 #. data/fish.json: hash_ormorea.region
 msgid "Midwater and Otherside Strait"
+msgstr ""
+
+#: scripts/style_shop_screen.gd
+msgid "Mini-games"
 msgstr ""
 
 #: scripts/fight/modes/beat_notes.gd
@@ -4652,6 +4698,10 @@ msgstr ""
 
 #: scripts/embassy_screen.gd
 msgid "New bounties every day, and every embassy posts its own."
+msgstr ""
+
+#: scripts/style_shop_screen.gd
+msgid "New looks, paid in balls. They don't take up backpack space, and you can switch back any time."
 msgstr ""
 
 #. data/inns.json: names.Ganyrami.amethyst (an inn's name: write it by sound, as the glossary spells names)
@@ -4860,6 +4910,10 @@ msgstr ""
 msgid "Not caught yet."
 msgstr ""
 
+#: scripts/style_shop_screen.gd
+msgid "Not enough balls."
+msgstr ""
+
 #: scripts/map/market_counter.gd
 msgid "Not enough money for it yet"
 msgstr ""
@@ -5002,6 +5056,10 @@ msgstr ""
 #: scripts/touch_test.gd
 #: scripts/ui/explain_dialog.gd
 msgid "OK"
+msgstr ""
+
+#. data/styles.json: old_as_gabiro.name (a look sold at a style shop)
+msgid "Old as Gabiro"
 msgstr ""
 
 #. data/junk.json: junk_old_boot.name (junk or treasure from the World Lore)
@@ -5413,6 +5471,10 @@ msgstr ""
 msgid "Plain"
 msgstr ""
 
+#. data/styles.json: driftwood.about (a look sold at a style shop)
+msgid "Planks from the shore, nails and all."
+msgstr ""
+
 #: scripts/land_test.gd
 #: scripts/main.gd
 #: scripts/road_test.gd
@@ -5448,6 +5510,10 @@ msgstr ""
 
 #: scripts/ui/controls_panel.gd
 msgid "PlayStation"
+msgstr ""
+
+#. data/styles.json: lcd.name (a look sold at a style shop)
+msgid "Pocket LCD"
 msgstr ""
 
 #: scripts/main.gd
@@ -5556,6 +5622,10 @@ msgstr ""
 msgid "Rain runs right off it. Sinoi wakes up dry and rested."
 msgstr ""
 
+#. data/styles.json: sea_glass.about (a look sold at a style shop)
+msgid "Raised blue keys, like glass worn smooth by the sea."
+msgstr ""
+
 #. data/junk.json: junk_rakuja_gel.name (junk or treasure from the World Lore)
 #. data/crafting.json: rakuja_gel.name (a recipe: something Sinoi makes out of junk)
 #: scripts/trip_screen.gd
@@ -5628,6 +5698,10 @@ msgstr ""
 
 #. data/inns.json: names.Forway.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Red Corner Hotel"
+msgstr ""
+
+#. data/styles.json: crimson.about (a look sold at a style shop)
+msgid "Red light on black, Tolerideme's red."
 msgstr ""
 
 #. data/fight_modes.json: reef_slide.name
@@ -5794,6 +5868,10 @@ msgstr ""
 
 #: scripts/ui/explainers.gd
 msgid "Room"
+msgstr ""
+
+#. data/styles.json: rope.name (a look sold at a style shop)
+msgid "Rope & brass"
 msgstr ""
 
 #: scripts/debug_menu.gd
@@ -6185,6 +6263,10 @@ msgstr ""
 
 #. data/road_events.json: sea_fog.title (an event on the road; kid friendly, plain words)
 msgid "Sea fog"
+msgstr ""
+
+#. data/styles.json: sea_glass.name (a look sold at a style shop)
+msgid "Sea glass"
 msgstr ""
 
 #. data/achievements.json: sea_legs.name
@@ -7087,6 +7169,16 @@ msgstr ""
 msgid "Tackle"
 msgstr ""
 
+#: scripts/play_map.gd
+msgid "Tailor"
+msgstr ""
+
+#: scripts/play_map.gd
+#: scripts/style_shop_screen.gd
+#: scripts/ui/explainers.gd
+msgid "Tailor shop"
+msgstr ""
+
 #. data/fish.json: tainhamu.name
 msgid "Tainhamu"
 msgstr ""
@@ -7357,6 +7449,10 @@ msgstr ""
 msgid "The Floating Egua Hotel"
 msgstr ""
 
+#. data/styles.json: old_as_gabiro.about (a look sold at a style shop)
+msgid "The full-colour look the box was first painted in, with each season's colours."
+msgstr ""
+
 #: scripts/ui/report_panel.gd
 msgid "The game closed unexpectedly"
 msgstr ""
@@ -7395,6 +7491,10 @@ msgstr ""
 
 #: scripts/play_map.gd
 msgid "The kingdom's Shared Wagon: the plain fare, and he sleeps where it stops."
+msgstr ""
+
+#: scripts/ui/explainers.gd
+msgid "The kingdom's tailors dress up the game: new looks bought with balls, for the buttons and the mini-games. They don't take up backpack space, and you can switch back any time. Each kingdom sells its own."
 msgstr ""
 
 #: scripts/play_map.gd
@@ -7728,6 +7828,10 @@ msgstr ""
 msgid "Tolerideme"
 msgstr ""
 
+#. data/styles.json: crimson.name (a look sold at a style shop)
+msgid "Tolerideme Red"
+msgstr ""
+
 #. data/fish.json: trutawa.region
 #. data/fish.json: hash_trutawa.region
 msgid "Tolerideme Sea and Fost Run"
@@ -7998,6 +8102,10 @@ msgstr ""
 msgid "Up through the ice!"
 msgstr ""
 
+#: scripts/style_shop_screen.gd
+msgid "Use"
+msgstr ""
+
 #: scripts/backpack/pack_overlay.gd
 msgid "Used by himself"
 msgstr ""
@@ -8261,6 +8369,10 @@ msgstr ""
 #. data/junk.json: junk_white_ink.name (junk or treasure from the World Lore)
 #. data/crafting.json: white_ink.name (a recipe: something Sinoi makes out of junk)
 msgid "White Ink"
+msgstr ""
+
+#. data/styles.json: blueprint.about (a look sold at a style shop)
+msgid "White lines on blueprint paper, the way Forway draws up everything."
 msgstr ""
 
 #: scripts/roundie_screen.gd
