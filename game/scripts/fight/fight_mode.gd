@@ -252,6 +252,15 @@ func pad_spot(stick: Vector2, band: float) -> Vector2:
 var on_buttons := false
 
 
+## A game a mouse plays with its buttons (#604; Deovandski, of Braid the
+## Rope and Tap Tempo: "on mouse the user can use the left click for center
+## click, and right click for outer click"): a spot in the box for
+## MOUSE_BUTTON_LEFT and/or MOUSE_BUTTON_RIGHT. A click with that button
+## lands there, wherever the pointer is. {}: a click lands where it is.
+func mouse_spots() -> Dictionary:
+	return {}
+
+
 ## Where a press-and-hold or tap-anywhere game's player is fixed (#600):
 ## a controller's A and a mouse's click play there, with a flashing button
 ## or ring on it, and there's no cursor to move. INF: the box's middle.

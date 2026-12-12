@@ -42,6 +42,7 @@ func _initialize() -> void:
 	_easier()
 	_own_buttons()
 	_fixed_spot()
+	_mouse_buttons()
 	_pad.fake = {}
 	_pad.use("touch")
 	if _failures == 0:
@@ -315,6 +316,32 @@ func _fixed_spot() -> void:
 	_pad.fake = {}
 	_pad.use("pad")
 	cast.free()
+
+
+## Tap Tempo on a mouse (#604): the left click plays the centre, the right
+## click the edge, wherever the pointer is; no CPU second finger.
+func _mouse_buttons() -> void:
+	_pad.use("mouse")
+	var stage := _stage("tap_tempo")
+	_run(stage, 0.05)
+	_check(not stage.helper_on(), "mouse buttons: no helper in Tap Tempo")
+	var m = stage.mode
+	stage._press(0, stage.box_rect().position + Vector2(3, 3), true)
+	var left: Vector2 = stage._to_pad(stage._touches[0])
+	_check(m.region(left) == m.Kind.CENTER, "mouse buttons: a left click anywhere plays the centre")
+	stage._press(0, stage.box_rect().position + Vector2(3, 3), false)
+	var right := InputEventMouseButton.new()
+	right.button_index = MOUSE_BUTTON_RIGHT
+	right.pressed = true
+	right.position = stage.global_position + Vector2(5, 5)
+	stage._input(right)
+	_check(stage._touches.has(FightStage.MOUSE_RIGHT) and m.region(stage._to_pad(stage._touches[FightStage.MOUSE_RIGHT])) == m.Kind.EDGE, "mouse buttons: a right click anywhere plays the edge")
+	right = right.duplicate()
+	right.pressed = false
+	stage._input(right)
+	_check(not stage._touches.has(FightStage.MOUSE_RIGHT), "mouse buttons: letting go lifts it")
+	_pad.use("pad")
+	stage.free()
 
 
 func _two_fingers() -> void:
