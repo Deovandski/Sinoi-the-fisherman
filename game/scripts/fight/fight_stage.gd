@@ -338,6 +338,7 @@ func _apply_look() -> void:
 	var id := look_id()
 	if mode != null:
 		mode.look = id
+		mode.screen_tint = Color(_season_tint(), _season_tint().a * float(Styles.look_settings(id).get("season_tint", 0.0)))
 	var m: Material = null
 	if mode != null and mode.own_look(id):
 		m = null
@@ -358,7 +359,9 @@ func _style_material(settings: Dictionary) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	m.shader = load(STYLE_SHADER)
 	m.set_shader_parameter("glow", str(settings.get("screen", "lcd")) == "glow")
-	m.set_shader_parameter("backdrop", Color(str(settings.get("backdrop", "a3b49b"))))
+	var tint := _season_tint()
+	var backdrop := Color(str(settings.get("backdrop", "a3b49b")))
+	m.set_shader_parameter("backdrop", backdrop.lerp(Color(tint, 1.0), tint.a * float(settings.get("season_tint", 0.0))))
 	m.set_shader_parameter("ink", Color(str(settings.get("ink", "232b23"))))
 	m.set_shader_parameter("water", BOX_WATER)
 	var to: Array = settings.get("signals", [])
@@ -379,6 +382,14 @@ func _screen_scale() -> float:
 	if not is_inside_tree():
 		return 1.0
 	return maxf(1.0, roundf(get_viewport().get_screen_transform().get_scale().x))
+
+
+## The season's tint (its colour, with alpha 1), or clear with no season: the
+## LCD leans its screen to it (Deovandski, #576: "yes" to the LCD taking a
+## season tint).
+func _season_tint() -> Color:
+	var look := FightCatalog.season_look(season)
+	return Color(str(look.tint)) if look.has("tint") else Color(0, 0, 0, 0)
 
 
 ## The season's colours on the box, or none.

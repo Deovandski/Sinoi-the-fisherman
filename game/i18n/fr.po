@@ -635,10 +635,6 @@ msgstr "Moulinet Amethyst"
 msgid "An active, touch-first pixel-art fishing game set in the world of #HusbandOutWorld."
 msgstr "Un jeu de pêche actif en pixel art, pensé pour le tactile, dans le monde de #HusbandOutWorld."
 
-#. data/styles.json: amber.about (a look sold at a style shop)
-msgid "An amber screen glowing in the dark, Gandew's orange."
-msgstr "Un écran ambre qui brille dans le noir, l'orange de Gandew."
-
 #. data/fish.json: luchuka.description
 msgid "An ambush hunter of the reeds. Cut it out of the weeds, then reel it in."
 msgstr "Un chasseur à l’affût dans les roseaux. Coupe-le des herbes, puis ramène-le."
@@ -1736,8 +1732,8 @@ msgid "Danger sense: the road looks quiet."
 msgstr "Sens du danger : la route a l'air calme."
 
 #. data/styles.json: lcd.about (a look sold at a style shop)
-msgid "Dark segments on a pale screen, like an old handheld game. Every mini-game starts in this look."
-msgstr "Des segments sombres sur un écran pâle, comme un vieux jeu de poche. Chaque mini-jeu commence avec ce look."
+msgid "Dark segments on a pale screen, like an old handheld game, leaning to each season's colour. Every mini-game starts in this look."
+msgstr "Des segments sombres sur un écran pâle, comme un vieux jeu de poche, teintés de la couleur de chaque saison. Chaque mini-jeu commence avec ce look."
 
 msgid "Dark trenches out here: heavier fish bite more, and they run bigger."
 msgstr "Des fosses sombres au large : les poissons plus lourds mordent plus, et ils sont plus gros."
@@ -1832,6 +1828,10 @@ msgstr "deovandski.com"
 #. data/fight_modes.json: depth_lane.name
 msgid "Depth Lane"
 msgstr "Couloir de profondeur"
+
+#. data/styles.json: desert.about (a look sold at a style shop)
+msgid "Desert gold glowing on a dark screen, Gandew's gold."
+msgstr "De l'or du désert qui brille sur un écran sombre, l'or de Gandew."
 
 msgid "Device language"
 msgstr "Langue de l'appareil"
@@ -2344,10 +2344,6 @@ msgstr "Forrday"
 msgid "Forway"
 msgstr "Forway"
 
-#. data/styles.json: blueprint.name (a look sold at a style shop)
-msgid "Forway Blueprint"
-msgstr "Plan de Forway"
-
 #, c-format
 msgid "Forway called in your debt. The interest has stopped, but until it's paid, %d%% of everything you sell or hand in goes to Forway, and this embassy only takes payments."
 msgstr "Forway a réclamé ta dette. Les intérêts sont arrêtés, mais jusqu’à ce qu’elle soit payée, %d%% de tout ce que tu vends ou remets va à Forway, et cette ambassade n’accepte que les paiements."
@@ -2459,9 +2455,9 @@ msgstr "Freeish"
 msgid "Freeish Bay, Forkwaters and Lukewarm Lake"
 msgstr "Freeish Bay, Forkwaters et Lukewarm Lake"
 
-#. data/styles.json: phosphor.name (a look sold at a style shop)
-msgid "Freeish Phosphor"
-msgstr "Phosphore de Freeish"
+#. data/styles.json: greenish.name (a look sold at a style shop)
+msgid "Freeish Greenish"
+msgstr "Verdâtre de Freeish"
 
 #. data/road_events.json: omens.tracks (a sign or a rumour on the road)
 msgid "Fresh tracks cross the road. Something big came this way."
@@ -2530,9 +2526,9 @@ msgstr "Jeux"
 msgid "Gandew"
 msgstr "Gandew"
 
-#. data/styles.json: amber.name (a look sold at a style shop)
-msgid "Gandew Amber"
-msgstr "Ambre de Gandew"
+#. data/styles.json: desert.name (a look sold at a style shop)
+msgid "Gandew Desert"
+msgstr "Désert de Gandew"
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Gannday"
@@ -2694,9 +2690,9 @@ msgstr "Belle secousse !"
 msgid "Green Circle Hotel"
 msgstr "Green Circle Hotel"
 
-#. data/styles.json: phosphor.about (a look sold at a style shop)
-msgid "Green phosphor on a black screen, Freeish's green."
-msgstr "Du phosphore vert sur écran noir, le vert de Freeish."
+#. data/styles.json: greenish.about (a look sold at a style shop)
+msgid "Green light on a black screen, Freeish's green."
+msgstr "Une lumière verte sur écran noir, le vert de Freeish."
 
 #. data/achievements.json: hot_meals.about
 msgid "Grill 10 fish to a turn."
@@ -4868,7 +4864,7 @@ msgstr "Sauvegardes prêtes"
 msgid "Red Corner Hotel"
 msgstr "Red Corner Hotel"
 
-#. data/styles.json: crimson.about (a look sold at a style shop)
+#. data/styles.json: red.about (a look sold at a style shop)
 msgid "Red light on black, Tolerideme's red."
 msgstr "Une lumière rouge sur du noir, le rouge de Tolerideme."
 
@@ -5242,6 +5238,10 @@ msgstr "Baie de Sanbi"
 #. data/fish.json: hash_tainhamu.region
 msgid "Sanbi Bay and Midwater"
 msgstr "Sanbi Bay et Midwater"
+
+#. data/styles.json: bluish.name (a look sold at a style shop)
+msgid "Sanbi Bluish"
+msgstr "Bleuté de Sanbi"
 
 #. data/spots.json: sanbi_docks.name
 msgid "Sanbi docks"
@@ -6667,7 +6667,7 @@ msgstr "Aujourd'hui. %s"
 msgid "Tolerideme"
 msgstr "Tolerideme"
 
-#. data/styles.json: crimson.name (a look sold at a style shop)
+#. data/styles.json: red.name (a look sold at a style shop)
 msgid "Tolerideme Red"
 msgstr "Rouge de Tolerideme"
 
@@ -7133,9 +7133,9 @@ msgstr "Corail blanc broyé fin et mis dans une fiole de gel nari vide : l'encre
 msgid "White Ink"
 msgstr "Encre blanche"
 
-#. data/styles.json: blueprint.about (a look sold at a style shop)
-msgid "White lines on blueprint paper, the way Forway draws up everything."
-msgstr "Des lignes blanches sur papier calque bleu, comme Forway dessine tout."
+#. data/styles.json: bluish.about (a look sold at a style shop)
+msgid "White lines on blue paper, Sanbi's blue."
+msgstr "Des lignes blanches sur papier bleu, le bleu de Sanbi."
 
 msgid "White Roundie"
 msgstr "White Roundie"

@@ -5,7 +5,7 @@ extends Control
 ## under that look's shader, so the player sees the look before buying it.
 ## The full-colour look shows as it is.
 ##
-##   var s := LookSwatch.new("phosphor")
+##   var s := LookSwatch.new("greenish")
 
 const SIZE := Vector2(40, 30)
 

@@ -210,6 +210,22 @@ var _origin := Vector2.ZERO
 static var _silhouettes := {}   # texture -> its INK silhouette (the LCD's fish)
 
 
+var _printed_for := Color(0, 0, 0, 0)
+var _printed_cache: Dictionary = PRINTED
+
+
+## The LCD's printed backdrop, leaning to the season's tint (screen_tint).
+func _printed() -> Dictionary:
+	if screen_tint.a <= 0.0:
+		return PRINTED
+	if screen_tint != _printed_for:
+		_printed_for = screen_tint
+		_printed_cache = {}
+		for key in PRINTED:
+			_printed_cache[key] = (PRINTED[key] as Color).lerp(Color(screen_tint, 1.0), screen_tint.a)
+	return _printed_cache
+
+
 func own_look(look_id: String) -> bool:
 	return look_id == Styles.LCD
 
@@ -296,7 +312,7 @@ func _seen(at: Vector2) -> bool:
 
 func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
 	_cv = canvas
-	_c = PRINTED if _lcd() else PIXEL
+	_c = _printed() if _lcd() else PIXEL
 	_set_origin()
 	var k := _k()
 	canvas.draw_set_transform(Vector2.ZERO, 0.0, Vector2(k, k))

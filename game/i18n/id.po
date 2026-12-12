@@ -633,10 +633,6 @@ msgstr "Reel Amethyst"
 msgid "An active, touch-first pixel-art fishing game set in the world of #HusbandOutWorld."
 msgstr "Game memancing pixel art yang aktif dan mengutamakan layar sentuh, berlatar dunia #HusbandOutWorld."
 
-#. data/styles.json: amber.about (a look sold at a style shop)
-msgid "An amber screen glowing in the dark, Gandew's orange."
-msgstr "Layar kuning sawo yang menyala dalam gelap, jingga Gandew."
-
 #. data/fish.json: luchuka.description
 msgid "An ambush hunter of the reeds. Cut it out of the weeds, then reel it in."
 msgstr "Pemburu penyergap di rumpun buluh. Potong ia keluar dari rumput air, lalu gulung."
@@ -1704,8 +1700,8 @@ msgid "Danger sense: the road looks quiet."
 msgstr "Indra bahaya: jalannya terlihat tenang."
 
 #. data/styles.json: lcd.about (a look sold at a style shop)
-msgid "Dark segments on a pale screen, like an old handheld game. Every mini-game starts in this look."
-msgstr "Segmen gelap di layar pucat, seperti gim genggam lawas. Setiap permainan mini dimulai dengan tampilan ini."
+msgid "Dark segments on a pale screen, like an old handheld game, leaning to each season's colour. Every mini-game starts in this look."
+msgstr "Segmen gelap di layar pucat, seperti gim genggam lawas, condong ke warna tiap musim. Setiap permainan mini dimulai dengan tampilan ini."
 
 msgid "Dark trenches out here: heavier fish bite more, and they run bigger."
 msgstr "Palung gelap di sini: ikan yang lebih berat lebih sering menggigit, dan lebih besar."
@@ -1800,6 +1796,10 @@ msgstr "deovandski.com"
 #. data/fight_modes.json: depth_lane.name
 msgid "Depth Lane"
 msgstr "Jalur Kedalaman"
+
+#. data/styles.json: desert.about (a look sold at a style shop)
+msgid "Desert gold glowing on a dark screen, Gandew's gold."
+msgstr "Emas gurun yang menyala di layar gelap, emas Gandew."
 
 msgid "Device language"
 msgstr "Bahasa perangkat"
@@ -2310,10 +2310,6 @@ msgstr "Forrday"
 msgid "Forway"
 msgstr "Forway"
 
-#. data/styles.json: blueprint.name (a look sold at a style shop)
-msgid "Forway Blueprint"
-msgstr "Cetak Biru Forway"
-
 #, c-format
 msgid "Forway called in your debt. The interest has stopped, but until it's paid, %d%% of everything you sell or hand in goes to Forway, and this embassy only takes payments."
 msgstr "Forway telah menagih utangmu. Bunga sudah berhenti, tetapi sampai lunas, %d%% dari semua yang kamu jual atau serahkan masuk ke Forway, dan kedutaan ini hanya menerima pembayaran."
@@ -2425,9 +2421,9 @@ msgstr "Freeish"
 msgid "Freeish Bay, Forkwaters and Lukewarm Lake"
 msgstr "Freeish Bay, Forkwaters dan Lukewarm Lake"
 
-#. data/styles.json: phosphor.name (a look sold at a style shop)
-msgid "Freeish Phosphor"
-msgstr "Fosfor Freeish"
+#. data/styles.json: greenish.name (a look sold at a style shop)
+msgid "Freeish Greenish"
+msgstr "Kehijauan Freeish"
 
 #. data/road_events.json: omens.tracks (a sign or a rumour on the road)
 msgid "Fresh tracks cross the road. Something big came this way."
@@ -2495,9 +2491,9 @@ msgstr "Permainan"
 msgid "Gandew"
 msgstr "Gandew"
 
-#. data/styles.json: amber.name (a look sold at a style shop)
-msgid "Gandew Amber"
-msgstr "Kuning Sawo Gandew"
+#. data/styles.json: desert.name (a look sold at a style shop)
+msgid "Gandew Desert"
+msgstr "Gurun Gandew"
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Gannday"
@@ -2659,9 +2655,9 @@ msgstr "Kocokan mantap!"
 msgid "Green Circle Hotel"
 msgstr "Green Circle Hotel"
 
-#. data/styles.json: phosphor.about (a look sold at a style shop)
-msgid "Green phosphor on a black screen, Freeish's green."
-msgstr "Fosfor hijau di layar hitam, hijau Freeish."
+#. data/styles.json: greenish.about (a look sold at a style shop)
+msgid "Green light on a black screen, Freeish's green."
+msgstr "Cahaya hijau di layar hitam, hijau Freeish."
 
 #. data/achievements.json: hot_meals.about
 msgid "Grill 10 fish to a turn."
@@ -4821,7 +4817,7 @@ msgstr "Simpanan siap pakai"
 msgid "Red Corner Hotel"
 msgstr "Red Corner Hotel"
 
-#. data/styles.json: crimson.about (a look sold at a style shop)
+#. data/styles.json: red.about (a look sold at a style shop)
 msgid "Red light on black, Tolerideme's red."
 msgstr "Cahaya merah di atas hitam, merah Tolerideme."
 
@@ -5195,6 +5191,10 @@ msgstr "Teluk Sanbi"
 #. data/fish.json: hash_tainhamu.region
 msgid "Sanbi Bay and Midwater"
 msgstr "Sanbi Bay dan Midwater"
+
+#. data/styles.json: bluish.name (a look sold at a style shop)
+msgid "Sanbi Bluish"
+msgstr "Kebiruan Sanbi"
 
 #. data/spots.json: sanbi_docks.name
 msgid "Sanbi docks"
@@ -6613,7 +6613,7 @@ msgstr "Hari ini. %s"
 msgid "Tolerideme"
 msgstr "Tolerideme"
 
-#. data/styles.json: crimson.name (a look sold at a style shop)
+#. data/styles.json: red.name (a look sold at a style shop)
 msgid "Tolerideme Red"
 msgstr "Merah Tolerideme"
 
@@ -7078,9 +7078,9 @@ msgstr "Karang putih ditumbuk halus dan dimasukkan ke botol gel nari kosong: tin
 msgid "White Ink"
 msgstr "Tinta Putih"
 
-#. data/styles.json: blueprint.about (a look sold at a style shop)
-msgid "White lines on blueprint paper, the way Forway draws up everything."
-msgstr "Garis putih di kertas cetak biru, cara Forway menggambar segalanya."
+#. data/styles.json: bluish.about (a look sold at a style shop)
+msgid "White lines on blue paper, Sanbi's blue."
+msgstr "Garis putih di kertas biru, biru Sanbi."
 
 msgid "White Roundie"
 msgstr "White Roundie"

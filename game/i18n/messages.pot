@@ -705,10 +705,6 @@ msgstr ""
 msgid "An active, touch-first pixel-art fishing game set in the world of #HusbandOutWorld."
 msgstr ""
 
-#. data/styles.json: amber.about (a look sold at a style shop)
-msgid "An amber screen glowing in the dark, Gandew's orange."
-msgstr ""
-
 #. data/fish.json: luchuka.description
 msgid "An ambush hunter of the reeds. Cut it out of the weeds, then reel it in."
 msgstr ""
@@ -2013,7 +2009,7 @@ msgid "Danger sense: the road looks quiet."
 msgstr ""
 
 #. data/styles.json: lcd.about (a look sold at a style shop)
-msgid "Dark segments on a pale screen, like an old handheld game. Every mini-game starts in this look."
+msgid "Dark segments on a pale screen, like an old handheld game, leaning to each season's colour. Every mini-game starts in this look."
 msgstr ""
 
 #: scripts/boat_chart.gd
@@ -2127,6 +2123,10 @@ msgstr ""
 
 #. data/fight_modes.json: depth_lane.name
 msgid "Depth Lane"
+msgstr ""
+
+#. data/styles.json: desert.about (a look sold at a style shop)
+msgid "Desert gold glowing on a dark screen, Gandew's gold."
 msgstr ""
 
 #: scripts/ui/settings_panel.gd
@@ -2732,10 +2732,6 @@ msgstr ""
 msgid "Forway"
 msgstr ""
 
-#. data/styles.json: blueprint.name (a look sold at a style shop)
-msgid "Forway Blueprint"
-msgstr ""
-
 #: scripts/embassy_screen.gd
 #, c-format
 msgid "Forway called in your debt. The interest has stopped, but until it's paid, %d%% of everything you sell or hand in goes to Forway, and this embassy only takes payments."
@@ -2872,8 +2868,8 @@ msgstr ""
 msgid "Freeish Bay, Forkwaters and Lukewarm Lake"
 msgstr ""
 
-#. data/styles.json: phosphor.name (a look sold at a style shop)
-msgid "Freeish Phosphor"
+#. data/styles.json: greenish.name (a look sold at a style shop)
+msgid "Freeish Greenish"
 msgstr ""
 
 #. data/road_events.json: omens.tracks (a sign or a rumour on the road)
@@ -2952,8 +2948,8 @@ msgstr ""
 msgid "Gandew"
 msgstr ""
 
-#. data/styles.json: amber.name (a look sold at a style shop)
-msgid "Gandew Amber"
+#. data/styles.json: desert.name (a look sold at a style shop)
+msgid "Gandew Desert"
 msgstr ""
 
 #. data/calendar.json: weekday (a name: written by sound)
@@ -3136,8 +3132,8 @@ msgstr ""
 msgid "Green Circle Hotel"
 msgstr ""
 
-#. data/styles.json: phosphor.about (a look sold at a style shop)
-msgid "Green phosphor on a black screen, Freeish's green."
+#. data/styles.json: greenish.about (a look sold at a style shop)
+msgid "Green light on a black screen, Freeish's green."
 msgstr ""
 
 #. data/achievements.json: hot_meals.about
@@ -5700,7 +5696,7 @@ msgstr ""
 msgid "Red Corner Hotel"
 msgstr ""
 
-#. data/styles.json: crimson.about (a look sold at a style shop)
+#. data/styles.json: red.about (a look sold at a style shop)
 msgid "Red light on black, Tolerideme's red."
 msgstr ""
 
@@ -6147,6 +6143,10 @@ msgstr ""
 #. data/fish.json: tainhamu.region
 #. data/fish.json: hash_tainhamu.region
 msgid "Sanbi Bay and Midwater"
+msgstr ""
+
+#. data/styles.json: bluish.name (a look sold at a style shop)
+msgid "Sanbi Bluish"
 msgstr ""
 
 #. data/spots.json: sanbi_docks.name
@@ -7828,7 +7828,7 @@ msgstr ""
 msgid "Tolerideme"
 msgstr ""
 
-#. data/styles.json: crimson.name (a look sold at a style shop)
+#. data/styles.json: red.name (a look sold at a style shop)
 msgid "Tolerideme Red"
 msgstr ""
 
@@ -8371,8 +8371,8 @@ msgstr ""
 msgid "White Ink"
 msgstr ""
 
-#. data/styles.json: blueprint.about (a look sold at a style shop)
-msgid "White lines on blueprint paper, the way Forway draws up everything."
+#. data/styles.json: bluish.about (a look sold at a style shop)
+msgid "White lines on blue paper, Sanbi's blue."
 msgstr ""
 
 #: scripts/roundie_screen.gd

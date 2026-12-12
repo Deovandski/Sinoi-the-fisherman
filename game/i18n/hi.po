@@ -635,10 +635,6 @@ msgstr "एमेथिस्ट रील"
 msgid "An active, touch-first pixel-art fishing game set in the world of #HusbandOutWorld."
 msgstr "#HusbandOutWorld की दुनिया में बसा एक सक्रिय, टच-फ़र्स्ट पिक्सेल-आर्ट मछली पकड़ने का गेम।"
 
-#. data/styles.json: amber.about (a look sold at a style shop)
-msgid "An amber screen glowing in the dark, Gandew's orange."
-msgstr "अँधेरे में चमकती कहरुबाई स्क्रीन, गैंड्यू का नारंगी।"
-
 #. data/fish.json: luchuka.description
 msgid "An ambush hunter of the reeds. Cut it out of the weeds, then reel it in."
 msgstr "सरकंडों में घात लगाने वाली शिकारी। उसे खरपतवार से काटकर निकालो, फिर खींचो।"
@@ -1736,8 +1732,8 @@ msgid "Danger sense: the road looks quiet."
 msgstr "ख़तरे की भनक: रास्ता शांत लगता है।"
 
 #. data/styles.json: lcd.about (a look sold at a style shop)
-msgid "Dark segments on a pale screen, like an old handheld game. Every mini-game starts in this look."
-msgstr "हल्की स्क्रीन पर गहरे खंड, किसी पुराने हाथ वाले खेल जैसे। हर छोटा खेल इसी रूप से शुरू होता है।"
+msgid "Dark segments on a pale screen, like an old handheld game, leaning to each season's colour. Every mini-game starts in this look."
+msgstr "हल्की स्क्रीन पर गहरे खंड, किसी पुराने हाथ वाले खेल जैसे, हर मौसम के रंग की ओर झुके हुए। हर छोटा खेल इसी रूप से शुरू होता है।"
 
 msgid "Dark trenches out here: heavier fish bite more, and they run bigger."
 msgstr "यहाँ अँधेरी खाइयाँ हैं: भारी मछलियाँ ज़्यादा काटती हैं, और बड़ी होती हैं।"
@@ -1832,6 +1828,10 @@ msgstr "deovandski.com"
 #. data/fight_modes.json: depth_lane.name
 msgid "Depth Lane"
 msgstr "गहराई की लेन"
+
+#. data/styles.json: desert.about (a look sold at a style shop)
+msgid "Desert gold glowing on a dark screen, Gandew's gold."
+msgstr "अँधेरी स्क्रीन पर चमकता रेगिस्तानी सोना, गैंड्यू का सुनहरा।"
 
 msgid "Device language"
 msgstr "डिवाइस की भाषा"
@@ -2344,10 +2344,6 @@ msgstr "फ़ॉरडे"
 msgid "Forway"
 msgstr "फ़ॉरवे"
 
-#. data/styles.json: blueprint.name (a look sold at a style shop)
-msgid "Forway Blueprint"
-msgstr "फ़ॉरवे ब्लूप्रिंट"
-
 #, c-format
 msgid "Forway called in your debt. The interest has stopped, but until it's paid, %d%% of everything you sell or hand in goes to Forway, and this embassy only takes payments."
 msgstr "फ़ॉरवे ने तुम्हारा क़र्ज़ वसूलना शुरू कर दिया है। ब्याज रुक गया है, पर जब तक यह चुकता नहीं होता, तुम जो कुछ बेचते या सौंपते हो उसका %d%% फ़ॉरवे को जाता है, और यह दूतावास सिर्फ़ भुगतान लेता है।"
@@ -2459,9 +2455,9 @@ msgstr "फ़्रीइश"
 msgid "Freeish Bay, Forkwaters and Lukewarm Lake"
 msgstr "फ़्रीइश बे, फ़ोर्कवॉटर्स और ल्यूकवॉर्म झील"
 
-#. data/styles.json: phosphor.name (a look sold at a style shop)
-msgid "Freeish Phosphor"
-msgstr "फ़्रीइश फ़ॉस्फ़र"
+#. data/styles.json: greenish.name (a look sold at a style shop)
+msgid "Freeish Greenish"
+msgstr "फ़्रीइश हरियाला"
 
 #. data/road_events.json: omens.tracks (a sign or a rumour on the road)
 msgid "Fresh tracks cross the road. Something big came this way."
@@ -2530,9 +2526,9 @@ msgstr "खेल"
 msgid "Gandew"
 msgstr "गैंड्यू"
 
-#. data/styles.json: amber.name (a look sold at a style shop)
-msgid "Gandew Amber"
-msgstr "गैंड्यू कहरुबा"
+#. data/styles.json: desert.name (a look sold at a style shop)
+msgid "Gandew Desert"
+msgstr "गैंड्यू रेगिस्तान"
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Gannday"
@@ -2694,9 +2690,9 @@ msgstr "बढ़िया हिलाया!"
 msgid "Green Circle Hotel"
 msgstr "ग्रीन सर्कल होटल"
 
-#. data/styles.json: phosphor.about (a look sold at a style shop)
-msgid "Green phosphor on a black screen, Freeish's green."
-msgstr "काली स्क्रीन पर हरा फ़ॉस्फ़र, फ़्रीइश का हरा।"
+#. data/styles.json: greenish.about (a look sold at a style shop)
+msgid "Green light on a black screen, Freeish's green."
+msgstr "काली स्क्रीन पर हरी रोशनी, फ़्रीइश का हरा।"
 
 #. data/achievements.json: hot_meals.about
 msgid "Grill 10 fish to a turn."
@@ -4868,7 +4864,7 @@ msgstr "तैयार सेव"
 msgid "Red Corner Hotel"
 msgstr "रेड कॉर्नर होटल"
 
-#. data/styles.json: crimson.about (a look sold at a style shop)
+#. data/styles.json: red.about (a look sold at a style shop)
 msgid "Red light on black, Tolerideme's red."
 msgstr "काले पर लाल रोशनी, टॉलरिडीम का लाल।"
 
@@ -5242,6 +5238,10 @@ msgstr "सनबी खाड़ी"
 #. data/fish.json: hash_tainhamu.region
 msgid "Sanbi Bay and Midwater"
 msgstr "सनबी खाड़ी और मिडवॉटर"
+
+#. data/styles.json: bluish.name (a look sold at a style shop)
+msgid "Sanbi Bluish"
+msgstr "सनबी नीला"
 
 #. data/spots.json: sanbi_docks.name
 msgid "Sanbi docks"
@@ -6667,7 +6667,7 @@ msgstr "आज। %s"
 msgid "Tolerideme"
 msgstr "टॉलरिडीम"
 
-#. data/styles.json: crimson.name (a look sold at a style shop)
+#. data/styles.json: red.name (a look sold at a style shop)
 msgid "Tolerideme Red"
 msgstr "टॉलरिडीम लाल"
 
@@ -7133,9 +7133,9 @@ msgstr "सफ़ेद मूंगा बारीक पीसकर नर�
 msgid "White Ink"
 msgstr "सफ़ेद स्याही"
 
-#. data/styles.json: blueprint.about (a look sold at a style shop)
-msgid "White lines on blueprint paper, the way Forway draws up everything."
-msgstr "ब्लूप्रिंट काग़ज़ पर सफ़ेद रेखाएँ, जैसे फ़ॉरवे सब कुछ बनाता है।"
+#. data/styles.json: bluish.about (a look sold at a style shop)
+msgid "White lines on blue paper, Sanbi's blue."
+msgstr "नीले काग़ज़ पर सफ़ेद रेखाएँ, सनबी का नीला।"
 
 msgid "White Roundie"
 msgstr "व्हाइट राउंडी"

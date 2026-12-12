@@ -222,6 +222,9 @@ func clamp_in_pad(p: Vector2, margin: float) -> Vector2:
 ## set by FightStage. Most modes never look at it: the box's shader does the
 ## work.
 var look := ""
+## The colour the look's screen leans to (its alpha: how far), for a mode
+## that draws its look itself: the season's tint on the LCD (#576).
+var screen_tint := Color(0, 0, 0, 0)
 ## The hooked fish's own 16 px art (FishFight sets it), for a mode that draws
 ## the fish itself (River Run, #576). Null in a land game or a test.
 var fish_art: Texture2D = null
