@@ -16,6 +16,7 @@ const WIDTH := 150.0
 var box: VBoxContainer
 var border := Color("9fc3d6")
 var _panel: PanelContainer
+var _scroll: ScrollContainer   # never taller than the screen (issue #560)
 
 
 ## Puts `panel` over the screen that `from` is on and builds it.
@@ -49,20 +50,42 @@ func build() -> void:
 	_panel.add_theme_stylebox_override("panel", style)
 	_panel.custom_minimum_size = Vector2(WIDTH, 0)
 	add_child(_panel)
+	# Taller than the screen (Settings › Controls in a short browser window,
+	# issue #560): the panel stops at the screen's edges and scrolls inside,
+	# following a controller's focus.
+	_scroll = ScrollContainer.new()
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_scroll.follow_focus = true
+	_panel.add_child(_scroll)
 	box = VBoxContainer.new()
 	box.add_theme_constant_override("separation", 4)
-	_panel.add_child(box)
+	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_scroll.add_child(box)
 	# Fit the panel again whenever what's in it changes size (issue #401): a
 	# button that first measures itself narrow wraps its words into a tall
 	# column, then settles on one line, and the panel kept the tall height.
 	_panel.minimum_size_changed.connect(func(): _center.call_deferred())
+	box.minimum_size_changed.connect(func(): _center.call_deferred())
+	resized.connect(func(): _center.call_deferred())
 
 
 func close() -> void:
 	queue_free()
 
 
+## Room left around the panel at the screen's edges.
+const EDGE := 4.0
+
+
 func _center() -> void:
+	if _scroll != null and box != null:
+		# As tall as what's in it, up to the screen; the scroll bar takes over past that.
+		var want := box.get_combined_minimum_size()
+		var room := size.y - EDGE * 2.0 - 12.0   # 12: the panel's own margins
+		var bar := 0.0
+		if want.y > room:
+			bar = float(_scroll.get_v_scroll_bar().get_combined_minimum_size().x) + 2.0
+		_scroll.custom_minimum_size = Vector2(want.x + bar, minf(want.y, maxf(room, 20.0)))
 	_panel.reset_size()
 	_panel.position = ((size - _panel.size) / 2.0).round()
 

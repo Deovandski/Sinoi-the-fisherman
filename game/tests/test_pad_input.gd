@@ -33,6 +33,7 @@ func _initialize() -> void:
 	_banner_fits()
 	_remapping()
 	_intro_glyphs()
+	_any_device()
 	_pad.fake = {}
 	_pad.use("touch")
 	if _failures == 0:
@@ -257,30 +258,45 @@ func _menus() -> void:
 	_pad.use("touch")
 
 
-## The pointer: the right stick moves it outside a fight, RB clicks, and it
-## hides when touch comes back.
+## The right stick outside a fight (issue #560): no pointer; it scrolls the
+## list the focus is in, and pans a map.
 func _pointer() -> void:
-	var box := Control.new()
-	box.size = Vector2(180, 320)
-	root.add_child(box)
+	var sc := ScrollContainer.new()
+	sc.size = Vector2(180, 100)
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	var col := VBoxContainer.new()
+	col.custom_minimum_size = Vector2(170, 600)
+	sc.add_child(col)
+	var b := Button.new()
+	b.text = "x"
+	col.add_child(b)
+	root.add_child(sc)
+	await process_frame
 	_pad.use("pad")
-	_pad.fake = {"stick2": Vector2(1, 0), "down2": false}
-	_pad._process(0.2)
-	var first: Vector2 = _pad.pointer_at
-	_check(first.x >= 0.0, "the right stick shows the pointer")
-	_pad._process(0.2)
-	_check(_pad.pointer_at.x > first.x, "and moves it")
-	_pad.fake = {"stick2": Vector2.ZERO, "down2": true}
-	_pad._process(0.05)
-	_check(_pad._pointer_down, "RB holds the pointer's click")
-	_pad.fake = {"stick2": Vector2.ZERO, "down2": false}
-	_pad._process(0.05)
-	_check(not _pad._pointer_down, "letting go releases it")
+	b.focus_mode = Control.FOCUS_ALL
+	b.grab_focus()
+	_pad.fake = {"stick2": Vector2(0, 1)}
+	for i in 10:
+		_pad._process(0.05)
+	_check(sc.scroll_vertical > 0, "the right stick scrolls the list the focus is in (%d)" % sc.scroll_vertical)
+	_check(not ("pointer_at" in _pad), "no pointer any more")
+	b.release_focus()
+	sc.free()
+	var map := MapView.new()
+	map.size = Vector2(180, 200)
+	root.add_child(map)
+	current_scene = map   # the map is found on the screen
+	await process_frame
+	map.zoom = 3.0
+	map.offset = Vector2(-300, -300)
+	var was := map.offset
+	_pad.fake = {"stick2": Vector2(1, 0)}
+	_pad._process(0.1)
+	_check(map.offset != was, "the right stick pans a map")
 	_pad.fake = {}
 	_pad.use("touch")
-	_pad._process(0.05)
-	_check(_pad.pointer_at.x < 0.0, "touch hides the pointer")
-	box.free()
+	current_scene = null
+	map.free()
 
 
 ## The helper's banner is a sentence: in any language it fits the card,
@@ -368,6 +384,23 @@ func _button(b: int) -> InputEventJoypadButton:
 	e.button_index = b
 	e.pressed = true
 	return e
+
+
+## Every controller, not just the first (issue #560: in the browser on
+## Windows, A did nothing on controller 1).
+func _any_device() -> void:
+	for dev in [0, 1, 2, 5]:
+		for want in [["ui_accept", JOY_BUTTON_A], ["ui_cancel", JOY_BUTTON_B], ["finger_1", JOY_BUTTON_LEFT_SHOULDER], ["finger_2", JOY_BUTTON_RIGHT_SHOULDER]]:
+			var e := InputEventJoypadButton.new()
+			e.device = dev
+			e.button_index = want[1]
+			e.pressed = true
+			_check(e.is_action_pressed(want[0]), "controller %d: %s works" % [dev, want[0]])
+		var t := InputEventJoypadMotion.new()
+		t.device = dev
+		t.axis = JOY_AXIS_TRIGGER_RIGHT
+		t.axis_value = 1.0
+		_check(t.is_action_pressed("finger_2"), "controller %d: the right trigger is finger 2" % dev)
 
 
 func _check(condition: bool, label: String) -> void:

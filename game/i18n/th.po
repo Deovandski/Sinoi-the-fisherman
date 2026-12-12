@@ -1323,6 +1323,9 @@ msgstr "ติดต่อได้"
 msgid "Contract fulfilled"
 msgstr "ทำสัญญาครบแล้ว"
 
+msgid "Controller test"
+msgstr "ทดสอบจอย"
+
 #, c-format
 msgid "Controller: %s"
 msgstr "จอย: %s"
@@ -3993,6 +3996,9 @@ msgstr "โฮสเทลโนแบดจ์"
 msgid "No controller connected."
 msgstr "ไม่ได้เชื่อมต่อจอย"
 
+msgid "No controller connected. Plug one in, then press a button."
+msgstr "ยังไม่ได้ต่อจอย ต่อจอยแล้วกดปุ่ม"
+
 msgid "No demo for this mode yet"
 msgstr "โหมดนี้ยังไม่มีเดโม"
 
@@ -4596,6 +4602,9 @@ msgstr "กดอีกครั้งเพื่อแครช"
 
 msgid "Press an inn to see it on the map."
 msgstr "กดที่โรงเตี๊ยมเพื่อดูบนแผนที่"
+
+msgid "Press anything: it lights up below. B is tested here too, so hold it to leave."
+msgstr "กดอะไรก็ได้ แล้วจะสว่างขึ้นด้านล่าง ปุ่ม B ก็ทดสอบที่นี่ด้วย กดค้างไว้เพื่อออก"
 
 msgid "Press Run to start."
 msgstr "กด เริ่ม"
@@ -6229,6 +6238,9 @@ msgstr "เกวียนรวมของอาณาจักร: ค่า�
 msgid "The last pearl is paid. His badge is clear and the embassies serve him again, but Forway won't lend to him again."
 msgstr "จ่ายเพิร์ลสุดท้ายแล้ว ตราของเขาสะอาด และสถานทูตกลับมาให้บริการเขา แต่ฟอร์เวย์จะไม่ให้เขากู้อีก"
 
+msgid "The last presses"
+msgstr "การกดล่าสุด"
+
 #. data/fight_modes.json: line_guard.hint
 msgid "The line rises on its own. Drag the net to push driftwood and ice away from the bobber. They come fast and slow, from every angle, and the dark heavy ones take a harder shove."
 msgstr "สายลอยขึ้นเอง ลากสวิงเพื่อดันขอนไม้และน้ำแข็งออกจากทุ่น มันมาทั้งเร็วและช้า จากทุกทิศทาง และอันสีเข้มที่หนักต้องดันแรงกว่า"
@@ -6898,6 +6910,9 @@ msgstr "เกิดอะไรขึ้นต่อไป"
 
 msgid "What Sinoi sleeps in on the road. Move one down to buy it; a better camp means more energy in the morning. Move one of yours up to sell it back for half."
 msgstr "ของที่ซีนอยใช้นอนระหว่างทาง ลากลงเพื่อซื้อ ที่พักแรมยิ่งดี ตอนเช้ายิ่งมีพลัง ลากของคุณขึ้นเพื่อขายคืนครึ่งราคา"
+
+msgid "What the game hears"
+msgstr "สิ่งที่เกมได้รับ"
 
 msgid "What they took covered it. His badge is clear, but Forway won't lend to him again."
 msgstr "ของที่ยึดไปครอบคลุมหนี้ทั้งหมดแล้ว ตราของเขาสะอาด แต่ฟอร์เวย์จะไม่ให้เขากู้อีก"

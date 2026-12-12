@@ -61,7 +61,7 @@ These points come from its patch notes, reviews and its Steam page (sources at t
 
 ## Screen by screen
 
-Today a controller can already reach every screen (focus, A, B, the pointer). This list adds the prompts.
+A controller reaches every screen with focus, A and B (the pointer went in #560: the right stick scrolls lists and pans the map), except the backpack's drag and drop, below. This list adds the prompts.
 
 | Screen | What the prompts add |
 | --- | --- |
@@ -71,7 +71,7 @@ Today a controller can already reach every screen (focus, A, B, the pointer). Th
 | Trip (fishing scene) | Legend: A Cast and B Back, with the glyphs on the Shore/Ocean and day/night switches. The watch opens with Y |
 | Fight (every fish game and land game) | The finger glyphs on the cursor rings on the intro card, and the hold-to-start ring around them. No legend during play: the screen stays clear |
 | Catch dialog, fish pop-ups | A Keep, B Let go. Y on a fish chip opens its pop-up |
-| Backpack | Needs its own controller mode: d-pad over the cells, A to pick up and drop, a button to turn the fish, B to cancel. Today it relies on the pointer. Phase 2 |
+| Backpack | Needs its own controller mode: d-pad over the cells, A to pick up and drop, a button to turn the fish, B to cancel. Until it's built, a controller can't move pieces there (the pointer it used went in #560). Next |
 | Market, barter, embassy, inn, loans, crafting | Back and close glyphs, tabs on L1/R1, Y for the explain rows. Prices and buttons stay as they are |
 | Journal, calendar, achievements | Tabs on L1/R1, B Back, Y What's this? |
 | Story scenes (intro, Itanema, the endings, bedtime, Winga's mail) | A small "A ▸" where a tap goes on today |

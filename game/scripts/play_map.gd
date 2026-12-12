@@ -30,8 +30,7 @@ const SIDE_SLACK := 8.0                      # how far the pop-up must not fit b
 const MAP_MIN := 220.0
 ## The controller's tabs on this screen (Deo: "The user 'tabs' from the world
 ## and city panel with R1/L1"): "world" hops between places with the d-pad,
-## "place" puts focus in the panel. PadInput reads uses_shoulders and keeps
-## the pointer's click on R2 here.
+## "place" puts focus in the panel. The right stick pans the map (#560).
 var uses_shoulders := true
 var _tab := "world"
 

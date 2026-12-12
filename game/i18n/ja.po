@@ -1323,6 +1323,9 @@ msgstr "連絡できる"
 msgid "Contract fulfilled"
 msgstr "契約完了"
 
+msgid "Controller test"
+msgstr "コントローラーテスト"
+
 #, c-format
 msgid "Controller: %s"
 msgstr "コントローラー：%s"
@@ -3993,6 +3996,9 @@ msgstr "ノー・バッジ・ホステル"
 msgid "No controller connected."
 msgstr "コントローラーが接続されていません。"
 
+msgid "No controller connected. Plug one in, then press a button."
+msgstr "コントローラーが接続されていません。つないでから、ボタンを押してください。"
+
 msgid "No demo for this mode yet"
 msgstr "このモードのデモはまだない"
 
@@ -4596,6 +4602,9 @@ msgstr "もう一度押すとクラッシュ"
 
 msgid "Press an inn to see it on the map."
 msgstr "宿屋を押すと地図で見られる。"
+
+msgid "Press anything: it lights up below. B is tested here too, so hold it to leave."
+msgstr "どれでも押してみて：下で光ります。B もここで試すので、離れるときは長押ししてください。"
 
 msgid "Press Run to start."
 msgstr "「開始」を押す。"
@@ -6229,6 +6238,9 @@ msgstr "王国の乗合馬車：普通の運賃。止まった所で寝る。"
 msgid "The last pearl is paid. His badge is clear and the embassies serve him again, but Forway won't lend to him again."
 msgstr "最後のパールを返した。バッジは潔白になり、大使館もまた相手をしてくれるが、フォーウェイはもう貸してくれない。"
 
+msgid "The last presses"
+msgstr "最近の入力"
+
 #. data/fight_modes.json: line_guard.hint
 msgid "The line rises on its own. Drag the net to push driftwood and ice away from the bobber. They come fast and slow, from every angle, and the dark heavy ones take a harder shove."
 msgstr "糸はひとりでに上がっていく。網をドラッグして流木や氷を浮きから押しのけよう。速いのも遅いのも、あらゆる角度から来る。黒っぽい重いやつは強く押さないと動かない。"
@@ -6898,6 +6910,9 @@ msgstr "この先どうなる？"
 
 msgid "What Sinoi sleeps in on the road. Move one down to buy it; a better camp means more energy in the morning. Move one of yours up to sell it back for half."
 msgstr "シノイが道中で寝るための道具。下に動かすと買える。良い野営道具ほど朝の体力が多い。自分のを上に動かすと半値で売り戻せる。"
+
+msgid "What the game hears"
+msgstr "ゲームが受け取ったもの"
 
 msgid "What they took covered it. His badge is clear, but Forway won't lend to him again."
 msgstr "取られたもので借金は帳消しになった。バッジは潔白だが、フォーウェイはもう貸してくれない。"
