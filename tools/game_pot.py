@@ -155,6 +155,10 @@ def collect() -> dict:
     for moment, said in lines.items():
         for line in said:
             add(po_escape(line["say"]), None, f"#. data/sinoi_lines.json: Sinoi mumbles ({moment}). It means: {line.get('means', '')} Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).")
+    road = data("road_lines.json").get("lines", {})   # issue #626
+    for moment, said in road.items():
+        for line in said:
+            add(po_escape(line["say"]), None, f"#. data/road_lines.json: Sinoi mumbles on the road ({moment}). It means: {line.get('means', '')} Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).")
     for a in data("achievements.json").get("achievements", []):
         for key in ("name", "about"):
             add(po_escape(a[key]), None, f"#. data/achievements.json: {a['id']}.{key}")

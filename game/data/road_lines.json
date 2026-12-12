@@ -1,0 +1,92 @@
+{
+	"_about": [
+		"What Sinoi mumbles on the road (issue #626; Deovandski: \"have Sinoi say stuff (a dialog appear on top of where he is currently located.) Make a proposal for 50 phrases. They appear randomly, based on what he done, where he is going, etc.\").",
+		"The same voice as sinoi_lines.json (the series' Vol. 2: clipped, run-together words joined by apostrophes, CAPITALS when he shouts); 'means' is what each says in plain English, for translators (never shown).",
+		"These were Claude's proposal of fifty, for Deo to change or cut; he cut \"Don’lik’owin’\" (#627).",
+		"Moments: start (setting off), walk, wagon (a wagon on land), boat (on the water), ride (on his Egua), night (after he beds down), rich (300 balls or more), broke (under 15), debt (he owes the sharks or Forway), catch (three fish or more in his backpack), to_sanbi and to_forway (heading there), tired (his last energy bar), steen (a day or more without Steen).",
+		"RoadLines.pick() picks one of the moments that fit right now, then one of its lines, never the one just said.",
+		"'chance' is how often reaching a circle brings a line, 'night_chance' how often a night does, 'show' how long a line stays up (seconds)."
+	],
+	"chance": 0.45,
+	"night_chance": 0.5,
+	"show": 3.0,
+	"lines": {
+		"start": [
+			{"say": "Up’n’off’", "means": "Up and off."},
+			{"say": "*chew* …roa’s’long’", "means": "(chews his stick) The road's long."},
+			{"say": "Fis’ain’gon’walk’ta’me’", "means": "The fish aren't going to walk to me."},
+			{"say": "New’spot’, new’luck’", "means": "New spot, new luck."},
+			{"say": "Le’s’mov’", "means": "Let's move."},
+			{"say": "Pack’d’? …pack’d’", "means": "Packed? …Packed."}
+		],
+		"walk": [
+			{"say": "Ma’fee’…", "means": "My feet…"},
+			{"say": "*cough* …dus’", "means": "(coughs) Dust."},
+			{"say": "Shou’a’took’a’wag’n’", "means": "Should have taken a wagon."},
+			{"say": "One’mor’hill’…", "means": "One more hill…"}
+		],
+		"wagon": [
+			{"say": "Bum’py’…", "means": "Bumpy…"},
+			{"say": "Wake’me’wen’we’dere’", "means": "Wake me when we're there."},
+			{"say": "Driv’r’, SLOW’DOWN’!", "means": "Driver, slow down!"},
+			{"say": "*snore* …wha’? No’sleep’n’", "means": "(snores) What? I'm not sleeping."}
+		],
+		"boat": [
+			{"say": "Sea’s’cal’ today’", "means": "The sea's calm today."},
+			{"say": "Coul’fis’fro’ere’…", "means": "Could fish from here…"},
+			{"say": "Wave’s’…ugh’", "means": "Waves… ugh."},
+			{"say": "Sal’in’ma’mout’", "means": "Salt in my mouth."},
+			{"say": "Dee’wa’er’…bi’fis’dow’dere’", "means": "Deep water… big fish down there."}
+		],
+		"ride": [
+			{"say": "Eas’, gir’…eas’", "means": "Easy, girl… easy."},
+			{"say": "Goo’Egua’", "means": "Good Egua."},
+			{"say": "Don’bi’me’…", "means": "Don't bite me…"},
+			{"say": "Ma’back’…slow’er’", "means": "My back… slower."}
+		],
+		"night": [
+			{"say": "Star’s’ou’", "means": "The stars are out."},
+			{"say": "*yawn* …nigh’", "means": "(yawns) Night."},
+			{"say": "War’…fi’ne’", "means": "Warm… fine."},
+			{"say": "Who’s’snorin’? …me’?", "means": "Who's snoring? …Me?"}
+		],
+		"rich": [
+			{"say": "Pock’ts’heavy’ today’", "means": "My pockets are heavy today."},
+			{"say": "Migh’buy’a’roun’…migh’no’", "means": "Might buy a round… might not."},
+			{"say": "Ball’s’jinglin’", "means": "The balls are jingling."}
+		],
+		"broke": [
+			{"say": "No’a’sin’bal’…", "means": "Not a single ball…"},
+			{"say": "Nee’ta’sel’sumtin’", "means": "Need to sell something."},
+			{"say": "Emp’y’pock’ts’, emp’y’bell’", "means": "Empty pockets, empty belly."}
+		],
+		"debt": [
+			{"say": "Shark’s’wan’dey’ball’s’…", "means": "The sharks want their balls…"},
+			{"say": "Pay’m’…soo’. SOO’!", "means": "Pay them… soon. SOON!"}
+		],
+		"catch": [
+			{"say": "Bag’s’fulla’fis’", "means": "The bag's full of fish."},
+			{"say": "Goo’haul’ dis’ tim’", "means": "Good haul this time."},
+			{"say": "Marke’ll’pay’fo’dees’", "means": "The market will pay for these."}
+		],
+		"to_sanbi": [
+			{"say": "Hom’…", "means": "Home…"},
+			{"say": "Back’ta’Sanb’", "means": "Back to Sanbi."},
+			{"say": "Smel’da’sea’…Sanb’", "means": "I can smell the sea… Sanbi."}
+		],
+		"to_forway": [
+			{"say": "Forw’…too’many’guar’s’", "means": "Forway… too many guards."},
+			{"say": "Big’ci’y’, big’pri’es’", "means": "Big city, big prices."},
+			{"say": "Da’ban’k’…ugh’", "means": "The bank… ugh."}
+		],
+		"tired": [
+			{"say": "Ca’keep’ma’ey’s’open’", "means": "Can't keep my eyes open."},
+			{"say": "Nee’a’nap’", "means": "Need a nap."},
+			{"say": "Ol’bone’s’…", "means": "Old bones…"}
+		],
+		"steen": [
+			{"say": "Steen’…dey’go’Steen’dere’?", "means": "Steen… do they have Steen there?"},
+			{"say": "Ma’han’s’shak’n’", "means": "My hands are shaking."}
+		]
+	}
+}

@@ -947,6 +947,10 @@ msgstr ""
 msgid "Backpacks"
 msgstr ""
 
+#. data/road_lines.json: Sinoi mumbles on the road (to_sanbi). It means: Back to Sanbi. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Back’ta’Sanb’"
+msgstr ""
+
 #. data/waters.json: S9.name
 msgid "Badwater"
 msgstr ""
@@ -969,6 +973,10 @@ msgstr ""
 msgid "Bagnazu"
 msgstr ""
 
+#. data/road_lines.json: Sinoi mumbles on the road (catch). It means: The bag's full of fish. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Bag’s’fulla’fis’"
+msgstr ""
+
 #. data/places.json: Bahyum.name
 msgid "Bahyum"
 msgstr ""
@@ -979,6 +987,10 @@ msgid "Bait on the hook: %d bite left."
 msgid_plural "Bait on the hook: %d bites left."
 msgstr[0] ""
 msgstr[1] ""
+
+#. data/road_lines.json: Sinoi mumbles on the road (rich). It means: The balls are jingling. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ball’s’jinglin’"
+msgstr ""
 
 #. data/road_events.json: aldemeri_bandits.text (an event on the road; kid friendly, plain words)
 msgid "Bandits climb out of the Aldemeri ruins. They want Sinoi's tackle."
@@ -1062,6 +1074,10 @@ msgstr ""
 #: scripts/journal_screen.gd
 #, c-format
 msgid "Biggest: %.1f cm (%s)"
+msgstr ""
+
+#. data/road_lines.json: Sinoi mumbles on the road (to_forway). It means: Big city, big prices. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Big’ci’y’, big’pri’es’"
 msgstr ""
 
 #. data/access.json: captions (Sound cues on screen, the bite sound)
@@ -1197,6 +1213,10 @@ msgstr ""
 #: scripts/fight/modes/current_crossing.gd
 #: scripts/fight/modes/deep_drop.gd
 msgid "Bump!"
+msgstr ""
+
+#. data/road_lines.json: Sinoi mumbles on the road (wagon). It means: Bumpy… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Bum’py’…"
 msgstr ""
 
 #: scripts/journey_screen.gd
@@ -1431,6 +1451,10 @@ msgstr ""
 msgid "Ca’ch’it’ ’n’we’see’"
 msgstr ""
 
+#. data/road_lines.json: Sinoi mumbles on the road (tired). It means: Can't keep my eyes open. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ca’keep’ma’ey’s’open’"
+msgstr ""
+
 #: scripts/fight/modes/tap_tempo.gd
 msgid "Centre and edge at once!"
 msgstr ""
@@ -1453,6 +1477,10 @@ msgstr ""
 
 #. data/sinoi_lines.json: Sinoi mumbles (steen_out). It means: (chews) ...nothing to chew. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*chew* …nothin’t’chew’"
+msgstr ""
+
+#. data/road_lines.json: Sinoi mumbles on the road (start). It means: (chews his stick) The road's long. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "*chew* …roa’s’long’"
 msgstr ""
 
 #. data/eguas.json: child.name (an Egua: a heavy horse with a hippo's head; the name is written by sound)
@@ -1587,8 +1615,16 @@ msgstr ""
 msgid "*cough* …ca’in’"
 msgstr ""
 
+#. data/road_lines.json: Sinoi mumbles on the road (walk). It means: (coughs) Dust. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "*cough* …dus’"
+msgstr ""
+
 #: scripts/autoload/save_manager.gd
 msgid "Couldn't open that file. Try copying the save text and using Paste save."
+msgstr ""
+
+#. data/road_lines.json: Sinoi mumbles on the road (boat). It means: Could fish from here… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Coul’fis’fro’ere’…"
 msgstr ""
 
 #: scripts/bot_test.gd
@@ -2068,6 +2104,10 @@ msgstr ""
 msgid "Daytime"
 msgstr ""
 
+#. data/road_lines.json: Sinoi mumbles on the road (to_forway). It means: The bank… ugh. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Da’ban’k’…ugh’"
+msgstr ""
+
 #: scripts/ui/explainers.gd
 msgid "Deal"
 msgstr ""
@@ -2100,6 +2140,10 @@ msgstr ""
 
 #. data/fish.json: ptaina.region
 msgid "Deep ocean, near the deltas"
+msgstr ""
+
+#. data/road_lines.json: Sinoi mumbles on the road (boat). It means: Deep water… big fish down there. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Dee’wa’er’…bi’fis’dow’dere’"
 msgstr ""
 
 #. data/fish.json: karkoi.region
@@ -2219,6 +2263,10 @@ msgstr ""
 msgid "Done: %d fights in %d s."
 msgstr ""
 
+#. data/road_lines.json: Sinoi mumbles on the road (ride). It means: Don't bite me… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Don’bi’me’…"
+msgstr ""
+
 #. data/fish.json: nutaranha.lore
 msgid "Down in the Deep, where there's no light, something spins sticky webs and waits. Haul one up and the whole boat gets slimed."
 msgstr ""
@@ -2270,6 +2318,10 @@ msgstr ""
 
 #. data/roundies.json: cocona_shell.about
 msgid "Drinks in the cities come in these; when you're done, you let it float away downstream."
+msgstr ""
+
+#. data/road_lines.json: Sinoi mumbles on the road (wagon). It means: Driver, slow down! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Driv’r’, SLOW’DOWN’!"
 msgstr ""
 
 #: scripts/backpack/backpack_view.gd
@@ -2363,6 +2415,10 @@ msgstr ""
 msgid "Easy"
 msgstr ""
 
+#. data/road_lines.json: Sinoi mumbles on the road (ride). It means: Easy, girl… easy. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Eas’, gir’…eas’"
+msgstr ""
+
 #: scripts/fight/modes/wake_trail.gd
 msgid "Eat the food"
 msgstr ""
@@ -2394,6 +2450,10 @@ msgstr ""
 
 #. data/junk.json: junk_empty_nari_gel_vial.name (junk or treasure from the World Lore)
 msgid "Empty Nari Gel Vial"
+msgstr ""
+
+#. data/road_lines.json: Sinoi mumbles on the road (broke). It means: Empty pockets, empty belly. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Emp’y’pock’ts’, emp’y’bell’"
 msgstr ""
 
 #. data/places.json: Forway.fishing name (a place in the World Lore: write it as the glossary does)
@@ -2702,6 +2762,10 @@ msgstr ""
 msgid "Fishing: %s"
 msgstr ""
 
+#. data/road_lines.json: Sinoi mumbles on the road (start). It means: The fish aren't going to walk to me. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Fis’ain’gon’walk’ta’me’"
+msgstr ""
+
 #. data/sinoi_lines.json: Sinoi mumbles (wait). It means: The fish are sleeping too. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Fis’ar’slee’pin’too’"
 msgstr ""
@@ -2850,6 +2914,10 @@ msgstr ""
 
 #. data/junk.json: junk_soggy_forway_and_you.lore (a line about it)
 msgid "Forway's weekly journal, too soggy to read."
+msgstr ""
+
+#. data/road_lines.json: Sinoi mumbles on the road (to_forway). It means: Forway… too many guards. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Forw’…too’many’guar’s’"
 msgstr ""
 
 #. data/inns.json: names.Sundeath.amethyst (an inn's name: write it by sound, as the glossary spells names)
@@ -3154,8 +3222,16 @@ msgstr ""
 msgid "Goo’day’fer’em’"
 msgstr ""
 
+#. data/road_lines.json: Sinoi mumbles on the road (ride). It means: Good Egua. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Goo’Egua’"
+msgstr ""
+
 #. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Good fish. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Goo’fis’"
+msgstr ""
+
+#. data/road_lines.json: Sinoi mumbles on the road (catch). It means: Good haul this time. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Goo’haul’ dis’ tim’"
 msgstr ""
 
 #: scripts/ui/road_event_card.gd
@@ -3741,6 +3817,10 @@ msgstr ""
 msgid "Home in %s"
 msgstr ""
 
+#. data/road_lines.json: Sinoi mumbles on the road (to_sanbi). It means: Home… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Hom’…"
+msgstr ""
+
 #: scripts/fight/modes/ice_jig.gd
 #: scripts/fight/modes/reef_slide.gd
 msgid "Hooked!"
@@ -4273,6 +4353,10 @@ msgstr ""
 msgid "Level %d: a skill point to spend"
 msgstr ""
 
+#. data/road_lines.json: Sinoi mumbles on the road (start). It means: Let's move. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Le’s’mov’"
+msgstr ""
+
 #. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Let's see what bites. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Le’s’se’wha’bi’es’"
 msgstr ""
@@ -4516,6 +4600,10 @@ msgstr ""
 msgid "Markets sell them."
 msgstr ""
 
+#. data/road_lines.json: Sinoi mumbles on the road (catch). It means: The market will pay for these. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Marke’ll’pay’fo’dees’"
+msgstr ""
+
 #. data/achievements.json: master_fisher.name
 msgid "Master Fisher"
 msgstr ""
@@ -4526,6 +4614,18 @@ msgstr ""
 
 #. data/sinoi_lines.json: Sinoi mumbles (wait). It means: My back aches. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ma’back’ache’"
+msgstr ""
+
+#. data/road_lines.json: Sinoi mumbles on the road (ride). It means: My back… slower. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ma’back’…slow’er’"
+msgstr ""
+
+#. data/road_lines.json: Sinoi mumbles on the road (walk). It means: My feet… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ma’fee’…"
+msgstr ""
+
+#. data/road_lines.json: Sinoi mumbles on the road (steen). It means: My hands are shaking. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ma’han’s’shak’n’"
 msgstr ""
 
 #. data/fish.json: medgarupa.name
@@ -4606,6 +4706,10 @@ msgstr ""
 #. data/fish.json: ormorea.region
 #. data/fish.json: hash_ormorea.region
 msgid "Midwater and Otherside Strait"
+msgstr ""
+
+#. data/road_lines.json: Sinoi mumbles on the road (rich). It means: Might buy a round… might not. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Migh’buy’a’roun’…migh’no’"
 msgstr ""
 
 #: scripts/style_shop_screen.gd
@@ -4782,12 +4886,20 @@ msgstr ""
 msgid "Needs work"
 msgstr ""
 
+#. data/road_lines.json: Sinoi mumbles on the road (tired). It means: Need a nap. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Nee’a’nap’"
+msgstr ""
+
 #. data/sinoi_lines.json: Sinoi mumbles (steen_itchy). It means: I need my Steen. Now. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Nee’ma’Steen’. NOW’"
 msgstr ""
 
 #. data/sinoi_lines.json: Sinoi mumbles (tired). It means: Need sleep... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Nee’sle’p…"
+msgstr ""
+
+#. data/road_lines.json: Sinoi mumbles on the road (broke). It means: Need to sell something. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Nee’ta’sel’sumtin’"
 msgstr ""
 
 #: scripts/trip_screen.gd
@@ -4829,6 +4941,10 @@ msgstr ""
 #. data/fish.json: tobilula.region
 #. data/fish.json: hash_tobilula.region
 msgid "Newland Crossing, Aldemeri Reach and Eastreach"
+msgstr ""
+
+#. data/road_lines.json: Sinoi mumbles on the road (start). It means: New spot, new luck. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "New’spot’, new’luck’"
 msgstr ""
 
 #: scripts/ui/reel_picker.gd
@@ -5114,6 +5230,10 @@ msgstr ""
 msgid "Now"
 msgstr ""
 
+#. data/road_lines.json: Sinoi mumbles on the road (broke). It means: Not a single ball… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "No’a’sin’bal’…"
+msgstr ""
+
 #. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Not bad. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "No’bad’"
 msgstr ""
@@ -5212,6 +5332,10 @@ msgstr ""
 msgid "Old sigil"
 msgstr ""
 
+#. data/road_lines.json: Sinoi mumbles on the road (tired). It means: Old bones… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Ol’bone’s’…"
+msgstr ""
+
 #. data/sinoi_lines.json: Sinoi mumbles (tired). It means: Old bones... (coughs) Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ol’bon’s… *cough*"
 msgstr ""
@@ -5296,6 +5420,10 @@ msgstr ""
 
 #: scripts/ui/settings_panel.gd
 msgid "One-hand play"
+msgstr ""
+
+#. data/road_lines.json: Sinoi mumbles on the road (walk). It means: One more hill… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "One’mor’hill’…"
 msgstr ""
 
 #: scripts/trip_screen.gd
@@ -5427,6 +5555,10 @@ msgstr ""
 msgid "Pack the fish first"
 msgstr ""
 
+#. data/road_lines.json: Sinoi mumbles on the road (start). It means: Packed? …Packed. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Pack’d’? …pack’d’"
+msgstr ""
+
 #: scripts/embassy_screen.gd
 msgid "Paid"
 msgstr ""
@@ -5538,6 +5670,10 @@ msgstr ""
 #: scripts/shark_screen.gd
 #, c-format
 msgid "Pay what you have: %s"
+msgstr ""
+
+#. data/road_lines.json: Sinoi mumbles on the road (debt). It means: Pay them… soon. SOON! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Pay’m’…soo’. SOO’!"
 msgstr ""
 
 #: scripts/ui/money.gd
@@ -5655,6 +5791,10 @@ msgstr ""
 
 #. data/styles.json: lcd.name (a look sold at a style shop)
 msgid "Pocket LCD"
+msgstr ""
+
+#. data/road_lines.json: Sinoi mumbles on the road (rich). It means: My pockets are heavy today. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Pock’ts’heavy’ today’"
 msgstr ""
 
 #: scripts/main.gd
@@ -6272,6 +6412,10 @@ msgstr ""
 msgid "Sailors keep a live Ambiru in a barrel on deck. When it starts thrashing, they turn back to port: the storm comes in two days."
 msgstr ""
 
+#. data/road_lines.json: Sinoi mumbles on the road (boat). It means: Salt in my mouth. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Sal’in’ma’mout’"
+msgstr ""
+
 #. data/inns.json: names.Triangle.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Same Hour Inn"
 msgstr ""
@@ -6438,6 +6582,10 @@ msgstr ""
 msgid "Seasoned"
 msgstr ""
 
+#. data/road_lines.json: Sinoi mumbles on the road (boat). It means: The sea's calm today. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Sea’s’cal’ today’"
+msgstr ""
+
 #: scripts/fish_test.gd
 #: scripts/trip_screen.gd
 #, c-format
@@ -6587,6 +6735,10 @@ msgstr ""
 msgid "Shared Delta, Forkwaters and Deltamouth"
 msgstr ""
 
+#. data/road_lines.json: Sinoi mumbles on the road (debt). It means: The sharks want their balls… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Shark’s’wan’dey’ball’s’…"
+msgstr ""
+
 #. data/achievements.json: sharp_senses.name
 msgid "Sharp Senses"
 msgstr ""
@@ -6622,6 +6774,10 @@ msgstr ""
 
 #: scripts/play_map.gd
 msgid "Short on pearls? The Forway embassy lends."
+msgstr ""
+
+#. data/road_lines.json: Sinoi mumbles on the road (walk). It means: Should have taken a wagon. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Shou’a’took’a’wag’n’"
 msgstr ""
 
 #. data/sinoi_lines.json: Sinoi mumbles (wait). It means: Should have stayed in bed. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
@@ -6905,6 +7061,10 @@ msgstr ""
 msgid "Small extras: better fish, more money, rarer fish. Sinoi can carry one of each."
 msgstr ""
 
+#. data/road_lines.json: Sinoi mumbles on the road (to_sanbi). It means: I can smell the sea… Sanbi. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Smel’da’sea’…Sanb’"
+msgstr ""
+
 #. data/road_events.json: omens.smoke (a sign or a rumour on the road)
 msgid "Smoke rises far away. Someone's cooking, or something's burning."
 msgstr ""
@@ -6942,6 +7102,10 @@ msgstr ""
 
 #. data/road_events.json: crocus: a choice (a button)
 msgid "Sneak across!"
+msgstr ""
+
+#. data/road_lines.json: Sinoi mumbles on the road (wagon). It means: (snores) What? I'm not sleeping. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "*snore* …wha’? No’sleep’n’"
 msgstr ""
 
 #. data/weather.json: weather snow
@@ -7084,6 +7248,10 @@ msgstr ""
 msgid "Start again from zero"
 msgstr ""
 
+#. data/road_lines.json: Sinoi mumbles on the road (night). It means: The stars are out. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Star’s’ou’"
+msgstr ""
+
 #. data/achievements.json: royal_treatment.about
 msgid "Stay at a sapphire inn."
 msgstr ""
@@ -7128,6 +7296,10 @@ msgstr ""
 
 #. data/sinoi_lines.json: Sinoi mumbles (steen_bad). It means: Steen! A single ball's worth of Steen! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "STEEN’! SIN’BAL’O’STEEN’!"
+msgstr ""
+
+#. data/road_lines.json: Sinoi mumbles on the road (steen). It means: Steen… do they have Steen there? Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Steen’…dey’go’Steen’dere’?"
 msgstr ""
 
 #. data/fight_modes.json: wake_trail.hint
@@ -8303,6 +8475,10 @@ msgstr ""
 msgid "Up through the ice!"
 msgstr ""
 
+#. data/road_lines.json: Sinoi mumbles on the road (start). It means: Up and off. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Up’n’off’"
+msgstr ""
+
 #: scripts/style_shop_screen.gd
 msgid "Use"
 msgstr ""
@@ -8382,6 +8558,10 @@ msgstr ""
 msgid "Wake with %d more energy."
 msgstr ""
 
+#. data/road_lines.json: Sinoi mumbles on the road (wagon). It means: Wake me when we're there. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Wake’me’wen’we’dere’"
+msgstr ""
+
 #: scripts/map/travel.gd
 msgid "Walk"
 msgstr ""
@@ -8435,6 +8615,10 @@ msgstr ""
 msgid "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder."
 msgstr ""
 
+#. data/road_lines.json: Sinoi mumbles on the road (night). It means: Warm… fine. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "War’…fi’ne’"
+msgstr ""
+
 #: scripts/play_map.gd
 #: scripts/world_map.gd
 #, c-format
@@ -8455,6 +8639,10 @@ msgstr ""
 
 #. data/fight_modes.json: wave_ride.name
 msgid "Wave Ride"
+msgstr ""
+
+#. data/road_lines.json: Sinoi mumbles on the road (boat). It means: Waves… ugh. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Wave’s’…ugh’"
 msgstr ""
 
 #. data/sinoi_lines.json: Sinoi mumbles (wait). It means: Waiting... waiting... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
@@ -8621,6 +8809,10 @@ msgstr ""
 msgid "WHOA’—bi’un’!"
 msgstr ""
 
+#. data/road_lines.json: Sinoi mumbles on the road (night). It means: Who's snoring? …Me? Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "Who’s’snorin’? …me’?"
+msgstr ""
+
 #: scripts/ui/settings_panel.gd
 msgid "Wider hit windows and targets in the rhythm and tap games."
 msgstr ""
@@ -8785,6 +8977,10 @@ msgstr ""
 
 #. data/sinoi_lines.json: Sinoi mumbles (tired). It means: (yawns) ...my eyes are heavy... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*yawn* …ey’s’heavy…"
+msgstr ""
+
+#. data/road_lines.json: Sinoi mumbles on the road (night). It means: (yawns) Night. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
+msgid "*yawn* …nigh’"
 msgstr ""
 
 #: scripts/world_map.gd

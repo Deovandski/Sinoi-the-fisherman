@@ -57,6 +57,7 @@ func _init() -> void:
 	_test_effects()
 	_test_danger_sense()
 	_test_school()
+	_test_road_lines_626()
 	if _failures == 0:
 		print("All road event tests passed.")
 	quit(1 if _failures > 0 else 0)
@@ -241,3 +242,35 @@ func _check(condition: bool, label: String) -> void:
 		print("  FAIL ", label)
 	else:
 		print("  ok   ", label)
+
+
+## #626: Sinoi's road lines: forty-nine of them (Deo cut one of the fifty), picked from what fits (the way,
+## the purse, the catch, where he's going), never the same line twice running.
+func _test_road_lines_626() -> void:
+	var lines: Dictionary = RoadLines.data().get("lines", {})
+	var count := 0
+	for m in lines:
+		count += (lines[m] as Array).size()
+	_check(count == 49, "forty-nine road lines (fifty, less the one Deo cut) (%d)" % count)
+	var save: Dictionary = SaveManagerScript.default_data()
+	save.pearls = 1000
+	var home := Travel.find("Forway", "Sanbi")
+	var m := RoadLines.moments(save, home, "walk", false)
+	_check(m.has("walk") and m.has("rich") and m.has("to_sanbi") and not m.has("broke"), "walking home rich (%s)" % [m])
+	save.pearls = 3
+	m = RoadLines.moments(save, home, "private", true)
+	_check(m.has("boat") and m.has("broke") and not m.has("wagon"), "on the water, broke (%s)" % [m])
+	m = RoadLines.moments(save, home, "ride_escort", false, "start")
+	_check(m.has("start") and not m.has("ride"), "setting off says a start line (%s)" % [m])
+	_check(RoadLines.moments(save, home, "shared", false).has("wagon"), "the Shared Wagon says wagon lines")
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 4
+	var last := ""
+	var repeats := 0
+	for i in 200:
+		var line := RoadLines.pick(save, home, "shared", false, rng, "night")
+		if line == last:
+			repeats += 1
+		last = line
+	_check(repeats == 0 and last != "", "never the same line twice running")
+
