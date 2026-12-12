@@ -1435,11 +1435,90 @@ def rope_frame(state):
     return img
 
 
+# Three town button styles for the new tailor shops (issue #628): River stone
+# (Waterfall), Coral (Triangle) and Miner's steel (Flatland, from Old
+# Fuhrair's mines). Same 16 x 16 and 5 px corners as the driftwood.
+RIVER_STONE = {
+    "normal": ((112, 118, 124), (156, 162, 168)),
+    "hover": ((130, 136, 142), (178, 184, 190)),
+    "pressed": ((90, 96, 102), (120, 126, 132)),
+    "disabled": ((80, 82, 86), (104, 106, 110)),
+}
+CORAL = {
+    "normal": ((214, 110, 120), (246, 170, 170)),
+    "hover": ((230, 128, 136), (255, 196, 192)),
+    "pressed": ((180, 86, 98), (214, 120, 128)),
+    "disabled": ((120, 92, 96), (150, 124, 126)),
+}
+STEEL = {
+    "normal": ((70, 78, 88), (128, 138, 150)),
+    "hover": ((84, 94, 106), (150, 160, 172)),
+    "pressed": ((54, 60, 68), (96, 104, 114)),
+    "disabled": ((60, 62, 66), (86, 88, 92)),
+}
+
+
+def river_stone_frame(state):
+    fill, hi = RIVER_STONE[state]
+    moss = (88, 140, 72, 255) if state != "disabled" else (90, 100, 86, 255)
+    img = new(16, 16)
+    down = 1 if state == "pressed" else 0
+    if state != "pressed":
+        _plate(img, 0, 1, 15, 15, (30, 34, 38, 255))             # its shadow
+    _plate(img, 0, down, 15, 14 + down, "ink")
+    _plate(img, 1, 1 + down, 14, 13 + down, fill + (255,))
+    for x in range(3, 12):
+        put(img, x, 2 + down, hi + (255,))                       # the wet shine
+    for x, y in ((2, 11), (3, 12), (12, 4), (13, 5), (11, 12)):
+        put(img, x, y + down, moss)                              # moss in the cracks
+    for x, y in ((6, 8), (7, 8), (10, 6)):
+        put(img, x, y + down, tuple(max(0, v - 30) for v in fill) + (255,))   # pits
+    return img
+
+
+def coral_frame(state):
+    fill, hi = CORAL[state]
+    sand = (232, 208, 150, 255) if state != "disabled" else (150, 140, 120, 255)
+    img = new(16, 16)
+    down = 2 if state == "pressed" else 0
+    if state != "pressed":
+        _plate(img, 0, 2, 15, 15, (90, 40, 50, 255))             # the drop under the key
+    _plate(img, 0, down, 15, 13 + down, "ink")
+    _plate(img, 1, 1 + down, 14, 12 + down, fill + (255,))
+    for x in range(2, 14):
+        put(img, x, 1 + down, hi + (255,))                       # the light top
+    for x, y in ((4, 5), (7, 4), (10, 6), (5, 9), (11, 9), (8, 8)):
+        put(img, x, y + down, hi + (255,))                       # coral pores
+    for x, y in ((2, 11), (13, 11), (2, 2), (13, 2)):
+        put(img, x, y + down, sand)                              # sand in the corners
+    return img
+
+
+def miners_steel_frame(state):
+    fill, hi = STEEL[state]
+    rivet = (196, 204, 214, 255) if state != "disabled" else (110, 112, 116, 255)
+    img = new(16, 16)
+    down = 1 if state == "pressed" else 0
+    if state != "pressed":
+        _plate(img, 0, 1, 15, 15, (18, 20, 24, 255))             # the lip under it
+    _plate(img, 0, down, 15, 14 + down, "ink")
+    _plate(img, 1, 1 + down, 14, 13 + down, fill + (255,))
+    for x in range(2, 14):
+        put(img, x, 1 + down, hi + (255,))                       # the light top edge
+        put(img, x, 7 + down, tuple(max(0, v - 24) for v in fill) + (255,))   # the plates' seam
+    for x, y in ((2, 3), (13, 3), (2, 11), (13, 11)):
+        put(img, x, y + down, rivet)                             # rivets
+    return img
+
+
 def build_buttons():
     for state in BUTTON_WOOD:
         save(button_frame(state), os.path.join(OUT, "ui", "button_%s.png" % state))
         save(sea_glass_frame(state), os.path.join(OUT, "ui", "button_sea_glass_%s.png" % state))
         save(rope_frame(state), os.path.join(OUT, "ui", "button_rope_%s.png" % state))
+        save(river_stone_frame(state), os.path.join(OUT, "ui", "button_river_stone_%s.png" % state))
+        save(coral_frame(state), os.path.join(OUT, "ui", "button_coral_%s.png" % state))
+        save(miners_steel_frame(state), os.path.join(OUT, "ui", "button_miners_steel_%s.png" % state))
 
 
 def build_fish():

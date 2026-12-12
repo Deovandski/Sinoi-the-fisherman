@@ -19,6 +19,7 @@ func _initialize() -> void:
 	_test_save()
 	_test_device()
 	_test_looks()
+	_test_town_shops_628()
 	DirAccess.remove_absolute(Styles.device_path)
 	if _failures == 0:
 		print("All style tests passed.")
@@ -29,7 +30,7 @@ func _test_data() -> void:
 	_check(Styles.default_of(Styles.BUTTONS) == "driftwood", "Driftwood is the default button style")
 	var forway := Styles.sold_at("Forway").map(func(s): return str(s.id))
 	_check(forway.has("sea_glass") and forway.has("rope"), "Forway sells Sea glass and Rope & brass (got %s)" % str(forway))
-	for kingdom in ["Forway", "Sanbi", "Gandew", "Freeish", "Tolerideme"]:
+	for kingdom in ["Forway", "Sanbi", "Freeish", "Tolerideme"]:
 		_check(Styles.has_shop(kingdom), "%s has a tailor shop" % kingdom)
 	_check(not Styles.has_shop("Cruro"), "a village has none")
 	_check(str(Styles.shown_at("Forway")[0].id) == "driftwood", "the shop shows Driftwood first, to pick it again")
@@ -96,7 +97,7 @@ func _test_device() -> void:
 func _test_looks() -> void:
 	var looks := Styles.of_kind(Styles.MINIGAMES)
 	_check(Styles.default_of(Styles.MINIGAMES) == Styles.LCD, "the LCD look is every mini-game's default")
-	_check(looks.size() == 6, "six mini-game looks: the LCD, Old as Gabiro and four more (got %d)" % looks.size())
+	_check(looks.size() == 7, "seven mini-game looks: the LCD, Old as Gabiro, four kingdoms and Fuhrair Frost (#628) (got %d)" % looks.size())
 	var gabiro := Styles.find(Styles.FULL_COLOUR)
 	_check(str(gabiro.get("name", "")) == "Old as Gabiro" and int(gabiro.get("price", 0)) > 0 and Styles.look_settings(Styles.FULL_COLOUR).is_empty(), "Old as Gabiro is today's full-colour look, for sale")
 	for s in looks:
@@ -135,6 +136,20 @@ func _test_save() -> void:
 	sm.free()
 	other.free()
 	old.free()
+
+
+## #628: a tailor shop in every market town Sinoi can reach; Flatland
+## carries Gandew's and Fuhrair's (he never goes there); nothing is sold
+## where he can't go.
+func _test_town_shops_628() -> void:
+	for place in Merchants.places():
+		_check(Styles.has_shop(place), "%s has a tailor shop" % place)
+	var flatland := Styles.sold_at("Flatland").map(func(s): return str(s.id))
+	_check(flatland.has("desert") and flatland.has("frost") and flatland.has("miners_steel"), "Flatland sells Gandew Desert, Fuhrair Frost and Miner's steel (%s)" % str(flatland))
+	for s in Styles.all():
+		for place in s.get("sold_at", []):
+			_check(not Travel.off_limits(str(place)), "%s isn't sold at %s, where Sinoi never goes" % [s.id, place])
+	_check(not Styles.look_settings("frost").is_empty(), "Fuhrair Frost has a look")
 
 
 func _check(condition: bool, label: String) -> void:
