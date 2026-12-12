@@ -18,6 +18,12 @@ func _ready() -> void:
 	DirAccess.make_dir_recursive_absolute(_out)
 	get_window().size = SIZE
 	await get_tree().process_frame
+	# No "the game closed unexpectedly" card from an earlier run, and no
+	# achievement toasts over the pictures (#638).
+	BugReport.forget_crash()
+	get_node("/root/SaveManager").older_dropped = false
+	get_node("/root/AchievementToasts").process_mode = Node.PROCESS_MODE_DISABLED
+	get_node("/root/AchievementToasts").visible = false
 	var sm := get_node("/root/SaveManager")
 	sm.save_path = "user://site_screens_save.json"   # never touch a real save
 	sm.data = sm.default_data()
@@ -39,6 +45,13 @@ func _ready() -> void:
 			save.catches.append(entry)
 			Journal.record(save.journal, entry)
 
+	# A few fish in the backpack, for the market (#638).
+	var bag := Bags.backpack(save.play)
+	for f in [["sanbi", 1, 52.0], ["magatum", 2, 118.0], ["karkoi", 0, 34.0]]:
+		var piece := bag.add_to_hand(f[0], 0, {"fish": f[0], "value": 20, "quality": f[1], "size_cm": f[2], "caught_at": "site"})
+		bag.place(piece, bag.first_fit(piece))
+	save.play.backpack = bag.to_dict()
+
 	await _shot("home", "res://scenes/main.tscn")
 	# The map opens in place with Sanbi's pop-up (issue #297); open it if not.
 	await _shot("map", "res://scenes/play_map.tscn", func(s):
@@ -51,6 +64,34 @@ func _ready() -> void:
 		s._wait_left = 0.0
 		s._bite()
 		s._stage._intro_left = 0.0, 40)
+	# Another mini-game (#638): River Run, on the same trip.
+	Trip.start(save, "Sanbi", {"kind": "shore", "spot": "sanbi_docks"})
+	await _shot("minigame", "res://scenes/trip.tscn", func(s):
+		s._wait_left = 0.0
+		s._bite()
+		var river := FishCatalog.entry("sanbi").duplicate(true)
+		river.sections = [{"mode": "river_run", "difficulty": [0.4, 0.5]}]
+		s._fight = FishFight.new(river, s._stage.pad_side())
+		s._stage.play(s._fight.make_mode(s._stage.pad_side()), {"title": "", "body": "", "hold": false})
+		s._stage._intro_left = 0.0, 60)
+	# On the road to Forway by Private Wagon, Sinoi mumbling over his marker
+	# (#626, #638).
+	save.pearls = 400
+	save.play.journey = {"from": "Sanbi", "to": "Forway", "day": 1, "at": 2, "slips": 0, "nights": 0, "back": false, "walked": 0, "sleep": "", "camp": "", "way": "private", "slept": {}}
+	await _shot("journey", "res://scenes/journey.tscn", func(s):
+		s._line = tr("Big’ci’y’, big’pri’es’")
+		s._line_left = 99.0
+		s._bubble.queue_redraw())
+	save.play.journey = {}
+	save.pearls = 182
+	save.play.day = 11   # the road may have moved the clock on
+	await _shot("market", "res://scenes/market.tscn")
+	# The tailor at Forway: looks, buttons and skins (#581, #628, #632).
+	save.location = "Forway"
+	await _shot("tailor", "res://scenes/style_shop.tscn", func(s):
+		var sc: ScrollContainer = s.find_children("*", "ScrollContainer", true, false)[0]
+		sc.scroll_vertical = 330)
+	save.location = "Sanbi"
 	await _shot("calendar", "res://scenes/calendar.tscn")
 	await _shot("embassy", "res://scenes/embassy.tscn")
 	await _shot("journal", "res://scenes/journal.tscn")

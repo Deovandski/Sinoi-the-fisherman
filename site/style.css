@@ -244,6 +244,20 @@ html[lang^="zh"] body, html[lang="ja"] body, html[lang="ko"] body { line-height:
 .screens figcaption { font-size: 14px; color: var(--ink-soft); margin-top: 6px; text-align: center; }
 @media (max-width: 640px) { .screens { grid-auto-columns: 62%; } }
 
+/* What it is (issue #638): the game's features as screenshots, a tile each with a caption and a line under it.
+   Two across on phones, as many as fit on wide screens. */
+.features { display: grid; gap: 18px 14px; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); margin-top: 18px; }
+.features figure { margin: 0; }
+.features img {
+  display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--rule);
+  image-rendering: pixelated; background: #0d1b2a;
+}
+.features figcaption { margin-top: 8px; font-size: 14px; line-height: 1.35; }
+.features figcaption strong { display: block; font-size: 15px; }
+.features figcaption span { display: block; color: var(--ink-soft); }
+.features + .screens-note { margin-top: 16px; }
+@media (max-width: 640px) { .features { grid-template-columns: repeat(2, 1fr); gap: 14px 10px; } }
+
 /* Install, front and center in the hero (issue #230): a bigger button under Play. */
 /* Install first (issue #239): the app is the hero's main action, the browser is the section below. */
 .hero-pitch { max-width: 40rem; color: var(--foam); font-size: 17px; margin: 0 0 12px; }

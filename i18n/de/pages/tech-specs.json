@@ -95,10 +95,6 @@
   "en": "Open the game",
   "t": "Das Spiel öffnen"
  },
- "23b2d857340c": {
-  "en": "nothing loaded from another site, every outside link named in the privacy policy, every GitHub Action pinned to a commit",
-  "t": "nichts von einer anderen Seite geladen, jeder externe Link in der Datenschutzrichtlinie genannt, jede GitHub Action auf einen Commit festgelegt"
- },
  "25766278292c": {
   "en": "Want the live numbers for this exact build (commit, test count, translation progress, your browser's specs)? That's <a href=\"~/debug/\">Stats for nerds</a>. This page is the why. That one is the what.",
   "t": "Du willst die Live-Zahlen genau dieses Builds (Commit, Anzahl der Tests, Übersetzungsfortschritt, die Daten deines Browsers)? Die gibt es unter <a href=\"~/debug/\">Statistiken für Nerds</a>. Diese Seite ist das Warum. Die andere ist das Was."
@@ -106,10 +102,6 @@
  "25c7c007e441": {
   "en": "set by hand, only when Deo asks",
   "t": "von Hand gesetzt, nur wenn Deo es will"
- },
- "26375677c9cc": {
-  "en": "copied to save.unreadable.json, then a fresh game",
-  "t": "nach save.unreadable.json kopiert, dann ein neues Spiel"
  },
  "27db769ee268": {
   "en": "The illustrator delivers her art by pull request too: each picture goes into its own folder under the placeholder's name, and the game uses hers wherever it's there. Once merged, the picture is marked as her work in progress until Deo approves the final version.",
@@ -126,6 +118,14 @@
  "2b1468fb41eb": {
   "en": "Fifteen languages",
   "t": "Fünfzehn Sprachen"
+ },
+ "2df3762646e4": {
+  "en": "until 1.0: the old save is kept as save.older.json, and the game says so",
+  "t": "bis 1.0: der alte Spielstand wird als save.older.json aufbewahrt, und das Spiel sagt es"
+ },
+ "2fbdff2f7710": {
+  "en": "A phone can close the game halfway through a save. Each save is written to a file of its own first, and the one before it is kept as a backup, so the worst a closed game costs is the last save (issue #636). The catch log keeps the newest thousand catches whole and older ones as each day's totals, so a long game still saves quickly.",
+  "t": "Ein Handy kann das Spiel mitten beim Speichern schließen. Jeder Spielstand wird zuerst in eine eigene Datei geschrieben, und der davor bleibt als Sicherung erhalten, also kostet ein geschlossenes Spiel höchstens den letzten Spielstand (issue #636). Das Fangbuch behält die neuesten tausend Fänge ganz und ältere als Tagessummen, so speichert auch ein langes Spiel schnell."
  },
  "30d7e58d235b": {
   "en": "Test scripts",
@@ -159,10 +159,6 @@
   "en": "in a browser, or installed",
   "t": "im Browser oder installiert"
  },
- "3734bd5a105c": {
-  "en": "saves, fights, the backpack, markets, loans, weather, translations and more",
-  "t": "Spielstände, Kämpfe, der Rucksack, Märkte, Kredite, Wetter, Übersetzungen und mehr"
- },
  "3768524b43b2": {
   "en": "A plain HTML website",
   "t": "Eine schlichte HTML-Website"
@@ -186,6 +182,10 @@
  "3b50aad9dd12": {
   "en": "GitHub Pages",
   "t": "GitHub Pages"
+ },
+ "3cfcfcf7f30a": {
+  "en": "A new game",
+  "t": "Ein neues Spiel"
  },
  "3e4dbec47f55": {
   "en": "only if it matches the checksum kept in the repo, then cached between runs",
@@ -303,6 +303,10 @@
   "en": "What happens on every push to main",
   "t": "Was bei jedem Push auf main passiert"
  },
+ "6c7a1277ce5a": {
+  "en": "saves, fights, the backpack, markets, loans, weather, translations and more; none may log an error, even one that passes",
+  "t": "Spielstände, Kämpfe, der Rucksack, Märkte, Kredite, Wetter, Übersetzungen und mehr; keiner darf einen Fehler protokollieren, auch nicht einer, der besteht"
+ },
  "6cc3364a242c": {
   "en": "Open source",
   "t": "Open Source"
@@ -318,10 +322,6 @@
  "707254d78f9b": {
   "en": "The Android app has its own workflow: a debug APK for test phones on every change to the game, signed with a throwaway key made on the spot. No keystore, password or other secret is ever in the repository, and release builds are never made in CI. The same workflow draws the achievements' medals for Google Play and Game Center, with Play's import file in every language, and keeps them next to the APK (issue #517). A third workflow builds the game for Linux, to test on a Steam Deck before the Steam release (issue #522).",
   "t": "Die Android-App hat ihren eigenen Workflow: bei jeder Änderung am Spiel eine Debug-APK für Testhandys, signiert mit einem Wegwerfschlüssel, der vor Ort erzeugt wird. Kein Keystore, kein Passwort und kein anderes Geheimnis liegt jemals im Repository, und Release-Builds werden nie in der CI gebaut. Derselbe Workflow zeichnet die Medaillen der Erfolgsziele für Google Play und Game Center, dazu die Importdatei für Play in allen Sprachen, und legt sie neben die APK (issue #517). Ein dritter Workflow baut das Spiel für Linux, um es vor der Steam-Version auf einem Steam Deck zu testen (issue #522)."
- },
- "70c183d76cb7": {
-  "en": "pearls, catches, journal, settings",
-  "t": "Pearls, Fänge, Tagebuch, Einstellungen"
  },
  "7112d783fcec": {
   "en": "You found the engine room. This is how Sinoi the Fisherman is put together: what builds it, what stays on your phone, how fourteen languages keep up, and why each piece is there. Flowcharts first, words second.",
@@ -531,6 +531,10 @@
   "en": "Deo, 2026-12-02: \"We can completely blow up the save mode and not have to worry about migrations and such until we hit V1 and launch.\" Every change to the format bumps its version, and an older save starts a fresh game: the game keeps the old file and says so.",
   "t": "Deo, 2026-12-02: „Wir können das Speichersystem komplett über den Haufen werfen und müssen uns um Migrationen und so weiter keine Gedanken machen, bis wir V1 erreichen und starten.“ Jede Änderung am Format erhöht seine Version; ein älterer Spielstand startet ein neues Spiel: Das Spiel behält die alte Datei und sagt das."
  },
+ "b0e91dc6d245": {
+  "en": "copied to save.unreadable.json; a damaged one then opens the save before it, save.bak.json, else a fresh game",
+  "t": "kopiert nach save.unreadable.json; ein beschädigter öffnet dann den Spielstand davor, save.bak.json, sonst ein neues Spiel"
+ },
  "b149eabaf973": {
   "en": "Built at deploy",
   "t": "Beim Deployment gebaut"
@@ -650,10 +654,6 @@
  "d17792149340": {
   "en": "Which version is it?",
   "t": "Welche Version ist es?"
- },
- "d24b2b141ae4": {
-  "en": "Keep what still fits",
-  "t": "Behalten, was noch passt"
  },
  "d277e42b1b8f": {
   "en": "Run every test",
@@ -847,6 +847,10 @@
   "en": "Online?",
   "t": "Online?"
  },
+ "fdcf1a2f067b": {
+  "en": "Written safely",
+  "t": "Sicher geschrieben"
+ },
  "fe3660a5fed5": {
   "en": "Who does what",
   "t": "Wer was macht"
@@ -858,6 +862,10 @@
  "fea41e7b6976": {
   "en": "stats.json",
   "t": "stats.json"
+ },
+ "ff33bc924a5d": {
+  "en": "nothing loaded from another site, every outside link named in the privacy policy, every GitHub Action and Python package pinned",
+  "t": "nichts wird von einer anderen Seite geladen, jeder Link nach außen steht in der Datenschutzerklärung, jede GitHub Action und jedes Python-Paket ist festgelegt"
  },
  "ffb38a8ab4bb": {
   "en": "Damaged or newer",

@@ -1,5 +1,5 @@
 {
-  "_about": "The website's History (issue #232; Deovandski, 2026-12-04: \"This is history in the making so I want to preserve the progress\"). One entry per version, oldest first: 'from' and 'to' are its first and last commits on main ('to': null for the newest, meaning today's main); 'summary' and 'available' say what was in it (English; translated on the site); 'screens' are its screenshots in site/img/screens/<id>/ (tools/site_screens.py takes the newest version's), each with alt text and a caption. 'stats' come from tools/site_history.py: don't edit them by hand. tools/sync_site.py writes the History page (site/history.html) and the newest version's screenshots on the home page from this file. On a new MAJOR.MINOR: set the old newest version's 'to', add the new version with 'to': null, run tools/site_screens.py and tools/site_history.py, then tools/sync_site.py. 'shots' says which build a finished version's screenshots were taken from (Deo, 2026-12-04, issue #234: 0.1 from #40, 0.2 from #124): its pull request, the day it was merged, the commit, and the capture script tools/history_screens.py runs in a checkout of that commit to take them again.",
+  "_about": "The website's History (issue #232; Deovandski, 2026-12-04: \"This is history in the making so I want to preserve the progress\"). One entry per version, oldest first: 'from' and 'to' are its first and last commits on main ('to': null for the newest, meaning today's main); 'summary' and 'available' say what was in it (English; translated on the site); 'screens' are its screenshots in site/img/screens/<id>/ (tools/site_screens.py takes the newest version's), each with alt text, a caption and (since #638) a short 'line' about the feature it shows, under the picture on the home page. 'stats' come from tools/site_history.py: don't edit them by hand. tools/sync_site.py writes the History page (site/history.html) and the newest version's screenshots on the home page from this file. On a new MAJOR.MINOR: set the old newest version's 'to', add the new version with 'to': null, run tools/site_screens.py and tools/site_history.py, then tools/sync_site.py. 'shots' says which build a finished version's screenshots were taken from (Deo, 2026-12-04, issue #234: 0.1 from #40, 0.2 from #124): its pull request, the day it was merged, the commit, and the capture script tools/history_screens.py runs in a checkout of that commit to take them again.",
   "versions": [
     {
       "id": "0.1",
@@ -255,33 +255,63 @@
       "screens": [
         {
           "file": "home.png",
-          "alt": "The home screen: the pre-production build at the top, then the A Husband Out of This World logo and the game's name over a sunset where Sinoi sleeps in his boat, with Play and Debug, the purse and catches, and Support us and Share at the bottom",
-          "caption": "Home"
+          "alt": "The home screen: the game's name over a sunset where Sinoi sleeps in his boat, with Play, the purse and catches, and Support us and Share",
+          "caption": "Home",
+          "line": "Sinoi asleep at sunset. One tap to play."
+        },
+        {
+          "file": "fight.png",
+          "alt": "Sinoi fishing off Sanbi's docks in winter, steering a fish round the fight box with the arrows under it, with the Time Keeper's watch beside him",
+          "caption": "The fight box",
+          "line": "Every fish is a mini-game, played in a little box."
+        },
+        {
+          "file": "minigame.png",
+          "alt": "The same trip with another mini-game in the fight box: River Run, a fish swimming up a river past rocks, drawn like an old LCD game",
+          "caption": "Dozens of mini-games",
+          "line": "Each fish fights its own way."
         },
         {
           "file": "map.png",
           "alt": "The world map of Vraki, with Sanbi's pop-up: the weather and the season as fish chips, the market, sleep, the embassy and the loan sharks, then where and when to go fishing, by the Time Keeper",
-          "caption": "The world map"
+          "caption": "The world of Vraki",
+          "line": "Every town and shore of the #HusbandOutWorld series."
         },
         {
-          "file": "fight.png",
-          "alt": "Sinoi fishing off Sanbi's docks in winter, following a fish's wake in the fight box, with the Time Keeper's watch beside him",
-          "caption": "A fight in winter"
+          "file": "journey.png",
+          "alt": "The road from Sanbi to Forway by Private Wagon, with Sinoi mumbling in a bubble over his marker",
+          "caption": "On the road",
+          "line": "Travel by foot, wagon, boat or Egua. Sinoi talks to himself."
+        },
+        {
+          "file": "market.png",
+          "alt": "Sanbi's market: the merchants' prices for each fish over the counter, and Sinoi's backpack with three fish in it",
+          "caption": "Markets",
+          "line": "Sell the catch. Prices change town to town."
+        },
+        {
+          "file": "tailor.png",
+          "alt": "Forway's tailor shop: mini-game looks, then floats and fishing lines, each with a little picture and a price",
+          "caption": "The tailor",
+          "line": "Looks, buttons, floats, lines and more."
         },
         {
           "file": "calendar.png",
           "alt": "The Vraki calendar for Adrian 1015 A.G., with each day's weather and catches",
-          "caption": "The calendar"
-        },
-        {
-          "file": "embassy.png",
-          "alt": "A Forway embassy: the guard at his desk asking what Forway can do for you, over four tiles: Loan, Store, Bounties and Junk",
-          "caption": "A Forway embassy"
+          "caption": "Seasons and the calendar",
+          "line": "Weather and seasons change what bites."
         },
         {
           "file": "journal.png",
           "alt": "The journal: every fish with its picture, its numbers as tiles, where it lives and a line of lore, with the merchants on a second tab",
-          "caption": "The journal"
+          "caption": "The journal",
+          "line": "Every fish you've met, with a line of lore."
+        },
+        {
+          "file": "embassy.png",
+          "alt": "A Forway embassy: the guard at his desk asking what Forway can do for you, over four tiles: Loan, Store, Bounties and Junk",
+          "caption": "Forway's embassy",
+          "line": "Loans, a bank, bounties and junk."
         }
       ],
       "stats": {

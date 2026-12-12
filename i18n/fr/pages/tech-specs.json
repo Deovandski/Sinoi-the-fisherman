@@ -95,10 +95,6 @@
   "en": "Open the game",
   "t": "Ouvrir le jeu"
  },
- "23b2d857340c": {
-  "en": "nothing loaded from another site, every outside link named in the privacy policy, every GitHub Action pinned to a commit",
-  "t": "rien de chargé depuis un autre site, chaque lien externe nommé dans la politique de confidentialité, chaque GitHub Action épinglée à un commit"
- },
  "25766278292c": {
   "en": "Want the live numbers for this exact build (commit, test count, translation progress, your browser's specs)? That's <a href=\"~/debug/\">Stats for nerds</a>. This page is the why. That one is the what.",
   "t": "Vous voulez les chiffres en direct de ce build précis (commit, nombre de tests, avancement des traductions, caractéristiques de votre navigateur) ? C’est dans <a href=\"~/debug/\">Stats pour les geeks</a>. Cette page, c’est le pourquoi. L’autre, c’est le quoi."
@@ -106,10 +102,6 @@
  "25c7c007e441": {
   "en": "set by hand, only when Deo asks",
   "t": "fixé à la main, seulement quand Deo le demande"
- },
- "26375677c9cc": {
-  "en": "copied to save.unreadable.json, then a fresh game",
-  "t": "copiée dans save.unreadable.json, puis une nouvelle partie"
  },
  "27db769ee268": {
   "en": "The illustrator delivers her art by pull request too: each picture goes into its own folder under the placeholder's name, and the game uses hers wherever it's there. Once merged, the picture is marked as her work in progress until Deo approves the final version.",
@@ -126,6 +118,14 @@
  "2b1468fb41eb": {
   "en": "Fifteen languages",
   "t": "Quinze langues"
+ },
+ "2df3762646e4": {
+  "en": "until 1.0: the old save is kept as save.older.json, and the game says so",
+  "t": "jusqu'à la 1.0 : l'ancienne sauvegarde est gardée sous save.older.json, et le jeu le dit"
+ },
+ "2fbdff2f7710": {
+  "en": "A phone can close the game halfway through a save. Each save is written to a file of its own first, and the one before it is kept as a backup, so the worst a closed game costs is the last save (issue #636). The catch log keeps the newest thousand catches whole and older ones as each day's totals, so a long game still saves quickly.",
+  "t": "Un téléphone peut fermer le jeu en pleine sauvegarde. Chaque sauvegarde est d'abord écrite dans un fichier à part, et la précédente est gardée en secours, donc un jeu fermé coûte au pire la dernière sauvegarde (issue #636). Le journal des prises garde les mille plus récentes en entier et les plus anciennes en totaux par jour, donc une longue partie se sauvegarde toujours vite."
  },
  "30d7e58d235b": {
   "en": "Test scripts",
@@ -159,10 +159,6 @@
   "en": "in a browser, or installed",
   "t": "dans un navigateur, ou installé"
  },
- "3734bd5a105c": {
-  "en": "saves, fights, the backpack, markets, loans, weather, translations and more",
-  "t": "sauvegardes, combats, sac à dos, marchés, prêts, météo, traductions et plus"
- },
  "3768524b43b2": {
   "en": "A plain HTML website",
   "t": "Un site en HTML simple"
@@ -186,6 +182,10 @@
  "3b50aad9dd12": {
   "en": "GitHub Pages",
   "t": "GitHub Pages"
+ },
+ "3cfcfcf7f30a": {
+  "en": "A new game",
+  "t": "Une nouvelle partie"
  },
  "3e4dbec47f55": {
   "en": "only if it matches the checksum kept in the repo, then cached between runs",
@@ -303,6 +303,10 @@
   "en": "What happens on every push to main",
   "t": "Ce qui se passe à chaque push sur main"
  },
+ "6c7a1277ce5a": {
+  "en": "saves, fights, the backpack, markets, loans, weather, translations and more; none may log an error, even one that passes",
+  "t": "sauvegardes, combats, sac à dos, marchés, prêts, météo, traductions et plus ; aucun ne doit enregistrer d'erreur, même un test qui réussit"
+ },
  "6cc3364a242c": {
   "en": "Open source",
   "t": "Open source"
@@ -318,10 +322,6 @@
  "707254d78f9b": {
   "en": "The Android app has its own workflow: a debug APK for test phones on every change to the game, signed with a throwaway key made on the spot. No keystore, password or other secret is ever in the repository, and release builds are never made in CI. The same workflow draws the achievements' medals for Google Play and Game Center, with Play's import file in every language, and keeps them next to the APK (issue #517). A third workflow builds the game for Linux, to test on a Steam Deck before the Steam release (issue #522).",
   "t": "L’appli Android a son propre workflow : un APK de débogage pour les téléphones de test à chaque changement du jeu, signé avec une clé jetable créée sur place. Aucun keystore, mot de passe ni autre secret n’est jamais dans le dépôt, et les builds de publication ne sont jamais faits en CI. Le même workflow dessine les médailles des succès pour Google Play et Game Center, avec le fichier d'import de Play dans toutes les langues, et les garde à côté de l'APK (issue #517). Un troisième workflow construit le jeu pour Linux, pour le tester sur un Steam Deck avant la sortie sur Steam (issue #522)."
- },
- "70c183d76cb7": {
-  "en": "pearls, catches, journal, settings",
-  "t": "Pearls, prises, journal, réglages"
  },
  "7112d783fcec": {
   "en": "You found the engine room. This is how Sinoi the Fisherman is put together: what builds it, what stays on your phone, how fourteen languages keep up, and why each piece is there. Flowcharts first, words second.",
@@ -531,6 +531,10 @@
   "en": "Deo, 2026-12-02: \"We can completely blow up the save mode and not have to worry about migrations and such until we hit V1 and launch.\" Every change to the format bumps its version, and an older save starts a fresh game: the game keeps the old file and says so.",
   "t": "Deo, 2026-12-02 : « On peut complètement faire sauter le système de sauvegarde sans se soucier des migrations et tout ça jusqu’à ce qu’on arrive à la V1 et qu’on lance. » Chaque changement de format augmente sa version ; une sauvegarde plus ancienne lance une nouvelle partie : le jeu garde l’ancien fichier et le signale."
  },
+ "b0e91dc6d245": {
+  "en": "copied to save.unreadable.json; a damaged one then opens the save before it, save.bak.json, else a fresh game",
+  "t": "copiée vers save.unreadable.json ; une sauvegarde abîmée ouvre alors la précédente, save.bak.json, sinon une nouvelle partie"
+ },
  "b149eabaf973": {
   "en": "Built at deploy",
   "t": "Construit au déploiement"
@@ -650,10 +654,6 @@
  "d17792149340": {
   "en": "Which version is it?",
   "t": "Quelle version ?"
- },
- "d24b2b141ae4": {
-  "en": "Keep what still fits",
-  "t": "Garder ce qui convient encore"
  },
  "d277e42b1b8f": {
   "en": "Run every test",
@@ -847,6 +847,10 @@
   "en": "Online?",
   "t": "En ligne ?"
  },
+ "fdcf1a2f067b": {
+  "en": "Written safely",
+  "t": "Écrite en sécurité"
+ },
  "fe3660a5fed5": {
   "en": "Who does what",
   "t": "Qui fait quoi"
@@ -858,6 +862,10 @@
  "fea41e7b6976": {
   "en": "stats.json",
   "t": "stats.json"
+ },
+ "ff33bc924a5d": {
+  "en": "nothing loaded from another site, every outside link named in the privacy policy, every GitHub Action and Python package pinned",
+  "t": "rien n'est chargé depuis un autre site, chaque lien externe est cité dans la politique de confidentialité, chaque GitHub Action et chaque paquet Python est épinglé"
  },
  "ffb38a8ab4bb": {
   "en": "Damaged or newer",

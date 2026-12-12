@@ -7,10 +7,6 @@
   "en": "Sinoi fishing off Sanbi's docks in winter, following a fish's wake in the fight box",
   "t": "Sinoi pesca ai moli di Sanbi d'inverno, seguendo la scia di un pesce nel riquadro di lotta"
  },
- "09730f44f234": {
-  "en": "Fish the docks of Sanbi, the man-eating Fihi of Lukewarm Lake and the deep waters of the True Sanbi King, using the canon lore of the #HusbandOutWorld series.",
-  "t": "Pesca ai moli di Sanbi, i Fihi mangiauomini del Lukewarm Lake e le acque profonde del True Sanbi King, con la lore ufficiale della serie #HusbandOutWorld."
- },
  "098c534ff8dc": {
   "en": "Get the app: it opens full screen, works offline, and is the closest you can get today to the Android and iPhone apps and the Steam release to come.",
   "t": "Installa l'app: si apre a schermo intero, funziona offline ed è quanto di più vicino ci sia oggi alle app per Android e iPhone e all'uscita su Steam in arrivo."
@@ -26,6 +22,10 @@
  "10422f4118cc": {
   "en": "The home screen: the version at the top, then the A Husband Out of This World logo and the game's name over a sunset where Sinoi sleeps in his boat, with Play and Debug under the name, the purse and catches below them, and a trophy for the achievements",
   "t": "La schermata iniziale: la versione in alto, poi il logo di A Husband Out of This World e il nome del gioco su un tramonto in cui Sinoi dorme nella sua barca, con Gioca e Debug sotto il nome, i soldi e le catture sotto, e un trofeo per gli obiettivi"
+ },
+ "1130c370ec00": {
+  "en": "Sell the catch. Prices change town to town.",
+  "t": "Vendi il pescato. I prezzi cambiano da città a città."
  },
  "18ad18373374": {
   "en": "Updates arrive on their own: the next time you open the game online, it's the newest version. Your save stays on your device and carries over.",
@@ -59,6 +59,18 @@
   "en": "The series' website: the novels, the webcomic and the World Lore.",
   "t": "Il sito della serie: i romanzi, il webcomic e la World Lore."
  },
+ "39c98212a762": {
+  "en": "Weather and seasons change what bites.",
+  "t": "Il tempo e le stagioni cambiano ciò che abbocca."
+ },
+ "3b3de76eec95": {
+  "en": "Sinoi asleep at sunset. One tap to play.",
+  "t": "Sinoi addormentato al tramonto. Un tocco per giocare."
+ },
+ "3ef1a9fb14fe": {
+  "en": "Travel by foot, wagon, boat or Egua. Sinoi talks to himself.",
+  "t": "Viaggia a piedi, in carro, in barca o in Egua. Sinoi parla da solo."
+ },
  "44809a8a91fa": {
   "en": "Install it as an app",
   "t": "Installalo come app"
@@ -91,6 +103,10 @@
   "en": "Illustrator brief",
   "t": "Brief per l'illustratrice"
  },
+ "6037cdaca1d3": {
+  "en": "Loans, a bank, bounties and junk.",
+  "t": "Prestiti, una banca, taglie e cianfrusaglie."
+ },
  "616b3a6fd860": {
   "en": "Sinoi the Fisherman",
   "t": "Sinoi the Fisherman"
@@ -107,10 +123,6 @@
   "en": "Or play the prototype in your browser",
   "t": "Oppure gioca il prototipo nel browser"
  },
- "64347febb503": {
-  "en": "A short-session fishing game you give your full attention for a few minutes, then put down. No idling, no timers, no gacha: every catch is earned by playing.",
-  "t": "Un gioco di pesca a sessioni brevi, a cui dai tutta la tua attenzione per qualche minuto e poi lo metti giù. Niente idle, niente timer, niente gacha: ogni pesce si guadagna giocando."
- },
  "70f8bb9a8a53": {
   "en": "Home",
   "t": "Home"
@@ -126,6 +138,10 @@
  "7a1e2efb42bf": {
   "en": "Tap <em>Install app</em> above, or open <a href=\"~/play/\">the game</a>, then the browser menu (⋮) → <em>Install app</em> or <em>Add to Home screen</em>.",
   "t": "Tocca <em>Installa app</em> qui sopra, oppure apri <a href=\"~/play/\">il gioco</a>, poi il menu del browser (⋮) → <em>Installa app</em> o <em>Aggiungi a schermata Home</em>."
+ },
+ "8020023354b2": {
+  "en": "Each fish fights its own way.",
+  "t": "Ogni pesce lotta a modo suo."
  },
  "8059a8d11213": {
   "en": "The world map of Vraki, with Sanbi's pop-up: today's weather, the weather Fish sense feels ahead, and where to go fishing",
@@ -163,9 +179,9 @@
   "en": "What's made with AI and what's human: art, music, code and translations.",
   "t": "Cosa è fatto con l’IA e cosa è umano: grafica, musica, codice e traduzioni."
  },
- "97440666a6f7": {
-  "en": "Inspired by Stardew Valley's tackle system: the right bait decides what bites, and the right tackle is how you beat the hardest fish.",
-  "t": "Ispirato al sistema di attrezzatura di Stardew Valley: l'esca giusta decide cosa abbocca, e l'attrezzatura giusta è il modo per battere i pesci più duri."
+ "9878298c535d": {
+  "en": "Looks, buttons, floats, lines and more.",
+  "t": "Aspetti, pulsanti, galleggianti, lenze e altro."
  },
  "9b658048306c": {
   "en": "Brought to you by Deovandski, author of the #HusbandOutWorld series and CEO/Founder of Wizard Deo Solutions. Have fun! If you want to support me, buy the eBooks on Amazon, or host a West March D&amp;D campaign using the World Lore.",
@@ -175,17 +191,13 @@
   "en": "The soundtrack",
   "t": "La colonna sonora"
  },
- "9d55dc3e1f47": {
-  "en": "Android, iPhone and Steam",
-  "t": "Android, iPhone e Steam"
- },
  "9d914bfcf1c5": {
   "en": "Building",
   "t": "Build"
  },
- "a2b962605769": {
-  "en": "One Godot project builds the Android app and the browser version you can play on this site. The iPhone app and a Steam release, made for the Steam Deck, will come from the same project.",
-  "t": "Un solo progetto Godot crea l'app per Android e la versione per browser che puoi giocare su questo sito. L'app per iPhone e un'uscita su Steam, pensata per Steam Deck, arriveranno dallo stesso progetto."
+ "9e31a6c83617": {
+  "en": "Every fish you've met, with a line of lore.",
+  "t": "Ogni pesce incontrato, con una riga di lore."
  },
  "a2d8fe8c39e5": {
   "en": "The fight box",
@@ -215,10 +227,6 @@
   "en": "Enlarge",
   "t": "Ingrandisci"
  },
- "bd27e14486fc": {
-  "en": "From the pre-production build, with placeholder art. The real art comes with production.",
-  "t": "Dalla versione di pre-produzione, con grafica segnaposto. La grafica vera arriva con la produzione."
- },
  "c017d999f98b": {
   "en": "Listen on YouTube",
   "t": "Ascolta su YouTube"
@@ -231,9 +239,17 @@
   "en": "Every version so far: its screenshots, what was in it, and the numbers behind it.",
   "t": "Ogni versione finora: i suoi screenshot, cosa conteneva e i numeri che ci stanno dietro."
  },
+ "c73eff93ca72": {
+  "en": "Every fish is a mini-game, played in a little box.",
+  "t": "Ogni pesce è un minigioco, giocato in un riquadro."
+ },
  "c76d18079a07": {
   "en": "Updates",
   "t": "Aggiornamenti"
+ },
+ "c8e8f4898179": {
+  "en": "Every town and shore of the #HusbandOutWorld series.",
+  "t": "Ogni città e ogni costa della serie #HusbandOutWorld."
  },
  "ca27e1b1ccd9": {
   "en": "The journal: every fish caught, with its biggest catch, where it lives and a line of lore",
@@ -251,10 +267,6 @@
   "en": "#HusbandOutWorld",
   "t": "#HusbandOutWorld"
  },
- "deaa76beef76": {
-  "en": "Fish are fought on a small trackpad-like box: follow the fish and its wake, tap on cue, shake, spin to reel. Your finger rests just under the box and plays a little above itself, so it never hides the fish.",
-  "t": "I pesci si combattono in un piccolo riquadro simile a un trackpad: segui il pesce e la sua scia, tocca al momento giusto, scuoti, gira per recuperare. Il dito poggia appena sotto il riquadro e gioca un po' più in alto di sé, così non copre mai il pesce."
- },
  "def385301998": {
   "en": "A Forway embassy: the guard at his desk, Forway loans and today's Hash bounties",
   "t": "Un'ambasciata di Forway: la guardia alla sua scrivania, i prestiti di Forway e le taglie Hash di oggi"
@@ -267,6 +279,10 @@
   "en": "The world map",
   "t": "La mappa del mondo"
  },
+ "eaa42d124112": {
+  "en": "Version 0.4.x, the pre-production build, with placeholder art. The real art comes with production.",
+  "t": "Versione 0.4.x, la versione di preproduzione, con grafica provvisoria. La grafica vera arriva con la produzione."
+ },
  "ed2ebc5a377c": {
   "en": "Until the Steam release, add Chrome from the <em>Non-Steam</em> tab of your Library, point it at <a href=\"~/play/\">the game</a> and play with the touchscreen. <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/docs/STEAM-DECK.md\">Step by step</a>.",
   "t": "Fino all'uscita su Steam, aggiungi Chrome dalla scheda <em>Non-Steam</em> della tua Libreria, fagli aprire <a href=\"~/play/\">il gioco</a> e gioca con il touchscreen. <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/docs/STEAM-DECK.md\">Passo per passo</a>."
@@ -275,13 +291,13 @@
   "en": "World Lore summaries.",
   "t": "Riassunti della World Lore."
  },
- "efb30f79d2ea": {
-  "en": "Bait and tackle",
-  "t": "Esca e attrezzatura"
- },
  "f5226c60e011": {
   "en": "An active, touch-first pixel-art fishing game set in the world of the #HusbandOutWorld series. Fight every fish with taps, slides, spins and two-finger moves. Free, no ads, no in-app purchases, and open source.",
   "t": "Un gioco di pesca attivo in pixel art, pensato per il touch, ambientato nel mondo della serie #HusbandOutWorld. Affronta ogni pesce con tocchi, scorrimenti, giri e mosse a due dita. Gratuito, senza pubblicità, senza acquisti in-app e open source."
+ },
+ "f7bd825cc91f": {
+  "en": "A pixel-art fishing game from the world of #HusbandOutWorld. Short sessions, no idling, no timers: every catch is earned. On Android and in your browser; iPhone and Steam to come.",
+  "t": "Un gioco di pesca in pixel art dal mondo di #HusbandOutWorld. Partite brevi, niente attese, niente timer: ogni pesce si guadagna. Su Android e nel browser; iPhone e Steam in arrivo."
  },
  "f8c94a3b4b1e": {
   "en": "What it is",

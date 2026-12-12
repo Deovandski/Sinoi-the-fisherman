@@ -7,10 +7,6 @@
   "en": "Monnolow",
   "t": "Monnolow"
  },
- "05bf9563988c": {
-  "en": "Sinoi fishing off Sanbi's docks in winter, following a fish's wake in the fight box, with the Time Keeper's watch beside him",
-  "t": "Sinoi pêche sur les quais de Sanbi en hiver, suit le sillage d'un poisson dans la boîte de combat, avec la montre du Time Keeper à côté de lui"
- },
  "0aa4ec69800f": {
   "en": "Daytime",
   "t": "Jour"
@@ -55,6 +51,10 @@
   "en": "Monnihigh",
   "t": "Monnihigh"
  },
+ "409fdc64bd4b": {
+  "en": "Sinoi fishing off Sanbi's docks in winter, steering a fish round the fight box with the arrows under it, with the Time Keeper's watch beside him",
+  "t": "Sinoi pêche sur les quais de Sanbi en hiver, guidant un poisson dans la boîte de combat avec les flèches en dessous, la montre du Time Keeper à côté de lui"
+ },
  "49dbb82b1820": {
   "en": "A Forway embassy: the guard at his desk asking what Forway can do for you, over four tiles: Loan, Store, Bounties and Junk",
   "t": "Une ambassade de Forway : le garde à son bureau demande ce que Forway peut faire pour toi, au-dessus de quatre tuiles : Prêt, Déposer, Primes et Déchets"
@@ -78,10 +78,6 @@
  "57f5f5efbc59": {
   "en": "Menu",
   "t": "Menu"
- },
- "5c49f89e6b62": {
-  "en": "The home screen: the pre-production build at the top, then the A Husband Out of This World logo and the game's name over a sunset where Sinoi sleeps in his boat, with Play and Debug, the purse and catches, and Support us and Share at the bottom",
-  "t": "L'écran d'accueil : la version de préproduction en haut, puis le logo de A Husband Out of This World et le nom du jeu sur un coucher de soleil où Sinoi dort dans son bateau, avec Jouer et Debug, la bourse et les prises, et Soutiens-nous et Partager en bas"
  },
  "5d12bd53552c": {
   "en": "Play",
@@ -123,9 +119,21 @@
   "en": "Sunnahigh",
   "t": "Sunnahigh"
  },
+ "8748a8392916": {
+  "en": "On the road",
+  "t": "Sur la route"
+ },
+ "8759d86b1e75": {
+  "en": "The tailor",
+  "t": "Le tailleur"
+ },
  "89b86ab0e66f": {
   "en": "Language",
   "t": "Langue"
+ },
+ "8dc00ed2baeb": {
+  "en": "Sanbi's market: the merchants' prices for each fish over the counter, and Sinoi's backpack with three fish in it",
+  "t": "Le marché de Sanbi : les prix des marchands pour chaque poisson au-dessus du comptoir, et le sac à dos de Sinoi avec trois poissons dedans"
  },
  "8f26c6520d61": {
   "en": "Loading",
@@ -135,9 +143,21 @@
   "en": "Monnulow",
   "t": "Monnulow"
  },
+ "9225a05c41e7": {
+  "en": "Seasons and the calendar",
+  "t": "Les saisons et le calendrier"
+ },
  "961d813cdd6f": {
   "en": "The journal: every fish with its picture, its numbers as tiles, where it lives and a line of lore, with the merchants on a second tab",
   "t": "Le journal : chaque poisson avec son image, ses chiffres en tuiles, où il vit et une ligne de légende, avec les marchands dans un second onglet"
+ },
+ "99000c234a14": {
+  "en": "Dozens of mini-games",
+  "t": "Des dizaines de mini-jeux"
+ },
+ "9d992be24210": {
+  "en": "The same trip with another mini-game in the fight box: River Run, a fish swimming up a river past rocks, drawn like an old LCD game",
+  "t": "La même sortie avec un autre mini-jeu dans la boîte de combat : Course de rivière, un poisson qui remonte une rivière entre les rochers, dessiné comme un vieux jeu LCD"
  },
  "9e3f4c60afcd": {
   "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
@@ -178,6 +198,14 @@
  "bf218730a9e9": {
   "en": "Couldn’t share it here. The address is {url}",
   "t": "Impossible de partager ici. L'adresse est {url}"
+ },
+ "bffb2f5a22d6": {
+  "en": "The home screen: the game's name over a sunset where Sinoi sleeps in his boat, with Play, the purse and catches, and Support us and Share",
+  "t": "L'écran d'accueil : le nom du jeu au-dessus d'un coucher de soleil où Sinoi dort dans son bateau, avec Jouer, la bourse et les prises, et Soutenez-nous et Partager"
+ },
+ "c3c49d3e838c": {
+  "en": "Markets",
+  "t": "Marchés"
  },
  "c50d3c6d69a5": {
   "en": "Monnuhigh",
@@ -227,6 +255,10 @@
   "en": "On iPhone or iPad: tap Share, then Add to Home Screen.",
   "t": "Sur iPhone ou iPad : touche Partager, puis Sur l'écran d'accueil."
  },
+ "dc15e46f5ac0": {
+  "en": "The road from Sanbi to Forway by Private Wagon, with Sinoi mumbling in a bubble over his marker",
+  "t": "La route de Sanbi à Forway en chariot privé, Sinoi marmonnant dans une bulle au-dessus de son repère"
+ },
  "e5f79aa13bd5": {
   "en": "Install app",
   "t": "Installer l'appli"
@@ -234,6 +266,10 @@
  "ea3c5041315c": {
   "en": "How to read a Time Keeper",
   "t": "Comment lire un Time Keeper"
+ },
+ "ee32e88003f1": {
+  "en": "Forway's embassy",
+  "t": "L'ambassade de Forway"
  },
  "f3d2efd02782": {
   "en": "Time Keeper",
@@ -246,5 +282,9 @@
  "fd6c3ebf7bef": {
   "en": "Install",
   "t": "Installer"
+ },
+ "fd7e9c73133f": {
+  "en": "Forway's tailor shop: mini-game looks, then floats and fishing lines, each with a little picture and a price",
+  "t": "La boutique du tailleur de Forway : des apparences de mini-jeux, puis des flotteurs et des lignes, chacun avec une petite image et un prix"
  }
 }

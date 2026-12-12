@@ -369,14 +369,29 @@ def gallery(v: dict, indent_by: str = "") -> str:
     return "\n".join(indent_by + line for line in lines)
 
 
+def features(v: dict) -> str:
+    """The home page's features (issue #638; Deovandski: "redesign the What it is to be less words, and more
+    screenshots of the game's feature"): a tile per screenshot of the newest version, its picture, its caption and
+    its 'line'. The pictures open in the photo viewer, one gallery."""
+    lines = ['<div class="features">']
+    for f in v["screens"]:
+        src = f'img/screens/{v["id"]}/{f["file"]}'
+        w, h = png_size(SITE / src)
+        cap = html.escape(f["caption"], quote=False)
+        line = f'<span>{html.escape(f["line"], quote=False)}</span>' if f.get("line") else ""
+        lines.append(f'  <figure><a href="{src}" data-gallery="features"><img src="{src}" alt="{html.escape(f["alt"])}" '
+                     f'width="{w}" height="{h}" loading="lazy"></a><figcaption><strong>{cap}</strong>{line}</figcaption></figure>')
+    lines.append("</div>")
+    return "\n".join(lines)
+
+
 def piece_screens() -> str:
-    """The landing page: the newest version's screenshots, then the History card (issue #232)."""
+    """The landing page: the newest version's screenshots as the game's features (issue #638), then the History
+    card (issue #232)."""
     v = history()[-1]
     return "\n".join([
-        '<h3 class="screens-title" id="screens">Screenshots</h3>',
-        '<p class="screens-note">From the pre-production build, with placeholder art. The real art comes with production.</p>',
-        f'<h4 class="screens-version">{html.escape(v["title"], quote=False)}</h4>',
-        gallery(v),
+        features(v),
+        f'<p class="screens-note" id="screens">{html.escape(v["title"], quote=False)}, the pre-production build, with placeholder art. The real art comes with production.</p>',
         '<a class="card history-card" href="history.html">',
         '  <h3>History</h3>',
         '  <p>Every version so far: its screenshots, what was in it, and the numbers behind it.</p>',
