@@ -17,7 +17,7 @@ The research behind the game is done by both of us: Deovandski brings the games 
 | **A friend of Deovandski's**, playtesting in a bar | Buying a tent and an Egua for the road (cheaper trips, better nights), and an abandoned bandit camp that may hide an Egua, or a trap | [09](09-world-map.md#camps-eguas-and-ways-to-travel) |
 | **Stardew Valley** | The closest to the idea: fishing where the catch is the point and some fish are truly hard; its bait and tackle; its fish behaviours (mixed, dart, smooth, sinker, floater) as path styles; the pixel-art look; holding the catch up over the head; its friendship hearts, for the merchants' hearts (#282) | [02](02-design-direction.md), [07](07-fishing-scene.md), [09](09-world-map.md#ways-to-travel-v2-shared-wagons-merchant-hearts-and-free-rides) |
 | **DREDGE** | The backpack as a cargo grid of shaped fish packed by hand; gear that takes room in it; rods that can't land every fish; the market as a counter with the backpack under it (the fishmonger and the shipwright) | [02](02-design-direction.md), [08](08-backpack.md), [10](10-main-loop.md) |
-| **Dave the Diver** | Night brings harder fish (night dives, here the Hash variants); a fight after the hit | [02](02-design-direction.md), [11](11-more-modes.md) |
+| **Dave the Diver** | Night brings harder fish (night dives, here the Hash variants); a fight after the hit; the bar for controller play (Deo: "one of the best controllers experiences I've ever seen"): the controller's own buttons on screen, a choice of button style, no cursor for controller players, "Automate button tapping" (#534) | [02](02-design-direction.md), [11](11-more-modes.md), [15](15-controller-prompts.md) |
 
 ## The fight box
 
