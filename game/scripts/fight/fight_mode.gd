@@ -252,6 +252,13 @@ func pad_spot(stick: Vector2, band: float) -> Vector2:
 var on_buttons := false
 
 
+## The fish on the line was caught or got away and the same game carries on
+## for the next one (Debug › Fish games): a game that builds up as it's played
+## starts fresh (#612: Wake Trail's wake).
+func fish_ended() -> void:
+	pass
+
+
 ## Left-handed layout (#610): this game's own control strip sits on the other
 ## side (AccessSettings.mirrors(): Depth Lane's slider, Ice Jig's track, Wave
 ## Ride's boxes).

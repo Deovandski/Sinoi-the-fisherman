@@ -9,10 +9,15 @@ extends FightMode
 ## the wake is its body. Steer it with the four arrows under the box (the only
 ## thing a finger can press; a controller's stick or d-pad and the arrow keys
 ## press the same arrows). Food drifts in; eating it fills the meter and makes
-## the wake longer. Bumping the box's edge or your own wake drains the meter:
-## at the edge the fish turns to where there's room, and biting its own wake
-## cuts the wake there. The meter also drains slowly while it swims, so keep
-## eating.
+## the wake longer. Biting its own wake drains the meter and cuts the wake
+## there. The meter also drains slowly while it swims, so keep eating.
+##
+## #612 (Deovandski): "give 25% more points" ('fill' up by a quarter), "allow
+## the fish to cross boundaries all loop back on the other side of the
+## screen" (no more bumps at the edge: it swims out one side and in the
+## other), and "the fish tail wake should reset when they catch the fish, or
+## the current fish is lost" (fish_ended(): a fresh, short wake for the next
+## fish).
 ##
 ## Drawn as one triangle list a frame (TriBatch), not shape by shape: the old
 ## wake's hundreds of circles a frame stuttered on a phone (#588).
@@ -93,21 +98,8 @@ func _ask(dir: Vector2i) -> void:
 func _move() -> float:
 	if not turns.is_empty():
 		facing = turns.pop_front()
-	var next := body[0] + facing
-	if not _inside(next):
-		# The edge: a bump, and the fish turns to where there's most room.
-		facing = _roomiest()
-		next = body[0] + facing
-		_crash()
-		if not _inside(next) or body.has(next):
-			# Boxed in by its own wake: the fish turns right round, its tail
-			# end leading.
-			body.reverse()
-			facing = body[0] - body[1] if body.size() > 1 else -facing
-			turns.clear()
-			return -num("crash", 0.1)
-		_advance(next)
-		return -num("crash", 0.1)
+	# Out one side, in the other (#612).
+	var next := _wrap(body[0] + facing)
 	var bite := body.find(next)
 	if bite > 0 and bite < body.size() - (0 if grow > 0 else 1):
 		# Its own wake: cut there.
@@ -150,6 +142,20 @@ func _inside(c: Vector2i) -> bool:
 	return c.x >= 0 and c.y >= 0 and c.x < cells and c.y < cells
 
 
+## A cell past the edge comes back on the other side (#612).
+func _wrap(c: Vector2i) -> Vector2i:
+	return Vector2i(posmod(c.x, cells), posmod(c.y, cells))
+
+
+## The fish on the line was caught or got away (#612): the next one starts
+## with a fresh, short wake and new food.
+func fish_ended() -> void:
+	_start()
+	turns.clear()
+	grow = 0
+	_tick = 0.0
+
+
 ## The way (not back) with the most open water ahead.
 func _roomiest() -> Vector2i:
 	var best := facing
@@ -158,10 +164,10 @@ func _roomiest() -> Vector2i:
 		if dir == -facing:
 			continue
 		var run := 0
-		var c: Vector2i = body[0] + dir
-		while _inside(c) and not body.has(c):
+		var c: Vector2i = _wrap(body[0] + dir)
+		while run < cells and not body.has(c):
 			run += 1
-			c += dir
+			c = _wrap(c + dir)
 		if run > best_run:
 			best_run = run
 			best = dir
@@ -206,10 +212,14 @@ func _draw_pad(canvas: CanvasItem, shadow: bool) -> void:
 		var fade := 1.0 - float(i) / float(maxi(n, 2)) * 0.6
 		var col := FightStage.BOX_WATER.lerp(wake, fade)
 		var r := cp * (0.42 - 0.12 * float(i) / float(maxi(n, 2)))
-		# A bridge to the next cell, so the wake reads as one band.
+		# A bridge to the next cell, so the wake reads as one band (none
+		# across the box where it wraps round the edge, #612).
 		var to := _px(body[i - 1])
-		var mid := (c + to) / 2.0
-		b.add_rect(Rect2(mid - Vector2(r, r), Vector2(r, r) * 2.0).merge(Rect2(c - Vector2(r, r), Vector2(r, r) * 2.0)), col)
+		var box := Rect2(c - Vector2(r, r), Vector2(r, r) * 2.0)
+		if (body[i] - body[i - 1]).length_squared() <= 1:
+			var mid := (c + to) / 2.0
+			box = Rect2(mid - Vector2(r, r), Vector2(r, r) * 2.0).merge(box)
+		b.add_rect(box, col)
 	# The fish: the head, gold, red while it's just been snagged.
 	var head := _px(body[0])
 	var face := Vector2(facing)
@@ -222,7 +232,7 @@ func _draw_pad(canvas: CanvasItem, shadow: bool) -> void:
 
 
 ## A good player (issue #333): heads for the food the short way round,
-## steering clear of the wake and the edge.
+## steering clear of the wake.
 func has_autoplay() -> bool:
 	return true
 
@@ -240,7 +250,7 @@ func _bot_way() -> Vector2i:
 	if body.is_empty():
 		return Vector2i.ZERO
 	var start: Vector2i = body[0]
-	var came := {start: start}   # where each cell was reached from
+	var first := {start: Vector2i.ZERO}   # each cell: the first step that led there
 	var queue: Array[Vector2i] = [start]
 	var blocked := {}
 	for i in range(0, body.size() - 1):
@@ -248,15 +258,12 @@ func _bot_way() -> Vector2i:
 	while not queue.is_empty():
 		var c: Vector2i = queue.pop_front()
 		if c == food:
-			var step := c
-			while came[step] != start:
-				step = came[step]
-			return step - start
+			return first[c]
 		for dir in [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]:
-			var nxt: Vector2i = c + dir
-			if _inside(nxt) and not blocked.has(nxt) and not came.has(nxt):
+			var nxt: Vector2i = _wrap(c + dir)   # round the edges too (#612)
+			if not blocked.has(nxt) and not first.has(nxt):
 				if c == start and dir == -facing:
 					continue
-				came[nxt] = c
+				first[nxt] = dir if c == start else first[c]
 				queue.append(nxt)
 	return _roomiest()

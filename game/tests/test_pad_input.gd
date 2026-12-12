@@ -224,24 +224,40 @@ func _face_notes() -> void:
 ## Aim assist (#590): a cursor near Slide Guide's target is drawn onto it;
 ## off, it stays where the stick left it.
 func _aim_assist() -> void:
+	# A resting stick gets no help (#612): the assist coaches, it doesn't play.
+	_pad.use("pad")
+	_pad.aim_assist = true
+	var still := _stage("slide_guide")
+	_pad.fake = {"stick1": Vector2.ZERO, "stick2": Vector2.ZERO, "down1": true, "down2": false}
+	_run(still, 0.05)
+	var t0: Vector2 = still.mode.target()
+	still._cursor[1] = t0 + Vector2(still.pad_side() * 0.15, 0.0)
+	var at0: Vector2 = still._cursor[1]
+	_run(still, 0.15)
+	_check((still._cursor[1] as Vector2).distance_to(at0) < 0.01, "aim assist: a resting stick isn't moved")
+	_pad.fake = {}
+	still.free()
+	# Pushed towards the target, it gets there sooner with the assist on.
+	var reached := {}
 	for on in [true, false]:
-		_pad.use("pad")
 		_pad.aim_assist = on
 		var stage := _stage("slide_guide")
+		stage.mode.tuning["speed"] = 0.0
 		_pad.fake = {"stick1": Vector2.ZERO, "stick2": Vector2.ZERO, "down1": true, "down2": false}
 		_run(stage, 0.05)
 		var target: Vector2 = stage.mode.target()
-		stage._cursor[1] = target + Vector2(stage.pad_side() * 0.15, 0.0)
-		var before: float = (stage._cursor[1] as Vector2).distance_to(target)
-		_run(stage, 0.15)
-		var after: float = (stage._cursor[1] as Vector2).distance_to(stage.mode.target())
-		if on:
-			_check(after < before * 0.6, "aim assist on: the cursor is drawn to the target (%.1f -> %.1f)" % [before, after])
-		else:
-			_check(after > before * 0.6, "aim assist off: the cursor stays put (%.1f -> %.1f)" % [before, after])
+		stage._cursor[1] = target + Vector2(stage.pad_side() * 0.2, 0.0)
+		_pad.fake.stick1 = Vector2(-0.3, 0.0)
+		_run(stage, 0.2)
+		reached[on] = (stage._cursor[1] as Vector2).distance_to(stage.mode.target())
 		_pad.fake = {}
 		stage.free()
+	_check(reached[true] < reached[false] and reached[false] - reached[true] < stage_side_fraction(0.05), "aim assist: a push towards the target gets a nudge, not a snap (%.1f vs %.1f)" % [reached[true], reached[false]])
 	_pad.aim_assist = true
+
+
+func stage_side_fraction(f: float) -> float:
+	return 274.0 * f
 
 
 ## Twin Drift (#590): both sticks play with no button held.

@@ -38,10 +38,13 @@ static func assists(id: String) -> bool:
 	return (data().get("aim_assist", {}).get("kinds", []) as Array).has(FightCatalog.kind(id))
 
 
-## The cursor at `at` (pad space) drawn towards where the game wants finger
-## `order` of `count`, when it's within reach: a gentle pull, so the stick
-## still steers and a far cursor isn't snatched.
-static func assist(mode: FightMode, at: Vector2, order: int, count: int, side: float, delta: float) -> Vector2:
+## The cursor at `at` (pad space) nudged towards where the game wants finger
+## `order` of `count`, when it's within reach. It coaches, it doesn't play
+## (#612; Deovandski: "The idea is to not replace user input, but to coach
+## the user towards it"): only while the stick is pushed (`move`), as strong
+## as the push, and more when the push is already heading for the target.
+## A resting stick gets no help at all.
+static func assist(mode: FightMode, at: Vector2, order: int, count: int, side: float, delta: float, move := Vector2.ZERO) -> Vector2:
 	if mode == null or not assists(mode.id):
 		return at
 	var aim := mode.finger_aim(at, order, count)
@@ -49,6 +52,11 @@ static func assist(mode: FightMode, at: Vector2, order: int, count: int, side: f
 		return at
 	var to: Vector2 = aim.to
 	var set: Dictionary = data().get("aim_assist", {})
-	if at.distance_to(to) > float(set.get("reach", 0.3)) * side:
+	if at.distance_to(to) > float(set.get("reach", 0.3)) * side or at.distance_to(to) < 0.5:
 		return at
-	return at.move_toward(to, float(set.get("pull", 1.4)) * side * delta)
+	var push := clampf(move.length(), 0.0, 1.0)
+	if push < 0.15:
+		return at
+	var heading := move.normalized().dot((to - at).normalized())   # -1 away .. 1 straight at it
+	var pull := float(set.get("pull", 0.35)) * push * (0.4 + 0.6 * maxf(heading, 0.0))
+	return at.move_toward(to, pull * side * delta)
