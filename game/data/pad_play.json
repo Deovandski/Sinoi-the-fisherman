@@ -4,7 +4,7 @@
 		"aim_assist: in these kinds of game, a controller's cursor within 'reach' box widths of where the game wants it glides onto it at 'pull' box widths a second (Settings › Controls › Aim assist, on by default). Deo: \"the left thumbstick is not as accurate as mouse/touch\".",
 		"easier: these games play this much easier on a controller (0.1 = one point on the 0-10 scale). Deo: \"decreasing by a 1 point compared to mouse/keyboard/touch\".",
 		"no_hold: in these games the sticks play with no button to hold; the cursors are down while the fight runs. Deo, on Twin Drift: \"there is no 'rb/a' hold\".",
-		"no_helper: the mouse helper (the CPU playing a mouse player's second finger, #520) stays out of these games (#600). Deo: \"Crab thieves. Remove the CPU player as we don't need two inputs or the CPU assistance on mouse\"; \"Shadow taps. The CPU is not playing any other finger and they should not\"; \"Net Sweep. The CPU does not play the other finger\".",
+		"no_helper: the mouse helper (the CPU playing a mouse player's second finger, #520) stays out of these games (#600). Tap Tempo (and Braid the Rope, on it) since #604: the left click plays the drum's centre and the right click its edge, so one mouse plays both. Deo: \"Crab thieves. Remove the CPU player as we don't need two inputs or the CPU assistance on mouse\"; \"Shadow taps. The CPU is not playing any other finger and they should not\"; \"Net Sweep. The CPU does not play the other finger\".",
 		"FightStage does it all (_pad_fingers), so no game's own script changes for it: Slide Guide is Ready and stays locked."
 	],
 	"aim_assist": {
@@ -15,6 +15,6 @@
 	"easier": {
 		"slide_guide": 0.1
 	},
-	"no_helper": ["crab_thieves", "net_sweep", "shadow_taps"],
+	"no_helper": ["crab_thieves", "net_sweep", "shadow_taps", "tap_tempo"],
 	"no_hold": ["twin_drift"]
 }

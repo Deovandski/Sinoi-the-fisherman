@@ -160,6 +160,12 @@ func _next_note() -> Dictionary:
 	return {}
 
 
+## A mouse (#604): the left click plays the centre, the right click the
+## edge, wherever the pointer is (Braid the Rope plays on this too).
+func mouse_spots() -> Dictionary:
+	return {MOUSE_BUTTON_LEFT: drum_center(), MOUSE_BUTTON_RIGHT: drum_center() + Vector2(0.0, -(inner_radius() + outer_radius()) / 2.0)}
+
+
 func touch(_index: int, at: Vector2, pressed: bool) -> float:
 	if not pressed:
 		return 0.0

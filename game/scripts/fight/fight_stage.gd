@@ -796,12 +796,22 @@ func _pad_fixed(pad: Node) -> void:
 		_press(index, fixed_spot(), false)
 
 
-## A mouse click in a fixed-spot game lands on the spot (#600).
+## The right mouse button's finger (#604), apart from the touches and the pad's.
+const MOUSE_RIGHT := 90
+
+
+## A mouse click in a fixed-spot game lands on the spot (#600), and a left
+## click in a game with mouse spots on its spot (#604).
 func _fixed_mouse(index: int, at: Vector2) -> Vector2:
-	if index >= PAD_FINGER or not fixed_spot_game():
+	if index >= PAD_FINGER or index == MOUSE_RIGHT:
 		return at
 	var pad := _pad()
 	if pad == null or not pad.uses_mouse():
+		return at
+	var spots := mode.mouse_spots() if mode != null else {}
+	if spots.has(MOUSE_BUTTON_LEFT):
+		return box_rect().position + (spots[MOUSE_BUTTON_LEFT] as Vector2) + Vector2(0.0, _gap)
+	if not fixed_spot_game():
 		return at
 	return fixed_spot()
 
@@ -949,6 +959,13 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and event.device != InputEvent.DEVICE_ID_EMULATION:
 		# Where the mouse is, for the mouse helper (#520).
 		_mouse_at = _to_pad((make_input_local(event) as InputEventMouseMotion).position)
+		return
+	if event is InputEventMouseButton and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_RIGHT:
+		# A game a mouse plays with both buttons (#604): the right click.
+		var spots := mode.mouse_spots()
+		if spots.has(MOUSE_BUTTON_RIGHT):
+			_press(MOUSE_RIGHT, box_rect().position + (spots[MOUSE_BUTTON_RIGHT] as Vector2) + Vector2(0.0, _gap), event.pressed)
+			get_viewport().set_input_as_handled()
 		return
 	if event is InputEventScreenTouch:
 		var at: Vector2 = (make_input_local(event) as InputEventScreenTouch).position
