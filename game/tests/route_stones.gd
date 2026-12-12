@@ -63,7 +63,8 @@ func _test_journey() -> void:
 	j._sleep({"id": "campfire", "price": 0}, 2, 0)
 	_check(str(save.play.journey.slept.get("2", "")) == "campfire" and bool(map.stones[2].passed), "a night is remembered on its circle")
 	j.queue_free()
-	DirAccess.remove_absolute(ProjectSettings.globalize_path(sm.save_path))
+	for p in sm.local_files():
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(p))
 
 
 func _check(ok: bool, what: String) -> void:

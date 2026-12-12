@@ -4,8 +4,10 @@ name: Illustrator label
 # this file once "Illustrator" (illustrator.yml) finishes for a pull request:
 # - a PR that adds or changes art in game/assets/illustrations/ gets the
 #   "Illustrator" label;
-# - one from someone other than Deovandski that also touches anything else gets
-#   "needs-deo-interview" too (CLAUDE.md, "Outside contributions").
+# - one from someone other than Deovandski that touches anything outside
+#   game/assets/illustrations/ gets "needs-deo-interview" (CLAUDE.md, "Outside
+#   contributions"; #636: every outside PR with code, not only one that also
+#   has art).
 # It never checks out, downloads or runs anything from the PR: it finds the PR
 # through the API and reads only the list of changed file names.
 on:
@@ -45,7 +47,7 @@ jobs:
           if [ "$art" -gt 0 ]; then
             gh api -X POST "repos/$REPO/issues/$pr/labels" -f "labels[]=Illustrator" >/dev/null
           fi
-          if [ "$art" -gt 0 ] && [ "$other" -gt 0 ] && [ "$author" != "Deovandski" ]; then
+          if [ "$other" -gt 0 ] && [ "$author" != "Deovandski" ]; then
             gh api -X POST "repos/$REPO/issues/$pr/labels" -f "labels[]=needs-deo-interview" >/dev/null
-            echo "::warning::PR #$pr changes files outside game/assets/illustrations/ too: flagged for Deo."
+            echo "::warning::PR #$pr by $author changes files outside game/assets/illustrations/: flagged for Deo."
           fi

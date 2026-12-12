@@ -40,7 +40,7 @@
       {"icon": "📦", "title": "Download Godot", "text": "only if it matches the checksum kept in the repo, then cached between runs", "code": "tools/get_godot.py"},
       {"icon": "🧪", "title": "Run every test", "text": "the test scripts, then whole scenes: every screen opens, back goes back, going to the background saves, a new game starts right, text fits in every language", "code": "game/tests/"},
       {"icon": "🔁", "title": "Check every copy against its source", "text": "shared page parts, game strings, translations, the ideas log", "code": "sync_site.py --check"},
-      {"icon": "🔒", "title": "Check what leaves the site", "text": "nothing loaded from another site, every outside link named in the privacy policy, every GitHub Action pinned to a commit", "code": "check_outbound.py --check"},
+      {"icon": "🔒", "title": "Check what leaves the site", "text": "nothing loaded from another site, every outside link named in the privacy policy, every GitHub Action and Python package pinned", "code": "check_outbound.py --check"},
       {"icon": "🔢", "title": "Work out the version", "text": "MAJOR.MINOR plus the pull requests merged since", "code": "tools/version.py --stamp"},
       {"icon": "🎮", "title": "Export the web game", "text": "an installable app at /play/", "code": "godot --export-release Web"},
       {"icon": "📴", "title": "Fake deploy", "text": "a new page on the first visit, offline still works, and an update isn't taken for a crash", "code": "check_fresh_deploy.py"},
@@ -130,14 +130,15 @@
       {"kind": "store", "icon": "💾", "title": "save.json", "text": "on your device: private app storage on Android, the browser's storage on the web", "code": "user://save.json"},
       {"kind": "decision", "title": "Which version is it?", "branches": [
        {"label": "This one", "steps": [{"kind": "end", "title": "Carry on"}]},
-       {"label": "Older", "steps": [{"title": "Keep what still fits", "text": "pearls, catches, journal, settings"}]},
-       {"label": "Damaged or newer", "steps": [{"kind": "warn", "title": "Put aside, not lost", "text": "copied to save.unreadable.json, then a fresh game"}]}
+       {"label": "Older", "steps": [{"title": "A new game", "text": "until 1.0: the old save is kept as save.older.json, and the game says so"}]},
+       {"label": "Damaged or newer", "steps": [{"kind": "warn", "title": "Put aside, not lost", "text": "copied to save.unreadable.json; a damaged one then opens the save before it, save.bak.json, else a fresh game"}]}
       ]}
      ]
     }},
     {"p": "Saves are one JSON file on your device. Nothing is uploaded. <em>Export save</em> and <em>Import save</em> in Settings move it between phones and browsers, and an import that doesn't check out leaves your current save alone. The format is written down in <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/docs/SAVE_FORMAT.md\">SAVE_FORMAT.md</a>."},
     {"why": [
      ["No migrations until 1.0", "Deo, 2026-12-02: \"We can completely blow up the save mode and not have to worry about migrations and such until we hit V1 and launch.\" Every change to the format bumps its version, and an older save starts a fresh game: the game keeps the old file and says so."],
+     ["Written safely", "A phone can close the game halfway through a save. Each save is written to a file of its own first, and the one before it is kept as a backup, so the worst a closed game costs is the last save (issue #636). The catch log keeps the newest thousand catches whole and older ones as each day's totals, so a long game still saves quickly."],
      ["Locked at 1.0", "From the launch on, the format only grows, and every change comes with a step that upgrades older saves."]
     ]}
    ]
@@ -221,7 +222,7 @@
      "title": "What has to pass before Deo sees a pull request as ready",
      "steps": [
       {"kind": "start", "title": "Pull request opened"},
-      {"icon": "🧪", "title": "Test scripts", "text": "saves, fights, the backpack, markets, loans, weather, translations and more", "code": "godot -s res://tests/test_*.gd"},
+      {"icon": "🧪", "title": "Test scripts", "text": "saves, fights, the backpack, markets, loans, weather, translations and more; none may log an error, even one that passes", "code": "godot -s res://tests/test_*.gd"},
       {"icon": "🎬", "title": "Scene checks", "text": "every screen opens with no script error; back goes back; the background saves and mutes; a new game starts with 25 pearls; text fits the narrowest phone in every language"},
       {"icon": "🔁", "title": "Copy checks", "text": "every generated file matches its source"},
       {"kind": "decision", "title": "All green?", "branches": [

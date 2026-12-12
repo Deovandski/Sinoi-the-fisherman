@@ -275,7 +275,7 @@
               </li>
               <li class="fc__item fc__item--step">
                 <span class="fc__arrow" aria-hidden="true"></span>
-                <div class="fc__node fc__node--step"><span class="fc__icon" aria-hidden="true">🔒</span><b class="fc__t">Check what leaves the site</b><span class="fc__x">nothing loaded from another site, every outside link named in the privacy policy, every GitHub Action pinned to a commit</span><code class="fc__c" translate="no">check_outbound.py --check</code></div>
+                <div class="fc__node fc__node--step"><span class="fc__icon" aria-hidden="true">🔒</span><b class="fc__t">Check what leaves the site</b><span class="fc__x">nothing loaded from another site, every outside link named in the privacy policy, every GitHub Action and Python package pinned</span><code class="fc__c" translate="no">check_outbound.py --check</code></div>
               </li>
               <li class="fc__item fc__item--step">
                 <span class="fc__arrow" aria-hidden="true"></span>
@@ -482,7 +482,7 @@
                     <span class="fc__label">Older</span>
                     <ol class="fc__chain">
                       <li class="fc__item fc__item--step">
-                        <div class="fc__node fc__node--step"><b class="fc__t">Keep what still fits</b><span class="fc__x">pearls, catches, journal, settings</span></div>
+                        <div class="fc__node fc__node--step"><b class="fc__t">A new game</b><span class="fc__x">until 1.0: the old save is kept as save.older.json, and the game says so</span></div>
                       </li>
                     </ol>
                   </li>
@@ -491,7 +491,7 @@
                     <span class="fc__label">Damaged or newer</span>
                     <ol class="fc__chain">
                       <li class="fc__item fc__item--warn">
-                        <div class="fc__node fc__node--warn"><b class="fc__t">Put aside, not lost</b><span class="fc__x">copied to save.unreadable.json, then a fresh game</span></div>
+                        <div class="fc__node fc__node--warn"><b class="fc__t">Put aside, not lost</b><span class="fc__x">copied to save.unreadable.json; a damaged one then opens the save before it, save.bak.json, else a fresh game</span></div>
                       </li>
                     </ol>
                   </li>
@@ -504,6 +504,8 @@
         <dl class="specs__why">
           <dt>No migrations until 1.0</dt>
           <dd>Deo, 2026-12-02: "We can completely blow up the save mode and not have to worry about migrations and such until we hit V1 and launch." Every change to the format bumps its version, and an older save starts a fresh game: the game keeps the old file and says so.</dd>
+          <dt>Written safely</dt>
+          <dd>A phone can close the game halfway through a save. Each save is written to a file of its own first, and the one before it is kept as a backup, so the worst a closed game costs is the last save (issue #636). The catch log keeps the newest thousand catches whole and older ones as each day's totals, so a long game still saves quickly.</dd>
           <dt>Locked at 1.0</dt>
           <dd>From the launch on, the format only grows, and every change comes with a step that upgrades older saves.</dd>
         </dl>
@@ -658,7 +660,7 @@
               </li>
               <li class="fc__item fc__item--step">
                 <span class="fc__arrow" aria-hidden="true"></span>
-                <div class="fc__node fc__node--step"><span class="fc__icon" aria-hidden="true">🧪</span><b class="fc__t">Test scripts</b><span class="fc__x">saves, fights, the backpack, markets, loans, weather, translations and more</span><code class="fc__c" translate="no">godot -s res://tests/test_*.gd</code></div>
+                <div class="fc__node fc__node--step"><span class="fc__icon" aria-hidden="true">🧪</span><b class="fc__t">Test scripts</b><span class="fc__x">saves, fights, the backpack, markets, loans, weather, translations and more; none may log an error, even one that passes</span><code class="fc__c" translate="no">godot -s res://tests/test_*.gd</code></div>
               </li>
               <li class="fc__item fc__item--step">
                 <span class="fc__arrow" aria-hidden="true"></span>

@@ -55,7 +55,7 @@ static func new_play() -> Dictionary:
 ## backpack, the catches and the journal all go (settings and the test
 ## screens' results stay). The intro plays again.
 static func start_over(save: Dictionary) -> void:
-	save.catches = []
+	CatchLog.clear(save)
 	save.journal = {}
 	begin_game(save)
 

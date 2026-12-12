@@ -803,7 +803,13 @@ func _set_focusable(c: Control, on: bool) -> void:
 		c.remove_meta("pad_focus_was")
 
 
-## Buttons made while a controller is in use can take focus too.
+## Buttons made while a controller is in use can take focus too. The node is
+## held weakly: one freed before the deferred call is skipped quietly (a lambda
+## holding it logged "Lambda capture ... was freed", #636).
 func _on_node_added(node: Node) -> void:
 	if uses_buttons() and node is Control:
-		(func(): if is_instance_valid(node): _set_focusable(node as Control, true)).call_deferred()
+		var ref: WeakRef = weakref(node)
+		(func():
+			var c: Control = ref.get_ref() as Control
+			if c != null:
+				_set_focusable(c, true)).call_deferred()

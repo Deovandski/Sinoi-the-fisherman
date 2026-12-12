@@ -156,10 +156,44 @@ func _init() -> void:
 	_plea_while_threatened()
 	_month_to_pay()
 	_ready_made_steen()
+	_same_night_dice()
 
 	if _failures == 0:
 		print("All loan tests passed.")
 	quit(1 if _failures > 0 else 0)
+
+
+## The same rolls in every game (Deo, 2026-12-12, #636: "redoing the past"):
+## the sharks' dice for a night come from the day, so two games that owe the
+## same on the same night get the same answer, and replaying the night with
+## more or less debt changes only the chance the dice have to beat.
+func _same_night_dice() -> void:
+	_check(Loans.night_dice(30) == Loans.night_dice(30), "same night, same dice (%.3f)" % Loans.night_dice(30))
+	var differ := false
+	for d in range(31, 41):
+		differ = differ or Loans.night_dice(d) != Loans.night_dice(30)
+	_check(differ, "other nights, other dice")
+	var base: Dictionary = SaveManagerScript.default_data()
+	base.location = "Sanbi"
+	base.pearls = 1000
+	Loans.borrow_shark(base, "sanbi", 100)
+	base.play.day = int(Loans.shark_loan(base, "sanbi").due_day) + 1
+	for i in 7:
+		Loans.buy_gel(base)
+	var chance := Loans.roll_chance(base)
+	_check(chance > 0.0 and chance < 1.0, "a night the dice decide (%.2f)" % chance)
+	var same := true
+	var threats := 0
+	for n in 30:
+		var a: Dictionary = base.duplicate(true)
+		var b: Dictionary = base.duplicate(true)
+		a.play.day = int(base.play.day) + n
+		b.play.day = a.play.day
+		var night := Loans.overnight(a)
+		same = same and night == Loans.overnight(b, Loans.night_dice(int(b.play.day)))
+		threats += 1 if night == "threat" else 0
+	_check(same, "every night rolls the day's own dice, in any game")
+	_check(threats > 0 and threats < 30, "and some nights they come, some they don't (%d of 30)" % threats)
 
 
 ## Issue #429: a shark loan runs a month, and feels like no problem.

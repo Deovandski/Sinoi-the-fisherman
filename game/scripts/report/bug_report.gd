@@ -209,8 +209,17 @@ static func url(title: String, words: String, details: String) -> String:
 		lines.remove_at(cut)
 		d = "\n".join(lines)
 		out = "%s?title=%s&body=%s" % [base, t.uri_encode(), body(words, d).uri_encode()]
-	if out.length() > MAX_URL:   # very long words: keep what fits
-		out = out.left(MAX_URL)
+	# Very long words (or a title): shortened before they're encoded, never the
+	# address itself, which could end halfway through a "%E2%80%99" (#636).
+	var w := words
+	while out.length() > MAX_URL and (w.length() > 0 or t.length() > 20):
+		var over := out.length() - MAX_URL
+		var cut := maxi(1, over / 9)   # one character can encode to 9
+		if w.length() > 0:
+			w = w.left(maxi(w.length() - cut, 0))
+		else:
+			t = t.left(maxi(t.length() - cut, 20))
+		out = "%s?title=%s&body=%s" % [base, t.uri_encode(), body(w, d).uri_encode()]
 	return out
 
 

@@ -12,7 +12,6 @@ It made placeholder music too, until Deovandski's own tracks (made with Suno,
 issue #182) took over: those live in game/assets/music/ and
 game/data/music.json, and nothing here makes music any more.
 """
-import math
 import os
 import random
 import subprocess

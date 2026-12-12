@@ -13,8 +13,8 @@ func _ready() -> void:
 	save.save_path = "user://lifecycle_save.json"
 	save.data = save.default_data()
 	save.data.pearls = 4321
-	if FileAccess.file_exists(save.save_path):
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(save.save_path))
+	for p in save.local_files():
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(p))
 	var life := get_node("/root/Lifecycle")
 	get_tree().root.propagate_notification(NOTIFICATION_APPLICATION_PAUSED)
 	await get_tree().process_frame
@@ -25,7 +25,8 @@ func _ready() -> void:
 	get_tree().root.propagate_notification(NOTIFICATION_APPLICATION_RESUMED)
 	await get_tree().process_frame
 	_check(not AudioServer.is_bus_mute(0), "resumed: the sound is back")
-	DirAccess.remove_absolute(ProjectSettings.globalize_path(save.save_path))
+	for p in save.local_files():
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(p))
 	if _failures == 0:
 		print("LIFECYCLE OK")
 	get_tree().quit(1 if _failures > 0 else 0)

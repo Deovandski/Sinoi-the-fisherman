@@ -14,8 +14,9 @@ func _ready() -> void:
 	save.save_path = "user://new_game_test.json"
 	var start := Trip.start_pearls()
 	_check(start == 25, "a new game starts with 25 pearls")
-	# No save.
-	DirAccess.remove_absolute(ProjectSettings.globalize_path(save.save_path))
+	# No save (and no backup of one, #636).
+	for p in save.local_files():
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(p))
 	save.load_local()
 	_check(int(save.data.pearls) == start, "no save: %d pearls" % int(save.data.pearls))
 	# An unreadable save.
@@ -50,7 +51,7 @@ func _ready() -> void:
 	save.data.pearls = 640
 	await _finish_intro()
 	_check(int(save.data.pearls) == 640, "watching the intro again keeps the purse")
-	for p in [save.save_path, save.unreadable_path(), save.older_path()]:
+	for p in save.local_files():
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(p))
 	if _failures == 0:
 		print("NEW GAME OK")

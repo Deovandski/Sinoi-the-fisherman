@@ -3391,9 +3391,7 @@ def build_previews(body_tags, rod_tags, tips, holds, fish, boats, spots):
         x += front.width + 8
     save(scaled(bs, 3), os.path.join(DOCS, "boats.png"))
     # 4. Each spot: the whole 320 x 400 (the phone's 180 marked), what a phone shows, and on a 180 x 400 and a 180 x 320 phone.
-    wait_i = next(i for i, f in enumerate(_frames_index(body_tags)) if f[0] == "wait")
     reel_i = next(i for i, f in enumerate(_frames_index(body_tags)) if f[0] == "reel")
-    boat_for = {"shore": None, "boat": None}
     tiles = []
     for name, (L, water, info, vantage) in spots.items():
         boat = None

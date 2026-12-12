@@ -17,10 +17,10 @@ signal changed
 signal message(text: String)
 
 const FORMAT := "sinoi-save"
-const VERSION := 54
-## Imports only (the game's own save has no limit). 32 MB is about 200,000
-## catches, far beyond any real game, and still keeps a wrong file (a video,
-## say) from being read in whole (issue #134; it was 1 MB).
+const VERSION := 55
+## Imports only (the game's own save has no limit). 32 MB is far beyond any
+## real save, and a wrong file (a video, say) is turned away by its size before
+## it's read (issue #134; it was 1 MB; checked before reading since #636).
 const MAX_IMPORT_BYTES := 32_000_000
 
 var save_path := "user://save.json"
@@ -52,6 +52,10 @@ static func default_data() -> Dictionary:
 		"updated_at": now,
 		"pearls": Trip.start_pearls(),
 		"catches": [],
+		# The catches rolled out of the log (#636, CatchLog): each day's
+		# totals ({"<day>": {"count", "fish", "places", "night"}}) and how many.
+		"catch_days": {},
+		"catches_rolled": 0,
 		# One entry per fish species caught (see Journal.record()).
 		"journal": {},
 		"settings": {
@@ -96,13 +100,21 @@ static func default_data() -> Dictionary:
 	}
 
 
+## The save as indented JSON, for exports and people to read.
 func to_json() -> String:
 	return JSON.stringify(data, "  ")
 
 
+## The save as compact JSON: the local file, written after every catch, is
+## about a third smaller and quicker to write this way (#636).
+func to_compact_json() -> String:
+	return JSON.stringify(data)
+
+
 ## Validates and applies a save. Returns {"ok": bool, "message": String}.
-## `max_bytes` guards imports against huge files; the game's own local save
-## passes 0 (no limit), so a long game's save is never thrown away for its size.
+## `max_bytes` guards imports against huge files (in characters here; a file is
+## checked in bytes before it's read); the game's own local save passes 0 (no
+## limit), so a long game's save is never thrown away for its size.
 func apply_json(text: String, max_bytes := MAX_IMPORT_BYTES) -> Dictionary:
 	if max_bytes > 0 and text.length() > max_bytes:
 		return _fail(tr("That file is too big to be a save."))
@@ -158,34 +170,67 @@ static func _same_kind(a, b) -> bool:
 # Local save
 # ---------------------------------------------------------------------------
 
+## Writes the save safely (#636): the new save goes to a file of its own
+## first, the last one becomes the backup, and only then does the new one take
+## its name. The app closed or killed halfway through (Android does that) leaves
+## the last good save, never a half-written one.
 func save_local() -> bool:
 	data["updated_at"] = Time.get_datetime_string_from_system(true)
-	var file := FileAccess.open(save_path, FileAccess.WRITE)
-	if file == null:
-		push_error("Could not write %s (error %d)" % [save_path, FileAccess.get_open_error()])
-		return false
-	file.store_string(to_json())
-	file.close()
+	var ok := write_safely(save_path, to_compact_json(), backup_path())
 	if OS.has_feature("web"):
 		JavaScriptBridge.force_fs_sync()
+	return ok
+
+
+## Writes `text` to `path` through `path`.tmp; the file it replaces becomes
+## `backup` (when given). False if it couldn't be written.
+static func write_safely(path: String, text: String, backup := "") -> bool:
+	var tmp := path + ".tmp"
+	var file := FileAccess.open(tmp, FileAccess.WRITE)
+	if file == null:
+		push_error("Could not write %s (error %d)" % [tmp, FileAccess.get_open_error()])
+		return false
+	var stored := file.store_string(text) and file.get_error() == OK
+	file.close()
+	if not stored:
+		push_error("Could not write all of %s" % tmp)
+		DirAccess.remove_absolute(tmp)
+		return false
+	if backup != "" and FileAccess.file_exists(path):
+		DirAccess.rename_absolute(path, backup)
+	var err := DirAccess.rename_absolute(tmp, path)
+	if err != OK:
+		push_error("Could not move %s to %s (error %d)" % [tmp, path, err])
+		return false
 	return true
 
 
 func load_local() -> void:
-	if FileAccess.file_exists(save_path):
-		var result := apply_json(FileAccess.get_file_as_string(save_path), 0)
+	# No save, but a backup: the app stopped between the two renames.
+	var path := save_path
+	if not FileAccess.file_exists(path) and FileAccess.file_exists(backup_path()):
+		path = backup_path()
+	if FileAccess.file_exists(path):
+		var result := apply_json(FileAccess.get_file_as_string(path), 0)
 		if result.ok:
 			return
+		# An unreadable save with a good backup (#636): the backup, one save
+		# back, rather than a new game. The unreadable one is kept.
+		if not result.get("older", false) and path == save_path and FileAccess.file_exists(backup_path()):
+			if apply_json(FileAccess.get_file_as_string(backup_path()), 0).ok:
+				DirAccess.copy_absolute(save_path, unreadable_path())
+				push_warning("Local save unreadable, loaded the backup (kept the bad one as %s): %s" % [unreadable_path(), result.message])
+				return
 		if result.get("older", false):
 			# An older version's save (issue #514): kept aside, a new game, and
 			# the home screen says so once.
-			DirAccess.copy_absolute(save_path, older_path())
+			DirAccess.copy_absolute(path, older_path())
 			older_dropped = true
 			push_warning("Local save is from an older version, starting fresh (kept as %s)" % older_path())
 		else:
 			# Keep the unreadable save (a newer version's, or damaged) before
 			# the fresh game's first save writes over it.
-			DirAccess.copy_absolute(save_path, unreadable_path())
+			DirAccess.copy_absolute(path, unreadable_path())
 			push_warning("Local save unreadable, starting fresh (kept as %s): %s" % [unreadable_path(), result.message])
 	data = default_data()
 	changed.emit()
@@ -199,6 +244,17 @@ func unreadable_path() -> String:
 ## Where load_local() keeps an older version's save: user://save.older.json.
 func older_path() -> String:
 	return save_path.get_basename() + ".older.json"
+
+
+## The save before the last one (#636): user://save.bak.json.
+func backup_path() -> String:
+	return save_path.get_basename() + ".bak.json"
+
+
+## Every file the local save uses: the save, its backup, its half-written copy
+## and the ones set aside. For tests that start from no save at all.
+func local_files() -> Array[String]:
+	return [save_path, backup_path(), save_path + ".tmp", unreadable_path(), older_path()]
 
 
 func reset() -> void:
@@ -274,6 +330,9 @@ func _on_import_path_chosen(status: bool, paths: PackedStringArray, _filter: int
 	if file == null:
 		message.emit(tr("Couldn't open that file. Try copying the save text and using Paste save."))
 		return
+	if file.get_length() > MAX_IMPORT_BYTES:   # turned away before it's read (#636)
+		message.emit(tr("That file is too big to be a save."))
+		return
 	_finish_import(file.get_as_text())
 
 
@@ -300,16 +359,20 @@ func _web_pick_file() -> void:
 			input.onchange = function (event) {
 				var file = event.target.files && event.target.files[0];
 				if (!file) { return; }
+				if (file.size > %d) { window.sinoiReceiveSave('', true); return; }
 				var reader = new FileReader();
 				reader.onload = function () { window.sinoiReceiveSave(String(reader.result)); };
 				reader.readAsText(file);
 			};
 			input.click();
 		})();
-	""", true)
+	""" % MAX_IMPORT_BYTES, true)
 
 
 func _on_web_file_text(args: Array) -> void:
 	if args.is_empty():
+		return
+	if args.size() > 1 and bool(args[1]):   # too big: never read (#636)
+		message.emit(tr("That file is too big to be a save."))
 		return
 	_finish_import(str(args[0]))

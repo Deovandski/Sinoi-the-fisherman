@@ -230,7 +230,7 @@ func _award() -> Dictionary:
 	}
 	if FishCatalog.is_legend(fish):
 		entry["legend"] = true
-	SaveManager.data.catches.append(entry)
+	CatchLog.add(SaveManager.data, entry)
 	Journal.record(SaveManager.data.journal, entry)
 	var record: Dictionary = _records.get(_key(fish), {"best_size_cm": 0.0, "best_quality": 0})
 	record.best_size_cm = maxf(float(record.best_size_cm), float(reward.size_cm))

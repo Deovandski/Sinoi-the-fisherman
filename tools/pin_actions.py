@@ -35,6 +35,7 @@ import pathlib
 import re
 import subprocess
 import sys
+from typing import NoReturn
 
 USES = re.compile(r"""^(?P<head>\s*(?:-\s+)?uses:\s*)(?P<q>["']?)(?P<action>[\w.-]+/[\w.-]+(?:/[^@\s"'#]+)?)@(?P<ref>[^\s"'#]+)(?P=q)(?P<tail>\s*(?:#\s*(?P<note>\S.*?))?\s*)$""")
 SHA = re.compile(r"^[0-9a-f]{40}$")
@@ -42,7 +43,7 @@ SEMVER = re.compile(r"^v?(\d+)(?:\.(\d+))?(?:\.(\d+))?$")
 _tags = {}
 
 
-def fail(message: str) -> "NoReturn":
+def fail(message: str) -> NoReturn:
     sys.exit(f"pin_actions: {message}")
 
 

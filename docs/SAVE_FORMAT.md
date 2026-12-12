@@ -21,12 +21,12 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02 and 2026-12-11:
 - **Heading from alpha into beta:** prepare to **lock the save format for 1.0**: review every key, remove placeholders and write the final version of this page.
 - **From 1.0 on:** the format is locked; changes must be additive and always migrate (`_migrate()` comes back then, with tests from the 1.0 format on).
 
-## Version 54 (current)
+## Version 55 (current)
 
 ```json
 {
   "format": "sinoi-save",
-  "version": 54,
+  "version": 55,
   "game_version": "0.2",
   "created_at": "2026-11-08T13:00:00",
   "updated_at": "2026-11-08T13:05:12",
@@ -71,6 +71,10 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02 and 2026-12-11:
   "catches": [
     { "fish": "magatum", "pearls": 14, "quality": 2, "size_cm": 142.0, "streak": 4, "caught_at": "2026-11-08T13:04:50", "day": 3, "place": "Sanbi", "night": false }
   ],
+  "catch_days": {
+    "1": { "count": 2, "fish": { "sanbi": 2 }, "places": ["Sanbi"], "night": 0 }
+  },
+  "catches_rolled": 2,
   "journal": {
     "magatum": { "caught": 1, "pearls_total": 14, "biggest_cm": 142.0, "biggest_quality": 2, "best_quality": 2, "first_caught_at": "2026-11-08T13:04:50", "last_caught_at": "2026-11-08T13:04:50" }
   },
@@ -148,7 +152,9 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02 and 2026-12-11:
 | `play.steen` | object | Sinoi's Steen habit (issue #435, since version 43; `data/steen.json`): `sticks` (the bundles he carries, a day each; a new game starts with 5) and `without` (days since he last chewed: 0 when he chewed this morning). Every night he chews one if he has one, else `without` grows; it picks the stage (calm, out of Steen, itchy, craving, withdrawn). Missing means a fresh habit. |
 | `play.zones` | object | The ocean zone he picked last at each city (issue #432): place id → water id (`waters.json`), where *Go fishing* goes until he picks another on the boat chart. Missing means each city's first zone. |
 | `play.tab_colors` | array | The colour of each backpack tab, in order (issue #307): an index into the tab palette (`BackpackView.TAB_COLOURS`, 0-7), or -1 for the plain one. Missing entries are plain. Painted from the tab bar. |
-| `catches` | array | Catch log, filled by fishing trips and the fish test. Each entry: `fish` (id), `pearls` earned (0 for a trip catch until it is sold), `quality` (tier index into `rewards.quality_names` in `fish.json`: 0 Normal … 3 Prime), `size_cm`, `streak` (catches already in a row when it was caught) and `caught_at` (the real time). A trip catch also has `day` (the game day, `play.day`: the calendar shows it on that day, issue #146), `place` and `night`, and `young: true` when the fish was young (issue #45), `legend: true` when it was a legend (issue #269, since version 41), `shiny: true` when it was a shiny one from Fost Run (issue #360, since version 51); fish-test catches and catches from older saves have no `day` and stay off the calendar. |
+| `catches` | array | Catch log, filled by fishing trips and the fish test. Each entry: `fish` (id), `pearls` earned (0 for a trip catch until it is sold), `quality` (tier index into `rewards.quality_names` in `fish.json`: 0 Normal … 3 Prime), `size_cm`, `streak` (catches already in a row when it was caught) and `caught_at` (the real time). A trip catch also has `day` (the game day, `play.day`: the calendar shows it on that day, issue #146), `place` and `night`, and `young: true` when the fish was young (issue #45), `legend: true` when it was a legend (issue #269, since version 41), `shiny: true` when it was a shiny one from Fost Run (issue #360, since version 51); fish-test catches and catches from older saves have no `day` and stay off the calendar. Only the newest 1,000 are kept whole (`CatchLog.KEEP`, issue #636): past 1,100, the oldest are rolled into `catch_days` and `catches_rolled`. Add to it with `CatchLog.add()`, never `append`. |
+| `catch_days` | object | The days of the catches rolled out of `catches` (issue #636, since version 55): one key per game day, as text, with `count`, `fish` (id to how many), `places` (in the order he fished them) and `night` (how many at night). The calendar adds the log's own catches to these and shows an old day's fish by kind. |
+| `catches_rolled` | int | How many catches were rolled out of `catches` (issue #636, since version 55), fish-test catches included: the home screen's count is this plus the log's length (`CatchLog.total()`). |
 | `journal` | object | The fishing journal, one entry per fish id caught. Average payoff = `pearls_total` ÷ `caught`. |
 | `journal.<id>.caught`, `.pearls_total` | int | How many of that fish were caught, and the pearls they paid in total. |
 | `journal.<id>.biggest_cm`, `.biggest_quality` | float, int | The biggest catch and that catch's quality tier. |
@@ -227,13 +233,15 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02 and 2026-12-11:
 | 52 | Crafting (issue #351): `play` gains `craft_seen` (the materials Sinoi has held, so their recipes show) and `crafted` (what a craft left on the line: `bait`, the bites cut bait still makes sooner, and `gel`, Rakuja gel on the reel until the fishing trip ends). A made item in `play.backpack` is a junk piece whose `data` adds `"crafted": true` and its `quality`. Missing means nothing seen and nothing on the line. |
 | 53 | The reset (issue #514; Deovandski, 2026-12-11: "Anyone that has an older version has to start a fresh game"). Nothing in the format changed. Until 1.0 a save from an older version no longer loads: the game keeps it as `user://save.older.json`, starts fresh and says so once; an import says it's from an older version. |
 | 54 | `styles`: the looks bought at a style shop and the one in use for each kind (issue #581: Forway sells the Sea glass and Rope & brass buttons). |
+| 55 | `catch_days` and `catches_rolled`: the catch log keeps its newest 1,000 catches and rolls older ones into each day's totals (issue #636: every save is written after a catch, and a log that only grew made a long game's saves slow). The local file is also written as compact JSON, through `save.json.tmp`, with the save before it kept as `save.bak.json`. |
 
 ## Import rules
 
-- Must parse as a JSON object, under 32 MB (imports only, issue #134: the game's own local save has no size limit, so a long game is never thrown away; 32 MB is about 200,000 catches), with `format` = `sinoi-save` and a `version` from 1 to the current version (54).
+- Must parse as a JSON object, under 32 MB (imports only, issue #134: the game's own local save has no size limit, so a long game is never thrown away; 32 MB is about 200,000 catches), with `format` = `sinoi-save` and a `version` from 1 to the current version (55). A picked file over the limit is turned away by its size, before it's read (issue #636).
 - Missing keys are filled with defaults. Values of the wrong type fall back to the default. Unknown keys are kept, so newer fields survive a round trip through an older build of the same version.
 - A rejected import leaves the current save untouched.
-- A local save the game can't read (damaged, or from a newer version) is copied to `user://save.unreadable.json` before a fresh game starts, so the fresh game's first save doesn't destroy it.
+- The local save is written safely (issue #636): to `user://save.json.tmp` first, then the save before it becomes `user://save.bak.json` and the new one takes the name `user://save.json`. The app closed halfway through leaves the last good save, never a half-written one. It's compact JSON (no indents); an export stays indented for people to read.
+- A local save the game can't read (damaged, or from a newer version) is copied to `user://save.unreadable.json`. A damaged one then falls back to `save.bak.json`, one save back; with no backup that loads, a fresh game starts, and the fresh game's first save doesn't destroy the unreadable one. No `save.json` but a `save.bak.json` (stopped between the two renames) loads the backup.
 
 ## Changing the format
 
