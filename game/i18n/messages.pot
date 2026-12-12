@@ -887,10 +887,6 @@ msgstr ""
 msgid "At home in %s."
 msgstr ""
 
-#: scripts/inn_screen.gd
-msgid "At home."
-msgstr ""
-
 #: scripts/ui/settings_panel.gd
 #, c-format
 msgid "At most %d frames a second. Uses less battery, looks the same."
@@ -902,10 +898,6 @@ msgstr ""
 
 #. data/fish.json: nykuma.lore
 msgid "At night a gray horse stands in the shallows of the mountain lakes. Don't touch it. Its mane is sticky."
-msgstr ""
-
-#: scripts/inn_screen.gd
-msgid "At the inn."
 msgstr ""
 
 #: scripts/play_map.gd
@@ -1732,7 +1724,6 @@ msgstr ""
 msgid "*crack*"
 msgstr ""
 
-#: scripts/inn_screen.gd
 #: scripts/journey_screen.gd
 #: scripts/play_map.gd
 #: scripts/ui/craft_panel.gd
@@ -4710,10 +4701,6 @@ msgstr ""
 
 #. data/achievements.json: every_recipe.about
 msgid "Make every recipe."
-msgstr ""
-
-#: scripts/inn_screen.gd
-msgid "Make something out of the junk in the backpack before bed."
 msgstr ""
 
 #: scripts/ui/explainers.gd
