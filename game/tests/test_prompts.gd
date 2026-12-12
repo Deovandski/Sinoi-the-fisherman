@@ -27,6 +27,8 @@ func _initialize() -> void:
 	await _tabs()
 	await _explain()
 	await _fits()
+	await _select_glyph()
+	await _directions()
 	_pad.use("touch")
 	_pad.reset_controls()
 	if _failures == 0:
@@ -200,6 +202,72 @@ func _find_switch(node: Node) -> SegmentSwitch:
 		var deeper := _find_switch(child)
 		if deeper != null:
 			return deeper
+	return null
+
+
+## A by the focused button (issue #556): beside its words, never on a Back
+## button (that one shows B), and only for a controller.
+func _select_glyph() -> void:
+	await _open("res://scenes/main.tscn")
+	_pad.use("pad")
+	await process_frame
+	var play := _button_named(current_scene, tr("Play"))
+	_check(play != null, "the home screen has Play")
+	if play == null:
+		return
+	play.grab_focus()
+	for i in 3:
+		await process_frame
+	var glyph: TextureRect = _prompts._select
+	_check(glyph.visible, "A shows by the focused button")
+	var r := play.get_global_rect()
+	var g := Rect2(glyph.position, glyph.size)
+	_check(r.encloses(g), "A sits inside the button (%s in %s)" % [g, r])
+	_check(absf(g.get_center().y - r.get_center().y) <= 1.0, "A is level with the words")
+	_check(g.end.x < r.get_center().x, "A is before \"Play\", not on its far side")
+	_pad.use("touch")
+	await process_frame
+	_check(not glyph.visible, "no A for touch")
+	_pad.use("pad")
+	await _open("res://scenes/journal.tscn")
+	var back := get_nodes_in_group("back_button").filter(func(b): return (b as Control).is_visible_in_tree())
+	if not back.is_empty():
+		(back[0] as Control).grab_focus()
+		for i in 3:
+			await process_frame
+		_check(not glyph.visible, "no A on a Back button (it shows B)")
+
+
+## The d-pad goes to the button that way (issue #556; Deovandski: from
+## Achievements, right is the button to its right, down is Play).
+func _directions() -> void:
+	await _open("res://scenes/main.tscn")
+	_pad.use("pad")
+	await process_frame
+	var trophy := _button_named(current_scene, "%d/%d" % [Achievements.unlocked_count(root.get_node("SaveManager").data), Achievements.all().size()])
+	var play := _button_named(current_scene, tr("Play"))
+	var debug := _button_named(current_scene, tr("Debug"))
+	_check(trophy != null and play != null and debug != null, "the home screen's buttons are there")
+	if trophy == null or play == null or debug == null:
+		return
+	_pad._allow_focus(root, true)
+	var right: Control = _pad.neighbour(trophy, SIDE_RIGHT)
+	_check(right != null and right != play and absf(right.get_global_rect().get_center().y - trophy.get_global_rect().get_center().y) < 4.0, "right from Achievements stays on the top row")
+	_check(_pad.neighbour(trophy, SIDE_BOTTOM) == play, "down from Achievements is Play")
+	_check(_pad.neighbour(play, SIDE_RIGHT) == debug, "right from Play is Debug")
+	_check(_pad.neighbour(play, SIDE_TOP) == trophy, "up from Play is Achievements")
+	_check(_pad.neighbour(trophy, SIDE_LEFT) == null, "nothing left of Achievements: it stays")
+	_pad.aim(trophy, "ui_left")
+	_check(trophy.get_node_or_null(trophy.focus_neighbor_left) == trophy, "and the focus stays put")
+
+
+func _button_named(node: Node, text: String) -> Button:
+	if node is Button and (node as Button).text == text and (node as Button).is_visible_in_tree():
+		return node
+	for child in node.get_children():
+		var found := _button_named(child, text)
+		if found != null:
+			return found
 	return null
 
 

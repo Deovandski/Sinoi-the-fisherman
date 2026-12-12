@@ -10,6 +10,10 @@ extends Node
 ## - **Back buttons** (the "back_button" group): their "<" becomes the Back
 ##   button's glyph (B, or Esc on the keyboard).
 ## - **Close buttons** (the "close_button" group, an "X"): the X becomes it too.
+## - **A by the focused button** (issue #556; Deovandski: "standardize that",
+##   as Back buttons show B): the select button's glyph next to the focused
+##   button's words, on the reading-start side (after them when an icon sits
+##   there); an icon-only button gets it on its corner.
 ## - **What's this?** (issue #538): Y (or I) on the focused thing opens what a
 ##   touch player gets by holding it (Explain), and the legend lists it there.
 ##
@@ -40,6 +44,7 @@ var _layer: CanvasLayer
 var _bar: PanelContainer
 var _items: HFlowContainer
 var _key := ""
+var _select: TextureRect   # the A by the focused button
 ## What the legend lists now (for the tests).
 var shown: Array = []
 var _wait := 0.0
@@ -69,6 +74,11 @@ func _ready() -> void:
 	_items.add_theme_constant_override("h_separation", 6)
 	_items.add_theme_constant_override("v_separation", 1)
 	_bar.add_child(_items)
+	_select = TextureRect.new()
+	_select.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_select.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_select.visible = false
+	_layer.add_child(_select)
 	get_tree().node_added.connect(_on_node_added)
 	var pad := _pad()
 	if pad != null:
@@ -79,6 +89,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	_place_select()
 	_wait -= delta
 	if _wait > 0.0:
 		return
@@ -249,6 +260,75 @@ func _place(source: Node) -> void:
 func _focus_rect() -> Rect2:
 	var owner := get_viewport().gui_get_focus_owner()
 	return owner.get_global_rect() if owner != null else Rect2()
+
+
+# --- A by the focused button ---------------------------------------------------------
+
+## Every frame (a list scrolls, a button moves): the select glyph by the
+## focused button, or hidden.
+func _place_select() -> void:
+	var pad := _pad()
+	var owner := get_viewport().gui_get_focus_owner()
+	var at: Variant = null
+	if pad != null and pad.uses_buttons() and not pad._fighting() and owner != null and owner.is_visible_in_tree():
+		var tex := ButtonGlyph.for_action("ui_accept")
+		if tex != null:
+			if _select.texture != tex:
+				_select.texture = tex
+			at = select_spot(owner, tex.get_size())
+	_select.visible = at != null
+	if at != null:
+		_select.position = at
+		_select.size = _select.texture.get_size()
+
+
+## Where the select glyph (`glyph` big) goes for `c`, in screen pixels, or null
+## for none: Back and close buttons show B already.
+static func select_spot(c: Control, glyph: Vector2) -> Variant:
+	if c.is_in_group("back_button") or c.is_in_group("close_button"):
+		return null
+	var r := c.get_global_rect()
+	var mid_y := roundf(r.get_center().y - glyph.y / 2.0)
+	if not (c is Button) or (c as Button).text.strip_edges() == "":
+		# No words (the gear, a calendar day): on its top end corner.
+		var cx := r.position.x - 1.0 if c.is_layout_rtl() else r.end.x - glyph.x + 1.0
+		return Vector2(cx, r.position.y - 1.0).round()
+	var b := c as Button
+	var font := b.get_theme_font("font")
+	var font_size := b.get_theme_font_size("font_size")
+	var box := b.get_theme_stylebox("normal")
+	var inner_l := r.position.x + box.get_margin(SIDE_LEFT)
+	var inner_r := r.end.x - box.get_margin(SIDE_RIGHT)
+	var icon_w := 0.0
+	if b.icon != null and not b.expand_icon:
+		icon_w = b.icon.get_width() + float(b.get_theme_constant("h_separation"))
+	var text_w := minf(font.get_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x, inner_r - inner_l - icon_w)
+	var rtl := b.is_layout_rtl()
+	# The icon's side: the start side unless it's set to the end.
+	var icon_end := b.icon_alignment == HORIZONTAL_ALIGNMENT_RIGHT
+	if rtl:
+		icon_end = not icon_end
+	var left := inner_l + (0.0 if icon_end else icon_w)
+	var right := inner_r - (icon_w if icon_end else 0.0)
+	var start := left
+	match b.alignment:
+		HORIZONTAL_ALIGNMENT_CENTER:
+			start = left + floorf((right - left - text_w) / 2.0)
+		HORIZONTAL_ALIGNMENT_RIGHT:
+			start = right - text_w
+	var before := start - glyph.x - 2.0   # left of the words
+	var after := start + text_w + 2.0     # right of them
+	var x := before
+	# Arabic reads from the right: the glyph goes on the words' right. A side
+	# taken by an icon, or out of the button, sends it to the other side.
+	var want_after := rtl
+	if not want_after and (before < left - 1.0 or (icon_w > 0.0 and not icon_end and before < left)):
+		want_after = true
+	elif want_after and after + glyph.x > right + 1.0:
+		want_after = false
+	if want_after:
+		x = after
+	return Vector2(clampf(x, r.position.x + 1.0, r.end.x - glyph.x - 1.0), mid_y).round()
 
 
 # --- Back and close buttons ---------------------------------------------------------

@@ -110,6 +110,13 @@ Today a controller can already reach every screen (focus, A, B, the pointer). Th
 4. **"Hold instead of tap": yes!** Its own issue, for the fast-tap games.
 5. Nothing more from Dave the Diver for now.
 
+## A on the focused button, and the d-pad that goes where it points (#556)
+
+Deo, after playing it: "can we have (A) or the equivalent of selection appear by the button text of the current button we are focusing on … You literally do that on the back of the debug menu, so we need to standardize that", and "If I flip right on the stick it needs to go to the button to the right of it … Play should be focused if I press down."
+
+- **A by the focused button**, on every screen: the select button's glyph next to its words, on the reading-start side (after them when an icon is there, on the right in Arabic), or on the corner of a button with no words. Back and close buttons keep their B. Like Dave the Diver, the button you're on says what pressing does.
+- **Directions go where they point**, on every screen: the nearest button in line (the same row for left and right, the same column for up and down), else the nearest that way, the sideways distance counting less (Android's focus finder weighs them 13 to 1). Nothing that way: focus stays put. Godot's own search picked by distance alone, so right from Achievements went down to Play.
+
 ## Hold to play (#541)
 
 Deo's answer to question 4 ("yes!"), and on which games: "It will be good to test the variant of it on these" (the three Ready games). Like Dave the Diver's "Automate button tapping", it's for everyone, touch and controller alike:

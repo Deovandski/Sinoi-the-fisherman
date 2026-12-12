@@ -153,6 +153,13 @@ func _input(event: InputEvent) -> void:
 		# The first press of a direction or A finds something to focus.
 		if focus_first():
 			get_viewport().set_input_as_handled()
+		return
+	# A direction goes to the button that way (issue #556): worked out here,
+	# just before Godot moves the focus, as the focused control's neighbour.
+	for dir in DIRECTIONS:
+		if event.is_action_pressed(dir):
+			aim(_focus_owner(), dir)
+			break
 
 
 ## The pointer (outside a fight): the right stick moves it, finger 2's
@@ -476,6 +483,94 @@ func _is_menu_move(event: InputEvent) -> bool:
 		if event.is_action_pressed(action):
 			return true
 	return false
+
+
+## The four ways the d-pad (or the stick, or the arrow keys) moves the focus.
+const DIRECTIONS := {"ui_left": SIDE_LEFT, "ui_right": SIDE_RIGHT, "ui_up": SIDE_TOP, "ui_down": SIDE_BOTTOM}
+
+
+## Points `from`'s neighbour on that side at the control a player would expect
+## (issue #556; Deovandski: right from Achievements "needs to go to the button
+## to the right of it", and down to Play): first the nearest one in line with
+## it (the same row for left and right, the same column for up and down), else
+## the nearest that way, the sideways distance counting less. With nothing that
+## way, its own path: the focus stays put. A neighbour a screen set itself (its
+## meta "own_neighbours") is left alone.
+func aim(from: Control, dir: String) -> void:
+	if from == null or from.has_meta("own_neighbours"):
+		return
+	var side: int = DIRECTIONS[dir]
+	var to := neighbour(from, side)
+	from.set_focus_neighbor(side, from.get_path_to(to) if to != null else NodePath("."))
+
+
+## The control `from` should move to on `side`, or null.
+func neighbour(from: Control, side: int) -> Control:
+	var here := from.get_global_rect()
+	var best: Control = null
+	var best_score := INF
+	for c in _reachable(_scope()):
+		if c == from:
+			continue
+		var r := c.get_global_rect()
+		var major := 0.0   # the gap along the way we're going
+		var minor := 0.0   # how far off to the side
+		var overlap := 0.0 # how much the two share across that way
+		match side:
+			SIDE_RIGHT:
+				if r.get_center().x <= here.get_center().x + 0.5 or r.end.x <= here.end.x:
+					continue
+				major = maxf(0.0, r.position.x - here.end.x)
+				minor = absf(r.get_center().y - here.get_center().y)
+				overlap = minf(r.end.y, here.end.y) - maxf(r.position.y, here.position.y)
+			SIDE_LEFT:
+				if r.get_center().x >= here.get_center().x - 0.5 or r.position.x >= here.position.x:
+					continue
+				major = maxf(0.0, here.position.x - r.end.x)
+				minor = absf(r.get_center().y - here.get_center().y)
+				overlap = minf(r.end.y, here.end.y) - maxf(r.position.y, here.position.y)
+			SIDE_BOTTOM:
+				if r.get_center().y <= here.get_center().y + 0.5 or r.end.y <= here.end.y:
+					continue
+				major = maxf(0.0, r.position.y - here.end.y)
+				minor = absf(r.get_center().x - here.get_center().x)
+				overlap = minf(r.end.x, here.end.x) - maxf(r.position.x, here.position.x)
+			SIDE_TOP:
+				if r.get_center().y >= here.get_center().y - 0.5 or r.position.y >= here.position.y:
+					continue
+				major = maxf(0.0, here.position.y - r.end.y)
+				minor = absf(r.get_center().x - here.get_center().x)
+				overlap = minf(r.end.x, here.end.x) - maxf(r.position.x, here.position.x)
+		# In line first (a huge head start), then nearest: the gap along the way
+		# counts 13 times the sideways one, as Android's focus finder weighs them.
+		var score := 13.0 * major * major + minor * minor
+		if overlap <= 0.0:
+			score += 1.0e9
+		if score < best_score:
+			best_score = score
+			best = c
+	return best
+
+
+## Where focus may go: the newest open panel, else the screen.
+func _scope() -> Node:
+	var panels := get_tree().get_nodes_in_group("closes_on_back").filter(func(n): return n is CanvasItem and (n as CanvasItem).is_visible_in_tree())
+	return panels.back() if not panels.is_empty() else get_tree().current_scene
+
+
+## Every control under `node` a controller can focus now.
+func _reachable(node: Node, into: Array[Control] = []) -> Array[Control]:
+	if node == null:
+		return into
+	if node is CanvasItem and not (node as CanvasItem).is_visible_in_tree():
+		return into
+	if node is Control:
+		var c := node as Control
+		if _can_take_focus(c) and c.focus_mode != Control.FOCUS_NONE and not (c is BaseButton and (c as BaseButton).disabled):
+			into.append(c)
+	for child in node.get_children():
+		_reachable(child, into)
+	return into
 
 
 func _focus_owner() -> Control:
