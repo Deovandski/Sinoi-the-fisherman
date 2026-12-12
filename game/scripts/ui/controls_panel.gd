@@ -39,7 +39,8 @@ func build() -> void:
 	box.add_child(label(tr("Controls"), 10, Color("f3e3b3")))
 	var pads := Input.get_connected_joypads()
 	box.add_child(label(tr("Controller: %s") % Input.get_joy_name(pads[0]) if not pads.is_empty() else tr("No controller connected."), 7, Color("9fc3d6"), true))
-	box.add_child(label(tr("In a fight, finger 1 moves with the left stick and finger 2 with the right. Out of one, the right stick moves a pointer. Press a button below, then the new one."), 7, Color("9fc3d6"), true))
+	# The sticks drawn as glyphs (issue #539), and swapped with Swap the sticks.
+	box.add_child(ButtonText.new(tr("In a fight, finger 1 moves with {btn:stick1} and finger 2 with {btn:stick2}. Out of one, {btn:stick2} moves a pointer. Press a button below, then the new one."), 7, Color("9fc3d6")))
 	var names := titles()
 	for action in PadInput.ACTIONS:
 		var col := VBoxContainer.new()

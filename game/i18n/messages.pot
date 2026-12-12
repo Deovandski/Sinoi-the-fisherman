@@ -3660,7 +3660,7 @@ msgid "In %s."
 msgstr ""
 
 #: scripts/ui/controls_panel.gd
-msgid "In a fight, finger 1 moves with the left stick and finger 2 with the right. Out of one, the right stick moves a pointer. Press a button below, then the new one."
+msgid "In a fight, finger 1 moves with {btn:stick1} and finger 2 with {btn:stick2}. Out of one, {btn:stick2} moves a pointer. Press a button below, then the new one."
 msgstr ""
 
 #: scripts/play_map.gd

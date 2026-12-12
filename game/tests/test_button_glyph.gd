@@ -24,6 +24,7 @@ func _initialize() -> void:
 	_detection()
 	_style_setting()
 	_follows_bindings()
+	await _button_text()
 	_pad.reset_controls()
 	_pad.use("touch")
 	if _failures == 0:
@@ -123,6 +124,33 @@ func _follows_bindings() -> void:
 	_check(row != null and row.get_width() > 20, "Settings › Controls shows every button bound to finger 1 side by side")
 	var keys := ButtonGlyph.row_for("ui_accept", "key")
 	_check(keys != null and keys.get_width() == ButtonGlyph.draw(KEY_ENTER, "xbox").get_width() + 1 + ButtonGlyph.draw(KEY_SPACE, "xbox").get_width(), "Enter and the keypad's Enter are drawn once")
+
+
+## Buttons inside sentences (issue #539): {btn:…} tokens become glyphs, the
+## sticks follow Swap the sticks, and the translation check keeps the tokens.
+func _button_text() -> void:
+	var p := ButtonText.parts("Hold {btn:ui_accept} then {btn:stick1}.")
+	_check(p.size() == 5 and p[0] == "Hold " and p[1] == ["btn", "ui_accept"] and p[3] == ["btn", "stick1"] and p[4] == ".", "a sentence splits into words and buttons")
+	_check(ButtonText.parts("no buttons") == ["no buttons"], "plain words stay as they are")
+	_pad.reset_controls()
+	_check(_same(ButtonGlyph.named("stick1")[0].get_image(), ButtonGlyph.tex("lstick").get_image()), "finger 1's stick is the left one")
+	_pad.set_swap_sticks(true)
+	_check(_same(ButtonGlyph.named("stick1")[0].get_image(), ButtonGlyph.tex("rstick").get_image()), "after Swap the sticks, the right one")
+	_pad.reset_controls()
+	_check(ButtonGlyph.named("tabs").size() == 2 and ButtonGlyph.named("nothing").is_empty(), "tabs are L1 and R1; an unknown name draws nothing")
+	var label := ButtonText.new("In a fight, finger 1 moves with {btn:stick1}.", 7)
+	root.add_child(label)
+	await process_frame
+	_check(not label.get_parsed_text().contains("{btn:"), "no token is left as text")
+	_check(label.custom_minimum_size.x > 0.0 and label.custom_minimum_size.x < 60.0, "its narrowest is a word, so it wraps on a small screen")
+	label.queue_free()
+	# Every translation of a sentence with buttons keeps them (game_i18n.py
+	# apply refuses one that doesn't).
+	for code in ["de", "ja", "ar"]:
+		var po := FileAccess.get_file_as_string("res://i18n/%s.po" % code)
+		var at := po.find("msgid \"In a fight, finger 1 moves with {btn:stick1}")
+		var msgstr := po.substr(po.find("msgstr", at), 400).get_slice("\n", 0)
+		_check(at >= 0 and msgstr.count("{btn:stick1}") == 1 and msgstr.count("{btn:stick2}") == 2, "%s keeps the stick tokens" % code)
 
 
 func _same(a: Image, b: Image) -> bool:

@@ -227,8 +227,9 @@ def cmd_todo(lang: str, maximum: int) -> None:
 
 def placeholders(s: str) -> list:
     """The % placeholders in order (GDScript's % fills them by position, so a
-    translation must keep their order), then any {named} ones."""
-    return re.findall(r"%[-+ #0]*\d*(?:\.\d+)?[dsfiuxX%]", s) + sorted(re.findall(r"\{[a-z_]+\}", s))
+    translation must keep their order), then any {named} ones, including the
+    {btn:…} button glyphs (issue #539)."""
+    return re.findall(r"%[-+ #0]*\d*(?:\.\d+)?[dsfiuxX%]", s) + sorted(re.findall(r"\{[a-z_]+(?::[a-z_0-9]+)?\}", s))
 
 
 def cmd_apply(path: str) -> int:

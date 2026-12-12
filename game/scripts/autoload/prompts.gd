@@ -195,19 +195,10 @@ func _fill(list: Array) -> void:
 		_items.add_child(item)
 
 
-## The glyphs for one entry: an action's button, the d-pad, L1 and R1 for
-## tabs, or any input.
+## The glyphs for one entry (ButtonGlyph.named(), or any input).
 func _glyphs(what: Variant) -> Array:
-	var pad := _pad()
 	if what is String:
-		match str(what):
-			"move":
-				return [ButtonGlyph.move()]
-			"tabs":
-				return [ButtonGlyph.tex(["button", JOY_BUTTON_LEFT_SHOULDER]), ButtonGlyph.tex(["button", JOY_BUTTON_RIGHT_SHOULDER])]
-		if pad != null and pad.bindings.has(str(what)):
-			var t := ButtonGlyph.for_action(str(what))
-			return [t] if t != null else []
+		return ButtonGlyph.named(str(what))
 	return [ButtonGlyph.tex(what)]
 
 
