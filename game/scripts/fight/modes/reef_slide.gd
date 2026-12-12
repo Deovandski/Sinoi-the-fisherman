@@ -11,6 +11,13 @@ extends FightMode
 ## to the hook, the fish is boxed in: "Stuck!", the maze shows red for a
 ## moment, the meter drains (`stuck`), the trip loses `stuck_seconds` of
 ## fishing on the Time Keeper (FightMode.lost_seconds), and a new maze starts.
+## The cue line goes when it does (#650: it used to stay for the next reef).
+##
+## Each reef pays more (#650; Deovandski: "reduce the time it takes to catch
+## the fish by giving 30% more points for completing a reef, specially under
+## 3 seconds (as bonus)"): the hook fills `fill` (30% more than before), and a
+## reef finished within `quick_time` seconds of its start adds `quick` on top,
+## with a "Quick!" pop.
 
 const N := 7
 
@@ -24,6 +31,8 @@ var _moving := false
 var swipe := Swipe.new()
 var stuck_left := 0.0    # > 0: boxed in, the maze shows red, then a new one
 var stuck_count := 0
+var reef_time := 0.0     # seconds on this reef so far (#650)
+var quick_count := 0
 var _bot := []
 
 
@@ -56,6 +65,7 @@ func _new_maze() -> void:
 			pearls[c] = true
 	_pos = Vector2(fish)
 	_moving = false
+	reef_time = 0.0
 
 
 func _open(c: Vector2i) -> bool:
@@ -108,8 +118,10 @@ func _step(delta: float, fingers: Dictionary) -> float:
 		stuck_left -= delta
 		if stuck_left <= 0.0:
 			stuck_left = 0.0
+			cue = ""
 			_new_maze()
 		return out
+	reef_time += delta
 	if not _moving and _queued != Vector2i.ZERO:
 		var end := _slide_end(fish, _queued)
 		_queued = Vector2i.ZERO
@@ -131,9 +143,14 @@ func _step(delta: float, fingers: Dictionary) -> float:
 		if _pos.is_equal_approx(target):
 			_moving = false
 			if fish == exit_cell:
-				out += num("fill", 0.18)
+				out += num("fill", 0.234)
 				judge(1.0, 2.0)
-				pop(_draw_at(fish), tr("Hooked!"), GOLD)
+				if reef_time <= num("quick_time", 3.0):
+					out += num("quick", 0.07)
+					quick_count += 1
+					pop(_draw_at(fish), tr("Quick!"), GOLD)
+				else:
+					pop(_draw_at(fish), tr("Hooked!"), GOLD)
 				sfx("hit")
 				_new_maze()
 			elif boxed_in():
