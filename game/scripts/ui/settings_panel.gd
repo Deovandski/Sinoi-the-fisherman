@@ -23,7 +23,7 @@ static func show_for(from: Node) -> SettingsPanel:
 
 
 ## The groups, in order (#608). Their titles: title_of().
-const GROUPS := ["sounds", "language", "controls", "performance", "accessibility"]
+const GROUPS := ["sounds", "language", "controls", "performance", "accessibility", "save"]
 ## The group showing, or "" for the list.
 var group := ""
 var _title: Label
@@ -80,6 +80,7 @@ func title_of(id: String) -> String:
 		"controls": return tr("Controls")
 		"performance": return tr("Performance")
 		"accessibility": return tr("Accessibility")
+		"save": return tr("Save")
 	return ""
 
 
@@ -114,6 +115,8 @@ func show_group(id: String) -> void:
 			box.add_child(_access_row("one_hand", tr("One-hand play"), tr("On a touch screen, the CPU plays the second finger in two-finger games.")))
 			box.add_child(_access_row("left_handed", tr("Left-handed layout"), tr("Sliders and side buttons in the mini-games move to the other side.")))
 			box.add_child(_access_row("large_text", tr("Larger text"), tr("Every text a size up, from the next screen on.")))
+		"save":
+			_save_rows()
 		_:
 			for gid in GROUPS:
 				box.add_child(_group_button(gid))
@@ -132,8 +135,69 @@ func show_group(id: String) -> void:
 		(func(): if is_inside_tree(): pad.focus_first()).call_deferred()
 
 
-## Quit game's red filter (#608).
+## Quit game's red filter (#608). ConfirmPanel.DANGER_TINT is the same: change together.
 const QUIT_TINT := Color(1.0, 0.45, 0.42)
+
+
+## Save (issue #648; Deovandski: "move the Save from Dev mode into the main
+## settings menu since there is export/import and reset options inside. Make
+## the reset the same button style as crashing or closing the game. On reset
+## also open a dialog asking the user if they are sure of it"): Export, Import,
+## Paste (not on the web) and a red Reset that asks first. What happens shows
+## on a line under them. A new or reset game away from the home screen goes
+## back there, so no screen goes on showing the old game.
+var _save_status: Label
+
+
+func _save_rows() -> void:
+	box.add_child(label(tr("Keep a copy of your game, bring one back, or start over."), 7, Color("9fc3d6"), true))
+	var row := UiParts.flow_row()
+	row.add_child(UiParts.small_button(tr("Export save"), SaveManager.export_save))
+	row.add_child(UiParts.small_button(tr("Import save"), SaveManager.import_save))
+	if not OS.has_feature("web"):
+		row.add_child(UiParts.small_button(tr("Paste save"), SaveManager.import_from_clipboard))
+	box.add_child(row)
+	var reset := UiParts.small_button(tr("Reset save"), ask_reset)
+	reset.self_modulate = QUIT_TINT
+	reset.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	box.add_child(reset)
+	_save_status = label("", 7, Color("ffe08a"), true)
+	box.add_child(_save_status)
+	if not SaveManager.message.is_connected(_on_save_message):
+		SaveManager.message.connect(_on_save_message)
+	if not SaveManager.changed.is_connected(_on_save_changed):
+		SaveManager.changed.connect(_on_save_changed)
+
+
+## Asks before erasing the game (issue #648).
+func ask_reset() -> void:
+	ConfirmPanel.ask(self, tr("Reset save?"),
+		tr("Your whole game is erased: the purse, the catches, the journal and everything Sinoi owns. Export a copy first if you might want it back."),
+		tr("Reset save"), reset_save, true)
+
+
+func reset_save() -> void:
+	SaveManager.reset()
+	_on_save_message(tr("Save reset."))
+
+
+func _on_save_message(text: String) -> void:
+	if is_instance_valid(_save_status):
+		_save_status.text = text
+
+
+func _on_save_changed() -> void:
+	if dev_mode_here():
+		return   # the home screen shows the new game by itself
+	close()
+	get_tree().change_scene_to_file("res://scenes/main.tscn")
+
+
+func _exit_tree() -> void:
+	if SaveManager.message.is_connected(_on_save_message):
+		SaveManager.message.disconnect(_on_save_message)
+	if SaveManager.changed.is_connected(_on_save_changed):
+		SaveManager.changed.disconnect(_on_save_changed)
 
 
 ## Back (B, Android's back, Esc): from a group to the list first (#608).
@@ -160,7 +224,7 @@ func _group_button(id: String) -> Button:
 
 ## Each group's icon (#608; Deovandski: "On the setting menu add icons by
 ## each button as well").
-const ICONS := {"sounds": "sound", "language": "globe", "controls": "gamepad", "performance": "gauge", "accessibility": "person"}
+const ICONS := {"sounds": "sound", "language": "globe", "controls": "gamepad", "performance": "gauge", "accessibility": "person", "save": "save"}
 
 
 ## Show performance (issue #550, here too since #608): the frame graph on

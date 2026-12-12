@@ -1375,6 +1375,7 @@ msgstr ""
 msgid "Can't go there"
 msgstr ""
 
+#: scripts/ui/confirm_panel.gd
 #: scripts/ui/report_panel.gd
 msgid "Cancel"
 msgstr ""
@@ -2658,7 +2659,7 @@ msgid "Export cancelled."
 msgstr ""
 
 #: scripts/autoload/save_manager.gd
-#: scripts/debug_menu.gd
+#: scripts/ui/settings_panel.gd
 msgid "Export save"
 msgstr ""
 
@@ -4028,7 +4029,7 @@ msgid "Import cancelled."
 msgstr ""
 
 #: scripts/autoload/save_manager.gd
-#: scripts/debug_menu.gd
+#: scripts/ui/settings_panel.gd
 msgid "Import save"
 msgstr ""
 
@@ -4296,6 +4297,10 @@ msgstr ""
 
 #: scripts/trip_screen.gd
 msgid "Keep"
+msgstr ""
+
+#: scripts/ui/settings_panel.gd
+msgid "Keep a copy of your game, bring one back, or start over."
 msgstr ""
 
 #: scripts/embassy_screen.gd
@@ -5789,7 +5794,7 @@ msgstr ""
 msgid "Parchment map"
 msgstr ""
 
-#: scripts/debug_menu.gd
+#: scripts/ui/settings_panel.gd
 msgid "Paste save"
 msgstr ""
 
@@ -6273,8 +6278,12 @@ msgstr ""
 msgid "Report issue"
 msgstr ""
 
-#: scripts/debug_menu.gd
+#: scripts/ui/settings_panel.gd
 msgid "Reset save"
+msgstr ""
+
+#: scripts/ui/settings_panel.gd
+msgid "Reset save?"
 msgstr ""
 
 #: scripts/ui/controls_panel.gd
@@ -6759,7 +6768,7 @@ msgstr ""
 msgid "Sapphire reel"
 msgstr ""
 
-#: scripts/debug_menu.gd
+#: scripts/ui/settings_panel.gd
 msgid "Save"
 msgstr ""
 
@@ -6780,7 +6789,7 @@ msgstr ""
 msgid "Save loaded."
 msgstr ""
 
-#: scripts/debug_menu.gd
+#: scripts/ui/settings_panel.gd
 msgid "Save reset."
 msgstr ""
 
@@ -9372,6 +9381,10 @@ msgstr ""
 
 #: scripts/ui/explainers.gd
 msgid "Your rod"
+msgstr ""
+
+#: scripts/ui/settings_panel.gd
+msgid "Your whole game is erased: the purse, the catches, the journal and everything Sinoi owns. Export a copy first if you might want it back."
 msgstr ""
 
 #: scripts/market_screen.gd
