@@ -25,6 +25,7 @@ func _initialize() -> void:
 	await _legend()
 	await _back_buttons()
 	await _tabs()
+	await _explain()
 	await _fits()
 	_pad.use("touch")
 	_pad.reset_controls()
@@ -112,6 +113,65 @@ func _tabs() -> void:
 	plain._input(r1)
 	_check(plain.selected == 0, "a switch that doesn't take the shoulders ignores them")
 	_check(plain.has_meta("pad_focus"), "and a controller can still reach it")
+
+
+## Y on something that explains itself opens what holding it does for touch
+## (issue #538), and the legend says so.
+func _explain() -> void:
+	_pad.use("touch")
+	await _open("res://scenes/play_map.tscn")
+	current_scene.finish_zoom()
+	for i in 4:
+		await process_frame
+	var target := _find_explained(current_scene)
+	_check(target != null, "the map has something that explains itself")
+	if target == null:
+		return
+	_pad.use("pad")
+	await process_frame
+	_check(target.focus_mode == Control.FOCUS_ALL, "a controller can reach it")
+	target.grab_focus()
+	_prompts._key = ""
+	_prompts.update()
+	_check(_legend_has("ui_explain"), "the legend says Y What's this? on it")
+	var y := InputEventJoypadButton.new()
+	y.button_index = JOY_BUTTON_Y
+	y.pressed = true
+	Input.parse_input_event(y)
+	Input.flush_buffered_events()
+	for i in 3:
+		await process_frame
+	_check(not _dialogs().is_empty(), "Y opens its explainer")
+	for d in _dialogs():
+		d.queue_free()
+	await process_frame
+	var plain := Button.new()
+	current_scene.add_child(plain)
+	plain.grab_focus()
+	_prompts._key = ""
+	_prompts.update()
+	_check(not _legend_has("ui_explain"), "a button that doesn't explain itself gets no Y")
+
+
+func _find_explained(node: Node) -> Control:
+	for child in node.get_children():
+		if child is Control and child.has_meta(Explain.META) and (child as Control).is_visible_in_tree():
+			return child
+		var deeper := _find_explained(child)
+		if deeper != null:
+			return deeper
+	return null
+
+
+func _legend_has(what: String) -> bool:
+	return _prompts.shown.any(func(e): return e[0] == what)
+
+
+func _dialogs() -> Array:
+	var out := []
+	for n in root.find_children("*", "ExplainDialog", true, false):
+		out.append(n)
+	return out
 
 
 ## The legend fits a 180-wide phone in every language.

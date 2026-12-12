@@ -43,8 +43,10 @@ const DEFAULTS := {
 	"finger_2": {"pad": [["button", JOY_BUTTON_RIGHT_SHOULDER], ["axis", JOY_AXIS_TRIGGER_RIGHT]], "key": [KEY_SHIFT]},
 	"ui_accept": {"pad": [["button", JOY_BUTTON_A]], "key": [KEY_ENTER, KEY_KP_ENTER, KEY_SPACE]},
 	"ui_cancel": {"pad": [["button", JOY_BUTTON_B]], "key": [KEY_ESCAPE]},
+	# What's this? (issue #538): what holding does for touch, on the focused thing.
+	"ui_explain": {"pad": [["button", JOY_BUTTON_Y]], "key": [KEY_I]},
 }
-const ACTIONS := ["finger_1", "finger_2", "ui_accept", "ui_cancel"]
+const ACTIONS := ["finger_1", "finger_2", "ui_accept", "ui_cancel", "ui_explain"]
 const CONTROLS_PATH := "user://controls.json"
 ## Short names for the controller's buttons, as the Steam Deck labels them.
 const PAD_NAMES := {
@@ -520,16 +522,19 @@ func _allow_focus(node: Node, on: bool) -> void:
 		_allow_focus(child, on)
 
 
+## Lets `c` take a controller's focus (or not), if it's the kind that should.
 func _set_focusable(c: Control, on: bool) -> void:
 	if not (c is BaseButton or c is Range or c.has_meta(PAD_FOCUS)) or c is ProgressBar or c.has_meta(NO_FOCUS):
 		return
+	# Anything short of FOCUS_ALL (FOCUS_NONE, or a label's accessibility-only
+	# focus) can't take a controller's focus: switch it, and put it back after.
 	if on:
-		if c.focus_mode == Control.FOCUS_NONE:
-			c.set_meta("pad_focus_was_none", true)
+		if c.focus_mode != Control.FOCUS_ALL and c.focus_mode != Control.FOCUS_CLICK:
+			c.set_meta("pad_focus_was", c.focus_mode)
 			c.focus_mode = Control.FOCUS_ALL
-	elif c.has_meta("pad_focus_was_none"):
-		c.remove_meta("pad_focus_was_none")
-		c.focus_mode = Control.FOCUS_NONE
+	elif c.has_meta("pad_focus_was"):
+		c.focus_mode = int(c.get_meta("pad_focus_was"))
+		c.remove_meta("pad_focus_was")
 
 
 ## Buttons made while a controller is in use can take focus too.
