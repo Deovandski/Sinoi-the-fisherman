@@ -492,12 +492,12 @@ static func night_look(id: String) -> Array:
 
 ## What kind of night an option is, for remembering it.
 static func _kind(id: String) -> String:
-	if id.begins_with(Inn.CAMP):
-		return "tent"
-	return id if id in [RoadNights.MERCHANTS, RoadNights.CAMPFIRE, RoadNights.ROUGH, Inn.WAGON, Inn.DECK] else "inn"
+	return RoadNights.kind(id)
 
 
 func _auto_pick(options: Array) -> Dictionary:
+	if Travel.auto_nights(_way()):
+		return RoadNights.auto_night(options, _save, str(_save.play.journey.get("sleep", "")))
 	if not _hurry.button_pressed:
 		return {}
 	for o in options:   # the merchants' campfire is always the pick, then the wagon's bunk

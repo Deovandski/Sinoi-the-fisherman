@@ -127,6 +127,48 @@ static func options(trip: Dictionary, i: int, camp := "", save := {}, way_id := 
 	return out
 
 
+## What kind of night an option is ("tent", "inn", or its own id), for
+## remembering it.
+static func kind(id: String) -> String:
+	if id.begins_with(Inn.CAMP):
+		return "tent"
+	return id if id in [MERCHANTS, CAMPFIRE, ROUGH, Inn.WAGON, DECK] else "inn"
+
+
+## Tonight's pick on a way whose nights pick themselves (#624, Travel.
+## auto_nights): the bunk on board (the Private Wagon or Boat); otherwise,
+## riding with an escort, the road inn again when he slept at one last night
+## and can pay, else the best free night: his own camp (by a fire when there
+## is one), the merchants' or a campfire, the deck at sea, or rough.
+static func auto_night(options: Array, save: Dictionary, last := "") -> Dictionary:
+	for o in options:
+		if str(o.id) == Inn.WAGON:
+			return o
+	if last == "inn":
+		for o in options:
+			if kind(str(o.id)) == "inn" and int(o.price) <= int(save.get("pearls", 0)):
+				return o
+	var best := {}
+	var rank := 99
+	for o in options:
+		var id := str(o.id)
+		var r := 99
+		if id.begins_with(Inn.CAMP):
+			r = 0 if id.ends_with(Inn.FIRE) else 1
+		elif id == MERCHANTS:
+			r = 0
+		elif id == CAMPFIRE:
+			r = 2
+		elif id == DECK:
+			r = 3
+		elif id == ROUGH:
+			r = 4
+		if r < rank:
+			rank = r
+			best = o
+	return best
+
+
 ## Sleeps the night (see Inn.sleep_as).
 static func sleep(save: Dictionary, id: String, cost: int) -> String:
 	return Inn.sleep_as(save, id, cost)

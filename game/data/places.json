@@ -21,6 +21,7 @@
 		"'private' is the Private Wagon (or Boat), escort included: 'fare' times the fare plus 'per_circle' pearls a circle (the escort's pay), 'encounter_cut' off the chance of trouble at every circle (its guards), 'escort' (on any trouble they can handle it: a choice on the card, nothing lost) and 'bunk' (every night a bunk on it: he wakes with at least 'night' of his energy, free).",
 		"With an Egua the choices are 'ride' and 'ride_escort' ('egua': the fare times the Egua's cut, eguas.json).",
 		"'merchant' is a free ride offered by merchants (merchants.json: overheard at a tavern, or at the travelling merchants' campfire): the Private Wagon for free (with an Egua, a free Ride with Escort, no bunk), and road inns at 'inn_discount' of their price.",
+		"'auto_nights' (issue #624; Deovandski: \"If Sinoi pays for private wagon, the travel map just auto advances each night as it makes sense to just click 'Bunk' option everyday. The travel map is only halted if an event happens. Similar to hiring an escort when Sinoi has an egua. Similar to private boat.\"): on these ways the night is picked by itself (JourneyScreen.auto_night) and the road stops only for an encounter.",
 		"The numbers are Claude's first guess."
 	],
 	"travel": {
@@ -30,9 +31,9 @@
 		"ways": {
 			"walk": {"fare": 0.0, "encounter_cut": -0.05, "extra_night_every": 2, "land_only": true},
 			"shared": {"fare": 1.0},
-			"private": {"fare": 1.6, "per_circle": 8, "encounter_cut": 0.03, "escort": true, "bunk": true, "night": 0.55},
+			"private": {"fare": 1.6, "per_circle": 8, "encounter_cut": 0.03, "escort": true, "bunk": true, "night": 0.55, "auto_nights": true},
 			"ride": {"fare": 1.0, "egua": true},
-			"ride_escort": {"fare": 1.0, "per_circle": 8, "escort": true, "egua": true},
+			"ride_escort": {"fare": 1.0, "per_circle": 8, "escort": true, "egua": true, "auto_nights": true},
 			"merchant": {"fare": 0.0, "encounter_cut": 0.03, "escort": true, "bunk": true, "night": 0.55, "inn_discount": 0.5}
 		},
 		"water_regions": ["Sea & Islands"],
