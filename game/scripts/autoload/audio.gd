@@ -106,6 +106,7 @@ func stream(kind: String, name: String) -> AudioStream:
 
 
 func play(name: String) -> void:
+	_caption(name)
 	if not sounds_on():
 		return
 	var s := stream("sfx", name)
@@ -320,3 +321,10 @@ func refresh() -> void:
 		var t := _track
 		_track = ""
 		music(t)
+
+
+## Sound cues on screen (#610): the sound's words, even with the sound off.
+func _caption(name: String) -> void:
+	var access := get_node_or_null("/root/Access")
+	if access != null:
+		access.caption(name)

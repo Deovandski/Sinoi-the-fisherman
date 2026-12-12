@@ -1,0 +1,36 @@
+{
+	"_about": [
+		"Accessibility (issue #610; Deovandski picked them from Claude's proposal, 2026-12-12). Settings › Accessibility; kept on the device in user://access.json, apart from the save.",
+		"speeds: the Game speed choices for the fight box, as fractions of its normal speed (Celeste's assist mode). Every fish game and land game runs on the stage's clock, so it slows them all alike.",
+		"generous: Generous timing widens these tuning numbers by 'by' (1.3 = 30% wider): the hit windows of the rhythm and tap games, and the size of a target. Never a Ready game's (shake_rub, slide_guide).",
+		"captions: Sound cues on screen: the words shown for each sound that tells the player something. A sound not listed shows nothing.",
+		"left_handed: the games whose own control strip moves to the other side for a left hand (each game reads FightMode.left_handed)."
+	],
+	"speeds": [1.0, 0.9, 0.8, 0.7],
+	"generous": {
+		"by": 1.3,
+		"keys": {
+			"beat_notes": ["perfect", "good", "ok"],
+			"cast_length": ["radius"],
+			"crab_thieves": ["reach"],
+			"grill_spit": ["perfect", "good"],
+			"ice_jig": ["window"],
+			"knot_tying": ["tolerance"],
+			"leap_hold": ["width"],
+			"slingshot_cast": ["radius"],
+			"tap_tempo": ["perfect", "good"]
+		}
+	},
+	"captions": {
+		"bite": "Bite!",
+		"catch": "Caught!",
+		"energy_out": "Out of energy",
+		"escape": "It got away",
+		"fanfare": "Fanfare",
+		"miss": "Miss",
+		"scratch": "Trouble!",
+		"snap": "Snap!",
+		"splash": "Splash"
+	},
+	"left_handed": ["depth_lane", "ice_jig", "wave_ride"]
+}

@@ -252,6 +252,11 @@ func _ready() -> void:
 		MapOpening.WORLD:
 			_from_zoom = _map.fit_zoom()
 			_zoom_time = ZOOM_TIME
+			if AccessSettings.calm:
+				# Reduce flashing and motion (#610): no zoom in, the map
+				# opens where it settles.
+				_from_zoom = 1.0
+				_zooming = false
 		MapOpening.ARRIVE:
 			# Where the road screen left the place, at its zoom: the cut
 			# doesn't move; it drifts to its usual spot while the pop-up

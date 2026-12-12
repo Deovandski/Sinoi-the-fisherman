@@ -53,13 +53,18 @@ func _start() -> void:
 ## The dive box, bottom left (the ease-off box above it was removed, #180).
 func box() -> Rect2:
 	var half := side / 2.0
-	return Rect2(1.0, half + 1.0, BOX_W, half - 2.0)
+	return Rect2(_box_x(), half + 1.0, BOX_W, half - 2.0)
+
+
+## The boxes' left edge: on the right for a left hand (#610).
+func _box_x() -> float:
+	return side - BOX_W - 1.0 if left_handed() else 1.0
 
 
 ## The accelerator, above the dive box (issue #386).
 func accel_box() -> Rect2:
 	var half := side / 2.0
-	return Rect2(1.0, 1.0, BOX_W, half - 2.0)
+	return Rect2(_box_x(), 1.0, BOX_W, half - 2.0)
 
 
 ## Whether a finger is on the dive box or the accelerator (a little round

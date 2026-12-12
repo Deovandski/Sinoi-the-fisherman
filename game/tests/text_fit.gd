@@ -33,6 +33,8 @@ func _ready() -> void:
 		if arg.begins_with("size="):
 			var parts: PackedStringArray = arg.substr(5).split("x")
 			want = Vector2i(int(parts[0]), int(parts[1]))
+		elif arg == "large":
+			AccessSettings.large_text = true   # Larger text (#610): `-- large`
 		else:
 			codes.append(arg)
 	get_tree().root.content_scale_size = want

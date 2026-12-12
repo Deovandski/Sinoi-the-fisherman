@@ -941,6 +941,10 @@ msgstr "أكبر وأكثر تبقّعًا وأشد غضبًا من أي تون�
 msgid "Biggest: %.1f cm (%s)"
 msgstr "الأكبر: %.1f سم (%s)"
 
+#. data/access.json: captions (Sound cues on screen, the bite sound)
+msgid "Bite!"
+msgstr "تعلّقت!"
+
 #. data/inns.json: names.SweetLake.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Black Mead Inn"
 msgstr "نُزُل بلاك ميد"
@@ -1248,6 +1252,7 @@ msgstr "اصطيدت في %.1f ث"
 msgid "Caught in %d s on average."
 msgstr "اصطاده في %d ث في المتوسط."
 
+#. data/access.json: captions (Sound cues on screen, the catch sound)
 msgid "Caught!"
 msgstr "اصطدتها!"
 
@@ -2218,6 +2223,9 @@ msgstr "كل بيرل من السمك يبيعه سينوي هنا يكسبه ص
 msgid "Every Port"
 msgstr "كل ميناء"
 
+msgid "Every text a size up, from the next screen on."
+msgstr "كل النصوص أكبر بدرجة، من الشاشة التالية."
+
 #. data/achievements.json: every_treasure.name
 msgid "Every Treasure"
 msgstr "كل كنز"
@@ -2281,6 +2289,10 @@ msgstr "حانة فولينغ روك"
 #. data/places.json: Waterfall.water
 msgid "Falls, river"
 msgstr "شلالات، نهر"
+
+#. data/access.json: captions (Sound cues on screen, the fanfare sound)
+msgid "Fanfare"
+msgstr "نفير"
 
 #. data/achievements.json: far_and_wide.name
 msgid "Far and Wide"
@@ -2666,6 +2678,10 @@ msgstr "غالوكامب"
 msgid "Game over"
 msgstr "انتهت اللعبة"
 
+#, c-format
+msgid "Game speed: %s"
+msgstr "سرعة اللعبة: %s"
+
 msgid "Games"
 msgstr "الألعاب"
 
@@ -2695,6 +2711,9 @@ msgstr "خليج غانيرامي"
 #. data/fish.json: hash_dugoshi.region
 msgid "Ganyrami Bay and Midwater"
 msgstr "خليج غانيرامي وميدووتر"
+
+msgid "Generous timing"
+msgstr "توقيت متسامح"
 
 #. data/land_games.json: sneak_across.hint (how to play it)
 msgid "Get across without being caught, with the arrows under the box: up steps forward a row, left and right sidestep, down steps back. Don't wait too long: the danger closes in."
@@ -3279,6 +3298,9 @@ msgstr "تسرّب سمّ هيفونا إلى مائها: أكبر، ومائل�
 msgid "high"
 msgstr "مرتفع"
 
+msgid "High contrast"
+msgstr "تباين عالٍ"
+
 msgid "His Egua carries him for free."
 msgstr "الإيغوا خاصته تحمله مجانًا."
 
@@ -3463,6 +3485,7 @@ msgstr "غطست!"
 msgid "It drags drinking Eguas under at the fords, until you bow. It bows back, spills the water from its dish, and goes weak."
 msgstr "تسحب الإيغوا الشاربة إلى الماء عند المخاضات، حتى تنحني لها. فتنحني بدورها، فينسكب ماء صحنها وتضعف."
 
+#. data/access.json: captions (Sound cues on screen, the escape sound)
 msgid "It got away"
 msgstr "هربت"
 
@@ -3703,6 +3726,9 @@ msgstr "تصطاد حتى"
 msgid "Language"
 msgstr "اللغة"
 
+msgid "Larger text"
+msgstr "نص أكبر"
+
 msgid "Late"
 msgstr "متأخر"
 
@@ -3732,6 +3758,9 @@ msgstr "تُرك هنا: %s"
 #. data/fish.json: topiela.lore
 msgid "Left your catch on the bank overnight? Gone. A Topiela crawled out of the swamp on its fin-legs and sank back into the mud."
 msgstr "تركت صيدك على الضفة طوال الليل؟ اختفى. زحفت توبييلا من المستنقع على أرجل زعانفها ثم غاصت في الطين."
+
+msgid "Left-handed layout"
+msgstr "تخطيط لليد اليسرى"
 
 #. data/achievements.json: legend_keeper.name
 msgid "Legend Keeper"
@@ -4073,6 +4102,10 @@ msgstr "ميدووتر ومضيق أذرسايد"
 msgid "Mini-games"
 msgstr "الألعاب المصغّرة"
 
+msgid "Mini-games in greys: the colour that counts shows white, the rest dark."
+msgstr "الألعاب الصغيرة بالرمادي: اللون المهم يظهر أبيض والباقي داكن."
+
+#. data/access.json: captions (Sound cues on screen, the miss sound)
 msgid "Miss"
 msgstr "أخطأت"
 
@@ -4344,6 +4377,9 @@ msgstr "لا مكان لتدويرها هنا"
 msgid "No Steen today. He grumbles, but it does nothing yet."
 msgstr "لا ستين اليوم. يتذمّر، لكن لا أثر بعد."
 
+msgid "No strobing borders or flashes, and the world map opens without zooming."
+msgstr "لا حدود تومض ولا ومضات، وتُفتح خريطة العالم دون تكبير."
+
 msgid "No way there from here."
 msgstr "لا طريق إلى هناك من هنا."
 
@@ -4561,6 +4597,9 @@ msgstr "تشغيل"
 msgid "On a calm night a huge, dark, bald head rises next to your boat and stares. If it grabs your hull and gets heavy, start bailing."
 msgstr "في ليلة هادئة يطفو رأس أصلع ضخم داكن بجانب قاربك ويحدّق. إن أمسك بالهيكل وصار ثقيلًا فابدأ بنزح الماء."
 
+msgid "On a touch screen, the CPU plays the second finger in two-finger games."
+msgstr "على شاشة اللمس، يلعب الحاسوب بالإصبع الثاني في ألعاب الإصبعين."
+
 msgid "On deck."
 msgstr "على سطح القارب."
 
@@ -4616,6 +4655,9 @@ msgstr "واحدة تشمّ الدم فيعرف السرب كله. في مستن
 #. data/inns.json: names.Hifuna.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "One Way Camp"
 msgstr "مخيم وان واي"
+
+msgid "One-hand play"
+msgstr "اللعب بيد واحدة"
 
 msgid "Only a heavy sapphire rod can hold a legend."
 msgstr "لا تصمد أمام السمكة الأسطورية إلا صنارة سافاير ثقيلة."
@@ -4674,6 +4716,7 @@ msgstr "آخ!"
 msgid "Ouch! Spiny!"
 msgstr "آخ! شائكة!"
 
+#. data/access.json: captions (Sound cues on screen, the energy_out sound)
 msgid "Out of energy"
 msgstr "نفدت الطاقة"
 
@@ -5091,6 +5134,9 @@ msgstr "فندق ريد كورنر"
 #. data/styles.json: red.about (a look sold at a style shop)
 msgid "Red light on black, Tolerideme's red."
 msgstr "ضوء أحمر على الأسود، أحمر توليريديمي."
+
+msgid "Reduce flashing and motion"
+msgstr "تقليل الوميض والحركة"
 
 #. data/fight_modes.json: reef_slide.name
 msgid "Reef Slide"
@@ -5946,6 +5992,9 @@ msgstr "دليل الانزلاق"
 msgid "Slide your finger around the disc the way the arrows go to reel. When the fish runs, the rim turns red: ease off or the line snaps. When it swims at you, crank fast!"
 msgstr "حرّك إصبعك حول القرص باتجاه الأسهم لتلفّ الخيط. حين تهرب السمكة تحمرّ الحافة: خفّف وإلا انقطع الخيط. وحين تسبح نحوك، لفّ بسرعة!"
 
+msgid "Sliders and side buttons in the mini-games move to the other side."
+msgstr "تنتقل المزالق والأزرار الجانبية في الألعاب الصغيرة إلى الجهة الأخرى."
+
 #. data/fight_modes.json: slingshot_cast.name
 msgid "Slingshot Cast"
 msgstr "رمية المقلاع"
@@ -5980,6 +6029,9 @@ msgstr "ببطء"
 msgid "Slower, and more trouble."
 msgstr "أبطأ، ومتاعب أكثر."
 
+msgid "Slows every mini-game down, for more time to react."
+msgstr "يُبطئ كل الألعاب الصغيرة لمنحك وقتًا أطول للتفاعل."
+
 msgid "Small extras: better fish, more money, rarer fish. Sinoi can carry one of each."
 msgstr "إضافات صغيرة: سمك أفضل، مال أكثر، سمك أندر. يحمل سينوي واحدة من كل نوع."
 
@@ -6004,6 +6056,7 @@ msgstr "علِق!"
 msgid "SNAP!"
 msgstr "طق!"
 
+#. data/access.json: captions (Sound cues on screen, the snap sound)
 msgid "Snap!"
 msgstr "طق!"
 
@@ -6066,6 +6119,9 @@ msgstr "أحيانًا تنفجر الأمواج عن مئات الأسماك ا
 msgid "Sorry! Reload to play again. The game will offer to report what happened."
 msgstr "عذرًا! أعد التحميل لتلعب من جديد. ستعرض عليك اللعبة الإبلاغ عمّا حدث."
 
+msgid "Sound cues on screen"
+msgstr "أصوات مكتوبة على الشاشة"
+
 msgid "Sound effects"
 msgstr "المؤثرات الصوتية"
 
@@ -6105,6 +6161,10 @@ msgstr "*يبصق* …يوم’بَطي’"
 #. data/sinoi_lines.json: Sinoi mumbles (wait). It means: (spits) Take your time. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*spits* …tak’yer’tim’"
 msgstr "*يبصق* …على’مهلك’"
+
+#. data/access.json: captions (Sound cues on screen, the splash sound)
+msgid "Splash"
+msgstr "رشّة ماء"
 
 msgid "Splash!"
 msgstr "طرطشة!"
@@ -7095,6 +7155,10 @@ msgstr "جدار الجوائز"
 msgid "trouble"
 msgstr "متاعب"
 
+#. data/access.json: captions (Sound cues on screen, the scratch sound)
+msgid "Trouble!"
+msgstr "مشكلة!"
+
 #. data/fish.json: trutawa.name
 msgid "Trutawa"
 msgstr "تروتاوا"
@@ -7448,6 +7512,9 @@ msgstr "فندق/حانة وايت ليف"
 msgid "WHOA’—bi’un’!"
 msgstr "ووه’—كبيرة’!"
 
+msgid "Wider hit windows and targets in the rhythm and tap games."
+msgstr "نوافذ إصابة وأهداف أوسع في ألعاب الإيقاع والنقر."
+
 #. data/land_games.json: scare_them_off.hint (how to play it)
 msgid "Wild beasts creep out round the camp. Tap each one before it snaps up a bite of the backpack."
 msgstr "وحوش برية تتسلل حول المخيّم. انقر على كل واحد قبل أن ينهش من حقيبة الظهر."
@@ -7526,6 +7593,9 @@ msgstr "فاز %d، خسر %d"
 #, c-format
 msgid "Word from %s"
 msgstr "أخبار من %s"
+
+msgid "Words at the bottom of the screen for sounds that matter: a bite, a snap, a miss."
+msgstr "كلمات أسفل الشاشة للأصوات المهمة: تعلّق سمكة، انقطاع الخيط، خطأ."
 
 msgid "World"
 msgstr "العالم"

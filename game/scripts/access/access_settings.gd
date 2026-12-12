@@ -1,0 +1,144 @@
+class_name AccessSettings
+extends RefCounted
+## Accessibility settings (issue #610; Deovandski picked them from Claude's
+## proposal): kept on the device in user://access.json, apart from the save
+## (so no save version), like the controls. Read anywhere as static values;
+## the Access autoload does what needs a node (larger text, captions).
+##
+##   AccessSettings.high_contrast    # the fight box in greys, the colour that counts in white
+##   AccessSettings.game_speed       # 1.0, 0.9, 0.8 or 0.7: the fight box's clock
+##   AccessSettings.generous         # wider hit windows (data/access.json › generous)
+##   AccessSettings.calm             # no flashing or strobing, gentler motion
+##   AccessSettings.captions         # a word on screen for sounds that tell something
+##   AccessSettings.one_hand         # on touch, the CPU plays a two-finger game's second finger
+##   AccessSettings.left_handed      # control strips on the other side
+##   AccessSettings.large_text       # every text a size up
+
+const PATH := "user://access.json"
+const DATA := "res://data/access.json"
+const KEYS := ["high_contrast", "game_speed", "generous", "calm", "captions", "one_hand", "left_handed", "large_text"]
+
+static var high_contrast := false
+static var game_speed := 1.0
+static var generous := false
+static var calm := false
+static var captions := false
+static var one_hand := false
+static var left_handed := false
+static var large_text := false
+static var _loaded := false
+static var _data := {}
+
+
+static func load_settings() -> void:
+	_loaded = true
+	var file := FileAccess.open(PATH, FileAccess.READ)
+	if file == null:
+		return
+	var parsed: Variant = JSON.parse_string(file.get_as_text())
+	if typeof(parsed) != TYPE_DICTIONARY:
+		return
+	high_contrast = bool(parsed.get("high_contrast", false))
+	game_speed = clampf(float(parsed.get("game_speed", 1.0)), 0.5, 1.0)
+	generous = bool(parsed.get("generous", false))
+	calm = bool(parsed.get("calm", false))
+	captions = bool(parsed.get("captions", false))
+	one_hand = bool(parsed.get("one_hand", false))
+	left_handed = bool(parsed.get("left_handed", false))
+	large_text = bool(parsed.get("large_text", false))
+
+
+static func ensure() -> void:
+	if not _loaded:
+		load_settings()
+
+
+static func save() -> void:
+	var file := FileAccess.open(PATH, FileAccess.WRITE)
+	if file == null:
+		return
+	file.store_string(JSON.stringify({"high_contrast": high_contrast, "game_speed": game_speed, "generous": generous, "calm": calm,
+		"captions": captions, "one_hand": one_hand, "left_handed": left_handed, "large_text": large_text}, "\t"))
+
+
+## A switch by name (Settings' rows): one of KEYS but game_speed.
+static func flag(key: String) -> bool:
+	ensure()
+	match key:
+		"high_contrast": return high_contrast
+		"generous": return generous
+		"calm": return calm
+		"captions": return captions
+		"one_hand": return one_hand
+		"left_handed": return left_handed
+		"large_text": return large_text
+	return false
+
+
+static func set_flag(key: String, on: bool) -> void:
+	ensure()
+	match key:
+		"high_contrast": high_contrast = on
+		"generous": generous = on
+		"calm": calm = on
+		"captions": captions = on
+		"one_hand": one_hand = on
+		"left_handed": left_handed = on
+		"large_text": large_text = on
+	save()
+
+
+## Back to the defaults (tests, and a fresh device).
+static func reset() -> void:
+	high_contrast = false
+	game_speed = 1.0
+	generous = false
+	calm = false
+	captions = false
+	one_hand = false
+	left_handed = false
+	large_text = false
+	_loaded = true
+
+
+static func data() -> Dictionary:
+	if _data.is_empty():
+		var file := FileAccess.open(DATA, FileAccess.READ)
+		var parsed: Variant = JSON.parse_string(file.get_as_text()) if file != null else null
+		_data = parsed if typeof(parsed) == TYPE_DICTIONARY else {}
+	return _data
+
+
+## The Game speed choices.
+static func speeds() -> Array:
+	return data().get("speeds", [1.0])
+
+
+## How much wider a tuning number `key` of game `id` is (1.0 when it isn't).
+static func widen(id: String, key: String) -> float:
+	ensure()
+	if not generous:
+		return 1.0
+	var g: Dictionary = data().get("generous", {})
+	var keys: Array = (g.get("keys", {}) as Dictionary).get(id, [])
+	return float(g.get("by", 1.3)) if keys.has(key) else 1.0
+
+
+## Whether game `id` moves its control strip for a left hand.
+static func mirrors(id: String) -> bool:
+	ensure()
+	return left_handed and (data().get("left_handed", []) as Array).has(id)
+
+
+## The words shown for sound `name` with Sound cues on screen, or "".
+static func caption(name: String) -> String:
+	ensure()
+	if not captions:
+		return ""
+	return str((data().get("captions", {}) as Dictionary).get(name, ""))
+
+
+## A font size with Larger text on: a size up (7 to 8, 8 to 10, 10 to 12).
+static func text_size(size: int) -> int:
+	ensure()
+	return int(round(size * 1.2)) if large_text else size

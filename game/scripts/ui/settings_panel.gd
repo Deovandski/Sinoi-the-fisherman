@@ -87,6 +87,14 @@ func show_group(id: String) -> void:
 			box.add_child(_graph_row())
 		"accessibility":
 			box.add_child(_hold_row())
+			box.add_child(_access_row("high_contrast", tr("High contrast"), tr("Mini-games in greys: the colour that counts shows white, the rest dark.")))
+			box.add_child(_speed_row())
+			box.add_child(_access_row("generous", tr("Generous timing"), tr("Wider hit windows and targets in the rhythm and tap games.")))
+			box.add_child(_access_row("calm", tr("Reduce flashing and motion"), tr("No strobing borders or flashes, and the world map opens without zooming.")))
+			box.add_child(_access_row("captions", tr("Sound cues on screen"), tr("Words at the bottom of the screen for sounds that matter: a bite, a snap, a miss.")))
+			box.add_child(_access_row("one_hand", tr("One-hand play"), tr("On a touch screen, the CPU plays the second finger in two-finger games.")))
+			box.add_child(_access_row("left_handed", tr("Left-handed layout"), tr("Sliders and side buttons in the mini-games move to the other side.")))
+			box.add_child(_access_row("large_text", tr("Larger text"), tr("Every text a size up, from the next screen on.")))
 		_:
 			for gid in GROUPS:
 				box.add_child(_group_button(gid))
@@ -286,6 +294,50 @@ func _hold_row() -> VBoxContainer:
 		show.call(on))
 	col.add_child(flip)
 	col.add_child(label(tr("Shake and follow games play by holding a finger down."), 7, Color("9fc3d6"), true))
+	return col
+
+
+## An accessibility switch (#610): its name and On / Off, and a line saying
+## what it does. Kept on the device (AccessSettings).
+func _access_row(key: String, title: String, what: String) -> VBoxContainer:
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 1)
+	var flip := UiParts.small_button("", func(): pass)
+	flip.toggle_mode = true
+	var on := AccessSettings.flag(key)
+	flip.set_pressed_no_signal(on)
+	var show := func(now: bool) -> void:
+		flip.text = "%s: %s" % [title, _on_off(now)]
+	show.call(on)
+	flip.toggled.connect(func(now: bool):
+		AccessSettings.set_flag(key, now)
+		Sound.play("ui_tap")
+		show.call(now))
+	col.add_child(flip)
+	col.add_child(label(what, 7, Color("9fc3d6"), true))
+	return col
+
+
+## Game speed (#610): each press takes the next speed, 100% to 70% and round.
+func _speed_row() -> VBoxContainer:
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 1)
+	var pick := UiParts.small_button("", func(): pass)
+	var show := func() -> void:
+		pick.text = tr("Game speed: %s") % ("%d%%" % roundi(AccessSettings.game_speed * 100.0))
+	show.call()
+	pick.pressed.connect(func():
+		var list := AccessSettings.speeds()
+		var i := 0
+		for k in list.size():
+			if is_equal_approx(float(list[k]), AccessSettings.game_speed):
+				i = k
+		AccessSettings.game_speed = float(list[(i + 1) % list.size()])
+		AccessSettings.save()
+		Sound.play("ui_tap")
+		show.call())
+	col.add_child(pick)
+	col.add_child(label(tr("Slows every mini-game down, for more time to react."), 7, Color("9fc3d6"), true))
 	return col
 
 
