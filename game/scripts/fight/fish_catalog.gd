@@ -59,6 +59,21 @@ static func lives_at(fish: Dictionary, place: String, kind: String, water := "")
 	return false
 
 
+## The fish that live at `place` (issue #664): any of its fishing spots'
+## kinds is one of the fish's waters and the fish lives there (lives_at), by
+## day or at night. A fish of two places is in both lists.
+static func at_place(place: String) -> Array:
+	var kinds: Array = []
+	for f in Travel.fishing(place):
+		kinds.append(str(f.kind))
+	var out := []
+	for fish in entries():
+		var waters: Array = fish.get("waters", [])
+		if kinds.any(func(k): return waters.has(k) and lives_at(fish, place, k)):
+			out.append(fish)
+	return out
+
+
 static func entry(id: String) -> Dictionary:
 	# "<item>_shiny": the shiny version from Fost Run (issue #360), the same fish.
 	if id.ends_with(SHINY_SUFFIX):

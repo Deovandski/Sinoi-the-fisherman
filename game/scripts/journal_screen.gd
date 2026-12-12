@@ -114,6 +114,9 @@ func _fill() -> void:
 		return
 	var journal: Dictionary = SaveManager.data.get("journal", {})
 	var names: Array = FishCatalog.rewards().get("quality_names", ["Normal"])
+	# Every fishing place on the world map: found | still to find (issue #664).
+	_list.add_child(FishPlacesMap.new(SaveManager.data))
+	_list.add_child(_line(tr("Fish found | still to find, at every place. A fish that lives in two places counts at both."), Color("c0cbdc"), true))
 	var species := 0
 	var total := 0
 	for fish in FishCatalog.entries():
