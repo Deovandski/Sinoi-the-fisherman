@@ -131,6 +131,7 @@ static func info(save: Dictionary, crash := false) -> String:
 	var lang := str(settings.get("language", ""))
 	lines.append("Language: %s (device %s)" % [lang if lang != "" else "the device's", OS.get_locale()])
 	lines.append("Battery saver: %s" % ("on" if bool(settings.get("battery_saver", false)) else "off"))
+	lines.append_array(input_lines())
 	var play: Dictionary = save.get("play", {})
 	lines.append("Save: version %d, day %d, at %s, %d pearls" % [int(save.get("version", 0)), int(play.get("day", 0)), str(save.get("location", "?")), int(save.get("pearls", 0))])
 	if Engine.get_main_loop() is SceneTree:
@@ -150,6 +151,40 @@ static func info(save: Dictionary, crash := false) -> String:
 
 
 ## The body of the issue: the player's words, then the game's.
+## The controllers and the input settings (#608; Deovandski: "On the Report
+## Issue information it gathers, also add info on controller, inputs"): what
+## played last, each controller connected (name, maker and product IDs), the
+## button style, and every control setting that isn't the default.
+static func input_lines(pad: Node = null) -> Array[String]:
+	var lines: Array[String] = []
+	var pads := Input.get_connected_joypads()
+	if pads.is_empty():
+		lines.append("Controllers: none")
+	else:
+		lines.append("Controllers:")
+		for d in pads:
+			var joy := Input.get_joy_info(d)
+			lines.append("- %s (vendor %s, product %s)" % [Input.get_joy_name(d), str(joy.get("vendor_id", "?")), str(joy.get("product_id", "?"))])
+	lines.append("Touch screen: %s" % ("yes" if DisplayServer.is_touchscreen_available() else "no"))
+	if pad == null and Engine.get_main_loop() is SceneTree:
+		pad = (Engine.get_main_loop() as SceneTree).root.get_node_or_null("PadInput")
+	if pad == null:
+		return lines
+	var style := str(pad.button_style)
+	lines.append("Last input: %s; button style %s%s" % [str(pad.kind), style, (" (%s)" % ButtonGlyph.detected()) if style == "auto" else ""])
+	lines.append("Swap sticks: %s; aim assist: %s; hold to play: %s" % [_yes(bool(pad.swap_sticks)), _yes(bool(pad.aim_assist)), _yes(bool(pad.hold_to_play))])
+	var changed: Array[String] = []
+	for action in pad.DEFAULTS:
+		if pad.bindings.get(action, pad.DEFAULTS[action]) != pad.DEFAULTS[action]:
+			changed.append(str(action))
+	lines.append("Remapped: %s" % (", ".join(changed) if not changed.is_empty() else "nothing"))
+	return lines
+
+
+static func _yes(on: bool) -> String:
+	return "on" if on else "off"
+
+
 static func body(words: String, details: String) -> String:
 	var text := words.strip_edges() if words.strip_edges() != "" else "(no description)"
 	return "%s\n\n### From the game\n```\n%s\n```\n_Sent from Sinoi the Fisherman's Report issue._" % [text, details]

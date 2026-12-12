@@ -124,6 +124,13 @@ func _popups(code: String, name: String, screen: Node) -> void:
 			screen.show_group("")
 		"main":
 			await _popup(code, "main › Settings", SettingsPanel.show_for(screen))
+			# Each Settings group (#608: the list shows only the groups).
+			for g in SettingsPanel.GROUPS:
+				if g == "controls":
+					continue   # its own panel, below
+				var sp := SettingsPanel.show_for(screen)
+				sp.show_group(g)
+				await _popup(code, "main › Settings › " + str(g), sp)
 			await _popup(code, "main › Money", MoneyInfo.show_for(screen, 18273))
 			await _popup(code, "main › Report issue", ReportPanel.show_for(screen))   # issue #475
 			await _popup(code, "main › Controls", ControlsPanel.show_for(screen))   # issue #528

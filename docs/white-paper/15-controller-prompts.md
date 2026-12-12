@@ -121,7 +121,7 @@ Deo, after playing it: "can we have (A) or the equivalent of selection appear by
 
 Deo's answer to question 4 ("yes!"), and on which games: "It will be good to test the variant of it on these" (the three Ready games). Like Dave the Diver's "Automate button tapping", it's for everyone, touch and controller alike:
 
-- **Settings › Hold to play** (off by default). It's kept with the controls, so the save needs no new version, and Reset to default keeps it.
+- **Settings › Accessibility › Hold to play** (off by default). It's kept with the controls, so the save needs no new version, and Reset to default keeps it.
 - **Shake Rub** (`rub`): a finger held down anywhere rubs back and forth by itself, at a good, steady rub. On a phone it stands in for shaking.
 - **Slide Guide and Wake Trail** (`follow`): the held finger glides towards where the game wants it, at 0.9 box widths a second. The player can still steer, and a purple ring shows where the finger plays.
 - The list of games and the glide speed are in `game/data/hold_to_play.json`. `FightStage` does the work, so no game's own script or entry changed, and the Ready lights stay green.

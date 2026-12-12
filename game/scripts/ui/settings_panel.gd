@@ -6,11 +6,27 @@ extends OverlayPanel
 ## at once and saved when a slider is let go and when the panel closes.
 ## Tap outside the panel, or Done, to close.
 ##
+## Groups (#608; Deovandski: "We need to do something similar to debug screen
+## with the button layouts. One for Sounds. One for Language. One for
+## Controls. One for Performance. One for Accessibility. Below them there
+## will be close game in a button (put a red filter on top of it) for the
+## linux build and below it the report issue"): the panel opens on a list of
+## group buttons, like Debug's; a group shows its settings with a < Back to
+## the list (B and Android's back go there first). Controls opens its own
+## panel, as before.
+##
 ##   SettingsPanel.show_for(some_control)
 
 
 static func show_for(from: Node) -> SettingsPanel:
 	return OverlayPanel.open(SettingsPanel.new(), from) as SettingsPanel
+
+
+## The groups, in order (#608). Their titles: title_of().
+const GROUPS := ["sounds", "language", "controls", "performance", "accessibility"]
+## The group showing, or "" for the list.
+var group := ""
+var _title: Label
 
 
 func build() -> void:
@@ -21,6 +37,8 @@ func build() -> void:
 	var head := HBoxContainer.new()
 	var title := label(tr("Settings"), 10, Color("f3e3b3"))
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_title = title
 	head.add_child(title)
 	var x := Button.new()
 	x.text = "X"
@@ -32,19 +50,113 @@ func build() -> void:
 	x.add_to_group("close_button")
 	head.add_child(x)
 	pin_header(head)   # stays at the top while the rest scrolls
-	box.add_child(_slider_row(tr("Music"), "music_volume", ""))
-	box.add_child(_slider_row(tr("Sound effects"), "sounds_volume", "coin"))
-	box.add_child(_soundtrack_row())
-	box.add_child(_language_row())
-	box.add_child(_battery_row())
-	box.add_child(_controls_row())
-	box.add_child(_hold_row())
-	box.add_child(_report_row())
-	# Quit game (issues #558, #569; Deovandski: "Move Quit Game under the
-	# settings menu"): computers only. Android has its own way out, and a web
-	# page can't close itself.
-	if shows_quit(OS.has_feature("pc"), OS.has_feature("web")):
-		box.add_child(UiParts.small_button(tr("Quit game"), quit_game))
+	show_group("")
+
+
+## A group's title ("" for the list).
+func title_of(id: String) -> String:
+	match id:
+		"sounds": return tr("Sounds")
+		"language": return tr("Language")
+		"controls": return tr("Controls")
+		"performance": return tr("Performance")
+		"accessibility": return tr("Accessibility")
+	return ""
+
+
+## Shows the list of groups (`id` "") or one group's settings.
+func show_group(id: String) -> void:
+	group = id if id in GROUPS else ""
+	for child in box.get_children():
+		box.remove_child(child)
+		child.queue_free()
+	_title.text = tr("Settings") if group == "" else "%s › %s" % [tr("Settings"), title_of(group)]
+	if group != "":
+		var back := UiParts.small_button(tr("< Back"), func(): show_group(""))
+		back.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		box.add_child(back)
+	match group:
+		"sounds":
+			box.add_child(_slider_row(tr("Music"), "music_volume", ""))
+			box.add_child(_slider_row(tr("Sound effects"), "sounds_volume", "coin"))
+			box.add_child(_soundtrack_row())
+		"language":
+			box.add_child(_language_row())
+		"performance":
+			box.add_child(_battery_row())
+			box.add_child(_graph_row())
+		"accessibility":
+			box.add_child(_hold_row())
+		_:
+			for gid in GROUPS:
+				box.add_child(_group_button(gid))
+			# Quit game (issues #558, #569; Deovandski: "Move Quit Game under
+			# the settings menu"): computers only. Android has its own way out,
+			# and a web page can't close itself. Red (#608: "put a red filter
+			# on top of it").
+			if shows_quit(OS.has_feature("pc"), OS.has_feature("web")):
+				var quit := UiParts.small_button(tr("Quit game"), quit_game)
+				quit.icon = HudIcons.icon("power")
+				quit.self_modulate = QUIT_TINT
+				box.add_child(quit)
+			box.add_child(_report_row())
+	var pad := get_node_or_null("/root/PadInput")
+	if pad != null and pad.uses_buttons():
+		(func(): if is_inside_tree(): pad.focus_first()).call_deferred()
+
+
+## Quit game's red filter (#608).
+const QUIT_TINT := Color(1.0, 0.45, 0.42)
+
+
+## Back (B, Android's back, Esc): from a group to the list first (#608).
+func back() -> bool:
+	if group == "":
+		return false
+	show_group("")
+	return true
+
+
+## A group's button on the list, with its icon where there's one.
+func _group_button(id: String) -> Button:
+	var b: Button
+	if id == "controls":
+		b = UiParts.small_button(title_of(id), func():
+			var from := get_parent()
+			close()
+			ControlsPanel.show_for(from))
+	else:
+		b = UiParts.small_button(title_of(id), func(): show_group(id))
+	b.icon = HudIcons.icon(ICONS[id])
+	return b
+
+
+## Each group's icon (#608; Deovandski: "On the setting menu add icons by
+## each button as well").
+const ICONS := {"sounds": "sound", "language": "globe", "controls": "gamepad", "performance": "gauge", "accessibility": "person"}
+
+
+## Show performance (issue #550, here too since #608): the frame graph on
+## every screen. The same setting as Debug › Performance (FpsGraph).
+func _graph_row() -> VBoxContainer:
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 1)
+	var graph := get_node_or_null("/root/FpsGraph")
+	var flip := UiParts.small_button("", func(): pass)
+	flip.toggle_mode = true
+	var on: bool = graph != null and bool(graph.on)
+	flip.set_pressed_no_signal(on)
+	var show := func(now: bool) -> void:
+		flip.text = tr("Show performance: %s") % (tr("On") if now else tr("Off"))
+	show.call(on)
+	flip.toggled.connect(func(now: bool):
+		if graph != null:
+			graph.set_on(now)
+		Sound.play("ui_tap")
+		show.call(now))
+	col.add_child(flip)
+	col.add_child(label(tr("A graph of the frames at the top right of every screen: green is smooth, red is a hitch."), 7, Color("9fc3d6"), true))
+	return col
 
 
 func _slider_row(title: String, key: String, sample: String) -> VBoxContainer:
@@ -156,20 +268,6 @@ func _battery_row() -> VBoxContainer:
 	return col
 
 
-## Controls (issue #528): remap the controller and the keys.
-func _controls_row() -> VBoxContainer:
-	var col := VBoxContainer.new()
-	col.add_theme_constant_override("separation", 1)
-	var b := UiParts.small_button(tr("Controls"), func():
-		var from := get_parent()
-		close()
-		ControlsPanel.show_for(from))
-	b.icon = HudIcons.icon("gamepad")
-	col.add_child(b)
-	col.add_child(label(tr("Change the controller's buttons and the keys."), 7, Color("9fc3d6"), true))
-	return col
-
-
 ## Hold to play (issue #541; like Dave the Diver's Automate button tapping):
 ## in some games, holding a finger down plays the tiring part.
 func _hold_row() -> VBoxContainer:
@@ -196,10 +294,12 @@ func _hold_row() -> VBoxContainer:
 func _report_row() -> VBoxContainer:
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 1)
-	col.add_child(UiParts.small_button(tr("Report issue"), func():
+	var report := UiParts.small_button(tr("Report issue"), func():
 		var from := get_parent()
 		close()
-		ReportPanel.show_for(from)))
+		ReportPanel.show_for(from))
+	report.icon = HudIcons.icon("bug")
+	col.add_child(report)
 	col.add_child(label(tr("Something wrong? Tell us, and the game adds what we need to fix it."), 7, Color("9fc3d6"), true))
 	return col
 

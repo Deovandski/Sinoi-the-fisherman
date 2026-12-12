@@ -107,6 +107,9 @@ func go_back() -> String:
 	var panels := get_tree().get_nodes_in_group("closes_on_back").filter(func(n): return n is CanvasItem and n.is_visible_in_tree())
 	if not panels.is_empty():
 		var top: Node = panels.back()
+		# A panel with pages of its own goes back a page first (#608: Settings).
+		if top.has_method("back") and top.back():
+			return "panel"
 		if top.has_method("close"):
 			top.close()
 		else:
