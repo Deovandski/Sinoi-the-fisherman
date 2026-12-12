@@ -77,7 +77,7 @@ static func default_data() -> Dictionary:
 		# Achievements (issue #136): the stats behind them and when each was
 		# unlocked. A game over keeps them.
 		"achievements": Achievements.new_record(),
-		# Looks bought with balls at a style shop (issue #581): what's owned
+		# Looks bought with balls at the tailor shop (issue #581): what's owned
 		# and what's in use. A game over keeps them.
 		"styles": Styles.new_record(),
 		# Pre-production playtests (see FightSession.to_dict()):

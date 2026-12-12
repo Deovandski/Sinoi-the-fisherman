@@ -917,7 +917,7 @@ static func _short(n: int) -> String:
 ## when it buys Hash fish), the inn or his home, the Forway embassy and the
 ## loan shark. Pressing one opens its screen.
 func _build_places() -> void:
-	# The town's services on one row (Market, Trader, Embassy, Loans, Styles), and
+	# The town's services on one row (Market, Trader, Embassy, Loans, Tailor), and
 	# where he stops on another (Sleep, Craft); Deovandski, issue #351.
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 3)
@@ -949,10 +949,10 @@ func _build_places() -> void:
 	# The loan shark (issue #85): one in every region with a market.
 	if Loans.has_shark(_selected):
 		row.add_child(_place_button("shark", tr("Loan shark"), tr("Loans"), func(): get_tree().change_scene_to_file("res://scenes/shark.tscn")))
-	# The style shop (issues #576, #581): looks bought with balls, where a
-	# kingdom sells them (Forway, for now).
+	# The tailor shop (issues #576, #581; the World Lore's Tailor and Artisan
+	# Tailors): looks bought with balls, where a kingdom sells them.
 	if Styles.has_shop(_selected):
-		row.add_child(_place_button("styles", tr("Style shop"), tr("Styles"), func(): get_tree().change_scene_to_file("res://scenes/style_shop.tscn")))
+		row.add_child(_place_button("styles", tr("Tailor shop"), tr("Tailor"), func(): get_tree().change_scene_to_file("res://scenes/style_shop.tscn")))
 	if row.get_child_count() > 0:
 		_box.add_child(row)
 	# Sleep (issue #126): free at home in Sanbi, an inn anywhere else; and

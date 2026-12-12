@@ -1203,10 +1203,6 @@ msgstr ""
 msgid "Buy Fake Skin: %s"
 msgstr ""
 
-#: scripts/ui/explainers.gd
-msgid "Buy new looks with balls: other buttons for the whole game. They don't take up backpack space, and you can switch back any time. Each kingdom sells its own."
-msgstr ""
-
 #: scripts/shark_screen.gd
 #, c-format
 msgid "Buy time: %s"
@@ -7001,16 +6997,6 @@ msgstr ""
 msgid "Streak %d (best %d)"
 msgstr ""
 
-#: scripts/play_map.gd
-#: scripts/style_shop_screen.gd
-#: scripts/ui/explainers.gd
-msgid "Style shop"
-msgstr ""
-
-#: scripts/play_map.gd
-msgid "Styles"
-msgstr ""
-
 #. data/calendar.json: season
 msgid "Summer"
 msgstr ""
@@ -7137,6 +7123,16 @@ msgstr ""
 #: scripts/market_screen.gd
 #: scripts/ui/explainers.gd
 msgid "Tackle"
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Tailor"
+msgstr ""
+
+#: scripts/play_map.gd
+#: scripts/style_shop_screen.gd
+#: scripts/ui/explainers.gd
+msgid "Tailor shop"
 msgstr ""
 
 #. data/fish.json: tainhamu.name
@@ -7447,6 +7443,10 @@ msgstr ""
 
 #: scripts/play_map.gd
 msgid "The kingdom's Shared Wagon: the plain fare, and he sleeps where it stops."
+msgstr ""
+
+#: scripts/ui/explainers.gd
+msgid "The kingdom's tailors dress up the game: new looks bought with balls, for the buttons and the mini-games. They don't take up backpack space, and you can switch back any time. Each kingdom sells its own."
 msgstr ""
 
 #: scripts/play_map.gd

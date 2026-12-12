@@ -246,7 +246,7 @@ const PLACES := {
 		"g.g.g.g.g.g.g",
 		"ggggggggggggg",
 	],
-	# The style shop (issue #581): three swatches, one per button style it
+	# The tailor shop (issue #581): three swatches, one per button style it
 	# deals in: a driftwood plank, a sea glass key and a rope frame.
 	"styles": [
 		".............",

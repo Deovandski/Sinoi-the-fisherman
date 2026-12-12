@@ -1,5 +1,6 @@
 extends Control
-## The style shop (issues #576, #581): looks Sinoi buys with balls, not
+## The tailor shop (issues #576, #581; Deovandski named it after the World
+## Lore's Tailor and Artisan Tailors): looks Sinoi buys with balls, not
 ## backpack space (Deovandski, 2026-12-11: "Different kingdoms have different
 ## styles. Does not use up backpack. So have it a separated store button like
 ## Forway, loan."). Each kingdom sells its own (data/styles.json); Forway sells
@@ -33,7 +34,7 @@ func _ready() -> void:
 	top.add_theme_constant_override("separation", 4)
 	add_child(top)
 	top.add_child(UiParts.back_button(tr("< Map"), func(): get_tree().change_scene_to_file("res://scenes/play_map.tscn")))
-	var title := UiParts.line(tr("Style shop"), 9, Color("ffd166"))
+	var title := UiParts.line(tr("Tailor shop"), 9, Color("ffd166"))
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(title)
 	_purse = Money.new(0, 8, Color("ffd166"))

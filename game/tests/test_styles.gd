@@ -11,10 +11,14 @@ var _failures := 0
 
 
 func _initialize() -> void:
+	Styles.device_path = "user://test_styles_device.json"
+	DirAccess.remove_absolute(Styles.device_path)
 	_test_data()
 	_test_buying()
 	_test_theme()
 	_test_save()
+	_test_device()
+	DirAccess.remove_absolute(Styles.device_path)
 	if _failures == 0:
 		print("All style tests passed.")
 	quit(1 if _failures > 0 else 0)
@@ -59,6 +63,27 @@ func _test_theme() -> void:
 	var r := rope.get_stylebox("normal", "Button") as StyleBoxTexture
 	_check(w != null and r != null and w.texture != r.texture, "the theme draws buttons in the style it's given")
 	_check(r.texture.resource_path.ends_with("button_rope_normal.png") or r.texture.get_size() == Vector2(16, 16), "Rope & brass uses its own frame")
+
+
+## Kept on the device too (Deovandski: "do both. Both save and device."): a
+## brand-new save still owns, and uses, what was bought before.
+func _test_device() -> void:
+	DirAccess.remove_absolute(Styles.device_path)
+	Styles.device_path = "user://test_styles_device2.json"
+	var save := SaveManagerScript.default_data()
+	save.erase("styles")
+	save.pearls = 1000
+	Styles.buy(save, "rope")
+	Styles.use(save, "rope")
+	_check(FileAccess.file_exists(Styles.device_path), "buying writes the device's copy")
+	Styles.device_path = "user://test_styles_device3.json"   # forget what's cached
+	Styles.device_path = "user://test_styles_device2.json"
+	var fresh := {"pearls": 0}
+	_check(Styles.owns(fresh, "rope") and Styles.active(fresh, Styles.BUTTONS) == "rope", "a save with no styles takes the device's")
+	var other := SaveManagerScript.default_data()
+	_check(Styles.owns(other, "rope"), "a new game still owns what the device bought")
+	DirAccess.remove_absolute(Styles.device_path)
+	Styles.device_path = "user://test_styles_device.json"
 
 
 func _test_save() -> void:

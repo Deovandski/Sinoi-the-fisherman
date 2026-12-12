@@ -87,7 +87,7 @@ static func place(kind: String) -> Dictionary:
 		"barter":
 			return _card(TranslationServer.translate("Barter with a Cruro"), TranslationServer.translate("There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."), HudIcons.icon("barter"))
 		"styles":
-			return _card(TranslationServer.translate("Style shop"), TranslationServer.translate("Buy new looks with balls: other buttons for the whole game. They don't take up backpack space, and you can switch back any time. Each kingdom sells its own."), HudIcons.icon("styles"))
+			return _card(TranslationServer.translate("Tailor shop"), TranslationServer.translate("The kingdom's tailors dress up the game: new looks bought with balls, for the buttons and the mini-games. They don't take up backpack space, and you can switch back any time. Each kingdom sells its own."), HudIcons.icon("styles"))
 		"craft":
 			return _card(TranslationServer.translate("Craft"), TranslationServer.translate("Make something out of the junk that comes up on the line: rope, ink, bait, a ring. Each craft takes an energy bar and a timehunk, and a mini-game decides how it comes out."), HudIcons.icon("craft"))
 	return {}

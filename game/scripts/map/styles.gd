@@ -1,9 +1,11 @@
 class_name Styles
 extends RefCounted
-## Looks Sinoi buys with balls at a kingdom's style shop (issue #576, part 2;
+## Looks Sinoi buys with balls at a kingdom's tailor shop (issue #576, part 2;
 ## opened with the button styles in #581). Not backpack items: what he owns
 ## and what's in use are in the save's `styles`, which a game over keeps (it's
-## the player's, like the achievements). Data: data/styles.json.
+## the player's, like the achievements), and on the device too (DEVICE_PATH;
+## Deovandski: "do both. Both save and device."), so a new game, or a save
+## from an older version (#514), keeps what was bought. Data: data/styles.json.
 ##
 ##   Styles.sold_at("Forway")             # the styles this place sells
 ##   Styles.buy(save, "sea_glass")        # pays and owns it (false: can't)
@@ -13,7 +15,12 @@ extends RefCounted
 const PATH := "res://data/styles.json"
 const BUTTONS := "buttons"
 
+## The device's copy, apart from the save (the tests point it elsewhere).
+static var device_path := "user://styles.json"
+
 static var _data: Dictionary = {}
+static var _device: Dictionary = {}
+static var _device_from := ""
 
 
 static func config() -> Dictionary:
@@ -53,7 +60,7 @@ static func sold_at(place: String) -> Array:
 	return all().filter(func(s): return (s.get("sold_at", []) as Array).has(place))
 
 
-## Whether `place` has a style shop (a place button on the map).
+## Whether `place` has a tailor shop (a place button on the map).
 static func has_shop(place: String) -> bool:
 	return not sold_at(place).is_empty()
 
@@ -66,12 +73,46 @@ static func shown_at(place: String) -> Array:
 	return out
 
 
+## The save's record, with what the device remembers added in: anything
+## bought on this device is owned, and with nothing picked in the save, the
+## device's picks are used.
 static func _record(save: Dictionary) -> Dictionary:
 	var r: Variant = save.get("styles")
-	if typeof(r) != TYPE_DICTIONARY:
+	var fresh := typeof(r) != TYPE_DICTIONARY
+	if fresh:
 		r = new_record()
 		save["styles"] = r
+	var dev := device()
+	var owned: Array = r.get("owned", [])
+	for id in dev.get("owned", []):
+		if not owned.has(id):
+			owned.append(id)
+	r["owned"] = owned
+	if fresh:
+		for kind in dev:
+			if kind != "owned":
+				r[kind] = dev[kind]
 	return r
+
+
+## The device's copy: {"owned": [...], "<kind>": id, ...}.
+static func device() -> Dictionary:
+	if _device_from != device_path:
+		_device_from = device_path
+		_device = {}
+		if FileAccess.file_exists(device_path):
+			var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(device_path))
+			if typeof(parsed) == TYPE_DICTIONARY:
+				_device = parsed
+	return _device
+
+
+static func _remember(save: Dictionary) -> void:
+	_device = _record(save).duplicate(true)
+	_device_from = device_path
+	var file := FileAccess.open(device_path, FileAccess.WRITE)
+	if file != null:
+		file.store_string(JSON.stringify(_device, "  "))
 
 
 static func owns(save: Dictionary, id: String) -> bool:
@@ -98,6 +139,7 @@ static func buy(save: Dictionary, id: String) -> bool:
 	var owned: Array = _record(save).get("owned", [])
 	owned.append(id)
 	_record(save)["owned"] = owned
+	_remember(save)
 	return true
 
 
@@ -106,6 +148,7 @@ static func use(save: Dictionary, id: String) -> bool:
 	if not owns(save, id):
 		return false
 	_record(save)[str(find(id).kind)] = id
+	_remember(save)
 	return true
 
 
