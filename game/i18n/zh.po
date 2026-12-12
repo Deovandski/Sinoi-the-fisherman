@@ -574,6 +574,13 @@ msgstr "AI"
 msgid "AI %d · WIP %d · Done %d"
 msgstr "AI %d · 制作中 %d · 完成 %d"
 
+msgid "Aim assist draws your cursor onto the target in games where you follow or slide, like Slide Guide and Twin Drift."
+msgstr "在需要跟随或滑动的游戏里（比如 Slide Guide 和 Twin Drift），瞄准辅助会把你的光标吸到目标上。"
+
+#, c-format
+msgid "Aim assist: %s"
+msgstr "瞄准辅助：%s"
+
 #. data/places.json: Aldemeri.name
 msgid "Aldemeri"
 msgstr "阿尔德梅里"

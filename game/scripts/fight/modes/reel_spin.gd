@@ -237,6 +237,18 @@ func _draw_pad(canvas: CanvasItem, shadow: bool) -> void:
 
 ## The touch standard (#333): anywhere on the disc's track; off it, the
 ## arrow points at the middle of the track.
+## A controller cranks with the left stick itself (issue #590; Deovandski:
+## "the left thumbstick itself is valid for the rotation rather than having
+## a 'Mouse point'"): pushed any way, the finger is on the track at that
+## angle; turn the stick round to wind. Let go to ease off.
+func pad_direct() -> bool:
+	return true
+
+
+func pad_spot(stick: Vector2, _band: float) -> Vector2:
+	return center() + stick.normalized() * (inner_radius() + outer_radius()) / 2.0
+
+
 func finger_aim(at: Vector2, _order := 0, _count := 1) -> Dictionary:
 	var c := center()
 	var dir := (at - c).normalized() if at != c else Vector2.UP

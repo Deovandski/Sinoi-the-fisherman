@@ -83,6 +83,14 @@ var button_style := "auto"
 ## some games (HoldToPlay). Kept here, with the controls, so the save needs
 ## no new version.
 var hold_to_play := false
+## Aim assist (issue #590; Deovandski: "the left thumbstick is not as accurate
+## as mouse/touch"): in the Follow and Slide games a controller's cursor near
+## where the game wants it is drawn onto it. On by default; Settings › Controls.
+var aim_assist := true
+## The face buttons a fight can read as notes (Beat Notes, #590, Project Diva
+## style), and their keys on a keyboard: K, L, J, I.
+const FACE := [JOY_BUTTON_A, JOY_BUTTON_B, JOY_BUTTON_X, JOY_BUTTON_Y]
+const FACE_KEYS := {JOY_BUTTON_A: KEY_K, JOY_BUTTON_B: KEY_L, JOY_BUTTON_X: KEY_J, JOY_BUTTON_Y: KEY_I}
 var _capture := Callable()   # waiting for the next button or key (Settings › Controls)
 var _capture_device := ""
 var _synthetic := false                  # true while it sends its own mouse events
@@ -127,6 +135,8 @@ func _input(event: InputEvent) -> void:
 		return
 	# B or Esc: back, the same as Android's back (BackNav, #108). Nothing on
 	# the home screen, so a controller never quits the game by accident.
+	if event.is_action_pressed("ui_cancel") and not event.is_echo() and _face_fight():
+		return   # B is a note in Beat Notes (#590): View opens the menus
 	if event.is_action_pressed("ui_cancel") and not event.is_echo():
 		# A control with a step of its own to undo first (the backpack putting
 		# a carried piece back, issue #579).
@@ -356,6 +366,7 @@ func load_controls() -> void:
 	swap_sticks = false
 	button_style = "auto"
 	hold_to_play = false
+	aim_assist = true
 	if FileAccess.file_exists(CONTROLS_PATH):
 		var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(CONTROLS_PATH))
 		if typeof(data) == TYPE_DICTIONARY:
@@ -368,6 +379,7 @@ func load_controls() -> void:
 			var chosen := str(data.get("button_style", "auto"))
 			button_style = chosen if chosen in ButtonGlyph.STYLES else "auto"
 			hold_to_play = bool(data.get("hold_to_play", false))
+			aim_assist = bool(data.get("aim_assist", true))
 	_apply()
 	glyphs_changed.emit()
 
@@ -375,7 +387,7 @@ func load_controls() -> void:
 func save_controls() -> void:
 	var f := FileAccess.open(CONTROLS_PATH, FileAccess.WRITE)
 	if f != null:
-		f.store_string(JSON.stringify({"bindings": bindings, "swap_sticks": swap_sticks, "button_style": button_style, "hold_to_play": hold_to_play}, "\t"))
+		f.store_string(JSON.stringify({"bindings": bindings, "swap_sticks": swap_sticks, "button_style": button_style, "hold_to_play": hold_to_play, "aim_assist": aim_assist}, "\t"))
 		f.close()
 
 
@@ -399,6 +411,31 @@ func set_button_style(chosen: String) -> void:
 func set_hold_to_play(on: bool) -> void:
 	hold_to_play = on
 	save_controls()
+
+
+func set_aim_assist(on: bool) -> void:
+	aim_assist = on
+	save_controls()
+
+
+## Whether face button `b` (JOY_BUTTON_A … Y) is held on any controller, or
+## its key on the keyboard.
+func face_down(b: int) -> bool:
+	if fake.has("face%d" % b):
+		return fake["face%d" % b]
+	for device in Input.get_connected_joypads():
+		if Input.is_joy_button_pressed(device, b):
+			return true
+	return FACE_KEYS.has(b) and Input.is_physical_key_pressed(FACE_KEYS[b])
+
+
+## True while a fight reads the face buttons as notes, so B isn't Back.
+func _face_fight() -> bool:
+	for stage in get_tree().get_nodes_in_group("fight_stage"):
+		var st := stage as FightStage
+		if st.playing_now() and st.mode != null and st.mode.face_buttons():
+			return true
+	return false
 
 
 func set_swap_sticks(on: bool) -> void:
