@@ -35,6 +35,11 @@ func _initialize() -> void:
 	_intro_glyphs()
 	_any_device()
 	_arrows()
+	_crank()
+	_face_notes()
+	_aim_assist()
+	_no_hold()
+	_easier()
 	_pad.fake = {}
 	_pad.use("touch")
 	if _failures == 0:
@@ -117,6 +122,7 @@ func _run(stage: FightStage, seconds: float) -> void:
 
 func _one_finger() -> void:
 	_pad.use("pad")
+	_pad.aim_assist = false
 	var stage := _stage("slide_guide")
 	_pad.fake = {"stick1": Vector2.ZERO, "stick2": Vector2.ZERO, "down1": false, "down2": false}
 	_run(stage, 0.1)
@@ -139,6 +145,7 @@ func _one_finger() -> void:
 	_run(stage, 0.1)
 	_check(stage.fingers_left_to_right().is_empty(), "letting go lifts it")
 	_pad.fake = {}
+	_pad.aim_assist = true
 	stage.free()
 
 
@@ -163,8 +170,108 @@ func _arrows() -> void:
 	stage.free()
 
 
+## Reel Spin on a controller (#590): the stick itself is the crank.
+func _crank() -> void:
+	_pad.use("pad")
+	var stage := _stage("reel_spin")
+	_pad.fake = {"stick1": Vector2.ZERO, "stick2": Vector2.ZERO, "down1": false, "down2": false}
+	var a := 0.0
+	for i in 90:
+		a += TAU * 1.2 * DT
+		_pad.fake.stick1 = Vector2.from_angle(a)
+		stage._process(DT)
+	_check(stage.cursors().is_empty() and stage.mode.spin > 0.3, "crank: turning the stick round winds the reel, no cursor (spin %.2f)" % stage.mode.spin)
+	_pad.fake.stick1 = Vector2.ZERO
+	_run(stage, 0.1)
+	_check(stage.fingers_left_to_right().is_empty(), "crank: let go and it eases off")
+	_pad.fake = {}
+	stage.free()
+
+
+## Beat Notes on a controller (#590, like Project Diva): each circle is a face
+## button; pressing it as the ring closes hits the circle, wherever it is.
+func _face_notes() -> void:
+	_pad.use("pad")
+	var stage := _stage("beat_notes")
+	_pad.fake = {"stick1": Vector2.ZERO, "stick2": Vector2.ZERO, "down1": false, "down2": false}
+	var m = stage.mode
+	var n: Dictionary = {}
+	for i in 600:
+		stage._process(DT)
+		n = m.next_note()
+		if not n.is_empty() and n.kind == "tap" and m._now() >= n.t - 0.01:
+			break
+	_check(m.on_buttons and m.face_buttons(), "face notes: the circles show face buttons on a controller")
+	var b: int = m.button_for(int(n.number))
+	var other: int = PadInput.FACE[(PadInput.FACE.find(b) + 1) % 4]
+	_pad.fake["face%d" % other] = true
+	stage._process(DT)
+	_check(m.streak == 0, "face notes: the wrong button hits nothing")
+	_pad.fake["face%d" % other] = false
+	_pad.fake["face%d" % b] = true
+	stage._process(DT)
+	_check(m.streak == 1, "face notes: its own button, on the beat, hits it")
+	_pad.fake["face%d" % b] = false
+	_run(stage, 0.1)
+	_check(stage.fingers_left_to_right().is_empty(), "face notes: let go and the finger lifts")
+	_pad.fake = {}
+	stage.free()
+
+
+## Aim assist (#590): a cursor near Slide Guide's target is drawn onto it;
+## off, it stays where the stick left it.
+func _aim_assist() -> void:
+	for on in [true, false]:
+		_pad.use("pad")
+		_pad.aim_assist = on
+		var stage := _stage("slide_guide")
+		_pad.fake = {"stick1": Vector2.ZERO, "stick2": Vector2.ZERO, "down1": true, "down2": false}
+		_run(stage, 0.05)
+		var target: Vector2 = stage.mode.target()
+		stage._cursor[1] = target + Vector2(stage.pad_side() * 0.15, 0.0)
+		var before: float = (stage._cursor[1] as Vector2).distance_to(target)
+		_run(stage, 0.15)
+		var after: float = (stage._cursor[1] as Vector2).distance_to(stage.mode.target())
+		if on:
+			_check(after < before * 0.6, "aim assist on: the cursor is drawn to the target (%.1f -> %.1f)" % [before, after])
+		else:
+			_check(after > before * 0.6, "aim assist off: the cursor stays put (%.1f -> %.1f)" % [before, after])
+		_pad.fake = {}
+		stage.free()
+	_pad.aim_assist = true
+
+
+## Twin Drift (#590): both sticks play with no button held.
+func _no_hold() -> void:
+	_pad.use("pad")
+	var stage := _stage("twin_drift")
+	_pad.fake = {"stick1": Vector2.ZERO, "stick2": Vector2.ZERO, "down1": false, "down2": false}
+	_run(stage, 0.1)
+	_check(stage.fingers_left_to_right().size() == 2, "no hold: Twin Drift's two cursors play without a button")
+	_pad.fake = {}
+	stage.free()
+
+
+## Slide Guide plays a point easier on a controller, and back on touch (#590).
+func _easier() -> void:
+	_pad.use("touch")
+	var stage := _stage("slide_guide")
+	_run(stage, 0.05)
+	var base: float = stage.mode.difficulty
+	_pad.use("pad")
+	_pad.fake = {"stick1": Vector2.ZERO, "stick2": Vector2.ZERO, "down1": false, "down2": false}
+	_run(stage, 0.05)
+	_check(is_equal_approx(stage.mode.difficulty, maxf(0.0, base - 0.1)), "easier: a point easier on a controller (%.2f -> %.2f)" % [base, stage.mode.difficulty])
+	_pad.use("touch")
+	_run(stage, 0.05)
+	_check(is_equal_approx(stage.mode.difficulty, base), "easier: back to its own on touch")
+	_pad.fake = {}
+	stage.free()
+
+
 func _two_fingers() -> void:
 	_pad.use("pad")
+	_pad.aim_assist = false   # the sticks alone here (aim assist is _aim_assist's)
 	var stage := _stage("twin_drift")
 	_pad.fake = {"stick1": Vector2.ZERO, "stick2": Vector2.ZERO, "down1": true, "down2": true}
 	_run(stage, 0.1)
@@ -176,6 +283,7 @@ func _two_fingers() -> void:
 	_run(stage, 0.3)
 	_check(stage.cursors()[1] == left and stage.cursors()[2].y > c[2].y + 10.0, "the right stick moves only finger 2")
 	_pad.fake = {}
+	_pad.aim_assist = true
 	stage.free()
 
 

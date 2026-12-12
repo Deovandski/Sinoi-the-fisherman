@@ -466,6 +466,7 @@ func _set_mode(new_mode: FightMode) -> void:
 	if mode != null:
 		_release_pad_touches(false)
 	mode = new_mode
+	_eased = -1.0
 	mode.side = _side
 	_apply_look()
 	_gap = FightCatalog.gap(mode.id)
@@ -632,6 +633,8 @@ func _pad_fingers(delta: float) -> void:
 	if pad == null:
 		return
 	var count := mini(mode.max_fingers(), 2)
+	mode.on_buttons = pad.uses_buttons()
+	_pad_easier(pad.uses_buttons())
 	if not pad.uses_buttons() or pad.in_menu():
 		# Back to touch or the mouse, or the screen's menus open over the fight
 		# (#558): lift whatever the pad held, hide the cursors.
@@ -640,9 +643,13 @@ func _pad_fingers(delta: float) -> void:
 		_cursor_down.clear()
 		_cursor.clear()
 		return
-	if mode.dpad():
+	if mode.face_buttons():
+		_pad_face(pad)
+		return
+	if mode.pad_direct():
 		_pad_dpad(pad)
 		return
+	var no_hold := PadPlay.no_hold(mode.id) and _intro_left <= 0.0 and not switching()
 	for n in range(1, count + 1):
 		var move: Vector2 = pad.stick(n)
 		var down: bool = pad.finger_down(n)
@@ -655,6 +662,9 @@ func _pad_fingers(delta: float) -> void:
 			_cursor[n] = _cursor_home(n, count)
 		var at: Vector2 = _cursor[n] + move * (_side / CURSOR_TIME) * delta
 		_cursor[n] = Vector2(clampf(at.x, 1.0, _side - 1.0), clampf(at.y, 1.0, _side - 1.0))
+		down = down or no_hold
+		if pad.aim_assist:
+			_cursor[n] = PadPlay.assist(mode, _cursor[n], n - 1, count, _side, delta)
 		var index := PAD_FINGER + n - 1
 		if down and not _cursor_down.has(n):
 			_cursor_down[n] = true
@@ -666,9 +676,10 @@ func _pad_fingers(delta: float) -> void:
 			_press(index, _cursor_stage(n), false)
 
 
-## A game played on arrow buttons (#588): the controller's stick or d-pad
-## (the arrow keys too) holds down the arrow it points at, as a finger on it
-## would; let go and the finger lifts. No cursor.
+## A game a stick plays straight (#588, #590): the controller's stick or
+## d-pad (the arrow keys too) holds a finger where the game says it points
+## (FightMode.pad_spot(): an arrow, a spot on Reel Spin's crank); let go and
+## the finger lifts. No cursor.
 func _pad_dpad(pad: Node) -> void:
 	var move: Vector2 = pad.stick(1)
 	var other: Vector2 = pad.stick(2)
@@ -677,8 +688,9 @@ func _pad_dpad(pad: Node) -> void:
 	var index := PAD_FINGER
 	var spot := Vector2.INF
 	if move.length() > 0.3:
-		var dir := Vector2(signf(move.x), 0.0) if absf(move.x) >= absf(move.y) else Vector2(0.0, signf(move.y))
-		spot = box_rect().position + mode.dpad_spot(dir, FightCatalog.box_gap())
+		var at := mode.pad_spot(move, FightCatalog.box_gap())
+		if at != Vector2.INF:
+			spot = box_rect().position + at
 	if spot != Vector2.INF and not _cursor_down.has(1):
 		_cursor_down[1] = true
 		_press(index, spot, true)
@@ -687,6 +699,45 @@ func _pad_dpad(pad: Node) -> void:
 	elif _cursor_down.has(1):
 		_cursor_down.erase(1)
 		_press(index, _touches.get(index, box_rect().get_center()), false)
+
+
+## Notes on the face buttons (Beat Notes, #590, like Project Diva): pressing
+## a face button (A, B, X, Y; K, L, J, I on keys) presses a finger on the
+## note the game gives that button (FightMode.face_spot()); held, the finger
+## rides wherever the game says (a drag note's ball); let go and it lifts.
+func _pad_face(pad: Node) -> void:
+	for b: int in PadInput.FACE:
+		var index := PAD_FINGER + 10 + b
+		var down: bool = pad.face_down(b)
+		var key := 10 + b
+		if down:
+			var at := mode.face_spot(b, index)
+			var spot := box_rect().position + at if at != Vector2.INF else Vector2.INF
+			if not _cursor_down.has(key):
+				_cursor_down[key] = true
+				if spot != Vector2.INF:
+					_press(index, spot, true)
+			elif spot != Vector2.INF and _touches.has(index):
+				_drag(index, spot)
+		elif _cursor_down.has(key):
+			_cursor_down.erase(key)
+			if _touches.has(index):
+				_press(index, _touches[index], false)
+
+
+## A point easier on a controller where pad_play.json says so (#590);
+## back to the fish's own difficulty on touch or the mouse.
+var _eased := -1.0   # the difficulty before easing, or -1
+
+
+func _pad_easier(on: bool) -> void:
+	var less := PadPlay.easier(mode.id)
+	if on and less > 0.0 and _eased < 0.0:
+		_eased = mode.difficulty
+		mode.difficulty = maxf(0.0, mode.difficulty - less)
+	elif not on and _eased >= 0.0:
+		mode.difficulty = _eased
+		_eased = -1.0
 
 
 ## Where a cursor starts: the middle, or a third of the way in from each side.

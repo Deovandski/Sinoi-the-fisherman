@@ -639,6 +639,15 @@ msgstr ""
 msgid "AI %d · WIP %d · Done %d"
 msgstr ""
 
+#: scripts/ui/controls_panel.gd
+msgid "Aim assist draws your cursor onto the target in games where you follow or slide, like Slide Guide and Twin Drift."
+msgstr ""
+
+#: scripts/ui/controls_panel.gd
+#, c-format
+msgid "Aim assist: %s"
+msgstr ""
+
 #. data/places.json: Aldemeri.name
 msgid "Aldemeri"
 msgstr ""

@@ -574,6 +574,13 @@ msgstr "AI"
 msgid "AI %d · WIP %d · Done %d"
 msgstr "AI %d · 작업 중 %d · 완료 %d"
 
+msgid "Aim assist draws your cursor onto the target in games where you follow or slide, like Slide Guide and Twin Drift."
+msgstr "따라가거나 미끄러지는 게임(Slide Guide, Twin Drift 등)에서 조준 보조가 커서를 목표로 끌어당겨요."
+
+#, c-format
+msgid "Aim assist: %s"
+msgstr "조준 보조: %s"
+
 #. data/places.json: Aldemeri.name
 msgid "Aldemeri"
 msgstr "알데메리"

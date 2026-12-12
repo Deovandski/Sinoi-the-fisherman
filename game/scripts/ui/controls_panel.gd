@@ -17,6 +17,7 @@ var _rows := {}           # "action/device" -> its button
 var _waiting := ""        # the "action/device" waiting for a press
 var _wait_left := 0.0
 var _swap: Button
+var _assist: Button
 var _styles := {}         # style -> its button
 
 
@@ -76,6 +77,14 @@ func build() -> void:
 		_pad().set_swap_sticks(not _pad().swap_sticks)
 		_refresh())
 	box.add_child(_swap)
+	# Aim assist (issue #590): a cursor near where a Follow or Slide game
+	# wants it is drawn onto it.
+	_assist = UiParts.small_button("", func():
+		_pad().set_aim_assist(not _pad().aim_assist)
+		Sound.play("ui_tap")
+		_refresh())
+	box.add_child(_assist)
+	box.add_child(label(tr("Aim assist draws your cursor onto the target in games where you follow or slide, like Slide Guide and Twin Drift."), 7, Color("9fc3d6"), true))
 	box.add_child(UiParts.small_button(tr("Reset to default"), func():
 		_pad().reset_controls()
 		_refresh()))
@@ -146,6 +155,7 @@ func _refresh() -> void:
 			b.icon = ButtonGlyph.row_for(parts[0], parts[1])
 			b.text = "" if b.icon != null else tr("None")
 	_swap.text = tr("Swap the sticks: %s") % (tr("On") if _pad().swap_sticks else tr("Off"))
+	_assist.text = tr("Aim assist: %s") % (tr("On") if _pad().aim_assist else tr("Off"))
 	for style in _styles:
 		_styles[style].set_pressed_no_signal(str(_pad().button_style) == style)
 	# Automatic says what it found: "Automatic (Xbox)".

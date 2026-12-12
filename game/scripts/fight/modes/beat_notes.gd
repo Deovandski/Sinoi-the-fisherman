@@ -52,6 +52,34 @@ func max_fingers() -> int:
 	return 2
 
 
+## On a controller the circles are face buttons (issue #590; Deovandski: "if
+## on a controller, the 'Numbers' becomes Keypad actions. Closer to Project
+## Diva"): each circle's number picks A, B, X or Y in turn, drawn in it;
+## press that button as its ring closes, wherever the circle is, and hold it
+## through a drag while the ball follows its path. Touch plays as before.
+func face_buttons() -> bool:
+	return true
+
+
+## The face button for a circle numbered `number`.
+static func button_for(number: int) -> int:
+	return PadInput.FACE[posmod(number - 1, PadInput.FACE.size())]
+
+
+func face_spot(button: int, index: int) -> Vector2:
+	var now := _now()
+	for n in notes:
+		if n.state == "held" and n.finger == index:
+			return _path(n, clampf((now - n.t) / n.dur, 0.0, 1.0))
+	var best: Dictionary = {}
+	for n in notes:
+		if n.state != "wait" or button_for(int(n.number)) != button or absf(now - n.t) > num("early", 0.35):
+			continue
+		if best.is_empty() or absf(now - n.t) < absf(now - best.t):
+			best = n
+	return best.pos if not best.is_empty() else Vector2.INF
+
+
 ## The next note still waiting to be hit (tests use it).
 func next_note() -> Dictionary:
 	for n in notes:
@@ -347,7 +375,12 @@ func _draw_pad(canvas: CanvasItem, shadow: bool) -> void:
 		else:
 			canvas.draw_circle(n.pos, r, Color(tint, 0.8 * fade))
 			ring(canvas, n.pos, r, Color(1, 1, 1, fade))
-			text(canvas, n.pos, str(n.number), Color(1, 1, 1, fade))
+			if on_buttons:
+				# The face button to press (#590), in the circle.
+				var glyph := ButtonGlyph.tex(["button", button_for(int(n.number))])
+				canvas.draw_texture(glyph, (n.pos - glyph.get_size() / 2.0).round(), Color(1, 1, 1, fade))
+			else:
+				text(canvas, n.pos, str(n.number), Color(1, 1, 1, fade))
 			if now < n.t:
 				ring(canvas, n.pos, r * (1.0 + 2.2 * (n.t - now) / preempt), Color(1, 1, 1, 0.8 * fade))
 	if shadow:

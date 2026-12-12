@@ -228,6 +228,39 @@ func dpad() -> bool:
 	return false
 
 
+## A game a controller's stick plays straight, with no cursor (#588, #590):
+## the arrow games, and Reel Spin's crank. pad_spot() says where.
+func pad_direct() -> bool:
+	return dpad()
+
+
+## Where a stick pushed `stick` way holds the finger down, in pad space, or
+## Vector2.INF for nowhere. The arrow games: the arrow it points at.
+func pad_spot(stick: Vector2, band: float) -> Vector2:
+	if not dpad():
+		return Vector2.INF
+	var dir := Vector2(signf(stick.x), 0.0) if absf(stick.x) >= absf(stick.y) else Vector2(0.0, signf(stick.y))
+	return dpad_spot(dir, band)
+
+
+## True while a controller or the keyboard plays (the stage sets it), so a
+## game can draw for it (Beat Notes' face buttons, #590).
+var on_buttons := false
+
+
+## A game whose notes are played on a controller's face buttons (Beat Notes,
+## #590, like Project Diva): the stage reads A, B, X and Y and presses a
+## finger on face_spot().
+func face_buttons() -> bool:
+	return false
+
+
+## Where face button `button` (JOY_BUTTON_A … Y) presses, in pad space, for
+## the finger `index` it plays as; Vector2.INF when it has nothing to press.
+func face_spot(_button: int, _index: int) -> Vector2:
+	return Vector2.INF
+
+
 ## The four arrows in pad space, under the box (y past `side`), centred:
 ## left, the up and down halves of the middle, right. `band` is how tall the
 ## band under the box is.
