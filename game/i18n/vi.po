@@ -1440,6 +1440,10 @@ msgstr "Combo!"
 msgid "Communicable"
 msgstr "Liên lạc được"
 
+#. data/styles.json: contour_map.name (a look sold at a style shop)
+msgid "Contour map"
+msgstr "Bản đồ đường đồng mức"
+
 msgid "Contract fulfilled"
 msgstr "Hợp đồng đã hoàn tất"
 
@@ -3483,6 +3487,10 @@ msgstr "Đang dùng"
 msgid "In!"
 msgstr "Vào!"
 
+#. data/styles.json: ink_map.name (a look sold at a style shop)
+msgid "Ink sketch map"
+msgstr "Bản đồ phác họa mực"
+
 msgid "Inn"
 msgstr "Quán trọ"
 
@@ -4679,6 +4687,10 @@ msgstr "Old Fuhrair"
 msgid "Old Hand"
 msgstr "Tay lão luyện"
 
+#. data/styles.json: lcd_map.name (a look sold at a style shop)
+msgid "Old LCD map"
+msgstr "Bản đồ LCD cũ"
+
 #. data/achievements.json: old_salt.name
 msgid "Old Salt"
 msgstr "Lão thủy thủ"
@@ -5043,6 +5055,10 @@ msgstr "Piratu"
 #, c-format
 msgid "Pitch the %s (free)"
 msgstr "Dựng %s (miễn phí)"
+
+#. data/styles.json: pixel_map.name (a look sold at a style shop)
+msgid "Pixel map"
+msgstr "Bản đồ pixel"
 
 #. data/fish.json: sanbi.description
 msgid "Placeholder fight for the canon fish. Chase its wake, keep its beat, catch your breath shaking it loose, then hold it with two fingers."
@@ -6396,6 +6412,10 @@ msgstr "Vắt dây leo"
 msgid "Stable"
 msgstr "Chuồng ngựa"
 
+#. data/styles.json: stained_glass_map.name (a look sold at a style shop)
+msgid "Stained glass map"
+msgstr "Bản đồ kính màu"
+
 #. data/road_events.json: giant_sanbi: a choice (a button)
 msgid "Stare back"
 msgstr "Nhìn lại"
@@ -7123,13 +7143,37 @@ msgstr "White Roundie đang từ Whiteland lên, và %s mở lễ hội đón ch
 msgid "The whole cast bows to you. You did a much better job than Sinoi did in the #HusbandOutWorld series."
 msgstr "Cả dàn nhân vật cúi chào bạn. Bạn đã làm tốt hơn Sinoi trong bộ truyện #HusbandOutWorld rất nhiều."
 
+#. data/styles.json: contour_map.about (a look sold at a style shop)
+msgid "The world map as a surveyor's height rings."
+msgstr "Bản đồ thế giới bằng những đường đồng mức của người đo đạc."
+
 #. data/styles.json: plain_map.about (a look sold at a style shop)
 msgid "The world map as it was drawn."
 msgstr "Bản đồ thế giới như khi được vẽ."
 
+#. data/styles.json: ink_map.about (a look sold at a style shop)
+msgid "The world map drawn in pen on cream paper, hatched where it's dark."
+msgstr "Bản đồ thế giới vẽ bút mực trên giấy kem, gạch bóng chỗ tối."
+
 #. data/styles.json: blueprint_map.about (a look sold at a style shop)
 msgid "The world map drawn in white on blue."
 msgstr "Bản đồ thế giới vẽ trắng trên nền xanh."
+
+#. data/styles.json: pixel_map.about (a look sold at a style shop)
+msgid "The world map in big, chunky pixels, like an old cartridge game."
+msgstr "Bản đồ thế giới bằng những pixel to, thô, như một trò chơi băng cũ."
+
+#. data/styles.json: stained_glass_map.about (a look sold at a style shop)
+msgid "The world map in bright glass and dark lead."
+msgstr "Bản đồ thế giới bằng kính sáng và chì sẫm."
+
+#. data/styles.json: lcd_map.about (a look sold at a style shop)
+msgid "The world map in Pocket LCD's four greens."
+msgstr "Bản đồ thế giới bằng bốn sắc xanh của LCD bỏ túi."
+
+#. data/styles.json: watercolour_map.about (a look sold at a style shop)
+msgid "The world map in soft washes of paint."
+msgstr "Bản đồ thế giới bằng những lớp màu nước nhẹ."
 
 #. data/styles.json: night_map.about (a look sold at a style shop)
 msgid "The world map in the blue of a night sky."
@@ -7138,6 +7182,10 @@ msgstr "Bản đồ thế giới trong màu xanh của bầu trời đêm."
 #. data/styles.json: parchment_map.about (a look sold at a style shop)
 msgid "The world map on old, warm parchment."
 msgstr "Bản đồ thế giới trên tấm giấy da cũ ấm áp."
+
+#. data/styles.json: treasure_map.about (a look sold at a style shop)
+msgid "The world map on scorched parchment, burnt at its edges."
+msgstr "Bản đồ thế giới trên giấy da cháy sém, mép bị đốt."
 
 #. data/fish.json: hash_fihi.description
 msgid "The worst thing in Lukewarm Lake, at night. Its shocks come faster, and it never tires."
@@ -7386,6 +7434,10 @@ msgstr "Những lữ khách đi ngược chiều trao đổi chuyện phiếm v�
 msgid "Travelling merchants"
 msgstr "Thương nhân lữ hành"
 
+#. data/styles.json: treasure_map.name (a look sold at a style shop)
+msgid "Treasure map"
+msgstr "Bản đồ kho báu"
+
 #, c-format
 msgid "Treasure! %s"
 msgstr "Kho báu! %s"
@@ -7617,6 +7669,10 @@ msgstr "Ấm’…được’"
 #, c-format
 msgid "Water: %s"
 msgstr "Nước: %s"
+
+#. data/styles.json: watercolour_map.name (a look sold at a style shop)
+msgid "Watercolour map"
+msgstr "Bản đồ màu nước"
 
 #. data/places.json: Waterfall.name
 msgid "Waterfall"

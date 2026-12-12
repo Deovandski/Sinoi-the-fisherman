@@ -1445,6 +1445,10 @@ msgstr "¡Combo!"
 msgid "Communicable"
 msgstr "Contactable"
 
+#. data/styles.json: contour_map.name (a look sold at a style shop)
+msgid "Contour map"
+msgstr "Mapa de curvas de nivel"
+
 msgid "Contract fulfilled"
 msgstr "Contrato cumplido"
 
@@ -3525,6 +3529,10 @@ msgstr "En uso"
 msgid "In!"
 msgstr "¡Dentro!"
 
+#. data/styles.json: ink_map.name (a look sold at a style shop)
+msgid "Ink sketch map"
+msgstr "Mapa en boceto a tinta"
+
 msgid "Inn"
 msgstr "Posada"
 
@@ -4725,6 +4733,10 @@ msgstr "Old Fuhrair"
 msgid "Old Hand"
 msgstr "Veterano"
 
+#. data/styles.json: lcd_map.name (a look sold at a style shop)
+msgid "Old LCD map"
+msgstr "Mapa de LCD antiguo"
+
 #. data/achievements.json: old_salt.name
 msgid "Old Salt"
 msgstr "Viejo Lobo de Mar"
@@ -5091,6 +5103,10 @@ msgstr "Piratu"
 #, c-format
 msgid "Pitch the %s (free)"
 msgstr "Montar el %s (gratis)"
+
+#. data/styles.json: pixel_map.name (a look sold at a style shop)
+msgid "Pixel map"
+msgstr "Mapa de píxeles"
 
 #. data/fish.json: sanbi.description
 msgid "Placeholder fight for the canon fish. Chase its wake, keep its beat, catch your breath shaking it loose, then hold it with two fingers."
@@ -6450,6 +6466,10 @@ msgstr "Exprime la liana"
 msgid "Stable"
 msgstr "Establo"
 
+#. data/styles.json: stained_glass_map.name (a look sold at a style shop)
+msgid "Stained glass map"
+msgstr "Mapa de vidriera"
+
 #. data/road_events.json: giant_sanbi: a choice (a button)
 msgid "Stare back"
 msgstr "Devolverle la mirada"
@@ -7178,13 +7198,37 @@ msgstr "Los White Roundies están subiendo desde Whiteland, y %s celebra un fest
 msgid "The whole cast bows to you. You did a much better job than Sinoi did in the #HusbandOutWorld series."
 msgstr "Todo el reparto se inclina ante ti. Lo has hecho mucho mejor que Sinoi en la serie #HusbandOutWorld."
 
+#. data/styles.json: contour_map.about (a look sold at a style shop)
+msgid "The world map as a surveyor's height rings."
+msgstr "El mapa del mundo en curvas de nivel de agrimensor."
+
 #. data/styles.json: plain_map.about (a look sold at a style shop)
 msgid "The world map as it was drawn."
 msgstr "El mapa del mundo tal como se dibujó."
 
+#. data/styles.json: ink_map.about (a look sold at a style shop)
+msgid "The world map drawn in pen on cream paper, hatched where it's dark."
+msgstr "El mapa del mundo a pluma sobre papel crema, sombreado a rayas donde es oscuro."
+
 #. data/styles.json: blueprint_map.about (a look sold at a style shop)
 msgid "The world map drawn in white on blue."
 msgstr "El mapa del mundo dibujado en blanco sobre azul."
+
+#. data/styles.json: pixel_map.about (a look sold at a style shop)
+msgid "The world map in big, chunky pixels, like an old cartridge game."
+msgstr "El mapa del mundo en píxeles grandes y gruesos, como un viejo juego de cartucho."
+
+#. data/styles.json: stained_glass_map.about (a look sold at a style shop)
+msgid "The world map in bright glass and dark lead."
+msgstr "El mapa del mundo en vidrio brillante y plomo oscuro."
+
+#. data/styles.json: lcd_map.about (a look sold at a style shop)
+msgid "The world map in Pocket LCD's four greens."
+msgstr "El mapa del mundo en los cuatro verdes del LCD de bolsillo."
+
+#. data/styles.json: watercolour_map.about (a look sold at a style shop)
+msgid "The world map in soft washes of paint."
+msgstr "El mapa del mundo en suaves aguadas de pintura."
 
 #. data/styles.json: night_map.about (a look sold at a style shop)
 msgid "The world map in the blue of a night sky."
@@ -7193,6 +7237,10 @@ msgstr "El mapa del mundo en el azul de un cielo nocturno."
 #. data/styles.json: parchment_map.about (a look sold at a style shop)
 msgid "The world map on old, warm parchment."
 msgstr "El mapa del mundo sobre un pergamino viejo y cálido."
+
+#. data/styles.json: treasure_map.about (a look sold at a style shop)
+msgid "The world map on scorched parchment, burnt at its edges."
+msgstr "El mapa del mundo en pergamino chamuscado, quemado por los bordes."
 
 #. data/fish.json: hash_fihi.description
 msgid "The worst thing in Lukewarm Lake, at night. Its shocks come faster, and it never tires."
@@ -7441,6 +7489,10 @@ msgstr "Unos viajeros que van en sentido contrario intercambian chismes con Sino
 msgid "Travelling merchants"
 msgstr "Mercaderes ambulantes"
 
+#. data/styles.json: treasure_map.name (a look sold at a style shop)
+msgid "Treasure map"
+msgstr "Mapa del tesoro"
+
 #, c-format
 msgid "Treasure! %s"
 msgstr "¡Tesoro! %s"
@@ -7672,6 +7724,10 @@ msgstr "Ca’len’ti’to’…bien’"
 #, c-format
 msgid "Water: %s"
 msgstr "Agua: %s"
+
+#. data/styles.json: watercolour_map.name (a look sold at a style shop)
+msgid "Watercolour map"
+msgstr "Mapa en acuarela"
 
 #. data/places.json: Waterfall.name
 msgid "Waterfall"

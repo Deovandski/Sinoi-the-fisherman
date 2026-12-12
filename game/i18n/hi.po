@@ -1445,6 +1445,10 @@ msgstr "कॉम्बो!"
 msgid "Communicable"
 msgstr "संपर्क योग्य"
 
+#. data/styles.json: contour_map.name (a look sold at a style shop)
+msgid "Contour map"
+msgstr "समोच्च नक्शा"
+
 msgid "Contract fulfilled"
 msgstr "अनुबंध पूरा हुआ"
 
@@ -3525,6 +3529,10 @@ msgstr "इस्तेमाल में"
 msgid "In!"
 msgstr "अंदर!"
 
+#. data/styles.json: ink_map.name (a look sold at a style shop)
+msgid "Ink sketch map"
+msgstr "स्याही रेखाचित्र नक्शा"
+
 msgid "Inn"
 msgstr "सराय"
 
@@ -4725,6 +4733,10 @@ msgstr "ओल्ड फ़ुरेयर"
 msgid "Old Hand"
 msgstr "पुराना उस्ताद"
 
+#. data/styles.json: lcd_map.name (a look sold at a style shop)
+msgid "Old LCD map"
+msgstr "पुराना LCD नक्शा"
+
 #. data/achievements.json: old_salt.name
 msgid "Old Salt"
 msgstr "पुराना नाविक"
@@ -5091,6 +5103,10 @@ msgstr "पिराटू"
 #, c-format
 msgid "Pitch the %s (free)"
 msgstr "%s लगाएँ (मुफ़्त)"
+
+#. data/styles.json: pixel_map.name (a look sold at a style shop)
+msgid "Pixel map"
+msgstr "पिक्सेल नक्शा"
 
 #. data/fish.json: sanbi.description
 msgid "Placeholder fight for the canon fish. Chase its wake, keep its beat, catch your breath shaking it loose, then hold it with two fingers."
@@ -6450,6 +6466,10 @@ msgstr "बेल निचोड़ो"
 msgid "Stable"
 msgstr "अस्तबल"
 
+#. data/styles.json: stained_glass_map.name (a look sold at a style shop)
+msgid "Stained glass map"
+msgstr "रंगीन काँच का नक्शा"
+
 #. data/road_events.json: giant_sanbi: a choice (a button)
 msgid "Stare back"
 msgstr "वापस घूरें"
@@ -7178,13 +7198,37 @@ msgstr "व्हाइट राउंडीज़ व्हाइटलैं�
 msgid "The whole cast bows to you. You did a much better job than Sinoi did in the #HusbandOutWorld series."
 msgstr "पूरी कास्ट आपके आगे झुकती है। आपने #HusbandOutWorld सीरीज़ के सिनोई से कहीं बेहतर किया।"
 
+#. data/styles.json: contour_map.about (a look sold at a style shop)
+msgid "The world map as a surveyor's height rings."
+msgstr "दुनिया का नक्शा, सर्वेक्षक की ऊँचाई-रेखाओं में।"
+
 #. data/styles.json: plain_map.about (a look sold at a style shop)
 msgid "The world map as it was drawn."
 msgstr "दुनिया का नक्शा, जैसा बनाया गया था।"
 
+#. data/styles.json: ink_map.about (a look sold at a style shop)
+msgid "The world map drawn in pen on cream paper, hatched where it's dark."
+msgstr "क्रीम कागज़ पर कलम से बना दुनिया का नक्शा, अँधेरे हिस्सों में रेखाओं की छाया।"
+
 #. data/styles.json: blueprint_map.about (a look sold at a style shop)
 msgid "The world map drawn in white on blue."
 msgstr "नीले पर सफ़ेद में बना दुनिया का नक्शा।"
+
+#. data/styles.json: pixel_map.about (a look sold at a style shop)
+msgid "The world map in big, chunky pixels, like an old cartridge game."
+msgstr "बड़े, मोटे पिक्सेल में दुनिया का नक्शा, पुराने कार्ट्रिज खेल जैसा।"
+
+#. data/styles.json: stained_glass_map.about (a look sold at a style shop)
+msgid "The world map in bright glass and dark lead."
+msgstr "चमकीले काँच और गहरे सीसे का बना दुनिया का नक्शा।"
+
+#. data/styles.json: lcd_map.about (a look sold at a style shop)
+msgid "The world map in Pocket LCD's four greens."
+msgstr "जेबी LCD के चार हरे रंगों में दुनिया का नक्शा।"
+
+#. data/styles.json: watercolour_map.about (a look sold at a style shop)
+msgid "The world map in soft washes of paint."
+msgstr "पानी के रंगों की हल्की परतों में दुनिया का नक्शा।"
 
 #. data/styles.json: night_map.about (a look sold at a style shop)
 msgid "The world map in the blue of a night sky."
@@ -7193,6 +7237,10 @@ msgstr "रात के आसमान के नीले में दुन
 #. data/styles.json: parchment_map.about (a look sold at a style shop)
 msgid "The world map on old, warm parchment."
 msgstr "पुराने, गर्म चर्मपत्र पर दुनिया का नक्शा।"
+
+#. data/styles.json: treasure_map.about (a look sold at a style shop)
+msgid "The world map on scorched parchment, burnt at its edges."
+msgstr "झुलसे चर्मपत्र पर दुनिया का नक्शा, किनारे जले हुए।"
 
 #. data/fish.json: hash_fihi.description
 msgid "The worst thing in Lukewarm Lake, at night. Its shocks come faster, and it never tires."
@@ -7441,6 +7489,10 @@ msgstr "उलटी दिशा में जा रहे यात्री 
 msgid "Travelling merchants"
 msgstr "घुमंतू व्यापारी"
 
+#. data/styles.json: treasure_map.name (a look sold at a style shop)
+msgid "Treasure map"
+msgstr "ख़ज़ाने का नक्शा"
+
 #, c-format
 msgid "Treasure! %s"
 msgstr "ख़ज़ाना! %s"
@@ -7672,6 +7724,10 @@ msgstr "गरम’…ठीक’"
 #, c-format
 msgid "Water: %s"
 msgstr "पानी: %s"
+
+#. data/styles.json: watercolour_map.name (a look sold at a style shop)
+msgid "Watercolour map"
+msgstr "जलरंग नक्शा"
 
 #. data/places.json: Waterfall.name
 msgid "Waterfall"

@@ -1440,6 +1440,10 @@ msgstr "连击！"
 msgid "Communicable"
 msgstr "可联系"
 
+#. data/styles.json: contour_map.name (a look sold at a style shop)
+msgid "Contour map"
+msgstr "等高线地图"
+
 msgid "Contract fulfilled"
 msgstr "契约履行完毕"
 
@@ -3483,6 +3487,10 @@ msgstr "使用中"
 msgid "In!"
 msgstr "进了！"
 
+#. data/styles.json: ink_map.name (a look sold at a style shop)
+msgid "Ink sketch map"
+msgstr "钢笔素描地图"
+
 msgid "Inn"
 msgstr "旅店"
 
@@ -4679,6 +4687,10 @@ msgstr "旧弗莱尔"
 msgid "Old Hand"
 msgstr "老手"
 
+#. data/styles.json: lcd_map.name (a look sold at a style shop)
+msgid "Old LCD map"
+msgstr "老式液晶地图"
+
 #. data/achievements.json: old_salt.name
 msgid "Old Salt"
 msgstr "老水手"
@@ -5043,6 +5055,10 @@ msgstr "皮拉图"
 #, c-format
 msgid "Pitch the %s (free)"
 msgstr "搭起%s（免费）"
+
+#. data/styles.json: pixel_map.name (a look sold at a style shop)
+msgid "Pixel map"
+msgstr "像素地图"
 
 #. data/fish.json: sanbi.description
 msgid "Placeholder fight for the canon fish. Chase its wake, keep its beat, catch your breath shaking it loose, then hold it with two fingers."
@@ -6396,6 +6412,10 @@ msgstr "挤藤蔓"
 msgid "Stable"
 msgstr "马厩"
 
+#. data/styles.json: stained_glass_map.name (a look sold at a style shop)
+msgid "Stained glass map"
+msgstr "彩绘玻璃地图"
+
 #. data/road_events.json: giant_sanbi: a choice (a button)
 msgid "Stare back"
 msgstr "盯回去"
@@ -7123,13 +7143,37 @@ msgstr "怀特朗迪正从怀特兰上来，%s 为它们的到来举办节日。
 msgid "The whole cast bows to you. You did a much better job than Sinoi did in the #HusbandOutWorld series."
 msgstr "全体角色向你鞠躬。你比 #HusbandOutWorld 系列里的西诺伊做得好多了。"
 
+#. data/styles.json: contour_map.about (a look sold at a style shop)
+msgid "The world map as a surveyor's height rings."
+msgstr "用测量员的等高线画出的世界地图。"
+
 #. data/styles.json: plain_map.about (a look sold at a style shop)
 msgid "The world map as it was drawn."
 msgstr "世界地图，画好时的样子。"
 
+#. data/styles.json: ink_map.about (a look sold at a style shop)
+msgid "The world map drawn in pen on cream paper, hatched where it's dark."
+msgstr "用钢笔画在米色纸上的世界地图，暗处有排线。"
+
 #. data/styles.json: blueprint_map.about (a look sold at a style shop)
 msgid "The world map drawn in white on blue."
 msgstr "世界地图，蓝底白线。"
+
+#. data/styles.json: pixel_map.about (a look sold at a style shop)
+msgid "The world map in big, chunky pixels, like an old cartridge game."
+msgstr "用大大的粗像素画出的世界地图，像老式卡带游戏一样。"
+
+#. data/styles.json: stained_glass_map.about (a look sold at a style shop)
+msgid "The world map in bright glass and dark lead."
+msgstr "用明亮的玻璃和深色铅条拼成的世界地图。"
+
+#. data/styles.json: lcd_map.about (a look sold at a style shop)
+msgid "The world map in Pocket LCD's four greens."
+msgstr "用掌上液晶的四种绿色画出的世界地图。"
+
+#. data/styles.json: watercolour_map.about (a look sold at a style shop)
+msgid "The world map in soft washes of paint."
+msgstr "用柔和水彩晕染的世界地图。"
 
 #. data/styles.json: night_map.about (a look sold at a style shop)
 msgid "The world map in the blue of a night sky."
@@ -7138,6 +7182,10 @@ msgstr "世界地图，夜空般的蓝。"
 #. data/styles.json: parchment_map.about (a look sold at a style shop)
 msgid "The world map on old, warm parchment."
 msgstr "世界地图，画在温暖的旧羊皮纸上。"
+
+#. data/styles.json: treasure_map.about (a look sold at a style shop)
+msgid "The world map on scorched parchment, burnt at its edges."
+msgstr "画在烧焦羊皮纸上的世界地图，边缘已烧焦。"
 
 #. data/fish.json: hash_fihi.description
 msgid "The worst thing in Lukewarm Lake, at night. Its shocks come faster, and it never tires."
@@ -7386,6 +7434,10 @@ msgstr "反方向的旅人和西诺伊交换了些八卦。"
 msgid "Travelling merchants"
 msgstr "行商"
 
+#. data/styles.json: treasure_map.name (a look sold at a style shop)
+msgid "Treasure map"
+msgstr "藏宝图"
+
 #, c-format
 msgid "Treasure! %s"
 msgstr "宝物！%s"
@@ -7617,6 +7669,10 @@ msgstr "暖’…行’"
 #, c-format
 msgid "Water: %s"
 msgstr "水域：%s"
+
+#. data/styles.json: watercolour_map.name (a look sold at a style shop)
+msgid "Watercolour map"
+msgstr "水彩地图"
 
 #. data/places.json: Waterfall.name
 msgid "Waterfall"

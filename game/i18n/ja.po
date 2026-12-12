@@ -1440,6 +1440,10 @@ msgstr "コンボ！"
 msgid "Communicable"
 msgstr "連絡できる"
 
+#. data/styles.json: contour_map.name (a look sold at a style shop)
+msgid "Contour map"
+msgstr "等高線の地図"
+
 msgid "Contract fulfilled"
 msgstr "契約完了"
 
@@ -3483,6 +3487,10 @@ msgstr "使用中"
 msgid "In!"
 msgstr "入った！"
 
+#. data/styles.json: ink_map.name (a look sold at a style shop)
+msgid "Ink sketch map"
+msgstr "ペン画の地図"
+
 msgid "Inn"
 msgstr "宿屋"
 
@@ -4679,6 +4687,10 @@ msgstr "オールド・フライア"
 msgid "Old Hand"
 msgstr "ベテラン"
 
+#. data/styles.json: lcd_map.name (a look sold at a style shop)
+msgid "Old LCD map"
+msgstr "昔の液晶の地図"
+
 #. data/achievements.json: old_salt.name
 msgid "Old Salt"
 msgstr "老練な海の男"
@@ -5043,6 +5055,10 @@ msgstr "ピラトゥ"
 #, c-format
 msgid "Pitch the %s (free)"
 msgstr "%sを張る（無料）"
+
+#. data/styles.json: pixel_map.name (a look sold at a style shop)
+msgid "Pixel map"
+msgstr "ピクセルの地図"
 
 #. data/fish.json: sanbi.description
 msgid "Placeholder fight for the canon fish. Chase its wake, keep its beat, catch your breath shaking it loose, then hold it with two fingers."
@@ -6396,6 +6412,10 @@ msgstr "つるをしぼれ"
 msgid "Stable"
 msgstr "厩舎"
 
+#. data/styles.json: stained_glass_map.name (a look sold at a style shop)
+msgid "Stained glass map"
+msgstr "ステンドグラスの地図"
+
 #. data/road_events.json: giant_sanbi: a choice (a button)
 msgid "Stare back"
 msgstr "見つめ返す"
@@ -7123,13 +7143,37 @@ msgstr "ホワイトラウンディーがホワイトランドからやって来
 msgid "The whole cast bows to you. You did a much better job than Sinoi did in the #HusbandOutWorld series."
 msgstr "キャスト全員があなたにお辞儀をしている。#HusbandOutWorld シリーズのシノイよりずっと上手くやった。"
 
+#. data/styles.json: contour_map.about (a look sold at a style shop)
+msgid "The world map as a surveyor's height rings."
+msgstr "測量士の等高線で描いた世界地図。"
+
 #. data/styles.json: plain_map.about (a look sold at a style shop)
 msgid "The world map as it was drawn."
 msgstr "描かれたままの世界地図。"
 
+#. data/styles.json: ink_map.about (a look sold at a style shop)
+msgid "The world map drawn in pen on cream paper, hatched where it's dark."
+msgstr "クリーム色の紙にペンで描いた世界地図。暗いところは斜線。"
+
 #. data/styles.json: blueprint_map.about (a look sold at a style shop)
 msgid "The world map drawn in white on blue."
 msgstr "青地に白で描いた世界地図。"
+
+#. data/styles.json: pixel_map.about (a look sold at a style shop)
+msgid "The world map in big, chunky pixels, like an old cartridge game."
+msgstr "大きくて粗いピクセルで描いた世界地図。昔のカートリッジのゲームのよう。"
+
+#. data/styles.json: stained_glass_map.about (a look sold at a style shop)
+msgid "The world map in bright glass and dark lead."
+msgstr "明るいガラスと暗い鉛の線でできた世界地図。"
+
+#. data/styles.json: lcd_map.about (a look sold at a style shop)
+msgid "The world map in Pocket LCD's four greens."
+msgstr "ポケット液晶の4つの緑で描いた世界地図。"
+
+#. data/styles.json: watercolour_map.about (a look sold at a style shop)
+msgid "The world map in soft washes of paint."
+msgstr "やわらかな水彩でにじませた世界地図。"
 
 #. data/styles.json: night_map.about (a look sold at a style shop)
 msgid "The world map in the blue of a night sky."
@@ -7138,6 +7182,10 @@ msgstr "夜空の青に染まった世界地図。"
 #. data/styles.json: parchment_map.about (a look sold at a style shop)
 msgid "The world map on old, warm parchment."
 msgstr "古くあたたかな羊皮紙の世界地図。"
+
+#. data/styles.json: treasure_map.about (a look sold at a style shop)
+msgid "The world map on scorched parchment, burnt at its edges."
+msgstr "焦げた羊皮紙の世界地図。ふちは焼けている。"
 
 #. data/fish.json: hash_fihi.description
 msgid "The worst thing in Lukewarm Lake, at night. Its shocks come faster, and it never tires."
@@ -7386,6 +7434,10 @@ msgstr "反対方向へ行く旅人が、シノイとうわさ話を交わす。
 msgid "Travelling merchants"
 msgstr "旅の商人たち"
 
+#. data/styles.json: treasure_map.name (a look sold at a style shop)
+msgid "Treasure map"
+msgstr "宝の地図"
+
 #, c-format
 msgid "Treasure! %s"
 msgstr "お宝！%s"
@@ -7617,6 +7669,10 @@ msgstr "あ’っ’た’け’え’…わ’る’く’ね’え’"
 #, c-format
 msgid "Water: %s"
 msgstr "水場：%s"
+
+#. data/styles.json: watercolour_map.name (a look sold at a style shop)
+msgid "Watercolour map"
+msgstr "水彩の地図"
 
 #. data/places.json: Waterfall.name
 msgid "Waterfall"

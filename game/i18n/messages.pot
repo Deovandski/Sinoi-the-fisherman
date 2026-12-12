@@ -1649,6 +1649,10 @@ msgstr ""
 msgid "Communicable"
 msgstr ""
 
+#. data/styles.json: contour_map.name (a look sold at a style shop)
+msgid "Contour map"
+msgstr ""
+
 #: scripts/play_map.gd
 msgid "Contract fulfilled"
 msgstr ""
@@ -4063,6 +4067,10 @@ msgstr ""
 msgid "In!"
 msgstr ""
 
+#. data/styles.json: ink_map.name (a look sold at a style shop)
+msgid "Ink sketch map"
+msgstr ""
+
 #: scripts/journey_screen.gd
 #: scripts/play_map.gd
 #: scripts/ui/explainers.gd
@@ -5508,6 +5516,10 @@ msgstr ""
 msgid "Old Hand"
 msgstr ""
 
+#. data/styles.json: lcd_map.name (a look sold at a style shop)
+msgid "Old LCD map"
+msgstr ""
+
 #. data/achievements.json: old_salt.name
 msgid "Old Salt"
 msgstr ""
@@ -5938,6 +5950,10 @@ msgstr ""
 #: scripts/journey_screen.gd
 #, c-format
 msgid "Pitch the %s (free)"
+msgstr ""
+
+#. data/styles.json: pixel_map.name (a look sold at a style shop)
+msgid "Pixel map"
 msgstr ""
 
 #. data/fish.json: sanbi.description
@@ -7531,6 +7547,10 @@ msgstr ""
 msgid "Stable"
 msgstr ""
 
+#. data/styles.json: stained_glass_map.name (a look sold at a style shop)
+msgid "Stained glass map"
+msgstr ""
+
 #. data/road_events.json: giant_sanbi: a choice (a button)
 msgid "Stare back"
 msgstr ""
@@ -8377,12 +8397,36 @@ msgstr ""
 msgid "The whole cast bows to you. You did a much better job than Sinoi did in the #HusbandOutWorld series."
 msgstr ""
 
+#. data/styles.json: contour_map.about (a look sold at a style shop)
+msgid "The world map as a surveyor's height rings."
+msgstr ""
+
 #. data/styles.json: plain_map.about (a look sold at a style shop)
 msgid "The world map as it was drawn."
 msgstr ""
 
+#. data/styles.json: ink_map.about (a look sold at a style shop)
+msgid "The world map drawn in pen on cream paper, hatched where it's dark."
+msgstr ""
+
 #. data/styles.json: blueprint_map.about (a look sold at a style shop)
 msgid "The world map drawn in white on blue."
+msgstr ""
+
+#. data/styles.json: pixel_map.about (a look sold at a style shop)
+msgid "The world map in big, chunky pixels, like an old cartridge game."
+msgstr ""
+
+#. data/styles.json: stained_glass_map.about (a look sold at a style shop)
+msgid "The world map in bright glass and dark lead."
+msgstr ""
+
+#. data/styles.json: lcd_map.about (a look sold at a style shop)
+msgid "The world map in Pocket LCD's four greens."
+msgstr ""
+
+#. data/styles.json: watercolour_map.about (a look sold at a style shop)
+msgid "The world map in soft washes of paint."
 msgstr ""
 
 #. data/styles.json: night_map.about (a look sold at a style shop)
@@ -8391,6 +8435,10 @@ msgstr ""
 
 #. data/styles.json: parchment_map.about (a look sold at a style shop)
 msgid "The world map on old, warm parchment."
+msgstr ""
+
+#. data/styles.json: treasure_map.about (a look sold at a style shop)
+msgid "The world map on scorched parchment, burnt at its edges."
 msgstr ""
 
 #. data/fish.json: hash_fihi.description
@@ -8694,6 +8742,10 @@ msgstr ""
 msgid "Travelling merchants"
 msgstr ""
 
+#. data/styles.json: treasure_map.name (a look sold at a style shop)
+msgid "Treasure map"
+msgstr ""
+
 #: scripts/trip_screen.gd
 #, c-format
 msgid "Treasure! %s"
@@ -8952,6 +9004,10 @@ msgstr ""
 #: scripts/world_map.gd
 #, c-format
 msgid "Water: %s"
+msgstr ""
+
+#. data/styles.json: watercolour_map.name (a look sold at a style shop)
+msgid "Watercolour map"
 msgstr ""
 
 #. data/places.json: Waterfall.name
