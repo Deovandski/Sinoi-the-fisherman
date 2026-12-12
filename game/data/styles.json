@@ -27,7 +27,7 @@
     {"id": "red", "kind": "minigames", "name": "Tolerideme Red", "about": "Red light on black, Tolerideme's red.", "price": 120, "sold_at": ["Tolerideme", "Wingarest"], "look": {"screen": "glow", "backdrop": "0b0000", "ink": "ff2a3a", "signals": ["ffb0a0", "ff9a7a", "ffffff", "ff7088", "ffd0d0"], "grid": 0.18, "scanlines": 0.0}},
     {"id": "cork", "kind": "bobber", "name": "Cork float", "about": "Red over white, the float every fisher starts with.", "art": "fx/bobber", "price": 0, "default": true, "sold_at": []},
     {"id": "glass_float", "kind": "bobber", "name": "Glass float", "about": "A blue glass ball, the kind nets float on.", "art": "fx/bobber_glass", "price": 40, "sold_at": ["Forway"]},
-    {"id": "duck_float", "kind": "bobber", "name": "Carved duck", "about": "A little wooden duck bobbing on the water.", "art": "fx/bobber_duck", "price": 45, "sold_at": ["Sanbi"]},
+    {"id": "duck_float", "kind": "bobber", "name": "Carved Soreno", "about": "A little wooden Soreno, ears up, bobbing on the water.", "art": "fx/bobber_soreno", "price": 45, "sold_at": ["Sanbi"]},
     {"id": "lantern_float", "kind": "bobber", "name": "Lantern float", "about": "A float with a lit window that glows at night.", "art": "fx/bobber_lantern", "glow": true, "price": 70, "sold_at": ["Endlessfog"]},
     {"id": "plain_line", "kind": "line", "name": "Plain line", "about": "Grey line, nothing fancy.", "color": "c0cbdc", "price": 0, "default": true, "sold_at": []},
     {"id": "red_silk", "kind": "line", "name": "Red silk line", "about": "A red line, easy to follow against the water.", "color": "e43b44", "price": 30, "sold_at": ["Tolerideme"]},

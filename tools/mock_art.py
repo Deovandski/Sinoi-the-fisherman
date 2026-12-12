@@ -1207,13 +1207,15 @@ def build_forway_guard():
 # --- Bobber and splash ----------------------------------------------------------------------
 
 # The bobber skins sold at the tailors (issue #632): the cork (red over
-# white) is the default; glass (cyan over blue), a carved duck (yellow, an
-# orange beak) and a lantern float (gold cap, dark body, a lit window). Same
+# white) is the default; glass (cyan over blue), a carved Soreno (#644: the
+# World Lore's little mouse-like Soreno, orange-brown over a white belly, with
+# round pink ears and a dark snout) and a lantern float (gold cap, dark body,
+# a lit window). Same
 # 8 x 8 frames and tags as the cork, so any of them drops in.
 BOBBERS = {
     "bobber": ("red", "white", None),
     "bobber_glass": ("cyan", "blue", None),
-    "bobber_duck": ("yellow", "yellow", "duck"),
+    "bobber_soreno": ("orange_dk", "white", "soreno"),
     "bobber_lantern": ("gold", "navy_dk", "lantern"),
 }
 
@@ -1228,9 +1230,11 @@ def build_bobber():
                 for x in range(8):
                     if img.getpixel((x, y))[3]:
                         put(img, x, y, top)
-            if extra == "duck":
-                put(img, 6, cy - 1, "orange")                # the beak
-                put(img, 2, cy - 1, "ink")                   # its eye
+            if extra == "soreno":
+                put(img, 2, cy - 3, "pink_lt")               # its round ears
+                put(img, 5, cy - 3, "pink_lt")
+                put(img, 6, cy, "ink")                       # the snout
+                put(img, 4, cy - 1, "ink")                   # its eye
             elif extra == "lantern":
                 put(img, 3, cy + 1, "yellow")                # the lit window
                 put(img, 4, cy + 1, "yellow")
