@@ -35,6 +35,10 @@
   "en": "A heavy bottom-feeder. Reel it up, then keep up as it wanders.",
   "t": "Một loài cá đáy nặng nề. Kéo nó lên, rồi bám theo khi nó lang thang."
  },
+ "06721a0a2c05": {
+  "en": "Get across without being caught, with the arrows under the box: up steps forward a row, left and right sidestep, down steps back. Don't wait too long: the danger closes in.",
+  "t": "Băng qua mà không bị bắt, bằng các mũi tên dưới khung: lên để tiến một hàng, trái hoặc phải để né sang bên, xuống để lùi lại. Đừng chờ quá lâu: nguy hiểm đang đến gần."
+ },
  "076d86a5f35b": {
   "en": "Tastyleaf",
   "t": "Tastyleaf"
@@ -70,6 +74,10 @@
  "0dfd5016b28a": {
   "en": "Fogwater",
   "t": "Fogwater"
+ },
+ "0e8a53cca8f7": {
+  "en": "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log. Grab the bubbles.",
+  "t": "Con cá lao xuống hạ lưu. Vuốt trái hoặc phải để đổi làn tránh đá, vuốt lên để nhấc dây qua khúc gỗ. Nhặt bong bóng."
  },
  "0e9caf1049d4": {
   "en": "Freeish Bay",
@@ -323,10 +331,6 @@
   "en": "The pearl sways over the ring below. Tap to set it when it's over the ring's middle.",
   "t": "Ngọc trai đung đưa trên chiếc nhẫn bên dưới. Chạm để gắn khi nó ở ngay trên giữa nhẫn."
  },
- "38d786490701": {
-  "en": "Get the fish across the currents. Tap to hop forward a row, swipe left or right to sidestep, swipe down to hop back. Don't wait too long: the current pulls.",
-  "t": "Đưa cá băng qua các dòng chảy. Chạm để nhảy lên một hàng, vuốt trái phải để né sang bên, vuốt xuống để nhảy lùi. Đừng chờ lâu: dòng nước kéo."
- },
  "398919a9f0e6": {
   "en": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
   "t": "Bị chất độc Hifuna làm biến dạng: to hơn, hung dữ hơn, và mọi phần trận đấu đều khó hơn."
@@ -418,10 +422,6 @@
  "488cd1be9a73": {
   "en": "One smells blood and the whole school knows it. In the Cruro swamps, you don't dangle your feet.",
   "t": "Một con ngửi thấy máu là cả bầy đều biết. Ở đầm lầy Cruro, đừng thả chân xuống nước."
- },
- "49711ecfe6a6": {
-  "en": "Get across without being caught. Tap to step forward a row, swipe left or right to sidestep, swipe down to step back. Don't wait too long: the danger closes in.",
-  "t": "Đi qua mà không bị bắt. Chạm để bước lên một hàng, vuốt trái hoặc phải để né sang bên, vuốt xuống để lùi lại. Đừng chờ quá lâu: nguy hiểm đang tới gần."
  },
  "4c3b96bfe126": {
   "en": "A greedy dock mullet. Keep up with it, then shake loose whatever it swallowed.",
@@ -867,6 +867,10 @@
   "en": "Swipe through the leaping fish to scoop them up; three in one swipe is a combo. Lift your finger before it touches a spiny one.",
   "t": "Vuốt qua những con cá đang nhảy để vớt chúng; ba con một lần vuốt là combo. Nhấc ngón tay lên trước khi chạm con có gai."
  },
+ "a321672991b2": {
+  "en": "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log. Grab the bubbles for a boost.",
+  "t": "Sinoi lao qua. Vuốt trái hoặc phải để đổi làn tránh những thứ cản đường, vuốt lên để nhảy qua khúc gỗ. Nhặt bong bóng để tăng tốc."
+ },
  "a3c7a2f0372b": {
   "en": "A lazy pond fish. It drifts about and gives up quickly.",
   "t": "Một loài cá ao lười biếng. Nó trôi lờ đờ và bỏ cuộc rất nhanh."
@@ -1119,10 +1123,6 @@
   "en": "Cast Length",
   "t": "Độ xa cú quăng"
  },
- "d4c2e43abc53": {
-  "en": "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log, down to drop it under a branch. Grab the bubbles.",
-  "t": "Cá lao xuống hạ lưu. Vuốt trái phải để đổi làn tránh đá, vuốt lên để nhấc dây qua khúc gỗ, vuốt xuống để luồn dưới cành cây. Nhặt bong bóng."
- },
  "d55aaff97f0e": {
   "en": "Keep your finger on the moving ring. Rest your finger under the box: the touch counts at the cursor just above it.",
   "t": "Giữ ngón tay trên vòng đang di chuyển. Đặt ngón tay dưới ô: chạm được tính ở con trỏ ngay phía trên."
@@ -1154,10 +1154,6 @@
  "d8280520824b": {
   "en": "Cruro Swamps and the banks of Lukewarm Lake",
   "t": "Cruro Swamps và bờ Lukewarm Lake"
- },
- "d9f733e42a07": {
-  "en": "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log, down to duck under a branch. Grab the bubbles for a boost.",
-  "t": "Sinoi lao qua. Vuốt trái hoặc phải để đổi làn, lên để nhảy qua khúc gỗ, xuống để cúi dưới cành cây. Lấy bong bóng để tăng tốc."
  },
  "d9ffcb5b59a8": {
   "en": "Samiena",
@@ -1370,6 +1366,10 @@
  "f7b7c0caf1c3": {
   "en": "Line Guard",
   "t": "Canh dây"
+ },
+ "f90be69272e5": {
+  "en": "Get the fish across the currents with the arrows under the box: up hops forward a row, left and right sidestep, down hops back. Don't wait too long: the current pulls.",
+  "t": "Đưa cá băng qua các dòng nước bằng các mũi tên dưới khung: lên để nhảy tới một hàng, trái hoặc phải để né sang bên, xuống để nhảy lùi. Đừng chờ quá lâu: dòng nước đang kéo."
  },
  "fc3f7024f773": {
   "en": "Cruro",

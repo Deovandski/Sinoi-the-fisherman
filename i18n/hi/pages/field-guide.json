@@ -35,6 +35,10 @@
   "en": "A heavy bottom-feeder. Reel it up, then keep up as it wanders.",
   "t": "भारी तलछट की मछली। उसे ऊपर खींचें, फिर उसके भटकने के साथ बने रहें।"
  },
+ "06721a0a2c05": {
+  "en": "Get across without being caught, with the arrows under the box: up steps forward a row, left and right sidestep, down steps back. Don't wait too long: the danger closes in.",
+  "t": "बॉक्स के नीचे के तीरों से, पकड़े बिना पार करें: ऊपर से एक पंक्ति आगे, बाएँ या दाएँ से बगल हटें, नीचे से पीछे हटें। ज़्यादा देर न रुकें: ख़तरा पास आ रहा है।"
+ },
  "076d86a5f35b": {
   "en": "Tastyleaf",
   "t": "टेस्टीलीफ़"
@@ -70,6 +74,10 @@
  "0dfd5016b28a": {
   "en": "Fogwater",
   "t": "फ़ॉगवॉटर"
+ },
+ "0e8a53cca8f7": {
+  "en": "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log. Grab the bubbles.",
+  "t": "मछली नदी में नीचे की ओर भागती है। चट्टानों से बचने के लिए लेन बदलने को बाएँ या दाएँ स्वाइप करें, डोरी को लट्ठे के ऊपर उठाने के लिए ऊपर। बुलबुले पकड़ें।"
  },
  "0e9caf1049d4": {
   "en": "Freeish Bay",
@@ -323,10 +331,6 @@
   "en": "The pearl sways over the ring below. Tap to set it when it's over the ring's middle.",
   "t": "मोती नीचे की अंगूठी के ऊपर झूलता है। जब वह अंगूठी के बीच के ऊपर हो तब जड़ने के लिए टैप करो।"
  },
- "38d786490701": {
-  "en": "Get the fish across the currents. Tap to hop forward a row, swipe left or right to sidestep, swipe down to hop back. Don't wait too long: the current pulls.",
-  "t": "मछली को धाराओं के पार ले जाएँ। एक पंक्ति आगे कूदने के लिए टैप करें, बगल हटने के लिए बाएँ या दाएँ स्वाइप करें, वापस कूदने के लिए नीचे स्वाइप करें। ज़्यादा इंतज़ार न करें: धारा खींचती है।"
- },
  "398919a9f0e6": {
   "en": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
   "t": "हिफ़ूना के ज़हर से बिगड़ी: बड़ी, ज़्यादा ख़ूँख़ार, और लड़ाई का हर हिस्सा कठिन।"
@@ -418,10 +422,6 @@
  "488cd1be9a73": {
   "en": "One smells blood and the whole school knows it. In the Cruro swamps, you don't dangle your feet.",
   "t": "एक को ख़ून की गंध आए तो पूरे झुंड को पता चल जाता है। क्रूरो स्वैम्प्स में पैर पानी में मत लटकाओ।"
- },
- "49711ecfe6a6": {
-  "en": "Get across without being caught. Tap to step forward a row, swipe left or right to sidestep, swipe down to step back. Don't wait too long: the danger closes in.",
-  "t": "पकड़े बिना पार करें। एक पंक्ति आगे जाने के लिए टैप करें, बगल हटने के लिए बाएँ या दाएँ स्वाइप करें, पीछे हटने के लिए नीचे स्वाइप करें। ज़्यादा देर न रुकें: ख़तरा पास आ रहा है।"
  },
  "4c3b96bfe126": {
   "en": "A greedy dock mullet. Keep up with it, then shake loose whatever it swallowed.",
@@ -867,6 +867,10 @@
   "en": "Swipe through the leaping fish to scoop them up; three in one swipe is a combo. Lift your finger before it touches a spiny one.",
   "t": "उछलती मछलियों के आर-पार स्वाइप करके उन्हें बटोरें; एक स्वाइप में तीन कॉम्बो है। काँटेदार मछली छूने से पहले उंगली उठा लें।"
  },
+ "a321672991b2": {
+  "en": "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log. Grab the bubbles for a boost.",
+  "t": "सिनोई तेज़ी से निकलता है। रास्ते की चीज़ों से बचने के लिए लेन बदलने को बाएँ या दाएँ स्वाइप करें, लट्ठा कूदने के लिए ऊपर। तेज़ी के लिए बुलबुले पकड़ें।"
+ },
  "a3c7a2f0372b": {
   "en": "A lazy pond fish. It drifts about and gives up quickly.",
   "t": "आलसी तालाब की मछली। इधर-उधर बहती है और जल्दी हार मान लेती है।"
@@ -1119,10 +1123,6 @@
   "en": "Cast Length",
   "t": "फेंकने की दूरी"
  },
- "d4c2e43abc53": {
-  "en": "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log, down to drop it under a branch. Grab the bubbles.",
-  "t": "मछली नदी में नीचे की ओर भागती है। चट्टानों से बचकर लेन बदलने के लिए बाएँ या दाएँ स्वाइप करें, लट्ठे के ऊपर डोरी उठाने के लिए ऊपर, डाली के नीचे से निकालने के लिए नीचे। बुलबुले पकड़ें।"
- },
  "d55aaff97f0e": {
   "en": "Keep your finger on the moving ring. Rest your finger under the box: the touch counts at the cursor just above it.",
   "t": "चलते छल्ले पर उंगली टिकाए रखें। उंगली बॉक्स के नीचे रखें: छुअन ठीक ऊपर वाले कर्सर पर गिनी जाती है।"
@@ -1154,10 +1154,6 @@
  "d8280520824b": {
   "en": "Cruro Swamps and the banks of Lukewarm Lake",
   "t": "क्रूरो स्वैम्प्स और ल्यूकवॉर्म झील के किनारे"
- },
- "d9f733e42a07": {
-  "en": "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log, down to duck under a branch. Grab the bubbles for a boost.",
-  "t": "सिनोई तेज़ी से निकलता है। लेन बदलने के लिए बाएँ या दाएँ स्वाइप करें, लट्ठा कूदने के लिए ऊपर, डाल के नीचे झुकने के लिए नीचे। तेज़ी के लिए बुलबुले पकड़ें।"
  },
  "d9ffcb5b59a8": {
   "en": "Samiena",
@@ -1370,6 +1366,10 @@
  "f7b7c0caf1c3": {
   "en": "Line Guard",
   "t": "डोरी की रखवाली"
+ },
+ "f90be69272e5": {
+  "en": "Get the fish across the currents with the arrows under the box: up hops forward a row, left and right sidestep, down hops back. Don't wait too long: the current pulls.",
+  "t": "बॉक्स के नीचे के तीरों से मछली को धाराओं के पार ले जाएँ: ऊपर से एक पंक्ति आगे कूदें, बाएँ या दाएँ से बगल हटें, नीचे से पीछे कूदें। ज़्यादा देर न रुकें: धारा खींच रही है।"
  },
  "fc3f7024f773": {
   "en": "Cruro",

@@ -35,6 +35,10 @@
   "en": "A heavy bottom-feeder. Reel it up, then keep up as it wanders.",
   "t": "묵직한 바닥 물고기. 끌어올린 다음, 어슬렁거리는 걸 따라가요."
  },
+ "06721a0a2c05": {
+  "en": "Get across without being caught, with the arrows under the box: up steps forward a row, left and right sidestep, down steps back. Don't wait too long: the danger closes in.",
+  "t": "상자 아래 화살표로 들키지 않고 건너요: 위는 한 줄 앞으로, 왼쪽이나 오른쪽은 옆으로 비키기, 아래는 한 걸음 물러나기. 너무 오래 기다리지 마요: 위험이 다가와요."
+ },
  "076d86a5f35b": {
   "en": "Tastyleaf",
   "t": "테이스티리프"
@@ -70,6 +74,10 @@
  "0dfd5016b28a": {
   "en": "Fogwater",
   "t": "포그워터"
+ },
+ "0e8a53cca8f7": {
+  "en": "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log. Grab the bubbles.",
+  "t": "물고기가 강을 따라 쏜살같이 내려가요. 왼쪽이나 오른쪽으로 밀어 길을 바꿔 바위를 피하고, 위로 밀어 줄을 통나무 위로 들어요. 거품을 잡아요."
  },
  "0e9caf1049d4": {
   "en": "Freeish Bay",
@@ -323,10 +331,6 @@
   "en": "The pearl sways over the ring below. Tap to set it when it's over the ring's middle.",
   "t": "진주가 아래 반지 위에서 흔들려요. 반지 한가운데 위에 오면 탭해서 박아요."
  },
- "38d786490701": {
-  "en": "Get the fish across the currents. Tap to hop forward a row, swipe left or right to sidestep, swipe down to hop back. Don't wait too long: the current pulls.",
-  "t": "물고기를 물살 건너편으로 데려가요. 탭하면 한 줄 앞으로, 좌우로 밀면 옆으로, 아래로 밀면 뒤로 뛰어요. 너무 오래 기다리지 마세요: 물살이 당겨요."
- },
  "398919a9f0e6": {
   "en": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
   "t": "히푸나의 독에 뒤틀렸어요. 더 크고 더 사나우며, 싸움의 모든 단계가 더 어려워요."
@@ -418,10 +422,6 @@
  "488cd1be9a73": {
   "en": "One smells blood and the whole school knows it. In the Cruro swamps, you don't dangle your feet.",
   "t": "한 마리가 피 냄새를 맡으면 떼 전체가 알아요. 크루로 늪에서는 발을 늘어뜨리지 마세요."
- },
- "49711ecfe6a6": {
-  "en": "Get across without being caught. Tap to step forward a row, swipe left or right to sidestep, swipe down to step back. Don't wait too long: the danger closes in.",
-  "t": "들키지 않고 건너요. 톡 눌러 한 줄 앞으로, 왼쪽이나 오른쪽으로 밀어 옆으로 비키고, 아래로 밀어 한 걸음 물러나요. 너무 오래 기다리지 마요: 위험이 다가와요."
  },
  "4c3b96bfe126": {
   "en": "A greedy dock mullet. Keep up with it, then shake loose whatever it swallowed.",
@@ -867,6 +867,10 @@
   "en": "Swipe through the leaping fish to scoop them up; three in one swipe is a combo. Lift your finger before it touches a spiny one.",
   "t": "뛰어오르는 물고기를 훑어 건져요. 한 번에 세 마리면 콤보. 가시 있는 물고기에 닿기 전에 손가락을 떼세요."
  },
+ "a321672991b2": {
+  "en": "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log. Grab the bubbles for a boost.",
+  "t": "시노이가 달려 나가요. 왼쪽이나 오른쪽으로 밀어 길을 바꿔 가로막는 것을 피하고, 위로 밀어 통나무를 넘어요. 거품을 잡으면 빨라져요."
+ },
  "a3c7a2f0372b": {
   "en": "A lazy pond fish. It drifts about and gives up quickly.",
   "t": "느긋한 연못 물고기. 이리저리 떠다니다 금방 포기해요."
@@ -1119,10 +1123,6 @@
   "en": "Cast Length",
   "t": "캐스팅 거리"
  },
- "d4c2e43abc53": {
-  "en": "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log, down to drop it under a branch. Grab the bubbles.",
-  "t": "물고기가 하류로 내달려요. 좌우로 밀어 바위를 피해 차선을 바꾸고, 위로 밀어 통나무 위로 줄을 올리고, 아래로 밀어 나뭇가지 밑으로 내려요. 거품을 잡으세요."
- },
  "d55aaff97f0e": {
   "en": "Keep your finger on the moving ring. Rest your finger under the box: the touch counts at the cursor just above it.",
   "t": "움직이는 고리 위에 손가락을 계속 올려 두세요. 손가락은 박스 아래에 두어도 돼요: 터치는 바로 위 커서에서 판정돼요."
@@ -1154,10 +1154,6 @@
  "d8280520824b": {
   "en": "Cruro Swamps and the banks of Lukewarm Lake",
   "t": "크루로 늪과 루크웜 호수 기슭"
- },
- "d9f733e42a07": {
-  "en": "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log, down to duck under a branch. Grab the bubbles for a boost.",
-  "t": "시노이가 달려 나가요. 왼쪽이나 오른쪽으로 밀어 길을 바꾸고, 위로 밀어 통나무를 넘고, 아래로 밀어 나뭇가지 밑으로 숙여요. 거품을 잡으면 빨라져요."
  },
  "d9ffcb5b59a8": {
   "en": "Samiena",
@@ -1370,6 +1366,10 @@
  "f7b7c0caf1c3": {
   "en": "Line Guard",
   "t": "라인 가드"
+ },
+ "f90be69272e5": {
+  "en": "Get the fish across the currents with the arrows under the box: up hops forward a row, left and right sidestep, down hops back. Don't wait too long: the current pulls.",
+  "t": "상자 아래 화살표로 물고기가 물살을 건너게 해요: 위는 한 줄 앞으로, 왼쪽이나 오른쪽은 옆으로 비키기, 아래는 뒤로 한 줄. 너무 오래 기다리지 마요: 물살이 끌어당겨요."
  },
  "fc3f7024f773": {
   "en": "Cruro",
