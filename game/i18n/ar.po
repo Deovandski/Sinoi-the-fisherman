@@ -1348,6 +1348,9 @@ msgstr "يمكن مراسلته"
 msgid "Contract fulfilled"
 msgstr "تم الوفاء بالعقد"
 
+msgid "Controller test"
+msgstr "اختبار وحدة التحكم"
+
 #, c-format
 msgid "Controller: %s"
 msgstr "وحدة التحكم: %s"
@@ -4213,6 +4216,9 @@ msgstr "بيت ضيافة نو بادج"
 msgid "No controller connected."
 msgstr "لا توجد وحدة تحكم متصلة."
 
+msgid "No controller connected. Plug one in, then press a button."
+msgstr "لا توجد وحدة تحكم متصلة. صِل واحدة ثم اضغط زرًا."
+
 msgid "No demo for this mode yet"
 msgstr "لا عرض لهذا النمط بعد"
 
@@ -4831,6 +4837,9 @@ msgstr "اضغط مجددًا للإسقاط"
 
 msgid "Press an inn to see it on the map."
 msgstr "اضغط على نُزُل لتراه على الخريطة."
+
+msgid "Press anything: it lights up below. B is tested here too, so hold it to leave."
+msgstr "اضغط أي شيء: سيضيء في الأسفل. الزر B يُختبر هنا أيضًا، لذا اضغط عليه مطولًا للخروج."
 
 msgid "Press Run to start."
 msgstr "اضغط تشغيل للبدء."
@@ -6494,6 +6503,9 @@ msgstr "العربة المشتركة للمملكة: الأجرة العادي�
 msgid "The last pearl is paid. His badge is clear and the embassies serve him again, but Forway won't lend to him again."
 msgstr "سُدّد آخر بيرل. شارته نظيفة والسفارات تخدمه من جديد، لكن فورواي لن تقرضه مرة أخرى."
 
+msgid "The last presses"
+msgstr "آخر الضغطات"
+
 #. data/fight_modes.json: line_guard.hint
 msgid "The line rises on its own. Drag the net to push driftwood and ice away from the bobber. They come fast and slow, from every angle, and the dark heavy ones take a harder shove."
 msgstr "يرتفع الخيط وحده. اسحب الشبكة لتبعد الأخشاب الطافية والجليد عن العوّامة. تأتي سريعة وبطيئة، ومن كل الزوايا، والثقيلة الداكنة تحتاج دفعة أقوى."
@@ -7173,6 +7185,9 @@ msgstr "ماذا يحدث بعد ذلك"
 
 msgid "What Sinoi sleeps in on the road. Move one down to buy it; a better camp means more energy in the morning. Move one of yours up to sell it back for half."
 msgstr "ما ينام فيه سينوي على الطريق. اسحب واحدًا إلى الأسفل لتشتريه؛ المخيّم الأفضل يعني طاقة أكثر في الصباح. اسحب واحدًا من مخيّماتك إلى الأعلى لتبيعه بنصف السعر."
+
+msgid "What the game hears"
+msgstr "ما تسمعه اللعبة"
 
 msgid "What they took covered it. His badge is clear, but Forway won't lend to him again."
 msgstr "ما أخذوه غطّى الدين. شارته نظيفة، لكن فورواي لن تقرضه مرة أخرى."

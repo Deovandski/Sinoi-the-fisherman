@@ -850,6 +850,7 @@ msgstr ""
 
 #: scripts/assets_screen.gd
 #: scripts/bot_test.gd
+#: scripts/controller_test.gd
 #: scripts/debug_menu.gd
 #: scripts/inns_test.gd
 #: scripts/journal_screen.gd
@@ -1520,6 +1521,11 @@ msgstr ""
 
 #: scripts/play_map.gd
 msgid "Contract fulfilled"
+msgstr ""
+
+#: scripts/controller_test.gd
+#: scripts/debug_menu.gd
+msgid "Controller test"
 msgstr ""
 
 #: scripts/ui/controls_panel.gd
@@ -4714,6 +4720,10 @@ msgstr ""
 msgid "No controller connected."
 msgstr ""
 
+#: scripts/controller_test.gd
+msgid "No controller connected. Plug one in, then press a button."
+msgstr ""
+
 #: scripts/touch_test.gd
 msgid "No demo for this mode yet"
 msgstr ""
@@ -5447,6 +5457,10 @@ msgstr ""
 
 #: scripts/inns_test.gd
 msgid "Press an inn to see it on the map."
+msgstr ""
+
+#: scripts/controller_test.gd
+msgid "Press anything: it lights up below. B is tested here too, so hold it to leave."
 msgstr ""
 
 #: scripts/bot_test.gd
@@ -7371,6 +7385,10 @@ msgstr ""
 msgid "The last pearl is paid. His badge is clear and the embassies serve him again, but Forway won't lend to him again."
 msgstr ""
 
+#: scripts/controller_test.gd
+msgid "The last presses"
+msgstr ""
+
 #. data/fight_modes.json: line_guard.hint
 msgid "The line rises on its own. Drag the net to push driftwood and ice away from the bobber. They come fast and slow, from every angle, and the dark heavy ones take a harder shove."
 msgstr ""
@@ -8155,6 +8173,10 @@ msgstr ""
 
 #: scripts/ui/explainers.gd
 msgid "What Sinoi sleeps in on the road. Move one down to buy it; a better camp means more energy in the morning. Move one of yours up to sell it back for half."
+msgstr ""
+
+#: scripts/controller_test.gd
+msgid "What the game hears"
 msgstr ""
 
 #: scripts/play_map.gd

@@ -80,13 +80,7 @@ var button_style := "auto"
 var hold_to_play := false
 var _capture := Callable()   # waiting for the next button or key (Settings › Controls)
 var _capture_device := ""
-## Seconds the pointer takes to cross the screen with the stick all the way.
-const POINTER_TIME := 1.2
-var pointer_at := Vector2(-1.0, -1.0)   # the pointer, in the root canvas; (-1, -1) while hidden
-var _pointer_down := false
 var _synthetic := false                  # true while it sends its own mouse events
-var _layer: CanvasLayer
-var _pointer: Control
 ## Pretend input, for the tests (no controller is connected there):
 ## {"stick1": Vector2, "stick2": Vector2, "down1": bool, "down2": bool}.
 var fake := {}
@@ -97,14 +91,6 @@ func _ready() -> void:
 	load_controls()
 	get_tree().node_added.connect(_on_node_added)
 	Input.joy_connection_changed.connect(func(_device: int, _connected: bool) -> void: glyphs_changed.emit())
-	_layer = CanvasLayer.new()
-	_layer.layer = 128
-	add_child(_layer)
-	_pointer = Control.new()
-	_pointer.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_pointer.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_pointer.draw.connect(_draw_pointer)
-	_layer.add_child(_pointer)
 
 
 ## The screen's menus during a fight (issue #558): open while true and
@@ -170,42 +156,82 @@ func _input(event: InputEvent) -> void:
 			break
 
 
-## The pointer (outside a fight): the right stick moves it, finger 2's
-## button clicks and drags.
+## The right stick outside a fight (issue #560; Deovandski: "the controller
+## right stick is acting like a mouse … No. It should only serve for in game
+## fight box, or in the menus as the up/down scroll in list and to help pan in
+## the world map"): it scrolls the list the focus is in, else pans a map on
+## screen, else scrolls the screen's biggest list. No pointer.
 func _process(delta: float) -> void:
 	if not uses_buttons() or _fighting():
-		_hide_pointer()
 		return
 	var move := stick(2)
-	var visible_rect := get_viewport().get_visible_rect()
-	if move != Vector2.ZERO:
-		if pointer_at.x < 0.0:
-			pointer_at = visible_rect.get_center()
-		pointer_at += move * (visible_rect.size.x / POINTER_TIME) * delta
-		pointer_at = pointer_at.clamp(visible_rect.position, visible_rect.end - Vector2.ONE)
-		_send_motion()
-		_pointer.queue_redraw()
-	if pointer_at.x < 0.0:
+	if move == Vector2.ZERO:
 		return
-	var down := finger_down(2)
-	# A screen whose shoulders switch tabs (the world map, #532) clicks with
-	# finger 2's other inputs only (R2 by default, or the keys).
-	var scene := get_tree().current_scene
-	if scene != null and scene.get("uses_shoulders") == true and not fake.has("down2"):
-		down = _down_without_shoulders("finger_2")
-	if down != _pointer_down:
-		_pointer_down = down
-		_send_button(pointer_at, down)
-		_pointer.queue_redraw()
+	var step := move * SCROLL_SPEED * delta
+	var target := _scroll_target()
+	if target is ScrollContainer:
+		var sc := target as ScrollContainer
+		_scroll_left += step
+		var whole := Vector2(roundf(_scroll_left.x), roundf(_scroll_left.y))
+		_scroll_left -= whole
+		sc.scroll_vertical += int(whole.y)
+		if sc.horizontal_scroll_mode != ScrollContainer.SCROLL_MODE_DISABLED:
+			sc.scroll_horizontal += int(whole.x)
+	elif target != null and target.has_method("pan_by"):
+		target.pan_by(-step * MAP_SPEED)
 
 
-func _hide_pointer() -> void:
-	if _pointer_down:
-		_pointer_down = false
-		_send_button(pointer_at, false)
-	if pointer_at.x >= 0.0:
-		pointer_at = Vector2(-1.0, -1.0)
-		_pointer.queue_redraw()
+## Game pixels a second the right stick scrolls at full tilt, and how much
+## faster it pans a map.
+const SCROLL_SPEED := 220.0
+const MAP_SPEED := 1.4
+var _scroll_left := Vector2.ZERO   # the part of a pixel not scrolled yet
+
+
+## What the right stick moves: the scroll list holding the focus, else a map
+## (anything with pan_by()), else the tallest list that can scroll, in the
+## newest open panel or else the screen.
+func _scroll_target() -> Control:
+	var owner := _focus_owner()
+	var n: Node = owner
+	while n != null:
+		if n is ScrollContainer and _can_scroll(n as ScrollContainer):
+			return n as Control
+		n = n.get_parent()
+	var scope := _scope()
+	var map := _find(scope, func(c: Control) -> bool: return c.has_method("pan_by"))
+	if map != null:
+		return map
+	var best: Control = null
+	for c in _all_controls(scope):
+		if c is ScrollContainer and _can_scroll(c as ScrollContainer):
+			if best == null or c.size.y > best.size.y:
+				best = c
+	return best
+
+
+func _can_scroll(sc: ScrollContainer) -> bool:
+	if not sc.is_visible_in_tree() or sc.get_child_count() == 0:
+		return false
+	var inner := sc.get_child(0) as Control
+	return inner != null and (inner.size.y > sc.size.y + 1.0 or (sc.horizontal_scroll_mode != ScrollContainer.SCROLL_MODE_DISABLED and inner.size.x > sc.size.x + 1.0))
+
+
+func _find(node: Node, test: Callable) -> Control:
+	for c in _all_controls(node):
+		if test.call(c):
+			return c
+	return null
+
+
+func _all_controls(node: Node, into: Array[Control] = []) -> Array[Control]:
+	if node == null or (node is CanvasItem and not (node as CanvasItem).is_visible_in_tree()):
+		return into
+	if node is Control:
+		into.append(node as Control)
+	for child in node.get_children():
+		_all_controls(child, into)
+	return into
 
 
 ## A tap at `at` (root canvas): a left click down and up, as a mouse would.
@@ -224,14 +250,6 @@ func _send_button(at: Vector2, pressed: bool) -> void:
 	_send(e)
 
 
-func _send_motion() -> void:
-	var e := InputEventMouseMotion.new()
-	e.position = _to_window(pointer_at)
-	e.global_position = e.position
-	e.button_mask = MOUSE_BUTTON_MASK_LEFT if _pointer_down else 0
-	_send(e)
-
-
 func _send(e: InputEvent) -> void:
 	_synthetic = true
 	Input.parse_input_event(e)
@@ -242,15 +260,6 @@ func _send(e: InputEvent) -> void:
 ## Root canvas -> window pixels (what a real mouse event carries).
 func _to_window(at: Vector2) -> Vector2:
 	return get_tree().root.get_final_transform() * at
-
-
-func _draw_pointer() -> void:
-	if pointer_at.x < 0.0:
-		return
-	var p := pointer_at
-	var tip := PackedVector2Array([p, p + Vector2(0, 9), p + Vector2(2.5, 6.5), p + Vector2(5, 10), p + Vector2(6.5, 9.2), p + Vector2(4, 6), p + Vector2(7, 6)])
-	_pointer.draw_colored_polygon(tip, Color("feae34") if _pointer_down else Color("eef6fa"))
-	_pointer.draw_polyline(tip + PackedVector2Array([p]), Color("181425"), 1.0)
 
 
 func _set_kind(now: String) -> void:
@@ -318,22 +327,6 @@ func finger_down(n: int) -> bool:
 	if fake.has("down%d" % n):
 		return fake["down%d" % n]
 	return Input.is_action_pressed("finger_%d" % n)
-
-
-## True when one of `action`'s bindings is held, leaving L1 and R1 out.
-func _down_without_shoulders(action: String) -> bool:
-	for input in bindings[action].pad:
-		var kind := str(input[0])
-		var n := int(input[1])
-		for device in Input.get_connected_joypads():
-			if kind == "axis" and Input.get_joy_axis(device, n) > 0.5:
-				return true
-			if kind == "button" and n not in [JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER] and Input.is_joy_button_pressed(device, n):
-				return true
-	for key in bindings[action].key:
-		if Input.is_physical_key_pressed(int(key)):
-			return true
-	return false
 
 
 ## Sets what the player last used (the tests, and Debug).
@@ -461,6 +454,13 @@ static func input_name(input: Variant) -> String:
 
 ## Puts the bindings into Godot's InputMap: each action's controller buttons,
 ## triggers and keys are replaced by these (anything else stays).
+## A binding made with .new() names device 0, and an action then only answers
+## the first controller (issue #560; Deovandski: in the browser on Windows, the
+## controller "was detected … but the A was not working at all": it was
+## controller 1). -1 is every device, as Godot's own ui_ bindings are.
+const ALL_DEVICES := -1
+
+
 func _apply() -> void:
 	for action in ACTIONS:
 		if not InputMap.has_action(action):
@@ -471,15 +471,18 @@ func _apply() -> void:
 		for input in bindings[action].pad:
 			if str(input[0]) == "axis":
 				var m := InputEventJoypadMotion.new()
+				m.device = ALL_DEVICES
 				m.axis = int(input[1])
 				m.axis_value = 1.0
 				InputMap.action_add_event(action, m)
 			else:
 				var b := InputEventJoypadButton.new()
+				b.device = ALL_DEVICES
 				b.button_index = int(input[1])
 				InputMap.action_add_event(action, b)
 		for key in bindings[action].key:
 			var k := InputEventKey.new()
+			k.device = ALL_DEVICES
 			k.physical_keycode = int(key)
 			InputMap.action_add_event(action, k)
 

@@ -154,6 +154,12 @@ func _clamp() -> void:
 	queue_redraw()
 
 
+## Moves the map by `d` screen pixels (a controller's right stick, issue #560).
+func pan_by(d: Vector2) -> void:
+	offset += d
+	_clamp()
+
+
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed:
