@@ -73,15 +73,30 @@ func _draw() -> void:
 		draw_arc(c, 6.0, 0.0, TAU, 24, RING, 2.0)
 		draw_circle(c, 2.5, RING)
 	var font := ThemeDB.fallback_font
-	var heart := HudIcons.icon("heart")
-	for id in Merchants.places():
-		var p := (Travel.point(id) * drawn).round()
-		var h := Merchants.hearts(_save, id)
+	for b in badges():
+		var p := (Travel.point(str(b.place)) * drawn).round()
 		draw_circle(p, 2.5, INK)
 		draw_circle(p, 1.5, Color("eef6fa"))
-		var label := str(h)
-		var w := font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 7).x
+		# A badge is an icon, then one or more pieces of text, each its own colour.
+		var parts: Array = b.parts
+		var w := 0.0
+		for part in parts:
+			w += font.get_string_size(str(part[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, 7).x
 		var box := Rect2((p + Vector2(-(w + 11.0) / 2.0, 3.0)).round(), Vector2(w + 11.0, 10.0))
 		draw_rect(box, Color(0, 0, 0, 0.72))
-		draw_texture_rect(heart, Rect2(box.position + Vector2(1, 0.5), Vector2(9, 9)), false)
-		draw_string(font, box.position + Vector2(10, 8), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color("ff8fa3") if h > 0 else Color("8b9bb4"))
+		draw_texture_rect(b.icon, Rect2(box.position + Vector2(1, 0.5), Vector2(9, 9)), false)
+		var x := box.position.x + 10.0
+		for part in parts:
+			draw_string(font, Vector2(x, box.position.y + 8), str(part[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, 7, part[1])
+			x += font.get_string_size(str(part[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, 7).x
+
+
+## The badges, one per place: {place, icon, parts: [[text, colour], …]}. The
+## merchants' hearts here; FishPlacesMap gives the fish found and to find.
+func badges() -> Array:
+	var out := []
+	for id in Merchants.places():
+		var h := Merchants.hearts(_save, id)
+		out.append({"place": id, "icon": HudIcons.icon("heart"),
+			"parts": [[str(h), Color("ff8fa3") if h > 0 else Color("8b9bb4")]]})
+	return out
