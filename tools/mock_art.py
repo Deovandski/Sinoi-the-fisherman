@@ -1301,6 +1301,46 @@ def draw_fihi(n):
     return img
 
 
+# --- Buttons (issue #577) ------------------------------------------------------------------
+# Driftwood, Deovandski's pick of three mocks: a plank with a light top edge,
+# a few grain lines, a nail in each corner, a dark outline and a lip under it
+# (pressed sinks a pixel). 16 x 16 at 1x, 5 px corners: the game stretches the
+# middle (9-slice, UiTheme), so the illustrator's UI kit drops in by name.
+
+BUTTON_WOOD = {"normal": (138, 86, 58), "hover": (160, 104, 70), "pressed": (110, 66, 44), "disabled": (92, 70, 60)}
+
+
+def button_frame(state):
+    base = BUTTON_WOOD[state]
+    grain = tuple(max(0, v - 28) for v in base) + (255,)
+    light = tuple(min(255, v + 34) for v in base) + (255,)
+    img = new(16, 16)
+    down = 1 if state == "pressed" else 0
+
+    def plate(x0, y0, x1, y1, c):
+        for y in range(y0, y1 + 1):
+            for x in range(x0, x1 + 1):
+                if not ((x in (x0, x1)) and (y in (y0, y1))):   # rounded corners
+                    put(img, x, y, c)
+    if state != "pressed":
+        plate(0, 1, 15, 15, (40, 24, 20, 255))                  # the lip under it
+    plate(0, down, 15, 14 + down, "ink")
+    plate(1, 1 + down, 14, 13 + down, base + (255,))
+    for x in range(2, 14):
+        put(img, x, 1 + down, light)                             # the light top edge
+    for y, xs in ((5, range(3, 7)), (9, range(9, 13)), (11, range(4, 8))):
+        for x in xs:
+            put(img, x, y + down, grain)                         # grain
+    for x, y in ((2, 3), (13, 3), (2, 11), (13, 11)):
+        put(img, x, y + down, (58, 46, 46, 255))                 # nails
+    return img
+
+
+def build_buttons():
+    for state in BUTTON_WOOD:
+        save(button_frame(state), os.path.join(OUT, "ui", "button_%s.png" % state))
+
+
 def build_fish():
     out = {}
     for fid, spec in list(FISH.items()) + [("fihi", None)]:
@@ -3203,6 +3243,7 @@ def main():
     build_menu_scene()
     build_bobber()
     build_gear()
+    build_buttons()
     fish = build_fish()
     build_land_markers()
     build_grill()
