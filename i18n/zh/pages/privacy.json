@@ -1,8 +1,4 @@
 {
- "0df19719dc4a": {
-  "en": "<strong>Controls</strong> (Settings): if you change the controller's buttons, the keys or the button style, the game keeps your choice in a small file on your device, apart from your save. Nothing is sent; Reset to default deletes it.",
-  "t": "<strong>操作</strong>（设置）：如果你更改了手柄按键、键盘按键或按键样式，游戏会把你的选择保存在你设备上的一个小文件里，与存档分开。不会发送任何内容；“恢复默认”会删除它。"
- },
  "10bd24be98fd": {
   "en": "When you <strong>export</strong> a save, the game writes a JSON file to the place you choose (or your downloads, or your clipboard). When you <strong>import</strong> one, it reads only the file you pick.",
   "t": "当你<strong>导出</strong>存档时，游戏会把一个 JSON 文件写到你选择的位置（或你的下载文件夹，或剪贴板）。当你<strong>导入</strong>存档时，它只读取你选择的那个文件。"
@@ -30,6 +26,10 @@
  "36f800782dd2": {
   "en": "This website",
   "t": "本网站"
+ },
+ "437feecb8770": {
+  "en": "<strong>Controls</strong> (Settings): if you change the controller's buttons, the keys or the button style, or turn on Hold to play, the game keeps your choice in a small file on your device, apart from your save. Nothing is sent; Reset to default deletes it.",
+  "t": "<strong>操作</strong>（设置）：如果你更改了手柄按键、键盘按键或按键样式，或打开“按住来玩”，游戏会把你的选择保存在你设备上的一个小文件里，与存档分开。不会发送任何内容；“恢复默认”会删除它。"
  },
  "485466b1b576": {
   "en": "Last updated December 10, 2026. Copyright (c) 2026, Deovandski Skibinski Junior.",

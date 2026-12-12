@@ -72,6 +72,10 @@ var swap_sticks := false
 ## The button style the prompts are drawn in (issue #536): "auto" (from the
 ## controller) or one of ButtonGlyph.STYLES, chosen in Settings › Controls.
 var button_style := "auto"
+## Hold to play (issue #541): a finger held down plays the tiring part of
+## some games (HoldToPlay). Kept here, with the controls, so the save needs
+## no new version.
+var hold_to_play := false
 var _capture := Callable()   # waiting for the next button or key (Settings › Controls)
 var _capture_device := ""
 ## Seconds the pointer takes to cross the screen with the stick all the way.
@@ -328,6 +332,7 @@ func load_controls() -> void:
 	bindings = DEFAULTS.duplicate(true)
 	swap_sticks = false
 	button_style = "auto"
+	hold_to_play = false
 	if FileAccess.file_exists(CONTROLS_PATH):
 		var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(CONTROLS_PATH))
 		if typeof(data) == TYPE_DICTIONARY:
@@ -339,6 +344,7 @@ func load_controls() -> void:
 			swap_sticks = bool(data.get("swap_sticks", false))
 			var chosen := str(data.get("button_style", "auto"))
 			button_style = chosen if chosen in ButtonGlyph.STYLES else "auto"
+			hold_to_play = bool(data.get("hold_to_play", false))
 	_apply()
 	glyphs_changed.emit()
 
@@ -346,7 +352,7 @@ func load_controls() -> void:
 func save_controls() -> void:
 	var f := FileAccess.open(CONTROLS_PATH, FileAccess.WRITE)
 	if f != null:
-		f.store_string(JSON.stringify({"bindings": bindings, "swap_sticks": swap_sticks, "button_style": button_style}, "\t"))
+		f.store_string(JSON.stringify({"bindings": bindings, "swap_sticks": swap_sticks, "button_style": button_style, "hold_to_play": hold_to_play}, "\t"))
 		f.close()
 
 
@@ -366,6 +372,12 @@ func set_button_style(chosen: String) -> void:
 	glyphs_changed.emit()
 
 
+## Settings › Hold to play (issue #541).
+func set_hold_to_play(on: bool) -> void:
+	hold_to_play = on
+	save_controls()
+
+
 func set_swap_sticks(on: bool) -> void:
 	swap_sticks = on
 	save_controls()
@@ -373,9 +385,12 @@ func set_swap_sticks(on: bool) -> void:
 
 ## Back to the defaults (and forgets the player's file).
 func reset_controls() -> void:
+	var keep := hold_to_play   # an accessibility setting, not a control: Reset keeps it
 	if FileAccess.file_exists(CONTROLS_PATH):
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(CONTROLS_PATH))
 	load_controls()
+	if keep:
+		set_hold_to_play(true)
 
 
 ## The next controller input ("pad") or key ("key") goes to `done` instead of

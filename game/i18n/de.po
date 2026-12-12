@@ -3099,6 +3099,13 @@ msgstr "Gut festhalten"
 msgid "Hold to pay out line, let go to cast. Land the lure inside the ripple: the middle is best."
 msgstr "Halt gedrückt, um Schnur zu geben, lass los zum Werfen. Lande den Köder im Wellenring: die Mitte ist am besten."
 
+#, c-format
+msgid "Hold to play: %s"
+msgstr "Halten zum Spielen: %s"
+
+msgid "Hold to play: keep a finger down"
+msgstr "Halten zum Spielen: lass einen Finger drauf"
+
 #. data/crafting.json: squeeze_the_vine.hint (how to play it)
 msgid "Hold to squeeze the vine, let go before the gel spurts out. Land the drop inside the ripple: the middle is best."
 msgstr "Halte, um die Ranke auszupressen, und lass los, bevor das Gel herausspritzt. Triff mit dem Tropfen in den Kreis: Die Mitte ist am besten."
@@ -5349,6 +5356,9 @@ msgstr "Schattentippen"
 #. data/fight_modes.json: shake_rub.name
 msgid "Shake"
 msgstr "Schütteln"
+
+msgid "Shake and follow games play by holding a finger down."
+msgstr "Schüttel- und Folgespiele spielst du, indem du einen Finger draufhältst."
 
 msgid "Shake the phone"
 msgstr "Schüttel das Handy"

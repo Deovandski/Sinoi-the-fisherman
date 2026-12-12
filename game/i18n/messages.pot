@@ -3578,6 +3578,15 @@ msgstr ""
 msgid "Hold to pay out line, let go to cast. Land the lure inside the ripple: the middle is best."
 msgstr ""
 
+#: scripts/ui/settings_panel.gd
+#, c-format
+msgid "Hold to play: %s"
+msgstr ""
+
+#: scripts/fight/fight_stage.gd
+msgid "Hold to play: keep a finger down"
+msgstr ""
+
 #. data/crafting.json: squeeze_the_vine.hint (how to play it)
 msgid "Hold to squeeze the vine, let go before the gel spurts out. Land the drop inside the ripple: the middle is best."
 msgstr ""
@@ -6263,6 +6272,10 @@ msgstr ""
 
 #. data/fight_modes.json: shake_rub.name
 msgid "Shake"
+msgstr ""
+
+#: scripts/ui/settings_panel.gd
+msgid "Shake and follow games play by holding a finger down."
 msgstr ""
 
 #: scripts/fight/modes/shake_rub.gd

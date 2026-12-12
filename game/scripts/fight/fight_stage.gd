@@ -142,6 +142,13 @@ const HELPER_SKILL := 8.0
 var _cursor := {}         # n -> pad position of virtual finger n
 var _cursor_down := {}    # n -> true while its button is held
 var _helper: CpuPlayer = null
+## Hold to play (issue #541): where each held finger plays, when the setting
+## moves it (index -> pad position), and its own last real position.
+var _assisted := {}
+var _assist_real := {}
+var _assist_time := 0.0
+const ASSIST := Color("9b5de5")   # drawn like the mouse helper's fingers
+var _hold_banner_due := false     # say so once the intro card is gone
 var _mouse_at := Vector2(-1.0, -1.0)   # the mouse on the pad: the CPU takes the second finger farther from it
 
 
@@ -380,6 +387,9 @@ func _set_mode(new_mode: FightMode) -> void:
 	_gap = FightCatalog.gap(mode.id)
 	_helper = null
 	_cursor.clear()
+	_assisted.clear()
+	_assist_real.clear()
+	_hold_banner_due = not demo and HoldToPlay.kind_for(mode.id) != ""
 
 
 # --- Layout ---------------------------------------------------------------------
@@ -431,7 +441,11 @@ func _process(delta: float) -> void:
 		_overlay.queue_redraw()
 		return
 	if mode.uses_motion():
-		mode.motion(_sensor.read(), _sensor.available())
+		# Hold to play's rub stands in for shaking while a finger is down.
+		if hold_kind() == "rub" and not _pad_touches.is_empty():
+			mode.motion(Vector3.ZERO, false)
+		else:
+			mode.motion(_sensor.read(), _sensor.available())
 	if _intro_left > 0.0:
 		_intro_left -= delta
 		_hold_left = maxf(_hold_left - delta, 0.0)
@@ -442,6 +456,9 @@ func _process(delta: float) -> void:
 			play_sound("tock")
 	else:
 		_flash_left -= delta
+		if _hold_banner_due:
+			_hold_banner_due = false
+			show_banner(tr("Hold to play: keep a finger down"))
 		if not demo:
 			_pad_fingers(delta)
 		var fingers := {}
@@ -452,6 +469,8 @@ func _process(delta: float) -> void:
 			fingers = _demo_input(game_delta)
 		elif helper_on():
 			fingers.merge(_helper_input(game_delta))
+		if not demo:
+			fingers = _hold_to_play(fingers, game_delta)
 		_keep_trails(fingers)
 		var playing := mode
 		# The fight's own clock runs at the box's speed and never jumps more
@@ -566,6 +585,54 @@ func _cursor_stage(n: int) -> Vector2:
 ## The virtual fingers' pad positions, for drawing (resting ones too).
 func cursors() -> Dictionary:
 	return _cursor.duplicate()
+
+
+# --- Hold to play (issue #541) -------------------------------------------------------
+
+## What Hold to play does in this fight: "", "rub" or "follow".
+func hold_kind() -> String:
+	return "" if mode == null or demo else HoldToPlay.kind_for(mode.id)
+
+
+## The fingers the game gets, with Hold to play applied: a held finger rubs by
+## itself ("rub"), or glides towards where the game wants it ("follow").
+func _hold_to_play(fingers: Dictionary, delta: float) -> Dictionary:
+	var kind := hold_kind()
+	if kind == "" or fingers.is_empty():
+		_assisted.clear()
+		_assist_real.clear()
+		return fingers
+	_assist_time += delta
+	var out := fingers.duplicate()
+	if kind == "rub":
+		var first: Variant = fingers.keys()[0]
+		out[first] = HoldToPlay.rub(fingers[first], _assist_time, _side)
+		_assisted = {first: out[first]}
+		return out
+	var order := fingers.keys()
+	order.sort_custom(func(a, b): return (fingers[a] as Vector2).x < (fingers[b] as Vector2).x)
+	for i in order.size():
+		var index: Variant = order[i]
+		var real: Vector2 = fingers[index]
+		var at: Vector2 = _assisted.get(index, real)
+		at += real - (_assist_real.get(index, real) as Vector2)   # the player still steers
+		var aim: Dictionary = mode.finger_aim(at, i, order.size())
+		if aim.has("to"):
+			at = at.move_toward(aim.to, HoldToPlay.pull() * _side * delta)
+		at = Vector2(clampf(at.x, 0.0, _side), clampf(at.y, 0.0, _side))
+		_assisted[index] = at
+		_assist_real[index] = real
+		out[index] = at
+	for index in _assisted.keys():
+		if not fingers.has(index):
+			_assisted.erase(index)
+			_assist_real.erase(index)
+	return out
+
+
+## Where Hold to play plays each held finger (for drawing; pad positions).
+func assisted() -> Dictionary:
+	return _assisted.duplicate()
 
 
 ## True while the mouse helper plays: a mouse in a two-finger game.
@@ -831,7 +898,8 @@ func finger_marks() -> Array:
 	var order := fingers_left_to_right()
 	for i in order.size():
 		var index: int = order[i]
-		var at := _to_pad(_touches[index])
+		# With Hold to play the game plays the glided spot, so that's what's judged (#541).
+		var at: Vector2 = _assisted.get(index, _to_pad(_touches[index]))
 		var aim: Dictionary = mode.finger_aim(at, i, order.size()) if kind in ["follow", "slide"] else {}
 		var state := "" if aim.is_empty() else ("ok" if aim.ok else "off")
 		var color := FINGER
@@ -952,6 +1020,10 @@ func _draw_overlay() -> void:
 	if mode == null:
 		return
 	_draw_finger_band()
+	# Hold to play's fingers (#541): a ring where each one plays, in the
+	# helper's purple, so the player sees what the setting does.
+	for index in _assisted:
+		FightMode.ring(_overlay, box_rect().position + (_assisted[index] as Vector2), 5.0, ASSIST, 2.0)
 	# The Demo's CPU fingers, drawn as a person's would be (issue #333).
 	if demo and _cpu != null:
 		var box := box_rect()
