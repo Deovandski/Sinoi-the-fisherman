@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://omjv7myrm6w"
-path="res://.godot/imported/world_map.png-7b5fdacf3727ec62edc9d4aecd5a3244.ctex"
+uid="uid://gc70bpiv6ler"
+path="res://.godot/imported/world_map.webp-eb7dea34fedb3b3f46c5db285d0c16ee.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/placeholder/map/world_map.png"
-dest_files=["res://.godot/imported/world_map.png-7b5fdacf3727ec62edc9d4aecd5a3244.ctex"]
+source_file="res://assets/placeholder/map/world_map.webp"
+dest_files=["res://.godot/imported/world_map.webp-eb7dea34fedb3b3f46c5db285d0c16ee.ctex"]
 
 [params]
 
@@ -23,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

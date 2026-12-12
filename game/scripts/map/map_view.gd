@@ -9,14 +9,20 @@ extends Control
 ##   map.picked.connect(func(id: String) -> void: ...)   # "" = tapped nothing
 ##   map.trip = Travel.find("Sanbi", "Deltacross")       # highlights the legs
 ##
-## The art is the Vraki West March travel map for now
-## (assets/placeholder/map/world_map.png, from tools/world_map.py); places
-## sit at their positions in data/places.json, as fractions of the map, so the
+## The art is the lore's world map for now (assets/placeholder/map/
+## world_map.webp, 2400 x 1200, from tools/world_map.py), drawn smoothly
+## behind everything else so it's sharp on a 4K screen (issue #574); places
+## sit at their positions in data/places.json, as fractions of the map, on a
+## 720 x 360 layout (LAYOUT) whatever the picture's size, so the
 ## illustrator's map can be any size.
 
 signal picked(id: String)
 
-const ART := "res://assets/placeholder/map/world_map.png"
+const ART := "res://assets/placeholder/map/world_map.webp"
+## The map's layout in game pixels at zoom 1: where places, roads and circles
+## sit, whatever size the picture is (issue #574).
+const LAYOUT := Vector2(720, 360)
+const SEA := Color("124e89")
 const TAP_SLOP := 4.0
 const HIT := 12.0
 const HERE := Color("ffd166")
@@ -96,10 +102,28 @@ func _ready() -> void:
 	clip_contents = true
 	texture = Art.tex(ART)
 	resized.connect(_clamp)
+	# The picture is drawn by a layer of its own behind the rest, smoothly
+	# (mipmaps for zoomed out), while the places and icons stay pixel art.
+	_paper = Control.new()
+	_paper.show_behind_parent = true
+	_paper.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_paper.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	_paper.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_paper.draw.connect(_draw_paper)
+	add_child(_paper)
+
+
+var _paper: Control
+
+
+func _draw_paper() -> void:
+	_paper.draw_rect(Rect2(Vector2.ZERO, size), SEA)
+	if texture != null:
+		_paper.draw_texture_rect(texture, Rect2(offset, map_size() * zoom), false)
 
 
 func map_size() -> Vector2:
-	return texture.get_size() if texture != null else Vector2(720, 360)
+	return LAYOUT
 
 
 ## Where a place is on the map, in map pixels.
@@ -337,9 +361,8 @@ func _oval(c: Vector2, half: Vector2, color: Color) -> void:
 
 
 func _draw() -> void:
-	draw_rect(Rect2(Vector2.ZERO, size), Color("124e89"))
-	if texture != null:
-		draw_texture_rect(texture, Rect2(offset, map_size() * zoom), false)
+	if _paper != null:
+		_paper.queue_redraw()
 	# The route: a dark lane over the circles with white chevrons riding it
 	# towards the destination (issue #251).
 	if not trip.is_empty():
