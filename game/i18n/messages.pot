@@ -153,6 +153,7 @@ msgid "A Good Tent"
 msgstr ""
 
 #: scripts/debug_menu.gd
+#: scripts/ui/settings_panel.gd
 msgid "A graph of the frames at the top right of every screen: green is smooth, red is a hitch."
 msgstr ""
 
@@ -599,6 +600,10 @@ msgstr ""
 msgid "Above the Clouds Hotel"
 msgstr ""
 
+#: scripts/ui/settings_panel.gd
+msgid "Accessibility"
+msgstr ""
+
 #: scripts/touch_test.gd
 #, c-format
 msgid "Accuracy %d%%"
@@ -874,6 +879,7 @@ msgstr ""
 #: scripts/road_test.gd
 #: scripts/sounds_screen.gd
 #: scripts/ui/craft_panel.gd
+#: scripts/ui/settings_panel.gd
 #: scripts/ui/ui_parts.gd
 #: scripts/world_map.gd
 msgid "< Back"
@@ -1420,10 +1426,6 @@ msgstr ""
 
 #: scripts/fight/modes/tap_tempo.gd
 msgid "Centre and edge at once!"
-msgstr ""
-
-#: scripts/ui/settings_panel.gd
-msgid "Change the controller's buttons and the keys."
 msgstr ""
 
 #: scripts/intro.gd
@@ -5477,6 +5479,7 @@ msgid "Perfect!"
 msgstr ""
 
 #: scripts/debug_menu.gd
+#: scripts/ui/settings_panel.gd
 msgid "Performance"
 msgstr ""
 
@@ -6527,6 +6530,7 @@ msgid "Shou’ve’stay’d’in’bed’"
 msgstr ""
 
 #: scripts/debug_menu.gd
+#: scripts/ui/settings_panel.gd
 #, c-format
 msgid "Show performance: %s"
 msgstr ""
@@ -6890,6 +6894,10 @@ msgstr ""
 #: scripts/sounds_screen.gd
 #: scripts/ui/settings_panel.gd
 msgid "Sound effects"
+msgstr ""
+
+#: scripts/ui/settings_panel.gd
+msgid "Sounds"
 msgstr ""
 
 #. data/water_map.json: S11.where

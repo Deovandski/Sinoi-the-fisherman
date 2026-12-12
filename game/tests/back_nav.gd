@@ -77,6 +77,13 @@ func _ready() -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
 	_check(did == "panel" and not is_instance_valid(panel) and get_tree().current_scene.scene_file_path.ends_with("main.tscn"), "the Settings panel closes first")
+	# In a Settings group, back goes to the list first, then closes (#608).
+	panel = SettingsPanel.show_for(get_tree().current_scene)
+	await get_tree().process_frame
+	panel.show_group("sounds")
+	_check(back.go_back() == "panel" and is_instance_valid(panel) and panel.group == "", "in a Settings group, back goes to the list")
+	_check(back.go_back() == "panel", "then closes Settings")
+	await get_tree().process_frame
 	MoneyInfo.show_for(get_tree().current_scene, 120)
 	await get_tree().process_frame
 	_check(back.go_back() == "panel", "the money panel closes first")

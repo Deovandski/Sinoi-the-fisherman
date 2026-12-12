@@ -136,6 +136,12 @@ Deovandski (2026-12-11): "have a controller notification on top right by setting
 - The choices are kept in `user://controls.json`, apart from the save: putting them in the save would mean a new save version, and under #514 every older save would start fresh.
 - **"Better on 🎮"** sits by the gear on the main menu on a computer (not a phone or tablet: the browser's coarse pointer, or a mobile build; Godot's own touchscreen check says yes everywhere because the project emulates touch from the mouse) until a controller connects. It opens Controls. In a narrow window only the controller icon shows.
 
+### Settings in groups (#608)
+
+Deovandski (2026-12-12): "We need to do something similar to debug screen with the button layouts. One for Sounds. One for Language. One for Controls. One for Performance. One for Accessibility. Below them there will be close game in a button (put a red filter on top of it) for the linux build and below it the report issue." Settings opens on a list of group buttons, each with its icon ("add icons by each button as well"): **Sounds** (Music, Sound effects, the soundtrack), **Language**, **Controls** (its own panel, as before), **Performance** (Battery saver, and Show performance, the same switch as Debug's), **Accessibility** (Hold to play). Under them, Quit game in red on a computer build, then Report issue. A group shows its settings under "Settings › Sounds" with a < Back; B, Esc and Android's back go to the list first, then close (BackNav asks a panel's `back()` before `close()`).
+
+Report issue's details now say what plays the game (#608: "also add info on controller, inputs"): each connected controller (name, maker and product IDs), whether there's a touch screen, the last input (touch, mouse, pad, keys), the button style (and what Automatic found), swap sticks, aim assist, hold to play, and which actions are remapped (`BugReport.input_lines()`).
+
 ### What a stick costs each game (the measurement)
 
 `tests/pad_stress.gd` plays every game at difficulty 5, three tries each: the CPU player at skill 10 and 5, next to `PadBot`, a player who knows the best move (the autoplay) but has to reach it with a stick cursor and touch down only once it's there. The results (Research by Deovandski and Claude; 2026-12-11):

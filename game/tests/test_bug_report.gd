@@ -14,6 +14,7 @@ func _init() -> void:
 	_test_crash()
 	_test_errors()
 	_test_info()
+	_test_input_info()
 	_test_url()
 	_test_crash_title()
 	if _failures == 0:
@@ -79,6 +80,19 @@ func _test_info() -> void:
 	for key in ["Game: Sinoi the Fisherman", "System: ", "Screen: ", "Language: ", "Save: version %d" % int(save.version), "at Sanbi"]:
 		_check(text.contains(key), "the details say %s" % key.strip_edges())
 	_check(BugReport.info(save, true).contains("closed unexpectedly"), "a crash report says so")
+
+
+## Issue #608: the controllers and the input settings go in too.
+func _test_input_info() -> void:
+	var pad: Node = load("res://scripts/autoload/pad_input.gd").new()
+	pad.reset_controls()
+	var text := "\n".join(BugReport.input_lines(pad))
+	for key in ["Controllers: ", "Touch screen: ", "Last input: ", "button style", "aim assist", "hold to play", "Remapped: nothing"]:
+		_check(text.contains(key), "the details say %s" % key.strip_edges())
+	pad.bindings["ui_cancel"] = {"pad": [["button", JOY_BUTTON_PADDLE1]], "key": [KEY_ESCAPE]}
+	_check("\n".join(BugReport.input_lines(pad)).contains("Remapped: ui_cancel"), "a remapped action is named")
+	_check(BugReport.info(SaveManagerScript.default_data()).contains("Controllers: "), "the report has the controllers")
+	pad.free()
 
 
 func _test_url() -> void:
