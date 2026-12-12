@@ -691,6 +691,10 @@ msgstr "Plus’d’bras…"
 msgid "Art and sound"
 msgstr "Graphismes et son"
 
+#. data/credits.json: attribution (the home screen's footer, one line each; the series title and the names stay in English)
+msgid "Artwork by Mitsukiven/Feiourm."
+msgstr "Illustrations de Mitsukiven/Feiourm."
+
 #. data/calendar.json: month (a name: written by sound)
 msgid "Asa"
 msgstr "Asa"
@@ -1796,6 +1800,10 @@ msgstr "Deltamouth et Sanbi Bay"
 
 msgid "Demo"
 msgstr "Démo"
+
+#. data/credits.json: attribution (the home screen's footer, one line each; the series title and the names stay in English)
+msgid "Deo cracked the whip on Claude Code to follow his architecture. If a bug appears, it's the AI's fault ;P"
+msgstr "Deo a fait claquer le fouet pour que Claude Code suive son architecture. Si un bug apparaît, c'est la faute de l'IA ;P"
 
 msgid "Deo Review"
 msgstr "Relecture de Deo"
@@ -4449,6 +4457,10 @@ msgstr "Possède une canne, un moulinet et un filet de Sapphire."
 #. data/achievements.json: a_good_tent.about
 msgid "Own the Fost-lit pavilion."
 msgstr "Possède le Pavillon éclairé au fost."
+
+#. data/credits.json: attribution_ps (Claude's reply under the footer's joke, smaller)
+msgid "P.S. from Claude: Fair enough, as long as Deo owns every “also, one more thing…” that lands mid-fix."
+msgstr "P.-S. de Claude : D'accord, tant que Deo assume chaque « ah, encore un truc… » qui arrive en plein correctif."
 
 msgid "Pack the fish first"
 msgstr "Rangez d’abord les poissons"
@@ -7328,9 +7340,9 @@ msgstr "~9am - ~10:30am"
 msgid "~9pm - ~10:30pm"
 msgstr "~9pm - ~10:30pm"
 
-#. data/credits.json: attribution (the home screen's last line; the series title and the names stay in English)
-msgid "“A Husband Out of This World” series © and ™ Deovandski Skibinski Junior. Artwork by Mitsukiven/Feiourm. Built with Claude Code, while Deovandski cracked the whip over his architectural biddings."
-msgstr "Série « A Husband Out of This World » © et ™ Deovandski Skibinski Junior. Illustrations de Mitsukiven/Feiourm. Réalisé avec Claude Code, pendant que Deovandski faisait claquer le fouet pour ses ordres d'architecte."
+#. data/credits.json: attribution (the home screen's footer, one line each; the series title and the names stay in English)
+msgid "“A Husband Out of This World” series © and ™ Deovandski Skibinski Junior."
+msgstr "Série « A Husband Out of This World » © et ™ Deovandski Skibinski Junior."
 
 #, c-format
 msgid "+♥ The merchants here like Sinoi more: %d of %d hearts."

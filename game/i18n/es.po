@@ -691,6 +691,10 @@ msgstr "Lo’braz’… ya’no…"
 msgid "Art and sound"
 msgstr "Arte y sonido"
 
+#. data/credits.json: attribution (the home screen's footer, one line each; the series title and the names stay in English)
+msgid "Artwork by Mitsukiven/Feiourm."
+msgstr "Arte de Mitsukiven/Feiourm."
+
 #. data/calendar.json: month (a name: written by sound)
 msgid "Asa"
 msgstr "Asa"
@@ -1796,6 +1800,10 @@ msgstr "Deltamouth y Sanbi Bay"
 
 msgid "Demo"
 msgstr "Demostración"
+
+#. data/credits.json: attribution (the home screen's footer, one line each; the series title and the names stay in English)
+msgid "Deo cracked the whip on Claude Code to follow his architecture. If a bug appears, it's the AI's fault ;P"
+msgstr "Deo hizo restallar el látigo para que Claude Code siguiera su arquitectura. Si aparece un bug, la culpa es de la IA ;P"
 
 msgid "Deo Review"
 msgstr "Revisión de Deo"
@@ -4449,6 +4457,10 @@ msgstr "Ten caña, carrete y red de Sapphire."
 #. data/achievements.json: a_good_tent.about
 msgid "Own the Fost-lit pavilion."
 msgstr "Ten el Pabellón con luz de fost."
+
+#. data/credits.json: attribution_ps (Claude's reply under the footer's joke, smaller)
+msgid "P.S. from Claude: Fair enough, as long as Deo owns every “also, one more thing…” that lands mid-fix."
+msgstr "P. D. de Claude: Me parece justo, siempre que Deo cargue con cada «ah, una cosa más…» que llega a mitad del arreglo."
 
 msgid "Pack the fish first"
 msgstr "Guarda primero los peces"
@@ -7328,9 +7340,9 @@ msgstr "~9am - ~10:30am"
 msgid "~9pm - ~10:30pm"
 msgstr "~9pm - ~10:30pm"
 
-#. data/credits.json: attribution (the home screen's last line; the series title and the names stay in English)
-msgid "“A Husband Out of This World” series © and ™ Deovandski Skibinski Junior. Artwork by Mitsukiven/Feiourm. Built with Claude Code, while Deovandski cracked the whip over his architectural biddings."
-msgstr "Serie «A Husband Out of This World» © y ™ Deovandski Skibinski Junior. Arte de Mitsukiven/Feiourm. Hecho con Claude Code, mientras Deovandski hacía restallar el látigo para que cumpliera sus órdenes de arquitecto."
+#. data/credits.json: attribution (the home screen's footer, one line each; the series title and the names stay in English)
+msgid "“A Husband Out of This World” series © and ™ Deovandski Skibinski Junior."
+msgstr "Serie «A Husband Out of This World» © y ™ Deovandski Skibinski Junior."
 
 #, c-format
 msgid "+♥ The merchants here like Sinoi more: %d of %d hearts."

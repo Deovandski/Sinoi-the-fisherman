@@ -688,6 +688,10 @@ msgstr "胳’膊’没’了…"
 msgid "Art and sound"
 msgstr "美术和音效"
 
+#. data/credits.json: attribution (the home screen's footer, one line each; the series title and the names stay in English)
+msgid "Artwork by Mitsukiven/Feiourm."
+msgstr "美术：Mitsukiven/Feiourm。"
+
 #. data/calendar.json: month (a name: written by sound)
 msgid "Asa"
 msgstr "阿萨"
@@ -1764,6 +1768,10 @@ msgstr "德尔塔茅斯和桑比湾"
 
 msgid "Demo"
 msgstr "演示"
+
+#. data/credits.json: attribution (the home screen's footer, one line each; the series title and the names stay in English)
+msgid "Deo cracked the whip on Claude Code to follow his architecture. If a bug appears, it's the AI's fault ;P"
+msgstr "Deo 挥着鞭子让 Claude Code 照他的架构来写。要是出了 bug，那就是 AI 的错 ;P"
 
 msgid "Deo Review"
 msgstr "Deo 审核"
@@ -4403,6 +4411,10 @@ msgstr "拥有萨菲尔鱼竿、渔轮和渔网。"
 #. data/achievements.json: a_good_tent.about
 msgid "Own the Fost-lit pavilion."
 msgstr "拥有福斯特灯大帐。"
+
+#. data/credits.json: attribution_ps (Claude's reply under the footer's joke, smaller)
+msgid "P.S. from Claude: Fair enough, as long as Deo owns every “also, one more thing…” that lands mid-fix."
+msgstr "Claude 附言：行吧，只要每一条修到一半冒出来的“还有，再加一件事……”都算在 Deo 头上。"
 
 msgid "Pack the fish first"
 msgstr "先把鱼装好"
@@ -7271,9 +7283,9 @@ msgstr "~9am - ~10:30am"
 msgid "~9pm - ~10:30pm"
 msgstr "~9pm - ~10:30pm"
 
-#. data/credits.json: attribution (the home screen's last line; the series title and the names stay in English)
-msgid "“A Husband Out of This World” series © and ™ Deovandski Skibinski Junior. Artwork by Mitsukiven/Feiourm. Built with Claude Code, while Deovandski cracked the whip over his architectural biddings."
-msgstr "“A Husband Out of This World”系列 © 与 ™ Deovandski Skibinski Junior。美术：Mitsukiven/Feiourm。由 Claude Code 打造，Deovandski 则挥着鞭子督促它完成他的架构指令。"
+#. data/credits.json: attribution (the home screen's footer, one line each; the series title and the names stay in English)
+msgid "“A Husband Out of This World” series © and ™ Deovandski Skibinski Junior."
+msgstr "“A Husband Out of This World”系列 © 与 ™ Deovandski Skibinski Junior。"
 
 #, c-format
 msgid "+♥ The merchants here like Sinoi more: %d of %d hearts."

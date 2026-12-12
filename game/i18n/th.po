@@ -688,6 +688,10 @@ msgstr "แข’หม’แร’…"
 msgid "Art and sound"
 msgstr "ภาพและเสียง"
 
+#. data/credits.json: attribution (the home screen's footer, one line each; the series title and the names stay in English)
+msgid "Artwork by Mitsukiven/Feiourm."
+msgstr "ภาพโดย Mitsukiven/Feiourm"
+
 #. data/calendar.json: month (a name: written by sound)
 msgid "Asa"
 msgstr "อาซา"
@@ -1764,6 +1768,10 @@ msgstr "เดลตาเมาท์และอ่าวซันบี"
 
 msgid "Demo"
 msgstr "เดโม"
+
+#. data/credits.json: attribution (the home screen's footer, one line each; the series title and the names stay in English)
+msgid "Deo cracked the whip on Claude Code to follow his architecture. If a bug appears, it's the AI's fault ;P"
+msgstr "Deo หวดแส้ให้ Claude Code ทำตามสถาปัตยกรรมของเขา ถ้ามีบั๊กโผล่มา ก็เป็นความผิดของ AI ;P"
 
 msgid "Deo Review"
 msgstr "Deo ตรวจ"
@@ -4403,6 +4411,10 @@ msgstr "มีคันเบ็ด รอก และแหแซฟไฟร�
 #. data/achievements.json: a_good_tent.about
 msgid "Own the Fost-lit pavilion."
 msgstr "มีกระโจมแสงฟอสต์"
+
+#. data/credits.json: attribution_ps (Claude's reply under the footer's joke, smaller)
+msgid "P.S. from Claude: Fair enough, as long as Deo owns every “also, one more thing…” that lands mid-fix."
+msgstr "ป.ล. จาก Claude: ก็ได้ ตราบใดที่ Deo รับผิดชอบทุก “อ้อ อีกอย่างนึง…” ที่ส่งมาตอนกำลังแก้อยู่"
 
 msgid "Pack the fish first"
 msgstr "เก็บปลาเข้าเป้ก่อน"
@@ -7271,9 +7283,9 @@ msgstr "~9am - ~10:30am"
 msgid "~9pm - ~10:30pm"
 msgstr "~9pm - ~10:30pm"
 
-#. data/credits.json: attribution (the home screen's last line; the series title and the names stay in English)
-msgid "“A Husband Out of This World” series © and ™ Deovandski Skibinski Junior. Artwork by Mitsukiven/Feiourm. Built with Claude Code, while Deovandski cracked the whip over his architectural biddings."
-msgstr "ซีรีส์ “A Husband Out of This World” © และ ™ Deovandski Skibinski Junior ภาพโดย Mitsukiven/Feiourm สร้างด้วย Claude Code โดยมี Deovandski คอยหวดแส้ให้ทำตามคำสั่งด้านสถาปัตยกรรมของเขา"
+#. data/credits.json: attribution (the home screen's footer, one line each; the series title and the names stay in English)
+msgid "“A Husband Out of This World” series © and ™ Deovandski Skibinski Junior."
+msgstr "ซีรีส์ “A Husband Out of This World” © และ ™ Deovandski Skibinski Junior"
 
 #, c-format
 msgid "+♥ The merchants here like Sinoi more: %d of %d hearts."

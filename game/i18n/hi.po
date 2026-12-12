@@ -691,6 +691,10 @@ msgstr "बाज’गए…"
 msgid "Art and sound"
 msgstr "चित्र और आवाज़"
 
+#. data/credits.json: attribution (the home screen's footer, one line each; the series title and the names stay in English)
+msgid "Artwork by Mitsukiven/Feiourm."
+msgstr "चित्रकला: Mitsukiven/Feiourm।"
+
 #. data/calendar.json: month (a name: written by sound)
 msgid "Asa"
 msgstr "आसा"
@@ -1796,6 +1800,10 @@ msgstr "डेल्टामाउथ और सनबी खाड़ी"
 
 msgid "Demo"
 msgstr "डेमो"
+
+#. data/credits.json: attribution (the home screen's footer, one line each; the series title and the names stay in English)
+msgid "Deo cracked the whip on Claude Code to follow his architecture. If a bug appears, it's the AI's fault ;P"
+msgstr "Deo ने चाबुक फटकारा ताकि Claude Code उनके आर्किटेक्चर पर चले। कोई बग आए, तो ग़लती AI की ;P"
 
 msgid "Deo Review"
 msgstr "Deo की जाँच"
@@ -4449,6 +4457,10 @@ msgstr "सफ़ायर छड़, रील और जाल रखें।
 #. data/achievements.json: a_good_tent.about
 msgid "Own the Fost-lit pavilion."
 msgstr "फ़ॉस्ट-रोशन मंडप रखें।"
+
+#. data/credits.json: attribution_ps (Claude's reply under the footer's joke, smaller)
+msgid "P.S. from Claude: Fair enough, as long as Deo owns every “also, one more thing…” that lands mid-fix."
+msgstr "Claude की ओर से पुनश्च: ठीक है, बशर्ते सुधार के बीच में आने वाला हर “अरे, एक बात और…” Deo के नाम हो।"
 
 msgid "Pack the fish first"
 msgstr "पहले मछलियाँ भरें"
@@ -7328,9 +7340,9 @@ msgstr "~9am - ~10:30am"
 msgid "~9pm - ~10:30pm"
 msgstr "~9pm - ~10:30pm"
 
-#. data/credits.json: attribution (the home screen's last line; the series title and the names stay in English)
-msgid "“A Husband Out of This World” series © and ™ Deovandski Skibinski Junior. Artwork by Mitsukiven/Feiourm. Built with Claude Code, while Deovandski cracked the whip over his architectural biddings."
-msgstr "“A Husband Out of This World” सीरीज़ © और ™ Deovandski Skibinski Junior। चित्रकला: Mitsukiven/Feiourm। Claude Code से बनाया गया, जबकि Deovandski अपने आर्किटेक्चर के हुक्म मनवाने के लिए चाबुक फटकारते रहे।"
+#. data/credits.json: attribution (the home screen's footer, one line each; the series title and the names stay in English)
+msgid "“A Husband Out of This World” series © and ™ Deovandski Skibinski Junior."
+msgstr "“A Husband Out of This World” सीरीज़ © और ™ Deovandski Skibinski Junior।"
 
 #, c-format
 msgid "+♥ The merchants here like Sinoi more: %d of %d hearts."
