@@ -52,6 +52,17 @@ static func find(id: String) -> Dictionary:
 	return {}
 
 
+## The tailor's sheet at `place` (issue #658): one animation in the colour
+## of the town (Forway's black) or of its region, the illustrator's first
+## (Sheet.open asks Art).
+static func tailor_sheet(place: String) -> String:
+	var t: Dictionary = config().get("tailor", {})
+	var colour := str(t.get("by_place", {}).get(place, ""))
+	if colour == "":
+		colour = str(t.get("by_region", {}).get(Market.region(place), t.get("default", "sanbi")))
+	return "res://assets/placeholder/characters/tailor_" + colour
+
+
 ## The style of `kind` a new game uses.
 static func default_of(kind: String) -> String:
 	for s in all():

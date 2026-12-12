@@ -66,49 +66,68 @@ a { color: inherit; text-underline-offset: 3px; }
   .brand img { flex: none; }
 }
 
+/* The hero is the game's main menu (issue #652): the menu's sheet (Sinoi asleep in his boat at sunset), copied from
+   the game's own art by tools/hero_art.py, the illustrator's version first, its frames stacked top to bottom and
+   played with steps(); the sides carry the sky and sea on, as MenuScene does on a wide screen. The title and the
+   series logo sit in the sky; the words and Install sit under it on the deep sea, the art's bottom colour. */
 .hero {
-  /* Night sky over the whole text area; the sea is a strip along the bottom
-     so the waterline never cuts through the text or buttons. */
-  background: linear-gradient(180deg, #0c1c2d 0%, var(--sea) 55%, #15344f 100%);
+  background: #262b44;   /* MenuScene.TOP, the art's top and bottom rows: change together */
   color: var(--foam);
   border-radius: var(--radius);
-  padding: 44px 40px 108px;
   position: relative;
   overflow: hidden;
 }
-.hero > * { position: relative; z-index: 1; }
-.hero::after {
-  content: "";
+.hero-scene {
+  --scene-h: clamp(360px, 48vw, 540px);
+  position: relative;
+  height: var(--scene-h);
+  display: flex; flex-direction: column; align-items: center;
+  padding-top: calc(var(--scene-h) * 0.05);
+  text-align: center;
+}
+.hero-art {
+  position: absolute; inset: 0;
+  background: url("img/hero/menu.png") no-repeat 50% 0 / auto calc(var(--frames) * 100%);
+  image-rendering: pixelated;
+  animation: hero-sleep var(--sleep) steps(var(--frames), jump-none) infinite;
+}
+@keyframes hero-sleep { from { background-position-y: 0%; } to { background-position-y: 100%; } }
+/* His snore, at the sheet's "zzz" slice: three z's rising and fading, as on the menu. */
+.hero-zzz {
   position: absolute;
-  left: 0; right: 0; bottom: 0;
-  height: 72px;
-  /* Pixel waves (16 x 4 tile drawn at 4x), then deep water with foam dashes. */
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='4' shape-rendering='crispEdges'%3E%3Crect x='5' y='0' width='6' height='1' fill='%236fa3c0'/%3E%3Crect x='3' y='1' width='10' height='1' fill='%2316486a'/%3E%3Crect x='3' y='1' width='2' height='1' fill='%236fa3c0'/%3E%3Crect x='1' y='2' width='14' height='1' fill='%2316486a'/%3E%3Crect x='0' y='3' width='16' height='1' fill='%2316486a'/%3E%3C/svg%3E") repeat-x 0 0 / 64px 16px,
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='14' shape-rendering='crispEdges'%3E%3Crect x='4' y='3' width='5' height='1' fill='%232a6a8f'/%3E%3Crect x='24' y='10' width='4' height='1' fill='%232a6a8f'/%3E%3C/svg%3E") repeat 0 16px / 160px 56px,
-    linear-gradient(transparent 16px, #16486a 16px, #12405f 100%);
-  image-rendering: pixelated;
+  left: calc(50% + var(--zzz-x) * var(--scene-h) / var(--art-h));
+  top: calc(var(--zzz-y) * var(--scene-h) / var(--art-h));
+  font: 700 calc(7px * var(--scene-h) / var(--art-h)) / 1 ui-monospace, monospace;
 }
-.hero .bobber {
-  position: absolute; z-index: 1;
-  right: 12%; bottom: 46px;
-  width: 32px; height: 48px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='12' shape-rendering='crispEdges'%3E%3Crect x='3' y='0' width='2' height='3' fill='%23f3e3b3'/%3E%3Crect x='2' y='3' width='4' height='1' fill='%23ef476f'/%3E%3Crect x='1' y='4' width='6' height='3' fill='%23ef476f'/%3E%3Crect x='1' y='7' width='6' height='2' fill='%23eef6fa'/%3E%3Crect x='2' y='9' width='4' height='1' fill='%23eef6fa'/%3E%3Crect x='0' y='11' width='8' height='1' fill='%23a9d3e8'/%3E%3C/svg%3E") no-repeat center / 32px 48px;
-  image-rendering: pixelated;
-  animation: bob 2.4s steps(4, end) infinite;
+.hero-zzz i {
+  position: absolute; left: 0; top: 0; font-style: normal; color: #fff; opacity: 0;
+  text-shadow: 1px 0 #1a1426, -1px 0 #1a1426, 0 1px #1a1426, 0 -1px #1a1426;
+  animation: hero-z 2s linear infinite;
 }
-@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
-@media (prefers-reduced-motion: reduce) { .hero .bobber { animation: none; } }
+.hero-zzz i:nth-child(2) { animation-delay: .67s; font-size: 1.15em; }
+.hero-zzz i:nth-child(3) { animation-delay: 1.33s; font-size: 1.3em; }
+@keyframes hero-z {
+  from { opacity: 1; transform: translate(0.6em, 0); }
+  to { opacity: 0; transform: translate(2em, -3.2em); }
+}
+.hero-scene h1 { position: relative; margin: 0; line-height: 0; }
+.hero-scene h1 img { width: min(84vw, calc(var(--scene-h) * 0.82), 480px); height: auto; }
+.hero-series { position: relative; margin: 2px 0 0; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  color: #eef6fa; font-size: 14px; text-shadow: 0 1px 2px rgba(0, 0, 0, .7); }
+.hero-series img { height: calc(var(--scene-h) * 0.11); width: auto; }
+.hero-body { padding: 8px 40px 36px; background: linear-gradient(#262b44, #1d2236); }
+@media (prefers-reduced-motion: reduce) {
+  .hero-art { animation: none; }
+  .hero-zzz { display: none; }
+}
 @media (max-width: 640px) {
-  .hero { padding: 32px 22px 100px; }
-  .hero .bobber { right: 22px; }
+  .hero-body { padding: 8px 22px 30px; }
 }
 .badge {
   display: inline-block; font-size: 14px; font-weight: 700;
   background: rgba(239, 71, 111, .18); color: #ffc2d1;
   border: 1px solid rgba(239, 71, 111, .6); border-radius: 999px; padding: 3px 12px;
 }
-.hero h1 { font-size: clamp(36px, 6vw, 64px); line-height: 1.04; margin: 16px 0 12px; font-weight: 800; color: var(--sand); }
 .hero p.lead { max-width: 40rem; color: #c9dbe4; font-size: 18px; margin: 0 0 24px; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .btn {

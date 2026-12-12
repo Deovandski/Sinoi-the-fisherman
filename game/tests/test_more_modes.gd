@@ -29,6 +29,7 @@ func _init() -> void:
 	_test_steer_on_shoulders()
 	_test_wave_ride_buttons()
 	_test_reef_stuck()
+	_test_reef_650()
 	_test_slingshot_iso()
 	_test_shadow_buttons_trash()
 	_test_depth_gaps()
@@ -219,6 +220,63 @@ func _test_wave_ride_buttons() -> void:
 	w.pad_button(JOY_BUTTON_A, false)
 	w.step(DT, {})
 	_check(w.control == w.NONE, "wave ride: let go and it's neither")
+
+
+## Issue #650: Deo's two screenshots are really boxed in; the cue goes when
+## the new reef starts; a reef pays more, and more again under 3 seconds.
+func _reef_from(rows: Array, fish: Vector2i, exit: Vector2i) -> FightMode:
+	var m := FightCatalog.create("reef_slide", SIDE, {"seed": 5}, 0.0)
+	m.step(DT, {})
+	m.walls = []
+	for r in rows:
+		var row := []
+		for ch in str(r):
+			row.append(ch == "#")
+		m.walls.append(row)
+	m.fish = fish
+	m._pos = Vector2(fish)
+	m.exit_cell = exit
+	m.pearls.clear()
+	return m
+
+
+func _test_reef_650() -> void:
+	# The first screenshot: the fish beside the hook, coral between them.
+	var a := _reef_from([".. ....", "#......", "#..#...", "#..##..", "#..#...", "#.....#", "#.#...."].map(func(r): return str(r).replace(" ", "#")), Vector2i(1, 0), Vector2i(4, 0))
+	_check(a.boxed_in(), "reef slide #650: the first screenshot is boxed in")
+	# The second: the fish in the bottom right corner.
+	var b := _reef_from([".....##", "...#...", ".#...#.", "..#..#.", "....#.#", "#...#..", "......."], Vector2i(6, 6), Vector2i(4, 0))
+	_check(b.boxed_in(), "reef slide #650: the second screenshot is boxed in")
+	# Stuck, then the cue goes with the red reef.
+	b.cue = ""
+	b._stuck()
+	_check(b.cue != "", "reef slide #650: Stuck says why")
+	for f in 90:
+		b.step(DT, {})
+	_check(b.stuck_left == 0.0 and b.cue == "", "reef slide #650: the new reef starts with no cue (%s)" % b.cue)
+	# A straight slide up to the hook: quick, so the bonus.
+	var open := [".......", ".......", ".......", ".......", ".......", ".......", "......."]
+	var q := _reef_from(open, Vector2i(3, 6), Vector2i(3, 0))
+	q.take_judgement()
+	var fast := 0.0
+	q.touch(0, Vector2(60, 100), true)
+	q.step(DT, {0: Vector2(60, 100)})
+	fast += q.step(DT, {0: Vector2(60, 70)})
+	q.touch(0, Vector2(60, 70), false)
+	for f in 40:
+		fast += q.step(DT, {})
+	_check(q.quick_count == 1, "reef slide #650: a reef in under 3 s is Quick")
+	var s := _reef_from(open, Vector2i(3, 6), Vector2i(3, 0))
+	s.reef_time = 5.0
+	var slow := 0.0
+	s.touch(0, Vector2(60, 100), true)
+	s.step(DT, {0: Vector2(60, 100)})
+	slow += s.step(DT, {0: Vector2(60, 70)})
+	s.touch(0, Vector2(60, 70), false)
+	for f in 40:
+		slow += s.step(DT, {})
+	_check(s.quick_count == 0 and slow > 0.2, "reef slide #650: a slow reef still fills 30%% more than 0.18 (%.3f)" % slow)
+	_check(fast > slow + 0.05, "reef slide #650: the quick one fills more (%.3f vs %.3f)" % [fast, slow])
 
 
 ## Issue #596: a fish boxed in fails the section, costs time, and a new reef

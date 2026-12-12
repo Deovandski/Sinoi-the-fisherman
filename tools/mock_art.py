@@ -600,25 +600,34 @@ def build_sinoi():
 # jewels, dark boots; one hand on his hip. A 48 x 48 frame like Sinoi's, feet at the
 # bottom centre, facing left (towards Sinoi). He flips a pearl while he waits.
 
+# The regions' clothes (#658): main, dark and light shades for each, worn by the tailor and the loan sharks.
+REGION_CLOTH = {
+    "forway": ("navy_dk", "ink", "grey_dk"),
+    "sanbi": ("blue", "blue_dk", "cyan"),
+    "tolerideme": ("red", "red_dk", "pink_lt"),
+    "gandew": ("gold", "orange_dk", "yellow"),
+    "freeish": ("green", "green_dk", "yellow"),
+}
+
 # The other sharks (issue #273; Deovandski, 2026-12-04: "a few more loan shark
 # sprites. Not tied to anyone specifically"): the same stout lender in another
 # outfit, one per economic region (loans.json 'sharks.sprite_by_region'), so a
 # region's shark looks the same every visit. None is anyone from the series.
 SHARK_LOOKS = {
-    # Sanbi: the first one (long grey hair, tan vest with purple trim).
-    "loan_shark": {},
-    # Tolerideme: bald, a thick moustache, a green coat with gold trim.
-    "loan_shark_2": {"hair": "bald", "hair_c": "wood_dk", "moustache": True,
-                     "vest": "green_dk", "trim": "gold", "shirt": "ink", "sleeve": "green_dk", "cuff": "gold",
-                     "belt": "wood_dk", "gem": "red", "gem2": "orange"},
-    # Freeish: short dark hair, an eye patch, a red waistcoat with a black trim.
-    "loan_shark_3": {"hair": "short", "hair_c": "ink", "patch": True, "skin": "skin", "skin_lt": "tan",
-                     "vest": "red_dk", "trim": "ink", "shirt": "grey_lt", "sleeve": "navy_dk", "cuff": "red",
-                     "belt": "grey", "gem": "green", "gem2": "cyan"},
-    # Gandew: a wide-brimmed hat over a short beard, a navy coat with teal trim.
-    "loan_shark_4": {"hair": "hat", "hair_c": "wood", "hat_c": "wood_dk", "beard": True, "skin": "wood", "skin_lt": "skin",
-                     "vest": "navy", "trim": "cyan", "shirt": "sand", "sleeve": "navy_dk", "cuff": "cyan",
-                     "belt": "gold", "gem": "purple", "gem2": "pink"},
+    # Each region's clothes colour (#658; Deovandski: "black clothing in Forway, blue in Sanbi region, red in
+    # tolerideme, Yellow in Gandew, Green in Freeish. Make that standard apply to the loan sharks as well"): the
+    # coat, sleeves and trim take the region's colour (REGION_CLOTH); each keeps his own face, hair and belt.
+    # Sanbi: the first one (long grey hair).
+    "loan_shark": {"cloth": "sanbi"},
+    # Tolerideme: bald, a thick moustache.
+    "loan_shark_2": {"cloth": "tolerideme", "hair": "bald", "hair_c": "wood_dk", "moustache": True,
+                     "shirt": "ink", "belt": "wood_dk", "gem": "gold", "gem2": "orange"},
+    # Freeish: short dark hair, an eye patch.
+    "loan_shark_3": {"cloth": "freeish", "hair": "short", "hair_c": "ink", "patch": True, "skin": "skin", "skin_lt": "tan",
+                     "shirt": "grey_lt", "belt": "grey", "gem": "red", "gem2": "cyan"},
+    # Gandew: a wide-brimmed hat over a short beard.
+    "loan_shark_4": {"cloth": "gandew", "hair": "hat", "hair_c": "wood", "hat_c": "wood_dk", "beard": True, "skin": "wood", "skin_lt": "skin",
+                     "shirt": "sand", "belt": "wood_dk", "gem": "purple", "gem2": "pink"},
 }
 
 
@@ -626,6 +635,9 @@ def draw_loan_shark(coin_y, grin=1, lean=0, look=None):
     k = {"hair": "long", "hair_c": "grey_lt", "skin": "skin", "skin_lt": "skin_lt", "vest": "tan", "trim": "purple",
          "shirt": "plum_dk", "sleeve": "grey_dk", "cuff": "purple", "belt": "gold", "gem": "blue", "gem2": "cyan"}
     k.update(look or {})
+    if k.get("cloth"):
+        main, dark, light = REGION_CLOTH[k["cloth"]]
+        k.update({"vest": main, "sleeve": dark, "trim": light, "cuff": light})
     img = new(48, 48)
     ox = lean
     cx = 24 + ox
@@ -754,6 +766,66 @@ def build_map_paper():
     path = os.path.join(OUT, "ui", "map_paper_texture.png")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     out.save(path)
+
+
+# --- The tailor (issue #658) ---------------------------------------------------------------
+# Deovandski: "add animation of a tailor sewing. Use Kianna as reference"; then "Just the image of Kianna, but not
+# actually her". An unnamed tailor in Kianna's shape (the series' Illustrations/Characters/Kianna.png): plump, a tall
+# white bucket hat with a little branch emblem, brown hair, puffed sleeves, a laced grey corset over a full skirt with
+# a pale hem. She sits behind her table, a bolt of cloth on it, and sews: her hand lifts the needle and thread, then
+# dips back into the cloth. One animation in five colourings, one per region (REGION_CLOTH): the dress, the hat's band
+# and emblem, and the cloth. A 48 x 48 frame like the guard's, tag "sew".
+
+def draw_tailor(frame, cloth):
+    main, dark, light = REGION_CLOTH[cloth]
+    img = new(48, 48)
+    cx = 22
+    for y in range(30, 46):                                   # the full skirt, to the floor
+        w = 7 + (y - 30) // 2
+        rect(img, cx - w, y, cx + w, y, main)
+    rect(img, cx - 15, 45, cx + 15, 46, "grey_lt")             # its pale hem
+    for x in range(cx - 4, cx + 5, 4):                        # folds
+        line(img, x, 33, x + (x - cx) // 3, 44, dark)
+    rect(img, cx - 6, 22, cx + 6, 30, "grey_dk")               # the laced corset
+    for y in range(23, 30, 2):
+        put(img, cx - 1, y, "ink")
+        put(img, cx + 1, y + 1, "ink")
+    rect(img, cx - 6, 21, cx + 6, 21, main)                    # the frilly neckline
+    disc(img, cx - 8, 23, 3, main)                             # puffed sleeves
+    disc(img, cx + 8, 23, 3, main)
+    put(img, cx - 9, 22, light)
+    put(img, cx + 7, 22, light)
+    hx, hy = cx - 4, 12
+    rect(img, hx - 1, hy, hx + 8, hy + 9, "wood_dk")           # brown hair
+    rect(img, hx, hy + 2, hx + 7, hy + 8, "skin_lt")           # face
+    put(img, hx + 2, hy + 4, "ink")
+    put(img, hx + 5, hy + 4, "ink")
+    rect(img, hx + 3, hy + 7, hx + 4, hy + 7, "pink_lt")       # a pleased little smile
+    rect(img, hx - 1, hy - 9, hx + 8, hy + 1, "white")         # the bucket hat
+    rect(img, hx - 1, hy - 1, hx + 8, hy, main)                # its band
+    line(img, hx + 3, hy - 7, hx + 3, hy - 3, main)            # its emblem: a little branch
+    line(img, hx + 3, hy - 5, hx + 5, hy - 7, main)
+    line(img, hx + 3, hy - 4, hx + 1, hy - 6, main)
+    rect(img, 4, 34, 43, 36, "wood")                           # the table
+    rect(img, 6, 37, 7, 46, "wood_dk")
+    rect(img, 40, 37, 41, 46, "wood_dk")
+    rect(img, 9, 30, 30, 33, light)                            # the bolt of cloth on it
+    rect(img, 9, 33, 30, 33, dark)
+    rect(img, cx - 12, 29, cx - 10, 31, "skin_lt")             # the hand holding the cloth
+    lift = [0, 3, 6, 8, 6, 3][frame]                           # the needle hand rises and dips
+    nx, ny = cx + 6 + lift // 2, 30 - lift
+    line(img, cx + 8, 24, nx, ny, main)
+    rect(img, nx - 1, ny - 1, nx + 1, ny + 1, "skin_lt")
+    line(img, nx, ny - 1, nx + 1, ny - 4, "grey_lt")           # the needle
+    line(img, nx + 1, ny - 4, cx - 2, 31, light)               # the thread back to the cloth
+    return outline(img, "ink")
+
+
+def build_tailor():
+    ms = [160, 110, 110, 220, 110, 110]
+    for cloth in REGION_CLOTH:
+        frames = [draw_tailor(f, cloth) for f in range(6)]
+        write_sheet(os.path.join(OUT, "characters", "tailor_" + cloth + ".png"), [("sew", frames, ms)])
 
 
 # --- The White Roundie (issue #161) ------------------------------------------------------------
@@ -3506,6 +3578,7 @@ def _frame(body_tags, rod_tags, i):
 def main():
     body_tags, rod_tags, tips, holds = build_sinoi()
     build_map_paper()
+    build_tailor()
     build_loan_shark()
     build_forway_guard()
     build_roundie()

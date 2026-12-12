@@ -31,10 +31,6 @@
   "en": "Squeeze the Vine",
   "t": "덩굴 짜기"
  },
- "05f8b5d36c9d": {
-  "en": "A heavy bottom-feeder. Reel it up, then keep up as it wanders.",
-  "t": "묵직한 바닥 물고기. 끌어올린 다음, 어슬렁거리는 걸 따라가요."
- },
  "06721a0a2c05": {
   "en": "Get across without being caught, with the arrows under the box: up steps forward a row, left and right sidestep, down steps back. Don't wait too long: the danger closes in.",
   "t": "상자 아래 화살표로 들키지 않고 건너요: 위는 한 줄 앞으로, 왼쪽이나 오른쪽은 옆으로 비키기, 아래는 한 걸음 물러나기. 너무 오래 기다리지 마요: 위험이 다가와요."
@@ -59,9 +55,9 @@
   "en": "A half-eaten fish cut into strips, for the backpack. On a trip it goes on the hook by itself: the next 3 bites come sooner.",
   "t": "먹다 남은 물고기를 길게 잘라 배낭에. 낚시할 때 저절로 바늘에 끼워져요: 다음 3번의 입질이 더 빨리 와요."
  },
- "0a0f83580471": {
-  "en": "A rock eel that coils into a ring. Drop through its coils, then reel against its locked bite.",
-  "t": "고리처럼 몸을 마는 바위 장어. 똬리 사이로 떨어진 뒤, 놓지 않는 이빨에 맞서 감으세요."
+ "0a0fc47ed173": {
+  "en": "A big-eyed seal that slips out of its skin. Ride after it through the swell, then hold on with two fingers.",
+  "t": "허물을 벗고 빠져나가는 눈 큰 물범. 너울을 넘어 쫓아간 뒤 두 손가락으로 잡으세요."
  },
  "0b7eaa708b04": {
   "en": "Shore",
@@ -139,6 +135,10 @@
   "en": "Otherside Strait and Aldemeri Reach",
   "t": "아더사이드 해협과 알데메리 리치"
  },
+ "161d3bd62531": {
+  "en": "A gliding sawfish that burns out. Ride its swell, keep the drift off your line, then spear it as it glides past.",
+  "t": "활공하다 지치는 톱가오리. 너울을 타고, 떠다니는 것들을 줄에서 밀어내고, 스쳐 지나갈 때 작살을 던지세요."
+ },
  "16f5a441429a": {
   "en": "Slide up and down the strip on the left to keep the lure inside the fish's depth lane, and press and hold Hold under the box. Where the lane breaks (X), let go; where it comes back (&gt;), find it and hold again.",
   "t": "왼쪽 띠를 위아래로 밀어 미끼를 물고기의 깊이 레인 안에 두고, 상자 아래의 '누르기'를 계속 누르세요. 레인이 끊기는 곳(X)에서는 손을 떼고, 다시 나타나는 곳(&gt;)에서 찾아 다시 누르세요."
@@ -166,10 +166,6 @@
  "1c953d053f5f": {
   "en": "Bagnazu",
   "t": "바그나주"
- },
- "1cbb14d16e45": {
-  "en": "A big-eyed seal that slips out of its skin. Keep up with it, then hold on with two fingers.",
-  "t": "허물을 벗고 빠져나가는 눈 큰 물범. 따라붙은 뒤 두 손가락으로 잡으세요."
  },
  "1ccdb0f0f2f8": {
   "en": "Blood Lakes and Sweetlake",
@@ -223,6 +219,10 @@
   "en": "Hash Galokamp",
   "t": "해시 갈로캄프"
  },
+ "21027fbf46f5": {
+  "en": "The armored giant of the swamps. Spear it when it surfaces, chase it down the channel, then reel it in.",
+  "t": "늪의 갑옷 거인. 떠오를 때 작살을 던지고, 물길을 따라 쫓은 뒤 감아올리세요."
+ },
  "21260dc4500e": {
   "en": "Badwater and Eastreach",
   "t": "배드워터와 이스트리치"
@@ -230,10 +230,6 @@
  "21a69413681e": {
   "en": "Tainhamu",
   "t": "타이냐무"
- },
- "228aa3eedcd0": {
-  "en": "A young island turtle (the big ones are left alone). Keep to its depth, reel it up, then hold it with two fingers.",
-  "t": "어린 섬거북(큰 것은 건드리지 않아요). 깊이를 지키고 감아올린 뒤, 두 손가락으로 잡으세요."
  },
  "228bf17589c7": {
   "en": "Hash Trutawa",
@@ -355,10 +351,6 @@
   "en": "Stormwater and Otherside Strait",
   "t": "스톰워터와 아더사이드 해협"
  },
- "3d2c23d11181": {
-  "en": "A laughing scavenger shark. Spear it as it circles, then reel it in.",
-  "t": "웃는 청소부 상어. 맴돌 때 작살을 던지고 감아올리세요."
- },
  "3d8a99c63de9": {
   "en": "At an inn, at home, in a city, by a fire on the road or on a boat, Sinoi makes things out of the junk that comes up on the line. Each craft takes an energy bar, and its game decides how it comes out.",
   "t": "여관에서, 집에서, 도시에서, 길 위 모닥불 곁이나 배 위에서, 시노이는 낚싯줄에 걸려 올라온 잡동사니로 물건을 만들어요. 만들 때마다 기력 1칸이 들고, 그 게임이 결과를 정해요."
@@ -394,6 +386,10 @@
  "43ca258fdd6e": {
   "en": "If the Fihi of Lukewarm Lake eat people, the Hash ones eat boats. A bounty for the bold.",
   "t": "루크웜 호수의 피히가 사람을 먹는다면, 해시 피히는 배를 먹어요. 대담한 자를 위한 현상금."
+ },
+ "44398e4c4275": {
+  "en": "An ambush hunter of the reeds. Cut it out of the weeds, then scoop it up as it leaps.",
+  "t": "갈대 속의 매복 사냥꾼. 수초에서 잘라 내고, 뛰어오를 때 건져 올리세요."
  },
  "45b05e97db40": {
   "en": "Hash Topiela",
@@ -487,10 +483,6 @@
   "en": "Where",
   "t": "어디서"
  },
- "5416effa2120": {
-  "en": "An ambush hunter of the reeds. Cut it out of the weeds, then reel it in.",
-  "t": "갈대 속의 매복 사냥꾼. 수초에서 잘라 내고 감아올리세요."
- },
  "55a63328ec6d": {
   "en": "Falls, river",
   "t": "폭포, 강"
@@ -579,6 +571,10 @@
   "en": "Crab Thieves",
   "t": "게 도둑"
  },
+ "60e2c2efe291": {
+  "en": "An owl-eyed night fish. Jig it up through the ice, then keep it in the current as it glides away.",
+  "t": "올빼미 눈의 밤 물고기. 얼음 아래에서 까딱여 올리고, 미끄러져 달아날 때 물살 안에 붙잡아 두세요."
+ },
  "64042b4ddcb5": {
   "en": "Shake the phone to fill the meter: the harder you shake, the faster it fills. No motion sensor? Rub back and forth under the box instead.",
   "t": "폰을 흔들어 게이지를 채워요: 세게 흔들수록 빨리 차요. 모션 센서가 없나요? 박스 아래를 앞뒤로 문지르세요."
@@ -619,6 +615,10 @@
   "en": "Braid in time: tap the drum as each note reaches the circle, cyan notes on the centre, black notes on the edge, big notes on both at once.",
   "t": "박자에 맞춰 꼬아요: 음표가 원에 닿을 때 북을 쳐요. 하늘색 음표는 가운데, 검은 음표는 테두리, 큰 음표는 둘 다 동시에."
  },
+ "6bdd183fc26b": {
+  "en": "A heavy-souled sunfish. Steer the lure down to it, tap through its ink, then reel up the weight.",
+  "t": "영혼이 무거운 개복치. 미끼를 내려 다가가고, 먹물을 탭으로 헤치고, 그 무게를 감아올리세요."
+ },
  "6c949ab8d515": {
   "en": "Badwater is where the Hash things die. The Samiena eats them, and doesn't get sick. At night it giggles under the hull.",
   "t": "배드워터는 해시 생물이 죽는 곳이에요. 사미에나는 그걸 먹고도 병나지 않아요. 밤이면 선체 아래서 킥킥대요."
@@ -634,10 +634,6 @@
  "6f42b0e32e92": {
   "en": "Tap Tempo",
   "t": "탭 템포"
- },
- "6f45b0a51614": {
-  "en": "A tusked sea cow. Reel it out of the meadow, shake it loose from the seabed, then follow its wake.",
-  "t": "엄니가 난 바다소. 해초밭에서 감아내고, 해저에서 흔들어 떼어 낸 뒤, 물결 자국을 따라가세요."
  },
  "6fc94a23629f": {
   "en": "Thumbs: keep one on each square. They drift at different speeds.",
@@ -674,10 +670,6 @@
  "7abdcf5cd29b": {
   "en": "Into the School",
   "t": "물고기 떼 속으로"
- },
- "7adb8bb28667": {
-  "en": "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Follow its wake, survive its runs, then match its tail beat.",
-  "t": "빠르고 힘세지만 금방 지쳐요: 싸움의 각 단계는 한가운데서 절정에 달해요. 물살 자국을 따라가고, 돌진을 버티고, 꼬리 박자를 맞추세요."
  },
  "7c5c592ba19c": {
   "en": "Lake",
@@ -763,9 +755,13 @@
   "en": "Spring",
   "t": "봄"
  },
- "89c13bb70fc3": {
-  "en": "A heavy-souled sunfish. Steer the lure down to it, shake through its ink, then reel up the weight.",
-  "t": "영혼이 무거운 개복치. 미끼를 내려 다가가고, 먹물 속에서 흔들어 빠져나온 뒤, 그 무게를 감아올리세요."
+ "89f98c0f999a": {
+  "en": "A bear of a grouper. Slide out of its reef cave, keep to its depth as it pulls down, then shake out of its hug.",
+  "t": "곰 같은 그루퍼. 산호 동굴에서 빠져나오고, 아래로 끌어당길 때 깊이를 지킨 뒤, 포옹에서 흔들어 빠져나오세요."
+ },
+ "8b424fcfebc8": {
+  "en": "A rock eel that coils into a ring. Drop through its coils, then untangle the knots it tied in your line.",
+  "t": "고리처럼 몸을 마는 바위 장어. 똬리 사이로 떨어진 뒤, 낚싯줄에 묶어 놓은 매듭을 푸세요."
  },
  "8c57f67e31d2": {
   "en": "Fogwater and Aldemeri Reach",
@@ -811,9 +807,9 @@
   "en": "Shadow Taps",
   "t": "그림자 탭"
  },
- "93d28e352ba3": {
-  "en": "A platypus-eel that stores elemental energy and lets it out in shocks. Follow its wake, ride out the shocks, then reel it in before it bites back.",
-  "t": "원소 에너지를 모았다가 전기 충격으로 내보내는 오리너구리장어. 물살 자국을 따라가고, 충격을 버티고, 되물리기 전에 감아올려요."
+ "9478679ae1fa": {
+  "en": "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Cast far out to it, ride its swell, then match its tail beat.",
+  "t": "빠르고 힘세지만 금방 지쳐요: 싸움의 각 단계는 한가운데서 절정에 달해요. 멀리 던져 닿게 하고, 너울을 타고, 꼬리 박자를 맞추세요."
  },
  "94f8b3c408cf": {
   "en": "Forway",
@@ -826,6 +822,10 @@
  "987b9ced08d4": {
   "en": "Day",
   "t": "낮"
+ },
+ "99a11349fe11": {
+  "en": "A tusked sea cow. Cut it out of the seagrass meadow, shake it loose from the seabed, then follow its wake.",
+  "t": "엄니가 난 바다소. 해초밭에서 잘라 내고, 해저에서 흔들어 떼어 낸 뒤, 물결 자국을 따라가세요."
  },
  "99c2c18b7392": {
   "en": "Rusiara",
@@ -863,6 +863,10 @@
   "en": "Every hooked fish is fought in the fight box, one mini-game per section. This is how each one plays.",
   "t": "걸린 물고기는 모두 파이트 박스에서 싸우며, 구간마다 미니게임이 하나씩 있습니다. 각각의 방법은 이렇습니다."
  },
+ "9e7d8808f982": {
+  "en": "A platypus-eel that stores elemental energy and lets it out in shocks. Tap its shadow as it darts, ride out the shocks, then reel it in before it bites back.",
+  "t": "원소 에너지를 모았다가 전기 충격으로 내보내는 오리너구리장어. 내달리는 그림자를 탭하고, 충격을 버티고, 되물리기 전에 감아올려요."
+ },
  "a0af8a5133dd": {
   "en": "Run for It",
   "t": "냅다 뛰어"
@@ -890,10 +894,6 @@
  "a464c6a5b294": {
   "en": "Nykuma",
   "t": "니쿠마"
- },
- "a5034532dff2": {
-  "en": "The armored giant of the swamps. Spear it when it surfaces, shake it out of its curl, then reel it in.",
-  "t": "늪의 갑옷 거인. 떠오를 때 작살을 던지고, 몸 말기에서 흔들어 풀어낸 뒤 감아올리세요."
  },
  "a51eeb40b515": {
   "en": "The worst thing in Lukewarm Lake, at night. Its shocks come faster, and it never tires.",
@@ -923,10 +923,6 @@
   "en": "A water horse with a sticky mane. Untangle the line from its mane before it drags the lure down.",
   "t": "갈기가 끈적한 물말. 미끼를 끌고 들어가기 전에 갈기에서 줄을 풀어내세요."
  },
- "af10ecd63d31": {
-  "en": "An owl-eyed night fish. Jig it up through the ice, then keep up as it glides away.",
-  "t": "올빼미 눈의 밤 물고기. 얼음 아래에서 까딱여 올리고, 미끄러져 달아나는 것을 따라가세요."
- },
  "afafc05ed7d4": {
   "en": "Rakuja Gel",
   "t": "라쿠자 젤"
@@ -938,6 +934,10 @@
  "b0bac64d5a5c": {
   "en": "A grouper the size of a bear sits in its reef cave and opens its mouth, and the water just goes in. Divers too.",
   "t": "곰만 한 그루퍼가 산호 동굴에 앉아 입을 벌리면 물이 그냥 들어가요. 잠수부도요."
+ },
+ "b0e2b642cbbd": {
+  "en": "A swamp catfish twice its size. Land the lure by it, reel it up, then chase it down.",
+  "t": "두 배 크기의 늪 메기. 미끼를 곁에 떨어뜨리고, 끌어올리고, 끝까지 쫓아가요."
  },
  "b1659f8a6416": {
   "en": "Deep ocean, near the deltas",
@@ -1087,10 +1087,6 @@
   "en": "Depth Lane",
   "t": "수심 레인"
  },
- "c885c6c81c1f": {
-  "en": "It sings its prey to the water. Follow its wake, then keep its song.",
-  "t": "노래로 먹이를 물가로 불러요. 물결 자국을 따라가고, 노래에 맞추세요."
- },
  "c8d480b49ff6": {
   "en": "Trace the knot from the green dot to the end without slipping off. It spins and squiggles: take it steady.",
   "t": "초록 점부터 끝까지 벗어나지 않고 매듭을 따라 그려요. 돌고 꼬불거려요: 차분하게."
@@ -1146,14 +1142,6 @@
  "d64235b4c774": {
   "en": "Hash Ormorea",
   "t": "해시 오르모레아"
- },
- "d7aab67772f6": {
-  "en": "A frilly pink river dolphin that shows you what you want to see. Keep to its true colour, its wake and its depth.",
-  "t": "보고 싶은 것을 보여 주는, 주름 아가미가 달린 분홍 강돌고래. 진짜 색, 물결 자국, 깊이를 지키세요."
- },
- "d7e3b9bf3c1d": {
-  "en": "A gliding sawfish that burns out. Ride its swell, chase its wake, then reel it in.",
-  "t": "활공하다 지치는 톱가오리. 너울을 타고, 물결 자국을 쫓고, 감아올리세요."
  },
  "d7e410d241a2": {
   "en": "Ambiru",
@@ -1227,9 +1215,21 @@
   "en": "The jelly on its head glows purple and hums. In the water it can shake your insides loose; on deck it just ruins your compass.",
   "t": "머리의 젤리가 보랏빛으로 빛나며 웅웅거려요. 물속에서는 속을 뒤흔들 수 있고, 갑판 위에서는 나침반만 망가뜨려요."
  },
+ "df6ed9906577": {
+  "en": "A heavy bottom-feeder. Land the lure by it, then reel it up.",
+  "t": "묵직한 바닥 물고기. 미끼를 곁에 떨어뜨린 다음 끌어올려요."
+ },
+ "e02b3355f885": {
+  "en": "A young island turtle (the big ones are left alone). Keep to its depth, shoo the crabs off it, then hold it with two fingers.",
+  "t": "어린 섬거북(큰 것은 건드리지 않아요). 깊이를 지키고, 게를 쫓아낸 뒤, 두 손가락으로 잡으세요."
+ },
  "e09659529d47": {
   "en": "Hash Tarukapa",
   "t": "해시 타루카파"
+ },
+ "e0ce9647bc2b": {
+  "en": "A frilly pink river dolphin that shows you what you want to see. Keep to its true colour, tap its true shadow, then keep to its depth.",
+  "t": "보고 싶은 것을 보여 주는, 주름 아가미가 달린 분홍 강돌고래. 진짜 색을 지키고, 진짜 그림자를 탭하고, 깊이를 지키세요."
  },
  "e0d838684443": {
   "en": "Hash Bozumola",
@@ -1247,6 +1247,10 @@
   "en": "Cruro Swamps and Forkwaters",
   "t": "크루로 늪과 포크워터스"
  },
+ "e771c78345d8": {
+  "en": "It sings its prey to the water. Ride the swell of its song, then keep its beat.",
+  "t": "노래로 먹이를 물가로 불러요. 노래의 너울을 타고, 박자에 맞추세요."
+ },
  "e7b6740fb2b6": {
   "en": "Otherside Strait",
   "t": "아더사이드 해협"
@@ -1262,10 +1266,6 @@
  "ea2214c6f603": {
   "en": "Hash Zanfuku",
   "t": "해시 잔후쿠"
- },
- "eba0406f021c": {
-  "en": "A swamp catfish twice its size. Reel it up, keep up as it wanders, then chase it down.",
-  "t": "두 배 크기의 늪 메기. 끌어올리고, 어슬렁거리는 걸 따라가고, 끝까지 쫓아가요."
  },
  "ec7d5c20cb55": {
   "en": "Deltacross has fish fights. Two Galokamps go in a bowl, the combs go up, and the whole tavern throws Pearls on the table.",
@@ -1295,6 +1295,10 @@
   "en": "Galokamp",
   "t": "갈로캄프"
  },
+ "f0535ece29f3": {
+  "en": "A laughing scavenger shark. Spear it as it circles, then keep the scraps it chases off your line.",
+  "t": "웃는 청소부 상어. 맴돌 때 작살을 던지고, 쫓아오는 찌꺼기를 줄에서 밀어내세요."
+ },
  "f08a828ccc75": {
   "en": "It takes a strong fisher to land two a day, unless you're from the one family the True Sanbi King blessed. Ask the docks about their daily prayer dance.",
   "t": "하루에 두 마리를 낚으려면 힘센 낚시꾼이어야 해요. 진정한 산비 왕이 축복한 그 가문 출신이 아니라면요. 부두에 매일 추는 기도의 춤에 대해 물어보세요."
@@ -1302,10 +1306,6 @@
  "f0b65e7b6ba5": {
   "en": "Every fish in the game, easiest first. Each one bites in its own waters and at its own hours, and the seasons change how often.",
   "t": "게임 속 모든 물고기를 쉬운 순서로. 물고기마다 무는 물과 시간이 있고, 계절에 따라 얼마나 자주 무는지가 달라집니다."
- },
- "f16e8f239ee3": {
-  "en": "A bear of a grouper. Slide out of its reef cave, reel against its pull, then shake out of its hug.",
-  "t": "곰 같은 그루퍼. 산호 동굴에서 빠져나오고, 빨아들이는 힘에 맞서 감은 뒤, 포옹에서 흔들어 빠져나오세요."
  },
  "f17f3695ecb6": {
   "en": "Lyngame",
