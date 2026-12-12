@@ -1,0 +1,15 @@
+{
+	"_about": [
+		"Hold to play (issue #541; Deovandski, 2026-12-11, on Dave the Diver's Automate button tapping: \"yes!\", and \"It will be good to test the variant of it on these\": the three Ready games).",
+		"An accessibility setting (Settings › Hold to play, kept with the controls in user://controls.json): in the games listed here, a finger held down anywhere plays the tiring part.",
+		"rub: the held finger rubs back and forth by itself, a good steady rub (Shake Rub; on a phone it stands in for shaking).",
+		"follow: the held finger glides towards where the game wants it, at 'pull' box widths a second; the player can still steer.",
+		"FightStage does it (scripts/fight/hold_to_play.gd), so no game's own script changes."
+	],
+	"pull": 0.9,
+	"games": {
+		"shake_rub": "rub",
+		"slide_guide": "follow",
+		"wake_trail": "follow"
+	}
+}

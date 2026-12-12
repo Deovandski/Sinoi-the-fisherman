@@ -3058,6 +3058,13 @@ msgstr "抓紧了"
 msgid "Hold to pay out line, let go to cast. Land the lure inside the ripple: the middle is best."
 msgstr "按住放线，松开抛竿。把鱼饵落在涟漪里：正中最好。"
 
+#, c-format
+msgid "Hold to play: %s"
+msgstr "按住来玩：%s"
+
+msgid "Hold to play: keep a finger down"
+msgstr "按住来玩：一直按着一根手指"
+
 #. data/crafting.json: squeeze_the_vine.hint (how to play it)
 msgid "Hold to squeeze the vine, let go before the gel spurts out. Land the drop inside the ripple: the middle is best."
 msgstr "按住挤压藤蔓，在凝胶喷出来之前松手。让那一滴落进涟漪里：正中最好。"
@@ -5299,6 +5306,9 @@ msgstr "影子点击"
 #. data/fight_modes.json: shake_rub.name
 msgid "Shake"
 msgstr "摇晃"
+
+msgid "Shake and follow games play by holding a finger down."
+msgstr "摇晃和跟随类游戏，按住一根手指就能玩。"
 
 msgid "Shake the phone"
 msgstr "摇晃手机"

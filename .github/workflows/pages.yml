@@ -62,6 +62,7 @@ jobs:
           ~/godot/godot --headless --path game -s res://tests/test_pad_input.gd
           ~/godot/godot --headless --path game -s res://tests/test_button_glyph.gd
           ~/godot/godot --headless --path game -s res://tests/test_prompts.gd
+          ~/godot/godot --headless --path game -s res://tests/test_hold_to_play.gd
           ~/godot/godot --headless --path game -s res://tests/test_stress.gd
           ~/godot/godot --headless --path game -s res://tests/test_fishing_scene.gd
           ~/godot/godot --headless --path game -s res://tests/test_backpack.gd

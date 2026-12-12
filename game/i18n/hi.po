@@ -3099,6 +3099,13 @@ msgstr "कसकर पकड़ें"
 msgid "Hold to pay out line, let go to cast. Land the lure inside the ripple: the middle is best."
 msgstr "डोरी छोड़ने के लिए दबाए रखें, फेंकने के लिए छोड़ें। चारा लहर के घेरे के अंदर गिराएँ: बीच सबसे अच्छा।"
 
+#, c-format
+msgid "Hold to play: %s"
+msgstr "दबाकर खेलें: %s"
+
+msgid "Hold to play: keep a finger down"
+msgstr "दबाकर खेलें: एक उँगली टिकाए रखें"
+
 #. data/crafting.json: squeeze_the_vine.hint (how to play it)
 msgid "Hold to squeeze the vine, let go before the gel spurts out. Land the drop inside the ripple: the middle is best."
 msgstr "बेल निचोड़ने के लिए दबाए रखो, जेल के फूटने से पहले छोड़ दो। बूँद को लहर के अंदर गिराओ: बीच सबसे अच्छा है।"
@@ -5349,6 +5356,9 @@ msgstr "परछाईं टैप"
 #. data/fight_modes.json: shake_rub.name
 msgid "Shake"
 msgstr "हिलाना"
+
+msgid "Shake and follow games play by holding a finger down."
+msgstr "हिलाने और पीछा करने वाले खेल एक उँगली टिकाए रखकर खेले जाते हैं।"
 
 msgid "Shake the phone"
 msgstr "फ़ोन हिलाएँ"

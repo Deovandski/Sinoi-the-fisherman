@@ -1,8 +1,4 @@
 {
- "0df19719dc4a": {
-  "en": "<strong>Controls</strong> (Settings): if you change the controller's buttons, the keys or the button style, the game keeps your choice in a small file on your device, apart from your save. Nothing is sent; Reset to default deletes it.",
-  "t": "<strong>操作</strong>（設定）：コントローラーのボタンやキー、ボタンの表示を変えると、ゲームはその選択をセーブとは別の小さなファイルに端末内で保存します。何も送信されません。「初期設定に戻す」で削除されます。"
- },
  "10bd24be98fd": {
   "en": "When you <strong>export</strong> a save, the game writes a JSON file to the place you choose (or your downloads, or your clipboard). When you <strong>import</strong> one, it reads only the file you pick.",
   "t": "セーブを<strong>エクスポート</strong>すると、ゲームはあなたが選んだ場所（またはダウンロードフォルダかクリップボード）に JSON ファイルを書き出します。<strong>インポート</strong>するときは、あなたが選んだファイルだけを読み込みます。"
@@ -30,6 +26,10 @@
  "36f800782dd2": {
   "en": "This website",
   "t": "このウェブサイト"
+ },
+ "437feecb8770": {
+  "en": "<strong>Controls</strong> (Settings): if you change the controller's buttons, the keys or the button style, or turn on Hold to play, the game keeps your choice in a small file on your device, apart from your save. Nothing is sent; Reset to default deletes it.",
+  "t": "<strong>操作</strong>（設定）：コントローラーのボタンやキー、ボタンの表示を変えたり、「長押しでプレイ」をオンにしたりすると、ゲームはその選択をセーブとは別の小さなファイルに端末内で保存します。何も送信されません。「初期設定に戻す」で削除されます。"
  },
  "485466b1b576": {
   "en": "Last updated December 10, 2026. Copyright (c) 2026, Deovandski Skibinski Junior.",

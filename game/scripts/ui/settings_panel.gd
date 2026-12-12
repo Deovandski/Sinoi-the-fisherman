@@ -22,6 +22,7 @@ func build() -> void:
 	box.add_child(_language_row())
 	box.add_child(_battery_row())
 	box.add_child(_controls_row())
+	box.add_child(_hold_row())
 	box.add_child(_report_row())
 	var done := Button.new()
 	done.text = tr("Done")
@@ -149,6 +150,27 @@ func _controls_row() -> VBoxContainer:
 	b.icon = HudIcons.icon("gamepad")
 	col.add_child(b)
 	col.add_child(label(tr("Change the controller's buttons and the keys."), 7, Color("9fc3d6"), true))
+	return col
+
+
+## Hold to play (issue #541; like Dave the Diver's Automate button tapping):
+## in some games, holding a finger down plays the tiring part.
+func _hold_row() -> VBoxContainer:
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 1)
+	var pad := get_node("/root/PadInput")
+	var flip := UiParts.small_button("", func(): pass)
+	flip.toggle_mode = true
+	flip.set_pressed_no_signal(bool(pad.hold_to_play))
+	var show := func(on: bool) -> void:
+		flip.text = tr("Hold to play: %s") % (tr("On") if on else tr("Off"))
+	show.call(bool(pad.hold_to_play))
+	flip.toggled.connect(func(on: bool):
+		pad.set_hold_to_play(on)
+		Sound.play("ui_tap")
+		show.call(on))
+	col.add_child(flip)
+	col.add_child(label(tr("Shake and follow games play by holding a finger down."), 7, Color("9fc3d6"), true))
 	return col
 
 

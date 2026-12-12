@@ -1,8 +1,4 @@
 {
- "0df19719dc4a": {
-  "en": "<strong>Controls</strong> (Settings): if you change the controller's buttons, the keys or the button style, the game keeps your choice in a small file on your device, apart from your save. Nothing is sent; Reset to default deletes it.",
-  "t": "<strong>Commandes</strong> (Réglages) : si tu changes les boutons de la manette, les touches ou le style des boutons, le jeu garde ton choix dans un petit fichier sur ton appareil, à part de ta sauvegarde. Rien n'est envoyé ; Réinitialiser le supprime."
- },
  "10bd24be98fd": {
   "en": "When you <strong>export</strong> a save, the game writes a JSON file to the place you choose (or your downloads, or your clipboard). When you <strong>import</strong> one, it reads only the file you pick.",
   "t": "Quand tu <strong>exportes</strong> une sauvegarde, le jeu écrit un fichier JSON à l'endroit que tu choisis (ou dans tes téléchargements, ou ton presse-papiers). Quand tu en <strong>importes</strong> une, il lit seulement le fichier que tu choisis."
@@ -30,6 +26,10 @@
  "36f800782dd2": {
   "en": "This website",
   "t": "Ce site"
+ },
+ "437feecb8770": {
+  "en": "<strong>Controls</strong> (Settings): if you change the controller's buttons, the keys or the button style, or turn on Hold to play, the game keeps your choice in a small file on your device, apart from your save. Nothing is sent; Reset to default deletes it.",
+  "t": "<strong>Commandes</strong> (Réglages) : si tu changes les boutons de la manette, les touches ou le style des boutons, ou si tu actives Maintenir pour jouer, le jeu garde ton choix dans un petit fichier sur ton appareil, à part de ta sauvegarde. Rien n'est envoyé ; Réinitialiser le supprime."
  },
  "485466b1b576": {
   "en": "Last updated December 10, 2026. Copyright (c) 2026, Deovandski Skibinski Junior.",
