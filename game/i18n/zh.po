@@ -2689,6 +2689,7 @@ msgstr "烤幼年%s"
 msgid "Grill the %s"
 msgstr "烤%s"
 
+#. data/fight_modes.json: grill_spit.name
 #. data/land_games.json: grill_fish.name (a land game: Sinoi off the line)
 msgid "Grill the Fish"
 msgstr "烤鱼"
@@ -3492,6 +3493,9 @@ msgstr "最多钓"
 msgid "Language"
 msgstr "语言"
 
+msgid "Late"
+msgstr "晚了"
+
 #. data/inns.json: names.Wingarest.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Lazy Morning Hotel"
 msgstr "莱齐莫宁酒店"
@@ -4274,6 +4278,9 @@ msgstr "关"
 #. data/water_map.json: S5.where
 msgid "Off Freeish's south coast, between Cliffbay and Cocona Island."
 msgstr "弗里伊什南岸外海，克利夫贝与科科纳岛之间。"
+
+msgid "Off the beat"
+msgstr "没踩上节拍"
 
 #. data/road_events.json: guards_fishing.text (an event on the road; kid friendly, plain words)
 msgid "Off-duty Sanbi guards are fishing by the road and share their tricks."
@@ -5326,6 +5333,9 @@ msgstr "把它们吓跑！"
 msgid "Schools flash past the Sanbi docks every morning: the first fish most Sanbi fishers ever land."
 msgstr "每天早上鱼群都会掠过桑比码头：几乎每个桑比渔夫钓到的第一条鱼。"
 
+msgid "Scorched!"
+msgstr "烤焦了！"
+
 msgid "*scribble scribble*"
 msgstr "*唰唰唰*"
 
@@ -6132,6 +6142,10 @@ msgstr "点一个地方，看看怎么去。"
 msgid "Tap a zone. Each one fishes as its own water."
 msgstr "点一个海域。每个海域都是一片不同的水域。"
 
+#. data/fight_modes.json: grill_spit.hint
+msgid "Tap as the ring meets the spit's handle, on every beat. Keep a perfect rhythm and it sizzles and steams; miss a beat and that side scorches."
+msgstr "每一拍，当圈碰到烤叉把手时就点。节奏完美就会滋滋作响、冒出蒸汽；漏一拍，那一面就烤焦。"
+
 #. data/fight_modes.json: beat_notes.hint
 msgid "Tap each circle as its ring closes, in number order. Drag circles: hold and follow the ball."
 msgstr "在每个圆圈的外环收拢时按顺序点击它。拖拽圆圈：按住并跟着球走。"
@@ -6171,6 +6185,9 @@ msgstr "点一下去看看。"
 
 msgid "Tap to wake up"
 msgstr "点一下醒来"
+
+msgid "Tap with the beat"
+msgstr "跟着节拍点"
 
 #. data/fish.json: tarukapa.name
 msgid "Tarukapa"
@@ -6819,8 +6836,8 @@ msgid "Turn the coral!"
 msgstr "转动珊瑚！"
 
 #. data/land_games.json: grill_fish.hint (how to play it)
-msgid "Turn the spit: slide your finger around the disc the way the arrows go. Too slow and it burns. When the fire flares up, the rim turns red: ease off. When the coals die down, turn fast!"
-msgstr "转动烤叉：沿箭头方向用手指绕圆盘滑动。太慢会烤焦。火苗窜起时边缘变红：放慢。炭火变弱时，快转！"
+msgid "Turn the spit to the beat: tap as the ring meets the handle. Keep a perfect rhythm and it sizzles and steams. Miss a beat and that side scorches."
+msgstr "跟着节拍转烤叉：圈碰到把手时就点。节奏完美就会滋滋作响、冒出蒸汽。漏一拍，那一面就烤焦。"
 
 #. data/fight_modes.json: twin_drift.name
 msgid "Twin Drift"
