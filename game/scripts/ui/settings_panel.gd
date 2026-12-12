@@ -149,13 +149,20 @@ const QUIT_TINT := Color(1.0, 0.45, 0.42)
 var _save_status: Label
 
 
+## The SaveManager autoload, looked up rather than named: a script that
+## names an autoload doesn't compile in the -s test scripts, which open
+## Settings too (#661).
+func _saves() -> Node:
+	return get_node("/root/SaveManager")
+
+
 func _save_rows() -> void:
 	box.add_child(label(tr("Keep a copy of your game, bring one back, or start over."), 7, Color("9fc3d6"), true))
 	var row := UiParts.flow_row()
-	row.add_child(UiParts.small_button(tr("Export save"), SaveManager.export_save))
-	row.add_child(UiParts.small_button(tr("Import save"), SaveManager.import_save))
+	row.add_child(UiParts.small_button(tr("Export save"), _saves().export_save))
+	row.add_child(UiParts.small_button(tr("Import save"), _saves().import_save))
 	if not OS.has_feature("web"):
-		row.add_child(UiParts.small_button(tr("Paste save"), SaveManager.import_from_clipboard))
+		row.add_child(UiParts.small_button(tr("Paste save"), _saves().import_from_clipboard))
 	box.add_child(row)
 	var reset := UiParts.small_button(tr("Reset save"), ask_reset)
 	reset.self_modulate = QUIT_TINT
@@ -163,10 +170,10 @@ func _save_rows() -> void:
 	box.add_child(reset)
 	_save_status = label("", 7, Color("ffe08a"), true)
 	box.add_child(_save_status)
-	if not SaveManager.message.is_connected(_on_save_message):
-		SaveManager.message.connect(_on_save_message)
-	if not SaveManager.changed.is_connected(_on_save_changed):
-		SaveManager.changed.connect(_on_save_changed)
+	if not _saves().message.is_connected(_on_save_message):
+		_saves().message.connect(_on_save_message)
+	if not _saves().changed.is_connected(_on_save_changed):
+		_saves().changed.connect(_on_save_changed)
 
 
 ## Asks before erasing the game (issue #648).
@@ -177,7 +184,7 @@ func ask_reset() -> void:
 
 
 func reset_save() -> void:
-	SaveManager.reset()
+	_saves().reset()
 	_on_save_message(tr("Save reset."))
 
 
@@ -194,10 +201,13 @@ func _on_save_changed() -> void:
 
 
 func _exit_tree() -> void:
-	if SaveManager.message.is_connected(_on_save_message):
-		SaveManager.message.disconnect(_on_save_message)
-	if SaveManager.changed.is_connected(_on_save_changed):
-		SaveManager.changed.disconnect(_on_save_changed)
+	var saves := get_node_or_null("/root/SaveManager")
+	if saves == null:
+		return
+	if saves.message.is_connected(_on_save_message):
+		saves.message.disconnect(_on_save_message)
+	if saves.changed.is_connected(_on_save_changed):
+		saves.changed.disconnect(_on_save_changed)
 
 
 ## Back (B, Android's back, Esc): from a group to the list first (#608).
