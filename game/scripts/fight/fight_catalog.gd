@@ -6,10 +6,20 @@ extends RefCounted
 const PATH := "res://data/fight_modes.json"
 
 static var _entries: Array = []
+static var _fish: Array = []
 static var _box := {}
 
 
+## The fish games: every mode but a land game's own engine ("land_only",
+## like Grill the Fish's spit, #602), which no fish plays.
 static func entries() -> Array:
+	if _fish.is_empty():
+		_fish = all_entries().filter(func(e): return not e.get("land_only", false))
+	return _fish
+
+
+## Every mode, the land games' own engines too.
+static func all_entries() -> Array:
 	if _entries.is_empty():
 		var file := FileAccess.open(PATH, FileAccess.READ)
 		if file == null:
@@ -61,7 +71,7 @@ const KINDS := ["follow", "slide", "tap", "timing", "swipe", "shake"]
 
 
 static func entry(id: String) -> Dictionary:
-	for e in entries():
+	for e in all_entries():
 		if e.id == id:
 			return e
 	return {}

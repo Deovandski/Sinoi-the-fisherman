@@ -63,6 +63,17 @@
 			"gap": 0
 		},
 		{
+			"id": "grill_spit",
+			"name": "Grill the Fish",
+			"script": "res://scripts/fight/modes/grill_spit.gd",
+			"land_only": true,
+			"fingers": 1,
+			"kind": "timing",
+			"hint": "Tap as the ring meets the spit's handle, on every beat. Keep a perfect rhythm and it sizzles and steams; miss a beat and that side scorches.",
+			"gap": 0,
+			"tuning": {"beat": [0.75, 0.55], "drift": [0.0, 0.12], "perfect": [0.08, 0.06], "good": [0.2, 0.15], "fill": [0.05, 0.04], "good_fill": 0.7, "streak_bonus": 0.25, "drain": [0.04, 0.06]}
+		},
+		{
 			"id": "reel_spin",
 			"name": "Reel Spin",
 			"script": "res://scripts/fight/modes/reel_spin.gd",

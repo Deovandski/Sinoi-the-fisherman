@@ -2689,6 +2689,7 @@ msgstr "Nướng %s non"
 msgid "Grill the %s"
 msgstr "Nướng %s"
 
+#. data/fight_modes.json: grill_spit.name
 #. data/land_games.json: grill_fish.name (a land game: Sinoi off the line)
 msgid "Grill the Fish"
 msgstr "Nướng cá"
@@ -3492,6 +3493,9 @@ msgstr "Kéo được tới"
 msgid "Language"
 msgstr "Ngôn ngữ"
 
+msgid "Late"
+msgstr "Trễ"
+
 #. data/inns.json: names.Wingarest.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Lazy Morning Hotel"
 msgstr "Lazy Morning Hotel"
@@ -4274,6 +4278,9 @@ msgstr "Tắt"
 #. data/water_map.json: S5.where
 msgid "Off Freeish's south coast, between Cliffbay and Cocona Island."
 msgstr "Ngoài bờ biển phía nam Freeish, giữa Cliffbay và Cocona Island."
+
+msgid "Off the beat"
+msgstr "Lệch nhịp"
 
 #. data/road_events.json: guards_fishing.text (an event on the road; kid friendly, plain words)
 msgid "Off-duty Sanbi guards are fishing by the road and share their tricks."
@@ -5326,6 +5333,9 @@ msgstr "Đuổi chúng đi!"
 msgid "Schools flash past the Sanbi docks every morning: the first fish most Sanbi fishers ever land."
 msgstr "Mỗi sáng từng đàn lướt qua bến tàu Sanbi: con cá đầu tiên của gần như mọi ngư dân Sanbi."
 
+msgid "Scorched!"
+msgstr "Cháy rồi!"
+
 msgid "*scribble scribble*"
 msgstr "*nguệch ngoạc*"
 
@@ -6132,6 +6142,10 @@ msgstr "Chạm vào một nơi để xem đường đi."
 msgid "Tap a zone. Each one fishes as its own water."
 msgstr "Chạm vào một vùng. Mỗi vùng là một vùng nước riêng để câu."
 
+#. data/fight_modes.json: grill_spit.hint
+msgid "Tap as the ring meets the spit's handle, on every beat. Keep a perfect rhythm and it sizzles and steams; miss a beat and that side scorches."
+msgstr "Chạm khi vòng gặp tay quay của xiên, mỗi nhịp. Giữ nhịp hoàn hảo thì nó xèo xèo và bốc hơi; lỡ một nhịp thì mặt đó bị cháy."
+
 #. data/fight_modes.json: beat_notes.hint
 msgid "Tap each circle as its ring closes, in number order. Drag circles: hold and follow the ball."
 msgstr "Chạm từng vòng tròn khi vòng ngoài khép lại, theo thứ tự số. Vòng kéo: giữ và đi theo quả bóng."
@@ -6171,6 +6185,9 @@ msgstr "Chạm để ghé thăm."
 
 msgid "Tap to wake up"
 msgstr "Chạm để thức dậy"
+
+msgid "Tap with the beat"
+msgstr "Chạm theo nhịp"
 
 #. data/fish.json: tarukapa.name
 msgid "Tarukapa"
@@ -6819,8 +6836,8 @@ msgid "Turn the coral!"
 msgstr "Xoay san hô!"
 
 #. data/land_games.json: grill_fish.hint (how to play it)
-msgid "Turn the spit: slide your finger around the disc the way the arrows go. Too slow and it burns. When the fire flares up, the rim turns red: ease off. When the coals die down, turn fast!"
-msgstr "Xoay xiên: trượt ngón tay quanh đĩa theo hướng mũi tên. Chậm quá là cháy. Khi lửa bùng lên, viền hóa đỏ: chậm lại. Khi than lụi đi, xoay nhanh!"
+msgid "Turn the spit to the beat: tap as the ring meets the handle. Keep a perfect rhythm and it sizzles and steams. Miss a beat and that side scorches."
+msgstr "Xoay xiên theo nhịp: chạm khi vòng gặp tay quay. Giữ nhịp hoàn hảo thì nó xèo xèo và bốc hơi. Lỡ một nhịp thì mặt đó bị cháy."
 
 #. data/fight_modes.json: twin_drift.name
 msgid "Twin Drift"

@@ -2689,6 +2689,7 @@ msgstr "어린 %s 굽기"
 msgid "Grill the %s"
 msgstr "%s 굽기"
 
+#. data/fight_modes.json: grill_spit.name
 #. data/land_games.json: grill_fish.name (a land game: Sinoi off the line)
 msgid "Grill the Fish"
 msgstr "물고기 굽기"
@@ -3492,6 +3493,9 @@ msgstr "낚을 수 있는 무게"
 msgid "Language"
 msgstr "언어"
 
+msgid "Late"
+msgstr "늦었어요"
+
 #. data/inns.json: names.Wingarest.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Lazy Morning Hotel"
 msgstr "레이지 모닝 호텔"
@@ -4274,6 +4278,9 @@ msgstr "끔"
 #. data/water_map.json: S5.where
 msgid "Off Freeish's south coast, between Cliffbay and Cocona Island."
 msgstr "프리이시 남쪽 해안 앞바다, 클리프베이와 코코나 섬 사이."
+
+msgid "Off the beat"
+msgstr "박자를 놓쳤어요"
 
 #. data/road_events.json: guards_fishing.text (an event on the road; kid friendly, plain words)
 msgid "Off-duty Sanbi guards are fishing by the road and share their tricks."
@@ -5326,6 +5333,9 @@ msgstr "쫓아 버려!"
 msgid "Schools flash past the Sanbi docks every morning: the first fish most Sanbi fishers ever land."
 msgstr "매일 아침 떼를 지어 산비 부두를 스쳐 가요: 산비 어부 대부분이 처음 낚는 물고기."
 
+msgid "Scorched!"
+msgstr "탔어요!"
+
 msgid "*scribble scribble*"
 msgstr "*사각사각*"
 
@@ -6132,6 +6142,10 @@ msgstr "장소를 탭하면 가는 길을 볼 수 있어요."
 msgid "Tap a zone. Each one fishes as its own water."
 msgstr "해역을 탭하세요. 해역마다 다른 낚시터예요."
 
+#. data/fight_modes.json: grill_spit.hint
+msgid "Tap as the ring meets the spit's handle, on every beat. Keep a perfect rhythm and it sizzles and steams; miss a beat and that side scorches."
+msgstr "고리가 꼬챙이 손잡이에 닿을 때, 박자마다 톡 눌러요. 완벽한 리듬이면 지글지글 김이 나고, 박자를 놓치면 그쪽 면이 타요."
+
 #. data/fight_modes.json: beat_notes.hint
 msgid "Tap each circle as its ring closes, in number order. Drag circles: hold and follow the ball."
 msgstr "고리가 좁혀질 때 번호 순서대로 원을 탭해요. 드래그 원: 누른 채 공을 따라가요."
@@ -6171,6 +6185,9 @@ msgstr "눌러서 가 보세요."
 
 msgid "Tap to wake up"
 msgstr "탭해서 일어나기"
+
+msgid "Tap with the beat"
+msgstr "박자에 맞춰 눌러요"
 
 #. data/fish.json: tarukapa.name
 msgid "Tarukapa"
@@ -6819,8 +6836,8 @@ msgid "Turn the coral!"
 msgstr "산호를 돌려요!"
 
 #. data/land_games.json: grill_fish.hint (how to play it)
-msgid "Turn the spit: slide your finger around the disc the way the arrows go. Too slow and it burns. When the fire flares up, the rim turns red: ease off. When the coals die down, turn fast!"
-msgstr "꼬챙이를 돌려라: 화살표 방향으로 원판을 따라 손가락을 미끄러뜨린다. 너무 느리면 탄다. 불길이 치솟으면 테두리가 빨개진다: 늦춰라. 숯불이 사그라들면 빨리 돌려라!"
+msgid "Turn the spit to the beat: tap as the ring meets the handle. Keep a perfect rhythm and it sizzles and steams. Miss a beat and that side scorches."
+msgstr "박자에 맞춰 꼬챙이를 돌려요: 고리가 손잡이에 닿으면 톡. 완벽한 리듬이면 지글지글 김이 나요. 박자를 놓치면 그쪽 면이 타요."
 
 #. data/fight_modes.json: twin_drift.name
 msgid "Twin Drift"

@@ -10,6 +10,7 @@
 		"A road event's choice can set its own 'hero' ('boat' for the sea fog).",
 		"Debug › Land games plays them as the road does.",
 		"Grill the Fish (issue #430; Deovandski: 'When travelling we give sinoi the option to grill a fish on a campfire and Sinoi had to play a minigame of rolling the fish in the fire. Sinoi can use small or medium fish for it. We will play the same animation regardless of the fish.'): at a fire on the road he turns a fish on a spit, on Reel Spin's code: steady turning cooks it, too slow and it burns, a flare-up (the engine's run) wants easing off, dying coals (its crank) want fast turns. What a grilled fish gives is inns.json road › grill.",
+		"Since #602 it has its own game, the Grill Spit (Deovandski: 'Tweak the minigame to be about keeping a \"perfect\" rhytm. Also add Sound FX of steam/cooking as the user gets into the rhytm'): tap on the beat to turn the spit a quarter; Perfects in a row build the rhythm, and the sizzle and steam with it.",
 		"Ride the Swell (issue #403; Deovandski picked A, 2026-12-11): its own 25 s clock, so a middling player wins most rides and a beginner still loses (it's a gamble against a safe choice: the Ptaina's 'Take the wheel!', the smugglers' 'Row away fast!'), and its own copy of Wave Ride's tuning as it was then, so tuning the fish game no longer changes the escape (it had, once: Wave Ride's fill went from 0.08 to 0.16).",
 		"Every number is Claude's first guess: tune them here."
 	],
@@ -86,14 +87,11 @@
 			"id": "grill_fish",
 			"hero": "",
 			"name": "Grill the Fish",
-			"engine": "reel_spin",
-			"hint": "Turn the spit: slide your finger around the disc the way the arrows go. Too slow and it burns. When the fire flares up, the rim turns red: ease off. When the coals die down, turn fast!",
+			"engine": "grill_spit",
+			"hint": "Turn the spit to the beat: tap as the ring meets the handle. Keep a perfect rhythm and it sizzles and steams. Miss a beat and that side scorches.",
 			"start": 0.3,
 			"time": 25.0,
-			"tuning": {
-				"run_max": [0.6, 0.35],
-				"crank_chance": [0.25, 0.3]
-			}
+			"tuning": {}
 		}
 	]
 }

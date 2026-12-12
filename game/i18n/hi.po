@@ -2724,6 +2724,7 @@ msgstr "छोटी %s भूनो"
 msgid "Grill the %s"
 msgstr "%s भूनो"
 
+#. data/fight_modes.json: grill_spit.name
 #. data/land_games.json: grill_fish.name (a land game: Sinoi off the line)
 msgid "Grill the Fish"
 msgstr "मछली भूनो"
@@ -3534,6 +3535,9 @@ msgstr "पकड़ती है"
 msgid "Language"
 msgstr "भाषा"
 
+msgid "Late"
+msgstr "देर हो गई"
+
 #. data/inns.json: names.Wingarest.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Lazy Morning Hotel"
 msgstr "लेज़ी मॉर्निंग होटल"
@@ -4319,6 +4323,9 @@ msgstr "बंद"
 #. data/water_map.json: S5.where
 msgid "Off Freeish's south coast, between Cliffbay and Cocona Island."
 msgstr "फ़्रीइश के दक्षिणी तट के पास, क्लिफ़बे और कोकोना आइलैंड के बीच।"
+
+msgid "Off the beat"
+msgstr "ताल से बाहर"
 
 #. data/road_events.json: guards_fishing.text (an event on the road; kid friendly, plain words)
 msgid "Off-duty Sanbi guards are fishing by the road and share their tricks."
@@ -5373,6 +5380,9 @@ msgstr "उन्हें भगाओ!"
 msgid "Schools flash past the Sanbi docks every morning: the first fish most Sanbi fishers ever land."
 msgstr "हर सुबह इनके झुंड सनबी के घाटों से गुज़रते हैं: सनबी के लगभग हर मछुआरे की पहली मछली।"
 
+msgid "Scorched!"
+msgstr "जल गया!"
+
 msgid "*scribble scribble*"
 msgstr "*घसीट घसीट*"
 
@@ -6185,6 +6195,10 @@ msgstr "वहाँ का रास्ता देखने के लिए 
 msgid "Tap a zone. Each one fishes as its own water."
 msgstr "किसी ज़ोन पर टैप करें। हर ज़ोन अलग पानी है।"
 
+#. data/fight_modes.json: grill_spit.hint
+msgid "Tap as the ring meets the spit's handle, on every beat. Keep a perfect rhythm and it sizzles and steams; miss a beat and that side scorches."
+msgstr "हर ताल पर, जब छल्ला सीख के हत्थे से मिले तब टैप करें। ताल एकदम सही रखें तो छनछनाहट और भाप उठेगी; एक ताल चूके तो वह तरफ़ जल जाएगी।"
+
 #. data/fight_modes.json: beat_notes.hint
 msgid "Tap each circle as its ring closes, in number order. Drag circles: hold and follow the ball."
 msgstr "हर गोले को तब टैप करें जब उसका छल्ला सिकुड़कर बंद हो, नंबर के क्रम में। खींचने वाले गोले: दबाए रखें और गेंद के पीछे चलें।"
@@ -6224,6 +6238,9 @@ msgstr "देखने के लिए टैप करें।"
 
 msgid "Tap to wake up"
 msgstr "जागने के लिए टैप करें"
+
+msgid "Tap with the beat"
+msgstr "ताल के साथ टैप करें"
 
 #. data/fish.json: tarukapa.name
 msgid "Tarukapa"
@@ -6873,8 +6890,8 @@ msgid "Turn the coral!"
 msgstr "मूंगा घुमाएँ!"
 
 #. data/land_games.json: grill_fish.hint (how to play it)
-msgid "Turn the spit: slide your finger around the disc the way the arrows go. Too slow and it burns. When the fire flares up, the rim turns red: ease off. When the coals die down, turn fast!"
-msgstr "सींख घुमाओ: तीरों की दिशा में चक्के के चारों ओर उँगली फिराओ। बहुत धीमे तो जल जाएगी। जब आग भड़के, किनारा लाल हो जाता है: धीमे करो। जब अंगारे बुझने लगें, तेज़ घुमाओ!"
+msgid "Turn the spit to the beat: tap as the ring meets the handle. Keep a perfect rhythm and it sizzles and steams. Miss a beat and that side scorches."
+msgstr "ताल पर सीख घुमाएँ: जब छल्ला हत्थे से मिले तब टैप करें। ताल एकदम सही रखें तो छनछनाहट और भाप उठेगी। एक ताल चूके तो वह तरफ़ जल जाएगी।"
 
 #. data/fight_modes.json: twin_drift.name
 msgid "Twin Drift"

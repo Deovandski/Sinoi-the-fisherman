@@ -2724,6 +2724,7 @@ msgstr "Assar: %s (jovem)"
 msgid "Grill the %s"
 msgstr "Assar: %s"
 
+#. data/fight_modes.json: grill_spit.name
 #. data/land_games.json: grill_fish.name (a land game: Sinoi off the line)
 msgid "Grill the Fish"
 msgstr "Assar o peixe"
@@ -3534,6 +3535,9 @@ msgstr "Pega até"
 msgid "Language"
 msgstr "Idioma"
 
+msgid "Late"
+msgstr "Atrasado"
+
 #. data/inns.json: names.Wingarest.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Lazy Morning Hotel"
 msgstr "Lazy Morning Hotel"
@@ -4319,6 +4323,9 @@ msgstr "Desligado"
 #. data/water_map.json: S5.where
 msgid "Off Freeish's south coast, between Cliffbay and Cocona Island."
 msgstr "Ao largo da costa sul de Freeish, entre Cliffbay e Cocona Island."
+
+msgid "Off the beat"
+msgstr "Fora do ritmo"
 
 #. data/road_events.json: guards_fishing.text (an event on the road; kid friendly, plain words)
 msgid "Off-duty Sanbi guards are fishing by the road and share their tricks."
@@ -5373,6 +5380,9 @@ msgstr "Espante-os!"
 msgid "Schools flash past the Sanbi docks every morning: the first fish most Sanbi fishers ever land."
 msgstr "Cardumes passam pelas docas de Sanbi toda manhã: o primeiro peixe que quase todo pescador de Sanbi pega."
 
+msgid "Scorched!"
+msgstr "Queimou!"
+
 msgid "*scribble scribble*"
 msgstr "*rabisco rabisco*"
 
@@ -6185,6 +6195,10 @@ msgstr "Toque num lugar para ver o caminho até lá."
 msgid "Tap a zone. Each one fishes as its own water."
 msgstr "Toque numa zona. Cada uma é uma água diferente para pescar."
 
+#. data/fight_modes.json: grill_spit.hint
+msgid "Tap as the ring meets the spit's handle, on every beat. Keep a perfect rhythm and it sizzles and steams; miss a beat and that side scorches."
+msgstr "Toque quando o anel encontrar a manivela do espeto, a cada batida. Mantenha um ritmo perfeito e ele chia e solta vapor; perca uma batida e aquele lado queima."
+
 #. data/fight_modes.json: beat_notes.hint
 msgid "Tap each circle as its ring closes, in number order. Drag circles: hold and follow the ball."
 msgstr "Toque cada círculo quando o anel dele fechar, na ordem dos números. Círculos de arrastar: segure e siga a bola."
@@ -6224,6 +6238,9 @@ msgstr "Toque para visitá-lo."
 
 msgid "Tap to wake up"
 msgstr "Toque para acordar"
+
+msgid "Tap with the beat"
+msgstr "Toque no ritmo"
 
 #. data/fish.json: tarukapa.name
 msgid "Tarukapa"
@@ -6873,8 +6890,8 @@ msgid "Turn the coral!"
 msgstr "Gire o coral!"
 
 #. data/land_games.json: grill_fish.hint (how to play it)
-msgid "Turn the spit: slide your finger around the disc the way the arrows go. Too slow and it burns. When the fire flares up, the rim turns red: ease off. When the coals die down, turn fast!"
-msgstr "Gire o espeto: deslize o dedo ao redor do disco no sentido das setas. Devagar demais e queima. Quando o fogo aumenta, a borda fica vermelha: maneire. Quando as brasas baixam, gire rápido!"
+msgid "Turn the spit to the beat: tap as the ring meets the handle. Keep a perfect rhythm and it sizzles and steams. Miss a beat and that side scorches."
+msgstr "Gire o espeto no ritmo: toque quando o anel encontrar a manivela. Mantenha um ritmo perfeito e ele chia e solta vapor. Perca uma batida e aquele lado queima."
 
 #. data/fight_modes.json: twin_drift.name
 msgid "Twin Drift"

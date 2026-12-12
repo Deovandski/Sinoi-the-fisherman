@@ -2689,6 +2689,7 @@ msgstr "ย่าง %s ตัวเล็ก"
 msgid "Grill the %s"
 msgstr "ย่าง %s"
 
+#. data/fight_modes.json: grill_spit.name
 #. data/land_games.json: grill_fish.name (a land game: Sinoi off the line)
 msgid "Grill the Fish"
 msgstr "ย่างปลา"
@@ -3492,6 +3493,9 @@ msgstr "ดึงได้ถึง"
 msgid "Language"
 msgstr "ภาษา"
 
+msgid "Late"
+msgstr "ช้าไป"
+
 #. data/inns.json: names.Wingarest.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Lazy Morning Hotel"
 msgstr "โรงแรมเลซีมอร์นิง"
@@ -4274,6 +4278,9 @@ msgstr "ปิด"
 #. data/water_map.json: S5.where
 msgid "Off Freeish's south coast, between Cliffbay and Cocona Island."
 msgstr "นอกชายฝั่งทางใต้ของฟรีอิช ระหว่างคลิฟเบย์กับเกาะโคโคนา"
+
+msgid "Off the beat"
+msgstr "ผิดจังหวะ"
 
 #. data/road_events.json: guards_fishing.text (an event on the road; kid friendly, plain words)
 msgid "Off-duty Sanbi guards are fishing by the road and share their tricks."
@@ -5326,6 +5333,9 @@ msgstr "ไล่มันไป!"
 msgid "Schools flash past the Sanbi docks every morning: the first fish most Sanbi fishers ever land."
 msgstr "ทุกเช้าฝูงปลาจะพุ่งผ่านท่าเรือซันบี: ปลาตัวแรกที่ชาวประมงซันบีแทบทุกคนจับได้"
 
+msgid "Scorched!"
+msgstr "ไหม้แล้ว!"
+
 msgid "*scribble scribble*"
 msgstr "*ขีดๆ เขียนๆ*"
 
@@ -6132,6 +6142,10 @@ msgstr "แตะสถานที่เพื่อดูเส้นทาง
 msgid "Tap a zone. Each one fishes as its own water."
 msgstr "แตะเลือกโซน แต่ละโซนเป็นแหล่งน้ำต่างกัน"
 
+#. data/fight_modes.json: grill_spit.hint
+msgid "Tap as the ring meets the spit's handle, on every beat. Keep a perfect rhythm and it sizzles and steams; miss a beat and that side scorches."
+msgstr "แตะตอนที่วงมาบรรจบกับด้ามไม้เสียบ ทุกจังหวะ รักษาจังหวะให้เป๊ะแล้วจะมีเสียงฉ่าและไอน้ำ พลาดจังหวะเดียว ด้านนั้นจะไหม้"
+
 #. data/fight_modes.json: beat_notes.hint
 msgid "Tap each circle as its ring closes, in number order. Drag circles: hold and follow the ball."
 msgstr "แตะวงกลมแต่ละวงเมื่อวงนอกหดเข้ามา ตามลำดับตัวเลข วงลาก: กดค้างแล้วตามลูกบอล"
@@ -6171,6 +6185,9 @@ msgstr "แตะเพื่อไปเยี่ยม"
 
 msgid "Tap to wake up"
 msgstr "แตะเพื่อตื่น"
+
+msgid "Tap with the beat"
+msgstr "แตะตามจังหวะ"
 
 #. data/fish.json: tarukapa.name
 msgid "Tarukapa"
@@ -6819,8 +6836,8 @@ msgid "Turn the coral!"
 msgstr "หมุนปะการัง!"
 
 #. data/land_games.json: grill_fish.hint (how to play it)
-msgid "Turn the spit: slide your finger around the disc the way the arrows go. Too slow and it burns. When the fire flares up, the rim turns red: ease off. When the coals die down, turn fast!"
-msgstr "หมุนไม้เสียบ: ลากนิ้ววนรอบจานตามทิศลูกศร ช้าเกินไปจะไหม้ เมื่อไฟลุกโชน ขอบจะเป็นสีแดง: ผ่อนลง เมื่อถ่านมอดลง หมุนเร็วๆ!"
+msgid "Turn the spit to the beat: tap as the ring meets the handle. Keep a perfect rhythm and it sizzles and steams. Miss a beat and that side scorches."
+msgstr "หมุนไม้เสียบตามจังหวะ: แตะตอนที่วงมาบรรจบกับด้าม รักษาจังหวะให้เป๊ะแล้วจะมีเสียงฉ่าและไอน้ำ พลาดจังหวะเดียว ด้านนั้นจะไหม้"
 
 #. data/fight_modes.json: twin_drift.name
 msgid "Twin Drift"

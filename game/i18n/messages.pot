@@ -2319,6 +2319,7 @@ msgid "Each square: fights the CPU caught out of %d, at skill 0, 5 and 10, for e
 msgstr ""
 
 #: scripts/fight/modes/beat_notes.gd
+#: scripts/fight/modes/grill_spit.gd
 msgid "Early"
 msgstr ""
 
@@ -3083,6 +3084,7 @@ msgid "Gold Ring"
 msgstr ""
 
 #: scripts/fight/modes/beat_notes.gd
+#: scripts/fight/modes/grill_spit.gd
 #: scripts/fight/modes/tap_tempo.gd
 msgid "Good"
 msgstr ""
@@ -3173,6 +3175,7 @@ msgstr ""
 msgid "Grill the %s"
 msgstr ""
 
+#. data/fight_modes.json: grill_spit.name
 #. data/land_games.json: grill_fish.name (a land game: Sinoi off the line)
 msgid "Grill the Fish"
 msgstr ""
@@ -4107,6 +4110,10 @@ msgstr ""
 
 #: scripts/ui/settings_panel.gd
 msgid "Language"
+msgstr ""
+
+#: scripts/fight/modes/grill_spit.gd
+msgid "Late"
 msgstr ""
 
 #. data/inns.json: names.Wingarest.aquamarine (an inn's name: write it by sound, as the glossary spells names)
@@ -5064,6 +5071,10 @@ msgstr ""
 msgid "Off Freeish's south coast, between Cliffbay and Cocona Island."
 msgstr ""
 
+#: scripts/fight/modes/grill_spit.gd
+msgid "Off the beat"
+msgstr ""
+
 #. data/road_events.json: guards_fishing.text (an event on the road; kid friendly, plain words)
 msgid "Off-duty Sanbi guards are fishing by the road and share their tricks."
 msgstr ""
@@ -5460,6 +5471,7 @@ msgid "Perfect"
 msgstr ""
 
 #: scripts/fight/modes/cast_length.gd
+#: scripts/fight/modes/grill_spit.gd
 #: scripts/fight/modes/slingshot_cast.gd
 msgid "Perfect!"
 msgstr ""
@@ -6294,6 +6306,10 @@ msgstr ""
 
 #. data/fish.json: sabala.lore
 msgid "Schools flash past the Sanbi docks every morning: the first fish most Sanbi fishers ever land."
+msgstr ""
+
+#: scripts/fight/modes/grill_spit.gd
+msgid "Scorched!"
 msgstr ""
 
 #: scripts/winga_mail_screen.gd
@@ -7266,6 +7282,10 @@ msgstr ""
 msgid "Tap a zone. Each one fishes as its own water."
 msgstr ""
 
+#. data/fight_modes.json: grill_spit.hint
+msgid "Tap as the ring meets the spit's handle, on every beat. Keep a perfect rhythm and it sizzles and steams; miss a beat and that side scorches."
+msgstr ""
+
 #. data/fight_modes.json: beat_notes.hint
 msgid "Tap each circle as its ring closes, in number order. Drag circles: hold and follow the ball."
 msgstr ""
@@ -7309,6 +7329,10 @@ msgstr ""
 
 #: scripts/bedtime.gd
 msgid "Tap to wake up"
+msgstr ""
+
+#: scripts/fight/modes/grill_spit.gd
+msgid "Tap with the beat"
 msgstr ""
 
 #. data/fish.json: tarukapa.name
@@ -8087,7 +8111,7 @@ msgid "Turn the coral!"
 msgstr ""
 
 #. data/land_games.json: grill_fish.hint (how to play it)
-msgid "Turn the spit: slide your finger around the disc the way the arrows go. Too slow and it burns. When the fire flares up, the rim turns red: ease off. When the coals die down, turn fast!"
+msgid "Turn the spit to the beat: tap as the ring meets the handle. Keep a perfect rhythm and it sizzles and steams. Miss a beat and that side scorches."
 msgstr ""
 
 #. data/fight_modes.json: twin_drift.name

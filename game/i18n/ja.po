@@ -2689,6 +2689,7 @@ msgstr "若い%sを焼く"
 msgid "Grill the %s"
 msgstr "%sを焼く"
 
+#. data/fight_modes.json: grill_spit.name
 #. data/land_games.json: grill_fish.name (a land game: Sinoi off the line)
 msgid "Grill the Fish"
 msgstr "魚を焼け"
@@ -3492,6 +3493,9 @@ msgstr "釣り上げられる重さ"
 msgid "Language"
 msgstr "言語"
 
+msgid "Late"
+msgstr "遅い"
+
 #. data/inns.json: names.Wingarest.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Lazy Morning Hotel"
 msgstr "レイジー・モーニング・ホテル"
@@ -4274,6 +4278,9 @@ msgstr "オフ"
 #. data/water_map.json: S5.where
 msgid "Off Freeish's south coast, between Cliffbay and Cocona Island."
 msgstr "フリーイッシュの南岸の沖、クリフベイとココナ島の間。"
+
+msgid "Off the beat"
+msgstr "ビートを外した"
 
 #. data/road_events.json: guards_fishing.text (an event on the road; kid friendly, plain words)
 msgid "Off-duty Sanbi guards are fishing by the road and share their tricks."
@@ -5326,6 +5333,9 @@ msgstr "追い払え！"
 msgid "Schools flash past the Sanbi docks every morning: the first fish most Sanbi fishers ever land."
 msgstr "毎朝サンビの桟橋を群れが駆け抜ける：サンビの漁師のほとんどが最初に釣る魚。"
 
+msgid "Scorched!"
+msgstr "焦げた！"
+
 msgid "*scribble scribble*"
 msgstr "*カリカリ*"
 
@@ -6132,6 +6142,10 @@ msgstr "場所をタップすると、行き方が見られる。"
 msgid "Tap a zone. Each one fishes as its own water."
 msgstr "海域をタップ。それぞれが別の釣り場になる。"
 
+#. data/fight_modes.json: grill_spit.hint
+msgid "Tap as the ring meets the spit's handle, on every beat. Keep a perfect rhythm and it sizzles and steams; miss a beat and that side scorches."
+msgstr "輪が串のハンドルに重なる瞬間に、毎拍タップしよう。完璧なリズムならジュージューと湯気が立ち、拍を逃すとその面が焦げる。"
+
 #. data/fight_modes.json: beat_notes.hint
 msgid "Tap each circle as its ring closes, in number order. Drag circles: hold and follow the ball."
 msgstr "輪が閉じるタイミングで、番号順に円をタップ。ドラッグの円：押さえたままボールを追う。"
@@ -6171,6 +6185,9 @@ msgstr "タップして訪ねる。"
 
 msgid "Tap to wake up"
 msgstr "タップで起きる"
+
+msgid "Tap with the beat"
+msgstr "ビートに合わせてタップ"
 
 #. data/fish.json: tarukapa.name
 msgid "Tarukapa"
@@ -6819,8 +6836,8 @@ msgid "Turn the coral!"
 msgstr "サンゴを回せ！"
 
 #. data/land_games.json: grill_fish.hint (how to play it)
-msgid "Turn the spit: slide your finger around the disc the way the arrows go. Too slow and it burns. When the fire flares up, the rim turns red: ease off. When the coals die down, turn fast!"
-msgstr "串を回せ：矢印の向きに円盤の上で指をすべらせる。遅すぎると焦げる。火が燃え上がると縁が赤くなる：ゆるめる。炭が弱まったら、速く回せ！"
+msgid "Turn the spit to the beat: tap as the ring meets the handle. Keep a perfect rhythm and it sizzles and steams. Miss a beat and that side scorches."
+msgstr "ビートに合わせて串を回そう：輪がハンドルに重なったらタップ。完璧なリズムならジュージューと湯気が立つ。拍を逃すとその面が焦げる。"
 
 #. data/fight_modes.json: twin_drift.name
 msgid "Twin Drift"

@@ -2689,6 +2689,7 @@ msgstr "Bakar %s muda"
 msgid "Grill the %s"
 msgstr "Bakar %s"
 
+#. data/fight_modes.json: grill_spit.name
 #. data/land_games.json: grill_fish.name (a land game: Sinoi off the line)
 msgid "Grill the Fish"
 msgstr "Bakar Ikan"
@@ -3492,6 +3493,9 @@ msgstr "Menangkap sampai"
 msgid "Language"
 msgstr "Bahasa"
 
+msgid "Late"
+msgstr "Terlambat"
+
 #. data/inns.json: names.Wingarest.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Lazy Morning Hotel"
 msgstr "Lazy Morning Hotel"
@@ -4274,6 +4278,9 @@ msgstr "Mati"
 #. data/water_map.json: S5.where
 msgid "Off Freeish's south coast, between Cliffbay and Cocona Island."
 msgstr "Di lepas pantai selatan Freeish, antara Cliffbay dan Cocona Island."
+
+msgid "Off the beat"
+msgstr "Lepas ketukan"
 
 #. data/road_events.json: guards_fishing.text (an event on the road; kid friendly, plain words)
 msgid "Off-duty Sanbi guards are fishing by the road and share their tricks."
@@ -5326,6 +5333,9 @@ msgstr "Usir mereka!"
 msgid "Schools flash past the Sanbi docks every morning: the first fish most Sanbi fishers ever land."
 msgstr "Kawanannya melintas di dermaga Sanbi setiap pagi: ikan pertama hampir setiap nelayan Sanbi."
 
+msgid "Scorched!"
+msgstr "Gosong!"
+
 msgid "*scribble scribble*"
 msgstr "*corat-coret*"
 
@@ -6132,6 +6142,10 @@ msgstr "Ketuk tempat untuk melihat jalannya."
 msgid "Tap a zone. Each one fishes as its own water."
 msgstr "Ketuk satu zona. Setiap zona adalah perairan tersendiri."
 
+#. data/fight_modes.json: grill_spit.hint
+msgid "Tap as the ring meets the spit's handle, on every beat. Keep a perfect rhythm and it sizzles and steams; miss a beat and that side scorches."
+msgstr "Ketuk saat cincin bertemu gagang tusukan, di setiap ketukan. Jaga ritme sempurna dan ia berdesis dan beruap; lewatkan satu ketukan dan sisi itu gosong."
+
 #. data/fight_modes.json: beat_notes.hint
 msgid "Tap each circle as its ring closes, in number order. Drag circles: hold and follow the ball."
 msgstr "Ketuk tiap lingkaran saat cincinnya menutup, sesuai urutan angka. Lingkaran seret: tahan dan ikuti bolanya."
@@ -6171,6 +6185,9 @@ msgstr "Ketuk untuk mengunjunginya."
 
 msgid "Tap to wake up"
 msgstr "Ketuk untuk bangun"
+
+msgid "Tap with the beat"
+msgstr "Ketuk ikut ketukan"
 
 #. data/fish.json: tarukapa.name
 msgid "Tarukapa"
@@ -6819,8 +6836,8 @@ msgid "Turn the coral!"
 msgstr "Putar karangnya!"
 
 #. data/land_games.json: grill_fish.hint (how to play it)
-msgid "Turn the spit: slide your finger around the disc the way the arrows go. Too slow and it burns. When the fire flares up, the rim turns red: ease off. When the coals die down, turn fast!"
-msgstr "Putar tusukan: geser jarimu mengelilingi cakram searah panah. Terlalu lambat, ikannya gosong. Saat api berkobar, tepinya jadi merah: pelankan. Saat bara meredup, putar cepat!"
+msgid "Turn the spit to the beat: tap as the ring meets the handle. Keep a perfect rhythm and it sizzles and steams. Miss a beat and that side scorches."
+msgstr "Putar tusukan ikut ketukan: ketuk saat cincin bertemu gagang. Jaga ritme sempurna dan ia berdesis dan beruap. Lewatkan satu ketukan dan sisi itu gosong."
 
 #. data/fight_modes.json: twin_drift.name
 msgid "Twin Drift"

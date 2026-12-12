@@ -149,7 +149,7 @@ def game_facts(site: pathlib.Path):
         "renderer": RENDERERS.get(setting("renderer/rendering_method") or "", setting("renderer/rendering_method")),
         "saveFormat": int(save_version.group(1)) if save_version else None,
         "fish": len(fish),
-        "fightModes": len(modes),
+        "fightModes": len([m for m in modes if not m.get("land_only")]),  # fish games (#602)
         "web": None,
     }
     play = site / "play"

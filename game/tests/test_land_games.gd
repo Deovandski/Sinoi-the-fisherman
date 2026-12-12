@@ -46,6 +46,7 @@ func _init() -> void:
 	_check(not LandTestScript.used_by("run_for_it").is_empty(), "the test screen names the events that play Run for It")
 
 	_grill()
+	_grill_rhythm()
 	_ride_the_swell()
 
 	if _failures == 0:
@@ -57,10 +58,42 @@ const LandTestScript := preload("res://scripts/land_test.gd")
 const SaveManagerScript := preload("res://scripts/autoload/save_manager.gd")
 
 
+## Grill the Fish's rhythm (#602): Perfects in a row build the rhythm and
+## the sizzle; steam at the top; a beat let go scorches; a tap off the beat
+## breaks it. Not a fish game.
+func _grill_rhythm() -> void:
+	_check(FightCatalog.entry("grill_spit").get("land_only", false) and not FightCatalog.entries().any(func(e): return e.id == "grill_spit"), "the Grill Spit is a land game's engine, not a fish game")
+	var m := LandGames.create(Grill.GAME, 120.0, {}, 0.3)
+	var dt := 1.0 / 60.0
+	var meter := 0.0
+	var heard := {}
+	for f in int(8.0 / dt):
+		var a: Dictionary = m.autoplay(dt)
+		for t in a.get("touches", []):
+			meter += m.touch(t[0], t[1], t[2])
+		meter += m.step(dt, {})
+		for snd in m.sounds:
+			heard[snd] = true
+		m.sounds.clear()
+	_check(m.level == m.MAX_LEVEL and meter > 0.3, "on the beat: the rhythm builds to the top (level %d, meter %.2f)" % [m.level, meter])
+	_check(heard.has("sizzle1") and heard.has("sizzle3") and heard.has("steam"), "the sizzle grows, and steam at the top (%s)" % [heard.keys()])
+	# A beat let go by.
+	var lost := 0.0
+	for f in int(2.0 / dt):
+		lost += m.step(dt, {})
+	_check(m.level == 0 and lost < 0.0, "beats let go scorch and break the rhythm")
+	# A tap between beats.
+	var off: float = 0.0
+	while absf(m.time - m._next_beat) < m.num("good", 0.1) * 2.0:
+		m.step(dt, {})
+	off = m.touch(0, m.handle(), true)
+	_check(off < 0.0, "a tap off the beat drains")
+
+
 ## Grill the Fish (issue #430): by a fire only, small or medium fish only,
 ## never a Hash one; grilled well he wakes with more energy, burnt it's lost.
 func _grill() -> void:
-	_check(LandGames.entry(Grill.GAME).get("engine", "") == "reel_spin", "Grill the Fish turns the spit on Reel Spin")
+	_check(LandGames.entry(Grill.GAME).get("engine", "") == "grill_spit", "Grill the Fish turns the spit on its own rhythm game (#602)")
 	_check(Grill.is_fire(Inn.CAMPFIRE) and Grill.is_fire(Inn.MERCHANTS) and Grill.is_fire(Inn.CAMP + "camp_tent" + Inn.FIRE), "a campfire, the merchants' fire and a camp by the fire are fires")
 	_check(not Grill.is_fire(RoadNights.ROUGH) and not Grill.is_fire(Inn.DECK) and not Grill.is_fire(Inn.WAGON) and not Grill.is_fire(Inn.CAMP + "camp_tent"), "rough, on deck, a bunk and a camp away from the fire are not")
 	_check(Grill.grillable(FishCatalog.entry("karkoi")) and Grill.grillable(FishCatalog.entry("sanbi")), "small and medium fish can be grilled")
