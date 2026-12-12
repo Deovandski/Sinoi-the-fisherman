@@ -1545,6 +1545,11 @@ msgid_plural "%d fingers"
 msgstr[0] "%d jari"
 
 #, c-format
+msgid "%d fish"
+msgid_plural "%d fish"
+msgstr[0] "%d ekor ikan"
+
+#, c-format
 msgid "%d fish caught this trip"
 msgid_plural "%d fish caught this trip"
 msgstr[0] "%d ikan ditangkap dalam perjalanan ini"
@@ -1951,6 +1956,9 @@ msgstr "Setiap bulatan ialah sehari di jalan dan semalam: di tepi unggun api, di
 
 msgid "Each craft takes an energy bar and a timehunk. A failed craft loses what went into it."
 msgstr "Setiap kali membuat sesuatu, ia mengambil satu bar tenaga dan satu timehunk. Jika gagal, bahan yang digunakan hilang."
+
+msgid "Each fish game and the fish that fight with it. The number is the section of the fight it plays: #1 is the first."
+msgstr "Setiap permainan ikan dan ikan yang bertarung dengannya. Nombornya ialah bahagian pertarungan yang dimainkannya: #1 yang pertama."
 
 msgid "Each fish that bites uses one bar, caught or not. When it runs out, the trip ends. Sleeping fills it up again."
 msgstr "Setiap ikan yang menggigit menggunakan satu palang, dapat atau tidak. Bila habis, perjalanan tamat. Tidur mengisinya semula."
@@ -3887,6 +3895,9 @@ msgstr "Permainan mini"
 msgid "Mini-games in greys: the colour that counts shows white, the rest dark."
 msgstr "Permainan mini dalam warna kelabu: warna yang penting kelihatan putih, yang lain gelap."
 
+msgid "Minigame matrix"
+msgstr "Matriks permainan mini"
+
 #. data/access.json: captions (Sound cues on screen, the miss sound)
 msgid "Miss"
 msgstr "Terlepas"
@@ -4121,6 +4132,9 @@ msgstr "Belum ada ikan bulan ini"
 
 msgid "No fish caught."
 msgstr "Tiada ikan ditangkap."
+
+msgid "No fish yet"
+msgstr "Belum ada ikan"
 
 msgid "No fishing spot here yet"
 msgstr "Belum ada tempat memancing di sini"

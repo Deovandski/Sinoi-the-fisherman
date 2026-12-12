@@ -1545,6 +1545,11 @@ msgid_plural "%d fingers"
 msgstr[0] "%d 根手指"
 
 #, c-format
+msgid "%d fish"
+msgid_plural "%d fish"
+msgstr[0] "%d 条鱼"
+
+#, c-format
 msgid "%d fish caught this trip"
 msgid_plural "%d fish caught this trip"
 msgstr[0] "这趟钓到 %d 条鱼"
@@ -1951,6 +1956,9 @@ msgstr "每个圆圈是路上的一天加一夜：在篝火旁、路边旅店或
 
 msgid "Each craft takes an energy bar and a timehunk. A failed craft loses what went into it."
 msgstr "每次制作花一格体力和一个泰姆汉克。失败的话，用掉的材料就没了。"
+
+msgid "Each fish game and the fish that fight with it. The number is the section of the fight it plays: #1 is the first."
+msgstr "每个钓鱼小游戏，以及用它来搏斗的鱼。数字是它在搏斗中的段落：#1 是第一段。"
 
 msgid "Each fish that bites uses one bar, caught or not. When it runs out, the trip ends. Sleeping fills it up again."
 msgstr "每条咬钩的鱼都会用掉一格，不管钓没钓上。用完了，这趟出行就结束。睡一觉就会补满。"
@@ -3887,6 +3895,9 @@ msgstr "小游戏"
 msgid "Mini-games in greys: the colour that counts shows white, the rest dark."
 msgstr "小游戏变成灰色：要对上的颜色显示为白色，其余变暗。"
 
+msgid "Minigame matrix"
+msgstr "小游戏矩阵"
+
 #. data/access.json: captions (Sound cues on screen, the miss sound)
 msgid "Miss"
 msgstr "失误"
@@ -4121,6 +4132,9 @@ msgstr "本月还没钓到鱼"
 
 msgid "No fish caught."
 msgstr "没钓到鱼。"
+
+msgid "No fish yet"
+msgstr "还没有鱼"
 
 msgid "No fishing spot here yet"
 msgstr "这里还没有钓点"

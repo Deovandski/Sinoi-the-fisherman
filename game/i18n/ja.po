@@ -1545,6 +1545,11 @@ msgid_plural "%d fingers"
 msgstr[0] "指 %d 本"
 
 #, c-format
+msgid "%d fish"
+msgid_plural "%d fish"
+msgstr[0] "%d 匹"
+
+#, c-format
 msgid "%d fish caught this trip"
 msgid_plural "%d fish caught this trip"
 msgstr[0] "今回の釣りで %d 匹"
@@ -1951,6 +1956,9 @@ msgstr "丸ひとつが道中の一日と一晩：たき火のそば、街道の
 
 msgid "Each craft takes an energy bar and a timehunk. A failed craft loses what went into it."
 msgstr "作るたびに体力1本と1タイムハンクを使う。失敗すると、使った材料はなくなる。"
+
+msgid "Each fish game and the fish that fight with it. The number is the section of the fight it plays: #1 is the first."
+msgstr "魚のミニゲームごとに、それで戦う魚を並べています。数字はファイトの何番目の区間かで、#1 が最初です。"
 
 msgid "Each fish that bites uses one bar, caught or not. When it runs out, the trip ends. Sleeping fills it up again."
 msgstr "魚がかかるたびに1本使う。釣れても釣れなくても。なくなると釣りは終わり。眠るとまた満タンになる。"
@@ -3887,6 +3895,9 @@ msgstr "ミニゲーム"
 msgid "Mini-games in greys: the colour that counts shows white, the rest dark."
 msgstr "ミニゲームを灰色に：合わせる色は白、ほかは暗く表示。"
 
+msgid "Minigame matrix"
+msgstr "ミニゲーム表"
+
 #. data/access.json: captions (Sound cues on screen, the miss sound)
 msgid "Miss"
 msgstr "ミス"
@@ -4121,6 +4132,9 @@ msgstr "今月はまだ一匹も釣れていない"
 
 msgid "No fish caught."
 msgstr "魚は釣れなかった。"
+
+msgid "No fish yet"
+msgstr "まだ魚はいない"
 
 msgid "No fishing spot here yet"
 msgstr "ここにはまだ釣り場がない"

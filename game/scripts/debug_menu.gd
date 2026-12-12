@@ -138,6 +138,8 @@ func _games() -> void:
 	_column.add_child(_go(tr("Fish games: try the modes"), "res://scenes/touch_test.tscn"))
 	_column.add_child(_go(tr("Land games: try them"), "res://scenes/land_test.tscn"))
 	_column.add_child(_go(tr("Road events: try them"), "res://scenes/road_test.tscn"))
+	# Which fish each fish game plays in, and in which section (#616).
+	_column.add_child(_go(tr("Minigame matrix"), "res://scenes/minigame_matrix.tscn"))
 	# The CPU player plays every game at every skill (issue #333).
 	_column.add_child(_go(tr("CPU stress test"), "res://scenes/bot_test.tscn"))
 	# What the game hears from each controller (issue #560).

@@ -1620,6 +1620,16 @@ msgstr[4] "%d إصبعًا"
 msgstr[5] "%d إصبع"
 
 #, c-format
+msgid "%d fish"
+msgid_plural "%d fish"
+msgstr[0] "%d سمكة"
+msgstr[1] "%d سمكة"
+msgstr[2] "%d سمكتان"
+msgstr[3] "%d سمكات"
+msgstr[4] "%d سمكة"
+msgstr[5] "%d سمكة"
+
+#, c-format
 msgid "%d fish caught this trip"
 msgid_plural "%d fish caught this trip"
 msgstr[0] "%d سمكة في هذه الرحلة"
@@ -2116,6 +2126,9 @@ msgstr "كل دائرة يوم على الطريق وليلة: بجانب نار
 
 msgid "Each craft takes an energy bar and a timehunk. A failed craft loses what went into it."
 msgstr "كل صنعة تأخذ شريط طاقة وتايم هانك واحدًا. وإن فشلت، ضاع ما دخل فيها."
+
+msgid "Each fish game and the fish that fight with it. The number is the section of the fight it plays: #1 is the first."
+msgstr "كل لعبة سمك والأسماك التي تقاتل بها. الرقم هو جزء المعركة الذي تلعبه: ‎#1 هو الأول."
 
 msgid "Each fish that bites uses one bar, caught or not. When it runs out, the trip ends. Sleeping fills it up again."
 msgstr "كل سمكة تعضّ تستهلك شريطًا، اصطدتها أم لا. حين تنفد تنتهي الرحلة. النوم يملؤها من جديد."
@@ -4107,6 +4120,9 @@ msgstr "الألعاب المصغّرة"
 msgid "Mini-games in greys: the colour that counts shows white, the rest dark."
 msgstr "الألعاب الصغيرة بالرمادي: اللون المهم يظهر أبيض والباقي داكن."
 
+msgid "Minigame matrix"
+msgstr "مصفوفة الألعاب المصغّرة"
+
 #. data/access.json: captions (Sound cues on screen, the miss sound)
 msgid "Miss"
 msgstr "أخطأت"
@@ -4341,6 +4357,9 @@ msgstr "لم تُصطد أي سمكة هذا الشهر بعد"
 
 msgid "No fish caught."
 msgstr "لم تُصطد أي سمكة."
+
+msgid "No fish yet"
+msgstr "لا أسماك بعد"
 
 msgid "No fishing spot here yet"
 msgstr "لا مكان صيد هنا بعد"
