@@ -30,6 +30,7 @@ func _initialize() -> void:
 	await _select_glyph()
 	await _directions()
 	await _menu_in_fight()
+	await _carousel()
 	_pad.use("touch")
 	_pad.reset_controls()
 	if _failures == 0:
@@ -292,6 +293,33 @@ func _menu_in_fight() -> void:
 	# Quit game in Settings (#569) on a computer build, not a phone or the web.
 	_check(SettingsPanel.shows_quit(true, false), "Quit game on a computer")
 	_check(not SettingsPanel.shows_quit(false, false) and not SettingsPanel.shows_quit(true, true), "no Quit game on a phone or the web")
+
+
+## Support us as a carousel (issue #572): one page at a time, the arrows and
+## L1/R1 turn it, the ends don't wrap, and Arabic turns the other way.
+func _carousel() -> void:
+	await _open("res://scenes/support.tscn")
+	var c: Carousel = current_scene._carousel
+	_check(c.page_count() == 3, "Support us has three pages")
+	_check(c.index == 0, "it opens on the series")
+	_check(c._prev.disabled and not c._next.disabled, "back is faded on the first page")
+	c._next.pressed.emit()
+	_check(c.index == 1, "› goes on a page")
+	c.go(9)
+	_check(c.index == 2 and c._next.disabled, "the last page is the last (no wrapping)")
+	_pad.use("pad")
+	await process_frame
+	var l1 := InputEventJoypadButton.new()
+	l1.button_index = JOY_BUTTON_LEFT_SHOULDER
+	l1.pressed = true
+	c._input(l1)
+	_check(c.index == 1, "L1 goes back a page")
+	_check(c._prev.icon != null and c._prev.text == "", "‹ shows L1 for a controller")
+	c.layout_direction = Control.LAYOUT_DIRECTION_RTL
+	c._input(l1)
+	_check(c.index == 2, "in Arabic L1 (on the left) goes on a page")
+	c.layout_direction = Control.LAYOUT_DIRECTION_INHERITED
+	_pad.use("touch")
 
 
 func _button_named(node: Node, text: String) -> Button:
