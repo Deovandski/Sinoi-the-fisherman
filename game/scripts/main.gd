@@ -9,6 +9,8 @@ extends Control
 
 
 const LOGO := "res://assets/credits/husbandoutworld_logo.png"
+## The game's name in the series' type (issue #553; tools/title_art.py).
+const TITLE := "res://assets/credits/sinoi_title.png"
 
 ## The menu stays as wide as its backdrop (240, issue #526): on a wider screen
 ## (a desktop browser, a tablet, the Steam Deck) its buttons sit in a centred
@@ -128,16 +130,12 @@ func _build() -> void:
 	top.add_theme_constant_override("separation", 1)
 	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_column.add_child(top)
-	var logo := TextureRect.new()
-	logo.texture = load(LOGO)
-	logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	logo.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR   # painted lettering, not pixel art
-	logo.custom_minimum_size = Vector2(0, 62)
-	logo.tooltip_text = tr("A Husband Out of This World")
-	logo.set_meta("alt", tr("A Husband Out of This World"))
-	top.add_child(logo)
-	top.add_child(_label(tr("Sinoi the Fisherman"), 15, Color("f3e3b3"), 3))
+	# The game's name first and biggest, then "from the series" and the
+	# series' logo under it (issue #553; Deovandski picked A of three mocks):
+	# with the logo on top, players read Sinoi as the husband out of this world.
+	top.add_child(_picture(TITLE, 52, tr("Sinoi the Fisherman")))
+	top.add_child(_label(tr("from the series"), 7, Color("eef6fa"), 2))
+	top.add_child(_picture(LOGO, 30, tr("A Husband Out of This World")))
 	top.add_child(_spacer(2))
 	# Play on the left, Debug (the test screens and tools) on the right, up
 	# in the sky under the version, with the purse and where Sinoi is under
@@ -212,6 +210,21 @@ func _row(children: Array) -> HBoxContainer:
 
 
 ## A centred label; `outline` (px) draws a dark edge so it reads over the sky.
+## A painted picture (the title, the series' logo), as tall as `height`,
+## scaled smoothly (lettering, not pixel art); `alt` is its words for screen
+## readers and the tooltip.
+func _picture(path: String, height: float, alt: String) -> TextureRect:
+	var pic := TextureRect.new()
+	pic.texture = load(path)
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	pic.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	pic.custom_minimum_size = Vector2(0, height)
+	pic.tooltip_text = alt
+	pic.set_meta("alt", alt)
+	return pic
+
+
 func _label(text: String, font_size: int, color: Color, outline := 0) -> Label:
 	var label := Label.new()
 	label.text = text

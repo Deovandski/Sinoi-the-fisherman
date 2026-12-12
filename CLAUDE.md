@@ -258,6 +258,7 @@ python3 tools/water_zones.py                                            # after 
 python3 tools/ball_icons.py                                             # after the series' ball art changes: the money icons (game/assets/placeholder/ui/)
 python3 tools/achievement_store.py --sheet                              # the achievement medals for Google Play (import zip) and Game Center into build/store/achievements/, and docs/art/mock/achievements.png (issue #517; CI keeps the zip with each Android build)
 python3 tools/time_keeper_art.py                                        # after the series' Time Keeper picture changes, or a new size of watch: game/assets/lore/time_keeper_<radius>.png (--lore: a local clone)
+python3 tools/title_art.py --lore ../HusbandOutWorld                    # the home screen's title, "Sinoi the Fisherman" in the series' type (Jazzier, Brioso Pro), from a local clone: game/assets/credits/sinoi_title.png; never commit the fonts (issue #553)
 python3 tools/sound_gen.py                                              # after changing the placeholder sounds: game/assets/placeholder/sfx/ and music/ (needs ffmpeg)
 python3 tools/mock_art.py                                               # after changing the mock art: redraws game/assets/placeholder/ and docs/art/mock/
 python3 tools/site_screens.py                                           # after the screens change: the website's screenshots (site/img/screens/<MAJOR.MINOR>/, with the PRE-PRODUCTION banner; needs xvfb-run), listed in tools/site_parts/history.json

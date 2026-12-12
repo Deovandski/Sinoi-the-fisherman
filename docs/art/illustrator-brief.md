@@ -252,3 +252,7 @@ Upscale with **nearest neighbor** only.
 - Credit, pay and art ownership (a short written agreement before production work).
 - Using the Mitsukiven and Feiourm series art as style reference; are they open to being consulted?
 - How much of the books' adult tone shows in the art?
+
+## The title (issue #553)
+
+The home screen's title, "Sinoi the Fisherman", isn't a placeholder: it's set in the series' own type, like the series' logo ("Sinoi" and "Fisherman" in Jazzier, a small "THE" in Brioso Pro), by `tools/title_art.py`, and sits above "from the series" and the series' logo. It isn't part of the art to replace; a new title would be Deo's call.
