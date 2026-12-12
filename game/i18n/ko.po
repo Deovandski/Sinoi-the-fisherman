@@ -2522,16 +2522,16 @@ msgid "Ganyrami Bay and Midwater"
 msgstr "가니라미 만과 미드워터"
 
 #. data/land_games.json: sneak_across.hint (how to play it)
-msgid "Get across without being caught. Tap to step forward a row, swipe left or right to sidestep, swipe down to step back. Don't wait too long: the danger closes in."
-msgstr "들키지 않고 건너요. 톡 눌러 한 줄 앞으로, 왼쪽이나 오른쪽으로 밀어 옆으로 비키고, 아래로 밀어 한 걸음 물러나요. 너무 오래 기다리지 마요: 위험이 다가와요."
+msgid "Get across without being caught, with the arrows under the box: up steps forward a row, left and right sidestep, down steps back. Don't wait too long: the danger closes in."
+msgstr "상자 아래 화살표로 들키지 않고 건너요: 위는 한 줄 앞으로, 왼쪽이나 오른쪽은 옆으로 비키기, 아래는 한 걸음 물러나기. 너무 오래 기다리지 마요: 위험이 다가와요."
 
 #. data/achievements.json: trinket_collector.about
 msgid "Get every kind of trinket from the White Roundies."
 msgstr "화이트 라운디에게서 모든 종류의 장신구를 받으세요."
 
 #. data/fight_modes.json: current_crossing.hint
-msgid "Get the fish across the currents. Tap to hop forward a row, swipe left or right to sidestep, swipe down to hop back. Don't wait too long: the current pulls."
-msgstr "물고기를 물살 건너편으로 데려가요. 탭하면 한 줄 앞으로, 좌우로 밀면 옆으로, 아래로 밀면 뒤로 뛰어요. 너무 오래 기다리지 마세요: 물살이 당겨요."
+msgid "Get the fish across the currents with the arrows under the box: up hops forward a row, left and right sidestep, down hops back. Don't wait too long: the current pulls."
+msgstr "상자 아래 화살표로 물고기가 물살을 건너게 해요: 위는 한 줄 앞으로, 왼쪽이나 오른쪽은 옆으로 비키기, 아래는 뒤로 한 줄. 너무 오래 기다리지 마요: 물살이 끌어당겨요."
 
 #. data/inns.json: names.Flatland.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Geyser Side Hostel"
@@ -5521,8 +5521,8 @@ msgid "Sinoi chews a bundle of Steen every morning by himself. Without it he get
 msgstr "시노이는 매일 아침 알아서 스틴 한 묶음을 씹는다. 없으면 날마다 나빠진다: 싸움이 어려워지고, 잠을 설치고, 그다음엔 값을 덜 받는다. 산비에서 먼 시장일수록 비싸다."
 
 #. data/land_games.json: dodge_the_herd.hint (how to play it)
-msgid "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log, down to duck under a branch. Grab the bubbles for a boost."
-msgstr "시노이가 달려 나가요. 왼쪽이나 오른쪽으로 밀어 길을 바꾸고, 위로 밀어 통나무를 넘고, 아래로 밀어 나뭇가지 밑으로 숙여요. 거품을 잡으면 빨라져요."
+msgid "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log. Grab the bubbles for a boost."
+msgstr "시노이가 달려 나가요. 왼쪽이나 오른쪽으로 밀어 길을 바꿔 가로막는 것을 피하고, 위로 밀어 통나무를 넘어요. 거품을 잡으면 빨라져요."
 
 #, c-format
 msgid "Sinoi eats the grilled %s."
@@ -6308,8 +6308,8 @@ msgid "The finest suite and a royal banquet."
 msgstr "최고의 스위트룸과 왕실 연회."
 
 #. data/fight_modes.json: river_run.hint
-msgid "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log, down to drop it under a branch. Grab the bubbles."
-msgstr "물고기가 하류로 내달려요. 좌우로 밀어 바위를 피해 차선을 바꾸고, 위로 밀어 통나무 위로 줄을 올리고, 아래로 밀어 나뭇가지 밑으로 내려요. 거품을 잡으세요."
+msgid "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log. Grab the bubbles."
+msgstr "물고기가 강을 따라 쏜살같이 내려가요. 왼쪽이나 오른쪽으로 밀어 길을 바꿔 바위를 피하고, 위로 밀어 줄을 통나무 위로 들어요. 거품을 잡아요."
 
 #. data/inns.json: names.Deltacross.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Floating Egua Hotel"

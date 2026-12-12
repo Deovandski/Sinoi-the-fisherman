@@ -35,6 +35,10 @@
   "en": "A heavy bottom-feeder. Reel it up, then keep up as it wanders.",
   "t": "ปลาหน้าดินตัวหนัก ดึงขึ้นมาแล้วตามมันให้ทันตอนมันเตร็ดเตร่"
  },
+ "06721a0a2c05": {
+  "en": "Get across without being caught, with the arrows under the box: up steps forward a row, left and right sidestep, down steps back. Don't wait too long: the danger closes in.",
+  "t": "ข้ามไปโดยไม่ถูกจับ ด้วยลูกศรใต้กล่อง: ขึ้นเพื่อก้าวไปข้างหน้าหนึ่งแถว ซ้ายหรือขวาเพื่อหลบ ลงเพื่อถอยหลัง อย่ารอนานเกินไป: อันตรายใกล้เข้ามา"
+ },
  "076d86a5f35b": {
   "en": "Tastyleaf",
   "t": "เทสตีลีฟ"
@@ -70,6 +74,10 @@
  "0dfd5016b28a": {
   "en": "Fogwater",
   "t": "ฟ็อกวอเตอร์"
+ },
+ "0e8a53cca8f7": {
+  "en": "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log. Grab the bubbles.",
+  "t": "ปลาพุ่งลงตามลำน้ำ ปัดซ้ายหรือขวาเพื่อเปลี่ยนเลนหลบก้อนหิน ปัดขึ้นเพื่อยกสายข้ามท่อนไม้ เก็บฟองอากาศ"
  },
  "0e9caf1049d4": {
   "en": "Freeish Bay",
@@ -323,10 +331,6 @@
   "en": "The pearl sways over the ring below. Tap to set it when it's over the ring's middle.",
   "t": "ไข่มุกแกว่งอยู่เหนือแหวนข้างล่าง แตะเพื่อฝังเมื่อมันอยู่เหนือกลางแหวน"
  },
- "38d786490701": {
-  "en": "Get the fish across the currents. Tap to hop forward a row, swipe left or right to sidestep, swipe down to hop back. Don't wait too long: the current pulls.",
-  "t": "พาปลาข้ามกระแสน้ำ แตะเพื่อกระโดดไปข้างหน้าหนึ่งแถว ปัดซ้ายขวาเพื่อหลบ ปัดลงเพื่อถอยกลับ อย่ารอนาน: กระแสน้ำดึง"
- },
  "398919a9f0e6": {
   "en": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
   "t": "บิดเบี้ยวด้วยพิษของฮิฟูนา: ตัวใหญ่ขึ้น ดุขึ้น และการสู้ทุกช่วงยากขึ้น"
@@ -418,10 +422,6 @@
  "488cd1be9a73": {
   "en": "One smells blood and the whole school knows it. In the Cruro swamps, you don't dangle your feet.",
   "t": "ตัวหนึ่งได้กลิ่นเลือด ทั้งฝูงก็รู้ ในหนองน้ำครูโร อย่าห้อยเท้าลงน้ำ"
- },
- "49711ecfe6a6": {
-  "en": "Get across without being caught. Tap to step forward a row, swipe left or right to sidestep, swipe down to step back. Don't wait too long: the danger closes in.",
-  "t": "ข้ามไปโดยไม่ถูกจับ แตะเพื่อก้าวไปข้างหน้าหนึ่งแถว ปัดซ้ายหรือขวาเพื่อหลบ ปัดลงเพื่อถอยหลัง อย่ารอนานเกินไป: อันตรายใกล้เข้ามา"
  },
  "4c3b96bfe126": {
   "en": "A greedy dock mullet. Keep up with it, then shake loose whatever it swallowed.",
@@ -867,6 +867,10 @@
   "en": "Swipe through the leaping fish to scoop them up; three in one swipe is a combo. Lift your finger before it touches a spiny one.",
   "t": "ปัดผ่านปลาที่กระโดดเพื่อตักมัน สามตัวในปัดเดียวคือคอมโบ ยกนิ้วขึ้นก่อนจะโดนตัวที่มีหนาม"
  },
+ "a321672991b2": {
+  "en": "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log. Grab the bubbles for a boost.",
+  "t": "ซีนอยพุ่งฝ่าไป ปัดซ้ายหรือขวาเพื่อเปลี่ยนเลนหลบสิ่งที่ขวางทาง ปัดขึ้นเพื่อกระโดดข้ามท่อนไม้ เก็บฟองอากาศเพื่อเร่งความเร็ว"
+ },
  "a3c7a2f0372b": {
   "en": "A lazy pond fish. It drifts about and gives up quickly.",
   "t": "ปลาบ่อขี้เกียจ ลอยไปมาแล้วยอมแพ้เร็ว"
@@ -1119,10 +1123,6 @@
   "en": "Cast Length",
   "t": "ระยะเหวี่ยง"
  },
- "d4c2e43abc53": {
-  "en": "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log, down to drop it under a branch. Grab the bubbles.",
-  "t": "ปลาพุ่งลงไปตามน้ำ ปัดซ้ายขวาเพื่อเปลี่ยนเลนหลบก้อนหิน ปัดขึ้นเพื่อยกสายข้ามท่อนไม้ ปัดลงเพื่อลดสายลอดใต้กิ่งไม้ เก็บฟองอากาศด้วย"
- },
  "d55aaff97f0e": {
   "en": "Keep your finger on the moving ring. Rest your finger under the box: the touch counts at the cursor just above it.",
   "t": "วางนิ้วไว้บนวงที่เคลื่อนที่ วางนิ้วใต้กล่องได้: จุดสัมผัสนับที่เคอร์เซอร์ที่อยู่เหนือขึ้นไป"
@@ -1154,10 +1154,6 @@
  "d8280520824b": {
   "en": "Cruro Swamps and the banks of Lukewarm Lake",
   "t": "หนองน้ำครูโรและริมทะเลสาบลุคแวร์ม"
- },
- "d9f733e42a07": {
-  "en": "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log, down to duck under a branch. Grab the bubbles for a boost.",
-  "t": "ซีนอยพุ่งฝ่าไป ปัดซ้ายหรือขวาเพื่อเปลี่ยนเลน ปัดขึ้นเพื่อกระโดดข้ามท่อนไม้ ปัดลงเพื่อก้มลอดกิ่งไม้ เก็บฟองอากาศเพื่อเร่งความเร็ว"
  },
  "d9ffcb5b59a8": {
   "en": "Samiena",
@@ -1370,6 +1366,10 @@
  "f7b7c0caf1c3": {
   "en": "Line Guard",
   "t": "เฝ้าสาย"
+ },
+ "f90be69272e5": {
+  "en": "Get the fish across the currents with the arrows under the box: up hops forward a row, left and right sidestep, down hops back. Don't wait too long: the current pulls.",
+  "t": "พาปลาข้ามกระแสน้ำด้วยลูกศรใต้กล่อง: ขึ้นเพื่อกระโดดไปข้างหน้าหนึ่งแถว ซ้ายหรือขวาเพื่อหลบ ลงเพื่อกระโดดถอยหลัง อย่ารอนานเกินไป: กระแสน้ำดึงอยู่"
  },
  "fc3f7024f773": {
   "en": "Cruro",

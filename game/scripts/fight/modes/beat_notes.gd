@@ -377,7 +377,7 @@ func _draw_pad(canvas: CanvasItem, shadow: bool) -> void:
 			ring(canvas, n.pos, r, Color(1, 1, 1, fade))
 			if on_buttons:
 				# The face button to press (#590), in the circle.
-				var glyph := ButtonGlyph.tex(["button", button_for(int(n.number))])
+				var glyph := button_glyph(button_for(int(n.number)))
 				canvas.draw_texture(glyph, (n.pos - glyph.get_size() / 2.0).round(), Color(1, 1, 1, fade))
 			else:
 				text(canvas, n.pos, str(n.number), Color(1, 1, 1, fade))

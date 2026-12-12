@@ -5,6 +5,8 @@ extends FightMode
 ## where the finger goes) so the lure falls through each one's gap. Red (stinging) coral drains the meter when
 ## the lure lands on it. Three rings in a row without a bounce make a dive
 ## that breaks through the next ring.
+## On a controller, L1 and R1 (held) or the left stick turn the rings (#592;
+## Deovandski: "let the left thumbstick left/right movement allow for control").
 
 const BALL_X := 0.5
 const BALL_SCREEN_Y := 0.35
@@ -17,6 +19,8 @@ var rings: Array = []    # {y, gap, reds: [[x, w]], passed}
 var streak := 0
 var _bot_x := 60.0
 var slider: PadSlider
+var _pad_held := {}       # button -> held
+var _pad_stick := 0.0
 
 
 var _stuck := 0   # bounces in a row on plain coral
@@ -35,6 +39,29 @@ func _add_ring() -> void:
 		for k in rng.randi_range(1, 2):
 			reds.append([rng.randf_range(0, side), num("red_w", 18.0)])
 	rings.append({"y": y, "gap": rng.randf_range(0, side), "reds": reds, "passed": false})
+
+
+## A controller (#592): L1 and R1 (held) or the stick left and right.
+func pad_buttons() -> Array:
+	return [JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER]
+
+
+func pad_button(button: int, pressed: bool) -> void:
+	_pad_held[button] = pressed
+
+
+func pad_axis(stick: Vector2) -> void:
+	_pad_stick = stick.x if absf(stick.x) > 0.2 else 0.0
+
+
+## -1 to 1: how hard a controller steers left or right right now.
+func _pad_way() -> float:
+	var way := _pad_stick
+	if _pad_held.get(JOY_BUTTON_LEFT_SHOULDER, false):
+		way -= 1.0
+	if _pad_held.get(JOY_BUTTON_RIGHT_SHOULDER, false):
+		way += 1.0
+	return clampf(way, -1.0, 1.0)
 
 
 func touch(index: int, at: Vector2, pressed: bool) -> float:
@@ -63,6 +90,9 @@ func _step(delta: float, fingers: Dictionary) -> float:
 	var out := 0.0
 	if slider.step(fingers):
 		offset = fposmod(offset + slider.moved * num("turn", 1.0), side)
+	# A controller turns the rings like a drag along the strip (#592): about a
+	# box's width a second, held all the way.
+	offset = fposmod(offset + _pad_way() * side * 0.9 * delta * num("turn", 1.0), side)
 	slider.turn = offset
 	vy = minf(vy + num("gravity", 260.0) * delta, 160.0)
 	var next_y := ball_y + vy * delta

@@ -11,6 +11,9 @@ extends FightMode
 ## button above the bottom button"): a second box above the dive box. Hold
 ## it on the water to push the skiff faster ('accel', px/s²); it does
 ## nothing in the air. It glows when the skiff is slow.
+##
+## On a controller (#592; Deovandski: "Map >> button to RL and \/ to A"),
+## L1 held is the accelerator and A held is the dive; the boxes show them.
 
 const SKIFF_X := 0.45
 const BOX_W := 26.0
@@ -25,6 +28,7 @@ var _airtime := 0.0
 var control := NONE
 var _holding := false
 var _crawling := false
+var _pad_held := {}   # button -> held (#592)
 
 
 func h(wx: float) -> float:
@@ -80,12 +84,24 @@ func touch(_index: int, _position: Vector2, _pressed: bool) -> float:
 	return 0.0
 
 
+func pad_buttons() -> Array:
+	return [JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_A]
+
+
+func pad_button(button: int, pressed: bool) -> void:
+	_pad_held[button] = pressed
+
+
 func _step(delta: float, fingers: Dictionary) -> float:
 	control = NONE
 	for f in fingers.values():
 		var c := control_at(f)
 		if c != NONE:
 			control = c
+	if _pad_held.get(JOY_BUTTON_LEFT_SHOULDER, false):
+		control = ACCEL
+	if _pad_held.get(JOY_BUTTON_A, false):
+		control = DIVE
 	_holding = control == DIVE
 	var out := 0.0
 	var g := num("gravity", 220.0)
@@ -217,10 +233,13 @@ func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
 	canvas.draw_rect(r, Color(GOLD if hint else WHITE, 1.0 if on else glow), false, 1.0)
 	var c := r.get_center()
 	var col := Color(GOLD if hint else WHITE, 0.9 if on or hint else 0.5)
-	for k in 2:
-		var tip := c + Vector2(0, 2.0 + k * 5.0)
-		canvas.draw_line(tip, tip - Vector2(4, 4.0), col, 1.0)
-		canvas.draw_line(tip, tip - Vector2(-4, 4.0), col, 1.0)
+	if on_buttons:
+		_glyph(canvas, JOY_BUTTON_A, c, col)
+	else:
+		for k in 2:
+			var tip := c + Vector2(0, 2.0 + k * 5.0)
+			canvas.draw_line(tip, tip - Vector2(4, 4.0), col, 1.0)
+			canvas.draw_line(tip, tip - Vector2(-4, 4.0), col, 1.0)
 	# The accelerator above it: two arrows pointing ahead; it glows when slow.
 	var ar := accel_box()
 	var pushing: bool = control == ACCEL
@@ -230,7 +249,16 @@ func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
 	canvas.draw_rect(ar, Color(GREEN if want else WHITE, 1.0 if pushing else aglow), false, 1.0)
 	var ac := ar.get_center()
 	var acol := Color(GREEN if want else WHITE, 0.9 if pushing or want else 0.5)
-	for k in 2:
-		var tip := ac + Vector2(-2.0 + k * 5.0, 0)
-		canvas.draw_line(tip, tip - Vector2(4.0, 4), acol, 1.0)
-		canvas.draw_line(tip, tip - Vector2(4.0, -4), acol, 1.0)
+	if on_buttons:
+		_glyph(canvas, JOY_BUTTON_LEFT_SHOULDER, ac, acol)
+	else:
+		for k in 2:
+			var tip := ac + Vector2(-2.0 + k * 5.0, 0)
+			canvas.draw_line(tip, tip - Vector2(4.0, 4), acol, 1.0)
+			canvas.draw_line(tip, tip - Vector2(4.0, -4), acol, 1.0)
+
+
+## The controller's button for a box (#592), in the box's middle.
+func _glyph(canvas: CanvasItem, button: int, at: Vector2, tint: Color) -> void:
+	var tex := button_glyph(button)
+	canvas.draw_texture(tex, (at - tex.get_size() / 2.0).round(), Color(1, 1, 1, maxf(tint.a, 0.6)))

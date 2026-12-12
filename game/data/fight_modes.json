@@ -108,17 +108,17 @@
 			"script": "res://scripts/fight/modes/river_run.gd",
 			"fingers": 1,
 			"kind": "swipe",
-			"hint": "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log, down to drop it under a branch. Grab the bubbles.",
+			"hint": "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log. Grab the bubbles.",
 			"gap": 0,
-			"tuning": {"lanes": [3, 3], "speed": [55, 95], "spacing": [1.0, 0.6], "mixed": [0.15, 0.4], "fill": [0.07, 0.05], "bubble_fill": [0.03, 0.02], "drain": [0.08, 0.12]}
+			"tuning": {"lanes": [3, 3], "step": [0.25, 0.8], "speed": [55, 95], "spacing": [1.0, 0.6], "mixed": [0.15, 0.4], "fill": [0.07, 0.05], "bubble_fill": [0.03, 0.02], "drain": [0.08, 0.12]}
 		},
 		{
 			"id": "current_crossing",
 			"name": "Current Crossing",
 			"script": "res://scripts/fight/modes/current_crossing.gd",
 			"fingers": 1,
-			"kind": "swipe",
-			"hint": "Get the fish across the currents. Tap to hop forward a row, swipe left or right to sidestep, swipe down to hop back. Don't wait too long: the current pulls.",
+			"kind": "tap",
+			"hint": "Get the fish across the currents with the arrows under the box: up hops forward a row, left and right sidestep, down hops back. Don't wait too long: the current pulls.",
 			"gap": 0,
 			"tuning": {"speed": [18, 36], "space": [3.0, 1.8], "patience": [4.0, 2.2], "fill": [0.06, 0.045], "drain": [0.08, 0.12]}
 		},

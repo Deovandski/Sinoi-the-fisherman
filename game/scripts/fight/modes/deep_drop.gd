@@ -4,7 +4,8 @@ extends FightMode
 ## steer it around the fish and jellies coming up (Deo's playtest, #177:
 ## only the slider steers, so it's clear where the finger goes). The deeper
 ## it gets without a bump, the better the fish: every few metres fills the
-## meter, a bump drains it.
+## meter, a bump drains it. On a controller, L1 and R1 (held) or the stick
+## move the slider (#592).
 
 const LURE_Y := 0.3
 
@@ -15,11 +16,36 @@ var _next_mark := 10.0
 var _spawn := 0.0
 var _hurt := 0.0
 var slider: PadSlider
+var _pad_held := {}       # button -> held
+var _pad_stick := 0.0
 
 
 func _start() -> void:
 	lure_x = side / 2.0
 	slider = PadSlider.new(Rect2(4.0, side - 15.0, side - 8.0, 12.0))
+
+
+## A controller (#592): L1 and R1 (held) or the stick left and right.
+func pad_buttons() -> Array:
+	return [JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER]
+
+
+func pad_button(button: int, pressed: bool) -> void:
+	_pad_held[button] = pressed
+
+
+func pad_axis(stick: Vector2) -> void:
+	_pad_stick = stick.x if absf(stick.x) > 0.2 else 0.0
+
+
+## -1 to 1: how hard a controller steers left or right right now.
+func _pad_way() -> float:
+	var way := _pad_stick
+	if _pad_held.get(JOY_BUTTON_LEFT_SHOULDER, false):
+		way -= 1.0
+	if _pad_held.get(JOY_BUTTON_RIGHT_SHOULDER, false):
+		way += 1.0
+	return clampf(way, -1.0, 1.0)
 
 
 func touch(index: int, at: Vector2, pressed: bool) -> float:
@@ -29,7 +55,11 @@ func touch(index: int, at: Vector2, pressed: bool) -> float:
 
 func _step(delta: float, fingers: Dictionary) -> float:
 	var out := 0.0
-	if slider.step(fingers):
+	var way := _pad_way()
+	if way != 0.0:
+		# The whole slider in about 0.8 s, held all the way.
+		slider.value = clampf(slider.value + way * 1.25 * delta, 0.0, 1.0)
+	if slider.step(fingers) or way != 0.0:
 		lure_x = move_toward(lure_x, clampf(slider.x(), 4.0, side - 4.0), delta * num("steer", 140.0))
 	var sink := num("sink", 30.0)
 	depth += sink * delta / 10.0

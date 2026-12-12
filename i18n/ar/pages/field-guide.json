@@ -35,6 +35,10 @@
   "en": "A heavy bottom-feeder. Reel it up, then keep up as it wanders.",
   "t": "سمكة قاع ثقيلة. اسحبها للأعلى، ثم واكبها وهي تتجوّل."
  },
+ "06721a0a2c05": {
+  "en": "Get across without being caught, with the arrows under the box: up steps forward a row, left and right sidestep, down steps back. Don't wait too long: the danger closes in.",
+  "t": "اعبُر دون أن يُمسك بك، بالأسهم تحت المربع: الأعلى للتقدّم صفًّا، واليمين أو اليسار للتنحّي، والأسفل للتراجع. لا تنتظر طويلًا: الخطر يقترب."
+ },
  "076d86a5f35b": {
   "en": "Tastyleaf",
   "t": "تيستي ليف"
@@ -70,6 +74,10 @@
  "0dfd5016b28a": {
   "en": "Fogwater",
   "t": "فوغ ووتر"
+ },
+ "0e8a53cca8f7": {
+  "en": "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log. Grab the bubbles.",
+  "t": "تنطلق السمكة مع مجرى النهر. اسحب يمينًا أو يسارًا لتغيير المسار حول الصخور، وإلى الأعلى لرفع الخيط فوق جذع. التقط الفقاعات."
  },
  "0e9caf1049d4": {
   "en": "Freeish Bay",
@@ -323,10 +331,6 @@
   "en": "The pearl sways over the ring below. Tap to set it when it's over the ring's middle.",
   "t": "تتأرجح اللؤلؤة فوق الخاتم في الأسفل. انقر لترصيعها حين تكون فوق وسط الخاتم."
  },
- "38d786490701": {
-  "en": "Get the fish across the currents. Tap to hop forward a row, swipe left or right to sidestep, swipe down to hop back. Don't wait too long: the current pulls.",
-  "t": "عبِّر السمكة عبر التيارات. انقر لتقفز صفًا للأمام، واسحب يمينًا أو يسارًا للتنحّي جانبًا، واسحب للأسفل لتعود. لا تنتظر طويلًا: التيار يسحب."
- },
  "398919a9f0e6": {
   "en": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
   "t": "شوّهه سمّ هيفونا: أكبر وأشرس، وكل جزء من قتاله أصعب."
@@ -418,10 +422,6 @@
  "488cd1be9a73": {
   "en": "One smells blood and the whole school knows it. In the Cruro swamps, you don't dangle your feet.",
   "t": "واحدة تشمّ الدم فيعرف السرب كله. في مستنقعات كرورو لا تُدلِّ قدميك."
- },
- "49711ecfe6a6": {
-  "en": "Get across without being caught. Tap to step forward a row, swipe left or right to sidestep, swipe down to step back. Don't wait too long: the danger closes in.",
-  "t": "اعبُر دون أن يُمسك بك. انقر لتتقدّم صفًّا، واسحب يمينًا أو يسارًا لتتنحّى، وإلى الأسفل لتتراجع. لا تنتظر طويلًا: الخطر يقترب."
  },
  "4c3b96bfe126": {
   "en": "A greedy dock mullet. Keep up with it, then shake loose whatever it swallowed.",
@@ -867,6 +867,10 @@
   "en": "Swipe through the leaping fish to scoop them up; three in one swipe is a combo. Lift your finger before it touches a spiny one.",
   "t": "مرّر عبر الأسماك القافزة لتجرفها؛ ثلاث في مسحة واحدة سلسلة. ارفع إصبعك قبل أن يلمس سمكة شائكة."
  },
+ "a321672991b2": {
+  "en": "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log. Grab the bubbles for a boost.",
+  "t": "يندفع سينوي. اسحب يمينًا أو يسارًا لتغيير المسار حول ما يعترض الطريق، وإلى الأعلى للقفز فوق جذع. التقط الفقاعات لدفعة سرعة."
+ },
  "a3c7a2f0372b": {
   "en": "A lazy pond fish. It drifts about and gives up quickly.",
   "t": "سمكة بِركة كسولة. تنجرف هنا وهناك وتستسلم بسرعة."
@@ -1119,10 +1123,6 @@
   "en": "Cast Length",
   "t": "طول الرمية"
  },
- "d4c2e43abc53": {
-  "en": "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log, down to drop it under a branch. Grab the bubbles.",
-  "t": "تنطلق السمكة مع النهر. اسحب يمينًا أو يسارًا لتغيير المسار حول الصخور، وللأعلى لرفع الخيط فوق جذع، وللأسفل لتمريره تحت غصن. التقط الفقاعات."
- },
  "d55aaff97f0e": {
   "en": "Keep your finger on the moving ring. Rest your finger under the box: the touch counts at the cursor just above it.",
   "t": "أبقِ إصبعك على الحلقة المتحركة. ضع إصبعك تحت الصندوق: اللمسة تُحسب عند المؤشر فوقه مباشرة."
@@ -1154,10 +1154,6 @@
  "d8280520824b": {
   "en": "Cruro Swamps and the banks of Lukewarm Lake",
   "t": "مستنقعات كرورو وضفاف بحيرة لوكوورم"
- },
- "d9f733e42a07": {
-  "en": "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log, down to duck under a branch. Grab the bubbles for a boost.",
-  "t": "يندفع سينوي. اسحب يمينًا أو يسارًا لتغيير المسار، وإلى الأعلى للقفز فوق جذع، وإلى الأسفل للانحناء تحت غصن. التقط الفقاعات لدفعة سرعة."
  },
  "d9ffcb5b59a8": {
   "en": "Samiena",
@@ -1370,6 +1366,10 @@
  "f7b7c0caf1c3": {
   "en": "Line Guard",
   "t": "حارس الخيط"
+ },
+ "f90be69272e5": {
+  "en": "Get the fish across the currents with the arrows under the box: up hops forward a row, left and right sidestep, down hops back. Don't wait too long: the current pulls.",
+  "t": "اعبُر بالسمكة التيارات بالأسهم تحت المربع: الأعلى للقفز صفًّا إلى الأمام، واليمين أو اليسار للتنحّي، والأسفل للقفز إلى الخلف. لا تنتظر طويلًا: التيار يسحب."
  },
  "fc3f7024f773": {
   "en": "Cruro",

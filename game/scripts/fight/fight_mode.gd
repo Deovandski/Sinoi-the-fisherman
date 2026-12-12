@@ -248,6 +248,32 @@ func pad_spot(stick: Vector2, band: float) -> Vector2:
 var on_buttons := false
 
 
+## A game a controller plays on buttons of its own (issue #592): River Run
+## changes lane on L1/R1 and jumps on A, Deep Drop steers its slider on
+## L1/R1, Coral Spiral turns its rings on them. List the buttons; the stage
+## calls pad_button() as each goes down and up, and pad_axis() every frame
+## with the stick (the left one, or the right if it's pushed further; the
+## d-pad and the arrow keys too). No cursor; touch plays as before.
+func pad_buttons() -> Array:
+	return []
+
+
+## A controller button's glyph drawn inside the box (#590, #592). Xbox's
+## coloured buttons turn to blobs under the box's looks (the LCD inks
+## colours), so those take the Steam Deck's: the same letters, light on dark.
+static func button_glyph(button: int) -> Texture2D:
+	var s := ButtonGlyph.style()
+	return ButtonGlyph.tex(["button", button], "deck" if s == "xbox" else s)
+
+
+func pad_button(_button: int, _pressed: bool) -> void:
+	pass
+
+
+func pad_axis(_stick: Vector2) -> void:
+	pass
+
+
 ## A game whose notes are played on a controller's face buttons (Beat Notes,
 ## #590, like Project Diva): the stage reads A, B, X and Y and presses a
 ## finger on face_spot().

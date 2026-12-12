@@ -74,6 +74,9 @@ func _test_every_mode_runs() -> void:
 			if f % 20 == 0:
 				down = not down
 				at = Vector2(rng.randf_range(0, SIDE), rng.randf_range(0, SIDE))
+				if mode.dpad() and rng.randf() < 0.5:
+					# An arrow game takes only its arrows (#588, #592).
+					at = mode.dpad_spot([Vector2.UP, Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT][rng.randi() % 4], FightCatalog.box_gap())
 				total += mode.touch(0, at, down)
 			if mode.uses_motion():
 				mode.motion(Vector3(rng.randf_range(-15, 15), 9.8, 0), true)

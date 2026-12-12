@@ -35,6 +35,10 @@
   "en": "A heavy bottom-feeder. Reel it up, then keep up as it wanders.",
   "t": "重たい底魚。巻き上げたら、うろつく動きについていけ。"
  },
+ "06721a0a2c05": {
+  "en": "Get across without being caught, with the arrows under the box: up steps forward a row, left and right sidestep, down steps back. Don't wait too long: the danger closes in.",
+  "t": "箱の下の矢印で、見つからずに渡り切ろう：上で 1 列前へ、左右で横へよけ、下で 1 歩下がる。待ちすぎないで：危険が迫ってくる。"
+ },
  "076d86a5f35b": {
   "en": "Tastyleaf",
   "t": "テイスティリーフ"
@@ -70,6 +74,10 @@
  "0dfd5016b28a": {
   "en": "Fogwater",
   "t": "フォグウォーター"
+ },
+ "0e8a53cca8f7": {
+  "en": "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log. Grab the bubbles.",
+  "t": "魚が川を下って突っ走る。左右にスワイプしてレーンを変えて岩をよけ、上で糸を丸太の上へ持ち上げる。泡を取ろう。"
  },
  "0e9caf1049d4": {
   "en": "Freeish Bay",
@@ -323,10 +331,6 @@
   "en": "The pearl sways over the ring below. Tap to set it when it's over the ring's middle.",
   "t": "真珠が下の指輪の上で揺れる。指輪の真ん中の上に来たらタップしてはめる。"
  },
- "38d786490701": {
-  "en": "Get the fish across the currents. Tap to hop forward a row, swipe left or right to sidestep, swipe down to hop back. Don't wait too long: the current pulls.",
-  "t": "魚を流れの向こうへ渡そう。タップで1列前へ、左右スワイプで横へ、下スワイプで1列戻る。待ちすぎないで：流れに引かれる。"
- },
  "398919a9f0e6": {
   "en": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
   "t": "ヒフナの毒でゆがんだ姿。より大きく、より凶暴で、戦いのどの段階もさらに難しい。"
@@ -418,10 +422,6 @@
  "488cd1be9a73": {
   "en": "One smells blood and the whole school knows it. In the Cruro swamps, you don't dangle your feet.",
   "t": "1匹が血の匂いを嗅げば、群れ全体が知る。クルロ沼では足を垂らすな。"
- },
- "49711ecfe6a6": {
-  "en": "Get across without being caught. Tap to step forward a row, swipe left or right to sidestep, swipe down to step back. Don't wait too long: the danger closes in.",
-  "t": "見つからずに渡り切ろう。タップで 1 列前へ、左右にスワイプで横へよけ、下にスワイプで 1 歩下がる。待ちすぎないで：危険が迫ってくる。"
  },
  "4c3b96bfe126": {
   "en": "A greedy dock mullet. Keep up with it, then shake loose whatever it swallowed.",
@@ -867,6 +867,10 @@
   "en": "Swipe through the leaping fish to scoop them up; three in one swipe is a combo. Lift your finger before it touches a spiny one.",
   "t": "跳ねる魚をスワイプですくい取ろう。1回で3匹ならコンボ。トゲのある魚に触れる前に指を離して。"
  },
+ "a321672991b2": {
+  "en": "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log. Grab the bubbles for a boost.",
+  "t": "シノイが駆け抜ける。左右にスワイプしてレーンを変えて邪魔なものをよけ、上で丸太を跳ぶ。泡を取るとスピードアップ。"
+ },
  "a3c7a2f0372b": {
   "en": "A lazy pond fish. It drifts about and gives up quickly.",
   "t": "のんびりした池の魚。ふらふら漂って、すぐあきらめる。"
@@ -1119,10 +1123,6 @@
   "en": "Cast Length",
   "t": "キャストレングス"
  },
- "d4c2e43abc53": {
-  "en": "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log, down to drop it under a branch. Grab the bubbles.",
-  "t": "魚が川下へ突っ走る。左右にスワイプして岩をよけて車線を変え、上で丸太の上に糸を上げ、下で枝の下に通す。泡を取ろう。"
- },
  "d55aaff97f0e": {
   "en": "Keep your finger on the moving ring. Rest your finger under the box: the touch counts at the cursor just above it.",
   "t": "動く輪に指を乗せ続けよう。指はボックスの下に置いてOK：タッチはそのすぐ上のカーソルで判定される。"
@@ -1154,10 +1154,6 @@
  "d8280520824b": {
   "en": "Cruro Swamps and the banks of Lukewarm Lake",
   "t": "クルロ沼とルークウォーム湖の岸"
- },
- "d9f733e42a07": {
-  "en": "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log, down to duck under a branch. Grab the bubbles for a boost.",
-  "t": "シノイが駆け抜ける。左右にスワイプしてレーンを変え、上で丸太を跳び、下で枝の下をくぐる。泡を取るとスピードアップ。"
  },
  "d9ffcb5b59a8": {
   "en": "Samiena",
@@ -1370,6 +1366,10 @@
  "f7b7c0caf1c3": {
   "en": "Line Guard",
   "t": "ラインガード"
+ },
+ "f90be69272e5": {
+  "en": "Get the fish across the currents with the arrows under the box: up hops forward a row, left and right sidestep, down hops back. Don't wait too long: the current pulls.",
+  "t": "箱の下の矢印で魚に流れを渡らせよう：上で 1 列前へ、左右で横へよけ、下で 1 列戻る。待ちすぎないで：流れが引っぱる。"
  },
  "fc3f7024f773": {
   "en": "Cruro",

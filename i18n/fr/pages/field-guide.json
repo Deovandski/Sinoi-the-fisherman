@@ -35,6 +35,10 @@
   "en": "A heavy bottom-feeder. Reel it up, then keep up as it wanders.",
   "t": "Un lourd poisson de fond. Remonte-le, puis suis-le quand il vagabonde."
  },
+ "06721a0a2c05": {
+  "en": "Get across without being caught, with the arrows under the box: up steps forward a row, left and right sidestep, down steps back. Don't wait too long: the danger closes in.",
+  "t": "Traverse sans te faire prendre, avec les flèches sous le cadre : haut pour avancer d’une rangée, gauche ou droite pour t’écarter, bas pour reculer. N’attends pas trop : le danger approche."
+ },
  "076d86a5f35b": {
   "en": "Tastyleaf",
   "t": "Tastyleaf"
@@ -70,6 +74,10 @@
  "0dfd5016b28a": {
   "en": "Fogwater",
   "t": "Fogwater"
+ },
+ "0e8a53cca8f7": {
+  "en": "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log. Grab the bubbles.",
+  "t": "Le poisson file vers l’aval. Glisse à gauche ou à droite pour changer de couloir et éviter les rochers, vers le haut pour lever la ligne au-dessus d’un tronc. Attrape les bulles."
  },
  "0e9caf1049d4": {
   "en": "Freeish Bay",
@@ -323,10 +331,6 @@
   "en": "The pearl sways over the ring below. Tap to set it when it's over the ring's middle.",
   "t": "La perle oscille au-dessus de la bague en bas. Touche pour la sertir quand elle est au-dessus du milieu de la bague."
  },
- "38d786490701": {
-  "en": "Get the fish across the currents. Tap to hop forward a row, swipe left or right to sidestep, swipe down to hop back. Don't wait too long: the current pulls.",
-  "t": "Fais traverser les courants au poisson. Touche pour sauter d'une rangée, glisse à gauche ou à droite pour t'écarter, glisse vers le bas pour reculer. N'attends pas trop : le courant tire."
- },
  "398919a9f0e6": {
   "en": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
   "t": "Déformé par le poison de Hifuna : plus gros, plus méchant, et chaque partie de son combat plus dure."
@@ -418,10 +422,6 @@
  "488cd1be9a73": {
   "en": "One smells blood and the whole school knows it. In the Cruro swamps, you don't dangle your feet.",
   "t": "Un seul sent le sang et tout le banc le sait. Dans les marais de Cruro, on ne laisse pas pendre ses pieds."
- },
- "49711ecfe6a6": {
-  "en": "Get across without being caught. Tap to step forward a row, swipe left or right to sidestep, swipe down to step back. Don't wait too long: the danger closes in.",
-  "t": "Traverse sans te faire prendre. Touche pour avancer d'une rangée, glisse à gauche ou à droite pour t'écarter, vers le bas pour reculer. N'attends pas trop : le danger se rapproche."
  },
  "4c3b96bfe126": {
   "en": "A greedy dock mullet. Keep up with it, then shake loose whatever it swallowed.",
@@ -867,6 +867,10 @@
   "en": "Swipe through the leaping fish to scoop them up; three in one swipe is a combo. Lift your finger before it touches a spiny one.",
   "t": "Glisse à travers les poissons qui sautent pour les attraper ; trois d'un coup, c'est un combo. Lève le doigt avant de toucher un poisson à épines."
  },
+ "a321672991b2": {
+  "en": "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log. Grab the bubbles for a boost.",
+  "t": "Sinoi fonce. Glisse à gauche ou à droite pour changer de couloir et éviter ce qui gêne, vers le haut pour sauter un tronc. Attrape les bulles pour un coup de boost."
+ },
  "a3c7a2f0372b": {
   "en": "A lazy pond fish. It drifts about and gives up quickly.",
   "t": "Un poisson d'étang paresseux. Il dérive et abandonne vite."
@@ -1119,10 +1123,6 @@
   "en": "Cast Length",
   "t": "Longueur de lancer"
  },
- "d4c2e43abc53": {
-  "en": "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log, down to drop it under a branch. Grab the bubbles.",
-  "t": "Le poisson file vers l'aval. Glisse à gauche ou à droite pour changer de couloir autour des rochers, vers le haut pour passer la ligne au-dessus d'un tronc, vers le bas pour la passer sous une branche. Attrape les bulles."
- },
  "d55aaff97f0e": {
   "en": "Keep your finger on the moving ring. Rest your finger under the box: the touch counts at the cursor just above it.",
   "t": "Garde le doigt sur l'anneau qui bouge. Pose le doigt sous la boîte : le toucher compte au curseur juste au-dessus."
@@ -1154,10 +1154,6 @@
  "d8280520824b": {
   "en": "Cruro Swamps and the banks of Lukewarm Lake",
   "t": "Cruro Swamps et les rives du Lukewarm Lake"
- },
- "d9f733e42a07": {
-  "en": "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log, down to duck under a branch. Grab the bubbles for a boost.",
-  "t": "Sinoi fonce. Glisse à gauche ou à droite pour changer de couloir, vers le haut pour sauter un tronc, vers le bas pour passer sous une branche. Attrape les bulles pour un coup de boost."
  },
  "d9ffcb5b59a8": {
   "en": "Samiena",
@@ -1370,6 +1366,10 @@
  "f7b7c0caf1c3": {
   "en": "Line Guard",
   "t": "Garde de la ligne"
+ },
+ "f90be69272e5": {
+  "en": "Get the fish across the currents with the arrows under the box: up hops forward a row, left and right sidestep, down hops back. Don't wait too long: the current pulls.",
+  "t": "Fais traverser les courants au poisson avec les flèches sous le cadre : haut pour sauter d’une rangée en avant, gauche ou droite pour s’écarter, bas pour sauter en arrière. N’attends pas trop : le courant tire."
  },
  "fc3f7024f773": {
   "en": "Cruro",
