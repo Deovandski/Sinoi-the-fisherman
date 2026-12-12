@@ -195,7 +195,10 @@ func _on_ticked(delta: float, judgement: Vector2) -> void:
 
 
 func _on_changed(amount: float) -> void:
-	match _session().add(amount):
+	var outcome := _session().add(amount)
+	if outcome != 0 and _stage.mode != null:
+		_stage.mode.fish_ended()   # a fresh start for the next fish (#612)
+	match outcome:
 		1:
 			_stage.play_sound("catch")
 			_store_results()

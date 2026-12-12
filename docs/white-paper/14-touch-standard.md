@@ -127,6 +127,7 @@ Deovandski (2026-12-12) went through the games that played badly on a stick curs
 - **No mouse helper** (#600, `no_helper` in `pad_play.json`): Crab Thieves, Net Sweep and Shadow Taps are played by the mouse alone, with no CPU on a second finger.
 - **Both mouse buttons** (#604; Deo: "on mouse the user can use the left click for center click, and right click for outer click"): in Tap Tempo, and Braid the Rope on it, the left click plays the drum's centre and the right click its edge, wherever the pointer is (`FightMode.mouse_spots()`). One mouse plays both parts, so the helper stays out of these too.
 - **No finger gap off touch** (#592; Deo: "The finger gap mechanic is only needed on touch"): the gap lifts what a finger plays above the finger so it isn't hidden. A mouse and a controller's cursor hide nothing, so for them the gap is 0 and the band under the box isn't drawn (`FightStage.on_touch()`).
+- **Aim assist coaches, it doesn't play** (#612; Deo: "Auto aim is too strong right now on Slide guide. The idea is to not replace user input, but to coach the user towards it"): the nudge comes only while the stick is pushed, as strong as the push, fuller when the push already heads for the target, up to 0.35 box widths a second within a quarter of the box (it was 1.4 a second, even with the stick at rest).
 - **Aim assist is a setting:** Settings › Controls › Aim assist: On (the default) or Off, kept in `user://controls.json` with the rest (`PadInput.aim_assist`).
 
 ### Settings › Controls and "Better on 🎮" (#528)

@@ -39,9 +39,9 @@
 			"script": "res://scripts/fight/modes/wake_trail.gd",
 			"fingers": 1,
 			"kind": "tap",
-			"hint": "Steer the fish with the arrows under the box. Eat the food to fill the line and grow your wake. Don't bump the edge or bite your own wake.",
+			"hint": "Steer the fish with the arrows under the box. Eat the food to fill the line and grow your wake. Swim off one side and you come back on the other. Don't bite your own wake.",
 			"gap": 0,
-			"tuning": {"grid": [10, 13], "tick": [0.24, 0.15], "fill": [0.14, 0.12], "grow": [2, 2], "crash": [0.08, 0.12], "drain": [0.015, 0.025]}
+			"tuning": {"grid": [10, 13], "tick": [0.24, 0.15], "fill": [0.175, 0.15], "grow": [2, 2], "crash": [0.08, 0.12], "drain": [0.015, 0.025]}
 		},
 		{
 			"id": "shake_rub",

@@ -745,7 +745,7 @@ func _pad_fingers(delta: float) -> void:
 		_cursor[n] = Vector2(clampf(at.x, 1.0, _side - 1.0), clampf(at.y, 1.0, _side - 1.0))
 		down = down or no_hold
 		if pad.aim_assist:
-			_cursor[n] = PadPlay.assist(mode, _cursor[n], n - 1, count, _side, delta)
+			_cursor[n] = PadPlay.assist(mode, _cursor[n], n - 1, count, _side, delta, move)
 		var index := PAD_FINGER + n - 1
 		if down and not _cursor_down.has(n):
 			_cursor_down[n] = true

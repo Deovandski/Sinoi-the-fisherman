@@ -15,6 +15,7 @@ func _init() -> void:
 	_test_every_mode_runs()
 	_test_slide_guide()
 	_test_wake_trail()
+	_test_wake_trail_612()
 	_test_twin_drift()
 	_test_beat_notes()
 	_test_tap_tempo()
@@ -359,6 +360,18 @@ func _wake_point(mode: FightMode, z: float) -> Vector2:
 ## Wake Trail, the snake game (issue #588): the fish swims a grid steered by
 ## the arrows under the box, eats food to fill the meter and grow its wake,
 ## and bumping the edge or its own wake drains it.
+## Issue #612: a quarter more points, and a fresh wake for each fish.
+func _test_wake_trail_612() -> void:
+	var m = FightCatalog.create("wake_trail", SIDE, {"seed": 3}, 0.0)
+	_check(is_equal_approx(m.num("fill", 0.0), 0.175), "wake trail: 25% more for each food")
+	m.grow = 6
+	for f in 200:
+		m.step(DT, {})
+	var long: int = m.body.size()
+	m.fish_ended()
+	_check(long > m.START_LENGTH and m.body.size() == m.START_LENGTH, "wake trail: a fresh, short wake when the fish is caught or lost (%d -> %d)" % [long, m.body.size()])
+
+
 func _test_wake_trail() -> void:
 	var band := FightCatalog.box_gap()
 	var m = FightCatalog.create("wake_trail", SIDE, {"seed": 12})
@@ -385,12 +398,18 @@ func _test_wake_trail() -> void:
 	for f in roundi(eat.num("tick", 0.2) * 3.5 / DT):
 		got += eat.step(DT, {})
 	_check(eat.eaten == 1 and got > 0.05 and eat.body.size() == length + 2, "wake trail: eating fills the meter and grows the wake (%d -> %d)" % [length, eat.body.size()])
-	# Left alone it swims into the edge: a snag drains the meter.
+	# Left alone it swims out one side and back in the other (#612): no snag
+	# at the edge, but the meter still drains slowly.
 	var lazy = FightCatalog.create("wake_trail", SIDE, {"seed": 4})
+	lazy.food = Vector2i(-1, -1)
 	var lost := 0.0
+	var wrapped := false
 	for f in 600:
+		var x: int = lazy.body[0].x
 		lost += lazy.step(DT, {})
-	_check(lazy.crashes > 0 and lost < 0.0, "wake trail: bumping the edge drains the meter")
+		if absi(lazy.body[0].x - x) > 1:
+			wrapped = true
+	_check(lazy.crashes == 0 and wrapped and lost < 0.0, "wake trail: it wraps round the edge with no snag")
 	# Biting its own wake cuts it there.
 	var bite = FightCatalog.create("wake_trail", SIDE, {"seed": 4})
 	bite.body.assign([Vector2i(5, 5), Vector2i(4, 5), Vector2i(4, 6), Vector2i(5, 6), Vector2i(6, 6), Vector2i(6, 5), Vector2i(7, 5)])
