@@ -19,6 +19,7 @@ func _initialize() -> void:
 	_test_seasons()
 	_test_finger_colours()
 	_test_guides_off()
+	_test_beside()
 	if _failures == 0:
 		print("All fight box tests passed.")
 	quit(1 if _failures > 0 else 0)
@@ -207,6 +208,25 @@ func _test_finger_colours() -> void:
 	_press(stage, Vector2(box.position.x + 20.0, y), 1)
 	var order := stage.fingers_left_to_right()
 	_check(order.size() == 2 and int(order[0]) == 1 and int(order[1]) == 0, "the left finger comes first, and so is aimed at the gold square (got %s)" % str(order))
+	stage.queue_free()
+
+
+## Landscape (issue #552): the stage beside the scene, the box at its full
+## height, the line coming in at the box's near side.
+func _test_beside() -> void:
+	var stage := _stage()
+	var tall := stage.box_rect()
+	stage.size = Vector2(234, 246)
+	stage.beside = true
+	var box := stage.box_rect()
+	_check(box.size.x > tall.size.x, "beside: the box is bigger than under the scene (%s)" % box.size)
+	_check(Rect2(Vector2.ZERO, stage.size).encloses(box), "beside: the box stays on the stage")
+	_check(box.end.y + FightCatalog.box_gap() <= stage.size.y, "beside: the finger band fits under the box")
+	_check(stage.meter_top() >= 0.0, "beside: the meter fits above the box")
+	_check(stage.line_target() == Vector2(box.position.x, box.get_center().y), "beside: the line comes in at the box's side")
+	stage.beside = false
+	stage.size = Vector2(180, 274)
+	_check(stage.box_rect() == tall, "back under the scene: the box as before")
 	stage.queue_free()
 
 

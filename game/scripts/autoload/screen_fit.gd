@@ -16,6 +16,12 @@ extends Node
 ##   ScreenFit.content_size(Vector2i(1008, 2131))   # (201, 426)
 
 const BASE := Vector2i(180, 320)
+## On a landscape window (wider than tall: the Steam Deck, a desktop) the
+## smallest view is 320 x 240 instead (issue #552; Deovandski picked
+## "Landscape layouts at 3x"): the Deck's 1280 x 800 gets 3x (426 x 266)
+## rather than 2x, 1920 x 1080 4x (480 x 270). Screens lay themselves out
+## for a short, wide view there.
+const LANDSCAPE := Vector2i(320, 240)
 
 
 var _fitted := Vector2i.ZERO
@@ -80,7 +86,9 @@ func fit() -> void:
 
 ## The view size for a window: at the biggest whole scale that fits BASE,
 ## as much of the window as that scale covers.
-static func content_size(window: Vector2i, base := BASE) -> Vector2i:
+static func content_size(window: Vector2i, base := Vector2i.ZERO) -> Vector2i:
+	if base == Vector2i.ZERO:
+		base = base_for(window)
 	if window.x <= 0 or window.y <= 0:
 		return base
 	var k := scale_for(window, base)
@@ -88,5 +96,19 @@ static func content_size(window: Vector2i, base := BASE) -> Vector2i:
 
 
 ## The whole-number scale for a window.
-static func scale_for(window: Vector2i, base := BASE) -> int:
+static func scale_for(window: Vector2i, base := Vector2i.ZERO) -> int:
+	if base == Vector2i.ZERO:
+		base = base_for(window)
 	return maxi(1, mini(window.x / base.x, window.y / base.y))
+
+
+## The smallest view for a window: portrait's 180 x 320, or LANDSCAPE on a
+## window wider than tall.
+static func base_for(window: Vector2i) -> Vector2i:
+	return LANDSCAPE if window.x > window.y else BASE
+
+
+## True when the view is landscape (wider than tall): screens with a
+## landscape layout use it then.
+static func landscape(view: Vector2) -> bool:
+	return view.x > view.y

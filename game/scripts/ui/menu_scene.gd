@@ -15,6 +15,24 @@ const TOP := Color("262b44")        # the sky's top row, for screens taller than
 ## so every seam meets its mirror image and the bands run on unbroken.
 const EDGE := 32.0
 
+## The art's horizon row (the illustrator brief: horizon at y 252).
+const HORIZON := 252.0
+
+## Where the horizon goes down the screen (issue #552: on a landscape screen
+## the title sits in the sky above it); -1 lays the art on the screen's bottom.
+## Never so high that the sea stops short of the bottom.
+var horizon_at := -1.0:
+	set(value):
+		horizon_at = value
+		queue_redraw()
+
+## Where the boat's middle goes across the screen (issue #552: the right
+## half on a landscape screen); -1 is the screen's middle.
+var center_x := -1.0:
+	set(value):
+		center_x = value
+		queue_redraw()
+
 var _sheet: Sheet
 var _t := 0.0
 
@@ -35,7 +53,19 @@ func _process(delta: float) -> void:
 func origin() -> Vector2:
 	if _sheet == null:
 		return Vector2.ZERO
-	return Vector2(floorf((size.x - _sheet.size.x) / 2.0), size.y - _sheet.size.y)
+	var mid := center_x if center_x >= 0.0 else size.x / 2.0
+	return Vector2(floorf(mid - _sheet.size.x / 2.0), horizon_y() - HORIZON)
+
+
+## The horizon's row on a screen `height` tall (the scene's own by default).
+func horizon_y(height := -1.0) -> float:
+	if _sheet == null:
+		return 0.0
+	var h := height if height >= 0.0 else size.y
+	var y := h - _sheet.size.y
+	if horizon_at >= 0.0:
+		y = maxf(y, floorf(horizon_at - HORIZON))
+	return y + HORIZON
 
 
 func _draw() -> void:
@@ -63,8 +93,8 @@ func _draw() -> void:
 ## The sides beyond the art: its left and right edge strips, repeated outward,
 ## every other one flipped, so the sunset and the sea carry on to the edges.
 func _draw_sides(frame: int, at: Vector2) -> void:
-	if at.x <= 0.0:
-		return
+	# Off the screen's left edge (the boat moved right on a landscape screen,
+	# #552) the left side needs nothing, but the right may still.
 	var src: Rect2 = _sheet.frames[frame]
 	var w := minf(EDGE, src.size.x / 2.0)
 	var h := src.size.y

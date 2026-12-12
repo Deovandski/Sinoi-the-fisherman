@@ -148,7 +148,15 @@ var _assisted := {}
 var _assist_real := {}
 var _assist_time := 0.0
 const ASSIST := Color("9b5de5")   # drawn like the mouse helper's fingers
-var _hold_banner_due := false     # say so once the intro card is gone
+var _hold_banner_due := false
+## Set by a landscape screen (issue #552): the stage sits beside the scene,
+## not under it, so the box takes the stage's whole height.
+var beside := false:
+	set(value):
+		if beside != value:
+			beside = value
+			_layout()
+			queue_redraw()     # say so once the intro card is gone
 var _mouse_at := Vector2(-1.0, -1.0)   # the mouse on the pad: the CPU takes the second finger farther from it
 
 
@@ -289,6 +297,8 @@ func meter_top() -> float:
 ## Where the fishing line enters the box (the middle of its top edge).
 func line_target() -> Vector2:
 	var box := box_rect()
+	if beside:   # the box beside the scene (issue #552): in at its near side
+		return Vector2(box.position.x, box.get_center().y)
 	return Vector2(box.get_center().x, box.position.y)
 
 
@@ -396,8 +406,12 @@ func _set_mode(new_mode: FightMode) -> void:
 
 func _layout() -> void:
 	# The box keeps the size the two-box layout had, so the modes' tuning in
-	# pixels still feels the same.
-	_side = floorf(minf(size.x - 16.0, (size.y - MIDDLE - 2.0) / 2.0))
+	# pixels still feels the same. Beside the scene (a landscape screen, #552)
+	# it takes the stage's whole height instead of half of it.
+	if beside:
+		_side = floorf(minf(size.x - 16.0, size.y - MIDDLE - FightCatalog.box_gap() - 8.0))
+	else:
+		_side = floorf(minf(size.x - 16.0, (size.y - MIDDLE - 2.0) / 2.0))
 	if mode != null:
 		mode.side = _side
 	_view.position = box_rect().position

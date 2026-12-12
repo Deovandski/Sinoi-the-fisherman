@@ -25,10 +25,19 @@ func _ready() -> void:
 		fitter.process_mode = Node.PROCESS_MODE_DISABLED
 		if get_tree().root.size_changed.is_connected(fitter.fit):
 			get_tree().root.size_changed.disconnect(fitter.fit)
-	get_tree().root.content_scale_size = ScreenFit.BASE
+	# `size=426x240` checks a landscape view instead (issue #552: the Steam
+	# Deck at 3x is 426 x 266, a 1280 x 720 window 426 x 240).
+	var want := ScreenFit.BASE
+	var codes: Array = []
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("size="):
+			var parts: PackedStringArray = arg.substr(5).split("x")
+			want = Vector2i(int(parts[0]), int(parts[1]))
+		else:
+			codes.append(arg)
+	get_tree().root.content_scale_size = want
 	get_tree().root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP
 	await get_tree().process_frame
-	var codes: Array = Array(OS.get_cmdline_user_args())
 	if codes.is_empty():
 		codes = Languages.LIST.keys()
 	var sm := get_node("/root/SaveManager")

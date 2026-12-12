@@ -125,6 +125,10 @@ jobs:
           ~/godot/godot --headless --path game res://tests/text_fit.tscn 2>&1 | tee /tmp/textfit.log
           ! grep -q "SCRIPT ERROR" /tmp/textfit.log
           grep -q "TEXT FIT OK" /tmp/textfit.log
+          # And the shortest landscape view, a 1280 x 720 screen at 3x (issue #552).
+          ~/godot/godot --headless --path game res://tests/text_fit.tscn -- size=426x240 2>&1 | tee /tmp/textfit_wide.log
+          ! grep -q "SCRIPT ERROR" /tmp/textfit_wide.log
+          grep -q "TEXT FIT OK" /tmp/textfit_wide.log
 
       - name: Shared site pieces match their one source; game strings match messages.pot
         run: |
