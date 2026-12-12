@@ -13,7 +13,7 @@ the table stays the one source for how far a trip is. This script writes
 - game/data/routes.json: every road and sea lane with its circle count (and
   the lanes that run off the map), and each one's "path": its towns and its
   circles, as fractions of the map;
-- game/assets/placeholder/map/world_map.png: the map at 720 x 360, a
+- game/assets/placeholder/map/world_map.webp: the map at 2400 x 1200 (#574), a
   placeholder until the illustrator's pixel map.
 
 Where the circles are comes from the lore site's map data (issue #456),
@@ -53,8 +53,11 @@ LORE_DATA = "content/world-map.json"
 LORE_PLAIN = "Legacy/Behind The Scenes/Illustrations/World Map/World Map (No Names).png"
 PLACES = os.path.join(ROOT, "game", "data", "places.json")
 OUT_ROUTES = os.path.join(ROOT, "game", "data", "routes.json")
-OUT_MAP = os.path.join(ROOT, "game", "assets", "placeholder", "map", "world_map.png")
-MAP_SIZE = (720, 360)
+OUT_MAP = os.path.join(ROOT, "game", "assets", "placeholder", "map", "world_map.webp")
+## The map's own layout (places and roads are worked out on it) stays 720 x
+## 360; the picture is the lore's own size (2400 x 1200), drawn smoothly, so
+## it's sharp on a 4K screen (issue #574).
+MAP_SIZE = (2400, 1200)
 
 
 def read(rel, local, raw=RAW):
@@ -202,12 +205,13 @@ def main():
             source = read(LORE_PLAIN, args.lore, LORE_RAW)
         else:
             source = open(args.map, "rb").read()
-        img = Image.open(io.BytesIO(source)).convert("RGB").resize(MAP_SIZE, Image.LANCZOS)
-        # 128 colours picked from the map itself: a quarter of the size, and
-        # the sea stays blue (ENDESGA 32's nearest colours turn it grey).
-        img = img.quantize(colors=128, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+        img = Image.open(io.BytesIO(source)).convert("RGB")
+        if img.size != MAP_SIZE:
+            img = img.resize(MAP_SIZE, Image.LANCZOS)
+        # A painting, not pixel art: lossy WebP keeps it small for the web
+        # build. The same picture gives the same file (no date in it).
         os.makedirs(os.path.dirname(OUT_MAP), exist_ok=True)
-        img.save(OUT_MAP, optimize=True)
+        img.save(OUT_MAP, "WEBP", quality=82, method=6)
         print("wrote %s (%d x %d)" % (os.path.relpath(OUT_MAP, ROOT), *MAP_SIZE))
 
 
