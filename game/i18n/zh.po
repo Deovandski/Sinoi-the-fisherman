@@ -2364,6 +2364,9 @@ msgstr "四季"
 msgid "Four tabs: room for 16 Sanbi."
 msgstr "四个标签页：能装 16 条桑比。"
 
+msgid "FPS graph"
+msgstr "帧率图"
+
 msgid "Free"
 msgstr "免费"
 
@@ -3131,6 +3134,9 @@ msgstr "在%s。"
 
 msgid "In a fight, finger 1 moves with {btn:stick1} and finger 2 with {btn:stick2}. Out of one, {btn:stick2} moves a pointer. Press a button below, then the new one."
 msgstr "搏斗时，{btn:stick1} 移动手指 1，{btn:stick2} 移动手指 2。不在搏斗时，{btn:stick2} 移动指针。先按下面的按钮，再按新的键。"
+
+msgid "In every fight, a graph of the frames at the top right: green is smooth, red is a hitch."
+msgstr "每场搏斗时，右上角会显示帧的图：绿色是流畅，红色是卡顿。"
 
 #, c-format
 msgid "In Fost Run, about 1 fish in %d is a shiny one."

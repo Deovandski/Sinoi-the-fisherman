@@ -2801,6 +2801,10 @@ msgstr ""
 msgid "Four tabs: room for 16 Sanbi."
 msgstr ""
 
+#: scripts/ui/settings_panel.gd
+msgid "FPS graph"
+msgstr ""
+
 #: scripts/play_map.gd
 #: scripts/ui/road_event_card.gd
 msgid "Free"
@@ -3670,6 +3674,10 @@ msgstr ""
 
 #: scripts/ui/controls_panel.gd
 msgid "In a fight, finger 1 moves with {btn:stick1} and finger 2 with {btn:stick2}. Out of one, {btn:stick2} moves a pointer. Press a button below, then the new one."
+msgstr ""
+
+#: scripts/ui/settings_panel.gd
+msgid "In every fight, a graph of the frames at the top right: green is smooth, red is a hitch."
 msgstr ""
 
 #: scripts/play_map.gd

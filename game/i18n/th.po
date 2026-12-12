@@ -2364,6 +2364,9 @@ msgstr "สี่ฤดู"
 msgid "Four tabs: room for 16 Sanbi."
 msgstr "สี่แท็บ: ใส่ปลาซันบีได้ 16 ตัว"
 
+msgid "FPS graph"
+msgstr "กราฟ FPS"
+
 msgid "Free"
 msgstr "ฟรี"
 
@@ -3131,6 +3134,9 @@ msgstr "ใน %s"
 
 msgid "In a fight, finger 1 moves with {btn:stick1} and finger 2 with {btn:stick2}. Out of one, {btn:stick2} moves a pointer. Press a button below, then the new one."
 msgstr "ระหว่างสู้ {btn:stick1} ขยับนิ้ว 1 และ {btn:stick2} ขยับนิ้ว 2 นอกการต่อสู้ {btn:stick2} ขยับตัวชี้ กดปุ่มด้านล่าง แล้วกดปุ่มใหม่"
+
+msgid "In every fight, a graph of the frames at the top right: green is smooth, red is a hitch."
+msgstr "ทุกการต่อสู้ จะมีกราฟเฟรมที่มุมขวาบน: เขียวคือลื่น แดงคือกระตุก"
 
 #, c-format
 msgid "In Fost Run, about 1 fish in %d is a shiny one."
