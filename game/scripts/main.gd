@@ -199,6 +199,13 @@ func _build() -> void:
 	var support_row := _row([support, share])
 	support.size_flags_stretch_ratio = 1.6
 	bottom.add_child(support_row)
+	# The series' copyright, the artist and Claude Code (issue #562; the words
+	# are data/credits.json's "attribution", the one source for credits).
+	var credit := UiParts.paragraph(tr(str(Credits.data().get("attribution", ""))), 6, Color("c9dbe4"))
+	credit.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	credit.add_theme_constant_override("outline_size", 2)
+	credit.add_theme_color_override("font_outline_color", Color("181425"))
+	bottom.add_child(credit)
 	_fit_column()
 
 

@@ -178,6 +178,9 @@ def collect() -> dict:
     tagline = data("credits.json").get("tagline")
     if tagline:
         add(po_escape(tagline), None, "#. data/credits.json: tagline (the text the main menu's Share sends)")
+    attribution = data("credits.json").get("attribution")
+    if attribution:
+        add(po_escape(attribution), None, "#. data/credits.json: attribution (the home screen's last line; the series title and the names stay in English)")
     support = data("credits.json").get("support_text")
     if support:
         add(po_escape(support), None, "#. data/credits.json: support_text")
