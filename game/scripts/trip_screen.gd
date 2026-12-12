@@ -801,7 +801,7 @@ func _land(fish: Dictionary, accuracy: float) -> Dictionary:
 		entry["legend"] = true
 	if shiny:
 		entry["shiny"] = true
-	_save.catches.append(entry)
+	CatchLog.add(_save, entry)
 	Journal.record(_save.journal, entry)
 	# Achievements (issue #136): the catch, its kind, day or night; and its
 	# quality, shiny or legend, weather, season and fish game (issue #513).

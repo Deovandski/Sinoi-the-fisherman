@@ -320,11 +320,10 @@ func _spacer(height: int) -> Control:
 
 
 func _refresh() -> void:
-	var catches: Array = SaveManager.data.get("catches", [])
 	for child in _stats.get_children():
 		_stats.remove_child(child)
 		child.queue_free()
-	var purse := Money.text(tr("%s   Catches: %d") % ["%s", catches.size()], [int(SaveManager.data.get("pearls", 0))], 9, Color("ffffff"))
+	var purse := Money.text(tr("%s   Catches: %d") % ["%s", CatchLog.total(SaveManager.data)], [int(SaveManager.data.get("pearls", 0))], 9, Color("ffffff"))
 	purse.add_theme_constant_override("outline_size", 2)
 	purse.add_theme_color_override("font_outline_color", Color("181425"))
 	_stats.add_child(purse)

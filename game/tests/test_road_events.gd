@@ -32,7 +32,7 @@ func _init() -> void:
 				omens += 1
 		circles += int(trip.circles)
 	var rate := float(encounters) / circles
-	_check(rate > 0.07 and rate < 0.14, "about 10% of circles hold an encounter (%.3f a circle)" % rate)
+	_check(rate > 0.07 and rate < 0.14, "about 10%% of circles hold an encounter (%.3f a circle)" % rate)
 	_check(omens > 0, "and omens now and then")
 
 	# The data: every choice does something or is played in a real mode.

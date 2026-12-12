@@ -39,7 +39,7 @@ static func list() -> Array:
 ## and test results are kept). {} for an unknown id.
 static func build(id: String, base: Dictionary) -> Dictionary:
 	var save: Dictionary = base.duplicate(true)
-	save.catches = []
+	CatchLog.clear(save)
 	save.journal = {}
 	Trip.begin_game(save)
 	var play: Dictionary = save.play

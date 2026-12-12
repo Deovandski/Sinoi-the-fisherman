@@ -75,6 +75,9 @@ func build() -> void:
 		else:
 			box.add_child(label(tr("Still ahead. More Fish sense lets Sinoi feel the weather further ahead."), 7, Color("c9dbe4"), true))
 		return
+	if DayLog.rolled_on(save, _day):
+		_rolled_day(save)
+		return
 	if catches.is_empty():
 		box.add_child(label(tr("No fish caught."), 7, Color("c9dbe4"), true))
 		return
@@ -99,7 +102,36 @@ func build() -> void:
 		l.custom_minimum_size.x = WIDTH - 32
 		row.add_child(l)
 		list.add_child(row)
-	if catches.size() > 8:
+	_add_list(list, catches.size())
+
+
+## An old day, rolled into its totals (#636): its fish by kind, how many of each.
+func _rolled_day(save: Dictionary) -> void:
+	var d: Dictionary = DayLog.days(save).get(_day, {})
+	var count := int(d.get("count", 0))
+	box.add_child(label(tr_n("%d fish caught:", "%d fish caught:", count) % count, 7, Color("f3e3b3"), true))
+	var list := VBoxContainer.new()
+	list.add_theme_constant_override("separation", 1)
+	var kinds: Dictionary = d.get("fish", {})
+	for id in kinds:
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 3)
+		var art := TextureRect.new()
+		art.texture = FishCatalog.art(str(id), 16)
+		art.custom_minimum_size = Vector2(16, 16)
+		art.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+		row.add_child(art)
+		var fish := FishCatalog.entry(str(id))
+		var l := label(tr("%s (%d)") % [tr(str(fish.get("name", id))), int(kinds[id])], 7, Color("d7e6ec"), true)
+		l.custom_minimum_size.x = WIDTH - 32
+		row.add_child(l)
+		list.add_child(row)
+	_add_list(list, kinds.size())
+
+
+## A list of `rows` rows, in a scroll past 8.
+func _add_list(list: Control, rows: int) -> void:
+	if rows > 8:
 		var scroll := ScrollContainer.new()
 		scroll.custom_minimum_size = Vector2(WIDTH - 12, 150)
 		scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED

@@ -49,6 +49,7 @@ import time
 import urllib.error
 import urllib.request
 import zipfile
+from typing import NoReturn
 
 RELEASES = "https://github.com/godotengine/godot/releases/download"
 # What --pin writes down: the standard editors and the export templates.
@@ -59,7 +60,7 @@ NAME = re.compile(r"^Godot_v(\d+(?:\.\d+)+-[A-Za-z0-9]+)_(.+)$")
 VERSION = re.compile(r"^\d+(?:\.\d+)+-[A-Za-z0-9]+$")
 
 
-def fail(message: str) -> "NoReturn":
+def fail(message: str) -> NoReturn:
     sys.exit(f"get_godot: {message}")
 
 

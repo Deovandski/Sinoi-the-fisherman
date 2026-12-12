@@ -17,6 +17,7 @@ func _init() -> void:
 	_test_input_info()
 	_test_url()
 	_test_crash_title()
+	_test_long_words()
 	if _failures == 0:
 		print("BUG REPORT OK")
 	quit(1 if _failures > 0 else 0)
@@ -105,6 +106,23 @@ func _test_url() -> void:
 		many += "\n- SCRIPT ERROR: a long error number %d with a lot of words in it at somewhere.gd:%d" % [i, i]
 	var long := BugReport.url("Too much", "Words", many)
 	_check(long.length() <= BugReport.MAX_URL and long.contains("Game%3A%20x"), "too many errors: the oldest go, the rest fits (%d)" % long.length())
+
+
+## Very long words are shortened before they're encoded (#636): the link
+## fits and never ends halfway through an encoded character.
+func _test_long_words() -> void:
+	var words := ""
+	for i in 3000:
+		words += "Ça’ "   # each one encodes to many characters
+	var u := BugReport.url("Long", words, "Game: x")
+	_check(u.length() <= BugReport.MAX_URL, "long words: the link fits (%d)" % u.length())
+	_check(u.uri_decode().contains("Game: x") and u.uri_decode().contains("Ça’"), "long words: the details stay and the words are cut, whole")
+	var tail := u.right(9)
+	var whole := true
+	for i in tail.length():
+		if tail[i] == "%" and i + 2 >= tail.length():
+			whole = false
+	_check(whole, "long words: it doesn't end halfway through an encoded character (%s)" % tail)
 
 
 func _check(condition: bool, label: String) -> void:

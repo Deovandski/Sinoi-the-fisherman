@@ -51,6 +51,9 @@ jobs:
 
       - name: Run tests
         run: |
+          # Everything the tests print is kept, for the error check after (#636).
+          set -o pipefail
+          {
           ~/godot/godot --headless --path game -s res://tests/test_save_manager.gd
           ~/godot/godot --headless --path game -s res://tests/test_fight_modes.gd
           ~/godot/godot --headless --path game -s res://tests/test_more_modes.gd
@@ -131,10 +134,21 @@ jobs:
           ~/godot/godot --headless --path game res://tests/text_fit.tscn -- size=426x240 2>&1 | tee /tmp/textfit_wide.log
           ! grep -q "SCRIPT ERROR" /tmp/textfit_wide.log
           grep -q "TEXT FIT OK" /tmp/textfit_wide.log
+          } 2>&1 | tee "$RUNNER_TEMP/tests.log"
+
+      # A test can pass and still hit an error on the way: a script error, a
+      # format string that didn't fit, a lambda whose node was freed (#636).
+      - name: The tests logged no errors
+        run: |
+          if grep -nE "SCRIPT ERROR|Parse Error|String formatting error|Lambda capture at index" "$RUNNER_TEMP/tests.log"; then
+            echo "::error::a test logged an error (above), even if it passed"
+            exit 1
+          fi
 
       - name: Shared site pieces match their one source; game strings match messages.pot
         run: |
-          pip install --quiet lxml fonttools pillow
+          # Pinned with their hashes (#636): nothing unchecked is installed.
+          pip install --quiet --require-hashes -r tools/requirements-ci.txt
           python3 tools/sync_site.py --check
           python3 tools/site_history.py --check
           python3 tools/game_pot.py --check
@@ -172,7 +186,6 @@ jobs:
 
       - name: Fake-deploy check (new page and script on the first visit, offline still works)
         run: |
-          pip install --quiet playwright
           python3 tools/check_fresh_deploy.py site --chrome "$(command -v google-chrome || command -v chromium)"
 
       - name: History page numbers for the version being built now (issue #232)

@@ -152,8 +152,11 @@ static func sell(save: Dictionary, bag: Backpack, pieces: Array, place: String) 
 		var p := price_today(save, data, place)
 		total += p
 		bag.remove(piece)
-		for c in save.get("catches", []):
-			if str(c.get("fish", "")) == fish and str(c.get("caught_at", "")) == str(data.get("caught_at", "-")) and int(c.get("pearls", 0)) == 0:
+		# Newest first: the fish in the bag were caught lately (#636).
+		var entries: Array = save.get("catches", [])
+		for k in range(entries.size() - 1, -1, -1):
+			var c = entries[k]
+			if c is Dictionary and str(c.get("fish", "")) == fish and str(c.get("caught_at", "")) == str(data.get("caught_at", "-")) and int(c.get("pearls", 0)) == 0:
 				c.pearls = p
 				break
 		var entry: Dictionary = save.get("journal", {}).get(fish, {})

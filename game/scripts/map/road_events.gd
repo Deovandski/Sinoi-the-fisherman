@@ -141,7 +141,7 @@ static func land_school_fish(save: Dictionary, place: String, rng: RandomNumberG
 		"caught_at": Time.get_datetime_string_from_system(true)}
 	var entry := {"fish": data.fish, "pearls": 0, "quality": data.quality, "size_cm": data.size_cm, "streak": 0,
 		"caught_at": data.caught_at, "day": day, "place": place, "night": false}
-	save.catches.append(entry)
+	CatchLog.add(save, entry)
 	Journal.record(save.journal, entry)
 	Achievements.caught(save, fish, false)
 	var xp := Skills.xp_for(fish, save)

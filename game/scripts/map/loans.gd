@@ -588,11 +588,21 @@ static func overnight(save: Dictionary, roll := -1.0) -> String:
 		return "lost" if threat_days_left(save) < 0 else ""
 	var chance := roll_chance(save)
 	if chance > 0.0:
-		var dice := roll if roll >= 0.0 else randf()
+		var dice := roll if roll >= 0.0 else night_dice(int(save.play.get("day", 1)))
 		if dice < chance:
 			l.threatened = int(save.play.get("day", 1))
 			return "threat"
 	return ""
+
+
+## The sharks' dice for the night of `day` (0..1), the same in every game:
+## the world's rolls come from the day, never a game's own luck (Deo,
+## 2026-12-12, #636: "redoing the past"). What changes from game to game is
+## how much he owes, and so the chance the dice have to beat.
+static func night_dice(day: int) -> float:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash("sharks-night|%d" % day)
+	return rng.randf()
 
 
 # --- Bounties --------------------------------------------------------------------

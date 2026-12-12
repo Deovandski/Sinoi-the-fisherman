@@ -1,0 +1,8 @@
+# Python packages CI installs (pages.yml), pinned with their hashes in requirements-ci.txt (#636).
+# After changing this file:
+#   uv pip compile --universal --python-version 3.12 --generate-hashes tools/requirements-ci.in -o tools/requirements-ci.txt
+# and read the diff before committing it.
+fonttools   # tools/game_fonts.py: cuts the Noto fonts
+lxml        # tools/sync_site.py and the site checks
+pillow      # the pictures the tools write
+playwright  # tools/check_fresh_deploy.py: the fake deploy in headless Chrome

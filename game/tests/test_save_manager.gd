@@ -109,7 +109,8 @@ func _init() -> void:
 	big_reloaded.save_path = big.save_path
 	big_reloaded.load_local()
 	_check(int(big_reloaded.data.pearls) == 77 and big_reloaded.data.catches.size() == 8000, "a long local save still loads")
-	DirAccess.remove_absolute(ProjectSettings.globalize_path(big.save_path))
+	for path in big.local_files():
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 	big.free()
 	big_reloaded.free()
 
@@ -126,13 +127,17 @@ func _init() -> void:
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(fresh.unreadable_path()))
 	fresh.free()
 
-	DirAccess.remove_absolute(ProjectSettings.globalize_path(sm.save_path))
+	for path in sm.local_files():
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 	sm.free()
 	other.free()
 	reloaded.free()
 	_steen_habit()
 	_battery_saver()
 	_journey_slept()
+	_safe_writes()
+	_import_size_first()
+	_catch_log_v55()
 
 	if _failures == 0:
 		print("All SaveManager tests passed.")
@@ -184,6 +189,75 @@ func _journey_slept() -> void:
 	var v44: Node = SaveManagerScript.new()
 	_check(SaveManagerScript.VERSION >= 45 and v44.apply_json(('{"format": "sinoi-save", "version": %d, "pearls": 5, "play": {"journey": {"from": "Forway", "to": "Sanbi", "day": 3, "at": 2}}}' % SaveManagerScript.VERSION)).ok and str(v44.data.play.journey.get("to", "")) == "Sanbi" and not v44.data.play.journey.has("slept"), "a journey without the nights carries on, with none remembered yet")
 	v44.free()
+
+
+## The local save is written safely (#636): through a file of its own, with
+## the save before it kept as a backup. A half-written or damaged save falls
+## back to that backup, and so does a save lost between the two renames.
+func _safe_writes() -> void:
+	var sm: Node = SaveManagerScript.new()
+	sm.save_path = "user://test_safe_save.json"
+	for path in sm.local_files():
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+	sm.data = SaveManagerScript.default_data()
+	sm.data.pearls = 11
+	_check(sm.save_local(), "safe writes: the first save writes")
+	_check(not FileAccess.file_exists(sm.backup_path()), "safe writes: no backup before there's a save to back up")
+	sm.data.pearls = 22
+	sm.save_local()
+	_check(FileAccess.file_exists(sm.backup_path()) and FileAccess.get_file_as_string(sm.backup_path()).contains('"pearls":11'), "safe writes: the save before is the backup")
+	_check(not FileAccess.file_exists(sm.save_path + ".tmp"), "safe writes: nothing half-written is left")
+	_check(not FileAccess.get_file_as_string(sm.save_path).contains("\n"), "safe writes: the local save is compact JSON")
+	_check(sm.to_json().contains("\n"), "safe writes: an export is still indented")
+	# The app killed halfway through writing: the save is cut short.
+	var text := FileAccess.get_file_as_string(sm.save_path)
+	var cut := FileAccess.open(sm.save_path, FileAccess.WRITE)
+	cut.store_string(text.left(text.length() / 2))
+	cut.close()
+	var back: Node = SaveManagerScript.new()
+	back.save_path = sm.save_path
+	back.load_local()
+	_check(int(back.data.pearls) == 11, "safe writes: a damaged save falls back to the backup (%d pearls)" % int(back.data.pearls))
+	_check(FileAccess.file_exists(back.unreadable_path()), "safe writes: and the damaged one is kept")
+	# Stopped between the renames: no save, only the backup.
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(sm.save_path))
+	var lost: Node = SaveManagerScript.new()
+	lost.save_path = sm.save_path
+	lost.load_local()
+	_check(int(lost.data.pearls) == 11, "safe writes: no save but a backup loads the backup")
+	for path in sm.local_files():
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+	for n in [sm, back, lost]:
+		n.free()
+
+
+## Version 55 (#636): the catch log's rolled days and count, empty in a new save.
+func _catch_log_v55() -> void:
+	var fresh := SaveManagerScript.default_data()
+	_check(SaveManagerScript.VERSION >= 55, "the catch log's totals (55)")
+	_check(typeof(fresh.get("catch_days")) == TYPE_DICTIONARY and (fresh.catch_days as Dictionary).is_empty() and int(fresh.get("catches_rolled", -1)) == 0, "a new save has rolled nothing")
+
+
+## A file over the import limit is turned away before it's read (#636).
+func _import_size_first() -> void:
+	var path := "user://test_import_too_big.json"
+	var file := FileAccess.open(path, FileAccess.WRITE)
+	var bytes := PackedByteArray()
+	bytes.resize(SaveManagerScript.MAX_IMPORT_BYTES + 1)
+	file.store_buffer(bytes)
+	file.close()
+	var sm: Node = SaveManagerScript.new()
+	sm.data = SaveManagerScript.default_data()
+	sm.data.pearls = 31
+	var said: Array[String] = []
+	sm.message.connect(func(text: String) -> void: said.append(text))
+	sm._on_import_path_chosen(true, PackedStringArray([ProjectSettings.globalize_path(path)]), 0)
+	_check(said.size() == 1 and said[0].contains("too big"), "import: a file over the limit is turned away (%s)" % ", ".join(said))
+	_check(int(sm.data.pearls) == 31, "import: and the game in play is left alone")
+	sm._on_web_file_text(["", true])
+	_check(said.size() == 2 and said[1].contains("too big"), "import: so is one the browser found too big")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+	sm.free()
 
 
 ## Before 1.0, an older version's save doesn't load (issue #514; Deovandski:

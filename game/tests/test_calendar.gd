@@ -62,9 +62,36 @@ func _init() -> void:
 	for spot in SpotCatalog.spots():
 		arts[str(spot.art)] = true
 	_check(spots.size() == arts.size() and spots.all(func(i): return i.kind == "spot"), "the seasons' layers belong to their spot in Debug › Assets (%d items)" % spots.size())
+	_rolled_catches()
 	if _failures == 0:
 		print("All calendar tests passed.")
 	quit(1 if _failures > 0 else 0)
+
+
+## The catch log stays short (#636): the newest CatchLog.KEEP catches whole,
+## older ones rolled into their days' totals. The calendar, the count and the
+## journal's first day still see them all.
+func _rolled_catches() -> void:
+	var save := {"catches": [], "catch_days": {}, "catches_rolled": 0}
+	var total := CatchLog.KEEP + CatchLog.SLACK + 1
+	for i in total:
+		var day := 1 + i / 10   # ten a day
+		CatchLog.add(save, {"fish": "sanbi" if day == 1 else "magatum", "quality": 0, "size_cm": 40.0, "caught_at": "x",
+			"day": day, "place": "Waterfall" if day == 1 else "Sanbi", "night": i % 10 == 0})
+	_check((save.catches as Array).size() == CatchLog.KEEP, "the log keeps the newest %d catches (%d)" % [CatchLog.KEEP, (save.catches as Array).size()])
+	_check(CatchLog.total(save) == total and int(save.catches_rolled) == total - CatchLog.KEEP, "and still counts all %d" % total)
+	var days := DayLog.days(save)
+	var counted := 0
+	for d in days:
+		counted += int(days[d].count)
+	_check(counted == total, "the calendar still has every catch (%d)" % counted)
+	_check(int(days[1].count) == 10 and int(days[1].fish.sanbi) == 10 and int(days[1].night) == 1, "an old day keeps its totals")
+	_check(DayLog.rolled_on(save, 1) and DayLog.on(save, 1).is_empty() and DayLog.place_on(save, 1) == "Waterfall", "an old day: by kind, and where he fished")
+	_check(not DayLog.rolled_on(save, 100) and DayLog.on(save, 100).size() == 10, "a recent day keeps every catch")
+	_check(CatchLog.first_day(save, "sanbi") == 1 and CatchLog.first_day(save, "magatum") == 2, "the journal's first day counts rolled days")
+	CatchLog.clear(save)
+	_check(CatchLog.total(save) == 0 and DayLog.days(save).is_empty(), "a game over empties it all")
+	_check(SaveManager.VERSION >= 55, "the save is v55 or later (catch_days, catches_rolled)")
 
 
 func _check(ok: bool, label: String) -> void:
