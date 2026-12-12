@@ -95,10 +95,6 @@
   "en": "Open the game",
   "t": "Mở trò chơi"
  },
- "23b2d857340c": {
-  "en": "nothing loaded from another site, every outside link named in the privacy policy, every GitHub Action pinned to a commit",
-  "t": "không tải gì từ trang khác, mọi liên kết ngoài đều được nêu trong chính sách quyền riêng tư, mọi GitHub Action đều được ghim vào một commit"
- },
  "25766278292c": {
   "en": "Want the live numbers for this exact build (commit, test count, translation progress, your browser's specs)? That's <a href=\"~/debug/\">Stats for nerds</a>. This page is the why. That one is the what.",
   "t": "Muốn xem các con số trực tiếp của chính bản dựng này (commit, số bài kiểm thử, tiến độ dịch, thông số trình duyệt của bạn)? Chúng ở <a href=\"~/debug/\">Thống kê cho dân mê kỹ thuật</a>. Trang này là vì sao. Trang kia là cái gì."
@@ -106,10 +102,6 @@
  "25c7c007e441": {
   "en": "set by hand, only when Deo asks",
   "t": "đặt bằng tay, chỉ khi Deo yêu cầu"
- },
- "26375677c9cc": {
-  "en": "copied to save.unreadable.json, then a fresh game",
-  "t": "chép sang save.unreadable.json, rồi một trò chơi mới"
  },
  "27db769ee268": {
   "en": "The illustrator delivers her art by pull request too: each picture goes into its own folder under the placeholder's name, and the game uses hers wherever it's there. Once merged, the picture is marked as her work in progress until Deo approves the final version.",
@@ -126,6 +118,14 @@
  "2b1468fb41eb": {
   "en": "Fifteen languages",
   "t": "Mười lăm ngôn ngữ"
+ },
+ "2df3762646e4": {
+  "en": "until 1.0: the old save is kept as save.older.json, and the game says so",
+  "t": "cho đến 1.0: bản lưu cũ được giữ là save.older.json, và trò chơi báo cho biết"
+ },
+ "2fbdff2f7710": {
+  "en": "A phone can close the game halfway through a save. Each save is written to a file of its own first, and the one before it is kept as a backup, so the worst a closed game costs is the last save (issue #636). The catch log keeps the newest thousand catches whole and older ones as each day's totals, so a long game still saves quickly.",
+  "t": "Điện thoại có thể đóng trò chơi giữa lúc đang lưu. Mỗi bản lưu được ghi vào một tệp riêng trước, và bản trước đó được giữ làm bản dự phòng, nên tệ nhất một trò chơi bị đóng chỉ mất bản lưu cuối cùng (issue #636). Nhật ký bắt cá giữ nguyên một nghìn lần bắt gần nhất và gộp các lần cũ hơn thành tổng mỗi ngày, nên một ván dài vẫn lưu nhanh."
  },
  "30d7e58d235b": {
   "en": "Test scripts",
@@ -159,10 +159,6 @@
   "en": "in a browser, or installed",
   "t": "trong trình duyệt, hoặc đã cài đặt"
  },
- "3734bd5a105c": {
-  "en": "saves, fights, the backpack, markets, loans, weather, translations and more",
-  "t": "bản lưu, giằng co, ba lô, chợ, khoản vay, thời tiết, bản dịch và hơn nữa"
- },
  "3768524b43b2": {
   "en": "A plain HTML website",
   "t": "Một trang web HTML thuần"
@@ -186,6 +182,10 @@
  "3b50aad9dd12": {
   "en": "GitHub Pages",
   "t": "GitHub Pages"
+ },
+ "3cfcfcf7f30a": {
+  "en": "A new game",
+  "t": "Một ván mới"
  },
  "3e4dbec47f55": {
   "en": "only if it matches the checksum kept in the repo, then cached between runs",
@@ -303,6 +303,10 @@
   "en": "What happens on every push to main",
   "t": "Điều gì xảy ra mỗi lần đẩy lên main"
  },
+ "6c7a1277ce5a": {
+  "en": "saves, fights, the backpack, markets, loans, weather, translations and more; none may log an error, even one that passes",
+  "t": "bản lưu, trận đấu, ba lô, chợ, khoản vay, thời tiết, bản dịch và hơn nữa; không bài nào được ghi lỗi, kể cả bài đã qua"
+ },
  "6cc3364a242c": {
   "en": "Open source",
   "t": "Mã nguồn mở"
@@ -318,10 +322,6 @@
  "707254d78f9b": {
   "en": "The Android app has its own workflow: a debug APK for test phones on every change to the game, signed with a throwaway key made on the spot. No keystore, password or other secret is ever in the repository, and release builds are never made in CI. The same workflow draws the achievements' medals for Google Play and Game Center, with Play's import file in every language, and keeps them next to the APK (issue #517). A third workflow builds the game for Linux, to test on a Steam Deck before the Steam release (issue #522).",
   "t": "Ứng dụng Android có quy trình riêng: một APK gỡ lỗi cho điện thoại thử nghiệm sau mỗi thay đổi của trò chơi, được ký bằng một khóa dùng một lần tạo ngay tại chỗ. Không kho khóa, mật khẩu hay bí mật nào khác từng nằm trong kho mã, và bản phát hành không bao giờ được dựng trong CI. Cũng workflow đó vẽ huy chương thành tựu cho Google Play và Game Center, kèm tệp nhập của Play bằng mọi ngôn ngữ, và lưu chúng cạnh tệp APK (issue #517). Một workflow thứ ba dựng trò chơi cho Linux, để thử trên Steam Deck trước khi phát hành trên Steam (issue #522)."
- },
- "70c183d76cb7": {
-  "en": "pearls, catches, journal, settings",
-  "t": "bi Pearl, cá bắt được, nhật ký, cài đặt"
  },
  "7112d783fcec": {
   "en": "You found the engine room. This is how Sinoi the Fisherman is put together: what builds it, what stays on your phone, how fourteen languages keep up, and why each piece is there. Flowcharts first, words second.",
@@ -531,6 +531,10 @@
   "en": "Deo, 2026-12-02: \"We can completely blow up the save mode and not have to worry about migrations and such until we hit V1 and launch.\" Every change to the format bumps its version, and an older save starts a fresh game: the game keeps the old file and says so.",
   "t": "Deo, 2026-12-02: \"Chúng ta có thể đập đi xây lại hoàn toàn chế độ lưu mà không phải lo chuyện chuyển đổi gì cả cho đến khi đạt V1 và phát hành.\" Mỗi thay đổi định dạng đều tăng phiên bản; bản lưu cũ sẽ bắt đầu một trò chơi mới: trò chơi giữ lại tệp cũ và báo cho biết."
  },
+ "b0e91dc6d245": {
+  "en": "copied to save.unreadable.json; a damaged one then opens the save before it, save.bak.json, else a fresh game",
+  "t": "sao chép sang save.unreadable.json; khi đó bản lưu bị hỏng sẽ mở bản lưu trước đó, save.bak.json, nếu không thì một ván mới"
+ },
  "b149eabaf973": {
   "en": "Built at deploy",
   "t": "Dựng khi triển khai"
@@ -650,10 +654,6 @@
  "d17792149340": {
   "en": "Which version is it?",
   "t": "Phiên bản nào?"
- },
- "d24b2b141ae4": {
-  "en": "Keep what still fits",
-  "t": "Giữ những gì còn hợp"
  },
  "d277e42b1b8f": {
   "en": "Run every test",
@@ -847,6 +847,10 @@
   "en": "Online?",
   "t": "Có mạng không?"
  },
+ "fdcf1a2f067b": {
+  "en": "Written safely",
+  "t": "Ghi an toàn"
+ },
  "fe3660a5fed5": {
   "en": "Who does what",
   "t": "Ai làm gì"
@@ -858,6 +862,10 @@
  "fea41e7b6976": {
   "en": "stats.json",
   "t": "stats.json"
+ },
+ "ff33bc924a5d": {
+  "en": "nothing loaded from another site, every outside link named in the privacy policy, every GitHub Action and Python package pinned",
+  "t": "không tải gì từ trang khác, mọi liên kết ra ngoài đều được nêu trong chính sách bảo mật, mọi GitHub Action và gói Python đều được ghim"
  },
  "ffb38a8ab4bb": {
   "en": "Damaged or newer",

@@ -95,10 +95,6 @@
   "en": "Open the game",
   "t": "Buka game"
  },
- "23b2d857340c": {
-  "en": "nothing loaded from another site, every outside link named in the privacy policy, every GitHub Action pinned to a commit",
-  "t": "tidak ada yang dimuat dari situs lain, setiap tautan luar disebut dalam kebijakan privasi, setiap GitHub Action dikunci ke satu commit"
- },
  "25766278292c": {
   "en": "Want the live numbers for this exact build (commit, test count, translation progress, your browser's specs)? That's <a href=\"~/debug/\">Stats for nerds</a>. This page is the why. That one is the what.",
   "t": "Mau angka langsung untuk build yang ini (commit, jumlah tes, kemajuan terjemahan, spesifikasi peramban kamu)? Itu ada di <a href=\"~/debug/\">Statistik untuk para nerd</a>. Halaman ini soal mengapa. Yang itu soal apa."
@@ -106,10 +102,6 @@
  "25c7c007e441": {
   "en": "set by hand, only when Deo asks",
   "t": "diatur dengan tangan, hanya saat Deo memintanya"
- },
- "26375677c9cc": {
-  "en": "copied to save.unreadable.json, then a fresh game",
-  "t": "disalin ke save.unreadable.json, lalu game baru"
  },
  "27db769ee268": {
   "en": "The illustrator delivers her art by pull request too: each picture goes into its own folder under the placeholder's name, and the game uses hers wherever it's there. Once merged, the picture is marked as her work in progress until Deo approves the final version.",
@@ -126,6 +118,14 @@
  "2b1468fb41eb": {
   "en": "Fifteen languages",
   "t": "Lima belas bahasa"
+ },
+ "2df3762646e4": {
+  "en": "until 1.0: the old save is kept as save.older.json, and the game says so",
+  "t": "sampai 1.0: simpanan lama disimpan sebagai save.older.json, dan gim memberi tahu"
+ },
+ "2fbdff2f7710": {
+  "en": "A phone can close the game halfway through a save. Each save is written to a file of its own first, and the one before it is kept as a backup, so the worst a closed game costs is the last save (issue #636). The catch log keeps the newest thousand catches whole and older ones as each day's totals, so a long game still saves quickly.",
+  "t": "Ponsel bisa menutup gim di tengah penyimpanan. Setiap simpanan ditulis dulu ke berkasnya sendiri, dan yang sebelumnya disimpan sebagai cadangan, jadi paling buruk gim yang tertutup hanya kehilangan simpanan terakhir (issue #636). Catatan tangkapan menyimpan seribu tangkapan terbaru secara utuh dan yang lebih lama sebagai total tiap hari, jadi permainan panjang tetap tersimpan cepat."
  },
  "30d7e58d235b": {
   "en": "Test scripts",
@@ -159,10 +159,6 @@
   "en": "in a browser, or installed",
   "t": "di peramban, atau terpasang"
  },
- "3734bd5a105c": {
-  "en": "saves, fights, the backpack, markets, loans, weather, translations and more",
-  "t": "simpanan, duel, ransel, pasar, pinjaman, cuaca, terjemahan, dan lainnya"
- },
  "3768524b43b2": {
   "en": "A plain HTML website",
   "t": "Situs HTML polos"
@@ -186,6 +182,10 @@
  "3b50aad9dd12": {
   "en": "GitHub Pages",
   "t": "GitHub Pages"
+ },
+ "3cfcfcf7f30a": {
+  "en": "A new game",
+  "t": "Permainan baru"
  },
  "3e4dbec47f55": {
   "en": "only if it matches the checksum kept in the repo, then cached between runs",
@@ -303,6 +303,10 @@
   "en": "What happens on every push to main",
   "t": "Apa yang terjadi di setiap push ke main"
  },
+ "6c7a1277ce5a": {
+  "en": "saves, fights, the backpack, markets, loans, weather, translations and more; none may log an error, even one that passes",
+  "t": "simpanan, pertarungan, ransel, pasar, pinjaman, cuaca, terjemahan, dan lainnya; tidak satu pun boleh mencatat galat, bahkan yang lolos"
+ },
  "6cc3364a242c": {
   "en": "Open source",
   "t": "Sumber terbuka"
@@ -318,10 +322,6 @@
  "707254d78f9b": {
   "en": "The Android app has its own workflow: a debug APK for test phones on every change to the game, signed with a throwaway key made on the spot. No keystore, password or other secret is ever in the repository, and release builds are never made in CI. The same workflow draws the achievements' medals for Google Play and Game Center, with Play's import file in every language, and keeps them next to the APK (issue #517). A third workflow builds the game for Linux, to test on a Steam Deck before the Steam release (issue #522).",
   "t": "Aplikasi Android punya workflow sendiri: APK debug untuk ponsel uji di setiap perubahan game, ditandatangani dengan kunci sekali pakai yang dibuat saat itu juga. Tidak ada keystore, kata sandi, atau rahasia lain yang pernah masuk repositori, dan build rilis tidak pernah dibuat di CI. Workflow yang sama menggambar medali pencapaian untuk Google Play dan Game Center, beserta file impor Play dalam setiap bahasa, dan menyimpannya di samping APK (issue #517). Workflow ketiga membangun game untuk Linux, untuk diuji di Steam Deck sebelum rilis Steam (issue #522)."
- },
- "70c183d76cb7": {
-  "en": "pearls, catches, journal, settings",
-  "t": "pearl, tangkapan, jurnal, pengaturan"
  },
  "7112d783fcec": {
   "en": "You found the engine room. This is how Sinoi the Fisherman is put together: what builds it, what stays on your phone, how fourteen languages keep up, and why each piece is there. Flowcharts first, words second.",
@@ -531,6 +531,10 @@
   "en": "Deo, 2026-12-02: \"We can completely blow up the save mode and not have to worry about migrations and such until we hit V1 and launch.\" Every change to the format bumps its version, and an older save starts a fresh game: the game keeps the old file and says so.",
   "t": "Deo, 2026-12-02: \"Kita bisa membongkar total mode simpanan dan tidak perlu pusing soal migrasi dan semacamnya sampai kita mencapai V1 dan rilis.\" Setiap perubahan format menaikkan versinya; simpanan lama memulai permainan baru: permainan menyimpan berkas lama dan memberitahukannya."
  },
+ "b0e91dc6d245": {
+  "en": "copied to save.unreadable.json; a damaged one then opens the save before it, save.bak.json, else a fresh game",
+  "t": "disalin ke save.unreadable.json; simpanan yang rusak lalu membuka simpanan sebelumnya, save.bak.json, atau permainan baru"
+ },
  "b149eabaf973": {
   "en": "Built at deploy",
   "t": "Di-build saat deploy"
@@ -650,10 +654,6 @@
  "d17792149340": {
   "en": "Which version is it?",
   "t": "Versi yang mana?"
- },
- "d24b2b141ae4": {
-  "en": "Keep what still fits",
-  "t": "Pertahankan yang masih cocok"
  },
  "d277e42b1b8f": {
   "en": "Run every test",
@@ -847,6 +847,10 @@
   "en": "Online?",
   "t": "Online?"
  },
+ "fdcf1a2f067b": {
+  "en": "Written safely",
+  "t": "Ditulis dengan aman"
+ },
  "fe3660a5fed5": {
   "en": "Who does what",
   "t": "Siapa mengerjakan apa"
@@ -858,6 +862,10 @@
  "fea41e7b6976": {
   "en": "stats.json",
   "t": "stats.json"
+ },
+ "ff33bc924a5d": {
+  "en": "nothing loaded from another site, every outside link named in the privacy policy, every GitHub Action and Python package pinned",
+  "t": "tidak ada yang dimuat dari situs lain, setiap tautan keluar disebut di kebijakan privasi, setiap GitHub Action dan paket Python dikunci"
  },
  "ffb38a8ab4bb": {
   "en": "Damaged or newer",

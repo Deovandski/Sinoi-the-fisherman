@@ -7,10 +7,6 @@
   "en": "Monnolow",
   "t": "몬노로"
  },
- "05bf9563988c": {
-  "en": "Sinoi fishing off Sanbi's docks in winter, following a fish's wake in the fight box, with the Time Keeper's watch beside him",
-  "t": "겨울에 산비 부두에서 낚시하는 시노이, 파이트 박스에서 물고기의 물살을 따라가고 옆에는 타임 키퍼의 시계"
- },
  "0aa4ec69800f": {
   "en": "Daytime",
   "t": "낮"
@@ -55,6 +51,10 @@
   "en": "Monnihigh",
   "t": "몬니하이"
  },
+ "409fdc64bd4b": {
+  "en": "Sinoi fishing off Sanbi's docks in winter, steering a fish round the fight box with the arrows under it, with the Time Keeper's watch beside him",
+  "t": "겨울, 산비의 부두에서 낚시하는 시노이. 아래 화살표로 파이트 박스의 물고기를 이끌고, 옆에는 타임 키퍼의 시계"
+ },
  "49dbb82b1820": {
   "en": "A Forway embassy: the guard at his desk asking what Forway can do for you, over four tiles: Loan, Store, Bounties and Junk",
   "t": "포웨이 대사관: 책상 앞의 경비가 포웨이가 무엇을 도와드릴지 묻고, 아래에 대출, 맡기기, 현상금, 잡동사니 네 개의 타일"
@@ -78,10 +78,6 @@
  "57f5f5efbc59": {
   "en": "Menu",
   "t": "메뉴"
- },
- "5c49f89e6b62": {
-  "en": "The home screen: the pre-production build at the top, then the A Husband Out of This World logo and the game's name over a sunset where Sinoi sleeps in his boat, with Play and Debug, the purse and catches, and Support us and Share at the bottom",
-  "t": "홈 화면: 맨 위에 프리프로덕션 빌드, 그다음 A Husband Out of This World 로고와 게임 이름, 노을 속 배에서 자는 시노이, 플레이와 디버그, 지갑과 잡은 물고기, 맨 아래에 후원하기와 공유"
  },
  "5d12bd53552c": {
   "en": "Play",
@@ -123,9 +119,21 @@
   "en": "Sunnahigh",
   "t": "순나하이"
  },
+ "8748a8392916": {
+  "en": "On the road",
+  "t": "길 위에서"
+ },
+ "8759d86b1e75": {
+  "en": "The tailor",
+  "t": "재단사"
+ },
  "89b86ab0e66f": {
   "en": "Language",
   "t": "언어"
+ },
+ "8dc00ed2baeb": {
+  "en": "Sanbi's market: the merchants' prices for each fish over the counter, and Sinoi's backpack with three fish in it",
+  "t": "산비의 시장: 계산대 위에 상인들이 매긴 물고기별 가격, 아래에는 물고기 세 마리가 든 시노이의 배낭"
  },
  "8f26c6520d61": {
   "en": "Loading",
@@ -135,9 +143,21 @@
   "en": "Monnulow",
   "t": "몬누로"
  },
+ "9225a05c41e7": {
+  "en": "Seasons and the calendar",
+  "t": "계절과 달력"
+ },
  "961d813cdd6f": {
   "en": "The journal: every fish with its picture, its numbers as tiles, where it lives and a line of lore, with the merchants on a second tab",
   "t": "일지: 물고기마다 그림이 있고, 숫자는 타일로, 사는 곳과 전설 한 줄, 두 번째 탭에는 상인들"
+ },
+ "99000c234a14": {
+  "en": "Dozens of mini-games",
+  "t": "수십 가지 미니게임"
+ },
+ "9d992be24210": {
+  "en": "The same trip with another mini-game in the fight box: River Run, a fish swimming up a river past rocks, drawn like an old LCD game",
+  "t": "같은 낚시에 파이트 박스 속 다른 미니게임: 리버 런. 바위를 피해 강을 거슬러 오르는 물고기를 옛날 LCD 게임처럼 그렸습니다"
  },
  "9e3f4c60afcd": {
   "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
@@ -178,6 +198,14 @@
  "bf218730a9e9": {
   "en": "Couldn’t share it here. The address is {url}",
   "t": "여기서는 공유할 수 없어요. 주소는 {url} 입니다"
+ },
+ "bffb2f5a22d6": {
+  "en": "The home screen: the game's name over a sunset where Sinoi sleeps in his boat, with Play, the purse and catches, and Support us and Share",
+  "t": "홈 화면: 시노이가 배에서 잠든 노을 위의 게임 이름, 그 아래 플레이, 지갑과 잡은 물고기, 후원하기와 공유"
+ },
+ "c3c49d3e838c": {
+  "en": "Markets",
+  "t": "시장"
  },
  "c50d3c6d69a5": {
   "en": "Monnuhigh",
@@ -227,6 +255,10 @@
   "en": "On iPhone or iPad: tap Share, then Add to Home Screen.",
   "t": "iPhone 또는 iPad에서는 공유를 누른 다음 홈 화면에 추가를 누르세요."
  },
+ "dc15e46f5ac0": {
+  "en": "The road from Sanbi to Forway by Private Wagon, with Sinoi mumbling in a bubble over his marker",
+  "t": "전세 마차로 산비에서 포웨이로 가는 길. 표시 위의 말풍선 속에서 시노이가 중얼거립니다"
+ },
  "e5f79aa13bd5": {
   "en": "Install app",
   "t": "앱 설치"
@@ -234,6 +266,10 @@
  "ea3c5041315c": {
   "en": "How to read a Time Keeper",
   "t": "타임 키퍼 읽는 법"
+ },
+ "ee32e88003f1": {
+  "en": "Forway's embassy",
+  "t": "포웨이 대사관"
  },
  "f3d2efd02782": {
   "en": "Time Keeper",
@@ -246,5 +282,9 @@
  "fd6c3ebf7bef": {
   "en": "Install",
   "t": "설치"
+ },
+ "fd7e9c73133f": {
+  "en": "Forway's tailor shop: mini-game looks, then floats and fishing lines, each with a little picture and a price",
+  "t": "포웨이의 재단사 가게: 미니게임 외형, 그리고 찌와 낚싯줄. 각각 작은 그림과 가격이 있습니다"
  }
 }

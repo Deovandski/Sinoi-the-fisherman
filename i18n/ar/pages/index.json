@@ -7,10 +7,6 @@
   "en": "Sinoi fishing off Sanbi's docks in winter, following a fish's wake in the fight box",
   "t": "سينوي يصطاد عند أرصفة سانبي في الشتاء، يتتبّع أثر سمكة في صندوق القتال"
  },
- "09730f44f234": {
-  "en": "Fish the docks of Sanbi, the man-eating Fihi of Lukewarm Lake and the deep waters of the True Sanbi King, using the canon lore of the #HusbandOutWorld series.",
-  "t": "اصطد في أرصفة سانبي، وفي بحيرة لوكوورم حيث أسماك فيهي آكلة البشر، وفي المياه العميقة لملك سانبي الحقيقي، وفق الحكاية الرسمية لسلسلة #HusbandOutWorld."
- },
  "098c534ff8dc": {
   "en": "Get the app: it opens full screen, works offline, and is the closest you can get today to the Android and iPhone apps and the Steam release to come.",
   "t": "احصل على التطبيق: يفتح بملء الشاشة، ويعمل دون اتصال، وهو أقرب ما يمكنك تجربته اليوم إلى تطبيقَي Android وiPhone وإصدار Steam القادمة."
@@ -26,6 +22,10 @@
  "10422f4118cc": {
   "en": "The home screen: the version at the top, then the A Husband Out of This World logo and the game's name over a sunset where Sinoi sleeps in his boat, with Play and Debug under the name, the purse and catches below them, and a trophy for the achievements",
   "t": "الشاشة الرئيسية: الإصدار في الأعلى، ثم شعار A Husband Out of This World واسم اللعبة فوق غروب ينام فيه سينوي في قاربه، والعب والتصحيح تحت الاسم، والمال والصيد تحتهما، وكأس للإنجازات"
+ },
+ "1130c370ec00": {
+  "en": "Sell the catch. Prices change town to town.",
+  "t": "بِع صيدك. الأسعار تتغير من بلدة إلى أخرى."
  },
  "18ad18373374": {
   "en": "Updates arrive on their own: the next time you open the game online, it's the newest version. Your save stays on your device and carries over.",
@@ -59,6 +59,18 @@
   "en": "The series' website: the novels, the webcomic and the World Lore.",
   "t": "موقع السلسلة: الروايات، والقصة المصوّرة على الويب، وعالم القصة."
  },
+ "39c98212a762": {
+  "en": "Weather and seasons change what bites.",
+  "t": "الطقس والفصول تغيّر ما يعلق بالصنارة."
+ },
+ "3b3de76eec95": {
+  "en": "Sinoi asleep at sunset. One tap to play.",
+  "t": "سينوي نائم عند الغروب. لمسة واحدة لتلعب."
+ },
+ "3ef1a9fb14fe": {
+  "en": "Travel by foot, wagon, boat or Egua. Sinoi talks to himself.",
+  "t": "سافر مشيًا أو بالعربة أو بالقارب أو على إيغوا. سينوي يحدّث نفسه."
+ },
  "44809a8a91fa": {
   "en": "Install it as an app",
   "t": "ثبّتها كتطبيق"
@@ -91,6 +103,10 @@
   "en": "Illustrator brief",
   "t": "موجز الرسّامة"
  },
+ "6037cdaca1d3": {
+  "en": "Loans, a bank, bounties and junk.",
+  "t": "قروض وبنك ومكافآت وخردة."
+ },
  "616b3a6fd860": {
   "en": "Sinoi the Fisherman",
   "t": "Sinoi the Fisherman"
@@ -107,10 +123,6 @@
   "en": "Or play the prototype in your browser",
   "t": "أو العب النموذج الأولي في متصفحك"
  },
- "64347febb503": {
-  "en": "A short-session fishing game you give your full attention for a few minutes, then put down. No idling, no timers, no gacha: every catch is earned by playing.",
-  "t": "لعبة صيد لجلسات قصيرة: تمنحها انتباهك الكامل لبضع دقائق ثم تتركها. لا لعب في الخمول، ولا مؤقّتات، ولا غاتشا: كل صيدة تُكسَب باللعب."
- },
  "70f8bb9a8a53": {
   "en": "Home",
   "t": "الرئيسية"
@@ -126,6 +138,10 @@
  "7a1e2efb42bf": {
   "en": "Tap <em>Install app</em> above, or open <a href=\"~/play/\">the game</a>, then the browser menu (⋮) → <em>Install app</em> or <em>Add to Home screen</em>.",
   "t": "اضغط <em>تثبيت التطبيق</em> في الأعلى، أو افتح <a href=\"~/play/\">اللعبة</a> ثم قائمة المتصفح (⋮) ← <em>تثبيت التطبيق</em> أو <em>إضافة إلى الشاشة الرئيسية</em>."
+ },
+ "8020023354b2": {
+  "en": "Each fish fights its own way.",
+  "t": "كل سمكة تقاتل على طريقتها."
  },
  "8059a8d11213": {
   "en": "The world map of Vraki, with Sanbi's pop-up: today's weather, the weather Fish sense feels ahead, and where to go fishing",
@@ -163,9 +179,9 @@
   "en": "What's made with AI and what's human: art, music, code and translations.",
   "t": "ما صُنع بالذكاء الاصطناعي وما هو من صنع البشر: الرسم والموسيقى والشيفرة والترجمات."
  },
- "97440666a6f7": {
-  "en": "Inspired by Stardew Valley's tackle system: the right bait decides what bites, and the right tackle is how you beat the hardest fish.",
-  "t": "مستوحاة من نظام العُدّة في Stardew Valley: الطُّعم المناسب يحدّد ما الذي يعلق، والعُدّة المناسبة هي سبيلك إلى هزيمة أصعب الأسماك."
+ "9878298c535d": {
+  "en": "Looks, buttons, floats, lines and more.",
+  "t": "مظاهر وأزرار وعوّامات وخيوط والمزيد."
  },
  "9b658048306c": {
   "en": "Brought to you by Deovandski, author of the #HusbandOutWorld series and CEO/Founder of Wizard Deo Solutions. Have fun! If you want to support me, buy the eBooks on Amazon, or host a West March D&amp;D campaign using the World Lore.",
@@ -175,17 +191,13 @@
   "en": "The soundtrack",
   "t": "الموسيقى التصويرية"
  },
- "9d55dc3e1f47": {
-  "en": "Android, iPhone and Steam",
-  "t": "Android وiPhone وSteam"
- },
  "9d914bfcf1c5": {
   "en": "Building",
   "t": "البناء"
  },
- "a2b962605769": {
-  "en": "One Godot project builds the Android app and the browser version you can play on this site. The iPhone app and a Steam release, made for the Steam Deck, will come from the same project.",
-  "t": "مشروع Godot واحد يبني تطبيق Android ونسخة المتصفح التي تلعبها على هذا الموقع. وسيأتي تطبيق iPhone وإصدار Steam المصنوع لجهاز Steam Deck من المشروع نفسه."
+ "9e31a6c83617": {
+  "en": "Every fish you've met, with a line of lore.",
+  "t": "كل سمكة قابلتها، مع سطر من الحكاية."
  },
  "a2d8fe8c39e5": {
   "en": "The fight box",
@@ -215,10 +227,6 @@
   "en": "Enlarge",
   "t": "تكبير"
  },
- "bd27e14486fc": {
-  "en": "From the pre-production build, with placeholder art. The real art comes with production.",
-  "t": "من نسخة ما قبل الإنتاج، برسوم مؤقتة. الرسوم الحقيقية تأتي مع الإنتاج."
- },
  "c017d999f98b": {
   "en": "Listen on YouTube",
   "t": "استمع على YouTube"
@@ -231,9 +239,17 @@
   "en": "Every version so far: its screenshots, what was in it, and the numbers behind it.",
   "t": "كل إصدار حتى الآن: لقطات شاشته، وما كان فيه، والأرقام التي وراءه."
  },
+ "c73eff93ca72": {
+  "en": "Every fish is a mini-game, played in a little box.",
+  "t": "كل سمكة لعبة صغيرة، تُلعب في صندوق صغير."
+ },
  "c76d18079a07": {
   "en": "Updates",
   "t": "التحديثات"
+ },
+ "c8e8f4898179": {
+  "en": "Every town and shore of the #HusbandOutWorld series.",
+  "t": "كل بلدة وكل شاطئ من سلسلة ⁦#HusbandOutWorld⁩."
  },
  "ca27e1b1ccd9": {
   "en": "The journal: every fish caught, with its biggest catch, where it lives and a line of lore",
@@ -251,10 +267,6 @@
   "en": "#HusbandOutWorld",
   "t": "#HusbandOutWorld"
  },
- "deaa76beef76": {
-  "en": "Fish are fought on a small trackpad-like box: follow the fish and its wake, tap on cue, shake, spin to reel. Your finger rests just under the box and plays a little above itself, so it never hides the fish.",
-  "t": "تُنازَل الأسماك في صندوق صغير يشبه لوحة اللمس: تتبّع السمكة وأثرها في الماء، وانقر في اللحظة المناسبة، وهزّ، ودوّر لتلفّ الخيط. يستقر إصبعك تحت الصندوق مباشرة ويلعب فوقه بقليل، فلا يحجب السمكة أبدًا."
- },
  "def385301998": {
   "en": "A Forway embassy: the guard at his desk, Forway loans and today's Hash bounties",
   "t": "سفارة فورواي: الحارس عند مكتبه، وقروض فورواي، ومكافآت الهاش لهذا اليوم"
@@ -267,6 +279,10 @@
   "en": "The world map",
   "t": "خريطة العالم"
  },
+ "eaa42d124112": {
+  "en": "Version 0.4.x, the pre-production build, with placeholder art. The real art comes with production.",
+  "t": "الإصدار 0.4.x، نسخة ما قبل الإنتاج، برسوم مؤقتة. الرسوم الحقيقية تأتي مع الإنتاج."
+ },
  "ed2ebc5a377c": {
   "en": "Until the Steam release, add Chrome from the <em>Non-Steam</em> tab of your Library, point it at <a href=\"~/play/\">the game</a> and play with the touchscreen. <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/docs/STEAM-DECK.md\">Step by step</a>.",
   "t": "إلى أن يصدر على Steam، أضف Chrome من تبويب <em>Non-Steam</em> في مكتبتك، ووجّهه إلى <a href=\"~/play/\">اللعبة</a>، والعب بشاشة اللمس. <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/docs/STEAM-DECK.md\">الخطوات بالتفصيل</a>."
@@ -275,13 +291,13 @@
   "en": "World Lore summaries.",
   "t": "ملخصات عالم القصة."
  },
- "efb30f79d2ea": {
-  "en": "Bait and tackle",
-  "t": "الطُّعم والعُدّة"
- },
  "f5226c60e011": {
   "en": "An active, touch-first pixel-art fishing game set in the world of the #HusbandOutWorld series. Fight every fish with taps, slides, spins and two-finger moves. Free, no ads, no in-app purchases, and open source.",
   "t": "لعبة صيد نشطة بفن البكسل، مصمَّمة أولًا للّمس، تدور في عالم سلسلة #HusbandOutWorld. نازِل كل سمكة بالنقر والسحب والتدوير وحركات الإصبعين. مجانية، بلا إعلانات، بلا مشتريات داخل التطبيق، ومفتوحة المصدر."
+ },
+ "f7bd825cc91f": {
+  "en": "A pixel-art fishing game from the world of #HusbandOutWorld. Short sessions, no idling, no timers: every catch is earned. On Android and in your browser; iPhone and Steam to come.",
+  "t": "لعبة صيد بفن البكسل من عالم ⁦#HusbandOutWorld⁩. جولات قصيرة، بلا انتظار ولا مؤقتات: كل سمكة تُكسب بجهدك. على Android وفي المتصفح؛ وiPhone وSteam قادمان."
  },
  "f8c94a3b4b1e": {
   "en": "What it is",

@@ -95,10 +95,6 @@
   "en": "Open the game",
   "t": "افتح اللعبة"
  },
- "23b2d857340c": {
-  "en": "nothing loaded from another site, every outside link named in the privacy policy, every GitHub Action pinned to a commit",
-  "t": "لا شيء يُحمَّل من موقع آخر، وكل رابط خارجي مذكور في سياسة الخصوصية، وكل GitHub Action مثبّت على إيداع محدد"
- },
  "25766278292c": {
   "en": "Want the live numbers for this exact build (commit, test count, translation progress, your browser's specs)? That's <a href=\"~/debug/\">Stats for nerds</a>. This page is the why. That one is the what.",
   "t": "تريد الأرقام الحية لهذا البناء بالذات (الإيداع، وعدد الاختبارات، وتقدّم الترجمة، ومواصفات متصفحك)؟ إنها في <a href=\"~/debug/\">إحصاءات للمهووسين</a>. هذه الصفحة هي «لماذا»، وتلك هي «ماذا»."
@@ -106,10 +102,6 @@
  "25c7c007e441": {
   "en": "set by hand, only when Deo asks",
   "t": "يُضبط يدويًا، فقط حين يطلب Deo"
- },
- "26375677c9cc": {
-  "en": "copied to save.unreadable.json, then a fresh game",
-  "t": "يُنسخ إلى save.unreadable.json، ثم لعبة جديدة"
  },
  "27db769ee268": {
   "en": "The illustrator delivers her art by pull request too: each picture goes into its own folder under the placeholder's name, and the game uses hers wherever it's there. Once merged, the picture is marked as her work in progress until Deo approves the final version.",
@@ -126,6 +118,14 @@
  "2b1468fb41eb": {
   "en": "Fifteen languages",
   "t": "خمس عشرة لغة"
+ },
+ "2df3762646e4": {
+  "en": "until 1.0: the old save is kept as save.older.json, and the game says so",
+  "t": "حتى 1.0: يُحفظ الحفظ القديم باسم save.older.json، وتخبرك اللعبة بذلك"
+ },
+ "2fbdff2f7710": {
+  "en": "A phone can close the game halfway through a save. Each save is written to a file of its own first, and the one before it is kept as a backup, so the worst a closed game costs is the last save (issue #636). The catch log keeps the newest thousand catches whole and older ones as each day's totals, so a long game still saves quickly.",
+  "t": "قد يغلق الهاتف اللعبة في منتصف الحفظ. يُكتب كل حفظ أولًا في ملف خاص به، ويُبقى الحفظ الذي قبله نسخةً احتياطية، فأسوأ ما تخسره لعبة أُغلقت هو الحفظ الأخير (issue #636). يحتفظ سجل الصيد بأحدث ألف صيدة كاملة وبالأقدم كمجاميع لكل يوم، فتُحفظ اللعبة الطويلة بسرعة."
  },
  "30d7e58d235b": {
   "en": "Test scripts",
@@ -159,10 +159,6 @@
   "en": "in a browser, or installed",
   "t": "في متصفح، أو مثبّتة"
  },
- "3734bd5a105c": {
-  "en": "saves, fights, the backpack, markets, loans, weather, translations and more",
-  "t": "الحفظ، والصراع، وحقيبة الظهر، والأسواق، والقروض، والطقس، والترجمات وغيرها"
- },
  "3768524b43b2": {
   "en": "A plain HTML website",
   "t": "موقع HTML بسيط"
@@ -186,6 +182,10 @@
  "3b50aad9dd12": {
   "en": "GitHub Pages",
   "t": "GitHub Pages"
+ },
+ "3cfcfcf7f30a": {
+  "en": "A new game",
+  "t": "لعبة جديدة"
  },
  "3e4dbec47f55": {
   "en": "only if it matches the checksum kept in the repo, then cached between runs",
@@ -303,6 +303,10 @@
   "en": "What happens on every push to main",
   "t": "ما يحدث مع كل دفع إلى main"
  },
+ "6c7a1277ce5a": {
+  "en": "saves, fights, the backpack, markets, loans, weather, translations and more; none may log an error, even one that passes",
+  "t": "الحفظ والقتال والحقيبة والأسواق والقروض والطقس والترجمات والمزيد؛ لا يجوز لأي منها أن يسجّل خطأً، حتى لو نجح"
+ },
  "6cc3364a242c": {
   "en": "Open source",
   "t": "مفتوحة المصدر"
@@ -318,10 +322,6 @@
  "707254d78f9b": {
   "en": "The Android app has its own workflow: a debug APK for test phones on every change to the game, signed with a throwaway key made on the spot. No keystore, password or other secret is ever in the repository, and release builds are never made in CI. The same workflow draws the achievements' medals for Google Play and Game Center, with Play's import file in every language, and keeps them next to the APK (issue #517). A third workflow builds the game for Linux, to test on a Steam Deck before the Steam release (issue #522).",
   "t": "لتطبيق أندرويد سير عمل خاص: نسخة APK للتصحيح لهواتف الاختبار مع كل تغيير في اللعبة، موقّعة بمفتاح مؤقت يُصنع في الحال. لا مخزن مفاتيح ولا كلمة مرور ولا أي سرّ آخر في المستودع أبدًا، ولا تُبنى نسخ الإصدار في CI أبدًا. وسير العمل نفسه يرسم أوسمة الإنجازات لـ Google Play وGame Center، مع ملف الاستيراد الخاص بـ Play بكل اللغات، ويحفظها بجانب ملف APK (issue #517). وسير عمل ثالث يبني اللعبة لنظام Linux، لتجربتها على Steam Deck قبل إصدار Steam (issue #522)."
- },
- "70c183d76cb7": {
-  "en": "pearls, catches, journal, settings",
-  "t": "البيرل، والصيد، والمذكرات، والإعدادات"
  },
  "7112d783fcec": {
   "en": "You found the engine room. This is how Sinoi the Fisherman is put together: what builds it, what stays on your phone, how fourteen languages keep up, and why each piece is there. Flowcharts first, words second.",
@@ -531,6 +531,10 @@
   "en": "Deo, 2026-12-02: \"We can completely blow up the save mode and not have to worry about migrations and such until we hit V1 and launch.\" Every change to the format bumps its version, and an older save starts a fresh game: the game keeps the old file and says so.",
   "t": "Deo، 2026-12-02: «يمكننا أن ننسف نظام الحفظ تمامًا دون أن نقلق بشأن الترحيل وما شابه حتى نصل إلى V1 ونطلق.» كل تغيير في الصيغة يرفع إصدارها؛ والحفظ الأقدم يبدأ لعبة جديدة: تحتفظ اللعبة بالملف القديم وتقول ذلك."
  },
+ "b0e91dc6d245": {
+  "en": "copied to save.unreadable.json; a damaged one then opens the save before it, save.bak.json, else a fresh game",
+  "t": "يُنسخ إلى save.unreadable.json؛ والحفظ التالف يفتح عندها الحفظ الذي قبله، save.bak.json، وإلا فلعبة جديدة"
+ },
  "b149eabaf973": {
   "en": "Built at deploy",
   "t": "تُبنى عند النشر"
@@ -650,10 +654,6 @@
  "d17792149340": {
   "en": "Which version is it?",
   "t": "أي إصدار هو؟"
- },
- "d24b2b141ae4": {
-  "en": "Keep what still fits",
-  "t": "احتفظ بما لا يزال يناسب"
  },
  "d277e42b1b8f": {
   "en": "Run every test",
@@ -847,6 +847,10 @@
   "en": "Online?",
   "t": "متصل؟"
  },
+ "fdcf1a2f067b": {
+  "en": "Written safely",
+  "t": "كتابة آمنة"
+ },
  "fe3660a5fed5": {
   "en": "Who does what",
   "t": "من يفعل ماذا"
@@ -858,6 +862,10 @@
  "fea41e7b6976": {
   "en": "stats.json",
   "t": "stats.json"
+ },
+ "ff33bc924a5d": {
+  "en": "nothing loaded from another site, every outside link named in the privacy policy, every GitHub Action and Python package pinned",
+  "t": "لا يُحمَّل شيء من موقع آخر، وكل رابط خارجي مذكور في سياسة الخصوصية، وكل GitHub Action وكل حزمة Python مثبّتة"
  },
  "ffb38a8ab4bb": {
   "en": "Damaged or newer",

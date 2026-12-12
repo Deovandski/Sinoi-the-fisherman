@@ -31,7 +31,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import version  # noqa: E402
 
 OUT = os.path.join(ROOT, "site", "img", "screens", version.base())
-NAMES = ["home", "map", "fight", "calendar", "embassy", "journal"]
+NAMES = ["home", "fight", "minigame", "map", "journey", "market", "tailor", "calendar", "journal", "embassy"]
 BANNER = "PRE-PRODUCTION"
 BANNER_H = 34
 RED = (228, 59, 68)

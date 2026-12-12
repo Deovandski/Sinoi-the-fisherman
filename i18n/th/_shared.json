@@ -7,10 +7,6 @@
   "en": "Monnolow",
   "t": "มอนโนโลว์"
  },
- "05bf9563988c": {
-  "en": "Sinoi fishing off Sanbi's docks in winter, following a fish's wake in the fight box, with the Time Keeper's watch beside him",
-  "t": "ซีนอยตกปลาที่ท่าเรือซันบีในฤดูหนาว ตามรอยคลื่นของปลาในกล่องต่อสู้ โดยมีนาฬิกาของไทม์คีปเปอร์อยู่ข้าง ๆ"
- },
  "0aa4ec69800f": {
   "en": "Daytime",
   "t": "กลางวัน"
@@ -55,6 +51,10 @@
   "en": "Monnihigh",
   "t": "มอนนิไฮ"
  },
+ "409fdc64bd4b": {
+  "en": "Sinoi fishing off Sanbi's docks in winter, steering a fish round the fight box with the arrows under it, with the Time Keeper's watch beside him",
+  "t": "ซีนอยตกปลาที่ท่าเรือซันบีในฤดูหนาว บังคับปลาในกล่องต่อสู้ด้วยลูกศรด้านล่าง ข้างๆ คือนาฬิกาของไทม์คีปเปอร์"
+ },
  "49dbb82b1820": {
   "en": "A Forway embassy: the guard at his desk asking what Forway can do for you, over four tiles: Loan, Store, Bounties and Junk",
   "t": "สถานทูตฟอร์เวย์: ยามนั่งที่โต๊ะถามว่าฟอร์เวย์ช่วยอะไรได้บ้าง เหนือแผ่นสี่แผ่น: เงินกู้ ฝาก ค่าหัว และขยะ"
@@ -78,10 +78,6 @@
  "57f5f5efbc59": {
   "en": "Menu",
   "t": "เมนู"
- },
- "5c49f89e6b62": {
-  "en": "The home screen: the pre-production build at the top, then the A Husband Out of This World logo and the game's name over a sunset where Sinoi sleeps in his boat, with Play and Debug, the purse and catches, and Support us and Share at the bottom",
-  "t": "หน้าหลัก: บิลด์ก่อนการผลิตอยู่ด้านบน ตามด้วยโลโก้ A Husband Out of This World และชื่อเกมเหนือพระอาทิตย์ตกที่ซีนอยหลับอยู่ในเรือ มีเล่นและดีบัก กระเป๋าเงินและปลาที่จับได้ แล้วสนับสนุนเราและแชร์อยู่ด้านล่าง"
  },
  "5d12bd53552c": {
   "en": "Play",
@@ -123,9 +119,21 @@
   "en": "Sunnahigh",
   "t": "ซันนาไฮ"
  },
+ "8748a8392916": {
+  "en": "On the road",
+  "t": "ระหว่างทาง"
+ },
+ "8759d86b1e75": {
+  "en": "The tailor",
+  "t": "ช่างตัดเสื้อ"
+ },
  "89b86ab0e66f": {
   "en": "Language",
   "t": "ภาษา"
+ },
+ "8dc00ed2baeb": {
+  "en": "Sanbi's market: the merchants' prices for each fish over the counter, and Sinoi's backpack with three fish in it",
+  "t": "ตลาดซันบี ราคาปลาแต่ละชนิดของพ่อค้าเหนือเคาน์เตอร์ และเป้ของซีนอยที่มีปลาสามตัว"
  },
  "8f26c6520d61": {
   "en": "Loading",
@@ -135,9 +143,21 @@
   "en": "Monnulow",
   "t": "มอนนุโลว์"
  },
+ "9225a05c41e7": {
+  "en": "Seasons and the calendar",
+  "t": "ฤดูกาลและปฏิทิน"
+ },
  "961d813cdd6f": {
   "en": "The journal: every fish with its picture, its numbers as tiles, where it lives and a line of lore, with the merchants on a second tab",
   "t": "สมุดบันทึก: ปลาทุกตัวมีภาพ ตัวเลขเป็นแผ่น ที่อยู่ และตำนานหนึ่งบรรทัด พร้อมพ่อค้าในแท็บที่สอง"
+ },
+ "99000c234a14": {
+  "en": "Dozens of mini-games",
+  "t": "มินิเกมหลายสิบเกม"
+ },
+ "9d992be24210": {
+  "en": "The same trip with another mini-game in the fight box: River Run, a fish swimming up a river past rocks, drawn like an old LCD game",
+  "t": "ทริปเดียวกันกับมินิเกมอีกแบบในกล่องต่อสู้ ริเวอร์รัน ปลาว่ายทวนแม่น้ำผ่านโขดหิน วาดแบบเกม LCD สมัยก่อน"
  },
  "9e3f4c60afcd": {
   "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
@@ -178,6 +198,14 @@
  "bf218730a9e9": {
   "en": "Couldn’t share it here. The address is {url}",
   "t": "แชร์จากตรงนี้ไม่ได้ ที่อยู่คือ {url}"
+ },
+ "bffb2f5a22d6": {
+  "en": "The home screen: the game's name over a sunset where Sinoi sleeps in his boat, with Play, the purse and catches, and Support us and Share",
+  "t": "หน้าจอหลัก ชื่อเกมเหนือพระอาทิตย์ตกที่ซีนอยหลับอยู่ในเรือ พร้อมปุ่มเล่น กระเป๋าเงินและปลาที่จับได้ สนับสนุนเรา และแชร์"
+ },
+ "c3c49d3e838c": {
+  "en": "Markets",
+  "t": "ตลาด"
  },
  "c50d3c6d69a5": {
   "en": "Monnuhigh",
@@ -227,6 +255,10 @@
   "en": "On iPhone or iPad: tap Share, then Add to Home Screen.",
   "t": "บน iPhone หรือ iPad: แตะแชร์ แล้วเลือกเพิ่มไปยังหน้าจอโฮม"
  },
+ "dc15e46f5ac0": {
+  "en": "The road from Sanbi to Forway by Private Wagon, with Sinoi mumbling in a bubble over his marker",
+  "t": "ถนนจากซันบีไปฟอร์เวย์ด้วยเกวียนส่วนตัว ซีนอยพึมพำในลูกโป่งคำพูดเหนือหมุดของเขา"
+ },
  "e5f79aa13bd5": {
   "en": "Install app",
   "t": "ติดตั้งแอป"
@@ -234,6 +266,10 @@
  "ea3c5041315c": {
   "en": "How to read a Time Keeper",
   "t": "วิธีอ่านไทม์คีปเปอร์"
+ },
+ "ee32e88003f1": {
+  "en": "Forway's embassy",
+  "t": "สถานทูตฟอร์เวย์"
  },
  "f3d2efd02782": {
   "en": "Time Keeper",
@@ -246,5 +282,9 @@
  "fd6c3ebf7bef": {
   "en": "Install",
   "t": "ติดตั้ง"
+ },
+ "fd7e9c73133f": {
+  "en": "Forway's tailor shop: mini-game looks, then floats and fishing lines, each with a little picture and a price",
+  "t": "ร้านช่างตัดเสื้อในฟอร์เวย์ หน้าตามินิเกม แล้วก็ทุ่นและสายเบ็ด แต่ละอย่างมีรูปเล็กๆ และราคา"
  }
 }

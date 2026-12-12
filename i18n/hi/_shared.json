@@ -7,10 +7,6 @@
   "en": "Monnolow",
   "t": "मोनोलो"
  },
- "05bf9563988c": {
-  "en": "Sinoi fishing off Sanbi's docks in winter, following a fish's wake in the fight box, with the Time Keeper's watch beside him",
-  "t": "सर्दियों में सनबी के घाट पर मछली पकड़ता सिनोई, फ़ाइट बॉक्स में मछली की लहर का पीछा करता, बगल में टाइम कीपर की घड़ी"
- },
  "0aa4ec69800f": {
   "en": "Daytime",
   "t": "दिन"
@@ -55,6 +51,10 @@
   "en": "Monnihigh",
   "t": "मोनिहाई"
  },
+ "409fdc64bd4b": {
+  "en": "Sinoi fishing off Sanbi's docks in winter, steering a fish round the fight box with the arrows under it, with the Time Keeper's watch beside him",
+  "t": "सर्दियों में सनबी के घाट पर मछली पकड़ता सिनोई, नीचे के तीरों से लड़ाई के डिब्बे में मछली को घुमाता हुआ, बगल में टाइम कीपर की घड़ी"
+ },
  "49dbb82b1820": {
   "en": "A Forway embassy: the guard at his desk asking what Forway can do for you, over four tiles: Loan, Store, Bounties and Junk",
   "t": "फ़ॉरवे का दूतावास: मेज़ पर बैठा पहरेदार पूछता है कि फ़ॉरवे आपकी क्या सेवा करे, नीचे चार टाइलें: क़र्ज़, जमा, इनाम और कबाड़"
@@ -78,10 +78,6 @@
  "57f5f5efbc59": {
   "en": "Menu",
   "t": "मेनू"
- },
- "5c49f89e6b62": {
-  "en": "The home screen: the pre-production build at the top, then the A Husband Out of This World logo and the game's name over a sunset where Sinoi sleeps in his boat, with Play and Debug, the purse and catches, and Support us and Share at the bottom",
-  "t": "होम स्क्रीन: ऊपर प्री-प्रोडक्शन बिल्ड, फिर A Husband Out of This World का लोगो और खेल का नाम, सूर्यास्त में अपनी नाव में सोता सिनोई, खेलें और डीबग, बटुआ और पकड़ी मछलियाँ, और नीचे हमारा साथ दें और शेयर करें"
  },
  "5d12bd53552c": {
   "en": "Play",
@@ -123,9 +119,21 @@
   "en": "Sunnahigh",
   "t": "सुन्नाहाई"
  },
+ "8748a8392916": {
+  "en": "On the road",
+  "t": "रास्ते में"
+ },
+ "8759d86b1e75": {
+  "en": "The tailor",
+  "t": "दर्ज़ी"
+ },
  "89b86ab0e66f": {
   "en": "Language",
   "t": "भाषा"
+ },
+ "8dc00ed2baeb": {
+  "en": "Sanbi's market: the merchants' prices for each fish over the counter, and Sinoi's backpack with three fish in it",
+  "t": "सनबी का बाज़ार: काउंटर के ऊपर हर मछली के व्यापारियों के दाम, और सिनोई का बस्ता जिसमें तीन मछलियाँ हैं"
  },
  "8f26c6520d61": {
   "en": "Loading",
@@ -135,9 +143,21 @@
   "en": "Monnulow",
   "t": "मोनुलो"
  },
+ "9225a05c41e7": {
+  "en": "Seasons and the calendar",
+  "t": "मौसम और कैलेंडर"
+ },
  "961d813cdd6f": {
   "en": "The journal: every fish with its picture, its numbers as tiles, where it lives and a line of lore, with the merchants on a second tab",
   "t": "डायरी: हर मछली अपनी तस्वीर के साथ, उसके आँकड़े टाइलों में, वह कहाँ रहती है और एक पंक्ति की कथा, और दूसरे टैब में व्यापारी"
+ },
+ "99000c234a14": {
+  "en": "Dozens of mini-games",
+  "t": "दर्जनों मिनी-गेम"
+ },
+ "9d992be24210": {
+  "en": "The same trip with another mini-game in the fight box: River Run, a fish swimming up a river past rocks, drawn like an old LCD game",
+  "t": "वही सफ़र, लड़ाई के डिब्बे में दूसरा मिनी-गेम: रिवर रन, चट्टानों के बीच नदी में ऊपर तैरती मछली, पुराने LCD खेल की तरह बनी"
  },
  "9e3f4c60afcd": {
   "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
@@ -178,6 +198,14 @@
  "bf218730a9e9": {
   "en": "Couldn’t share it here. The address is {url}",
   "t": "यहाँ से शेयर नहीं हो सका। पता है {url}"
+ },
+ "bffb2f5a22d6": {
+  "en": "The home screen: the game's name over a sunset where Sinoi sleeps in his boat, with Play, the purse and catches, and Support us and Share",
+  "t": "होम स्क्रीन: सूर्यास्त के ऊपर खेल का नाम, जहाँ सिनोई अपनी नाव में सो रहा है, साथ में खेलें, बटुआ और पकड़ी मछलियाँ, और हमारा साथ दें व साझा करें"
+ },
+ "c3c49d3e838c": {
+  "en": "Markets",
+  "t": "बाज़ार"
  },
  "c50d3c6d69a5": {
   "en": "Monnuhigh",
@@ -227,6 +255,10 @@
   "en": "On iPhone or iPad: tap Share, then Add to Home Screen.",
   "t": "iPhone या iPad पर: शेयर पर टैप करें, फिर होम स्क्रीन में जोड़ें।"
  },
+ "dc15e46f5ac0": {
+  "en": "The road from Sanbi to Forway by Private Wagon, with Sinoi mumbling in a bubble over his marker",
+  "t": "निजी गाड़ी से सनबी से फ़ॉरवे की सड़क, सिनोई अपने निशान के ऊपर एक बुलबुले में बड़बड़ाता हुआ"
+ },
  "e5f79aa13bd5": {
   "en": "Install app",
   "t": "ऐप इंस्टॉल करें"
@@ -234,6 +266,10 @@
  "ea3c5041315c": {
   "en": "How to read a Time Keeper",
   "t": "टाइम कीपर कैसे पढ़ें"
+ },
+ "ee32e88003f1": {
+  "en": "Forway's embassy",
+  "t": "फ़ॉरवे का दूतावास"
  },
  "f3d2efd02782": {
   "en": "Time Keeper",
@@ -246,5 +282,9 @@
  "fd6c3ebf7bef": {
   "en": "Install",
   "t": "इंस्टॉल"
+ },
+ "fd7e9c73133f": {
+  "en": "Forway's tailor shop: mini-game looks, then floats and fishing lines, each with a little picture and a price",
+  "t": "फ़ॉरवे की दर्ज़ी की दुकान: मिनी-गेम के रूप, फिर बॉबर और मछली की डोरियाँ, हर एक के साथ छोटी तस्वीर और दाम"
  }
 }

@@ -7,10 +7,6 @@
   "en": "Monnolow",
   "t": "モノロウ"
  },
- "05bf9563988c": {
-  "en": "Sinoi fishing off Sanbi's docks in winter, following a fish's wake in the fight box, with the Time Keeper's watch beside him",
-  "t": "冬のサンビの桟橋で釣りをするシノイ。ファイトボックスで魚の航跡を追い、そばにはタイムキーパーの時計"
- },
  "0aa4ec69800f": {
   "en": "Daytime",
   "t": "昼"
@@ -55,6 +51,10 @@
   "en": "Monnihigh",
   "t": "モニハイ"
  },
+ "409fdc64bd4b": {
+  "en": "Sinoi fishing off Sanbi's docks in winter, steering a fish round the fight box with the arrows under it, with the Time Keeper's watch beside him",
+  "t": "冬のサンビの桟橋で釣りをするシノイ。下の矢印でファイトボックスの魚を誘導し、横にはタイムキーパーの時計"
+ },
  "49dbb82b1820": {
   "en": "A Forway embassy: the guard at his desk asking what Forway can do for you, over four tiles: Loan, Store, Bounties and Junk",
   "t": "フォーウェイの大使館：机に座った衛兵が、フォーウェイに何のご用かと尋ね、その下にローン、預ける、懸賞、ガラクタの4つのタイル"
@@ -78,10 +78,6 @@
  "57f5f5efbc59": {
   "en": "Menu",
   "t": "メニュー"
- },
- "5c49f89e6b62": {
-  "en": "The home screen: the pre-production build at the top, then the A Husband Out of This World logo and the game's name over a sunset where Sinoi sleeps in his boat, with Play and Debug, the purse and catches, and Support us and Share at the bottom",
-  "t": "ホーム画面：上にプレプロダクション版、その下に A Husband Out of This World のロゴとゲーム名、夕日の中でボートで眠るシノイ、プレイとデバッグ、財布と釣果、そして一番下にサポートとシェア"
  },
  "5d12bd53552c": {
   "en": "Play",
@@ -123,9 +119,21 @@
   "en": "Sunnahigh",
   "t": "サンナハイ"
  },
+ "8748a8392916": {
+  "en": "On the road",
+  "t": "道中"
+ },
+ "8759d86b1e75": {
+  "en": "The tailor",
+  "t": "仕立て屋"
+ },
  "89b86ab0e66f": {
   "en": "Language",
   "t": "言語"
+ },
+ "8dc00ed2baeb": {
+  "en": "Sanbi's market: the merchants' prices for each fish over the counter, and Sinoi's backpack with three fish in it",
+  "t": "サンビの市場：カウンターの上に商人たちの魚ごとの値段、下には魚が三匹入ったシノイのリュック"
  },
  "8f26c6520d61": {
   "en": "Loading",
@@ -135,9 +143,21 @@
   "en": "Monnulow",
   "t": "モヌロウ"
  },
+ "9225a05c41e7": {
+  "en": "Seasons and the calendar",
+  "t": "季節とカレンダー"
+ },
  "961d813cdd6f": {
   "en": "The journal: every fish with its picture, its numbers as tiles, where it lives and a line of lore, with the merchants on a second tab",
   "t": "日誌：どの魚にも絵があり、数字はタイルで、住む場所と伝承が一行、2つ目のタブには商人たち"
+ },
+ "99000c234a14": {
+  "en": "Dozens of mini-games",
+  "t": "何十ものミニゲーム"
+ },
+ "9d992be24210": {
+  "en": "The same trip with another mini-game in the fight box: River Run, a fish swimming up a river past rocks, drawn like an old LCD game",
+  "t": "同じ釣りで、ファイトボックスに別のミニゲーム：リバーラン。岩をよけて川をさかのぼる魚を、昔の液晶ゲーム風に描いたもの"
  },
  "9e3f4c60afcd": {
   "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
@@ -178,6 +198,14 @@
  "bf218730a9e9": {
   "en": "Couldn’t share it here. The address is {url}",
   "t": "ここでは共有できませんでした。アドレスは {url} です"
+ },
+ "bffb2f5a22d6": {
+  "en": "The home screen: the game's name over a sunset where Sinoi sleeps in his boat, with Play, the purse and catches, and Support us and Share",
+  "t": "ホーム画面：シノイがボートで眠る夕焼けの上にゲームの名前、その下にプレイ、財布と釣果、応援する、シェア"
+ },
+ "c3c49d3e838c": {
+  "en": "Markets",
+  "t": "市場"
  },
  "c50d3c6d69a5": {
   "en": "Monnuhigh",
@@ -227,6 +255,10 @@
   "en": "On iPhone or iPad: tap Share, then Add to Home Screen.",
   "t": "iPhone・iPad では、共有 → ホーム画面に追加 をタップしてください。"
  },
+ "dc15e46f5ac0": {
+  "en": "The road from Sanbi to Forway by Private Wagon, with Sinoi mumbling in a bubble over his marker",
+  "t": "プライベート馬車でサンビからフォーウェイへ向かう道。マーカーの上の吹き出しでシノイがぶつぶつ"
+ },
  "e5f79aa13bd5": {
   "en": "Install app",
   "t": "アプリをインストール"
@@ -234,6 +266,10 @@
  "ea3c5041315c": {
   "en": "How to read a Time Keeper",
   "t": "タイムキーパーの読み方"
+ },
+ "ee32e88003f1": {
+  "en": "Forway's embassy",
+  "t": "フォーウェイの大使館"
  },
  "f3d2efd02782": {
   "en": "Time Keeper",
@@ -246,5 +282,9 @@
  "fd6c3ebf7bef": {
   "en": "Install",
   "t": "インストール"
+ },
+ "fd7e9c73133f": {
+  "en": "Forway's tailor shop: mini-game looks, then floats and fishing lines, each with a little picture and a price",
+  "t": "フォーウェイの仕立て屋：ミニゲームの見た目、それからウキと釣り糸。それぞれ小さな絵と値段つき"
  }
 }
