@@ -15,7 +15,23 @@ static func show_for(from: Node) -> SettingsPanel:
 
 func build() -> void:
 	super.build()
-	box.add_child(label(tr("Settings"), 10, Color("f3e3b3")))
+	# The title, with an X at the top right that closes Settings (issue #570;
+	# Deovandski: "remove the done button in the bottom and have a X on the top
+	# right of the panel"). A controller shows B on it (issue #537).
+	var head := HBoxContainer.new()
+	var title := label(tr("Settings"), 10, Color("f3e3b3"))
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(title)
+	var x := Button.new()
+	x.text = "X"
+	x.tooltip_text = tr("Close")
+	x.add_theme_font_size_override("font_size", 7)
+	x.custom_minimum_size = Vector2(12, 11)
+	x.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	x.pressed.connect(close)
+	x.add_to_group("close_button")
+	head.add_child(x)
+	pin_header(head)   # stays at the top while the rest scrolls
 	box.add_child(_slider_row(tr("Music"), "music_volume", ""))
 	box.add_child(_slider_row(tr("Sound effects"), "sounds_volume", "coin"))
 	box.add_child(_soundtrack_row())
@@ -24,10 +40,11 @@ func build() -> void:
 	box.add_child(_controls_row())
 	box.add_child(_hold_row())
 	box.add_child(_report_row())
-	var done := Button.new()
-	done.text = tr("Done")
-	done.pressed.connect(close)
-	box.add_child(done)
+	# Quit game (issues #558, #569; Deovandski: "Move Quit Game under the
+	# settings menu"): computers only. Android has its own way out, and a web
+	# page can't close itself.
+	if shows_quit(OS.has_feature("pc"), OS.has_feature("web")):
+		box.add_child(UiParts.small_button(tr("Quit game"), quit_game))
 
 
 func _slider_row(title: String, key: String, sample: String) -> VBoxContainer:
@@ -185,6 +202,19 @@ func _report_row() -> VBoxContainer:
 		ReportPanel.show_for(from)))
 	col.add_child(label(tr("Something wrong? Tell us, and the game adds what we need to fix it."), 7, Color("9fc3d6"), true))
 	return col
+
+
+## Quit game shows on a computer build (Steam, Linux, Windows, macOS), not on
+## a phone or the web.
+static func shows_quit(pc: bool, web: bool) -> bool:
+	return pc and not web
+
+
+## Saves (as closing the window does) and quits.
+func quit_game() -> void:
+	Sound.play("ui_tap")
+	get_tree().root.propagate_notification(NOTIFICATION_WM_CLOSE_REQUEST)
+	get_tree().quit()
 
 
 func _on_off(on: bool) -> String:

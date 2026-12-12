@@ -703,6 +703,10 @@ msgstr "ذرا’راح’…"
 msgid "Art and sound"
 msgstr "الرسوم والصوت"
 
+#. data/credits.json: attribution (the home screen's footer, one line each; the series title and the names stay in English)
+msgid "Artwork by Mitsukiven/Feiourm."
+msgstr "الرسوم: Mitsukiven/Feiourm."
+
 #. data/calendar.json: month (a name: written by sound)
 msgid "Asa"
 msgstr "آسا"
@@ -1924,6 +1928,10 @@ msgstr "دلتاماوث وخليج سانبي"
 
 msgid "Demo"
 msgstr "عرض"
+
+#. data/credits.json: attribution (the home screen's footer, one line each; the series title and the names stay in English)
+msgid "Deo cracked the whip on Claude Code to follow his architecture. If a bug appears, it's the AI's fault ;P"
+msgstr "لوّح Deo بالسوط ليتّبع Claude Code هندسته. وإن ظهر خطأ، فالذنب ذنب الذكاء الاصطناعي ;P"
 
 msgid "Deo Review"
 msgstr "مراجعة Deo"
@@ -4633,6 +4641,10 @@ msgstr "امتلك صنارة وبكرة وشبكة من السافاير."
 #. data/achievements.json: a_good_tent.about
 msgid "Own the Fost-lit pavilion."
 msgstr "امتلك سرادق بمصابيح فوست."
+
+#. data/credits.json: attribution_ps (Claude's reply under the footer's joke, smaller)
+msgid "P.S. from Claude: Fair enough, as long as Deo owns every “also, one more thing…” that lands mid-fix."
+msgstr "ملاحظة من Claude: لا بأس، ما دام Deo يتحمّل كل «وأيضًا، شيء آخر…» يصل في منتصف الإصلاح."
 
 msgid "Pack the fish first"
 msgstr "ضع السمك في الحقيبة أولًا"
@@ -7559,9 +7571,9 @@ msgstr "~9am - ~10:30am"
 msgid "~9pm - ~10:30pm"
 msgstr "~9pm - ~10:30pm"
 
-#. data/credits.json: attribution (the home screen's last line; the series title and the names stay in English)
-msgid "“A Husband Out of This World” series © and ™ Deovandski Skibinski Junior. Artwork by Mitsukiven/Feiourm. Built with Claude Code, while Deovandski cracked the whip over his architectural biddings."
-msgstr "سلسلة «A Husband Out of This World» © و™ Deovandski Skibinski Junior. الرسوم: Mitsukiven/Feiourm. صُنعت باستخدام Claude Code، بينما كان Deovandski يلوّح بالسوط لتنفيذ أوامره المعمارية."
+#. data/credits.json: attribution (the home screen's footer, one line each; the series title and the names stay in English)
+msgid "“A Husband Out of This World” series © and ™ Deovandski Skibinski Junior."
+msgstr "سلسلة «A Husband Out of This World» © و™ Deovandski Skibinski Junior."
 
 #, c-format
 msgid "+♥ The merchants here like Sinoi more: %d of %d hearts."

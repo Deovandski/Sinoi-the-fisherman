@@ -25,6 +25,7 @@ var _better_on: Button
 var _scene: MenuScene
 var _top: VBoxContainer
 var _bottom: VBoxContainer
+var _footer: VBoxContainer
 
 
 func _ready() -> void:
@@ -160,18 +161,6 @@ func _build() -> void:
 	top.add_child(_stats)
 	_status = _label("", 7, Color("ffe08a"), 2)
 	top.add_child(_status)
-	# Quit game (issue #558; Deovandski: "a quit game button on steam/linux
-	# version of the game … below the catches/at Sanbi text"): computers only.
-	# Android has its own way out, and a web page can't close itself.
-	if shows_quit(OS.has_feature("pc"), OS.has_feature("web")):
-		top.add_child(_spacer(2))
-		var quit := _button(tr("Quit game"), _quit)
-		quit.custom_minimum_size = Vector2(0, 20)
-		# Centred, the width of Debug: not a big button next to Play.
-		var quit_row := _row([Control.new(), quit, Control.new()])
-		quit_row.get_child(0).size_flags_stretch_ratio = 0.8
-		quit_row.get_child(2).size_flags_stretch_ratio = 0.8
-		top.add_child(quit_row)
 
 	# The bottom, over the sea: Support us and Share. Between the two, Sinoi
 	# sleeps. GitHub, Website and AI info moved into Support us, as a section
@@ -199,27 +188,35 @@ func _build() -> void:
 	var support_row := _row([support, share])
 	support.size_flags_stretch_ratio = 1.6
 	bottom.add_child(support_row)
-	# The series' copyright, the artist and Claude Code (issue #562; the words
-	# are data/credits.json's "attribution", the one source for credits).
-	var credit := UiParts.paragraph(tr(str(Credits.data().get("attribution", ""))), 6, Color("c9dbe4"))
-	credit.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	credit.add_theme_constant_override("outline_size", 2)
-	credit.add_theme_color_override("font_outline_color", Color("181425"))
-	bottom.add_child(credit)
+	# The footer (issues #562, #568): the series' copyright, the artist, Deo's
+	# joke about Claude Code, then Claude's reply, smaller. The words are
+	# data/credits.json's "attribution" (one line each) and "attribution_ps".
+	# Its own block at the bottom: under Support us and Share on a phone, under
+	# the boat on a landscape screen (_fit_column), where the left column has
+	# no room for it.
+	_footer = VBoxContainer.new()
+	_footer.add_theme_constant_override("separation", 0)
+	_footer.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	_footer.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_footer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for line in Credits.data().get("attribution", []):
+		_footer.add_child(_footer_line(tr(str(line)), 5, Color("c9dbe4")))
+	_footer.add_child(_footer_line(tr(str(Credits.data().get("attribution_ps", ""))), 4, Color("9fb4c4")))
+	_column.add_child(_footer)
+	_footer.resized.connect(_fit_column)
 	_fit_column()
 
 
-## Quit game shows on a computer build (Steam, Linux, Windows, macOS), not on
-## a phone or the web.
-static func shows_quit(pc: bool, web: bool) -> bool:
-	return pc and not web
-
-
-## Saves (as closing the window does) and quits.
-func _quit() -> void:
-	Sound.play("ui_tap")
-	get_tree().root.propagate_notification(NOTIFICATION_WM_CLOSE_REQUEST)
-	get_tree().quit()
+## One centred line of the footer, with a dark edge so it reads over the sea.
+func _footer_line(text: String, font_size: int, color: Color) -> Label:
+	var l := UiParts.paragraph(text, font_size, color)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.add_theme_constant_override("outline_size", 2)
+	l.add_theme_color_override("font_outline_color", Color("181425"))
+	# The theme's line gap is sized for 7-8 px text: a wrapped footer line
+	# kept it (issue #568).
+	l.add_theme_constant_override("line_spacing", -2)
+	return l
 
 
 ## Shown on a computer (no touchscreen) until a controller is connected.
@@ -247,6 +244,14 @@ func _fit_column() -> void:
 		if box != null:
 			box.anchor_right = 0.0 if wide else 1.0
 			box.offset_right = (half - 4.0) if wide else -8.0
+	if _footer != null and _bottom != null:
+		var half_x := floorf(size.x / 2.0)
+		_footer.anchor_left = 0.0
+		_footer.offset_left = (half_x + 4.0) if wide else 8.0
+		_footer.offset_right = -8.0
+		_footer.offset_bottom = -3.0
+		# On a phone Support us and Share sit on top of it.
+		_bottom.offset_bottom = -6.0 if wide else -(ceilf(_footer.size.y) + 6.0)
 	if _top != null:
 		# The title in the sky, its foot on the horizon; "from the series" and
 		# the logo just under it, over the sea (Deovandski's mock, #552). On a

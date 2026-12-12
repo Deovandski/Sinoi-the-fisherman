@@ -178,9 +178,11 @@ def collect() -> dict:
     tagline = data("credits.json").get("tagline")
     if tagline:
         add(po_escape(tagline), None, "#. data/credits.json: tagline (the text the main menu's Share sends)")
-    attribution = data("credits.json").get("attribution")
-    if attribution:
-        add(po_escape(attribution), None, "#. data/credits.json: attribution (the home screen's last line; the series title and the names stay in English)")
+    for line in data("credits.json").get("attribution", []):
+        add(po_escape(line), None, "#. data/credits.json: attribution (the home screen's footer, one line each; the series title and the names stay in English)")
+    ps = data("credits.json").get("attribution_ps")
+    if ps:
+        add(po_escape(ps), None, "#. data/credits.json: attribution_ps (Claude's reply under the footer's joke, smaller)")
     support = data("credits.json").get("support_text")
     if support:
         add(po_escape(support), None, "#. data/credits.json: support_text")

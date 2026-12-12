@@ -768,6 +768,10 @@ msgstr ""
 msgid "Art and sound"
 msgstr ""
 
+#. data/credits.json: attribution (the home screen's footer, one line each; the series title and the names stay in English)
+msgid "Artwork by Mitsukiven/Feiourm."
+msgstr ""
+
 #. data/calendar.json: month (a name: written by sound)
 msgid "Asa"
 msgstr ""
@@ -1454,6 +1458,7 @@ msgstr ""
 
 #: scripts/play_map.gd
 #: scripts/ui/fish_popup.gd
+#: scripts/ui/settings_panel.gd
 msgid "Close"
 msgstr ""
 
@@ -2087,6 +2092,10 @@ msgstr ""
 msgid "Demo"
 msgstr ""
 
+#. data/credits.json: attribution (the home screen's footer, one line each; the series title and the names stay in English)
+msgid "Deo cracked the whip on Claude Code to follow his architecture. If a bug appears, it's the AI's fault ;P"
+msgstr ""
+
 #: scripts/ui/status_lights.gd
 msgid "Deo Review"
 msgstr ""
@@ -2155,7 +2164,6 @@ msgstr ""
 #: scripts/backpack/pack_overlay.gd
 #: scripts/barter_screen.gd
 #: scripts/ui/controls_panel.gd
-#: scripts/ui/settings_panel.gd
 msgid "Done"
 msgstr ""
 
@@ -5218,6 +5226,10 @@ msgstr ""
 msgid "Own the Fost-lit pavilion."
 msgstr ""
 
+#. data/credits.json: attribution_ps (Claude's reply under the footer's joke, smaller)
+msgid "P.S. from Claude: Fair enough, as long as Deo owns every “also, one more thing…” that lands mid-fix."
+msgstr ""
+
 #: scripts/backpack/pack_overlay.gd
 msgid "Pack the fish first"
 msgstr ""
@@ -5528,7 +5540,7 @@ msgstr ""
 msgid "Quality bobber"
 msgstr ""
 
-#: scripts/main.gd
+#: scripts/ui/settings_panel.gd
 msgid "Quit game"
 msgstr ""
 
@@ -8604,8 +8616,8 @@ msgstr ""
 msgid "~9pm - ~10:30pm"
 msgstr ""
 
-#. data/credits.json: attribution (the home screen's last line; the series title and the names stay in English)
-msgid "“A Husband Out of This World” series © and ™ Deovandski Skibinski Junior. Artwork by Mitsukiven/Feiourm. Built with Claude Code, while Deovandski cracked the whip over his architectural biddings."
+#. data/credits.json: attribution (the home screen's footer, one line each; the series title and the names stay in English)
+msgid "“A Husband Out of This World” series © and ™ Deovandski Skibinski Junior."
 msgstr ""
 
 #: scripts/market_screen.gd

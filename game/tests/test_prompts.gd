@@ -289,10 +289,9 @@ func _menu_in_fight() -> void:
 	_check(not _pad.in_menu() and _pad._fighting(), "the box plays again")
 	_check(current_scene.scene_file_path.ends_with("fish_test.tscn"), "and B didn't leave the screen")
 	_pad.close_menu()
-	# Quit game on the home screen of a computer build, not a phone or the web.
-	var main_script: GDScript = load("res://scripts/main.gd")
-	_check(main_script.shows_quit(true, false), "Quit game on a computer")
-	_check(not main_script.shows_quit(false, false) and not main_script.shows_quit(true, true), "no Quit game on a phone or the web")
+	# Quit game in Settings (#569) on a computer build, not a phone or the web.
+	_check(SettingsPanel.shows_quit(true, false), "Quit game on a computer")
+	_check(not SettingsPanel.shows_quit(false, false) and not SettingsPanel.shows_quit(true, true), "no Quit game on a phone or the web")
 
 
 func _button_named(node: Node, text: String) -> Button:

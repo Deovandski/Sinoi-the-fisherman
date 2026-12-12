@@ -688,6 +688,10 @@ msgstr "팔’이’…없’어…"
 msgid "Art and sound"
 msgstr "그림과 소리"
 
+#. data/credits.json: attribution (the home screen's footer, one line each; the series title and the names stay in English)
+msgid "Artwork by Mitsukiven/Feiourm."
+msgstr "아트: Mitsukiven/Feiourm."
+
 #. data/calendar.json: month (a name: written by sound)
 msgid "Asa"
 msgstr "아사"
@@ -1764,6 +1768,10 @@ msgstr "델타마우스와 산비 만"
 
 msgid "Demo"
 msgstr "데모"
+
+#. data/credits.json: attribution (the home screen's footer, one line each; the series title and the names stay in English)
+msgid "Deo cracked the whip on Claude Code to follow his architecture. If a bug appears, it's the AI's fault ;P"
+msgstr "Deo가 채찍을 휘둘러 Claude Code가 자기 설계를 따르게 했습니다. 버그가 나오면 AI 탓 ;P"
 
 msgid "Deo Review"
 msgstr "Deo 검토"
@@ -4403,6 +4411,10 @@ msgstr "사파이어 낚싯대, 릴, 그물을 가지세요."
 #. data/achievements.json: a_good_tent.about
 msgid "Own the Fost-lit pavilion."
 msgstr "포스트 등불 대형 천막을 가지세요."
+
+#. data/credits.json: attribution_ps (Claude's reply under the footer's joke, smaller)
+msgid "P.S. from Claude: Fair enough, as long as Deo owns every “also, one more thing…” that lands mid-fix."
+msgstr "Claude의 추신: 좋아요, 고치는 중에 날아오는 “아, 하나만 더…”는 전부 Deo 책임이라면요."
 
 msgid "Pack the fish first"
 msgstr "먼저 물고기를 넣어요"
@@ -7274,9 +7286,9 @@ msgstr "~9am - ~10:30am"
 msgid "~9pm - ~10:30pm"
 msgstr "~9pm - ~10:30pm"
 
-#. data/credits.json: attribution (the home screen's last line; the series title and the names stay in English)
-msgid "“A Husband Out of This World” series © and ™ Deovandski Skibinski Junior. Artwork by Mitsukiven/Feiourm. Built with Claude Code, while Deovandski cracked the whip over his architectural biddings."
-msgstr "“A Husband Out of This World” 시리즈 © 및 ™ Deovandski Skibinski Junior. 아트: Mitsukiven/Feiourm. Claude Code로 만들었으며, Deovandski가 채찍을 휘두르며 자신의 설계 지시를 따르게 했습니다."
+#. data/credits.json: attribution (the home screen's footer, one line each; the series title and the names stay in English)
+msgid "“A Husband Out of This World” series © and ™ Deovandski Skibinski Junior."
+msgstr "“A Husband Out of This World” 시리즈 © 및 ™ Deovandski Skibinski Junior."
 
 #, c-format
 msgid "+♥ The merchants here like Sinoi more: %d of %d hearts."
