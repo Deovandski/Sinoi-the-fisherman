@@ -1045,6 +1045,9 @@ msgstr "पर कर्ज़ %s बढ़ गया।"
 msgid "Button style"
 msgstr "बटनों की शैली"
 
+msgid "Buttons"
+msgstr "बटन"
+
 #, c-format
 msgid "Buy Fake Skin: %s"
 msgstr "फ़ेक स्किन ख़रीदें: %s"
@@ -1728,6 +1731,10 @@ msgstr[1] "ख़तरे की भनक: रास्ते में %d म
 msgid "Danger sense: the road looks quiet."
 msgstr "ख़तरे की भनक: रास्ता शांत लगता है।"
 
+#. data/styles.json: lcd.about (a look sold at a style shop)
+msgid "Dark segments on a pale screen, like an old handheld game, leaning to each season's colour. Every mini-game starts in this look."
+msgstr "हल्की स्क्रीन पर गहरे खंड, किसी पुराने हाथ वाले खेल जैसे, हर मौसम के रंग की ओर झुके हुए। हर छोटा खेल इसी रूप से शुरू होता है।"
+
 msgid "Dark trenches out here: heavier fish bite more, and they run bigger."
 msgstr "यहाँ अँधेरी खाइयाँ हैं: भारी मछलियाँ ज़्यादा काटती हैं, और बड़ी होती हैं।"
 
@@ -1821,6 +1828,10 @@ msgstr "deovandski.com"
 #. data/fight_modes.json: depth_lane.name
 msgid "Depth Lane"
 msgstr "गहराई की लेन"
+
+#. data/styles.json: desert.about (a look sold at a style shop)
+msgid "Desert gold glowing on a dark screen, Gandew's gold."
+msgstr "अँधेरी स्क्रीन पर चमकता रेगिस्तानी सोना, गैंड्यू का सुनहरा।"
 
 msgid "Device language"
 msgstr "डिवाइस की भाषा"
@@ -2447,6 +2458,10 @@ msgstr "फ़्रीइश"
 msgid "Freeish Bay, Forkwaters and Lukewarm Lake"
 msgstr "फ़्रीइश बे, फ़ोर्कवॉटर्स और ल्यूकवॉर्म झील"
 
+#. data/styles.json: greenish.name (a look sold at a style shop)
+msgid "Freeish Greenish"
+msgstr "फ़्रीइश हरियाला"
+
 #. data/road_events.json: omens.tracks (a sign or a rumour on the road)
 msgid "Fresh tracks cross the road. Something big came this way."
 msgstr "ताज़ा पैरों के निशान सड़क पार करते हैं। कुछ बड़ा यहाँ से गुज़रा है।"
@@ -2513,6 +2528,10 @@ msgstr "खेल"
 #. data/places.json: Gandew.name
 msgid "Gandew"
 msgstr "गैंड्यू"
+
+#. data/styles.json: desert.name (a look sold at a style shop)
+msgid "Gandew Desert"
+msgstr "गैंड्यू रेगिस्तान"
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Gannday"
@@ -2673,6 +2692,10 @@ msgstr "बढ़िया हिलाया!"
 #. data/inns.json: names.Freeish.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Green Circle Hotel"
 msgstr "ग्रीन सर्कल होटल"
+
+#. data/styles.json: greenish.about (a look sold at a style shop)
+msgid "Green light on a black screen, Freeish's green."
+msgstr "काली स्क्रीन पर हरी रोशनी, फ़्रीइश का हरा।"
 
 #. data/achievements.json: hot_meals.about
 msgid "Grill 10 fish to a turn."
@@ -3853,6 +3876,9 @@ msgstr "मिडवॉटर और ईस्टरीच"
 msgid "Midwater and Otherside Strait"
 msgstr "मिडवॉटर और अदरसाइड जलडमरूमध्य"
 
+msgid "Mini-games"
+msgstr "छोटे खेल"
+
 msgid "Miss"
 msgstr "चूक"
 
@@ -4292,6 +4318,10 @@ msgstr "मोमजामे का बैकपैक"
 msgid "OK"
 msgstr "ठीक"
 
+#. data/styles.json: old_as_gabiro.name (a look sold at a style shop)
+msgid "Old as Gabiro"
+msgstr "गबीरो जितना पुराना"
+
 #. data/junk.json: junk_old_boot.name (junk or treasure from the World Lore)
 msgid "Old Boot"
 msgstr "पुराना बूट"
@@ -4676,6 +4706,10 @@ msgstr "कंट्रोलर से बेहतर खेलता है"
 msgid "PlayStation"
 msgstr "PlayStation"
 
+#. data/styles.json: lcd.name (a look sold at a style shop)
+msgid "Pocket LCD"
+msgstr "जेबी LCD"
+
 #, c-format
 msgid "Pre-production build %s"
 msgstr "प्री-प्रोडक्शन बिल्ड %s"
@@ -4841,6 +4875,10 @@ msgstr "तैयार सेव"
 #. data/inns.json: names.Forway.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Red Corner Hotel"
 msgstr "रेड कॉर्नर होटल"
+
+#. data/styles.json: red.about (a look sold at a style shop)
+msgid "Red light on black, Tolerideme's red."
+msgstr "काले पर लाल रोशनी, टॉलरिडीम का लाल।"
 
 #. data/fight_modes.json: reef_slide.name
 msgid "Reef Slide"
@@ -5212,6 +5250,10 @@ msgstr "सनबी खाड़ी"
 #. data/fish.json: hash_tainhamu.region
 msgid "Sanbi Bay and Midwater"
 msgstr "सनबी खाड़ी और मिडवॉटर"
+
+#. data/styles.json: bluish.name (a look sold at a style shop)
+msgid "Sanbi Bluish"
+msgstr "सनबी नीला"
 
 #. data/spots.json: sanbi_docks.name
 msgid "Sanbi docks"
@@ -6325,6 +6367,10 @@ msgstr "मछली आगे तैरती है और निशान छ
 msgid "The Floating Egua Hotel"
 msgstr "द फ़्लोटिंग एगुआ होटल"
 
+#. data/styles.json: old_as_gabiro.about (a look sold at a style shop)
+msgid "The full-colour look the box was first painted in, with each season's colours."
+msgstr "वह पूरे रंगों वाला रूप जिसमें डिब्बा पहली बार रंगा गया था, हर मौसम के रंगों के साथ।"
+
 msgid "The game closed unexpectedly"
 msgstr "गेम अचानक बंद हो गया"
 
@@ -6635,6 +6681,10 @@ msgstr "आज। %s"
 #. data/places.json: Tolerideme.name
 msgid "Tolerideme"
 msgstr "टॉलरिडीम"
+
+#. data/styles.json: red.name (a look sold at a style shop)
+msgid "Tolerideme Red"
+msgstr "टॉलरिडीम लाल"
 
 #. data/fish.json: trutawa.region
 #. data/fish.json: hash_trutawa.region
@@ -7097,6 +7147,10 @@ msgstr "सफ़ेद मूंगा बारीक पीसकर नर�
 #. data/crafting.json: white_ink.name (a recipe: something Sinoi makes out of junk)
 msgid "White Ink"
 msgstr "सफ़ेद स्याही"
+
+#. data/styles.json: bluish.about (a look sold at a style shop)
+msgid "White lines on blue paper, Sanbi's blue."
+msgstr "नीले काग़ज़ पर सफ़ेद रेखाएँ, सनबी का नीला।"
 
 msgid "White Roundie"
 msgstr "व्हाइट राउंडी"

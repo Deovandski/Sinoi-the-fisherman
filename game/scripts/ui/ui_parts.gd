@@ -71,6 +71,22 @@ static func season_button(start: String, changed: Callable) -> Button:
 	return b
 
 
+## A button that steps through the mini-games' looks (issue #576), for the
+## Debug test screens: its text is the look's name.
+static func look_button(start: String, changed: Callable) -> Button:
+	var b := FitButton.new("", 7)
+	var ids: Array = Styles.of_kind(Styles.MINIGAMES).map(func(s): return str(s.id))
+	var show := func(id: String) -> void:
+		b.set_meta("look", id)
+		b.text = TranslationServer.translate(str(Styles.find(id).get("name", id)))
+	show.call(start if ids.has(start) else Styles.LCD)
+	b.pressed.connect(func() -> void:
+		var next: String = ids[(ids.find(str(b.get_meta("look"))) + 1) % ids.size()]
+		show.call(next)
+		changed.call(next))
+	return b
+
+
 ## A screen's back button ("< Home", "< Map", "< Back"). It's in the
 ## "back_button" group, so Android's back and the browser's back press it
 ## (BackNav, issue #108).

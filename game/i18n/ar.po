@@ -1065,6 +1065,9 @@ msgstr "لكن الدين زاد %s."
 msgid "Button style"
 msgstr "شكل الأزرار"
 
+msgid "Buttons"
+msgstr "الأزرار"
+
 #, c-format
 msgid "Buy Fake Skin: %s"
 msgstr "اشترِ فيك سكين: %s"
@@ -1856,6 +1859,10 @@ msgstr[5] "حاسة الخطر: %d مواجهة في الطريق."
 msgid "Danger sense: the road looks quiet."
 msgstr "حاسة الخطر: يبدو الطريق هادئًا."
 
+#. data/styles.json: lcd.about (a look sold at a style shop)
+msgid "Dark segments on a pale screen, like an old handheld game, leaning to each season's colour. Every mini-game starts in this look."
+msgstr "مقاطع داكنة على شاشة فاتحة، كلعبة جيب قديمة، تميل إلى لون كل فصل. كل لعبة مصغّرة تبدأ بهذا المظهر."
+
 msgid "Dark trenches out here: heavier fish bite more, and they run bigger."
 msgstr "خنادق مظلمة هنا: الأسماك الأثقل تعضّ أكثر، وتكبر أكثر."
 
@@ -1949,6 +1956,10 @@ msgstr "deovandski.com"
 #. data/fight_modes.json: depth_lane.name
 msgid "Depth Lane"
 msgstr "مسار العمق"
+
+#. data/styles.json: desert.about (a look sold at a style shop)
+msgid "Desert gold glowing on a dark screen, Gandew's gold."
+msgstr "ذهب الصحراء يتوهّج على شاشة داكنة، ذهبيّ غانديو."
 
 msgid "Device language"
 msgstr "لغة الجهاز"
@@ -2583,6 +2594,10 @@ msgstr "فريئيش"
 msgid "Freeish Bay, Forkwaters and Lukewarm Lake"
 msgstr "فريئيش باي وفوركووترز وبحيرة لوكوورم"
 
+#. data/styles.json: greenish.name (a look sold at a style shop)
+msgid "Freeish Greenish"
+msgstr "أخضر فريئيش"
+
 #. data/road_events.json: omens.tracks (a sign or a rumour on the road)
 msgid "Fresh tracks cross the road. Something big came this way."
 msgstr "آثار حديثة تعبر الطريق. شيء كبير مرّ من هنا."
@@ -2653,6 +2668,10 @@ msgstr "الألعاب"
 #. data/places.json: Gandew.name
 msgid "Gandew"
 msgstr "غانديو"
+
+#. data/styles.json: desert.name (a look sold at a style shop)
+msgid "Gandew Desert"
+msgstr "صحراء غانديو"
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Gannday"
@@ -2813,6 +2832,10 @@ msgstr "هزّ رائع!"
 #. data/inns.json: names.Freeish.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Green Circle Hotel"
 msgstr "فندق غرين سيركل"
+
+#. data/styles.json: greenish.about (a look sold at a style shop)
+msgid "Green light on a black screen, Freeish's green."
+msgstr "ضوء أخضر على شاشة سوداء، أخضر فريئيش."
 
 #. data/achievements.json: hot_meals.about
 msgid "Grill 10 fish to a turn."
@@ -4029,6 +4052,9 @@ msgstr "ميدووتر وإيستريتش"
 msgid "Midwater and Otherside Strait"
 msgstr "ميدووتر ومضيق أذرسايد"
 
+msgid "Mini-games"
+msgstr "الألعاب المصغّرة"
+
 msgid "Miss"
 msgstr "أخطأت"
 
@@ -4472,6 +4498,10 @@ msgstr "حقيبة ظهر مشمّعة"
 msgid "OK"
 msgstr "مقبول"
 
+#. data/styles.json: old_as_gabiro.name (a look sold at a style shop)
+msgid "Old as Gabiro"
+msgstr "قديم قِدَم غابيرو"
+
 #. data/junk.json: junk_old_boot.name (junk or treasure from the World Lore)
 msgid "Old Boot"
 msgstr "حذاء قديم"
@@ -4864,6 +4894,10 @@ msgstr "اللعب أفضل بوحدة تحكم"
 msgid "PlayStation"
 msgstr "PlayStation"
 
+#. data/styles.json: lcd.name (a look sold at a style shop)
+msgid "Pocket LCD"
+msgstr "شاشة جيب"
+
 #, c-format
 msgid "Pre-production build %s"
 msgstr "نسخة ما قبل الإنتاج %s"
@@ -5029,6 +5063,10 @@ msgstr "حفظات جاهزة"
 #. data/inns.json: names.Forway.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Red Corner Hotel"
 msgstr "فندق ريد كورنر"
+
+#. data/styles.json: red.about (a look sold at a style shop)
+msgid "Red light on black, Tolerideme's red."
+msgstr "ضوء أحمر على الأسود، أحمر توليريديمي."
 
 #. data/fight_modes.json: reef_slide.name
 msgid "Reef Slide"
@@ -5400,6 +5438,10 @@ msgstr "خليج سانبي"
 #. data/fish.json: hash_tainhamu.region
 msgid "Sanbi Bay and Midwater"
 msgstr "خليج سانبي وميدووتر"
+
+#. data/styles.json: bluish.name (a look sold at a style shop)
+msgid "Sanbi Bluish"
+msgstr "أزرق سانبي"
 
 #. data/spots.json: sanbi_docks.name
 msgid "Sanbi docks"
@@ -6537,6 +6579,10 @@ msgstr "تسبح السمكة أمامك وتترك أثرًا. أبقِ إصب�
 msgid "The Floating Egua Hotel"
 msgstr "فندق فلوتينغ إيغوا"
 
+#. data/styles.json: old_as_gabiro.about (a look sold at a style shop)
+msgid "The full-colour look the box was first painted in, with each season's colours."
+msgstr "المظهر الملوّن الذي طُليت به العلبة أوّل مرة، بألوان كل فصل."
+
 msgid "The game closed unexpectedly"
 msgstr "أُغلقت اللعبة فجأة"
 
@@ -6851,6 +6897,10 @@ msgstr "اليوم. %s"
 #. data/places.json: Tolerideme.name
 msgid "Tolerideme"
 msgstr "توليريديمي"
+
+#. data/styles.json: red.name (a look sold at a style shop)
+msgid "Tolerideme Red"
+msgstr "أحمر توليريديمي"
 
 #. data/fish.json: trutawa.region
 #. data/fish.json: hash_trutawa.region
@@ -7317,6 +7367,10 @@ msgstr "مرجان أبيض مطحون ناعمًا ومعبّأ في قارور
 #. data/crafting.json: white_ink.name (a recipe: something Sinoi makes out of junk)
 msgid "White Ink"
 msgstr "حبر أبيض"
+
+#. data/styles.json: bluish.about (a look sold at a style shop)
+msgid "White lines on blue paper, Sanbi's blue."
+msgstr "خطوط بيضاء على ورق أزرق، أزرق سانبي."
 
 msgid "White Roundie"
 msgstr "وايت راوندي"

@@ -953,7 +953,18 @@ func _build_places() -> void:
 	# Tailors): looks bought with balls, where a kingdom sells them.
 	if Styles.has_shop(_selected):
 		row.add_child(_place_button("styles", tr("Tailor shop"), tr("Tailor"), func(): get_tree().change_scene_to_file("res://scenes/style_shop.tscn")))
-	if row.get_child_count() > 0:
+	if row.get_child_count() > 3:
+		# Four or more (a kingdom with its tailor, #576): two rows, so the tiles
+		# keep room for their words.
+		var tiles := row.get_children()
+		var second := HBoxContainer.new()
+		second.add_theme_constant_override("separation", 3)
+		for t in tiles.slice(ceili(tiles.size() / 2.0)):
+			row.remove_child(t)
+			second.add_child(t)
+		_box.add_child(row)
+		_box.add_child(second)
+	elif row.get_child_count() > 0:
 		_box.add_child(row)
 	# Sleep (issue #126): free at home in Sanbi, an inn anywhere else; and
 	# crafting (issue #351; Deovandski: "in a city", home included).

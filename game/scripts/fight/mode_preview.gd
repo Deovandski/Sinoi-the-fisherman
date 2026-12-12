@@ -55,6 +55,19 @@ func _ready() -> void:
 
 ## Starts previewing a copy of `source`, the mode the box is about to play
 ## (`box_side` is the real box's size, to scale the gap). Null stops it.
+## The box's look (issue #576): its shader (or none) and its id, so the
+## preview looks like the box it's showing.
+var _look := ""
+
+
+func set_look(material: Material, id: String) -> void:
+	_look = id
+	if _pad != null:
+		_pad.material = material
+	if _mode != null:
+		_mode.look = id
+
+
 func show_mode(source: FightMode, box_side: float) -> void:
 	_source = source
 	_box_side = maxf(box_side, 1.0)
@@ -75,6 +88,8 @@ func _restart() -> void:
 	var copy: FightMode = (_source.get_script() as GDScript).new()
 	copy.setup(_source.id, tuning, floorf(size.x), _source.difficulty)
 	copy.hero = _source.hero
+	copy.fish_art = _source.fish_art
+	copy.look = _look
 	_mode = copy
 	_cpu = CpuPlayer.new(_mode, 10.0, SEED)
 	var warm := float(FightCatalog.entry(_source.id).get("preview", {}).get("warm", WARM))

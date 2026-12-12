@@ -1199,6 +1199,10 @@ msgstr ""
 msgid "Button style"
 msgstr ""
 
+#: scripts/style_shop_screen.gd
+msgid "Buttons"
+msgstr ""
+
 #: scripts/shark_screen.gd
 #, c-format
 msgid "Buy Fake Skin: %s"
@@ -2005,6 +2009,10 @@ msgstr[1] ""
 msgid "Danger sense: the road looks quiet."
 msgstr ""
 
+#. data/styles.json: lcd.about (a look sold at a style shop)
+msgid "Dark segments on a pale screen, like an old handheld game, leaning to each season's colour. Every mini-game starts in this look."
+msgstr ""
+
 #: scripts/boat_chart.gd
 msgid "Dark trenches out here: heavier fish bite more, and they run bigger."
 msgstr ""
@@ -2116,6 +2124,10 @@ msgstr ""
 
 #. data/fight_modes.json: depth_lane.name
 msgid "Depth Lane"
+msgstr ""
+
+#. data/styles.json: desert.about (a look sold at a style shop)
+msgid "Desert gold glowing on a dark screen, Gandew's gold."
 msgstr ""
 
 #: scripts/ui/settings_panel.gd
@@ -2861,6 +2873,10 @@ msgstr ""
 msgid "Freeish Bay, Forkwaters and Lukewarm Lake"
 msgstr ""
 
+#. data/styles.json: greenish.name (a look sold at a style shop)
+msgid "Freeish Greenish"
+msgstr ""
+
 #. data/road_events.json: omens.tracks (a sign or a rumour on the road)
 msgid "Fresh tracks cross the road. Something big came this way."
 msgstr ""
@@ -2935,6 +2951,10 @@ msgstr ""
 
 #. data/places.json: Gandew.name
 msgid "Gandew"
+msgstr ""
+
+#. data/styles.json: desert.name (a look sold at a style shop)
+msgid "Gandew Desert"
 msgstr ""
 
 #. data/calendar.json: weekday (a name: written by sound)
@@ -3115,6 +3135,10 @@ msgstr ""
 
 #. data/inns.json: names.Freeish.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Green Circle Hotel"
+msgstr ""
+
+#. data/styles.json: greenish.about (a look sold at a style shop)
+msgid "Green light on a black screen, Freeish's green."
 msgstr ""
 
 #. data/achievements.json: hot_meals.about
@@ -4490,6 +4514,10 @@ msgstr ""
 msgid "Midwater and Otherside Strait"
 msgstr ""
 
+#: scripts/style_shop_screen.gd
+msgid "Mini-games"
+msgstr ""
+
 #: scripts/fight/modes/beat_notes.gd
 #: scripts/fight/modes/tap_tempo.gd
 msgid "Miss"
@@ -5036,6 +5064,10 @@ msgstr ""
 msgid "OK"
 msgstr ""
 
+#. data/styles.json: old_as_gabiro.name (a look sold at a style shop)
+msgid "Old as Gabiro"
+msgstr ""
+
 #. data/junk.json: junk_old_boot.name (junk or treasure from the World Lore)
 msgid "Old Boot"
 msgstr ""
@@ -5490,6 +5522,10 @@ msgstr ""
 msgid "PlayStation"
 msgstr ""
 
+#. data/styles.json: lcd.name (a look sold at a style shop)
+msgid "Pocket LCD"
+msgstr ""
+
 #: scripts/main.gd
 #, c-format
 msgid "Pre-production build %s"
@@ -5676,6 +5712,10 @@ msgstr ""
 
 #. data/inns.json: names.Forway.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Red Corner Hotel"
+msgstr ""
+
+#. data/styles.json: red.about (a look sold at a style shop)
+msgid "Red light on black, Tolerideme's red."
 msgstr ""
 
 #. data/fight_modes.json: reef_slide.name
@@ -6121,6 +6161,10 @@ msgstr ""
 #. data/fish.json: tainhamu.region
 #. data/fish.json: hash_tainhamu.region
 msgid "Sanbi Bay and Midwater"
+msgstr ""
+
+#. data/styles.json: bluish.name (a look sold at a style shop)
+msgid "Sanbi Bluish"
 msgstr ""
 
 #. data/spots.json: sanbi_docks.name
@@ -7427,6 +7471,10 @@ msgstr ""
 msgid "The Floating Egua Hotel"
 msgstr ""
 
+#. data/styles.json: old_as_gabiro.about (a look sold at a style shop)
+msgid "The full-colour look the box was first painted in, with each season's colours."
+msgstr ""
+
 #: scripts/ui/report_panel.gd
 msgid "The game closed unexpectedly"
 msgstr ""
@@ -7800,6 +7848,10 @@ msgstr ""
 
 #. data/places.json: Tolerideme.name
 msgid "Tolerideme"
+msgstr ""
+
+#. data/styles.json: red.name (a look sold at a style shop)
+msgid "Tolerideme Red"
 msgstr ""
 
 #. data/fish.json: trutawa.region
@@ -8341,6 +8393,10 @@ msgstr ""
 #. data/junk.json: junk_white_ink.name (junk or treasure from the World Lore)
 #. data/crafting.json: white_ink.name (a recipe: something Sinoi makes out of junk)
 msgid "White Ink"
+msgstr ""
+
+#. data/styles.json: bluish.about (a look sold at a style shop)
+msgid "White lines on blue paper, Sanbi's blue."
 msgstr ""
 
 #: scripts/roundie_screen.gd

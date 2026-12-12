@@ -1040,6 +1040,9 @@ msgstr "แต่หนี้เพิ่มขึ้น %s"
 msgid "Button style"
 msgstr "รูปแบบปุ่ม"
 
+msgid "Buttons"
+msgstr "ปุ่ม"
+
 #, c-format
 msgid "Buy Fake Skin: %s"
 msgstr "ซื้อเฟกสกิน: %s"
@@ -1696,6 +1699,10 @@ msgstr[0] "สัมผัสอันตราย: เจอ %d ครั้ง
 msgid "Danger sense: the road looks quiet."
 msgstr "สัมผัสอันตราย: ถนนดูสงบดี"
 
+#. data/styles.json: lcd.about (a look sold at a style shop)
+msgid "Dark segments on a pale screen, like an old handheld game, leaning to each season's colour. Every mini-game starts in this look."
+msgstr "ส่วนสีเข้มบนจอสีซีด เหมือนเกมพกพารุ่นเก่า อมสีของแต่ละฤดู มินิเกมทุกเกมเริ่มด้วยหน้าตานี้"
+
 msgid "Dark trenches out here: heavier fish bite more, and they run bigger."
 msgstr "แถวนี้มีร่องลึกมืด ๆ ปลาที่หนักกว่าจะกินเบ็ดบ่อยขึ้น และตัวใหญ่ขึ้น"
 
@@ -1789,6 +1796,10 @@ msgstr "deovandski.com"
 #. data/fight_modes.json: depth_lane.name
 msgid "Depth Lane"
 msgstr "เลนความลึก"
+
+#. data/styles.json: desert.about (a look sold at a style shop)
+msgid "Desert gold glowing on a dark screen, Gandew's gold."
+msgstr "ทองแห่งทะเลทรายเรืองแสงบนจอมืด สีทองของแกนดิว"
 
 msgid "Device language"
 msgstr "ภาษาของอุปกรณ์"
@@ -2413,6 +2424,10 @@ msgstr "ฟรีอิช"
 msgid "Freeish Bay, Forkwaters and Lukewarm Lake"
 msgstr "อ่าวฟรีอิช ฟอร์กวอเตอร์ส และทะเลสาบลุคแวร์ม"
 
+#. data/styles.json: greenish.name (a look sold at a style shop)
+msgid "Freeish Greenish"
+msgstr "เขียวฟรีอิช"
+
 #. data/road_events.json: omens.tracks (a sign or a rumour on the road)
 msgid "Fresh tracks cross the road. Something big came this way."
 msgstr "รอยเท้าใหม่ๆ ตัดผ่านถนน มีอะไรตัวใหญ่ผ่านมาทางนี้"
@@ -2478,6 +2493,10 @@ msgstr "เกม"
 #. data/places.json: Gandew.name
 msgid "Gandew"
 msgstr "แกนดิว"
+
+#. data/styles.json: desert.name (a look sold at a style shop)
+msgid "Gandew Desert"
+msgstr "ทะเลทรายแกนดิว"
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Gannday"
@@ -2638,6 +2657,10 @@ msgstr "เขย่าดีมาก!"
 #. data/inns.json: names.Freeish.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Green Circle Hotel"
 msgstr "โรงแรมกรีนเซอร์เคิล"
+
+#. data/styles.json: greenish.about (a look sold at a style shop)
+msgid "Green light on a black screen, Freeish's green."
+msgstr "แสงเขียวบนจอดำ สีเขียวของฟรีอิช"
 
 #. data/achievements.json: hot_meals.about
 msgid "Grill 10 fish to a turn."
@@ -3809,6 +3832,9 @@ msgstr "มิดวอเตอร์และอีสต์รีช"
 msgid "Midwater and Otherside Strait"
 msgstr "มิดวอเตอร์และช่องแคบอาเธอร์ไซด์"
 
+msgid "Mini-games"
+msgstr "มินิเกม"
+
 msgid "Miss"
 msgstr "พลาด"
 
@@ -4247,6 +4273,10 @@ msgstr "เป้ผ้าน้ำมัน"
 msgid "OK"
 msgstr "โอเค"
 
+#. data/styles.json: old_as_gabiro.name (a look sold at a style shop)
+msgid "Old as Gabiro"
+msgstr "เก่าเท่ากาบีโร"
+
 #. data/junk.json: junk_old_boot.name (junk or treasure from the World Lore)
 msgid "Old Boot"
 msgstr "รองเท้าบูตเก่า"
@@ -4629,6 +4659,10 @@ msgstr "เล่นด้วยจอยดีกว่า"
 msgid "PlayStation"
 msgstr "PlayStation"
 
+#. data/styles.json: lcd.name (a look sold at a style shop)
+msgid "Pocket LCD"
+msgstr "จอ LCD พกพา"
+
 #, c-format
 msgid "Pre-production build %s"
 msgstr "บิลด์ช่วงพรีโปรดักชัน %s"
@@ -4794,6 +4828,10 @@ msgstr "เซฟสำเร็จรูป"
 #. data/inns.json: names.Forway.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Red Corner Hotel"
 msgstr "โรงแรมเรดคอร์เนอร์"
+
+#. data/styles.json: red.about (a look sold at a style shop)
+msgid "Red light on black, Tolerideme's red."
+msgstr "แสงแดงบนพื้นดำ สีแดงของโทเลอริดีม"
 
 #. data/fight_modes.json: reef_slide.name
 msgid "Reef Slide"
@@ -5165,6 +5203,10 @@ msgstr "อ่าวซันบี"
 #. data/fish.json: hash_tainhamu.region
 msgid "Sanbi Bay and Midwater"
 msgstr "อ่าวซันบีและมิดวอเตอร์"
+
+#. data/styles.json: bluish.name (a look sold at a style shop)
+msgid "Sanbi Bluish"
+msgstr "ฟ้าซันบี"
 
 #. data/spots.json: sanbi_docks.name
 msgid "Sanbi docks"
@@ -6272,6 +6314,10 @@ msgstr "ปลาว่ายนำหน้าและทิ้งรอยน
 msgid "The Floating Egua Hotel"
 msgstr "โรงแรมโฟลตติงเอกัว"
 
+#. data/styles.json: old_as_gabiro.about (a look sold at a style shop)
+msgid "The full-colour look the box was first painted in, with each season's colours."
+msgstr "หน้าตาสีเต็มแบบที่กล่องถูกระบายครั้งแรก พร้อมสีของแต่ละฤดู"
+
 msgid "The game closed unexpectedly"
 msgstr "เกมปิดไปโดยไม่คาดคิด"
 
@@ -6581,6 +6627,10 @@ msgstr "วันนี้ %s"
 #. data/places.json: Tolerideme.name
 msgid "Tolerideme"
 msgstr "โทเลอริดีม"
+
+#. data/styles.json: red.name (a look sold at a style shop)
+msgid "Tolerideme Red"
+msgstr "แดงโทเลอริดีม"
 
 #. data/fish.json: trutawa.region
 #. data/fish.json: hash_trutawa.region
@@ -7042,6 +7092,10 @@ msgstr "ปะการังขาวบดละเอียด บรรจ�
 #. data/crafting.json: white_ink.name (a recipe: something Sinoi makes out of junk)
 msgid "White Ink"
 msgstr "หมึกขาว"
+
+#. data/styles.json: bluish.about (a look sold at a style shop)
+msgid "White lines on blue paper, Sanbi's blue."
+msgstr "เส้นขาวบนกระดาษสีฟ้า สีฟ้าของซันบี"
 
 msgid "White Roundie"
 msgstr "ไวต์ราวนดี"

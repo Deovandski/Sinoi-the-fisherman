@@ -27,6 +27,7 @@ The research behind the game is done by both of us: Deovandski brings the games 
 | **Project Diva** | Hit grades and a forgiving gauge: the forgiveness settings | [02](02-design-direction.md), [04](04-fight-box-modes.md) |
 | **Taiko no Tatsujin** | Tap Tempo's drum: a note lane, a centre and an edge | [04](04-fight-box-modes.md) |
 | **Phigros**, **Rhythm Heaven**, **WarioWare: Touched!** | Timing windows for taps, holds, drags and flicks; touch microgames with one-word orders | [04](04-fight-box-modes.md) |
+| **Sonic 3D Blast** on the Tiger Electronics LCD handheld (#576) | River Run's 2:1 isometric camera, the river on the diagonal; and the LCD look that every mini-game starts in: dark segments over a printed backdrop, faint ghosts of every segment (River Run draws them itself). Research by Deovandski and Claude | [11](11-more-modes.md) |
 | **Ridiculous Fishing** | Deep Drop (dodging on the way down) and Leaping Catch | [04](04-fight-box-modes.md), [11](11-more-modes.md) |
 | **Flappy Bird**, **Jetpack Joyride** | Leap Run and its hold-to-rise variant | [11](11-more-modes.md) |
 | **Subway Surfers** | River Run, the lane runner | [11](11-more-modes.md) |

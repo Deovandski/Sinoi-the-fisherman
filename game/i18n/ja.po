@@ -1040,6 +1040,9 @@ msgstr "でも借金が %s 増えた。"
 msgid "Button style"
 msgstr "ボタンの表示"
 
+msgid "Buttons"
+msgstr "ボタン"
+
 #, c-format
 msgid "Buy Fake Skin: %s"
 msgstr "フェイクスキンを買う：%s"
@@ -1696,6 +1699,10 @@ msgstr[0] "危険察知：道中に %d 回の遭遇。"
 msgid "Danger sense: the road looks quiet."
 msgstr "危険察知：道は静かそうだ。"
 
+#. data/styles.json: lcd.about (a look sold at a style shop)
+msgid "Dark segments on a pale screen, like an old handheld game, leaning to each season's colour. Every mini-game starts in this look."
+msgstr "淡い画面に暗いセグメント、昔の携帯ゲーム機のよう。季節ごとの色に少し染まる。どのミニゲームもこの見た目から始まる。"
+
 msgid "Dark trenches out here: heavier fish bite more, and they run bigger."
 msgstr "ここには暗い海溝がある。重い魚ほどよく食いつき、大きく育つ。"
 
@@ -1789,6 +1796,10 @@ msgstr "deovandski.com"
 #. data/fight_modes.json: depth_lane.name
 msgid "Depth Lane"
 msgstr "デプスレーン"
+
+#. data/styles.json: desert.about (a look sold at a style shop)
+msgid "Desert gold glowing on a dark screen, Gandew's gold."
+msgstr "暗い画面に光る砂漠の金、ガンデューの金色。"
 
 msgid "Device language"
 msgstr "端末の言語"
@@ -2413,6 +2424,10 @@ msgstr "フリーイッシュ"
 msgid "Freeish Bay, Forkwaters and Lukewarm Lake"
 msgstr "フリーイッシュ湾、フォークウォーターズとルークウォーム湖"
 
+#. data/styles.json: greenish.name (a look sold at a style shop)
+msgid "Freeish Greenish"
+msgstr "フリーイッシュの緑"
+
 #. data/road_events.json: omens.tracks (a sign or a rumour on the road)
 msgid "Fresh tracks cross the road. Something big came this way."
 msgstr "新しい足跡が道を横切っている。何か大きなものがここを通った。"
@@ -2478,6 +2493,10 @@ msgstr "ゲーム"
 #. data/places.json: Gandew.name
 msgid "Gandew"
 msgstr "ガンデュー"
+
+#. data/styles.json: desert.name (a look sold at a style shop)
+msgid "Gandew Desert"
+msgstr "ガンデューの砂漠"
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Gannday"
@@ -2638,6 +2657,10 @@ msgstr "いい振りだ！"
 #. data/inns.json: names.Freeish.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Green Circle Hotel"
 msgstr "グリーン・サークル・ホテル"
+
+#. data/styles.json: greenish.about (a look sold at a style shop)
+msgid "Green light on a black screen, Freeish's green."
+msgstr "黒い画面に緑の光、フリーイッシュの緑。"
 
 #. data/achievements.json: hot_meals.about
 msgid "Grill 10 fish to a turn."
@@ -3809,6 +3832,9 @@ msgstr "ミッドウォーターとイーストリーチ"
 msgid "Midwater and Otherside Strait"
 msgstr "ミッドウォーターとアザーサイド海峡"
 
+msgid "Mini-games"
+msgstr "ミニゲーム"
+
 msgid "Miss"
 msgstr "ミス"
 
@@ -4247,6 +4273,10 @@ msgstr "油布のリュック"
 msgid "OK"
 msgstr "OK"
 
+#. data/styles.json: old_as_gabiro.name (a look sold at a style shop)
+msgid "Old as Gabiro"
+msgstr "ガビロ並みに古い"
+
 #. data/junk.json: junk_old_boot.name (junk or treasure from the World Lore)
 msgid "Old Boot"
 msgstr "古いブーツ"
@@ -4629,6 +4659,10 @@ msgstr "コントローラーでもっと遊びやすく"
 msgid "PlayStation"
 msgstr "PlayStation"
 
+#. data/styles.json: lcd.name (a look sold at a style shop)
+msgid "Pocket LCD"
+msgstr "ポケット液晶"
+
 #, c-format
 msgid "Pre-production build %s"
 msgstr "プリプロダクション版 %s"
@@ -4794,6 +4828,10 @@ msgstr "用意済みのセーブ"
 #. data/inns.json: names.Forway.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Red Corner Hotel"
 msgstr "レッド・コーナー・ホテル"
+
+#. data/styles.json: red.about (a look sold at a style shop)
+msgid "Red light on black, Tolerideme's red."
+msgstr "黒に赤い光、トレリデメの赤。"
 
 #. data/fight_modes.json: reef_slide.name
 msgid "Reef Slide"
@@ -5165,6 +5203,10 @@ msgstr "サンビ湾"
 #. data/fish.json: hash_tainhamu.region
 msgid "Sanbi Bay and Midwater"
 msgstr "サンビ湾とミッドウォーター"
+
+#. data/styles.json: bluish.name (a look sold at a style shop)
+msgid "Sanbi Bluish"
+msgstr "サンビの青"
 
 #. data/spots.json: sanbi_docks.name
 msgid "Sanbi docks"
@@ -6272,6 +6314,10 @@ msgstr "魚が先を泳いで航跡を残す。指を航跡の中に保ち、魚
 msgid "The Floating Egua Hotel"
 msgstr "フローティング・エグア・ホテル"
 
+#. data/styles.json: old_as_gabiro.about (a look sold at a style shop)
+msgid "The full-colour look the box was first painted in, with each season's colours."
+msgstr "箱が最初に塗られたフルカラーの見た目。季節ごとの色つき。"
+
 msgid "The game closed unexpectedly"
 msgstr "ゲームが予期せず終了した"
 
@@ -6581,6 +6627,10 @@ msgstr "今日。%s"
 #. data/places.json: Tolerideme.name
 msgid "Tolerideme"
 msgstr "トレリデメ"
+
+#. data/styles.json: red.name (a look sold at a style shop)
+msgid "Tolerideme Red"
+msgstr "トレリデメの赤"
 
 #. data/fish.json: trutawa.region
 #. data/fish.json: hash_trutawa.region
@@ -7042,6 +7092,10 @@ msgstr "白いサンゴを細かくすりつぶし、空のナリジェルの小
 #. data/crafting.json: white_ink.name (a recipe: something Sinoi makes out of junk)
 msgid "White Ink"
 msgstr "白いインク"
+
+#. data/styles.json: bluish.about (a look sold at a style shop)
+msgid "White lines on blue paper, Sanbi's blue."
+msgstr "青い紙に白い線、サンビの青。"
 
 msgid "White Roundie"
 msgstr "ホワイトラウンディー"

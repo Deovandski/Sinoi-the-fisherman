@@ -67,6 +67,17 @@ Sinoi is only 32 pixels tall on a 400-pixel-tall screen, so every detail has to 
 | Boats | rowboat 44 x 16, skiff 72 x 52, Sanbi boat 104 x 60 (mocks) | Two layers each: `back` (behind Sinoi: mast, sail, cabin) and `front` (the hull, over his legs); a stand point for his feet; the bottom row is the waterline |
 | World map | 2400 x 1200 or larger, scrolling, as `map/world_map.webp` (the placeholder is the lore repo's World Map (No Names) at that size). The game shows it **smoothly, not as pixel art** (#574: sharp on a 4K screen), so paint it, don't pixel it | The whole world, dragged around on a 180-wide screen. **No names and no road circles drawn in**: the game writes the names, so they can be translated, and draws the circles itself, only while Sinoi travels (#456). Keep the roads. Place positions are stored as fractions of the map, so keep the geography where the series map has it. See [chapter 09](../white-paper/09-world-map.md) |
 
+### River Run, isometric (#576)
+
+River Run (and Dodge the Herd, the same game on land) is seen from a 2:1 isometric camera: the river runs from the box's top-right corner to the bottom-left. Today it's all drawn in code (`scripts/fight/modes/river_run.gd`), lit from the top left, in a 192 x 192 space scaled to the box:
+
+- **Floor diamonds** 28 x 14 px (half: 14 x 7). The far bank is raised 6 px with a cliff face; the near bank 2 px, with reeds at the water.
+- **Pieces:** a rock (a low block with a smaller one on top, foam round it), a log across the river, a tree on the far bank (a trunk and three round leaf blobs), and a branch growing out of a trunk on the far bank over the water.
+- **The fish** is its own 16 px icon, flipped to face down-left. **Sinoi** in Dodge the Herd needs **frames facing down-left** (today: his 12 px marker, flipped).
+- **The LCD look** needs no art: the same pieces as solid ink over a paler palette.
+
+Hand-drawn pieces would replace the code drawing piece by piece; say which you'd like to do first.
+
 ## Checking art in the game
 
 **Home › Debug › Assets** has season and day / night toggles at the top that change every preview below (night is the game's tint until night art exists), and shows every picture in `game/assets/placeholder/` (and `game/assets/final/` when it exists), one category per folder: Characters, Fish, Tackle, Boats, Effects, Backgrounds, Map. Tap a tile to preview it; tap the preview (or ‹ ›) to step through its animations (Aseprite tags), a background's layers, a boat's layers or a fish's sizes. A new folder becomes a new category by itself, so art dropped in with the names and formats below shows up with no code change. Sheets meant to be drawn over another with the same tags (`sinoi_rod` over `sinoi`) are previewed together.

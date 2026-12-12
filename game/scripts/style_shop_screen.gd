@@ -7,7 +7,8 @@ extends Control
 ## the two other button styles from #577's mocks, Sea glass and Rope & brass.
 ## Driftwood, the default, is always there to pick again.
 ##
-## Each style's button wears that style, so the player sees it before paying.
+## Each button style's button wears that style, and each mini-game look shows
+## a little fight box in it (LookSwatch), so the player sees it before paying.
 ## Buying one puts it in use at once; every screen's buttons follow.
 
 var _save: Dictionary
@@ -65,7 +66,11 @@ func _build() -> void:
 	_note.visible = false
 	_box.add_child(_note)
 	var first: Button = null
+	var kind := ""
 	for style in Styles.shown_at(_place):
+		if str(style.kind) != kind:
+			kind = str(style.kind)
+			_box.add_child(UiParts.line(tr("Buttons") if kind == Styles.BUTTONS else tr("Mini-games"), 9, Color("ffd166")))
 		var b := _style(style)
 		if first == null and b != null and not b.disabled:
 			first = b
@@ -95,9 +100,17 @@ func _style(style: Dictionary) -> Button:
 		b = Money.button(tr("Buy: %s"), [int(style.price)], _buy.bind(id))
 		b.disabled = int(_save.get("pearls", 0)) < int(style.price)
 	# The button wears the style it sells.
-	b.theme = UiTheme.build(str(style.get("art", "button")))
+	b.theme = UiTheme.build(str(style.get("art", Styles.button_art())))
 	b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	_box.add_child(b)
+	if str(style.kind) == Styles.MINIGAMES:
+		# A mini-game look: a little box in it, by the button (issue #576).
+		var row := UiParts.flow_row(6)
+		row.add_child(LookSwatch.new(id))
+		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(b)
+		_box.add_child(row)
+	else:
+		_box.add_child(b)
 	return b
 
 
