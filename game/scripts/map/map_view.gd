@@ -118,11 +118,10 @@ func _ready() -> void:
 var _paper: Control
 
 ## Every map paper the shader knows, in order ("" is the plain map).
-const PAPERS := ["", "parchment", "night", "blueprint", "pixel"]
+const PAPERS := ["", "parchment", "night", "blueprint", "pixel", "treasure", "ink", "watercolour", "lcd", "contour", "stained_glass"]
 
 
-## Draws the picture on a map paper (#632, #660): "" plain, "parchment",
-## "night", "blueprint" or "pixel". Debug › World map flips through them.
+## Draws the picture on a map paper (#632, #660): "" plain or one of PAPERS. Debug › World map flips through them.
 func set_paper(kind: String) -> void:
 	var mode := PAPERS.find(kind)
 	if mode <= 0:
@@ -131,7 +130,7 @@ func set_paper(kind: String) -> void:
 	var m := ShaderMaterial.new()
 	m.shader = load("res://shaders/map_paper.gdshader")
 	m.set_shader_parameter("paper", mode)
-	if kind == "parchment":
+	if kind in ["parchment", "treasure", "ink", "watercolour"]:
 		m.set_shader_parameter("paper_tex", Art.tex("res://assets/placeholder/ui/map_paper_texture.png"))
 	_paper.material = m
 	_paper.queue_redraw()

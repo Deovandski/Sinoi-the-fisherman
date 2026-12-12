@@ -1445,6 +1445,10 @@ msgstr "Kombo!"
 msgid "Communicable"
 msgstr "Erreichbar"
 
+#. data/styles.json: contour_map.name (a look sold at a style shop)
+msgid "Contour map"
+msgstr "Höhenlinienkarte"
+
 msgid "Contract fulfilled"
 msgstr "Vertrag erfüllt"
 
@@ -3525,6 +3529,10 @@ msgstr "In Gebrauch"
 msgid "In!"
 msgstr "Drin!"
 
+#. data/styles.json: ink_map.name (a look sold at a style shop)
+msgid "Ink sketch map"
+msgstr "Tuschezeichnungskarte"
+
 msgid "Inn"
 msgstr "Gasthaus"
 
@@ -4724,6 +4732,10 @@ msgstr "Old Fuhrair"
 #. data/achievements.json: old_hand.name
 msgid "Old Hand"
 msgstr "Alter Hase"
+
+#. data/styles.json: lcd_map.name (a look sold at a style shop)
+msgid "Old LCD map"
+msgstr "Alte LCD-Karte"
 
 #. data/achievements.json: old_salt.name
 msgid "Old Salt"
@@ -6451,6 +6463,10 @@ msgstr "Press die Ranke aus"
 msgid "Stable"
 msgstr "Stall"
 
+#. data/styles.json: stained_glass_map.name (a look sold at a style shop)
+msgid "Stained glass map"
+msgstr "Buntglaskarte"
+
 #. data/road_events.json: giant_sanbi: a choice (a button)
 msgid "Stare back"
 msgstr "Zurückstarren"
@@ -7179,9 +7195,17 @@ msgstr "Die White Roundies kommen aus Whiteland herauf, und %s feiert ein Fest z
 msgid "The whole cast bows to you. You did a much better job than Sinoi did in the #HusbandOutWorld series."
 msgstr "Die ganze Besetzung verbeugt sich vor dir. Du hast es viel besser gemacht als Sinoi in der Reihe #HusbandOutWorld."
 
+#. data/styles.json: contour_map.about (a look sold at a style shop)
+msgid "The world map as a surveyor's height rings."
+msgstr "Die Weltkarte als Höhenlinien eines Vermessers."
+
 #. data/styles.json: plain_map.about (a look sold at a style shop)
 msgid "The world map as it was drawn."
 msgstr "Die Weltkarte, wie sie gezeichnet wurde."
+
+#. data/styles.json: ink_map.about (a look sold at a style shop)
+msgid "The world map drawn in pen on cream paper, hatched where it's dark."
+msgstr "Die Weltkarte mit Feder auf cremefarbenem Papier, schraffiert, wo es dunkel ist."
 
 #. data/styles.json: blueprint_map.about (a look sold at a style shop)
 msgid "The world map drawn in white on blue."
@@ -7191,6 +7215,18 @@ msgstr "Die Weltkarte, weiß auf Blau gezeichnet."
 msgid "The world map in big, chunky pixels, like an old cartridge game."
 msgstr "Die Weltkarte in großen, klobigen Pixeln, wie ein altes Modulspiel."
 
+#. data/styles.json: stained_glass_map.about (a look sold at a style shop)
+msgid "The world map in bright glass and dark lead."
+msgstr "Die Weltkarte aus hellem Glas und dunklem Blei."
+
+#. data/styles.json: lcd_map.about (a look sold at a style shop)
+msgid "The world map in Pocket LCD's four greens."
+msgstr "Die Weltkarte in den vier Grüntönen des Taschen-LCD."
+
+#. data/styles.json: watercolour_map.about (a look sold at a style shop)
+msgid "The world map in soft washes of paint."
+msgstr "Die Weltkarte in weichen Farblasuren."
+
 #. data/styles.json: night_map.about (a look sold at a style shop)
 msgid "The world map in the blue of a night sky."
 msgstr "Die Weltkarte im Blau eines Nachthimmels."
@@ -7198,6 +7234,10 @@ msgstr "Die Weltkarte im Blau eines Nachthimmels."
 #. data/styles.json: parchment_map.about (a look sold at a style shop)
 msgid "The world map on old, warm parchment."
 msgstr "Die Weltkarte auf altem, warmem Pergament."
+
+#. data/styles.json: treasure_map.about (a look sold at a style shop)
+msgid "The world map on scorched parchment, burnt at its edges."
+msgstr "Die Weltkarte auf versengtem Pergament, an den Rändern verbrannt."
 
 #. data/fish.json: hash_fihi.description
 msgid "The worst thing in Lukewarm Lake, at night. Its shocks come faster, and it never tires."
@@ -7446,6 +7486,10 @@ msgstr "Reisende in der Gegenrichtung tauschen Neuigkeiten mit Sinoi aus."
 msgid "Travelling merchants"
 msgstr "Reisende Händler"
 
+#. data/styles.json: treasure_map.name (a look sold at a style shop)
+msgid "Treasure map"
+msgstr "Schatzkarte"
+
 #, c-format
 msgid "Treasure! %s"
 msgstr "Schatz! %s"
@@ -7677,6 +7721,10 @@ msgstr "Warm’…passt’"
 #, c-format
 msgid "Water: %s"
 msgstr "Wasser: %s"
+
+#. data/styles.json: watercolour_map.name (a look sold at a style shop)
+msgid "Watercolour map"
+msgstr "Aquarellkarte"
 
 #. data/places.json: Waterfall.name
 msgid "Waterfall"

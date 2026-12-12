@@ -1440,6 +1440,10 @@ msgstr "คอมโบ!"
 msgid "Communicable"
 msgstr "ติดต่อได้"
 
+#. data/styles.json: contour_map.name (a look sold at a style shop)
+msgid "Contour map"
+msgstr "แผนที่เส้นชั้นความสูง"
+
 msgid "Contract fulfilled"
 msgstr "ทำสัญญาครบแล้ว"
 
@@ -3483,6 +3487,10 @@ msgstr "กำลังใช้"
 msgid "In!"
 msgstr "เข้า!"
 
+#. data/styles.json: ink_map.name (a look sold at a style shop)
+msgid "Ink sketch map"
+msgstr "แผนที่ภาพสเก็ตช์ปากกา"
+
 msgid "Inn"
 msgstr "โรงเตี๊ยม"
 
@@ -4678,6 +4686,10 @@ msgstr "โอลด์ฟูแรร์"
 #. data/achievements.json: old_hand.name
 msgid "Old Hand"
 msgstr "มือเก๋า"
+
+#. data/styles.json: lcd_map.name (a look sold at a style shop)
+msgid "Old LCD map"
+msgstr "แผนที่ LCD รุ่นเก่า"
 
 #. data/achievements.json: old_salt.name
 msgid "Old Salt"
@@ -6397,6 +6409,10 @@ msgstr "บีบเถา"
 msgid "Stable"
 msgstr "คอกม้า"
 
+#. data/styles.json: stained_glass_map.name (a look sold at a style shop)
+msgid "Stained glass map"
+msgstr "แผนที่กระจกสี"
+
 #. data/road_events.json: giant_sanbi: a choice (a button)
 msgid "Stare back"
 msgstr "จ้องกลับ"
@@ -7124,9 +7140,17 @@ msgstr "ไวต์ราวนดีกำลังขึ้นมาจาก
 msgid "The whole cast bows to you. You did a much better job than Sinoi did in the #HusbandOutWorld series."
 msgstr "ตัวละครทั้งหมดโค้งให้คุณ คุณทำได้ดีกว่าซีนอยในซีรีส์ #HusbandOutWorld มาก"
 
+#. data/styles.json: contour_map.about (a look sold at a style shop)
+msgid "The world map as a surveyor's height rings."
+msgstr "แผนที่โลกเป็นเส้นชั้นความสูงแบบนักสำรวจ"
+
 #. data/styles.json: plain_map.about (a look sold at a style shop)
 msgid "The world map as it was drawn."
 msgstr "แผนที่โลกตามที่วาดไว้"
+
+#. data/styles.json: ink_map.about (a look sold at a style shop)
+msgid "The world map drawn in pen on cream paper, hatched where it's dark."
+msgstr "แผนที่โลกวาดด้วยปากกาบนกระดาษสีครีม แรเงาเส้นตรงที่มืด"
 
 #. data/styles.json: blueprint_map.about (a look sold at a style shop)
 msgid "The world map drawn in white on blue."
@@ -7136,6 +7160,18 @@ msgstr "แผนที่โลกวาดสีขาวบนพื้นน
 msgid "The world map in big, chunky pixels, like an old cartridge game."
 msgstr "แผนที่โลกเป็นพิกเซลก้อนใหญ่ เหมือนเกมตลับรุ่นเก่า"
 
+#. data/styles.json: stained_glass_map.about (a look sold at a style shop)
+msgid "The world map in bright glass and dark lead."
+msgstr "แผนที่โลกจากกระจกสีสดและเส้นตะกั่วสีเข้ม"
+
+#. data/styles.json: lcd_map.about (a look sold at a style shop)
+msgid "The world map in Pocket LCD's four greens."
+msgstr "แผนที่โลกด้วยสีเขียวสี่เฉดของจอ LCD พกพา"
+
+#. data/styles.json: watercolour_map.about (a look sold at a style shop)
+msgid "The world map in soft washes of paint."
+msgstr "แผนที่โลกด้วยสีน้ำเบาๆ"
+
 #. data/styles.json: night_map.about (a look sold at a style shop)
 msgid "The world map in the blue of a night sky."
 msgstr "แผนที่โลกในสีน้ำเงินของท้องฟ้ายามค่ำ"
@@ -7143,6 +7179,10 @@ msgstr "แผนที่โลกในสีน้ำเงินของท
 #. data/styles.json: parchment_map.about (a look sold at a style shop)
 msgid "The world map on old, warm parchment."
 msgstr "แผนที่โลกบนกระดาษหนังเก่าที่อบอุ่น"
+
+#. data/styles.json: treasure_map.about (a look sold at a style shop)
+msgid "The world map on scorched parchment, burnt at its edges."
+msgstr "แผนที่โลกบนกระดาษหนังไหม้ ขอบไหม้เกรียม"
 
 #. data/fish.json: hash_fihi.description
 msgid "The worst thing in Lukewarm Lake, at night. Its shocks come faster, and it never tires."
@@ -7391,6 +7431,10 @@ msgstr "นักเดินทางที่สวนทางมาแลก
 msgid "Travelling merchants"
 msgstr "พ่อค้าเร่"
 
+#. data/styles.json: treasure_map.name (a look sold at a style shop)
+msgid "Treasure map"
+msgstr "แผนที่สมบัติ"
+
 #, c-format
 msgid "Treasure! %s"
 msgstr "สมบัติ! %s"
@@ -7622,6 +7666,10 @@ msgstr "อุ่น’…ดี’"
 #, c-format
 msgid "Water: %s"
 msgstr "น้ำ: %s"
+
+#. data/styles.json: watercolour_map.name (a look sold at a style shop)
+msgid "Watercolour map"
+msgstr "แผนที่สีน้ำ"
 
 #. data/places.json: Waterfall.name
 msgid "Waterfall"
