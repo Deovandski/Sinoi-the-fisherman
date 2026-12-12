@@ -16,6 +16,7 @@ func _initialize() -> void:
 	await _test_drop_guess()
 	_test_bags()
 	await _test_tabs()
+	await _test_pad()
 	if _failures == 0:
 		print("All backpack tests passed.")
 	quit(1 if _failures > 0 else 0)
@@ -398,3 +399,105 @@ func _test_tabs() -> void:
 	_check(explained, "holding a tab explains it")
 	view.queue_free()
 	await process_frame
+
+
+func _key(action_key: int) -> InputEventKey:
+	var e := InputEventKey.new()
+	e.physical_keycode = action_key
+	e.keycode = action_key
+	e.pressed = true
+	return e
+
+
+## A controller or the keyboard packs the backpack with a cursor (issue #579):
+## the d-pad moves it, A picks up and drops, X turns, B puts a piece back, and
+## past the edge the focus leaves for the buttons around it.
+func _test_pad() -> void:
+	var pad := root.get_node_or_null("PadInput")
+	if pad == null:
+		pad = load("res://scripts/autoload/pad_input.gd").new()
+		pad.name = "PadInput"
+		root.add_child(pad)
+		await process_frame
+	pad.use("pad")
+	var view := BackpackView.new()
+	view.size = Vector2(180, 240)
+	root.add_child(view)
+	view.bag = Backpack.new(Vector2i(9, 9))
+	view.focus_mode = Control.FOCUS_ALL
+	var carp := view.bag.add_to_hand("karkoi")
+	view.grab_focus()
+	await process_frame
+	_check(view.cursor_cell() == Vector2i(0, 0), "the cursor starts on the top-left cell of an empty backpack")
+	_check(pad._focus_owner() == view and view.has_meta("pad_handles"), "the backpack takes a controller's focus and reads its buttons itself")
+	# Down to the hand, pick the fish up, carry it to (2, 3), drop it.
+	for i in 9:
+		view.pad_move(Vector2i.DOWN)
+	_check(view.over_hand(view.cursor_point()), "below the last row is the hand (got %s)" % str(view._cursor))
+	view.pad_accept()
+	_check(view._pad_carry and view._drag == carp, "A on the hand picks its fish up")
+	view.pad_move(Vector2i.UP)
+	for i in 6:
+		view.pad_move(Vector2i.UP)
+	view.pad_move(Vector2i.RIGHT)
+	view.pad_move(Vector2i.RIGHT)
+	_check(view.cursor_cell() == Vector2i(2, 2), "the d-pad carries it cell by cell (got %s)" % str(view.cursor_cell()))
+	view.pad_accept()
+	_check(not view._pad_carry and view.bag.in_grid(carp) and carp.cell == Vector2i(2, 2), "A drops it where the cursor holds it (got %s)" % str(carp.cell))
+	_check(view.selected == carp, "the piece under the cursor is the selected one")
+	# Turn it where it lies, then pick it up, turn it, and B puts it back as it was.
+	var rot := int(carp.rot)
+	view._pad_event(_key(KEY_R))
+	_check(int(carp.rot) != rot, "R (X) turns the piece under the cursor")
+	rot = int(carp.rot)
+	var cell: Vector2i = carp.cell
+	view.pad_accept()
+	view.pad_move(Vector2i.RIGHT)
+	var b := InputEventJoypadButton.new()
+	b.button_index = JOY_BUTTON_X
+	b.pressed = true
+	view._pad_event(b)
+	_check(int(view._drag.rot) != rot, "X turns a carried piece")
+	var esc := InputEventJoypadButton.new()
+	esc.button_index = JOY_BUTTON_B
+	esc.pressed = true
+	pad._input(esc)
+	_check(not view._pad_carry and carp.cell == cell and int(carp.rot) == rot, "B puts a carried piece back where it was, as it was")
+	_check(pad._focus_owner() == view, "and doesn't go Back")
+	# A spot where it doesn't fit: it's refused and still carried.
+	var tuna := view.bag.add_to_hand("magatum")
+	view.bag.place(tuna, Vector2i(5, 5))
+	var said := [""]
+	view.refused.connect(func(r: String) -> void: said[0] = r)
+	view._cursor = Vector2i(2, 2)
+	view.pad_accept()
+	var tuna_cells: Array = view.bag.cells_of(tuna).map(func(o): return tuna.cell + o)
+	view._cursor = tuna_cells[0]
+	view._move(view.cursor_point())
+	view.pad_accept()
+	_check(view._pad_carry or view.bag.in_grid(carp) and carp.cell != Vector2i(5, 5), "dropped on another fish it snaps beside it or stays carried")
+	if view._pad_carry:
+		_check(said[0] != "", "a spot with no room is refused")
+		view.pad_cancel()
+	# Off the edge with nothing carried, the step is left for the focus.
+	view._cursor = Vector2i(0, 0)
+	_check(not view.pad_move(Vector2i.LEFT) and not view.pad_move(Vector2i.UP), "past the edge the d-pad moves the focus on")
+	_check(view.prompts().any(func(e): return e[0] == "ui_accept"), "the legend says what A does")
+	view.queue_free()
+	# The market: A is a tap, the piece goes across.
+	var stall := BackpackView.new()
+	stall.size = Vector2(180, 120)
+	stall.trades = true
+	root.add_child(stall)
+	stall.bag = Backpack.new(Vector2i(6, 3))
+	var fish := stall.bag.add_to_hand("karkoi")
+	stall.bag.place(fish, Vector2i(0, 0))
+	var across := [{}]
+	stall.tapped.connect(func(p: Dictionary) -> void: across[0] = p)
+	stall.focus_mode = Control.FOCUS_ALL
+	stall.grab_focus()
+	await process_frame
+	stall.pad_accept()
+	_check(across[0] == fish and not stall._pad_carry, "in the market, A sends the piece across")
+	stall.queue_free()
+	pad.use("touch")

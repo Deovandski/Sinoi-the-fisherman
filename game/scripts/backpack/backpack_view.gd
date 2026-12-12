@@ -121,6 +121,7 @@ var _press_at := Vector2.ZERO
 var _pressing: Dictionary = {}    # piece under the press, before it becomes a drag
 var _drag: Dictionary = {}        # the piece being dragged
 var _drag_from := Vector2i(-1, -1)
+var _drag_rot := 0                 # its turn before the drag, for putting it back
 var _grab := Vector2.ZERO          # finger - the piece's drawn top-left, at the press
 var _finger := Vector2.ZERO
 var _hover := Vector2i(-1, -1)    # the last spot the dragged piece showed green
@@ -130,10 +131,20 @@ var _tab_press := -1               # the tab a press went down on
 var _tab_done := false             # its hold already explained it
 var _tab_hover := -1               # the tab a dragged piece hovers over
 var _tab_hover_ms := 0
+# A controller or the keyboard (issue #579): a cell cursor drives the same
+# press, drag and drop as a finger. Rows -1 (the tab bar) and rows_per_page()
+# (the hand) are reachable too.
+var _cursor := Vector2i(0, 0)
+var _pad_carry := false            # a piece is being carried by the cursor
 
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
+	# A controller can focus it, and it handles A, B, X and the d-pad itself.
+	set_meta("pad_focus", true)     # PadInput.PAD_FOCUS: focusable only for a controller
+	set_meta("pad_handles", true)   # PadInput.HANDLES
+	focus_entered.connect(_pad_enter)
+	focus_exited.connect(_pad_leave)
 
 
 # --- Layout --------------------------------------------------------------------------
@@ -275,6 +286,9 @@ func throw_back() -> void:
 func _gui_input(event: InputEvent) -> void:
 	if bag == null:
 		return
+	if has_focus() and _pad_event(event):
+		accept_event()
+		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed:
 			_press(event.position)
@@ -316,15 +330,10 @@ func _press(at: Vector2) -> void:
 func _move(at: Vector2) -> void:
 	_finger = at
 	if _drag.is_empty() and not _pressing.is_empty() and at.distance_to(_press_at) > TAP_SLOP:
-		_drag = _pressing
-		_drag_from = _drag.cell
-		bag.lift(_drag)
-		selected = {}
-		_hover = Vector2i(-1, -1)
-		z_index = 1   # draw the floating piece over the other view
+		_begin_drag()
 	if not _drag.is_empty():
 		if trades:
-			dragging.emit(_drag, get_global_transform() * (at + LIFT - _grab))
+			dragging.emit(_drag, get_global_transform() * (at + _lift() - _grab))
 		# Over a tab: hold a moment and it opens (issue #307).
 		var over := _tab_under_piece(at)
 		if over != _tab_hover:
@@ -335,6 +344,23 @@ func _move(at: Vector2) -> void:
 			_hover = spot
 			_hover_ms = Time.get_ticks_msec()
 	queue_redraw()
+
+
+## The pressed piece starts moving: lifted out of the grid, floating.
+func _begin_drag() -> void:
+	_drag = _pressing
+	_drag_from = _drag.cell
+	_drag_rot = int(_drag.rot)
+	bag.lift(_drag)
+	selected = {}
+	_hover = Vector2i(-1, -1)
+	z_index = 1   # draw the floating piece over the other view
+
+
+## How far above the finger a dragged piece floats: none for a controller's
+## cursor, which sits on the piece itself (issue #579).
+func _lift() -> Vector2:
+	return Vector2.ZERO if _pad_carry else LIFT
 
 
 func _release(at: Vector2) -> void:
@@ -374,7 +400,7 @@ func _release(at: Vector2) -> void:
 			if _drag_from.x < 0 or not bag.place(piece, _drag_from):
 				bag.place(piece, bag.first_fit(piece))
 			changed.emit()
-			dropped_away.emit(piece, get_global_transform() * (at + LIFT - _grab))
+			dropped_away.emit(piece, get_global_transform() * (at + _lift() - _grab))
 			_pressing = {}
 			queue_redraw()
 			return
@@ -429,7 +455,7 @@ func explain_tab(i: int) -> ExplainDialog:
 ## True if the dragged piece's middle is over this grid (or just around it).
 func _over_grid(piece: Dictionary, at: Vector2) -> bool:
 	var b := Vector2(Backpack.box(bag.cells_of(piece)) * cell_px())
-	return grid_rect().grow(cell_px() * 0.5).has_point(at + LIFT - _grab + b / 2.0)
+	return grid_rect().grow(cell_px() * 0.5).has_point(at + _lift() - _grab + b / 2.0)
 
 
 # --- Pieces from another view ------------------------------------------------------------
@@ -471,7 +497,7 @@ func show_ghost(item: String, rot: int, top_left: Vector2) -> void:
 ## The grid cell the dragged piece's box would start at if dropped with the
 ## finger at `at` (the piece floats LIFT above the finger).
 func drop_cell(at: Vector2) -> Vector2i:
-	var origin := at + LIFT - _grab
+	var origin := at + _lift() - _grab
 	var g := grid_rect()
 	var c := float(cell_px())
 	return Vector2i(roundi((origin.x - g.position.x) / c), roundi((origin.y - g.position.y) / c) + _top_row())
@@ -483,7 +509,7 @@ func over_hand(at: Vector2) -> bool:
 	if _drag.is_empty():
 		return hand_rect().has_point(at)
 	var b := Vector2(Backpack.box(bag.cells_of(_drag)) * cell_px())
-	return hand_rect().has_point(at + LIFT - _grab + b / 2.0)
+	return hand_rect().has_point(at + _lift() - _grab + b / 2.0)
 
 
 ## Where the dragged piece lands if let go with the finger at `at`: the cell
@@ -501,7 +527,7 @@ func landing(at: Vector2) -> Vector2i:
 		return exact
 	var c := float(cell_px())
 	var box := Backpack.box(bag.cells_of(_drag))
-	var o := (at + LIFT - _grab - grid_rect().position) / c   # the piece's top-left, in cells of this tab
+	var o := (at + _lift() - _grab - grid_rect().position) / c   # the piece's top-left, in cells of this tab
 	var centre := o + Vector2(box) / 2.0
 	if centre.x < -1.0 or centre.y < -1.0 or centre.x > bag.size.x + 1.0 or centre.y > rows + 1.0:
 		return Vector2i(-1, -1)
@@ -520,6 +546,211 @@ func landing(at: Vector2) -> Vector2i:
 
 
 # --- Drawing -------------------------------------------------------------------------
+
+# --- A controller or the keyboard (issue #579) ----------------------------------------------
+
+## Whether a controller or the keyboard is driving the game now.
+func _pad_on() -> bool:
+	var pad := get_node_or_null("/root/PadInput")
+	return pad != null and pad.uses_buttons()
+
+
+## The buttons this view answers while it has the focus. Returns true when
+## `event` was one of them.
+func _pad_event(event: InputEvent) -> bool:
+	if not _pad_on():
+		return false
+	for dir in [["ui_left", Vector2i.LEFT], ["ui_right", Vector2i.RIGHT], ["ui_up", Vector2i.UP], ["ui_down", Vector2i.DOWN]]:
+		if event.is_action_pressed(dir[0], true):
+			return pad_move(dir[1])
+	if event.is_action_pressed("ui_accept") and not event.is_echo():
+		pad_accept()
+		return true
+	if event.is_action_pressed("ui_explain") and not event.is_echo():
+		var piece := _cursor_piece()
+		if explains and not piece.is_empty():
+			held.emit(piece)
+		elif _cursor.y < 0:
+			explain_tab(_cursor.x)
+		return true
+	var turn_key: bool = event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_R
+	var turn_button: bool = event is InputEventJoypadButton and event.pressed and event.button_index == JOY_BUTTON_X
+	if turn_key or turn_button:
+		pad_turn()
+		return true
+	if event is InputEventJoypadButton and event.pressed and shows_tabs() \
+			and event.button_index in [JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER]:
+		var step := -1 if event.button_index == JOY_BUTTON_LEFT_SHOULDER else 1
+		page = clampi(page + step, 0, bag.pages() - 1)
+		if _pad_carry:
+			_move(cursor_point())
+		elif _cursor.y >= 0:
+			selected = _cursor_piece()
+		elif _cursor.y < 0:
+			_cursor.x = page
+		queue_redraw()
+		return true
+	return false
+
+
+## Where the cursor is, in this view's pixels (the middle of its cell, tab or
+## the hand).
+func cursor_point() -> Vector2:
+	var g := grid_rect()
+	var c := float(cell_px())
+	if _cursor.y < 0:
+		return tab_rect(_cursor.x).get_center()
+	if _cursor.y >= bag.rows_per_page():
+		return hand_rect().get_center()
+	return g.position + (Vector2(_cursor) + Vector2(0.5, 0.5)) * c
+
+
+## The cursor's cell in the whole backpack (rows of the open tab), or (-1, -1)
+## off the grid.
+func cursor_cell() -> Vector2i:
+	if _cursor.y < 0 or _cursor.y >= bag.rows_per_page():
+		return Vector2i(-1, -1)
+	return _cursor + Vector2i(0, _top_row())
+
+
+func _cursor_piece() -> Dictionary:
+	if _cursor.y < 0:
+		return {}
+	if _cursor.y >= bag.rows_per_page():
+		var waiting := bag.hand()
+		return waiting[0] if not waiting.is_empty() else {}   # the hand shows its first
+	return piece_under(cursor_point())
+
+
+## Moves the cursor a step. Off the grid's edge it gives the focus back to
+## the screen (unless a piece is being carried: then it stays at the edge).
+## Returns true if this view used the step.
+func pad_move(step: Vector2i) -> bool:
+	var to := _cursor + step
+	var rows := bag.rows_per_page()
+	var top := -1 if shows_tabs() and not _pad_carry else 0   # carrying: L1/R1 change tab
+	var bottom := rows if show_hand and (_pad_carry or not bag.hand().is_empty()) else rows - 1
+	var width := bag.pages() if to.y < 0 else bag.size.x
+	if to.y == rows and bottom == rows:
+		to.x = 0   # the hand is one spot
+	elif _cursor.y == rows and to.y == rows - 1:
+		to.x = clampi(_cursor.x, 0, bag.size.x - 1)
+	elif to.y < 0 and _cursor.y >= 0:
+		to.x = clampi(page, 0, bag.pages() - 1)   # up onto the open tab
+	elif to.y == 0 and _cursor.y < 0:
+		to.x = 0
+	var outside := to.y < top or to.y > bottom or to.x < 0 or to.x >= (1 if to.y == rows else width)
+	if outside:
+		return _pad_carry   # carrying: stay; otherwise let the focus leave
+	_cursor = to
+	if _pad_carry:
+		_move(cursor_point())
+	else:
+		selected = _cursor_piece()
+	queue_redraw()
+	return true
+
+
+## A: picks up the piece under the cursor, or drops the carried one; on a tab,
+## opens it (or paints the open one). In the market (trades) it's a tap: the
+## piece goes across.
+func pad_accept() -> void:
+	var at := cursor_point()
+	if _pad_carry:
+		if landing(at).x < 0 and not over_hand(at):
+			refused.emit(tr("It doesn't fit there"))   # keep carrying it
+			return
+		_release(at)
+		_pad_carry = false
+		selected = _cursor_piece()
+		queue_redraw()
+		return
+	_press(at)
+	if _tab_press < 0 and _pressing.is_empty():
+		_pressing = _cursor_piece()   # the hand: its first piece, wherever the cursor is on it
+	if _tab_press >= 0 or trades or _pressing.is_empty():
+		_release(at)   # a tap
+		return
+	_pad_carry = true
+	_begin_drag()
+	if _drag_from.x < 0:
+		# From the hand: the cursor holds its first cell.
+		_grab = Vector2.ONE * cell_px() / 2.0
+	_move(at)
+
+
+## X (or R): turns the carried piece, or the one under the cursor.
+func pad_turn() -> void:
+	if _pad_carry:
+		_drag.rot = posmod(int(_drag.rot) + 1, 4)
+		_hover = Vector2i(-1, -1)
+		_move(cursor_point())
+		queue_redraw()
+		return
+	var piece := _cursor_piece()
+	if piece.is_empty():
+		return
+	selected = piece
+	turn()
+
+
+## B: puts a carried piece back where it was, as it was. Returns false when
+## nothing was carried (B is Back then). PadInput asks before BackNav.
+func pad_cancel() -> bool:
+	if not _pad_carry:
+		return false
+	var piece := _drag
+	_drag = {}
+	_pad_carry = false
+	_pressing = {}
+	_tab_hover = -1
+	z_index = 0
+	piece.rot = _drag_rot
+	if _drag_from.x < 0 or not bag.place(piece, _drag_from):
+		bag.lift(piece)   # it was in the hand
+	queue_redraw()
+	return true
+
+
+func _pad_enter() -> void:
+	if not _pad_on():
+		return
+	# Start on the first piece, else the top-left cell.
+	var first := bag.placed()
+	_cursor = Vector2i.ZERO
+	for piece in first:
+		if bag.page_of(piece.cell) == page:
+			# One of its own cells (a box's corner can be empty).
+			_cursor = piece.cell + bag.cells_of(piece)[0] - Vector2i(0, _top_row())
+			break
+	selected = _cursor_piece()
+	queue_redraw()
+
+
+func _pad_leave() -> void:
+	pad_cancel()
+	queue_redraw()
+
+
+## The legend while the backpack has the focus (Prompts asks the focused
+## control first).
+func prompts() -> Array:
+	var out: Array = [["move", tr("Move")]]
+	if _pad_carry:
+		out.append(["ui_accept", tr("Drop")])
+		out.append([["button", JOY_BUTTON_X], tr("Turn")])
+		out.append(["ui_cancel", tr("Put back")])
+	else:
+		out.append(["ui_accept", tr("Move across") if trades else tr("Pick up")])
+		if not trades:
+			out.append([["button", JOY_BUTTON_X], tr("Turn")])
+		out.append(["ui_cancel", tr("Back")])
+	if explains and not _pad_carry:
+		out.append(["ui_explain", tr("What's this?")])
+	if shows_tabs():
+		out.append(["tabs", tr("Tabs")])
+	return out
+
 
 func _process(_delta: float) -> void:
 	if _tab_press >= 0 and not _tab_done and Time.get_ticks_msec() - _press_ms >= int(Explain.HOLD * 1000.0):
@@ -574,7 +805,8 @@ func _draw() -> void:
 			if spot.x >= 0:
 				for off in bag.cells_of(_drag):
 					draw_rect(Rect2(g.position + Vector2(spot - top + off) * c, Vector2(c, c)), GOOD)
-			_draw_piece(_drag, (_finger + LIFT - _grab).round(), true)
+			_draw_piece(_drag, (_finger + _lift() - _grab).round(), true)
+		_draw_cursor()
 		return
 	# The hand.
 	var h := hand_rect()
@@ -598,12 +830,29 @@ func _draw() -> void:
 			var at: Vector2i = cell + off
 			if at.x >= 0 and at.y >= 0 and at.x < bag.size.x and at.y < bag.rows_per_page():
 				draw_rect(Rect2(g.position + Vector2(at) * c, Vector2(c, c)), GOOD if ok else BAD)
-		_draw_piece(_drag, (_finger + LIFT - _grab).round(), true)
+		_draw_piece(_drag, (_finger + _lift() - _grab).round(), true)
+	_draw_cursor()
+
+
+## The controller's cursor: a gold frame on its cell, tab or the hand.
+func _draw_cursor() -> void:
+	if not has_focus() or not _pad_on() or bag == null:
+		return
+	var r: Rect2
+	if _cursor.y < 0:
+		r = tab_rect(_cursor.x)
+	elif _cursor.y >= bag.rows_per_page():
+		r = hand_rect()
+	else:
+		var c := float(cell_px())
+		r = Rect2(grid_rect().position + Vector2(_cursor) * c, Vector2(c, c))
+	draw_rect(r.grow(1.0), PICKED, false, 1.0)
 
 
 ## The tab bar: a tab each in its colour, the open one raised and ringed in
 ## gold, its number, and a dot when it holds a fish; a tab a dragged piece
 ## hovers over glows.
+
 func _draw_tabs() -> void:
 	for i in bag.pages():
 		var r := tab_rect(i)

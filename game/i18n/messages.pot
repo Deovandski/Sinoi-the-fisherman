@@ -867,6 +867,7 @@ msgid "< Back"
 msgstr ""
 
 #: scripts/autoload/prompts.gd
+#: scripts/backpack/backpack_view.gd
 #: scripts/play_map.gd
 #: scripts/ui/controls_panel.gd
 msgid "Back"
@@ -2223,6 +2224,10 @@ msgstr ""
 
 #. data/roundies.json: cocona_shell.about
 msgid "Drinks in the cities come in these; when you're done, you let it float away downstream."
+msgstr ""
+
+#: scripts/backpack/backpack_view.gd
+msgid "Drop"
 msgstr ""
 
 #: scripts/fight/modes/scale_colours.gd
@@ -4562,12 +4567,17 @@ msgid "Mostly young"
 msgstr ""
 
 #: scripts/autoload/prompts.gd
+#: scripts/backpack/backpack_view.gd
 #: scripts/play_map.gd
 msgid "Move"
 msgstr ""
 
 #: scripts/ui/explainers.gd
 msgid "Move a rod down into your backpack to buy it. It replaces yours. Heavier rods land bigger fish; better balls make fights easier."
+msgstr ""
+
+#: scripts/backpack/backpack_view.gd
+msgid "Move across"
 msgstr ""
 
 #: scripts/ui/explainers.gd
@@ -5383,6 +5393,10 @@ msgstr ""
 msgid "Performance"
 msgstr ""
 
+#: scripts/backpack/backpack_view.gd
+msgid "Pick up"
+msgstr ""
+
 #: scripts/road_test.gd
 #, c-format
 msgid "Picked: %s"
@@ -5530,6 +5544,10 @@ msgstr ""
 
 #. data/achievements.json: sharp_senses.about
 msgid "Put 5 points into Fish sense."
+msgstr ""
+
+#: scripts/backpack/backpack_view.gd
+msgid "Put back"
 msgstr ""
 
 #: scripts/ui/explainers.gd
@@ -7082,6 +7100,10 @@ msgstr ""
 msgid "Tab %d"
 msgstr ""
 
+#: scripts/backpack/backpack_view.gd
+msgid "Tabs"
+msgstr ""
+
 #: scripts/market_screen.gd
 #: scripts/ui/explainers.gd
 msgid "Tackle"
@@ -7924,6 +7946,7 @@ msgstr ""
 msgid "Trutawa"
 msgstr ""
 
+#: scripts/backpack/backpack_view.gd
 #: scripts/backpack/pack_overlay.gd
 #: scripts/backpack_test.gd
 msgid "Turn"
@@ -8213,6 +8236,7 @@ msgid "What you store grows %s a day, and bandits can't take it. Taking it out t
 msgstr ""
 
 #: scripts/autoload/prompts.gd
+#: scripts/backpack/backpack_view.gd
 #: scripts/ui/controls_panel.gd
 msgid "What's this?"
 msgstr ""

@@ -110,7 +110,7 @@ func update() -> void:
 		_hide()
 		return
 	var source := _source()
-	var list: Array = (source.prompts() if source != null and source.has_method("prompts") else _defaults()).duplicate()
+	var list: Array = _entries(source).duplicate()
 	if _explainer() != null and not list.any(func(e): return e[0] == "ui_explain"):
 		list.insert(mini(2, list.size()), ["ui_explain", tr("What's this?")])
 	if list.is_empty():
@@ -129,7 +129,16 @@ func update() -> void:
 
 ## The legend's entries: what this screen (or its topmost open panel) says.
 func current() -> Array:
-	var source := _source()
+	return _entries(_source())
+
+
+## What the legend lists: the focused control's own, when it reads the
+## buttons itself (the backpack's cursor, issue #579), else what `source` (the
+## screen or its topmost panel, which still places the legend) says.
+func _entries(source: Node) -> Array:
+	var owner := get_viewport().gui_get_focus_owner()
+	if owner != null and owner.has_meta("pad_handles") and owner.has_method("prompts") and owner.is_visible_in_tree():
+		return owner.prompts()
 	return source.prompts() if source != null and source.has_method("prompts") else _defaults()
 
 
@@ -313,8 +322,8 @@ func _place_menu_badge() -> void:
 ## Where the select glyph (`glyph` big) goes for `c`, in screen pixels, or null
 ## for none: Back and close buttons show B already.
 static func select_spot(c: Control, glyph: Vector2) -> Variant:
-	if c.is_in_group("back_button") or c.is_in_group("close_button"):
-		return null
+	if c.is_in_group("back_button") or c.is_in_group("close_button") or c.has_meta("pad_handles"):
+		return null   # B is on them already; a control with its own cursor shows it there
 	var r := c.get_global_rect()
 	var mid_y := roundf(r.get_center().y - glyph.y / 2.0)
 	if not (c is Button) or (c as Button).text.strip_edges() == "":
