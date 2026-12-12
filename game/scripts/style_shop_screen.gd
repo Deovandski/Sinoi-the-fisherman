@@ -10,12 +10,20 @@ extends Control
 ## Each button style's button wears that style, and each mini-game look shows
 ## a little fight box in it (LookSwatch), so the player sees it before paying.
 ## Buying one puts it in use at once; every screen's buttons follow.
+##
+## At the top, the tailor sews at her table (issue #658; Deovandski: "add
+## animation of a tailor sewing. Use Kianna as reference"; "Just the image of
+## Kianna, but not actually her"; the sign: "Just tailor is fine"), in the
+## colour of the town or its region (Styles.tailor_sheet).
 
 var _save: Dictionary
 var _place := ""
 var _box: VBoxContainer
 var _purse: Money
 var _note: Label
+var _tailor: Sheet
+var _art: Control
+var _t := 0.0
 
 
 func _ready() -> void:
@@ -41,11 +49,42 @@ func _ready() -> void:
 	_purse = Money.new(0, 8, Color("ffd166"))
 	top.add_child(_purse)
 
+	# The tailor at her table, at twice the size, and her sign (#658).
+	_tailor = Sheet.open(Styles.tailor_sheet(_place))
+	var band := HBoxContainer.new()
+	band.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	band.offset_top = 17
+	band.offset_bottom = 113
+	band.offset_left = 4
+	band.offset_right = -4
+	band.add_theme_constant_override("separation", 6)
+	band.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(band)
+	_art = Control.new()
+	_art.custom_minimum_size = Vector2(96, 96)
+	_art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_art.draw.connect(func():
+		if _tailor != null:
+			_art.draw_set_transform(Vector2.ZERO, 0.0, Vector2(2, 2))
+			_tailor.draw(_art, _tailor.frame_at("sew", _t), Vector2.ZERO))
+	band.add_child(_art)
+	var sign := PanelContainer.new()
+	var sign_style := StyleBoxFlat.new()
+	sign_style.bg_color = Color("101d2c")
+	sign_style.border_color = Color("feae34")
+	sign_style.set_border_width_all(1)
+	sign_style.set_content_margin_all(4)
+	sign.add_theme_stylebox_override("panel", sign_style)
+	sign.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	sign.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	sign.add_child(UiParts.line(tr("Tailor"), 9, Color("feae34")))
+	band.add_child(sign)
+
 	var scroll := ScrollContainer.new()
 	scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
 	scroll.offset_left = 6
 	scroll.offset_right = -6
-	scroll.offset_top = 20
+	scroll.offset_top = 114
 	scroll.offset_bottom = -4
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	add_child(scroll)
@@ -54,6 +93,12 @@ func _ready() -> void:
 	_box.add_theme_constant_override("separation", 4)
 	scroll.add_child(_box)
 	_build()
+
+
+func _process(delta: float) -> void:
+	_t += delta
+	if _art.is_visible_in_tree():
+		_art.queue_redraw()
 
 
 func _build() -> void:
