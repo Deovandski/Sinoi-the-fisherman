@@ -3116,6 +3116,9 @@ msgstr "命中！"
 msgid "Hive View Hotel"
 msgstr "海夫维尤酒店"
 
+msgid "Hold"
+msgstr "按住"
+
 #. data/achievements.json: sapphire_purse.about
 msgid "Hold a sapphire's worth: 5,000 pearls."
 msgstr "攒够一个萨菲尔的钱：5,000 珀尔。"
@@ -3134,10 +3137,6 @@ msgstr "在水道上按住"
 #. data/road_events.json: ptaina: a choice (a button)
 msgid "Hold on tight"
 msgstr "抓紧了"
-
-#. data/fight_modes.json: depth_lane.hint
-msgid "Hold the strip on the left and slide up and down to keep the lure inside the fish's depth lane. Where the lane breaks, let go; when it comes back, find it and hold again."
-msgstr "按住左边的滑条上下滑动，让鱼饵留在鱼的深度水道里。水道断开时松手；它回来时，找到它再按住。"
 
 #. data/fight_modes.json: cast_length.hint
 msgid "Hold to pay out line, let go to cast. Land the lure inside the ripple: the middle is best."
@@ -3521,6 +3520,9 @@ msgstr "大号文字"
 
 msgid "Late"
 msgstr "晚了"
+
+msgid "Launch harpoon"
+msgstr "发射鱼叉"
 
 #. data/inns.json: names.Wingarest.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Lazy Morning Hotel"
@@ -4533,8 +4535,8 @@ msgid "Own the Fost-lit pavilion."
 msgstr "拥有福斯特灯大帐。"
 
 #. data/credits.json: attribution_ps (Claude's reply under the footer's joke, smaller)
-msgid "P.S. from Claude: Mid-fix… again. This guy is too ADHD for even me to keep track of, and I’m the one keeping the to-do list."
-msgstr "Claude 附言：又是修到一半……这家伙 ADHD 到连我都跟不上，而待办清单还是我在记。"
+msgid "P.S. from Claude: No. It’s his fault! This guy is too ADHD for even me to keep track of, and I’m the one keeping the to-do list."
+msgstr "Claude 附言：不，是他的错！这家伙 ADHD 到连我都跟不上，而待办清单还是我在管。"
 
 msgid "Pack the fish first"
 msgstr "先把鱼装好"
@@ -5728,6 +5730,10 @@ msgstr "露宿（免费）"
 msgid "Slide Guide"
 msgstr "滑动引导"
 
+#. data/fight_modes.json: depth_lane.hint
+msgid "Slide up and down the strip on the left to keep the lure inside the fish's depth lane, and press and hold Hold under the box. Where the lane breaks (X), let go; where it comes back (>), find it and hold again."
+msgstr "在左边的滑条上上下滑动，让鱼饵保持在鱼的深度通道里，同时按住框下方的“按住”。通道断开处（X）松手；通道重新出现处（>）找到它，再按住。"
+
 #. data/fight_modes.json: reel_spin.hint
 msgid "Slide your finger around the disc the way the arrows go to reel. When the fish runs, the rim turns red: ease off or the line snaps. When it swims at you, crank fast!"
 msgstr "手指顺着箭头的方向绕着圆盘滑动来收线。鱼逃跑时边缘变红：放松，不然线会断。鱼朝你游来时，快速猛摇！"
@@ -6307,8 +6313,8 @@ msgid "The %s didn't come out: what went into it is lost."
 msgstr "没做成（%s）：用掉的材料没了。"
 
 #. data/fight_modes.json: harpoon_swing.hint
-msgid "The aim sways over the fish below. Tap to throw when it's over the fish's middle."
-msgstr "准星在下面的鱼上方摆动。当它在鱼身正中时点击投掷。"
+msgid "The aim sways over the fish below, side to side or sweeping off one edge and back in the other. Press Launch harpoon when it's over the fish's middle."
+msgstr "瞄准点在下方的鱼上摆动，要么左右来回，要么从一边扫出去、再从另一边进来。瞄准鱼的正中时，按“发射鱼叉”。"
 
 #. data/junk.json: junk_rakuja_gel.lore (a line about it)
 msgid "The antifreeze gel squeezed from a Rakuja vine. Rubbed on a fishing reel, it keeps the cold out of the line."

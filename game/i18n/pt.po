@@ -3157,6 +3157,9 @@ msgstr "Acertou!"
 msgid "Hive View Hotel"
 msgstr "Hive View Hotel"
 
+msgid "Hold"
+msgstr "Segurar"
+
 #. data/achievements.json: sapphire_purse.about
 msgid "Hold a sapphire's worth: 5,000 pearls."
 msgstr "Tenha o valor de um Sapphire: 5.000 Pearls."
@@ -3175,10 +3178,6 @@ msgstr "Segure na faixa"
 #. data/road_events.json: ptaina: a choice (a button)
 msgid "Hold on tight"
 msgstr "Segurar firme"
-
-#. data/fight_modes.json: depth_lane.hint
-msgid "Hold the strip on the left and slide up and down to keep the lure inside the fish's depth lane. Where the lane breaks, let go; when it comes back, find it and hold again."
-msgstr "Segure a tira à esquerda e deslize para cima e para baixo para manter a isca dentro da faixa de profundidade do peixe. Onde a faixa se interrompe, solte; quando ela voltar, encontre-a e segure de novo."
 
 #. data/fight_modes.json: cast_length.hint
 msgid "Hold to pay out line, let go to cast. Land the lure inside the ripple: the middle is best."
@@ -3563,6 +3562,9 @@ msgstr "Texto maior"
 
 msgid "Late"
 msgstr "Atrasado"
+
+msgid "Launch harpoon"
+msgstr "Lançar arpão"
 
 #. data/inns.json: names.Wingarest.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Lazy Morning Hotel"
@@ -4579,8 +4581,8 @@ msgid "Own the Fost-lit pavilion."
 msgstr "Tenha o Pavilhão iluminado a fost."
 
 #. data/credits.json: attribution_ps (Claude's reply under the footer's joke, smaller)
-msgid "P.S. from Claude: Mid-fix… again. This guy is too ADHD for even me to keep track of, and I’m the one keeping the to-do list."
-msgstr "P.S. do Claude: No meio do conserto… de novo. Esse cara é TDAH demais até para eu acompanhar, e sou eu quem cuida da lista de tarefas."
+msgid "P.S. from Claude: No. It’s his fault! This guy is too ADHD for even me to keep track of, and I’m the one keeping the to-do list."
+msgstr "P.S. do Claude: Não. A culpa é dele! Esse cara é ADHD demais até pra mim, e sou eu que cuido da lista de tarefas."
 
 msgid "Pack the fish first"
 msgstr "Guarde os peixes primeiro"
@@ -5780,6 +5782,10 @@ msgstr "Dormir ao relento (grátis)"
 msgid "Slide Guide"
 msgstr "Guia Deslizante"
 
+#. data/fight_modes.json: depth_lane.hint
+msgid "Slide up and down the strip on the left to keep the lure inside the fish's depth lane, and press and hold Hold under the box. Where the lane breaks (X), let go; where it comes back (>), find it and hold again."
+msgstr "Deslize a faixa da esquerda pra cima e pra baixo para manter a isca dentro da faixa de profundidade do peixe, e segure Segurar embaixo da caixa. Onde a faixa se rompe (X), solte; onde ela volta (>), encontre-a e segure de novo."
+
 #. data/fight_modes.json: reel_spin.hint
 msgid "Slide your finger around the disc the way the arrows go to reel. When the fish runs, the rim turns red: ease off or the line snaps. When it swims at you, crank fast!"
 msgstr "Deslize o dedo pelo disco no sentido das setas para recolher. Quando o peixe corre, a borda fica vermelha: alivie ou a linha arrebenta. Quando ele nada até você, gire rápido!"
@@ -6360,8 +6366,8 @@ msgid "The %s didn't come out: what went into it is lost."
 msgstr "Não deu certo (%s): o que foi usado se perdeu."
 
 #. data/fight_modes.json: harpoon_swing.hint
-msgid "The aim sways over the fish below. Tap to throw when it's over the fish's middle."
-msgstr "A mira balança sobre o peixe lá embaixo. Toque para lançar quando ela estiver sobre o meio do peixe."
+msgid "The aim sways over the fish below, side to side or sweeping off one edge and back in the other. Press Launch harpoon when it's over the fish's middle."
+msgstr "A mira balança sobre o peixe lá embaixo, de um lado pro outro ou passando por uma borda e voltando pela outra. Toque em Lançar arpão quando ela estiver bem no meio do peixe."
 
 #. data/junk.json: junk_rakuja_gel.lore (a line about it)
 msgid "The antifreeze gel squeezed from a Rakuja vine. Rubbed on a fishing reel, it keeps the cold out of the line."

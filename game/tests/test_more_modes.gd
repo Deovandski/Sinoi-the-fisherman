@@ -35,6 +35,8 @@ func _init() -> void:
 	_test_leap_run()
 	_test_depth_slider()
 	_test_ice_jig_rhythm()
+	_test_harpoon_614()
+	_test_depth_hold_614()
 	if _failures == 0:
 		print("All chapter 11 mode tests passed.")
 	quit(1 if _failures > 0 else 0)
@@ -318,7 +320,8 @@ func _test_depth_gaps() -> void:
 		m.step(DT, {})
 		t += DT
 	var y: float = m.lane_y(m.world_x(SIDE * m.LURE_X))
-	var held: float = m.step(DT, {0: Vector2(m.slider().get_center().x, y)})
+	var hold: Vector2 = (m.band_buttons(FightCatalog.box_gap())["Hold"] as Rect2).get_center()
+	var held: float = m.step(DT, {0: Vector2(m.slider().get_center().x, y), 1: hold})
 	_check(held < 0.0 and m._must_repress, "depth lane: holding in a gap drains and needs a fresh press")
 	m.step(DT, {})
 	_check(not m._must_repress, "depth lane: letting go clears it")
@@ -430,3 +433,75 @@ func _check(ok: bool, label: String) -> void:
 	if not ok:
 		_failures += 1
 		print("  FAIL ", label)
+
+
+## #614: Harpoon Swing's Launch harpoon button throws, and some fights the
+## aim sweeps one way, off the edge and back in the other side.
+func _test_harpoon_614() -> void:
+	var m := FightCatalog.create("harpoon_swing", SIDE, {"seed": 3}, 0.5)
+	m.step(DT, {})
+	var b: Rect2 = m.button()
+	_check(b.end.y <= SIDE and b.position.y > SIDE * 0.7, "harpoon: Launch harpoon sits along the bottom of the box")
+	m.touch(0, b.get_center(), true)
+	_check(m._reload > 0.0, "harpoon: pressing Launch harpoon throws")
+	m.touch(0, b.get_center(), false)
+	var wraps := 0
+	for seed in 20:
+		var w := FightCatalog.create("harpoon_swing", SIDE, {"seed": seed}, 0.5)
+		w.step(DT, {})
+		if w.wraps:
+			wraps += 1
+	_check(wraps > 3 and wraps < 17, "harpoon: each fight picks the bouncing or the sweeping swing (%d of 20 sweep)" % wraps)
+	var sweep := FightCatalog.create("harpoon_swing", SIDE, {"seed": 1}, 0.5)
+	sweep.step(DT, {})
+	sweep.wraps = true
+	var off := false
+	var last := INF
+	var jumps := 0
+	for i in 600:
+		sweep.step(DT, {})
+		var x: float = sweep.aim.x
+		if x < 0.0 or x > SIDE:
+			off = true
+		if last != INF and absf(x - last) > SIDE * 0.5:
+			jumps += 1
+		last = x
+	_check(off and jumps >= 1, "harpoon: the sweeping aim goes off one edge and comes back in the other (%d wraps)" % jumps)
+
+
+## #614: Depth Lane holds on its Hold button (a second finger), not on the
+## slider; One-hand play presses Hold by itself, and lets go in the gaps; a
+## mouse's slider follows the pointer.
+func _test_depth_hold_614() -> void:
+	var m := FightCatalog.create("depth_lane", SIDE, {"seed": 4}, 0.3)
+	m.step(DT, {})
+	var hold: Vector2 = (m.band_buttons(FightCatalog.box_gap())["Hold"] as Rect2).get_center()
+	_check(hold.y > SIDE, "depth lane: Hold sits under the box")
+	var y: float = m.lane_y(m.world_x(SIDE * m.LURE_X))
+	m.lure_y = y
+	m.step(DT, {0: Vector2(m.slider().get_center().x, y)})
+	_check(not m.holding, "depth lane: the slider alone steers, it doesn't hold")
+	m.step(DT, {0: Vector2(m.slider().get_center().x, y), 1: hold})
+	_check(m.holding, "depth lane: a second finger on Hold holds")
+	AccessSettings.one_hand = true
+	m.step(DT, {0: Vector2(m.slider().get_center().x, y)})
+	var gap_held := false
+	var lane_held := false
+	for i in 1200:
+		m.step(DT, {})
+		var g: bool = m.in_gap(m.world_x(SIDE * m.LURE_X))
+		if g and m.holding:
+			gap_held = true
+		if not g and m.holding:
+			lane_held = true
+	AccessSettings.one_hand = false
+	_check(lane_held and not gap_held, "depth lane: One-hand play holds on the lane and lets go in the gaps")
+	var mouse := FightCatalog.create("depth_lane", SIDE, {"seed": 4}, 0.3)
+	mouse.on_mouse = true
+	mouse.hover_at = Vector2(SIDE * 0.6, SIDE * 0.2)
+	for i in 60:
+		mouse.step(DT, {})
+	_check(absf(mouse.lure_y - SIDE * 0.2) < 2.0 and not mouse.holding, "depth lane: on a mouse the slider follows the pointer without a press")
+	mouse.step(DT, {0: Vector2(SIDE * 0.6, SIDE * 0.2)})
+	_check(mouse.holding and mouse.band_buttons(FightCatalog.box_gap()).is_empty(), "depth lane: a mouse holds with its button, with no Hold button drawn")
+

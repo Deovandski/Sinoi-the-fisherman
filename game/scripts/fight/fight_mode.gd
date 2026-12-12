@@ -291,6 +291,13 @@ func fixed_spot() -> Vector2:
 	return Vector2.INF
 
 
+## True when the fixed spot is a button the game draws itself, with the
+## controller's A on it (#614: Harpoon Swing's Launch harpoon), so the stage
+## draws no flashing A of its own.
+func draws_spot() -> bool:
+	return false
+
+
 ## A game a controller plays on buttons of its own (issue #592): River Run
 ## changes lane on L1/R1 and jumps on A, Deep Drop steers its slider on
 ## L1/R1, Coral Spiral turns its rings on them. List the buttons; the stage
@@ -385,6 +392,46 @@ func draw_dpad(canvas: CanvasItem, band: float) -> void:
 ## The arrow held now (lit on the pad), or Vector2.ZERO.
 func held_arrow() -> Vector2:
 	return Vector2.ZERO
+
+
+## Buttons of the game's own in the band under the box, like the arrows
+## (#614: Depth Lane's Hold, for a second finger while the first steers):
+## name -> Rect2 in pad space (y past `side`). The stage lets fingers play
+## there and draws them with draw_band_buttons(); `band` is the band's height.
+func band_buttons(_band: float) -> Dictionary:
+	return {}
+
+
+## Whether the game plays in the band under the box (arrows or buttons).
+func uses_band() -> bool:
+	return dpad() or not band_buttons(FightCatalog.box_gap()).is_empty()
+
+
+## The words on band button `name` (translated by the game).
+func band_label(name: String) -> String:
+	return name
+
+
+## Whether the band button `name` is down now (lit).
+func band_lit(_name: String) -> bool:
+	return false
+
+
+## Draws the band buttons, each with its name, the held ones lit.
+func draw_band_buttons(canvas: CanvasItem, band: float) -> void:
+	var rects := band_buttons(band)
+	for key in rects:
+		var r: Rect2 = rects[key]
+		var lit := band_lit(str(key))
+		canvas.draw_rect(r, Color("2a4d63") if lit else Color("16303f"))
+		canvas.draw_rect(r, GOLD if lit else Color("5a8aa6"), false, 1.0)
+		text(canvas, r.get_center(), band_label(str(key)), GOLD if lit else WHITE, 8)
+
+
+## Where the mouse is over the box (pad space), as it moves (#614: Depth
+## Lane's slider follows it); only while a mouse plays (on_mouse).
+var hover_at := Vector2(-1.0, -1.0)
+var on_mouse := false
 
 
 ## The fight box's look (issue #576, data/styles.json kind "minigames"),

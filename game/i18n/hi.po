@@ -3157,6 +3157,9 @@ msgstr "निशाना!"
 msgid "Hive View Hotel"
 msgstr "हाइव व्यू होटल"
 
+msgid "Hold"
+msgstr "दबाए रखें"
+
 #. data/achievements.json: sapphire_purse.about
 msgid "Hold a sapphire's worth: 5,000 pearls."
 msgstr "एक सफ़ायर जितना रखें: 5,000 पर्ल।"
@@ -3175,10 +3178,6 @@ msgstr "लेन पर दबाए रखें"
 #. data/road_events.json: ptaina: a choice (a button)
 msgid "Hold on tight"
 msgstr "कसकर पकड़ें"
-
-#. data/fight_modes.json: depth_lane.hint
-msgid "Hold the strip on the left and slide up and down to keep the lure inside the fish's depth lane. Where the lane breaks, let go; when it comes back, find it and hold again."
-msgstr "बाईं ओर की पट्टी दबाए रखें और ऊपर-नीचे सरकाएँ ताकि चारा मछली की गहराई वाली लेन में रहे। जहाँ लेन टूटे, छोड़ दें; जब वह लौटे, उसे ढूँढ़ें और फिर दबाए रखें।"
 
 #. data/fight_modes.json: cast_length.hint
 msgid "Hold to pay out line, let go to cast. Land the lure inside the ripple: the middle is best."
@@ -3563,6 +3562,9 @@ msgstr "बड़ा टेक्स्ट"
 
 msgid "Late"
 msgstr "देर हो गई"
+
+msgid "Launch harpoon"
+msgstr "भाला छोड़ें"
 
 #. data/inns.json: names.Wingarest.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Lazy Morning Hotel"
@@ -4579,8 +4581,8 @@ msgid "Own the Fost-lit pavilion."
 msgstr "फ़ॉस्ट-रोशन मंडप रखें।"
 
 #. data/credits.json: attribution_ps (Claude's reply under the footer's joke, smaller)
-msgid "P.S. from Claude: Mid-fix… again. This guy is too ADHD for even me to keep track of, and I’m the one keeping the to-do list."
-msgstr "Claude की ओर से पुनश्च: ठीक करते-करते बीच में… फिर से। यह बंदा इतना ADHD है कि मैं भी हिसाब नहीं रख पाता, और काम की सूची मैं ही सँभालता हूँ।"
+msgid "P.S. from Claude: No. It’s his fault! This guy is too ADHD for even me to keep track of, and I’m the one keeping the to-do list."
+msgstr "Claude की ओर से पुनश्च: नहीं। ग़लती उसी की है! यह बंदा इतना ADHD है कि मैं भी हिसाब नहीं रख पाता, और काम की सूची मैं ही सँभालता हूँ।"
 
 msgid "Pack the fish first"
 msgstr "पहले मछलियाँ भरें"
@@ -5780,6 +5782,10 @@ msgstr "खुले में सोएँ (मुफ़्त)"
 msgid "Slide Guide"
 msgstr "स्लाइड गाइड"
 
+#. data/fight_modes.json: depth_lane.hint
+msgid "Slide up and down the strip on the left to keep the lure inside the fish's depth lane, and press and hold Hold under the box. Where the lane breaks (X), let go; where it comes back (>), find it and hold again."
+msgstr "बाईं पट्टी पर ऊपर-नीचे सरकाएँ ताकि चारा मछली की गहराई वाली लेन के अंदर रहे, और बॉक्स के नीचे «दबाए रखें» को दबाए रखें। जहाँ लेन टूटे (X), छोड़ दें; जहाँ वह लौटे (>), उसे ढूँढें और फिर दबाए रखें।"
+
 #. data/fight_modes.json: reel_spin.hint
 msgid "Slide your finger around the disc the way the arrows go to reel. When the fish runs, the rim turns red: ease off or the line snaps. When it swims at you, crank fast!"
 msgstr "डोर लपेटने के लिए उँगली को तीरों की दिशा में डिस्क के चारों ओर फेरें। मछली भागे तो किनारा लाल हो जाता है: ढील दें वरना डोर टूट जाएगी। जब वह आपकी ओर तैरे, तेज़ी से घुमाएँ!"
@@ -6360,8 +6366,8 @@ msgid "The %s didn't come out: what went into it is lost."
 msgstr "नहीं बना (%s): जो लगा था वह चला गया।"
 
 #. data/fight_modes.json: harpoon_swing.hint
-msgid "The aim sways over the fish below. Tap to throw when it's over the fish's middle."
-msgstr "निशाना नीचे की मछली के ऊपर झूलता है। जब वह मछली के बीच के ऊपर हो, फेंकने के लिए टैप करें।"
+msgid "The aim sways over the fish below, side to side or sweeping off one edge and back in the other. Press Launch harpoon when it's over the fish's middle."
+msgstr "निशाना नीचे वाली मछली के ऊपर झूलता है, कभी इधर-उधर, कभी एक किनारे से बाहर निकलकर दूसरे से वापस आता है। जब वह मछली के ठीक बीच में हो, «भाला छोड़ें» दबाएँ।"
 
 #. data/junk.json: junk_rakuja_gel.lore (a line about it)
 msgid "The antifreeze gel squeezed from a Rakuja vine. Rubbed on a fishing reel, it keeps the cold out of the line."

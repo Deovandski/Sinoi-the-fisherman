@@ -582,7 +582,7 @@ func box_rect() -> Rect2:
 ## box too, where its buttons are.
 func _touch_zone() -> Rect2:
 	var box := box_rect()
-	var below := FightCatalog.box_gap() if mode != null and mode.dpad() else _gap
+	var below := FightCatalog.box_gap() if mode != null and mode.uses_band() else _gap
 	return Rect2(box.position, box.size + Vector2(0.0, below))
 
 
@@ -708,6 +708,7 @@ func _pad_fingers(delta: float) -> void:
 		return
 	var count := mini(mode.max_fingers(), 2)
 	mode.on_buttons = pad.uses_buttons()
+	mode.on_mouse = pad.uses_mouse()
 	_pad_easier(pad.uses_buttons())
 	if not pad.uses_buttons() or pad.in_menu():
 		# Back to touch or the mouse, or the screen's menus open over the fight
@@ -1008,6 +1009,7 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and event.device != InputEvent.DEVICE_ID_EMULATION:
 		# Where the mouse is, for the mouse helper (#520).
 		_mouse_at = _to_pad((make_input_local(event) as InputEventMouseMotion).position)
+		mode.hover_at = _mouse_at   # for a game that follows the mouse (#614)
 		return
 	if event is InputEventMouseButton and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_RIGHT:
 		# A game a mouse plays with both buttons (#604): the right click.
@@ -1238,6 +1240,12 @@ func _draw_finger_band() -> void:
 		mode.draw_dpad(_overlay, band)
 		_overlay.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 		return
+	if mode != null and not mode.band_buttons(band).is_empty():
+		# The game's own buttons fill the band (#614: Depth Lane's Hold).
+		_overlay.draw_set_transform(box.position, 0.0, Vector2.ONE)
+		mode.draw_band_buttons(_overlay, band)
+		_overlay.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		return
 	if not on_touch():
 		return   # no finger band for a mouse or a controller (#592)
 	if band > 0.0:
@@ -1326,7 +1334,7 @@ func _draw_touch_standard() -> void:
 ## mouse, a flashing ring on the spot. Beside, not on top, so the lure or the
 ## aim under it stays in sight.
 func _draw_fixed_spot() -> void:
-	if not fixed_spot_game() or _intro_left > 0.0:
+	if not fixed_spot_game() or _intro_left > 0.0 or mode.draws_spot():
 		return
 	var pad := _pad()
 	if pad == null or on_touch() or _cursor_down.has(1) or not _pad_touches.is_empty():

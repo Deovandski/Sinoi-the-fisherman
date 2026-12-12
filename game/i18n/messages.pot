@@ -3654,6 +3654,10 @@ msgstr ""
 msgid "Hive View Hotel"
 msgstr ""
 
+#: scripts/fight/modes/depth_lane.gd
+msgid "Hold"
+msgstr ""
+
 #. data/achievements.json: sapphire_purse.about
 msgid "Hold a sapphire's worth: 5,000 pearls."
 msgstr ""
@@ -3672,10 +3676,6 @@ msgstr ""
 
 #. data/road_events.json: ptaina: a choice (a button)
 msgid "Hold on tight"
-msgstr ""
-
-#. data/fight_modes.json: depth_lane.hint
-msgid "Hold the strip on the left and slide up and down to keep the lure inside the fish's depth lane. Where the lane breaks, let go; when it comes back, find it and hold again."
 msgstr ""
 
 #. data/fight_modes.json: cast_length.hint
@@ -4147,6 +4147,10 @@ msgstr ""
 
 #: scripts/fight/modes/grill_spit.gd
 msgid "Late"
+msgstr ""
+
+#: scripts/fight/modes/harpoon_swing.gd
+msgid "Launch harpoon"
 msgstr ""
 
 #. data/inns.json: names.Wingarest.aquamarine (an inn's name: write it by sound, as the glossary spells names)
@@ -5378,7 +5382,7 @@ msgid "Own the Fost-lit pavilion."
 msgstr ""
 
 #. data/credits.json: attribution_ps (Claude's reply under the footer's joke, smaller)
-msgid "P.S. from Claude: Mid-fix… again. This guy is too ADHD for even me to keep track of, and I’m the one keeping the to-do list."
+msgid "P.S. from Claude: No. It’s his fault! This guy is too ADHD for even me to keep track of, and I’m the one keeping the to-do list."
 msgstr ""
 
 #: scripts/backpack/pack_overlay.gd
@@ -6808,6 +6812,10 @@ msgstr ""
 msgid "Slide Guide"
 msgstr ""
 
+#. data/fight_modes.json: depth_lane.hint
+msgid "Slide up and down the strip on the left to keep the lure inside the fish's depth lane, and press and hold Hold under the box. Where the lane breaks (X), let go; where it comes back (>), find it and hold again."
+msgstr ""
+
 #. data/fight_modes.json: reel_spin.hint
 msgid "Slide your finger around the disc the way the arrows go to reel. When the fish runs, the rim turns red: ease off or the line snaps. When it swims at you, crank fast!"
 msgstr ""
@@ -7484,7 +7492,7 @@ msgid "The %s didn't come out: what went into it is lost."
 msgstr ""
 
 #. data/fight_modes.json: harpoon_swing.hint
-msgid "The aim sways over the fish below. Tap to throw when it's over the fish's middle."
+msgid "The aim sways over the fish below, side to side or sweeping off one edge and back in the other. Press Launch harpoon when it's over the fish's middle."
 msgstr ""
 
 #. data/junk.json: junk_rakuja_gel.lore (a line about it)

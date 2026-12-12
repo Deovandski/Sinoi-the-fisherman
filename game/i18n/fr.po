@@ -3157,6 +3157,9 @@ msgstr "Touché !"
 msgid "Hive View Hotel"
 msgstr "Hive View Hotel"
 
+msgid "Hold"
+msgstr "Maintenir"
+
 #. data/achievements.json: sapphire_purse.about
 msgid "Hold a sapphire's worth: 5,000 pearls."
 msgstr "Possède la valeur d'un Sapphire : 5 000 Pearls."
@@ -3175,10 +3178,6 @@ msgstr "Maintiens sur le couloir"
 #. data/road_events.json: ptaina: a choice (a button)
 msgid "Hold on tight"
 msgstr "Bien s'accrocher"
-
-#. data/fight_modes.json: depth_lane.hint
-msgid "Hold the strip on the left and slide up and down to keep the lure inside the fish's depth lane. Where the lane breaks, let go; when it comes back, find it and hold again."
-msgstr "Maintiens la bande à gauche et glisse vers le haut et le bas pour garder le leurre dans le couloir de profondeur du poisson. Là où le couloir s’interrompt, lâche ; quand il revient, retrouve-le et maintiens à nouveau."
 
 #. data/fight_modes.json: cast_length.hint
 msgid "Hold to pay out line, let go to cast. Land the lure inside the ripple: the middle is best."
@@ -3563,6 +3562,9 @@ msgstr "Texte plus grand"
 
 msgid "Late"
 msgstr "En retard"
+
+msgid "Launch harpoon"
+msgstr "Lancer le harpon"
 
 #. data/inns.json: names.Wingarest.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Lazy Morning Hotel"
@@ -4579,8 +4581,8 @@ msgid "Own the Fost-lit pavilion."
 msgstr "Possède le Pavillon éclairé au fost."
 
 #. data/credits.json: attribution_ps (Claude's reply under the footer's joke, smaller)
-msgid "P.S. from Claude: Mid-fix… again. This guy is too ADHD for even me to keep track of, and I’m the one keeping the to-do list."
-msgstr "P.-S. de Claude : En plein correctif… encore. Ce type est trop TDAH même pour moi, et c’est moi qui tiens la liste des tâches."
+msgid "P.S. from Claude: No. It’s his fault! This guy is too ADHD for even me to keep track of, and I’m the one keeping the to-do list."
+msgstr "P.S. de Claude : Non. C’est sa faute ! Ce type est trop TDAH, même pour moi, et c’est pourtant moi qui tiens la liste des choses à faire."
 
 msgid "Pack the fish first"
 msgstr "Rangez d’abord les poissons"
@@ -5780,6 +5782,10 @@ msgstr "Dormir à la belle étoile (gratuit)"
 msgid "Slide Guide"
 msgstr "Guide glissé"
 
+#. data/fight_modes.json: depth_lane.hint
+msgid "Slide up and down the strip on the left to keep the lure inside the fish's depth lane, and press and hold Hold under the box. Where the lane breaks (X), let go; where it comes back (>), find it and hold again."
+msgstr "Glisse de haut en bas sur la bande de gauche pour garder le leurre dans le couloir de profondeur du poisson, et garde le doigt sur Maintenir sous le cadre. Là où le couloir s’interrompt (X), lâche ; là où il revient (>), retrouve-le et maintiens de nouveau."
+
 #. data/fight_modes.json: reel_spin.hint
 msgid "Slide your finger around the disc the way the arrows go to reel. When the fish runs, the rim turns red: ease off or the line snaps. When it swims at you, crank fast!"
 msgstr "Fais glisser ton doigt autour du disque dans le sens des flèches pour rembobiner. Quand le poisson file, le bord devient rouge : relâche ou la ligne casse. Quand il nage vers toi, mouline vite !"
@@ -6360,8 +6366,8 @@ msgid "The %s didn't come out: what went into it is lost."
 msgstr "C'est raté (%s) : ce qu'on y a mis est perdu."
 
 #. data/fight_modes.json: harpoon_swing.hint
-msgid "The aim sways over the fish below. Tap to throw when it's over the fish's middle."
-msgstr "La visée oscille au-dessus du poisson en bas. Touche pour lancer quand elle est au-dessus du milieu du poisson."
+msgid "The aim sways over the fish below, side to side or sweeping off one edge and back in the other. Press Launch harpoon when it's over the fish's middle."
+msgstr "La visée oscille au-dessus du poisson en dessous, d’un côté à l’autre ou en sortant par un bord pour revenir par l’autre. Appuie sur Lancer le harpon quand elle est au milieu du poisson."
 
 #. data/junk.json: junk_rakuja_gel.lore (a line about it)
 msgid "The antifreeze gel squeezed from a Rakuja vine. Rubbed on a fishing reel, it keeps the cold out of the line."
