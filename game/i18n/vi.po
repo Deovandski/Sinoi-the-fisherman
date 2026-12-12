@@ -3116,6 +3116,9 @@ msgstr "Trúng!"
 msgid "Hive View Hotel"
 msgstr "Hive View Hotel"
 
+msgid "Hold"
+msgstr "Giữ"
+
 #. data/achievements.json: sapphire_purse.about
 msgid "Hold a sapphire's worth: 5,000 pearls."
 msgstr "Giữ số tiền bằng một bi Sapphire: 5.000 bi Pearl."
@@ -3134,10 +3137,6 @@ msgstr "Giữ trên làn"
 #. data/road_events.json: ptaina: a choice (a button)
 msgid "Hold on tight"
 msgstr "Bám chặt vào"
-
-#. data/fight_modes.json: depth_lane.hint
-msgid "Hold the strip on the left and slide up and down to keep the lure inside the fish's depth lane. Where the lane breaks, let go; when it comes back, find it and hold again."
-msgstr "Giữ dải bên trái và trượt lên xuống để mồi ở trong làn độ sâu của cá. Chỗ làn đứt thì buông ra; khi làn quay lại, tìm nó và giữ lại."
 
 #. data/fight_modes.json: cast_length.hint
 msgid "Hold to pay out line, let go to cast. Land the lure inside the ripple: the middle is best."
@@ -3521,6 +3520,9 @@ msgstr "Chữ lớn hơn"
 
 msgid "Late"
 msgstr "Trễ"
+
+msgid "Launch harpoon"
+msgstr "Phóng lao"
 
 #. data/inns.json: names.Wingarest.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Lazy Morning Hotel"
@@ -4533,8 +4535,8 @@ msgid "Own the Fost-lit pavilion."
 msgstr "Sở hữu Lều lớn thắp đá fost."
 
 #. data/credits.json: attribution_ps (Claude's reply under the footer's joke, smaller)
-msgid "P.S. from Claude: Mid-fix… again. This guy is too ADHD for even me to keep track of, and I’m the one keeping the to-do list."
-msgstr "T.B. từ Claude: Đang sửa dở… lại nữa. Anh chàng này ADHD đến mức chính tôi cũng theo không kịp, mà tôi lại là người giữ danh sách việc cần làm."
+msgid "P.S. from Claude: No. It’s his fault! This guy is too ADHD for even me to keep track of, and I’m the one keeping the to-do list."
+msgstr "Tái bút từ Claude: Không. Lỗi của anh ta đấy! Anh chàng này ADHD đến mức tôi còn theo không kịp, mà tôi lại là người giữ danh sách việc cần làm."
 
 msgid "Pack the fish first"
 msgstr "Xếp cá vào trước đã"
@@ -5728,6 +5730,10 @@ msgstr "Ngủ ngoài trời (miễn phí)"
 msgid "Slide Guide"
 msgstr "Dẫn trượt"
 
+#. data/fight_modes.json: depth_lane.hint
+msgid "Slide up and down the strip on the left to keep the lure inside the fish's depth lane, and press and hold Hold under the box. Where the lane breaks (X), let go; where it comes back (>), find it and hold again."
+msgstr "Trượt lên xuống trên dải bên trái để giữ mồi trong làn độ sâu của cá, và nhấn giữ nút Giữ dưới khung. Chỗ làn bị đứt (X) thì buông; chỗ làn quay lại (>) thì tìm nó và giữ lại."
+
 #. data/fight_modes.json: reel_spin.hint
 msgid "Slide your finger around the disc the way the arrows go to reel. When the fish runs, the rim turns red: ease off or the line snaps. When it swims at you, crank fast!"
 msgstr "Trượt ngón tay quanh đĩa theo hướng mũi tên để thu dây. Khi cá chạy, viền chuyển đỏ: nới tay kẻo đứt dây. Khi nó bơi về phía bạn, quay thật nhanh!"
@@ -6307,8 +6313,8 @@ msgid "The %s didn't come out: what went into it is lost."
 msgstr "Không thành (%s): những gì đã bỏ vào đều mất."
 
 #. data/fight_modes.json: harpoon_swing.hint
-msgid "The aim sways over the fish below. Tap to throw when it's over the fish's middle."
-msgstr "Tâm ngắm lắc lư trên con cá bên dưới. Chạm để phóng khi nó ở trên chính giữa con cá."
+msgid "The aim sways over the fish below, side to side or sweeping off one edge and back in the other. Press Launch harpoon when it's over the fish's middle."
+msgstr "Tâm ngắm đung đưa trên con cá bên dưới, qua lại hai bên hoặc lướt ra một mép rồi vào lại từ mép kia. Nhấn Phóng lao khi nó ở ngay giữa con cá."
 
 #. data/junk.json: junk_rakuja_gel.lore (a line about it)
 msgid "The antifreeze gel squeezed from a Rakuja vine. Rubbed on a fishing reel, it keeps the cold out of the line."

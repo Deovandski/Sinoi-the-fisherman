@@ -211,8 +211,8 @@
 			"fingers": 1,
 			"kind": "timing",
 			"gap": 0,
-			"hint": "The aim sways over the fish below. Tap to throw when it's over the fish's middle.",
-			"tuning": {"sway": [1.4, 2.6], "bob": [0.0, 0.5], "circle": [0.5, 0.9], "fish": [12, 8], "reload": [0.5, 0.7], "patience": [5.0, 4.0], "fill": [0.12, 0.11], "drain": [0.07, 0.1]}
+			"hint": "The aim sways over the fish below, side to side or sweeping off one edge and back in the other. Press Launch harpoon when it's over the fish's middle.",
+			"tuning": {"wrap_chance": 0.5, "sway": [1.4, 2.6], "bob": [0.0, 0.5], "circle": [0.5, 0.9], "fish": [12, 8], "reload": [0.5, 0.7], "patience": [5.0, 4.0], "fill": [0.12, 0.11], "drain": [0.07, 0.1]}
 		},
 		{
 			"id": "spinning_snag",
@@ -242,15 +242,15 @@
 			"kind": "tap",
 			"hint": "Tap the fish shadows as they scroll down, whatever their colour. Never the ripples or the trash, and don't let a shadow slip past.",
 			"gap": 0,
-			"tuning": {"speed": [81.3, 154.4], "spacing": [0.7, 0.4], "length": [22, 18], "ripples": [0.15, 0.4], "trash": [0.12, 0.3], "colours": [-0.2, 0.6], "fill": [0.05, 0.035], "drain": [0.06, 0.09], "trash_drain": [0.1, 0.14]}
+			"tuning": {"speed": [89.4, 169.8], "spacing": [0.7, 0.4], "length": [22, 18], "ripples": [0.15, 0.4], "trash": [0.156, 0.39], "colours": [-0.2, 0.6], "fill": [0.05, 0.035], "drain": [0.06, 0.09], "trash_drain": [0.1, 0.14]}
 		},
 		{
 			"id": "depth_lane",
 			"name": "Depth Lane",
 			"script": "res://scripts/fight/modes/depth_lane.gd",
-			"fingers": 1,
+			"fingers": 2,
 			"kind": "slide",
-			"hint": "Hold the strip on the left and slide up and down to keep the lure inside the fish's depth lane. Where the lane breaks, let go; when it comes back, find it and hold again.",
+			"hint": "Slide up and down the strip on the left to keep the lure inside the fish's depth lane, and press and hold Hold under the box. Where the lane breaks (X), let go; where it comes back (>), find it and hold again.",
 			"gap": 0,
 			"tuning": {"speed": [30, 55], "width": [24, 13], "wiggle": [0.5, 1.0], "gap_every": [260, 170], "gap_len": [40, 50], "jump": [0.12, 0.32], "follow": 220, "fill": [0.07, 0.05], "drain": [0.05, 0.08]}
 		},

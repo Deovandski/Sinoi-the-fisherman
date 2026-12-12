@@ -17,6 +17,26 @@ extends FightMode
 ## let go: holding there drains, and the hold doesn't count again until it's
 ## let go and pressed again. On touch, holding is a finger on the slider; on a
 ## controller the left stick moves the lure up and down and A is the hold.
+##
+## #614 (Deovandski): "the 'end of the lanes' are flickering. Can you add X
+## and > on the ends to give a better intuitive design to let go and reenter
+## on the new lane?": each stretch is drawn from its exact start to its exact
+## end (it used to snap to 60 sample points, so the ends jittered as it
+## scrolled), with a red X past each end (let go) and a green > before each
+## new start (come back in). The first stretch now ends in a gap like the
+## rest; it used to jump straight into the second.
+##
+## The Hold button (#614; Deovandski: "On mouse, have the slider follow the
+## mouse so that user can view where they be when they press. Add a button
+## below the minigame for 'Hold'. In touch the user will press and hold on
+## that with the other finger while the first uses the slider. acessibility
+## wise the button below will auto press so the user will only handle the
+## slider if the respective option is active"): on touch one finger steers on
+## the slider and the other holds Hold, in the band under the box; with
+## One-hand play on (Settings › Accessibility) Hold presses itself, and lets
+## go by itself in the gaps. A mouse steers by moving (the slider follows it)
+## and holds with the left button. A controller is as before: the stick
+## steers, A holds.
 
 const LURE_X := 0.28
 const SLIDER_W := 0.15   # the slider's width, of the pad's
@@ -52,8 +72,6 @@ func _segment(wx: float) -> int:
 
 ## Whether the lane is broken at world position `wx` (#600).
 func in_gap(wx: float) -> bool:
-	if wx < period():
-		return false   # a clear start
 	return fposmod(wx, period()) > period() - num("gap_len", 45.0)
 
 
@@ -107,16 +125,59 @@ func pad_axis(stick: Vector2) -> void:
 	_pad_stick = stick.y if absf(stick.y) > 0.2 else 0.0
 
 
+## Two fingers on touch (#614): one steers, the other holds Hold.
+func max_fingers() -> int:
+	return 2
+
+
+## Whether Hold presses itself: One-hand play on touch (#614).
+func auto_hold() -> bool:
+	return AccessSettings.one_hand and not on_mouse and not on_buttons
+
+
+## The Hold button, in the band under the box (#614): only on touch, where it
+## takes the second finger. A mouse holds with its button, a controller with A.
+func band_buttons(band: float) -> Dictionary:
+	if on_mouse or on_buttons:
+		return {}
+	var w := floorf(side * 0.42)
+	return {"Hold": Rect2(floorf((side - w) / 2.0), side + 3.0, w, floorf(band - 6.0))}
+
+
+func band_label(_name: String) -> String:
+	return tr("Hold")
+
+
+func band_lit(_name: String) -> bool:
+	return holding
+
+
+func on_hold(at: Vector2) -> bool:
+	var rects := band_buttons(FightCatalog.box_gap())
+	return rects.has("Hold") and (rects["Hold"] as Rect2).grow(2.0).has_point(at)
+
+
 func _step(delta: float, fingers: Dictionary) -> float:
-	var touching := false
+	var steering := false
+	var pressed := false
 	for f in fingers.values():
-		if on_slider(f):
-			touching = true
+		if on_hold(f):
+			pressed = true
+		elif on_slider(f) and not steering:
+			steering = true
 			lure_y = move_toward(lure_y, clampf(f.y, 2.0, side - 2.0), num("follow", 200.0) * delta)
-			break
+		elif on_mouse:
+			pressed = true
+	if on_mouse and not fingers.is_empty():
+		pressed = true   # the left button, anywhere
+	if on_mouse and not steering and hover_at.x >= 0.0 and hover_at.y >= 0.0 and hover_at.y <= side:
+		# The slider follows the mouse, pressed or not (#614).
+		lure_y = move_toward(lure_y, clampf(hover_at.y, 2.0, side - 2.0), num("follow", 200.0) * delta)
 	if _pad_stick != 0.0:
 		lure_y = clampf(lure_y + _pad_stick * num("follow", 200.0) * delta, 2.0, side - 2.0)
-	holding = touching or _pad_hold
+	holding = pressed or _pad_hold
+	if auto_hold():
+		holding = not in_gap(world_x(side * LURE_X))
 	if not holding:
 		_must_repress = false
 	var wx := world_x(side * LURE_X)
@@ -158,27 +219,41 @@ func autoplay(delta: float) -> Dictionary:
 		return {"fingers": {}}
 	var want := lane_y(wx + num("speed", 40.0) * 0.08)
 	_bot_y = move_toward(_bot_y, want, 400.0 * delta)
-	return {"fingers": {0: Vector2(slider().get_center().x, _bot_y)}}
+	var out := {0: Vector2(slider().get_center().x, _bot_y)}
+	var rects := band_buttons(FightCatalog.box_gap())
+	if rects.has("Hold"):
+		out[1] = (rects["Hold"] as Rect2).get_center()   # the other finger holds (#614)
+	return {"fingers": out}
 
 
 func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
-	# The lane, in pieces between its gaps (#600).
-	var top := PackedVector2Array()
-	var bottom := PackedVector2Array()
-	var steps := 60
-	for i in steps + 1:
-		var sx := side * i / float(steps)
-		var wx := world_x(sx)
-		var gap := in_gap(wx) or (i < steps and _segment(wx) != _segment(world_x(side * (i + 1) / float(steps))))
-		if not gap:
-			var cy := lane_y(wx)
-			top.append(Vector2(sx, cy - width() / 2.0))
-			bottom.append(Vector2(sx, cy + width() / 2.0))
-		if (gap or i == steps) and top.size() >= 2:
-			_draw_band(canvas, top, bottom)
-		if gap:
-			top = PackedVector2Array()
-			bottom = PackedVector2Array()
+	# The lane, one stretch at a time, from its exact start to its exact end
+	# (#614), with an X past each end and a > before each start.
+	var scroll := time * num("speed", 40.0)
+	var first := _segment(scroll)
+	var last := _segment(scroll + side)
+	for k in range(first, last + 1):
+		var a := k * period() - scroll
+		var b := (k + 1) * period() - num("gap_len", 45.0) - scroll
+		var from := maxf(a, 0.0)
+		var to := minf(b, side)
+		if to - from < 0.5:
+			continue
+		var top := PackedVector2Array()
+		var bottom := PackedVector2Array()
+		var x := from
+		while true:
+			var cy := lane_y(minf(x, to - 0.01) + scroll)
+			top.append(Vector2(x, cy - width() / 2.0))
+			bottom.append(Vector2(x, cy + width() / 2.0))
+			if x >= to:
+				break
+			x = minf(x + 3.0, to)
+		_draw_band(canvas, top, bottom)
+		if b <= side:
+			_draw_end(canvas, top[top.size() - 1], bottom[bottom.size() - 1])
+		if k > 0 and a >= 0.0:
+			_draw_start(canvas, top[0], bottom[0])
 	# The slider: a dark record strip with grooves, and its knob at the
 	# lure's depth, tied to the lure by a faint line (issue #388).
 	var r := slider()
@@ -205,6 +280,21 @@ func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
 		canvas.draw_texture(g, (p + Vector2(6, -6 - g.get_height())).round(), Color(1, 1, 1, 0.35 + 0.65 * pulse))
 
 
+## Past a stretch's end: let go here (#614).
+func _draw_end(canvas: CanvasItem, top: Vector2, bottom: Vector2) -> void:
+	for p in [top, bottom]:
+		var c: Vector2 = p + Vector2(4, 0)
+		canvas.draw_line(c + Vector2(-2, -2), c + Vector2(2, 2), RED, 1.0)
+		canvas.draw_line(c + Vector2(-2, 2), c + Vector2(2, -2), RED, 1.0)
+
+
+## Before a new stretch's start: come back in here (#614).
+func _draw_start(canvas: CanvasItem, top: Vector2, bottom: Vector2) -> void:
+	for p in [top, bottom]:
+		var c: Vector2 = p + Vector2(-4, 0)
+		canvas.draw_polyline(PackedVector2Array([c + Vector2(-2, -2.5), c + Vector2(1, 0), c + Vector2(-2, 2.5)]), GREEN, 1.0)
+
+
 func _draw_band(canvas: CanvasItem, top: PackedVector2Array, bottom: PackedVector2Array) -> void:
 	var band := top.duplicate()
 	var back := bottom.duplicate()
@@ -217,7 +307,11 @@ func _draw_band(canvas: CanvasItem, top: PackedVector2Array, bottom: PackedVecto
 
 ## The touch standard (#333): the finger belongs on the slider, at the
 ## lane's height.
-func finger_aim(at: Vector2, _order := 0, _count := 1) -> Dictionary:
+func finger_aim(at: Vector2, order := 0, _count := 1) -> Dictionary:
+	var rects := band_buttons(FightCatalog.box_gap())
+	if order == 1 and rects.has("Hold"):
+		var r: Rect2 = rects["Hold"]
+		return {"ok": r.has_point(at), "to": r.get_center()}
 	var want := lane_y(world_x(side * LURE_X))
 	var to := Vector2(slider().get_center().x, want)
 	return {"ok": on_slider(at) and absf(at.y - want) <= width() / 2.0, "to": to}

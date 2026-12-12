@@ -309,7 +309,8 @@ func _own_buttons() -> void:
 
 
 ## The fixed-spot games (#600): no cursor; A presses where the player is
-## fixed (Harpoon Swing: the moving aim), and a mouse click lands there too.
+## fixed (Harpoon Swing: its Launch harpoon button since #614), and a mouse
+## click lands there too.
 func _fixed_spot() -> void:
 	_pad.use("pad")
 	var stage := _stage("harpoon_swing")
@@ -319,7 +320,7 @@ func _fixed_spot() -> void:
 	_pad.fake.down1 = true
 	_run(stage, 0.05)
 	var at: Vector2 = stage._touches.get(FightStage.PAD_FINGER, Vector2.INF)
-	_check(at.distance_to(stage.box_rect().position + stage.mode.aim) < 3.0, "fixed spot: A presses on Harpoon Swing's aim")
+	_check(at.distance_to(stage.box_rect().position + stage.mode.button().get_center()) < 3.0, "fixed spot: A presses Harpoon Swing's Launch harpoon")
 	_pad.fake.down1 = false
 	_run(stage, 0.05)
 	stage.free()

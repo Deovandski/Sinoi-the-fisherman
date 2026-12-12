@@ -3116,6 +3116,9 @@ msgstr "命中！"
 msgid "Hive View Hotel"
 msgstr "ハイヴ・ビュー・ホテル"
 
+msgid "Hold"
+msgstr "ホールド"
+
 #. data/achievements.json: sapphire_purse.about
 msgid "Hold a sapphire's worth: 5,000 pearls."
 msgstr "サファイア1つ分を持つ：5,000 パール。"
@@ -3134,10 +3137,6 @@ msgstr "レーンの上で押さえて"
 #. data/road_events.json: ptaina: a choice (a button)
 msgid "Hold on tight"
 msgstr "しっかりつかまる"
-
-#. data/fight_modes.json: depth_lane.hint
-msgid "Hold the strip on the left and slide up and down to keep the lure inside the fish's depth lane. Where the lane breaks, let go; when it comes back, find it and hold again."
-msgstr "左のストリップを押さえて上下にスライドし、ルアーを魚の深さのレーンの中に保とう。レーンが途切れたら離し、戻ってきたら見つけてまた押さえよう。"
 
 #. data/fight_modes.json: cast_length.hint
 msgid "Hold to pay out line, let go to cast. Land the lure inside the ripple: the middle is best."
@@ -3521,6 +3520,9 @@ msgstr "大きな文字"
 
 msgid "Late"
 msgstr "遅い"
+
+msgid "Launch harpoon"
+msgstr "モリを放つ"
 
 #. data/inns.json: names.Wingarest.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Lazy Morning Hotel"
@@ -4533,8 +4535,8 @@ msgid "Own the Fost-lit pavilion."
 msgstr "フォスト灯りの大天幕を持つ。"
 
 #. data/credits.json: attribution_ps (Claude's reply under the footer's joke, smaller)
-msgid "P.S. from Claude: Mid-fix… again. This guy is too ADHD for even me to keep track of, and I’m the one keeping the to-do list."
-msgstr "Claude より追伸：また修正の途中で……。この人の ADHD っぷりは私でも追いきれない。しかも ToDo リストをつけてるのは私なのに。"
+msgid "P.S. from Claude: No. It’s his fault! This guy is too ADHD for even me to keep track of, and I’m the one keeping the to-do list."
+msgstr "Claudeより追伸：いや、彼のせいだ！ こいつはADHDすぎて僕でも追いきれない。しかもToDoリストを管理してるのは僕なのに。"
 
 msgid "Pack the fish first"
 msgstr "先に魚を詰めて"
@@ -5728,6 +5730,10 @@ msgstr "野宿（無料）"
 msgid "Slide Guide"
 msgstr "スライドガイド"
 
+#. data/fight_modes.json: depth_lane.hint
+msgid "Slide up and down the strip on the left to keep the lure inside the fish's depth lane, and press and hold Hold under the box. Where the lane breaks (X), let go; where it comes back (>), find it and hold again."
+msgstr "左のストリップを上下にスライドして、ルアーを魚の深さのレーンの中に保ち、ボックスの下の「ホールド」を押し続けよう。レーンが途切れるところ（X）で離し、また現れるところ（>）で見つけて、もう一度押し続けよう。"
+
 #. data/fight_modes.json: reel_spin.hint
 msgid "Slide your finger around the disc the way the arrows go to reel. When the fish runs, the rim turns red: ease off or the line snaps. When it swims at you, crank fast!"
 msgstr "矢印の向きに円盤の上で指をすべらせて巻く。魚が走ると縁が赤くなる：ゆるめないと糸が切れる。こっちへ泳いできたら、高速で巻け！"
@@ -6307,8 +6313,8 @@ msgid "The %s didn't come out: what went into it is lost."
 msgstr "うまくいかなかった（%s）：使った材料はなくなった。"
 
 #. data/fight_modes.json: harpoon_swing.hint
-msgid "The aim sways over the fish below. Tap to throw when it's over the fish's middle."
-msgstr "照準が下の魚の上で揺れる。魚の真ん中の上に来たらタップして投げよう。"
+msgid "The aim sways over the fish below, side to side or sweeping off one edge and back in the other. Press Launch harpoon when it's over the fish's middle."
+msgstr "照準が下の魚の上で揺れる。左右に往復するときも、片方の端から出て反対側から戻ってくるときもある。魚のど真ん中に来たら「モリを放つ」を押そう。"
 
 #. data/junk.json: junk_rakuja_gel.lore (a line about it)
 msgid "The antifreeze gel squeezed from a Rakuja vine. Rubbed on a fishing reel, it keeps the cold out of the line."

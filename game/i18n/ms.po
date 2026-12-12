@@ -3116,6 +3116,9 @@ msgstr "Kena!"
 msgid "Hive View Hotel"
 msgstr "Hive View Hotel"
 
+msgid "Hold"
+msgstr "Tahan"
+
 #. data/achievements.json: sapphire_purse.about
 msgid "Hold a sapphire's worth: 5,000 pearls."
 msgstr "Simpan senilai satu Sapphire: 5,000 Pearl."
@@ -3134,10 +3137,6 @@ msgstr "Tahan di lorong"
 #. data/road_events.json: ptaina: a choice (a button)
 msgid "Hold on tight"
 msgstr "Pegang kuat-kuat"
-
-#. data/fight_modes.json: depth_lane.hint
-msgid "Hold the strip on the left and slide up and down to keep the lure inside the fish's depth lane. Where the lane breaks, let go; when it comes back, find it and hold again."
-msgstr "Tahan jalur di kiri dan luncur ke atas dan ke bawah supaya umpan kekal dalam lorong kedalaman ikan. Di mana lorong terputus, lepaskan; apabila ia kembali, cari dan tahan semula."
 
 #. data/fight_modes.json: cast_length.hint
 msgid "Hold to pay out line, let go to cast. Land the lure inside the ripple: the middle is best."
@@ -3521,6 +3520,9 @@ msgstr "Teks lebih besar"
 
 msgid "Late"
 msgstr "Lewat"
+
+msgid "Launch harpoon"
+msgstr "Lancar tempuling"
 
 #. data/inns.json: names.Wingarest.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Lazy Morning Hotel"
@@ -4533,8 +4535,8 @@ msgid "Own the Fost-lit pavilion."
 msgstr "Miliki Pavilion bercahaya fost."
 
 #. data/credits.json: attribution_ps (Claude's reply under the footer's joke, smaller)
-msgid "P.S. from Claude: Mid-fix… again. This guy is too ADHD for even me to keep track of, and I’m the one keeping the to-do list."
-msgstr "P.S. daripada Claude: Tengah membaiki… lagi. Orang ini terlalu ADHD sampai saya pun tak dapat ikut, dan sayalah yang simpan senarai tugasan."
+msgid "P.S. from Claude: No. It’s his fault! This guy is too ADHD for even me to keep track of, and I’m the one keeping the to-do list."
+msgstr "P.S. daripada Claude: Tidak. Salah dia! Orang ini terlalu ADHD sampai saya pun tak terkejar, padahal sayalah yang pegang senarai tugasan."
 
 msgid "Pack the fish first"
 msgstr "Masukkan ikan dahulu"
@@ -5728,6 +5730,10 @@ msgstr "Tidur di luar (percuma)"
 msgid "Slide Guide"
 msgstr "Panduan Gelongsor"
 
+#. data/fight_modes.json: depth_lane.hint
+msgid "Slide up and down the strip on the left to keep the lure inside the fish's depth lane, and press and hold Hold under the box. Where the lane breaks (X), let go; where it comes back (>), find it and hold again."
+msgstr "Leretkan ke atas dan ke bawah pada jalur di kiri untuk mengekalkan umpan di dalam lorong kedalaman ikan, dan tekan dan tahan Tahan di bawah kotak. Di mana lorong putus (X), lepaskan; di mana ia muncul semula (>), cari dan tahan lagi."
+
 #. data/fight_modes.json: reel_spin.hint
 msgid "Slide your finger around the disc the way the arrows go to reel. When the fish runs, the rim turns red: ease off or the line snaps. When it swims at you, crank fast!"
 msgstr "Leret jari mengelilingi cakera mengikut arah anak panah untuk menggulung. Bila ikan lari, bibir cakera jadi merah: kendurkan atau tali putus. Bila ia berenang ke arah anda, gulung laju!"
@@ -6307,8 +6313,8 @@ msgid "The %s didn't come out: what went into it is lost."
 msgstr "Tidak menjadi (%s): bahan yang digunakan hilang."
 
 #. data/fight_modes.json: harpoon_swing.hint
-msgid "The aim sways over the fish below. Tap to throw when it's over the fish's middle."
-msgstr "Sasaran berayun di atas ikan di bawah. Ketik untuk membaling bila ia tepat di atas tengah ikan."
+msgid "The aim sways over the fish below, side to side or sweeping off one edge and back in the other. Press Launch harpoon when it's over the fish's middle."
+msgstr "Sasaran berayun di atas ikan di bawah, dari sisi ke sisi atau melintas keluar satu tepi dan masuk semula dari tepi lain. Tekan Lancar tempuling apabila ia tepat di tengah ikan."
 
 #. data/junk.json: junk_rakuja_gel.lore (a line about it)
 msgid "The antifreeze gel squeezed from a Rakuja vine. Rubbed on a fishing reel, it keeps the cold out of the line."

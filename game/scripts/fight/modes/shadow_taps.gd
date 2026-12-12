@@ -17,6 +17,10 @@ extends FightMode
 ## in its lane once it's in the bottom half. Trash (a can, an old boot) floats
 ## down now and then ('trash': its chance with each fish); tapping it costs
 ## more than a ripple ('trash_drain'), and it's fine to let it go by.
+##
+## #614 (Deovandski): "Shadow taps is too easy. Increase spawn of thrash by
+## 30% and speed by 10%": 'trash' 0.12-0.3 became 0.156-0.39 and 'speed'
+## 81.3-154.4 became 89.4-169.8.
 
 ## The other fish colours, in turn: blue, green, rust, purple.
 const FISH_COLOURS := [Color(0.1, 0.25, 0.55), Color(0.1, 0.45, 0.25), Color(0.55, 0.25, 0.1), Color(0.4, 0.15, 0.5)]

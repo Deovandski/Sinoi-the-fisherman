@@ -11,6 +11,9 @@ extends FightMode
 
 const COLS := 7
 const ROWS := 7   # 0 = near bank, ROWS - 1 = far bank
+## Bright enough to stand out from the water on every look (#614).
+const WOOD := Color("d6a26c")
+const BANK := Color("6b4a33")
 
 var col := 3
 var row := 0
@@ -203,12 +206,18 @@ func _safe(c: Vector2i, t: float) -> bool:
 
 
 func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
+	# The river is the box's own water and the driftwood stands out from it
+	# by brightness, so every look (#576) shows the banks, the rows and the
+	# wood apart (#614: on a glowing look the old dark blues, browns and
+	# greens all came out the same, and the river looked empty).
 	var c := cell()
-	canvas.draw_rect(Rect2(0, side - c, side, c), Color("8f563b"))       # near bank
-	canvas.draw_rect(Rect2(0, 0, side, c), Color("3e8948"))               # far bank
+	canvas.draw_rect(Rect2(0, side - c, side, c), BANK)                   # near bank
+	canvas.draw_rect(Rect2(0, 0, side, c), BANK)                          # far bank
+	for r in range(1, ROWS):
+		var edge := side - r * c
+		canvas.draw_line(Vector2(0, edge), Vector2(side, edge), Color(WHITE, 0.25), 1.0)
 	for r in range(1, ROWS - 1):
 		var y := side - (r + 1) * c
-		canvas.draw_rect(Rect2(0, y, side, c), Color("124e89") if r % 2 else Color("0f4277"))
 		var lane: Dictionary = lanes[r]
 		for k in 3:
 			var x := fposmod(time * lane.speed * lane.dir + k * 50.0, side + 10.0) - 5.0
@@ -217,9 +226,9 @@ func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
 			for shift in [0.0, -side * 2.0]:
 				var rect := Rect2(it[0] + shift, y + 2.0, it[1], c - 4.0)
 				if rect.end.x > 0 and rect.position.x < side:
-					canvas.draw_rect(rect, Color("8f563b"))
-					canvas.draw_rect(rect, Color("663931"), false, 1.0)
-	var body := Color("feae34") if _hurt <= 0.0 or fmod(time, 0.15) < 0.08 else Color(RED, 0.6)
+					canvas.draw_rect(rect, WOOD)
+					canvas.draw_rect(rect, WOOD.darkened(0.35), false, 1.0)
+	var body := GOLD if _hurt <= 0.0 or fmod(time, 0.15) < 0.08 else Color(RED, 0.6)
 	var p := Vector2(col_x(col), row_y(row))
 	if not draw_hero(canvas, p, false, _hurt > 0.0 and fmod(time, 0.15) >= 0.08):
 		_draw_fish(canvas, p, c, body)
