@@ -27,6 +27,10 @@
   "en": "This website",
   "t": "هذا الموقع"
  },
+ "3d3a7e19acfe": {
+  "en": "<strong>Show performance</strong> (Home › Debug): if you turn it on, the game keeps that choice in a small file on your device. The graph only measures how long each frame takes while you play; nothing is kept or sent.",
+  "t": "<strong>إظهار الأداء</strong> (الرئيسية › التصحيح): إذا شغّلته، تحفظ اللعبة هذا الاختيار في ملف صغير على جهازك. الرسم يقيس فقط مدة كل إطار أثناء اللعب؛ لا يُحفظ ولا يُرسل شيء."
+ },
  "437feecb8770": {
   "en": "<strong>Controls</strong> (Settings): if you change the controller's buttons, the keys or the button style, or turn on Hold to play, the game keeps your choice in a small file on your device, apart from your save. Nothing is sent; Reset to default deletes it.",
   "t": "<strong>التحكم</strong> (الإعدادات): إذا غيّرت أزرار وحدة التحكم أو المفاتيح أو شكل الأزرار، أو شغّلت «العب بالضغط المستمر»، تحفظ اللعبة اختيارك في ملف صغير على جهازك، منفصلًا عن حفظك. لا يُرسل شيء؛ و«إعادة الافتراضي» تحذفه."
@@ -50,10 +54,6 @@
  "678d413c2f7f": {
   "en": "<strong>Installed web app:</strong> if you install the browser version or play it once, your browser keeps a copy of the game's files (the engine, game data, icons and an offline page, about 40 MB) so it can start with no signal. They're stored only on your device, never sent anywhere, and contain no personal data. The app only checks this website for a newer version of those files. Uninstalling the app or clearing this site's data removes them, along with the browser save.",
   "t": "<strong>تطبيق الويب المثبَّت:</strong> إذا ثبّتّ نسخة المتصفح أو لعبتها مرة واحدة، يحتفظ متصفحك بنسخة من ملفات اللعبة (المحرّك، وبيانات اللعبة، والأيقونات، وصفحة للعمل دون اتصال، نحو 40 MB) حتى تبدأ دون إشارة. تُخزَّن على جهازك فقط، ولا تُرسَل إلى أي مكان، ولا تحتوي على بيانات شخصية. لا يتحقق التطبيق من هذا الموقع إلا لمعرفة وجود نسخة أحدث من تلك الملفات. إلغاء تثبيت التطبيق أو مسح بيانات هذا الموقع يزيلها، ومعها ملف الحفظ في المتصفح."
- },
- "6914e07ba7b9": {
-  "en": "<strong>FPS graph</strong> (Settings): if you turn it on, the game keeps that choice in a small file on your device. The graph only measures how long each frame takes while you play; nothing is kept or sent.",
-  "t": "<strong>رسم معدّل الإطارات</strong> (الإعدادات): إذا شغّلته، تحفظ اللعبة هذا الاختيار في ملف صغير على جهازك. الرسم يقيس فقط مدة كل إطار أثناء اللعب؛ لا يُحفظ ولا يُرسل شيء."
  },
  "7eb60d1025d6": {
   "en": "Open an <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/issues\">issue on GitHub</a>.",

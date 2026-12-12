@@ -1,7 +1,8 @@
 extends SceneTree
-## Settings › FPS graph (issue #550): off by default, kept on the device,
-## shown only during a fight, at the top right under the top bar, and its
-## numbers (frame rate, worst frame, hitches) and colours are right.
+## Home › Debug › Show performance (issue #550): off by default, kept on the
+## device, shown on every screen at the top right under the top bar, a clean
+## count for each screen and each fight, and its numbers (frame rate, worst
+## frame, hitches) and colours are right.
 ##   godot --headless --path game -s res://tests/test_fps_graph.gd
 ## Exits with code 1 on failure.
 
@@ -15,7 +16,7 @@ func _initialize() -> void:
 	var was: bool = _graph.on
 	_numbers()
 	_setting()
-	await _only_in_fights()
+	await _everywhere()
 	_graph.set_on(was)
 	if _failures == 0:
 		print("All FPS graph tests passed.")
@@ -47,25 +48,22 @@ func _setting() -> void:
 	_check(_graph.load_on(), "on is kept on the device")
 
 
-func _only_in_fights() -> void:
+func _everywhere() -> void:
 	_graph.set_on(true)
 	_graph._process(1.0 / 60.0)
-	_check(not _graph._graph.visible, "no fight on screen: no graph")
-	var stage := FightStage.new()
-	stage.size = Vector2(180, 274)
-	root.add_child(stage)
-	stage.play(FightCatalog.create("tap_tempo", stage.pad_side(), {"seed": 1}, 0.5))
-	for i in 5:
-		_graph._process(1.0 / 60.0)
-	_check(_graph._graph.visible, "a fight on screen: the graph shows")
+	_check(_graph._graph.visible, "on: the graph shows on any screen, not just in a fight")
 	var view: Vector2 = _graph._graph.get_viewport_rect().size
 	var r: Rect2 = Rect2(_graph._graph.position, _graph._graph.size)
 	_check(r.end.x <= view.x and r.position.x > view.x / 2.0 and is_equal_approx(r.position.y, _graph.TOP), "top right, under the top bar (%s)" % r)
 	_check(_graph._graph.mouse_filter == Control.MOUSE_FILTER_IGNORE, "it never takes a touch")
-	stage.demo = true
+	_graph.record(80.0)
+	_check(_graph.hitches() == 1, "a slow frame counts")
+	var stage := FightStage.new()
+	stage.size = Vector2(180, 274)
+	root.add_child(stage)
+	stage.play(FightCatalog.create("tap_tempo", stage.pad_side(), {"seed": 1}, 0.5))
 	_graph._process(1.0 / 60.0)
-	_check(not _graph._graph.visible, "the Demo isn't a fight")
-	stage.demo = false
+	_check(_graph.hitches() == 0 and _graph._frames.size() == 1, "a fight starts its own count")
 	_graph.set_on(false)
 	_graph._process(1.0 / 60.0)
 	_check(not _graph._graph.visible, "off: no graph, even in a fight")

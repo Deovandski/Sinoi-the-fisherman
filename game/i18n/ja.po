@@ -136,6 +136,9 @@ msgstr "誰かが水に落とした金の指輪。"
 msgid "A Good Tent"
 msgstr "いいテント"
 
+msgid "A graph of the frames at the top right of every screen: green is smooth, red is a hitch."
+msgstr "どの画面でも右上にフレームのグラフを表示：緑はなめらか、赤はカクつき。"
+
 #. data/fish.json: tainhamu.description
 msgid "A greedy dock mullet. Keep up with it, then shake loose whatever it swallowed."
 msgstr "食い意地の張った波止場のボラ。ついて行き、飲み込んだものを振り出せ。"
@@ -2364,9 +2367,6 @@ msgstr "四季"
 msgid "Four tabs: room for 16 Sanbi."
 msgstr "タブ4つ：サンビ16匹分。"
 
-msgid "FPS graph"
-msgstr "FPSグラフ"
-
 msgid "Free"
 msgstr "無料"
 
@@ -3134,9 +3134,6 @@ msgstr "%sで。"
 
 msgid "In a fight, finger 1 moves with {btn:stick1} and finger 2 with {btn:stick2}. Out of one, {btn:stick2} moves a pointer. Press a button below, then the new one."
 msgstr "ファイト中は {btn:stick1} で指 1、{btn:stick2} で指 2 を動かします。それ以外では {btn:stick2} でポインターを動かします。下のボタンを押してから、新しいボタンを押してください。"
-
-msgid "In every fight, a graph of the frames at the top right: green is smooth, red is a hitch."
-msgstr "ファイト中、右上にフレームのグラフを表示：緑はなめらか、赤はカクつき。"
 
 #, c-format
 msgid "In Fost Run, about 1 fish in %d is a shiny one."
@@ -5373,6 +5370,10 @@ msgstr "パールが足りない？フォーウェイ大使館が貸してくれ
 #. data/sinoi_lines.json: Sinoi mumbles (wait). It means: Should have stayed in bed. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Shou’ve’stay’d’in’bed’"
 msgstr "ね’て’りゃ’よ’かっ’た’"
+
+#, c-format
+msgid "Show performance: %s"
+msgstr "パフォーマンス表示：%s"
 
 msgid "Show what the game adds"
 msgstr "ゲームが追加する内容を表示"

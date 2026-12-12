@@ -136,6 +136,9 @@ msgstr "Ein goldener Ring, den jemand im Wasser verloren hat."
 msgid "A Good Tent"
 msgstr "Ein gutes Zelt"
 
+msgid "A graph of the frames at the top right of every screen: green is smooth, red is a hitch."
+msgstr "Eine Grafik der Bilder oben rechts auf jedem Bildschirm: Grün ist flüssig, Rot ist ein Ruckler."
+
 #. data/fish.json: tainhamu.description
 msgid "A greedy dock mullet. Keep up with it, then shake loose whatever it swallowed."
 msgstr "Eine gierige Hafenmeeräsche. Bleib dran und schüttel heraus, was sie verschluckt hat."
@@ -2398,9 +2401,6 @@ msgstr "Vier Jahreszeiten"
 msgid "Four tabs: room for 16 Sanbi."
 msgstr "Vier Tabs: Platz für 16 Sanbi."
 
-msgid "FPS graph"
-msgstr "FPS-Grafik"
-
 msgid "Free"
 msgstr "Gratis"
 
@@ -3175,9 +3175,6 @@ msgstr "In %s."
 
 msgid "In a fight, finger 1 moves with {btn:stick1} and finger 2 with {btn:stick2}. Out of one, {btn:stick2} moves a pointer. Press a button below, then the new one."
 msgstr "Im Kampf bewegt {btn:stick1} Finger 1 und {btn:stick2} Finger 2. Außerhalb bewegt {btn:stick2} einen Zeiger. Drück unten eine Taste und dann die neue."
-
-msgid "In every fight, a graph of the frames at the top right: green is smooth, red is a hitch."
-msgstr "In jedem Kampf eine Grafik der Bilder oben rechts: Grün ist flüssig, Rot ist ein Ruckler."
 
 #, c-format
 msgid "In Fost Run, about 1 fish in %d is a shiny one."
@@ -5423,6 +5420,10 @@ msgstr "Zu wenig Pearls? Die Forway-Botschaft verleiht."
 #. data/sinoi_lines.json: Sinoi mumbles (wait). It means: Should have stayed in bed. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Shou’ve’stay’d’in’bed’"
 msgstr "Hätt’im’Bett’bleib’n’soll’n’"
+
+#, c-format
+msgid "Show performance: %s"
+msgstr "Leistung anzeigen: %s"
 
 msgid "Show what the game adds"
 msgstr "Zeigen, was das Spiel anhängt"

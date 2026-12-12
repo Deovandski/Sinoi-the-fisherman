@@ -136,6 +136,9 @@ msgstr "Cincin emas yang hilang di dalam air."
 msgid "A Good Tent"
 msgstr "Khemah yang Baik"
 
+msgid "A graph of the frames at the top right of every screen: green is smooth, red is a hitch."
+msgstr "Graf bingkai di penjuru kanan atas setiap skrin: hijau lancar, merah tersekat."
+
 #. data/fish.json: tainhamu.description
 msgid "A greedy dock mullet. Keep up with it, then shake loose whatever it swallowed."
 msgstr "Ikan belanak dermaga yang gelojoh. Ikut rapat, kemudian goncang keluar apa yang ditelannya."
@@ -2364,9 +2367,6 @@ msgstr "Empat Musim"
 msgid "Four tabs: room for 16 Sanbi."
 msgstr "Empat tab: muat 16 Sanbi."
 
-msgid "FPS graph"
-msgstr "Graf FPS"
-
 msgid "Free"
 msgstr "Percuma"
 
@@ -3134,9 +3134,6 @@ msgstr "Di %s."
 
 msgid "In a fight, finger 1 moves with {btn:stick1} and finger 2 with {btn:stick2}. Out of one, {btn:stick2} moves a pointer. Press a button below, then the new one."
 msgstr "Semasa bertarung, {btn:stick1} menggerakkan jari 1 dan {btn:stick2} jari 2. Di luar pertarungan, {btn:stick2} menggerakkan penuding. Tekan butang di bawah, kemudian butang baharu."
-
-msgid "In every fight, a graph of the frames at the top right: green is smooth, red is a hitch."
-msgstr "Dalam setiap pertarungan, graf bingkai di penjuru kanan atas: hijau lancar, merah tersekat."
 
 #, c-format
 msgid "In Fost Run, about 1 fish in %d is a shiny one."
@@ -5373,6 +5370,10 @@ msgstr "Tak cukup Pearl? Kedutaan Forway memberi pinjaman."
 #. data/sinoi_lines.json: Sinoi mumbles (wait). It means: Should have stayed in bed. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Shou’ve’stay’d’in’bed’"
 msgstr "Pa’tut’nya’ti’dur’je’"
+
+#, c-format
+msgid "Show performance: %s"
+msgstr "Tunjuk prestasi: %s"
 
 msgid "Show what the game adds"
 msgstr "Tunjukkan apa yang permainan tambah"

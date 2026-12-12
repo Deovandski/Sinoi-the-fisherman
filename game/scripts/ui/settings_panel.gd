@@ -23,7 +23,6 @@ func build() -> void:
 	box.add_child(_battery_row())
 	box.add_child(_controls_row())
 	box.add_child(_hold_row())
-	box.add_child(_fps_row())
 	box.add_child(_report_row())
 	var done := Button.new()
 	done.text = tr("Done")
@@ -172,29 +171,6 @@ func _hold_row() -> VBoxContainer:
 		show.call(on))
 	col.add_child(flip)
 	col.add_child(label(tr("Shake and follow games play by holding a finger down."), 7, Color("9fc3d6"), true))
-	return col
-
-
-## FPS graph (issue #550): a frame-time graph during fights, to find hitches
-## on each device. Kept on the device (FpsGraph, user://debug.json).
-func _fps_row() -> VBoxContainer:
-	var col := VBoxContainer.new()
-	col.add_theme_constant_override("separation", 1)
-	var head := HBoxContainer.new()
-	var title := label(tr("FPS graph"), 8, Color("eef6fa"))
-	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(title)
-	var graph := get_node("/root/FpsGraph")
-	var flip := FitButton.new("", 7)
-	flip.toggle_mode = true
-	flip.button_pressed = bool(graph.on)
-	flip.text = _on_off(flip.button_pressed)
-	flip.toggled.connect(func(on: bool):
-		graph.set_on(on)
-		flip.text = _on_off(on))
-	head.add_child(flip)
-	col.add_child(head)
-	col.add_child(label(tr("In every fight, a graph of the frames at the top right: green is smooth, red is a hitch."), 7, Color("9fc3d6"), true))
 	return col
 
 

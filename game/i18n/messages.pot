@@ -152,6 +152,10 @@ msgstr ""
 msgid "A Good Tent"
 msgstr ""
 
+#: scripts/debug_menu.gd
+msgid "A graph of the frames at the top right of every screen: green is smooth, red is a hitch."
+msgstr ""
+
 #. data/fish.json: tainhamu.description
 msgid "A greedy dock mullet. Keep up with it, then shake loose whatever it swallowed."
 msgstr ""
@@ -2801,10 +2805,6 @@ msgstr ""
 msgid "Four tabs: room for 16 Sanbi."
 msgstr ""
 
-#: scripts/ui/settings_panel.gd
-msgid "FPS graph"
-msgstr ""
-
 #: scripts/play_map.gd
 #: scripts/ui/road_event_card.gd
 msgid "Free"
@@ -3674,10 +3674,6 @@ msgstr ""
 
 #: scripts/ui/controls_panel.gd
 msgid "In a fight, finger 1 moves with {btn:stick1} and finger 2 with {btn:stick2}. Out of one, {btn:stick2} moves a pointer. Press a button below, then the new one."
-msgstr ""
-
-#: scripts/ui/settings_panel.gd
-msgid "In every fight, a graph of the frames at the top right: green is smooth, red is a hitch."
 msgstr ""
 
 #: scripts/play_map.gd
@@ -4955,6 +4951,7 @@ msgstr ""
 msgid "Of course Ganyrami's fish is a thief: rings, buttons, Pearls, lures. Fishermen follow them home to their rock nests."
 msgstr ""
 
+#: scripts/debug_menu.gd
 #: scripts/ui/controls_panel.gd
 #: scripts/ui/settings_panel.gd
 msgid "Off"
@@ -5013,6 +5010,7 @@ msgstr ""
 msgid "Ol’bon’s… *cough*"
 msgstr ""
 
+#: scripts/debug_menu.gd
 #: scripts/ui/controls_panel.gd
 #: scripts/ui/settings_panel.gd
 msgid "On"
@@ -6351,6 +6349,11 @@ msgstr ""
 
 #. data/sinoi_lines.json: Sinoi mumbles (wait). It means: Should have stayed in bed. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Shou’ve’stay’d’in’bed’"
+msgstr ""
+
+#: scripts/debug_menu.gd
+#, c-format
+msgid "Show performance: %s"
 msgstr ""
 
 #: scripts/ui/report_panel.gd

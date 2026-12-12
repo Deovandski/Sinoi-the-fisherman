@@ -1,11 +1,12 @@
 extends Node
-## Settings › FPS graph (issue #550; Deovandski, 2026-12-11: "show fps on a
-## graph … under all fight modes … to be able to live debug on different
-## devices"). While any fish game or land game is on screen, a small graph
-## in the top right, under the top bar: the last second of frames, one bar
-## each, coloured by how long the frame took (green up to 17 ms, yellow up to
+## Home › Debug › Show performance (issue #550; Deovandski, 2026-12-11:
+## "show fps on a graph … to be able to live debug on different devices",
+## then "add the performance graph … everywhere if 'Show performance' is
+## activated on the debug menu"). On every screen, a small graph in the top
+## right, under the top bar: the last second of frames, one bar each,
+## coloured by how long the frame took (green up to 17 ms, yellow up to
 ## 33 ms, red past that: a hitch), with the frame rate, the worst frame and
-## how many hitches there were since the fight began.
+## how many hitches there were since this screen (or this fight) began.
 ##
 ## It never takes a touch, and with the setting off it does nothing but
 ## check the setting once a frame. The choice is kept on the device in
@@ -36,6 +37,7 @@ var _frames: Array[float] = []   # milliseconds, oldest first
 var _worst := 0.0
 var _hitches := 0
 var _fighting := false
+var _screen := 0                 # the screen on show (its instance id)
 
 
 func _ready() -> void:
@@ -56,14 +58,14 @@ func _process(delta: float) -> void:
 		if _graph.visible:
 			_graph.visible = false
 		return
+	# Each screen, and each fight, starts with a clean count.
 	var fighting := _any_fight()
-	if fighting != _fighting:
+	var scene := get_tree().current_scene
+	var screen := scene.get_instance_id() if scene != null else 0
+	if fighting != _fighting or screen != _screen:
 		_fighting = fighting
-		reset()   # each fight starts with a clean count
-	if not fighting:
-		if _graph.visible:
-			_graph.visible = false
-		return
+		_screen = screen
+		reset()
 	record(delta * 1000.0)
 	_place()
 	_graph.visible = true
@@ -161,7 +163,7 @@ static func load_on() -> bool:
 	return data is Dictionary and bool(data.get("fps_graph", false))
 
 
-## Settings › FPS graph: on or off, kept on this device.
+## Home › Debug › Show performance: on or off, kept on this device.
 func set_on(value: bool) -> void:
 	on = value
 	reset()

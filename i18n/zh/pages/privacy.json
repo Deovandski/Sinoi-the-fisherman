@@ -27,6 +27,10 @@
   "en": "This website",
   "t": "本网站"
  },
+ "3d3a7e19acfe": {
+  "en": "<strong>Show performance</strong> (Home › Debug): if you turn it on, the game keeps that choice in a small file on your device. The graph only measures how long each frame takes while you play; nothing is kept or sent.",
+  "t": "<strong>显示性能</strong>（主页 › 调试）：如果你打开它，游戏会把这个选择保存在你设备上的一个小文件里。这个图只测量你玩的时候每一帧花了多久；不会保存或发送任何内容。"
+ },
  "437feecb8770": {
   "en": "<strong>Controls</strong> (Settings): if you change the controller's buttons, the keys or the button style, or turn on Hold to play, the game keeps your choice in a small file on your device, apart from your save. Nothing is sent; Reset to default deletes it.",
   "t": "<strong>操作</strong>（设置）：如果你更改了手柄按键、键盘按键或按键样式，或打开“按住来玩”，游戏会把你的选择保存在你设备上的一个小文件里，与存档分开。不会发送任何内容；“恢复默认”会删除它。"
@@ -50,10 +54,6 @@
  "678d413c2f7f": {
   "en": "<strong>Installed web app:</strong> if you install the browser version or play it once, your browser keeps a copy of the game's files (the engine, game data, icons and an offline page, about 40 MB) so it can start with no signal. They're stored only on your device, never sent anywhere, and contain no personal data. The app only checks this website for a newer version of those files. Uninstalling the app or clearing this site's data removes them, along with the browser save.",
   "t": "<strong>已安装的网页应用：</strong>如果你安装了浏览器版或玩过一次，浏览器会保留一份游戏文件的副本（引擎、游戏数据、图标和一个离线页面，约 40 MB），以便在没有信号时也能启动。这些文件只保存在你的设备上，从不发送到任何地方，也不包含任何个人数据。应用只会向本网站检查这些文件是否有新版本。卸载应用或清除本站数据会删除它们，连同浏览器中的存档一起。"
- },
- "6914e07ba7b9": {
-  "en": "<strong>FPS graph</strong> (Settings): if you turn it on, the game keeps that choice in a small file on your device. The graph only measures how long each frame takes while you play; nothing is kept or sent.",
-  "t": "<strong>帧率图</strong>（设置）：如果你打开它，游戏会把这个选择保存在你设备上的一个小文件里。这个图只测量你玩的时候每一帧花了多久；不会保存或发送任何内容。"
  },
  "7eb60d1025d6": {
   "en": "Open an <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/issues\">issue on GitHub</a>.",

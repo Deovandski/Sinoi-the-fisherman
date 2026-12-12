@@ -27,6 +27,10 @@
   "en": "This website",
   "t": "Ce site"
  },
+ "3d3a7e19acfe": {
+  "en": "<strong>Show performance</strong> (Home › Debug): if you turn it on, the game keeps that choice in a small file on your device. The graph only measures how long each frame takes while you play; nothing is kept or sent.",
+  "t": "<strong>Afficher les performances</strong> (Accueil › Débogage) : si tu l'actives, le jeu garde ce choix dans un petit fichier sur ton appareil. Le graphique mesure seulement combien de temps prend chaque image pendant que tu joues ; rien n'est gardé ni envoyé."
+ },
  "437feecb8770": {
   "en": "<strong>Controls</strong> (Settings): if you change the controller's buttons, the keys or the button style, or turn on Hold to play, the game keeps your choice in a small file on your device, apart from your save. Nothing is sent; Reset to default deletes it.",
   "t": "<strong>Commandes</strong> (Réglages) : si tu changes les boutons de la manette, les touches ou le style des boutons, ou si tu actives Maintenir pour jouer, le jeu garde ton choix dans un petit fichier sur ton appareil, à part de ta sauvegarde. Rien n'est envoyé ; Réinitialiser le supprime."
@@ -50,10 +54,6 @@
  "678d413c2f7f": {
   "en": "<strong>Installed web app:</strong> if you install the browser version or play it once, your browser keeps a copy of the game's files (the engine, game data, icons and an offline page, about 40 MB) so it can start with no signal. They're stored only on your device, never sent anywhere, and contain no personal data. The app only checks this website for a newer version of those files. Uninstalling the app or clearing this site's data removes them, along with the browser save.",
   "t": "<strong>Appli web installée :</strong> si tu installes la version navigateur ou que tu y joues une fois, ton navigateur garde une copie des fichiers du jeu (le moteur, les données du jeu, les icônes et une page hors ligne, environ 40 Mo) pour pouvoir démarrer sans réseau. Ils sont stockés uniquement sur ton appareil, ne sont jamais envoyés nulle part et ne contiennent aucune donnée personnelle. L'appli demande seulement à ce site s'il existe une version plus récente de ces fichiers. Désinstaller l'appli ou effacer les données de ce site les supprime, avec la sauvegarde du navigateur."
- },
- "6914e07ba7b9": {
-  "en": "<strong>FPS graph</strong> (Settings): if you turn it on, the game keeps that choice in a small file on your device. The graph only measures how long each frame takes while you play; nothing is kept or sent.",
-  "t": "<strong>Graphique des FPS</strong> (Réglages) : si tu l'actives, le jeu garde ce choix dans un petit fichier sur ton appareil. Le graphique mesure seulement combien de temps prend chaque image pendant que tu joues ; rien n'est gardé ni envoyé."
  },
  "7eb60d1025d6": {
   "en": "Open an <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/issues\">issue on GitHub</a>.",
