@@ -281,6 +281,10 @@ msgid_plural "A nari gel that gives Sinoi someone else's face for %d nights: the
 msgstr[0] ""
 msgstr[1] ""
 
+#. data/styles.json: rope.about (a look sold at a style shop)
+msgid "A navy panel in a rope frame, with brass knots on the corners."
+msgstr ""
+
 #: scripts/fight/modes/knot_tying.gd
 msgid "A neat knot!"
 msgstr ""
@@ -1199,12 +1203,17 @@ msgstr ""
 msgid "Buy Fake Skin: %s"
 msgstr ""
 
+#: scripts/ui/explainers.gd
+msgid "Buy new looks with balls: other buttons for the whole game. They don't take up backpack space, and you can switch back any time. Each kingdom sells its own."
+msgstr ""
+
 #: scripts/shark_screen.gd
 #, c-format
 msgid "Buy time: %s"
 msgstr ""
 
 #: scripts/market_screen.gd
+#: scripts/style_shop_screen.gd
 #, c-format
 msgid "Buy: %s"
 msgstr ""
@@ -2219,6 +2228,10 @@ msgstr ""
 
 #. data/inns.json: names.Sundeath.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Drenched in Perfume Hotel"
+msgstr ""
+
+#. data/styles.json: driftwood.name (a look sold at a style shop)
+msgid "Driftwood"
 msgstr ""
 
 #. data/roundies.json: cocona_shell.about
@@ -3715,6 +3728,10 @@ msgstr ""
 msgid "In town"
 msgstr ""
 
+#: scripts/style_shop_screen.gd
+msgid "In use"
+msgstr ""
+
 #: scripts/fight/modes/cast_length.gd
 #: scripts/fight/modes/slingshot_cast.gd
 msgid "In!"
@@ -4341,6 +4358,7 @@ msgstr ""
 #: scripts/roundie_screen.gd
 #: scripts/shark_screen.gd
 #: scripts/sinoi_screen.gd
+#: scripts/style_shop_screen.gd
 #: scripts/trip_screen.gd
 msgid "< Map"
 msgstr ""
@@ -4654,6 +4672,10 @@ msgstr ""
 msgid "New bounties every day, and every embassy posts its own."
 msgstr ""
 
+#: scripts/style_shop_screen.gd
+msgid "New looks, paid in balls. They don't take up backpack space, and you can switch back any time."
+msgstr ""
+
 #. data/inns.json: names.Ganyrami.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "New Name Inn"
 msgstr ""
@@ -4858,6 +4880,10 @@ msgstr ""
 
 #: scripts/journal_screen.gd
 msgid "Not caught yet."
+msgstr ""
+
+#: scripts/style_shop_screen.gd
+msgid "Not enough balls."
 msgstr ""
 
 #: scripts/map/market_counter.gd
@@ -5413,6 +5439,10 @@ msgstr ""
 msgid "Plain"
 msgstr ""
 
+#. data/styles.json: driftwood.about (a look sold at a style shop)
+msgid "Planks from the shore, nails and all."
+msgstr ""
+
 #: scripts/land_test.gd
 #: scripts/main.gd
 #: scripts/road_test.gd
@@ -5554,6 +5584,10 @@ msgstr ""
 
 #. data/gear.json: camp_oiled_tent.about
 msgid "Rain runs right off it. Sinoi wakes up dry and rested."
+msgstr ""
+
+#. data/styles.json: sea_glass.about (a look sold at a style shop)
+msgid "Raised blue keys, like glass worn smooth by the sea."
 msgstr ""
 
 #. data/junk.json: junk_rakuja_gel.name (junk or treasure from the World Lore)
@@ -5794,6 +5828,10 @@ msgstr ""
 
 #: scripts/ui/explainers.gd
 msgid "Room"
+msgstr ""
+
+#. data/styles.json: rope.name (a look sold at a style shop)
+msgid "Rope & brass"
 msgstr ""
 
 #: scripts/debug_menu.gd
@@ -6185,6 +6223,10 @@ msgstr ""
 
 #. data/road_events.json: sea_fog.title (an event on the road; kid friendly, plain words)
 msgid "Sea fog"
+msgstr ""
+
+#. data/styles.json: sea_glass.name (a look sold at a style shop)
+msgid "Sea glass"
 msgstr ""
 
 #. data/achievements.json: sea_legs.name
@@ -6957,6 +6999,16 @@ msgstr ""
 #: scripts/fish_test.gd
 #, c-format
 msgid "Streak %d (best %d)"
+msgstr ""
+
+#: scripts/play_map.gd
+#: scripts/style_shop_screen.gd
+#: scripts/ui/explainers.gd
+msgid "Style shop"
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Styles"
 msgstr ""
 
 #. data/calendar.json: season
@@ -7996,6 +8048,10 @@ msgstr ""
 
 #: scripts/fight/modes/ice_jig.gd
 msgid "Up through the ice!"
+msgstr ""
+
+#: scripts/style_shop_screen.gd
+msgid "Use"
 msgstr ""
 
 #: scripts/backpack/pack_overlay.gd

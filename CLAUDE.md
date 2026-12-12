@@ -245,6 +245,7 @@ godot --headless --path game -s res://tests/test_shiny.gd                  # shi
 godot --headless --path game -s res://tests/test_bug_report.gd             # Report issue: a crash noticed at the next start, the last errors kept, a prefilled GitHub issue (issue #475)
 godot --headless --path game -s res://tests/test_junk.gd                    # junk and treasure on the line, End Lake, junk bounties, stone buyers and the net (issue #349)
 godot --headless --path game -s res://tests/test_crafting.gd                # crafting: recipes from the junk, an energy bar and a timehunk, quality from the clock, lost on a fail, cut bait and Rakuja gel (issue #351)
+godot --headless --path game -s res://tests/test_styles.gd                  # the style shop: Forway sells the Sea glass and Rope & brass buttons, bought with balls, kept over a game over (issue #581)
 godot --headless --path game res://tests/smoke_scenes.tscn                  # opens every screen with the autoloads on; look for SMOKE OK and no SCRIPT ERROR
 godot --headless --path game res://tests/back_nav.tscn                      # back (Android / browser) goes back a screen; look for BACK OK
 godot --headless --path game res://tests/lifecycle.tscn                     # going to the background saves and mutes; look for LIFECYCLE OK

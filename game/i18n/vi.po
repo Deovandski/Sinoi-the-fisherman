@@ -255,6 +255,10 @@ msgid "A nari gel that gives Sinoi someone else's face for %d night: the days la
 msgid_plural "A nari gel that gives Sinoi someone else's face for %d nights: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
 msgstr[0] "Một loại nari gel cho Sinoi khuôn mặt của người khác trong %d đêm: số ngày trễ hạn ngừng tính. Mỗi lần dùng gel làm bọn cho vay giận hơn, và khi nguy hiểm cao chúng vẫn tìm ra ông."
 
+#. data/styles.json: rope.about (a look sold at a style shop)
+msgid "A navy panel in a rope frame, with brass knots on the corners."
+msgstr "Một tấm bảng xanh đậm trong khung dây thừng, bốn góc có nút đồng thau."
+
 msgid "A neat knot!"
 msgstr "Nút thắt gọn gàng!"
 
@@ -1039,6 +1043,9 @@ msgstr "Kiểu nút"
 #, c-format
 msgid "Buy Fake Skin: %s"
 msgstr "Mua Fake Skin: %s"
+
+msgid "Buy new looks with balls: other buttons for the whole game. They don't take up backpack space, and you can switch back any time. Each kingdom sells its own."
+msgstr "Mua diện mạo mới bằng bi: kiểu nút khác cho cả trò chơi. Chúng không chiếm chỗ trong ba lô, và bạn có thể đổi lại bất cứ lúc nào. Mỗi vương quốc bán kiểu riêng."
 
 #, c-format
 msgid "Buy time: %s"
@@ -1873,6 +1880,10 @@ msgstr "%d"
 #. data/inns.json: names.Sundeath.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Drenched in Perfume Hotel"
 msgstr "Drenched in Perfume Hotel"
+
+#. data/styles.json: driftwood.name (a look sold at a style shop)
+msgid "Driftwood"
+msgstr "Gỗ trôi"
 
 #. data/roundies.json: cocona_shell.about
 msgid "Drinks in the cities come in these; when you're done, you let it float away downstream."
@@ -3166,6 +3177,9 @@ msgstr "Vào vợt!"
 msgid "In town"
 msgstr "Trong thị trấn"
 
+msgid "In use"
+msgstr "Đang dùng"
+
 msgid "In!"
 msgstr "Vào!"
 
@@ -3945,6 +3959,9 @@ msgstr "Chưa’thấy’bao’giờ’"
 msgid "New bounties every day, and every embassy posts its own."
 msgstr "Tiền thưởng mới mỗi ngày, mỗi đại sứ quán có phần riêng."
 
+msgid "New looks, paid in balls. They don't take up backpack space, and you can switch back any time."
+msgstr "Diện mạo mới, trả bằng bi. Không chiếm chỗ trong ba lô, và bạn có thể đổi lại bất cứ lúc nào."
+
 #. data/inns.json: names.Ganyrami.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "New Name Inn"
 msgstr "New Name Inn"
@@ -4113,6 +4130,9 @@ msgstr "Không phải cá"
 
 msgid "Not caught yet."
 msgstr "Chưa câu được."
+
+msgid "Not enough balls."
+msgstr "Không đủ bi."
 
 msgid "Not enough money for it yet"
 msgstr "Chưa đủ tiền"
@@ -4570,6 +4590,10 @@ msgstr "Trận vật lộn tạm cho loài cá chính truyện. Đuổi theo v�
 msgid "Plain"
 msgstr "Trơn"
 
+#. data/styles.json: driftwood.about (a look sold at a style shop)
+msgid "Planks from the shore, nails and all."
+msgstr "Tấm ván nhặt ngoài bờ, còn nguyên cả đinh."
+
 msgid "Play"
 msgstr "Chơi"
 
@@ -4691,6 +4715,10 @@ msgstr "Mưa"
 #. data/gear.json: camp_oiled_tent.about
 msgid "Rain runs right off it. Sinoi wakes up dry and rested."
 msgstr "Mưa trôi tuột đi. Sinoi thức dậy khô ráo và khỏe khoắn."
+
+#. data/styles.json: sea_glass.about (a look sold at a style shop)
+msgid "Raised blue keys, like glass worn smooth by the sea."
+msgstr "Phím xanh nổi, như mảnh kính được biển mài nhẵn."
 
 #. data/junk.json: junk_rakuja_gel.name (junk or treasure from the World Lore)
 #. data/crafting.json: rakuja_gel.name (a recipe: something Sinoi makes out of junk)
@@ -4891,6 +4919,10 @@ msgstr "Cần câu"
 
 msgid "Room"
 msgstr "Chỗ"
+
+#. data/styles.json: rope.name (a look sold at a style shop)
+msgid "Rope & brass"
+msgstr "Dây thừng & đồng thau"
 
 msgid "Rough"
 msgstr "Ngủ ngoài trời"
@@ -5232,6 +5264,10 @@ msgstr "*nguệch ngoạc*"
 #. data/road_events.json: sea_fog.title (an event on the road; kid friendly, plain words)
 msgid "Sea fog"
 msgstr "Sương mù trên biển"
+
+#. data/styles.json: sea_glass.name (a look sold at a style shop)
+msgid "Sea glass"
+msgstr "Kính biển"
 
 #. data/achievements.json: sea_legs.name
 msgid "Sea Legs"
@@ -5868,6 +5904,12 @@ msgstr "Cốt truyện"
 #, c-format
 msgid "Streak %d (best %d)"
 msgstr "Chuỗi %d (cao nhất %d)"
+
+msgid "Style shop"
+msgstr "Tiệm kiểu dáng"
+
+msgid "Styles"
+msgstr "Kiểu dáng"
 
 #. data/calendar.json: season
 msgid "Summer"
@@ -6752,6 +6794,9 @@ msgstr "Đã mở khóa: %s"
 
 msgid "Up through the ice!"
 msgstr "Lên xuyên qua lớp băng!"
+
+msgid "Use"
+msgstr "Dùng"
 
 msgid "Used by himself"
 msgstr "Cậu tự dùng"

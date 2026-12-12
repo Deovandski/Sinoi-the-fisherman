@@ -255,6 +255,10 @@ msgid "A nari gel that gives Sinoi someone else's face for %d night: the days la
 msgid_plural "A nari gel that gives Sinoi someone else's face for %d nights: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
 msgstr[0] "시노이에게 %d일 밤 동안 다른 사람의 얼굴을 주는 나리 젤: 늦은 날짜가 더 이상 세어지지 않아요. 젤을 쓸 때마다 사채업자들은 더 화가 나고, 위험이 높으면 그래도 그를 찾아내요."
 
+#. data/styles.json: rope.about (a look sold at a style shop)
+msgid "A navy panel in a rope frame, with brass knots on the corners."
+msgstr "밧줄 테두리에 남색 판, 네 귀퉁이엔 놋쇠 매듭."
+
 msgid "A neat knot!"
 msgstr "깔끔한 매듭!"
 
@@ -1039,6 +1043,9 @@ msgstr "버튼 모양"
 #, c-format
 msgid "Buy Fake Skin: %s"
 msgstr "페이크 스킨 사기: %s"
+
+msgid "Buy new looks with balls: other buttons for the whole game. They don't take up backpack space, and you can switch back any time. Each kingdom sells its own."
+msgstr "공으로 새 모습을 사요: 게임 전체의 버튼이 바뀌어요. 배낭 자리를 차지하지 않고, 언제든 되돌릴 수 있어요. 왕국마다 파는 게 달라요."
 
 #, c-format
 msgid "Buy time: %s"
@@ -1873,6 +1880,10 @@ msgstr "%d일"
 #. data/inns.json: names.Sundeath.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Drenched in Perfume Hotel"
 msgstr "드렌치드 인 퍼퓸 호텔"
+
+#. data/styles.json: driftwood.name (a look sold at a style shop)
+msgid "Driftwood"
+msgstr "유목"
 
 #. data/roundies.json: cocona_shell.about
 msgid "Drinks in the cities come in these; when you're done, you let it float away downstream."
@@ -3166,6 +3177,9 @@ msgstr "그물에 들어왔다!"
 msgid "In town"
 msgstr "마을 안"
 
+msgid "In use"
+msgstr "사용 중"
+
 msgid "In!"
 msgstr "들어갔다!"
 
@@ -3945,6 +3959,9 @@ msgstr "첨’보’는’놈’"
 msgid "New bounties every day, and every embassy posts its own."
 msgstr "현상금은 매일 바뀌고, 대사관마다 달라요."
 
+msgid "New looks, paid in balls. They don't take up backpack space, and you can switch back any time."
+msgstr "새 모습, 공으로 내요. 배낭 자리를 차지하지 않고, 언제든 되돌릴 수 있어요."
+
 #. data/inns.json: names.Ganyrami.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "New Name Inn"
 msgstr "뉴 네임 인"
@@ -4113,6 +4130,9 @@ msgstr "물고기가 아니야"
 
 msgid "Not caught yet."
 msgstr "아직 못 잡았어요."
+
+msgid "Not enough balls."
+msgstr "공이 모자라요."
 
 msgid "Not enough money for it yet"
 msgstr "아직 돈이 모자라요"
@@ -4570,6 +4590,10 @@ msgstr "정사(正史) 물고기의 임시 싸움. 물살 자국을 쫓고, 박�
 msgid "Plain"
 msgstr "기본"
 
+#. data/styles.json: driftwood.about (a look sold at a style shop)
+msgid "Planks from the shore, nails and all."
+msgstr "바닷가에서 주운 널빤지, 못까지 그대로."
+
 msgid "Play"
 msgstr "플레이"
 
@@ -4691,6 +4715,10 @@ msgstr "비"
 #. data/gear.json: camp_oiled_tent.about
 msgid "Rain runs right off it. Sinoi wakes up dry and rested."
 msgstr "비가 그대로 흘러내려요. 시노이는 뽀송하게 푹 쉬고 일어나요."
+
+#. data/styles.json: sea_glass.about (a look sold at a style shop)
+msgid "Raised blue keys, like glass worn smooth by the sea."
+msgstr "바다에 닳아 매끈해진 유리 같은, 도톰한 파란 키."
 
 #. data/junk.json: junk_rakuja_gel.name (junk or treasure from the World Lore)
 #. data/crafting.json: rakuja_gel.name (a recipe: something Sinoi makes out of junk)
@@ -4891,6 +4919,10 @@ msgstr "낚싯대"
 
 msgid "Room"
 msgstr "자리"
+
+#. data/styles.json: rope.name (a look sold at a style shop)
+msgid "Rope & brass"
+msgstr "밧줄과 놋쇠"
 
 msgid "Rough"
 msgstr "노숙"
@@ -5232,6 +5264,10 @@ msgstr "*사각사각*"
 #. data/road_events.json: sea_fog.title (an event on the road; kid friendly, plain words)
 msgid "Sea fog"
 msgstr "바다 안개"
+
+#. data/styles.json: sea_glass.name (a look sold at a style shop)
+msgid "Sea glass"
+msgstr "바다 유리"
 
 #. data/achievements.json: sea_legs.name
 msgid "Sea Legs"
@@ -5868,6 +5904,12 @@ msgstr "스토리"
 #, c-format
 msgid "Streak %d (best %d)"
 msgstr "연속 %d (최고 %d)"
+
+msgid "Style shop"
+msgstr "스타일 가게"
+
+msgid "Styles"
+msgstr "스타일"
 
 #. data/calendar.json: season
 msgid "Summer"
@@ -6752,6 +6794,9 @@ msgstr "%s 달성"
 
 msgid "Up through the ice!"
 msgstr "얼음을 뚫고 위로!"
+
+msgid "Use"
+msgstr "사용"
 
 msgid "Used by himself"
 msgstr "알아서 쓰는 것"

@@ -255,6 +255,10 @@ msgid "A nari gel that gives Sinoi someone else's face for %d night: the days la
 msgid_plural "A nari gel that gives Sinoi someone else's face for %d nights: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
 msgstr[0] "一种纳里凝胶，让西诺伊换上别人的脸 %d 晚：逾期的天数不再累计。每用一次凝胶，高利贷就更生气，危险很高时他们照样能找到他。"
 
+#. data/styles.json: rope.about (a look sold at a style shop)
+msgid "A navy panel in a rope frame, with brass knots on the corners."
+msgstr "藏青色的面板，绳索做框，四角是黄铜绳结。"
+
 msgid "A neat knot!"
 msgstr "好结！"
 
@@ -1039,6 +1043,9 @@ msgstr "按键样式"
 #, c-format
 msgid "Buy Fake Skin: %s"
 msgstr "买费克斯金：%s"
+
+msgid "Buy new looks with balls: other buttons for the whole game. They don't take up backpack space, and you can switch back any time. Each kingdom sells its own."
+msgstr "用球买新样式：给整个游戏换一套按钮。它们不占背包空间，随时可以换回来。每个王国卖的都不一样。"
 
 #, c-format
 msgid "Buy time: %s"
@@ -1873,6 +1880,10 @@ msgstr "%d日"
 #. data/inns.json: names.Sundeath.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Drenched in Perfume Hotel"
 msgstr "德伦奇丁珀弗姆酒店"
+
+#. data/styles.json: driftwood.name (a look sold at a style shop)
+msgid "Driftwood"
+msgstr "浮木"
 
 #. data/roundies.json: cocona_shell.about
 msgid "Drinks in the cities come in these; when you're done, you let it float away downstream."
@@ -3166,6 +3177,9 @@ msgstr "进网了！"
 msgid "In town"
 msgstr "城里"
 
+msgid "In use"
+msgstr "使用中"
+
 msgid "In!"
 msgstr "进了！"
 
@@ -3945,6 +3959,9 @@ msgstr "没’见’过’"
 msgid "New bounties every day, and every embassy posts its own."
 msgstr "悬赏每天更新，每个大使馆都有自己的。"
 
+msgid "New looks, paid in balls. They don't take up backpack space, and you can switch back any time."
+msgstr "新样式，用球支付。不占背包空间，随时可以换回来。"
+
 #. data/inns.json: names.Ganyrami.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "New Name Inn"
 msgstr "纽内姆旅店"
@@ -4113,6 +4130,9 @@ msgstr "不是鱼"
 
 msgid "Not caught yet."
 msgstr "还没钓到。"
+
+msgid "Not enough balls."
+msgstr "球不够。"
 
 msgid "Not enough money for it yet"
 msgstr "钱还不够"
@@ -4570,6 +4590,10 @@ msgstr "正典鱼的临时搏斗。追它的尾迹，跟上它的节拍，甩开
 msgid "Plain"
 msgstr "无色"
 
+#. data/styles.json: driftwood.about (a look sold at a style shop)
+msgid "Planks from the shore, nails and all."
+msgstr "海岸边捡来的木板，连钉子都还在。"
+
 msgid "Play"
 msgstr "开始"
 
@@ -4691,6 +4715,10 @@ msgstr "雨"
 #. data/gear.json: camp_oiled_tent.about
 msgid "Rain runs right off it. Sinoi wakes up dry and rested."
 msgstr "雨水直接流下去。西诺伊醒来时又干爽又精神。"
+
+#. data/styles.json: sea_glass.about (a look sold at a style shop)
+msgid "Raised blue keys, like glass worn smooth by the sea."
+msgstr "凸起的蓝色按键，像被海水磨光的玻璃。"
 
 #. data/junk.json: junk_rakuja_gel.name (junk or treasure from the World Lore)
 #. data/crafting.json: rakuja_gel.name (a recipe: something Sinoi makes out of junk)
@@ -4891,6 +4919,10 @@ msgstr "鱼竿"
 
 msgid "Room"
 msgstr "空间"
+
+#. data/styles.json: rope.name (a look sold at a style shop)
+msgid "Rope & brass"
+msgstr "绳索与黄铜"
 
 msgid "Rough"
 msgstr "露宿"
@@ -5232,6 +5264,10 @@ msgstr "*唰唰唰*"
 #. data/road_events.json: sea_fog.title (an event on the road; kid friendly, plain words)
 msgid "Sea fog"
 msgstr "海雾"
+
+#. data/styles.json: sea_glass.name (a look sold at a style shop)
+msgid "Sea glass"
+msgstr "海玻璃"
 
 #. data/achievements.json: sea_legs.name
 msgid "Sea Legs"
@@ -5868,6 +5904,12 @@ msgstr "剧情"
 #, c-format
 msgid "Streak %d (best %d)"
 msgstr "连胜 %d（最佳 %d）"
+
+msgid "Style shop"
+msgstr "样式店"
+
+msgid "Styles"
+msgstr "样式"
 
 #. data/calendar.json: season
 msgid "Summer"
@@ -6752,6 +6794,9 @@ msgstr "已解锁 %s"
 
 msgid "Up through the ice!"
 msgstr "破冰而出！"
+
+msgid "Use"
+msgstr "使用"
 
 msgid "Used by himself"
 msgstr "他自己会用"

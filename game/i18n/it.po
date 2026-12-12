@@ -256,6 +256,10 @@ msgid_plural "A nari gel that gives Sinoi someone else's face for %d nights: the
 msgstr[0] "Una nari gel che dà a Sinoi la faccia di un altro per %d notte: i giorni di ritardo smettono di contare. Ogni gel fa arrabbiare di più gli strozzini, e quando il pericolo è alto lo trovano comunque."
 msgstr[1] "Una nari gel che dà a Sinoi la faccia di un altro per %d notti: i giorni di ritardo smettono di contare. Ogni gel fa arrabbiare di più gli strozzini, e quando il pericolo è alto lo trovano comunque."
 
+#. data/styles.json: rope.about (a look sold at a style shop)
+msgid "A navy panel in a rope frame, with brass knots on the corners."
+msgstr "Un pannello blu notte in una cornice di corda, con nodi d'ottone agli angoli."
+
 msgid "A neat knot!"
 msgstr "Un bel nodo!"
 
@@ -1044,6 +1048,9 @@ msgstr "Stile dei tasti"
 #, c-format
 msgid "Buy Fake Skin: %s"
 msgstr "Compra Fake Skin: %s"
+
+msgid "Buy new looks with balls: other buttons for the whole game. They don't take up backpack space, and you can switch back any time. Each kingdom sells its own."
+msgstr "Compra nuovi aspetti con le palle: altri pulsanti per tutto il gioco. Non occupano spazio nello zaino, e puoi tornare indietro quando vuoi. Ogni regno vende i suoi."
 
 #, c-format
 msgid "Buy time: %s"
@@ -1905,6 +1912,10 @@ msgstr "%d"
 #. data/inns.json: names.Sundeath.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Drenched in Perfume Hotel"
 msgstr "Drenched in Perfume Hotel"
+
+#. data/styles.json: driftwood.name (a look sold at a style shop)
+msgid "Driftwood"
+msgstr "Legno di mare"
 
 #. data/roundies.json: cocona_shell.about
 msgid "Drinks in the cities come in these; when you're done, you let it float away downstream."
@@ -3207,6 +3218,9 @@ msgstr "Nel retino!"
 msgid "In town"
 msgstr "In città"
 
+msgid "In use"
+msgstr "In uso"
+
 msgid "In!"
 msgstr "Dentro!"
 
@@ -3989,6 +4003,9 @@ msgstr "Mai’vi’sto’quel’lo’"
 msgid "New bounties every day, and every embassy posts its own."
 msgstr "Taglie nuove ogni giorno, e ogni ambasciata ha le sue."
 
+msgid "New looks, paid in balls. They don't take up backpack space, and you can switch back any time."
+msgstr "Nuovi aspetti, pagati in palle. Non occupano spazio nello zaino, e puoi tornare indietro quando vuoi."
+
 #. data/inns.json: names.Ganyrami.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "New Name Inn"
 msgstr "New Name Inn"
@@ -4157,6 +4174,9 @@ msgstr "Non è un pesce"
 
 msgid "Not caught yet."
 msgstr "Non ancora pescato."
+
+msgid "Not enough balls."
+msgstr "Palle insufficienti."
 
 msgid "Not enough money for it yet"
 msgstr "Non ci sono ancora abbastanza soldi"
@@ -4617,6 +4637,10 @@ msgstr "Lotta provvisoria per il pesce canonico. Insegui la scia, tieni il ritmo
 msgid "Plain"
 msgstr "Senza colore"
 
+#. data/styles.json: driftwood.about (a look sold at a style shop)
+msgid "Planks from the shore, nails and all."
+msgstr "Assi dalla riva, chiodi compresi."
+
 msgid "Play"
 msgstr "Gioca"
 
@@ -4738,6 +4762,10 @@ msgstr "Pioggia"
 #. data/gear.json: camp_oiled_tent.about
 msgid "Rain runs right off it. Sinoi wakes up dry and rested."
 msgstr "La pioggia ci scivola sopra. Sinoi si sveglia asciutto e riposato."
+
+#. data/styles.json: sea_glass.about (a look sold at a style shop)
+msgid "Raised blue keys, like glass worn smooth by the sea."
+msgstr "Tasti blu in rilievo, come vetro levigato dal mare."
 
 #. data/junk.json: junk_rakuja_gel.name (junk or treasure from the World Lore)
 #. data/crafting.json: rakuja_gel.name (a recipe: something Sinoi makes out of junk)
@@ -4938,6 +4966,10 @@ msgstr "Canne"
 
 msgid "Room"
 msgstr "Spazio"
+
+#. data/styles.json: rope.name (a look sold at a style shop)
+msgid "Rope & brass"
+msgstr "Corda e ottone"
 
 msgid "Rough"
 msgstr "All’aperto"
@@ -5279,6 +5311,10 @@ msgstr "*scarabocchio scarabocchio*"
 #. data/road_events.json: sea_fog.title (an event on the road; kid friendly, plain words)
 msgid "Sea fog"
 msgstr "Nebbia in mare"
+
+#. data/styles.json: sea_glass.name (a look sold at a style shop)
+msgid "Sea glass"
+msgstr "Vetro di mare"
 
 #. data/achievements.json: sea_legs.name
 msgid "Sea Legs"
@@ -5921,6 +5957,12 @@ msgstr "Storia"
 #, c-format
 msgid "Streak %d (best %d)"
 msgstr "Serie %d (migliore %d)"
+
+msgid "Style shop"
+msgstr "Negozio di stili"
+
+msgid "Styles"
+msgstr "Stili"
 
 #. data/calendar.json: season
 msgid "Summer"
@@ -6806,6 +6848,9 @@ msgstr "Sbloccato: %s"
 
 msgid "Up through the ice!"
 msgstr "Su attraverso il ghiaccio!"
+
+msgid "Use"
+msgstr "Usa"
 
 msgid "Used by himself"
 msgstr "Lo usa da solo"

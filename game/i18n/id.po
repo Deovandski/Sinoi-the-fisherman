@@ -255,6 +255,10 @@ msgid "A nari gel that gives Sinoi someone else's face for %d night: the days la
 msgid_plural "A nari gel that gives Sinoi someone else's face for %d nights: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
 msgstr[0] "Nari gel yang memberi Sinoi wajah orang lain selama %d malam: hari keterlambatan berhenti dihitung. Setiap gel membuat para rentenir makin marah, dan saat bahayanya tinggi mereka tetap menemukannya."
 
+#. data/styles.json: rope.about (a look sold at a style shop)
+msgid "A navy panel in a rope frame, with brass knots on the corners."
+msgstr "Panel biru tua dalam bingkai tali, dengan simpul kuningan di sudut-sudutnya."
+
 msgid "A neat knot!"
 msgstr "Simpul yang rapi!"
 
@@ -1039,6 +1043,9 @@ msgstr "Gaya tombol"
 #, c-format
 msgid "Buy Fake Skin: %s"
 msgstr "Beli Fake Skin: %s"
+
+msgid "Buy new looks with balls: other buttons for the whole game. They don't take up backpack space, and you can switch back any time. Each kingdom sells its own."
+msgstr "Beli tampilan baru dengan bola: tombol lain untuk seluruh permainan. Tidak memakan tempat di ransel, dan bisa diganti kembali kapan saja. Tiap kerajaan menjual miliknya sendiri."
 
 #, c-format
 msgid "Buy time: %s"
@@ -1873,6 +1880,10 @@ msgstr "%d"
 #. data/inns.json: names.Sundeath.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Drenched in Perfume Hotel"
 msgstr "Drenched in Perfume Hotel"
+
+#. data/styles.json: driftwood.name (a look sold at a style shop)
+msgid "Driftwood"
+msgstr "Kayu apung"
 
 #. data/roundies.json: cocona_shell.about
 msgid "Drinks in the cities come in these; when you're done, you let it float away downstream."
@@ -3166,6 +3177,9 @@ msgstr "Masuk jaring!"
 msgid "In town"
 msgstr "Di kota"
 
+msgid "In use"
+msgstr "Sedang dipakai"
+
 msgid "In!"
 msgstr "Masuk!"
 
@@ -3945,6 +3959,9 @@ msgstr "Be’lum’per’nah’li’hat’"
 msgid "New bounties every day, and every embassy posts its own."
 msgstr "Hadiah baru setiap hari, dan tiap kedutaan punya sendiri."
 
+msgid "New looks, paid in balls. They don't take up backpack space, and you can switch back any time."
+msgstr "Tampilan baru, dibayar dengan bola. Tidak memakan tempat di ransel, dan bisa diganti kembali kapan saja."
+
 #. data/inns.json: names.Ganyrami.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "New Name Inn"
 msgstr "New Name Inn"
@@ -4113,6 +4130,9 @@ msgstr "Bukan Ikan"
 
 msgid "Not caught yet."
 msgstr "Belum tertangkap."
+
+msgid "Not enough balls."
+msgstr "Bola tidak cukup."
 
 msgid "Not enough money for it yet"
 msgstr "Uangnya belum cukup"
@@ -4570,6 +4590,10 @@ msgstr "Pertarungan sementara untuk ikan kanon. Kejar jejaknya, ikuti iramanya, 
 msgid "Plain"
 msgstr "Polos"
 
+#. data/styles.json: driftwood.about (a look sold at a style shop)
+msgid "Planks from the shore, nails and all."
+msgstr "Papan dari pantai, lengkap dengan pakunya."
+
 msgid "Play"
 msgstr "Main"
 
@@ -4691,6 +4715,10 @@ msgstr "Hujan"
 #. data/gear.json: camp_oiled_tent.about
 msgid "Rain runs right off it. Sinoi wakes up dry and rested."
 msgstr "Hujan langsung mengalir turun. Sinoi bangun kering dan segar."
+
+#. data/styles.json: sea_glass.about (a look sold at a style shop)
+msgid "Raised blue keys, like glass worn smooth by the sea."
+msgstr "Tombol biru yang timbul, seperti kaca yang dihaluskan laut."
 
 #. data/junk.json: junk_rakuja_gel.name (junk or treasure from the World Lore)
 #. data/crafting.json: rakuja_gel.name (a recipe: something Sinoi makes out of junk)
@@ -4891,6 +4919,10 @@ msgstr "Joran"
 
 msgid "Room"
 msgstr "Ruang"
+
+#. data/styles.json: rope.name (a look sold at a style shop)
+msgid "Rope & brass"
+msgstr "Tali & kuningan"
 
 msgid "Rough"
 msgstr "Di alam terbuka"
@@ -5232,6 +5264,10 @@ msgstr "*corat-coret*"
 #. data/road_events.json: sea_fog.title (an event on the road; kid friendly, plain words)
 msgid "Sea fog"
 msgstr "Kabut laut"
+
+#. data/styles.json: sea_glass.name (a look sold at a style shop)
+msgid "Sea glass"
+msgstr "Kaca laut"
 
 #. data/achievements.json: sea_legs.name
 msgid "Sea Legs"
@@ -5868,6 +5904,12 @@ msgstr "Cerita"
 #, c-format
 msgid "Streak %d (best %d)"
 msgstr "Beruntun %d (terbaik %d)"
+
+msgid "Style shop"
+msgstr "Toko gaya"
+
+msgid "Styles"
+msgstr "Gaya"
 
 #. data/calendar.json: season
 msgid "Summer"
@@ -6752,6 +6794,9 @@ msgstr "Terbuka: %s"
 
 msgid "Up through the ice!"
 msgstr "Naik menembus es!"
+
+msgid "Use"
+msgstr "Pakai"
 
 msgid "Used by himself"
 msgstr "Dipakai sendiri olehnya"

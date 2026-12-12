@@ -246,6 +246,23 @@ const PLACES := {
 		"g.g.g.g.g.g.g",
 		"ggggggggggggg",
 	],
+	# The style shop (issue #581): three swatches, one per button style it
+	# deals in: a driftwood plank, a sea glass key and a rope frame.
+	"styles": [
+		".............",
+		".BBBBBBBBBBB.",
+		".BbbTbbbbTbB.",
+		".BBBBBBBBBBB.",
+		".............",
+		".NNNNNNNNNNN.",
+		".NnnnnnnnnnN.",
+		".NNNNNNNNNNN.",
+		".............",
+		".OTOTOTOTOTO.",
+		".TNNNNNNNNNT.",
+		".OTOTOTOTOTO.",
+		".............",
+	],
 	# The embassy's four tiles (issue #495): a contract signed in blood (the
 	# loan), a strongbox under gold balls (storing balls), a notice with a Hash
 	# fish pinned up (the bounties) and an old boot by the water (junk).
