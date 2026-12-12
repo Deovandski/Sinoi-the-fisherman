@@ -1435,6 +1435,10 @@ msgstr ""
 msgid "Centre and edge at once!"
 msgstr ""
 
+#: scripts/debug_menu.gd
+msgid "Check out the Github Repo for the open source code! Enjoy! :)"
+msgstr ""
+
 #: scripts/intro.gd
 msgid "*chew*"
 msgstr ""
@@ -2086,11 +2090,6 @@ msgstr ""
 msgid "Debt Free"
 msgstr ""
 
-#: scripts/debug_menu.gd
-#: scripts/main.gd
-msgid "Debug"
-msgstr ""
-
 #: scripts/journey_screen.gd
 msgid "Deck"
 msgstr ""
@@ -2149,6 +2148,11 @@ msgstr ""
 
 #. data/styles.json: desert.about (a look sold at a style shop)
 msgid "Desert gold glowing on a dark screen, Gandew's gold."
+msgstr ""
+
+#: scripts/debug_menu.gd
+#: scripts/ui/settings_panel.gd
+msgid "Dev Mode"
 msgstr ""
 
 #: scripts/ui/settings_panel.gd
@@ -3047,6 +3051,10 @@ msgstr ""
 msgid "Gilded hook"
 msgstr ""
 
+#: scripts/debug_menu.gd
+msgid "GitHub"
+msgstr ""
+
 #. data/achievements.json: festival_friend.about
 msgid "Give a White Roundie a fish at the festival in Freeish."
 msgstr ""
@@ -3102,6 +3110,10 @@ msgstr ""
 #: scripts/journey_screen.gd
 #, c-format
 msgid "Go on to %s"
+msgstr ""
+
+#: scripts/debug_menu.gd
+msgid "Go play the game instead, but if you're a dev, or the curious type, then Deo wants to inspire you by showing how the sausage is made!"
 msgstr ""
 
 #. data/road_events.json: bandit_leftovers: a choice (a button)
@@ -3740,6 +3752,10 @@ msgstr ""
 
 #. data/fish.json: hotasol.name
 msgid "Hotasol"
+msgstr ""
+
+#: scripts/ui/dev_mode_header.gd
+msgid "Howdy there partner!"
 msgstr ""
 
 #: scripts/journey_screen.gd

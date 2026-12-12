@@ -69,6 +69,8 @@ The illustrator, **MorningSaph**, delivers art through pull requests (Deo, 2026-
 
 ## Debug › Story and ready-made saves
 
+Debug is **Dev Mode** since #620: it opens from the top right of Settings on the home screen (only there, where leaving loses nothing), and its list page opens with Deo in his hammock over Sinoi's boat (`DevModeHeader`, `PixelHammock`, ported from the Deovandski site's PixelHammock), his words and the GitHub link. "Debug" in these notes means Dev Mode.
+
 Home › Debug plays every story scene without touching the save (issue #322): the intro, bedtime in each bed, the sharks' threat, the taking at night and game over, and the good ending. `StoryPreview.play(self, scene, mode)` starts one; the scene's way out checks `StoryPreview.active` and calls `StoryPreview.done(get_tree())` instead of saving or moving on. **A new story scene or ending gets a button there.**
 - Ready-made saves (`scripts/debug_saves.gd`) are built from a fresh game in code, not kept as files, so they always match the save format: a few days before each big moment and ending, plus tons of money and tons of debt. Loading one backs up the player's own save once (`user://save.before_debug.json`) for Restore. **A new big moment gets a ready-made save**, with a check in `tests/test_loans.gd` that it's that many nights away.
 

@@ -29,6 +29,7 @@ func _initialize() -> void:
 	await _fits()
 	await _select_glyph()
 	await _directions()
+	await _dev_mode()
 	await _menu_in_fight()
 	await _carousel()
 	_pad.use("touch")
@@ -248,15 +249,14 @@ func _directions() -> void:
 	await process_frame
 	var trophy := _button_named(current_scene, "%d/%d" % [Achievements.unlocked_count(root.get_node("SaveManager").data), Achievements.all().size()])
 	var play := _button_named(current_scene, tr("Play"))
-	var debug := _button_named(current_scene, tr("Debug"))
-	_check(trophy != null and play != null and debug != null, "the home screen's buttons are there")
-	if trophy == null or play == null or debug == null:
+	_check(trophy != null and play != null, "the home screen's buttons are there")
+	_check(_button_named(current_scene, tr("Debug")) == null, "no Debug on the home screen: it's Dev Mode in Settings (#620)")
+	if trophy == null or play == null:
 		return
 	_pad._allow_focus(root, true)
 	var right: Control = _pad.neighbour(trophy, SIDE_RIGHT)
 	_check(right != null and right != play and absf(right.get_global_rect().get_center().y - trophy.get_global_rect().get_center().y) < 4.0, "right from Achievements stays on the top row")
 	_check(_pad.neighbour(trophy, SIDE_BOTTOM) == play, "down from Achievements is Play")
-	_check(_pad.neighbour(play, SIDE_RIGHT) == debug, "right from Play is Debug")
 	_check(_pad.neighbour(play, SIDE_TOP) == trophy, "up from Play is Achievements")
 	_check(_pad.neighbour(trophy, SIDE_LEFT) == null, "nothing left of Achievements: it stays")
 	_pad.aim(trophy, "ui_left")
@@ -330,6 +330,28 @@ func _button_named(node: Node, text: String) -> Button:
 		if found != null:
 			return found
 	return null
+
+
+## Dev Mode (#620): Settings offers it at its top right on the home screen,
+## not elsewhere, and it opens with Deo's hammock and the GitHub link.
+func _dev_mode() -> void:
+	await _open("res://scenes/main.tscn")
+	var panel := SettingsPanel.show_for(current_scene)
+	await process_frame
+	var dev := _button_named(panel, tr("Dev Mode"))
+	_check(dev != null, "Settings on the home screen has Dev Mode")
+	if dev != null:
+		dev.pressed.emit()
+		for i in 6:
+			await process_frame
+		_check(current_scene.scene_file_path == "res://scenes/debug.tscn", "Dev Mode opens the test screens")
+		_check(not current_scene.find_children("*", "DevModeHeader", true, false).is_empty(), "Dev Mode opens with Deo's hammock")
+		_check(_button_named(current_scene, tr("GitHub")) != null, "Dev Mode links the GitHub repo")
+	await _open("res://scenes/touch_test.tscn")
+	var elsewhere := SettingsPanel.show_for(current_scene)
+	await process_frame
+	_check(_button_named(elsewhere, tr("Dev Mode")) == null, "no Dev Mode in Settings away from the home screen")
+	elsewhere.close()
 
 
 func _open(path: String) -> void:

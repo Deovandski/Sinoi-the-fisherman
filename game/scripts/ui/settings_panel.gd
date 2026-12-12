@@ -40,6 +40,14 @@ func build() -> void:
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_title = title
 	head.add_child(title)
+	# Dev Mode (#620; Deovandski: "move the debug button into settings menu
+	# top right and call it 'Dev Mode'"): the test screens and save tools.
+	# Only on the home screen, where leaving loses nothing (a trip or the map
+	# would be left mid-way).
+	if dev_mode_here():
+		var dev := UiParts.small_button(tr("Dev Mode"), open_dev_mode)
+		dev.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		head.add_child(dev)
 	var x := Button.new()
 	x.text = "X"
 	x.tooltip_text = tr("Close")
@@ -51,6 +59,17 @@ func build() -> void:
 	head.add_child(x)
 	pin_header(head)   # stays at the top while the rest scrolls
 	show_group("")
+
+
+## Whether Settings offers Dev Mode here: on the home screen.
+func dev_mode_here() -> bool:
+	var scene := get_tree().current_scene if is_inside_tree() else null
+	return scene != null and scene.scene_file_path == "res://scenes/main.tscn"
+
+
+func open_dev_mode() -> void:
+	close()
+	get_tree().change_scene_to_file("res://scenes/debug.tscn")
 
 
 ## A group's title ("" for the list).
