@@ -31,10 +31,6 @@
   "en": "Squeeze the Vine",
   "t": "บีบเถา"
  },
- "05f8b5d36c9d": {
-  "en": "A heavy bottom-feeder. Reel it up, then keep up as it wanders.",
-  "t": "ปลาหน้าดินตัวหนัก ดึงขึ้นมาแล้วตามมันให้ทันตอนมันเตร็ดเตร่"
- },
  "06721a0a2c05": {
   "en": "Get across without being caught, with the arrows under the box: up steps forward a row, left and right sidestep, down steps back. Don't wait too long: the danger closes in.",
   "t": "ข้ามไปโดยไม่ถูกจับ ด้วยลูกศรใต้กล่อง: ขึ้นเพื่อก้าวไปข้างหน้าหนึ่งแถว ซ้ายหรือขวาเพื่อหลบ ลงเพื่อถอยหลัง อย่ารอนานเกินไป: อันตรายใกล้เข้ามา"
@@ -59,9 +55,9 @@
   "en": "A half-eaten fish cut into strips, for the backpack. On a trip it goes on the hook by itself: the next 3 bites come sooner.",
   "t": "ปลาที่ถูกกินไปครึ่งตัวหั่นเป็นเส้น เก็บไว้ในกระเป๋าเป้ ระหว่างทริปมันจะถูกเกี่ยวบนตะขอเอง: อีก 3 ครั้งถัดไปที่ปลากินเหยื่อจะมาเร็วขึ้น"
  },
- "0a0f83580471": {
-  "en": "A rock eel that coils into a ring. Drop through its coils, then reel against its locked bite.",
-  "t": "ปลาไหลหินที่ขดเป็นวง ทิ้งตัวผ่านวงขด แล้วกรอต้านการกัดที่ไม่ยอมปล่อย"
+ "0a0fc47ed173": {
+  "en": "A big-eyed seal that slips out of its skin. Ride after it through the swell, then hold on with two fingers.",
+  "t": "แมวน้ำตาโตที่ลื่นหลุดจากหนังตัวเอง โต้คลื่นตามมันไป แล้วจับด้วยสองนิ้ว"
  },
  "0b7eaa708b04": {
   "en": "Shore",
@@ -139,6 +135,10 @@
   "en": "Otherside Strait and Aldemeri Reach",
   "t": "ช่องแคบอาเธอร์ไซด์และอัลเดเมรีรีช"
  },
+ "161d3bd62531": {
+  "en": "A gliding sawfish that burns out. Ride its swell, keep the drift off your line, then spear it as it glides past.",
+  "t": "ปลาฉนากร่อนที่หมดแรง โต้คลื่นของมัน ปัดเศษลอยน้ำออกจากสาย แล้วพุ่งฉมวกตอนมันร่อนผ่าน"
+ },
  "16f5a441429a": {
   "en": "Slide up and down the strip on the left to keep the lure inside the fish's depth lane, and press and hold Hold under the box. Where the lane breaks (X), let go; where it comes back (&gt;), find it and hold again.",
   "t": "เลื่อนขึ้นลงบนแถบด้านซ้าย เพื่อให้เหยื่อปลอมอยู่ในช่องความลึกของปลา และกดค้างปุ่ม กดค้าง ใต้กล่อง ตรงที่ช่องขาด (X) ให้ปล่อย ตรงที่ช่องกลับมา (&gt;) หาให้เจอแล้วกดค้างอีกครั้ง"
@@ -166,10 +166,6 @@
  "1c953d053f5f": {
   "en": "Bagnazu",
   "t": "แบกนาซู"
- },
- "1cbb14d16e45": {
-  "en": "A big-eyed seal that slips out of its skin. Keep up with it, then hold on with two fingers.",
-  "t": "แมวน้ำตาโตที่ลื่นหลุดจากหนังตัวเอง ตามมันให้ทัน แล้วจับด้วยสองนิ้ว"
  },
  "1ccdb0f0f2f8": {
   "en": "Blood Lakes and Sweetlake",
@@ -223,6 +219,10 @@
   "en": "Hash Galokamp",
   "t": "แฮชกาโลแคมป์"
  },
+ "21027fbf46f5": {
+  "en": "The armored giant of the swamps. Spear it when it surfaces, chase it down the channel, then reel it in.",
+  "t": "ยักษ์หุ้มเกราะแห่งหนองน้ำ พุ่งฉมวกตอนมันโผล่ ไล่ตามมันไปตามร่องน้ำ แล้วกรอเข้ามา"
+ },
  "21260dc4500e": {
   "en": "Badwater and Eastreach",
   "t": "แบดวอเตอร์และอีสต์รีช"
@@ -230,10 +230,6 @@
  "21a69413681e": {
   "en": "Tainhamu",
   "t": "ไทนยามู"
- },
- "228aa3eedcd0": {
-  "en": "A young island turtle (the big ones are left alone). Keep to its depth, reel it up, then hold it with two fingers.",
-  "t": "เต่าเกาะตัวเล็ก (ตัวใหญ่ไม่มีใครยุ่ง) รักษาความลึก กรอขึ้นมา แล้วจับด้วยสองนิ้ว"
  },
  "228bf17589c7": {
   "en": "Hash Trutawa",
@@ -355,10 +351,6 @@
   "en": "Stormwater and Otherside Strait",
   "t": "สตอร์มวอเตอร์และช่องแคบอาเธอร์ไซด์"
  },
- "3d2c23d11181": {
-  "en": "A laughing scavenger shark. Spear it as it circles, then reel it in.",
-  "t": "ฉลามกินซากที่หัวเราะ พุ่งฉมวกตอนมันวน แล้วกรอเข้ามา"
- },
  "3d8a99c63de9": {
   "en": "At an inn, at home, in a city, by a fire on the road or on a boat, Sinoi makes things out of the junk that comes up on the line. Each craft takes an energy bar, and its game decides how it comes out.",
   "t": "ที่โรงเตี๊ยม ที่บ้าน ในเมือง ข้างกองไฟระหว่างทาง หรือบนเรือ ซีนอยประดิษฐ์ของจากขยะที่ติดเบ็ดขึ้นมา ประดิษฐ์แต่ละครั้งใช้พลังหนึ่งขีด และเกมของมันเป็นตัวตัดสินว่าจะออกมาเป็นอย่างไร"
@@ -394,6 +386,10 @@
  "43ca258fdd6e": {
   "en": "If the Fihi of Lukewarm Lake eat people, the Hash ones eat boats. A bounty for the bold.",
   "t": "ถ้าฟีฮีในทะเลสาบลุคแวร์มกินคน พวกแฮชก็กินเรือ ค่าหัวสำหรับคนกล้า"
+ },
+ "44398e4c4275": {
+  "en": "An ambush hunter of the reeds. Cut it out of the weeds, then scoop it up as it leaps.",
+  "t": "นักล่าซุ่มในกอกก ตัดมันออกจากวัชพืช แล้วช้อนมันตอนมันกระโดด"
  },
  "45b05e97db40": {
   "en": "Hash Topiela",
@@ -487,10 +483,6 @@
   "en": "Where",
   "t": "ที่ไหน"
  },
- "5416effa2120": {
-  "en": "An ambush hunter of the reeds. Cut it out of the weeds, then reel it in.",
-  "t": "นักล่าซุ่มในกอกก ตัดมันออกจากวัชพืช แล้วกรอเข้ามา"
- },
  "55a63328ec6d": {
   "en": "Falls, river",
   "t": "น้ำตก, แม่น้ำ"
@@ -579,6 +571,10 @@
   "en": "Crab Thieves",
   "t": "ปูขโมย"
  },
+ "60e2c2efe291": {
+  "en": "An owl-eyed night fish. Jig it up through the ice, then keep it in the current as it glides away.",
+  "t": "ปลากลางคืนตานกฮูก กระตุกมันขึ้นผ่านน้ำแข็ง แล้วคุมมันไว้ในกระแสน้ำตอนมันร่อนหนี"
+ },
  "64042b4ddcb5": {
   "en": "Shake the phone to fill the meter: the harder you shake, the faster it fills. No motion sensor? Rub back and forth under the box instead.",
   "t": "เขย่าโทรศัพท์เพื่อเติมมาตรวัด: ยิ่งเขย่าแรงยิ่งเต็มเร็ว ไม่มีเซนเซอร์ตรวจจับการเคลื่อนไหว? ถูไปมาใต้กล่องแทน"
@@ -619,6 +615,10 @@
   "en": "Braid in time: tap the drum as each note reaches the circle, cyan notes on the centre, black notes on the edge, big notes on both at once.",
   "t": "ถักตามจังหวะ: ตีกลองเมื่อโน้ตแต่ละตัวมาถึงวงกลม โน้ตสีฟ้าตีตรงกลาง โน้ตสีดำตีขอบ โน้ตใหญ่ตีทั้งสองพร้อมกัน"
  },
+ "6bdd183fc26b": {
+  "en": "A heavy-souled sunfish. Steer the lure down to it, tap through its ink, then reel up the weight.",
+  "t": "ปลาแสงอาทิตย์วิญญาณหนัก บังคับเหยื่อลงไปหามัน แตะฝ่าหมึกของมัน แล้วกรอน้ำหนักนั้นขึ้นมา"
+ },
  "6c949ab8d515": {
   "en": "Badwater is where the Hash things die. The Samiena eats them, and doesn't get sick. At night it giggles under the hull.",
   "t": "แบดวอเตอร์คือที่ที่สิ่งมีชีวิตแฮชตาย ซามิเอนากินพวกมันโดยไม่ป่วย ตอนกลางคืนมันหัวเราะคิกคักใต้ท้องเรือ"
@@ -634,10 +634,6 @@
  "6f42b0e32e92": {
   "en": "Tap Tempo",
   "t": "จังหวะแตะ"
- },
- "6f45b0a51614": {
-  "en": "A tusked sea cow. Reel it out of the meadow, shake it loose from the seabed, then follow its wake.",
-  "t": "พะยูนมีเขี้ยว กรอมันออกจากทุ่งหญ้าทะเล เขย่าให้หลุดจากพื้นทะเล แล้วตามรอยคลื่นมันไป"
  },
  "6fc94a23629f": {
   "en": "Thumbs: keep one on each square. They drift at different speeds.",
@@ -674,10 +670,6 @@
  "7abdcf5cd29b": {
   "en": "Into the School",
   "t": "บุกฝูงปลา"
- },
- "7adb8bb28667": {
-  "en": "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Follow its wake, survive its runs, then match its tail beat.",
-  "t": "เร็วและแรง แต่หมดแรงไว: ทุกช่วงของการต่อสู้พีกตรงกลาง ตามรอยน้ำ ทนการพุ่ง แล้วจับจังหวะหางของมัน"
  },
  "7c5c592ba19c": {
   "en": "Lake",
@@ -763,9 +755,13 @@
   "en": "Spring",
   "t": "ฤดูใบไม้ผลิ"
  },
- "89c13bb70fc3": {
-  "en": "A heavy-souled sunfish. Steer the lure down to it, shake through its ink, then reel up the weight.",
-  "t": "ปลาแสงอาทิตย์วิญญาณหนัก บังคับเหยื่อลงไปหามัน เขย่าฝ่าหมึกของมัน แล้วกรอน้ำหนักนั้นขึ้นมา"
+ "89f98c0f999a": {
+  "en": "A bear of a grouper. Slide out of its reef cave, keep to its depth as it pulls down, then shake out of its hug.",
+  "t": "ปลาเก๋าราวหมี ไถลออกจากถ้ำปะการัง รักษาความลึกตอนมันดึงลง แล้วเขย่าหลุดจากอ้อมกอด"
+ },
+ "8b424fcfebc8": {
+  "en": "A rock eel that coils into a ring. Drop through its coils, then untangle the knots it tied in your line.",
+  "t": "ปลาไหลหินที่ขดเป็นวง ทิ้งตัวผ่านวงขด แล้วแก้ปมที่มันผูกไว้ในสายเบ็ด"
  },
  "8c57f67e31d2": {
   "en": "Fogwater and Aldemeri Reach",
@@ -811,9 +807,9 @@
   "en": "Shadow Taps",
   "t": "แตะเงา"
  },
- "93d28e352ba3": {
-  "en": "A platypus-eel that stores elemental energy and lets it out in shocks. Follow its wake, ride out the shocks, then reel it in before it bites back.",
-  "t": "ปลาไหลตุ่นปากเป็ดที่เก็บพลังธาตุแล้วปล่อยออกมาเป็นไฟช็อต ตามรอยน้ำ ทนไฟช็อต แล้วม้วนขึ้นมาก่อนมันจะกัดกลับ"
+ "9478679ae1fa": {
+  "en": "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Cast far out to it, ride its swell, then match its tail beat.",
+  "t": "เร็วและแรง แต่หมดแรงไว: ทุกช่วงของการต่อสู้พีกตรงกลาง เหวี่ยงเบ็ดไกลไปหามัน โต้คลื่นของมัน แล้วจับจังหวะหางของมัน"
  },
  "94f8b3c408cf": {
   "en": "Forway",
@@ -826,6 +822,10 @@
  "987b9ced08d4": {
   "en": "Day",
   "t": "กลางวัน"
+ },
+ "99a11349fe11": {
+  "en": "A tusked sea cow. Cut it out of the seagrass meadow, shake it loose from the seabed, then follow its wake.",
+  "t": "พะยูนมีเขี้ยว ตัดมันออกจากทุ่งหญ้าทะเล เขย่าให้หลุดจากพื้นทะเล แล้วตามรอยคลื่นมันไป"
  },
  "99c2c18b7392": {
   "en": "Rusiara",
@@ -863,6 +863,10 @@
   "en": "Every hooked fish is fought in the fight box, one mini-game per section. This is how each one plays.",
   "t": "ปลาทุกตัวที่ติดเบ็ดต้องสู้ในกล่องต่อสู้ หนึ่งมินิเกมต่อหนึ่งช่วง นี่คือวิธีเล่นแต่ละอัน"
  },
+ "9e7d8808f982": {
+  "en": "A platypus-eel that stores elemental energy and lets it out in shocks. Tap its shadow as it darts, ride out the shocks, then reel it in before it bites back.",
+  "t": "ปลาไหลตุ่นปากเป็ดที่เก็บพลังธาตุแล้วปล่อยออกมาเป็นไฟช็อต แตะเงาของมันตอนพุ่ง ทนไฟช็อต แล้วม้วนขึ้นมาก่อนมันจะกัดกลับ"
+ },
  "a0af8a5133dd": {
   "en": "Run for It",
   "t": "วิ่งหนี"
@@ -890,10 +894,6 @@
  "a464c6a5b294": {
   "en": "Nykuma",
   "t": "นีคูมา"
- },
- "a5034532dff2": {
-  "en": "The armored giant of the swamps. Spear it when it surfaces, shake it out of its curl, then reel it in.",
-  "t": "ยักษ์หุ้มเกราะแห่งหนองน้ำ พุ่งฉมวกตอนมันโผล่ เขย่าให้หลุดจากการขดตัว แล้วกรอเข้ามา"
  },
  "a51eeb40b515": {
   "en": "The worst thing in Lukewarm Lake, at night. Its shocks come faster, and it never tires.",
@@ -923,10 +923,6 @@
   "en": "A water horse with a sticky mane. Untangle the line from its mane before it drags the lure down.",
   "t": "ม้าน้ำแผงคอเหนียว แกะสายออกจากแผงคอก่อนที่มันจะลากเหยื่อลงไป"
  },
- "af10ecd63d31": {
-  "en": "An owl-eyed night fish. Jig it up through the ice, then keep up as it glides away.",
-  "t": "ปลากลางคืนตานกฮูก กระตุกมันขึ้นผ่านน้ำแข็ง แล้วตามให้ทันตอนมันร่อนหนี"
- },
  "afafc05ed7d4": {
   "en": "Rakuja Gel",
   "t": "เจลราคูจา"
@@ -938,6 +934,10 @@
  "b0bac64d5a5c": {
   "en": "A grouper the size of a bear sits in its reef cave and opens its mouth, and the water just goes in. Divers too.",
   "t": "ปลาเก๋าขนาดหมีนั่งในถ้ำปะการังแล้วอ้าปาก น้ำก็ไหลเข้าไปเฉยๆ นักดำน้ำด้วย"
+ },
+ "b0e2b642cbbd": {
+  "en": "A swamp catfish twice its size. Land the lure by it, reel it up, then chase it down.",
+  "t": "ปลาดุกหนองน้ำตัวใหญ่สองเท่า ทิ้งเหยื่อลงข้างมัน ดึงขึ้นมา แล้วไล่ล่ามัน"
  },
  "b1659f8a6416": {
   "en": "Deep ocean, near the deltas",
@@ -1087,10 +1087,6 @@
   "en": "Depth Lane",
   "t": "เลนความลึก"
  },
- "c885c6c81c1f": {
-  "en": "It sings its prey to the water. Follow its wake, then keep its song.",
-  "t": "มันร้องเพลงเรียกเหยื่อมาที่น้ำ ตามรอยคลื่น แล้วรักษาจังหวะเพลงมัน"
- },
  "c8d480b49ff6": {
   "en": "Trace the knot from the green dot to the end without slipping off. It spins and squiggles: take it steady.",
   "t": "ลากตามปมจากจุดสีเขียวไปจนสุดโดยไม่หลุด มันหมุนและบิดไปมา: ค่อย ๆ ทำ"
@@ -1146,14 +1142,6 @@
  "d64235b4c774": {
   "en": "Hash Ormorea",
   "t": "แฮชออร์โมเรีย"
- },
- "d7aab67772f6": {
-  "en": "A frilly pink river dolphin that shows you what you want to see. Keep to its true colour, its wake and its depth.",
-  "t": "โลมาแม่น้ำสีชมพูเหงือกระบายที่ทำให้คุณเห็นสิ่งที่อยากเห็น รักษาสีจริง รอยคลื่น และความลึกของมันไว้"
- },
- "d7e3b9bf3c1d": {
-  "en": "A gliding sawfish that burns out. Ride its swell, chase its wake, then reel it in.",
-  "t": "ปลาฉนากร่อนที่หมดแรง โต้คลื่นของมัน ไล่รอยคลื่น แล้วกรอเข้ามา"
  },
  "d7e410d241a2": {
   "en": "Ambiru",
@@ -1227,9 +1215,21 @@
   "en": "The jelly on its head glows purple and hums. In the water it can shake your insides loose; on deck it just ruins your compass.",
   "t": "วุ้นบนหัวของมันเรืองแสงสีม่วงและส่งเสียงหึ่ง ในน้ำมันเขย่าไส้พุงคุณได้ บนดาดฟ้ามันแค่ทำเข็มทิศคุณเพี้ยน"
  },
+ "df6ed9906577": {
+  "en": "A heavy bottom-feeder. Land the lure by it, then reel it up.",
+  "t": "ปลาหน้าดินตัวหนัก ทิ้งเหยื่อลงข้างมัน แล้วดึงขึ้นมา"
+ },
+ "e02b3355f885": {
+  "en": "A young island turtle (the big ones are left alone). Keep to its depth, shoo the crabs off it, then hold it with two fingers.",
+  "t": "เต่าเกาะตัวเล็ก (ตัวใหญ่ไม่มีใครยุ่ง) รักษาความลึก ไล่ปูออกจากตัวมัน แล้วจับด้วยสองนิ้ว"
+ },
  "e09659529d47": {
   "en": "Hash Tarukapa",
   "t": "แฮชทารูกาปา"
+ },
+ "e0ce9647bc2b": {
+  "en": "A frilly pink river dolphin that shows you what you want to see. Keep to its true colour, tap its true shadow, then keep to its depth.",
+  "t": "โลมาแม่น้ำสีชมพูเหงือกระบายที่ทำให้คุณเห็นสิ่งที่อยากเห็น รักษาสีจริง แตะเงาจริง แล้วรักษาความลึกของมันไว้"
  },
  "e0d838684443": {
   "en": "Hash Bozumola",
@@ -1247,6 +1247,10 @@
   "en": "Cruro Swamps and Forkwaters",
   "t": "หนองน้ำครูโรและฟอร์กวอเตอร์ส"
  },
+ "e771c78345d8": {
+  "en": "It sings its prey to the water. Ride the swell of its song, then keep its beat.",
+  "t": "มันร้องเพลงเรียกเหยื่อมาที่น้ำ โต้คลื่นเพลงของมัน แล้วรักษาจังหวะไว้"
+ },
  "e7b6740fb2b6": {
   "en": "Otherside Strait",
   "t": "ช่องแคบอาเธอร์ไซด์"
@@ -1262,10 +1266,6 @@
  "ea2214c6f603": {
   "en": "Hash Zanfuku",
   "t": "แฮชซันฟุกุ"
- },
- "eba0406f021c": {
-  "en": "A swamp catfish twice its size. Reel it up, keep up as it wanders, then chase it down.",
-  "t": "ปลาดุกหนองน้ำตัวใหญ่สองเท่า ดึงขึ้นมา ตามมันตอนเตร็ดเตร่ แล้วไล่ล่ามัน"
  },
  "ec7d5c20cb55": {
   "en": "Deltacross has fish fights. Two Galokamps go in a bowl, the combs go up, and the whole tavern throws Pearls on the table.",
@@ -1295,6 +1295,10 @@
   "en": "Galokamp",
   "t": "กาโลแคมป์"
  },
+ "f0535ece29f3": {
+  "en": "A laughing scavenger shark. Spear it as it circles, then keep the scraps it chases off your line.",
+  "t": "ฉลามกินซากที่หัวเราะ พุ่งฉมวกตอนมันวน แล้วปัดเศษซากที่มันไล่ตามออกจากสาย"
+ },
  "f08a828ccc75": {
   "en": "It takes a strong fisher to land two a day, unless you're from the one family the True Sanbi King blessed. Ask the docks about their daily prayer dance.",
   "t": "ต้องเป็นนักตกปลาแข็งแรงถึงจะได้วันละสองตัว เว้นแต่คุณมาจากครอบครัวเดียวที่ราชาซันบีที่แท้จริงอวยพร ลองถามที่ท่าเรือเรื่องการรำสวดประจำวันของพวกเขา"
@@ -1302,10 +1306,6 @@
  "f0b65e7b6ba5": {
   "en": "Every fish in the game, easiest first. Each one bites in its own waters and at its own hours, and the seasons change how often.",
   "t": "ปลาทุกตัวในเกม เรียงจากง่ายไปยาก แต่ละตัวมีน้ำและเวลาของมันเอง และฤดูกาลเปลี่ยนว่ามันกินเบ็ดบ่อยแค่ไหน"
- },
- "f16e8f239ee3": {
-  "en": "A bear of a grouper. Slide out of its reef cave, reel against its pull, then shake out of its hug.",
-  "t": "ปลาเก๋าราวหมี ไถลออกจากถ้ำปะการัง กรอต้านแรงดูด แล้วเขย่าหลุดจากอ้อมกอด"
  },
  "f17f3695ecb6": {
   "en": "Lyngame",
