@@ -24,6 +24,7 @@ func _initialize() -> void:
 	_detection()
 	_style_setting()
 	_follows_bindings()
+	_in_the_box()
 	await _button_text()
 	_pad.reset_controls()
 	_pad.use("touch")
@@ -124,6 +125,18 @@ func _follows_bindings() -> void:
 	_check(row != null and row.get_width() > 20, "Settings › Controls shows every button bound to finger 1 side by side")
 	var keys := ButtonGlyph.row_for("ui_accept", "key")
 	_check(keys != null and keys.get_width() == ButtonGlyph.draw(KEY_ENTER, "xbox").get_width() + 1 + ButtonGlyph.draw(KEY_SPACE, "xbox").get_width(), "Enter and the keypad's Enter are drawn once")
+
+
+## Inside the fight box (#594): Xbox's coloured face buttons turned to grey
+## blobs under the box's looks, so the box draws them in the Deck's style.
+func _in_the_box() -> void:
+	_pad.set_button_style("xbox")
+	_check(ButtonGlyph.box_style() == "deck", "in the box, Xbox's buttons are drawn the Deck's way")
+	_pad.set_button_style("ps")
+	_check(ButtonGlyph.box_style() == "ps", "PlayStation's keep their own")
+	_pad.use("pad")
+	_check(_same(ButtonGlyph.for_action("finger_1", "", "deck").get_image(), ButtonGlyph.draw(["button", JOY_BUTTON_A], "deck")), "finger 1's button in a given style")
+	_pad.set_button_style("auto")
 
 
 ## Buttons inside sentences (issue #539): {btn:…} tokens become glyphs, the
