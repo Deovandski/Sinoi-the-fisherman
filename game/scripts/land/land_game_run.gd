@@ -48,6 +48,11 @@ func go_back() -> bool:
 ## Seconds the card holds before a touch starts the game (0: none).
 var hold := 0.0
 
+func _fit_beside() -> void:
+	if _stage != null:
+		_stage.beside = ScreenFit.landscape(size)
+
+
 func start(id: String, title := "", difficulty := -1.0, footer := "", note := "", hero := "", head_start := 0.0) -> void:
 	var rules := LandGames.rules(id)
 	var e := LandGames.entry(id)
@@ -62,6 +67,11 @@ func start(id: String, title := "", difficulty := -1.0, footer := "", note := ""
 	_stage.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_stage.offset_top = stage_top
 	add_child(_stage)
+	# Landscape (the Steam Deck, issue #558): no scene above it to make room
+	# for, so the box takes the stage's whole height.
+	_stage.beside = ScreenFit.landscape(size)
+	if not resized.is_connected(_fit_beside):
+		resized.connect(_fit_beside)
 	_stage.meter = [_meter]
 	_stage.meter_start = _meter
 	_stage.time_limit = _left

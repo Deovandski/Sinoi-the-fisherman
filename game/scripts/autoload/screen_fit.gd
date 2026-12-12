@@ -82,6 +82,20 @@ func fit() -> void:
 	var want := content_size(_fitted)
 	if root.content_scale_size != want:
 		root.content_scale_size = want
+	# A whole scale leaves up to one game pixel of black at the edges (1280 /
+	# 3 is 426 and a bit: a 1-pixel frame on the Steam Deck). Landscape
+	# screens (issue #558; Deovandski: "still not fully using the entire
+	# screen") stretch that last bit away: the scale stays within 1% of a whole
+	# number, so a pixel or two across the screen is one screen pixel wider.
+	var stretch := Window.CONTENT_SCALE_STRETCH_FRACTIONAL if fills_edges(_fitted) else Window.CONTENT_SCALE_STRETCH_INTEGER
+	if root.content_scale_stretch != stretch:
+		root.content_scale_stretch = stretch
+
+
+## True for a window that stretches its last fraction of a game pixel away:
+## landscape ones. Phones keep the whole scale.
+static func fills_edges(window: Vector2i) -> bool:
+	return window.x > window.y
 
 
 ## The view size for a window: at the biggest whole scale that fits BASE,

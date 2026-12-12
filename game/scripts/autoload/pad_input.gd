@@ -107,6 +107,11 @@ func _ready() -> void:
 	_layer.add_child(_pointer)
 
 
+## The screen's menus during a fight (issue #558): open while true and
+## something has focus.
+var menu_open := false
+
+
 func _input(event: InputEvent) -> void:
 	if _synthetic:
 		return
@@ -126,6 +131,9 @@ func _input(event: InputEvent) -> void:
 		now = "keys"
 	if now != kind:
 		_set_kind(now)
+	if _fight_menu(event):
+		get_viewport().set_input_as_handled()
+		return
 	# B or Esc: back, the same as Android's back (BackNav, #108). Nothing on
 	# the home screen, so a controller never quits the game by accident.
 	if event.is_action_pressed("ui_cancel") and not event.is_echo():
@@ -577,12 +585,87 @@ func _focus_owner() -> Control:
 	return get_viewport().gui_get_focus_owner()
 
 
-## True while a fight box is being played: the sticks and buttons are its fingers.
+## True while a fight box is being played: the sticks and buttons are its
+## fingers (unless the screen's menus are open over it, in_menu()).
 func _fighting() -> bool:
+	return fight_running() and not in_menu()
+
+
+func fight_running() -> bool:
 	for stage in get_tree().get_nodes_in_group("fight_stage"):
 		if (stage as FightStage).playing_now():
 			return true
 	return false
+
+
+## The screen's menus are open over a fight: the fingers rest, and the d-pad,
+## A and B work the menus.
+func in_menu() -> bool:
+	if menu_open and _focus_owner() == null:
+		menu_open = false
+	return menu_open
+
+
+## A screen that sets `menus_in_fight = true` (Debug › Fish games and the other
+## test screens, issue #558; Deovandski: "I can't select the drop-down for game
+## selection at all on steam deck. It's like the game only allows interaction
+## with the fight box itself") has its menus a button away during a fight:
+## View (or Tab) opens them, and View, B (or Esc) or a stick goes back to the
+## box. Returns true when it used `event`.
+func _fight_menu(event: InputEvent) -> bool:
+	if not uses_buttons() or not fight_running():
+		return false
+	var scene := get_tree().current_scene
+	if scene == null or scene.get("menus_in_fight") != true:
+		return false
+	var toggle: bool = (event is InputEventJoypadButton and event.pressed and event.button_index == JOY_BUTTON_BACK) \
+		or (event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_TAB)
+	if not in_menu():
+		if toggle:
+			_allow_focus(scene, true)
+			menu_open = _first_into_menu(scene)
+			return true
+		return false
+	var leave: bool = toggle or (event.is_action_pressed("ui_cancel") and not event.is_echo())
+	if event is InputEventJoypadMotion and absf(event.axis_value) > 0.6 and event.axis in [JOY_AXIS_LEFT_X, JOY_AXIS_LEFT_Y, JOY_AXIS_RIGHT_X, JOY_AXIS_RIGHT_Y]:
+		leave = true
+	if leave:
+		close_menu()
+		return true
+	return false
+
+
+## Focuses the first thing on the screen outside the fight box.
+func _first_into_menu(scene: Node) -> bool:
+	var c := menu_target()
+	if c == null:
+		return false
+	c.grab_focus()
+	return true
+
+
+## What View focuses on a `menus_in_fight` screen during a fight (the first
+## control outside the fight box), or null on any other screen.
+func menu_target() -> Control:
+	var scene := get_tree().current_scene
+	if scene == null or scene.get("menus_in_fight") != true:
+		return null
+	for c in _reachable(scene):
+		var inside := false
+		for stage in get_tree().get_nodes_in_group("fight_stage"):
+			if (stage as Node).is_ancestor_of(c):
+				inside = true
+		if not inside:
+			return c
+	return null
+
+
+## Back to the fight box.
+func close_menu() -> void:
+	menu_open = false
+	var owner := _focus_owner()
+	if owner != null:
+		owner.release_focus()
 
 
 ## Focuses the first button the player can reach: in the newest open panel

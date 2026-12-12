@@ -29,6 +29,7 @@ func _initialize() -> void:
 	await _fits()
 	await _select_glyph()
 	await _directions()
+	await _menu_in_fight()
 	_pad.use("touch")
 	_pad.reset_controls()
 	if _failures == 0:
@@ -259,6 +260,39 @@ func _directions() -> void:
 	_check(_pad.neighbour(trophy, SIDE_LEFT) == null, "nothing left of Achievements: it stays")
 	_pad.aim(trophy, "ui_left")
 	_check(trophy.get_node_or_null(trophy.focus_neighbor_left) == trophy, "and the focus stays put")
+
+
+## Debug › Fish games during a fight (issue #558): View opens the screen's
+## menus (the picker, with View on it until then), the fingers rest, and B
+## goes back to the box without leaving the screen.
+func _menu_in_fight() -> void:
+	await _open("res://scenes/fish_test.tscn")
+	_pad.use("pad")
+	for i in 20:
+		await process_frame
+	_check(_pad.fight_running(), "a fight runs on Debug › Fish games")
+	_check(_pad._fighting() and not _pad.in_menu(), "the controller plays the box")
+	var picker: Control = _pad.menu_target()
+	_check(picker is OptionButton, "View would open the fish picker")
+	await process_frame
+	_check(_prompts._menu_badge.visible, "View shows on the picker")
+	var view := InputEventJoypadButton.new()
+	view.button_index = JOY_BUTTON_BACK
+	view.pressed = true
+	_check(_pad._fight_menu(view), "View opens the menus")
+	_check(_pad.in_menu() and root.gui_get_focus_owner() == picker, "the picker has the focus")
+	_check(not _pad._fighting(), "the fingers rest")
+	var b := InputEventAction.new()
+	b.action = "ui_cancel"
+	b.pressed = true
+	_check(_pad._fight_menu(b), "B goes back to the box")
+	_check(not _pad.in_menu() and _pad._fighting(), "the box plays again")
+	_check(current_scene.scene_file_path.ends_with("fish_test.tscn"), "and B didn't leave the screen")
+	_pad.close_menu()
+	# Quit game on the home screen of a computer build, not a phone or the web.
+	var main_script: GDScript = load("res://scripts/main.gd")
+	_check(main_script.shows_quit(true, false), "Quit game on a computer")
+	_check(not main_script.shows_quit(false, false) and not main_script.shows_quit(true, true), "no Quit game on a phone or the web")
 
 
 func _button_named(node: Node, text: String) -> Button:

@@ -18,6 +18,7 @@ func _init() -> void:
 		_check(s.x >= 180 and s.y >= 320 and win.x - s.x * f < f and win.y - s.y * f < f, "%s: %s at %dx, no bars" % [win, s, f])
 	_desktop()
 	_landscape()
+	_desktop_build()
 	if _failures == 0:
 		print("All screen fit tests passed.")
 	quit(1 if _failures > 0 else 0)
@@ -50,6 +51,25 @@ func _landscape() -> void:
 	# landscape base is never smaller than the portrait one is wide.
 	_check(ScreenFit.LANDSCAPE.y >= ScreenFit.BASE.x, "landscape pixels at least as big as portrait's")
 	_check(not ScreenFit.landscape(Vector2(201, 426)), "a phone in portrait stays portrait")
+
+
+## Computer builds (issue #558): fullscreen at 1280 x 800 from the first frame
+## (the export's "desktop" feature), no black frame on a landscape screen, and
+## Quit game on the home screen.
+func _desktop_build() -> void:
+	var cfg := ConfigFile.new()
+	cfg.load("res://project.godot")
+	_check(int(cfg.get_value("display", "window/size/mode.desktop", 0)) == DisplayServer.WINDOW_MODE_FULLSCREEN, "a desktop build starts fullscreen")
+	_check(int(cfg.get_value("display", "window/size/window_width_override.desktop", 0)) == 1280, "at the Deck's width if a window shows first")
+	var presets := ConfigFile.new()
+	presets.load("res://export_presets.cfg")
+	var linux := ""
+	for section in presets.get_sections():
+		if str(presets.get_value(section, "platform", "")) == "Linux":
+			linux = str(presets.get_value(section, "custom_features", ""))
+	_check(linux.contains("desktop"), "the Linux export has the desktop feature")
+	_check(ScreenFit.fills_edges(Vector2i(1280, 800)), "the Deck: no black frame")
+	_check(not ScreenFit.fills_edges(Vector2i(1008, 2131)), "a phone keeps its whole scale")
 
 
 func _check(condition: bool, label: String) -> void:

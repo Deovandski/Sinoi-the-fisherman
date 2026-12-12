@@ -14,6 +14,8 @@ extends Control
 const STAGE_TOP := 46.0
 const DEFAULT_LEVEL := 5
 
+## A controller opens this screen's menus with View during a fight (#558).
+var menus_in_fight := true
 var _demo: Button
 var _demo_session := FightSession.new()
 var _entries: Array = []
@@ -50,6 +52,10 @@ func _ready() -> void:
 	_stage.ticked.connect(_on_ticked)
 	add_child(_stage)
 	_scene.stage = _stage
+	# Landscape (the Steam Deck, issue #558): the box between Sinoi and the
+	# rest, as on a trip.
+	resized.connect(func(): FightLayout.fit(self, _stage, _scene, STAGE_TOP))
+	(func(): FightLayout.fit(self, _stage, _scene, STAGE_TOP)).call_deferred()
 
 	var names := PackedStringArray()
 	var lights := []   # Ready, Testing or Needs work (issue #409)

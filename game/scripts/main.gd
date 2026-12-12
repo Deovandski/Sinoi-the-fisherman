@@ -160,6 +160,18 @@ func _build() -> void:
 	top.add_child(_stats)
 	_status = _label("", 7, Color("ffe08a"), 2)
 	top.add_child(_status)
+	# Quit game (issue #558; Deovandski: "a quit game button on steam/linux
+	# version of the game … below the catches/at Sanbi text"): computers only.
+	# Android has its own way out, and a web page can't close itself.
+	if shows_quit(OS.has_feature("pc"), OS.has_feature("web")):
+		top.add_child(_spacer(2))
+		var quit := _button(tr("Quit game"), _quit)
+		quit.custom_minimum_size = Vector2(0, 20)
+		# Centred, the width of Debug: not a big button next to Play.
+		var quit_row := _row([Control.new(), quit, Control.new()])
+		quit_row.get_child(0).size_flags_stretch_ratio = 0.8
+		quit_row.get_child(2).size_flags_stretch_ratio = 0.8
+		top.add_child(quit_row)
 
 	# The bottom, over the sea: Support us and Share. Between the two, Sinoi
 	# sleeps. GitHub, Website and AI info moved into Support us, as a section
@@ -188,6 +200,19 @@ func _build() -> void:
 	support.size_flags_stretch_ratio = 1.6
 	bottom.add_child(support_row)
 	_fit_column()
+
+
+## Quit game shows on a computer build (Steam, Linux, Windows, macOS), not on
+## a phone or the web.
+static func shows_quit(pc: bool, web: bool) -> bool:
+	return pc and not web
+
+
+## Saves (as closing the window does) and quits.
+func _quit() -> void:
+	Sound.play("ui_tap")
+	get_tree().root.propagate_notification(NOTIFICATION_WM_CLOSE_REQUEST)
+	get_tree().quit()
 
 
 ## Shown on a computer (no touchscreen) until a controller is connected.

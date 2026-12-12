@@ -51,7 +51,8 @@ Every change to the game builds a Linux version for the Deck: GitHub › **Actio
 For a newer build, replace the file with the new one (and tick **Is executable** again). The Steam shortcut keeps working.
 
 ### Playing it
-- It opens **fullscreen** (#547), in landscape at 3x (#552): bigger pixels than a phone's. A 4K screen gets the same view at 9x. **F11** or **Alt+Enter** switches to a window and back (on the Deck, a keyboard or Steam's on-screen keyboard).
+- It opens **fullscreen** (#547), in landscape at 3x (#552): bigger pixels than a phone's. A 4K screen gets the same view at 9x. Since #558 it starts fullscreen from its first frame, and the last fraction of a pixel is stretched away, so there's no black frame. **Quit game** is on the home screen.
+- On **Debug › Fish games** (and the other test screens) the controller plays the fight; **View** (⧉) opens the screen's menus, and **B** goes back to the box. **F11** or **Alt+Enter** switches to a window and back (on the Deck, a keyboard or Steam's on-screen keyboard).
 - **Touch the screen**, or use the Deck's controls (#520): the sticks and the shoulder buttons are the fingers in a fight, and the d-pad, A and B work the menus.
 - Its saves are on the Deck, in `Home/.local/share/godot/app_userdata/Sinoi the Fisherman/` (separate from Chrome's).
 - It's a debug build: if something breaks, **Report issue** in Settings fills in a GitHub issue with what the game saw.

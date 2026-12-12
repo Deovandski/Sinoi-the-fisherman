@@ -1026,39 +1026,12 @@ func _water_name() -> String:
 	return "%s, %s" % [tr(str(place.get("name", ""))), Travel.kind_name(str(_trip.get("kind", "")))]
 
 
-## Landscape (issue #552; Deovandski picked "Landscape layouts at 3x", then
-## drew where things go): three columns. The fight box dead centre, at the
-## stage's full height; Sinoi and the scene on the left; the watch, big, on
-## the right. Portrait (phones): the stage under the scene, as before.
-##
-## The same in Arabic: the scene's art faces right, so Sinoi casts towards the
-## box. The stage is centred either way; the chips (which Arabic puts on the
-## right) step into the left column like the Fish sense row does.
+## Landscape (#552): FightLayout's three columns, then the chips and the Fish
+## sense row in the scene's column and the big Time Keeper on the right.
 func _fit_landscape() -> void:
 	if _stage == null:
 		return
-	var wide := ScreenFit.landscape(size)
-	var stage_w := 0.0
-	if wide:
-		# As wide as the box the height allows, plus its margins (FightStage._layout).
-		var side := floorf(size.y - _stage_top - FightStage.MIDDLE - FightCatalog.box_gap() - 8.0)
-		stage_w = minf(side + 16.0, floorf(size.x * 0.6))
-	_left_w = floorf((size.x - stage_w) / 2.0) if wide else 0.0
-	if wide:
-		_stage.set_anchor_and_offset(SIDE_LEFT, 0.5, -floorf(stage_w / 2.0))
-		_stage.set_anchor_and_offset(SIDE_RIGHT, 0.5, ceilf(stage_w / 2.0))
-	else:
-		_stage.set_anchor_and_offset(SIDE_LEFT, 0.0, 0.0)
-		_stage.set_anchor_and_offset(SIDE_RIGHT, 1.0, 0.0)
-	# The weather falls on the scene's column only.
-	var off := size.x - _left_w if wide else 0.0
-	_sky.offset_left = off if is_layout_rtl() else 0.0
-	_sky.offset_right = 0.0 if is_layout_rtl() else -off
-	_stage.beside = wide
-	# Sinoi about a third of the way across his column.
-	_scene.sinoi_x = floorf(_left_w * 0.36) if wide else -1.0
-	_scene.stand_at = (_stage_top + (size.y - _stage_top) * 0.62) if wide else -1.0
-	_scene.queue_redraw()
+	_left_w = FightLayout.fit(self, _stage, _scene, _stage_top, _sky)
 	_fit_rows()
 	_update_watch()
 
