@@ -86,6 +86,7 @@ Anything shown in two places (the same text, widget or game on two pages, or in 
 - The privacy policy: `PRIVACY.md`. `tools/sync_site.py` renders it into `site/privacy.html` (a small Markdown subset: headings, paragraphs, `- ` lists, bold, links, inline code). Edit the Markdown, never the page. Keep its wording as it is when you can: each changed paragraph needs translating again.
 - Fish, modes and currency: `game/data/*.json`. `site/llms-full.txt` is generated from the pages. `site/llms.txt` (except its "> " summary line, from `credits.json`) and `site/sitemap.xml` stay hand-written and change with the pages.
 - One copy of the game: the website's `/play/` is the only web build.
+- The website's hero is the game's main menu (issue #652): `tools/hero_art.py` makes `site/img/hero/` from the game's own menu sheet, title and series logo, the illustrator's version first, and `sync_site.py` writes it (the `hero-scene` piece and the pictures). Never draw art for the hero; change the game's.
 
 ## Merge-friendly PRs
 

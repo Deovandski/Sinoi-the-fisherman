@@ -62,6 +62,7 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import flow_chart  # noqa: E402  (tools/flow_chart.py, the reusable FlowChart)
 import field_guide  # noqa: E402  (tools/field_guide.py, the Field guide page, issue #431)
+import hero_art  # noqa: E402  (tools/hero_art.py, the hero's art from the game's own, issue #652)
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
@@ -325,6 +326,26 @@ def piece_hero() -> str:
     return f'<p class="lead">{html.escape(credits()["description"], quote=False)}</p>'
 
 
+def piece_hero_scene() -> str:
+    """The hero's top (issue #652): the game's main menu, Sinoi asleep in his boat at sunset, the title in the sky
+    and "from the series" under it. The pictures are tools/hero_art.py's copies of the game's own art (the
+    illustrator's first); the numbers its CSS needs come from the same sheet."""
+    sc = hero_art.scene()
+    sz = hero_art.sizes()
+    zx, zy = sc["zzz"] if sc["zzz"] else (sc["w"] // 2, sc["h"] // 2)
+    style = (f'--frames: {sc["frames"]}; --sleep: {sc["frames"] * sc["ms"]}ms; --art-h: {sc["h"]}; '
+             f'--zzz-x: {zx - sc["w"] // 2}; --zzz-y: {zy}')
+    tw, th = sz["title"]
+    lw, lh = sz["series"]
+    return "\n".join([
+        f'<div class="hero-scene" style="{style}">',
+        '  <div class="hero-art" aria-hidden="true" data-llms-skip><span class="hero-zzz" translate="no"><i>z</i><i>z</i><i>z</i></span></div>',
+        f'  <h1><img src="img/hero/title.png" alt="Sinoi the Fisherman" width="{tw}" height="{th}" data-no-zoom></h1>',
+        f'  <p class="hero-series"><span>from the series</span> <img src="img/hero/series.png" alt="A Husband Out of This World" width="{lw}" height="{lh}" data-no-zoom></p>',
+        "</div>",
+    ])
+
+
 HISTORY = ROOT / "tools/site_parts/history.json"
 # The History page's numbers: (label, key in a version's stats), in order.
 HISTORY_STATS = [
@@ -494,7 +515,7 @@ def piece_tech_specs() -> str:
 PIECES = {"loader": piece_loader, "header": piece_header, "footer": piece_footer, "install-app": piece_install_app, "support": piece_support,
           "soundtrack": piece_soundtrack,
           "privacy": piece_privacy, "ai": piece_ai, "description": piece_description, "hero": piece_hero, "screens": piece_screens,
-          "history": piece_history, "tech-specs": piece_tech_specs, "field-guide": field_guide.piece, "languages": None}
+          "history": piece_history, "tech-specs": piece_tech_specs, "field-guide": field_guide.piece, "hero-scene": piece_hero_scene, "languages": None}
 # The languages piece counts translated text on the pages as written, so it goes in a second pass.
 PASSES = [[n for n in PIECES if n != "languages"], ["languages"]]
 
@@ -548,6 +569,13 @@ def main() -> None:
                 path.write_text(text[:m.start()] + wanted + text[m.end():], encoding="utf-8")
     # The Field guide's pictures (issue #431): copies of the game's, the illustrator's first.
     for dest, data in field_guide.pictures():
+        if not dest.exists() or not field_guide.same_picture(dest.read_bytes(), data):
+            stale.append(f"{dest.relative_to(ROOT)}: picture")
+            if not check:
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                dest.write_bytes(data)
+    # The hero's art (issue #652): copies of the game's menu, title and series logo, the illustrator's first.
+    for dest, data in hero_art.pictures():
         if not dest.exists() or not field_guide.same_picture(dest.read_bytes(), data):
             stale.append(f"{dest.relative_to(ROOT)}: picture")
             if not check:

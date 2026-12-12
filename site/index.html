@@ -193,8 +193,17 @@
     <!-- /one-source:header -->
 
     <div class="hero">
+      <!-- The game's main menu (issue #652): Sinoi asleep in his boat, the title in the sky. Its pictures are copies
+           of the game's own art, the illustrator's first (tools/hero_art.py), so her art reaches the site by itself. -->
+      <!-- one-source:hero-scene (tools/sync_site.py; the art: tools/hero_art.py) -->
+      <div class="hero-scene" style="--frames: 4; --sleep: 2000ms; --art-h: 440; --zzz-x: -27; --zzz-y: 284">
+        <div class="hero-art" aria-hidden="true" data-llms-skip><span class="hero-zzz" translate="no"><i>z</i><i>z</i><i>z</i></span></div>
+        <h1><img src="img/hero/title.png" alt="Sinoi the Fisherman" width="480" height="196" data-no-zoom></h1>
+        <p class="hero-series"><span>from the series</span> <img src="img/hero/series.png" alt="A Husband Out of This World" width="120" height="83" data-no-zoom></p>
+      </div>
+      <!-- /one-source:hero-scene -->
+      <div class="hero-body">
       <span class="badge">Active pre-production · production starts Q1 2027</span>
-      <h1>Sinoi the Fisherman</h1>
       <!-- one-source:hero (tools/sync_site.py; edit "description" in game/data/credits.json) -->
       <p class="lead">An active, touch-first pixel-art fishing game set in the world of the #HusbandOutWorld series. Fight every fish with taps, slides, spins and two-finger moves. Free, no ads, no in-app purchases, and open source.</p>
       <!-- /one-source:hero -->
@@ -225,7 +234,7 @@
         <!-- /one-source:install-app -->
       </div>
       <p class="hero-alt"><a href="play/">Or play the prototype in your browser</a> · <a href="https://github.com/Deovandski/Sinoi-the-fisherman">Source on GitHub</a></p>
-      <span class="bobber" aria-hidden="true"></span>
+      </div>
     </div>
 
     <section id="about">
