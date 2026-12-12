@@ -20,6 +20,7 @@ func _initialize() -> void:
 	_test_points_lower()
 	await _test_view()
 	await _test_docked()
+	await _test_dock_slides_in()
 	# Hifuna is off limits (issue #131): no trips there or through it, and
 	# every other place can still be reached from Sanbi.
 	_check(Travel.off_limits("Hifuna") and Travel.find("Sanbi", "Hifuna").is_empty(), "no way to Hifuna")
@@ -316,6 +317,34 @@ func _test_view() -> void:
 
 ## Wide screens (issue #532): the place panel docks on the right, the map
 ## stops at it, and the controller's tabs and d-pad hops work.
+## Issue #606: on a wide screen, coming from home, the panel slides in with
+## the zoom: no empty column beside the zoomed-out map.
+func _test_dock_slides_in() -> void:
+	var save := root.get_node("/root/SaveManager")
+	var real_path: String = save.save_path
+	save.save_path = "user://test_docked_save.json"
+	save.data = save.default_data()
+	save.data.play.intro_seen = true
+	save.data.location = "Sanbi"
+	MapOpening.from_home()
+	var screen: Control = load("res://scenes/play_map.tscn").instantiate()
+	root.add_child(screen)
+	screen.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	screen.size = Vector2(640, 360)
+	for i in 3:
+		await process_frame
+	_check(screen._zooming and screen._popup.visible, "zooming in, the panel is there already")
+	_check(screen._map.offset_right > -(screen.POPUP_W + 4.0) + 1.0, "early in the zoom the map has most of the width (%.0f)" % screen._map.offset_right)
+	_check(screen._popup.position.x > screen.size.x - screen.POPUP_W - 2.0 + 1.0, "and the panel is still sliding in from the right")
+	screen.finish_zoom()
+	for i in 2:
+		await process_frame
+	_check(is_equal_approx(screen._map.offset_right, -(screen.POPUP_W + 4.0)) and is_equal_approx(screen._popup.position.x, roundf(screen.size.x - screen.POPUP_W - 2.0)), "after the zoom the panel is docked")
+	screen.queue_free()
+	await process_frame
+	save.save_path = real_path
+
+
 func _test_docked() -> void:
 	var save := root.get_node("/root/SaveManager")
 	var real_path: String = save.save_path

@@ -65,6 +65,11 @@ var _zooming := true
 var _zoom_time := ZOOM_TIME
 var _anchor_from := Vector2(-1, -1)   # after a trip: where the place starts (issue #297)
 var _opened := false   # the opening's chosen (first frame): no zooming before
+## How far the docked panel has slid in, 0 to 1 (#606; Deovandski: "On larger
+## screen when going to the world there is an empty nothing on the right
+## side"): it slides in from the right with the zoom, so the map has the
+## whole width while it's zoomed out and the panel's room fills as it lands.
+var _dock_in := 1.0
 var _fade: ScreenFade   # after a trip, the dark cover (issue #301)
 var _from_zoom := 0.25
 
@@ -263,6 +268,11 @@ func _ready() -> void:
 	_map.visible = true
 	if not _zooming:
 		_build_popup()
+	elif docked() and str(how.mode) == MapOpening.WORLD:
+		# Docked, the panel slides in with the zoom (#606).
+		_dock_in = 0.0
+		_build_popup()
+		_place_popup()
 	elif str(how.mode) == MapOpening.ARRIVE:
 		_build_popup()
 		_place_popup()
@@ -374,6 +384,9 @@ func _process(delta: float) -> void:
 		_zoom_t += delta
 		var t := clampf(_zoom_t / _zoom_time, 0.0, 1.0)
 		_map.zoom = lerpf(_from_zoom, 1.0, t * t * (3.0 - 2.0 * t))
+		if _dock_in < 1.0:
+			_dock_in = t * t * (3.0 - 2.0 * t)
+			_apply_dock()
 		_center(t * t * (3.0 - 2.0 * t))
 		if _popup.visible:
 			_place_popup()   # after a trip it's open already, and follows the place
@@ -458,6 +471,8 @@ func finish_zoom() -> void:
 		return
 	_zooming = false
 	_map.zoom = 1.0
+	_dock_in = 1.0
+	_apply_dock()
 	_map.center_on(_map.here)
 	if not _popup.visible:   # after a trip it opened with the map (issue #299)
 		_build_popup()
@@ -1350,7 +1365,7 @@ func docked() -> bool:
 
 ## The map stops at the panel, and the cards at the top right move left of it.
 func _apply_dock() -> void:
-	var side := (POPUP_W + 4.0) if docked() else 0.0
+	var side := (POPUP_W + 4.0) * _dock_in if docked() else 0.0
 	if not is_equal_approx(_map.offset_right, -side):
 		_map.offset_right = -side
 		_map.queue_redraw()
@@ -1367,7 +1382,9 @@ func _dock_popup() -> void:
 	var h := maxf(size.y - footer_height() - top - 2.0, 40.0)
 	# The scroll takes what's left after the panel's border and margins.
 	_scroll.custom_minimum_size = Vector2(0, h - 10.0)
-	_popup.position = Vector2(size.x - POPUP_W - 2.0, top).round()
+	# Off to the right while it slides in with the zoom (#606).
+	var away := (1.0 - _dock_in) * (POPUP_W + 4.0)
+	_popup.position = Vector2(size.x - POPUP_W - 2.0 + away, top).round()
 	_popup.size = Vector2(POPUP_W, h).round()
 	_popup.pivot_offset = (_popup.size / 2.0).round()
 
