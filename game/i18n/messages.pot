@@ -4133,7 +4133,7 @@ msgstr ""
 msgid "It grows %d%% a day. %d%% of everything you sell or hand in goes to Forway until it's paid."
 msgstr ""
 
-#: scripts/play_map.gd
+#: scripts/ui/sinoi_status.gd
 #, c-format
 msgid "It grows %s a day, and bandits can't take it."
 msgstr ""
@@ -6615,7 +6615,7 @@ msgstr ""
 msgid "%s, the rest day"
 msgstr ""
 
-#: scripts/play_map.gd
+#: scripts/ui/sinoi_status.gd
 #, c-format
 msgid "%s, until he sleeps again."
 msgstr ""
@@ -6625,7 +6625,7 @@ msgstr ""
 msgid "%s: %s against this market's usual price today."
 msgstr ""
 
-#: scripts/play_map.gd
+#: scripts/ui/sinoi_status.gd
 #, c-format
 msgid "%s: %s, until he sleeps again."
 msgstr ""
@@ -7437,7 +7437,7 @@ msgstr ""
 msgid "Something bigger got to it first. Good for scraps or bait."
 msgstr ""
 
-#: scripts/play_map.gd
+#: scripts/ui/sinoi_status.gd
 msgid "Something is ready to collect at a Forway embassy."
 msgstr ""
 
@@ -7644,12 +7644,12 @@ msgstr ""
 msgid "Store balls with Forway."
 msgstr ""
 
-#: scripts/play_map.gd
+#: scripts/ui/sinoi_status.gd
 msgid "Stored with Forway"
 msgstr ""
 
 #: scripts/embassy_screen.gd
-#: scripts/play_map.gd
+#: scripts/ui/sinoi_status.gd
 #, c-format
 msgid "Stored with Forway: %s"
 msgstr ""
