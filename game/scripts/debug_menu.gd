@@ -2,6 +2,14 @@ extends Control
 ## Debug screen (Home › Debug): the test screens and the save tools, kept
 ## away from Play (Deovandski, 2026-12-02, issue #54). Every test screen's
 ## Back button returns here.
+##
+## Dev Mode (#620): opened from Settings' top right on the home screen (the
+## home screen's Debug button went). Its list page opens with DevModeHeader
+## (Deo in his hammock over Sinoi's boat) and Deo's words, then the GitHub
+## link and the groups (Deovandski: "Go play the game instead, but if you're
+## a dev, or the curious type, then Deo wants to inspire you by showing how
+## the sausage is made!"; "Check out the Github Repo for the open source
+## code! Enjoy! :)").
 
 var _status: Label
 var _restore: Button
@@ -17,6 +25,7 @@ static var open_group := ""
 var _column: VBoxContainer
 var _title: Label
 var _scroll: ScrollContainer
+var _header: DevModeHeader
 
 
 func _ready() -> void:
@@ -37,7 +46,7 @@ func _ready() -> void:
 	top.add_theme_constant_override("separation", 6)
 	add_child(top)
 	top.add_child(UiParts.back_button(tr("< Back"), func(): go_back()))
-	_title = UiParts.line(tr("Debug"), 10, Color("f3e3b3"))
+	_title = UiParts.line(tr("Dev Mode"), 10, Color("f3e3b3"))
 	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(_title)
 
@@ -79,7 +88,7 @@ func show_group(id: String) -> void:
 			child.queue_free()
 	_scroll.scroll_vertical = 0
 	var title := title_of(id)
-	_title.text = tr("Debug") if title == "" else "%s › %s" % [tr("Debug"), title]
+	_title.text = tr("Dev Mode") if title == "" else "%s › %s" % [tr("Dev Mode"), title]
 	match id:
 		"performance": _performance()
 		"games": _games()
@@ -91,12 +100,24 @@ func show_group(id: String) -> void:
 		"crash": _crash()
 		_:
 			open_group = ""
+			_intro()
 			for gid in GROUPS:
 				_column.add_child(_button(title_of(gid), func(): show_group(gid)))
 	# A controller lands on the first button of the new page.
 	var pad := get_node_or_null("/root/PadInput")
 	if pad != null and pad.uses_buttons():
 		(func(): pad.focus_first()).call_deferred()
+
+
+## The list page's top (#620): Deo in his hammock, his words, the GitHub link.
+func _intro() -> void:
+	var head := DevModeHeader.new()
+	head.custom_minimum_size = Vector2(0, DevModeHeader.HEIGHT)
+	_column.add_child(head)
+	_column.add_child(_label(tr("Go play the game instead, but if you're a dev, or the curious type, then Deo wants to inspire you by showing how the sausage is made!")))
+	_column.add_child(_label(tr("Check out the Github Repo for the open source code! Enjoy! :)")))
+	var repo := _button(tr("GitHub"), func(): Credits.open("github"))
+	_column.add_child(repo)
 
 
 # --- The groups ---------------------------------------------------------------------

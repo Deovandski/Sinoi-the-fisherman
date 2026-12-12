@@ -1,7 +1,8 @@
 extends Control
 ## Home screen: the series' logo and the game's name over a sunset where
-## Sinoi sleeps in his boat (issue #208); Play, and Debug (the test screens and
-## save tools, in debug_menu.gd); the trophy (achievements) and the gear.
+## Sinoi sleeps in his boat (issue #208); Play; the trophy (achievements) and
+## the gear. Debug (the test screens and save tools, debug_menu.gd) is Dev
+## Mode now, at the top right of Settings (#620).
 
 # The support text and links come from data/credits.json, shared with the
 # website (see CLAUDE.md, "One source"); the credits are on the Support us
@@ -144,16 +145,14 @@ func _build() -> void:
 	top.add_child(_label(tr("from the series"), 7, Color("eef6fa"), 2))
 	top.add_child(_picture(LOGO, 30, tr("A Husband Out of This World")))
 	top.add_child(_spacer(2))
-	# Play on the left, Debug (the test screens and tools) on the right, up
-	# in the sky under the version, with the purse and where Sinoi is under
-	# them (Deovandski, 2026-12-04, issue #222).
+	# Play, up in the sky under the version, with the purse and where Sinoi
+	# is under it (Deovandski, 2026-12-04, issue #222). Debug sat beside it
+	# until #620 ("move the debug button into settings menu top right and
+	# call it 'Dev Mode'").
 	var play := _button(tr("Play"), _on_play)
 	play.custom_minimum_size = Vector2(0, 28)
 	play.add_theme_font_size_override("font_size", 12)
-	var debug := _button(tr("Debug"), func(): get_tree().change_scene_to_file("res://scenes/debug.tscn"))
-	debug.custom_minimum_size = Vector2(0, 28)
-	var choices := _row([play, debug])
-	play.size_flags_stretch_ratio = 1.6
+	var choices := _row([play])
 	top.add_child(choices)
 	top.add_child(_spacer(2))
 	_stats = VBoxContainer.new()
