@@ -78,10 +78,10 @@ All four existed before as the Cast button's placeholder catches. Their sections
 | Fish | Based on | Region | Sections (difficulty 0–10) | Curve | Pearls | Size (cm) |
 | --- | --- | --- | --- | --- | --- | --- |
 | Karkoi | carp (Karpfen + koi) | Deltacross | Slide Guide 1–3 | climb | 2–5 | 25–80 |
-| Bagnazu | catfish (bagre + namazu) | Sanbi swamps | Reel Spin 2–4, Slide Guide 3–5 | climb | 2–6 | 30–120 |
-| Magatum | tuna (maguro + atum) | Fostwater | Wake Trail 3–5, Reel Spin 4–6, Tap Tempo 4–6 | bell | 3–8 | 60–200 |
+| Bagnazu | catfish (bagre + namazu) | Sanbi swamps | Cast Length 2–4, Reel Spin 3–5 | climb | 2–6 | 30–120 |
+| Magatum | tuna (maguro + atum) | Fostwater | Slingshot Cast 3–5, Wave Ride 4–6, Tap Tempo 4–6 | bell | 3–8 | 60–200 |
 | Sanbi (canon) | #HusbandOutWorld | Sanbi Kingdom: young by the shore, adult in the ocean | Wake Trail 5–7, Beat Notes 5–7, Shake 3–5, Twin Drift 6–8 | climb | 10–25 | 40–90 (placeholder) |
-| Fihi (canon) | #HusbandOutWorld (a platypus-eel) | Lukewarm Lake | Wake Trail 4.5–7, Tap Tempo 5.5–8, Reel Spin 6.5–9 | climb | 8–20 | 80–300 |
+| Fihi (canon) | #HusbandOutWorld (a platypus-eel) | Lukewarm Lake | Shadow Taps 4.5–7, Tap Tempo 5.5–8, Reel Spin 6.5–9 | climb | 8–20 | 80–300 |
 | Ptaina (canon) | #HusbandOutWorld (a black drum) | the ocean, anywhere | Shake 4–6, Depth Lane 4–6, Reel Spin 5–7 | climb | 4–80 | 50–120 |
 | Sabala | mackerel (saba + cavala) | Sanbi Kingdom | Slide Guide 0.5–2 | climb | 2–6 | 20–45 |
 | Dock Sanbi ("Rock Sanbi") | an offshoot of the Sanbi (World Lore Q&A Q9) | Sanbi Dockyard | Wake Trail 1–2.5, Shake 1–2.5 | climb | 1–4 | 25–45 |
@@ -131,23 +131,23 @@ All four existed before as the Cast button's placeholder catches. Their sections
 | Trutawa | Tolerideme Sea, Fost Run | lake, river | day | Leap Run 2–4 | 3–9 | 30–70 |
 | Topiela | Cruro Swamps, Lukewarm Lake | river, lake | night | Current Crossing 2–4 | 2–5 | 30–70 |
 | Ambiru | Stormwater, Otherside Strait | ocean | day | Wave Ride 2.5–4.5 | 3–8 | 25–55 |
-| Zanfuku | Blood Lakes, Sweetlake | lake, river | night | Ice Jig 2.5–4.5, Slide Guide 3–5 | 3–10 | 30–90 |
+| Zanfuku | Blood Lakes, Sweetlake | lake, river | night | Ice Jig 2.5–4.5, Leap Run 3–5 | 3–10 | 30–90 |
 | Nutaranha | Midwater, Otherside Strait, Newland Crossing | ocean | night | Spinning Snag 3–5, Deep Drop 3.5–5.5 | 3–10 | 50–120 |
-| Luchuka | Forkwaters, Freeish Bay | river | day | Weed Cut 3–5, Reel Spin 3.5–5.5 | 4–25 | 50–140 |
-| Ormorea | Midwater, Otherside Strait | shore, ocean | night | Coral Spiral 3.5–5.5, Reel Spin 4–6 | 6–40 | 100–250 |
+| Luchuka | Forkwaters, Freeish Bay | river | day | Weed Cut 3–5, Net Sweep 3.5–5.5 | 4–25 | 50–140 |
+| Ormorea | Midwater, Otherside Strait | shore, ocean | night | Coral Spiral 3.5–5.5, Knot Tying 4–6 | 6–40 | 100–250 |
 | Seijau | Whiteland Sea | ocean | day and night | Ice Jig 3.5–5.5, Line Guard 4–6 | 8–70 | 60–180 |
 | Tarukapa | Forkwaters, Freeish Bay | river | day and night | Reel Spin 4–6, Current Crossing 4–6 | 10–40 | 50–120 |
-| Rusiara | Sweetlake, Freeish Bay | lake, river | night | Wake Trail 4–6, Beat Notes 4.5–6.5 | 20–80 | 60–140 |
-| Selazara | Fogwater, Whiteland Sea | ocean | day | Slide Guide 4–6, Twin Drift 4.5–6.5 | 30–120 | 100–200 |
+| Rusiara | Sweetlake, Freeish Bay | lake, river | night | Leap Run 4–6, Beat Notes 4.5–6.5 | 20–80 | 60–140 |
+| Selazara | Fogwater, Whiteland Sea | ocean | day | Wave Ride 4–6, Twin Drift 4.5–6.5 | 30–120 | 100–200 |
 | Nykuma | Blood Lakes, Tolerideme Sea | lake, river | night | Knot Tying 4–6, Deep Drop 4.5–6.5 | 30–120 | 150–250 |
-| Serrame | Midwater, Eastreach | ocean | day | Wave Ride 4–6, Wake Trail 4.5–6.5, Reel Spin 5–7 | 20–150 | 100–300 |
-| Samiena | Badwater, Eastreach | shore, ocean | night | Harpoon Swing 4.5–6.5, Reel Spin 5–7 | 10–60 | 150–350 |
-| Dugoshi | Ganyrami Bay, Midwater | shore, ocean | day | Reel Spin 4.5–6.5, Shake 4.5–6.5, Wake Trail 5–7 | 50–250 | 150–300 |
-| Medgarupa | Otherside Strait, Aldemeri Reach | ocean | day | Reef Slide 4.5–6.5, Reel Spin 5.5–7.5, Shake 4–6 | 30–250 | 100–250 |
-| Botoruka | Shared Delta, Forkwaters, Deltamouth | river, ocean | day and night | Scale Colours 4.5–6.5, Wake Trail 5–7, Depth Lane 5–7 | 40–150 | 150–250 |
-| Bozumola | Whiteland Sea, Stormwater | ocean | night | Deep Drop 4.5–6.5, Shake 5–7, Reel Spin 5.5–7.5 | 30–200 | 150–300 |
-| Piratu | Cruro Swamps, Shared Delta | river | day | Harpoon Swing 5–7, Shake 5–7, Reel Spin 6–8 | 60–400 | 150–300 |
-| Lyngame | Fogwater, Aldemeri Reach | ocean | day and night | Depth Lane 5–7, Reel Spin 5.5–7.5, Twin Drift 6–8 | 40–900 | 200–600 |
+| Serrame | Midwater, Eastreach | ocean | day | Wave Ride 4–6, Line Guard 4.5–6.5, Harpoon Swing 5–7 | 20–150 | 100–300 |
+| Samiena | Badwater, Eastreach | shore, ocean | night | Harpoon Swing 4.5–6.5, Line Guard 5–7 | 10–60 | 150–350 |
+| Dugoshi | Ganyrami Bay, Midwater | shore, ocean | day | Weed Cut 4.5–6.5, Shake 4.5–6.5, Wake Trail 5–7 | 50–250 | 150–300 |
+| Medgarupa | Otherside Strait, Aldemeri Reach | ocean | day | Reef Slide 4.5–6.5, Depth Lane 5.5–7.5, Shake 4–6 | 30–250 | 100–250 |
+| Botoruka | Shared Delta, Forkwaters, Deltamouth | river, ocean | day and night | Scale Colours 4.5–6.5, Shadow Taps 5–7, Depth Lane 5–7 | 40–150 | 150–250 |
+| Bozumola | Whiteland Sea, Stormwater | ocean | night | Deep Drop 4.5–6.5, Shadow Taps 5–7, Reel Spin 5.5–7.5 | 30–200 | 150–300 |
+| Piratu | Cruro Swamps, Shared Delta | river | day | Harpoon Swing 5–7, River Run 5–7, Reel Spin 6–8 | 60–400 | 150–300 |
+| Lyngame | Fogwater, Aldemeri Reach | ocean | day and night | Depth Lane 5–7, Crab Thieves 5.5–7.5, Twin Drift 6–8 | 40–900 | 200–600 |
 
 ![The World Lore's 30 new fish as prototype pixel art (32 px, shown three times bigger). * = art only, not in the game yet.](img/2026-12-10-lore-fish.png)
 
@@ -170,11 +170,11 @@ All four existed before as the Cast button's placeholder catches. Their sections
 
 | Fish | Sections (difficulty 0–10) | Curve | Bounty | Size (cm) |
 | --- | --- | --- | --- | --- |
-| Hash Karkoi | Slide Guide 3.5–6, Reel Spin 3–5 | climb | 8–16 | 60–160 |
-| Hash Bagnazu | Reel Spin 4.5–6.5, Slide Guide 5–7, Wake Trail 5–7 | climb | 10–20 | 70–240 |
-| Hash Magatum | Wake Trail 5.5–7.5, Reel Spin 6–8, Tap Tempo 6–8 | bell | 14–30 | 140–400 |
+| Hash Karkoi | Slide Guide 3.5–6, Tap Tempo 3–5 | climb | 8–16 | 60–160 |
+| Hash Bagnazu | Cast Length 4.5–6.5, Reel Spin 5–7, Wake Trail 5–7 | climb | 10–20 | 70–240 |
+| Hash Magatum | Slingshot Cast 5.5–7.5, Wave Ride 6–8, Tap Tempo 6–8 | bell | 14–30 | 140–400 |
 | Hash Sanbi | Wake Trail 7–9, Beat Notes 7–9, Shake 4.5–6.5, Twin Drift 8–9.5 | climb | 30–60 | 80–220 |
-| Hash Fihi | Wake Trail 6.5–9, Tap Tempo 7.5–10, Reel Spin 8–10 | climb | 30–70 | 200–600 |
+| Hash Fihi | Shadow Taps 6.5–9, Tap Tempo 7.5–10, Reel Spin 8–10 | climb | 30–70 | 200–600 |
 
 ![The fish and their Hash variants (mock art, before the Hash filter of #484), and a Hash Sanbi at the market, paid as a bounty.](img/2026-12-02-hash.png)
 

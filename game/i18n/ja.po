@@ -48,8 +48,8 @@ msgid "A bandit camp, left behind"
 msgstr "置き去りの山賊の野営地"
 
 #. data/fish.json: medgarupa.description
-msgid "A bear of a grouper. Slide out of its reef cave, reel against its pull, then shake out of its hug."
-msgstr "熊のようなハタ。礁の洞穴から滑り出し、吸い込みに逆らって巻き、抱きつきから振りほどけ。"
+msgid "A bear of a grouper. Slide out of its reef cave, keep to its depth as it pulls down, then shake out of its hug."
+msgstr "熊のようなハタ。礁の洞穴から滑り出し、引き込まれても深さを保ち、抱きつきから振りほどけ。"
 
 #, c-format
 msgid "A bed for the night in %s. Energy now: %d of %d."
@@ -62,8 +62,8 @@ msgid "A big Forway loan and a shark loan in every region, with an empty purse."
 msgstr "フォーウェイの大きな借金と、全地域に高利貸しの借金。財布は空っぽ。"
 
 #. data/fish.json: selazara.description
-msgid "A big-eyed seal that slips out of its skin. Keep up with it, then hold on with two fingers."
-msgstr "皮を脱ぎ捨てる大きな目のアザラシ。ついて行き、2本の指で押さえろ。"
+msgid "A big-eyed seal that slips out of its skin. Ride after it through the swell, then hold on with two fingers."
+msgstr "皮を脱ぎ捨てる大きな目のアザラシ。うねりを越えて追いかけ、2本の指で押さえろ。"
 
 msgid "A bite out of your fish!"
 msgstr "魚をかじられた！"
@@ -133,8 +133,8 @@ msgid "A friendly Egua trots up and carries Sinoi's pack for a while."
 msgstr "人なつこいエグアが駆け寄ってきて、しばらくシノイの荷物を運んでくれる。"
 
 #. data/fish.json: botoruka.description
-msgid "A frilly pink river dolphin that shows you what you want to see. Keep to its true colour, its wake and its depth."
-msgstr "見たいものを見せる、ひだのあるピンクの川イルカ。本当の色、航跡、深さを守れ。"
+msgid "A frilly pink river dolphin that shows you what you want to see. Keep to its true colour, tap its true shadow, then keep to its depth."
+msgstr "見たいものを見せる、ひだのあるピンクの川イルカ。本当の色を守り、本当の影をタップし、深さを保て。"
 
 #. data/road_events.json: giant_sanbi.title (an event on the road; kid friendly, plain words)
 msgid "A giant Sanbi"
@@ -145,8 +145,8 @@ msgid "A giant Sanbi rises next to the boat and stares right at Sinoi."
 msgstr "巨大なサンビが舟のそばに浮かび上がり、シノイをじっと見つめる。"
 
 #. data/fish.json: serrame.description
-msgid "A gliding sawfish that burns out. Ride its swell, chase its wake, then reel it in."
-msgstr "滑空して力尽きるノコギリエイ。うねりに乗り、航跡を追い、巻き上げろ。"
+msgid "A gliding sawfish that burns out. Ride its swell, keep the drift off your line, then spear it as it glides past."
+msgstr "滑空して力尽きるノコギリエイ。うねりに乗り、流木を糸から払い、滑り過ぎるところに銛を打て。"
 
 #. data/styles.json: gold_blanket.about (a look sold at a style shop)
 msgid "A gold blanket from Gandew's tailor, sold at Flatland."
@@ -199,12 +199,12 @@ msgid "A Hash fish counts as half: not every Cruro wants to eat one. Fish he giv
 msgstr "ハッシュの魚は半分扱い：クルロがみんな食べたがるわけじゃない。もらった魚はバックパックに入る。"
 
 #. data/fish.json: bagnazu.description
-msgid "A heavy bottom-feeder. Reel it up, then keep up as it wanders."
-msgstr "重たい底魚。巻き上げたら、うろつく動きについていけ。"
+msgid "A heavy bottom-feeder. Land the lure by it, then reel it up."
+msgstr "重たい底魚。ルアーをそばに落とし、巻き上げろ。"
 
 #. data/fish.json: bozumola.description
-msgid "A heavy-souled sunfish. Steer the lure down to it, shake through its ink, then reel up the weight."
-msgstr "魂の重いマンボウ。ルアーを下ろして近づき、墨の中で振りほどき、その重みを巻き上げろ。"
+msgid "A heavy-souled sunfish. Steer the lure down to it, tap through its ink, then reel up the weight."
+msgstr "魂の重いマンボウ。ルアーを下ろして近づき、墨の中をタップで抜け、その重みを巻き上げろ。"
 
 #. data/road_events.json: bagarisa_herd.text (an event on the road; kid friendly, plain words)
 msgid "A herd of Bagarisa blocks the road. They smell terrible and don't want to move."
@@ -234,8 +234,8 @@ msgid "A Husband Out of This World"
 msgstr "A Husband Out of This World"
 
 #. data/fish.json: samiena.description
-msgid "A laughing scavenger shark. Spear it as it circles, then reel it in."
-msgstr "笑う腐肉喰いのサメ。旋回するところに銛を打ち、巻き上げろ。"
+msgid "A laughing scavenger shark. Spear it as it circles, then keep the scraps it chases off your line."
+msgstr "笑う腐肉喰いのサメ。旋回するところに銛を打ち、追ってくる残骸を糸から払え。"
 
 #. data/fish.json: karkoi.description
 msgid "A lazy pond fish. It drifts about and gives up quickly."
@@ -351,8 +351,8 @@ msgid "A plain iron ring someone lost to the water."
 msgstr "誰かが水に落とした、ただの鉄の指輪。"
 
 #. data/fish.json: fihi.description
-msgid "A platypus-eel that stores elemental energy and lets it out in shocks. Follow its wake, ride out the shocks, then reel it in before it bites back."
-msgstr "元素のエネルギーをため、電撃で放つカモノハシウナギ。航跡を追い、電撃を耐え、噛み返される前に巻き上げろ。"
+msgid "A platypus-eel that stores elemental energy and lets it out in shocks. Tap its shadow as it darts, ride out the shocks, then reel it in before it bites back."
+msgstr "元素のエネルギーをため、電撃で放つカモノハシウナギ。走る影をタップし、電撃を耐え、噛み返される前に巻き上げろ。"
 
 #. data/fish.json: hash_karkoi.description
 msgid "A pond fish gone wrong. It still drifts, but it bites back now."
@@ -405,8 +405,8 @@ msgid "A ring set with a pearl, lost to the water."
 msgstr "真珠をはめた指輪。水に落ちていた。"
 
 #. data/fish.json: ormorea.description
-msgid "A rock eel that coils into a ring. Drop through its coils, then reel against its locked bite."
-msgstr "輪になって丸まる岩ウナギ。とぐろの間を落ち、離さない噛みつきに逆らって巻け。"
+msgid "A rock eel that coils into a ring. Drop through its coils, then untangle the knots it tied in your line."
+msgstr "輪になって丸まる岩ウナギ。とぐろの間を落ち、糸に結ばれた結び目をほどけ。"
 
 #. data/gear.json: camp_bedroll.about
 msgid "A rolled blanket and a fost stone to see by. Better than the bare ground."
@@ -504,8 +504,8 @@ msgid "A Sundeath patrol is looking for someone guilty, and they check every bag
 msgstr "サンデスの巡回隊が罪人を探していて、かばんを全部調べている。"
 
 #. data/fish.json: hash_bagnazu.description
-msgid "A swamp catfish twice its size. Reel it up, keep up as it wanders, then chase it down."
-msgstr "倍の大きさの沼のナマズ。巻き上げ、うろつく動きについていき、追い詰めろ。"
+msgid "A swamp catfish twice its size. Land the lure by it, reel it up, then chase it down."
+msgstr "倍の大きさの沼のナマズ。ルアーをそばに落とし、巻き上げ、追い詰めろ。"
 
 #. data/road_events.json: walking_skin.text (an event on the road; kid friendly, plain words)
 msgid "A swarm of Walking Skin drifts out of Bahyum, right across the path."
@@ -535,8 +535,8 @@ msgid "A tusked cod of the cold south. Jig it up, then keep the ice off the line
 msgstr "寒い南の牙のあるタラ。しゃくって引き上げ、糸から氷を払え。"
 
 #. data/fish.json: dugoshi.description
-msgid "A tusked sea cow. Reel it out of the meadow, shake it loose from the seabed, then follow its wake."
-msgstr "牙のある海牛。藻場から巻き出し、海底から振りほどき、航跡を追え。"
+msgid "A tusked sea cow. Cut it out of the seagrass meadow, shake it loose from the seabed, then follow its wake."
+msgstr "牙のある海牛。藻場から切り出し、海底から振りほどき、航跡を追え。"
 
 #. data/styles.json: rope_frame.about (a look sold at a style shop)
 msgid "A twisted rope round the fight box, brass knots at the corners."
@@ -584,8 +584,8 @@ msgid "A Wozen pack"
 msgstr "ウォゼンの群れ"
 
 #. data/fish.json: lyngame.description
-msgid "A young island turtle (the big ones are left alone). Keep to its depth, reel it up, then hold it with two fingers."
-msgstr "若い島ガメ（大きいものには手を出さない）。深さを保ち、巻き上げ、2本の指で押さえろ。"
+msgid "A young island turtle (the big ones are left alone). Keep to its depth, shoo the crabs off it, then hold it with two fingers."
+msgstr "若い島ガメ（大きいものには手を出さない）。深さを保ち、カニを追い払い、2本の指で押さえろ。"
 
 #. data/calendar.json: era (After Ganyrami)
 msgid "A.G."
@@ -700,8 +700,8 @@ msgid "An active, touch-first pixel-art fishing game set in the world of #Husban
 msgstr "#HusbandOutWorld の世界を舞台にした、アクティブでタッチ操作重視のドット絵釣りゲーム。"
 
 #. data/fish.json: luchuka.description
-msgid "An ambush hunter of the reeds. Cut it out of the weeds, then reel it in."
-msgstr "葦に潜む待ち伏せの狩人。水草から切り出し、巻き上げろ。"
+msgid "An ambush hunter of the reeds. Cut it out of the weeds, then scoop it up as it leaps."
+msgstr "葦に潜む待ち伏せの狩人。水草から切り出し、跳ねたところをすくい取れ。"
 
 #, c-format
 msgid "An answer should fly back in about %d day."
@@ -719,8 +719,8 @@ msgid "An overturned cart, a cold fire, sacks torn open: bandits left in a hurry
 msgstr "ひっくり返った荷車、冷えたたき火、破れた袋：山賊が慌てて逃げたあとだ。荷車の後ろで何か大きなものが動く。罠かもしれない。"
 
 #. data/fish.json: zanfuku.description
-msgid "An owl-eyed night fish. Jig it up through the ice, then keep up as it glides away."
-msgstr "フクロウの目の夜の魚。氷の下からしゃくり上げ、滑って逃げるのについて行け。"
+msgid "An owl-eyed night fish. Jig it up through the ice, then keep it in the current as it glides away."
+msgstr "フクロウの目の夜の魚。氷の下からしゃくり上げ、滑って逃げるところを流れの中に留めろ。"
 
 msgid "Any sale here now fills the next heart."
 msgstr "ここで何か売れば、次のハートが満ちる。"
@@ -2292,8 +2292,8 @@ msgid "Far and Wide"
 msgstr "遠く広く"
 
 #. data/fish.json: magatum.description
-msgid "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Follow its wake, survive its runs, then match its tail beat."
-msgstr "速くて強いが、ばてる：どの区間も真ん中が山場。航跡を追い、突進を耐え、尾の拍子に合わせろ。"
+msgid "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Cast far out to it, ride its swell, then match its tail beat."
+msgstr "速くて強いが、ばてる：どの区間も真ん中が山場。遠くへ投げて届かせ、うねりに乗り、尾の拍子に合わせろ。"
 
 msgid "Faster"
 msgstr "速く"
@@ -3558,8 +3558,8 @@ msgid "It lives in the rocks under Forway's lighthouse. Once it bites, it can't 
 msgstr "フォーウェイの灯台下の岩に棲む。一度噛みつけば、こじ開けられない。"
 
 #. data/fish.json: rusiara.description
-msgid "It sings its prey to the water. Follow its wake, then keep its song."
-msgstr "歌で獲物を水辺へ誘う。航跡を追い、その歌に合わせろ。"
+msgid "It sings its prey to the water. Ride the swell of its song, then keep its beat."
+msgstr "歌で獲物を水辺へ誘う。その歌のうねりに乗り、拍子に合わせろ。"
 
 #. data/fish.json: serrame.lore
 msgid "It spreads its wing-fins, launches out of the water and races your ship, saw first, until it tires and flops back."
@@ -5192,6 +5192,9 @@ msgstr "品質"
 msgid "Quality bobber"
 msgstr "上物ウキ"
 
+msgid "Quick!"
+msgstr "速い！"
+
 msgid "Quit game"
 msgstr "ゲームを終了"
 
@@ -6802,8 +6805,8 @@ msgid "The antifreeze gel squeezed from a Rakuja vine. Rubbed on a fishing reel,
 msgstr "ラクジャのつるからしぼった不凍ジェル。釣りのリールにぬると、糸に寒さが入らない。"
 
 #. data/fish.json: piratu.description
-msgid "The armored giant of the swamps. Spear it when it surfaces, shake it out of its curl, then reel it in."
-msgstr "沼の鎧の巨人。浮いてきたら銛を打ち、丸まりから振りほどき、巻き上げろ。"
+msgid "The armored giant of the swamps. Spear it when it surfaces, chase it down the channel, then reel it in."
+msgstr "沼の鎧の巨人。浮いてきたら銛を打ち、水路を追いかけ、巻き上げろ。"
 
 #. data/water_map.json: S3.where
 msgid "The big gulf between the Forway coast, the Shared Delta and Triangle's island."

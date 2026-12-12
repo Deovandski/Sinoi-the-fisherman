@@ -40,6 +40,7 @@ var _t := 0.0                 # how far to the next stop, 0..1
 var _busy := false            # a card, a fight or a night is showing
 var _rng := RandomNumberGenerator.new()
 var _line_rng := RandomNumberGenerator.new()   # his mumbles (#626), apart from the road's seeded rolls
+var _since_line := 1000   # circles since his last line: the next few are quieter (#654)
 var _line := ""
 var _line_left := 0.0
 var _bubble: Control
@@ -302,6 +303,7 @@ func _reach_stop() -> void:
 	var day := int(j.get("day", 1)) + int(j.get("walked", 0))
 	j.walked = int(j.get("walked", 0)) + 1
 	j.at = _at
+	_since_line += 1
 	var roll := RoadEvents.roll(day, _trip, i, Travel.encounter_cut(_save, _way()))
 	_rng.seed = hash("road-outcome|%d|%d|%s" % [day, i, str(_trip.to)])
 	if str(roll.get("kind", "")) == "encounter":
@@ -310,7 +312,7 @@ func _reach_stop() -> void:
 		return
 	if str(roll.get("kind", "")) == "omen":
 		_say(tr(str(RoadEvents.omen(str(roll.id)).get("text", ""))), Color("9fc3d6"))
-	elif _line_rng.randf() < RoadLines.chance("circle"):
+	elif _line_rng.randf() < RoadLines.chance("circle", _since_line):
 		mumble("circle")
 	_after_circle(i)
 
@@ -595,6 +597,7 @@ func mumble(when := "circle") -> void:
 		return
 	_line = tr(line)
 	_line_left = RoadLines.show_time()
+	_since_line = 0
 	_bubble.queue_redraw()
 
 
