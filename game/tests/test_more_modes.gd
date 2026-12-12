@@ -24,6 +24,7 @@ func _init() -> void:
 	_test_swipe()
 	_test_river_run()
 	_test_river_run_592()
+	_test_river_run_lcd_642()
 	_test_crossing_arrows()
 	_test_steer_on_shoulders()
 	_test_wave_ride_buttons()
@@ -129,6 +130,17 @@ func _test_river_run_592() -> void:
 	_check(r.lane == start - 1, "river run: the stick flicked left moves one lane, held or not")
 	var m0: float = r.num("step", 0.0)
 	_check(FightCatalog.create("river_run", SIDE, {}, 0.0)._step_v() < FightCatalog.create("river_run", SIDE, {}, 1.0)._step_v() and m0 < 1.6, "river run: the LCD steps are smaller on an easy fish, all smaller than the old 1.6")
+
+
+## Issue #642: in the LCD look, a piece that has gone past the fish
+## disappears instead of staying on the fish's slot.
+func _test_river_run_lcd_642() -> void:
+	var m := FightCatalog.create("river_run", SIDE, {"seed": 4}, 0.0)
+	var step: float = m._step_v()
+	_check(m._slot(m.PV) == m.PV, "river run LCD: a piece at the fish lights the fish's slot")
+	_check(m._slot(m.PV + step * 0.5) == m.PV, "river run LCD: and for one step past it")
+	_check(m._slot(m.PV + step) == -INF and m._slot(m.PV + 2.0) == -INF, "river run LCD: then it's gone, not stuck beside the fish")
+	_check(m._slot(m.PV - step * 0.5) < m.PV, "river run LCD: one still coming sits in a slot before the fish")
 
 
 ## Issue #592: Current Crossing plays on Wake Trail's arrows; the CPU moves

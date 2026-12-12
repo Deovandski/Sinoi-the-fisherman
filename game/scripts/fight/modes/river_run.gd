@@ -608,7 +608,13 @@ func _step_v() -> float:
 	return clampf(num("step", 0.6), 0.15, 1.6)
 
 
+## The slot a piece at `v` lights, or -INF when it has none: past the fish's
+## own slot by a step it has gone by, and disappears (#642: Deovandski,
+## pieces were "sticking by where the player is instead of continuing to move
+## past or disappear").
 func _slot(v: float) -> float:
+	if v >= PV + _step_v():
+		return -INF
 	var best := -INF
 	for sv in _slots():
 		if sv <= v + 0.01 and sv > best:
