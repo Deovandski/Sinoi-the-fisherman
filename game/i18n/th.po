@@ -769,9 +769,6 @@ msgstr "ย้อนกลับ"
 msgid "Back home in %s, Sinoi sleeps for free and wakes with full energy."
 msgstr "กลับบ้านที่ %s ซีนอยนอนฟรีและตื่นมาพลังเต็ม"
 
-msgid "Back in the wake!"
-msgstr "กลับเข้ารอยน้ำ!"
-
 msgid "Back into the wave!"
 msgstr "กลับเข้าคลื่น!"
 
@@ -1966,6 +1963,9 @@ msgstr "อีสต์รีช"
 msgid "Easy"
 msgstr "ง่าย"
 
+msgid "Eat the food"
+msgstr "กินอาหาร"
+
 msgid "eBooks on Amazon"
 msgstr "อีบุ๊กบน Amazon"
 
@@ -2290,9 +2290,6 @@ msgstr "ตามลูกบอล"
 
 msgid "Follow the lane"
 msgstr "ตามเลน"
-
-msgid "Follow the wake"
-msgstr "ตามรอยน้ำ"
 
 #. data/inns.json: names.Freeish.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "FoodShare Inn"
@@ -3409,9 +3406,6 @@ msgstr "เล่นต่อไปแล้วจะรู้เอง"
 
 msgid "Keep them all"
 msgstr "เก็บไว้ทั้งหมด"
-
-msgid "Keep up!"
-msgstr "ตามให้ทัน!"
 
 #. data/road_events.json: stranger_loan: a choice (a button)
 msgid "Keep walking"
@@ -5878,6 +5872,10 @@ msgstr "ก้านสตีน"
 msgid "STEEN’! SIN’BAL’O’STEEN’!"
 msgstr "สตีน’! สตีน’บอล’เดียว’ก็’ได้’!"
 
+#. data/fight_modes.json: wake_trail.hint
+msgid "Steer the fish with the arrows under the box. Eat the food to fill the line and grow your wake. Don't bump the edge or bite your own wake."
+msgstr "บังคับปลาด้วยปุ่มลูกศรใต้กล่อง กินอาหารเพื่อเติมสายและให้รอยน้ำยาวขึ้น อย่าชนขอบหรือกัดรอยน้ำของตัวเอง"
+
 #. data/road_events.json: sea_fog: a choice (a button)
 msgid "Steer through it!"
 msgstr "บังคับเรือฝ่าไป!"
@@ -6305,10 +6303,6 @@ msgstr "ห้องสวีตที่ดีที่สุดและงา
 #. data/fight_modes.json: river_run.hint
 msgid "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log, down to drop it under a branch. Grab the bubbles."
 msgstr "ปลาพุ่งลงไปตามน้ำ ปัดซ้ายขวาเพื่อเปลี่ยนเลนหลบก้อนหิน ปัดขึ้นเพื่อยกสายข้ามท่อนไม้ ปัดลงเพื่อลดสายลอดใต้กิ่งไม้ เก็บฟองอากาศด้วย"
-
-#. data/fight_modes.json: wake_trail.hint
-msgid "The fish swims ahead and leaves a wake. Keep your finger inside the wake and follow it the way the fish went, before its tail fades under you."
-msgstr "ปลาว่ายนำหน้าและทิ้งรอยน้ำไว้ วางนิ้วไว้ในรอยน้ำแล้วตามไปทางที่ปลาว่าย ก่อนที่หางของมันจะจางหายใต้นิ้วคุณ"
 
 #. data/inns.json: names.Deltacross.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Floating Egua Hotel"
@@ -7246,9 +7240,6 @@ msgstr "สีผิด!"
 #. data/inns.json: names.Freeish.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Wrong Feet Hostel"
 msgstr "โฮสเทลรองฟีต"
-
-msgid "Wrong way!"
-msgstr "ผิดทาง!"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: Wrong day for that one. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Wro’day’fer’da’un’"

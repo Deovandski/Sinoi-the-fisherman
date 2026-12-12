@@ -505,10 +505,13 @@ func box_rect() -> Rect2:
 	return Rect2(Vector2(floorf((size.x - _side) / 2.0), floorf(y)), Vector2(_side, _side))
 
 
-## Where a finger has to be to play: the box moved down by the gap.
+## Where a finger has to be to play: the box moved down by the gap. A game
+## played on arrow buttons (FightMode.dpad(), #588) takes the band under the
+## box too, where its buttons are.
 func _touch_zone() -> Rect2:
 	var box := box_rect()
-	return Rect2(box.position, box.size + Vector2(0.0, _gap))
+	var below := FightCatalog.box_gap() if mode != null and mode.dpad() else _gap
+	return Rect2(box.position, box.size + Vector2(0.0, below))
 
 
 # --- Play -----------------------------------------------------------------------
@@ -637,6 +640,9 @@ func _pad_fingers(delta: float) -> void:
 		_cursor_down.clear()
 		_cursor.clear()
 		return
+	if mode.dpad():
+		_pad_dpad(pad)
+		return
 	for n in range(1, count + 1):
 		var move: Vector2 = pad.stick(n)
 		var down: bool = pad.finger_down(n)
@@ -658,6 +664,29 @@ func _pad_fingers(delta: float) -> void:
 		elif _cursor_down.has(n):
 			_cursor_down.erase(n)
 			_press(index, _cursor_stage(n), false)
+
+
+## A game played on arrow buttons (#588): the controller's stick or d-pad
+## (the arrow keys too) holds down the arrow it points at, as a finger on it
+## would; let go and the finger lifts. No cursor.
+func _pad_dpad(pad: Node) -> void:
+	var move: Vector2 = pad.stick(1)
+	var other: Vector2 = pad.stick(2)
+	if other.length() > move.length():
+		move = other
+	var index := PAD_FINGER
+	var spot := Vector2.INF
+	if move.length() > 0.3:
+		var dir := Vector2(signf(move.x), 0.0) if absf(move.x) >= absf(move.y) else Vector2(0.0, signf(move.y))
+		spot = box_rect().position + mode.dpad_spot(dir, FightCatalog.box_gap())
+	if spot != Vector2.INF and not _cursor_down.has(1):
+		_cursor_down[1] = true
+		_press(index, spot, true)
+	elif spot != Vector2.INF:
+		_drag(index, spot)
+	elif _cursor_down.has(1):
+		_cursor_down.erase(1)
+		_press(index, _touches.get(index, box_rect().get_center()), false)
 
 
 ## Where a cursor starts: the middle, or a third of the way in from each side.
@@ -970,6 +999,12 @@ func fingers_left_to_right() -> Array:
 func _draw_finger_band() -> void:
 	var box := box_rect()
 	var band := FightCatalog.box_gap()
+	if mode != null and mode.dpad():
+		# The game's arrow buttons fill the band (#588).
+		_overlay.draw_set_transform(box.position, 0.0, Vector2.ONE)
+		mode.draw_dpad(_overlay, band)
+		_overlay.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		return
 	if band > 0.0:
 		var strip := Rect2(Vector2(box.position.x, box.end.y), Vector2(box.size.x, band))
 		_overlay.draw_rect(strip, Color(1, 1, 1, 0.04 if _gap > 0.0 else 0.015))

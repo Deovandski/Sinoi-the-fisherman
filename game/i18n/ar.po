@@ -784,9 +784,6 @@ msgstr "رجوع"
 msgid "Back home in %s, Sinoi sleeps for free and wakes with full energy."
 msgstr "في بيته في %s، ينام سينوي مجانًا ويستيقظ بطاقة كاملة."
 
-msgid "Back in the wake!"
-msgstr "عُد إلى الأثر!"
-
 msgid "Back into the wave!"
 msgstr "عُد إلى الموجة!"
 
@@ -2131,6 +2128,9 @@ msgstr "إيستريتش"
 msgid "Easy"
 msgstr "سهل"
 
+msgid "Eat the food"
+msgstr "كُل الطعام"
+
 msgid "eBooks on Amazon"
 msgstr "الكتب الإلكترونية على أمازون"
 
@@ -2460,9 +2460,6 @@ msgstr "اتبع الكرة"
 
 msgid "Follow the lane"
 msgstr "اتبع المسار"
-
-msgid "Follow the wake"
-msgstr "اتبع الأثر"
 
 #. data/inns.json: names.Freeish.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "FoodShare Inn"
@@ -3619,9 +3616,6 @@ msgstr "تابع اللعب لتعرف."
 
 msgid "Keep them all"
 msgstr "احتفظ بها كلها"
-
-msgid "Keep up!"
-msgstr "واصل!"
 
 #. data/road_events.json: stranger_loan: a choice (a button)
 msgid "Keep walking"
@@ -6143,6 +6137,10 @@ msgstr "عود ستين"
 msgid "STEEN’! SIN’BAL’O’STEEN’!"
 msgstr "ستين’! ستين’بكرة’وحدة’!"
 
+#. data/fight_modes.json: wake_trail.hint
+msgid "Steer the fish with the arrows under the box. Eat the food to fill the line and grow your wake. Don't bump the edge or bite your own wake."
+msgstr "وجّه السمكة بالأسهم تحت الصندوق. كُل الطعام لتملأ الخيط وتُطيل أثرك. لا تصطدم بالحافة ولا تعضّ أثرك."
+
 #. data/road_events.json: sea_fog: a choice (a button)
 msgid "Steer through it!"
 msgstr "وجّه القارب عبره!"
@@ -6570,10 +6568,6 @@ msgstr "أفخم جناح ومأدبة ملكية."
 #. data/fight_modes.json: river_run.hint
 msgid "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log, down to drop it under a branch. Grab the bubbles."
 msgstr "تنطلق السمكة مع النهر. اسحب يمينًا أو يسارًا لتغيير المسار حول الصخور، وللأعلى لرفع الخيط فوق جذع، وللأسفل لتمريره تحت غصن. التقط الفقاعات."
-
-#. data/fight_modes.json: wake_trail.hint
-msgid "The fish swims ahead and leaves a wake. Keep your finger inside the wake and follow it the way the fish went, before its tail fades under you."
-msgstr "تسبح السمكة أمامك وتترك أثرًا. أبقِ إصبعك داخل الأثر واتبعه في الاتجاه الذي سلكته، قبل أن يتلاشى ذيلها تحت إصبعك."
 
 #. data/inns.json: names.Deltacross.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Floating Egua Hotel"
@@ -7526,9 +7520,6 @@ msgstr "لون خاطئ!"
 #. data/inns.json: names.Freeish.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Wrong Feet Hostel"
 msgstr "بيت ضيافة رونغ فيت"
-
-msgid "Wrong way!"
-msgstr "اتجاه خاطئ!"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: Wrong day for that one. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Wro’day’fer’da’un’"

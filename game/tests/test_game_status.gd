@@ -18,8 +18,9 @@ func _initialize() -> void:
 
 
 func _test_states() -> void:
-	for id in ["slide_guide", "wake_trail", "shake_rub"]:
+	for id in ["slide_guide", "shake_rub"]:
 		_check(GameStatus.is_ready(id), "%s is Ready (Deo, 2026-12-07)" % id)
+	_check(GameStatus.state("wake_trail") == "testing", "Wake Trail is back to Testing (Deo, #588)")
 	_check(GameStatus.state("tap_tempo") == "testing", "a game that isn't listed is Testing")
 	_check(GameStatus.state("no_such_game") == "testing", "an unknown id is Testing")
 	var known := {}

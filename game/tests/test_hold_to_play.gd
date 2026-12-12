@@ -1,7 +1,7 @@
 extends SceneTree
 ## Hold to play (issue #541): in the games listed in hold_to_play.json, a
 ## finger held still plays the tiring part (Shake Rub rubs by itself, Slide
-## Guide and Wake Trail glide to where the game wants the finger). Off, a
+## Guide glides to where the game wants the finger; Wake Trail left in #588). Off, a
 ## still finger does what it always did.
 ##   godot --headless --path game -s res://tests/test_hold_to_play.gd
 ## Exits with code 1 on failure.
@@ -20,7 +20,7 @@ func _initialize() -> void:
 	_pad.use("touch")
 	_data()
 	_setting()
-	for id in ["shake_rub", "slide_guide", "wake_trail"]:
+	for id in ["shake_rub", "slide_guide"]:
 		var off := _still_finger(id, false)
 		var on := _still_finger(id, true)
 		print("  %s, a finger held still for 8 s: %.2f off, %.2f on" % [id, off, on])
@@ -34,7 +34,7 @@ func _initialize() -> void:
 
 
 func _data() -> void:
-	_check(HoldToPlay.kind("shake_rub") == "rub" and HoldToPlay.kind("slide_guide") == "follow" and HoldToPlay.kind("wake_trail") == "follow", "the three games Deo picked have it")
+	_check(HoldToPlay.kind("shake_rub") == "rub" and HoldToPlay.kind("slide_guide") == "follow" and HoldToPlay.kind("wake_trail") == "", "Shake Rub and Slide Guide have it; Wake Trail left when it became a snake game (#588)")
 	_check(HoldToPlay.kind("tap_tempo") == "", "a rhythm game doesn't")
 	for id in HoldToPlay.data().games:
 		_check(not FightCatalog.entry(str(id)).is_empty(), "%s is a real game" % id)

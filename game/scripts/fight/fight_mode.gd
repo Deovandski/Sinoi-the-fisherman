@@ -218,6 +218,68 @@ func clamp_in_pad(p: Vector2, margin: float) -> Vector2:
 	return Vector2(clampf(p.x, margin, side - margin), clampf(p.y, margin, side - margin))
 
 
+## A game played on four arrow buttons in the band under the box (#588;
+## Deovandski: "The user will only be able to interact with those buttons and
+## not the fish itself"): the stage draws them through draw_dpad(), lets
+## fingers play in the band, and a controller's stick or d-pad (or the arrow
+## keys) holds down the arrow it points at. The game reads its fingers as
+## usual: a finger is on an arrow when it's in dpad_rects().
+func dpad() -> bool:
+	return false
+
+
+## The four arrows in pad space, under the box (y past `side`), centred:
+## left, the up and down halves of the middle, right. `band` is how tall the
+## band under the box is.
+func dpad_rects(band: float) -> Dictionary:
+	var w := floorf(minf(38.0, side / 4.0))
+	var h := floorf(band - 6.0)
+	var x := floorf(side / 2.0 - w * 1.5)
+	var y := side + 3.0
+	var half := floorf((h - 2.0) / 2.0)
+	return {
+		Vector2.LEFT: Rect2(x, y, w - 2.0, h),
+		Vector2.UP: Rect2(x + w, y, w - 2.0, half),
+		Vector2.DOWN: Rect2(x + w, y + half + 2.0, w - 2.0, half),
+		Vector2.RIGHT: Rect2(x + w * 2.0, y, w - 2.0, h),
+	}
+
+
+## The middle of the arrow for `dir` (a controller holds it there).
+func dpad_spot(dir: Vector2, band: float) -> Vector2:
+	return (dpad_rects(band)[dir] as Rect2).get_center()
+
+
+## Which arrow `at` (pad space) is on, or Vector2.ZERO for none.
+func dpad_at(at: Vector2, band: float) -> Vector2:
+	var rects := dpad_rects(band)
+	for dir in rects:
+		if (rects[dir] as Rect2).grow(1.0).has_point(at):
+			return dir
+	return Vector2.ZERO
+
+
+## Draws the arrows, the held one lit. `canvas` is moved to the box's corner.
+func draw_dpad(canvas: CanvasItem, band: float) -> void:
+	var rects := dpad_rects(band)
+	for key in rects:
+		var dir: Vector2 = key
+		var r: Rect2 = rects[dir]
+		var lit: bool = dir == held_arrow()
+		canvas.draw_rect(r, Color("2a4d63") if lit else Color("16303f"))
+		canvas.draw_rect(r, GOLD if lit else Color("5a8aa6"), false, 1.0)
+		var c := r.get_center()
+		var big := clampf(minf(r.size.x, r.size.y) * 0.32, 3.0, 7.0)
+		var tip := c + dir * big
+		var across := Vector2(dir.y, dir.x) * big
+		canvas.draw_colored_polygon(PackedVector2Array([tip, c - dir * big * 0.6 + across, c - dir * big * 0.6 - across]), GOLD if lit else WHITE)
+
+
+## The arrow held now (lit on the pad), or Vector2.ZERO.
+func held_arrow() -> Vector2:
+	return Vector2.ZERO
+
+
 ## The fight box's look (issue #576, data/styles.json kind "minigames"),
 ## set by FightStage. Most modes never look at it: the box's shader does the
 ## work.

@@ -769,9 +769,6 @@ msgstr "뒤로"
 msgid "Back home in %s, Sinoi sleeps for free and wakes with full energy."
 msgstr "%s의 집으로 돌아온 시노이는 공짜로 자고, 기력이 가득 찬 채 일어나요."
 
-msgid "Back in the wake!"
-msgstr "물살 자국으로 돌아가요!"
-
 msgid "Back into the wave!"
 msgstr "파도로 돌아가요!"
 
@@ -1966,6 +1963,9 @@ msgstr "이스트리치"
 msgid "Easy"
 msgstr "쉬움"
 
+msgid "Eat the food"
+msgstr "먹이를 먹어요"
+
 msgid "eBooks on Amazon"
 msgstr "아마존 전자책"
 
@@ -2290,9 +2290,6 @@ msgstr "공을 따라가요"
 
 msgid "Follow the lane"
 msgstr "레인을 따라가요"
-
-msgid "Follow the wake"
-msgstr "물살 자국을 따라가요"
 
 #. data/inns.json: names.Freeish.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "FoodShare Inn"
@@ -3409,9 +3406,6 @@ msgstr "계속 플레이하면 알게 돼요."
 
 msgid "Keep them all"
 msgstr "모두 남기기"
-
-msgid "Keep up!"
-msgstr "따라가요!"
 
 #. data/road_events.json: stranger_loan: a choice (a button)
 msgid "Keep walking"
@@ -5878,6 +5872,10 @@ msgstr "스틴 줄기"
 msgid "STEEN’! SIN’BAL’O’STEEN’!"
 msgstr "스’틴’! 볼’한’푼’어’치’스’틴’!"
 
+#. data/fight_modes.json: wake_trail.hint
+msgid "Steer the fish with the arrows under the box. Eat the food to fill the line and grow your wake. Don't bump the edge or bite your own wake."
+msgstr "상자 아래 화살표로 물고기를 조종해요. 먹이를 먹으면 줄이 차고 물결 자국이 길어져요. 가장자리에 부딪히거나 내 물결 자국을 물지 마세요."
+
 #. data/road_events.json: sea_fog: a choice (a button)
 msgid "Steer through it!"
 msgstr "뚫고 나아가!"
@@ -6305,10 +6303,6 @@ msgstr "최고의 스위트룸과 왕실 연회."
 #. data/fight_modes.json: river_run.hint
 msgid "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log, down to drop it under a branch. Grab the bubbles."
 msgstr "물고기가 하류로 내달려요. 좌우로 밀어 바위를 피해 차선을 바꾸고, 위로 밀어 통나무 위로 줄을 올리고, 아래로 밀어 나뭇가지 밑으로 내려요. 거품을 잡으세요."
-
-#. data/fight_modes.json: wake_trail.hint
-msgid "The fish swims ahead and leaves a wake. Keep your finger inside the wake and follow it the way the fish went, before its tail fades under you."
-msgstr "물고기가 앞서 헤엄치며 물살 자국을 남겨요. 손가락을 자국 안에 두고, 꼬리가 손가락 밑에서 사라지기 전에 물고기가 간 쪽으로 따라가세요."
 
 #. data/inns.json: names.Deltacross.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Floating Egua Hotel"
@@ -7246,9 +7240,6 @@ msgstr "색이 틀려요!"
 #. data/inns.json: names.Freeish.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Wrong Feet Hostel"
 msgstr "롱 피트 호스텔"
-
-msgid "Wrong way!"
-msgstr "반대 방향!"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: Wrong day for that one. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Wro’day’fer’da’un’"

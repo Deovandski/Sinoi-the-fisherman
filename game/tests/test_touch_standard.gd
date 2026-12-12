@@ -9,7 +9,7 @@ const SIDE := 120.0
 const DT := 1.0 / 60.0
 ## Modes that judge where a finger is (Follow and Slide); Ice Jig and
 ## Slingshot Cast have no spot to point at.
-const AIMED := ["slide_guide", "wake_trail", "twin_drift", "line_guard", "reel_spin", "deep_drop", "coral_spiral", "depth_lane", "knot_tying"]
+const AIMED := ["slide_guide", "twin_drift", "line_guard", "reel_spin", "deep_drop", "coral_spiral", "depth_lane", "knot_tying"]
 
 var _failures := 0
 
@@ -110,6 +110,14 @@ func _test_tap_spots() -> void:
 		if FightCatalog.kind(str(e.id)) != "tap":
 			continue
 		var mode := FightCatalog.create(str(e.id), SIDE, {"seed": 5}, 0.3)
+		if mode.dpad():
+			# Played on its arrows (#588): the spots to tap are under the box.
+			var rects := mode.dpad_rects(FightCatalog.box_gap())
+			var under := rects.size() == 4
+			for r in rects.values():
+				under = under and (r as Rect2).position.y >= SIDE and (r as Rect2).end.y <= SIDE + FightCatalog.box_gap()
+			_check(under, "%s's four arrows sit in the band under the box" % e.id)
+			continue
 		var seen := 0
 		var inside := true
 		while mode.time < 15.0:
