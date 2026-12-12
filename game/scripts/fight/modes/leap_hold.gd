@@ -25,6 +25,11 @@ func _start() -> void:
 
 
 ## The wave's middle at world position `wx` (it scrolls left over time).
+## A controller's A and a mouse's click swim from the fish (#600).
+func fixed_spot() -> Vector2:
+	return Vector2(side * FISH_X, fish_y)
+
+
 func wave_y(wx: float) -> float:
 	var a := side * num("height", 0.3)
 	var f := num("bends", 1.0) / scale()

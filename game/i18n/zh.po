@@ -3105,9 +3105,16 @@ msgstr "攒够一个阿米西斯特的钱：50 珀尔。"
 msgid "Hold an aquamarine's worth: 500 pearls."
 msgstr "攒够一个阿夸马林的钱：500 珀尔。"
 
+msgid "Hold on the lane"
+msgstr "在水道上按住"
+
 #. data/road_events.json: ptaina: a choice (a button)
 msgid "Hold on tight"
 msgstr "抓紧了"
+
+#. data/fight_modes.json: depth_lane.hint
+msgid "Hold the strip on the left and slide up and down to keep the lure inside the fish's depth lane. Where the lane breaks, let go; when it comes back, find it and hold again."
+msgstr "按住左边的滑条上下滑动，让鱼饵留在鱼的深度水道里。水道断开时松手；它回来时，找到它再按住。"
 
 #. data/fight_modes.json: cast_length.hint
 msgid "Hold to pay out line, let go to cast. Land the lure inside the ripple: the middle is best."
@@ -3538,6 +3545,12 @@ msgstr "借给陌生人%s。归还日期：%s。"
 
 msgid "Less trouble. An escort."
 msgstr "麻烦更少。有护卫。"
+
+msgid "Let go and press again"
+msgstr "松手再按一次"
+
+msgid "Let go: no lane"
+msgstr "松手：没有水道"
 
 msgid "Let it run..."
 msgstr "让它跑一会儿……"
@@ -5663,10 +5676,6 @@ msgstr "滑动引导"
 msgid "Slide your finger around the disc the way the arrows go to reel. When the fish runs, the rim turns red: ease off or the line snaps. When it swims at you, crank fast!"
 msgstr "手指顺着箭头的方向绕着圆盘滑动来收线。鱼逃跑时边缘变红：放松，不然线会断。鱼朝你游来时，快速猛摇！"
 
-#. data/fight_modes.json: depth_lane.hint
-msgid "Slide your finger up and down the strip on the left to keep the lure inside the fish's depth lane as it scrolls in."
-msgstr "手指在左边的滑条上上下滑动，让鱼饵保持在鱼游过来的深度通道里。"
-
 #. data/fight_modes.json: slingshot_cast.name
 msgid "Slingshot Cast"
 msgstr "弹弓抛竿"
@@ -6139,8 +6148,8 @@ msgid "Tap the crabs as they pop out of their holes, before they take a bite of 
 msgstr "螃蟹从洞里冒出来时点击它们，别让它们咬到你的鱼。"
 
 #. data/fight_modes.json: shadow_taps.hint
-msgid "Tap the fish shadows as they scroll down, whatever their colour. Never the ripples, and don't let a shadow slip past."
-msgstr "鱼影往下滑时点它们，不管什么颜色。别点涟漪，也别让鱼影溜走。"
+msgid "Tap the fish shadows as they scroll down, whatever their colour. Never the ripples or the trash, and don't let a shadow slip past."
+msgstr "鱼影往下滚时就点，不管什么颜色。别点涟漪或垃圾，也别让鱼影溜过去。"
 
 msgid "Tap to close"
 msgstr "点击关闭"
@@ -6685,9 +6694,6 @@ msgstr "太长"
 msgid "Too short"
 msgstr "太短"
 
-msgid "Too slow"
-msgstr "太慢"
-
 msgid "Too slow! Hold the top box to speed up."
 msgstr "太慢了！按住上面的方框加速。"
 
@@ -6744,6 +6750,9 @@ msgstr "成交。%s 在你背包的手上：去地图上把它装好。"
 
 msgid "Trader"
 msgstr "易货商"
+
+msgid "Trash!"
+msgstr "垃圾！"
 
 msgid "Travel"
 msgstr "出发"
@@ -6897,6 +6906,9 @@ msgstr "旅行者背包"
 #. data/road_events.json: sea_fog: a choice (a button)
 msgid "Wait for it to clear"
 msgstr "等雾散"
+
+msgid "Wait for the lane"
+msgstr "等水道出现"
 
 #. data/road_events.json: forway_patrol: a choice (a button)
 msgid "Wait for them"

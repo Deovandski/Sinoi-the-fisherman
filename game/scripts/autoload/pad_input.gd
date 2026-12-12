@@ -430,7 +430,7 @@ func face_down(b: int) -> bool:
 
 
 ## Keys for the buttons a game plays on (#592): Q and E for L1 and R1, and
-## Space as well as K for A.
+## Space as well as K for A; the other face buttons are FACE_KEYS (L, J, I).
 const BUTTON_KEYS := {JOY_BUTTON_LEFT_SHOULDER: [KEY_Q], JOY_BUTTON_RIGHT_SHOULDER: [KEY_E], JOY_BUTTON_A: [KEY_K, KEY_SPACE]}
 
 
@@ -444,14 +444,15 @@ func button_down(b: int) -> bool:
 	for key in BUTTON_KEYS.get(b, []):
 		if Input.is_physical_key_pressed(key):
 			return true
-	return false
+	return FACE_KEYS.has(b) and Input.is_physical_key_pressed(FACE_KEYS[b])
 
 
-## True while a fight reads the face buttons as notes, so B isn't Back.
+## True while a fight reads the face buttons as notes (or B as one of its
+## own buttons, #600), so B isn't Back.
 func _face_fight() -> bool:
 	for stage in get_tree().get_nodes_in_group("fight_stage"):
 		var st := stage as FightStage
-		if st.playing_now() and st.mode != null and st.mode.face_buttons():
+		if st.playing_now() and st.mode != null and (st.mode.face_buttons() or st.mode.pad_buttons().has(JOY_BUTTON_B)):
 			return true
 	return false
 

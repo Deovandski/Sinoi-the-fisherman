@@ -3105,9 +3105,16 @@ msgstr "มีเงินเท่าอเมทิสต์หนึ่งเ
 msgid "Hold an aquamarine's worth: 500 pearls."
 msgstr "มีเงินเท่าอความารีนหนึ่งเม็ด: 500 เพิร์ล"
 
+msgid "Hold on the lane"
+msgstr "กดค้างบนช่องทาง"
+
 #. data/road_events.json: ptaina: a choice (a button)
 msgid "Hold on tight"
 msgstr "จับไว้แน่นๆ"
+
+#. data/fight_modes.json: depth_lane.hint
+msgid "Hold the strip on the left and slide up and down to keep the lure inside the fish's depth lane. Where the lane breaks, let go; when it comes back, find it and hold again."
+msgstr "กดค้างที่แถบทางซ้ายแล้วเลื่อนขึ้นลงเพื่อให้เหยื่ออยู่ในช่องความลึกของปลา ตรงที่ช่องขาด ให้ปล่อย เมื่อกลับมา หาให้เจอแล้วกดค้างอีกครั้ง"
 
 #. data/fight_modes.json: cast_length.hint
 msgid "Hold to pay out line, let go to cast. Land the lure inside the ripple: the middle is best."
@@ -3538,6 +3545,12 @@ msgstr "ให้คนแปลกหน้ายืม %s คืนวัน�
 
 msgid "Less trouble. An escort."
 msgstr "ปัญหาน้อยกว่า มีผู้คุ้มกัน"
+
+msgid "Let go and press again"
+msgstr "ปล่อยแล้วกดใหม่"
+
+msgid "Let go: no lane"
+msgstr "ปล่อย: ไม่มีช่องทาง"
 
 msgid "Let it run..."
 msgstr "ปล่อยให้มันวิ่ง..."
@@ -5663,10 +5676,6 @@ msgstr "ไกด์สไลด์"
 msgid "Slide your finger around the disc the way the arrows go to reel. When the fish runs, the rim turns red: ease off or the line snaps. When it swims at you, crank fast!"
 msgstr "ลากนิ้ววนรอบจานตามทิศลูกศรเพื่อม้วนสาย เมื่อปลาวิ่ง ขอบจะเป็นสีแดง: ผ่อนมือไม่งั้นสายขาด เมื่อมันว่ายเข้าหาคุณ หมุนเร็วๆ!"
 
-#. data/fight_modes.json: depth_lane.hint
-msgid "Slide your finger up and down the strip on the left to keep the lure inside the fish's depth lane as it scrolls in."
-msgstr "เลื่อนนิ้วขึ้นลงบนแถบด้านซ้าย เพื่อให้เหยื่ออยู่ในเลนความลึกของปลาที่เลื่อนเข้ามา"
-
 #. data/fight_modes.json: slingshot_cast.name
 msgid "Slingshot Cast"
 msgstr "เหวี่ยงหนังสติ๊ก"
@@ -6139,8 +6148,8 @@ msgid "Tap the crabs as they pop out of their holes, before they take a bite of 
 msgstr "แตะปูตอนที่มันโผล่ออกจากรู ก่อนที่มันจะงับปลาของคุณ"
 
 #. data/fight_modes.json: shadow_taps.hint
-msgid "Tap the fish shadows as they scroll down, whatever their colour. Never the ripples, and don't let a shadow slip past."
-msgstr "แตะเงาปลาที่เลื่อนลงมา ไม่ว่าจะสีอะไร ห้ามแตะระลอกน้ำ และอย่าปล่อยให้เงาหลุดไป"
+msgid "Tap the fish shadows as they scroll down, whatever their colour. Never the ripples or the trash, and don't let a shadow slip past."
+msgstr "แตะเงาปลาตอนที่เลื่อนลงมา ไม่ว่าสีอะไร ห้ามแตะระลอกน้ำหรือขยะ และอย่าปล่อยให้เงาหลุดไป"
 
 msgid "Tap to close"
 msgstr "แตะเพื่อปิด"
@@ -6685,9 +6694,6 @@ msgstr "ยาวไป"
 msgid "Too short"
 msgstr "สั้นไป"
 
-msgid "Too slow"
-msgstr "ช้าไป"
-
 msgid "Too slow! Hold the top box to speed up."
 msgstr "ช้าเกินไป! กดค้างช่องบนเพื่อเร่งความเร็ว"
 
@@ -6744,6 +6750,9 @@ msgstr "แลกแล้ว %s อยู่ในมือของเป้: 
 
 msgid "Trader"
 msgstr "แลกของ"
+
+msgid "Trash!"
+msgstr "ขยะ!"
 
 msgid "Travel"
 msgstr "เดินทาง"
@@ -6897,6 +6906,9 @@ msgstr "เป้ของนักเดินทาง"
 #. data/road_events.json: sea_fog: a choice (a button)
 msgid "Wait for it to clear"
 msgstr "รอให้หมอกจาง"
+
+msgid "Wait for the lane"
+msgstr "รอช่องทาง"
 
 #. data/road_events.json: forway_patrol: a choice (a button)
 msgid "Wait for them"

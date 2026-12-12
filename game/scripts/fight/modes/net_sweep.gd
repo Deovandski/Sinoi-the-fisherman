@@ -56,13 +56,21 @@ func _step(delta: float, fingers: Dictionary) -> float:
 	return out
 
 
+## How close the net has to pass to scoop a fish: 30% more forgiving on a
+## controller (#600; Deovandski: "On controller, make the fish hit box 30%
+## more forgiving"), since a stick isn't as quick as a finger. Not the spiny
+## ones: those stay as hard to brush past.
+func hit_radius(spiny := false) -> float:
+	return (FISH_R + 2.0) * (1.3 if on_buttons and not spiny else 1.0)
+
+
 func _sweep(a: Vector2, b: Vector2) -> float:
 	var out := 0.0
 	for f in fish:
 		if f.done:
 			continue
 		var closest := Geometry2D.get_closest_point_to_segment(f.p, a, b)
-		if closest.distance_to(f.p) > FISH_R + 2.0:
+		if closest.distance_to(f.p) > hit_radius(f.spiny):
 			continue
 		f.done = true
 		if f.spiny:

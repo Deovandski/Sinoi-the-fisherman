@@ -3105,9 +3105,16 @@ msgstr "애머시스트 하나만큼 모으세요: 50 펄."
 msgid "Hold an aquamarine's worth: 500 pearls."
 msgstr "아쿠아마린 하나만큼 모으세요: 500 펄."
 
+msgid "Hold on the lane"
+msgstr "길 위에서 누르고 있어요"
+
 #. data/road_events.json: ptaina: a choice (a button)
 msgid "Hold on tight"
 msgstr "꽉 잡기"
+
+#. data/fight_modes.json: depth_lane.hint
+msgid "Hold the strip on the left and slide up and down to keep the lure inside the fish's depth lane. Where the lane breaks, let go; when it comes back, find it and hold again."
+msgstr "왼쪽 띠를 누른 채 위아래로 밀어 미끼를 물고기의 깊이 길 안에 두세요. 길이 끊기면 손을 떼고, 다시 나타나면 찾아서 또 누르고 있어요."
 
 #. data/fight_modes.json: cast_length.hint
 msgid "Hold to pay out line, let go to cast. Land the lure inside the ripple: the middle is best."
@@ -3538,6 +3545,12 @@ msgstr "낯선 사람에게 %s를 빌려줬어요. 갚는 날: %s."
 
 msgid "Less trouble. An escort."
 msgstr "말썽이 적어요. 호위 동행."
+
+msgid "Let go and press again"
+msgstr "손을 뗐다가 다시 눌러요"
+
+msgid "Let go: no lane"
+msgstr "손을 떼요: 길이 없어요"
 
 msgid "Let it run..."
 msgstr "달리게 둬요..."
@@ -5663,10 +5676,6 @@ msgstr "슬라이드 가이드"
 msgid "Slide your finger around the disc the way the arrows go to reel. When the fish runs, the rim turns red: ease off or the line snaps. When it swims at you, crank fast!"
 msgstr "화살표 방향으로 원판 위에서 손가락을 돌려 감아요. 물고기가 도망치면 테두리가 빨개져요: 힘을 빼지 않으면 줄이 끊어져요. 물고기가 다가오면 빠르게 감아요!"
 
-#. data/fight_modes.json: depth_lane.hint
-msgid "Slide your finger up and down the strip on the left to keep the lure inside the fish's depth lane as it scrolls in."
-msgstr "왼쪽 슬라이더에서 손가락을 위아래로 움직여, 다가오는 물고기의 수심 레인 안에 루어를 유지하세요."
-
 #. data/fight_modes.json: slingshot_cast.name
 msgid "Slingshot Cast"
 msgstr "새총 캐스팅"
@@ -6139,8 +6148,8 @@ msgid "Tap the crabs as they pop out of their holes, before they take a bite of 
 msgstr "구멍에서 튀어나오는 게를 탭하세요. 물고기를 한입 뜯기 전에."
 
 #. data/fight_modes.json: shadow_taps.hint
-msgid "Tap the fish shadows as they scroll down, whatever their colour. Never the ripples, and don't let a shadow slip past."
-msgstr "내려오는 물고기 그림자를 탭하세요. 색깔은 상관없어요. 물결은 절대 탭하지 말고, 그림자를 놓치지 마세요."
+msgid "Tap the fish shadows as they scroll down, whatever their colour. Never the ripples or the trash, and don't let a shadow slip past."
+msgstr "내려오는 물고기 그림자를 색에 상관없이 톡 눌러요. 물결이나 쓰레기는 누르지 말고, 그림자를 놓치지 마요."
 
 msgid "Tap to close"
 msgstr "탭해서 닫기"
@@ -6685,9 +6694,6 @@ msgstr "너무 길어요"
 msgid "Too short"
 msgstr "너무 짧아요"
 
-msgid "Too slow"
-msgstr "너무 느려요"
-
 msgid "Too slow! Hold the top box to speed up."
 msgstr "너무 느려요! 위쪽 칸을 눌러 속도를 올리세요."
 
@@ -6744,6 +6750,9 @@ msgstr "교환 완료. %s은(는) 배낭의 손에 있어요: 지도에서 넣�
 
 msgid "Trader"
 msgstr "물물교환"
+
+msgid "Trash!"
+msgstr "쓰레기!"
 
 msgid "Travel"
 msgstr "이동"
@@ -6897,6 +6906,9 @@ msgstr "여행자의 배낭"
 #. data/road_events.json: sea_fog: a choice (a button)
 msgid "Wait for it to clear"
 msgstr "걷힐 때까지 기다리기"
+
+msgid "Wait for the lane"
+msgstr "길을 기다려요"
 
 #. data/road_events.json: forway_patrol: a choice (a button)
 msgid "Wait for them"

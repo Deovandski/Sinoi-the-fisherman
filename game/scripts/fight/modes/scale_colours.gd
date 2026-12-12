@@ -156,6 +156,11 @@ func autoplay(_delta: float) -> Dictionary:
 	return {}
 
 
+## A controller's A and a mouse's click kick from the lure (#600).
+func fixed_spot() -> Vector2:
+	return Vector2(lure_x(), y - cam)
+
+
 func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
 	for r in rings:
 		var c := Vector2(lure_x(), r.y - cam)

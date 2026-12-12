@@ -3310,9 +3310,16 @@ msgstr "امتلك ما يساوي أميثيست واحدًا: 50 بيرل."
 msgid "Hold an aquamarine's worth: 500 pearls."
 msgstr "امتلك ما يساوي أكوامارين واحدًا: 500 بيرل."
 
+msgid "Hold on the lane"
+msgstr "اضغط مطوّلًا على المسار"
+
 #. data/road_events.json: ptaina: a choice (a button)
 msgid "Hold on tight"
 msgstr "تمسّك جيدًا"
+
+#. data/fight_modes.json: depth_lane.hint
+msgid "Hold the strip on the left and slide up and down to keep the lure inside the fish's depth lane. Where the lane breaks, let go; when it comes back, find it and hold again."
+msgstr "اضغط مطوّلًا على الشريط في اليسار وحرّك لأعلى ولأسفل لتُبقي الطُّعم داخل مسار عمق السمكة. حيث ينقطع المسار أفلت؛ وحين يعود، جِده واضغط مطوّلًا من جديد."
 
 #. data/fight_modes.json: cast_length.hint
 msgid "Hold to pay out line, let go to cast. Land the lure inside the ripple: the middle is best."
@@ -3748,6 +3755,12 @@ msgstr "أقرضتَ غريبًا %s. موعد الرد: %s."
 
 msgid "Less trouble. An escort."
 msgstr "متاعب أقل. ومرافق حارس."
+
+msgid "Let go and press again"
+msgstr "أفلت ثم اضغط مجددًا"
+
+msgid "Let go: no lane"
+msgstr "أفلت: لا مسار"
 
 msgid "Let it run..."
 msgstr "دعها تجري..."
@@ -5923,10 +5936,6 @@ msgstr "دليل الانزلاق"
 msgid "Slide your finger around the disc the way the arrows go to reel. When the fish runs, the rim turns red: ease off or the line snaps. When it swims at you, crank fast!"
 msgstr "حرّك إصبعك حول القرص باتجاه الأسهم لتلفّ الخيط. حين تهرب السمكة تحمرّ الحافة: خفّف وإلا انقطع الخيط. وحين تسبح نحوك، لفّ بسرعة!"
 
-#. data/fight_modes.json: depth_lane.hint
-msgid "Slide your finger up and down the strip on the left to keep the lure inside the fish's depth lane as it scrolls in."
-msgstr "حرّك إصبعك صعودًا ونزولًا على الشريط في اليسار لتبقي الطُّعم داخل مسار عمق السمكة وهو يقترب."
-
 #. data/fight_modes.json: slingshot_cast.name
 msgid "Slingshot Cast"
 msgstr "رمية المقلاع"
@@ -6404,8 +6413,8 @@ msgid "Tap the crabs as they pop out of their holes, before they take a bite of 
 msgstr "انقر السلطعونات وهي تخرج من جحورها، قبل أن تقضم سمكتك."
 
 #. data/fight_modes.json: shadow_taps.hint
-msgid "Tap the fish shadows as they scroll down, whatever their colour. Never the ripples, and don't let a shadow slip past."
-msgstr "انقر على ظلال السمك وهي تنزل، أيًّا كان لونها. لا تنقر التموّجات أبدًا، ولا تدع ظلًّا يفلت."
+msgid "Tap the fish shadows as they scroll down, whatever their colour. Never the ripples or the trash, and don't let a shadow slip past."
+msgstr "انقر ظلال السمك وهي تنزل، أيًّا كان لونها. لا تنقر التموجات ولا القمامة، ولا تدع ظلًّا يفلت."
 
 msgid "Tap to close"
 msgstr "المس للإغلاق"
@@ -6955,9 +6964,6 @@ msgstr "طويل جدًا"
 msgid "Too short"
 msgstr "قصير جدًا"
 
-msgid "Too slow"
-msgstr "بطيء جدًا"
-
 msgid "Too slow! Hold the top box to speed up."
 msgstr "بطيء جدًا! اضغط مطولًا على المربع العلوي لتسرع."
 
@@ -7014,6 +7020,9 @@ msgstr "تمت المقايضة. الـ%s في يد حقيبتك: رتّبها �
 
 msgid "Trader"
 msgstr "مقايضة"
+
+msgid "Trash!"
+msgstr "قمامة!"
 
 msgid "Travel"
 msgstr "سافر"
@@ -7167,6 +7176,9 @@ msgstr "حقيبة ظهر الرحّالة"
 #. data/road_events.json: sea_fog: a choice (a button)
 msgid "Wait for it to clear"
 msgstr "انتظر حتى ينقشع"
+
+msgid "Wait for the lane"
+msgstr "انتظر المسار"
 
 #. data/road_events.json: forway_patrol: a choice (a button)
 msgid "Wait for them"

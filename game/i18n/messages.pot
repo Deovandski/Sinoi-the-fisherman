@@ -3635,8 +3635,16 @@ msgstr ""
 msgid "Hold an aquamarine's worth: 500 pearls."
 msgstr ""
 
+#: scripts/fight/modes/depth_lane.gd
+msgid "Hold on the lane"
+msgstr ""
+
 #. data/road_events.json: ptaina: a choice (a button)
 msgid "Hold on tight"
+msgstr ""
+
+#. data/fight_modes.json: depth_lane.hint
+msgid "Hold the strip on the left and slide up and down to keep the lure inside the fish's depth lane. Where the lane breaks, let go; when it comes back, find it and hold again."
 msgstr ""
 
 #. data/fight_modes.json: cast_length.hint
@@ -4159,6 +4167,14 @@ msgstr ""
 
 #: scripts/play_map.gd
 msgid "Less trouble. An escort."
+msgstr ""
+
+#: scripts/fight/modes/depth_lane.gd
+msgid "Let go and press again"
+msgstr ""
+
+#: scripts/fight/modes/depth_lane.gd
+msgid "Let go: no lane"
 msgstr ""
 
 #: scripts/fight/modes/reel_spin.gd
@@ -6719,10 +6735,6 @@ msgstr ""
 msgid "Slide your finger around the disc the way the arrows go to reel. When the fish runs, the rim turns red: ease off or the line snaps. When it swims at you, crank fast!"
 msgstr ""
 
-#. data/fight_modes.json: depth_lane.hint
-msgid "Slide your finger up and down the strip on the left to keep the lure inside the fish's depth lane as it scrolls in."
-msgstr ""
-
 #. data/fight_modes.json: slingshot_cast.name
 msgid "Slingshot Cast"
 msgstr ""
@@ -7271,7 +7283,7 @@ msgid "Tap the crabs as they pop out of their holes, before they take a bite of 
 msgstr ""
 
 #. data/fight_modes.json: shadow_taps.hint
-msgid "Tap the fish shadows as they scroll down, whatever their colour. Never the ripples, and don't let a shadow slip past."
+msgid "Tap the fish shadows as they scroll down, whatever their colour. Never the ripples or the trash, and don't let a shadow slip past."
 msgstr ""
 
 #: scripts/ui/money_info.gd
@@ -7922,10 +7934,6 @@ msgstr ""
 msgid "Too short"
 msgstr ""
 
-#: scripts/fight/modes/knot_tying.gd
-msgid "Too slow"
-msgstr ""
-
 #: scripts/fight/modes/wave_ride.gd
 msgid "Too slow! Hold the top box to speed up."
 msgstr ""
@@ -7993,6 +8001,10 @@ msgstr ""
 
 #: scripts/play_map.gd
 msgid "Trader"
+msgstr ""
+
+#: scripts/fight/modes/shadow_taps.gd
+msgid "Trash!"
 msgstr ""
 
 #: scripts/ui/explainers.gd
@@ -8169,6 +8181,10 @@ msgstr ""
 
 #. data/road_events.json: sea_fog: a choice (a button)
 msgid "Wait for it to clear"
+msgstr ""
+
+#: scripts/fight/modes/depth_lane.gd
+msgid "Wait for the lane"
 msgstr ""
 
 #. data/road_events.json: forway_patrol: a choice (a button)

@@ -32,6 +32,13 @@ func _update(_delta: float) -> void:
 	aim = Vector2(side / 2.0 + sin(time * s + _phase) * side * 0.42, fish.y + sin(time * s * 1.9) * fish_radius() * num("bob", 0.0) * 1.6)
 
 
+## A controller's A and a mouse's click throw where the aim is, so the
+## button rides along with it (#600; Deovandski: "For harpoon swing, the A
+## will follow the moving target").
+func fixed_spot() -> Vector2:
+	return aim
+
+
 func touch(_index: int, _at: Vector2, pressed: bool) -> float:
 	if not pressed or _reload > 0.0:
 		return 0.0
