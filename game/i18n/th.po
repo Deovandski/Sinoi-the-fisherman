@@ -737,6 +737,13 @@ msgstr "ที่โรงเตี๊ยม"
 msgid "At the tavern, Sinoi overhears merchants heading to %s. They have room on their wagon, and they'd take him along for free."
 msgstr "ที่โรงเตี๊ยม ซีนอยได้ยินพ่อค้าที่จะไป %s เกวียนของพวกเขามีที่ว่าง และจะพาเขาไปด้วยฟรี"
 
+msgid "Automatic"
+msgstr "อัตโนมัติ"
+
+#, c-format
+msgid "Automatic (%s)"
+msgstr "อัตโนมัติ (%s)"
+
 #, c-format
 msgid "Average payoff: %s"
 msgstr "รายได้เฉลี่ย: %s"
@@ -1018,6 +1025,9 @@ msgstr "โรงเตี๊ยมเบิร์นต์บาร์นทู
 #, c-format
 msgid "But the debt went up by %s."
 msgstr "แต่หนี้เพิ่มขึ้น %s"
+
+msgid "Button style"
+msgstr "รูปแบบปุ่ม"
 
 #, c-format
 msgid "Buy Fake Skin: %s"
@@ -4543,6 +4553,9 @@ msgstr "กำลังเล่น... %d จาก %d"
 msgid "Plays better with a controller"
 msgstr "เล่นด้วยจอยดีกว่า"
 
+msgid "PlayStation"
+msgstr "PlayStation"
+
 #, c-format
 msgid "Pre-production build %s"
 msgstr "บิลด์ช่วงพรีโปรดักชัน %s"
@@ -5702,6 +5715,9 @@ msgstr "อยู่’นิ่ง’ๆ’!"
 msgid "Steady"
 msgstr "สม่ำเสมอ"
 
+msgid "Steam Deck"
+msgstr "Steam Deck"
+
 msgid "Steen"
 msgstr "สตีน"
 
@@ -5901,6 +5917,9 @@ msgstr "ปัดแล้วปลาจะไถลไปจนชนปะก
 #. data/fight_modes.json: net_sweep.hint
 msgid "Swipe through the leaping fish to scoop them up; three in one swipe is a combo. Lift your finger before it touches a spiny one."
 msgstr "ปัดผ่านปลาที่กระโดดเพื่อตักมัน สามตัวในปัดเดียวคือคอมโบ ยกนิ้วขึ้นก่อนจะโดนตัวที่มีหนาม"
+
+msgid "Switch"
+msgstr "Switch"
 
 #, c-format
 msgid "Tab %d"
@@ -7058,6 +7077,9 @@ msgstr "ผิด’วัน’"
 
 msgid "X"
 msgstr "X"
+
+msgid "Xbox"
+msgstr "Xbox"
 
 msgid "*yawn*"
 msgstr "*หาว*"

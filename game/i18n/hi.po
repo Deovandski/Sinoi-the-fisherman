@@ -740,6 +740,13 @@ msgstr "सराय में।"
 msgid "At the tavern, Sinoi overhears merchants heading to %s. They have room on their wagon, and they'd take him along for free."
 msgstr "सराय में सिनोई %s जा रहे व्यापारियों की बात सुनता है। उनकी गाड़ी में जगह है, और वे उसे मुफ़्त ले जाएँगे।"
 
+msgid "Automatic"
+msgstr "अपने-आप"
+
+#, c-format
+msgid "Automatic (%s)"
+msgstr "अपने-आप (%s)"
+
 #, c-format
 msgid "Average payoff: %s"
 msgstr "औसत कमाई: %s"
@@ -1023,6 +1030,9 @@ msgstr "बर्न्ट बार्न टू इन"
 #, c-format
 msgid "But the debt went up by %s."
 msgstr "पर कर्ज़ %s बढ़ गया।"
+
+msgid "Button style"
+msgstr "बटनों की शैली"
 
 #, c-format
 msgid "Buy Fake Skin: %s"
@@ -4590,6 +4600,9 @@ msgstr "खेल रहा है... %d में से %d"
 msgid "Plays better with a controller"
 msgstr "कंट्रोलर से बेहतर खेलता है"
 
+msgid "PlayStation"
+msgstr "PlayStation"
+
 #, c-format
 msgid "Pre-production build %s"
 msgstr "प्री-प्रोडक्शन बिल्ड %s"
@@ -5755,6 +5768,9 @@ msgstr "वहीं’रुक’!"
 msgid "Steady"
 msgstr "एक-सा"
 
+msgid "Steam Deck"
+msgstr "Steam Deck"
+
 msgid "Steen"
 msgstr "स्टीन"
 
@@ -5954,6 +5970,9 @@ msgstr "स्वाइप करें और मछली मूंगे स�
 #. data/fight_modes.json: net_sweep.hint
 msgid "Swipe through the leaping fish to scoop them up; three in one swipe is a combo. Lift your finger before it touches a spiny one."
 msgstr "उछलती मछलियों के आर-पार स्वाइप करके उन्हें बटोरें; एक स्वाइप में तीन कॉम्बो है। काँटेदार मछली छूने से पहले उंगली उठा लें।"
+
+msgid "Switch"
+msgstr "Switch"
 
 #, c-format
 msgid "Tab %d"
@@ -7114,6 +7133,9 @@ msgstr "ग़’ल’त’दिन’"
 
 msgid "X"
 msgstr "X"
+
+msgid "Xbox"
+msgstr "Xbox"
 
 msgid "*yawn*"
 msgstr "*जम्हाई*"

@@ -830,6 +830,15 @@ msgstr ""
 msgid "At the tavern, Sinoi overhears merchants heading to %s. They have room on their wagon, and they'd take him along for free."
 msgstr ""
 
+#: scripts/ui/controls_panel.gd
+msgid "Automatic"
+msgstr ""
+
+#: scripts/ui/controls_panel.gd
+#, c-format
+msgid "Automatic (%s)"
+msgstr ""
+
 #: scripts/journal_screen.gd
 #, c-format
 msgid "Average payoff: %s"
@@ -1168,6 +1177,10 @@ msgstr ""
 #: scripts/winga_mail_screen.gd
 #, c-format
 msgid "But the debt went up by %s."
+msgstr ""
+
+#: scripts/ui/controls_panel.gd
+msgid "Button style"
 msgstr ""
 
 #: scripts/shark_screen.gd
@@ -5372,6 +5385,10 @@ msgstr ""
 msgid "Plays better with a controller"
 msgstr ""
 
+#: scripts/ui/controls_panel.gd
+msgid "PlayStation"
+msgstr ""
+
 #: scripts/main.gd
 #, c-format
 msgid "Pre-production build %s"
@@ -6746,6 +6763,10 @@ msgstr ""
 msgid "Steady"
 msgstr ""
 
+#: scripts/ui/controls_panel.gd
+msgid "Steam Deck"
+msgstr ""
+
 #: scripts/market_screen.gd
 #: scripts/ui/explainers.gd
 msgid "Steen"
@@ -6970,6 +6991,10 @@ msgstr ""
 
 #. data/fight_modes.json: net_sweep.hint
 msgid "Swipe through the leaping fish to scoop them up; three in one swipe is a combo. Lift your finger before it touches a spiny one."
+msgstr ""
+
+#: scripts/ui/controls_panel.gd
+msgid "Switch"
 msgstr ""
 
 #: scripts/backpack/backpack_view.gd
@@ -8329,6 +8354,10 @@ msgstr ""
 
 #: scripts/ui/shark_status.gd
 msgid "X"
+msgstr ""
+
+#: scripts/ui/controls_panel.gd
+msgid "Xbox"
 msgstr ""
 
 #: scripts/intro.gd

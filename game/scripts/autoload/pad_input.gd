@@ -29,6 +29,9 @@ extends Node
 ## follow them.
 
 signal kind_changed(kind: String)
+## The buttons' glyphs may look different now: the button style, a binding or
+## the connected controller changed (the prompts redraw, issue #536).
+signal glyphs_changed
 
 ## The bindings players can change in Settings › Controls (issue #528):
 ## each action's controller inputs (["button", JOY_BUTTON_*] or ["axis",
@@ -66,6 +69,9 @@ var kind := "touch"
 ## sticks are swapped (finger 1 on the right stick).
 var bindings := {}
 var swap_sticks := false
+## The button style the prompts are drawn in (issue #536): "auto" (from the
+## controller) or one of ButtonGlyph.STYLES, chosen in Settings › Controls.
+var button_style := "auto"
 var _capture := Callable()   # waiting for the next button or key (Settings › Controls)
 var _capture_device := ""
 ## Seconds the pointer takes to cross the screen with the stick all the way.
@@ -84,6 +90,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	load_controls()
 	get_tree().node_added.connect(_on_node_added)
+	Input.joy_connection_changed.connect(func(_device: int, _connected: bool) -> void: glyphs_changed.emit())
 	_layer = CanvasLayer.new()
 	_layer.layer = 128
 	add_child(_layer)
@@ -320,6 +327,7 @@ func use(new_kind: String) -> void:
 func load_controls() -> void:
 	bindings = DEFAULTS.duplicate(true)
 	swap_sticks = false
+	button_style = "auto"
 	if FileAccess.file_exists(CONTROLS_PATH):
 		var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(CONTROLS_PATH))
 		if typeof(data) == TYPE_DICTIONARY:
@@ -329,13 +337,16 @@ func load_controls() -> void:
 					if mine.get(device) is Array:
 						bindings[action][device] = (mine[device] as Array).duplicate(true)
 			swap_sticks = bool(data.get("swap_sticks", false))
+			var chosen := str(data.get("button_style", "auto"))
+			button_style = chosen if chosen in ButtonGlyph.STYLES else "auto"
 	_apply()
+	glyphs_changed.emit()
 
 
 func save_controls() -> void:
 	var f := FileAccess.open(CONTROLS_PATH, FileAccess.WRITE)
 	if f != null:
-		f.store_string(JSON.stringify({"bindings": bindings, "swap_sticks": swap_sticks}, "\t"))
+		f.store_string(JSON.stringify({"bindings": bindings, "swap_sticks": swap_sticks, "button_style": button_style}, "\t"))
 		f.close()
 
 
@@ -345,6 +356,14 @@ func remap(action: String, device: String, input: Variant) -> void:
 	bindings[action][device] = [input]
 	_apply()
 	save_controls()
+	glyphs_changed.emit()
+
+
+## "auto" or one of ButtonGlyph.STYLES (Settings › Controls › Button style).
+func set_button_style(chosen: String) -> void:
+	button_style = chosen if chosen in ButtonGlyph.STYLES else "auto"
+	save_controls()
+	glyphs_changed.emit()
 
 
 func set_swap_sticks(on: bool) -> void:
