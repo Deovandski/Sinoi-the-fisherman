@@ -24,7 +24,41 @@ var _fitted := Vector2i.ZERO
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	get_tree().root.size_changed.connect(fit)
+	if starts_fullscreen(OS.has_feature("template"), OS.has_feature("pc"), OS.has_feature("web")):
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 	fit()
+
+
+## A desktop build (the Steam Deck, Linux, Windows, macOS) opens fullscreen
+## (issue #547; Deovandski, 2026-12-11: "It is taking a \"phone\" default
+## instead of using the entire screen"): the project's window size is the
+## phone's 360 x 640. Only exported builds: the editor, the tests and their
+## screenshots keep their window. Phones and the web build are full screen
+## already.
+static func starts_fullscreen(exported: bool, desktop: bool, web: bool) -> bool:
+	return exported and desktop and not web
+
+
+## F11, or Alt+Enter: fullscreen and a window, back and forth (desktop only).
+func _unhandled_input(event: InputEvent) -> void:
+	if not (event is InputEventKey and event.pressed and not event.echo):
+		return
+	if not OS.has_feature("pc") or OS.has_feature("web"):
+		return
+	if event.keycode == KEY_F11 or (event.keycode == KEY_ENTER and event.alt_pressed):
+		toggle_fullscreen()
+		get_viewport().set_input_as_handled()
+
+
+func toggle_fullscreen() -> void:
+	var full := DisplayServer.window_get_mode() in [DisplayServer.WINDOW_MODE_FULLSCREEN, DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN]
+	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if full else DisplayServer.WINDOW_MODE_FULLSCREEN)
+	if full:
+		# Back in a window: a landscape one, a little smaller than the screen.
+		var screen := DisplayServer.screen_get_usable_rect()
+		var want := Vector2i(int(screen.size.x * 0.8), int(screen.size.y * 0.8))
+		DisplayServer.window_set_size(want)
+		DisplayServer.window_set_position(screen.position + (screen.size - want) / 2)
 
 
 ## Also checked every frame (issue #114): in the web app, when the window

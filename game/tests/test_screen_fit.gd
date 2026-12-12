@@ -16,9 +16,21 @@ func _init() -> void:
 		var s := ScreenFit.content_size(win)
 		var f := ScreenFit.scale_for(win)
 		_check(s.x >= 180 and s.y >= 320 and win.x - s.x * f < f and win.y - s.y * f < f, "%s: %s at %dx, no bars" % [win, s, f])
+	_desktop()
 	if _failures == 0:
 		print("All screen fit tests passed.")
 	quit(1 if _failures > 0 else 0)
+
+
+## Desktop builds open fullscreen (issue #547); the Steam Deck's 1280 x 800
+## gets a landscape view at 2x.
+func _desktop() -> void:
+	_check(ScreenFit.starts_fullscreen(true, true, false), "an exported desktop build opens fullscreen")
+	_check(not ScreenFit.starts_fullscreen(false, true, false), "the editor and the tests keep their window")
+	_check(not ScreenFit.starts_fullscreen(true, false, false), "a phone build is left as it is")
+	_check(not ScreenFit.starts_fullscreen(true, true, true), "and so is the web build")
+	var deck := ScreenFit.content_size(Vector2i(1280, 800))
+	_check(ScreenFit.scale_for(Vector2i(1280, 800)) == 2 and deck == Vector2i(640, 400), "the Steam Deck: 2x and a 640 x 400 view (%s)" % deck)
 
 
 func _check(condition: bool, label: String) -> void:
