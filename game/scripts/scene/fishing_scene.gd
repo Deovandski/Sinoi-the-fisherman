@@ -40,9 +40,9 @@ var season := ""
 
 var stage: FightStage
 ## A landscape screen (issue #552) puts the fight box beside the scene: then
-## the scene centres its phone column on `column_x` (not the screen's middle)
-## and stands Sinoi at `stand_at` (not just above the box's meter). -1: unset.
-var column_x := -1.0
+## Sinoi's feet go at (`sinoi_x`, `stand_at`), in the screen's left column,
+## not in the middle above the box's meter. -1: unset.
+var sinoi_x := -1.0
 var stand_at := -1.0
 ## Rows above this belong to the screen's own controls.
 var scene_top := 0.0
@@ -330,7 +330,9 @@ func _stand_y() -> float:
 func _draw() -> void:
 	# x0 is where the phone's 180-wide column starts; a wider layer (#521)
 	# puts its own middle 180 there and shows the rest on wider screens.
-	var x0 := floorf(((column_x * 2.0 if column_x >= 0.0 else size.x) - PHONE_WIDTH) / 2.0)
+	var x0 := floorf((size.x - PHONE_WIDTH) / 2.0)
+	if sinoi_x >= 0.0:
+		x0 = floorf(sinoi_x - float(_info.get("stand_x", 36)))
 	var y0 := _stand_y() - float(_info.get("stand_y", 150))
 	# Taller than the art: the sky's top colour fills the rest.
 	draw_rect(Rect2(0, 0, size.x, maxf(y0, 0.0) + 1.0), _sky_top)

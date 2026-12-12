@@ -45,9 +45,13 @@ var _wait_left := -1.0           # seconds until the bite (issue #467)
 var _watch: TimeKeeperWatch
 var _watch_box: Control
 var _watch_name: Label
+## Landscape (issue #552): the big watch, alone in the right column, its name under it.
+var _side_watch: TimeKeeperWatch
+var _side_box: Control
+var _side_name: Label
 var _chips_box: Control
 var _sense_row: Control
-var _stage_w := 0.0   # the fight box's width beside the scene (landscape, #552); 0 under it
+var _left_w := 0.0   # landscape (#552): the scene's column, left of the fight box; 0 in portrait
 var _tint: Tween
 ## The scene's tints on the way through sunset and sunrise (issue #467).
 const SUNSET_TINT := Color(1.0, 0.72, 0.55)
@@ -291,6 +295,25 @@ func _add_watch() -> void:
 	_watch = TimeKeeperWatch.new(10)
 	_watch_box.add_child(_watch)
 	add_child(_watch_box)
+	# The landscape one (issue #552; Deovandski's mock: the watch to the right
+	# of the box): the series' big picture of the watch, its name under it.
+	_side_box = VBoxContainer.new()
+	_side_box.add_theme_constant_override("separation", 2)
+	_side_box.layout_direction = Control.LAYOUT_DIRECTION_LTR   # placed by hand, in screen pixels
+	_side_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_side_box.visible = false
+	_side_watch = TimeKeeperWatch.new(36)
+	_side_watch.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_side_box.add_child(_side_watch)
+	var side_name := PanelContainer.new()
+	side_name.add_theme_stylebox_override("panel", style)
+	side_name.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	side_name.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_side_name = UiParts.small_label(Color("ffd166"))
+	_side_name.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	side_name.add_child(_side_name)
+	_side_box.add_child(side_name)
+	add_child(_side_box)
 	_update_watch()
 
 
@@ -299,26 +322,37 @@ const WATCH_ROOM := 8.0
 
 
 ## The watch's time and name, and its place: over the meter on a phone, in
-## the bottom-right corner when the screen is wide enough.
+## the bottom-right corner when the screen is wide enough, and big in the
+## right column on a landscape screen (issue #552).
 func _update_watch() -> void:
 	if _watch == null:
 		return
 	var minute := TimeKeeper.minute(_save)
-	if not is_equal_approx(_watch.minute, minute):
-		_watch.minute = minute
 	var name := tr(TimeKeeper.name_at(minute))
-	if _watch_name.text != name:
-		_watch_name.text = name
+	for w in [_watch, _side_watch]:
+		if not is_equal_approx(w.minute, minute):
+			w.minute = minute
+	for label in [_watch_name, _side_name]:
+		if label.text != name:
+			label.text = name
+	_side_box.visible = _stage.beside
+	_watch_box.visible = not _stage.beside
+	if _stage.beside:
+		# The right column: from the stage's right edge to the screen's, under
+		# the top bar; the watch in its middle.
+		var side := _side_box.get_combined_minimum_size()
+		var left := _stage.position.x + _stage.size.x
+		var spot := Vector2(left + (size.x - left - side.x) / 2.0, _stage_top + (size.y - _stage_top - side.y) / 2.0).round()
+		if _side_box.position != spot or _side_box.size != side:
+			_side_box.position = spot
+			_side_box.size = side
+		return
 	var want := _watch_box.get_combined_minimum_size()
 	var at := Vector2(size.x - want.x - 3.0, _stage_top + _stage.meter_top() - want.y - 2.0).round()
 	# A wide screen (a computer, a tablet, the Steam Deck; issue #530) has room
 	# beside the fight box: the watch goes in the bottom-right corner there.
 	var box_right := _stage.position.x + _stage.box_rect().end.x
-	if _stage.beside:
-		# Landscape (issue #552): the bottom-right corner of the scene, left
-		# of the fight box.
-		at = Vector2(_stage.position.x - want.x - 3.0, size.y - want.y - 3.0).round()
-	elif size.x - box_right >= want.x + WATCH_ROOM:
+	if size.x - box_right >= want.x + WATCH_ROOM:
 		at = Vector2(size.x - want.x - 3.0, size.y - want.y - 3.0).round()
 	if _watch_box.position != at or _watch_box.size != want:
 		_watch_box.position = at
@@ -992,47 +1026,53 @@ func _water_name() -> String:
 	return "%s, %s" % [tr(str(place.get("name", ""))), Travel.kind_name(str(_trip.get("kind", "")))]
 
 
-## Landscape (issue #552; Deovandski picked "Landscape layouts at 3x"): the
-## stage takes the right of the screen, as wide as it is tall, with the fight
-## box at its full height; the scene, the weather and Sinoi stay on the left.
-## Portrait (phones): the stage under the scene, as before.
+## Landscape (issue #552; Deovandski picked "Landscape layouts at 3x", then
+## drew where things go): three columns. The fight box dead centre, at the
+## stage's full height; Sinoi and the scene on the left; the watch, big, on
+## the right. Portrait (phones): the stage under the scene, as before.
 ##
-## The box stays on the right in Arabic too: the scene's art faces right, so
-## Sinoi casts towards it. Arabic mirrors every anchor, so there the stage and
-## the sky are set as if on the other side, and the chips (which Arabic puts
-## on the right) step aside for the box instead of the Fish sense row.
+## The same in Arabic: the scene's art faces right, so Sinoi casts towards the
+## box. The stage is centred either way; the chips (which Arabic puts on the
+## right) step into the left column like the Fish sense row does.
 func _fit_landscape() -> void:
 	if _stage == null:
 		return
 	var wide := ScreenFit.landscape(size)
-	var rtl := is_layout_rtl()
-	_stage_w = minf(floorf(size.x * 0.55), size.y - _stage_top + 16.0) if wide else 0.0
-	if wide and rtl:
-		_stage.set_anchor_and_offset(SIDE_LEFT, 0.0, 0.0)
-		_stage.set_anchor_and_offset(SIDE_RIGHT, 0.0, _stage_w)
-		_sky.offset_left = _stage_w
-		_sky.offset_right = 0.0
+	var stage_w := 0.0
+	if wide:
+		# As wide as the box the height allows, plus its margins (FightStage._layout).
+		var side := floorf(size.y - _stage_top - FightStage.MIDDLE - FightCatalog.box_gap() - 8.0)
+		stage_w = minf(side + 16.0, floorf(size.x * 0.6))
+	_left_w = floorf((size.x - stage_w) / 2.0) if wide else 0.0
+	if wide:
+		_stage.set_anchor_and_offset(SIDE_LEFT, 0.5, -floorf(stage_w / 2.0))
+		_stage.set_anchor_and_offset(SIDE_RIGHT, 0.5, ceilf(stage_w / 2.0))
 	else:
-		_stage.set_anchor_and_offset(SIDE_LEFT, 1.0 if wide else 0.0, -_stage_w)
+		_stage.set_anchor_and_offset(SIDE_LEFT, 0.0, 0.0)
 		_stage.set_anchor_and_offset(SIDE_RIGHT, 1.0, 0.0)
-		_sky.offset_left = 0.0
-		_sky.offset_right = -_stage_w
+	# The weather falls on the scene's column only.
+	var off := size.x - _left_w if wide else 0.0
+	_sky.offset_left = off if is_layout_rtl() else 0.0
+	_sky.offset_right = 0.0 if is_layout_rtl() else -off
 	_stage.beside = wide
-	_scene.column_x = (size.x - _stage_w) / 2.0 if wide else -1.0
+	# Sinoi about a third of the way across his column.
+	_scene.sinoi_x = floorf(_left_w * 0.36) if wide else -1.0
 	_scene.stand_at = (_stage_top + (size.y - _stage_top) * 0.62) if wide else -1.0
 	_scene.queue_redraw()
 	_fit_rows()
+	_update_watch()
 
 
-## The chips and the Fish sense row keep off the fight box beside the scene.
+## The chips and the Fish sense row stay in the scene's column, off the box.
 func _fit_rows() -> void:
 	var rtl := is_layout_rtl()
+	var off := size.x - _left_w if _left_w > 0.0 else 0.0
 	if _chips_box != null and is_instance_valid(_chips_box):
-		_chips_box.offset_left = 3.0 + (_stage_w if rtl else 0.0)
+		_chips_box.offset_left = 3.0 + (off if rtl else 0.0)
 	if _sense_row != null and is_instance_valid(_sense_row):
 		if not _sense_row.has_meta("left"):
 			_sense_row.set_meta("left", _sense_row.offset_left)
-		var shift := 0.0 if rtl else _stage_w
+		var shift := 0.0 if rtl else off
 		_sense_row.offset_left = float(_sense_row.get_meta("left")) - shift
 		_sense_row.offset_right = -3.0 - shift
 

@@ -16,6 +16,7 @@ const TITLE := "res://assets/credits/sinoi_title.png"
 ## (a desktop browser, a tablet, the Steam Deck) its buttons sit in a centred
 ## column over the art instead of stretching across the window.
 const COLUMN := 240.0
+const TITLE_H := 52.0   # the title picture's height
 var _column: Control
 var _stats: VBoxContainer
 var _status: Label
@@ -138,7 +139,7 @@ func _build() -> void:
 	# The game's name first and biggest, then "from the series" and the
 	# series' logo under it (issue #553; Deovandski picked A of three mocks):
 	# with the logo on top, players read Sinoi as the husband out of this world.
-	top.add_child(_picture(TITLE, 52, tr("Sinoi the Fisherman")))
+	top.add_child(_picture(TITLE, TITLE_H, tr("Sinoi the Fisherman")))
 	top.add_child(_label(tr("from the series"), 7, Color("eef6fa"), 2))
 	top.add_child(_picture(LOGO, 30, tr("A Husband Out of This World")))
 	top.add_child(_spacer(2))
@@ -215,8 +216,16 @@ func _fit_column() -> void:
 			box.anchor_right = 0.0 if wide else 1.0
 			box.offset_right = (half - 4.0) if wide else -8.0
 	if _top != null:
-		# Down to the middle of the space under the top bar.
-		_top.offset_top = maxf(18.0, floorf((size.y - _top.get_combined_minimum_size().y - 30.0) / 2.0)) if wide else 18.0
+		# The title in the sky, its foot on the horizon; "from the series" and
+		# the logo just under it, over the sea (Deovandski's mock, #552). On a
+		# short screen the art comes down until the title clears the top bar.
+		if wide and _scene != null:
+			_scene.horizon_at = 18.0 + TITLE_H + 2.0
+			_top.offset_top = floorf(_scene.horizon_y(size.y) - TITLE_H - 1.0)
+		else:
+			if _scene != null:
+				_scene.horizon_at = -1.0
+			_top.offset_top = 18.0
 	# "Better on" needs the full column; narrower, just the controller shows.
 	if is_instance_valid(_better_on):
 		_better_on.text = tr("Better on") if w >= COLUMN - 4.0 else ""
