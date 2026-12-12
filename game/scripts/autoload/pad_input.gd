@@ -160,6 +160,11 @@ func _process(delta: float) -> void:
 	if pointer_at.x < 0.0:
 		return
 	var down := finger_down(2)
+	# A screen whose shoulders switch tabs (the world map, #532) clicks with
+	# finger 2's other inputs only (R2 by default, or the keys).
+	var scene := get_tree().current_scene
+	if scene != null and scene.get("uses_shoulders") == true and not fake.has("down2"):
+		down = _down_without_shoulders("finger_2")
 	if down != _pointer_down:
 		_pointer_down = down
 		_send_button(pointer_at, down)
@@ -285,6 +290,22 @@ func finger_down(n: int) -> bool:
 	if fake.has("down%d" % n):
 		return fake["down%d" % n]
 	return Input.is_action_pressed("finger_%d" % n)
+
+
+## True when one of `action`'s bindings is held, leaving L1 and R1 out.
+func _down_without_shoulders(action: String) -> bool:
+	for input in bindings[action].pad:
+		var kind := str(input[0])
+		var n := int(input[1])
+		for device in Input.get_connected_joypads():
+			if kind == "axis" and Input.get_joy_axis(device, n) > 0.5:
+				return true
+			if kind == "button" and n not in [JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER] and Input.is_joy_button_pressed(device, n):
+				return true
+	for key in bindings[action].key:
+		if Input.is_physical_key_pressed(int(key)):
+			return true
+	return false
 
 
 ## Sets what the player last used (the tests, and Debug).

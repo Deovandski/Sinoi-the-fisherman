@@ -19,6 +19,7 @@ func _initialize() -> void:
 	_test_paths()
 	_test_points_lower()
 	await _test_view()
+	await _test_docked()
 	# Hifuna is off limits (issue #131): no trips there or through it, and
 	# every other place can still be reached from Sanbi.
 	_check(Travel.off_limits("Hifuna") and Travel.find("Sanbi", "Hifuna").is_empty(), "no way to Hifuna")
@@ -311,6 +312,55 @@ func _test_view() -> void:
 	map.center_on("Sanbi")
 	_check(map.screen_pos("Sanbi").distance_to(map.size / 2.0) < 2.0, "back at 1x, centred on Sinoi")
 	map.queue_free()
+
+
+## Wide screens (issue #532): the place panel docks on the right, the map
+## stops at it, and the controller's tabs and d-pad hops work.
+func _test_docked() -> void:
+	var save := root.get_node("/root/SaveManager")
+	var real_path: String = save.save_path
+	save.save_path = "user://test_docked_save.json"   # never touch a real save
+	save.data = save.default_data()
+	save.data.play.intro_seen = true
+	save.data.location = "Sanbi"
+	for wide in [false, true]:
+		var screen: Control = load("res://scenes/play_map.tscn").instantiate()
+		root.add_child(screen)
+		screen.set_anchors_preset(Control.PRESET_TOP_LEFT)
+		screen.size = Vector2(640, 360) if wide else Vector2(201, 426)   # game units: 1280 x 720 and a Pixel 8 Pro at 2x
+		for i in 6:
+			await process_frame
+		screen.finish_zoom()
+		for i in 6:
+			await process_frame
+		_check(screen.docked() == wide, "%s: docked is %s" % [screen.size, wide])
+		if wide:
+			_check(screen._popup.visible and screen._selected == "Sanbi", "docked, the panel opens on Sinoi's place")
+			_check(is_equal_approx(screen._map.offset_right, -(screen.POPUP_W + 4.0)), "the map stops at the panel")
+			_check(screen._popup.position.x + screen._popup.size.x <= screen.size.x and screen._popup.position.x >= screen.size.x - screen.POPUP_W - 4.0, "the panel sits on the right")
+			_check(screen._popup.size.y > screen.size.y * 0.7, "the panel runs the screen's height")
+			_check(screen.next_place("Sanbi", Vector2.RIGHT) == "Aldemeri" and screen.next_place("Sanbi", Vector2.LEFT) == "Forway", "the d-pad hops to the nearest place that way")
+			var right := InputEventJoypadButton.new()
+			right.button_index = JOY_BUTTON_DPAD_RIGHT
+			right.pressed = true
+			screen._input(right)
+			_check(screen._selected == "Aldemeri", "on the world tab, the d-pad picks the next place")
+			screen.close_popup()
+			_check(screen._popup.visible and screen._selected == "Sanbi", "closing goes back to Sinoi's place, still docked")
+			var r1 := InputEventJoypadButton.new()
+			r1.button_index = JOY_BUTTON_RIGHT_SHOULDER
+			r1.pressed = true
+			screen._input(r1)
+			_check(screen._tab == "place", "R1 switches to the place tab")
+			screen._input(right)
+			_check(screen._selected == "Sanbi", "on the place tab the d-pad leaves the map alone")
+			_check(screen.go_back() and screen._tab == "world", "back on the place tab returns to the world tab")
+			_check(screen.uses_shoulders, "the map claims the shoulders")
+		else:
+			_check(is_equal_approx(screen._map.offset_right, 0.0), "on a phone the map keeps the whole width")
+		screen.queue_free()
+		await process_frame
+	save.save_path = real_path
 
 
 ## The map's top bar and bottom row (issue #186): icons, and the map kept
