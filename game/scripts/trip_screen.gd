@@ -184,6 +184,16 @@ func _add_chips() -> void:
 	_below_top.append(box)
 	box.custom_minimum_size = Vector2(84, 0)
 	box.add_theme_constant_override("separation", 1)
+	# Sinoi's status first, flashing while something is bad (issue #640;
+	# Deovandski: "Sinoi status should appear on the fight screen as well, but
+	# flashing upper left").
+	var status := SinoiStatus.new()
+	status.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	status.refresh(_save, 120.0)
+	if status.visible:
+		box.add_child(status)
+	else:
+		status.free()
 	var kind := _weather()
 	var w := Weather.changes(kind)
 	# Only the fish there will be more of (issue #494): a row with none of
@@ -200,7 +210,8 @@ func _add_chips() -> void:
 	# A tap opens the fish's pop-up (issue #290), with no Journal button:
 	# leaving would end the trip.
 	for chips in box.get_children():
-		chips.journal = false
+		if chips is FishChips:
+			chips.journal = false
 	if box.get_child_count() > 0:
 		add_child(box)
 		_chips_box = box
