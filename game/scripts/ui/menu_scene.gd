@@ -35,13 +35,17 @@ var center_x := -1.0:
 
 var _sheet: Sheet
 var _t := 0.0
+## The art and its tag: the menu's own by default; Dev Mode's pier (#622)
+## sets them before the scene enters the tree.
+var sheet_path := SHEET
+var tag := "sleep"
 
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	_sheet = Sheet.open(SHEET)
+	_sheet = Sheet.open(sheet_path)
 
 
 func _process(delta: float) -> void:
@@ -73,7 +77,7 @@ func _draw() -> void:
 	if _sheet == null:
 		return
 	var at := origin()
-	var frame := _sheet.frame_at("sleep", _t)
+	var frame := _sheet.frame_at(tag, _t)
 	_sheet.draw(self, frame, at)
 	_draw_sides(frame, at)
 	# His snore: three z's rising from his mouth and fading, one after another.

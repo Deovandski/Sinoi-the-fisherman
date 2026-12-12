@@ -2,20 +2,23 @@ class_name DevModeHeader
 extends Control
 ## Dev Mode's top (#620; Deovandski: "pull in the sprite of Deovandski on a
 ## hammock from Deovandski website traveler minigame and have him say 'Howdy
-## there partner!' with him fishing from the hammock in the same sunset boat
-## as Sinoi (reusing the main menu sprite)"): the home screen's sunset
-## (MenuScene, Sinoi asleep in his boat) cut to a strip, with Deo's hammock
-## (PixelHammock) slung over the boat on two poles and his words in a bubble.
+## there partner!'"): the home screen's sunset cut to a strip, with Deo's
+## hammock (PixelHammock) on two poles and his words in a bubble. Since #622
+## ("remove sinoi from the render. Also the boat too. Have me on a hammock by
+## the pier") the sunset is menu/dev_pier (tools/mock_art.py: no boat, no
+## Sinoi, a pier out from the left), the poles stand on the pier, and his
+## line drops into the sea past the pier's end.
 ##
 ##   var head := DevModeHeader.new()
 ##   head.custom_minimum_size = Vector2(0, DevModeHeader.HEIGHT)
 ##   parent.add_child(head)
 
 const HEIGHT := 112.0
-## Where the boat is in the sunset art (menu_sunset): its middle across, and
-## its deck, from the art's top-left.
-const BOAT_MID := 110.0
-const DECK := 297.0
+const SHEET := "res://assets/placeholder/menu/dev_pier"
+## Where the hammock's middle goes across the art, and the pier's deck (its
+## top row), from the art's top-left (tools/mock_art.py: DEV_PIER_*).
+const HAMMOCK_MID := 108.0
+const DECK := 290.0
 
 var _scene: MenuScene
 var _deo: PixelHammock
@@ -26,9 +29,14 @@ func _ready() -> void:
 	clip_contents = true
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_scene = MenuScene.new()
+	_scene.sheet_path = SHEET
+	_scene.tag = "idle"
 	add_child(_scene)
 	_scene.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_deo = PixelHammock.new()
+	# The rod over his middle, its tip past the pier's end, the line into the sea.
+	_deo.rod_tip = Vector2(80, 2)
+	_deo.line_to = Vector2(86, 54)
 	add_child(_deo)
 	_bubble = Control.new()
 	_bubble.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -46,10 +54,10 @@ func _process(_delta: float) -> void:
 
 ## The boat near the strip's bottom; the hammock over it.
 func _place() -> void:
-	# The deck sits 16 px above the strip's bottom.
-	_scene.horizon_at = size.y - 16.0 - (DECK - MenuScene.HORIZON)
+	# The deck sits 22 px above the strip's bottom, the posts under it.
+	_scene.horizon_at = size.y - 22.0 - (DECK - MenuScene.HORIZON)
 	var art := _scene.origin()
-	_deo.position = (art + Vector2(BOAT_MID - PixelHammock.GW / 2.0, DECK - PixelHammock.GH)).round()
+	_deo.position = (art + Vector2(HAMMOCK_MID - PixelHammock.GW / 2.0, DECK - PixelHammock.GH)).round()
 
 
 ## "Howdy there partner!" in a bubble over his head, its tail pointing at him.

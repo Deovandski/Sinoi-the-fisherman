@@ -7,6 +7,7 @@
 		"Only the state lives here: the commit that flips a light says what changed and who made it. test_status_lights.gd fails when an asset has no entry."
 	],
 	"assets": {
+		"menu/dev_pier": "ai",
 		"menu/menu_sunset": "ai",
 		"characters/sinoi": "ai",
 		"characters/sinoi_react": "ai",

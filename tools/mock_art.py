@@ -980,7 +980,7 @@ def menu_sky():
     return img
 
 
-def menu_frame(i):
+def menu_frame(i, boat=True):
     img = menu_sky()
     sx = 168
     # The sun's path on the water: broken gold lines that shimmer.
@@ -997,6 +997,8 @@ def menu_frame(i):
         x = (k * 37 + i * 3) % MENU_W
         y = MENU_HORIZON + 8 + (k * 53) % (MENU_H - MENU_HORIZON - 12)
         rect(img, x, y, x + 3, y, "blue" if k % 3 else "pink")
+    if not boat:
+        return img
     # The boat, bobbing, with Sinoi asleep in it.
     bob = (0, 1, 1, 0)[i]
     by = 306 + bob
@@ -1046,6 +1048,45 @@ def build_menu_scene():
     write_sheet(os.path.join(OUT, "menu", "menu_sunset.png"), [("sleep", frames, [500, 500, 500, 500])],
                 {"zzz": {i: (80 + 13, 306 + (0, 1, 1, 0)[i] - 22) for i in range(4)}},
                 {"anchor": {"about": "Laid bottom-centred behind the main menu; 'zzz' is where the game draws his snore."}})
+    return frames
+
+# --- Dev Mode's pier (#622) -------------------------------------------------------------------
+# The same sunset with no boat and no Sinoi, and a wooden pier from the left
+# edge out to x 150: its deck's top at y 290, posts down into the sea with
+# rings round them. Dev Mode hangs Deo's hammock (PixelHammock, drawn by the
+# game) between two poles standing on the deck (Deovandski: "remove sinoi from
+# the render. Also the boat too. Have me on a hammock by the pier").
+
+DEV_PIER_DECK, DEV_PIER_END = 290, 150
+
+
+def dev_pier_frame(i):
+    img = menu_frame(i, boat=False)
+    top, end = DEV_PIER_DECK, DEV_PIER_END
+    # Posts, then the deck over them, plank by plank.
+    for x in range(6, end, 18):
+        rect(img, x, top + 4, x + 2, top + 30, "wood_dk")
+        ring_y = top + 30 + (i + x // 18) % 2
+        rect(img, x - 2, ring_y, x + 4, ring_y, "blue")
+    for x in range(0, end):
+        for y in range(top, top + 5):
+            put(img, x, y, "wood" if (x // 6) % 2 == 0 or y > top + 3 else "tan")
+        put(img, x, top + 5, "wood_dk")
+        if x % 6 == 0:
+            line(img, x, top, x, top + 4, "wood_dk")
+    rect(img, end - 1, top, end, top + 5, "wood_dk")
+    rect(img, 0, top - 1, end, top - 1, "ink")
+    # Its shadow on the water.
+    for y in range(top + 7, top + 12):
+        for x in range(2, end - 4, 3 + (y + i) % 3):
+            put(img, x, y, "navy_dk")
+    return img
+
+
+def build_dev_pier():
+    frames = [dev_pier_frame(i) for i in range(4)]
+    write_sheet(os.path.join(OUT, "menu", "dev_pier.png"), [("idle", frames, [500, 500, 500, 500])], {},
+                {"anchor": {"about": "Dev Mode's top: the menu's sunset with a pier, no boat (#622). Deck top y 290, pier end x 150."}})
     return frames
 
 # --- The Forway guard at the embassy desk ---------------------------------------------------
@@ -3301,6 +3342,7 @@ def main():
     build_reactions()
     build_cruro()
     build_menu_scene()
+    build_dev_pier()
     build_bobber()
     build_gear()
     build_buttons()
