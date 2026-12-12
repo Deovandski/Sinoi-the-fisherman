@@ -90,6 +90,8 @@ func close() -> void:
 ## Room left around the panel at the screen's edges.
 const EDGE := 4.0
 
+var _bar_on := false
+
 
 func _center() -> void:
 	if _scroll != null and box != null:
@@ -98,8 +100,17 @@ func _center() -> void:
 		var room := size.y - EDGE * 2.0 - 12.0   # 12: the panel's own margins
 		if _header != null:
 			room -= _header.get_combined_minimum_size().y + 4.0
-		var bar := 0.0
+		# Room for the scroll bar once it's needed, kept until the content is
+		# clearly shorter again (#661): the extra width lets wrapped words go
+		# back to one line, which can make the content short enough to drop
+		# the bar, which wraps them again: a loop that filled the message
+		# queue (German Settings on a landscape screen).
 		if want.y > room:
+			_bar_on = true
+		elif want.y < room - 24.0:
+			_bar_on = false
+		var bar := 0.0
+		if _bar_on:
 			bar = float(_scroll.get_v_scroll_bar().get_combined_minimum_size().x) + 2.0
 		var wide := want.x + bar
 		if _header != null:
