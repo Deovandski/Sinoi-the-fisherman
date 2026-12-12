@@ -255,6 +255,10 @@ msgid "A nari gel that gives Sinoi someone else's face for %d night: the days la
 msgid_plural "A nari gel that gives Sinoi someone else's face for %d nights: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
 msgstr[0] "เจลนาริที่ให้ซีนอยมีหน้าเป็นคนอื่น %d คืน: วันที่ค้างจะหยุดนับ ทุกครั้งที่ใช้เจลเจ้าหนี้จะโกรธขึ้น และเมื่ออันตรายสูงพวกมันก็หาเขาเจออยู่ดี"
 
+#. data/styles.json: rope.about (a look sold at a style shop)
+msgid "A navy panel in a rope frame, with brass knots on the corners."
+msgstr "แผงสีกรมท่าในกรอบเชือก มีปมทองเหลืองที่มุม"
+
 msgid "A neat knot!"
 msgstr "ปมสวย!"
 
@@ -1874,6 +1878,10 @@ msgstr "%d"
 msgid "Drenched in Perfume Hotel"
 msgstr "โรงแรมเดรนช์อินเพอร์ฟูม"
 
+#. data/styles.json: driftwood.name (a look sold at a style shop)
+msgid "Driftwood"
+msgstr "ไม้ลอยน้ำ"
+
 #. data/roundies.json: cocona_shell.about
 msgid "Drinks in the cities come in these; when you're done, you let it float away downstream."
 msgstr "เครื่องดื่มในเมืองใส่มาในนี้ ดื่มเสร็จก็ปล่อยให้ลอยไปตามน้ำ"
@@ -3166,6 +3174,9 @@ msgstr "ลงสวิง!"
 msgid "In town"
 msgstr "ในเมือง"
 
+msgid "In use"
+msgstr "กำลังใช้"
+
 msgid "In!"
 msgstr "เข้า!"
 
@@ -3945,6 +3956,9 @@ msgstr "ไม่’เคย’เห็น’"
 msgid "New bounties every day, and every embassy posts its own."
 msgstr "ค่าหัวใหม่ทุกวัน และแต่ละสถานทูตมีของตัวเอง"
 
+msgid "New looks, paid in balls. They don't take up backpack space, and you can switch back any time."
+msgstr "หน้าตาใหม่ จ่ายด้วยลูกบอล ไม่กินที่ในเป้ และเปลี่ยนกลับได้ทุกเมื่อ"
+
 #. data/inns.json: names.Ganyrami.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "New Name Inn"
 msgstr "โรงเตี๊ยมนิวเนม"
@@ -4113,6 +4127,9 @@ msgstr "ไม่ใช่ปลา"
 
 msgid "Not caught yet."
 msgstr "ยังจับไม่ได้"
+
+msgid "Not enough balls."
+msgstr "ลูกบอลไม่พอ"
 
 msgid "Not enough money for it yet"
 msgstr "เงินยังไม่พอ"
@@ -4570,6 +4587,10 @@ msgstr "การต่อสู้ชั่วคราวของปลาใ
 msgid "Plain"
 msgstr "ไม่มีสี"
 
+#. data/styles.json: driftwood.about (a look sold at a style shop)
+msgid "Planks from the shore, nails and all."
+msgstr "แผ่นไม้จากชายหาด ตะปูยังอยู่ครบ"
+
 msgid "Play"
 msgstr "เล่น"
 
@@ -4691,6 +4712,10 @@ msgstr "ฝน"
 #. data/gear.json: camp_oiled_tent.about
 msgid "Rain runs right off it. Sinoi wakes up dry and rested."
 msgstr "ฝนไหลผ่านไปเลย ซีนอยตื่นมาตัวแห้งและสดชื่น"
+
+#. data/styles.json: sea_glass.about (a look sold at a style shop)
+msgid "Raised blue keys, like glass worn smooth by the sea."
+msgstr "ปุ่มสีฟ้านูน เหมือนแก้วที่ทะเลขัดจนเรียบ"
 
 #. data/junk.json: junk_rakuja_gel.name (junk or treasure from the World Lore)
 #. data/crafting.json: rakuja_gel.name (a recipe: something Sinoi makes out of junk)
@@ -4891,6 +4916,10 @@ msgstr "คันเบ็ด"
 
 msgid "Room"
 msgstr "ที่"
+
+#. data/styles.json: rope.name (a look sold at a style shop)
+msgid "Rope & brass"
+msgstr "เชือกกับทองเหลือง"
 
 msgid "Rough"
 msgstr "นอนกลางแจ้ง"
@@ -5232,6 +5261,10 @@ msgstr "*ขีดๆ เขียนๆ*"
 #. data/road_events.json: sea_fog.title (an event on the road; kid friendly, plain words)
 msgid "Sea fog"
 msgstr "หมอกทะเล"
+
+#. data/styles.json: sea_glass.name (a look sold at a style shop)
+msgid "Sea glass"
+msgstr "แก้วทะเล"
 
 #. data/achievements.json: sea_legs.name
 msgid "Sea Legs"
@@ -5984,6 +6017,12 @@ msgstr "แท็บ %d"
 msgid "Tackle"
 msgstr "เหยื่อและตะขอ"
 
+msgid "Tailor"
+msgstr "ช่างตัดเสื้อ"
+
+msgid "Tailor shop"
+msgstr "ร้านช่างตัดเสื้อ"
+
 #. data/fish.json: tainhamu.name
 msgid "Tainhamu"
 msgstr "ไทนยามู"
@@ -6249,6 +6288,9 @@ msgstr "เรือรวมของอาณาจักร: ค่าโด�
 
 msgid "The kingdom's Shared Wagon: the plain fare, and he sleeps where it stops."
 msgstr "เกวียนรวมของอาณาจักร: ค่าโดยสารปกติ และนอนที่ที่มันจอด"
+
+msgid "The kingdom's tailors dress up the game: new looks bought with balls, for the buttons and the mini-games. They don't take up backpack space, and you can switch back any time. Each kingdom sells its own."
+msgstr "ช่างตัดเสื้อของอาณาจักรแต่งตัวให้เกม หน้าตาใหม่ซื้อด้วยลูกบอล สำหรับปุ่มและมินิเกม ไม่กินที่ในเป้ และเปลี่ยนกลับได้ทุกเมื่อ แต่ละอาณาจักรขายแบบของตัวเอง"
 
 msgid "The last pearl is paid. His badge is clear and the embassies serve him again, but Forway won't lend to him again."
 msgstr "จ่ายเพิร์ลสุดท้ายแล้ว ตราของเขาสะอาด และสถานทูตกลับมาให้บริการเขา แต่ฟอร์เวย์จะไม่ให้เขากู้อีก"
@@ -6752,6 +6794,9 @@ msgstr "ปลดล็อก %s"
 
 msgid "Up through the ice!"
 msgstr "ขึ้นทะลุน้ำแข็ง!"
+
+msgid "Use"
+msgstr "ใช้"
 
 msgid "Used by himself"
 msgstr "เขาใช้เอง"

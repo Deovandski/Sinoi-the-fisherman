@@ -256,6 +256,10 @@ msgid_plural "A nari gel that gives Sinoi someone else's face for %d nights: the
 msgstr[0] "Ein Nari Gel, das Sinoi für %d Nacht ein fremdes Gesicht gibt: Die verspäteten Tage zählen nicht weiter. Jedes Gel macht die Haie wütender, und wenn die Gefahr hoch ist, finden sie ihn trotzdem."
 msgstr[1] "Ein Nari Gel, das Sinoi für %d Nächte ein fremdes Gesicht gibt: Die verspäteten Tage zählen nicht weiter. Jedes Gel macht die Haie wütender, und wenn die Gefahr hoch ist, finden sie ihn trotzdem."
 
+#. data/styles.json: rope.about (a look sold at a style shop)
+msgid "A navy panel in a rope frame, with brass knots on the corners."
+msgstr "Eine marineblaue Platte in einem Seilrahmen, mit Messingknoten an den Ecken."
+
 msgid "A neat knot!"
 msgstr "Ein sauberer Knoten!"
 
@@ -1906,6 +1910,10 @@ msgstr "%d."
 msgid "Drenched in Perfume Hotel"
 msgstr "Drenched in Perfume Hotel"
 
+#. data/styles.json: driftwood.name (a look sold at a style shop)
+msgid "Driftwood"
+msgstr "Treibholz"
+
 #. data/roundies.json: cocona_shell.about
 msgid "Drinks in the cities come in these; when you're done, you let it float away downstream."
 msgstr "In den Städten gibt es Getränke darin; wenn du fertig bist, lässt du sie flussabwärts treiben."
@@ -3207,6 +3215,9 @@ msgstr "Im Netz!"
 msgid "In town"
 msgstr "In der Stadt"
 
+msgid "In use"
+msgstr "In Gebrauch"
+
 msgid "In!"
 msgstr "Drin!"
 
@@ -3989,6 +4000,9 @@ msgstr "Nie’geseh’n’den’"
 msgid "New bounties every day, and every embassy posts its own."
 msgstr "Jeden Tag neue Kopfgelder, und jede Botschaft hat ihre eigenen."
 
+msgid "New looks, paid in balls. They don't take up backpack space, and you can switch back any time."
+msgstr "Neue Looks, bezahlt mit Bällen. Sie brauchen keinen Platz im Rucksack, und du kannst jederzeit zurückwechseln."
+
 #. data/inns.json: names.Ganyrami.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "New Name Inn"
 msgstr "New Name Inn"
@@ -4157,6 +4171,9 @@ msgstr "Kein Fisch"
 
 msgid "Not caught yet."
 msgstr "Noch nicht gefangen."
+
+msgid "Not enough balls."
+msgstr "Nicht genug Bälle."
 
 msgid "Not enough money for it yet"
 msgstr "Noch nicht genug Geld dafür"
@@ -4617,6 +4634,10 @@ msgstr "Vorläufiger Kampf für den Kanonfisch. Jag seiner Spur nach, halt seine
 msgid "Plain"
 msgstr "Schlicht"
 
+#. data/styles.json: driftwood.about (a look sold at a style shop)
+msgid "Planks from the shore, nails and all."
+msgstr "Planken vom Strand, samt Nägeln."
+
 msgid "Play"
 msgstr "Spielen"
 
@@ -4738,6 +4759,10 @@ msgstr "Regen"
 #. data/gear.json: camp_oiled_tent.about
 msgid "Rain runs right off it. Sinoi wakes up dry and rested."
 msgstr "Regen perlt einfach ab. Sinoi wacht trocken und ausgeruht auf."
+
+#. data/styles.json: sea_glass.about (a look sold at a style shop)
+msgid "Raised blue keys, like glass worn smooth by the sea."
+msgstr "Erhabene blaue Tasten, wie vom Meer glatt geschliffenes Glas."
 
 #. data/junk.json: junk_rakuja_gel.name (junk or treasure from the World Lore)
 #. data/crafting.json: rakuja_gel.name (a recipe: something Sinoi makes out of junk)
@@ -4938,6 +4963,10 @@ msgstr "Ruten"
 
 msgid "Room"
 msgstr "Platz"
+
+#. data/styles.json: rope.name (a look sold at a style shop)
+msgid "Rope & brass"
+msgstr "Seil & Messing"
 
 msgid "Rough"
 msgstr "Draußen"
@@ -5279,6 +5308,10 @@ msgstr "*kritzel kritzel*"
 #. data/road_events.json: sea_fog.title (an event on the road; kid friendly, plain words)
 msgid "Sea fog"
 msgstr "Seenebel"
+
+#. data/styles.json: sea_glass.name (a look sold at a style shop)
+msgid "Sea glass"
+msgstr "Meerglas"
 
 #. data/achievements.json: sea_legs.name
 msgid "Sea Legs"
@@ -6037,6 +6070,12 @@ msgstr "Tab %d"
 msgid "Tackle"
 msgstr "Zubehör"
 
+msgid "Tailor"
+msgstr "Schneider"
+
+msgid "Tailor shop"
+msgstr "Schneiderei"
+
 #. data/fish.json: tainhamu.name
 msgid "Tainhamu"
 msgstr "Tainhamu"
@@ -6302,6 +6341,9 @@ msgstr "Das Sammelboot des Königreichs: der normale Fahrpreis. Auf See gibt es 
 
 msgid "The kingdom's Shared Wagon: the plain fare, and he sleeps where it stops."
 msgstr "Der Sammelwagen des Königreichs: der normale Fahrpreis, und er schläft, wo der Wagen hält."
+
+msgid "The kingdom's tailors dress up the game: new looks bought with balls, for the buttons and the mini-games. They don't take up backpack space, and you can switch back any time. Each kingdom sells its own."
+msgstr "Die Schneider des Königreichs kleiden das Spiel ein: neue Looks, bezahlt mit Bällen, für die Knöpfe und die Minispiele. Sie brauchen keinen Platz im Rucksack, und du kannst jederzeit zurückwechseln. Jedes Königreich verkauft seine eigenen."
 
 msgid "The last pearl is paid. His badge is clear and the embassies serve him again, but Forway won't lend to him again."
 msgstr "Die letzte Pearl ist bezahlt. Seine Marke ist sauber, und die Botschaften bedienen ihn wieder, aber Forway leiht ihm nie wieder etwas."
@@ -6806,6 +6848,9 @@ msgstr "Freigeschaltet: %s"
 
 msgid "Up through the ice!"
 msgstr "Hoch durchs Eis!"
+
+msgid "Use"
+msgstr "Nutzen"
 
 msgid "Used by himself"
 msgstr "Benutzt er von selbst"

@@ -260,6 +260,10 @@ msgstr[3] "هلام ناري يمنح سينوي وجه شخص آخر لمدة %
 msgstr[4] "هلام ناري يمنح سينوي وجه شخص آخر لمدة %d ليلة: تتوقف أيام التأخير عن العدّ. كل هلام يزيد غضب المرابين، وحين يكون الخطر عاليًا يجدونه على أي حال."
 msgstr[5] "هلام ناري يمنح سينوي وجه شخص آخر لمدة %d ليلة: تتوقف أيام التأخير عن العدّ. كل هلام يزيد غضب المرابين، وحين يكون الخطر عاليًا يجدونه على أي حال."
 
+#. data/styles.json: rope.about (a look sold at a style shop)
+msgid "A navy panel in a rope frame, with brass knots on the corners."
+msgstr "لوحٌ كحليّ في إطارٍ من الحبال، وعلى زواياه عُقَدٌ نحاسية."
+
 msgid "A neat knot!"
 msgstr "عقدة متقنة!"
 
@@ -2034,6 +2038,10 @@ msgstr "%d"
 msgid "Drenched in Perfume Hotel"
 msgstr "فندق درينشد إن بيرفيوم"
 
+#. data/styles.json: driftwood.name (a look sold at a style shop)
+msgid "Driftwood"
+msgstr "خشب الشاطئ"
+
 #. data/roundies.json: cocona_shell.about
 msgid "Drinks in the cities come in these; when you're done, you let it float away downstream."
 msgstr "المشروبات في المدن تأتي في هذه؛ وحين تنتهي، تتركها تطفو بعيدًا مع التيار."
@@ -3371,6 +3379,9 @@ msgstr "في الشبكة!"
 msgid "In town"
 msgstr "في المدينة"
 
+msgid "In use"
+msgstr "مُستخدَم"
+
 msgid "In!"
 msgstr "دخلت!"
 
@@ -4165,6 +4176,9 @@ msgstr "عُمري’ما’شُفتها’"
 msgid "New bounties every day, and every embassy posts its own."
 msgstr "مكافآت جديدة كل يوم، ولكل سفارة مكافآتها."
 
+msgid "New looks, paid in balls. They don't take up backpack space, and you can switch back any time."
+msgstr "مظاهر جديدة، تُدفع بالكرات. لا تشغل مكانًا في حقيبة الظهر، ويمكنك الرجوع إلى السابق متى شئت."
+
 #. data/inns.json: names.Ganyrami.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "New Name Inn"
 msgstr "نُزُل نيو نيم"
@@ -4333,6 +4347,9 @@ msgstr "ليست سمكة"
 
 msgid "Not caught yet."
 msgstr "لم تُصطد بعد."
+
+msgid "Not enough balls."
+msgstr "الكرات لا تكفي."
 
 msgid "Not enough money for it yet"
 msgstr "المال لا يكفي بعد"
@@ -4805,6 +4822,10 @@ msgstr "قتال مؤقت للسمكة الأصلية. طارد أثرها، و�
 msgid "Plain"
 msgstr "بلا لون"
 
+#. data/styles.json: driftwood.about (a look sold at a style shop)
+msgid "Planks from the shore, nails and all."
+msgstr "ألواحٌ من الشاطئ، بمساميرها."
+
 msgid "Play"
 msgstr "العب"
 
@@ -4926,6 +4947,10 @@ msgstr "مطر"
 #. data/gear.json: camp_oiled_tent.about
 msgid "Rain runs right off it. Sinoi wakes up dry and rested."
 msgstr "المطر ينساب عنها. يستيقظ سينوي جافًا ومرتاحًا."
+
+#. data/styles.json: sea_glass.about (a look sold at a style shop)
+msgid "Raised blue keys, like glass worn smooth by the sea."
+msgstr "أزرار زرقاء بارزة، كزجاجٍ صقله البحر."
 
 #. data/junk.json: junk_rakuja_gel.name (junk or treasure from the World Lore)
 #. data/crafting.json: rakuja_gel.name (a recipe: something Sinoi makes out of junk)
@@ -5126,6 +5151,10 @@ msgstr "الصنانير"
 
 msgid "Room"
 msgstr "المساحة"
+
+#. data/styles.json: rope.name (a look sold at a style shop)
+msgid "Rope & brass"
+msgstr "حبال ونحاس"
 
 msgid "Rough"
 msgstr "في العراء"
@@ -5467,6 +5496,10 @@ msgstr "*خربشة خربشة*"
 #. data/road_events.json: sea_fog.title (an event on the road; kid friendly, plain words)
 msgid "Sea fog"
 msgstr "ضباب البحر"
+
+#. data/styles.json: sea_glass.name (a look sold at a style shop)
+msgid "Sea glass"
+msgstr "زجاج البحر"
 
 #. data/achievements.json: sea_legs.name
 msgid "Sea Legs"
@@ -6249,6 +6282,12 @@ msgstr "التبويب %d"
 msgid "Tackle"
 msgstr "العُدّة"
 
+msgid "Tailor"
+msgstr "الخيّاط"
+
+msgid "Tailor shop"
+msgstr "دكان الخيّاط"
+
 #. data/fish.json: tainhamu.name
 msgid "Tainhamu"
 msgstr "تاينيامو"
@@ -6514,6 +6553,9 @@ msgstr "المركب المشترك للمملكة: الأجرة العادية.
 
 msgid "The kingdom's Shared Wagon: the plain fare, and he sleeps where it stops."
 msgstr "العربة المشتركة للمملكة: الأجرة العادية، وينام حيث تتوقف."
+
+msgid "The kingdom's tailors dress up the game: new looks bought with balls, for the buttons and the mini-games. They don't take up backpack space, and you can switch back any time. Each kingdom sells its own."
+msgstr "خيّاطو المملكة يُلبسون اللعبة: مظاهر جديدة تُشترى بالكرات، للأزرار والألعاب المصغّرة. لا تشغل مكانًا في حقيبة الظهر، ويمكنك الرجوع إلى السابق متى شئت. لكل مملكة ما تبيعه."
 
 msgid "The last pearl is paid. His badge is clear and the embassies serve him again, but Forway won't lend to him again."
 msgstr "سُدّد آخر بيرل. شارته نظيفة والسفارات تخدمه من جديد، لكن فورواي لن تقرضه مرة أخرى."
@@ -7022,6 +7064,9 @@ msgstr "تم فتح %s"
 
 msgid "Up through the ice!"
 msgstr "إلى الأعلى عبر الجليد!"
+
+msgid "Use"
+msgstr "استخدم"
 
 msgid "Used by himself"
 msgstr "يستعمله وحده"

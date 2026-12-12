@@ -256,6 +256,10 @@ msgid_plural "A nari gel that gives Sinoi someone else's face for %d nights: the
 msgstr[0] "Uma nari gel que dá a Sinoi o rosto de outra pessoa por %d noite: os dias de atraso param de contar. Cada gel deixa os agiotas mais bravos, e quando o perigo está alto eles o encontram mesmo assim."
 msgstr[1] "Uma nari gel que dá a Sinoi o rosto de outra pessoa por %d noites: os dias de atraso param de contar. Cada gel deixa os agiotas mais bravos, e quando o perigo está alto eles o encontram mesmo assim."
 
+#. data/styles.json: rope.about (a look sold at a style shop)
+msgid "A navy panel in a rope frame, with brass knots on the corners."
+msgstr "Um painel azul-marinho numa moldura de corda, com nós de latão nos cantos."
+
 msgid "A neat knot!"
 msgstr "Um nó caprichado!"
 
@@ -1906,6 +1910,10 @@ msgstr "%dº"
 msgid "Drenched in Perfume Hotel"
 msgstr "Drenched in Perfume Hotel"
 
+#. data/styles.json: driftwood.name (a look sold at a style shop)
+msgid "Driftwood"
+msgstr "Madeira flutuante"
+
 #. data/roundies.json: cocona_shell.about
 msgid "Drinks in the cities come in these; when you're done, you let it float away downstream."
 msgstr "Nas cidades, as bebidas vêm nisto; quando você termina, deixa boiar rio abaixo."
@@ -3207,6 +3215,9 @@ msgstr "Na rede!"
 msgid "In town"
 msgstr "Na cidade"
 
+msgid "In use"
+msgstr "Em uso"
+
 msgid "In!"
 msgstr "Dentro!"
 
@@ -3989,6 +4000,9 @@ msgstr "Nun’ca’vi’es’se’"
 msgid "New bounties every day, and every embassy posts its own."
 msgstr "Recompensas novas todo dia, e cada embaixada tem as suas."
 
+msgid "New looks, paid in balls. They don't take up backpack space, and you can switch back any time."
+msgstr "Visuais novos, pagos em bolas. Não ocupam espaço na mochila, e dá para voltar ao anterior quando quiser."
+
 #. data/inns.json: names.Ganyrami.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "New Name Inn"
 msgstr "New Name Inn"
@@ -4157,6 +4171,9 @@ msgstr "Não É um Peixe"
 
 msgid "Not caught yet."
 msgstr "Ainda não pescado."
+
+msgid "Not enough balls."
+msgstr "Bolas insuficientes."
 
 msgid "Not enough money for it yet"
 msgstr "Ainda falta dinheiro"
@@ -4617,6 +4634,10 @@ msgstr "Luta provisória para o peixe canônico. Persiga o rastro, siga o ritmo,
 msgid "Plain"
 msgstr "Sem cor"
 
+#. data/styles.json: driftwood.about (a look sold at a style shop)
+msgid "Planks from the shore, nails and all."
+msgstr "Tábuas da praia, com pregos e tudo."
+
 msgid "Play"
 msgstr "Jogar"
 
@@ -4738,6 +4759,10 @@ msgstr "Chuva"
 #. data/gear.json: camp_oiled_tent.about
 msgid "Rain runs right off it. Sinoi wakes up dry and rested."
 msgstr "A chuva escorre direto. Sinoi acorda seco e descansado."
+
+#. data/styles.json: sea_glass.about (a look sold at a style shop)
+msgid "Raised blue keys, like glass worn smooth by the sea."
+msgstr "Teclas azuis em relevo, como vidro gasto pelo mar."
 
 #. data/junk.json: junk_rakuja_gel.name (junk or treasure from the World Lore)
 #. data/crafting.json: rakuja_gel.name (a recipe: something Sinoi makes out of junk)
@@ -4938,6 +4963,10 @@ msgstr "Varas"
 
 msgid "Room"
 msgstr "Espaço"
+
+#. data/styles.json: rope.name (a look sold at a style shop)
+msgid "Rope & brass"
+msgstr "Corda e latão"
 
 msgid "Rough"
 msgstr "Ao relento"
@@ -5279,6 +5308,10 @@ msgstr "*rabisco rabisco*"
 #. data/road_events.json: sea_fog.title (an event on the road; kid friendly, plain words)
 msgid "Sea fog"
 msgstr "Neblina no mar"
+
+#. data/styles.json: sea_glass.name (a look sold at a style shop)
+msgid "Sea glass"
+msgstr "Vidro do mar"
 
 #. data/achievements.json: sea_legs.name
 msgid "Sea Legs"
@@ -6037,6 +6070,12 @@ msgstr "Aba %d"
 msgid "Tackle"
 msgstr "Apetrechos"
 
+msgid "Tailor"
+msgstr "Alfaiate"
+
+msgid "Tailor shop"
+msgstr "Alfaiataria"
+
 #. data/fish.json: tainhamu.name
 msgid "Tainhamu"
 msgstr "Tainhamu"
@@ -6302,6 +6341,9 @@ msgstr "O barco coletivo do reino: a passagem normal. Não há pousadas em alto-
 
 msgid "The kingdom's Shared Wagon: the plain fare, and he sleeps where it stops."
 msgstr "A carroça coletiva do reino: a passagem normal, e ele dorme onde ela para."
+
+msgid "The kingdom's tailors dress up the game: new looks bought with balls, for the buttons and the mini-games. They don't take up backpack space, and you can switch back any time. Each kingdom sells its own."
+msgstr "Os alfaiates do reino vestem o jogo: visuais novos pagos em bolas, para os botões e os minijogos. Não ocupam espaço na mochila, e dá para voltar ao anterior quando quiser. Cada reino vende os seus."
 
 msgid "The last pearl is paid. His badge is clear and the embassies serve him again, but Forway won't lend to him again."
 msgstr "A última Pearl está paga. O distintivo dele está limpo e as embaixadas voltam a atendê-lo, mas a Forway não vai mais lhe emprestar."
@@ -6806,6 +6848,9 @@ msgstr "Desbloqueada: %s"
 
 msgid "Up through the ice!"
 msgstr "Para cima, pelo gelo!"
+
+msgid "Use"
+msgstr "Usar"
 
 msgid "Used by himself"
 msgstr "Ele usa sozinho"

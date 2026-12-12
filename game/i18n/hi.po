@@ -256,6 +256,10 @@ msgid_plural "A nari gel that gives Sinoi someone else's face for %d nights: the
 msgstr[0] "एक नरी जेल जो सिनोई को %d रात के लिए किसी और का चेहरा देता है: देरी के दिन गिने जाने बंद हो जाते हैं। हर जेल सूदख़ोरों को और ग़ुस्सा दिलाता है, और जब ख़तरा ज़्यादा हो तो वे उसे फिर भी ढूँढ़ लेते हैं।"
 msgstr[1] "एक नरी जेल जो सिनोई को %d रातों के लिए किसी और का चेहरा देता है: देरी के दिन गिने जाने बंद हो जाते हैं। हर जेल सूदख़ोरों को और ग़ुस्सा दिलाता है, और जब ख़तरा ज़्यादा हो तो वे उसे फिर भी ढूँढ़ लेते हैं।"
 
+#. data/styles.json: rope.about (a look sold at a style shop)
+msgid "A navy panel in a rope frame, with brass knots on the corners."
+msgstr "रस्सी के फ़्रेम में गहरा नीला पैनल, कोनों पर पीतल की गाँठें।"
+
 msgid "A neat knot!"
 msgstr "बढ़िया गाँठ!"
 
@@ -1906,6 +1910,10 @@ msgstr "%d"
 msgid "Drenched in Perfume Hotel"
 msgstr "ड्रेंच्ड इन परफ़्यूम होटल"
 
+#. data/styles.json: driftwood.name (a look sold at a style shop)
+msgid "Driftwood"
+msgstr "बहती लकड़ी"
+
 #. data/roundies.json: cocona_shell.about
 msgid "Drinks in the cities come in these; when you're done, you let it float away downstream."
 msgstr "शहरों में पेय इन्हीं में आते हैं; पी लेने के बाद इसे धारा के साथ बह जाने देते हैं।"
@@ -3207,6 +3215,9 @@ msgstr "जाल में!"
 msgid "In town"
 msgstr "शहर में"
 
+msgid "In use"
+msgstr "इस्तेमाल में"
+
 msgid "In!"
 msgstr "अंदर!"
 
@@ -3989,6 +4000,9 @@ msgstr "कभी’न’हीं’दे’खी’"
 msgid "New bounties every day, and every embassy posts its own."
 msgstr "हर दिन नए इनाम, और हर दूतावास के अपने।"
 
+msgid "New looks, paid in balls. They don't take up backpack space, and you can switch back any time."
+msgstr "नए रूप, गेंदों से भुगतान। ये बस्ते में जगह नहीं लेते, और आप कभी भी वापस बदल सकते हैं।"
+
 #. data/inns.json: names.Ganyrami.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "New Name Inn"
 msgstr "न्यू नेम इन"
@@ -4157,6 +4171,9 @@ msgstr "मछली नहीं"
 
 msgid "Not caught yet."
 msgstr "अभी पकड़ी नहीं।"
+
+msgid "Not enough balls."
+msgstr "गेंदें काफ़ी नहीं हैं।"
 
 msgid "Not enough money for it yet"
 msgstr "अभी इसके लिए पैसे कम हैं"
@@ -4617,6 +4634,10 @@ msgstr "कहानी की मछली के लिए अस्थाय�
 msgid "Plain"
 msgstr "सादा"
 
+#. data/styles.json: driftwood.about (a look sold at a style shop)
+msgid "Planks from the shore, nails and all."
+msgstr "किनारे से लाए तख़्ते, कीलों समेत।"
+
 msgid "Play"
 msgstr "खेलें"
 
@@ -4738,6 +4759,10 @@ msgstr "बारिश"
 #. data/gear.json: camp_oiled_tent.about
 msgid "Rain runs right off it. Sinoi wakes up dry and rested."
 msgstr "बारिश सीधे फिसल जाती है। सिनोई सूखा और तरोताज़ा जागता है।"
+
+#. data/styles.json: sea_glass.about (a look sold at a style shop)
+msgid "Raised blue keys, like glass worn smooth by the sea."
+msgstr "उभरी हुई नीली कुंजियाँ, जैसे समुद्र से घिसकर चिकना हुआ काँच।"
 
 #. data/junk.json: junk_rakuja_gel.name (junk or treasure from the World Lore)
 #. data/crafting.json: rakuja_gel.name (a recipe: something Sinoi makes out of junk)
@@ -4938,6 +4963,10 @@ msgstr "छड़ें"
 
 msgid "Room"
 msgstr "जगह"
+
+#. data/styles.json: rope.name (a look sold at a style shop)
+msgid "Rope & brass"
+msgstr "रस्सी और पीतल"
 
 msgid "Rough"
 msgstr "खुले में"
@@ -5279,6 +5308,10 @@ msgstr "*घसीट घसीट*"
 #. data/road_events.json: sea_fog.title (an event on the road; kid friendly, plain words)
 msgid "Sea fog"
 msgstr "समुद्री धुंध"
+
+#. data/styles.json: sea_glass.name (a look sold at a style shop)
+msgid "Sea glass"
+msgstr "समुद्री काँच"
 
 #. data/achievements.json: sea_legs.name
 msgid "Sea Legs"
@@ -6037,6 +6070,12 @@ msgstr "टैब %d"
 msgid "Tackle"
 msgstr "काँटा-डोरी"
 
+msgid "Tailor"
+msgstr "दर्ज़ी"
+
+msgid "Tailor shop"
+msgstr "दर्ज़ी की दुकान"
+
 #. data/fish.json: tainhamu.name
 msgid "Tainhamu"
 msgstr "ताइन्यामू"
@@ -6302,6 +6341,9 @@ msgstr "राज्य की साझा नाव: सामान्य क
 
 msgid "The kingdom's Shared Wagon: the plain fare, and he sleeps where it stops."
 msgstr "राज्य की साझा गाड़ी: सामान्य किराया, और वह वहीं सोता है जहाँ गाड़ी रुकती है।"
+
+msgid "The kingdom's tailors dress up the game: new looks bought with balls, for the buttons and the mini-games. They don't take up backpack space, and you can switch back any time. Each kingdom sells its own."
+msgstr "राज्य के दर्ज़ी खेल को सजाते हैं: गेंदों से ख़रीदे नए रूप, बटनों और छोटे खेलों के लिए। ये बस्ते में जगह नहीं लेते, और आप कभी भी वापस बदल सकते हैं। हर राज्य अपने रूप बेचता है।"
 
 msgid "The last pearl is paid. His badge is clear and the embassies serve him again, but Forway won't lend to him again."
 msgstr "आख़िरी पर्ल चुका दिया गया। उसका बैज साफ़ है और दूतावास फिर उसकी सेवा करते हैं, पर फ़ॉरवे उसे फिर कभी उधार नहीं देगा।"
@@ -6806,6 +6848,9 @@ msgstr "खुली: %s"
 
 msgid "Up through the ice!"
 msgstr "बर्फ़ के पार ऊपर!"
+
+msgid "Use"
+msgstr "इस्तेमाल करें"
 
 msgid "Used by himself"
 msgstr "वह अपने आप इस्तेमाल करता है"
