@@ -1,7 +1,7 @@
 {
  "frames": [
   {
-   "filename": "bobber_duck 0.aseprite",
+   "filename": "bobber_soreno 0.aseprite",
    "frame": {
     "x": 0,
     "y": 0,
@@ -23,7 +23,7 @@
    "duration": 166
   },
   {
-   "filename": "bobber_duck 1.aseprite",
+   "filename": "bobber_soreno 1.aseprite",
    "frame": {
     "x": 8,
     "y": 0,
@@ -45,7 +45,7 @@
    "duration": 166
   },
   {
-   "filename": "bobber_duck 2.aseprite",
+   "filename": "bobber_soreno 2.aseprite",
    "frame": {
     "x": 16,
     "y": 0,
@@ -67,7 +67,7 @@
    "duration": 166
   },
   {
-   "filename": "bobber_duck 3.aseprite",
+   "filename": "bobber_soreno 3.aseprite",
    "frame": {
     "x": 24,
     "y": 0,
@@ -89,7 +89,7 @@
    "duration": 166
   },
   {
-   "filename": "bobber_duck 4.aseprite",
+   "filename": "bobber_soreno 4.aseprite",
    "frame": {
     "x": 0,
     "y": 8,
@@ -111,7 +111,7 @@
    "duration": 83
   },
   {
-   "filename": "bobber_duck 5.aseprite",
+   "filename": "bobber_soreno 5.aseprite",
    "frame": {
     "x": 8,
     "y": 8,
@@ -133,7 +133,7 @@
    "duration": 83
   },
   {
-   "filename": "bobber_duck 6.aseprite",
+   "filename": "bobber_soreno 6.aseprite",
    "frame": {
     "x": 16,
     "y": 8,
@@ -158,7 +158,7 @@
  "meta": {
   "app": "tools/mock_art.py (placeholder; replace with the Aseprite export)",
   "version": "1",
-  "image": "bobber_duck.png",
+  "image": "bobber_soreno.png",
   "format": "RGBA8888",
   "size": {
    "w": 32,
@@ -181,7 +181,7 @@
   ],
   "layers": [
    {
-    "name": "bobber_duck",
+    "name": "bobber_soreno",
     "opacity": 255,
     "blendMode": "normal"
    }
