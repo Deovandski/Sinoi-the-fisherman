@@ -35,7 +35,7 @@ To keep plain Chrome too, add Chrome again as another non-Steam game (step 3 of 
 - **Touch the screen** to play, the same as on a phone. The fight box takes two fingers when a fish asks for it.
 - The **trackpads and sticks** work as a mouse in Chrome for now, which plays as one finger. Once #520 lands, a mouse player gets the CPU playing the second finger. Then, in the shortcut's **Controller Settings**, pick the **Gamepad** layout so the game sees the Deck as a controller.
 - The game is laid out for a phone, so some screens look wide and empty until the landscape layout (#518).
-- Saves are kept by Chrome, separate from your phone's. Move one with Home › Debug › **Export save** and **Import save**.
+- Saves are kept by Chrome, separate from your phone's. Move one with Settings › Save › **Export save** and **Import save**.
 
 ## 2. The debug build (the game itself)
 

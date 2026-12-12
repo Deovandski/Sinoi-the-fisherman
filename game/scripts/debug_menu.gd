@@ -1,7 +1,9 @@
 extends Control
-## Debug screen (Home › Debug): the test screens and the save tools, kept
+## Debug screen (Home › Debug): the test screens and the ready-made saves, kept
 ## away from Play (Deovandski, 2026-12-02, issue #54). Every test screen's
 ## Back button returns here.
+##
+## The save tools (Export, Import, Paste, Reset) moved to Settings › Save in #648.
 ##
 ## Dev Mode (#620): opened from Settings' top right on the home screen (the
 ## home screen's Debug button went). Its list page opens with DevModeHeader
@@ -18,7 +20,7 @@ var _restore: Button
 ## Debug's groups (issue #564; Deovandski: "just the group buttons like Games,
 ## World, Story, and then inside of those the respective options would live
 ## inside"), in order. Their titles: title().
-const GROUPS := ["performance", "games", "world", "art", "story", "ready", "save", "crash"]
+const GROUPS := ["performance", "games", "world", "art", "story", "ready", "crash"]
 ## The group that was open: back from a test screen lands in it again.
 static var open_group := ""
 
@@ -96,7 +98,6 @@ func show_group(id: String) -> void:
 		"art": _art()
 		"story": _story_group()
 		"ready": _ready_made()
-		"save": _save()
 		"crash": _crash()
 		_:
 			open_group = ""
@@ -131,7 +132,6 @@ func title_of(id: String) -> String:
 		"art": return tr("Art and sound")
 		"story": return tr("Story")
 		"ready": return tr("Ready-made saves")
-		"save": return tr("Save")
 		"crash": return tr("Crash test")
 	return ""
 
@@ -210,18 +210,6 @@ func _ready_made() -> void:
 	_restore = _button(tr("Restore my save"), _on_restore)
 	_restore.disabled = not DebugSaves.has_backup()
 	_column.add_child(_restore)
-	_column.add_child(_status)
-
-
-func _save() -> void:
-	_column.add_child(_row([
-		_button(tr("Export save"), SaveManager.export_save),
-		_button(tr("Import save"), SaveManager.import_save),
-	]))
-	var tools: Array[Control] = [_button(tr("Reset save"), _on_reset)]
-	if not OS.has_feature("web"):
-		tools.push_front(_button(tr("Paste save"), SaveManager.import_from_clipboard))
-	_column.add_child(_row(tools))
 	_column.add_child(_status)
 
 
@@ -327,7 +315,3 @@ func _exit_tree() -> void:
 func _show_status(text: String) -> void:
 	_status.text = text
 
-
-func _on_reset() -> void:
-	SaveManager.reset()
-	_status.text = tr("Save reset.")

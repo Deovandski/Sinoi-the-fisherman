@@ -591,6 +591,19 @@ const PLACES := {
 		"..WW...WW..",
 		"...........",
 	],
+	# Settings › Save (issue #648): a saved page, folded at its corner, with a
+	# down arrow into it.
+	"save": [
+		"..SSSSSS...",
+		"..SWWWWSS..",
+		"..SWWNWWSS.",
+		"..SWWNWWWS.",
+		"..SWNNNWWS.",
+		"..SWWNWWWS.",
+		"..SWWWWWWS.",
+		"..SSSSSSSS.",
+		"...........",
+	],
 	"power": [
 		".....W.....",
 		"..W..W..W..",
