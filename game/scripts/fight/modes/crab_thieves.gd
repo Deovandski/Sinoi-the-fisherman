@@ -4,8 +4,16 @@ extends FightMode
 ## bite of it. A crab tapped fills the meter; one that gets a bite drains
 ## it, and so does tapping an empty hole. Up to two fingers, touched right
 ## under the finger.
+##
+## On a controller each hole has a button, placed as the holes are round the
+## fish (#600; Deovandski: "On controller, map a hole to a button"): Y the top,
+## R1 upper right, B lower right, A the bottom, X lower left, L1 upper left;
+## the glyphs sit by the holes. A mouse plays alone: no CPU on a second
+## finger ("we don't need two inputs or the CPU assistance on mouse").
 
 const HOLES := 6
+## A controller's button for each hole, clockwise from the top (#600).
+const HOLE_BUTTONS := [JOY_BUTTON_Y, JOY_BUTTON_RIGHT_SHOULDER, JOY_BUTTON_B, JOY_BUTTON_A, JOY_BUTTON_X, JOY_BUTTON_LEFT_SHOULDER]
 
 var crabs: Array = []   # {hole, up (seconds left), done}
 var _next := 0.5
@@ -28,7 +36,8 @@ func _busy(i: int) -> bool:
 
 
 func _step(delta: float, _fingers: Dictionary) -> float:
-	var out := 0.0
+	var out := _pad_meter
+	_pad_meter = 0.0
 	_next -= delta
 	if _next <= 0.0:
 		_next = num("spacing", 0.9) * rng.randf_range(0.7, 1.3)
@@ -66,6 +75,20 @@ func touch(_index: int, at: Vector2, pressed: bool) -> float:
 	return -num("drain", 0.08) * 0.4
 
 
+## A controller (#600): a button per hole taps that hole.
+func pad_buttons() -> Array:
+	return HOLE_BUTTONS
+
+
+func pad_button(button: int, pressed: bool) -> void:
+	var i := HOLE_BUTTONS.find(button)
+	if pressed and i >= 0:
+		_pad_meter += touch(0, hole(i), true)
+
+
+var _pad_meter := 0.0   # what a controller's presses did since the last step
+
+
 func has_autoplay() -> bool:
 	return true
 
@@ -97,6 +120,12 @@ func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
 	for i in HOLES:
 		var h := hole(i)
 		canvas.draw_circle(h, 7.0, Color(0, 0, 0, 0.4))
+	if on_buttons:
+		# Each hole's button, just outside it (#600).
+		for i in HOLES:
+			var g := button_glyph(HOLE_BUTTONS[i])
+			var out_dir := (hole(i) - center()).normalized()
+			canvas.draw_texture(g, (hole(i) + out_dir * 13.0 - g.get_size() / 2.0).round(), Color(1, 1, 1, 0.8))
 	for crab in crabs:
 		if crab.done:
 			continue

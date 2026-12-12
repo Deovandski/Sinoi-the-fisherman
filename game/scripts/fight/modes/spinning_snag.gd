@@ -119,6 +119,12 @@ func autoplay(delta: float) -> Dictionary:
 	return {"touches": [[0, center(), true], [0, center(), false]]}
 
 
+## A controller's A and a mouse's click throw from the hook waiting at the
+## bottom (#600).
+func fixed_spot() -> Vector2:
+	return Vector2(knot().x, side - 8.0)
+
+
 func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
 	var c := knot()
 	var r := radius()

@@ -3105,9 +3105,16 @@ msgstr "アメジスト1つ分を持つ：50 パール。"
 msgid "Hold an aquamarine's worth: 500 pearls."
 msgstr "アクアマリン1つ分を持つ：500 パール。"
 
+msgid "Hold on the lane"
+msgstr "レーンの上で押さえて"
+
 #. data/road_events.json: ptaina: a choice (a button)
 msgid "Hold on tight"
 msgstr "しっかりつかまる"
+
+#. data/fight_modes.json: depth_lane.hint
+msgid "Hold the strip on the left and slide up and down to keep the lure inside the fish's depth lane. Where the lane breaks, let go; when it comes back, find it and hold again."
+msgstr "左のストリップを押さえて上下にスライドし、ルアーを魚の深さのレーンの中に保とう。レーンが途切れたら離し、戻ってきたら見つけてまた押さえよう。"
 
 #. data/fight_modes.json: cast_length.hint
 msgid "Hold to pay out line, let go to cast. Land the lure inside the ripple: the middle is best."
@@ -3538,6 +3545,12 @@ msgstr "見知らぬ男に%sを貸した。返済日：%s。"
 
 msgid "Less trouble. An escort."
 msgstr "トラブルが少ない。護衛つき。"
+
+msgid "Let go and press again"
+msgstr "離してもう一度押して"
+
+msgid "Let go: no lane"
+msgstr "離して：レーンがない"
 
 msgid "Let it run..."
 msgstr "走らせておけ…"
@@ -5663,10 +5676,6 @@ msgstr "スライドガイド"
 msgid "Slide your finger around the disc the way the arrows go to reel. When the fish runs, the rim turns red: ease off or the line snaps. When it swims at you, crank fast!"
 msgstr "矢印の向きに円盤の上で指をすべらせて巻く。魚が走ると縁が赤くなる：ゆるめないと糸が切れる。こっちへ泳いできたら、高速で巻け！"
 
-#. data/fight_modes.json: depth_lane.hint
-msgid "Slide your finger up and down the strip on the left to keep the lure inside the fish's depth lane as it scrolls in."
-msgstr "左のスライダーで指を上下にすべらせて、流れてくる魚の深さのレーンにルアーを保とう。"
-
 #. data/fight_modes.json: slingshot_cast.name
 msgid "Slingshot Cast"
 msgstr "スリングショット"
@@ -6139,8 +6148,8 @@ msgid "Tap the crabs as they pop out of their holes, before they take a bite of 
 msgstr "カニが穴から顔を出したらタップしよう。魚をかじられる前に。"
 
 #. data/fight_modes.json: shadow_taps.hint
-msgid "Tap the fish shadows as they scroll down, whatever their colour. Never the ripples, and don't let a shadow slip past."
-msgstr "流れてくる魚の影をタップ。色はなんでもいい。波紋はタップしないで、影を逃さないように。"
+msgid "Tap the fish shadows as they scroll down, whatever their colour. Never the ripples or the trash, and don't let a shadow slip past."
+msgstr "流れてくる魚の影をタップしよう、どんな色でも。波紋やゴミはタップしないで、影を逃さないこと。"
 
 msgid "Tap to close"
 msgstr "タップで閉じる"
@@ -6685,9 +6694,6 @@ msgstr "長すぎ"
 msgid "Too short"
 msgstr "短すぎ"
 
-msgid "Too slow"
-msgstr "遅すぎ"
-
 msgid "Too slow! Hold the top box to speed up."
 msgstr "遅すぎ！上の箱を押さえて加速。"
 
@@ -6744,6 +6750,9 @@ msgstr "交換成立。%s はバックパックの手元にある：地図で詰
 
 msgid "Trader"
 msgstr "交易人"
+
+msgid "Trash!"
+msgstr "ゴミ！"
 
 msgid "Travel"
 msgstr "旅に出る"
@@ -6897,6 +6906,9 @@ msgstr "旅人のリュック"
 #. data/road_events.json: sea_fog: a choice (a button)
 msgid "Wait for it to clear"
 msgstr "晴れるのを待つ"
+
+msgid "Wait for the lane"
+msgstr "レーンを待って"
 
 #. data/road_events.json: forway_patrol: a choice (a button)
 msgid "Wait for them"

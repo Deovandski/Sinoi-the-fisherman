@@ -3146,9 +3146,16 @@ msgstr "Possède la valeur d'un Amethyst : 50 Pearls."
 msgid "Hold an aquamarine's worth: 500 pearls."
 msgstr "Possède la valeur d'un Aquamarine : 500 Pearls."
 
+msgid "Hold on the lane"
+msgstr "Maintiens sur le couloir"
+
 #. data/road_events.json: ptaina: a choice (a button)
 msgid "Hold on tight"
 msgstr "Bien s'accrocher"
+
+#. data/fight_modes.json: depth_lane.hint
+msgid "Hold the strip on the left and slide up and down to keep the lure inside the fish's depth lane. Where the lane breaks, let go; when it comes back, find it and hold again."
+msgstr "Maintiens la bande à gauche et glisse vers le haut et le bas pour garder le leurre dans le couloir de profondeur du poisson. Là où le couloir s’interrompt, lâche ; quand il revient, retrouve-le et maintiens à nouveau."
 
 #. data/fight_modes.json: cast_length.hint
 msgid "Hold to pay out line, let go to cast. Land the lure inside the ripple: the middle is best."
@@ -3580,6 +3587,12 @@ msgstr "%s prêtés à un inconnu. À rendre le %s."
 
 msgid "Less trouble. An escort."
 msgstr "Moins d’ennuis. Une escorte."
+
+msgid "Let go and press again"
+msgstr "Lâche et appuie à nouveau"
+
+msgid "Let go: no lane"
+msgstr "Lâche : pas de couloir"
 
 msgid "Let it run..."
 msgstr "Laisse-le filer..."
@@ -5715,10 +5728,6 @@ msgstr "Guide glissé"
 msgid "Slide your finger around the disc the way the arrows go to reel. When the fish runs, the rim turns red: ease off or the line snaps. When it swims at you, crank fast!"
 msgstr "Fais glisser ton doigt autour du disque dans le sens des flèches pour rembobiner. Quand le poisson file, le bord devient rouge : relâche ou la ligne casse. Quand il nage vers toi, mouline vite !"
 
-#. data/fight_modes.json: depth_lane.hint
-msgid "Slide your finger up and down the strip on the left to keep the lure inside the fish's depth lane as it scrolls in."
-msgstr "Fais glisser ton doigt de haut en bas sur la bande de gauche pour garder le leurre dans le couloir de profondeur du poisson qui arrive."
-
 #. data/fight_modes.json: slingshot_cast.name
 msgid "Slingshot Cast"
 msgstr "Lancer à la fronde"
@@ -6192,8 +6201,8 @@ msgid "Tap the crabs as they pop out of their holes, before they take a bite of 
 msgstr "Touche les crabes quand ils sortent de leurs trous, avant qu'ils ne croquent ton poisson."
 
 #. data/fight_modes.json: shadow_taps.hint
-msgid "Tap the fish shadows as they scroll down, whatever their colour. Never the ripples, and don't let a shadow slip past."
-msgstr "Touche les ombres des poissons qui descendent, quelle que soit leur couleur. Jamais les rides, et ne laisse filer aucune ombre."
+msgid "Tap the fish shadows as they scroll down, whatever their colour. Never the ripples or the trash, and don't let a shadow slip past."
+msgstr "Touche les ombres de poissons qui descendent, quelle que soit leur couleur. Jamais les rides ni les déchets, et ne laisse passer aucune ombre."
 
 msgid "Tap to close"
 msgstr "Touche pour fermer"
@@ -6739,9 +6748,6 @@ msgstr "Trop long"
 msgid "Too short"
 msgstr "Trop court"
 
-msgid "Too slow"
-msgstr "Trop lent"
-
 msgid "Too slow! Hold the top box to speed up."
 msgstr "Trop lent ! Maintiens la case du haut pour accélérer."
 
@@ -6798,6 +6804,9 @@ msgstr "Échangé. Le %s est dans la main du sac : range-le sur la carte."
 
 msgid "Trader"
 msgstr "Troqueur"
+
+msgid "Trash!"
+msgstr "Déchet !"
 
 msgid "Travel"
 msgstr "Voyager"
@@ -6951,6 +6960,9 @@ msgstr "Sac à dos du voyageur"
 #. data/road_events.json: sea_fog: a choice (a button)
 msgid "Wait for it to clear"
 msgstr "Attendre qu'il se lève"
+
+msgid "Wait for the lane"
+msgstr "Attends le couloir"
 
 #. data/road_events.json: forway_patrol: a choice (a button)
 msgid "Wait for them"

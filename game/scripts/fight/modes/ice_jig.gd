@@ -17,6 +17,12 @@ extends FightMode
 ## few strokes were (each about as long as the one before), from a quarter
 ## for a ragged jig to a little more than full for a steady one. The track
 ## says "Steady" when the rhythm wanders. The flick's window is 0.4 s longer.
+## 20% more forgiving since #600 (Deovandski: "let's be 20% more forgiving on
+## the rhytm check"): 'strict' 2.0, was 2.5.
+##
+## On a controller there's no button (#600; Deo: "No A button. the left
+## thumbstick up/down act as the input"): the stick's height is the finger's,
+## jig it up and down, flick it up hard on the flash, and hold it down to reel.
 
 enum Phase { JIG, FLASH, REEL }
 
@@ -46,7 +52,31 @@ func green() -> Vector2:
 	return Vector2(num("green_low", 0.35), num("green_high", 0.7))
 
 
+## A controller (#600): the stick alone.
+func pad_stick_only() -> bool:
+	return true
+
+
+var _stick := Vector2.ZERO
+
+
+func pad_axis(stick: Vector2) -> void:
+	_stick = stick
+
+
+## Where the stick puts the finger: its height around the lure's line.
+func stick_finger() -> Vector2:
+	return Vector2(side * 0.7, side * 0.6 + _stick.y * side * PAD_RANGE)
+
+
+const PAD_RANGE := 0.18
+
+
 func _step(delta: float, fingers: Dictionary) -> float:
+	if on_buttons:
+		# On a controller the stick is the finger: always there while jigging;
+		# reeling while it's held down.
+		fingers = {} if phase == Phase.REEL and _stick.y < 0.3 else {0: stick_finger()}
 	var out := 0.0
 	# Read the finger: speed, and turns (a jig is a turn back).
 	var jigged := 0.0
@@ -65,6 +95,10 @@ func _step(delta: float, fingers: Dictionary) -> float:
 		_last = Vector2.INF
 		_speed = 0.0
 	var flick := _speed < -num("flick", 320.0)
+	if on_buttons:
+		# A flick has to reach the top: a stick let go from down springs back
+		# to the middle just as fast, and that isn't a flick.
+		flick = flick and _stick.y < -0.7
 	advice = ""
 	match phase:
 		Phase.JIG:
@@ -168,7 +202,7 @@ func _stroke() -> void:
 	for l in _strokes:
 		spread += absf(l - mean)
 	spread /= _strokes.size()
-	rhythm = clampf(1.0 - 2.5 * spread / maxf(mean, 0.01), 0.0, 1.0)
+	rhythm = clampf(1.0 - num("strict", 2.0) * spread / maxf(mean, 0.01), 0.0, 1.0)
 
 
 func _spooked() -> float:

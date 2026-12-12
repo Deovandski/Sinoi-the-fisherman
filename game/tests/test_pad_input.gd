@@ -41,6 +41,7 @@ func _initialize() -> void:
 	_no_hold()
 	_easier()
 	_own_buttons()
+	_fixed_spot()
 	_pad.fake = {}
 	_pad.use("touch")
 	if _failures == 0:
@@ -290,6 +291,32 @@ func _own_buttons() -> void:
 	stage.free()
 
 
+## The fixed-spot games (#600): no cursor; A presses where the player is
+## fixed (Harpoon Swing: the moving aim), and a mouse click lands there too.
+func _fixed_spot() -> void:
+	_pad.use("pad")
+	var stage := _stage("harpoon_swing")
+	_pad.fake = {"stick1": Vector2(1, 0), "stick2": Vector2.ZERO, "down1": false, "down2": false}
+	_run(stage, 0.2)
+	_check(stage.cursors().is_empty(), "fixed spot: no cursor to move")
+	_pad.fake.down1 = true
+	_run(stage, 0.05)
+	var at: Vector2 = stage._touches.get(FightStage.PAD_FINGER, Vector2.INF)
+	_check(at.distance_to(stage.box_rect().position + stage.mode.aim) < 3.0, "fixed spot: A presses on Harpoon Swing's aim")
+	_pad.fake.down1 = false
+	_run(stage, 0.05)
+	stage.free()
+	_pad.use("mouse")
+	var cast := _stage("cast_length")
+	_run(cast, 0.05)
+	cast._press(0, cast.box_rect().position + Vector2(5, 5), true)
+	_check((cast._touches[0] as Vector2).distance_to(cast.fixed_spot()) < 0.5, "fixed spot: a mouse click lands on Cast Length's rod")
+	cast._press(0, cast.box_rect().position + Vector2(5, 5), false)
+	_pad.fake = {}
+	_pad.use("pad")
+	cast.free()
+
+
 func _two_fingers() -> void:
 	_pad.use("pad")
 	_pad.aim_assist = false   # the sticks alone here (aim assist is _aim_assist's)
@@ -329,6 +356,11 @@ func _mouse_helper() -> void:
 	one.free()
 	for id in TWO_FINGERS:
 		var stage := _stage(id)
+		if PadPlay.no_helper(id):
+			# #600: Crab Thieves, Net Sweep and Shadow Taps play alone.
+			_check(not stage.helper_on(), "%s: no helper (the mouse plays alone)" % id)
+			stage.free()
+			continue
 		_check(stage.helper_on(), "%s: the mouse gets a helper" % id)
 		stage._mouse_at = Vector2(5.0, 60.0)
 		var seen := 0

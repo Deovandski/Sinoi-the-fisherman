@@ -3105,9 +3105,16 @@ msgstr "Simpan senilai satu Amethyst: 50 Pearl."
 msgid "Hold an aquamarine's worth: 500 pearls."
 msgstr "Simpan senilai satu Aquamarine: 500 Pearl."
 
+msgid "Hold on the lane"
+msgstr "Tahan di jalur"
+
 #. data/road_events.json: ptaina: a choice (a button)
 msgid "Hold on tight"
 msgstr "Pegangan yang erat"
+
+#. data/fight_modes.json: depth_lane.hint
+msgid "Hold the strip on the left and slide up and down to keep the lure inside the fish's depth lane. Where the lane breaks, let go; when it comes back, find it and hold again."
+msgstr "Tahan strip di kiri dan geser naik turun agar umpan tetap di jalur kedalaman ikan. Saat jalurnya putus, lepaskan; saat kembali, temukan dan tahan lagi."
 
 #. data/fight_modes.json: cast_length.hint
 msgid "Hold to pay out line, let go to cast. Land the lure inside the ripple: the middle is best."
@@ -3538,6 +3545,12 @@ msgstr "Meminjamkan %s kepada orang asing. Kembali pada %s."
 
 msgid "Less trouble. An escort."
 msgstr "Lebih sedikit masalah. Ada pengawal."
+
+msgid "Let go and press again"
+msgstr "Lepas lalu tekan lagi"
+
+msgid "Let go: no lane"
+msgstr "Lepas: tak ada jalur"
 
 msgid "Let it run..."
 msgstr "Biarkan dia lari..."
@@ -5663,10 +5676,6 @@ msgstr "Panduan Geser"
 msgid "Slide your finger around the disc the way the arrows go to reel. When the fish runs, the rim turns red: ease off or the line snaps. When it swims at you, crank fast!"
 msgstr "Geser jarimu mengitari piringan searah panah untuk menggulung. Saat ikan kabur, tepinya memerah: kendurkan atau senarnya putus. Saat ia berenang ke arahmu, putar cepat!"
 
-#. data/fight_modes.json: depth_lane.hint
-msgid "Slide your finger up and down the strip on the left to keep the lure inside the fish's depth lane as it scrolls in."
-msgstr "Geser jarimu naik turun di jalur kiri untuk menjaga umpan tetap di jalur kedalaman ikan saat ia datang."
-
 #. data/fight_modes.json: slingshot_cast.name
 msgid "Slingshot Cast"
 msgstr "Lempar Ketapel"
@@ -6139,8 +6148,8 @@ msgid "Tap the crabs as they pop out of their holes, before they take a bite of 
 msgstr "Ketuk kepiting saat mereka muncul dari lubang, sebelum menggigit ikanmu."
 
 #. data/fight_modes.json: shadow_taps.hint
-msgid "Tap the fish shadows as they scroll down, whatever their colour. Never the ripples, and don't let a shadow slip past."
-msgstr "Ketuk bayangan ikan saat turun, apa pun warnanya. Jangan pernah riak air, dan jangan biarkan bayangan lolos."
+msgid "Tap the fish shadows as they scroll down, whatever their colour. Never the ripples or the trash, and don't let a shadow slip past."
+msgstr "Ketuk bayangan ikan saat turun, apa pun warnanya. Jangan pernah riak atau sampah, dan jangan biarkan bayangan lolos."
 
 msgid "Tap to close"
 msgstr "Ketuk untuk menutup"
@@ -6685,9 +6694,6 @@ msgstr "Terlalu panjang"
 msgid "Too short"
 msgstr "Terlalu pendek"
 
-msgid "Too slow"
-msgstr "Terlalu lambat"
-
 msgid "Too slow! Hold the top box to speed up."
 msgstr "Terlalu lambat! Tahan kotak atas untuk menambah kecepatan."
 
@@ -6744,6 +6750,9 @@ msgstr "Sudah ditukar. %s ada di tangan ranselmu: susun di peta."
 
 msgid "Trader"
 msgstr "Barter"
+
+msgid "Trash!"
+msgstr "Sampah!"
 
 msgid "Travel"
 msgstr "Bepergian"
@@ -6897,6 +6906,9 @@ msgstr "Ransel pengembara"
 #. data/road_events.json: sea_fog: a choice (a button)
 msgid "Wait for it to clear"
 msgstr "Tunggu sampai cerah"
+
+msgid "Wait for the lane"
+msgstr "Tunggu jalurnya"
 
 #. data/road_events.json: forway_patrol: a choice (a button)
 msgid "Wait for them"

@@ -3146,9 +3146,16 @@ msgstr "एक एमेथिस्ट जितना रखें: 50 पर�
 msgid "Hold an aquamarine's worth: 500 pearls."
 msgstr "एक एक्वामरीन जितना रखें: 500 पर्ल।"
 
+msgid "Hold on the lane"
+msgstr "लेन पर दबाए रखें"
+
 #. data/road_events.json: ptaina: a choice (a button)
 msgid "Hold on tight"
 msgstr "कसकर पकड़ें"
+
+#. data/fight_modes.json: depth_lane.hint
+msgid "Hold the strip on the left and slide up and down to keep the lure inside the fish's depth lane. Where the lane breaks, let go; when it comes back, find it and hold again."
+msgstr "बाईं ओर की पट्टी दबाए रखें और ऊपर-नीचे सरकाएँ ताकि चारा मछली की गहराई वाली लेन में रहे। जहाँ लेन टूटे, छोड़ दें; जब वह लौटे, उसे ढूँढ़ें और फिर दबाए रखें।"
 
 #. data/fight_modes.json: cast_length.hint
 msgid "Hold to pay out line, let go to cast. Land the lure inside the ripple: the middle is best."
@@ -3580,6 +3587,12 @@ msgstr "एक अजनबी को %s उधार दिए। लौटा�
 
 msgid "Less trouble. An escort."
 msgstr "मुसीबत कम। एक रक्षक।"
+
+msgid "Let go and press again"
+msgstr "छोड़ें और फिर दबाएँ"
+
+msgid "Let go: no lane"
+msgstr "छोड़ दें: लेन नहीं है"
 
 msgid "Let it run..."
 msgstr "उसे भागने दें..."
@@ -5715,10 +5728,6 @@ msgstr "स्लाइड गाइड"
 msgid "Slide your finger around the disc the way the arrows go to reel. When the fish runs, the rim turns red: ease off or the line snaps. When it swims at you, crank fast!"
 msgstr "डोर लपेटने के लिए उँगली को तीरों की दिशा में डिस्क के चारों ओर फेरें। मछली भागे तो किनारा लाल हो जाता है: ढील दें वरना डोर टूट जाएगी। जब वह आपकी ओर तैरे, तेज़ी से घुमाएँ!"
 
-#. data/fight_modes.json: depth_lane.hint
-msgid "Slide your finger up and down the strip on the left to keep the lure inside the fish's depth lane as it scrolls in."
-msgstr "बाईं पट्टी पर उँगली ऊपर-नीचे खिसकाएँ, ताकि चारा आती हुई मछली की गहराई वाली लेन के अंदर रहे।"
-
 #. data/fight_modes.json: slingshot_cast.name
 msgid "Slingshot Cast"
 msgstr "गुलेल फेंक"
@@ -6192,8 +6201,8 @@ msgid "Tap the crabs as they pop out of their holes, before they take a bite of 
 msgstr "केकड़ों को टैप करें जब वे अपने बिलों से निकलें, इससे पहले कि आपकी मछली काट लें।"
 
 #. data/fight_modes.json: shadow_taps.hint
-msgid "Tap the fish shadows as they scroll down, whatever their colour. Never the ripples, and don't let a shadow slip past."
-msgstr "नीचे खिसकती मछलियों की परछाइयों पर टैप करें, रंग चाहे जो हो। लहरों पर कभी नहीं, और कोई परछाई निकलने न दें।"
+msgid "Tap the fish shadows as they scroll down, whatever their colour. Never the ripples or the trash, and don't let a shadow slip past."
+msgstr "नीचे आती मछली की परछाइयों पर टैप करें, रंग कोई भी हो। लहरों या कचरे पर कभी नहीं, और कोई परछाई निकलने न दें।"
 
 msgid "Tap to close"
 msgstr "बंद करने के लिए टैप करें"
@@ -6739,9 +6748,6 @@ msgstr "बहुत लंबा"
 msgid "Too short"
 msgstr "बहुत छोटा"
 
-msgid "Too slow"
-msgstr "बहुत धीमा"
-
 msgid "Too slow! Hold the top box to speed up."
 msgstr "बहुत धीमे! तेज़ होने के लिए ऊपर वाला खाना दबाए रखें।"
 
@@ -6798,6 +6804,9 @@ msgstr "सौदा हो गया। %s आपके बैकपैक क�
 
 msgid "Trader"
 msgstr "अदला-बदली"
+
+msgid "Trash!"
+msgstr "कचरा!"
 
 msgid "Travel"
 msgstr "यात्रा"
@@ -6951,6 +6960,9 @@ msgstr "यात्री का बैकपैक"
 #. data/road_events.json: sea_fog: a choice (a button)
 msgid "Wait for it to clear"
 msgstr "छँटने का इंतज़ार करें"
+
+msgid "Wait for the lane"
+msgstr "लेन का इंतज़ार करें"
 
 #. data/road_events.json: forway_patrol: a choice (a button)
 msgid "Wait for them"

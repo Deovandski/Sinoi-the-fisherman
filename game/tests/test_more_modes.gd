@@ -29,6 +29,9 @@ func _init() -> void:
 	_test_wave_ride_buttons()
 	_test_reef_stuck()
 	_test_slingshot_iso()
+	_test_shadow_buttons_trash()
+	_test_depth_gaps()
+	_test_pad_tweaks_600()
 	_test_leap_run()
 	_test_depth_slider()
 	_test_ice_jig_rhythm()
@@ -271,6 +274,102 @@ func _test_slingshot_iso() -> void:
 			total += bot.touch(tch[0], tch[1], tch[2])
 		total += bot.step(DT, a.get("fingers", {}))
 	_check(total > 0.1, "slingshot: the CPU still lands its casts (%.2f)" % total)
+
+
+## Issue #600: Shadow Taps' lane buttons and its trash.
+func _test_shadow_buttons_trash() -> void:
+	var m := FightCatalog.create("shadow_taps", SIDE, {"seed": 2}, 0.5)
+	m.shadows = [{"lane": 2, "y": SIDE * 0.7, "kind": "fish", "done": false}]
+	m.pad_button(JOY_BUTTON_A, true)
+	var got: float = m.step(DT, {})
+	_check(m.shadows[0].done and got > 0.0, "shadow taps: A, the third lane's button, hits the fish in the third lane")
+	m.shadows = [{"lane": 0, "y": SIDE * 0.7, "kind": "trash", "done": false}]
+	var lost: float = m.touch(0, Vector2(m.lane_w() * 0.5, SIDE * 0.7 + 5.0), true)
+	_check(lost < -m.num("drain", 0.08) + 0.0001, "shadow taps: tapping trash costs more than a ripple (%.2f)" % lost)
+	var hard := FightCatalog.create("shadow_taps", SIDE, {"seed": 2}, 1.0)
+	var trash := 0
+	for f in int(20.0 / DT):
+		hard.step(DT, {})
+		for s in hard.shadows:
+			if s.kind == "trash" and not s.has("counted"):
+				s.counted = true
+				trash += 1
+	_check(trash > 0, "shadow taps: trash floats down (%d in 20 s)" % trash)
+
+
+## Issue #600: Depth Lane breaks and jumps; holding through a gap drains and
+## needs a fresh press; a controller holds with A and steers with the stick.
+func _test_depth_gaps() -> void:
+	var m := FightCatalog.create("depth_lane", SIDE, {"seed": 2}, 0.8)
+	m.step(DT, {})
+	var gaps := 0
+	var was := false
+	for i in 1200:
+		var g: bool = m.in_gap(float(i))
+		if g and not was:
+			gaps += 1
+		was = g
+	_check(gaps >= 4, "depth lane: the lane breaks now and then (%d gaps in 1200 px)" % gaps)
+	var easy := FightCatalog.create("depth_lane", SIDE, {"seed": 2}, 0.0)
+	_check(easy.period() > m.period() and easy.num("jump", 0.0) < m.num("jump", 0.0), "depth lane: harder breaks more often and jumps further")
+	# Hold through a gap.
+	var t := 0.0
+	while not m.in_gap(m.world_x(SIDE * m.LURE_X)) and t < 20.0:
+		m.step(DT, {})
+		t += DT
+	var y: float = m.lane_y(m.world_x(SIDE * m.LURE_X))
+	var held: float = m.step(DT, {0: Vector2(m.slider().get_center().x, y)})
+	_check(held < 0.0 and m._must_repress, "depth lane: holding in a gap drains and needs a fresh press")
+	m.step(DT, {})
+	_check(not m._must_repress, "depth lane: letting go clears it")
+	# A controller: A holds, the stick moves the lure.
+	var p := FightCatalog.create("depth_lane", SIDE, {"seed": 2}, 0.5)
+	p.step(DT, {})
+	var y0: float = p.lure_y
+	p.pad_axis(Vector2(0, 1))
+	for f in 20:
+		p.step(DT, {})
+	_check(p.lure_y > y0 + 10.0, "depth lane: the stick moves the lure down")
+	p.pad_axis(Vector2.ZERO)
+	p.pad_button(JOY_BUTTON_A, true)
+	p.step(DT, {})
+	_check(p.holding, "depth lane: A is the hold")
+
+
+## Issue #600: Net Sweep's bigger hit box on a controller, Weed Cut's A, Ice
+## Jig on the stick, Knot Tying with no timer, Crab Thieves' hole buttons.
+func _test_pad_tweaks_600() -> void:
+	var n := FightCatalog.create("net_sweep", SIDE, {"seed": 2}, 0.5)
+	var r0: float = n.hit_radius()
+	n.on_buttons = true
+	_check(is_equal_approx(n.hit_radius(), r0 * 1.3) and is_equal_approx(n.hit_radius(true), r0), "net sweep: 30% wider on a controller, not for the spiny ones")
+	var w := FightCatalog.create("weed_cut", SIDE, {"seed": 2}, 0.5)
+	w.step(DT, {})
+	w.on_buttons = true
+	var r: Dictionary = w.strands[0]
+	var mid: Vector2 = (r.anchor as Vector2).lerp(w.fish, 0.5)
+	w.step(DT, {0: mid})
+	_check(r.cut, "weed cut: on a controller, A by a strand cuts it")
+	var j := FightCatalog.create("ice_jig", SIDE, {"seed": 2}, 0.5)
+	j.on_buttons = true
+	_check(j.pad_stick_only(), "ice jig: the stick alone on a controller")
+	var turns := 0.0
+	for f in 120:
+		j.pad_axis(Vector2(0, sin(f * DT * 12.0)))
+		j.step(DT, {})
+	_check(j.interest > 0.0, "ice jig: jigging the stick draws the fish in (%.2f)" % j.interest)
+	var k := FightCatalog.create("knot_tying", SIDE, {"seed": 2}, 0.5)
+	var finished := false
+	for f in int(40.0 / DT):
+		var got: float = k.step(DT, {})
+		if got < 0.0:
+			finished = true
+	_check(not finished, "knot tying: no 'Too slow': waiting costs nothing in the box")
+	var c := FightCatalog.create("crab_thieves", SIDE, {"seed": 2}, 0.5)
+	c.crabs = [{"hole": 3, "up": 1.0, "done": false, "t": 0.5}]
+	c.pad_button(JOY_BUTTON_A, true)
+	var bonk: float = c.step(DT, {})
+	_check(bonk > 0.0, "crab thieves: A taps the bottom hole")
 
 
 func _test_leap_run() -> void:

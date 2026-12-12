@@ -252,6 +252,13 @@ func pad_spot(stick: Vector2, band: float) -> Vector2:
 var on_buttons := false
 
 
+## Where a press-and-hold or tap-anywhere game's player is fixed (#600):
+## a controller's A and a mouse's click play there, with a flashing button
+## or ring on it, and there's no cursor to move. INF: the box's middle.
+func fixed_spot() -> Vector2:
+	return Vector2.INF
+
+
 ## A game a controller plays on buttons of its own (issue #592): River Run
 ## changes lane on L1/R1 and jumps on A, Deep Drop steers its slider on
 ## L1/R1, Coral Spiral turns its rings on them. List the buttons; the stage
@@ -275,6 +282,12 @@ func pad_button(_button: int, _pressed: bool) -> void:
 
 func pad_axis(_stick: Vector2) -> void:
 	pass
+
+
+## A game a controller plays on the stick alone, no button (#600: Ice Jig):
+## the stage hands it the stick through pad_axis() and no cursor.
+func pad_stick_only() -> bool:
+	return false
 
 
 ## A game whose notes are played on a controller's face buttons (Beat Notes,

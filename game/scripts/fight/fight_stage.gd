@@ -672,8 +672,11 @@ func _pad_fingers(delta: float) -> void:
 		_cursor.clear()
 		_release_buttons()
 		return
-	if not mode.pad_buttons().is_empty():
+	if not mode.pad_buttons().is_empty() or mode.pad_stick_only():
 		_pad_buttons(pad)
+		return
+	if fixed_spot_game():
+		_pad_fixed(pad)
 		return
 	if mode.face_buttons():
 		_pad_face(pad)
@@ -755,6 +758,52 @@ func _pad_face(pad: Node) -> void:
 			_cursor_down.erase(key)
 			if _touches.has(index):
 				_press(index, _touches[index], false)
+
+
+## A game played at one spot (#600; Deovandski, of Scale Colours, Spinning
+## Snag, Harpoon Swing and Cast Length: "Disable the ability to move the input
+## around since the player is fixed to a spot on mouse and controller"): every
+## Timing game (tap or hold anywhere) that has no buttons of its own. On a
+## controller A (or any finger button) presses at FightMode.fixed_spot(), the
+## box's middle if it gives none, and there's no cursor; a mouse's click lands
+## there too, wherever the pointer is.
+func fixed_spot_game() -> bool:
+	return mode != null and FightCatalog.kind(mode.id) == "timing" and mode.pad_buttons().is_empty() and not mode.pad_stick_only()
+
+
+## The fixed spot in the box.
+func fixed_spot_in_box() -> Vector2:
+	var at := mode.fixed_spot()
+	return at if at != Vector2.INF else Vector2(_side, _side) / 2.0
+
+
+## The fixed spot, on the stage (where a finger would press it).
+func fixed_spot() -> Vector2:
+	return box_rect().position + fixed_spot_in_box() + Vector2(0.0, _gap)
+
+
+func _pad_fixed(pad: Node) -> void:
+	_cursor.clear()
+	var down: bool = pad.finger_down(1) or pad.finger_down(2)
+	var index := PAD_FINGER
+	if down and not _cursor_down.has(1):
+		_cursor_down[1] = true
+		_press(index, fixed_spot(), true)
+	elif down:
+		_drag(index, fixed_spot())
+	elif _cursor_down.has(1):
+		_cursor_down.erase(1)
+		_press(index, fixed_spot(), false)
+
+
+## A mouse click in a fixed-spot game lands on the spot (#600).
+func _fixed_mouse(index: int, at: Vector2) -> Vector2:
+	if index >= PAD_FINGER or not fixed_spot_game():
+		return at
+	var pad := _pad()
+	if pad == null or not pad.uses_mouse():
+		return at
+	return fixed_spot()
 
 
 ## A game's own buttons (#592): each listed button tells the game as it goes
@@ -871,7 +920,7 @@ func assisted() -> Dictionary:
 ## True while the mouse helper plays: a mouse in a two-finger game.
 func helper_on() -> bool:
 	var pad := _pad()
-	return pad != null and pad.uses_mouse() and mode != null and mode.max_fingers() >= 2 and mode.has_autoplay()
+	return pad != null and pad.uses_mouse() and mode != null and mode.max_fingers() >= 2 and mode.has_autoplay() and not PadPlay.no_helper(mode.id)
 
 
 ## One frame of the mouse helper: whenever the game needs two fingers at
@@ -917,6 +966,7 @@ func _input(event: InputEvent) -> void:
 ## and the controller's virtual fingers (#520) both come through here, so they
 ## follow the same rules.
 func _press(index: int, at: Vector2, pressed: bool) -> void:
+	at = _fixed_mouse(index, at)
 	if held:
 		# Keep track of lifted fingers, judge nothing.
 		if not pressed:
@@ -943,6 +993,7 @@ func _press(index: int, at: Vector2, pressed: bool) -> void:
 
 ## A finger that's down moves to `to`.
 func _drag(index: int, to: Vector2) -> void:
+	to = _fixed_mouse(index, to)
 	if held:
 		return
 	_touches[index] = to
@@ -1046,21 +1097,8 @@ func _draw_box() -> void:
 		# Its button sits beside the ring, dim (#540), so the player sees which
 		# button puts that finger down.
 		var count := mini(mode.max_fingers(), 2)
-		# A game played by pressing and holding anywhere (a Timing game, #594;
-		# Deovandski: "Show the (A) button in and flashing instead of this
-		# generic blob to give the user the intuition to press A"): no cursor,
-		# only its button, big and flashing, until it's pressed.
-		var anywhere := FightCatalog.kind(mode.id) == "timing"
+		_draw_fixed_spot()
 		for n in _cursor:
-			if anywhere:
-				if not _cursor_down.has(n):
-					var big := ButtonGlyph.for_action("finger_%d" % (n if count > 1 else 1), "", ButtonGlyph.box_style())
-					if big != null:
-						var pulse := 0.5 + 0.5 * sin(Time.get_ticks_msec() / 1000.0 * TAU * 1.5)
-						var scale := 2.0
-						var size := big.get_size() * scale
-						_view.draw_texture_rect(big, Rect2((_cursor[n] - size / 2.0).round(), size), false, Color(1, 1, 1, 0.35 + 0.65 * pulse))
-				continue
 			if not _cursor_down.has(n):
 				FightMode.ring(_view, _cursor[n], 4.0, Color(FINGER, 0.55), 1.0)
 				_view.draw_circle(_cursor[n], 1.0, Color(FINGER, 0.55))
@@ -1214,6 +1252,33 @@ func _draw_touch_standard() -> void:
 				_view.draw_circle(at, 1.5, FINGER)
 
 
+## A fixed-spot game's button (#594, #600; Deovandski: "Show the (A) button
+## in and flashing instead of this generic blob"): on a controller, finger 1's
+## button twice its size, flashing beside the spot until it's pressed; for a
+## mouse, a flashing ring on the spot. Beside, not on top, so the lure or the
+## aim under it stays in sight.
+func _draw_fixed_spot() -> void:
+	if not fixed_spot_game() or _intro_left > 0.0:
+		return
+	var pad := _pad()
+	if pad == null or on_touch() or _cursor_down.has(1) or not _pad_touches.is_empty():
+		return
+	var at := fixed_spot_in_box()
+	var pulse := 0.5 + 0.5 * sin(Time.get_ticks_msec() / 1000.0 * TAU * 1.5)
+	var alpha := 0.35 + 0.65 * pulse
+	if pad.uses_mouse():
+		FightMode.ring(_view, at, 7.0, Color(FINGER, alpha), 2.0)
+		return
+	var big := ButtonGlyph.for_action("finger_1", "", ButtonGlyph.box_style())
+	if big == null:
+		return
+	var size := big.get_size() * 2.0
+	var spot := at + Vector2(8.0, -8.0 - size.y)
+	spot.x = clampf(spot.x, 1.0, _side - size.x - 1.0)
+	spot.y = clampf(spot.y, 1.0, _side - size.y - 1.0)
+	_view.draw_texture_rect(big, Rect2(spot.round(), size), false, Color(1, 1, 1, alpha))
+
+
 ## Remembers where each finger of a Swipe mode has just been.
 func _keep_trails(fingers: Dictionary) -> void:
 	if mode == null or FightCatalog.kind(mode.id) != "swipe":
@@ -1278,6 +1343,11 @@ func pad_glyphs_shown() -> bool:
 ## game takes either stick and any finger button, so it shows finger 1's.
 func finger_glyphs(n: int) -> Array:
 	var out := []
+	if mode != null and mode.pad_stick_only():
+		# The stick alone (#600).
+		if n == 1:
+			out.append_array(ButtonGlyph.named("lstick"))
+		return out
 	if mode != null and not mode.pad_buttons().is_empty():
 		# A game on its own buttons (#592): those buttons, in one group.
 		if n == 1:

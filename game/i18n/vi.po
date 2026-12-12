@@ -3105,9 +3105,16 @@ msgstr "Giữ số tiền bằng một bi Amethyst: 50 bi Pearl."
 msgid "Hold an aquamarine's worth: 500 pearls."
 msgstr "Giữ số tiền bằng một bi Aquamarine: 500 bi Pearl."
 
+msgid "Hold on the lane"
+msgstr "Giữ trên làn"
+
 #. data/road_events.json: ptaina: a choice (a button)
 msgid "Hold on tight"
 msgstr "Bám chặt vào"
+
+#. data/fight_modes.json: depth_lane.hint
+msgid "Hold the strip on the left and slide up and down to keep the lure inside the fish's depth lane. Where the lane breaks, let go; when it comes back, find it and hold again."
+msgstr "Giữ dải bên trái và trượt lên xuống để mồi ở trong làn độ sâu của cá. Chỗ làn đứt thì buông ra; khi làn quay lại, tìm nó và giữ lại."
 
 #. data/fight_modes.json: cast_length.hint
 msgid "Hold to pay out line, let go to cast. Land the lure inside the ripple: the middle is best."
@@ -3538,6 +3545,12 @@ msgstr "Đã cho người lạ mượn %s. Hạn trả %s."
 
 msgid "Less trouble. An escort."
 msgstr "Ít rắc rối hơn. Có hộ tống."
+
+msgid "Let go and press again"
+msgstr "Buông ra rồi nhấn lại"
+
+msgid "Let go: no lane"
+msgstr "Buông ra: không có làn"
 
 msgid "Let it run..."
 msgstr "Để nó chạy..."
@@ -5663,10 +5676,6 @@ msgstr "Dẫn trượt"
 msgid "Slide your finger around the disc the way the arrows go to reel. When the fish runs, the rim turns red: ease off or the line snaps. When it swims at you, crank fast!"
 msgstr "Trượt ngón tay quanh đĩa theo hướng mũi tên để thu dây. Khi cá chạy, viền chuyển đỏ: nới tay kẻo đứt dây. Khi nó bơi về phía bạn, quay thật nhanh!"
 
-#. data/fight_modes.json: depth_lane.hint
-msgid "Slide your finger up and down the strip on the left to keep the lure inside the fish's depth lane as it scrolls in."
-msgstr "Trượt ngón tay lên xuống trên dải bên trái để giữ mồi trong làn độ sâu của cá khi nó trôi tới."
-
 #. data/fight_modes.json: slingshot_cast.name
 msgid "Slingshot Cast"
 msgstr "Quăng ná"
@@ -6139,8 +6148,8 @@ msgid "Tap the crabs as they pop out of their holes, before they take a bite of 
 msgstr "Chạm vào lũ cua khi chúng ló ra khỏi hang, trước khi chúng cắn cá của bạn."
 
 #. data/fight_modes.json: shadow_taps.hint
-msgid "Tap the fish shadows as they scroll down, whatever their colour. Never the ripples, and don't let a shadow slip past."
-msgstr "Chạm vào bóng cá khi chúng trôi xuống, màu gì cũng được. Đừng chạm gợn sóng, và đừng để bóng nào lọt qua."
+msgid "Tap the fish shadows as they scroll down, whatever their colour. Never the ripples or the trash, and don't let a shadow slip past."
+msgstr "Chạm vào bóng cá khi chúng trôi xuống, màu gì cũng được. Đừng chạm gợn nước hay rác, và đừng để bóng nào lọt qua."
 
 msgid "Tap to close"
 msgstr "Chạm để đóng"
@@ -6685,9 +6694,6 @@ msgstr "Quá dài"
 msgid "Too short"
 msgstr "Quá ngắn"
 
-msgid "Too slow"
-msgstr "Quá chậm"
-
 msgid "Too slow! Hold the top box to speed up."
 msgstr "Chậm quá! Giữ ô trên để tăng tốc."
 
@@ -6744,6 +6750,9 @@ msgstr "Đã đổi. %s đang ở tay ba lô: xếp nó trên bản đồ."
 
 msgid "Trader"
 msgstr "Đổi chác"
+
+msgid "Trash!"
+msgstr "Rác!"
 
 msgid "Travel"
 msgstr "Đi đến"
@@ -6897,6 +6906,9 @@ msgstr "Ba lô của lữ khách"
 #. data/road_events.json: sea_fog: a choice (a button)
 msgid "Wait for it to clear"
 msgstr "Đợi sương tan"
+
+msgid "Wait for the lane"
+msgstr "Chờ làn"
 
 #. data/road_events.json: forway_patrol: a choice (a button)
 msgid "Wait for them"

@@ -64,6 +64,11 @@ func _step(delta: float, fingers: Dictionary) -> float:
 	# A finger moving across a strand cuts it.
 	if fingers.has(0):
 		var f: Vector2 = fingers[0]
+		if on_buttons and _finger == Vector2.INF:
+			# A controller's A cuts the strand by the cursor (#600; Deovandski:
+			# "I press A but it is not cutting the rop like touch/mouse"): a
+			# stick can't swipe, so the press is the cut.
+			_cut_nearest(f)
 		if _finger != Vector2.INF and _finger.distance_to(f) > 1.0:
 			for r in strands:
 				if not r.cut and Geometry2D.segment_intersects_segment(_finger, f, r.anchor, fish) != null:
@@ -162,6 +167,25 @@ func _lands_in_net(p := fish, prev := _prev, ropes: Array = strands) -> bool:
 		if p.y > side - NET_H * 0.6:
 			return absf(p.x - net_x) < NET_W / 2.0 - 3.0
 	return false
+
+
+## Cuts the uncut strand nearest `at`, if one passes within CUT_REACH.
+const CUT_REACH := 10.0
+
+
+func _cut_nearest(at: Vector2) -> void:
+	var best: Dictionary = {}
+	var best_d := CUT_REACH
+	for r in strands:
+		if r.cut:
+			continue
+		var d := Geometry2D.get_closest_point_to_segment(at, r.anchor, fish).distance_to(at)
+		if d <= best_d:
+			best_d = d
+			best = r
+	if not best.is_empty():
+		best.cut = true
+		sfx("tick")
 
 
 ## A short swipe across strand `i`, halfway along it.

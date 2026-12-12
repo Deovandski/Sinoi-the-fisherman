@@ -9,13 +9,23 @@ extends FightMode
 ## rises some fish come in other colours ('colours': the chance a fish isn't
 ## the plain dark shadow; under 0 means never). They're still fish to tap:
 ## the eye has to go by the shape, not the colour.
+##
+## Issue #600 (Deovandski): "On controller, have each line tied to a button.
+## Also add a piece of trash that acts against the player in terms of taking
+## away points." On a controller the lanes are X, Y, A and B, left to right
+## (the glyphs sit at the bottom of each lane): a button hits the lowest thing
+## in its lane once it's in the bottom half. Trash (a can, an old boot) floats
+## down now and then ('trash': its chance with each fish); tapping it costs
+## more than a ripple ('trash_drain'), and it's fine to let it go by.
 
 ## The other fish colours, in turn: blue, green, rust, purple.
 const FISH_COLOURS := [Color(0.1, 0.25, 0.55), Color(0.1, 0.45, 0.25), Color(0.55, 0.25, 0.1), Color(0.4, 0.15, 0.5)]
 
 const LANES := 4
+## A controller's button for each lane, left to right (#600).
+const LANE_BUTTONS := [JOY_BUTTON_X, JOY_BUTTON_Y, JOY_BUTTON_A, JOY_BUTTON_B]
 
-var shadows: Array = []   # {lane, y, kind: "fish"/"ripple", done}
+var shadows: Array = []   # {lane, y, kind: "fish"/"ripple"/"trash", done}
 var _next := 0.0
 var _last_lane := -1
 
@@ -33,7 +43,8 @@ func tile_h() -> float:
 
 
 func _step(delta: float, _fingers: Dictionary) -> float:
-	var out := 0.0
+	var out := _pad_meter
+	_pad_meter = 0.0
 	_next -= delta
 	if _next <= 0.0:
 		_next = num("spacing", 0.55)
@@ -46,6 +57,9 @@ func _step(delta: float, _fingers: Dictionary) -> float:
 		if rng.randf() < num("ripples", 0.3):
 			var other := (lane + 1 + rng.randi_range(0, LANES - 2)) % LANES
 			shadows.append({"lane": other, "y": -tile_h(), "kind": "ripple", "done": false})
+		elif rng.randf() < num("trash", 0.0):
+			var other := (lane + 1 + rng.randi_range(0, LANES - 2)) % LANES
+			shadows.append({"lane": other, "y": -tile_h(), "kind": "trash", "done": false, "boot": rng.randf() < 0.5})
 	for s in shadows:
 		s.y += num("speed", 60.0) * delta
 		if not s.done and s.kind == "fish" and s.y > side:
@@ -65,19 +79,60 @@ func touch(_index: int, at: Vector2, pressed: bool) -> float:
 	for s in shadows:
 		if s.done or s.lane != lane or at.y < s.y - 4.0 or at.y > s.y + tile_h() + 4.0:
 			continue
-		s.done = true
-		if s.kind == "fish":
-			judge(1.0)
-			pop(Vector2((lane + 0.5) * lane_w(), s.y), tr("Got it"), GREEN)
-			sfx("hit")
-			return num("fill", 0.05)
-		judge(0.0)
-		pop(Vector2((lane + 0.5) * lane_w(), s.y), tr("Just a ripple"), RED)
-		sfx("miss")
-		return -num("drain", 0.08)
+		return _hit(s)
 	judge(0.0)
 	sfx("miss")
 	return -num("drain", 0.08) * 0.5
+
+
+## Something in a lane is tapped: a fish fills, a ripple or trash drains.
+func _hit(s: Dictionary) -> float:
+	s.done = true
+	var at := Vector2((s.lane + 0.5) * lane_w(), s.y)
+	match str(s.kind):
+		"fish":
+			judge(1.0)
+			pop(at, tr("Got it"), GREEN)
+			sfx("hit")
+			return num("fill", 0.05)
+		"trash":
+			judge(0.0)
+			pop(at, tr("Trash!"), RED)
+			sfx("miss")
+			return -num("trash_drain", 0.12)
+	judge(0.0)
+	pop(at, tr("Just a ripple"), RED)
+	sfx("miss")
+	return -num("drain", 0.08)
+
+
+## A controller (#600): a button per lane.
+func pad_buttons() -> Array:
+	return LANE_BUTTONS
+
+
+## A lane's button hits the lowest thing in that lane in the bottom half.
+func pad_button(button: int, pressed: bool) -> void:
+	if not pressed:
+		return
+	var lane := LANE_BUTTONS.find(button)
+	if lane < 0:
+		return
+	var best: Dictionary = {}
+	for s in shadows:
+		if s.done or s.lane != lane or s.y + tile_h() < side * 0.5 or s.y > side:
+			continue
+		if best.is_empty() or s.y > best.y:
+			best = s
+	if best.is_empty():
+		judge(0.0)
+		sfx("miss")
+		_pad_meter -= num("drain", 0.08) * 0.5
+		return
+	_pad_meter += _hit(best)
+
+
+var _pad_meter := 0.0   # what a controller's presses did since the last step
 
 
 func has_autoplay() -> bool:
@@ -114,10 +169,33 @@ func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
 			canvas.draw_circle(mid, minf(rect.size.x, rect.size.y) * 0.32, body)
 			canvas.draw_circle(mid + Vector2(0, -rect.size.y * 0.25), minf(rect.size.x, rect.size.y) * 0.22, body)
 			canvas.draw_colored_polygon(PackedVector2Array([mid + Vector2(0, rect.size.y * 0.25), mid + Vector2(-4, rect.size.y * 0.48), mid + Vector2(4, rect.size.y * 0.48)]), body)
+		elif s.kind == "trash":
+			if s.done:
+				continue
+			_draw_trash(canvas, rect.get_center(), bool(s.get("boot", false)))
 		else:
 			ring(canvas, rect.get_center(), 5.0, Color(WHITE, 0.35 if not s.done else 0.1))
 			ring(canvas, rect.get_center(), 9.0, Color(WHITE, 0.2 if not s.done else 0.05))
 	canvas.draw_line(Vector2(0, side - 1), Vector2(side, side - 1), Color(RED, 0.4), 1.0)
+	if on_buttons:
+		# Each lane's button at its foot (#600), over the bottom half's line.
+		canvas.draw_line(Vector2(0, side * 0.5), Vector2(side, side * 0.5), Color(WHITE, 0.08), 1.0)
+		for lane in LANES:
+			var g := button_glyph(LANE_BUTTONS[lane])
+			canvas.draw_texture(g, (Vector2((lane + 0.5) * lane_w(), side - 8.0) - g.get_size() / 2.0).round(), Color(1, 1, 1, 0.8))
+
+
+## Trash (#600): a rusty can or an old boot.
+func _draw_trash(canvas: CanvasItem, at: Vector2, boot: bool) -> void:
+	var rust := Color("8f563b")
+	if boot:
+		canvas.draw_rect(Rect2(at + Vector2(-3, -6), Vector2(5, 9)), rust)
+		canvas.draw_rect(Rect2(at + Vector2(-3, 1), Vector2(9, 3)), rust)
+		canvas.draw_rect(Rect2(at + Vector2(-3, -6), Vector2(5, 1)), Color("663931"))
+	else:
+		canvas.draw_rect(Rect2(at + Vector2(-4, -5), Vector2(8, 10)), Color("c0cbdc"))
+		canvas.draw_rect(Rect2(at + Vector2(-4, -2), Vector2(8, 4)), RED)
+		canvas.draw_rect(Rect2(at + Vector2(-4, -5), Vector2(8, 1)), rust)
 
 
 ## The touch standard (#333): the fish shadows in reach, lowest first.

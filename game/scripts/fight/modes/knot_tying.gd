@@ -12,13 +12,21 @@ extends FightMode
 ##
 ## Chapter 11 has it as a step before a legendary fish's fight that sets
 ## the line's strength; until that's decided it plays as a fight section.
+##
+## No timer of its own since #600 (Deovandski: "take away the minigame timer
+## that causes the 'too slow' as we already have the recent change on the
+## overall energy/time timer"): the time it takes is paid on the Time Keeper
+## like any fight. The CPU traces at half the pace it used to ("The demo
+## player is playing too fast. slow down by 50%"): its finger glides along
+## the path at BOT_SPEED instead of jumping point to point.
 
 const SHAPES := ["spiral", "eight", "loops"]
 
 var path: Array[Vector2] = []
 var shape := "spiral"
 var reached := 0          # path points traced so far
-var _time_left := 0.0
+var _bot := Vector2.INF
+const BOT_SPEED := 300.0   # px/s; it traced at about 600 (#600)
 
 
 func _start() -> void:
@@ -51,7 +59,6 @@ func _new_knot() -> void:
 		p += Vector2(sin(t * 61.0), cos(t * 47.0)) * wiggle
 		path.append(p)
 	reached = 0
-	_time_left = num("time", 12.0)
 
 
 func _finish(neat: bool, why: String) -> float:
@@ -67,10 +74,7 @@ func _finish(neat: bool, why: String) -> float:
 	return -num("drain", 0.1)
 
 
-func _step(delta: float, fingers: Dictionary) -> float:
-	_time_left -= delta
-	if _time_left <= 0.0:
-		return _finish(false, tr("Too slow"))
+func _step(_delta: float, fingers: Dictionary) -> float:
 	if fingers.is_empty():
 		return 0.0
 	var f: Vector2 = fingers.values()[0]
@@ -93,8 +97,12 @@ func has_autoplay() -> bool:
 	return true
 
 
-func autoplay(_delta: float) -> Dictionary:
-	return {"fingers": {0: path[clampi(reached, 0, path.size() - 1)]}}
+func autoplay(delta: float) -> Dictionary:
+	var want: Vector2 = path[clampi(reached, 0, path.size() - 1)]
+	if _bot == Vector2.INF or reached == 0 and _bot.distance_to(want) > num("tolerance", 8.0) * 2.0:
+		_bot = want
+	_bot = _bot.move_toward(want, BOT_SPEED * delta)
+	return {"fingers": {0: _bot}}
 
 
 func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
@@ -106,7 +114,6 @@ func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
 	if reached < path.size():
 		ring(canvas, path[reached], 4.0, GOLD)
 	text(canvas, Vector2(side / 2.0, side - 6.0), tr("Trace the knot"), WHITE)
-	progress_arc(canvas, Vector2(side - 8.0, 8.0), 5.0, _time_left / num("time", 12.0), FAINT, 2.0)
 
 
 ## The touch standard (#333): on the knot near the next point to trace.

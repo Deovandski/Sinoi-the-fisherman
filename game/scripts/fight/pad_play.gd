@@ -28,6 +28,11 @@ static func no_hold(id: String) -> bool:
 	return (data().get("no_hold", []) as Array).has(id)
 
 
+## Whether the mouse helper stays out of `id` (#600).
+static func no_helper(id: String) -> bool:
+	return (data().get("no_helper", []) as Array).has(id)
+
+
 ## Whether aim assist works in `id` (its kind is listed).
 static func assists(id: String) -> bool:
 	return (data().get("aim_assist", {}).get("kinds", []) as Array).has(FightCatalog.kind(id))

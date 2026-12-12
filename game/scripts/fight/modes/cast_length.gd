@@ -51,6 +51,11 @@ func ripple() -> Vector2:
 	return Vector2(target_x + drift, rod().y - target)
 
 
+## A controller's A and a mouse's click pay out line at the rod (#600).
+func fixed_spot() -> Vector2:
+	return rod()
+
+
 func touch(_index: int, _at: Vector2, pressed: bool) -> float:
 	if pressed and not holding:
 		holding = true
