@@ -189,7 +189,7 @@
 			"script": "res://scripts/fight/modes/slingshot_cast.gd",
 			"fingers": 1,
 			"kind": "slide",
-			"hint": "Press, drag back and let go: the lure flies the other way. Mind the wind arrow at the top.",
+			"hint": "Press, drag back and let go: the lure flies the other way. The gauge shows how hard you pull, a tick for each ring on the water. Mind the wind arrow.",
 			"gap": 0,
 			"tuning": {"reach": 1.6, "radius": [14, 8], "wind": [4, 16], "patience": [6.0, 4.0], "fill": [0.14, 0.1], "drain": [0.07, 0.1]}
 		},
