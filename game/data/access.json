@@ -18,6 +18,7 @@
 			"knot_tying": ["tolerance"],
 			"leap_hold": ["width"],
 			"slingshot_cast": ["radius"],
+			"spinning_snag": ["edge"],
 			"tap_tempo": ["perfect", "good"]
 		}
 	},
@@ -32,5 +33,5 @@
 		"snap": "Snap!",
 		"splash": "Splash"
 	},
-	"left_handed": ["depth_lane", "ice_jig", "wave_ride"]
+	"left_handed": ["depth_lane", "ice_jig", "spinning_snag", "wave_ride"]
 }

@@ -37,6 +37,7 @@ func _init() -> void:
 	_test_ice_jig_rhythm()
 	_test_harpoon_614()
 	_test_depth_hold_614()
+	_test_snag_colours_618()
 	if _failures == 0:
 		print("All chapter 11 mode tests passed.")
 	quit(1 if _failures > 0 else 0)
@@ -504,4 +505,59 @@ func _test_depth_hold_614() -> void:
 	_check(absf(mouse.lure_y - SIDE * 0.2) < 2.0 and not mouse.holding, "depth lane: on a mouse the slider follows the pointer without a press")
 	mouse.step(DT, {0: Vector2(SIDE * 0.6, SIDE * 0.2)})
 	_check(mouse.holding and mouse.band_buttons(FightCatalog.box_gap()).is_empty(), "depth lane: a mouse holds with its button, with no Hold button drawn")
+
+
+## #618: Spinning Snag's wood comes in coloured sections and every hook has a
+## colour; a hook holds only in its own colour, the cartridge shows the ones to
+## come, and High contrast lights the waiting hook's colour.
+func _test_snag_colours_618() -> void:
+	var easy := FightCatalog.create("spinning_snag", SIDE, {"seed": 5}, 0.0)
+	easy.step(DT, {})
+	var hard := FightCatalog.create("spinning_snag", SIDE, {"seed": 5}, 1.0)
+	hard.step(DT, {})
+	var colours := func(m) -> int:
+		var seen := {}
+		for c in m.chunks:
+			seen[c] = true
+		return seen.size()
+	_check(colours.call(easy) == 2 and colours.call(hard) == 4, "snag: two colours of wood when easy, four when hard")
+	_check(easy.queue.size() == easy.CARTRIDGE + 1, "snag: the launcher's hook and the cartridge's")
+	_check(easy.contrast_match() == easy.COLOURS[easy.current()], "snag: High contrast lights the waiting hook's colour")
+	# Wrong wood: find a spot of another colour, clear of hooks, and land there.
+	var m := FightCatalog.create("spinning_snag", SIDE, {"seed": 6}, 0.0)
+	m.step(DT, {})
+	m.hooks.clear()
+	m.hook_colours.clear()
+	var want: int = m.current()
+	var wrong := -1.0
+	var right := -1.0
+	var a := 0.0
+	while a < TAU:
+		if m.chunk_colour(a - 0.2) == m.chunk_colour(a) and m.chunk_colour(a + 0.2) == m.chunk_colour(a):
+			if m.chunk_colour(a) != want and wrong < 0.0:
+				wrong = a
+			if m.chunk_colour(a) == want and right < 0.0:
+				right = a
+		a += 0.05
+	m.angle = fposmod(PI / 2.0 - wrong, TAU)
+	m._spin = 0.0
+	m.touch(0, Vector2.ZERO, true)
+	var out := 0.0
+	for i in 12:
+		out += m.step(DT, {})
+	_check(out < 0.0 and m.hooks.is_empty(), "snag: a hook in the wrong wood glances off and drains")
+	want = m.current()
+	right = -1.0
+	a = 0.0
+	while a < TAU:
+		if m.chunk_colour(a - 0.2) == want and m.chunk_colour(a) == want and m.chunk_colour(a + 0.2) == want:
+			right = a
+			break
+		a += 0.05
+	m.angle = fposmod(PI / 2.0 - right, TAU)
+	m.touch(0, Vector2.ZERO, true)
+	out = 0.0
+	for i in 12:
+		out += m.step(DT, {})
+	_check(out > 0.0 and m.hooks.size() == 1 and m.hook_colours[0] == want, "snag: a hook in its own colour holds")
 
