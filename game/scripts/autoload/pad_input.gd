@@ -65,6 +65,11 @@ const NO_FOCUS := "no_pad_focus"
 ## A control made for a tap (not a Button) sets this meta to take focus from a
 ## controller; A then taps its middle.
 const PAD_FOCUS := "pad_focus"
+## A control with this meta reads A, the d-pad, X and the shoulders itself
+## while it has the focus (the backpack's cursor, issue #579); B asks its
+## `pad_cancel() -> bool` first. Its d-pad steps that it doesn't use (it
+## returns them unhandled) move the focus as usual.
+const HANDLES := "pad_handles"
 
 var kind := "touch"
 ## The bindings in use (DEFAULTS, then the player's own), and whether the
@@ -123,6 +128,12 @@ func _input(event: InputEvent) -> void:
 	# B or Esc: back, the same as Android's back (BackNav, #108). Nothing on
 	# the home screen, so a controller never quits the game by accident.
 	if event.is_action_pressed("ui_cancel") and not event.is_echo():
+		# A control with a step of its own to undo first (the backpack putting
+		# a carried piece back, issue #579).
+		var undo := _focus_owner()
+		if undo != null and undo.has_method("pad_cancel") and undo.pad_cancel():
+			get_viewport().set_input_as_handled()
+			return
 		var back := get_node_or_null("/root/BackNav")
 		if back != null and back.go_back_in_game() != "none":
 			get_viewport().set_input_as_handled()
@@ -131,6 +142,8 @@ func _input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("ui_accept") and not event.is_echo():
 		var owner := _focus_owner()
+		if owner != null and owner.has_meta(HANDLES):
+			return   # it reads A itself (the backpack, issue #579)
 		if owner != null and not (owner is BaseButton) and not (owner is Range):
 			# A on a control made for a tap (a calendar day, the reel): tap it.
 			click(owner.get_global_rect().get_center())
