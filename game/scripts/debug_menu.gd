@@ -7,6 +7,18 @@ var _status: Label
 var _restore: Button
 
 
+## Debug's groups (issue #564; Deovandski: "just the group buttons like Games,
+## World, Story, and then inside of those the respective options would live
+## inside"), in order. Their titles: title().
+const GROUPS := ["performance", "games", "world", "art", "story", "ready", "save", "crash"]
+## The group that was open: back from a test screen lands in it again.
+static var open_group := ""
+
+var _column: VBoxContainer
+var _title: Label
+var _scroll: ScrollContainer
+
+
 func _ready() -> void:
 	theme = UiTheme.build()
 	StoryPreview.stop()   # back from a story scene (issue #322)
@@ -24,25 +36,88 @@ func _ready() -> void:
 	top.offset_bottom = 15
 	top.add_theme_constant_override("separation", 6)
 	add_child(top)
-	top.add_child(UiParts.back_button(tr("< Back"), func(): get_tree().change_scene_to_file("res://scenes/main.tscn")))
-	var title := UiParts.line(tr("Debug"), 10, Color("f3e3b3"))
-	top.add_child(title)
+	top.add_child(UiParts.back_button(tr("< Back"), func(): go_back()))
+	_title = UiParts.line(tr("Debug"), 10, Color("f3e3b3"))
+	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top.add_child(_title)
 
-	var scroll := ScrollContainer.new()
-	scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
-	scroll.offset_top = 20
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	add_child(scroll)
+	_scroll = ScrollContainer.new()
+	_scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_scroll.offset_top = 20
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	add_child(_scroll)
 	var center := CenterContainer.new()
 	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(center)
-	var column := VBoxContainer.new()
-	column.custom_minimum_size = Vector2(164, 0)
-	column.add_theme_constant_override("separation", 3)
-	center.add_child(column)
+	_scroll.add_child(center)
+	_column = VBoxContainer.new()
+	_column.custom_minimum_size = Vector2(164, 0)
+	_column.add_theme_constant_override("separation", 3)
+	center.add_child(_column)
+	_status = UiParts.paragraph("", 7, Color("ffe08a"))
+	_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_status.custom_minimum_size = Vector2(164, 0)
+	SaveManager.message.connect(_show_status)
+	show_group(open_group)
 
-	# Show performance (issue #550): the frame graph on every screen, to find
-	# hitches on each device. Kept on this device (FpsGraph).
+
+## Back: from a group to the list, from the list to the home screen.
+func go_back() -> bool:
+	if open_group != "":
+		show_group("")
+	else:
+		get_tree().change_scene_to_file("res://scenes/main.tscn")
+	return true
+
+
+## Shows the list of groups (`id` "") or one group's options.
+func show_group(id: String) -> void:
+	open_group = id
+	for child in _column.get_children():
+		_column.remove_child(child)
+		if child != _status:
+			child.queue_free()
+	_scroll.scroll_vertical = 0
+	var title := title_of(id)
+	_title.text = tr("Debug") if title == "" else "%s › %s" % [tr("Debug"), title]
+	match id:
+		"performance": _performance()
+		"games": _games()
+		"world": _world()
+		"art": _art()
+		"story": _story_group()
+		"ready": _ready_made()
+		"save": _save()
+		"crash": _crash()
+		_:
+			open_group = ""
+			for gid in GROUPS:
+				_column.add_child(_button(title_of(gid), func(): show_group(gid)))
+	# A controller lands on the first button of the new page.
+	var pad := get_node_or_null("/root/PadInput")
+	if pad != null and pad.uses_buttons():
+		(func(): pad.focus_first()).call_deferred()
+
+
+# --- The groups ---------------------------------------------------------------------
+
+## A group's title ("" for the list).
+func title_of(id: String) -> String:
+	match id:
+		"performance": return tr("Performance")
+		"games": return tr("Games")
+		"world": return tr("World")
+		"art": return tr("Art and sound")
+		"story": return tr("Story")
+		"ready": return tr("Ready-made saves")
+		"save": return tr("Save")
+		"crash": return tr("Crash test")
+	return ""
+
+
+## Show performance (issue #550): the frame graph on every screen, to find
+## hitches on each device. Kept on this device (FpsGraph).
+func _performance() -> void:
 	var graph := get_node("/root/FpsGraph")
 	var perf := _button("", func(): pass)
 	perf.toggle_mode = true
@@ -53,84 +128,86 @@ func _ready() -> void:
 	perf.toggled.connect(func(on: bool):
 		graph.set_on(on)
 		show.call(on))
-	column.add_child(perf)
-	column.add_child(_label(tr("A graph of the frames at the top right of every screen: green is smooth, red is a hitch.")))
+	_column.add_child(perf)
+	_column.add_child(_label(tr("A graph of the frames at the top right of every screen: green is smooth, red is a hitch.")))
 
-	# Grouped (issue #261): the games, the world, then art and sound.
-	column.add_child(_heading(tr("Games")))
-	column.add_child(_go(tr("Fish test"), "res://scenes/fish_test.tscn"))
+
+func _games() -> void:
+	_column.add_child(_go(tr("Fish test"), "res://scenes/fish_test.tscn"))
 	# Fish games and land games, each tried on its own screen (issue #257).
-	column.add_child(_go(tr("Fish games: try the modes"), "res://scenes/touch_test.tscn"))
-	column.add_child(_go(tr("Land games: try them"), "res://scenes/land_test.tscn"))
-	column.add_child(_go(tr("Road events: try them"), "res://scenes/road_test.tscn"))
+	_column.add_child(_go(tr("Fish games: try the modes"), "res://scenes/touch_test.tscn"))
+	_column.add_child(_go(tr("Land games: try them"), "res://scenes/land_test.tscn"))
+	_column.add_child(_go(tr("Road events: try them"), "res://scenes/road_test.tscn"))
 	# The CPU player plays every game at every skill (issue #333).
-	column.add_child(_go(tr("CPU stress test"), "res://scenes/bot_test.tscn"))
+	_column.add_child(_go(tr("CPU stress test"), "res://scenes/bot_test.tscn"))
 	# What the game hears from each controller (issue #560).
-	column.add_child(_go(tr("Controller test"), "res://scenes/controller_test.tscn"))
+	_column.add_child(_go(tr("Controller test"), "res://scenes/controller_test.tscn"))
 
-	column.add_child(_heading(tr("World")))
-	column.add_child(_go(tr("World map"), "res://scenes/world_map.tscn"))
-	column.add_child(_go(tr("Inns: where they are"), "res://scenes/inns_test.tscn"))
-	column.add_child(_go(tr("Backpack test"), "res://scenes/backpack_test.tscn"))
-	column.add_child(_go(tr("Journal"), "res://scenes/journal.tscn"))
 
-	column.add_child(_heading(tr("Art and sound")))
-	column.add_child(_go(tr("Assets: all the art"), "res://scenes/assets.tscn"))
+func _world() -> void:
+	_column.add_child(_go(tr("World map"), "res://scenes/world_map.tscn"))
+	_column.add_child(_go(tr("Inns: where they are"), "res://scenes/inns_test.tscn"))
+	_column.add_child(_go(tr("Backpack test"), "res://scenes/backpack_test.tscn"))
+	_column.add_child(_go(tr("Journal"), "res://scenes/journal.tscn"))
+
+
+func _art() -> void:
+	_column.add_child(_go(tr("Assets: all the art"), "res://scenes/assets.tscn"))
 	# Music and sound effects, each in its own view (issue #249).
-	column.add_child(_button(tr("Music"), func(): SoundsScreen.open(self, "music")))
-	column.add_child(_button(tr("Sound effects"), func(): SoundsScreen.open(self, "sfx")))
+	_column.add_child(_button(tr("Music"), func(): SoundsScreen.open(self, "music")))
+	_column.add_child(_button(tr("Sound effects"), func(): SoundsScreen.open(self, "sfx")))
 
-	# Every story scene and ending, played without touching the save (issue #322).
-	column.add_child(_heading(tr("Story")))
-	column.add_child(_story(tr("Intro (webcomic)"), "res://scenes/intro.tscn"))
-	column.add_child(_label(tr("Bedtime:")))
+
+## Every story scene and ending, played without touching the save (issue #322).
+func _story_group() -> void:
+	_column.add_child(_story(tr("Intro (webcomic)"), "res://scenes/intro.tscn"))
+	_column.add_child(_label(tr("Bedtime:")))
 	var beds: Array = [_small(TranslationServer.translate("Home"), func(): Bedtime.start(self, Inn.HOME, StoryPreview.BACK))]
 	for t in Inn.config().get("tiers", []):
 		var id := str(t.id)
 		beds.append(_small(tr(str(t.name)), func(): Bedtime.start(self, id, StoryPreview.BACK)))
 	beds.append(_small(tr("Rough"), func(): Bedtime.start(self, Inn.ROUGH, StoryPreview.BACK)))
-	column.add_child(_row(beds))
-	column.add_child(_story(tr("The sharks' threat (Winga mail)"), "res://scenes/itanema.tscn", "threat"))
-	column.add_child(_story(tr("The taking at night, then game over"), "res://scenes/itanema.tscn", "ending"))
-	column.add_child(_story(tr("Winga mail: Sinoi asks a loan shark for more time"), WingaMailScreen.SCENE, "send"))
-	column.add_child(_story(tr("Winga mail: the loan shark says yes"), WingaMailScreen.SCENE, "yes"))
-	column.add_child(_story(tr("Winga mail: the loan shark says no"), WingaMailScreen.SCENE, "no"))
-	column.add_child(_story(tr("Game over"), "res://scenes/game_over.tscn"))
-	column.add_child(_story(tr("Good ending"), GoodEnding.SCENE))
+	_column.add_child(_row(beds))
+	_column.add_child(_story(tr("The sharks' threat (Winga mail)"), "res://scenes/itanema.tscn", "threat"))
+	_column.add_child(_story(tr("The taking at night, then game over"), "res://scenes/itanema.tscn", "ending"))
+	_column.add_child(_story(tr("Winga mail: Sinoi asks a loan shark for more time"), WingaMailScreen.SCENE, "send"))
+	_column.add_child(_story(tr("Winga mail: the loan shark says yes"), WingaMailScreen.SCENE, "yes"))
+	_column.add_child(_story(tr("Winga mail: the loan shark says no"), WingaMailScreen.SCENE, "no"))
+	_column.add_child(_story(tr("Game over"), "res://scenes/game_over.tscn"))
+	_column.add_child(_story(tr("Good ending"), GoodEnding.SCENE))
 
-	# Games set just before the big moments, to load and play (issue #322).
-	column.add_child(_heading(tr("Ready-made saves")))
-	column.add_child(_label(tr("Loading one replaces your game; your own save is kept for Restore. Hold one to see what it is.")))
+
+## Games set just before the big moments, to load and play (issue #322).
+func _ready_made() -> void:
+	_column.add_child(_label(tr("Loading one replaces your game; your own save is kept for Restore. Hold one to see what it is.")))
 	for s in DebugSaves.list():
 		var b := _button(str(s.name), func(): _load_ready_made(s))
 		Explain.attach(b, str(s.name), str(s.about))
-		column.add_child(b)
+		_column.add_child(b)
 	_restore = _button(tr("Restore my save"), _on_restore)
 	_restore.disabled = not DebugSaves.has_backup()
-	column.add_child(_restore)
+	_column.add_child(_restore)
+	_column.add_child(_status)
 
-	column.add_child(_heading(tr("Save")))
-	column.add_child(_row([
+
+func _save() -> void:
+	_column.add_child(_row([
 		_button(tr("Export save"), SaveManager.export_save),
 		_button(tr("Import save"), SaveManager.import_save),
 	]))
 	var tools: Array[Control] = [_button(tr("Reset save"), _on_reset)]
 	if not OS.has_feature("web"):
 		tools.push_front(_button(tr("Paste save"), SaveManager.import_from_clipboard))
-	column.add_child(_row(tools))
-	_status = UiParts.paragraph("", 7, Color("ffe08a"))
-	_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_status.custom_minimum_size = Vector2(164, 0)
-	column.add_child(_status)
-	SaveManager.message.connect(_show_status)
+	_column.add_child(_row(tools))
+	_column.add_child(_status)
 
-	# Last, in red: crash the game on purpose, to try Report issue's crash
-	# path (Deovandski, 2026-12-10, issue #475). The first press asks; the
-	# second crashes. The save is written first.
-	column.add_child(_heading(tr("Crash test")))
-	column.add_child(_label(tr("Closes the game the way a crash would. Open it again and it offers to report the crash.")))
-	column.add_child(_crash_button())
+
+## In red: crash the game on purpose, to try Report issue's crash path
+## (Deovandski, 2026-12-10, issue #475). The first press asks; the second
+## crashes. The save is written first.
+func _crash() -> void:
+	_column.add_child(_label(tr("Closes the game the way a crash would. Open it again and it offers to report the crash.")))
+	_column.add_child(_crash_button())
 
 
 ## The red Crash button: press once to arm it, again to crash.
@@ -160,11 +237,6 @@ func _crash_button() -> Button:
 	return crash
 
 
-func _heading(text: String) -> Label:
-	var label := UiParts.line(text, 8, Color("9fc3d6"))
-	return label
-
-
 ## A story scene, played without touching the save; it comes back here (issue #322).
 func _story(text: String, scene: String, mode := "") -> Button:
 	return _button(text, func(): StoryPreview.play(self, scene, mode))
@@ -187,13 +259,15 @@ func _label(text: String) -> Label:
 func _load_ready_made(s: Dictionary) -> void:
 	if DebugSaves.load_into(SaveManager, str(s.id)):
 		_status.text = tr("Loaded: %s. Press Back, then Play.") % str(s.name)
-		_restore.disabled = false
+		if is_instance_valid(_restore):
+			_restore.disabled = false
 
 
 func _on_restore() -> void:
 	if DebugSaves.restore(SaveManager):
 		_status.text = tr("Your own save is back.")
-		_restore.disabled = true
+		if is_instance_valid(_restore):
+			_restore.disabled = true
 
 
 func _go(text: String, scene: String) -> Button:
@@ -219,6 +293,12 @@ func _row(children: Array) -> HFlowContainer:
 		child.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(child)
 	return row
+
+
+func _exit_tree() -> void:
+	# The status line is moved between groups, so it may sit outside the tree.
+	if is_instance_valid(_status) and not _status.is_inside_tree():
+		_status.free()
 
 
 func _show_status(text: String) -> void:
