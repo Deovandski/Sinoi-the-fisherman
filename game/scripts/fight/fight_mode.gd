@@ -36,6 +36,10 @@ var difficulty := 0.5:
 var time := 0.0
 ## Short live instruction shown under the meter ("Faster!", "Lift!").
 var cue := ""
+## Seconds of fishing a failed section costs on top of the time played
+## (#596: Reef Slide boxed in). The trip spends them on the Time Keeper,
+## through FightStage.take_lost_seconds().
+var lost_seconds := 0.0
 ## Which way the cue says to turn, drawn as a curved arrow right after its
 ## text (issue #413): 1 clockwise, -1 anticlockwise, 0 none.
 var cue_turn := 0
