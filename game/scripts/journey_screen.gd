@@ -517,7 +517,9 @@ static func _kind(id: String) -> String:
 
 func _auto_pick(options: Array) -> Dictionary:
 	if Travel.auto_nights(_way()):
-		return RoadNights.auto_night(options, _save, str(_save.play.journey.get("sleep", "")))
+		var picked := RoadNights.auto_night(options, _save, _way())
+		if not picked.is_empty() or not _hurry.button_pressed:
+			return picked
 	if not _hurry.button_pressed:
 		return {}
 	for o in options:   # the merchants' campfire is always the pick, then the wagon's bunk

@@ -102,7 +102,10 @@ static func options(trip: Dictionary, i: int, camp := "", save := {}, way_id := 
 	var out := []
 	var leg := RoadEvents.leg_at(trip, i)
 	var at_sea := not leg.is_empty() and Travel.is_water(str(leg.from), str(leg.to))
-	if camp == MERCHANTS and not at_sea:
+	# The merchants' campfire: after meeting them on the road, or every night
+	# of a merchant's ride when he has no bunk (with his own Egua): he sleeps
+	# with the merchants the whole way (#630).
+	if (camp == MERCHANTS or (way_id == "merchant" and not Travel.has_bunk(save, way_id))) and not at_sea:
 		out.append({"id": MERCHANTS, "price": 0})
 	if Travel.has_bunk(save, way_id):
 		out.append({"id": Inn.WAGON, "price": 0})
@@ -136,18 +139,21 @@ static func kind(id: String) -> String:
 
 
 ## Tonight's pick on a way whose nights pick themselves (#624, Travel.
-## auto_nights): the bunk on board (the Private Wagon or Boat); otherwise,
-## riding with an escort, the road inn again when he slept at one last night
-## and can pay, else the best free night: his own camp (by a fire when there
-## is one), the merchants' or a campfire, the deck at sea, or rough.
-static func auto_night(options: Array, save: Dictionary, last := "") -> Dictionary:
+## auto_nights): the bunk on board (the Private Wagon or Boat, a merchant's
+## wagon or boat), or the merchants' campfire on a merchant's ride (#630);
+## otherwise, riding with an escort, the best free night: his own camp (by a
+## fire when there is one), a campfire, the deck at sea, or rough. Riding with
+## an escort asks instead wherever there's an inn (#630; Deovandski: "For
+## Ride with escort, have it only be auto option if there is no inn
+## available"): {} then.
+static func auto_night(options: Array, save: Dictionary, way_id := "") -> Dictionary:
 	for o in options:
-		if str(o.id) == Inn.WAGON:
+		if str(o.id) == Inn.WAGON or str(o.id) == MERCHANTS:
 			return o
-	if last == "inn":
+	if Travel.asks_at_inns(way_id):
 		for o in options:
-			if kind(str(o.id)) == "inn" and int(o.price) <= int(save.get("pearls", 0)):
-				return o
+			if kind(str(o.id)) == "inn":
+				return {}
 	var best := {}
 	var rank := 99
 	for o in options:
