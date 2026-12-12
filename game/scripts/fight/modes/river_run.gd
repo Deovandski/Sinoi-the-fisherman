@@ -2,31 +2,38 @@ extends FightMode
 ## River Run (issue #168, a lane runner like Subway Surfers; chapter 11):
 ## the hooked fish bolts downriver and the river rushes at you from the top
 ## of the box. Swipe left or right to change lane, up to lift the line over a
-## log, down to drop it under a branch. Swipes count mid-move and mid-jump.
-## Bubbles are slack in the line: swim through them.
+## log. Swipes count mid-move and mid-jump. Bubbles are slack in the line:
+## swim through them. (Ducking under branches went in #592; Deovandski:
+## "the only items is jump and evade left-right".) On a controller, L1 and R1
+## change lane and A jumps (#592); the stick flicked left, right or up does
+## the same.
 ##
-## Rocks, logs and branches passed cleanly fill the meter; bubbles fill a
-## little; a snag drains it (no game over, the fish runs on).
+## Rocks and logs passed cleanly fill the meter; bubbles fill a little; a
+## snag drains it (no game over, the fish runs on).
 ##
 ## Seen from an isometric camera (issue #576; Deovandski: "Something akin to
 ## the Tiger Electronics Sonic 3D Blast"): the river runs from the box's
 ## top-right corner to the bottom-left, the fish (its own sprite, or Sinoi in
 ## Dodge the Herd) near the bottom-left. Only the drawing changed: the game
-## still runs in lanes and pixels down the box (lane, o.y, _air, _duck), and
+## still runs in lanes and pixels down the box (lane, o.y, _air), and
 ## the drawing projects (lane, distance, height) onto the box. In the LCD look
 ## (Styles.LCD, the default) it draws its own handheld screen: black segments
 ## that step from slot to slot over a printed backdrop, with faint ghosts of
-## every segment.
+## every segment. How far apart the slots are is the `step` tuning (#592;
+## Deovandski: "too close to the 'jumpiness' of the tiger LCD"): small and
+## nearly smooth on an easy fish, coarser on a hard one, and the fish itself
+## always glides.
 
 const PLAYER_Y := 0.82
 const AIR_TIME := 0.6
 
 var lane := 1
-var obstacles: Array = []   # {lane, y, kind ("rock", "log", "branch", "bubble"), done}
+var obstacles: Array = []   # {lane, y, kind ("rock", "log", "bubble"), done}
 var swipe := Swipe.new()
 var _x := 0.0
 var _air := 0.0     # > 0: over a log
-var _duck := 0.0    # > 0: under a branch
+var _pad_moves: Array[Vector2i] = []   # a controller's moves this frame (#592)
+var _flick := Vector2i.ZERO            # the stick's last flick, until it's let go
 var _spawn := 0.0
 var _hurt := 0.0
 var _bot := []      # queued bot touches: [index, position, pressed]
@@ -54,9 +61,42 @@ func touch(index: int, at: Vector2, pressed: bool) -> float:
 	return 0.0
 
 
+## A controller (#592): L1 and R1 change lane, A jumps.
+func pad_buttons() -> Array:
+	return [JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER, JOY_BUTTON_A]
+
+
+func pad_button(button: int, pressed: bool) -> void:
+	if not pressed or _pad_moves.size() >= 2:
+		return
+	match button:
+		JOY_BUTTON_LEFT_SHOULDER:
+			_pad_moves.append(Vector2i.LEFT)
+		JOY_BUTTON_RIGHT_SHOULDER:
+			_pad_moves.append(Vector2i.RIGHT)
+		JOY_BUTTON_A:
+			_pad_moves.append(Vector2i.UP)
+
+
+## The stick (or d-pad, or arrow keys) flicked left, right or up does the same.
+func pad_axis(stick: Vector2) -> void:
+	var now := Vector2i.ZERO
+	if stick.length() > 0.5:
+		if absf(stick.x) >= absf(stick.y):
+			now = Vector2i(int(signf(stick.x)), 0)
+		elif stick.y < 0.0:
+			now = Vector2i.UP
+	if now != _flick and now != Vector2i.ZERO and _pad_moves.size() < 2:
+		_pad_moves.append(now)
+	_flick = now
+
+
 func _step(delta: float, fingers: Dictionary) -> float:
 	var out := 0.0
-	for d in swipe.step(time, fingers):
+	var moves: Array = swipe.step(time, fingers)
+	moves.append_array(_pad_moves)
+	_pad_moves.clear()
+	for d in moves:
 		match d:
 			Vector2i.LEFT:
 				lane = maxi(lane - 1, 0)
@@ -65,18 +105,11 @@ func _step(delta: float, fingers: Dictionary) -> float:
 			Vector2i.UP:
 				if _air <= 0.0:
 					_air = AIR_TIME
-					_duck = 0.0
 					sfx("tick")
-			Vector2i.DOWN:
-				if _duck <= 0.0:
-					_duck = AIR_TIME
-					_air = 0.0
-					sfx("tock")
 	swipe.taps.clear()
 	lane = mini(lane, lanes() - 1)
 	_x = move_toward(_x, lane_x(lane), delta * side * 3.0)
 	_air = maxf(_air - delta, 0.0)
-	_duck = maxf(_duck - delta, 0.0)
 	_hurt = maxf(_hurt - delta, 0.0)
 	_spawn -= delta
 	if _spawn <= 0.0:
@@ -97,8 +130,8 @@ func _step(delta: float, fingers: Dictionary) -> float:
 				out += num("bubble_fill", 0.03)
 				pop(_spot(), "+", _ink(CYAN))
 				sfx("hit")
-			"rock", "log", "branch":
-				var safe: bool = (o.kind == "log" and _air > 0.0) or (o.kind == "branch" and _duck > 0.0)
+			"rock", "log":
+				var safe: bool = o.kind == "log" and _air > 0.0
 				if safe:
 					pop(_spot(), tr("Nice!"), _ink(GREEN))
 				else:
@@ -133,7 +166,7 @@ func _spawn_row() -> void:
 			_rows.erase(k)
 	var kinds := ["rock"]
 	if rng.randf() < num("mixed", 0.3):
-		kinds = ["log"] if rng.randf() < 0.5 else ["branch"]
+		kinds = ["log"]
 	if kinds[0] == "rock":
 		# Rocks in some lanes, never all: one is always open.
 		var open := rng.randi_range(0, n - 1)
@@ -144,7 +177,7 @@ func _spawn_row() -> void:
 		for i in mini(count, lanes_list.size()):
 			obstacles.append({"lane": lanes_list[i], "y": -8.0, "kind": "rock", "done": false, "row": _row})
 	else:
-		# A log or branch across the whole river: jump it or duck it.
+		# A log across the whole river: jump it.
 		for i in n:
 			obstacles.append({"lane": i, "y": -8.0, "kind": kinds[0], "done": false, "row": _row})
 	if rng.randf() < 0.5:
@@ -166,9 +199,6 @@ func autoplay(_delta: float) -> Dictionary:
 			continue
 		if o.kind == "log" and _air <= 0.0 and py - o.y < lookahead * 0.6:
 			_queue(Vector2(0, -16))
-			break
-		if o.kind == "branch" and _duck <= 0.0 and py - o.y < lookahead * 0.6:
-			_queue(Vector2(0, 16))
 			break
 		if o.kind == "rock" and int(o.lane) == lane:
 			var blocked := {}
@@ -476,22 +506,6 @@ func _log(v: float, ink := Color(0, 0, 0, 0)) -> void:
 		_add_line(_p(0.3, v, z + 5.0), _p(n - 0.4, v, z + 5.0), Color("8f563b"))
 
 
-func _branch(v: float, ink := Color(0, 0, 0, 0)) -> void:
-	var solid := ink.a > 0.0
-	var n := float(lanes())
-	_add_box(-1.75, v - 0.15, -1.45, v + 0.15, 6.0, 18.0, ink if solid else _c.trunk, ink if solid else _c.trunk, ink if solid else _c.trunk_d)
-	_add_box(-1.6, v - 0.12, n - 0.1, v + 0.12, 14.0, 16.0, ink if solid else Color("8f563b"), ink if solid else Color("663931"), ink if solid else Color("663931"))
-	if solid:
-		for i in range(0, lanes(), 2):
-			_add_disc(_p(i + 0.6, v, 18.0), 3.0, ink)
-		return
-	for i in lanes() + 1:
-		var p := _p(i - 0.3 + (i % 2) * 0.3, v - (i % 2) * 0.15, 18.0)
-		_add_disc(p, 4.0, _c.leaf_d)
-		_add_disc(p - Vector2.ONE, 2.0, _c.leaf)
-		_add_dot(p - Vector2(2, 2), _c.leaf_l)
-
-
 func _bubble(u: float, v: float, ink := Color(0, 0, 0, 0)) -> void:
 	var solid := ink.a > 0.0
 	var p := _p(u, v, 4.0 + roundf(sin(time * 5.0 + v)))
@@ -506,14 +520,14 @@ func _lift() -> float:
 
 
 ## The fish (or the land game's hero) at u, facing down-left: lifted off its
-## shadow over a log, only its fin showing under a branch. A picture, so the
+## shadow over a log. A picture, so the
 ## list so far is drawn first.
-func _swimmer(u: float, z: float, diving: bool, alpha := 1.0, ink := false) -> void:
+func _swimmer(u: float, z: float, alpha := 1.0, ink := false) -> void:
 	var art: Texture2D = hero if hero != null else fish_art
 	var p := _p(u, PV, z)
 	if art == null:
 		# No art (a test): the old orange dot.
-		_add_disc(p - Vector2(0, 4), 1.5 if diving else 4.0, Color(INK if ink else Color("feae34"), alpha))
+		_add_disc(p - Vector2(0, 4), 4.0, Color(INK if ink else Color("feae34"), alpha))
 		return
 	_flush()
 	if ink:
@@ -521,12 +535,7 @@ func _swimmer(u: float, z: float, diving: bool, alpha := 1.0, ink := false) -> v
 	var tint := Color(1, 1, 1, alpha)
 	# Its art at its own size on the box (pixel for pixel), whatever the box's scale.
 	var size := art.get_size() / _k()
-	if diving:
-		# Only the top rows: the fin above the water.
-		var rows := art.get_height() * 6.0 / 16.0
-		_cv.draw_texture_rect_region(art, Rect2(p + Vector2(size.x / 2.0, -rows / _k()), Vector2(-size.x, rows / _k())), Rect2(0, 1, art.get_width(), rows), tint)
-	else:
-		_cv.draw_texture_rect(art, Rect2(p + Vector2(size.x / 2.0, -size.y * 0.75), Vector2(-size.x, size.y)), false, tint)
+	_cv.draw_texture_rect(art, Rect2(p + Vector2(size.x / 2.0, -size.y * 0.75), Vector2(-size.x, size.y)), false, tint)
 
 
 static func _silhouette(tex: Texture2D) -> Texture2D:
@@ -550,34 +559,26 @@ static func _silhouette(tex: Texture2D) -> Texture2D:
 func _draw_pixel() -> void:
 	var n := float(lanes())
 	var u_fish := _u_fish()
-	# Shadows on the water: a branch's, and the fish's own while it jumps.
-	for o in obstacles:
-		if o.kind == "branch" and int(o.lane) == 0:
-			var v := _v_of(o.y)
-			_add_quad(0, v - 0.35, n, v + 0.25, 0.0, _c.shade)
+	# The fish's shadow on the water while it jumps.
 	if _air > 0.0:
 		_add_quad(u_fish - 0.3, PV - 0.2, u_fish + 0.3, PV + 0.2, 0.0, _c.shade)
-	# The wake behind the fish, and a ring where it dived.
+	# The wake behind the fish.
 	for k in range(1, 4):
 		_add_dot(_p(u_fish + (0.2 if (k + int(time * 8.0)) % 2 == 1 else -0.2), PV - k * 0.45), _c.foam)
-	if _duck > 0.0:
-		var r := _p(u_fish, PV)
-		for a in 10:
-			_add_dot(r + Vector2(cos(a * 0.628) * 7.0, sin(a * 0.628) * 3.5), _c.foam)
 	# The pieces in the river and the fish, back to front.
 	var items: Array = []
 	for o in obstacles:
-		if (o.kind == "log" or o.kind == "branch") and int(o.lane) != 0:
+		if o.kind == "log" and int(o.lane) != 0:
 			continue   # one piece across the river is drawn for its row
 		var v := _v_of(o.y)
-		var across: bool = o.kind == "log" or o.kind == "branch"
+		var across: bool = o.kind == "log"
 		items.append({"o": o, "v": v, "key": INF if across else int(o.lane) + 0.5 + v, "across": across})
 	items.append({"fish": true, "v": PV + (0.6 if _air > 0.0 else 0.0), "key": u_fish + PV + (2.0 if _air > 0.0 else 0.0), "across": false})
 	items.sort_custom(func(a, b): return a.v < b.v if (a.across or b.across) else a.key < b.key)
 	for it in items:
 		if it.has("fish"):
 			var blink := _hurt > 0.0 and fmod(time, 0.15) > 0.08
-			_swimmer(u_fish, _lift(), _duck > 0.0, 0.4 if blink else 1.0)
+			_swimmer(u_fish, _lift(), 0.4 if blink else 1.0)
 			continue
 		var o: Dictionary = it.o
 		match str(o.kind):
@@ -585,8 +586,6 @@ func _draw_pixel() -> void:
 				_rock(int(o.lane) + 0.5, it.v, int(o.lane))
 			"log":
 				_log(it.v)
-			"branch":
-				_branch(it.v)
 			"bubble":
 				if not o.done:
 					_bubble(int(o.lane) + 0.5, it.v)
@@ -599,8 +598,14 @@ func _slots() -> Array:
 	var v := PV
 	while v > -3.0:
 		out.append(v)
-		v -= 1.6
+		v -= _step_v()
 	return out
+
+
+## How far apart the LCD's slots are, down the river (#592): `step` in the
+## tuning, from nearly smooth on an easy fish to a few steps on a hard one.
+func _step_v() -> float:
+	return clampf(num("step", 0.6), 0.15, 1.6)
 
 
 func _slot(v: float) -> float:
@@ -612,27 +617,27 @@ func _slot(v: float) -> float:
 
 
 func _build_ghosts() -> Array:
-	var ghost := Color(INK, 0.05)
+	# Closer slots overlap, so each ghost is fainter: the print looks the same.
+	var ghost := Color(INK, 0.05 * clampf(_step_v() / 1.6, 0.2, 1.0))
 	for v in _slots():
 		_log(v, ghost)
-		_branch(v, ghost)
 		for l in lanes():
 			_rock(l + 0.5, v, l, ghost)
 	return _take()
 
 
 func _draw_lcd() -> void:
-	var key := str(lanes())
+	var key := "%d %.2f" % [lanes(), _step_v()]
 	if key != _ghost_key:
 		_ghost_key = key
 		_ghost_mesh = _build_ghosts()
 	_emit(_ghost_mesh)
 	for l in lanes():
-		_swimmer(l + 0.5, 0.0, false, 0.05, true)
-		_swimmer(l + 0.5, 12.0, false, 0.05, true)
+		_swimmer(l + 0.5, 0.0, 0.05, true)
+		_swimmer(l + 0.5, 12.0, 0.05, true)
 	var on: Array = []
 	for o in obstacles:
-		if (o.kind == "log" or o.kind == "branch") and int(o.lane) != 0:
+		if o.kind == "log" and int(o.lane) != 0:
 			continue
 		if o.kind == "bubble" and o.done:
 			continue
@@ -647,9 +652,9 @@ func _draw_lcd() -> void:
 				_rock(int(o.lane) + 0.5, pair[1], int(o.lane), INK)
 			"log":
 				_log(pair[1], INK)
-			"branch":
-				_branch(pair[1], INK)
 			"bubble":
 				_bubble(int(o.lane) + 0.5, pair[1], INK)
 	if not (_hurt > 0.0 and fmod(time, 0.3) > 0.15):
-		_swimmer(lane + 0.5, 12.0 if _air > 0.0 else 0.0, _duck > 0.0, 1.0, true)
+		# The fish glides between lanes and arcs over a log (#592), as in
+		# the full-colour look, rather than jumping from segment to segment.
+		_swimmer(_u_fish(), _lift(), 1.0, true)

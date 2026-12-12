@@ -40,6 +40,7 @@ func _initialize() -> void:
 	_aim_assist()
 	_no_hold()
 	_easier()
+	_own_buttons()
 	_pad.fake = {}
 	_pad.use("touch")
 	if _failures == 0:
@@ -265,6 +266,26 @@ func _easier() -> void:
 	_pad.use("touch")
 	_run(stage, 0.05)
 	_check(is_equal_approx(stage.mode.difficulty, base), "easier: back to its own on touch")
+	_pad.fake = {}
+	stage.free()
+
+
+## River Run on its own buttons (#592): R1 a lane right, A a jump, through
+## the stage, with no cursor.
+func _own_buttons() -> void:
+	_pad.use("pad")
+	var stage := _stage("river_run")
+	_pad.fake = {"stick1": Vector2.ZERO, "stick2": Vector2.ZERO, "down1": false, "down2": false}
+	_run(stage, 0.1)
+	var start: int = stage.mode.lane
+	_pad.fake["button%d" % JOY_BUTTON_RIGHT_SHOULDER] = true
+	_run(stage, 0.1)
+	_check(stage.mode.lane == start + 1 and stage.cursors().is_empty(), "own buttons: R1 moves River Run a lane right, no cursor")
+	_pad.fake["button%d" % JOY_BUTTON_RIGHT_SHOULDER] = false
+	_pad.fake["button%d" % JOY_BUTTON_A] = true
+	_run(stage, 0.05)
+	_check(stage.mode._air > 0.0, "own buttons: A jumps")
+	_check(stage.finger_glyphs(1).size() == 3, "own buttons: the intro card shows L1, R1 and A")
 	_pad.fake = {}
 	stage.free()
 

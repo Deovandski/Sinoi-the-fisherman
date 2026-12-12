@@ -429,6 +429,24 @@ func face_down(b: int) -> bool:
 	return FACE_KEYS.has(b) and Input.is_physical_key_pressed(FACE_KEYS[b])
 
 
+## Keys for the buttons a game plays on (#592): Q and E for L1 and R1, and
+## Space as well as K for A.
+const BUTTON_KEYS := {JOY_BUTTON_LEFT_SHOULDER: [KEY_Q], JOY_BUTTON_RIGHT_SHOULDER: [KEY_E], JOY_BUTTON_A: [KEY_K, KEY_SPACE]}
+
+
+## Whether a game's own button is down (#592), on any controller or its key.
+func button_down(b: int) -> bool:
+	if fake.has("button%d" % b):
+		return fake["button%d" % b]
+	for device in Input.get_connected_joypads():
+		if Input.is_joy_button_pressed(device, b):
+			return true
+	for key in BUTTON_KEYS.get(b, []):
+		if Input.is_physical_key_pressed(key):
+			return true
+	return false
+
+
 ## True while a fight reads the face buttons as notes, so B isn't Back.
 func _face_fight() -> bool:
 	for stage in get_tree().get_nodes_in_group("fight_stage"):

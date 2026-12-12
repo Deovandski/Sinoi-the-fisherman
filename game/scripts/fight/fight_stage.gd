@@ -457,6 +457,23 @@ func gap() -> float:
 	return _gap
 
 
+## The finger gap is for fingers only (#592; Deovandski: "The finger gap
+## mechanic is only needed on touch"): a mouse points and a controller's
+## cursor sits right where they play, so the gap is 0 for them and the band
+## under the box isn't drawn. Changed only while nothing is pressed, so a
+## finger never jumps.
+func on_touch() -> bool:
+	var pad := _pad()
+	return pad == null or pad.kind == "touch"
+
+
+func _refresh_gap() -> void:
+	var want := FightCatalog.gap(mode.id) if on_touch() else 0.0
+	if want != _gap and _touches.is_empty():
+		_gap = want
+		_overlay.queue_redraw()
+
+
 ## How fast the fight runs (1.0 normal).
 func speed() -> float:
 	return FightCatalog.speed()
@@ -467,9 +484,10 @@ func _set_mode(new_mode: FightMode) -> void:
 		_release_pad_touches(false)
 	mode = new_mode
 	_eased = -1.0
+	_buttons_held.clear()
 	mode.side = _side
 	_apply_look()
-	_gap = FightCatalog.gap(mode.id)
+	_gap = FightCatalog.gap(mode.id) if on_touch() else 0.0
 	_helper = null
 	_cursor.clear()
 	_assisted.clear()
@@ -525,6 +543,7 @@ func _process(delta: float) -> void:
 			queue_redraw()
 			_overlay.queue_redraw()
 		return
+	_refresh_gap()
 	# Every frame, so the clock keeps learning the phone's normal frame.
 	var game_delta := _clock.step(delta) * speed()
 	_preview.visible = _intro_left > 0.0
@@ -642,6 +661,10 @@ func _pad_fingers(delta: float) -> void:
 			_press(PAD_FINGER + n - 1, _cursor_stage(n), false)
 		_cursor_down.clear()
 		_cursor.clear()
+		_release_buttons()
+		return
+	if not mode.pad_buttons().is_empty():
+		_pad_buttons(pad)
 		return
 	if mode.face_buttons():
 		_pad_face(pad)
@@ -723,6 +746,36 @@ func _pad_face(pad: Node) -> void:
 			_cursor_down.erase(key)
 			if _touches.has(index):
 				_press(index, _touches[index], false)
+
+
+## A game's own buttons (#592): each listed button tells the game as it goes
+## down and up, and the stick goes to it every frame.
+var _buttons_held := {}   # button -> true
+
+
+func _pad_buttons(pad: Node) -> void:
+	var move: Vector2 = pad.stick(1)
+	var other: Vector2 = pad.stick(2)
+	if other.length() > move.length():
+		move = other
+	mode.pad_axis(move if playing_now() else Vector2.ZERO)
+	for b: int in mode.pad_buttons():
+		var down: bool = pad.button_down(b)
+		if down != _buttons_held.has(b):
+			if down:
+				_buttons_held[b] = true
+			else:
+				_buttons_held.erase(b)
+			if playing_now():
+				mode.pad_button(b, down)
+
+
+func _release_buttons() -> void:
+	if mode != null:
+		mode.pad_axis(Vector2.ZERO)
+	for b in _buttons_held.keys():
+		mode.pad_button(b, false)
+	_buttons_held.clear()
 
 
 ## A point easier on a controller where pad_play.json says so (#590);
@@ -1056,6 +1109,8 @@ func _draw_finger_band() -> void:
 		mode.draw_dpad(_overlay, band)
 		_overlay.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 		return
+	if not on_touch():
+		return   # no finger band for a mouse or a controller (#592)
 	if band > 0.0:
 		var strip := Rect2(Vector2(box.position.x, box.end.y), Vector2(box.size.x, band))
 		_overlay.draw_rect(strip, Color(1, 1, 1, 0.04 if _gap > 0.0 else 0.015))
@@ -1200,6 +1255,12 @@ func pad_glyphs_shown() -> bool:
 ## game takes either stick and any finger button, so it shows finger 1's.
 func finger_glyphs(n: int) -> Array:
 	var out := []
+	if mode != null and not mode.pad_buttons().is_empty():
+		# A game on its own buttons (#592): those buttons, in one group.
+		if n == 1:
+			for b in mode.pad_buttons():
+				out.append(ButtonGlyph.tex(["button", b]))
+		return out
 	out.append_array(ButtonGlyph.named("stick%d" % n))
 	var button := ButtonGlyph.for_action("finger_%d" % n)
 	if button != null:

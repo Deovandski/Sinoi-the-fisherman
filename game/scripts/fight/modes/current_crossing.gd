@@ -1,8 +1,10 @@
 extends FightMode
 ## Current Crossing (issue #168, Crossy Road style; chapter 11): the hooked
 ## fish has to cross rows of current carrying driftwood and little boats.
-## Tap to hop forward a row, swipe left or right to sidestep, swipe down to
-## hop back. Waiting too long on a row lets the current drag at the line.
+## Played on four arrows under the box, like Wake Trail (#592): up hops
+## forward a row, left and right sidestep, down hops back, one hop a press.
+## On a controller the stick or the d-pad presses them. Waiting too long on a
+## row lets the current drag at the line.
 ##
 ## Each new row reached fills the meter, the far bank fills more; a bump
 ## knocks the fish back a row and drains it.
@@ -13,11 +15,12 @@ const ROWS := 7   # 0 = near bank, ROWS - 1 = far bank
 var col := 3
 var row := 0
 var lanes: Array = []   # per row: {dir, speed, items: [x start, width]}
-var swipe := Swipe.new()
+var _held := Vector2.ZERO   # the arrow under a finger
+var _bot_wait := 0.0
+var _bot_down := false
 var _best := 0
 var _wait := 0.0
 var _hurt := 0.0
-var _bot := []
 
 
 func cell() -> float:
@@ -68,26 +71,35 @@ func row_y(r: int) -> float:
 	return side - (r + 0.5) * cell()
 
 
-func touch(index: int, at: Vector2, pressed: bool) -> float:
-	swipe.touch(index, at, pressed)
-	return 0.0
+func dpad() -> bool:
+	return true
+
+
+func held_arrow() -> Vector2:
+	return _held
 
 
 func _step(delta: float, fingers: Dictionary) -> float:
 	var out := 0.0
+	# One hop for each arrow pressed (only the arrows count, never the box).
+	var band := FightCatalog.box_gap()
+	var now := Vector2.ZERO
+	for p in fingers.values():
+		var dir := dpad_at(p, band)
+		if dir != Vector2.ZERO:
+			now = dir
 	var moves: Array = []
-	for d in swipe.step(time, fingers):
-		moves.append(d)
-	for t in swipe.taps:
-		moves.append(Vector2i.UP)
-	swipe.taps.clear()
+	if now != Vector2.ZERO and now != _held:
+		# The pad's y runs down the screen: the up arrow is forward.
+		moves.append(Vector2i(roundi(now.x), -roundi(now.y)))
+	_held = now
 	for d in moves:
 		var nr := row
 		var nc := col
 		match d:
-			Vector2i.UP:
+			Vector2i(0, 1):
 				nr += 1
-			Vector2i.DOWN:
+			Vector2i(0, -1):
 				nr -= 1
 			Vector2i.LEFT:
 				nc -= 1
@@ -132,31 +144,27 @@ func has_autoplay() -> bool:
 	return true
 
 
-func autoplay(_delta: float) -> Dictionary:
-	if not _bot.is_empty():
-		var s: Array = _bot.pop_front()
-		if s.is_empty():
-			return {}
-		return {"touches": [s]} if s.size() == 3 else {"fingers": {0: s[0]}}
-	if _hurt > 0.5:
-		return {}
+## The CPU presses an arrow for a frame, then waits BOT_STEP before its next
+## move (#592; Deovandski: "The demo player is playing the game too fast.
+## Slow that down by 50%": it used to move about every 0.075 s).
+func autoplay(delta: float) -> Dictionary:
+	if _bot_down:
+		_bot_down = false
+		return {"fingers": {}}
+	_bot_wait -= delta
+	if _bot_wait > 0.0 or _hurt > 0.5:
+		return {"fingers": {}}
+	_bot_wait = BOT_STEP
 	var move := _plan()
-	var at := center()
-	match move:
-		Vector2i.UP:
-			_bot = [[0, at, false], [], [], []]
-			return {"touches": [[0, at, true]]}
-		Vector2i.ZERO:
-			_bot = [[], [], [], [], []]
-			return {}
-		_:
-			_swipe(Vector2(move) * 16.0)
-	return {}
+	if move == Vector2i.ZERO:
+		return {"fingers": {}}
+	_bot_down = true
+	return {"fingers": {0: dpad_spot(Vector2(move), FightCatalog.box_gap())}}
 
 
 ## Looks a few seconds ahead, one move every BOT_STEP, for the safe way that
 ## gets furthest across soonest, and returns its first move.
-const BOT_STEP := 0.1
+const BOT_STEP := 0.15
 const BOT_STEPS := 30
 
 
@@ -192,11 +200,6 @@ func _safe(c: Vector2i, t: float) -> bool:
 		if _blocked(c.y, col_x(c.x), t + i * BOT_STEP * 0.3):
 			return false
 	return true
-
-
-func _swipe(move: Vector2) -> void:
-	var from := center()
-	_bot = [[0, from, true], [from + move * 0.5], [from + move], [0, from + move, false]]
 
 
 func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:

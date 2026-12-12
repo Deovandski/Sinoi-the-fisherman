@@ -23,6 +23,10 @@ func _init() -> void:
 			_check(idle < good - 0.3, "%s at %d: doing nothing does worse (%.2f vs %.2f)" % [id, int(d * 10), idle, good])
 	_test_swipe()
 	_test_river_run()
+	_test_river_run_592()
+	_test_crossing_arrows()
+	_test_steer_on_shoulders()
+	_test_wave_ride_buttons()
 	_test_leap_run()
 	_test_depth_slider()
 	_test_ice_jig_rhythm()
@@ -87,6 +91,114 @@ func _test_river_run() -> void:
 	m.step(DT, {0: Vector2(60, 60)})
 	m.step(DT, {0: Vector2(60, 45)})
 	_check(m._air > 0.0, "river run: a swipe up lifts the line over logs")
+
+
+## Issue #592: no more branches to duck; L1/R1 change lane and A jumps; the
+## LCD's steps are smaller on an easy fish.
+func _test_river_run_592() -> void:
+	var m := FightCatalog.create("river_run", SIDE, {"seed": 3}, 1.0)
+	for f in 1200:
+		m.step(DT, {})
+	var kinds := {}
+	for o in m.obstacles:
+		kinds[o.kind] = true
+	_check(not kinds.has("branch"), "river run: no branches to duck under (kinds %s)" % [kinds.keys()])
+	var r := FightCatalog.create("river_run", SIDE, {"seed": 3}, 0.5)
+	var start: int = r.lane
+	r.pad_button(JOY_BUTTON_RIGHT_SHOULDER, true)
+	r.step(DT, {})
+	_check(r.lane == start + 1, "river run: R1 moves a lane right")
+	r.pad_button(JOY_BUTTON_LEFT_SHOULDER, true)
+	r.step(DT, {})
+	_check(r.lane == start, "river run: L1 moves a lane left")
+	r.pad_button(JOY_BUTTON_A, true)
+	r.step(DT, {})
+	_check(r._air > 0.0, "river run: A jumps")
+	r.pad_axis(Vector2(-1, 0))
+	r.step(DT, {})
+	r.pad_axis(Vector2(-1, 0))
+	r.step(DT, {})
+	_check(r.lane == start - 1, "river run: the stick flicked left moves one lane, held or not")
+	var m0: float = r.num("step", 0.0)
+	_check(FightCatalog.create("river_run", SIDE, {}, 0.0)._step_v() < FightCatalog.create("river_run", SIDE, {}, 1.0)._step_v() and m0 < 1.6, "river run: the LCD steps are smaller on an easy fish, all smaller than the old 1.6")
+
+
+## Issue #592: Current Crossing plays on Wake Trail's arrows; the CPU moves
+## at half its old pace.
+func _test_crossing_arrows() -> void:
+	var m := FightCatalog.create("current_crossing", SIDE, {"seed": 2}, 0.0)
+	var band := FightCatalog.box_gap()
+	_check(m.dpad(), "current crossing: played on arrows")
+	m.step(DT, {0: Vector2(SIDE / 2.0, SIDE / 2.0)})
+	_check(m.row == 0, "current crossing: a touch in the box does nothing")
+	m.step(DT, {0: m.dpad_spot(Vector2.UP, band)})
+	_check(m.row == 1, "current crossing: the up arrow hops forward")
+	m.step(DT, {0: m.dpad_spot(Vector2.UP, band)})
+	_check(m.row == 1, "current crossing: one hop a press, not one a frame")
+	m.step(DT, {})
+	m.step(DT, {0: m.dpad_spot(Vector2.DOWN, band)})
+	_check(m.row == 0, "current crossing: the down arrow hops back")
+	var c: int = m.col
+	m.step(DT, {})
+	m.step(DT, {0: m.dpad_spot(Vector2.LEFT, band)})
+	_check(m.col == c - 1, "current crossing: the left arrow sidesteps")
+	# The CPU: presses in 3 s.
+	var bot := FightCatalog.create("current_crossing", SIDE, {"seed": 2}, 0.0)
+	var presses := 0
+	var was := false
+	for f in int(3.0 / DT):
+		var a: Dictionary = bot.autoplay(DT)
+		var down: bool = not (a.get("fingers", {}) as Dictionary).is_empty()
+		if down and not was:
+			presses += 1
+		was = down
+		bot.step(DT, a.get("fingers", {}))
+	_check(presses <= int(3.0 / 0.15) + 1, "current crossing: the CPU moves at most every 0.15 s (%d presses in 3 s)" % presses)
+
+
+## Issue #592: Deep Drop and Coral Spiral steer on L1/R1 and the stick.
+func _test_steer_on_shoulders() -> void:
+	var d := FightCatalog.create("deep_drop", SIDE, {"seed": 2}, 0.5)
+	d.step(DT, {})
+	var x0: float = d.lure_x
+	d.pad_button(JOY_BUTTON_RIGHT_SHOULDER, true)
+	for f in 30:
+		d.step(DT, {})
+	_check(d.lure_x > x0 + 5.0, "deep drop: R1 moves the slider right (%.0f -> %.0f)" % [x0, d.lure_x])
+	d.pad_button(JOY_BUTTON_RIGHT_SHOULDER, false)
+	var x1: float = d.lure_x
+	d.pad_axis(Vector2(-1, 0))
+	for f in 30:
+		d.step(DT, {})
+	_check(d.lure_x < x1 - 5.0, "deep drop: the stick left moves it left")
+	var c := FightCatalog.create("coral_spiral", SIDE, {"seed": 2}, 0.5)
+	c.step(DT, {})
+	var o0: float = c.offset
+	c.pad_button(JOY_BUTTON_LEFT_SHOULDER, true)
+	for f in 10:
+		c.step(DT, {})
+	_check(absf(c.offset - o0) > 3.0, "coral spiral: L1 turns the rings")
+	c.pad_button(JOY_BUTTON_LEFT_SHOULDER, false)
+	var o1: float = c.offset
+	c.pad_axis(Vector2(1, 0))
+	for f in 10:
+		c.step(DT, {})
+	_check(absf(c.offset - o1) > 3.0, "coral spiral: the left stick turns them too")
+
+
+## Issue #592: Wave Ride's accelerator on L1, its dive on A.
+func _test_wave_ride_buttons() -> void:
+	var w := FightCatalog.create("wave_ride", SIDE, {"seed": 2}, 0.5)
+	w.pad_button(JOY_BUTTON_LEFT_SHOULDER, true)
+	w.step(DT, {})
+	_check(w.control == w.ACCEL, "wave ride: L1 is the accelerator")
+	w.pad_button(JOY_BUTTON_LEFT_SHOULDER, false)
+	w.pad_button(JOY_BUTTON_A, true)
+	w.step(DT, {})
+	_check(w.control == w.DIVE, "wave ride: A is the dive")
+	w.pad_button(JOY_BUTTON_A, false)
+	w.step(DT, {})
+	_check(w.control == w.NONE, "wave ride: let go and it's neither")
 
 
 func _test_leap_run() -> void:
