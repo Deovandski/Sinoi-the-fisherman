@@ -115,6 +115,13 @@ func _screen(code: String, name: String) -> void:
 func _popups(code: String, name: String, screen: Node) -> void:
 	var save: Dictionary = SaveManager.data
 	match name:
+		"debug":
+			# Each group's options (issue #564: the list shows only the groups).
+			for g in screen.GROUPS:
+				screen.show_group(g)
+				await _frames()
+				_check(code, "debug › " + str(g), screen)
+			screen.show_group("")
 		"main":
 			await _popup(code, "main › Settings", SettingsPanel.show_for(screen))
 			await _popup(code, "main › Money", MoneyInfo.show_for(screen, 18273))
