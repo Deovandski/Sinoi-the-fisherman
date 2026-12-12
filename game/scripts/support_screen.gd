@@ -9,9 +9,9 @@ extends Control
 ##   Website and AI info buttons), under the game's menu art;
 ## - his photo on the throne, who brings you the game, and links to
 ##   deovandski.com and Wizard Deo Solutions.
-## Everything fits on one phone screen without scrolling (issue #331): the
-## pictures are small, every one cut to 16:9, and the column sits in the
-## middle (it still scrolls on a very short screen). The cast and the throne
+## A carousel, one section a page (issue #572; Deovandski: "a carousel style
+## on the support us page instead of the current scroll"): ‹ › and dots,
+## swipe, L1/R1. Each picture is cut to 16:9 and takes most of the width. The cast and the throne
 ## are painted art and a photo, and the menu art is shrunk, so all three are
 ## drawn smooth (linear filtering).
 
@@ -20,10 +20,10 @@ const CAST := "res://assets/credits/husbandoutworld_cast.jpg"
 ## The main menu's sky, series logo and title, captured at 4x and cut to the
 ## top 16:9 (issue #331: "crop it to upper top").
 const MENU := "res://assets/credits/sinoi_menu.png"
-## How wide the pictures are, as a share of the column.
-const PICTURE_SHARE := 0.5
+## How wide the pictures are, as a share of the page.
+const PICTURE_SHARE := 0.9
 
-var _box: VBoxContainer
+var _carousel: Carousel
 
 
 func _ready() -> void:
@@ -44,36 +44,35 @@ func _ready() -> void:
 	var title := UiParts.line(tr("Support us"), 9, Color("f3e3b3"))
 	top.add_child(title)
 
-	var scroll := ScrollContainer.new()
-	scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
-	scroll.offset_left = 6
-	scroll.offset_right = -6
-	scroll.offset_top = 18
-	scroll.offset_bottom = -2
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	add_child(scroll)
-	_box = VBoxContainer.new()
-	_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_box.add_theme_constant_override("separation", 3)
-	_box.alignment = BoxContainer.ALIGNMENT_CENTER
-	_box.size_flags_vertical = Control.SIZE_EXPAND_FILL   # in the middle of the screen
-	scroll.add_child(_box)
+	_carousel = Carousel.new()
+	_carousel.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_carousel.offset_left = 2
+	_carousel.offset_right = -2
+	_carousel.offset_top = 18
+	_carousel.offset_bottom = -3
+	add_child(_carousel)
 
 	# The series first (Deovandski, 2026-12-03: "so it's not as self-aggrandizing").
 	# Each picture is cut to 16:9; the number says where the cut sits (0 the top, 1 the bottom).
-	_box.add_child(_picture(CAST, tr("The cast of A Husband Out of This World, bowing under the title"), 0.35))
-	_box.add_child(_words(tr(Credits.support_screen("series"))))
-	_box.add_child(_links([[tr("Read it free"), "series"], [tr("eBooks on Amazon"), "amazon"]]))
-	_box.add_child(_rule())
+	_carousel.add_page(_page(_picture(CAST, tr("The cast of A Husband Out of This World, bowing under the title"), 0.35),
+		tr(Credits.support_screen("series")), [[tr("Read it free"), "series"], [tr("eBooks on Amazon"), "amazon"]]))
 	# Then the game's own website (issue #331).
-	_box.add_child(_picture(MENU, tr("The game's main menu: the A Husband Out of This World logo over a sunset sky, and the title Sinoi the Fisherman"), 0.0))
-	_box.add_child(_words(tr(Credits.support_screen("website"))))
-	_box.add_child(_links([[tr("Visit the website"), "website"]]))
-	_box.add_child(_rule())
+	_carousel.add_page(_page(_picture(MENU, tr("The game's main menu: the A Husband Out of This World logo over a sunset sky, and the title Sinoi the Fisherman"), 0.0),
+		tr(Credits.support_screen("website")), [[tr("Visit the website"), "website"]]))
 	# Then who brings you the game.
-	_box.add_child(_picture(THRONE, tr("Deovandski on a throne, in a yellow dragon robe, between two attendants in blue"), 0.4))
-	_box.add_child(_words(tr(Credits.support_screen("maker"))))
-	_box.add_child(_links([[tr("deovandski.com"), "deovandski"], [tr("Wizard Deo Solutions"), "wizard_deo"]]))
+	_carousel.add_page(_page(_picture(THRONE, tr("Deovandski on a throne, in a yellow dragon robe, between two attendants in blue"), 0.4),
+		tr(Credits.support_screen("maker")), [[tr("deovandski.com"), "deovandski"], [tr("Wizard Deo Solutions"), "wizard_deo"]]))
+
+
+## One page: the picture, the words and the links, in the middle of the page.
+func _page(picture: Control, words: String, links: Array) -> VBoxContainer:
+	var page := VBoxContainer.new()
+	page.alignment = BoxContainer.ALIGNMENT_CENTER
+	page.add_theme_constant_override("separation", 4)
+	page.add_child(picture)
+	page.add_child(_words(words))
+	page.add_child(_links(links))
+	return page
 
 
 ## A picture cut to 16:9 (`at`: where the cut sits, 0 the top, 1 the bottom),
@@ -130,10 +129,3 @@ func _links(pairs: Array) -> HFlowContainer:
 		b.pressed.connect(func(): Credits.open_url(url))
 		row.add_child(b)
 	return row
-
-
-func _rule() -> ColorRect:
-	var r := ColorRect.new()
-	r.color = Color("2c4a66")
-	r.custom_minimum_size = Vector2(0, 1)
-	return r
