@@ -1135,17 +1135,60 @@ def menu_frame(i, boat=True, sky="sunset"):
             put(img, x, y, "white")
     if not boat:
         return img
-    # The boat, bobbing, with Sinoi asleep in it.
-    bob = (0, 1, 1, 0)[i]
+    # The old one-picture menu (Dev Mode and the website hero now layer it):
+    # the sky and sea, then his rod, Sinoi, and the boat over him.
+    for layer in (menu_rod_frame(i, "light", "pearl"), menu_sinoi_frame(i), menu_hull_frame(i)):
+        img.alpha_composite(layer)
+    return img
+
+
+# --- The home screen's layers (issue #702) -----------------------------------------------
+# Deovandski (2026-12-12): "the boat that appears on the main menu should link up with the
+# boat color the user has picked. Let's have the fishing rod also map into the current best
+# rod the player has bought." So the boat, Sinoi and his rod are their own sheets, laid over
+# the sky like the sky's own canvas (240 x 440, the same frames): the game paints the hull
+# with the boat paint (BoatPaint) and picks the rod's tag by the rod he carries.
+
+def _menu_bob(i):
+    return (0, 1, 1, 0)[i]
+
+
+def menu_rod_frame(i, weight, ball):
+    """His rod propped at the stern: thicker for a heavier rod, wrapped and capped in its ball's colours (like the
+    backpack's rod icons, GEAR_BALLS)."""
+    img = new(MENU_W, MENU_H)
+    bob = _menu_bob(i)
     by = 306 + bob
     bx = 70
-    # His rod, propped up at the stern, its line down into the water.
-    line(img, bx + 70, by - 6, bx + 92, by - 34, "tan")
-    line(img, bx + 71, by - 6, bx + 93, by - 34, "wood")
+    light, dark = GEAR_BALLS[ball]
+    # The blank: tan and wood, a pixel thicker for medium, two for heavy.
+    extra = {"light": 0, "medium": 1, "heavy": 2}[weight]
+    for k in range(2 + extra):
+        line(img, bx + 70 + (k + 1) // 2 * (1 if k % 2 else 0), by - 6 + k // 2, bx + 92, by - 34, "wood" if k % 2 else "tan")
+    # Wraps along it in the ball's colours, and the ball on the butt.
+    for lo, hi, c in ((0.28, 0.36, light), (0.36, 0.4, dark), (0.55, 0.63, light), (0.63, 0.67, dark), (0.84, 1.0, light)):
+        for step in range(13):
+            t = lo + (hi - lo) * step / 12
+            put(img, round(bx + 70 + 22 * t), round(by - 6 - 28 * t), c)
+            if extra:
+                put(img, round(bx + 71 + 22 * t), round(by - 6 - 28 * t), c)
+    disc(img, bx + 69, by - 5, 1.4 + 0.4 * extra, light)
+    put(img, bx + 69, by - 4, dark)
+    if weight == "heavy" and ball == "sapphire":   # the legend rod: a gold tip
+        put(img, bx + 92, by - 34, "gold")
+        put(img, bx + 91, by - 33, "gold")
+    # The line into the water, and the float.
     line(img, bx + 92, by - 34, bx + 98, by + 14, "grey_lt")
     put(img, bx + 98, by + 14 - bob, "red")
     put(img, bx + 98, by + 15 - bob, "white")
-    # Sinoi lying back, head on the bow, feet up on the stern.
+    return img
+
+
+def menu_sinoi_frame(i):
+    """Sinoi lying back in the boat, head on the bow, feet up on the stern, his Steen bobbing."""
+    img = new(MENU_W, MENU_H)
+    by = 306 + _menu_bob(i)
+    bx = 70
     breath = (0, 1, 1, 0)[i]
     for x in range(bx + 18, bx + 56):                     # overalls
         for y in range(by - 10 - (breath if 26 < x - bx < 44 else 0), by - 4):
@@ -1154,7 +1197,6 @@ def menu_frame(i, boat=True, sky="sunset"):
     rect(img, bx + 64, by - 12, bx + 67, by - 6, "ink")      # shoes
     rect(img, bx + 68, by - 13, bx + 71, by - 7, "ink")
     rect(img, bx + 24, by - 12 - breath, bx + 34, by - 10 - breath, "skin_lt")  # arm on his chest
-    # The head: on his back, nose up, grey hair, the Steen in his mouth.
     hx, hy = bx + 10, by - 12
     ellipse(img, hx + 3, hy + 3, 5, 4, "skin_lt")
     rect(img, hx - 2, hy + 1, hx + 1, hy + 6, "grey_lt")     # hair
@@ -1166,27 +1208,213 @@ def menu_frame(i, boat=True, sky="sunset"):
     else:
         put(img, hx + 6, hy + 2, "ink")
     line(img, hx + 7, hy + 1, hx + 9, hy - 3 + (1 if snore else 0), "wood")   # the Steen, bobbing
-    # The hull over him: a rowboat, wood planks, dark rim.
+    return img
+
+
+def menu_hull_frame(i):
+    """The rowboat's hull over him and its broken reflection: the part the boat paint repaints (its wood browns)."""
+    img = new(MENU_W, MENU_H)
+    by = 306 + _menu_bob(i)
+    bx = 70
     poly(img, [(bx, by - 6), (bx + 80, by - 7), (bx + 72, by + 6), (bx + 8, by + 6)], "wood")
     rect(img, bx + 1, by - 6, bx + 79, by - 5, "wood_dk")
     for x in range(bx + 12, bx + 72, 10):
         line(img, x, by - 3, x, by + 4, "wood_dk")
     rect(img, bx + 8, by + 6, bx + 72, by + 6, "ink")
-    # Its reflection, broken by the water.
     for y in range(by + 8, by + 14):
         for x in range(bx + 10, bx + 70, 3 + (y + i) % 3):
             put(img, x, y, "wood_dk")
     return img
 
 
+# The True Sanbi King peeking in the distance (Deovandski, 2026-12-12: "add a sprite of the True
+# Sanbi King peeking as a shadow in the distance once in a while (1/39 change every 9 seconds)").
+# A legend of legends (World Lore, Fauna): far off, it's still longer than the boat. Its back rises
+# out of the sea right of the sun's path, an eye catches the light, its grin shows, and it sinks.
+KING_X, KING_Y = 196, 262          # the middle of its back at the waterline, in the art's pixels
+
+
+def menu_king_frame(k):
+    img = new(MENU_W, MENU_H)
+    # How far it's up: rising, holding, sinking.
+    up = [0, 1, 2, 4, 5, 6, 6, 6, 6, 5, 3, 1, 0][k]
+    cx, cy = KING_X, KING_Y
+    shadow, deep = "navy_dk", "ink"
+    if up == 0:   # just rings on the water
+        rect(img, cx - 10 + k % 2, cy + 1, cx + 10 - k % 2, cy + 1, "navy")
+        return img
+    half = 18
+    for x in range(cx - half, cx + half + 1):
+        h = round(up * math.sqrt(max(0.0, 1.0 - ((x - cx) / half) ** 2)))
+        for y in range(cy - h, cy + 1):
+            put(img, x, y, deep if y > cy - h + 1 else shadow)
+    if up >= 4:   # a dorsal ridge
+        line(img, cx - 4, cy - up, cx + 2, cy - up - 3, shadow)
+        line(img, cx + 2, cy - up - 3, cx + 5, cy - up, shadow)
+    if up >= 5:   # the eye, catching the sun, and the grin under it
+        ex, ey = cx - 12, cy - up + 3
+        put(img, ex, ey, "gold" if k % 3 != 2 else "yellow")
+        put(img, ex + 1, ey, "orange")
+        line(img, ex - 2, ey + 2, ex + 5, ey + 3, "grey_dk")
+    # Its wake on either side.
+    rect(img, cx - half - 4, cy + 1, cx - half - 1, cy + 1, "blue_dk")
+    rect(img, cx + half + 1, cy + 1, cx + half + 4, cy + 1, "blue_dk")
+    return img
+
+
+
+# More things that pop up in the water now and then (Deovandski, 2026-12-12, on #703: "All of that.
+# Have something appear at 1/39 chance in the background every 9 seconds, and then one of those will
+# happen with equal probability. Keep a list in case we add more random events"). Each is its own
+# sheet on the sky's canvas, tag "play"; game/data/menu_events.json lists them.
+
+def menu_winga_frame(k, n):
+    """A Winga crossing the sky with a letter (the couriers, World Lore › Fauna › Winga)."""
+    img = new(MENU_W, MENU_H)
+    x = -12 + (MENU_W + 24) * k / (n - 1)
+    y = 226 + round(4 * math.sin(k / 2.0))
+    up = k % 2 == 0
+    ellipse(img, x, y, 3, 1.6, "green")              # body (a macaw's green and red)
+    put(img, x + 3, y - 1, "red")                     # head
+    put(img, x + 4, y - 1, "gold")                    # beak
+    if up:
+        line(img, x - 1, y - 1, x - 4, y - 5, "green_dk")
+        line(img, x + 1, y - 1, x - 1, y - 5, "green_dk")
+    else:
+        line(img, x - 1, y + 1, x - 4, y + 4, "green_dk")
+        line(img, x + 1, y + 1, x - 1, y + 4, "green_dk")
+    line(img, x - 3, y, x - 6, y + 1, "red")          # tail
+    rect(img, x, y + 2, x + 2, y + 3, "white")       # the letter
+    return img
+
+
+def menu_sanbi_leap_frame(k, n):
+    """A Sanbi leaping off the stern and splashing back."""
+    img = new(MENU_W, MENU_H)
+    x0, y0 = 182, 318
+    t = k / (n - 1)
+    if 0.1 < t < 0.9:
+        u = (t - 0.1) / 0.8
+        x = x0 + 16 * u
+        y = y0 - 18 * math.sin(u * math.pi)
+        ellipse(img, x, y, 3, 1.5, "blue")
+        put(img, x + 3, y - 1, "cyan")
+        put(img, x - 3, y, "blue_dk")
+        put(img, x - 4, y + (1 if u < 0.5 else -1), "blue_dk")
+    for cx, at in ((x0, 0.1), (x0 + 16, 0.9)):
+        if abs(t - at) < 0.15:
+            r = 2 + 6 * abs(t - at) / 0.15
+            rect(img, cx - r, y0 + 1, cx + r, y0 + 1, "white")
+            put(img, cx, y0 - 2, "white")
+    return img
+
+
+def menu_dugoshi_frame(k, n):
+    """A Dugoshi surfacing to breathe far off, by the island (World Lore › Fauna › Dugoshi)."""
+    img = new(MENU_W, MENU_H)
+    cx, cy = 36, 266
+    up = [0, 1, 2, 3, 3, 3, 3, 3, 2, 1, 0, 0][k]
+    if up:
+        ellipse(img, cx, cy - up / 2, 6, up / 2 + 0.5, "grey_dk")
+        put(img, cx + 5, cy - up, "grey")
+    if 3 <= k <= 6:   # its breath
+        for j in range(k - 2):
+            put(img, cx + 3, cy - up - 2 - j, "grey_lt")
+    rect(img, cx - 8, cy + 1, cx + 8, cy + 1, "navy")
+    return img
+
+
+def menu_fihi_spark_frame(k, n):
+    """A Fihi's shock flickering under the water (World Lore › Fauna › Fihi)."""
+    img = new(MENU_W, MENU_H)
+    cx, cy = 60, 372
+    if k % 2 == 0 and k < n - 2:
+        pts = [(cx - 6, cy), (cx - 2, cy - 3), (cx + 1, cy + 1), (cx + 5, cy - 2), (cx + 8, cy + 1)]
+        for a, b in zip(pts, pts[1:]):
+            line(img, a[0], a[1] + (k % 4) // 2, b[0], b[1] + (k % 4) // 2, "yellow" if k % 4 == 0 else "cyan")
+    ellipse(img, cx + 1, cy + 4, 7, 1.5, "navy")   # its dark shape under the flash
+    return img
+
+
+def menu_kumurso_glow_frame(k, n):
+    """A Kumurso's faint green glow far out ("It glows faintly green at night, which is never a good sign")."""
+    img = new(MENU_W, MENU_H)
+    cx, cy = 222, 290
+    a = math.sin(k / (n - 1) * math.pi)
+    if a > 0.15:
+        g = (99, 199, 77, int(255 * a * 0.6))
+        ellipse(img, cx, cy, 4, 1.5, g)
+        if a > 0.6:
+            put(img, cx, cy, (190, 255, 160, int(255 * a)))
+    return img
+
+
+def menu_bottle_frame(k, n):
+    """A bottle bobbing past on the swell (the junk he hooks)."""
+    img = new(MENU_W, MENU_H)
+    x = MENU_W + 6 - (MENU_W + 12) * k / (n - 1)
+    y = 338 + (k % 4 in (1, 2))
+    rect(img, x, y - 2, x + 5, y, "green_dk")
+    rect(img, x + 6, y - 2, x + 7, y - 1, "wood")   # cork
+    put(img, x + 1, y - 2, "green")
+    rect(img, x - 1, y + 1, x + 7, y + 1, "navy")
+    return img
+
+
+def menu_burial_boat_frame(k, n):
+    """A small boat drifting out with an old Sanbi aboard (Sanbi's burial custom, World Lore › Kingdoms › Sanbi)."""
+    img = new(MENU_W, MENU_H)
+    x = 6 + 50 * k / (n - 1)
+    y = 262
+    rect(img, x, y, x + 7, y, "wood_dk")
+    rect(img, x + 1, y + 1, x + 6, y + 1, "wood_dk")
+    rect(img, x + 2, y - 1, x + 5, y - 1, "grey_lt")   # the old one, lying back
+    put(img, x + 5, y - 2, "skin_lt")
+    return img
+
+
+MENU_EVENTS = {
+    "winga": (menu_winga_frame, 24, 110),
+    "sanbi_leap": (menu_sanbi_leap_frame, 12, 110),
+    "dugoshi": (menu_dugoshi_frame, 12, 200),
+    "fihi_spark": (menu_fihi_spark_frame, 10, 90),
+    "kumurso_glow": (menu_kumurso_glow_frame, 14, 180),
+    "bottle": (menu_bottle_frame, 40, 160),
+    "burial_boat": (menu_burial_boat_frame, 30, 200),
+}
+
+
+def build_menu_events():
+    for name, (fn, n, ms) in MENU_EVENTS.items():
+        frames = [fn(k, n) for k in range(n)]
+        write_sheet(os.path.join(OUT, "menu", "menu_%s.png" % name), [("play", frames, [ms] * n)], None,
+                    {"anchor": {"about": "A thing that pops up in the home screen's water now and then (game/data/menu_events.json), on the sky's canvas, played once."}})
+
+
 def build_menu_scene():
     out = None
     for sky in MENU_SKIES:
-        frames = [menu_frame(i, sky=sky) for i in range(4)]
+        # The sky and the sea only (the boat, Sinoi and his rod are their own layers below).
+        frames = [menu_frame(i, boat=False, sky=sky) for i in range(4)]
         write_sheet(os.path.join(OUT, "menu", "menu_%s.png" % sky), [("sleep", frames, [500, 500, 500, 500])],
-                    {"zzz": {i: (80 + 13, 306 + (0, 1, 1, 0)[i] - 22) for i in range(4)}},
-                    {"anchor": {"about": "Laid bottom-centred behind the main menu; 'zzz' is where the game draws his snore."}})
-        out = frames if sky == "sunset" else out
+                    None, {"anchor": {"about": "Laid bottom-centred behind the main menu: the sky and the sea. The boat (menu_boat), Sinoi (menu_sinoi) and his rod (menu_rod) are laid over it on the same canvas."}})
+        out = [menu_frame(i, sky=sky) for i in range(4)] if sky == "sunset" else out
+    ms = [500, 500, 500, 500]
+    write_sheet(os.path.join(OUT, "menu", "menu_boat.png"), [("sleep", [menu_hull_frame(i) for i in range(4)], ms)],
+                None, {"anchor": {"about": "The rowboat's hull and its reflection, on the sky's canvas. The game repaints its wood browns with the tailor's boat paint (BoatPaint)."}})
+    write_sheet(os.path.join(OUT, "menu", "menu_sinoi.png"), [("sleep", [menu_sinoi_frame(i) for i in range(4)], ms)],
+                {"zzz": {i: (80 + 13, 306 + _menu_bob(i) - 22) for i in range(4)}},
+                {"anchor": {"about": "Sinoi asleep in the boat, on the sky's canvas, drawn under the hull; 'zzz' is where the game draws his snore."}})
+    rods = []
+    for weight in ("light", "medium", "heavy"):
+        for ball in ("pearl", "amethyst", "aquamarine", "sapphire"):
+            rods.append(("%s_%s" % (weight, ball), [menu_rod_frame(i, weight, ball) for i in range(4)], ms))
+    write_sheet(os.path.join(OUT, "menu", "menu_rod.png"), rods, None,
+                {"anchor": {"about": "His rod propped at the stern, on the sky's canvas, one tag per rod (<weight>_<ball>, gear.json): the game shows the one he carries."}})
+    build_menu_events()
+    king = [menu_king_frame(k) for k in range(13)]
+    write_sheet(os.path.join(OUT, "menu", "menu_king.png"), [("peek", king, [180] * len(king))], None,
+                {"anchor": {"about": "The True Sanbi King's shadow peeking far out at sea, on the sky's canvas: the game plays it once in a while (1 in 39 every 9 s)."}})
     return out
 
 # --- Dev Mode's pier (#622) -------------------------------------------------------------------

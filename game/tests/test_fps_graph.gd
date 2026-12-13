@@ -18,6 +18,7 @@ func _initialize() -> void:
 	_setting()
 	await _everywhere()
 	_split()
+	_check(is_equal_approx((_graph._graph as Control).modulate.a, 0.5), "the graph is half see-through")
 	_graph.set_on(was)
 	if _failures == 0:
 		print("All FPS graph tests passed.")
