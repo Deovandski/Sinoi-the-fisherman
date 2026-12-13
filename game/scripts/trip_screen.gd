@@ -641,7 +641,8 @@ func _meet_king() -> void:
 		_king_gift = true
 		_fight = FishFight.new(TrueKing.gift(), _stage.pad_side())
 		_on_caught()
-		_king_gift = false)
+		_king_gift = false
+		_trip_music())   # back to the trip's own music after the dark scene
 
 
 ## A tap on a nibble (the Hooking skill): at first it scares the fish off for
@@ -907,8 +908,9 @@ func _land(fish: Dictionary, accuracy: float) -> Dictionary:
 	rewards["pearls_bonus"] = float(fx.pearls_bonus)
 	rewards["size_push"] = Waters.size_push(str(_trip.get("water", "")))   # The Deep (issue #432)
 	rewards["quality_step"] = TrueKing.blessed(_save, fish)   # the True King's blessing (issue #690)
-	if _king_gift:   # the deal's "dumb young one": a sure catch at the best quality
+	if _king_gift:   # the deal's "dumb young one": a sure catch at the best quality, always big
 		rewards["quality_step"] = 99
+		rewards["size_floor"] = float(TrueKing.config().get("gift_size_floor", 0.8))
 	var reward := CatchReward.roll(fish, _streak, accuracy, _rng, rewards)
 	var c := {
 		"fish": str(fish.id),

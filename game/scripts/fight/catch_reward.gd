@@ -26,6 +26,7 @@ static func roll(fish: Dictionary, streak: int, accuracy: float, rng: RandomNumb
 	var size_range: Array = fish.get("size_cm", [0, 0])
 	var push := 1.0 + streak * float(rewards.get("size_per_streak", 0.3)) + float(rewards.get("size_push", 0.0))   # The Deep (issue #432)
 	var t := 1.0 - pow(1.0 - rng.randf(), push)
+	t = maxf(t, float(rewards.get("size_floor", 0.0)))   # the True King's gift: always big (issue #690)
 	var size_cm := snappedf(lerpf(float(size_range[0]), float(size_range[1]), t), 0.1)
 
 	# The price follows the size (issue #268): the World Lore prices a fish by
