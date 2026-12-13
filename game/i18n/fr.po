@@ -923,6 +923,10 @@ msgstr "Retourne dans la vague !"
 msgid "Back on the ring!"
 msgstr "Reviens sur l'anneau !"
 
+#, c-format
+msgid "Back to %s"
+msgstr "Retour à %s"
+
 msgid "Backpack"
 msgstr "Sac à dos"
 
@@ -2378,6 +2382,9 @@ msgstr "Manger"
 #, c-format
 msgid "Eat %d"
 msgstr "Manger %d"
+
+msgid "Eat and keep fishing"
+msgstr "Manger et continuer à pêcher"
 
 msgid "Eat here"
 msgstr "Manger ici"
@@ -6956,6 +6963,9 @@ msgstr "Contrebandiers"
 msgid "Smugglers want some balls to make sure Sinoi forgets he saw them."
 msgstr "Des contrebandiers veulent quelques balles pour que Sinoi oublie qu'il les a vus."
 
+msgid "Snacks in your backpack"
+msgstr "En-cas dans ton sac à dos"
+
 msgid "Snag!"
 msgstr "Accroché !"
 
@@ -8027,9 +8037,6 @@ msgstr "Titre"
 #. data/inns.json: road.names Tolerideme-Waterfall (a road inn's name: write it by sound, as the glossary spells names)
 msgid "To Bed Inn"
 msgstr "To Bed Inn"
-
-msgid "To the market"
-msgstr "Au marché"
 
 #. data/fish.json: tobilula.name
 msgid "Tobilula"

@@ -923,6 +923,10 @@ msgstr "लहर में वापस!"
 msgid "Back on the ring!"
 msgstr "छल्ले पर वापस!"
 
+#, c-format
+msgid "Back to %s"
+msgstr "%s वापस जाएँ"
+
 msgid "Backpack"
 msgstr "बैकपैक"
 
@@ -2378,6 +2382,9 @@ msgstr "खाओ"
 #, c-format
 msgid "Eat %d"
 msgstr "खाओ %d"
+
+msgid "Eat and keep fishing"
+msgstr "खाओ और मछली पकड़ते रहो"
 
 msgid "Eat here"
 msgstr "यहीं खाओ"
@@ -6956,6 +6963,9 @@ msgstr "तस्कर"
 msgid "Smugglers want some balls to make sure Sinoi forgets he saw them."
 msgstr "तस्करों को कुछ गेंदें चाहिए ताकि सिनोई भूल जाए कि उसने उन्हें देखा।"
 
+msgid "Snacks in your backpack"
+msgstr "बैकपैक में नाश्ता"
+
 msgid "Snag!"
 msgstr "अटक गया!"
 
@@ -8027,9 +8037,6 @@ msgstr "शीर्षक"
 #. data/inns.json: road.names Tolerideme-Waterfall (a road inn's name: write it by sound, as the glossary spells names)
 msgid "To Bed Inn"
 msgstr "टू बेड इन"
-
-msgid "To the market"
-msgstr "बाज़ार चलें"
 
 #. data/fish.json: tobilula.name
 msgid "Tobilula"

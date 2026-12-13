@@ -69,6 +69,7 @@ const SUNRISE_TINT := Color(1.0, 0.82, 0.7)
 var _scene: FishingScene
 var _stage: FightStage
 var _dialog: CatchDialog
+var _over_actions: Array = []   # what each button of the out-of-energy card does (#802)
 var _pack: PackOverlay
 var _title: Label
 var _bag_button: Button
@@ -871,7 +872,8 @@ func _on_caught() -> void:
 
 func _on_dialog(choice: int) -> void:
 	if _over:
-		_sleep()
+		if choice >= 0 and choice < _over_actions.size():
+			(_over_actions[choice] as Callable).call()
 		return
 	if _snapped:
 		_snapped = false
@@ -1117,26 +1119,129 @@ func _trip_over() -> void:
 	Sound.play("energy_out")
 	_stage.held = true
 	_scene.locked = true
-	Trip.end(_save)
+	# The trip stays open until he leaves (#802): a snack puts him back on
+	# the line.
 	SaveManager.save_local()
+	_out_of_energy()
+
+
+## The card when he's out of energy (#802; Deovandski: "instead of forcing
+## the user to the market or to sleep when Sinoi runs out of energy, We show
+## the Fishmonger, eat, sleep buttons then below it \"Back to X\" with X being
+## the location they are in"): the town's Fishmonger and restaurant where
+## there are, Sleep, and under them the way back to the map.
+func _out_of_energy() -> void:
+	var here := str(_save.get("location", ""))
+	var names := []
+	_over_actions = []
+	if Market.has_market(here):
+		names.append({"icon": HudIcons.icon("fishmonger"), "text": tr("Fishmonger")})
+		_over_actions.append(_to_fishmonger)
+	if Food.has_restaurant(here):
+		names.append({"icon": HudIcons.icon("eat"), "text": tr("Eat")})
+		_over_actions.append(_to_restaurant)
+	var home := Inn.at_home(_save)
+	names.append({"icon": HudIcons.icon("home" if home else "inn"), "text": tr("Sleep")})
+	_over_actions.append(_sleep)
+	_over_actions.append(_leave)
 	_dialog.open(null, tr("Out of energy"), [
 		tr_n("%d fish caught this trip", "%d fish caught this trip", _caught) % _caught,
 		tr("Backpack: %d/%d cells") % [_bag.used_cells(), _bag.size.x * _bag.size.y],
-	], [tr("To the market") if _can_sell() else tr("Sleep")])
+	], names, Vector2(-1, -1), [tr("Back to %s") % tr(str(Travel.place(here).get("name", here)))])
+	_add_snacks(_dialog.extra())
 
 
-func _can_sell() -> bool:
-	return not _bag.fish().is_empty() and Market.has_market(str(_save.get("location", "")))
-
-
-## The market (it ends with Sleep), or straight to bed with nothing to sell.
-func _sleep() -> void:
-	if _can_sell():
-		Market.after_trip = true
-		Market.section = ""
-		get_tree().change_scene_to_file("res://scenes/market.tscn")
+## The snacks in his backpack, on a reel like the travel options (#802;
+## Deovandski: "Option A. … Have a carousel system like the travel options so
+## we support multiple options"): a card per kind (its backpack art, its name,
+## the energy a bite gives, the bites left), and Eat, which puts him back on
+## the line. Nothing shows when he carries none.
+func _add_snacks(box: VBoxContainer) -> void:
+	var kinds := Food.snack_kinds(_bag)
+	if kinds.is_empty():
 		return
-	# Home or an inn (issue #126).
+	var head := UiParts.small_label(Color("ffd166"))
+	head.text = tr("Snacks in your backpack")
+	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	box.add_child(head)
+	var reel := ReelPicker.new()
+	reel.card_height = 34
+	var cards := []
+	for k in kinds:
+		cards.append(_snack_card(k))
+	reel.set_cards(cards, 0)
+	box.add_child(reel)
+	var eat := UiParts.button(tr("Eat and keep fishing"), func(): _eat_snack(str(kinds[reel.index].item)))
+	eat.add_theme_font_size_override("font_size", 7)
+	box.add_child(eat)
+
+
+## A card on the snacks' reel.
+func _snack_card(k: Dictionary) -> Control:
+	var d := Food.dish(str(k.item))
+	var box := HBoxContainer.new()
+	box.alignment = BoxContainer.ALIGNMENT_CENTER
+	box.add_theme_constant_override("separation", 3)
+	var pic := TextureRect.new()
+	pic.texture = Gear.icon(str(k.item))
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	pic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	box.add_child(pic)
+	var words := VBoxContainer.new()
+	words.add_theme_constant_override("separation", 0)
+	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	words.add_child(UiParts.line(tr(str(d.get("name", k.item))), 7, Color("eef6fa")))
+	var gives := UiParts.line(tr("+%d%% energy.") % Battery.share(Food.bars_for(_save, d), _save) + ("  ×%d" % int(k.left) if int(k.left) > 1 else ""), 6, Color("7fe0a0"))
+	words.add_child(gives)
+	box.add_child(words)
+	return box
+
+
+## A bite of `item`, then back on the line (#802).
+func _eat_snack(item: String) -> void:
+	if Food.eat_carried(_save, _bag, item).is_empty():
+		return
+	Sound.play("coin")
+	_resume()
+
+
+## Back to fishing after eating on the out-of-energy card (#802): the trip
+## carries on, with no new fee.
+func _resume() -> void:
+	if int(_save.play.get("energy", 0)) <= 0:
+		_out_of_energy()
+		return
+	_dialog.visible = false
+	_over = false
+	_stage.held = false
+	_scene.locked = false
+	SaveManager.save_local()
+	_refresh()
+	_next_fish()
+
+
+## The town's fish section of the market; Back from it opens the market's
+## menu on the map.
+func _to_fishmonger() -> void:
+	Trip.end(_save)
+	SaveManager.save_local()
+	Market.after_trip = false
+	Market.section = "market"
+	get_tree().change_scene_to_file("res://scenes/market.tscn")
+
+
+## The town's restaurant over the trip screen; the card comes back after.
+func _to_restaurant() -> void:
+	var panel := RestaurantPanel.open(self, str(_save.get("location", "")))
+	# A meal with energy in it puts him back on the line, like a snack.
+	panel.closed.connect(func():
+		_bag = Bags.backpack(_save.play)   # a snack taken away is in it now
+		_resume())
+
+
+## To bed: home or an inn (issue #126).
+func _sleep() -> void:
+	Trip.end(_save)
 	SaveManager.save_local()
 	InnScreen.go_to_bed(self)
 

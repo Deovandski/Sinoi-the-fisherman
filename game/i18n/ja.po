@@ -920,6 +920,10 @@ msgstr "波に戻れ！"
 msgid "Back on the ring!"
 msgstr "輪に戻れ！"
 
+#, c-format
+msgid "Back to %s"
+msgstr "%sに戻る"
+
 msgid "Backpack"
 msgstr "バックパック"
 
@@ -2344,6 +2348,9 @@ msgstr "食べる"
 #, c-format
 msgid "Eat %d"
 msgstr "食べる %d"
+
+msgid "Eat and keep fishing"
+msgstr "食べて釣りを続ける"
 
 msgid "Eat here"
 msgstr "ここで食べる"
@@ -6902,6 +6909,9 @@ msgstr "密輸業者"
 msgid "Smugglers want some balls to make sure Sinoi forgets he saw them."
 msgstr "密輸業者が、見たことを忘れてもらうためにボールを少しよこせと言う。"
 
+msgid "Snacks in your backpack"
+msgstr "バックパックのおやつ"
+
 msgid "Snag!"
 msgstr "引っかかった！"
 
@@ -7972,9 +7982,6 @@ msgstr "タイトル"
 #. data/inns.json: road.names Tolerideme-Waterfall (a road inn's name: write it by sound, as the glossary spells names)
 msgid "To Bed Inn"
 msgstr "トゥ・ベッド・イン"
-
-msgid "To the market"
-msgstr "市場へ"
 
 #. data/fish.json: tobilula.name
 msgid "Tobilula"

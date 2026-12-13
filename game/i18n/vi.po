@@ -920,6 +920,10 @@ msgstr "Quay lại con sóng!"
 msgid "Back on the ring!"
 msgstr "Quay lại vòng!"
 
+#, c-format
+msgid "Back to %s"
+msgstr "Về %s"
+
 msgid "Backpack"
 msgstr "Ba lô"
 
@@ -2344,6 +2348,9 @@ msgstr "Ăn"
 #, c-format
 msgid "Eat %d"
 msgstr "Ăn %d"
+
+msgid "Eat and keep fishing"
+msgstr "Ăn rồi câu tiếp"
 
 msgid "Eat here"
 msgstr "Ăn tại đây"
@@ -6902,6 +6909,9 @@ msgstr "Bọn buôn lậu"
 msgid "Smugglers want some balls to make sure Sinoi forgets he saw them."
 msgstr "Bọn buôn lậu muốn vài bi để Sinoi quên là đã thấy chúng."
 
+msgid "Snacks in your backpack"
+msgstr "Đồ ăn vặt trong ba lô"
+
 msgid "Snag!"
 msgstr "Mắc rồi!"
 
@@ -7972,9 +7982,6 @@ msgstr "Tiêu đề"
 #. data/inns.json: road.names Tolerideme-Waterfall (a road inn's name: write it by sound, as the glossary spells names)
 msgid "To Bed Inn"
 msgstr "To Bed Inn"
-
-msgid "To the market"
-msgstr "Đến chợ"
 
 #. data/fish.json: tobilula.name
 msgid "Tobilula"

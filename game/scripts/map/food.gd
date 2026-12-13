@@ -141,11 +141,32 @@ static func bites(bag: Backpack) -> int:
 	return n
 
 
+## The snacks he carries, one entry per kind (#802: the out-of-energy card's
+## reel): [{"item", "left"}], bites left counted over every piece of it, in
+## the backpack's order.
+static func snack_kinds(bag: Backpack) -> Array:
+	var out := []
+	var at := {}
+	for p in bag.pieces:
+		var item := str(p.item)
+		var left := int((p.get("data", {}) as Dictionary).get("left", 1))
+		if not item.begins_with(PREFIX) or left <= 0:
+			continue
+		if at.has(item):
+			out[at[item]].left = int(out[at[item]].left) + left
+		else:
+			at[item] = out.size()
+			out.append({"item": item, "left": left})
+	return out
+
+
 ## Mid-trip (the trip screen's Eat): the next bite he carries, the snack
-## first, then the pack. Returns {"name", "bars"}, or {} with nothing to eat.
+## first, then the pack; or a bite of `item` only (#802). Returns {"name",
+## "bars"}, or {} with nothing to eat.
 ## An empty pack stays in the backpack for a refill; a snack is gone.
-static func eat_carried(save: Dictionary, bag: Backpack) -> Dictionary:
-	var food := bag.pieces.filter(func(p): return str(p.item).begins_with(PREFIX) and int((p.get("data", {}) as Dictionary).get("left", 1)) > 0)
+static func eat_carried(save: Dictionary, bag: Backpack, item := "") -> Dictionary:
+	var food := bag.pieces.filter(func(p): return str(p.item).begins_with(PREFIX) and int((p.get("data", {}) as Dictionary).get("left", 1)) > 0 \
+			and (item == "" or str(p.item) == item))
 	if food.is_empty():
 		return {}
 	food.sort_custom(func(a, b): return int(dish(str(a.item)).get("uses", 1)) < int(dish(str(b.item)).get("uses", 1)))

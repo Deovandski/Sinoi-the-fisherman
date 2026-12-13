@@ -920,6 +920,10 @@ msgstr "Kembali ke ombak!"
 msgid "Back on the ring!"
 msgstr "Kembali ke gelang!"
 
+#, c-format
+msgid "Back to %s"
+msgstr "Kembali ke %s"
+
 msgid "Backpack"
 msgstr "Beg galas"
 
@@ -2344,6 +2348,9 @@ msgstr "Makan"
 #, c-format
 msgid "Eat %d"
 msgstr "Makan %d"
+
+msgid "Eat and keep fishing"
+msgstr "Makan dan terus memancing"
 
 msgid "Eat here"
 msgstr "Makan di sini"
@@ -6902,6 +6909,9 @@ msgstr "Penyeludup"
 msgid "Smugglers want some balls to make sure Sinoi forgets he saw them."
 msgstr "Penyeludup mahukan beberapa bola supaya Sinoi lupa dia nampak mereka."
 
+msgid "Snacks in your backpack"
+msgstr "Snek dalam beg galas"
+
 msgid "Snag!"
 msgstr "Tersangkut!"
 
@@ -7972,9 +7982,6 @@ msgstr "Tajuk"
 #. data/inns.json: road.names Tolerideme-Waterfall (a road inn's name: write it by sound, as the glossary spells names)
 msgid "To Bed Inn"
 msgstr "To Bed Inn"
-
-msgid "To the market"
-msgstr "Ke pasar"
 
 #. data/fish.json: tobilula.name
 msgid "Tobilula"

@@ -1053,6 +1053,11 @@ msgstr ""
 msgid "Back on the ring!"
 msgstr ""
 
+#: scripts/trip_screen.gd
+#, c-format
+msgid "Back to %s"
+msgstr ""
+
 #: scripts/ui/explainers.gd
 msgid "Backpack"
 msgstr ""
@@ -2328,6 +2333,7 @@ msgstr ""
 msgid "%d%% a day"
 msgstr ""
 
+#: scripts/trip_screen.gd
 #: scripts/ui/restaurant_panel.gd
 #, c-format
 msgid "+%d%% energy."
@@ -2739,6 +2745,7 @@ msgid "Eas’, gir’…eas’"
 msgstr ""
 
 #: scripts/play_map.gd
+#: scripts/trip_screen.gd
 #: scripts/ui/market_menu.gd
 msgid "Eat"
 msgstr ""
@@ -2746,6 +2753,10 @@ msgstr ""
 #: scripts/trip_screen.gd
 #, c-format
 msgid "Eat %d"
+msgstr ""
+
+#: scripts/trip_screen.gd
+msgid "Eat and keep fishing"
 msgstr ""
 
 #: scripts/ui/restaurant_panel.gd
@@ -3191,6 +3202,7 @@ msgstr ""
 msgid "Fishing: %s"
 msgstr ""
 
+#: scripts/trip_screen.gd
 #: scripts/ui/market_menu.gd
 msgid "Fishmonger"
 msgstr ""
@@ -8110,6 +8122,10 @@ msgstr ""
 msgid "Smugglers want some balls to make sure Sinoi forgets he saw them."
 msgstr ""
 
+#: scripts/trip_screen.gd
+msgid "Snacks in your backpack"
+msgstr ""
+
 #: scripts/fight/modes/line_guard.gd
 #: scripts/fight/modes/river_run.gd
 #: scripts/fight/modes/wake_trail.gd
@@ -9353,10 +9369,6 @@ msgstr ""
 
 #. data/inns.json: road.names Tolerideme-Waterfall (a road inn's name: write it by sound, as the glossary spells names)
 msgid "To Bed Inn"
-msgstr ""
-
-#: scripts/trip_screen.gd
-msgid "To the market"
 msgstr ""
 
 #. data/fish.json: tobilula.name

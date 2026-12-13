@@ -920,6 +920,10 @@ msgstr "กลับเข้าคลื่น!"
 msgid "Back on the ring!"
 msgstr "กลับไปที่วง!"
 
+#, c-format
+msgid "Back to %s"
+msgstr "กลับไป %s"
+
 msgid "Backpack"
 msgstr "กระเป๋าเป้"
 
@@ -2344,6 +2348,9 @@ msgstr "กิน"
 #, c-format
 msgid "Eat %d"
 msgstr "กิน %d"
+
+msgid "Eat and keep fishing"
+msgstr "กินแล้วตกปลาต่อ"
 
 msgid "Eat here"
 msgstr "กินที่นี่"
@@ -6902,6 +6909,9 @@ msgstr "พวกลักลอบขนของ"
 msgid "Smugglers want some balls to make sure Sinoi forgets he saw them."
 msgstr "พวกลักลอบขนของอยากได้ลูกบอลสักหน่อย เพื่อให้ซีนอยลืมว่าเคยเห็นพวกมัน"
 
+msgid "Snacks in your backpack"
+msgstr "ขนมในกระเป๋าเป้"
+
 msgid "Snag!"
 msgstr "ติด!"
 
@@ -7972,9 +7982,6 @@ msgstr "หัวข้อ"
 #. data/inns.json: road.names Tolerideme-Waterfall (a road inn's name: write it by sound, as the glossary spells names)
 msgid "To Bed Inn"
 msgstr "โรงเตี๊ยมทูเบด"
-
-msgid "To the market"
-msgstr "ไปตลาด"
 
 #. data/fish.json: tobilula.name
 msgid "Tobilula"
