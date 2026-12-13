@@ -10,18 +10,19 @@ Saves are plain JSON, so players can back them up, move them between the browser
 | Android | `user://save.json` (private app storage) | System file picker; clipboard if that fails | System file picker, or *Paste save* |
 | Desktop (editor) | `user://save.json` | Native file dialog | Native file dialog, or paste |
 
-## Format policy until 1.0
+## Format policy until the Official Alpha
 
-Decided by Deovandski, 2026-11-22, and changed on 2026-12-02 and 2026-12-11:
+Decided by Deovandski, 2026-11-22, and changed on 2026-12-02, 2026-12-11 and 2026-12-12:
 
-- **Until 1.0: no migrations, and an older save starts a fresh game** (2026-12-02: "We can completely blow up the save mode and not have to worry about migrations and such until we hit V1 and launch."; 2026-12-11, issue #514: "Anyone that has an older version has to start a fresh game. We're still a ways from 1.0. Keep it that way until we hit 1.0 then that's when we have to implement save versioning."). Change the format freely and bump `VERSION`.
+- **Until the Official Alpha: no migrations, and an older save starts a fresh game** (2026-12-02: "We can completely blow up the save mode and not have to worry about migrations and such until we hit V1 and launch."; 2026-12-11, issue #514: "Anyone that has an older version has to start a fresh game. We're still a ways from 1.0. Keep it that way until we hit 1.0 then that's when we have to implement save versioning."). Change the format freely and bump `VERSION`.
+  - **The line moved from 1.0 to the Official Alpha** (2026-12-12: "let's tweak the save system handling from v1 to Official Alpha. I will say when that will happen most likely closer to 0.7 or 0.8. Save system accross updates will only be supported when Alpha is released and all features are stabilized. then the focus is playtesting, bug hunting, user feedback etc.").
   - **The game's own save:** an older version's doesn't load. The game keeps the file as `user://save.older.json` and starts a new game from the intro. The home screen says so once ("A new game").
   - **An import:** an older save is refused with a message saying it's from an older version.
   - **Before #514** (versions up to 52), an older save kept whatever still fit.
-- **Heading from alpha into beta:** prepare to **lock the save format for 1.0**: review every key, remove placeholders and write the final version of this page.
-- **From 1.0 on:** the format is locked; changes must be additive and always migrate (`_migrate()` comes back then, with tests from the 1.0 format on).
+- **Heading into the Official Alpha** (Deo names the version): the features are stable, so review every key, remove placeholders and write the final version of this page.
+- **From the Official Alpha on:** saves carry over every update. Changes must be additive and always migrate (`_migrate()` comes back then, with tests from the alpha's format on); the work turns to playtesting, bug hunting and players' feedback.
 
-## Version 55 (current)
+## Version 57 (current)
 
 ```json
 {
@@ -116,7 +117,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02 and 2026-12-11:
 | Key | Type | Meaning |
 | --- | --- | --- |
 | `format` | string | Always `sinoi-save`. Anything else is rejected. |
-| `version` | int | Save format version. Newer than the game's = rejected; older = a fresh game before 1.0 (see the policy above). |
+| `version` | int | Save format version. Newer than the game's = rejected; older = a fresh game before the Official Alpha (see the policy above). |
 | `game_version` | string | Game version that last wrote the save (informational). |
 | `created_at`, `updated_at` | string | UTC timestamps, ISO 8601 without zone. |
 | `pearls` | int | Money, in pearls (the base coin of Vraki). A new game starts with 25 (`data/trips.json`), set again when Play starts the game (issue #72). |
@@ -249,4 +250,4 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02 and 2026-12-11:
 
 1. Bump `VERSION` in `save_manager.gd`.
 2. Update `default_data()`, this page (including the version history) and `tests/test_save_manager.gd`.
-3. No migration step until 1.0 (policy above): a version bump starts every older save fresh, so there's nothing to carry over. From 1.0 on, every change adds a `_migrate()` step.
+3. No migration step until the Official Alpha (policy above): a version bump starts every older save fresh, so there's nothing to carry over. From the Official Alpha on, every change adds a `_migrate()` step.

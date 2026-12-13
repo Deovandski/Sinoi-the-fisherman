@@ -13,17 +13,19 @@
 		"The stages follow real cannabis withdrawal: it starts 1 to 3 days after stopping and peaks on days 2 to 6 (Budney et al., 2003).",
 		"The effects stop growing on day 7 and never wear off: Sinoi never quits (Deovandski chose Claude's recommendation, 'Plateau or fade: your recommendation').",
 		"Chewing again brings him back to normal at once.",
+		"'shake' is how many pixels the fight box's picture jumps while his hands shake (Deovandski, 2026-12-12, issue #435's idea: \"Go for it. Seems interesting.\"): in bursts of 'tremor'.'lasts' seconds every 'tremor'.'every' seconds (from, to), the picture jumping every 'tremor'.'step' seconds. Only the picture moves: the game reads the finger where the box really is, so it plays like a shaky hand. Off with Reduce flashing and motion.",
 		"The numbers are Claude's first guess; tune them here."
 	],
 	"pearls": 3,
 	"home_regions": ["sanbi"],
 	"freight_per_circle": 0.25,
 	"start_sticks": 5,
+	"tremor": {"every": [3.0, 6.0], "lasts": 0.6, "step": 0.06},
 	"stages": [
 		{"id": "calm", "from": 0, "name": "Calm", "about": "Sinoi chewed his Steen this morning."},
 		{"id": "missing", "from": 1, "name": "Out of Steen", "about": "No Steen today. He grumbles, but it does nothing yet."},
 		{"id": "itchy", "from": 2, "name": "Itchy", "about": "Days without Steen: fights are harder.", "difficulty": 0.1},
-		{"id": "craving", "from": 4, "name": "Craving", "about": "He can't stop thinking about Steen: fights are much harder, and he sleeps badly.", "difficulty": 0.2, "energy": 1},
-		{"id": "withdrawn", "from": 7, "name": "Withdrawn", "about": "A week without Steen: fights are far harder, he sleeps badly, and he haggles like a grump.", "difficulty": 0.3, "energy": 1, "market": 0.15}
+		{"id": "craving", "from": 4, "name": "Craving", "about": "He can't stop thinking about Steen: fights are much harder, and he sleeps badly.", "difficulty": 0.2, "energy": 1, "shake": 1},
+		{"id": "withdrawn", "from": 7, "name": "Withdrawn", "about": "A week without Steen: fights are far harder, he sleeps badly, and he haggles like a grump.", "difficulty": 0.3, "energy": 1, "market": 0.15, "shake": 2}
 	]
 }

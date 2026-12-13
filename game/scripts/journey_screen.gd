@@ -794,6 +794,7 @@ func _on_choice(card: RoadEventCard, e: Dictionary, choice: Dictionary, i: int) 
 		var escape := LandGameRun.new()
 		add_child(escape)
 		escape.hold = FightStage.first_time_hold(_save, "land:" + str(choice.play))
+		escape.shake = Steen.shake(_save)   # shaky hands while he craves (issue #435)
 		# Days without Steen make the road's games harder too (issue #435).
 		var level := -1.0
 		if Steen.difficulty(_save) > 0.0:

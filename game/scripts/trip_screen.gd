@@ -683,6 +683,7 @@ func _bite(hooked := false, quick := false) -> void:
 	# A better rod makes every fight easier; a reel gives a head start.
 	# Rakuja gel on the reel (a craft, issue #351): snow adds nothing.
 	_fight.difficulty_bonus = (Trip.night_difficulty() if _night else 0.0) + Crafting.weather_difficulty(_save, weather) + Steen.difficulty(_save) - float(fx.ease)
+	_fight.shake = Steen.shake(_save)   # shaky hands while he craves (issue #435)
 	if bool(fish.get("junk", false)):   # junk is easy whatever the night or the weather
 		_fight.difficulty_bonus = 0.0
 	if float(fx.head_start) > 0.0:
