@@ -111,6 +111,9 @@ func _test_reward_step() -> void:
 
 
 func _test_scene() -> void:
+	# The autoloads (Sound's players) are ready after the first frames.
+	for i in 3:
+		await process_frame
 	var host := Control.new()
 	root.add_child(host)
 	var done := [false]
