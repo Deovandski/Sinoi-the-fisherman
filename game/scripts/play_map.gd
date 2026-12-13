@@ -949,6 +949,14 @@ func _build_places() -> void:
 	# Tailors): looks bought with balls, where a kingdom sells them.
 	if Styles.has_shop(_selected):
 		row.add_child(_place_button("styles", tr("Tailor shop"), tr("Tailor"), func(): get_tree().change_scene_to_file("res://scenes/style_shop.tscn")))
+	# Forway's scientist (issue #721): monthly requests, closed on Forrday like the embassy.
+	if Science.is_here(_selected) and _selected == str(SaveManager.data.get("location", "")):
+		var lab := _place_button("science", tr("Forway's scientist"), tr("Scientist"), _open_science)
+		if not Science.open_on(int(SaveManager.data.play.get("day", 1))):
+			lab.disabled = true
+			lab.tooltip_text = tr("Forway's scientist: closed on Forrday")
+			lab.modulate = Color(1, 1, 1, 0.45)
+		row.add_child(lab)
 	if row.get_child_count() > 3:
 		# Four or more (a kingdom with its tailor, #576): two rows, so the tiles
 		# keep room for their words.
@@ -1004,6 +1012,16 @@ func _open_craft() -> void:
 ## A place's button: its icon with a word under it ("Trader", "Sleep";
 ## Deovandski, 2026-12-05, issue #282). The tile is UiParts.icon_tile, the
 ## same as the road's night choices (issue #316).
+## Forway's scientist over the map (issue #721).
+func _open_science() -> void:
+	var lab := ScientistPanel.open(self)
+	lab.closed.connect(func():
+		_refresh_status()
+		_refresh_pack_count()
+		_build_popup()
+		_place_popup.call_deferred())
+
+
 func _place_button(icon_name: String, name: String, caption: String, action: Callable) -> Button:
 	var b := UiParts.icon_tile(HudIcons.icon(icon_name), caption, name, action)
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL   # each row shares its width out evenly

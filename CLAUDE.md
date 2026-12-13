@@ -263,6 +263,7 @@ godot --headless --path game -s res://tests/test_junk.gd                    # ju
 godot --headless --path game -s res://tests/test_crafting.gd                # crafting: recipes from the junk, an energy bar and a timehunk, quality from the clock, lost on a fail, cut bait and Rakuja gel (issue #351)
 godot --headless --path game -s res://tests/test_restaurants.gd             # restaurants: each town's dishes from the World Lore, energy back now or carried for a trip, Waterfall's Finger Cake Pack (issue #712)
 godot --headless --path game -s res://tests/test_true_king.gd              # the True Sanbi King: due after 100 Sanbi and every species, on the Sanbi ocean, the scene, the gift and the blessing (never Dock Sanbi) (issue #690)
+godot --headless --path game -s res://tests/test_scientist.gd              # Hash finds on Hash water (markets don't buy them, embassies take the pieces as proof) and Forway's scientist: monthly requests, 3× the market, XP, closed on Forrday (issue #721)
 godot --headless --path game -s res://tests/test_styles.gd                  # the tailor shop: Forway sells the Sea glass and Rope & brass buttons, bought with balls, kept over a game over (issue #581)
 godot --headless --path game res://tests/smoke_scenes.tscn                  # opens every screen with the autoloads on; look for SMOKE OK and no SCRIPT ERROR
 godot --headless --path game res://tests/back_nav.tscn                      # back (Android / browser) goes back a screen; look for BACK OK

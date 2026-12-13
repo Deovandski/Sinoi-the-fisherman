@@ -59,9 +59,14 @@ static func chance(kind: String, spot := {}, factor := 1.0) -> float:
 ## Something that bit, if it's junk or treasure: an item (with a fight of
 ## one easy section) or {} when it's a fish. `spot` is spots.json's entry
 ## for where he fishes; `factor` is the net's (issue #349).
-static func roll(kind: String, place: String, season: String, rng: RandomNumberGenerator, spot := {}, factor := 1.0) -> Dictionary:
+static func roll(kind: String, place: String, season: String, rng: RandomNumberGenerator, spot := {}, factor := 1.0, band := -1) -> Dictionary:
 	if rng.randf() >= chance(kind, spot, factor):
 		return {}
+	# On Hash water, a share of it is a Hash find (issue #721): by the water's band.
+	if rng.randf() < hash_share(band):
+		var found := pick_item("hash", kind, place, season, rng)
+		if not found.is_empty():
+			return as_catch(found, rng)
 	var treasure := rng.randf() < float(spot.get("treasure", rules().get("treasure", 0.1)))
 	var pick := pick_item("treasure" if treasure else "junk", kind, place, season, rng)
 	if pick.is_empty():
@@ -69,13 +74,20 @@ static func roll(kind: String, place: String, season: String, rng: RandomNumberG
 	return as_catch(pick, rng) if not pick.is_empty() else {}
 
 
-## An item of `item_kind` ("junk" or "treasure") for this water, place and
-## season, by weight.
+## How much of what isn't a fish is a Hash find on water of Hash `band`
+## (issue #721): junk.json › rules › hash › share; none in band 4 or off Hash water.
+static func hash_share(band: int) -> float:
+	return float((rules().get("hash", {}).get("share", {}) as Dictionary).get(str(band), 0.0))
+
+
+## An item of `item_kind` ("junk" or "treasure"; "hash": any Hash find) for
+## this water, place and season, by weight. Hash finds come up only as "hash".
 static func pick_item(item_kind: String, kind: String, place: String, season: String, rng: RandomNumberGenerator) -> Dictionary:
 	var pool := []
 	var total := 0.0
 	for e in items():
-		if str(e.get("kind", "junk")) != item_kind:
+		var hash_find := bool(e.get("hash", false))
+		if (item_kind == "hash") != hash_find or (not hash_find and str(e.get("kind", "junk")) != item_kind):
 			continue
 		var waters: Array = e.get("waters", [])
 		var places: Array = e.get("places", [])
@@ -161,7 +173,53 @@ static func cleanup_left(save: Dictionary, place: String) -> int:
 
 ## The junk in the backpack: not treasure, nor what he made (issue #351).
 static func pieces(bag: Backpack) -> Array:
-	return bag.fish().filter(func(p): return is_junk(str(p.item)) and str(entry(str(p.item)).get("kind", "junk")) == "junk")
+	return bag.fish().filter(func(p): return is_junk(str(p.item)) and str(entry(str(p.item)).get("kind", "junk")) == "junk" and not bool(entry(str(p.item)).get("hash", false)))
+
+
+## Whether any market buys this item ('market': false: only Forway's scientist, issue #721).
+static func sold_at_markets(id: String) -> bool:
+	return bool(entry(id).get("market", true))
+
+
+# --- Hash pieces: proof for an embassy's Hash bounty (issue #721) ----------------------
+
+static func is_proof(id: String) -> bool:
+	return str(entry(id).get("kind", "")) == "hash_piece"
+
+
+## The Hash pieces in the backpack.
+static func proofs(bag: Backpack) -> Array:
+	return bag.fish().filter(func(p): return is_proof(str(p.item)))
+
+
+static func proof_pearls() -> int:
+	return int(rules().get("hash", {}).get("proof_pearls", 15))
+
+
+## How many Hash pieces `place`'s embassy still pays for today.
+static func proof_left(save: Dictionary, place: String) -> int:
+	var day := int(save.get("play", {}).get("day", 1))
+	var used := 0
+	for k in Loans.loans(save).get("bounties_done", []):
+		if str(k).begins_with("%d|%s|proof|" % [day, place]):
+			used += 1
+	return maxi(int(rules().get("hash", {}).get("proof_per_day", 2)) - used, 0)
+
+
+## Hands one Hash piece in as proof at `place`'s embassy. Returns what he kept
+## (less Forway's share while he owes it), or -1.
+static func hand_in_proof(save: Dictionary, bag: Backpack, place: String) -> int:
+	var mine := proofs(bag)
+	if proof_left(save, place) <= 0 or mine.is_empty():
+		return -1
+	bag.remove(mine[0])
+	var split := Loans.garnish(save, proof_pearls())
+	save.pearls = int(save.get("pearls", 0)) + int(split.kept)
+	var day := int(save.play.get("day", 1))
+	var done: Array = Loans.loans(save).get("bounties_done", [])
+	done.append("%d|%s|proof|%d" % [day, place, done.size()])
+	Loans.loans(save)["bounties_done"] = done
+	return int(split.kept)
 
 
 ## Whether Sinoi made it (crafting.json, issue #351): it never bites.

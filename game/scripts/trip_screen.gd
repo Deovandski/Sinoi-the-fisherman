@@ -612,6 +612,11 @@ func _next_fish() -> void:
 	_float_watch.start_wait()
 
 
+## The Hash band of the water he fishes (issue #721: Hash finds come up there).
+func _hash_band() -> int:
+	return Waters.band(str(_trip.get("place", "")), str(_trip.get("kind", "shore")), str(_trip.get("water", "")))
+
+
 ## The bite (issue #674; Deovandski: "if a fish bits the user has to press A,
 ## click or touch the bobber to start fishing. Give the user 4 seconds to take
 ## action or the fish slips away"): the float goes under in the fight box.
@@ -693,7 +698,7 @@ func _bite(hooked := false, quick := false) -> void:
 	# Sometimes it isn't a fish (issue #349): junk or treasure, more of it
 	# with a net. It's a short, easy fight, and he finds out once it's landed.
 	var junk := Junk.roll(str(_trip.get("kind", "shore")), str(_trip.get("place", "")), Seasons.now(_save), _rng,
-		SpotCatalog.spot(str(_trip.get("spot", ""))), float(_net().get("junk", 1.0)) if _net_on else 1.0)
+		SpotCatalog.spot(str(_trip.get("spot", ""))), float(_net().get("junk", 1.0)) if _net_on else 1.0, _hash_band())
 	if not junk.is_empty():
 		fish = junk
 	else:
@@ -999,7 +1004,7 @@ func _net_haul(first: Dictionary, xp: int, levels: int) -> void:
 	var fx := Gear.effects(_bag)
 	for i in n - 1:
 		var junk := Junk.roll(str(_trip.get("kind", "shore")), str(_trip.get("place", "")), Seasons.now(_save), _rng,
-			SpotCatalog.spot(str(_trip.get("spot", ""))), float(net.get("junk", 1.0)))
+			SpotCatalog.spot(str(_trip.get("spot", ""))), float(net.get("junk", 1.0)), _hash_band())
 		if not junk.is_empty():
 			var worth := Junk.worth(junk, _rng)
 			names.append(tr(str(junk.name)))

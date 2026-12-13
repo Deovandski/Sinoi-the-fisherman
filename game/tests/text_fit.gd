@@ -321,6 +321,22 @@ func _popups(code: String, name: String, screen: Node) -> void:
 				await _popup(code, "play_map › Freeish's restaurant", RestaurantPanel.open(screen, "Freeish"))
 				save.pearls = keep_pearls
 				save.play.backpack = keep_pack
+			# Forway's scientist (issue #721): this month's requests, one ready to hand over.
+			if screen.has_method("_open_science"):
+				var keep_sci: Variant = (save.play.backpack as Dictionary).duplicate(true)
+				var sci_bag := Bags.backpack(save.play)
+				var first: Dictionary = Science.requests(save)[0]
+				for it in first.items:
+					for i in int(it.count):
+						var piece := sci_bag.add_to_hand(str(it.id), 0, {"fish": str(it.id), "quality": 0, "size_cm": 30.0, "value": 10})
+						sci_bag.place(piece, sci_bag.first_fit(piece))
+				save.play.backpack = sci_bag.to_dict()
+				var lab := ScientistPanel.open(screen)
+				await _frames()
+				lab.set("_note", TranslationServer.translate("She takes notes and pays you. +%d XP.") % 12 + " " + TranslationServer.translate("Level up! Level %d") % 9)
+				lab.call("_build")
+				await _popup(code, "play_map › Forway's scientist", lab)
+				save.play.backpack = keep_sci
 			# Forway's notices (issue #327): behind, called in, then paid off.
 			if screen.has_method("_forway_notice"):
 				var keep: Dictionary = save.duplicate(true)
