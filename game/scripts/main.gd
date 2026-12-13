@@ -99,7 +99,7 @@ func _build() -> void:
 	version_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_column.add_child(version_row)
 	# A Line (issue #346): it shrinks, then wraps, and never hides the number.
-	var version := UiParts.line(tr("Pre-production build %s") % str(ProjectSettings.get_setting("application/config/version")), 7, Color("e3eef4"))
+	var version := UiParts.line(tr("Active development build %s") % str(ProjectSettings.get_setting("application/config/version")), 7, Color("e3eef4"))
 	version.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	version.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	version.add_theme_constant_override("outline_size", 2)

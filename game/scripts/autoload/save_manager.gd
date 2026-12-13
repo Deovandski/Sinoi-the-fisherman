@@ -84,7 +84,7 @@ static func default_data() -> Dictionary:
 		# Looks bought with balls at the tailor shop (issue #581): what's owned
 		# and what's in use. A game over keeps them.
 		"styles": Styles.new_record(),
-		# Pre-production playtests (see FightSession.to_dict()):
+		# Development playtests (see FightSession.to_dict()):
 		# fight_modes: per mode, the chosen difficulty and totals per level
 		#   (fight-box test);
 		# fish: totals and bests per fish (fish test);

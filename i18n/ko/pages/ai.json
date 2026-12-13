@@ -99,10 +99,6 @@
   "en": "The placeholder art and sound effects, made in code until the final versions arrive.",
   "t": "최종본이 오기 전까지 코드로 만든 임시 아트와 효과음."
  },
- "e6ae9dd5217d": {
-  "en": "<strong>Placeholder art and sound are made by the AI; final art is human.</strong> During pre-production, Claude draws the placeholder sprites, backgrounds and the intro webcomic in code (<code>tools/mock_art.py</code>, <code>tools/world_map.py</code>) and makes the placeholder sound effects in code too (<code>tools/sound_gen.py</code>; it made placeholder music as well, until Deovandski's tracks replaced it). The money icons are the series' own ball art, scaled down by code (<code>tools/ball_icons.py</code>). The project's illustrator draws the final art over those templates. In the game, Debug › Assets shows a light for every picture: <strong>AI</strong> (a placeholder), <strong>Illustrator WIP</strong> or <strong>Done!</strong>; Debug › Music shows <strong>AI</strong>, <strong>Deo Review</strong> or <strong>Suno (AI)</strong> for each track, and Debug › Sound effects <strong>AI</strong>, <strong>Deo Review</strong> or <strong>TBD</strong> for each sound.",
-  "t": "<strong>임시 아트와 소리는 AI가 만들고, 최종 아트는 사람이 그립니다.</strong> 프리프로덕션 동안 Claude는 임시 스프라이트, 배경, 인트로 웹툰을 코드로 그리고(<code>tools/mock_art.py</code>, <code>tools/world_map.py</code>), 임시 효과음도 코드로 만듭니다(<code>tools/sound_gen.py</code>; Deovandski의 곡으로 바뀌기 전까지는 임시 음악도 만들었습니다). 돈 아이콘은 시리즈의 볼 그림을 코드로 줄인 것입니다(<code>tools/ball_icons.py</code>). 프로젝트의 일러스트레이터가 그 템플릿 위에 최종 아트를 그립니다. 게임의 디버그 › 에셋에서는 모든 그림에 불빛이 표시됩니다: <strong>AI</strong>(임시), <strong>일러스트레이터 작업 중</strong>, <strong>완료!</strong> 디버그 › 음악에서는 곡마다 <strong>AI</strong>, <strong>Deo 검토</strong>, <strong>Suno (AI)</strong>, 디버그 › 효과음에서는 소리마다 <strong>AI</strong>, <strong>Deo 검토</strong>, <strong>미정</strong>이 표시됩니다."
- },
  "e72fec0eb288": {
   "en": "The #HusbandOutWorld world: its lore, places, characters and names (Deovandski).",
   "t": "#HusbandOutWorld 세계: 그 설정, 장소, 캐릭터, 이름 (Deovandski)."
@@ -110,6 +106,10 @@
  "e9b7ececbcc0": {
   "en": "Made with AI (Claude)",
   "t": "AI(Claude)로 만든 것"
+ },
+ "eb7815258ae0": {
+  "en": "<strong>Placeholder art and sound are made by the AI; final art is human.</strong> During development, Claude draws the placeholder sprites, backgrounds and the intro webcomic in code (<code>tools/mock_art.py</code>, <code>tools/world_map.py</code>) and makes the placeholder sound effects in code too (<code>tools/sound_gen.py</code>; it made placeholder music as well, until Deovandski's tracks replaced it). The money icons are the series' own ball art, scaled down by code (<code>tools/ball_icons.py</code>). The project's illustrator draws the final art over those templates. In the game, Debug › Assets shows a light for every picture: <strong>AI</strong> (a placeholder), <strong>Illustrator WIP</strong> or <strong>Done!</strong>; Debug › Music shows <strong>AI</strong>, <strong>Deo Review</strong> or <strong>Suno (AI)</strong> for each track, and Debug › Sound effects <strong>AI</strong>, <strong>Deo Review</strong> or <strong>TBD</strong> for each sound.",
+  "t": "<strong>임시 아트와 소리는 AI가 만들고, 최종 아트는 사람이 그립니다.</strong> 개발 중에 Claude는 임시 스프라이트, 배경, 인트로 웹툰을 코드로 그리고(<code>tools/mock_art.py</code>, <code>tools/world_map.py</code>), 임시 효과음도 코드로 만듭니다(<code>tools/sound_gen.py</code>; Deovandski의 곡으로 바뀌기 전까지는 임시 음악도 만들었습니다). 돈 아이콘은 시리즈의 볼 그림을 코드로 줄인 것입니다(<code>tools/ball_icons.py</code>). 프로젝트의 일러스트레이터가 그 템플릿 위에 최종 아트를 그립니다. 게임의 디버그 › 에셋에서는 모든 그림에 불빛이 표시됩니다: <strong>AI</strong>(임시), <strong>일러스트레이터 작업 중</strong>, <strong>완료!</strong> 디버그 › 음악에서는 곡마다 <strong>AI</strong>, <strong>Deo 검토</strong>, <strong>Suno (AI)</strong>, 디버그 › 효과음에서는 소리마다 <strong>AI</strong>, <strong>Deo 검토</strong>, <strong>미정</strong>이 표시됩니다."
  },
  "f20829721aa4": {
   "en": "The music: his own tracks, made with Suno, an AI music generator.",
