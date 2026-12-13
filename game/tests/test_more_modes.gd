@@ -38,6 +38,7 @@ func _init() -> void:
 	_test_depth_slider()
 	_test_ice_jig_rhythm()
 	_test_harpoon_614()
+	_test_line_guard_684()
 	_test_depth_hold_614()
 	_test_snag_colours_618()
 	if _failures == 0:
@@ -631,3 +632,28 @@ func _test_snag_colours_618() -> void:
 		out += m.step(DT, {})
 	_check(out > 0.0 and m.hooks.size() == 1 and m.hook_colours[0] == want, "snag: a hook in its own colour holds")
 
+
+## Line Guard (#684; Deovandski: "have the line in the center and objcets
+## flying in from all directions"): the bobber in the middle, and pieces
+## coming from every side, each on its way towards it.
+func _test_line_guard_684() -> void:
+	var m = FightCatalog.create("line_guard", SIDE)
+	var b: Vector2 = m.bobber()
+	_check(absf(b.x - SIDE / 2.0) < 6.0 and absf(b.y - SIDE / 2.0) < 4.0, "Line Guard: the bobber is in the middle")
+	var sides := {"top": 0, "bottom": 0, "left": 0, "right": 0}
+	var toward := true
+	for i in 200:
+		var pc: Dictionary = m._new_piece()
+		var p: Vector2 = pc.p
+		if p.y < 0.0:
+			sides.top += 1
+		elif p.y > SIDE:
+			sides.bottom += 1
+		elif p.x < 0.0:
+			sides.left += 1
+		elif p.x > SIDE:
+			sides.right += 1
+		if (b - p).dot(pc.v) <= 0.0:
+			toward = false
+	_check(sides.top > 0 and sides.bottom > 0 and sides.left > 0 and sides.right > 0, "Line Guard: pieces come from every side (%s)" % str(sides))
+	_check(toward, "Line Guard: every piece starts out heading towards the bobber")

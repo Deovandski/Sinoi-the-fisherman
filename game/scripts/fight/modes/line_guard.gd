@@ -9,8 +9,13 @@ extends FightMode
 ## 'angle' radians off straight down, from the top or a top corner) and
 ## some are heavy ('heavy': the chance; 'mass' times as hard to shove, bigger,
 ## and a snag drains that much more). The spread grows with the difficulty.
+##
+## Issue #684 (Deovandski: "have the line in the center and objcets flying in
+## from all directions"): the bobber sits in the middle of the box, its line
+## running up out of it, and the pieces come from every side and the corners,
+## aimed near it ('aim'), crossing the box and leaving on the far side.
 
-const BOBBER_Y := 0.72
+const BOBBER_Y := 0.5
 const BOBBER_R := 4.0
 
 var hand := Vector2(60, 100)
@@ -27,7 +32,7 @@ func net_r() -> float:
 
 
 func bobber() -> Vector2:
-	return Vector2(side / 2.0 + sin(time * 0.8) * 6.0, side * BOBBER_Y)
+	return Vector2(side / 2.0 + sin(time * 0.8) * 4.0, side * BOBBER_Y + cos(time * 0.6) * 2.0)
 
 
 func _step(delta: float, fingers: Dictionary) -> float:
@@ -62,7 +67,10 @@ func _step(delta: float, fingers: Dictionary) -> float:
 			judge(0.0)
 			pop(b, tr("Snag!"), RED)
 			sfx("miss")
-		if not pc.done and (pc.p.y > side + 6.0 or pc.p.x < -6.0 or pc.p.x > side + 6.0 or pc.p.y < -30.0):
+		var inside: bool = pc.p.x >= -8.0 and pc.p.x <= side + 8.0 and pc.p.y >= -8.0 and pc.p.y <= side + 8.0
+		if inside:
+			pc["in"] = true
+		if not pc.done and bool(pc.get("in", false)) and not inside:
 			pc.done = true
 			if not pc.hit:
 				out += num("fill", 0.06)
@@ -72,24 +80,29 @@ func _step(delta: float, fingers: Dictionary) -> float:
 	return out
 
 
-## A new piece: its own speed, angle and weight (issue #385). It's aimed
-## near the bobber's column and starts on the top edge, or on a side edge
-## when its angle would start it off the pad.
+## A new piece: its own speed, angle and weight (issue #385). Since #684 it
+## comes from any side or corner (a random bearing round the bobber), aimed
+## near the bobber ('aim'), a little off true by up to 'angle', and starts
+## just outside the box on its way in.
 func _new_piece() -> Dictionary:
 	var heavy := rng.randf() < num("heavy", 0.0)
 	var mass := num("mass", 2.5) if heavy else 1.0
 	var spread := num("speed_spread", 0.0)
 	var speed := num("speed", 36.0) * rng.randf_range(1.0 - spread, 1.0 + spread) / (1.3 if heavy else 1.0)
-	var tilt := rng.randf_range(-1.0, 1.0) * num("angle", 0.0)
-	var dir := Vector2.DOWN.rotated(tilt)
-	var aim := Vector2(side / 2.0 + rng.randf_range(-1.0, 1.0) * num("aim", 0.3) * side, side * BOBBER_Y)
-	var t := (aim.y + 8.0) / maxf(dir.y, 0.1)
-	var start := aim - dir * t
-	if start.x < -6.0 or start.x > side + 6.0:
-		var edge := -6.0 if start.x < 0.0 else side + 6.0
-		start = aim - dir * ((aim.x - edge) / dir.x)
+	var bearing := rng.randf_range(0.0, TAU)
+	var from := Vector2.RIGHT.rotated(bearing)
+	var b := bobber()
+	var across := from.orthogonal() * rng.randf_range(-1.0, 1.0) * num("aim", 0.3) * side * 0.5
+	var aim := b + across
+	var dir := (-from).rotated(rng.randf_range(-1.0, 1.0) * num("angle", 0.0) * 0.5)
+	# Back along its way to just outside the box.
+	var t := 0.0
+	var start := aim
+	while start.x >= -7.0 and start.x <= side + 7.0 and start.y >= -7.0 and start.y <= side + 7.0 and t < side * 3.0:
+		t += 2.0
+		start = aim - dir * t
 	var r := rng.randf_range(3.5, 6.0) * (1.4 if heavy else 1.0)
-	return {"p": start, "v": dir * speed, "dir": dir, "speed": speed, "mass": mass, "r": r, "hit": false, "done": false}
+	return {"p": start, "v": dir * speed, "dir": dir, "speed": speed, "mass": mass, "r": r, "hit": false, "done": false, "in": false}
 
 
 func has_autoplay() -> bool:
@@ -105,17 +118,13 @@ func autoplay(delta: float) -> Dictionary:
 
 
 func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
-	# Waves sliding down past the rising line, for a sense of motion.
-	var flow := num("speed", 36.0)
-	for k in 7:
-		var y := fposmod(time * flow + k * side / 7.0, side + 10.0) - 5.0
-		var pts := PackedVector2Array()
-		for i in 13:
-			var x := side * i / 12.0
-			pts.append(Vector2(x, y + sin(x * 0.12 + k * 1.7 + time * 2.0) * 1.5))
-		canvas.draw_polyline(pts, Color(1, 1, 1, 0.08), 1.0)
+	# Ripples spreading from the bobber, for a sense of the water (#684).
 	var b := bobber()
-	canvas.draw_line(Vector2(b.x, side), b, Color(1, 1, 1, 0.4), 1.0)
+	for k in 4:
+		var rr := fposmod(time * 14.0 + k * side * 0.18, side * 0.72) + 8.0
+		ring(canvas, b, rr, Color(1, 1, 1, 0.08 * (1.0 - rr / (side * 0.8))), 1.0)
+	# The line runs up out of the box, to Sinoi's rod.
+	canvas.draw_line(Vector2(b.x, 0.0), b, Color(1, 1, 1, 0.4), 1.0)
 	canvas.draw_circle(b, BOBBER_R, Color("e43b44"))
 	canvas.draw_rect(Rect2(b.x - BOBBER_R, b.y - 1, BOBBER_R * 2.0, 2), WHITE)
 	for pc in pieces:
@@ -152,29 +161,33 @@ func finger_aim(at: Vector2, _order := 0, _count := 1) -> Dictionary:
 	return {"ok": blocks, "to": _guard_spot()}
 
 
-## The nearest piece heading for the bobber, or null.
+## The nearest piece heading for the bobber, or null: still coming closer,
+## and on a way that passes near it (from any side since #684).
 func _threat() -> Variant:
 	var b := bobber()
 	var found: Variant = null
 	var nearest := INF
 	for pc in pieces:
-		if pc.hit or pc.p.y > b.y:
+		if pc.hit:
 			continue
-		var d: float = pc.p.distance_to(b)
-		# Where it'll cross the bobber's height, on its way in (issue #385).
 		var v: Vector2 = pc.v
-		var cross: float = pc.p.x + v.x * (b.y - pc.p.y) / v.y if v.y > 1.0 else pc.p.x
-		if d < nearest and absf(cross - b.x) < 30.0:
+		var to_b: Vector2 = b - pc.p
+		if v.length_squared() < 1.0 or to_b.dot(v) <= 0.0:
+			continue   # going away
+		var u: float = to_b.dot(v) / v.length_squared()
+		var miss: float = (pc.p + v * u).distance_to(b)
+		var d: float = to_b.length()
+		if d < nearest and miss < 30.0:
 			nearest = d
 			found = pc
 	return found
 
 
-## Where the net should be: beside the nearest piece heading for the
-## bobber, on the bobber's side; null when nothing is.
+## Where the net should be: just in front of the nearest piece heading for
+## the bobber, between them; null when nothing is.
 func _guard_spot() -> Variant:
 	var pc: Variant = _threat()
 	if pc == null:
 		return null
-	var side_dir := -1.0 if pc.p.x > bobber().x else 1.0
-	return pc.p + Vector2(side_dir * (pc.r + net_r() - 2.0), 4.0)
+	var toward: Vector2 = (bobber() - pc.p).normalized()
+	return pc.p + toward * (pc.r + net_r() - 2.0)
