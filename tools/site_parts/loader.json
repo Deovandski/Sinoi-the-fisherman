@@ -1,7 +1,7 @@
 {
  "_about": "The loading screen (#32): the sprite and what its speech bubble says, written into every page by tools/sync_site.py (the 'loader' piece) and drawn as pixels there, so there's no image file. Same component as deovandski.com (Deovandski/Deovandski src/components/reusable/PixelLoader.astro, #337 there). Shapes on a 32x32 grid; a shape with \"frame\" belongs to that frame only, and the frames take turns (pixel-loader.css), later ones paint over earlier ones: ellipse {cx, cy, rx, ry}, rect {x, y, w, h}, poly {pts}, px {pts}, each with a colour c. The bubble text and label are page text, so the site's translations reach them.",
  "sprite": "Sinoi chewing his Steen (Deovandski, 2026-12-12: \"Flip to Sinoi chewing on a steam\"), drawn from the game's Sinoi: grey hair, eyes barely open, his blue overalls, a Steen stick with a green tip; two frames, jaw shut and jaw down",
- "text": "Please wait a sec",
+ "text": "Wai’... jus’lax’",
  "label": "Loading",
  "outline": "#111111",
  "shapes": [
@@ -507,5 +507,6 @@
    "c": "#63c74d",
    "frame": "b"
   }
- ]
+ ],
+ "text_means": "Wait, just relax: Sinoi's way of saying 'Please wait a sec' (Deovandski, 2026-12-12, picked C of the proposal on #705; his mumbles' rule: words clipped and run together with ’, issue #210). Translations follow the same rule in each language's own words."
 }

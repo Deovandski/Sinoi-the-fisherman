@@ -73,7 +73,7 @@ cd site && python3 -m http.server 8000                             # open http:/
 
 ### Loading screen
 
-- Every page starts behind a full-screen cover (Sinoi chewing his Steen under a "Please wait a sec" bubble) that lifts once the page has laid out and its fonts are in, at most 8 s in all, so visitors never see a half-drawn page. Without JavaScript it never shows; the game at `/play/` keeps Godot's loading screen.
+- Every page starts behind a full-screen cover (Sinoi chewing his Steen under a "Wai’... jus’lax’" bubble) that lifts once the page has laid out and its fonts are in, at most 8 s in all, so visitors never see a half-drawn page. Without JavaScript it never shows; the game at `/play/` keeps Godot's loading screen.
 - It's a shared piece (`tools/site_parts/loader.html`, sprite and words in `loader.json`, drawn by `tools/pixel_sprite.py`) with its styles in `site/pixel-loader.css`. See "Loading screen" in CLAUDE.md.
 
 ### Settings and Stats for nerds

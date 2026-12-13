@@ -19,10 +19,6 @@
   "en": "the idea, the design calls, and the architecture and system design: how the game, the website, saves, translations and the build fit together",
   "t": "a ideia, as decisões de design, e a arquitetura e o design do sistema: como o jogo, o site, os saves, as traduções e o build se encaixam"
  },
- "06b3487b2772": {
-  "en": "From the launch on, the format only grows, and every change comes with a step that upgrades older saves.",
-  "t": "A partir do lançamento, o formato só cresce, e cada mudança vem com um passo que atualiza os saves antigos."
- },
  "0841a777afa1": {
   "en": "the whole game is saved on the first visit",
   "t": "o jogo inteiro é salvo na primeira visita"
@@ -62,14 +58,6 @@
  "17ef2e9c904b": {
   "en": "on its own branch, with tests",
   "t": "no próprio branch, com testes"
- },
- "18d805151f42": {
-  "en": "No migrations until 1.0",
-  "t": "Sem migrações até a 1.0"
- },
- "1a038435cc3c": {
-  "en": "Locked at 1.0",
-  "t": "Travado na 1.0"
  },
  "1ad79604bc37": {
   "en": "How the work gets done",
@@ -118,10 +106,6 @@
  "2b1468fb41eb": {
   "en": "Fifteen languages",
   "t": "Quinze idiomas"
- },
- "2df3762646e4": {
-  "en": "until 1.0: the old save is kept as save.older.json, and the game says so",
-  "t": "até a 1.0: o save antigo fica guardado como save.older.json, e o jogo avisa"
  },
  "2fbdff2f7710": {
   "en": "A phone can close the game halfway through a save. Each save is written to a file of its own first, and the one before it is kept as a backup, so the worst a closed game costs is the last save (issue #636). The catch log keeps the newest thousand catches whole and older ones as each day's totals, so a long game still saves quickly.",
@@ -526,10 +510,6 @@
  "b0823d7eb4e6": {
   "en": "pulls every name players see into the translations",
   "t": "leva todo nome que os jogadores veem para as traduções"
- },
- "b0898b52e97f": {
-  "en": "Deo, 2026-12-02: \"We can completely blow up the save mode and not have to worry about migrations and such until we hit V1 and launch.\" Every change to the format bumps its version, and an older save starts a fresh game: the game keeps the old file and says so.",
-  "t": "Deo, 2026-12-02: \"Podemos detonar completamente o sistema de save e não nos preocupar com migrações e tal até chegarmos à V1 e lançarmos.\" Cada mudança no formato sobe a versão; um save mais antigo começa um jogo novo: o jogo guarda o arquivo antigo e avisa."
  },
  "b0e91dc6d245": {
   "en": "copied to save.unreadable.json; a damaged one then opens the save before it, save.bak.json, else a fresh game",
