@@ -298,6 +298,18 @@ func _test_nights_without_inn() -> void:
 			auto += 1
 			_check(str(RoadNights.auto_night(opts, save).get("id", "")) == RoadNights.CAMPFIRE, "circle %d, no inn: the campfire, picked for him" % i)
 	_check(auto > 0, "a road off the main ones has nights with no inn (%d asked, %d picked)" % [asked, auto])
+	# At sea, the deck alone: no inn, so it picks itself too (Deovandski,
+	# 2026-12-13: "if the only option is Deck when travelling, then it auto
+	# travels").
+	var sea := {}
+	for r in Travel.routes():
+		if Travel.is_water(str(r.from), str(r.to)):
+			sea = Travel.find(str(r.from), str(r.to))
+			break
+	_check(not sea.is_empty(), "a sea lane to test")
+	var at_sea := RoadNights.options(sea, 0, "", save, "shared")
+	_check(at_sea.size() == 1 and str(at_sea[0].id) == Inn.DECK and not RoadNights.has_inn(at_sea), "out at sea: the deck alone, no inn")
+	_check(str(RoadNights.auto_night(at_sea, save).get("id", "")) == Inn.DECK, "so the deck is picked for him and the boat sails on")
 	save.pearls = 1000
 	Gear.buy(save, "camp_oiled_tent")
 	var own := RoadNights.auto_night(RoadNights.options(trip, 1, "", save, "walk"), save)
