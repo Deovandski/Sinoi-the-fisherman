@@ -48,6 +48,8 @@ var _bag: Backpack
 var _danger: DangerBar
 var _forway: ForwayCard
 var _sinoi_box: SinoiStatus   # Sinoi's status at the top left (issues #476, #640)
+var _battery: Battery         # Sinoi's battery card, top left (#799)
+var _device: Battery          # the device's own battery, top right (#799)
 var _popup: PanelContainer
 var _box: VBoxContainer
 var _selected := ""
@@ -235,6 +237,25 @@ func _ready() -> void:
 	_sinoi_box = SinoiStatus.new()
 	_sinoi_box.position = Vector2(2, 19)
 	add_child(_sinoi_box)
+	# Sinoi's battery, top left, in its yellow frame (#799; Deovandski: "add
+	# the same sinoi + battery icon from the fight screen to the top left of
+	# the map. Have an yellow border on it to standardize"). His status sits
+	# beside it when it shows.
+	_battery = Battery.new()
+	_battery.card = true
+	_battery.position = Vector2(2, 19)
+	Explain.attach(_battery, func() -> Dictionary: return Explainers.energy(SaveManager.data))
+	add_child(_battery)
+	# The device's battery in the top bar is asked again now and then: the
+	# browser answers late, and the phone drains (#799).
+	var poll := Timer.new()
+	poll.wait_time = 2.0
+	poll.timeout.connect(func():
+		poll.wait_time = 30.0
+		if _device != null and is_instance_valid(_device):
+			_device.show_device(DeviceBattery.read()))
+	add_child(poll)
+	poll.start()
 	# The map and the cards start under the top bar, however tall its
 	# buttons come out (issue #220).
 	top.resized.connect(func():
@@ -859,8 +880,13 @@ func _build_place_row() -> void:
 ## SinoiStatus, kept clear of the cards at the top right (the sharks' and
 ## Forway's).
 func _refresh_sinoi_status() -> void:
-	var room := get_viewport_rect().size.x - 4.0 - (_danger.size.x + 4.0 if _danger.visible or _forway.visible else 0.0)
+	var room := get_viewport_rect().size.x - 4.0 - (_danger.size.x + 4.0 if _danger.visible or _forway.visible else 0.0) - _battery_w()
 	_sinoi_box.refresh(SaveManager.data, room)
+
+
+## The room Sinoi's battery card takes at the top left, with its gap.
+func _battery_w() -> float:
+	return _battery.get_combined_minimum_size().x + 2.0
 
 
 ## The senses' rows (issue #305): the weather ahead after the eye (#147),
@@ -1356,7 +1382,7 @@ func _place_popup() -> void:
 		return
 	var at := _map.position + _map.screen_pos(_selected)
 	# Under Sinoi's status at the top left (issue #476), when it shows.
-	var status_h := (_sinoi_box.size.y + 2.0) if _sinoi_box.visible else 0.0
+	var status_h := maxf(_sinoi_box.size.y if _sinoi_box.visible else 0.0, _battery.get_combined_minimum_size().y) + 2.0
 	var room := size.y - footer_height() - _map.position.y - status_h - 4.0 - 10.0
 	_scroll.custom_minimum_size = Vector2(0, minf(_box.get_combined_minimum_size().y, maxf(room, 40.0)))
 	var s := _popup.get_combined_minimum_size()
@@ -1577,12 +1603,14 @@ func _refresh_status() -> void:
 	var purse := Money.text("%s", [int(SaveManager.data.get("pearls", 0))], 7, Color("d7e6ec"))
 	_status.add_child(purse)
 	Explain.attach(purse, func() -> Dictionary: return Explainers.money())
-	# Energy (issue #186): his battery, with his face (#798).
-	var energy := Battery.new()
-	energy.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	energy.show_for(SaveManager.data)
-	_status.add_child(energy)
-	Explain.attach(energy, func() -> Dictionary: return Explainers.energy(SaveManager.data))
+	# The device's own battery (#799; Deovandski: "the top right battery icon
+	# will now be the actual battery of the device the user has, so remove the
+	# sinoi icon from there"). Hidden where the device doesn't say.
+	_device = Battery.new()
+	_device.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_device.show_device(DeviceBattery.read())
+	_status.add_child(_device)
+	_battery.show_for(SaveManager.data)
 	_danger.refresh(SaveManager.data)
 	_forway.refresh(SaveManager.data)
 	_place_cards()
@@ -1596,7 +1624,8 @@ func _place_cards() -> void:
 	var top := _map.offset_top + 1.0
 	_danger.place_at(top)
 	_forway.place_at(top + (DangerBar.H + 2.0 if _danger.visible else 0.0))
-	_sinoi_box.position = Vector2(2, top)
+	_battery.position = Vector2(2, top)
+	_sinoi_box.position = Vector2(2.0 + _battery_w(), top)
 
 
 ## The backpack (issue #186): the same one trips fill, opened over the map.

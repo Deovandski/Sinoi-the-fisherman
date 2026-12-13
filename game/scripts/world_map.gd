@@ -71,6 +71,7 @@ func _ready() -> void:
 	paper.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	corner.add_child(paper)
 	add_child(corner)
+	_add_warnings(corner)
 
 	# The place panel sits at the bottom and grows upwards to fit what it
 	# says; the map ends just above it (issue #115: a fixed 72 px pushed the
@@ -100,6 +101,58 @@ func _ready() -> void:
 	_map.here = _here()
 	_map.center_on.call_deferred(_map.here)
 	_on_picked("")
+
+
+## Every card the play map can show at once (#799; Deovandski: "on the world
+## map debug screen, show all sinoi and warnings on screen of the world map"),
+## to check how they sit together: Sinoi's battery nearly empty, his status
+## with every chip (an inn's buff, Steen withdrawal, balls stored with
+## Forway), the sharks' danger and Forway's notice. They come from a
+## ready-made save built in code ("Behind on Forway and a shark", made worse);
+## the player's own save isn't touched. The Warnings button hides them.
+func _add_warnings(corner: Control) -> void:
+	var save := DebugSaves.build("debt_both", SaveManager.data)
+	save.play["energy"] = 1
+	save.play["bar_used"] = TimeKeeper.timehunk_seconds() * 0.5
+	save.play["buff"] = "sapphire"
+	save.play["steen"] = {"sticks": 0, "without": 99}
+	Bank.state(save)["stored"] = 1200.0
+	var cards: Array[Control] = []
+	var battery := Battery.new()
+	battery.card = true
+	battery.show_for(save)
+	battery.position = Vector2(3, 36)
+	add_child(battery)
+	cards.append(battery)
+	var status := SinoiStatus.new()
+	add_child(status)
+	status.position = Vector2(3.0 + battery.get_combined_minimum_size().x + 2.0, 36)
+	cards.append(status)
+	var danger := DangerBar.new()
+	add_child(danger)
+	danger.refresh(save)
+	danger.place_at(36)
+	cards.append(danger)
+	var forway := ForwayCard.new()
+	add_child(forway)
+	forway.refresh(save)
+	forway.place_at(36 + DangerBar.H + 2)
+	cards.append(forway)
+	var fit := func():
+		status.refresh(save, size.x - status.position.x - danger.size.x - 6.0)
+	fit.call_deferred()
+	resized.connect(fit)
+	var toggle := UiParts.small_button(tr("Warnings"), func(): pass)
+	toggle.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	toggle.pressed.connect(func():
+		var show := not battery.visible
+		for c in cards:
+			c.visible = show
+		if show:
+			fit.call()
+			danger.refresh(save)
+			forway.refresh(save))
+	corner.add_child(toggle)
 
 
 ## A map paper's name, from the tailor's styles (the plain map's for "").
