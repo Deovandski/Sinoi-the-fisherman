@@ -8,6 +8,10 @@ screen (tools/site_parts/loader.json, #32). Shapes, later ones painting over ear
 Every empty pixel next to a drawn one gets the outline colour (or no outline with "none"). The SVG has one <rect>
 per run of same-coloured pixels in a row and is cropped to what's drawn.
 
+A shape with "frame": "<name>" belongs to that frame only (Sinoi chewing his Steen, #704): the SVG then holds one
+<g class="<css_class>-f <css_class>-f--<name>"> per frame, each the whole picture (the shapes without a frame, then
+that frame's), and CSS shows them in turn.
+
     svg(shapes, outline="#111111", css_class="pixel-loader__sprite") -> str
 """
 import html
@@ -64,9 +68,9 @@ def grid(shapes, outline="#111111"):
     return out
 
 
-def svg(shapes, outline="#111111", css_class="pixel-loader__sprite"):
-    runs, min_x, max_x, min_y, max_y = [], 32, 0, 32, 0
-    for y, row in enumerate(grid(shapes, outline)):
+def _runs(g):
+    runs, box = [], [32, 0, 32, 0]
+    for y, row in enumerate(g):
         x = 0
         while x < 32:
             c = row[x]
@@ -77,8 +81,23 @@ def svg(shapes, outline="#111111", css_class="pixel-loader__sprite"):
             while x + w < 32 and row[x + w] == c:
                 w += 1
             runs.append(f'<rect x="{x}" y="{y}" width="{w}" height="1" fill="{html.escape(c)}"/>')
-            min_x, max_x, min_y, max_y = min(min_x, x), max(max_x, x + w), min(min_y, y), max(max_y, y + 1)
+            box = [min(box[0], x), max(box[1], x + w), min(box[2], y), max(box[3], y + 1)]
             x += w
+    return runs, box
+
+
+def svg(shapes, outline="#111111", css_class="pixel-loader__sprite"):
+    frames = []
+    for s in shapes:
+        if s.get("frame") and s["frame"] not in frames:
+            frames.append(s["frame"])
+    base = [s for s in shapes if not s.get("frame")]
+    parts, box = [], [32, 0, 32, 0]
+    for f in frames or [None]:
+        runs, b = _runs(grid(base + [s for s in shapes if f and s.get("frame") == f], outline))
+        box = [min(box[0], b[0]), max(box[1], b[1]), min(box[2], b[2]), max(box[3], b[3])]
+        parts.append("".join(runs) if f is None else f'<g class="{css_class}-f {css_class}-f--{html.escape(f)}">' + "".join(runs) + "</g>")
+    min_x, max_x, min_y, max_y = box
     vw, vh = max(1, max_x - min_x), max(1, max_y - min_y)
     return (f'<svg class="{css_class}" viewBox="{min_x} {min_y} {vw} {vh}" width="{vw}" height="{vh}" '
-            f'shape-rendering="crispEdges" aria-hidden="true">' + "".join(runs) + "</svg>")
+            f'shape-rendering="crispEdges" aria-hidden="true">' + "".join(parts) + "</svg>")

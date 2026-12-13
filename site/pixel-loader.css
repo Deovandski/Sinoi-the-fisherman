@@ -5,7 +5,7 @@
    as an SVG of pixel runs from tools/site_parts/loader.json. Load this stylesheet in <head> so the cover is there
    from the first paint. Without JavaScript it never shows.
    Theming: --loader-bg (the cover), --loader-bubble, --loader-ink, --loader-px (one pixel's size, default 5px).
-   Accessible: role="status" with a label while it shows; the bob and the blinking dots only without
+   Accessible: role="status" with a label while it shows; the bob, the chewing and the blinking dots only without
    prefers-reduced-motion; it never flashes. */
 .pixel-loader {
   --_px: var(--loader-px, 5px);
@@ -50,12 +50,18 @@
 .pixel-loader__dots i { font-style: normal; }
 .pixel-loader__sprite { display: block; width: calc(var(--_px) * 26); height: auto; image-rendering: pixelated; }
 .pixel-loader__shadow { display: block; width: calc(var(--_px) * 16); height: var(--_px); margin-top: var(--_px); background: rgba(0, 0, 0, 0.35); }
+/* A sprite with frames (pixel_sprite.py: shapes with "frame") shows them in turn; still, the first. */
+.pixel-loader__sprite-f--b { visibility: hidden; }
 @media (prefers-reduced-motion: no-preference) {
   .pixel-loader__sprite { animation: pixel-loader-bob 0.9s steps(2, jump-none) infinite alternate; }
+  .pixel-loader__sprite-f--a { animation: pixel-loader-chew-a 0.8s steps(1, end) infinite; }
+  .pixel-loader__sprite-f--b { animation: pixel-loader-chew-b 0.8s steps(1, end) infinite; }
   .pixel-loader__dots i { animation: pixel-loader-dot 1.2s steps(1, end) infinite; }
   .pixel-loader__dots i:nth-child(2) { animation-delay: 0.2s; }
   .pixel-loader__dots i:nth-child(3) { animation-delay: 0.4s; }
 }
 @keyframes pixel-loader-bob { from { transform: translateY(0); } to { transform: translateY(calc(var(--_px) * -2)); } }
+@keyframes pixel-loader-chew-a { 0% { visibility: visible; } 50% { visibility: hidden; } }
+@keyframes pixel-loader-chew-b { 0% { visibility: hidden; } 50% { visibility: visible; } }
 @keyframes pixel-loader-dot { 0%, 100% { opacity: 0; } 30% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .pixel-loader { transition: none; } }
