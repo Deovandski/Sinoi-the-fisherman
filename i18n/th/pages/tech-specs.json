@@ -135,6 +135,10 @@
   "en": "Every page has a description, a canonical link and a link to <code translate=\"no\">llms.txt</code>, and each translation is listed for search engines once it's 90% done. Stats for nerds is the one page kept out of all of it on purpose.",
   "t": "ทุกหน้ามีคำอธิบาย ลิงก์หลัก และลิงก์ไปที่ <code translate=\"no\">llms.txt</code> และแต่ละคำแปลจะถูกแจ้งเครื่องมือค้นหาเมื่อเสร็จ 90% สถิติสำหรับคนชอบเจาะลึกคือหน้าเดียวที่ถูกตั้งใจกันออกจากทั้งหมดนี้"
  },
+ "3617f43ac7bd": {
+  "en": "Carried over from the Official Alpha",
+  "t": "ย้ายต่อได้ตั้งแต่อัลฟาอย่างเป็นทางการ"
+ },
  "36a63854345c": {
   "en": "MAJOR.MINOR",
   "t": "MAJOR.MINOR"
@@ -186,6 +190,10 @@
  "43aa18425628": {
   "en": "Unity (heavier, with more of the project in binary files), Defold (a small community), Flutter with Flame (app-like) and native Kotlin with libGDX (the most hand-written code). The comparison is in <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/docs/white-paper/01-research-analysis.md#engine-and-tech-stack\">chapter 1 of the white paper</a>.",
   "t": "Unity (หนักกว่า และส่วนใหญ่ของโปรเจกต์เป็นไฟล์ไบนารี) Defold (ชุมชนเล็ก) Flutter กับ Flame (เหมือนแอปมากกว่า) และ Kotlin แบบเนทีฟกับ libGDX (โค้ดที่เขียนเองมากที่สุด) การเปรียบเทียบอยู่ใน<a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/docs/white-paper/01-research-analysis.md#engine-and-tech-stack\">บทที่ 1 ของไวต์เปเปอร์</a>"
+ },
+ "450945de6eae": {
+  "en": "until the Official Alpha: the old save is kept as save.older.json, and the game says so",
+  "t": "จนถึงอัลฟาอย่างเป็นทางการ: เซฟเก่าถูกเก็บไว้เป็น save.older.json และเกมจะบอกให้รู้"
  },
  "455fc7c2cb16": {
   "en": "counted by the build since MAJOR.MINOR last changed",
@@ -302,6 +310,10 @@
  "6eeb110102fe": {
   "en": "every page and its translations",
   "t": "ทุกหน้าและคำแปลของมัน"
+ },
+ "6fe599e5dc88": {
+  "en": "From the alpha on (most likely near 0.7 or 0.8; Deo says when), the format only grows, and every change comes with a step that upgrades older saves.",
+  "t": "ตั้งแต่อัลฟาเป็นต้นไป (น่าจะราว ๆ 0.7 หรือ 0.8; Deo เป็นคนบอกว่าเมื่อไร) รูปแบบจะมีแต่เพิ่มขึ้น และทุกการเปลี่ยนแปลงจะมาพร้อมขั้นตอนที่อัปเกรดเซฟที่เก่ากว่า"
  },
  "707254d78f9b": {
   "en": "The Android app has its own workflow: a debug APK for test phones on every change to the game, signed with a throwaway key made on the spot. No keystore, password or other secret is ever in the repository, and release builds are never made in CI. The same workflow draws the achievements' medals for Google Play and Game Center, with Play's import file in every language, and keeps them next to the APK (issue #517). A third workflow builds the game for Linux, to test on a Steam Deck before the Steam release (issue #522).",
@@ -611,6 +623,10 @@
   "en": "Versions and history",
   "t": "เวอร์ชันและประวัติ"
  },
+ "cbcaa794b3d4": {
+  "en": "Deo, 2026-12-12: \"Save system accross updates will only be supported when Alpha is released and all features are stabilized.\" Every change to the format bumps its version, and an older save starts a fresh game: the game keeps the old file and says so.",
+  "t": "Deo, 2026-12-12: \"ระบบเซฟข้ามการอัปเดตจะรองรับก็ต่อเมื่อออกอัลฟาแล้วและทุกฟีเจอร์นิ่งแล้วเท่านั้น\" ทุกครั้งที่รูปแบบเปลี่ยน เวอร์ชันของมันจะขยับขึ้น และเซฟที่เก่ากว่าจะเริ่มเกมใหม่: เกมเก็บไฟล์เก่าไว้และบอกให้รู้"
+ },
  "ceeeeffb8d1d": {
   "en": "Deployed",
   "t": "ดีพลอยแล้ว"
@@ -638,6 +654,10 @@
  "d277e42b1b8f": {
   "en": "Run every test",
   "t": "รันทุกเทสต์"
+ },
+ "d27af374854a": {
+  "en": "No migrations until the Official Alpha",
+  "t": "ไม่มีการย้ายเซฟจนถึงอัลฟาอย่างเป็นทางการ"
  },
  "d30a1d22e006": {
   "en": "facts about this build, for Stats for nerds",

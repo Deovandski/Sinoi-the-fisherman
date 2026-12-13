@@ -135,6 +135,10 @@
   "en": "Every page has a description, a canonical link and a link to <code translate=\"no\">llms.txt</code>, and each translation is listed for search engines once it's 90% done. Stats for nerds is the one page kept out of all of it on purpose.",
   "t": "Chaque page a une description, un lien canonique et un lien vers <code translate=\"no\">llms.txt</code>, et chaque traduction est proposée aux moteurs de recherche dès qu’elle est faite à 90 %. Stats pour les geeks est la seule page tenue à l’écart de tout cela, exprès."
  },
+ "3617f43ac7bd": {
+  "en": "Carried over from the Official Alpha",
+  "t": "Conservée à partir de l’Alpha officielle"
+ },
  "36a63854345c": {
   "en": "MAJOR.MINOR",
   "t": "MAJOR.MINOR"
@@ -186,6 +190,10 @@
  "43aa18425628": {
   "en": "Unity (heavier, with more of the project in binary files), Defold (a small community), Flutter with Flame (app-like) and native Kotlin with libGDX (the most hand-written code). The comparison is in <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/docs/white-paper/01-research-analysis.md#engine-and-tech-stack\">chapter 1 of the white paper</a>.",
   "t": "Unity (plus lourd, avec davantage du projet en fichiers binaires), Defold (une petite communauté), Flutter avec Flame (plutôt appli) et Kotlin natif avec libGDX (le plus de code écrit à la main). La comparaison est dans le <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/docs/white-paper/01-research-analysis.md#engine-and-tech-stack\">chapitre 1 du livre blanc</a>."
+ },
+ "450945de6eae": {
+  "en": "until the Official Alpha: the old save is kept as save.older.json, and the game says so",
+  "t": "jusqu’à l’Alpha officielle : l’ancienne sauvegarde est gardée sous save.older.json, et le jeu le signale"
  },
  "455fc7c2cb16": {
   "en": "counted by the build since MAJOR.MINOR last changed",
@@ -302,6 +310,10 @@
  "6eeb110102fe": {
   "en": "every page and its translations",
   "t": "chaque page et ses traductions"
+ },
+ "6fe599e5dc88": {
+  "en": "From the alpha on (most likely near 0.7 or 0.8; Deo says when), the format only grows, and every change comes with a step that upgrades older saves.",
+  "t": "À partir de l’alpha (sans doute vers la 0.7 ou la 0.8 ; Deo dira quand), le format ne fait que grandir, et chaque changement s’accompagne d’une étape qui met à niveau les sauvegardes plus anciennes."
  },
  "707254d78f9b": {
   "en": "The Android app has its own workflow: a debug APK for test phones on every change to the game, signed with a throwaway key made on the spot. No keystore, password or other secret is ever in the repository, and release builds are never made in CI. The same workflow draws the achievements' medals for Google Play and Game Center, with Play's import file in every language, and keeps them next to the APK (issue #517). A third workflow builds the game for Linux, to test on a Steam Deck before the Steam release (issue #522).",
@@ -611,6 +623,10 @@
   "en": "Versions and history",
   "t": "Versions et historique"
  },
+ "cbcaa794b3d4": {
+  "en": "Deo, 2026-12-12: \"Save system accross updates will only be supported when Alpha is released and all features are stabilized.\" Every change to the format bumps its version, and an older save starts a fresh game: the game keeps the old file and says so.",
+  "t": "Deo, 2026-12-12 : « Le système de sauvegarde d’une mise à jour à l’autre ne sera pris en charge qu’à la sortie de l’Alpha, quand toutes les fonctionnalités seront stabilisées. » Chaque changement du format fait monter sa version, et une sauvegarde plus ancienne lance une nouvelle partie : le jeu garde l’ancien fichier et le signale."
+ },
  "ceeeeffb8d1d": {
   "en": "Deployed",
   "t": "Déployé"
@@ -638,6 +654,10 @@
  "d277e42b1b8f": {
   "en": "Run every test",
   "t": "Lancer tous les tests"
+ },
+ "d27af374854a": {
+  "en": "No migrations until the Official Alpha",
+  "t": "Pas de migration avant l’Alpha officielle"
  },
  "d30a1d22e006": {
   "en": "facts about this build, for Stats for nerds",

@@ -135,6 +135,10 @@
   "en": "Every page has a description, a canonical link and a link to <code translate=\"no\">llms.txt</code>, and each translation is listed for search engines once it's 90% done. Stats for nerds is the one page kept out of all of it on purpose.",
   "t": "모든 페이지에는 설명, 정식 링크, <code translate=\"no\">llms.txt</code> 링크가 있고, 각 번역은 90%가 되면 검색 엔진에 올라가요. 전문가용 통계만 일부러 이 모든 것에서 빼 두었어요."
  },
+ "3617f43ac7bd": {
+  "en": "Carried over from the Official Alpha",
+  "t": "정식 알파부터 이어짐"
+ },
  "36a63854345c": {
   "en": "MAJOR.MINOR",
   "t": "MAJOR.MINOR"
@@ -186,6 +190,10 @@
  "43aa18425628": {
   "en": "Unity (heavier, with more of the project in binary files), Defold (a small community), Flutter with Flame (app-like) and native Kotlin with libGDX (the most hand-written code). The comparison is in <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/docs/white-paper/01-research-analysis.md#engine-and-tech-stack\">chapter 1 of the white paper</a>.",
   "t": "Unity(더 무겁고, 프로젝트의 더 많은 부분이 바이너리 파일), Defold(작은 커뮤니티), Flutter와 Flame(앱에 가까움), 네이티브 Kotlin과 libGDX(직접 쓰는 코드가 가장 많음). 비교는 <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/docs/white-paper/01-research-analysis.md#engine-and-tech-stack\">백서 1장</a>에 있어요."
+ },
+ "450945de6eae": {
+  "en": "until the Official Alpha: the old save is kept as save.older.json, and the game says so",
+  "t": "정식 알파 전까지: 옛 세이브는 save.older.json으로 남고, 게임이 그렇다고 알려 줘요"
  },
  "455fc7c2cb16": {
   "en": "counted by the build since MAJOR.MINOR last changed",
@@ -302,6 +310,10 @@
  "6eeb110102fe": {
   "en": "every page and its translations",
   "t": "모든 페이지와 그 번역"
+ },
+ "6fe599e5dc88": {
+  "en": "From the alpha on (most likely near 0.7 or 0.8; Deo says when), the format only grows, and every change comes with a step that upgrades older saves.",
+  "t": "알파부터는(아마 0.7이나 0.8쯤, 언제인지는 Deo가 정해요) 형식이 늘어나기만 하고, 바뀔 때마다 옛 세이브를 올려 주는 단계가 함께 와요."
  },
  "707254d78f9b": {
   "en": "The Android app has its own workflow: a debug APK for test phones on every change to the game, signed with a throwaway key made on the spot. No keystore, password or other secret is ever in the repository, and release builds are never made in CI. The same workflow draws the achievements' medals for Google Play and Game Center, with Play's import file in every language, and keeps them next to the APK (issue #517). A third workflow builds the game for Linux, to test on a Steam Deck before the Steam release (issue #522).",
@@ -611,6 +623,10 @@
   "en": "Versions and history",
   "t": "버전과 기록"
  },
+ "cbcaa794b3d4": {
+  "en": "Deo, 2026-12-12: \"Save system accross updates will only be supported when Alpha is released and all features are stabilized.\" Every change to the format bumps its version, and an older save starts a fresh game: the game keeps the old file and says so.",
+  "t": "Deo, 2026-12-12: \"업데이트를 넘나드는 세이브 시스템은 알파가 나오고 모든 기능이 안정된 뒤에만 지원할 거예요.\" 형식이 바뀔 때마다 버전이 올라가고, 옛 세이브는 새 게임으로 시작해요. 게임은 옛 파일을 남겨 두고 그렇다고 알려 줘요."
+ },
  "ceeeeffb8d1d": {
   "en": "Deployed",
   "t": "배포됨"
@@ -638,6 +654,10 @@
  "d277e42b1b8f": {
   "en": "Run every test",
   "t": "모든 테스트 실행"
+ },
+ "d27af374854a": {
+  "en": "No migrations until the Official Alpha",
+  "t": "정식 알파 전까지는 마이그레이션 없음"
  },
  "d30a1d22e006": {
   "en": "facts about this build, for Stats for nerds",
