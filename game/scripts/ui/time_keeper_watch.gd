@@ -4,8 +4,9 @@ extends Control
 ## illustration HusbandOutWorld's Legacy/Public/images/048.png, shrunk by
 ## tools/time_keeper_art.py to game/assets/lore/time_keeper_<radius>.png),
 ## with only the highlight drawn on top, as the series' website does: the
-## half timehunk it is now lit, the others dimmed, and (on a big one) a hand
-## at the time.
+## half timehunk it is now lit, the others dimmed. No hand (#668; Deovandski:
+## "The info the player should get is the highlight itself. Time keepers do not
+## have the clock pointers").
 ## Its dial is the sixteen half timehunks, running clockwise from sunrise at
 ## 6 o'clock. For a radius with no picture it draws its own small pixel watch
 ## (Deovandski, 2026-12-10, #467). The dial maths is ported from
@@ -81,18 +82,17 @@ func _draw() -> void:
 		var col: Color = cols[0] if i % 2 == 0 else (cols[0] as Color).lerp(cols[1], 0.5)
 		col = col.lightened(0.25) if i == now else col.darkened(0.45)
 		draw_colored_polygon(pts, col)
-	# The lit wedge's edges, the hand, the hub.
+	# The lit wedge's edges and the hub (no hand, #668).
 	var lit := TimeKeeper.wedge(now)
 	draw_line(c, TimeKeeper.point(c, lit.x, r), Color.WHITE, 1.0)
 	draw_line(c, TimeKeeper.point(c, lit.y, r), Color.WHITE, 1.0)
-	draw_line(c, TimeKeeper.point(c, TimeKeeper.angle_at(minute), r - 2.0), INK, 1.5)
 	draw_circle(c, 2.5 if radius >= 8 else 1.5, SILVER)
 	draw_circle(c, 1.0, INK)
 
 
-## The series' picture, and on its ring the lit half timehunk (a white edge),
-## the rest dimmed, and the hand (issue #491; HusbandOutWorld's
-## time-keeper.js lit and dim paths).
+## The series' picture, and on its ring the lit half timehunk (a white edge)
+## and the rest dimmed (issue #491; HusbandOutWorld's time-keeper.js lit and
+## dim paths). No hand (#668).
 func _draw_picture() -> void:
 	var at := ((size - _pic.get_size()) / 2.0).round()
 	draw_texture(_pic, at)
@@ -107,10 +107,6 @@ func _draw_picture() -> void:
 	edge.append(edge[0])
 	var w := 1.0 if radius < 20 else 2.0
 	draw_polyline(edge, Color.WHITE, w)
-	# The hand, only where there's room for it beside the lit edge.
-	if radius >= 20:
-		var a := TimeKeeper.angle_at(minute)
-		draw_line(TimeKeeper.point(c, a, _inner), TimeKeeper.point(c, a, r - w), INK, w)
 
 
 ## The part of the ring between `inner` and `outer` that `span` (degrees) covers.
