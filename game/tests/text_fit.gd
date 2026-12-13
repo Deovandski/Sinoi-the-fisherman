@@ -307,6 +307,10 @@ func _popups(code: String, name: String, screen: Node) -> void:
 			if screen.has_method("_open_market_menu"):
 				var menu := MarketMenu.open(screen, "Sanbi")
 				await _popup(code, "play_map › Sanbi's market menu", menu)
+			# Today's fish at a place, as a group (issue #789).
+			for place in ["Sanbi", "Hifuna"]:
+				var group := OverlayPanel.open(MapFishPanel.new(place), screen)
+				await _popup(code, "play_map › today's fish at " + place, group)
 			# A restaurant (issue #712): Waterfall, with its pack to refill and
 			# the longest line after a meal; Freeish, with the most dishes.
 			if screen.has_method("_open_restaurant"):

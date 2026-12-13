@@ -38,6 +38,7 @@ func _initialize() -> void:
 	_crank()
 	_face_notes()
 	_aim_assist()
+	_today_fish_action()
 	_no_hold()
 	_easier()
 	_own_buttons()
@@ -646,6 +647,15 @@ func _any_device() -> void:
 		t.axis = JOY_AXIS_TRIGGER_RIGHT
 		t.axis_value = 1.0
 		_check(t.is_action_pressed("finger_2"), "controller %d: the right trigger is finger 2" % dev)
+
+
+## Today's fish (issue #789): X on a controller, F on the keyboard, opens a
+## place's fish chips on the map as a group; it can be remapped like the rest.
+func _today_fish_action() -> void:
+	_check(_pad.ACTIONS.has("ui_fish") and InputMap.has_action("ui_fish"), "Today's fish is an action")
+	var pad_binds: Array = _pad.DEFAULTS.ui_fish.pad
+	_check(pad_binds[0] == ["button", JOY_BUTTON_X] and (_pad.DEFAULTS.ui_fish.key as Array).has(KEY_F), "X on a controller, F on the keyboard")
+	_check(ControlsPanel.titles().has("ui_fish"), "and Settings › Controls names it")
 
 
 func _check(condition: bool, label: String) -> void:

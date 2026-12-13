@@ -45,8 +45,10 @@ const DEFAULTS := {
 	"ui_cancel": {"pad": [["button", JOY_BUTTON_B]], "key": [KEY_ESCAPE]},
 	# What's this? (issue #538): what holding does for touch, on the focused thing.
 	"ui_explain": {"pad": [["button", JOY_BUTTON_Y]], "key": [KEY_I]},
+	# Today's fish at the place picked on the map, as a group (issue #789).
+	"ui_fish": {"pad": [["button", JOY_BUTTON_X]], "key": [KEY_F]},
 }
-const ACTIONS := ["finger_1", "finger_2", "ui_accept", "ui_cancel", "ui_explain"]
+const ACTIONS := ["finger_1", "finger_2", "ui_accept", "ui_cancel", "ui_explain", "ui_fish"]
 const CONTROLS_PATH := "user://controls.json"
 ## Short names for the controller's buttons, as the Steam Deck labels them.
 const PAD_NAMES := {

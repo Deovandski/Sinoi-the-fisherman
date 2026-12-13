@@ -419,7 +419,7 @@ Deovandski (2026-12-03): Sinoi sleeps at his house in Sanbi for free and wakes w
 | --- | --- | --- | --- |
 | Home (Sanbi only) | free | full | none |
 | Sleep outside | free | 30% of full (never less than he had) | none |
-| Pearl inn: a straw bed and bread | 10 pearls | half (never less than he had) | none |
+| Pearl inn: a straw bed and bread | 10 pearls | 60% (never less than he had; half until #789) | none |
 | Amethyst inn: a real bed and a hot meal | 1 amethyst (50) | full + 1 bar | Well fed |
 | Aquamarine inn: a private room and a feast | 1 aquamarine (500) | full + 2 bars | Well rested: +1 XP a fish, +1 fish sense |
 | Sapphire inn: the finest suite and a royal banquet | 1 sapphire (5,000) | full + 3 bars | Pampered: +2 XP a fish, +2 fish sense, +10% market prices |
@@ -656,7 +656,7 @@ Deo, 2026-12-05: "there's too much text on the more magtun, more Sanbi. Fewer Sa
 
 ![Chips: Cruro's pop-up (cloudy and winter rows), Tastyleaf's (rain with the hook, winter), a sensed clear day in the calendar, and the fishing screen.](img/2026-12-05-fish-chips.png)
 
-**On the map, under each place's name** ([#785](https://github.com/Deovandski/Sinoi-the-fisherman/issues/785); Deovandski, 2026-12-13: "The fish chips, can we move them under the location they appear in in the world map? Right below a travelable spot name? I think that makes way more sense than having it under city card. And just the fish chips, not the weather/season info as that appears when the user clicks the chip of the fish"). His picks: every travelable place, and one row each, no repeats. Under every place Sinoi can go and fish, the map shows today's fish biting more there, from its weather and the season, each fish once and only fish that live there (`MapFish`). Tapping one opens its pop-up, priced at that place's market, with the weather or the season as the reason. The weather's and the season's rows left the place's card; only a weather that changes the fights (a storm's harder ones) keeps its icon and hook there.
+**On the map, under each place's name** ([#785](https://github.com/Deovandski/Sinoi-the-fisherman/issues/785); Deovandski, 2026-12-13: "The fish chips, can we move them under the location they appear in in the world map? Right below a travelable spot name? I think that makes way more sense than having it under city card. And just the fish chips, not the weather/season info as that appears when the user clicks the chip of the fish"). His picks: every travelable place, and one row each, no repeats. Under every place Sinoi can go and fish, the map shows today's fish biting more there, from its weather and the season, each fish once and only fish that live there (`MapFish`). Tapping one opens its pop-up, priced at that place's market, with the weather or the season as the reason. The weather's and the season's rows left the place's card; only a weather that changes the fights (a storm's harder ones) keeps its icon and hook there. **With a controller** ([#789](https://github.com/Deovandski/Sinoi-the-fisherman/issues/789); Deovandski: "instead of a step by step thing, it opens the fish chips within a city as a group"): **Today's fish** (X, or F on the keyboard; remappable in Settings › Controls) opens the picked place's row in a panel (`MapFishPanel`), where the d-pad moves between the fish and A opens one.
 
 ### Notices as chips (built, [#305](https://github.com/Deovandski/Sinoi-the-fisherman/issues/305))
 
