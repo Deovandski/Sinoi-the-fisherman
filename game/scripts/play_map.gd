@@ -48,8 +48,8 @@ var _bag: Backpack
 var _danger: DangerBar
 var _forway: ForwayCard
 var _sinoi_box: SinoiStatus   # Sinoi's status at the top left (issues #476, #640)
-var _battery: Battery         # Sinoi's battery card, top left (#799)
-var _device: Battery          # the device's own battery, top right (#799)
+var _battery: Battery         # Sinoi's battery card, top left (#804)
+var _device: Battery          # the device's own battery, top right (#804)
 var _popup: PanelContainer
 var _box: VBoxContainer
 var _selected := ""
@@ -237,7 +237,7 @@ func _ready() -> void:
 	_sinoi_box = SinoiStatus.new()
 	_sinoi_box.position = Vector2(2, 19)
 	add_child(_sinoi_box)
-	# Sinoi's battery, top left, in its yellow frame (#799; Deovandski: "add
+	# Sinoi's battery, top left, in its yellow frame (#804; Deovandski: "add
 	# the same sinoi + battery icon from the fight screen to the top left of
 	# the map. Have an yellow border on it to standardize"). His status sits
 	# beside it when it shows.
@@ -247,7 +247,7 @@ func _ready() -> void:
 	Explain.attach(_battery, func() -> Dictionary: return Explainers.energy(SaveManager.data))
 	add_child(_battery)
 	# The device's battery in the top bar is asked again now and then: the
-	# browser answers late, and the phone drains (#799).
+	# browser answers late, and the phone drains (#804).
 	var poll := Timer.new()
 	poll.wait_time = 2.0
 	poll.timeout.connect(func():
@@ -1603,7 +1603,7 @@ func _refresh_status() -> void:
 	var purse := Money.text("%s", [int(SaveManager.data.get("pearls", 0))], 7, Color("d7e6ec"))
 	_status.add_child(purse)
 	Explain.attach(purse, func() -> Dictionary: return Explainers.money())
-	# The device's own battery (#799; Deovandski: "the top right battery icon
+	# The device's own battery (#804; Deovandski: "the top right battery icon
 	# will now be the actual battery of the device the user has, so remove the
 	# sinoi icon from there"). Hidden where the device doesn't say.
 	_device = Battery.new()

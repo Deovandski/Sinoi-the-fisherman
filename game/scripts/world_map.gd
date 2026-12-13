@@ -103,7 +103,7 @@ func _ready() -> void:
 	_on_picked("")
 
 
-## Every card the play map can show at once (#799; Deovandski: "on the world
+## Every card the play map can show at once (#804; Deovandski: "on the world
 ## map debug screen, show all sinoi and warnings on screen of the world map"),
 ## to check how they sit together: Sinoi's battery nearly empty, his status
 ## with every chip (an inn's buff, Steen withdrawal, balls stored with

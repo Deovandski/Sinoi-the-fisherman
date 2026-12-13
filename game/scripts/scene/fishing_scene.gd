@@ -432,7 +432,7 @@ func _draw_energy(feet: Vector2) -> void:
 	var px := 2
 	var most := maxi(energy_max, energy)
 	var f := 0.0 if energy <= 0 or most <= 0 else clampf((float(energy - 1) + energy_part) / float(most), 0.0, 1.0)
-	# In the yellow frame the map's top left has too (#799).
+	# In the yellow frame the map's top left has too (#804).
 	var at := Vector2(maxf(feet.x - 31.0, 2.0), feet.y - 42.0 - Battery.card_size(px).y).round()
 	Battery.draw_card(self, at, f, px, _time)
 

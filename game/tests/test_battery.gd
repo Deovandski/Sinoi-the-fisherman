@@ -75,7 +75,7 @@ func _test_control() -> void:
 	b.queue_free()
 
 
-## The map's card (#799): twice the size, in the yellow frame, no percentage.
+## The map's card (#804): twice the size, in the yellow frame, no percentage.
 func _test_card() -> void:
 	var b := Battery.new()
 	b.card = true
@@ -90,7 +90,7 @@ func _test_card() -> void:
 	b.queue_free()
 
 
-## The device's battery (#799): hidden where the device doesn't say, no face.
+## The device's battery (#804): hidden where the device doesn't say, no face.
 func _test_device() -> void:
 	var info := DeviceBattery.read()
 	_check(info.is_empty() or (int(info.percent) >= 0 and int(info.percent) <= 100), "the device's battery is 0..100 or unknown")

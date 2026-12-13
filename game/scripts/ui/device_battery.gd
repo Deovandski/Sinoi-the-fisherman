@@ -1,6 +1,6 @@
 class_name DeviceBattery
 extends RefCounted
-## The battery of the device the game runs on (#799; Deovandski, 2026-12-13:
+## The battery of the device the game runs on (#804; Deovandski, 2026-12-13:
 ## "On the world map, the top right battery icon will now be the actual
 ## battery of the device the user has"), for the map's top bar. Godot has no
 ## battery call of its own, so each platform is asked its own way:

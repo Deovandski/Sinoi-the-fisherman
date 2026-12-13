@@ -33,7 +33,7 @@ const EMPTY := Color("181425")   # inside, where it has run out
 const FACE := 9                  # the face icon, 9 x 9 at 1x
 const BODY := Vector2(15, 9)     # the battery's body at 1x, the nub after it
 const GAP := 2
-const FRAME := Color("ffd166")   # the card's yellow frame (#799: "Have an yellow border on it to standardize")
+const FRAME := Color("ffd166")   # the card's yellow frame (#804: "Have an yellow border on it to standardize")
 const CARD_BG := Color(0.05, 0.1, 0.16, 0.94)   # SinoiStatus.BG, the map pop-up's dark blue
 const CARD_PX := 2               # the card's scale: twice the size
 
