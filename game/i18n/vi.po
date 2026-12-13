@@ -255,6 +255,9 @@ msgstr "Cá huyền thoại hoặc cá Hash ban ngày"
 msgid "A length of the Wood People's rubbery vine. Good as rope."
 msgstr "Một đoạn dây leo cao su của Wood People. Dùng làm dây thừng được."
 
+msgid "A light touch on the float: first a tap on a nibble stops scaring the fish, then it brings the bite sooner, and a missed bite costs less energy."
+msgstr "Chạm nhẹ vào phao: đầu tiên, chạm khi cá rỉa sẽ không còn làm cá sợ, sau đó khiến cá cắn sớm hơn, và lỡ một lần cá cắn sẽ tốn ít năng lượng hơn."
+
 #. data/fish.json: tobilula.description
 msgid "A little flying fish. Keep it inside the wave as it skims and dives."
 msgstr "Cá chuồn nhỏ. Giữ nó trong con sóng khi nó lướt và lặn."
@@ -285,6 +288,13 @@ msgstr "Lều đi đường của một thương nhân, có giường xếp và 
 
 msgid "A million pearls and no debts."
 msgstr "Một triệu bi Pearl và không nợ nần."
+
+#, c-format
+msgid "A missed bite costs %d%% of an energy bar."
+msgstr "Lỡ một lần cá cắn tốn %d%% một vạch năng lượng."
+
+msgid "A missed bite costs nothing."
+msgstr "Lỡ một lần cá cắn không tốn gì."
 
 #. data/achievements.json: a_month_out.name
 msgid "A Month Out"
@@ -513,6 +523,17 @@ msgstr "Một bầy Walking Skin trôi ra từ Bahyum, ngay ngang lối đi."
 
 msgid "A tamed Egua was tied behind the cart. It's Sinoi's now!"
 msgstr "Một con Egua đã thuần được buộc sau xe. Giờ nó là của Sinoi!"
+
+#, c-format
+msgid "A tap on a nibble brings the bite %s s sooner."
+msgstr "Chạm khi cá rỉa khiến cá cắn sớm hơn %s giây."
+
+msgid "A tap on a nibble does nothing."
+msgstr "Chạm khi cá rỉa không có tác dụng gì."
+
+#, c-format
+msgid "A tap on a nibble scares the fish: the bite comes %s s later."
+msgstr "Chạm khi cá rỉa làm cá sợ: cá cắn muộn hơn %s giây."
 
 #. data/fish.json: ambiru.description
 msgid "A three-tailed weather fish. Ride the storm swell with it."
@@ -1390,6 +1411,9 @@ msgstr "Quang đãng"
 msgid "Clear and diamond-like once its blue fades. Stone buyers in the kingdoms' capitals melt them into glass."
 msgstr "Trong như kim cương khi màu xanh phai đi. Người mua đá ở các kinh đô nấu chảy chúng thành thủy tinh."
 
+msgid "Click the float!"
+msgstr "Bấm vào phao!"
+
 msgid "Close"
 msgstr "Đóng"
 
@@ -1436,6 +1460,10 @@ msgstr "Nhận: %s"
 #, c-format
 msgid "Collect what's ready: %s"
 msgstr "Nhận phần đã sẵn sàng: %s"
+
+#. data/achievements.json: the collection group (a tab on the Achievements screen)
+msgid "Collection"
+msgstr "Bộ sưu tập"
 
 #, c-format
 msgid "Colour %d"
@@ -2435,6 +2463,10 @@ msgstr "Câu trong tuyết với gel Rakuja trên ống cuộn."
 msgid "Fish with them"
 msgstr "Câu cùng họ"
 
+#. data/achievements.json: the fishing group (a tab on the Achievements screen)
+msgid "Fishing"
+msgstr "Câu cá"
+
 msgid "Fishing lines"
 msgstr "Dây câu"
 
@@ -3421,6 +3453,9 @@ msgstr "Nhà’…"
 msgid "Hooked!"
 msgstr "Dính câu!"
 
+msgid "Hooking"
+msgstr "Giật cần"
+
 #. data/achievements.json: hot_meals.name
 msgid "Hot Meals"
 msgstr "Bữa ăn nóng hổi"
@@ -3576,6 +3611,9 @@ msgstr "Nó sống trong ghềnh đá dưới ngọn hải đăng Forway. Một 
 msgid "It sings its prey to the water. Ride the swell of its song, then keep its beat."
 msgstr "Nó hát gọi con mồi ra mép nước. Cưỡi con sóng của bài hát, rồi giữ nhịp của nó."
 
+msgid "It slipped away"
+msgstr "Nó thoát mất rồi"
+
 #. data/fish.json: serrame.lore
 msgid "It spreads its wing-fins, launches out of the water and races your ship, saw first, until it tires and flops back."
 msgstr "Nó xòe vây cánh, phóng lên khỏi mặt nước và đua với tàu bạn, lưỡi cưa đi trước, đến khi mệt thì rơi tõm xuống."
@@ -3601,6 +3639,9 @@ msgstr "Phải là người câu khỏe mới kéo được hai con một ngày,
 msgid "It will eat %d more fish today. The better the fish, the likelier it pays you back."
 msgid_plural "It will eat %d more fish today. The better the fish, the likelier it pays you back."
 msgstr[0] "Hôm nay nó còn ăn thêm %d con cá. Cá càng ngon, nó càng dễ trả ơn."
+
+msgid "It's curious…"
+msgstr "Nó tò mò…"
 
 msgid "It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."
 msgstr "Nó no rồi. Nó lăn ngửa ra đòi gãi bụng. Có lẽ mai nó lại ăn."
@@ -3885,6 +3926,10 @@ msgstr "Đi’thôi’"
 #. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Let's see what bites. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Le’s’se’wha’bi’es’"
 msgstr "Xem’cái’gì’cắn’"
+
+#. data/achievements.json: the life group (a tab on the Achievements screen)
+msgid "Life"
+msgstr "Cuộc sống"
 
 #. data/inns.json: names.Flatland.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Life 'n' Oasis Resort"
@@ -4219,6 +4264,7 @@ msgstr "Lẫn lộn tuổi"
 msgid "Moacir"
 msgstr "Moacir"
 
+#. data/achievements.json: the money group (a tab on the Achievements screen)
 msgid "Money"
 msgstr "Tiền"
 
@@ -5219,6 +5265,9 @@ msgstr "Chất lượng"
 msgid "Quality bobber"
 msgstr "Phao chất lượng"
 
+msgid "Quick hook!"
+msgstr "Giật nhanh!"
+
 msgid "Quick!"
 msgstr "Nhanh!"
 
@@ -5456,6 +5505,10 @@ msgstr "Tấm thép tán đinh từ các mỏ của Fuhrair, bán ở Flatland."
 msgid "Riveted steel round the fight box, from Fuhrair's mines."
 msgstr "Thép tán đinh quanh khung đấu, từ các mỏ của Fuhrair."
 
+#. data/achievements.json: the road group (a tab on the Achievements screen)
+msgid "Road"
+msgstr "Đường đi"
+
 msgid "Road events: try them"
 msgstr "Sự kiện trên đường: chơi thử"
 
@@ -5652,6 +5705,10 @@ msgid "%s, until he sleeps again."
 msgstr "%s, cho đến khi ông ngủ lại."
 
 #, c-format
+msgid "%s: %d of %d"
+msgstr "%s: %d/%d"
+
+#, c-format
 msgid "%s: %s against this market's usual price today."
 msgstr "%s: %s so với giá thường của chợ này hôm nay."
 
@@ -5821,6 +5878,9 @@ msgstr "Đuổi chúng đi"
 #. data/road_events.json: wozen_pack: a choice (a button)
 msgid "Scare them off!"
 msgstr "Đuổi chúng đi!"
+
+msgid "Scared it off!"
+msgstr "Làm cá sợ rồi!"
 
 #. data/fish.json: sabala.lore
 msgid "Schools flash past the Sanbi docks every morning: the first fish most Sanbi fishers ever land."
@@ -6757,6 +6817,9 @@ msgstr "Chạm vào lũ cua khi chúng ló ra khỏi hang, trước khi chúng c
 #. data/fight_modes.json: shadow_taps.hint
 msgid "Tap the fish shadows as they scroll down, whatever their colour. Never the ripples or the trash, and don't let a shadow slip past."
 msgstr "Chạm vào bóng cá khi chúng trôi xuống, màu gì cũng được. Đừng chạm gợn nước hay rác, và đừng để bóng nào lọt qua."
+
+msgid "Tap the float!"
+msgstr "Chạm vào phao!"
 
 msgid "Tap to close"
 msgstr "Chạm để đóng"

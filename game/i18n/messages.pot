@@ -278,6 +278,10 @@ msgstr ""
 msgid "A length of the Wood People's rubbery vine. Good as rope."
 msgstr ""
 
+#: scripts/sinoi_screen.gd
+msgid "A light touch on the float: first a tap on a nibble stops scaring the fish, then it brings the bite sooner, and a missed bite costs less energy."
+msgstr ""
+
 #. data/fish.json: tobilula.description
 msgid "A little flying fish. Keep it inside the wave as it skims and dives."
 msgstr ""
@@ -308,6 +312,15 @@ msgstr ""
 
 #: scripts/debug_saves.gd
 msgid "A million pearls and no debts."
+msgstr ""
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "A missed bite costs %d%% of an energy bar."
+msgstr ""
+
+#: scripts/sinoi_screen.gd
+msgid "A missed bite costs nothing."
 msgstr ""
 
 #. data/achievements.json: a_month_out.name
@@ -564,6 +577,20 @@ msgstr ""
 
 #: scripts/ui/road_event_card.gd
 msgid "A tamed Egua was tied behind the cart. It's Sinoi's now!"
+msgstr ""
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "A tap on a nibble brings the bite %s s sooner."
+msgstr ""
+
+#: scripts/sinoi_screen.gd
+msgid "A tap on a nibble does nothing."
+msgstr ""
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "A tap on a nibble scares the fish: the bite comes %s s later."
 msgstr ""
 
 #. data/fish.json: ambiru.description
@@ -1142,6 +1169,7 @@ msgid "Big’ci’y’, big’pri’es’"
 msgstr ""
 
 #. data/access.json: captions (Sound cues on screen, the bite sound)
+#: scripts/fight/bite_watch.gd
 msgid "Bite!"
 msgstr ""
 
@@ -1590,6 +1618,10 @@ msgstr ""
 msgid "Clear and diamond-like once its blue fades. Stone buyers in the kingdoms' capitals melt them into glass."
 msgstr ""
 
+#: scripts/fight/bite_watch.gd
+msgid "Click the float!"
+msgstr ""
+
 #: scripts/play_map.gd
 #: scripts/ui/fish_popup.gd
 #: scripts/ui/settings_panel.gd
@@ -1643,6 +1675,10 @@ msgstr ""
 #: scripts/embassy_screen.gd
 #, c-format
 msgid "Collect what's ready: %s"
+msgstr ""
+
+#. data/achievements.json: the collection group (a tab on the Achievements screen)
+msgid "Collection"
 msgstr ""
 
 #: scripts/backpack/tab_palette.gd
@@ -2868,6 +2904,10 @@ msgstr ""
 msgid "Fish with them"
 msgstr ""
 
+#. data/achievements.json: the fishing group (a tab on the Achievements screen)
+msgid "Fishing"
+msgstr ""
+
 #: scripts/map/styles.gd
 msgid "Fishing lines"
 msgstr ""
@@ -3986,6 +4026,10 @@ msgstr ""
 msgid "Hooked!"
 msgstr ""
 
+#: scripts/sinoi_screen.gd
+msgid "Hooking"
+msgstr ""
+
 #. data/achievements.json: hot_meals.name
 msgid "Hot Meals"
 msgstr ""
@@ -4175,6 +4219,10 @@ msgstr ""
 msgid "It sings its prey to the water. Ride the swell of its song, then keep its beat."
 msgstr ""
 
+#: scripts/fight/bite_watch.gd
+msgid "It slipped away"
+msgstr ""
+
 #. data/fish.json: serrame.lore
 msgid "It spreads its wing-fins, launches out of the water and races your ship, saw first, until it tires and flops back."
 msgstr ""
@@ -4206,6 +4254,10 @@ msgid "It will eat %d more fish today. The better the fish, the likelier it pays
 msgid_plural "It will eat %d more fish today. The better the fish, the likelier it pays you back."
 msgstr[0] ""
 msgstr[1] ""
+
+#: scripts/trip_screen.gd
+msgid "It's curious…"
+msgstr ""
 
 #: scripts/roundie_screen.gd
 msgid "It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."
@@ -4543,6 +4595,10 @@ msgstr ""
 
 #. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Let's see what bites. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Le’s’se’wha’bi’es’"
+msgstr ""
+
+#. data/achievements.json: the life group (a tab on the Achievements screen)
+msgid "Life"
 msgstr ""
 
 #. data/inns.json: names.Flatland.aquamarine (an inn's name: write it by sound, as the glossary spells names)
@@ -4946,6 +5002,7 @@ msgstr ""
 msgid "Moacir"
 msgstr ""
 
+#. data/achievements.json: the money group (a tab on the Achievements screen)
 #: scripts/ui/explainers.gd
 msgid "Money"
 msgstr ""
@@ -6139,6 +6196,10 @@ msgstr ""
 msgid "Quality bobber"
 msgstr ""
 
+#: scripts/trip_screen.gd
+msgid "Quick hook!"
+msgstr ""
+
 #: scripts/fight/modes/reef_slide.gd
 msgid "Quick!"
 msgstr ""
@@ -6415,6 +6476,10 @@ msgstr ""
 msgid "Riveted steel round the fight box, from Fuhrair's mines."
 msgstr ""
 
+#. data/achievements.json: the road group (a tab on the Achievements screen)
+msgid "Road"
+msgstr ""
+
 #: scripts/debug_menu.gd
 msgid "Road events: try them"
 msgstr ""
@@ -6652,6 +6717,11 @@ msgstr ""
 msgid "%s, until he sleeps again."
 msgstr ""
 
+#: scripts/achievements_screen.gd
+#, c-format
+msgid "%s: %d of %d"
+msgstr ""
+
 #: scripts/market_screen.gd
 #, c-format
 msgid "%s: %s against this market's usual price today."
@@ -6834,6 +6904,10 @@ msgstr ""
 
 #. data/road_events.json: wozen_pack: a choice (a button)
 msgid "Scare them off!"
+msgstr ""
+
+#: scripts/trip_screen.gd
+msgid "Scared it off!"
 msgstr ""
 
 #. data/fish.json: sabala.lore
@@ -7945,6 +8019,10 @@ msgstr ""
 
 #. data/fight_modes.json: shadow_taps.hint
 msgid "Tap the fish shadows as they scroll down, whatever their colour. Never the ripples or the trash, and don't let a shadow slip past."
+msgstr ""
+
+#: scripts/fight/bite_watch.gd
+msgid "Tap the float!"
 msgstr ""
 
 #: scripts/ui/money_info.gd

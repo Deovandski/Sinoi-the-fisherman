@@ -58,6 +58,10 @@ Each place lists its fishing in `places.json` (`fishing`: kind + the spot whose 
 
 Which fish bite comes from `fish.json`: each fish's `waters` (shore, lake, river, ocean) and `times` (day, night). With four fish: Magatum and Sanbi on shores and the ocean (Magatum by day only), Karkoi and Bagnazu in lakes and rivers. Night adds 0.15 to every fight's difficulty and pays 1.2x (`trips.json`).
 
+**Watch the float** ([#674](https://github.com/Deovandski/Sinoi-the-fisherman/issues/674); Deovandski, 2026-12-12: "a bobber on the water appears, and if a fish bits the user has to press A, click or touch the bobber to start fishing. Give the user 4 seconds to take action or the fish slips away"). While he waits for a bite, the fight box shows his float (the skin he has on) bobbing on the water, drawn through the box's look. Now and then it dips on a nibble, with no prompt; a tap on a nibble is the Hooking skill's (above). When something bites, the float goes under with a splash, "Bite!", and a ring drains over **4 seconds** (6 with Generous timing, longer with Game speed). A, a click or a touch near the float hooks it, and the fight starts; within a second it's a **Quick hook!**, +5% on the meter (Deovandski: "Yes!"). When the ring runs out, "It slipped away": the miss costs energy (Hooking), and he waits again. The clock runs all the while. Hold to play hooks by itself. It's part of the trip, not a fish game, so it has no game light. `scripts/fight/bite_watch.gd`, the numbers in `trips.json` › `clock` › `bite_watch`.
+
+![Watch the float: a nibble tapped ("It's curious…"), a bite with its ring draining, and a bite that slipped away.](img/2026-12-12-watch-the-float.png)
+
 ![A trip: night picked on the map, the night-tinted dock with the energy bars, the first bite; then a catch, the backpack to pack it, and out of energy.](img/2026-12-02-trip.png)
 
 ### Junk, treasure and the net (built, [#349](https://github.com/Deovandski/Sinoi-the-fisherman/issues/349))
@@ -158,6 +162,8 @@ Deovandski (2026-12-03): every fish caught is XP (a Hash fish counts double). Le
 - **Bartering:** markets pay 5% more and loan rates are 1% lower a point (never under 1%).
 - **Fish sense:** each point gives a sense for one more fish (Karkoi, Bagnazu, Magatum, Sanbi, the Dock Sanbi, Sabala, Fihi, Ptaina, then the Hash variants; up to 13 points, one per fish): where and when it bites. From the first point it also senses whether the school biting at a place is **mostly young, mixed or mostly adult**, by day and at night (Deovandski, 2026-12-04, #45: "that will vary per day and per night. That way we add more reason for the sense skill"): after the badges in a place's pop-up, and before the badges while fishing. It shows under a place's pop-up on the Play map (Day and Night rows of fish badges), in the Journal ("Fish sense: Lake, day and night, only at Flatland"), and top right while fishing (badges of what Sinoi senses can bite there now).
   - **Hash fish here** (#254): from the first point, a place's night row also has a Hash fish chip, from the Hash band of its waters in the World Lore's water regions (`game/data/waters.json`, the commonest where a place has two): ▲ red in band 1 (most), ▲ orange in band 2, a dot in 3, ▼ in 4 and 5 (rarest), ✕ where none lives (Fost Run, kept clean by its Fost stone). Hold it for the sentence.
+
+- **Hooking** ([#674](https://github.com/Deovandski/Sinoi-the-fisherman/issues/674); Deovandski, 2026-12-12: "allowing Sinoi to go from scaring fish if he clicks on the bobber to making it faster for fish to hit", and "Every lost hook costs a energy bar but it becomes nothing as user levels up the new skill"): up to 4 points. A tap on a nibble while he watches his float (see "Watch the float" under Trips): at 0 points it scares the fish (the bite comes 2 s later), at 1 it does nothing, from 2 it brings the bite sooner (1, 1.5, then 2 s; never closer than a second), like Stardew Valley's tackle that brings bites sooner. A missed bite costs 1, ¾, ½, ¼ of an energy bar, then nothing.
 
 The map's top bar shows Sinoi's level (with "!" when a point is waiting) and opens the Sinoi screen: level, XP bar, points and the three skills; the Journal opens from there.
 
@@ -445,6 +451,8 @@ Rules: `game/scripts/map/steen.gd`, numbers in `game/data/steen.json`, tests in 
 ## Achievements (built, #136)
 
 Deovandski (2026-12-03): add achievements; Claude makes up the list; a new option on the main menu; trackers implemented; Google Play achievements later.
+
+- **Tabs by type** ([#678](https://github.com/Deovandski/Sinoi-the-fisherman/issues/678); Deovandski, 2026-12-12: "group the achievements by type and have those as buttons on the page that then the user clicks and the related achievements appear below"): the screen has a button for each group, **Fishing, Collection, Money, Road, Life** (they wrap onto a second line on a phone), with the open group's tally under them ("Fishing: 3 of 20") and its achievements below. Each achievement's `group` and the `groups` list are in `achievements.json`. On the home screen the trophy is as wide as the gear across from it, with no count (Deovandski: "Can we have the achievements and settings buttons be the same width? As if we can remove the x/x counter").
 
 - **The list** is in `game/data/achievements.json` (71: 25 to start, 3 with the Roundies, 43 more in #513; names and lines are Claude's, so rename, add or cut freely, but keep an id once Google Play has it). One per line in the file, so open PRs don't collide.
 

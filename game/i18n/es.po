@@ -255,6 +255,9 @@ msgstr "Una leyenda o un pez Hash de día"
 msgid "A length of the Wood People's rubbery vine. Good as rope."
 msgstr "Un trozo de la liana gomosa de los Wood People. Sirve de cuerda."
 
+msgid "A light touch on the float: first a tap on a nibble stops scaring the fish, then it brings the bite sooner, and a missed bite costs less energy."
+msgstr "Un toque ligero en el flotador: primero, tocar cuando pican ya no espanta a los peces; luego hace que piquen antes, y fallar una picada cuesta menos energía."
+
 #. data/fish.json: tobilula.description
 msgid "A little flying fish. Keep it inside the wave as it skims and dives."
 msgstr "Un pececillo volador. Mantenlo dentro de la ola mientras planea y se zambulle."
@@ -285,6 +288,13 @@ msgstr "La tienda de viaje de un mercader, con catre y faroles de piedra fost. C
 
 msgid "A million pearls and no debts."
 msgstr "Un millón de Pearls y ninguna deuda."
+
+#, c-format
+msgid "A missed bite costs %d%% of an energy bar."
+msgstr "Fallar una picada cuesta un %d%% de una barra de energía."
+
+msgid "A missed bite costs nothing."
+msgstr "Fallar una picada no cuesta nada."
 
 #. data/achievements.json: a_month_out.name
 msgid "A Month Out"
@@ -515,6 +525,17 @@ msgstr "Un enjambre de Walking Skin sale de Bahyum y cruza justo el camino."
 
 msgid "A tamed Egua was tied behind the cart. It's Sinoi's now!"
 msgstr "Detrás del carro había una Egua mansa atada. ¡Ahora es de Sinoi!"
+
+#, c-format
+msgid "A tap on a nibble brings the bite %s s sooner."
+msgstr "Tocar cuando pican adelanta la picada %s s."
+
+msgid "A tap on a nibble does nothing."
+msgstr "Tocar cuando pican no hace nada."
+
+#, c-format
+msgid "A tap on a nibble scares the fish: the bite comes %s s later."
+msgstr "Tocar cuando pican espanta al pez: la picada llega %s s más tarde."
 
 #. data/fish.json: ambiru.description
 msgid "A three-tailed weather fish. Ride the storm swell with it."
@@ -1395,6 +1416,9 @@ msgstr "Despejado"
 msgid "Clear and diamond-like once its blue fades. Stone buyers in the kingdoms' capitals melt them into glass."
 msgstr "Clara como un diamante cuando se apaga su azul. Los compradores de piedras de las capitales de los reinos las funden en vidrio."
 
+msgid "Click the float!"
+msgstr "¡Haz clic en el flotador!"
+
 msgid "Close"
 msgstr "Cerrar"
 
@@ -1441,6 +1465,10 @@ msgstr "Recoger: %s"
 #, c-format
 msgid "Collect what's ready: %s"
 msgstr "Recoger lo que está listo: %s"
+
+#. data/achievements.json: the collection group (a tab on the Achievements screen)
+msgid "Collection"
+msgstr "Colección"
 
 #, c-format
 msgid "Colour %d"
@@ -2470,6 +2498,10 @@ msgstr "Pesca en la nieve con gel de Rakuja en el carrete."
 msgid "Fish with them"
 msgstr "Pescar con ellos"
 
+#. data/achievements.json: the fishing group (a tab on the Achievements screen)
+msgid "Fishing"
+msgstr "Pesca"
+
 msgid "Fishing lines"
 msgstr "Sedales"
 
@@ -3463,6 +3495,9 @@ msgstr "Ca’sa’…"
 msgid "Hooked!"
 msgstr "¡Enganchado!"
 
+msgid "Hooking"
+msgstr "Clavar"
+
 #. data/achievements.json: hot_meals.name
 msgid "Hot Meals"
 msgstr "Comidas Calientes"
@@ -3618,6 +3653,9 @@ msgstr "Vive en las rocas bajo el faro de Forway. Cuando muerde, no hay quien la
 msgid "It sings its prey to the water. Ride the swell of its song, then keep its beat."
 msgstr "Canta para atraer a su presa al agua. Cabalga la ola de su canción y luego sigue su ritmo."
 
+msgid "It slipped away"
+msgstr "Se ha escapado"
+
 #. data/fish.json: serrame.lore
 msgid "It spreads its wing-fins, launches out of the water and races your ship, saw first, until it tires and flops back."
 msgstr "Abre sus aletas-ala, salta del agua y le echa una carrera a tu barco, sierra por delante, hasta que se cansa y cae."
@@ -3644,6 +3682,9 @@ msgid "It will eat %d more fish today. The better the fish, the likelier it pays
 msgid_plural "It will eat %d more fish today. The better the fish, the likelier it pays you back."
 msgstr[0] "Hoy comerá %d pez más. Cuanto mejor el pez, más probable que te lo devuelva."
 msgstr[1] "Hoy comerá %d peces más. Cuanto mejor el pez, más probable que te lo devuelva."
+
+msgid "It's curious…"
+msgstr "Tiene curiosidad…"
 
 msgid "It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."
 msgstr "Está lleno. Se pone panza arriba para que le rasques. Quizá vuelva a comer mañana."
@@ -3928,6 +3969,10 @@ msgstr "Va’mos’"
 #. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Let's see what bites. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Le’s’se’wha’bi’es’"
 msgstr "A’ve’qué’pi’ca’"
+
+#. data/achievements.json: the life group (a tab on the Achievements screen)
+msgid "Life"
+msgstr "Vida"
 
 #. data/inns.json: names.Flatland.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Life 'n' Oasis Resort"
@@ -4264,6 +4309,7 @@ msgstr "Edades mezcladas"
 msgid "Moacir"
 msgstr "Moacir"
 
+#. data/achievements.json: the money group (a tab on the Achievements screen)
 msgid "Money"
 msgstr "Dinero"
 
@@ -5267,6 +5313,9 @@ msgstr "Calidad"
 msgid "Quality bobber"
 msgstr "Boya de calidad"
 
+msgid "Quick hook!"
+msgstr "¡Clavada rápida!"
+
 msgid "Quick!"
 msgstr "¡Rápido!"
 
@@ -5504,6 +5553,10 @@ msgstr "Placas de acero remachadas de las minas de Fuhrair, a la venta en Flatla
 msgid "Riveted steel round the fight box, from Fuhrair's mines."
 msgstr "Acero remachado alrededor del recuadro de pelea, de las minas de Fuhrair."
 
+#. data/achievements.json: the road group (a tab on the Achievements screen)
+msgid "Road"
+msgstr "Camino"
+
 msgid "Road events: try them"
 msgstr "Sucesos en el camino: probarlos"
 
@@ -5700,6 +5753,10 @@ msgid "%s, until he sleeps again."
 msgstr "%s, hasta que vuelva a dormir."
 
 #, c-format
+msgid "%s: %d of %d"
+msgstr "%s: %d de %d"
+
+#, c-format
 msgid "%s: %s against this market's usual price today."
 msgstr "%s: %s respecto al precio habitual de este mercado hoy."
 
@@ -5869,6 +5926,9 @@ msgstr "Ahuyéntalos"
 #. data/road_events.json: wozen_pack: a choice (a button)
 msgid "Scare them off!"
 msgstr "¡Ahuyéntalos!"
+
+msgid "Scared it off!"
+msgstr "¡Lo has espantado!"
 
 #. data/fish.json: sabala.lore
 msgid "Schools flash past the Sanbi docks every morning: the first fish most Sanbi fishers ever land."
@@ -6812,6 +6872,9 @@ msgstr "Toca los cangrejos cuando salgan de sus agujeros, antes de que muerdan t
 #. data/fight_modes.json: shadow_taps.hint
 msgid "Tap the fish shadows as they scroll down, whatever their colour. Never the ripples or the trash, and don't let a shadow slip past."
 msgstr "Toca las sombras de peces mientras bajan, sean del color que sean. Nunca las ondas ni la basura, y no dejes pasar ninguna sombra."
+
+msgid "Tap the float!"
+msgstr "¡Toca el flotador!"
 
 msgid "Tap to close"
 msgstr "Toca para cerrar"

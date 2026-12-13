@@ -2,8 +2,15 @@ extends Control
 ## Achievements (issue #136): every achievement, unlocked ones first lit, the
 ## rest dim with how far along Sinoi is (a bar for the ones that take many
 ## steps). Opened from the home screen. The list: data/achievements.json.
+## Grouped by type (issue #678; Deovandski: "group the achievements by type and
+## have those as buttons on the page that then the user clicks and the related
+## achievements appear below"): a tab for each group, its list below.
 
 var _save: Dictionary
+var _box: VBoxContainer
+var _summary: Label
+var _scroll: ScrollContainer
+static var _tab := 0   # the group open, kept while the game runs
 
 
 func _ready() -> void:
@@ -27,20 +34,62 @@ func _ready() -> void:
 	var tally := UiParts.line(tr("%d of %d") % [Achievements.unlocked_count(_save), Achievements.all().size()], 8, Color("feae34"))
 	top.add_child(tally)
 
-	var scroll := ScrollContainer.new()
-	scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
-	scroll.offset_left = 4
-	scroll.offset_right = -4
-	scroll.offset_top = 18
-	scroll.offset_bottom = -2
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	add_child(scroll)
-	var box := VBoxContainer.new()
-	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	box.add_theme_constant_override("separation", 3)
-	scroll.add_child(box)
-	for a in Achievements.all():
-		box.add_child(_row(a))
+	var groups := Achievements.groups()
+	_tab = clampi(_tab, 0, maxi(groups.size() - 1, 0))
+	# Under the top bar: a button for each group (they wrap onto a second
+	# line on a narrow phone), the open group's tally, and its list.
+	var page := VBoxContainer.new()
+	page.set_anchors_preset(Control.PRESET_FULL_RECT)
+	page.offset_left = 4
+	page.offset_right = -4
+	page.offset_top = 18
+	page.offset_bottom = -2
+	page.add_theme_constant_override("separation", 2)
+	add_child(page)
+	var tabs := UiParts.flow_row(2, true)
+	page.add_child(tabs)
+	for i in groups.size():
+		var g: Dictionary = groups[i]
+		var b := UiParts.small_button(tr(str(g.name)), func():
+			_tab = i
+			Sound.play("ui_tap")
+			_fill())
+		b.icon = HudIcons.icon(str(g.icon))
+		b.toggle_mode = true
+		b.add_to_group("achievement_tabs")
+		tabs.add_child(b)
+	_summary = UiParts.small_label(Color("9fc3d6"))
+	page.add_child(_summary)
+	_scroll = ScrollContainer.new()
+	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	page.add_child(_scroll)
+	_box = VBoxContainer.new()
+	_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_box.add_theme_constant_override("separation", 3)
+	_scroll.add_child(_box)
+	_fill()
+
+
+## The open group's achievements, and how many of them are unlocked.
+func _fill() -> void:
+	for c in _box.get_children():
+		c.queue_free()
+	var groups := Achievements.groups()
+	var list := Achievements.all() if groups.is_empty() else Achievements.in_group(str(groups[_tab].id))
+	var done := 0
+	for a in list:
+		if Achievements.is_unlocked(_save, str(a.id)):
+			done += 1
+		_box.add_child(_row(a))
+	var tabs := get_tree().get_nodes_in_group("achievement_tabs")
+	for i in tabs.size():
+		# The open group's button lit, the others dimmed.
+		(tabs[i] as Button).set_pressed_no_signal(i == _tab)
+		(tabs[i] as Button).modulate = Color.WHITE if i == _tab else Color(0.6, 0.6, 0.68)
+	if not groups.is_empty():
+		_summary.text = tr("%s: %d of %d") % [tr(str(groups[_tab].name)), done, list.size()]
+	_scroll.scroll_vertical = 0
 
 
 func _row(a: Dictionary) -> PanelContainer:

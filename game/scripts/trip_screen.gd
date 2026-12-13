@@ -42,6 +42,10 @@ var _rng := RandomNumberGenerator.new()
 var _sky: WeatherOverlay
 var _clock := FightClock.new()   # so a frozen frame can't eat his time (issue #449)
 var _wait_left := -1.0           # seconds until the bite (issue #467)
+## Watch the float (issue #674): the bite waits in the fight box for a tap or
+## A; a miss shows for a moment before the next wait.
+var _float_watch: BiteWatch
+var _slip_left := -1.0
 var _watch: TimeKeeperWatch
 var _watch_box: Control
 var _watch_name: Label
@@ -98,6 +102,11 @@ func _ready() -> void:
 	_stage.ticked.connect(_on_ticked)
 	add_child(_stage)
 	_scene.stage = _stage
+	_float_watch = BiteWatch.new()
+	_stage.box_view().add_child(_float_watch)
+	_float_watch.nibble_tapped.connect(_on_nibble)
+	_float_watch.hooked.connect(_on_hooked)
+	_float_watch.missed.connect(_on_missed)
 	_sky.kind = _weather()
 	_sky.offset_top = STAGE_TOP
 	_sky.bottom_from = func() -> float: return size.y if _stage.beside else _stage.meter_top() - 2.0
@@ -393,10 +402,21 @@ func _process(delta: float) -> void:
 		if not _spend(step):
 			return
 		_wait_left -= step
+		_float_watch.tick(step)
 		if _wait_left <= 0.0:
 			_wait_left = -1.0
-			_scene.waiting = false
-			_bite()
+			_start_bite()
+	elif _float_watch.is_biting():
+		# The bite waits for him (issue #674), and the clock runs meanwhile.
+		if not _spend(step):
+			return
+		_float_watch.tick(step)
+	elif _slip_left > 0.0:
+		_slip_left -= step
+		_float_watch.tick(step)
+		if _slip_left <= 0.0:
+			_slip_left = -1.0
+			_next_fish()
 	elif _fight != null and not _stage.intro_showing():
 		# A section that fails costs time too (#596: Reef Slide boxed in).
 		_spend(step + _stage.take_lost_seconds())
@@ -434,6 +454,8 @@ func _tired_out() -> void:
 		_escaped(tr("Too tired! It slipped off"))
 	else:
 		_wait_left = -1.0
+		_slip_left = -1.0
+		_float_watch.stop()
 		_scene.waiting = false
 		_trip_over()
 
@@ -574,10 +596,56 @@ func _next_fish() -> void:
 	_wait_left = _rng.randf_range(wait.x, wait.y) * Crafting.use_bait(_save)
 	_stage.clear()
 	_scene.waiting = true
+	_float_watch.start_wait()
 
 
-## Something bites.
-func _bite() -> void:
+## The bite (issue #674; Deovandski: "if a fish bits the user has to press A,
+## click or touch the bobber to start fishing. Give the user 4 seconds to take
+## action or the fish slips away"): the float goes under in the fight box.
+func _start_bite() -> void:
+	var rules: Dictionary = TimeKeeper.rules().get("bite_watch", {})
+	var window := float(rules.get("generous_window" if AccessSettings.generous else "window", 4.0))
+	Sound.play("bite")
+	_float_watch.bite(window / maxf(AccessSettings.game_speed, 0.1))
+
+
+## A tap on a nibble (the Hooking skill): at first it scares the fish off for
+## a moment; with points it does nothing, then brings the bite sooner, never
+## closer than `min_wait` seconds.
+func _on_nibble() -> void:
+	var move := Skills.nibble_seconds(_save)
+	var least := float(TimeKeeper.rules().get("bite_watch", {}).get("min_wait", 1.0))
+	if move > 0.0:
+		_wait_left += move
+		_float_watch.note(tr("Scared it off!"), BiteWatch.RED)
+	elif move < 0.0:
+		_wait_left = maxf(_wait_left + move, minf(_wait_left, least))
+		_float_watch.note(tr("It's curious…"), BiteWatch.GOLD)
+
+
+## Hooked: the fight starts; within `quick` seconds, a Quick hook's head start.
+func _on_hooked(seconds: float) -> void:
+	_float_watch.stop()
+	_scene.waiting = false
+	_bite(true, seconds <= float(TimeKeeper.rules().get("bite_watch", {}).get("quick", 1.0)))
+
+
+## The bite slipped away: it costs energy bars of fishing time, less with the
+## Hooking skill (Deovandski: "Every lost hook costs a energy bar but it
+## becomes nothing as user levels up the new skill"), then he waits again.
+func _on_missed() -> void:
+	Sound.play("escape")
+	_float_watch.slip()
+	var bars := Skills.miss_bars(_save)
+	if bars > 0.0 and not _spend(bars * TimeKeeper.timehunk_seconds()):
+		return
+	SaveManager.save_local()
+	_slip_left = BiteWatch.SLIP_TIME
+
+
+## Something bites. `hooked`: he hooked it in the fight box (issue #674), so
+## the bite's sound has played; `quick`: within a second, a head start.
+func _bite(hooked := false, quick := false) -> void:
 	# The night's music from the first bite after sunset, the day's after
 	# sunrise (the song playing finishes first, issue #371).
 	_trip_music()
@@ -620,12 +688,19 @@ func _bite() -> void:
 	if float(fx.head_start) > 0.0:
 		_fight.start = minf(_fight.start + float(fx.head_start), 0.9)
 		_fight.restart()
-	Sound.play("shock" if str(fish.id) == "fihi" else "bite")
+	if quick and not bool(fish.get("junk", false)):
+		# A Quick hook (issue #674; Deovandski: "Yes!"): a head start.
+		_fight.start = minf(_fight.start + float(TimeKeeper.rules().get("bite_watch", {}).get("quick_head_start", 0.05)), 0.9)
+		_fight.restart()
+	if str(fish.id) == "fihi":
+		Sound.play("shock")
+	elif not hooked:
+		Sound.play("bite")
 	SaveManager.save_local()
 	_refresh()
 	var left := int(_save.play.energy)
 	_stage.play(_fight.make_mode(_stage.pad_side()), {
-		"title": tr("Something's biting!"),
+		"title": tr("Quick hook!") if quick else tr("Something's biting!"),
 		"body": tr(FightCatalog.entry(_fight.section_mode_id()).get("hint", "")),
 		"footer": tr_n("%d energy bar left", "%d energy bars left", left) % left,
 		# The first time this mini-game shows, the card holds (issue #347).

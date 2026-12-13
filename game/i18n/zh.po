@@ -255,6 +255,9 @@ msgstr "白天的传说鱼或哈什鱼"
 msgid "A length of the Wood People's rubbery vine. Good as rope."
 msgstr "一截伍德皮普尔的橡胶藤。可以当绳子用。"
 
+msgid "A light touch on the float: first a tap on a nibble stops scaring the fish, then it brings the bite sooner, and a missed bite costs less energy."
+msgstr "轻触浮漂：一开始，在鱼试咬时点击不再吓跑鱼；之后能让鱼更快咬钩，错过咬钩消耗的体力也更少。"
+
 #. data/fish.json: tobilula.description
 msgid "A little flying fish. Keep it inside the wave as it skims and dives."
 msgstr "小小的飞鱼。在它掠过和潜下时，把它留在浪里。"
@@ -285,6 +288,13 @@ msgstr "商人的旅行帐篷，有行军床和福斯特石灯。差不多算一
 
 msgid "A million pearls and no debts."
 msgstr "一百万珀尔，没有欠债。"
+
+#, c-format
+msgid "A missed bite costs %d%% of an energy bar."
+msgstr "错过一次咬钩消耗一格体力的 %d%%。"
+
+msgid "A missed bite costs nothing."
+msgstr "错过咬钩不消耗任何东西。"
 
 #. data/achievements.json: a_month_out.name
 msgid "A Month Out"
@@ -513,6 +523,17 @@ msgstr "一群沃金斯金从巴休姆飘出来，正好横穿小路。"
 
 msgid "A tamed Egua was tied behind the cart. It's Sinoi's now!"
 msgstr "马车后面拴着一匹驯服的埃瓜。现在它是西诺伊的了！"
+
+#, c-format
+msgid "A tap on a nibble brings the bite %s s sooner."
+msgstr "在鱼试咬时点击，咬钩提前 %s 秒。"
+
+msgid "A tap on a nibble does nothing."
+msgstr "在鱼试咬时点击没有效果。"
+
+#, c-format
+msgid "A tap on a nibble scares the fish: the bite comes %s s later."
+msgstr "在鱼试咬时点击会吓到鱼：咬钩推迟 %s 秒。"
 
 #. data/fish.json: ambiru.description
 msgid "A three-tailed weather fish. Ride the storm swell with it."
@@ -1390,6 +1411,9 @@ msgstr "晴"
 msgid "Clear and diamond-like once its blue fades. Stone buyers in the kingdoms' capitals melt them into glass."
 msgstr "蓝色褪去后清澈如钻石。各王国首都的收石商把它们熔成玻璃。"
 
+msgid "Click the float!"
+msgstr "点击浮漂！"
+
 msgid "Close"
 msgstr "关闭"
 
@@ -1436,6 +1460,10 @@ msgstr "领取：%s"
 #, c-format
 msgid "Collect what's ready: %s"
 msgstr "领取已到的：%s"
+
+#. data/achievements.json: the collection group (a tab on the Achievements screen)
+msgid "Collection"
+msgstr "收藏"
 
 #, c-format
 msgid "Colour %d"
@@ -2435,6 +2463,10 @@ msgstr "渔轮抹着拉库贾凝胶在雪中钓鱼。"
 msgid "Fish with them"
 msgstr "和他们一起钓"
 
+#. data/achievements.json: the fishing group (a tab on the Achievements screen)
+msgid "Fishing"
+msgstr "钓鱼"
+
 msgid "Fishing lines"
 msgstr "钓线"
 
@@ -3421,6 +3453,9 @@ msgstr "家’…"
 msgid "Hooked!"
 msgstr "上钩了！"
 
+msgid "Hooking"
+msgstr "提竿"
+
 #. data/achievements.json: hot_meals.name
 msgid "Hot Meals"
 msgstr "热腾腾的饭"
@@ -3576,6 +3611,9 @@ msgstr "它住在福威灯塔下的岩石里。一旦咬住，就撬不下来。
 msgid "It sings its prey to the water. Ride the swell of its song, then keep its beat."
 msgstr "它用歌声把猎物唤到水边。乘上它歌声的浪，再跟上它的节拍。"
 
+msgid "It slipped away"
+msgstr "它溜走了"
+
 #. data/fish.json: serrame.lore
 msgid "It spreads its wing-fins, launches out of the water and races your ship, saw first, until it tires and flops back."
 msgstr "它展开翼鳍，跃出水面，锯子朝前和你的船赛跑，直到累了才扑通落回去。"
@@ -3601,6 +3639,9 @@ msgstr "要一天钓上两条，得是个强壮的渔夫，除非你出自真·�
 msgid "It will eat %d more fish today. The better the fish, the likelier it pays you back."
 msgid_plural "It will eat %d more fish today. The better the fish, the likelier it pays you back."
 msgstr[0] "它今天还会再吃 %d 条鱼。鱼越好，它越可能回礼。"
+
+msgid "It's curious…"
+msgstr "它很好奇……"
 
 msgid "It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."
 msgstr "它吃饱了，翻过身来要你揉肚子。也许明天还会再吃。"
@@ -3885,6 +3926,10 @@ msgstr "走’吧’"
 #. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Let's see what bites. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Le’s’se’wha’bi’es’"
 msgstr "瞧’瞧’啥’咬’钩’"
+
+#. data/achievements.json: the life group (a tab on the Achievements screen)
+msgid "Life"
+msgstr "生活"
 
 #. data/inns.json: names.Flatland.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Life 'n' Oasis Resort"
@@ -4219,6 +4264,7 @@ msgstr "老少混杂"
 msgid "Moacir"
 msgstr "莫阿西尔"
 
+#. data/achievements.json: the money group (a tab on the Achievements screen)
 msgid "Money"
 msgstr "钱"
 
@@ -5219,6 +5265,9 @@ msgstr "品质"
 msgid "Quality bobber"
 msgstr "品质浮漂"
 
+msgid "Quick hook!"
+msgstr "快速提竿！"
+
 msgid "Quick!"
 msgstr "真快！"
 
@@ -5456,6 +5505,10 @@ msgstr "弗莱尔矿山的铆钉钢板，在弗拉特兰有售。"
 msgid "Riveted steel round the fight box, from Fuhrair's mines."
 msgstr "小游戏框四周的铆钉钢，来自弗莱尔的矿山。"
 
+#. data/achievements.json: the road group (a tab on the Achievements screen)
+msgid "Road"
+msgstr "旅途"
+
 msgid "Road events: try them"
 msgstr "路上事件：试玩"
 
@@ -5652,6 +5705,10 @@ msgid "%s, until he sleeps again."
 msgstr "%s，直到他再次睡觉。"
 
 #, c-format
+msgid "%s: %d of %d"
+msgstr "%s：%d / %d"
+
+#, c-format
 msgid "%s: %s against this market's usual price today."
 msgstr "%s：今天比这个市场平常的价格%s。"
 
@@ -5821,6 +5878,9 @@ msgstr "把它们吓跑"
 #. data/road_events.json: wozen_pack: a choice (a button)
 msgid "Scare them off!"
 msgstr "把它们吓跑！"
+
+msgid "Scared it off!"
+msgstr "把鱼吓跑了！"
 
 #. data/fish.json: sabala.lore
 msgid "Schools flash past the Sanbi docks every morning: the first fish most Sanbi fishers ever land."
@@ -6757,6 +6817,9 @@ msgstr "螃蟹从洞里冒出来时点击它们，别让它们咬到你的鱼。
 #. data/fight_modes.json: shadow_taps.hint
 msgid "Tap the fish shadows as they scroll down, whatever their colour. Never the ripples or the trash, and don't let a shadow slip past."
 msgstr "鱼影往下滚时就点，不管什么颜色。别点涟漪或垃圾，也别让鱼影溜过去。"
+
+msgid "Tap the float!"
+msgstr "点击浮漂！"
 
 msgid "Tap to close"
 msgstr "点击关闭"

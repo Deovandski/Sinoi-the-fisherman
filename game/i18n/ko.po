@@ -255,6 +255,9 @@ msgstr "낮의 전설 물고기나 해시 물고기"
 msgid "A length of the Wood People's rubbery vine. Good as rope."
 msgstr "우드 피플의 고무 같은 덩굴 한 토막. 밧줄로 쓸 만해요."
 
+msgid "A light touch on the float: first a tap on a nibble stops scaring the fish, then it brings the bite sooner, and a missed bite costs less energy."
+msgstr "찌를 가볍게 건드리기: 처음에는 입질에 탭해도 물고기가 더는 놀라지 않고, 그다음엔 입질이 빨라지며, 놓친 입질에 드는 기력도 줄어든다."
+
 #. data/fish.json: tobilula.description
 msgid "A little flying fish. Keep it inside the wave as it skims and dives."
 msgstr "작은 날치. 수면을 스치고 잠기는 동안 물결 안에 두세요."
@@ -285,6 +288,13 @@ msgstr "상인의 여행용 천막, 간이침대와 포스트석 등불이 있�
 
 msgid "A million pearls and no debts."
 msgstr "백만 펄, 빚 없음."
+
+#, c-format
+msgid "A missed bite costs %d%% of an energy bar."
+msgstr "놓친 입질은 기력 한 칸의 %d%%를 쓴다."
+
+msgid "A missed bite costs nothing."
+msgstr "놓친 입질은 아무것도 쓰지 않는다."
 
 #. data/achievements.json: a_month_out.name
 msgid "A Month Out"
@@ -513,6 +523,17 @@ msgstr "워킹 스킨 떼가 바혐에서 흘러나와 길을 가로질러요."
 
 msgid "A tamed Egua was tied behind the cart. It's Sinoi's now!"
 msgstr "수레 뒤에 길들여진 에구아가 묶여 있었어요. 이제 시노이 거예요!"
+
+#, c-format
+msgid "A tap on a nibble brings the bite %s s sooner."
+msgstr "입질에 탭하면 물기가 %s초 빨라진다."
+
+msgid "A tap on a nibble does nothing."
+msgstr "입질에 탭해도 아무 일도 없다."
+
+#, c-format
+msgid "A tap on a nibble scares the fish: the bite comes %s s later."
+msgstr "입질에 탭하면 물고기가 놀란다: %s초 늦게 문다."
 
 #. data/fish.json: ambiru.description
 msgid "A three-tailed weather fish. Ride the storm swell with it."
@@ -1390,6 +1411,9 @@ msgstr "맑음"
 msgid "Clear and diamond-like once its blue fades. Stone buyers in the kingdoms' capitals melt them into glass."
 msgstr "파란빛이 사라지면 다이아몬드처럼 투명해요. 왕국 수도의 돌 장수들이 녹여서 유리로 만들어요."
 
+msgid "Click the float!"
+msgstr "찌를 클릭!"
+
 msgid "Close"
 msgstr "닫기"
 
@@ -1436,6 +1460,10 @@ msgstr "찾기: %s"
 #, c-format
 msgid "Collect what's ready: %s"
 msgstr "도착한 것 찾기: %s"
+
+#. data/achievements.json: the collection group (a tab on the Achievements screen)
+msgid "Collection"
+msgstr "수집"
 
 #, c-format
 msgid "Colour %d"
@@ -2435,6 +2463,10 @@ msgstr "릴에 라쿠자 젤을 바르고 눈 속에서 낚시하세요."
 msgid "Fish with them"
 msgstr "같이 낚시하기"
 
+#. data/achievements.json: the fishing group (a tab on the Achievements screen)
+msgid "Fishing"
+msgstr "낚시"
+
 msgid "Fishing lines"
 msgstr "낚싯줄"
 
@@ -3421,6 +3453,9 @@ msgstr "집’…"
 msgid "Hooked!"
 msgstr "걸렸다!"
 
+msgid "Hooking"
+msgstr "챔질"
+
 #. data/achievements.json: hot_meals.name
 msgid "Hot Meals"
 msgstr "따뜻한 식사"
@@ -3576,6 +3611,9 @@ msgstr "포웨이 등대 아래 바위에 살아요. 한번 물면 떼어 낼 �
 msgid "It sings its prey to the water. Ride the swell of its song, then keep its beat."
 msgstr "노래로 먹이를 물가로 불러요. 노래의 너울을 타고, 박자에 맞추세요."
 
+msgid "It slipped away"
+msgstr "놓쳤다"
+
 #. data/fish.json: serrame.lore
 msgid "It spreads its wing-fins, launches out of the water and races your ship, saw first, until it tires and flops back."
 msgstr "날개 지느러미를 펴고 물 밖으로 솟아 톱을 앞세워 배와 경주해요. 지치면 철퍼덕 떨어져요."
@@ -3601,6 +3639,9 @@ msgstr "하루에 두 마리를 낚으려면 힘센 낚시꾼이어야 해요. �
 msgid "It will eat %d more fish today. The better the fish, the likelier it pays you back."
 msgid_plural "It will eat %d more fish today. The better the fish, the likelier it pays you back."
 msgstr[0] "오늘 물고기를 %d마리 더 먹어요. 좋은 물고기일수록 보답할 가능성이 커요."
+
+msgid "It's curious…"
+msgstr "궁금해하는 것 같다…"
 
 msgid "It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."
 msgstr "배가 불렀어요. 배를 문질러 달라고 벌러덩 누워요. 내일 또 먹을지도 몰라요."
@@ -3885,6 +3926,10 @@ msgstr "가’자’"
 #. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Let's see what bites. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Le’s’se’wha’bi’es’"
 msgstr "뭐’가’무’나’보’자’"
+
+#. data/achievements.json: the life group (a tab on the Achievements screen)
+msgid "Life"
+msgstr "생활"
 
 #. data/inns.json: names.Flatland.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Life 'n' Oasis Resort"
@@ -4219,6 +4264,7 @@ msgstr "나이가 섞임"
 msgid "Moacir"
 msgstr "모아시르"
 
+#. data/achievements.json: the money group (a tab on the Achievements screen)
 msgid "Money"
 msgstr "돈"
 
@@ -5219,6 +5265,9 @@ msgstr "품질"
 msgid "Quality bobber"
 msgstr "품질 찌"
 
+msgid "Quick hook!"
+msgstr "빠른 챔질!"
+
 msgid "Quick!"
 msgstr "빠르다!"
 
@@ -5456,6 +5505,10 @@ msgstr "푸레어 광산에서 온 리벳 박힌 강철판. 플랫랜드에서 �
 msgid "Riveted steel round the fight box, from Fuhrair's mines."
 msgstr "미니게임 상자를 두른 리벳 강철. 푸레어 광산에서 왔어요."
 
+#. data/achievements.json: the road group (a tab on the Achievements screen)
+msgid "Road"
+msgstr "여정"
+
 msgid "Road events: try them"
 msgstr "길 위의 사건: 해 보기"
 
@@ -5652,6 +5705,10 @@ msgid "%s, until he sleeps again."
 msgstr "%s, 다시 잘 때까지."
 
 #, c-format
+msgid "%s: %d of %d"
+msgstr "%s: %d / %d"
+
+#, c-format
 msgid "%s: %s against this market's usual price today."
 msgstr "%s: 오늘은 이 시장의 평소 가격보다 %s."
 
@@ -5821,6 +5878,9 @@ msgstr "쫓아 버리기"
 #. data/road_events.json: wozen_pack: a choice (a button)
 msgid "Scare them off!"
 msgstr "쫓아 버려!"
+
+msgid "Scared it off!"
+msgstr "놀라서 도망갔다!"
 
 #. data/fish.json: sabala.lore
 msgid "Schools flash past the Sanbi docks every morning: the first fish most Sanbi fishers ever land."
@@ -6757,6 +6817,9 @@ msgstr "구멍에서 튀어나오는 게를 탭하세요. 물고기를 한입 �
 #. data/fight_modes.json: shadow_taps.hint
 msgid "Tap the fish shadows as they scroll down, whatever their colour. Never the ripples or the trash, and don't let a shadow slip past."
 msgstr "내려오는 물고기 그림자를 색에 상관없이 톡 눌러요. 물결이나 쓰레기는 누르지 말고, 그림자를 놓치지 마요."
+
+msgid "Tap the float!"
+msgstr "찌를 탭!"
 
 msgid "Tap to close"
 msgstr "탭해서 닫기"

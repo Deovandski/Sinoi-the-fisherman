@@ -255,6 +255,9 @@ msgstr "昼の伝説の魚かハッシュの魚"
 msgid "A length of the Wood People's rubbery vine. Good as rope."
 msgstr "ウッドピープルのゴムのようなつる。ロープになる。"
 
+msgid "A light touch on the float: first a tap on a nibble stops scaring the fish, then it brings the bite sooner, and a missed bite costs less energy."
+msgstr "ウキへの軽いタッチ：まずアタリの前触れでタップしても魚を驚かせなくなり、次に食いつきが早まり、逃したアタリで減る体力も少なくなる。"
+
 #. data/fish.json: tobilula.description
 msgid "A little flying fish. Keep it inside the wave as it skims and dives."
 msgstr "小さなトビウオ。水面をかすめては潜る間、波の中にとどめろ。"
@@ -285,6 +288,13 @@ msgstr "商人の旅用テントで、簡易ベッドとフォストストーン
 
 msgid "A million pearls and no debts."
 msgstr "百万パール、借金なし。"
+
+#, c-format
+msgid "A missed bite costs %d%% of an energy bar."
+msgstr "逃したアタリは体力ゲージ1本の%d%%を使う。"
+
+msgid "A missed bite costs nothing."
+msgstr "逃したアタリでは何も減らない。"
 
 #. data/achievements.json: a_month_out.name
 msgid "A Month Out"
@@ -513,6 +523,17 @@ msgstr "ウォーキングスキンの群れがバヒュムから漂い出て、
 
 msgid "A tamed Egua was tied behind the cart. It's Sinoi's now!"
 msgstr "荷車の後ろに、なついたエグアがつながれていた。もうシノイのものだ！"
+
+#, c-format
+msgid "A tap on a nibble brings the bite %s s sooner."
+msgstr "前触れでタップすると、食いつきが%s秒早まる。"
+
+msgid "A tap on a nibble does nothing."
+msgstr "前触れでタップしても何も起きない。"
+
+#, c-format
+msgid "A tap on a nibble scares the fish: the bite comes %s s later."
+msgstr "前触れでタップすると魚が驚く：食いつきが%s秒遅れる。"
 
 #. data/fish.json: ambiru.description
 msgid "A three-tailed weather fish. Ride the storm swell with it."
@@ -1390,6 +1411,9 @@ msgstr "晴れ"
 msgid "Clear and diamond-like once its blue fades. Stone buyers in the kingdoms' capitals melt them into glass."
 msgstr "青が消えるとダイヤのように透き通る。王国の都の石買いがガラスに溶かす。"
 
+msgid "Click the float!"
+msgstr "ウキをクリック！"
+
 msgid "Close"
 msgstr "閉じる"
 
@@ -1436,6 +1460,10 @@ msgstr "受け取る：%s"
 #, c-format
 msgid "Collect what's ready: %s"
 msgstr "届いた分を受け取る：%s"
+
+#. data/achievements.json: the collection group (a tab on the Achievements screen)
+msgid "Collection"
+msgstr "コレクション"
 
 #, c-format
 msgid "Colour %d"
@@ -2435,6 +2463,10 @@ msgstr "リールにラクジャのジェルをぬって雪の中で釣る。"
 msgid "Fish with them"
 msgstr "一緒に釣る"
 
+#. data/achievements.json: the fishing group (a tab on the Achievements screen)
+msgid "Fishing"
+msgstr "釣り"
+
 msgid "Fishing lines"
 msgstr "釣り糸"
 
@@ -3421,6 +3453,9 @@ msgstr "う’ち’…"
 msgid "Hooked!"
 msgstr "かかった！"
 
+msgid "Hooking"
+msgstr "アワセ"
+
 #. data/achievements.json: hot_meals.name
 msgid "Hot Meals"
 msgstr "あったかごはん"
@@ -3576,6 +3611,9 @@ msgstr "フォーウェイの灯台下の岩に棲む。一度噛みつけば、
 msgid "It sings its prey to the water. Ride the swell of its song, then keep its beat."
 msgstr "歌で獲物を水辺へ誘う。その歌のうねりに乗り、拍子に合わせろ。"
 
+msgid "It slipped away"
+msgstr "逃げられた"
+
 #. data/fish.json: serrame.lore
 msgid "It spreads its wing-fins, launches out of the water and races your ship, saw first, until it tires and flops back."
 msgstr "翼のヒレを広げて水から飛び出し、のこぎりを先に船と競争する。疲れるとばしゃりと落ちる。"
@@ -3601,6 +3639,9 @@ msgstr "1日に2匹揚げるには強い釣り人でなければ無理だ。ト�
 msgid "It will eat %d more fish today. The better the fish, the likelier it pays you back."
 msgid_plural "It will eat %d more fish today. The better the fish, the likelier it pays you back."
 msgstr[0] "今日はあと %d 匹食べる。いい魚ほど、お返しをくれやすい。"
+
+msgid "It's curious…"
+msgstr "興味を持ったみたい…"
 
 msgid "It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."
 msgstr "おなかいっぱいだ。ひっくり返っておなかをなでてほしがっている。明日また食べるかもしれない。"
@@ -3885,6 +3926,10 @@ msgstr "い’く’ぞ’"
 #. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Let's see what bites. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Le’s’se’wha’bi’es’"
 msgstr "な’に’が’か’か’る’か’な’"
+
+#. data/achievements.json: the life group (a tab on the Achievements screen)
+msgid "Life"
+msgstr "暮らし"
 
 #. data/inns.json: names.Flatland.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Life 'n' Oasis Resort"
@@ -4219,6 +4264,7 @@ msgstr "年齢まちまち"
 msgid "Moacir"
 msgstr "モアシル"
 
+#. data/achievements.json: the money group (a tab on the Achievements screen)
 msgid "Money"
 msgstr "お金"
 
@@ -5219,6 +5265,9 @@ msgstr "品質"
 msgid "Quality bobber"
 msgstr "上物ウキ"
 
+msgid "Quick hook!"
+msgstr "早アワセ！"
+
 msgid "Quick!"
 msgstr "速い！"
 
@@ -5456,6 +5505,10 @@ msgstr "フライアの鉱山から来た鋲打ちの鋼板。フラットラン
 msgid "Riveted steel round the fight box, from Fuhrair's mines."
 msgstr "ミニゲームの箱を囲む鋲打ちの鋼。フライアの鉱山から。"
 
+#. data/achievements.json: the road group (a tab on the Achievements screen)
+msgid "Road"
+msgstr "旅路"
+
 msgid "Road events: try them"
 msgstr "道中のできごと：試す"
 
@@ -5652,6 +5705,10 @@ msgid "%s, until he sleeps again."
 msgstr "%s、次に寝るまで。"
 
 #, c-format
+msgid "%s: %d of %d"
+msgstr "%s：%d / %d"
+
+#, c-format
 msgid "%s: %s against this market's usual price today."
 msgstr "%s：今日はこの市場のいつもの値段から%s。"
 
@@ -5821,6 +5878,9 @@ msgstr "スケア・ゼム・オフ"
 #. data/road_events.json: wozen_pack: a choice (a button)
 msgid "Scare them off!"
 msgstr "追い払え！"
+
+msgid "Scared it off!"
+msgstr "驚かせた！"
 
 #. data/fish.json: sabala.lore
 msgid "Schools flash past the Sanbi docks every morning: the first fish most Sanbi fishers ever land."
@@ -6757,6 +6817,9 @@ msgstr "カニが穴から顔を出したらタップしよう。魚をかじら
 #. data/fight_modes.json: shadow_taps.hint
 msgid "Tap the fish shadows as they scroll down, whatever their colour. Never the ripples or the trash, and don't let a shadow slip past."
 msgstr "流れてくる魚の影をタップしよう、どんな色でも。波紋やゴミはタップしないで、影を逃さないこと。"
+
+msgid "Tap the float!"
+msgstr "ウキをタップ！"
 
 msgid "Tap to close"
 msgstr "タップで閉じる"
