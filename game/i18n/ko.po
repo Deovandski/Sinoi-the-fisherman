@@ -523,8 +523,8 @@ msgstr "마구간: 에구아를 평소 값에 팔아요. 한 마리 기르는 �
 msgid "A storm swell. Hold the bottom box on the way down a wave to dive; let go to fly off the crest. Hold the top box to speed up. Land on the far side's downslope."
 msgstr "폭풍 너울이에요. 파도를 내려갈 때 아래쪽 칸을 눌러 다이브하고, 마루에서 떼면 날아올라요. 위쪽 칸을 누르면 빨라져요. 건너편 내리막에 착수하세요."
 
-msgid "A stranger kept his blood contract: Forway holds what he paid back."
-msgstr "낯선 사람이 피의 계약을 지켰어요. 그가 갚은 돈은 포웨이가 맡아 두고 있어요."
+msgid "A stranger's blood contract"
+msgstr "낯선 사람과의 피의 계약"
 
 #. data/road_events.json: stranger_loan.title (an event on the road; kid friendly, plain words)
 msgid "A stranger's offer"
@@ -702,6 +702,12 @@ msgstr "활발히 개발 중 %s"
 #, c-format
 msgid "Add %s"
 msgstr "%s 추가"
+
+msgid "Add a quest"
+msgstr "퀘스트 추가"
+
+msgid "Add this goal"
+msgstr "이 목표 추가"
 
 #. data/calendar.json: month (a name: written by sound)
 msgid "Adrian"
@@ -1605,8 +1611,8 @@ msgid "Cold Hands"
 msgstr "시린 손"
 
 #, c-format
-msgid "Collect it: %s"
-msgstr "찾기: %s"
+msgid "Collect what a stranger paid back: %s"
+msgstr "낯선 사람이 갚은 돈 받기: %s"
 
 #, c-format
 msgid "Collect what's ready: %s"
@@ -2423,6 +2429,9 @@ msgstr "기력: %d%%."
 msgid "Eventful"
 msgstr "파란만장"
 
+msgid "Every achievement is unlocked or already a quest."
+msgstr "모든 업적이 해금됐거나 이미 퀘스트예요."
+
 #. data/gear.json: tackle_gilded_hook.about
 msgid "Every catch is worth 20% more."
 msgstr "잡은 물고기마다 20% 더 쳐줘요."
@@ -2626,6 +2635,9 @@ msgstr "핑거 케이크"
 #. data/restaurants.json: finger_cake_pack.name (a dish from the World Lore, served at Waterfall)
 msgid "Finger Cake Pack"
 msgstr "핑거 케이크 꾸러미"
+
+msgid "Finished"
+msgstr "끝난 것"
 
 #. data/sinoi_lines.json: Sinoi mumbles (lost). It means: Fine. Go on, then. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "FIN’. G’on’ then’"
@@ -3632,6 +3644,18 @@ msgstr[0] "스틴이 %d일분 남았다."
 msgid "He hasn't met this loan shark."
 msgstr "아직 이 사채업자를 만난 적이 없어요."
 
+#, c-format
+msgid "He kept his word, and you collected %s."
+msgstr "그는 약속을 지켰고, %s를 받았어요."
+
+#, c-format
+msgid "He kept his word: collect %s at any Forway embassy."
+msgstr "그는 약속을 지켰어요: 아무 포웨이 대사관에서 %s를 받으세요."
+
+#, c-format
+msgid "He never came back. The %s you lent are gone."
+msgstr "그는 끝내 돌아오지 않았어요. 빌려준 %s는 사라졌어요."
+
 msgid "He owes this one nothing."
 msgstr "이 사람에게는 빚이 없어요."
 
@@ -4282,10 +4306,6 @@ msgstr "조금 빌려주기"
 msgid "Lent %s on a blood contract."
 msgstr "피의 계약으로 %s를 빌려줬어요."
 
-#, c-format
-msgid "Lent %s to a stranger. Due back %s."
-msgstr "낯선 사람에게 %s를 빌려줬어요. 갚는 날: %s."
-
 msgid "Less trouble. An escort."
 msgstr "말썽이 적어요. 호위 동행."
 
@@ -4844,6 +4864,9 @@ msgstr "새 모습, 공으로 내요. 배낭 자리를 차지하지 않고, 언�
 msgid "New Name Inn"
 msgstr "뉴 네임 인"
 
+msgid "New quest"
+msgstr "새 퀘스트"
+
 msgid "New version ready: tap to update"
 msgstr "새 버전 준비 완료: 탭해서 업데이트"
 
@@ -4945,6 +4968,9 @@ msgstr "여기엔 해시 물고기가 없어요. 물속의 포스트 스톤이 �
 
 msgid "No junk in your backpack."
 msgstr "가방에 쓰레기가 없어요."
+
+msgid "No quests yet. The game adds some as things happen, and you can add your own."
+msgstr "아직 퀘스트가 없어요. 일이 생기면 게임이 추가하고, 직접 추가할 수도 있어요."
 
 msgid "No road or sea lane leads there."
 msgstr "그곳으로 가는 길도 뱃길도 없어요."
@@ -5556,6 +5582,12 @@ msgstr "고른 것: %s"
 msgid "Pickled Winga Eggs"
 msgstr "Winga 알 절임"
 
+msgid "Pin"
+msgstr "고정"
+
+msgid "Pin the ones you care about and ignore the rest. Nothing here is required, and nothing runs out."
+msgstr "관심 있는 건 고정하고 나머지는 무시하세요. 꼭 해야 하는 건 없고, 시간이 다 되는 것도 없어요."
+
 #. data/styles.json: coral.about (a look sold at a style shop)
 msgid "Pink coral keys with sand in the corners, from the islands."
 msgstr "모서리에 모래가 낀 분홍 산호 키. 섬에서 왔어요."
@@ -5733,6 +5765,9 @@ msgstr "품질"
 msgid "Quality bobber"
 msgstr "품질 찌"
 
+msgid "Quests"
+msgstr "퀘스트"
+
 #. data/restaurants.json: quick_cake.name (a dish from the World Lore, served at Triangle)
 msgid "Quick Cake"
 msgstr "퀵 케이크"
@@ -5895,6 +5930,9 @@ msgstr "지역: %s"
 
 msgid "Reload"
 msgstr "새로고침"
+
+msgid "Remove"
+msgstr "삭제"
 
 msgid "Report issue"
 msgstr "문제 보고"
@@ -7789,10 +7827,6 @@ msgstr "사운드트랙"
 msgid "The Stamped Form Inn"
 msgstr "스탬프트 폼 인"
 
-#, c-format
-msgid "The stranger who borrowed %s never came back."
-msgstr "%s를 빌려 간 낯선 사람은 끝내 돌아오지 않았어요."
-
 #. data/inns.json: names.Deltacross.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Sunken Egua Hotel"
 msgstr "선큰 에구아 호텔"
@@ -7923,6 +7957,9 @@ msgstr "짙은 안개가 밀려와 배가 기어가듯 느려져요."
 #. data/land_games.json: duck_and_dodge.hint (how to play it)
 msgid "Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better."
 msgstr "이것저것 시노이에게 날아와요. 손가락을 왼쪽 오른쪽으로 움직여 피해요. 오래 안 부딪힐수록 좋아요."
+
+msgid "Things to do, if you want to: quests the game adds as things happen, and your own. Pin the ones you care about and ignore the rest."
+msgstr "하고 싶으면 할 일: 일이 생기면 게임이 추가하는 퀘스트와 직접 만든 퀘스트. 관심 있는 건 고정하고 나머지는 무시하세요."
 
 #. data/inns.json: names.Triangle.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Third Corner Hostel"
@@ -8106,6 +8143,9 @@ msgstr "토피엘라"
 msgid "Toss it"
 msgstr "버리기"
 
+msgid "Toward an achievement"
+msgstr "업적을 향해"
+
 msgid "Trace the knot"
 msgstr "매듭을 따라 그려요"
 
@@ -8263,6 +8303,9 @@ msgstr "별빛 아래"
 #, c-format
 msgid "Unlocked %s"
 msgstr "%s 달성"
+
+msgid "Unpin"
+msgstr "고정 해제"
 
 msgid "Up through the ice!"
 msgstr "얼음을 뚫고 위로!"
@@ -8465,6 +8508,9 @@ msgstr "푹 쉼"
 
 msgid "What can Forway do for you?"
 msgstr "포웨이가 무엇을 도와드릴까요?"
+
+msgid "What do you want to do?"
+msgstr "무엇을 하고 싶나요?"
 
 msgid "What happened"
 msgstr "무슨 일이 있었나요"
@@ -8752,6 +8798,10 @@ msgid "You kept him fishing for %d day."
 msgid_plural "You kept him fishing for %d days."
 msgstr[0] "당신은 그를 %d일 동안 낚시하게 했어요."
 
+#, c-format
+msgid "You lent %s to a stranger on a blood contract. Due back %s."
+msgstr "피의 계약으로 낯선 사람에게 %s를 빌려줬어요. 갚는 날: %s."
+
 msgid "You made it to 1025 A.G.!"
 msgstr "A.G. 1025년까지 해냈어요!"
 
@@ -8775,6 +8825,12 @@ msgstr "배낭이 비었어요. 낚시하러 가서 뭔가 가져와요."
 
 msgid "Your badge is flagged."
 msgstr "배지에 표시가 붙었어요."
+
+msgid "Your goal"
+msgstr "목표"
+
+msgid "Your own goal"
+msgstr "나만의 목표"
 
 msgid "Your own save is back."
 msgstr "내 저장이 돌아왔어요."

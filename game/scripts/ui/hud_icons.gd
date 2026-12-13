@@ -798,6 +798,18 @@ const PLACES := {
 	],
 	# Notice chips (issue #305): the rows' group icons and the chips' own.
 	# The place (a pin), Sinoi (his face), the senses (an eye).
+	# A quest (issue #723): a rolled-up scroll.
+	"quest": [
+		".ZZZZZZZ.",
+		"ZTCCCCCTZ",
+		".ZCZZZCZ.",
+		".ZCCCCCZ.",
+		".ZCZZCCZ.",
+		".ZCCCCCZ.",
+		".ZCZZZCZ.",
+		"ZTCCCCCTZ",
+		".ZZZZZZZ.",
+	],
 	"pin": [
 		"..ZZZZZ..",
 		".ZrrrrrZ.",

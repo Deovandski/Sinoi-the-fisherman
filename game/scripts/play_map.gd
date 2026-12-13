@@ -47,6 +47,7 @@ var _pack: PackOverlay
 var _bag: Backpack
 var _danger: DangerBar
 var _forway: ForwayCard
+var _journal_dot: Control   # on the Journal button while a quest has news (#723)
 var _sinoi_box: SinoiStatus   # Sinoi's status at the top left (issues #476, #640)
 var _battery: Battery         # Sinoi's battery card, top left (#804)
 var _device: Battery          # the device's own battery, top right (#804)
@@ -221,6 +222,9 @@ func _ready() -> void:
 	journal.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	journal.tooltip_text = tr("Journal")
 	_bottom.add_child(journal)
+	# A gold dot while a quest has news (#723: a stranger's contract fell due).
+	_journal_dot = UiParts.news_dot()
+	journal.add_child(_journal_dot)
 	Explain.attach(journal, func() -> Dictionary: return Explainers.journal())
 	_same_size = [_pack_button, sinoi, journal]
 	for b in [_date, _pack_button, sinoi, journal]:
@@ -1613,6 +1617,8 @@ func _refresh_status() -> void:
 	_battery.show_for(SaveManager.data)
 	_danger.refresh(SaveManager.data)
 	_forway.refresh(SaveManager.data)
+	if _journal_dot != null:
+		_journal_dot.visible = Quests.news_count(SaveManager.data) > 0
 	_place_cards()
 	_refresh_sinoi_status()
 

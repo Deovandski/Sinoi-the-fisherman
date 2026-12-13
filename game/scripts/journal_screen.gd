@@ -14,7 +14,8 @@ var _from_debug := false   # opened from Debug: the Merchants page shows its num
 var _summary: Label
 var _scroll: ScrollContainer
 var _page := 0   # 0 fish, 1 merchants
-var _cards := {}   # fish id -> its card, for opening at one (issue #290)
+var _cards := {}
+var _quests_dot: Control   # on the Quests button while a quest has news (#723)   # fish id -> its card, for opening at one (issue #290)
 
 
 func _ready() -> void:
@@ -78,7 +79,7 @@ func _ready() -> void:
 	scroll.offset_top = 46
 	scroll.offset_left = 4
 	scroll.offset_right = -4
-	scroll.offset_bottom = -4
+	scroll.offset_bottom = -22   # room for the Quests button (#723)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	add_child(scroll)
 	_list = VBoxContainer.new()
@@ -86,10 +87,34 @@ func _ready() -> void:
 	_list.add_theme_constant_override("separation", 3)
 	scroll.add_child(_list)
 	_scroll = scroll
+	_add_quests_button()
 	_fill()
 	if JournalBack.fish != "":
 		_open_at.call_deferred(JournalBack.fish)
 		JournalBack.fish = ""
+
+
+## The Quests list's button, at the bottom right (issue #723; Deovandski:
+## "add a Quest list to the journal on bottom right"), with a gold dot while a
+## quest has news (a stranger's contract fell due, the game added one).
+func _add_quests_button() -> void:
+	var b := UiParts.small_button(tr("Quests"), _open_quests)
+	b.icon = HudIcons.icon("quest")
+	b.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	b.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	b.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	b.offset_right = -4
+	b.offset_bottom = -4
+	add_child(b)
+	_quests_dot = UiParts.news_dot()
+	b.add_child(_quests_dot)
+	_quests_dot.visible = Quests.news_count(SaveManager.data) > 0
+	Explain.attach(b, func() -> Dictionary: return {"title": tr("Quests"), "text": tr("Things to do, if you want to: quests the game adds as things happen, and your own. Pin the ones you care about and ignore the rest."), "icon": HudIcons.icon("quest")})
+
+
+func _open_quests() -> void:
+	var p := OverlayPanel.open(QuestsPanel.new(), self) as QuestsPanel
+	p.closed.connect(func(): _quests_dot.visible = Quests.news_count(SaveManager.data) > 0)
 
 
 ## Scrolls to a fish's card and rings it in gold (the fish pop-up's Journal

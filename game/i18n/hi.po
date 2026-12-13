@@ -525,8 +525,8 @@ msgstr "अस्तबल: एगुआ सामान्य दाम पर�
 msgid "A storm swell. Hold the bottom box on the way down a wave to dive; let go to fly off the crest. Hold the top box to speed up. Land on the far side's downslope."
 msgstr "तूफ़ानी लहर। लहर से नीचे जाते समय गोता लगाने के लिए नीचे वाला खाना दबाए रखें; चोटी से उड़ने के लिए छोड़ दें। तेज़ होने के लिए ऊपर वाला खाना दबाए रखें। उस पार की ढलान पर उतरें।"
 
-msgid "A stranger kept his blood contract: Forway holds what he paid back."
-msgstr "एक अजनबी ने अपना खून का अनुबंध निभाया: उसने जो लौटाया, वह फ़ॉरवे के पास रखा है।"
+msgid "A stranger's blood contract"
+msgstr "एक अजनबी का खून का अनुबंध"
 
 #. data/road_events.json: stranger_loan.title (an event on the road; kid friendly, plain words)
 msgid "A stranger's offer"
@@ -704,6 +704,12 @@ msgstr "सक्रिय विकास %s"
 #, c-format
 msgid "Add %s"
 msgstr "%s जोड़ें"
+
+msgid "Add a quest"
+msgstr "खोज जोड़ें"
+
+msgid "Add this goal"
+msgstr "यह लक्ष्य जोड़ें"
 
 #. data/calendar.json: month (a name: written by sound)
 msgid "Adrian"
@@ -1610,8 +1616,8 @@ msgid "Cold Hands"
 msgstr "ठंडे हाथ"
 
 #, c-format
-msgid "Collect it: %s"
-msgstr "लो: %s"
+msgid "Collect what a stranger paid back: %s"
+msgstr "अजनबी ने जो लौटाया वह लें: %s"
 
 #, c-format
 msgid "Collect what's ready: %s"
@@ -2457,6 +2463,9 @@ msgstr "ऊर्जा: %d%%।"
 msgid "Eventful"
 msgstr "घटनाओं भरा"
 
+msgid "Every achievement is unlocked or already a quest."
+msgstr "हर उपलब्धि खुल चुकी है या पहले से एक खोज है।"
+
 #. data/gear.json: tackle_gilded_hook.about
 msgid "Every catch is worth 20% more."
 msgstr "हर पकड़ की कीमत 20% ज़्यादा।"
@@ -2661,6 +2670,9 @@ msgstr "फ़िंगर केक"
 #. data/restaurants.json: finger_cake_pack.name (a dish from the World Lore, served at Waterfall)
 msgid "Finger Cake Pack"
 msgstr "फ़िंगर केक पोटली"
+
+msgid "Finished"
+msgstr "पूरी हुई"
 
 #. data/sinoi_lines.json: Sinoi mumbles (lost). It means: Fine. Go on, then. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "FIN’. G’on’ then’"
@@ -3674,6 +3686,18 @@ msgstr[1] "उसके पास %d और दिन का स्टीन ह
 msgid "He hasn't met this loan shark."
 msgstr "वह अभी इस सूदख़ोर से नहीं मिला है।"
 
+#, c-format
+msgid "He kept his word, and you collected %s."
+msgstr "उसने वादा निभाया, और आपने %s ले लिए।"
+
+#, c-format
+msgid "He kept his word: collect %s at any Forway embassy."
+msgstr "उसने वादा निभाया: किसी भी फ़ॉरवे दूतावास से %s लें।"
+
+#, c-format
+msgid "He never came back. The %s you lent are gone."
+msgstr "वह कभी नहीं लौटा। उधार दिए %s चले गए।"
+
 msgid "He owes this one nothing."
 msgstr "इसका उस पर कुछ बकाया नहीं।"
 
@@ -4325,10 +4349,6 @@ msgstr "थोड़ा उधार दो"
 msgid "Lent %s on a blood contract."
 msgstr "खून के अनुबंध पर %s उधार दिए।"
 
-#, c-format
-msgid "Lent %s to a stranger. Due back %s."
-msgstr "एक अजनबी को %s उधार दिए। लौटाने की तारीख़: %s।"
-
 msgid "Less trouble. An escort."
 msgstr "मुसीबत कम। एक रक्षक।"
 
@@ -4888,6 +4908,9 @@ msgstr "नए रूप, गेंदों से भुगतान। ये
 msgid "New Name Inn"
 msgstr "न्यू नेम इन"
 
+msgid "New quest"
+msgstr "नई खोज"
+
 msgid "New version ready: tap to update"
 msgstr "नया वर्शन तैयार: अपडेट के लिए टैप करें"
 
@@ -4989,6 +5012,9 @@ msgstr "यहाँ हैश मछलियाँ नहीं हैं। �
 
 msgid "No junk in your backpack."
 msgstr "बस्ते में कोई कचरा नहीं।"
+
+msgid "No quests yet. The game adds some as things happen, and you can add your own."
+msgstr "अभी कोई खोज नहीं। जैसे-जैसे कुछ होता है खेल कुछ जोड़ता है, और आप अपनी भी जोड़ सकते हैं।"
 
 msgid "No road or sea lane leads there."
 msgstr "वहाँ कोई सड़क या समुद्री रास्ता नहीं जाता।"
@@ -5603,6 +5629,12 @@ msgstr "चुना: %s"
 msgid "Pickled Winga Eggs"
 msgstr "विंगा अंडों का अचार"
 
+msgid "Pin"
+msgstr "पिन करें"
+
+msgid "Pin the ones you care about and ignore the rest. Nothing here is required, and nothing runs out."
+msgstr "जिनकी परवाह है उन्हें पिन करें और बाकी को छोड़ दें। यहाँ कुछ भी ज़रूरी नहीं, और कुछ भी ख़त्म नहीं होता।"
+
 #. data/styles.json: coral.about (a look sold at a style shop)
 msgid "Pink coral keys with sand in the corners, from the islands."
 msgstr "गुलाबी मूँगे की कुंजियाँ, कोनों में रेत, द्वीपों से।"
@@ -5780,6 +5812,9 @@ msgstr "गुणवत्ता"
 msgid "Quality bobber"
 msgstr "क्वालिटी बॉबर"
 
+msgid "Quests"
+msgstr "खोजें"
+
 #. data/restaurants.json: quick_cake.name (a dish from the World Lore, served at Triangle)
 msgid "Quick Cake"
 msgstr "क्विक केक"
@@ -5942,6 +5977,9 @@ msgstr "इलाक़ा: %s"
 
 msgid "Reload"
 msgstr "रीलोड करें"
+
+msgid "Remove"
+msgstr "हटाएँ"
 
 msgid "Report issue"
 msgstr "समस्या बताएँ"
@@ -7843,10 +7881,6 @@ msgstr "साउंडट्रैक"
 msgid "The Stamped Form Inn"
 msgstr "द स्टैम्प्ड फ़ॉर्म इन"
 
-#, c-format
-msgid "The stranger who borrowed %s never came back."
-msgstr "जिस अजनबी ने %s उधार लिए थे, वह कभी नहीं लौटा।"
-
 #. data/inns.json: names.Deltacross.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Sunken Egua Hotel"
 msgstr "द संकन एगुआ होटल"
@@ -7978,6 +8012,9 @@ msgstr "घनी धुंध छा जाती है, और नाव र�
 #. data/land_games.json: duck_and_dodge.hint (how to play it)
 msgid "Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better."
 msgstr "चीज़ें सिनोई की ओर आ रही हैं। उनसे बचने के लिए उँगली बाएँ-दाएँ सरकाएँ। जितनी देर बिना टकराए, उतना अच्छा।"
+
+msgid "Things to do, if you want to: quests the game adds as things happen, and your own. Pin the ones you care about and ignore the rest."
+msgstr "करने की चीज़ें, अगर चाहें: खोजें जो खेल कुछ होने पर जोड़ता है, और आपकी अपनी। जिनकी परवाह है उन्हें पिन करें और बाकी को छोड़ दें।"
 
 #. data/inns.json: names.Triangle.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Third Corner Hostel"
@@ -8161,6 +8198,9 @@ msgstr "टोपिएला"
 msgid "Toss it"
 msgstr "फेंक दो"
 
+msgid "Toward an achievement"
+msgstr "एक उपलब्धि की ओर"
+
 msgid "Trace the knot"
 msgstr "गाँठ पर चलें"
 
@@ -8318,6 +8358,9 @@ msgstr "तारों के नीचे"
 #, c-format
 msgid "Unlocked %s"
 msgstr "खुली: %s"
+
+msgid "Unpin"
+msgstr "पिन हटाएँ"
 
 msgid "Up through the ice!"
 msgstr "बर्फ़ के पार ऊपर!"
@@ -8521,6 +8564,9 @@ msgstr "अच्छी तरह आराम किया"
 
 msgid "What can Forway do for you?"
 msgstr "फ़ॉरवे आपकी क्या सेवा करे?"
+
+msgid "What do you want to do?"
+msgstr "आप क्या करना चाहते हैं?"
 
 msgid "What happened"
 msgstr "क्या हुआ"
@@ -8811,6 +8857,10 @@ msgid_plural "You kept him fishing for %d days."
 msgstr[0] "आपने उसे %d दिन मछली पकड़ने दी।"
 msgstr[1] "आपने उसे %d दिन मछली पकड़ने दी।"
 
+#, c-format
+msgid "You lent %s to a stranger on a blood contract. Due back %s."
+msgstr "आपने खून के अनुबंध पर एक अजनबी को %s उधार दिए। लौटाने की तारीख़: %s।"
+
 msgid "You made it to 1025 A.G.!"
 msgstr "आप 1025 A.G. तक पहुँच गए!"
 
@@ -8834,6 +8884,12 @@ msgstr "आपका बैकपैक ख़ाली है। मछली �
 
 msgid "Your badge is flagged."
 msgstr "तुम्हारे बैज पर निशान लगा है।"
+
+msgid "Your goal"
+msgstr "आपका लक्ष्य"
+
+msgid "Your own goal"
+msgstr "आपका अपना लक्ष्य"
 
 msgid "Your own save is back."
 msgstr "आपका अपना सेव वापस आ गया।"

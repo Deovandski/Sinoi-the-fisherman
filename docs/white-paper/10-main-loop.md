@@ -755,6 +755,13 @@ Deovandski (2026-12-02): to unlock some things, give **treasures** (found while 
 - **Cosmetics** unlock only through bonds.
 - Errands can send Sinoi far from home. Sinoi would normally stay around the Sanbi Kingdom; giving the player control of him is where the game takes liberties. Example from Deo: Queen Neferteri asking him to do something. (The World Lore's Notable People lists Queen Neferteri Sanbi Royal as the runaway heir of Sundeath's Pharaohs, which would make a Sundeath errand fit.)
 
+## Quests
+
+**The Quests list (built, [#723](https://github.com/Deovandski/Sinoi-the-fisherman/issues/723))**, from the Journal's bottom right (a gold dot there, and on the map's Journal button, while a quest has news). Rules in `Quests` (`scripts/map/quests.gd`), the list in `QuestsPanel`; the save's `play.quests` (version 62).
+- **Kinds:** the stranger's **blood contract**, added (pinned) when Sinoi lends to him, and told on the quest when it falls due: kept ("collect it at any Forway embassy", then done once collected) or broken (Deovandski on #723: "If the person pays or not, is notified on the quest, not on the embassy screen"; the embassy keeps only its Collect button). A step **toward an achievement**, picked in the builder from those not unlocked yet, with a bar toward its goal, done when it unlocks. **The player's own goal**, written in the builder, done when they say so. Legend rumours come with #728.
+- **Pin, Done, Remove:** pinned quests come first, finished ones last; any quest can be removed ("the option to ignore quests"). Nothing expires in real time.
+- Not yet: pinned quests on the map and at bedtime (the end-of-day ledger's pointers), left for a later ask.
+
 ## Places with nothing to do yet
 
 Gandew, Hifuna and Bahyum have no water to fish (Sundeath fishes the Midridge Ponds since [#708](https://github.com/Deovandski/Sinoi-the-fisherman/issues/708), and Endlessboil is a fishing spot) (Bahyum: Deovandski, 2026-12-02; Sinoi fishes from Tolerideme instead). They stay on the map, but Sinoi never goes to any of them, or to Fuhrair, Old Fuhrair or Endlessboil: too dangerous, too cold or too hot ([#200](https://github.com/Deovandski/Sinoi-the-fisherman/issues/200), [chapter 09](09-world-map.md)). Something to do there comes later (errands, above).

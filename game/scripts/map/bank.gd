@@ -18,7 +18,7 @@ extends RefCounted
 ##
 ## In the save, play.bank: {"stored": pearls (a float, interest included),
 ## "out": [{"amount", "place", "ready"}], "lent": [{"amount", "due",
-## "pays"}], "back": [pearls], "broken": [pearls]}.
+## "pays", "quest" (its quest's id, #723)}], "back": [pearls], "broken": [pearls]}.
 
 
 static func config() -> Dictionary:
@@ -150,7 +150,9 @@ static func lend(save: Dictionary, rng: RandomNumberGenerator) -> Dictionary:
 	save.pearls = carried - n
 	var days: Array = s.get("days", [3, 6])
 	var due := int(save.play.get("day", 1)) + rng.randi_range(int(days[0]), int(days[1]))
-	(state(save).lent as Array).append({"amount": n, "due": due, "pays": rng.randf() < float(s.get("pays", 0.3333))})
+	# It becomes a quest to track (#723); the quest tells how it ends.
+	var quest := Quests.add_contract(save, n, due)
+	(state(save).lent as Array).append({"amount": n, "due": due, "pays": rng.randf() < float(s.get("pays", 0.3333)), "quest": quest})
 	return {"amount": n, "due": due}
 
 
@@ -165,6 +167,8 @@ static func repaid(save: Dictionary) -> int:
 static func collect_repaid(save: Dictionary) -> int:
 	var n := repaid(save)
 	state(save).back = []
+	if n > 0:
+		Quests.contracts_collected(save)
 	save.pearls = int(save.get("pearls", 0)) + n
 	return n
 
@@ -192,6 +196,8 @@ static func overnight(save: Dictionary) -> void:
 			left.append(l)
 		elif bool(l.pays):
 			(b.back as Array).append(int(l.amount) * int(stranger().get("times", 3)))
+			Quests.contract_due(save, int(l.get("quest", 0)), true, int(l.amount) * int(stranger().get("times", 3)))
 		else:
 			(b.broken as Array).append(int(l.amount))
+			Quests.contract_due(save, int(l.get("quest", 0)), false, 0)
 	b.lent = left
