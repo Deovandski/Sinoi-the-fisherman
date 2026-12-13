@@ -127,6 +127,12 @@ func _ready() -> void:
 	_status.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_status.alignment = BoxContainer.ALIGNMENT_BEGIN
 	top.add_child(_status)
+	# Settings, right of the energy (Deovandski, 2026-12-12: "add the settings
+	# button on the world map as well to the right of the energy meter
+	# top-right"). Dev Mode stays on the home screen's Settings only.
+	var gear := SettingsGear.new()
+	gear.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	top.add_child(gear)
 	_pack = PackOverlay.new()
 	add_child(_pack)
 	_pack.changed.connect(_store_bag)
