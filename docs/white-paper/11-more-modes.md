@@ -147,9 +147,9 @@ Every chapter 11 mode still in (five were cut after playtests: Twin Lures, Leapi
 
 ## Open questions for Deovandski
 
-- Which 5 to 8 to prototype first, after Leap Run and River Run?
-- Should some be **events outside the fight** (Cast Length, Knot Tying, Sand Sift, Crab Thieves), or only fight sections?
-- Is a two-finger version wanted for any of these besides Shadow Taps, Net Sweep and Crab Thieves?
+- ~~Which 5 to 8 to prototype first?~~ Deo: "Add all of it!" (#168); every one was built.
+- ~~Should some be **events outside the fight**?~~ The road's escapes became land games (#257); Knot Tying stays a fight section (Deovandski, 2026-12-12: "Keep it as a fight section as it fun").
+- ~~A two-finger version for others?~~ Settled game by game in the touch standard (chapter 14); a mouse or a controller plays the second finger (#520).
 
 ## Sources
 

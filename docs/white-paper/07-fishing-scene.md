@@ -165,7 +165,7 @@ Everything is in `game/assets/placeholder/`, drawn at 1x by `python3 tools/mock_
 
 ## Open questions
 
-- Which spots, and in what order after Sanbi?
+- ~~Which spots, and in what order after Sanbi?~~ Every place with water has its spot (`game/data/spots.json`), opened by travel, not by order.
 
 ## Sinoi mumbles (built, [#210](https://github.com/Deovandski/Sinoi-the-fisherman/issues/210))
 
