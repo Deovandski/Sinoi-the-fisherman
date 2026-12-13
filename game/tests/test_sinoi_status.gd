@@ -49,11 +49,10 @@ func _test_flash() -> void:
 	_check(s.is_processing(), "it flashes")
 	_check(style.border_color == NoticeChips.TONES.red, "it starts lit, in red")
 	s.step(SinoiStatus.FLASH_TIME + 0.01)
-	_check(style.border_color == SinoiStatus.CALM, "then dims")
+	_check(style.border_color == NoticeChips.TONES.orange, "then turns orange (#670), not off")
 	s.step(SinoiStatus.FLASH_TIME)
 	_check(style.border_color == NoticeChips.TONES.red, "then lights again")
-	# The frame's width changes, the box's size doesn't.
-	_check(style.get_border_width(SIDE_LEFT) + style.get_margin(SIDE_LEFT) == 3, "the same size lit or dim")
+	_check(style.get_border_width(SIDE_LEFT) == 2 and style.get_margin(SIDE_LEFT) == 1, "always a 2 px frame")
 	s.free()
 
 
