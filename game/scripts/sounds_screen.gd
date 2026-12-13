@@ -70,6 +70,11 @@ func _ready() -> void:
 	column.offset_bottom = -4
 	column.add_theme_constant_override("separation", 3)
 	add_child(column)
+	# A bigger title (Larger text) pushes the note down (issue #706).
+	top.minimum_size_changed.connect(func() -> void:
+		var h := maxf(13.0, top.get_combined_minimum_size().y)
+		top.offset_bottom = top.offset_top + h
+		column.offset_top = top.offset_top + h + 2.0)
 	var note_box := MarginContainer.new()
 	# The lights are on the right, or on the left in a right-to-left language.
 	note_box.add_theme_constant_override("margin_left" if is_layout_rtl() else "margin_right", 74)

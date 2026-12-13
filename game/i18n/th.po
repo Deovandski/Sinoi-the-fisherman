@@ -84,6 +84,10 @@ msgstr "ทะเลสาบที่เดือด"
 msgid "A boot someone lost to the water. Fishers toss it."
 msgstr "รองเท้าบูตที่ใครทำหล่นน้ำ ชาวประมงโยนทิ้ง"
 
+#. data/restaurants.json: hard_mud.about (what the dish is)
+msgid "A brittle, lardy snack with hints of pistachio and cinnamon: Sanbi's take on Gandew's."
+msgstr "ขนมกรอบมันๆ หอมพิสตาชิโอกับอบเชยนิดๆ: แบบฉบับซันบีของขนมแกนดิว"
+
 #. data/styles.json: leather_journal.about (a look sold at a style shop)
 msgid "A brown leather cover, worn soft."
 msgstr "ปกหนังสีน้ำตาล นุ่มจากการใช้งาน"
@@ -112,6 +116,10 @@ msgstr "นักชักใยแห่งทะเลลึก เกี่�
 #. data/fish.json: ptaina.description
 msgid "A deep-water drum that stuns what it hunts. Shake through its hum, keep to its depth while your sense of direction swims, then reel it in."
 msgstr "ปลาจวดน้ำลึกที่ทำให้เหยื่อมึนงง อดทนต่อเสียงหึ่งของมัน รักษาระดับความลึกของมันไว้ขณะที่ทิศทางในหัวคุณหมุนวน แล้วค่อยม้วนสายขึ้นมา"
+
+#. data/restaurants.json: finger_cake.about (what the dish is)
+msgid "A dense cake the size of a fist, made after someone lost a finger on the cogs. Great for adventuring."
+msgstr "เค้กแน่นๆ ขนาดเท่ากำปั้น เกิดขึ้นหลังมีคนนิ้วขาดในฟันเฟือง เหมาะกับการผจญภัย"
 
 #. data/styles.json: lantern_float.about (a look sold at a style shop)
 msgid "A float with a lit window that glows at night."
@@ -245,6 +253,10 @@ msgstr "ปลาบ่อขี้เกียจ ลอยไปมาแล�
 msgid "A leaping mountain trout. Ride the current with it, up and down, as it leaps and glides."
 msgstr "ปลาเทราต์ภูเขาที่กระโดด โต้กระแสน้ำขึ้นลงไปกับมันขณะมันกระโดดและร่อน"
 
+#. data/restaurants.json: finger_cake_pack.about (what the dish is)
+msgid "A leather package of six Finger Cakes. Waterfall refills it."
+msgstr "ห่อหนังใส่ฟิงเกอร์เค้กหกชิ้น วอเตอร์ฟอลล์เติมให้ใหม่ได้"
+
 msgid "A legend or a Hash fish at night"
 msgstr "ปลาตำนานหรือปลาแฮชตอนกลางคืน"
 
@@ -355,6 +367,10 @@ msgstr "คืนหนึ่งบนดาดฟ้าใต้แสงดา
 
 msgid "A night on the road under the stars."
 msgstr "คืนหนึ่งบนถนนใต้แสงดาว"
+
+#. data/restaurants.json: lonllow_breadcake.about (what the dish is)
+msgid "A not-too-sweet breadcake the size of two fists."
+msgstr "ขนมปังเค้กไม่หวานมาก ขนาดสองกำปั้น"
 
 #. data/junk.json: junk_iron_ring.lore (a line about it)
 msgid "A plain iron ring someone lost to the water."
@@ -535,6 +551,10 @@ msgstr "แตะตอนปลาตอดไม่มีผลอะไร"
 msgid "A tap on a nibble scares the fish: the bite comes %s s later."
 msgstr "แตะตอนปลาตอดทำให้ปลาตกใจ: ปลากินเบ็ดช้าลง %s วินาที"
 
+#. data/restaurants.json: basi_pulp.about (what the dish is)
+msgid "A thick, filling paste, earthy and slightly bitter."
+msgstr "แป้งเปียกข้นๆ อิ่มท้อง กลิ่นดินและขมนิดๆ"
+
 #. data/fish.json: ambiru.description
 msgid "A three-tailed weather fish. Ride the storm swell with it."
 msgstr "ปลาพยากรณ์อากาศสามหาง โต้คลื่นพายุไปกับมัน"
@@ -546,6 +566,10 @@ msgstr "ปลาแนวปะการังตัวจิ๋วอารม
 #. data/junk.json: junk_rakuja_vine.lore (a line about it)
 msgid "A torn strand of the vine that only grows where it's cold."
 msgstr "เถาขาดหนึ่งเส้นของเถาที่ขึ้นแต่ในที่หนาว"
+
+#. data/fish.json: rakili.description
+msgid "A tough little desert fish. Tap it in before it wriggles back into the mud."
+msgstr "ปลาทะเลทรายตัวเล็กที่ทรหด แตะดึงขึ้นมาก่อนที่มันจะดิ้นกลับลงไปในโคลน"
 
 #, c-format
 msgid "A trip costs %s; you have %s."
@@ -603,9 +627,17 @@ msgstr "วิงกานำซองสีฟ้าประทับตรา
 msgid "A Winga drops a scrap of paper with four marks on it, one for each loan shark."
 msgstr "วิงก้าตัวหนึ่งทิ้งกระดาษแผ่นเล็กที่มีสี่รอย หนึ่งรอยต่อเจ้าหนี้นอกระบบหนึ่งคน"
 
+#. data/gear.json: tackle_heat_leader.about
+msgid "A wire leader and Salauo-skin gloves: what it takes to fish the Boiling Lake at Endlessboil. Sold only at Endlessfog."
+msgstr "สายหน้าลวดและถุงมือหนังซาลาอูโอ สิ่งที่ต้องมีเพื่อตกปลาในทะเลสาบบอยลิงที่เอนด์เลสบอยล์ ขายแค่ที่เอนด์เลสฟอก"
+
 #. data/road_events.json: wozen_pack.title (an event on the road; kid friendly, plain words)
 msgid "A Wozen pack"
 msgstr "ฝูงโวเซน"
+
+#. data/fish.json: kumurso.description
+msgid "A wrinkly grazer that soaks up anything. Rare this far south: hold on as it digs in."
+msgstr "ปลากินพืชตัวย่นที่ดูดซับได้ทุกอย่าง หายากเมื่อลงใต้มาไกลขนาดนี้ จับให้แน่นตอนมันมุดลง"
 
 #. data/fish.json: lyngame.description
 msgid "A young island turtle (the big ones are left alone). Keep to its depth, shoo the crabs off it, then hold it with two fingers."
@@ -914,6 +946,10 @@ msgstr "แบดวอเตอร์คือที่ที่สิ่งม
 msgid "Bag %d/%d"
 msgstr "ถุง %d/%d"
 
+#. data/restaurants.json: bagarisa_nose.name (a dish from the World Lore, served at Blood)
+msgid "Bagarisa Nose with Cheese"
+msgstr "จมูกบาการิซาใส่ชีส"
+
 #. data/fish.json: bagnazu.name
 msgid "Bagnazu"
 msgstr "แบกนาซู"
@@ -930,6 +966,10 @@ msgstr "บาฮยุม"
 msgid "Bait on the hook: %d bite left."
 msgid_plural "Bait on the hook: %d bites left."
 msgstr[0] "เหยื่อบนตะขอ: เหลืออีก %d ครั้ง"
+
+#. data/restaurants.json: baked_crocus.name (a dish from the World Lore, served at Tastyleaf)
+msgid "Baked Crocus with Tastyleaf"
+msgstr "โครคัสอบกับเทสตีลีฟ"
 
 #. data/road_lines.json: Sinoi mumbles on the road (rich). It means: The balls are jingling. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ball’s’jinglin’"
@@ -960,6 +1000,10 @@ msgstr "แลกของกับครูโร 10 ครั้ง"
 
 msgid "Bartering"
 msgstr "การต่อรอง"
+
+#. data/restaurants.json: basi_pulp.name (a dish from the World Lore, served at Freeish, Ganyrami)
+msgid "Basi Pulp"
+msgstr "บาซีบด"
 
 msgid "Battery saver"
 msgstr "ประหยัดแบตเตอรี่"
@@ -1018,6 +1062,17 @@ msgstr "เมือง’ใหญ่’ ราคา’ใหญ่’"
 msgid "Bite!"
 msgstr "ปลากินเบ็ด!"
 
+msgid "Bites left"
+msgstr "เหลืออีก"
+
+#. data/restaurants.json: honey_aged_cheese.name (a dish from the World Lore, served at Sundeath)
+msgid "Black Honey Aged Wooly Cheese"
+msgstr "ชีสวูลลีบ่มน้ำผึ้งดำ"
+
+#. data/restaurants.json: black_mead.name (a dish from the World Lore, served at SweetLake)
+msgid "Black Mead"
+msgstr "มีดดำ"
+
 #. data/inns.json: names.SweetLake.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Black Mead Inn"
 msgstr "โรงเตี๊ยมแบล็กมีด"
@@ -1040,6 +1095,10 @@ msgstr "ทะเลสาบบลัดและสวีตเลก"
 msgid "Blood Lakes and the Tolerideme Sea"
 msgstr "ทะเลสาบบลัดและทะเลโทเลอริดีม"
 
+#. data/restaurants.json: blood_sausage.name (a dish from the World Lore, served at Blood)
+msgid "Blood Sausage"
+msgstr "ไส้กรอกบลัด"
+
 #. data/styles.json: blue_blanket.name (a look sold at a style shop)
 msgid "Blue blanket"
 msgstr "ผ้าห่มสีน้ำเงิน"
@@ -1050,6 +1109,15 @@ msgstr "แผนที่พิมพ์เขียว"
 
 msgid "Boat paint"
 msgstr "สีเรือ"
+
+#. data/fish.json: salauo.region
+#. data/fish.json: hash_salauo.region
+msgid "Boiling Lake"
+msgstr "ทะเลสาบบอยลิง"
+
+#. data/restaurants.json: boiling_ramen.name (a dish from the World Lore, served at Flatland)
+msgid "Boiling Ramen"
+msgstr "ราเมงเดือด"
 
 #. data/inns.json: names.Flatland.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Boiling Ramen Inn"
@@ -1117,6 +1185,10 @@ msgstr "ถักเชือก"
 #. data/crafting.json: braided_rope.name (a recipe: something Sinoi makes out of junk)
 msgid "Braided Rope"
 msgstr "เชือกถัก"
+
+#. data/restaurants.json: bread_beer.name (a dish from the World Lore, served at Sanbi)
+msgid "Bread Beer"
+msgstr "เบียร์ขนมปัง"
 
 msgid "Break"
 msgstr "ขาด"
@@ -1195,6 +1267,10 @@ msgstr "ข้างกองไฟ"
 msgid "By the fire."
 msgstr "ข้างกองไฟ"
 
+#. data/restaurants.json: cadioca_fried_fish.name (a dish from the World Lore, served at Freeish)
+msgid "Cadioca with Fried Fish"
+msgstr "คาดิโอกากับปลาทอด"
+
 msgid "Calendar"
 msgstr "ปฏิทิน"
 
@@ -1224,6 +1300,10 @@ msgstr "เป้ผ้าใบ"
 #. data/sinoi_lines.json: Sinoi mumbles (tired). It means: Can't hold on... any more... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Can’hol’on’… ’nymore…"
 msgstr "ไม’ไห’… แล’…"
+
+#. data/restaurants.json: sanbi_beer.about (what the dish is)
+msgid "Carbey beer with a little fish oil. Supposedly very aphrodisiac."
+msgstr "เบียร์คาร์บีย์ใส่น้ำมันปลานิดหน่อย ว่ากันว่าเพิ่มอารมณ์มาก"
 
 #. data/styles.json: duck_float.name (a look sold at a style shop)
 msgid "Carved Soreno"
@@ -1393,6 +1473,10 @@ msgstr "*เคี้ยว* …ทาง’ไกล’"
 msgid "Chewy Skin"
 msgstr "หนังเหนียวหนึบ"
 
+#. data/restaurants.json: bagarisa_nose.about (what the dish is)
+msgid "Chewy, but delicious. Hunters made it to use every bit of the meat."
+msgstr "เหนียว แต่อร่อย นักล่าคิดขึ้นเพื่อใช้เนื้อทุกส่วน"
+
 #. data/eguas.json: child.name (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Child Egua"
 msgstr "ลูกเอกัว"
@@ -1453,9 +1537,21 @@ msgstr "งุ่มง่าม"
 msgid "Coast"
 msgstr "ชายฝั่ง"
 
+#. data/inns.json: names.Cocona Island.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "Cocona Inn"
+msgstr "โคโคนาอินน์"
+
+#. data/places.json: Cocona Island.name
+msgid "Cocona Island"
+msgstr "เกาะโคโคนา"
+
 #. data/roundies.json: cocona_shell.name
 msgid "Cocona shell"
 msgstr "เปลือกโคโคนา"
+
+#. data/restaurants.json: cocona_stew.about (what the dish is)
+msgid "Cocona, roots and fire-broiled meat: Tolerideme's stew."
+msgstr "โคโคนา รากไม้ และเนื้อย่างไฟ: สตูของโทเลอริดีม"
 
 #. data/achievements.json: cold_hands.name
 msgid "Cold Hands"
@@ -1522,6 +1618,10 @@ msgstr "เกลียวปะการัง"
 msgid "Cork float"
 msgstr "ทุ่นจุกก๊อก"
 
+#, c-format
+msgid "Costs %s"
+msgstr "ราคา %s"
+
 #. data/sinoi_lines.json: Sinoi mumbles (cast). It means: (coughs) Casting. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*cough* …ca’in’"
 msgstr "*ไอ* …เหวี่ยง’"
@@ -1583,6 +1683,10 @@ msgstr "อยาก"
 #. data/road_events.json: crocus.title (an event on the road; kid friendly, plain words)
 msgid "Crocus in the reeds"
 msgstr "โครคัสในพงอ้อ"
+
+#. data/restaurants.json: baked_crocus.about (what the dish is)
+msgid "Crocus meat with Tastyleaf seasoning."
+msgstr "เนื้อโครคัสปรุงด้วยเทสตีลีฟ"
 
 #. data/achievements.json: sea_legs.about
 msgid "Cross the sea on a boat."
@@ -1701,6 +1805,11 @@ msgstr[0] "อีก %d วัน"
 msgid "%d energy bar left"
 msgid_plural "%d energy bars left"
 msgstr[0] "เหลือพลัง %d ขีด"
+
+#, c-format
+msgid "+%d energy bar."
+msgid_plural "+%d energy bars."
+msgstr[0] "พลัง +%d ขีด"
 
 #, c-format
 msgid "%d energy bars after a night's sleep (+%d a point)."
@@ -2094,6 +2203,14 @@ msgstr "ไม้ลอยน้ำ"
 msgid "Driftwood frame"
 msgstr "กรอบไม้ลอยน้ำ"
 
+#. data/restaurants.json: drink_floaters.name (a dish from the World Lore, served at Deltacross)
+msgid "Drink Floaters"
+msgstr "เครื่องดื่มลอยน้ำ"
+
+#. data/restaurants.json: drink_floaters.about (what the dish is)
+msgid "Drinks in Cocona shells; let the shell go down the stream when you're done."
+msgstr "เครื่องดื่มในกะลาโคโคนา ดื่มเสร็จก็ปล่อยกะลาลอยไปตามน้ำ"
+
 #. data/roundies.json: cocona_shell.about
 msgid "Drinks in the cities come in these; when you're done, you let it float away downstream."
 msgstr "เครื่องดื่มในเมืองใส่มาในนี้ ดื่มเสร็จก็ปล่อยให้ลอยไปตามน้ำ"
@@ -2178,6 +2295,23 @@ msgstr "ง่าย"
 msgid "Eas’, gir’…eas’"
 msgstr "ใจ’เย็น’สาว’…ใจ’เย็น’"
 
+msgid "Eat"
+msgstr "กิน"
+
+#, c-format
+msgid "Eat %d"
+msgstr "กิน %d"
+
+msgid "Eat here"
+msgstr "กินที่นี่"
+
+msgid "Eat here for energy now, or take a snack for the next fishing trip."
+msgstr "กินที่นี่เพื่อเติมพลังทันที หรือซื้อของว่างไว้ตกปลาครั้งหน้า"
+
+#, c-format
+msgid "Eat it during a trip: +%d energy."
+msgstr "กินระหว่างตกปลา: พลัง +%d"
+
 msgid "Eat the food"
 msgstr "กินอาหาร"
 
@@ -2227,6 +2361,10 @@ msgstr "เอนด์เลสฟอก"
 
 msgid "Energy"
 msgstr "พลัง"
+
+#, c-format
+msgid "Energy: %d of %d bars."
+msgstr "พลัง: %d จาก %d ขีด"
 
 #. data/achievements.json: eventful.name
 msgid "Eventful"
@@ -2288,6 +2426,10 @@ msgstr "ครบทุกกระบวนท่า"
 #. data/fish.json: piratu.lore
 msgid "Every twenty minutes, all over the Cruro swamps: hrrrk. That's the Piratu coming up for air. Bring a saw."
 msgstr "ทุกยี่สิบนาที ทั่วหนองน้ำครูโร: แค่ก นั่นคือพิราตูขึ้นมาหายใจ เอาเลื่อยไปด้วย"
+
+#. data/fish.json: rakili.lore
+msgid "Every year the ponds dry up, and every year it comes back: its eggs wait in the mud for the rain. Sundeath kids keep them in jars."
+msgstr "ทุกปีบ่อจะแห้ง และทุกปีมันก็กลับมา ไข่ของมันรอฝนอยู่ในโคลน เด็ก ๆ ในซันเดธเลี้ยงมันไว้ในโหล"
 
 #. data/junk.json: junk_empty_nari_gel_vial.lore (a line about it)
 msgid "Everyone buys nari gels, so their empty vials end up everywhere, the water included."
@@ -2357,9 +2499,17 @@ msgstr "เร็วอีก!"
 msgid "Faster: less trouble."
 msgstr "เร็วกว่า: ปัญหาน้อยกว่า"
 
+#, c-format
+msgid "Feeds him %d times during a trip, %d energy each."
+msgstr "กินได้ %d ครั้งระหว่างตกปลา ครั้งละ %d พลัง"
+
 #. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: Forget it. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Fergi’it’"
 msgstr "ช่าง’มัน’"
+
+#. data/restaurants.json: bread_beer.about (what the dish is)
+msgid "Fermented from literally old bread. Cheap, and the taste varies wildly."
+msgstr "หมักจากขนมปังเก่าจริงๆ ราคาถูก และรสชาติไม่แน่นอนเลย"
 
 #. data/achievements.json: festival_friend.name
 msgid "Festival Friend"
@@ -2390,6 +2540,13 @@ msgstr "สู้ง่ายขึ้น"
 msgid "Fihi"
 msgstr "ฟีฮี"
 
+#. data/restaurants.json: grilled_fihi.about (what the dish is)
+msgid "Fihi grilled, soaked in Rakuja juice for two hours, then boiled into a stew."
+msgstr "ฟีฮีย่าง แช่น้ำราคูจาสองชั่วโมง แล้วต้มเป็นสตู"
+
+msgid "Fills his energy."
+msgstr "เติมพลังจนเต็ม"
+
 msgid "Find out what happens next on the #HusbandOutWorld website. Or play again!"
 msgstr "ดูว่าเกิดอะไรขึ้นต่อไปได้ที่เว็บไซต์ #HusbandOutWorld หรือเล่นอีกครั้ง!"
 
@@ -2408,6 +2565,14 @@ msgstr "นิ้ว 1"
 
 msgid "Finger 2"
 msgstr "นิ้ว 2"
+
+#. data/restaurants.json: finger_cake.name (a dish from the World Lore, served at Waterfall)
+msgid "Finger Cake"
+msgstr "ฟิงเกอร์เค้ก"
+
+#. data/restaurants.json: finger_cake_pack.name (a dish from the World Lore, served at Waterfall)
+msgid "Finger Cake Pack"
+msgstr "ห่อฟิงเกอร์เค้ก"
 
 #. data/sinoi_lines.json: Sinoi mumbles (lost). It means: Fine. Go on, then. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "FIN’. G’on’ then’"
@@ -2438,6 +2603,10 @@ msgstr "ปลา"
 
 msgid "Fish bite as usual."
 msgstr "ปลากินเหยื่อตามปกติ"
+
+#. data/restaurants.json: cadioca_fried_fish.about (what the dish is)
+msgid "Fish breaded in Domar Gyut and fried, eaten with Cadioca and Basi Pulp."
+msgstr "ปลาชุบกยุตโดมาร์ทอด กินกับคาดิโอกาและบาซีบด"
 
 msgid "Fish found | still to find, at every place. A fish that lives in two places counts at both."
 msgstr "ปลาที่เจอแล้ว | ที่ยังไม่เจอ ในแต่ละที่ ปลาที่อยู่สองที่นับทั้งสองที่"
@@ -2481,8 +2650,19 @@ msgstr "ตกปลากับพวกเขา"
 msgid "Fishing"
 msgstr "ตกปลา"
 
+#, c-format
+msgid "Fishing here takes a %s, sold at %s."
+msgstr "ตกปลาที่นี่ต้องใช้%s ขายที่%s"
+
+#, c-format
+msgid "Fishing here takes a %s."
+msgstr "ตกปลาที่นี่ต้องใช้%s"
+
 msgid "Fishing lines"
 msgstr "สายเบ็ด"
+
+msgid "Fishing spot: all Sinoi can do here is fish and sleep."
+msgstr "จุดตกปลา ที่นี่ซีนอยทำได้แค่ตกปลากับนอน"
 
 #, c-format
 msgid "Fishing: %s"
@@ -2545,6 +2725,10 @@ msgstr "ตามลูกบอล"
 
 msgid "Follow the lane"
 msgstr "ตามเลน"
+
+#. data/restaurants.json: food_paste.name (a dish from the World Lore, served at Ganyrami)
+msgid "Food Paste"
+msgstr "อาหารแป้งเปียก"
 
 #. data/inns.json: names.Freeish.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "FoodShare Inn"
@@ -2692,6 +2876,14 @@ msgstr "เขียวฟรีอิช"
 msgid "Fresh tracks cross the road. Something big came this way."
 msgstr "รอยเท้าใหม่ๆ ตัดผ่านถนน มีอะไรตัวใหญ่ผ่านมาทางนี้"
 
+#. data/restaurants.json: pickled_winga_eggs.about (what the dish is)
+msgid "Fresh Winga eggs pickled for a year with Wingarest's own seasonings."
+msgstr "ไข่วิงกาสดดองหนึ่งปีด้วยเครื่องปรุงของวิงกาเรสต์เอง"
+
+#. data/restaurants.json: fried_fish_balls.name (a dish from the World Lore, served at Sanbi)
+msgid "Fried Fish Balls"
+msgstr "ลูกชิ้นปลาทอด"
+
 #, c-format
 msgid "From %s, for %d days."
 msgstr "ตั้งแต่ %s นาน %d วัน"
@@ -2784,6 +2976,14 @@ msgstr "อ่าวแกนีรามี"
 #. data/fish.json: hash_dugoshi.region
 msgid "Ganyrami Bay and Midwater"
 msgstr "อ่าวแกนีรามีและมิดวอเตอร์"
+
+#. data/places.json: Cocona Island.water
+msgid "Ganyrami Bay, where the Ganyrami water meets the ocean"
+msgstr "อ่าวแกนีรามี ที่น้ำของแกนีรามีมาบรรจบกับมหาสมุทร"
+
+#. data/restaurants.json: food_paste.about (what the dish is)
+msgid "Ganyrami invented it, and still makes the best: travel far on the cheap."
+msgstr "แกนีรามีคิดค้น และยังทำได้ดีที่สุด: เดินทางไกลแบบประหยัด"
 
 msgid "Generous timing"
 msgstr "จังหวะผ่อนปรน"
@@ -2995,6 +3195,10 @@ msgstr "ย่าง %s"
 msgid "Grill the Fish"
 msgstr "ย่างปลา"
 
+#. data/restaurants.json: grilled_fihi.name (a dish from the World Lore, served at Freeish)
+msgid "Grilled Fihi with Rakuja Sauce"
+msgstr "ฟีฮีย่างซอสราคูจา"
+
 #. data/crafting.json: grind_the_coral.name (a craft game: how Sinoi makes something)
 msgid "Grind the Coral"
 msgstr "บดปะการัง"
@@ -3019,6 +3223,14 @@ msgstr "*ครืด*"
 #. data/road_events.json: guards_fishing.title (an event on the road; kid friendly, plain words)
 msgid "Guards gone fishing"
 msgstr "ยามไปตกปลา"
+
+#. data/restaurants.json: gyut_wrap.about (what the dish is)
+msgid "Gyut berries and black honey in a wrap the size of a fist."
+msgstr "ผลกยุตกับน้ำผึ้งดำในแผ่นห่อขนาดเท่ากำปั้น"
+
+#. data/restaurants.json: gyut_wrap.name (a dish from the World Lore, served at Freeish, Deltacross)
+msgid "Gyut Wrap"
+msgstr "แผ่นห่อกยุต"
 
 #. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Go on, bite. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "G’on’—bi’e’"
@@ -3096,6 +3308,10 @@ msgstr "สีแดงท่าเรือ"
 
 msgid "Hard"
 msgstr "ยาก"
+
+#. data/restaurants.json: hard_mud.name (a dish from the World Lore, served at Sanbi, Flatland)
+msgid "Hard Mud"
+msgstr "โคลนแข็ง"
 
 msgid "Harder fights."
 msgstr "การต่อสู้ยากขึ้น"
@@ -3179,6 +3395,10 @@ msgstr "แฮชคาร์คอย"
 msgid "Hash Kasabodi"
 msgstr "แฮชกาซาโบดี"
 
+#. data/fish.json: hash_kumurso.name
+msgid "Hash Kumurso"
+msgstr "แฮชคุมูร์โซ"
+
 #. data/fish.json: hash_luchuka.name
 msgid "Hash Luchuka"
 msgstr "แฮชลูชูกา"
@@ -3215,9 +3435,17 @@ msgstr "แฮชพิราสปา"
 msgid "Hash Piratu"
 msgstr "แฮชพิราตู"
 
+#. data/fish.json: hash_rakili.name
+msgid "Hash Rakili"
+msgstr "แฮชราคิลี"
+
 #. data/fish.json: hash_rusiara.name
 msgid "Hash Rusiara"
 msgstr "แฮชรูเซียรา"
+
+#. data/fish.json: hash_salauo.name
+msgid "Hash Salauo"
+msgstr "แฮชซาลาอูโอ"
 
 #. data/fish.json: hash_samiena.name
 msgid "Hash Samiena"
@@ -3308,6 +3536,14 @@ msgstr "เริ่มได้เปรียบ"
 msgid "Heading back to %s"
 msgstr "กำลังกลับไป%s"
 
+#. data/restaurants.json: cocona_stew.name (a dish from the World Lore, served at Wingarest)
+msgid "Hearty Cocona Stew"
+msgstr "สตูโคโคนาจัดเต็ม"
+
+#. data/gear.json: tackle_heat_leader.name
+msgid "Heat-proof leader"
+msgstr "สายหน้าทนความร้อน"
+
 #. data/gear.json: weights.heavy.name
 msgid "Heavy"
 msgstr "หนัก"
@@ -3346,6 +3582,11 @@ msgstr "วัน’นี้’หลบ’อยู่’"
 msgid "Hifuna"
 msgstr "ฮิฟูนา"
 
+#. data/fish.json: kumurso.region
+#. data/fish.json: hash_kumurso.region
+msgid "Hifuna's lakes and the top of Lukewarm Lake"
+msgstr "ทะเลสาบของฮิฟูนา และตอนเหนือของทะเลสาบลุคแวร์ม"
+
 #. data/fish.json: hash_karkoi.lore
 #. data/fish.json: hash_hotasol.lore
 #. data/fish.json: hash_galokamp.lore
@@ -3373,6 +3614,9 @@ msgstr "ฮิฟูนา"
 #. data/fish.json: hash_bozumola.lore
 #. data/fish.json: hash_piratu.lore
 #. data/fish.json: hash_lyngame.lore
+#. data/fish.json: hash_rakili.lore
+#. data/fish.json: hash_salauo.lore
+#. data/fish.json: hash_kumurso.lore
 msgid "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof."
 msgstr "พิษของฮิฟูนาซึมลงไปในน้ำของมัน: ใหญ่กว่า เบี้ยว และดุร้าย ไม่มีใครกิน กระดานค่าหัวจ่ายเงินให้หลักฐาน"
 
@@ -3381,6 +3625,10 @@ msgstr "สูง"
 
 msgid "High contrast"
 msgstr "คอนทราสต์สูง"
+
+#, c-format
+msgid "His %s has %d of %d left."
+msgstr "%s ของเขาเหลือ %d จาก %d"
 
 msgid "His Egua carries him for free."
 msgstr "เอกัวของเขาพาเขาไปฟรี"
@@ -3583,6 +3831,10 @@ msgstr "ลง’ถุง’ไป’"
 #. data/junk.json: junk_iron_ring.name (junk or treasure from the World Lore)
 msgid "Iron Ring"
 msgstr "แหวนเหล็ก"
+
+#. data/fish.json: salauo.lore
+msgid "It comes out of the Boiling Lake already cooked. Just don't grab it with your bare hands, or you're the one who's cooked."
+msgstr "มันขึ้นมาจากทะเลสาบบอยลิงแบบสุกแล้ว แค่อย่าจับด้วยมือเปล่า ไม่งั้นคนที่สุกจะเป็นคุณ"
 
 msgid "It doesn't fit there"
 msgstr "ใส่ตรงนั้นไม่ได้"
@@ -3800,6 +4052,10 @@ msgstr "รู้ว่ามีรออยู่เท่าไรระหว
 
 msgid "Knows what waits on the way."
 msgstr "รู้ว่ามีอะไรรออยู่ระหว่างทาง"
+
+#. data/fish.json: kumurso.name
+msgid "Kumurso"
+msgstr "คุมูร์โซ"
 
 #. data/places.json: SweetLake.water
 msgid "Lake"
@@ -4027,6 +4283,10 @@ msgstr "ทางไกล"
 msgid "Longing for Sun Hotel"
 msgstr "โรงแรมลองกิงฟอร์ซัน"
 
+#. data/restaurants.json: lonllow_breadcake.name (a dish from the World Lore, served at Endlessfog)
+msgid "Lonllow Breadcake"
+msgstr "ขนมปังเค้กลอนโลว์"
+
 #. data/inns.json: names.Endlessfog.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Lonllow Breadcake Inn"
 msgstr "โรงเตี๊ยมลอนโลว์เบรดเค้ก"
@@ -4093,6 +4353,10 @@ msgstr "ทำได้แล้ว"
 
 msgid "Made it!"
 msgstr "สำเร็จ!"
+
+#. data/restaurants.json: sweetlake_water.about (what the dish is)
+msgid "Made up by a snake oil salesman to take rich people's money. It's water."
+msgstr "พ่อค้ายาเถื่อนกุขึ้นมาหลอกเอาเงินคนรวย มันคือน้ำ"
 
 #. data/fish.json: magatum.name
 msgid "Magatum"
@@ -4175,6 +4439,14 @@ msgstr "เท้า’ข้า’…"
 msgid "Ma’han’s’shak’n’"
 msgstr "มือ’สั่น’"
 
+#. data/restaurants.json: black_mead.about (what the dish is)
+msgid "Mead made from Black Honey."
+msgstr "มีดที่ทำจากน้ำผึ้งดำ"
+
+#. data/restaurants.json: blood_sausage.about (what the dish is)
+msgid "Meat and seasoning in Blood's wavy sausage."
+msgstr "เนื้อและเครื่องเทศในไส้กรอกหยักของบลัด"
+
 #. data/fish.json: medgarupa.name
 msgid "Medgarupa"
 msgstr "เมดการูปา"
@@ -4237,6 +4509,19 @@ msgstr "พ่อค้าที่นี่ชวนนั่งรถฟรี
 #, c-format
 msgid "Met, not caught: %s."
 msgstr "พบ ไม่ได้ตก: %s"
+
+#. data/places.json: Midridge.name
+msgid "Midridge"
+msgstr "มิดริดจ์"
+
+#. data/fish.json: rakili.region
+#. data/fish.json: hash_rakili.region
+msgid "Midridge Ponds"
+msgstr "บ่อมิดริดจ์"
+
+#. data/places.json: Sundeath.water
+msgid "Midridge Ponds, at the desert's edge"
+msgstr "บ่อมิดริดจ์ ที่ขอบทะเลทราย"
 
 #. data/waters.json: S3.name
 msgid "Midwater"
@@ -4557,6 +4842,9 @@ msgstr "แท็บนั้นไม่มีที่ว่าง"
 msgid "No room in the backpack for it."
 msgstr "ไม่มีที่ในกระเป๋าเป้แล้ว"
 
+msgid "No room in the backpack."
+msgstr "เป้ไม่มีที่ว่าง"
+
 msgid "No room in the backpack: it waits in the hand."
 msgstr "กระเป๋าเป้เต็ม: ถือไว้ในมือก่อน"
 
@@ -4587,10 +4875,6 @@ msgstr "ไม่มีใครซื้อ: ทิ้งไปเถอะ"
 
 msgid "None"
 msgstr "ไม่มี"
-
-#. data/places.json: Sundeath.water
-msgid "None (desert edge)"
-msgstr "ไม่มี (ขอบทะเลทราย)"
 
 #. data/places.json: Gandew.water
 msgid "None (desert)"
@@ -4869,6 +5153,10 @@ msgstr "เล่นมือเดียว"
 msgid "One’mor’hill’…"
 msgstr "อีก’เนิน’…"
 
+#, c-format
+msgid "Only a %s rod or better can fish here."
+msgstr "ตกปลาที่นี่ได้แค่คันเบ็ด%sหรือดีกว่า"
+
 msgid "Only a heavy sapphire rod can hold a legend."
 msgstr "มีแค่คันหนักแซฟไฟร์ที่รับปลาในตำนานไหว"
 
@@ -4919,6 +5207,10 @@ msgstr "ช่องแคบอาเธอร์ไซด์"
 #. data/fish.json: hash_medgarupa.region
 msgid "Otherside Strait and Aldemeri Reach"
 msgstr "ช่องแคบอาเธอร์ไซด์และอัลเดเมรีรีช"
+
+#. data/places.json: Sandwich.water
+msgid "Otherside Strait, off the island"
+msgstr "ช่องแคบอัทเทอร์ไซด์ นอกเกาะ"
 
 msgid "Ouch!"
 msgstr "โอ๊ย!"
@@ -5134,6 +5426,10 @@ msgstr "หยิบ"
 msgid "Picked: %s"
 msgstr "เลือกแล้ว: %s"
 
+#. data/restaurants.json: pickled_winga_eggs.name (a dish from the World Lore, served at Wingarest)
+msgid "Pickled Winga Eggs"
+msgstr "ไข่วิงกาดอง"
+
 #. data/styles.json: coral.about (a look sold at a style shop)
 msgid "Pink coral keys with sand in the corners, from the islands."
 msgstr "ปุ่มปะการังสีชมพูมีทรายติดตามมุม จากหมู่เกาะ"
@@ -5281,6 +5577,14 @@ msgstr "ปไตนา"
 msgid "*ptoo*"
 msgstr "*ถุย*"
 
+#. data/restaurants.json: purplebread_sandworm.name (a dish from the World Lore, served at Sundeath)
+msgid "Purplebread with Sandworm"
+msgstr "เพอร์เพิลเบรดกับแซนด์เวิร์ม"
+
+#, c-format
+msgid "Purse: %s"
+msgstr "กระเป๋าเงิน: %s"
+
 #. data/road_events.json: sandstorm: a choice (a button)
 msgid "Push on through!"
 msgstr "ฝ่าไปเลย!"
@@ -5302,6 +5606,10 @@ msgstr "คุณภาพ"
 #. data/gear.json: tackle_quality_bobber.name
 msgid "Quality bobber"
 msgstr "ทุ่นคุณภาพ"
+
+#. data/restaurants.json: quick_cake.name (a dish from the World Lore, served at Triangle)
+msgid "Quick Cake"
+msgstr "เค้กด่วน"
 
 msgid "Quick hook!"
 msgstr "ตวัดเร็ว!"
@@ -5329,6 +5637,10 @@ msgstr "ฝนไหลผ่านไปเลย ซีนอยตื่น�
 msgid "Raised blue keys, like glass worn smooth by the sea."
 msgstr "ปุ่มสีฟ้านูน เหมือนแก้วที่ทะเลขัดจนเรียบ"
 
+#. data/fish.json: rakili.name
+msgid "Rakili"
+msgstr "ราคิลี"
+
 #. data/junk.json: junk_rakuja_gel.name (junk or treasure from the World Lore)
 #. data/crafting.json: rakuja_gel.name (a recipe: something Sinoi makes out of junk)
 msgid "Rakuja Gel"
@@ -5343,6 +5655,10 @@ msgstr "เจลราคูจาบนรอก: หิมะไม่ทำ�
 #. data/junk.json: junk_rakuja_vine.name (junk or treasure from the World Lore)
 msgid "Rakuja Vine"
 msgstr "เถาราคูจา"
+
+#. data/restaurants.json: boiling_ramen.about (what the dish is)
+msgid "Ramen cooked on the hottest geyser, with local seasonings, and meat, game or fish."
+msgstr "ราเมงต้มบนน้ำพุร้อนที่ร้อนที่สุด ใส่เครื่องปรุงท้องถิ่นกับเนื้อ เนื้อสัตว์ป่า หรือปลา"
 
 #. data/gear.json: tackle_curiosity_lure.about
 msgid "Rare fish bite more often."
@@ -5441,6 +5757,13 @@ msgid "Reels"
 msgstr "รอก"
 
 #, c-format
+msgid "Refill it for %s"
+msgstr "เติมใหม่ %s"
+
+msgid "Refilled."
+msgstr "เติมแล้ว"
+
+#, c-format
 msgid "Region: %s"
 msgstr "ภูมิภาค: %s"
 
@@ -5465,6 +5788,9 @@ msgstr "พักจนถึงพลบค่ำ"
 #, c-format
 msgid "Rest until dusk: %s"
 msgstr "พักจนถึงพลบค่ำ: %s"
+
+msgid "Restaurant"
+msgstr "ร้านอาหาร"
 
 msgid "Restore my save"
 msgstr "กู้คืนเซฟของฉัน"
@@ -5528,6 +5854,7 @@ msgstr "หินแม่น้ำ"
 
 #. data/places.json: Old Fuhrair.water
 #. data/places.json: Freeish.water
+#. data/places.json: Midridge.water
 msgid "Rivers"
 msgstr "แม่น้ำ"
 
@@ -5786,6 +6113,10 @@ msgstr "เรือใบลำเล็ก"
 msgid "Sailors keep a live Ambiru in a barrel on deck. When it starts thrashing, they turn back to port: the storm comes in two days."
 msgstr "กะลาสีเลี้ยงแอมบิรุเป็นๆ ไว้ในถังบนดาดฟ้า พอมันเริ่มดิ้น พวกเขาก็หันกลับเข้าท่า อีกสองวันพายุก็มา"
 
+#. data/fish.json: salauo.name
+msgid "Salauo"
+msgstr "ซาลาอูโอ"
+
 #. data/road_lines.json: Sinoi mumbles on the road (boat). It means: Salt in my mouth. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Sal’in’ma’mout’"
 msgstr "เค็ม’ใน’ปาก’"
@@ -5816,6 +6147,10 @@ msgstr "อ่าวซันบี"
 msgid "Sanbi Bay and Midwater"
 msgstr "อ่าวซันบีและมิดวอเตอร์"
 
+#. data/restaurants.json: sanbi_beer.name (a dish from the World Lore, served at Sanbi)
+msgid "Sanbi Beer"
+msgstr "เบียร์ซันบี"
+
 #. data/styles.json: bluish.name (a look sold at a style shop)
 msgid "Sanbi Bluish"
 msgstr "ฟ้าซันบี"
@@ -5829,6 +6164,10 @@ msgstr "ท่าเรือซันบี"
 #. data/fish.json: hash_sanbi.region
 msgid "Sanbi Dockyard"
 msgstr "อู่เรือซันบี"
+
+#. data/restaurants.json: fried_fish_balls.about (what the dish is)
+msgid "Sanbi fish dried, ground, mixed with Domar flour and fried: ten balls on a wooden stick."
+msgstr "ปลาซันบีตากแห้ง บด ผสมแป้งโดมาร์แล้วทอด: สิบลูกเสียบไม้"
 
 #. data/spots.json: boats.sanbi_boat.name
 msgid "Sanbi fishing boat"
@@ -5854,6 +6193,10 @@ msgstr "โฮสเทลแซนดัลแร็ก"
 #. data/road_events.json: sandstorm.title (an event on the road; kid friendly, plain words)
 msgid "Sandstorm"
 msgstr "พายุทราย"
+
+#. data/places.json: Sandwich.name
+msgid "Sandwich"
+msgstr "แซนด์วิช"
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Sannday"
@@ -6174,6 +6517,13 @@ msgstr "ซีนอยเคี้ยวสตีนหนึ่งมัดท
 msgid "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log. Grab the bubbles for a boost."
 msgstr "ซีนอยพุ่งฝ่าไป ปัดซ้ายหรือขวาเพื่อเปลี่ยนเลนหลบสิ่งที่ขวางทาง ปัดขึ้นเพื่อกระโดดข้ามท่อนไม้ เก็บฟองอากาศเพื่อเร่งความเร็ว"
 
+msgid "Sinoi eats his food, he doesn't sell it"
+msgstr "ซีนอยกินอาหารของเขา ไม่ขาย"
+
+#, c-format
+msgid "Sinoi eats the %s: +%d energy."
+msgstr "ซีนอยกิน%s: พลัง +%d"
+
 #, c-format
 msgid "Sinoi eats the grilled %s."
 msgstr "ซีนอยกิน %s ย่าง"
@@ -6195,6 +6545,9 @@ msgstr "ซีนอยมีติดตัวน้อยเกินกว่
 #, c-format
 msgid "Sinoi heads on to %s."
 msgstr "ซีนอยเดินต่อไป%s"
+
+msgid "Sinoi is already full of energy."
+msgstr "พลังของซีนอยเต็มแล้ว"
 
 #, c-format
 msgid "Sinoi is back in %s."
@@ -6749,6 +7102,10 @@ msgstr "หนองน้ำ, ลำคลอง"
 msgid "Swap the sticks: %s"
 msgstr "สลับสติ๊ก: %s"
 
+#. data/restaurants.json: purplebread_sandworm.about (what the dish is)
+msgid "Sweet and nutty: fruit and meat on a stick."
+msgstr "หวานและมันแบบถั่ว: ผลไม้กับเนื้อเสียบไม้"
+
 #, c-format
 msgid "\"Sweet girl you have. Sleeps like a stone. Pay us everything by %s, or next time we take her.\""
 msgstr "\"ลูกสาวน่ารักนะ หลับปุ๋ยเหมือนก้อนหิน จ่ายพวกเราให้ครบก่อน %s ไม่อย่างนั้นคราวหน้าพวกเราจะพาเธอไป\""
@@ -6763,6 +7120,7 @@ msgid "Sweetlake and Freeish Bay"
 msgstr "สวีตเลกและอ่าวฟรีอิช"
 
 #. data/junk.json: junk_sweetlake_bottled_water.name (junk or treasure from the World Lore)
+#. data/restaurants.json: sweetlake_water.name (a dish from the World Lore, served at SweetLake)
 msgid "Sweetlake Bottled Water"
 msgstr "น้ำดื่มบรรจุขวดสวีตเลก"
 
@@ -6804,6 +7162,9 @@ msgstr "ร้านช่างตัดเสื้อ"
 #. data/fish.json: tainhamu.name
 msgid "Tainhamu"
 msgstr "ไทนยามู"
+
+msgid "Take away"
+msgstr "ซื้อกลับ"
 
 #, c-format
 msgid "Take out %s"
@@ -6891,6 +7252,10 @@ msgstr "แตะตามจังหวะ"
 msgid "Tarukapa"
 msgstr "ทารูกาปา"
 
+#. data/restaurants.json: quick_cake.about (what the dish is)
+msgid "Tastes amazing, but passes through you incredibly quick."
+msgstr "อร่อยสุดๆ แต่ผ่านท้องไปเร็วอย่างไม่น่าเชื่อ"
+
 #. data/places.json: Tastyleaf.name
 msgid "Tastyleaf"
 msgstr "เทสตีลีฟ"
@@ -6940,6 +7305,10 @@ msgstr "%s ไหม้เกรียม"
 #, c-format
 msgid "The %s didn't come out: what went into it is lost."
 msgstr "ทำไม่สำเร็จ (%s): ของที่ใส่ลงไปหายไปแล้ว"
+
+#, c-format
+msgid "The %s goes in his backpack, for the next fishing trip."
+msgstr "%sอยู่ในเป้ของเขาแล้ว ไว้ตกปลาครั้งหน้า"
 
 #. data/fight_modes.json: harpoon_swing.hint
 msgid "The aim sways over the fish below, side to side or sweeping off one edge and back in the other. Press Launch harpoon when it's over the fish's middle."
@@ -7044,6 +7413,10 @@ msgstr "ห้องสวีตที่ดีที่สุดและงา
 #. data/fight_modes.json: river_run.hint
 msgid "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log. Grab the bubbles."
 msgstr "ปลาพุ่งลงตามลำน้ำ ปัดซ้ายหรือขวาเพื่อเปลี่ยนเลนหลบก้อนหิน ปัดขึ้นเพื่อยกสายข้ามท่อนไม้ เก็บฟองอากาศ"
+
+#. data/fish.json: kumurso.lore
+msgid "The fish Hifuna can't kill. It glows faintly green at night, which is never a good sign."
+msgstr "ปลาที่ฮิฟูนาฆ่าไม่ตาย ตอนกลางคืนมันเรืองแสงสีเขียวจาง ๆ ซึ่งไม่เคยเป็นลางดีเลย"
 
 #. data/true_king.json: the True Sanbi King's encounter (scene, scene)
 msgid "The float goes still. The Time Keeper stops. The water goes dark under the boat."
@@ -7243,6 +7616,9 @@ msgstr "การลักพาตัวยามค่ำคืน แล้�
 
 msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
 msgstr "ไทม์คีปเปอร์บอกเวลาเป็นครึ่งไทม์ฮังก์ มันเดินขณะที่คุณตกปลาและรอปลากินเบ็ด ตั้งแต่มอนนาโลว์เป็นกลางคืน มีปลาที่ยากกว่า อย่างปลาแฮช และขายได้ราคาดีกว่า แตะนาฬิกาเพื่อดูเพิ่ม"
+
+msgid "The town's own dishes, from the World Lore. A meal here gives energy back now; a snack taken away is eaten during the next fishing trip."
+msgstr "อาหารประจำเมืองนี้ จากโลกของเรื่อง กินที่นี่ได้พลังคืนทันที ของว่างที่ซื้อกลับไว้กินระหว่างตกปลาครั้งหน้า"
 
 msgid "The True King's blessing"
 msgstr "พรของราชาที่แท้จริง"
@@ -7494,6 +7870,10 @@ msgstr "หนักเกินไป! สายขาด"
 
 msgid "Too hot for Sinoi. He'll never go there."
 msgstr "ร้อนเกินไปสำหรับซีนอย เขาไม่มีวันไปที่นั่น"
+
+#. data/fish.json: salauo.description
+msgid "Too hot to hold for long: quick taps, never a long grip, then reel it out of the boil."
+msgstr "ร้อนเกินกว่าจะถือนาน แตะเร็ว ๆ ห้ามกดค้างนาน แล้วม้วนมันขึ้นจากน้ำเดือด"
 
 msgid "Too long"
 msgstr "ยาวไป"
@@ -7818,6 +8198,9 @@ msgstr "โฮสเทลวอร์มแอช"
 #. data/fish.json: hash_bozumola.description
 #. data/fish.json: hash_piratu.description
 #. data/fish.json: hash_lyngame.description
+#. data/fish.json: hash_rakili.description
+#. data/fish.json: hash_salauo.description
+#. data/fish.json: hash_kumurso.description
 msgid "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder."
 msgstr "บิดเบี้ยวด้วยพิษของฮิฟูนา: ตัวใหญ่ขึ้น ดุขึ้น และการสู้ทุกช่วงยากขึ้น"
 
@@ -8072,6 +8455,14 @@ msgstr "ชนะ %d แพ้ %d ต่อเนื่อง %d เลเวล
 msgid "Won %d, lost %d"
 msgstr "ชนะ %d แพ้ %d"
 
+#. data/restaurants.json: honey_aged_cheese.about (what the dish is)
+msgid "Wooly cheese left in Sweetlake's black honey vaults for about three months."
+msgstr "ชีสวูลลีที่เก็บในห้องใต้ดินน้ำผึ้งดำของสวีตเลกราวสามเดือน"
+
+#. data/restaurants.json: wooly_filet.name (a dish from the World Lore, served at Forway)
+msgid "Wooly Filet Mignon"
+msgstr "ฟิเลมิยองวูลลี"
+
 #, c-format
 msgid "Word from %s"
 msgstr "ข่าวจาก %s"
@@ -8107,6 +8498,10 @@ msgstr "เป้สาน"
 #. data/road_events.json: wozen_pack.text (an event on the road; kid friendly, plain words)
 msgid "Wozens circle Sinoi's camp, sniffing at the fish in his backpack."
 msgstr "โวเซนวนรอบที่พักของซีนอย ดมปลาในกระเป๋าเป้ของเขา"
+
+#. data/restaurants.json: wooly_filet.about (what the dish is)
+msgid "Wrapped in smoked Bagarisa bacon: one of the most expensive dishes around."
+msgstr "ห่อด้วยเบคอนบาการิซารมควัน: หนึ่งในอาหารที่แพงที่สุด"
 
 msgid "Wrong"
 msgstr "ผิด"

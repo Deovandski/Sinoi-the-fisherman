@@ -19,10 +19,6 @@
   "en": "the idea, the design calls, and the architecture and system design: how the game, the website, saves, translations and the build fit together",
   "t": "idea, keputusan reka bentuk, serta seni bina dan reka bentuk sistem: cara permainan, laman web, simpanan, terjemahan dan binaan bergabung"
  },
- "06b3487b2772": {
-  "en": "From the launch on, the format only grows, and every change comes with a step that upgrades older saves.",
-  "t": "Sejak pelancaran, format hanya bertambah, dan setiap perubahan datang dengan langkah yang menaik taraf simpanan lama."
- },
  "0841a777afa1": {
   "en": "the whole game is saved on the first visit",
   "t": "seluruh permainan disimpan pada lawatan pertama"
@@ -62,14 +58,6 @@
  "17ef2e9c904b": {
   "en": "on its own branch, with tests",
   "t": "di cabangnya sendiri, dengan ujian"
- },
- "18d805151f42": {
-  "en": "No migrations until 1.0",
-  "t": "Tiada migrasi sehingga 1.0"
- },
- "1a038435cc3c": {
-  "en": "Locked at 1.0",
-  "t": "Dikunci pada 1.0"
  },
  "1ad79604bc37": {
   "en": "How the work gets done",
@@ -118,10 +106,6 @@
  "2b1468fb41eb": {
   "en": "Fifteen languages",
   "t": "Lima belas bahasa"
- },
- "2df3762646e4": {
-  "en": "until 1.0: the old save is kept as save.older.json, and the game says so",
-  "t": "hingga 1.0: simpanan lama disimpan sebagai save.older.json, dan permainan memberitahu"
  },
  "2fbdff2f7710": {
   "en": "A phone can close the game halfway through a save. Each save is written to a file of its own first, and the one before it is kept as a backup, so the worst a closed game costs is the last save (issue #636). The catch log keeps the newest thousand catches whole and older ones as each day's totals, so a long game still saves quickly.",
@@ -526,10 +510,6 @@
  "b0823d7eb4e6": {
   "en": "pulls every name players see into the translations",
   "t": "menarik setiap nama yang dilihat pemain ke dalam terjemahan"
- },
- "b0898b52e97f": {
-  "en": "Deo, 2026-12-02: \"We can completely blow up the save mode and not have to worry about migrations and such until we hit V1 and launch.\" Every change to the format bumps its version, and an older save starts a fresh game: the game keeps the old file and says so.",
-  "t": "Deo, 2026-12-02: \"Kita boleh rombak sepenuhnya mod simpanan dan tak perlu risau tentang migrasi dan sebagainya sehingga kita capai V1 dan melancarkannya.\" Setiap perubahan pada format menaikkan versinya; simpanan lama memulakan permainan baharu: permainan menyimpan fail lama dan memberitahunya."
  },
  "b0e91dc6d245": {
   "en": "copied to save.unreadable.json; a damaged one then opens the save before it, save.bak.json, else a fresh game",

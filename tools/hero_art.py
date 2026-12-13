@@ -4,8 +4,9 @@ it"). Nothing is drawn here: every picture is made from the game's own files, th
 Art.find() in the game and the Field guide's fish), so her art reaches the website the next time sync_site.py runs.
 
 - img/hero/menu.png: the main menu's sheet (menu/menu_sunset, tag "sleep"), each frame carried on to both sides with
-  mirrored strips from its own edges, the way MenuScene fills a wide screen, then the frames stacked top to bottom
-  for a CSS steps() animation.
+  mirrored strips from its own edges, the way MenuScene fills a wide screen, with his rod (the starter's, tag
+  "light_pearl"), Sinoi and the bare boat laid over it (#702: they are layers now), then the frames stacked top to
+  bottom for a CSS steps() animation.
 - img/hero/title.png and img/hero/series.png: the game's title and the series logo (assets/credits), at the size the
   hero shows them.
 
@@ -23,6 +24,9 @@ GAME = ROOT / "game"
 OUT = ROOT / "site" / "img" / "hero"
 SHEET = "menu/menu_sunset"          # MenuScene.SHEET
 TAG = "sleep"                       # MenuScene's tag
+# The layers over the sky, in MenuScene's order (#702): (sheet, tag).
+LAYERS = [("menu/menu_rod", "light_pearl"), ("menu/menu_sinoi", TAG), ("menu/menu_boat", TAG)]
+SNORER = "menu/menu_sinoi"          # the sheet with the "zzz" slice
 STRIP = 32                          # MenuScene.EDGE: the width of each mirrored strip
 SIDE_STRIPS = 12                    # strips on each side: wide enough for the page at its tallest hero
 TITLE = "credits/sinoi_title.png"   # main.gd's TITLE
@@ -40,17 +44,17 @@ def _find(rel: str) -> pathlib.Path:
     raise FileNotFoundError(rel)
 
 
-def _sheet() -> tuple:
-    png = _find(SHEET + ".png")
+def _sheet(rel: str = SHEET) -> tuple:
+    png = _find(rel + ".png")
     meta = png.with_suffix(".json")
     if not meta.exists():   # her picture alone: same layout as the placeholder's
-        meta = GAME / "assets/placeholder" / (SHEET + ".json")
+        meta = GAME / "assets/placeholder" / (rel + ".json")
     return png, json.loads(meta.read_text(encoding="utf-8"))
 
 
-def _tag_frames(data: dict) -> list:
+def _tag_frames(data: dict, tag: str = TAG) -> list:
     for t in data["meta"].get("frameTags", []):
-        if t["name"] == TAG:
+        if t["name"] == tag:
             return data["frames"][t["from"]:t["to"] + 1]
     return data["frames"]
 
@@ -62,7 +66,7 @@ def scene() -> dict:
     frames = _tag_frames(data)
     w, h = frames[0]["frame"]["w"], frames[0]["frame"]["h"]
     zzz = None
-    for s in data["meta"].get("slices", []):
+    for s in _sheet(SNORER)[1]["meta"].get("slices", []) + data["meta"].get("slices", []):
         if s["name"] == "zzz":
             zzz = s["keys"][0]["bounds"]
     return {"frames": len(frames), "ms": int(sum(f.get("duration", 100) for f in frames) / len(frames)),
@@ -88,9 +92,14 @@ def _menu() -> bytes:
         r = f["frame"]
         art = sheet.crop((r["x"], r["y"], r["x"] + w, r["y"] + h))
         x0 = SIDE_STRIPS * STRIP
-        out.paste(art, (x0, k * h))
         left = art.crop((0, 0, STRIP, h))
         right = art.crop((w - STRIP, 0, w, h))
+        for rel, tag in LAYERS:   # the rod, Sinoi and the boat over the sky (#702)
+            lpng, ldata = _sheet(rel)
+            lframes = _tag_frames(ldata, tag)
+            lr = lframes[k % len(lframes)]["frame"]
+            art.alpha_composite(Image.open(lpng).convert("RGBA").crop((lr["x"], lr["y"], lr["x"] + w, lr["y"] + h)))
+        out.paste(art, (x0, k * h))
         # Outward from the art: flipped first, so each seam meets its mirror image (MenuScene._draw_sides).
         for i in range(SIDE_STRIPS):
             flip = i % 2 == 0

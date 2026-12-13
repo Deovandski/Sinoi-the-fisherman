@@ -84,6 +84,10 @@ msgstr "沸腾的湖"
 msgid "A boot someone lost to the water. Fishers toss it."
 msgstr "有人掉进水里的一只靴子。渔夫都把它扔掉。"
 
+#. data/restaurants.json: hard_mud.about (what the dish is)
+msgid "A brittle, lardy snack with hints of pistachio and cinnamon: Sanbi's take on Gandew's."
+msgstr "一种酥脆、多油的小吃，带点开心果和肉桂味：桑比版的甘杜小吃。"
+
 #. data/styles.json: leather_journal.about (a look sold at a style shop)
 msgid "A brown leather cover, worn soft."
 msgstr "棕色皮革封面，用得柔软了。"
@@ -112,6 +116,10 @@ msgstr "深海织网者。用钩子穿过它旋转的网，再把鱼饵引下去
 #. data/fish.json: ptaina.description
 msgid "A deep-water drum that stuns what it hunts. Shake through its hum, keep to its depth while your sense of direction swims, then reel it in."
 msgstr "一种会把猎物震晕的深水石首鱼。熬过它的嗡鸣，在方向感乱掉时守住它的深度，再把它收上来。"
+
+#. data/restaurants.json: finger_cake.about (what the dish is)
+msgid "A dense cake the size of a fist, made after someone lost a finger on the cogs. Great for adventuring."
+msgstr "拳头大小的扎实蛋糕，起源于有人被齿轮夹掉了一根手指。冒险必备。"
 
 #. data/styles.json: lantern_float.about (a look sold at a style shop)
 msgid "A float with a lit window that glows at night."
@@ -245,6 +253,10 @@ msgstr "懒洋洋的池塘鱼。到处漂，很快就放弃。"
 msgid "A leaping mountain trout. Ride the current with it, up and down, as it leaps and glides."
 msgstr "会跳跃的山溪鳟。随着它跃起和滑翔，与它一起乘着水流上上下下。"
 
+#. data/restaurants.json: finger_cake_pack.about (what the dish is)
+msgid "A leather package of six Finger Cakes. Waterfall refills it."
+msgstr "装着六块芬格蛋糕的皮包。沃特福尔可以补满。"
+
 msgid "A legend or a Hash fish at night"
 msgstr "夜晚的传说鱼或哈什鱼"
 
@@ -355,6 +367,10 @@ msgstr "在星空下的甲板上过一夜。"
 
 msgid "A night on the road under the stars."
 msgstr "路上星空下的一夜。"
+
+#. data/restaurants.json: lonllow_breadcake.about (what the dish is)
+msgid "A not-too-sweet breadcake the size of two fists."
+msgstr "不太甜的面包蛋糕，有两个拳头那么大。"
 
 #. data/junk.json: junk_iron_ring.lore (a line about it)
 msgid "A plain iron ring someone lost to the water."
@@ -535,6 +551,10 @@ msgstr "在鱼试咬时点击没有效果。"
 msgid "A tap on a nibble scares the fish: the bite comes %s s later."
 msgstr "在鱼试咬时点击会吓到鱼：咬钩推迟 %s 秒。"
 
+#. data/restaurants.json: basi_pulp.about (what the dish is)
+msgid "A thick, filling paste, earthy and slightly bitter."
+msgstr "浓稠顶饱的糊，带泥土味，微苦。"
+
 #. data/fish.json: ambiru.description
 msgid "A three-tailed weather fish. Ride the storm swell with it."
 msgstr "三尾的天气鱼。随它一起乘着风暴巨浪。"
@@ -546,6 +566,10 @@ msgstr "脾气很大的小礁鱼。它在珊瑚之间乱窜：把它滑到鱼钩
 #. data/junk.json: junk_rakuja_vine.lore (a line about it)
 msgid "A torn strand of the vine that only grows where it's cold."
 msgstr "一段扯断的藤，这种藤只在寒冷的地方生长。"
+
+#. data/fish.json: rakili.description
+msgid "A tough little desert fish. Tap it in before it wriggles back into the mud."
+msgstr "一种顽强的沙漠小鱼。趁它钻回泥里之前把它点上来。"
 
 #, c-format
 msgid "A trip costs %s; you have %s."
@@ -603,9 +627,17 @@ msgstr "一只温加送来一封盖着福威黑色印章的蓝信封：你的贷
 msgid "A Winga drops a scrap of paper with four marks on it, one for each loan shark."
 msgstr "一只 Winga 丢下一张纸条，上面有四个记号，每个放贷人一个。"
 
+#. data/gear.json: tackle_heat_leader.about
+msgid "A wire leader and Salauo-skin gloves: what it takes to fish the Boiling Lake at Endlessboil. Sold only at Endlessfog."
+msgstr "一根钢丝前导线和一副萨劳奥皮手套：在恩德莱斯博伊尔的博伊林湖钓鱼所需的装备。只在恩德莱斯福格有卖。"
+
 #. data/road_events.json: wozen_pack.title (an event on the road; kid friendly, plain words)
 msgid "A Wozen pack"
 msgstr "一群沃增"
+
+#. data/fish.json: kumurso.description
+msgid "A wrinkly grazer that soaks up anything. Rare this far south: hold on as it digs in."
+msgstr "一种皱巴巴的食草鱼，什么都能吸收。这么南边很少见：它往下钻时要稳住。"
 
 #. data/fish.json: lyngame.description
 msgid "A young island turtle (the big ones are left alone). Keep to its depth, shoo the crabs off it, then hold it with two fingers."
@@ -914,6 +946,10 @@ msgstr "巴德沃特是哈什生物死去的地方。萨米埃纳吃掉它们，
 msgid "Bag %d/%d"
 msgstr "背包 %d/%d"
 
+#. data/restaurants.json: bagarisa_nose.name (a dish from the World Lore, served at Blood)
+msgid "Bagarisa Nose with Cheese"
+msgstr "芝士巴加里萨鼻"
+
 #. data/fish.json: bagnazu.name
 msgid "Bagnazu"
 msgstr "巴格纳祖"
@@ -930,6 +966,10 @@ msgstr "巴休姆"
 msgid "Bait on the hook: %d bite left."
 msgid_plural "Bait on the hook: %d bites left."
 msgstr[0] "钩上有鱼饵：还剩 %d 次咬钩。"
+
+#. data/restaurants.json: baked_crocus.name (a dish from the World Lore, served at Tastyleaf)
+msgid "Baked Crocus with Tastyleaf"
+msgstr "泰斯蒂利夫烤克罗卡斯"
 
 #. data/road_lines.json: Sinoi mumbles on the road (rich). It means: The balls are jingling. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ball’s’jinglin’"
@@ -960,6 +1000,10 @@ msgstr "和克鲁罗以物易物 10 次。"
 
 msgid "Bartering"
 msgstr "讨价还价"
+
+#. data/restaurants.json: basi_pulp.name (a dish from the World Lore, served at Freeish, Ganyrami)
+msgid "Basi Pulp"
+msgstr "巴西泥"
 
 msgid "Battery saver"
 msgstr "省电模式"
@@ -1018,6 +1062,17 @@ msgstr "大’城’市’，大’价’钱’"
 msgid "Bite!"
 msgstr "咬钩了！"
 
+msgid "Bites left"
+msgstr "剩余份数"
+
+#. data/restaurants.json: honey_aged_cheese.name (a dish from the World Lore, served at Sundeath)
+msgid "Black Honey Aged Wooly Cheese"
+msgstr "黑蜜熟成伍利奶酪"
+
+#. data/restaurants.json: black_mead.name (a dish from the World Lore, served at SweetLake)
+msgid "Black Mead"
+msgstr "黑蜜酒"
+
 #. data/inns.json: names.SweetLake.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Black Mead Inn"
 msgstr "布莱克米德旅店"
@@ -1040,6 +1095,10 @@ msgstr "布拉德湖和斯威特莱克"
 msgid "Blood Lakes and the Tolerideme Sea"
 msgstr "布拉德湖和托勒里德梅海"
 
+#. data/restaurants.json: blood_sausage.name (a dish from the World Lore, served at Blood)
+msgid "Blood Sausage"
+msgstr "布拉德香肠"
+
 #. data/styles.json: blue_blanket.name (a look sold at a style shop)
 msgid "Blue blanket"
 msgstr "蓝毯子"
@@ -1050,6 +1109,15 @@ msgstr "蓝图地图"
 
 msgid "Boat paint"
 msgstr "船漆"
+
+#. data/fish.json: salauo.region
+#. data/fish.json: hash_salauo.region
+msgid "Boiling Lake"
+msgstr "博伊林湖"
+
+#. data/restaurants.json: boiling_ramen.name (a dish from the World Lore, served at Flatland)
+msgid "Boiling Ramen"
+msgstr "沸腾拉面"
 
 #. data/inns.json: names.Flatland.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Boiling Ramen Inn"
@@ -1117,6 +1185,10 @@ msgstr "编绳子"
 #. data/crafting.json: braided_rope.name (a recipe: something Sinoi makes out of junk)
 msgid "Braided Rope"
 msgstr "编好的绳子"
+
+#. data/restaurants.json: bread_beer.name (a dish from the World Lore, served at Sanbi)
+msgid "Bread Beer"
+msgstr "面包啤酒"
 
 msgid "Break"
 msgstr "断了"
@@ -1195,6 +1267,10 @@ msgstr "篝火旁"
 msgid "By the fire."
 msgstr "篝火旁。"
 
+#. data/restaurants.json: cadioca_fried_fish.name (a dish from the World Lore, served at Freeish)
+msgid "Cadioca with Fried Fish"
+msgstr "卡迪奥卡配炸鱼"
+
 msgid "Calendar"
 msgstr "日历"
 
@@ -1224,6 +1300,10 @@ msgstr "帆布背包"
 #. data/sinoi_lines.json: Sinoi mumbles (tired). It means: Can't hold on... any more... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Can’hol’on’… ’nymore…"
 msgstr "撑’不’住’…了…"
+
+#. data/restaurants.json: sanbi_beer.about (what the dish is)
+msgid "Carbey beer with a little fish oil. Supposedly very aphrodisiac."
+msgstr "加了一点鱼油的卡贝啤酒。据说很能催情。"
 
 #. data/styles.json: duck_float.name (a look sold at a style shop)
 msgid "Carved Soreno"
@@ -1393,6 +1473,10 @@ msgstr "*嚼* …路’真’长’"
 msgid "Chewy Skin"
 msgstr "嚼劲老皮"
 
+#. data/restaurants.json: bagarisa_nose.about (what the dish is)
+msgid "Chewy, but delicious. Hunters made it to use every bit of the meat."
+msgstr "有嚼劲，但很美味。猎人发明它，好把肉的每一点都用上。"
+
 #. data/eguas.json: child.name (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Child Egua"
 msgstr "幼年埃瓜"
@@ -1453,9 +1537,21 @@ msgstr "笨手笨脚"
 msgid "Coast"
 msgstr "海岸"
 
+#. data/inns.json: names.Cocona Island.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "Cocona Inn"
+msgstr "科科纳旅馆"
+
+#. data/places.json: Cocona Island.name
+msgid "Cocona Island"
+msgstr "科科纳岛"
+
 #. data/roundies.json: cocona_shell.name
 msgid "Cocona shell"
 msgstr "科科纳壳"
+
+#. data/restaurants.json: cocona_stew.about (what the dish is)
+msgid "Cocona, roots and fire-broiled meat: Tolerideme's stew."
+msgstr "科科纳、根茎和火烤的肉：托勒里德梅的炖菜。"
 
 #. data/achievements.json: cold_hands.name
 msgid "Cold Hands"
@@ -1522,6 +1618,10 @@ msgstr "珊瑚螺旋"
 msgid "Cork float"
 msgstr "软木浮漂"
 
+#, c-format
+msgid "Costs %s"
+msgstr "价格 %s"
+
 #. data/sinoi_lines.json: Sinoi mumbles (cast). It means: (coughs) Casting. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*cough* …ca’in’"
 msgstr "*咳嗽* …甩’竿’"
@@ -1583,6 +1683,10 @@ msgstr "渴求"
 #. data/road_events.json: crocus.title (an event on the road; kid friendly, plain words)
 msgid "Crocus in the reeds"
 msgstr "芦苇里的克罗卡斯"
+
+#. data/restaurants.json: baked_crocus.about (what the dish is)
+msgid "Crocus meat with Tastyleaf seasoning."
+msgstr "用泰斯蒂利夫调味的克罗卡斯肉。"
 
 #. data/achievements.json: sea_legs.about
 msgid "Cross the sea on a boat."
@@ -1701,6 +1805,11 @@ msgstr[0] "还有 %d 天。"
 msgid "%d energy bar left"
 msgid_plural "%d energy bars left"
 msgstr[0] "还剩 %d 格体力"
+
+#, c-format
+msgid "+%d energy bar."
+msgid_plural "+%d energy bars."
+msgstr[0] "+%d 格体力。"
 
 #, c-format
 msgid "%d energy bars after a night's sleep (+%d a point)."
@@ -2094,6 +2203,14 @@ msgstr "浮木"
 msgid "Driftwood frame"
 msgstr "浮木框"
 
+#. data/restaurants.json: drink_floaters.name (a dish from the World Lore, served at Deltacross)
+msgid "Drink Floaters"
+msgstr "漂流饮料"
+
+#. data/restaurants.json: drink_floaters.about (what the dish is)
+msgid "Drinks in Cocona shells; let the shell go down the stream when you're done."
+msgstr "装在科科纳壳里的饮料；喝完就让壳顺流漂走。"
+
 #. data/roundies.json: cocona_shell.about
 msgid "Drinks in the cities come in these; when you're done, you let it float away downstream."
 msgstr "城里的饮料就装在这里面；喝完了，就让它顺流漂走。"
@@ -2178,6 +2295,23 @@ msgstr "简单"
 msgid "Eas’, gir’…eas’"
 msgstr "慢’点’，姑’娘’…慢’点’"
 
+msgid "Eat"
+msgstr "吃"
+
+#, c-format
+msgid "Eat %d"
+msgstr "吃 %d"
+
+msgid "Eat here"
+msgstr "在这里吃"
+
+msgid "Eat here for energy now, or take a snack for the next fishing trip."
+msgstr "在这里吃马上恢复体力，或者带份小吃去下次钓鱼。"
+
+#, c-format
+msgid "Eat it during a trip: +%d energy."
+msgstr "钓鱼时吃：+%d 体力。"
+
 msgid "Eat the food"
 msgstr "吃掉食物"
 
@@ -2227,6 +2361,10 @@ msgstr "恩德莱斯福格"
 
 msgid "Energy"
 msgstr "体力"
+
+#, c-format
+msgid "Energy: %d of %d bars."
+msgstr "体力：%d / %d 格。"
 
 #. data/achievements.json: eventful.name
 msgid "Eventful"
@@ -2288,6 +2426,10 @@ msgstr "十八般武艺"
 #. data/fish.json: piratu.lore
 msgid "Every twenty minutes, all over the Cruro swamps: hrrrk. That's the Piratu coming up for air. Bring a saw."
 msgstr "每隔二十分钟，整个克鲁罗沼泽都会传来：呃咳。那是皮拉图浮上来换气。带把锯子。"
+
+#. data/fish.json: rakili.lore
+msgid "Every year the ponds dry up, and every year it comes back: its eggs wait in the mud for the rain. Sundeath kids keep them in jars."
+msgstr "池塘每年都会干涸，它每年都会回来：它的卵在泥里等着雨水。桑德斯的孩子们把它养在罐子里。"
 
 #. data/junk.json: junk_empty_nari_gel_vial.lore (a line about it)
 msgid "Everyone buys nari gels, so their empty vials end up everywhere, the water included."
@@ -2357,9 +2499,17 @@ msgstr "再快点！"
 msgid "Faster: less trouble."
 msgstr "更快：麻烦更少。"
 
+#, c-format
+msgid "Feeds him %d times during a trip, %d energy each."
+msgstr "钓鱼时能吃 %d 次，每次 %d 体力。"
+
 #. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: Forget it. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Fergi’it’"
 msgstr "算’了’吧’"
+
+#. data/restaurants.json: bread_beer.about (what the dish is)
+msgid "Fermented from literally old bread. Cheap, and the taste varies wildly."
+msgstr "用真正放旧的面包发酵而成。便宜，味道差别很大。"
 
 #. data/achievements.json: festival_friend.name
 msgid "Festival Friend"
@@ -2390,6 +2540,13 @@ msgstr "搏斗更轻松"
 msgid "Fihi"
 msgstr "菲希"
 
+#. data/restaurants.json: grilled_fihi.about (what the dish is)
+msgid "Fihi grilled, soaked in Rakuja juice for two hours, then boiled into a stew."
+msgstr "烤菲希，在拉库贾汁里泡两小时，再煮成炖菜。"
+
+msgid "Fills his energy."
+msgstr "体力回满。"
+
 msgid "Find out what happens next on the #HusbandOutWorld website. Or play again!"
 msgstr "后来怎样了？去 #HusbandOutWorld 网站看看。或者再玩一次！"
 
@@ -2408,6 +2565,14 @@ msgstr "手指 1"
 
 msgid "Finger 2"
 msgstr "手指 2"
+
+#. data/restaurants.json: finger_cake.name (a dish from the World Lore, served at Waterfall)
+msgid "Finger Cake"
+msgstr "芬格蛋糕"
+
+#. data/restaurants.json: finger_cake_pack.name (a dish from the World Lore, served at Waterfall)
+msgid "Finger Cake Pack"
+msgstr "芬格蛋糕包"
 
 #. data/sinoi_lines.json: Sinoi mumbles (lost). It means: Fine. Go on, then. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "FIN’. G’on’ then’"
@@ -2438,6 +2603,10 @@ msgstr "鱼"
 
 msgid "Fish bite as usual."
 msgstr "鱼照常咬钩。"
+
+#. data/restaurants.json: cadioca_fried_fish.about (what the dish is)
+msgid "Fish breaded in Domar Gyut and fried, eaten with Cadioca and Basi Pulp."
+msgstr "鱼裹上多玛久特粉油炸，配卡迪奥卡和巴西泥吃。"
 
 msgid "Fish found | still to find, at every place. A fish that lives in two places counts at both."
 msgstr "每个地方：已发现的鱼 | 还没发现的鱼。生活在两个地方的鱼，两边都算。"
@@ -2481,8 +2650,19 @@ msgstr "和他们一起钓"
 msgid "Fishing"
 msgstr "钓鱼"
 
+#, c-format
+msgid "Fishing here takes a %s, sold at %s."
+msgstr "在这里钓鱼需要%s，在%s有卖。"
+
+#, c-format
+msgid "Fishing here takes a %s."
+msgstr "在这里钓鱼需要%s。"
+
 msgid "Fishing lines"
 msgstr "钓线"
+
+msgid "Fishing spot: all Sinoi can do here is fish and sleep."
+msgstr "钓鱼点：西诺伊在这里只能钓鱼和睡觉。"
 
 #, c-format
 msgid "Fishing: %s"
@@ -2545,6 +2725,10 @@ msgstr "跟着球走"
 
 msgid "Follow the lane"
 msgstr "沿着航道走"
+
+#. data/restaurants.json: food_paste.name (a dish from the World Lore, served at Ganyrami)
+msgid "Food Paste"
+msgstr "营养糊"
 
 #. data/inns.json: names.Freeish.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "FoodShare Inn"
@@ -2692,6 +2876,14 @@ msgstr "弗里伊什绿"
 msgid "Fresh tracks cross the road. Something big came this way."
 msgstr "新鲜的足迹横穿道路。有个大家伙从这里经过。"
 
+#. data/restaurants.json: pickled_winga_eggs.about (what the dish is)
+msgid "Fresh Winga eggs pickled for a year with Wingarest's own seasonings."
+msgstr "新鲜的Winga蛋，用温加雷斯特特有的调料腌一年。"
+
+#. data/restaurants.json: fried_fish_balls.name (a dish from the World Lore, served at Sanbi)
+msgid "Fried Fish Balls"
+msgstr "炸鱼丸"
+
 #, c-format
 msgid "From %s, for %d days."
 msgstr "从 %s 开始，持续 %d 天。"
@@ -2784,6 +2976,14 @@ msgstr "加尼拉米湾"
 #. data/fish.json: hash_dugoshi.region
 msgid "Ganyrami Bay and Midwater"
 msgstr "加尼拉米湾和米德沃特"
+
+#. data/places.json: Cocona Island.water
+msgid "Ganyrami Bay, where the Ganyrami water meets the ocean"
+msgstr "加尼拉米湾，加尼拉米的水与大海交汇之处"
+
+#. data/restaurants.json: food_paste.about (what the dish is)
+msgid "Ganyrami invented it, and still makes the best: travel far on the cheap."
+msgstr "加尼拉米发明的，现在还是他们做得最好：花小钱走远路。"
 
 msgid "Generous timing"
 msgstr "宽松判定"
@@ -2995,6 +3195,10 @@ msgstr "烤%s"
 msgid "Grill the Fish"
 msgstr "烤鱼"
 
+#. data/restaurants.json: grilled_fihi.name (a dish from the World Lore, served at Freeish)
+msgid "Grilled Fihi with Rakuja Sauce"
+msgstr "拉库贾酱烤菲希"
+
 #. data/crafting.json: grind_the_coral.name (a craft game: how Sinoi makes something)
 msgid "Grind the Coral"
 msgstr "磨珊瑚"
@@ -3019,6 +3223,14 @@ msgstr "*咕噜*"
 #. data/road_events.json: guards_fishing.title (an event on the road; kid friendly, plain words)
 msgid "Guards gone fishing"
 msgstr "守卫去钓鱼"
+
+#. data/restaurants.json: gyut_wrap.about (what the dish is)
+msgid "Gyut berries and black honey in a wrap the size of a fist."
+msgstr "久特浆果和黑蜜卷在拳头大小的饼里。"
+
+#. data/restaurants.json: gyut_wrap.name (a dish from the World Lore, served at Freeish, Deltacross)
+msgid "Gyut Wrap"
+msgstr "久特卷饼"
 
 #. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Go on, bite. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "G’on’—bi’e’"
@@ -3096,6 +3308,10 @@ msgstr "港口红漆"
 
 msgid "Hard"
 msgstr "困难"
+
+#. data/restaurants.json: hard_mud.name (a dish from the World Lore, served at Sanbi, Flatland)
+msgid "Hard Mud"
+msgstr "硬泥"
 
 msgid "Harder fights."
 msgstr "搏斗更难。"
@@ -3179,6 +3395,10 @@ msgstr "哈什卡尔科伊"
 msgid "Hash Kasabodi"
 msgstr "哈什卡萨博迪"
 
+#. data/fish.json: hash_kumurso.name
+msgid "Hash Kumurso"
+msgstr "哈什库穆尔索"
+
 #. data/fish.json: hash_luchuka.name
 msgid "Hash Luchuka"
 msgstr "哈什卢丘卡"
@@ -3215,9 +3435,17 @@ msgstr "哈什皮拉斯帕"
 msgid "Hash Piratu"
 msgstr "哈什皮拉图"
 
+#. data/fish.json: hash_rakili.name
+msgid "Hash Rakili"
+msgstr "哈什拉基利"
+
 #. data/fish.json: hash_rusiara.name
 msgid "Hash Rusiara"
 msgstr "哈什鲁西亚拉"
+
+#. data/fish.json: hash_salauo.name
+msgid "Hash Salauo"
+msgstr "哈什萨劳奥"
 
 #. data/fish.json: hash_samiena.name
 msgid "Hash Samiena"
@@ -3308,6 +3536,14 @@ msgstr "领先"
 msgid "Heading back to %s"
 msgstr "返回%s"
 
+#. data/restaurants.json: cocona_stew.name (a dish from the World Lore, served at Wingarest)
+msgid "Hearty Cocona Stew"
+msgstr "丰盛的科科纳炖菜"
+
+#. data/gear.json: tackle_heat_leader.name
+msgid "Heat-proof leader"
+msgstr "耐热前导线"
+
 #. data/gear.json: weights.heavy.name
 msgid "Heavy"
 msgstr "重型"
@@ -3346,6 +3582,11 @@ msgstr "今’天’躲’着’呢’"
 msgid "Hifuna"
 msgstr "希富纳"
 
+#. data/fish.json: kumurso.region
+#. data/fish.json: hash_kumurso.region
+msgid "Hifuna's lakes and the top of Lukewarm Lake"
+msgstr "希富纳的湖泊和卢克沃姆湖的北端"
+
 #. data/fish.json: hash_karkoi.lore
 #. data/fish.json: hash_hotasol.lore
 #. data/fish.json: hash_galokamp.lore
@@ -3373,6 +3614,9 @@ msgstr "希富纳"
 #. data/fish.json: hash_bozumola.lore
 #. data/fish.json: hash_piratu.lore
 #. data/fish.json: hash_lyngame.lore
+#. data/fish.json: hash_rakili.lore
+#. data/fish.json: hash_salauo.lore
+#. data/fish.json: hash_kumurso.lore
 msgid "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof."
 msgstr "希富纳的毒渗进了它的水里：更大、歪斜又凶。没人吃它；悬赏板为证据付钱。"
 
@@ -3381,6 +3625,10 @@ msgstr "高"
 
 msgid "High contrast"
 msgstr "高对比度"
+
+#, c-format
+msgid "His %s has %d of %d left."
+msgstr "他的%s还剩 %d / %d。"
 
 msgid "His Egua carries him for free."
 msgstr "他的埃瓜免费驮着他走。"
@@ -3583,6 +3831,10 @@ msgstr "进’袋’子’去’"
 #. data/junk.json: junk_iron_ring.name (junk or treasure from the World Lore)
 msgid "Iron Ring"
 msgstr "铁戒指"
+
+#. data/fish.json: salauo.lore
+msgid "It comes out of the Boiling Lake already cooked. Just don't grab it with your bare hands, or you're the one who's cooked."
+msgstr "它从博伊林湖出来时就已经熟了。只是别空手去抓，不然被煮熟的就是你。"
 
 msgid "It doesn't fit there"
 msgstr "放不下"
@@ -3800,6 +4052,10 @@ msgstr "知道路上有多少在等着。"
 
 msgid "Knows what waits on the way."
 msgstr "知道路上有什么在等着。"
+
+#. data/fish.json: kumurso.name
+msgid "Kumurso"
+msgstr "库穆尔索"
 
 #. data/places.json: SweetLake.water
 msgid "Lake"
@@ -4027,6 +4283,10 @@ msgstr "长途跋涉"
 msgid "Longing for Sun Hotel"
 msgstr "朗金福桑酒店"
 
+#. data/restaurants.json: lonllow_breadcake.name (a dish from the World Lore, served at Endlessfog)
+msgid "Lonllow Breadcake"
+msgstr "朗洛面包蛋糕"
+
 #. data/inns.json: names.Endlessfog.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Lonllow Breadcake Inn"
 msgstr "隆洛布雷德凯克旅店"
@@ -4093,6 +4353,10 @@ msgstr "熬过来了"
 
 msgid "Made it!"
 msgstr "成功了！"
+
+#. data/restaurants.json: sweetlake_water.about (what the dish is)
+msgid "Made up by a snake oil salesman to take rich people's money. It's water."
+msgstr "一个江湖骗子编出来骗有钱人钱的。就是水。"
 
 #. data/fish.json: magatum.name
 msgid "Magatum"
@@ -4175,6 +4439,14 @@ msgstr "我’的’脚’…"
 msgid "Ma’han’s’shak’n’"
 msgstr "手’在’抖’"
 
+#. data/restaurants.json: black_mead.about (what the dish is)
+msgid "Mead made from Black Honey."
+msgstr "用黑蜜酿的蜂蜜酒。"
+
+#. data/restaurants.json: blood_sausage.about (what the dish is)
+msgid "Meat and seasoning in Blood's wavy sausage."
+msgstr "布拉德波浪形香肠里的肉和调料。"
+
 #. data/fish.json: medgarupa.name
 msgid "Medgarupa"
 msgstr "梅德加鲁帕"
@@ -4237,6 +4509,19 @@ msgstr "这里的商人有时会提供免费搭车。"
 #, c-format
 msgid "Met, not caught: %s."
 msgstr "遇见，而非钓到：%s。"
+
+#. data/places.json: Midridge.name
+msgid "Midridge"
+msgstr "米德里奇"
+
+#. data/fish.json: rakili.region
+#. data/fish.json: hash_rakili.region
+msgid "Midridge Ponds"
+msgstr "米德里奇池塘"
+
+#. data/places.json: Sundeath.water
+msgid "Midridge Ponds, at the desert's edge"
+msgstr "米德里奇池塘，在沙漠边缘"
 
 #. data/waters.json: S3.name
 msgid "Midwater"
@@ -4557,6 +4842,9 @@ msgstr "那个标签页放不下了"
 msgid "No room in the backpack for it."
 msgstr "背包里没地方放了。"
 
+msgid "No room in the backpack."
+msgstr "背包没有空位了。"
+
 msgid "No room in the backpack: it waits in the hand."
 msgstr "背包没地方了：它先放在手上。"
 
@@ -4587,10 +4875,6 @@ msgstr "没人收这个：扔掉吧"
 
 msgid "None"
 msgstr "无"
-
-#. data/places.json: Sundeath.water
-msgid "None (desert edge)"
-msgstr "无（沙漠边缘）"
 
 #. data/places.json: Gandew.water
 msgid "None (desert)"
@@ -4869,6 +5153,10 @@ msgstr "单手游戏"
 msgid "One’mor’hill’…"
 msgstr "再’一’座’山’…"
 
+#, c-format
+msgid "Only a %s rod or better can fish here."
+msgstr "只有%s鱼竿或更好的鱼竿才能在这里钓鱼。"
+
 msgid "Only a heavy sapphire rod can hold a legend."
 msgstr "只有重型萨菲尔竿能拉住传奇鱼。"
 
@@ -4919,6 +5207,10 @@ msgstr "阿泽赛德海峡"
 #. data/fish.json: hash_medgarupa.region
 msgid "Otherside Strait and Aldemeri Reach"
 msgstr "阿泽赛德海峡和阿尔德梅里里奇"
+
+#. data/places.json: Sandwich.water
+msgid "Otherside Strait, off the island"
+msgstr "奥瑟赛德海峡，在岛外"
 
 msgid "Ouch!"
 msgstr "哎哟！"
@@ -5134,6 +5426,10 @@ msgstr "拿起"
 msgid "Picked: %s"
 msgstr "已选：%s"
 
+#. data/restaurants.json: pickled_winga_eggs.name (a dish from the World Lore, served at Wingarest)
+msgid "Pickled Winga Eggs"
+msgstr "腌Winga蛋"
+
 #. data/styles.json: coral.about (a look sold at a style shop)
 msgid "Pink coral keys with sand in the corners, from the islands."
 msgstr "粉色珊瑚按键，角落里嵌着沙子，来自群岛。"
@@ -5281,6 +5577,14 @@ msgstr "普泰纳"
 msgid "*ptoo*"
 msgstr "*呸*"
 
+#. data/restaurants.json: purplebread_sandworm.name (a dish from the World Lore, served at Sundeath)
+msgid "Purplebread with Sandworm"
+msgstr "珀普尔布雷德配桑德沃姆"
+
+#, c-format
+msgid "Purse: %s"
+msgstr "钱包：%s"
+
 #. data/road_events.json: sandstorm: a choice (a button)
 msgid "Push on through!"
 msgstr "硬闯过去！"
@@ -5302,6 +5606,10 @@ msgstr "品质"
 #. data/gear.json: tackle_quality_bobber.name
 msgid "Quality bobber"
 msgstr "品质浮漂"
+
+#. data/restaurants.json: quick_cake.name (a dish from the World Lore, served at Triangle)
+msgid "Quick Cake"
+msgstr "速食蛋糕"
 
 msgid "Quick hook!"
 msgstr "快速提竿！"
@@ -5329,6 +5637,10 @@ msgstr "雨水直接流下去。西诺伊醒来时又干爽又精神。"
 msgid "Raised blue keys, like glass worn smooth by the sea."
 msgstr "凸起的蓝色按键，像被海水磨光的玻璃。"
 
+#. data/fish.json: rakili.name
+msgid "Rakili"
+msgstr "拉基利"
+
 #. data/junk.json: junk_rakuja_gel.name (junk or treasure from the World Lore)
 #. data/crafting.json: rakuja_gel.name (a recipe: something Sinoi makes out of junk)
 msgid "Rakuja Gel"
@@ -5343,6 +5655,10 @@ msgstr "渔轮上抹了拉库贾凝胶：这次钓鱼结束前，下雪不会让
 #. data/junk.json: junk_rakuja_vine.name (junk or treasure from the World Lore)
 msgid "Rakuja Vine"
 msgstr "拉库贾藤"
+
+#. data/restaurants.json: boiling_ramen.about (what the dish is)
+msgid "Ramen cooked on the hottest geyser, with local seasonings, and meat, game or fish."
+msgstr "在最烫的间歇泉上煮的拉面，配本地调料和肉、野味或鱼。"
 
 #. data/gear.json: tackle_curiosity_lure.about
 msgid "Rare fish bite more often."
@@ -5441,6 +5757,13 @@ msgid "Reels"
 msgstr "渔轮"
 
 #, c-format
+msgid "Refill it for %s"
+msgstr "花 %s 补满"
+
+msgid "Refilled."
+msgstr "已补满。"
+
+#, c-format
 msgid "Region: %s"
 msgstr "地区：%s"
 
@@ -5465,6 +5788,9 @@ msgstr "休息到黄昏"
 #, c-format
 msgid "Rest until dusk: %s"
 msgstr "休息到黄昏：%s"
+
+msgid "Restaurant"
+msgstr "餐馆"
 
 msgid "Restore my save"
 msgstr "恢复我的存档"
@@ -5528,6 +5854,7 @@ msgstr "河石"
 
 #. data/places.json: Old Fuhrair.water
 #. data/places.json: Freeish.water
+#. data/places.json: Midridge.water
 msgid "Rivers"
 msgstr "河流"
 
@@ -5786,6 +6113,10 @@ msgstr "帆船"
 msgid "Sailors keep a live Ambiru in a barrel on deck. When it starts thrashing, they turn back to port: the storm comes in two days."
 msgstr "水手们在甲板的桶里养着一条活的安比鲁。它一开始扑腾，他们就掉头回港：两天后风暴就来了。"
 
+#. data/fish.json: salauo.name
+msgid "Salauo"
+msgstr "萨劳奥"
+
 #. data/road_lines.json: Sinoi mumbles on the road (boat). It means: Salt in my mouth. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Sal’in’ma’mout’"
 msgstr "嘴’里’有’盐’"
@@ -5816,6 +6147,10 @@ msgstr "桑比湾"
 msgid "Sanbi Bay and Midwater"
 msgstr "桑比湾和米德沃特"
 
+#. data/restaurants.json: sanbi_beer.name (a dish from the World Lore, served at Sanbi)
+msgid "Sanbi Beer"
+msgstr "桑比啤酒"
+
 #. data/styles.json: bluish.name (a look sold at a style shop)
 msgid "Sanbi Bluish"
 msgstr "桑比蓝"
@@ -5829,6 +6164,10 @@ msgstr "桑比码头"
 #. data/fish.json: hash_sanbi.region
 msgid "Sanbi Dockyard"
 msgstr "桑比船坞"
+
+#. data/restaurants.json: fried_fish_balls.about (what the dish is)
+msgid "Sanbi fish dried, ground, mixed with Domar flour and fried: ten balls on a wooden stick."
+msgstr "桑比鱼晒干、磨碎，掺多玛面粉油炸：一根木签串十颗。"
 
 #. data/spots.json: boats.sanbi_boat.name
 msgid "Sanbi fishing boat"
@@ -5854,6 +6193,10 @@ msgstr "桑德尔拉克旅舍"
 #. data/road_events.json: sandstorm.title (an event on the road; kid friendly, plain words)
 msgid "Sandstorm"
 msgstr "沙尘暴"
+
+#. data/places.json: Sandwich.name
+msgid "Sandwich"
+msgstr "桑德威奇"
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Sannday"
@@ -6174,6 +6517,13 @@ msgstr "西诺伊每天早上都会自己嚼一捆斯廷。没有的话，他一
 msgid "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log. Grab the bubbles for a boost."
 msgstr "西诺伊冲过去。左右滑动换道绕开挡路的东西，上滑跳过木头。抓住泡泡可以加速。"
 
+msgid "Sinoi eats his food, he doesn't sell it"
+msgstr "西诺伊会吃掉他的食物，不会卖"
+
+#, c-format
+msgid "Sinoi eats the %s: +%d energy."
+msgstr "西诺伊吃了%s：+%d 体力。"
+
 #, c-format
 msgid "Sinoi eats the grilled %s."
 msgstr "西诺伊吃掉了烤%s。"
@@ -6195,6 +6545,9 @@ msgstr "西诺伊身上的钱太少，借不出去。"
 #, c-format
 msgid "Sinoi heads on to %s."
 msgstr "西诺伊继续前往%s。"
+
+msgid "Sinoi is already full of energy."
+msgstr "西诺伊的体力已经满了。"
 
 #, c-format
 msgid "Sinoi is back in %s."
@@ -6749,6 +7102,10 @@ msgstr "沼泽，水道"
 msgid "Swap the sticks: %s"
 msgstr "交换摇杆：%s"
 
+#. data/restaurants.json: purplebread_sandworm.about (what the dish is)
+msgid "Sweet and nutty: fruit and meat on a stick."
+msgstr "甜甜的带坚果香：水果和肉串在一根签子上。"
+
 #, c-format
 msgid "\"Sweet girl you have. Sleeps like a stone. Pay us everything by %s, or next time we take her.\""
 msgstr "“你家姑娘真可爱。睡得像块石头。%s之前把钱全还上，不然下次我们就把她带走。”"
@@ -6763,6 +7120,7 @@ msgid "Sweetlake and Freeish Bay"
 msgstr "斯威特莱克和弗里伊什湾"
 
 #. data/junk.json: junk_sweetlake_bottled_water.name (junk or treasure from the World Lore)
+#. data/restaurants.json: sweetlake_water.name (a dish from the World Lore, served at SweetLake)
 msgid "Sweetlake Bottled Water"
 msgstr "斯威特莱克瓶装水"
 
@@ -6804,6 +7162,9 @@ msgstr "裁缝铺"
 #. data/fish.json: tainhamu.name
 msgid "Tainhamu"
 msgstr "泰尼亚穆"
+
+msgid "Take away"
+msgstr "外带"
 
 #, c-format
 msgid "Take out %s"
@@ -6891,6 +7252,10 @@ msgstr "跟着节拍点"
 msgid "Tarukapa"
 msgstr "塔鲁卡帕"
 
+#. data/restaurants.json: quick_cake.about (what the dish is)
+msgid "Tastes amazing, but passes through you incredibly quick."
+msgstr "味道一流，但穿肠而过快得惊人。"
+
 #. data/places.json: Tastyleaf.name
 msgid "Tastyleaf"
 msgstr "泰斯蒂利夫"
@@ -6940,6 +7305,10 @@ msgstr "%s烤成了焦炭。"
 #, c-format
 msgid "The %s didn't come out: what went into it is lost."
 msgstr "没做成（%s）：用掉的材料没了。"
+
+#, c-format
+msgid "The %s goes in his backpack, for the next fishing trip."
+msgstr "%s放进了他的背包，留着下次钓鱼。"
 
 #. data/fight_modes.json: harpoon_swing.hint
 msgid "The aim sways over the fish below, side to side or sweeping off one edge and back in the other. Press Launch harpoon when it's over the fish's middle."
@@ -7044,6 +7413,10 @@ msgstr "最好的套房，外加一场皇家盛宴。"
 #. data/fight_modes.json: river_run.hint
 msgid "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log. Grab the bubbles."
 msgstr "鱼往下游猛冲。左右滑动换道绕开石头，上滑把鱼线提过木头。抓住泡泡。"
+
+#. data/fish.json: kumurso.lore
+msgid "The fish Hifuna can't kill. It glows faintly green at night, which is never a good sign."
+msgstr "希富纳杀不死的鱼。它在夜里发出淡淡的绿光，这可从来不是好兆头。"
 
 #. data/true_king.json: the True Sanbi King's encounter (scene, scene)
 msgid "The float goes still. The Time Keeper stops. The water goes dark under the boat."
@@ -7243,6 +7616,9 @@ msgstr "夜里被带走，然后游戏结束"
 
 msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
 msgstr "泰姆基珀以半个泰姆汉克报时。你钓鱼和等鱼咬钩时它就会走：从蒙纳洛起是夜晚，有更难钓的鱼，比如哈什鱼，卖得更贵。点手表了解更多。"
+
+msgid "The town's own dishes, from the World Lore. A meal here gives energy back now; a snack taken away is eaten during the next fishing trip."
+msgstr "本镇自己的菜，来自世界设定。在这里吃马上恢复体力；外带的小吃在下次钓鱼时吃。"
 
 msgid "The True King's blessing"
 msgstr "真王的祝福"
@@ -7494,6 +7870,10 @@ msgstr "太重了！鱼线断了"
 
 msgid "Too hot for Sinoi. He'll never go there."
 msgstr "对西诺伊来说太热了。他绝不会去那里。"
+
+#. data/fish.json: salauo.description
+msgid "Too hot to hold for long: quick taps, never a long grip, then reel it out of the boil."
+msgstr "太烫了，不能久握：快速点按，绝不长按，然后把它从沸水里收上来。"
 
 msgid "Too long"
 msgstr "太长"
@@ -7818,6 +8198,9 @@ msgstr "沃姆阿什旅舍"
 #. data/fish.json: hash_bozumola.description
 #. data/fish.json: hash_piratu.description
 #. data/fish.json: hash_lyngame.description
+#. data/fish.json: hash_rakili.description
+#. data/fish.json: hash_salauo.description
+#. data/fish.json: hash_kumurso.description
 msgid "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder."
 msgstr "被希富纳的毒扭曲：更大、更凶，搏斗的每一段都更难。"
 
@@ -8072,6 +8455,14 @@ msgstr "胜 %d 负 %d 连胜 %d 级 %.1f"
 msgid "Won %d, lost %d"
 msgstr "赢 %d，输 %d"
 
+#. data/restaurants.json: honey_aged_cheese.about (what the dish is)
+msgid "Wooly cheese left in Sweetlake's black honey vaults for about three months."
+msgstr "放在斯威特莱克黑蜜窖里约三个月的伍利奶酪。"
+
+#. data/restaurants.json: wooly_filet.name (a dish from the World Lore, served at Forway)
+msgid "Wooly Filet Mignon"
+msgstr "伍利菲力牛排"
+
 #, c-format
 msgid "Word from %s"
 msgstr "来自 %s 的消息"
@@ -8107,6 +8498,10 @@ msgstr "编织背包"
 #. data/road_events.json: wozen_pack.text (an event on the road; kid friendly, plain words)
 msgid "Wozens circle Sinoi's camp, sniffing at the fish in his backpack."
 msgstr "沃增围着西诺伊的营地转，嗅着他背包里的鱼。"
+
+#. data/restaurants.json: wooly_filet.about (what the dish is)
+msgid "Wrapped in smoked Bagarisa bacon: one of the most expensive dishes around."
+msgstr "裹着烟熏巴加里萨培根：最贵的菜之一。"
 
 msgid "Wrong"
 msgstr "错了"

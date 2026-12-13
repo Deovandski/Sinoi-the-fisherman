@@ -21,6 +21,7 @@ func _initialize() -> void:
 	_test_looks()
 	_test_town_shops_628()
 	_test_skins_632()
+	_test_home_layers_702()
 	DirAccess.remove_absolute(Styles.device_path)
 	if _failures == 0:
 		print("All style tests passed.")
@@ -144,7 +145,10 @@ func _test_save() -> void:
 ## where he can't go.
 func _test_town_shops_628() -> void:
 	for place in Merchants.places():
-		_check(Styles.has_shop(place), "%s has a tailor shop" % place)
+		if Travel.is_village(place):   # a village has no tailor (#710)
+			_check(not Styles.has_shop(place), "%s, a village, has no tailor" % place)
+		else:
+			_check(Styles.has_shop(place), "%s has a tailor shop" % place)
 	var flatland := Styles.sold_at("Flatland").map(func(s): return str(s.id))
 	_check(flatland.has("desert") and flatland.has("frost") and flatland.has("miners_steel"), "Flatland sells Gandew Desert, Fuhrair Frost and Miner's steel (%s)" % str(flatland))
 	for s in Styles.all():
@@ -187,3 +191,34 @@ func _check(condition: bool, label: String) -> void:
 	if not condition:
 		_failures += 1
 		print("FAIL: " + label)
+
+
+## The home screen's layers (issue #702): the boat takes the paint, the rod
+## the one he carries, and the True Sanbi King has his peek.
+func _test_home_layers_702() -> void:
+	var rods := Sheet.open(MenuScene.LAYERS + "menu_rod")
+	for r in Gear.rods():
+		var tag := "%s_%s" % [str(r.weight), str(r.ball)]
+		_check(rods != null and rods.has_tag(tag), "the home screen has a rod for %s" % r.id)
+	var save: Dictionary = SaveManagerScript.default_data()
+	var starter := Gear.starter()
+	_check(MenuScene.rod_tag(save) == "%s_%s" % [str(starter.weight), str(starter.ball)], "a new game shows the starter rod (%s)" % MenuScene.rod_tag(save))
+	_check(MenuScene.rod_tag({}) == "light_pearl", "no save: the starter's look")
+	for sheet in ["menu_boat", "menu_sinoi"]:
+		var s := Sheet.open(MenuScene.LAYERS + sheet)
+		_check(s != null and s.has_tag("sleep") and s.size == Vector2(240, 440), "%s lies on the sky's canvas" % sheet)
+	_check(Sheet.open(MenuScene.LAYERS + "menu_sinoi").slice("zzz", 0).x >= 0.0, "Sinoi's layer marks his snore")
+	# Things in the water (#703): 1 in 39 every 9 s, then one of the list.
+	_check(MenuScene.odds() == 39 and is_equal_approx(MenuScene.every(), 9.0), "1 in 39 every 9 seconds")
+	var events: Array = MenuScene.events_data().get("events", [])
+	_check(events.size() >= 8 and str(events[0].id) == "king", "the King and the other seven are on the list")
+	for e in events:
+		var sheet := Sheet.open("res://assets/placeholder/" + str(e.sheet))
+		_check(sheet != null and sheet.has_tag(str(e.get("tag", "play"))) and sheet.size == Vector2(240, 440) and sheet.length(str(e.get("tag", "play"))) < MenuScene.every(), "%s lies on the sky's canvas and ends before the next roll" % e.id)
+	var seen := {}
+	for i in 800:
+		seen[str(MenuScene.pick_event(i / 800.0).id)] = int(seen.get(str(MenuScene.pick_event(i / 800.0).id), 0)) + 1
+	_check(seen.size() == events.size() and seen.values().all(func(n): return n == 100), "each event as likely as the others (%s)" % str(seen))
+	var hull := Sheet.open(MenuScene.LAYERS + "menu_boat")
+	var painted := BoatPaint.paint(hull.texture, "b03a3a")
+	_check(painted != hull.texture, "the boat paint repaints the home screen's hull")

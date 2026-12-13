@@ -6,6 +6,19 @@ extends Control
 ## "sleep"), with the sky's top colour above it on tall screens and a Zzz
 ## drawn at the sheet's "zzz" slice, so it needs no translation.
 ##
+## Since #702 the boat, Sinoi and his rod are layers on the sky's canvas
+## (Deovandski, 2026-12-12: "the boat that appears on the main menu should
+## link up with the boat color the user has picked. Let's have the fishing
+## rod also map into the current best rod the player has bought"): the hull
+## (menu/menu_boat) takes the tailor's boat paint, the rod (menu/menu_rod)
+## shows the one he carries (tag <weight>_<ball>), and Sinoi (menu/menu_sinoi)
+## carries the "zzz" slice. Now and then something pops up in the water
+## (game/data/menu_events.json): every 9 seconds a roll of 1 in 39, then one
+## of the list, each as likely (Deovandski on #703: "Have something appear at
+## 1/39 chance in the background every 9 seconds, and then one of those will
+## happen with equal probability. Keep a list in case we add more random
+## events"): the True Sanbi King's shadow, a Winga, a leaping Sanbi...
+##
 ##   add_child(MenuScene.new())   # full screen, behind the buttons
 
 const SHEET := "res://assets/placeholder/menu/menu_sunset"
@@ -40,6 +53,21 @@ var _t := 0.0
 var sheet_path := SHEET
 var tag := "sleep"
 
+const LAYERS := "res://assets/placeholder/menu/"
+const EVENTS := "res://data/menu_events.json"
+## Whether the boat, Sinoi and his rod are drawn over the sky (not on Dev
+## Mode's pier).
+var boat := true
+var _hull: Sheet
+var _hull_tex: Texture2D
+var _sinoi: Sheet
+var _rod: Sheet
+var _rod_tag := ""
+var _event: Dictionary = {}   # the one playing: {"id", "sheet": Sheet, "tag"}
+var _event_t := 0.0
+var _roll := 0.0
+static var _events_data: Dictionary = {}
+
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -50,10 +78,107 @@ func _ready() -> void:
 	if sheet_path == SHEET:
 		sheet_path = "res://assets/placeholder/" + str(Styles.skin("sky").get("art", "menu/menu_sunset"))
 	_sheet = Sheet.open(sheet_path)
+	boat = boat and sheet_path.get_file().begins_with("menu_")
+	if boat:
+		_hull = Sheet.open(LAYERS + "menu_boat")
+		_sinoi = Sheet.open(LAYERS + "menu_sinoi")
+		_rod = Sheet.open(LAYERS + "menu_rod")
+		refresh_gear()
+
+
+## Reads the boat paint and the rod he carries from the save (call again
+## after either changes).
+func refresh_gear() -> void:
+	var saves := get_node_or_null("/root/SaveManager")
+	var save: Dictionary = saves.data if saves != null else {}
+	if _hull != null:
+		_hull_tex = BoatPaint.paint(_hull.texture, str(Styles.skin("boat").get("paint", "")))
+	_rod_tag = rod_tag(save)
+	queue_redraw()
+
+
+## The menu rod's tag for the rod Sinoi carries: "<weight>_<ball>", like
+## "light_pearl" (the starter) or "heavy_sapphire" (the legend rod).
+static func rod_tag(save: Dictionary) -> String:
+	var rod: Dictionary = Gear.starter()
+	if save.has("play"):
+		rod = Gear.carried(Bags.backpack(save.play)).rod
+	return "%s_%s" % [str(rod.get("weight", "light")), str(rod.get("ball", "pearl"))]
+
+
+## The list of things that pop up in the water, and how often.
+static func events_data() -> Dictionary:
+	if _events_data.is_empty():
+		var file := FileAccess.open(EVENTS, FileAccess.READ)
+		var parsed: Variant = JSON.parse_string(file.get_as_text()) if file != null else null
+		_events_data = parsed if typeof(parsed) == TYPE_DICTIONARY else {"events": []}
+	return _events_data
+
+
+static func every() -> float:
+	return float(events_data().get("every", 9.0))
+
+
+static func odds() -> int:
+	return maxi(1, int(events_data().get("odds", 39)))
+
+
+## One of the events, each as likely as the others unless it has a 'weight'.
+static func pick_event(roll: float) -> Dictionary:
+	var list: Array = events_data().get("events", [])
+	var total := 0.0
+	for e in list:
+		total += float(e.get("weight", 1.0))
+	var at := roll * total
+	for e in list:
+		at -= float(e.get("weight", 1.0))
+		if at < 0.0:
+			return e
+	return list.back() if not list.is_empty() else {}
+
+
+## Plays an event now: its id ("king", "winga"...) or a random one ("").
+## Debug, screenshots and the tests call it.
+func play_event(id := "") -> void:
+	var e := {}
+	if id == "":
+		e = pick_event(randf())
+	else:
+		for x in events_data().get("events", []):
+			if str(x.id) == id:
+				e = x
+	if e.is_empty():
+		return
+	var sheet := Sheet.open("res://assets/placeholder/" + str(e.sheet))
+	if sheet == null:
+		return
+	_event = {"id": str(e.id), "sheet": sheet, "tag": str(e.get("tag", "play"))}
+	_event_t = 0.0
+
+
+## The event playing right now ("" for none).
+func event_playing() -> String:
+	return str(_event.get("id", ""))
+
+
+## Kept for the King's own name (#702).
+func peek_king() -> void:
+	play_event("king")
 
 
 func _process(delta: float) -> void:
 	_t += delta
+	if boat:
+		if not _event.is_empty():
+			_event_t += delta
+			if _event_t >= (_event.sheet as Sheet).length(str(_event.tag)):
+				_event = {}
+		else:
+			_roll += delta
+			if _roll >= every():
+				_roll -= every()
+				if randi() % odds() == 0:   # scenery: live, not seeded
+					play_event()
 	queue_redraw()
 
 
@@ -84,8 +209,23 @@ func _draw() -> void:
 	var frame := _sheet.frame_at(tag, _t)
 	_sheet.draw(self, frame, at)
 	_draw_sides(frame, at)
+	var snorer := _sheet
+	if boat and _sinoi != null:
+		if not _event.is_empty():
+			var es: Sheet = _event.sheet
+			es.draw(self, es.frame_at(str(_event.tag), _event_t, false), at)
+		var f := _sinoi.frame_at(tag, _t)
+		if _rod != null:
+			var rod_tag := _rod_tag if _rod.has_tag(_rod_tag) else "light_pearl"
+			_rod.draw(self, _rod.frame_at(rod_tag, _t), at)
+		_sinoi.draw(self, f, at)
+		if _hull != null and _hull_tex != null:
+			var hf := _hull.frame_at(tag, _t)
+			draw_texture_rect_region(_hull_tex, Rect2(at.round(), _hull.size), _hull.frames[hf])
+		snorer = _sinoi
+		frame = f
 	# His snore: three z's rising from his mouth and fading, one after another.
-	var mouth := _sheet.slice("zzz", frame)
+	var mouth := snorer.slice("zzz", frame)
 	if mouth.x < 0.0:
 		return
 	var font := ThemeDB.fallback_font

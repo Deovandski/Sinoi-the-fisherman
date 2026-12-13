@@ -71,7 +71,7 @@ static func weather(save: Dictionary) -> Dictionary:
 	return _card(Weather.label(kind), TranslationServer.translate("Today's weather where Sinoi is. It changes which fish bite and how hard they fight. Tap to see more about it."), Weather.icon(kind))
 
 
-## The place pop-up's buttons: "market", "inn", "home", "embassy", "shark", "barter", "styles", "craft".
+## The place pop-up's buttons: "market", "inn", "home", "embassy", "shark", "barter", "styles", "eat", "craft".
 static func place(kind: String) -> Dictionary:
 	match kind:
 		"market":
@@ -88,6 +88,8 @@ static func place(kind: String) -> Dictionary:
 			return _card(TranslationServer.translate("Barter with a Cruro"), TranslationServer.translate("There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."), HudIcons.icon("barter"))
 		"styles":
 			return _card(TranslationServer.translate("Tailor shop"), TranslationServer.translate("The kingdom's tailors dress up the game: new looks bought with balls, for the buttons and the mini-games. They don't take up backpack space, and you can switch back any time. Each kingdom sells its own."), HudIcons.icon("styles"))
+		"eat":
+			return _card(TranslationServer.translate("Restaurant"), TranslationServer.translate("The town's own dishes, from the World Lore. A meal here gives energy back now; a snack taken away is eaten during the next fishing trip."), HudIcons.icon("eat"))
 		"craft":
 			return _card(TranslationServer.translate("Craft"), TranslationServer.translate("Make something out of the junk that comes up on the line: rope, ink, bait, a ring. Each craft takes an energy bar and a timehunk, and a mini-game decides how it comes out."), HudIcons.icon("craft"))
 	return {}
@@ -223,6 +225,10 @@ static func gear(save: Dictionary, p: Dictionary) -> Dictionary:
 	var item := str(p.get("item", ""))
 	var e := Gear.entry(item)
 	var kind := Gear.kind_of(item)
+	if kind == "food":   # take-away food (issue #712): what it gives, and what's left
+		var left := int((p.get("data", {}) as Dictionary).get("left", 1))
+		return {"title": _t(str(e.name)), "icon": Gear.icon(item), "text": Gear.about(e),
+			"rows": [[TranslationServer.translate("Bites left"), str(left)]]}
 	var carried := Gear.carried(Bags.backpack(save.play))
 	var out := {"title": _t(str(e.name)), "icon": Gear.icon(item), "text": Gear.about(e)}
 	var room := Backpack.shape_of(item).size()

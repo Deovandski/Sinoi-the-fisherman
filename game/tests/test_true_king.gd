@@ -18,7 +18,7 @@ func _init() -> void:
 	_test_blessing()
 	_test_reward_step()
 	await _test_scene()
-	_check(SaveManagerScript.VERSION >= 58, "the save knows the True King (version 58)")
+	_check(SaveManagerScript.VERSION >= 60, "the save knows the True King (version 60)")
 	if _failures == 0:
 		print("TRUE KING OK")
 	quit(1 if _failures > 0 else 0)

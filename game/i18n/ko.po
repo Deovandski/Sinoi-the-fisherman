@@ -84,6 +84,10 @@ msgstr "끓는 호수"
 msgid "A boot someone lost to the water. Fishers toss it."
 msgstr "누군가 물에 빠뜨린 장화. 어부들은 버려요."
 
+#. data/restaurants.json: hard_mud.about (what the dish is)
+msgid "A brittle, lardy snack with hints of pistachio and cinnamon: Sanbi's take on Gandew's."
+msgstr "바삭하고 기름진 간식. 피스타치오와 계피 향이 살짝: 간듀의 간식을 산비식으로 만든 것."
+
 #. data/styles.json: leather_journal.about (a look sold at a style shop)
 msgid "A brown leather cover, worn soft."
 msgstr "오래 써서 부드러워진 갈색 가죽 표지."
@@ -112,6 +116,10 @@ msgstr "심해에서 그물을 치는 물고기. 도는 그물 사이로 바늘�
 #. data/fish.json: ptaina.description
 msgid "A deep-water drum that stuns what it hunts. Shake through its hum, keep to its depth while your sense of direction swims, then reel it in."
 msgstr "먹이를 기절시키는 심해 민어. 그 웅웅거림을 버티고, 방향 감각이 흔들리는 동안 그 깊이를 지킨 다음, 감아올려요."
+
+#. data/restaurants.json: finger_cake.about (what the dish is)
+msgid "A dense cake the size of a fist, made after someone lost a finger on the cogs. Great for adventuring."
+msgstr "주먹만 한 묵직한 케이크. 누군가 톱니바퀴에 손가락을 잃은 뒤 만들어졌다. 모험에 딱."
 
 #. data/styles.json: lantern_float.about (a look sold at a style shop)
 msgid "A float with a lit window that glows at night."
@@ -245,6 +253,10 @@ msgstr "느긋한 연못 물고기. 이리저리 떠다니다 금방 포기해�
 msgid "A leaping mountain trout. Ride the current with it, up and down, as it leaps and glides."
 msgstr "뛰어오르는 산 송어. 뛰고 활공하는 동안 함께 물살을 타고 오르내리세요."
 
+#. data/restaurants.json: finger_cake_pack.about (what the dish is)
+msgid "A leather package of six Finger Cakes. Waterfall refills it."
+msgstr "핑거 케이크 여섯 개가 든 가죽 꾸러미. 워터폴에서 다시 채워 준다."
+
 msgid "A legend or a Hash fish at night"
 msgstr "밤의 전설 물고기나 해시 물고기"
 
@@ -355,6 +367,10 @@ msgstr "별빛 아래 갑판에서 보낸 하룻밤."
 
 msgid "A night on the road under the stars."
 msgstr "별 아래 길 위에서 보낸 밤."
+
+#. data/restaurants.json: lonllow_breadcake.about (what the dish is)
+msgid "A not-too-sweet breadcake the size of two fists."
+msgstr "너무 달지 않은 빵 케이크. 주먹 두 개만 하다."
 
 #. data/junk.json: junk_iron_ring.lore (a line about it)
 msgid "A plain iron ring someone lost to the water."
@@ -535,6 +551,10 @@ msgstr "입질에 탭해도 아무 일도 없다."
 msgid "A tap on a nibble scares the fish: the bite comes %s s later."
 msgstr "입질에 탭하면 물고기가 놀란다: %s초 늦게 문다."
 
+#. data/restaurants.json: basi_pulp.about (what the dish is)
+msgid "A thick, filling paste, earthy and slightly bitter."
+msgstr "걸쭉하고 든든한 반죽. 흙내음에 살짝 쓰다."
+
 #. data/fish.json: ambiru.description
 msgid "A three-tailed weather fish. Ride the storm swell with it."
 msgstr "꼬리가 셋인 날씨 물고기. 함께 폭풍 너울을 타세요."
@@ -546,6 +566,10 @@ msgstr "성질 고약한 작은 산호초 물고기. 산호에서 산호로 튀�
 #. data/junk.json: junk_rakuja_vine.lore (a line about it)
 msgid "A torn strand of the vine that only grows where it's cold."
 msgstr "추운 곳에서만 자라는 덩굴의 끊어진 한 가닥."
+
+#. data/fish.json: rakili.description
+msgid "A tough little desert fish. Tap it in before it wriggles back into the mud."
+msgstr "강인한 사막의 작은 물고기. 진흙 속으로 다시 꿈틀대며 들어가기 전에 탭해서 끌어올려요."
 
 #, c-format
 msgid "A trip costs %s; you have %s."
@@ -603,9 +627,17 @@ msgstr "윙가가 포웨이의 검은 봉인이 찍힌 파란 봉투를 가져�
 msgid "A Winga drops a scrap of paper with four marks on it, one for each loan shark."
 msgstr "Winga가 표시 네 개가 그려진 쪽지를 떨어뜨린다. 사채업자 한 명당 하나씩."
 
+#. data/gear.json: tackle_heat_leader.about
+msgid "A wire leader and Salauo-skin gloves: what it takes to fish the Boiling Lake at Endlessboil. Sold only at Endlessfog."
+msgstr "철사 목줄과 살라우오 가죽 장갑: 엔들리스보일의 보일링 호수에서 낚시하려면 필요한 것. 엔들리스포그에서만 팔아요."
+
 #. data/road_events.json: wozen_pack.title (an event on the road; kid friendly, plain words)
 msgid "A Wozen pack"
 msgstr "워젠 무리"
+
+#. data/fish.json: kumurso.description
+msgid "A wrinkly grazer that soaks up anything. Rare this far south: hold on as it digs in."
+msgstr "뭐든 빨아들이는 주름진 풀뜯이 물고기. 이렇게 남쪽에선 드물어요: 파고들 때 버텨요."
 
 #. data/fish.json: lyngame.description
 msgid "A young island turtle (the big ones are left alone). Keep to its depth, shoo the crabs off it, then hold it with two fingers."
@@ -914,6 +946,10 @@ msgstr "배드워터는 해시 생물이 죽는 곳이에요. 사미에나는 �
 msgid "Bag %d/%d"
 msgstr "가방 %d/%d"
 
+#. data/restaurants.json: bagarisa_nose.name (a dish from the World Lore, served at Blood)
+msgid "Bagarisa Nose with Cheese"
+msgstr "치즈를 곁들인 바가리사 코"
+
 #. data/fish.json: bagnazu.name
 msgid "Bagnazu"
 msgstr "바그나주"
@@ -930,6 +966,10 @@ msgstr "바혐"
 msgid "Bait on the hook: %d bite left."
 msgid_plural "Bait on the hook: %d bites left."
 msgstr[0] "바늘에 미끼: 입질 %d번 남음."
+
+#. data/restaurants.json: baked_crocus.name (a dish from the World Lore, served at Tastyleaf)
+msgid "Baked Crocus with Tastyleaf"
+msgstr "테이스티리프를 곁들인 크로커스 구이"
 
 #. data/road_lines.json: Sinoi mumbles on the road (rich). It means: The balls are jingling. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ball’s’jinglin’"
@@ -960,6 +1000,10 @@ msgstr "크루로와 10번 물물교환하세요."
 
 msgid "Bartering"
 msgstr "흥정"
+
+#. data/restaurants.json: basi_pulp.name (a dish from the World Lore, served at Freeish, Ganyrami)
+msgid "Basi Pulp"
+msgstr "바시 퓌레"
 
 msgid "Battery saver"
 msgstr "배터리 절약"
@@ -1018,6 +1062,17 @@ msgstr "큰’도’시’, 큰’값’"
 msgid "Bite!"
 msgstr "입질!"
 
+msgid "Bites left"
+msgstr "남은 개수"
+
+#. data/restaurants.json: honey_aged_cheese.name (a dish from the World Lore, served at Sundeath)
+msgid "Black Honey Aged Wooly Cheese"
+msgstr "검은 꿀에 숙성한 울리 치즈"
+
+#. data/restaurants.json: black_mead.name (a dish from the World Lore, served at SweetLake)
+msgid "Black Mead"
+msgstr "검은 미드"
+
 #. data/inns.json: names.SweetLake.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Black Mead Inn"
 msgstr "블랙 미드 인"
@@ -1040,6 +1095,10 @@ msgstr "블러드 호수와 스위트레이크"
 msgid "Blood Lakes and the Tolerideme Sea"
 msgstr "블러드 호수와 톨레리데메 바다"
 
+#. data/restaurants.json: blood_sausage.name (a dish from the World Lore, served at Blood)
+msgid "Blood Sausage"
+msgstr "블러드 소시지"
+
 #. data/styles.json: blue_blanket.name (a look sold at a style shop)
 msgid "Blue blanket"
 msgstr "파란 담요"
@@ -1050,6 +1109,15 @@ msgstr "청사진 지도"
 
 msgid "Boat paint"
 msgstr "배 칠"
+
+#. data/fish.json: salauo.region
+#. data/fish.json: hash_salauo.region
+msgid "Boiling Lake"
+msgstr "보일링 호수"
+
+#. data/restaurants.json: boiling_ramen.name (a dish from the World Lore, served at Flatland)
+msgid "Boiling Ramen"
+msgstr "펄펄 끓는 라멘"
 
 #. data/inns.json: names.Flatland.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Boiling Ramen Inn"
@@ -1117,6 +1185,10 @@ msgstr "밧줄 꼬기"
 #. data/crafting.json: braided_rope.name (a recipe: something Sinoi makes out of junk)
 msgid "Braided Rope"
 msgstr "꼰 밧줄"
+
+#. data/restaurants.json: bread_beer.name (a dish from the World Lore, served at Sanbi)
+msgid "Bread Beer"
+msgstr "빵 맥주"
 
 msgid "Break"
 msgstr "끊김"
@@ -1195,6 +1267,10 @@ msgstr "모닥불 곁에서"
 msgid "By the fire."
 msgstr "모닥불 곁에서."
 
+#. data/restaurants.json: cadioca_fried_fish.name (a dish from the World Lore, served at Freeish)
+msgid "Cadioca with Fried Fish"
+msgstr "카디오카와 생선튀김"
+
 msgid "Calendar"
 msgstr "달력"
 
@@ -1224,6 +1300,10 @@ msgstr "캔버스 배낭"
 #. data/sinoi_lines.json: Sinoi mumbles (tired). It means: Can't hold on... any more... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Can’hol’on’… ’nymore…"
 msgstr "못’버’티’…겠…"
+
+#. data/restaurants.json: sanbi_beer.about (what the dish is)
+msgid "Carbey beer with a little fish oil. Supposedly very aphrodisiac."
+msgstr "생선 기름을 조금 넣은 카베이 맥주. 정력에 아주 좋다나."
 
 #. data/styles.json: duck_float.name (a look sold at a style shop)
 msgid "Carved Soreno"
@@ -1393,6 +1473,10 @@ msgstr "*질겅* …길’도’길’다’"
 msgid "Chewy Skin"
 msgstr "쫄깃한 껍질"
 
+#. data/restaurants.json: bagarisa_nose.about (what the dish is)
+msgid "Chewy, but delicious. Hunters made it to use every bit of the meat."
+msgstr "질기지만 맛있다. 사냥꾼들이 고기를 하나도 남김없이 쓰려고 만들었다."
+
 #. data/eguas.json: child.name (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Child Egua"
 msgstr "아기 에구아"
@@ -1453,9 +1537,21 @@ msgstr "서툰"
 msgid "Coast"
 msgstr "해안"
 
+#. data/inns.json: names.Cocona Island.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "Cocona Inn"
+msgstr "코코나 여관"
+
+#. data/places.json: Cocona Island.name
+msgid "Cocona Island"
+msgstr "코코나 섬"
+
 #. data/roundies.json: cocona_shell.name
 msgid "Cocona shell"
 msgstr "코코나 껍데기"
+
+#. data/restaurants.json: cocona_stew.about (what the dish is)
+msgid "Cocona, roots and fire-broiled meat: Tolerideme's stew."
+msgstr "코코나, 뿌리채소, 불에 구운 고기: 톨레리데메의 스튜."
 
 #. data/achievements.json: cold_hands.name
 msgid "Cold Hands"
@@ -1522,6 +1618,10 @@ msgstr "산호 나선"
 msgid "Cork float"
 msgstr "코르크 찌"
 
+#, c-format
+msgid "Costs %s"
+msgstr "가격 %s"
+
 #. data/sinoi_lines.json: Sinoi mumbles (cast). It means: (coughs) Casting. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*cough* …ca’in’"
 msgstr "*콜록* …던’진’다’"
@@ -1583,6 +1683,10 @@ msgstr "갈망"
 #. data/road_events.json: crocus.title (an event on the road; kid friendly, plain words)
 msgid "Crocus in the reeds"
 msgstr "갈대 속 크로커스"
+
+#. data/restaurants.json: baked_crocus.about (what the dish is)
+msgid "Crocus meat with Tastyleaf seasoning."
+msgstr "테이스티리프로 양념한 크로커스 고기."
 
 #. data/achievements.json: sea_legs.about
 msgid "Cross the sea on a boat."
@@ -1701,6 +1805,11 @@ msgstr[0] "%d일 남음."
 msgid "%d energy bar left"
 msgid_plural "%d energy bars left"
 msgstr[0] "남은 기력 %d칸"
+
+#, c-format
+msgid "+%d energy bar."
+msgid_plural "+%d energy bars."
+msgstr[0] "기력 +%d칸."
 
 #, c-format
 msgid "%d energy bars after a night's sleep (+%d a point)."
@@ -2094,6 +2203,14 @@ msgstr "유목"
 msgid "Driftwood frame"
 msgstr "유목 틀"
 
+#. data/restaurants.json: drink_floaters.name (a dish from the World Lore, served at Deltacross)
+msgid "Drink Floaters"
+msgstr "떠내려가는 음료"
+
+#. data/restaurants.json: drink_floaters.about (what the dish is)
+msgid "Drinks in Cocona shells; let the shell go down the stream when you're done."
+msgstr "코코나 껍데기에 담은 음료. 다 마시면 껍데기를 물에 띄워 보내자."
+
 #. data/roundies.json: cocona_shell.about
 msgid "Drinks in the cities come in these; when you're done, you let it float away downstream."
 msgstr "도시의 음료는 여기에 담겨 나온다. 다 마시면 하류로 흘려보낸다."
@@ -2178,6 +2295,23 @@ msgstr "쉬움"
 msgid "Eas’, gir’…eas’"
 msgstr "워’워’…워’워’"
 
+msgid "Eat"
+msgstr "먹기"
+
+#, c-format
+msgid "Eat %d"
+msgstr "먹기 %d"
+
+msgid "Eat here"
+msgstr "여기서 먹기"
+
+msgid "Eat here for energy now, or take a snack for the next fishing trip."
+msgstr "여기서 먹고 바로 기력을 채우거나, 다음 낚시에 가져갈 간식을 사 가자."
+
+#, c-format
+msgid "Eat it during a trip: +%d energy."
+msgstr "낚시 중에 먹기: 기력 +%d."
+
 msgid "Eat the food"
 msgstr "먹이를 먹어요"
 
@@ -2227,6 +2361,10 @@ msgstr "엔들리스포그"
 
 msgid "Energy"
 msgstr "기력"
+
+#, c-format
+msgid "Energy: %d of %d bars."
+msgstr "기력: %d / %d칸."
 
 #. data/achievements.json: eventful.name
 msgid "Eventful"
@@ -2288,6 +2426,10 @@ msgstr "모든 기술"
 #. data/fish.json: piratu.lore
 msgid "Every twenty minutes, all over the Cruro swamps: hrrrk. That's the Piratu coming up for air. Bring a saw."
 msgstr "20분마다 크루로 늪 곳곳에서 '크헉'. 숨 쉬러 올라오는 피라투예요. 톱을 챙기세요."
+
+#. data/fish.json: rakili.lore
+msgid "Every year the ponds dry up, and every year it comes back: its eggs wait in the mud for the rain. Sundeath kids keep them in jars."
+msgstr "해마다 연못이 마르고, 해마다 이 녀석은 돌아와요. 알이 진흙 속에서 비를 기다리거든요. 선데스 아이들은 병에 키워요."
 
 #. data/junk.json: junk_empty_nari_gel_vial.lore (a line about it)
 msgid "Everyone buys nari gels, so their empty vials end up everywhere, the water included."
@@ -2357,9 +2499,17 @@ msgstr "더 빨리!"
 msgid "Faster: less trouble."
 msgstr "더 빨라요: 말썽이 적어요."
 
+#, c-format
+msgid "Feeds him %d times during a trip, %d energy each."
+msgstr "낚시 중에 %d번 먹을 수 있다. 한 번에 기력 %d."
+
 #. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: Forget it. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Fergi’it’"
 msgstr "됐’어’"
+
+#. data/restaurants.json: bread_beer.about (what the dish is)
+msgid "Fermented from literally old bread. Cheap, and the taste varies wildly."
+msgstr "정말로 오래된 빵으로 발효시켰다. 싸고, 맛은 들쭉날쭉하다."
 
 #. data/achievements.json: festival_friend.name
 msgid "Festival Friend"
@@ -2390,6 +2540,13 @@ msgstr "싸움이 쉬워짐"
 msgid "Fihi"
 msgstr "피히"
 
+#. data/restaurants.json: grilled_fihi.about (what the dish is)
+msgid "Fihi grilled, soaked in Rakuja juice for two hours, then boiled into a stew."
+msgstr "피히를 굽고 라쿠자 즙에 두 시간 재운 다음 스튜로 끓인 것."
+
+msgid "Fills his energy."
+msgstr "기력을 가득 채운다."
+
 msgid "Find out what happens next on the #HusbandOutWorld website. Or play again!"
 msgstr "그다음 이야기는 #HusbandOutWorld 웹사이트에서 확인하세요. 아니면 다시 플레이!"
 
@@ -2408,6 +2565,14 @@ msgstr "손가락 1"
 
 msgid "Finger 2"
 msgstr "손가락 2"
+
+#. data/restaurants.json: finger_cake.name (a dish from the World Lore, served at Waterfall)
+msgid "Finger Cake"
+msgstr "핑거 케이크"
+
+#. data/restaurants.json: finger_cake_pack.name (a dish from the World Lore, served at Waterfall)
+msgid "Finger Cake Pack"
+msgstr "핑거 케이크 꾸러미"
 
 #. data/sinoi_lines.json: Sinoi mumbles (lost). It means: Fine. Go on, then. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "FIN’. G’on’ then’"
@@ -2438,6 +2603,10 @@ msgstr "물고기"
 
 msgid "Fish bite as usual."
 msgstr "물고기가 평소대로 물어요."
+
+#. data/restaurants.json: cadioca_fried_fish.about (what the dish is)
+msgid "Fish breaded in Domar Gyut and fried, eaten with Cadioca and Basi Pulp."
+msgstr "도마르 귯 가루를 입혀 튀긴 생선. 카디오카와 바시 퓌레와 함께 먹는다."
 
 msgid "Fish found | still to find, at every place. A fish that lives in two places counts at both."
 msgstr "곳마다 찾은 물고기 | 아직 못 찾은 물고기. 두 곳에 사는 물고기는 두 곳 모두에 셉니다."
@@ -2481,8 +2650,19 @@ msgstr "같이 낚시하기"
 msgid "Fishing"
 msgstr "낚시"
 
+#, c-format
+msgid "Fishing here takes a %s, sold at %s."
+msgstr "여기서 낚시하려면 %s이(가) 필요해요. %s에서 팔아요."
+
+#, c-format
+msgid "Fishing here takes a %s."
+msgstr "여기서 낚시하려면 %s이(가) 필요해요."
+
 msgid "Fishing lines"
 msgstr "낚싯줄"
+
+msgid "Fishing spot: all Sinoi can do here is fish and sleep."
+msgstr "낚시터: 시노이는 여기서 낚시와 잠만 할 수 있어요."
 
 #, c-format
 msgid "Fishing: %s"
@@ -2545,6 +2725,10 @@ msgstr "공을 따라가요"
 
 msgid "Follow the lane"
 msgstr "레인을 따라가요"
+
+#. data/restaurants.json: food_paste.name (a dish from the World Lore, served at Ganyrami)
+msgid "Food Paste"
+msgstr "휴대 반죽"
 
 #. data/inns.json: names.Freeish.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "FoodShare Inn"
@@ -2692,6 +2876,14 @@ msgstr "프리이시 그린"
 msgid "Fresh tracks cross the road. Something big came this way."
 msgstr "새 발자국이 길을 가로질러요. 뭔가 큰 게 여기를 지나갔어요."
 
+#. data/restaurants.json: pickled_winga_eggs.about (what the dish is)
+msgid "Fresh Winga eggs pickled for a year with Wingarest's own seasonings."
+msgstr "신선한 Winga 알을 윙가레스트 고유의 양념으로 1년 동안 절인 것."
+
+#. data/restaurants.json: fried_fish_balls.name (a dish from the World Lore, served at Sanbi)
+msgid "Fried Fish Balls"
+msgstr "생선볼 튀김"
+
 #, c-format
 msgid "From %s, for %d days."
 msgstr "%s부터 %d일간."
@@ -2784,6 +2976,14 @@ msgstr "가니라미 만"
 #. data/fish.json: hash_dugoshi.region
 msgid "Ganyrami Bay and Midwater"
 msgstr "가니라미 만과 미드워터"
+
+#. data/places.json: Cocona Island.water
+msgid "Ganyrami Bay, where the Ganyrami water meets the ocean"
+msgstr "가니라미 만, 가니라미의 물이 바다와 만나는 곳"
+
+#. data/restaurants.json: food_paste.about (what the dish is)
+msgid "Ganyrami invented it, and still makes the best: travel far on the cheap."
+msgstr "가니라미가 처음 만들었고 지금도 가장 잘 만든다: 싸게 멀리 여행하기."
 
 msgid "Generous timing"
 msgstr "넉넉한 판정"
@@ -2995,6 +3195,10 @@ msgstr "%s 굽기"
 msgid "Grill the Fish"
 msgstr "물고기 굽기"
 
+#. data/restaurants.json: grilled_fihi.name (a dish from the World Lore, served at Freeish)
+msgid "Grilled Fihi with Rakuja Sauce"
+msgstr "라쿠자 소스를 곁들인 피히 구이"
+
 #. data/crafting.json: grind_the_coral.name (a craft game: how Sinoi makes something)
 msgid "Grind the Coral"
 msgstr "산호 갈기"
@@ -3019,6 +3223,14 @@ msgstr "*끄응*"
 #. data/road_events.json: guards_fishing.title (an event on the road; kid friendly, plain words)
 msgid "Guards gone fishing"
 msgstr "낚시하는 경비병"
+
+#. data/restaurants.json: gyut_wrap.about (what the dish is)
+msgid "Gyut berries and black honey in a wrap the size of a fist."
+msgstr "귯 열매와 검은 꿀을 주먹만 한 랩에 싼 것."
+
+#. data/restaurants.json: gyut_wrap.name (a dish from the World Lore, served at Freeish, Deltacross)
+msgid "Gyut Wrap"
+msgstr "귯 랩"
 
 #. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Go on, bite. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "G’on’—bi’e’"
@@ -3096,6 +3308,10 @@ msgstr "항구 빨강 칠"
 
 msgid "Hard"
 msgstr "어려움"
+
+#. data/restaurants.json: hard_mud.name (a dish from the World Lore, served at Sanbi, Flatland)
+msgid "Hard Mud"
+msgstr "단단한 진흙"
 
 msgid "Harder fights."
 msgstr "싸움이 더 어려워요."
@@ -3179,6 +3395,10 @@ msgstr "해시 카르코이"
 msgid "Hash Kasabodi"
 msgstr "해시 카사보디"
 
+#. data/fish.json: hash_kumurso.name
+msgid "Hash Kumurso"
+msgstr "해시 쿠무르소"
+
 #. data/fish.json: hash_luchuka.name
 msgid "Hash Luchuka"
 msgstr "해시 루추카"
@@ -3215,9 +3435,17 @@ msgstr "해시 피라스파"
 msgid "Hash Piratu"
 msgstr "해시 피라투"
 
+#. data/fish.json: hash_rakili.name
+msgid "Hash Rakili"
+msgstr "해시 라킬리"
+
 #. data/fish.json: hash_rusiara.name
 msgid "Hash Rusiara"
 msgstr "해시 루시아라"
+
+#. data/fish.json: hash_salauo.name
+msgid "Hash Salauo"
+msgstr "해시 살라우오"
 
 #. data/fish.json: hash_samiena.name
 msgid "Hash Samiena"
@@ -3308,6 +3536,14 @@ msgstr "앞서가기"
 msgid "Heading back to %s"
 msgstr "%s(으)로 돌아가는 중"
 
+#. data/restaurants.json: cocona_stew.name (a dish from the World Lore, served at Wingarest)
+msgid "Hearty Cocona Stew"
+msgstr "푸짐한 코코나 스튜"
+
+#. data/gear.json: tackle_heat_leader.name
+msgid "Heat-proof leader"
+msgstr "내열 목줄"
+
 #. data/gear.json: weights.heavy.name
 msgid "Heavy"
 msgstr "무거움"
@@ -3346,6 +3582,11 @@ msgstr "오’늘’숨’었’어’"
 msgid "Hifuna"
 msgstr "히푸나"
 
+#. data/fish.json: kumurso.region
+#. data/fish.json: hash_kumurso.region
+msgid "Hifuna's lakes and the top of Lukewarm Lake"
+msgstr "히푸나의 호수들과 루크웜 호수 북쪽"
+
 #. data/fish.json: hash_karkoi.lore
 #. data/fish.json: hash_hotasol.lore
 #. data/fish.json: hash_galokamp.lore
@@ -3373,6 +3614,9 @@ msgstr "히푸나"
 #. data/fish.json: hash_bozumola.lore
 #. data/fish.json: hash_piratu.lore
 #. data/fish.json: hash_lyngame.lore
+#. data/fish.json: hash_rakili.lore
+#. data/fish.json: hash_salauo.lore
+#. data/fish.json: hash_kumurso.lore
 msgid "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof."
 msgstr "히푸나의 독이 물속에 스며들었어요: 더 크고, 비뚤어지고, 사나워요. 아무도 먹지 않아요. 현상금 게시판은 증거에 돈을 줘요."
 
@@ -3381,6 +3625,10 @@ msgstr "높음"
 
 msgid "High contrast"
 msgstr "고대비"
+
+#, c-format
+msgid "His %s has %d of %d left."
+msgstr "그의 %s: %d / %d 남음."
 
 msgid "His Egua carries him for free."
 msgstr "그의 에구아가 그를 공짜로 태워 줘요."
@@ -3583,6 +3831,10 @@ msgstr "가’방’으’로’들’어’가’"
 #. data/junk.json: junk_iron_ring.name (junk or treasure from the World Lore)
 msgid "Iron Ring"
 msgstr "쇠반지"
+
+#. data/fish.json: salauo.lore
+msgid "It comes out of the Boiling Lake already cooked. Just don't grab it with your bare hands, or you're the one who's cooked."
+msgstr "보일링 호수에서 나올 때 이미 익어 있어요. 다만 맨손으로 잡지 마요. 안 그러면 익는 건 당신이에요."
 
 msgid "It doesn't fit there"
 msgstr "거기엔 안 들어가요"
@@ -3800,6 +4052,10 @@ msgstr "가는 길에 얼마나 기다리는지 알아요."
 
 msgid "Knows what waits on the way."
 msgstr "가는 길에 무엇이 기다리는지 알아요."
+
+#. data/fish.json: kumurso.name
+msgid "Kumurso"
+msgstr "쿠무르소"
 
 #. data/places.json: SweetLake.water
 msgid "Lake"
@@ -4027,6 +4283,10 @@ msgstr "먼 길"
 msgid "Longing for Sun Hotel"
 msgstr "롱잉 포 선 호텔"
 
+#. data/restaurants.json: lonllow_breadcake.name (a dish from the World Lore, served at Endlessfog)
+msgid "Lonllow Breadcake"
+msgstr "론로 빵 케이크"
+
 #. data/inns.json: names.Endlessfog.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Lonllow Breadcake Inn"
 msgstr "론로 브레드케이크 인"
@@ -4093,6 +4353,10 @@ msgstr "해냈다"
 
 msgid "Made it!"
 msgstr "해냈다!"
+
+#. data/restaurants.json: sweetlake_water.about (what the dish is)
+msgid "Made up by a snake oil salesman to take rich people's money. It's water."
+msgstr "부자들 돈을 뜯으려고 약장수가 지어낸 것. 그냥 물이다."
 
 #. data/fish.json: magatum.name
 msgid "Magatum"
@@ -4175,6 +4439,14 @@ msgstr "발’이’…"
 msgid "Ma’han’s’shak’n’"
 msgstr "손’이’떨’려’"
 
+#. data/restaurants.json: black_mead.about (what the dish is)
+msgid "Mead made from Black Honey."
+msgstr "검은 꿀로 빚은 미드."
+
+#. data/restaurants.json: blood_sausage.about (what the dish is)
+msgid "Meat and seasoning in Blood's wavy sausage."
+msgstr "블러드의 물결 모양 소시지에 든 고기와 양념."
+
 #. data/fish.json: medgarupa.name
 msgid "Medgarupa"
 msgstr "메드가루파"
@@ -4237,6 +4509,19 @@ msgstr "이곳 상인들은 가끔 공짜 동승을 제안해요."
 #, c-format
 msgid "Met, not caught: %s."
 msgstr "만났지만 낚지는 않았다: %s."
+
+#. data/places.json: Midridge.name
+msgid "Midridge"
+msgstr "미드리지"
+
+#. data/fish.json: rakili.region
+#. data/fish.json: hash_rakili.region
+msgid "Midridge Ponds"
+msgstr "미드리지 연못"
+
+#. data/places.json: Sundeath.water
+msgid "Midridge Ponds, at the desert's edge"
+msgstr "사막 끝의 미드리지 연못"
 
 #. data/waters.json: S3.name
 msgid "Midwater"
@@ -4557,6 +4842,9 @@ msgstr "그 탭에는 자리가 없어요"
 msgid "No room in the backpack for it."
 msgstr "배낭에 넣을 자리가 없어요."
 
+msgid "No room in the backpack."
+msgstr "배낭에 자리가 없다."
+
 msgid "No room in the backpack: it waits in the hand."
 msgstr "배낭에 자리가 없어요: 손에 들고 있어요."
 
@@ -4587,10 +4875,6 @@ msgstr "아무도 안 사요: 버리세요"
 
 msgid "None"
 msgstr "없음"
-
-#. data/places.json: Sundeath.water
-msgid "None (desert edge)"
-msgstr "없음 (사막 가장자리)"
 
 #. data/places.json: Gandew.water
 msgid "None (desert)"
@@ -4869,6 +5153,10 @@ msgstr "한 손 플레이"
 msgid "One’mor’hill’…"
 msgstr "언’덕’하’나’더’…"
 
+#, c-format
+msgid "Only a %s rod or better can fish here."
+msgstr "%s 낚싯대 이상만 여기서 낚시할 수 있어요."
+
 msgid "Only a heavy sapphire rod can hold a legend."
 msgstr "전설의 물고기는 무거운 사파이어 낚싯대만 버틸 수 있어요."
 
@@ -4919,6 +5207,10 @@ msgstr "아더사이드 해협"
 #. data/fish.json: hash_medgarupa.region
 msgid "Otherside Strait and Aldemeri Reach"
 msgstr "아더사이드 해협과 알데메리 리치"
+
+#. data/places.json: Sandwich.water
+msgid "Otherside Strait, off the island"
+msgstr "아더사이드 해협, 섬 앞바다"
 
 msgid "Ouch!"
 msgstr "아야!"
@@ -5134,6 +5426,10 @@ msgstr "집기"
 msgid "Picked: %s"
 msgstr "고른 것: %s"
 
+#. data/restaurants.json: pickled_winga_eggs.name (a dish from the World Lore, served at Wingarest)
+msgid "Pickled Winga Eggs"
+msgstr "Winga 알 절임"
+
 #. data/styles.json: coral.about (a look sold at a style shop)
 msgid "Pink coral keys with sand in the corners, from the islands."
 msgstr "모서리에 모래가 낀 분홍 산호 키. 섬에서 왔어요."
@@ -5281,6 +5577,14 @@ msgstr "프타이나"
 msgid "*ptoo*"
 msgstr "*퉤*"
 
+#. data/restaurants.json: purplebread_sandworm.name (a dish from the World Lore, served at Sundeath)
+msgid "Purplebread with Sandworm"
+msgstr "샌드웜을 곁들인 퍼플브레드"
+
+#, c-format
+msgid "Purse: %s"
+msgstr "지갑: %s"
+
 #. data/road_events.json: sandstorm: a choice (a button)
 msgid "Push on through!"
 msgstr "뚫고 지나가!"
@@ -5302,6 +5606,10 @@ msgstr "품질"
 #. data/gear.json: tackle_quality_bobber.name
 msgid "Quality bobber"
 msgstr "품질 찌"
+
+#. data/restaurants.json: quick_cake.name (a dish from the World Lore, served at Triangle)
+msgid "Quick Cake"
+msgstr "퀵 케이크"
 
 msgid "Quick hook!"
 msgstr "빠른 챔질!"
@@ -5329,6 +5637,10 @@ msgstr "비가 그대로 흘러내려요. 시노이는 뽀송하게 푹 쉬고 �
 msgid "Raised blue keys, like glass worn smooth by the sea."
 msgstr "바다에 닳아 매끈해진 유리 같은, 도톰한 파란 키."
 
+#. data/fish.json: rakili.name
+msgid "Rakili"
+msgstr "라킬리"
+
 #. data/junk.json: junk_rakuja_gel.name (junk or treasure from the World Lore)
 #. data/crafting.json: rakuja_gel.name (a recipe: something Sinoi makes out of junk)
 msgid "Rakuja Gel"
@@ -5343,6 +5655,10 @@ msgstr "릴에 라쿠자 젤: 이번 낚시가 끝날 때까지 눈 때문에 �
 #. data/junk.json: junk_rakuja_vine.name (junk or treasure from the World Lore)
 msgid "Rakuja Vine"
 msgstr "라쿠자 덩굴"
+
+#. data/restaurants.json: boiling_ramen.about (what the dish is)
+msgid "Ramen cooked on the hottest geyser, with local seasonings, and meat, game or fish."
+msgstr "가장 뜨거운 간헐천에서 끓인 라멘. 현지 양념과 고기, 사냥감, 생선을 넣는다."
 
 #. data/gear.json: tackle_curiosity_lure.about
 msgid "Rare fish bite more often."
@@ -5441,6 +5757,13 @@ msgid "Reels"
 msgstr "릴"
 
 #, c-format
+msgid "Refill it for %s"
+msgstr "%s에 다시 채우기"
+
+msgid "Refilled."
+msgstr "다시 채웠다."
+
+#, c-format
 msgid "Region: %s"
 msgstr "지역: %s"
 
@@ -5465,6 +5788,9 @@ msgstr "해질녘까지 쉬기"
 #, c-format
 msgid "Rest until dusk: %s"
 msgstr "해질녘까지 쉬기: %s"
+
+msgid "Restaurant"
+msgstr "식당"
 
 msgid "Restore my save"
 msgstr "내 저장 복원"
@@ -5528,6 +5854,7 @@ msgstr "강돌"
 
 #. data/places.json: Old Fuhrair.water
 #. data/places.json: Freeish.water
+#. data/places.json: Midridge.water
 msgid "Rivers"
 msgstr "강"
 
@@ -5786,6 +6113,10 @@ msgstr "돛단 작은 배"
 msgid "Sailors keep a live Ambiru in a barrel on deck. When it starts thrashing, they turn back to port: the storm comes in two days."
 msgstr "선원들은 갑판의 통에 살아 있는 암비루를 길러요. 몸부림치기 시작하면 항구로 돌아가요. 이틀 뒤 폭풍이 와요."
 
+#. data/fish.json: salauo.name
+msgid "Salauo"
+msgstr "살라우오"
+
 #. data/road_lines.json: Sinoi mumbles on the road (boat). It means: Salt in my mouth. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Sal’in’ma’mout’"
 msgstr "입’에’소’금’기’"
@@ -5816,6 +6147,10 @@ msgstr "산비 만"
 msgid "Sanbi Bay and Midwater"
 msgstr "산비 만과 미드워터"
 
+#. data/restaurants.json: sanbi_beer.name (a dish from the World Lore, served at Sanbi)
+msgid "Sanbi Beer"
+msgstr "산비 맥주"
+
 #. data/styles.json: bluish.name (a look sold at a style shop)
 msgid "Sanbi Bluish"
 msgstr "산비 블루"
@@ -5829,6 +6164,10 @@ msgstr "산비 부두"
 #. data/fish.json: hash_sanbi.region
 msgid "Sanbi Dockyard"
 msgstr "산비 조선소"
+
+#. data/restaurants.json: fried_fish_balls.about (what the dish is)
+msgid "Sanbi fish dried, ground, mixed with Domar flour and fried: ten balls on a wooden stick."
+msgstr "산비 생선을 말려 갈고 도마르 가루와 섞어 튀긴 것: 나무 꼬치에 열 알."
 
 #. data/spots.json: boats.sanbi_boat.name
 msgid "Sanbi fishing boat"
@@ -5854,6 +6193,10 @@ msgstr "샌들 랙 호스텔"
 #. data/road_events.json: sandstorm.title (an event on the road; kid friendly, plain words)
 msgid "Sandstorm"
 msgstr "모래 폭풍"
+
+#. data/places.json: Sandwich.name
+msgid "Sandwich"
+msgstr "샌드위치"
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Sannday"
@@ -6174,6 +6517,13 @@ msgstr "시노이는 매일 아침 알아서 스틴 한 묶음을 씹는다. 없
 msgid "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log. Grab the bubbles for a boost."
 msgstr "시노이가 달려 나가요. 왼쪽이나 오른쪽으로 밀어 길을 바꿔 가로막는 것을 피하고, 위로 밀어 통나무를 넘어요. 거품을 잡으면 빨라져요."
 
+msgid "Sinoi eats his food, he doesn't sell it"
+msgstr "시노이는 음식을 먹지, 팔지 않는다"
+
+#, c-format
+msgid "Sinoi eats the %s: +%d energy."
+msgstr "시노이가 %s을(를) 먹었다: 기력 +%d."
+
 #, c-format
 msgid "Sinoi eats the grilled %s."
 msgstr "시노이가 구운 %s을(를) 먹는다."
@@ -6195,6 +6545,9 @@ msgstr "시노이가 가진 게 너무 적어서 빌려줄 수 없어요."
 #, c-format
 msgid "Sinoi heads on to %s."
 msgstr "시노이가 %s(으)로 계속 가요."
+
+msgid "Sinoi is already full of energy."
+msgstr "시노이의 기력은 이미 가득하다."
 
 #, c-format
 msgid "Sinoi is back in %s."
@@ -6749,6 +7102,10 @@ msgstr "늪, 수로"
 msgid "Swap the sticks: %s"
 msgstr "스틱 바꾸기: %s"
 
+#. data/restaurants.json: purplebread_sandworm.about (what the dish is)
+msgid "Sweet and nutty: fruit and meat on a stick."
+msgstr "달콤하고 고소하다: 과일과 고기 꼬치."
+
 #, c-format
 msgid "\"Sweet girl you have. Sleeps like a stone. Pay us everything by %s, or next time we take her.\""
 msgstr "\"딸이 참 귀엽더군. 돌처럼 푹 자던데. %s까지 다 갚아. 아니면 다음엔 데려간다.\""
@@ -6763,6 +7120,7 @@ msgid "Sweetlake and Freeish Bay"
 msgstr "스위트레이크와 프리이시 만"
 
 #. data/junk.json: junk_sweetlake_bottled_water.name (junk or treasure from the World Lore)
+#. data/restaurants.json: sweetlake_water.name (a dish from the World Lore, served at SweetLake)
 msgid "Sweetlake Bottled Water"
 msgstr "스위트레이크 생수"
 
@@ -6804,6 +7162,9 @@ msgstr "재단사 가게"
 #. data/fish.json: tainhamu.name
 msgid "Tainhamu"
 msgstr "타이냐무"
+
+msgid "Take away"
+msgstr "포장"
 
 #, c-format
 msgid "Take out %s"
@@ -6891,6 +7252,10 @@ msgstr "박자에 맞춰 눌러요"
 msgid "Tarukapa"
 msgstr "타루카파"
 
+#. data/restaurants.json: quick_cake.about (what the dish is)
+msgid "Tastes amazing, but passes through you incredibly quick."
+msgstr "맛은 끝내주지만, 믿을 수 없이 빨리 몸을 통과한다."
+
 #. data/places.json: Tastyleaf.name
 msgid "Tastyleaf"
 msgstr "테이스티리프"
@@ -6940,6 +7305,10 @@ msgstr "%s이(가) 새까맣게 탔다."
 #, c-format
 msgid "The %s didn't come out: what went into it is lost."
 msgstr "만들지 못했어요 (%s): 들어간 재료는 사라졌어요."
+
+#, c-format
+msgid "The %s goes in his backpack, for the next fishing trip."
+msgstr "%s을(를) 배낭에 넣었다. 다음 낚시에 먹으려고."
 
 #. data/fight_modes.json: harpoon_swing.hint
 msgid "The aim sways over the fish below, side to side or sweeping off one edge and back in the other. Press Launch harpoon when it's over the fish's middle."
@@ -7044,6 +7413,10 @@ msgstr "최고의 스위트룸과 왕실 연회."
 #. data/fight_modes.json: river_run.hint
 msgid "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log. Grab the bubbles."
 msgstr "물고기가 강을 따라 쏜살같이 내려가요. 왼쪽이나 오른쪽으로 밀어 길을 바꿔 바위를 피하고, 위로 밀어 줄을 통나무 위로 들어요. 거품을 잡아요."
+
+#. data/fish.json: kumurso.lore
+msgid "The fish Hifuna can't kill. It glows faintly green at night, which is never a good sign."
+msgstr "히푸나도 못 죽이는 물고기. 밤이면 희미하게 초록빛을 내는데, 그게 좋은 징조였던 적은 없어요."
 
 #. data/true_king.json: the True Sanbi King's encounter (scene, scene)
 msgid "The float goes still. The Time Keeper stops. The water goes dark under the boat."
@@ -7243,6 +7616,9 @@ msgstr "밤의 납치, 그리고 게임 오버"
 
 msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
 msgstr "타임 키퍼는 반 타임헝크 단위로 시간을 알려 줘요. 낚시하고 입질을 기다리는 동안 흘러가요: 몬나로부터는 밤이고, 해시 물고기처럼 더 어려운 물고기가 잡히며 더 비싸게 팔려요. 시계를 탭하면 더 볼 수 있어요."
+
+msgid "The town's own dishes, from the World Lore. A meal here gives energy back now; a snack taken away is eaten during the next fishing trip."
+msgstr "이 마을만의 요리, 세계관 설정에서. 여기서 먹으면 바로 기력이 돌아오고, 포장한 간식은 다음 낚시 중에 먹는다."
 
 msgid "The True King's blessing"
 msgstr "진정한 왕의 축복"
@@ -7494,6 +7870,10 @@ msgstr "너무 무거워요! 줄이 끊어졌어요"
 
 msgid "Too hot for Sinoi. He'll never go there."
 msgstr "시노이에게는 너무 더워요. 그는 절대 그곳에 가지 않아요."
+
+#. data/fish.json: salauo.description
+msgid "Too hot to hold for long: quick taps, never a long grip, then reel it out of the boil."
+msgstr "너무 뜨거워 오래 못 쥐어요: 빠르게 탭하고, 절대 길게 누르지 말고, 끓는 물에서 감아올려요."
 
 msgid "Too long"
 msgstr "너무 길어요"
@@ -7818,6 +8198,9 @@ msgstr "웜 애시 호스텔"
 #. data/fish.json: hash_bozumola.description
 #. data/fish.json: hash_piratu.description
 #. data/fish.json: hash_lyngame.description
+#. data/fish.json: hash_rakili.description
+#. data/fish.json: hash_salauo.description
+#. data/fish.json: hash_kumurso.description
 msgid "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder."
 msgstr "히푸나의 독에 뒤틀렸어요. 더 크고 더 사나우며, 싸움의 모든 단계가 더 어려워요."
 
@@ -8072,6 +8455,14 @@ msgstr "승 %d 패 %d 연속 %d Lv %.1f"
 msgid "Won %d, lost %d"
 msgstr "%d승 %d패"
 
+#. data/restaurants.json: honey_aged_cheese.about (what the dish is)
+msgid "Wooly cheese left in Sweetlake's black honey vaults for about three months."
+msgstr "스위트레이크의 검은 꿀 저장고에서 석 달쯤 숙성한 울리 치즈."
+
+#. data/restaurants.json: wooly_filet.name (a dish from the World Lore, served at Forway)
+msgid "Wooly Filet Mignon"
+msgstr "울리 필레 미뇽"
+
 #, c-format
 msgid "Word from %s"
 msgstr "%s에서 온 소식"
@@ -8107,6 +8498,10 @@ msgstr "엮은 배낭"
 #. data/road_events.json: wozen_pack.text (an event on the road; kid friendly, plain words)
 msgid "Wozens circle Sinoi's camp, sniffing at the fish in his backpack."
 msgstr "워젠들이 시노이의 야영지를 맴돌며 배낭 속 물고기 냄새를 맡아요."
+
+#. data/restaurants.json: wooly_filet.about (what the dish is)
+msgid "Wrapped in smoked Bagarisa bacon: one of the most expensive dishes around."
+msgstr "훈제 바가리사 베이컨으로 감쌌다: 가장 비싼 요리 중 하나."
 
 msgid "Wrong"
 msgstr "틀림"

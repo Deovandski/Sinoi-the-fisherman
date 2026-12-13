@@ -562,6 +562,9 @@ func _build_popup() -> void:
 	x.visible = not (docked() and _selected == _map.here)
 	head.add_child(x)
 	_box.add_child(head)
+	# A fishing spot (issue #708): all he can do there is fish and sleep.
+	if str(place.get("kind", "")) == "fishing_spot":
+		_box.add_child(_small(tr("Fishing spot: all Sinoi can do here is fish and sleep.")))
 	# A place he won't go to: only him reacting and why (issue #200). (An
 	# older save can have him there already: then it's just where he is.)
 	if Travel.off_limits(_selected) and _selected != _map.here:
@@ -965,8 +968,22 @@ func _build_places() -> void:
 	stop.add_theme_constant_override("separation", 3)
 	var home := Inn.at_home(SaveManager.data)
 	stop.add_child(_place_button("home" if home else "inn", tr("Sleep at home (free)") if home else tr("Inn"), tr("Sleep"), func(): InnScreen.go_to_bed(self)))
+	# A restaurant (issue #712): the town's own dishes from the World Lore.
+	if Food.has_restaurant(_selected) and _selected == str(SaveManager.data.get("location", "")):
+		stop.add_child(_place_button("eat", tr("Restaurant"), tr("Eat"), _open_restaurant))
 	stop.add_child(_place_button("craft", tr("Craft"), tr("Craft"), _open_craft))
 	_box.add_child(stop)
+
+
+## The town's restaurant over the map (issue #712). Closing it shows his
+## energy, purse and backpack as the meal left them.
+func _open_restaurant() -> void:
+	var r := RestaurantPanel.open(self, _selected)
+	r.closed.connect(func():
+		_refresh_status()
+		_refresh_pack_count()
+		_build_popup()
+		_place_popup.call_deferred())
 
 
 ## The craft bench over the map (issue #351). Closing it shows his energy
@@ -1217,7 +1234,9 @@ func _on_fishing_chosen(place: String, fishing: Dictionary) -> void:
 		get_tree().change_scene_to_file(Trip.scene_after_sleep(str(result.outcome)))
 		return
 	_build_popup()
-	if result.reason == "tired":
+	if result.reason == "gear":
+		_box.add_child(_small(Gear.missing_text(fishing, str(result.get("missing", "")))))
+	elif result.reason == "tired":
 		_box.add_child(_small(tr("Sinoi is out of energy. Sleep first.")))
 		var sleep := Button.new()
 		sleep.text = tr("Sleep")

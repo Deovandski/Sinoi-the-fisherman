@@ -60,8 +60,9 @@ static func loans(save: Dictionary) -> Dictionary:
 
 # --- Forway ----------------------------------------------------------------------
 
+## A village has none (issue #710; Deovandski: "no Forway embassy, loan shark, tailor").
 static func has_embassy(place: String) -> bool:
-	return not Travel.place(place).is_empty() and not (config().get("forway", {}).get("no_embassy", []) as Array).has(place)
+	return not Travel.place(place).is_empty() and not Travel.is_village(place) and not (config().get("forway", {}).get("no_embassy", []) as Array).has(place)
 
 
 static func forway_amounts() -> Array:
@@ -148,9 +149,10 @@ static func _sharks() -> Dictionary:
 	return config().get("sharks", {})
 
 
-## A loan shark works every region with a market.
+## A loan shark works every region with a market, but not in a village
+## (issue #710).
 static func has_shark(place: String) -> bool:
-	return Market.has_market(place) and Market.region(place) != ""
+	return Market.has_market(place) and Market.region(place) != "" and not Travel.is_village(place)
 
 
 static func shark_amounts() -> Array:

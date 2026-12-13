@@ -80,7 +80,8 @@ static func tiers_at(place: String) -> Array:
 		return all.slice(0, 1)
 	var named: Dictionary = config().get("names", {}).get(place, {})
 	if named.is_empty():
-		return all
+		# A village has only the inns named for it: none, unless named (#710).
+		return [] if Travel.is_village(place) else all
 	return all.filter(func(t): return named.has(str(t.id)))
 
 

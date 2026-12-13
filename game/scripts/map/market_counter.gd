@@ -62,7 +62,7 @@ func _init(p_save: Dictionary, p_place: String) -> void:
 func _stock() -> void:
 	var cols := maxi(mine.size.x, 8)
 	stalls = {"fish": Backpack.new(Vector2i(cols, ROWS))}
-	var offers := Gear.offers(mine)
+	var offers := Gear.offers(mine, 6, place)
 	for tab in GEAR_TABS:
 		var stall := Backpack.new(Vector2i(cols, ROWS))
 		for e in offers[tab]:
@@ -262,6 +262,8 @@ func move_up(piece: Dictionary, tab: String, cell := Vector2i(-1, -1), rot := -1
 			return TranslationServer.translate("No room on the counter")
 		up["selling"] = true
 		return ""
+	if Gear.kind_of(item) == "food":   # issue #712
+		return TranslationServer.translate("Sinoi eats his food, he doesn't sell it")
 	if Gear.is_gear(item):
 		return TranslationServer.translate("Sinoi keeps his gear")
 	if tab != "fish":

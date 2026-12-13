@@ -160,7 +160,7 @@ Deovandski (2026-12-03): every fish caught is XP (a Hash fish counts double). Le
 
 - **Energy:** +1 bar a point (up to 10 more).
 - **Bartering:** markets pay 5% more and loan rates are 1% lower a point (never under 1%).
-- **Fish sense:** each point gives a sense for one more fish (Karkoi, Bagnazu, Magatum, Sanbi, the Dock Sanbi, Sabala, Fihi, Ptaina, then the Hash variants; up to 13 points, one per fish): where and when it bites. From the first point it also senses whether the school biting at a place is **mostly young, mixed or mostly adult**, by day and at night (Deovandski, 2026-12-04, #45: "that will vary per day and per night. That way we add more reason for the sense skill"): after the badges in a place's pop-up, and before the badges while fishing. It shows under a place's pop-up on the Play map (Day and Night rows of fish badges), in the Journal ("Fish sense: Lake, day and night, only at Flatland"), and top right while fishing (badges of what Sinoi senses can bite there now).
+- **Fish sense:** each point gives a sense for one more fish (Karkoi, Bagnazu, Magatum, Sanbi, the Dock Sanbi, Sabala, Fihi, Ptaina, then the Hash variants; up to 15 points, five fish a point since #484 and #708): where and when it bites. From the first point it also senses whether the school biting at a place is **mostly young, mixed or mostly adult**, by day and at night (Deovandski, 2026-12-04, #45: "that will vary per day and per night. That way we add more reason for the sense skill"): after the badges in a place's pop-up, and before the badges while fishing. It shows under a place's pop-up on the Play map (Day and Night rows of fish badges), in the Journal ("Fish sense: Lake, day and night, only at Flatland"), and top right while fishing (badges of what Sinoi senses can bite there now).
   - **Hash fish here** (#254): from the first point, a place's night row also has a Hash fish chip, from the Hash band of its waters in the World Lore's water regions (`game/data/waters.json`, the commonest where a place has two): ▲ red in band 1 (most), ▲ orange in band 2, a dot in 3, ▼ in 4 and 5 (rarest), ✕ where none lives (Fost Run, kept clean by its Fost stone). Hold it for the sentence.
 
 - **Hooking** ([#674](https://github.com/Deovandski/Sinoi-the-fisherman/issues/674); Deovandski, 2026-12-12: "allowing Sinoi to go from scaring fish if he clicks on the bobber to making it faster for fish to hit", and "Every lost hook costs a energy bar but it becomes nothing as user levels up the new skill"): up to 4 points. A tap on a nibble while he watches his float (see "Watch the float" under Trips): at 0 points it scares the fish (the bite comes 2 s later), at 1 it does nothing, from 2 it brings the bite sooner (1, 1.5, then 2 s; never closer than a second), like Stardew Valley's tackle that brings bites sooner. A missed bite costs 1, ¾, ½, ¼ of an energy bar, then nothing.
@@ -718,7 +718,9 @@ Deovandski (2026-12-12): "True Sanbi King will never 'fight' Sinoi. If the user 
 
 Deovandski (2026-12-02): certain places hold certain items, another reason to travel. A tackle shop that only Cruro has, a bait only sold at Deltacross, a treasure only found off Endlessfog. Comes with gear ([#45](https://github.com/Deovandski/Sinoi-the-fisherman/issues/45)).
 
-## Gifts, quests and bonds (idea, later)
+## Gifts, quests and bonds (replaced)
+
+**Replaced** (Deovandski, 2026-12-13): "We shifted over to the heart system and selling to merchants etc. We could have built more story and characters, but decided to not go down that path because Sinoi is a lone wolf type." What follows is the old idea, kept for the record.
 
 Deovandski (2026-12-02): to unlock some things, give **treasures** (found while fishing) and/or fish to specific people.
 
@@ -729,7 +731,18 @@ Deovandski (2026-12-02): to unlock some things, give **treasures** (found while 
 
 ## Places with nothing to do yet
 
-Sundeath, Gandew, Hifuna and Bahyum have no water to fish (Bahyum: Deovandski, 2026-12-02; Sinoi fishes from Tolerideme instead). They stay on the map, but Sinoi never goes to any of them, or to Fuhrair, Old Fuhrair or Endlessboil: too dangerous, too cold or too hot ([#200](https://github.com/Deovandski/Sinoi-the-fisherman/issues/200), [chapter 09](09-world-map.md)). Something to do there comes later (errands, above).
+Gandew, Hifuna and Bahyum have no water to fish (Sundeath fishes the Midridge Ponds since [#708](https://github.com/Deovandski/Sinoi-the-fisherman/issues/708), and Endlessboil is a fishing spot) (Bahyum: Deovandski, 2026-12-02; Sinoi fishes from Tolerideme instead). They stay on the map, but Sinoi never goes to any of them, or to Fuhrair, Old Fuhrair or Endlessboil: too dangerous, too cold or too hot ([#200](https://github.com/Deovandski/Sinoi-the-fisherman/issues/200), [chapter 09](09-world-map.md)). Something to do there comes later (errands, above).
+
+## Restaurants: energy back mid-trip
+
+Deovandski (2026-12-13), on whether energy can be raised mid-trip by food or gear: "Food and gear. Both. Let's create a restaurant option, and have different places offer different options from the world lore." ([#712](https://github.com/Deovandski/Sinoi-the-fisherman/issues/712))
+
+- A town's pop-up has **Eat** beside Sleep and Craft, where the town serves food: its own dishes from the World Lore's Food/Drink lists (`game/data/restaurants.json`). Villages and fishing spots have no restaurant.
+- **Eat here:** energy bars back now, never past his full energy. Forway's Wooly Filet Mignon fills him up.
+- **Take away:** a snack goes in the backpack as a piece (`food_<dish>`) and he eats it during a fishing trip with the trip screen's **Eat** button (between bites, never in a fight). Markets never buy food.
+- **The gear that feeds him:** Waterfall's Finger Cake Pack, a leather package of six (68 pearls, the lore's price), feeds him six times and stays in the backpack once empty; Waterfall refills it for 42 (the lore's refill price).
+- Prices are the lore's where it gives one; the rest, and every dish's energy, are first guesses to tune in play.
+- Rules: `Food` (`scripts/map/food.gd`), `RestaurantPanel`. Tests: `test_restaurants.gd`.
 
 ## Save
 
@@ -737,5 +750,4 @@ The `play` section of the save ([save format](../SAVE_FORMAT.md)): whether the i
 
 ## Still open
 
-- Who gives quests, and what treasures are (ask Deo as gear and people come in).
-- Whether energy can be raised (food, gear) or bought back mid-trip.
+- What treasures are for, beyond selling them (ask Deo as gear and people come in).
