@@ -164,14 +164,15 @@ static func off_limits_why(id: String) -> String:
 
 
 ## A road Sinoi never takes (places.json travel.closed_roads; Deovandski,
-## 2026-12-13): why ("hot", "danger"), or "" if it's open. The desert between
-## Sundeath and Flatland, and the Bahyum road from Forway to Tolerideme.
+## 2026-12-13): its "why" ("sinoi": Sinoi himself does not travel there), or
+## "" if it's open. The desert between Sundeath and Flatland, and the Bahyum
+## road from Forway to Tolerideme.
 static func closed_road(a: String, b: String) -> String:
 	_load()
 	for c in _travel.get("closed_roads", []):
 		var pair: Array = c.get("between", [])
 		if pair.size() == 2 and ((pair[0] == a and pair[1] == b) or (pair[0] == b and pair[1] == a)):
-			return str(c.get("why", "danger"))
+			return str(c.get("why", "sinoi"))
 	return ""
 
 

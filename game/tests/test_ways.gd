@@ -263,7 +263,7 @@ func _test_reel() -> void:
 ## Closed roads (Deovandski, 2026-12-13, #777): never the desert between
 ## Sundeath and Flatland, never Forway to Tolerideme by Bahyum.
 func _test_closed_roads() -> void:
-	_check(Travel.closed_road("Sundeath", "Flatland") == "hot" and Travel.closed_road("Flatland", "Sundeath") == "hot", "the desert road is closed, both ways")
+	_check(Travel.closed_road("Sundeath", "Flatland") == "sinoi" and Travel.closed_road("Flatland", "Sundeath") == "sinoi", "the desert road is closed, both ways: Sinoi himself does not travel there")
 	_check(Travel.closed_road("Forway", "Bahyum") != "" and Travel.closed_road("Tolerideme", "Bahyum") != "", "so is the Bahyum road")
 	_check(Travel.closed_road("Forway", "Sanbi") == "", "other roads are open")
 	for pair in [["Sundeath", "Flatland"], ["Flatland", "Sundeath"], ["Forway", "Tolerideme"], ["Tolerideme", "Forway"], ["Gandew", "Sundeath"]]:
