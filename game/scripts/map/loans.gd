@@ -41,7 +41,7 @@ static func config() -> Dictionary:
 
 
 static func new_loans() -> Dictionary:
-	return {"forway": {}, "sharks": {}, "hidden_until": 0, "evasion": 0, "threatened": 0, "contacted": [], "pleas": {}, "asked": {}, "bought": {}}
+	return {"forway": {}, "sharks": {}, "hidden_until": 0, "evasion": 0, "threatened": 0, "contacted": [], "pleas": {}, "asked": {}, "bought": {}, "deals": 0, "first_deal": 0, "united": ""}
 
 
 static func loans(save: Dictionary) -> Dictionary:
@@ -184,7 +184,25 @@ static func biggest_shark(save: Dictionary) -> String:
 
 ## The loan in a region ({} if none): {"owed", "due_day", "late"}.
 static func shark_loan(save: Dictionary, region: String) -> Dictionary:
-	return loans(save).sharks.get(region, {})
+	return loans(save).sharks.get(_key(save, region), {})
+
+
+## Where a region's loan is kept: the region itself, or, once the sharks have
+## organized (issue #680), the one debt they all collect.
+static func _key(save: Dictionary, region: String) -> String:
+	var united := united_region(save)
+	return united if united != "" else region
+
+
+## The region holding the one debt every shark collects since they organized,
+## or "" (issue #680).
+static func united_region(save: Dictionary) -> String:
+	var u := str(loans(save).get("united", ""))
+	return u if u != "" and loans(save).sharks.has(u) else ""
+
+
+static func united(save: Dictionary) -> bool:
+	return united_region(save) != ""
 
 
 static func shark_owed(save: Dictionary, region: String) -> int:
@@ -200,7 +218,7 @@ static func shark_total(save: Dictionary) -> int:
 
 
 static func can_borrow_shark(save: Dictionary, region: String) -> bool:
-	return region != "" and shark_owed(save, region) == 0 and not threatened(save)
+	return region != "" and shark_owed(save, region) == 0 and not threatened(save) and not united(save)
 
 
 static func borrow_shark(save: Dictionary, region: String, amount: int) -> bool:
@@ -219,6 +237,7 @@ static func borrow_shark(save: Dictionary, region: String, amount: int) -> bool:
 
 ## Pays the shark in a region up to `amount` (all he has if -1); returns what was paid.
 static func pay_shark(save: Dictionary, region: String, amount := -1) -> int:
+	region = _key(save, region)   # organized, any shark collects the one debt
 	var owed := shark_owed(save, region)
 	var purse := int(save.get("pearls", 0))
 	var pay := mini(owed, purse if amount < 0 else mini(amount, purse))
@@ -231,6 +250,7 @@ static func pay_shark(save: Dictionary, region: String, amount := -1) -> int:
 		loans(save).sharks.erase(region)
 		(loans(save).get("bought", {}) as Dictionary).erase(region)   # a new loan starts at 20% again (issue #429)
 		if loans(save).sharks.is_empty():
+			loans(save).united = ""   # the one debt is paid: they're back to their own
 			loans(save).evasion = 0
 			# Every shark paid: the threat is over (issue #274).
 			loans(save).threatened = 0
@@ -300,28 +320,24 @@ static func plea_blocked(save: Dictionary, region: String, place: String) -> Str
 	return ""
 
 
-## How many days the Winga takes there and back between `place` and the
-## nearest place in a region (at least one).
+## A loan shark's home (issue #680): his region's capital, where his Winga
+## mail goes.
+static func shark_home(region: String) -> String:
+	return str(_sharks().get("home_by_region", {}).get(region, region.capitalize()))
+
+
+## How many days a plea takes from `place` to a region's shark and back: a
+## Winga to his home and back (issue #680; Deovandski: "it would take half as
+## many circles/days for a winga to travel the distance").
 static func reply_days(place: String, region: String) -> int:
-	var circles := INF
-	for p in Travel.places():
-		var id := str(p.id)
-		if Market.region(id) != region:
-			continue
-		if id == place:
-			circles = 0
-			break
-		var trip := Travel.find(place, id)
-		if not trip.is_empty():
-			circles = minf(circles, float(trip.circles))
-	if circles == INF:
-		circles = 20.0
-	return maxi(1, ceili(2.0 * circles / float(_plea().get("circles_per_day", 6))))
+	return Winga.round_trip(place, shark_home(region))
 
 
 ## The chance a region's shark says yes this time: tolerant at the start,
 ## less each time ('yes' in loans.json, by how many times he has asked).
 static func yes_chance(save: Dictionary, region: String) -> float:
+	if united(save):
+		return 0.0   # organized, they all say no (issue #680)
 	var odds: Array = _plea().get("yes", [0.9, 0.65, 0.4, 0.15])
 	return float(odds[mini(times_asked(save, region), odds.size() - 1)])
 
@@ -423,6 +439,7 @@ static func can_buy_time(save: Dictionary, region: String) -> bool:
 static func buy_time(save: Dictionary, region: String) -> int:
 	if not can_buy_time(save, region):
 		return 0
+	region = _key(save, region)
 	var price := buy_time_price(save, region)
 	var loan: Dictionary = loans(save).sharks[region]
 	save.pearls = int(save.get("pearls", 0)) - price
@@ -436,6 +453,102 @@ static func buy_time(save: Dictionary, region: String) -> int:
 	if threatened(save):
 		loans(save).threatened = int(loans(save).threatened) + buy_time_days()
 	return price
+
+
+# --- Deals between sharks (issue #680) ---------------------------------------------
+
+## Deovandski, 2026-12-12: "Offer the option on a loan shark to 'deal with'
+## another loan shark and get the debt paid of with the og loan shark at a
+## discount a new loan be set... But keep a tracker hidden in the background,
+## after about 2/3 times of this, the loan sharks will start to organize and
+## talk with each other, and then suddenly the debt will be universal".
+static func _deal() -> Dictionary:
+	return _sharks().get("deal", {})
+
+
+## What `other`'s shark takes to call it square: his debt times the discount.
+static func deal_price(save: Dictionary, other: String) -> int:
+	return ceili(shark_owed(save, other) * float(_deal().get("discount", 0.8)))
+
+
+## Can `region`'s shark (Sinoi owes him nothing) take over `other`'s debt?
+static func can_deal(save: Dictionary, region: String, other: String) -> bool:
+	return region != "" and other != region and not united(save) and not threatened(save) \
+		and not loans(save).sharks.has(region) and loans(save).sharks.has(other) and shark_owed(save, other) > 0
+
+
+## The regions whose debt `region`'s shark would take over.
+static func deals_offered(save: Dictionary, region: String) -> Array:
+	var out := []
+	for other in shark_regions():
+		if can_deal(save, region, str(other)):
+			out.append(str(other))
+	return out
+
+
+## `region`'s shark pays `other`'s at a discount, and Sinoi owes him that,
+## due in the usual days from today. Counts toward the sharks organizing.
+## Returns what he owes now (0: no deal).
+static func make_deal(save: Dictionary, region: String, other: String) -> int:
+	if not can_deal(save, region, other):
+		return 0
+	var amount := deal_price(save, other)
+	var l := loans(save)
+	var day := int(save.play.get("day", 1))
+	l.sharks.erase(other)
+	(l.get("bought", {}) as Dictionary).erase(other)
+	l.sharks[region] = {"owed": float(amount), "due_day": day + int(_sharks().get("days", 30)), "late": 0}
+	var met: Array = l.get("contacted", [])
+	if not met.has(region):
+		met.append(region)
+	l.contacted = met
+	l.deals = int(l.get("deals", 0)) + 1
+	if int(l.get("first_deal", 0)) == 0:
+		l.first_deal = day
+	if int(l.deals) >= organize_at(save):
+		_organize(save)
+	return amount
+
+
+## How many deals it takes before the sharks talk (2 or 3, hidden): picked by
+## the day of the first deal, so it's the same for the same choices.
+static func organize_at(save: Dictionary) -> int:
+	var opts: Array = _deal().get("organize_after", [2, 3])
+	if opts.is_empty():
+		return 999
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash("sharks-organize|%d" % int(loans(save).get("first_deal", 0)))
+	return int(opts[rng.randi() % opts.size()])
+
+
+## The sharks talk: every shark debt is one now, held by the region he owes
+## most, due on the earliest day, and any shark collects it.
+static func _organize(save: Dictionary) -> void:
+	var l := loans(save)
+	if l.sharks.is_empty():
+		return
+	var key := biggest_shark(save)
+	var total := 0.0
+	var due := 1 << 30
+	var late := 0
+	for region in l.sharks:
+		var loan: Dictionary = l.sharks[region]
+		total += float(loan.owed)
+		due = mini(due, int(loan.get("due_day", due)))
+		late = maxi(late, int(loan.get("late", 0)))
+	l.sharks = {key: {"owed": total, "due_day": due, "late": late}}
+	l.bought = {}
+	l.united = key
+	l.united_notice = true
+
+
+## The map tells him once that the sharks organized.
+static func united_notice(save: Dictionary) -> bool:
+	return bool(loans(save).get("united_notice", false))
+
+
+static func clear_united_notice(save: Dictionary) -> void:
+	loans(save).erase("united_notice")
 
 
 # --- Fake Skin (the nari gel; issue #268) --------------------------------------------------------------------
@@ -489,7 +602,9 @@ static func danger_score(save: Dictionary) -> float:
 			late = maxi(late, int(loans(save).sharks[region].get("late", 0)))
 	if overdue == 0:
 		return 0.0
-	return overdue / float(d.get("per_pearls_owed", 50)) + late * float(d.get("per_day_late", 2)) + int(loans(save).get("evasion", 0)) * float(d.get("per_evasion", 4))
+	var score := overdue / float(d.get("per_pearls_owed", 50)) + late * float(d.get("per_day_late", 2)) + int(loans(save).get("evasion", 0)) * float(d.get("per_evasion", 4))
+	# Organized, they're all after him (issue #680).
+	return score * (float(_deal().get("united_danger", 1.5)) if united(save) else 1.0)
 
 
 ## "" (no late loan), "low", "medium" or "high".

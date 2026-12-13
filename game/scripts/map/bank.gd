@@ -13,7 +13,7 @@ extends RefCounted
 ##   a few days later, collected at any embassy; the rest never return.
 ##
 ##   Bank.deposit(save, 50)
-##   Bank.withdraw(save, 20, "Sanbi")     # ready in two nights, at Sanbi
+##   Bank.withdraw(save, 20, "Sanbi")     # ready once a Winga has been to Forway and back
 ##   Bank.overnight(save)                 # interest, contracts (Trip.dawn)
 ##
 ## In the save, play.bank: {"stored": pearls (a float, interest included),
@@ -35,8 +35,14 @@ static func rate_text() -> String:
 	return ("%d%%" % roundi(p)) if is_equal_approx(p, roundf(p)) else ("%s%%" % String.num(p, 1))
 
 
-static func wait_days() -> int:
-	return int(config().get("wait_days", 2))
+## Nights before balls asked for at `place` can be collected: the embassy's
+## Winga to Forway and back (issue #680; Deovandski: "Forway is always back to
+## Forway for 'crosscheck'"), a day at Forway itself. With no place, the old
+## fixed wait.
+static func wait_days(place := "") -> int:
+	if place == "":
+		return int(config().get("wait_days", 2))
+	return Winga.round_trip(place, "Forway")
 
 
 static func amounts() -> Array:
@@ -76,7 +82,7 @@ static func deposit(save: Dictionary, amount := -1) -> int:
 
 
 ## Asks for `amount` (all of it with -1) at `place`'s embassy: it leaves
-## what's stored now and is ready there in wait_days() nights. Returns what
+## what's stored now and is ready there in wait_days(place) nights. Returns what
 ## was asked for.
 static func withdraw(save: Dictionary, amount: int, place: String) -> int:
 	var b := state(save)
@@ -85,7 +91,7 @@ static func withdraw(save: Dictionary, amount: int, place: String) -> int:
 		return 0
 	b.stored = maxf(float(b.stored) - n, 0.0)
 	var today := int(save.play.get("day", 1))
-	(b.out as Array).append({"amount": n, "place": place, "ready": today + wait_days()})
+	(b.out as Array).append({"amount": n, "place": place, "ready": today + wait_days(place)})
 	return n
 
 

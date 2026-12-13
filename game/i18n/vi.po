@@ -600,6 +600,9 @@ msgstr "Có một con White Roundie trên bờ!"
 msgid "A Winga brings a blue envelope with Forway's black seal: you're behind on your loan."
 msgstr "Một con Winga mang tới phong bì xanh có dấu niêm đen của Forway: bạn đang trễ khoản vay."
 
+msgid "A Winga drops a scrap of paper with four marks on it, one for each loan shark."
+msgstr "Một con Winga thả xuống mẩu giấy có bốn dấu, mỗi dấu cho một tay cho vay nặng lãi."
+
 #. data/road_events.json: wozen_pack.title (an event on the road; kid friendly, plain words)
 msgid "A Wozen pack"
 msgstr "Một bầy Wozen"
@@ -4916,6 +4919,14 @@ msgid "Owe Forway %s"
 msgstr "Nợ Forway %s"
 
 #, c-format
+msgid "\"Owe one of the others? I'll square it with him. He takes %d%% less from me, and you owe me instead, %d days from today.\""
+msgstr "\"Nợ một tên khác à? Để tao lo với hắn. Hắn lấy của tao ít hơn %d%%, còn mày nợ tao thay vào, trong %d ngày kể từ hôm nay.\""
+
+#, c-format
+msgid "Owed to them all: %s."
+msgstr "Nợ tất cả bọn chúng: %s."
+
+#, c-format
 msgid "Owed: %s"
 msgstr "Nợ: %s"
 
@@ -5989,6 +6000,11 @@ msgstr "Gửi"
 msgid "Send opens GitHub in your browser, with all of this filled in. Reports are public, and you need a GitHub account to post one."
 msgstr "Gửi sẽ mở GitHub trong trình duyệt của bạn, đã điền sẵn tất cả những điều này. Báo cáo là công khai, và bạn cần tài khoản GitHub để đăng."
 
+#, c-format
+msgid "Sent from here, the answer takes about %d day."
+msgid_plural "Sent from here, the answer takes about %d days."
+msgstr[0] "Gửi từ đây, phải chừng %d ngày mới có trả lời."
+
 #. data/fish.json: serrame.name
 msgid "Serrame"
 msgstr "Serrame"
@@ -6755,6 +6771,10 @@ msgstr "Rút %s"
 msgid "Take out all: %s"
 msgstr "Rút tất cả: %s"
 
+#, c-format
+msgid "Take over %s's debt: you owe %s"
+msgstr "Nhận khoản nợ của %s: bạn nợ %s"
+
 #. data/road_events.json: ptaina: a choice (a button)
 msgid "Take the wheel!"
 msgstr "Cầm lái!"
@@ -7134,6 +7154,9 @@ msgstr "Mùa và ngày theo lịch Vraki. Một ngày mới bắt đầu khi Sin
 msgid "The season changes which fish bite and what the weather is like. Tap to open the calendar."
 msgstr "Mùa thay đổi loại cá cắn câu và thời tiết. Chạm để mở lịch."
 
+msgid "The sharks have organized"
+msgstr "Bọn cho vay nặng lãi đã liên kết"
+
 msgid "The sharks threatened Itanema 8 days ago and he can't pay: three nights left before they take her."
 msgstr "Bọn cho vay nặng lãi đã đe dọa Itanema 8 ngày trước và ông không trả nổi: còn ba đêm trước khi chúng bắt cô bé đi."
 
@@ -7259,6 +7282,9 @@ msgstr "Thứ tệ nhất ở Lukewarm Lake, về đêm. Những cú giật đ�
 
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "Ở đây không có chợ. Một Cruro đổi cá lấy cá khác hoặc báu vật, vài lời mời mỗi ngày."
+
+msgid "They've talked. Every shark debt is one now, every shark collects it, and none of them deals or lends any more."
+msgstr "Chúng đã bàn với nhau. Mọi khoản nợ với bọn cho vay giờ là một, tên nào cũng đòi, và không tên nào còn thỏa thuận hay cho vay nữa."
 
 #. data/fish.json: karkoi.lore
 msgid "Thick around the Deltacross ferry, where a crossing costs 2 pearls and drinks float by in cocona shells."
@@ -7768,6 +7794,9 @@ msgstr "Chờ’…chờ’…"
 msgid "Wa’s’da’?"
 msgstr "Cái’gì’dzậy’?"
 
+msgid "\"We talked, the lot of us. It's one debt now, and every one of us collects it. No more deals, no more loans.\""
+msgstr "\"Bọn tao đã bàn với nhau, tất cả. Giờ chỉ còn một khoản nợ, và đứa nào trong bọn tao cũng đòi. Hết thỏa thuận, hết cho vay.\""
+
 #, c-format
 msgid "Weather: %d day ahead."
 msgid_plural "Weather: %d days ahead."
@@ -7813,8 +7842,9 @@ msgid "What were you doing? What did you expect?"
 msgstr "Bạn đang làm gì? Bạn mong điều gì?"
 
 #, c-format
-msgid "What you store grows %s a day, and bandits can't take it. Taking it out takes %d days while the embassy writes to Forway."
-msgstr "Số bạn gửi tăng %s mỗi ngày, và bọn cướp không lấy được. Rút ra mất %d ngày trong lúc đại sứ quán viết thư cho Forway."
+msgid "What you store grows %s a day, and bandits can't take it. Taking it out here takes %d day while a Winga flies to Forway and back."
+msgid_plural "What you store grows %s a day, and bandits can't take it. Taking it out here takes %d days while a Winga flies to Forway and back."
+msgstr[0] "Tiền gửi tăng %s mỗi ngày, và cướp không lấy được. Rút ở đây mất %d ngày trong lúc một con Winga bay tới Forway rồi về."
 
 msgid "What's this?"
 msgstr "Cái này là gì?"

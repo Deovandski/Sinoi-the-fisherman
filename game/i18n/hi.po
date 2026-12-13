@@ -602,6 +602,9 @@ msgstr "किनारे पर एक व्हाइट राउंडी �
 msgid "A Winga brings a blue envelope with Forway's black seal: you're behind on your loan."
 msgstr "एक विंगा फ़ॉरवे की काली मुहर वाला नीला लिफ़ाफ़ा लाती है: तुम्हारे क़र्ज़ की किस्त बकाया है।"
 
+msgid "A Winga drops a scrap of paper with four marks on it, one for each loan shark."
+msgstr "एक विंगा चार निशानों वाला कागज़ का टुकड़ा गिराती है, हर सूदखोर का एक।"
+
 #. data/road_events.json: wozen_pack.title (an event on the road; kid friendly, plain words)
 msgid "A Wozen pack"
 msgstr "वोज़ेन का झुंड"
@@ -4963,6 +4966,14 @@ msgid "Owe Forway %s"
 msgstr "फ़ॉरवे का बकाया %s"
 
 #, c-format
+msgid "\"Owe one of the others? I'll square it with him. He takes %d%% less from me, and you owe me instead, %d days from today.\""
+msgstr "\"किसी और का कर्ज़दार है? मैं उससे निपट लूँगा। वह मुझसे %d%% कम लेगा, और तू बदले में मेरा कर्ज़दार होगा, आज से %d दिन में।\""
+
+#, c-format
+msgid "Owed to them all: %s."
+msgstr "उन सबका बकाया: %s।"
+
+#, c-format
 msgid "Owed: %s"
 msgstr "बकाया: %s"
 
@@ -6040,6 +6051,12 @@ msgstr "भेजें"
 msgid "Send opens GitHub in your browser, with all of this filled in. Reports are public, and you need a GitHub account to post one."
 msgstr "भेजें दबाने पर ब्राउज़र में GitHub खुलता है, यह सब भरा हुआ। रिपोर्ट सार्वजनिक होती हैं, और भेजने के लिए GitHub खाता चाहिए।"
 
+#, c-format
+msgid "Sent from here, the answer takes about %d day."
+msgid_plural "Sent from here, the answer takes about %d days."
+msgstr[0] "यहाँ से भेजने पर जवाब आने में लगभग %d दिन लगेगा।"
+msgstr[1] "यहाँ से भेजने पर जवाब आने में लगभग %d दिन लगेंगे।"
+
 #. data/fish.json: serrame.name
 msgid "Serrame"
 msgstr "सेरामे"
@@ -6809,6 +6826,10 @@ msgstr "%s निकालो"
 msgid "Take out all: %s"
 msgstr "सब निकालो: %s"
 
+#, c-format
+msgid "Take over %s's debt: you owe %s"
+msgstr "%s का कर्ज़ अपने ऊपर लें: आप पर %s"
+
 #. data/road_events.json: ptaina: a choice (a button)
 msgid "Take the wheel!"
 msgstr "पतवार संभालो!"
@@ -7188,6 +7209,9 @@ msgstr "व्राकी कैलेंडर का मौसम और त�
 msgid "The season changes which fish bite and what the weather is like. Tap to open the calendar."
 msgstr "मौसम बदलता है कि कौन-सी मछलियाँ काँटा पकड़ती हैं और हवा-पानी कैसा है। कैलेंडर खोलने के लिए छुएँ।"
 
+msgid "The sharks have organized"
+msgstr "सूदखोर एक हो गए हैं"
+
 msgid "The sharks threatened Itanema 8 days ago and he can't pay: three nights left before they take her."
 msgstr "सूदख़ोरों ने 8 दिन पहले इटानेमा को धमकाया था और वह चुका नहीं सकता: उसे ले जाने से पहले तीन रातें बाक़ी हैं।"
 
@@ -7314,6 +7338,9 @@ msgstr "रात में ल्यूकवॉर्म झील की स�
 
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "यहाँ बाज़ार नहीं है। एक क्रूरो मछली के बदले दूसरी मछली या ख़ज़ाना देता है, दिन में कुछ सौदे।"
+
+msgid "They've talked. Every shark debt is one now, every shark collects it, and none of them deals or lends any more."
+msgstr "उन्होंने आपस में बात कर ली है। सूदखोरों का सारा कर्ज़ अब एक है, हर सूदखोर उसे वसूलता है, और अब कोई सौदा या कर्ज़ नहीं देता।"
 
 #. data/fish.json: karkoi.lore
 msgid "Thick around the Deltacross ferry, where a crossing costs 2 pearls and drinks float by in cocona shells."
@@ -7823,6 +7850,9 @@ msgstr "इंत’ज़ार’…इंत’ज़ार’…"
 msgid "Wa’s’da’?"
 msgstr "ये’क्या’है’?"
 
+msgid "\"We talked, the lot of us. It's one debt now, and every one of us collects it. No more deals, no more loans.\""
+msgstr "\"हमने बात कर ली, हम सबने। अब कर्ज़ एक ही है, और हम में से हर कोई उसे वसूलेगा। न और सौदे, न और कर्ज़।\""
+
 #, c-format
 msgid "Weather: %d day ahead."
 msgid_plural "Weather: %d days ahead."
@@ -7869,8 +7899,10 @@ msgid "What were you doing? What did you expect?"
 msgstr "आप क्या कर रहे थे? आपको क्या उम्मीद थी?"
 
 #, c-format
-msgid "What you store grows %s a day, and bandits can't take it. Taking it out takes %d days while the embassy writes to Forway."
-msgstr "जो आप जमा करते हैं वह हर दिन %s बढ़ता है, और डाकू उसे नहीं ले सकते। निकालने में %d दिन लगते हैं, जब तक दूतावास फ़ॉरवे को लिखता है।"
+msgid "What you store grows %s a day, and bandits can't take it. Taking it out here takes %d day while a Winga flies to Forway and back."
+msgid_plural "What you store grows %s a day, and bandits can't take it. Taking it out here takes %d days while a Winga flies to Forway and back."
+msgstr[0] "जो आप जमा करते हैं वह रोज़ %s बढ़ता है, और डाकू उसे नहीं ले सकते। यहाँ निकालने में %d दिन लगता है, जब तक विंगा फ़ॉरवे जाकर लौटती है।"
+msgstr[1] "जो आप जमा करते हैं वह रोज़ %s बढ़ता है, और डाकू उसे नहीं ले सकते। यहाँ निकालने में %d दिन लगते हैं, जब तक विंगा फ़ॉरवे जाकर लौटती है।"
 
 msgid "What's this?"
 msgstr "यह क्या है?"
