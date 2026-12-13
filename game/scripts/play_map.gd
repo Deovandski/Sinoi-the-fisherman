@@ -47,10 +47,10 @@ var _pack: PackOverlay
 var _bag: Backpack
 var _danger: DangerBar
 var _forway: ForwayCard
-var _journal_dot: Control   # on the Journal button while a quest has news (#723)
 var _sinoi_box: SinoiStatus   # Sinoi's status at the top left (issues #476, #640)
 var _battery: Battery         # Sinoi's battery card, top left (#804)
 var _device: Battery          # the device's own battery, top right (#804)
+var _journal_dot: Control   # on the Journal button while a quest has news (#723)
 var _popup: PanelContainer
 var _box: VBoxContainer
 var _selected := ""
