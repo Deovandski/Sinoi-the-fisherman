@@ -26,6 +26,7 @@ var _records := {}        # fish id -> {"best_size_cm", "best_quality"}
 var _rng := RandomNumberGenerator.new()
 
 var _picker: OptionButton
+var _season_button: Control
 var _stats: Label
 var _stage: FightStage
 var _scene: FishingScene
@@ -62,8 +63,8 @@ func _ready() -> void:
 	_scene.stage = _stage
 	# Landscape (the Steam Deck, issue #558): the box between Sinoi and the
 	# rest, as on a trip.
-	resized.connect(func(): FightLayout.fit(self, _stage, _scene, STAGE_TOP))
-	(func(): FightLayout.fit(self, _stage, _scene, STAGE_TOP)).call_deferred()
+	resized.connect(_fit)
+	_fit.call_deferred()
 
 	var names := PackedStringArray()
 	for e in _entries:
@@ -80,6 +81,7 @@ func _ready() -> void:
 	_stats = UiParts.status_row(self, 19, _copy_results)
 	# The season: the backgrounds and the fight box's colours (issue #173).
 	var season := UiParts.season_button(Seasons.now(SaveManager.data), _set_season)
+	_season_button = season
 	season.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	season.offset_left = -50
 	season.offset_right = -2
@@ -102,6 +104,17 @@ func _ready() -> void:
 	add_child(_dialog)
 	_dialog.chosen.connect(_on_dialog_closed)
 	_select.call_deferred(0)
+
+
+## The scene and the box (#552), starting under this screen's rows in
+## landscape, so they never cover the meter or the box's header (#686).
+func _fit() -> void:
+	if _stage == null:
+		return
+	var top := FightLayout.top_under(self, [_picker, _rod_button, _season_button], STAGE_TOP)
+	_stage.offset_top = top
+	_scene.scene_top = top
+	FightLayout.fit(self, _stage, _scene, top)
 
 
 func _select(index: int) -> void:

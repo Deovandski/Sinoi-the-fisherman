@@ -103,6 +103,12 @@ Deovandski, 2026-12-07, looking at Tap Tempo's corner arrows on the drum: "inste
 - **Other games** keep their arrows until they give their targets a zone.
 - **Above difficulty 7** the light turns off with the other guides (#384).
 
+## The box's header: every game's words in one place (#686)
+
+Deovandski (2026-12-12): "We need to standardize the text that appears on minigames to be on a "header" of the fight box so that nothing blocks it, and it is easily reable." Every mini-game's words now sit in one dark strip right on top of the box, as wide as it: the game's cue in the middle ("Back into the wave.", shrinking a size at a time to fit), and its newest pop ("Miss", "Perfect", "Snag!", "Wrong") at the start side, in its colour, fading. Pops no longer float over the play area, where a finger or a moving piece could hide them. A section's clock keeps its seconds at the header's end. On the Debug test screens in landscape, the box starts under the screen's own rows (`FightLayout.top_under`), so the pickers never cover the meter or the header. `FightStage._draw_header()`, `FightMode.last_pop()`.
+
+![The header on Debug › Mini-games in landscape, under the pickers, and on a phone](img/2026-12-12-fight-box-header.png)
+
 ## Controllers, the keyboard and the mouse (#520)
 
 Deovandski (2026-12-11, for the Steam release, #518): "we will aim for full compatibility", and "For the 'two finger games' have one of them auto play if it is a mouse so get it compatible". Touch stays first; the rest is added on top, in one place (`PadInput`, `scripts/autoload/pad_input.gd`).

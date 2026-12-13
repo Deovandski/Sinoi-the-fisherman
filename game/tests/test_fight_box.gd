@@ -20,6 +20,7 @@ func _initialize() -> void:
 	_test_looks()
 	_test_finger_colours()
 	_test_guides_off()
+	_test_header_686()
 	_test_beside()
 	if _failures == 0:
 		print("All fight box tests passed.")
@@ -268,6 +269,17 @@ func _test_beside() -> void:
 	stage.size = Vector2(180, 274)
 	_check(stage.box_rect() == tall, "back under the scene: the box as before")
 	stage.queue_free()
+
+
+## The box's header (#686): a mode's pops go there, newest first, and fade.
+func _test_header_686() -> void:
+	var m := FightCatalog.create("tap_tempo", 120.0)
+	_check(m.last_pop().is_empty(), "header: nothing to say at first")
+	m.pop(Vector2(10, 10), "Miss", FightMode.RED)
+	m.pop(Vector2(20, 10), "Perfect", FightMode.GREEN)
+	_check(m.last_pop()[0] == "Perfect" and (m.last_pop()[1] as Color) == FightMode.GREEN, "header: the newest pop, in its colour")
+	m.step(FightMode.POP_TIME + 0.05, {})
+	_check(m.last_pop().is_empty() or m.last_pop()[0] != "Perfect", "header: a pop fades after its time")
 
 
 func _check(ok: bool, what: String) -> void:
