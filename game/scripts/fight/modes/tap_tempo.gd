@@ -2,10 +2,10 @@ extends FightMode
 ## Tap Tempo: a drum, like Taiko no Tatsujin (Deovandski, 2026-12-02).
 ## Notes scroll along a lane at the top of the box towards the hit circle
 ## on its left. Hit the drum as each one arrives:
-## - cyan note: the drum's centre (the cyan circle);
-## - black note: the drum's edge (the black ring around it);
-## - big note, cyan with a black ring (harder levels): centre and edge at
-##   once, one finger on each;
+## - cyan note (L): the L circle (it was the drum's centre);
+## - black note (R): the R circle (it was the drum's edge);
+## - big note, cyan with a black ring (harder levels): L and R at once,
+##   one finger on each;
 ## - yellow drumroll: tap as fast as you can until it ends (the old
 ##   "Faster!" phase).
 ## A tap on the wrong part is a miss; a tap with no note near costs nothing.
@@ -13,6 +13,13 @@ extends FightMode
 ## sixteenth pairs and both-at-once notes join as the difficulty rises.
 ## Played right under the finger (no gap): the lane is above the drum, so
 ## the hand never covers what's coming.
+## The drum is a Venn diagram (issue #682; Deovandski, first for the mouse:
+## "we need have a ven diagram instead. and have a "L" and "R" on them and the
+## the incoming beats above it", then "have this mouse interface apply for all
+## modes. It makes more sense than the original idea from Taiko drums"): two
+## overlapping circles under the lane, L in the centre notes' cyan and R in the
+## edge notes' black. Tap L or R (a finger on each for a big note); a mouse's
+## left click plays L and its right click R; each note carries its letter.
 
 enum Kind { CENTER, EDGE, BOTH, ROLL }
 
@@ -59,14 +66,37 @@ func inner_radius() -> float:
 	return outer_radius() * 0.55
 
 
-## Which part of the drum a point is on: CENTER, EDGE, or -1 (off the drum).
+## The mouse's two circles (issue #682): L's and R's middles and radius.
+func venn_left() -> Vector2:
+	return drum_center() - Vector2(venn_offset(), 0.0)
+
+
+func venn_right() -> Vector2:
+	return drum_center() + Vector2(venn_offset(), 0.0)
+
+
+func venn_radius() -> float:
+	return minf(outer_radius() * 0.72, (side - 8.0) / 3.4)
+
+
+## How far each circle sits from the middle: they overlap by about a third.
+func venn_offset() -> float:
+	return venn_radius() * 0.62
+
+
+## Where a part is played: the outer side of L or R (never the overlap).
+func spot(kind: int) -> Vector2:
+	return venn_left() - Vector2(venn_radius() * 0.45, 0.0) if kind == Kind.CENTER else venn_right() + Vector2(venn_radius() * 0.45, 0.0)
+
+
+## Which part a point is on: L (CENTER), R (EDGE), or -1 (off both). The
+## overlap counts as the nearer one.
 func region(p: Vector2) -> int:
-	var d := p.distance_to(drum_center())
-	if d <= inner_radius():
-		return Kind.CENTER
-	if d <= outer_radius() + 6.0:
-		return Kind.EDGE
-	return -1
+	var dl := p.distance_to(venn_left())
+	var dr := p.distance_to(venn_right())
+	if minf(dl, dr) > venn_radius() + 6.0:
+		return -1
+	return Kind.CENTER if dl <= dr else Kind.EDGE
 
 
 # --- The chart ----------------------------------------------------------------------
@@ -160,10 +190,10 @@ func _next_note() -> Dictionary:
 	return {}
 
 
-## A mouse (#604): the left click plays the centre, the right click the
-## edge, wherever the pointer is (Braid the Rope plays on this too).
+## A mouse (#604): the left click plays L, the right click R, wherever the
+## pointer is.
 func mouse_spots() -> Dictionary:
-	return {MOUSE_BUTTON_LEFT: drum_center(), MOUSE_BUTTON_RIGHT: drum_center() + Vector2(0.0, -(inner_radius() + outer_radius()) / 2.0)}
+	return {MOUSE_BUTTON_LEFT: spot(Kind.CENTER), MOUSE_BUTTON_RIGHT: spot(Kind.EDGE)}
 
 
 func touch(_index: int, at: Vector2, pressed: bool) -> float:
@@ -255,17 +285,33 @@ func _draw_pad(canvas: CanvasItem, shadow: bool) -> void:
 			if x > lane.end.x + NOTE_RADIUS:
 				continue
 			_draw_note(canvas, Vector2(x, y), n.kind)
-	# The drum: a black edge around a cyan centre; a part lights up when hit.
-	var c := drum_center()
-	var outer := outer_radius()
-	var inner := inner_radius()
-	# A lit edge is one solid circle in its lit colour (issue #566): it used to
-	# be a see-through ring as wide as the edge, a hundred overlapping
-	# segments a phone's graphics chip blended on every tap, and it hitched.
-	canvas.draw_circle(c, outer, EDGE_LIT if time - _flash[Kind.EDGE] < FLASH else EDGE)
-	ring(canvas, c, outer, Color(1, 1, 1, 0.35), 1.0)
-	canvas.draw_circle(c, inner, CYAN if time - _flash[Kind.CENTER] >= FLASH else CYAN.lightened(0.5))
-	ring(canvas, c, inner, Color(1, 1, 1, 0.5), 1.0)
+			_draw_letters(canvas, Vector2(x, y), n.kind)
+	_draw_venn(canvas)
+
+
+## The Venn diagram (issue #682): L (the centre's cyan) and R (the
+## edge's black), overlapping, each lit when its button is pressed.
+func _draw_venn(canvas: CanvasItem) -> void:
+	var r := venn_radius()
+	var lit_l: bool = time - _flash[Kind.CENTER] < FLASH
+	var lit_r: bool = time - _flash[Kind.EDGE] < FLASH
+	canvas.draw_circle(venn_right(), r, EDGE_LIT if lit_r else EDGE)
+	canvas.draw_circle(venn_left(), r, Color(CYAN.lightened(0.5) if lit_l else CYAN, 0.85))
+	ring(canvas, venn_left(), r, Color(1, 1, 1, 0.6), 1.0)
+	ring(canvas, venn_right(), r, Color(1, 1, 1, 0.6), 1.0)
+	text(canvas, venn_left() - Vector2(r * 0.45, 0.0), "L", WHITE, 14)
+	text(canvas, venn_right() + Vector2(r * 0.45, 0.0), "R", WHITE, 14)
+
+
+## A note's letter for a mouse player: L, R, or both for a big note.
+static func _draw_letters(canvas: CanvasItem, at: Vector2, kind: int) -> void:
+	match kind:
+		Kind.CENTER:
+			text(canvas, at, "L", WHITE, 8)
+		Kind.EDGE:
+			text(canvas, at, "R", WHITE, 8)
+		Kind.BOTH:
+			text(canvas, at, "LR", WHITE, 7)
 
 
 static func _draw_note(canvas: CanvasItem, at: Vector2, kind: int) -> void:
@@ -294,21 +340,20 @@ func targets() -> Array:
 			rolling = true
 	# Each target lights its part of the drum (issue #411): the centre, or the
 	# whole rim ring, never corner arrows.
+	# The circle to tap lights up (issue #682).
+	var l := {"at": venn_left(), "radius": venn_radius() * 0.6, "zone": {"circle": [venn_left(), venn_radius()]}}
+	var r := {"at": venn_right(), "radius": venn_radius() * 0.6, "zone": {"circle": [venn_right(), venn_radius()]}}
 	if rolling:
-		return [{"at": drum_center(), "radius": inner_radius(), "zone": {"circle": [drum_center(), inner_radius()]}}]
+		return [l]
 	if next.is_empty() or next.t - time > num("preempt", 1.4) * 0.5:
 		return []
-	var c := drum_center()
-	var rim := {"at": c + Vector2((inner_radius() + outer_radius()) / 2.0, 0.0), "radius": (outer_radius() - inner_radius()) / 2.0,
-		"zone": {"ring": [c, inner_radius(), outer_radius()]}}
-	var middle := {"at": c, "radius": inner_radius() * 0.7, "zone": {"circle": [c, inner_radius()]}}
 	match next.kind:
 		Kind.CENTER:
-			return [middle]
+			return [l]
 		Kind.EDGE:
-			return [rim]
+			return [r]
 		Kind.BOTH:
-			return [middle, rim]
+			return [l, r]
 	return []
 
 
@@ -328,8 +373,8 @@ func autoplay(_delta: float) -> Dictionary:
 		if time >= float(u[0]):
 			touches.append([u[1], u[2], false])
 			_bot_ups.erase(u)
-	var c := drum_center()
-	var rim := c + Vector2((inner_radius() + outer_radius()) / 2.0, 0.0)
+	var c := spot(Kind.CENTER)
+	var rim := spot(Kind.EDGE)
 	for n in notes:
 		if not n.done and n.kind == Kind.ROLL and time >= n.t and time <= n.end and time >= _bot_roll and _bot_ups.is_empty():
 			_bot_roll = time + 0.08

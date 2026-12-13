@@ -211,11 +211,10 @@ func _test_beat_notes_apart() -> void:
 
 
 ## Where to tap the drum for a note kind (the middle of each part).
+## Where L (kind 0, the centre notes) or R (kind 1, the edge notes) is
+## played: the drum is a Venn diagram since #682.
 func _drum_at(mode: FightMode, kind: int) -> Vector2:
-	var c: Vector2 = mode.drum_center()
-	if kind == 1:  # EDGE
-		return c + Vector2(0, (mode.inner_radius() + mode.outer_radius()) / 2.0)
-	return c
+	return mode.spot(kind)
 
 
 ## Plays the drum for `seconds`. `how`: "right" hits every note with the right
@@ -261,7 +260,7 @@ func _drum(mode: FightMode, seconds: float, how: String) -> Array:
 
 func _test_tap_tempo() -> void:
 	var drum := FightCatalog.create("tap_tempo", SIDE, {"seed": 6})
-	_check(drum.region(_drum_at(drum, 0)) == 0 and drum.region(_drum_at(drum, 1)) == 1, "tap tempo: the drum has a centre and an edge")
+	_check(drum.region(_drum_at(drum, 0)) == 0 and drum.region(_drum_at(drum, 1)) == 1, "tap tempo: the drum has an L and an R (#682)")
 	_check(drum.region(Vector2(2, 2)) == -1, "tap tempo: the corner of the box is off the drum")
 	_check(FightCatalog.gap("tap_tempo") == 0.0, "tap tempo: played right under the finger (no gap)")
 	var right: Array = _drum(drum, 12.0, "right")

@@ -144,7 +144,7 @@ func _test_zone_lights() -> void:
 			if t.has("zone"):
 				shapes[(t.zone as Dictionary).keys()[0]] = true
 	_check(every, "every Tap Tempo target lights a zone")
-	_check(shapes.has("circle") and shapes.has("ring"), "the centre lights as a circle and the rim as a ring (%s)" % str(shapes.keys()))
+	_check(shapes.has("circle"), "L and R light as circles (the Venn, #682: %s)" % str(shapes.keys()))
 
 
 func _check(ok: bool, what: String) -> void:
