@@ -2,7 +2,7 @@
 
 An active, touch-first pixel-art fishing game set in the world of the [#HusbandOutWorld](https://github.com/Deovandski/HusbandOutWorld) series. Free, no ads, no in-app purchases, and open source.
 
-**Website and browser version:** https://deovandski.github.io/Sinoi-the-fisherman/ · **Status:** pre-production, production starts Q1 2027
+**Website and browser version:** https://deovandski.github.io/Sinoi-the-fisherman/ · **Status:** active development, release planned for Q2 2027
 
 > **Made for touch screens.** The game is designed first for Android phones and tablets, and later fights need up to two fingers at once. A mouse plays one finger, and in a two-finger game the CPU plays the second. Controllers and the keyboard work too, for the Steam release to come (#520).
 
@@ -16,7 +16,7 @@ An active, touch-first pixel-art fishing game set in the world of the [#HusbandO
 
 ## What's in this build
 
-The current build is a pre-production shell that proves the pipeline:
+The current build is in active development; it started as a shell that proves the pipeline:
 
 - a **fish test**: pick any fish in the game from a drop-down and fight it. Each fish fights in one or more **sections** (a segmented meter); each section is a fight-box mode with its own difficulty range. Strong sections give the next a head start, and a catch streak earns better quality, bigger fish and bonus pearls, all saved (see [chapter 06](docs/white-paper/06-fish-fights.md));
 - a **fight-box playground** with seven modes to try and rank (Slide Guide, Wake Trail, Shake, Tap Tempo, Reel Spin, Beat Notes, Twin Drift), picked from a drop-down at the top. A **difficulty slider** (0 easy to 10 hard) sets how hard each mode plays. Each plays in the one fight box, with a catch meter, results kept in the save, and a **Copy** button that puts your results on the clipboard to send back (see [chapter 04](docs/white-paper/04-fight-box-modes.md));

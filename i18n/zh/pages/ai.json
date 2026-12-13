@@ -99,10 +99,6 @@
   "en": "The placeholder art and sound effects, made in code until the final versions arrive.",
   "t": "占位美术和音效，在正式版本到来前用代码制作。"
  },
- "e6ae9dd5217d": {
-  "en": "<strong>Placeholder art and sound are made by the AI; final art is human.</strong> During pre-production, Claude draws the placeholder sprites, backgrounds and the intro webcomic in code (<code>tools/mock_art.py</code>, <code>tools/world_map.py</code>) and makes the placeholder sound effects in code too (<code>tools/sound_gen.py</code>; it made placeholder music as well, until Deovandski's tracks replaced it). The money icons are the series' own ball art, scaled down by code (<code>tools/ball_icons.py</code>). The project's illustrator draws the final art over those templates. In the game, Debug › Assets shows a light for every picture: <strong>AI</strong> (a placeholder), <strong>Illustrator WIP</strong> or <strong>Done!</strong>; Debug › Music shows <strong>AI</strong>, <strong>Deo Review</strong> or <strong>Suno (AI)</strong> for each track, and Debug › Sound effects <strong>AI</strong>, <strong>Deo Review</strong> or <strong>TBD</strong> for each sound.",
-  "t": "<strong>占位美术和声音由 AI 制作；最终美术由人完成。</strong>在前期制作阶段，Claude 用代码绘制占位精灵、背景和开场网络漫画（<code>tools/mock_art.py</code>、<code>tools/world_map.py</code>），也用代码制作占位音效（<code>tools/sound_gen.py</code>；它也做过占位音乐，直到被 Deovandski 的曲子取代）。货币图标是系列自己的球的美术，由代码缩小而成（<code>tools/ball_icons.py</code>）。项目的画师在这些模板上绘制最终美术。在游戏里，调试 › 素材 会为每张图显示一盏灯：<strong>AI</strong>（占位）、<strong>画师制作中</strong> 或 <strong>完成！</strong>；调试 › 音乐 为每首曲子显示 <strong>AI</strong>、<strong>Deo 审核</strong> 或 <strong>Suno（AI）</strong>，调试 › 音效 为每个声音显示 <strong>AI</strong>、<strong>Deo 审核</strong> 或 <strong>待定</strong>。"
- },
  "e72fec0eb288": {
   "en": "The #HusbandOutWorld world: its lore, places, characters and names (Deovandski).",
   "t": "#HusbandOutWorld 的世界：它的设定、地点、角色和名字（Deovandski）。"
@@ -110,6 +106,10 @@
  "e9b7ececbcc0": {
   "en": "Made with AI (Claude)",
   "t": "借助 AI 制作（Claude）"
+ },
+ "eb7815258ae0": {
+  "en": "<strong>Placeholder art and sound are made by the AI; final art is human.</strong> During development, Claude draws the placeholder sprites, backgrounds and the intro webcomic in code (<code>tools/mock_art.py</code>, <code>tools/world_map.py</code>) and makes the placeholder sound effects in code too (<code>tools/sound_gen.py</code>; it made placeholder music as well, until Deovandski's tracks replaced it). The money icons are the series' own ball art, scaled down by code (<code>tools/ball_icons.py</code>). The project's illustrator draws the final art over those templates. In the game, Debug › Assets shows a light for every picture: <strong>AI</strong> (a placeholder), <strong>Illustrator WIP</strong> or <strong>Done!</strong>; Debug › Music shows <strong>AI</strong>, <strong>Deo Review</strong> or <strong>Suno (AI)</strong> for each track, and Debug › Sound effects <strong>AI</strong>, <strong>Deo Review</strong> or <strong>TBD</strong> for each sound.",
+  "t": "<strong>占位美术和声音由 AI 制作；最终美术由人完成。</strong>在开发阶段，Claude 用代码绘制占位精灵、背景和开场网络漫画（<code>tools/mock_art.py</code>、<code>tools/world_map.py</code>），也用代码制作占位音效（<code>tools/sound_gen.py</code>；它也做过占位音乐，直到被 Deovandski 的曲子取代）。货币图标是系列自己的球的美术，由代码缩小而成（<code>tools/ball_icons.py</code>）。项目的画师在这些模板上绘制最终美术。在游戏里，调试 › 素材 会为每张图显示一盏灯：<strong>AI</strong>（占位）、<strong>画师制作中</strong> 或 <strong>完成！</strong>；调试 › 音乐 为每首曲子显示 <strong>AI</strong>、<strong>Deo 审核</strong> 或 <strong>Suno（AI）</strong>，调试 › 音效 为每个声音显示 <strong>AI</strong>、<strong>Deo 审核</strong> 或 <strong>待定</strong>。"
  },
  "f20829721aa4": {
   "en": "The music: his own tracks, made with Suno, an AI music generator.",

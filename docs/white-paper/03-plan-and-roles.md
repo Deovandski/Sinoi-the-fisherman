@@ -5,8 +5,10 @@ Recorded November 8, 2026 from Deovandski's plan.
 ## Timeline
 
 - **Now:** Deovandski finishes #HusbandOutWorld Vol 4 and other queued work. Meanwhile he gathers docs and writes this white paper.
-- **Q1 2027:** production starts.
+- ~~**Q1 2027:** production starts.~~
 - The repository, website, build pipeline and save system are set up ahead of time (pre-production build).
+- **December 12, 2026: active development** ([#666](https://github.com/Deovandski/Sinoi-the-fisherman/issues/666); Deovandski: "Flip all tags from 'pre-production' to 'active development'. Planned Release date is Q2 2027"). The game, the website and the docs now say active development; the newest version's screenshots carry an ACTIVE DEVELOPMENT banner, while the earlier versions' keep PRE-PRODUCTION, since that's what those builds were.
+- **Q2 2027:** planned release.
 
 ## Roles
 

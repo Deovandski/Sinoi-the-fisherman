@@ -18,8 +18,9 @@ Use the code from PR #124. For 0.1.x use pr #40"), named in that version's
 This script checks out that commit in a temporary git worktree, copies the
 capture script into its game/tests/ (old builds don't have one, and today's
 wouldn't fit their code), opens the game there under a virtual display, and
-puts the PRE-PRODUCTION banner on each picture (tools/site_screens.py's
-stamp()). The pictures replace site/img/screens/<version>/, one per entry in
+puts the version's banner on each picture (tools/site_screens.py's stamp():
+`banner` in its history.json entry, else PRE-PRODUCTION, what every version
+before #666 was). The pictures replace site/img/screens/<version>/, one per entry in
 that version's "screens". Nothing in the checkout is kept.
 
 The pictures are the record, so normally nothing reruns this. It's here so a
@@ -35,7 +36,7 @@ import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from site_screens import stamp  # noqa: E402
+from site_screens import OLD_BANNER, stamp  # noqa: E402
 
 HISTORY = os.path.join(ROOT, "tools", "site_parts", "history.json")
 SCENE = """[gd_scene load_steps=2 format=3]
@@ -83,7 +84,7 @@ def take(version: dict) -> None:
         for old in os.listdir(out):
             os.remove(os.path.join(out, old))
         for n in names:
-            stamp(os.path.join(raw, n), os.path.join(out, n))
+            stamp(os.path.join(raw, n), os.path.join(out, n), version.get("banner", OLD_BANNER))
         print(f"{version['id']}: {len(names)} pictures from #{shots['pr']} ({shots['commit']}) in site/img/screens/{version['id']}/")
     finally:
         run(["git", "worktree", "remove", "--force", tree], cwd=ROOT)

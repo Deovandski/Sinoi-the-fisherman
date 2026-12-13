@@ -99,10 +99,6 @@
   "en": "The placeholder art and sound effects, made in code until the final versions arrive.",
   "t": "ภาพและเสียงประกอบชั่วคราว ที่สร้างด้วยโค้ดจนกว่าเวอร์ชันสุดท้ายจะมาถึง"
  },
- "e6ae9dd5217d": {
-  "en": "<strong>Placeholder art and sound are made by the AI; final art is human.</strong> During pre-production, Claude draws the placeholder sprites, backgrounds and the intro webcomic in code (<code>tools/mock_art.py</code>, <code>tools/world_map.py</code>) and makes the placeholder sound effects in code too (<code>tools/sound_gen.py</code>; it made placeholder music as well, until Deovandski's tracks replaced it). The money icons are the series' own ball art, scaled down by code (<code>tools/ball_icons.py</code>). The project's illustrator draws the final art over those templates. In the game, Debug › Assets shows a light for every picture: <strong>AI</strong> (a placeholder), <strong>Illustrator WIP</strong> or <strong>Done!</strong>; Debug › Music shows <strong>AI</strong>, <strong>Deo Review</strong> or <strong>Suno (AI)</strong> for each track, and Debug › Sound effects <strong>AI</strong>, <strong>Deo Review</strong> or <strong>TBD</strong> for each sound.",
-  "t": "<strong>ภาพและเสียงชั่วคราวสร้างโดย AI ส่วนภาพสุดท้ายเป็นของมนุษย์</strong> ระหว่างพรีโปรดักชัน Claude วาดสไปรต์ ฉากหลัง และเว็บคอมิกเปิดเรื่องแบบชั่วคราวด้วยโค้ด (<code>tools/mock_art.py</code>, <code>tools/world_map.py</code>) และสร้างเสียงประกอบชั่วคราวด้วยโค้ดเช่นกัน (<code>tools/sound_gen.py</code>; เคยทำเพลงชั่วคราวด้วย จนกระทั่งเพลงของ Deovandski มาแทน) ไอคอนเงินคือภาพบอลของซีรีส์เอง ย่อขนาดด้วยโค้ด (<code>tools/ball_icons.py</code>) นักวาดของโปรเจกต์วาดภาพสุดท้ายทับเทมเพลตเหล่านั้น ในเกม ดีบัก › แอสเซต จะแสดงไฟให้ทุกภาพ: <strong>AI</strong> (ชั่วคราว), <strong>นักวาดกำลังทำ</strong> หรือ <strong>เสร็จ!</strong> ดีบัก › เพลง แสดง <strong>AI</strong>, <strong>Deo ตรวจ</strong> หรือ <strong>Suno (AI)</strong> ให้ทุกเพลง และ ดีบัก › เสียงเอฟเฟกต์ แสดง <strong>AI</strong>, <strong>Deo ตรวจ</strong> หรือ <strong>ยังไม่กำหนด</strong> ให้ทุกเสียง"
- },
  "e72fec0eb288": {
   "en": "The #HusbandOutWorld world: its lore, places, characters and names (Deovandski).",
   "t": "โลกของ #HusbandOutWorld: ข้อมูลโลก สถานที่ ตัวละคร และชื่อ (Deovandski)"
@@ -110,6 +106,10 @@
  "e9b7ececbcc0": {
   "en": "Made with AI (Claude)",
   "t": "สร้างด้วย AI (Claude)"
+ },
+ "eb7815258ae0": {
+  "en": "<strong>Placeholder art and sound are made by the AI; final art is human.</strong> During development, Claude draws the placeholder sprites, backgrounds and the intro webcomic in code (<code>tools/mock_art.py</code>, <code>tools/world_map.py</code>) and makes the placeholder sound effects in code too (<code>tools/sound_gen.py</code>; it made placeholder music as well, until Deovandski's tracks replaced it). The money icons are the series' own ball art, scaled down by code (<code>tools/ball_icons.py</code>). The project's illustrator draws the final art over those templates. In the game, Debug › Assets shows a light for every picture: <strong>AI</strong> (a placeholder), <strong>Illustrator WIP</strong> or <strong>Done!</strong>; Debug › Music shows <strong>AI</strong>, <strong>Deo Review</strong> or <strong>Suno (AI)</strong> for each track, and Debug › Sound effects <strong>AI</strong>, <strong>Deo Review</strong> or <strong>TBD</strong> for each sound.",
+  "t": "<strong>ภาพและเสียงชั่วคราวสร้างโดย AI ส่วนภาพสุดท้ายเป็นของมนุษย์</strong> ระหว่างการพัฒนา Claude วาดสไปรต์ ฉากหลัง และเว็บคอมิกเปิดเรื่องแบบชั่วคราวด้วยโค้ด (<code>tools/mock_art.py</code>, <code>tools/world_map.py</code>) และสร้างเสียงประกอบชั่วคราวด้วยโค้ดเช่นกัน (<code>tools/sound_gen.py</code>; เคยทำเพลงชั่วคราวด้วย จนกระทั่งเพลงของ Deovandski มาแทน) ไอคอนเงินคือภาพบอลของซีรีส์เอง ย่อขนาดด้วยโค้ด (<code>tools/ball_icons.py</code>) นักวาดของโปรเจกต์วาดภาพสุดท้ายทับเทมเพลตเหล่านั้น ในเกม ดีบัก › แอสเซต จะแสดงไฟให้ทุกภาพ: <strong>AI</strong> (ชั่วคราว), <strong>นักวาดกำลังทำ</strong> หรือ <strong>เสร็จ!</strong> ดีบัก › เพลง แสดง <strong>AI</strong>, <strong>Deo ตรวจ</strong> หรือ <strong>Suno (AI)</strong> ให้ทุกเพลง และ ดีบัก › เสียงเอฟเฟกต์ แสดง <strong>AI</strong>, <strong>Deo ตรวจ</strong> หรือ <strong>ยังไม่กำหนด</strong> ให้ทุกเสียง"
  },
  "f20829721aa4": {
   "en": "The music: his own tracks, made with Suno, an AI music generator.",

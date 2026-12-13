@@ -39,7 +39,7 @@ func _ready() -> void:
 	top.add_child(_status)
 	_purse = Money.new(0, 7)
 	top.add_child(_purse)
-	# Pre-production help: pearls to try travelling with (catch fish in the
+	# Development help: pearls to try travelling with (catch fish in the
 	# fish test to earn real ones).
 	var plus := Money.button(tr("+%s (test)"), [TEST_PEARLS], _add_test_pearls, 7)
 	plus.custom_minimum_size.y = 13

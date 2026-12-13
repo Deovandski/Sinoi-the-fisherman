@@ -1,8 +1,8 @@
 # Contributing
 
-Thanks for your interest! The project is in pre-production, directed by Deovandski Skibinski Junior, so the best contributions right now are:
+Thanks for your interest! The project is in active development, directed by Deovandski Skibinski Junior, so the best contributions right now are:
 
-- **Issues:** bugs in the pre-production build (say which phone or browser), problems with the website, or mistakes in the docs.
+- **Issues:** bugs in the development build (say which phone or browser), problems with the website, or mistakes in the docs.
 - **Lore corrections:** if anything contradicts the #HusbandOutWorld series, the series wins. Open an issue.
 - **Pull requests:** small, focused changes are welcome. For anything bigger (new mechanics, art, new systems), open an issue first so it fits the white paper.
 

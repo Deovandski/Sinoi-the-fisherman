@@ -617,6 +617,10 @@ msgid "Across!"
 msgstr "¡Cruzado!"
 
 #, c-format
+msgid "Active development %s"
+msgstr "En desarrollo activo %s"
+
+#, c-format
 msgid "Add %s"
 msgstr "Añadir %s"
 
@@ -5174,10 +5178,6 @@ msgstr "LCD de bolsillo"
 #. data/road_lines.json: Sinoi mumbles on the road (rich). It means: My pockets are heavy today. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Pock’ts’heavy’ today’"
 msgstr "Bol’si’llos’pe’sa’dos’hoy’"
-
-#, c-format
-msgid "Pre-production build %s"
-msgstr "Versión de preproducción %s"
 
 msgid "Prefers"
 msgstr "Prefiere"

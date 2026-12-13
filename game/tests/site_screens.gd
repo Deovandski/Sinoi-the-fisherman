@@ -1,7 +1,7 @@
 extends Node
 ## Screenshots of the game for the website (issue #158), taken from the real
 ## screens with a made-up save (never written). tools/site_screens.py runs it
-## under a virtual display and puts the PRE-PRODUCTION banner on each:
+## under a virtual display and puts the ACTIVE DEVELOPMENT banner on each:
 ##   python3 tools/site_screens.py
 ## By hand: godot --path game --rendering-driver opengl3 res://tests/site_screens.tscn -- <folder>
 ## writes <folder>/<name>.png at 2x (402 x 852), then quits.

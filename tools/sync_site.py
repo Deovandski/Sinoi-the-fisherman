@@ -412,7 +412,7 @@ def piece_screens() -> str:
     v = history()[-1]
     return "\n".join([
         features(v),
-        f'<p class="screens-note" id="screens">{html.escape(v["title"], quote=False)}, the pre-production build, with placeholder art. The real art comes with production.</p>',
+        f'<p class="screens-note" id="screens">{html.escape(v["title"], quote=False)}, in active development, with placeholder art. The real art comes before the release, planned for Q2 2027.</p>',
         '<a class="card history-card" href="history.html">',
         '  <h3>History</h3>',
         '  <p>Every version so far: its screenshots, what was in it, and the numbers behind it.</p>',

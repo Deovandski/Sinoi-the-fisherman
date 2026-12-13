@@ -99,10 +99,6 @@
   "en": "The placeholder art and sound effects, made in code until the final versions arrive.",
   "t": "最終版が届くまでコードで作った仮のアートと効果音。"
  },
- "e6ae9dd5217d": {
-  "en": "<strong>Placeholder art and sound are made by the AI; final art is human.</strong> During pre-production, Claude draws the placeholder sprites, backgrounds and the intro webcomic in code (<code>tools/mock_art.py</code>, <code>tools/world_map.py</code>) and makes the placeholder sound effects in code too (<code>tools/sound_gen.py</code>; it made placeholder music as well, until Deovandski's tracks replaced it). The money icons are the series' own ball art, scaled down by code (<code>tools/ball_icons.py</code>). The project's illustrator draws the final art over those templates. In the game, Debug › Assets shows a light for every picture: <strong>AI</strong> (a placeholder), <strong>Illustrator WIP</strong> or <strong>Done!</strong>; Debug › Music shows <strong>AI</strong>, <strong>Deo Review</strong> or <strong>Suno (AI)</strong> for each track, and Debug › Sound effects <strong>AI</strong>, <strong>Deo Review</strong> or <strong>TBD</strong> for each sound.",
-  "t": "<strong>仮のアートと音は AI が作り、最終アートは人が描きます。</strong>プリプロダクションの間、Claude は仮のスプライト、背景、イントロのウェブコミックをコードで描き（<code>tools/mock_art.py</code>、<code>tools/world_map.py</code>）、仮の効果音もコードで作っています（<code>tools/sound_gen.py</code>。Deovandski の曲に置き換わるまでは仮の音楽も作っていました）。お金のアイコンはシリーズ自身のボールのアートを、コードで縮小したものです（<code>tools/ball_icons.py</code>）。プロジェクトのイラストレーターが、それらのテンプレートの上に最終アートを描きます。ゲーム内の デバッグ › 素材 では、すべての絵にランプが表示されます：<strong>AI</strong>（仮素材）、<strong>イラストレーター制作中</strong>、<strong>完成！</strong>。デバッグ › 音楽 では曲ごとに <strong>AI</strong>、<strong>Deo確認中</strong>、<strong>Suno（AI）</strong>、デバッグ › 効果音 では音ごとに <strong>AI</strong>、<strong>Deo確認中</strong>、<strong>未定</strong> が表示されます。"
- },
  "e72fec0eb288": {
   "en": "The #HusbandOutWorld world: its lore, places, characters and names (Deovandski).",
   "t": "#HusbandOutWorld の世界：その設定、場所、キャラクター、名前（Deovandski）。"
@@ -110,6 +106,10 @@
  "e9b7ececbcc0": {
   "en": "Made with AI (Claude)",
   "t": "AI（Claude）によるもの"
+ },
+ "eb7815258ae0": {
+  "en": "<strong>Placeholder art and sound are made by the AI; final art is human.</strong> During development, Claude draws the placeholder sprites, backgrounds and the intro webcomic in code (<code>tools/mock_art.py</code>, <code>tools/world_map.py</code>) and makes the placeholder sound effects in code too (<code>tools/sound_gen.py</code>; it made placeholder music as well, until Deovandski's tracks replaced it). The money icons are the series' own ball art, scaled down by code (<code>tools/ball_icons.py</code>). The project's illustrator draws the final art over those templates. In the game, Debug › Assets shows a light for every picture: <strong>AI</strong> (a placeholder), <strong>Illustrator WIP</strong> or <strong>Done!</strong>; Debug › Music shows <strong>AI</strong>, <strong>Deo Review</strong> or <strong>Suno (AI)</strong> for each track, and Debug › Sound effects <strong>AI</strong>, <strong>Deo Review</strong> or <strong>TBD</strong> for each sound.",
+  "t": "<strong>仮のアートと音は AI が作り、最終アートは人が描きます。</strong>開発中、Claude は仮のスプライト、背景、イントロのウェブコミックをコードで描き（<code>tools/mock_art.py</code>、<code>tools/world_map.py</code>）、仮の効果音もコードで作っています（<code>tools/sound_gen.py</code>。Deovandski の曲に置き換わるまでは仮の音楽も作っていました）。お金のアイコンはシリーズ自身のボールのアートを、コードで縮小したものです（<code>tools/ball_icons.py</code>）。プロジェクトのイラストレーターが、それらのテンプレートの上に最終アートを描きます。ゲーム内の デバッグ › 素材 では、すべての絵にランプが表示されます：<strong>AI</strong>（仮素材）、<strong>イラストレーター制作中</strong>、<strong>完成！</strong>。デバッグ › 音楽 では曲ごとに <strong>AI</strong>、<strong>Deo確認中</strong>、<strong>Suno（AI）</strong>、デバッグ › 効果音 では音ごとに <strong>AI</strong>、<strong>Deo確認中</strong>、<strong>未定</strong> が表示されます。"
  },
  "f20829721aa4": {
   "en": "The music: his own tracks, made with Suno, an AI music generator.",

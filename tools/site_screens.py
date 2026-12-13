@@ -2,9 +2,10 @@
 """Screenshots of the game for the website (issue #158).
 
 Runs game/tests/site_screens.tscn under a virtual display (xvfb-run), then
-puts a PRE-PRODUCTION banner across the top of each screenshot (Deovandski,
-2026-12-03: "On those screenshots on the website do tag 'PRE-PRODUCTION'
-banner up top") and writes them to site/img/screens/<MAJOR.MINOR>/ (0.3/,
+puts a banner across the top of each screenshot (Deovandski, 2026-12-03:
+"On those screenshots on the website do tag 'PRE-PRODUCTION' banner up top";
+since #666, "Flip all tags from 'pre-production' to 'active development'":
+ACTIVE DEVELOPMENT) and writes them to site/img/screens/<MAJOR.MINOR>/ (0.3/,
 from config/version in game/project.godot). The banner is part of the
 picture, so it stays when the picture is opened full size or shared.
 
@@ -32,7 +33,8 @@ import version  # noqa: E402
 
 OUT = os.path.join(ROOT, "site", "img", "screens", version.base())
 NAMES = ["home", "fight", "minigame", "map", "journey", "market", "tailor", "calendar", "journal", "embassy"]
-BANNER = "PRE-PRODUCTION"
+BANNER = "ACTIVE DEVELOPMENT"   # the version being built now (#666)
+OLD_BANNER = "PRE-PRODUCTION"   # versions built before #666 keep theirs (history_screens.py)
 BANNER_H = 34
 RED = (228, 59, 68)
 INK = (24, 20, 37)
@@ -47,19 +49,19 @@ def font(size):
     return ImageFont.load_default(size)
 
 
-def stamp(src, dst):
+def stamp(src, dst, banner=BANNER):
     shot = Image.open(src).convert("RGB")
     out = Image.new("RGB", (shot.width, shot.height + BANNER_H), RED)
     out.paste(shot, (0, BANNER_H))
     d = ImageDraw.Draw(out)
     # Hazard stripes at both ends, the word in the middle.
     for x in range(-BANNER_H, shot.width + BANNER_H, 24):
-        if x < 70 or x > shot.width - 90:
+        if x < 34 or x > shot.width - 54:
             d.polygon([(x, BANNER_H), (x + 12, BANNER_H), (x + 12 + BANNER_H, 0), (x + BANNER_H, 0)], fill=INK)
     f = font(19)
-    w = d.textlength(BANNER, font=f)
+    w = d.textlength(banner, font=f)
     d.rectangle([(shot.width - w) / 2 - 10, 4, (shot.width + w) / 2 + 10, BANNER_H - 5], fill=RED)
-    d.text(((shot.width - w) / 2, 6), BANNER, font=f, fill=(255, 255, 255))
+    d.text(((shot.width - w) / 2, 6), banner, font=f, fill=(255, 255, 255))
     d.line([(0, BANNER_H - 1), (shot.width, BANNER_H - 1)], fill=INK, width=2)
     out.save(dst, optimize=True)
 
