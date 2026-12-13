@@ -255,6 +255,9 @@ msgstr "ปลาตำนานหรือปลาแฮชตอนกลา
 msgid "A length of the Wood People's rubbery vine. Good as rope."
 msgstr "เถายางของวูดพีเพิลท่อนหนึ่ง ใช้เป็นเชือกได้"
 
+msgid "A light touch on the float: first a tap on a nibble stops scaring the fish, then it brings the bite sooner, and a missed bite costs less energy."
+msgstr "สัมผัสทุ่นเบา ๆ: ตอนแรก การแตะตอนปลาตอดจะไม่ทำให้ปลาตกใจอีก จากนั้นจะทำให้ปลากินเบ็ดเร็วขึ้น และการพลาดปลากินเบ็ดจะเสียพลังน้อยลง"
+
 #. data/fish.json: tobilula.description
 msgid "A little flying fish. Keep it inside the wave as it skims and dives."
 msgstr "ปลาบินตัวน้อย เก็บมันไว้ในคลื่นขณะมันร่อนและดำ"
@@ -285,6 +288,13 @@ msgstr "เต็นท์เดินทางของพ่อค้า ม�
 
 msgid "A million pearls and no debts."
 msgstr "หนึ่งล้านเพิร์ล ไม่มีหนี้"
+
+#, c-format
+msgid "A missed bite costs %d%% of an energy bar."
+msgstr "พลาดปลากินเบ็ดเสียพลัง %d%% ของหนึ่งขีด"
+
+msgid "A missed bite costs nothing."
+msgstr "พลาดปลากินเบ็ดไม่เสียอะไรเลย"
 
 #. data/achievements.json: a_month_out.name
 msgid "A Month Out"
@@ -513,6 +523,17 @@ msgstr "ฝูงวอล์กกิงสกินลอยออกมาจ
 
 msgid "A tamed Egua was tied behind the cart. It's Sinoi's now!"
 msgstr "มีเอกัวเชื่องถูกผูกไว้หลังเกวียน ตอนนี้เป็นของซีนอยแล้ว!"
+
+#, c-format
+msgid "A tap on a nibble brings the bite %s s sooner."
+msgstr "แตะตอนปลาตอด ปลาจะกินเบ็ดเร็วขึ้น %s วินาที"
+
+msgid "A tap on a nibble does nothing."
+msgstr "แตะตอนปลาตอดไม่มีผลอะไร"
+
+#, c-format
+msgid "A tap on a nibble scares the fish: the bite comes %s s later."
+msgstr "แตะตอนปลาตอดทำให้ปลาตกใจ: ปลากินเบ็ดช้าลง %s วินาที"
 
 #. data/fish.json: ambiru.description
 msgid "A three-tailed weather fish. Ride the storm swell with it."
@@ -1386,6 +1407,9 @@ msgstr "แจ่มใส"
 #. data/junk.json: junk_spent_nari_stone.lore (a line about it)
 msgid "Clear and diamond-like once its blue fades. Stone buyers in the kingdoms' capitals melt them into glass."
 msgstr "ใสเหมือนเพชรเมื่อสีฟ้าจางไป คนรับซื้อหินในเมืองหลวงของอาณาจักรหลอมเป็นแก้ว"
+
+msgid "Click the float!"
+msgstr "คลิกที่ทุ่น!"
 
 msgid "Close"
 msgstr "ปิด"
@@ -3418,6 +3442,9 @@ msgstr "บ้าน’…"
 msgid "Hooked!"
 msgstr "ติดเบ็ด!"
 
+msgid "Hooking"
+msgstr "ตวัดเบ็ด"
+
 #. data/achievements.json: hot_meals.name
 msgid "Hot Meals"
 msgstr "อาหารร้อนๆ"
@@ -3573,6 +3600,9 @@ msgstr "มันอยู่ในโขดหินใต้ประภาค
 msgid "It sings its prey to the water. Ride the swell of its song, then keep its beat."
 msgstr "มันร้องเพลงเรียกเหยื่อมาที่น้ำ โต้คลื่นเพลงของมัน แล้วรักษาจังหวะไว้"
 
+msgid "It slipped away"
+msgstr "มันหลุดไปแล้ว"
+
 #. data/fish.json: serrame.lore
 msgid "It spreads its wing-fins, launches out of the water and races your ship, saw first, until it tires and flops back."
 msgstr "มันกางครีบปีก พุ่งออกจากน้ำ แข่งกับเรือโดยเอาเลื่อยนำ จนเหนื่อยแล้วตกตูมลงไป"
@@ -3598,6 +3628,9 @@ msgstr "ต้องเป็นนักตกปลาแข็งแรงถ
 msgid "It will eat %d more fish today. The better the fish, the likelier it pays you back."
 msgid_plural "It will eat %d more fish today. The better the fish, the likelier it pays you back."
 msgstr[0] "วันนี้มันจะกินปลาอีก %d ตัว ยิ่งปลาดี ยิ่งมีโอกาสที่มันจะตอบแทน"
+
+msgid "It's curious…"
+msgstr "มันสงสัยอยู่…"
 
 msgid "It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."
 msgstr "มันอิ่มแล้ว มันพลิกหงายให้ลูบท้อง พรุ่งนี้อาจจะกินอีก"
@@ -5208,6 +5241,9 @@ msgstr "คุณภาพ"
 msgid "Quality bobber"
 msgstr "ทุ่นคุณภาพ"
 
+msgid "Quick hook!"
+msgstr "ตวัดเร็ว!"
+
 msgid "Quick!"
 msgstr "เร็วมาก!"
 
@@ -5810,6 +5846,9 @@ msgstr "ไล่มันไป"
 #. data/road_events.json: wozen_pack: a choice (a button)
 msgid "Scare them off!"
 msgstr "ไล่มันไป!"
+
+msgid "Scared it off!"
+msgstr "ทำปลาตกใจแล้ว!"
 
 #. data/fish.json: sabala.lore
 msgid "Schools flash past the Sanbi docks every morning: the first fish most Sanbi fishers ever land."
@@ -6737,6 +6776,9 @@ msgstr "แตะปูตอนที่มันโผล่ออกจาก
 #. data/fight_modes.json: shadow_taps.hint
 msgid "Tap the fish shadows as they scroll down, whatever their colour. Never the ripples or the trash, and don't let a shadow slip past."
 msgstr "แตะเงาปลาตอนที่เลื่อนลงมา ไม่ว่าสีอะไร ห้ามแตะระลอกน้ำหรือขยะ และอย่าปล่อยให้เงาหลุดไป"
+
+msgid "Tap the float!"
+msgstr "แตะที่ทุ่น!"
 
 msgid "Tap to close"
 msgstr "แตะเพื่อปิด"

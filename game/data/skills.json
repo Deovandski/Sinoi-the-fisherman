@@ -7,6 +7,7 @@
 		"Skills: 'energy' adds 'per_point' bars; 'barter' adds 'market' to market prices and takes 'loan' off loan rates (never below 'loan_floor'), per point; 'sense' reveals where and when 'per_point' more fish bite, per point, in 'order' (fish.json ids), and lets Sinoi sense the weather 'forecast_days' more days ahead per point, up to 'forecast_max' (issue #147).",
 		"'max' caps each skill. Fish sense reveals 'per_point' fish a point, so its cap covers every fish in 'order' (Sabala and the Dock Sanbi joined in issue #45, Ptaina in #271; with the World Lore's fish of issue #484 it went from one fish a point, 13 points, to 3 a point, then 5 a point with their Hash variants: 13 points for all 65, so it still fits in the 35 skill points; Claude's first guess).",
 		"Any Fish sense also tells whether the school biting at a place is mostly young or adult, by day and at night (issue #45), and how often Hash fish bite at a place at night, by its water's Hash band (issue #254, data/waters.json).",
+		"'hook' (Hooking, issue #674; Deovandski, 2026-12-12: \"allowing Sinoi to go from scaring fish if he clicks on the bobber to making it faster for fish to hit\" and \"Every lost hook costs a energy bar but it becomes nothing as user levels up the new skill\"): with N points, a tap on a nibble moves the bite 'nibble'[N] seconds (2 later at 0 points: it scares the fish; sooner from 2 points, like Stardew Valley's tackle that brings bites sooner), and a missed bite costs 'miss_bars'[N] energy bars of fishing time. Claude's first guess.",
 		"'danger' (Danger sense, issue #253; Deovandski, 2026-12-04) senses the road: from 'count_at' points the travel pop-up says how many encounters wait on the way, from 'names_at' what they are, and from 'slip_from' each point lets Sinoi slip past one encounter a trip (the encounters roll like the weather, data/road_events.json)."
 	],
 	"xp_per_fish": 1,
@@ -23,6 +24,11 @@
 	"cap": 35,
 	"points_per_level": 1,
 	"skills": {
+		"hook": {
+			"max": 4,
+			"nibble": [2, 0, -1, -1.5, -2],
+			"miss_bars": [1, 0.75, 0.5, 0.25, 0]
+		},
 		"energy": {
 			"per_point": 1,
 			"max": 10

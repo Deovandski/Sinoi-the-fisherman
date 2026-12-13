@@ -9,9 +9,11 @@ extends RefCounted
 ##   Skills.sensed(save)                                      # fish ids Sinoi has a sense for
 ##   Skills.forecast_days(save)                               # days of weather he senses ahead
 ##   Skills.senses_danger(save)                               # Danger sense: how much he sees of the road
+##   Skills.nibble_seconds(save)                              # Hooking: a nibble tap moves the bite this much
+##   Skills.miss_bars(save)                                   # Hooking: energy bars a missed bite costs
 
 const PATH := "res://data/skills.json"
-const NAMES := ["energy", "barter", "sense", "danger"]
+const NAMES := ["energy", "barter", "sense", "danger", "hook"]
 
 static var _data := {}
 
@@ -26,7 +28,7 @@ static func config() -> Dictionary:
 
 ## A new game's progress.
 static func new_progress() -> Dictionary:
-	return {"xp": 0, "level": 1, "points": 0, "skills": {"energy": 0, "barter": 0, "sense": 0, "danger": 0}}
+	return {"xp": 0, "level": 1, "points": 0, "skills": {"energy": 0, "barter": 0, "sense": 0, "danger": 0, "hook": 0}}
 
 
 static func progress(save: Dictionary) -> Dictionary:
@@ -195,6 +197,25 @@ static func senses_danger(save: Dictionary) -> Dictionary:
 		"names": points >= int(d.get("names_at", 2)),
 		"slips": maxi(points - int(d.get("slip_from", 3)) + 1, 0),
 	}
+
+
+## Hooking (issue #674): the skill's numbers at Sinoi's points.
+static func _hook_step(save: Dictionary, key: String, fallback: Array) -> float:
+	var steps: Array = config().get("skills", {}).get("hook", {}).get(key, fallback)
+	if steps.is_empty():
+		return 0.0
+	return float(steps[clampi(level(save, "hook"), 0, steps.size() - 1)])
+
+
+## Seconds a tap on a nibble moves the bite: later (it scares the fish) at
+## first, then nothing, then sooner.
+static func nibble_seconds(save: Dictionary) -> float:
+	return _hook_step(save, "nibble", [2, 0, -1, -1.5, -2])
+
+
+## Energy bars of fishing time a missed bite costs.
+static func miss_bars(save: Dictionary) -> float:
+	return _hook_step(save, "miss_bars", [1, 0.75, 0.5, 0.25, 0])
 
 
 ## How many days ahead Sinoi senses the weather (issue #147): Fish sense

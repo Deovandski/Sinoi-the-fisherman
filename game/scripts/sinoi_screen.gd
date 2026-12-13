@@ -93,6 +93,21 @@ func _build() -> void:
 	elif danger.count:
 		danger_text += " " + tr("Knows how much waits on the way.")
 	_skill("danger", tr("Danger sense"), danger_text)
+	# Hooking (issue #674): a light touch on the float.
+	var nibble := Skills.nibble_seconds(_save)
+	var hook_text := tr("A light touch on the float: first a tap on a nibble stops scaring the fish, then it brings the bite sooner, and a missed bite costs less energy.")
+	if nibble > 0.0:
+		hook_text += " " + tr("A tap on a nibble scares the fish: the bite comes %s s later.") % _seconds(nibble)
+	elif nibble < 0.0:
+		hook_text += " " + tr("A tap on a nibble brings the bite %s s sooner.") % _seconds(-nibble)
+	else:
+		hook_text += " " + tr("A tap on a nibble does nothing.")
+	var miss := Skills.miss_bars(_save)
+	if miss > 0.0:
+		hook_text += " " + tr("A missed bite costs %d%% of an energy bar.") % roundi(miss * 100.0)
+	else:
+		hook_text += " " + tr("A missed bite costs nothing.")
+	_skill("hook", tr("Hooking"), hook_text)
 	# Trinkets from the White Roundies (issue #161).
 	var mine := Roundies.owned(_save)
 	if not mine.is_empty():
@@ -102,6 +117,11 @@ func _build() -> void:
 			var n := int(mine.get(str(t.id), 0))
 			if n > 0:
 				_box.add_child(_label(tr("%s ×%d: %s") % [tr(str(t.name)), n, tr(str(t.about))], 7, Color("d7e6ec")))
+
+
+## Seconds as words: "2", "1.5".
+static func _seconds(s: float) -> String:
+	return str(snappedf(s, 0.1)).trim_suffix(".0")
 
 
 func _skill(key: String, name: String, effect: String) -> void:
