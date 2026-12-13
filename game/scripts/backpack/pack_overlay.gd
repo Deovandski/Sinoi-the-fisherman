@@ -117,7 +117,9 @@ func _layout() -> void:
 	_view.position = Vector2(PAD, 0)
 	_view.size = Vector2(w, 400)        # the width sets the cell size first
 	var view_h := _view.content_height() + 2.0
-	var title_h := 17.0   # the title, and room for the grid's frame under it
+	# The title, and room for the grid's frame under it; taller when the title
+	# is (Larger text, issue #706).
+	var title_h := maxf(17.0, _title.get_combined_minimum_size().y + 6.0)
 	var note_h := 11.0
 	# The Pocket's lines and chips wrap at the sheet's width: give them that
 	# width before measuring, or they measure one word (or chip) a line.
