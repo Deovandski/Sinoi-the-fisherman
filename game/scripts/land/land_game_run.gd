@@ -47,6 +47,9 @@ func go_back() -> bool:
 ## Set `hold` before start() to hold the card (the first time, issue #347).
 ## Seconds the card holds before a touch starts the game (0: none).
 var hold := 0.0
+## Pixels the box's picture shakes while Sinoi craves Steen (FightStage.shake,
+## issue #435). Set before start().
+var shake := 0
 
 func _fit_beside() -> void:
 	if _stage != null:
@@ -66,6 +69,7 @@ func start(id: String, title := "", difficulty := -1.0, footer := "", note := ""
 	_stage = FightStage.new()
 	_stage.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_stage.offset_top = stage_top
+	_stage.shake = shake
 	add_child(_stage)
 	# Landscape (the Steam Deck, issue #558): no scene above it to make room
 	# for, so the box takes the stage's whole height.

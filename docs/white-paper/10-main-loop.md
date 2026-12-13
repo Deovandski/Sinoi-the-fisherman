@@ -438,13 +438,14 @@ Deovandski ([#435](https://github.com/Deovandski/Sinoi-the-fisherman/issues/435)
 | 0 | Calm | nothing |
 | 1 | Out of Steen | he grumbles (his mumbles while fishing), nothing else |
 | 2 to 3 | Itchy | +0.1 to every fight's difficulty (night adds 0.15) |
-| 4 to 6 | Craving | +0.2, and a night's sleep gives a bar less |
-| 7 on | Withdrawn | +0.3, a bar less, and markets pay 15% less |
+| 4 to 6 | Craving | +0.2, a night's sleep gives a bar less, and his hands shake (the box's picture, 1 px) |
+| 7 on | Withdrawn | +0.3, a bar less, markets pay 15% less, and his hands shake harder (2 px) |
 
 - **A plateau:** it stops growing on day 7 and never wears off, because Sinoi never quits (lore). Chewing again brings him back at once. Claude recommended the plateau over getting worse until the game is lost, and Deo took it.
 - **The price:** 3 pearls a bundle in the Sanbi region, where it grows wild (Forway counts too: it's in every region). Elsewhere a bundle travels from the nearest Sanbi-region place, a quarter of a pearl a circle, rounded up: Tolerideme 4, Deltacross and Flatland 5, Freeish 6, Blood and Ganyrami 7, SweetLake 9. That fits the World Lore (the Pearl tier: common food and beer) and the West March campaign (a day's ration is 2 to 5 pearls, and its rope costs three times as much away from Tolerideme).
 - **Where it shows:** a Steen stall in every market (a day's bundle, a week's, and what's on the counter); a chip in Sinoi's row on the map (days of Steen left, or how long he's gone without, orange then red); a chip on a trip when the fights are harder; the road's escape games get harder too.
-- **Left out:** the shaking fight box from the proposal (it would change how the Ready games play, so it waits for Deo's OK), and chewing more than one a day (with chewing automatic, it can't happen).
+- **Shaky hands** (Deovandski, 2026-12-12: "Go for it. Seems interesting.", for every game, the Ready ones included): while he craves, the fight box's picture jumps 1 px (2 px when withdrawn) in short bursts, about 0.6 s every 3 to 6 s, in fish fights and the road's games. Only the picture moves; the game reads the finger against where the box really is, so it plays like a shaky hand. Reduce flashing and motion keeps it still. Numbers: `shake` and `tremor` in `steen.json`; code: `FightStage.shake`.
+- **Left out:** chewing more than one a day (with chewing automatic, it can't happen).
 
 Rules: `game/scripts/map/steen.gd`, numbers in `game/data/steen.json`, tests in `test_steen.gd`. Debug › Ready-made saves › *A night before Steen withdrawal* starts one night from the plateau.
 

@@ -246,6 +246,53 @@ func clear() -> void:
 		_overlay.queue_redraw()
 
 
+## Sinoi's hands shake while he craves Steen (issue #435; Deovandski,
+## 2026-12-12: "Go for it. Seems interesting."): `shake` pixels, in bursts
+## (Steen.tremor()). Only the picture jumps; touches are read against where the
+## box really is, so it plays like a shaky hand. Off with Reduce flashing and
+## motion. Set by the trip and the road (Steen.shake()).
+var shake := 0:
+	set(value):
+		shake = maxi(value, 0)
+		_tremor_wait = -1.0
+var _tremor_wait := -1.0    # seconds to the next burst (-1: roll it)
+var _tremor_left := 0.0     # seconds left in this burst
+var _tremor_step := 0.0     # seconds to the next jump
+var _tremor_at := Vector2.ZERO
+
+
+## The picture's jump right now (Vector2.ZERO when steady).
+func tremor_offset() -> Vector2:
+	return _tremor_at
+
+
+func _tremor(delta: float) -> void:
+	var was := _tremor_at
+	if shake <= 0 or AccessSettings.calm or mode == null or demo:
+		_tremor_at = Vector2.ZERO
+	else:
+		var t := Steen.tremor()
+		var every: Array = t.get("every", [3.0, 6.0])
+		if _tremor_wait < 0.0:
+			_tremor_wait = randf_range(float(every[0]), float(every[1]))
+		if _tremor_left > 0.0:
+			_tremor_left -= delta
+			_tremor_step -= delta
+			if _tremor_left <= 0.0:
+				_tremor_at = Vector2.ZERO
+				_tremor_wait = randf_range(float(every[0]), float(every[1]))
+			elif _tremor_step <= 0.0:
+				_tremor_step = float(t.get("step", 0.06))
+				_tremor_at = Vector2(randi_range(-shake, shake), randi_range(-shake, shake))
+		else:
+			_tremor_wait -= delta
+			if _tremor_wait <= 0.0:
+				_tremor_left = float(t.get("lasts", 0.6))
+				_tremor_step = 0.0
+	if _tremor_at != was and _view != null:
+		_view.position = box_rect().position + _tremor_at
+
+
 ## The box's own view (issue #674): what's added here is clipped to the box
 ## and drawn through its look (with `use_parent_material`), like the
 ## BiteWatch while Sinoi waits for a bite.
@@ -569,7 +616,7 @@ func _layout() -> void:
 		_side = floorf(minf(size.x - 16.0, (size.y - MIDDLE - 2.0) / 2.0))
 	if mode != null:
 		mode.side = _side
-	_view.position = box_rect().position
+	_view.position = box_rect().position + _tremor_at
 	_view.size = box_rect().size
 	if _view.material is ShaderMaterial and (_view.material as ShaderMaterial).shader != null and (_view.material as ShaderMaterial).shader.resource_path == STYLE_SHADER:
 		(_view.material as ShaderMaterial).set_shader_parameter("px", _screen_scale())   # the look's dot matrix (#576)
@@ -606,6 +653,7 @@ func _process(delta: float) -> void:
 			_overlay.queue_redraw()
 		return
 	_refresh_gap()
+	_tremor(delta)
 	if AccessSettings.high_contrast and _view.material is ShaderMaterial:
 		_update_contrast(_view.material)   # the colour that counts can change (#610)
 	# Every frame, so the clock keeps learning the phone's normal frame.
