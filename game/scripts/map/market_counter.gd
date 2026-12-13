@@ -62,7 +62,7 @@ func _init(p_save: Dictionary, p_place: String) -> void:
 func _stock() -> void:
 	var cols := maxi(mine.size.x, 8)
 	stalls = {"fish": Backpack.new(Vector2i(cols, ROWS))}
-	var offers := Gear.offers(mine)
+	var offers := Gear.offers(mine, 6, place)
 	for tab in GEAR_TABS:
 		var stall := Backpack.new(Vector2i(cols, ROWS))
 		for e in offers[tab]:
