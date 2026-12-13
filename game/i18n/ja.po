@@ -1926,6 +1926,10 @@ msgid "%d of %d"
 msgstr "%d / %d"
 
 #, c-format
+msgid "%d of %d bars."
+msgstr "%d / %d 本。"
+
+#, c-format
 msgid "%d of %d cells used. Tap a tab to open it, and the open one to paint it. Drag something onto a tab to move it there."
 msgstr "%d / %d マス使用中。タブをタップで開き、開いているタブをタップで色を塗る。物をタブへドラッグするとそこへ移せる。"
 
@@ -2297,6 +2301,9 @@ msgstr "祭りの間、そこの岸にはいつもホワイトラウンディー
 
 msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind; Hurry goes faster."
 msgstr "丸ひとつが道中の一日と一晩：たき火のそば、街道の宿屋、または星空の下。王国どうしを結ぶ本街道は安くて宿屋も多い。道中では良いことも悪いことも起こる。危険察知が前もって知らせてくれる。気が変わったら引き返そう。「急ぐ」で速く進む。"
+
+msgid "Each circle of the road takes half a bar. Where he sleeps sets how much he wakes with: the better the bed, the more."
+msgstr "道の円ひとつで体力を半分使う。どこで寝るかで、起きたときの体力が決まる。良い寝床ほど多い。"
 
 msgid "Each craft takes an energy bar and a timehunk. A failed craft loses what went into it."
 msgstr "作るたびに体力1本と1タイムハンクを使う。失敗すると、使った材料はなくなる。"

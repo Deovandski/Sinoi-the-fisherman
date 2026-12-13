@@ -1926,6 +1926,10 @@ msgid "%d of %d"
 msgstr "%d / %d"
 
 #, c-format
+msgid "%d of %d bars."
+msgstr "%d / %d칸."
+
+#, c-format
 msgid "%d of %d cells used. Tap a tab to open it, and the open one to paint it. Drag something onto a tab to move it there."
 msgstr "%d / %d칸 사용 중. 탭을 누르면 열리고, 열린 탭을 누르면 색을 칠해요. 물건을 탭으로 끌면 그리로 옮겨져요."
 
@@ -2297,6 +2301,9 @@ msgstr "축제 동안 그곳 물가에는 늘 화이트 라운디가 있고, 물
 
 msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind; Hurry goes faster."
 msgstr "원 하나는 길 위의 하루와 하룻밤이에요: 모닥불 옆, 길가 여관, 또는 별 아래에서. 왕국 사이의 큰길은 더 싸고 여관도 많아요. 길에서는 좋은 일도 나쁜 일도 생겨요. 위험 감지가 미리 알려 줘요. 마음이 바뀌면 되돌아가요. 서두르기로 더 빨리 가요."
+
+msgid "Each circle of the road takes half a bar. Where he sleeps sets how much he wakes with: the better the bed, the more."
+msgstr "길의 원 하나마다 기력 반 칸이 들어요. 어디서 자느냐에 따라 일어날 때의 기력이 달라요. 잠자리가 좋을수록 많아요."
 
 msgid "Each craft takes an energy bar and a timehunk. A failed craft loses what went into it."
 msgstr "만들 때마다 기력 1칸과 타임헝크 하나가 들어요. 실패하면 들어간 재료는 사라져요."

@@ -1926,6 +1926,10 @@ msgid "%d of %d"
 msgstr "%d จาก %d"
 
 #, c-format
+msgid "%d of %d bars."
+msgstr "%d จาก %d ขีด"
+
+#, c-format
 msgid "%d of %d cells used. Tap a tab to open it, and the open one to paint it. Drag something onto a tab to move it there."
 msgstr "ใช้ไป %d จาก %d ช่อง แตะแท็บเพื่อเปิด แตะแท็บที่เปิดอยู่เพื่อทาสี ลากของไปวางบนแท็บเพื่อย้ายไปที่นั่น"
 
@@ -2297,6 +2301,9 @@ msgstr "ระหว่างเทศกาล ชายฝั่งที่�
 
 msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind; Hurry goes faster."
 msgstr "แต่ละวงคือหนึ่งวันบนถนนและหนึ่งคืน: ข้างกองไฟ ที่โรงเตี๊ยมริมทาง หรือใต้แสงดาว ถนนสายหลักระหว่างอาณาจักรถูกกว่าและมีโรงเตี๊ยมมากกว่า ระหว่างทางมีเรื่องเกิดขึ้น ทั้งดีและร้าย สัมผัสอันตรายเตือนล่วงหน้า เดินกลับได้ถ้าเปลี่ยนใจ ปุ่ม รีบ จะไปเร็วขึ้น"
+
+msgid "Each circle of the road takes half a bar. Where he sleeps sets how much he wakes with: the better the bed, the more."
+msgstr "ทุกวงบนถนนใช้พลังครึ่งขีด ที่ที่เขานอนกำหนดว่าตื่นมาจะมีพลังเท่าไร ที่นอนยิ่งดี ยิ่งได้มาก"
 
 msgid "Each craft takes an energy bar and a timehunk. A failed craft loses what went into it."
 msgstr "ประดิษฐ์แต่ละครั้งใช้พลังหนึ่งขีดและหนึ่งไทม์ฮังก์ ถ้าล้มเหลว ของที่ใส่ลงไปจะหายไป"

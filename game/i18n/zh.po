@@ -1926,6 +1926,10 @@ msgid "%d of %d"
 msgstr "%d / %d"
 
 #, c-format
+msgid "%d of %d bars."
+msgstr "%d / %d 格。"
+
+#, c-format
 msgid "%d of %d cells used. Tap a tab to open it, and the open one to paint it. Drag something onto a tab to move it there."
 msgstr "已用 %d / %d 格。点一个标签页打开它，点已打开的那个给它上色。把东西拖到标签页上就能移过去。"
 
@@ -2297,6 +2301,9 @@ msgstr "节日期间，那里的岸边总有一只怀特朗迪，它吃得更多
 
 msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind; Hurry goes faster."
 msgstr "每个圆圈是路上的一天加一夜：在篝火旁、路边旅店或星空下。各王国之间的主路更便宜，旅店也更多。路上会发生各种事，有好有坏。危险感知会提前警告你。改变主意就掉头；“加快”走得更快。"
+
+msgid "Each circle of the road takes half a bar. Where he sleeps sets how much he wakes with: the better the bed, the more."
+msgstr "路上每一圈花半格体力。睡在哪里决定他醒来时有多少：床越好，越多。"
 
 msgid "Each craft takes an energy bar and a timehunk. A failed craft loses what went into it."
 msgstr "每次制作花一格体力和一个泰姆汉克。失败的话，用掉的材料就没了。"

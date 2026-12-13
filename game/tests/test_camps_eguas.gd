@@ -51,7 +51,7 @@ func _test_camp_nights() -> void:
 		if str(id).begins_with(Inn.CAMP):
 			camp = id
 	_check(camp.begins_with(Inn.CAMP + "camp_oiled_tent"), "a night on the road offers his tent (%s)" % [ids])
-	_check(ids.find(camp) < ids.find(RoadNights.ROUGH), "before sleeping rough")
+	_check(camp.ends_with(Inn.FIRE) and ids.find(camp) < ids.find(RoadNights.CAMPFIRE), "pitched by the campfire every road has now (#783), and offered before it")
 	_check(Inn.wake_energy("camp:camp_oiled_tent", 10, 0) == 8, "the oiled tent wakes him at 75% (rounded up)")
 	_check(Inn.wake_energy("camp:camp_bedroll+fire", 10, 0) == 6, "a bedroll by a campfire: 45% + 10%")
 	_check(Inn.wake_energy("camp:camp_fost_pavilion+fire", 10, 0) == 10, "never more than full")

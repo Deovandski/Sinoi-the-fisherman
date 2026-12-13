@@ -5,13 +5,12 @@ extends RefCounted
 ## inns every other circle. Also on the road only a few inns are of higher
 ## quality and they are a bit more expensive compared to city ones").
 ## After every circle Sinoi sleeps at one of:
-## - a campfire: free, main roads only (Travel.is_main_road), a little better
-##   than sleeping rough;
+## - a campfire: free, on every road on land (Deovandski, 2026-12-13, #783:
+##   "standardize campfire always available and remove Rough as option");
 ## - a road inn: at every circle of a main road, every other circle elsewhere;
 ##   mostly pearl inns, a few amethyst or aquamarine at a markup;
 ## - the travelling merchants' campfire, when that event invited him: free,
 ##   as good as an amethyst inn;
-## - rough, anywhere on land;
 ## - on deck, out at sea (issue #282: no inns, campfires or camps there).
 ## A private or merchant's wagon (or boat) gives him a bunk every night, and
 ## on a merchant's ride road inns cost less (Travel.inn_share).
@@ -119,15 +118,21 @@ static func options(trip: Dictionary, i: int, camp := "", save := {}, way_id := 
 		if lore != "":
 			o["name"] = lore
 		out.append(o)
-	var fire := not leg.is_empty() and Travel.is_main_road(str(leg.from), str(leg.to))
+	# A campfire on every road on land, so his camp is always pitched by one;
+	# rough is no longer a road night (#783).
 	if not save.is_empty():
 		var best := Gear.best_camp(Bags.backpack(save.play))
 		if not best.is_empty():
-			out.append({"id": Inn.CAMP + str(best.id) + (Inn.FIRE if fire else ""), "price": 0})
-	if fire:
-		out.append({"id": CAMPFIRE, "price": 0})
-	out.append({"id": ROUGH, "price": 0})
+			out.append({"id": Inn.CAMP + str(best.id) + Inn.FIRE, "price": 0})
+	out.append({"id": CAMPFIRE, "price": 0})
 	return out
+
+
+## True when tonight has a road inn among `options`: only then does the
+## night's card ask (#783; Deovandski: "If there is no inn on a given
+## circle, it auto selected campfire and moves on. Like it does bunk").
+static func has_inn(options: Array) -> bool:
+	return options.any(func(o): return kind(str(o.id)) == "inn")
 
 
 ## What kind of night an option is ("tent", "inn", or its own id), for

@@ -32,6 +32,7 @@ var _note: HBoxContainer
 var _hurry: Button
 var _turn: Button
 var _craft: Button
+var _energy: EnergyBars
 var _pts: PackedVector2Array = PackedVector2Array()   # the route, in map fractions
 var _lengths: PackedFloat32Array = PackedFloat32Array()
 var _stops: PackedFloat32Array = PackedFloat32Array()  # how far along each stop is: the start, every circle, the end
@@ -91,6 +92,13 @@ func _ready() -> void:
 	add_child(top)
 	_title = UiParts.line("", 9, Color("f3e3b3"))
 	top.add_child(_title)
+	# His energy bars (#783): a circle of travel takes half a bar, and the
+	# night's bed gives it back.
+	_energy = EnergyBars.new()
+	_energy.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_energy.show_for(_save)
+	Explain.attach(_energy, func() -> Dictionary: return Explainers.road_energy(_save))
+	top.add_child(_energy)
 	top.add_child(Money.new(int(_save.get("pearls", 0)), 7, Color("ffd166")))
 	# The Journal from the road (issue #462): its Merchants map rings the
 	# circle he's at, and Back comes back here. Not while a card or a night is
@@ -136,8 +144,9 @@ func _ready() -> void:
 	_hurry.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(_hurry)
 	Explain.attach(_hurry, func() -> Dictionary: return Explainers.road())
-	# On a boat he can craft on deck (issue #351; Deovandski: "or on boat
-	# travelling").
+	# He can craft on the road: on deck on a boat (issue #351; Deovandski: "or
+	# on boat travelling"), by the fire on land, now that every night on land
+	# has a campfire and nights without an inn pick themselves (#783).
 	_craft = FitButton.new(tr("Craft"), 8)
 	_craft.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_craft.pressed.connect(_open_craft)
@@ -269,12 +278,14 @@ func _place_traveller() -> void:
 
 func _refresh() -> void:
 	_show_stones()
+	if _energy != null:
+		_energy.show_for(_save)
 	var day := int(_save.play.get("day", 1))
 	var n := int(_trip.circles)
 	_title.text = (tr("Heading back to %s") if _back() else tr("On the road to %s")) % _name(_goal())
 	_status.text = (tr("Circle %d of %d · %s") % [clampi(_at, 1, n), n, VrakiDate.short(day)] if _at >= 1 else VrakiDate.short(day)) + " · " + Travel.way_name(_way(), _trip)
 	_turn.text = tr("Go on to %s") % _name(str(_trip.to)) if _back() else tr("Turn back")
-	_craft.visible = on_water()
+	_craft.visible = true
 
 
 func _process(delta: float) -> void:
@@ -304,6 +315,10 @@ func _reach_stop() -> void:
 	j.walked = int(j.get("walked", 0)) + 1
 	j.at = _at
 	_since_line += 1
+	# Each circle takes half a bar (#783; Deovandski: "spend half/bar energy
+	# with every travel circle"); the night's bed gives it back.
+	TimeKeeper.spend(_save, Travel.energy_per_circle())
+	_energy.show_for(_save)
 	var roll := RoadEvents.roll(day, _trip, i, Travel.encounter_cut(_save, _way()))
 	_rng.seed = hash("road-outcome|%d|%d|%s" % [day, i, str(_trip.to)])
 	if str(roll.get("kind", "")) == "encounter":
@@ -521,6 +536,11 @@ static func _kind(id: String) -> String:
 
 
 func _auto_pick(options: Array) -> Dictionary:
+	# No road inn tonight: the best free night, picked for him (#783): the
+	# bunk, the merchants' campfire, his camp by the fire, or a campfire (on
+	# deck at sea).
+	if not RoadNights.has_inn(options):
+		return RoadNights.auto_night(options, _save)
 	if Travel.auto_nights(_way()):
 		var picked := RoadNights.auto_night(options, _save, _way())
 		if not picked.is_empty() or not _hurry.button_pressed:
@@ -533,7 +553,7 @@ func _auto_pick(options: Array) -> Dictionary:
 	var last := str(_save.play.journey.get("sleep", ""))
 	if last == "":
 		return {}
-	var order: Array = {"inn": ["inn", "tent", RoadNights.CAMPFIRE, RoadNights.ROUGH, Inn.DECK], "tent": ["tent", RoadNights.CAMPFIRE, RoadNights.ROUGH, Inn.DECK], RoadNights.CAMPFIRE: [RoadNights.CAMPFIRE, RoadNights.ROUGH, Inn.DECK]}.get(last, [RoadNights.ROUGH, Inn.DECK])
+	var order: Array = {"inn": ["inn", "tent", RoadNights.CAMPFIRE, Inn.DECK], "tent": ["tent", RoadNights.CAMPFIRE, Inn.DECK]}.get(last, [RoadNights.CAMPFIRE, Inn.DECK])
 	for want in order:
 		for o in options:
 			if _kind(str(o.id)) == want and int(o.price) <= int(_save.get("pearls", 0)):
@@ -549,9 +569,9 @@ func _sleep(option: Dictionary, i: int, extra: int, slow := 0, meal := 0) -> voi
 	j.camp = ""
 	var outcome := RoadNights.sleep(_save, id, int(option.price))
 	var where := id
-	if outcome == "poor":
-		outcome = RoadNights.sleep(_save, RoadNights.ROUGH, 0)
-		where = RoadNights.ROUGH
+	if outcome == "poor":   # can't pay the inn: the campfire, or the deck at sea (#783)
+		where = _rough_here(i)
+		outcome = RoadNights.sleep(_save, where, 0)
 	# Where he slept at this circle, for its stone on the map (issue #456).
 	if not j.has("slept"):
 		j.slept = {}
@@ -668,7 +688,7 @@ func _open_craft() -> void:
 		if c is RoadEventCard or c is LandGameRun:
 			return
 	_busy = true
-	var bench := CraftPanel.open(self, tr("On deck."))
+	var bench := CraftPanel.open(self, tr("On deck.") if on_water() else tr("By the fire."))
 	bench.closed.connect(func(outcome: String):
 		if outcome == "threat" or outcome == "lost":
 			_save.play.journey = {}
@@ -679,10 +699,11 @@ func _open_craft() -> void:
 		_refresh())
 
 
-## Rough on land, on deck at sea.
+## The free night where he is: a campfire on land (#783: rough is no longer
+## a road night), the deck at sea.
 func _rough_here(i: int) -> String:
 	var leg := RoadEvents.leg_at(_trip, i)
-	return Inn.DECK if not leg.is_empty() and Travel.is_water(str(leg.from), str(leg.to)) else RoadNights.ROUGH
+	return Inn.DECK if not leg.is_empty() and Travel.is_water(str(leg.from), str(leg.to)) else RoadNights.CAMPFIRE
 
 
 ## The travelling merchants are heading his way: the rest of the trip on

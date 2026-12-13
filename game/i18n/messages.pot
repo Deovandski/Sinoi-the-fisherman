@@ -2235,6 +2235,11 @@ msgstr[1] ""
 msgid "%d of %d"
 msgstr ""
 
+#: scripts/ui/explainers.gd
+#, c-format
+msgid "%d of %d bars."
+msgstr ""
+
 #: scripts/backpack/backpack_view.gd
 #, c-format
 msgid "%d of %d cells used. Tap a tab to open it, and the open one to paint it. Drag something onto a tab to move it there."
@@ -2688,6 +2693,10 @@ msgstr ""
 msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind; Hurry goes faster."
 msgstr ""
 
+#: scripts/ui/explainers.gd
+msgid "Each circle of the road takes half a bar. Where he sleeps sets how much he wakes with: the better the bed, the more."
+msgstr ""
+
 #: scripts/ui/craft_panel.gd
 msgid "Each craft takes an energy bar and a timehunk. A failed craft loses what went into it."
 msgstr ""
@@ -2811,6 +2820,7 @@ msgstr ""
 
 #: scripts/play_map.gd
 #: scripts/sinoi_screen.gd
+#: scripts/ui/energy_bars.gd
 #: scripts/ui/explainers.gd
 msgid "Energy"
 msgstr ""

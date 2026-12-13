@@ -218,9 +218,9 @@ func _test_nights() -> void:
 	_check(int(tiers.get("pearl", 0)) > int(tiers.get("amethyst", 0)) + int(tiers.get("aquamarine", 0)) and int(tiers.get("amethyst", 0)) > 0 and not tiers.has("sapphire"), "most road inns are pearl inns, a few better, none sapphire: %s" % tiers)
 	_check(RoadNights.price("pearl") == Inn.price("pearl") and RoadNights.price("amethyst") > Inn.price("amethyst"), "the better road inns cost more than in town")
 	var ids := RoadNights.options(main, 0).map(func(o): return str(o.id))
-	_check(ids.has("campfire") and ids.has("rough"), "a main road has a campfire")
+	_check(ids.has("campfire") and not ids.has("rough"), "a main road has a campfire, and rough is no longer a road night (#783)")
 	ids = RoadNights.options(other, 0, "merchants").map(func(o): return str(o.id))
-	_check(not ids.has("campfire") and ids[0] == "merchants", "other roads don't; the merchants' campfire comes first when they invite him")
+	_check(ids.has("campfire") and not ids.has("rough") and ids[0] == "merchants", "every road has one too (#783); the merchants' campfire comes first when they invite him")
 	var save: Dictionary = SaveManagerScript.default_data()
 	save.location = "Forway"
 	save.play.energy = 0
