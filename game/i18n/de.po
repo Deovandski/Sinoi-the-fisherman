@@ -1450,6 +1450,14 @@ msgstr "Tollpatschig"
 msgid "Coast"
 msgstr "Küste"
 
+#. data/inns.json: names.Cocona Island.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "Cocona Inn"
+msgstr "Cocona Inn"
+
+#. data/places.json: Cocona Island.name
+msgid "Cocona Island"
+msgstr "Cocona Island"
+
 #. data/roundies.json: cocona_shell.name
 msgid "Cocona shell"
 msgstr "Cocona-Schale"
@@ -2806,6 +2814,10 @@ msgstr "Ganyrami Bay"
 #. data/fish.json: hash_dugoshi.region
 msgid "Ganyrami Bay and Midwater"
 msgstr "Ganyrami Bay und Midwater"
+
+#. data/places.json: Cocona Island.water
+msgid "Ganyrami Bay, where the Ganyrami water meets the ocean"
+msgstr "Ganyrami Bay, wo das Wasser von Ganyrami auf den Ozean trifft"
 
 msgid "Generous timing"
 msgstr "Großzügiges Timing"
@@ -4253,6 +4265,10 @@ msgstr "Die Händler hier bieten selten eine Gratisfahrt an. Mehr Herzen machen 
 msgid "Merchants here sometimes offer a free ride."
 msgstr "Die Händler hier bieten manchmal eine Gratisfahrt an."
 
+#. data/places.json: Midridge.name
+msgid "Midridge"
+msgstr "Midridge"
+
 #. data/waters.json: S3.name
 msgid "Midwater"
 msgstr "Midwater"
@@ -4929,6 +4945,10 @@ msgstr "Otherside Strait"
 msgid "Otherside Strait and Aldemeri Reach"
 msgstr "Otherside Strait und Aldemeri Reach"
 
+#. data/places.json: Sandwich.water
+msgid "Otherside Strait, off the island"
+msgstr "Otherside Strait, vor der Insel"
+
 msgid "Ouch!"
 msgstr "Autsch!"
 
@@ -5538,6 +5558,7 @@ msgstr "Flussstein"
 
 #. data/places.json: Old Fuhrair.water
 #. data/places.json: Freeish.water
+#. data/places.json: Midridge.water
 msgid "Rivers"
 msgstr "Flüsse"
 
@@ -5864,6 +5885,10 @@ msgstr "Sandal Rack Hostel"
 #. data/road_events.json: sandstorm.title (an event on the road; kid friendly, plain words)
 msgid "Sandstorm"
 msgstr "Sandsturm"
+
+#. data/places.json: Sandwich.name
+msgid "Sandwich"
+msgstr "Sandwich"
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Sannday"

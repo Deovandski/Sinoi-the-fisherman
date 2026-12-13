@@ -1445,6 +1445,14 @@ msgstr "งุ่มง่าม"
 msgid "Coast"
 msgstr "ชายฝั่ง"
 
+#. data/inns.json: names.Cocona Island.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "Cocona Inn"
+msgstr "โคโคนาอินน์"
+
+#. data/places.json: Cocona Island.name
+msgid "Cocona Island"
+msgstr "เกาะโคโคนา"
+
 #. data/roundies.json: cocona_shell.name
 msgid "Cocona shell"
 msgstr "เปลือกโคโคนา"
@@ -2770,6 +2778,10 @@ msgstr "อ่าวแกนีรามี"
 #. data/fish.json: hash_dugoshi.region
 msgid "Ganyrami Bay and Midwater"
 msgstr "อ่าวแกนีรามีและมิดวอเตอร์"
+
+#. data/places.json: Cocona Island.water
+msgid "Ganyrami Bay, where the Ganyrami water meets the ocean"
+msgstr "อ่าวแกนีรามี ที่น้ำของแกนีรามีมาบรรจบกับมหาสมุทร"
 
 msgid "Generous timing"
 msgstr "จังหวะผ่อนปรน"
@@ -4208,6 +4220,10 @@ msgstr "พ่อค้าที่นี่ไม่ค่อยชวนนั
 msgid "Merchants here sometimes offer a free ride."
 msgstr "พ่อค้าที่นี่ชวนนั่งรถฟรีบางครั้ง"
 
+#. data/places.json: Midridge.name
+msgid "Midridge"
+msgstr "มิดริดจ์"
+
 #. data/waters.json: S3.name
 msgid "Midwater"
 msgstr "มิดวอเตอร์"
@@ -4882,6 +4898,10 @@ msgstr "ช่องแคบอาเธอร์ไซด์"
 msgid "Otherside Strait and Aldemeri Reach"
 msgstr "ช่องแคบอาเธอร์ไซด์และอัลเดเมรีรีช"
 
+#. data/places.json: Sandwich.water
+msgid "Otherside Strait, off the island"
+msgstr "ช่องแคบอัทเทอร์ไซด์ นอกเกาะ"
+
 msgid "Ouch!"
 msgstr "โอ๊ย!"
 
@@ -5490,6 +5510,7 @@ msgstr "หินแม่น้ำ"
 
 #. data/places.json: Old Fuhrair.water
 #. data/places.json: Freeish.water
+#. data/places.json: Midridge.water
 msgid "Rivers"
 msgstr "แม่น้ำ"
 
@@ -5816,6 +5837,10 @@ msgstr "โฮสเทลแซนดัลแร็ก"
 #. data/road_events.json: sandstorm.title (an event on the road; kid friendly, plain words)
 msgid "Sandstorm"
 msgstr "พายุทราย"
+
+#. data/places.json: Sandwich.name
+msgid "Sandwich"
+msgstr "แซนด์วิช"
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Sannday"

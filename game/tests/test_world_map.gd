@@ -128,6 +128,15 @@ func _test_fishing() -> void:
 	for dry in ["Sundeath", "Gandew", "Hifuna"]:
 		_check(Travel.fishing(dry).is_empty(), "%s has nothing to fish" % dry)
 	_check(Travel.kind_name("ocean") == "Ocean", "kinds have names")
+	# Villages (issue #710): a market only; Cocona Island's Cocona Inn; their
+	# roads along the lore map's circles.
+	for v in ["Cocona Island", "Sandwich", "Midridge"]:
+		_check(Travel.is_village(v) and Market.has_market(v), "%s is a village with a market" % v)
+		_check(not Loans.has_embassy(v) and not Loans.has_shark(v) and not Styles.has_shop(v), "%s: no embassy, loan shark or tailor" % v)
+		_check(not Travel.fishing(v).is_empty(), "%s has fishing" % v)
+		_check(not Travel.off_limits(v) and int(Travel.find("Sanbi", v).get("circles", 0)) > 0, "%s can be reached from Sanbi" % v)
+	_check(Inn.tiers_at("Cocona Island").map(func(t): return str(t.id)) == ["amethyst"] and Inn.lore_name("Cocona Island", "amethyst") == "Cocona Inn", "Cocona Island: the Cocona Inn, amethyst")
+	_check(Inn.tiers_at("Midridge").is_empty() and Inn.tiers_at("Sandwich").is_empty() and Inn.options({"location": "Midridge", "play": {}}).has(Inn.ROUGH), "Midridge and Sandwich: no inn, he sleeps outside")
 
 
 ## The fishing pop-up's sliding switch (issue #241).
