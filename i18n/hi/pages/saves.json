@@ -1,8 +1,4 @@
 {
- "1a1c1166a386": {
-  "en": "Press <em>Import save</em> and pick a save file. The game checks it before loading, and refuses files from newer versions. Until version 1.0 it refuses files from older versions too, and a save left from an older version starts a new game.",
-  "t": "<em>सेव इंपोर्ट करें</em> दबाएँ और एक सेव फ़ाइल चुनें। गेम लोड करने से पहले उसे जाँचता है, और नए संस्करणों की फ़ाइलें नहीं लेता। संस्करण 1.0 तक यह पुराने संस्करणों की फ़ाइलें भी नहीं लेता, और पुराने संस्करण से बचा सेव नया खेल शुरू करता है।"
- },
  "2307fe74333f": {
   "en": "The game saves automatically in your browser (or on your phone). Saves never leave your device unless you export them.",
   "t": "गेम आपके ब्राउज़र में (या आपके फ़ोन पर) अपने आप सेव होता है। सेव आपके डिवाइस से तभी बाहर जाते हैं जब आप उन्हें एक्सपोर्ट करें।"
@@ -30,6 +26,10 @@
  "f3e4fadb9e37": {
   "en": "Export",
   "t": "एक्सपोर्ट"
+ },
+ "f663ad068221": {
+  "en": "Press <em>Import save</em> and pick a save file. The game checks it before loading, and refuses files from newer versions. Until the Official Alpha it refuses files from older versions too, and a save left from an older version starts a new game.",
+  "t": "<em>सेव इंपोर्ट करें</em> दबाएँ और एक सेव फ़ाइल चुनें। गेम लोड करने से पहले उसे जाँचता है, और नए संस्करणों की फ़ाइलें नहीं लेता। आधिकारिक अल्फ़ा तक यह पुराने संस्करणों की फ़ाइलें भी नहीं लेता, और पुराने संस्करण से बचा सेव नया खेल शुरू करता है।"
  },
  "f81a8b39758e": {
   "en": "Your saves — Sinoi the Fisherman",

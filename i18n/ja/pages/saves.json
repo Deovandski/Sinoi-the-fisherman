@@ -1,8 +1,4 @@
 {
- "1a1c1166a386": {
-  "en": "Press <em>Import save</em> and pick a save file. The game checks it before loading, and refuses files from newer versions. Until version 1.0 it refuses files from older versions too, and a save left from an older version starts a new game.",
-  "t": "<em>セーブを読み込む</em> を押してセーブファイルを選びます。ゲームは読み込む前にファイルを確認し、新しいバージョンのファイルは受け付けません。バージョン1.0までは古いバージョンのファイルも受け付けず、古いバージョンのセーブが残っていると新しいゲームが始まります。"
- },
  "2307fe74333f": {
   "en": "The game saves automatically in your browser (or on your phone). Saves never leave your device unless you export them.",
   "t": "ゲームはブラウザ（またはスマートフォン）に自動でセーブされます。エクスポートしない限り、セーブが端末の外に出ることはありません。"
@@ -30,6 +26,10 @@
  "f3e4fadb9e37": {
   "en": "Export",
   "t": "エクスポート"
+ },
+ "f663ad068221": {
+  "en": "Press <em>Import save</em> and pick a save file. The game checks it before loading, and refuses files from newer versions. Until the Official Alpha it refuses files from older versions too, and a save left from an older version starts a new game.",
+  "t": "<em>セーブを読み込む</em> を押してセーブファイルを選びます。ゲームは読み込む前にファイルを確認し、新しいバージョンのファイルは受け付けません。正式アルファ版までは古いバージョンのファイルも受け付けず、古いバージョンのセーブが残っていると新しいゲームが始まります。"
  },
  "f81a8b39758e": {
   "en": "Your saves — Sinoi the Fisherman",

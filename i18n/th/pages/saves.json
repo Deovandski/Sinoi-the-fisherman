@@ -1,8 +1,4 @@
 {
- "1a1c1166a386": {
-  "en": "Press <em>Import save</em> and pick a save file. The game checks it before loading, and refuses files from newer versions. Until version 1.0 it refuses files from older versions too, and a save left from an older version starts a new game.",
-  "t": "กด <em>นำเข้าเซฟ</em> แล้วเลือกไฟล์เซฟ เกมจะตรวจไฟล์ก่อนโหลด และไม่รับไฟล์จากเวอร์ชันที่ใหม่กว่า จนกว่าจะถึงเวอร์ชัน 1.0 เกมจะไม่รับไฟล์จากเวอร์ชันเก่าด้วย และเซฟที่ค้างจากเวอร์ชันเก่าจะเริ่มเกมใหม่"
- },
  "2307fe74333f": {
   "en": "The game saves automatically in your browser (or on your phone). Saves never leave your device unless you export them.",
   "t": "เกมเซฟอัตโนมัติในเบราว์เซอร์ (หรือบนโทรศัพท์) เซฟจะไม่ออกจากอุปกรณ์ของคุณเลย เว้นแต่คุณจะส่งออก"
@@ -30,6 +26,10 @@
  "f3e4fadb9e37": {
   "en": "Export",
   "t": "ส่งออก"
+ },
+ "f663ad068221": {
+  "en": "Press <em>Import save</em> and pick a save file. The game checks it before loading, and refuses files from newer versions. Until the Official Alpha it refuses files from older versions too, and a save left from an older version starts a new game.",
+  "t": "กด <em>นำเข้าเซฟ</em> แล้วเลือกไฟล์เซฟ เกมจะตรวจไฟล์ก่อนโหลด และไม่รับไฟล์จากเวอร์ชันที่ใหม่กว่า จนกว่าจะถึงอัลฟาอย่างเป็นทางการ เกมจะไม่รับไฟล์จากเวอร์ชันเก่าด้วย และเซฟที่ค้างจากเวอร์ชันเก่าจะเริ่มเกมใหม่"
  },
  "f81a8b39758e": {
   "en": "Your saves — Sinoi the Fisherman",
