@@ -109,6 +109,7 @@ func _ready() -> void:
 	_map.offset_top = 18
 	_map.align = 0.0   # the map right under the top bar, no gap (issue #186)
 	_map.picked.connect(_on_picked)
+	_map.fish_picked.connect(_on_map_fish)
 	fishing_chosen.connect(_on_fishing_chosen)
 	add_child(_map)
 
@@ -542,6 +543,7 @@ func _on_picked(id: String) -> void:
 
 
 func _build_popup() -> void:
+	_refresh_map_fish()
 	_zone_row = null
 	_go = null
 	# Out at once (as in _refresh_way): the old place's rows left for a frame
@@ -603,26 +605,37 @@ func _build_popup() -> void:
 	_refocus()
 
 
-## Today's weather there and the season, and what they do to the fishing,
-## as chips (issues #145, #160, #284).
+## The fish chips moved to the map, under each place's name (Deovandski,
+## 2026-12-13, #785: "just the fish chips, not the weather/season info as
+## that appears when the user clicks the chip of the fish"). What's left in
+## the card is a weather that changes the fights (a storm's harder ones): its
+## icon and the hook (issues #145, #284).
 func _build_fishing_chips() -> void:
 	var save: Dictionary = SaveManager.data
 	var kind := Weather.at(int(save.play.get("day", 1)), _selected)
-	# Tap a fish for its pop-up, priced at this place's market (issue #290).
-	# Only the fish there will be more of (issue #494; the ▼ and ✕ fish were
-	# too many chips). The weather's icon stays, so holding it still tells.
-	var weather_chips := FishChips.new(Weather.icon(kind), Weather.changes(kind), save, tr("%s today") % Weather.label(kind), Weather.describe(kind), true)
-	weather_chips.place = _selected
-	_box.add_child(weather_chips)
-	var season := Seasons.now(save)
-	var season_changes := Seasons.changes(season)
-	if FishChips.has_positive(season_changes):
-		var season_chips := FishChips.new(Seasons.icon(season), season_changes, save, Seasons.label(season), Seasons.describe(season), true)
-		season_chips.place = _selected
-		_box.add_child(season_chips)
-	# Notices as chips under the season (issue #305; Deo picked B, grouped
-	# rows): the place, then the senses. The road's row sits under the way
-	# there. Sinoi's own status is at the top left of the map (issue #476).
+	var fight := int(Weather.changes(kind).get("fight", 0))
+	if fight == 0:
+		return
+	var row := FishChips.new(Weather.icon(kind), {"more": [], "fewer": [], "none": [], "fight": fight}, save, tr("%s today") % Weather.label(kind), Weather.describe(kind), true)
+	row.place = _selected
+	_box.add_child(row)
+
+
+## Today's fish under every place's name on the map (#785).
+func _refresh_map_fish() -> void:
+	_map.fish_rows = MapFish.all(SaveManager.data)
+
+
+## A fish chip on the map: its pop-up, priced at that place's market, with
+## why it's biting more (the weather, the season).
+func _on_map_fish(place: String, fish: String) -> void:
+	var reasons := []
+	for f in MapFish.at(SaveManager.data, place):
+		if str(f.id) == fish:
+			reasons = f.reasons
+	FishPopup.show_for(self, fish, {"save": SaveManager.data, "place": place, "mark": 1, "reasons": reasons, "journal": true})
+
+
 
 
 ## A rebuilt panel loses its focus: on the place tab, give it back (#532).
