@@ -363,29 +363,17 @@ func _night(i: int, extra: int, slow := 0) -> void:
 	var choices := []
 	for o in options:
 		choices.append(night_choice(o, _save))
+	# Crafting by a fire is a tile here, not a second card after the fire
+	# (Deovandski, 2026-12-13: "One less clicking"; issue #351).
+	if options.any(func(o): return Grill.is_fire(str(o.id))):
+		choices.append(Grill.craft_choice())
 	var ask := tr("Where does Sinoi sleep tonight?")
 	if slow > 0:
 		ask += " " + tr("On foot, he stays two nights here.")
 	card.show_event({"title": tr("Night falls"), "text": ask}, choices)
 	card.chosen.connect(func(choice: Dictionary):
 		card.queue_free()
-		if Grill.is_fire(str(choice.id)):   # grill or craft by the fire
-			_offer_grill(choice, i, extra, slow)
-		else:
-			_sleep(choice, i, extra, slow), CONNECT_ONE_SHOT)
-
-
-## By a fire, he may grill a small or medium fish for supper (issue #430):
-## Grill the Fish decides whether he eats it (more energy in the morning)
-## or burns it. He may craft there too (issue #351), and comes back to the
-## fire after. Not offered with Hurry on.
-func _offer_grill(option: Dictionary, i: int, extra: int, slow: int) -> void:
-	var card := RoadEventCard.new()
-	add_child(card)
-	grill_offer(card, _save)
-	card.chosen.connect(func(choice: Dictionary):
-		card.queue_free()
-		if choice.get("craft", false):
+		if choice.get("craft", false):   # craft, then pick the night again
 			var bench := CraftPanel.open(self, tr("By the fire."))
 			bench.closed.connect(func(outcome: String):
 				_refresh()
@@ -394,8 +382,27 @@ func _offer_grill(option: Dictionary, i: int, extra: int, slow: int) -> void:
 					SaveManager.save_local()
 					get_tree().change_scene_to_file(Trip.scene_after_sleep(outcome))
 					return
-				_offer_grill(option, i, extra, slow))
+				_night(i, extra, slow))
 			return
+		if Grill.is_fire(str(choice.id)):   # a fish to grill by the fire
+			_offer_grill(choice, i, extra, slow)
+		else:
+			_sleep(choice, i, extra, slow), CONNECT_ONE_SHOT)
+
+
+## By a fire, he may grill a small or medium fish for supper (issue #430):
+## Grill the Fish decides whether he eats it (more energy in the morning)
+## or burns it. With no fish to grill he just sleeps: crafting is a tile on
+## the night's card now (#783). Not offered with Hurry on.
+func _offer_grill(option: Dictionary, i: int, extra: int, slow: int) -> void:
+	if Grill.choices(_save).is_empty():
+		_sleep(option, i, extra, slow)
+		return
+	var card := RoadEventCard.new()
+	add_child(card)
+	grill_offer(card, _save)
+	card.chosen.connect(func(choice: Dictionary):
+		card.queue_free()
 		if not choice.has("fish"):
 			_sleep(option, i, extra, slow)
 			return
@@ -403,18 +410,14 @@ func _offer_grill(option: Dictionary, i: int, extra: int, slow: int) -> void:
 
 
 ## The "By the fire" card: a fish to grill (its backpack item in "fish"),
-## crafting ("craft"; issue #351), or not tonight.
-## Also Debug › Road events'.
+## or not tonight. Also Debug › Road events'.
 static func grill_offer(card: RoadEventCard, save: Dictionary) -> void:
 	var choices := []
 	for c in Grill.choices(save):
 		var words := TranslationServer.translate("Grill a young %s") if c.young else TranslationServer.translate("Grill a %s")
 		choices.append({"text": words % TranslationServer.translate(str(c.name)), "fish": str(c.item)})
-	choices.append({"text": TranslationServer.translate("Craft something"), "craft": true})
 	choices.append({"text": TranslationServer.translate("Not tonight")})
 	var text := TranslationServer.translate("Grill a fish for supper? Cooked well, Sinoi wakes with more energy. Burnt, it's lost.")
-	if Grill.choices(save).is_empty():
-		text = TranslationServer.translate("A quiet night by the fire. Time to craft something?")
 	card.show_event({"title": TranslationServer.translate("By the fire"), "text": text}, choices)
 
 

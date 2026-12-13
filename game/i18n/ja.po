@@ -420,9 +420,6 @@ msgstr "網に財布が：%s"
 msgid "A quick little striped fish that bites all day and tires fast."
 msgstr "一日中かかって、すぐにへばる、すばしこい縞模様の小魚。"
 
-msgid "A quiet night by the fire. Time to craft something?"
-msgstr "たき火のそばの静かな夜。何か作る？"
-
 #. data/junk.json: junk_hash_rakuja_vine.lore (a line about it)
 msgid "A Rakuja vine warped by Hifuna's poison. Unfit to use, like all Hash flora: only scientists buy it, as a curio."
 msgstr "ヒフナの毒でねじれたラクジャのつる。ハッシュの植物はみな使えない。買うのは学者だけ、珍品として。"
@@ -1689,12 +1686,15 @@ msgstr "*パキッ*"
 msgid "Craft"
 msgstr "作る"
 
+msgid "Craft before he sleeps, by the fire: each craft takes an energy bar and a timehunk. Then pick where he sleeps."
+msgstr "眠る前にたき火のそばで作る。作るたびに体力1本と1タイムハンクを使う。そのあと寝る場所を選ぶ。"
+
+msgid "Craft by the fire"
+msgstr "たき火のそばで作る"
+
 #, c-format
 msgid "Craft game: %s"
 msgstr "作るミニゲーム：%s"
-
-msgid "Craft something"
-msgstr "何か作る"
 
 #. data/achievements.json: handmade.about
 msgid "Craft something."

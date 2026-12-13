@@ -420,9 +420,6 @@ msgstr "网里有个钱袋：%s"
 msgid "A quick little striped fish that bites all day and tires fast."
 msgstr "一种带条纹的灵巧小鱼，整天咬钩，很快就没力气。"
 
-msgid "A quiet night by the fire. Time to craft something?"
-msgstr "篝火旁安静的一晚。做点东西吧？"
-
 #. data/junk.json: junk_hash_rakuja_vine.lore (a line about it)
 msgid "A Rakuja vine warped by Hifuna's poison. Unfit to use, like all Hash flora: only scientists buy it, as a curio."
 msgstr "一根被希富纳的毒扭曲的拉库贾藤。和所有哈什植物一样没法用：只有科学家会买，当作稀奇玩意儿。"
@@ -1689,12 +1686,15 @@ msgstr "*咔嚓*"
 msgid "Craft"
 msgstr "制作"
 
+msgid "Craft before he sleeps, by the fire: each craft takes an energy bar and a timehunk. Then pick where he sleeps."
+msgstr "睡前在篝火旁制作：每次制作花一格体力和一个泰姆汉克。然后选他睡在哪里。"
+
+msgid "Craft by the fire"
+msgstr "在篝火旁制作"
+
 #, c-format
 msgid "Craft game: %s"
 msgstr "制作小游戏：%s"
-
-msgid "Craft something"
-msgstr "做点东西"
 
 #. data/achievements.json: handmade.about
 msgid "Craft something."

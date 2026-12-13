@@ -15,6 +15,7 @@ var _failures := 0
 func _init() -> void:
 	_test_data()
 	_test_craft_games()
+	_test_craft_by_fire_tile()
 	_test_known()
 	_test_making()
 	_test_failing()
@@ -244,6 +245,17 @@ func _add(bag: Backpack, item: String) -> void:
 
 func _ids(list: Array) -> Array:
 	return list.map(func(r): return str(r.id))
+
+
+## Crafting by a fire is a tile on the night's card (Deovandski, 2026-12-13,
+## #783: "One less clicking"): no price under it, and only where a fire is.
+func _test_craft_by_fire_tile() -> void:
+	var tile := Grill.craft_choice()
+	_check(tile.get("craft", false) and tile.get("no_price", false) and tile.icon != null, "the Craft tile: a craft, with no price under it")
+	var main_road := RoadNights.options(Travel.find("Sanbi", "Forway"), 0)
+	_check(main_road.any(func(o): return Grill.is_fire(str(o.id))), "a main road has a campfire, so the card offers Craft")
+	var save := SaveManagerScript.default_data()
+	_check(Grill.choices(save).is_empty(), "with nothing to grill, the fire's card is skipped and he sleeps")
 
 
 func _check(ok: bool, what: String) -> void:

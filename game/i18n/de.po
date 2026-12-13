@@ -421,9 +421,6 @@ msgstr "Ein Geldbeutel im Netz: %s"
 msgid "A quick little striped fish that bites all day and tires fast."
 msgstr "Ein flinker kleiner Streifenfisch, der den ganzen Tag beißt und schnell müde wird."
 
-msgid "A quiet night by the fire. Time to craft something?"
-msgstr "Eine ruhige Nacht am Feuer. Zeit, etwas zu basteln?"
-
 #. data/junk.json: junk_hash_rakuja_vine.lore (a line about it)
 msgid "A Rakuja vine warped by Hifuna's poison. Unfit to use, like all Hash flora: only scientists buy it, as a curio."
 msgstr "Eine Rakuja-Ranke, von Hifunas Gift verkrümmt. Unbrauchbar wie alle Hash-Pflanzen: Nur Wissenschaftler kaufen sie, als Kuriosität."
@@ -1694,12 +1691,15 @@ msgstr "*knack*"
 msgid "Craft"
 msgstr "Basteln"
 
+msgid "Craft before he sleeps, by the fire: each craft takes an energy bar and a timehunk. Then pick where he sleeps."
+msgstr "Bastle vor dem Schlafen am Feuer: Jedes Basteln kostet einen Energiebalken und einen Timehunk. Dann such aus, wo er schläft."
+
+msgid "Craft by the fire"
+msgstr "Am Feuer basteln"
+
 #, c-format
 msgid "Craft game: %s"
 msgstr "Bastelspiel: %s"
-
-msgid "Craft something"
-msgstr "Etwas basteln"
 
 #. data/achievements.json: handmade.about
 msgid "Craft something."

@@ -421,9 +421,6 @@ msgstr "जाल में एक बटुआ: %s"
 msgid "A quick little striped fish that bites all day and tires fast."
 msgstr "एक फुर्तीली धारीदार छोटी मछली, जो दिनभर फँसती है और जल्दी थक जाती है।"
 
-msgid "A quiet night by the fire. Time to craft something?"
-msgstr "अलाव के पास एक शांत रात। कुछ बनाने का समय?"
-
 #. data/junk.json: junk_hash_rakuja_vine.lore (a line about it)
 msgid "A Rakuja vine warped by Hifuna's poison. Unfit to use, like all Hash flora: only scientists buy it, as a curio."
 msgstr "हिफ़ूना के ज़हर से मुड़ी राकूजा बेल। सभी हैश पौधों की तरह किसी काम की नहीं: इसे सिर्फ़ वैज्ञानिक ख़रीदते हैं, अजूबे के तौर पर।"
@@ -1694,12 +1691,15 @@ msgstr "*चटाक*"
 msgid "Craft"
 msgstr "बनाओ"
 
+msgid "Craft before he sleeps, by the fire: each craft takes an energy bar and a timehunk. Then pick where he sleeps."
+msgstr "सोने से पहले अलाव के पास कुछ बनाएँ: हर बार बनाने में एक ऊर्जा बार और एक टाइमहंक लगता है। फिर चुनें कि वह कहाँ सोए।"
+
+msgid "Craft by the fire"
+msgstr "अलाव के पास बनाएँ"
+
 #, c-format
 msgid "Craft game: %s"
 msgstr "बनाने का खेल: %s"
-
-msgid "Craft something"
-msgstr "कुछ बनाओ"
 
 #. data/achievements.json: handmade.about
 msgid "Craft something."

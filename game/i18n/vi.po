@@ -420,9 +420,6 @@ msgstr "Một túi tiền trong lưới: %s"
 msgid "A quick little striped fish that bites all day and tires fast."
 msgstr "Một con cá nhỏ có sọc, nhanh nhẹn, cắn câu cả ngày và mau mệt."
 
-msgid "A quiet night by the fire. Time to craft something?"
-msgstr "Một đêm yên tĩnh bên đống lửa. Làm chút gì không?"
-
 #. data/junk.json: junk_hash_rakuja_vine.lore (a line about it)
 msgid "A Rakuja vine warped by Hifuna's poison. Unfit to use, like all Hash flora: only scientists buy it, as a curio."
 msgstr "Một dây Rakuja bị chất độc của Hifuna làm cong queo. Không dùng được, như mọi loài cây Hash: chỉ nhà khoa học mua, làm đồ lạ."
@@ -1689,12 +1686,15 @@ msgstr "*rắc*"
 msgid "Craft"
 msgstr "Chế tạo"
 
+msgid "Craft before he sleeps, by the fire: each craft takes an energy bar and a timehunk. Then pick where he sleeps."
+msgstr "Chế tạo trước khi ngủ, bên đống lửa: mỗi lần chế tạo tốn một vạch năng lượng và một timehunk. Rồi chọn chỗ anh ngủ."
+
+msgid "Craft by the fire"
+msgstr "Chế tạo bên đống lửa"
+
 #, c-format
 msgid "Craft game: %s"
 msgstr "Trò chế tạo: %s"
-
-msgid "Craft something"
-msgstr "Làm gì đó"
 
 #. data/achievements.json: handmade.about
 msgid "Craft something."

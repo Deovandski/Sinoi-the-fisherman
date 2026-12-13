@@ -420,9 +420,6 @@ msgstr "Sebuah dompet di jala: %s"
 msgid "A quick little striped fish that bites all day and tires fast."
 msgstr "Ikan kecil bergaris yang gesit, menyambar sepanjang hari dan cepat lelah."
 
-msgid "A quiet night by the fire. Time to craft something?"
-msgstr "Malam yang tenang di dekat api. Saatnya membuat sesuatu?"
-
 #. data/junk.json: junk_hash_rakuja_vine.lore (a line about it)
 msgid "A Rakuja vine warped by Hifuna's poison. Unfit to use, like all Hash flora: only scientists buy it, as a curio."
 msgstr "Sulur Rakuja yang bengkok oleh racun Hifuna. Tidak bisa dipakai, seperti semua flora Hash: hanya ilmuwan yang membelinya, sebagai barang aneh."
@@ -1689,12 +1686,15 @@ msgstr "*krek*"
 msgid "Craft"
 msgstr "Buat"
 
+msgid "Craft before he sleeps, by the fire: each craft takes an energy bar and a timehunk. Then pick where he sleeps."
+msgstr "Buat sesuatu sebelum tidur, di dekat api unggun: tiap buatan memakai satu bar energi dan satu timehunk. Lalu pilih tempat ia tidur."
+
+msgid "Craft by the fire"
+msgstr "Buat di dekat api"
+
 #, c-format
 msgid "Craft game: %s"
 msgstr "Permainan membuat: %s"
-
-msgid "Craft something"
-msgstr "Buat sesuatu"
 
 #. data/achievements.json: handmade.about
 msgid "Craft something."

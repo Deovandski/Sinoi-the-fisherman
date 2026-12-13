@@ -421,9 +421,6 @@ msgstr "Una bolsa en la red: %s"
 msgid "A quick little striped fish that bites all day and tires fast."
 msgstr "Un pececillo rayado y rápido que pica todo el día y se cansa pronto."
 
-msgid "A quiet night by the fire. Time to craft something?"
-msgstr "Una noche tranquila junto al fuego. ¿Hora de fabricar algo?"
-
 #. data/junk.json: junk_hash_rakuja_vine.lore (a line about it)
 msgid "A Rakuja vine warped by Hifuna's poison. Unfit to use, like all Hash flora: only scientists buy it, as a curio."
 msgstr "Una liana de Rakuja retorcida por el veneno de Hifuna. Inservible como toda la flora Hash: solo la compran los científicos, como curiosidad."
@@ -1694,12 +1691,15 @@ msgstr "*crac*"
 msgid "Craft"
 msgstr "Fabricar"
 
+msgid "Craft before he sleeps, by the fire: each craft takes an energy bar and a timehunk. Then pick where he sleeps."
+msgstr "Fabrica antes de dormir, junto al fuego: cada fabricación cuesta una barra de energía y un timehunk. Luego elige dónde duerme."
+
+msgid "Craft by the fire"
+msgstr "Fabricar junto al fuego"
+
 #, c-format
 msgid "Craft game: %s"
 msgstr "Minijuego: %s"
-
-msgid "Craft something"
-msgstr "Fabricar algo"
 
 #. data/achievements.json: handmade.about
 msgid "Craft something."
