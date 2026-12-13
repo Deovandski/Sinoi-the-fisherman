@@ -1316,8 +1316,14 @@ msgstr "Feu de camp"
 msgid "Campfire (free)"
 msgstr "Feu de camp (gratuit)"
 
+msgid "Camping"
+msgstr "Camping"
+
 msgid "Camps"
 msgstr "Camps"
+
+msgid "Camps to sleep in on the road, and bigger backpacks."
+msgstr "Des camps pour dormir sur la route, et des sacs plus grands."
 
 msgid "Can't go there"
 msgstr "Impossible d'y aller"
@@ -2729,6 +2735,9 @@ msgstr "Fils de pêche"
 
 msgid "Fishing spot: all Sinoi can do here is fish and sleep."
 msgstr "Coin de pêche : ici, Sinoi ne peut que pêcher et dormir."
+
+msgid "Fishing Store"
+msgstr "Boutique de pêche"
 
 #, c-format
 msgid "Fishing: %s"
@@ -6041,6 +6050,9 @@ msgstr "Canne"
 msgid "Rods"
 msgstr "Cannes"
 
+msgid "Rods, reels and tackle, from the town's merchants: the ones Sinoi makes friends with by selling his fish here (the hearts)."
+msgstr "Cannes, moulinets et matériel, chez les marchands de la ville : ceux dont Sinoi se fait des amis en vendant ses poissons ici (les cœurs)."
+
 msgid "Room"
 msgstr "Place"
 
@@ -6148,6 +6160,18 @@ msgid "%s bite more here, as the World Lore tells it."
 msgstr "%s mordent plus ici, comme le raconte la World Lore."
 
 #, c-format
+msgid "%s camping"
+msgstr "Camping de %s"
+
+#, c-format
+msgid "%s Eguas"
+msgstr "Eguas de %s"
+
+#, c-format
+msgid "%s fishing store"
+msgstr "Boutique de pêche de %s"
+
+#, c-format
 msgid "%s gave Sinoi more time."
 msgstr "%s a donné plus de temps à Sinoi."
 
@@ -6178,6 +6202,10 @@ msgstr "%s seulement"
 #, c-format
 msgid "%s said no."
 msgstr "%s a dit non."
+
+#, c-format
+msgid "%s Steen sellers"
+msgstr "Vendeurs de Steen de %s"
 
 #, c-format
 msgid "%s today"
@@ -6514,8 +6542,8 @@ msgstr "Vends 500 poissons."
 msgid "Sell a fish at a market."
 msgstr "Vends un poisson au marché."
 
-msgid "Sell fish and buy gear. Prices change every day, and every market pays its own. A ! means it buys Hash fish."
-msgstr "Vends tes poissons et achète du matériel. Les prix changent chaque jour, et chaque marché a les siens. Un ! veut dire qu'il achète les poissons Hash."
+msgid "Sell fish here, and the treasures and gifts he's found. Prices change every day, and every market pays its own. A ! means it buys Hash fish."
+msgstr "Vends ici tes poissons, et les trésors et cadeaux qu'il a trouvés. Les prix changent chaque jour, et chaque marché paie les siens. Un ! veut dire qu'il achète les poissons Hash."
 
 #, c-format
 msgid "Sell: %s"
@@ -7099,6 +7127,9 @@ msgstr "Le Steen vient des environs de Sanbi : plus c'est loin, plus la route s'
 
 msgid "Steen grows wild around Sanbi, so it's cheapest here. Sinoi chews a bundle every morning."
 msgstr "Le Steen pousse à l'état sauvage autour de Sanbi, donc c'est ici le moins cher. Sinoi en mâche une botte chaque matin."
+
+msgid "Steen Sellers"
+msgstr "Vendeurs de Steen"
 
 #. data/roundies.json: steen_stick.name
 msgid "Steen stick"
@@ -7796,6 +7827,9 @@ msgstr "L’enlèvement de nuit, puis partie terminée"
 
 msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
 msgstr "Le Time Keeper donne l'heure en demi-timehunks. Il avance pendant que tu pêches et attends une touche : dès Monnalow, c'est la nuit, avec des poissons plus durs, comme les poissons Hash, qui rapportent plus. Touche la montre pour en savoir plus."
+
+msgid "The town's market: sell fish, buy gear, camps, Steen and Eguas, see the tailor or eat. A ! means it buys Hash fish."
+msgstr "Le marché de la ville : vendre du poisson, acheter du matériel, des camps, du Steen et des Eguas, voir le tailleur ou manger. Un ! veut dire qu'il achète les poissons Hash."
 
 msgid "The town's own dishes, from the World Lore. A meal here gives energy back now; a snack taken away is eaten during the next fishing trip."
 msgstr "Les plats de la ville, tirés du lore du monde. Un repas ici rend de l'énergie tout de suite ; un en-cas à emporter se mange pendant la prochaine sortie de pêche."

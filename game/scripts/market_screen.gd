@@ -28,6 +28,7 @@ var _save: Dictionary
 var _place := ""
 var _counter: MarketCounter
 var _tab := "fish"
+var _only: Array = []         # the stalls this section shows (the Market's menu); [] for all
 var _tabs := {}               # tab id -> Button
 var _purse: Money
 var _head: HFlowContainer     # the stall's name and its chips
@@ -50,6 +51,11 @@ func _ready() -> void:
 	_save = SaveManager.data
 	_place = str(_save.get("location", Travel.start()))
 	_counter = MarketCounter.new(_save, _place)
+	# Opened from the Market's menu (Deovandski, 2026-12-13): only that
+	# section's stalls. After a trip, every stall.
+	_only = [] if Market.after_trip else Market.stalls_of(Market.section)
+	if not _only.is_empty():
+		_tab = str(_only[0])
 	Sound.music_for("world")
 
 	var bg := ColorRect.new()
@@ -71,8 +77,8 @@ func _ready() -> void:
 	top.custom_minimum_size = Vector2(0, 13)
 	column.add_child(top)
 	if not Market.after_trip:
-		top.add_child(UiParts.back_button(tr("< Map"), _to_map))
-	var title := UiParts.line(tr("%s market") % tr(str(Travel.place(_place).get("name", _place))), 10, Color("f3e3b3"))
+		top.add_child(UiParts.back_button(tr("< Map") if _only.is_empty() else tr("< Back"), _to_map))
+	var title := UiParts.line(MarketMenu.title(Market.section if not _only.is_empty() else "", _place), 10, Color("f3e3b3"))
 	top.add_child(title)
 	_purse = Money.new(0, 8, Color("ffd166"))
 	top.add_child(_purse)
@@ -127,6 +133,8 @@ func _ready() -> void:
 	for id in TABS:
 		if id == "trinkets" and Roundies.owned(_save).is_empty():
 			continue
+		if not _only.is_empty() and not _only.has(id):
+			continue
 		var b := Button.new()
 		b.toggle_mode = true
 		b.button_group = group
@@ -144,6 +152,7 @@ func _ready() -> void:
 		tabs.add_child(b)
 		_tabs[id] = b
 		Explain.attach(b, func() -> Dictionary: return Explainers.stall(id))
+	tabs.visible = tabs.get_child_count() > 1   # one stall: its section's title says it
 
 	_head = HFlowContainer.new()
 	_head.add_theme_constant_override("h_separation", 3)
@@ -858,4 +867,7 @@ func _on_sleep() -> void:
 
 func _to_map() -> void:
 	Market.after_trip = false
+	# Back to the Market's menu it was opened from.
+	MarketMenu.reopen = Market.section != ""
+	Market.section = ""
 	get_tree().change_scene_to_file("res://scenes/play_map.tscn")

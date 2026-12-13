@@ -1311,8 +1311,14 @@ msgstr "Lửa trại"
 msgid "Campfire (free)"
 msgstr "Đống lửa trại (miễn phí)"
 
+msgid "Camping"
+msgstr "Cắm trại"
+
 msgid "Camps"
 msgstr "Trại"
+
+msgid "Camps to sleep in on the road, and bigger backpacks."
+msgstr "Trại để ngủ dọc đường, và ba lô lớn hơn."
 
 msgid "Can't go there"
 msgstr "Không đi được"
@@ -2693,6 +2699,9 @@ msgstr "Dây câu"
 
 msgid "Fishing spot: all Sinoi can do here is fish and sleep."
 msgstr "Chỗ câu cá: ở đây Sinoi chỉ có thể câu cá và ngủ."
+
+msgid "Fishing Store"
+msgstr "Tiệm câu cá"
 
 #, c-format
 msgid "Fishing: %s"
@@ -5991,6 +6000,9 @@ msgstr "Cần"
 msgid "Rods"
 msgstr "Cần câu"
 
+msgid "Rods, reels and tackle, from the town's merchants: the ones Sinoi makes friends with by selling his fish here (the hearts)."
+msgstr "Cần câu, máy câu và đồ nghề, từ các thương nhân trong thị trấn: những người Sinoi kết bạn khi bán cá ở đây (các trái tim)."
+
 msgid "Room"
 msgstr "Chỗ"
 
@@ -6098,6 +6110,18 @@ msgid "%s bite more here, as the World Lore tells it."
 msgstr "%s cắn câu nhiều hơn ở đây, như World Lore kể."
 
 #, c-format
+msgid "%s camping"
+msgstr "Cắm trại %s"
+
+#, c-format
+msgid "%s Eguas"
+msgstr "Egua %s"
+
+#, c-format
+msgid "%s fishing store"
+msgstr "Tiệm câu cá %s"
+
+#, c-format
 msgid "%s gave Sinoi more time."
 msgstr "%s cho Sinoi thêm thời gian."
 
@@ -6128,6 +6152,10 @@ msgstr "Chỉ có %s"
 #, c-format
 msgid "%s said no."
 msgstr "%s từ chối."
+
+#, c-format
+msgid "%s Steen sellers"
+msgstr "Người bán Steen %s"
 
 #, c-format
 msgid "%s today"
@@ -6461,8 +6489,8 @@ msgstr "Bán 500 con cá."
 msgid "Sell a fish at a market."
 msgstr "Bán một con cá ở chợ."
 
-msgid "Sell fish and buy gear. Prices change every day, and every market pays its own. A ! means it buys Hash fish."
-msgstr "Bán cá và mua đồ nghề. Giá thay đổi mỗi ngày, và mỗi chợ một giá. Dấu ! nghĩa là chợ đó mua cá Hash."
+msgid "Sell fish here, and the treasures and gifts he's found. Prices change every day, and every market pays its own. A ! means it buys Hash fish."
+msgstr "Bán cá ở đây, và những kho báu, quà tặng anh tìm được. Giá đổi mỗi ngày, và mỗi chợ trả giá riêng. Dấu ! nghĩa là chợ mua cá Hash."
 
 #, c-format
 msgid "Sell: %s"
@@ -7042,6 +7070,9 @@ msgstr "Steen đến từ quanh Sanbi: càng xa, đường đi càng cộng thê
 
 msgid "Steen grows wild around Sanbi, so it's cheapest here. Sinoi chews a bundle every morning."
 msgstr "Steen mọc hoang quanh Sanbi, nên ở đây rẻ nhất. Mỗi sáng Sinoi nhai một bó."
+
+msgid "Steen Sellers"
+msgstr "Người bán Steen"
 
 #. data/roundies.json: steen_stick.name
 msgid "Steen stick"
@@ -7739,6 +7770,9 @@ msgstr "Vụ bắt cóc lúc nửa đêm, rồi hết trò chơi"
 
 msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
 msgstr "Time Keeper chỉ giờ theo nửa timehunk. Nó chạy khi bạn câu và chờ cá cắn: từ Monnalow là ban đêm, với cá khó hơn, như cá Hash, bán được nhiều hơn. Chạm vào đồng hồ để xem thêm."
+
+msgid "The town's market: sell fish, buy gear, camps, Steen and Eguas, see the tailor or eat. A ! means it buys Hash fish."
+msgstr "Chợ của thị trấn: bán cá, mua đồ nghề, trại, Steen và Egua, ghé thợ may hoặc ăn. Dấu ! nghĩa là chợ mua cá Hash."
 
 msgid "The town's own dishes, from the World Lore. A meal here gives energy back now; a snack taken away is eaten during the next fishing trip."
 msgstr "Các món riêng của thị trấn, từ lore thế giới. Ăn tại đây hồi năng lượng ngay; đồ mang đi sẽ ăn trong chuyến câu tới."

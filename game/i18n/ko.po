@@ -1311,8 +1311,14 @@ msgstr "모닥불"
 msgid "Campfire (free)"
 msgstr "모닥불 (무료)"
 
+msgid "Camping"
+msgstr "캠핑"
+
 msgid "Camps"
 msgstr "야영 도구"
+
+msgid "Camps to sleep in on the road, and bigger backpacks."
+msgstr "길에서 잘 야영 도구와 더 큰 배낭."
 
 msgid "Can't go there"
 msgstr "갈 수 없어요"
@@ -2693,6 +2699,9 @@ msgstr "낚싯줄"
 
 msgid "Fishing spot: all Sinoi can do here is fish and sleep."
 msgstr "낚시터: 시노이는 여기서 낚시와 잠만 할 수 있어요."
+
+msgid "Fishing Store"
+msgstr "낚시 가게"
 
 #, c-format
 msgid "Fishing: %s"
@@ -5991,6 +6000,9 @@ msgstr "낚싯대"
 msgid "Rods"
 msgstr "낚싯대"
 
+msgid "Rods, reels and tackle, from the town's merchants: the ones Sinoi makes friends with by selling his fish here (the hearts)."
+msgstr "낚싯대, 릴, 채비. 마을 상인들에게서: 시노이가 여기서 물고기를 팔며 친해지는 사람들(하트)."
+
 msgid "Room"
 msgstr "자리"
 
@@ -6098,6 +6110,18 @@ msgid "%s bite more here, as the World Lore tells it."
 msgstr "여기서는 %s(이)가 더 잘 문다. 월드 로어에 그렇게 나온다."
 
 #, c-format
+msgid "%s camping"
+msgstr "%s 캠핑"
+
+#, c-format
+msgid "%s Eguas"
+msgstr "%s 에구아"
+
+#, c-format
+msgid "%s fishing store"
+msgstr "%s 낚시 가게"
+
+#, c-format
 msgid "%s gave Sinoi more time."
 msgstr "%s가 시노이에게 시간을 더 줬어요."
 
@@ -6128,6 +6152,10 @@ msgstr "%s만"
 #, c-format
 msgid "%s said no."
 msgstr "%s가 안 된대요."
+
+#, c-format
+msgid "%s Steen sellers"
+msgstr "%s 스틴 상인"
 
 #, c-format
 msgid "%s today"
@@ -6461,8 +6489,8 @@ msgstr "물고기 500마리를 파세요."
 msgid "Sell a fish at a market."
 msgstr "시장에서 물고기를 파세요."
 
-msgid "Sell fish and buy gear. Prices change every day, and every market pays its own. A ! means it buys Hash fish."
-msgstr "물고기를 팔고 장비를 사요. 가격은 날마다 바뀌고, 시장마다 달라요. !가 있으면 해시 물고기를 사 줘요."
+msgid "Sell fish here, and the treasures and gifts he's found. Prices change every day, and every market pays its own. A ! means it buys Hash fish."
+msgstr "여기서 물고기를 판다. 그가 찾은 보물과 선물도. 가격은 매일 바뀌고, 시장마다 따로 쳐준다. !는 해시 물고기를 산다는 뜻."
 
 #, c-format
 msgid "Sell: %s"
@@ -7042,6 +7070,9 @@ msgstr "스틴은 산비 주변에서 온다: 멀수록 운송비가 값에 더�
 
 msgid "Steen grows wild around Sanbi, so it's cheapest here. Sinoi chews a bundle every morning."
 msgstr "스틴은 산비 주변에서 야생으로 자라서 여기가 가장 싸다. 시노이는 매일 아침 한 묶음을 씹는다."
+
+msgid "Steen Sellers"
+msgstr "스틴 상인"
 
 #. data/roundies.json: steen_stick.name
 msgid "Steen stick"
@@ -7739,6 +7770,9 @@ msgstr "밤의 납치, 그리고 게임 오버"
 
 msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
 msgstr "타임 키퍼는 반 타임헝크 단위로 시간을 알려 줘요. 낚시하고 입질을 기다리는 동안 흘러가요: 몬나로부터는 밤이고, 해시 물고기처럼 더 어려운 물고기가 잡히며 더 비싸게 팔려요. 시계를 탭하면 더 볼 수 있어요."
+
+msgid "The town's market: sell fish, buy gear, camps, Steen and Eguas, see the tailor or eat. A ! means it buys Hash fish."
+msgstr "마을 시장: 물고기를 팔고, 장비, 야영 도구, 스틴, 에구아를 사고, 재단사에 들르거나 밥을 먹는다. !는 해시 물고기를 산다는 뜻."
 
 msgid "The town's own dishes, from the World Lore. A meal here gives energy back now; a snack taken away is eaten during the next fishing trip."
 msgstr "이 마을만의 요리, 세계관 설정에서. 여기서 먹으면 바로 기력이 돌아오고, 포장한 간식은 다음 낚시 중에 먹는다."

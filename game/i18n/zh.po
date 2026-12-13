@@ -1311,8 +1311,14 @@ msgstr "篝火"
 msgid "Campfire (free)"
 msgstr "篝火（免费）"
 
+msgid "Camping"
+msgstr "露营"
+
 msgid "Camps"
 msgstr "营地"
+
+msgid "Camps to sleep in on the road, and bigger backpacks."
+msgstr "在路上过夜用的营地，还有更大的背包。"
 
 msgid "Can't go there"
 msgstr "去不了"
@@ -2693,6 +2699,9 @@ msgstr "钓线"
 
 msgid "Fishing spot: all Sinoi can do here is fish and sleep."
 msgstr "钓鱼点：西诺伊在这里只能钓鱼和睡觉。"
+
+msgid "Fishing Store"
+msgstr "渔具店"
 
 #, c-format
 msgid "Fishing: %s"
@@ -5991,6 +6000,9 @@ msgstr "竿"
 msgid "Rods"
 msgstr "鱼竿"
 
+msgid "Rods, reels and tackle, from the town's merchants: the ones Sinoi makes friends with by selling his fish here (the hearts)."
+msgstr "钓竿、绕线轮和钓具，来自城里的商人：西诺伊在这里卖鱼时交上的朋友（红心）。"
+
 msgid "Room"
 msgstr "空间"
 
@@ -6098,6 +6110,18 @@ msgid "%s bite more here, as the World Lore tells it."
 msgstr "这里的%s更常咬钩，世界设定里是这么说的。"
 
 #, c-format
+msgid "%s camping"
+msgstr "%s 露营"
+
+#, c-format
+msgid "%s Eguas"
+msgstr "%s 埃瓜"
+
+#, c-format
+msgid "%s fishing store"
+msgstr "%s 渔具店"
+
+#, c-format
 msgid "%s gave Sinoi more time."
 msgstr "%s给了 Sinoi 更多时间。"
 
@@ -6128,6 +6152,10 @@ msgstr "只有%s"
 #, c-format
 msgid "%s said no."
 msgstr "%s拒绝了。"
+
+#, c-format
+msgid "%s Steen sellers"
+msgstr "%s 斯廷商贩"
 
 #, c-format
 msgid "%s today"
@@ -6461,8 +6489,8 @@ msgstr "卖出 500 条鱼。"
 msgid "Sell a fish at a market."
 msgstr "在市场卖出一条鱼。"
 
-msgid "Sell fish and buy gear. Prices change every day, and every market pays its own. A ! means it buys Hash fish."
-msgstr "卖鱼、买装备。价格每天都在变，每个市场的价格也不一样。有 ! 表示这里收哈什鱼。"
+msgid "Sell fish here, and the treasures and gifts he's found. Prices change every day, and every market pays its own. A ! means it buys Hash fish."
+msgstr "在这里卖鱼，还有他找到的宝物和礼物。价格每天都变，每个市场出价不同。! 表示收购哈什鱼。"
 
 #, c-format
 msgid "Sell: %s"
@@ -7042,6 +7070,9 @@ msgstr "斯廷产自桑比一带：越远，路费加到价格上的越多。西
 
 msgid "Steen grows wild around Sanbi, so it's cheapest here. Sinoi chews a bundle every morning."
 msgstr "斯廷在桑比一带野生，所以这里最便宜。西诺伊每天早上嚼一捆。"
+
+msgid "Steen Sellers"
+msgstr "斯廷商贩"
 
 #. data/roundies.json: steen_stick.name
 msgid "Steen stick"
@@ -7739,6 +7770,9 @@ msgstr "夜里被带走，然后游戏结束"
 
 msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
 msgstr "泰姆基珀以半个泰姆汉克报时。你钓鱼和等鱼咬钩时它就会走：从蒙纳洛起是夜晚，有更难钓的鱼，比如哈什鱼，卖得更贵。点手表了解更多。"
+
+msgid "The town's market: sell fish, buy gear, camps, Steen and Eguas, see the tailor or eat. A ! means it buys Hash fish."
+msgstr "城里的市场：卖鱼，买装备、营地、斯廷和埃瓜，找裁缝或吃饭。! 表示收购哈什鱼。"
 
 msgid "The town's own dishes, from the World Lore. A meal here gives energy back now; a snack taken away is eaten during the next fishing trip."
 msgstr "本镇自己的菜，来自世界设定。在这里吃马上恢复体力；外带的小吃在下次钓鱼时吃。"

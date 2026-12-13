@@ -58,6 +58,7 @@ func _init() -> void:
 	_test_counter()
 	_test_counter_drag()
 	_test_explainers()
+	_test_sections()
 	_test_throw_away()
 
 	if _failures == 0:
@@ -288,6 +289,27 @@ func _test_throw_away() -> void:
 	var on_crate: Dictionary = c.stalls.fish.pieces[0]
 	_check(c.throw_away(on_crate) != "" and c.fish_count() == 0 and Bags.backpack(save.play).fish().size() == 1, "a fish on the crate can be thrown away too")
 	_check(c.mine.fish().size() == 1 and c.throw_away({"item": "sanbi", "data": {"fish": "sanbi"}}) == "", "only fish that are really his")
+
+
+## The Market's menu (Deovandski, 2026-12-13): each section shows only its
+## stalls, every stall is in one, and backpacks went with the camps.
+func _test_sections() -> void:
+	var seen := []
+	for id in MarketMenu.SECTIONS:
+		var stalls := Market.stalls_of(id)
+		_check(not stalls.is_empty(), "the %s section has stalls" % id)
+		for t in stalls:
+			_check(not seen.has(t), "%s is in one section only" % t)
+			seen.append(t)
+	var all := ["fish", "rods", "reels", "tackle", "camps", "steen", "bags", "eguas", "trinkets"]
+	for t in all:
+		_check(seen.has(t), "%s has a section" % t)
+	_check(Market.stalls_of("market") == ["fish", "trinkets"], "the market: fish and trinkets")
+	_check(Market.stalls_of("fishing_store") == ["rods", "reels", "tackle"], "the fishing store: rods, reels and tackle")
+	_check(Market.stalls_of("camping") == ["camps", "bags"], "Camping: camps and backpacks (Deovandski: \"Move the backpack store items under camps\")")
+	_check(Market.stalls_of("") == [], "no section: every stall")
+	_check(MarketMenu.section_name("fishing_store").ends_with("♥"), "the Fishing Store has its heart")
+	_check(MarketMenu.title("camping", "Sanbi") == "Sanbi camping", "a section's title names the town")
 
 
 func _test_explainers() -> void:

@@ -13,6 +13,10 @@ const PATH := "res://data/markets.json"
 ## Set before opening the market screen: true when a trip just ended (the
 ## screen then offers Sleep), false when opened from the map.
 static var after_trip := false
+## Set before opening the market screen from the Market's menu (Deovandski,
+## 2026-12-13): which of markets.json's sections it shows ("market",
+## "fishing_store", "camping", "steen", "eguas"); "" shows every stall.
+static var section := ""
 static var _data := {}
 
 
@@ -22,6 +26,12 @@ static func config() -> Dictionary:
 		var parsed: Variant = JSON.parse_string(file.get_as_text()) if file != null else null
 		_data = parsed if typeof(parsed) == TYPE_DICTIONARY else {}
 	return _data
+
+
+## The stalls a section of the market shows (markets.json › sections); none
+## for "" or a section that isn't there (the screen then shows them all).
+static func stalls_of(id: String) -> Array:
+	return (config().get("sections", {}) as Dictionary).get(id, [])
 
 
 static func has_market(place: String) -> bool:

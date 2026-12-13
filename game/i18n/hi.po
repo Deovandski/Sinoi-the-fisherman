@@ -1316,8 +1316,14 @@ msgstr "अलाव"
 msgid "Campfire (free)"
 msgstr "अलाव (मुफ़्त)"
 
+msgid "Camping"
+msgstr "कैंपिंग"
+
 msgid "Camps"
 msgstr "डेरे"
+
+msgid "Camps to sleep in on the road, and bigger backpacks."
+msgstr "रास्ते में सोने के लिए डेरे, और बड़े बस्ते।"
 
 msgid "Can't go there"
 msgstr "वहाँ नहीं जा सकते"
@@ -2729,6 +2735,9 @@ msgstr "मछली पकड़ने की डोरें"
 
 msgid "Fishing spot: all Sinoi can do here is fish and sleep."
 msgstr "मछली पकड़ने की जगह: यहाँ सिनोई सिर्फ़ मछली पकड़ और सो सकता है।"
+
+msgid "Fishing Store"
+msgstr "मछली पकड़ने की दुकान"
 
 #, c-format
 msgid "Fishing: %s"
@@ -6041,6 +6050,9 @@ msgstr "बंसी"
 msgid "Rods"
 msgstr "छड़ें"
 
+msgid "Rods, reels and tackle, from the town's merchants: the ones Sinoi makes friends with by selling his fish here (the hearts)."
+msgstr "बंसियाँ, रीलें और सामान, शहर के व्यापारियों से: जिनसे सिनोई यहाँ अपनी मछलियाँ बेचकर दोस्ती करता है (दिल)।"
+
 msgid "Room"
 msgstr "जगह"
 
@@ -6148,6 +6160,18 @@ msgid "%s bite more here, as the World Lore tells it."
 msgstr "%s यहाँ ज़्यादा काटती हैं, जैसा World Lore बताती है।"
 
 #, c-format
+msgid "%s camping"
+msgstr "%s कैंपिंग"
+
+#, c-format
+msgid "%s Eguas"
+msgstr "%s एगुआ"
+
+#, c-format
+msgid "%s fishing store"
+msgstr "%s मछली पकड़ने की दुकान"
+
+#, c-format
 msgid "%s gave Sinoi more time."
 msgstr "%s ने सिनोई को और मोहलत दी।"
 
@@ -6178,6 +6202,10 @@ msgstr "सिर्फ़ %s"
 #, c-format
 msgid "%s said no."
 msgstr "%s ने ना कहा।"
+
+#, c-format
+msgid "%s Steen sellers"
+msgstr "%s स्टीन विक्रेता"
 
 #, c-format
 msgid "%s today"
@@ -6514,8 +6542,8 @@ msgstr "500 मछलियाँ बेचें।"
 msgid "Sell a fish at a market."
 msgstr "बाज़ार में एक मछली बेचें।"
 
-msgid "Sell fish and buy gear. Prices change every day, and every market pays its own. A ! means it buys Hash fish."
-msgstr "मछलियाँ बेचें और सामान ख़रीदें। दाम रोज़ बदलते हैं, और हर बाज़ार के अपने दाम हैं। ! का मतलब है कि वह हैश मछलियाँ ख़रीदता है।"
+msgid "Sell fish here, and the treasures and gifts he's found. Prices change every day, and every market pays its own. A ! means it buys Hash fish."
+msgstr "यहाँ मछलियाँ बेचें, और उसके मिले ख़ज़ाने और तोहफ़े भी। दाम हर दिन बदलते हैं, और हर बाज़ार अपना दाम देता है। ! का मतलब है कि यह हैश मछलियाँ ख़रीदता है।"
 
 #, c-format
 msgid "Sell: %s"
@@ -7099,6 +7127,9 @@ msgstr "स्टीन सनबी के आसपास से आता ह
 
 msgid "Steen grows wild around Sanbi, so it's cheapest here. Sinoi chews a bundle every morning."
 msgstr "स्टीन सनबी के आसपास जंगली उगता है, इसलिए यहाँ सबसे सस्ता है। सिनोई हर सुबह एक गट्ठर चबाता है।"
+
+msgid "Steen Sellers"
+msgstr "स्टीन विक्रेता"
 
 #. data/roundies.json: steen_stick.name
 msgid "Steen stick"
@@ -7796,6 +7827,9 @@ msgstr "रात में अपहरण, फिर खेल ख़त्म
 
 msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
 msgstr "टाइम कीपर आधे टाइमहंक में समय बताता है। यह तब चलता है जब आप मछली पकड़ते और काँटे पर मछली का इंतज़ार करते हैं: मोनालो से रात होती है, हैश मछलियों जैसी कठिन मछलियों के साथ, जो ज़्यादा दाम देती हैं। और जानने के लिए घड़ी पर टैप करें।"
+
+msgid "The town's market: sell fish, buy gear, camps, Steen and Eguas, see the tailor or eat. A ! means it buys Hash fish."
+msgstr "शहर का बाज़ार: मछली बेचें, सामान, डेरे, स्टीन और एगुआ ख़रीदें, दर्ज़ी के पास जाएँ या खाना खाएँ। ! का मतलब है कि यह हैश मछलियाँ ख़रीदता है।"
 
 msgid "The town's own dishes, from the World Lore. A meal here gives energy back now; a snack taken away is eaten during the next fishing trip."
 msgstr "इस शहर के अपने पकवान, दुनिया की कहानी से। यहाँ का खाना अभी ऊर्जा लौटाता है; पैक किया नाश्ता अगली मछली पकड़ने की यात्रा में खाया जाता है।"
