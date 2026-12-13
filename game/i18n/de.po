@@ -52,8 +52,8 @@ msgid "A bear of a grouper. Slide out of its reef cave, keep to its depth as it 
 msgstr "Ein Zackenbarsch wie ein Bär. Gleite aus seiner Riffhöhle, halt seine Tiefe, wenn er nach unten zieht, und schüttel dich aus seiner Umarmung."
 
 #, c-format
-msgid "A bed for the night in %s. Energy now: %d of %d."
-msgstr "Ein Bett für die Nacht in %s. Energie jetzt: %d von %d."
+msgid "A bed for the night in %s. Energy now: %d%%."
+msgstr "Ein Bett für die Nacht in %s. Energie jetzt: %d %%."
 
 msgid "A better backpack has more tabs, each the same size: more room for fish. Pick one and your backpack gets its tabs."
 msgstr "Ein besserer Rucksack hat mehr Tabs, alle gleich groß: mehr Platz für Fisch. Wähl einen, und dein Rucksack bekommt seine Tabs."
@@ -151,6 +151,10 @@ msgstr "Eine freundliche Egua trabt heran und trägt eine Weile Sinois Gepäck."
 #. data/fish.json: botoruka.description
 msgid "A frilly pink river dolphin that shows you what you want to see. Keep to its true colour, tap its true shadow, then keep to its depth."
 msgstr "Ein rosa Flussdelfin mit Rüschenkiemen, der dir zeigt, was du sehen willst. Bleib bei seiner echten Farbe, tipp seinen echten Schatten an und bleib dann bei seiner Tiefe."
+
+#, c-format
+msgid "A full battery lasts %d timehunks of fishing (+%d a point)."
+msgstr "Ein voller Akku reicht für %d Timehunks Angeln (+%d pro Punkt)."
 
 #. data/road_events.json: giant_sanbi.title (an event on the road; kid friendly, plain words)
 msgid "A giant Sanbi"
@@ -313,20 +317,20 @@ msgstr "Das Reisezelt eines Händlers, mit Pritsche und Fost-Stein-Lampen. Fast 
 msgid "A million pearls and no debts."
 msgstr "Eine Million Pearls und keine Schulden."
 
-#, c-format
-msgid "A missed bite costs %d%% of an energy bar."
-msgstr "Ein verpasster Biss kostet %d%% eines Energiebalkens."
-
 msgid "A missed bite costs nothing."
 msgstr "Ein verpasster Biss kostet nichts."
+
+#, c-format
+msgid "A missed bite drains %d%% of his battery."
+msgstr "Ein verpasster Biss kostet %d %% seines Akkus."
 
 #. data/achievements.json: a_month_out.name
 msgid "A Month Out"
 msgstr "Ein Monat unterwegs"
 
 #, c-format
-msgid "A nap through the day: wake at Monnalow with %d energy, and fish tonight."
-msgstr "Ein Nickerchen über den Tag: Er wacht zu Monnalow mit %d Energie auf und angelt heute Nacht."
+msgid "A nap through the day: wake at Monnalow with %d%% energy, and fish tonight."
+msgstr "Ein Nickerchen über den Tag: Er wacht zu Monnalow mit %d %% Energie auf und angelt heute Nacht."
 
 #, c-format
 msgid "A nari gel that gives Sinoi someone else's face for %d night: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
@@ -1694,8 +1698,8 @@ msgstr "*knack*"
 msgid "Craft"
 msgstr "Basteln"
 
-msgid "Craft before he sleeps, by the fire: each craft takes an energy bar and a timehunk. Then pick where he sleeps."
-msgstr "Bastle vor dem Schlafen am Feuer: Jedes Basteln kostet einen Energiebalken und einen Timehunk. Dann such aus, wo er schläft."
+msgid "Craft before he sleeps, by the fire: each craft takes a timehunk of his time and energy. Then pick where he sleeps."
+msgstr "Bastle, bevor er schläft, am Feuer: Jedes Basteln kostet einen Timehunk seiner Zeit und Energie. Dann such aus, wo er schläft."
 
 msgid "Craft by the fire"
 msgstr "Am Feuer basteln"
@@ -1860,16 +1864,6 @@ msgstr[0] "Noch %d Energiebalken"
 msgstr[1] "Noch %d Energiebalken"
 
 #, c-format
-msgid "+%d energy bar."
-msgid_plural "+%d energy bars."
-msgstr[0] "+%d Energiebalken."
-msgstr[1] "+%d Energiebalken."
-
-#, c-format
-msgid "%d energy bars after a night's sleep (+%d a point)."
-msgstr "%d Energiebalken nach einer Nacht Schlaf (+%d pro Punkt)."
-
-#, c-format
 msgid "%d finger"
 msgid_plural "%d fingers"
 msgstr[0] "%d Finger"
@@ -1954,10 +1948,6 @@ msgid "%d of %d"
 msgstr "%d von %d"
 
 #, c-format
-msgid "%d of %d bars."
-msgstr "%d von %d Balken."
-
-#, c-format
 msgid "%d of %d cells used. Tap a tab to open it, and the open one to paint it. Drag something onto a tab to move it there."
 msgstr "%d von %d Feldern belegt. Tippe auf einen Tab, um ihn zu öffnen, und auf den offenen, um ihn anzumalen. Zieh etwas auf einen Tab, um es dorthin zu legen."
 
@@ -2039,8 +2029,16 @@ msgid "%d%% a day"
 msgstr "%d%% pro Tag"
 
 #, c-format
+msgid "+%d%% energy."
+msgstr "+%d %% Energie."
+
+#, c-format
 msgid "+%d%% here for its looks"
 msgstr "hier +%d%% fürs Aussehen"
+
+#, c-format
+msgid "%d%% left."
+msgstr "Noch %d %%."
 
 #, c-format
 msgid "+%d%% market prices"
@@ -2340,17 +2338,15 @@ msgstr "Während des Festes liegt dort immer ein White Roundie am Ufer, frisst m
 msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind; Hurry goes faster."
 msgstr "Jeder Kreis ist ein Tag unterwegs und eine Nacht: an einem Lagerfeuer, in einem Gasthaus an der Straße oder unter den Sternen. Hauptstraßen zwischen den Königreichen sind billiger und haben mehr Gasthäuser. Unterwegs passiert einiges, Gutes und Schlechtes. Der Gefahrensinn warnt dich vorher. Kehr um, wenn du es dir anders überlegst; Beeilen geht schneller."
 
-msgid "Each circle of the road takes half a bar. Where he sleeps sets how much he wakes with: the better the bed, the more."
-msgstr "Jeder Kreis der Straße kostet einen halben Balken. Wo er schläft, bestimmt, mit wie viel er aufwacht: je besser das Bett, desto mehr."
+#, c-format
+msgid "Each circle of the road drains %d%% of Sinoi's battery. Where he sleeps sets how full he wakes: the better the bed, the more."
+msgstr "Jeder Kreis der Straße kostet %d %% von Sinois Akku. Wo er schläft, bestimmt, wie voll er aufwacht: je besser das Bett, desto mehr."
 
-msgid "Each craft takes an energy bar and a timehunk. A failed craft loses what went into it."
-msgstr "Jedes Basteln kostet einen Energiebalken und einen Timehunk. Misslingt es, ist alles weg, was hineinging."
+msgid "Each craft takes a timehunk of his time and energy. A failed craft loses what went into it."
+msgstr "Jedes Basteln kostet einen Timehunk seiner Zeit und Energie. Misslingt es, ist alles weg, was hineinging."
 
 msgid "Each fish game and the fish that fight with it. The number is the section of the fight it plays: #1 is the first."
 msgstr "Jedes Fischspiel und die Fische, die damit kämpfen. Die Zahl ist der Abschnitt des Kampfes, den es spielt: #1 ist der erste."
-
-msgid "Each fish that bites uses one bar, caught or not. When it runs out, the trip ends. Sleeping fills it up again."
-msgstr "Jeder Fisch, der anbeißt, kostet einen Balken, gefangen oder nicht. Ist alles weg, endet der Ausflug. Schlafen füllt sie wieder auf."
 
 #, c-format
 msgid "Each square: fights the CPU caught out of %d, at skill 0, 5 and 10, for each difficulty. Press one for its numbers."
@@ -2390,8 +2386,8 @@ msgid "Eat here for energy now, or take a snack for the next fishing trip."
 msgstr "Iss hier für Energie jetzt, oder nimm einen Snack für den nächsten Angelausflug mit."
 
 #, c-format
-msgid "Eat it during a trip: +%d energy."
-msgstr "Iss es während eines Ausflugs: +%d Energie."
+msgid "Eat it during a trip: +%d%% energy."
+msgstr "Iss es auf einem Ausflug: +%d %% Energie."
 
 msgid "Eat the food"
 msgstr "Friss das Futter"
@@ -2444,8 +2440,8 @@ msgid "Energy"
 msgstr "Energie"
 
 #, c-format
-msgid "Energy: %d of %d bars."
-msgstr "Energie: %d von %d Balken."
+msgid "Energy: %d%%."
+msgstr "Energie: %d %%."
 
 #. data/achievements.json: eventful.name
 msgid "Eventful"
@@ -2582,8 +2578,8 @@ msgid "Faster: less trouble."
 msgstr "Schneller: weniger Ärger."
 
 #, c-format
-msgid "Feeds him %d times during a trip, %d energy each."
-msgstr "Sättigt ihn %d-mal während eines Ausflugs, je %d Energie."
+msgid "Feeds him %d times during a trip, +%d%% energy each."
+msgstr "Sättigt ihn %d-mal während eines Ausflugs, je +%d %% Energie."
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: Forget it. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Fergi’it’"
@@ -2949,8 +2945,8 @@ msgid "Free ride offered: %d%% a day."
 msgstr "Angebot für eine Gratisfahrt: %d%% am Tag."
 
 #, c-format
-msgid "Free, cold and hungry. Wake with %d energy."
-msgstr "Gratis, kalt und hungrig. Aufwachen mit %d Energie."
+msgid "Free, cold and hungry. Wake with %d%% energy."
+msgstr "Gratis, kalt und hungrig. Aufwachen mit %d %% Energie."
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Freeday"
@@ -3025,14 +3021,12 @@ msgid "Fully Rigged"
 msgstr "Voll ausgerüstet"
 
 #, c-format
-msgid "Gained %d energy bar."
-msgid_plural "Gained %d energy bars."
-msgstr[0] "%d Energiebalken bekommen."
-msgstr[1] "%d Energiebalken bekommen."
-
-#, c-format
 msgid "Gained %d XP."
 msgstr "%d XP bekommen."
+
+#, c-format
+msgid "Gained %d%% energy."
+msgstr "%d %% Energie gewonnen."
 
 #. data/fish.json: galokamp.name
 msgid "Galokamp"
@@ -4458,14 +4452,12 @@ msgstr[0] "%d Tag unterwegs verloren."
 msgstr[1] "%d Tage unterwegs verloren."
 
 #, c-format
-msgid "Lost %d energy bar."
-msgid_plural "Lost %d energy bars."
-msgstr[0] "%d Energiebalken verloren."
-msgstr[1] "%d Energiebalken verloren."
-
-#, c-format
 msgid "Lost %d XP."
 msgstr "%d XP verloren."
+
+#, c-format
+msgid "Lost %d%% energy."
+msgstr "%d %% Energie verloren."
 
 #, c-format
 msgid "Lost %s."
@@ -4534,8 +4526,8 @@ msgstr "Bastle etwas Erstklassiges."
 msgid "Make every recipe."
 msgstr "Bastle jedes Rezept."
 
-msgid "Make something out of the junk that comes up on the line: rope, ink, bait, a ring. Each craft takes an energy bar and a timehunk, and a mini-game decides how it comes out."
-msgstr "Bastle etwas aus dem Müll, der an der Angel hochkommt: Seil, Tinte, Köder, einen Ring. Jedes Basteln kostet einen Energiebalken und einen Timehunk, und ein Minispiel entscheidet, wie es wird."
+msgid "Make something out of the junk that comes up on the line: rope, ink, bait, a ring. Each craft takes a timehunk of his time and energy, and a mini-game decides how it comes out."
+msgstr "Bastle etwas aus dem Müll, der an der Angel hochkommt: Seil, Tinte, Köder, einen Ring. Jedes Basteln kostet einen Timehunk seiner Zeit und Energie, und ein Minispiel entscheidet, wie es wird."
 
 msgid "< Map"
 msgstr "< Karte"
@@ -6735,8 +6727,8 @@ msgid "Sinoi eats his food, he doesn't sell it"
 msgstr "Sinoi isst sein Essen, er verkauft es nicht"
 
 #, c-format
-msgid "Sinoi eats the %s: +%d energy."
-msgstr "Sinoi isst %s: +%d Energie."
+msgid "Sinoi eats the %s: +%d%% energy."
+msgstr "Sinoi isst den %s: +%d %% Energie."
 
 #, c-format
 msgid "Sinoi eats the grilled %s."
@@ -6826,6 +6818,10 @@ msgstr "Sinoi wacht nach einer Nacht darin mit mindestens %d%% Energie auf."
 
 msgid "Sinoi will sleep at the merchants' campfire tonight."
 msgstr "Sinoi schläft heute Nacht am Lagerfeuer der Händler."
+
+#, c-format
+msgid "Sinoi's battery drains as he fishes: a full one lasts %d timehunks. When it's empty, the trip ends. Sleeping charges it again."
+msgstr "Sinois Akku leert sich beim Angeln: Ein voller hält %d Timehunks. Ist er leer, endet der Ausflug. Schlafen lädt ihn wieder auf."
 
 msgid "Sinoi's home in Sanbi. Sleep here for free to end the day and fill your energy."
 msgstr "Sinois Zuhause in Sanbi. Hier schläft er kostenlos, beendet den Tag und füllt seine Energie auf."
@@ -8381,12 +8377,12 @@ msgid "Wake Trail"
 msgstr "Kielspur"
 
 #, c-format
-msgid "Wake with %d energy."
-msgstr "Aufwachen mit %d Energie."
+msgid "Wake with %d%% energy."
+msgstr "Aufwachen mit %d %% Energie."
 
 #, c-format
-msgid "Wake with %d more energy."
-msgstr "Wach mit %d Energie mehr auf."
+msgid "Wake with %d%% more energy."
+msgstr "Aufwachen mit %d %% mehr Energie."
 
 #. data/road_lines.json: Sinoi mumbles on the road (wagon). It means: Wake me when we're there. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Wake’me’wen’we’dere’"

@@ -32,7 +32,7 @@ var _note: HBoxContainer
 var _hurry: Button
 var _turn: Button
 var _craft: Button
-var _energy: EnergyBars
+var _energy: Battery
 var _pts: PackedVector2Array = PackedVector2Array()   # the route, in map fractions
 var _lengths: PackedFloat32Array = PackedFloat32Array()
 var _stops: PackedFloat32Array = PackedFloat32Array()  # how far along each stop is: the start, every circle, the end
@@ -92,9 +92,9 @@ func _ready() -> void:
 	add_child(top)
 	_title = UiParts.line("", 9, Color("f3e3b3"))
 	top.add_child(_title)
-	# His energy bars (#783): a circle of travel takes half a bar, and the
+	# His battery (#783, #798): a circle of travel takes half a bar, and the
 	# night's bed gives it back.
-	_energy = EnergyBars.new()
+	_energy = Battery.new()
 	_energy.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_energy.show_for(_save)
 	Explain.attach(_energy, func() -> Dictionary: return Explainers.road_energy(_save))
@@ -502,7 +502,7 @@ static func night_choice(o: Dictionary, save: Dictionary) -> Dictionary:
 		about = TranslationServer.translate(str(Inn.tier(id).get("about", ""))) + " "
 	var play: Dictionary = save.get("play", {})
 	var wake := Inn.wake_energy(id, Skills.max_energy(save) if not save.is_empty() else 10, int(play.get("energy", 0)))
-	c["about"] = about + TranslationServer.translate("Wake with %d energy.") % wake
+	c["about"] = about + TranslationServer.translate("Wake with %d%% energy.") % Battery.share(wake, save)
 	return c
 
 

@@ -90,7 +90,7 @@ func _build() -> void:
 	var lines := []
 	if where != "":
 		lines.append(where)
-	lines.append(tr("Each craft takes an energy bar and a timehunk. A failed craft loses what went into it."))
+	lines.append(tr("Each craft takes a timehunk of his time and energy. A failed craft loses what went into it."))
 	_box.add_child(UiParts.paragraph(" ".join(lines), 7, Color("c0cbdc")))
 	_box.add_child(UiParts.paragraph(tr_n("%d energy bar left", "%d energy bars left", energy) % energy, 7, Color("63c74d") if energy > 0 else Color("f6757a")))
 	if _note != "":

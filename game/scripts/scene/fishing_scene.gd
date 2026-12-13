@@ -46,7 +46,7 @@ var sinoi_x := -1.0
 var stand_at := -1.0
 ## Rows above this belong to the screen's own controls.
 var scene_top := 0.0
-## Energy bars on the left, behind Sinoi (issue #59); -1 hides them.
+## His energy, as a battery over his head (issues #59, #798); -1 hides it.
 var energy := -1:
 	set(value):
 		energy = value
@@ -55,7 +55,7 @@ var energy_max := 10
 ## How much of the bar in use is left, 0..1 (issue #467: a bar is a timehunk
 ## of fishing, so the top one empties as he fishes).
 var energy_part := 1.0
-## On his last bar (issue #467): the bars flash red behind him, and his wait
+## On his last bar (issue #467): his wait
 ## lines are tired ones half the time.
 var tired := false
 ## Waiting for a bite (issue #467): no fish on the line yet, he watches the
@@ -362,7 +362,7 @@ func _draw() -> void:
 	var stand_x := x0 + float(_info.get("stand_x", 36))
 	var feet_y := _stand_y()
 	if energy >= 0:
-		_draw_energy(Vector2(stand_x - 30.0, feet_y))
+		_draw_energy(Vector2(stand_x, feet_y))
 	var boat_at := Vector2.ZERO
 	if not _boat.is_empty():
 		var bob := roundf(sin(_time * 1.6))
@@ -425,27 +425,16 @@ func _draw_bubble(head: Vector2) -> void:
 	draw_string(font, box.position + Vector2(4.0, 8.0), _say, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color("262b44"))
 
 
-## A column of bars standing on the stand line, left of Sinoi: full ones
-## gold, used ones dark (issue #59). Drawn before Sinoi, so he's in front.
-func _draw_energy(bottom_left: Vector2) -> void:
-	var bar := Vector2(7, 3 if energy_max <= 12 else 2)
-	var gap := 1.0
-	var height := energy_max * (bar.y + gap) + 3.0
-	var top := bottom_left.y - height
-	# On the last bar the frame flashes red (issue #467; Deovandski: "have
-	# the energy bar flashing red behind him").
-	var flash := tired and int(_time * 4.0) % 2 == 0
-	draw_rect(Rect2(bottom_left.x - 2.0, top - 2.0, bar.x + 4.0, height + 2.0), Color(0.62, 0.1, 0.14, 0.9) if flash else Color(0.07, 0.08, 0.15, 0.75))
-	for i in energy_max:
-		var y := bottom_left.y - 2.0 - (i + 1) * (bar.y + gap) + gap
-		var full := i < energy
-		draw_rect(Rect2(bottom_left.x, y, bar.x, bar.y), Color("3a4466"))
-		if full:
-			# The top full bar is the one in use: it empties as he fishes.
-			var w := bar.x if i < energy - 1 else maxf(roundf(bar.x * energy_part), 1.0)
-			var gold := Color("e43b44") if tired else Color("feae34")
-			draw_rect(Rect2(bottom_left.x, y, w, bar.y), gold)
-			draw_rect(Rect2(bottom_left.x, y, w, 1.0), Color("ff8a8a") if tired else Color("fee761"))
+## His battery, over his head (#798; Deovandski: "On the fight screen it
+## will still be the same battery render but larger"): the world map's and
+## the road's battery at twice the size. Drawn before Sinoi.
+func _draw_energy(feet: Vector2) -> void:
+	var px := 2
+	var most := maxi(energy_max, energy)
+	var f := 0.0 if energy <= 0 or most <= 0 else clampf((float(energy - 1) + energy_part) / float(most), 0.0, 1.0)
+	var at := Vector2(maxf(feet.x - 27.0, 2.0), feet.y - 44.0 - Battery.size_at(px).y).round()
+	draw_rect(Rect2(at - Vector2(2, 2), Battery.size_at(px) + Vector2(4, 4)), Color(0.07, 0.08, 0.15, 0.75))
+	Battery.draw_battery(self, at, f, px, _time)
 
 
 ## Where the line goes: the bobber on the water while waiting, else down into

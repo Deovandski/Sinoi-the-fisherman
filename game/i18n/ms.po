@@ -52,8 +52,8 @@ msgid "A bear of a grouper. Slide out of its reef cave, keep to its depth as it 
 msgstr "Kerapu sebesar beruang. Gelongsor keluar dari gua terumbunya, kekal pada kedalamannya semasa ia menarik ke bawah, kemudian goncang lepas dari pelukannya."
 
 #, c-format
-msgid "A bed for the night in %s. Energy now: %d of %d."
-msgstr "Katil untuk semalam di %s. Tenaga sekarang: %d daripada %d."
+msgid "A bed for the night in %s. Energy now: %d%%."
+msgstr "Katil untuk semalam di %s. Tenaga sekarang: %d%%."
 
 msgid "A better backpack has more tabs, each the same size: more room for fish. Pick one and your backpack gets its tabs."
 msgstr "Beg galas yang lebih baik ada lebih banyak tab, semuanya sama saiz: lebih banyak ruang untuk ikan. Pilih satu dan beg galas anda mendapat tab-tabnya."
@@ -151,6 +151,10 @@ msgstr "Seekor Egua yang ramah datang berlari anak dan membawa barang Sinoi untu
 #. data/fish.json: botoruka.description
 msgid "A frilly pink river dolphin that shows you what you want to see. Keep to its true colour, tap its true shadow, then keep to its depth."
 msgstr "Ikan lumba-lumba sungai merah jambu berinsang berumbai yang menunjukkan apa yang kamu mahu lihat. Ikut warna sebenarnya, ketik bayang sebenarnya, kemudian kekal pada kedalamannya."
+
+#, c-format
+msgid "A full battery lasts %d timehunks of fishing (+%d a point)."
+msgstr "Bateri penuh tahan %d timehunk memancing (+%d setiap mata)."
 
 #. data/road_events.json: giant_sanbi.title (an event on the road; kid friendly, plain words)
 msgid "A giant Sanbi"
@@ -313,20 +317,20 @@ msgstr "Khemah perjalanan seorang pedagang, dengan katil lipat dan lampu batu fo
 msgid "A million pearls and no debts."
 msgstr "Sejuta Pearl dan tiada hutang."
 
-#, c-format
-msgid "A missed bite costs %d%% of an energy bar."
-msgstr "Gigitan yang terlepas menelan %d%% satu bar tenaga."
-
 msgid "A missed bite costs nothing."
 msgstr "Gigitan yang terlepas tidak menelan apa-apa."
+
+#, c-format
+msgid "A missed bite drains %d%% of his battery."
+msgstr "Gigitan yang terlepas menghabiskan %d%% baterinya."
 
 #. data/achievements.json: a_month_out.name
 msgid "A Month Out"
 msgstr "Sebulan di luar"
 
 #, c-format
-msgid "A nap through the day: wake at Monnalow with %d energy, and fish tonight."
-msgstr "Tidur sebentar sepanjang hari: bangun pada Monnalow dengan %d tenaga, dan memancing malam ini."
+msgid "A nap through the day: wake at Monnalow with %d%% energy, and fish tonight."
+msgstr "Tidur sebentar sepanjang hari: bangun pada Monnalow dengan %d%% tenaga, dan memancing malam ini."
 
 #, c-format
 msgid "A nari gel that gives Sinoi someone else's face for %d night: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
@@ -1689,8 +1693,8 @@ msgstr "*krak*"
 msgid "Craft"
 msgstr "Buat"
 
-msgid "Craft before he sleeps, by the fire: each craft takes an energy bar and a timehunk. Then pick where he sleeps."
-msgstr "Buat sesuatu sebelum tidur, di tepi unggun: setiap buatan ambil satu bar tenaga dan satu timehunk. Kemudian pilih tempat dia tidur."
+msgid "Craft before he sleeps, by the fire: each craft takes a timehunk of his time and energy. Then pick where he sleeps."
+msgstr "Buat sesuatu sebelum dia tidur, di tepi api: setiap kali membuat sesuatu mengambil satu timehunk masa dan tenaganya. Kemudian pilih tempat dia tidur."
 
 msgid "Craft by the fire"
 msgstr "Buat di tepi unggun"
@@ -1846,15 +1850,6 @@ msgid_plural "%d energy bars left"
 msgstr[0] "Tinggal %d bar tenaga"
 
 #, c-format
-msgid "+%d energy bar."
-msgid_plural "+%d energy bars."
-msgstr[0] "+%d bar tenaga."
-
-#, c-format
-msgid "%d energy bars after a night's sleep (+%d a point)."
-msgstr "%d bar tenaga selepas tidur semalam (+%d setiap mata)."
-
-#, c-format
 msgid "%d finger"
 msgid_plural "%d fingers"
 msgstr[0] "%d jari"
@@ -1927,10 +1922,6 @@ msgstr[0] "%d malam di jalan"
 #, c-format
 msgid "%d of %d"
 msgstr "%d daripada %d"
-
-#, c-format
-msgid "%d of %d bars."
-msgstr "%d daripada %d bar."
 
 #, c-format
 msgid "%d of %d cells used. Tap a tab to open it, and the open one to paint it. Drag something onto a tab to move it there."
@@ -2006,8 +1997,16 @@ msgid "%d%% a day"
 msgstr "%d%% sehari"
 
 #, c-format
+msgid "+%d%% energy."
+msgstr "+%d%% tenaga."
+
+#, c-format
 msgid "+%d%% here for its looks"
 msgstr "+%d%% di sini kerana rupanya"
+
+#, c-format
+msgid "%d%% left."
+msgstr "Tinggal %d%%."
 
 #, c-format
 msgid "+%d%% market prices"
@@ -2305,17 +2304,15 @@ msgstr "Semasa pesta, sentiasa ada White Roundie di pantai sana, ia makan lebih 
 msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind; Hurry goes faster."
 msgstr "Setiap bulatan ialah sehari di jalan dan semalam: di tepi unggun api, di rumah tumpangan tepi jalan atau di bawah bintang. Jalan utama antara kerajaan lebih murah dan ada lebih banyak rumah tumpangan. Macam-macam berlaku di jalan, baik dan buruk. Deria bahaya memberi amaran awal. Patah balik jika anda ubah fikiran; Cepat bergerak lebih laju."
 
-msgid "Each circle of the road takes half a bar. Where he sleeps sets how much he wakes with: the better the bed, the more."
-msgstr "Setiap bulatan jalan ambil separuh bar. Tempat dia tidur menentukan berapa banyak dia bangun: lebih baik katil, lebih banyak."
+#, c-format
+msgid "Each circle of the road drains %d%% of Sinoi's battery. Where he sleeps sets how full he wakes: the better the bed, the more."
+msgstr "Setiap bulatan jalan menghabiskan %d%% bateri Sinoi. Tempat dia tidur menentukan berapa penuh dia bangun: lebih baik katil, lebih banyak."
 
-msgid "Each craft takes an energy bar and a timehunk. A failed craft loses what went into it."
-msgstr "Setiap kali membuat sesuatu, ia mengambil satu bar tenaga dan satu timehunk. Jika gagal, bahan yang digunakan hilang."
+msgid "Each craft takes a timehunk of his time and energy. A failed craft loses what went into it."
+msgstr "Setiap kali membuat sesuatu mengambil satu timehunk masa dan tenaganya. Jika gagal, bahan yang digunakan hilang."
 
 msgid "Each fish game and the fish that fight with it. The number is the section of the fight it plays: #1 is the first."
 msgstr "Setiap permainan ikan dan ikan yang bertarung dengannya. Nombornya ialah bahagian pertarungan yang dimainkannya: #1 yang pertama."
-
-msgid "Each fish that bites uses one bar, caught or not. When it runs out, the trip ends. Sleeping fills it up again."
-msgstr "Setiap ikan yang menggigit menggunakan satu palang, dapat atau tidak. Bila habis, perjalanan tamat. Tidur mengisinya semula."
 
 #, c-format
 msgid "Each square: fights the CPU caught out of %d, at skill 0, 5 and 10, for each difficulty. Press one for its numbers."
@@ -2355,8 +2352,8 @@ msgid "Eat here for energy now, or take a snack for the next fishing trip."
 msgstr "Makan di sini untuk tenaga sekarang, atau bawa snek untuk trip memancing seterusnya."
 
 #, c-format
-msgid "Eat it during a trip: +%d energy."
-msgstr "Makan semasa trip: +%d tenaga."
+msgid "Eat it during a trip: +%d%% energy."
+msgstr "Makan semasa trip: +%d%% tenaga."
 
 msgid "Eat the food"
 msgstr "Makan makanan"
@@ -2409,8 +2406,8 @@ msgid "Energy"
 msgstr "Tenaga"
 
 #, c-format
-msgid "Energy: %d of %d bars."
-msgstr "Tenaga: %d daripada %d bar."
+msgid "Energy: %d%%."
+msgstr "Tenaga: %d%%."
 
 #. data/achievements.json: eventful.name
 msgid "Eventful"
@@ -2546,8 +2543,8 @@ msgid "Faster: less trouble."
 msgstr "Lebih laju: kurang masalah."
 
 #, c-format
-msgid "Feeds him %d times during a trip, %d energy each."
-msgstr "Mengenyangkannya %d kali semasa trip, %d tenaga setiap kali."
+msgid "Feeds him %d times during a trip, +%d%% energy each."
+msgstr "Mengenyangkannya %d kali semasa trip, +%d%% tenaga setiap kali."
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: Forget it. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Fergi’it’"
@@ -2913,8 +2910,8 @@ msgid "Free ride offered: %d%% a day."
 msgstr "Tawaran tumpang percuma: %d%% sehari."
 
 #, c-format
-msgid "Free, cold and hungry. Wake with %d energy."
-msgstr "Percuma, sejuk dan lapar. Bangun dengan %d tenaga."
+msgid "Free, cold and hungry. Wake with %d%% energy."
+msgstr "Percuma, sejuk dan lapar. Bangun dengan %d%% tenaga."
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Freeday"
@@ -2989,13 +2986,12 @@ msgid "Fully Rigged"
 msgstr "Lengkap Bersiap"
 
 #, c-format
-msgid "Gained %d energy bar."
-msgid_plural "Gained %d energy bars."
-msgstr[0] "Dapat %d bar tenaga."
-
-#, c-format
 msgid "Gained %d XP."
 msgstr "Dapat %d XP."
+
+#, c-format
+msgid "Gained %d%% energy."
+msgstr "Dapat %d%% tenaga."
 
 #. data/fish.json: galokamp.name
 msgid "Galokamp"
@@ -4412,13 +4408,12 @@ msgid_plural "Lost %d days on the road."
 msgstr[0] "Hilang %d hari di jalan."
 
 #, c-format
-msgid "Lost %d energy bar."
-msgid_plural "Lost %d energy bars."
-msgstr[0] "Hilang %d bar tenaga."
-
-#, c-format
 msgid "Lost %d XP."
 msgstr "Hilang %d XP."
+
+#, c-format
+msgid "Lost %d%% energy."
+msgstr "Hilang %d%% tenaga."
 
 #, c-format
 msgid "Lost %s."
@@ -4487,8 +4482,8 @@ msgstr "Buat barang Terbaik."
 msgid "Make every recipe."
 msgstr "Buat setiap resipi."
 
-msgid "Make something out of the junk that comes up on the line: rope, ink, bait, a ring. Each craft takes an energy bar and a timehunk, and a mini-game decides how it comes out."
-msgstr "Buat sesuatu daripada sampah yang naik bersama tali pancing: tali, dakwat, umpan, cincin. Setiap kali membuat sesuatu, ia mengambil satu bar tenaga dan satu timehunk, dan satu permainan mini menentukan hasilnya."
+msgid "Make something out of the junk that comes up on the line: rope, ink, bait, a ring. Each craft takes a timehunk of his time and energy, and a mini-game decides how it comes out."
+msgstr "Buat sesuatu daripada sampah yang naik bersama tali pancing: tali, dakwat, umpan, cincin. Setiap kali membuat sesuatu mengambil satu timehunk masa dan tenaganya, dan satu permainan mini menentukan hasilnya."
 
 msgid "< Map"
 msgstr "< Peta"
@@ -6680,8 +6675,8 @@ msgid "Sinoi eats his food, he doesn't sell it"
 msgstr "Sinoi makan makanannya, dia tidak menjualnya"
 
 #, c-format
-msgid "Sinoi eats the %s: +%d energy."
-msgstr "Sinoi makan %s: +%d tenaga."
+msgid "Sinoi eats the %s: +%d%% energy."
+msgstr "Sinoi makan %s: +%d%% tenaga."
 
 #, c-format
 msgid "Sinoi eats the grilled %s."
@@ -6770,6 +6765,10 @@ msgstr "Sinoi bangun dengan sekurang-kurangnya %d%% tenaga selepas semalam di da
 
 msgid "Sinoi will sleep at the merchants' campfire tonight."
 msgstr "Sinoi akan tidur di unggun api pedagang malam ini."
+
+#, c-format
+msgid "Sinoi's battery drains as he fishes: a full one lasts %d timehunks. When it's empty, the trip ends. Sleeping charges it again."
+msgstr "Bateri Sinoi berkurang semasa dia memancing: yang penuh tahan %d timehunk. Bila habis, trip tamat. Tidur mengecasnya semula."
 
 msgid "Sinoi's home in Sanbi. Sleep here for free to end the day and fill your energy."
 msgstr "Rumah Sinoi di Sanbi. Tidur di sini secara percuma untuk menamatkan hari dan mengisi tenaga."
@@ -8323,12 +8322,12 @@ msgid "Wake Trail"
 msgstr "Jejak Alur"
 
 #, c-format
-msgid "Wake with %d energy."
-msgstr "Bangun dengan %d tenaga."
+msgid "Wake with %d%% energy."
+msgstr "Bangun dengan %d%% tenaga."
 
 #, c-format
-msgid "Wake with %d more energy."
-msgstr "Bangun dengan %d tenaga lagi."
+msgid "Wake with %d%% more energy."
+msgstr "Bangun dengan %d%% tenaga lebih."
 
 #. data/road_lines.json: Sinoi mumbles on the road (wagon). It means: Wake me when we're there. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Wake’me’wen’we’dere’"

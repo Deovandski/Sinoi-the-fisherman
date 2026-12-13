@@ -78,7 +78,7 @@ func _build() -> void:
 	var place := str(_save.get("location", ""))
 	var full := Skills.max_energy(_save)
 	var now := int(_save.play.get("energy", 0))
-	_box.add_child(_label(tr("A bed for the night in %s. Energy now: %d of %d.") % [tr(place), now, full], 8, Color("d7e6ec")))
+	_box.add_child(_label(tr("A bed for the night in %s. Energy now: %d%%.") % [tr(place), Battery.percent(Battery.fraction_of(_save))], 8, Color("d7e6ec")))
 	var buff := Inn.buff_name(_save)
 	if buff != "":
 		# As a chip, like the map's (issue #305): tap or hold for the sentence.
@@ -122,7 +122,7 @@ func _inn_card(t: Dictionary, full: int, now: int) -> PanelContainer:
 		col.add_child(_label(tr(str(t.get("name", id))), 7, Color("9fc3d6")))
 	col.add_child(_label(tr(str(t.get("about", ""))), 7, Color("c0cbdc")))
 	var wake := Inn.wake_energy(id, full, now)
-	col.add_child(_label(tr("Wake with %d energy.") % wake, 7, Color("63c74d")))
+	col.add_child(_label(tr("Wake with %d%% energy.") % Battery.share(wake, _save), 7, Color("63c74d")))
 	var b: Dictionary = t.get("buff", {})
 	if not b.is_empty():
 		var what := Inn.describe_buff(b)
@@ -141,7 +141,7 @@ func _rest_card(full: int) -> PanelContainer:
 	col.add_theme_constant_override("separation", 1)
 	card.add_child(col)
 	col.add_child(_label(tr("Rest until dusk"), 9, Color("f3e3b3")))
-	col.add_child(_label(tr("A nap through the day: wake at Monnalow with %d energy, and fish tonight.") % maxi(full, int(_save.play.get("energy", 0))), 7, Color("c0cbdc")))
+	col.add_child(_label(tr("A nap through the day: wake at Monnalow with %d%% energy, and fish tonight.") % Battery.share(maxi(full, int(_save.play.get("energy", 0))), _save), 7, Color("c0cbdc")))
 	var rest := Money.button(tr("Rest until dusk: %s"), [TimeKeeper.rest_price()], _rest, 8)
 	rest.disabled = int(_save.get("pearls", 0)) < TimeKeeper.rest_price()
 	col.add_child(rest)
@@ -163,7 +163,7 @@ func _rough(full: int, now: int) -> PanelContainer:
 	col.add_theme_constant_override("separation", 1)
 	card.add_child(col)
 	col.add_child(_label(tr("Sleep outside"), 9, Color("c0cbdc")))
-	col.add_child(_label(tr("Free, cold and hungry. Wake with %d energy.") % Inn.wake_energy(Inn.ROUGH, full, now), 7, Color("8b9bb4")))
+	col.add_child(_label(tr("Free, cold and hungry. Wake with %d%% energy.") % Battery.share(Inn.wake_energy(Inn.ROUGH, full, now), _save), 7, Color("8b9bb4")))
 	var b := Button.new()
 	b.text = tr("Sleep outside")
 	b.add_theme_font_size_override("font_size", 8)

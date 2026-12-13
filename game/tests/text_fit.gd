@@ -150,7 +150,7 @@ func _popups(code: String, name: String, screen: Node) -> void:
 					d.queue_free()
 			await get_tree().process_frame
 			var cards := {
-				"money": Explainers.money(), "energy": Explainers.energy(), "backpack": Explainers.backpack(),
+				"money": Explainers.money(), "energy": Explainers.energy(save), "backpack": Explainers.backpack(),
 				"date": Explainers.date(), "today": Explainers.today(save), "where": Explainers.where(), "when": Explainers.when(),
 				"go fishing": Explainers.go_fishing(), "travel": Explainers.travel(), "road": Explainers.road(),
 				"all fish": Explainers.all_fish(), "deal": Explainers.deal(), "help box": Explainers.help_box(),

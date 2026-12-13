@@ -159,7 +159,7 @@ func grill() -> void:
 			run.queue_free()
 			card.visible = true
 			card.show_result(tr("Made it!") if won else tr("Didn't make it."), [])
-			_said.text = tr("Wake with %d more energy.") % maxi(bars, 0)), CONNECT_ONE_SHOT)
+			_said.text = tr("Wake with %d%% more energy.") % Battery.share(maxi(bars, 0), _copy)), CONNECT_ONE_SHOT)
 
 
 func _on_choice(card: RoadEventCard, e: Dictionary, choice: Dictionary) -> void:

@@ -90,4 +90,4 @@ static func wake_fed(save: Dictionary, bars: int) -> void:
 static func craft_choice() -> Dictionary:
 	return {"id": "craft", "craft": true, "no_price": true, "icon": HudIcons.icon("craft"),
 		"caption": TranslationServer.translate("Craft"), "text": TranslationServer.translate("Craft by the fire"),
-		"about": TranslationServer.translate("Craft before he sleeps, by the fire: each craft takes an energy bar and a timehunk. Then pick where he sleeps.")}
+		"about": TranslationServer.translate("Craft before he sleeps, by the fire: each craft takes a timehunk of his time and energy. Then pick where he sleeps.")}

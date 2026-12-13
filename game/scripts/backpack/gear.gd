@@ -352,8 +352,8 @@ static func about(e: Dictionary) -> String:
 	if e.get("food", false):   # take-away food (issue #712)
 		var text := TranslationServer.translate(str(e.get("about", "")))
 		if int(e.get("uses", 1)) > 1:
-			return text + " " + TranslationServer.translate("Feeds him %d times during a trip, %d energy each.") % [int(e.uses), int(e.energy)]
-		return text + " " + TranslationServer.translate("Eat it during a trip: +%d energy.") % int(e.energy)
+			return text + " " + TranslationServer.translate("Feeds him %d times during a trip, +%d%% energy each.") % [int(e.uses), Battery.share(int(e.energy))]
+		return text + " " + TranslationServer.translate("Eat it during a trip: +%d%% energy.") % Battery.share(int(e.energy))
 	if e.has("weight"):
 		var text := rod_lands_text(e)
 		var ease := roundi(float(e.get("ease", 0.0)) * 100.0)

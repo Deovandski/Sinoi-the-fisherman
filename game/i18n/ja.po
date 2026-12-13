@@ -52,8 +52,8 @@ msgid "A bear of a grouper. Slide out of its reef cave, keep to its depth as it 
 msgstr "熊のようなハタ。礁の洞穴から滑り出し、引き込まれても深さを保ち、抱きつきから振りほどけ。"
 
 #, c-format
-msgid "A bed for the night in %s. Energy now: %d of %d."
-msgstr "%s で一晩のベッド。今の体力：%d / %d。"
+msgid "A bed for the night in %s. Energy now: %d%%."
+msgstr "%s で一晩のベッド。今の体力：%d%%。"
 
 msgid "A better backpack has more tabs, each the same size: more room for fish. Pick one and your backpack gets its tabs."
 msgstr "良いバックパックほどタブが多く、どのタブも同じ大きさ：魚を入れる場所が増える。一つ選ぶとバックパックにそのタブが付く。"
@@ -151,6 +151,10 @@ msgstr "人なつこいエグアが駆け寄ってきて、しばらくシノイ
 #. data/fish.json: botoruka.description
 msgid "A frilly pink river dolphin that shows you what you want to see. Keep to its true colour, tap its true shadow, then keep to its depth."
 msgstr "見たいものを見せる、ひだのあるピンクの川イルカ。本当の色を守り、本当の影をタップし、深さを保て。"
+
+#, c-format
+msgid "A full battery lasts %d timehunks of fishing (+%d a point)."
+msgstr "満タンのバッテリーで %d タイムハンク釣りができる（1ポイントごとに +%d）。"
 
 #. data/road_events.json: giant_sanbi.title (an event on the road; kid friendly, plain words)
 msgid "A giant Sanbi"
@@ -313,20 +317,20 @@ msgstr "商人の旅用テントで、簡易ベッドとフォストストーン
 msgid "A million pearls and no debts."
 msgstr "百万パール、借金なし。"
 
-#, c-format
-msgid "A missed bite costs %d%% of an energy bar."
-msgstr "逃したアタリは体力ゲージ1本の%d%%を使う。"
-
 msgid "A missed bite costs nothing."
 msgstr "逃したアタリでは何も減らない。"
+
+#, c-format
+msgid "A missed bite drains %d%% of his battery."
+msgstr "アタリを逃すと、バッテリーが %d%% 減る。"
 
 #. data/achievements.json: a_month_out.name
 msgid "A Month Out"
 msgstr "一か月の旅"
 
 #, c-format
-msgid "A nap through the day: wake at Monnalow with %d energy, and fish tonight."
-msgstr "昼のあいだ昼寝：モナロウに精力 %d で目覚め、今夜は釣りに出かける。"
+msgid "A nap through the day: wake at Monnalow with %d%% energy, and fish tonight."
+msgstr "昼のあいだ昼寝：モナロウに体力 %d%% で目覚め、今夜は釣りに出かける。"
 
 #, c-format
 msgid "A nari gel that gives Sinoi someone else's face for %d night: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
@@ -1689,8 +1693,8 @@ msgstr "*パキッ*"
 msgid "Craft"
 msgstr "作る"
 
-msgid "Craft before he sleeps, by the fire: each craft takes an energy bar and a timehunk. Then pick where he sleeps."
-msgstr "眠る前にたき火のそばで作る。作るたびに体力1本と1タイムハンクを使う。そのあと寝る場所を選ぶ。"
+msgid "Craft before he sleeps, by the fire: each craft takes a timehunk of his time and energy. Then pick where he sleeps."
+msgstr "寝る前に火のそばで作る：作るたびに1タイムハンクの時間と体力を使う。それから寝る場所を選ぶ。"
 
 msgid "Craft by the fire"
 msgstr "たき火のそばで作る"
@@ -1846,15 +1850,6 @@ msgid_plural "%d energy bars left"
 msgstr[0] "残り体力 %d 本"
 
 #, c-format
-msgid "+%d energy bar."
-msgid_plural "+%d energy bars."
-msgstr[0] "体力 +%d 本。"
-
-#, c-format
-msgid "%d energy bars after a night's sleep (+%d a point)."
-msgstr "一晩寝ると体力 %d 本（1ポイントで +%d）。"
-
-#, c-format
 msgid "%d finger"
 msgid_plural "%d fingers"
 msgstr[0] "指 %d 本"
@@ -1927,10 +1922,6 @@ msgstr[0] "道中 %d 泊"
 #, c-format
 msgid "%d of %d"
 msgstr "%d / %d"
-
-#, c-format
-msgid "%d of %d bars."
-msgstr "%d / %d 本。"
 
 #, c-format
 msgid "%d of %d cells used. Tap a tab to open it, and the open one to paint it. Drag something onto a tab to move it there."
@@ -2006,8 +1997,16 @@ msgid "%d%% a day"
 msgstr "1日 %d%%"
 
 #, c-format
+msgid "+%d%% energy."
+msgstr "体力 +%d%%。"
+
+#, c-format
 msgid "+%d%% here for its looks"
 msgstr "ここでは見た目で +%d%%"
+
+#, c-format
+msgid "%d%% left."
+msgstr "残り %d%%。"
 
 #, c-format
 msgid "+%d%% market prices"
@@ -2305,17 +2304,15 @@ msgstr "祭りの間、そこの岸にはいつもホワイトラウンディー
 msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind; Hurry goes faster."
 msgstr "丸ひとつが道中の一日と一晩：たき火のそば、街道の宿屋、または星空の下。王国どうしを結ぶ本街道は安くて宿屋も多い。道中では良いことも悪いことも起こる。危険察知が前もって知らせてくれる。気が変わったら引き返そう。「急ぐ」で速く進む。"
 
-msgid "Each circle of the road takes half a bar. Where he sleeps sets how much he wakes with: the better the bed, the more."
-msgstr "道の円ひとつで体力を半分使う。どこで寝るかで、起きたときの体力が決まる。良い寝床ほど多い。"
+#, c-format
+msgid "Each circle of the road drains %d%% of Sinoi's battery. Where he sleeps sets how full he wakes: the better the bed, the more."
+msgstr "道の円ひとつでシノイのバッテリーが %d%% 減る。どこで寝るかで、起きたときの充電が決まる。良い寝床ほど多い。"
 
-msgid "Each craft takes an energy bar and a timehunk. A failed craft loses what went into it."
-msgstr "作るたびに体力1本と1タイムハンクを使う。失敗すると、使った材料はなくなる。"
+msgid "Each craft takes a timehunk of his time and energy. A failed craft loses what went into it."
+msgstr "作るたびに1タイムハンクの時間と体力を使う。失敗すると、使った材料はなくなる。"
 
 msgid "Each fish game and the fish that fight with it. The number is the section of the fight it plays: #1 is the first."
 msgstr "魚のミニゲームごとに、それで戦う魚を並べています。数字はファイトの何番目の区間かで、#1 が最初です。"
-
-msgid "Each fish that bites uses one bar, caught or not. When it runs out, the trip ends. Sleeping fills it up again."
-msgstr "魚がかかるたびに1本使う。釣れても釣れなくても。なくなると釣りは終わり。眠るとまた満タンになる。"
 
 #, c-format
 msgid "Each square: fights the CPU caught out of %d, at skill 0, 5 and 10, for each difficulty. Press one for its numbers."
@@ -2355,8 +2352,8 @@ msgid "Eat here for energy now, or take a snack for the next fishing trip."
 msgstr "ここで食べてすぐに体力を戻すか、次の釣りに軽食を持っていこう。"
 
 #, c-format
-msgid "Eat it during a trip: +%d energy."
-msgstr "釣りの途中で食べる：体力 +%d。"
+msgid "Eat it during a trip: +%d%% energy."
+msgstr "釣りの途中で食べる：体力 +%d%%。"
 
 msgid "Eat the food"
 msgstr "エサを食べよう"
@@ -2409,8 +2406,8 @@ msgid "Energy"
 msgstr "体力"
 
 #, c-format
-msgid "Energy: %d of %d bars."
-msgstr "体力：%d / %d 本。"
+msgid "Energy: %d%%."
+msgstr "体力：%d%%。"
 
 #. data/achievements.json: eventful.name
 msgid "Eventful"
@@ -2546,8 +2543,8 @@ msgid "Faster: less trouble."
 msgstr "速い：トラブルが少ない。"
 
 #, c-format
-msgid "Feeds him %d times during a trip, %d energy each."
-msgstr "釣りの途中で %d 回食べられる。1回ごとに体力 %d。"
+msgid "Feeds him %d times during a trip, +%d%% energy each."
+msgstr "釣りの途中で %d 回食べられる。1回ごとに体力 +%d%%。"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: Forget it. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Fergi’it’"
@@ -2913,8 +2910,8 @@ msgid "Free ride offered: %d%% a day."
 msgstr "ただ乗りの誘い：1日 %d%%。"
 
 #, c-format
-msgid "Free, cold and hungry. Wake with %d energy."
-msgstr "無料、寒くて腹ぺこ。体力 %d で目覚める。"
+msgid "Free, cold and hungry. Wake with %d%% energy."
+msgstr "無料、寒くて腹ぺこ。体力 %d%% で目覚める。"
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Freeday"
@@ -2989,13 +2986,12 @@ msgid "Fully Rigged"
 msgstr "フル装備"
 
 #, c-format
-msgid "Gained %d energy bar."
-msgid_plural "Gained %d energy bars."
-msgstr[0] "体力を %d 本得た。"
-
-#, c-format
 msgid "Gained %d XP."
 msgstr "XP を %d 得た。"
+
+#, c-format
+msgid "Gained %d%% energy."
+msgstr "体力が %d%% 増えた。"
 
 #. data/fish.json: galokamp.name
 msgid "Galokamp"
@@ -4412,13 +4408,12 @@ msgid_plural "Lost %d days on the road."
 msgstr[0] "道中で %d 日失った。"
 
 #, c-format
-msgid "Lost %d energy bar."
-msgid_plural "Lost %d energy bars."
-msgstr[0] "体力を %d 本失った。"
-
-#, c-format
 msgid "Lost %d XP."
 msgstr "XP を %d 失った。"
+
+#, c-format
+msgid "Lost %d%% energy."
+msgstr "体力が %d%% 減った。"
 
 #, c-format
 msgid "Lost %s."
@@ -4487,8 +4482,8 @@ msgstr "極上の品を作る。"
 msgid "Make every recipe."
 msgstr "すべてのレシピを作る。"
 
-msgid "Make something out of the junk that comes up on the line: rope, ink, bait, a ring. Each craft takes an energy bar and a timehunk, and a mini-game decides how it comes out."
-msgstr "釣り上げたガラクタで何か作る：ロープ、インク、エサ、指輪。作るたびに体力1本と1タイムハンクを使い、ミニゲームで出来が決まる。"
+msgid "Make something out of the junk that comes up on the line: rope, ink, bait, a ring. Each craft takes a timehunk of his time and energy, and a mini-game decides how it comes out."
+msgstr "釣り上げたガラクタで何か作る：ロープ、インク、エサ、指輪。作るたびに1タイムハンクの時間と体力を使い、ミニゲームで出来が決まる。"
 
 msgid "< Map"
 msgstr "< 地図"
@@ -6680,8 +6675,8 @@ msgid "Sinoi eats his food, he doesn't sell it"
 msgstr "シノイは食べ物を食べる。売りはしない"
 
 #, c-format
-msgid "Sinoi eats the %s: +%d energy."
-msgstr "シノイは%sを食べた：体力 +%d。"
+msgid "Sinoi eats the %s: +%d%% energy."
+msgstr "シノイは%sを食べた：体力 +%d%%。"
 
 #, c-format
 msgid "Sinoi eats the grilled %s."
@@ -6770,6 +6765,10 @@ msgstr "これで一晩寝ると、シノイは少なくとも %d%% の体力で
 
 msgid "Sinoi will sleep at the merchants' campfire tonight."
 msgstr "今夜シノイは商人たちのたき火で寝る。"
+
+#, c-format
+msgid "Sinoi's battery drains as he fishes: a full one lasts %d timehunks. When it's empty, the trip ends. Sleeping charges it again."
+msgstr "シノイのバッテリーは釣るほど減る：満タンで %d タイムハンクもつ。空になると釣りは終わり。眠れば充電される。"
 
 msgid "Sinoi's home in Sanbi. Sleep here for free to end the day and fill your energy."
 msgstr "サンビにあるシノイの家。ここなら無料で眠れて、一日が終わり体力も満タンになる。"
@@ -8323,12 +8322,12 @@ msgid "Wake Trail"
 msgstr "ウェイクトレイル"
 
 #, c-format
-msgid "Wake with %d energy."
-msgstr "体力 %d で目覚める。"
+msgid "Wake with %d%% energy."
+msgstr "体力 %d%% で目覚める。"
 
 #, c-format
-msgid "Wake with %d more energy."
-msgstr "目覚めのエネルギー+%d。"
+msgid "Wake with %d%% more energy."
+msgstr "体力が %d%% 多く目覚める。"
 
 #. data/road_lines.json: Sinoi mumbles on the road (wagon). It means: Wake me when we're there. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Wake’me’wen’we’dere’"
