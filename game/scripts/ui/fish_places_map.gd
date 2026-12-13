@@ -6,12 +6,14 @@ extends MerchantsMap
 ## shares a fish, it is double counted)"): the merchants' map, with a badge at
 ## every place Sinoi can fish: the fish he's found there | the ones still to
 ## find (FishCatalog.at_place). A fish of two places counts at both. Nothing
-## on it can be pressed; the ring is where Sinoi is.
+## on it can be pressed; the ring is where Sinoi is. The ones still to find
+## are red with a (?) after them, for "missing" (Deovandski, 2026-12-13, #781).
 ##
 ##   var map := FishPlacesMap.new(save)   # in a VBoxContainer
 
 const FOUND := Color("7fe0a0")
 const TO_FIND := Color("8b9bb4")
+const MISSING := Color("e43b44")
 
 
 ## How many fish at `place` the journal has, and how many it hasn't.
@@ -37,5 +39,16 @@ func badges() -> Array:
 		if c.x + c.y == 0:
 			continue
 		out.append({"place": place, "icon": HudIcons.icon("hook"),
-			"parts": [[str(c.x), FOUND if c.x > 0 else TO_FIND], [" | ", Color("c0cbdc")], [str(c.y), TO_FIND if c.y > 0 else FOUND]]})
+			"parts": parts(c)})
+	return out
+
+
+## A badge's words: found | still to find, the second red with a (?) while
+## any are left ("2 | 6(?)"); all found, it's green ("8 | 0").
+static func parts(c: Vector2i) -> Array:
+	var out := [[str(c.x), FOUND if c.x > 0 else TO_FIND], [" | ", Color("c0cbdc")]]
+	if c.y > 0:
+		out.append([str(c.y) + "(?)", MISSING])
+	else:
+		out.append([str(c.y), FOUND])
 	return out

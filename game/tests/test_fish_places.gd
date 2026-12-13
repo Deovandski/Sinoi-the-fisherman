@@ -9,6 +9,7 @@ var _failures := 0
 
 func _init() -> void:
 	_test_counts()
+	_test_missing_marked()
 	if _failures == 0:
 		print("FISH PLACES OK")
 	quit(1 if _failures > 0 else 0)
@@ -38,6 +39,14 @@ func _test_counts() -> void:
 	var b := FishPlacesMap.counts(save, other)
 	_check(a.x == 1 and a.y == here.size() - 1, "caught at Sanbi: 1 | %d" % a.y)
 	_check(b.x == before.x + 1 and b.y == before.y - 1, "and it counts at %s too: %d | %d" % [other, b.x, b.y])
+
+
+## The ones still to find are red with a (?) (Deovandski, 2026-12-13, #781).
+func _test_missing_marked() -> void:
+	var some := FishPlacesMap.parts(Vector2i(2, 6))
+	_check(str(some[2][0]) == "6(?)" and some[2][1] == FishPlacesMap.MISSING, "6 still to find reads \"6(?)\" in red")
+	var done := FishPlacesMap.parts(Vector2i(8, 0))
+	_check(str(done[2][0]) == "0" and done[2][1] == FishPlacesMap.FOUND, "none left: a green 0, no (?)")
 
 
 func _check(ok: bool, what: String) -> void:
