@@ -94,6 +94,32 @@ static func pool(kind: String, night: bool, place := "", water := "") -> Array:
 	return out
 
 
+## The fish that can bite at a spot now: the pool of the hour, or, when
+## nothing of the hour lives there (SweetLake by day, Sundeath by night), the
+## other hour's, never fish from far away (#796). The trip's chips show only
+## these (#800).
+static func biting(kind: String, night: bool, place := "", water := "") -> Array:
+	var fish := pool(kind, night, place, water)
+	return fish if not fish.is_empty() else pool(kind, not night, place, water)
+
+
+## `changes` (the weather's or the season's) with only the fish that can bite
+## at a spot now (#800; Deovandski: "On the fight screen, we only show the
+## fish chips that are up to the location we are fishing right now"). "hash"
+## (any Hash fish) stays while a Hash fish can bite there.
+static func changes_here(changes: Dictionary, kind: String, night: bool, place := "", water := "") -> Dictionary:
+	var ids := {}
+	var has_hash := false
+	for f in biting(kind, night, place, water):
+		ids[str(f.id)] = true
+		has_hash = has_hash or f.has("hash_of")
+	var out := changes.duplicate(true)
+	for key in ["more", "fewer", "none"]:
+		if out.has(key):
+			out[key] = (out[key] as Array).filter(func(id): return ids.has(str(id)) or (str(id) == "hash" and has_hash))
+	return out
+
+
 ## The fish on the line: from the pool, each as likely as its 'bite' (1 if
 ## it doesn't say; the Fihi bites half as often), times the weather's
 ## (issue #145: 0 means it doesn't show up today) and the season's (issue
@@ -104,12 +130,10 @@ static func pool(kind: String, night: bool, place := "", water := "") -> Array:
 ## `water` is the ocean zone he sailed to (issue #432): its Hash band, The Deep
 ## and its leaning fish change who bites.
 static func pick(kind: String, night: bool, rng: RandomNumberGenerator, place := "", weather := "", season := "", rarity := 0.0, allowed := Callable(), water := "") -> Dictionary:
-	var fish := pool(kind, night, place, water)
-	# Nothing of the hour lives there (SweetLake by day, Sundeath by night):
-	# the fish of the other hour bite instead, never fish from far away (#796).
-	if fish.is_empty():
+	# Nothing of the hour lives there: the other hour's bite instead (#796).
+	if pool(kind, night, place, water).is_empty():
 		night = not night
-		fish = pool(kind, night, place, water)
+	var fish := pool(kind, night, place, water)
 	if weather != "" or season != "":
 		fish = fish.filter(func(f): return (weather == "" or Weather.bite(weather, f) > 0.0) and Seasons.bite(season, f) > 0.0)
 	if fish.is_empty():

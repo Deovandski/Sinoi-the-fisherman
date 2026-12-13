@@ -221,13 +221,16 @@ func _add_chips() -> void:
 	else:
 		status.free()
 	var kind := _weather()
-	var w := Weather.changes(kind)
+	# Only the fish that can bite at this spot now (#800).
+	var here := func(c: Dictionary) -> Dictionary:
+		return Trip.changes_here(c, str(_trip.get("kind", "shore")), _night, str(_trip.get("place", "")), str(_trip.get("water", "")))
+	var w: Dictionary = here.call(Weather.changes(kind))
 	# Only the fish there will be more of (issue #494): a row with none of
 	# those (and no change to the fights) isn't shown.
 	if FishChips.has_positive(w):
 		box.add_child(FishChips.new(Weather.icon(kind), w, _save, tr("%s today") % Weather.label(kind), Weather.describe(kind), true))
 	var season := Seasons.now(_save)
-	var sc := Seasons.changes(season)
+	var sc: Dictionary = here.call(Seasons.changes(season))
 	if FishChips.has_positive(sc):
 		box.add_child(FishChips.new(Seasons.icon(season), sc, _save, Seasons.label(season), Seasons.describe(season), true))
 	# Days without Steen make every fight harder (issue #435).

@@ -176,6 +176,7 @@ func _init() -> void:
 	_check(plain_legends > want_plain * 0.4 and plain_legends < want_plain * 1.8 and FishCatalog.legend_chance(FishCatalog.entry("sanbi")) < FishCatalog.legend_chance(hs), "a plain Sanbi is a legend now and then, rarer than a Hash one (%d of 4000)" % plain_legends)
 	_test_ocean_zones()
 	_test_first_fish_homes()
+	_test_chips_here()
 	_test_boiling_lake_708()
 
 	if _failures == 0:
@@ -321,3 +322,36 @@ func _check(condition: bool, label: String) -> void:
 	if not condition:
 		_failures += 1
 		print("  FAIL ", label)
+
+
+## The trip's weather and season chips show only fish that can bite at the
+## spot now (#800).
+func _test_chips_here() -> void:
+	var here: Array = Trip.biting("shore", false, "Sanbi").map(func(f): return str(f.id))
+	_check(not here.is_empty(), "something bites at Sanbi's shore by day")
+	var far := ""
+	for f in FishCatalog.entries():
+		if not here.has(str(f.id)) and not f.has("hash_of"):
+			far = str(f.id)
+			break
+	var c := Trip.changes_here({"more": [here[0], far], "fewer": [far], "fight": 1}, "shore", false, "Sanbi")
+	_check(c.more == [here[0]], "a fish that bites here stays, one from elsewhere goes")
+	_check((c.fewer as Array).is_empty() and int(c.fight) == 1, "every list is trimmed, a fight change stays")
+	# Sundeath by night has nothing of the hour: the day's fish count (#796).
+	var night: Array = Trip.biting("lake", true, "Sundeath")
+	_check(not night.is_empty(), "the other hour's fish where nothing of the hour lives")
+	# Every weather and season row on every spot lists only fish that bite there.
+	var ok := true
+	for p in Travel.places():
+		var id := str(p.id) if typeof(p) == TYPE_DICTIONARY else str(p)
+		for spot in Travel.fishing(id):
+			var kind := str(spot.get("kind", "shore"))
+			var water := str(spot.get("water", "")) if kind == "ocean" else ""
+			for night_now in [false, true]:
+				var ids: Array = Trip.biting(kind, night_now, id, water).map(func(f): return str(f.id))
+				for k in Weather.kinds():
+					for fish in Trip.changes_here(Weather.changes(k), kind, night_now, id, water).get("more", []):
+						if str(fish) != "hash" and not ids.has(str(fish)):
+							ok = false
+	_check(ok, "no weather row lists a fish that doesn't bite at the spot")
+
