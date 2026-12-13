@@ -3720,8 +3720,37 @@ def react_scribble(i):
 
 # --- The True Sanbi King (issue #690) -----------------------------------------------------
 # Four frames, 180 x 150, for the encounter's story scene: still night water
-# under Sinoi's boat, the shadow rising, its eye and smile at the surface, and
-# the ripples it leaves. No words in the pictures (the scene writes them).
+# under Sinoi's boat, the water bulging, his back, eye and grin breaking the
+# surface close by (drawn like the main menu's peek, Deo 2026-12-13), and
+# the ripples he leaves. No words in the pictures (the scene writes them).
+
+def true_king_back(img, cx, cy, half, up, eye=True):
+    """The King's back at the waterline (cy), drawn like the main menu's peek (menu_king_frame),
+    only close: a dark hump, a ridge fin, an eye catching the light and the grin under it."""
+    s = half / 18.0
+    for x in range(int(cx - half), int(cx + half) + 1):
+        h = round(up * math.sqrt(max(0.0, 1.0 - ((x - cx) / half) ** 2)))
+        for y in range(cy - h, cy + 1):
+            put(img, x, y, "ink" if y > cy - h + max(1, round(s)) else "navy_dk")
+    if up >= 4 * s:   # the ridge fin
+        top = cy - up
+        poly(img, [(cx - 4 * s, top + 1), (cx + 2 * s, top - 3 * s), (cx + 5 * s, top + 1)], "navy_dk")
+    if eye:   # the eye catching the light, and the grin under it
+        ex, ey = cx - 12 * s, cy - up + 3 * s
+        ellipse(img, ex, ey, 1.6 * s, 0.9 * s, "gold")
+        ellipse(img, ex + 0.9 * s, ey, 0.8 * s, 0.7 * s, "orange")
+        rect(img, round(ex), round(ey - 0.8 * s), round(ex), round(ey + 0.8 * s), "ink")   # the slit
+        put(img, round(ex - s), round(ey - 0.5 * s), "yellow")
+        gx0, gy0, gx1, gy1 = ex - 2 * s, ey + 2 * s, ex + 6 * s, ey + 3 * s
+        line(img, round(gx0), round(gy0), round(gx1), round(gy1), "grey_dk")
+        for k in range(1, 8):   # small teeth along the grin
+            tx = round(gx0 + (gx1 - gx0) * k / 8)
+            ty = round(gy0 + (gy1 - gy0) * k / 8)
+            put(img, tx, ty + 1, "grey_lt")
+    # Its wake on either side, as on the menu.
+    rect(img, round(cx - half - 4 * s), cy + 1, round(cx - half - s), cy + 1, "blue")
+    rect(img, round(cx + half + s), cy + 1, round(cx + half + 4 * s), cy + 1, "blue")
+
 
 def true_king_frame(n):
     W2, H2 = 180, 150
@@ -3736,22 +3765,20 @@ def true_king_frame(n):
         for x in range((y * 7) % 13, W2, 13):
             rect(img, x, y, x + 4, y, "blue_dk")
     bx, by = 90, sea_top - 2
-    if n in (1, 2):   # the shadow: far bigger than the boat
-        k = 1.0 if n == 1 else 1.25
-        ellipse(img, bx, by + 50, 70 * k, 34 * k, "plum_dk")
-        ellipse(img, bx, by + 52, 58 * k, 26 * k, "ink")
-    if n == 2:   # the eye and the smile clear the water
-        ellipse(img, bx - 40, sea_top + 6, 13, 9, "gold")
-        ellipse(img, bx - 40, sea_top + 6, 4, 8, "ink")
-        put(img, bx - 43, sea_top + 2, "white")
-        poly(img, [(bx - 18, sea_top + 4), (bx + 62, sea_top + 4), (bx + 50, sea_top + 18), (bx - 8, sea_top + 18)], "ink")
-        for tx in range(bx - 14, bx + 58, 6):   # the grin's teeth
-            poly(img, [(tx, sea_top + 5), (tx + 4, sea_top + 5), (tx + 2, sea_top + 10)], "white")
-        rect(img, bx - 18, sea_top + 3, bx + 62, sea_top + 3, "teal_dk")
-    if n == 3:   # ripples where it went down
-        for r in (32, 20, 10):
-            ellipse(img, bx + 6, sea_top + 20, r * 1.6, r * 0.45, "blue")
-            ellipse(img, bx + 6, sea_top + 20, r * 1.6 - 1.5, r * 0.45 - 1, "teal_dk")
+    # The King comes up in front of the boat, close: his back alone is far longer than the boat.
+    # Same look as the main menu's peek (menu_king_frame), only near.
+    kx, ky, half = 96, 104, 72
+    if n == 1:   # rising: the water bulges and darkens, rings on the water
+        for y in range(ky, ky + 14):   # his shadow under the surface
+            w = round(half * math.sqrt(max(0.0, 1.0 - ((y - ky - 3) / 11.0) ** 2)))
+            rect(img, kx - w, y, kx + w, y, "navy_dk")
+        true_king_back(img, kx, ky, half, 7, eye=False)
+    if n == 2:   # his back, his eye and his grin clear the water
+        true_king_back(img, kx, ky, half, 30)
+    if n == 3:   # ripples where he went down
+        for r in (40, 26, 14):
+            ellipse(img, kx, ky, r * 1.7, r * 0.4, "blue")
+            ellipse(img, kx, ky, r * 1.7 - 1.5, r * 0.4 - 1, "teal_dk")
     # The boat and Sinoi, small, the float on the water.
     poly(img, [(bx - 16, by - 3), (bx + 16, by - 3), (bx + 12, by + 3), (bx - 12, by + 3)], "wood")
     rect(img, bx - 16, by - 3, bx + 16, by - 3, "wood_dk")
