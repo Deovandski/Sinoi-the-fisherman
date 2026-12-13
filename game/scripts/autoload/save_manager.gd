@@ -7,11 +7,13 @@ extends Node
 ## - Import: file picker on every platform, with a clipboard fallback.
 ##
 ## The JSON format is documented in docs/SAVE_FORMAT.md. Bump VERSION whenever
-## the format changes. Until 1.0 an older version's save doesn't load at all
+## the format changes. Until the Official Alpha an older version's save doesn't
+## load at all
 ## (Deovandski, 2026-12-11, issue #514: "Anyone that has an older version has
 ## to start a fresh game"): the game starts fresh, keeps the old file as
-## user://save.older.json and says so once on the home screen. From 1.0 on the
-## format is locked and changes migrate.
+## user://save.older.json and says so once on the home screen. From the
+## Official Alpha on (Deovandski, 2026-12-12: most likely near 0.7 or 0.8, he
+## says when) saves carry over every update, and changes migrate.
 
 signal changed
 signal message(text: String)
@@ -132,8 +134,8 @@ func apply_json(text: String, max_bytes := MAX_IMPORT_BYTES) -> Dictionary:
 	if version > VERSION:
 		return _fail(tr("That save comes from a newer version of the game. Update the game first."))
 	if version < VERSION:
-		# Before 1.0 an older save doesn't load (issue #514): a new game.
-		var out := _fail(tr("That save comes from an older version of the game. Until version 1.0, older saves can't be loaded."))
+		# Before the Official Alpha an older save doesn't load (issue #514): a new game.
+		var out := _fail(tr("That save comes from an older version of the game. Until the Official Alpha, older saves can't be loaded."))
 		out["older"] = true
 		return out
 	data = _merge_defaults(parsed, default_data())
