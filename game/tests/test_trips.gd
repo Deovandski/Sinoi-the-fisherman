@@ -29,17 +29,19 @@ func _init() -> void:
 			_check(not Trip.pool(kind, night).is_empty(), "something bites in %s water by %s" % [kind, "night" if night else "day"])
 	# The Fihi bites only at Lukewarm Lake (Flatland), and less often.
 	_check(_ids(Trip.pool("lake", false, "Flatland")).has("fihi"), "the Fihi bites at Lukewarm Lake")
-	_check(not _ids(Trip.pool("lake", true, "Tolerideme")).has("fihi") and not _ids(Trip.pool("lake", false)).has("fihi"), "the Fihi bites nowhere else")
+	_check(not _ids(Trip.pool("lake", true, "Tolerideme")).has("fihi") and not _ids(Trip.pool("lake", false, "Sundeath")).has("fihi"), "the Fihi bites nowhere else")
 	var r_fihi := RandomNumberGenerator.new()
 	r_fihi.seed = 7
 	var fihi := 0
-	var karkoi := 0
 	for i in 2000:
-		var got := str(Trip.pick("lake", false, r_fihi, "Flatland").id)
-		fihi += 1 if got == "fihi" else 0
-		karkoi += 1 if got == "karkoi" else 0
-	# Compared with the Karkoi (bite 1), since more fish share Lukewarm Lake now (issue #484).
-	_check(karkoi > 0 and float(fihi) / karkoi > 0.3 and float(fihi) / karkoi < 0.75, "the Fihi bites about half as often as the others (%d to the Karkoi's %d)" % [fihi, karkoi])
+		fihi += 1 if str(Trip.pick("lake", false, r_fihi, "Flatland").id) == "fihi" else 0
+	# Its share of Lukewarm Lake's bites, against what its bite of 0.5 gives
+	# among the lake's other fish (issue #484; the Karkoi left it in #796).
+	var total := 0.0
+	for f in Trip.pool("lake", false, "Flatland"):
+		total += float(f.get("bite", 1.0)) * (Trip.hash_spread("Flatland", "lake") if f.has("hash_of") else 1.0)
+	var expected := 2000.0 * 0.5 / total
+	_check(fihi > expected * 0.7 and fihi < expected * 1.3, "the Fihi bites about half as often as the others (%d, about %d expected)" % [fihi, int(expected)])
 	_check(Travel.fishing("Bahyum").is_empty() and not Travel.fishing("Tolerideme").is_empty(), "Bahyum has nowhere to fish; Tolerideme does")
 	# Hash variants (issue #48): night only, from a real fish, bigger and harder.
 	var hashes := 0
@@ -91,16 +93,10 @@ func _init() -> void:
 			# A spot with a name of its own isn't a water region (End Lake, issue #349).
 			every_spot = every_spot and (str(f.get("name", "")) != "" or not Waters.water_at(str(p.id), str(f.kind)).is_empty())
 	_check(every_spot, "every fishing spot names its water")
-	var near_hash := 0
-	var far_hash := 0
-	var hrng := RandomNumberGenerator.new()
-	hrng.seed = 254
-	for i in 400:
-		if FishCatalog.entry(str(Trip.pick("shore", true, hrng, "Tastyleaf").id)).has("hash_of"):
-			near_hash += 1
-		if FishCatalog.entry(str(Trip.pick("shore", true, hrng, "Sanbi").id)).has("hash_of"):
-			far_hash += 1
-	_check(near_hash > far_hash, "night on the shore: more Hash bites on Eastreach (Tastyleaf, band 2) than in Sanbi Bay (band 4) (%d vs %d of 400)" % [near_hash, far_hash])
+	# A Hash fish bites more on Eastreach (Tastyleaf, band 2) than in Sanbi Bay
+	# (band 4). Counted on the band's own weight: since #796 the Hash Magatum
+	# lives only off Sanbi, so counting bites would also count who lives where.
+	_check(Trip.hash_spread("Tastyleaf", "shore") > Trip.hash_spread("Sanbi", "shore"), "night on the shore: Hash fish bite more on Eastreach (band 2) than in Sanbi Bay (band 4)")
 	rng.seed = 3
 	for i in 20:
 		_check(_ids(Trip.pool("ocean", false)).has(str(Trip.pick("ocean", false, rng).id)), "a pick comes from the pool")
@@ -179,6 +175,7 @@ func _init() -> void:
 	var want_plain := FishCatalog.legend_chance(FishCatalog.entry("sanbi")) * 4000.0
 	_check(plain_legends > want_plain * 0.4 and plain_legends < want_plain * 1.8 and FishCatalog.legend_chance(FishCatalog.entry("sanbi")) < FishCatalog.legend_chance(hs), "a plain Sanbi is a legend now and then, rarer than a Hash one (%d of 4000)" % plain_legends)
 	_test_ocean_zones()
+	_test_first_fish_homes()
 	_test_boiling_lake_708()
 
 	if _failures == 0:
@@ -286,6 +283,38 @@ func _test_ocean_zones() -> void:
 
 func _ids(fish: Array) -> Array:
 	return fish.map(func(f): return str(f.id))
+
+
+## The game's first fish live in their own waters (HusbandOutWorld Q18,
+## #796): the Karkoi around the Deltacross ferry, not at Cruro or
+## Tolerideme; and no spot ever hooks a fish from far away.
+func _test_first_fish_homes() -> void:
+	var where := func(id: String) -> Array:
+		var out := []
+		for p in Travel.places():
+			for f in FishCatalog.at_place(str(p.id)):
+				if str(f.id) == id and not out.has(str(p.id)):
+					out.append(str(p.id))
+		return out
+	var karkoi: Array = where.call("karkoi")
+	_check(karkoi.has("Deltacross") and karkoi.has("Freeish") and not karkoi.has("Cruro") and not karkoi.has("Tolerideme"), "the Karkoi around the Deltacross ferry, not Cruro or Tolerideme (%s)" % [karkoi])
+	var bagnazu: Array = where.call("bagnazu")
+	_check(bagnazu.has("Cruro") and bagnazu.has("Waterfall") and bagnazu.has("Forway") and not bagnazu.has("Flatland"), "the Bagnazu in the Cruro Swamps, Fost Run and End Lake (%s)" % [bagnazu])
+	var magatum: Array = where.call("magatum")
+	_check(magatum.has("Sanbi") and not magatum.has("Sandwich") and not magatum.has("Ganyrami"), "the Magatum off Fostwater (%s)" % [magatum])
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 5
+	for p in Travel.places():
+		var id := str(p.id)
+		if Travel.off_limits(id):
+			continue
+		for spot in Travel.fishing(id):
+			var kind := str(spot.kind)
+			var lives := FishCatalog.at_place(id).map(func(f): return str(f.id))
+			for night in [false, true]:
+				for i in 6:
+					var fish := Trip.pick(kind, night, rng, id)
+					_check(lives.has(str(fish.id)), "%s %s %s: %s lives there" % [id, kind, "night" if night else "day", fish.id])
 
 
 func _check(condition: bool, label: String) -> void:

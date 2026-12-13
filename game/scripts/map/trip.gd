@@ -105,6 +105,11 @@ static func pool(kind: String, night: bool, place := "", water := "") -> Array:
 ## and its leaning fish change who bites.
 static func pick(kind: String, night: bool, rng: RandomNumberGenerator, place := "", weather := "", season := "", rarity := 0.0, allowed := Callable(), water := "") -> Dictionary:
 	var fish := pool(kind, night, place, water)
+	# Nothing of the hour lives there (SweetLake by day, Sundeath by night):
+	# the fish of the other hour bite instead, never fish from far away (#796).
+	if fish.is_empty():
+		night = not night
+		fish = pool(kind, night, place, water)
 	if weather != "" or season != "":
 		fish = fish.filter(func(f): return (weather == "" or Weather.bite(weather, f) > 0.0) and Seasons.bite(season, f) > 0.0)
 	if fish.is_empty():

@@ -43,7 +43,7 @@ func _init() -> void:
 	# Where and when.
 	var lake := Skills.sense_at(save, "Flatland", "lake")
 	var ids: Array = lake.night.map(func(f): return str(f.id))
-	_check(ids.has("fihi") and ids.has("hash_fihi") and ids.has("karkoi"), "at Lukewarm Lake by night: the Fihi, its Hash and Karkoi")
+	_check(ids.has("fihi") and ids.has("hash_fihi") and not ids.has("karkoi"), "at Lukewarm Lake by night: the Fihi and its Hash, and no Karkoi (it lives around the Deltacross ferry, #796)")
 	_check(not lake.day.map(func(f): return str(f.id)).has("hash_fihi"), "no Hash fish by day")
 	_check(Skills.sense_at(save, "Gandew").day.is_empty(), "nothing to sense where there's no water")
 	_check(Skills.describe(FishCatalog.entry("fihi")).contains("Lukewarm Lake") and Skills.describe(FishCatalog.entry("sabala")).contains("Sanbi") and Skills.describe(FishCatalog.entry("magatum")).contains("by day"), "the Journal's line says where and when")

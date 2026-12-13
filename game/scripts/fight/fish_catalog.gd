@@ -42,9 +42,16 @@ static func entries() -> Array:
 ## it, a sea spot counts any zone it reaches. A fish with a habitat lives
 ## nowhere when the place isn't known.
 static func lives_at(fish: Dictionary, place: String, kind: String, water := "") -> bool:
+	if place == "" and water == "":   # no place: any water of that kind (#796)
+		return true
 	var places: Array = fish.get("places", [])
 	if not places.is_empty() and not places.has(place):
 		return false
+	# A spot it lives at whatever the spot's water (End Lake, in no water
+	# region: the Bagnazu, #796).
+	var spots: Array = fish.get("spots", [])
+	if not spots.is_empty() and water == "" and spots.has(str(Waters.spot(place, kind).get("spot", ""))):
+		return true
 	var habitat: Array = fish.get("habitat", [])
 	if habitat.is_empty():
 		return true
