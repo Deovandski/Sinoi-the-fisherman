@@ -124,6 +124,6 @@ Each fish needs **backpack art the size of its shape**, 16 px per cell (a Magatu
 ## Open questions
 
 - Whether a boat adds room (with the boats, later). Backpack sizes and prices were settled in #192.
-- Gear shapes (next, [#45](https://github.com/Deovandski/Sinoi-the-fisherman/issues/45)).
-- Does a bigger fish take more cells?
-- Where you sell: does the backpack empty at the market, or can you sell part of it?
+- ~~Gear shapes~~ Built in [#45](https://github.com/Deovandski/Sinoi-the-fisherman/issues/45) (`gear.json`).
+- ~~Does a bigger fish take more cells?~~ Yes: each fish's shape follows its build (#44), and size shows in its quality and price.
+- ~~Where you sell~~ Fish by fish: the market sells what you pick, and the rest stays packed for a better market (#60).
