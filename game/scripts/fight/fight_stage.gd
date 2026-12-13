@@ -49,6 +49,8 @@ const BANNER_TIME := 1.2
 const WARN_TIME := 1.4
 const FLASH_TIME := 0.5
 const MIDDLE := 22.0
+## The header strip over the box (#686): the words read on it.
+const HEADER := Color(0.04, 0.07, 0.11, 0.88)
 ## The touch standard's colours (issue #333): a finger with nothing to say,
 ## right, off, and the corner arrows of a spot to tap. The rings no longer
 ## tell the fingers apart (#242): the targets do that (Twin Drift's squares).
@@ -1115,12 +1117,59 @@ func _draw() -> void:
 		if i == meter_current and meter_start > 0.0:
 			draw_rect(Rect2(seg.position + Vector2(roundf(seg.size.x * meter_start), 0), Vector2(1, seg.size.y)), Color(1, 1, 1, 0.3))
 		draw_rect(seg, Color("ffd166") if count > 1 and i == meter_current else Color("6fa3c0"), false, 1.0)
-	_draw_clock(bar)
 	if mode != null and _intro_left <= 0.0 and not switching():
-		FightMode.text(self, Vector2(size.x / 2.0, bar.end.y + 7.0), mode.cue, Color("f3e3b3"), 8)
-		if mode.cue_turn != 0 and mode.cue != "":   # a turning arrow right of the words (issue #413)
-			var half := ThemeDB.fallback_font.get_string_size(mode.cue, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x / 2.0
-			FightMode.turn_arrow(self, Vector2(roundf(size.x / 2.0 + half) + 7.5, bar.end.y + 7.0), mode.cue_turn, Color("f3e3b3"))
+		_draw_header(box, bar)
+	_draw_clock(bar)   # after the header: its seconds sit on the header's end
+
+
+## The fight box's header (issue #686; Deovandski: "standardize the text that
+## appears on minigames to be on a "header" of the fight box so that nothing
+## blocks it, and it is easily reable"): a dark strip right on top of the box,
+## as wide as it, with the mode's cue in the middle and its newest pop
+## ("Miss", "Perfect", "Snag!") at the start side. The clock's seconds, when a
+## section has a clock, keep the end side.
+func _draw_header(box: Rect2, bar: Rect2) -> void:
+	var top := bar.end.y + (4.0 if time_left >= 0.0 and time_limit > 0.0 else 2.0)
+	var strip := Rect2(box.position.x, top, box.size.x, box.position.y - top)
+	if strip.size.y < 6.0:
+		return
+	draw_rect(strip, HEADER)
+	var font := ThemeDB.fallback_font
+	var mid_y := strip.get_center().y
+	var rtl := is_layout_rtl()
+	var start_x := strip.position.x + 3.0
+	var end_x := strip.end.x - 3.0
+	if time_left >= 0.0 and time_limit > 0.0:   # room for the seconds at the end
+		var tw := font.get_string_size("0:00", HORIZONTAL_ALIGNMENT_LEFT, -1, 7).x + 3.0
+		if rtl:
+			start_x += tw
+		else:
+			end_x -= tw
+	var pop := mode.last_pop()
+	if not pop.is_empty():
+		var size_px := 8
+		var pw := font.get_string_size(str(pop[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, size_px).x
+		var px := end_x - pw if rtl else start_x
+		var colour: Color = pop[1]
+		colour.a = clampf(float(pop[2]) * 2.0, 0.0, 1.0)
+		draw_string(font, Vector2(roundf(px), roundf(mid_y + size_px / 2.0 - 1.0)), str(pop[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, size_px, colour)
+		if rtl:
+			end_x = px - 4.0
+		else:
+			start_x = px + pw + 4.0
+	if mode.cue == "":
+		return
+	# The cue, centred in what's left, a size smaller at a time until it fits.
+	var arrow := 9.0 if mode.cue_turn != 0 else 0.0
+	var room := end_x - start_x - arrow
+	var fs := 8
+	while fs > 6 and font.get_string_size(mode.cue, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > room:
+		fs -= 1
+	var cw := font.get_string_size(mode.cue, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	var cx := clampf(strip.get_center().x - (cw + arrow) / 2.0, start_x, maxf(start_x, end_x - cw - arrow))
+	draw_string(font, Vector2(roundf(cx), roundf(mid_y + fs / 2.0 - 1.0)), mode.cue, HORIZONTAL_ALIGNMENT_LEFT, room + arrow, fs, Color("f3e3b3"))
+	if mode.cue_turn != 0:   # a turning arrow right of the words (issue #413)
+		FightMode.turn_arrow(self, Vector2(roundf(cx + cw) + 6.5, mid_y), mode.cue_turn, Color("f3e3b3"))
 
 
 ## The section's clock (issue #218): a thin line under the meter that runs

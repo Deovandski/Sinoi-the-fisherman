@@ -174,12 +174,20 @@ func step(delta: float, fingers: Dictionary) -> float:
 	return _step(delta, fingers)
 
 
+## The mode's picture. Its words (pops like "Miss", and the cue) aren't drawn
+## here since issue #686: the stage shows them in the fight box's header,
+## where nothing covers them (last_pop(), cue).
 func draw_pad(canvas: CanvasItem, shadow: bool) -> void:
 	_draw_pad(canvas, shadow)
-	if shadow:
-		for p in _pops:
-			var rise: float = (POP_TIME - p[3]) * 10.0
-			text(canvas, p[0] - Vector2(0, 8 + rise), p[1], Color(p[2], clampf(p[3] / POP_TIME * 2.0, 0.0, 1.0)))
+
+
+## The newest pop still showing: [text, colour, share of its time left 0..1],
+## or [] (issue #686: the header shows it).
+func last_pop() -> Array:
+	if _pops.is_empty():
+		return []
+	var p: Array = _pops[_pops.size() - 1]
+	return [str(p[1]), p[2] as Color, clampf(float(p[3]) / POP_TIME, 0.0, 1.0)]
 
 
 ## Hands the judgement totals since the last call to the host and resets them.

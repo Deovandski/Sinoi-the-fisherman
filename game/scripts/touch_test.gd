@@ -56,8 +56,8 @@ func _ready() -> void:
 	_scene.stage = _stage
 	# Landscape (the Steam Deck, issue #558): the box between Sinoi and the
 	# rest, as on a trip.
-	resized.connect(func(): FightLayout.fit(self, _stage, _scene, STAGE_TOP))
-	(func(): FightLayout.fit(self, _stage, _scene, STAGE_TOP)).call_deferred()
+	resized.connect(_fit)
+	_fit.call_deferred()
 
 	var names := PackedStringArray()
 	var lights := []   # Ready, Testing or Needs work (issue #409)
@@ -157,13 +157,26 @@ func _ready() -> void:
 	# Under the row, however tall a long word makes it.
 	_top_row.resized.connect(func() -> void:
 		_skill.offset_top = _top_row.position.y + _top_row.size.y + 2.0
-		_skill.offset_bottom = _skill.offset_top + 12.0)
+		_skill.offset_bottom = _skill.offset_top + 12.0
+		_fit.call_deferred())
+	_skill.visibility_changed.connect(_fit)
 	_skill.changed.connect(func(level: int): _stage.demo_skill = float(level))
 	add_child(_skill)
 	_dialog = CatchDialog.new()
 	add_child(_dialog)
 	_dialog.chosen.connect(_on_dialog_closed)
 	_select.call_deferred(0)
+
+
+## The scene and the box (#552), starting under this screen's rows in
+## landscape, so they never cover the meter or the box's header (#686).
+func _fit() -> void:
+	if _stage == null:
+		return
+	var top := FightLayout.top_under(self, [_top_row, _skill], STAGE_TOP)
+	_stage.offset_top = top
+	_scene.scene_top = top
+	FightLayout.fit(self, _stage, _scene, top)
 
 
 func _select(index: int) -> void:

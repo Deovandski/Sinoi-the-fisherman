@@ -18,6 +18,21 @@ class_name FightLayout
 ## Returns the scene's column width (0 in portrait).
 
 
+## Where the stage starts on a screen with rows of its own at the top (the
+## Debug test screens, issue #686): `top` in portrait, where the box sits at
+## the bottom, and in landscape just under the lowest visible row in `rows`
+## (children of `host`), so the meter and the box's header are never covered.
+static func top_under(host: Control, rows: Array, top: float) -> float:
+	if not ScreenFit.landscape(host.size):
+		return top
+	var y := top
+	for r in rows:
+		var c := r as Control
+		if c != null and is_instance_valid(c) and c.visible:
+			y = maxf(y, ceilf(c.position.y + c.size.y + 2.0))
+	return y
+
+
 ## Lays out `stage` and `scene` in `host` (`top` is where they start) and, if
 ## given, keeps `sky` over the scene's column.
 static func fit(host: Control, stage: FightStage, scene: FishingScene, top: float, sky: Control = null) -> float:
