@@ -135,6 +135,10 @@
   "en": "Every page has a description, a canonical link and a link to <code translate=\"no\">llms.txt</code>, and each translation is listed for search engines once it's 90% done. Stats for nerds is the one page kept out of all of it on purpose.",
   "t": "Setiap halaman ada perihalan, pautan kanonik dan pautan ke <code translate=\"no\">llms.txt</code>, dan setiap terjemahan disenaraikan untuk enjin carian apabila ia 90% siap. Statistik untuk nerd ialah satu-satunya halaman yang sengaja diketepikan daripada semua itu."
  },
+ "3617f43ac7bd": {
+  "en": "Carried over from the Official Alpha",
+  "t": "Dibawa terus dari Alpha Rasmi"
+ },
  "36a63854345c": {
   "en": "MAJOR.MINOR",
   "t": "MAJOR.MINOR"
@@ -186,6 +190,10 @@
  "43aa18425628": {
   "en": "Unity (heavier, with more of the project in binary files), Defold (a small community), Flutter with Flame (app-like) and native Kotlin with libGDX (the most hand-written code). The comparison is in <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/docs/white-paper/01-research-analysis.md#engine-and-tech-stack\">chapter 1 of the white paper</a>.",
   "t": "Unity (lebih berat, dengan lebih banyak bahagian projek dalam fail binari), Defold (komuniti kecil), Flutter dengan Flame (lebih seperti aplikasi) dan Kotlin asli dengan libGDX (paling banyak kod ditulis tangan). Perbandingannya ada dalam <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/docs/white-paper/01-research-analysis.md#engine-and-tech-stack\">bab 1 kertas putih</a>."
+ },
+ "450945de6eae": {
+  "en": "until the Official Alpha: the old save is kept as save.older.json, and the game says so",
+  "t": "sehingga Alpha Rasmi: simpanan lama disimpan sebagai save.older.json, dan permainan memberitahu"
  },
  "455fc7c2cb16": {
   "en": "counted by the build since MAJOR.MINOR last changed",
@@ -302,6 +310,10 @@
  "6eeb110102fe": {
   "en": "every page and its translations",
   "t": "setiap halaman dan terjemahannya"
+ },
+ "6fe599e5dc88": {
+  "en": "From the alpha on (most likely near 0.7 or 0.8; Deo says when), the format only grows, and every change comes with a step that upgrades older saves.",
+  "t": "Mulai alpha (kemungkinan besar sekitar 0.7 atau 0.8; Deo yang tentukan bila), format hanya bertambah, dan setiap perubahan datang dengan satu langkah yang menaik taraf simpanan yang lebih lama."
  },
  "707254d78f9b": {
   "en": "The Android app has its own workflow: a debug APK for test phones on every change to the game, signed with a throwaway key made on the spot. No keystore, password or other secret is ever in the repository, and release builds are never made in CI. The same workflow draws the achievements' medals for Google Play and Game Center, with Play's import file in every language, and keeps them next to the APK (issue #517). A third workflow builds the game for Linux, to test on a Steam Deck before the Steam release (issue #522).",
@@ -611,6 +623,10 @@
   "en": "Versions and history",
   "t": "Versi dan sejarah"
  },
+ "cbcaa794b3d4": {
+  "en": "Deo, 2026-12-12: \"Save system accross updates will only be supported when Alpha is released and all features are stabilized.\" Every change to the format bumps its version, and an older save starts a fresh game: the game keeps the old file and says so.",
+  "t": "Deo, 2026-12-12: \"Sistem simpanan merentas kemas kini hanya akan disokong apabila Alpha dikeluarkan dan semua ciri sudah stabil.\" Setiap perubahan pada format menaikkan versinya, dan simpanan yang lebih lama memulakan permainan baharu: permainan menyimpan fail lama dan memberitahu."
+ },
  "ceeeeffb8d1d": {
   "en": "Deployed",
   "t": "Dilancarkan"
@@ -638,6 +654,10 @@
  "d277e42b1b8f": {
   "en": "Run every test",
   "t": "Jalankan setiap ujian"
+ },
+ "d27af374854a": {
+  "en": "No migrations until the Official Alpha",
+  "t": "Tiada migrasi sehingga Alpha Rasmi"
  },
  "d30a1d22e006": {
   "en": "facts about this build, for Stats for nerds",

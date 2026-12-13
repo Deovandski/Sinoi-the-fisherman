@@ -135,6 +135,10 @@
   "en": "Every page has a description, a canonical link and a link to <code translate=\"no\">llms.txt</code>, and each translation is listed for search engines once it's 90% done. Stats for nerds is the one page kept out of all of it on purpose.",
   "t": "每个页面都有描述、规范链接和指向 <code translate=\"no\">llms.txt</code> 的链接，每种翻译完成 90% 后才会列给搜索引擎。只有详细统计信息页面被刻意排除在这一切之外。"
  },
+ "3617f43ac7bd": {
+  "en": "Carried over from the Official Alpha",
+  "t": "从正式 Alpha 版起沿用"
+ },
  "36a63854345c": {
   "en": "MAJOR.MINOR",
   "t": "MAJOR.MINOR"
@@ -186,6 +190,10 @@
  "43aa18425628": {
   "en": "Unity (heavier, with more of the project in binary files), Defold (a small community), Flutter with Flame (app-like) and native Kotlin with libGDX (the most hand-written code). The comparison is in <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/docs/white-paper/01-research-analysis.md#engine-and-tech-stack\">chapter 1 of the white paper</a>.",
   "t": "Unity（更重，项目中更多是二进制文件）、Defold（社区小）、Flutter 加 Flame（更像应用）以及原生 Kotlin 加 libGDX（手写代码最多）。比较见<a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/docs/white-paper/01-research-analysis.md#engine-and-tech-stack\">白皮书第 1 章</a>。"
+ },
+ "450945de6eae": {
+  "en": "until the Official Alpha: the old save is kept as save.older.json, and the game says so",
+  "t": "直到正式 Alpha 版：旧存档保留为 save.older.json，游戏会告诉你"
  },
  "455fc7c2cb16": {
   "en": "counted by the build since MAJOR.MINOR last changed",
@@ -302,6 +310,10 @@
  "6eeb110102fe": {
   "en": "every page and its translations",
   "t": "每个页面及其翻译"
+ },
+ "6fe599e5dc88": {
+  "en": "From the alpha on (most likely near 0.7 or 0.8; Deo says when), the format only grows, and every change comes with a step that upgrades older saves.",
+  "t": "从 Alpha 版起（多半在 0.7 或 0.8 左右，具体由 Deo 决定），格式只增不减，每次改动都附带一个把旧存档升级的步骤。"
  },
  "707254d78f9b": {
   "en": "The Android app has its own workflow: a debug APK for test phones on every change to the game, signed with a throwaway key made on the spot. No keystore, password or other secret is ever in the repository, and release builds are never made in CI. The same workflow draws the achievements' medals for Google Play and Game Center, with Play's import file in every language, and keeps them next to the APK (issue #517). A third workflow builds the game for Linux, to test on a Steam Deck before the Steam release (issue #522).",
@@ -611,6 +623,10 @@
   "en": "Versions and history",
   "t": "版本与历史"
  },
+ "cbcaa794b3d4": {
+  "en": "Deo, 2026-12-12: \"Save system accross updates will only be supported when Alpha is released and all features are stabilized.\" Every change to the format bumps its version, and an older save starts a fresh game: the game keeps the old file and says so.",
+  "t": "Deo，2026-12-12：“跨更新的存档系统只会在 Alpha 版发布、所有功能都稳定之后才支持。”每次改动格式都会提升它的版本号，旧存档会开始一局新游戏：游戏会保留旧文件并告诉你。"
+ },
  "ceeeeffb8d1d": {
   "en": "Deployed",
   "t": "已部署"
@@ -638,6 +654,10 @@
  "d277e42b1b8f": {
   "en": "Run every test",
   "t": "运行所有测试"
+ },
+ "d27af374854a": {
+  "en": "No migrations until the Official Alpha",
+  "t": "正式 Alpha 版之前不做迁移"
  },
  "d30a1d22e006": {
   "en": "facts about this build, for Stats for nerds",
