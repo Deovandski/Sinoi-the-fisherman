@@ -34,8 +34,8 @@ const FACE := 9                  # the face icon, 9 x 9 at 1x
 const BODY := Vector2(15, 9)     # the battery's body at 1x, the nub after it
 const GAP := 2
 const FRAME := Color("ffd166")   # the card's yellow frame (#804: "Have an yellow border on it to standardize")
-const CARD_BG := Color(0.05, 0.1, 0.16, 0.94)   # SinoiStatus.BG, the map pop-up's dark blue
-const CARD_PX := 2               # the card's scale: twice the size
+const CARD_BG := Color("22305a")   # a warning chip's (NoticeChips.Chip), so the column reads as one set (#808)
+const CARD_PX := 2               # the fight screen's card: twice the size
 
 var fraction := 1.0
 ## The percentage beside it, as a phone shows its battery.
@@ -49,8 +49,9 @@ var face := true:
 	set(value):
 		face = value
 		_layout()
-## Twice the size in a yellow frame, without the percentage (the map's top
-## left; the fight screen draws the same with `draw_card()`).
+## In a yellow frame, without the percentage (the map's top left, at 1x the
+## size of Sinoi's warning chips under it, #808; the fight screen draws the
+## same twice the size with `draw_card()`).
 var card := false:
 	set(value):
 		card = value
@@ -79,14 +80,14 @@ func _init() -> void:
 func _layout() -> void:
 	if _label == null:
 		return
-	_icon.custom_minimum_size = card_size(CARD_PX) if card else size_at(1, face)
+	_icon.custom_minimum_size = card_size(1) if card else size_at(1, face)
 	_label.visible = show_percent and not card
 	_icon.queue_redraw()
 
 
 func _draw_icon() -> void:
 	if card:
-		draw_card(_icon, Vector2.ZERO, fraction, CARD_PX, _time)
+		draw_card(_icon, Vector2.ZERO, fraction, 1, _time)
 		return
 	draw_battery(_icon, Vector2.ZERO, fraction, 1, _time, face)
 	if charging:
@@ -173,22 +174,25 @@ static func size_at(px: int, with_face := true) -> Vector2:
 	return Vector2((FACE + GAP if with_face else 0) + BODY.x + 1, BODY.y) * px
 
 
-## The card: the face and the battery at `px`, in a 2 px yellow frame with 2 px
-## of room inside it.
+## The card: the face and the battery at `px`, in a yellow frame `px` wide
+## with `px` of room inside it (two more above and below). At 1x it's the
+## size of a warning chip on the map (#808: 31 x 15, room for the tallest
+## chip icon, the embassy).
 static func card_size(px: int) -> Vector2:
-	return size_at(px) + Vector2(8, 8)
+	return size_at(px) + Vector2(4, 6) * px
 
 
 ## Draws the card with its top left at `at` (the map's top left, the fight
 ## screen over Sinoi's head).
 static func draw_card(ci: CanvasItem, at: Vector2, f: float, px: int, time: float) -> void:
 	var s := card_size(px)
+	var w := float(px)
 	ci.draw_rect(Rect2(at, s), CARD_BG)
-	ci.draw_rect(Rect2(at, Vector2(s.x, 2)), FRAME)
-	ci.draw_rect(Rect2(at + Vector2(0, s.y - 2), Vector2(s.x, 2)), FRAME)
-	ci.draw_rect(Rect2(at, Vector2(2, s.y)), FRAME)
-	ci.draw_rect(Rect2(at + Vector2(s.x - 2, 0), Vector2(2, s.y)), FRAME)
-	draw_battery(ci, at + Vector2(4, 4), f, px, time)
+	ci.draw_rect(Rect2(at, Vector2(s.x, w)), FRAME)
+	ci.draw_rect(Rect2(at + Vector2(0, s.y - w), Vector2(s.x, w)), FRAME)
+	ci.draw_rect(Rect2(at, Vector2(w, s.y)), FRAME)
+	ci.draw_rect(Rect2(at + Vector2(s.x - w, 0), Vector2(w, s.y)), FRAME)
+	draw_battery(ci, at + Vector2(2, 3) * px, f, px, time)
 
 
 ## Draws the face and the battery with their top left at `at`; returns the

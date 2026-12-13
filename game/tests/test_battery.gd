@@ -75,13 +75,15 @@ func _test_control() -> void:
 	b.queue_free()
 
 
-## The map's card (#804): twice the size, in the yellow frame, no percentage.
+## The map's card (#804): in the yellow frame, no percentage, the size of a
+## warning chip (#808); the fight screen's is twice that.
 func _test_card() -> void:
 	var b := Battery.new()
 	b.card = true
 	root.add_child(b)
 	b.show_for(_save(3))
-	_check(b.get_combined_minimum_size().x >= Battery.card_size(Battery.CARD_PX).x, "the card is the fight screen's size")
+	_check(b.get_combined_minimum_size() == Battery.card_size(1), "the map's card is a warning chip's size (%s)" % str(Battery.card_size(1)))
+	_check(Battery.card_size(Battery.CARD_PX) == Battery.card_size(1) * Battery.CARD_PX, "the fight screen's is twice that")
 	var shown := 0
 	for c in b.get_children():
 		if c is Label and c.visible:

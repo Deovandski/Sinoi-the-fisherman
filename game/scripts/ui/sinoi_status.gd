@@ -20,6 +20,14 @@ const CALM := Color("9fc3d6")   # the frame between flashes
 const FLASH_TIME := 0.5          # seconds lit, then as long dim
 
 var tone := ""   # the worst chip's tone while it shows: "orange" or "red"
+## A column of cards instead of a row (#808; Deovandski: "have Sinoi
+## warnings all be the same size and stacked vertically on the top left right
+## below the header", then "have the battery match the size of the other
+## warnings"): each chip the size of his battery card (Battery.card_size(1)),
+## one under the other, with no face (the battery card
+## above has it); the bad ones flash red and orange themselves. The world map.
+var column := false
+var _chips: Array = []   # the column's cards, with the tone each started on
 var _style := StyleBoxFlat.new()
 var _time := 0.0
 var _lit := true
@@ -40,12 +48,33 @@ func refresh(save: Dictionary, room: float) -> void:
 	for child in get_children():
 		remove_child(child)
 		child.queue_free()
-	var row := NoticeChips.new(HudIcons.icon("face"))
+	var row := NoticeChips.new(null if column else HudIcons.icon("face"))
 	tone = fill(row, save)
 	if tone == "":
 		row.free()
 		visible = false
 		set_process(false)
+		return
+	_chips = []
+	if column:
+		_style.bg_color = Color(0, 0, 0, 0)
+		_style.set_border_width_all(0)
+		_style.set_content_margin_all(0)
+		var col := VBoxContainer.new()
+		col.add_theme_constant_override("separation", 2)
+		for c in row.get_children():
+			if c is NoticeChips.Chip:
+				row.remove_child(c)
+				(c as NoticeChips.Chip).as_card(1, Battery.card_size(1))
+				col.add_child(c)
+				_chips.append([c, str(c.tone)])
+		row.free()
+		add_child(col)
+		visible = true
+		_time = 0.0
+		_set_lit(true)
+		set_process(not AccessSettings.calm)
+		reset_size()
 		return
 	var want := 0.0
 	for c in row.get_children():
@@ -128,6 +157,15 @@ func step(delta: float) -> void:
 ## 2 px. Calm (Reduce flashing) keeps the worst colour.
 func _set_lit(lit: bool) -> void:
 	_lit = lit
+	if column:
+		# Each bad card flips between red and orange; the others stay.
+		for pair in _chips:
+			var c: NoticeChips.Chip = pair[0]
+			var first: String = pair[1]
+			if first == "red" or first == "orange":
+				c.tone = first if lit else ("orange" if first == "red" else "red")
+				c.queue_redraw()
+		return
 	var worst: Color = NoticeChips.TONES.get(tone, CALM) if tone != "" else CALM
 	var other: Color = NoticeChips.TONES.orange if tone == "red" else NoticeChips.TONES.red
 	_style.border_color = worst if lit else other

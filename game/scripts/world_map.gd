@@ -61,17 +61,6 @@ func _ready() -> void:
 	_map.offset_bottom = -74
 	add_child(_map)
 	_map.picked.connect(_on_picked)
-	# The paper switcher sits on the map's top-left corner: the top bar is full.
-	var corner := HBoxContainer.new()
-	corner.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	corner.offset_left = 3
-	corner.offset_right = -3
-	corner.offset_top = 21
-	corner.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	paper.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	corner.add_child(paper)
-	add_child(corner)
-	_add_warnings(corner)
 
 	# The place panel sits at the bottom and grows upwards to fit what it
 	# says; the map ends just above it (issue #115: a fixed 72 px pushed the
@@ -97,6 +86,13 @@ func _ready() -> void:
 	_go.custom_minimum_size.y = 18
 	_go.pressed.connect(_travel)
 	panel.add_child(_go)
+	# The paper switcher and the Warnings button sit in the footer (#808;
+	# Deovandski: "On the world map debug screen move the map and warnings
+	# buttons to the footer"), so the map's top corners are the play map's.
+	var tools := UiParts.flow_row(3)
+	tools.add_child(paper)
+	panel.add_child(tools)
+	_add_warnings(tools)
 
 	_map.here = _here()
 	_map.center_on.call_deferred(_map.here)
@@ -110,7 +106,7 @@ func _ready() -> void:
 ## Forway), the sharks' danger and Forway's notice. They come from a
 ## ready-made save built in code ("Behind on Forway and a shark", made worse);
 ## the player's own save isn't touched. The Warnings button hides them.
-func _add_warnings(corner: Control) -> void:
+func _add_warnings(buttons: Control) -> void:
 	var save := DebugSaves.build("debt_both", SaveManager.data)
 	save.play["energy"] = 1
 	save.play["bar_used"] = TimeKeeper.timehunk_seconds() * 0.5
@@ -121,29 +117,29 @@ func _add_warnings(corner: Control) -> void:
 	var battery := Battery.new()
 	battery.card = true
 	battery.show_for(save)
-	battery.position = Vector2(3, 36)
+	battery.position = Vector2(2, 20)   # under the top bar, his cards stacked, as on the play map (#808)
 	add_child(battery)
 	cards.append(battery)
 	var status := SinoiStatus.new()
+	status.column = true
 	add_child(status)
-	status.position = Vector2(3.0 + battery.get_combined_minimum_size().x + 2.0, 36)
+	status.position = Vector2(2, 20.0 + battery.get_combined_minimum_size().y + 2.0)
 	cards.append(status)
 	var danger := DangerBar.new()
 	add_child(danger)
 	danger.refresh(save)
-	danger.place_at(36)
+	danger.place_at(19)   # touching the top bar, side by side (#808), as on the play map
 	cards.append(danger)
 	var forway := ForwayCard.new()
 	add_child(forway)
 	forway.refresh(save)
-	forway.place_at(36 + DangerBar.H + 2)
+	forway.place_at(19, 4 + DangerBar.W)
 	cards.append(forway)
 	var fit := func():
-		status.refresh(save, size.x - status.position.x - danger.size.x - 6.0)
+		status.refresh(save, size.x - status.position.x - 2.0 * (DangerBar.W + 2.0) - 6.0)
 	fit.call_deferred()
 	resized.connect(fit)
 	var toggle := UiParts.small_button(tr("Warnings"), func(): pass)
-	toggle.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	toggle.pressed.connect(func():
 		var show := not battery.visible
 		for c in cards:
@@ -152,7 +148,7 @@ func _add_warnings(corner: Control) -> void:
 			fit.call()
 			danger.refresh(save)
 			forway.refresh(save))
-	corner.add_child(toggle)
+	buttons.add_child(toggle)
 
 
 ## A map paper's name, from the tailor's styles (the plain map's for "").
