@@ -194,11 +194,14 @@ VILLAGES = [
 
 def village_routes(lore):
     """The villages' roads (VILLAGES), each with the lore circles it runs along ("ids"), the look and
-    region of the road or lane it follows."""
+    region of the road or lane it follows. A road the lore map has itself (HusbandOutWorld#246,
+    Deovandski's ruling of 2026-12-13: circles 266, 267 and 268 fill the gaps to the villages) is
+    taken from there as it is; the chains below are only for one it doesn't have yet."""
     routes = {(key(r["from"]), key(r["to"])): r for r in lore["routes"]}
     out = []
     for village, _at, roads in VILLAGES:
         for town, pieces in roads:
+            own = routes.get((key(village), key(town)))
             ids, look, region = [], "", ""
             for piece in pieces:
                 cut = piece[-1] if isinstance(piece[-1], dict) else {}
@@ -224,6 +227,8 @@ def village_routes(lore):
                 if cut.get("reverse"):
                     chain.reverse()
                 ids += chain
+            if own:   # the lore map's own road wins; the region stays the one its chain runs through
+                ids, look = list(own["ids"]), own.get("look", look)
             out.append({"from": village, "to": town, "circles": len(ids), "look": look,
                         "region": region, "village": True, "ids": ids})
     return out
@@ -240,7 +245,8 @@ def main():
     routes, edges = routes_from(readme)
     lore = json.loads(read(LORE_DATA, args.lore, LORE_RAW).decode("utf-8"))
     villages = village_routes(lore)
-    lore = dict(lore, routes=lore["routes"] + [{"from": v["from"], "to": v["to"], "ids": v.pop("ids")} for v in villages])
+    lore = dict(lore, routes=[r for r in lore["routes"] if not str(r.get("table", "")).startswith("Village roads")]
+                + [{"from": v["from"], "to": v["to"], "ids": v.pop("ids")} for v in villages])
     routes += villages
     add_paths(routes, edges, lore)
     data = {
