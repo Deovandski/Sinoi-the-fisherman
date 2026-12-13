@@ -1434,6 +1434,10 @@ msgstr "领取：%s"
 msgid "Collect what's ready: %s"
 msgstr "领取已到的：%s"
 
+#. data/achievements.json: the collection group (a tab on the Achievements screen)
+msgid "Collection"
+msgstr "收藏"
+
 #, c-format
 msgid "Colour %d"
 msgstr "颜色 %d"
@@ -2431,6 +2435,10 @@ msgstr "渔轮抹着拉库贾凝胶在雪中钓鱼。"
 #. data/road_events.json: guards_fishing: a choice (a button)
 msgid "Fish with them"
 msgstr "和他们一起钓"
+
+#. data/achievements.json: the fishing group (a tab on the Achievements screen)
+msgid "Fishing"
+msgstr "钓鱼"
 
 msgid "Fishing lines"
 msgstr "钓线"
@@ -3883,6 +3891,10 @@ msgstr "走’吧’"
 msgid "Le’s’se’wha’bi’es’"
 msgstr "瞧’瞧’啥’咬’钩’"
 
+#. data/achievements.json: the life group (a tab on the Achievements screen)
+msgid "Life"
+msgstr "生活"
+
 #. data/inns.json: names.Flatland.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Life 'n' Oasis Resort"
 msgstr "莱夫恩奥埃西斯度假村"
@@ -4216,6 +4228,7 @@ msgstr "老少混杂"
 msgid "Moacir"
 msgstr "莫阿西尔"
 
+#. data/achievements.json: the money group (a tab on the Achievements screen)
 msgid "Money"
 msgstr "钱"
 
@@ -5445,6 +5458,10 @@ msgstr "弗莱尔矿山的铆钉钢板，在弗拉特兰有售。"
 msgid "Riveted steel round the fight box, from Fuhrair's mines."
 msgstr "小游戏框四周的铆钉钢，来自弗莱尔的矿山。"
 
+#. data/achievements.json: the road group (a tab on the Achievements screen)
+msgid "Road"
+msgstr "旅途"
+
 msgid "Road events: try them"
 msgstr "路上事件：试玩"
 
@@ -5639,6 +5656,10 @@ msgstr "%s，休息日"
 #, c-format
 msgid "%s, until he sleeps again."
 msgstr "%s，直到他再次睡觉。"
+
+#, c-format
+msgid "%s: %d of %d"
+msgstr "%s：%d / %d"
 
 #, c-format
 msgid "%s: %s against this market's usual price today."

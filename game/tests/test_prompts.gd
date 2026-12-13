@@ -247,7 +247,7 @@ func _directions() -> void:
 	await _open("res://scenes/main.tscn")
 	_pad.use("pad")
 	await process_frame
-	var trophy := _button_named(current_scene, "%d/%d" % [Achievements.unlocked_count(root.get_node("SaveManager").data), Achievements.all().size()])
+	var trophy := _button_tipped(current_scene, TranslationServer.translate("Achievements"))   # an icon only since #678
 	var play := _button_named(current_scene, tr("Play"))
 	_check(trophy != null and play != null, "the home screen's buttons are there")
 	_check(_button_named(current_scene, tr("Debug")) == null, "no Debug on the home screen: it's Dev Mode in Settings (#620)")
@@ -257,7 +257,10 @@ func _directions() -> void:
 	var right: Control = _pad.neighbour(trophy, SIDE_RIGHT)
 	_check(right != null and right != play and absf(right.get_global_rect().get_center().y - trophy.get_global_rect().get_center().y) < 4.0, "right from Achievements stays on the top row")
 	_check(_pad.neighbour(trophy, SIDE_BOTTOM) == play, "down from Achievements is Play")
-	_check(_pad.neighbour(play, SIDE_TOP) == trophy, "up from Play is Achievements")
+	# Up from Play: the top row (the trophy and the gear are the same width
+	# since #678, so either may be the nearer).
+	var up: Control = _pad.neighbour(play, SIDE_TOP)
+	_check(up != null and absf(up.get_global_rect().get_center().y - trophy.get_global_rect().get_center().y) < 4.0, "up from Play is the top row")
 	_check(_pad.neighbour(trophy, SIDE_LEFT) == null, "nothing left of Achievements: it stays")
 	_pad.aim(trophy, "ui_left")
 	_check(trophy.get_node_or_null(trophy.focus_neighbor_left) == trophy, "and the focus stays put")
@@ -320,6 +323,17 @@ func _carousel() -> void:
 	_check(c.index == 2, "in Arabic L1 (on the left) goes on a page")
 	c.layout_direction = Control.LAYOUT_DIRECTION_INHERITED
 	_pad.use("touch")
+
+
+## The visible button whose tooltip is `tip` (an icon-only button).
+func _button_tipped(node: Node, tip: String) -> Button:
+	if node is Button and (node as Button).tooltip_text == tip and (node as Button).is_visible_in_tree():
+		return node
+	for child in node.get_children():
+		var found := _button_tipped(child, tip)
+		if found != null:
+			return found
+	return null
 
 
 func _button_named(node: Node, text: String) -> Button:

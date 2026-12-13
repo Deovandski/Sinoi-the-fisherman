@@ -43,6 +43,16 @@ static func all() -> Array:
 	return config().get("achievements", [])
 
 
+## The Achievements screen's tabs (issue #678): [{"id", "name", "icon"}...].
+static func groups() -> Array:
+	return config().get("groups", [])
+
+
+## The achievements in a group, in the list's order.
+static func in_group(group: String) -> Array:
+	return all().filter(func(a): return str(a.get("group", "")) == group)
+
+
 static func entry(id: String) -> Dictionary:
 	for a in all():
 		if str(a.id) == id:

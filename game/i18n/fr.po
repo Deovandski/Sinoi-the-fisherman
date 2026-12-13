@@ -1439,6 +1439,10 @@ msgstr "Récupérer : %s"
 msgid "Collect what's ready: %s"
 msgstr "Récupérer ce qui est prêt : %s"
 
+#. data/achievements.json: the collection group (a tab on the Achievements screen)
+msgid "Collection"
+msgstr "Collection"
+
 #, c-format
 msgid "Colour %d"
 msgstr "Couleur %d"
@@ -2466,6 +2470,10 @@ msgstr "Pêche sous la neige avec du gel de Rakuja sur le moulinet."
 #. data/road_events.json: guards_fishing: a choice (a button)
 msgid "Fish with them"
 msgstr "Pêcher avec eux"
+
+#. data/achievements.json: the fishing group (a tab on the Achievements screen)
+msgid "Fishing"
+msgstr "Pêche"
 
 msgid "Fishing lines"
 msgstr "Fils de pêche"
@@ -3926,6 +3934,10 @@ msgstr "On’y’va’"
 msgid "Le’s’se’wha’bi’es’"
 msgstr "Voy’ons’c’qui’mord’"
 
+#. data/achievements.json: the life group (a tab on the Achievements screen)
+msgid "Life"
+msgstr "Vie"
+
 #. data/inns.json: names.Flatland.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Life 'n' Oasis Resort"
 msgstr "Life 'n' Oasis Resort"
@@ -4261,6 +4273,7 @@ msgstr "Âges mêlés"
 msgid "Moacir"
 msgstr "Moacir"
 
+#. data/achievements.json: the money group (a tab on the Achievements screen)
 msgid "Money"
 msgstr "Argent"
 
@@ -5493,6 +5506,10 @@ msgstr "Des plaques d’acier rivetées des mines de Fuhrair, en vente à Flatla
 msgid "Riveted steel round the fight box, from Fuhrair's mines."
 msgstr "De l’acier riveté autour de la boîte de combat, des mines de Fuhrair."
 
+#. data/achievements.json: the road group (a tab on the Achievements screen)
+msgid "Road"
+msgstr "Route"
+
 msgid "Road events: try them"
 msgstr "Événements sur la route : les essayer"
 
@@ -5687,6 +5704,10 @@ msgstr "%s, le jour de repos"
 #, c-format
 msgid "%s, until he sleeps again."
 msgstr "%s, jusqu'à ce qu'il se rendorme."
+
+#, c-format
+msgid "%s: %d of %d"
+msgstr "%s : %d sur %d"
 
 #, c-format
 msgid "%s: %s against this market's usual price today."

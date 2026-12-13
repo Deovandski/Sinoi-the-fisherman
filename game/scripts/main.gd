@@ -59,16 +59,18 @@ func _build() -> void:
 	resized.connect(_fit_column)
 	_fit_column()
 
-	# Achievements (issue #136): a trophy at the top left (issue #208), how
-	# many are unlocked beside it.
+	# Achievements (issue #136): a trophy at the top left (issue #208), as
+	# wide as the gear across from it, with no count (issue #678; Deovandski:
+	# "Can we have the achievements and settings buttons be the same width?").
 	var trophy := Button.new()
 	trophy.icon = HudIcons.icon("trophy")
-	trophy.text = "%d/%d" % [Achievements.unlocked_count(SaveManager.data), Achievements.all().size()]
+	trophy.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	trophy.tooltip_text = tr("Achievements")
-	trophy.add_theme_font_size_override("font_size", 7)
+	trophy.accessibility_name = tr("Achievements")
 	trophy.focus_mode = Control.FOCUS_NONE
 	trophy.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 	trophy.offset_left = 2
+	trophy.offset_right = 23
 	trophy.offset_top = 2
 	trophy.offset_bottom = 17
 	trophy.pressed.connect(func():
@@ -90,7 +92,7 @@ func _build() -> void:
 	# web app (PWA) has downloaded a new version.
 	var version_row := HBoxContainer.new()
 	version_row.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	version_row.offset_left = 58
+	version_row.offset_left = 25
 	version_row.offset_right = -25
 	version_row.offset_top = 2
 	version_row.offset_bottom = 17

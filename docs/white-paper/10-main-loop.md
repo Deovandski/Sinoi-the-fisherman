@@ -421,6 +421,8 @@ Rules: `game/scripts/map/steen.gd`, numbers in `game/data/steen.json`, tests in 
 
 Deovandski (2026-12-03): add achievements; Claude makes up the list; a new option on the main menu; trackers implemented; Google Play achievements later.
 
+- **Tabs by type** ([#678](https://github.com/Deovandski/Sinoi-the-fisherman/issues/678); Deovandski, 2026-12-12: "group the achievements by type and have those as buttons on the page that then the user clicks and the related achievements appear below"): the screen has a button for each group, **Fishing, Collection, Money, Road, Life** (they wrap onto a second line on a phone), with the open group's tally under them ("Fishing: 3 of 20") and its achievements below. Each achievement's `group` and the `groups` list are in `achievements.json`. On the home screen the trophy is as wide as the gear across from it, with no count (Deovandski: "Can we have the achievements and settings buttons be the same width? As if we can remove the x/x counter").
+
 - **The list** is in `game/data/achievements.json` (71: 25 to start, 3 with the Roundies, 43 more in #513; names and lines are Claude's, so rename, add or cut freely, but keep an id once Google Play has it). One per line in the file, so open PRs don't collide.
 
 | Achievement | How | Play points |

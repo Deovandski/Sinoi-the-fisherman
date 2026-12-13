@@ -1641,6 +1641,10 @@ msgstr ""
 msgid "Collect what's ready: %s"
 msgstr ""
 
+#. data/achievements.json: the collection group (a tab on the Achievements screen)
+msgid "Collection"
+msgstr ""
+
 #: scripts/backpack/tab_palette.gd
 #, c-format
 msgid "Colour %d"
@@ -2862,6 +2866,10 @@ msgstr ""
 
 #. data/road_events.json: guards_fishing: a choice (a button)
 msgid "Fish with them"
+msgstr ""
+
+#. data/achievements.json: the fishing group (a tab on the Achievements screen)
+msgid "Fishing"
 msgstr ""
 
 #: scripts/map/styles.gd
@@ -4541,6 +4549,10 @@ msgstr ""
 msgid "Le’s’se’wha’bi’es’"
 msgstr ""
 
+#. data/achievements.json: the life group (a tab on the Achievements screen)
+msgid "Life"
+msgstr ""
+
 #. data/inns.json: names.Flatland.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Life 'n' Oasis Resort"
 msgstr ""
@@ -4942,6 +4954,7 @@ msgstr ""
 msgid "Moacir"
 msgstr ""
 
+#. data/achievements.json: the money group (a tab on the Achievements screen)
 #: scripts/ui/explainers.gd
 msgid "Money"
 msgstr ""
@@ -6401,6 +6414,10 @@ msgstr ""
 msgid "Riveted steel round the fight box, from Fuhrair's mines."
 msgstr ""
 
+#. data/achievements.json: the road group (a tab on the Achievements screen)
+msgid "Road"
+msgstr ""
+
 #: scripts/debug_menu.gd
 msgid "Road events: try them"
 msgstr ""
@@ -6636,6 +6653,11 @@ msgstr ""
 #: scripts/ui/sinoi_status.gd
 #, c-format
 msgid "%s, until he sleeps again."
+msgstr ""
+
+#: scripts/achievements_screen.gd
+#, c-format
+msgid "%s: %d of %d"
 msgstr ""
 
 #: scripts/market_screen.gd
