@@ -1398,16 +1398,22 @@ func _place_popup() -> void:
 func prompts() -> Array:
 	if _zooming:
 		return []
+	var fish := [["ui_fish", tr("Today's fish")]] if _map.fish_rows.has(_fish_place()) else []
 	if _tab == "place":
-		return [["tabs", tr("Map")], ["move", tr("Move")], ["ui_accept", tr("Select")], ["ui_cancel", tr("Map")]]
+		return [["tabs", tr("Map")], ["move", tr("Move")], ["ui_accept", tr("Select")]] + fish + [["ui_cancel", tr("Map")]]
 	var out := []
 	if docked() or _popup.visible:
 		out.append(["tabs", tr(str(Travel.place(_selected).get("name", _selected)))])
 	# B closes a floating pop-up, or takes the docked panel back to Sinoi's
 	# place, before it goes home (go_back()).
 	var home := (docked() and _selected == _map.here) or (not docked() and not _popup.visible)
-	out.append_array([["move", tr("Move")], ["ui_accept", tr("Open")], ["ui_cancel", tr("Home") if home else tr("Back")]])
+	out.append_array([["move", tr("Move")], ["ui_accept", tr("Open")]] + fish + [["ui_cancel", tr("Home") if home else tr("Back")]])
 	return out
+
+
+## The place whose fish a controller's X opens: the one picked, or Sinoi's.
+func _fish_place() -> String:
+	return _selected if _selected != "" else _map.here
 
 
 ## The legend sits above the footer.
@@ -1471,6 +1477,11 @@ func _input(event: InputEvent) -> void:
 		return
 	var pad_event := event is InputEventJoypadButton or event is InputEventJoypadMotion or event is InputEventKey
 	if not pad_event or not event.is_pressed() or event.is_echo():
+		return
+	# Today's fish at the picked place, as a group (#789).
+	if event.is_action_pressed("ui_fish") and _map.fish_rows.has(_fish_place()):
+		OverlayPanel.open(MapFishPanel.new(_fish_place()), self)
+		get_viewport().set_input_as_handled()
 		return
 	if event is InputEventJoypadButton and event.button_index in [JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER]:
 		set_tab("place" if _tab == "world" else "world")

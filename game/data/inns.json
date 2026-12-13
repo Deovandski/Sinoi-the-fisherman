@@ -17,6 +17,7 @@
 		"'names': each town's places to sleep by tier, as the World Lore names them (Deovandski/HusbandOutWorld#176, settled 2026-12-10 in its World Lore Q&A › Places to Sleep; issue #360). A town has only the tiers the lore gives it (Waterfall has no sapphire; Cruro, Aldemeri, Hifuna and Fuhrair only their one or two cheap places, Deovandski: 'good as-is'; Endlessboil one camp). A place missing from 'names' has every tier, named after the tier.",
 		"'road' › 'names': the road inns the World Lore names (the same Q&A, Q33 to Q41), at the circle nearest the lore map's point: 'k' counts circles from 'from' as routes.json lists the road. That circle always has an inn, of the tier its seed rolls.",
 		"Deovandski asked for the tiers to follow the balls; the numbers are Claude's proposal (a day's catch early on is roughly 20 to 50 pearls; a trip costs 5), to tune here.",
+		"The pearl inn wakes him at 60% (5 of 8 bars; it was 50%, the same 4 bars as a free campfire): Deovandski, 2026-12-13, #789. The pearl tier is the same in town and on the road.",
 		"'road' › 'grill' (issue #430): at a fire on the road (a main road's campfire, the merchants' campfire, or his camp pitched by one) he may grill a small or medium fish from the backpack (fish.json weight light or medium; never a Hash fish, whose meat is irradiated and unfit to eat, World Lore). Grilled well, he eats it and wakes with 'energy' more bars by its weight (never more than his full energy); burnt, the fish is lost. Claude's first numbers."
 	],
 	"home": "Sanbi",
@@ -69,7 +70,7 @@
 		"Cocona Island": {"amethyst": "Cocona Inn"}
 	},
 	"tiers": [
-		{"id": "pearl", "name": "Pearl inn", "about": "A straw bed and bread.", "price": 10, "energy": 0.5, "extra": 0, "buff": {}},
+		{"id": "pearl", "name": "Pearl inn", "about": "A straw bed and bread.", "price": 10, "energy": 0.6, "extra": 0, "buff": {}},
 		{"id": "amethyst", "name": "Amethyst inn", "about": "A real bed and a hot meal.", "price": 50, "energy": 1.0, "extra": 1, "buff": {"name": "Well fed"}},
 		{"id": "aquamarine", "name": "Aquamarine inn", "about": "A private room and a feast.", "price": 500, "energy": 1.0, "extra": 2, "buff": {"name": "Well rested", "xp": 1, "sense": 1}},
 		{"id": "sapphire", "name": "Sapphire inn", "about": "The finest suite and a royal banquet.", "price": 5000, "energy": 1.0, "extra": 3, "buff": {"name": "Pampered", "xp": 2, "sense": 2, "market": 0.1}}
