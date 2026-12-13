@@ -66,6 +66,7 @@ func _ready() -> void:
 	_next = UiParts.button(tr("Go on"), go_on, 9)
 	col.add_child(_next)
 	move_to_front()
+	Sound.music("trouble")   # the endings' dark music (Deovandski, #690: "Yes! Just like the endings")
 	Sound.play("splash")
 	_show()
 

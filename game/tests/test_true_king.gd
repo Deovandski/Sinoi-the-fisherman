@@ -17,6 +17,7 @@ func _init() -> void:
 	_test_where()
 	_test_blessing()
 	_test_reward_step()
+	_test_gift_big()
 	await _test_scene()
 	_check(SaveManagerScript.VERSION >= 60, "the save knows the True King (version 60)")
 	if _failures == 0:
@@ -37,7 +38,7 @@ func _test_data() -> void:
 	_check((c.sanbi as Array).has("sanbi") and (c.sanbi as Array).has("hash_sanbi") and not (c.sanbi as Array).has("dock_sanbi"), "the Sanbi and its Hash variant count; Dock Sanbi doesn't")
 	var novel := 0
 	for l in TrueKing.lines():
-		_check(["novel", "proposed", "scene"].has(str(l.get("source", ""))) and str(l.get("text", "")) != "", "every line says where it comes from")
+		_check(["novel", "approved", "scene"].has(str(l.get("source", ""))) and str(l.get("text", "")) != "", "every line says where it comes from")
 		_check(TrueKingScene.frame(int(l.get("frame", 0))) != null, "every line has its picture")
 		if str(l.source) == "novel":
 			novel += 1
@@ -108,6 +109,20 @@ func _test_reward_step() -> void:
 	var r2 := FishCatalog.rewards().duplicate()
 	r2["quality_step"] = 99
 	_check(int(CatchReward.roll(fish, 0, 0.0, RandomNumberGenerator.new(), r2).quality) == top, "the gift: the best quality")
+
+
+## The gift is always a big Sanbi (Deovandski, #690: "Yes!").
+func _test_gift_big() -> void:
+	var fish := TrueKing.gift()
+	var top := float((fish.size_cm as Array)[1])
+	var low := float((fish.size_cm as Array)[0])
+	var r := FishCatalog.rewards().duplicate()
+	r["size_floor"] = float(TrueKing.config().get("gift_size_floor", 0.8))
+	var rng := RandomNumberGenerator.new()
+	var smallest := top
+	for i in 200:
+		smallest = minf(smallest, float(CatchReward.roll(fish, 0, 0.5, rng, r).size_cm))
+	_check(smallest >= low + (top - low) * 0.79, "the gift is always big (smallest %.1f cm of %.1f to %.1f)" % [smallest, low, top])
 
 
 func _test_scene() -> void:
